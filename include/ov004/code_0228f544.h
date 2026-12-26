@@ -21,17 +21,17 @@ void func_ov004_0228f5a4(void);
 #endif
 
 struct Bg2ScrBuffer;
-typedef struct Unkov004_022f1a74 {
-    /* 0 */ struct Bg2ScrBuffer *mUnk_00;
-    /* 4 */ void *mUnk_04;
-    /* 8 */ void *mUnk_08;
-} Unkov004_022f1a74;
+typedef struct Bg2ScrState {
+    /* 0 */ struct Bg2ScrBuffer *mBuffer;
+    /* 4 */ void *mPaletteSource;
+    /* 8 */ void *mPaletteDestination;
+} Bg2ScrState;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-extern struct Unkov004_022f1a74 gBg2ScrBuffer;
+extern struct Bg2ScrState gBg2ScrBuffer;
 
 #ifdef __cplusplus
 }
@@ -65,7 +65,7 @@ void func_ov004_0228f6d0(TaskEntry *a0, void *a1);
 #include "ov004/code_0227e120.h"
 #include "ov004/code_0227ff70.h"
 
-struct Unkov004_022971ac;
+struct TouchPoint;
 struct Unkov004_02297d38;
 
 typedef struct Unkov004_02297d38 {

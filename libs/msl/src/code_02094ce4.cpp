@@ -9,17 +9,17 @@
 #include "code_020948c8.h"
 
 void func_02094ce4(ThrowState *a0, s32 a1, s32 a2) {
-    struct Unk02094020 *v1;
+    struct CatchRecord *v1;
 
-    v1 = (struct Unk02094020 *) (a0->mFramePointer + a1);
-    v1->mUnk_00 = a0->mObject;
-    v1->mUnk_04 = a0->mTypeName;
-    v1->mUnk_08 = a0->mDestructor;
+    v1 = (struct CatchRecord *) (a0->mFramePointer + a1);
+    v1->mObject = a0->mObject;
+    v1->mTypeName = a0->mTypeName;
+    v1->mDestructor = a0->mDestructor;
     if (*a0->mTypeName == 0x2a) {
-        v1->mUnk_0c = &v1->mUnk_10;
-        v1->mUnk_10 = *(s32 *) a0->mObject + a2;
+        v1->mObjectPointer = &v1->mAdjustedPointer;
+        v1->mAdjustedPointer = *(s32 *) a0->mObject + a2;
     } else {
-        v1->mUnk_0c = (s32 *) (a0->mObject + a2);
+        v1->mObjectPointer = (s32 *) (a0->mObject + a2);
     }
 }
 

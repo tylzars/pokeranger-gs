@@ -35,19 +35,19 @@ static inline u32 func_ov004_0227c634_inline4(u32 a, u32 b, u32 c, u32 d, u32 x,
     return a + b;
 }
 
-void func_ov004_0227c634(struct Unkov004_0227c540 *a0, u8 *a1) {
+void func_ov004_0227c634(struct HashContext *a0, u8 *a1) {
     u32 v1;
     u32 v2;
     u32 v3;
     u32 v4;
-    struct Unkov004_0227c634Z b68;
+    struct HashBlockWords b68;
 
-    v1 = a0->mUnk_00;
+    v1 = a0->mHashWords;
     v2 = a0->mUnk_04;
     v3 = a0->mUnk_08;
     v4 = a0->mUnk_0c;
     func_ov004_0227cea8(&b68, a1, 0x40);
-    v1 = func_ov004_0227c634_inline(v1, v2, v3, v4, b68.mUnk_00, 7, 0xd76aa478);
+    v1 = func_ov004_0227c634_inline(v1, v2, v3, v4, b68.mWords, 7, 0xd76aa478);
     v4 = func_ov004_0227c634_inline(v4, v1, v2, v3, b68.mUnk_04, 12, 0xe8c7b756);
     v3 = func_ov004_0227c634_inline(v3, v4, v1, v2, b68.mUnk_08, 17, 0x242070db);
     v2 = func_ov004_0227c634_inline(v2, v3, v4, v1, b68.mUnk_0c, 22, 0xc1bdceee);
@@ -66,7 +66,7 @@ void func_ov004_0227c634(struct Unkov004_0227c540 *a0, u8 *a1) {
     v1 = func_ov004_0227c634_inline2(v1, v2, v3, v4, b68.mUnk_04, 5, 0xf61e2562);
     v4 = func_ov004_0227c634_inline2(v4, v1, v2, v3, b68.mUnk_18, 9, 0xc040b340);
     v3 = func_ov004_0227c634_inline2(v3, v4, v1, v2, b68.mUnk_2c, 14, 0x265e5a51);
-    v2 = func_ov004_0227c634_inline2(v2, v3, v4, v1, b68.mUnk_00, 20, 0xe9b6c7aa);
+    v2 = func_ov004_0227c634_inline2(v2, v3, v4, v1, b68.mWords, 20, 0xe9b6c7aa);
     v1 = func_ov004_0227c634_inline2(v1, v2, v3, v4, b68.mUnk_14, 5, 0xd62f105d);
     v4 = func_ov004_0227c634_inline2(v4, v1, v2, v3, b68.mUnk_28, 9, 0x02441453);
     v3 = func_ov004_0227c634_inline2(v3, v4, v1, v2, b68.mUnk_3c, 14, 0xd8a1e681);
@@ -88,14 +88,14 @@ void func_ov004_0227c634(struct Unkov004_0227c540 *a0, u8 *a1) {
     v3 = func_ov004_0227c634_inline3(v3, v4, v1, v2, b68.mUnk_1c, 16, 0xf6bb4b60);
     v2 = func_ov004_0227c634_inline3(v2, v3, v4, v1, b68.mUnk_28, 23, 0xbebfbc70);
     v1 = func_ov004_0227c634_inline3(v1, v2, v3, v4, b68.mUnk_34, 4, 0x289b7ec6);
-    v4 = func_ov004_0227c634_inline3(v4, v1, v2, v3, b68.mUnk_00, 11, 0xeaa127fa);
+    v4 = func_ov004_0227c634_inline3(v4, v1, v2, v3, b68.mWords, 11, 0xeaa127fa);
     v3 = func_ov004_0227c634_inline3(v3, v4, v1, v2, b68.mUnk_0c, 16, 0xd4ef3085);
     v2 = func_ov004_0227c634_inline3(v2, v3, v4, v1, b68.mUnk_18, 23, 0x04881d05);
     v1 = func_ov004_0227c634_inline3(v1, v2, v3, v4, b68.mUnk_24, 4, 0xd9d4d039);
     v4 = func_ov004_0227c634_inline3(v4, v1, v2, v3, b68.mUnk_30, 11, 0xe6db99e5);
     v3 = func_ov004_0227c634_inline3(v3, v4, v1, v2, b68.mUnk_3c, 16, 0x1fa27cf8);
     v2 = func_ov004_0227c634_inline3(v2, v3, v4, v1, b68.mUnk_08, 23, 0xc4ac5665);
-    v1 = func_ov004_0227c634_inline4(v1, v2, v3, v4, b68.mUnk_00, 6, 0xf4292244);
+    v1 = func_ov004_0227c634_inline4(v1, v2, v3, v4, b68.mWords, 6, 0xf4292244);
     v4 = func_ov004_0227c634_inline4(v4, v1, v2, v3, b68.mUnk_1c, 10, 0x432aff97);
     v3 = func_ov004_0227c634_inline4(v3, v4, v1, v2, b68.mUnk_38, 15, 0xab9423a7);
     v2 = func_ov004_0227c634_inline4(v2, v3, v4, v1, b68.mUnk_14, 21, 0xfc93a039);
@@ -111,7 +111,7 @@ void func_ov004_0227c634(struct Unkov004_0227c540 *a0, u8 *a1) {
     v4 = func_ov004_0227c634_inline4(v4, v1, v2, v3, b68.mUnk_2c, 10, 0xbd3af235);
     v3 = func_ov004_0227c634_inline4(v3, v4, v1, v2, b68.mUnk_08, 15, 0x2ad7d2bb);
     v2 = func_ov004_0227c634_inline4(v2, v3, v4, v1, b68.mUnk_24, 21, 0xeb86d391);
-    a0->mUnk_00 += v1;
+    a0->mHashWords += v1;
     a0->mUnk_04 += v2;
     a0->mUnk_08 += v3;
     a0->mUnk_0c += v4;

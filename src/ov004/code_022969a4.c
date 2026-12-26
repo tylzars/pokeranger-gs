@@ -101,23 +101,23 @@ static inline u8 *func_ov004_02296af4_inline(s32 a0, s32 a1) {
     return v1 + (a1 << 7);
 }
 
-struct Unkov004_02296af4Y *func_ov004_02296af4(s32 a0, s32 a1, s32 a2, s32 a3, s32 *a4, s32 a5) {
-    struct Unkov004_02296af4Y *v1 = (struct Unkov004_02296af4Y *) PopPointerStack(data_ov004_022f1ac4->mUnk_670);
+struct ObjTextCanvas *func_ov004_02296af4(s32 a0, s32 a1, s32 a2, s32 a3, s32 *a4, s32 a5) {
+    struct ObjTextCanvas *v1 = (struct ObjTextCanvas *) PopPointerStack(data_ov004_022f1ac4->mUnk_670);
     s32 v2;
 
-    v1->mUnk_2e = a1;
-    v1->mUnk_2f = a2;
-    v1->mUnk_28 = func_ov004_02298218(a0, a1 * a2, a3, &v2);
-    v1->mUnk_2c = v2;
+    v1->mAreaWidth = a1;
+    v1->mAreaHeight = a2;
+    v1->mCharRange = func_ov004_02298218(a0, a1 * a2, a3, &v2);
+    v1->mCharName = v2;
     *a4 = NNSi_G2dCalcRequiredOBJ(a1, a2);
-    func_0206bc04((Unk0206af0cC *) v1, (s32) func_ov004_02296af4_inline(a0, v2), a1, a2, 4);
+    func_0206bc04((NNSG2dCharCanvas *) v1, (s32) func_ov004_02296af4_inline(a0, v2), a1, a2, 4);
     v1->mUnk_14->mUnk_04(v1, 0);
     func_ov004_02296af4_inline2((struct Unkov004_02296dfc *) v1, &data_ov004_022f1ac4->mUnk_000[a5]);
     return v1;
 }
 
-void func_ov004_02296bd0(struct Unkov004_02296af4Y *a0) {
-    DeleteObjCharRange((ObjCharRange *) a0->mUnk_28);
+void func_ov004_02296bd0(struct ObjTextCanvas *a0) {
+    DeleteObjCharRange((ObjCharRange *) a0->mCharRange);
     PushPointerStack((PointerStack *) data_ov004_022f1ac4->mUnk_670, (void *) a0);
 }
 
@@ -212,7 +212,7 @@ void func_ov004_02296e84(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s
 }
 
 void func_ov004_02296f34(struct Unk0206bab4Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, s32 a5) {
-    func_0206bab4((Unk0206af0cC *) a0, &data_ov004_022f1ac4->mUnk_000[a5], a1, a2, a3, a4);
+    func_0206bab4((NNSG2dCharCanvas *) a0, &data_ov004_022f1ac4->mUnk_000[a5], a1, a2, a3, a4);
 }
 
 void func_ov004_02296f70(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 *a5, s32 a6) {
@@ -258,14 +258,14 @@ void func_ov004_022970dc(struct Unkov004_02296dfc *a0, s32 a1) {
     a0->mUnk_14->mUnk_04(a0, a1);
 }
 
-void func_ov004_022970f0(struct Unkov004_02296af4Y *a0, s32 a1, s32 a2, OamRange *a3, s32 a4) {
+void func_ov004_022970f0(struct ObjTextCanvas *a0, s32 a1, s32 a2, OamRange *a3, s32 a4) {
     s32 *v1;
 
     v1 = (s32 *) GetOamRangeEntry((OamRange *) a3, 0);
     func_ov004_02296150((OamRange *) a3, -1, 0, 0);
     func_ov004_022961f4((OamRange *) a3, -1, 0, 0xf);
     func_ov004_02296364((OamRange *) a3, -1, a4);
-    func_0206bdf4((struct Unk02006c4c *) v1, a0->mUnk_2e, a0->mUnk_2f, a1, a2, 0, a0->mUnk_2c, 2);
+    func_0206bdf4((struct Unk02006c4c *) v1, a0->mAreaWidth, a0->mAreaHeight, a1, a2, 0, a0->mCharName, 2);
 }
 
 void func_ov004_02297188(Unkov004_02296dfc *a0) {

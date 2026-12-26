@@ -3,17 +3,17 @@
 #include "types.h"
 
 struct Unk022a0530 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 (*mUnk_04)();
-    /* 08 */ s32 (*mUnk_08)();
-    /* 0c */ s32 (*mUnk_0c)();
-    /* 10 */ s32 (*mUnk_10)();
-    /* 14 */ u64 mUnk_14;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
+    /* 00 */ s32 mMode;
+    /* 04 */ s32 (*mAlloc)();
+    /* 08 */ s32 (*mFree)();
+    /* 0c */ s32 (*mDhcpCallback)();
+    /* 10 */ s32 (*mLinkIsOn)();
+    /* 14 */ u64 mRandomSeed;
+    /* 1c */ s32 mLanBuf;
+    /* 20 */ u32 mLanBufLen;
+    /* 24 */ s32 mMyMss;
+    /* 28 */ u32 mRequestedIp;
+    /* 2c */ s32 mYieldWait;
 };
 
 #ifdef __cplusplus

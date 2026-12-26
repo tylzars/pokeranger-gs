@@ -43,7 +43,7 @@
 
 u8 data_ov023_020d93bc[5] = "init";
 
-class UnkStruct_02065970;
+class ScriptRunner;
 
 void func_ov023_020d7ec0(Unkov023_020d7dfc *a0) {
     func_02065940(&a0->mUnk_30, a0->mUnk_54, 0x80);
@@ -51,7 +51,7 @@ void func_ov023_020d7ec0(Unkov023_020d7dfc *a0) {
 }
 
 void func_ov023_020d7efc(Unkov023_020d7dfc *a0, s8 *a1) {
-    ((UnkStruct_02065970 *) &a0->mUnk_30)->func_02065970();
+    ((ScriptRunner *) &a0->mUnk_30)->func_02065970();
     func_020667e0(&a0->mUnk_30, (Unk02021700B *) func_02021700((CScriptData *) a0), a1);
 }
 
@@ -77,7 +77,7 @@ s32 func_ov023_020d7fc8(Unkov023_020d7fc8 *a0) {
     if (v1 == 0) {
         return 0;
     }
-    v2 = ((UnkStruct_02065970 *) a0->mUnk_30)->func_02065a80(0xfffff);
+    v2 = ((ScriptRunner *) a0->mUnk_30)->func_02065a80(0xfffff);
     a0->mUnk_254 = v2;
     return v2;
 }

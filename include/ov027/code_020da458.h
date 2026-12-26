@@ -7,16 +7,16 @@
 #include "code_020da510.h"
 #include "code_020da6f8.h"
 
-struct Unk020d949cD;
+struct LinkChildWork;
 struct Unkov027_020d8b60Z;
 struct Unkov027_020d9358Z;
 struct Unkov027_020da558;
 struct Unkov027_020da5a8;
-struct Unkov027_020da658;
+struct LinkTransfer;
 struct Unkov027_020da9fc;
 struct Unkov027_020da9fcZ;
 struct Unkov027_020daa4cZ;
-struct Unkov027_020eacdc;
+struct WirelessLink;
 
 struct Unkov027_020d9358Z {
     /* 00 */ u8 pad_00[0x3b];
@@ -40,10 +40,10 @@ extern "C" s32 GetCRC16(s32 a0, u8 *a1, s32 a2);
 
 void func_ov027_020da458(void);
 s32 func_ov027_020da4b4(void);
-struct Unkov027_020eacdc *func_ov027_020da4d0(void);
+struct WirelessLink *func_ov027_020da4d0(void);
 u32 func_ov027_020da4dc(void);
-Unkov027_020eacdc *func_ov027_020da4ec(s32 a0);
-Unkov027_020eacdc *func_ov027_020da510(s32 a0);
+WirelessLink *func_ov027_020da4ec(s32 a0);
+WirelessLink *func_ov027_020da510(s32 a0);
 Unkov027_020da558 *func_ov027_020da558(void);
 Unkov027_020da5a8 *func_ov027_020da5a8(void);
 s32 func_ov027_020da618(void);

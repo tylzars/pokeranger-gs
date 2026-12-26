@@ -22,7 +22,7 @@ typedef struct RomHeaderStart {
     /* 28 */ u32 mMainRamAddress;
     /* 2c */ u32 mMainSize;
     /* 30 */ u32 mSubRomOffset;
-    /* 34 */ u8 mUnk_34[0x4];
+    /* 34 */ u8 mSubEntryAddress[0x4];
     /* 38 */ u32 mSubRamAddress;
     /* 3c */ u32 mSubSize;
     union {

@@ -17,24 +17,24 @@ u8 data_ov004_022b1784[4] = {0, 0, 0, 0};
 struct Unkov004_022ef47c *data_ov004_022ef47c;
 
 s32 func_ov004_02276410(void) {
-    struct Unkov004_022ef478 *v1;
-    struct Unkov004_022ef478 *v2;
+    struct DownloadAuthWork *v1;
+    struct DownloadAuthWork *v2;
 
     if (data_ov004_022ef478 != 0) {
         func_020793c0();
     }
-    v1 = (struct Unkov004_022ef478 *) func_ov004_02275a74(4, 0x1e20);
+    v1 = (struct DownloadAuthWork *) func_ov004_02275a74(4, 0x1e20);
     data_ov004_022ef478 = v1;
     if (v1 == 0) {
         func_ov004_02275a28(9, 0xffffb17c);
         return 0;
     }
     MI_CpuFill8(v1, 0, 0x1e20);
-    MI_CpuCopy8(data_ov004_022b1784, &data_ov004_022ef478->mUnk_1c14.mUnk_34, 9);
-    data_ov004_022ef478->mUnk_1c14.mUnk_40 = (void *(*) (char *, s32)) func_ov004_02275a74;
-    data_ov004_022ef478->mUnk_1c14.mUnk_44 = (void (*)(char *, void *, s32)) func_ov004_02275ab8;
+    MI_CpuCopy8(data_ov004_022b1784, &data_ov004_022ef478->mParam.mGsbrcd, 9);
+    data_ov004_022ef478->mParam.mAlloc = (void *(*) (char *, s32)) func_ov004_02275a74;
+    data_ov004_022ef478->mParam.mFree = (void (*)(char *, void *, s32)) func_ov004_02275ab8;
     v2 = data_ov004_022ef478;
-    func_ov004_0226fc98(&v2->mUnk_1c14, &v2->mUnk_0000);
+    func_ov004_0226fc98(&v2->mParam, &v2->mHttp);
     return 1;
 }
 

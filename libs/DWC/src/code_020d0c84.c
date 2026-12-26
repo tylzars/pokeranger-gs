@@ -1,7 +1,7 @@
 #include "code_020d0c84.h"
 
 void func_02068078(void *a0, u8 *a1, u32 a2, u8 *a3);
-void _Z13func_02067e0cP12Unk02067e0cZPhj(struct Unk020d0c84 *a0, u8 *a1, u32 a2);
+void _Z13func_02067e0cP12Rc4ByteStatePhj(struct Unk020d0c84 *a0, u8 *a1, u32 a2);
 extern struct Unk020d0164 data_ov027_020eac80;
 
 void func_ov027_020d0c84(void *a0, void *a1) {
@@ -25,6 +25,6 @@ void func_ov027_020d0c84(void *a0, void *a1) {
         b0.h[j] = v1 ^ b0.h[j];
         v1 = b0.h[j];
     }
-    _Z13func_02067e0cP12Unk02067e0cZPhj(&data_ov027_020eac80.mUnk_04->mUnk_104c, b0.b, 8);
+    _Z13func_02067e0cP12Rc4ByteStatePhj(&data_ov027_020eac80.mUnk_04->mUnk_104c, b0.b, 8);
     func_02068078(&data_ov027_020eac80.mUnk_04->mUnk_104c, a0, data_ov027_020eac80.mUnk_04->mUnk_1160, a1);
 }

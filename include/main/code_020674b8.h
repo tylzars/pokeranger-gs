@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk01ff8050B;
-struct Unk02067730;
+struct MulFixedArgs;
 struct Unk020678a4;
 
 struct Unk02067818 {
@@ -56,7 +56,7 @@ s32 func_0206765c(void);
 s32 func_02067664(void);
 s32 func_0206766c(void);
 void func_02067674(s32 *a0);
-void func_02067684(struct Unk02067730 *a0);
+void func_02067684(struct MulFixedArgs *a0);
 s32 func_02067698(void);
 s32 func_020676a0(void);
 s32 func_020676a8(void);
@@ -65,9 +65,9 @@ s32 func_020676c4(s32 *a0);
 s32 func_020676d4(s32 *a0);
 s32 func_020676e0(s32 *a0);
 s32 func_020676ec(s32 *a0);
-void func_02067708(struct Unk02067730 *a0);
-void func_0206771c(struct Unk02067730 *a0);
-s32 func_02067730(struct Unk02067730 *a0);
+void func_02067708(struct MulFixedArgs *a0);
+void func_0206771c(struct MulFixedArgs *a0);
+s32 func_02067730(struct MulFixedArgs *a0);
 void func_02067748(s32 *a0);
 void func_02067768(struct IUnk02067768 **a0);
 void func_020677a8(struct IUnk02067768 **a0);

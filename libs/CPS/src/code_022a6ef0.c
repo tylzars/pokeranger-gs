@@ -108,7 +108,7 @@ void func_ov004_022a6f1c(HttpsState *a0, u8 *a1) {
             a0->mReceivedBlock = a1;
             a0->mReceivedBlockOffset = 5;
             a0->mReceivedBlockEnd = v2 + 5;
-            a0->mUnk_456 = 1;
+            a0->mReceivedBlockReady = 1;
             return;
         default:
             a0->mSetupState = 9;

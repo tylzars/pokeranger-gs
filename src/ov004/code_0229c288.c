@@ -121,14 +121,14 @@ void func_ov004_0229c4c0(s32 (*a0)()) {
 
 typedef struct Unkov004_0229c698_2 {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 04 */ s32 mKind;
+    /* 08 */ s32 (*mCallback)(...);
+    /* 0c */ s32 mDoneQueue;
+    /* 10 */ s32 *mData;
+    /* 14 */ s32 mRequestedAmount;
+    /* 18 */ s32 mListBuffer;
+    /* 1c */ s32 mEncodedOffset;
+    /* 20 */ s32 mEncodedCount;
 } Unkov004_0229c698_2;
 
 extern s32 data_ov004_022f2998;

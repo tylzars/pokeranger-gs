@@ -672,7 +672,7 @@ void func_ov004_0227a370(void) {
     }
 }
 
-s32 func_ov004_0227a3d4(struct Unkov004_0227a3d4 *a0, struct Unkov004_0227a3d4 *a1, s32 *a2) {
+s32 func_ov004_0227a3d4(struct EntrySummaryList *a0, struct EntrySummaryList *a1, s32 *a2) {
     s32 v1;
     s32 v2;
     s32 v4;
@@ -680,33 +680,33 @@ s32 func_ov004_0227a3d4(struct Unkov004_0227a3d4 *a0, struct Unkov004_0227a3d4 *
     u32 n;
     s32 v3;
     u32 i;
-    struct Unkov004_0227a3d4B *e1;
-    struct Unkov004_0227a3d4B *e2;
+    struct EntrySummary *e1;
+    struct EntrySummary *e2;
     u32 v6;
 
     v1 = 0;
     v2 = 0;
-    e1 = a0->mUnk_04;
-    e2 = a1->mUnk_04;
+    e1 = a0->mEntries;
+    e2 = a1->mEntries;
     v3 = 0;
-    for (; v3 < a0->mUnk_00; v3++) {
+    for (; v3 < a0->mCount; v3++) {
         u8 b1[0x22] = {0};
 
-        memcpy(b1, e1->mUnk_04, 0x20);
-        b1[e1->mUnk_00] = 0;
-        n = a1->mUnk_00;
+        memcpy(b1, e1->mSsid, 0x20);
+        b1[e1->mSsidLength] = 0;
+        n = a1->mCount;
         i = 0;
         if (i < n) {
-            v6 = e1->mUnk_00;
+            v6 = e1->mSsidLength;
             do {
                 if (v6 == 0 || v6 > 0x20) {
                     break;
                 }
-                if (v6 == 1 && (e1->mUnk_04[0] == 0 || e1->mUnk_04[0] == 0x20)) {
+                if (v6 == 1 && (e1->mSsid[0] == 0 || e1->mSsid[0] == 0x20)) {
                     break;
                 }
-                if (memcmp(b1, e2->mUnk_04, strlen((char *) b1)) == 0 && memcmp(e1->mUnk_28, e2->mUnk_28, 6) == 0 &&
-                    e1->mUnk_2e != e2->mUnk_2e && e1->mUnk_2e == 0) {
+                if (memcmp(b1, e2->mSsid, strlen((char *) b1)) == 0 && memcmp(e1->mAddress, e2->mAddress, 6) == 0 &&
+                    e1->mBit4Set != e2->mBit4Set && e1->mBit4Set == 0) {
                     v1 = 1;
                     break;
                 }
@@ -718,28 +718,28 @@ s32 func_ov004_0227a3d4(struct Unkov004_0227a3d4 *a0, struct Unkov004_0227a3d4 *
             break;
         }
         e1++;
-        e2 = a1->mUnk_04;
+        e2 = a1->mEntries;
     }
     if (v1 == 0) {
         u8 b2[0x22] = {0};
 
         v4 = 0;
         v5 = 0;
-        e1 = a0->mUnk_04;
-        e2 = a1->mUnk_04;
-        for (i = 0; i < a1->mUnk_00; i++, e2++) {
-            memcpy(b2, e2->mUnk_04, 0x20);
-            b2[e2->mUnk_00] = 0;
-            if (memcmp(b2, "******", strlen("******")) == 0 && e2->mUnk_2e == 0) {
+        e1 = a0->mEntries;
+        e2 = a1->mEntries;
+        for (i = 0; i < a1->mCount; i++, e2++) {
+            memcpy(b2, e2->mSsid, 0x20);
+            b2[e2->mSsidLength] = 0;
+            if (memcmp(b2, "******", strlen("******")) == 0 && e2->mBit4Set == 0) {
                 v5 = 1;
                 break;
             }
         }
-        for (v3 = 0; v3 < a0->mUnk_00; v3++, e1++) {
-            memcpy(b2, e1->mUnk_04, 0x20);
-            b2[e1->mUnk_00] = 0;
+        for (v3 = 0; v3 < a0->mCount; v3++, e1++) {
+            memcpy(b2, e1->mSsid, 0x20);
+            b2[e1->mSsidLength] = 0;
             if (strlen((char *) b2) == strlen("******") && memcmp(b2, "******", strlen("******")) == 0 &&
-                e1->mUnk_2e == 0) {
+                e1->mBit4Set == 0) {
                 v4 = 1;
                 break;
             }

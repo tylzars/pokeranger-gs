@@ -11,7 +11,7 @@ void func_020779a0(u32 a0) {
     OS_CreateAlarm(&v1);
     v2 = *data_020c6560.pCurrent;
     v3 = OS_DisableInterrupts();
-    v2->mUnk_a4[3] = &v1;
+    v2->mSpecific[3] = &v1;
     OS_SetAlarm(&v1, (u64) a0 * 0x82ea >> 6, (void (*)(void *)) func_02077a48, &v2);
     while (v2 != NULL) {
         OS_SleepThread(NULL);
@@ -24,6 +24,6 @@ void func_02077a48(OSThread **a0) {
 
     v1 = *a0;
     *a0 = 0;
-    v1->mUnk_a4[3] = 0;
+    v1->mSpecific[3] = 0;
     OS_WakeupThreadDirect(v1);
 }

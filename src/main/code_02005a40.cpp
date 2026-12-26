@@ -15,46 +15,46 @@ extern s32 data_020aa6e4;
 CBackupSync::CBackupSync() {
     mUnk_10 = 0;
     mUnk_14 = 0;
-    mUnk_18 = 0;
-    mUnk_1c = 0;
+    mBackupPos = 0;
+    mRequest = 0;
 }
 
 CBackupSync::~CBackupSync() {}
 
 s32 CBackupSync::func_v2() {
     mUnk_14 = 0;
-    mUnk_18 = 0;
+    mBackupPos = 0;
     mUnk_10 = 0;
-    mUnk_1c = 0;
+    mRequest = 0;
     CBackupBase::func_v2();
 }
 
 s32 CBackupSync::func_v4(s32 a1, u8 *a2, s32 a3, s32 a4) {
     s32 p2 = (s32) a2;
-    if (mUnk_04 == 0 && func_v2() == 0) {
+    if (mIsOpen == 0 && func_v2() == 0) {
         return 0;
     }
-    if (mUnk_1c != 0) {
+    if (mRequest != 0) {
         return 0;
     }
-    mUnk_1c = 2;
+    mRequest = 2;
     mUnk_14 = p2;
-    mUnk_18 = a1;
+    mBackupPos = a1;
     mUnk_10 = a3;
     return 1;
 }
 
 s32 CBackupSync::func_v5(s32 a1, u8 *a2, s32 a3, s32 a4) {
     s32 p2 = (s32) a2;
-    if (mUnk_04 == 0 && func_v2() == 0) {
+    if (mIsOpen == 0 && func_v2() == 0) {
         return 0;
     }
-    if (mUnk_1c != 0) {
+    if (mRequest != 0) {
         return 0;
     }
-    mUnk_1c = 1;
+    mRequest = 1;
     mUnk_14 = p2;
-    mUnk_18 = a1;
+    mBackupPos = a1;
     mUnk_10 = a3;
     return 1;
 }
@@ -72,31 +72,31 @@ s32 CBackupSync::func_v6() {
     s32 v10;
     s32 v11;
 
-    v1 = mUnk_1c;
+    v1 = mRequest;
     v2 = 0;
     v3 = 0;
     switch (v1) {
         case 1:
             v4 = mUnk_10;
-            v5 = mUnk_08;
+            v5 = mLockId;
             if (v4 >= 0x800) {
                 v4 = 0x800;
             }
             func_020833d8(v5);
             v6 = (func_02083a6c() & 0xff) == 1;
             if (v6 != 0) {
-                v3 = CARDi_RequestStreamCommand(mUnk_18, (u8 *) mUnk_14, v4, 0, 0, 0, 6, 1, 0);
+                v3 = CARDi_RequestStreamCommand(mBackupPos, (u8 *) mUnk_14, v4, 0, 0, 0, 6, 1, 0);
             } else {
                 v7 = (func_02083a6c() & 0xff) == 2;
                 if (v7 != 0) {
-                    v3 = CARDi_RequestStreamCommand(mUnk_18, (u8 *) mUnk_14, v4, 0, 0, 0, 6, 1, 0);
+                    v3 = CARDi_RequestStreamCommand(mBackupPos, (u8 *) mUnk_14, v4, 0, 0, 0, 6, 1, 0);
                 }
             }
-            mUnk_0c = CARD_GetResultCode();
-            CARD_UnlockBackup((u16) mUnk_08);
+            mResultCode = CARD_GetResultCode();
+            CARD_UnlockBackup((u16) mLockId);
             if (v3 != 0) {
                 mUnk_10 = mUnk_10 - v4;
-                mUnk_18 = mUnk_18 + v4;
+                mBackupPos = mBackupPos + v4;
                 mUnk_14 = mUnk_14 + v4;
                 if (mUnk_10 == 0) {
                     v2 = 1;
@@ -107,25 +107,25 @@ s32 CBackupSync::func_v6() {
             break;
         case 2:
             v8 = mUnk_10;
-            v9 = mUnk_08;
+            v9 = mLockId;
             if (v8 >= 0x800) {
                 v8 = 0x800;
             }
             func_020833d8(v9);
             v10 = (func_02083a6c() & 0xff) == 1;
             if (v10 != 0) {
-                v3 = CARDi_RequestStreamCommand(mUnk_14, (u8 *) mUnk_18, v8, 0, 0, 0, 8, 0xa, 1);
+                v3 = CARDi_RequestStreamCommand(mUnk_14, (u8 *) mBackupPos, v8, 0, 0, 0, 8, 0xa, 1);
             } else {
                 v11 = (func_02083a6c() & 0xff) == 2;
                 if (v11 != 0) {
-                    v3 = CARDi_RequestStreamCommand(mUnk_14, (u8 *) mUnk_18, v8, 0, 0, 0, 7, 0xa, 1);
+                    v3 = CARDi_RequestStreamCommand(mUnk_14, (u8 *) mBackupPos, v8, 0, 0, 0, 7, 0xa, 1);
                 }
             }
-            mUnk_0c = CARD_GetResultCode();
-            CARD_UnlockBackup((u16) mUnk_08);
+            mResultCode = CARD_GetResultCode();
+            CARD_UnlockBackup((u16) mLockId);
             if (v3 != 0) {
                 mUnk_10 = mUnk_10 - v8;
-                mUnk_18 = mUnk_18 + v8;
+                mBackupPos = mBackupPos + v8;
                 mUnk_14 = mUnk_14 + v8;
                 if (mUnk_10 == 0) {
                     v2 = 1;
@@ -139,7 +139,7 @@ s32 CBackupSync::func_v6() {
             break;
     }
     if (v2 != 0) {
-        mUnk_1c = 0;
+        mRequest = 0;
     }
     return v2;
 }

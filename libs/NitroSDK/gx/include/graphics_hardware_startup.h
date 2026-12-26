@@ -30,7 +30,7 @@ typedef struct VramBankMasks {
     /* 00 */ u16 mLcdc;
     /* 02 */ u16 mBg;
     /* 04 */ u16 mObj;
-    /* 06 */ u16 mUnk_06;
+    /* 06 */ u16 mArm7;
     /* 08 */ u16 mTex;
     /* 0a */ u16 mTexPltt;
     /* 0c */ u16 mClearImage;

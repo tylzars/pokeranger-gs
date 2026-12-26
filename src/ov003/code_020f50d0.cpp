@@ -701,12 +701,12 @@ void CCapturePokemon::func_ov003_020f6498(s32 a1, s32 a2) {
     sp0.mUnk_08 = a1;
     sp0.mUnk_01 = 0xe;
     sp0.mUnk_00 = v2;
-    v3 = data_020c20bc.mUnk_00;
+    v3 = data_020c20bc.mValue;
     sp0.mUnk_06 = mUnk_250[a1].mUnk_04;
     sp0.mUnk_04 = v1;
-    v4 = data_020c20bc.mUnk_04 * v3 + data_020c20bc.mUnk_08;
+    v4 = data_020c20bc.mMultiplier * v3 + data_020c20bc.mIncrement;
     sp0.mUnk_0a = a2;
-    data_020c20bc.mUnk_00 = v4;
+    data_020c20bc.mValue = v4;
     v5 = data_ov003_0211e234;
     sp0.mUnk_09 = (u16) ((v4 >> 0x10) * 0x100 >> 0x10);
     v5->func_v2(&sp0, 1);

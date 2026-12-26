@@ -4,11 +4,11 @@
 struct Unkov004_022ef468 data_ov004_022ef468;
 
 void func_ov004_02275a28(s32 a0, s32 a1) {
-    if (data_ov004_022ef460.mUnk_00 == 9) {
+    if (data_ov004_022ef460.mError == 9) {
         return;
     }
-    data_ov004_022ef460.mUnk_00 = a0;
-    data_ov004_022ef460.mUnk_04 = a1;
+    data_ov004_022ef460.mError = a0;
+    data_ov004_022ef460.mErrorCode = a1;
 }
 
 void *func_ov004_02275a40(struct Unkov004_02275a28B *a0) {
@@ -16,8 +16,8 @@ void *func_ov004_02275a40(struct Unkov004_02275a28B *a0) {
 }
 
 void *func_ov004_02275a48(struct Unkov004_02275a28B *a0, u32 a1) {
-    a0->mUnk_00 = 0x4457434d;
-    a0->mUnk_04 = a1;
+    a0->mMagic = 0x4457434d;
+    a0->mSize = a1;
     return a0 + 1;
 }
 

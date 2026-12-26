@@ -101,7 +101,7 @@ u8 data_ov004_022b0580[4] = "%s=";
 u8 data_ov004_022b0584[5] = "&%s=";
 
 // non-matching: regs
-s32 func_ov004_02271ad4(struct Unkov004_02270170 *object, char *a1, const void *a2, s32 a3) {
+s32 func_ov004_02271ad4(struct Http *object, char *a1, const void *a2, s32 a3) {
     struct Unkov004_022708c4_2 *a0 = (struct Unkov004_022708c4_2 *) object;
     s32 v2;
     struct Unk02271ad4 *v1 = (struct Unk02271ad4 *) &a0->mUnk_1f8.mUnk_1800;
@@ -114,7 +114,7 @@ s32 func_ov004_02271ad4(struct Unkov004_02270170 *object, char *a1, const void *
     v5 = v2 + (strlen(v3) - 2 + strlen(a1));
     v4 = v1->mUnk_08 - v1->mUnk_04;
     if (v5 > v4) {
-        if (func_ov004_02271d0c((struct Unkov004_02270170 *) a0, (struct Unkov004_02271be0B *) v1, v5 - v4 + 1) == 0) {
+        if (func_ov004_02271d0c((struct Http *) a0, (struct HttpBuffer *) v1, v5 - v4 + 1) == 0) {
             return 1;
         }
         v4 = v1->mUnk_08 - v1->mUnk_04;

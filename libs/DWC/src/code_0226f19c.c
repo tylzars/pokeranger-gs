@@ -29,7 +29,7 @@ extern const u8 data_ov004_022acc14[];
 extern u8 data_ov004_022ef354[];
 s32 DC_InvalidateRange();
 s32 MI_CpuCopy8();
-s32 _Z13func_02067e0cP12Unk02067e0cZPhj();
+s32 _Z13func_02067e0cP12Rc4ByteStatePhj();
 s32 func_02068078();
 s32 MI_CpuFill8();
 
@@ -148,7 +148,7 @@ void func_ov004_0226f1b0(struct Unkov004_0226f1b0F *a0) {
                 MI_CpuCopy8(entry->mUnk_50, &WORK->mUnk_1348.mUnk_00[WORK->mUnk_1a8c], 0x70);
                 MI_CpuCopy8(data_ov004_022acc14, key, 4);
                 MI_CpuCopy8(a0->mUnk_10[i]->mUnk_06, mac, 4);
-                _Z13func_02067e0cP12Unk02067e0cZPhj(&WORK->mUnk_1c96, key, 8);
+                _Z13func_02067e0cP12Rc4ByteStatePhj(&WORK->mUnk_1c96, key, 8);
                 func_02068078(&WORK->mUnk_1c96, &WORK->mUnk_1348.mUnk_00[WORK->mUnk_1a8c], 0x70,
                               &WORK->mUnk_1348.mUnk_00[WORK->mUnk_1a8c]);
                 data = (u16 *) &WORK->mUnk_1348.mUnk_00[WORK->mUnk_1a8c];

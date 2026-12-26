@@ -11,6 +11,6 @@ void func_02076130(void) {
     if (v1 != -1) {
         MI_WaitDma(v1);
     }
-    GX_SetBankForSubOBJExtPltt(gSubBgExtPaletteLoadBankMask.mUnk_18);
-    gSubBgExtPaletteLoadBankMask.mUnk_18 = 0;
+    GX_SetBankForSubOBJExtPltt(gSubBgExtPaletteLoadBankMask.mSubObjExtPaletteLoadBankMask);
+    gSubBgExtPaletteLoadBankMask.mSubObjExtPaletteLoadBankMask = 0;
 }

@@ -5,7 +5,7 @@
 #include "formatted_text_to_buffer.h"
 #include "code_02068e10.h"
 
-struct Unkov004_0227c634Z;
+struct HashBlockWords;
 struct Unkov004_0227aca0B;
 
 #ifdef __cplusplus
@@ -15,7 +15,7 @@ extern "C" {
 extern OSThread data_ov004_022f04bc;
 
 void func_ov004_0227ce7c(u8 *a0, u32 *a1, u32 a2);
-void func_ov004_0227cea8(struct Unkov004_0227c634Z *a0, u8 *a1, u32 a2);
+void func_ov004_0227cea8(struct HashBlockWords *a0, u8 *a1, u32 a2);
 void func_ov004_0227ced4(u8 *a0, u8 *a1, u32 a2);
 void func_ov004_0227ceec(void *a0, s32 a1, u32 a2);
 void func_ov004_0227cf04(u8 *a0, u8 *a1, s32 a2);

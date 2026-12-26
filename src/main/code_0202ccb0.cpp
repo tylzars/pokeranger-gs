@@ -218,9 +218,9 @@ void CEnvEffectRain::func_v28() {
     s32 v2;
 
     mUnk_cc.mUnk_08 = 0;
-    v1 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
+    v1 = data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement;
     v2 = 0x7fff & (u16) (v1 >> 0x10);
-    data_020c20bc.mUnk_00 = v1;
+    data_020c20bc.mValue = v1;
     mUnk_cc.mUnk_0a = mUnk_90 * (v2 % 2);
     func_02029424(&mUnk_cc, 0);
 }

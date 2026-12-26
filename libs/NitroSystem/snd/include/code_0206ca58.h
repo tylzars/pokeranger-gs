@@ -54,9 +54,9 @@ struct NNSSndSeqPlayer {
 };
 
 struct Unk0206d368 {
-    /* 00 */ NNSFndLink mUnk_00;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ NNSSndSeqPlayer *mUnk_0c;
+    /* 00 */ NNSFndLink mLink;
+    /* 08 */ void *mHeap;
+    /* 0c */ NNSSndSeqPlayer *mPlayer;
     /* 10 */ s32 mUnk_10;
     /* 14 */ u8 mUnk_14[1];
 };

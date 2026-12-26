@@ -145,8 +145,8 @@ s32 func_02003234(s32 a0) {
     u32 v2;
     s32 v3;
 
-    v2 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-    data_020c20bc.mUnk_00 = v2;
+    v2 = data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement;
+    data_020c20bc.mValue = v2;
     v1 = a0;
     v3 = (u16) (v1 != 0 ? (v2 >> 0x10) * v1 >> 0x10 : v2 >> 0x10);
     return v3;

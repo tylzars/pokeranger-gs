@@ -23,8 +23,8 @@ s32 func_ov004_022a7ab8(CPSSoc *a0) {
         if (v2 == 9) {
             return 1;
         }
-    } while (v2 != 4 && v1->mUnk_031 == 0);
-    if (v1->mUnk_031 != 0) {
+    } while (v2 != 4 && v1->mAnswerMatchedEntry == 0);
+    if (v1->mAnswerMatchedEntry != 0) {
         func_ov004_022a6594(v1);
         if (ReadRecordsExpectingStates7And6(a0) != 0) {
             return 1;

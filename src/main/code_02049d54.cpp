@@ -137,10 +137,10 @@ s32 func_02049f08(void) {
     } else {
         data_020ba620.mUnk_84 = v2;
     }
-    v3 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
+    v3 = data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement;
     data_020ba620.mUnk_80 = &data_020ba760;
     data_020ba620.mUnk_86 = (u16) ((u32) ((v3 >> 0x10) * 0x1e) >> 0x10) + 0xf;
-    data_020c20bc.mUnk_00 = v3;
+    data_020c20bc.mValue = v3;
     v4 = WM_StartScan(func_0204a018, &data_020ba6a0);
     if (v4 == 2) {
         return 1;

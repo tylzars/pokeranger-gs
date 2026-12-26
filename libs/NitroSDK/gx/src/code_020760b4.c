@@ -4,5 +4,5 @@
 s32 func_02074220(void);
 
 void func_020760b4(void) {
-    gSubBgExtPaletteLoadBankMask.mUnk_18 = func_02074220();
+    gSubBgExtPaletteLoadBankMask.mSubObjExtPaletteLoadBankMask = func_02074220();
 }

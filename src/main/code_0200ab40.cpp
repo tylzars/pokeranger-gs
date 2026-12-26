@@ -355,7 +355,7 @@ void func_0200b2c0(struct CG2DCell *a0) {
             a0->mUnk_04 = 0;
             return;
         }
-        func_0206a6e0((struct Unk0206a6e0 *) &a0->mUnk_10, a0->mUnk_6c);
+        func_0206a6e0((struct NNSG2dCellAnimation *) &a0->mUnk_10, a0->mUnk_6c);
     }
 }
 

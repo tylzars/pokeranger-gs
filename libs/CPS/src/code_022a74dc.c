@@ -223,10 +223,10 @@ void func_ov004_022a7634(CPSSoc *a0) {
     v3 += 2;
     *v4 = 4;
     for (; v7 < 2; v7++) {
-        *v3 = data_ov004_022b306c.mUnk_00[v7] >> 8;
+        *v3 = data_ov004_022b306c.mOfferedValues[v7] >> 8;
         v4 = v3 + 1;
         v3 += 2;
-        *v4 = data_ov004_022b306c.mUnk_00[v7];
+        *v4 = data_ov004_022b306c.mOfferedValues[v7];
     }
     *v3 = 1;
     v3[1] = 0;

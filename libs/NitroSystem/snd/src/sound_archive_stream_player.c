@@ -142,9 +142,9 @@ s32 func_0206f81c(NNSSndStrmPlayer **v1) {
         return 0;
     }
     v2 = *v1;
-    v3 = v2->mUnk_160;
+    v3 = v2->mPlayPosition;
     v3 *= 1000;
-    return v3 / (u64) v2->mUnk_c4;
+    return v3 / (u64) v2->mSampleRate;
 }
 
 void func_0206f858(void) {
@@ -171,9 +171,9 @@ void func_0206f858(void) {
         NNSi_SndFaderUpdate(&v1->mFader);
         v2 = data_020a0ebc[v1->mInitVolume];
         v2 = data_020a0ebc[v1->mVolume] + (data_020a0ebc[NNSi_SndFaderGet(&v1->mFader) >> 8] - -v2);
-        if (v2 != v1->mUnk_15c) {
+        if (v2 != v1->mAppliedVolume) {
             NNS_SndStrmSetVolume(&v1->mStream, v2);
-            v1->mUnk_15c = v2;
+            v1->mAppliedVolume = v2;
         }
         if (v1->mFadeOutFlag && NNSi_SndFaderIsFinished(&v1->mFader) != 0) {
             func_0206fce8(v1);
@@ -188,7 +188,7 @@ NNSSndStrmPlayer *func_0206f968(NNSSndStrmPlayer **v1, s32 v2, s32 v3) {
         func_0206f804(v1);
     }
     v4 = &data_020c5ccc[v2];
-    if (v4->mUnk_12c == 0) {
+    if (v4->mBuffer == 0) {
         return 0;
     }
     if (v4->mActiveFlag) {
@@ -241,12 +241,12 @@ BOOL func_0206fa20(NNSSndStrmPlayer **v1, StrmInfo *a1, s32 v2, s32 v3, s32 v4, 
         return FALSE;
     }
     func_02070b0c(v6, a1->mFileId);
-    if (!v6->mUnk_164(v6, a1->mFileId)) {
+    if (!v6->mOpenFunc(v6, a1->mFileId)) {
         FreePlayer(v6);
         return FALSE;
     }
-    v6->mUnk_160 = (u64) v6->mUnk_c4 * v5 / 1000;
-    if (v6->mUnk_160 != 0 && v6->mUnk_c0 == 2) {
+    v6->mPlayPosition = (u64) v6->mSampleRate * v5 / 1000;
+    if (v6->mPlayPosition != 0 && v6->mSampleFormat == 2) {
         v6->mUnk_110_4 = 1;
     } else {
         v6->mUnk_110_4 = 0;
@@ -258,17 +258,17 @@ BOOL func_0206fa20(NNSSndStrmPlayer **v1, StrmInfo *a1, s32 v2, s32 v3, s32 v4, 
     v6->mStartFlag = 0;
     v6->mFadeOutFlag = 0;
     v6->mCommandCount = 0;
-    v6->mUnk_134 = (s32) a6;
-    v6->mUnk_138 = a7;
-    v6->mUnk_13c = a8;
-    v6->mUnk_140 = a9;
-    v6->mUnk_144 = v4;
-    v6->mUnk_15c = 0;
+    v6->mDataCallback = (s32) a6;
+    v6->mDataCallbackArg = a7;
+    v6->mNextStrmCallback = a8;
+    v6->mNextStrmArg = a9;
+    v6->mStrmNo = v4;
+    v6->mAppliedVolume = 0;
     v6->mInitVolume = a1->mVolume;
     v6->mVolume = 0x7f;
     NNSi_SndFaderInit(&v6->mFader);
     NNSi_SndFaderSet(&v6->mFader, 0x7f00, 1);
-    switch (v6->mUnk_c0) {
+    switch (v6->mSampleFormat) {
         case 0:
             v7 = 0;
             break;
@@ -277,23 +277,23 @@ BOOL func_0206fa20(NNSSndStrmPlayer **v1, StrmInfo *a1, s32 v2, s32 v3, s32 v4, 
             v7 = 1;
             break;
     }
-    v8 = v6->mUnk_c2;
+    v8 = v6->mChannelCount;
     if (a1->mFlags & 1) {
         v8 = 2;
     }
-    if (v8 > v6->mUnk_124) {
-        v8 = v6->mUnk_124;
+    if (v8 > v6->mChannelCapacity) {
+        v8 = v6->mChannelCapacity;
     }
     v6->mUnk_110_6 = v8 == 1;
-    if (!func_0206fde4(v6, v8, v6->mUnk_126)) {
-        v6->mUnk_168(v6);
+    if (!func_0206fde4(v6, v8, v6->mPlayerChannelNo)) {
+        v6->mCloseFunc(v6);
         FreePlayer(v6);
         return FALSE;
     }
-    if (!SetupStrm(&v6->mStream, v7, v6->mUnk_12c, v6->mUnk_130 * v8 / v6->mUnk_124, v6->mUnk_c6, 4, func_02070068,
-                   v6)) {
+    if (!SetupStrm(&v6->mStream, v7, v6->mBuffer, v6->mBufferSize * v8 / v6->mChannelCapacity, v6->mChannelTimer, 4,
+                   func_02070068, v6)) {
         FreeChannel(v6);
-        v6->mUnk_168(v6);
+        v6->mCloseFunc(v6);
         FreePlayer(v6);
         return FALSE;
     }
@@ -319,20 +319,20 @@ void func_0206fc90(NNSSndStrmPlayer *v1, s32 a1) {
 }
 
 void func_0206fce8(NNSSndStrmPlayer *v1) {
-    OS_LockMutex(&data_020c57e0.mUnk_4c8);
-    if (data_020c5630.mUnk_04 != 0) {
-        OS_LockMutex(&data_020c5630.mUnk_04->mUnk_4c8);
+    OS_LockMutex(&data_020c57e0.mLoadMutex);
+    if (data_020c5630.mPrepareThread != 0) {
+        OS_LockMutex(&data_020c5630.mPrepareThread->mLoadMutex);
     }
     if (v1->mPlayFlag) {
         NNS_SndStrmStop(&v1->mStream);
     }
     if (v1->mActiveFlag) {
-        v1->mUnk_170(v1);
+        v1->mStopFunc(v1);
     }
     func_0206fd80(v1);
-    OS_UnlockMutex(&data_020c57e0.mUnk_4c8);
-    if (data_020c5630.mUnk_04 != 0) {
-        OS_UnlockMutex(&data_020c5630.mUnk_04->mUnk_4c8);
+    OS_UnlockMutex(&data_020c57e0.mLoadMutex);
+    if (data_020c5630.mPrepareThread != 0) {
+        OS_UnlockMutex(&data_020c5630.mPrepareThread->mLoadMutex);
     }
 }
 
@@ -341,10 +341,10 @@ void func_0206fd80(NNSSndStrmPlayer *v1) {
         return;
     }
     FreeChannel(v1);
-    v1->mUnk_168(v1);
-    RemoveCommandByPlayer(&data_020c57e0.mUnk_4e0, v1);
-    if (data_020c5630.mUnk_04 != 0) {
-        RemoveCommandByPlayer(&data_020c5630.mUnk_04->mUnk_4e0, v1);
+    v1->mCloseFunc(v1);
+    RemoveCommandByPlayer(&data_020c57e0.mCommandList, v1);
+    if (data_020c5630.mPrepareThread != 0) {
+        RemoveCommandByPlayer(&data_020c5630.mPrepareThread->mCommandList, v1);
     }
     FreePlayer(v1);
 }

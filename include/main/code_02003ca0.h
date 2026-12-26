@@ -116,9 +116,9 @@ public:
     virtual s32 func_v4(s32 a1, u8 *a2, s32 a3, s32 a4) = 0;
     virtual s32 func_v5(s32 a1, u8 *a2, s32 a3, s32 a4) = 0;
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 04 */ s32 mIsOpen;
+    /* 08 */ s32 mLockId;
+    /* 0c */ s32 mResultCode;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
 };

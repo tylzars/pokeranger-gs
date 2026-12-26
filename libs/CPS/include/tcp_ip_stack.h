@@ -144,37 +144,37 @@ s32 func_ov004_022a0d90(s32 *a0);
 }
 #endif
 
-struct Unkov004_022f2cfc {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ u8 mUnk_04[6];
-    /* a */ u16 mUnk_0a;
+struct CPSArpCache {
+    /* 0 */ u32 mIp;
+    /* 4 */ u8 mMac[6];
+    /* a */ u16 mWhen;
 };
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unkov004_022f2cfc data_ov004_022f2cfc[];
+extern struct CPSArpCache data_ov004_022f2cfc[];
 #ifdef __cplusplus
 }
 #endif
 
-struct Unkov004_022f2fa4 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c[8];
-    /* 1c */ u16 mUnk_1c[8];
-    /* 2c */ u32 mUnk_2c;
-    /* 30 */ u8 *mUnk_30;
-    /* 34 */ u8 *mUnk_34;
+struct CPSFragTable {
+    /* 00 */ u32 mIpFrom;
+    /* 04 */ u16 mFrags;
+    /* 06 */ u16 mId;
+    /* 08 */ u16 mLast;
+    /* 0a */ u16 mSize;
+    /* 0c */ u16 mFrom[8];
+    /* 1c */ u16 mTo[8];
+    /* 2c */ u32 mWhen;
+    /* 30 */ u8 *mOfs0;
+    /* 34 */ u8 *mBuf;
 };
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unkov004_022f2fa4 data_ov004_022f2fa4[];
+extern struct CPSFragTable data_ov004_022f2fa4[];
 #ifdef __cplusplus
 }
 #endif
@@ -224,19 +224,19 @@ BOOL valid_IP(int sourceAddress, int destAddress);
 }
 #endif
 
-typedef struct Unk022a1c48 {
-    /* 00 */ u8 mUnk_00;
+typedef struct IcmpHeader {
+    /* 00 */ u8 mType;
     /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-} Unk022a1c48;
+    /* 02 */ u16 mChecksum;
+    /* 04 */ u16 mIdentifier;
+    /* 06 */ u16 mSequence;
+} IcmpHeader;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void func_ov004_022a1e4c(IpHeader *a0, Unk022a1c48 *a1, s32 a2);
+void func_ov004_022a1e4c(IpHeader *a0, IcmpHeader *a1, s32 a2);
 
 #ifdef __cplusplus
 }
@@ -350,8 +350,8 @@ void dt_rst(const IpHeader *ipHeader, const TcpHeader *tcpHeader);
 extern "C" {
 #endif
 
-void func_ov004_022a1c48(IpHeader *v1, Unk022a1c48 *v2, u32 v3);
-void func_ov004_022a1d2c(IpHeader *v1, Unk022a1c48 *v2, u32 v3);
+void func_ov004_022a1c48(IpHeader *v1, IcmpHeader *v2, u32 v3);
+void func_ov004_022a1d2c(IpHeader *v1, IcmpHeader *v2, u32 v3);
 
 #ifdef __cplusplus
 }
@@ -369,19 +369,19 @@ void func_ov004_022a29dc(IpHeader *v1, TcpHeader *v2, u32 v3);
 }
 #endif
 
-typedef struct Unk022a2ae4 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+typedef struct UdpHeader {
+    /* 00 */ u16 mSourcePort;
+    /* 02 */ u16 mDestPort;
     /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-} Unk022a2ae4;
+    /* 06 */ u16 mChecksum;
+} UdpHeader;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 void func_ov004_022a2ae4(IpHeader *a0, TcpHeader *a1, s32 a2);
-void func_ov004_022a2c04(IpHeader *a0, Unk022a2ae4 *a1, u32 a2);
+void func_ov004_022a2c04(IpHeader *a0, UdpHeader *a1, u32 a2);
 
 #ifdef __cplusplus
 }

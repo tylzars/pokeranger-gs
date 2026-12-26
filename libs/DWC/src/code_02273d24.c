@@ -23,15 +23,15 @@ s32 func_ov004_02273d24(void) {
     s8 sp0;
 
     v1 = data_ov004_022ef418;
-    if (func_ov004_0227205c(&v1->mUnk_08, 0) == 0) {
+    if (func_ov004_0227205c(&v1->mHttp, 0) == 0) {
         func_ov004_02275a28(0x10, 0xffff9df3);
         return 0;
     }
-    v2 = (s32) func_ov004_022722fc(&v1->mUnk_08, (const char *) "Date");
+    v2 = (s32) func_ov004_022722fc(&v1->mHttp, (const char *) "Date");
     if (v2 != 0) {
         func_ov004_022736e8(v2);
     }
-    v3 = (s32) func_ov004_022722fc(&v1->mUnk_08, (const char *) "httpresult");
+    v3 = (s32) func_ov004_022722fc(&v1->mHttp, (const char *) "httpresult");
     if (v3 == 0) {
         func_ov004_02275a28(0x10, 0xffff9df3);
         return 0;
@@ -45,7 +45,7 @@ s32 func_ov004_02273d24(void) {
         func_ov004_02275a28(0x10, 0xffff9e58 - v4);
         return 0;
     }
-    if (func_ov004_02272354(&v1->mUnk_08, (const char *) "returncd", (char *) &sp0, 4) <= 0) {
+    if (func_ov004_02272354(&v1->mHttp, (const char *) "returncd", (char *) &sp0, 4) <= 0) {
         func_ov004_02275a28(0x10, 0xffff9df3);
         return 0;
     }
@@ -58,15 +58,15 @@ s32 func_ov004_02273d24(void) {
         func_ov004_02275a28(0x10, 0xffffa240 - v5);
         return 0;
     }
-    if (func_ov004_02272354(&v1->mUnk_08, (const char *) "svchost",
-                            (char *) ((u8 *) data_ov004_022ef418->mUnk_1c1c + 4), 0x40) < 0 ||
-        func_ov004_02272354(&v1->mUnk_08, (const char *) "servicetoken",
-                            (char *) data_ov004_022ef418->mUnk_1c1c->mUnk_45, 0x12c) < 0 ||
-        func_ov004_02272354(&v1->mUnk_08, (const char *) "statusdata", (char *) &sp0, 1) < 0) {
+    if (func_ov004_02272354(&v1->mHttp, (const char *) "svchost", (char *) ((u8 *) data_ov004_022ef418->mResult + 4),
+                            0x40) < 0 ||
+        func_ov004_02272354(&v1->mHttp, (const char *) "servicetoken",
+                            (char *) data_ov004_022ef418->mResult->mServiceToken, 0x12c) < 0 ||
+        func_ov004_02272354(&v1->mHttp, (const char *) "statusdata", (char *) &sp0, 1) < 0) {
         func_ov004_02275a28(0x10, 0xffff9df3);
         return 0;
     }
-    data_ov004_022ef418->mUnk_1c1c->mUnk_00 = sp0 == 0x59;
+    data_ov004_022ef418->mResult->mStatusData = sp0 == 0x59;
     return 1;
 }
 

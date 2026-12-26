@@ -6,35 +6,35 @@
 #include "code_02069f6c.h"
 #include "sprite_animation_control.h"
 
-struct Unk0206a6e0B;
+struct NNSG2dAnimController;
 
-struct Unk0206a6e0B {
-    /* 00 */ NNSG2dAnimFrameData *mUnk_00;
-    /* 04 */ NNSG2dAnimFrameData *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ NNSG2dAnimSequenceData *mUnk_1c;
-    /* 20 */ NNSG2dCallBackFunctor mUnk_20;
+struct NNSG2dAnimController {
+    /* 00 */ NNSG2dAnimFrameData *mPCurrent;
+    /* 04 */ NNSG2dAnimFrameData *mShownFrame;
+    /* 08 */ s32 mReverse;
+    /* 0c */ s32 mActive;
+    /* 10 */ s32 mCurrentTime;
+    /* 14 */ s32 mSpeed;
+    /* 18 */ s32 mOverriddenPlayMode;
+    /* 1c */ NNSG2dAnimSequenceData *mPAnimSequence;
+    /* 20 */ NNSG2dCallBackFunctor mCallbackFunctor;
 };
 
-static inline BOOL func_0206a284_inline(struct Unk0206a6e0B *a0) {
-    if (a0->mUnk_0c != 0 && a0->mUnk_10 >= a0->mUnk_00->mFrames << 12) {
+static inline BOOL func_0206a284_inline(struct NNSG2dAnimController *a0) {
+    if (a0->mActive != 0 && a0->mCurrentTime >= a0->mPCurrent->mFrames << 12) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_0206a284_inline2(struct Unk0206a6e0B *a0) {
+static inline BOOL func_0206a284_inline2(struct NNSG2dAnimController *a0) {
     NNSG2dAnimFrameData *v1;
 
-    v1 = a0->mUnk_00;
-    if (((a0->mUnk_14 > 0) ^ a0->mUnk_08) != 0) {
-        return v1 >= a0->mUnk_1c->mPAnmFrameArray + a0->mUnk_1c->mNumFrames;
+    v1 = a0->mPCurrent;
+    if (((a0->mSpeed > 0) ^ a0->mReverse) != 0) {
+        return v1 >= a0->mPAnimSequence->mPAnmFrameArray + a0->mPAnimSequence->mNumFrames;
     }
-    return v1 <= a0->mUnk_1c->mPAnmFrameArray + a0->mUnk_1c->mLoopStartFrameIdx - 1;
+    return v1 <= a0->mPAnimSequence->mPAnmFrameArray + a0->mPAnimSequence->mLoopStartFrameIdx - 1;
 }
 
 #ifdef __cplusplus
@@ -42,10 +42,10 @@ extern "C" {
 #endif
 
 void func_0206a11c(struct Unk0206a11cB *a0);
-void func_0206a164(struct Unk0206a6e0B *a0);
-void *func_0206a278(struct Unk0206a6e0B *a0);
-s32 func_0206a284(struct Unk0206a6e0B *a0, s32 a1);
-void func_0206a438(struct Unk0206a6e0B *a0);
+void func_0206a164(struct NNSG2dAnimController *a0);
+void *func_0206a278(struct NNSG2dAnimController *a0);
+s32 func_0206a284(struct NNSG2dAnimController *a0, s32 a1);
+void func_0206a438(struct NNSG2dAnimController *a0);
 
 #ifdef __cplusplus
 }

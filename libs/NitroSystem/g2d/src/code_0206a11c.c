@@ -2,18 +2,18 @@
 #include "code_02068b4c.h"
 #include "sprite_animation_control.h"
 
-s32 func_0206a490(struct Unk0206a6e0B *a0);
+s32 func_0206a490(struct NNSG2dAnimController *a0);
 
 void func_0206a11c(struct Unk0206a11cB *a0) {
     u16 v1;
 
-    a0->mUnk_04 = OFFSET_PTR(u8 *, a0->mUnk_04, (u32) a0);
-    for (v1 = 0; v1 < a0->mUnk_00; v1++) {
-        a0->mUnk_04[v1] = OFFSET_PTR(u8, a0, (u32) a0->mUnk_04[v1]);
+    a0->mEntries = OFFSET_PTR(u8 *, a0->mEntries, (u32) a0);
+    for (v1 = 0; v1 < a0->mNumEntries; v1++) {
+        a0->mEntries[v1] = OFFSET_PTR(u8, a0, (u32) a0->mEntries[v1]);
     }
 }
 
-void func_0206a164(struct Unk0206a6e0B *a0) {
+void func_0206a164(struct NNSG2dAnimController *a0) {
     s32 v1;
     NNSG2dAnimSequenceData *v2;
     s32 v3;
@@ -23,89 +23,89 @@ void func_0206a164(struct Unk0206a6e0B *a0) {
     NNSG2dAnimFrameData *v7;
     NNSG2dAnimFrameData *v8;
 
-    v1 = a0->mUnk_18;
+    v1 = a0->mOverriddenPlayMode;
     if (v1 == 0) {
-        v1 = a0->mUnk_1c->mPlayMode;
+        v1 = a0->mPAnimSequence->mPlayMode;
     }
     switch (v1) {
         case 3:
         case 4:
-            a0->mUnk_08 ^= 1;
-            v2 = a0->mUnk_1c;
-            if (a0->mUnk_00 <= v2->mPAnmFrameArray + v2->mLoopStartFrameIdx - 1) {
-                if (a0->mUnk_20.mType == 1) {
-                    a0->mUnk_20.mFunc(a0->mUnk_20.mParam, a0->mUnk_10);
+            a0->mReverse ^= 1;
+            v2 = a0->mPAnimSequence;
+            if (a0->mPCurrent <= v2->mPAnmFrameArray + v2->mLoopStartFrameIdx - 1) {
+                if (a0->mCallbackFunctor.mType == 1) {
+                    a0->mCallbackFunctor.mFunc(a0->mCallbackFunctor.mParam, a0->mCurrentTime);
                 }
-                v3 = a0->mUnk_18;
+                v3 = a0->mOverriddenPlayMode;
                 if (v3 == 0) {
-                    v3 = a0->mUnk_1c->mPlayMode;
+                    v3 = a0->mPAnimSequence->mPlayMode;
                 }
                 if (v3 != 2 && v3 != 4) {
-                    a0->mUnk_0c = 0;
+                    a0->mActive = 0;
                 } else {
                     func_0206a490(a0);
                 }
             }
             break;
         default:
-            if (a0->mUnk_20.mType == 1) {
-                a0->mUnk_20.mFunc(a0->mUnk_20.mParam, a0->mUnk_10);
+            if (a0->mCallbackFunctor.mType == 1) {
+                a0->mCallbackFunctor.mFunc(a0->mCallbackFunctor.mParam, a0->mCurrentTime);
             }
-            v4 = a0->mUnk_18;
+            v4 = a0->mOverriddenPlayMode;
             if (v4 == 0) {
-                v4 = a0->mUnk_1c->mPlayMode;
+                v4 = a0->mPAnimSequence->mPlayMode;
             }
             if (v4 != 2 && v4 != 4) {
-                a0->mUnk_0c = 0;
+                a0->mActive = 0;
             } else {
                 func_0206a490(a0);
             }
             break;
     }
-    v5 = a0->mUnk_1c;
-    v6 = a0->mUnk_00;
+    v5 = a0->mPAnimSequence;
+    v6 = a0->mPCurrent;
     v7 = v5->mPAnmFrameArray;
     v8 = v7 + v5->mNumFrames - 1;
     if (v6 > v8) {
-        a0->mUnk_00 = v8;
+        a0->mPCurrent = v8;
         return;
     }
     if (v6 < v7) {
-        a0->mUnk_00 = v7;
+        a0->mPCurrent = v7;
     }
 }
 
-void *func_0206a278(struct Unk0206a6e0B *a0) {
-    return (void *) a0->mUnk_04->mPContent;
+void *func_0206a278(struct NNSG2dAnimController *a0) {
+    return (void *) a0->mShownFrame->mPContent;
 }
 
-s32 func_0206a284(struct Unk0206a6e0B *a0, s32 a1) {
+s32 func_0206a284(struct NNSG2dAnimController *a0, s32 a1) {
     BOOL v1;
     u16 v2;
     NNSG2dCallBackFunctor *v3;
 
     v1 = FALSE;
-    if (a0->mUnk_0c != 1) {
+    if (a0->mActive != 1) {
         return FALSE;
     }
-    a0->mUnk_10 += func_0208dc10((s32) (((s64) a0->mUnk_14 * a1 + 0x800) >> 12));
+    a0->mCurrentTime += func_0208dc10((s32) (((s64) a0->mSpeed * a1 + 0x800) >> 12));
     while (func_0206a284_inline(a0)) {
         v1 = TRUE;
-        a0->mUnk_10 -= a0->mUnk_00->mFrames << 12;
-        if (((a0->mUnk_14 > 0) ^ a0->mUnk_08) != 0) {
-            a0->mUnk_00++;
+        a0->mCurrentTime -= a0->mPCurrent->mFrames << 12;
+        if (((a0->mSpeed > 0) ^ a0->mReverse) != 0) {
+            a0->mPCurrent++;
         } else {
-            a0->mUnk_00--;
+            a0->mPCurrent--;
         }
         if (func_0206a284_inline2(a0)) {
             func_0206a164(a0);
         }
-        if (a0->mUnk_00->mFrames != 0) {
-            a0->mUnk_04 = a0->mUnk_00;
+        if (a0->mPCurrent->mFrames != 0) {
+            a0->mShownFrame = a0->mPCurrent;
         }
-        v3 = &a0->mUnk_20;
-        if (a0->mUnk_20.mType != 0) {
-            v2 = ((u32) a0->mUnk_00 - (u32) a0->mUnk_1c->mPAnmFrameArray) >> 3;
+        v3 = &a0->mCallbackFunctor;
+        if (a0->mCallbackFunctor.mType != 0) {
+            v2 = ((u32) a0->mPCurrent - (u32) a0->mPAnimSequence->mPAnmFrameArray) >> 3;
             switch (v3->mType) {
                 case 2:
                     if (v2 == v3->mFrameIdx) {
@@ -121,14 +121,14 @@ s32 func_0206a284(struct Unk0206a6e0B *a0, s32 a1) {
     return v1;
 }
 
-void func_0206a438(struct Unk0206a6e0B *a0) {
-    NNS_G2dInitAnimCallBackFunctor(&a0->mUnk_20);
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = 1;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0x1000;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1c = 0;
+void func_0206a438(struct NNSG2dAnimController *a0) {
+    NNS_G2dInitAnimCallBackFunctor(&a0->mCallbackFunctor);
+    a0->mPCurrent = 0;
+    a0->mShownFrame = 0;
+    a0->mReverse = 0;
+    a0->mActive = 1;
+    a0->mCurrentTime = 0;
+    a0->mSpeed = 0x1000;
+    a0->mOverriddenPlayMode = 0;
+    a0->mPAnimSequence = 0;
 }

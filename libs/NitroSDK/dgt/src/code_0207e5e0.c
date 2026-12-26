@@ -25,7 +25,7 @@ void func_0207e5e0(DGTHash2Context *v1, const u8 *v2, u32 v3) {
             MI_CpuCopy8(v2, d + v1->mBufferLen, e);
             v3 -= e;
             v2 += e;
-            data_020a9a04.mUnk_00(v1, d, 0x40);
+            data_020a9a04.mHashBlockFunc(v1, d, 0x40);
             v1->mBufferLen = 0;
         } else {
             MI_CpuCopy8(v2, d + v1->mBufferLen, v3);
@@ -37,13 +37,13 @@ void func_0207e5e0(DGTHash2Context *v1, const u8 *v2, u32 v3) {
         e = v3 & ~0x3f;
         v3 -= e;
         if (((u32) v2 & 3) == 0) {
-            data_020a9a04.mUnk_00(v1, v2, e);
+            data_020a9a04.mHashBlockFunc(v1, v2, e);
             v2 += e;
         } else {
             do {
                 MI_CpuCopy8(v2, d, 0x40);
                 v2 += 0x40;
-                data_020a9a04.mUnk_00(v1, d, 0x40);
+                data_020a9a04.mHashBlockFunc(v1, d, 0x40);
                 e -= 0x40;
             } while ((s32) e > 0);
         }
@@ -85,7 +85,7 @@ void func_0207e734(DGTHash2Context *a0, u8 *a1) {
             v4[v5] = 0;
             v5++;
         }
-        data_020a9a04.mUnk_00(a0, v4, 0x40);
+        data_020a9a04.mHashBlockFunc(a0, v4, 0x40);
         v5 = 0;
     }
     while (v5 < 0xe) {
@@ -102,7 +102,7 @@ void func_0207e734(DGTHash2Context *a0, u8 *a1) {
     v6[0x3a] = v10 >> 8;
     v6[0x39] = v10 >> 0x10;
     v6[0x38] = v10 >> 0x18;
-    data_020a9a04.mUnk_00(a0, v4, 0x40);
+    data_020a9a04.mHashBlockFunc(a0, v4, 0x40);
     v11 = a0->mWords[0];
     a1[0] = v11 >> 0x18;
     a1[1] = v11 >> 0x10;

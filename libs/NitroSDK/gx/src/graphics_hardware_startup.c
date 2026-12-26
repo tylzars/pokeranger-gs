@@ -9,7 +9,7 @@ void GX_InitGXState(void) {
     gVramBankMasks.mLcdc = 0;
     gVramBankMasks.mBg = 0;
     gVramBankMasks.mObj = 0;
-    gVramBankMasks.mUnk_06 = 0;
+    gVramBankMasks.mArm7 = 0;
     gVramBankMasks.mTex = 0;
     gVramBankMasks.mTexPltt = 0;
     gVramBankMasks.mClearImage = 0;
@@ -326,8 +326,8 @@ void GX_SetBankForClearImage(u32 clrImg) {
 }
 
 void GX_SetBankForARM7(s32 arm7) {
-    gVramBankMasks.mLcdc = (gVramBankMasks.mLcdc | gVramBankMasks.mUnk_06) & ~arm7;
-    gVramBankMasks.mUnk_06 = arm7;
+    gVramBankMasks.mLcdc = (gVramBankMasks.mLcdc | gVramBankMasks.mArm7) & ~arm7;
+    gVramBankMasks.mArm7 = arm7;
     switch (arm7) {
         case VRAM_BANK_NONE:
             break;
@@ -456,7 +456,7 @@ s32 func_020741a8(void) {
 }
 
 void func_020741bc(void) {
-    resetBankForX_(&gVramBankMasks.mUnk_06);
+    resetBankForX_(&gVramBankMasks.mArm7);
 }
 
 s32 func_020741d0(void) {
@@ -546,7 +546,7 @@ s32 func_020743c0(void) {
 }
 
 s32 func_020743d4(void) {
-    return disableBankForX_(&gVramBankMasks.mUnk_06);
+    return disableBankForX_(&gVramBankMasks.mArm7);
 }
 
 s32 func_020743e8(void) {

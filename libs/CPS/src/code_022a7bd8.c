@@ -227,7 +227,7 @@ void func_ov004_022a7d00(CPSSoc *a0) {
         }
         v1->mReceivedBlockEnd = n;
         v1->mReceivedBlockOffset = 0;
-        v1->mUnk_456 = 0;
+        v1->mReceivedBlockReady = 0;
     } else if (a0->mReceiveBufferLength == 0) {
         return;
     }
@@ -242,7 +242,7 @@ void func_ov004_022a7d00(CPSSoc *a0) {
     func_ov004_022a3878(n, a0);
     if (v3) {
         func_ov004_022a6f1c(v1, v1->mReceivedBlock);
-        if (v1->mUnk_456 == 0) {
+        if (v1->mReceivedBlockReady == 0) {
             v1->mReceivedBlock = 0;
         }
     } else {

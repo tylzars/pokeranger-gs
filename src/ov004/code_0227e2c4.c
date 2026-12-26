@@ -29,14 +29,14 @@ u16 data_ov004_022b1c28[50] = {'1',  '2', '3', '4', '5', '6', '7', '8', '9', '0'
                                'y',  'u', 'i', 'o', 'p', '[', ']', 'a', 's', 'd', 'f', 'g', 'h',  'j', 'k', 'l', ';',
                                '\'', '`', 'z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '/', '\\', ' ', 0,   0};
 
-struct Unkov004_022f1998_5 {
-    /* 00 */ OamEntry *mUnk_00;
-    /* 04 */ TaskEntry *mUnk_04;
-    /* 08 */ s8 mUnk_08;
+struct LinkLevel {
+    /* 00 */ OamEntry *mOamEntry;
+    /* 04 */ TaskEntry *mTask;
+    /* 08 */ s8 mImageRow;
 };
 
-struct Unkov004_022af4fc {
-    /* 00 */ u8 mUnk_00[4];
+struct LinkLevelImageRow {
+    /* 00 */ u8 mImages[4];
 };
 
 u16 *data_ov004_022b1b7c[3] = {data_ov004_022b1c28, data_ov004_022b1c8c, data_ov004_022b1cf0};
@@ -169,7 +169,7 @@ void SetEditKeyboardAddCharEnabled(u8 canAdd) {
 
 const u16 data_ov004_022af51c[2] = {0x78, 0x12};
 const u16 data_ov004_022af520[2] = {0x11, 0x12};
-const struct Unkov004_022af474 data_ov004_022af534[2] = {{4, 0xaa}, {0x84, 0xaa}};
+const struct ObjectPosition data_ov004_022af534[2] = {{4, 0xaa}, {0x84, 0xaa}};
 
 s32 data_ov004_022b1b88[4] = {0, 0, 0, 2};
 
@@ -268,10 +268,10 @@ void func_ov004_0227e990(TaskEntry *a0, void *a1) {
 
 void func_ov004_0227e9a8(void) {
     BOOL v1;
-    const struct Unkov004_022af474 *v2;
+    const struct ObjectPosition *v2;
     s32 v3;
     EditKeyboard *v5;
-    const struct Unkov004_022af54c *v6;
+    const struct ObjectSize *v6;
     BOOL v14;
     Rect b0;
 
@@ -283,7 +283,7 @@ void func_ov004_0227e9a8(void) {
     v2 = data_ov004_022af564;
     v3 = 0;
     do {
-        ComputeRectFromOriginAndSize(&v2->mUnk_00, data_ov004_022af520, &b0);
+        ComputeRectFromOriginAndSize(&v2->mX, data_ov004_022af520, &b0);
         if (IsTouchPressedInRect(&b0)) {
             if (gEditKeyboard->mAddCharEnabled == 0) {
                 StartSoundSeq(9);
@@ -301,7 +301,7 @@ void func_ov004_0227e9a8(void) {
     v2 = data_ov004_022af53c;
     v3 = 0;
     do {
-        ComputeRectFromOriginAndSize(&v2->mUnk_00, &v6->mUnk_00, &b0);
+        ComputeRectFromOriginAndSize(&v2->mX, &v6->mWidth, &b0);
         if (IsTouchPressedInRect(&b0)) {
             if ((v3 == 3 && gEditKeyboard->mRemoveCharEnabled == 0) ||
                 (v3 == 2 && gEditKeyboard->mAddCharEnabled == 0)) {
@@ -320,7 +320,7 @@ void func_ov004_0227e9a8(void) {
     v2 = data_ov004_022af534;
     v3 = 0;
     do {
-        ComputeRectFromOriginAndSize(&v2->mUnk_00, data_ov004_022af51c, &b0);
+        ComputeRectFromOriginAndSize(&v2->mX, data_ov004_022af51c, &b0);
         v14 = IsTouchPressedInRect(&b0);
         if (v14) {
             StartSoundSeq(0);
@@ -342,7 +342,7 @@ void func_ov004_0227eb90(void) {
         return;
     }
     for (i = 0; i < 0x2f; i++) {
-        ComputeRectFromOriginAndSize(&data_ov004_022af564[i].mUnk_00, data_ov004_022af520, &b0);
+        ComputeRectFromOriginAndSize(&data_ov004_022af564[i].mX, data_ov004_022af520, &b0);
         if (func_ov004_02297c48(&b0)) {
             if (gEditKeyboard->mPressedKeyIndex != i) {
                 return;
@@ -357,7 +357,7 @@ void func_ov004_0227eb90(void) {
         }
     }
     for (i = 2; i < 4; i++) {
-        ComputeRectFromOriginAndSize(&data_ov004_022af53c[i].mUnk_00, &data_ov004_022af54c[i].mUnk_00, &b0);
+        ComputeRectFromOriginAndSize(&data_ov004_022af53c[i].mX, &data_ov004_022af54c[i].mWidth, &b0);
         if (func_ov004_02297c48(&b0)) {
             if (gEditKeyboard->mPressedKeyIndex != i + 0x2f) {
                 return;
@@ -372,7 +372,7 @@ void func_ov004_0227eb90(void) {
         }
     }
     for (i = 0; i < 2; i++) {
-        ComputeRectFromOriginAndSize(&data_ov004_022af534[i].mUnk_00, data_ov004_022af51c, &b0);
+        ComputeRectFromOriginAndSize(&data_ov004_022af534[i].mX, data_ov004_022af51c, &b0);
         if (func_ov004_02297c48(&b0)) {
             if (gEditKeyboard->mPressedKeyIndex != i + 0x33) {
                 return;
@@ -383,7 +383,7 @@ void func_ov004_0227eb90(void) {
             return;
         }
     }
-    ComputeRectFromOriginAndSize(&data_ov004_022af53c[0].mUnk_00, &data_ov004_022af54c[0].mUnk_00, &b0);
+    ComputeRectFromOriginAndSize(&data_ov004_022af53c[0].mX, &data_ov004_022af54c[0].mWidth, &b0);
     if (func_ov004_02297c48(&b0)) {
         if (gEditKeyboard->mPressedKeyIndex != 0x2f) {
             return;
@@ -393,7 +393,7 @@ void func_ov004_0227eb90(void) {
         PlaceEditKeyboardCursor();
         return;
     }
-    ComputeRectFromOriginAndSize(&data_ov004_022af53c[1].mUnk_00, &data_ov004_022af54c[1].mUnk_00, &b0);
+    ComputeRectFromOriginAndSize(&data_ov004_022af53c[1].mX, &data_ov004_022af54c[1].mWidth, &b0);
     if (func_ov004_02297c48(&b0)) {
         if (gEditKeyboard->mPressedKeyIndex != 0x30) {
             return;
@@ -404,8 +404,8 @@ void func_ov004_0227eb90(void) {
     }
 }
 
-const struct Unkov004_022af474 data_ov004_022af53c[4] = {{0x4, 0x67}, {0x4, 0x7d}, {0x4, 0x93}, {0xdc, 0x51}};
-const struct Unkov004_022af54c data_ov004_022af54c[4] = {{0x1b, 0x12}, {0x20, 0x12}, {0x28, 0x12}, {0x20, 0x12}};
+const struct ObjectPosition data_ov004_022af53c[4] = {{0x4, 0x67}, {0x4, 0x7d}, {0x4, 0x93}, {0xdc, 0x51}};
+const struct ObjectSize data_ov004_022af54c[4] = {{0x1b, 0x12}, {0x20, 0x12}, {0x28, 0x12}, {0x20, 0x12}};
 
 const u8 gEditKeyboardExtraKeyInputs[5] = {0xff, 0xff, 0x20, 0x80, 0x0};
 
@@ -438,7 +438,7 @@ void func_ov004_0227eed8(void) {
 
     if (IsTouchDownInRect(&data_ov004_022aff10)) {
         for (i = 0; i < 0x2f; i++) {
-            ComputeRectFromOriginAndSize(&data_ov004_022af564[i].mUnk_00, data_ov004_022af520, &b0);
+            ComputeRectFromOriginAndSize(&data_ov004_022af564[i].mX, data_ov004_022af520, &b0);
             if (IsTouchDownInRect(&b0)) {
                 if (gEditKeyboard->mPressedKeyIndex != i) {
                     goto l1;
@@ -448,7 +448,7 @@ void func_ov004_0227eed8(void) {
             }
         }
         for (i = 2; i < 4; i++) {
-            ComputeRectFromOriginAndSize(&data_ov004_022af53c[i].mUnk_00, &data_ov004_022af54c[i].mUnk_00, &b0);
+            ComputeRectFromOriginAndSize(&data_ov004_022af53c[i].mX, &data_ov004_022af54c[i].mWidth, &b0);
             if (IsTouchDownInRect(&b0)) {
                 if (gEditKeyboard->mPressedKeyIndex != i + 0x2f) {
                     goto l1;
@@ -471,7 +471,7 @@ void func_ov004_0227eed8(void) {
             }
         }
         for (i = 0; i < 2; i++) {
-            ComputeRectFromOriginAndSize(&data_ov004_022af534[i].mUnk_00, data_ov004_022af51c, &b0);
+            ComputeRectFromOriginAndSize(&data_ov004_022af534[i].mX, data_ov004_022af51c, &b0);
             if (IsTouchDownInRect(&b0)) {
                 if (gEditKeyboard->mPressedKeyIndex != i + 0x33) {
                     goto l1;
@@ -585,7 +585,7 @@ void UpdateEditKeyboardPad(void) {
     }
 }
 
-const struct Unkov004_022af474 data_ov004_022af564[47] = {
+const struct ObjectPosition data_ov004_022af564[47] = {
     {4, 81},    {22, 81},   {40, 81},   {58, 81},   {76, 81},   {94, 81},   {112, 81},  {130, 81},
     {148, 81},  {166, 81},  {184, 81},  {202, 81},  {32, 103},  {50, 103},  {68, 103},  {86, 103},
     {104, 103}, {122, 103}, {140, 103}, {158, 103}, {176, 103}, {194, 103}, {212, 103}, {230, 103},
@@ -622,19 +622,19 @@ void func_ov004_0227f360(u32 a0, s32 a1, u32 a2) {
 
     j = k;
     for (i = 0; i < b18.mUnk_00[a1]; i++, j++) {
-        func_ov004_0227f360_inline3(j, data_ov004_022af564[j].mUnk_00, a2);
+        func_ov004_0227f360_inline3(j, data_ov004_022af564[j].mX, a2);
     }
     if (a1 < 4) {
-        func_ov004_022970f0((struct Unkov004_02296af4Y *) gEditKeyboard->mRowTexts[a0][a1],
-                            data_ov004_022af564[k].mUnk_00, a2, (OamRange *) gEditKeyboard->mRowTextRanges[a1], 2);
+        func_ov004_022970f0((struct ObjTextCanvas *) gEditKeyboard->mRowTexts[a0][a1], data_ov004_022af564[k].mX, a2,
+                            (OamRange *) gEditKeyboard->mRowTextRanges[a1], 2);
     }
     j = FX_ModS32(a1 + 3, 4);
     for (i = 0; i < b13.mUnk_00[a1]; i++) {
-        func_ov004_0227f360_inline4(j, data_ov004_022af53c[j].mUnk_00, a2);
+        func_ov004_0227f360_inline4(j, data_ov004_022af53c[j].mX, a2);
     }
     for (i = 0; i < b8.mUnk_00[a1]; i++) {
         func_ov004_02296150(gEditKeyboard->mRow4Keys[i], -1, 0, 0);
-        func_ov004_02296274(gEditKeyboard->mRow4Keys[i], -1, data_ov004_022af534[i].mUnk_00, a2);
+        func_ov004_02296274(gEditKeyboard->mRow4Keys[i], -1, data_ov004_022af534[i].mX, a2);
     }
 }
 
@@ -647,7 +647,7 @@ void func_ov004_0227f5dc(int a0) {
     v2 = 0;
     gEditKeyboard->mPage = a0;
     for (v3 = 0; v3 < 4; v3++) {
-        func_ov004_0227f360(a0, v3, data_ov004_022af564[v3 * 0xc].mUnk_02);
+        func_ov004_0227f360(a0, v3, data_ov004_022af564[v3 * 0xc].mY);
     }
     if (a0 == 2) {
         v1 = 1;
@@ -943,7 +943,7 @@ void func_ov004_0227fe90(TaskEntry *a0, void *a1) {
     func_ov004_0229895c(0, a0);
     for (v1 = 0; v1 < 3; v1++) {
         for (v2 = 0; v2 < 4; v2++) {
-            func_ov004_02296bd0((struct Unkov004_02296af4Y *) gEditKeyboard->mRowTexts[v1][v2]);
+            func_ov004_02296bd0((struct ObjTextCanvas *) gEditKeyboard->mRowTexts[v1][v2]);
             if (v1 == 0) {
                 func_ov004_022960bc((OamRange *) gEditKeyboard->mRowTextRanges[v2]);
             }

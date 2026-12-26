@@ -47,7 +47,7 @@ void func_ov004_02284c34(void);
 #include "types.h"
 
 struct Unkov004_02281f1c;
-struct Unkov004_022f1a04;
+struct Jb5MoveState;
 
 typedef struct Unkov004_02281f1c {
     /* 0 */ u8 pad_00[0x1];
@@ -55,16 +55,16 @@ typedef struct Unkov004_02281f1c {
     /* 2 */ u16 mUnk_02[10];
 } Unkov004_02281f1c;
 
-typedef struct Unkov004_022f1a04 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-} Unkov004_022f1a04;
+typedef struct Jb5MoveState {
+    /* 0 */ u8 mChildWaitEvent;
+    /* 1 */ u8 mShowNext;
+} Jb5MoveState;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-extern struct Unkov004_022f1a04 data_ov004_022f1a04;
+extern struct Jb5MoveState data_ov004_022f1a04;
 extern u8 gChildWaitResult;
 
 void func_ov004_02284c54(void);

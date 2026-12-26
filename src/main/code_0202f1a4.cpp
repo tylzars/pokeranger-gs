@@ -118,8 +118,8 @@ struct Unk02023088_12 {
 static inline u16 func_0202f304_inline(u16 a0) {
     u32 v1;
 
-    v1 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-    data_020c20bc.mUnk_00 = v1;
+    v1 = data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement;
+    data_020c20bc.mValue = v1;
     if (a0 == 0) {
         return v1 >> 0x10;
     }

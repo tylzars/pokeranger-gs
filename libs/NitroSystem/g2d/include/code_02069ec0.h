@@ -36,7 +36,7 @@ typedef struct AnimBank {
     /* 08 */ NNSG2dAnimFrameData *mPFrameArrayHead;
     /* 0c */ NNSG2dAnimDataSRT *mPAnimContents;
     /* 10 */ void *mUnk_10;
-    /* 14 */ void *mUnk_14;
+    /* 14 */ void *mExtendedData;
 } AnimBank;
 
 struct NNSG2dAnimDataSRT {
@@ -66,7 +66,7 @@ typedef struct NNSG2dCellDataBank {
     /* 08 */ u32 mMappingMode;
     /* 0c */ NNSG2dVramTransferData *mPVramTransferData;
     /* 10 */ u8 pad_10[0x4];
-    /* 14 */ u32 mUnk_14;
+    /* 14 */ u32 mExtendedData;
 } NNSG2dCellDataBank;
 
 typedef struct NNSG2dCellOAMAttrData {

@@ -17,22 +17,22 @@
 
 void func_02070b0c(NNSSndStrmPlayer *a0, s32 a1) {
     if (!NNS_SndArcGetFileAddress(a1)) {
-        a0->mUnk_164 = func_02070b8c;
-        a0->mUnk_168 = func_02070c00;
-        a0->mUnk_16c = func_02070c10;
-        a0->mUnk_170 = func_02070c48;
+        a0->mOpenFunc = func_02070b8c;
+        a0->mCloseFunc = func_02070c00;
+        a0->mReadFunc = func_02070c10;
+        a0->mStopFunc = func_02070c48;
     } else {
-        a0->mUnk_164 = func_02070c58;
-        a0->mUnk_168 = func_02070c80;
-        a0->mUnk_16c = func_02070c84;
-        a0->mUnk_170 = func_02070ca0;
+        a0->mOpenFunc = func_02070c58;
+        a0->mCloseFunc = func_02070c80;
+        a0->mReadFunc = func_02070c84;
+        a0->mStopFunc = func_02070ca0;
     }
 }
 
 s32 func_02070b8c(NNSSndStrmPlayer *a0, u32 a1) {
     FSFileID b0;
 
-    if (func_0206e30c(a1, a0->mUnk_a8, 0x40, 0) != 0x40) {
+    if (func_0206e30c(a1, a0->mHeader, 0x40, 0) != 0x40) {
         return 0;
     }
     func_0206e3d4(&b0);
@@ -58,7 +58,7 @@ void func_02070c48(NNSSndStrmPlayer *a0) {
 
 s32 func_02070c58(NNSSndStrmPlayer *a0, u32 a1) {
     a0->mUnk_a4 = (u32) NNS_SndArcGetFileAddress(a1);
-    MI_CpuCopy8((void *) a0->mUnk_a4, a0->mUnk_a8, 0x40);
+    MI_CpuCopy8((void *) a0->mUnk_a4, a0->mHeader, 0x40);
     return 1;
 }
 
@@ -72,21 +72,21 @@ u32 func_02070c84(NNSSndStrmPlayer *a0, void *a1, u32 a2, u32 a3) {
 void func_02070ca0(NNSSndStrmPlayer *a0) {}
 
 void func_02070ca4(void *a0) {
-    Unk0206fe40 *v1 = (Unk0206fe40 *) a0;
+    NNSSndStrmThread *v1 = (NNSSndStrmThread *) a0;
     struct Unk0206ff10Y *v2;
 
     while (TRUE) {
-        OS_SleepThread(&v1->mUnk_4c0);
+        OS_SleepThread(&v1->mThreadQueue);
         while (TRUE) {
-            OS_LockMutex(&v1->mUnk_4c8);
-            v2 = (struct Unk0206ff10Y *) func_0206ff10((struct Unk02068134_3 *) &v1->mUnk_4e0);
+            OS_LockMutex(&v1->mLoadMutex);
+            v2 = (struct Unk0206ff10Y *) func_0206ff10((struct Unk02068134_3 *) &v1->mCommandList);
             if (!v2) {
-                OS_UnlockMutex(&v1->mUnk_4c8);
+                OS_UnlockMutex(&v1->mLoadMutex);
                 break;
             }
             func_020702e4((struct Unk020702e4 *) v2);
             FreeCommandBuffer((LoadCommand *) v2);
-            OS_UnlockMutex(&v1->mUnk_4c8);
+            OS_UnlockMutex(&v1->mLoadMutex);
         }
     }
 }

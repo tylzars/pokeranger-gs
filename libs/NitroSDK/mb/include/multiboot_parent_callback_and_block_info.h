@@ -35,12 +35,12 @@ typedef struct Unk02087554D {
 } Unk02087554D;
 
 typedef struct Unk02089030 {
-    /* 000 */ u32 mUnk_000;
-    /* 004 */ u32 mUnk_004;
+    /* 000 */ u32 mArm9EntryAddr;
+    /* 004 */ u32 mArm7EntryAddr;
     /* 008 */ u8 mUnk_008[4];
-    /* 00c */ MbSegmentInfo mUnk_00c[3];
-    /* 03c */ u8 mUnk_03c[136];
-    /* 0c4 */ u8 mUnk_0c4[32];
+    /* 00c */ MbSegmentInfo mSeg[3];
+    /* 03c */ u8 mAuthCode[136];
+    /* 0c4 */ u8 mReserved[32];
     /* 0e4 */ u8 mUnk_0e4[1203];
     /* 597 */ u8 mUnk_597;
     /* 598 */ u8 mUnk_598;

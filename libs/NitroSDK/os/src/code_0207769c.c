@@ -4,7 +4,7 @@
 void func_0207769c(OSThread *a0) {
     OSAlarm *v1;
 
-    v1 = a0->mUnk_a4[3];
+    v1 = a0->mSpecific[3];
     if (v1 == 0) {
         return;
     }

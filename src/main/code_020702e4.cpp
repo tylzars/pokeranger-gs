@@ -17,14 +17,14 @@ const s16 data_0209ca90[90] = {
     0xe4c,  0xfba,  0x114c, 0x1307, 0x14ee, 0x1706, 0x1954, 0x1bdc, 0x1ea5, 0x21b6, 0x2515, 0x28ca, 0x2cdf,
     0x315b, 0x364b, 0x3bb9, 0x41b2, 0x4844, 0x4f7e, 0x5771, 0x602f, 0x69ce, 0x7462, 0x7fff, 0};
 
-static inline s16 func_020702e4_inline(struct Unk020702e4C *v1, u32 v2) {
+static inline s16 func_020702e4_inline(struct DecoderState *v1, u32 v2) {
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
 
-    v4 = v1->mUnk_00;
-    v5 = v1->mUnk_02;
+    v4 = v1->mSample;
+    v5 = v1->mStepIndex;
     v3 = data_0209ca90[v5];
     v6 = v3 >> 3;
     if (v2 & 4) {
@@ -53,8 +53,8 @@ static inline s16 func_020702e4_inline(struct Unk020702e4C *v1, u32 v2) {
     } else if (v5 > 88) {
         v5 = 88;
     }
-    v1->mUnk_00 = v4;
-    v1->mUnk_02 = v5;
+    v1->mSample = v4;
+    v1->mStepIndex = v5;
     return v4;
 }
 
@@ -74,32 +74,32 @@ void func_020702e4(struct Unk020702e4 *v1) {
     u32 v13;
     u32 v14;
 
-    v2 = v1->mUnk_08;
+    v2 = v1->mPlayer;
     if (v2->mUnk_110_5) {
-        if (v2->mUnk_114 > 0) {
-            (*(u32 *) &v2->mUnk_114)--;
+        if (v2->mFinishCounter > 0) {
+            (*(u32 *) &v2->mFinishCounter)--;
         }
     }
-    v5 = v1->mUnk_2c;
+    v5 = v1->mLength;
     v4 = 0;
     while (v5 != 0) {
         if (v2->mUnk_110_5) {
-            for (i = 0; i < v1->mUnk_10; i++) {
-                MI_CpuFill8((u8 *) v1->mUnk_14[i] + v4, 0, v5);
+            for (i = 0; i < v1->mChannelCount; i++) {
+                MI_CpuFill8((u8 *) v1->mBuffers[i] + v4, 0, v5);
             }
             break;
         }
-        v12 = v2->mUnk_160 / v2->mUnk_0dc;
-        if (v12 < v2->mUnk_0d4 - 1) {
-            v6 = v2->mUnk_0d8;
-            v13 = v2->mUnk_0dc;
+        v12 = v2->mPlayPosition / v2->mBlockSamples;
+        if (v12 < v2->mBlockCount - 1) {
+            v6 = v2->mBlockSize;
+            v13 = v2->mBlockSamples;
         } else {
-            v6 = v2->mUnk_0e0;
-            v13 = v2->mUnk_0e4;
+            v6 = v2->mLastBlockSize;
+            v13 = v2->mLastBlockSamples;
         }
-        v7 = v2->mUnk_160 - v12 * v2->mUnk_0dc;
+        v7 = v2->mPlayPosition - v12 * v2->mBlockSamples;
         v9 = v5;
-        if (v2->mUnk_0c0 != 0) {
+        if (v2->mSampleFormat != 0) {
             v9 = v5 >> 1;
         }
         if (v2->mUnk_110_4) {
@@ -113,8 +113,8 @@ void func_020702e4(struct Unk020702e4 *v1) {
         v3 = 0;
         if (v7 + v9 >= v13) {
             v9 = v13 - v7;
-            if (v12 >= v2->mUnk_0d4 - 1) {
-                if (v2->mUnk_0c1 != 0) {
+            if (v12 >= v2->mBlockCount - 1) {
+                if (v2->mLoopFlag != 0) {
                     v3 = 1;
                 } else {
                     v2->mUnk_110_5 = 1;
@@ -123,7 +123,7 @@ void func_020702e4(struct Unk020702e4 *v1) {
         }
         v14 = v7;
         v10 = v9;
-        switch (v2->mUnk_0c0) {
+        switch (v2->mSampleFormat) {
             case 0:
                 v11 = v9;
                 break;
@@ -143,33 +143,33 @@ void func_020702e4(struct Unk020702e4 *v1) {
                 v10 = v10 << 1;
                 break;
         }
-        v8 = v2->mUnk_0c2 * (v12 * v2->mUnk_0d8) + v14;
-        v8 += v2->mUnk_0d0;
-        for (i = 0; i < v1->mUnk_10; i++) {
-            struct Unk020702e4C *v15 = &v2->mUnk_0f8[i];
-            u8 *v16 = (u8 *) v1->mUnk_14[i] + v4;
+        v8 = v2->mChannelCount * (v12 * v2->mBlockSize) + v14;
+        v8 += v2->mDataOffset;
+        for (i = 0; i < v1->mChannelCount; i++) {
+            struct DecoderState *v15 = &v2->mDecoderState[i];
+            u8 *v16 = (u8 *) v1->mBuffers[i] + v4;
             s16 *v17 = (s16 *) v16;
 
-            if (i < v2->mUnk_0c2) {
+            if (i < v2->mChannelCount) {
                 u32 v18;
                 u32 v19 = v7 + v9;
-                if (v2->mUnk_0c0 == 2) {
+                if (v2->mSampleFormat == 2) {
                     OS_LockMutex(&data_020c5648);
-                    v16 = data_020c5630.mUnk_08;
+                    v16 = data_020c5630.mDecodeBuffer;
                 }
-                v18 = v2->mUnk_16c(v2, v16, v11, v8 + i * v6);
+                v18 = v2->mReadFunc(v2, v16, v11, v8 + i * v6);
                 if (v18 != v11) {
                     v10 = 0;
                     v9 = 0;
                     v3 = 0;
                     v2->mUnk_110_5 = 1;
-                    if (v2->mUnk_0c0 == 2) {
+                    if (v2->mSampleFormat == 2) {
                         OS_UnlockMutex(&data_020c5648);
                     }
                     break;
                 }
-                if (v2->mUnk_0c0 == 2) {
-                    u8 *v20 = data_020c5630.mUnk_08;
+                if (v2->mSampleFormat == 2) {
+                    u8 *v20 = data_020c5630.mDecodeBuffer;
                     u8 *v21 = v20;
                     u32 v22;
                     if (v7 == 0) {
@@ -197,35 +197,35 @@ void func_020702e4(struct Unk020702e4 *v1) {
             } else if (v2->mUnk_110_6) {
                 MI_CpuFill8(v16, 0, v10);
             } else {
-                MI_CpuCopy8((u8 *) v1->mUnk_14[0] + v4, v16, v10);
+                MI_CpuCopy8((u8 *) v1->mBuffers[0] + v4, v16, v10);
             }
         }
         if (v2->mUnk_110_4) {
             v2->mUnk_110_4 = 0;
         } else {
             if (v3 != 0) {
-                v2->mUnk_160 = v2->mUnk_0c8;
+                v2->mPlayPosition = v2->mLoopStart;
             } else {
-                v2->mUnk_160 = v2->mUnk_160 + v9;
+                v2->mPlayPosition = v2->mPlayPosition + v9;
             }
             v4 = v4 + v10;
             v5 = v5 - v10;
             if (v2->mUnk_110_5) {
-                if (v2->mUnk_13c != 0) {
+                if (v2->mNextStrmCallback != 0) {
                     func_020701a0((NNSSndStrmPlayer *) v2);
                 }
             }
         }
     }
-    if (v2->mUnk_134 != 0) {
-        v2->mUnk_134(v1->mUnk_0c, v1->mUnk_10, v1->mUnk_14, v1->mUnk_2c,
-                     v2->mUnk_0c0 == 0 ? UNK_0205F2FC_E_0 : UNK_0205F2FC_E_1, v2->mUnk_138);
+    if (v2->mDataCallback != 0) {
+        v2->mDataCallback(v1->mStatus, v1->mChannelCount, v1->mBuffers, v1->mLength,
+                          v2->mSampleFormat == 0 ? UNK_0205F2FC_E_0 : UNK_0205F2FC_E_1, v2->mDataCallbackArg);
     }
-    for (i = 0; i < v1->mUnk_10; i++) {
-        DC_FlushRange(v1->mUnk_14[i], v1->mUnk_2c);
+    for (i = 0; i < v1->mChannelCount; i++) {
+        DC_FlushRange(v1->mBuffers[i], v1->mLength);
     }
-    if (v1->mUnk_0c == 0) {
-        v2->mUnk_118 = 1;
+    if (v1->mStatus == 0) {
+        v2->mPrepareFlag = 1;
     }
 }
 

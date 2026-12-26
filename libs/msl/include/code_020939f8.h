@@ -3,9 +3,9 @@
 #include "types.h"
 
 typedef struct Unk020952a0D {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+    /* 00 */ u32 mFunction;
+    /* 04 */ u32 mSizeFlags;
+    /* 08 */ u32 mData;
 } Unk020952a0D;
 
 #ifdef __cplusplus

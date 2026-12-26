@@ -5,18 +5,18 @@
 #include "code_022758f0.h"
 
 void func_ov027_020e9d28(s32 a0, s32 a1) {
-    data_ov027_020eadd8.mUnk_08 = 1;
+    data_ov027_020eadd8.mRequestDone = 1;
     if (a1 != 0) {
-        data_ov027_020eadd8.mUnk_00 = 1;
+        data_ov027_020eadd8.mError = 1;
     }
 }
 
 void func_ov027_020e9d44(void) {
-    data_ov027_020eadd8.mUnk_04 = 1;
+    data_ov027_020eadd8.mEndDone = 1;
 }
 
 s32 func_ov027_020e9d58(void) {
-    return data_ov027_020eadd8.mUnk_08;
+    return data_ov027_020eadd8.mRequestDone;
 }
 
 void UnkStruct_ov027_020e8de0::func_ov027_020e9d68() {
@@ -52,7 +52,7 @@ BOOL UnkStruct_ov027_020e8de0::func_ov027_020e9dc4() {
     u8 b4[4];
     s32 b0;
 
-    if (data_ov027_020eadd8.mUnk_00 != 0) {
+    if (data_ov027_020eadd8.mError != 0) {
         return 1;
     }
     if (func_ov004_02276300() != 0) {

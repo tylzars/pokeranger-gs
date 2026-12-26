@@ -31,7 +31,7 @@ u8 data_ov003_0211cd98[5] = "init";
 u8 data_ov003_0211cda0[5] = "main";
 u8 data_ov003_0211ce70[5] = "main";
 
-class UnkStruct_02065970;
+class ScriptRunner;
 
 extern "C" s32 func_02065a80(void *a0, s32 a1);
 
@@ -42,7 +42,7 @@ void func_ov003_02105720(u8 *a0) {
 }
 
 void func_ov003_0210576c(u8 *a0, s8 *a1) {
-    ((UnkStruct_02065970 *) ((a0 + 0x30)))->func_02065970();
+    ((ScriptRunner *) ((a0 + 0x30)))->func_02065970();
     func_020667e0((void *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) a0), a1);
 }
 

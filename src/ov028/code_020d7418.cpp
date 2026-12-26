@@ -125,7 +125,7 @@ void CDemoLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-class UnkStruct_02065970;
+class ScriptRunner;
 
 void func_ov028_020d76f0(struct Unkov028_020d76f0 *a0, s32 a1, s32 a2, s32 a3) {
     s32 *v1;
@@ -206,7 +206,7 @@ void func_ov028_020d78c4(s32 a0) {
 }
 
 void func_ov028_020d78e0(s32 a0, s8 *a1) {
-    ((UnkStruct_02065970 *) ((a0 + 0x30)))->func_02065970();
+    ((ScriptRunner *) ((a0 + 0x30)))->func_02065970();
     func_020667e0((void *) (a0 + 0x30), (struct Unk02021700B *) func_02021700((CScriptData *) a0), a1);
 }
 
@@ -226,7 +226,7 @@ s32 func_ov028_020d795c(struct Unkov028_020d795c *a0) {
     if (v1 == 0) {
         return 0;
     }
-    v2 = ((UnkStruct_02065970 *) a0->mUnk_30)->func_02065a80(0xfffff);
+    v2 = ((ScriptRunner *) a0->mUnk_30)->func_02065a80(0xfffff);
     a0->mUnk_454 = v2;
     return v2;
 }

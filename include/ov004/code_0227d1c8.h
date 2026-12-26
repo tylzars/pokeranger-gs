@@ -7,10 +7,10 @@
 
 struct Unkov004_02296dfc;
 struct Unkov004_022970dc;
-struct Unkov004_022af474;
+struct ObjectPosition;
 struct Unkov004_022af47c;
 struct Unkov004_022af48a;
-struct Unkov004_022f1948;
+struct SlideButtons;
 
 typedef struct Unkov004_02296dfc {
     /* 00 */ u8 pad_00[0x14];
@@ -36,10 +36,10 @@ typedef struct Unkov004_022970dc {
 }
 #endif
 
-typedef struct Unkov004_022af474 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-} Unkov004_022af474;
+typedef struct ObjectPosition {
+    /* 0 */ u16 mX;
+    /* 2 */ u16 mY;
+} ObjectPosition;
 
 typedef struct Unkov004_022af47c {
     /* 0 */ u8 mUnk_00[2];
@@ -49,28 +49,28 @@ typedef struct Unkov004_022af48a {
     /* 0 */ u8 mUnk_00[2];
 } Unkov004_022af48a;
 
-typedef struct Unkov004_022f1948 {
-    /* 00 */ OamRange *mUnk_00[2];
-    /* 08 */ OamRange *mUnk_08;
-    /* 0c */ TaskEntry *mUnk_0c;
-    /* 10 */ TaskEntry *mUnk_10;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ s8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 mUnk_19;
-} Unkov004_022f1948;
+typedef struct SlideButtons {
+    /* 00 */ OamRange *mButtons[2];
+    /* 08 */ OamRange *mSlideRange;
+    /* 0c */ TaskEntry *mStepTask;
+    /* 10 */ TaskEntry *mResetTask;
+    /* 14 */ u16 mStepFrames;
+    /* 16 */ s8 mButtonResult;
+    /* 17 */ u8 mKind;
+    /* 18 */ u8 mTouchDisabled;
+    /* 19 */ u8 mSlidingOut;
+} SlideButtons;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 extern const u16 data_ov004_022af470[];
-extern const struct Unkov004_022af474 data_ov004_022af474[2];
+extern const struct ObjectPosition data_ov004_022af474[2];
 extern const struct Unkov004_022af47c data_ov004_022af47c[];
 extern const struct Unkov004_022af48a data_ov004_022af48a[];
 extern const u8 data_ov004_022af498[];
-extern struct Unkov004_022f1948 *data_ov004_022f1948;
+extern struct SlideButtons *data_ov004_022f1948;
 extern MessageFile *data_ov004_022f19d8;
 extern u8 gSubScreenMessageShown;
 
@@ -97,7 +97,7 @@ s32 func_ov004_0227da28(s32 a0, s32 a1, s32 a2);
 }
 #endif
 
-struct Unkov004_022f1944B;
+struct AnimatedIcon;
 
 #ifdef __cplusplus
 extern "C" {
@@ -107,19 +107,19 @@ extern "C" {
 }
 #endif
 
-typedef struct Unkov004_022f1944B {
-    /* 0 */ TaskEntry *mUnk_00;
-    /* 4 */ OamEntry *mUnk_04;
-    /* 8 */ u8 mUnk_08;
-    /* 9 */ u8 mUnk_09;
-} Unkov004_022f1944B;
+typedef struct AnimatedIcon {
+    /* 0 */ TaskEntry *mTask;
+    /* 4 */ OamEntry *mOamEntry;
+    /* 8 */ u8 mPaletteIndex;
+    /* 9 */ u8 mStepFrames;
+} AnimatedIcon;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 extern const u8 data_ov004_022af468[];
-extern struct Unkov004_022f1944B *data_ov004_022f1944;
+extern struct AnimatedIcon *data_ov004_022f1944;
 
 TaskEntry *func_ov004_0227d1c8(s32 a0);
 

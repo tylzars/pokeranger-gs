@@ -1,6 +1,6 @@
 #include "os_reset.h"
 
-struct Unk02078f40 sResetState;
+struct OSResetState sResetState;
 
 void func_020793c0(void);
 void func_0207b828(void);
@@ -15,10 +15,10 @@ void OS_WaitVBlankIntr(void) {
 }
 
 void OS_InitReset(void) {
-    if (sResetState.mUnk_02 != 0) {
+    if (sResetState.mIsInitReset != 0) {
         return;
     }
-    sResetState.mUnk_02 = 1;
+    sResetState.mIsInitReset = 1;
     func_0207b828();
     while (!PXI_IsCallbackReady(12, 1)) {
     }
@@ -27,7 +27,7 @@ void OS_InitReset(void) {
 
 void ResetFifoReceive(int tag, u32 data, BOOL err) {
     if ((((data & 0x7f00) << 8) >> 16) == 0x10) {
-        sResetState.mUnk_00 = 1;
+        sResetState.mIsResetOccurred = 1;
     } else {
         func_020793c0();
     }

@@ -44,7 +44,7 @@ s32 func_02005188(struct Unk02004304 *a0) {
             if (a0->mUnk_00->func_v6(0) == 0) {
                 break;
             }
-            if (a0->mUnk_00->mUnk_0c == 0) {
+            if (a0->mUnk_00->mResultCode == 0) {
                 u32 c;
                 if (func_020050fc(a0) != 0) {
                     if (func_0200516c(a0, a0->mUnk_3c, 0x18, a0->mUnk_54) != 0) {
@@ -93,7 +93,7 @@ s32 func_02005188(struct Unk02004304 *a0) {
             if (a0->mUnk_00->func_v6(0) == 0) {
                 break;
             }
-            if (a0->mUnk_00->mUnk_0c == 0) {
+            if (a0->mUnk_00->mResultCode == 0) {
                 a0->mUnk_58 = 7;
                 a0->mUnk_68 = 0;
             } else {
@@ -121,7 +121,7 @@ s32 func_02005188(struct Unk02004304 *a0) {
             if (a0->mUnk_00->func_v6(0) == 0) {
                 break;
             }
-            if (a0->mUnk_00->mUnk_0c == 0) {
+            if (a0->mUnk_00->mResultCode == 0) {
                 a0->mUnk_58 = 11;
                 a0->mUnk_68 = 0;
             } else {
@@ -197,13 +197,13 @@ s32 CBackup::func_v4(s32 a1, u8 *a2, s32 a3, s32 a4) {
     s32 v4;
 
     mUnk_10 = 0;
-    if (mUnk_04 == 0 && func_v2() == 0) {
+    if (mIsOpen == 0 && func_v2() == 0) {
         return 0;
     }
     func_02083aa8();
     CARD_GetBackupTotalSize();
     mUnk_10 = a4;
-    func_020833d8((u16) mUnk_08);
+    func_020833d8((u16) mLockId);
     v1 = (func_02083a6c() & 0xff) == 1;
     if (v1 != 0) {
         CARDi_RequestStreamCommand((u32) p2, (u8 *) a1, (u32) a3, (CARDCallback) func_020059fc, (void *) this, (u32) 1,
@@ -216,7 +216,7 @@ s32 CBackup::func_v4(s32 a1, u8 *a2, s32 a3, s32 a4) {
         }
     }
     v3 = CARD_GetResultCode();
-    mUnk_0c = v3;
+    mResultCode = v3;
     if (v3 != 0) {
         v4 = 0;
     } else {
@@ -234,13 +234,13 @@ s32 CBackup::func_v5(s32 a1, u8 *a2, s32 a3, s32 a4) {
     s32 v4;
 
     mUnk_10 = 0;
-    if (mUnk_04 == 0 && func_v2() == 0) {
+    if (mIsOpen == 0 && func_v2() == 0) {
         return 0;
     }
     func_02083aa8();
     CARD_GetBackupTotalSize();
     mUnk_10 = a4;
-    func_020833d8((u16) mUnk_08);
+    func_020833d8((u16) mLockId);
     v1 = (func_02083a6c() & 0xff) == 1;
     if (v1 != 0) {
         CARDi_RequestStreamCommand((u32) a1, (u8 *) p2, (u32) a3, (CARDCallback) func_020059fc, (void *) this, (u32) 1,
@@ -253,7 +253,7 @@ s32 CBackup::func_v5(s32 a1, u8 *a2, s32 a3, s32 a4) {
         }
     }
     v3 = CARD_GetResultCode();
-    mUnk_0c = v3;
+    mResultCode = v3;
     if (v3 != 0) {
         v4 = 0;
     } else {

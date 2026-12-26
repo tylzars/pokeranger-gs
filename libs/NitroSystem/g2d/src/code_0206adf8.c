@@ -4,14 +4,13 @@
 #include "code_0206adf8.h"
 
 struct Unk0206aef0 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
+    /* 00 */ u8 mWidthShift;
+    /* 01 */ u8 mHeightShift;
 };
 
 struct Unk0209ca40 {
-    /* 00 */ s32 mUnk_00[4];
+    /* 00 */ s32 mShape[4];
 };
-
 
 const struct Unk0209ca20 data_0209ca20[4][4] = {{{0, 0}, {1, 0}, {2, 0}, {2, 0}},
                                                 {{0, 1}, {1, 1}, {2, 1}, {2, 1}},
@@ -83,11 +82,11 @@ s32 func_0206adf8(u32 a0, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
             w = 31 - func_0206adf8_inline(a3);
         }
         p = &data_0209ca20[w][h];
-        a4 = w = p->mUnk_00;
-        a5 = h = p->mUnk_01;
+        a4 = w = p->mWidthShift;
+        a5 = h = p->mHeightShift;
     }
 }
 
 s32 func_0206aef0(struct Unk0206aef0 *a0) {
-    return data_0209ca40[a0->mUnk_01].mUnk_00[a0->mUnk_00];
+    return data_0209ca40[a0->mHeightShift].mShape[a0->mWidthShift];
 }

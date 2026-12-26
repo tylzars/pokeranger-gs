@@ -194,12 +194,12 @@ void func_02094020(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
 
                 s = ReadSignedVariableLengthValue(p + 1, &b0);
-                Unk02094020 *q = (Unk02094020 *) (a->mFramePointer + b0);
-                if (q->mUnk_08 != NULL) {
-                    if (a->mObject == q->mUnk_00) {
-                        a->mDestructor = q->mUnk_08;
+                CatchRecord *q = (CatchRecord *) (a->mFramePointer + b0);
+                if (q->mDestructor != NULL) {
+                    if (a->mObject == q->mObject) {
+                        a->mDestructor = q->mDestructor;
                     } else {
-                        q->mUnk_08(q->mUnk_00, -1);
+                        q->mDestructor(q->mObject, -1);
                     }
                 }
                 b->mAction = s;

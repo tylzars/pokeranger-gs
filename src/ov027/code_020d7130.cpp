@@ -227,7 +227,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7534() {
     struct Unkov027_020d7534V params = data_ov027_020e9fcc;
     params.mUnk_04 = digits;
     params.mUnk_08 = name;
-    func_ov027_020d9b6c((struct Unkov027_020d9b6cZ *) &params, (void *) mUnk_28);
+    func_ov027_020d9b6c((struct LinkParams *) &params, (void *) mUnk_28);
 }
 
 void func_ov027_020d7658(u32 a0, s32 *a1, s32 *a2) {

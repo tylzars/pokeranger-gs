@@ -6,8 +6,8 @@
 #include "types.h"
 #include "code_02085554.h"
 
-struct Unkov004_022779cc;
-struct Unkov004_02278e54;
+struct EssidMelcoRequest;
+struct EssidEntryList;
 struct Unkov004_022f03c0;
 
 #ifdef __cplusplus
@@ -29,7 +29,7 @@ typedef struct Unkov004_022f03c0 {
 
 extern const u8 WCM_Bssid_Any[];
 extern const u8 WCM_Essid_Any[];
-extern struct Unkov004_02278e54 *data_ov004_022ef484;
+extern struct EssidEntryList *data_ov004_022ef484;
 extern void *data_ov004_022f0270[];
 extern WMBssDesc data_ov004_022f02a0;
 extern WCMWepDesc data_ov004_022f0360;
@@ -40,8 +40,8 @@ extern u8 data_ov004_022f03f0[];
 s32 func_ov004_02278e8c(void *(*a0)(u32), void (*a1)(void *));
 s32 func_ov004_02278f50(void);
 s32 func_ov004_02278fe8(void);
-s32 func_ov004_02279020(struct Unkov004_02278e54 **a0);
-s32 func_ov004_02279198(struct Unkov004_022779cc *a0, struct Unkov004_02278e54 *a1);
+s32 func_ov004_02279020(struct EssidEntryList **a0);
+s32 func_ov004_02279198(struct EssidMelcoRequest *a0, struct EssidEntryList *a1);
 void func_ov004_02279368(s32 a0);
 s32 func_ov004_02279370(s32 a0);
 void func_ov004_02279384(WCMNotice *a0);

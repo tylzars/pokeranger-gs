@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-s32 func_ov004_02271be0(struct Unkov004_02270170 *a0, char *a1);
+s32 func_ov004_02271be0(struct Http *a0, char *a1);
 
 #ifdef __cplusplus
 }

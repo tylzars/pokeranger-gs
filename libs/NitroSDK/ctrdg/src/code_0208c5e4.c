@@ -31,7 +31,7 @@ void CTRDG_Init(void) {
     PXI_SetFifoRecvCallback(0xd, 0);
     PXI_SetFifoRecvCallback(0xd, (PXIFifoCallback) CTRDGi_PulledOutCallback);
     sCtrdgWork.cb = 0;
-    CTRDGi_InitTaskThread((Unk0208c93c *) (&data_020cf640));
+    CTRDGi_InitTaskThread((CTRDGTaskWork *) (&data_020cf640));
     PXI_SetFifoRecvCallback(0x11, (PXIFifoCallback) func_0208c928);
     CTRDG_Enable(0);
 }

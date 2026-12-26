@@ -6,8 +6,8 @@
 struct Unkov004_0229c698_2;
 struct Unkov004_0229c5e8Z;
 struct Unkov004_022ef47c;
-struct Unkov004_02298de8;
-struct Unkov004_0229946c;
+struct HttpRequest;
+struct HttpResponse;
 struct Unkov004_0229cd9c;
 struct Unkov004_022f2974;
 struct Unkov004_022f29a8;
@@ -68,7 +68,7 @@ s32 func_ov004_0229c4e8(struct Unkov004_022f29a8 *a0);
 void func_ov004_0229c9c8(s32 a0, s32 a1);
 s32 func_ov004_0229c5e8(struct Unkov004_022f29a8 *a0, struct Unkov004_022f29a8 *a1);
 void func_ov004_0229c674(u8 *a0);
-void func_ov004_0229c698(s32 a0, struct Unkov004_0229946c *a1, struct Unkov004_0229c698_2 *a2);
+void func_ov004_0229c698(s32 a0, struct HttpResponse *a1, struct Unkov004_0229c698_2 *a2);
 
 #ifdef __cplusplus
 }

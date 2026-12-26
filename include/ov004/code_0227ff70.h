@@ -27,34 +27,34 @@ void AdvanceEditAddrKeyboardSlideOutRow0(TaskEntry *task, void *arg);
 #include "ov004/code_0227d1c8.h"
 
 struct Unkov004_022f1998;
-struct Unkov004_022971ac;
-struct Unkov004_02297854;
-struct Unkov004_02297854C;
+struct TouchPoint;
+struct KeyTouchInput;
+struct TouchBits;
 struct Unkov004_022f19ac;
-struct Unkov004_022f1acc;
+struct InputPowerState;
 
-typedef struct Unkov004_022971ac {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-} Unkov004_022971ac;
+typedef struct TouchPoint {
+    /* 0 */ u16 mX;
+    /* 2 */ u16 mY;
+} TouchPoint;
 
-typedef struct Unkov004_02297854C {
-    /* 0 */ u8 mUnk_00_0 : 1;
+typedef struct TouchBits {
+    /* 0 */ u8 mDown : 1;
     /* 0 */ u8 mUnk_00_1 : 1;
     /* 0 */ u8 mUnk_00_2 : 1;
     /* 0 */ u8 mUnk_00_3 : 1;
-} Unkov004_02297854C;
+} TouchBits;
 
-typedef struct Unkov004_02297854 {
-    /* 00 */ TPData mUnk_00[5];
-    /* 28 */ struct Unkov004_022971ac mUnk_28;
-    /* 2c */ struct Unkov004_022971ac mUnk_2c;
-    /* 30 */ u16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ struct Unkov004_02297854C mUnk_38;
-} Unkov004_02297854;
+typedef struct KeyTouchInput {
+    /* 00 */ TPData mTouchSamples[5];
+    /* 28 */ struct TouchPoint mTouchPoint;
+    /* 2c */ struct TouchPoint mPrevTouchPoint;
+    /* 30 */ u16 mKeysDown;
+    /* 32 */ u16 mKeysPressed;
+    /* 34 */ u16 mKeysPressedOrRepeated;
+    /* 36 */ u16 mKeysReleased;
+    /* 38 */ struct TouchBits mBits;
+} KeyTouchInput;
 
 #ifdef __cplusplus
 extern "C" {
@@ -83,12 +83,12 @@ typedef struct Unkov004_022f19ac {
 }
 #endif
 
-typedef struct Unkov004_022f1acc {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
+typedef struct InputPowerState {
+    /* 0 */ u8 mLcdOff;
+    /* 1 */ u8 mTouchRepeatFrames;
     /* 2 */ u8 pad_02[0x2];
-    /* 4 */ struct Unkov004_02297854 *mUnk_04;
-} Unkov004_022f1acc;
+    /* 4 */ struct KeyTouchInput *mKeyTouchInput;
+} InputPowerState;
 
 #ifdef __cplusplus
 extern "C" {

@@ -281,7 +281,7 @@ void func_ov002_020fb938(CFieldWildPokemon *a0) {
     if (a0->mUnk_864 == 0) {
         return;
     }
-    if (((UnkStruct_02065970 *) a0->mUnk_86c)->func_02065a80(0xfffff) != 2) {
+    if (((ScriptRunner *) a0->mUnk_86c)->func_02065a80(0xfffff) != 2) {
         return;
     }
     v1 = a0->mUnk_ba8;
@@ -317,7 +317,7 @@ void func_ov002_020fb938(CFieldWildPokemon *a0) {
     }
     *--a0->mUnk_870 = (s32) a0;
     func_020667e0((void *) a0->mUnk_86c, v2, (void *) v3);
-    ((UnkStruct_02065970 *) a0->mUnk_86c)->func_02065a80(0xfffff);
+    ((ScriptRunner *) a0->mUnk_86c)->func_02065a80(0xfffff);
 }
 
 s32 func_ov002_020fba30(CFieldWildPokemon *a0) {
@@ -326,13 +326,13 @@ s32 func_ov002_020fba30(CFieldWildPokemon *a0) {
     if (a0->mUnk_864 == 0) {
         return 0;
     }
-    if (((UnkStruct_02065970 *) a0->mUnk_86c)->func_02065a80(0xfffff) == 2) {
+    if (((ScriptRunner *) a0->mUnk_86c)->func_02065a80(0xfffff) == 2) {
         v2 = a0->mUnk_864;
         *--a0->mUnk_870 = (s32) a0;
         if (func_020667e0((void *) a0->mUnk_86c, v2, (void *) "init") == 0) {
             return 0;
         }
-        ((UnkStruct_02065970 *) a0->mUnk_86c)->func_02065a80(0xfffff);
+        ((ScriptRunner *) a0->mUnk_86c)->func_02065a80(0xfffff);
         return 1;
     }
     return 0;
@@ -344,13 +344,13 @@ s32 func_ov002_020fbab8(CFieldWildPokemon *a0) {
     if (a0->mUnk_868 == 0) {
         return 0;
     }
-    if (((UnkStruct_02065970 *) a0->mUnk_86c)->func_02065a80(0xfffff) == 2) {
+    if (((ScriptRunner *) a0->mUnk_86c)->func_02065a80(0xfffff) == 2) {
         v2 = a0->mUnk_868;
         *--a0->mUnk_870 = (s32) a0;
         if (func_020667e0((void *) a0->mUnk_86c, v2, (void *) "init") == 0) {
             return 0;
         }
-        ((UnkStruct_02065970 *) a0->mUnk_86c)->func_02065a80(0xfffff);
+        ((ScriptRunner *) a0->mUnk_86c)->func_02065a80(0xfffff);
         return 1;
     }
     return 0;

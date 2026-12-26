@@ -5,8 +5,8 @@
 #include "code_0207e930.h"
 
 s32 func_0207d9f0(FSOverlayInfo *a0);
-extern Unk0207dcf4 data_020aa084_end[];
-extern Unk0207dcf4 data_020aa084[];
+extern OverlayDigest data_020aa084_end[];
+extern OverlayDigest data_020aa084[];
 void MIi_UncompressBackward(void *bottom);
 extern const u8 data_020a18b4[0x40];
 const u8 data_020a18b4[0x40] = {
@@ -15,17 +15,17 @@ const u8 data_020a18b4[0x40] = {
     0x8f, 0x6d, 0x63, 0x3c, 0xfe, 0x22, 0xca, 0x92, 0x20, 0x88, 0x97, 0x23, 0xd2, 0xcf, 0xae, 0xc2,
     0x32, 0x67, 0x8d, 0xfe, 0xca, 0x83, 0x64, 0x98, 0xac, 0xfd, 0x3e, 0x37, 0x87, 0x46, 0x58, 0x24,
 };
-Unk020a9834 data_020a9834 = {data_020a18b4, sizeof(data_020a18b4)};
+DigestKey data_020a9834 = {data_020a18b4, sizeof(data_020a18b4)};
 
-u32 func_0207dcf4(const Unk0207dcf4 *v1, const u8 *v2, u32 v3) {
+u32 func_0207dcf4(const OverlayDigest *v1, const u8 *v2, u32 v3) {
     u8 d[0x14];
     u8 e[0x40];
     u32 f;
     u32 *g;
 
     MI_CpuFill8(d, 0, sizeof(d));
-    MI_CpuCopy8(data_020a9834.mUnk_00, e, data_020a9834.mUnk_04);
-    func_0207e930((s32) d, (s32) v2, (s32) v3, (s32) e, (s32) data_020a9834.mUnk_04);
+    MI_CpuCopy8(data_020a9834.mBytes, e, data_020a9834.mLength);
+    func_0207e930((s32) d, (s32) v2, (s32) v3, (s32) e, (s32) data_020a9834.mLength);
     f = 0;
     g = d;
     do {

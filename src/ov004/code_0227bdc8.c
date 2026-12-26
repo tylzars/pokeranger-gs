@@ -425,29 +425,29 @@ void func_ov004_0227c184(const u32 *a0, s32 a1, const u8 *a2, u8 *a3) {
     a3[15] = s3;
 }
 
-void func_ov004_0227c540(struct Unkov004_0227c540 *a0) {
-    a0->mUnk_14 = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_00 = 0x67452301;
+void func_ov004_0227c540(struct HashContext *a0) {
+    a0->mBitCountHigh = 0;
+    a0->mBitCountLow = 0;
+    a0->mHashWords = 0x67452301;
     a0->mUnk_04 = 0xefcdab89;
     a0->mUnk_08 = 0x98badcfe;
     a0->mUnk_0c = 0x10325476;
 }
 
-void func_ov004_0227c568(struct Unkov004_0227c540 *a0, u8 *a1, u32 a2) {
+void func_ov004_0227c568(struct HashContext *a0, u8 *a1, u32 a2) {
     s32 v2;
     u32 v4;
 
-    v2 = 0x3f & (a0->mUnk_10 >> 3);
-    a0->mUnk_10 += a2 << 3;
-    if (a0->mUnk_10 < (a2 << 3)) {
-        a0->mUnk_14++;
+    v2 = 0x3f & (a0->mBitCountLow >> 3);
+    a0->mBitCountLow += a2 << 3;
+    if (a0->mBitCountLow < (a2 << 3)) {
+        a0->mBitCountHigh++;
     }
-    a0->mUnk_14 += a2 >> 0x1d;
+    a0->mBitCountHigh += a2 >> 0x1d;
     v4 = 0x40 - v2;
     if (a2 >= v4) {
-        func_ov004_0227ced4(&a0->mUnk_18[v2], a1, v4);
-        func_ov004_0227c634(a0, a0->mUnk_18);
+        func_ov004_0227ced4(&a0->mBuffer[v2], a1, v4);
+        func_ov004_0227c634(a0, a0->mBuffer);
         while ((v4 + 0x3f) < a2) {
             func_ov004_0227c634(a0, a1 + v4);
             v4 += 0x40;
@@ -456,21 +456,21 @@ void func_ov004_0227c568(struct Unkov004_0227c540 *a0, u8 *a1, u32 a2) {
     } else {
         v4 = 0;
     }
-    func_ov004_0227ced4(&a0->mUnk_18[v2], a1 + v4, a2 - v4);
+    func_ov004_0227ced4(&a0->mBuffer[v2], a1 + v4, a2 - v4);
 }
 
-void func_ov004_0227c5e0(u8 *a0, struct Unkov004_0227c540 *a1) {
+void func_ov004_0227c5e0(u8 *a0, struct HashContext *a1) {
     u32 v1;
     s32 v2;
     u8 b0[8];
 
-    func_ov004_0227ce7c(b0, &a1->mUnk_10, 8);
-    v1 = (a1->mUnk_10 >> 3) & 0x3f;
+    func_ov004_0227ce7c(b0, &a1->mBitCountLow, 8);
+    v1 = (a1->mBitCountLow >> 3) & 0x3f;
     v2 = v1 < 0x38 ? 0x38 - v1 : 0x78 - v1;
     func_ov004_0227c568(a1, data_ov004_022b18e0, v2);
     func_ov004_0227c568(a1, b0, 8);
-    func_ov004_0227ce7c(a0, &a1->mUnk_00, 0x10);
-    func_ov004_0227ceec(a1, 0, sizeof(struct Unkov004_0227c540));
+    func_ov004_0227ce7c(a0, &a1->mHashWords, 0x10);
+    func_ov004_0227ceec(a1, 0, sizeof(struct HashContext));
 }
 
 #pragma thumb off

@@ -19,9 +19,9 @@ typedef struct CardCommandArg {
     /* 1c */ u32 mSectSize;
     /* 20 */ u32 mPageSize;
     /* 24 */ u32 mAddrWidth;
-    /* 28 */ u32 mUnk_28;
-    /* 2c */ u32 mUnk_2c;
-    /* 30 */ u32 mUnk_30;
+    /* 28 */ u32 mProgramPage;
+    /* 2c */ u32 mWritePage;
+    /* 30 */ u32 mWritePageTotal;
     /* 34 */ u32 mUnk_34;
     /* 38 */ u32 mUnk_38;
     /* 3c */ u32 mUnk_3c;

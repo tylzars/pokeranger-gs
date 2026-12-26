@@ -9,12 +9,12 @@ void func_ov027_020da640(void) {
     MI_CpuFill8(func_ov027_020da634(), 0, 0x14);
 }
 
-struct Unkov027_020da658 *func_ov027_020da658(void) {
-    return (struct Unkov027_020da658 *) ((u8 *) func_ov027_020da4d0() + 0xcc);
+struct LinkTransfer *func_ov027_020da658(void) {
+    return (struct LinkTransfer *) ((u8 *) func_ov027_020da4d0() + 0xcc);
 }
 
-struct Unkov027_020da658 *func_ov027_020da668(void) {
-    struct Unkov027_020da658 *p = func_ov027_020da658();
+struct LinkTransfer *func_ov027_020da668(void) {
+    struct LinkTransfer *p = func_ov027_020da658();
 
     ((u8 *) p)[0x18] = 0;
     return p;
@@ -49,11 +49,11 @@ struct Unk020da68c {
 };
 
 s32 func_ov027_020da67c(void) {
-    return func_ov027_020da4d0()->mUnk_04;
+    return func_ov027_020da4d0()->mGgid;
 }
 
 s32 func_ov027_020da68c(void) {
-    return ((struct Unk020da68c *) &func_ov027_020da4d0()->mUnk_40)->mUnk_00_0;
+    return ((struct Unk020da68c *) &func_ov027_020da4d0()->mGameInfo)->mUnk_00_0;
 }
 
 s32 func_ov027_020da6a4(void) {

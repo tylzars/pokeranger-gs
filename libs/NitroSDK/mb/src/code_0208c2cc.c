@@ -71,37 +71,37 @@ int CTRDG_IsExisting(void) {
 }
 
 void CTRDGi_ChangeLatestAccessCycle(CTRDGLockByProc *savedCycle) {
-    savedCycle->mUnk_00 = (reg_MI_EXMEMCNT & 12) >> 2;
-    savedCycle->mUnk_04 = (reg_MI_EXMEMCNT & 16) >> 4;
+    savedCycle->mCycle1 = (reg_MI_EXMEMCNT & 12) >> 2;
+    savedCycle->mCycle2 = (reg_MI_EXMEMCNT & 16) >> 4;
     reg_MI_EXMEMCNT = (reg_MI_EXMEMCNT & ~12) | 12;
     reg_MI_EXMEMCNT = reg_MI_EXMEMCNT & ~16;
 }
 
 void CTRDGi_RestoreAccessCycle(CTRDGLockByProc *savedCycle) {
-    reg_MI_EXMEMCNT = (savedCycle->mUnk_00 << 2) | (reg_MI_EXMEMCNT & ~12);
-    reg_MI_EXMEMCNT = (savedCycle->mUnk_04 << 4) | (reg_MI_EXMEMCNT & ~16);
+    reg_MI_EXMEMCNT = (savedCycle->mCycle1 << 2) | (reg_MI_EXMEMCNT & ~12);
+    reg_MI_EXMEMCNT = (savedCycle->mCycle2 << 4) | (reg_MI_EXMEMCNT & ~16);
 }
 
 void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info) {
     for (;;) {
-        info->mUnk_04 = OS_DisableInterrupts();
-        info->mUnk_00 = OS_ReadOwnerOfLockWord(OS_CARTRIDGE_LOCK) & 0x40;
-        if (info->mUnk_00) {
+        info->mCycle2 = OS_DisableInterrupts();
+        info->mCycle1 = OS_ReadOwnerOfLockWord(OS_CARTRIDGE_LOCK) & 0x40;
+        if (info->mCycle1) {
             return;
         }
         if (func_02076d5c(lockID) == 0) {
             return;
         }
-        OS_RestoreInterrupts(info->mUnk_04);
+        OS_RestoreInterrupts(info->mCycle2);
         WaitByLoop(1);
     }
 }
 
 void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info) {
-    if (info->mUnk_00 == 0) {
+    if (info->mCycle1 == 0) {
         OS_UnLockCartridge(lockID);
     }
-    OS_RestoreInterrupts(info->mUnk_04);
+    OS_RestoreInterrupts(info->mCycle2);
 }
 
 int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);

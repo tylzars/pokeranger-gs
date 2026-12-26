@@ -91,120 +91,120 @@ void func_ov027_020d9568(WirelessMessage *a0) {
 enum func_ov027_020d95e0_inline_enum { func_ov027_020d95e0_inline_enum_0, func_ov027_020d95e0_inline_enum_1 };
 
 void func_ov027_020d95e0(WirelessMessage *a0) {
-    struct Unkov027_020da658 *v1;
+    struct LinkTransfer *v1;
     struct Unkov027_020da9fc *v2;
     enum func_ov027_020d95e0_inline_enum a;
 
     v1 = func_ov027_020da658();
-    if (v1->mUnk_19 != 1) {
+    if (v1->mState != 1) {
         return;
     }
-    v2 = v1->mUnk_0c;
+    v2 = v1->mReceivePacket;
     DC_FlushRange(a0->mData, a0->mLength);
-    MI_CpuCopy8(a0->mData, v1->mUnk_0c, a0->mLength);
-    if (func_ov027_020da68c() != v2->mUnk_00.mUnk_00_0) {
+    MI_CpuCopy8(a0->mData, v1->mReceivePacket, a0->mLength);
+    if (func_ov027_020da68c() != v2->mHeader.mMagic) {
         return;
     }
-    if (func_ov027_020da6a4() < v2->mUnk_00.mUnk_00_8) {
+    if (func_ov027_020da6a4() < v2->mHeader.mVersion) {
         return;
     }
-    func_ov027_020da9fc(v1->mUnk_0c);
-    a = (enum func_ov027_020d95e0_inline_enum) v2->mUnk_08_0;
-    if (v1->mUnk_1c != a) {
+    func_ov027_020da9fc(v1->mReceivePacket);
+    a = (enum func_ov027_020d95e0_inline_enum) v2->mType;
+    if (v1->mPacketType != a) {
         return;
     }
-    func_ov027_020daaa0(v1->mUnk_0c);
-    if (func_ov027_020daa4c((struct Unkov027_020da9fc_2 *) v1->mUnk_0c) != 0 && v2->mUnk_08_8 != 1) {
-        v1->mUnk_19 = 2;
+    func_ov027_020daaa0(v1->mReceivePacket);
+    if (func_ov027_020daa4c((struct Unkov027_020da9fc_2 *) v1->mReceivePacket) != 0 && v2->mStatus != 1) {
+        v1->mState = 2;
         return;
     }
-    v1->mUnk_19 = 0;
+    v1->mState = 0;
 }
 
 void func_ov027_020d96a0(WirelessMessage *a0) {
-    struct Unkov027_020d8ad8 *v7;
+    struct LinkMember *v7;
     s32 v6;
-    struct Unkov027_020d8ad8 *v5;
+    struct LinkMember *v5;
     s32 v4;
-    struct Unkov027_020d8ad8 *v3;
+    struct LinkMember *v3;
     struct Unkov027_020da9fc *v2;
-    struct Unkov027_020da658 *v1;
+    struct LinkTransfer *v1;
 
     v1 = func_ov027_020da658();
     if (func_ov027_020da524() != 2) {
         return;
     }
-    if (v1->mUnk_19 == 2) {
+    if (v1->mState == 2) {
         return;
     }
-    v2 = v1->mUnk_0c;
+    v2 = v1->mReceivePacket;
     DC_FlushRange(a0->mData, a0->mLength);
-    MI_CpuCopy8(a0->mData, v1->mUnk_0c, a0->mLength);
-    if (func_ov027_020da68c() != v2->mUnk_00.mUnk_00_0) {
+    MI_CpuCopy8(a0->mData, v1->mReceivePacket, a0->mLength);
+    if (func_ov027_020da68c() != v2->mHeader.mMagic) {
         return;
     }
-    if (func_ov027_020da6a4() < v2->mUnk_00.mUnk_00_8) {
+    if (func_ov027_020da6a4() < v2->mHeader.mVersion) {
         return;
     }
-    func_ov027_020da9fc(v1->mUnk_0c);
-    if (v2->mUnk_08_0 != 0xfd) {
+    func_ov027_020da9fc(v1->mReceivePacket);
+    if (v2->mType != 0xfd) {
         return;
     }
     v3 = func_ov027_020da634()->mUnk_00;
     v4 = a0->mAid;
     v5 = v3;
     for (v6 = 0; v6 < 1; v6++, v5++) {
-        if (v4 == v5->mUnk_06) {
+        if (v4 == v5->mAid) {
             v7 = &v3[v6];
-            v7->mUnk_08 = 1;
-            v7->mUnk_09 = 3;
-            v1->mUnk_1a = 0xb4;
-            v1->mUnk_19 = 0;
+            v7->mNoticeReceived = 1;
+            v7->mRepliesRemaining = 3;
+            v1->mTimer = 0xb4;
+            v1->mState = 0;
             return;
         }
     }
 }
 
 void func_ov027_020d9788(WirelessMessage *a0) {
-    struct Unkov027_020da658 *v1;
+    struct LinkTransfer *v1;
     struct Unkov027_020da9fc *v4;
 
     v1 = func_ov027_020da658();
-    if (v1->mUnk_1c == 0xfd) {
+    if (v1->mPacketType == 0xfd) {
         func_ov027_020d96a0(a0);
         return;
     }
-    if (v1->mUnk_19 != 1 && *(volatile u8 *) &v1->mUnk_19 != 3) {
+    if (v1->mState != 1 && *(volatile u8 *) &v1->mState != 3) {
         return;
     }
-    if (v1->mUnk_1b != 0) {
+    if (v1->mRepliesRemaining != 0) {
         return;
     }
-    v4 = v1->mUnk_0c;
+    v4 = v1->mReceivePacket;
     DC_FlushRange(a0->mData, a0->mLength);
-    MI_CpuCopy8(a0->mData, v1->mUnk_0c, a0->mLength);
-    if (func_ov027_020da68c() != v4->mUnk_00.mUnk_00_0) {
+    MI_CpuCopy8(a0->mData, v1->mReceivePacket, a0->mLength);
+    if (func_ov027_020da68c() != v4->mHeader.mMagic) {
         return;
     }
-    if (func_ov027_020da6a4() < v4->mUnk_00.mUnk_00_8) {
+    if (func_ov027_020da6a4() < v4->mHeader.mVersion) {
         return;
     }
-    func_ov027_020da9fc(v1->mUnk_0c);
-    if (v4->mUnk_08_0 != v1->mUnk_1c) {
+    func_ov027_020da9fc(v1->mReceivePacket);
+    if (v4->mType != v1->mPacketType) {
         return;
     }
-    func_ov027_020daaa0(v1->mUnk_0c);
-    v1->mUnk_19 = 0;
-    if (func_ov027_020daa4c((struct Unkov027_020da9fc_2 *) v1->mUnk_0c) != 0) {
-        if (v4->mUnk_08_0 == 0xfd) {
+    func_ov027_020daaa0(v1->mReceivePacket);
+    v1->mState = 0;
+    if (func_ov027_020daa4c((struct Unkov027_020da9fc_2 *) v1->mReceivePacket) != 0) {
+        if (v4->mType == 0xfd) {
             func_ov027_020d96a0(a0);
         } else {
-            MI_CpuCopy8((u8 *) v1->mUnk_0c + v4->mUnk_0c_0, v1->mUnk_04, v4->mUnk_0c_8);
+            MI_CpuCopy8((u8 *) v1->mReceivePacket + v4->mHeaderSize, v1->mData, v4->mDataSize);
         }
-        v4->mUnk_08_8 = 0;
-        v1->mUnk_1b = 4;
+        v4->mStatus = 0;
+        v1->mRepliesRemaining = 4;
     } else {
-        v4->mUnk_08_8 = 1;
+        v4->mStatus = 1;
     }
 }
 
@@ -227,7 +227,7 @@ void func_ov027_020d98b8(WirelessMessage *a0) {
             if (v2 != 0xa && v2 != 0xb) {
                 return;
             }
-            v3 = func_ov027_020da658()->mUnk_18;
+            v3 = func_ov027_020da658()->mDirection;
             switch (v3) {
                 default:
                     return;
@@ -363,9 +363,9 @@ s32 func_ov027_020d9b4c(void) {
     return v1 + (func_ov027_020d9b44() << 1) + 0x100;
 }
 
-void func_ov027_020d9b6c(struct Unkov027_020d9b6cZ *a0, void *a1) {
+void func_ov027_020d9b6c(struct LinkParams *a0, void *a1) {
     s32 v1;
-    struct Unkov027_020eacdc *v2;
+    struct WirelessLink *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -388,134 +388,134 @@ void func_ov027_020d9b6c(struct Unkov027_020d9b6cZ *a0, void *a1) {
         v1 += 0x20 - v3;
     }
     OS_GetMacAddress(b0);
-    v2->mUnk_00 = 0;
-    v2->mUnk_01 = 0;
-    v2->mUnk_02 = 0;
-    v2->mUnk_03 = 4;
-    v2->mUnk_04 = 0x400131;
-    v2->mUnk_0c = 0;
-    v2->mUnk_34 = (void *) v1;
+    v2->mState = 0;
+    v2->mRequestedState = 0;
+    v2->mRole = 0;
+    v2->mPort = 4;
+    v2->mGgid = 0x400131;
+    v2->mAid = 0;
+    v2->mWmBuffer = (void *) v1;
     v4 = v1 + 0xf00;
-    v2->mUnk_38 = v4;
+    v2->mSendBuffer = v4;
     v5 = func_ov027_020d9b3c();
-    v2->mUnk_2c = v5;
+    v2->mSendBufferSize = v5;
     v4 += v5;
     v6 = v4;
-    v2->mUnk_3c = v6;
+    v2->mReceiveBuffer = v6;
     v7 = func_ov027_020d9b44();
     v8 = v6 + v7;
-    v2->mUnk_30 = v7;
-    v2->mUnk_28 = (struct Unkov027_020da5a8 *) v8;
-    v2->mUnk_24 = (ScanParam *) (v8 + 0xc0);
+    v2->mReceiveBufferSize = v7;
+    v2->mScanBuf = (struct Unkov027_020da5a8 *) v8;
+    v2->mScanParam = (ScanParam *) (v8 + 0xc0);
     v9 = v8 + 0xe0;
-    WM_Init(v2->mUnk_34, 2);
-    v2->mUnk_10 = func_ov027_020d9ab0();
+    WM_Init(v2->mWmBuffer, 2);
+    v2->mIsCallbackSet = func_ov027_020d9ab0();
     v10 = 0;
-    v2->mUnk_14 = v10;
-    v2->mUnk_18 = v10;
-    v2->mUnk_1c = v10;
-    v2->mUnk_20 = v10;
-    v2->mUnk_40.mUnk_00.mUnk_00_0 = 0xf;
-    v2->mUnk_40.mUnk_00.mUnk_00_8 = 1;
-    v2->mUnk_40.mUnk_00.mUnk_00_12 = 1;
-    v2->mUnk_40.mUnk_04.mUnk_00_0 = a0->mUnk_00.mUnk_00_0;
-    v2->mUnk_40.mUnk_04.mUnk_00_8 = a0->mUnk_00.mUnk_00_8;
-    v2->mUnk_40.mUnk_04.mUnk_00_12 = a0->mUnk_00.mUnk_00_12;
-    v2->mUnk_40.mUnk_04.mUnk_00_16 = a0->mUnk_00.mUnk_00_16;
-    v13 = a0->mUnk_08;
-    v14 = a0->mUnk_04;
+    v2->mConnected = v10;
+    v2->mWasDisconnected = v10;
+    v2->mResetRequested = v10;
+    v2->mEnded = v10;
+    v2->mGameInfo.mFixedHeader.mMagic = 0xf;
+    v2->mGameInfo.mFixedHeader.mVersion = 1;
+    v2->mGameInfo.mFixedHeader.mUnk_00_12 = 1;
+    v2->mGameInfo.mCallerHeader.mMagic = a0->mHeader.mMagic;
+    v2->mGameInfo.mCallerHeader.mVersion = a0->mHeader.mVersion;
+    v2->mGameInfo.mCallerHeader.mUnk_00_12 = a0->mHeader.mUnk_00_12;
+    v2->mGameInfo.mCallerHeader.mMatchId = a0->mHeader.mMatchId;
+    v13 = a0->mFirstWords;
+    v14 = a0->mSecondWords;
     while (v13 && v10 < 0xc) {
-        v2->mUnk_48[v10] = *v13++;
-        v2->mUnk_60[v10] = *v14++;
+        v2->mFirstWords[v10] = *v13++;
+        v2->mSecondWords[v10] = *v14++;
         v10++;
     }
-    v2->mUnk_78 = v2->mUnk_40;
+    v2->mSsid = v2->mGameInfo;
     func_ov027_020da668();
-    func_ov027_020da658()->mUnk_08 = (struct Unkov027_020da9fc *) v9;
-    v9 += v2->mUnk_2c;
-    func_ov027_020da658()->mUnk_0c = (struct Unkov027_020da9fc *) v9;
+    func_ov027_020da658()->mSendPacket = (struct Unkov027_020da9fc *) v9;
+    v9 += v2->mSendBufferSize;
+    func_ov027_020da658()->mReceivePacket = (struct Unkov027_020da9fc *) v9;
     WM_GetNextTgid();
 }
 
 void func_ov027_020d9d24(void) {
-    struct Unkov027_020da658 *v1;
+    struct LinkTransfer *v1;
     s32 v2;
     s32 v3;
 
     v1 = func_ov027_020da658();
-    if (v1->mUnk_19 == 1) {
-        v2 = v1->mUnk_1a - 1;
-        v1->mUnk_1a = v2;
+    if (v1->mState == 1) {
+        v2 = v1->mTimer - 1;
+        v1->mTimer = v2;
         if ((v2 & 0xff) != 0) {
             return;
         }
-        v1->mUnk_19 = 0;
+        v1->mState = 0;
     }
-    if (v1->mUnk_19 != 0) {
+    if (v1->mState != 0) {
         return;
     }
     v3 = 0x40 - func_ov027_020da7b4();
-    func_ov027_020da840(v1->mUnk_08, v1->mUnk_04, v3, 3, v1->mUnk_1c);
-    func_ov027_020d9afc(v1->mUnk_08, v3 + func_ov027_020da7b4(), 0xffff);
-    v1->mUnk_19 = 1;
-    v1->mUnk_1a = 0x3c;
+    func_ov027_020da840(v1->mSendPacket, v1->mData, v3, 3, v1->mPacketType);
+    func_ov027_020d9afc(v1->mSendPacket, v3 + func_ov027_020da7b4(), 0xffff);
+    v1->mState = 1;
+    v1->mTimer = 0x3c;
 }
 
 void func_ov027_020d9db8(void) {
-    struct Unkov027_020da658 *v1;
+    struct LinkTransfer *v1;
     s32 v2;
     s32 v3;
     struct Unkov027_020d8b60Z *v4;
     s32 v6;
-    struct Unkov027_020d8ad8 *v5;
+    struct LinkMember *v5;
     u16 v7;
     s32 v9;
 
     v1 = func_ov027_020da658();
-    if (v1->mUnk_19 != 0) {
+    if (v1->mState != 0) {
         return;
     }
-    if (v1->mUnk_1c == 0xfd) {
+    if (v1->mPacketType == 0xfd) {
         v4 = func_ov027_020da634();
         v5 = v4->mUnk_00;
         v6 = 0;
         do {
-            if (v5->mUnk_09 != 0) {
-                v7 = 1 << v4->mUnk_00[v6].mUnk_06;
-                func_ov027_020da840(v1->mUnk_08, v1->mUnk_04, 0, 0, 0xfd);
-                func_ov027_020d9afc(v1->mUnk_08, func_ov027_020da7b4(), v7);
-                v4->mUnk_00[v6].mUnk_09--;
+            if (v5->mRepliesRemaining != 0) {
+                v7 = 1 << v4->mUnk_00[v6].mAid;
+                func_ov027_020da840(v1->mSendPacket, v1->mData, 0, 0, 0xfd);
+                func_ov027_020d9afc(v1->mSendPacket, func_ov027_020da7b4(), v7);
+                v4->mUnk_00[v6].mRepliesRemaining--;
                 return;
             }
             v6++;
             v5++;
         } while (v6 < 1);
-        v9 = v1->mUnk_1a - 1;
-        v1->mUnk_1a = v9;
+        v9 = v1->mTimer - 1;
+        v1->mTimer = v9;
         if ((v9 & 0xff) == 0) {
-            v1->mUnk_19 = 2;
+            v1->mState = 2;
         }
     } else {
         func_ov027_020da7b4();
         func_ov027_020d9b3c();
-        v2 = v1->mUnk_0c->mUnk_08_8;
+        v2 = v1->mReceivePacket->mStatus;
         if (v2 == 0) {
-            v3 = v1->mUnk_1b;
+            v3 = v1->mRepliesRemaining;
             if (v3 == 0) {
-                v1->mUnk_19 = 2;
+                v1->mState = 2;
                 return;
             }
-            v1->mUnk_1b = v3 - 1;
+            v1->mRepliesRemaining = v3 - 1;
         }
-        func_ov027_020da840(v1->mUnk_08, v1->mUnk_04, 0, v2, v1->mUnk_1c);
-        func_ov027_020d9afc(v1->mUnk_08, func_ov027_020da7b4(), 0xffff);
+        func_ov027_020da840(v1->mSendPacket, v1->mData, 0, v2, v1->mPacketType);
+        func_ov027_020d9afc(v1->mSendPacket, func_ov027_020da7b4(), 0xffff);
     }
 }
 
 void func_ov027_020d9ef4(void) {
     s32 v1;
 
-    v1 = func_ov027_020da658()->mUnk_18;
+    v1 = func_ov027_020da658()->mDirection;
     switch (v1) {
         default:
             return;
@@ -529,7 +529,7 @@ void func_ov027_020d9ef4(void) {
 }
 
 void func_ov027_020d9f24(void) {
-    struct Unk020d949cD *v1;
+    struct LinkChildWork *v1;
     s32 v2;
     s32 v3;
 
@@ -539,9 +539,9 @@ void func_ov027_020d9f24(void) {
         default:
             return;
         case 6:
-            v3 = v1->mUnk_38;
+            v3 = v1->mScanTimer;
             if (v3 != 0) {
-                v1->mUnk_38 = v3 - 1;
+                v1->mScanTimer = v3 - 1;
             }
             return;
         case 0xb:
@@ -589,7 +589,7 @@ void func_ov027_020d9fe0(void) {
 s32 func_ov027_020d9ff8(void) {
     s32 v1;
     s32 v2;
-    struct Unk020d949cD *v3;
+    struct LinkChildWork *v3;
 
     v1 = func_ov027_020da524();
     v2 = 0;
@@ -598,7 +598,7 @@ s32 func_ov027_020d9ff8(void) {
     }
     if (v1 == 1) {
         v3 = func_ov027_020da628();
-        if (v3->mUnk_3b_4 == 1 && v3->mUnk_00[0].mUnk_00 != 0) {
+        if (v3->mUnk_3b_4 == 1 && v3->mParents[0].mMacAddressTail != 0) {
             v2++;
         }
     }
@@ -606,7 +606,7 @@ s32 func_ov027_020d9ff8(void) {
 }
 
 s32 func_ov027_020da048(s32 a0) {
-    return func_ov027_020da628()->mUnk_00[a0].mUnk_00;
+    return func_ov027_020da628()->mParents[a0].mMacAddressTail;
 }
 
 s32 func_ov027_020da064(void) {
@@ -624,9 +624,9 @@ s32 func_ov027_020da064(void) {
     if (v1 == 2) {
         v3 = func_ov027_020da634();
         if (v3->mUnk_0c == 2) {
-            v4 = v3->mUnk_00[0].mUnk_00;
+            v4 = v3->mUnk_00[0].mMacAddressTail;
             if (v4 != 0) {
-                v5 = v3->mUnk_00[0].mUnk_0a;
+                v5 = v3->mUnk_00[0].mConnected;
                 if (v5 != 0) {
                     v2++;
                 }
@@ -652,11 +652,11 @@ s32 func_ov027_020da0b4(void) {
     if (v1 == 2) {
         v3 = func_ov027_020da634();
         if (v3->mUnk_0c == 2) {
-            v4 = v3->mUnk_00[0].mUnk_00;
+            v4 = v3->mUnk_00[0].mMacAddressTail;
             if (v4 != 0) {
-                v5 = v3->mUnk_00[0].mUnk_08;
+                v5 = v3->mUnk_00[0].mNoticeReceived;
                 if (v5 != 0) {
-                    v6 = v3->mUnk_00[0].mUnk_0a;
+                    v6 = v3->mUnk_00[0].mConnected;
                     if (v6 != 0) {
                         v2++;
                     }
@@ -668,7 +668,7 @@ s32 func_ov027_020da0b4(void) {
 }
 
 s32 func_ov027_020da10c(s32 a0) {
-    struct Unkov027_020d8ad8 *v1;
+    struct LinkMember *v1;
     s32 v2;
     u32 v3;
     s32 v4;
@@ -679,11 +679,11 @@ s32 func_ov027_020da10c(s32 a0) {
     v2 = 0;
     v3 = 0;
     do {
-        v4 = v1->mUnk_00;
+        v4 = v1->mMacAddressTail;
         if (v4 != 0) {
-            v5 = v1->mUnk_08;
+            v5 = v1->mNoticeReceived;
             if (v5 != 0) {
-                v6 = v1->mUnk_0a;
+                v6 = v1->mConnected;
                 if (v6 != 0) {
                     if (v2 == a0) {
                         return v3;
@@ -699,5 +699,5 @@ s32 func_ov027_020da10c(s32 a0) {
 }
 
 s32 func_ov027_020da164(s32 a0) {
-    return func_ov027_020da634()->mUnk_00[a0].mUnk_00;
+    return func_ov027_020da634()->mUnk_00[a0].mMacAddressTail;
 }

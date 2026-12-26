@@ -206,7 +206,7 @@ s32 CFieldTargetClearState::func_ov002_020dd3bc() {
     v1 = 1;
     v2 = mUnk_2e4.mUnk_14 == 5;
     if (v2 != 0) {
-        if (((UnkStruct_02065970 *) mUnk_584)->func_02065a80(0xfffff) == 2) {
+        if (((ScriptRunner *) mUnk_584)->func_02065a80(0xfffff) == 2) {
             if (mUnk_2d0 >= 4 && func_ov002_020ddfac() == 0) {
                 return 1;
             }

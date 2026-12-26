@@ -6,7 +6,7 @@
 #include "code_020858dc.h"
 
 struct Unkov027_020da9fc;
-struct Unkov027_020eacdc;
+struct WirelessLink;
 
 #ifdef __cplusplus
 extern "C" {

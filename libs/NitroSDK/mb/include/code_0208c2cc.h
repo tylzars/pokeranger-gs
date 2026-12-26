@@ -26,8 +26,8 @@ void CTRDGi_InitCommon(void);
 #include "code_0206ef2c.h"
 
 typedef struct CTRDGLockByProc {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
+    /* 00 */ u32 mCycle1;
+    /* 04 */ u32 mCycle2;
 } CTRDGLockByProc;
 
 struct Unk0208c304 {

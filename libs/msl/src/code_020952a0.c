@@ -27,35 +27,35 @@ BOOL MatchEncodedTypeStrings(const u8 *a, const u8 *b, u32 *c) {
         p = b;
     }
     switch (*(u8 *) a) {
-    case '!':
-    case '*':
-        e = a[0];
-        d = p[0];
-        p++;
-        a++;
-        if (e != d) {
-            return FALSE;
-        }
-        for (;;) {
-            if (*a == *p++) {
-                if (*a++ == '!') {
-                    for (n = 0; *a != '!';) {
-                        n = n * 10 + *a++ - '0';
-                    }
-                    *c = n;
-                    return TRUE;
-                }
-            } else {
-                while (*a++ != '!') {
-                }
-                while (*a++ != '!') {
-                }
-                if (*a == 0) {
-                    return FALSE;
-                }
-                p = b + 1;
+        case '!':
+        case '*':
+            e = a[0];
+            d = p[0];
+            p++;
+            a++;
+            if (e != d) {
+                return FALSE;
             }
-        }
+            for (;;) {
+                if (*a == *p++) {
+                    if (*a++ == '!') {
+                        for (n = 0; *a != '!';) {
+                            n = n * 10 + *a++ - '0';
+                        }
+                        *c = n;
+                        return TRUE;
+                    }
+                } else {
+                    while (*a++ != '!') {
+                    }
+                    while (*a++ != '!') {
+                    }
+                    if (*a == 0) {
+                        return FALSE;
+                    }
+                    p = b + 1;
+                }
+            }
     }
     while ((*a == 'P' || *a == 'R') && *a == *p) {
         a++;
@@ -92,13 +92,13 @@ u32 RestoreFrameRegistersFromStack(Unk020954acC *a, Unk020954acD *b, u8 *c) {
     u32 *p;
     s32 i;
 
-    n = a->mUnk_1c.mUnk_44;
-    p = (u32 *) (a->mUnk_18 + n - (a->mUnk_1c.mUnk_4e != 0 ? 16 : 0));
+    n = a->mFrame.mFrameSize;
+    p = (u32 *) (a->mFramePointer + n - (a->mFrame.mHasSavedArgs != 0 ? 16 : 0));
     for (i = 15; i >= 0; i--) {
-        if ((a->mUnk_1c.mUnk_4c & (1 << i)) != 0) {
-            a->mUnk_1c.mUnk_00[i] = *--p;
+        if ((a->mFrame.mSavedRegisters & (1 << i)) != 0) {
+            a->mFrame.mRegisters[i] = *--p;
         }
     }
-    a->mUnk_14 = a->mUnk_18 + n;
-    return a->mUnk_1c.mUnk_00[14];
+    a->mStackPointer = a->mFramePointer + n;
+    return a->mFrame.mRegisters[14];
 }

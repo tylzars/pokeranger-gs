@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-struct Unkov004_022814c4;
-s32 func_ov004_02276c68(struct Unkov004_022814c4 *a0);
+struct ValueRecordsRequest;
+s32 func_ov004_02276c68(struct ValueRecordsRequest *a0);
 
 #ifdef __cplusplus
 }

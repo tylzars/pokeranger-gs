@@ -274,7 +274,7 @@ s32 func_02007c64(struct Unk02007b08 *a0) {
                 }
                 s32 sp8[12] = {32, 128, 512, 2048, 64, 128, 256, 1024, 64, 128, 256, 1024};
                 v8 = (s32(*)[4]) sp8;
-                v9 = a0->mUnk_04->mUnk_00.mUnk_00;
+                v9 = a0->mUnk_04->mUnk_00.mCharBase;
                 v10 = 0;
                 if (a0->mUnk_10 > 0) {
                     do {
@@ -286,7 +286,7 @@ s32 func_02007c64(struct Unk02007b08 *a0) {
                     } while (v10 < a0->mUnk_10);
                 }
                 v13 = a0->mUnk_04;
-                v13->mUnk_00.mUnk_14->mUnk_08(&v13->mUnk_00, a0->mUnk_18, 0, 0x18, a0->mUnk_0c, 8);
+                v13->mUnk_00.mVtable->mPClearArea(&v13->mUnk_00, a0->mUnk_18, 0, 0x18, a0->mUnk_0c, 8);
                 return a0->mUnk_9c;
             }
             if (a0->mUnk_9c == 4) {

@@ -20,11 +20,11 @@ struct Unk020761cc {
 };
 
 struct Unk0207638cB {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ u32 *mUnk_04;
-    /* 08 */ u8 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ BOOL mUnk_10;
+    /* 00 */ u8 *mCurrent;
+    /* 04 */ u32 *mNextWord;
+    /* 08 */ u8 *mStart;
+    /* 0c */ s32 mLength;
+    /* 10 */ BOOL mNeedsZeroParam;
 };
 
 #ifdef __cplusplus

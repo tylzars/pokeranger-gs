@@ -5,7 +5,7 @@ void func_01ff834c(void);
 void ReadHeaderAndTwoRegionsFromCard(void);
 
 void WaitForResetThenReadCardAndBoot(void) {
-    while (sResetState.mUnk_00 == 0) {
+    while (sResetState.mIsResetOccurred == 0) {
     }
     reg_OS_IME = 0;
     ReadHeaderAndTwoRegionsFromCard();

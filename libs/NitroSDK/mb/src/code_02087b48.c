@@ -7,7 +7,7 @@
 extern u32 gNextSendBlockSetMask;
 
 void func_02087b48(u8 *childData, u32 child) {
-    struct Unk0208c0d0 m;
+    struct ChildMessage m;
     s32 s;
     u8 *p;
     u8 i;
@@ -18,7 +18,7 @@ void func_02087b48(u8 *childData, u32 child) {
     }
     p = func_0208c0d0(childData + 10, &m, child);
     s = mbc->mPCommState[child - 1];
-    switch (m.mUnk_00) {
+    switch (m.mKind) {
         case 7: {
             u8 k;
             struct Unk02087b48 q __attribute__((aligned(4)));
@@ -101,7 +101,7 @@ void func_02087b48(u8 *childData, u32 child) {
             if (k == 0xff) {
                 return;
             }
-            mbc->mUnk_1788[k].mUnk_5c2 = MBi_calc_nextsendblock(mbc->mUnk_1788[k].mUnk_5c2, m.mUnk_02);
+            mbc->mUnk_1788[k].mUnk_5c2 = MBi_calc_nextsendblock(mbc->mUnk_1788[k].mUnk_5c2, m.mPieceRequest);
             gNextSendBlockSetMask |= 1 << k;
             break;
         }

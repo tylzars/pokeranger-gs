@@ -61,7 +61,7 @@ struct Unk020c6594_11 {
     /* a0 */ s32 mUnk_a0;
     /* a4 */ struct Unkov004_022a6e84 *mUnk_a4;
     /* a8 */ u8 pad_a8[0x8];
-    /* b0 */ struct Unk02078ce0 *mUnk_b0;
+    /* b0 */ struct OSVAlarm *mUnk_b0;
     /* b4 */ s32 (*mUnk_b4)();
     /* b8 */ u8 pad_b8[0x8];
     /* c0 */ struct Unk0208bdf4_7 *mUnk_c0;

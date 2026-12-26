@@ -15,7 +15,7 @@ extern "C" {
 extern int gLibErrorCode;
 
 s32 func_ov004_022705fc(void);
-s32 func_ov004_022708c4(struct Unkov004_02270170 *a0, char *a1, u16 *a2);
+s32 func_ov004_022708c4(struct Http *a0, char *a1, u16 *a2);
 void func_ov004_02270a68(s32 a0);
 s32 func_ov004_02270aac(struct Unkov004_022705fcB *a0);
 

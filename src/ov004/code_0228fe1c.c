@@ -190,9 +190,9 @@ struct Unkov004_022900e0Elems {
 
 struct Unkov004_022900e0Msg {
     /* 00 */ u8 pad_00[0xe];
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ struct Unkov004_022900e0Desc *mUnk_10[16];
-    /* 50 */ u16 mUnk_50[1];
+    /* 0e */ u16 mBssDescCount;
+    /* 10 */ struct Unkov004_022900e0Desc *mBssDesc[16];
+    /* 50 */ u16 mLinkLevel[1];
 };
 
 void func_ov004_022900e0(struct Unkov004_022900e0Msg *a0) {
@@ -205,8 +205,8 @@ void func_ov004_022900e0(struct Unkov004_022900e0Msg *a0) {
     s32 v8;
 
     ((void (*)(void *, u32)) DC_InvalidateRange)((u8 *) gApScan + 0xf00, 0x400);
-    for (v5 = 0; v5 < a0->mUnk_0e; v5++) {
-        v3 = a0->mUnk_10[v5];
+    for (v5 = 0; v5 < a0->mBssDescCount; v5++) {
+        v3 = a0->mBssDesc[v5];
         if (v3->mSsid[0] != 0 && v3->mGameInfoLength == 0) {
             for (v6 = 0; v6 < 20; v6++) {
                 if (((s32(*)(const void *, const void *, u32)) memcmp)(v3->mBssid, v1[v6].mBssid, 6) == 0) {
@@ -226,7 +226,7 @@ void func_ov004_022900e0(struct Unkov004_022900e0Msg *a0) {
             }
             ((void (*)(const void *, void *, u32)) MI_CpuCopy8)(v3->mBssid, v1[v6].mBssid, 6);
             ((void (*)(const void *, void *, u32)) MI_CpuCopy8)(v3->mSsid, v1[v6].mSsid, 0x20);
-            v1[v6].mLinkLevel = a0->mUnk_50[v5];
+            v1[v6].mLinkLevel = a0->mLinkLevel[v5];
             if ((v3->mCapaInfo & 0x10) == 0) {
                 v1[v6].mCapaLevel = 0;
             } else {

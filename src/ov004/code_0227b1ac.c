@@ -248,7 +248,7 @@ s32 func_ov004_0227b5c8(u8 *a0, u8 *a1, u32 a2, void *a3, u32 a4) {
     if (v1 < 2) {
         return 0;
     }
-    v2 = func_ov004_0227b980(b0, (struct Unkov004_0227b980B *) a3, a4 << 3);
+    v2 = func_ov004_0227b980(b0, (struct KeyBytes *) a3, a4 << 3);
     memcpy(a0 + 8, a1, a2);
     v6 = b1;
     v7 = (u8 *) b3;
@@ -294,7 +294,7 @@ s32 func_ov004_0227b780(u8 *a0, u8 *a1, u32 a2, void *a3, u32 a4) {
     if (v1 < 2) {
         return 0;
     }
-    v2 = func_ov004_0227bc38(b0, (struct Unkov004_0227b980B *) a3, a4 << 3);
+    v2 = func_ov004_0227bc38(b0, (struct KeyBytes *) a3, a4 << 3);
     v6 = b1;
     v7 = a1;
     v8 = 8;
@@ -329,12 +329,12 @@ void func_ov004_0227b938(u8 *a0, u8 *a1, u8 *a2) {
     a2[7] = a0[7] ^ a1[7];
 }
 
-s32 func_ov004_0227b980(u32 *a0, struct Unkov004_0227b980B *a1, s32 a2) {
+s32 func_ov004_0227b980(u32 *a0, struct KeyBytes *a1, s32 a2) {
     s32 v1;
     u32 v3;
 
     v1 = 0;
-    a0[0] = (a1->mUnk_00 << 0x18) ^ (a1->mUnk_01 << 0x10) ^ (a1->mUnk_02 << 8) ^ a1->mUnk_03;
+    a0[0] = (a1->mBytes << 0x18) ^ (a1->mUnk_01 << 0x10) ^ (a1->mUnk_02 << 8) ^ a1->mUnk_03;
     a0[1] = (a1->mUnk_04 << 0x18) ^ (a1->mUnk_05 << 0x10) ^ (a1->mUnk_06 << 8) ^ a1->mUnk_07;
     a0[2] = (a1->mUnk_08 << 0x18) ^ (a1->mUnk_09 << 0x10) ^ (a1->mUnk_0a << 8) ^ a1->mUnk_0b;
     a0[3] = (a1->mUnk_0c << 0x18) ^ (a1->mUnk_0d << 0x10) ^ (a1->mUnk_0e << 8) ^ a1->mUnk_0f;
@@ -399,7 +399,7 @@ s32 func_ov004_0227b980(u32 *a0, struct Unkov004_0227b980B *a1, s32 a2) {
     return 0;
 }
 
-s32 func_ov004_0227bc38(u32 *a0, struct Unkov004_0227b980B *a1, s32 a2) {
+s32 func_ov004_0227bc38(u32 *a0, struct KeyBytes *a1, s32 a2) {
     u32 *v1;
     s32 v2;
     s32 v3;

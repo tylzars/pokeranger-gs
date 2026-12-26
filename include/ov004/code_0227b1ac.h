@@ -4,14 +4,14 @@
 
 struct Unkov004_0227aca0C;
 
-struct Unkov004_0227b980B;
+struct KeyBytes;
 struct Unkov004_022b1860;
 struct Unkov004_0227b5c8;
 struct Unkov004_0227b780;
 struct Unkov004_0227b1ac;
 
-typedef struct Unkov004_0227b980B {
-    /* 00 */ u8 mUnk_00;
+typedef struct KeyBytes {
+    /* 00 */ u8 mBytes;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 mUnk_02;
     /* 03 */ u8 mUnk_03;
@@ -43,7 +43,7 @@ typedef struct Unkov004_0227b980B {
     /* 1d */ u8 mUnk_1d;
     /* 1e */ u8 mUnk_1e;
     /* 1f */ u8 mUnk_1f;
-} Unkov004_0227b980B;
+} KeyBytes;
 
 typedef struct Unkov004_022b1860 {
     /* 0 */ u8 *mUnk_00;
@@ -90,8 +90,8 @@ void func_ov004_0227b590(void *a0);
 s32 func_ov004_0227b5c8(u8 *a0, u8 *a1, u32 a2, void *a3, u32 a4);
 s32 func_ov004_0227b780(u8 *a0, u8 *a1, u32 a2, void *a3, u32 a4);
 void func_ov004_0227b938(u8 *a0, u8 *a1, u8 *a2);
-s32 func_ov004_0227b980(u32 *a0, struct Unkov004_0227b980B *a1, s32 a2);
-s32 func_ov004_0227bc38(u32 *a0, struct Unkov004_0227b980B *a1, s32 a2);
+s32 func_ov004_0227b980(u32 *a0, struct KeyBytes *a1, s32 a2);
+s32 func_ov004_0227bc38(u32 *a0, struct KeyBytes *a1, s32 a2);
 
 #ifdef __cplusplus
 }

@@ -3,13 +3,13 @@
 #include "types.h"
 #include "unwind_action_code_read.h"
 
-struct Unk02094020 {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ const u8 *mUnk_04;
-    /* 08 */ void (*mUnk_08)(void *, s32);
-    /* 0c */ s32 *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 *mUnk_14;
+struct CatchRecord {
+    /* 00 */ u8 *mObject;
+    /* 04 */ const u8 *mTypeName;
+    /* 08 */ void (*mDestructor)(void *, s32);
+    /* 0c */ s32 *mObjectPointer;
+    /* 10 */ s32 mAdjustedPointer;
+    /* 14 */ u8 *mAction;
 };
 
 #ifdef __cplusplus

@@ -40,7 +40,7 @@ void func_ov027_020d093c(UserGameInfo *a0) {
     data_ov027_020eac80.mUnk_04->mUnk_1048 = 0;
     data_ov027_020eac80.mUnk_04->mUnk_1158 = 3;
     data_ov027_020eac80.mUnk_04->mUnk_115a = a0->mUnk_00_h;
-    data_ov027_020eac80.mUnk_04->mUnk_1160 = a0->mUnk_04_w;
+    data_ov027_020eac80.mUnk_04->mUnk_1160 = a0->mDataSize;
     data_ov027_020eac80.mUnk_04->mUnk_115c = (data_ov027_020eac80.mUnk_04->mUnk_1160 - 1) / 0x68 + 1;
     data_ov027_020eac80.mUnk_04->mUnk_115e = 0;
     data_ov027_020eac80.mUnk_04->mUnk_1164 = 0;
@@ -51,7 +51,7 @@ void func_ov027_020d093c(UserGameInfo *a0) {
 
 s32 func_ov027_020d0a0c(UserGameInfo *a0) {
     if (data_ov027_020eac80.mUnk_04->mUnk_115a != a0->mUnk_00_h ||
-        data_ov027_020eac80.mUnk_04->mUnk_1160 != a0->mUnk_04_w) {
+        data_ov027_020eac80.mUnk_04->mUnk_1160 != a0->mDataSize) {
         if (data_ov027_020eac80.mUnk_04->mUnk_1164++ >= 0x10) {
             func_ov027_020d093c(a0);
             if (data_ov027_020eac80.mUnk_04->mUnk_117c != NULL) {
@@ -61,24 +61,24 @@ s32 func_ov027_020d0a0c(UserGameInfo *a0) {
             return 0;
         }
     }
-    if (a0->mUnk_02_h == 0xffff) {
+    if (a0->mChunkIndex == 0xffff) {
         MIi_CpuCopy32(a0->mUnk_08_b, data_ov027_020eac80.mUnk_04->mUnk_fe0, 0x68);
         data_ov027_020eac80.mUnk_04->mUnk_1048 = 1;
     } else {
-        data_ov027_020eac80.mUnk_04->mUnk_1168 = a0->mUnk_02_h;
-        if (a0->mUnk_02_h >= data_ov027_020eac80.mUnk_04->mUnk_115c) {
+        data_ov027_020eac80.mUnk_04->mUnk_1168 = a0->mChunkIndex;
+        if (a0->mChunkIndex >= data_ov027_020eac80.mUnk_04->mUnk_115c) {
             if (data_ov027_020eac80.mUnk_04->mUnk_117c != NULL) {
                 data_ov027_020eac80.mUnk_04->mUnk_117c(4);
             }
             func_ov027_020d00c0(9);
         }
-        if (data_ov027_020eac80.mUnk_04->mUnk_1180[a0->mUnk_02_h] == 0) {
-            data_ov027_020eac80.mUnk_04->mUnk_1180[a0->mUnk_02_h] = 1;
-            if (a0->mUnk_02_h == data_ov027_020eac80.mUnk_04->mUnk_115c - 1) {
-                MIi_CpuCopy32(a0->mUnk_08_b, data_ov027_020eac80.mUnk_04->mUnk_1178 + a0->mUnk_02_h * 0x68,
-                              data_ov027_020eac80.mUnk_04->mUnk_1160 - a0->mUnk_02_h * 0x68);
+        if (data_ov027_020eac80.mUnk_04->mUnk_1180[a0->mChunkIndex] == 0) {
+            data_ov027_020eac80.mUnk_04->mUnk_1180[a0->mChunkIndex] = 1;
+            if (a0->mChunkIndex == data_ov027_020eac80.mUnk_04->mUnk_115c - 1) {
+                MIi_CpuCopy32(a0->mUnk_08_b, data_ov027_020eac80.mUnk_04->mUnk_1178 + a0->mChunkIndex * 0x68,
+                              data_ov027_020eac80.mUnk_04->mUnk_1160 - a0->mChunkIndex * 0x68);
             } else {
-                MIi_CpuCopy32(a0->mUnk_08_b, data_ov027_020eac80.mUnk_04->mUnk_1178 + a0->mUnk_02_h * 0x68, 0x68);
+                MIi_CpuCopy32(a0->mUnk_08_b, data_ov027_020eac80.mUnk_04->mUnk_1178 + a0->mChunkIndex * 0x68, 0x68);
             }
             data_ov027_020eac80.mUnk_04->mUnk_115e++;
             if (data_ov027_020eac80.mUnk_04->mUnk_115e == data_ov027_020eac80.mUnk_04->mUnk_115c &&

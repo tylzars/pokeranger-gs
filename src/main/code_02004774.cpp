@@ -35,7 +35,7 @@ s32 func_02004774(struct Unk02004304 *a0, s32 a1) {
             if (a0->mUnk_00->func_v6(0) == 0) {
                 break;
             }
-            if (a0->mUnk_00->mUnk_0c == 0) {
+            if (a0->mUnk_00->mResultCode == 0) {
                 s32 c = 0;
                 if (func_020050fc(a0) != 0) {
                     if (func_0200516c(a0, a0->mUnk_3c, 0x18, a0->mUnk_54) == 0) {
@@ -96,7 +96,7 @@ s32 func_02004774(struct Unk02004304 *a0, s32 a1) {
             if (a0->mUnk_00->func_v6(0) == 0) {
                 break;
             }
-            if (a0->mUnk_00->mUnk_0c == 0) {
+            if (a0->mUnk_00->mResultCode == 0) {
                 a0->mUnk_58 = 7;
                 a0->mUnk_68 = 0;
             } else {
@@ -140,7 +140,7 @@ s32 func_02004774(struct Unk02004304 *a0, s32 a1) {
             if (a0->mUnk_00->func_v6(0) == 0) {
                 break;
             }
-            if (a0->mUnk_00->mUnk_0c == 0) {
+            if (a0->mUnk_00->mResultCode == 0) {
                 a0->mUnk_58 = 11;
                 a0->mUnk_68 = 0;
             } else {
@@ -192,7 +192,7 @@ s32 func_02004cf0(struct Unk02004304 *a0) {
             if (a0->mUnk_00->func_v6(0) == 0) {
                 break;
             }
-            if (a0->mUnk_00->mUnk_0c == 0) {
+            if (a0->mUnk_00->mResultCode == 0) {
                 if (func_020050fc(a0) != 0) {
                     if (func_0200516c(a0, a0->mUnk_3c, 0x18, a0->mUnk_54) != 0) {
                         if (a0->mUnk_70 != 0) {
@@ -232,7 +232,7 @@ s32 func_02004cf0(struct Unk02004304 *a0) {
             if (a0->mUnk_00->func_v6(0) == 0) {
                 break;
             }
-            if (a0->mUnk_00->mUnk_0c == 0) {
+            if (a0->mUnk_00->mResultCode == 0) {
                 if (func_0200516c(a0, a0->mUnk_5c, a0->mUnk_60, a0->mUnk_4c[a0->mUnk_50]) != 0) {
                     func_020050b8(a0);
                     a0->mUnk_58 = 20;

@@ -42,12 +42,12 @@ s32 data_ov004_022ef740[256];
 u8 data_ov004_022f01e8[2];
 u8 data_ov004_022f01ea[118];
 
-s32 func_ov004_02278204(s32 a0, struct Unkov004_02277cc0 *a1, s32 a2, struct Unkov004_02278204 *a3, u8 *a4) {
+s32 func_ov004_02278204(s32 a0, struct Unkov004_02277cc0 *a1, s32 a2, struct ParsedItems *a3, u8 *a4) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unkov004_02278204 *v5;
+    struct ParsedItems *v5;
     struct Unkov004_02277cc0 *v6;
 
     v1 = 0;
@@ -56,10 +56,10 @@ s32 func_ov004_02278204(s32 a0, struct Unkov004_02277cc0 *a1, s32 a2, struct Unk
     }
     for (;;) {
         v6 = a1;
-        if (a1->mUnk_00 == data_ov004_022b17b8[a0]) {
+        if (a1->mType == data_ov004_022b17b8[a0]) {
             break;
         }
-        v2 = func_ov004_02278cf4(a1->mUnk_02) + 4;
+        v2 = func_ov004_02278cf4(a1->mLength) + 4;
         a2 -= v2;
         a1 = (struct Unkov004_02277cc0 *) ((u8 *) a1 + v2);
         if (a2 <= 0) {
@@ -67,24 +67,24 @@ s32 func_ov004_02278204(s32 a0, struct Unkov004_02277cc0 *a1, s32 a2, struct Unk
         }
     }
     a1 = (struct Unkov004_02277cc0 *) ((u8 *) a1 + 4);
-    v4 = func_ov004_02278cf4(v6->mUnk_02);
+    v4 = func_ov004_02278cf4(v6->mLength);
     v5 = a3 + a0;
     do {
-        switch (a1->mUnk_00) {
+        switch (a1->mType) {
             case 3:
-                v3 = func_ov004_02277fc8((struct Unkov004_0227811c *) a1, &v5->mUnk_008);
+                v3 = func_ov004_02277fc8((struct Unkov004_0227811c *) a1, &v5->mFourValueRecord0);
                 v1 |= 1;
                 break;
             case 4:
-                v3 = func_ov004_02277fc8((struct Unkov004_0227811c *) a1, &v5->mUnk_138);
+                v3 = func_ov004_02277fc8((struct Unkov004_0227811c *) a1, &v5->mFourValueRecord1);
                 v1 |= 2;
                 break;
             case 5:
-                v3 = func_ov004_0227811c((struct Unkov004_0227811c *) a1, &v5->mUnk_268);
+                v3 = func_ov004_0227811c((struct Unkov004_0227811c *) a1, &v5->mSingleValueRecord0);
                 v1 |= 4;
                 break;
             case 6:
-                v3 = func_ov004_0227811c((struct Unkov004_0227811c *) a1, &v5->mUnk_2d8);
+                v3 = func_ov004_0227811c((struct Unkov004_0227811c *) a1, &v5->mSingleValueRecord1);
                 v1 |= 8;
                 break;
             case 10:
@@ -97,7 +97,7 @@ s32 func_ov004_02278204(s32 a0, struct Unkov004_02277cc0 *a1, s32 a2, struct Unk
         if (v3 != 0) {
             return v3;
         }
-        v2 = func_ov004_02278cf4(a1->mUnk_02) + 4;
+        v2 = func_ov004_02278cf4(a1->mLength) + 4;
         v4 -= v2;
         a1 = (struct Unkov004_02277cc0 *) ((u8 *) a1 + v2);
     } while (v4 > 0);
@@ -115,7 +115,7 @@ s32 func_ov004_02278314(s32 a0) {
     return v1;
 }
 
-s32 func_ov004_02278324(s32 a0, struct Unkov004_02278378 *a1, struct Unkov004_02277e9c *a2, s32 a3) {
+s32 func_ov004_02278324(s32 a0, struct SendPacketScratch *a1, struct PacketTag *a2, s32 a3) {
     switch (a0) {
         case 0:
             func_ov004_02277a40(2);
@@ -131,7 +131,7 @@ s32 func_ov004_02278324(s32 a0, struct Unkov004_02278378 *a1, struct Unkov004_02
     }
 }
 
-s32 func_ov004_02278378(struct Unkov004_02278378 *a0, struct Unkov004_02277e9c *a1, s32 a2) {
+s32 func_ov004_02278378(struct SendPacketScratch *a0, struct PacketTag *a1, s32 a2) {
     struct Unkov004_022786e4 *v1;
     struct Unkov004_02277cc0 *v2;
     u16 *v3;
@@ -152,7 +152,7 @@ s32 func_ov004_02278378(struct Unkov004_02278378 *a0, struct Unkov004_02277e9c *
     v3 = v1->mUnk_18;
     func_ov004_02278bd8(&data_ov004_022f01e0, a1, 8);
     func_ov004_02278bd8(b1, &data_ov004_022f01e0, 8);
-    b0.mUnk_04 = func_ov004_02278604((struct Unkov004_02278604Y *) &v2->mUnk_04);
+    b0.mUnk_04 = func_ov004_02278604((struct Unkov004_02278604Y *) &v2->mNextOffset);
     if (b0.mUnk_04 < 0) {
         func_ov004_0227771c(3);
         if (v2) {
@@ -160,8 +160,8 @@ s32 func_ov004_02278378(struct Unkov004_02278378 *a0, struct Unkov004_02277e9c *
         }
         return -1;
     }
-    v2->mUnk_00 = 0;
-    v2->mUnk_02 = func_ov004_02278cb4((u16) b0.mUnk_04);
+    v2->mType = 0;
+    v2->mLength = func_ov004_02278cb4((u16) b0.mUnk_04);
     b0.mUnk_04 += 4;
     func_ov004_02278690(0, v3, v2, &b0.mUnk_04, &b0.mUnk_02, &b0);
     b0.mUnk_02 |= 0x10;
@@ -181,7 +181,7 @@ s32 func_ov004_02278378(struct Unkov004_02278378 *a0, struct Unkov004_02277e9c *
     return 0;
 }
 
-s32 func_ov004_022784bc(struct Unkov004_02278378 *a0, struct Unkov004_02277e9c *a1, s32 a2) {
+s32 func_ov004_022784bc(struct SendPacketScratch *a0, struct PacketTag *a1, s32 a2) {
     struct Unkov004_022786e4 *v1;
     u8 b28[8];
     struct Unkov004_022784bcY b20;
@@ -211,7 +211,7 @@ s32 func_ov004_022784bc(struct Unkov004_02278378 *a0, struct Unkov004_02277e9c *
     return 0;
 }
 
-s32 func_ov004_02278598(struct Unkov004_02278378 *a0, struct Unkov004_02277e9c *a1, s32 a2) {
+s32 func_ov004_02278598(struct SendPacketScratch *a0, struct PacketTag *a1, s32 a2) {
     struct Unkov004_022786e4 *v1;
     u8 b12[8];
 
@@ -256,7 +256,7 @@ s32 func_ov004_02278604(struct Unkov004_02278604Y *a0) {
 void func_ov004_02278690(s32 a0, u16 *a1, void *a2, s16 *a3, s16 *a4, void *a5) {
     if (a0 == 1) {
         *a4 = 1;
-        func_ov004_022787a4(a2, a1 + 2, *a3, (u8 *) a5, a1 + 1, data_ov004_022f01e0.mUnk_00, 8);
+        func_ov004_022787a4(a2, a1 + 2, *a3, (u8 *) a5, a1 + 1, data_ov004_022f01e0.mBytes, 8);
         *a1 = func_ov004_02278cb4((u16) *a3);
         *a3 = *a3 + 4;
     } else {
@@ -293,11 +293,11 @@ void func_ov004_0227873c(struct Unkov004_022786e4 *a0, s32 a1, s32 a2, s32 a3) {
 s32 func_ov004_022787a4(void *a0, u16 *a1, s32 a2, u8 *a3, u16 *a4, u8 *a5, s32 a6) {
     u8 *v1;
     u16 b0;
-    struct Unkov004_02278938 b4;
+    struct KeyStreamState b4;
 
     *a3 = func_ov004_02278978((u8 *) a0, a2);
     v1 = func_ov004_02276b58(a2);
-    b4.mUnk_08 = v1;
+    b4.mTable = v1;
     if (!v1) {
         return -1;
     }
@@ -307,17 +307,17 @@ s32 func_ov004_022787a4(void *a0, u16 *a1, s32 a2, u8 *a3, u16 *a4, u8 *a5, s32 
     func_ov004_02278bd8(data_ov004_022f01ea, a5, a6);
     func_ov004_022788a8(&b4, data_ov004_022f01e8, a6 + 2, a2);
     func_ov004_0227890c(&b4, (u8 *) a1, (u8 *) a0, a2);
-    func_ov004_02276b68(b4.mUnk_08);
+    func_ov004_02276b68(b4.mTable);
     return 0;
 }
 
 s32 func_ov004_02278820(u8 *a0, u8 *a1, s32 a2, s32 a3, void *a4, void *a5, s32 a6) {
     u8 *v1;
-    struct Unkov004_02278938 b0;
+    struct KeyStreamState b0;
     s32 v2;
 
     v1 = func_ov004_02276b58(a2);
-    b0.mUnk_08 = v1;
+    b0.mTable = v1;
     if (!v1) {
         func_ov004_0227771c(2);
         return -1;
@@ -329,14 +329,14 @@ s32 func_ov004_02278820(u8 *a0, u8 *a1, s32 a2, s32 a3, void *a4, void *a5, s32 
     v2 = func_ov004_02278978(a1, a2);
     if (v2 != a3) {
         func_ov004_0227771c(0x12);
-        func_ov004_02276b68(b0.mUnk_08);
+        func_ov004_02276b68(b0.mTable);
         return -1;
     }
-    func_ov004_02276b68(b0.mUnk_08);
+    func_ov004_02276b68(b0.mTable);
     return 0;
 }
 
-void func_ov004_022788a8(struct Unkov004_02278938 *a0, u8 *a1, u32 a2, u32 a3) {
+void func_ov004_022788a8(struct KeyStreamState *a0, u8 *a1, u32 a2, u32 a3) {
     u8 *v1;
     u32 v2;
     u32 v3;
@@ -345,17 +345,17 @@ void func_ov004_022788a8(struct Unkov004_02278938 *a0, u8 *a1, u32 a2, u32 a3) {
     u8 v6;
     u32 v7;
 
-    v1 = a0->mUnk_08;
-    a0->mUnk_04 = 0;
-    a0->mUnk_00 = 0;
-    a0->mUnk_0c = a3;
+    v1 = a0->mTable;
+    a0->mSwapIndex = 0;
+    a0->mIndex = 0;
+    a0->mTableCount = a3;
     for (v7 = 0; v7 < a3; v7++) {
         v1[v7] = v7;
     }
     v2 = 0;
     for (v3 = 0, v4 = 0; v4 < a3; v4++) {
         v5 = v1[v4];
-        v2 = (v5 + (v2 + a1[v3])) % a0->mUnk_0c;
+        v2 = (v5 + (v2 + a1[v3])) % a0->mTableCount;
         v6 = v1[v2];
         v1[v2] = v5;
         v1[v4] = v6;
@@ -365,7 +365,7 @@ void func_ov004_022788a8(struct Unkov004_02278938 *a0, u8 *a1, u32 a2, u32 a3) {
     }
 }
 
-void func_ov004_0227890c(struct Unkov004_02278938 *a0, u8 *a1, u8 *a2, u32 a3) {
+void func_ov004_0227890c(struct KeyStreamState *a0, u8 *a1, u8 *a2, u32 a3) {
     u32 v1;
     u8 v2;
 
@@ -375,7 +375,7 @@ void func_ov004_0227890c(struct Unkov004_02278938 *a0, u8 *a1, u8 *a2, u32 a3) {
     }
 }
 
-s32 func_ov004_02278938(struct Unkov004_02278938 *a0) {
+s32 func_ov004_02278938(struct KeyStreamState *a0) {
     u8 *v1;
     u32 v2;
     u8 v3;
@@ -383,17 +383,17 @@ s32 func_ov004_02278938(struct Unkov004_02278938 *a0) {
     u8 v5;
     s32 v6;
 
-    v1 = a0->mUnk_08;
-    v2 = a0->mUnk_0c;
-    v3 = (a0->mUnk_00 + 1) % v2;
+    v1 = a0->mTable;
+    v2 = a0->mTableCount;
+    v3 = (a0->mIndex + 1) % v2;
     v4 = v1[v3];
-    v5 = (v4 + a0->mUnk_04) % v2;
+    v5 = (v4 + a0->mSwapIndex) % v2;
     v6 = v1[v5];
-    a0->mUnk_00 = v3;
-    a0->mUnk_04 = v5;
+    a0->mIndex = v3;
+    a0->mSwapIndex = v5;
     v1[v5] = v4;
     v1[v3] = v6;
-    return v1[(v4 + v6) % a0->mUnk_0c];
+    return v1[(v4 + v6) % a0->mTableCount];
 }
 
 s32 func_ov004_02278978(u8 *a0, s32 a1) {
@@ -575,14 +575,14 @@ s32 func_ov004_02278bf4(s32 a0, void *a1, s32 a2, s32 a3, SOCSockAddrIn *a4, s32
     return SOC_RecvFrom(a0, a1, a2, a3, v1);
 }
 
-s32 func_ov004_02278c08(s32 a0, struct Unk022a0224Z *a1, void *a2, void *a3, struct Unkov004_02278c08 *a4) {
+s32 func_ov004_02278c08(s32 a0, struct Unk022a0224Z *a1, void *a2, void *a3, struct WaitTimeout *a4) {
     u64 v1;
-    struct Unkov004_02278c08
+    struct WaitTimeout
 
-        b0 = *(struct Unkov004_02278c08 *) a1;
+        b0 = *(struct WaitTimeout *) a1;
     v1 = 0;
-    v1 += (u64) a4->mUnk_00 * 0x01ff6210 / 64;
-    v1 += (u64) a4->mUnk_04 * 0x01ff6210 / 64;
+    v1 += (u64) a4->mSeconds * 0x01ff6210 / 64;
+    v1 += (u64) a4->mMicroseconds * 0x01ff6210 / 64;
     return func_022a0224((struct Unk022a0224Z *) &b0, 1, v1);
 }
 
@@ -659,14 +659,14 @@ s32 func_ov004_02278d20(void) {
 }
 
 void func_ov004_02278d90(struct Unk022a0224Z *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_06 = 0;
+    a0->mSocket = 0;
+    a0->mEvents = 0;
+    a0->mReturnedEvents = 0;
 }
 
 void func_ov004_02278d9c(s32 a0, struct Unk022a0224Z *a1) {
-    a1->mUnk_00 = (SOCLSocket *) a0;
-    a1->mUnk_04 = 1;
+    a1->mSocket = (SOCLSocket *) a0;
+    a1->mEvents = 1;
 }
 
 #pragma thumb off

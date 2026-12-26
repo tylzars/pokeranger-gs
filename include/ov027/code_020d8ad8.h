@@ -6,10 +6,10 @@ struct Unkov027_020d8c7c;
 struct Unkov027_020da558;
 
 struct Unkov027_020da558 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u8 mUnk_08;
+    /* 0 */ s32 mScanBuf;
+    /* 4 */ u16 mChannel;
+    /* 6 */ u16 mMaxChannelTime;
+    /* 8 */ u8 mBssid;
     /* 9 */ u8 mUnk_09;
     /* a */ u8 mUnk_0a;
     /* b */ u8 mUnk_0b;

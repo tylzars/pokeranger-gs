@@ -80,8 +80,8 @@ static inline void func_ov002_020e18b4_inline9(s32 a, s32 *b, s32 *c) {
 void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
     struct Unk020031ac v = *a1->func_v11(-1)->func_v11();
 
-    if (mUnk_cc >= 4 && mUnk_cc < 8 && ((UnkStruct_02065970 *) mUnk_17c)->func_02065a80(0xfffff) == 2 &&
-        mUnk_cc != 12 && mUnk_cc != 3) {
+    if (mUnk_cc >= 4 && mUnk_cc < 8 && ((ScriptRunner *) mUnk_17c)->func_02065a80(0xfffff) == 2 && mUnk_cc != 12 &&
+        mUnk_cc != 3) {
         if (!mUnk_174) {
             mUnk_cc = 11;
         } else {
@@ -161,7 +161,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     p = (struct Unk02021700B *) func_02021700(&a1->mUnk_1fa0);
                     break;
             }
-            if (!p || !((UnkStruct_02065970 *) mUnk_17c)->func_020667e0(p, (const char *) a1->func_ov002_020d85b0())) {
+            if (!p || !((ScriptRunner *) mUnk_17c)->func_020667e0(p, (const char *) a1->func_ov002_020d85b0())) {
                 if (data_020b61b0.func_02022610(0)) {
                     data_020b61b0.func_020224f0(0, 0x10, 0);
                 }
@@ -447,7 +447,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             data_020b617c.func_02021b1c(0x54, 0);
             void *p = (struct Unk02021700B *) func_02021700(&a1->mUnk_2000);
             if (p) {
-                ((UnkStruct_02065970 *) mUnk_17c)->func_020667e0(p, "sToCapture");
+                ((ScriptRunner *) mUnk_17c)->func_020667e0(p, "sToCapture");
             }
             mUnk_174 = 0;
             mUnk_cc = 7;

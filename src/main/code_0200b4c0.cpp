@@ -151,7 +151,7 @@ s32 func_0200b888(struct CG2DCell *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_04 = 2;
     a0->mUnk_08 = a1;
     v1 = a0->mUnk_00;
-    func_0206a68c((struct Unk0206a6e0 *) &a0->mUnk_10,
+    func_0206a68c((struct NNSG2dCellAnimation *) &a0->mUnk_10,
                   (NNSG2dAnimSequenceData *) NNS_G2dGetAnimSequenceByIdx(v1->mUnk_54.mUnk_18, (u16) a1),
                   v1->mUnk_38.mUnk_18);
     if (a2 >= 0) {

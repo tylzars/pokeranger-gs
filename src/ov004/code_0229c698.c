@@ -31,19 +31,19 @@ extern u8 data_ov004_022f29c8[];
 
 typedef struct Unkov004_0229c698_2 {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 04 */ s32 mKind;
+    /* 08 */ s32 (*mCallback)(...);
+    /* 0c */ s32 mDoneQueue;
+    /* 10 */ s32 *mData;
+    /* 14 */ s32 mRequestedAmount;
+    /* 18 */ s32 mListBuffer;
+    /* 1c */ s32 mEncodedOffset;
+    /* 20 */ s32 mEncodedCount;
 } Unkov004_0229c698_2;
 
 extern s32 data_ov004_022f2998;
 
-void func_ov004_0229c698(s32 a0, struct Unkov004_0229946c *a1, struct Unkov004_0229c698_2 *a2) {
+void func_ov004_0229c698(s32 a0, struct HttpResponse *a1, struct Unkov004_0229c698_2 *a2) {
     s32 (*v1)(...);
     s32 v2;
     s32 v5;
@@ -59,13 +59,13 @@ void func_ov004_0229c698(s32 a0, struct Unkov004_0229946c *a1, struct Unkov004_0
     char *v12;
     u8 b0[4];
 
-    v1 = a2->mUnk_08;
-    v2 = a2->mUnk_0c;
-    v3 = a2->mUnk_04;
+    v1 = a2->mCallback;
+    v2 = a2->mDoneQueue;
+    v3 = a2->mKind;
     v4 = -1;
     switch (a0) {
         case 0:
-            if (func_ov004_02299f58((struct Unkov004_0229946c *) a1, (char *) "HTTPSTATUSCODE", (char **) &v13) != 3) {
+            if (func_ov004_02299f58((struct HttpResponse *) a1, (char *) "HTTPSTATUSCODE", (char **) &v13) != 3) {
                 v5 = 3;
                 break;
             }
@@ -137,16 +137,16 @@ void func_ov004_0229c698(s32 a0, struct Unkov004_0229946c *a1, struct Unkov004_0
         case 1:
             break;
         case 2:
-            if (a2->mUnk_20) {
-                data_ov004_022f2994(a2->mUnk_20);
+            if (a2->mEncodedCount) {
+                data_ov004_022f2994(a2->mEncodedCount);
             }
-            if (a2->mUnk_1c) {
-                data_ov004_022f2994(a2->mUnk_1c);
+            if (a2->mEncodedOffset) {
+                data_ov004_022f2994(a2->mEncodedOffset);
             }
-            data_ov004_022f2994(a2->mUnk_18);
+            data_ov004_022f2994(a2->mListBuffer);
             break;
         case 3:
-            data_ov004_022f2994(a2->mUnk_10);
+            data_ov004_022f2994(a2->mData);
             break;
     }
     func_ov004_0229d62c();
@@ -167,7 +167,7 @@ void func_ov004_0229c698(s32 a0, struct Unkov004_0229946c *a1, struct Unkov004_0
 }
 
 void func_ov004_0229c9c8(s32 a0, s32 a1) {
-    func_ov004_02299b68((struct Unkov004_02298de8 *) a1);
+    func_ov004_02299b68((struct HttpRequest *) a1);
     func_ov004_0229d6c8();
     (*(s32(**)(...)) & data_ov004_022f2994)(a0);
 }

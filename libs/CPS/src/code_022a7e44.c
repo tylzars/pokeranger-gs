@@ -7,11 +7,11 @@ s32 func_ov004_022a7e44(CPSSoc *a0) {
     u8 *v4;
 
     v1 = a0->mHttpsState;
-    if (!v1->mReceivedBlock || v1->mUnk_456 == 0) {
+    if (!v1->mReceivedBlock || v1->mReceivedBlockReady == 0) {
         func_ov004_022a7d00(a0);
     }
     v4 = v1->mReceivedBlock;
-    if (v4 && v1->mUnk_456 != 0) {
+    if (v4 && v1->mReceivedBlockReady != 0) {
         return v1->mReceivedBlockEnd - v1->mReceivedBlockOffset;
     }
     if (!v4 && (a0->mState != 4 || v1->mSetupState == 9)) {

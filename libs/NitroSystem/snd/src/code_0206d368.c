@@ -11,11 +11,11 @@ void PlayerHeapDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     Unk0206d368 *a = mem;
     NNSSndSeqPlayer *n;
 
-    if (a->mUnk_08 == 0) {
+    if (a->mHeap == 0) {
         return;
     }
-    NNS_SndHeapDestroy(a->mUnk_08);
-    n = a->mUnk_0c;
+    NNS_SndHeapDestroy(a->mHeap);
+    n = a->mPlayer;
     if (n != NULL) {
         n->mHeap = 0;
         return;

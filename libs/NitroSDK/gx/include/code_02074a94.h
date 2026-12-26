@@ -5,10 +5,10 @@
 struct Unk02074ddc;
 
 struct Unk02074ddc {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ s32 *mUnk_04;
+    /* 00 */ u8 *mCurrent;
+    /* 04 */ s32 *mNextWord;
     /* 08 */ u8 pad_08[0x8];
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mNeedsZeroParam;
 };
 
 #ifdef __cplusplus

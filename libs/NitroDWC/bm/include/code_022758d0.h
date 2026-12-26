@@ -13,8 +13,8 @@ s32 func_ov004_022758d0(s32 *a0);
 #endif
 
 struct Unkov004_022ef460_2 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
+    /* 000 */ s32 mError;
+    /* 004 */ s32 mErrorCode;
 };
 
 #ifdef __cplusplus

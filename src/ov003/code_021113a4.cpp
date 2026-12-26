@@ -112,7 +112,7 @@ void func_ov003_02111480(CSkyEnemyObject *a0, Vec3 *a1, s32 a2, s32 a3) {
     s->mUnk_1d4 = 0xc;
 }
 
-class UnkStruct_02065970;
+class ScriptRunner;
 
 void func_ov003_02111550(Unkov003_02111550 *a0, Vec3 *a1, s32 a2) {
     a0->mUnk_74c = a0->mUnk_1dc;
@@ -283,7 +283,7 @@ void func_ov003_02111a40(Unkov003_0210a90c *a0) {
 
     v1 = data_ov003_02123148;
     func_02065940((Unk02065940 *) a0->mUnk_7a0, a0->mUnk_7c4, 0x80);
-    ((UnkStruct_02065970 *) a0->mUnk_7a0)->func_02065970();
+    ((ScriptRunner *) a0->mUnk_7a0)->func_02065970();
     func_020667e0(a0->mUnk_7a0, (Unk02021700B *) func_02021700((CScriptData *) &v1->mUnk_1fd0), a0->mUnk_9c8);
 }
 

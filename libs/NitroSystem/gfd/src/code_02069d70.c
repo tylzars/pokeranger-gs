@@ -25,11 +25,11 @@ void func_02069d70(AnimBank *v1) {
                 (u32) OFFSET_PTR(void, v8, (u32) v2[i].mPAnmFrameArray[(u32) j].mPContent);
         }
     }
-    if (v1->mUnk_14 == NULL) {
+    if (v1->mExtendedData == NULL) {
         return;
     }
-    v1->mUnk_14 = OFFSET_PTR(void, v1->mUnk_14, (u32) v1);
-    v5 = OFFSET_PTR(Unk02069d70B, v1->mUnk_14, 8);
+    v1->mExtendedData = OFFSET_PTR(void, v1->mExtendedData, (u32) v1);
+    v5 = OFFSET_PTR(Unk02069d70B, v1->mExtendedData, 8);
     v5->mUnk_04 = OFFSET_PTR(Unk02069d70, v5->mUnk_04, (u32) v5);
     for (k = 0; k < v5->mUnk_00; k++) {
         Unk02069d70 *v7 = &v5->mUnk_04[k];

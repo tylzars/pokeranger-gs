@@ -46,8 +46,8 @@ struct Unk02274d3cD {
 };
 
 struct Unk02274d3cC {
-    /* 00 */ struct Unk02274d3cD mUnk_00;
-    /* 04 */ struct Unk02274d3cD mUnk_04;
+    /* 00 */ struct Unk02274d3cD mUserGameInfo;
+    /* 04 */ struct Unk02274d3cD mUserGameInfoLength;
 };
 
 #ifdef __cplusplus

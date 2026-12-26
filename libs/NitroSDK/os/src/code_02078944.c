@@ -1,7 +1,7 @@
 #include "code_02078944.h"
 #include "code_02078b38.h"
 
-struct Unk02078b38 sAlarmQueue;
+struct AlarmState sAlarmQueue;
 
 OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
 void OSi_SetTimerReserved(u32 timerNum);

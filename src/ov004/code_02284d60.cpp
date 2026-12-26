@@ -19,7 +19,7 @@
 #include "types.h"
 #include "mi_memory.h"
 
-struct Unkov004_022f1a04 data_ov004_022f1a04;
+struct Jb5MoveState data_ov004_022f1a04;
 
 void func_ov004_02284d60(void) {
     struct Unkov004_02281f1c *v1;
@@ -28,8 +28,8 @@ void func_ov004_02284d60(void) {
 
     v1 = (struct Unkov004_02281f1c *) GetChildUserBuffer();
     v2 = func_ov004_02296bfc(0, 0);
-    data_ov004_022f1a04.mUnk_01 = 0;
-    data_ov004_022f1a04.mUnk_00 = 0;
+    data_ov004_022f1a04.mShowNext = 0;
+    data_ov004_022f1a04.mChildWaitEvent = 0;
     func_ov004_02284e30();
     MIi_CpuClear16(0, b16, 0x16);
     MIi_CpuCopy16(v1->mUnk_02, b16, v1->mUnk_01 << 1);
@@ -74,11 +74,11 @@ void func_ov004_02284f2c(void) {
     func_ov004_02284fa0();
     switch (GetMessageBoxResult()) {
         case 0:
-            data_ov004_022f1a04.mUnk_01 = 0;
+            data_ov004_022f1a04.mShowNext = 0;
             StartSoundSeq(7);
             break;
         case 1:
-            data_ov004_022f1a04.mUnk_01 = 1;
+            data_ov004_022f1a04.mShowNext = 1;
             StartSoundSeq(0xe);
             break;
         default:
@@ -97,7 +97,7 @@ void func_ov004_02284fa4(void) {
     if (func_ov004_0229254c() != 0) {
         return;
     }
-    if (data_ov004_022f1a04.mUnk_01 == 0) {
+    if (data_ov004_022f1a04.mShowNext == 0) {
         StartBlendBrightnessFade(3, 1, 1, 8);
     }
     StartBlendBrightnessFade(3, 0, 0x15, 8);
@@ -111,7 +111,7 @@ void func_ov004_02285000(void) {
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    if (data_ov004_022f1a04.mUnk_00 == 0 && data_ov004_022f1a04.mUnk_01 == 1) {
+    if (data_ov004_022f1a04.mChildWaitEvent == 0 && data_ov004_022f1a04.mShowNext == 1) {
         func_ov004_02281f10();
     } else {
         StartChildWaitStop();
@@ -122,22 +122,22 @@ void func_ov004_02285000(void) {
 void func_ov004_0228505c(void) {
     s32 v1;
 
-    if ((data_ov004_022f1a04.mUnk_00 != 0 || data_ov004_022f1a04.mUnk_01 == 0) &&
+    if ((data_ov004_022f1a04.mChildWaitEvent != 0 || data_ov004_022f1a04.mShowNext == 0) &&
         (v1 = IsChildWaitSessionReleased()) == 0) {
         return;
     }
     func_ov004_02296e60(0);
     ClearDispcntBits(0, 0x15);
-    if (data_ov004_022f1a04.mUnk_01 == 0) {
+    if (data_ov004_022f1a04.mShowNext == 0) {
         HideSubScreenMessage();
         ClearDispcntBits(1, 1);
     }
     func_ov004_02281b6c(0, 1);
-    if (data_ov004_022f1a04.mUnk_00 != 0) {
+    if (data_ov004_022f1a04.mChildWaitEvent != 0) {
         func_ov004_02281b5c(func_ov004_022849f8);
         return;
     }
-    if (data_ov004_022f1a04.mUnk_01 == 0) {
+    if (data_ov004_022f1a04.mShowNext == 0) {
         ClearDispcntBits(1, 1);
         func_ov004_02281b5c(func_ov004_022836f8);
         return;
@@ -146,5 +146,5 @@ void func_ov004_0228505c(void) {
 }
 
 void func_ov004_02285124(void) {
-    data_ov004_022f1a04.mUnk_00 = 1;
+    data_ov004_022f1a04.mChildWaitEvent = 1;
 }

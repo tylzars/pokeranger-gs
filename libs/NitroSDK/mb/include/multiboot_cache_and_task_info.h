@@ -21,14 +21,14 @@ void MBi_EndTaskThread(void (*a)(void));
 }
 #endif
 
-struct Unk0208c0d0B;
+struct PieceState;
 
-struct Unk0208c0d0B {
+struct PieceState {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ MbRequestPieceBuf *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 04 */ MbRequestPieceBuf *mPieceBuffer;
+    /* 08 */ s32 mPieceSize;
+    /* 0c */ s32 mPieceCount;
+    /* 10 */ s32 mBufSize;
 };
 
 #ifdef __cplusplus

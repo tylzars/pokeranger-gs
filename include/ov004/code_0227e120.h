@@ -8,7 +8,7 @@ typedef struct TaskEntry TaskEntry;
 typedef struct OamEntry {
     /* 00 */ u32 mAttr01;
     /* 04 */ u16 mAttr2;
-    /* 06 */ u16 mUnk_06;
+    /* 06 */ u16 mAffineParam;
 } OamEntry;
 
 // A run of OamEntry objects (mEntries, mEntryCount), linked into a list by mPrev and mNext.
@@ -86,11 +86,11 @@ void SetEditKeyboardAddCharEnabled(u8 canAdd);
 struct Unkov004_0227e2c4;
 struct Unkov004_0227e2c4Y;
 struct Unkov004_0227e2c4Z;
-struct Unkov004_02296af4Y;
+struct ObjTextCanvas;
 struct Unkov004_022970dc;
 
 typedef struct Unkov004_0227e2c4 {
-    /* 0 */ struct Unkov004_02296af4Y *mUnk_00[4];
+    /* 0 */ struct ObjTextCanvas *mUnk_00[4];
 } Unkov004_0227e2c4;
 
 typedef struct Unkov004_0227e2c4Y {
@@ -105,18 +105,18 @@ typedef struct Unkov004_0227e2c4Z {
     /* 6 */ u16 mUnk_06;
 } Unkov004_0227e2c4Z;
 
-typedef struct Unkov004_02296af4Y {
+typedef struct ObjTextCanvas {
     /* 00 */ s32 pad_00[5];
     /* 14 */ struct Unkov004_022970dc *mUnk_14;
     /* 18 */ void *mUnk_18;
     /* 1c */ NNSG2dFont *mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
-    /* 28 */ struct ObjCharRange *mUnk_28;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u8 mUnk_2e;
-    /* 2f */ u8 mUnk_2f;
-} Unkov004_02296af4Y;
+    /* 28 */ struct ObjCharRange *mCharRange;
+    /* 2c */ u16 mCharName;
+    /* 2e */ u8 mAreaWidth;
+    /* 2f */ u8 mAreaHeight;
+} ObjTextCanvas;
 
 #ifdef __cplusplus
 extern "C" {
@@ -133,13 +133,13 @@ void ReleaseLinkLevel(void);
 #include "ov004/code_022971ac.h"
 #include "ov004/code_0227d1c8.h"
 
-struct Unkov004_022af474;
-struct Unkov004_022af54c;
+struct ObjectPosition;
+struct ObjectSize;
 
-typedef struct Unkov004_022af54c {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-} Unkov004_022af54c;
+typedef struct ObjectSize {
+    /* 0 */ u16 mWidth;
+    /* 2 */ u16 mHeight;
+} ObjectSize;
 
 #ifdef __cplusplus
 extern "C" {
@@ -147,10 +147,10 @@ extern "C" {
 
 extern const u16 data_ov004_022af51c[];
 extern const u16 data_ov004_022af520[];
-extern const struct Unkov004_022af474 data_ov004_022af534[];
-extern const struct Unkov004_022af474 data_ov004_022af53c[];
-extern const struct Unkov004_022af54c data_ov004_022af54c[];
-extern const struct Unkov004_022af474 data_ov004_022af564[];
+extern const struct ObjectPosition data_ov004_022af534[];
+extern const struct ObjectPosition data_ov004_022af53c[];
+extern const struct ObjectSize data_ov004_022af54c[];
+extern const struct ObjectPosition data_ov004_022af564[];
 extern const Rect data_ov004_022aff10;
 extern s32 data_ov004_022b1b88[];
 

@@ -6,31 +6,31 @@
 #include "code_02078944.h"
 #include "code_0206ef2c.h"
 
-struct Unk02078ce0;
+struct OSVAlarm;
 
-struct Unk02078ce0B;
+struct VAlarmState;
 
-struct Unk02078ce0 {
-    /* 00 */ void (*mUnk_00)(...);
-    /* 04 */ void *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ struct Unk02078ce0 *mUnk_14;
-    /* 18 */ struct Unk02078ce0 *mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+struct OSVAlarm {
+    /* 00 */ void (*mHandler)(...);
+    /* 04 */ void *mArg;
+    /* 08 */ s32 mTag;
+    /* 0c */ s32 mDueFrame;
+    /* 10 */ s16 mScanLine;
+    /* 12 */ s16 mMaxLateLines;
+    /* 14 */ struct OSVAlarm *mPrev;
+    /* 18 */ struct OSVAlarm *mNext;
+    /* 1c */ s32 mPeriodic;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mCanceled;
 };
 
-struct Unk02078ce0B {
-    /* 00 */ u16 mUnk_00;
+struct VAlarmState {
+    /* 00 */ u16 mUseVAlarm;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unk02078ce0 *mUnk_0c;
-    /* 10 */ struct Unk02078ce0 *mUnk_10;
+    /* 04 */ s32 mPreviousVCount;
+    /* 08 */ s32 mVFrameCount;
+    /* 0c */ struct OSVAlarm *mHead;
+    /* 10 */ struct OSVAlarm *mTail;
 };
 
 #ifdef __cplusplus

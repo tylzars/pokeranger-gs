@@ -37,9 +37,9 @@ struct Unk0204b9a8 *func_0204b9a8(struct Unk0202272c *a0, s32 a1) {
 }
 
 static inline u32 data_020c20bc_inline_swapped(u16 m) {
-    u32 v = data_020c20bc.mUnk_00 * data_020c20bc.mUnk_04 + data_020c20bc.mUnk_08;
+    u32 v = data_020c20bc.mValue * data_020c20bc.mMultiplier + data_020c20bc.mIncrement;
 
-    data_020c20bc.mUnk_00 = v;
+    data_020c20bc.mValue = v;
     v >>= 0x10;
     if (m != 0) {
         v = (u32) (v * m) >> 0x10;

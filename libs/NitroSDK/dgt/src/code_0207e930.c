@@ -16,11 +16,11 @@ void func_0207e930(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     struct Unk0207e9c4B sp8;
 
     v1 = &sp8;
-    v1->mUnk_00 = data_020a18f4[0];
-    sp8.mUnk_00.mUnk_08 = sp38;
-    sp8.mUnk_00.mUnk_0c = sp24;
-    sp8.mUnk_00.mUnk_10 = (void (*)(void *)) DGT_Hash2Reset;
-    sp8.mUnk_00.mUnk_14 = (void (*)(void *, const void *, s32)) func_0207e5e0;
-    sp8.mUnk_00.mUnk_18 = (void (*)(void *, void *)) func_0207e734;
+    v1->mDigestLength = data_020a18f4[0];
+    sp8.mDigestLength.mContext = sp38;
+    sp8.mDigestLength.mDigestBuffer = sp24;
+    sp8.mDigestLength.mReset = (void (*)(void *)) DGT_Hash2Reset;
+    sp8.mDigestLength.mSetSource = (void (*)(void *, const void *, s32)) func_0207e5e0;
+    sp8.mDigestLength.mGetDigest = (void (*)(void *, void *)) func_0207e734;
     func_0207e9c4((void *) a0, (const void *) a1, a2, (const u8 *) a3, a4, v1);
 }

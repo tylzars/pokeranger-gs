@@ -34,7 +34,7 @@ struct Unkov004_02274e38 {
     /* 300 */ u8 mUnk_300[0xfe];
     /* 3fe */ u16 mUnk_3fe;
     /* 400 */ u8 pad_400[0x100];
-    /* 500 */ u8 mUnk_500[0x2];
+    /* 500 */ u8 mCrcTable[0x2];
 };
 
 struct Unkov004_022ef41c_2 {

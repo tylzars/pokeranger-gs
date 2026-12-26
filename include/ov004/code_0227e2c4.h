@@ -50,7 +50,7 @@ void AdvanceEditKeyboardSlideOutRow0(TaskEntry *task, void *arg);
 // The on-screen keyboard that edits an address: mDigitKeys, mExtraKeys and mRow4Keys, the row texts, mCursor, mInput
 // and the pressed, highlighted and cursor key indexes.
 typedef struct EditAddrKeyboard {
-    /* 00 */ struct Unkov004_02296af4Y *mRowTexts[4];
+    /* 00 */ struct ObjTextCanvas *mRowTexts[4];
     /* 10 */ OamEntry *mDigitKeys[10];
     /* 38 */ OamEntry *mExtraKeys[2];
     /* 40 */ OamRange *mRow4Keys[2];
@@ -82,7 +82,6 @@ void SetEditAddrKeyboardNextGroupEnabled(u8 canNextGroup);
 #ifdef __cplusplus
 }
 #endif
-
 
 struct Unkov004_0227ff70W;
 struct Unkov004_0227ff70X;
@@ -140,7 +139,7 @@ void func_ov004_0228034c(TaskEntry *a0, void *a1);
 
 #include "ov004/code_0227d1c8.h"
 
-struct Unkov004_022af474;
+struct ObjectPosition;
 
 #ifdef __cplusplus
 extern "C" {
@@ -150,9 +149,9 @@ extern const u8 data_ov004_022af7d8[];
 extern const u8 data_ov004_022af7dc[];
 extern const u16 data_ov004_022af7e8[];
 extern const u16 data_ov004_022af7ec[];
-extern const struct Unkov004_022af474 data_ov004_022af808[];
-extern const struct Unkov004_022af474 data_ov004_022af810[];
-extern const struct Unkov004_022af474 data_ov004_022af832[];
+extern const struct ObjectPosition data_ov004_022af808[];
+extern const struct ObjectPosition data_ov004_022af810[];
+extern const struct ObjectPosition data_ov004_022af832[];
 extern const char data_ov004_022af8cc[];
 
 void func_ov004_022803d0(TaskEntry *a0, void *a1);
@@ -225,14 +224,14 @@ void SetEditAddrKeyboardKeyHighlight(int a0, int a1);
 struct Unkov004_022af892;
 
 typedef struct Unkov004_022af892 {
-    /* 0 */ s8 mUnk_00[4];
+    /* 0 */ s8 mNextKeyIndex[4];
 } Unkov004_022af892;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-extern const struct Unkov004_022af474 data_ov004_022af85a[14];
+extern const struct ObjectPosition data_ov004_022af85a[14];
 extern const struct Unkov004_022af892 data_ov004_022af892[];
 
 void func_ov004_02281094(void);

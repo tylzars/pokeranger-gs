@@ -115,7 +115,7 @@ s32 func_020228ec(struct Unk020228ec *a0, s32 a1) {
     }
     a0->mUnk_250 = 0;
     a0->mUnk_248 = a1;
-    ((UnkStruct_02065970 *) a0->mUnk_0c)->func_02065970();
+    ((ScriptRunner *) a0->mUnk_0c)->func_02065970();
     v2 = func_020667e0((void *) a0->mUnk_0c, a0->mUnk_08, (void *) data_020a3020);
     if (v2 != 0) {
         a0->mUnk_00 = 1;
@@ -135,7 +135,7 @@ s32 func_02022944(struct Unk020228ec *a0, s32 a1) {
     }
     a0->mUnk_250 = 0;
     a0->mUnk_248 = a1;
-    ((UnkStruct_02065970 *) a0->mUnk_0c)->func_02065970();
+    ((ScriptRunner *) a0->mUnk_0c)->func_02065970();
     v2 = func_020667e0((void *) a0->mUnk_0c, a0->mUnk_08, (void *) data_020a302c);
     if (v2 != 0) {
         a0->mUnk_00 = 1;

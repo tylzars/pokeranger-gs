@@ -3,9 +3,9 @@
 #include "types.h"
 #include "code_020766f0.h"
 
-struct Unk02078f40 {
-    /* 0 */ vu16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
+struct OSResetState {
+    /* 0 */ vu16 mIsResetOccurred;
+    /* 2 */ u16 mIsInitReset;
 };
 
 // Receive callback for one FIFO tag: the tag, the 26-bit data word and the error bit.
@@ -26,7 +26,7 @@ void ResetFifoReceive(int tag, u32 data, BOOL err);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unk02078f40 sResetState;
+extern struct OSResetState sResetState;
 #ifdef __cplusplus
 }
 #endif

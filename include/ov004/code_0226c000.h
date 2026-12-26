@@ -8,7 +8,7 @@
 #include "code_02275a28.h"
 
 struct Unk02000e68;
-struct Unk02078ce0;
+struct OSVAlarm;
 struct CHeap;
 struct Unk02085c18;
 struct Unkov004_0226c014;
@@ -130,7 +130,7 @@ struct Unkov004_022f464c {
     /* 2284 */ s32 mUnk_2284;
     /* 2288 */ struct Unk02085c18 mUnk_2288;
     /* 22c0 */ u8 pad_22c0[0xc];
-    /* 22cc */ struct Unk02078ce0 mUnk_22cc;
+    /* 22cc */ struct OSVAlarm mUnk_22cc;
     /* 22f0 */ u8 pad_22f0[0x8];
     /* 22f8 */ u16 mUnk_22f8;
 };

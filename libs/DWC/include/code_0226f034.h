@@ -13,10 +13,10 @@ s32 func_ov004_0226f034(const u8 *a0, u8 *a1, s32 a2, u32 a3);
 #endif
 
 struct Unk022b0178 {
-    /* 00 */ char *mUnk_00;
-    /* 04 */ char *mUnk_04;
-    /* 08 */ char *mUnk_08;
-    /* 0c */ char *mUnk_0c;
+    /* 00 */ char *mSsidDecodeSecondXorKey;
+    /* 04 */ char *mUsbWepFirstXorKey;
+    /* 08 */ char *mSsidDecodeFirstXorKey;
+    /* 0c */ char *mUsbWepSecondXorKey;
 };
 
 #ifdef __cplusplus

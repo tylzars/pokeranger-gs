@@ -28,8 +28,8 @@ typedef struct Unkov004_02293c50 {
 
 typedef struct Unkov004_02293e58 {
     /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
+    /* 2 */ u16 mResultCode;
+    /* 4 */ u16 mState;
 } Unkov004_02293e58;
 
 #ifdef __cplusplus
@@ -64,11 +64,11 @@ typedef void (*WhPrintFunction)(u32 flags, const char *format, ...);
 }
 #endif
 
-struct Unkov004_02274d3cTF;
+struct WhWork;
 
 typedef struct Unkov004_022f1aa4 {
     /* 0 */ WhPrintFunction mUnk_00;
-    /* 4 */ struct Unkov004_02274d3cTF *mUnk_04;
+    /* 4 */ struct WhWork *mUnk_04;
 } Unkov004_022f1aa4;
 
 #ifdef __cplusplus
@@ -82,7 +82,6 @@ void EndWhMPCallback(WirelessMessage *event);
 #ifdef __cplusplus
 }
 #endif
-
 
 struct Unkov004_0229409c;
 

@@ -7,17 +7,17 @@ struct Unk0207e9c4B;
 struct Unk0207e9c4;
 
 struct Unk0207e9c4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ void (*mUnk_10)(void *context);
-    /* 14 */ void (*mUnk_14)(void *context, const void *input, s32 length);
-    /* 18 */ void (*mUnk_18)(void *context, void *digest);
+    /* 00 */ s32 mDigestLength;
+    /* 04 */ s32 mBlockLength;
+    /* 08 */ void *mContext;
+    /* 0c */ void *mDigestBuffer;
+    /* 10 */ void (*mReset)(void *context);
+    /* 14 */ void (*mSetSource)(void *context, const void *input, s32 length);
+    /* 18 */ void (*mGetDigest)(void *context, void *digest);
 };
 
 struct Unk0207e9c4B {
-    /* 0 */ struct Unk0207e9c4 mUnk_00;
+    /* 0 */ struct Unk0207e9c4 mDigestLength;
 };
 
 #ifdef __cplusplus

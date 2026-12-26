@@ -40,30 +40,30 @@ void func_0206f520(s32 a0, s32 a1) {
     s32 j;
     NNSSndStrmPlayer *v3;
 
-    if (data_020c5630.mUnk_00 != 0) {
+    if (data_020c5630.mStrmInitialized != 0) {
         func_0206f624(a1);
         return;
     }
-    data_020c5630.mUnk_00 = 1;
+    data_020c5630.mStrmInitialized = 1;
     NNS_FndInitList(&sFreeCommandList, 0);
     for (i = 0; i < 8; i++) {
         NNS_FndAppendListObject(&sFreeCommandList, &data_020c5660[i]);
     }
     OS_InitMutex(&data_020c5648);
-    data_020c5630.mUnk_08 = data_020c62a0;
+    data_020c5630.mDecodeBuffer = data_020c62a0;
     for (j = 0; j < 4; j++) {
         v3 = &data_020c5ccc[j];
         v3->mActiveFlag = 0;
         FS_InitFile(&v3->mFile);
         InitStrm(v3);
-        v3->mUnk_148 = j;
-        v3->mUnk_124 = 0;
-        v3->mUnk_12c = 0;
-        v3->mUnk_130 = 0;
+        v3->mPlayerNo = j;
+        v3->mChannelCapacity = 0;
+        v3->mBuffer = 0;
+        v3->mBufferSize = 0;
         v3->mAllocChannelCount = 0;
     }
     func_0206f624(a1);
     func_0206fe40(&data_020c57e0, a0);
 }
 
-Unk0206fe40 data_020c57e0;
+NNSSndStrmThread data_020c57e0;

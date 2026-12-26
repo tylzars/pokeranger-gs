@@ -18,10 +18,10 @@ struct Unk02023f64 {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unk020c20bc {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ u32 mUnk_04;
-    /* 8 */ u32 mUnk_08;
+struct Random32BitState {
+    /* 0 */ u32 mValue;
+    /* 4 */ u32 mMultiplier;
+    /* 8 */ u32 mIncrement;
 };
 
 struct Unk02026a20;
@@ -139,28 +139,28 @@ struct Unk0202b244 {
     /* 2c */ u8 pad_2c[8];
 };
 
-extern struct Unk020c20bc data_020c20bc;
+extern struct Random32BitState data_020c20bc;
 
 static inline u16 data_020c20bc_inline(u16 a0) {
-    data_020c20bc.mUnk_00 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
+    data_020c20bc.mValue = data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement;
     if (a0 == 0) {
-        return data_020c20bc.mUnk_00 >> 16;
+        return data_020c20bc.mValue >> 16;
     }
-    return (data_020c20bc.mUnk_00 >> 16) * a0 >> 16;
+    return (data_020c20bc.mValue >> 16) * a0 >> 16;
 }
 
 // MATH_Rand16: the context comes in as a pointer (one ldm of the three words)
-static inline u16 MATH_Rand16_i(struct Unk020c20bc *c, u16 max) {
-    c->mUnk_00 = c->mUnk_04 * c->mUnk_00 + c->mUnk_08;
+static inline u16 MATH_Rand16_i(struct Random32BitState *c, u16 max) {
+    c->mValue = c->mMultiplier * c->mValue + c->mIncrement;
     if (max == 0) {
-        return (u16) (c->mUnk_00 >> 16);
+        return (u16) (c->mValue >> 16);
     } else {
-        return (u16) (((c->mUnk_00 >> 16) * max) >> 16);
+        return (u16) (((c->mValue >> 16) * max) >> 16);
     }
 }
 
 // the same with an s32 maximum, narrowed once more (lsl #16, lsrs #16), and an s32 result (a cast to u16 shows as a
 // shift pair, a comparison is signed)
-static inline s32 MATH_Rand16_i2(struct Unk020c20bc *c, s32 max) {
+static inline s32 MATH_Rand16_i2(struct Random32BitState *c, s32 max) {
     return MATH_Rand16_i(c, max);
 }

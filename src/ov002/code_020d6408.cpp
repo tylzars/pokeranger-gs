@@ -71,9 +71,9 @@ static inline struct Unk020d6408K func_ov002_020d6408_inline8(struct CLargeBmpMa
     return b;
 }
 
-static inline u16 func_ov002_020d6408_inline7(struct Unk020c20bc *a, u16 b) {
-    a->mUnk_00 = a->mUnk_04 * a->mUnk_00 + a->mUnk_08;
-    return b == 0 ? a->mUnk_00 >> 16 : ((a->mUnk_00 >> 16) * b) >> 16;
+static inline u16 func_ov002_020d6408_inline7(struct Random32BitState *a, u16 b) {
+    a->mValue = a->mMultiplier * a->mValue + a->mIncrement;
+    return b == 0 ? a->mValue >> 16 : ((a->mValue >> 16) * b) >> 16;
 }
 
 static inline s32 func_ov002_020d6408_inline9(s32 a) {

@@ -5,7 +5,7 @@
 #include "code_02078b38.h"
 
 struct Unk02078a5c;
-struct Unk02078ce0B;
+struct VAlarmState;
 struct Unk020c68a4;
 
 #ifdef __cplusplus
@@ -16,7 +16,7 @@ struct Unk020c68a4 {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u8 pad_02[0x2];
     /* 4 */ struct Unk02078a5c *mUnk_04;
-    /* 8 */ struct Unk02078ce0B *mUnk_08;
+    /* 8 */ struct VAlarmState *mUnk_08;
 };
 
 u32 func_02078b28(void);

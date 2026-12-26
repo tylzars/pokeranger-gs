@@ -3,51 +3,51 @@
 #include "types.h"
 #include "code_02085794.h"
 
-struct Unkov027_020da658;
-struct Unkov027_020d9b6cZ;
+struct LinkTransfer;
+struct LinkParams;
 struct Unkov027_020da9fc;
 
-struct Unk020d949cB {
-    /* 00 */ u32 mUnk_00_0 : 8;
-    /* 01 */ u32 mUnk_00_8 : 4;
+struct LinkHeader {
+    /* 00 */ u32 mMagic : 8;
+    /* 01 */ u32 mVersion : 4;
     /* 01 */ u32 mUnk_00_12 : 4;
-    /* 02 */ u32 mUnk_00_16 : 16;
+    /* 02 */ u32 mMatchId : 16;
 };
 
-struct Unkov027_020d9b6cZ {
-    /* 0 */ struct Unk020d949cB mUnk_00;
-    /* 4 */ u16 *mUnk_04;
-    /* 8 */ u16 *mUnk_08;
+struct LinkParams {
+    /* 0 */ struct LinkHeader mHeader;
+    /* 4 */ u16 *mSecondWords;
+    /* 8 */ u16 *mFirstWords;
 };
 
-struct Unk020d949cC {
-    /* 00 */ struct Unk020d949cB mUnk_00;
-    /* 04 */ struct Unk020d949cB mUnk_04;
+struct LinkHeaderPair {
+    /* 00 */ struct LinkHeader mFixedHeader;
+    /* 04 */ struct LinkHeader mCallerHeader;
 };
 
-struct Unkov027_020da658 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ struct Unkov027_020da9fc *mUnk_08;
-    /* 0c */ struct Unkov027_020da9fc *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+struct LinkTransfer {
+    /* 00 */ void *mBuffer;
+    /* 04 */ void *mData;
+    /* 08 */ struct Unkov027_020da9fc *mSendPacket;
+    /* 0c */ struct Unkov027_020da9fc *mReceivePacket;
+    /* 10 */ s32 mSize;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u8 mUnk_1a;
-    /* 1b */ u8 mUnk_1b;
-    /* 1c */ u8 mUnk_1c;
+    /* 18 */ u8 mDirection;
+    /* 19 */ u8 mState;
+    /* 1a */ u8 mTimer;
+    /* 1b */ u8 mRepliesRemaining;
+    /* 1c */ u8 mPacketType;
 };
 
 struct Unkov027_020da9fc {
-    /* 00 */ struct Unk020d949cB mUnk_00;
-    /* 04 */ struct Unk020d949cB mUnk_04;
-    /* 08 */ u32 mUnk_08_0 : 8;
-    /* 09 */ u32 mUnk_08_8 : 8;
-    /* 0a */ u32 mUnk_08_16 : 16;
-    /* 0c */ u32 mUnk_0c_0 : 8;
-    /* 0d */ u32 mUnk_0c_8 : 24;
-    /* 10 */ s32 mUnk_10;
+    /* 00 */ struct LinkHeader mHeader;
+    /* 04 */ struct LinkHeader mCallerHeader;
+    /* 08 */ u32 mType : 8;
+    /* 09 */ u32 mStatus : 8;
+    /* 0a */ u32 mCrc : 16;
+    /* 0c */ u32 mHeaderSize : 8;
+    /* 0d */ u32 mDataSize : 24;
+    /* 10 */ s32 mBody;
 };
 
 #ifdef __cplusplus
@@ -74,7 +74,7 @@ void func_ov027_020d9afc(void *a0, u32 a1, u16 a2);
 s32 func_ov027_020d9b3c(void);
 s32 func_ov027_020d9b44(void);
 s32 func_ov027_020d9b4c(void);
-void func_ov027_020d9b6c(struct Unkov027_020d9b6cZ *a0, void *a1);
+void func_ov027_020d9b6c(struct LinkParams *a0, void *a1);
 void func_ov027_020d9d24(void);
 void func_ov027_020d9db8(void);
 void func_ov027_020d9ef4(void);

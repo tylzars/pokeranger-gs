@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unkov027_020eacdc;
+struct WirelessLink;
 
 #ifdef __cplusplus
 extern "C" {

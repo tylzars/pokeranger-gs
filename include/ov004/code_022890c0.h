@@ -2,25 +2,25 @@
 
 #include "types.h"
 
-struct Unkov004_02297a30;
-struct Unkov004_022f1a2c;
+struct Jb3List;
+struct Jb3ListState;
 
-typedef struct Unkov004_022f1a2c {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
+typedef struct Jb3ListState {
+    /* 0 */ u8 mSelectedId;
+    /* 1 */ u8 mMode;
+    /* 2 */ u8 mSelectedRow;
     /* 3 */ u8 pad_03[0x1];
-    /* 4 */ u16 mUnk_04;
+    /* 4 */ u16 mScrollY;
     /* 6 */ u8 pad_06[0x2];
-    /* 8 */ struct Unkov004_02297a30 *mUnk_08;
-} Unkov004_022f1a2c;
+    /* 8 */ struct Jb3List *mList;
+} Jb3ListState;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 extern const s8 data_ov004_022afb8c[];
-extern struct Unkov004_022f1a2c data_ov004_022f1a2c;
+extern struct Jb3ListState data_ov004_022f1a2c;
 
 void func_ov004_022890c0(void);
 
@@ -144,10 +144,10 @@ void func_ov004_0228a7bc(void);
 struct Unkov004_022afb5a;
 
 typedef struct Unkov004_022afb5a {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
+    /* 0 */ u16 mX;
+    /* 2 */ u16 mY;
+    /* 4 */ u16 mRight;
+    /* 6 */ u16 mBottom;
 } Unkov004_022afb5a;
 
 typedef struct Unkov004_022afab4B {

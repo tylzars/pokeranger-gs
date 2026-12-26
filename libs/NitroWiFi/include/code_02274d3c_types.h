@@ -56,7 +56,7 @@ typedef struct Hash20Context {
 struct HttpsState {
     /* 000 */ u8 mMasterSecret[0x30];
     /* 030 */ u8 mReusedEntry;
-    /* 031 */ u8 mUnk_031;
+    /* 031 */ u8 mAnswerMatchedEntry;
     /* 032 */ u16 mCommonValue;
     /* 034 */ u8 mOfferBlock[0x20];
     /* 054 */ u8 mAnswerBlock[0x20];
@@ -78,7 +78,7 @@ struct HttpsState {
     // 1 on the side that receives the type 1 message, 0 on the side that sends it.
     /* 454 */ u8 mReceivesOfferRecord;
     /* 455 */ u8 mSetupState;
-    /* 456 */ u8 mUnk_456;
+    /* 456 */ u8 mReceivedBlockReady;
     /* 458 */ s32 mDigestKind;
     /* 45c */ s32 mTaggedItemPrefixIndex;
     /* 460 */ u8 *mDigestStart;

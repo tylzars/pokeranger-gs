@@ -9,7 +9,7 @@ void MIi_CpuCopy32(const void *src, void *dest, u32 size);
 s32 func_020741f8(void);
 
 void GXS_BeginLoadBGExtPltt(void) {
-    gSubBgExtPaletteLoadBankMask.mUnk_00 = func_020741f8();
+    gSubBgExtPaletteLoadBankMask.mSubBgExtPaletteLoadBankMask = func_020741f8();
 }
 
 void GXS_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
@@ -24,6 +24,6 @@ void GXS_EndLoadBGExtPltt(void) {
     if (GXi_DmaId != -1) {
         MI_WaitDma(GXi_DmaId);
     }
-    GX_SetBankForSubBGExtPltt(gSubBgExtPaletteLoadBankMask.mUnk_00);
-    gSubBgExtPaletteLoadBankMask.mUnk_00 = 0;
+    GX_SetBankForSubBGExtPltt(gSubBgExtPaletteLoadBankMask.mSubBgExtPaletteLoadBankMask);
+    gSubBgExtPaletteLoadBankMask.mSubBgExtPaletteLoadBankMask = 0;
 }

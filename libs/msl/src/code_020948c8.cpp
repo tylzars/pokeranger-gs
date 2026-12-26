@@ -7,10 +7,10 @@
 #include "code_02094ce4.h"
 #include "main/code_02093c98.h"
 
-struct Unk02094020 *func_020948d0(ThrowState *a0, UnwindInfo *a1) {
+struct CatchRecord *func_020948d0(ThrowState *a0, UnwindInfo *a1) {
     UnwindWalk b4;
     s32 b0;
-    struct Unk02094020 *v1;
+    struct CatchRecord *v1;
     s32 v2;
 
     b4.mInfo = *a1;
@@ -44,20 +44,20 @@ struct Unk02094020 *func_020948d0(ThrowState *a0, UnwindInfo *a1) {
         break;
     }
     ReadSignedVariableLengthValue(b4.mInfo.mAction + 1, &b0);
-    v1 = (struct Unk02094020 *) (b4.mState.mFramePointer + b0);
-    a0->mTypeName = v1->mUnk_04;
-    a0->mObject = v1->mUnk_00;
+    v1 = (struct CatchRecord *) (b4.mState.mFramePointer + b0);
+    a0->mTypeName = v1->mTypeName;
+    a0->mObject = v1->mObject;
     a0->mDestructor = NULL;
     a0->mCatchRecord = v1;
     return v1;
 }
 
-s32 func_02094a24(u8 *a0, struct Unk02093a84 *a1) {
+s32 func_02094a24(u8 *a0, struct ExceptionSpec *a1) {
     struct Unk02094a24Z b0;
     struct Unk02094a24 *v1;
 
-    v1 = a1->mUnk_0c;
-    for (u32 i = 0; i < a1->mUnk_00; i++) {
+    v1 = a1->mTypes;
+    for (u32 i = 0; i < a1->mTypeCount; i++) {
         b0.mUnk_04 = (u8 *) (v1->mUnk_00 | (v1->mUnk_01 << 8) | (v1->mUnk_02 << 0x10) | (v1->mUnk_03 << 0x18));
         if (MatchEncodedTypeStrings(a0, b0.mUnk_04, &b0.mUnk_00)) {
             return TRUE;
@@ -67,23 +67,23 @@ s32 func_02094a24(u8 *a0, struct Unk02093a84 *a1) {
     return FALSE;
 }
 
-void func_02094aa8(ThrowState *a0, UnwindInfo *a1, struct Unk02093a84 *a2, u8 *a3) {
+void func_02094aa8(ThrowState *a0, UnwindInfo *a1, struct ExceptionSpec *a2, u8 *a3) {
 #pragma exception_terminate
-    struct Unk02094020 *v1;
+    struct CatchRecord *v1;
 
     func_02094020(a0, a1, a3);
-    v1 = (struct Unk02094020 *) (a0->mFramePointer + a2->mUnk_08);
-    v1->mUnk_00 = a0->mObject;
-    v1->mUnk_04 = a0->mTypeName;
-    v1->mUnk_08 = a0->mDestructor;
-    v1->mUnk_14 = a3;
-    func_0209559c(a0, a1, a1->mFunction + a2->mUnk_04);
+    v1 = (struct CatchRecord *) (a0->mFramePointer + a2->mRecordOffset);
+    v1->mObject = a0->mObject;
+    v1->mTypeName = a0->mTypeName;
+    v1->mDestructor = a0->mDestructor;
+    v1->mAction = a3;
+    func_0209559c(a0, a1, a1->mFunction + a2->mCodeOffset);
 }
 
 u8 *func_02094b08(ThrowState *a0, UnwindInfo *a1, u32 *a2) {
     u8 *v1;
     struct Unk02094d40W b10;
-    struct Unk02093a84 b0;
+    struct ExceptionSpec b0;
     UnwindWalk v3;
     s32 v2;
 
@@ -100,10 +100,10 @@ u8 *func_02094b08(ThrowState *a0, UnwindInfo *a1, u32 *a2) {
                 }
                 break;
             case 15:
-                b0.mUnk_0c = (struct Unk02094a24 *) ReadSignedVariableLengthValue(
-                    ReadUnsignedVariableLengthValue(ReadUnsignedVariableLengthValue(v3.mInfo.mAction + 1, &b0.mUnk_00),
-                                                    &b0.mUnk_04),
-                    &b0.mUnk_08);
+                b0.mTypes = (struct Unk02094a24 *) ReadSignedVariableLengthValue(
+                    ReadUnsignedVariableLengthValue(
+                        ReadUnsignedVariableLengthValue(v3.mInfo.mAction + 1, &b0.mTypeCount), &b0.mCodeOffset),
+                    &b0.mRecordOffset);
                 if (!func_02094a24((u8 *) a0->mTypeName, &b0)) {
                     func_02094aa8(a0, a1, &b0, v3.mInfo.mAction);
                 }

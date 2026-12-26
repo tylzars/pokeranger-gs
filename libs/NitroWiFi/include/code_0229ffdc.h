@@ -7,11 +7,11 @@ struct Unk0229ffdc;
 
 struct Unk0229ffdc {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ void (*mUnk_04)(u32 name, void *block, s32 size);
+    /* 04 */ void (*mFree)(u32 name, void *block, s32 size);
     /* 08 */ u8 pad_08[0x4];
-    /* 0c */ void *(*mUnk_0c)(u32 name, s32 size);
+    /* 0c */ void *(*mAlloc)(u32 name, s32 size);
     /* 10 */ u8 pad_10[0x30];
-    /* 40 */ SOCLConfig mUnk_40;
+    /* 40 */ SOCLConfig mSoclConfig;
 };
 
 struct Unkov004_0229ffdcB;

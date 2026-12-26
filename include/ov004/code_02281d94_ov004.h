@@ -72,18 +72,18 @@ void SetChildWaitCallback(void *callback);
 
 #include "ov004/code_0208b094.h"
 
-struct Unkov004_02293480B;
+struct MultiBootChildRecord;
 struct Unkov004_02294d34;
 struct Unkov004_022958c4;
-struct Unkov004_02274d3cTF;
+struct WhWork;
 struct Unkov004_022f19d0;
-struct Unkov004_022f1aa0;
+struct MultiBootParent;
 
-typedef struct Unkov004_02293480B {
-    /* 00 */ MBUserInfo mUnk_00;
-    /* 16 */ u8 mUnk_16[0x6];
-    /* 1c */ u16 mUnk_1c;
-} Unkov004_02293480B;
+typedef struct MultiBootChildRecord {
+    /* 00 */ MBUserInfo mUserInfo;
+    /* 16 */ u8 mMacAddress[0x6];
+    /* 1c */ u16 mAid;
+} MultiBootChildRecord;
 
 typedef struct Unkov004_02294d34 {
     /* 00 */ u8 pad_00[0x48];
@@ -95,23 +95,23 @@ typedef struct Unkov004_022958c4 {
     /* 2 */ u8 pad_02[0x42];
 } Unkov004_022958c4;
 
-typedef struct Unkov004_022f1aa0 {
-    /* 00000 */ u16 mUnk_00;
-    /* 00002 */ u16 mUnk_02;
-    /* 00004 */ u16 mUnk_04;
-    /* 00006 */ u16 mUnk_06;
-    /* 00008 */ u16 mUnk_08;
-    /* 0000a */ u16 mUnk_0a;
-    /* 0000c */ u16 mUnk_0c;
-    /* 0000e */ struct Unkov004_02293480B mUnk_0e[1];
-    /* 0002c */ SegmentBuffer mUnk_2c;
+typedef struct MultiBootParent {
+    /* 00000 */ u16 mState;
+    /* 00002 */ u16 mConnectedMask;
+    /* 00004 */ u16 mRequestedMask;
+    /* 00006 */ u16 mDownloadPendingMask;
+    /* 00008 */ u16 mDownloadStartedMask;
+    /* 0000a */ u16 mSendCompleteMask;
+    /* 0000c */ u16 mBootedMask;
+    /* 0000e */ struct MultiBootChildRecord mRecords[1];
+    /* 0002c */ SegmentBuffer mSegmentBuffer;
     /* 00288 */ u8 pad_288[0xfdb8];
-    /* 10040 */ u8 mUnk_10040[0xb100];
-    /* 1b140 */ u8 *mUnk_1b140;
-    /* 1b144 */ SegmentBuffer *mUnk_1b144;
+    /* 10040 */ u8 mCommWork[0xb100];
+    /* 1b140 */ u8 *mMultiBootWorkPointer;
+    /* 1b144 */ SegmentBuffer *mFileBuffer;
     /* 1b148 */ u8 pad_1b148[0x18];
-    /* 1b160 */ struct Unkov004_02274d3cTF mUnk_1b160;
-} Unkov004_022f1aa0;
+    /* 1b160 */ struct WhWork mWhWork;
+} MultiBootParent;
 
 #ifdef __cplusplus
 extern "C" {
@@ -151,7 +151,7 @@ typedef struct Unkov004_022f19d0 {
     /* 00ac8 */ s32 mUnk_ac8;
     /* 00acc */ u8 mUnk_acc;
     /* 00acd */ u8 pad_acd[0x33];
-    /* 00b00 */ struct Unkov004_022f1aa0 mUnk_b00;
+    /* 00b00 */ struct MultiBootParent mUnk_b00;
     /* 1da80 */ u8 pad_1da80[0x818];
     /* 1e298 */ s32 (*mUnk_1e298)(...);
     /* 1e29c */ TaskEntry *mUnk_1e29c;

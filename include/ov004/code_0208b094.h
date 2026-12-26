@@ -6,7 +6,7 @@
 
 struct Unk02274d3cB;
 struct Unk0208b094B;
-struct Unkov004_02274d3cTF;
+struct WhWork;
 
 typedef struct Unk02274d3cB {
     /* 0 */ u8 pad_00[0x1];
@@ -20,8 +20,8 @@ typedef struct Unk0208b094B {
 extern "C" {
 #endif
 
-typedef struct Unkov004_02274d3cTF {
-    /* 0000 */ struct Unk02274d3cC *mUnk_00;
+typedef struct WhWork {
+    /* 0000 */ struct Unk02274d3cC *mParentParameter;
     /* 0004 */ u16 mUnk_04;
     /* 0006 */ u8 pad_06[0x2];
     /* 0008 */ s32 mUnk_08;
@@ -37,19 +37,19 @@ typedef struct Unkov004_02274d3cTF {
     /* 0034 */ u16 mUnk_34;
     /* 0036 */ u16 mUnk_36;
     /* 0038 */ u8 pad_38[0x8];
-    /* 0040 */ s32 mUnk_40;
-    /* 0044 */ s32 mUnk_44;
+    /* 0040 */ s32 mState;
+    /* 0044 */ s32 mConnectMode;
     /* 0048 */ s32 mUnk_48;
-    /* 004c */ s32 (*mUnk_4c)(...);
+    /* 004c */ s32 (*mConnectCallback)(...);
     /* 0050 */ u16 mUnk_50;
-    /* 0052 */ u16 mUnk_52;
-    /* 0054 */ s32 mUnk_54;
-    /* 0058 */ s32 mUnk_58;
-    /* 005c */ u16 mUnk_5c;
-    /* 005e */ u16 mUnk_5e;
-    /* 0060 */ u16 mUnk_60;
+    /* 0052 */ u16 mConnectedMask;
+    /* 0054 */ s32 mErrorCode;
+    /* 0058 */ s32 mRandomSeed;
+    /* 005c */ u16 mDecidedChannel;
+    /* 005e */ u16 mLowestBusyRatio;
+    /* 0060 */ u16 mLowestBusyChannelMask;
     /* 0062 */ u8 pad_62[0x1e];
-    /* 0080 */ u8 mUnk_80[0x3c0];
+    /* 0080 */ u8 mWmSystemBuffer[0x3c0];
     /* 0440 */ struct Unk02274d3cB mUnk_440;
     /* 0441 */ u8 pad_441[0xbf];
     /* 0500 */ u16 mUnk_500;
@@ -80,21 +80,21 @@ typedef struct Unkov004_02274d3cTF {
     /* 05e4 */ s32 mUnk_5e4;
     /* 05e8 */ s32 mUnk_5e8;
     /* 05ec */ u8 pad_5ec[0x994];
-    /* 0f80 */ u8 mUnk_f80[0xe0];
-    /* 1060 */ u8 mUnk_1060[0x240];
-    /* 12a0 */ s32 mUnk_12a0;
-    /* 12a4 */ s32 mUnk_12a4;
+    /* 0f80 */ u8 mSendBuffer[0xe0];
+    /* 1060 */ u8 mReceiveBuffer[0x240];
+    /* 12a0 */ s32 mSendBufferSize;
+    /* 12a4 */ s32 mReceiveBufferSize;
     /* 12a8 */ u8 pad_12a8[0x100];
     /* 13a8 */ s32 mUnk_13a8;
-    /* 13ac */ s32 (*mUnk_13ac)(...);
+    /* 13ac */ s32 (*mWepKeyCallback)(...);
     /* 13b0 */ s32 mUnk_13b0;
     /* 13b4 */ u8 pad_13b4[0xc];
-    /* 13c0 */ u8 mUnk_13c0[0x20];
-    /* 13e0 */ WMDataSharing mUnk_13e0;
-    /* 1c00 */ WMDataSet mUnk_1c00;
-    /* 1e00 */ u8 mUnk_1e00[0x1f];
+    /* 13c0 */ u8 mWepKey[0x20];
+    /* 13e0 */ WMDataSharing mDataSharingInfo;
+    /* 1c00 */ WMDataSet mReceiveData;
+    /* 1e00 */ u8 mKeySharingInfo[0x1f];
     /* 1e1f */ u8 mUnk_1e1f[0x1];
-} Unkov004_02274d3cTF;
+} WhWork;
 
 #ifdef __cplusplus
 }

@@ -6,106 +6,106 @@
 
 struct Unkov004_022ef364 data_ov004_022ef364;
 
-void func_ov004_02271884(struct Unkov004_02270170 *a0);
-void func_ov004_02271340(struct Unkov004_02270170 *a0);
+void func_ov004_02271884(struct Http *a0);
+void func_ov004_02271340(struct Http *a0);
 void func_ov004_02270170(void *a0);
 s32 func_ov004_02270060(s32 a0);
 
-s32 func_ov004_0226fc98(struct Unkov004_0226fc98C *a0, struct Unkov004_02270170 *a1) {
+s32 func_ov004_0226fc98(struct AuthCreateParams *a0, struct Http *a1) {
     void *(*v1)(char *, s32);
-    struct Unk0226fc98 *v2;
+    struct DWCAuth *v2;
     s32 v6;
 
-    v1 = a0->mUnk_40;
-    if (data_ov004_022ef364.mUnk_08 != 0) {
+    v1 = a0->mAlloc;
+    if (data_ov004_022ef364.mAuth != 0) {
         return 2;
     }
     v2 = v1("ALLOC DWCauth", 0x13f4);
-    data_ov004_022ef364.mUnk_08 = v2;
+    data_ov004_022ef364.mAuth = v2;
     if (v2 == 0) {
         return 2;
     }
     MI_CpuFill8(v2, 0, 0x13f4);
-    data_ov004_022ef364.mUnk_08->mUnk_1314 = a1;
+    data_ov004_022ef364.mAuth->mHttp = a1;
     data_ov004_022ef364.mUnk_00 = 0;
-    MI_CpuFill8(&data_ov004_022ef364.mUnk_08->mUnk_1008, 0, 0x1c4);
-    data_ov004_022ef364.mUnk_08->mUnk_1008 = 0x4e84;
-    v2 = data_ov004_022ef364.mUnk_08;
-    v2->mUnk_11cc = *a0;
-    v2->mUnk_11cc.mUnk_32 = 0;
-    data_ov004_022ef364.mUnk_08->mUnk_11cc.mUnk_35[0xa] = 0;
-    data_ov004_022ef364.mUnk_08->mUnk_1004 = func_ov004_02270060(1);
-    v6 = data_ov004_022ef364.mUnk_08->mUnk_1004;
+    MI_CpuFill8(&data_ov004_022ef364.mAuth->mReturncode, 0, 0x1c4);
+    data_ov004_022ef364.mAuth->mReturncode = 0x4e84;
+    v2 = data_ov004_022ef364.mAuth;
+    v2->mCreateParams = *a0;
+    v2->mCreateParams.mUnk_32 = 0;
+    data_ov004_022ef364.mAuth->mCreateParams.mUnk_35[0xa] = 0;
+    data_ov004_022ef364.mAuth->mError = func_ov004_02270060(1);
+    v6 = data_ov004_022ef364.mAuth->mError;
     if (v6 != 0) {
         return v6;
     }
-    data_ov004_022ef364.mUnk_04 = 0;
+    data_ov004_022ef364.mIsWfc = 0;
     func_ov004_0226fdbc();
     return 0;
 }
 
 void func_ov004_0226fdbc(void) {
-    OS_InitMutex(&data_ov004_022ef364.mUnk_08->mUnk_13d8);
-    data_ov004_022ef364.mUnk_08->mUnk_13f0 = 0;
-    if (data_ov004_022ef364.mUnk_08->mUnk_1318.mId == 0 ||
-        OS_IsThreadTerminated(&data_ov004_022ef364.mUnk_08->mUnk_1318) != 0) {
-        OS_CreateThread(&data_ov004_022ef364.mUnk_08->mUnk_1318, func_ov004_02270170, &data_ov004_022ef364.mUnk_08,
-                        data_ov004_022ef364.mUnk_08->mUnk_0000 + 0x1000, 0x1000, 0x10);
-        OS_WakeupThreadDirect(&data_ov004_022ef364.mUnk_08->mUnk_1318);
+    OS_InitMutex(&data_ov004_022ef364.mAuth->mMutex);
+    data_ov004_022ef364.mAuth->mAbort = 0;
+    if (data_ov004_022ef364.mAuth->mThread.mId == 0 ||
+        OS_IsThreadTerminated(&data_ov004_022ef364.mAuth->mThread) != 0) {
+        OS_CreateThread(&data_ov004_022ef364.mAuth->mThread, func_ov004_02270170, &data_ov004_022ef364.mAuth,
+                        data_ov004_022ef364.mAuth->mStack + 0x1000, 0x1000, 0x10);
+        OS_WakeupThreadDirect(&data_ov004_022ef364.mAuth->mThread);
     }
 }
 
 void func_ov004_0226fe70(void) {
-    if (data_ov004_022ef364.mUnk_08 != NULL) {
-        OS_LockMutex(&data_ov004_022ef364.mUnk_08->mUnk_13d8);
-        data_ov004_022ef364.mUnk_08->mUnk_13f0 = 1;
-        OS_UnlockMutex(&data_ov004_022ef364.mUnk_08->mUnk_13d8);
-        if (data_ov004_022ef364.mUnk_08->mUnk_1314 != NULL) {
-            func_ov004_02271340(data_ov004_022ef364.mUnk_08->mUnk_1314);
+    if (data_ov004_022ef364.mAuth != NULL) {
+        OS_LockMutex(&data_ov004_022ef364.mAuth->mMutex);
+        data_ov004_022ef364.mAuth->mAbort = 1;
+        OS_UnlockMutex(&data_ov004_022ef364.mAuth->mMutex);
+        if (data_ov004_022ef364.mAuth->mHttp != NULL) {
+            func_ov004_02271340(data_ov004_022ef364.mAuth->mHttp);
         }
-        if (data_ov004_022ef364.mUnk_08->mUnk_1318.mId != 0) {
-            OS_JoinThread(&data_ov004_022ef364.mUnk_08->mUnk_1318);
+        if (data_ov004_022ef364.mAuth->mThread.mId != 0) {
+            OS_JoinThread(&data_ov004_022ef364.mAuth->mThread);
         }
     }
 }
 
 void func_ov004_0226fefc(void) {
-    if (data_ov004_022ef364.mUnk_08 != NULL) {
-        void (*v1)(char *, void *, s32) = data_ov004_022ef364.mUnk_08->mUnk_11cc.mUnk_44;
+    if (data_ov004_022ef364.mAuth != NULL) {
+        void (*v1)(char *, void *, s32) = data_ov004_022ef364.mAuth->mCreateParams.mFree;
 
-        if (data_ov004_022ef364.mUnk_08->mUnk_1314 != NULL) {
-            func_ov004_02271884(data_ov004_022ef364.mUnk_08->mUnk_1314);
+        if (data_ov004_022ef364.mAuth->mHttp != NULL) {
+            func_ov004_02271884(data_ov004_022ef364.mAuth->mHttp);
         }
-        v1("FREE DWCauth", data_ov004_022ef364.mUnk_08, 0);
-        data_ov004_022ef364.mUnk_08 = NULL;
+        v1("FREE DWCauth", data_ov004_022ef364.mAuth, 0);
+        data_ov004_022ef364.mAuth = NULL;
     }
 }
 
 void func_ov004_0226ff54(void) {
-    if (data_ov004_022ef364.mUnk_08->mUnk_1318.mId != 0) {
-        OS_JoinThread(&data_ov004_022ef364.mUnk_08->mUnk_1318);
+    if (data_ov004_022ef364.mAuth->mThread.mId != 0) {
+        OS_JoinThread(&data_ov004_022ef364.mAuth->mThread);
     }
 }
 
 s32 func_ov004_0226ff84(void) {
     s32 v1;
 
-    if (data_ov004_022ef364.mUnk_08 == NULL) {
+    if (data_ov004_022ef364.mAuth == NULL) {
         return 0x16;
     }
-    OS_LockMutex(&data_ov004_022ef364.mUnk_08->mUnk_13d8);
-    v1 = data_ov004_022ef364.mUnk_08->mUnk_1004;
-    OS_UnlockMutex(&data_ov004_022ef364.mUnk_08->mUnk_13d8);
+    OS_LockMutex(&data_ov004_022ef364.mAuth->mMutex);
+    v1 = data_ov004_022ef364.mAuth->mError;
+    OS_UnlockMutex(&data_ov004_022ef364.mAuth->mMutex);
     return v1;
 }
 
 void func_ov004_0226ffd0(s32 *a0) {
     s32 v1;
 
-    if (data_ov004_022ef364.mUnk_08 == NULL) {
+    if (data_ov004_022ef364.mAuth == NULL) {
         MI_CpuFill8(a0, 0, 0x1c4);
     }
-    MI_CpuCopy8(&data_ov004_022ef364.mUnk_08->mUnk_1008, a0, 0x1c4);
+    MI_CpuCopy8(&data_ov004_022ef364.mAuth->mReturncode, a0, 0x1c4);
     v1 = *a0;
     if (v1 < 20000 || v1 >= 30000) {
         *a0 = 0x5206;

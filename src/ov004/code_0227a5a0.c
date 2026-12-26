@@ -44,24 +44,24 @@ s32 func_ov004_0227a5a0(void) {
     s32 v9;
     s32 v5;
     s32 v8;
-    struct Unkov004_0227a3d4B *v12;
+    struct EntrySummary *v12;
     WMBssDesc *v10;
     s32 v7;
     char b1[0x20];
     OSAlarm b0;
     size_t v3;
-    struct Unkov004_0227a3d4 *v1;
-    struct Unkov004_0227a3d4 *v2;
+    struct EntrySummaryList *v1;
+    struct EntrySummaryList *v2;
 
     v4 = -1;
     v2 = 0;
     v7 = 0;
     v3 = data_ov004_022f0410.mUnk_70 * 0x30 + 0x34;
-    v1 = (struct Unkov004_0227a3d4 *) func_ov004_0227cf48(1, v3);
+    v1 = (struct EntrySummaryList *) func_ov004_0227cf48(1, v3);
     if (v1 == 0) {
         goto L1;
     }
-    v2 = (struct Unkov004_0227a3d4 *) func_ov004_0227cf48(1, v3);
+    v2 = (struct EntrySummaryList *) func_ov004_0227cf48(1, v3);
     if (v2 == 0) {
         goto L1;
     }
@@ -137,21 +137,21 @@ s32 func_ov004_0227a5a0(void) {
         v10 = data_ov004_022f0410.mUnk_5c;
         if (v4 > 0) {
             for (; v11 < v4; v11++) {
-                memcpy(v1->mUnk_04[v9].mUnk_04, v10->mSsid, 0x20);
-                v1->mUnk_04[v9].mUnk_00 = v10->mSsidLength;
-                v1->mUnk_04[v9].mUnk_04[v10->mSsidLength] = 0;
-                v1->mUnk_04[v9].mUnk_2e = (v10->mCapaInfo & 0x10) ? 1 : 0;
-                __memcpy(v1->mUnk_04[v9].mUnk_28, v10->mBssid, 6);
+                memcpy(v1->mEntries[v9].mSsid, v10->mSsid, 0x20);
+                v1->mEntries[v9].mSsidLength = v10->mSsidLength;
+                v1->mEntries[v9].mSsid[v10->mSsidLength] = 0;
+                v1->mEntries[v9].mBit4Set = (v10->mCapaInfo & 0x10) ? 1 : 0;
+                __memcpy(v1->mEntries[v9].mAddress, v10->mBssid, 6);
                 v9++;
                 v10++;
             }
         }
-        v1->mUnk_00 = v4;
+        v1->mCount = v4;
         if (data_ov004_022f0410.mUnk_38 != 1 && func_ov004_0227a3d4(v1, v2, &v7) != 0) {
-            v12 = &v1->mUnk_04[v7];
+            v12 = &v1->mEntries[v7];
             data_ov004_022f0410.mUnk_18 = v7;
-            strcpy(data_ov004_022f0920, (char *) v12->mUnk_04);
-            __memcpy(&data_ov004_022f08c0, v12->mUnk_28, 6);
+            strcpy(data_ov004_022f0920, (char *) v12->mSsid);
+            __memcpy(&data_ov004_022f08c0, v12->mAddress, 6);
             func_ov004_0227cfb0(b1, &data_ov004_022f08c0);
             break;
         }

@@ -3,13 +3,13 @@
 #include "code_022aac50.h"
 
 struct Unkov004_022ac4e4 {
-    /* 00 */ u8 mUnk_00;
+    /* 00 */ u8 mState;
     /* 01 */ u8 pad_01[0x1];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unkov004_022ac4e4 *mUnk_08;
-    /* 0c */ struct Unkov004_022ac4e4 *mUnk_0c;
-    /* 10 */ u8 mUnk_10[0x4];
+    /* 02 */ u16 mLinkLevel;
+    /* 04 */ s32 mIndex;
+    /* 08 */ struct Unkov004_022ac4e4 *mPrevious;
+    /* 0c */ struct Unkov004_022ac4e4 *mNext;
+    /* 10 */ u8 mData[0x4];
     /* 14 */ u8 mUnk_14;
     /* 15 */ u8 pad_15[0xbb];
 };
@@ -63,7 +63,7 @@ struct Unkov004_022ac4e4 *func_ov004_022ac32c(void) {
         v8 = &v2->mUnk_0c;
         do {
             v3 = &v8[v7];
-            if (v3->mUnk_00 == 0) {
+            if (v3->mState == 0) {
                 break;
             }
         } while (++v7 < v6);
@@ -71,14 +71,14 @@ struct Unkov004_022ac4e4 *func_ov004_022ac32c(void) {
     if (v7 >= v6) {
         return v3;
     }
-    v3->mUnk_00 = 1;
-    v3->mUnk_04 = v2->mUnk_00;
-    v3->mUnk_0c = 0;
-    v3->mUnk_08 = v2->mUnk_08;
+    v3->mState = 1;
+    v3->mIndex = v2->mUnk_00;
+    v3->mNext = 0;
+    v3->mPrevious = v2->mUnk_08;
     v2->mUnk_08 = v3;
-    v9 = v3->mUnk_08;
+    v9 = v3->mPrevious;
     if (v9) {
-        v9->mUnk_0c = v3;
+        v9->mNext = v3;
     } else {
         v2->mUnk_04 = v3;
     }

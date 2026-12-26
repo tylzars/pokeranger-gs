@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void func_0206a6e0(struct Unk0206a6e0 *a0, s32 a1);
+void func_0206a6e0(struct NNSG2dCellAnimation *a0, s32 a1);
 
 #ifdef __cplusplus
 }

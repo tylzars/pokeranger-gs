@@ -34,15 +34,15 @@ void func_ov004_0228d384(void);
 }
 #endif
 
-struct Unkov004_022f1a54;
+struct WayState;
 
-typedef struct Unkov004_022f1a54 {
-    /* 0 */ s8 mUnk_00;
-    /* 1 */ s8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
+typedef struct WayState {
+    /* 0 */ s8 mSavedIndex;
+    /* 1 */ s8 mSelectedIndex;
+    /* 2 */ u8 mChosen;
     /* 3 */ u8 pad_03[0x1];
-    /* 4 */ void *mUnk_04;
-} Unkov004_022f1a54;
+    /* 4 */ void *mYbBgStep21Ncl;
+} WayState;
 
 #ifdef __cplusplus
 extern "C" {
@@ -52,7 +52,7 @@ extern const s8 data_ov004_022afc86[][4][4];
 extern const Rect data_ov004_022afcb0[][4];
 extern const Rect data_ov004_022afcf0[][4];
 extern const s8 data_ov004_022afca8[];
-extern struct Unkov004_022f1a54 data_ov004_022f1a54;
+extern struct WayState data_ov004_022f1a54;
 
 void func_ov004_0228d400(s32 a0);
 void func_ov004_0228d5f4(void);

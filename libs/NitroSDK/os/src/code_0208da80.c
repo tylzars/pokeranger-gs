@@ -57,7 +57,7 @@ struct Unk020c6594_8 {
     /* a0 */ s32 mUnk_a0;
     /* a4 */ struct Unkov004_022a6e84 *mUnk_a4;
     /* a8 */ u8 pad_a8[0x8];
-    /* b0 */ struct Unk02078ce0 *mUnk_b0;
+    /* b0 */ struct OSVAlarm *mUnk_b0;
     /* b4 */ s32 (*mUnk_b4)();
     /* b8 */ u8 pad_b8[0x8];
     /* c0 */ struct Unk0208bdf4_4 *mUnk_c0;
@@ -105,10 +105,10 @@ s32 func_0208da80(s32 a0) {
         data_020cfc60[0] = OSi_ThreadInfo.mCurrentThread->mId;
         data_020cfc84[0] = 1;
     }
-    while (data_020cfb50.mUnk_08 > 0) {
-        v3 = data_020cfb50.mUnk_08 - 1;
+    while (data_020cfb50.mExitFunctionCount > 0) {
+        v3 = data_020cfb50.mExitFunctionCount - 1;
         v4 = data_020cfb60[v3];
-        data_020cfb50.mUnk_08 = v3;
+        data_020cfb50.mExitFunctionCount = v3;
         v4();
     }
     v5 = data_020cfc84;
@@ -117,10 +117,10 @@ s32 func_0208da80(s32 a0) {
     if (v6 == 0) {
         OS_UnlockMutex(data_020cfca8);
     }
-    v7 = data_020cfb50.mUnk_00;
+    v7 = data_020cfb50.mExitTailCallback;
     if (v7 != 0) {
         v7();
-        data_020cfb50.mUnk_00 = 0;
+        data_020cfb50.mExitTailCallback = 0;
     }
     return _Z13func_02095618i(fflush(0));
 }

@@ -31,11 +31,11 @@ void func_ov004_0227ce7c(u8 *a0, u32 *a1, u32 a2) {
     }
 }
 
-void func_ov004_0227cea8(struct Unkov004_0227c634Z *a0, u8 *a1, u32 a2) {
+void func_ov004_0227cea8(struct HashBlockWords *a0, u8 *a1, u32 a2) {
     u32 v1;
     s32 *v2;
 
-    v2 = &a0->mUnk_00;
+    v2 = &a0->mWords;
     for (v1 = 0; v1 < a2; v1 += 4) {
         *v2++ = a1[v1] | (a1[v1 + 1] << 8) | (a1[v1 + 2] << 0x10) | (a1[v1 + 3] << 0x18);
     }
@@ -59,7 +59,7 @@ void func_ov004_0227ceec(void *a0, s32 a1, u32 a2) {
 }
 
 void func_ov004_0227cf04(u8 *a0, u8 *a1, s32 a2) {
-    struct Unkov004_0227c540 b0;
+    struct HashContext b0;
 
     func_ov004_0227c540(&b0);
     func_ov004_0227c568(&b0, a1, a2);

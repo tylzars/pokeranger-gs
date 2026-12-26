@@ -196,7 +196,7 @@ struct Unk020c6594_10 {
     /* a0 */ s32 mUnk_a0;
     /* a4 */ struct Unkov004_022a6e84_3 *mUnk_a4;
     /* a8 */ u8 pad_a8[0x8];
-    /* b0 */ struct Unk02078ce0 *mUnk_b0;
+    /* b0 */ struct OSVAlarm *mUnk_b0;
     /* b4 */ s32 (*mUnk_b4)();
     /* b8 */ u8 pad_b8[0x8];
     /* c0 */ struct Unk0208bdf4_6 *mUnk_c0;
@@ -209,7 +209,7 @@ void func_ov004_022a80ac(s32 a0) {
     struct Unkov004_022a6e84_3 *v1;
 
     _Z13func_02000b9cPKv(0x2000c5c);
-    v1 = OSi_ThreadInfo.mCurrentThread->mUnk_a4[0];
+    v1 = OSi_ThreadInfo.mCurrentThread->mSpecific[0];
     if (v1) {
         v1->mUnk_09 = a0;
     }
@@ -279,7 +279,7 @@ void func_ov004_022a80dc(s32 a0) {
         return;
     }
     do {
-        v5 = v4->mUnk_a4[0];
+        v5 = v4->mSpecific[0];
         if (v5) {
             v6 = v5->mUnk_00;
             if (v6 != 0) {

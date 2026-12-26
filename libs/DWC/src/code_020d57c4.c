@@ -35,7 +35,7 @@ struct Unkov004_02291f80_8 {
 };
 
 struct Unkov004_022afdecB_9 {
-    /* 00 */ struct Unkov004_02291ae4B *mUnk_00;
+    /* 00 */ struct UsbScanEntry *mUnk_00;
     /* 04 */ u8 pad_04[0x4];
     /* 08 */ u16 mUnk_08;
     /* 0a */ u8 pad_0a[0x6];

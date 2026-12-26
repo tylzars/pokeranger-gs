@@ -218,7 +218,7 @@ s32 func_ov028_020d37cc(Unkov028_020d36b4 *a0) {
     if (v2 != 0) {
         v3 = (s32) func_02021700((CScriptData *) ((*(s32 *) &data_ov028_020dd700) + 0x1e0));
         func_02065940((Unk02065940 *) (v2 + 0x22c), (u8 *) (v2 + 0x250), 0x80);
-        ((UnkStruct_02065970 *) ((v2 + 0x22c)))->func_02065970();
+        ((ScriptRunner *) ((v2 + 0x22c)))->func_02065970();
         func_020667e0((void *) (v2 + 0x22c), (Unk02021700B *) v3, (void *) v1);
     }
     return 0;

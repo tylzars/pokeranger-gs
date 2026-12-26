@@ -9,18 +9,18 @@
 #include "code_022a6258.h"
 
 struct Unkov004_022a6258 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
+    /* 00 */ s32 mModulusLength;
+    /* 04 */ s32 mModulus;
+    /* 08 */ s32 mPrime1Length;
+    /* 0c */ s32 mPrime1;
+    /* 10 */ s32 mPrime2Length;
+    /* 14 */ s32 mPrime2;
+    /* 18 */ s32 mExponent1Length;
+    /* 1c */ s32 mExponent1;
+    /* 20 */ s32 mExponent2Length;
+    /* 24 */ s32 mExponent2;
+    /* 28 */ s32 mCoefficientLength;
+    /* 2c */ s32 mCoefficient;
 };
 
 void func_ov004_022a9d08(u16 *a0, u16 *a1, u16 *a2, s32 a3, u16 *a4);
@@ -36,10 +36,10 @@ void func_ov004_022a6258(u8 *a0, u8 *a1, struct Unkov004_022a6258 *a2) {
     u16 *p6;
     u16 *p7;
 
-    if (a2 == NULL || a2->mUnk_00 == 0) {
+    if (a2 == NULL || a2->mModulusLength == 0) {
         return;
     }
-    n = a2->mUnk_00 * 2 / 2 + 1;
+    n = a2->mModulusLength * 2 / 2 + 1;
     p0 = (u16 *) data_ov004_022f2c90(n * 0x14);
     if (p0 == NULL) {
         return;
@@ -51,25 +51,25 @@ void func_ov004_022a6258(u8 *a0, u8 *a1, struct Unkov004_022a6258 *a2) {
     p5 = p4 + n;
     p6 = p5 + n;
     p7 = p6 + n;
-    CPSi_big_from_char(p0, a1, a2->mUnk_00, n);
-    CPSi_big_from_char(p1, a2->mUnk_1c, a2->mUnk_18, n);
-    CPSi_big_from_char(p5, a2->mUnk_0c, a2->mUnk_08, n);
+    CPSi_big_from_char(p0, a1, a2->mModulusLength, n);
+    CPSi_big_from_char(p1, a2->mExponent1, a2->mExponent1Length, n);
+    CPSi_big_from_char(p5, a2->mPrime1, a2->mPrime1Length, n);
     {
         s32 v = func_ov004_022a5334();
 
         func_ov004_022a9d08(p3, p0, p1, n, p5);
-        CPSi_big_from_char(p1, a2->mUnk_24, a2->mUnk_20, n);
-        CPSi_big_from_char(p5, a2->mUnk_14, a2->mUnk_10, n);
+        CPSi_big_from_char(p1, a2->mExponent2, a2->mExponent2Length, n);
+        CPSi_big_from_char(p5, a2->mPrime2, a2->mPrime2Length, n);
         func_ov004_022a9d08(p4, p0, p1, n, p5);
         func_ov004_022a5380(v);
     }
     CPSi_big_sub(p0, p3, p4, n);
-    CPSi_big_from_char(p1, a2->mUnk_2c, a2->mUnk_28, n);
+    CPSi_big_from_char(p1, a2->mCoefficient, a2->mCoefficientLength, n);
     func_ov004_022a947c(p2, p0, p1, n);
-    CPSi_big_from_char(p1, a2->mUnk_14, a2->mUnk_10, n);
+    CPSi_big_from_char(p1, a2->mPrime2, a2->mPrime2Length, n);
     func_ov004_022a947c(p0, p2, p1, n);
     CPSi_big_add(p2, p0, p4, n);
-    CPSi_big_from_char(p1, a2->mUnk_04, a2->mUnk_00, n);
+    CPSi_big_from_char(p1, a2->mModulus, a2->mModulusLength, n);
     if (CPSi_big_sign(p2, n) < 0) {
         CPSi_big_negate(p2, n);
         func_ov004_022a9720(NULL, p2, p1, p6, n, p7);

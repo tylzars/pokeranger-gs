@@ -8,10 +8,10 @@ s32 func_ov004_022758f0(s32 *a0, s32 *a1) {
     s32 v1;
 
     if (a0) {
-        *a0 = data_ov004_022ef460.mUnk_04;
+        *a0 = data_ov004_022ef460.mErrorCode;
     }
     if (a1) {
-        v1 = data_ov004_022ef460.mUnk_00;
+        v1 = data_ov004_022ef460.mError;
         switch (v1) {
             case 2:
             case 3:
@@ -56,5 +56,5 @@ s32 func_ov004_022758f0(s32 *a0, s32 *a1) {
                 break;
         }
     }
-    return data_ov004_022ef460.mUnk_00;
+    return data_ov004_022ef460.mError;
 }

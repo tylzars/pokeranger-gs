@@ -91,8 +91,8 @@ void CCommuTextPrimitive::func_v4() {
     ::func_ov002_02113628(this, 0);
     mUnk_3c.mUnk_00 = mUnk_fc;
     mUnk_3c.mUnk_04 = mUnk_100;
-    v2 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-    data_020c20bc.mUnk_00 = v2;
+    v2 = data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement;
+    data_020c20bc.mValue = v2;
     mUnk_3c.mUnk_14 = (u16) (u16) ((v2 >> 0x10) * 0x8 >> 0x10) + 0x30;
     mUnk_3c.mUnk_08 = 0;
     mUnk_3c.mUnk_0c = 0;

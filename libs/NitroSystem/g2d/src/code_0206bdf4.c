@@ -3,13 +3,13 @@
 #include "code_0206adf8.h"
 
 struct Unk0209ca20 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
+    /* 0 */ u8 mWidthShift;
+    /* 1 */ u8 mHeightShift;
 };
 
 struct Unk02006c4c {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
+    /* 00 */ u32 mAttr01;
+    /* 04 */ u16 mAttr23;
     /* 06 */ u8 pad_06[0x2];
 };
 
@@ -50,8 +50,8 @@ s32 func_0206bdf4(struct Unk02006c4c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5
         v3 = 31 - func_0206adf8_inline(a2);
     }
     v2 = &data_0209ca20[v3][v4];
-    v5 = v2->mUnk_00;
-    v6 = v2->mUnk_01;
+    v5 = v2->mWidthShift;
+    v6 = v2->mHeightShift;
     v7 = a1 & (-1 << v5);
     v8 = a2 & (-1 << v6);
     if (a5 == 0) {
@@ -68,11 +68,11 @@ s32 func_0206bdf4(struct Unk02006c4c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5
         v13 = a4 + (v17 << v6) * 8;
         for (v12 = 0; v12 < v10; v12++) {
             v18 = (a3 + (v12 << v5) * 8) & 0x1ff;
-            v1->mUnk_00 = (v1->mUnk_00 & 0xfe00ff00) | (v13 & 0xff) | (v18 << 16);
-            v1->mUnk_00 = (v1->mUnk_00 & 0x3fff3fff) | v16;
-            v1->mUnk_04 = (v1->mUnk_04 & -0x400) | a6;
+            v1->mAttr01 = (v1->mAttr01 & 0xfe00ff00) | (v13 & 0xff) | (v18 << 16);
+            v1->mAttr01 = (v1->mAttr01 & 0x3fff3fff) | v16;
+            v1->mAttr23 = (v1->mAttr23 & -0x400) | a6;
             a6 += v11;
-            v1->mUnk_00 = (v1->mUnk_00 & ~0x2000) | (a5 << 13);
+            v1->mAttr01 = (v1->mAttr01 & ~0x2000) | (a5 << 13);
             v1++;
         }
     }

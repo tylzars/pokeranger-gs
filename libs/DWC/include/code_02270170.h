@@ -8,9 +8,9 @@
 #include "code_020788a0.h"
 #include "code_02068e10.h"
 
-static inline void func_ov004_02270170_inline(struct Unkov004_02270170 *a0) {
-    if (a0->mUnk_1b38.mId != 0) {
-        OS_JoinThread(&a0->mUnk_1b38);
+static inline void func_ov004_02270170_inline(struct Http *a0) {
+    if (a0->mThread.mId != 0) {
+        OS_JoinThread(&a0->mThread);
     }
 }
 

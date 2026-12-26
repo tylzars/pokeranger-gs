@@ -41,10 +41,11 @@ u8 IsBlendBrightnessFadeSlotBusy(int screen) {
 
 BlendBrightnessFadeSlot *gBlendBrightnessFadeSlots;
 
-const struct Unkov004_022afef8 data_ov004_022afef8 = {{{0, -16, 0, 0x10}}, {{0x11, 0x10, 1, 0}}, {{-16, 0, 0x10, 0}}};
+const struct BlendBrightnessFadeTables data_ov004_022afef8 = {
+    {{0, -16, 0, 0x10}}, {{0x11, 0x10, 1, 0}}, {{-16, 0, 0x10, 0}}};
 
 u32 StartBlendBrightnessFade(s32 a0, s32 a1, u32 a2, u16 a3) {
-    Unkov004_022afef8B b0 = data_ov004_022afef8.mUnk_08;
+    BlendFadeKindValues b0 = data_ov004_022afef8.mStartLevels;
     BlendBrightnessFadeSlot *v1;
 
     if (a1 == 1) {
@@ -56,9 +57,9 @@ u32 StartBlendBrightnessFade(s32 a0, s32 a1, u32 a2, u16 a3) {
         return 0;
     }
     if (a1 == 1) {
-        G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, a2, b0.mUnk_00[a0]);
+        G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, a2, b0.mByKind[a0]);
     } else {
-        G2x_SetBlendBrightness_(&reg_G2_BLDCNT, a2, b0.mUnk_00[a0]);
+        G2x_SetBlendBrightness_(&reg_G2_BLDCNT, a2, b0.mByKind[a0]);
     }
     v1->mTask = func_ov004_022988b4(1, func_ov004_022967ec, (void *) v1, 0xc8);
     v1->mFrames = 0;
@@ -72,12 +73,12 @@ void func_ov004_022967ec(TaskEntry *a0, void *arg) {
     BlendBrightnessFadeSlot *a1 = arg;
     s32 v11;
     s32 v12;
-    Unkov004_022afef8B b4 = data_ov004_022afef8.mUnk_04;
-    Unkov004_022afef8B b0 = data_ov004_022afef8.mUnk_00;
+    BlendFadeKindValues b4 = data_ov004_022afef8.mBitsByKind;
+    BlendFadeKindValues b0 = data_ov004_022afef8.mFinalLevels;
 
     a1->mFrames++;
     v11 = FX_DivS32(a1->mFrames << 4, a1->mFrameCount);
-    v12 = (u8) b4.mUnk_00[a1->mKind];
+    v12 = (u8) b4.mByKind[a1->mKind];
     if ((v12 & 1) != 0) {
         v11 = 0x10 - v11;
     }
@@ -93,9 +94,9 @@ void func_ov004_022967ec(TaskEntry *a0, void *arg) {
         return;
     }
     if (a1 == gBlendBrightnessFadeSlots) {
-        G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, b0.mUnk_00[a1->mKind]);
+        G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, b0.mByKind[a1->mKind]);
     } else {
-        G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, b0.mUnk_00[a1->mKind]);
+        G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, b0.mByKind[a1->mKind]);
     }
     a1->mEnabled = 0;
     func_ov004_0229895c(1, a0);

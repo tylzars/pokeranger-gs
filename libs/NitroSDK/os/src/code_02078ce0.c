@@ -2,7 +2,7 @@
 #include "code_02078b38.h"
 
 OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
-struct Unk02078ce0B sVAlarmState;
+struct VAlarmState sVAlarmState;
 void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire);
 OSTick OS_GetTick(void);
 void OSi_SetTimer(OSAlarm *alarm);
@@ -87,13 +87,13 @@ void OSi_AlarmHandler(void) {
 
 // Runs once: empties the vertical count alarm state and clears the V-count interrupt enable.
 void OS_InitVAlarm(void) {
-    if (sVAlarmState.mUnk_00) {
+    if (sVAlarmState.mUseVAlarm) {
         return;
     }
-    sVAlarmState.mUnk_00 = TRUE;
-    sVAlarmState.mUnk_0c = 0;
-    sVAlarmState.mUnk_10 = 0;
+    sVAlarmState.mUseVAlarm = TRUE;
+    sVAlarmState.mHead = 0;
+    sVAlarmState.mTail = 0;
     OS_DisableIrqMask(4);
-    sVAlarmState.mUnk_08 = 0;
-    sVAlarmState.mUnk_04 = 0;
+    sVAlarmState.mVFrameCount = 0;
+    sVAlarmState.mPreviousVCount = 0;
 }

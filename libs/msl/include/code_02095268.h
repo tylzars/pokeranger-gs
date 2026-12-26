@@ -5,7 +5,7 @@
 struct Unk02095268;
 
 struct Unk02095268 {
-    /* 0 */ s32 (*mUnk_00)(...);
+    /* 0 */ s32 (*mTerminateHandler)(...);
     /* 4 */ s32 (*mUnk_04)(...);
 };
 

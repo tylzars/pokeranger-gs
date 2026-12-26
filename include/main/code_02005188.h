@@ -33,8 +33,8 @@ public:
     virtual s32 func_v5(s32 a1, u8 *a2, s32 a3, s32 a4);
     virtual s32 func_v6();
 
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 18 */ s32 mBackupPos;
+    /* 1c */ s32 mRequest;
 };
 
 struct UnkStruct_02004304 {

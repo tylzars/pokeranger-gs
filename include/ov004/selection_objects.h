@@ -14,31 +14,31 @@ void InitSelectionObjects(void);
 #include "types.h"
 
 struct Unkov004_02296dfc;
-struct Unkov004_02297a30;
+struct Jb3List;
 
-typedef struct Unkov004_02297a30 {
-    /* 00 */ TaskEntry *mUnk_00;
-    /* 04 */ u8 mUnk_04[4];
-    /* 08 */ u8 *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ void *mUnk_10;
-    /* 14 */ struct Unkov004_02296dfc *mUnk_14;
-    /* 18 */ OamEntry *mUnk_18;
+typedef struct Jb3List {
+    /* 00 */ TaskEntry *mIdTimerTask;
+    /* 04 */ u8 mIdTimer[4];
+    /* 08 */ u8 *mJb3ListBackNsc;
+    /* 0c */ void *mYbBgStep2Ncl;
+    /* 10 */ void *mYbBgStep21Ncl;
+    /* 14 */ struct Unkov004_02296dfc *mBgTextCanvas;
+    /* 18 */ OamEntry *mFirstCellOamEntry;
     /* 1c */ OamEntry *mUnk_1c[4];
-    /* 2c */ OamEntry *mUnk_2c;
-    /* 30 */ OamEntry *mUnk_30;
-    /* 34 */ OamEntry *mUnk_34;
-    /* 38 */ TaskEntry *mUnk_38;
-    /* 3c */ TaskEntry *mUnk_3c;
-    /* 40 */ u8 mUnk_40;
-    /* 41 */ u8 mUnk_41;
-    /* 42 */ u8 mUnk_42;
-    /* 43 */ u8 mUnk_43;
-    /* 44 */ u8 mUnk_44;
-    /* 45 */ u8 mUnk_45;
-    /* 46 */ u8 mUnk_46;
-    /* 47 */ u8 mUnk_47;
-} Unkov004_02297a30;
+    /* 2c */ OamEntry *mIpModeCellOamEntry;
+    /* 30 */ OamEntry *mDnsModeCellOamEntry;
+    /* 34 */ OamEntry *mSetTypeOamEntry;
+    /* 38 */ TaskEntry *mScrollTask;
+    /* 3c */ TaskEntry *mBgOffsetTask;
+    /* 40 */ u8 mChosenId;
+    /* 41 */ u8 mScrollTimer;
+    /* 42 */ u8 mReturnId;
+    /* 43 */ u8 mDnsNoneCopy;
+    /* 44 */ u8 mBgOffsetPending;
+    /* 45 */ u8 mScrollBarDragging;
+    /* 46 */ u8 mScrollBarLimitSoundPlayed;
+    /* 47 */ u8 mKeyLimitSoundPlayed;
+} Jb3List;
 
 #ifdef __cplusplus
 extern "C" {

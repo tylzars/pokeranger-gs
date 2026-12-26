@@ -4,8 +4,8 @@
 #include "code_022758d0.h"
 
 struct Unkov004_02275a28B {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
+    /* 00 */ u32 mMagic;
+    /* 04 */ u32 mSize;
     /* 08 */ u8 pad_08[0x18];
 };
 

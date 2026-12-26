@@ -9,8 +9,8 @@
 #define ARCHIVE_SYNC_COMMAND_BITS_MASK 0x1fc
 
 typedef struct UnkStruct_020c84e8 {
-    /* 00 */ FSArchive *mUnk_00;
-    /* 04 */ FileCommandData mUnk_04;
+    /* 00 */ FSArchive *mName;
+    /* 04 */ FileCommandData mNext;
 } UnkStruct_020c84e8;
 
 #define FS_ARCHIVE_REGISTERED 0x001

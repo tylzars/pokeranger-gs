@@ -14,16 +14,16 @@
 
 struct Unkov004_022736a4D *data_ov004_022ef418;
 
-void func_ov004_02271884(struct Unkov004_02270170 *a0);
+void func_ov004_02271884(struct Http *a0);
 void func_ov004_02275a28(s32 a0, s32 a1);
 s32 func_ov004_02273d24(void);
 s32 func_ov004_02270aac(struct Unkov004_022705fcB *a0);
-s32 func_ov004_02271ad4(struct Unkov004_02270170 *a0, char *a1, const void *a2, s32 a3);
-s32 func_ov004_022710d0(struct Unkov004_02270170 *a0, struct Unkov004_022710d0B *a1);
+s32 func_ov004_02271ad4(struct Http *a0, char *a1, const void *a2, s32 a3);
+s32 func_ov004_022710d0(struct Http *a0, struct DWCHttpParam *a1);
 s32 func_020909b8(const char *a0, const char *a1);
-s32 func_ov004_022711ec(struct Unkov004_02270170 *a0);
-void func_ov004_02271284(struct Unkov004_02270170 *a0, s32 a1);
-extern struct Unkov004_022710d0B data_ov004_022b01f8;
+s32 func_ov004_022711ec(struct Http *a0);
+void func_ov004_02271284(struct Http *a0, s32 a1);
+extern struct DWCHttpParam data_ov004_022b01f8;
 extern struct Unkov004_022736a4B data_ov004_022ef404;
 char *data_ov004_022b0898[12] = {
     "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
@@ -31,9 +31,9 @@ char *data_ov004_022b0898[12] = {
 extern struct Unkov004_022736a4G data_ov004_022ef388;
 
 void func_ov004_022736a4(s32 a0) {
-    OS_LockMutex(&data_ov004_022ef388.mUnk_00->mUnk_11dc);
-    data_ov004_022ef388.mUnk_00->mUnk_1000 = a0;
-    OS_UnlockMutex(&data_ov004_022ef388.mUnk_00->mUnk_11dc);
+    OS_LockMutex(&data_ov004_022ef388.mNetcheck->mMutex);
+    data_ov004_022ef388.mNetcheck->mError = a0;
+    OS_UnlockMutex(&data_ov004_022ef388.mNetcheck->mMutex);
 }
 
 s32 func_ov004_022736e8(char *a0) {
@@ -123,8 +123,8 @@ s32 func_ov004_02273904(void *(*a0)(char *, s32), void (*a1)(char *, void *, s32
         return 0;
     }
     MI_CpuFill8(data_ov004_022ef418, 0, 0x1c20);
-    data_ov004_022ef418->mUnk_00 = a0;
-    data_ov004_022ef418->mUnk_04 = a1;
+    data_ov004_022ef418->mAlloc = a0;
+    data_ov004_022ef418->mFree = a1;
     return 1;
 }
 
@@ -132,60 +132,60 @@ void func_ov004_0227399c(void) {
     if (data_ov004_022ef418 == NULL) {
         return;
     }
-    func_ov004_02271884(&data_ov004_022ef418->mUnk_08);
-    data_ov004_022ef418->mUnk_04("FREE intwork", data_ov004_022ef418, 0);
+    func_ov004_02271884(&data_ov004_022ef418->mHttp);
+    data_ov004_022ef418->mFree("FREE intwork", data_ov004_022ef418, 0);
     data_ov004_022ef418 = NULL;
 }
 
 s32 func_ov004_022739e8(const char *a0, void *a1) {
-    struct Unkov004_022710d0B v1;
+    struct DWCHttpParam v1;
     struct Unkov004_022705fcB v2;
     struct Unkov004_022736a4D *v3;
 
-    data_ov004_022ef418->mUnk_1c1c = a1;
+    data_ov004_022ef418->mResult = a1;
     MI_CpuFill8(a1, 0, 0x174);
-    if (data_ov004_022ef418->mUnk_08.mUnk_1b38.mId != 0 &&
-        OS_IsThreadTerminated(&data_ov004_022ef418->mUnk_08.mUnk_1b38) == 0) {
+    if (data_ov004_022ef418->mHttp.mThread.mId != 0 &&
+        OS_IsThreadTerminated(&data_ov004_022ef418->mHttp.mThread) == 0) {
         func_020793c0();
     }
     v3 = data_ov004_022ef418;
-    v1.mUnk_00 = data_ov004_022b01f8.mUnk_00;
-    v1.mUnk_04 = 0;
-    v1.mUnk_08 = 0x1000;
-    v1.mUnk_0c = v3->mUnk_00;
-    v1.mUnk_10 = v3->mUnk_04;
-    if (func_020909b8(data_ov004_022b01f8.mUnk_00, "https://nas.nintendowifi.net/ac") != 0) {
-        v1.mUnk_14 = 1;
+    v1.mUrl = data_ov004_022b01f8.mUrl;
+    v1.mAction = 0;
+    v1.mReceiveBufferSize = 0x1000;
+    v1.mAlloc = v3->mAlloc;
+    v1.mFree = v3->mFree;
+    if (func_020909b8(data_ov004_022b01f8.mUrl, "https://nas.nintendowifi.net/ac") != 0) {
+        v1.mIgnoreCa = 1;
     } else {
-        v1.mUnk_14 = 0;
+        v1.mIgnoreCa = 0;
     }
-    v1.mUnk_18 = 20000;
-    if (func_ov004_022710d0(&v3->mUnk_08, &v1) != 0) {
+    v1.mTimeoutMillis = 20000;
+    if (func_ov004_022710d0(&v3->mHttp, &v1) != 0) {
         func_ov004_02275a28(9, 0xffffa1dc);
         return 0;
     }
-    if (func_ov004_02270aac(&v2) == 0 || func_ov004_02270d84((struct Unkov004_022708c4 *) &data_ov004_022ef418->mUnk_08,
+    if (func_ov004_02270aac(&v2) == 0 || func_ov004_02270d84((struct Unkov004_022708c4 *) &data_ov004_022ef418->mHttp,
                                                              (struct Unkov004_022705fcB *) &v2, 0) == 0) {
-        func_ov004_02271884(&data_ov004_022ef418->mUnk_08);
+        func_ov004_02271884(&data_ov004_022ef418->mHttp);
         func_ov004_02275a28(9, 0xffffa1dc);
         return 0;
     }
-    if (func_ov004_02271ad4(&data_ov004_022ef418->mUnk_08, "action", "SVCLOC", 6) != 0 ||
-        func_ov004_02271ad4(&data_ov004_022ef418->mUnk_08, "svc", a0, 4) != 0) {
-        func_ov004_02271884(&data_ov004_022ef418->mUnk_08);
+    if (func_ov004_02271ad4(&data_ov004_022ef418->mHttp, "action", "SVCLOC", 6) != 0 ||
+        func_ov004_02271ad4(&data_ov004_022ef418->mHttp, "svc", a0, 4) != 0) {
+        func_ov004_02271884(&data_ov004_022ef418->mHttp);
         func_ov004_02275a28(9, 0xffffa1dc);
         return 0;
     }
-    if (func_ov004_022711ec(&data_ov004_022ef418->mUnk_08) != 0) {
-        func_ov004_02271884(&data_ov004_022ef418->mUnk_08);
+    if (func_ov004_022711ec(&data_ov004_022ef418->mHttp) != 0) {
+        func_ov004_02271884(&data_ov004_022ef418->mHttp);
         func_ov004_02275a28(9, 0xffffa1dc);
         return 0;
     }
-    func_ov004_02271284(&data_ov004_022ef418->mUnk_08, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
-    if (data_ov004_022ef418->mUnk_08.mUnk_1b38.mId != 0) {
+    func_ov004_02271284(&data_ov004_022ef418->mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
+    if (data_ov004_022ef418->mHttp.mThread.mId != 0) {
         return 1;
     }
-    func_ov004_02271884(&data_ov004_022ef418->mUnk_08);
+    func_ov004_02271884(&data_ov004_022ef418->mHttp);
     func_ov004_02275a28(9, 0xffffa1dc);
     return 0;
 }
@@ -197,24 +197,24 @@ s32 func_ov004_02273c50(void) {
     if (v1 == NULL) {
         return 0;
     }
-    if (v1->mUnk_08.mUnk_1b38.mId == 0) {
+    if (v1->mHttp.mThread.mId == 0) {
         return 1;
     }
-    if (OS_IsThreadTerminated(&v1->mUnk_08.mUnk_1b38) == 1) {
+    if (OS_IsThreadTerminated(&v1->mHttp.mThread) == 1) {
         v1 = data_ov004_022ef418;
-        switch (v1->mUnk_08.mUnk_1020) {
+        switch (v1->mHttp.mResult) {
             case 8:
                 if (func_ov004_02273d24() == 0) {
-                    func_ov004_02271884(&data_ov004_022ef418->mUnk_08);
+                    func_ov004_02271884(&data_ov004_022ef418->mHttp);
                     return 4;
                 }
-                func_ov004_02271884(&data_ov004_022ef418->mUnk_08);
+                func_ov004_02271884(&data_ov004_022ef418->mHttp);
                 return 3;
             case 7:
-                func_ov004_02271884(&v1->mUnk_08);
+                func_ov004_02271884(&v1->mHttp);
                 return 5;
             default:
-                func_ov004_02271884(&v1->mUnk_08);
+                func_ov004_02271884(&v1->mHttp);
                 func_ov004_02275a28(0x11, 0xffffa1db);
                 return 4;
         }

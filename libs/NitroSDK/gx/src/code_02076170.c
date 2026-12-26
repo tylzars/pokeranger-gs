@@ -20,11 +20,11 @@ s32 func_02076170(void) {
     v2 = data_020a0d5c[v1][0];
     v3 = data_020a0d5c[v1][1];
     v4 = data_020a0d5c[v1][2];
-    data_020c64dc->mUnk_14 = v1;
-    data_020c64dc->mUnk_04 = v2 << 0xc;
-    data_020c64dc->mUnk_18 = v3 << 0xc;
+    data_020c64dc->mTextureLoadBankMask = v1;
+    data_020c64dc->mTextureLoadFirstBase = v2 << 0xc;
+    data_020c64dc->mTextureLoadSecondBase = v3 << 0xc;
     v5 = v4 << 0xc;
-    data_020c64dc->mUnk_1c = v5;
+    data_020c64dc->mTextureLoadFirstSize = v5;
     return v5;
 }
 
@@ -41,18 +41,18 @@ void func_020761cc(const void *a0, u32 a1, u32 a2) {
     u32 v4;
     u32 v5;
 
-    v1 = data_020c64dc->mUnk_18;
+    v1 = data_020c64dc->mTextureLoadSecondBase;
     if (v1 == 0) {
-        v2 = data_020c64dc->mUnk_04 + a1;
+        v2 = data_020c64dc->mTextureLoadFirstBase + a1;
     } else {
-        v3 = data_020c64dc->mUnk_1c;
+        v3 = data_020c64dc->mTextureLoadFirstSize;
         if (a1 + a2 < v3) {
-            v2 = data_020c64dc->mUnk_04 + a1;
+            v2 = data_020c64dc->mTextureLoadFirstBase + a1;
         } else if (a1 >= v3) {
             v2 = v1 + a1 - v3;
         } else {
             v4 = v3 - a1;
-            v5 = data_020c64dc->mUnk_04;
+            v5 = data_020c64dc->mTextureLoadFirstBase;
             if (GXi_DmaId != -1 && v4 > 0x30) {
                 MI_DmaCopy32(GXi_DmaId, a0, (void *) (v5 + a1), v4);
             } else {
@@ -80,11 +80,11 @@ void func_0207630c(void) {
     if (v1 != -1) {
         MI_WaitDma(v1);
     }
-    GX_SetBankForTex(data_020c64dc->mUnk_14);
-    data_020c64dc->mUnk_1c = 0;
-    data_020c64dc->mUnk_18 = 0;
-    data_020c64dc->mUnk_04 = 0;
-    data_020c64dc->mUnk_14 = 0;
+    GX_SetBankForTex(data_020c64dc->mTextureLoadBankMask);
+    data_020c64dc->mTextureLoadFirstSize = 0;
+    data_020c64dc->mTextureLoadSecondBase = 0;
+    data_020c64dc->mTextureLoadFirstBase = 0;
+    data_020c64dc->mTextureLoadBankMask = 0;
 }
 
 extern const u16 data_020a0d4c[];
@@ -97,6 +97,6 @@ void func_02076358(void) {
 
     v1 = func_02074194();
     v2 = data_020a0d4c[v1 >> 4];
-    data_020c64dc[0].mUnk_0c = v1;
-    data_020c64dc[0].mUnk_08 = v2 << 0xc;
+    data_020c64dc[0].mTexturePaletteLoadBankMask = v1;
+    data_020c64dc[0].mTexturePaletteLoadBase = v2 << 0xc;
 }

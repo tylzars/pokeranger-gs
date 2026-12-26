@@ -24,11 +24,11 @@ void func_0207cd2c(FSArchive *a0) {
     a0->mPrev = 0;
     a0->mNext = 0;
     a0->mFlag &= ~1;
-    if (arc_list.mUnk_04.h.mArc == a0) {
-        arc_list.mUnk_04.h.mArc = arc_list.mUnk_00;
-        arc_list.mUnk_04.h.mPos = 0;
-        arc_list.mUnk_04.h.mIndex = 0;
-        arc_list.mUnk_04.h.mOwnId = 0;
+    if (arc_list.mNext.h.mArc == a0) {
+        arc_list.mNext.h.mArc = arc_list.mName;
+        arc_list.mNext.h.mPos = 0;
+        arc_list.mNext.h.mIndex = 0;
+        arc_list.mNext.h.mOwnId = 0;
     }
     OS_RestoreInterrupts(v1);
 }

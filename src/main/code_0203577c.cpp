@@ -281,4 +281,4 @@ extern const u8 data_0209c146[];
 
 const u8 data_0209c130[10] = {2, 0, 0, 0, 0, 0x10, 0, 0xff, 0, 0};
 
-struct Unk020c20bc data_020c20bc;
+struct Random32BitState data_020c20bc;

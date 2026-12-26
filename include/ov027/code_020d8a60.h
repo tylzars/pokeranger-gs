@@ -5,89 +5,89 @@
 #include "multiboot_communication.h"
 #include "code_02085794.h"
 
-struct Unkov027_020d8ad8;
+struct LinkMember;
 struct Unkov027_020d8b60Z;
-struct Unkov027_020d9168Z;
+struct FoundParent;
 struct Unkov027_020da5a8;
-struct Unkov027_020eacdc;
+struct WirelessLink;
 
-struct Unk020d949cE {
-    /* 00 */ u16 mUnk_00[12];
+struct LinkText {
+    /* 00 */ u16 mChars[12];
 };
 
-struct Unkov027_020d8ad8 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u8 mUnk_08;
-    /* 9 */ u8 mUnk_09;
-    /* a */ u8 mUnk_0a;
+struct LinkMember {
+    /* 0 */ s32 mMacAddressTail;
+    /* 4 */ u16 mMacAddressHead;
+    /* 6 */ u16 mAid;
+    /* 8 */ u8 mNoticeReceived;
+    /* 9 */ u8 mRepliesRemaining;
+    /* a */ u8 mConnected;
 };
 
 struct Unkov027_020d8b60Z {
-    /* 00 */ struct Unkov027_020d8ad8 mUnk_00[1];
+    /* 00 */ struct LinkMember mUnk_00[1];
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u16 mUnk_0e;
     /* 10 */ u8 mUnk_10;
 };
 
-struct Unkov027_020d9168Z {
-    /* 0 */ s32 mUnk_00;
-    /* 04 */ struct Unk020d949cE mUnk_04;
-    /* 1c */ struct Unk020d949cE mUnk_1c;
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u8 mUnk_36;
+struct FoundParent {
+    /* 0 */ s32 mMacAddressTail;
+    /* 04 */ struct LinkText mFirstWords;
+    /* 1c */ struct LinkText mSecondWords;
+    /* 34 */ u16 mMacAddressHead;
+    /* 36 */ u8 mAid;
 };
 
-struct Unk020d949cD {
-    /* 00 */ struct Unkov027_020d9168Z mUnk_00[1];
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u8 mUnk_3a;
+struct LinkChildWork {
+    /* 00 */ struct FoundParent mParents[1];
+    /* 38 */ u16 mScanTimer;
+    /* 3a */ u8 mAcceptedResultCount;
     /* 3b */ u8 mUnk_3b_0 : 4;
     /* 3b */ u8 mUnk_3b_4 : 4;
 };
 
 struct Unkov027_020da5a8 {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u8 mUnk_04[0x6];
+    /* 04 */ u8 mBssid[0x6];
     /* 0a */ u8 pad_0a[0x3a];
-    /* 44 */ s32 mUnk_44;
+    /* 44 */ s32 mGgid;
     /* 48 */ u8 pad_48[0x8];
-    /* 50 */ struct Unk020d949cB mUnk_50;
-    /* 54 */ struct Unk020d949cB mUnk_54;
-    /* 58 */ struct Unk020d949cE mUnk_58;
-    /* 70 */ struct Unk020d949cE mUnk_70;
+    /* 50 */ struct LinkHeader mFixedHeader;
+    /* 54 */ struct LinkHeader mCallerHeader;
+    /* 58 */ struct LinkText mFirstWords;
+    /* 70 */ struct LinkText mSecondWords;
 };
 
-struct Unkov027_020eacdc {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ s32 mUnk_04;
+struct WirelessLink {
+    /* 00 */ u8 mState;
+    /* 01 */ u8 mRequestedState;
+    /* 02 */ u8 mRole;
+    /* 03 */ u8 mPort;
+    /* 04 */ s32 mGgid;
     /* 08 */ u8 pad_08[0x4];
-    /* 0c */ u16 mUnk_0c;
+    /* 0c */ u16 mAid;
     /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ ScanParam *mUnk_24;
-    /* 28 */ struct Unkov027_020da5a8 *mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ void *mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ struct Unk020d949cC mUnk_40;
-    /* 48 */ u16 mUnk_48[12];
-    /* 60 */ u16 mUnk_60[12];
-    /* 78 */ struct Unk020d949cC mUnk_78;
+    /* 10 */ s32 mIsCallbackSet;
+    /* 14 */ s32 mConnected;
+    /* 18 */ s32 mWasDisconnected;
+    /* 1c */ s32 mResetRequested;
+    /* 20 */ s32 mEnded;
+    /* 24 */ ScanParam *mScanParam;
+    /* 28 */ struct Unkov027_020da5a8 *mScanBuf;
+    /* 2c */ s32 mSendBufferSize;
+    /* 30 */ s32 mReceiveBufferSize;
+    /* 34 */ void *mWmBuffer;
+    /* 38 */ s32 mSendBuffer;
+    /* 3c */ s32 mReceiveBuffer;
+    /* 40 */ struct LinkHeaderPair mGameInfo;
+    /* 48 */ u16 mFirstWords[12];
+    /* 60 */ u16 mSecondWords[12];
+    /* 78 */ struct LinkHeaderPair mSsid;
     /* 80 */ u8 pad_80[0x10];
-    /* 90 */ u8 mUnk_90[0x3c];
-    /* cc */ struct Unkov027_020da658 mUnk_cc;
+    /* 90 */ u8 mRoleWork[0x3c];
+    /* cc */ struct LinkTransfer mTransfer;
 };
 
 #ifdef __cplusplus
@@ -100,7 +100,7 @@ extern "C" {
 s32 func_ov027_020d8a60(void);
 s32 func_ov027_020d8a74(u8 *a0);
 s32 func_ov027_020d8a98(void);
-struct Unkov027_020d8ad8 *func_ov027_020d8ad8(s32 a0);
+struct LinkMember *func_ov027_020d8ad8(s32 a0);
 s32 func_ov027_020d8b08(void);
 s32 func_ov027_020d8b60(void);
 s32 func_ov027_020d8bc8(void);

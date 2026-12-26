@@ -129,9 +129,9 @@ s32 func_02003e50(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1, struct Unk0200
 }
 
 CBackupBase::CBackupBase() {
-    mUnk_04 = 0;
-    mUnk_0c = 0;
-    mUnk_08 = -3;
+    mIsOpen = 0;
+    mResultCode = 0;
+    mLockId = -3;
 }
 
 CBackupBase::~CBackupBase() {
@@ -144,14 +144,14 @@ s32 CBackupBase::func_v2() {
     if (data_020aa6e0.x == 0) {
         return 0;
     }
-    if (mUnk_04 == 0) {
+    if (mIsOpen == 0) {
         CARD_Init();
         v1 = OS_GetLockID();
-        mUnk_08 = v1;
+        mLockId = v1;
         if (v1 == -3) {
             return 0;
         }
-        mUnk_04 = 1;
+        mIsOpen = 1;
     }
     if (func_02004148() != 0) {
         return 1;
@@ -161,10 +161,10 @@ s32 CBackupBase::func_v2() {
 }
 
 s32 CBackupBase::func_v3() {
-    if (mUnk_04 != 0) {
-        func_02076e84((u16) mUnk_08);
-        mUnk_04 = 0;
-        mUnk_08 = -3;
+    if (mIsOpen != 0) {
+        func_02076e84((u16) mLockId);
+        mIsOpen = 0;
+        mLockId = -3;
     }
     return 1;
 }
@@ -176,7 +176,7 @@ s32 CBackupBase::func_02004148() {
     u8 b20[4];
 
     v1 = 0;
-    func_020833d8((u16) mUnk_08);
+    func_020833d8((u16) mLockId);
     v2 = (func_02083a6c() & 0xff) == 1;
     if (v2 != 0) {
         v1 = CARDi_RequestStreamCommand(0, b20, 1, 0, 0, 0, 6, 1, 0);
@@ -186,8 +186,8 @@ s32 CBackupBase::func_02004148() {
             v1 = CARDi_RequestStreamCommand(0, b20, 1, 0, 0, 0, 6, 1, 0);
         }
     }
-    mUnk_0c = CARD_GetResultCode();
-    CARD_UnlockBackup((u16) mUnk_08);
+    mResultCode = CARD_GetResultCode();
+    CARD_UnlockBackup((u16) mLockId);
     return v1;
 }
 

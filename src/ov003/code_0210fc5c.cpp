@@ -192,7 +192,7 @@ struct Unkov003_0210a16cB_2;
 
 void CSkyEnemyObject::func_v2(s32 a1) {
     if ((mUnk_1e8 & 0x10000000) && !(mUnk_1e8 & 0x8200000)) {
-        ((UnkStruct_02065970 *) mUnk_7a0)->func_02065a80(0xfffff);
+        ((ScriptRunner *) mUnk_7a0)->func_02065a80(0xfffff);
     }
     switch (mUnk_1d4) {
         case 7:

@@ -37,26 +37,26 @@ void func_ov004_022989cc(s32 a0, s32 a1);
 }
 #endif
 
-struct Unkov004_022f1b28;
+struct TaskList;
 
-typedef struct Unkov004_022f1b28 {
-    /* 00 */ PointerStack *mUnk_00;
-    /* 04 */ PointerStack *mUnk_04;
-    /* 08 */ ListNode *mUnk_08;
-    /* 0c */ TaskEntry mUnk_0c;
-    /* 20 */ TaskEntry mUnk_20;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 mUnk_38;
+typedef struct TaskList {
+    /* 00 */ PointerStack *mFreeEntries;
+    /* 04 */ PointerStack *mRemovalRequests;
+    /* 08 */ ListNode *mList;
+    /* 0c */ TaskEntry mListStart;
+    /* 20 */ TaskEntry mListEnd;
+    /* 34 */ s32 mCapacity;
+    /* 38 */ u8 mEnabled;
     /* 39 */ u8 pad_39[0x3];
-    /* 3c */ TaskEntry *mUnk_3c;
-} Unkov004_022f1b28;
+    /* 3c */ TaskEntry *mEntryStorage;
+} TaskList;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 extern const u8 data_ov004_022aff18[];
-extern struct Unkov004_022f1b28 *data_ov004_022f1b28;
+extern struct TaskList *data_ov004_022f1b28;
 void func_ov004_02298698(void);
 void func_ov004_022986a8(void);
 struct Unkov004_022f1998_4 *func_ov004_022987bc(void);

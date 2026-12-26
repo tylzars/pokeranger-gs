@@ -27,53 +27,53 @@ struct Unkov004_022b1830 data_ov004_022b1830[12] = {{1, 2},        {2, 4},      
 
 #pragma thumb on
 
-void func_ov004_02278da4(WMBssDesc *a0, struct Unkov004_02278da4B *a1) {
+void func_ov004_02278da4(WMBssDesc *a0, struct EssidEntry *a1) {
     s32 v4;
     s32 v3;
     s32 v1;
     struct Unkov004_022b1830 *v2;
 
-    a1->mUnk_00 = a0->mSsidLength;
-    MIi_CpuCopy16(a0->mSsid, a1->mUnk_04, 0x20);
-    a1->mUnk_24 = a0->mChannel;
-    MIi_CpuCopy16(a0->mBssid, a1->mUnk_30, 6);
+    a1->mEssidLength = a0->mSsidLength;
+    MIi_CpuCopy16(a0->mSsid, a1->mEssid, 0x20);
+    a1->mChannel = a0->mChannel;
+    MIi_CpuCopy16(a0->mBssid, a1->mAddress, 6);
     v1 = 0;
     v2 = data_ov004_022b1830;
     v3 = 0;
     do {
         if (a0->mRateSet.mSupport & v2->mUnk_00) {
-            a1->mUnk_3c[v1] = v2->mUnk_02;
+            a1->mCodes[v1] = v2->mUnk_02;
             if (a0->mRateSet.mBasic & v2->mUnk_00) {
-                a1->mUnk_3c[v1] = a1->mUnk_3c[v1] | 0x80;
+                a1->mCodes[v1] = a1->mCodes[v1] | 0x80;
             }
             v1++;
         }
         v3++;
         v2++;
     } while (v3 < 0xc);
-    a1->mUnk_38 = v1;
-    a1->mUnk_4c = a0->mBeaconPeriod;
+    a1->mCodeCount = v1;
+    a1->mBeaconPeriod = a0->mBeaconPeriod;
     v4 = 3 & a0->mCapaInfo;
     if (v4 == 1) {
-        a1->mUnk_50 = 1;
+        a1->mMode = 1;
         return;
     }
     if (v4 == 2) {
-        a1->mUnk_50 = 2;
+        a1->mMode = 2;
         return;
     }
-    a1->mUnk_50 = 0;
+    a1->mMode = 0;
 }
 
-void func_ov004_02278e30(struct Unkov004_022779cc *a0, WMBssDesc *a1) {
+void func_ov004_02278e30(struct EssidMelcoRequest *a0, WMBssDesc *a1) {
     MIi_CpuClear16(0, a1->mSsid, 0x20);
-    a1->mSsidLength = a0->mUnk_00;
-    MI_CpuCopy8(&a0->mUnk_04, a1->mSsid, a1->mSsidLength);
+    a1->mSsidLength = a0->mEssidLength;
+    MI_CpuCopy8(&a0->mEssid, a1->mSsid, a1->mSsidLength);
 }
 
-void func_ov004_02278e54(struct Unkov004_02278e54 *a0, WMBssDesc *a1, s32 a2) {
-    a0->mUnk_00 = a2;
-    func_ov004_02278da4(a1, a0->mUnk_04);
+void func_ov004_02278e54(struct EssidEntryList *a0, WMBssDesc *a1, s32 a2) {
+    a0->mCount = a2;
+    func_ov004_02278da4(a1, a0->mEntries);
 }
 
 void func_ov004_02278e64(s32 a0, s32 a1) {

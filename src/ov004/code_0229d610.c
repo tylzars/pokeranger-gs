@@ -19,19 +19,19 @@ extern s32 (*data_ov004_022f298c)(...);
 
 static inline s32 func_ov004_0229d13c_inline(s32 *a0, s8 *a1, u8 *a2, s32 a3) {
     a2[func_ov004_0229c068((struct Unkov004_022f29a8 *) a2, a1, a3)] = 0;
-    return func_ov004_02298de8((struct Unkov004_02298de8 *) *a0, (char *) "contents", a2);
+    return func_ov004_02298de8((struct HttpRequest *) *a0, (char *) "contents", a2);
 }
 
 typedef struct Unkov004_0229c698 {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 04 */ s32 mKind;
+    /* 08 */ s32 (*mCallback)(...);
+    /* 0c */ s32 mDoneQueue;
+    /* 10 */ s32 *mData;
+    /* 14 */ s32 mRequestedAmount;
+    /* 18 */ s32 mListBuffer;
+    /* 1c */ s32 mEncodedOffset;
+    /* 20 */ s32 mEncodedCount;
 } Unkov004_0229c698;
 
 typedef struct Unkov004_0229d38cY {

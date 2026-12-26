@@ -4,7 +4,7 @@
 #include "main/code_02005e20.h"
 #include "code_0206abb0.h"
 
-struct Unk0206af0cC;
+struct NNSG2dCharCanvas;
 struct Unk02007b08D;
 struct CG2DCell;
 struct Unk01ff8050B;
@@ -56,7 +56,7 @@ struct Unk02007b08D {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unk0206af0cC;
+struct NNSG2dCharCanvas;
 
 struct Unk02008174 {
     /* 00 */ u8 pad_00[0x74];
@@ -81,7 +81,7 @@ struct Unk020081b8 {
     /* 9c */ s32 mUnk_9c;
 };
 
-struct Unk0206af0cC;
+struct NNSG2dCharCanvas;
 
 void func_02007794(struct Unk0200747c *a0);
 void func_020077f4(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6);

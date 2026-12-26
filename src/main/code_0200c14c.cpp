@@ -613,7 +613,7 @@ void func_0200cdd8(struct Unk0200cdd8 *a0) {
 
 void func_0200cdec(struct Unk0200cdd8 *a0) {
     a0->mUnk_1c = func_02076604(&a0->mUnk_00);
-    DC_FlushRange(a0->mUnk_00.mUnk_08, a0->mUnk_1c);
+    DC_FlushRange(a0->mUnk_00.mStart, a0->mUnk_1c);
 }
 
 void func_0200ce0c(struct Unk0200ce0c *a0, s32 a1) {

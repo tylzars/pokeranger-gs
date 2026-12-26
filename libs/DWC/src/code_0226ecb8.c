@@ -27,7 +27,7 @@ void func_ov004_0226ecc8(const u8 *a0, u8 *a1) {
 
     func_ov004_0226f034(a0, a1, 32, 24);
     for (v2 = 0; v2 < 24; v2++) {
-        a1[v2] ^= data_ov004_022b0178.mUnk_08[v2];
+        a1[v2] ^= data_ov004_022b0178.mSsidDecodeFirstXorKey[v2];
     }
     for (v2 = 0; v2 < 24; v2++) {
         v3 = (u8) v2;
@@ -44,6 +44,6 @@ void func_ov004_0226ecc8(const u8 *a0, u8 *a1) {
         }
     }
     for (v5 = 0; v5 < 24; v5++) {
-        a1[v5] ^= data_ov004_022b0178.mUnk_00[v5];
+        a1[v5] ^= data_ov004_022b0178.mSsidDecodeSecondXorKey[v5];
     }
 }

@@ -42,14 +42,14 @@ struct Unk020da840C {
 };
 
 struct Unkov027_020da9fc {
-    /* 00 */ struct Unk020da840B mUnk_00;
-    /* 04 */ struct Unk020da840B mUnk_04;
-    /* 08 */ u32 mUnk_08_0 : 8;
-    /* 09 */ u32 mUnk_08_8 : 8;
-    /* 0a */ u32 mUnk_08_16 : 16;
-    /* 0c */ u32 mUnk_0c_0 : 8;
-    /* 0d */ u32 mUnk_0c_8 : 24;
-    /* 10 */ s32 mUnk_10;
+    /* 00 */ struct Unk020da840B mHeader;
+    /* 04 */ struct Unk020da840B mCallerHeader;
+    /* 08 */ u32 mType : 8;
+    /* 09 */ u32 mStatus : 8;
+    /* 0a */ u32 mCrc : 16;
+    /* 0c */ u32 mHeaderSize : 8;
+    /* 0d */ u32 mDataSize : 24;
+    /* 10 */ s32 mBody;
 };
 
 s32 func_ov027_020da7bc();
@@ -64,26 +64,26 @@ void func_ov027_020da840(struct Unkov027_020da9fc *a0, void *a1, s32 a2, s32 a3,
     u8 v2;
 
     v1 = func_ov027_020da6d8();
-    a0->mUnk_00.mUnk_00_0 = v1->mUnk_00.mUnk_00_0;
-    a0->mUnk_00.mUnk_00_8 = v1->mUnk_00.mUnk_00_8;
-    a0->mUnk_00.mUnk_00_12 = v1->mUnk_00.mUnk_00_12;
-    a0->mUnk_00.mUnk_00_16 = (u16) func_ov027_020da7bc();
-    a0->mUnk_04.mUnk_00_0 = v1->mUnk_04.mUnk_00_0;
-    a0->mUnk_04.mUnk_00_8 = v1->mUnk_04.mUnk_00_8;
+    a0->mHeader.mUnk_00_0 = v1->mUnk_00.mUnk_00_0;
+    a0->mHeader.mUnk_00_8 = v1->mUnk_00.mUnk_00_8;
+    a0->mHeader.mUnk_00_12 = v1->mUnk_00.mUnk_00_12;
+    a0->mHeader.mUnk_00_16 = (u16) func_ov027_020da7bc();
+    a0->mCallerHeader.mUnk_00_0 = v1->mUnk_04.mUnk_00_0;
+    a0->mCallerHeader.mUnk_00_8 = v1->mUnk_04.mUnk_00_8;
     v2 = a4;
-    a0->mUnk_04.mUnk_00_12 = v1->mUnk_04.mUnk_00_12;
-    a0->mUnk_04.mUnk_00_16 = 0;
-    a0->mUnk_08_0 = v2;
-    a0->mUnk_08_8 = a3;
-    a0->mUnk_08_16 = GetCRC16(0, a1, a2);
-    a0->mUnk_0c_0 = func_ov027_020da7b4();
-    a0->mUnk_0c_8 = a2;
+    a0->mCallerHeader.mUnk_00_12 = v1->mUnk_04.mUnk_00_12;
+    a0->mCallerHeader.mUnk_00_16 = 0;
+    a0->mType = v2;
+    a0->mStatus = a3;
+    a0->mCrc = GetCRC16(0, a1, a2);
+    a0->mHeaderSize = func_ov027_020da7b4();
+    a0->mDataSize = a2;
     if (a2 != 0) {
-        MI_CpuCopy8(a1, (u8 *) a0 + a0->mUnk_0c_0, a2);
+        MI_CpuCopy8(a1, (u8 *) a0 + a0->mHeaderSize, a2);
     }
     _Z19func_ov027_020daaa0P17Unkov027_020da9fc(a0);
     if (v1->mUnk_00.mUnk_00_12 == 1) {
-        func_ov027_020da7e0(a0->mUnk_00.mUnk_00_16, a2 + a0->mUnk_0c_0 - 4, (s32 *) &a0->mUnk_04);
+        func_ov027_020da7e0(a0->mHeader.mUnk_00_16, a2 + a0->mHeaderSize - 4, (s32 *) &a0->mCallerHeader);
     }
 }
 
@@ -91,26 +91,26 @@ void func_ov027_020da9fc(struct Unkov027_020da9fc *a0) {
     u32 v1;
 
     func_ov027_020da6d8();
-    if (a0->mUnk_00.mUnk_00_12 != 1) {
+    if (a0->mHeader.mUnk_00_12 != 1) {
         return;
     }
-    v1 = func_ov027_020da7e0(a0->mUnk_00.mUnk_00_16, 0xc, (s32 *) &a0->mUnk_04);
-    func_ov027_020da7e0(v1, a0->mUnk_0c_0 + a0->mUnk_0c_8 - 0x10, &a0->mUnk_10);
+    v1 = func_ov027_020da7e0(a0->mHeader.mUnk_00_16, 0xc, (s32 *) &a0->mCallerHeader);
+    func_ov027_020da7e0(v1, a0->mHeaderSize + a0->mDataSize - 0x10, &a0->mBody);
 }
 
 struct Unkov027_020da9fc_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 00 */ s32 mHeader;
+    /* 04 */ s32 mCallerHeader;
+    /* 08 */ s32 mType;
+    /* 0c */ s32 mHeaderSize;
+    /* 10 */ s32 mBody;
 };
 
 s32 func_ov027_020daa4c(struct Unkov027_020da9fc_2 *a0) {
     u32 v1;
 
-    v1 = a0->mUnk_0c;
-    return GetCRC16(0, (u8 *) a0 + ((u32) (a0->mUnk_0c << 0x18) >> 0x18), v1 >> 8) == (u32) a0->mUnk_08 >> 0x10;
+    v1 = a0->mHeaderSize;
+    return GetCRC16(0, (u8 *) a0 + ((u32) (a0->mHeaderSize << 0x18) >> 0x18), v1 >> 8) == (u32) a0->mType >> 0x10;
 }
 
 struct Unkov004_02291f80_5 {
@@ -119,7 +119,7 @@ struct Unkov004_02291f80_5 {
 };
 
 struct Unkov004_022afdecB_6 {
-    /* 00 */ struct Unkov004_02291ae4B *mUnk_00;
+    /* 00 */ struct UsbScanEntry *mUnk_00;
     /* 04 */ u8 pad_04[0x4];
     /* 08 */ u16 mUnk_08;
     /* 0a */ u8 pad_0a[0x6];

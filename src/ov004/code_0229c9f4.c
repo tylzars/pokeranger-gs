@@ -37,9 +37,9 @@ u8 data_ov004_022f29b4[0x14];
 
 s32 data_ov004_022f2978;
 
-s32 func_ov004_0229c9f4(struct Unkov004_0229cd9c **a0, struct Unkov004_02298de8 **a1, u8 *a2, u8 *a3, s32 a4, s8 *a5) {
+s32 func_ov004_0229c9f4(struct Unkov004_0229cd9c **a0, struct HttpRequest **a1, u8 *a2, u8 *a3, s32 a4, s8 *a5) {
     struct Unkov004_0229cd9c *v1;
-    struct Unkov004_02298de8 *v2;
+    struct HttpRequest *v2;
     s32 v3;
 
     if (func_ov004_0229c5e8((struct Unkov004_022f29a8 *) data_ov004_022f2a5c,
@@ -52,8 +52,8 @@ s32 func_ov004_0229c9f4(struct Unkov004_0229cd9c **a0, struct Unkov004_02298de8 
         data_ov004_022f2990 = 1;
         return 0;
     }
-    v1->mUnk_08 = data_ov004_022f298c;
-    v1->mUnk_0c = 0;
+    v1->mCallback = data_ov004_022f298c;
+    v1->mDoneQueue = 0;
     if (func_ov004_0229d680() == 0) {
         data_ov004_022f2994(v1);
         data_ov004_022f2990 = 2;
@@ -110,11 +110,11 @@ s32 func_ov004_0229cd9c(struct Unkov004_0229cd9c *a0, s32 a1) {
     s32 v1;
 
     func_ov004_0229d62c();
-    v1 = func_ov004_02299c5c((struct Unkov004_02298de8 *) a1);
-    a0->mUnk_00 = v1;
+    v1 = func_ov004_02299c5c((struct HttpRequest *) a1);
+    a0->mHttpId = v1;
     data_ov004_022f2998 = v1;
     func_ov004_0229d640();
-    if (a0->mUnk_00 >= 0) {
+    if (a0->mHttpId >= 0) {
         return 1;
     }
     func_ov004_0229c9c8((s32) a0, a1);
@@ -124,13 +124,13 @@ s32 func_ov004_0229cd9c(struct Unkov004_0229cd9c *a0, s32 a1) {
 
 s32 func_ov004_0229cdfc(struct Unkov004_022f29a8 *a0) {
     struct Unkov004_0229cd9c *b12;
-    struct Unkov004_02298de8 *b8;
+    struct HttpRequest *b8;
 
     if (func_ov004_0229c9f4(&b12, &b8, (u8 *) data_ov004_022b0020, data_ov004_022f2adc, 0x80, 0) == 0) {
         return 0;
     }
-    b12->mUnk_04 = 1;
-    b12->mUnk_10 = a0;
+    b12->mKind = 1;
+    b12->mData = a0;
     return func_ov004_0229cd9c((struct Unkov004_0229cd9c *) b12, (s32) b8) != 0;
 }
 
@@ -169,21 +169,21 @@ s32 func_ov004_0229ce78(void *a0, s32 a1, s32 a2) {
         return 0;
     }
     v8[func_ov004_0229c068((struct Unkov004_022f29a8 *) v8, v3, v6)] = 0;
-    if (func_ov004_0229c9f4((struct Unkov004_0229cd9c **) &v1, (struct Unkov004_02298de8 **) &v2,
-                            (u8 *) data_ov004_022b002c, (u8 *) v5, v4, 0) == 0) {
+    if (func_ov004_0229c9f4((struct Unkov004_0229cd9c **) &v1, (struct HttpRequest **) &v2, (u8 *) data_ov004_022b002c,
+                            (u8 *) v5, v4, 0) == 0) {
         data_ov004_022f2994(v8);
         data_ov004_022f2994(v7);
         data_ov004_022f2994(v5);
         return 0;
     }
-    if (func_ov004_02298de8((struct Unkov004_02298de8 *) v2, (char *) "offset", v7) != 0 &&
-        func_ov004_02298de8((struct Unkov004_02298de8 *) v2, (char *) "num", v8) != 0) {
-        v1->mUnk_04 = 2;
-        v1->mUnk_10 = a0;
-        v1->mUnk_1c = v7;
-        v1->mUnk_20 = v8;
-        v1->mUnk_14 = a2;
-        v1->mUnk_18 = v5;
+    if (func_ov004_02298de8((struct HttpRequest *) v2, (char *) "offset", v7) != 0 &&
+        func_ov004_02298de8((struct HttpRequest *) v2, (char *) "num", v8) != 0) {
+        v1->mKind = 2;
+        v1->mData = a0;
+        v1->mEncodedOffset = v7;
+        v1->mEncodedCount = v8;
+        v1->mRequestedAmount = a2;
+        v1->mListBuffer = v5;
         if (func_ov004_0229cd9c(v1, v2) != 0) {
             return 1;
         }
@@ -202,7 +202,7 @@ s32 func_ov004_0229ce78(void *a0, s32 a1, s32 a2) {
 
 static inline s32 func_ov004_0229d13c_inline(s32 *a0, s8 *a1, u8 *a2, s32 a3) {
     a2[func_ov004_0229c068((struct Unkov004_022f29a8 *) a2, a1, a3)] = 0;
-    return func_ov004_02298de8((struct Unkov004_02298de8 *) *a0, (char *) "contents", a2);
+    return func_ov004_02298de8((struct HttpRequest *) *a0, (char *) "contents", a2);
 }
 
 s32 func_ov004_0229d13c(s8 *a0, u8 *a1, u32 a2, s8 *a3) {
@@ -227,15 +227,15 @@ s32 func_ov004_0229d13c(s8 *a0, u8 *a1, u32 a2, s8 *a3) {
         data_ov004_022f2990 = 1;
         return 0;
     }
-    if (func_ov004_0229c9f4(&v1, (struct Unkov004_02298de8 **) &v2, (u8 *) data_ov004_022b0038, a1,
+    if (func_ov004_0229c9f4(&v1, (struct HttpRequest **) &v2, (u8 *) data_ov004_022b0038, a1,
                             ((struct Unkov004_0229d38cZ *) a0)->mUnk_ac, a3) == 0) {
         data_ov004_022f2994(v5);
         return 0;
     }
     if (v4 <= 0 || func_ov004_0229d13c_inline(&v2, a0, v5, v3) != 0) {
-        v1->mUnk_04 = 3;
-        v1->mUnk_10 = v5;
-        v1->mUnk_14 = ((struct Unkov004_0229d38cZ *) a0)->mUnk_ac;
+        v1->mKind = 3;
+        v1->mData = v5;
+        v1->mRequestedAmount = ((struct Unkov004_0229d38cZ *) a0)->mUnk_ac;
         if (func_ov004_0229cd9c(v1, v2) != 0) {
             return 1;
         }
@@ -254,24 +254,24 @@ s32 func_ov004_0229d300(s32 a0, s32 a1) {
 
 typedef struct Unkov004_0229c698 {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 04 */ s32 mKind;
+    /* 08 */ s32 (*mCallback)(...);
+    /* 0c */ s32 mDoneQueue;
+    /* 10 */ s32 *mData;
+    /* 14 */ s32 mRequestedAmount;
+    /* 18 */ s32 mListBuffer;
+    /* 1c */ s32 mEncodedOffset;
+    /* 20 */ s32 mEncodedCount;
 } Unkov004_0229c698;
 
 s32 func_ov004_0229d30c(s32 a0, struct Unkov004_0229c698 *a1) {
     s32 v1;
     s32 sp0;
 
-    v1 = func_ov004_0229a05c((struct Unkov004_0229946c *) a0, (char **) &sp0);
+    v1 = func_ov004_0229a05c((struct HttpResponse *) a0, (char **) &sp0);
     if (v1 >= 0) {
-        *a1->mUnk_10 = func_ov004_0229d7ac((s8 *) sp0, v1);
-        return *a1->mUnk_10 >= 0;
+        *a1->mData = func_ov004_0229d7ac((s8 *) sp0, v1);
+        return *a1->mData >= 0;
     }
     return 0;
 }
@@ -279,8 +279,8 @@ s32 func_ov004_0229d30c(s32 a0, struct Unkov004_0229c698 *a1) {
 s32 func_ov004_0229d360(s32 a0, struct Unkov004_0229c698 *a1) {
     u8 sp0[4];
 
-    s32 v1 = func_ov004_0229a05c((struct Unkov004_0229946c *) a0, (char **) sp0);
-    return v1 == a1->mUnk_14;
+    s32 v1 = func_ov004_0229a05c((struct HttpResponse *) a0, (char **) sp0);
+    return v1 == a1->mRequestedAmount;
 }
 
 typedef struct Unkov004_0229d38cY {
@@ -301,12 +301,12 @@ s32 func_ov004_0229d38c(s32 a0, struct Unkov004_0229d38cY *a1) {
     s32 len;
 
     func_ov004_0229d780((struct Unkov004_0229c5e8Z *) a1->mUnk_10, a1->mUnk_14 * 0xb0);
-    if (func_ov004_02299f58((struct Unkov004_0229946c *) a0, (char *) "Content-Length", (char **) &header) > 0) {
+    if (func_ov004_02299f58((struct HttpResponse *) a0, (char *) "Content-Length", (char **) &header) > 0) {
         if (header->mUnk_00 == 0x30 && header->mUnk_01 == 0) {
             return 1;
         }
     }
-    len = func_ov004_0229a05c((struct Unkov004_0229946c *) a0, (char **) &text);
+    len = func_ov004_0229a05c((struct HttpResponse *) a0, (char **) &text);
     if (len > 0) {
         s32 pos = 0;
         s32 i;

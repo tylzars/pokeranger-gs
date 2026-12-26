@@ -38,26 +38,26 @@ void func_02083410(s32 id) {
         switch (size) {
             case 0x200:
                 commandArg->mAddrWidth = 0x10;
-                commandArg->mUnk_28 = 1;
-                commandArg->mUnk_2c = 5;
+                commandArg->mProgramPage = 1;
+                commandArg->mWritePage = 5;
                 commandArg->mUnk_54 = 0xf0;
                 break;
             case 0x2000:
                 commandArg->mAddrWidth = 0x20;
-                commandArg->mUnk_28 = 2;
-                commandArg->mUnk_2c = 5;
+                commandArg->mProgramPage = 2;
+                commandArg->mWritePage = 5;
                 commandArg->mUnk_54 = 0;
                 break;
             case 0x10000:
                 commandArg->mAddrWidth = 0x80;
-                commandArg->mUnk_28 = 2;
-                commandArg->mUnk_2c = 10;
+                commandArg->mProgramPage = 2;
+                commandArg->mWritePage = 10;
                 commandArg->mUnk_54 = 0;
                 break;
             case 0x20000:
                 commandArg->mAddrWidth = 0x100;
-                commandArg->mUnk_28 = 3;
-                commandArg->mUnk_2c = 5;
+                commandArg->mProgramPage = 3;
+                commandArg->mWritePage = 5;
                 commandArg->mUnk_54 = 0;
                 break;
             default:
@@ -72,14 +72,14 @@ void func_02083410(s32 id) {
             case 0x40000:
             case 0x80000:
             case 0x100000:
-                commandArg->mUnk_30 = 0x19;
+                commandArg->mWritePageTotal = 0x19;
                 commandArg->mUnk_34 = 0x12c;
                 commandArg->mUnk_50 = 0x12c;
                 commandArg->mUnk_40 = 0x1388;
                 commandArg->mUnk_58 |= 0x480;
                 break;
             case 0x200000:
-                commandArg->mUnk_30 = 0x17;
+                commandArg->mWritePageTotal = 0x17;
                 commandArg->mUnk_34 = 0x12c;
                 commandArg->mUnk_40 = 0x1f4;
                 commandArg->mUnk_44 = 0x1388;
@@ -125,15 +125,15 @@ void func_02083410(s32 id) {
         }
         commandArg->mSectSize = 0x10000;
         commandArg->mAddrWidth = 0x100;
-        commandArg->mUnk_28 = 3;
-        commandArg->mUnk_2c = 5;
+        commandArg->mProgramPage = 3;
+        commandArg->mWritePage = 5;
         commandArg->mUnk_58 |= 0xb40;
         return;
     } else if (type == 3) {
         if (size == 0x2000 || size == 0x8000) {
             commandArg->mAddrWidth = size;
             commandArg->mSectSize = size;
-            commandArg->mUnk_28 = 2;
+            commandArg->mProgramPage = 2;
             commandArg->mUnk_54 = 0;
             commandArg->mUnk_58 |= 0x40;
             commandArg->mUnk_58 |= 0x4300;

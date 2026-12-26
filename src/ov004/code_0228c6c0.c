@@ -23,8 +23,8 @@
 #include "ov004/code_02297538.h"
 
 void func_ov004_0228c6c0(void) {
-    gApScanKind.mUnk_02 = 0;
-    gApScanKind.mUnk_00 = 0;
+    gApScanKind.mFrames = 0;
+    gApScanKind.mKind = 0;
     func_ov004_0228c728();
     func_ov004_0227da28(0x33, -1, 0);
     LoadHlSetScr();
@@ -87,14 +87,14 @@ void func_ov004_0228c8a0(void) {
     s32 v2;
     ApScanEntry *b4;
 
-    gApScanKind.mUnk_02 = gApScanKind.mUnk_02 + 1;
-    if (gApScanKind.mUnk_02 < 0x12c) {
+    gApScanKind.mFrames = gApScanKind.mFrames + 1;
+    if (gApScanKind.mFrames < 0x12c) {
         return;
     }
     StopSoundSeq();
     v1 = func_ov004_02290020(&b4);
     if (v1 == 0) {
-        gApScanKind.mUnk_00 = 2;
+        gApScanKind.mKind = 2;
         func_ov004_022921c8(0xf, 1, 1, -1, 0);
         StartSoundSeq(0x12);
         func_ov004_0227d554();
@@ -107,19 +107,19 @@ void func_ov004_0228c8a0(void) {
         }
     }
     if (v2 == v1) {
-        gApScanKind.mUnk_00 = 3;
+        gApScanKind.mKind = 3;
         func_ov004_022921c8(0xe, 1, 1, -1, 0);
         StartSoundSeq(0x12);
         func_ov004_0227d554();
         func_ov004_02281b5c(func_ov004_0228cb58);
         return;
     }
-    gApScanKind.mUnk_00 = 1;
+    gApScanKind.mKind = 1;
     StartSoundSeq(0xf);
     func_ov004_02281b5c(func_ov004_0228ca1c);
 }
 
-struct Unkov004_022f1a48 gApScanKind;
+struct ApScanState gApScanKind;
 
 void StopSoundSeq(void);
 void func_ov004_0227d4dc(s32 result);
@@ -192,7 +192,7 @@ void UpdateApScanRelease(void) {
         HideSubScreenMessage();
         ClearDispcntBits(1, 1);
         ClearDispcntBits(0, 0x15);
-        if (gApScanKind.mUnk_00 != 1) {
+        if (gApScanKind.mKind != 1) {
             ReleaseApScan();
             CopyApEntryToWorkCopy(GetApWorkCopy()->mEntryIndex);
             func_ov004_02281b6c(2, 1);

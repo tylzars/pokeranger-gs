@@ -189,7 +189,7 @@ FSArchive *FS_FindArchive(const u8 *name, s32 nameLen) {
 
     packed = FSi_GetPackedName(name, nameLen);
     savedInterrupts = OS_DisableInterrupts();
-    archive = arc_list.mUnk_00;
+    archive = arc_list.mName;
     while (archive != 0 && archive->mName != packed) {
         archive = archive->mNext;
     }
@@ -201,14 +201,14 @@ BOOL FS_RegisterArchiveName(FSArchive *archive, const char *name, u32 nameLen) {
     BOOL result = FALSE;
     u32 intr = OS_DisableInterrupts();
     if (FS_FindArchive(name, nameLen) == NULL) {
-        if (arc_list.mUnk_00 == NULL) {
-            arc_list.mUnk_00 = archive;
-            arc_list.mUnk_04.h.mArc = archive;
-            arc_list.mUnk_04.h.mPos = 0;
-            arc_list.mUnk_04.h.mIndex = 0;
-            arc_list.mUnk_04.h.mOwnId = 0;
+        if (arc_list.mName == NULL) {
+            arc_list.mName = archive;
+            arc_list.mNext.h.mArc = archive;
+            arc_list.mNext.h.mPos = 0;
+            arc_list.mNext.h.mIndex = 0;
+            arc_list.mNext.h.mOwnId = 0;
         } else {
-            FSArchive *tail = arc_list.mUnk_00;
+            FSArchive *tail = arc_list.mName;
             while (tail->mNext != NULL) {
                 tail = tail->mNext;
             }

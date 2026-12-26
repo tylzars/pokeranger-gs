@@ -12,8 +12,8 @@
 #include "types.h"
 
 static inline u16 func_02023f64_inline(u32 a) {
-    data_020c20bc.mUnk_00 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-    return (data_020c20bc.mUnk_00 >> 16) * a >> 16;
+    data_020c20bc.mValue = data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement;
+    return (data_020c20bc.mValue >> 16) * a >> 16;
 }
 
 static inline void func_02023f64_inline2(struct Unk02023f64 *a, struct Unk02023f64 *b) {

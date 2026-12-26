@@ -27,7 +27,7 @@ void CBGText::func_v8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
         return;
     }
     v1 = &mUnk_04[a1];
-    v1->mUnk_00.mUnk_14->mUnk_08(&v1->mUnk_00, a2, a3, a4, a5, a6);
+    v1->mUnk_00.mVtable->mPClearArea(&v1->mUnk_00, a2, a3, a4, a5, a6);
 }
 
 void *CBGText::func_02006b38(s32 a1) {
@@ -112,18 +112,18 @@ void func_02006c4c(struct Unk02006c4c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     s32 i;
 
     for (i = 0; i < a1; i++) {
-        a0->mUnk_04 = (a0->mUnk_04 & ~0xc00) | (a2 << 0xa);
-        a0->mUnk_00 = (a0->mUnk_00 & ~0xc00) | (a3 << 0xa);
-        a0->mUnk_04 = (a0->mUnk_04 & ~0xf000) | (a6 << 0xc);
+        a0->mAttr23 = (a0->mAttr23 & ~0xc00) | (a2 << 0xa);
+        a0->mAttr01 = (a0->mAttr01 & ~0xc00) | (a3 << 0xa);
+        a0->mAttr23 = (a0->mAttr23 & ~0xf000) | (a6 << 0xc);
         if (a5 != 0x100 && a5 != 0x300) {
-            a0->mUnk_00 = (a0->mUnk_00 & 0xc1fffcff) | a5;
+            a0->mAttr01 = (a0->mAttr01 & 0xc1fffcff) | a5;
         } else {
-            a0->mUnk_00 = (a0->mUnk_00 & 0xc1fffcff) | a5 | (a7 << 0x19);
+            a0->mAttr01 = (a0->mAttr01 & 0xc1fffcff) | a5 | (a7 << 0x19);
         }
         if (a4 != 0) {
-            a0->mUnk_00 |= 0x1000;
+            a0->mAttr01 |= 0x1000;
         } else {
-            a0->mUnk_00 &= ~0x1000;
+            a0->mAttr01 &= ~0x1000;
         }
         a0++;
     }
@@ -239,7 +239,7 @@ void COBJText::func_v7(s32 a1, s32 a2) {
         return;
     }
     v1 = &mUnk_08[a1];
-    v1->mUnk_00.mUnk_14->mUnk_04(&v1->mUnk_00, a2);
+    v1->mUnk_00.mVtable->mPClear(&v1->mUnk_00, a2);
 }
 
 void COBJText::func_v8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
@@ -249,7 +249,7 @@ void COBJText::func_v8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
         return;
     }
     v1 = &mUnk_08[a1];
-    v1->mUnk_00.mUnk_14->mUnk_08(&v1->mUnk_00, a2, a3, a4, a5, a6);
+    v1->mUnk_00.mVtable->mPClearArea(&v1->mUnk_00, a2, a3, a4, a5, a6);
 }
 
 void COBJText::func_v3(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6) {

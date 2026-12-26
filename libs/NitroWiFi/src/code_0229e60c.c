@@ -76,7 +76,7 @@ void *func_ov004_0229e788(SOCLSocket *a0, s32 *a1, u16 *a2, u16 *a3, s32 *a4) {
     s32 v4;
 
     v1 = a0->mReceiveBlock;
-    v2 = v1->mCommandPipe.mThread.mUnk_a4[0];
+    v2 = v1->mCommandPipe.mThread.mSpecific[0];
     v3 = v1->mConsumed;
     v4 = v2->mReceiveBufferLength - v3;
     if (v4 >= 0) {

@@ -90,7 +90,7 @@ void func_ov004_022a5f84(HttpsState *a0, u8 *a1) {
     a1 = (u8 *) a1 + 0x23;
     v1 = *v3;
     if (v2 != 0 && v1 == 0x20 && memcmp(a0->mDerivedBytes, a1, 0x20) == 0) {
-        a0->mUnk_031 = 1;
+        a0->mAnswerMatchedEntry = 1;
     } else {
         if (v2 != 0) {
             func_ov004_022a5274((HttpsState *) a0);
@@ -101,7 +101,7 @@ void func_ov004_022a5f84(HttpsState *a0, u8 *a1) {
             MI_CpuCopy8(a1, a0->mDerivedBytes, 0x20);
             a0->mReusedEntry = 1;
         }
-        a0->mUnk_031 = 0;
+        a0->mAnswerMatchedEntry = 0;
     }
     v3 = a1 + v1;
     a0->mCommonValue = (v3[0] << 8) + v3[1];

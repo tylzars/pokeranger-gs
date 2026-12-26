@@ -96,38 +96,38 @@ static inline void func_ov004_02292fac_inline(s32 param_1) {
 
     a0 = ~(1 << param_1);
     v1 = OS_DisableInterrupts();
-    data_ov004_022f1aa0->mUnk_02 &= a0;
-    data_ov004_022f1aa0->mUnk_04 &= a0;
-    data_ov004_022f1aa0->mUnk_06 &= a0;
-    data_ov004_022f1aa0->mUnk_08 &= a0;
-    data_ov004_022f1aa0->mUnk_0a &= a0;
-    data_ov004_022f1aa0->mUnk_0c &= a0;
+    data_ov004_022f1aa0->mConnectedMask &= a0;
+    data_ov004_022f1aa0->mRequestedMask &= a0;
+    data_ov004_022f1aa0->mDownloadPendingMask &= a0;
+    data_ov004_022f1aa0->mDownloadStartedMask &= a0;
+    data_ov004_022f1aa0->mSendCompleteMask &= a0;
+    data_ov004_022f1aa0->mBootedMask &= a0;
     OS_RestoreInterrupts(v1);
 }
 
-void func_ov004_022939c8(struct Unkov004_02274d3cTF *a0) {
+void func_ov004_022939c8(struct WhWork *a0) {
     gWhPrintFunction.mUnk_04 = a0;
-    a0->mUnk_40 = 0;
+    a0->mState = 0;
     gWhPrintFunction.mUnk_04->mUnk_13a8 = 0;
-    gWhPrintFunction.mUnk_04->mUnk_13ac = 0;
+    gWhPrintFunction.mUnk_04->mWepKeyCallback = 0;
     gWhPrintFunction.mUnk_04->mUnk_13b0 = 0;
 }
 
 void SetWhState(u32 a0) {
     if (gWhPrintFunction.mUnk_00 != 0) {
         gWhPrintFunction.mUnk_00(0x8000000, (const char *) data_ov004_022b2a8c,
-                                 data_ov004_022b2a64[gWhPrintFunction.mUnk_04->mUnk_40]);
+                                 data_ov004_022b2a64[gWhPrintFunction.mUnk_04->mState]);
     }
-    gWhPrintFunction.mUnk_04->mUnk_40 = a0;
+    gWhPrintFunction.mUnk_04->mState = a0;
     if (gWhPrintFunction.mUnk_00 != 0) {
         gWhPrintFunction.mUnk_00(0x8000000, (const char *) data_ov004_022b2a94,
-                                 data_ov004_022b2a64[gWhPrintFunction.mUnk_04->mUnk_40]);
+                                 data_ov004_022b2a64[gWhPrintFunction.mUnk_04->mState]);
     }
 }
 
 void SetWhErrorCode(s32 a0) {
-    if ((u32) (gWhPrintFunction.mUnk_04->mUnk_40 - 9) > 1) {
-        gWhPrintFunction.mUnk_04->mUnk_54 = a0;
+    if ((u32) (gWhPrintFunction.mUnk_04->mState - 9) > 1) {
+        gWhPrintFunction.mUnk_04->mErrorCode = a0;
     }
 }
 
@@ -158,7 +158,7 @@ void func_ov004_02293ae4(struct Unkov004_02293ae4 *a0) {
         SetWhState(9);
         return;
     }
-    if (gWhPrintFunction.mUnk_04->mUnk_13ac != 0) {
+    if (gWhPrintFunction.mUnk_04->mWepKeyCallback != 0) {
         v3 = func_ov004_02293b50();
         if (v3) {
             return;
@@ -178,8 +178,8 @@ s32 func_ov004_02293b50(void) {
     s32 v3;
 
     SetWhState(3);
-    v3 = gWhPrintFunction.mUnk_04->mUnk_13ac(gWhPrintFunction.mUnk_04->mUnk_13c0, gWhPrintFunction.mUnk_04);
-    v2 = WM_SetWEPKey((WMCallback) func_ov004_02293bb4, v3, gWhPrintFunction.mUnk_04->mUnk_13c0);
+    v3 = gWhPrintFunction.mUnk_04->mWepKeyCallback(gWhPrintFunction.mUnk_04->mWepKey, gWhPrintFunction.mUnk_04);
+    v2 = WM_SetWEPKey((WMCallback) func_ov004_02293bb4, v3, gWhPrintFunction.mUnk_04->mWepKey);
     if (v2 == 2) {
         return 1;
     }
@@ -208,7 +208,7 @@ void func_ov004_02293bb4(struct Unkov004_02293bb4 *a0) {
 s32 func_ov004_02293bec(void) {
     s32 v1;
 
-    if ((u32) (gWhPrintFunction.mUnk_04->mUnk_40 - 4) <= 2) {
+    if ((u32) (gWhPrintFunction.mUnk_04->mState - 4) <= 2) {
         return 1;
     }
     v1 = func_02085adc((void (*)(...)) func_ov004_02293c50);
@@ -217,7 +217,7 @@ s32 func_ov004_02293bec(void) {
         return 0;
     }
     gWhPrintFunction.mUnk_04->mUnk_50 = 0;
-    gWhPrintFunction.mUnk_04->mUnk_52 = 1;
+    gWhPrintFunction.mUnk_04->mConnectedMask = 1;
     return 1;
 }
 
@@ -228,10 +228,10 @@ void func_ov004_02293c50(struct Unkov004_02293c50 *a0) {
     s32 v4;
     WhPrintFunction v5;
     s32 (*v6)(...);
-    struct Unkov004_02274d3cTF *v7;
+    struct WhWork *v7;
     s32 v8;
     WhPrintFunction v9;
-    struct Unkov004_02274d3cTF *v10;
+    struct WhWork *v10;
     WhPrintFunction v11;
 
     v1 = a0->mUnk_10;
@@ -251,7 +251,7 @@ void func_ov004_02293c50(struct Unkov004_02293c50 *a0) {
             if (v5 != 0) {
                 v5(0x8000000, "StartParent - new child (aid %x) connected\n", v1);
             }
-            v6 = gWhPrintFunction.mUnk_04->mUnk_4c;
+            v6 = gWhPrintFunction.mUnk_04->mConnectCallback;
             if (v6 != 0 && v6(a0) == 0) {
                 v8 = WM_Disconnect(0, a0->mUnk_10);
                 if (v8 == 2) {
@@ -262,7 +262,7 @@ void func_ov004_02293c50(struct Unkov004_02293c50 *a0) {
                 return;
             }
             v7 = gWhPrintFunction.mUnk_04;
-            v7->mUnk_52 = v7->mUnk_52 | v3;
+            v7->mConnectedMask = v7->mConnectedMask | v3;
             return;
         case 9:
             v9 = gWhPrintFunction.mUnk_00;
@@ -270,7 +270,7 @@ void func_ov004_02293c50(struct Unkov004_02293c50 *a0) {
                 v9(0x8000000, "StartParent - child (aid %x) disconnected\n", v1);
             }
             v10 = gWhPrintFunction.mUnk_04;
-            v10->mUnk_52 = v10->mUnk_52 & ~v3;
+            v10->mConnectedMask = v10->mConnectedMask & ~v3;
             return;
         case 0:
             if (func_ov004_02293dc0() != 0) {
@@ -289,16 +289,16 @@ void func_ov004_02293c50(struct Unkov004_02293c50 *a0) {
 }
 
 s32 func_ov004_02293dc0(void) {
-    struct Unkov004_02274d3cTF *v1;
+    struct WhWork *v1;
     s32 v2;
 
-    if ((u32) (gWhPrintFunction.mUnk_04->mUnk_40 - 4) <= 2) {
+    if ((u32) (gWhPrintFunction.mUnk_04->mState - 4) <= 2) {
         return 1;
     }
     SetWhState(4);
     v1 = gWhPrintFunction.mUnk_04;
-    v2 = WM_StartMP((WMCallback) func_ov004_02293e58, (u32) v1->mUnk_1060, (u16) v1->mUnk_12a4, (u32) v1->mUnk_f80,
-                    (u16) v1->mUnk_12a0, 1);
+    v2 = WM_StartMP((WMCallback) func_ov004_02293e58, (u32) v1->mReceiveBuffer, (u16) v1->mReceiveBufferSize,
+                    (u32) v1->mSendBuffer, (u16) v1->mSendBufferSize, 1);
     if (v2 == 2) {
         return 1;
     }
@@ -310,21 +310,21 @@ void func_ov004_02293e58(struct Unkov004_02293e58 *a0) {
     s32 v1;
     s32 v2;
     WhPrintFunction v3;
-    struct Unkov004_02274d3cTF *v4;
+    struct WhWork *v4;
     s32 v5;
 
-    v1 = a0->mUnk_02;
+    v1 = a0->mResultCode;
     if (v1 != 0) {
         SetWhErrorCode(v1);
         SetWhState(9);
         return;
     }
-    v5 = a0->mUnk_04;
+    v5 = a0->mState;
     switch (v5) {
         case 10:
             v4 = gWhPrintFunction.mUnk_04;
-            if (v4->mUnk_44 == 2) {
-                if (v4->mUnk_40 == 4) {
+            if (v4->mConnectMode == 2) {
+                if (v4->mState == 4) {
                     if (func_ov004_02293f84() != 0) {
                         return;
                     }
@@ -335,11 +335,11 @@ void func_ov004_02293e58(struct Unkov004_02293e58 *a0) {
                     SetWhState(9);
                     return;
                 }
-                if (v4->mUnk_40 == 6) {
+                if (v4->mState == 6) {
                     return;
                 }
-            } else if (v4->mUnk_44 == 4) {
-                v2 = WM_StartDataSharing(&v4->mUnk_13e0, 0xd, 7, 0x44, 1);
+            } else if (v4->mConnectMode == 4) {
+                v2 = WM_StartDataSharing(&v4->mDataSharingInfo, 0xd, 7, 0x44, 1);
                 if (v2 != 0) {
                     SetWhErrorCode(v2);
                     SetWhState(9);
@@ -366,7 +366,7 @@ s32 func_ov004_02293f84(void) {
     s32 v1;
 
     SetWhState(6);
-    v1 = WM_StartKeySharing((WMDataSharing *) gWhPrintFunction.mUnk_04->mUnk_1e00, 0xd);
+    v1 = WM_StartKeySharing((WMDataSharing *) gWhPrintFunction.mUnk_04->mKeySharingInfo, 0xd);
     if (v1 == 2) {
         return 1;
     }
@@ -377,7 +377,7 @@ s32 func_ov004_02293f84(void) {
 s32 func_ov004_02293fc0(void) {
     s32 v1;
 
-    v1 = func_02087178(gWhPrintFunction.mUnk_04->mUnk_1e00);
+    v1 = func_02087178(gWhPrintFunction.mUnk_04->mKeySharingInfo);
     if (v1 == 2) {
         return 1;
     }
@@ -439,11 +439,11 @@ void func_ov004_0229409c(struct Unkov004_0229409c *a0) {
 s32 func_ov004_022940c0(void) {
     s32 v1;
 
-    if (gWhPrintFunction.mUnk_04->mUnk_40 != 6) {
+    if (gWhPrintFunction.mUnk_04->mState != 6) {
         return 0;
     }
     SetWhState(3);
-    v1 = func_02087178(gWhPrintFunction.mUnk_04->mUnk_1e00);
+    v1 = func_02087178(gWhPrintFunction.mUnk_04->mKeySharingInfo);
     if (v1 == 2) {
         return 1;
     }
@@ -543,11 +543,11 @@ void SetWhGgid(u32 a0) {
 }
 
 u16 GetWhConnectedMask(void) {
-    return gWhPrintFunction.mUnk_04->mUnk_52;
+    return gWhPrintFunction.mUnk_04->mConnectedMask;
 }
 
 u32 GetWhState(void) {
-    return gWhPrintFunction.mUnk_04->mUnk_40;
+    return gWhPrintFunction.mUnk_04->mState;
 }
 
 char data_ov004_022b2b98[24] = {'c', 'h', 'a', 'n', 'n', 'e', 'l', ' ', '%', 'd', ' ', 'b',
@@ -556,18 +556,18 @@ char data_ov004_022b2bb0[24] = {'d', 'e', 'c', 'i', 'd', 'e', 'd', ' ', 'c', 'h'
                                 'n', 'e', 'l', ' ', '=', ' ', '%', 'd', 0xa, 0,   0,   0};
 
 BOOL func_ov004_02294298(void) {
-    struct Unkov004_02274d3cTF *v1;
+    struct WhWork *v1;
     s32 v2;
     u32 v3;
     struct Unkov004_02294298Z b0;
 
     OS_GetMacAddress(&b0);
     v3 = *(volatile u32 *) 0x27ffc3c;
-    gWhPrintFunction.mUnk_04->mUnk_58 = b0.mUnk_00 + v3 + b0.mUnk_02 + b0.mUnk_04;
+    gWhPrintFunction.mUnk_04->mRandomSeed = b0.mUnk_00 + v3 + b0.mUnk_02 + b0.mUnk_04;
     v1 = gWhPrintFunction.mUnk_04;
-    v1->mUnk_58 = v1->mUnk_58 * 0x10dcd + 0x3039;
-    gWhPrintFunction.mUnk_04->mUnk_5c = 0;
-    gWhPrintFunction.mUnk_04->mUnk_5e = 0x65;
+    v1->mRandomSeed = v1->mRandomSeed * 0x10dcd + 0x3039;
+    gWhPrintFunction.mUnk_04->mDecidedChannel = 0;
+    gWhPrintFunction.mUnk_04->mLowestBusyRatio = 0x65;
     SetWhState(3);
     v2 = func_ov004_02294370(1);
     if (v2 == 0x18) {
@@ -610,7 +610,7 @@ void func_ov004_0229440c(struct Unkov004_0229440cZ *a0) {
     s32 v1;
     WhPrintFunction v2;
     u32 v3;
-    struct Unkov004_02274d3cTF *v4;
+    struct WhWork *v4;
     s32 v5;
     u32 v6;
     s32 v7;
@@ -628,12 +628,12 @@ void func_ov004_0229440c(struct Unkov004_0229440cZ *a0) {
     v3 = a0->mUnk_0a;
     v4 = gWhPrintFunction.mUnk_04;
     v5 = a0->mUnk_08;
-    v6 = v4->mUnk_5e;
+    v6 = v4->mLowestBusyRatio;
     if (v6 > v3) {
-        v4->mUnk_5e = v3;
-        gWhPrintFunction.mUnk_04->mUnk_60 = 1 << v5 - 1;
+        v4->mLowestBusyRatio = v3;
+        gWhPrintFunction.mUnk_04->mLowestBusyChannelMask = 1 << v5 - 1;
     } else if (v6 == v3) {
-        v4->mUnk_60 = v4->mUnk_60 | (1 << v5 - 1);
+        v4->mLowestBusyChannelMask = v4->mLowestBusyChannelMask | (1 << v5 - 1);
     }
     v7 = func_ov004_02294370((u16) (v5 + 1));
     if (v7 == 0x18) {
@@ -653,23 +653,23 @@ s32 func_ov004_022944e4(s32 (*a0)(...), s32 a1) {
 u16 func_ov004_02294504(void) {
     WhPrintFunction v1;
 
-    if (gWhPrintFunction.mUnk_04->mUnk_40 != 7) {
+    if (gWhPrintFunction.mUnk_04->mState != 7) {
         func_020793c0();
     }
     SetWhState(1);
-    gWhPrintFunction.mUnk_04->mUnk_5c = func_ov004_0229457c(gWhPrintFunction.mUnk_04->mUnk_60);
+    gWhPrintFunction.mUnk_04->mDecidedChannel = func_ov004_0229457c(gWhPrintFunction.mUnk_04->mLowestBusyChannelMask);
     v1 = gWhPrintFunction.mUnk_00;
     if (v1 != 0) {
-        v1(0x8000000, "decided channel = %d\n", gWhPrintFunction.mUnk_04->mUnk_5c);
+        v1(0x8000000, "decided channel = %d\n", gWhPrintFunction.mUnk_04->mDecidedChannel);
     }
-    return gWhPrintFunction.mUnk_04->mUnk_5c;
+    return gWhPrintFunction.mUnk_04->mDecidedChannel;
 }
 
 s32 func_ov004_0229457c(s32 a0) {
     s16 v1;
     u16 v2;
     s16 v3;
-    struct Unkov004_02274d3cTF *v4;
+    struct WhWork *v4;
     u16 v6;
     s16 v5;
 
@@ -685,8 +685,8 @@ s32 func_ov004_0229457c(s32 a0) {
         return v1;
     }
     v4 = gWhPrintFunction.mUnk_04;
-    v4->mUnk_58 = v4->mUnk_58 * 0x10dcd + 0x3039;
-    v6 = v2 * (gWhPrintFunction.mUnk_04->mUnk_58 & 0xff) >> 8;
+    v4->mRandomSeed = v4->mRandomSeed * 0x10dcd + 0x3039;
+    v6 = v2 * (gWhPrintFunction.mUnk_04->mRandomSeed & 0xff) >> 8;
     for (v5 = 0; v5 < 0x10; v5++) {
         if ((a0 & 1) != 0) {
             if (v6 == 0) {
@@ -702,15 +702,15 @@ s32 func_ov004_0229457c(s32 a0) {
 enum Unk02294664 { UNK02294664_0, UNK02294664_1 };
 
 BOOL func_ov004_02294664(void) {
-    gWhPrintFunction.mUnk_04->mUnk_12a4 = 0;
-    gWhPrintFunction.mUnk_04->mUnk_12a0 = 0;
+    gWhPrintFunction.mUnk_04->mReceiveBufferSize = 0;
+    gWhPrintFunction.mUnk_04->mSendBufferSize = 0;
     gWhPrintFunction.mUnk_04->mUnk_48 = 0;
     gWhPrintFunction.mUnk_04->mUnk_50 = 0;
-    gWhPrintFunction.mUnk_04->mUnk_52 = 1;
-    gWhPrintFunction.mUnk_04->mUnk_54 = 0;
-    gWhPrintFunction.mUnk_04->mUnk_00 = 0;
+    gWhPrintFunction.mUnk_04->mConnectedMask = 1;
+    gWhPrintFunction.mUnk_04->mErrorCode = 0;
+    gWhPrintFunction.mUnk_04->mParentParameter = 0;
     gWhPrintFunction.mUnk_04->mUnk_04 = 0;
-    gWhPrintFunction.mUnk_04->mUnk_4c = 0;
+    gWhPrintFunction.mUnk_04->mConnectCallback = 0;
     return func_ov004_022946fc() == 0 ? UNK02294664_0 : UNK02294664_1;
 }
 
@@ -769,7 +769,7 @@ BOOL func_ov004_02294798(u32 a0, u16 a1, u16 a2) {
     s32 v3;
     WhPrintFunction v4;
 
-    if (gWhPrintFunction.mUnk_04->mUnk_40 != 1) {
+    if (gWhPrintFunction.mUnk_04->mState != 1) {
         u8 z;
         func_020793c0();
         z = 0;
@@ -777,17 +777,17 @@ BOOL func_ov004_02294798(u32 a0, u16 a1, u16 a2) {
             a0 = (u32) a0;
         }
     }
-    gWhPrintFunction.mUnk_04->mUnk_12a4 = 0x180;
-    gWhPrintFunction.mUnk_04->mUnk_12a0 = 0xe0;
+    gWhPrintFunction.mUnk_04->mReceiveBufferSize = 0x180;
+    gWhPrintFunction.mUnk_04->mSendBufferSize = 0xe0;
     v1 = gWhPrintFunction.mUnk_00;
     if (v1 != 0) {
-        v1(0x8000000, (const char *) "recv buffer size = %d\n", gWhPrintFunction.mUnk_04->mUnk_12a4);
+        v1(0x8000000, (const char *) "recv buffer size = %d\n", gWhPrintFunction.mUnk_04->mReceiveBufferSize);
     }
     v2 = gWhPrintFunction.mUnk_00;
     if (v2 != 0) {
-        v2(0x8000000, (const char *) "send buffer size = %d\n", gWhPrintFunction.mUnk_04->mUnk_12a0);
+        v2(0x8000000, (const char *) "send buffer size = %d\n", gWhPrintFunction.mUnk_04->mSendBufferSize);
     }
-    gWhPrintFunction.mUnk_04->mUnk_44 = a0;
+    gWhPrintFunction.mUnk_04->mConnectMode = a0;
     SetWhState(3);
     gWhPrintFunction.mUnk_04->mUnk_0c = a1;
     gWhPrintFunction.mUnk_04->mUnk_32 = a2;
@@ -814,22 +814,22 @@ BOOL func_ov004_02294798(u32 a0, u16 a1, u16 a2) {
 }
 
 void func_ov004_02294910(u32 (*a0)(WirelessMessage *)) {
-    gWhPrintFunction.mUnk_04->mUnk_4c = ((s32(*)(...)) a0);
+    gWhPrintFunction.mUnk_04->mConnectCallback = ((s32(*)(...)) a0);
 }
 
 u8 *func_ov004_02294924(u32 a0) {
-    struct Unkov004_02274d3cTF *v1;
+    struct WhWork *v1;
 
     v1 = gWhPrintFunction.mUnk_04;
-    return WM_GetSharedDataAddress(&v1->mUnk_13e0, &v1->mUnk_1c00, a0);
+    return WM_GetSharedDataAddress(&v1->mDataSharingInfo, &v1->mReceiveData, a0);
 }
 
 BOOL func_ov004_0229494c(void *a0) {
-    struct Unkov004_02274d3cTF *v1;
+    struct WhWork *v1;
     s32 v2;
 
     v1 = gWhPrintFunction.mUnk_04;
-    v2 = WM_StepDataSharing(&v1->mUnk_13e0, a0, &v1->mUnk_1c00);
+    v2 = WM_StepDataSharing(&v1->mDataSharingInfo, a0, &v1->mReceiveData);
     if (v2 == 7) {
         WhPrintFunction v3 = gWhPrintFunction.mUnk_00;
         if (v3 != 0) {
@@ -870,7 +870,7 @@ void func_ov004_02294a10(void) {
     WhPrintFunction v2;
     s32 v3;
 
-    if (gWhPrintFunction.mUnk_04->mUnk_40 == 1) {
+    if (gWhPrintFunction.mUnk_04->mState == 1) {
         v2 = gWhPrintFunction.mUnk_00;
         if (v2 != 0) {
             v2(0x8000000, (const char *) data_ov004_022b2c48);
@@ -879,16 +879,16 @@ void func_ov004_02294a10(void) {
     }
     v2 = gWhPrintFunction.mUnk_00;
     if (v2 != 0) {
-        v2(0x8000000, (const char *) data_ov004_022b2c6c, gWhPrintFunction.mUnk_04->mUnk_40);
+        v2(0x8000000, (const char *) data_ov004_022b2c6c, gWhPrintFunction.mUnk_04->mState);
     }
-    v3 = gWhPrintFunction.mUnk_04->mUnk_40;
+    v3 = gWhPrintFunction.mUnk_04->mState;
     if (v3 != 6 && v3 != 5 && v3 != 4) {
         SetWhState(3);
         StartWhResetOrFail();
         return;
     }
     SetWhState(3);
-    switch (gWhPrintFunction.mUnk_04->mUnk_44) {
+    switch (gWhPrintFunction.mUnk_04->mConnectMode) {
         case 3:
             if (func_ov004_022940c0() == 0) {
                 StartWhResetOrFail();
@@ -915,7 +915,7 @@ void func_ov004_02294a10(void) {
 }
 
 BOOL func_ov004_02294b18(void) {
-    if (gWhPrintFunction.mUnk_04->mUnk_40 != 1) {
+    if (gWhPrintFunction.mUnk_04->mState != 1) {
         func_020793c0();
     }
     SetWhState(3);

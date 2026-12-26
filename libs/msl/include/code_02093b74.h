@@ -18,11 +18,11 @@ struct Unk02093b74Y {
 };
 
 struct Unk02093b74Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ void **mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 00 */ s32 mFunction;
+    /* 04 */ void **mFrameHeader;
+    /* 08 */ void *mAction;
+    /* 0c */ s32 mTableStart;
+    /* 10 */ s32 mTableEnd;
 };
 
 void func_02093b74(u32 a0, struct Unk020954ac *a1);

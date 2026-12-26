@@ -24,14 +24,14 @@ BOOL NNS_SndPlayerCreateHeap(int index, NNSSndHeap *heap, u32 size) {
     if (block == 0) {
         return FALSE;
     }
-    block->mUnk_0c = 0;
+    block->mPlayer = 0;
     block->mUnk_10 = index;
-    block->mUnk_08 = 0;
+    block->mHeap = 0;
     inner = NNS_SndHeapCreate(block->mUnk_14, size);
     if (inner == 0) {
         return FALSE;
     }
-    block->mUnk_08 = inner;
+    block->mHeap = inner;
     NNS_FndAppendListObject(&sPlayer[index].mHeapList, block);
     return TRUE;
 }

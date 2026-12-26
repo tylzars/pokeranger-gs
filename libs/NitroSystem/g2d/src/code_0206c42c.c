@@ -4,22 +4,22 @@
 #include "code_020792f0.h"
 #include "screen_data_unpack.h"
 
-void func_0206c1a0(Unk0206c42c *a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, u8 *a6, Unk0206c42cB a7);
+void func_0206c1a0(TextCanvas *a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, u8 *a6, TextDirection a7);
 
-void func_0206c42c(Unk0206c42c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u32 a6, u8 *a7, Unk0206c42cB a8) {
+void func_0206c42c(TextCanvas *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u32 a6, u8 *a7, TextDirection a8) {
     s32 v1;
     s32 v2;
 
     if (a6 & 0x100) {
-        v1 = NNSi_G2dFontGetTextHeight(a0->mUnk_04, a0->mUnk_0c, a7);
+        v1 = NNSi_G2dFontGetTextHeight(a0->mFont, a0->mLineSpacing, a7);
         v2 = a4 - v1;
-        a1 += v2 * -a8.mUnk_01;
-        a2 += v2 * a8.mUnk_00;
+        a1 += v2 * -a8.mY;
+        a2 += v2 * a8.mX;
     } else if (a6 & 0x80) {
-        v1 = NNSi_G2dFontGetTextHeight(a0->mUnk_04, a0->mUnk_0c, a7);
+        v1 = NNSi_G2dFontGetTextHeight(a0->mFont, a0->mLineSpacing, a7);
         v2 = (a4 + 1) / 2 - (v1 + 1) / 2;
-        a1 += v2 * -a8.mUnk_01;
-        a2 += v2 * a8.mUnk_00;
+        a1 += v2 * -a8.mY;
+        a2 += v2 * a8.mX;
     }
     func_0206c1a0(a0, a1, a2, a3, a5, a6, a7, a8);
 }

@@ -17,7 +17,7 @@ void ShutdownPlayer(NNSSndSeqPlayer *seq) {
     seq->mPlayer = 0;
     if (seq->mHeap != 0) {
         NNS_FndAppendListObject(&g->mHeapList, seq->mHeap);
-        seq->mHeap->mUnk_0c = 0;
+        seq->mHeap->mPlayer = 0;
         seq->mHeap = 0;
     }
     NNS_FndRemoveListObject(&sPrioList, seq);

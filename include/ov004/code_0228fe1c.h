@@ -14,7 +14,7 @@ typedef struct ApScanEntry {
 
 // The access point scan: its scan buffer, the table of found entries, scan parameters, status and stop request.
 typedef struct ApScan {
-    /* 0000 */ u8 mUnk_0000[0xf00];
+    /* 0000 */ u8 mWmSystemBuffer[0xf00];
     /* 0f00 */ u8 mScanBuf[0x400];
     /* 1300 */ ApScanEntry mEntries[0x14];
     /* 1648 */ ScanExParam mScanParam;
@@ -37,7 +37,7 @@ BOOL StartApScan(void);
 #endif
 
 typedef struct Unkov004_022afd5c {
-    /* 00 */ u32 mUnk_00[0x11];
+    /* 00 */ u32 mScanBuf[0x11];
 } Unkov004_022afd5c;
 
 #ifdef __cplusplus

@@ -70,7 +70,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
     CCommuContext *b = (CCommuContext *) a1;
 
     b->func_v11(-1)->func_v11();
-    if (mUnk_48 >= 2 && mUnk_48 < 6 && ((UnkStruct_02065970 *) mUnk_58)->func_02065a80(0xfffff) == 2) {
+    if (mUnk_48 >= 2 && mUnk_48 < 6 && ((ScriptRunner *) mUnk_58)->func_02065a80(0xfffff) == 2) {
         if (mUnk_48 != 9) {
             mUnk_48 = 8;
         }

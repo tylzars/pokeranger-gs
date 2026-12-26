@@ -59,9 +59,9 @@ Unk020952a0D *FindRecordCoveringAddress(Unk020952a0D *a, s32 b, u32 c) {
     while (lo <= hi) {
         m = (lo + hi) >> 1;
         e = &a[m];
-        if (c < e->mUnk_00) {
+        if (c < e->mFunction) {
             hi = m - 1;
-        } else if (c > e->mUnk_00 + (e->mUnk_04 & ~1)) {
+        } else if (c > e->mFunction + (e->mSizeFlags & ~1)) {
             lo = m + 1;
         } else {
             return e;

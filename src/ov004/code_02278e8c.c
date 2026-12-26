@@ -158,7 +158,7 @@ s32 func_ov004_02278fe8(void) {
     return v1;
 }
 
-s32 func_ov004_02279020(struct Unkov004_02278e54 **a0) {
+s32 func_ov004_02279020(struct EssidEntryList **a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -166,7 +166,7 @@ s32 func_ov004_02279020(struct Unkov004_02278e54 **a0) {
     s32 v5;
     WMBssDesc *v6;
     WMBssDesc *v7;
-    struct Unkov004_02278e54 *v8;
+    struct EssidEntryList *v8;
     s32 i;
     s32 b0;
     OSAlarm b1;
@@ -241,23 +241,23 @@ s32 func_ov004_02279020(struct Unkov004_02278e54 **a0) {
             }
         } while (v2 != 0);
         if (v4 != 0) {
-            v8 = (struct Unkov004_02278e54 *) data_ov004_022f0260.mUnk_00((v4 - 1) * sizeof(struct Unkov004_02278da4B) +
-                                                                          sizeof(struct Unkov004_02278e54));
+            v8 = (struct EssidEntryList *) data_ov004_022f0260.mUnk_00((v4 - 1) * sizeof(struct EssidEntry) +
+                                                                       sizeof(struct EssidEntryList));
             if (v8 != 0) {
                 goto L1;
             }
             goto L0;
         } else {
-            v8 = (struct Unkov004_02278e54 *) data_ov004_022f0260.mUnk_00(sizeof(struct Unkov004_02278e54));
+            v8 = (struct EssidEntryList *) data_ov004_022f0260.mUnk_00(sizeof(struct EssidEntryList));
             if (v8 == 0) {
                 goto L0;
             }
         }
     L1:
         *a0 = v8;
-        v8->mUnk_00 = v4;
+        v8->mCount = v4;
         for (i = 0; i < v4; i++) {
-            func_ov004_02278da4(v6, &v8->mUnk_04[i]);
+            func_ov004_02278da4(v6, &v8->mEntries[i]);
             v6++;
         }
     L0:
@@ -271,7 +271,7 @@ s32 func_ov004_02279020(struct Unkov004_02278e54 **a0) {
 
 #pragma push
 #pragma optimization_level 2
-s32 func_ov004_02279198(struct Unkov004_022779cc *a0, struct Unkov004_02278e54 *a1) {
+s32 func_ov004_02279198(struct EssidMelcoRequest *a0, struct EssidEntryList *a1) {
     s32 v1;
     s32 v2;
     s32 v4;
@@ -283,26 +283,26 @@ s32 func_ov004_02279198(struct Unkov004_022779cc *a0, struct Unkov004_02278e54 *
     v1 = 1;
     v2 = v1 - 2;
     v4 = 0;
-    if (a0->mUnk_24 == 0) {
+    if (a0->mUseSharedKey == 0) {
         v6 = v1 << 0x13;
-    } else if (a0->mUnk_24 == 1) {
+    } else if (a0->mUseSharedKey == 1) {
         v6 = 0xc0000;
     }
     v6 |= 0x30000;
     MI_CpuFill8(&data_ov004_022f0360, 0, 0x60);
-    if (a0->mUnk_28 == 5) {
+    if (a0->mMelcoLength == 5) {
         data_ov004_022f0360.mMode = 1;
-    } else if (a0->mUnk_28 == 0xd) {
+    } else if (a0->mMelcoLength == 0xd) {
         data_ov004_022f0360.mMode = 2;
-    } else if (a0->mUnk_28 == 0x10) {
+    } else if (a0->mMelcoLength == 0x10) {
         data_ov004_022f0360.mMode = 3;
     } else {
         return -1;
     }
     data_ov004_022f0360.mKeyId = v4;
-    MI_CpuCopy8(a0->mUnk_2c, (u8 *) &data_ov004_022f0360 + (v4 * 0x14 + 2), a0->mUnk_28);
+    MI_CpuCopy8(a0->mMelcoBytes, (u8 *) &data_ov004_022f0360 + (v4 * 0x14 + 2), a0->mMelcoLength);
     WCM_ClearApList();
-    if (func_ov004_022796e8(0, &a0->mUnk_04, a0->mUnk_00, 0x30bffe) != 0) {
+    if (func_ov004_022796e8(0, &a0->mEssid, a0->mEssidLength, 0x30bffe) != 0) {
         v9 = 0;
         OS_CreateAlarm(&b20);
         OS_SetAlarm(&b20, 0x3fec42, func_ov004_02278e78, (void *) 0x12);

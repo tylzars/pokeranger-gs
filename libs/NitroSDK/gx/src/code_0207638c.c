@@ -9,7 +9,7 @@ s32 func_020741a8(void);
 void func_02073bdc(s32 a0);
 
 void func_0207638c(const void *a0, u32 a1, u32 a2) {
-    u32 v1 = data_020c64dc->mUnk_08 + a1;
+    u32 v1 = data_020c64dc->mTexturePaletteLoadBase + a1;
 
     if (GXi_DmaId != -1) {
         MI_DmaCopy32Async(GXi_DmaId, a0, (void *) v1, a2, NULL, NULL);
@@ -25,16 +25,16 @@ void func_020763f8(void) {
     if (v1 != -1) {
         MI_WaitDma(v1);
     }
-    func_02073bdc(data_020c64dc->mUnk_0c);
-    data_020c64dc->mUnk_0c = 0;
-    data_020c64dc->mUnk_08 = 0;
+    func_02073bdc(data_020c64dc->mTexturePaletteLoadBankMask);
+    data_020c64dc->mTexturePaletteLoadBankMask = 0;
+    data_020c64dc->mTexturePaletteLoadBase = 0;
 }
 
 void func_0207643c(void) {
     s32 v1;
 
     v1 = func_020741a8();
-    data_020c64dc->mUnk_00 = v1;
+    data_020c64dc->mClearImageLoadBankMask = v1;
     switch (v1) {
         case 0:
             break;
@@ -52,23 +52,23 @@ void func_0207643c(void) {
             break;
         case 2:
         case 3:
-            data_020c64dc->mUnk_10 = HW_LCDC_VRAM_A;
+            data_020c64dc->mClearImageLoadBase = HW_LCDC_VRAM_A;
             break;
         case 8:
         case 0xc:
-            data_020c64dc->mUnk_10 = 0x6840000;
+            data_020c64dc->mClearImageLoadBase = 0x6840000;
             break;
         case 1:
-            data_020c64dc->mUnk_10 = 0x67e0000;
+            data_020c64dc->mClearImageLoadBase = 0x67e0000;
             break;
         case 4:
-            data_020c64dc->mUnk_10 = 0x6820000;
+            data_020c64dc->mClearImageLoadBase = 0x6820000;
             break;
     }
 }
 
 void func_020764cc(const void *a0, u32 a1) {
-    u32 v1 = data_020c64dc->mUnk_10;
+    u32 v1 = data_020c64dc->mClearImageLoadBase;
 
     if (GXi_DmaId != -1) {
         MI_DmaCopy32Async(GXi_DmaId, a0, (void *) v1, a1, NULL, NULL);
@@ -78,7 +78,7 @@ void func_020764cc(const void *a0, u32 a1) {
 }
 
 void func_02076534(const void *a0, u32 a1) {
-    u32 v1 = data_020c64dc->mUnk_10;
+    u32 v1 = data_020c64dc->mClearImageLoadBase;
 
     if (GXi_DmaId != -1) {
         MI_DmaCopy32Async(GXi_DmaId, a0, (void *) (v1 + 0x20000), a1, NULL, NULL);
@@ -94,38 +94,38 @@ void func_020765a0(void) {
     if (v1 != -1) {
         MI_WaitDma(v1);
     }
-    GX_SetBankForClearImage(data_020c64dc->mUnk_00);
-    data_020c64dc->mUnk_00 = 0;
-    data_020c64dc->mUnk_10 = 0;
+    GX_SetBankForClearImage(data_020c64dc->mClearImageLoadBankMask);
+    data_020c64dc->mClearImageLoadBankMask = 0;
+    data_020c64dc->mClearImageLoadBase = 0;
 }
 
 void func_020765e4(struct Unk0207638cB *a0, void *a1, s32 a2) {
-    a0->mUnk_0c = a2;
-    a0->mUnk_08 = a1;
-    a0->mUnk_00 = a1;
-    a0->mUnk_04 = (u32 *) a1 + 1;
-    a0->mUnk_10 = FALSE;
+    a0->mLength = a2;
+    a0->mStart = a1;
+    a0->mCurrent = a1;
+    a0->mNextWord = (u32 *) a1 + 1;
+    a0->mNeedsZeroParam = FALSE;
 }
 
 s32 func_02076604(struct Unk0207638cB *a0) {
-    if (a0->mUnk_08 == a0->mUnk_00) {
+    if (a0->mStart == a0->mCurrent) {
         return 0;
     }
-    switch ((u32) a0->mUnk_00 & 3) {
+    switch ((u32) a0->mCurrent & 3) {
         case 0:
-            return a0->mUnk_00 - a0->mUnk_08;
+            return a0->mCurrent - a0->mStart;
         case 1:
-            *a0->mUnk_00++ = 0;
+            *a0->mCurrent++ = 0;
         case 2:
-            *a0->mUnk_00++ = 0;
+            *a0->mCurrent++ = 0;
         case 3:
-            *a0->mUnk_00++ = 0;
+            *a0->mCurrent++ = 0;
             break;
     }
-    if (a0->mUnk_10 != 0) {
-        *a0->mUnk_04++ = 0;
-        a0->mUnk_10 = FALSE;
+    if (a0->mNeedsZeroParam != 0) {
+        *a0->mNextWord++ = 0;
+        a0->mNeedsZeroParam = FALSE;
     }
-    a0->mUnk_00 = (u8 *) a0->mUnk_04;
-    return a0->mUnk_00 - a0->mUnk_08;
+    a0->mCurrent = (u8 *) a0->mNextWord;
+    return a0->mCurrent - a0->mStart;
 }

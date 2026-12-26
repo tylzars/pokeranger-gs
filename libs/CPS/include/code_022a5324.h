@@ -8,8 +8,8 @@
 struct Unk022a6084;
 
 struct Unk022a6084 {
-    /* 0 */ u16 mUnk_00[2];
-    /* 4 */ u32 mUnk_04;
+    /* 0 */ u16 mOfferedValues[2];
+    /* 4 */ u32 mSslLowThreadPriority;
 };
 
 #ifdef __cplusplus

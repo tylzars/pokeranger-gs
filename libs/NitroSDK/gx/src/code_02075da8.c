@@ -14,28 +14,29 @@ void func_02075da8(void) {
     s32 v1;
 
     v1 = func_02074138();
-    gSubBgExtPaletteLoadBankMask.mUnk_14 = v1;
+    gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBankMask = v1;
     switch (v1) {
         case 0:
             break;
         case 0x10:
-            gSubBgExtPaletteLoadBankMask.mUnk_10 = HW_LCDC_VRAM_E;
-            gSubBgExtPaletteLoadBankMask.mUnk_0c = 0;
+            gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBase = HW_LCDC_VRAM_E;
+            gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBaseOffset = 0;
             break;
         case 0x40:
-            gSubBgExtPaletteLoadBankMask.mUnk_10 = 0x6894000;
-            gSubBgExtPaletteLoadBankMask.mUnk_0c = 0x4000;
+            gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBase = 0x6894000;
+            gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBaseOffset = 0x4000;
             break;
         case 0x20:
         case 0x60:
-            gSubBgExtPaletteLoadBankMask.mUnk_10 = 0x6890000;
-            gSubBgExtPaletteLoadBankMask.mUnk_0c = 0;
+            gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBase = 0x6890000;
+            gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBaseOffset = 0;
             break;
     }
 }
 
 void func_02075e48(const void *a0, u32 a1, u32 a2) {
-    u32 v1 = gSubBgExtPaletteLoadBankMask.mUnk_10 + a1 - gSubBgExtPaletteLoadBankMask.mUnk_0c;
+    u32 v1 = gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBase + a1 -
+             gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBaseOffset;
 
     if (GXi_DmaId != -1) {
         MI_DmaCopy32Async(GXi_DmaId, a0, (void *) v1, a2, NULL, NULL);
@@ -51,31 +52,31 @@ void func_02075eb8(void) {
     if (v1 != -1) {
         MI_WaitDma(v1);
     }
-    func_02073858(gSubBgExtPaletteLoadBankMask.mUnk_14);
-    gSubBgExtPaletteLoadBankMask.mUnk_14 = 0;
-    gSubBgExtPaletteLoadBankMask.mUnk_10 = 0;
-    gSubBgExtPaletteLoadBankMask.mUnk_0c = 0;
+    func_02073858(gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBankMask);
+    gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBankMask = 0;
+    gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBase = 0;
+    gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBaseOffset = 0;
 }
 
 void func_02075f00(void) {
     s32 v1;
 
     v1 = func_0207415c();
-    gSubBgExtPaletteLoadBankMask.mUnk_08 = v1;
+    gSubBgExtPaletteLoadBankMask.mObjExtPaletteLoadBankMask = v1;
     if (v1 == 0) {
         return;
     }
     if (v1 != 0x20) {
         if (v1 == 0x40) {
-            gSubBgExtPaletteLoadBankMask.mUnk_04 = 0x6894000;
+            gSubBgExtPaletteLoadBankMask.mObjExtPaletteLoadBase = 0x6894000;
         }
         return;
     }
-    gSubBgExtPaletteLoadBankMask.mUnk_04 = 0x6890000;
+    gSubBgExtPaletteLoadBankMask.mObjExtPaletteLoadBase = 0x6890000;
 }
 
 void func_02075f48(const void *a0, u32 a1, u32 a2) {
-    u32 v1 = gSubBgExtPaletteLoadBankMask.mUnk_04 + a1;
+    u32 v1 = gSubBgExtPaletteLoadBankMask.mObjExtPaletteLoadBase + a1;
 
     if (GXi_DmaId != -1) {
         MI_DmaCopy32Async(GXi_DmaId, a0, (void *) v1, a2, NULL, NULL);
@@ -91,7 +92,7 @@ void func_02075fb4(void) {
     if (v1 != -1) {
         MI_WaitDma(v1);
     }
-    GX_SetBankForOBJExtPltt(gSubBgExtPaletteLoadBankMask.mUnk_08);
-    gSubBgExtPaletteLoadBankMask.mUnk_08 = 0;
-    gSubBgExtPaletteLoadBankMask.mUnk_04 = 0;
+    GX_SetBankForOBJExtPltt(gSubBgExtPaletteLoadBankMask.mObjExtPaletteLoadBankMask);
+    gSubBgExtPaletteLoadBankMask.mObjExtPaletteLoadBankMask = 0;
+    gSubBgExtPaletteLoadBankMask.mObjExtPaletteLoadBase = 0;
 }

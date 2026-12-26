@@ -68,8 +68,8 @@ s32 Unk020628b4::func_02062d28(void **a1) {
     struct Unk0209c8f0 key = {0xa0, 0x24, 0x13, 0x96, 0xb1, 0xc9, 0x56, 0x74,
                               0xa2, 0x9b, 0x6d, 0x3f, 0x43, 0x87, 0x54, 0x20};
     u8 work[1032];
-    ((UnkStruct_02067d74 *) work)->func_02067d74((const u8 *) &key, 0x10);
-    ((UnkStruct_02067d74 *) work)->func_02067e9c((u8 *) this, 0x4000, (u8 *) this);
+    ((Rc4State *) work)->func_02067d74((const u8 *) &key, 0x10);
+    ((Rc4State *) work)->func_02067e9c((u8 *) this, 0x4000, (u8 *) this);
     s32 len = mUnk_00;
     if (len <= 0 || (u32) len >= 0x3ffc || len % 4 != 0) {
         return 3;
@@ -98,7 +98,7 @@ CTutorialManage::CTutorialManage()
     : mUnk_14(0), mUnk_20(0), mUnk_24(-1), mUnk_28(0), mUnk_42c(0), mUnk_430(0), mUnk_454(0), mUnk_458(0),
       mUnk_698(0x10) {}
 
-class UnkStruct_02065970;
+class ScriptRunner;
 
 UnkStruct_02062f84::UnkStruct_02062f84() {}
 
@@ -202,7 +202,7 @@ s32 func_020631c4(struct Unk02063180 *a0) {
     if ((v1 & 4) == 0) {
         return v1;
     }
-    v4 = ((UnkStruct_02065970 *) a0->mUnk_474)->func_02065a80(0xfffff);
+    v4 = ((ScriptRunner *) a0->mUnk_474)->func_02065a80(0xfffff);
     a0->mUnk_698 = v4;
     if (v4 == 2) {
         v4 = a0->mUnk_20 & ~4;
@@ -479,7 +479,7 @@ s32 CTutorialManage::func_02063894(u8 *a1) {
     MI_CpuFill8(&mUnk_69c, 0, 0x20);
     MI_CpuCopy8(a1, &mUnk_69c, GetStringLength((const void *) a1));
     func_02065940((struct Unk02065940 *) mUnk_474, (u8 *) mUnk_498, 0x80);
-    ((UnkStruct_02065970 *) mUnk_474)->func_02065970();
+    ((ScriptRunner *) mUnk_474)->func_02065970();
     v1 = mUnk_45c.mUnk_14 == 5;
     if (v1 != 0) {
         func_020667e0((void *) mUnk_474, (func_02021700(&mUnk_45c)), (void *) &mUnk_69c);
@@ -494,7 +494,7 @@ void func_0206394c(s32 a0, s8 *a1) {
     CTutorialManage *v1 = (CTutorialManage *) a0;
 
     func_02065940((struct Unk02065940 *) v1->mUnk_474, v1->mUnk_498, 0x80);
-    ((UnkStruct_02065970 *) v1->mUnk_474)->func_02065970();
+    ((ScriptRunner *) v1->mUnk_474)->func_02065970();
     func_02066e08(v1->mUnk_474, func_02021700(&v1->mUnk_45c), a1, 0);
 }
 

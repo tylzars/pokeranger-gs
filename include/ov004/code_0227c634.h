@@ -2,11 +2,11 @@
 
 #include "types.h"
 
-struct Unkov004_0227c540;
-struct Unkov004_0227c634Z;
+struct HashContext;
+struct HashBlockWords;
 
-typedef struct Unkov004_0227c634Z {
-    /* 00 */ s32 mUnk_00;
+typedef struct HashBlockWords {
+    /* 00 */ s32 mWords;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -22,13 +22,13 @@ typedef struct Unkov004_0227c634Z {
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
-} Unkov004_0227c634Z;
+} HashBlockWords;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void func_ov004_0227c634(struct Unkov004_0227c540 *a0, u8 *a1);
+void func_ov004_0227c634(struct HashContext *a0, u8 *a1);
 
 #ifdef __cplusplus
 }

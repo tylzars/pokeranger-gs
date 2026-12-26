@@ -34,9 +34,9 @@ typedef struct FILE {
     /* 30 */ u32 mUnk_30;
     /* 34 */ u32 mBufferStartPosition;
     /* 38 */ u32 mUnk_38;
-    /* 3c */ FileReadFunc mUnk_3c;
+    /* 3c */ FileReadFunc mReadFunc;
     /* 40 */ FileWriteFunc mWriteFunc;
-    /* 44 */ FileCloseFunc mUnk_44;
+    /* 44 */ FileCloseFunc mCloseFunc;
     /* 48 */ u32 mWriteFuncLastArg;
 } FILE;
 

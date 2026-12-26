@@ -313,7 +313,7 @@ void CDemoLargeBmpMapLayerPlane::func_ov028_020d705c(s32 a1, s32 a2, s32 a3, s32
     v3 = a3 == 3 ? 0x80 : 0x100;
     for (s32 v4 = 0; v4 < 0x14; v4++) {
         for (s32 v5 = 0; v5 < 0x20; v5++) {
-            *v2 = v6.mUnk_04;
+            *v2 = v6.mNextWord;
             v2++;
             func_02074e70(&v6, a2, a3);
             func_02074e1c(&v6, a3, 1, 1, 1, 0, 0, v1, a1 + v3 * (v5 + v4 * 0x20));

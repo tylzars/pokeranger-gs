@@ -205,5 +205,5 @@ void CBGText::func_v7(s32 a1, s32 a2) {
         return;
     }
     v1 = &mUnk_04[a1];
-    v1->mUnk_00.mUnk_14->mUnk_04(&v1->mUnk_00, a2);
+    v1->mUnk_00.mVtable->mPClear(&v1->mUnk_00, a2);
 }

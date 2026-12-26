@@ -3,16 +3,16 @@
 #include "types.h"
 #include "sound_stream_control.h"
 
-struct Unk0206c82c;
+struct SndSystemWork;
 
-struct Unk0206c82c {
-    /* 00 */ s8 mUnk_00;
+struct SndSystemWork {
+    /* 00 */ s8 mCurDriverInfo;
     /* 01 */ u8 pad_01[0x3];
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mDriverInfoFirstFlag;
     /* 08 */ s32 pad_08[1];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ PMSleepCallbackInfo mUnk_10;
-    /* 1c */ PMSleepCallbackInfo mUnk_1c;
+    /* 0c */ s32 mInitialized;
+    /* 10 */ PMSleepCallbackInfo mPreSleepCallback;
+    /* 1c */ PMSleepCallbackInfo mPostSleepCallback;
 };
 
 struct Unk020c2280 {

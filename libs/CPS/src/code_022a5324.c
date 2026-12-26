@@ -5,19 +5,19 @@
 s32 func_020909b8(const char *a0, const char *a1);
 
 void func_ov004_022a5324(u32 a0) {
-    data_ov004_022b306c.mUnk_04 = a0;
+    data_ov004_022b306c.mSslLowThreadPriority = a0;
 }
 
 s32 func_ov004_022a5334(void) {
     OSThread *v1;
     s32 v2;
 
-    if (data_ov004_022b306c.mUnk_04 >= 0x20) {
+    if (data_ov004_022b306c.mSslLowThreadPriority >= 0x20) {
         return -1;
     }
     v1 = OSi_ThreadInfo.mCurrentThread;
     v2 = OS_GetThreadPriority(v1);
-    OS_SetThreadPriority(v1, data_ov004_022b306c.mUnk_04);
+    OS_SetThreadPriority(v1, data_ov004_022b306c.mSslLowThreadPriority);
     return v2;
 }
 
@@ -32,7 +32,7 @@ void func_ov004_022a53a4(CPSCaInfo **a0, s32 a1) {
     CPSSoc *v2;
     HttpsState *v1;
 
-    v2 = OSi_ThreadInfo.mCurrentThread->mUnk_a4[0];
+    v2 = OSi_ThreadInfo.mCurrentThread->mSpecific[0];
     if (v2) {
         v1 = v2->mHttpsState;
         if (v1) {

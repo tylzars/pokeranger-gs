@@ -2,5 +2,5 @@
 #include "code_020951a8.h"
 
 s32 func_02095268(void) {
-    return data_020aa07c.mUnk_00();
+    return data_020aa07c.mTerminateHandler();
 }

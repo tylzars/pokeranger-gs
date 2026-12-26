@@ -341,16 +341,16 @@ s32 func_ov004_02274e38(void *a0) {
     MI_CpuFill8(b0, 0, 0x10);
     for (i = 0; i < 3; i++) {
         v3 = MATH_CalcCRC16(v1->mUnk_500, &v1->mUnk_00[i], 0xfe);
-        if (v3 == v1->mUnk_00[i].mUnk_fe && func_ov004_02275140(&((struct Unkov004_0227443c *) v1)[i]) != 0) {
+        if (v3 == v1->mUnk_00[i].mCrc && func_ov004_02275140(&((struct ApPage *) v1)[i]) != 0) {
             b0[i] = 1;
         }
     }
     v3 = MATH_CalcCRC16(v1->mUnk_500, &v1->mUnk_00[3], 0xfe);
-    if (v3 == v1->mUnk_00[3].mUnk_fe) {
+    if (v3 == v1->mUnk_00[3].mCrc) {
         b0[3] = 1;
     }
     if (b0[0] != 0 && b0[1] != 0 && b0[2] != 0 && b0[3] != 0) {
-        WritePackedWiFiInfo(v1->mUnk_00[0].mUnk_f0);
+        WritePackedWiFiInfo(v1->mUnk_00[0].mPackedWiFiInfo);
         return 0;
     }
     if (b0[0] == 0 && b0[1] == 0 && b0[2] == 0 && b0[3] == 0) {
@@ -367,14 +367,14 @@ s32 func_ov004_02274e38(void *a0) {
     }
     if (b0[0] == 0) {
         func_ov004_022752c0(v1->mUnk_00, 0);
-        MI_CpuCopy8(v1->mUnk_00[1].mUnk_f0, v1->mUnk_00[0].mUnk_f0, 0xe);
+        MI_CpuCopy8(v1->mUnk_00[1].mPackedWiFiInfo, v1->mUnk_00[0].mPackedWiFiInfo, 0xe);
         v1->mUnk_00[0].mUnk_ef = v1->mUnk_00[1].mUnk_ef;
     } else if (b0[1] == 0) {
         func_ov004_022752c0(v1->mUnk_00, 1);
-        MI_CpuCopy8(v1->mUnk_00[0].mUnk_f0, v1->mUnk_00[1].mUnk_f0, 0xe);
+        MI_CpuCopy8(v1->mUnk_00[0].mPackedWiFiInfo, v1->mUnk_00[1].mPackedWiFiInfo, 0xe);
         v1->mUnk_00[1].mUnk_ef = v1->mUnk_00[0].mUnk_ef;
     }
-    WritePackedWiFiInfo(v1->mUnk_00[0].mUnk_f0);
+    WritePackedWiFiInfo(v1->mUnk_00[0].mPackedWiFiInfo);
     if (b0[2] == 0) {
         func_ov004_022752c0(v1->mUnk_00, 2);
     }
@@ -394,7 +394,7 @@ s32 func_ov004_02274e38(void *a0) {
     return v2 != 0 ? -0x2712 : 0;
 }
 
-s32 func_ov004_02275140(struct Unkov004_0227443c *a0) {
+s32 func_ov004_02275140(struct ApPage *a0) {
     u32 v1;
     u32 v2;
     u8 b0[4];
@@ -429,7 +429,7 @@ s32 func_ov004_02275140(struct Unkov004_0227443c *a0) {
     return 1;
 }
 
-s32 func_ov004_02275240(struct Unkov004_0227443c *a0) {
+s32 func_ov004_02275240(struct ApPage *a0) {
     s32 i;
     u8 *v4;
     DWCWiFiInfo b0;
@@ -441,12 +441,12 @@ s32 func_ov004_02275240(struct Unkov004_0227443c *a0) {
     func_ov004_02275470(&b0);
     v4 = func_ov004_02274d6c(&b0);
     for (i = 0; i < 2; i++) {
-        MI_CpuCopy8(v4, a0[i].mUnk_f0, 0xe);
+        MI_CpuCopy8(v4, a0[i].mPackedWiFiInfo, 0xe);
     }
     return 0;
 }
 
-void func_ov004_022752c0(struct Unkov004_0227443c *a0, s32 a1) {
+void func_ov004_022752c0(struct ApPage *a0, s32 a1) {
     MIi_CpuClear16(0, &a0[a1], 0x100);
     a0[a1].mUnk_e7 = 0xff;
 }

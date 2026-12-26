@@ -27,13 +27,13 @@
 #include "code_0206ef2c.h"
 
 void InitMultiBootParent(u8 *a0) {
-    data_ov004_022f1aa0 = (struct Unkov004_022f1aa0 *) a0;
-    func_ov004_022939c8(&data_ov004_022f1aa0->mUnk_1b160);
-    data_ov004_022f1aa0->mUnk_1b140 = 0;
-    data_ov004_022f1aa0->mUnk_1b144 = 0;
+    data_ov004_022f1aa0 = (struct MultiBootParent *) a0;
+    func_ov004_022939c8(&data_ov004_022f1aa0->mWhWork);
+    data_ov004_022f1aa0->mMultiBootWorkPointer = 0;
+    data_ov004_022f1aa0->mFileBuffer = 0;
 }
 
-struct Unkov004_022f1aa0 *data_ov004_022f1aa0;
+struct MultiBootParent *data_ov004_022f1aa0;
 
 typedef struct Unkov004_02292d70Owner {
     u8 language;
@@ -222,12 +222,12 @@ static inline void func_ov004_02292fac_inline(s32 a0) {
     u16 m = ~(1 << a0);
     s32 e = OS_DisableInterrupts();
 
-    data_ov004_022f1aa0->mUnk_02 &= m;
-    data_ov004_022f1aa0->mUnk_04 &= m;
-    data_ov004_022f1aa0->mUnk_06 &= m;
-    data_ov004_022f1aa0->mUnk_08 &= m;
-    data_ov004_022f1aa0->mUnk_0a &= m;
-    data_ov004_022f1aa0->mUnk_0c &= m;
+    data_ov004_022f1aa0->mConnectedMask &= m;
+    data_ov004_022f1aa0->mRequestedMask &= m;
+    data_ov004_022f1aa0->mDownloadPendingMask &= m;
+    data_ov004_022f1aa0->mDownloadStartedMask &= m;
+    data_ov004_022f1aa0->mSendCompleteMask &= m;
+    data_ov004_022f1aa0->mBootedMask &= m;
     OS_RestoreInterrupts(e);
 }
 
@@ -246,10 +246,10 @@ BOOL RegisterMultiBootFile(MBGameRegistry *a0) {
         p = &file;
     }
     if (MB_GetSegmentLength(p) != 0) {
-        data_ov004_022f1aa0->mUnk_1b144 = &data_ov004_022f1aa0->mUnk_2c;
-        if (data_ov004_022f1aa0->mUnk_1b144 != 0) {
-            if (func_020888b0(p, (SegmentBuffer *) data_ov004_022f1aa0->mUnk_1b144, 0x10000)) {
-                if (func_02088da0(a0, data_ov004_022f1aa0->mUnk_1b144)) {
+        data_ov004_022f1aa0->mFileBuffer = &data_ov004_022f1aa0->mSegmentBuffer;
+        if (data_ov004_022f1aa0->mFileBuffer != 0) {
+            if (func_020888b0(p, (SegmentBuffer *) data_ov004_022f1aa0->mFileBuffer, 0x10000)) {
+                if (func_02088da0(a0, data_ov004_022f1aa0->mFileBuffer)) {
                     result = TRUE;
                 }
             }
@@ -277,8 +277,8 @@ void func_ov004_0229304c(s32 a0) {
         s32 e = OS_DisableInterrupts();
         s32 m = ~(1 << a0);
 
-        data_ov004_022f1aa0->mUnk_04 &= m;
-        data_ov004_022f1aa0->mUnk_02 &= m;
+        data_ov004_022f1aa0->mRequestedMask &= m;
+        data_ov004_022f1aa0->mConnectedMask &= m;
         OS_RestoreInterrupts(e);
     }
 }
@@ -290,8 +290,8 @@ void func_ov004_02293124(s32 a0) {
     } else {
         s32 e = OS_DisableInterrupts();
 
-        data_ov004_022f1aa0->mUnk_06 &= ~(1 << a0);
-        data_ov004_022f1aa0->mUnk_08 |= 1 << a0;
+        data_ov004_022f1aa0->mDownloadPendingMask &= ~(1 << a0);
+        data_ov004_022f1aa0->mDownloadStartedMask |= 1 << a0;
         OS_RestoreInterrupts(e);
     }
 }
@@ -301,13 +301,13 @@ void StartMultiBootDownloads(void) {
 
     SetMultiBootParentState(3);
     for (i = 1; i < 0x10; i++) {
-        if ((data_ov004_022f1aa0->mUnk_02 & (1 << i)) == 0) {
+        if ((data_ov004_022f1aa0->mConnectedMask & (1 << i)) == 0) {
             continue;
         }
-        if ((data_ov004_022f1aa0->mUnk_04 & (1 << i)) != 0) {
+        if ((data_ov004_022f1aa0->mRequestedMask & (1 << i)) != 0) {
             continue;
         }
-        if ((data_ov004_022f1aa0->mUnk_06 & (1 << i)) == 0) {
+        if ((data_ov004_022f1aa0->mDownloadPendingMask & (1 << i)) == 0) {
             func_ov004_02292fac_inline(i);
             func_0208b770(i);
         } else {
@@ -319,11 +319,11 @@ void StartMultiBootDownloads(void) {
 BOOL AreMultiBootChildrenBootable(void) {
     u16 i;
 
-    if (data_ov004_022f1aa0->mUnk_02 == 0) {
+    if (data_ov004_022f1aa0->mConnectedMask == 0) {
         return FALSE;
     }
     for (i = 1; i < 0x10; i++) {
-        if ((data_ov004_022f1aa0->mUnk_02 & (1 << i)) != 0) {
+        if ((data_ov004_022f1aa0->mConnectedMask & (1 << i)) != 0) {
             if (MB_CommIsBootable(i) == 0) {
                 return FALSE;
             }
@@ -338,12 +338,12 @@ static inline void func_ov004_02293344_inline(s32 a1) {
 
     a0 = ~(1 << a1);
     v1 = OS_DisableInterrupts();
-    data_ov004_022f1aa0->mUnk_02 &= a0;
-    data_ov004_022f1aa0->mUnk_04 &= a0;
-    data_ov004_022f1aa0->mUnk_06 &= a0;
-    data_ov004_022f1aa0->mUnk_08 &= a0;
-    data_ov004_022f1aa0->mUnk_0a &= a0;
-    data_ov004_022f1aa0->mUnk_0c &= a0;
+    data_ov004_022f1aa0->mConnectedMask &= a0;
+    data_ov004_022f1aa0->mRequestedMask &= a0;
+    data_ov004_022f1aa0->mDownloadPendingMask &= a0;
+    data_ov004_022f1aa0->mDownloadStartedMask &= a0;
+    data_ov004_022f1aa0->mSendCompleteMask &= a0;
+    data_ov004_022f1aa0->mBootedMask &= a0;
     OS_RestoreInterrupts(v1);
 }
 
@@ -355,7 +355,7 @@ void func_ov004_02293344(void) {
     v2 = 0;
     v3 = 1;
     for (v1 = 1; v1 < 0x10; v1++) {
-        if ((data_ov004_022f1aa0->mUnk_0a & (v3 << v1)) != 0) {
+        if ((data_ov004_022f1aa0->mSendCompleteMask & (v3 << v1)) != 0) {
             if (((s32(*)(u16, s32)) MB_CommResponseRequest)(v1, 3) == 0) {
                 func_ov004_02293344_inline(v1);
                 ((void (*)(u16)) func_0208b770)(v1);
@@ -411,15 +411,15 @@ struct Unkov004_022b26ac data_ov004_022b26ac = {
 };
 
 void func_ov004_02293450(void) {
-    struct Unkov004_022f1aa0 *v1 = data_ov004_022f1aa0;
+    struct MultiBootParent *v1 = data_ov004_022f1aa0;
 
-    if (v1->mUnk_00 == 4 && v1->mUnk_02 == v1->mUnk_0c) {
+    if (v1->mState == 4 && v1->mConnectedMask == v1->mBootedMask) {
         MB_EndToIdle();
     }
 }
 
-void func_ov004_02293480(s32 a0, s32 a1, struct Unkov004_02293480 *a2) {
-    struct Unkov004_022f1aa0 *v1;
+void func_ov004_02293480(s32 a0, s32 a1, struct MultiBootChildEvent *a2) {
+    struct MultiBootParent *v1;
     OSIntrMode v2;
     void *v14;
     s32 v24;
@@ -439,16 +439,16 @@ void func_ov004_02293480(s32 a0, s32 a1, struct Unkov004_02293480 *a2) {
             }
             v1 = data_ov004_022f1aa0;
             v2 = OS_DisableInterrupts();
-            v1->mUnk_02 |= 1 << a0;
+            v1->mConnectedMask |= 1 << a0;
             OS_RestoreInterrupts(v2);
-            v6 = data_ov004_022f1aa0->mUnk_0e[a0 - 1].mUnk_16;
-            v6[0] = a2->mUnk_0a;
-            v6[1] = a2->mUnk_0b;
-            v6[2] = a2->mUnk_0c;
-            v6[3] = a2->mUnk_0d;
-            v6[4] = a2->mUnk_0e;
-            v6[5] = a2->mUnk_0f;
-            data_ov004_022f1aa0->mUnk_0e[a0 - 1].mUnk_1c = a0;
+            v6 = data_ov004_022f1aa0->mRecords[a0 - 1].mMacAddress;
+            v6[0] = a2->mMacAddress0;
+            v6[1] = a2->mMacAddress1;
+            v6[2] = a2->mMacAddress2;
+            v6[3] = a2->mMacAddress3;
+            v6[4] = a2->mMacAddress4;
+            v6[5] = a2->mMacAddress5;
+            data_ov004_022f1aa0->mRecords[a0 - 1].mAid = a0;
             return;
         case 3:
             if (func_ov004_02293824(a0) == 6) {
@@ -462,29 +462,29 @@ void func_ov004_02293480(s32 a0, s32 a1, struct Unkov004_02293480 *a2) {
                 func_ov004_0229304c(a0);
                 return;
             }
-            data_ov004_022f1aa0->mUnk_04 |= 1 << a0;
+            data_ov004_022f1aa0->mRequestedMask |= 1 << a0;
             func_ov004_02292fac(a0);
             v14 = MB_CommGetChildUser(a0);
             if (v14 == 0) {
                 return;
             }
-            MI_CpuCopy8(v14, &data_ov004_022f1aa0->mUnk_0e[a0 - 1].mUnk_00, sizeof(MBUserInfo));
+            MI_CpuCopy8(v14, &data_ov004_022f1aa0->mRecords[a0 - 1].mUserInfo, sizeof(MBUserInfo));
             return;
         case 0xe:
-            data_ov004_022f1aa0->mUnk_04 &= ~(1 << a0);
-            data_ov004_022f1aa0->mUnk_06 |= 1 << a0;
+            data_ov004_022f1aa0->mRequestedMask &= ~(1 << a0);
+            data_ov004_022f1aa0->mDownloadPendingMask |= 1 << a0;
             if (func_ov004_022937b8() != 3) {
                 return;
             }
             func_ov004_02293124(a0);
             return;
         case 7:
-            data_ov004_022f1aa0->mUnk_08 &= ~(1 << a0);
-            data_ov004_022f1aa0->mUnk_0a |= 1 << a0;
+            data_ov004_022f1aa0->mDownloadStartedMask &= ~(1 << a0);
+            data_ov004_022f1aa0->mSendCompleteMask |= 1 << a0;
             return;
         case 9:
-            data_ov004_022f1aa0->mUnk_0a &= ~(1 << a0);
-            data_ov004_022f1aa0->mUnk_0c |= 1 << a0;
+            data_ov004_022f1aa0->mSendCompleteMask &= ~(1 << a0);
+            data_ov004_022f1aa0->mBootedMask |= 1 << a0;
             func_ov004_02293450();
             return;
         case 0xc:
@@ -494,12 +494,12 @@ void func_ov004_02293480(s32 a0, s32 a1, struct Unkov004_02293480 *a2) {
                 SetMultiBootParentState(0);
             }
             v1 = data_ov004_022f1aa0;
-            if (v1->mUnk_1b144) {
-                v1->mUnk_1b144 = 0;
+            if (v1->mFileBuffer) {
+                v1->mFileBuffer = 0;
             }
             v1 = data_ov004_022f1aa0;
-            if (v1->mUnk_1b140) {
-                v1->mUnk_1b140 = 0;
+            if (v1->mMultiBootWorkPointer) {
+                v1->mMultiBootWorkPointer = 0;
             }
             return;
         case 0xd:
@@ -530,23 +530,23 @@ void func_ov004_02293480(s32 a0, s32 a1, struct Unkov004_02293480 *a2) {
 }
 
 void SetMultiBootParentState(u16 a0) {
-    data_ov004_022f1aa0->mUnk_00 = a0;
+    data_ov004_022f1aa0->mState = a0;
 }
 
 u16 func_ov004_022937b8(void) {
-    return data_ov004_022f1aa0->mUnk_00;
+    return data_ov004_022f1aa0->mState;
 }
 
 u16 func_ov004_022937cc(u32 a0) {
-    struct Unkov004_022f1aa0 *v1;
+    struct MultiBootParent *v1;
 
     v1 = data_ov004_022f1aa0;
-    data_ov004_022b26ac.mUnk_00[0] = &v1->mUnk_02;
-    data_ov004_022b26ac.mUnk_00[1] = &v1->mUnk_04;
-    data_ov004_022b26ac.mUnk_00[2] = &v1->mUnk_06;
-    data_ov004_022b26ac.mUnk_00[3] = &v1->mUnk_08;
-    data_ov004_022b26ac.mUnk_00[4] = &v1->mUnk_0a;
-    data_ov004_022b26ac.mUnk_00[5] = &v1->mUnk_0c;
+    data_ov004_022b26ac.mUnk_00[0] = &v1->mConnectedMask;
+    data_ov004_022b26ac.mUnk_00[1] = &v1->mRequestedMask;
+    data_ov004_022b26ac.mUnk_00[2] = &v1->mDownloadPendingMask;
+    data_ov004_022b26ac.mUnk_00[3] = &v1->mDownloadStartedMask;
+    data_ov004_022b26ac.mUnk_00[4] = &v1->mSendCompleteMask;
+    data_ov004_022b26ac.mUnk_00[5] = &v1->mBootedMask;
     return *data_ov004_022b26ac.mUnk_00[a0];
 }
 
@@ -557,7 +557,7 @@ s32 func_ov004_02293824(s32 a0) {
 
     v1 = OS_DisableInterrupts();
     v3 = 1 << a0 << 0x10;
-    if ((data_ov004_022f1aa0->mUnk_02 & (v3 >> 0x10)) == 0) {
+    if ((data_ov004_022f1aa0->mConnectedMask & (v3 >> 0x10)) == 0) {
         OS_RestoreInterrupts(v1);
         return 0;
     }
@@ -579,8 +579,8 @@ s32 func_ov004_02293824(s32 a0) {
 }
 
 void *GetMultiBootChildRecord(u32 a0) {
-    if ((data_ov004_022f1aa0->mUnk_02 & (1 << a0)) != 0) {
-        return &data_ov004_022f1aa0->mUnk_0e[a0 - 1];
+    if ((data_ov004_022f1aa0->mConnectedMask & (1 << a0)) != 0) {
+        return &data_ov004_022f1aa0->mRecords[a0 - 1];
     }
     return 0;
 }
@@ -590,11 +590,11 @@ u16 func_ov004_02293920(u8 *a0) {
     u8 *v6;
 
     for (v1 = 1; v1 < 2; v1++) {
-        if (data_ov004_022f1aa0->mUnk_02 & (1 << v1)) {
-            v6 = data_ov004_022f1aa0->mUnk_0e[v1 - 1].mUnk_16;
+        if (data_ov004_022f1aa0->mConnectedMask & (1 << v1)) {
+            v6 = data_ov004_022f1aa0->mRecords[v1 - 1].mMacAddress;
             if (a0[0] == v6[0] && a0[1] == v6[1] && a0[2] == v6[2] && a0[3] == v6[3] && a0[4] == v6[4] &&
                 a0[5] == v6[5]) {
-                return data_ov004_022f1aa0->mUnk_0e[v1 - 1].mUnk_1c;
+                return data_ov004_022f1aa0->mRecords[v1 - 1].mAid;
             }
         }
     }

@@ -8,10 +8,10 @@
 
 s32 func_ov004_022705fc(void);
 BOOL func_ov004_022756e0(DWCWiFiInfo *a0);
-s32 func_ov004_0227205c(struct Unkov004_02270170 *a0, s32 a1);
+s32 func_ov004_0227205c(struct Http *a0, s32 a1);
 void func_ov004_02270a68(s32 a0);
 s32 func_ov004_02270060(s32 a0);
-void func_ov004_02271884(struct Unkov004_02270170 *a0);
+void func_ov004_02271884(struct Http *a0);
 
 void func_ov004_02270170(void *a0) {
     s32 n = 0;
@@ -20,10 +20,10 @@ void func_ov004_02270170(void *a0) {
     OSTick t;
 
     while (1) {
-        func_ov004_02270170_inline(data_ov004_022ef364.mUnk_08->mUnk_1314);
-        if (data_ov004_022ef364.mUnk_08->mUnk_1314->mUnk_1020 != 8) {
-            data_ov004_022ef364.mUnk_08->mUnk_1008 = 0x4e84;
-            r = data_ov004_022ef364.mUnk_08->mUnk_1314->mUnk_1020;
+        func_ov004_02270170_inline(data_ov004_022ef364.mAuth->mHttp);
+        if (data_ov004_022ef364.mAuth->mHttp->mResult != 8) {
+            data_ov004_022ef364.mAuth->mReturncode = 0x4e84;
+            r = data_ov004_022ef364.mAuth->mHttp->mResult;
             if (r == 7) {
                 func_ov004_02270a68(20);
                 return;
@@ -71,70 +71,70 @@ void func_ov004_02270170(void *a0) {
         }
         t = OS_GetTick();
         while ((OS_GetTick() - t) * 64 / 0x82ea < 5000) {
-            OS_LockMutex(&data_ov004_022ef364.mUnk_08->mUnk_13d8);
-            if (data_ov004_022ef364.mUnk_08->mUnk_13f0 == 1) {
-                data_ov004_022ef364.mUnk_08->mUnk_1008 = 0x4e84;
-                OS_UnlockMutex(&data_ov004_022ef364.mUnk_08->mUnk_13d8);
+            OS_LockMutex(&data_ov004_022ef364.mAuth->mMutex);
+            if (data_ov004_022ef364.mAuth->mAbort == 1) {
+                data_ov004_022ef364.mAuth->mReturncode = 0x4e84;
+                OS_UnlockMutex(&data_ov004_022ef364.mAuth->mMutex);
                 func_ov004_02270a68(20);
                 return;
             }
-            OS_UnlockMutex(&data_ov004_022ef364.mUnk_08->mUnk_13d8);
+            OS_UnlockMutex(&data_ov004_022ef364.mAuth->mMutex);
             func_020779a0(5000);
         }
-        func_ov004_02271884(data_ov004_022ef364.mUnk_08->mUnk_1314);
-        OS_LockMutex(&data_ov004_022ef364.mUnk_08->mUnk_13d8);
-        data_ov004_022ef364.mUnk_08->mUnk_1004 = func_ov004_02270060(x);
-        if (data_ov004_022ef364.mUnk_08->mUnk_1004 != 0) {
-            data_ov004_022ef364.mUnk_08->mUnk_1008 = 0x4e84;
-            OS_UnlockMutex(&data_ov004_022ef364.mUnk_08->mUnk_13d8);
+        func_ov004_02271884(data_ov004_022ef364.mAuth->mHttp);
+        OS_LockMutex(&data_ov004_022ef364.mAuth->mMutex);
+        data_ov004_022ef364.mAuth->mError = func_ov004_02270060(x);
+        if (data_ov004_022ef364.mAuth->mError != 0) {
+            data_ov004_022ef364.mAuth->mReturncode = 0x4e84;
+            OS_UnlockMutex(&data_ov004_022ef364.mAuth->mMutex);
             return;
         }
-        OS_UnlockMutex(&data_ov004_022ef364.mUnk_08->mUnk_13d8);
+        OS_UnlockMutex(&data_ov004_022ef364.mAuth->mMutex);
     }
 }
 
 s32 func_ov004_02270424(void) {
-    void *(*f)(char *, s32) = data_ov004_022ef364.mUnk_08->mUnk_11cc.mUnk_40;
-    void (*g)(char *, void *, s32) = data_ov004_022ef364.mUnk_08->mUnk_11cc.mUnk_44;
+    void *(*f)(char *, s32) = data_ov004_022ef364.mAuth->mCreateParams.mAlloc;
+    void (*g)(char *, void *, s32) = data_ov004_022ef364.mAuth->mCreateParams.mFree;
     void *p;
 
-    if (func_ov004_0227205c(data_ov004_022ef364.mUnk_08->mUnk_1314, 0) != 1) {
-        data_ov004_022ef364.mUnk_08->mUnk_1008 = 0x4e84;
+    if (func_ov004_0227205c(data_ov004_022ef364.mAuth->mHttp, 0) != 1) {
+        data_ov004_022ef364.mAuth->mReturncode = 0x4e84;
         return 14;
     }
     if (func_ov004_022705fc() != 0) {
         return 14;
     }
-    if (data_ov004_022ef364.mUnk_08->mUnk_1008 < 0x4e84) {
-        if (data_ov004_022ef364.mUnk_08->mUnk_1008 == 0x4e22) {
+    if (data_ov004_022ef364.mAuth->mReturncode < 0x4e84) {
+        if (data_ov004_022ef364.mAuth->mReturncode == 0x4e22) {
             p = f("ALLOC bmwork", 0x71f);
             if (p == NULL) {
-                data_ov004_022ef364.mUnk_08->mUnk_1008 = 0x4e84;
+                data_ov004_022ef364.mAuth->mReturncode = 0x4e84;
                 return 2;
             }
-            if (DWCi_AUTH_UpDateWiFiID(&data_ov004_022ef364.mUnk_0c, (u8 *) (((u32) p + 31) & ~31)) != 1) {
+            if (DWCi_AUTH_UpDateWiFiID(&data_ov004_022ef364.mWiFiInfo, (u8 *) (((u32) p + 31) & ~31)) != 1) {
                 g("FREE bmwork", p, 0);
-                data_ov004_022ef364.mUnk_08->mUnk_1008 = 0x4e84;
+                data_ov004_022ef364.mAuth->mReturncode = 0x4e84;
                 return 15;
             }
             g("FREE bmwork", p, 0);
         }
         return 21;
     } else {
-        switch (data_ov004_022ef364.mUnk_08->mUnk_1008) {
+        switch (data_ov004_022ef364.mAuth->mReturncode) {
             case 0x4e88:
-                func_ov004_022756e0(&data_ov004_022ef364.mUnk_0c);
-                data_ov004_022ef364.mUnk_08->mUnk_1008 = 0x4e88;
+                func_ov004_022756e0(&data_ov004_022ef364.mWiFiInfo);
+                data_ov004_022ef364.mAuth->mReturncode = 0x4e88;
                 return 16;
             case 0x4e8c:
                 p = f("ALLOC bmwork", 0x700);
                 if (p == NULL) {
-                    data_ov004_022ef364.mUnk_08->mUnk_1008 = 0x4e8c;
+                    data_ov004_022ef364.mAuth->mReturncode = 0x4e8c;
                     return 17;
                 }
                 WriteNewWiFiInfoToNvram((void *) (((u32) p + 31) & ~31));
                 g("FREE bmwork", p, 0);
-                data_ov004_022ef364.mUnk_08->mUnk_1008 = 0x4e8c;
+                data_ov004_022ef364.mAuth->mReturncode = 0x4e8c;
                 return 17;
         }
     }

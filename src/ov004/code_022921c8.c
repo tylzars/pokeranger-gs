@@ -91,7 +91,7 @@ void func_ov004_022921c8(u32 a0, s32 a1, u8 a2, u32 a3, u32 a4) {
     func_ov004_0229701c((struct Unkov004_02296dfc *) gMessageBox->mTextCanvas, 0, 0, data_ov004_022afe74[a1][0],
                         data_ov004_022afe74[a1][1], 2, func_ov004_0227dd8c(), v8);
     v16 = gMessageBox;
-    func_ov004_022970f0((struct Unkov004_02296af4Y *) v16->mTextCanvas, 0x100, 0, v16->mText, 0);
+    func_ov004_022970f0((struct ObjTextCanvas *) v16->mTextCanvas, 0x100, 0, v16->mText, 0);
     WriteWinInOutBits(0, 0, 0x1f, 0);
     WriteWinInOutBits(0, 1, 0x1f, b28[gMessageBox->mKind]);
     WriteWinInOutBits(0, 3, 0x1f, 1);
@@ -144,7 +144,7 @@ void AdvanceMessageBoxBrightnessDown(TaskEntry *taskEntry, void *arg) {
     }
 }
 
-const struct Unkov004_0229269cX data_ov004_022afe4c[5] = {{1, 0}, {0, -1}, {1, 0}, {0, -1}, {1, 0}};
+const struct MessageBoxKeyResult data_ov004_022afe4c[5] = {{1, 0}, {0, -1}, {1, 0}, {0, -1}, {1, 0}};
 const u16 data_ov004_022afe60[5][2] = {{0x6c, 0x10}, {0x6c, 0x10}, {0x78, 0x10}, {0x78, 0x10}, {0x78, 0x10}};
 
 void func_ov004_0229269c(TaskEntry *a0, void *a1) {
@@ -166,7 +166,7 @@ void func_ov004_0229269c(TaskEntry *a0, void *a1) {
     v3 = data_ov004_022afeec[v2];
     if (v3 > 0) {
         do {
-            ComputeRectFromOriginAndSize(&data_ov004_022afebc[v2].mUnk_00[data_ov004_022afe42[v2].mUnk_00[v1]].mUnk_00,
+            ComputeRectFromOriginAndSize(&data_ov004_022afebc[v2].mPositions[data_ov004_022afe42[v2].mSlots[v1]].mX,
                                          (u16 *) data_ov004_022afe60[v2], &b0);
             if (IsTouchPressedInRect(&b0)) {
                 gMessageBox->mResult = v1;
@@ -179,11 +179,11 @@ void func_ov004_0229269c(TaskEntry *a0, void *a1) {
     }
     if (AreKeysPressed(1)) {
         v6 = gMessageBox;
-        v6->mResult = data_ov004_022afe4c[v6->mKind].mUnk_00;
+        v6->mResult = data_ov004_022afe4c[v6->mKind].mKeyMask1Result;
     }
     if (AreKeysPressed(2)) {
         v7 = gMessageBox;
-        v7->mResult = data_ov004_022afe4c[v7->mKind].mUnk_01;
+        v7->mResult = data_ov004_022afe4c[v7->mKind].mKeyMask2Result;
     }
     v8 = gMessageBox;
     v9 = 0;
@@ -221,7 +221,7 @@ void AdvanceMessageBoxSlideIn(TaskEntry *a0, void *a1) {
     func_ov004_0229895c(1, a0);
 }
 
-const struct Unkov004_0229269cY data_ov004_022afe42[5] = {
+const struct MessageBoxButtonOrder data_ov004_022afe42[5] = {
     {{0x0, 0x1}}, {{0x1, 0x0}}, {{0x0, 0x1}}, {{0x1, 0x0}}, {{0x0, 0x1}}};
 
 TaskEntry *func_ov004_022988b4(u32 a0, TaskCallback a1, void *a2, u32 a3);
@@ -256,9 +256,9 @@ void PlaceMessageBox(s32 a0) {
     ClipOamRangeAboveY(gMessageBox->mBox, a0);
     ClipOamRangeAboveY(gMessageBox->mText, a0);
     for (i = 0; i < data_ov004_022afeec[gMessageBox->mKind]; i++) {
-        v1 = data_ov004_022afe42[gMessageBox->mKind].mUnk_00[i];
-        func_ov004_02296274(gMessageBox->mButtons[i], -1, data_ov004_022afebc[gMessageBox->mKind].mUnk_00[v1].mUnk_00,
-                            a0 + data_ov004_022afebc[gMessageBox->mKind].mUnk_00[v1].mUnk_02 -
+        v1 = data_ov004_022afe42[gMessageBox->mKind].mSlots[i];
+        func_ov004_02296274(gMessageBox->mButtons[i], -1, data_ov004_022afebc[gMessageBox->mKind].mPositions[v1].mX,
+                            a0 + data_ov004_022afebc[gMessageBox->mKind].mPositions[v1].mY -
                                 data_ov004_022afe8c[gMessageBox->mKind][1]);
         ClipOamRangeAboveY(gMessageBox->mButtons[i], a0);
     }
@@ -278,11 +278,11 @@ void PlaceMessageBox(s32 a0) {
     WriteWinRect(0, 0, b4);
 }
 
-const struct Unkov004_0229269cU data_ov004_022afebc[5] = {{{{0x10, 0x84}, {0x84, 0x84}}},
-                                                          {{{0x10, 0x84}, {0x84, 0x84}}},
-                                                          {{{0x9, 0xa7}, {0x83, 0xa7}}},
-                                                          {{{0x9, 0xa7}, {0x83, 0xa7}}},
-                                                          {{{0x9, 0xa7}, {0x83, 0xa7}}}};
+const struct MessageBoxButtonLayout data_ov004_022afebc[5] = {{{{0x10, 0x84}, {0x84, 0x84}}},
+                                                              {{{0x10, 0x84}, {0x84, 0x84}}},
+                                                              {{{0x9, 0xa7}, {0x83, 0xa7}}},
+                                                              {{{0x9, 0xa7}, {0x83, 0xa7}}},
+                                                              {{{0x9, 0xa7}, {0x83, 0xa7}}}};
 
 u8 func_ov004_02296148(OamRange *range);
 void GetOamRangeEntryPosition(OamRange *range, int index, s32 *xPos, s32 *yPos);
@@ -318,9 +318,9 @@ void func_ov004_02292a98(s32 a0) {
                         GetOamRangeEntry(gMessageBox->mButtons[a0], 0));
     v1 = gMessageBox;
     v2 = v1->mKind;
-    v3 = data_ov004_022afe42[v2].mUnk_00[a0];
-    func_ov004_02296274(v1->mButtons[a0], -1, data_ov004_022afebc[v2].mUnk_00[v3].mUnk_00,
-                        data_ov004_022afebc[v2].mUnk_00[v3].mUnk_02);
+    v3 = data_ov004_022afe42[v2].mSlots[a0];
+    func_ov004_02296274(v1->mButtons[a0], -1, data_ov004_022afebc[v2].mPositions[v3].mX,
+                        data_ov004_022afebc[v2].mPositions[v3].mY);
     func_ov004_02296364(gMessageBox->mButtons[a0], -1, 0);
 }
 
@@ -373,7 +373,7 @@ void AdvanceMessageBoxRelease(TaskEntry *task, void *arg) {
             func_ov004_022960bc(gMessageBox->mButtons[i]);
         }
     }
-    func_ov004_02296bd0((struct Unkov004_02296af4Y *) gMessageBox->mTextCanvas);
+    func_ov004_02296bd0((struct ObjTextCanvas *) gMessageBox->mTextCanvas);
     func_ov004_0229895c(1, task);
     FreeExpHeapBlockAndClearPointer(&gMessageBox);
 }

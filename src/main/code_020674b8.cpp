@@ -60,8 +60,8 @@ s32 func_0206756c(s32 *a0) {
     s32 v3;
 
     v2 = *a0;
-    v3 = (0x7fff & (u16) ((data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08) >> 0x10)) >> 3;
-    data_020c20bc.mUnk_00 = (data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08);
+    v3 = (0x7fff & (u16) ((data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement) >> 0x10)) >> 3;
+    data_020c20bc.mValue = (data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement);
     return FX_Mul(v3, v2) - (v2 >> 1);
 }
 
@@ -116,8 +116,8 @@ void func_02067674(s32 *a0) {
     func_02072b8c(*a0);
 }
 
-void func_02067684(struct Unk02067730 *a0) {
-    func_02072c5c((s32) a0->mUnk_00, (s32) a0->mUnk_04);
+void func_02067684(struct MulFixedArgs *a0) {
+    func_02072c5c((s32) a0->mFirstFactor, (s32) a0->mSecondFactor);
 }
 
 s32 func_02067698(void) {
@@ -164,16 +164,16 @@ s32 func_020676ec(s32 *a0) {
     return strlen(v1);
 }
 
-void func_02067708(struct Unk02067730 *a0) {
-    func_020909b8(a0->mUnk_00, a0->mUnk_04);
+void func_02067708(struct MulFixedArgs *a0) {
+    func_020909b8(a0->mFirstFactor, a0->mSecondFactor);
 }
 
-void func_0206771c(struct Unk02067730 *a0) {
-    func_02091ef8((u8 *) a0->mUnk_00, (u8 *) a0->mUnk_04);
+void func_0206771c(struct MulFixedArgs *a0) {
+    func_02091ef8((u8 *) a0->mFirstFactor, (u8 *) a0->mSecondFactor);
 }
 
-s32 func_02067730(struct Unk02067730 *a0) {
-    strcpy(a0->mUnk_00, a0->mUnk_04);
+s32 func_02067730(struct MulFixedArgs *a0) {
+    strcpy(a0->mFirstFactor, a0->mSecondFactor);
     return 0;
 }
 
@@ -290,11 +290,11 @@ struct Unk020678a4 *func_020678a4(struct Unk02067818 *a0, s32 a1) {
     return 0;
 }
 
-struct Unk020c21d0 {
-    /* 00 */ volatile u16 mUnk_00;
-    /* 02 */ volatile u16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 (*mUnk_08)(...);
+struct WvrState {
+    /* 00 */ volatile u16 mLockId;
+    /* 02 */ volatile u16 mVRam;
+    /* 04 */ s32 mArg;
+    /* 08 */ s32 (*mCallback)(...);
 };
 
-extern struct Unk020c21d0 data_020c21d0;
+extern struct WvrState data_020c21d0;

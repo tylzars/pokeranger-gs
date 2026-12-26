@@ -68,7 +68,7 @@ void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
     v6 = 0;
     while (v6 < v2) {
         v6++;
-        data_020c20bc.mUnk_00 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
+        data_020c20bc.mValue = data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement;
     }
     func_020785c8(0, func_02003234(0x20) << 4, 0x10);
     if (a1 != 0) {

@@ -8,8 +8,8 @@
 #include "code_02085554.h"
 #include "code_02068e10.h"
 
-struct Unkov004_0227a3d4;
-struct Unkov004_0227a3d4B;
+struct EntrySummaryList;
+struct EntrySummary;
 struct Unkov004_022f0410;
 
 typedef struct Unkov004_022f0410 {
@@ -48,18 +48,18 @@ typedef struct Unkov004_022f0410 {
     /* 7c */ ExchangeStatusCallback mUnk_7c;
 } Unkov004_022f0410;
 
-typedef struct Unkov004_0227a3d4B {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u8 mUnk_04[0x20];
+typedef struct EntrySummary {
+    /* 00 */ u32 mSsidLength;
+    /* 04 */ u8 mSsid[0x20];
     /* 24 */ u8 pad_24[0x4];
-    /* 28 */ u8 mUnk_28[0x6];
-    /* 2e */ u16 mUnk_2e;
-} Unkov004_0227a3d4B; /* 30 */
+    /* 28 */ u8 mAddress[0x6];
+    /* 2e */ u16 mBit4Set;
+} EntrySummary; /* 30 */
 
-typedef struct Unkov004_0227a3d4 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ struct Unkov004_0227a3d4B mUnk_04[1];
-} Unkov004_0227a3d4;
+typedef struct EntrySummaryList {
+    /* 00 */ u32 mCount;
+    /* 04 */ struct EntrySummary mEntries[1];
+} EntrySummaryList;
 
 #ifdef __cplusplus
 extern "C" {
@@ -73,11 +73,11 @@ extern u8 data_ov004_022f08c8[];
 extern u8 data_ov004_022f0900[];
 typedef struct Unkov004_022b1874 {
     /* 00 */ u32 mUnk_00;
-    /* 04 */ void *(*mUnk_04)(s32 a0, s32 a1);
-    /* 08 */ void (*mUnk_08)(s32 a0, void *a1, s32 a2);
-    /* 0c */ u32 mUnk_0c[15];
-    /* 48 */ char *mUnk_48;
-    /* 4c */ u32 mUnk_4c[3];
+    /* 04 */ void *(*mAlloc)(s32 a0, s32 a1);
+    /* 08 */ void (*mFree)(s32 a0, void *a1, s32 a2);
+    /* 0c */ u32 mUseDhcp[15];
+    /* 48 */ char *mHostName;
+    /* 4c */ u32 mRdhcp[3];
 } Unkov004_022b1874;
 
 extern struct Unkov004_022b1874 data_ov004_022b1874;
@@ -102,7 +102,7 @@ s32 func_ov004_0227a150(s32 a0);
 s32 func_ov004_0227a1f4(void);
 s32 func_ov004_0227a24c(void);
 void func_ov004_0227a370(void);
-s32 func_ov004_0227a3d4(struct Unkov004_0227a3d4 *a0, struct Unkov004_0227a3d4 *a1, s32 *a2);
+s32 func_ov004_0227a3d4(struct EntrySummaryList *a0, struct EntrySummaryList *a1, s32 *a2);
 
 #ifdef __cplusplus
 }

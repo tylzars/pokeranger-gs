@@ -15,7 +15,7 @@
 #include "ov004/nvram_new_wifi_info.h"
 #include "ov004/code_02298b10.h"
 
-struct Unkov004_022f1b28 *data_ov004_022f1b28;
+struct TaskList *data_ov004_022f1b28;
 
 const u8 data_ov004_022aff18[4] = {0x80, 0x20, 0, 0};
 
@@ -26,20 +26,20 @@ void func_ov004_02298698(void) {
 void func_ov004_022986a8(void) {
     s32 i;
 
-    data_ov004_022f1b28 = (struct Unkov004_022f1b28 *) func_ov004_022975e8(sizeof(struct Unkov004_022f1b28) * 2, 4);
+    data_ov004_022f1b28 = (struct TaskList *) func_ov004_022975e8(sizeof(struct TaskList) * 2, 4);
     for (i = 0; i < 2; i++) {
-        data_ov004_022f1b28[i].mUnk_34 = data_ov004_022aff18[i];
-        data_ov004_022f1b28[i].mUnk_3c =
+        data_ov004_022f1b28[i].mCapacity = data_ov004_022aff18[i];
+        data_ov004_022f1b28[i].mEntryStorage =
             (TaskEntry *) func_ov004_022975e8(data_ov004_022aff18[i] * sizeof(TaskEntry), 4);
-        data_ov004_022f1b28[i].mUnk_00 =
-            CreateFilledPointerStack(data_ov004_022aff18[i], data_ov004_022f1b28[i].mUnk_3c, sizeof(TaskEntry));
-        data_ov004_022f1b28[i].mUnk_04 = CreatePointerStack(data_ov004_022aff18[i]);
-        data_ov004_022f1b28[i].mUnk_08 = CreateNodeList();
-        data_ov004_022f1b28[i].mUnk_0c.mPriority = 0;
-        data_ov004_022f1b28[i].mUnk_20.mPriority = 0xff;
-        func_ov004_02297fb4(data_ov004_022f1b28[i].mUnk_08, &data_ov004_022f1b28[i].mUnk_0c);
-        func_ov004_02297fa4(data_ov004_022f1b28[i].mUnk_08, &data_ov004_022f1b28[i].mUnk_20);
-        data_ov004_022f1b28[i].mUnk_38 = 1;
+        data_ov004_022f1b28[i].mFreeEntries =
+            CreateFilledPointerStack(data_ov004_022aff18[i], data_ov004_022f1b28[i].mEntryStorage, sizeof(TaskEntry));
+        data_ov004_022f1b28[i].mRemovalRequests = CreatePointerStack(data_ov004_022aff18[i]);
+        data_ov004_022f1b28[i].mList = CreateNodeList();
+        data_ov004_022f1b28[i].mListStart.mPriority = 0;
+        data_ov004_022f1b28[i].mListEnd.mPriority = 0xff;
+        func_ov004_02297fb4(data_ov004_022f1b28[i].mList, &data_ov004_022f1b28[i].mListStart);
+        func_ov004_02297fa4(data_ov004_022f1b28[i].mList, &data_ov004_022f1b28[i].mListEnd);
+        data_ov004_022f1b28[i].mEnabled = 1;
     }
 }
 
@@ -53,11 +53,11 @@ struct Unkov004_022f1998_4 *func_ov004_022987bc(void) {
     s32 v1;
 
     for (v1 = 0; v1 < 2; v1++) {
-        func_ov004_02297f20((void *) data_ov004_022f1b28[v1].mUnk_08);
-        func_ov004_022965c8((PointerStack *) data_ov004_022f1b28[v1].mUnk_00);
+        func_ov004_02297f20((void *) data_ov004_022f1b28[v1].mList);
+        func_ov004_022965c8((PointerStack *) data_ov004_022f1b28[v1].mFreeEntries);
     }
     return ((struct Unkov004_022f1998_4 * (*) (...))
-                FreeExpHeapBlockAndClearPointer)(((Unkov004_022f1b28 **) &data_ov004_022f1b28));
+                FreeExpHeapBlockAndClearPointer)(((TaskList **) &data_ov004_022f1b28));
 }
 
 void func_ov004_02298804(int a0) {
@@ -65,14 +65,14 @@ void func_ov004_02298804(int a0) {
     TaskEntry *v5;
     s32 i;
 
-    if (data_ov004_022f1b28[a0].mUnk_38 == 0) {
+    if (data_ov004_022f1b28[a0].mEnabled == 0) {
         return;
     }
-    for (v3 = data_ov004_022f1b28[a0].mUnk_0c.mNext; v3 != &data_ov004_022f1b28[a0].mUnk_20; v3 = v3->mNext) {
+    for (v3 = data_ov004_022f1b28[a0].mListStart.mNext; v3 != &data_ov004_022f1b28[a0].mListEnd; v3 = v3->mNext) {
         v3->mCallback(v3, v3->mArg);
     }
-    for (i = 0; i < data_ov004_022f1b28[a0].mUnk_34; i++) {
-        v5 = (TaskEntry *) PopPointerStack(data_ov004_022f1b28[a0].mUnk_04);
+    for (i = 0; i < data_ov004_022f1b28[a0].mCapacity; i++) {
+        v5 = (TaskEntry *) PopPointerStack(data_ov004_022f1b28[a0].mRemovalRequests);
         if (v5 == 0) {
             return;
         }
@@ -89,13 +89,13 @@ TaskEntry *func_ov004_022988c8(s32 a0, TaskCallback a1, void *a2, u32 a3, u8 a4)
     s32 v2;
     TaskEntry *v3;
 
-    v1 = (TaskEntry *) PopPointerStack(data_ov004_022f1b28[a0].mUnk_00);
+    v1 = (TaskEntry *) PopPointerStack(data_ov004_022f1b28[a0].mFreeEntries);
     v1->mCallback = a1;
     v1->mArg = a2;
     v1->mPriority = a3;
     v1->mFreesArg = a4;
     v2 = OS_DisableIrqMask(1);
-    for (v3 = data_ov004_022f1b28[a0].mUnk_0c.mNext;; v3 = v3->mNext) {
+    for (v3 = data_ov004_022f1b28[a0].mListStart.mNext;; v3 = v3->mNext) {
         if (a3 < v3->mPriority) {
             AddNodeBefore(v3, v1);
             break;
@@ -110,7 +110,7 @@ void func_ov004_02298954(TaskEntry *a0, TaskCallback a1) {
 }
 
 void func_ov004_0229895c(u32 a0, TaskEntry *a1) {
-    PushPointerStack((PointerStack *) data_ov004_022f1b28[a0].mUnk_04, (void *) a1);
+    PushPointerStack((PointerStack *) data_ov004_022f1b28[a0].mRemovalRequests, (void *) a1);
 }
 
 void func_ov004_0229897c(s32 a0, TaskEntry *a1) {
@@ -122,11 +122,11 @@ void func_ov004_02298988(s32 a0, TaskEntry *a1) {
         FreeExpHeapBlockAndClearPointer(&a1->mArg);
     }
     RemoveNodeFromList(a1);
-    PushPointerStack(data_ov004_022f1b28[a0].mUnk_00, a1);
+    PushPointerStack(data_ov004_022f1b28[a0].mFreeEntries, a1);
 }
 
 void func_ov004_022989cc(s32 a0, s32 a1) {
-    data_ov004_022f1b28[a0].mUnk_38 = a1;
+    data_ov004_022f1b28[a0].mEnabled = a1;
 }
 
 s32 func_ov004_022989e4(void *a0) {

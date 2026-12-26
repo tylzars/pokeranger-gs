@@ -179,7 +179,7 @@ struct OSThread {
     /* 94 */ u32 *mStackTop;
     /* 98 */ u32 mStackWarningOffset;
     /* 9c */ OSThreadQueue mExitQueue;
-    /* a4 */ void *mUnk_a4[4];
+    /* a4 */ void *mSpecific[4];
     /* b4 */ void (*mDestructor)(void *);
     /* b8 */ u8 mUnk_b8[8];
 };

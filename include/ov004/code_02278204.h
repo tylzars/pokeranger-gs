@@ -8,36 +8,36 @@
 #include "code_020846d0.h"
 #include "code_02085554.h"
 
-struct Unkov004_022779cc;
+struct EssidMelcoRequest;
 struct Unkov004_02277cc0;
-struct Unkov004_02277e9c;
-struct Unkov004_02278378;
-struct Unkov004_02278204;
+struct PacketTag;
+struct SendPacketScratch;
+struct ParsedItems;
 struct Unkov004_02278378Z;
 struct Unkov004_022784bcY;
 struct Unkov004_02278604Y;
 struct Unkov004_022786e4;
-struct Unkov004_02278938;
-struct Unkov004_02278c08;
+struct KeyStreamState;
+struct WaitTimeout;
 struct Unk022a0224Z;
-struct Unkov004_02278da4B;
-struct Unkov004_02278e54;
+struct EssidEntry;
+struct EssidEntryList;
 struct Unkov004_022b1830;
 
-typedef struct Unkov004_02278378 {
-    /* 00 */ s32 mUnk_00;
+typedef struct SendPacketScratch {
+    /* 00 */ s32 mDestinationAddress;
     /* 04 */ u8 pad_04[0xc];
-    /* 10 */ s32 mUnk_10;
-} Unkov004_02278378;
+    /* 10 */ s32 mOwnAddress;
+} SendPacketScratch;
 
-typedef struct Unkov004_02278204 {
+typedef struct ParsedItems {
     /* 000 */ u8 pad_00[0x8];
-    /* 008 */ struct Unkov004_02277fc8 mUnk_008;
-    /* 138 */ struct Unkov004_02277fc8 mUnk_138;
-    /* 268 */ struct Unkov004_0227811cY mUnk_268;
-    /* 2d8 */ struct Unkov004_0227811cY mUnk_2d8;
+    /* 008 */ struct FourValueRecord mFourValueRecord0;
+    /* 138 */ struct FourValueRecord mFourValueRecord1;
+    /* 268 */ struct SingleValueRecord mSingleValueRecord0;
+    /* 2d8 */ struct SingleValueRecord mSingleValueRecord1;
     /* 348 */ u8 pad_348[0x8];
-} Unkov004_02278204;
+} ParsedItems;
 
 typedef struct Unkov004_02278378Z {
     /* 0 */ s8 mUnk_00;
@@ -61,34 +61,34 @@ typedef struct Unkov004_02278604Y {
     /* 6 */ u8 mUnk_06[0x4];
 } Unkov004_02278604Y;
 
-typedef struct Unkov004_02278938 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ u8 *mUnk_08;
-    /* c */ u32 mUnk_0c;
-} Unkov004_02278938;
+typedef struct KeyStreamState {
+    /* 0 */ s32 mIndex;
+    /* 4 */ s32 mSwapIndex;
+    /* 8 */ u8 *mTable;
+    /* c */ u32 mTableCount;
+} KeyStreamState;
 
-typedef struct Unkov004_02278c08 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-} Unkov004_02278c08;
+typedef struct WaitTimeout {
+    /* 0 */ s32 mSeconds;
+    /* 4 */ s32 mMicroseconds;
+} WaitTimeout;
 
-typedef struct Unkov004_02278da4B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04[0x20];
-    /* 24 */ s32 mUnk_24;
+typedef struct EssidEntry {
+    /* 00 */ s32 mEssidLength;
+    /* 04 */ u8 mEssid[0x20];
+    /* 24 */ s32 mChannel;
     /* 28 */ u8 pad_28[0x8];
-    /* 30 */ u8 mUnk_30[0x8];
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ u8 mUnk_3c[16];
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-} Unkov004_02278da4B;
+    /* 30 */ u8 mAddress[0x8];
+    /* 38 */ s32 mCodeCount;
+    /* 3c */ u8 mCodes[16];
+    /* 4c */ s32 mBeaconPeriod;
+    /* 50 */ s32 mMode;
+} EssidEntry;
 
-typedef struct Unkov004_02278e54 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unkov004_02278da4B mUnk_04[1];
-} Unkov004_02278e54;
+typedef struct EssidEntryList {
+    /* 0 */ s32 mCount;
+    /* 4 */ struct EssidEntry mEntries[1];
+} EssidEntryList;
 
 typedef struct Unkov004_022b17c4 {
     /* 00 */ struct Unkov004_0226e9f8 mUnk_00;
@@ -109,26 +109,26 @@ extern u8 data_ov004_022b17b8[];
 extern struct Unkov004_022b17c4 data_ov004_022b17c4;
 extern struct Unkov004_022b1830 data_ov004_022b1830[12];
 extern s32 data_ov004_022ef740[];
-extern struct Unkov004_02278204 data_ov004_022efb40[2];
+extern struct ParsedItems data_ov004_022efb40[2];
 extern u8 data_ov004_022f01e8[];
 extern u8 data_ov004_022f01ea[];
 extern OSMessageQueue data_ov004_022f0280;
 
-s32 func_ov004_02278204(s32 a0, struct Unkov004_02277cc0 *a1, s32 a2, struct Unkov004_02278204 *a3, u8 *a4);
+s32 func_ov004_02278204(s32 a0, struct Unkov004_02277cc0 *a1, s32 a2, struct ParsedItems *a3, u8 *a4);
 s32 func_ov004_02278314(s32 a0);
-s32 func_ov004_02278324(s32 a0, struct Unkov004_02278378 *a1, struct Unkov004_02277e9c *a2, s32 a3);
-s32 func_ov004_02278378(struct Unkov004_02278378 *a0, struct Unkov004_02277e9c *a1, s32 a2);
-s32 func_ov004_022784bc(struct Unkov004_02278378 *a0, struct Unkov004_02277e9c *a1, s32 a2);
-s32 func_ov004_02278598(struct Unkov004_02278378 *a0, struct Unkov004_02277e9c *a1, s32 a2);
+s32 func_ov004_02278324(s32 a0, struct SendPacketScratch *a1, struct PacketTag *a2, s32 a3);
+s32 func_ov004_02278378(struct SendPacketScratch *a0, struct PacketTag *a1, s32 a2);
+s32 func_ov004_022784bc(struct SendPacketScratch *a0, struct PacketTag *a1, s32 a2);
+s32 func_ov004_02278598(struct SendPacketScratch *a0, struct PacketTag *a1, s32 a2);
 s32 func_ov004_02278604(struct Unkov004_02278604Y *a0);
 void func_ov004_02278690(s32 a0, u16 *a1, void *a2, s16 *a3, s16 *a4, void *a5);
 void func_ov004_022786e4(struct Unkov004_022786e4 *a0, s32 a1, s32 a2, s32 a3, s8 a4, s8 a5, u8 *a6);
 void func_ov004_0227873c(struct Unkov004_022786e4 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_ov004_022787a4(void *a0, u16 *a1, s32 a2, u8 *a3, u16 *a4, u8 *a5, s32 a6);
 s32 func_ov004_02278820(u8 *a0, u8 *a1, s32 a2, s32 a3, void *a4, void *a5, s32 a6);
-void func_ov004_022788a8(struct Unkov004_02278938 *a0, u8 *a1, u32 a2, u32 a3);
-void func_ov004_0227890c(struct Unkov004_02278938 *a0, u8 *a1, u8 *a2, u32 a3);
-s32 func_ov004_02278938(struct Unkov004_02278938 *a0);
+void func_ov004_022788a8(struct KeyStreamState *a0, u8 *a1, u32 a2, u32 a3);
+void func_ov004_0227890c(struct KeyStreamState *a0, u8 *a1, u8 *a2, u32 a3);
+s32 func_ov004_02278938(struct KeyStreamState *a0);
 s32 func_ov004_02278978(u8 *a0, s32 a1);
 s32 func_ov004_022789a0(s32 a0, u8 *a1, s32 a2, s32 a3, s32 *a4);
 void func_ov004_022789d8(s32 a0, s32 *a1);
@@ -146,7 +146,7 @@ void func_ov004_02278be8(void *a0, s32 a1, s32 a2);
 s32 func_ov004_02278bf4(s32 a0, void *a1, s32 a2, s32 a3, SOCSockAddrIn *a4, s32 *a5);
 void func_ov004_02278c5c(s32 a0, void *a1, s32 a2, s32 a3, SOCSockAddrIn *a4, s32 a5);
 s32 func_ov004_02278c6c(s32 a0, s32 a1, s32 a2, s32 *a3, s32 a4);
-s32 func_ov004_02278c08(s32 a0, struct Unk022a0224Z *a1, void *a2, void *a3, struct Unkov004_02278c08 *a4);
+s32 func_ov004_02278c08(s32 a0, struct Unk022a0224Z *a1, void *a2, void *a3, struct WaitTimeout *a4);
 s32 func_ov004_02278c70(s32 a0, s32 a1, s32 a2);
 s32 func_ov004_02278c78(s32 a0, SOCSockAddrIn *a1, s32 a2);
 void func_ov004_02278c84(s32 a0);

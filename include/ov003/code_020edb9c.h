@@ -274,7 +274,7 @@ public:
     /* 0250 */ UnkStruct_020edb9cD mUnk_250[6];
     /* 028c */ CCapturePokemonScriptManage mUnk_28c;
     /* 0294 */ void *mUnk_294;
-    /* 0298 */ UnkStruct_02065970 mUnk_298[2];
+    /* 0298 */ ScriptRunner mUnk_298[2];
     /* 02e0 */ u8 pad_2e0[0x254];
     /* 0534 */ u8 mUnk_534;
     /* 0535 */ u8 pad_535[0x1ab];

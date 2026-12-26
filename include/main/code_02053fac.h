@@ -27,7 +27,7 @@ struct Unk02054640Z;
 struct Unk02054708;
 struct Unk02056a44Y;
 struct Unk02056c28;
-class UnkStruct_02065970;
+class ScriptRunner;
 class UnkStruct_020b617c;
 class CPokemonSkill;
 class CSkyCapturePokemon;

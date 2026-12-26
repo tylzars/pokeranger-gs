@@ -66,7 +66,7 @@ void func_0206af0c(u8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, s32 a6) {
     }
 }
 
-void func_0206b044(struct Unk0206af0c *a0) {
+void func_0206b044(struct LetterCharInfo *a0) {
     s32 v12;
     u32 v4;
     u32 v16;
@@ -91,16 +91,16 @@ void func_0206b044(struct Unk0206af0c *a0) {
     u32 v21;
     NNSiG2dBitReader v22;
 
-    v9 = a0->mUnk_08;
-    v10 = a0->mUnk_0c;
+    v9 = a0->mOfsX;
+    v10 = a0->mOfsY;
     v3 = v9 >= 0 ? v9 : 0;
-    v2 = v9 + a0->mUnk_10;
+    v2 = v9 + a0->mWidth;
     if (v10 >= 0) {
         v5 = v10;
     } else {
         v5 = 0;
     }
-    v6 = v10 + a0->mUnk_14;
+    v6 = v10 + a0->mHeight;
     if ((s32) v2 >= 8) {
         v2 = 8;
     }
@@ -112,17 +112,17 @@ void func_0206b044(struct Unk0206af0c *a0) {
     if (v9 > 0) {
         v9 = 0;
     }
-    v19 = a0->mUnk_1c;
-    v7 = a0->mUnk_18;
+    v19 = a0->mSrcBpp;
+    v7 = a0->mDsrc;
     v12 = v10 * v7 + v19 * -v9;
-    v8 = a0->mUnk_20;
+    v8 = a0->mDstBpp;
     v3 = v3 * v8;
     v2 = v2 * v8;
-    v1 = a0->mUnk_04;
+    v1 = a0->mSrc;
     if (v8 == 4) {
-        v15 = a0->mUnk_24;
-        v11 = a0->mUnk_00 + v5;
-        v13 = a0->mUnk_00 + v6;
+        v15 = a0->mCl;
+        v11 = a0->mDst + v5;
+        v13 = a0->mDst + v6;
         if (v11 < v13) {
             do {
                 v18 = *v11;
@@ -143,9 +143,9 @@ void func_0206b044(struct Unk0206af0c *a0) {
         }
         return;
     }
-    v4 = a0->mUnk_24;
-    v11 = a0->mUnk_00 + v5 * 2;
-    v13 = a0->mUnk_00 + v6 * 2;
+    v4 = a0->mCl;
+    v11 = a0->mDst + v5 * 2;
+    v13 = a0->mDst + v6 * 2;
     for (; v11 < v13; v11 += 2) {
         v16 = v11[0];
         v17 = v11[1];
@@ -169,8 +169,8 @@ void func_0206b044(struct Unk0206af0c *a0) {
     }
 }
 
-void func_0206b284(Unk0206af0cC *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNSG2dGlyph *a5) {
-    struct Unk0206af0c v1;
+void func_0206b284(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNSG2dGlyph *a5) {
+    struct LetterCharInfo v1;
     s32 v2;
     s32 v3;
     u32 v4;
@@ -191,11 +191,11 @@ void func_0206b284(Unk0206af0cC *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNS
     s32 v19;
     u8 *v20;
 
-    v19 = (a0->mUnk_0c * 0x40) / 8;
+    v19 = (a0->mDstBpp * 0x40) / 8;
     v2 = a5->mPWidths->mGlyphWidth;
-    v4 = a0->mUnk_04;
-    v6 = a0->mUnk_08;
-    v20 = a0->mUnk_00;
+    v4 = a0->mAreaWidth;
+    v6 = a0->mAreaHeight;
+    v20 = a0->mCharBase;
     v9 = a1->mPRes->mPGlyph->mCellHeight;
     if (v2 == 0) {
         return;
@@ -232,7 +232,7 @@ void func_0206b284(Unk0206af0cC *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNS
     if (v13 < 0) {
         return;
     }
-    v17 = a0->mUnk_10;
+    v17 = a0->mParam;
     v18 = v20 + v19 * (v17 * v7 + v12);
     v3 = v19 * (v17 - v11);
     if (a2 >= 0) {
@@ -241,20 +241,20 @@ void func_0206b284(Unk0206af0cC *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNS
     if (a3 >= 0) {
         a3 &= 7;
     }
-    v1.mUnk_04 = a5->mImage;
+    v1.mSrc = a5->mImage;
     v15 = a3 - v13 * 8;
-    v1.mUnk_10 = v2;
-    v1.mUnk_24 = a4 - 1;
-    v1.mUnk_14 = v9;
+    v1.mWidth = v2;
+    v1.mCl = a4 - 1;
+    v1.mHeight = v9;
     v14 = a2 - v11 * 8;
-    v1.mUnk_1c = a1->mPRes->mPGlyph->mBpp;
-    v1.mUnk_20 = a0->mUnk_0c;
-    v1.mUnk_18 = v1.mUnk_1c * a1->mPRes->mPGlyph->mCellWidth;
+    v1.mSrcBpp = a1->mPRes->mPGlyph->mBpp;
+    v1.mDstBpp = a0->mDstBpp;
+    v1.mDsrc = v1.mSrcBpp * a1->mPRes->mPGlyph->mCellWidth;
     for (v16 = a3; v16 > v15; v16 -= 8) {
-        v1.mUnk_0c = v16;
+        v1.mOfsY = v16;
         for (v5 = a2; v5 > v14; v5 -= 8) {
-            v1.mUnk_00 = (u32 *) v18;
-            v1.mUnk_08 = v5;
+            v1.mDst = (u32 *) v18;
+            v1.mOfsX = v5;
             func_0206b044(&v1);
             v18 += v19;
         }
@@ -262,8 +262,8 @@ void func_0206b284(Unk0206af0cC *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNS
     }
 }
 
-void func_0206b41c(Unk0206af0cC *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNSG2dGlyph *a5) {
-    struct Unk0206af0c v1;
+void func_0206b41c(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNSG2dGlyph *a5) {
+    struct LetterCharInfo v1;
     u32 v8;
     u32 v3;
     u32 v4;
@@ -289,10 +289,10 @@ void func_0206b41c(Unk0206af0cC *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNS
     u32 v24;
     u32 v25;
 
-    v20 = (a0->mUnk_0c * 0x40) / 8;
+    v20 = (a0->mDstBpp * 0x40) / 8;
     v2 = a5->mPWidths->mGlyphWidth;
-    v3 = a0->mUnk_04;
-    v4 = a0->mUnk_08;
+    v3 = a0->mAreaWidth;
+    v4 = a0->mAreaHeight;
     v10 = a1->mPRes->mPGlyph->mCellHeight;
     if (v2 == 0) {
         return;
@@ -329,7 +329,7 @@ void func_0206b41c(Unk0206af0cC *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNS
     if (v11 < 0) {
         return;
     }
-    v19 = a0->mUnk_00;
+    v19 = a0->mCharBase;
     if (a2 >= 0) {
         a2 &= 7;
     }
@@ -338,26 +338,26 @@ void func_0206b41c(Unk0206af0cC *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNS
     }
     v14 = a2 - v9 * 8;
     v12 = a3 - v11 * 8;
-    v1.mUnk_04 = a5->mImage;
-    v1.mUnk_24 = a4 - 1;
-    v1.mUnk_14 = v10;
-    v1.mUnk_10 = v2;
-    v1.mUnk_1c = a1->mPRes->mPGlyph->mBpp;
-    v1.mUnk_20 = a0->mUnk_0c;
-    v1.mUnk_18 = v1.mUnk_1c * a1->mPRes->mPGlyph->mCellWidth;
-    v18.mUnk_00 = a0->mUnk_10;
-    v25 = a0->mUnk_04;
-    v24 = a0->mUnk_08;
+    v1.mSrc = a5->mImage;
+    v1.mCl = a4 - 1;
+    v1.mHeight = v10;
+    v1.mWidth = v2;
+    v1.mSrcBpp = a1->mPRes->mPGlyph->mBpp;
+    v1.mDstBpp = a0->mDstBpp;
+    v1.mDsrc = v1.mSrcBpp * a1->mPRes->mPGlyph->mCellWidth;
+    v18.mUnk_00 = a0->mParam;
+    v25 = a0->mAreaWidth;
+    v24 = a0->mAreaHeight;
     v22 = v18.mUnk_00_bits.mUnk_00;
     v21 = v18.mUnk_00_bits.mUnk_01;
     v17 = v6;
     for (v15 = a3; v15 > v12; v15 -= 8) {
-        v1.mUnk_0c = v15;
+        v1.mOfsY = v15;
         v16 = v5;
         for (v13 = a2; v13 > v14; v13 -= 8) {
             v23 = func_0206adf8(v16, v17, v25, v24, v22, v21);
-            v1.mUnk_00 = (u32 *) (v19 + v23 * v20);
-            v1.mUnk_08 = v13;
+            v1.mDst = (u32 *) (v19 + v23 * v20);
+            v1.mOfsX = v13;
             func_0206b044(&v1);
             v16++;
         }
@@ -365,10 +365,10 @@ void func_0206b41c(Unk0206af0cC *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNS
     }
 }
 
-void func_0206b62c(Unk0206af0cC *v2, u32 a1) {
+void func_0206b62c(NNSG2dCharCanvas *v2, u32 a1) {
     s32 v1;
 
-    if (v2->mUnk_0c == 4) {
+    if (v2->mDstBpp == 4) {
         a1 = a1 | (a1 << 4);
         a1 = a1 | (a1 << 8);
         a1 = a1 | (a1 << 16);
@@ -376,19 +376,19 @@ void func_0206b62c(Unk0206af0cC *v2, u32 a1) {
         a1 = a1 | (a1 << 8);
         a1 = a1 | (a1 << 16);
     }
-    v1 = v2->mUnk_04 * v2->mUnk_08;
-    v1 *= (v2->mUnk_0c * 0x40) / 8;
-    MIi_CpuClearFast(a1, v2->mUnk_00, v1);
+    v1 = v2->mAreaWidth * v2->mAreaHeight;
+    v1 *= (v2->mDstBpp * 0x40) / 8;
+    MIi_CpuClearFast(a1, v2->mCharBase, v1);
 }
 
-void func_0206b67c(Unk0206af0cC *v6, u32 a1) {
+void func_0206b67c(NNSG2dCharCanvas *v6, u32 a1) {
     s32 v5;
     s32 v2;
     s32 v3;
     s32 v4;
     u8 *v1;
 
-    if (v6->mUnk_0c == 4) {
+    if (v6->mDstBpp == 4) {
         a1 = a1 | (a1 << 4);
         a1 = a1 | (a1 << 8);
         a1 = a1 | (a1 << 16);
@@ -396,17 +396,17 @@ void func_0206b67c(Unk0206af0cC *v6, u32 a1) {
         a1 = a1 | (a1 << 8);
         a1 = a1 | (a1 << 16);
     }
-    v2 = (v6->mUnk_0c * 0x40) / 8;
-    v3 = v2 * v6->mUnk_10;
-    v4 = v2 * v6->mUnk_04;
-    v1 = v6->mUnk_00;
-    for (v5 = 0; v5 < v6->mUnk_08; v5++) {
+    v2 = (v6->mDstBpp * 0x40) / 8;
+    v3 = v2 * v6->mParam;
+    v4 = v2 * v6->mAreaWidth;
+    v1 = v6->mCharBase;
+    for (v5 = 0; v5 < v6->mAreaHeight; v5++) {
         MIi_CpuClearFast(a1, v1, v4);
         v1 += v3;
     }
 }
 
-void func_0206b6fc(Unk0206af0cC *v17, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void func_0206b6fc(NNSG2dCharCanvas *v17, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -424,7 +424,7 @@ void func_0206b6fc(Unk0206af0cC *v17, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 v16;
     u8 v7;
 
-    v7 = v17->mUnk_0c;
+    v7 = v17->mDstBpp;
     v2 = a2 + a4;
     v3 = a3 + a5;
     if (v7 == 4) {
@@ -440,8 +440,8 @@ void func_0206b6fc(Unk0206af0cC *v17, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     v8 = (v7 * 0x40) / 8;
     v13 = (v2 + 7) & ~7;
     v4 = (v3 + 7) & ~7;
-    v5 = v17->mUnk_00 + v8 * ((v1 / 8) * v17->mUnk_10 + v6 / 8);
-    v9 = v17->mUnk_10 * v8;
+    v5 = v17->mCharBase + v8 * ((v1 / 8) * v17->mParam + v6 / 8);
+    v9 = v17->mParam * v8;
     for (; v1 < v4; v1 += 8) {
         if (v1 < a3) {
             v11 = a3 - v1;
@@ -472,7 +472,7 @@ void func_0206b6fc(Unk0206af0cC *v17, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     }
 }
 
-void func_0206b898(Unk0206af0cC *v12, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void func_0206b898(NNSG2dCharCanvas *v12, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     union Unk0206af0cB u1;
     s32 v1;
     s32 v2;
@@ -498,7 +498,7 @@ void func_0206b898(Unk0206af0cC *v12, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     u32 v23;
     u8 v7;
 
-    v7 = v12->mUnk_0c;
+    v7 = v12->mDstBpp;
     v2 = a2 + a4;
     v3 = a3 + a5;
     if (v7 == 4) {
@@ -511,15 +511,15 @@ void func_0206b898(Unk0206af0cC *v12, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     }
     v4 = a2 & ~7;
     v1 = a3 & ~7;
-    u1.mUnk_00 = v12->mUnk_10;
+    u1.mUnk_00 = v12->mParam;
     v27 = (v2 + 7) & ~7;
     v24 = (v3 + 7) & ~7;
-    v26 = (v12->mUnk_0c * 0x40) / 8;
+    v26 = (v12->mDstBpp * 0x40) / 8;
     v6 = v4 / 8;
     v16 = v1 / 8;
-    v8 = v12->mUnk_04;
-    v9 = v12->mUnk_08;
-    v5 = v12->mUnk_00;
+    v8 = v12->mAreaWidth;
+    v9 = v12->mAreaHeight;
+    v5 = v12->mCharBase;
     v10 = u1.mUnk_00_bits.mUnk_00;
     v11 = u1.mUnk_00_bits.mUnk_01;
     for (; v1 < v24; v1 += 8) {
@@ -552,16 +552,16 @@ void func_0206b898(Unk0206af0cC *v12, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     }
 }
 
-void func_0206ba8c(Unk0206af0cC *v1, u8 *a1, s32 a2, s32 a3, s32 a4, const struct Unk0206af0cD *a5, u32 a6) {
-    v1->mUnk_04 = a2;
-    v1->mUnk_08 = a3;
-    v1->mUnk_0c = a4;
-    v1->mUnk_00 = a1;
-    v1->mUnk_14 = a5;
-    v1->mUnk_10 = a6;
+void func_0206ba8c(NNSG2dCharCanvas *v1, u8 *a1, s32 a2, s32 a3, s32 a4, const struct CharCanvasVtable *a5, u32 a6) {
+    v1->mAreaWidth = a2;
+    v1->mAreaHeight = a3;
+    v1->mDstBpp = a4;
+    v1->mCharBase = a1;
+    v1->mVtable = a5;
+    v1->mParam = a6;
 }
 
-s32 func_0206bab4(Unk0206af0cC *v4, NNSG2dFont *v5, s32 a2, s32 a3, u32 a4, s32 a5) {
+s32 func_0206bab4(NNSG2dCharCanvas *v4, NNSG2dFont *v5, s32 a2, s32 a3, u32 a4, s32 a5) {
     NNSG2dGlyph v1;
     u32 v2;
     FontGlyph *v3;
@@ -593,6 +593,6 @@ s32 func_0206bab4(Unk0206af0cC *v4, NNSG2dFont *v5, s32 a2, s32 a3, u32 a4, s32 
             a3 -= v1.mPWidths->mLeft + v5->mPRes->mPGlyph->mCellHeight;
             break;
     }
-    v4->mUnk_14->mUnk_00(v4, v5, a2, a3, a4, &v1);
+    v4->mVtable->mPDrawGlyph(v4, v5, a2, a3, a4, &v1);
     return v1.mPWidths->mCharWidth;
 }

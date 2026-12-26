@@ -1,35 +1,35 @@
 #include "code_0208c0d0.h"
 #include "code_02079d64.h"
 
-extern struct Unk0208c0d0B data_020cf544;
+extern struct PieceState data_020cf544;
 
-u8 *func_0208c0d0(u8 *a0, struct Unk0208c0d0 *a1, u32 a2) {
+u8 *func_0208c0d0(u8 *a0, struct ChildMessage *a1, u32 a2) {
     u8 *v1;
 
-    a1->mUnk_00 = a0[0];
-    switch (a1->mUnk_00) {
+    a1->mKind = a0[0];
+    switch (a1->mKind) {
         case 7:
             if (func_0208c278(a2) != 0) {
-                return data_020cf544.mUnk_04->mDataBuf + (a2 - 1) * 32;
+                return data_020cf544.mPieceBuffer->mDataBuf + (a2 - 1) * 32;
             }
             a1->mUnk_02_b = a0[1];
-            if (a1->mUnk_02_b > data_020cf544.mUnk_0c) {
+            if (a1->mUnk_02_b > data_020cf544.mPieceCount) {
                 return 0;
             }
-            MI_CpuCopy8(a0 + 2, a1->mUnk_03, data_020cf544.mUnk_08);
+            MI_CpuCopy8(a0 + 2, a1->mPieceData, data_020cf544.mPieceSize);
             v1 = func_0208c1ec(a1, a2);
             break;
         case 8:
             v1 = a0 + 3;
-            a1->mUnk_02 = a0[1];
-            a1->mUnk_02 = a1->mUnk_02 | ((a0[2] << 8) & 0xff00);
+            a1->mPieceRequest = a0[1];
+            a1->mPieceRequest = a1->mPieceRequest | ((a0[2] << 8) & 0xff00);
             break;
         case 9:
             v1 = a0 + 3;
-            a1->mUnk_02 = a0[1];
-            a1->mUnk_02 = a1->mUnk_02 | ((a0[2] << 8) & 0xff00);
-            MI_CpuCopy8(v1, a1->mUnk_04, data_020cf544.mUnk_08);
-            v1 += data_020cf544.mUnk_08;
+            a1->mPieceRequest = a0[1];
+            a1->mPieceRequest = a1->mPieceRequest | ((a0[2] << 8) & 0xff00);
+            MI_CpuCopy8(v1, a1->mData, data_020cf544.mPieceSize);
+            v1 += data_020cf544.mPieceSize;
             break;
         default:
             return 0;
@@ -37,23 +37,23 @@ u8 *func_0208c0d0(u8 *a0, struct Unk0208c0d0 *a1, u32 a2) {
     return v1;
 }
 
-u8 *func_0208c1ec(struct Unk0208c0d0 *a0, s32 a1) {
+u8 *func_0208c1ec(struct ChildMessage *a0, s32 a1) {
     u8 v1;
     s32 v2;
 
-    if (data_020cf544.mUnk_04 == 0) {
+    if (data_020cf544.mPieceBuffer == 0) {
         return 0;
     }
     v1 = a0->mUnk_02_b;
-    if (v1 > data_020cf544.mUnk_0c) {
+    if (v1 > data_020cf544.mPieceCount) {
         return 0;
     }
     v2 = a1 - 1;
-    MI_CpuCopy8(a0->mUnk_03, data_020cf544.mUnk_04->mDataBuf + v2 * 32 + v1 * data_020cf544.mUnk_08,
-                data_020cf544.mUnk_08);
-    data_020cf544.mUnk_04->mDataBmp[v2] |= 1 << v1;
+    MI_CpuCopy8(a0->mPieceData, data_020cf544.mPieceBuffer->mDataBuf + v2 * 32 + v1 * data_020cf544.mPieceSize,
+                data_020cf544.mPieceSize);
+    data_020cf544.mPieceBuffer->mDataBmp[v2] |= 1 << v1;
     if (func_0208c278(a1) != 0) {
-        return data_020cf544.mUnk_04->mDataBuf + v2 * 32;
+        return data_020cf544.mPieceBuffer->mDataBuf + v2 * 32;
     }
     return 0;
 }
@@ -66,8 +66,8 @@ s32 func_0208c278(s32 a0) {
 
     {
         u16 i;
-        for (i = 0; i < data_020cf544.mUnk_0c; i++) {
-            if ((data_020cf544.mUnk_04->mDataBmp[a0 - 1] & (1 << i)) == 0) {
+        for (i = 0; i < data_020cf544.mPieceCount; i++) {
+            if ((data_020cf544.mPieceBuffer->mDataBmp[a0 - 1] & (1 << i)) == 0) {
                 return 0;
             }
         }

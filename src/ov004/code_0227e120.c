@@ -15,18 +15,18 @@
 #include "ov004/sound_data.h"
 #include "code_020724c8.h"
 
-struct Unkov004_022f1998_5 {
-    /* 00 */ OamEntry *mUnk_00;
-    /* 04 */ TaskEntry *mUnk_04;
-    /* 08 */ s8 mUnk_08;
+struct LinkLevel {
+    /* 00 */ OamEntry *mOamEntry;
+    /* 04 */ TaskEntry *mTask;
+    /* 08 */ s8 mImageRow;
 };
 
-struct Unkov004_022af4fc {
-    /* 00 */ u8 mUnk_00[4];
+struct LinkLevelImageRow {
+    /* 00 */ u8 mImages[4];
 };
 
-const struct Unkov004_022af4fc data_ov004_022af4fc[2] = {{{0x18, 0x17, 0x16, 0x15}}, {{0x5f, 0x5e, 0x5d, 0x5c}}};
-struct Unkov004_022f1998_5 *data_ov004_022f1998;
+const struct LinkLevelImageRow data_ov004_022af4fc[2] = {{{0x18, 0x17, 0x16, 0x15}}, {{0x5f, 0x5e, 0x5d, 0x5c}}};
+struct LinkLevel *data_ov004_022f1998;
 
 void func_ov004_0227e21c(TaskEntry *task, void *arg);
 
@@ -38,28 +38,28 @@ void func_ov004_0227e120(s32 a0) {
         return;
     }
     data_ov004_022f1998 = func_ov004_022975e8(0xc, 4);
-    data_ov004_022f1998->mUnk_08 = a0;
-    data_ov004_022f1998->mUnk_00 = func_ov004_022964e0(0, data_ov004_022af4fc[a0].mUnk_00[0]);
-    v1 = data_ov004_022f1998->mUnk_00;
+    data_ov004_022f1998->mImageRow = a0;
+    data_ov004_022f1998->mOamEntry = func_ov004_022964e0(0, data_ov004_022af4fc[a0].mImages[0]);
+    v1 = data_ov004_022f1998->mOamEntry;
     v1->mAttr01 = (v1->mAttr01 & 0xfe00ff00) | 0x26 | 0xe50000;
-    v2 = data_ov004_022f1998->mUnk_00;
+    v2 = data_ov004_022f1998->mOamEntry;
     v2->mAttr2 = (v2->mAttr2 & ~0xc00) | 0x800;
-    data_ov004_022f1998->mUnk_04 = func_ov004_022988b4(0, func_ov004_0227e21c, NULL, 0x78);
+    data_ov004_022f1998->mTask = func_ov004_022988b4(0, func_ov004_0227e21c, NULL, 0x78);
 }
 
 void ReleaseLinkLevel(void) {
     if (data_ov004_022f1998 == 0) {
         return;
     }
-    func_ov004_0229897c(0, data_ov004_022f1998->mUnk_04);
-    DeleteOamEntry(data_ov004_022f1998->mUnk_00);
+    func_ov004_0229897c(0, data_ov004_022f1998->mTask);
+    DeleteOamEntry(data_ov004_022f1998->mOamEntry);
     FreeExpHeapBlockAndClearPointer(&data_ov004_022f1998);
 }
 
 void func_ov004_0227e21c(TaskEntry *task, void *arg) {
     s32 v1;
     s32 v2;
-    struct Unkov004_022f1998_5 *v3;
+    struct LinkLevel *v3;
     OamEntry *v4;
     OamEntry *v5;
 
@@ -72,10 +72,10 @@ void func_ov004_0227e21c(TaskEntry *task, void *arg) {
     (void) reg_OS_IME;
     reg_OS_IME = v2;
     v3 = data_ov004_022f1998;
-    func_ov004_0229644c(0, data_ov004_022af4fc[v3->mUnk_08].mUnk_00[v1], v3->mUnk_00);
-    v4 = data_ov004_022f1998->mUnk_00;
+    func_ov004_0229644c(0, data_ov004_022af4fc[v3->mImageRow].mImages[v1], v3->mOamEntry);
+    v4 = data_ov004_022f1998->mOamEntry;
     v4->mAttr01 = (v4->mAttr01 & 0xfe00ff00) | 0x26 | 0xe50000;
-    v5 = data_ov004_022f1998->mUnk_00;
+    v5 = data_ov004_022f1998->mOamEntry;
     v5->mAttr2 = (v5->mAttr2 & ~0xc00) | 0x800;
 }
 

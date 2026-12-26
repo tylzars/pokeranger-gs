@@ -3,9 +3,9 @@
 #include "types.h"
 
 struct Unkov004_022786e4;
-struct Unkov004_02278e54;
-struct Unkov004_022814c4;
-struct Unkov004_022814c4B;
+struct EssidEntryList;
+struct ValueRecordsRequest;
+struct ValueRecordsRequestItem;
 struct Unkov004_022b17bc;
 struct Unkov004_022ef480;
 
@@ -23,12 +23,12 @@ typedef struct Unkov004_022786e4 {
     /* 18 */ u16 mUnk_18[1];
 } Unkov004_022786e4;
 
-typedef struct Unkov004_022814c4B {
-    /* 000 */ u8 mUnk_00;
+typedef struct ValueRecordsRequestItem {
+    /* 000 */ u8 mItemType;
     /* 001 */ u8 pad_01[0x1];
-    /* 002 */ u16 mUnk_02;
-    /* 004 */ u8 mUnk_04[0x100];
-} Unkov004_022814c4B;
+    /* 002 */ u16 mItemLength;
+    /* 004 */ u8 mItemBytes[0x100];
+} ValueRecordsRequestItem;
 
 typedef struct Unkov004_02277734 {
     /* 000 */ u8 pad_00[0x6];
@@ -48,18 +48,18 @@ typedef struct Unkov004_02277734 {
     /* 134 */ u8 pad_134[0x20];
 } Unkov004_02277734;
 
-typedef struct Unkov004_022814c4 {
-    /* 000 */ u16 mUnk_00;
-    /* 002 */ struct Unkov004_022814c4B mUnk_02;
-    /* 106 */ s16 mUnk_106;
-    /* 108 */ s16 mUnk_108;
-    /* 10a */ s16 mUnk_10a;
-    /* 10c */ s16 mUnk_10c;
-    /* 10e */ s16 mUnk_10e;
-    /* 110 */ u8 mUnk_110[0x6];
-    /* 116 */ u8 mUnk_116;
-    /* 117 */ struct Unkov004_02277734 mUnk_117;
-} Unkov004_022814c4;
+typedef struct ValueRecordsRequest {
+    /* 000 */ u16 mWantedRecordMask;
+    /* 002 */ struct ValueRecordsRequestItem mItem;
+    /* 106 */ s16 mScanRetryLimit;
+    /* 108 */ s16 mScanRetryDelayMs;
+    /* 10a */ s16 mSendAttemptLimit;
+    /* 10c */ s16 mSendAttemptDelayMs;
+    /* 10e */ s16 mReceiveTimeoutMs;
+    /* 110 */ u8 mMacAddress[0x6];
+    /* 116 */ u8 mResultCode;
+    /* 117 */ struct Unkov004_02277734 mRecordBytes;
+} ValueRecordsRequest;
 
 typedef struct Unkov004_022b17bc {
     /* 00 */ s32 mUnk_00;
@@ -72,9 +72,9 @@ typedef struct Unkov004_022b17bc {
 
 typedef struct Unkov004_022ef480 {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unkov004_02278e54 *mUnk_04;
+    /* 04 */ struct EssidEntryList *mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unkov004_02278e54 *mUnk_0c;
+    /* 0c */ struct EssidEntryList *mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ struct Unkov004_022786e4 *mUnk_14;
     /* 18 */ s32 mUnk_18;
@@ -95,7 +95,7 @@ extern "C" {
 extern struct Unkov004_022b17bc data_ov004_022b17bc;
 extern struct Unkov004_022ef480 data_ov004_022ef480;
 
-s32 func_ov004_02276b78(struct Unkov004_022814c4 *a0);
+s32 func_ov004_02276b78(struct ValueRecordsRequest *a0);
 
 #ifdef __cplusplus
 }

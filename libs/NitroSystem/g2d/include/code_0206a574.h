@@ -6,14 +6,14 @@
 #include "code_0206a11c.h"
 #include "code_0206a500.h"
 
-struct Unk0206a6e0;
+struct NNSG2dCellAnimation;
 
-struct Unk0206a6e0 {
-    /* 00 */ struct Unk0206a6e0B mUnk_00;
-    /* 30 */ void *mUnk_30;
-    /* 34 */ NNSG2dCellDataBank *mUnk_34;
-    /* 38 */ u32 mUnk_38;
-    /* 3c */ NNSG2dSRTControl mUnk_3c;
+struct NNSG2dCellAnimation {
+    /* 00 */ struct NNSG2dAnimController mAnimCtrl;
+    /* 30 */ void *mPCurrentCell;
+    /* 34 */ NNSG2dCellDataBank *mPCellDataBank;
+    /* 38 */ u32 mCellTransferStateHandle;
+    /* 3c */ NNSG2dSRTControl mSrtCtrl;
 };
 
 struct Unk0206a574B {
@@ -28,8 +28,8 @@ union Unk0206a574C {
     struct Unk0206a574B mUnk_00_t;
 };
 
-static inline BOOL func_0206a59c_inline(const struct Unk0206a6e0 *a0) {
-    return a0->mUnk_38 != -1;
+static inline BOOL func_0206a59c_inline(const struct NNSG2dCellAnimation *a0) {
+    return a0->mCellTransferStateHandle != -1;
 }
 
 #ifdef __cplusplus
@@ -37,8 +37,8 @@ extern "C" {
 #endif
 
 void func_0206a574(NNSG2dSRTControl *a0);
-void func_0206a59c(struct Unk0206a6e0 *a0);
-void func_0206a68c(struct Unk0206a6e0 *a0, NNSG2dAnimSequenceData *a1, NNSG2dCellDataBank *a2);
+void func_0206a59c(struct NNSG2dCellAnimation *a0);
+void func_0206a68c(struct NNSG2dCellAnimation *a0, NNSG2dAnimSequenceData *a1, NNSG2dCellDataBank *a2);
 
 #ifdef __cplusplus
 }

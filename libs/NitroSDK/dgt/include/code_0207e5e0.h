@@ -4,7 +4,7 @@
 #include "code_0207e1dc.h"
 
 struct Unk0207e5e0 {
-    /* 00 */ void (*mUnk_00)(DGTHash2Context *ctx, const void *block, s32 length);
+    /* 00 */ void (*mHashBlockFunc)(DGTHash2Context *ctx, const void *block, s32 length);
     /* 04 */ const u8 *mUnk_04;
     /* 08 */ const u8 *mUnk_08;
     /* 0c */ const u8 *mUnk_0c;

@@ -27,8 +27,8 @@ typedef struct NNSSndArcInfo {
     /* 14 */ u32 mWaveArcOffset;
     /* 18 */ u32 mPlayerInfoOffset;
     /* 1c */ u32 mGroupInfoOffset;
-    /* 20 */ u32 mUnk_20;
-    /* 24 */ u32 mUnk_24;
+    /* 20 */ u32 mStrmPlayerInfoOffset;
+    /* 24 */ u32 mStrmInfoOffset;
 } NNSSndArcInfo;
 
 // Symbol block of a sound archive; only a pointer to it is kept.

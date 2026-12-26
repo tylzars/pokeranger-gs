@@ -8,10 +8,10 @@
 // A SOCLiCommandPacket filled for a send: the one or two buffer pieces to copy, the write position after them, the
 // ports and the remote address.
 typedef struct SOCLiCommandWrite {
-    /* 00 */ SOCLiCommandHandler mUnk_00;
+    /* 00 */ SOCLiCommandHandler mHandler;
     /* 04 */ SOCLSocket *mSocket;
-    /* 08 */ OSMessageQueue *mUnk_08;
-    /* 0c */ s8 mUnk_0c;
+    /* 08 */ OSMessageQueue *mResponse;
+    /* 0c */ s8 mFlagMode;
     /* 0d */ s8 mFlagBlock;
     /* 0e */ u8 mUnk_0e[2];
     /* 10 */ u8 *mBuffer1;

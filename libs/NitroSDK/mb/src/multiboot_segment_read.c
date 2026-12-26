@@ -112,15 +112,15 @@ void MBi_MakeDownloadFileInfo(Unk02089030 *record, SegmentBuffer *source) {
     u8 *src;
 
     limit = 0x022c0000;
-    record->mUnk_000 = source->mMainEntryAddress;
+    record->mArm9EntryAddr = source->mMainEntryAddress;
     src = source->mAuthCode;
-    record->mUnk_004 = source->mSubEntryAddress;
+    record->mArm7EntryAddr = source->mSubEntryAddress;
     t = MBi_defaultLoadSegList;
-    s = record->mUnk_00c;
+    s = record->mSeg;
     for (i = 0; i < 3; i++) {
         MBi_SetSegmentInfo(source, t, s, &limit);
         s++;
         t++;
     }
-    MI_CpuCopy8(src, record->mUnk_03c, 136);
+    MI_CpuCopy8(src, record->mAuthCode, 136);
 }

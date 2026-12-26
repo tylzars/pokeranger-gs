@@ -5,9 +5,9 @@
 #include "code_02078944.h"
 #include "code_0206ef2c.h"
 
-struct Unk02078b38;
+struct AlarmState;
 
-struct Unk02078b38 {
+struct AlarmState {
     /* 0 */ u16 initialized;
     /* 2 */ u8 pad_02[0x2];
     /* 4 */ OSAlarm *head;
@@ -18,7 +18,7 @@ struct Unk02078b38 {
 extern "C" {
 #endif
 
-extern struct Unk02078b38 sAlarmQueue;
+extern struct AlarmState sAlarmQueue;
 
 void OS_CreateAlarm(OSAlarm *alarm);
 void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire);

@@ -15,9 +15,9 @@ BOOL func_ov004_02276410();
 s32 func_ov004_022764d4();
 }
 
-struct Unk020eadd8 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+struct MissionDownloadFlags {
+    /* 0 */ s32 mError;
+    /* 4 */ s32 mEndDone;
+    /* 8 */ s32 mRequestDone;
 };
-extern struct Unk020eadd8 data_ov027_020eadd8;
+extern struct MissionDownloadFlags data_ov027_020eadd8;

@@ -44,8 +44,8 @@ void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *st
     OS_SetThreadDestructor(thread, NULL);
     thread->mQueue = NULL;
     thread->mLink.mPrev = thread->mLink.mNext = NULL;
-    func_02079c2c(0, thread->mUnk_a4, 0xc);
-    thread->mUnk_a4[3] = NULL;
+    func_02079c2c(0, thread->mSpecific, 0xc);
+    thread->mSpecific[3] = NULL;
     OS_RestoreInterrupts(enabled);
 }
 

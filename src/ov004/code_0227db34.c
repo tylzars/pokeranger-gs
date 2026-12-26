@@ -42,8 +42,8 @@ u32 LoadFileToVram(const char *path, void *loader) {
 }
 
 const s32 data_ov004_022af4b0[7] = {0x480, 0x280, 0x280, 0x280, 0x280, 0x280, 0x280};
-const struct Unkov004_022af474 data_ov004_022af4cc[7] = {{0x6b, 0x22}, {0x6c, 0x22}, {0x7c, 0x22}, {0x5d, 0x22},
-                                                         {0x5f, 0x22}, {0x7d, 0x22}, {0x50, 0x22}};
+const struct ObjectPosition data_ov004_022af4cc[7] = {{0x6b, 0x22}, {0x6c, 0x22}, {0x7c, 0x22}, {0x5d, 0x22},
+                                                      {0x5f, 0x22}, {0x7d, 0x22}, {0x50, 0x22}};
 
 void func_ov004_0227dbd4(s32 a0) {
     s32 v1;
@@ -84,8 +84,7 @@ void func_ov004_0227dcd0(u8 *a0, s32 a1) {
     v2 = GetMessageEntry(data_ov004_022f19d8, a1);
     func_ov004_0229701c(v1, 0xd, 0x3c, 0xe6, 0x5e, 2, func_ov004_0227dd8c(), v2);
     v3 = func_ov004_02281be4();
-    func_ov004_02296e84(v1, data_ov004_022af4cc[v3].mUnk_00, data_ov004_022af4cc[func_ov004_02281be4()].mUnk_02, 2,
-                        0x209, a0);
+    func_ov004_02296e84(v1, data_ov004_022af4cc[v3].mX, data_ov004_022af4cc[func_ov004_02281be4()].mY, 2, 0x209, a0);
     func_ov004_02297188((Unkov004_02296dfc *) v1);
 }
 

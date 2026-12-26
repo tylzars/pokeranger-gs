@@ -23,7 +23,7 @@
 void func_ov004_022849f8(void) {
     func_ov004_02284a34();
     func_ov004_0227dc5c(0x20);
-    gChildWaitMessageSubScreenShown.mUnk_00 = func_ov004_0227da28(0x3c, -1, 0);
+    gChildWaitMessageSubScreenShown.mSubScreenShown = func_ov004_0227da28(0x3c, -1, 0);
     func_ov004_02281b5c(StartChildWaitMessageFadeIn);
 }
 
@@ -36,7 +36,7 @@ void func_ov004_02284a34(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-struct Unkov004_022f1a00 gChildWaitMessageSubScreenShown;
+struct ChildWaitMessageState gChildWaitMessageSubScreenShown;
 
 u32 StartBlendBrightnessFade(s32 kind, s32 screen, u32 plane, u16 frameCount);
 void CombineDispcntBits(int screen, u32 bits);
@@ -45,7 +45,7 @@ void func_ov004_02284b1c(void);
 void StartChildWaitMessageFadeIn(void) {
     StartBlendBrightnessFade(2, 0, 0x15, 8);
     CombineDispcntBits(0, 0x15);
-    if (gChildWaitMessageSubScreenShown.mUnk_00 != 0) {
+    if (gChildWaitMessageSubScreenShown.mSubScreenShown != 0) {
         StartBlendBrightnessFade(2, 1, 1, 8);
         CombineDispcntBits(1, 1);
     }
@@ -99,11 +99,11 @@ void func_ov004_02284bd8(void) {}
 void func_ov004_02284bdc(void) {
     switch (func_ov004_0227d4c8()) {
         case 1:
-            gChildWaitMessageSubScreenShown.mUnk_01 = 1;
+            gChildWaitMessageSubScreenShown.mShowNext = 1;
             StartSoundSeq(6);
             break;
         case 0:
-            gChildWaitMessageSubScreenShown.mUnk_01 = 0;
+            gChildWaitMessageSubScreenShown.mShowNext = 0;
             StartSoundSeq(7);
             break;
         default:
@@ -123,7 +123,7 @@ void func_ov004_02284c54(void) {
         return;
     }
     func_ov004_0227d498();
-    if (gChildWaitMessageSubScreenShown.mUnk_01 == 0) {
+    if (gChildWaitMessageSubScreenShown.mShowNext == 0) {
         StartBlendBrightnessFade(3, 1, 1, 8);
     }
     StartBlendBrightnessFade(3, 0, 0x15, 8);
@@ -148,12 +148,12 @@ void func_ov004_02284cb8(void) {
         return;
     }
     func_ov004_02296e60(0);
-    if (gChildWaitMessageSubScreenShown.mUnk_01 == 0) {
+    if (gChildWaitMessageSubScreenShown.mShowNext == 0) {
         HideSubScreenMessage();
         ClearDispcntBits(1, 1);
     }
     ClearDispcntBits(0, 0x15);
-    if (gChildWaitMessageSubScreenShown.mUnk_01 == 0) {
+    if (gChildWaitMessageSubScreenShown.mShowNext == 0) {
         func_ov004_02281b6c(0, 1);
         func_ov004_02281b5c(func_ov004_022836f8);
         return;

@@ -27,7 +27,7 @@ void func_ov004_0226ee18(const u8 *a0, u8 *a1) {
         a1[v5 + 3] ^= a0[v5 + 13];
     }
     for (v6 = 0; v6 < 13; v6++) {
-        a1[v6] ^= data_ov004_022b0178.mUnk_04[v6];
+        a1[v6] ^= data_ov004_022b0178.mUsbWepFirstXorKey[v6];
     }
     MI_CpuCopy8(a1, v1, 13);
     v7 = 0;
@@ -39,7 +39,7 @@ void func_ov004_0226ee18(const u8 *a0, u8 *a1) {
         v3++;
     }
     for (v8 = 0; v8 < 13; v8++) {
-        a1[v8] ^= data_ov004_022b0178.mUnk_0c[v8];
+        a1[v8] ^= data_ov004_022b0178.mUsbWepSecondXorKey[v8];
     }
     for (v9 = 0; v9 < 13; v9++) {
         u8 v11 = a1[v9];

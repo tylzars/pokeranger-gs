@@ -101,9 +101,9 @@ void CEnvEffectRuinThunderFilter::func_v27() {
             break;
         case 2:
             if (func_02030e3c(&a0->mUnk_130, 0) == 1) {
-                v4 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
+                v4 = data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement;
                 v5 = (u16) ((v4 >> 0x10) * 0x20 >> 0x10);
-                data_020c20bc.mUnk_00 = v4;
+                data_020c20bc.mValue = v4;
                 if (v5 == 0x19) {
                     a0->mUnk_e8 = 1;
                 } else {

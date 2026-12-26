@@ -99,17 +99,17 @@ void func_ov004_02291188(TaskEntry *a0, void *a1) {
     s32 b0;
     s32 v2;
 
-    GetOamRangeEntryPosition(gMenuPairScreenMap.mUnk_04->mUnk_00[1], 0, &v1, &b0);
+    GetOamRangeEntryPosition(gMenuPairScreenMap.mPairObjects->mObjects[1], 0, &v1, &b0);
     v1 += 8;
     if (v1 < 0x50 || v1 > 0x100) {
         for (v2 = 1; v2 < 5; v2++) {
-            func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+            func_ov004_02296274(gMenuPairScreenMap.mPairObjects->mObjects[v2], -1, v1, data_ov004_022afdc2[v2][1]);
         }
         return;
     }
     v1 = 0x50;
     for (v2 = 1; v2 < 5; v2++) {
-        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+        func_ov004_02296274(gMenuPairScreenMap.mPairObjects->mObjects[v2], -1, v1, data_ov004_022afdc2[v2][1]);
     }
     func_ov004_02298954(a0, func_ov004_0229126c);
 }
@@ -119,17 +119,17 @@ void func_ov004_0229126c(TaskEntry *a0, void *a1) {
     s32 b0;
     s32 v2;
 
-    GetOamRangeEntryPosition(gMenuPairScreenMap.mUnk_04->mUnk_00[2], 0, &v1, &b0);
+    GetOamRangeEntryPosition(gMenuPairScreenMap.mPairObjects->mObjects[2], 0, &v1, &b0);
     v1 += 8;
     if (v1 < 0x68 || v1 > 0x100) {
         for (v2 = 2; v2 < 5; v2++) {
-            func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+            func_ov004_02296274(gMenuPairScreenMap.mPairObjects->mObjects[v2], -1, v1, data_ov004_022afdc2[v2][1]);
         }
         return;
     }
     v1 = 0x68;
     for (v2 = 2; v2 < 5; v2++) {
-        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+        func_ov004_02296274(gMenuPairScreenMap.mPairObjects->mObjects[v2], -1, v1, data_ov004_022afdc2[v2][1]);
     }
     func_ov004_02298954(a0, func_ov004_02291350);
 }
@@ -139,17 +139,17 @@ void func_ov004_02291350(TaskEntry *a0, void *a1) {
     s32 b0;
     s32 v2;
 
-    GetOamRangeEntryPosition(gMenuPairScreenMap.mUnk_04->mUnk_00[3], 0, &v1, &b0);
+    GetOamRangeEntryPosition(gMenuPairScreenMap.mPairObjects->mObjects[3], 0, &v1, &b0);
     v1 += 8;
     if (v1 < 0x98 || v1 > 0x100) {
         for (v2 = 3; v2 < 5; v2++) {
-            func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+            func_ov004_02296274(gMenuPairScreenMap.mPairObjects->mObjects[v2], -1, v1, data_ov004_022afdc2[v2][1]);
         }
         return;
     }
     v1 = 0x98;
     for (v2 = 3; v2 < 5; v2++) {
-        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+        func_ov004_02296274(gMenuPairScreenMap.mPairObjects->mObjects[v2], -1, v1, data_ov004_022afdc2[v2][1]);
     }
     func_ov004_02298954(a0, func_ov004_02291434);
 }
@@ -159,14 +159,14 @@ void func_ov004_02291434(TaskEntry *a0, void *a1) {
     s32 v1;
     s32 b0;
 
-    GetOamRangeEntryPosition(gMenuPairScreenMap.mUnk_04->mUnk_00[4], 0, &v1, &b0);
+    GetOamRangeEntryPosition(gMenuPairScreenMap.mPairObjects->mObjects[4], 0, &v1, &b0);
     v1 += 8;
     if (v1 < 0xb0 || v1 > 0x100) {
-        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[4], -1, v1, 0x21);
+        func_ov004_02296274(gMenuPairScreenMap.mPairObjects->mObjects[4], -1, v1, 0x21);
         return;
     }
     {
-        OamRange *v2 = gMenuPairScreenMap.mUnk_04->mUnk_00[4];
+        OamRange *v2 = gMenuPairScreenMap.mPairObjects->mObjects[4];
         v1 = 0xb0;
         func_ov004_02296274(v2, -1, v1, 0x21);
     }
@@ -175,12 +175,12 @@ void func_ov004_02291434(TaskEntry *a0, void *a1) {
 
 void func_ov004_022914d4(TaskEntry *a0, void *a1) {
     func_ov004_0229895c(0, a0);
-    gMenuPairScreenMap.mUnk_04->mUnk_14 = 0;
+    gMenuPairScreenMap.mPairObjects->mTask = 0;
 }
 
 void StartMenuPairObjectsSlideOut(void) {
-    gMenuPairScreenMap.mUnk_04->mUnk_18 = 1;
-    gMenuPairScreenMap.mUnk_04->mUnk_14 = func_ov004_022988b4(0, func_ov004_02291624, NULL, 0x78);
+    gMenuPairScreenMap.mPairObjects->mSlidingOut = 1;
+    gMenuPairScreenMap.mPairObjects->mTask = func_ov004_022988b4(0, func_ov004_02291624, NULL, 0x78);
 }
 
 void func_ov004_0229153c(s32 a0) {
@@ -188,17 +188,17 @@ void func_ov004_0229153c(s32 a0) {
 
     for (v1 = 0; v1 < 5; v1 += 2) {
         func_ov004_0229644c(1, data_ov004_022afda4[a0][v1],
-                            GetOamRangeEntry(gMenuPairScreenMap.mUnk_04->mUnk_00[v1], 0));
-        func_ov004_02296364(gMenuPairScreenMap.mUnk_04->mUnk_00[v1], -1, 0);
-        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v1], -1, data_ov004_022afdc2[v1][0],
+                            GetOamRangeEntry(gMenuPairScreenMap.mPairObjects->mObjects[v1], 0));
+        func_ov004_02296364(gMenuPairScreenMap.mPairObjects->mObjects[v1], -1, 0);
+        func_ov004_02296274(gMenuPairScreenMap.mPairObjects->mObjects[v1], -1, data_ov004_022afdc2[v1][0],
                             data_ov004_022afdc2[v1][1]);
-        func_ov004_022961f4(gMenuPairScreenMap.mUnk_04->mUnk_00[v1], -1, 0, data_ov004_022afdb3[a0][v1]);
+        func_ov004_022961f4(gMenuPairScreenMap.mPairObjects->mObjects[v1], -1, 0, data_ov004_022afdb3[a0][v1]);
     }
     LoadMenuPairScreenMap(a0);
 }
 
 BOOL IsMenuPairObjectsSliding(void) {
-    return gMenuPairScreenMap.mUnk_04->mUnk_14 != 0;
+    return gMenuPairScreenMap.mPairObjects->mTask != 0;
 }
 
 // non-matching: sched
@@ -206,14 +206,14 @@ void func_ov004_02291624(TaskEntry *a0, void *a1) {
     s32 v1;
     s32 b0;
 
-    GetOamRangeEntryPosition(gMenuPairScreenMap.mUnk_04->mUnk_00[4], 0, &v1, &b0);
+    GetOamRangeEntryPosition(gMenuPairScreenMap.mPairObjects->mObjects[4], 0, &v1, &b0);
     v1 -= 8;
     if (v1 > 0x98) {
-        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[4], -1, v1, 0x21);
+        func_ov004_02296274(gMenuPairScreenMap.mPairObjects->mObjects[4], -1, v1, 0x21);
         return;
     }
     {
-        OamRange *v2 = gMenuPairScreenMap.mUnk_04->mUnk_00[4];
+        OamRange *v2 = gMenuPairScreenMap.mPairObjects->mObjects[4];
         v1 = 0x98;
         func_ov004_02296274(v2, -1, v1, 0x21);
     }
@@ -225,17 +225,17 @@ void func_ov004_022916b8(TaskEntry *a0, void *a1) {
     s32 b0;
     s32 v2;
 
-    GetOamRangeEntryPosition(gMenuPairScreenMap.mUnk_04->mUnk_00[3], 0, &v1, &b0);
+    GetOamRangeEntryPosition(gMenuPairScreenMap.mPairObjects->mObjects[3], 0, &v1, &b0);
     v1 -= 8;
     if (v1 > 0x68) {
         for (v2 = 3; v2 < 5; v2++) {
-            func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+            func_ov004_02296274(gMenuPairScreenMap.mPairObjects->mObjects[v2], -1, v1, data_ov004_022afdc2[v2][1]);
         }
         return;
     }
     v1 = 0x68;
     for (v2 = 3; v2 < 5; v2++) {
-        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+        func_ov004_02296274(gMenuPairScreenMap.mPairObjects->mObjects[v2], -1, v1, data_ov004_022afdc2[v2][1]);
     }
     func_ov004_02298954(a0, func_ov004_02291794);
 }
@@ -245,17 +245,17 @@ void func_ov004_02291794(TaskEntry *a0, void *a1) {
     s32 b0;
     s32 v2;
 
-    GetOamRangeEntryPosition(gMenuPairScreenMap.mUnk_04->mUnk_00[2], 0, &v1, &b0);
+    GetOamRangeEntryPosition(gMenuPairScreenMap.mPairObjects->mObjects[2], 0, &v1, &b0);
     v1 -= 8;
     if (v1 > 0x50) {
         for (v2 = 2; v2 < 5; v2++) {
-            func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+            func_ov004_02296274(gMenuPairScreenMap.mPairObjects->mObjects[v2], -1, v1, data_ov004_022afdc2[v2][1]);
         }
         return;
     }
     v1 = 0x50;
     for (v2 = 2; v2 < 5; v2++) {
-        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+        func_ov004_02296274(gMenuPairScreenMap.mPairObjects->mObjects[v2], -1, v1, data_ov004_022afdc2[v2][1]);
     }
     func_ov004_02298954(a0, func_ov004_02291870);
 }
@@ -265,17 +265,17 @@ void func_ov004_02291870(TaskEntry *a0, void *a1) {
     s32 b0;
     s32 v2;
 
-    GetOamRangeEntryPosition(gMenuPairScreenMap.mUnk_04->mUnk_00[1], 0, &v1, &b0);
+    GetOamRangeEntryPosition(gMenuPairScreenMap.mPairObjects->mObjects[1], 0, &v1, &b0);
     v1 -= 8;
     if (v1 > 0x20) {
         for (v2 = 1; v2 < 5; v2++) {
-            func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+            func_ov004_02296274(gMenuPairScreenMap.mPairObjects->mObjects[v2], -1, v1, data_ov004_022afdc2[v2][1]);
         }
         return;
     }
     v1 = 0x20;
     for (v2 = 1; v2 < 5; v2++) {
-        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+        func_ov004_02296274(gMenuPairScreenMap.mPairObjects->mObjects[v2], -1, v1, data_ov004_022afdc2[v2][1]);
     }
     func_ov004_02298954(a0, func_ov004_0229194c);
 }
@@ -285,10 +285,10 @@ void func_ov004_0229194c(TaskEntry *a0, void *a1) {
     s32 b0;
     s32 v1;
 
-    GetOamRangeEntryPosition(gMenuPairScreenMap.mUnk_04->mUnk_00[0], 0, &b4, &b0);
+    GetOamRangeEntryPosition(gMenuPairScreenMap.mPairObjects->mObjects[0], 0, &b4, &b0);
     b4 -= 8;
     for (v1 = 0; v1 < 5; v1++) {
-        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v1], -1, b4, data_ov004_022afdc2[v1][1]);
+        func_ov004_02296274(gMenuPairScreenMap.mPairObjects->mObjects[v1], -1, b4, data_ov004_022afdc2[v1][1]);
     }
     if (b4 > 0x1d6) {
         return;
@@ -298,19 +298,19 @@ void func_ov004_0229194c(TaskEntry *a0, void *a1) {
     }
     func_ov004_0229895c(0, a0);
     for (v1 = 0; v1 < 5; v1++) {
-        func_ov004_022960bc(gMenuPairScreenMap.mUnk_04->mUnk_00[v1]);
+        func_ov004_022960bc(gMenuPairScreenMap.mPairObjects->mObjects[v1]);
     }
-    FreeExpHeapBlockAndClearPointer((void **) &gMenuPairScreenMap.mUnk_04);
+    FreeExpHeapBlockAndClearPointer((void **) &gMenuPairScreenMap.mPairObjects);
 }
 
 BOOL IsMenuPairObjectsNotSlidingOut(void) {
-    if (gMenuPairScreenMap.mUnk_04 == 0) {
+    if (gMenuPairScreenMap.mPairObjects == 0) {
         return 1;
     }
-    return gMenuPairScreenMap.mUnk_04->mUnk_18 == 0;
+    return gMenuPairScreenMap.mPairObjects->mSlidingOut == 0;
 }
 
-struct Unkov004_022f1a90 gMenuPairScreenMap;
+struct MenuPairState gMenuPairScreenMap;
 
 TaskEntry *func_ov004_022988b4(u32 a0, TaskCallback a1, void *a2, u32 a3);
 void func_ov004_0229895c(u32 a0, TaskEntry *a1);
@@ -323,13 +323,13 @@ char *gMenuPairScreenMapPaths[5] = {
 void *LoadFile(const u8 *path, u32 *outSize, s32 alignment);
 
 void LoadMenuPairScreenMap(u32 pathIndex) {
-    gMenuPairScreenMap.mUnk_00 = LoadFile(BuildFilePathWithLanguage(gMenuPairScreenMapPaths[pathIndex]), NULL, 4);
+    gMenuPairScreenMap.mScreenMap = LoadFile(BuildFilePathWithLanguage(gMenuPairScreenMapPaths[pathIndex]), NULL, 4);
     func_ov004_022988b4(1, AdvanceUploadMenuPairScreenMap, NULL, 0x78);
 }
 
 void AdvanceUploadMenuPairScreenMap(TaskEntry *task, void *arg) {
-    DC_FlushRange(gMenuPairScreenMap.mUnk_00, (0x00000600u));
-    func_020758c8(gMenuPairScreenMap.mUnk_00, 0, (0x00000600u));
-    DeleteLoadedFile(gMenuPairScreenMap.mUnk_00);
+    DC_FlushRange(gMenuPairScreenMap.mScreenMap, (0x00000600u));
+    func_020758c8(gMenuPairScreenMap.mScreenMap, 0, (0x00000600u));
+    DeleteLoadedFile(gMenuPairScreenMap.mScreenMap);
     func_ov004_0229895c(1, task);
 }

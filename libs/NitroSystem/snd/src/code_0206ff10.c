@@ -4,10 +4,10 @@
 #include "code_0206ff10.h"
 
 struct Unk02068134_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
+    /* 00 */ s32 mHead;
+    /* 04 */ s32 mTail;
+    /* 08 */ u16 mCount;
+    /* 0a */ u16 mLinkOffset;
 };
 
 struct Unk0206ff10 {

@@ -25,11 +25,11 @@ void func_02069f6c(NNSG2dCellDataBank *a0) {
         v6->mPCellTransferDataArray = OFFSET_PTR(NNSG2dCellVramTransferData, v6->mPCellTransferDataArray, (u32) v6);
         a0->mPVramTransferData = v6;
     }
-    v7 = (struct Unk02069f6cB *) a0->mUnk_14;
+    v7 = (struct Unk02069f6cB *) a0->mExtendedData;
     if (v7 == 0) {
         return;
     }
     v8 = OFFSET_PTR(struct Unk02069f6cB, v7, (u32) a0);
-    a0->mUnk_14 = (u32) v8;
+    a0->mExtendedData = (u32) v8;
     func_02069ef8(v8);
 }

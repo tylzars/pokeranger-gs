@@ -407,7 +407,7 @@ s32 Unkov003_0211644c::func_ov003_0211644c(s32 a1, Unkov003_0211644cB *a2) {
                 break;
             }
         case 3:
-            v2 = ((UnkStruct_02065970 *) mUnk_2c)->func_02065a80(0xfffff);
+            v2 = ((ScriptRunner *) mUnk_2c)->func_02065a80(0xfffff);
             mUnk_250 = v2;
             if (v2 == 2) {
                 mUnk_14 = 2;

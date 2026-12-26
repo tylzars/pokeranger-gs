@@ -178,12 +178,12 @@ void CEnvEffMassEmitter::func_v20() {
 
 // data_020c20bc_inline with the range taken as s32 and narrowed after the draw
 static inline u16 func_020374e8_inline(s32 a0) {
-    data_020c20bc.mUnk_00 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
+    data_020c20bc.mValue = data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement;
     u16 max = a0;
     if (max == 0) {
-        return data_020c20bc.mUnk_00 >> 16;
+        return data_020c20bc.mValue >> 16;
     }
-    return (data_020c20bc.mUnk_00 >> 16) * max >> 16;
+    return (data_020c20bc.mValue >> 16) * max >> 16;
 }
 
 void CEnvEffMassEmitter::func_020374e8(struct Unk020374e8B *a1) {

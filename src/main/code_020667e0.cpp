@@ -12,7 +12,7 @@ u8 data_020a97f0[3] = "%s";
 
 s32 func_020667e0(void *a0, struct Unk02021700B *a1, void *a2) {
     const s8 *v2 = (const s8 *) a2;
-    Unk020652dcB b0(v2);
+    ScriptNameWords b0(v2);
     s32 v1;
 
     v1 = func_020652dc((struct Unk02065228 *) a1, v2);
@@ -41,7 +41,7 @@ s32 func_02066db4(struct Unk02066778 *a0, s32 a1, s32 a2, s32 a3) {
 
 s32 func_02066e08(u8 *a0, struct Unk02021700B *a1, void *a2, s32 a3) {
     const s8 *v2 = (const s8 *) a2;
-    Unk020652dcB b0(v2);
+    ScriptNameWords b0(v2);
     s32 v1;
 
     v1 = func_020652dc((struct Unk02065228 *) a1, v2);
@@ -60,32 +60,32 @@ s32 func_020673e8(s32 *a0, s32 a1, s32 a2, s32 a3) {
     return 0;
 }
 
-s32 func_02067404(struct Unk02067730 *a0) {
-    func_02065120(a0->mUnk_00, (struct Unk0206741cB *) a0->mUnk_04);
+s32 func_02067404(struct MulFixedArgs *a0) {
+    func_02065120(a0->mFirstFactor, (struct Unk0206741cB *) a0->mSecondFactor);
     return 0;
 }
 
-s32 func_0206741c(struct Unk0206741c *a0) {
+s32 func_0206741c(struct ScriptPrintArgs *a0) {
     char *v1;
     struct Unk0206741cB *v2;
 
-    v1 = a0->mUnk_00;
-    v2 = &a0->mUnk_04;
+    v1 = a0->mFormat;
+    v2 = &a0->mArgs;
     func_02065120(v1, v2);
     return 0;
 }
 
-s32 func_02067434(struct Unk02067730 *a0) {
+s32 func_02067434(struct MulFixedArgs *a0) {
     s32 v1;
     s32 v2;
 
-    v1 = (s32) (a0->mUnk_00);
-    v2 = (s32) a0->mUnk_04;
+    v1 = (s32) (a0->mFirstFactor);
+    v2 = (s32) a0->mSecondFactor;
     return FX_Mul(v1, v2);
 }
 
-void func_02067454(struct Unk02067730 *a0) {
-    func_0207233c((s32) a0->mUnk_00, (s32) a0->mUnk_04);
+void func_02067454(struct MulFixedArgs *a0) {
+    func_0207233c((s32) a0->mFirstFactor, (s32) a0->mSecondFactor);
 }
 
 s32 func_02067468(s32 *a0) {

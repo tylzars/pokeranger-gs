@@ -37,8 +37,8 @@ const struct Unk02096e1c data_02096e1c[20] = {
     {0, 0, 0, 0, {0}, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
 
 static inline u16 func_0202815c_inline(u32 a0) {
-    data_020c20bc.mUnk_00 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-    return (data_020c20bc.mUnk_00 >> 16) * a0 >> 16;
+    data_020c20bc.mValue = data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement;
+    return (data_020c20bc.mValue >> 16) * a0 >> 16;
 }
 
 s32 UnkStruct_020287f4::func_0202815c(s32 a1, s32 a2, s32 a3) {

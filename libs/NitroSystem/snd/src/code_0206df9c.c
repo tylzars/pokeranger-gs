@@ -78,7 +78,7 @@ StrmInfo *func_0206e12c(s32 a0) {
     NNSSndArc *a = sCurrent;
     Unk0206e258 *t;
 
-    t = func_0205d034_inline(a->mInfo, a->mInfo->mUnk_24);
+    t = func_0205d034_inline(a->mInfo, a->mInfo->mStrmInfoOffset);
     if (t == 0) {
         return 0;
     }
@@ -112,7 +112,7 @@ void *func_0206e1f4(s32 a0) {
     NNSSndArc *v1 = sCurrent;
     Unk0206e1f4 *v2;
 
-    v2 = func_0205d034_inline(v1->mInfo, v1->mInfo->mUnk_20);
+    v2 = func_0205d034_inline(v1->mInfo, v1->mInfo->mStrmPlayerInfoOffset);
     if (v2 == 0) {
         return 0;
     }

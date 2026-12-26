@@ -13,9 +13,9 @@ extern "C" {
 #endif
 
 struct Unk022a0224Z {
-    /* 0 */ SOCLSocket *mUnk_00;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
+    /* 0 */ SOCLSocket *mSocket;
+    /* 4 */ s16 mEvents;
+    /* 6 */ s16 mReturnedEvents;
 };
 
 s32 func_022a0224(struct Unk022a0224Z *a0, u32 a1, s64 a2);

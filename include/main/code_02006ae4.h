@@ -21,7 +21,7 @@ struct Unk02096b44B;
 
 struct Unk02006c4c {
     union {
-        /* 0 */ s32 mUnk_00;
+        /* 0 */ s32 mAttr01;
         struct {
             u32 mUnk_00_0 : 8;  // y
             u32 mUnk_00_8 : 6;
@@ -31,7 +31,7 @@ struct Unk02006c4c {
             u32 mUnk_00_30 : 2; // size
         };
     };
-    /* 4 */ u16 mUnk_04;
+    /* 4 */ u16 mAttr23;
     /* 6 */ u8 pad_06[0x2];
 };
 

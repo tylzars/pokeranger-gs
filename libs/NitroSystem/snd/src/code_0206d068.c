@@ -57,10 +57,10 @@ void *NNSi_SndPlayerAllocHeap(s32 index, NNSSndSeqPlayer *seq) {
         return 0;
     }
     NNS_FndRemoveListObject(&g->mHeapList, p);
-    p->mUnk_0c = seq;
+    p->mPlayer = seq;
     seq->mHeap = p;
-    func_0206e4e4(p->mUnk_08);
-    return p->mUnk_08;
+    func_0206e4e4(p->mHeap);
+    return p->mHeap;
 }
 
 void InitPlayer(NNSSndSeqPlayer *seq) {

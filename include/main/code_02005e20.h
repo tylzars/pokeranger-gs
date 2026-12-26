@@ -64,14 +64,14 @@ struct Unk0200747c {
 };
 
 struct Unk0200747cB {
-    /* 0 */ Unk0206af0cC *mUnk_00;
+    /* 0 */ NNSG2dCharCanvas *mUnk_00;
     /* 4 */ NNSG2dFont *mUnk_04;
     /* 8 */ s32 mUnk_08;
     /* c */ s32 mUnk_0c;
 };
 
 struct Unk0200696cB {
-    /* 00 */ Unk0206af0cC mUnk_00;
+    /* 00 */ NNSG2dCharCanvas mUnk_00;
     /* 18 */ struct Unk0200747cB mUnk_18;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;

@@ -3,7 +3,7 @@
 #include "types.h"
 #include "print_memory_multibyte_write.h"
 
-struct Unk02065228B;
+struct ScriptFunction;
 
 struct Unk01ff8050B;
 struct Unk02064210Y;
@@ -21,10 +21,10 @@ struct Unk02064ac0Z;
 struct Unk02064af0Z;
 struct Unk02064bf4Z;
 struct Unk02064ca4Z;
-struct Unk02064f7cZ;
+struct PrintOutputState;
 struct Unk02064fccB;
 struct Unk02065160;
-struct Unk020652dcB;
+struct ScriptNameWords;
 struct Unk0206741cB;
 struct Unk020c1c74;
 struct Unk020c1ca8;
@@ -142,12 +142,12 @@ struct Unk02064ca4Z {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unk02064f7cZ {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ FILE *mUnk_04;
+struct PrintOutputState {
+    /* 00 */ u8 *mBufferPos;
+    /* 04 */ FILE *mFile;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 (*mUnk_10)(...);
+    /* 10 */ s32 (*mCallback)(...);
 };
 
 struct Unk02064fccB {
@@ -162,16 +162,16 @@ struct Unk02065160 {
 
 struct Unk02065228 {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk02065228B *mUnk_04;
-    /* 08 */ struct Unk02065228B *mUnk_08;
+    /* 04 */ struct ScriptFunction *mFunctions;
+    /* 08 */ struct ScriptFunction *mImports;
     /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ struct Unk02065228 *mUnk_10;
+    /* 10 */ struct Unk02065228 *mNext;
 };
 
-struct Unk02065228B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+struct ScriptFunction {
+    /* 0 */ s32 mFirstNameWord;
+    /* 4 */ s32 mSecondNameWord;
+    /* 8 */ s32 mCode;
 };
 
 struct Unk0206741cB {
@@ -217,7 +217,7 @@ struct Unk02064f0cZ {
 extern u8 data_020a9584[];
 extern s8 data_020a9588[];
 extern void (*data_020a96b0[80])(void);
-extern struct Unk02064f7cZ data_020c1ca8;
+extern struct PrintOutputState data_020c1ca8;
 extern u8 data_020c1cbc[];
 extern struct Unk020c20c8 data_020c20c8;
 
@@ -276,9 +276,9 @@ void func_0206512c(void);
 void func_0206515c(void);
 s32 func_02065160(struct Unk02065160 *a0, u32 a1);
 void func_02065204(void);
-struct Unk02065228B *func_02065228(struct Unk02065228 *a0, struct Unk020652dcB *a1);
+struct ScriptFunction *func_02065228(struct Unk02065228 *a0, struct ScriptNameWords *a1);
 
-struct Unk02065228B *func_02065288(Unk020652dcB *a0, struct Unk02065228 **a1);
+struct ScriptFunction *func_02065288(ScriptNameWords *a0, struct Unk02065228 **a1);
 void func_020651c8(s32 *a0, s32 a1);
 s32 func_020646d4(struct Unk020646d4 *a0);
 s32 func_02064728(struct Unk02064728 *a0);
@@ -300,51 +300,51 @@ struct Unk020659f4A {
 
 struct Unk02065a80B {
     /* 00 */ u8 pad_00[8];
-    /* 08 */ struct Unk020659f4 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 08 */ struct ScriptImport *mImports;
+    /* 0c */ s32 mData;
 };
 
-struct Unk020659f4 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ struct Unk02065a80B *mUnk_08;
-    /* c */ struct Unk020659f4A *mUnk_0c;
+struct ScriptImport {
+    /* 0 */ s32 mFirstNameWord;
+    /* 4 */ s32 mSecondNameWord;
+    /* 8 */ struct Unk02065a80B *mBlock;
+    /* c */ struct Unk020659f4A *mFunction;
 };
 
-class UnkStruct_02065970 {
+class ScriptRunner {
 public:
-    UnkStruct_02065970() {}
-    ~UnkStruct_02065970();
+    ScriptRunner() {}
+    ~ScriptRunner();
     void func_02065970();
-    struct Unk020659f4 *func_020659f4(s32 a);
+    struct ScriptImport *func_020659f4(s32 a);
     s32 func_02065a80(s32 a);
     s32 func_020667e0(void *a1, const char *a2);
 
     Unk02065970B *func_02065970_inline() {
-        mUnk_04 -= 2;
-        return (Unk02065970B *) mUnk_04;
+        mStackTop -= 2;
+        return (Unk02065970B *) mStackTop;
     }
 
     inline void func_02065a80_inline(s32 a) {
-        *mUnk_08++ = a;
+        *mCallStackTop++ = a;
     }
 
     inline void func_02065a80_inline2(s32 a) {
-        *--mUnk_04 = a;
+        *--mStackTop = a;
     }
 
-    /* 00 */ s32 *mUnk_00;
-    /* 04 */ s32 *mUnk_04;
-    /* 08 */ s32 *mUnk_08;
-    /* 0c */ s32 *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ struct Unk02065a80B *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 *mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 00 */ s32 *mCode;
+    /* 04 */ s32 *mStackTop;
+    /* 08 */ s32 *mCallStackTop;
+    /* 0c */ s32 *mFramePointer;
+    /* 10 */ s32 mResult;
+    /* 14 */ struct Unk02065a80B *mBlock;
+    /* 18 */ s32 mStackSize;
+    /* 1c */ s32 *mStack;
+    /* 20 */ s32 mWaitTimer;
 };
 
-class UnkStruct_02065970;
+class ScriptRunner;
 struct Unk01ff8050B;
 struct Unk02065940;
 struct Unk02065998Z;
@@ -398,21 +398,21 @@ static inline s32 func_020652dc_inline3(const s8 *&a0) {
     return v1;
 }
 
-struct Unk020652dcB {
-    Unk020652dcB(const s8 *a1) {
+struct ScriptNameWords {
+    ScriptNameWords(const s8 *a1) {
         func_020652dc_inline4(a1);
     }
 
     void func_020652dc_inline4(const s8 *a1) {
         s32 *v1;
 
-        v1 = &mUnk_00;
+        v1 = &mFirstWord;
         *v1++ = func_020652dc_inline3(a1);
         *v1 = func_020652dc_inline3(a1);
     }
 
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 0 */ s32 mFirstWord;
+    /* 4 */ s32 mSecondWord;
 };
 
 struct Unk0206588c {

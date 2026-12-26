@@ -57,7 +57,7 @@ typedef struct ThrowState {
     /* 00 */ const u8 *mTypeName;
     /* 04 */ u8 *mObject;
     /* 08 */ void (*mDestructor)(void *, s32);
-    /* 0c */ struct Unk02094020 *mCatchRecord;
+    /* 0c */ struct CatchRecord *mCatchRecord;
     /* 10 */ u32 mReturnAddress;
     /* 14 */ u8 *mStackPointer;
     /* 18 */ u8 *mFramePointer;

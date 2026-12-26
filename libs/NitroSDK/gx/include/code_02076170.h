@@ -13,14 +13,14 @@ s32 func_02076170(void);
 #endif
 
 struct Unk020c64dc {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 00 */ s32 mClearImageLoadBankMask;
+    /* 04 */ s32 mTextureLoadFirstBase;
+    /* 08 */ s32 mTexturePaletteLoadBase;
+    /* 0c */ s32 mTexturePaletteLoadBankMask;
+    /* 10 */ s32 mClearImageLoadBase;
+    /* 14 */ s32 mTextureLoadBankMask;
+    /* 18 */ s32 mTextureLoadSecondBase;
+    /* 1c */ s32 mTextureLoadFirstSize;
 };
 
 #ifdef __cplusplus

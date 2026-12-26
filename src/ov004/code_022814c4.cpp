@@ -122,7 +122,7 @@ void ReleaseValueRecordsRequest(s32 a0) {
 s32 func_ov004_02281624(void) {
     s32 v1;
 
-    if (func_ov004_02276b78((Unkov004_022814c4 *) data_ov004_022f19a4.mUnk_04) == 0) {
+    if (func_ov004_02276b78((ValueRecordsRequest *) data_ov004_022f19a4.mUnk_04) == 0) {
         data_ov004_022f19a4.mUnk_00 = 1;
         return 1;
     }

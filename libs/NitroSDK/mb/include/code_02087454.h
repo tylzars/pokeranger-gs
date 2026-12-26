@@ -39,7 +39,7 @@ typedef struct MBiCacheList {
 
 // The segment info a multiboot file is registered from: entry addresses, RAM ranges, auth code and mCacheList.
 typedef struct SegmentBuffer {
-    /* 000 */ u8 mUnk_000[0x20];
+    /* 000 */ u8 mRomHeader[0x20];
     /* 020 */ u32 mUnk_020;
     /* 024 */ u32 mMainEntryAddress;
     /* 028 */ u32 mMainRamRange[2];
