@@ -105,10 +105,6 @@ void CFieldTargetObjectStayRockExplosion::func_v49(CFieldContext *a1, s32 a2) {
     Unk020031ac *v3;
     struct UnkS32x3 sp0;
 
-    struct R6Pair {
-        s32 x;
-        s32 y;
-    };
     if (func_v38() != 0) {
         return;
     }
@@ -129,8 +125,8 @@ void CFieldTargetObjectStayRockExplosion::func_v49(CFieldContext *a1, s32 a2) {
     }
     func_v33(0xc);
     v3 = v1->func_v11();
-    R6Pair rp = *(R6Pair *) &v3->mUnk_00;
-    rp.x -= ((mUnk_840.mUnk_00 + (mUnk_840.mUnk_08 >> 1)));
-    rp.y -= ((mUnk_840.mUnk_04 + (mUnk_840.mUnk_0c >> 1)));
-    v1->func_v34(rp.x, rp.y, 0x14, mUnk_85c, 0x1e, 0x10);
+    Unk020031ac rp = *v3;
+    rp.mUnk_00 -= ((mUnk_840.mUnk_00 + (mUnk_840.mUnk_08 >> 1)));
+    rp.mUnk_04 -= ((mUnk_840.mUnk_04 + (mUnk_840.mUnk_0c >> 1)));
+    v1->func_v34(rp.mUnk_00, rp.mUnk_04, 0x14, mUnk_85c, 0x1e, 0x10);
 }

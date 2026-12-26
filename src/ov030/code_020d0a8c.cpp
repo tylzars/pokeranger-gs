@@ -873,9 +873,9 @@ void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
         ((UnkStruct_020139a0 *) ((s32) ((void *) this) + 0x1b1ac))->func_020139a0((Unk020031ac *) (b8), a4);
         func_ov030_020d1ecc(mUnk_1b1fc << 2);
         if (mUnk_1b200 != 0) {
-            struct Unk020fa76c *p = ((struct Unk020fa76c *) ((u8 *) this + 0x1afd8));
+            struct Unk020031ac *p = ((struct Unk020031ac *) ((u8 *) this + 0x1afd8));
             *(s32 *) b8 = *(s32 *) ((u8 *) this + 0x1afd8);
-            *(s32 *) (b8 + 4) = p->y;
+            *(s32 *) (b8 + 4) = p->mUnk_04;
             *(s32 *) ((u8 *) b8 + 4) =
                 (s32) (((s64) (mUnk_1b1fc << 0x12) << 0xc) / (s64) (mUnk_1b200 << 0xc)) + 0x38000;
             ((UnkStruct_020139a0 *) ((s32) ((void *) this) + 0x1afd4))->func_020139a0((Unk020031ac *) (b8), a4);

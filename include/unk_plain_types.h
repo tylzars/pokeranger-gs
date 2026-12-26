@@ -71,10 +71,6 @@ struct Unk020f4380 {
     s32 x, y, w, h;
 };
 
-struct Unk020fa76c {
-    s32 x, y;
-};
-
 struct UnkS16x2 {
     /* 0 */ s16 mUnk_00;
     /* 2 */ s16 mUnk_02;

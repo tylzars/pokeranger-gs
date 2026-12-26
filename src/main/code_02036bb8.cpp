@@ -190,9 +190,9 @@ void CEnvEffMassEmitter::func_v29() {
         q++;
         p->mUnk_10 = -(MUL_FIXED12_ROUNDED(mUnk_254[0], p->mUnk_58.mUnk_00.mUnk_0c) >> 12);
         p->mUnk_14 = -(MUL_FIXED12_ROUNDED(mUnk_268[0], p->mUnk_58.mUnk_00.mUnk_10) >> 12);
-        Unk020fa76c v = p->mUnk_38;
-        p->mUnk_08 = v.x >> 12;
-        p->mUnk_0c = v.y >> 12;
+        Unk020031ac v = p->mUnk_38;
+        p->mUnk_08 = v.mUnk_00 >> 12;
+        p->mUnk_0c = v.mUnk_04 >> 12;
         if (mUnk_f4 % mUnk_3d9 == 0) {
             p->mUnk_48.func_02031148();
         }
@@ -509,9 +509,9 @@ void CEnvEffMassEmitter::func_020374e8(struct Unk020374e8B *a1) {
     func_v27(0);
 }
 
-static inline void func_020379e0_inline(struct Unk02037244X *v3, Unk020fa76c p) {
-    v3->mUnk_08 = p.x >> 0xc;
-    v3->mUnk_0c = p.y >> 0xc;
+static inline void func_020379e0_inline(struct Unk02037244X *v3, Unk020031ac p) {
+    v3->mUnk_08 = p.mUnk_00 >> 0xc;
+    v3->mUnk_0c = p.mUnk_04 >> 0xc;
 }
 
 void CEnvEffMassEmitter::func_v27(s32 a1) {
@@ -549,9 +549,9 @@ void CEnvEffMassEmitter::func_v27(s32 a1) {
         v10 = FX_SinCosTable_[v6 + 1];
         v11 = (s32) (((s64) v9 * v10 + 0x800) >> 12);
         v5->mUnk_14 = v11;
-        Unk020fa76c p;
-        p.x = v5->mUnk_00 + v5->mUnk_10;
-        p.y = v5->mUnk_04 + v5->mUnk_14;
+        Unk020031ac p;
+        p.mUnk_00 = v5->mUnk_00 + v5->mUnk_10;
+        p.mUnk_04 = v5->mUnk_04 + v5->mUnk_14;
         v3->mUnk_38 = p;
         func_020379e0_inline(v3, v3->mUnk_38);
         mUnk_104[0]->func_02030fe4(&v3->mUnk_48);

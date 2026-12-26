@@ -722,16 +722,12 @@ s32 func_ov003_02102d48(Unk020031ac *a0) {
     s32 v2;
     CSkyContext *v7;
 
-    struct R6Pair {
-        s32 x;
-        s32 y;
-    };
     v1 = a0->mUnk_00 << 0xc;
     v2 = a0->mUnk_04 << 0xc;
     if (v1 < 0) {
-        R6Pair rp = *(R6Pair *) &data_020bd508.mUnk_04;
-        v1 = rp.x << 0xc;
-        v2 = rp.y << 0xc;
+        Unk020031ac rp = *(Unk020031ac *) &data_020bd508.mUnk_04;
+        v1 = rp.mUnk_00 << 0xc;
+        v2 = rp.mUnk_04 << 0xc;
     }
     v7 = data_ov003_02123148;
     v7->mUnk_2308.mUnk_00 = v1 - 0x8000;

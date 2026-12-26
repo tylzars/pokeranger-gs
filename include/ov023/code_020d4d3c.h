@@ -13,7 +13,7 @@ public:
     void func_ov023_020d5680();
     void func_ov023_020d57e8();
     void func_ov023_020d58a8();
-    void func_ov023_020d57e8_put(struct Unk020fa76c q);
+    void func_ov023_020d57e8_put(struct Unk020031ac q);
 
     /* 033c */ CActor mUnk_33c[22];
     /* 2b74 */ CActor mUnk_2b74;

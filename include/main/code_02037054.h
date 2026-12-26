@@ -29,7 +29,7 @@ struct Unk02037244X {
     /* 18 */ u8 pad_18[0x18];
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
-    /* 38 */ struct Unk020fa76c mUnk_38;
+    /* 38 */ struct Unk020031ac mUnk_38;
     /* 40 */ u8 pad_40[0x8];
     /* 48 */ struct Unk02030fe4 mUnk_48;
     /* 58 */ struct Unk020305c4B mUnk_58;

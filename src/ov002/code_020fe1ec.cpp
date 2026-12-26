@@ -545,12 +545,8 @@ s32 func_ov002_020feddc(s32 a0, Unk020031ac pos, s32 angle, s32 range, u32 sprea
 s32 CFieldPokemon::func_ov002_020ff014(s32 a1, s32 a2, u8 *a3, s32 a4) {
     Unk020031ac *v1;
 
-    struct R6Pair {
-        s32 x;
-        s32 y;
-    };
     v1 = func_v11();
-    R6Pair sp10 = *(R6Pair *) &v1->mUnk_00;
+    Unk020031ac sp10 = *v1;
     return func_ov002_020feddc((s32) this, *(Unk020031ac *) &sp10, mUnk_124, a1, a2, (Unk020031ac *) a3, a4);
 }
 

@@ -613,9 +613,9 @@ void CFieldPokemon::func_ov002_020fa5ac(s32 a1) {
     }
 }
 
-static inline void move020fa76c(CFieldPokemon *a0, const struct Unk020fa76c &a, const struct Unk020fa76c &b) {
-    a0->mUnk_854 = (b.x - a.x) / 0x20;
-    a0->mUnk_858 = (b.y - a.y) / 0x20;
+static inline void moveUnk020031ac(CFieldPokemon *a0, const struct Unk020031ac &a, const struct Unk020031ac &b) {
+    a0->mUnk_854 = (b.mUnk_00 - a.mUnk_00) / 0x20;
+    a0->mUnk_858 = (b.mUnk_04 - a.mUnk_04) / 0x20;
     a0->mUnk_844 = 1;
     a0->mUnk_848 = 0x20;
     a0->mUnk_f0.func_02013d90(0x14000, 0x20, 0);
@@ -625,8 +625,8 @@ static inline void move020fa76c(CFieldPokemon *a0, const struct Unk020fa76c &a, 
     a0->CActor::func_v5(2, 1);
 }
 void CFieldPokemon::func_ov002_020fa76c(s32 a1) {
-    struct Unk020fa76c cur = *(struct Unk020fa76c *) &mUnk_83c;
-    struct Unk020fa76c dst = *(struct Unk020fa76c *) &mUnk_b0.mUnk_04;
+    struct Unk020031ac cur = mUnk_83c;
+    struct Unk020031ac dst = mUnk_b0.mUnk_04;
 
     switch (mUnk_844) {
         default:
@@ -634,16 +634,16 @@ void CFieldPokemon::func_ov002_020fa76c(s32 a1) {
             mUnk_844 = 0;
             break;
         case 0:
-            if (cur.x == dst.x && cur.y == dst.y) {
+            if (cur.mUnk_00 == dst.mUnk_00 && cur.mUnk_04 == dst.mUnk_04) {
                 return;
             }
             mUnk_848 += a1;
             if (mUnk_848 < 0x1e) {
                 return;
             }
-            mUnk_84c.mUnk_00 = cur.x;
-            mUnk_84c.mUnk_04 = cur.y;
-            move020fa76c(this, cur, dst);
+            mUnk_84c.mUnk_00 = cur.mUnk_00;
+            mUnk_84c.mUnk_04 = cur.mUnk_04;
+            moveUnk020031ac(this, cur, dst);
             break;
         case 1:
             mUnk_848 -= a1;
@@ -654,10 +654,10 @@ void CFieldPokemon::func_ov002_020fa76c(s32 a1) {
                 return;
             }
             {
-                s32 dx = (mUnk_84c.mUnk_00 >> 0xc) - (dst.x >> 0xc);
-                s32 dy = (mUnk_84c.mUnk_04 >> 0xc) - (dst.y >> 0xc);
+                s32 dx = (mUnk_84c.mUnk_00 >> 0xc) - (dst.mUnk_00 >> 0xc);
+                s32 dy = (mUnk_84c.mUnk_04 >> 0xc) - (dst.mUnk_04 >> 0xc);
                 if (dx >= -1 && dx <= 1 && dy >= -1 && dy <= 1) {
-                    *(struct Unk020fa76c *) &mUnk_83c = dst;
+                    mUnk_83c = dst;
                     mUnk_844 = 0;
                     mUnk_7dc = mUnk_7dc & ~4;
                     CActor::func_v5(1, 0);
@@ -670,8 +670,8 @@ void CFieldPokemon::func_ov002_020fa76c(s32 a1) {
             break;
         case 2:
             if (mUnk_848 <= 0) {
-                if (mUnk_84c.mUnk_00 != dst.x || mUnk_84c.mUnk_04 != dst.y) {
-                    move020fa76c(this, cur, dst);
+                if (mUnk_84c.mUnk_00 != dst.mUnk_00 || mUnk_84c.mUnk_04 != dst.mUnk_04) {
+                    moveUnk020031ac(this, cur, dst);
                 } else {
                     mUnk_848 = 0xa;
                     mUnk_844 = 0;

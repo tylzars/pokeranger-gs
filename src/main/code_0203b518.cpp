@@ -321,13 +321,9 @@ void CEnvEffectEmitPrim::func_v10(struct Unk020031ac *a1, s32 a2) {
 
 s32 CEnvEffectEmitPrim::func_v2(s32 a1, struct Unk020031ac *a2) {
     Unk020031ac *p2 = a2;
-    struct R6Pair {
-        s32 x;
-        s32 y;
-    };
-    R6Pair rp = *(R6Pair *) &p2->mUnk_00;
-    mUnk_178 = rp.x >> 0xc;
-    mUnk_17a = rp.y >> 0xc;
+    Unk020031ac rp = *p2;
+    mUnk_178 = rp.mUnk_00 >> 0xc;
+    mUnk_17a = rp.mUnk_04 >> 0xc;
     mUnk_178 = mUnk_178 - 0x80;
     mUnk_17a = mUnk_17a - 0x60;
     CEnvEffectBase::func_v2(a1, p2);

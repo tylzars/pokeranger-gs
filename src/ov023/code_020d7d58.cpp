@@ -45,16 +45,12 @@
 void CWaterEnvEffect::func_v2(s32 a1) {
     struct Unk020031ac *v2;
 
-    struct R6Pair {
-        s32 x;
-        s32 y;
-    };
     if (func_ov023_020d5b18(0) == 1) {
         func_v7();
     } else {
         v2 = (func_v11());
-        R6Pair rp = *(R6Pair *) &v2->mUnk_00;
-        func_v9(rp.x, rp.y + mUnk_1f0);
+        Unk020031ac rp = *v2;
+        func_v9(rp.mUnk_00, rp.mUnk_04 + mUnk_1f0);
     }
     CActor::func_v2(a1);
 }

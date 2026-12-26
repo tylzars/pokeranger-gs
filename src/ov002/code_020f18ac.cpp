@@ -84,16 +84,13 @@ void CFieldTargetObjectPokeSwitch::func_v49(CFieldContext *a1, s32 a2) {
     func_ov002_020f1a90(a1);
 }
 
-struct P020f1a {
-    s32 x, y;
-};
 static inline s32 has020f1a(Unk02012f04_2 *p) {
     return p->mUnk_04 >= 0;
 }
-static inline void sub020f1a(P020f1a &p, CActor *a) {
-    P020f1a *q = (P020f1a *) a->func_v11();
-    p.x -= q->x;
-    p.y -= q->y;
+static inline void sub020f1a(Unk020031ac &p, CActor *a) {
+    Unk020031ac *q = a->func_v11();
+    p.mUnk_00 -= q->mUnk_00;
+    p.mUnk_04 -= q->mUnk_04;
 }
 void CFieldTargetObject::func_ov002_020f1a90(CFieldContext *a1) {
     if (func_v37() != 0) {
@@ -107,25 +104,25 @@ void CFieldTargetObject::func_ov002_020f1a90(CFieldContext *a1) {
         while (has020f1a(&sp18)) {
             CActor *v5 = sp18.func_02012f54();
             if (v5 && v5->mUnk_04_0 != 0) {
-                P020f1a p = *(P020f1a *) v5->func_v11();
+                Unk020031ac p = *v5->func_v11();
                 sub020f1a(p, this);
-                if (func_02003108(p.x, p.y) <= 0xc000) {
+                if (func_02003108(p.mUnk_00, p.mUnk_04) <= 0xc000) {
                     found = 1;
                     break;
                 }
             }
         }
     } else {
-        P020f1a p = *(P020f1a *) a1->func_v11(-1)->func_v11();
+        Unk020031ac p = *a1->func_v11(-1)->func_v11();
         sub020f1a(p, this);
-        if (func_02003108(p.x, p.y) <= 0xc000) {
+        if (func_02003108(p.mUnk_00, p.mUnk_04) <= 0xc000) {
             found = 1;
         } else {
             CActor *v5 = a1->func_v13(-1)->mUnk_04[0];
             if (v5 && v5->mUnk_04_0 != 0) {
-                P020f1a p2 = *(P020f1a *) v5->func_v11();
+                Unk020031ac p2 = *v5->func_v11();
                 sub020f1a(p2, this);
-                if (func_02003108(p2.x, p2.y) <= 0xc000) {
+                if (func_02003108(p2.mUnk_00, p2.mUnk_04) <= 0xc000) {
                     found = 1;
                 }
             }

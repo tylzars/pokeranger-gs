@@ -2019,22 +2019,18 @@ s32 CFieldTargetClearState::func_ov002_020df3ac() {
     Unk020031ac *v7;
     s32 v10;
 
-    struct R6Pair {
-        s32 x;
-        s32 y;
-    };
     v1 = mUnk_78[0];
     v2 = 0;
     v3 = v1->func_v11();
     v4 = mUnk_7ac;
     struct Unk020031ac w = *v3;
     v7 = v4->func_v11();
-    R6Pair rp = *(R6Pair *) &v7->mUnk_00;
+    Unk020031ac rp = *v7;
     v10 = w.mUnk_04;
-    if (w.mUnk_00 < rp.x) {
+    if (w.mUnk_00 < rp.mUnk_00) {
         v2 |= 1;
     }
-    if (v10 > rp.y) {
+    if (v10 > rp.mUnk_04) {
         v2 |= 2;
     }
     return v2;
