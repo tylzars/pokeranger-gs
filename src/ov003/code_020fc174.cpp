@@ -53,6 +53,8 @@
 #include "main/code_020596a0.h"
 #include "ov003/code_021198c8.h"
 
+Unkov003_020fbf78 data_ov003_021227ac;
+
 u8 data_ov003_0211c558[29] = "CaptureCheckReleaseState.cpp";
 
 static inline UnkStruct_020fc174 *func_ov003_020fc174_inline() {
