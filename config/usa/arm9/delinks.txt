@@ -360,8 +360,13 @@ src/main/code_0201a78c.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0201aa50.cpp:
-    .text       start:0x0201aa50 end:0x0201b7f8
-    .data       start:0x020a2de0 end:0x020a2e70
+    .text       start:0x0201aa50 end:0x0201ae68
+    .data       start:0x020a2de0 end:0x020a2e28
+
+// provisional: file name and boundaries
+src/main/code_0201ae68.cpp:
+    .text       start:0x0201ae68 end:0x0201b7f8
+    .data       start:0x020a2e28 end:0x020a2e70
 
 // provisional: file name and boundaries
 src/main/code_0201b7f8.cpp:
