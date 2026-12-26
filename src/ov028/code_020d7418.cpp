@@ -141,14 +141,13 @@ void func_ov028_020d76f0(struct Unkov028_020d76f0 *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 s32 CDemoLargeBmpMap::func_ov028_020d7720(s32 a1) {
-    struct Unkov028_020d5e64 *a0 = (struct Unkov028_020d5e64 *) this;
     struct Unk02003040B *b0;
 
-    if (a0->mUnk_e20c == 0) {
+    if (mUnk_e20c == 0) {
         return 0;
     }
     b0 = 0;
-    func_02003058(&b0, a0->mUnk_e20c);
+    func_02003058(&b0, (struct Unk02003040B *) mUnk_e20c);
     return func_02003094((struct Unk0201025c **) &b0, a1);
 }
 
