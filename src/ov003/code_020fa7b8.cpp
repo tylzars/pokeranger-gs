@@ -173,7 +173,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
                 a1->func_ov003_020d3d80(2);
                 return 1;
             }
-        } else if (func_ov003_020e4ecc(v2) != 0) {
+        } else if (func_ov003_020e4ecc((struct Unkov003_020e4d80Z **) v2) != 0) {
             a1->func_ov003_020d3d80(3);
             return 1;
         } else if (func_ov003_020d40cc(a1) == 0 && a1->mUnk_31 != 0 && (data_020b797c.mUnk_13c.mUnk_06 & 1) == 0) {

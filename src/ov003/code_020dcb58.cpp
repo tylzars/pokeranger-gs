@@ -1033,7 +1033,7 @@ s32 CCapturePlayer::func_ov003_020de9c0(s32 a1, s32 a2, s32 a3) {
         return v1;
     }
     a0->mUnk_96 = a0->mUnk_170.CLineBase::mUnk_08 != 0 ? 2 : 0;
-    if (func_ov003_020e4ecc((struct Unkov003_020e45d8 **) a0->mUnk_44c0) != 0) {
+    if (func_ov003_020e4ecc((struct Unkov003_020e4d80Z **) a0->mUnk_44c0) != 0) {
         if (a0->mUnk_96 == 2) {
             a0->mUnk_96 = 3;
             func_ov003_020dfa94(a0);

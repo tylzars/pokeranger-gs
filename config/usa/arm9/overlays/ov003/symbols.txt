@@ -501,7 +501,7 @@ _ZN17Unkov003_020e45d819func_ov003_020e4d6cEv kind:function(arm,size=0x14) addr:
 _Z19func_ov003_020e4d80PP18Unkov003_020e4d80Z kind:function(arm,size=0x30) addr:0x020e4d80
 _Z19func_ov003_020e4db0P17Unkov003_020e45d8 kind:function(arm,size=0x8c) addr:0x020e4db0
 _Z19func_ov003_020e4e3cP17Unkov003_020e45d8 kind:function(arm,size=0x90) addr:0x020e4e3c
-_Z19func_ov003_020e4eccPP17Unkov003_020e45d8 kind:function(arm,size=0x44) addr:0x020e4ecc
+_Z19func_ov003_020e4eccPP17Unkov003_020e4d80Z kind:function(arm,size=0x44) addr:0x020e4ecc
 _Z19func_ov003_020e4f10PP18Unkov003_020e4f10Z kind:function(arm,size=0x78) addr:0x020e4f10
 _Z19func_ov003_020e4f88PP18Unkov003_020e4f88Z kind:function(arm,size=0x78) addr:0x020e4f88
 _Z19func_ov003_020e50008UnkS32x6iiiii kind:function(arm,size=0x9c) addr:0x020e5000
@@ -2465,9 +2465,9 @@ data_ov003_0211e514 kind:bss(size=0x4) addr:0x0211e514
 @6272 kind:bss addr:0x0211e518 local
 data_ov003_0211e524 kind:bss(size=0x14) addr:0x0211e524
 data_ov003_0211e538 kind:bss addr:0x0211e538
-@6924 kind:bss(size=0xc) addr:0x0211e540 local
-@5895 kind:bss addr:0x0211e54c local
-data_ov003_0211e558 kind:bss addr:0x0211e558
+@6919 kind:bss(size=0xc) addr:0x0211e540 local
+@6107 kind:bss addr:0x0211e54c local
+data_ov003_0211e558 kind:bss(size=0x24) addr:0x0211e558
 data_ov003_0211e57c kind:bss addr:0x0211e57c
 @5962 kind:bss addr:0x0211e588 local
 @5961 kind:bss addr:0x0211e594 local

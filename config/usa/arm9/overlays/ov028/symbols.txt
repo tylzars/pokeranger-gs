@@ -480,16 +480,16 @@ _ZTV18CDemoContinueState kind:data(any) addr:0x020dd4f0
 _ZTI15CDemoErrorState kind:data(any) addr:0x020dd510
 _ZTS15CDemoErrorState kind:data(byte[18]) addr:0x020dd51c
 _ZTV15CDemoErrorState kind:data(any) addr:0x020dd530
-_ZTS9CDemoWave kind:data(any) addr:0x020dd550
+_ZTS9CDemoWave kind:data(byte[11]) addr:0x020dd550
 _ZTI9CDemoWave kind:data(any) addr:0x020dd55c
 _ZTV9CDemoWave kind:data(any) addr:0x020dd568
 _ZTI10CDemoCloud kind:data(any) addr:0x020dd588
-_ZTS10CDemoCloud kind:data(any) addr:0x020dd594
+_ZTS10CDemoCloud kind:data(byte[13]) addr:0x020dd594
 _ZTV10CDemoCloud kind:data(any) addr:0x020dd5a4
-_ZTS8CDemoSky kind:data(any) addr:0x020dd5c4
+_ZTS8CDemoSky kind:data(byte[10]) addr:0x020dd5c4
 _ZTI8CDemoSky kind:data(any) addr:0x020dd5d0
 _ZTV8CDemoSky kind:data(any) addr:0x020dd5dc
-@6831 kind:data(byte[10]) addr:0x020dd63c local
+@6841 kind:data(byte[10]) addr:0x020dd63c local
 _ZTI15CGameTitleScene kind:data(any) addr:0x020dd648
 __FUNCTION__$6354 kind:data(byte[13]) addr:0x020dd654 local
 _ZTS15CGameTitleScene kind:data(byte[18]) addr:0x020dd664
@@ -498,7 +498,7 @@ _ZTV15CGameTitleScene kind:data(any) addr:0x020dd678
 @6450 kind:data(byte[11]) addr:0x020dd6d0 local
 @6451 kind:data(byte[11]) addr:0x020dd6dc local
 data_ov028_020dd700 kind:bss addr:0x020dd700
-@6831 kind:bss addr:0x020dd704 local
+@6857 kind:bss addr:0x020dd704 local
 data_ov028_020dd710 kind:bss(size=0x694) addr:0x020dd710
 @6966 kind:bss addr:0x020ddda4 local
 data_ov028_020dddb0 kind:bss(size=0x18) addr:0x020dddb0

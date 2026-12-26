@@ -435,9 +435,9 @@ s32 func_ov003_020e4e3c(Unkov003_020e45d8 *a0) {
     return sp0[v7];
 }
 
-s32 func_ov003_020e4ecc(struct Unkov003_020e45d8 **a0) {
+s32 func_ov003_020e4ecc(struct Unkov003_020e4d80Z **a0) {
     s32 v1;
-    struct Unkov003_020e45d8 *v2;
+    struct Unkov003_020e4d80Z *v2;
     s32 v3;
 
     for (v1 = 0; v1 < 4; v1++) {

@@ -393,8 +393,6 @@ struct Unkov003_020e45d8 {
     /* 01c */ u8 mUnk_1c;
     /* 01d */ u8 pad_1d[0x3];
     /* 020 */ struct Unkov003_020e461c *mUnk_20;
-    /* 024 */ u8 pad_24[0x135];
-    /* 159 */ u8 mUnk_159;
 };
 
 extern struct Unkov003_0211de30 data_ov003_0211de30;
