@@ -192,7 +192,7 @@ public:
     void func_ov026_020d1674();
     void func_ov026_020d16d8();
     virtual ~CButtonStamper();
-    CButtonStamper *func_ov026_020d14a8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+    CButtonStamper(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 
     /* 04 */ void *mUnk_04;
     /* 08 */ s32 mUnk_08;

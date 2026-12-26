@@ -475,10 +475,7 @@ void CAnimatedTimeCounter::func_ov026_020d1478(s32 a1) {
     }
 }
 
-extern u8 data_ov026_020e62b0[];
-
-CButtonStamper *CButtonStamper::func_ov026_020d14a8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
-    *(void **) this = data_ov026_020e62b0;
+CButtonStamper::CButtonStamper(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     mUnk_04 = (void *) a1;
     mUnk_08 = a2;
     mUnk_0c = a3;
@@ -492,7 +489,6 @@ CButtonStamper *CButtonStamper::func_ov026_020d14a8(s32 a1, s32 a2, s32 a3, s32 
     mUnk_1c = ((UnkStruct_02016094 *) mUnk_04)->func_02017408(mUnk_08, mUnk_0c);
     mUnk_20 = ((UnkStruct_02016094 *) mUnk_04)->func_020174a8(mUnk_08, mUnk_0c);
     func_ov026_020d1674();
-    return this;
 }
 
 CButtonStamper::~CButtonStamper() {}

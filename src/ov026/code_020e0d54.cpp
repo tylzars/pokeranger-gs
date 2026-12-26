@@ -424,20 +424,13 @@ void CMultiPlayQuestResultScene::func_ov026_020e1dd0() {
     s32 v1;
     s32 v2;
     s32 v3;
-    CButtonStamper *v4;
 
     for (v1 = 0; v1 < 4; v1++) {
         v2 = mUnk_23ec;
         if (sel(v2, v1) != 0) {
             v3 = v2 == 6 ? 0x30 : 0x40;
             mUnk_10.func_02016d6c(0, v1 + 0x1d, 1);
-            v4 = ((CButtonStamper * (*) (...)) _Znwm)(0x34);
-            if (v4) {
-                v4 = v4
-                         ->func_ov026_020d14a8((s32) &mUnk_10, 0, v1 + 0x1d, 0xa,
-                                               0x3fc00000, v3, 0x38, 0);
-            }
-            mUnk_25d4 = v4;
+            mUnk_25d4 = new CButtonStamper((s32) &mUnk_10, 0, v1 + 0x1d, 0xa, 0x3fc00000, v3, 0x38, 0);
         } else {
             mUnk_10.func_02016d6c(0, v1 + 0x1d, 0);
         }
