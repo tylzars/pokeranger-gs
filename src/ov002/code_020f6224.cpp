@@ -20,20 +20,20 @@ void UnkStruct_020f6224::func_ov002_020f6248() {
     mUnk_0c.func_02002150();
 }
 
-s32 func_ov002_020f6258(struct UnkStruct_020f6224 *a0, CActorDataManage *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8,
+s32 UnkStruct_020f6224::func_ov002_020f6258(CActorDataManage *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8,
                         s32 a9, s32 a10) {
-    if (a0->mUnk_00 == 0) {
-        data_020aa2d4->func_v0(&a0->mUnk_0c, a2, 0, 1);
-        a0->mUnk_40 = a1;
-        a0->mUnk_04 = a3;
-        a0->mUnk_08 = a4;
-        a0->mUnk_00 = 1;
-        a0->mUnk_28 = a5;
-        a0->mUnk_2c = a6;
-        a0->mUnk_30 = a7;
-        a0->mUnk_34 = a8;
-        a0->mUnk_38 = a9;
-        a0->mUnk_3c = a10;
+    if (mUnk_00 == 0) {
+        data_020aa2d4->func_v0(&mUnk_0c, a2, 0, 1);
+        mUnk_40 = a1;
+        mUnk_04 = a3;
+        mUnk_08 = a4;
+        mUnk_00 = 1;
+        mUnk_28 = a5;
+        mUnk_2c = a6;
+        mUnk_30 = a7;
+        mUnk_34 = a8;
+        mUnk_38 = a9;
+        mUnk_3c = a10;
         return 1;
     }
     return 0;
@@ -76,29 +76,29 @@ CFieldActor::CFieldActor() {
     mUnk_7b5 = 0;
 }
 
-s32 func_ov002_020f62f8(struct UnkStruct_020f6224 *a0) {
+s32 UnkStruct_020f6224::func_ov002_020f62f8() {
     s32 v1;
     s32 v2;
     struct Unk0200ed34 *v3;
 
-    v1 = a0->mUnk_00;
+    v1 = mUnk_00;
     switch (v1) {
         case 1:
-            v2 = a0->mUnk_0c.mUnk_14 == 5;
+            v2 = mUnk_0c.mUnk_14 == 5;
             if (v2 != 0) {
-                a0->mUnk_24 =
-                    (Unk02010668 *) a0->mUnk_40->func_0200e688(&a0->mUnk_0c, a0->mUnk_04, a0->mUnk_08 | 0x10, a0->mUnk_28, a0->mUnk_2c,
-                                               a0->mUnk_30, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
-                a0->mUnk_0c.func_02002150();
-                a0->mUnk_00 = 2;
+                mUnk_24 =
+                    (Unk02010668 *) mUnk_40->func_0200e688(&mUnk_0c, mUnk_04, mUnk_08 | 0x10, mUnk_28, mUnk_2c,
+                                               mUnk_30, mUnk_34, mUnk_38, mUnk_3c);
+                mUnk_0c.func_02002150();
+                mUnk_00 = 2;
             }
             break;
         case 2:
-            v3 = (Unk0200ed34 *) a0->mUnk_24;
+            v3 = (Unk0200ed34 *) mUnk_24;
             if (v3 != 0) {
                 func_0200f35c(v3);
             }
-            a0->mUnk_00 = 0;
+            mUnk_00 = 0;
             return 1;
         case 0:
             break;

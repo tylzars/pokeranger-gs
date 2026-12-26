@@ -134,7 +134,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
     switch (mUnk_04) {
         case 0:
             mUnk_64 = a->func_ov002_020da32c();
-            if (func_ov002_020f6258(&mUnk_0c, &a->mUnk_1e34, c->mUnk_00 + 0x6b7, 3,
+            if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1e34, c->mUnk_00 + 0x6b7, 3,
                                     12, a->func_ov002_020da130(mUnk_64), a->func_ov002_020da178(), 0, 0, 0, 0)) {
                 data_020bd32c.func_0205c790(mUnk_50, 0x58010fff, -1);
                 BOOL e = data_020bd2ac.func_0204eff4() == 1000;
@@ -143,7 +143,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             mUnk_04 = 1;
             return;
         case 1: {
-            if (!func_ov002_020f62f8(&mUnk_0c)) {
+            if (!mUnk_0c.func_ov002_020f62f8()) {
                 return;
             }
             struct Unk02010668 *e = mUnk_0c.mUnk_24;
@@ -171,7 +171,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             a->func_v11(-1)->func_v5(0x100, 0);
             a->func_v11(-1)->func_02010968(0x4000);
             a->func_v11(-1)->mUnk_f0.mUnk_04 = 0x78000;
-            if (func_ov002_020f6258(&mUnk_0c, &a->mUnk_1ea4, c->mUnk_00 + 0x6b7, 1,
+            if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1ea4, c->mUnk_00 + 0x6b7, 1,
                                     5, 0, 0, 0, 0, 0, 0)) {
                 mUnk_04 = 3;
             }
@@ -205,7 +205,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             return;
         }
         case 3: {
-            if (!func_ov002_020f62f8(&mUnk_0c)) {
+            if (!mUnk_0c.func_ov002_020f62f8()) {
                 return;
             }
             mUnk_54 = mUnk_0c.mUnk_24;
@@ -244,14 +244,14 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (mUnk_70 == 0) {
                 mUnk_58->func_v6();
             }
-            if (func_ov002_020f6258(&mUnk_0c, &a->mUnk_1ea4, d->mUnk_00 + 0x6b7, 1,
+            if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1ea4, d->mUnk_00 + 0x6b7, 1,
                                     5, 0, 0, 0, 0, 0, 0)) {
                 mUnk_04 = 4;
             }
             return;
         }
         case 4: {
-            if (!func_ov002_020f62f8(&mUnk_0c)) {
+            if (!mUnk_0c.func_ov002_020f62f8()) {
                 return;
             }
             mUnk_5c = mUnk_0c.mUnk_24;

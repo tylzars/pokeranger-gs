@@ -226,7 +226,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             func_ov002_020e457c_inline(1);
             data_020b6468.SetupEffectTexture(0x7e, 1);
             func_ov002_020f6224(&mUnk_0c);
-            if (func_ov002_020f6258(&mUnk_0c, &a->mUnk_1ea4,
+            if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1ea4,
                                     mUnk_58->mUnk_1c->mUnk_00, 0x3b, 5, 0, 0, 0, 0, 0, 0) != 0) {
                 mUnk_04 = 3;
             }
@@ -234,7 +234,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             a->func_v11(-1)->func_02010968(0x4000);
             break;
         case 3:
-            if (func_ov002_020f62f8(&mUnk_0c) == 0) {
+            if (mUnk_0c.func_ov002_020f62f8() == 0) {
                 return;
             }
             mUnk_50 = mUnk_0c.mUnk_24;

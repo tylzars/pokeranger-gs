@@ -222,13 +222,13 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             break;
         case 2:
             ((s32(*)(...)) func_ov002_020f6224)(&mUnk_14);
-            if (func_ov002_020f6258(&mUnk_14, &a1->mUnk_1ea4,
+            if (mUnk_14.func_ov002_020f6258(&a1->mUnk_1ea4,
                                     mUnk_64->mUnk_1c->mUnk_00, 0x38, 5, 0, 0, 0, 0, 0, 0) != 0) {
                 mUnk_04 = 3;
             }
             break;
         case 3:
-            if (func_ov002_020f62f8(&mUnk_14) == 0) {
+            if (mUnk_14.func_ov002_020f62f8() == 0) {
                 return;
             }
             mUnk_58 = mUnk_14.mUnk_24;

@@ -387,7 +387,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         s32 c;
                         s32 d;
                         func_ov002_020e18b4_inline9(mUnk_d0[i], &d, &c);
-                        func_ov002_020f6258(&mUnk_04, &a1->mUnk_1e34, d, c, 12,
+                        mUnk_04.func_ov002_020f6258(&a1->mUnk_1e34, d, c, 12,
                                             a1->func_ov002_020da150(i), a1->func_ov002_020da180(i), 0, 0, 0, 0);
                         data_020bd32c.func_0205cd84(i, mUnk_d0[i], mUnk_118[i], mUnk_d8[i]);
                         mUnk_d0[i] = -1;
@@ -404,7 +404,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             s32 n = a1->func_ov002_020da32c();
                             Unk0205f25c *d = data_020bd37c.func_0205f25c(mUnk_120[i]);
                             s32 u = a1->func_ov002_020da130(n);
-                            func_ov002_020f6258(&mUnk_04, &a1->mUnk_1e34,
+                            mUnk_04.func_ov002_020f6258(&a1->mUnk_1e34,
                                                 d->mUnk_00 + 0x6b7, 3, 12, u, a1->func_ov002_020da178(), 0, 0, 0, 0);
                             data_020bd32c.func_0205c790(mUnk_120[i], mUnk_148[i], -1);
                             CFieldPokemon *s = (CFieldPokemon *) (struct Unk01ff8050B **) (&data_ov002_0212981c)
@@ -429,7 +429,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 if (!b) {
                     for (s32 i = 0; i < 16; i++) {
                         if (mUnk_48[i] != -1) {
-                            func_ov002_020f6258(&mUnk_04, &a1->mUnk_1ea4,
+                            mUnk_04.func_ov002_020f6258(&a1->mUnk_1ea4,
                                                 mUnk_48[i], mUnk_88[i], 5, 0, 0, 0, 0, 0, 0);
                             mUnk_48[i] = -1;
                             mUnk_88[i] = 0;
@@ -456,7 +456,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             return;
         }
         case 5: {
-            if (!func_ov002_020f62f8(&mUnk_04)) {
+            if (!mUnk_04.func_ov002_020f62f8()) {
                 return;
             }
             s32 k = mUnk_170;
