@@ -1,4 +1,5 @@
 #include "main/code_0200d218.h"
+#include "code_0206a008.h"
 #include "main/code_0200ce30.h"
 #include "main/code_0200d5ec.h"
 #include "main/code_0200d554.h"
@@ -49,7 +50,7 @@
 #include "code_020778d4.h"
 #include "g3_inlines.h"
 
-s32 CNCGRFile::func_0200d218(struct Unk0200d2f8 **a1) {
+s32 CNCGRFile::func_0200d218(NNSG2dCharacterData **a1) {
     s32 v1;
 
     v1 = (s32) FindPartByTag((NNSG2dBinaryFileHeader *) this, 0x43484152);
@@ -57,8 +58,8 @@ s32 CNCGRFile::func_0200d218(struct Unk0200d2f8 **a1) {
         *a1 = 0;
         return 0;
     }
-    func_0200d208((struct Unk0200d2f8 *) (v1 + 8));
-    *a1 = (struct Unk0200d2f8 *) (v1 + 8);
+    func_0200d208((NNSG2dCharacterData *) (v1 + 8));
+    *a1 = (NNSG2dCharacterData *) (v1 + 8);
     return 1;
 }
 
@@ -76,19 +77,19 @@ s32 CNCGRFile::func_v2() {
 }
 
 s32 CNCGRFile::func_0200d2e4() {
-    struct Unk0200d2f8 *v1;
+    NNSG2dCharacterData *v1;
 
     v1 = mUnk_18;
-    return v1 ? v1->mUnk_14 : 0;
+    return v1 ? (s32) v1->mRawData : 0;
 }
 
 s32 CNCGRFile::func_0200d2f8() {
-    struct Unk0200d2f8 *v1;
+    NNSG2dCharacterData *v1;
 
     v1 = mUnk_18;
-    return v1 ? v1->mUnk_10 : 0;
+    return v1 ? v1->mSzByte : 0;
 }
 
-void Unkov002_02113460U::func_0200d30c() {
-    mUnk_0c = (u16 *) ((s32) mUnk_0c + (s32) this);
+void func_0200d30c(NNSG2dPaletteData *a0) {
+    a0->mRawData = (void *) ((s32) a0->mRawData + (s32) a0);
 }

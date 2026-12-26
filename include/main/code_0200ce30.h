@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "code_0206a008.h"
 #include "main/code_0200d080.h"
 #include "code_020781a8.h"
 #include "main/code_0200da64.h"
@@ -14,7 +15,6 @@ class CDrawable;
 struct Unk0200cef8;
 struct Unk0200d01cB;
 struct Unk0200d080;
-struct Unk0200d2f8;
 class CNCGRFile;
 class CNCLRFile;
 class CNCERFile;
@@ -129,7 +129,7 @@ void func_0200d0a8(struct Unk0200d080 *a0);
 void func_0200d114(struct Unk020031ac *a0, struct Unk020031ac *a1, struct Unk020031ac *a2);
 void func_0200d140(struct Unk020031ac *a0, struct Unk020031ac *a1, struct Unk020031ac *a2);
 s32 func_0200d16c(struct Unk020031ac *a0, struct Unk020031ac *a1, s32 a2);
-void func_0200d208(struct Unk0200d2f8 *a0);
+void func_0200d208(NNSG2dCharacterData *a0);
 CNCGRFile *func_0200d254(CNCGRFile *a0);
 void *func_0200d27c(void *a0);
 CNCLRFile *func_0200d358(CNCLRFile *a0);

@@ -1,4 +1,5 @@
 #include "main/code_0200c14c.h"
+#include "code_0206a008.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02069548.h"
 #include "code_020697b0.h"
@@ -63,7 +64,7 @@ extern u8 data_020a2568[];
 
 void Unk020ab234::func_0200c8b0(s32 a1) {
     s32 v2;
-    struct Unkov002_02113460U sp4;
+    NNSG2dPaletteData sp4;
 
     GX_SetBankForTexPltt(a1);
     mUnk_0c.func_0200cd94(a1);
@@ -79,10 +80,10 @@ void Unk020ab234::func_0200c8b0(s32 a1) {
     func_0200113c(v2);
     mUnk_00 = mUnk_04;
     mUnk_08 = 1;
-    sp4.mUnk_04 = 0;
-    sp4.mUnk_00 = 3;
-    sp4.mUnk_0c = (u16 *) data_020a2568;
-    sp4.mUnk_08 = 0x20;
+    sp4.mExtendedPlt = 0;
+    sp4.mFmt = 3;
+    sp4.mRawData = data_020a2568;
+    sp4.mSzByte = 0x20;
     data_020ab224 = func_0200c9e4(&sp4, (s32) 1);
 }
 
@@ -122,7 +123,7 @@ static inline struct Unk0200c988B *func_0200c9e4_inline2(struct Unk020ab234 *a0)
     }
     return n;
 }
-struct Unkov002_02113460Y *Unk020ab234::func_0200c9e4(struct Unkov002_02113460U *a1, s32 a2) {
+struct Unkov002_02113460Y *Unk020ab234::func_0200c9e4(NNSG2dPaletteData *a1, s32 a2) {
     struct Unkov002_02113460Y *r = 0;
     if (a1 != 0) {
         for (struct Unk0200c988B *b = mUnk_00; b != 0; b = b->mUnk_600) {

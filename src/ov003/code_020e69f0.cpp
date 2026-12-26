@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "code_0206a008.h"
 #include "ov003/code_020e4864.h"
 #include "main/code_02000b98.h"
 #include "main/code_02008470.h"
@@ -90,7 +91,7 @@ struct Unkov003_020e69f0X {
     /* 004 */ struct Unkov003_020e69f0Z *mUnk_04;
     /* 008 */ struct Unkov002_02113460Y *mUnk_08;
     /* 00c */ s32 pad_0c[12];
-    /* 03c */ struct Unkov002_02113460U *mUnk_3c;
+    /* 03c */ NNSG2dPaletteData *mUnk_3c;
     /* 040 */ s32 pad_40[6];
     /* 058 */ s32 mUnk_58;
 };

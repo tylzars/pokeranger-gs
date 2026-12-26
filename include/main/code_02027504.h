@@ -13,7 +13,6 @@
 struct Unk02029a60;
 class UnkStruct_02029a00;
 struct Unk0200bbbcY;
-struct Unkov002_02113460U;
 class UnkStruct_020287f4;
 
 struct Unk020a3090 {

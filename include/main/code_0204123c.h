@@ -12,7 +12,6 @@ struct Unk0200bbbcY;
 struct Unk020417a4Z;
 class CFieldUpperMap;
 struct Unkov002_02111658D;
-struct Unkov002_02113460U;
 struct Unkov002_02113460Y;
 
 struct Unk020417a4Z {

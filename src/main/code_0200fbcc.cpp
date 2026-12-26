@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "code_0206a008.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02012fcc.h"
 #include "main/code_02000b98.h"
@@ -44,21 +45,7 @@ struct Unk0200fbcc {
     /* 28 */ u8 pad_28[0x8];
     /* 30 */ s32 mUnk_30;
     /* 34 */ u8 pad_34[0x4];
-    /* 38 */ struct Unk0200fbccE *mUnk_38;
-};
-
-struct Unk0200fbccE {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ struct Unk02069f44 *mUnk_10;
-};
-
-struct Unk02069f44 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mUnk_04;
+    /* 38 */ CActorG2dCell *mUnk_38;
 };
 
 struct Unk0200fbccF {
@@ -81,34 +68,34 @@ static inline void func_0200fbcc_inline(struct Unk0200fbccF *f, s32 value, s32 c
 }
 
 s32 func_0200fbcc(struct Unk0200fbcc *a0, struct Unk02003040B **a1, struct Unk0200ee10 *a2, s32 a3, s32 a4, s32 a5,
-                  s32 *a6, s32 *a7, struct Unk0200fbccE *a8, s32 a9) {
+                  s32 *a6, s32 *a7, CActorG2dCell *a8, s32 a9) {
     struct Unk0200f4a8X *entries = a2->mUnk_1c;
     s32 base = a2->mUnk_18;
     s32 size = 0;
     for (unsigned long i = 0; i < a2->mUnk_0a; i++) {
         if (a4 & entries[i].mUnk_00) {
-            size += entries[i].mUnk_08 * sizeof(struct Unk0200fbccE);
+            size += entries[i].mUnk_08 * sizeof(CActorG2dCell);
             size += func_02003094(a1, base + (s32) i);
         }
     }
     if (a8) {
         a0->mUnk_38 = a8;
     } else {
-        a0->mUnk_38 = (struct Unk0200fbccE *) func_020010ec(size, 4);
+        a0->mUnk_38 = (CActorG2dCell *) func_020010ec(size, 4);
         a0->mUnk_30 |= 1;
     }
     s32 n = 0;
-    struct Unk0200fbccE *cells = a0->mUnk_38;
+    CActorG2dCell *cells = a0->mUnk_38;
     for (unsigned long i = 0; i < a2->mUnk_0a; i++) {
         a7[i] = -1;
         if (a4 & entries[i].mUnk_00) {
-            struct Unk0200fbccE *cell = cells;
+            CActorG2dCell *cell = cells;
             cells = cells + entries[i].mUnk_08;
             s32 data = (s32) func_0201025c(a1, base + (s32) i);
             if (data != 0) {
                 u16 *bank;
                 ((struct Unk02010668 *) a0)->func_0200edb8((s32 *) data, (struct Unk0200bb78 **) cells);
-                UnpackCellBankFile((void *) cells, (NNSG2dCellDataBank **) &bank);
+                UnpackCellBankFile(cells, (NNSG2dCellDataBank **) &bank);
                 func_0200fbcc_inline(&a0->mUnk_24[n], a6[entries[n].mUnk_04], *bank, a3, (a5 & 0x40) != 0);
                 if (a5 & 0x40) {
                     a3 += *bank << 2;
@@ -116,12 +103,12 @@ s32 func_0200fbcc(struct Unk0200fbcc *a0, struct Unk02003040B **a1, struct Unk02
                     a3 += *bank << 3;
                 }
                 for (u32 j = 0; j < *bank; j++) {
-                    struct Unk02069f44 *data =
-                        (struct Unk02069f44 *) NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) bank, (u16) j);
+                    NNSG2dCellDataWithBR *data =
+                        NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) bank, (u16) j);
                     new (cell) CActorG2dCell(data);
                     cell++;
                 }
-                cells = (struct Unk0200fbccE *) ((u8 *) cells + func_02003094(a1, base + (s32) i));
+                cells = (CActorG2dCell *) ((u8 *) cells + func_02003094(a1, base + (s32) i));
                 a7[i] = n;
                 n++;
             }
@@ -349,7 +336,7 @@ void func_0201029c(s32 *a0) {
     *a0 = 0;
 }
 
-void func_020102c8(struct Unk0200f478 *a0, struct Unkov002_02113460U *a1) {
+void func_020102c8(struct Unk0200f478 *a0, NNSG2dPaletteData *a1) {
     a0->mUnk_00 = data_020ab234.func_0200c9e4(a1, (s32) 0);
 }
 

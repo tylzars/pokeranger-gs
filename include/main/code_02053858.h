@@ -4,6 +4,8 @@
 #include "main/code_02052d68.h"
 #include "types.h"
 
+struct Unk02055da8C;
+
 class UnkStruct_02053858 : public CActorEffect {
 public:
     BOOL func_02053858_inline() {
@@ -13,9 +15,10 @@ public:
         return (mUnk_271 & 0x10) != 0;
     }
 
+    void func_02056878(struct Unk02055da8C *a1);
     virtual void func_v2(s32 a1);
 
-    /* 26c */ u8 pad_26c[0x4];
+    /* 26c */ struct Unk02055da8C *mUnk_26c;
     /* 270 */ u8 mUnk_270;
     union {
         /* 271 */ u8 mUnk_271;

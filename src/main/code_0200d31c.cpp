@@ -1,4 +1,5 @@
 #include "main/code_0200d31c.h"
+#include "code_0206a008.h"
 #include "main/code_0200ce30.h"
 #include "main/code_0200d5ec.h"
 #include "main/code_0200d554.h"
@@ -49,7 +50,7 @@
 #include "code_020778d4.h"
 #include "g3_inlines.h"
 
-s32 CNCLRFile::func_0200d31c(struct Unkov002_02113460U **a1) {
+s32 CNCLRFile::func_0200d31c(NNSG2dPaletteData **a1) {
     s32 v1;
 
     v1 = (s32) FindPartByTag((NNSG2dBinaryFileHeader *) this, 0x504c5454);
@@ -57,8 +58,8 @@ s32 CNCLRFile::func_0200d31c(struct Unkov002_02113460U **a1) {
         *a1 = 0;
         return 0;
     }
-    ((struct Unkov002_02113460U *) (v1 + 8))->func_0200d30c();
-    *a1 = (struct Unkov002_02113460U *) (v1 + 8);
+    func_0200d30c((NNSG2dPaletteData *) (v1 + 8));
+    *a1 = (NNSG2dPaletteData *) (v1 + 8);
     return 1;
 }
 
@@ -77,15 +78,15 @@ s32 CNCLRFile::func_v2() {
 }
 
 s32 CNCLRFile::func_0200d3f4() {
-    struct Unkov002_02113460U *v1;
+    NNSG2dPaletteData *v1;
 
     v1 = mUnk_18;
-    return v1 ? (s32) v1->mUnk_0c : 0;
+    return v1 ? (s32) v1->mRawData : 0;
 }
 
 s32 CNCLRFile::func_0200d408() {
-    struct Unkov002_02113460U *v1;
+    NNSG2dPaletteData *v1;
 
     v1 = mUnk_18;
-    return v1 ? v1->mUnk_08 : 0;
+    return v1 ? v1->mSzByte : 0;
 }

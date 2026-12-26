@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "code_0206a008.h"
 #include "ov002/code_021131dc.h"
 #include "code_02069274.h"
 #include "main/code_02000b98.h"
@@ -133,7 +134,7 @@ void CCommuTextPrimitive::func_ov002_02113460() {
     s32 v3;
     Unkov002_02113460Y *v4;
     struct Unk0200bbbcY sp14;
-    struct Unkov002_02113460U sp4;
+    NNSG2dPaletteData sp4;
 
     v1 = ::new CTexture;
     sp14.mUnk_02 = 0x10;
@@ -158,10 +159,10 @@ void CCommuTextPrimitive::func_ov002_02113460() {
     }
     DC_FlushAll();
     v4 = new Unkov002_02113460Y;
-    sp4.mUnk_00 = 3;
-    sp4.mUnk_04 = 0;
-    sp4.mUnk_08 = 0x20;
-    sp4.mUnk_0c = mUnk_1104;
+    sp4.mFmt = 3;
+    sp4.mExtendedPlt = 0;
+    sp4.mSzByte = 0x20;
+    sp4.mRawData = mUnk_1104;
     func_0200c710(v4, &sp4);
     func_0200c738(v4, (u8 *) &data_020ab234.mUnk_0c, 0, 0, 0);
     mUnk_100 = v4;

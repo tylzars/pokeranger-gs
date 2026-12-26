@@ -433,7 +433,7 @@ s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4,
     c = (struct Unk0200ee10 *) func_02003060(a1, 0);
     d = (s32 *) func_0201025c(a1, 1);
     if (d != 0) {
-        struct Unkov002_02113460U *f;
+        NNSG2dPaletteData *f;
         if (a4 & 2) {
             e = (NNSG2dBinaryFileHeader *) b;
             b += func_02003094(a1, 1);
@@ -442,7 +442,7 @@ s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4,
         }
         func_0200edb8(d, (struct Unk0200bb78 **) e);
         GetUnpackedPaletteData(e, (NNSG2dPaletteData **) &f);
-        DC_StoreRange(f->mUnk_0c, f->mUnk_08);
+        DC_StoreRange(f->mRawData, f->mSzByte);
         mUnk_18.mUnk_04 = e;
         func_020102c8(&mUnk_18, f);
         if (a4 & 9) {
@@ -506,7 +506,8 @@ s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4,
     if (a4 & 4) {
         b = (s32) func_0200f4a8(this, a1, c, (CActorDLCell **) b, a3, a4, h, p, a5, a6);
     } else {
-        b = func_0200fbcc((struct Unk0200fbcc *) this, a1, c, b, a3, a4, h, p, (struct Unk0200fbccE *) a5, a6);
+        b = func_0200fbcc((struct Unk0200fbcc *) this, a1, c, (s32) b, (s32) a3, (s32) a4, h, p,
+                          (CActorG2dCell *) a5, (s32) a6);
     }
     struct Unk020031ac *q = c->mUnk_24;
     mUnk_28 = (struct Unk0200da64C *) b;

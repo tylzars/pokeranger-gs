@@ -2,14 +2,13 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "code_0206a008.h"
 #include "main/code_020023ac.h"
 #include "screen_data_unpack.h"
 
 struct Unk02009e6c;
 struct Unk0200a910;
 struct Unk0200aa80;
-struct Unk0200d2f8;
-struct Unkov002_02113460U;
 struct Unk0200d52cZ;
 
 class UnkStruct_02009e34;
@@ -37,25 +36,27 @@ struct Unk02009e6c {
 class CNCGRFile : public CBinaryFile {
 public:
     CNCGRFile();
-    s32 func_0200d218(struct Unk0200d2f8 **a1);
+    s32 func_0200d218(NNSG2dCharacterData **a1);
     virtual ~CNCGRFile();
     virtual s32 func_v2();
     s32 func_0200d2e4();
     s32 func_0200d2f8();
 
-    /* 18 */ struct Unk0200d2f8 *mUnk_18;
+    /* 18 */ NNSG2dCharacterData *mUnk_18;
 };
+
+void func_0200d30c(NNSG2dPaletteData *a0);
 
 class CNCLRFile : public CBinaryFile {
 public:
     CNCLRFile();
-    s32 func_0200d31c(struct Unkov002_02113460U **a1);
+    s32 func_0200d31c(NNSG2dPaletteData **a1);
     virtual ~CNCLRFile();
     virtual s32 func_v2();
     s32 func_0200d3f4();
     s32 func_0200d408();
 
-    /* 18 */ struct Unkov002_02113460U *mUnk_18;
+    /* 18 */ NNSG2dPaletteData *mUnk_18;
 };
 
 class CNSCRFile : public CBinaryFile {
@@ -92,12 +93,6 @@ struct Unk0200aa80 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x38];
     /* 3c */ CNCLRFile mUnk_3c;
-};
-
-struct Unk0200d2f8 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
 };
 
 struct Unk0200d52cZ {

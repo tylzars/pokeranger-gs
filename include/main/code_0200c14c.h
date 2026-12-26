@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_0206a008.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
 #include "code_0207638c.h"
@@ -15,7 +16,6 @@ struct Unk0200cdd8;
 struct Unk020a2310;
 struct Unk020ab014;
 struct Unk020ab234;
-struct Unkov002_02113460U;
 struct Unkov002_02113460Y;
 
 // A slot of the texture pool.
@@ -46,7 +46,7 @@ struct Unkov002_02113460Y {
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 *mUnk_08;
+    /* 08 */ void *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u16 mUnk_10;
     /* 12 */ u16 mUnk_12;
@@ -91,20 +91,11 @@ struct Unk0200cdd8 : public CommandListWriter {
     /* 1c */ s32 mUnk_1c;
 };
 
-struct Unkov002_02113460U {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ u16 *mUnk_0c;
-
-    void func_0200d30c();
-};
-
 extern struct Unkov002_02113460Y *data_020ab224;
 
 void func_0200c4f4(s32 a0, CTextureBase *a1);
 void func_0200c704(s32 a0);
-void func_0200c710(struct Unkov002_02113460Y *a0, struct Unkov002_02113460U *a1);
+void func_0200c710(struct Unkov002_02113460Y *a0, NNSG2dPaletteData *a1);
 void func_0200c738(struct Unkov002_02113460Y *a0, u8 *a1, s32 a2, s32 a3, s32 a4);
 s32 func_0200cd0c(s32 a0, struct Unk0200cd0c *a1);
 void func_0200cd74(s32 a0);

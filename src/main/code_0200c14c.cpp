@@ -1,4 +1,5 @@
 #include "main/code_0200c14c.h"
+#include "code_0206a008.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02069548.h"
 #include "code_020697b0.h"
@@ -277,10 +278,10 @@ void func_0200c704(s32 a0) {
     SumTexVramBlockSizes();
 }
 
-void func_0200c710(struct Unkov002_02113460Y *a0, struct Unkov002_02113460U *a1) {
-    a0->mUnk_00 = a1->mUnk_00;
-    a0->mUnk_08 = a1->mUnk_0c;
-    a0->mUnk_0c = a1->mUnk_08;
+void func_0200c710(struct Unkov002_02113460Y *a0, NNSG2dPaletteData *a1) {
+    a0->mUnk_00 = a1->mFmt;
+    a0->mUnk_08 = a1->mRawData;
+    a0->mUnk_0c = a1->mSzByte;
     a0->mUnk_04 = 0;
     a0->mUnk_12 = 0;
 }

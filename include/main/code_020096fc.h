@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "code_0206a008.h"
 #include "main/code_0200c14c.h"
 #include "code_0206a700.h"
 
@@ -32,7 +33,6 @@ struct Unk020ab014;
 struct Unk020ab234;
 
 struct Unkov002_02113460Y;
-struct Unkov002_02113460U;
 struct Unk02009dfc {
     Unk02009dfc();
     ~Unk02009dfc() {}
@@ -96,7 +96,7 @@ struct Unk020ab234 {
     void func_0200c8b0(s32 a1);
     void func_0200cd48();
     void func_0200c864();
-    struct Unkov002_02113460Y *func_0200c9e4(struct Unkov002_02113460U *a1, s32 a2);
+    struct Unkov002_02113460Y *func_0200c9e4(NNSG2dPaletteData *a1, s32 a2);
     /* 0 */ struct Unk0200c988B *mUnk_00;
     /* 4 */ struct Unk0200c988B *mUnk_04;
     /* 8 */ u32 mUnk_08;

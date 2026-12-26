@@ -2,6 +2,8 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "code_0206a008.h"
+#include "code_02069f44.h"
 
 #include "main/code_0200910c.h"
 #include "main/code_02010000.h"
@@ -10,7 +12,6 @@ class CFieldCompanionState;
 #include "main/code_0200c14c.h"
 
 struct Unk0200fbcc;
-struct Unk0200fbccE;
 class CActorDLCell;
 struct Unk01ff8050B;
 struct Unk02003040B;
@@ -29,7 +30,6 @@ struct Unk020114d4;
 struct Unk02012e2cZ;
 struct Unk0205f25c;
 struct Unk0205f2b4;
-struct Unkov002_02113460U;
 
 struct Unk0200fe58C {
     CActorDLCell *func_ov003_0210a200_inline(s32 a1) {
@@ -74,8 +74,8 @@ public:
 
 class CActorG2dCell : public CCellData {
 public:
-    CActorG2dCell(struct Unk02069f44 *a1) : mUnk_10(a1) {
-        mUnk_04 = *(u16 *) a1;
+    CActorG2dCell(NNSG2dCellDataWithBR *a1) : mUnk_10(a1) {
+        mUnk_04 = a1->mNumOAMAttrs;
     }
     virtual ~CActorG2dCell();
     virtual void func_v2(class IDrawableListener *a1, s32 a2);
@@ -85,7 +85,7 @@ public:
         return b;
     }
 
-    /* 10 */ struct Unk02069f44 *mUnk_10;
+    /* 10 */ NNSG2dCellDataWithBR *mUnk_10;
 };
 
 class CActorDLCell : public CCellData {
@@ -108,11 +108,11 @@ public:
 };
 
 s32 func_0200fbcc(struct Unk0200fbcc *a0, struct Unk02003040B **a1, struct Unk0200ee10 *a2, s32 a3, s32 a4, s32 a5,
-                  s32 *a6, s32 *a7, struct Unk0200fbccE *a8, s32 a9);
+                  s32 *a6, s32 *a7, CActorG2dCell *a8, s32 a9);
 struct Unk02010668 *func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
 s32 func_0201009c(struct Unk02003040B **a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void *func_0201025c(struct Unk02003040B **a0, u32 a1);
 void func_0201027c(s32 *a0, struct Unk0200bbbcY *a1, s32 a2);
 void func_0201029c(s32 *a0);
-void func_020102c8(struct Unk0200f478 *a0, struct Unkov002_02113460U *a1);
+void func_020102c8(struct Unk0200f478 *a0, NNSG2dPaletteData *a1);
 void **func_02010448(void **a0);
