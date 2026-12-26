@@ -158,7 +158,7 @@ _Z13func_02003058PP12Unk02003040BS0_ kind:function(arm,size=0x8) addr:0x02003058
 _Z13func_02003060Pii kind:function(arm,size=0x34) addr:0x02003060
 _Z13func_02003094PP11Unk0201025ci kind:function(arm,size=0x30) addr:0x02003094
 _Z13func_020030c4Pvi kind:function(arm,size=0x44) addr:0x020030c4
-_Z15func_02003108_jii kind:function(arm,size=0x64) addr:0x02003108
+_Z13func_02003108ii kind:function(arm,size=0x64) addr:0x02003108
 _Z13func_0200316cP12Unk0200316cBS0_ kind:function(arm,size=0x40) addr:0x0200316c
 _Z13func_020031acP11Unk020031ac kind:function(arm,size=0x38) addr:0x020031ac
 _Z13func_020031e4P12Unk020031e4Z kind:function(arm,size=0x44) addr:0x020031e4
@@ -515,7 +515,7 @@ _Z13func_0200baa8P11Unk0200b91c kind:function(arm,size=0x34) addr:0x0200baa8
 _Z13func_0200badcP11Unk0200b91c kind:function(arm,size=0x1c) addr:0x0200badc
 _Z13func_0200baf8P11Unk0200baf8P12Unk0200baf8Bii kind:function(arm,size=0x48) addr:0x0200baf8
 _Z13func_0200bb40P11Unk0200b91c kind:function(arm,size=0x10) addr:0x0200bb40
-__arraydtor$4766 kind:function(arm,size=0x28) addr:0x0200bb50
+__arraydtor$5056 kind:function(arm,size=0x28) addr:0x0200bb50
 _Z13func_0200bb78P12Unk0200bb78ZP12Unk0200bb78Yi kind:function(arm,size=0x44) addr:0x0200bb78
 _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi kind:function(arm,size=0x11c) addr:0x0200bbbc
 _ZN8CTexture7func_v2EP18UnkStruct_0200c704iii kind:function(arm,size=0xb8) addr:0x0200bcd8
@@ -774,7 +774,7 @@ _ZN12CActorManage7func_v8Ev kind:function(arm,size=0x168) addr:0x02012b98
 _ZN12CActorManage7func_v6Ei kind:function(arm,size=0x6c) addr:0x02012d00
 _ZN12CActorManage7func_v3Ev kind:function(arm,size=0x64) addr:0x02012d6c
 _Z13func_02012dd0P12Unk02012dd0Zj kind:function(arm,size=0x18) addr:0x02012dd0
-_ZN17CFieldPartyManage13func_02012de8Ei kind:function(arm,size=0x44) addr:0x02012de8
+_ZN12CActorManage13func_02012de8Ei kind:function(arm,size=0x44) addr:0x02012de8
 _ZN12CActorManage13func_02012e2cEi kind:function(arm,size=0x44) addr:0x02012e2c
 _Z13func_02012e70P11Unk02012e70P12Unk02051784Z kind:function(arm,size=0x44) addr:0x02012e70
 _Z13func_02012eb4P11Unk02012eb4Pv kind:function(arm,size=0x50) addr:0x02012eb4
@@ -5064,6 +5064,7 @@ _ZTI11CBackupBase kind:data(any) addr:0x020a1ed4
 _ZTS11CBackupBase kind:data(any) addr:0x020a1edc
 _ZTV11CBackupBase kind:data(any) addr:0x020a1eec
 data_020a1ef4 kind:data(any) addr:0x020a1ef4
+data_020a1f0c kind:data(any) addr:0x020a1f0c
 data_020a1f10 kind:data(any) addr:0x020a1f10
 data_020a1f14 kind:data(any) addr:0x020a1f14
 data_020a1f24 kind:data(any) addr:0x020a1f24
@@ -6064,6 +6065,7 @@ data_020b9778 kind:bss addr:0x020b9778
 data_020b9794 kind:bss addr:0x020b9794
 data_020b97a4 kind:bss addr:0x020b97a4
 data_020b97a5 kind:bss addr:0x020b97a5
+data_020b97a8 kind:bss addr:0x020b97a8
 data_020b97ac kind:bss addr:0x020b97ac
 data_020b97ec kind:bss addr:0x020b97ec
 data_020b97ee kind:bss addr:0x020b97ee

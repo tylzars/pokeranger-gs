@@ -2490,6 +2490,7 @@ _ZTS18CSkyCapturePokemon kind:data(any) addr:0x0211d960
 _ZTV18CSkyCapturePokemon kind:data(any) addr:0x0211d978
 data_ov003_0211d980 kind:data(any) addr:0x0211d980
 _ZTI18CSkyCaptureContext kind:data(any) addr:0x0211d9fc
+data_ov003_0211da00 kind:data(any) addr:0x0211da00
 data_ov003_0211da08 kind:data(any) addr:0x0211da08
 _ZTS18CSkyCaptureContext kind:data(any) addr:0x0211da1c
 data_ov003_0211da34 kind:data(any) addr:0x0211da34

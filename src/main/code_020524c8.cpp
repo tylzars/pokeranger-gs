@@ -119,7 +119,7 @@ void CLineBase::func_v4(s32 a1, s32 a2) {
     if (v2 == 0 && v3 == 0) {
         v4 = 0;
     } else {
-        v4 = func_02003108_j(v2, v3);
+        v4 = func_02003108(v2, v3);
     }
     if (mUnk_08 == mUnk_04) {
         func_v5(1);

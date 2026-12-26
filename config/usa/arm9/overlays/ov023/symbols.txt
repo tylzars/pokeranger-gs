@@ -418,6 +418,7 @@ _ZTI14CWaterObjTitle kind:data(any) addr:0x020d93c4
 _ZTS14CWaterObjTitle kind:data(any) addr:0x020d93d0
 _ZTV14CWaterObjTitle kind:data(any) addr:0x020d93e4
 data_ov023_020d93ec kind:data(any) addr:0x020d93ec
+data_ov023_020d9444 kind:data(any) addr:0x020d9444
 data_ov023_020d9460 kind:bss addr:0x020d9460
 @2118 kind:bss addr:0x020d9464 local
 data_ov023_020d9470 kind:bss addr:0x020d9470

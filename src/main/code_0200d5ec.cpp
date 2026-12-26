@@ -60,12 +60,6 @@ CGameSystem::CGameSystem() {
 
 CGameSystem::~CGameSystem() {}
 
-s32 func_0200d648(s32 a0) {
-    ((CBinaryFileLoadManage *) (a0 + 4))->~CBinaryFileLoadManage();
-    func_0200119c((void *) a0);
-    return a0;
-}
-
 void CGameSystem::func_0200d668(struct Unk0200d668 *a1) {
     char v1[64];
     u32 v2;

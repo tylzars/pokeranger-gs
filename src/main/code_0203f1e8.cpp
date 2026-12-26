@@ -42,11 +42,6 @@ static inline void func_0203ed84_inline4(s16 a0, s16 a1) {
     reg_G3_VTX_XY = (u16) a0 | ((u16) a1 << 0x10);
 }
 
-s32 func_0203f1d4(s32 a0) {
-    func_0200119c((void *) a0);
-    return a0;
-}
-
 s32 CFieldTargetLine::func_v2(s32 a1, struct Unk020291bcB *a2) {
     reg_G3_MTX_RESTORE = 0;
     reg_G3_MTX_TRANS = 0;

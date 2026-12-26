@@ -75,7 +75,7 @@ s32 func_020030c4(void *a0, s32 a1) {
 }
 
 s32 func_02003108(s32 a0, s32 a1) {
-    s32 v1;
+    long v1;
     s32 v2;
     s64 v3;
     s32 v4;
@@ -414,31 +414,8 @@ static inline s32 func_02003908_inline(struct Unk020031e4Z a0) {
     return func_02003108(a0.mUnk_00, a0.mUnk_04);
 }
 
-s32 func_02003108_j(s32 a0, s32 a1) {
-    long v1;
-    s32 v2;
-    s64 v3;
-    s32 v4;
-
-    v1 = a0;
-    if (v1 < 0) {
-        v1 = -v1;
-    }
-    v2 = v1;
-    if (a1 < 0) {
-        a1 = -a1;
-    }
-    if (v2 < a1) {
-        v1 = a1;
-        a1 = v2;
-    }
-    v3 = (s64) a1 * a1;
-    v4 = (s32) ((v3 / (s64) v1));
-    return v1 + (s32) ((((s64) v4 * 0x6dd) + 0x800) >> 12);
-}
-
 static inline s32 func_02003908_len(struct Unk020031e4Z v) {
-    return func_02003108_j(v.mUnk_00, v.mUnk_04);
+    return func_02003108(v.mUnk_00, v.mUnk_04);
 }
 
 static inline s32 func_02003908_mul(s32 a, s32 b) {
