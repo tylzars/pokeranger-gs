@@ -423,7 +423,7 @@ public:
 
 class CCaptureDeltaLine : public CDrawable {
 public:
-    CCaptureDeltaLine();
+    CCaptureDeltaLine() {}
     virtual ~CCaptureDeltaLine() {}
     virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);

@@ -34,7 +34,7 @@ struct Vec3;
 struct Unk020031ac;
 
 struct Unkov003_020dcc80 {
-    Unkov003_020dcc80();
+    Unkov003_020dcc80() {}
 
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;

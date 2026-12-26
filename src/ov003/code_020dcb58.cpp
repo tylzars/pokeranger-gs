@@ -100,18 +100,6 @@ CCapturePlayer::CCapturePlayer() : mUnk_160(0) {
     mUnk_44b0 = 0;
 }
 
-inline Unkov003_020dcc80::Unkov003_020dcc80() {}
-
-inline CCaptureDeltaLine::CCaptureDeltaLine() {}
-
-inline CCaptureLineParticle::CCaptureLineParticle() : mUnk_1d4(2) {}
-
-inline UnkStruct_020dce30::UnkStruct_020dce30() : mUnk_200(0) {
-    mUnk_00 = 0x1000;
-}
-
-inline CCaptureDeltaChargePoint::CCaptureDeltaChargePoint() {}
-
 CCapturePlayer::~CCapturePlayer() {
     func_ov003_020dd640();
 }

@@ -18,14 +18,16 @@ struct Unkov003_020dcb38 {
 
 class CCaptureLineParticle : public CActor {
 public:
-    CCaptureLineParticle();
+    CCaptureLineParticle() : mUnk_1d4(2) {}
     virtual ~CCaptureLineParticle() {}
 
     /* 1d4 */ s32 mUnk_1d4;
 };
 
 struct UnkStruct_020dce30 {
-    UnkStruct_020dce30();
+    UnkStruct_020dce30() : mUnk_200(0) {
+        mUnk_00 = 0x1000;
+    }
     void func_ov003_020e6f9c(s32 a1);
     void func_ov003_020e6fa8(s32 a1, s32 a2);
 
