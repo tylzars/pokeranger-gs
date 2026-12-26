@@ -44,8 +44,8 @@ s32 CFieldTargetObjectThunderBar::func_v35(s32 a1) {
     return 0;
 }
 
-void CFieldTargetObjectThunderBar::func_v50(void *a1, s32 a2, s32 a3) {
-    func_ov002_020eff08((CFieldContext *) a1, a3);
+void CFieldTargetObjectThunderBar::func_v50(CFieldContext *a1, s32 a2, s32 a3) {
+    func_ov002_020eff08(a1, a3);
 }
 
 void CFieldTargetObjectThunderBar::func_v49(void *a1, s32 a2) {

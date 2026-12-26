@@ -15,4 +15,4 @@ s32 func_ov003_020e76a0(struct UnkS32x2 a0, struct UnkS32x4 a1);
 s32 func_ov003_020e7750(s32 a0, s32 a1, s32 a2, s32 a3);
 s32 func_ov003_020e7838(s32 a0);
 void func_ov003_020e78a0(void *a0);
-void func_ov003_020e78f4(void *a0);
+void func_ov003_020e78f4(class CDrawable *a0);

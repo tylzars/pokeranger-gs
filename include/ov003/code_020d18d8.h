@@ -536,7 +536,7 @@ struct Unkov003_020d42f4Z {
     /* 2d */ u8 mUnk_2d;
 };
 
-void func_ov003_020d3fe8(void *a0);
+void func_ov003_020d3fe8(class CCaptureContext *a0);
 s32 func_ov003_020d40e0(struct Unkov003_020f93e4Y *a0);
 void func_ov003_020d43e4(struct UnkS32x2 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_020d3ff8(s32 a0, struct UnkS32x3 *a1, s32 a2);

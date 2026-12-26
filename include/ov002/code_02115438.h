@@ -25,7 +25,7 @@ public:
     s32 func_ov002_02115f34(void *a1, UnkStruct_020422a4 *a2);
     s32 func_ov002_02115fa8(CFieldContext *a1);
     s32 func_ov002_02115ffc(struct Unkov002_02115ffc *a1, UnkStruct_020422a4 *a2);
-    s32 func_ov002_02115b1c(void *a1x, void *a2);
+    s32 func_ov002_02115b1c(void *a1x, class UnkStruct_020422a4 *a2);
 
     /* 90 */ s32 mUnk_90;
     /* 94 */ s32 mUnk_94;

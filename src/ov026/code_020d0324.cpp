@@ -594,8 +594,9 @@ Unkov026_020d1cd4Z::Unkov026_020d1cd4Z() {
 
 Unkov026_020d1cd4Z::~Unkov026_020d1cd4Z() {}
 
-void Unkov026_020d1cd4Z::func_ov026_020d1790(void *a1, class UnkStruct_02016094 *a2, s32 a3, s32 a4, s32 a5) {
-    mUnk_00 = (class CMultiPlayMenuScene *) a1;
+void Unkov026_020d1cd4Z::func_ov026_020d1790(CMultiPlayMenuScene *a1, class UnkStruct_02016094 *a2, s32 a3, s32 a4,
+                                             s32 a5) {
+    mUnk_00 = a1;
     mUnk_04 = a2;
     mUnk_08 = a3;
     mUnk_0c = a4;

@@ -69,7 +69,7 @@ public:
     s32 func_ov003_020e1a78(struct Vec3 *a1);
     s32 func_ov003_020e1af8(void *a1, s32 a2);
     s32 func_ov003_020e1c74();
-    void func_ov003_020e20c0(void *a1, s32 a2, s32 a3, s32 a4, u8 a5);
+    void func_ov003_020e20c0(class Unk020031ac *a1, s32 a2, s32 a3, s32 a4, u8 a5);
     void func_ov003_020e21c8(struct Unk020031ac *a1, CCaptureCircle *a2, s32 a3, u16 a4, s32 a5, u8 a6);
     void func_ov003_020e22d4();
     s32 func_ov003_020e2380();

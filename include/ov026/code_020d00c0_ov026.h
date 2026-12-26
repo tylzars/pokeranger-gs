@@ -174,7 +174,7 @@ struct Unkov026_020d1884 {
 struct Unkov026_020d1cd4Z {
     Unkov026_020d1cd4Z();
     ~Unkov026_020d1cd4Z();
-    void func_ov026_020d1790(void *a1, class UnkStruct_02016094 *a2, s32 a3, s32 a4, s32 a5);
+    void func_ov026_020d1790(class CMultiPlayMenuScene *a1, class UnkStruct_02016094 *a2, s32 a3, s32 a4, s32 a5);
     void func_ov026_020d1804();
     void func_ov026_020d1898();
     void func_ov026_020d1cd4(s32 a1);

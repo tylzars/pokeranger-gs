@@ -2858,7 +2858,7 @@ s32 func_ov003_020e20b8(void) {
 typedef s32 (*FN)(...);
 s32 func_ov003_020e1af8(...);
 
-void CCapturePlayer::func_ov003_020e20c0(void *a1, s32 a2, s32 a3, s32 a4, u8 a5) {
+void CCapturePlayer::func_ov003_020e20c0(Unk020031ac *a1, s32 a2, s32 a3, s32 a4, u8 a5) {
     CCapturePlayer *p = (CCapturePlayer *) (s32) this;
 
     p->mUnk_23e = a5;
@@ -2871,7 +2871,7 @@ void CCapturePlayer::func_ov003_020e20c0(void *a1, s32 a2, s32 a3, s32 a4, u8 a5
         CActor *o = &p->mUnk_240[i];
         struct Unkov003_020e7488F *src = &points->mUnk_00[i * n / 0x14];
         o->func_v9(src->a.mUnk_00, src->a.mUnk_04);
-        Unk020031ac pos = *(Unk020031ac *) a1;
+        Unk020031ac pos = *a1;
         Unk020031ac *cur = o->func_v11();
         pos.mUnk_00 -= cur->mUnk_00;
         pos.mUnk_04 -= cur->mUnk_04;

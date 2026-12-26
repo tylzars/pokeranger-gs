@@ -69,8 +69,8 @@ s32 CCaptureActor::func_v22(void *a1) {
     return v3;
 }
 
-s32 CCaptureActor::func_v23(void *a1) {
-    struct UnkS32x2 *p1 = (UnkS32x2 *) a1;
+s32 CCaptureActor::func_v23(UnkS32x2 *a1) {
+    struct UnkS32x2 *p1 = a1;
     s32 v1;
     s32 v2;
     s32 v3;

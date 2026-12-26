@@ -79,8 +79,8 @@ s32 CFieldTargetObjectMine::func_v35(s32 a1) {
     return 0;
 }
 
-void CFieldTargetObjectMine::func_v50(void *a1, s32 a2, s32 a3) {
-    CFieldContext *p1 = (CFieldContext *) a1;
+void CFieldTargetObjectMine::func_v50(CFieldContext *a1, s32 a2, s32 a3) {
+    CFieldContext *p1 = a1;
     if (a2 != func_v52()) {
         switch (a2) {
             case 0:
