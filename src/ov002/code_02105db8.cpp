@@ -79,7 +79,7 @@ CFieldUpper data_ov002_02129980;
 
 typedef s32 (*FN)(...);
 
-CFieldNpc::CFieldNpc() : mUnk_834(0), mUnk_838(0) {
+CFieldNpc::CFieldNpc() {
     mUnk_7fc = -0xe;
     mUnk_7fe = -0x1e;
     mUnk_800 = 0x1c;
@@ -112,13 +112,12 @@ void CFieldActor::func_ov002_02106004() {
 
     v2 = (CFieldNpc *) this;
     v2->mUnk_81c.mUnk_04 = this;
-    v2->mUnk_824 = -0x8000;
-    v2->mUnk_828 = -0x8000;
-    v2->mUnk_82c = 0x10000;
-    v2->mUnk_830 = 0x10000;
-    v2->mUnk_838 = 1;
-    ((struct Unkov002_020f80bc *) &data_ov002_0212991c)
-        ->func_ov002_020f80bc((struct Unkov002_020f80bcB *) &v2->mUnk_81c);
+    v2->mUnk_81c.mUnk_08.mUnk_00 = -0x8000;
+    v2->mUnk_81c.mUnk_08.mUnk_04 = -0x8000;
+    v2->mUnk_81c.mUnk_08.mUnk_08 = 0x10000;
+    v2->mUnk_81c.mUnk_08.mUnk_0c = 0x10000;
+    v2->mUnk_81c.mUnk_1c = 1;
+    data_ov002_0212991c.func_ov002_020f80bc(&v2->mUnk_81c);
 }
 
 void CFieldNpc::func_v2(s32 a1) {
@@ -127,11 +126,11 @@ void CFieldNpc::func_v2(s32 a1) {
 
     CFieldActor::func_v2(a1);
     v1 = func_v11()->mUnk_04;
-    mUnk_824 = func_v11()->mUnk_00 - 0x8000;
-    mUnk_828 = v1 - 0x8000;
-    mUnk_82c = 0x10000;
-    mUnk_830 = 0x10000;
-    mUnk_838 = 0x1;
+    mUnk_81c.mUnk_08.mUnk_00 = func_v11()->mUnk_00 - 0x8000;
+    mUnk_81c.mUnk_08.mUnk_04 = v1 - 0x8000;
+    mUnk_81c.mUnk_08.mUnk_08 = 0x10000;
+    mUnk_81c.mUnk_08.mUnk_0c = 0x10000;
+    mUnk_81c.mUnk_1c = 0x1;
     v2 = data_ov002_021260e0;
     if (v2->mUnk_1f14 != 1) {
         return;

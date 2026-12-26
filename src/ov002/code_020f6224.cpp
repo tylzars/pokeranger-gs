@@ -619,8 +619,7 @@ void CFieldActor::func_ov002_020f7a40(s32 a1, s32 a2) {
         if (mUnk_7c0 == 0) {
             data_020b617c.func_0202208c(v5);
         } else {
-            v9 = ((struct Unkov002_020d8a9cZ *) v1)
-                     ->func_ov002_020d8a9c((struct Unk020031ac *) func_v11(), 0, 0x60, 0x15e);
+            v9 = v1->func_ov002_020d8a9c((struct Unk020031ac *) func_v11(), 0, 0x60, 0x15e);
             if (v9 > 0) {
                 data_020b617c.func_0202209c(v5, v9);
             }

@@ -8,7 +8,6 @@
 struct Unkov002_0210b420;
 struct Unk020031ac;
 struct Unk020bd31c;
-struct Unkov002_0210b774;
 
 struct UnkStruct_0210b5bcB {
     /* 000 */ CFieldCompanionState mUnk_00;
@@ -20,6 +19,7 @@ public:
     CCommuPlayer();
     virtual ~CCommuPlayer() {}
     void func_ov002_02100678();
+    void func_ov002_0210b774(s32 a1);
     void func_ov002_0210b72c();
     void func_ov002_0210b764();
     void func_ov002_0210b950();
@@ -45,14 +45,6 @@ public:
     /* 1110 */ struct UnkStruct_0210b5bcB mUnk_1110;
     /* 1248 */ CCommuTextPrimitive mUnk_1248;
     /* 2350 */ u8 pad_2350[0x1c];
-};
-
-struct Unkov002_0210b774 {
-    void func_ov002_0210b774(s32 a1);
-    /* 000 */ u8 pad_00[0x7f4];
-    /* 7f4 */ s32 mUnk_7f4;
-    /* 7f8 */ u8 pad_7f8[0xac];
-    /* 8a4 */ s32 mUnk_8a4;
 };
 
 void func_ov002_0210b420(struct Unkov002_0210b420 *a0);

@@ -57,16 +57,8 @@ public:
 
     /* 7f4 */ struct UnkS32x4 mUnk_7f4;
     /* 804 */ CFieldTouchable mUnk_804;
-    /* 818 */ s32 mUnk_818;
-    /* 81c */ IFieldCollisionListener *mUnk_81c;
-    /* 820 */ struct UnkS32x4 mUnk_820;
-    /* 830 */ s32 mUnk_830;
-    /* 834 */ s32 mUnk_834;
-    /* 838 */ s32 mUnk_838;
-    /* 83c */ IFieldCollisionListener *mUnk_83c;
-    /* 840 */ struct UnkS32x4 mUnk_840;
-    /* 850 */ s32 mUnk_850;
-    /* 854 */ s32 mUnk_854;
+    /* 818 */ Unkov002_020f83c4D mUnk_818;
+    /* 838 */ Unkov002_020f83c4D mUnk_838;
     /* 858 */ s32 mUnk_858;
     /* 85c */ s32 mUnk_85c;
     /* 860 */ u32 mUnk_860;

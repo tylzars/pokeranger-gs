@@ -13,22 +13,7 @@ struct Unk01ff8050B;
 class CFieldToCaptureState;
 struct Unkov002_020d87d4X;
 struct Unkov002_020d8870X;
-struct Unkov002_020d8a9cZ;
 struct Unkov002_020ee804;
-
-struct Unkov002_020d8794B {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u32 mUnk_04_0 : 1;
-    u32 mUnk_04_1 : 1;
-};
-
-struct Unkov002_020d8794 {
-    /* 0000 */ u8 pad_00[0x2224];
-    /* 2224 */ struct Unkov002_020d8794B mUnk_2224[8];
-    /* 2264 */ s32 mUnk_2264;
-    /* 2268 */ struct Unkov002_020d8794B mUnk_2268[8];
-};
 
 extern Unk020a1e78 data_ov002_02121764;
 
@@ -94,13 +79,6 @@ public:
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unkov002_020d8a9cZ {
-    s32 func_ov002_020d8a9c(struct Unk020031ac *a1, s32 a2, s32 a3, s32 a4);
-    /* 000 */ s32 pad_00[72];
-    /* 120 */ s32 mUnk_120;
-    /* 124 */ s32 mUnk_124;
-};
-
 extern class CFieldNormalState data_ov002_02126158;
 extern class CFieldTargetClearState data_ov002_021261ec;
 extern struct Unkov002_020dfeec data_ov002_02128afc;
@@ -121,8 +99,6 @@ extern class CMultiPlayPartnerAddFieldPartyState data_ov002_021291c0;
 extern class CFieldPartyAbsorbState data_ov002_02129234;
 extern class CFieldToGameOverState data_ov002_02129244;
 
-void func_ov002_020d8794(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_ov002_020d8830(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov002_020d8b24(s32 a0, s32 a1, s32 a2);
 s32 func_ov002_020d8b50(s32 a0);
 s32 func_ov002_020d8b70(s32 a0);

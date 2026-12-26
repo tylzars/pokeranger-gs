@@ -134,7 +134,7 @@ s32 CFieldTargetObjectSpout::func_ov002_020f3dc4(CFieldContext *a1) {
     Unkov002_020f3dc4Pt q;
     q.x = v6->mUnk_00 + (FX_Mul(mUnk_934, v4) + FX_Mul(mUnk_93c, v5));
     q.y = v6->mUnk_04 + (FX_Mul(mUnk_938, v4) + FX_Mul(mUnk_940, v5));
-    s32 v13 = func_ov002_020f3dc4_inline(&mUnk_820.mUnk_00, q);
+    s32 v13 = func_ov002_020f3dc4_inline(&mUnk_818.mUnk_08.mUnk_00, q);
     if (v13 != 0) {
         v14 = func_v11();
         v15 = v1->func_v11();

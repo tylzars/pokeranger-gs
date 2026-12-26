@@ -68,7 +68,7 @@ s32 CFieldTargetObjectMagmaFloor::func_ov002_020f39b0(CFieldContext *a1) {
         return 0;
     }
     v2 = v1->func_v11();
-    if (in39b0(v2, (struct Unk020f4380 *) &mUnk_820)) {
+    if (in39b0(v2, (struct Unk020f4380 *) &mUnk_818.mUnk_08)) {
         Unk020031ac pos = *v1->func_v11();
         Unk020031ac *own = func_v11();
         pos.mUnk_00 -= own->mUnk_00;
@@ -94,16 +94,16 @@ void CFieldTargetObjectMagmaFloor::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 
     CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
     v3 = a2 << 0xc;
     v1 = a3 << 0xc;
-    v2 = mUnk_840.mUnk_08;
-    v4 = mUnk_840.mUnk_0c;
-    v5 = mUnk_840.mUnk_04 + v4 / 2;
-    mUnk_840.mUnk_00 = mUnk_840.mUnk_00 + v2 / 2 - v3 / 2;
-    mUnk_840.mUnk_04 = v5 - v1 / 2;
-    mUnk_840.mUnk_08 = v3;
-    mUnk_840.mUnk_0c = v1;
-    mUnk_854 = 0;
+    v2 = mUnk_838.mUnk_08.mUnk_08;
+    v4 = mUnk_838.mUnk_08.mUnk_0c;
+    v5 = mUnk_838.mUnk_08.mUnk_04 + v4 / 2;
+    mUnk_838.mUnk_08.mUnk_00 = mUnk_838.mUnk_08.mUnk_00 + v2 / 2 - v3 / 2;
+    mUnk_838.mUnk_08.mUnk_04 = v5 - v1 / 2;
+    mUnk_838.mUnk_08.mUnk_08 = v3;
+    mUnk_838.mUnk_08.mUnk_0c = v1;
+    mUnk_838.mUnk_1c = 0;
     if (mUnk_04_0 != 0) {
-        mUnk_850 = mUnk_850 | 2;
+        mUnk_838.mUnk_18 = mUnk_838.mUnk_18 | 2;
     }
     mUnk_874_1 = 1;
 }

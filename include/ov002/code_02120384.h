@@ -5,5 +5,5 @@
 struct Unkov002_02129918 {
     Unkov002_02129918();
 
-    /* 0 */ s32 mUnk_00;
+    /* 0 */ struct Unkov002_020f83c4D *mUnk_00;
 };

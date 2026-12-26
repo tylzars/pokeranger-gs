@@ -76,12 +76,12 @@ void CFieldTargetObjectFallFloor::func_v49(CFieldContext *a1, s32 a2) {
             }
             func_v34(-1);
             if (mUnk_04_0 != 0) {
-                mUnk_850 = mUnk_850 | 2;
+                mUnk_838.mUnk_18 = mUnk_838.mUnk_18 | 2;
             }
             mUnk_874_1 = 1;
             v4 = p1->func_v11(-1);
             v5 = v4->func_v11();
-            v10 = ((RRect_175 *) &mUnk_840)->has((RPoint_175 *) v5);
+            v10 = ((RRect_175 *) &mUnk_838.mUnk_08)->has((RPoint_175 *) v5);
             if (v10 == 0) {
                 return;
             }
@@ -93,7 +93,7 @@ void CFieldTargetObjectFallFloor::func_v49(CFieldContext *a1, s32 a2) {
             break;
         case 4:
             if (mUnk_04_0 != 0) {
-                mUnk_850 = mUnk_850 | 2;
+                mUnk_838.mUnk_18 = mUnk_838.mUnk_18 | 2;
             }
             mUnk_874_1 = 1;
             break;

@@ -20,12 +20,12 @@
 #include "ov002/code_020f22d8.h"
 
 inline s32 CFieldTargetObject::func_ov002_020f162c_in(Unk020031ac *p) {
-    s32 x0 = mUnk_840.mUnk_00;
+    s32 x0 = mUnk_838.mUnk_08.mUnk_00;
     s32 x = p->mUnk_00;
-    if (x >= x0 && x < x0 + mUnk_840.mUnk_08) {
-        s32 y0 = mUnk_840.mUnk_04;
+    if (x >= x0 && x < x0 + mUnk_838.mUnk_08.mUnk_08) {
+        s32 y0 = mUnk_838.mUnk_08.mUnk_04;
         s32 y = p->mUnk_04;
-        if (y >= y0 && y < y0 + mUnk_840.mUnk_0c) {
+        if (y >= y0 && y < y0 + mUnk_838.mUnk_08.mUnk_0c) {
             return 1;
         }
     }
@@ -50,7 +50,7 @@ void CFieldTargetObjectClumbleFloor::func_v49(CFieldContext *a1, s32 a2) {
     v3 = p1->func_v11(-1);
     if (v3->mUnk_83c != 0 || v3->mUnk_840 == 0) {
         v4 = v3->func_v11();
-        v5 = mUnk_840.mUnk_00;
+        v5 = mUnk_838.mUnk_08.mUnk_00;
         v6 = v4->mUnk_00;
         v9 = func_ov002_020f162c_in(v4);
         if (v9 != 0) {

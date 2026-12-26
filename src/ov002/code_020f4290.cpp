@@ -56,7 +56,7 @@
 
 CFieldTargetObjectTreasureBox::CFieldTargetObjectTreasureBox() {
     if (mUnk_04_0) {
-        mUnk_830 &= ~2;
+        mUnk_818.mUnk_18 &= ~2;
     }
     mUnk_874_0 = 0;
     mUnk_924 = 1;
@@ -138,8 +138,8 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     box.y = y;
     box.w = w;
     box.h = h;
-    setArea020f4380(&mUnk_820, &mUnk_834, box, s2->mUnk_0d);
-    setArea020f4380(&mUnk_840, &mUnk_854, box, mUnk_920->mUnk_0d);
+    setArea020f4380(&mUnk_818.mUnk_08, &mUnk_818.mUnk_1c, box, s2->mUnk_0d);
+    setArea020f4380(&mUnk_838.mUnk_08, &mUnk_838.mUnk_1c, box, mUnk_920->mUnk_0d);
     struct Unk020031ac pos = data_ov002_021260e0->mUnk_b0.mUnk_70;
     if (func_02003228(pos.mUnk_00 - func_v11()->mUnk_00) < 0xc0000) {
         if (func_02003228(pos.mUnk_04 - func_v11()->mUnk_04) < 0xa0000) {
@@ -148,11 +148,11 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     }
     if (v1 != mUnk_858) {
         if (mUnk_04_0 != 0) {
-            mUnk_830 = mUnk_830 & ~2;
+            mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
         }
         mUnk_874_0 = 0;
         if (mUnk_04_0 != 0) {
-            mUnk_850 = mUnk_850 & ~2;
+            mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
         }
         mUnk_874_1 = 0;
         return 1;
@@ -204,11 +204,11 @@ void CFieldTargetObjectTreasureBox::func_ov002_020f4670(s32 a1) {
     v7->func_v10(func_v11());
     v7->func_v33(v3);
     if (mUnk_04_0 != 0) {
-        mUnk_830 = mUnk_830 & ~2;
+        mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
     }
     mUnk_874_0 = 0;
     if (mUnk_04_0 != 0) {
-        mUnk_850 = mUnk_850 & ~2;
+        mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
     }
     mUnk_874_1 = 0;
 }
@@ -242,11 +242,11 @@ s32 CFieldTargetObjectTreasureBox::func_v38() {
 s32 CFieldTargetObjectTreasureBox::func_v34(s32 a1) {
     if (CFieldTargetObject::func_v34(-1) != 0) {
         if (mUnk_04_0 != 0) {
-            mUnk_830 = mUnk_830 & ~2;
+            mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
         }
         mUnk_874_0 = 0;
         if (mUnk_04_0 != 0) {
-            mUnk_850 = mUnk_850 & ~2;
+            mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
         }
         mUnk_874_1 = 0;
         return 1;
@@ -257,11 +257,11 @@ s32 CFieldTargetObjectTreasureBox::func_v34(s32 a1) {
 s32 CFieldTargetObjectTreasureBox::func_v35(s32 a1) {
     if (CFieldTargetObject::func_v35(-1) != 0) {
         if (mUnk_04_0 != 0) {
-            mUnk_830 = mUnk_830 & ~2;
+            mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
         }
         mUnk_874_0 = 0;
         if (mUnk_04_0 != 0) {
-            mUnk_850 = mUnk_850 & ~2;
+            mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
         }
         mUnk_874_1 = 0;
         return 1;

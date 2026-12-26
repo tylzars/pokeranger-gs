@@ -258,11 +258,11 @@ s32 CCommuFieldTargetClearState::func_ov002_021120fc(CCommuContext *a1) {
             v10 = FX_Atan2Idx(dy, dx);
             mUnk_08->func_v5(0x10, 0);
             mUnk_08->func_02010968(v10);
-            ((struct Unkov002_0210b774 *) a1->func_v11(-1))->func_ov002_0210b774(mUnk_0c->mUnk_08);
+            ((CCommuPlayer *) a1->func_v11(-1))->func_ov002_0210b774(mUnk_0c->mUnk_08);
             mUnk_2cc = 2;
             break;
         case 2:
-            ((struct Unkov002_0210b774 *) a1->func_v11(v2 - 1))->func_ov002_0210b774(mUnk_0c->mUnk_08);
+            ((CCommuPlayer *) a1->func_v11(v2 - 1))->func_ov002_0210b774(mUnk_0c->mUnk_08);
             v11 = mUnk_0c;
             if (v11->func_v37() != 0 || mUnk_0c->mUnk_04_0 == 0) {
                 mUnk_2cc = 5;

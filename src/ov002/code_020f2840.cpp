@@ -123,7 +123,7 @@ s32 CFieldTargetObjectFlyingPlate::func_ov002_020f2a98(CFieldContext *a1) {
     v2 = a1->func_v11(-1);
     v3 = func_v11();
     v4 = v2->func_v11();
-    v5 = mUnk_820.mUnk_08;
+    v5 = mUnk_818.mUnk_08.mUnk_08;
     v6 = v4->mUnk_00 - v3->mUnk_00;
     v7 = v4->mUnk_04 - v3->mUnk_04;
     v8 = v2->mUnk_800 + v5 / 2;

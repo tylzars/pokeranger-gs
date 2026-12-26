@@ -143,7 +143,7 @@ void CCommuPlayer::func_ov002_0210b764() {
     ((CActorIcon *) (((s32) this + 0x1d8)))->func_0204f508();
 }
 
-void Unkov002_0210b774::func_ov002_0210b774(s32 a1) {
+void CCommuPlayer::func_ov002_0210b774(s32 a1) {
     mUnk_7f4 = 9;
     mUnk_8a4 = a1;
 }

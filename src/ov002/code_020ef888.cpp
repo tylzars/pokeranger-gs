@@ -29,7 +29,7 @@ s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v30(s32 a1) {
     CFieldTargetObject *obj = this;
     if (obj->CFieldTargetObject::func_v30(a1) != 0) {
         if (obj->mUnk_04_0 != 0) {
-            obj->mUnk_850 = obj->mUnk_850 & ~2;
+            obj->mUnk_838.mUnk_18 = obj->mUnk_838.mUnk_18 & ~2;
         }
         obj->mUnk_874_1 = 0;
         return 1;
@@ -151,11 +151,11 @@ void CFieldTargetObjectDoorCoupledWithSwitch::func_v48(s32 a1, s32 a2, s32 a3, u
 
     obj->CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
     if (obj->mUnk_04_0 != 0) {
-        obj->mUnk_850 = obj->mUnk_850 | 2;
+        obj->mUnk_838.mUnk_18 = obj->mUnk_838.mUnk_18 | 2;
     }
     obj->mUnk_874_1 = 1;
     if (obj->mUnk_04_0 != 0) {
-        obj->mUnk_830 = obj->mUnk_830 & ~2;
+        obj->mUnk_818.mUnk_18 = obj->mUnk_818.mUnk_18 & ~2;
     }
     obj->mUnk_874_0 = 0;
     if (a1 != 0x21) {
@@ -178,7 +178,7 @@ s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v53(s32 a1, s32 a2) {
         v1 = mUnk_858;
         if (v1 == 2 || v1 == 4) {
             if (mUnk_04_0 != 0) {
-                mUnk_850 = mUnk_850 & ~2;
+                mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
             }
             mUnk_874_1 = 0;
             if (mUnk_876 == 0x21) {
@@ -188,7 +188,7 @@ s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v53(s32 a1, s32 a2) {
             }
         } else {
             if (mUnk_04_0 != 0) {
-                mUnk_850 = mUnk_850 | 2;
+                mUnk_838.mUnk_18 = mUnk_838.mUnk_18 | 2;
             }
             mUnk_874_1 = 1;
             if (mUnk_876 == 0x21) {

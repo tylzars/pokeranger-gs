@@ -129,6 +129,7 @@ public:
     void func_ov002_020febf0(Unk020031ac *a1, s32 a2);
     void func_ov002_020fecac(struct Unk020031ac *a1);
     void func_ov002_020fe19c();
+    void func_ov002_020ff26c(s32 a1, s32 a2);
 
     /* 0864 */ struct ScriptBlock *mUnk_864;
     /* 0868 */ struct ScriptBlock *mUnk_868;

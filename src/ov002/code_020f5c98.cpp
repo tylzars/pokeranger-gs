@@ -69,11 +69,11 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, s32 a2) {
             mUnk_92c = 1;
             func_v9(mUnk_934.mUnk_00, mUnk_934.mUnk_04 - mUnk_93c);
             func_v53(2, -1);
-            UnkS32x4 d = mUnk_820;
+            UnkS32x4 d = mUnk_818.mUnk_08;
             if (d.mUnk_08 == 0) {
                 return;
             }
-            mUnk_830 |= 2;
+            mUnk_818.mUnk_18 |= 2;
             func_ov002_020ee218(0xa1);
             break;
         }
@@ -83,11 +83,11 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, s32 a2) {
             Unk020031ac e = data_ov002_021260e0->mUnk_b0.mUnk_70;
             if (func_v11()->mUnk_04 - e.mUnk_04 > 0xa0000) {
                 mUnk_92c = 0;
-                mUnk_830 &= ~2;
+                mUnk_818.mUnk_18 &= ~2;
                 func_v53(0, -1);
                 return;
             }
-            if (!func_ov002_020f5d08_inline(mUnk_830)) {
+            if (!func_ov002_020f5d08_inline(mUnk_818.mUnk_18)) {
                 return;
             }
             CFieldPlayer *f = a1->func_v11(-1);
@@ -99,11 +99,11 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, s32 a2) {
             g.mUnk_00 -= h->mUnk_00;
             g.mUnk_04 -= h->mUnk_04;
             s32 i = func_02003108(g.mUnk_00, g.mUnk_04);
-            UnkS32x4 j = mUnk_820;
+            UnkS32x4 j = mUnk_818.mUnk_08;
             if (i > j.mUnk_08 >> 1) {
                 return;
             }
-            mUnk_830 &= ~2;
+            mUnk_818.mUnk_18 &= ~2;
             if (a1->func_v11(-1)->func_v34(0, 0x1000, 0x14, 2, 0x1e, 0x10) == 0) {
                 return;
             }
@@ -139,10 +139,10 @@ void CFieldTargetObjectFallVertical::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u1
     mUnk_934.mUnk_04 = v3->mUnk_04;
     v4->func_v7();
     if (mUnk_04_0 != 0) {
-        mUnk_850 = mUnk_850 & ~2;
+        mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
     }
     mUnk_874_1 = 0;
-    mUnk_830 = mUnk_830 & ~2;
+    mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
     mUnk_924 = 0;
     mUnk_928 = 0;
     mUnk_92c = 0;

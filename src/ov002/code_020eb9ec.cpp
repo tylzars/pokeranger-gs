@@ -138,7 +138,7 @@ void CFieldNpc::func_v7() {
     CActorEffect *v2;
 
     v1 = 0;
-    mUnk_834 = mUnk_834 & ~2;
+    mUnk_81c.mUnk_18 = mUnk_81c.mUnk_18 & ~2;
     mUnk_04_0 = 0;
     do {
         v2 = mUnk_5b0[v1];

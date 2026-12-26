@@ -539,7 +539,7 @@ void CCommuContext::func_v42(struct Unkov002_02114490Z **a1, s32 a2) {
         case 9:
             v2->mUnk_04[0] = v1->func_v11()->mUnk_00 >> 0xc;
             v2->mUnk_04[1] = v1->func_v11()->mUnk_04 >> 0xc;
-            v2->mUnk_08 = ((struct Unkov002_0210b774 *) v1)->mUnk_8a4;
+            v2->mUnk_08 = ((CCommuPlayer *) v1)->mUnk_8a4;
             break;
         case 3:
             v2->mUnk_08 = v1->mUnk_124;

@@ -21,7 +21,7 @@ Unkov002_02129918::Unkov002_02129918() {
     mUnk_00 = 0;
 }
 
-void Unkov002_020f80bc::func_ov002_020f80bc(struct Unkov002_020f80bcB *a1) {
+void UnkStruct_020f80d0::func_ov002_020f80bc(struct Unkov002_020f83c4D *a1) {
     if (a1) {
         a1->mUnk_00 = mUnk_00;
         mUnk_00 = a1;
@@ -47,8 +47,8 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
     s32 v12;
     s32 v13;
     s32 v14;
-    s32 (***v15)(...);
-    s32 (***v16)(...);
+    IFieldCollisionListener *v15;
+    IFieldCollisionListener *v16;
     s32 v18;
     struct Unk020031ac b16;
     struct Unk020031ac b8;
@@ -56,7 +56,7 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
 
     v2 = a2;
     v3 = a3;
-    for (v1 = *(struct Unkov002_020f83c4D **) this; v1; v1 = v1->mUnk_00) {
+    for (v1 = mUnk_00; v1; v1 = v1->mUnk_00) {
         s32 on = (v1->mUnk_18 & 2) != 0;
         if (on != 0) {
             s32 off = (v1->mUnk_18 & 4) != 0;
@@ -124,7 +124,7 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
                     v18 = n != 0;
                     v1->mUnk_18 = v1->mUnk_18 | 1;
                     if (v16 && v3 != 0) {
-                        (*(*v16))(v16, v3, v18);
+                        v16->func_v0((CFieldActor *) v3, v18);
                     }
                     v1->mUnk_18 = v1->mUnk_18 | 4;
                     return 1;
@@ -133,7 +133,7 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
                 if (lit != 0) {
                     v15 = v1->mUnk_04;
                     if (v15 && v3 != 0) {
-                        (*(*v15))(v15, v3, 2);
+                        v15->func_v0((CFieldActor *) v3, 2);
                     }
                     v1->mUnk_18 = v1->mUnk_18 & ~1;
                 }
@@ -159,7 +159,7 @@ s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct Unk020031ac *a1, s32 a2, stru
         acc.mUnk_00 = 0;
         acc.mUnk_04 = 0;
         b32.z = a2;
-        for (struct Unkov002_020f83c4D *v4 = *((struct Unkov002_020f83c4D **) this); v4; v4 = v4->mUnk_00) {
+        for (struct Unkov002_020f83c4D *v4 = mUnk_00; v4; v4 = v4->mUnk_00) {
             s32 v8 = (v4->mUnk_18 & 2) != 0;
             if (v8 != 0) {
                 s32 v9 = v4->mUnk_1c == 0 ? func_0200327c(&b32, &v4->mUnk_08, &pt, (struct UnkS32x4 *) &n)
@@ -194,7 +194,7 @@ s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct Unk020031ac *a1, s32 a2, stru
 void UnkStruct_020f80d0::func_ov002_020f8558() {
     struct Unkov002_020f83c4D *v1;
 
-    v1 = *(struct Unkov002_020f83c4D **) this;
+    v1 = mUnk_00;
     if (!v1) {
         return;
     }

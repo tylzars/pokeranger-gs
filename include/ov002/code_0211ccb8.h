@@ -7,12 +7,6 @@
 class CFieldTargetObjectManage;
 struct Unk020bd508;
 struct Unkov002_0211ccb8;
-struct Unkov002_020d87d4X;
-struct Unkov002_020d87d4Y;
-struct Unkov002_020d87d4Z;
-struct Unkov002_020d8870X;
-struct Unkov002_020d8870Y;
-struct Unkov002_020d8870Z;
 
 struct Unk020bd508 {
     Unk020bd508() {}
@@ -30,41 +24,6 @@ struct Unk020bd508 {
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
     /* c */ s32 mUnk_0c;
-};
-
-struct Unkov002_020d87d4Z {
-    /* 0 */ s32 pad_00[2];
-};
-
-struct Unkov002_020d87d4Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[1];
-};
-
-struct Unkov002_020d87d4X {
-    void func_ov002_020d87d4();
-    /* 0000 */ struct Unkov002_020d87d4Z mUnk_00[1093];
-    /* 2228 */ struct Unkov002_020d87d4Y mUnk_2228;
-    /* 2230 */ s32 pad_2230[13];
-    /* 2264 */ s32 mUnk_2264;
-};
-
-struct Unkov002_020d8870Z {
-    /* 0 */ s32 pad_00[2];
-};
-
-struct Unkov002_020d8870Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[1];
-};
-
-struct Unkov002_020d8870X {
-    void func_ov002_020d8870();
-    /* 0000 */ struct Unkov002_020d8870Z mUnk_00[1101];
-    /* 2268 */ s32 pad_2268[1];
-    /* 226c */ struct Unkov002_020d8870Y mUnk_226c;
-    /* 2274 */ s32 pad_2274[13];
-    /* 22a8 */ s32 mUnk_22a8;
 };
 
 struct Unkov002_0211ccb8 {

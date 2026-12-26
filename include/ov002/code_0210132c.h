@@ -38,7 +38,7 @@ public:
     void func_ov002_02104334(BOOL a, CFieldContext *b, Unk020031ac *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
     void func_ov002_0210496c(CFieldContext *a);
     void func_ov002_02104704(CFieldContext *a1, struct Unk020031ac *a2, s32 a3);
-    void func_ov002_02104cdc(void *a1);
+    void func_ov002_02104cdc(class CFieldContext *a1);
     virtual s32 func_v0(s32 a1, s32 a2);
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 func_v2(CFieldContext *a1, s32 a2, s32 a3);

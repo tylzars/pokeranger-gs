@@ -40,7 +40,7 @@ void CFieldTargetObjectSwitchPress::func_v2(s32 a1) {
 s32 CFieldTargetObjectSwitchPress::func_v30(s32 a1) {
     if (CFieldTargetObject::func_v30(a1) != 0) {
         if (mUnk_04_0 != 0) {
-            mUnk_830 = mUnk_830 & ~2;
+            mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
         }
         mUnk_874_0 = 0;
         return 1;
@@ -51,7 +51,7 @@ s32 CFieldTargetObjectSwitchPress::func_v30(s32 a1) {
 s32 CFieldTargetObjectSwitchPress::func_v33(s32 a1) {
     if (CFieldTargetObject::func_v33(0x1e8) != 0) {
         if (mUnk_04_0 != 0) {
-            mUnk_830 = mUnk_830 | 2;
+            mUnk_818.mUnk_18 = mUnk_818.mUnk_18 | 2;
         }
         mUnk_874_0 = 1;
         return 1;
@@ -62,7 +62,7 @@ s32 CFieldTargetObjectSwitchPress::func_v33(s32 a1) {
 s32 CFieldTargetObjectSwitchPress::func_v34(s32 a1) {
     if (CFieldTargetObject::func_v34(-1) != 0) {
         if (mUnk_04_0 != 0) {
-            mUnk_830 = mUnk_830 | 2;
+            mUnk_818.mUnk_18 = mUnk_818.mUnk_18 | 2;
         }
         mUnk_874_0 = 1;
         return 1;
@@ -73,7 +73,7 @@ s32 CFieldTargetObjectSwitchPress::func_v34(s32 a1) {
 s32 CFieldTargetObjectSwitchPress::func_v35(s32 a1) {
     if (CFieldTargetObject::func_v35(-1) != 0) {
         if (mUnk_04_0 != 0) {
-            mUnk_830 = mUnk_830 | 2;
+            mUnk_818.mUnk_18 = mUnk_818.mUnk_18 | 2;
         }
         mUnk_874_0 = 1;
         return 1;

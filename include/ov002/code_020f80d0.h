@@ -4,20 +4,11 @@
 #include "types.h"
 #include "ov002/code_020ed988.h"
 
-struct Unkov002_020f83c4D;
 struct Unkov002_020f8580B;
 struct Unkov002_020f8694W;
 struct Unkov002_020f8694X;
 struct Unkov002_020f8694Y;
 struct Unkov002_020f8854;
-
-struct Unkov002_020f83c4D {
-    /* 00 */ struct Unkov002_020f83c4D *mUnk_00;
-    /* 04 */ s32 (***mUnk_04)(...);
-    /* 08 */ struct UnkS32x4 mUnk_08;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
 
 struct Unkov002_020f8580B {
     /* 00 */ s32 mUnk_00;

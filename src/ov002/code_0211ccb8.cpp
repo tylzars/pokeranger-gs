@@ -173,14 +173,14 @@ s32 func_ov002_0211cec8(s32 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    s32 v4;
+    CFieldContext *v4;
 
     v1 = a0[0];
     v2 = a0[1];
     v3 = a0[2];
-    v4 = (s32) data_ov002_021260e0;
+    v4 = data_ov002_021260e0;
     if (v4 != 0) {
-        func_ov002_020d8794(v4, v1, v2, v3, 0);
+        v4->func_ov002_020d8794(v1, v2, v3, 0);
     }
     return 0;
 }
@@ -189,22 +189,22 @@ s32 func_ov002_0211cef8(s32 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    s32 v4;
+    CFieldContext *v4;
 
     v1 = a0[0];
     v2 = a0[1];
     v3 = a0[2];
-    v4 = (s32) data_ov002_021260e0;
+    v4 = data_ov002_021260e0;
     if (v4 != 0) {
-        func_ov002_020d8794(v4, v1, v2, v3, 1);
+        v4->func_ov002_020d8794(v1, v2, v3, 1);
     }
     return 0;
 }
 
 s32 func_ov002_0211cf28(void) {
-    struct Unkov002_020d87d4X *v1;
+    CFieldContext *v1;
 
-    v1 = (struct Unkov002_020d87d4X *) data_ov002_021260e0;
+    v1 = data_ov002_021260e0;
     if (v1 != 0) {
         v1->func_ov002_020d87d4();
     }
@@ -239,14 +239,14 @@ s32 func_ov002_0211cfa0(s32 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    s32 v4;
+    CFieldContext *v4;
 
     v1 = a0[0];
     v2 = a0[1];
     v3 = a0[2];
-    v4 = (s32) data_ov002_021260e0;
+    v4 = data_ov002_021260e0;
     if (v4 != 0) {
-        func_ov002_020d8830(v4, v1, v2, v3, 0);
+        v4->func_ov002_020d8830(v1, v2, v3, 0);
     }
     return 0;
 }
@@ -255,22 +255,22 @@ s32 func_ov002_0211cfd0(s32 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    s32 v4;
+    CFieldContext *v4;
 
     v1 = a0[0];
     v2 = a0[1];
     v3 = a0[2];
-    v4 = (s32) data_ov002_021260e0;
+    v4 = data_ov002_021260e0;
     if (v4 != 0) {
-        func_ov002_020d8830(v4, v1, v2, v3, 1);
+        v4->func_ov002_020d8830(v1, v2, v3, 1);
     }
     return 0;
 }
 
 s32 func_ov002_0211d000(void) {
-    struct Unkov002_020d8870X *v1;
+    CFieldContext *v1;
 
-    v1 = (struct Unkov002_020d8870X *) data_ov002_021260e0;
+    v1 = data_ov002_021260e0;
     if (v1 != 0) {
         v1->func_ov002_020d8870();
     }

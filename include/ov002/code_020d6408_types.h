@@ -296,13 +296,6 @@ public:
     /* 88c */ CTextureVramBlock *mUnk_88c;
 };
 
-struct UnkStruct_02105db8B {
-    UnkStruct_02105db8B() : mUnk_00(0), mUnk_04(0) {}
-
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ IFieldCollisionListener *mUnk_04;
-};
-
 class CFieldNpc : public CFieldActor, public IFieldTouchInputListener {
 public:
     using CFieldActor::func_v5;
@@ -327,13 +320,7 @@ public:
     /* 802 */ s16 mUnk_802;
     /* 804 */ s32 mUnk_804;
     /* 808 */ CFieldTouchable mUnk_808;
-    /* 81c */ UnkStruct_02105db8B mUnk_81c;
-    /* 824 */ s32 mUnk_824;
-    /* 828 */ s32 mUnk_828;
-    /* 82c */ s32 mUnk_82c;
-    /* 830 */ s32 mUnk_830;
-    /* 834 */ s32 mUnk_834;
-    /* 838 */ s32 mUnk_838;
+    /* 81c */ Unkov002_020f83c4D mUnk_81c;
     /* 83c */ u16 mUnk_83c;
     /* 83e */ u8 pad_83e[0x2];
     /* 840 */ ScriptRunner mUnk_840;
@@ -892,7 +879,8 @@ struct Unk020d1cecA {
 };
 
 struct Unkov002_020d3fe4E {
-    /* 0 */ s32 mUnk_00;
+    /* 0 */ s16 mUnk_00;
+    /* 2 */ s16 mUnk_02;
     /* 4 */ u32 mUnk_04_0 : 1;
     /* 4 */ u32 mUnk_04_1 : 1;
 };
@@ -901,6 +889,11 @@ class CFieldContext {
 public:
     CFieldContext();
     void func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c);
+    void func_ov002_020d8794(s32 a1, s32 a2, s32 a3, s32 a4);
+    void func_ov002_020d87d4();
+    void func_ov002_020d8830(s32 a1, s32 a2, s32 a3, s32 a4);
+    void func_ov002_020d8870();
+    s32 func_ov002_020d8a9c(struct Unk020031ac *a1, s32 a2, s32 a3, s32 a4);
     inline virtual ~CFieldContext();
     virtual void func_v2(Unk0203f4a8 *a);
     virtual void func_v3();
@@ -1110,7 +1103,8 @@ public:
     UnkStruct_020f80d0();
     s32 func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3, struct Unk020031ac *a4, struct UnkS32x4 *a5, s32 *a6);
     void func_ov002_020f8558();
+    void func_ov002_020f80bc(struct Unkov002_020f83c4D *a1);
     s32 func_ov002_020f83c4(struct Unk020031ac *a1, s32 a2, struct Unk020031ac *a3);
 
-    /* 0 */ s32 mUnk_00;
+    /* 0 */ struct Unkov002_020f83c4D *mUnk_00;
 };

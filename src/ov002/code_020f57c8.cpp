@@ -111,7 +111,7 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, s32 a2) {
     Unk020031ac p = *p1->func_v11(-1)->func_v11();
     sub020f5834(p, this);
     v19 = func_02003108(p.mUnk_00, p.mUnk_04);
-    struct UnkS32x4 r = mUnk_820;
+    struct UnkS32x4 r = mUnk_818.mUnk_08;
     if (v19 > r.mUnk_08 >> 1) {
         return;
     }

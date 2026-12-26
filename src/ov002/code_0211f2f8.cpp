@@ -221,7 +221,7 @@ s32 func_ov002_0211f668(void) {
     v1 = &data_ov002_021261ec;
     v2 = v1->mUnk_7ac;
     if (v2->mUnk_04_0 != 0) {
-        v2->mUnk_850 = v2->mUnk_850 & ~2;
+        v2->mUnk_838.mUnk_18 = v2->mUnk_838.mUnk_18 & ~2;
     }
     v2->mUnk_874_1 = 0;
     v3 = v1->mUnk_7ac;

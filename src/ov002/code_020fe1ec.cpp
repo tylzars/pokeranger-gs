@@ -595,7 +595,7 @@ void CFieldWildPokemon::func_ov002_020ff234(s32 a1) {
     func_ov002_020fb4dc(v1->func_ov002_020ffd3c(v2));
 }
 
-void Unkov002_020ff26c::func_ov002_020ff26c(s32 a1, s32 a2) {
+void CFieldWildPokemon::func_ov002_020ff26c(s32 a1, s32 a2) {
     switch (a1) {
         default:
             if (a1 == 2) {

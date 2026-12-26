@@ -79,8 +79,8 @@ s32 CFieldTargetObjectSplinterFloor::func_ov002_020f255c() {
 }
 
 static inline BOOL func_ov002_020f2584_inline(CFieldTargetObject *a0, Unk020031ac *p) {
-    if (p->mUnk_00 >= a0->mUnk_820.mUnk_00 && p->mUnk_00 < a0->mUnk_820.mUnk_00 + a0->mUnk_820.mUnk_08 &&
-        p->mUnk_04 >= a0->mUnk_820.mUnk_04 && p->mUnk_04 < a0->mUnk_820.mUnk_04 + a0->mUnk_820.mUnk_0c) {
+    if (p->mUnk_00 >= a0->mUnk_818.mUnk_08.mUnk_00 && p->mUnk_00 < a0->mUnk_818.mUnk_08.mUnk_00 + a0->mUnk_818.mUnk_08.mUnk_08 &&
+        p->mUnk_04 >= a0->mUnk_818.mUnk_08.mUnk_04 && p->mUnk_04 < a0->mUnk_818.mUnk_08.mUnk_04 + a0->mUnk_818.mUnk_08.mUnk_0c) {
         return TRUE;
     }
     return FALSE;

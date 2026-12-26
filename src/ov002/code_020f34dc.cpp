@@ -100,7 +100,7 @@ s32 CFieldTargetObjectThrowRock::func_ov002_020f3690(CFieldContext *a1) {
     Unk020031ac sp14;
 
     v1 = a1->mUnk_1df4;
-    v2 = mUnk_820.mUnk_08;
+    v2 = mUnk_818.mUnk_08.mUnk_08;
     v3 = v2 / 2;
     if (v1 != 0) {
         v4 = func_v11();
