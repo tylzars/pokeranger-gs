@@ -10449,3 +10449,4 @@ alias _Z13func_02061e80P6TPData _ZN19CMultiPlayMenuScene12LoadResourceEv 0
 alias data_ov003_0211aad8 _ZTV34CCaptureBeforeEventActorDataManage 8
 alias data_ov003_0211aae8 _ZTV35CCapturePokemonSkillActorDataManage 8
 alias data_ov003_0211aaf8 _ZTV23CCaptureActorDataManage 8
+alias data_ov003_0211b498 _ZTV18CCaptureStylerLine 8
