@@ -82,6 +82,7 @@ public:
     virtual ~CSkyCaptureBeforeState();
     void func_ov003_021075b4();
     BOOL func_ov003_02107998();
+    void func_ov003_02107494(CSkyContext *a1);
     CSkyDirectionActor *func_ov003_02106bbc_inline(u32 a) {
         return (CSkyDirectionActor *) CActorManage::func_02012dd0(a);
     }
@@ -96,5 +97,3 @@ public:
     /* 278 */ s32 mUnk_278;
     /* 27c */ s32 mUnk_27c;
 };
-
-void func_ov003_02107494(class CSkyCaptureBeforeState *a0, CSkyContext *a1);

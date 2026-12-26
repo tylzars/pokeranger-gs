@@ -144,6 +144,7 @@ public:
     void func_ov003_020e2e68();
     void func_ov003_020e3610(struct Unkov003_020d11d4C *a1);
     void func_ov003_020e43ec();
+    s32 func_ov003_020e2908(struct Unkov003_020eb170B *a1);
 
     /* 0010 */ u16 mUnk_10;
     /* 0012 */ u16 mUnk_12;

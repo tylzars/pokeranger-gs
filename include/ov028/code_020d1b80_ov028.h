@@ -67,6 +67,7 @@ public:
     void func_ov028_020d2a8c();
     s32 func_ov028_020d2b2c();
     void func_ov028_020d27fc(void *a1);
+    void func_ov028_020d2838();
 
     /* 004 */ struct Unkov028_020dd714 mUnk_04;
     /* 120 */ class CDemoColorFilter mUnk_120;
@@ -232,4 +233,3 @@ s32 func_ov028_020d1b80(s32 (*a0)());
 void func_ov028_020d22f0(void);
 void func_ov028_020d230c(s32 a0, s32 (*a1)(...));
 void func_ov028_020d25e4(void);
-void func_ov028_020d2838(class CDemoContext *a0);

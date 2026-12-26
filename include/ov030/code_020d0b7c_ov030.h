@@ -187,6 +187,8 @@ public:
     void func_ov030_020d1ad0();
     s32 func_ov030_020d226c(struct Unkov030_020d05e0 *a1);
     void func_ov030_020d1ecc(s32 a1);
+    void func_ov030_020d2ad0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    s32 func_ov030_020d2b4c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 
     /* 00004 */ s32 mUnk_04;
     /* 00008 */ s32 mUnk_08;

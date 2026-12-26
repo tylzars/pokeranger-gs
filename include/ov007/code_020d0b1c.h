@@ -30,6 +30,7 @@ public:
     virtual void ReleaseResource();
     virtual s32 func_v13();
     void func_ov007_020d238c(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
+    struct Unk02010668 *func_ov007_020d1d9c(s32 a1, s32 a2);
 
     /* 0010 */ UnkStruct_0201fa34 mUnk_10;
     /* 3558 */ UnkStruct_02016094 mUnk_3558;

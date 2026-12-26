@@ -687,9 +687,9 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
     v2->func_v3(0x20);
     MI_CpuFill8(&mUnk_5a18, 0, 0xc);
     MI_CpuFill8(&mUnk_5a38, 0, 0x18);
-    mUnk_5a18 = func_ov007_020d1d9c(this, sp0.mUnk_00.mUnk_00[0], -1);
-    mUnk_5a1c = func_ov007_020d1d9c(this, sp0.mUnk_00.mUnk_00[1], -1);
-    mUnk_5a20 = func_ov007_020d1d9c(this, sp0.mUnk_00.mUnk_00[2], -1);
+    mUnk_5a18 = func_ov007_020d1d9c(sp0.mUnk_00.mUnk_00[0], -1);
+    mUnk_5a1c = func_ov007_020d1d9c(sp0.mUnk_00.mUnk_00[1], -1);
+    mUnk_5a20 = func_ov007_020d1d9c(sp0.mUnk_00.mUnk_00[2], -1);
     mUnk_5a3c = 0;
     v3 = mUnk_5a24.func_02012934(0, 1);
     if (v3) {
@@ -734,8 +734,8 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
     mUnk_5a48 = v5;
 }
 
-struct Unk02010668 *func_ov007_020d1d9c(CSignScene *a0, s32 a1, s32 a2) {
-    return (a0->mUnk_59e0).func_0200e724(a1, a2, 0xd, 0, 0, 0, 0, 0, 0);
+struct Unk02010668 *CSignScene::func_ov007_020d1d9c(s32 a1, s32 a2) {
+    return (mUnk_59e0).func_0200e724(a1, a2, 0xd, 0, 0, 0, 0, 0, 0);
 }
 
 void CSignScene::func_ov007_020d1dd8() {

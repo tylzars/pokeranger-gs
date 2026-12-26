@@ -41,6 +41,7 @@ struct Unkov028_020db9d8 {
     void func_ov028_020dba64();
     void func_ov028_020dbf40(char *a1);
     void func_ov028_020dc1f0();
+    void func_ov028_020dc33c();
 
     /* 000 */ s32 mUnk_00;
     /* 004 */ UnkStruct_0200ab40 mUnk_04[2];

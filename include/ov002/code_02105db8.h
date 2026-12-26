@@ -104,6 +104,7 @@ public:
     /* 2898 */ void *mUnk_2898[7];
 };
 
+struct Unkov002_0210aa40;
 class CFieldUpperLobby : public CUpperScreenBase {
 public:
     CFieldUpperLobby();
@@ -119,6 +120,7 @@ public:
     virtual void func_v10();
     void func_ov002_0210aa74(s32 a1, s32 a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
     void func_ov002_0210a808();
+    s32 func_ov002_0210aa40(struct Unkov002_0210aa40 *a1, s32 a2);
 
     /* 0008 */ UnkStruct_02016094 mUnk_08;
     /* 2390 */ struct Unk0201b440 mUnk_2390;

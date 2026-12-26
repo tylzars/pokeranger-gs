@@ -45,5 +45,3 @@ struct Unkov002_0210a808E {
     /* 33 */ u8 pad_33[0xd];
     /* 40 */ u16 mUnk_40;
 };
-
-s32 func_ov002_0210aa40(class CFieldUpperLobby *a0, struct Unkov002_0210aa40 *a1, s32 a2);

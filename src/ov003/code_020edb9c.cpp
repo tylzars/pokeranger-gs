@@ -1495,7 +1495,7 @@ void Unkov003_020f0fa4Z::func_ov003_020f10d4(Unkov003_020f752cZ *a1) {
     }
     ((Unkov003_020f8508 *) this)->func_ov003_020f8588();
     if (mUnk_1e6 == 0x68 || mUnk_1e6 == 0x1a0) {
-        func_ov003_020f12bc(this, 1);
+        func_ov003_020f12bc(1);
     }
 }
 
@@ -1512,12 +1512,12 @@ void Unkov003_020f125cY::func_ov003_020f125c() {
     mUnk_28c.func_ov003_020f7b88(0, mUnk_6e0);
 }
 
-void func_ov003_020f12bc(Unkov003_020f0fa4Z *a0, s32 a1) {
+void Unkov003_020f0fa4Z::func_ov003_020f12bc(s32 a1) {
     if (a1 == 0) {
-        ((Unkov003_020f147c *) (s32) a0)->func_ov003_020f147c(0x1000);
+        ((Unkov003_020f147c *) (s32) this)->func_ov003_020f147c(0x1000);
         return;
     }
-    ((Unkov003_020f147c *) (s32) a0)->func_ov003_020f147c(0x2000);
+    ((Unkov003_020f147c *) (s32) this)->func_ov003_020f147c(0x2000);
 }
 
 void *func_ov003_020ffa44(CCaptureContext *a0);

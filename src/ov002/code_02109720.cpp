@@ -325,13 +325,13 @@ void CFieldUpperLobby::func_ov002_0210a808() {
     mUnk_23cc = v5[v4].mUnk_00_c;
     v2 = (s32) data_020bd4c0.func_0205f578(func_02062858(v2));
     mUnk_23d0 = func_ov002_0210a808_inline_j()->mUnk_18c6;
-    mUnk_23d4 = func_ov002_0210aa40(this, (struct Unkov002_0210aa40 *) v2, mUnk_23c8) * 100 / 60;
+    mUnk_23d4 = func_ov002_0210aa40((struct Unkov002_0210aa40 *) v2, mUnk_23c8) * 100 / 60;
     if (mUnk_23d4 > 999) {
         mUnk_23d4 = 999;
     }
 }
 
-s32 func_ov002_0210aa40(CFieldUpperLobby *a0, struct Unkov002_0210aa40 *a1, s32 a2) {
+s32 CFieldUpperLobby::func_ov002_0210aa40(struct Unkov002_0210aa40 *a1, s32 a2) {
     if (a2 == 1) {
         return a1->mUnk_0e;
     }

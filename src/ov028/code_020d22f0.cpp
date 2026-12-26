@@ -23,7 +23,7 @@ void CDemoContext::func_ov028_020d233c() {
     mUnk_1d8 = &data_ov028_020dddb0;
     mUnk_178 = &data_ov028_020ecde8;
     data_ov028_020dd700 = this;
-    func_ov028_020d2838(this);
+    func_ov028_020d2838();
     mUnk_17c.func_0200e4f0(0x20);
     mUnk_1b4.func_ov028_020d576c(0x10);
     ((CActorManage *) mUnk_1d8)->func_v3(0x44);
@@ -183,13 +183,13 @@ void *CDemoContext::func_v0(s32 a1) {
 }
 
 void CDemoContext::func_ov028_020d27fc(void *a1) {
-    func_ov028_020d2838(this);
+    func_ov028_020d2838();
     MI_CpuCopy8(a1, mUnk_674, GetStringLength(a1));
     mUnk_1cc = mUnk_1cc | 2;
 }
 
-void func_ov028_020d2838(CDemoContext *a0) {
-    MI_CpuFill8((void *) ((s32) a0 + 0x674), 0, 0x20);
+void CDemoContext::func_ov028_020d2838() {
+    MI_CpuFill8((void *) ((s32) this + 0x674), 0, 0x20);
 }
 
 s32 CDemoContext::func_ov028_020d2854(s32 a1) {

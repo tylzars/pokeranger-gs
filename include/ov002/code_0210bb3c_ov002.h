@@ -154,6 +154,7 @@ public:
     virtual void func_v9(s32 a1, UnkStruct_020422a4 *a2);
     void func_ov002_0210c5e8(UnkStruct_020422a4 *a1, CCommuPokemon *a2, s32 a3);
     void func_ov002_0210cd4c(s32 a1, struct Unk020bd31c *a2);
+    void func_ov002_0210c520(CFieldWildPokemon *a1);
 };
 
 extern CCommuPlayerManage data_ov002_0212c838;

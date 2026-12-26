@@ -35,7 +35,7 @@ const u8 data_ov028_020dc9b0[48] = {0, 0, 0xe,  0, 5, 0, 1, 0, 0x3c, 0, 0x4b, 0,
                                     0, 0, 0x69, 0, 4, 0, 1, 0, 0,    0, 0x8d, 0, 6,    0,    1,   0,
                                     0, 0, 0xa9, 0, 8, 0, 1, 0, 0x80, 0, 0x2d, 0, 0xff, 0xff, 0xd, 0};
 
-void func_ov028_020dc33c(Unkov028_020db9d8 *a0) {
+void Unkov028_020db9d8::func_ov028_020dc33c() {
     CBGText *v2 __attribute__((aligned(4)));
     s32 v5;
     s32 v4;
@@ -51,7 +51,7 @@ void func_ov028_020dc33c(Unkov028_020db9d8 *a0) {
     v2 = new CBGText();
     v2->func_02006544(2, 4, 1);
     v2->func_v2(1);
-    struct Unkov028_020db9d8 *o = a0;
+    struct Unkov028_020db9d8 *o = this;
     if ((o->mUnk_00 & 4) != 0) {
         v4 = (s32) &data_ov028_020dc980;
         v5 = 0;
@@ -62,13 +62,13 @@ void func_ov028_020dc33c(Unkov028_020db9d8 *a0) {
             v5++;
             v4 += 8;
         } while (v5 < 3);
-        v7 = func_ov028_020dc530((s32) a0, (s32) v2, (s32) data_ov028_020dc9b0, (s32) 6, (s32) 0xe0);
-        a0->func_ov028_020dbf40((char *) (s32) sp20);
+        v7 = func_ov028_020dc530((s32) this, (s32) v2, (s32) data_ov028_020dc9b0, (s32) 6, (s32) 0xe0);
+        func_ov028_020dbf40((char *) (s32) sp20);
         v2->func_02006818(0, 9, 3, 0x10, 9, v7, -1, 0, 0xe, 0x1000115, 0);
         v8 = (s32) sp20;
         v2->func_v3(0, 4, 3, 1, (const void *) v8, 0);
     } else {
-        func_ov028_020dc530((s32) a0, (s32) v2, (s32) data_ov028_020dc998, (s32) 3, (s32) 0xe0);
+        func_ov028_020dc530((s32) this, (s32) v2, (s32) data_ov028_020dc998, (s32) 3, (s32) 0xe0);
     }
     delete v2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204 | 0xc000;

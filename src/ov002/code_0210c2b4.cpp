@@ -60,8 +60,6 @@ void CCommuPokemonManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
     a2->func_02043cd8();
 }
 
-void func_ov002_0210c520(class CCommuPokemonManage *a0, CFieldWildPokemon *a1);
-
 void CCommuPokemonManage::func_ov002_0210c334(s32 a1, s32 a2) {
     s32 v1;
     u32 v2;
@@ -88,7 +86,7 @@ void CCommuPokemonManage::func_ov002_0210c334(s32 a1, s32 a2) {
                 v9 = 1;
                 v9 = (data_020b874c.mUnk_c4.mUnk_04 & (v9 << v8)) == 0 ? 0 : v9;
                 if (v9 != 0) {
-                    func_ov002_0210c520(this, v6);
+                    func_ov002_0210c520(v6);
                 } else if (data_020b874c.mUnk_04 != 0) {
                     func_ov002_0210cd4c(a1, (struct Unk020bd31c *) v6);
                 }
@@ -117,7 +115,7 @@ void CCommuPokemonManage::func_ov002_0210c444(s32 a1, s32 a2) {
                 func_ov002_0210c978(a2, v2, v3);
                 v4 = (data_020b874c.mUnk_c4.mUnk_04 & (1 << v3)) != 0;
                 if (v4 != 0) {
-                    func_ov002_0210c520(this, v2);
+                    func_ov002_0210c520(v2);
                 }
             }
             v2->func_ov002_020fb5a0(a1);
@@ -125,7 +123,7 @@ void CCommuPokemonManage::func_ov002_0210c444(s32 a1, s32 a2) {
     }
 }
 
-void func_ov002_0210c520(CCommuPokemonManage *a0, CFieldWildPokemon *a1) {
+void CCommuPokemonManage::func_ov002_0210c520(CFieldWildPokemon *a1) {
     if (a1 == 0 || a1->mUnk_1d8.mUnk_3b4 == 4) {
         return;
     }

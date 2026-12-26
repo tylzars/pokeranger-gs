@@ -156,7 +156,7 @@ s32 CCapturePlayer::func_ov003_020e413c(Unkov003_020eb170B *a1) {
                 v9 = v10->mUnk_c0;
             }
         } else {
-            v9 = func_ov003_020e2908(this, a1);
+            v9 = func_ov003_020e2908(a1);
         }
         spc.func_02012f04((CActorManage *) v3);
         v11 = (Unkov003_020e413cY *) spc.func_02012f54();

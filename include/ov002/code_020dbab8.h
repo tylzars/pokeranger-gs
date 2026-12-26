@@ -164,6 +164,7 @@ public:
     virtual void func_v0(s32 a1, s32 a2);
     void func_ov002_020de7f0();
     void func_ov002_020df30c(s32 a1, struct Unk020031ac a2, s32 a3);
+    void func_ov002_020df450(s32 a1, s32 a2);
     virtual ~CFieldTargetClearState() {}
     void func_ov002_020dbcd4_inline(s32 *a) {
         mUnk_7b0.mUnk_0c = a[0];

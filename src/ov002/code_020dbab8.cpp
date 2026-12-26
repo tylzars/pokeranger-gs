@@ -1562,12 +1562,12 @@ void CFieldTargetClearState::func_ov002_020de7f0() {
                     if (b->mUnk_80[j]) {
                         found = 1;
                         Unk020031acB pos __attribute__((aligned(4))) = *b->mUnk_80[j]->func_v11();
-                        func_ov002_020df450(this, i, (s32) &pos);
+                        func_ov002_020df450(i, (s32) &pos);
                     }
                 }
                 if (!found) {
                     if (mUnk_350.mUnk_f0[i].mUnk_0c == 0 && (mUnk_85c[i].mUnk_19 & 2) != 0) {
-                        func_ov002_020df450(this, i, 0);
+                        func_ov002_020df450(i, 0);
                     }
                     if (v1.mUnk_00 == 1) {
                         Unk020031ac p;
@@ -1577,7 +1577,7 @@ void CFieldTargetClearState::func_ov002_020de7f0() {
                         s32 k = 3;
                         s32 m = 8;
                         if ((m & f->mUnk_20.mUnk_84) != 0 && f->mUnk_20.func_020126e4(k) != 0) {
-                            func_ov002_020df450(this, i, 0);
+                            func_ov002_020df450(i, 0);
                         }
                         m <<= 1;
                     }
@@ -2082,11 +2082,11 @@ struct func_ov002_020df450_sub {
     /* 214 */ struct func_ov002_020df450_range mUnk_214;
 };
 
-void func_ov002_020df450(CFieldTargetClearState *a0, s32 a1, s32 a2) {
-    struct func_ov002_020df450_sub *sub = (struct func_ov002_020df450_sub *) ((s32) a0 + 0x350);
+void CFieldTargetClearState::func_ov002_020df450(s32 a1, s32 a2) {
+    struct func_ov002_020df450_sub *sub = (struct func_ov002_020df450_sub *) ((s32) this + 0x350);
 
     if (sub->mUnk_f0[a1].mUnk_0c < sub->mUnk_f0[a1].mUnk_0d) {
-        u8 id = *(u8 *) ((u8 *) *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x7ac) + 0x920) + 0x13);
+        u8 id = *(u8 *) ((u8 *) *(s32 *) ((u8 *) *(s32 *) ((u8 *) this + 0x7ac) + 0x920) + 0x13);
         s32 i;
         for (i = 0; i < 6; i++) {
             if (id == data_ov002_0211fa48[i].mUnk_00) {
@@ -2098,8 +2098,8 @@ void func_ov002_020df450(CFieldTargetClearState *a0, s32 a1, s32 a2) {
                     off.mUnk_04 = 0;
                     struct func_ov002_020df450_range *r = &sub->mUnk_214;
                     if (r->mUnk_01 != 0 && sub->mUnk_f0[a1].mUnk_0c == 0) {
-                        s8 dx = a0->func_ov002_020df634(r->mUnk_01);
-                        s8 dy = a0->func_ov002_020df634(r->mUnk_01);
+                        s8 dx = func_ov002_020df634(r->mUnk_01);
+                        s8 dy = func_ov002_020df634(r->mUnk_01);
                         if (r->mUnk_00 == 3) {
                             dx = 0;
                         } else if (r->mUnk_00 == 2) {
@@ -2115,11 +2115,11 @@ void func_ov002_020df450(CFieldTargetClearState *a0, s32 a1, s32 a2) {
                 } else {
                     *(struct Unk020031ac *) &pos = *(struct Unk020031ac *) a2;
                 }
-                a0->func_ov002_020df30c(data_ov002_0211fa48[i].mUnk_02, *(struct Unk020031ac *) &pos, 0);
+                func_ov002_020df30c(data_ov002_0211fa48[i].mUnk_02, *(struct Unk020031ac *) &pos, 0);
             }
         }
         sub->mUnk_1b3 = 2;
-        *(u8 *) ((u8 *) a0 + 0x502) = 1;
+        *(u8 *) ((u8 *) this + 0x502) = 1;
     } else if (sub->mUnk_f0[a1].mUnk_04 != 0x10) {
         sub->mUnk_f0[a1].mUnk_02 = 0;
         sub->mUnk_f0[a1].mUnk_04 = 0x10;
