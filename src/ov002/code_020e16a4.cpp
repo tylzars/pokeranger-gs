@@ -47,7 +47,7 @@ struct Unkov002_020e16a4V {
     /* 00f0 */ s32 mUnk_f0;
     /* 00f4 */ s32 mUnk_f4;
     /* 00f8 */ s32 pad_f8[1939];
-    /* 1f44 */ s32 mUnk_1f44;
+    /* 1f44 */ struct CFieldActorManage *mUnk_1f44;
     /* 1f48 */ struct Unkov002_020e16a4W *mUnk_1f48;
     /* 1f4c */ s32 pad_1f4c[6];
     /* 1f64 */ s32 mUnk_1f64;
@@ -108,7 +108,7 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
     }
     func_02065940((struct Unk02065940 *) mUnk_17c, (u8 *) mUnk_1a0, 0x80);
     ((CActor *) (((UnkVirtuals *) a1)->func_v11(-1)))->func_02010a04(1, 0);
-    func_ov002_02105c3c((CFieldActorManage *) a1->mUnk_1f44);
+    func_ov002_02105c3c(a1->mUnk_1f44);
     mUnk_178 = 0;
     mUnk_3a0 &= ~1;
     mUnk_3a0 &= ~2;

@@ -564,7 +564,7 @@ s32 func_02019f44(struct Unk02019f44 *a0) {
             a0->mUnk_1c = (struct Unk02019f44B *) ((u8 *) a0->mUnk_1c + v14);
             return 0;
         case 4:
-            if (func_0201b328((struct Unk0201b328Y *) a0->mUnk_64) != 0) {
+            if (func_0201b328(a0->mUnk_64) != 0) {
                 if (a0->mUnk_24 < 4) {
                     a0->mUnk_18 = 5;
                     return 1;

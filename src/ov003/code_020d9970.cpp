@@ -177,7 +177,7 @@ s32 UnkStruct_ov003_020d9b80::func_ov003_020d9cf8() {
 
     switch (mUnk_148) {
         case 0:
-            if (((Unk02009064 *) mUnk_14c)->func_0200937c() != 0 && ((Unk02009064 *) mUnk_150)->func_0200937c() != 0) {
+            if (mUnk_14c->func_0200937c() != 0 && mUnk_150->func_0200937c() != 0) {
                 mUnk_e4->func_02018354(1, 0x136d, 0x3900, 0x1400, 0, 1, 0);
                 mUnk_148 = 1;
             }

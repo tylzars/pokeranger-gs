@@ -429,27 +429,27 @@ s32 func_ov025_020d0b0c(Unkov025_020d0b0c *a0) {
 }
 
 s32 func_ov025_020d0b28(s32 *a0) {
-    void *v1;
+    class UnkStruct_020b61b0 *v1;
 
     v1 = &data_020b61b0;
     if (!v1) {
         return 0;
     }
-    return ((UnkStruct_020b61b0 *) v1)->func_02022664(*a0);
+    return v1->func_02022664(*a0);
 }
 
 s32 func_ov025_020d0b50(Unkov025_020d0b0c *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    void *v4;
+    class CDoubleScreenColorFilter *v4;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
     v3 = a0->mUnk_08;
     v4 = &data_ov025_020d2b10.mUnk_18;
     if (v4) {
-        ((CDoubleScreenColorFilter *) v4)->func_ov025_020d08c8(v1, v2, v3, 0x10000);
+        v4->func_ov025_020d08c8(v1, v2, v3, 0x10000);
     }
     return 0;
 }
@@ -498,12 +498,12 @@ s32 func_ov025_020d0bd0(void) {
 
 s32 func_ov025_020d0bf4(s32 *a0) {
     s32 v1;
-    void *v2;
+    struct Unk0200e724Z *v2;
 
     v1 = *a0;
     v2 = (Unk0200e724Z *) &data_ov025_020d2b10.mUnk_f4;
     if (v2) {
-        func_0200e724((Unk0200e724Z *) v2, v1, 0xff, 5, 0, 0, 0, 0, 0, 0);
+        func_0200e724(v2, v1, 0xff, 5, 0, 0, 0, 0, 0, 0);
     }
     return 0;
 }

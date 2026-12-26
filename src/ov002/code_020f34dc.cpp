@@ -85,7 +85,7 @@ void CFieldTargetObjectThrowRock::func_v49(void *a1, s32 a2) {
 }
 
 s32 CFieldTargetObjectThrowRock::func_ov002_020f3690(CFieldContext *a1) {
-    s32 v1;
+    class UnkStruct_020f8854 *v1;
     s32 v2;
     s32 v3;
     Unk020031ac *v4;
@@ -99,14 +99,14 @@ s32 CFieldTargetObjectThrowRock::func_ov002_020f3690(CFieldContext *a1) {
     Unk020031ac sp1c;
     Unk020031ac sp14;
 
-    v1 = (s32) a1->mUnk_1df4;
+    v1 = a1->mUnk_1df4;
     v2 = mUnk_820.mUnk_08;
     v3 = v2 / 2;
     if (v1 != 0) {
         v4 = func_v11();
         sp1c.mUnk_00 = v4->mUnk_00 + mUnk_134;
         sp1c.mUnk_04 = v4->mUnk_04 + mUnk_138;
-        if ((s32) ((UnkStruct_020f8854 *) v1)->func_ov002_020f88ac(func_v11(), &sp1c, v3, 0, &sp14, 0, 0, 1) != 0) {
+        if ((s32) v1->func_ov002_020f88ac(func_v11(), &sp1c, v3, 0, &sp14, 0, 0, 1) != 0) {
             func_v10(&sp14);
             return 1;
         }

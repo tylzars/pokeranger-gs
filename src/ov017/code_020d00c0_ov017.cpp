@@ -454,7 +454,7 @@ void CPlayerStatusScene::func_ov017_020d181c() {
 }
 
 void CPlayerStatusScene::func_ov017_020d1898() {
-    struct Unk02009064 *v1;
+    class UnkStruct_020aa770 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -478,16 +478,16 @@ void CPlayerStatusScene::func_ov017_020d1898() {
     mUnk_14.func_02016878(0, 2, 0);
     mUnk_14.func_02016878(0, 5, 0);
     mUnk_14.func_02016750(
-        0, 2, (const char *) ((UnkStruct_020aa770 *) v1)->func_0200918c(0x10000e6, func_ov017_020d1df8(mUnk_23b0, -1)),
+        0, 2, (const char *) v1->func_0200918c(0x10000e6, func_ov017_020d1df8(mUnk_23b0, -1)),
         0x44, 2, 3, 1, 0);
     mUnk_14.func_02016750(
-        0, 5, (const char *) ((UnkStruct_020aa770 *) v1)->func_0200918c(0x10000e6, func_ov017_020d1e34(mUnk_23b0, -1)),
+        0, 5, (const char *) v1->func_0200918c(0x10000e6, func_ov017_020d1e34(mUnk_23b0, -1)),
         0, 6, 0xb, 0, 0);
     if (mUnk_23b0 == 1) {
         mUnk_14.func_02016878(0, 3, 0);
         mUnk_14.func_02016d6c(0, 1, 0);
     } else {
-        mUnk_14.func_02016750(0, 4, (const char *) ((UnkStruct_020aa770 *) v1)->func_0200918c(0x10000e6, 7), 0x30, 1, 1,
+        mUnk_14.func_02016750(0, 4, (const char *) v1->func_0200918c(0x10000e6, 7), 0x30, 1, 1,
                               1, 0);
         mUnk_14.func_02016d6c(0, 0, 1);
     }

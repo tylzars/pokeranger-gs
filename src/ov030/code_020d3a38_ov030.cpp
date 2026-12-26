@@ -43,7 +43,7 @@ struct Unkov030_020d3a38S {
 void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
     CSignMemoNewState *a0 = this;
     CSignMemoContext *a1 = (CSignMemoContext *) param_1;
-    void *v1;
+    class UnkStruct_020b61b0 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -62,7 +62,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
     v2 = a0->mUnk_04;
     switch (v2) {
         case 5:
-            v3 = ((UnkStruct_020b61b0 *) v1)->func_02022664(0);
+            v3 = v1->func_02022664(0);
             if (v3 != 0) {
                 return;
             }
@@ -93,12 +93,12 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             ((UnkStruct_0201fd68 *) a0->mUnk_0c)->func_02020abc();
             GX_SetVisiblePlane(0x19);
             GXS_SetVisiblePlane(0x10);
-            ((UnkStruct_020b61b0 *) v1)->func_020224f0(0, 0xf, 2);
-            ((UnkStruct_020b61b0 *) v1)->func_020224f0(1, 0xf, 2);
+            v1->func_020224f0(0, 0xf, 2);
+            v1->func_020224f0(1, 0xf, 2);
             a0->mUnk_04 = 8;
             return;
         case 8:
-            v8 = ((UnkStruct_020b61b0 *) v1)->func_02022664(0);
+            v8 = v1->func_02022664(0);
             if (v8 != 0) {
                 return;
             }
@@ -128,7 +128,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             a0->mUnk_04 = 6;
             return;
         case 6:
-            v2 = ((UnkStruct_020b61b0 *) v1)->func_02022664(0);
+            v2 = v1->func_02022664(0);
             if (v2 == 0) {
                 v2 = 1;
                 a1->mUnk_54 = v2;

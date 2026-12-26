@@ -281,12 +281,12 @@ s32 func_ov003_02103584(s32 *a0) {
 
 s32 func_ov003_021035a8(Unkov003_021035a8Z *a0) {
     u16 v1;
-    void *v2;
+    class CActor *v2;
 
     v1 = a0->mUnk_04;
     v2 = func_ov003_0210227c(a0->mUnk_00);
     if (v2 != 0) {
-        ((CActor *) v2)->func_02010968(v1);
+        v2->func_02010968(v1);
     }
     return 0;
 }
@@ -333,12 +333,12 @@ s32 func_ov003_0210360c(Unkov003_0210360c *a0) {
 
 s32 func_ov003_02103694(Unkov003_02103694Z *a0) {
     s32 v1;
-    void *v2;
+    class CSkyEnemyObject *v2;
 
     v1 = a0->mUnk_04;
     v2 = func_ov003_0210227c(a0->mUnk_00);
     if (v2 != 0) {
-        func_ov003_02111268((CSkyEnemyObject *) v2, v1);
+        func_ov003_02111268(v2, v1);
     }
     return 0;
 }

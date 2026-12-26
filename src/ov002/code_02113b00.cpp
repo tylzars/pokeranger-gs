@@ -234,7 +234,6 @@ void CCommuWaitingRoom::func_v4() {
     CFieldScene::func_v4();
 }
 
-// non-matching: size, frame
 void CCommuWaitingRoom::func_ov002_02114490() {
     UnkStruct_020422a4 *v1;
     s32 v2;
@@ -254,14 +253,12 @@ void CCommuWaitingRoom::func_ov002_02114490() {
     if ((v2 & 2) == 0) {
         v4 = 0;
     }
-    v5 = &data_020b874c.mUnk_12c[v2].mUnk_21a;
-    v5->mUnk_04[0] = v3 + 0xc0;
-    v5->mUnk_04[1] = v4 + 0x14a;
-    v5->mUnk_08 = 0x4000;
+    data_020b874c_inline3(v2)->mUnk_04[0] = v3 + 0xc0;
+    data_020b874c_inline3(v2)->mUnk_04[1] = v4 + 0x14a;
+    data_020b874c_inline3(v2)->mUnk_08 = 0x4000;
     v1->func_02044308(v2);
     v6 = data_020bd4e8.func_0205f640(data_020b874c.mUnk_10a0[v2].mUnk_02);
-    data_020b874c_inline4(v2)[1] = v6;
-    data_020b874c.mUnk_12c[v2].mUnk_21a.mUnk_02[0] = v6 & 0xff;
+    data_020b874c.mUnk_12c[v2].mUnk_21a.mUnk_02[0] = data_020b874c_inline4(v2)[1] = v6;
     data_020b874c.mUnk_c4.mUnk_14[v2] = -1;
 }
 

@@ -1910,11 +1910,11 @@ void CDemoCloud::func_v3(IDrawableListener *a1) {
     G3_Identity();
     G3_Translate(mUnk_10d4 << 4, 0, 0);
     G3_MtxMode(1);
-    struct Unkov028_020dabd8X *v2 = (Unkov028_020dabd8X *) mUnk_10d0;
+    struct Unkov028_020dabd8X *v2 = mUnk_10d0;
     if (v2) {
         struct Unkov028_020dabd8Y *v3 = v2->mUnk_40;
         reg_G3_TEXPLTT_BASE = (u32) ((u16) v3->mUnk_04 << 3) >> (4 - (v3->mUnk_00 == 2));
-        struct Unkov028_020dabd8Z *v6 = ((Unkov028_020dabd8X *) mUnk_10d0)->mUnk_3c;
+        struct Unkov028_020dabd8Z *v6 = mUnk_10d0->mUnk_3c;
         reg_G3_TEXIMAGE_PARAM = (u16) v6->mUnk_0c & ~0xe0000000 | (v6->mUnk_04 << 0x1a) | 0x40000000 |
                                 (v6->mUnk_20 << 0x14) | (v6->mUnk_24 << 0x17) | 0x30000 | 0x20000000;
         reg_G3_POLYGON_ATTR = 0x21f00c0;

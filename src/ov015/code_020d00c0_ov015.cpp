@@ -371,7 +371,7 @@ struct Unkov015_020d102cZ {
 void CQuestScene::func_ov015_020d102c(s32 a1, s32 a2) {
     struct Unkov015_020d102cZ *a0 = (struct Unkov015_020d102cZ *) this;
     s32 v1;
-    void *gp;
+    class UnkStruct_020aa770 *gp;
 
     gp = &data_020aa770;
 
@@ -385,7 +385,7 @@ void CQuestScene::func_ov015_020d102c(s32 a1, s32 a2) {
             ((UnkStruct_02016094 *) a0->mUnk_18)->func_02016900(0, a1);
         }
         ((UnkStruct_02016094 *) a0->mUnk_18)
-            ->func_02016750(0, 0xe, (void *) ((s32) ((UnkStruct_020aa770 *) gp)->func_0200918c(0x1000103, v1 + 1)), 4,
+            ->func_02016750(0, 0xe, (void *) ((s32) gp->func_0200918c(0x1000103, v1 + 1)), 4,
                             (a1 << 4) + 1, 1, 0, 0);
         return;
     }

@@ -442,16 +442,16 @@ void CCommuCaptureScene::func_v4() {
 }
 
 void CCommuCaptureScene::func_v7(s32 a1) {
-    s32 v1;
-    s32 v2;
+    class CCaptureState *v1;
+    class CCaptureContext *v2;
     s32 v3;
 
-    v1 = (s32) mUnk_14;
+    v1 = mUnk_14;
     if (v1 != 0) {
-        ((CCaptureState *) v1)->func_v2();
+        v1->func_v2();
     }
-    v2 = (s32) data_ov003_0211dde0;
-    ((CCaptureContext *) v2)->func_v7();
+    v2 = data_ov003_0211dde0;
+    v2->func_v7();
     v3 = (s32) mUnk_18;
     if (v3 == 0) {
         return;

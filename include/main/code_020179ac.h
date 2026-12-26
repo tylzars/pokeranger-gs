@@ -413,7 +413,7 @@ struct Unk02019f44 {
     /* 30 */ u8 pad_30[0x8];
     /* 38 */ struct Unk020188bc *mUnk_38;
     /* 3c */ u8 pad_3c[0x28];
-    /* 64 */ s32 mUnk_64;
+    /* 64 */ struct Unk0201b328Y *mUnk_64;
     /* 68 */ s32 mUnk_68;
 };
 

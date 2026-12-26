@@ -344,7 +344,7 @@ struct Unkov002_02117438V {
     /* 4b */ s8 mUnk_4b;
 };
 
-const struct Unk020031ac data_ov002_0211fbfc[5] = {{0x80, 0x5a}, {0x5a, 0x5a}, {0x50, 0xb0}, {0xe1, -2}, {0x48, 0xa0}};
+
 
 void CReleaseScene::func_ov002_02117438(s32 a1, s32 a2, struct Unkov002_02117438V *a3) {
     CActor *v2;
@@ -646,40 +646,40 @@ void CReleaseScene::func_ov002_02117d90() {
     } while (v1 < a0->mUnk_18);
 }
 
-// non-matching: frame, regs, order
+// non-matching: pool
 s32 CReleaseScene::func_ov002_02117e00(s32 a1) {
     if (mUnk_18 == 0) {
         return 0;
     }
 
-    struct Unk020031ac v2 = data_ov002_0211fbfc[2];
-    struct Unk02117e00_3 v3 = data_ov002_0211fc30;
-    s32 v1 = data_ov002_0211fbfc[0].mUnk_00;
-    struct Unk02117e00_4 v4 = data_ov002_0211fc4c;
-    struct Unk02117e00_5 v5 = data_ov002_0211fc70;
-    struct Unk02117e00_6 v6 = data_ov002_0211fc9c;
-    struct Unk02117e00_7 v7 = data_ov002_0211fcb4;
-    struct Unk02117e00_8 v8 = data_ov002_0211fcec;
-    s32 *t[8] = {&v1, (s32 *) &v2, v3.mUnk_00, v4.mUnk_00, v5.mUnk_00, v6.mUnk_00, v7.mUnk_00, v8.mUnk_00};
+    s32 v1[1] = {128};
+    s32 v2[2] = {80, 176};
+    s32 v3[3] = {48, 128, 208};
+    s32 v4[4] = {64, 160, 96, 192};
+    s32 v5[5] = {88, 168, 48, 128, 208};
+    s32 v6[6] = {40, 112, 184, 72, 144, 216};
+    s32 v7[7] = {64, 128, 192, 32, 96, 160, 224};
+    s32 v8[8] = {32, 96, 160, 224, 32, 96, 160, 224};
+    s32 *t[8] = {v1, v2, v3, v4, v5, v6, v7, v8};
 
     return t[mUnk_18 - 1][a1];
 }
 
-// non-matching: frame, regs, order
+// non-matching: pool
 s32 CReleaseScene::func_ov002_02117f20(s32 a1) {
     if (mUnk_18 == 0) {
         return 0;
     }
 
-    struct Unk020031ac v2 = data_ov002_0211fbfc[1];
-    s32 v1 = data_ov002_0211fbfc[0].mUnk_04;
-    struct Unk02117e00_3 v3 = data_ov002_0211fc24;
-    struct Unk02117e00_4 v4 = data_ov002_0211fc3c;
-    struct Unk02117e00_5 v5 = data_ov002_0211fc5c;
-    struct Unk02117e00_6 v6 = data_ov002_0211fc84;
-    struct Unk02117e00_7 v7 = data_ov002_0211fcd0;
-    struct Unk02117e00_8 v8 = data_ov002_0211fd0c;
-    s32 *t[8] = {&v1, (s32 *) &v2, v3.mUnk_00, v4.mUnk_00, v5.mUnk_00, v6.mUnk_00, v7.mUnk_00, v8.mUnk_00};
+    s32 v1[1] = {90};
+    s32 v2[2] = {90, 90};
+    s32 v3[3] = {90, 90, 90};
+    s32 v4[4] = {60, 60, 121, 121};
+    s32 v5[5] = {60, 60, 121, 121, 121};
+    s32 v6[6] = {60, 60, 60, 121, 121, 121};
+    s32 v7[7] = {60, 60, 60, 121, 121, 121, 121};
+    s32 v8[8] = {60, 60, 60, 60, 121, 121, 121, 121};
+    s32 *t[8] = {v1, v2, v3, v4, v5, v6, v7, v8};
 
     return t[mUnk_18 - 1][a1];
 }

@@ -513,13 +513,13 @@ s32 func_ov002_0211a2b4(struct Unkov002_02119644 *a0) {
 }
 
 s32 func_ov002_0211a2d4(s32 *a0) {
-    void *v1;
+    class UnkStruct_020b61b0 *v1;
 
     v1 = &data_020b61b0;
     if (!v1) {
         return 0;
     }
-    return ((UnkStruct_020b61b0 *) v1)->func_02022664(*a0);
+    return v1->func_02022664(*a0);
 }
 
 struct Unkov002_0211a2fc {

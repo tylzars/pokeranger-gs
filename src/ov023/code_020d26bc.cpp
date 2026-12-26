@@ -71,7 +71,7 @@ CWaterEventState::~CWaterEventState() {}
 CWaterInfoState::CWaterInfoState() {}
 
 void CWaterInfoState::func_v0(Unkov023_020d2654 *a1) {
-    struct Unk02009064 *v1;
+    class UnkStruct_020aa770 *v1;
     const char *v2;
 
     a1->mUnk_1874 = 0;
@@ -90,9 +90,9 @@ void CWaterInfoState::func_v0(Unkov023_020d2654 *a1) {
     func_02008fb8(&data_020aa750, 0x1000114);
     v1 = &data_020aa770;
     if (a1->mUnk_185c == 0) {
-        v2 = ((UnkStruct_020aa770 *) v1)->func_0200918c(0x100010f, 1);
+        v2 = v1->func_0200918c(0x100010f, 1);
         ((CBGText *) &mUnk_1dc)->func_v3(0, 0x80, 0x40, 1, v2, 1);
-        v2 = ((UnkStruct_020aa770 *) v1)->func_0200918c(0x100010f, 2);
+        v2 = v1->func_0200918c(0x100010f, 2);
         ((CBGText *) &mUnk_1dc)->func_v3(0, 0x80, 0x50, 1, v2, 1);
         func_ov023_020d2f58(1, 0x60, 5);
         func_ov023_020d2f58(1, 0x50, 6);
@@ -101,9 +101,9 @@ void CWaterInfoState::func_v0(Unkov023_020d2654 *a1) {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x300;
         mUnk_278 = 5;
     } else {
-        v2 = ((UnkStruct_020aa770 *) v1)->func_0200918c(0x100010f, 5);
+        v2 = v1->func_0200918c(0x100010f, 5);
         ((CBGText *) &mUnk_1dc)->func_v3(0, 0x80, 0, 1, v2, 1);
-        v2 = ((UnkStruct_020aa770 *) v1)->func_0200918c(0x100010f, 6);
+        v2 = v1->func_0200918c(0x100010f, 6);
         ((CBGText *) &mUnk_1dc)->func_v3(0, 0x80, 0x10, 1, v2, 1);
         func_ov023_020d2f58(1, 0x20, 3);
         func_ov023_020d2f58(1, 0x10, 4);

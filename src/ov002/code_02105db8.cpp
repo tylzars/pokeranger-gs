@@ -1025,7 +1025,7 @@ void CFieldUpperNormal::func_ov002_02107c98() {
 }
 
 void CFieldUpperNormal::func_ov002_02107cd8() {
-    void *v1;
+    class UnkStruct_020aa770 *v1;
     s32 v3;
     s32 v4;
 
@@ -1039,11 +1039,11 @@ void CFieldUpperNormal::func_ov002_02107cd8() {
     mUnk_08.func_02016878(1, 0, 0);
     mUnk_08.func_02016878(1, 1, 0);
     if (v3 != 0 && v3 >= 0) {
-        mUnk_08.func_02016750(1, 0, (void *) (s32) ((UnkStruct_020aa770 *) v1)->func_0200918c(0x100010a, v3), 0x38, 0,
+        mUnk_08.func_02016750(1, 0, (void *) (s32) v1->func_0200918c(0x100010a, v3), 0x38, 0,
                               7, 1, 0);
     }
     if (v4 != 0 && v4 >= 0) {
-        mUnk_08.func_02016750(1, 1, (void *) ((s32) ((UnkStruct_020aa770 *) v1)->func_0200918c(0x100010a, v4 + 0xd)),
+        mUnk_08.func_02016750(1, 1, (void *) ((s32) v1->func_0200918c(0x100010a, v4 + 0xd)),
                               0x38, 0, 1, 1, 0);
     }
     func_ov002_02107ebc();

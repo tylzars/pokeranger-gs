@@ -270,12 +270,12 @@ s32 func_02064a98(s32 *a0) {
 
 s32 func_02064ac0(struct Unk02064ac0Z *a0) {
     u16 v1;
-    void *v2;
+    class CActor *v2;
 
     v1 = a0->mUnk_04;
     v2 = func_020645c8(a0->mUnk_00);
     if (v2 != 0) {
-        ((CActor *) v2)->func_02010968(v1);
+        v2->func_02010968(v1);
     }
     return 0;
 }

@@ -164,13 +164,13 @@ void CSignMemoOverwriteState::func_v3() {
 }
 
 void CSignMemoOverwriteState::func_v11(struct Unkov030_020d44f4Y *a1) {
-    s32 v1;
+    struct Unk02010668 *v1;
     s32 v2;
     s32 v3;
 
-    v1 = (s32) func_0200e724((struct Unk0200e724Z *) a1->mUnk_18, 0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
+    v1 = func_0200e724((struct Unk0200e724Z *) a1->mUnk_18, 0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
     func_ov030_020d4fa0((struct Unkov030_020d4fa0Z *) &mUnk_c90);
-    mUnk_c90.func_0203ead4((struct Unk02010668 *) v1);
+    mUnk_c90.func_0203ead4(v1);
     mUnk_c90.mUnk_c28 = 0x666;
     mUnk_c90.mUnk_c2c = 0x40000;
     mUnk_c90.mUnk_c30 = 0x67000;
@@ -180,7 +180,7 @@ void CSignMemoOverwriteState::func_v11(struct Unkov030_020d44f4Y *a1) {
                         *(u8 *) ((u8 *) v3 + v2 + 0x5d0c));
     func_ov030_020d5088((struct Unkov030_020d5088 *) &mUnk_c90);
     func_ov030_020d4fa0((struct Unkov030_020d4fa0Z *) &mUnk_40);
-    mUnk_40.func_0203ead4((struct Unk02010668 *) v1);
+    mUnk_40.func_0203ead4(v1);
     mUnk_40.mUnk_c28 = 0x666;
     mUnk_40.mUnk_c2c = 0xc0000;
     mUnk_40.mUnk_c30 = 0x67000;

@@ -167,7 +167,7 @@ void CActor::func_v2(s32 a1) {
     } else {
         mUnk_134 = mUnk_138 = 0;
     }
-    if (mUnk_120 == 2 && (v11 = (CActor *) mUnk_140)) {
+    if (mUnk_120 == 2 && (v11 = mUnk_140)) {
         func_02010980((Unk02010980 *) v11->func_v11());
     }
     if ((mUnk_f0.mUnk_00 & 0x80000000) != 0) {
@@ -372,7 +372,7 @@ void CActor::func_02010a04(s32 a1, CActor *a2) {
     mUnk_120 = a1;
     if (!(a1 == 0 || a1 == 1)) {
         if (a1 == 2) {
-            mUnk_140 = (s32) a2;
+            mUnk_140 = a2;
         }
     }
 }

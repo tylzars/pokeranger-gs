@@ -298,7 +298,7 @@ struct Unkov003_02102428Y {
 s32 data_ov003_0211c9c0[2] = {0xf3, 0xf4};
 
 s32 func_ov003_02102428(s32 *a0) {
-    s32 v1;
+    class CSkyContext *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -306,8 +306,8 @@ s32 func_ov003_02102428(s32 *a0) {
     struct Unkov003_02102428Y sp0;
 
     v2 = a0[0];
-    v1 = (s32) data_ov003_02123148;
-    ((CSkyContext *) v1)->mUnk_e50 = 0x18;
+    v1 = data_ov003_02123148;
+    v1->mUnk_e50 = 0x18;
     sp0.mUnk_00 = ((Unkov003_02102428Y *) data_ov003_02122cd8[0].mUnk_104)->mUnk_00;
     v4 = *(s32 *) ((u8 *) &sp0) + 0x1100000;
     v3 = *(s32 *) ((u8 *) &sp0 + 8) + 0xcc0000;
@@ -319,7 +319,7 @@ s32 func_ov003_02102428(s32 *a0) {
     *(s32 *) ((u8 *) &sp0 + 8) = v3;
     data_020bd508.mUnk_08 = v3 / 0x1980 * 0xc0 >> 0xc;
     data_020bd508.mUnk_0c = 1;
-    ((CSkyContext *) v1)->mUnk_e44 = 6;
+    v1->mUnk_e44 = 6;
     return 0;
 }
 

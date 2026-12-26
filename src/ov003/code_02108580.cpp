@@ -50,7 +50,7 @@ static inline BOOL func_ov003_02108580_inline(s32 a0) {
 }
 
 s32 CSkyMenuState::func_ov003_02108580() {
-    Unk02009064 *d;
+    class UnkStruct_020aa770 *d;
     struct Unkov003_0210884cC *a;
     s32 b;
     s32 c;
@@ -89,7 +89,7 @@ s32 CSkyMenuState::func_ov003_02108580() {
     a = mUnk_10;
     for (s32 i = 0; i < mUnk_0c; i++) {
         mUnk_b0.func_v3(0, 0, i * 16 + 1, 1,
-                        (const char *) ((UnkStruct_020aa770 *) d)->func_0200918c(0x100010a, a[i].mUnk_04), 0);
+                        (const char *) d->func_0200918c(0x100010a, a[i].mUnk_04), 0);
     }
     b = 0x2000;
     c = 0x100;

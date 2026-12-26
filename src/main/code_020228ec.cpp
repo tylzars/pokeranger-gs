@@ -1323,16 +1323,16 @@ s32 UnkStruct_020287f4::func_02024b2c(s32 a1, UnkStruct_02023088 *a2, s32 a3) {
 
 s32 UnkStruct_020287f4::func_02024bb0(s32 a1, s32 a2) {
     s32 v1;
-    s32 v3;
+    class CEnvEffectBase *v3;
     s32 v4;
     s32 v5;
-    s32 v6;
+    class CEnvEffectBase *v6;
 
     v1 = -1;
     for (s32 v2 = 0; v2 < 0x20; v2++) {
         if (mUnk_00[v2] == 0) {
-            v3 = (s32) func_02024ca4(a1, a2);
-            mUnk_00[v2] = (CEnvEffectBase *) v3;
+            v3 = func_02024ca4(a1, a2);
+            mUnk_00[v2] = v3;
             if (v3 != 0) {
                 v5 = -1;
                 mUnk_80[v2] = a1;
@@ -1342,8 +1342,8 @@ s32 UnkStruct_020287f4::func_02024bb0(s32 a1, s32 a2) {
                 }
                 if (a1 != 0xe9 && a1 != 0x104 && a1 != (v4 = 0x105) && a1 != (v5 = v4 + 1) && a1 != (v5 = v4 + 2) &&
                     a1 != 0xf0) {
-                    v6 = (s32) mUnk_00[v2];
-                    ((CEnvEffectBase *) v6)->func_v18(0, -1);
+                    v6 = mUnk_00[v2];
+                    v6->func_v18(0, -1);
                 }
                 v1 = v2;
                 v5 = a1 == 0xf1 ? (s32) mUnk_00[v2] : 0;

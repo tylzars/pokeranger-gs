@@ -313,7 +313,7 @@ static inline s32 func_ov002_02115b1c_inline(Vec3 *a0) {
 s32 CCommuWaitingRoomState::func_ov002_02115b1c(void *a1x, void *a2) {
     struct Unkov002_02115b1c_2 *a1 = (struct Unkov002_02115b1c_2 *) a1x;
     s32 v1;
-    void *v3;
+    class UnkStruct_0201c520 *v3;
     CFieldPlayer *v2;
     s32 v5;
     s32 *v4;
@@ -337,7 +337,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(void *a1x, void *a2) {
         func_ov002_021005e0(v2);
         if (v1) {
             ((CCommuWaitingRoomState *) this)->mUnk_98 = 3;
-            ((UnkStruct_0201c520 *) v3)->func_0201cccc(0x1000112, 0xa, 0, 1, 1, 1, 1, 0);
+            v3->func_0201cccc(0x1000112, 0xa, 0, 1, 1, 1, 1, 0);
             return 0;
         }
     }
@@ -348,7 +348,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(void *a1x, void *a2) {
                 ((CCommuWaitingRoomState *) this)->mUnk_98 = 1;
                 ((CCommuWaitingRoomState *) this)->mUnk_9c = ((UnkStruct_020422a4 *) a2)->vfunc_44();
                 *v4 = 1;
-                ((UnkStruct_0201c520 *) v3)->func_0201cccc(0x1000112, 9, 0, 1, 1, 1, 1, 0);
+                v3->func_0201cccc(0x1000112, 9, 0, 1, 1, 1, 1, 0);
             }
             return 0;
         }

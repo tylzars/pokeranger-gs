@@ -31,7 +31,7 @@ s32 func_ov003_020e3fb4(s32 a0, s32 a1) {
     s32 v5;
     s32 v6;
     s32 v7;
-    s32 v8;
+    class CCaptureCommandManage *v8;
     s32 v9;
     s32 v10;
     s32 v11;
@@ -63,7 +63,7 @@ s32 func_ov003_020e3fb4(s32 a0, s32 a1) {
     if (func_ov003_020d1634() == 0) {
         return 0;
     }
-    v8 = (s32) data_ov003_0211e234;
+    v8 = data_ov003_0211e234;
     func_02012f04(&spc, (CActorManage *) data_ov003_0211e22c);
     v9 = (s32) func_02012f54(&spc);
     switch (v9) {
@@ -77,7 +77,7 @@ s32 func_ov003_020e3fb4(s32 a0, s32 a1) {
                     if (args[1] != 0) {
                         v11 = (s16) v11 * 0x1334 << 4 >> 0x10;
                     }
-                    ((CCaptureCommandManage *) v8)->func_v4(v10, 1, v11, 0, p->mUnk_92 & 0xff, p->mUnk_170.mUnk_48);
+                    v8->func_v4(v10, 1, v11, 0, p->mUnk_92 & 0xff, p->mUnk_170.mUnk_48);
                 }
                 v9 = (s32) func_02012f54(&spc);
             } while (v9 != 0);

@@ -615,7 +615,7 @@ struct Unkov023_020d2464Y {
     /* 1854 */ s32 mUnk_1854;
     /* 1858 */ s32 pad_1858[2];
     /* 1860 */ s32 mUnk_1860;
-    /* 1864 */ s32 mUnk_1864;
+    /* 1864 */ class CActorManage *mUnk_1864;
     /* 1868 */ s32 pad_1868[154];
     /* 1ad0 */ s32 mUnk_1ad0;
     /* 1ad4 */ s32 pad_1ad4[1];
@@ -643,7 +643,7 @@ s32 func_ov023_020d2464(CWaterNormalState *a0, Unkov023_020d2464Y *a1) {
             func_ov023_020d0eec((Unkov023_020d0eecZ *) a1);
             return 1;
         }
-        v2 = (Unkov023_020d2464X *) ((CActorManage *) a1->mUnk_1864)->func_02012e2c(0x10000000);
+        v2 = (Unkov023_020d2464X *) a1->mUnk_1864->func_02012e2c(0x10000000);
         v3 = v2->mUnk_1e0 - a1->mUnk_1f8;
         v4 = a1->mUnk_1ad0;
         if (a1->mUnk_1860 != 0) {

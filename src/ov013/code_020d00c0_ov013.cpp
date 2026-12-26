@@ -304,8 +304,8 @@ struct Unkov013_020d0e44T {
     struct Unkov013_020d0e44E e[7];
 };
 void CSubMap003Scene::func_ov013_020d0e44() {
-    void *snd = &data_020b617c;
-    void *msg = &data_020aa770;
+    class UnkStruct_020b617c *snd = &data_020b617c;
+    class UnkStruct_020aa770 *msg = &data_020aa770;
     s32 v2 = mUnk_14.func_0201692c(1);
     s32 v3 = -1;
     struct Unkov013_020d0e44T t = {207, 3, -1,  2, -1, 8, 218, 4, 0,   6, 0, 10, 219, 5,  1,   6, 2,  10, 237, 6, -1, 4,
@@ -313,7 +313,7 @@ void CSubMap003Scene::func_ov013_020d0e44() {
     if (v2 >= 3 && v2 <= 9) {
         s32 v5 = v2 - 3;
         if (mUnk_23c8[v5 + 0x17] == 1 && mUnk_23b0 != v5) {
-            ((UnkStruct_020b617c *) snd)->func_0202208c(0xf2);
+            snd->func_0202208c(0xf2);
             mUnk_23b4 = v5;
             v3 = t.e[v5].mUnk_00;
         }
@@ -333,8 +333,8 @@ void CSubMap003Scene::func_ov013_020d0e44() {
     s32 v10 = data_020b7954.func_0203f478(v3)->mUnk_1a;
     mUnk_14.func_02016878(0, 0xb, 0);
     mUnk_14.func_02016878(0, 0xc, 0);
-    mUnk_14.func_02016750(0, 0xb, (void *) (s32) ((UnkStruct_020aa770 *) msg)->func_0200918c(0x100010a, v10), 0x34, 6,
+    mUnk_14.func_02016750(0, 0xb, (void *) (s32) msg->func_0200918c(0x100010a, v10), 0x34, 6,
                           7, 1, 0);
-    mUnk_14.func_02016750(0, 0xc, (void *) ((s32) ((UnkStruct_020aa770 *) msg)->func_0200918c(0x100010a, v9 + 0xd)),
+    mUnk_14.func_02016750(0, 0xc, (void *) ((s32) msg->func_0200918c(0x100010a, v9 + 0xd)),
                           0x34, 6, 1, 1, 0);
 }

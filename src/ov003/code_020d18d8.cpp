@@ -1702,8 +1702,8 @@ void func_ov003_020d4774(s32 a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
-    s32 v4;
-    s32 v5;
+    class CActor *v4;
+    class CActor *v5;
 
     v1 = 0;
     v2 = a0;
@@ -1721,13 +1721,13 @@ void func_ov003_020d4774(s32 a0) {
     v3 = (s32) func_0200e61c((CActorDataManage *) ge4dc, 0x1000160, -1, 0x45);
     if (v3 != 0) {
         o->mUnk_117c.func_02010668((void *) v3, 0);
-        v4 = (s32) &o->mUnk_117c;
-        ((CActor *) v4)->func_v5(0x400, 1);
+        v4 = &o->mUnk_117c;
+        v4->func_v5(0x400, 1);
         o->mUnk_117c.mUnk_128 = 1;
         o->mUnk_117c.mUnk_130 = 0x8ab;
         o->mUnk_1350.func_02010668((void *) v3, 0);
-        v5 = (s32) &o->mUnk_1350;
-        ((CActor *) v5)->func_v5(0x800, 1);
+        v5 = &o->mUnk_1350;
+        v5->func_v5(0x800, 1);
         o->mUnk_1350.mUnk_128 = 1;
         o->mUnk_1350.mUnk_130 = 0x8a8;
     }

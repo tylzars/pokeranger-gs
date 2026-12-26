@@ -113,11 +113,11 @@ void CFieldPartyAbsorbState::func_v4(CFieldContext *a1) {}
 CFieldToGameOverState::CFieldToGameOverState() {}
 
 void CFieldToGameOverState::func_v0(CFieldContext *a1) {
-    s32 v1;
+    class CFieldUpper *v1;
 
-    v1 = (s32) a1->mUnk_1f48;
-    ((CFieldUpper *) v1)->mUnk_1c = 0;
-    ((CFieldUpper *) v1)->mUnk_14 = 0;
+    v1 = a1->mUnk_1f48;
+    v1->mUnk_1c = 0;
+    v1->mUnk_14 = 0;
     a1->mUnk_1f48->mUnk_18 = 0;
     if (((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022580(1) != 1 ||
         ((UnkStruct_020b61b0 *) (((s32) &data_020b61b0)))->func_02022664(1) != 0) {

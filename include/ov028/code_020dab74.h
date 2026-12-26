@@ -52,7 +52,7 @@ public:
     /* 05a4 */ s32 mUnk_5a4[17][21];
     /* 0b38 */ s32 mUnk_b38[17][21];
     /* 10cc */ u8 pad_10cc[0x4];
-    /* 10d0 */ s32 mUnk_10d0;
+    /* 10d0 */ struct Unkov028_020dabd8X *mUnk_10d0;
     /* 10d4 */ s32 mUnk_10d4;
 };
 

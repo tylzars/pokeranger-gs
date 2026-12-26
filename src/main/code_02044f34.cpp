@@ -391,7 +391,7 @@ void CCommuScene::func_02045b08() {
 }
 
 void CCommuScene::func_02045bb4(s32 a1) {
-    void *v1;
+    class UnkStruct_020b61b0 *v1;
     UnkStruct_020422a4 *v2;
     UnkStruct_020422a4 *v3;
     UnkStruct_020422a4 *v4;
@@ -415,10 +415,10 @@ void CCommuScene::func_02045bb4(s32 a1) {
         return;
     }
     func_02022694();
-    if (((UnkStruct_020b61b0 *) v1)->func_02022664(0) != 0) {
+    if (v1->func_02022664(0) != 0) {
         return;
     }
-    if (((UnkStruct_020b61b0 *) v1)->func_02022664(1) != 0) {
+    if (v1->func_02022664(1) != 0) {
         return;
     }
     if (data_020b874c.mUnk_1178 == 2) {

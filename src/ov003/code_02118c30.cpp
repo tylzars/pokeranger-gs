@@ -52,7 +52,7 @@ struct Unkov003_021193f4_2 {
     /* 04 */ u8 pad_04[0x48];
     /* 4c */ struct Unkov003_021193f4D *mUnk_4c;
     /* 50 */ u8 pad_50[0x48];
-    /* 98 */ s32 mUnk_98;
+    /* 98 */ struct Unk02009064 *mUnk_98;
     /* 9c */ s32 mUnk_9c;
     /* a0 */ s32 mUnk_a0;
     /* a4 */ s32 mUnk_a4;
@@ -251,7 +251,7 @@ void func_ov003_021193f4(Unkov003_021193f4_2 *a0, s32 a1) {
         if (v7 >= a0->mUnk_a4) {
             return;
         }
-        v9 = (s32) ((Unk02009064 *) a0->mUnk_98)->func_02009354(v7);
+        v9 = (s32) a0->mUnk_98->func_02009354(v7);
         ((UnkVirtuals *) a0)->func_v3(0, 0x80, v8, 1, v9, 1);
         return;
     }
@@ -268,7 +268,7 @@ void func_ov003_021193f4(Unkov003_021193f4_2 *a0, s32 a1) {
     if (v10 >= a0->mUnk_a4) {
         return;
     }
-    v13 = (s32) ((Unk02009064 *) a0->mUnk_98)->func_02009354(v10);
+    v13 = (s32) a0->mUnk_98->func_02009354(v10);
     v14 = &a0->mUnk_4c;
     ((UnkVirtuals *) v14)->func_v3(0, 0x80, v11, 1, v13, 1);
 }

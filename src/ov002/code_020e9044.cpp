@@ -506,7 +506,7 @@ void func_ov002_020e946c(struct Unkov002_020e946cY *a0, struct Unkov002_020e946c
 struct Unkov002_020e96ccZ {
     /* 000 */ s32 pad_00[5];
     /* 014 */ u8 mUnk_14[0x108];
-    /* 11c */ s32 mUnk_11c;
+    /* 11c */ class CFieldPartyNpc *mUnk_11c;
     /* 120 */ s32 mUnk_120;
 };
 
@@ -537,7 +537,7 @@ void func_ov002_020e96cc(struct Unkov002_020e96ccZ *a0, struct Unkov002_020e96cc
     func_ov002_020ec2b4((struct Unkov002_020ec5d8Z *) a0->mUnk_14, v1);
     v2 = func_02003108(v1->mUnk_00 - a1->mUnk_b4, v1->mUnk_04 - a1->mUnk_b8);
     if (a1->mUnk_0c == 1) {
-        v3 = (Unkov002_020ec2b4X *) func_ov002_020ec5a4((s32) a0->mUnk_14, (CFieldPartyNpc *) a0->mUnk_11c);
+        v3 = (Unkov002_020ec2b4X *) func_ov002_020ec5a4((s32) a0->mUnk_14, a0->mUnk_11c);
         if (func_02003108(v3->mUnk_00 - a1->mUnk_b4, v3->mUnk_04 - a1->mUnk_b8) < v2) {
             func_ov002_020e986c((s32) a0, (struct Unk020bd31c *) a1, (s32) 1);
             return;

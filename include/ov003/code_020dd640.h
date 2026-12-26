@@ -270,7 +270,7 @@ struct Unkov003_020eb4f4 {
     /* 0158 */ u8 mUnk_158;
     /* 0159 */ u8 mUnk_159;
     /* 015a */ u8 pad_15a[0x3252];
-    /* 33ac */ struct Unkov003_020ead48 *mUnk_33ac;
+    /* 33ac */ struct Unkov003_020ec8dc *mUnk_33ac;
 };
 
 void func_ov003_020dd640(CCapturePlayer *a0);

@@ -129,7 +129,7 @@ struct Unkov002_020f6224_3 {
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
-    /* 40 */ struct Unk0200e688 *mUnk_40;
+    /* 40 */ struct Unk0200e688_2 *mUnk_40;
 };
 
 s32 func_ov002_020f62f8(struct Unkov002_020f6224_3 *a0) {
@@ -143,7 +143,7 @@ s32 func_ov002_020f62f8(struct Unkov002_020f6224_3 *a0) {
             v2 = a0->mUnk_20 == 5;
             if (v2 != 0) {
                 a0->mUnk_24 = func_0200e688(
-                    (struct Unk0200e688_2 *) a0->mUnk_40, (struct Unk0200e688B_6 *) &a0->mUnk_0c, a0->mUnk_04,
+                    a0->mUnk_40, (struct Unk0200e688B_6 *) &a0->mUnk_0c, a0->mUnk_04,
                     a0->mUnk_08 | 0x10, a0->mUnk_28, a0->mUnk_2c, a0->mUnk_30, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
                 ((CBinaryFile *) &a0->mUnk_0c)->func_02002150();
                 a0->mUnk_00 = 2;

@@ -201,7 +201,7 @@ public:
     /* 134 */ s32 mUnk_134;
     /* 138 */ s32 mUnk_138;
     /* 13c */ s32 mUnk_13c;
-    /* 140 */ s32 mUnk_140;
+    /* 140 */ class CActor *mUnk_140;
     /* 144 */ s32 mUnk_144;
     /* 148 */ CDrawImp mUnk_148;
 };

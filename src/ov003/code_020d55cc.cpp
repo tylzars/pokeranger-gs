@@ -284,7 +284,7 @@ void CCaptureUpper::func_ov003_020d5c54(s32 a1) {
 
 void CCaptureUpper::func_ov003_020d5ca0() {
     s32 v1;
-    void *v2;
+    class UnkStruct_020b61b0 *v2;
     s32 v3;
     UnkStruct_02112d98 *v4;
     UnkStruct_02112d98 *v5;
@@ -298,7 +298,7 @@ void CCaptureUpper::func_ov003_020d5ca0() {
     v2 = &data_020b61b0;
     switch (v1) {
         case 1:
-            if (((UnkStruct_020b61b0 *) v2)->func_02022664(1) != 0) {
+            if (v2->func_02022664(1) != 0) {
                 return;
             }
             v3 = mUnk_08;
@@ -346,10 +346,10 @@ void CCaptureUpper::func_ov003_020d5ca0() {
             v10 = mUnk_0c;
             v10->func_v2();
             mUnk_10 = 4;
-            ((UnkStruct_020b61b0 *) v2)->func_020224f0(1, 0xf, 1);
+            v2->func_020224f0(1, 0xf, 1);
             return;
         case 4:
-            if (((UnkStruct_020b61b0 *) v2)->func_02022664(1) == 0) {
+            if (v2->func_02022664(1) == 0) {
                 mUnk_10 = 0;
             }
             return;

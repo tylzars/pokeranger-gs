@@ -449,7 +449,7 @@ void func_ov003_020d6b74(CCaptureUpperNormalScreen *a0) {
     if (a0->mUnk_24a8 != 3) {
         return;
     }
-    void *v4 = &data_020aa770;
+    class UnkStruct_020aa770 *v4 = &data_020aa770;
     s32 v2;
     struct Unkov003_0211ad9c_m *v1 = ((Unkov003_0211ad9c_m *) &data_ov003_0211ad9c);
     v2 = 0;
@@ -459,7 +459,7 @@ void func_ov003_020d6b74(CCaptureUpperNormalScreen *a0) {
         if (v3 != 0xffff) {
             a0->mUnk_08.func_02016750(
                 1, v1->mUnk_18,
-                ((UnkStruct_020aa770 *) v4)
+                v4
                     ->func_0200918c(0x100010c, ((Unkov002_02117438 *) data_020bd37c.func_0205f25c(v3))->mUnk_2e),
                 0x20, 1, 1, 1, 1);
         }

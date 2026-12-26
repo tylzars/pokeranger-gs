@@ -59,7 +59,7 @@ void func_ov003_020d74a0(Unkov003_020d74a0 *a0, s32 a1) {
     struct Unkov003_0211ad9c *v1;
     s32 v5;
     s32 v6;
-    void *gp;
+    class UnkStruct_020aa770 *gp;
 
     gp = &data_020aa770;
 
@@ -80,7 +80,7 @@ void func_ov003_020d74a0(Unkov003_020d74a0 *a0, s32 a1) {
         ((UnkStruct_02016094 *) a0->mUnk_08)
             ->func_02016750(
                 1, v1->mUnk_0c[3],
-                (void *) ((s32) ((UnkStruct_020aa770 *) gp)
+                (void *) ((s32) gp
                               ->func_0200918c(0x100010c, ((struct Unkov002_02117438 *) data_020bd37c.func_0205f25c(
                                                               a0->mUnk_24c0[a1]))
                                                              ->mUnk_2e)),
@@ -319,7 +319,7 @@ void CCaptureUpperResultScreen::func_v6() {
 struct Unkov003_020d7df0_2 {
     /* 0000 */ u8 pad_00[0x8];
     /* 0008 */ u8 mUnk_08[0x125c];
-    /* 1264 */ struct Unk02001fa4 *mUnk_1264;
+    /* 1264 */ struct Unk02019c38 *mUnk_1264;
     /* 1268 */ u8 pad_1268[0x113c];
     /* 23a4 */ s32 mUnk_23a4;
     /* 23a8 */ s32 mUnk_23a8;
@@ -385,7 +385,7 @@ s32 CCaptureUpperResultScreen::func_v7() {
             v3 = a0->mUnk_2438;
             if (v3->mUnk_88 != 0) {
                 a0->mUnk_23c9 = 1;
-                func_02019c38((Unk02019c38 *) a0->mUnk_1264);
+                func_02019c38(a0->mUnk_1264);
                 v3->mUnk_88 = 0;
             }
             break;
@@ -729,7 +729,7 @@ void CCaptureUpperResultScreen::func_ov003_020d89a8() {
 struct Unkov003_020d8ac0 {
     /* 0000 */ u8 pad_00[0x8];
     /* 0008 */ struct Unk02016c84Y mUnk_08;
-    /* 22d8 */ struct Unk0201a5f8 *mUnk_22d8;
+    /* 22d8 */ struct Unk0201a5f8Y *mUnk_22d8;
     /* 22dc */ u8 pad_22dc[0xb4];
     /* 2390 */ s32 mUnk_2390;
     /* 2394 */ u8 pad_2394[0x10];
@@ -755,7 +755,7 @@ void func_ov003_020d8ac0(Unkov003_020d8ac0 *a0) {
     s32 v7;
     s32 v8;
 
-    func_0201a5f8((Unk0201a5f8Y *) a0->mUnk_22d8, 0x11);
+    func_0201a5f8(a0->mUnk_22d8, 0x11);
     v1 = a0->mUnk_23b4;
     switch (v1) {
         case 0:

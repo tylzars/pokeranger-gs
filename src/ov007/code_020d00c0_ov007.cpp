@@ -242,13 +242,13 @@ void CSignScene::LoadResource() {
 }
 
 void CSignScene::ReleaseResource() {
-    void *v1;
+    class UnkStruct_020aa770 *v1;
 
     v1 = &data_020aa770;
-    ((UnkStruct_020aa770 *) v1)->func_020091b0(0x100010c);
+    v1->func_020091b0(0x100010c);
     if (mUnk_591c == 5) {
-        ((UnkStruct_020aa770 *) v1)->func_020091b0(0x100003f);
-        ((UnkStruct_020aa770 *) v1)->func_020091b0(0x100010b);
+        v1->func_020091b0(0x100003f);
+        v1->func_020091b0(0x100010b);
     }
     mUnk_10.func_0201fd58();
     func_0201fcec((UnkStruct_0201fd68 *) &mUnk_10);

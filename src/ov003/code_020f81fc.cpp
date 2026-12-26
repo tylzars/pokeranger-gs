@@ -55,7 +55,7 @@ void Unkov003_0211e228::func_ov003_020f8228(void *a1) {
 }
 
 void Unkov003_0211e228::func_ov003_020f82d4() {
-    s32 v3;
+    class CPokemonSkill *v3;
     s32 v2;
     s32 v1;
 
@@ -67,9 +67,9 @@ void Unkov003_0211e228::func_ov003_020f82d4() {
         v2++;
         v1 += 0x38;
     } while (v2 < 8);
-    v3 = (s32) mUnk_1c0;
+    v3 = mUnk_1c0;
     if (v3 != 0) {
-        delete[] (CPokemonSkill *) v3;
+        delete[] v3;
         mUnk_1c0 = 0;
     }
     mUnk_1c4 = 0;

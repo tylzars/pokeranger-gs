@@ -1069,7 +1069,7 @@ void CDictionaryScene::func_ov009_020d29cc(s32 a1) {
 }
 
 void CDictionaryScene::func_ov009_020d2a44() {
-    void *p = &data_020aa770;
+    class UnkStruct_020aa770 *p = &data_020aa770;
     s32 i = 0;
 
     mUnk_2594 = 0x7000400;
@@ -1081,7 +1081,7 @@ void CDictionaryScene::func_ov009_020d2a44() {
         }
         if (mUnk_2538 == data_ov009_020d449c[i]) {
             func_ov009_020d2ae8(data_ov009_020d449c[i + 1], data_ov009_020d449c[i + 2],
-                                ((UnkStruct_020aa770 *) p)->func_0200918c(0x10000e1, data_ov009_020d449c[i + 3]),
+                                p->func_0200918c(0x10000e1, data_ov009_020d449c[i + 3]),
                                 data_ov009_020d449c[i + 4], data_ov009_020d449c[i + 5]);
         }
         i += 6;

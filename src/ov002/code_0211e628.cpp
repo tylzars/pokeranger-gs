@@ -318,9 +318,9 @@ s32 func_ov002_0211eb58(u32 a0) {
     s32 v1;
     CFieldContext *v2;
     s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+    class CActorManage *v4;
+    class CActorManage *v5;
+    class CActorManage *v6;
 
     v1 = 0;
     v2 = data_ov002_021260e0;
@@ -335,21 +335,21 @@ s32 func_ov002_0211eb58(u32 a0) {
             v3 = (a0 >> 0x1c) & 0xf;
             switch (v3) {
                 case 1:
-                    v4 = (s32) v2->mUnk_1f38;
+                    v4 = v2->mUnk_1f38;
                     if (v4 != 0) {
-                        v1 = (s32) ((CActorManage *) v4)->func_02012e2c(a0);
+                        v1 = (s32) v4->func_02012e2c(a0);
                     }
                     break;
                 case 2:
-                    v5 = (s32) v2->mUnk_1f3c;
+                    v5 = v2->mUnk_1f3c;
                     if (v5 != 0) {
-                        v1 = (s32) ((CActorManage *) v5)->func_02012e2c(a0);
+                        v1 = (s32) v5->func_02012e2c(a0);
                     }
                     break;
                 case 3:
-                    v6 = (s32) v2->mUnk_1f44;
+                    v6 = v2->mUnk_1f44;
                     if (v6 != 0) {
-                        v1 = (s32) ((CActorManage *) v6)->func_02012e2c(a0);
+                        v1 = (s32) v6->func_02012e2c(a0);
                     }
                     break;
                 case 6:

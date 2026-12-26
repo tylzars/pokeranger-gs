@@ -351,13 +351,13 @@ s32 _Znwm(...);
 
 void CMultiPlayQuestResultScene::func_v22() {
     CMultiPlayQuestResultScene *a0 = this;
-    s32 v1;
-    s32 v2;
+    class UnkStruct_02016094 *v1;
+    class CAnimatedDoubleDigitCounter *v2;
     s32 v3;
-    s32 v4;
+    class CAnimatedTimeCounter *v4;
 
-    v1 = (s32) new UnkStruct_02016094();
-    a0->mUnk_23c4 = (UnkStruct_02016094 *) v1;
+    v1 = new UnkStruct_02016094();
+    a0->mUnk_23c4 = v1;
     ((UnkStruct_02016094 *) a0->mUnk_23c4)->func_0201620c(1, 0);
     ((CMultiPlayMenuScene *) a0)->func_020624e4(0xd1);
     a0->mUnk_2398->func_0200910c(0x100010c);
@@ -370,13 +370,13 @@ void CMultiPlayQuestResultScene::func_v22() {
     func_ov026_020e1d1c((s32) a0);
     func_ov026_020e1dcc((void *) a0);
     ((CMultiPlayQuestResultScene *) a0)->func_ov026_020e1dd0();
-    v2 = (s32) new CAnimatedDoubleDigitCounter((s32) &a0->mUnk_10, 0, 0x14, 0x15, 0, a0->mUnk_23e0, 0x3c);
-    a0->mUnk_25c8 = (CAnimatedDoubleDigitCounter *) v2;
+    v2 = new CAnimatedDoubleDigitCounter((s32) &a0->mUnk_10, 0, 0x14, 0x15, 0, a0->mUnk_23e0, 0x3c);
+    a0->mUnk_25c8 = v2;
     v3 =
         (s32) new CAnimatedQuadrupleDigitCounter((s32) &a0->mUnk_10, 0, 0x19, 0x1a, 0x1b, 0x1c, 0, a0->mUnk_23f0, 0x3c);
     a0->mUnk_25cc = (CAnimatedQuadrupleDigitCounter *) v3;
-    v4 = (s32) new CAnimatedTimeCounter(&a0->mUnk_10, 0, 0xc, 0xd, 0, 0xf, 0x10, 0, a0->mUnk_23dc, 0x3c);
-    a0->mUnk_25d0 = (CAnimatedTimeCounter *) v4;
+    v4 = new CAnimatedTimeCounter(&a0->mUnk_10, 0, 0xc, 0xd, 0, 0xf, 0x10, 0, a0->mUnk_23dc, 0x3c);
+    a0->mUnk_25d0 = v4;
     a0->mUnk_10.func_02016d6c(0, 0, 0);
     ((CMultiPlayQuestExperience *) &a0->mUnk_253c)->func_ov026_020df794(0, 1);
     a0->mUnk_10.func_02016d6c(0, 0xe, 0);
@@ -499,7 +499,7 @@ void func_ov026_020e1dcc(void *a0) {}
 struct Unkov026_020e1dd0 {
     /* 0000 */ u8 pad_00[0x10];
     /* 0010 */ u8 mUnk_10[0x2388];
-    /* 2398 */ struct Unk020b617c *mUnk_2398;
+    /* 2398 */ class UnkStruct_020aa770 *mUnk_2398;
     /* 239c */ u8 pad_239c[0x48];
     /* 23e4 */ s32 mUnk_23e4;
     /* 23e8 */ u8 pad_23e8[0x4];
@@ -536,7 +536,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e1dd0() {
     }
     ((UnkStruct_02016094 *) &a0->mUnk_10)
         ->func_02016750(0, 1,
-                        (void *) (s32) ((UnkStruct_020aa770 *) a0->mUnk_2398)->func_0200918c(0x10000f5, a0->mUnk_23e4),
+                        (void *) (s32) a0->mUnk_2398->func_0200918c(0x10000f5, a0->mUnk_23e4),
                         0, 0, 0xb, 0, 0);
 }
 

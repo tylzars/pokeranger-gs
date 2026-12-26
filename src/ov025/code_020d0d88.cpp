@@ -402,14 +402,14 @@ s32 func_ov025_020d124c(Unkov025_020d0b0c *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    void *v4;
+    struct Unkov025_020d1fc8 *v4;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
     v3 = a0->mUnk_08;
     v4 = &data_ov025_020d2b10.mUnk_40;
     if (v4) {
-        func_ov025_020d2454((Unkov025_020d1fc8 *) v4, v1, v2, v3);
+        func_ov025_020d2454(v4, v1, v2, v3);
     }
     return 0;
 }
@@ -419,7 +419,7 @@ s32 func_ov025_020d1270(Unkov025_020d0b0c *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
-    void *v5;
+    struct Unkov025_020d1fc8 *v5;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
@@ -427,7 +427,7 @@ s32 func_ov025_020d1270(Unkov025_020d0b0c *a0) {
     v4 = a0->mUnk_0c;
     v5 = &data_ov025_020d2b10.mUnk_40;
     if (v5) {
-        func_ov025_020d2470((Unkov025_020d1fc8 *) v5, v1, v2, v3, v4);
+        func_ov025_020d2470(v5, v1, v2, v3, v4);
     }
     return 0;
 }

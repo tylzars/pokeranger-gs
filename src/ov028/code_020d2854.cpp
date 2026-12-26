@@ -446,13 +446,13 @@ s32 func_ov028_020d329c(Unkov028_020d329c *a0) {
 }
 
 s32 func_ov028_020d32b8(s32 *a0) {
-    void *v1;
+    class UnkStruct_020b61b0 *v1;
 
     v1 = &data_020b61b0;
     if (!v1) {
         return 0;
     }
-    return ((UnkStruct_020b61b0 *) v1)->func_02022664(*a0);
+    return v1->func_02022664(*a0);
 }
 
 s32 func_ov028_020d32e0(s32 a0) {
@@ -476,11 +476,11 @@ s32 func_ov028_020d32e0(s32 a0) {
 }
 
 s32 func_ov028_020d3324(void) {
-    s32 v1;
+    struct Unkov028_020d2c7c *v1;
 
-    v1 = (s32) & ((Unkov028_020d233c *) data_ov028_020dd700)->mUnk_120;
+    v1 = & ((Unkov028_020d233c *) data_ov028_020dd700)->mUnk_120;
     if (v1 != 0) {
-        return (((Unkov028_020d2c7c *) v1)->mUnk_00 & 2) == 0;
+        return (v1->mUnk_00 & 2) == 0;
     }
     return 0;
 }
