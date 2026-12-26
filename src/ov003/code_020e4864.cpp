@@ -193,7 +193,7 @@ void func_ov003_020e4a60(s32 *a0) {
 void func_ov003_020e4a8c(s32 *a0) {
     s32 v1;
 
-    v1 = ((CCaptureContext *) (*(s32 *) &data_ov003_0211e224))->func_ov003_020d40cc();
+    v1 = data_ov003_0211e224->func_ov003_020d40cc();
     if (v1 == 0 || (v1 = *a0) == 0) {
         return;
     }
@@ -203,7 +203,7 @@ void func_ov003_020e4a8c(s32 *a0) {
 void func_ov003_020e4abc(s32 *a0) {
     s32 v1;
 
-    v1 = ((CCaptureContext *) (*(s32 *) &data_ov003_0211e224))->func_ov003_020d40cc();
+    v1 = data_ov003_0211e224->func_ov003_020d40cc();
     if (v1 == 0 || (v1 = *a0) == 0) {
         return;
     }

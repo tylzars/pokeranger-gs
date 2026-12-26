@@ -18,7 +18,6 @@ class CCaptureCommandManage;
 struct Unkov003_020d0bac_3;
 struct Unkov003_020e1c74;
 struct Unkov003_020f8eacT;
-struct Unkov003_020f953cY;
 struct Unkov003_0211de30;
 
 struct Unk0200bb78B {
@@ -37,7 +36,7 @@ public:
     virtual void func_v1(CCaptureContext *a1, s32 a2) = 0;
     virtual s32 func_v2() {}
     virtual void func_v3() = 0;
-    virtual void func_v4(struct Unkov003_020f953cY *a1) = 0;
+    virtual void func_v4(class CCaptureContext *a1) = 0;
     virtual s32 func_v5() {
         return 1;
     }
@@ -101,6 +100,8 @@ public:
     void func_ov003_020d2284();
     void func_ov003_020d2320();
     void func_ov003_020d2644();
+    void func_ov003_020d29a0();
+    void func_ov003_020d37d0();
     void func_ov003_020d2a64(s32 a1);
     void func_ov003_020d2ec0();
     void func_ov003_020d2f6c();

@@ -92,7 +92,7 @@ s32 CCaptureRunawayState::func_ov003_020faee8(CCaptureContext *a1, s32 a2, CCapt
     return 0;
 }
 
-void CCaptureRunawayState::func_v4(Unkov003_020f953cY *a1) {}
+void CCaptureRunawayState::func_v4(CCaptureContext *a1) {}
 
 void CCaptureRunawayState::func_v3() {}
 

@@ -184,7 +184,7 @@ void CCommuCaptureContext::func_ov003_020fee4c(struct Unkov003_0211de30 *a1, s32
     struct Unkov003_020f4954 *v5;
 
     func_ov003_020d2320();
-    data_ov003_0211e230->func_ov003_020e461c((s32) a1->mUnk_00, (s32) a2, (s32) this);
+    data_ov003_0211e230->func_ov003_020e461c((s32) a1->mUnk_00, (s32) a2, this);
     for (v1 = 0; v1 < 4; v1++) {
         func_ov003_020d3724(this, v1);
     }
@@ -591,7 +591,7 @@ s32 CCommuCaptureContext::func_v17() {
 }
 
 s32 CCommuCaptureContext::func_v16() {
-    return !func_ov003_020ffa44((CCaptureContext *) this) ? 0 : data_020b874c.mUnk_64[0].mUnk_00;
+    return !func_ov003_020ffa44(this) ? 0 : data_020b874c.mUnk_64[0].mUnk_00;
 }
 
 class CCommuDataManager *func_ov003_020ffa44(CCaptureContext *a0) {

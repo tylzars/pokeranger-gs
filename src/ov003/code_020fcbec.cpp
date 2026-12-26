@@ -60,13 +60,13 @@ CCaptureIntrusionState::CCaptureIntrusionState() {
 }
 
 void CCaptureIntrusionState::Init(CCaptureContext *a1) {
-    func_ov003_020d29a0(((s32) a1));
+    a1->func_ov003_020d29a0();
     ((&data_020b61b0))->func_02022538(0, 5, 1);
     mUnk_18 = 0;
     func_ov003_020fcd44(0);
 }
 
-void CCaptureIntrusionState::func_v4(Unkov003_020f953cY *a1) {
+void CCaptureIntrusionState::func_v4(CCaptureContext *a1) {
     if (mUnk_1c != 0) {
         delete mUnk_1c;
         mUnk_1c = 0;

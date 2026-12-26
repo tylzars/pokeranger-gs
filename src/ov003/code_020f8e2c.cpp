@@ -270,7 +270,10 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
     CCaptureState::mUnk_04 = 0;
 }
 
-void CCaptureBeforeState::func_v4(Unkov003_020f953cY *a1) {
+void CCaptureBeforeState::func_v4(CCaptureContext *a1) {
+    UnkS32x8 b32;
+    struct Unk02009e6c b4;
+
     a1->mUnk_28 = a1->mUnk_28 | 4;
     mUnk_28.func_0200e588();
     CActorManage::func_02012868();
@@ -296,7 +299,7 @@ void CCaptureBeforeState::func_v4(Unkov003_020f953cY *a1) {
     reg_G2_BG1OFS = 0;
     data_020aa770.func_020091b0(0x1000000);
     data_020aa770.func_020091b0(0x100010c);
-    if (((CCaptureContext *) a1)->func_ov003_020d40cc() != 0) {
+    if (a1->func_ov003_020d40cc() != 0) {
         data_020b4da4.Init(1, 2, 1);
     }
 }

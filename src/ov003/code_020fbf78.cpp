@@ -415,7 +415,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc9fc() {
     return 1;
 }
 
-void CCaptureCheckReleaseState::func_v4(Unkov003_020f953cY *a1) {
+void CCaptureCheckReleaseState::func_v4(CCaptureContext *a1) {
     CActorManage *v1;
 
     v1 = &mUnk_1c;

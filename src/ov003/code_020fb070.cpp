@@ -88,30 +88,18 @@ struct Unk020b7b38_3 {
     /* 132 */ u16 mUnk_132;
 };
 
-struct Unkov003_020d37d0 {
-    /* 000 */ class CCaptureContext *mUnk_00;
-    /* 004 */ u8 pad_04[0x4];
-    /* 008 */ class CCaptureUpper *mUnk_08;
-    /* 00c */ u8 pad_0c[0xa0];
-    /* 0ac */ u8 mUnk_ac;
-    /* 0ad */ u8 pad_ad[0x1f];
-    /* 0cc */ struct Unk020b7b38_3 mUnk_cc;
-    /* 200 */ s32 mUnk_200;
-};
-
 struct Unk020aa2d4_7;
 
-void CCaptureResultState::Init(CCaptureContext *p1) {
-    struct Unkov003_020d37d0 *a1 = (Unkov003_020d37d0 *) p1;
+void CCaptureResultState::Init(CCaptureContext *a1) {
     s32 v1;
     Unkov003_020e45d8 *v2;
     CCapturePlayer *v3;
     COBJText *v4;
 
-    ((CCaptureContext *) a1)->func_v4();
+    a1->func_v4();
     data_ov003_0211e228->func_ov003_020f84e0();
     (((*&data_020aa2d4)))->func_02002960(1, "CaptureResultState.cpp", 0x72, __FUNCTION__);
-    ((Unkov003_020d37d0Z *) a1)->func_ov003_020d37d0();
+    a1->func_ov003_020d37d0();
     a1->mUnk_08->func_ov003_020d5c00(2);
     v1 = 0;
     v2 = (data_ov003_0211e230);
@@ -140,7 +128,7 @@ void CCaptureResultState::Init(CCaptureContext *p1) {
     mUnk_06 = 0;
 }
 
-void CCaptureResultState::func_v4(Unkov003_020f953cY *a1) {
+void CCaptureResultState::func_v4(CCaptureContext *a1) {
     mUnk_110->func_02006d98();
     if (mUnk_110) {
         delete mUnk_110;
@@ -153,7 +141,7 @@ void CCaptureResultState::func_v4(Unkov003_020f953cY *a1) {
 void CCaptureResultState::func_v1(CCaptureContext *a1, s32 a2) {
     u8 b4[12];
 
-    ProcMain((CCaptureContext *) a1, a2, data_ov003_0211e234, (Unkov003_020fb218B *) b4);
+    ProcMain(a1, a2, data_ov003_0211e234, (Unkov003_020fb218B *) b4);
 }
 
 s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, Unkov003_020fb218B *a4) {

@@ -210,7 +210,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
     return 0;
 }
 
-void CCaptureAddBrowserState::func_v4(Unkov003_020f953cY *a1) {
+void CCaptureAddBrowserState::func_v4(CCaptureContext *a1) {
     mUnk_11c->func_02006d98();
     if (mUnk_11c != NULL) {
         delete mUnk_11c;

@@ -103,7 +103,7 @@ s32 CCaptureLoseState::func_ov003_020fada0(CCaptureContext *a1, s32 a2, CCapture
     return 0;
 }
 
-void CCaptureLoseState::func_v4(Unkov003_020f953cY *a1) {
+void CCaptureLoseState::func_v4(CCaptureContext *a1) {
     data_020aa770.func_020091b0(0x10000e9);
 }
 

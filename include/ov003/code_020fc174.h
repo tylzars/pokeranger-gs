@@ -11,14 +11,11 @@ struct Unk0200b874;
 struct Unkov003_020fc6b8W;
 class CCaptureContext;
 struct Unkov003_020f8eacT;
-struct Unkov003_020f953cY;
 struct Unkov003_020fc174B;
 struct Unkov003_020fc174E;
 struct Unkov003_020fc174F;
 struct Unkov003_020fd260;
 
-struct Unkov003_020fd49cZ;
-struct Unkov003_020fd4e0Z;
 class UnkStruct_020fc174 {
 public:
     virtual void func_v0();
@@ -42,7 +39,7 @@ public:
     virtual void Init(CCaptureContext *a1);
     virtual void func_v1(CCaptureContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(struct Unkov003_020f953cY *a1);
+    virtual void func_v4(class CCaptureContext *a1);
 
     /* 08 */ void *mUnk_08;
     /* 0c */ void *mUnk_0c;
@@ -69,9 +66,9 @@ public:
     virtual void func_v1(CCaptureContext *a1, s32 a2);
     virtual s32 func_v2();
     virtual void func_v3();
-    virtual void func_v4(struct Unkov003_020f953cY *a1);
-    s32 func_ov003_020fd49c(struct Unkov003_020fd49cZ *a1);
-    s32 func_ov003_020fd4e0(struct Unkov003_020fd4e0Z *a1);
+    virtual void func_v4(class CCaptureContext *a1);
+    s32 func_ov003_020fd49c(class CCaptureContext *a1);
+    s32 func_ov003_020fd4e0(class CCaptureContext *a1);
 
     /* 08 */ u32 mUnk_08;
     /* 0c */ s32 mUnk_0c;

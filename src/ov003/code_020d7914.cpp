@@ -99,7 +99,7 @@ s32 CCaptureUpperResultScreen::func_v5() {
         case 0:
             if (((Unk02009064 *) mUnk_2394)->func_0200937c() != 0 &&
                 ((Unk02009064 *) mUnk_2398)->func_0200937c() != 0) {
-                mUnk_2438 = (class CCaptureContext *) (*(s32 *) &data_ov003_0211e224);
+                mUnk_2438 = data_ov003_0211e224;
                 v3 = 0;
                 for (;;) {
                     v4 = ((*(CCapturePlayer ***) &data_ov003_0211e230))[v3];
@@ -117,7 +117,7 @@ s32 CCaptureUpperResultScreen::func_v5() {
                 mUnk_2440 = (struct Unkov003_020d8ee0Y *) &mUnk_243c->mUnk_f0;
                 func_ov003_020d7fc0();
                 (&mUnk_08)->func_0201620c(
-                    1, ((CCaptureContext *) ((*(s32 *) &data_ov003_0211e224)))->func_ov003_020d4088());
+                    1, data_ov003_0211e224->func_ov003_020d4088());
                 mUnk_08.func_02018354(1, 0x1374, 0x2000, 0x2000, 7, 0, 0);
                 mUnk_239c = 1;
             }

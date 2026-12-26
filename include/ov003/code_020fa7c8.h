@@ -6,7 +6,6 @@
 
 class CCaptureResultState;
 class CCaptureContext;
-struct Unkov003_020f953cY;
 struct Unk01ff8050B;
 struct Unkov003_020fb218B;
 class CCapturePlayer;
@@ -19,7 +18,7 @@ public:
     virtual void Init(CCaptureContext *a1);
     virtual void func_v1(CCaptureContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(struct Unkov003_020f953cY *a1);
+    virtual void func_v4(class CCaptureContext *a1);
 
     /* 8 */ u16 mUnk_08;
 };
@@ -31,7 +30,7 @@ public:
     virtual void Init(CCaptureContext *a1);
     virtual void func_v1(CCaptureContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(struct Unkov003_020f953cY *a1);
+    virtual void func_v4(class CCaptureContext *a1);
     /* 08 */ s32 mUnk_08;
 };
 
@@ -43,7 +42,7 @@ public:
     virtual void Init(CCaptureContext *a1);
     virtual void func_v1(CCaptureContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(struct Unkov003_020f953cY *a1);
+    virtual void func_v4(class CCaptureContext *a1);
 
     /* 08 */ u8 pad_08[0x4];
     /* 0c */ s32 mUnk_0c;
@@ -57,7 +56,7 @@ public:
     virtual void Init(CCaptureContext *a1);
     virtual void func_v1(CCaptureContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(struct Unkov003_020f953cY *a1);
+    virtual void func_v4(class CCaptureContext *a1);
 
     /* 08 */ s32 mUnk_08;
 };
@@ -69,7 +68,7 @@ public:
     virtual void Init(CCaptureContext *a1);
     virtual void func_v1(CCaptureContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(struct Unkov003_020f953cY *a1);
+    virtual void func_v4(class CCaptureContext *a1);
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
 };
@@ -84,7 +83,7 @@ public:
     virtual void func_v1(CCaptureContext *a1, s32 a2);
     virtual s32 func_v2();
     virtual void func_v3();
-    virtual void func_v4(struct Unkov003_020f953cY *a1);
+    virtual void func_v4(class CCaptureContext *a1);
     s32 ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, struct Unkov003_020fb218B *a4);
 
     /* 008 */ class CCapturePlayer *mUnk_08;

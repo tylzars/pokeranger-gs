@@ -89,7 +89,7 @@ s32 CCaptureRewardState::func_ov003_020fafd8(CCaptureContext *a1, s32 a2, class 
     return 0;
 }
 
-void CCaptureRewardState::func_v4(Unkov003_020f953cY *a1) {}
+void CCaptureRewardState::func_v4(CCaptureContext *a1) {}
 
 void CCaptureRewardState::func_v3() {}
 

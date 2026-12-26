@@ -132,19 +132,19 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
                 }
             }
             if (mUnk_08 >= 120) {
-                if (a1->func_v17() != 0 || func_ov003_020fd49c((Unkov003_020fd49cZ *) a1) != 0 || mUnk_18 != 0) {
+                if (a1->func_v17() != 0 || func_ov003_020fd49c(a1) != 0 || mUnk_18 != 0) {
                     a1->mUnk_31 = 0;
                     data_020b61b0.func_02022538(0, 5, 2);
                     func_ov003_020fcd44(6);
                 } else {
                     mUnk_08 = 120;
                 }
-            } else if (func_ov003_020d1634() == 0 && func_ov003_020fd4e0((Unkov003_020fd4e0Z *) a1) != 0) {
+            } else if (func_ov003_020d1634() == 0 && func_ov003_020fd4e0(a1) != 0) {
                 mUnk_18 = 1;
             }
             break;
         case 5:
-            if (func_ov003_020fd49c((Unkov003_020fd49cZ *) a1) != 0) {
+            if (func_ov003_020fd49c(a1) != 0) {
                 a1->mUnk_31 = 0;
                 data_020b61b0.func_02022538(0, 5, 2);
                 func_ov003_020fcd44(6);
@@ -293,9 +293,9 @@ void func_ov003_020fd494(Unkov003_020fd260 *a0, s32 a1) {
     a0->mUnk_00 = a1;
 }
 
-s32 CCaptureIntrusionState::func_ov003_020fd49c(struct Unkov003_020fd49cZ *a1) {
+s32 CCaptureIntrusionState::func_ov003_020fd49c(CCaptureContext *a1) {
     if (func_ov003_020d1634() != 0) {
-        return ((CCaptureContext *) a1)->func_ov003_020d2e58();
+        return a1->func_ov003_020d2e58();
     }
     if (a1->mUnk_33 != 6) {
         return 1;
@@ -303,7 +303,7 @@ s32 CCaptureIntrusionState::func_ov003_020fd49c(struct Unkov003_020fd49cZ *a1) {
     return a1->mUnk_34 == 0;
 }
 
-s32 CCaptureIntrusionState::func_ov003_020fd4e0(struct Unkov003_020fd4e0Z *a1) {
+s32 CCaptureIntrusionState::func_ov003_020fd4e0(CCaptureContext *a1) {
     if (a1->mUnk_33 != 6) {
         return 1;
     }
@@ -402,7 +402,7 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
     return 0;
 }
 
-void CCaptureDataChangeState::func_v4(Unkov003_020f953cY *a1) {}
+void CCaptureDataChangeState::func_v4(CCaptureContext *a1) {}
 
 void CCaptureDataChangeState::func_v3() {}
 

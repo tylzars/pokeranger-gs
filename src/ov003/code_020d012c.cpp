@@ -254,7 +254,7 @@ void CCaptureScene::func_ov003_020d05c4() {
     v5 = mUnk_14;
     if (v3 != v5) {
         if (v5) {
-            v5->func_v4((Unkov003_020f953cY *) data_ov003_0211dde0);
+            v5->func_v4(data_ov003_0211dde0);
         }
         mUnk_14 = v3;
         v6 = data_ov003_0211dde0;

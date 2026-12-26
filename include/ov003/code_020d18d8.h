@@ -148,7 +148,7 @@ struct Unkov003_020e45d8 {
     s32 func_ov003_020e4db0();
     s32 func_ov003_020e4e3c();
     void func_ov003_020e4614(s32 a1, struct Unkov003_020dcb58A *a2);
-    void func_ov003_020e461c(s32 a1, s32 a2, s32 a3);
+    void func_ov003_020e461c(s32 a1, s32 a2, class CCaptureContext *a3);
     void func_ov003_020e472c();
     void func_ov003_020e47c0();
     /* 000 */ CCapturePlayer *mUnk_00[4];
@@ -164,7 +164,6 @@ struct Unkov003_020e45d8 {
 extern struct Unkov003_0211de30 data_ov003_0211de30;
 extern class CCaptureContext *data_ov003_0211e224;
 
-void func_ov003_020d29a0(s32 a0);
 s32 func_ov003_020d2ea8(s32 a0);
 
 struct Unkov003_020fcd54;
@@ -185,7 +184,6 @@ class CCaptureCircle;
 class CCaptureDeltaLine;
 struct Unkov003_020d32dcZ;
 struct Unkov003_020d3394;
-struct Unkov003_020d37d0Z;
 struct Unkov003_020d5830;
 struct Unkov003_020dcb58A;
 struct Unkov003_020dce30;
@@ -286,21 +284,6 @@ struct Unkov003_020d3394 {
     /* 0cc */ CCaptureBG mUnk_cc;
     /* 200 */ s32 mUnk_200;
     /* 204 */ s32 mUnk_204;
-};
-
-struct Unkov003_020d37d0Z {
-    void func_ov003_020d37d0();
-    /* 000 */ s32 pad_00[51];
-    /* 0cc */ u8 mUnk_cc[0x4];
-    /* 0d0 */ s32 mUnk_d0;
-    /* 0d4 */ s32 pad_d4[73];
-    /* 1f8 */ u16 mUnk_1f8;
-    /* 1fa */ u8 mUnk_1fa;
-    /* 1fb */ u8 mUnk_1fb;
-    /* 1fc */ u8 mUnk_1fc;
-    /* 1fd */ u8 pad_1fd[0x1];
-    /* 1fe */ u16 mUnk_1fe;
-    /* 200 */ s32 mUnk_200;
 };
 
 struct Unkov003_020d5830 {

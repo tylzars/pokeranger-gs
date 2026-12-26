@@ -1595,13 +1595,13 @@ void CCapturePokemon::func_ov003_020f1a0c() {
         v6 = data_020b6468.func_02023648(0xa4);
         data_020b6468.func_02025dfc(0xa4, v6, &sp0);
         data_020b6468.func_02025e2c(0xa4, v6, 0x845);
-        if (((CCaptureContext *) (*(s32 *) &data_ov003_0211e224))->func_ov003_020d40cc() == 0) {
-            func_ov003_020ffa44((CCaptureContext *) (*(s32 *) &data_ov003_0211e224));
+        if (data_ov003_0211e224->func_ov003_020d40cc() == 0) {
+            func_ov003_020ffa44(data_ov003_0211e224);
             data_020b874c.mUnk_f90 = 0;
         }
     }
-    if ((s32) ((CCaptureContext *) (*(s32 *) &data_ov003_0211e224))->func_ov003_020d40cc() == 0) {
-        func_ov003_020ffa44((CCaptureContext *) (*(s32 *) &data_ov003_0211e224));
+    if (data_ov003_0211e224->func_ov003_020d40cc() == 0) {
+        func_ov003_020ffa44(data_ov003_0211e224);
         data_020b874c.mUnk_1190 += mUnk_248->mUnk_34;
         data_ov003_0211e22c->mUnk_1c = mUnk_248->mUnk_34;
         data_020b797c.mUnk_15c.mUnk_00 = 1;

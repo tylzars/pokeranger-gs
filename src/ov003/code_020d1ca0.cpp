@@ -379,7 +379,7 @@ void CCaptureContext::func_ov003_020d2320() {
 
 void CCaptureContext::func_v11() {
     func_ov003_020d2320();
-    data_ov003_0211e230->func_ov003_020e461c(func_v20()->mUnk_00, (s32) 1, (s32) (this));
+    data_ov003_0211e230->func_ov003_020e461c(func_v20()->mUnk_00, (s32) 1, this);
     if (func_ov003_020d40cc()) {
         func_ov003_020d36c0(0, 0);
         func_ov003_020d3724((this), 0);
@@ -501,12 +501,12 @@ void CCaptureContext::Term() {
     data_ov003_0211e134.func_ov003_020d1ac4();
 }
 
-void func_ov003_020d29a0(s32 a0) {
+void CCaptureContext::func_ov003_020d29a0() {
     data_020b617c.func_0202215c();
     data_ov003_0211e230->func_ov003_020e47c0();
     data_ov003_0211e22c->func_ov003_020f34cc();
     data_ov003_0211e228->func_ov003_020f84e0();
-    ((CCaptureContext *) a0)->mUnk_1c = 0;
+    mUnk_1c = 0;
 }
 
 void CCaptureContext::func_v4() {
@@ -787,7 +787,7 @@ s32 CCaptureContext::func_v13() {
 #pragma opt_propagation off
 void CCaptureContext::func_ov003_020d3198(s32 a1) {
     u8 b[16];
-    if ((((CCaptureContext *) (s32) this)->mUnk_28 & 2) == 0) {
+    if ((mUnk_28 & 2) == 0) {
         return;
     }
     CTouchPanel *link = gGameData.func_02001d9c();
@@ -1033,15 +1033,15 @@ void CCaptureContext::func_ov003_020d37a4(s32 a1, void *a2) {
     v1->func_ov003_020f1a0c();
 }
 
-void Unkov003_020d37d0Z::func_ov003_020d37d0() {
-    mUnk_1fb = 0x10;
-    mUnk_1fc = 0x10;
-    mUnk_1f8 = 1;
-    mUnk_d0 = 1;
+void CCaptureContext::func_ov003_020d37d0() {
+    mUnk_cc.mUnk_12f = 0x10;
+    mUnk_cc.mUnk_130 = 0x10;
+    mUnk_cc.mUnk_12c = 1;
+    mUnk_cc.mUnk_04 = 1;
     data_020b7b38.mUnk_04 = 0;
-    mUnk_1fe = 0x7fff;
-    if (mUnk_1fa == 3) {
-        ((CCaptureBG *) mUnk_cc)->func_02041b64();
+    mUnk_cc.mUnk_132 = 0x7fff;
+    if (mUnk_cc.mUnk_12e == 3) {
+        mUnk_cc.func_02041b64();
     }
     mUnk_200 = 1;
 }
