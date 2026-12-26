@@ -550,28 +550,21 @@ s32 func_ov003_021029c4(UnkS32x7 *a0) {
     return 0;
 }
 
-static inline void func_ov003_021029f0_inline(Unkov003_02122cd8 *a0, s32 a1, s32 a2, s32 a3) {
-    a0->mUnk_00 &= ~0xe;
-    a0->mUnk_58.x = a1;
-    a0->mUnk_58.y = a2;
-    a0->mUnk_58.z = a3;
-}
-
-static inline void func_ov003_021029f0_inline_j(Unkov003_02122cd8 *a0, s32 a1, s32 a2, s32 a3) {
-    a0->mUnk_00 &= ~0xe;
-    a0->mUnk_58.x = a1;
-    a0->mUnk_58.y = a2;
-    a0->mUnk_58.z = a3;
-}
-
-// non-matching: regs, order
 s32 func_ov003_021029f0(s32 *a0) {
-    s32 v1 = (a0[0] << 0x10) / 0x168;
     s32 v2 = (a0[1] << 0x10) / 0x168;
     s32 v3 = (a0[2] << 0x10) / 0x168;
+    struct Unkov003_02122cd8 *p = &data_ov003_02122cd8[1];
+    s32 v1 = (a0[0] << 0x10) / 0x168;
 
-    func_ov003_021029f0_inline_j(&data_ov003_02122cd8[1], v1, v2, v3);
-    func_ov003_021029f0_inline_j(&data_ov003_02122cd8[3], v1, 0, v3);
+    p->mUnk_00 &= ~0xe;
+    p->mUnk_58.x = v1;
+    p->mUnk_58.y = v2;
+    p->mUnk_58.z = v3;
+    struct Unkov003_02122cd8 *q = &data_ov003_02122cd8[3];
+    q->mUnk_58.x = v1;
+    q->mUnk_58.y = 0;
+    q->mUnk_58.z = v3;
+    q->mUnk_00 &= ~0xe;
     return 0;
 }
 

@@ -504,8 +504,8 @@ static inline class CCapturePlayer *func_ov003_020ddbf0_find(struct Unkov003_020
 }
 
 static inline struct Unkov003_020d1d38T *func_ov003_020ddbf0_inline3() {
-    struct Unkov003_020d1d38T &v1 = data_020b7ad8;
-    return &v1;
+    struct Unk020b797c &v1 = data_020b797c;
+    return &v1.mUnk_15c;
 }
 
 void CCapturePlayer::func_v12(s32 a1, s32 a2) {

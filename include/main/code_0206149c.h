@@ -148,28 +148,6 @@ public:
     virtual s32 func_v2();
 };
 
-struct Unkov003_020d3254D {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
-    /* 08 */ u8 pad_08[0x1];
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ s32 mUnk_10[7];
-};
-
-struct Unkov003_020d1d38T {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x20];
-    /* 28 */ struct Unkov003_020d3254D mUnk_28;
-};
-
 struct Unk0209c53c {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -180,5 +158,4 @@ struct Unk0209c53c {
 extern const struct Unk0209c53c data_0209c53c[59];
 extern s32 data_020a8c90[];
 extern struct Unk020b797c data_020b797c;
-extern struct Unkov003_020d1d38T data_020b7ad8;
 extern s32 data_020bd518;

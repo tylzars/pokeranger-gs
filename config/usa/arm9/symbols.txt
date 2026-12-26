@@ -5872,8 +5872,13 @@ data_020b6d10 kind:bss(size=0x4) addr:0x020b6d10
 data_020b6d20 kind:bss(size=0xc28) addr:0x020b6d20
 @4562 kind:bss addr:0x020b7948 local
 data_020b7954 kind:bss(size=0x28) addr:0x020b7954
-data_020b797c kind:bss(size=0x1b0) addr:0x020b797c
-@4455 kind:bss addr:0x020b7b2c local
+data_020b797c kind:bss addr:0x020b797c
+data_020b7988 kind:bss addr:0x020b7988
+data_020b79e8 kind:bss addr:0x020b79e8
+data_020b7a7c kind:bss addr:0x020b7a7c
+data_020b7ab8 kind:bss addr:0x020b7ab8
+data_020b7adc kind:bss addr:0x020b7adc
+@4413 kind:bss addr:0x020b7b2c local
 data_020b7b38 kind:bss(size=0x134) addr:0x020b7b38
 @2643 kind:bss addr:0x020b7c6c local
 data_020b7c78 kind:bss(size=0x20) addr:0x020b7c78
