@@ -5029,15 +5029,17 @@ _ZTV17CTouchPanelDirect kind:data(any) addr:0x020a1dbc
 _ZTV15CTouchPanelNone kind:data(any) addr:0x020a1dd4
 _ZTV11CTouchPanel kind:data(any) addr:0x020a1dec
 _ZTV19CTouchPanelEmulator kind:data(any) addr:0x020a1e04
-_ZTI11CIrqControl kind:data(any) addr:0x020a1e1c
-_ZTS11CIrqControl kind:data(any) addr:0x020a1e24
+data_020a1e0c kind:data(any) addr:0x020a1e0c
+_ZTI11CIrqControl kind:data(any) addr:0x020a1e1c weak
+_ZTS11CIrqControl kind:data(any) addr:0x020a1e24 weak
 _ZTV11CIrqControl kind:data(any) addr:0x020a1e34
 _ZTI21CBinaryFileLoadManage kind:data(any) addr:0x020a1e44
-_ZTI15CBinaryFileBase kind:data(any) addr:0x020a1e4c
-_ZTI11CBinaryFile kind:data(any) addr:0x020a1e54
-_ZTS11CBinaryFile kind:data(any) addr:0x020a1e60
+_ZTI15CBinaryFileBase kind:data(any) addr:0x020a1e4c weak
+_ZTI11CBinaryFile kind:data(any) addr:0x020a1e54 weak
+_ZTS11CBinaryFile kind:data(any) addr:0x020a1e60 weak
 _ZTV15CBinaryFileBase kind:data(any) addr:0x020a1e70
-_ZTS15CBinaryFileBase kind:data(any) addr:0x020a1e80
+data_020a1e78 kind:data(any) addr:0x020a1e78
+_ZTS15CBinaryFileBase kind:data(any) addr:0x020a1e80 weak
 _ZTV11CBinaryFile kind:data(any) addr:0x020a1e94
 _ZTV21CBinaryFileLoadManage kind:data(any) addr:0x020a1ea8
 _ZTS21CBinaryFileLoadManage kind:data(any) addr:0x020a1ebc weak

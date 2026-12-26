@@ -58,10 +58,16 @@ src/main/code_02001420.cpp:
 
 // provisional: file name and boundaries
 src/main/code_02001de8.cpp:
-    .text       start:0x02001de8 end:0x020023ac
+    .text       start:0x02001de8 end:0x02001efc
     .init       start:0x02095ab0 end:0x02095adc
     .ctor       start:0x020a1b7c end:0x020a1b80
+    .data       start:0x020a1e1c end:0x020a1e44
     .bss        start:0x020aa2c4 end:0x020aa2d4
+
+// provisional: file name and boundaries
+src/main/code_02001efc.cpp:
+    .text       start:0x02001efc end:0x020023ac
+    .data       start:0x020a1e4c end:0x020a1ea8
 
 // provisional: file name and boundaries
 src/main/code_020023ac.cpp:
