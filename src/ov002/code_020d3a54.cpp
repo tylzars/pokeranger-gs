@@ -155,7 +155,7 @@ void CFieldTargetLineHandle::func_ov002_020d3cf0() {
 }
 
 void CFieldTargetLineHandle::func_ov002_020d3d10() {
-    CFieldTargetLineHandle *line = (CFieldTargetLineHandle *) (s32) this;
+    CFieldTargetLineHandle *line = (CFieldTargetLineHandle *) this;
 
     for (s32 i = 0; i < 0x11; i++) {
         if (line->mUnk_2c[i]) {

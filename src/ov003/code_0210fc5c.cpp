@@ -86,8 +86,8 @@ void CSkyEnemyObject::func_ov003_0210fc8c(Unkov003_02122cd8 *a1) {
     mUnk_780 = 0;
     mUnk_77c = 0x16c;
     mUnk_1d8 = a1;
-    (&mUnk_258)->func_ov003_0210aba8((s32) data_ov003_02123148 + 0xe08, this, 0, 0, 0x20000);
-    (&mUnk_258)->func_ov003_0210b3a8(a1);
+    mUnk_258.func_ov003_0210aba8((s32) data_ov003_02123148 + 0xe08, this, 0, 0, 0x20000);
+    mUnk_258.func_ov003_0210b3a8(a1);
     mUnk_788 = 0;
     mUnk_78c = MATH_Rand16_i(&gRandContext, 0xf0);
     mUnk_784 = 0;
@@ -96,8 +96,8 @@ void CSkyEnemyObject::func_ov003_0210fc8c(Unkov003_02122cd8 *a1) {
     mUnk_9fa = 0;
     mUnk_a24 = 0;
     mUnk_a00 = 0xb00;
-    (&mUnk_a30)->func_ov003_0210b448(this, mUnk_1d8);
-    (&mUnk_a30)->func_ov003_0210b4e0(0x20);
+    mUnk_a30.func_ov003_0210b448(this, mUnk_1d8);
+    mUnk_a30.func_ov003_0210b4e0(0x20);
 }
 
 static inline void func_ov003_0210fd6c_inline(CSkyEnemyObject *a0, Vec3 a1) {
@@ -859,7 +859,7 @@ void CSkyEnemyObject::func_ov003_021112fc(Unk020031ac *a1, s32 a2, s32 a3) {
     Unk020031ac d;
 
     func_ov003_0210a74c(&b, &d);
-    (data_ov003_02123148->mUnk_e5c)->func_ov003_02111e4c(d, *a1, this->func_ov003_0210a67c(&mUnk_1dc), a3);
+    (data_ov003_02123148->mUnk_e5c)->func_ov003_02111e4c(d, *a1, func_ov003_0210a67c(&mUnk_1dc), a3);
 }
 
 void CSkyActor::func_ov003_021113a4() {

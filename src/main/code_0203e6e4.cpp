@@ -91,14 +91,14 @@ s32 func_0203e714(s32 a0, s32 *a1, s32 *a2, s32 a3) {
         }
     }
     if (data_020a4750 != -1) {
-        if ((s32) FS_LoadOverlayInfo(&sp2c, 0, a0) != 0) {
+        if (FS_LoadOverlayInfo(&sp2c, 0, a0) != 0) {
             v3 = ((u32) sp2c.mRamAddress + (sp2c.mRamSize + sp2c.mBssSize) + 0xf) & ~0xf;
-        } else if ((s32) FS_LoadOverlayInfo(&sp2c, 0, 0) != 0) {
+        } else if (FS_LoadOverlayInfo(&sp2c, 0, 0) != 0) {
             v3 = ((u32) sp2c.mRamAddress + 0xf) & ~0xf;
         } else {
             v3 = ((s32) OS_GetArenaLo((OSArenaId) 0) + 0xf) & ~0xf;
         }
-    } else if ((s32) FS_LoadOverlayInfo(&sp2c, 0, 0) != 0) {
+    } else if (FS_LoadOverlayInfo(&sp2c, 0, 0) != 0) {
         v3 = ((u32) sp2c.mRamAddress + 0xf) & ~0xf;
     } else {
         v3 = ((s32) OS_GetArenaLo((OSArenaId) 0) + 0xf) & ~0xf;
@@ -109,7 +109,7 @@ s32 func_0203e714(s32 a0, s32 *a1, s32 *a2, s32 a3) {
             FS_LoadOverlay(0, id);
             data_020b6d10 = 1;
         }
-        if ((s32) FS_LoadOverlayInfo(&sp0, 0, id) != 0) {
+        if (FS_LoadOverlayInfo(&sp0, 0, id) != 0) {
             v4 = (u32) sp0.mRamAddress & ~0xf;
         } else {
             v4 = (s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf;

@@ -33,7 +33,7 @@ void Unk020305c4B::func_0203068c(s32 a1) {
     u16 n = data_020c20bc_inline(a1);
 
     for (s32 i = 0; i < n; i++) {
-        (&b0)->func_020307c4(1);
+        b0.func_020307c4(1);
     }
     mUnk_00.mUnk_00 = b0.mUnk_00.mUnk_00;
     mUnk_00.mUnk_01 = b0.mUnk_00.mUnk_01;

@@ -212,7 +212,7 @@ s32 func_ov025_020d0f70(UnkS32x5 *a0) {
     CDoubleScreenObject *v2;
 
     v1 = a0->mUnk_08;
-    v2 = data_ov025_020d2b10.mUnk_12c.mUnk_1c->func_ov025_020d1520((s32) a0->mUnk_00, (s32) a0->mUnk_04);
+    v2 = data_ov025_020d2b10.mUnk_12c.mUnk_1c->func_ov025_020d1520(a0->mUnk_00, a0->mUnk_04);
     if (v2 != 0) {
         v2->mUnk_130 = v1;
     }

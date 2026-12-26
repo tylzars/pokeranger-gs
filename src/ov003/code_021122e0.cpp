@@ -127,7 +127,7 @@ void CSkyShotObject::func_ov003_021125a0() {
     mUnk_1e8 = 0;
     mUnk_1e8 |= 0x100;
     mUnk_290 = 0;
-    (&mUnk_2a4)->func_ov003_0210b448(this, &data_ov003_02122cd8[1]);
+    mUnk_2a4.func_ov003_0210b448(this, &data_ov003_02122cd8[1]);
     mUnk_2a4.mUnk_1e8 = mUnk_2a4.mUnk_1e8 | 0x80000000;
     mUnk_2a4.func_ov003_0210b4e0(0x20);
 }

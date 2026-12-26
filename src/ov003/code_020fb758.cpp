@@ -74,7 +74,7 @@ void CCaptureAddBrowserState::Init(CCaptureContext *p1) {
     mUnk_0c = (Unkov003_020fb8a8C *) &a1->mUnk_8c;
     data_020bd32c.func_0205c4b0(0, mUnk_0c->mUnk_00[0]);
     data_020bd32c.func_0205c4b0(1, -0x100);
-    (&data_020bd32c)->func_0205c4b0(2, (s16) (u16) a1->mUnk_60.func_ov003_020d52bc());
+    data_020bd32c.func_0205c4b0(2, (s16) (u16) a1->mUnk_60.func_ov003_020d52bc());
     a1->mUnk_08->func_ov003_020d5c00(4);
     func_0200b0dc(&mUnk_1c.mUnk_38, 0xa55);
     func_0200b0dc(&mUnk_1c.mUnk_54, 0xa56);

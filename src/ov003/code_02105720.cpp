@@ -136,7 +136,7 @@ void CSkyNormalState::Proc(class CSkyContext *param_1, s32 a2) {
             a1->mUnk_222c = 0x8000ffff;
             mUnk_04 = 1;
         case 1:
-            if ((&a1->mUnk_1fd0)->func_ov003_02105838() == 2) {
+            if (a1->mUnk_1fd0.func_ov003_02105838() == 2) {
                 a1->mUnk_e44 = 6;
             }
             break;

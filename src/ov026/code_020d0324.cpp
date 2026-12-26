@@ -132,8 +132,8 @@ void CDoubleDigitCounter::func_ov026_020d070c(s32 a1) {
 }
 
 void CDoubleDigitCounter::func_ov026_020d0730(s32 a1) {
-    (this->mUnk_04)->func_ov026_020d0424(a1);
-    (this->mUnk_08)->func_ov026_020d0424(a1);
+    (mUnk_04)->func_ov026_020d0424(a1);
+    (mUnk_08)->func_ov026_020d0424(a1);
 }
 
 CTripleDigitCounter::CTripleDigitCounter() {

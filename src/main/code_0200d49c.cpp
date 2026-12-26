@@ -53,7 +53,7 @@ CNSCRFile::CNSCRFile() : mUnk_18(0) {}
 CNSCRFile::~CNSCRFile() {}
 
 s32 CNSCRFile::func_v2() {
-    if ((s32) NNS_G2dGetUnpackedScreenData(mUnk_0c, (NNSG2dBinaryBlockHeader **) &mUnk_18) != 0) {
+    if (NNS_G2dGetUnpackedScreenData(mUnk_0c, (NNSG2dBinaryBlockHeader **) &mUnk_18) != 0) {
         return 1;
     }
     mUnk_18 = 0;

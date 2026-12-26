@@ -44,7 +44,7 @@ void FlushPrintFile(void) {
     if (v1 == 0) {
         return;
     }
-    v2 = (s32) gPrintOutputState.mBufferPos - (s32) gPrintFileBuffer;
+    v2 = gPrintOutputState.mBufferPos - gPrintFileBuffer;
     if (v2 != 0) {
         fwrite(gPrintFileBuffer, v2, 1, (FILE *) v1);
         fflush(gPrintOutputState.mFile);

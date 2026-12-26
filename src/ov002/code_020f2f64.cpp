@@ -75,8 +75,8 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f2fdc(CFieldContext *a1) {
             func_v53(2, -1);
             break;
         case 2:
-            if ((u32) func_ov002_020f3160() < mUnk_928) {
-                func_ov002_020f3188(a1, mUnk_928 - (u32) func_ov002_020f3160());
+            if (func_ov002_020f3160() < mUnk_928) {
+                func_ov002_020f3188(a1, mUnk_928 - func_ov002_020f3160());
                 return;
             }
             if (mUnk_930 == 1) {
@@ -85,7 +85,7 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f2fdc(CFieldContext *a1) {
             func_v53(3, -1);
             break;
         case 3:
-            if ((u32) func_ov002_020f3160() < mUnk_92c) {
+            if (func_ov002_020f3160() < mUnk_92c) {
                 return;
             }
             mUnk_924 = data_020bd32c.func_0205c3a4_inline()->mUnk_1df4;

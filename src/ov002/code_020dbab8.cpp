@@ -759,7 +759,7 @@ void CFieldTargetClearState::func_v0(s32 a1, s32 a2) {
             mUnk_578 = 1;
             v4 = 0;
             if (mUnk_7ac->mUnk_920->mUnk_15 > 1) {
-                ((&mUnk_7a8->mUnk_1d8))->func_0204f3a8(6);
+                mUnk_7a8->mUnk_1d8.func_0204f3a8(6);
                 mUnk_7a8->func_ov002_020f7764(0x21f, -1);
                 mUnk_7ac->func_ov002_020f7764(0x7fca, -1);
                 mUnk_78[mUnk_74] = mUnk_7a8;
@@ -810,7 +810,7 @@ void CFieldTargetClearState::func_v0(s32 a1, s32 a2) {
             if (mUnk_54 == 1) {
                 if (mUnk_7a8 != 0) {
                     mUnk_7a8->mUnk_148.func_02011558();
-                    ((&mUnk_7a8->mUnk_1d8))->func_0204f508();
+                    mUnk_7a8->mUnk_1d8.func_0204f508();
                 }
                 func_ov002_020dea04();
             }
@@ -935,7 +935,7 @@ void CFieldTargetClearState::func_ov002_020dd648(s32 a1) {
     if (a1 & 1) {
         if (mUnk_54 == 0) {
             if (v == 4) {
-                (&data_020b61b0)->func_02022538(0, 0x10, 1);
+                data_020b61b0.func_02022538(0, 0x10, 1);
                 mUnk_68 = 1;
             } else {
                 data_020b6468.func_02023648(0x102);
@@ -953,7 +953,7 @@ void CFieldTargetClearState::func_ov002_020dd648(s32 a1) {
             }
         } else {
             if (v == 0) {
-                (&data_020b61b0)->func_02022538(0, 0x10, 1);
+                data_020b61b0.func_02022538(0, 0x10, 1);
             } else {
                 data_020b6468.func_02023648(0x102);
                 data_020b6468.mUnk_7ee = 1;
@@ -1202,7 +1202,7 @@ void CFieldTargetClearState::func_ov002_020ddd6c(s32 a1, s32 a2) {
                 Unkov002_020ddbd0V_2 *v4 = &mUnk_350;
                 v4->mUnk_f0[a1].mUnk_00 = 0;
                 v4->mUnk_f0[a1].mUnk_06 = 0;
-                v4->mUnk_f0[a1].mUnk_04 = data_ov002_0211fa38[(&v4->mUnk_f0[a1])->mUnk_00];
+                v4->mUnk_f0[a1].mUnk_04 = data_ov002_0211fa38[v4->mUnk_f0[a1].mUnk_00];
             } else if (a2 == 0x10) {
                 Unk020031acB v3(mUnk_350.mUnk_50[a1].mUnk_20);
                 mUnk_85c[a1].mUnk_08 = mUnk_2cc;

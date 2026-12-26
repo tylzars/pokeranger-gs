@@ -128,7 +128,7 @@ s32 CBinaryFileLoadManage::func_02002254(u32 a1, char *a2, s32 a3) {
     }
     v2 = &mUnk_60[a1];
     mUnk_04 = 1;
-    if ((s32) FS_ConvertPathToFileID(&v2->mUnk_00, a2) == 0) {
+    if (FS_ConvertPathToFileID(&v2->mUnk_00, a2) == 0) {
         return 0;
     }
     FS_InitFile(&v2->mUnk_08);

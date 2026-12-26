@@ -397,14 +397,14 @@ s32 CFieldPokemon::func_ov002_020f9ff8() {
         mUnk_b0.func_020139a0_inline();
         return 1;
     }
-    func_ov002_020fa070((s32) v1);
+    func_ov002_020fa070(v1);
     return 0;
 }
 
 s32 CFieldPokemon::func_ov002_020fa070(s32 a1) {
     switch (a1) {
         case 0:
-            (&mUnk_1d8)->func_0204f508();
+            mUnk_1d8.func_0204f508();
             break;
         case 3:
             func_ov002_020fa0f4(1);

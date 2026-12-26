@@ -119,7 +119,7 @@ s32 Unk02013018Y::func_02013018(struct Unk02013018X *a1, struct Unkov002_0211346
         AddCommandListColor(a3, 0x7fff);
         func_02013018_inline6(a3);
         if (a5 != NULL) {
-            *a5 = ((s32) a3->mCurrent - (s32) a3->mStart) / 4;
+            *a5 = (a3->mCurrent - a3->mStart) / 4;
         }
 
         s32 px = 0;

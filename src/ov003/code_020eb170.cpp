@@ -126,7 +126,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                     ((CActorEffect *) v6)->func_v23(0);
                 }
                 for (s32 v11 = 0; v11 < 8; v11++) {
-                    if (((u32) v7 & (1 << v11)) != 0) {
+                    if ((v7 & (1 << v11)) != 0) {
                         mUnk_4ec->mUnk_33ac->func_ov003_020ec8dc(b24);
                     }
                 }

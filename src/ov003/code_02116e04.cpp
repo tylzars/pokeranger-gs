@@ -266,7 +266,7 @@ void CSkyCaptureContext::func_ov003_02117388(s32 a1, s32 a2) {
             return;
         }
     }
-    if ((u32) v1 >= 0x20) {
+    if (v1 >= 0x20) {
         return;
     }
     mUnk_208[v1].mUnk_00 = a1;

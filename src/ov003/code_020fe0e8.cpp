@@ -264,7 +264,7 @@ void CCommuCaptureScene::func_ov003_020fe590() {
         return;
     }
     func_ov003_020feb84();
-    fp = (struct Unk020b8780 * (*) (s32))(s32) func_ov003_020fe6a8;
+    fp = (struct Unk020b8780 * (*) (s32)) func_ov003_020fe6a8;
     v3 = (fp(func_ov003_020feb84()->func_v29())->mUnk_02 >> 8) & 0xff;
     if (data_ov003_0211e230->mUnk_14 != 0) {
         v5 = func_ov003_020feb84()->func_v29();

@@ -272,7 +272,7 @@ s32 func_0201009c(struct Unk02003040B **a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 
         v5 = v2 + (a2 << 3);
     }
     v6 = v1->mUnk_0c;
-    if ((a5 & 2) != 0 && (s32) func_0201025c(a0, v6) != 0) {
+    if ((a5 & 2) != 0 && func_0201025c(a0, v6) != 0) {
         v5 += func_02003094(a0, v6);
     }
     s32 v7 = v1->mUnk_10;
@@ -280,7 +280,7 @@ s32 func_0201009c(struct Unk02003040B **a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 
         v8 = 0;
         if (v8 < v1->mUnk_09) {
             do {
-                if ((a4 & v1->mUnk_14[v8]) != 0 && (s32) func_0201025c(a0, v7 + v8) != 0) {
+                if ((a4 & v1->mUnk_14[v8]) != 0 && func_0201025c(a0, v7 + v8) != 0) {
                     v5 += func_02003094(a0, v7 + v8);
                 }
                 v8++;
@@ -318,7 +318,7 @@ s32 func_0201009c(struct Unk02003040B **a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 
     s32 v15 = v1->mUnk_20;
     if (v16 < v1->mUnk_0b) {
         do {
-            if ((a4 & v1->mUnk_24[v16].mUnk_00) != 0 && (s32) func_0201025c(a0, v15 + v16) != 0) {
+            if ((a4 & v1->mUnk_24[v16].mUnk_00) != 0 && func_0201025c(a0, v15 + v16) != 0) {
                 v5 += func_02003094(a0, v15 + v16);
             }
             v16++;

@@ -542,10 +542,10 @@ void CCommuFieldUpperNormal::func_v0(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
                 v8 = 4;
             }
             func_0204d800(a1, v8, data_020b874c_inline2(a2 & 0xff)->mUnk_0a);
-            this->func_0204d88c(a1, data_020b874c_inline4(a2)[0], data_020b874c_inline4(a2)[1]);
+            func_0204d88c(a1, data_020b874c_inline4(a2)[0], data_020b874c_inline4(a2)[1]);
             return;
         }
-        this->func_0204d88c(a1, data_020b874c_inline4(a2)[0], data_020b874c_inline4(a2)[1]);
+        func_0204d88c(a1, data_020b874c_inline4(a2)[0], data_020b874c_inline4(a2)[1]);
         return;
     }
     if (a1 <= 0) {

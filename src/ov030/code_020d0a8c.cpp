@@ -817,7 +817,7 @@ void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
     switch (a1) {
         case 0:
             mUnk_1b1f4 = a2 & 3;
-            mUnk_1b1f8 = (s32) a2 >> 2;
+            mUnk_1b1f8 = a2 >> 2;
             break;
         case 1:
             mUnk_1b1f4 = v6 + a2;
@@ -870,7 +870,7 @@ void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
         *(s32 *) ((u8 *) b8 + 4) = *(s32 *) ((u8 *) this + 0x1b1b4);
         *(s32 *) ((u8 *) b8) = v14;
         *(s32 *) ((u8 *) b8 + 4) = mUnk_1b1fc * -0x38000;
-        ((UnkStruct_020139a0 *) ((s32) ((void *) this) + 0x1b1ac))->func_020139a0((Unk020031ac *) ((s32) b8), a4);
+        ((UnkStruct_020139a0 *) ((s32) ((void *) this) + 0x1b1ac))->func_020139a0((Unk020031ac *) (b8), a4);
         func_ov030_020d1ecc(mUnk_1b1fc << 2);
         if (mUnk_1b200 != 0) {
             struct Unk020fa76c *p = ((struct Unk020fa76c *) ((u8 *) this + 0x1afd8));
@@ -878,7 +878,7 @@ void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
             *(s32 *) (b8 + 4) = p->y;
             *(s32 *) ((u8 *) b8 + 4) =
                 (s32) (((s64) (mUnk_1b1fc << 0x12) << 0xc) / (s64) (mUnk_1b200 << 0xc)) + 0x38000;
-            ((UnkStruct_020139a0 *) ((s32) ((void *) this) + 0x1afd4))->func_020139a0((Unk020031ac *) ((s32) b8), a4);
+            ((UnkStruct_020139a0 *) ((s32) ((void *) this) + 0x1afd4))->func_020139a0((Unk020031ac *) (b8), a4);
         }
         data_020b617c.func_0202208c(0xf2);
     }
@@ -890,7 +890,7 @@ void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
     }
     *(s32 *) ((u8 *) b0) = (v18 + (v18 << 1) << 0x10) + 0x17000;
     *(s32 *) ((u8 *) b0 + 4) = v17 * 0x38000 + 0x27000;
-    ((UnkStruct_020139a0 *) ((s32) ((void *) this) + 0x1b16c))->func_020139a0((Unk020031ac *) ((s32) b0), a3);
+    ((UnkStruct_020139a0 *) ((s32) ((void *) this) + 0x1b16c))->func_020139a0((Unk020031ac *) (b0), a3);
     data_020b617c.func_0202208c(0xf2);
 }
 

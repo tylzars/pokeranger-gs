@@ -783,7 +783,7 @@ void CMultiPlayTradeScene::func_ov026_020e5458(s32 a1) {
     func_020624f8(4);
     func_ov026_020d20a4(mUnk_2498, a1);
     func_ov026_020e5660(a1 + 3);
-    this->func_ov026_020e4520();
+    func_ov026_020e4520();
     func_ov026_020e4600();
 }
 
@@ -1027,7 +1027,7 @@ void CMultiPlayTradeScene::func_ov026_020e5b24() {
         list[v3].mUnk_04 = -1;
         list[v3].mUnk_00 = -1;
     }
-    if (this->func_ov026_020e37c0(*(struct Unkov026_020e2d6cX *) list) == 0) {
+    if (func_ov026_020e37c0(*(struct Unkov026_020e2d6cX *) list) == 0) {
         return;
     }
     if (func_02062540() == 0) {

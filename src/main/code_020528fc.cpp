@@ -516,7 +516,7 @@ void CPokemonSkill::func_02053650(struct Unk02010668 *a1, s32 a2, s32 a3) {
     mUnk_20 = v2;
     for (v3 = 0; v3 < mUnk_18c; v3++) {
         mUnk_19c[v3].func_02010668(a1, 0);
-        (&mUnk_19c[v3])->func_v5(1, 0);
+        mUnk_19c[v3].func_v5(1, 0);
         mUnk_19c[v3].mUnk_13c = 0x10;
         mUnk_19c[v3].mUnk_12c = -0x120;
         *&mUnk_19c[v3].mUnk_148.mUnk_8a = a2;
@@ -1970,8 +1970,7 @@ void func_020565c4(s32 a0, CCaptureActorDataManage *a1) {
     if (v2) {
         v1 = v2->mUnk_12;
         if (v1) {
-            (s32) func_0200e9cc(a1, v1 + 0x190d, (s32) 1, (s32) 0x65, (s32) 0, (s32) 0, (s32) 0, (s32) 0, (s32) 0,
-                                (s32) 0);
+            func_0200e9cc(a1, v1 + 0x190d, (s32) 1, (s32) 0x65, (s32) 0, (s32) 0, (s32) 0, (s32) 0, (s32) 0, (s32) 0);
         }
     }
     v3 = v2->mUnk_0e;

@@ -278,7 +278,7 @@ void CFieldUpperLobby::func_v10() {
 }
 
 static inline struct Unkov002_0210a808D *func_ov002_0210a808_inline() {
-    return (struct Unkov002_0210a808D *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2));
+    return (struct Unkov002_0210a808D *) (data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2));
 }
 
 static inline struct Unkov002_0210a808D *func_ov002_0210a808_inline_j() {

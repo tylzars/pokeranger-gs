@@ -45,7 +45,7 @@ void CWaterContext::func_ov023_020d0690() {
     if (((u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f & 0xff) != 0) {
         v4 += 0xb;
     }
-    mUnk_18.func_02010668((Unk02010668 *) (s32) mUnk_1814.func_0200e724(v4, 7, 5, 0, 0, 0, 0, 0, 0), 0);
+    mUnk_18.func_02010668((Unk02010668 *) mUnk_1814.func_0200e724(v4, 7, 5, 0, 0, 0, 0, 0, 0), 0);
     mUnk_18.mUnk_08 = 0;
     mUnk_18.func_ov023_020d6eec((s32) 0, (s32) 0);
     v5 = new CPlayerGauge();

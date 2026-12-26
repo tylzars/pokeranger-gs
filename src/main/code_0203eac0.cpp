@@ -212,7 +212,7 @@ void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
     s32 v8;
     s32 v9;
 
-    if ((u32) mUnk_c08 >= 2) {
+    if (mUnk_c08 >= 2) {
         for (v4 = 0; v4 < mUnk_c08 - 1; v4++) {
             v5 = FX_Atan2Idx(mUnk_0c[v4 + 1].mUnk_04 - mUnk_0c[v4].mUnk_04,
                              mUnk_0c[v4 + 1].mUnk_00 - mUnk_0c[v4].mUnk_00);
@@ -288,10 +288,10 @@ void CFieldCaptureLine::func_0203f0f0(s32 a1, s32 a2) {
     }
     v3 = 0;
     *(u8 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 * 0x4) + 0x5d0c + a1) = v1 - 1;
-    if (v3 >= (u32) mUnk_c08) {
+    if (v3 >= mUnk_c08) {
         return;
     }
-    for (; v3 < (u32) mUnk_c08; v3++) {
+    for (; v3 < mUnk_c08; v3++) {
         func_0205c3a4_inline7()->mUnk_1f0c[a1][v3 * 2] = mUnk_0c[v3].mUnk_00 >> 0xc;
         func_0205c3a4_inline7()->mUnk_1f0c[a1][v3 * 2 + 1] = mUnk_0c[v3].mUnk_04 >> 0xc;
     }

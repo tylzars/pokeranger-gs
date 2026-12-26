@@ -746,7 +746,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d5a04() {
         v3 = 0;
     }
     if (v1) {
-        v4 = (UnkStruct_02016094 *) (&data_020bd32c)->func_0205dff8(func_02062858(mUnk_23e0[mUnk_23dc]));
+        v4 = (UnkStruct_02016094 *) data_020bd32c.func_0205dff8(func_02062858(mUnk_23e0[mUnk_23dc]));
         if (v3 && v4) {
             v3 = 1;
         } else {

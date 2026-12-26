@@ -146,7 +146,7 @@ void CEnvEffMassEmitter::func_v9() {
 }
 
 void CEnvEffMassEmitter::func_v8(u32 a1) {
-    s32 b1 = (s32) a1;
+    s32 b1 = a1;
     s32 v1;
 
     for (v1 = 0;; v1++) {

@@ -549,7 +549,7 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
         return;
     }
     v10 = new CCapturePokemonNormalState;
-    v5->func_ov003_020f3968((s32) v9, (s32) mUnk_18, (Unkov003_020f3968Z *) &sp1c, v10, v4);
+    v5->func_ov003_020f3968(v9, mUnk_18, (Unkov003_020f3968Z *) &sp1c, v10, v4);
     V02106360 pos = *(V02106360 *) &v1->mUnk_08;
     if (pos.x < 0) {
         pos.y >>= 0xc;

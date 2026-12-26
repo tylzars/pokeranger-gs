@@ -102,7 +102,7 @@ void Unkov003_0210baec::func_ov003_0210bb3c() {
     v3 = v2->mUnk_00;
     Unkov003_0210bb3cE v4 = (v2->mUnk_04 == 0) ? Unkov003_0210bb3cE_0 : Unkov003_0210bb3cE_1;
     *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) |
-                          (func_ov003_0210bd90((const UnkU16x3 *) data_ov003_02119798, v3, (s32) v2->mUnk_02) << 0xe) |
+                          (func_ov003_0210bd90((const UnkU16x3 *) data_ov003_02119798, v3, v2->mUnk_02) << 0xe) |
                           (v4 * 0x80) | 0xc10 | 0x1000;
     mUnk_04.func_0200a910(0, 0, 0);
     mUnk_04.func_0200a988(0, 0, 0);

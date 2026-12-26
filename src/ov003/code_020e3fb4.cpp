@@ -21,7 +21,7 @@
 #include "ov003/code_020dd640.h"
 
 s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
-    CCapturePlayer *p = (CCapturePlayer *) (s32) this;
+    CCapturePlayer *p = (CCapturePlayer *) this;
     u8 *args = (u8 *) a1;
     s32 v1;
     s32 v3;
@@ -53,7 +53,7 @@ s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
     }
     if (p->mUnk_44c8->func_ov003_020d40cc() != 0) {
         v6 = p->mUnk_92;
-        ((CCapturePlayer *) (s32) this)->func_ov003_020e26e8((u16) (v6 + 1));
+        ((CCapturePlayer *) this)->func_ov003_020e26e8((u16) (v6 + 1));
         v7 = p->mUnk_92;
         if (v6 < 0x63) {
             p->mUnk_33a8->func_ov003_020d4d38(v7, 0);

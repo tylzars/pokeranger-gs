@@ -572,7 +572,7 @@ s32 ProcessLinkScanResult(WirelessMessage *a0) {
     GetParentTable();
     NopLinkScanResult();
     if (a0->mGameInfoLength >= 8 && v1->mGgid == GetWirelessGgid() &&
-        GetLinkTagProtocolId() == v1->mFixedHeader.mMagic && GetLinkTagVersion() >= (u32) v1->mFixedHeader.mVersion &&
+        GetLinkTagProtocolId() == v1->mFixedHeader.mMagic && GetLinkTagVersion() >= v1->mFixedHeader.mVersion &&
         GetGameTagMatchId() == v1->mCallerHeader.mMatchId) {
         if (AddFoundParent(a0, v1) != 0) {
             v6 = GetParentTable();

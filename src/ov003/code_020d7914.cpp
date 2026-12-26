@@ -115,7 +115,7 @@ s32 CCaptureUpperResultScreen::func_v5() {
                 mUnk_243c = v4;
                 mUnk_2440 = (struct Unkov003_020d8ee0Y *) &mUnk_243c->mUnk_f0;
                 func_ov003_020d7fc0();
-                (&mUnk_08)->func_0201620c(1, data_ov003_0211e224->func_ov003_020d4088());
+                mUnk_08.func_0201620c(1, data_ov003_0211e224->func_ov003_020d4088());
                 mUnk_08.func_02018354(1, 0x1374, 0x2000, 0x2000, 7, 0, 0);
                 mUnk_239c = 1;
             }
@@ -131,7 +131,7 @@ s32 CCaptureUpperResultScreen::func_v5() {
                 func_ov003_020d7ff0();
                 func_ov003_020d8244();
                 v5 = mUnk_2414 * 0x4;
-                mUnk_2390 = (s32) (&mUnk_08)->func_02018cb0(1, v5 + 0xa45, v5 + 0xa46, v5 + 0xa47, v5 + 0xa48, 3, 1);
+                mUnk_2390 = (s32) mUnk_08.func_02018cb0(1, v5 + 0xa45, v5 + 0xa46, v5 + 0xa47, v5 + 0xa48, 3, 1);
                 mUnk_239c = 3;
             }
             return 0;
@@ -286,9 +286,8 @@ void CCaptureUpperResultScreen::func_ov003_020d7ff0() {
         if (v8 != 0) {
             mUnk_08.func_02016dfc(1, v6, 1);
             mUnk_08.func_02016704(1, v6 + 8, v6, 0x1000115, -1, -1);
-            mUnk_08.func_02016750(1, v6 + 8,
-                                  (void *) (s32) data_020aa770.func_0200918c(0x10000e9, data_ov003_0211ae74[v8]), 2, 1,
-                                  5, 0, 0);
+            mUnk_08.func_02016750(1, v6 + 8, (void *) data_020aa770.func_0200918c(0x10000e9, data_ov003_0211ae74[v8]),
+                                  2, 1, 5, 0, 0);
             v9 = v3->func_ov003_020d52a8(v7);
             v10 = &mUnk_08;
             v11 = v6 + 0x1c;
@@ -819,7 +818,7 @@ void CCaptureUpperResultScreen::func_ov003_020d9518() {
         return;
     }
     mUnk_23a4 = v1 | 0x20;
-    (&mUnk_08)->func_02016750(0, 8, pD->func_0200918c(0x10000e9, 0x21), 2, 1, 3, 0, 0);
+    mUnk_08.func_02016750(0, 8, pD->func_0200918c(0x10000e9, 0x21), 2, 1, 3, 0, 0);
 }
 
 void CCaptureUpperResultScreen::func_ov003_020d9594() {
@@ -832,7 +831,7 @@ void CCaptureUpperResultScreen::func_ov003_020d9594() {
     }
     mUnk_23a4 = v1 | 0x10;
     data_020bd32c.func_0205eb40();
-    (&mUnk_08)->func_02016750(0, 9, pD->func_0200918c(0x10000e9, 0x22), 2, 1, 3, 0, 0);
+    mUnk_08.func_02016750(0, 9, pD->func_0200918c(0x10000e9, 0x22), 2, 1, 3, 0, 0);
 }
 
 void CCaptureUpperResultScreen::func_ov003_020d9620() {

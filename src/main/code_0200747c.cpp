@@ -70,8 +70,7 @@ void func_0200747c(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 
                         break;
                 }
             } else {
-                a0->mUnk_18 += NNS_G2dCharCanvasDrawChar(a1->mUnk_00, v4, (s32) a0->mUnk_18, (s32) a0->mUnk_1c,
-                                                         (u32) a0->mUnk_20, v6);
+                a0->mUnk_18 += NNS_G2dCharCanvasDrawChar(a1->mUnk_00, v4, a0->mUnk_18, a0->mUnk_1c, a0->mUnk_20, v6);
                 a0->mUnk_18 += v1;
             }
             continue;

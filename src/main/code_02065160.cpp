@@ -113,11 +113,11 @@ void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
     v1 = v0->mUnk_00;
     if (v1 == 0x20000000) {
-        PrintLine((s32) "fsc:script endian error\n", (s32) v1, (s32) a2, (s32) a3);
+        PrintLine((s32) "fsc:script endian error\n", v1, a2, a3);
         return;
     }
     if (v1 != 0x20) {
-        PrintLine((s32) "fsc:script block header error\n", (s32) v1, (s32) a2, (s32) a3);
+        PrintLine((s32) "fsc:script block header error\n", v1, a2, a3);
         return;
     }
     v0->mUnk_00 = v1 + a0;
@@ -126,13 +126,13 @@ void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3) {
     v0->mUnk_0c += a0;
     v0->mUnk_10 = 0;
     v2 = v0->mUnk_04;
-    if (v2 >= (u32) v0->mUnk_08) {
+    if (v2 >= v0->mUnk_08) {
         return;
     }
     do {
         ((struct Unk0206588cB *) v2)->mUnk_08 = a0 + (((struct Unk0206588cB *) v2)->mUnk_08 << 2);
         v2 += sizeof(struct Unk0206588cB);
-    } while (v2 < (u32) v0->mUnk_08);
+    } while (v2 < v0->mUnk_08);
 }
 
 s32 SetSyscallPage(s32 a0, u8 *a1) {

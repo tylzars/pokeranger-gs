@@ -487,7 +487,7 @@ void CReleaseScene::func_ov002_02117438(s32 a1, s32 a2, struct Unkov002_02117438
 }
 
 struct Unk02010668 *CReleaseScene::func_ov002_02117598(s32 a1, s32 a2) {
-    return (&mUnk_257c)->func_0200e724(a1, a2, 5, 0, 0, 0, 0, 0, 0);
+    return mUnk_257c.func_0200e724(a1, a2, 5, 0, 0, 0, 0, 0, 0);
 }
 
 static inline void func_ov002_021175d4_inline(CReleaseScene *a0, s32 a1) {

@@ -114,7 +114,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
     s32 v13;
 
     v1 = &data_020b61b0;
-    a0->CSignMemoInputState::func_v1((struct Unkov030_020d05e0 *) ((s32) a1), (s32) a2);
+    a0->CSignMemoInputState::func_v1((struct Unkov030_020d05e0 *) (a1), a2);
     v2 = a0->mUnk_04;
     switch (v2) {
         case 5:

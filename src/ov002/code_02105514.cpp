@@ -116,11 +116,11 @@ s32 func_ov002_02105590(Unkov002_02105590 *a0, s32 a1, Unk020031ac *a2) {
         v8 = a0->mUnk_14;
         switch (v8) {
             case 1:
-                (s32) OS_SPrintf((char *) sp0, "Enter%03d", a0->mUnk_48);
+                OS_SPrintf((char *) sp0, "Enter%03d", a0->mUnk_48);
                 a0->func_ov002_02105898((s8 *) sp0, (s32) v7);
                 break;
             case 3:
-                (s32) OS_SPrintf((char *) sp0, "Leave%03d", a0->mUnk_48);
+                OS_SPrintf((char *) sp0, "Leave%03d", a0->mUnk_48);
                 a0->func_ov002_02105898((s8 *) sp0, (s32) v7);
                 break;
             case 0:

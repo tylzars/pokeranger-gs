@@ -254,7 +254,7 @@ void CCapturePokemon::func_ov003_020ef63c(u32 a1) {
         }
         func_ov003_020f0650(a1);
     }
-    func_ov003_020ef740((s32) a1);
+    func_ov003_020ef740(a1);
 }
 
 static inline struct Unk020031ac func_ov003_020ef740_xy(Unkov003_020e16d0V v) {
@@ -505,9 +505,9 @@ void CCapturePokemon::func_ov003_020efd88() {
         return;
     }
     v4 = mUnk_1e4;
-    if (v4 >= (u32) mUnk_248->mUnk_38) {
+    if (v4 >= mUnk_248->mUnk_38) {
         mUnk_216++;
-        if ((u32) mUnk_216 < (u32) mUnk_248->mUnk_3a) {
+        if (mUnk_216 < mUnk_248->mUnk_3a) {
             return;
         }
         mUnk_216 = 0;
@@ -516,8 +516,8 @@ void CCapturePokemon::func_ov003_020efd88() {
             v6 = 0xffff;
         }
         mUnk_1ea = v6;
-        if ((u32) mUnk_1ea > (u32) func_ov003_020f1e60()) {
-            mUnk_1ea = (u32) func_ov003_020f1e60();
+        if (mUnk_1ea > (u32) func_ov003_020f1e60()) {
+            mUnk_1ea = func_ov003_020f1e60();
         }
         mUnk_720.func_ov003_020f483c(mUnk_1ea);
         return;
@@ -807,7 +807,7 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
                 p->mUnk_2e10.mUnk_148.mUnk_8a = 0xb;
                 p->mUnk_2e10.mUnk_13c = 0x10;
                 p->mUnk_2e10.func_v9(-0x80000, -0x80000);
-                (&p->mUnk_36a0)->func_0204f230(&data_ov003_0211e4dc, p, (s32) 0, (s32) 0, (s32) 0x20000);
+                p->mUnk_36a0.func_0204f230(&data_ov003_0211e4dc, p, (s32) 0, (s32) 0, (s32) 0x20000);
                 v14 = p->mUnk_1e8;
                 switch (v14) {
                     case 0:
@@ -861,7 +861,7 @@ void CCapturePokemon::func_ov003_020f0a7c(s32 a1) {
     CCaptureActor::func_v2(a1);
     v3 = (struct Unkov003_020f1a0c *) mUnk_248;
     func_ov003_020f8dd4(v3->mUnk_45 << 0xc, v3->mUnk_46 << 0xc);
-    func_ov003_020ef740((s32) a1);
+    func_ov003_020ef740(a1);
 }
 
 struct Unk0204f508_7 {
@@ -1158,7 +1158,7 @@ void CCapturePokemon::func_ov003_020f0fa4(s32 a1) {
     s32 v1;
     s32 v2;
 
-    v1 = (s32) data_020b7c78.func_02041f5c((s32) a1);
+    v1 = (s32) data_020b7c78.func_02041f5c(a1);
     mUnk_24c = (Unkov003_020f26f4C *) data_020bd37c.func_0205f25c(a1);
     v2 = data_ov003_0211e134.mUnk_00.mUnk_04 != 0;
     if (v2 != 0) {
@@ -1357,7 +1357,7 @@ struct Unkov003_020f14dcZ {
 void func_ov003_020f14dc(s32 a0, CCaptureActorDataManage *a1) {
     struct Unkov003_020f14dcZ *v1;
 
-    v1 = (Unkov003_020f14dcZ *) data_020b7c78.func_02041f5c((s32) a0);
+    v1 = (Unkov003_020f14dcZ *) data_020b7c78.func_02041f5c(a0);
     s32 color = 0x4c;
     for (s32 i = 0; i < 4; i++) {
         if (v1->mUnk_40[i] >= 0xf) {

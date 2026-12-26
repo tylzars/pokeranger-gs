@@ -665,7 +665,7 @@ void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
     if ((data_ov002_0212c5a8 & 1) == 0) {
         data_ov002_0212c5a8 |= 1;
     }
-    sp0.mUnk_44 = func_ov002_0210ea5c((s32) sp0.mUnk_54, data_ov002_0212c5ac, (s32) a3);
+    sp0.mUnk_44 = func_ov002_0210ea5c(sp0.mUnk_54, data_ov002_0212c5ac, (s32) a3);
     sp0.mUnk_40 = data_ov002_0212c5ac;
     sp0.mUnk_48 = v1->mUnk_02 + 0x20000000;
     func_v9((struct Unk02022d24Y *) &sp0);
@@ -1109,7 +1109,7 @@ s32 CCommuContext::func_v41(s32 a1) {
 }
 
 struct Unk02010668 *CCommuContext::func_ov002_0210f864(s32 a1, s32 a2, s32 a3) {
-    return (&mUnk_1e34)->func_0200e724(*(s32 *) data_020bd37c.func_0205f25c(a1) + 0x6b7, a2, a3, 0, 0, 0, 0, 0, 0);
+    return mUnk_1e34.func_0200e724(*(s32 *) data_020bd37c.func_0205f25c(a1) + 0x6b7, a2, a3, 0, 0, 0, 0, 0, 0);
 }
 
 s32 CCommuContext::func_v33() {

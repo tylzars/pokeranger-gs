@@ -690,7 +690,7 @@ s32 CCommuScene::func_020462dc() {
     switch (v1) {
         case 1:
             data_020b61b0.func_02022538(0, 0x1e, 1);
-            (&data_020b61b0)->func_02022538(1, 0x1e, 1);
+            data_020b61b0.func_02022538(1, 0x1e, 1);
             func_02045a3c(9);
             return 1;
         case 2:
@@ -700,7 +700,7 @@ s32 CCommuScene::func_020462dc() {
             break;
         case 3:
             data_020b61b0.func_02022538(0, 0x1e, 1);
-            (&data_020b61b0)->func_02022538(1, 0x1e, 1);
+            data_020b61b0.func_02022538(1, 0x1e, 1);
             func_02045a3c(0xa);
             return 1;
         case 4:

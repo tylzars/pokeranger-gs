@@ -457,7 +457,7 @@ struct Unk02010668 *CCommuWaitingRoomContext::func_ov002_02115308(s32 a1, s32 a2
 
     v1 = mUnk_56b8;
     v2 = data_020bd37c.func_0205f25c(a2);
-    ((&v1[a1]))->func_0200e978();
+    v1[a1].func_0200e978();
     v3 = 3;
     mUnk_57b5 = mUnk_57b5 | (1 << a1);
     mUnk_57b8[a1] = v2->mUnk_00 + 0x6b7;
@@ -469,7 +469,7 @@ struct Unk02010668 *CCommuWaitingRoomContext::func_ov002_02115308(s32 a1, s32 a2
     if (a3 != 0) {
         return func_0200e9cc(&v1[a1], mUnk_57b8[a1], v3, v4, 0, 0, 0, 0, 0, 0);
     }
-    v5 = ((&v1[a1]))->func_0200e724(v2->mUnk_00 + 0x6b7, v3, v4, 0, 0, 0, 0, 0, 0);
+    v5 = v1[a1].func_0200e724(v2->mUnk_00 + 0x6b7, v3, v4, 0, 0, 0, 0, 0, 0);
     mUnk_57b5 = mUnk_57b5 & ~(1 << a1);
     return v5;
 }

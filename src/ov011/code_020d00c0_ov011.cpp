@@ -381,7 +381,7 @@ const struct Unkov011_020d1154T data_ov011_020d1498 = {{
 }};
 
 void CSubMap001Scene::func_ov011_020d1154() {
-    struct Unkov011_020d1154W *p = (Unkov011_020d1154W *) (s32) this;
+    struct Unkov011_020d1154W *p = (Unkov011_020d1154W *) this;
     u8 *snd = (u8 *) &data_020b617c;
     u8 *msg = (u8 *) &data_020aa770;
     s32 v2 = p->mUnk_14.func_0201692c(1);
@@ -400,9 +400,9 @@ void CSubMap001Scene::func_ov011_020d1154() {
     }
     if (p->mUnk_23b0 != p->mUnk_23b4 && p->mUnk_23b4 >= 0) {
         if (p->mUnk_23b0 >= 0) {
-            (&p->mUnk_14)->func_02016c84(0, tbl.mUnk_00[p->mUnk_23b0].mUnk_00[1], p->mUnk_2458[p->mUnk_23b0]);
+            p->mUnk_14.func_02016c84(0, tbl.mUnk_00[p->mUnk_23b0].mUnk_00[1], p->mUnk_2458[p->mUnk_23b0]);
         }
-        (&p->mUnk_14)->func_02016c84(0, tbl.mUnk_00[p->mUnk_23b4].mUnk_00[1], tbl.mUnk_00[p->mUnk_23b4].mUnk_00[5]);
+        p->mUnk_14.func_02016c84(0, tbl.mUnk_00[p->mUnk_23b4].mUnk_00[1], tbl.mUnk_00[p->mUnk_23b4].mUnk_00[5]);
         p->mUnk_23b0 = p->mUnk_23b4;
     }
     if (v3 < 0) {

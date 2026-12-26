@@ -143,7 +143,7 @@ void Unkov023_020d5ed8::func_ov023_020d6160(s32 a1, s32 a2, s32 a3) {
     DC_StoreAll();
     v2 = (Unkov023_020d6160Z *) b0.mUnk_20.mUnk_18;
     v1 = !v2->mUnk_04 ? 0 : 1;
-    v3 = func_ov023_020d63d4((Unkov023_020d63d4Y *) data_ov023_020d8884, (s32) v2->mUnk_00, (s32) v2->mUnk_02);
+    v3 = func_ov023_020d63d4((Unkov023_020d63d4Y *) data_ov023_020d8884, v2->mUnk_00, v2->mUnk_02);
     switch (a1) {
         case 1:
             *(vu16 *) 0x400000a =
@@ -158,8 +158,7 @@ void Unkov023_020d5ed8::func_ov023_020d6160(s32 a1, s32 a2, s32 a3) {
         case 0x13:
             *(vu16 *) 0x400000e =
                 (*(vu16 *) 0x400000e & 0x43) |
-                (func_ov023_020d63d4((Unkov023_020d63d4Y *) data_ov023_020d889c, (s32) v2->mUnk_00, (s32) v2->mUnk_02)
-                 << 0xe) |
+                (func_ov023_020d63d4((Unkov023_020d63d4Y *) data_ov023_020d889c, v2->mUnk_00, v2->mUnk_02) << 0xe) |
                 0x600 | (mUnk_c9c << 2);
             break;
     }

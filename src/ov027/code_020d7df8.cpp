@@ -429,7 +429,7 @@ void UnkStruct_ov027_020d801c::func_ov027_020d8860(u8 *ba1, u8 *ba2) {
 
     v1 = (s32) func_020010ec(0x200, 4);
     MATHi_CRC16InitTableRev((u16 *) v1, 0xa001);
-    v2 = (s32) MATH_CalcCRC16((const u16 *) v1, (const void *) a1, 0x50);
+    v2 = MATH_CalcCRC16((const u16 *) v1, (const void *) a1, 0x50);
     if (v1 != 0) {
         func_02001124((void *) v1);
     }

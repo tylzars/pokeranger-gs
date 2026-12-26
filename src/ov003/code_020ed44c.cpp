@@ -54,7 +54,7 @@ s32 Unkov003_020ed1d0::func_ov003_020ed44c() {
         return 1;
     }
     for (s32 i = 0; i < mUnk_3a70; i++) {
-        if (!::func_ov003_020ed44c_inline(&this->func_ov003_020ed44c_inline(i)->mUnk_104)) {
+        if (!::func_ov003_020ed44c_inline(&func_ov003_020ed44c_inline(i)->mUnk_104)) {
             return 0;
         }
     }
@@ -84,7 +84,7 @@ s32 Unkov003_020ed1d0::func_ov003_020ed44c() {
     mUnk_08.func_0200abec();
     mUnk_108.mUnk_00 = &mUnk_08;
     for (s32 i = 0; i < mUnk_3a70; i++) {
-        Unkov003_020ecb40 *g = this->func_ov003_020ed44c_inline(i);
+        Unkov003_020ecb40 *g = func_ov003_020ed44c_inline(i);
         s32 k = i * 0xc0;
         func_ov003_020ed44c_inline2(&g->mUnk_04);
         g->mUnk_04.func_0200ac1c(0, 0, a + k, 0);

@@ -91,7 +91,7 @@ void CMultiPlayDeokisisCheckScene::func_v22() {
     a0->mUnk_23c8.func_0200a8f0();
     a0->mUnk_23c8.func_0200a900();
     data_020bd52c.func_02062904();
-    (&data_020bd52c)->func_020629b8();
+    data_020bd52c.func_020629b8();
     data_020b874c.mUnk_126a = 0;
     a0->func_ov026_020daad0(0);
 }

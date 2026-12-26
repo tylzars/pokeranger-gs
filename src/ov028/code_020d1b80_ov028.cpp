@@ -73,13 +73,13 @@ void CDemoScene::LoadResource() {
     u32 id = (u32) SDK_OVERLAY_OV000_ID;
     FS_LoadOverlay(0, id);
     h = ~(s32) func_ov028_020d22f0;
-    v1 += ((s32) func_ov000_020d0550((void (*)()) func_ov028_020d1b80, (void (*)()) func_ov028_020d22f0, 0) == h) << 7;
+    v1 += (func_ov000_020d0550((void (*)()) func_ov028_020d1b80, (void (*)()) func_ov028_020d22f0, 0) == h) << 7;
     data_020aa2d4->func_02002960(0, "DemoScene.cpp", 0xc5, __FUNCTION__);
     mUnk_14 = &data_ov028_020dd710;
     mUnk_10 = (CDemoState *) mUnk_14->func_v0(1);
     mUnk_14->mUnk_1c0 = 1;
     func_v14();
-    v1 *= (s32) func_ov000_020d0514((void (*)()) func_ov028_020d1b80, (void (*)()) func_ov028_020d230c, 0) ==
+    v1 *= func_ov000_020d0514((void (*)()) func_ov028_020d1b80, (void (*)()) func_ov028_020d230c, 0) ==
           ~(s32) func_ov028_020d230c;
     mUnk_14->mUnk_1e0.func_ov028_020d7884(0x69f);
     mUnk_14->mUnk_1e0.func_ov028_020d78c4();

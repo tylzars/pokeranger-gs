@@ -100,36 +100,34 @@ s32 CMultiPlayModeSelectScene::func_ov026_020dadc0() {
     if ((u16) (v2 & 2) != 0) {
         func_ov026_020dafbc(0);
     } else if ((u16) (v2 & 1) != 0) {
-        if ((&this->mUnk_10)->func_02016db0(0, 7) != 0) {
-            if ((&mUnk_10)->func_020174a8(0, 7) == 0x27) {
+        if (this->mUnk_10.func_02016db0(0, 7) != 0) {
+            if (mUnk_10.func_020174a8(0, 7) == 0x27) {
                 func_ov026_020dafbc(v1);
             } else {
                 func_ov026_020dafbc(2);
             }
         }
     } else if ((u16) (v2 & 0x40) != 0) {
-        if ((&this->mUnk_10)->func_02016db0(0, 7) != 0) {
-            if ((&mUnk_10)->func_020174a8(0, 7) != 0x27) {
+        if (this->mUnk_10.func_02016db0(0, 7) != 0) {
+            if (mUnk_10.func_020174a8(0, 7) != 0x27) {
                 func_020624f8(0xf2);
-                (&mUnk_10)
-                    ->func_0201734c(0, 7, 0x36, 0x27);
+                (&mUnk_10)->func_0201734c(0, 7, 0x36, 0x27);
             }
         } else {
             func_020624f8(0xf2);
-            (&mUnk_10)->func_02016d6c(0, 7, v1);
-            (&mUnk_10)->func_0201734c(0, 7, 0x36, 0x57);
+            mUnk_10.func_02016d6c(0, 7, v1);
+            mUnk_10.func_0201734c(0, 7, 0x36, 0x57);
         }
     } else if ((u16) (v2 & 0x80) != 0) {
-        if ((&this->mUnk_10)->func_02016db0(0, 7) != 0) {
-            if ((&mUnk_10)->func_020174a8(0, 7) != 0x57) {
+        if (this->mUnk_10.func_02016db0(0, 7) != 0) {
+            if (mUnk_10.func_020174a8(0, 7) != 0x57) {
                 func_020624f8(0xf2);
-                (&mUnk_10)
-                    ->func_0201734c(0, 7, 0x36, 0x57);
+                (&mUnk_10)->func_0201734c(0, 7, 0x36, 0x57);
             }
         } else {
             func_020624f8(0xf2);
-            (&mUnk_10)->func_02016d6c(0, 7, v1);
-            (&mUnk_10)->func_0201734c(0, 7, 0x36, 0x27);
+            mUnk_10.func_02016d6c(0, 7, v1);
+            mUnk_10.func_0201734c(0, 7, 0x36, 0x27);
         }
     } else {
         v1 = 0;

@@ -165,5 +165,5 @@ void CCommuPokemon::func_ov002_0210c23c() {
     if (v1->func_02043d00(v1->func_v29()) != 2) {
         return;
     }
-    ((CFieldPokemon *) (s32) this)->func_ov002_020fa110();
+    ((CFieldPokemon *) this)->func_ov002_020fa110();
 }

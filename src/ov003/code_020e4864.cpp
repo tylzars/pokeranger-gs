@@ -649,7 +649,7 @@ void CCaptureStylerLine::func_v4(s32 a1, s32 a2) {
     if (v3 >= v4) {
         v3 -= v4;
     }
-    v6 = (Sg5_ *) (s32) CLineBase::mUnk_20;
+    v6 = (Sg5_ *) CLineBase::mUnk_20;
     *(s32 *) ((u8 *) v6 + (v3 << 4)) = *(s32 *) ((u8 *) v5 + (v3 << 3));
     v7 = &(v6)[v3];
     *(s32 *) ((u8 *) v7 + 4) = *(s32 *) ((u8 *) v5 + (v3 << 3) + 4);
@@ -1210,7 +1210,7 @@ static inline void PlttBase_6200(u32 addr, s32 fmt) {
     reg_G3_TEXPLTT_BASE = addr >> (4 - (fmt == 2));
 }
 void CCaptureStylerLine::func_ov003_020e6200() {
-    Trail6200 *p = (Trail6200 *) (s32) this;
+    Trail6200 *p = (Trail6200 *) this;
     if (p->mUnk_08 < 2) {
         return;
     }
@@ -1269,7 +1269,7 @@ void CCaptureStylerLine::func_ov003_020e6200() {
 extern const u8 data_ov003_02119654[];
 
 void CCaptureStylerLine::func_ov003_020e6550() {
-    Trail6550 *p = (Trail6550 *) (s32) this;
+    Trail6550 *p = (Trail6550 *) this;
     u32 col = p->mUnk_49;
     u32 i;
     if (p->mUnk_4c != 0) {
@@ -1315,7 +1315,7 @@ void CCaptureStylerLine::func_ov003_020e6550() {
 }
 
 void CCaptureStylerLine::func_ov003_020e6774() {
-    Trail6550 *p = (Trail6550 *) (s32) this;
+    Trail6550 *p = (Trail6550 *) this;
     u32 col = p->mUnk_49;
     u32 i;
     if (p->mUnk_4c != 0) {

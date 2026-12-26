@@ -590,7 +590,7 @@ void CActor::CDrawImp::func_02011414(u32 a1, s32 a2) {
         mUnk_89 = 0;
         return;
     }
-    mUnk_34 = (int) (v3->func_0200c14c((s32) v1, (s32) 0, (s32) 1));
+    mUnk_34 = (int) (v3->func_0200c14c(v1, (s32) 0, (s32) 1));
     mUnk_89 = 1;
 }
 

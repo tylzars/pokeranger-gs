@@ -123,23 +123,23 @@ void CCapturePichuSupport::func_ov003_020daff8() {
     struct Unk02010668 *v1;
     s32 v4;
 
-    v1 = (&data_ov003_0211e4dc)->func_0200e61c(0x71a, 0x49b, 0x4c);
+    v1 = data_ov003_0211e4dc.func_0200e61c(0x71a, 0x49b, 0x4c);
     if (v1 != 0) {
         func_02010668(v1, 0);
         mUnk_14 = 0x1000;
         func_v5(1, 0);
         func_v9(0x80000, 0xf0000);
     }
-    (&mUnk_1fc)->func_02010668(((&data_ov003_0211e4dc))->func_0200e61c(0x18d9, 0xff, 0x45), 0);
-    (&mUnk_1434)->func_02010668(((&data_ov003_0211e4dc))->func_0200e61c(0x18dc, 1, 0x45), 0);
-    (&mUnk_1434)->func_v5(1, 0);
+    mUnk_1fc.func_02010668(data_ov003_0211e4dc.func_0200e61c(0x18d9, 0xff, 0x45), 0);
+    mUnk_1434.func_02010668(data_ov003_0211e4dc.func_0200e61c(0x18dc, 1, 0x45), 0);
+    mUnk_1434.func_v5(1, 0);
     mUnk_1434.mUnk_12c = -0x100;
     mUnk_1434.mUnk_148.mUnk_8a = 0xb;
     mUnk_1434.mUnk_13c = 0x10;
     v4 = mUnk_1f8->mUnk_4e << 0xc >> 6;
     mUnk_1434.mUnk_148.mUnk_18 = mUnk_1608 = v4;
     mUnk_1434.mUnk_148.mUnk_1c = v4;
-    (&mUnk_1434)->func_v9(-0x80000, -0x80000);
+    mUnk_1434.func_v9(-0x80000, -0x80000);
 }
 
 void CCapturePichuSupport::func_v2(s32 a1) {

@@ -115,7 +115,7 @@ s32 CCaptureActor::func_v25(void *a1, void *a2, s32 a3) {
     }
     Unkov003_020f8d30Z sp0(*(Unk020031ac *) &mUnk_1d4);
     sp0.mUnk_08 = mUnk_1dc;
-    return func_02003ca0((Unk020031ac *) p1, (s32) p2, (s32) a3, (UnkS32x4 *) &sp0);
+    return func_02003ca0((Unk020031ac *) p1, p2, a3, (UnkS32x4 *) &sp0);
 }
 
 void CCaptureActor::func_ov003_020f8dd4(s32 a1, s32 a2) {

@@ -223,13 +223,13 @@ void CEnvEffectStormEdge::func_0202ed8c(s32 a1, struct Unk0202ed8c *a2) {
     s32 v3;
     s32 v4;
 
-    v1 = *(u16 *) ((u8 *) data_0209bff8 + (s32) a1 * 0xa);
+    v1 = *(u16 *) ((u8 *) data_0209bff8 + a1 * 0xa);
     a2->mUnk_00 = a1;
-    v2 = *(s16 *) ((u8 *) data_0209bffc + (s32) a1 * 0xa);
+    v2 = *(s16 *) ((u8 *) data_0209bffc + a1 * 0xa);
     a2->mUnk_01 = v1;
-    v3 = *(s16 *) ((u8 *) data_0209bffe + (s32) a1 * 0xa);
+    v3 = *(s16 *) ((u8 *) data_0209bffe + a1 * 0xa);
     a2->mUnk_08 = v2;
-    v4 = *(s16 *) ((u8 *) data_0209c000 + (s32) a1 * 0xa);
+    v4 = *(s16 *) ((u8 *) data_0209c000 + a1 * 0xa);
     a2->mUnk_0a = v3;
     a2->mUnk_06 = v4;
 }

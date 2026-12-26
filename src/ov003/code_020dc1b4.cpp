@@ -79,7 +79,7 @@ void CCapturePichuSupportBigIcon::func_ov003_020dc34c() {
 void func_ov003_020dc360(u8 *a0) {}
 
 void CCapturePichuSupportBigIcon::func_ov003_020dc364() {
-    this->func_02010668(((&data_ov003_0211e4dc))->func_0200e61c(0x1aae, 0xff, 0x4c), 0);
+    func_02010668(data_ov003_0211e4dc.func_0200e61c(0x1aae, 0xff, 0x4c), 0);
     mUnk_128 = 1;
     mUnk_130 = 0x1028;
 }

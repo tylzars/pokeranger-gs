@@ -118,7 +118,7 @@ Unk020011cc data_020aa0c8;
 s32 func_02000dec(...);
 
 void *Unk020011cc::func_02000edc(s32 a1, s32 a2) {
-    return (void *) func_02000fb4((s32) mUnk_1c, (s32) a1, (s32) a2);
+    return (void *) func_02000fb4(mUnk_1c, a1, a2);
 }
 
 s32 Unk020011cc::func_02000ef8(void *a1) {

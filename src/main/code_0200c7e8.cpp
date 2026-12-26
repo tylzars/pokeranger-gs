@@ -241,7 +241,7 @@ void Unk020ab234::func_0200cd48() {
     if (v1 == 0) {
         return;
     }
-    this->func_0200cbb0(v1);
+    func_0200cbb0(v1);
     data_020ab224 = 0;
 }
 
@@ -257,13 +257,13 @@ void Unk0200cd78::func_0200cd94(s32 a1) {
     s32 v1;
 
     v1 = 0;
-    if (((s32) a1 & 0x10) != 0) {
+    if ((a1 & 0x10) != 0) {
         v1 += 0x10000;
     }
-    if (((s32) a1 & 0x20) != 0) {
+    if ((a1 & 0x20) != 0) {
         v1 += 0x4000;
     }
-    if (((s32) a1 & 0x40) != 0) {
+    if ((a1 & 0x40) != 0) {
         v1 += 0x4000;
     }
     NNS_GfdInitLnkPlttVramManager(v1, this, mUnk_200, 1);

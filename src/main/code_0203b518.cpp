@@ -144,7 +144,7 @@ void CEnvEffectEmitPrim::func_v7(void *a1) {
     }
     if (mUnk_17c->mUnk_26 != 0) {
         // r0 is mUnk_26: func_02030be0 is a free function (index, value, ...) under a member name
-        ((CEnvEffectEmitPrim *) (s32) mUnk_17c->mUnk_26)->func_02030be0(mUnk_17c->mUnk_10, &mUnk_1f8, 0);
+        ((CEnvEffectEmitPrim *) mUnk_17c->mUnk_26)->func_02030be0(mUnk_17c->mUnk_10, &mUnk_1f8, 0);
         if (mUnk_17c->mUnk_27 != 0) {
             mUnk_168 = 1;
         }

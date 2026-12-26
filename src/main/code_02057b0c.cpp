@@ -830,10 +830,10 @@ void CPlayerGauge::func_0205a4f4(u8 a1) {
                 }
                 mUnk_125c.func_02010668(v1, 0);
                 if (func_0205a7c0(1) != 0) {
-                    (&mUnk_125c)->func_v5(1, 1);
+                    mUnk_125c.func_v5(1, 1);
                     return;
                 }
-                (&mUnk_125c)->func_v5(4, 1);
+                mUnk_125c.func_v5(4, 1);
                 break;
             case 1:
                 v3 = mUnk_08[2];
@@ -842,10 +842,10 @@ void CPlayerGauge::func_0205a4f4(u8 a1) {
                 }
                 mUnk_125c.func_02010668(v3, 0);
                 if (func_0205a7c0(1) != 0) {
-                    (&mUnk_125c)->func_v5(1, 1);
+                    mUnk_125c.func_v5(1, 1);
                     return;
                 }
-                (&mUnk_125c)->func_v5(4, 1);
+                mUnk_125c.func_v5(4, 1);
                 break;
         }
     } else {

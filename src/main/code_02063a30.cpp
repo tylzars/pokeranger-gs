@@ -54,7 +54,7 @@ CTutorialObject::CTutorialObject() {
 }
 
 void CTutorialObject::func_v2(s32 a1) {
-    s32 b1 = (s32) a1;
+    s32 b1 = a1;
     CActorDataManage *v1;
     s32 v2;
     struct Unk02010668 *v3;
@@ -72,7 +72,7 @@ void CTutorialObject::func_v2(s32 a1) {
             mUnk_260 = mUnk_260 & ~2;
         }
     }
-    if ((mUnk_260 & 8) != 0 && (v5 = data_020c15a8.func_02063570((s32) mUnk_2ac)) != 0) {
+    if ((mUnk_260 & 8) != 0 && (v5 = data_020c15a8.func_02063570(mUnk_2ac)) != 0) {
         CG2DCell::mUnk_00 = v5;
         func_0200b888(mUnk_2a8, 0x1000, 0);
         mUnk_260 = (mUnk_260 & ~8) | 0x20;

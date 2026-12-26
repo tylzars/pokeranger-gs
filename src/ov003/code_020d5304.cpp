@@ -154,9 +154,9 @@ void UnkStruct_020d5304::func_ov003_020d5860(s32 a1) {
     }
     mUnk_3a8.func_0205b2d0(a1, 0);
     mUnk_3a8.func_0205b1f8(0x7c000, -0x40000, 8);
-    (&mUnk_00)->func_v9(0x60000, 0x5a000);
+    mUnk_00.func_v9(0x60000, 0x5a000);
     mUnk_00.mUnk_f0.func_02013e78(0x80000, 0, 0, 0xccc);
-    (&mUnk_00)->func_v5(1, 1);
+    mUnk_00.func_v5(1, 1);
     v2 = &mUnk_1d4;
     v2->func_v9(mUnk_97e << 0xc, -0x40000);
     v3 = &mUnk_1d4;

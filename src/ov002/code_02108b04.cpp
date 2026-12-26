@@ -91,7 +91,7 @@ void CFieldUpperTarget::func_v4() {
 
     mUnk_23d8 = 0;
     for (v1 = 0; v1 < 7; v1++) {
-        mUnk_23dc[v1] = (&data_020bd32c)->func_0205cc5c(v1, -1);
+        mUnk_23dc[v1] = data_020bd32c.func_0205cc5c(v1, -1);
         v4 = mUnk_23dc[v1];
         if (v4 < 0) {
             break;
@@ -100,16 +100,16 @@ void CFieldUpperTarget::func_v4() {
         mUnk_23f8[v1] = v5->mUnk_3c;
         mUnk_2414[v1] = v5->mUnk_30;
         mUnk_2430[v1] = v5->mUnk_31;
-        if ((&data_020bd32c)->func_0205ccf0(v1, -1) == 0x58010fff ||
-            (0xfff & ((&data_020bd32c)->func_0205ccf0(v1, -1) >> 0x10)) == 0x801 ||
-            (0xfff & ((&data_020bd32c)->func_0205ccf0(v1, -1) >> 0x10)) == 0x803) {
+        if (data_020bd32c.func_0205ccf0(v1, -1) == 0x58010fff ||
+            (0xfff & (data_020bd32c.func_0205ccf0(v1, -1) >> 0x10)) == 0x801 ||
+            (0xfff & (data_020bd32c.func_0205ccf0(v1, -1) >> 0x10)) == 0x803) {
             mUnk_244c[v1] = 1;
         } else {
             mUnk_244c[v1] = 0;
         }
         mUnk_23d8++;
     }
-    mUnk_2468 = (&data_020bd32c)->func_0205c418(0);
+    mUnk_2468 = data_020bd32c.func_0205c418(0);
     v6 = mUnk_2468;
     v7 = data_020bd3a4.func_0205f2b4(v6);
     mUnk_246c = v7->mUnk_02;

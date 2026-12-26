@@ -63,7 +63,7 @@ static inline u16 StepAngle(UnkStruct_02013d90 *a0, s32 flags) {
         a0->mUnk_00 = flags & -0x80000001;
         return angle;
     }
-    return (u32) (a0->mUnk_1c * a0->mUnk_10) / (u32) a0->mUnk_0c;
+    return (u32) (a0->mUnk_1c * a0->mUnk_10) / a0->mUnk_0c;
 }
 void UnkStruct_02013d90::func_02013b3c(s32 a1) {
     s32 v1;
@@ -178,7 +178,7 @@ void UnkStruct_02013d90::func_02013d90(s32 a1, s32 a2, s32 a3) {
         return;
     }
     v1 = (((s64) a3 << 0xc) / (s64) a1);
-    mUnk_1c = 0x8000 - func_02072fc0((s32) v1, (s32) (v1 >> 32));
+    mUnk_1c = 0x8000 - func_02072fc0(v1, (s32) (v1 >> 32));
 }
 
 void func_02013df8(struct UnkS32x8 *a0) {
@@ -1173,7 +1173,7 @@ void CLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
     u16 v8;
     u8 sp4[64];
 
-    MTX_Identity44_((void *) (s32) sp4);
+    MTX_Identity44_((void *) sp4);
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_IDENTITY = 0;
     reg_G3_MTX_TRANS = 0;
@@ -1192,7 +1192,7 @@ void CLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
                 reg_G3_TEXPLTT_BASE = (u32) (mUnk_20 + (v2->mUnk_04 << 5)) >> 4 - (mUnk_18 == 2);
                 v5 = (s16) (v4 + 0x20);
                 G3_TexImageParam((enum G3TexFormat) mUnk_18, G3_TEX_GEN_TEXCOORD, G3_TEX_SIZE_S_32, G3_TEX_SIZE_T_32,
-                                 G3_TEX_REPEAT_NONE, G3_TEX_FLIP_NONE, G3_TEX_COLOR0_TRANSPARENT, (u32) v2->mUnk_00);
+                                 G3_TEX_REPEAT_NONE, G3_TEX_FLIP_NONE, G3_TEX_COLOR0_TRANSPARENT, v2->mUnk_00);
                 reg_G3_BEGIN_VTXS = 1;
                 v6 = (s16) v3;
                 v7 = (s16) v4;

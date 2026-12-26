@@ -94,7 +94,7 @@ void CSkyEventFlightState::Proc(class CSkyContext *a1, s32 a2) {
         case 2:
             break;
     }
-    if ((&ctx->mUnk_1fd0)->func_ov003_02105838() == 2) {
+    if (ctx->mUnk_1fd0.func_ov003_02105838() == 2) {
         ctx->mUnk_e44 = 6;
     }
     v2 = &state->mUnk_14;
