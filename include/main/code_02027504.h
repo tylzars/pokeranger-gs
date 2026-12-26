@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02022580.h"
 #include "mi_memory.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
@@ -12,7 +13,6 @@ struct Unk02027504Y;
 struct Unk02022d24Z;
 struct Unk02029a60;
 struct Unk0202a34c;
-struct Unk0202a34cB;
 struct Unk0200bbbcY;
 struct Unkov002_02113460U;
 struct Unk0202f6d4Z;
@@ -33,20 +33,15 @@ struct Unk02022d24Z {
     /* 884 */ struct Unk02029a60 *mUnk_884;
 };
 
-struct Unk0202a34cB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ void *mUnk_04;
-};
-
 struct Unk0202a34c {
     /* 000 */ struct Unk02002150Z mUnk_00;
     /* 018 */ struct Unk0200bbbcY *mUnk_18;
     /* 01c */ struct Unk02002150Z mUnk_1c;
     /* 034 */ struct Unkov002_02113460U *mUnk_34;
-    /* 038 */ struct Unk0202a34cB mUnk_38[25];
-    /* 100 */ struct Unk0202a34cB mUnk_100[24];
-    /* 1c0 */ struct Unk0202a34cB mUnk_1c0[16];
-    /* 240 */ struct Unk0202a34cB mUnk_240[4];
+    /* 038 */ struct Unk02029a00E mUnk_38[25];
+    /* 100 */ struct Unk02029a00E mUnk_100[24];
+    /* 1c0 */ struct Unk02029a00E mUnk_1c0[16];
+    /* 240 */ struct Unk02029a00E mUnk_240[4];
     /* 260 */ struct Unk0200e724Z mUnk_260;
 };
 

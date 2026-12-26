@@ -1,4 +1,5 @@
 #include "main/code_0200e724.h"
+#include "ov002/code_020d9e58.h"
 #include "code_02079fa8.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -146,26 +147,9 @@ void *func_0200e9cc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s3
     return 0;
 }
 
-struct Unk0200eb58Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 pad_0c[1];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
-struct Unk0200eb58Y {
-    /* 00 */ struct Unk0200eb58Z mUnk_00[1];
-};
-
 struct Unk0200eb58X {
     /* 00 */ s32 pad_00[3];
-    /* 0c */ struct Unk0200eb58Y *mUnk_0c;
+    /* 0c */ struct Unk0200eb58 *mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
@@ -177,7 +161,7 @@ struct Unk0200eb58X {
 s32 func_0200eb58(struct Unk0200eb58X *a0) {
     s32 v1;
     s32 v2;
-    struct Unk0200eb58Z *v3;
+    struct Unk0200eb58B *v3;
     FN **v4;
     s32 v5;
     s32 v6;

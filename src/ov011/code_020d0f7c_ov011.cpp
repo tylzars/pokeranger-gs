@@ -69,7 +69,7 @@ void CSubMap001Scene::func_v3() {
 void CSubMap001Scene::func_v5() {}
 
 void CSubMap001Scene::func_v7(s32 a1) {
-    func_02018320((Unk02018320_2 *) &mUnk_14);
+    func_02018320((Unk02018320 *) &mUnk_14);
 }
 
 struct Unkov011_020d1154E {

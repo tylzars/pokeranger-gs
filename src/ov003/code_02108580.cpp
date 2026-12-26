@@ -236,7 +236,7 @@ void CSkyMenuState::func_v5() {
     reg_G2_BG3OFS = 0;
     GX_SetVisibleWnd(0);
     func_ov003_02108c90_inline2(func_ov003_02108c90_inline() & ~8);
-    func_0200650c((Unk020064c4_2 *) &mUnk_b0);
+    func_0200650c(&mUnk_b0);
     ((Unk0200a910 *) &mUnk_300)->func_0200a8f0();
     for (s32 i = 0; i < 2; i++) {
         func_0200abfc((s32) &mUnk_100[i]);

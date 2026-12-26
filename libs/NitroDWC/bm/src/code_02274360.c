@@ -2,7 +2,7 @@
 #include "code_020792f0.h"
 #include "code_02079d64.h"
 #include "code_0208cacc.h"
-#include "code_02274b78.h"
+#include "code_0227470c.h"
 #include "code_02273c50.h"
 
 extern u8 gPackedWiFiInfo[32];

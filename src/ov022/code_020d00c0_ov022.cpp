@@ -300,5 +300,5 @@ void CBossProduceScene::func_v3() {
 void CBossProduceScene::func_v5() {}
 
 void CBossProduceScene::func_v7(s32 a1) {
-    func_02018320((struct Unk02018320_2 *) &mUnk_28);
+    func_02018320((struct Unk02018320 *) &mUnk_28);
 }

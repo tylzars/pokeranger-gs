@@ -33,7 +33,7 @@ void CFieldUpperTarget::func_v9() {
 }
 
 void CFieldUpperTarget::func_v10() {
-    func_02018320((struct Unk02018320_2 *) &mUnk_08);
+    func_02018320((struct Unk02018320 *) &mUnk_08);
 }
 
 void CFieldUpperTarget::func_ov002_02109658(s32 a1, s32 a2) {

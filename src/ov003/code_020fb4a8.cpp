@@ -301,7 +301,7 @@ s32 func_ov003_020fb8a8(CCaptureAddBrowserState *a0, Unkov003_020d2284 *a1, s32 
 }
 
 void CCaptureAddBrowserState::func_v4(Unkov003_020f953cY *a1) {
-    func_02006d98((Unk02006d08_4 *) mUnk_11c);
+    func_02006d98(mUnk_11c);
     if (mUnk_11c != NULL) {
         delete mUnk_11c;
         mUnk_11c = NULL;

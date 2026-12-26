@@ -449,7 +449,7 @@ void CCaptureResultState::Init(CCaptureContext *p1) {
 }
 
 void CCaptureResultState::func_v4(Unkov003_020f953cY *a1) {
-    func_02006d98((Unk02006d08_4 *) mUnk_110);
+    func_02006d98(mUnk_110);
     if (mUnk_110) {
         delete mUnk_110;
         mUnk_110 = 0;

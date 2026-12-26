@@ -2,7 +2,7 @@
 #include "ov004/code_0228840c.h"
 #include "types.h"
 #include "code_02079d64.h"
-#include "code_02090f90.h"
+#include "code_02090ba8.h"
 
 extern struct EditAddr *gEditAddr;
 

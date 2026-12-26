@@ -4,6 +4,7 @@
 #include "main/code_02006cf8.h"
 #include "main/code_02007794.h"
 #include "main/code_02009e6c.h"
+#include "main/code_0201e2f0.h"
 
 class UnkStruct_020b4da4 {
 public:
@@ -61,9 +62,7 @@ public:
     /* 8b0 */ s32 mUnk_8b0;
     /* 8b4 */ s32 mUnk_8b4;
     /* 8b8 */ s32 mUnk_8b8;
-    /* 8bc */ u8 mUnk_8bc[0x4];
-    /* 8c0 */ s32 mUnk_8c0;
-    /* 8c4 */ s32 mUnk_8c4;
+    /* 8bc */ struct Unk0201e4f0 mUnk_8bc;
 };
 
 extern UnkStruct_020b4da4 data_020b4da4;

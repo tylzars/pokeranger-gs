@@ -218,12 +218,6 @@ void CWaterLaser::func_ov023_020d5680() {
     }
 }
 
-struct Unkov023_020d5a7c_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unkov023_020d9488 {
     /* 000 */ struct Unkov023_020d1f38B *mUnk_00;
     /* 004 */ u8 pad_04[0x10];
@@ -235,7 +229,7 @@ struct Unkov023_020d9488 {
     /* 170 */ s32 mUnk_170;
     /* 174 */ u8 pad_174[0x64];
     /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ struct Unkov023_020d5a7c_2 mUnk_1dc;
+    /* 1dc */ struct Unkov023_020d5a7cY mUnk_1dc;
     /* 1e8 */ u8 pad_1e8[0x154];
     /* 33c */ s32 mUnk_33c;
     /* 340 */ u8 pad_340[0x3d8];

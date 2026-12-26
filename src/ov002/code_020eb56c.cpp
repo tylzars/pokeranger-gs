@@ -93,8 +93,8 @@ void CFieldPartyNpc::func_ov002_020eb798(CFieldPartyNpc *a1) {
     a1->mUnk_a0c = v2;
     v3 = (u16) a1->mUnk_08 - 1;
     if (v3 >= 0) {
-        v2 = (CFieldPlayer *) func_02012e2c((struct Unk020c15a8_4 *) this,
-                                            (s32(*)()) data_020bd32c.func_0205c3a4_inline()->mUnk_160[v3]);
+        v2 =
+            (CFieldPlayer *) ((CActorManage *) this)->func_02012e2c(data_020bd32c.func_0205c3a4_inline()->mUnk_160[v3]);
     }
     a1->mUnk_a10 = v2;
     a1->mUnk_a04 = 0;

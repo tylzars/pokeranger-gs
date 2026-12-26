@@ -158,7 +158,7 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
             if (v1->mUnk_04 == 0 && v1->mUnk_06 != 0) {
                 a0->mUnk_27c[0].mUnk_18 = v1->mUnk_48;
                 a0->mUnk_27c[0].mUnk_14 = v1->mUnk_08;
-                ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_27c[0]);
+                ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B *) &a0->mUnk_27c[0]);
                 MI_SendGXCommand(3, a0->mUnk_1c, a0->mUnk_24);
                 ((CEnvEffectBase *) a0)->func_02029424(&a0->mUnk_330[0], 0);
                 func_0203c2fc_inline(v1->mUnk_0c, v1->mUnk_10, 0);
@@ -180,7 +180,7 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
             if (v1->mUnk_04 == 0 && v1->mUnk_06 != 0) {
                 a0->mUnk_27c[1].mUnk_18 = v1->mUnk_48;
                 a0->mUnk_27c[1].mUnk_14 = v1->mUnk_08;
-                ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_27c[1]);
+                ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B *) &a0->mUnk_27c[1]);
                 MI_SendGXCommand(3, a0->mUnk_1c, a0->mUnk_24);
                 ((CEnvEffectBase *) a0)->func_02029424(&a0->mUnk_330[1], 1);
                 v1->mUnk_2c += v1->mUnk_24;

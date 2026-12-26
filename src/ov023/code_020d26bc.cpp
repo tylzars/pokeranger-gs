@@ -197,8 +197,8 @@ void CWaterInfoState::func_v1(Unkov023_020d2654 *a1, s32 a2) {
 }
 
 void CWaterInfoState::func_v4(Unkov023_020d2654 *a1) {
-    func_0200650c((Unk020064c4_2 *) &mUnk_1dc[0]);
-    func_0200650c((Unk020064c4_2 *) &mUnk_1dc[1]);
+    func_0200650c(&mUnk_1dc[0]);
+    func_0200650c(&mUnk_1dc[1]);
 }
 
 void CWaterInfoState::func_v3() {

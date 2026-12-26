@@ -210,7 +210,7 @@ void CFieldContext::func_v10() {
     s32 v4;
 
     func_0200e978((struct Unk0200e724Z *) &a0->mUnk_1edc);
-    func_02012ae0((struct Unk02012ae0_8 *) &a0->mUnk_22fc);
+    func_02012ae0((CActorManage *) &a0->mUnk_22fc);
     func_0200e978((struct Unk0200e724Z *) &a0->mUnk_22c4);
     v1 = a0->mUnk_1f48;
     if (v1 != 0) {
@@ -219,10 +219,10 @@ void CFieldContext::func_v10() {
     ((UnkStruct_02105938 *) &a0->mUnk_1f98)->func_ov002_02105978();
     v2 = a0->mUnk_1f44;
     if (v2 != 0) {
-        func_02012ae0((struct Unk02012ae0_8 *) v2);
+        func_02012ae0((CActorManage *) v2);
     }
-    func_02012ae0((struct Unk02012ae0_8 *) a0->mUnk_1f3c);
-    func_02012ae0((struct Unk02012ae0_8 *) a0->mUnk_1f38);
+    func_02012ae0((CActorManage *) a0->mUnk_1f3c);
+    func_02012ae0((CActorManage *) a0->mUnk_1f38);
     func_ov002_020e8f30((struct Unkov002_020e8f30 *) data_ov002_02129248);
     func_0200e978((struct Unk0200e724Z *) &a0->mUnk_1e6c);
     v3 = a0->mUnk_1df4;

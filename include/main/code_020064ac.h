@@ -6,6 +6,7 @@
 #include "sound_archive_stream.h"
 #include "main/code_02000b98.h"
 
-struct Unk020064c4_2;
-void func_0200650c(struct Unk020064c4_2 *a0);
+class CBGText;
+
+void func_0200650c(CBGText *a0);
 void func_02006540(void);

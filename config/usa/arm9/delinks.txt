@@ -1897,18 +1897,9 @@ libs/NitroSDK/gx/src/code_02076130.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/gx/src/code_02076170.c:
-    .text       start:0x02076170 end:0x020761cc
+    .text       start:0x02076170 end:0x0207638c
     .rodata     start:0x020a0d5c end:0x020a0dbc
     .bss        start:0x020c64dc end:0x020c64fc
-
-// provisional: file name and boundaries
-libs/NitroSDK/gx/src/code_020761cc.c:
-    complete
-    .text       start:0x020761cc end:0x02076358
-
-// provisional: file name and boundaries
-libs/NitroSDK/gx/src/code_02076358.c:
-    .text       start:0x02076358 end:0x0207638c
 
 // provisional: file name and boundaries
 libs/NitroSDK/gx/src/code_0207638c.c:
@@ -3048,7 +3039,7 @@ libs/NitroSDK/mb/src/code_02089728.c:
 libs/NitroSDK/mb/src/code_020897c0.c:
     complete
     .text       start:0x020897c0 end:0x02089dd4
-    .bss        start:0x020c9a60 end:0x020c9b10
+    .bss        start:0x020c9a60 end:0x020cf500
 
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/multiboot_communication.c:
@@ -3306,67 +3297,10 @@ libs/msl/src/code_02090b3c.c:
 
 // provisional: file name and boundaries
 libs/msl/src/code_02090ba8.c:
-    .text       start:0x02090ba8 end:0x02090f90
+    .text       start:0x02090ba8 end:0x02091f60
+    .exceptix   start:0x020957e8 end:0x0209586c
     .rodata     start:0x020a19ec end:0x020a1b6c
-
-// provisional: file name and boundaries
-libs/msl/src/code_02090f90.c:
-    complete
-    .text       start:0x02090f90 end:0x0209106c
-    .exceptix   start:0x020957e8 end:0x02095800
     .bss        start:0x020d0080 end:0x020d0084
-
-// provisional: file name and boundaries
-libs/msl/src/code_0209106c.c:
-    complete
-    .text       start:0x0209106c end:0x020910e0
-
-// provisional: file name and boundaries
-libs/msl/src/code_020910e0.c:
-    complete
-    .text       start:0x020910e0 end:0x02091144
-
-// provisional: file name and boundaries
-libs/msl/src/code_02091144.c:
-    complete
-    .text       start:0x02091144 end:0x0209144c
-    .exceptix   start:0x02095800 end:0x02095818
-
-// provisional: file name and boundaries
-libs/msl/src/float_digits.c:
-    complete
-    .text       start:0x0209144c end:0x020914b8
-
-// provisional: file name and boundaries
-libs/msl/src/code_020914b8.c:
-    .text       start:0x020914b8 end:0x02091508
-
-// provisional: file name and boundaries
-libs/msl/src/code_02091508.c:
-    complete
-    .text       start:0x02091508 end:0x02091548
-    .exceptix   start:0x02095818 end:0x02095824
-
-// provisional: file name and boundaries
-libs/msl/src/double_to_decimal_digits.c:
-    complete
-    .text       start:0x02091548 end:0x02091614
-    .exceptix   start:0x02095824 end:0x02095830
-
-// provisional: file name and boundaries
-libs/msl/src/code_02091614.c:
-    .text       start:0x02091614 end:0x02091bb8
-    .exceptix   start:0x02095830 end:0x02095854
-
-// provisional: file name and boundaries
-libs/msl/src/code_02091bb8.c:
-    complete
-    .text       start:0x02091bb8 end:0x02091ef8
-    .exceptix   start:0x02095854 end:0x0209586c
-
-// provisional: file name and boundaries
-libs/msl/src/code_02091ef8.c:
-    .text       start:0x02091ef8 end:0x02091f60
 
 // provisional: file name and boundaries
 libs/msl/src/soft_double_arithmetic_and_float_add.s:

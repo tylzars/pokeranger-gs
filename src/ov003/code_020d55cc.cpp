@@ -127,7 +127,7 @@ void func_ov003_020d56f4(Unkov003_020d56f4X *a0, s32 a1) {
                 return;
             }
             a0->mUnk_980 = 1;
-            func_02013d90((Unk02013d90_24 *) &a0->mUnk_f0, 0x4000, 4, 0);
+            func_02013d90((Unk02013d90 *) &a0->mUnk_f0, 0x4000, 4, 0);
             break;
         case 1:
             v7 = (a0->mUnk_f0 & 0x80000000) != 0;

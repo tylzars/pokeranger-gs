@@ -57,7 +57,7 @@ void CMultiPlayQuestFailureScene::func_v5() {
 
 void CMultiPlayQuestFailureScene::func_v7(s32 a1) {
     ((CMultiPlayMenuScene *) this)->CMultiPlayMenuScene::func_v7(a1);
-    func_02018320((struct Unk02018320_2 *) mUnk_23c4);
+    func_02018320((struct Unk02018320 *) mUnk_23c4);
 }
 
 void CMultiPlayQuestFailureScene::func_ov026_020dfdc0(s32 a1) {

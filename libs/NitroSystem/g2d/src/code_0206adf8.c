@@ -1,4 +1,5 @@
 #include "types.h"
+#include "code_0206bbd8.h"
 #include "count_leading_zeros.h"
 #include "code_0206adf8.h"
 
@@ -11,10 +12,6 @@ struct Unk0209ca40 {
     /* 00 */ s32 mUnk_00[4];
 };
 
-struct Unk0209ca20 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-};
 
 const struct Unk0209ca20 data_0209ca20[4][4] = {{{0, 0}, {1, 0}, {2, 0}, {2, 0}},
                                                 {{0, 1}, {1, 1}, {2, 1}, {2, 1}},

@@ -69,7 +69,7 @@ void CReleaseScene::func_v5() {
 }
 
 void CReleaseScene::func_v7(s32 a1) {
-    func_02018320((struct Unk02018320_2 *) (&mUnk_64));
+    func_02018320((struct Unk02018320 *) (&mUnk_64));
     data_020b4da4.func_0201d6b4();
 }
 

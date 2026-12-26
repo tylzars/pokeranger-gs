@@ -1,5 +1,5 @@
 #include "code_0227425c.h"
-#include "code_02274b78.h"
+#include "code_0227470c.h"
 #include "code_02273c50.h"
 
 s32 func_ov004_0227425c(DWCMemPage *a0) {

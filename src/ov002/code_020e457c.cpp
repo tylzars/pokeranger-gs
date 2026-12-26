@@ -235,7 +235,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
 
             data_020aa2d4->func_020028bc();
             data_020aa2d4->func_02002960(0, "FieldTeleportState.cpp", 0x1f3, __FUNCTION__);
-            func_02012ae0((struct Unk02012ae0_8 *) &data_ov002_02126138);
+            func_02012ae0((CActorManage *) &data_ov002_02126138);
             func_0200e978((struct Unk0200e724Z *) &a->mUnk_1ea4);
             a->func_v7(mUnk_5c, mUnk_60, 0);
             mUnk_50 =

@@ -4,10 +4,7 @@
 #include "ov002/code_020d6408_types.h"
 
 struct Unk020141a8;
-struct Unk02013d90_24;
-struct Unk02013b3c_2;
 struct Unk01ff8050B;
-struct Unk02013b3c;
 struct Unk02013d90;
 struct Unk020141a8Y;
 struct Unk020141a8Z;
@@ -35,9 +32,9 @@ struct Unk02013b3c {
 
 extern u32 (*data_020a9808)(s32 szByte, s32 is4pltt, s32 opt);
 
-void func_02013b3c(struct Unk02013b3c_2 *a0, s32 a1);
-void func_02013d90(struct Unk02013d90_24 *a0, s32 a1, s32 a2, s32 a3);
-void func_02013df8(struct Unk02013d90_24 *a0);
+void func_02013b3c(struct Unk02013b3c *a0, s32 a1);
+void func_02013d90(struct Unk02013d90 *a0, s32 a1, s32 a2, s32 a3);
+void func_02013df8(struct Unk02013d90 *a0);
 void func_02013e24(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3);
 void func_02013e58(struct Unk02013d90 *a0, s32 a1, s32 a2);
 void func_02013e78(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3, s32 a4);

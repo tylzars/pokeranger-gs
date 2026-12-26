@@ -1,4 +1,5 @@
 #include "main/code_020179ac.h"
+#include "main/code_0204ccf0.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
@@ -418,26 +419,15 @@ s32 func_020182e8(u8 *a0) {
 
 void func_0201831c(s32 a0) {}
 
-struct Unk02018320B_2 {
-    /* 000 */ u8 pad_00[0xfe0];
-    /* fe0 */ s32 mUnk_fe0;
-    /* fe4 */ u8 pad_fe4[0x90];
-};
-
-struct Unk02018320_2 {
-    /* 000 */ u8 pad_00[0x27c];
-    /* 27c */ struct Unk02018320B_2 mUnk_27c;
-};
-
-void func_02018320(struct Unk02018320_2 *a0) {
+void func_02018320(struct Unk02018320 *a0) {
     s32 v2;
-    s32 v3;
+    struct Unk02019e3c *v3;
 
-    struct Unk02018320B_2 *v1 = &a0->mUnk_27c;
+    struct Unk02018320B *v1 = &a0->mUnk_27c;
     v2 = 0;
     for (; v2 < 2; v2++) {
         v3 = v1->mUnk_fe0;
-        if (v3 != 0) {
+        if (v3) {
             func_02019e3c((struct Unk02019e3c_2 *) v3);
         }
         v1++;

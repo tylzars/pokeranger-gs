@@ -227,7 +227,7 @@ s32 CFieldNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
             v2.mUnk_04 = 0x18000;
             v2.mUnk_08 = 0xe0000;
             v2.mUnk_0c = 0x98000;
-            if (func_02003880((struct Unk0200327cD_2 *) &v3, (struct Unk02003880Y *) &v2) != 0) {
+            if (func_02003880((struct Unk0200327cD *) &v3, (struct Unk02003880Y *) &v2) != 0) {
                 func_ov002_021063d8(a1);
             }
         }

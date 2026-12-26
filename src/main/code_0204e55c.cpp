@@ -71,7 +71,7 @@ void func_0204e620(struct Unk0204e9e8Y *a0) {
 }
 
 void func_0204e640(struct Unk0204e640 *a0) {
-    func_02018320((struct Unk02018320_2 *) a0->mUnk_04);
+    func_02018320((struct Unk02018320 *) a0->mUnk_04);
 }
 
 void func_0204e650(struct Unk0204e650Z *a0, char *a1, s32 a2, s32 a3, s32 a4) {

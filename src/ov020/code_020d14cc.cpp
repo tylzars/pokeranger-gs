@@ -113,61 +113,40 @@ s32 CNameEntryScene::func_ov020_020d14cc() {
     return 1;
 }
 
-struct Unkov020_020d17f4 {
-    /* 0000 */ u8 pad_00[0x14];
-    /* 0014 */ u8 mUnk_14[0x2394];
-    /* 23a8 */ s32 mUnk_23a8;
-    /* 23ac */ u8 pad_23ac[0x44];
-    /* 23f0 */ s32 mUnk_23f0;
-};
-
 s32 CNameEntryScene::func_ov020_020d17f4() {
-    struct Unkov020_020d17f4 *a0 = (struct Unkov020_020d17f4 *) this;
     s32 v1;
     s32 v2;
 
     data_020aa19c.func_02001d9c();
-    v1 = a0->mUnk_23a8;
-    v2 = func_0201692c((struct Unk020169a8Z *) a0->mUnk_14, 1);
+    v1 = mUnk_23a8;
+    v2 = func_0201692c((struct Unk020169a8Z *) &mUnk_14, 1);
     if (v2 >= 0xc && v2 < 0x4c) {
-        if (a0->mUnk_23f0 == -1) {
-            a0->mUnk_23a8 = v2 - 0xc;
-            ::func_ov020_020d1918((struct Unkov020_020d1918_2 *) a0, v2);
+        if (mUnk_23f0 == -1) {
+            mUnk_23a8 = v2 - 0xc;
+            ::func_ov020_020d1918((struct Unkov020_020d1918_2 *) this, v2);
         }
     }
-    if (v1 == a0->mUnk_23a8) {
+    if (v1 == mUnk_23a8) {
         return 0;
     }
-    ((CNameEntryScene *) a0)->func_ov020_020d1878();
+    func_ov020_020d1878();
     return 1;
 }
 
-struct Unkov020_020d1878Z {
-    /* 00 */ s32 pad_00[1];
-};
-
-struct Unkov020_020d1878Y {
-    /* 0000 */ s32 pad_00[5];
-    /* 0014 */ struct Unkov020_020d1878Z mUnk_14;
-    /* 0018 */ s32 pad_18[2276];
-    /* 23a8 */ s32 mUnk_23a8;
-};
-
 void CNameEntryScene::func_ov020_020d1878() {
-    struct Unkov020_020d1878Y *a0 = (struct Unkov020_020d1878Y *) this;
     s32 v1;
     s32 v2;
-    struct Unkov020_020d1878Z *v3;
+    UnkStruct_02016094 *v3;
 
-    v1 = func_02017408((struct Unk02016c84Y *) &a0->mUnk_14, 0, a0->mUnk_23a8 + 0xc);
-    func_0201734c((struct Unk02016c84Y *) &a0->mUnk_14, 0, 0x4d, v1,
-                  func_020174a8((struct Unk02016c84Y *) &a0->mUnk_14, 0, a0->mUnk_23a8 + 0xc));
-    v2 = a0->mUnk_23a8;
+    v1 = func_02017408((struct Unk02016c84Y *) &mUnk_14, 0, mUnk_23a8 + 0xc);
+    func_0201734c((struct Unk02016c84Y *) &mUnk_14, 0, 0x4d, v1,
+                  func_020174a8((struct Unk02016c84Y *) &mUnk_14, 0, mUnk_23a8 + 0xc));
+    v2 = mUnk_23a8;
     if (v2 < 0x3c) {
-        func_02016c84((struct Unk02016c84Y *) &a0->mUnk_14, 0, 0x4d, 0x11);
+        func_02016c84((struct Unk02016c84Y *) &mUnk_14, 0, 0x4d, 0x11);
         return;
     }
-    v3 = &a0->mUnk_14;
+    v3 = &mUnk_14;
     if (v2 < 0x40) {
         func_02016c84((struct Unk02016c84Y *) v3, 0, 0x4d, 0x12);
         return;

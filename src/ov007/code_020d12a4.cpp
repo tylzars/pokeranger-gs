@@ -202,7 +202,7 @@ void CSignScene::func_v3() {
 void CSignScene::func_v5() {}
 
 void CSignScene::func_v7(s32 a1) {
-    func_02018320((Unk02018320_2 *) &mUnk_3558);
+    func_02018320((Unk02018320 *) &mUnk_3558);
     ((UnkStruct_020b4da4 *) (((s32) &data_020b4da4)))->func_0201d6b4();
 }
 

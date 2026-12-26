@@ -78,7 +78,7 @@ void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
         mUnk_48[v1] = -1;
         mUnk_88[v1] = 0;
     }
-    func_02012ae0((struct Unk02012ae0_8 *) &data_ov002_02126138);
+    func_02012ae0((CActorManage *) &data_ov002_02126138);
     func_0200e978((struct Unk0200e724Z *) a1->mUnk_1ea4);
     func_02010a04((CSkyCapturePokemon *) ((UnkVirtuals *) a1)->func_v11(-1), 0, 0);
     func_ov002_02105cac((CFieldActorManage *) a1->mUnk_1f44);

@@ -38,7 +38,7 @@ void CCaptureUpperNormalScreen::func_v10() {
     b8.mUnk_0c = v3;
     b8.mUnk_04 = v2;
     G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, (s32 *) (&b8), 0x80, 0x60, mUnk_252a, mUnk_252c);
-    func_02018320((Unk02018320_2 *) &mUnk_08);
+    func_02018320((Unk02018320 *) &mUnk_08);
 }
 
 struct Unkov003_020d6958U {

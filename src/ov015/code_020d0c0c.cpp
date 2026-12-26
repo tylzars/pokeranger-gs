@@ -141,7 +141,7 @@ void CQuestScene::func_v3() {
 void CQuestScene::func_v5() {}
 
 void CQuestScene::func_v7(s32 a1) {
-    func_02018320((struct Unk02018320_2 *) &mUnk_18);
+    func_02018320((struct Unk02018320 *) &mUnk_18);
 }
 
 void CQuestScene::func_ov015_020d0f8c() {

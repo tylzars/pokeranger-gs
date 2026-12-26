@@ -141,7 +141,7 @@ void CCaptureUpperPokemonScreen::func_v9() {
 }
 
 void CCaptureUpperPokemonScreen::func_v10() {
-    func_02018320((Unk02018320_2 *) &mUnk_54);
+    func_02018320((Unk02018320 *) &mUnk_54);
 }
 
 struct Unkov003_020d9b80Z {
@@ -350,7 +350,7 @@ void CCaptureUpperPartyScreen::func_v9() {
 }
 
 void CCaptureUpperPartyScreen::func_v10() {
-    func_02018320((Unk02018320_2 *) &mUnk_15c);
+    func_02018320((Unk02018320 *) &mUnk_15c);
 }
 
 Unkov003_020da348::Unkov003_020da348() {

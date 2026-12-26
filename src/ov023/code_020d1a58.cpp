@@ -641,7 +641,7 @@ s32 func_ov023_020d2464(CWaterNormalState *a0, Unkov023_020d2464Y *a1) {
             func_ov023_020d0eec((Unkov023_020d0eecZ *) a1);
             return 1;
         }
-        v2 = (Unkov023_020d2464X *) func_02012e2c((Unk020c15a8_4 *) a1->mUnk_1864, (s32(*)()) 0x10000000);
+        v2 = (Unkov023_020d2464X *) ((CActorManage *) a1->mUnk_1864)->func_02012e2c(0x10000000);
         v3 = v2->mUnk_1e0 - a1->mUnk_1f8;
         v4 = a1->mUnk_1ad0;
         if (a1->mUnk_1860 != 0) {

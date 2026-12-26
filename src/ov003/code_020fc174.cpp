@@ -355,7 +355,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc9fc() {
             case 1:
                 v6 = mUnk_30;
                 if (func_02003228(v6->func_v11()->mUnk_00 - 0x80000) >= 0x60000) {
-                    func_02013d90((Unk02013d90_24 *) &mUnk_30->mUnk_f0, 0x40000, 0x20, 0x40000);
+                    func_02013d90((Unk02013d90 *) &mUnk_30->mUnk_f0, 0x40000, 0x20, 0x40000);
                     mUnk_18 = 2;
                 }
                 break;

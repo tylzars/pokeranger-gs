@@ -23,5 +23,5 @@ void CFieldUpperLobby::func_v9() {
 }
 
 void CFieldUpperLobby::func_v10() {
-    func_02018320((struct Unk02018320_2 *) &mUnk_08);
+    func_02018320((struct Unk02018320 *) &mUnk_08);
 }

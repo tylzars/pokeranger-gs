@@ -335,30 +335,29 @@ s32 func_ov002_0211eb58(u32 a0) {
                 case 1:
                     v4 = (s32) v2->mUnk_1f38;
                     if (v4 != 0) {
-                        v1 = (s32) func_02012e2c((struct Unk020c15a8_4 *) v4, (s32(*)()) a0);
+                        v1 = (s32) ((CActorManage *) v4)->func_02012e2c(a0);
                     }
                     break;
                 case 2:
                     v5 = (s32) v2->mUnk_1f3c;
                     if (v5 != 0) {
-                        v1 = (s32) func_02012e2c((struct Unk020c15a8_4 *) v5, (s32(*)()) a0);
+                        v1 = (s32) ((CActorManage *) v5)->func_02012e2c(a0);
                     }
                     break;
                 case 3:
                     v6 = (s32) v2->mUnk_1f44;
                     if (v6 != 0) {
-                        v1 = (s32) func_02012e2c((struct Unk020c15a8_4 *) v6, (s32(*)()) a0);
+                        v1 = (s32) ((CActorManage *) v6)->func_02012e2c(a0);
                     }
                     break;
                 case 6:
-                    v1 = (s32) func_02012e2c((struct Unk020c15a8_4 *) &data_ov002_02129858, (s32(*)()) a0);
+                    v1 = (s32) ((CActorManage *) &data_ov002_02129858)->func_02012e2c(a0);
                     break;
                 case 0:
                 case 4:
                 case 5:
                 default:
-                    v1 = (s32) func_02012e2c((struct Unk020c15a8_4 *) &data_ov002_02126138,
-                                             (s32(*)())((u16) a0 | 0x40000000));
+                    v1 = (s32) ((CActorManage *) &data_ov002_02126138)->func_02012e2c((u16) a0 | 0x40000000);
                     break;
             }
             break;

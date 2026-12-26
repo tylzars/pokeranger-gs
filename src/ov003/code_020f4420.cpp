@@ -54,7 +54,7 @@ void func_ov003_020f4420(UnkStruct_ov003_020ee51c *a0, s32 a1, s32 a2) {
             v5->func_v6();
             v6 = v2;
             v6->func_v5(1 << (u16) (v1 % 0xa), 1);
-            func_02013d90((Unk02013d90_24 *) &v2->mUnk_f0, 0xf000, 0xf, 0);
+            func_02013d90((Unk02013d90 *) &v2->mUnk_f0, 0xf000, 0xf, 0);
             v1 = (u16) (v1 / 0xa);
         } else {
             v4 = v2;

@@ -257,7 +257,7 @@ void CEnvEffectSnow::func_v3(IDrawableListener *a1) {
             } else {
                 a0->mUnk_a8.mUnk_18 = v4;
             }
-            ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
+            ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B *) &a0->mUnk_a8);
             MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
             v6 = v3->mUnk_0c;
             reg_G3_MTX_TRANS = v3->mUnk_08;

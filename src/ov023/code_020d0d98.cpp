@@ -237,7 +237,7 @@ void CWaterColorFilter::func_v3(IDrawableListener *a1) {
 }
 
 void *func_ov023_020d12d8(s32 a0) {
-    return (Unk02012e2cZ *) func_02012e2c((Unk020c15a8_4 *) data_ov023_020d9470.mUnk_1864, (s32(*)())(a0 | 0x10000000));
+    return (Unk02012e2cZ *) ((CActorManage *) data_ov023_020d9470.mUnk_1864)->func_02012e2c(a0 | 0x10000000);
 }
 
 s32 func_ov023_020d12f8(s32 *a0) {

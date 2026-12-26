@@ -316,7 +316,7 @@ void CEnvEffectLenzFlare::func_v3(IDrawableListener *a1) {
                     ((struct Unk02029298B *) pad_27c)[v9].mUnk_20 = v7->mUnk_1a;
                     ((struct Unk02029298B *) pad_27c)[v9].mUnk_14 = v7->mUnk_28;
                     ((struct Unk02029298B *) pad_27c)[v9].mUnk_1c = 0x800;
-                    func_020292c4((struct Unk02029298B_15 *) &((struct Unk02029298B *) pad_27c)[v9]);
+                    func_020292c4((struct Unk02029298B *) &((struct Unk02029298B *) pad_27c)[v9]);
                     MI_SendGXCommand(3, mUnk_1c, mUnk_24);
                     ::func_02029424((struct Unk02029424 *) this,
                                     (struct Unk020293ecB *) &((struct Unk020293ecB *) (pad_294 + 0x9c))[v9], 0);

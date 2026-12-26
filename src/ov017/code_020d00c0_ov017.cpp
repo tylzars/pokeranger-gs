@@ -431,7 +431,7 @@ void CPlayerStatusScene::func_v3() {
 void CPlayerStatusScene::func_v5() {}
 
 void CPlayerStatusScene::func_v7(s32 a1) {
-    func_02018320((struct Unk02018320_2 *) &mUnk_14);
+    func_02018320((struct Unk02018320 *) &mUnk_14);
 }
 
 void func_ov017_020d17c8(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8) {

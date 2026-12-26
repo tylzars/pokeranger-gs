@@ -3,7 +3,7 @@
 #include "code_0207233c.h"
 #include "code_020728ac.h"
 #include "code_02090988.h"
-#include "code_02091ef8.h"
+#include "code_02090ba8.h"
 #include "fixed_divide_and_square_root.h"
 #include "fixed_vector_math.h"
 #include "main/code_02000b98.h"
@@ -26,21 +26,6 @@ u8 data_020a97fc[4] = "Ptr";
 
 // the object behind the handle the table functions data_020a96b0[17..22] are given
 
-struct Unk02067818_2 {
-    /* 00 */ struct Unk02067818B_2 *mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unk020678a4 *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-};
-
-struct Unk02067818B_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x8];
-};
-
 s32 func_02067948(struct Unk02067818 *a0, s32 a1) {
     struct Unk020678a4 *v1;
 
@@ -48,7 +33,7 @@ s32 func_02067948(struct Unk02067818 *a0, s32 a1) {
     if (!v1) {
         return 0;
     }
-    return *(s32 *) (v1->mUnk_04 + func_02067818((struct Unk02067818_2 *) v1->mUnk_00, (s32) data_020a97fc)->mUnk_00);
+    return *(s32 *) (v1->mUnk_04 + func_02067818((struct Unk02067818 *) v1->mUnk_00, (s32) data_020a97fc)->mUnk_00);
 }
 
 struct Unk020c21d0 {

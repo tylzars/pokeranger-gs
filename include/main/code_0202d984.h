@@ -144,21 +144,6 @@ class UnkStruct_02023088;
 struct Unk02029290;
 struct Unk020292c4;
 
-struct Unk0202f5f4 {
-    /* 00 */ u16 mUnk_00[3];
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-    /* 12 */ u8 pad_12[0x2];
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u8 pad_16[0x2];
-    /* 18 */ s32 mUnk_18;
-};
-
 struct Unk02023088_12;
 void func_0202f5f4(CEnvEffectEmitter *a0, Unk0202f5f4 *a1, struct Unk02023088_12 *a2);
 struct Unk0202ea08C {

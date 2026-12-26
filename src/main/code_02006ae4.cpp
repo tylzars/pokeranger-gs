@@ -20,37 +20,14 @@
 #include "main/code_0201e2f0.h"
 #include "main/code_0201d73c.h"
 
-struct Unk02006ae4Z {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 (*mUnk_08)(...);
-};
-
-struct Unk02006ae4Y {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ struct Unk02006ae4Z *mUnk_14;
-    /* 18 */ s32 pad_18[9];
-};
-
-struct Unk02006ae4X {
-    /* 00 */ struct Unk02006ae4Y mUnk_00[1];
-};
-
-struct Unk02006ae4W {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ struct Unk02006ae4X *mUnk_04;
-    /* 08 */ s32 pad_08[3];
-    /* 14 */ s32 mUnk_14;
-};
-
 void CBGText::func_v8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    struct Unk02006ae4W *a0 = (struct Unk02006ae4W *) this;
-    struct Unk02006ae4Y *v1;
+    struct Unk0200696cB *v1;
 
-    if (a1 >= a0->mUnk_14) {
+    if (a1 >= mUnk_14) {
         return;
     }
-    v1 = &a0->mUnk_04->mUnk_00[a1];
-    v1->mUnk_14->mUnk_08(v1, a2, a3, a4, a5, a6);
+    v1 = &mUnk_04[a1];
+    v1->mUnk_00.mUnk_14->mUnk_08(&v1->mUnk_00, a2, a3, a4, a5, a6);
 }
 
 void *CBGText::func_02006b38(s32 a1) {
@@ -118,11 +95,11 @@ u16 *CBGText::func_02006bac(s32 a1) {
 }
 
 void CBGText::func_v11(s32 a1, s32 a2) {
-    func_02007ae8((struct Unk02007ae8 *) mUnk_18, a1, a2);
+    func_02007ae8(&mUnk_18, a1, a2);
 }
 
 void CBGText::func_v12(s32 a1) {
-    func_02007af4((struct Unk02007af4 *) mUnk_18, a1);
+    func_02007af4(&mUnk_18, a1);
 }
 
 void CBGText::func_v10() {}
@@ -152,80 +129,10 @@ void func_02006c4c(struct Unk02006c4c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     }
 }
 
-struct Unk020a20ec_26 {
-    /* 00 */ s32 (*mUnk_00)(...);
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ u8 pad_20[0x4];
-    /* 24 */ s32 (*mUnk_24)(...);
-    /* 28 */ s32 (*mUnk_28)(...);
-    /* 2c */ u8 pad_2c[0x20];
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ struct Unk0200ad34B *mUnk_50;
-    /* 54 */ u8 pad_54[0x4];
-    /* 58 */ s32 (*mUnk_58)(...);
-    /* 5c */ u8 pad_5c[0x10];
-    /* 6c */ s32 (*mUnk_6c)(...);
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
-};
-
 COBJText::COBJText() {}
 
-struct Unk02006d08_4 {
-    /* 0000 */ struct Unk020a20ec_26 *mUnk_00;
-    /* 0004 */ u8 pad_04[0x4];
-    /* 0008 */ s32 mUnk_08;
-    /* 000c */ s32 mUnk_0c;
-    /* 0010 */ u8 pad_10[0x38];
-    /* 0048 */ s32 mUnk_48;
-    /* 004c */ s32 mUnk_4c;
-    /* 0050 */ struct Unk0200724c mUnk_50;
-    /* 0064 */ u8 pad_64[0x34];
-    /* 0098 */ Unk02007b08 mUnk_98[3];
-    /* 03b0 */ s32 mUnk_3b0;
-    /* 03b4 */ s32 mUnk_3b4;
-    /* 03b8 */ s32 mUnk_3b8;
-    /* 03bc */ s32 mUnk_3bc;
-    /* 03c0 */ s32 mUnk_3c0;
-    /* 03c4 */ s32 mUnk_3c4;
-    /* 03c8 */ s32 mUnk_3c8;
-    /* 03cc */ s32 mUnk_3cc;
-    /* 03d0 */ s32 mUnk_3d0;
-    /* 03d4 */ s32 mUnk_3d4;
-    /* 03d8 */ s32 mUnk_3d8;
-    /* 03dc */ u8 pad_3dc[0x58];
-    /* 0434 */ s32 mUnk_434;
-    /* 0438 */ u8 pad_438[0x78];
-    /* 04b0 */ u8 mUnk_4b0[0x88];
-    /* 0538 */ s32 mUnk_538;
-    /* 053c */ s32 mUnk_53c;
-    /* 0540 */ struct Unk0201dcc0 mUnk_540;
-    /* 05c8 */ u8 pad_5c8[0x1b8];
-    /* 0780 */ struct Unk0200b874 mUnk_780;
-    /* 0808 */ struct Unk0200b874 mUnk_808;
-    /* 0890 */ s32 mUnk_890;
-    /* 0894 */ s32 mUnk_894;
-    /* 0898 */ s32 mUnk_898;
-    /* 089c */ s32 mUnk_89c;
-    /* 08a0 */ s32 mUnk_8a0;
-    /* 08a4 */ s32 mUnk_8a4;
-    /* 08a8 */ s32 mUnk_8a8;
-    /* 08ac */ s32 mUnk_8ac;
-    /* 08b0 */ s32 mUnk_8b0;
-    /* 08b4 */ s32 mUnk_8b4;
-    /* 08b8 */ s32 mUnk_8b8;
-    /* 08bc */ Unk0201e4f0 mUnk_8bc;
-    /* 13b0 */ s32 mUnk_13b0;
-};
-
 COBJText::~COBJText() {
-    func_02006d98((struct Unk02006d08_4 *) this);
+    func_02006d98(this);
 }
 
 void COBJText::func_v2(s32 a1) {
@@ -237,20 +144,20 @@ void COBJText::func_v2(s32 a1) {
     mUnk_10 = a1;
 }
 
-void func_02006d98(struct Unk02006d08_4 *a0) {
-    s32 v1;
-    s32 v2;
+void func_02006d98(COBJText *a0) {
+    struct Unk0200696cB *v1;
+    struct Unk0200724cB *v2;
 
     v1 = a0->mUnk_08;
-    if (v1 != 0) {
-        __cxa_vec_delete((void *) v1, 0x3c, 8, (void (*)(void *)) func_02006540);
+    if (v1) {
+        __cxa_vec_delete(v1, 0x3c, 8, (void (*)(void *)) func_02006540);
         a0->mUnk_08 = 0;
     }
     v2 = a0->mUnk_0c;
-    if (v2 == 0) {
+    if (!v2) {
         return;
     }
-    func_020011b4((void *) v2);
+    func_020011b4(v2);
     a0->mUnk_0c = 0;
 }
 
@@ -325,106 +232,49 @@ void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32
     v17->func_v7(a1, v17->mUnk_0c[a1].mUnk_18);
 }
 
-struct Unk0200705cZ {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 (*mUnk_04)(...);
-};
-
-struct Unk0200705cY {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ struct Unk0200705cZ *mUnk_14;
-    /* 18 */ s32 pad_18[9];
-};
-
-struct Unk0200705cX {
-    /* 00 */ struct Unk0200705cY mUnk_00[1];
-};
-
-struct Unk0200705cW {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ struct Unk0200705cX *mUnk_08;
-    /* 0c */ s32 pad_0c[1];
-    /* 10 */ s32 mUnk_10;
-};
-
 void COBJText::func_v7(s32 a1, s32 a2) {
-    struct Unk0200705cW *a0 = (struct Unk0200705cW *) this;
-    struct Unk0200705cY *v1;
+    struct Unk0200696cB *v1;
 
-    if (a1 >= a0->mUnk_10) {
+    if (a1 >= mUnk_10) {
         return;
     }
-    v1 = &a0->mUnk_08->mUnk_00[a1];
-    v1->mUnk_14->mUnk_04(v1, a2);
+    v1 = &mUnk_08[a1];
+    v1->mUnk_00.mUnk_14->mUnk_04(&v1->mUnk_00, a2);
 }
-
-struct Unk0200708cW {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ struct Unk02006ae4X *mUnk_08;
-    /* 0c */ s32 pad_0c[1];
-    /* 10 */ s32 mUnk_10;
-};
 
 void COBJText::func_v8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    struct Unk0200708cW *a0 = (struct Unk0200708cW *) this;
-    struct Unk02006ae4Y *v1;
+    struct Unk0200696cB *v1;
 
-    if (a1 >= a0->mUnk_10) {
+    if (a1 >= mUnk_10) {
         return;
     }
-    v1 = &a0->mUnk_08->mUnk_00[a1];
-    v1->mUnk_14->mUnk_08(v1, a2, a3, a4, a5, a6);
+    v1 = &mUnk_08[a1];
+    v1->mUnk_00.mUnk_14->mUnk_08(&v1->mUnk_00, a2, a3, a4, a5, a6);
 }
 
-struct Unk020070e0 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ struct Unk020070e0B *mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ Unk0200747c mUnk_14;
-};
+void COBJText::func_v3(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6) {
+    struct Unk0200696cB *v1;
 
-struct Unk020070e0B {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ Unk0200747cB mUnk_18;
-    /* 28 */ u8 pad_28[0x8];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-};
-
-void func_020070e0(struct Unk020070e0 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    struct Unk020070e0B *v1;
-
-    if (a1 >= a0->mUnk_10) {
+    if (a1 >= mUnk_10) {
         return;
     }
-    v1 = &a0->mUnk_08[a1];
+    v1 = &mUnk_08[a1];
     if (v1->mUnk_38 == 0) {
-        func_0200747c(&a0->mUnk_14, &v1->mUnk_18, v1->mUnk_30 << 3, a2, a3, a4, (u8 *) a5, a6);
+        func_0200747c(&mUnk_14, &v1->mUnk_18, v1->mUnk_30 << 3, a2, a3, a4, (u8 *) a5, a6);
         return;
     }
-    ((s32(*)(...)) func_020077f4)(&a0->mUnk_14, &v1->mUnk_18, v1->mUnk_34 << 3, a2, a3, a4, a5, a6);
+    ((s32(*)(...)) func_020077f4)(&mUnk_14, &v1->mUnk_18, v1->mUnk_34 << 3, a2, a3, a4, a5, a6);
 }
 
 void COBJText::func_v4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     if (a1 >= mUnk_10) {
         return;
     }
-    func_020078f0(mUnk_14, (s32) &mUnk_08[a1].mUnk_18, a2, a3, a4, a5, a6, a7);
+    func_020078f0(&mUnk_14, &mUnk_08[a1].mUnk_18, a2, a3, a4, a5, a6, a7);
 }
 
-struct Unk020071e0 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x8];
-    /* 14 */ u8 mUnk_14[0x4];
-};
-
 void COBJText::func_v5(s32 a1, s32 a2, s32 a3) {
-    struct Unk020071e0 *a0 = (struct Unk020071e0 *) this;
-    func_02007a30((s32) a0->mUnk_14, (struct Unk02007a30 *) (a1 * 0x3c + a0->mUnk_08 + 0x18), (const s8 *) a2,
-                  (s32) a3);
+    func_02007a30(&mUnk_14, &mUnk_08[a1].mUnk_18, (const s8 *) a2, a3);
 }
 
 s32 COBJText::func_v6(s32 a1, void *a2) {
@@ -489,11 +339,11 @@ void COBJText::func_v10(s32 a1) {
 }
 
 void COBJText::func_v11(s32 a1, s32 a2) {
-    func_02007ae8((struct Unk02007ae8 *) mUnk_14, a1, a2);
+    func_02007ae8(&mUnk_14, a1, a2);
 }
 
 void COBJText::func_v12(s32 a1) {
-    func_02007af4((struct Unk02007af4 *) mUnk_14, a1);
+    func_02007af4(&mUnk_14, a1);
 }
 
 void func_0200747c(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6, s32 a7) {
@@ -596,7 +446,7 @@ void func_02007734(struct Unk0200747c *a0) {
     s32 v1;
 
     a0->mUnk_00++;
-    v1 = func_02007af4((struct Unk02007af4 *) a0, *a0->mUnk_00 & 0xf);
+    v1 = func_02007af4(a0, *a0->mUnk_00 & 0xf);
     a0->mUnk_00++;
     a0->mUnk_00++;
     a0->mUnk_04 = a0->mUnk_00;

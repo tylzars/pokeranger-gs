@@ -7,17 +7,19 @@ class UnkStruct_02023088;
 class UnkStruct_020287f4;
 struct Unk0202ef24V;
 struct Unk020268d4;
-struct Unk0202f1a4E;
-struct Unk0202f5f4;
 
-struct Unk0202f1a4E {
-    /* 00 */ u8 pad_00[0x6];
+struct Unk0202f5f4 {
+    /* 00 */ u16 mUnk_00[3];
     /* 06 */ u16 mUnk_06;
     /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x6];
+    /* 0a */ u8 pad_0a[0x2];
+    /* 0c */ u16 mUnk_0c;
+    /* 0e */ u16 mUnk_0e;
     /* 10 */ u8 mUnk_10;
     /* 11 */ u8 mUnk_11;
-    /* 12 */ u8 pad_12[0x6];
+    /* 12 */ u8 pad_12[0x2];
+    /* 14 */ u16 mUnk_14;
+    /* 16 */ u8 pad_16[0x2];
     /* 18 */ s32 mUnk_18;
 };
 
@@ -55,7 +57,7 @@ public:
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
-    /* 2c */ struct Unk0202f1a4E mUnk_2c;
+    /* 2c */ struct Unk0202f5f4 mUnk_2c;
     /* 48 */ u8 pad_48[0x10];
     /* 58 */ u16 mUnk_58;
     /* 5a */ u8 pad_5a[0x6];

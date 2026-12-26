@@ -4,7 +4,6 @@
 
 struct Unk02003a90_2;
 struct Unk02003880Y;
-struct Unk0200327cD_2;
 struct Unk020034b0W;
 struct Unk020031e4Z;
 struct Unk0200327cB;
@@ -48,11 +47,10 @@ s32 func_020031e4(struct Unk020031e4Z *a0);
 s32 func_02003228(s32 a0);
 s32 func_02003234(s32 a0);
 s32 func_0200326c(s32 a0);
-s32 func_0200327c(Vec3 *a0, struct Unk0200327cB *a1, struct Unk0200327cC *a2, struct Unk0200327cD_2 *a3);
-s32 func_020034b0(struct Unk02003a90_2 *a0, struct Unk0200327cD_2 *a1, struct Unk020031e4Z *a2,
-                  struct Unk020034b0W *a3);
+s32 func_0200327c(Vec3 *a0, struct Unk0200327cB *a1, struct Unk0200327cC *a2, struct Unk0200327cD *a3);
+s32 func_020034b0(struct Unk02003a90_2 *a0, struct Unk0200327cD *a1, struct Unk020031e4Z *a2, struct Unk020034b0W *a3);
 s32 func_02003670(void *a0, void *a1, void *a2, void *a3);
-s32 func_02003880(struct Unk0200327cD_2 *a0, struct Unk02003880Y *a1);
+s32 func_02003880(struct Unk0200327cD *a0, struct Unk02003880Y *a1);
 struct Unk02003a90_2 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

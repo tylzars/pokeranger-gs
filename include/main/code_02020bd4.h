@@ -30,14 +30,6 @@ public:
     /* 0 */ s32 mUnk_00;
 };
 
-class UnkStruct_0202172c {
-public:
-    UnkStruct_0202172c();
-    ~UnkStruct_0202172c();
-    /* 00 */ struct Unk02005fc4Z *mUnk_00;
-    /* 04 */ u8 pad_04[0x24];
-};
-
 s32 func_02021658(void);
 s32 func_02021660(void);
 s32 func_02021668(void);

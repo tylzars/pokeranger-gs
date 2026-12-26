@@ -21,7 +21,7 @@ void CNameEntryUsScene::func_v3() {
 void CNameEntryUsScene::func_v5() {}
 
 void CNameEntryUsScene::func_v7(s32 a1) {
-    func_02018320((struct Unk02018320_2 *) ((s32) this + 0x14));
+    func_02018320((struct Unk02018320 *) ((s32) this + 0x14));
 }
 
 void CNameEntryUsScene::func_ov021_020d1350() {

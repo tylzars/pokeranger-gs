@@ -616,14 +616,6 @@ void func_02065204(void) {
     func_02065930(0, (u8 *) data_020a96b0);
 }
 
-struct Unk02065228_2 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk02065228B *mUnk_04;
-    /* 08 */ struct Unk02065228B *mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ struct Unk02065228_2 *mUnk_10;
-};
-
 static inline BOOL func_02065228_inline(const struct Unk020652dcB *a0, const struct Unk020652dcB *a1) {
     return a0->mUnk_00 == a1->mUnk_00 && a0->mUnk_04 == a1->mUnk_04;
 }
@@ -639,11 +631,11 @@ struct Unk02065228B *func_02065228(struct Unk02065228 *a0, struct Unk020652dcB *
     return 0;
 }
 
-struct Unk02065228B *func_02065288(Unk020652dcB *a0, struct Unk02065228_2 **a1) {
-    struct Unk02065228_2 *v1;
+struct Unk02065228B *func_02065288(Unk020652dcB *a0, struct Unk02065228 **a1) {
+    struct Unk02065228 *v1;
     struct Unk02065228B *v2;
 
-    for (v1 = (struct Unk02065228_2 *) data_020c20c8.mUnk_00; v1 != 0; v1 = v1->mUnk_10) {
+    for (v1 = (struct Unk02065228 *) data_020c20c8.mUnk_00; v1 != 0; v1 = v1->mUnk_10) {
         v2 = func_02065228((struct Unk02065228 *) v1, a0);
         if (v2 != 0) {
             if (a1 != 0) {
@@ -847,7 +839,7 @@ struct Unk02064728 *func_020659f4(struct Unk020659f4W *a0, s32 a1) {
     }
     v4.mUnk_00 = v1->mUnk_00;
     v4.mUnk_04 = v1->mUnk_04;
-    v2 = (s32) func_02065288((Unk020652dcB *) &v4, (struct Unk02065228_2 **) &v3);
+    v2 = (s32) func_02065288((Unk020652dcB *) &v4, (struct Unk02065228 **) &v3);
     if (v2 != 0) {
         v1->mUnk_0c = v2;
         v1->mUnk_08 = v3;

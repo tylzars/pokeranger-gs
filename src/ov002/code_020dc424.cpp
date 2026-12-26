@@ -87,7 +87,7 @@ void CFieldTargetClearState::func_v4(CFieldContext *a1) {
     mUnk_7ac = 0;
     mUnk_7b0.func_ov002_020d3f64();
     data_020b6468.mUnk_4e8.mUnk_2ac = 0;
-    func_02012ae0((struct Unk02012ae0_8 *) &data_020b6468.mUnk_4e8.mUnk_298);
+    func_02012ae0((CActorManage *) &data_020b6468.mUnk_4e8.mUnk_298);
     func_02056808((s32) &data_020bd2c4);
     func_02002150((struct Unk02002150Z *) &mUnk_2e4);
 }

@@ -88,7 +88,6 @@ struct Unk02026a44;
 struct Unk02096e1c;
 struct Unk02028700;
 struct Unk02026704Y;
-struct Unk02026704Y_2;
 struct Unk02022754B;
 
 struct Unk020bcf34 {
@@ -180,7 +179,7 @@ struct Unk02027504 {
 
 struct Unk02029a00E {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 4 */ void *mUnk_04;
 };
 
 struct Unk0202815cB {
@@ -306,7 +305,7 @@ public:
     virtual s32 func_v25(s32 a1, s32 a2);
     virtual void func_v26(s32 a1, s32 a2, s32 a3);
     void func_02029238(IDrawableListener *a1);
-    void func_020292c4(struct Unk02029298B_15 *a1);
+    void func_020292c4(struct Unk02029298B *a1);
     void func_020293ec(struct Unk020293ecB *a1, s32 a2);
 
     /* 0c */ s32 mUnk_0c;
@@ -422,7 +421,7 @@ public:
     void func_02025fc4(s32 a1, s32 a2, s32 a3);
     void func_02026044(s32 a1, s32 a2, s32 a3);
     void func_02026468(s32 a1, s32 a2, s32 a3);
-    void func_02026704(struct Unk02026704Y_2 *a1, struct Unk02026704Y *a2, void *a3);
+    void func_02026704(s32 a1, struct Unk02026704Y *a2, void *a3);
     void func_02025d04(s32 a1, void *a2, s32 a3);
     void func_02025ef8(s32 a1, struct Unk0202bd34B *a2, s32 a3);
     void func_020287f4(struct Unk020031ac a1, struct Unk020031ac a2);
@@ -463,6 +462,16 @@ public:
     /* 898 */ s32 mUnk_898;
     /* 89c */ s32 mUnk_89c;
     /* 8a0 */ s32 mUnk_8a0;
+};
+
+struct Unk02030ad0B {
+    /* 0 */ u8 mUnk_00;
+    /* 1 */ u8 mUnk_01;
+    /* 2 */ u16 mUnk_02;
+    /* 4 */ u16 mUnk_04;
+    /* 6 */ s16 mUnk_06;
+    /* 8 */ s16 mUnk_08;
+    /* a */ s16 mUnk_0a;
 };
 
 class CEnvEffMassPrimBase : public CEnvEffectBase {
@@ -525,9 +534,7 @@ public:
     /* 27c */ u8 pad_27c[0x14];
     /* 290 */ s32 mUnk_290;
     /* 294 */ u8 pad_294[0x128];
-    /* 3bc */ s32 mUnk_3bc;
-    /* 3c0 */ u16 mUnk_3c0;
-    /* 3c2 */ u8 pad_3c2[0x6];
+    /* 3bc */ struct Unk02030ad0B mUnk_3bc;
     /* 3c8 */ s32 mUnk_3c8;
     /* 3cc */ s32 mUnk_3cc;
 };

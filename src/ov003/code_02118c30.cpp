@@ -225,8 +225,8 @@ void func_ov003_0211929c(Unkov003_0211929c *a0, Unk02009370 *a1) {
 }
 
 void func_ov003_021193dc(s32 a0) {
-    func_0200650c((Unk020064c4_2 *) a0);
-    func_0200650c((Unk020064c4_2 *) (a0 + 0x4c));
+    func_0200650c((CBGText *) a0);
+    func_0200650c((CBGText *) (a0 + 0x4c));
 }
 
 static inline s32 func_ov003_02118cf8_inline(Unkov003_0211e4dc *a0) {

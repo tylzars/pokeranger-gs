@@ -278,6 +278,6 @@ void CStylerCustomScene::func_v3() {
 void CStylerCustomScene::func_v5() {}
 
 void CStylerCustomScene::func_v7(s32 a1) {
-    func_02018320((Unk02018320_2 *) &mUnk_30);
+    func_02018320((Unk02018320 *) &mUnk_30);
     data_020b4da4.func_0201d6b4();
 }

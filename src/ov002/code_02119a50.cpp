@@ -93,7 +93,7 @@ s32 func_ov002_02119afc(struct Unkov002_02119644 *a0) {
         b0.mUnk_00 = v1 << 0xc;
         b0.mUnk_04 = v2 << 0xc;
         func_020139a0((struct Unk020139a0 *) (&v5->mUnk_b0), (struct Unk020139a0B *) (&b0), v3);
-        func_02013d90((struct Unk02013d90_24 *) &v5->mUnk_f0, v4 << 0xc, v3, 0);
+        func_02013d90((struct Unk02013d90 *) &v5->mUnk_f0, v4 << 0xc, v3, 0);
     }
     return 0;
 }
@@ -285,7 +285,7 @@ s32 func_ov002_02119e28(struct Unkov002_02119644 *a0) {
         b0.mUnk_00 = v1 << 0xc;
         b0.mUnk_04 = v2 << 0xc;
         func_020139a0((struct Unk020139a0 *) (&v6->mUnk_b0), (struct Unk020139a0B *) (&b0), v4);
-        func_02013d90((struct Unk02013d90_24 *) &v6->mUnk_f0, v5 << 0xc, v4, v3 << 0xc);
+        func_02013d90((struct Unk02013d90 *) &v6->mUnk_f0, v5 << 0xc, v4, v3 << 0xc);
     }
     return 0;
 }

@@ -21,7 +21,7 @@
 #include "ov002/code_020d6408_types.h"
 
 void CCommuContext::func_v10() {
-    func_02012ae0((struct Unk02012ae0_8 *) mUnk_237c);
+    func_02012ae0((CActorManage *) mUnk_237c);
     CFieldContext::func_v10();
 }
 

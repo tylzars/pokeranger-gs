@@ -261,7 +261,7 @@ void func_ov003_020f1904(CCapturePokemon *a0, s32 a1) {
             break;
     }
     a0->mUnk_3a78.mUnk_13c = 0x1f;
-    func_02013d90((Unk02013d90_24 *) &a0->mUnk_3a78.mUnk_f0, 0x10000, 8, 0);
+    func_02013d90((Unk02013d90 *) &a0->mUnk_3a78.mUnk_f0, 0x10000, 8, 0);
     a0->mUnk_369e = 0x26;
     v6 = &a0->mUnk_3a78;
     v6->func_v6();

@@ -421,8 +421,8 @@ void func_ov028_020d31b0(s32 a0) {
 }
 
 void *func_ov028_020d3228(s32 a0) {
-    return (Unk02012e2cZ *) func_02012e2c(
-        (Unk020c15a8_4 *) ((Unkov028_020d233c *) data_ov028_020dd700.mUnk_00)->mUnk_1d8, (s32(*)())(a0 | 0x10000000));
+    return (Unk02012e2cZ *) ((CActorManage *) ((Unkov028_020d233c *) data_ov028_020dd700.mUnk_00)->mUnk_1d8)
+        ->func_02012e2c(a0 | 0x10000000);
 }
 
 s32 func_ov028_020d3248(s32 *a0) {

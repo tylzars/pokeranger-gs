@@ -187,7 +187,7 @@ void CCapturePichuSupport::func_v7() {
     }
     data_020b617c.func_02021c60(0x7f, 1);
     mUnk_1e8 = 0;
-    func_02013d90((Unk02013d90_24 *) &mUnk_f0, 0, 0, 0);
+    func_02013d90((Unk02013d90 *) &mUnk_f0, 0, 0, 0);
     func_v8(0x40000, 0xe0000, 0);
     ((CCaptureActor *) this)->CCaptureActor::func_v2(1);
     mUnk_1e4 = 0;

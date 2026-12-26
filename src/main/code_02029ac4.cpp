@@ -44,8 +44,8 @@ s32 func_02029ac4(void *a0, s32 a1) {
     struct Unk0202a34c *v3;
     s32 v1;
     s32 v2;
-    struct Unk0202a34cB *v4;
-    struct Unk0202a34cB *v5;
+    struct Unk02029a00E *v4;
+    struct Unk02029a00E *v5;
     CTexture *v6;
 
     v3 = (struct Unk0202a34c *) a0;
@@ -77,14 +77,14 @@ struct Unk02029c04W {
     /* 00 */ s32 pad_00[6];
     /* 18 */ struct Unk0200bbbcY *mUnk_18;
     /* 1c */ s32 pad_1c[7];
-    /* 38 */ struct Unk0202a34cB mUnk_38;
+    /* 38 */ struct Unk02029a00E mUnk_38;
 };
 
 s32 func_02029c04(struct Unk02029c04W *a0, s32 a1) {
     s32 v1;
     u32 v2;
-    struct Unk0202a34cB *v4;
-    struct Unk0202a34cB *v5;
+    struct Unk02029a00E *v4;
+    struct Unk02029a00E *v5;
     CTexture *v6;
 
     v1 = -1;
@@ -131,8 +131,8 @@ s32 func_02029d8c(struct Unk0202a34c *a0, s32 a1) {
     s32 v1;
     s32 v2;
     CBinaryFileLoadManage *v3;
-    struct Unk0202a34cB *v4;
-    struct Unk0202a34cB *v5;
+    struct Unk02029a00E *v4;
+    struct Unk02029a00E *v5;
     struct Unkov002_02113460Y *v6;
 
     v1 = 1;
@@ -175,15 +175,15 @@ struct Unk02029e9cX {
     /* 01c */ u8 mUnk_1c[0x18];
     /* 034 */ s32 mUnk_34;
     /* 038 */ s32 pad_38[50];
-    /* 100 */ struct Unk0202a34cB mUnk_100;
+    /* 100 */ struct Unk02029a00E mUnk_100;
 };
 
 s32 func_02029e9c(struct Unk02029e9cX *a0, s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk0202a34cB *v3;
+    struct Unk02029a00E *v3;
     CBinaryFileLoadManage *v4;
-    struct Unk0202a34cB *v5;
+    struct Unk02029a00E *v5;
     struct Unkov002_02113460Y *v6;
 
     v1 = -1;
@@ -237,14 +237,14 @@ s32 func_02029f84(void *a0, s32 a1) {
 
 struct Unk02029ff4Y {
     /* 000 */ s32 pad_00[112];
-    /* 1c0 */ struct Unk0202a34cB mUnk_1c0;
+    /* 1c0 */ struct Unk02029a00E mUnk_1c0;
 };
 
 s32 func_02029ff4(struct Unk02029ff4Y *a0, s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk0202a34cB *v3;
-    struct Unk0202a34cB *v4;
+    struct Unk02029a00E *v3;
+    struct Unk02029a00E *v4;
 
     v1 = 1;
     if (((UnkStruct_02029a00 *) a0)->func_0202a34c(2, a1) == -1) {
@@ -266,7 +266,7 @@ s32 func_02029ff4(struct Unk02029ff4Y *a0, s32 a1) {
 s32 func_0202a09c(struct Unk0202a34c *a0, s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk0202a34cB *v3;
+    struct Unk02029a00E *v3;
 
     v1 = 1;
     if (((UnkStruct_02029a00 *) a0)->func_0202a34c(3, a1) == -1) {
@@ -318,8 +318,8 @@ void func_0202a1c0(struct Unk0202a34c *a0, struct Unk0200e61cZ *a1) {
 }
 
 void func_0202a1d0(struct Unk0202a34c *a0, s32 a1) {
-    struct Unk0202a34cB *v1;
-    struct Unk0202a34cB *v2;
+    struct Unk02029a00E *v1;
+    struct Unk02029a00E *v2;
     u32 v3;
 
     v1 = a0->mUnk_38;
@@ -340,8 +340,8 @@ void func_0202a1d0(struct Unk0202a34c *a0, s32 a1) {
 }
 
 void func_0202a23c(struct Unk0202a34c *a0, s32 a1) {
-    struct Unk0202a34cB *v1;
-    struct Unk0202a34cB *v2;
+    struct Unk02029a00E *v1;
+    struct Unk02029a00E *v2;
     s32 v3;
     void *v4;
 
@@ -364,8 +364,8 @@ void func_0202a23c(struct Unk0202a34c *a0, s32 a1) {
 }
 
 void func_0202a290(struct Unk0202a34c *a0, s32 a1) {
-    struct Unk0202a34cB *v1;
-    struct Unk0202a34cB *v2;
+    struct Unk02029a00E *v1;
+    struct Unk02029a00E *v2;
 
     v1 = a0->mUnk_1c0;
     v2 = &v1[a1];
@@ -382,17 +382,16 @@ void func_0202a290(struct Unk0202a34c *a0, s32 a1) {
 }
 
 void UnkStruct_02029a00::func_0202a2e0(s32 a1) {
-    struct Unk0202a34c *a0 = (struct Unk0202a34c *) this;
-    struct Unk0202a34cB *v1;
-    struct Unk0202a34cB *v2;
+    struct Unk02029a00E *v1;
+    struct Unk02029a00E *v2;
 
-    v1 = a0->mUnk_240;
+    v1 = mUnk_240;
     v2 = &v1[a1];
     if (v1[a1].mUnk_00 == -1) {
         return;
     }
     v2->mUnk_00 = -1;
-    func_0202a1c0(a0, (struct Unk0200e61cZ *) v2->mUnk_04);
+    ::func_0202a1c0((struct Unk0202a34c *) this, (struct Unk0200e61cZ *) v2->mUnk_04);
 }
 
 struct Unk01ff8050B **func_0202a30c(struct Unk0202a30cZ *a0) {
@@ -600,7 +599,7 @@ void CEnvEffectFlyBoost::func_v3(IDrawableListener *a1) {
         for (v5 = 0; v5 < mUnk_f0; v5++) {
             struct Unk0202a830W *v8 = &mUnk_108[v5];
             mUnk_a8.mUnk_18 = v8->mUnk_0e;
-            func_020292c4((struct Unk02029298B_15 *) &mUnk_a8);
+            func_020292c4((struct Unk02029298B *) &mUnk_a8);
             DC_FlushRange(mUnk_1c, mUnk_24);
             MI_SendGXCommand(3, mUnk_1c, mUnk_24);
             G3_Begin(0);

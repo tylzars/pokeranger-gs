@@ -26,7 +26,7 @@ struct Unk0202f1a4 {
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
-    /* 2c */ Unk0202f1a4E mUnk_2c;
+    /* 2c */ Unk0202f5f4 mUnk_2c;
     /* 48 */ u8 pad_48[0x10];
     /* 58 */ u16 mUnk_58;
     /* 5a */ u8 pad_5a[0x6];
@@ -44,7 +44,7 @@ struct Unk0202f1a4 {
     /* 8c */ u8 pad_8c[0xc];
     /* 98 */ s32 mUnk_98;
     /* 9c */ u8 pad_9c[0xc];
-    /* a8 */ Unk0202f1a4E *mUnk_a8;
+    /* a8 */ Unk0202f5f4 *mUnk_a8;
     /* ac */ u8 pad_ac[0xc];
     /* b8 */ s32 mUnk_b8;
     /* bc */ s32 mUnk_bc;
@@ -92,7 +92,7 @@ void CEnvEffectEmitter::func_v5(class UnkStruct_02023088 *a1, struct Unk020268d4
     struct Unk0202f1a4 *a0 = (struct Unk0202f1a4 *) this;
     struct Unk0202f1a4B *b1 = (struct Unk0202f1a4B *) a1;
     struct Unk0202f1a4C *b2 = (struct Unk0202f1a4C *) a2;
-    Unk0202f1a4E *v1;
+    Unk0202f5f4 *v1;
     s32 v2 __attribute__((aligned(4)));
     s32 v3;
 
@@ -525,7 +525,7 @@ void CEnvEfParamPrim::func_v7(struct Unk02033348B *a1) {
     if (a0->mUnk_1c == 0) {
         func_02029298((struct Unk02029298B *) v3);
     } else {
-        ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) v3);
+        ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B *) v3);
     }
     a0->mUnk_cc.mUnk_00 = 0;
     a0->mUnk_cc.mUnk_02 = 0;

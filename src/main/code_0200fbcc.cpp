@@ -506,7 +506,7 @@ void func_0201046c(struct Unk0201046cY *a0, s32 a1) {
         ((CActor *) a0)->func_02010980((Unk02010980 *) v11->func_v11());
     }
     if ((a0->mUnk_f0 & 0x80000000) != 0) {
-        func_02013b3c((struct Unk02013b3c_2 *) &a0->mUnk_f0, a1);
+        func_02013b3c((struct Unk02013b3c *) &a0->mUnk_f0, a1);
     }
     v13 = a1 << 0xc;
     v12 = a0->mUnk_14;

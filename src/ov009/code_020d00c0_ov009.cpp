@@ -254,7 +254,7 @@ void CDictionaryScene::func_v3() {
 void CDictionaryScene::func_v5() {}
 
 void CDictionaryScene::func_v7(s32 a1) {
-    func_02018320((Unk02018320_2 *) &mUnk_20);
+    func_02018320((Unk02018320 *) &mUnk_20);
 }
 
 void CDictionaryScene::func_ov009_020d0b1c(s32 a1, s32 a2) {

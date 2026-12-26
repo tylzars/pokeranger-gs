@@ -125,7 +125,7 @@ void CEnvEffectFilter::func_v27() {
         CEnvEffectBase::func_v18(1, -1);
         func_02030e3c(&mUnk_130, 0);
         mUnk_a8.mUnk_18 = mUnk_130.mUnk_04;
-        func_020292c4((struct Unk02029298B_15 *) &mUnk_a8);
+        func_020292c4((struct Unk02029298B *) &mUnk_a8);
         if (mUnk_e8 == 2 && mUnk_a8.mUnk_18 <= 1) {
             mUnk_0c = 1;
         }
@@ -352,7 +352,7 @@ void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
                     a0->mUnk_a8.mUnk_18 = 1;
                     a0->mUnk_a8.mUnk_1c = 0x800;
                 }
-                ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
+                ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B *) &a0->mUnk_a8);
                 DC_FlushRange((const void *) a0->mUnk_1c, a0->mUnk_24);
                 MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
                 reg_G3_MTX_PUSH = 0;

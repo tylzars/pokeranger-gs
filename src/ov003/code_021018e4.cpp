@@ -407,8 +407,8 @@ void func_ov003_02102248(Unkov003_02102004_4 *a0) {
 }
 
 struct Unkov003_0210a16c *func_ov003_0210227c(s32 a0) {
-    return (Unkov003_0210a16c *) (Unk02012e2cZ *) func_02012e2c((Unk020c15a8_4 *) data_ov003_02123148->mUnk_e58,
-                                                                (s32(*)())(a0 | 0x10000000));
+    return (Unkov003_0210a16c *) (Unk02012e2cZ *) ((CActorManage *) data_ov003_02123148->mUnk_e58)
+        ->func_02012e2c(a0 | 0x10000000);
 }
 
 s32 func_ov003_0210229c(s32 *a0) {

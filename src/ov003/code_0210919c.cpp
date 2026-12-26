@@ -324,7 +324,7 @@ s32 func_ov003_02109744(CSkyCaptureAddBrowserState *a0, Unkov003_02109744V *a1, 
 void CSkyCaptureAddBrowserState::func_v5() {
     CG2DCell *v2;
 
-    func_02006d98((Unk02006d08_4 *) mUnk_94);
+    func_02006d98(mUnk_94);
     if (mUnk_94 != NULL) {
         delete mUnk_94;
         mUnk_94 = NULL;

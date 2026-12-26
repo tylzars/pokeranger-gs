@@ -65,7 +65,7 @@ void CActorEffect::func_02051c24() {
         case 5: {
             UnkStruct_020507c0D *v1 = &mUnk_224.mUnk_00_3;
             func_02013a88(&mUnk_b0, v1->mUnk_08, v1->mUnk_00);
-            func_02013d90((struct Unk02013d90_24 *) &mUnk_f0, v1->mUnk_04, v1->mUnk_0a, 0);
+            func_02013d90((struct Unk02013d90 *) &mUnk_f0, v1->mUnk_04, v1->mUnk_0a, 0);
             func_02051c24_inline(this, v1->mUnk_08);
             mUnk_1f0 = v1->mUnk_00;
             break;

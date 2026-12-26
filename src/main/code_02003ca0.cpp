@@ -14,12 +14,6 @@
 #include "main/code_02274d3c_types.h"
 #include "main/code_020620e8.h"
 
-struct Unk02003a90_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unk02003ca0_2 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -33,7 +27,7 @@ struct Unk02003ca0Z {
 u8 data_020bd330[40];
 u8 data_020bd35c[4];
 
-s32 func_02003ca0(struct Unk02003ca0_2 *a0, s32 a1, s32 a2, struct Unk02003a90_3 *a3) {
+s32 func_02003ca0(struct Unk02003ca0_2 *a0, s32 a1, s32 a2, struct Unk02003a90B *a3) {
     s32 v1;
     s32 v2;
     s32 v3;

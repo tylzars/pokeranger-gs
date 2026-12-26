@@ -60,8 +60,8 @@ void func_ov003_02107494(s32 a0, Unkov003_02107494Z *a1) {
         CCapturePokemonNormalState *state = new CCapturePokemonNormalState;
         func_ov003_020f3968((s32) context, i, num, (Unkov003_020f3968Z *) &sp8, (FN **) state, (s32) pokemon);
         pokemon->func_v10((Unk020031ac *) &entry->mUnk_08);
-        struct Unkov003_02107494W *found = (Unkov003_02107494W *) func_02012e2c(
-            (Unk020c15a8_4 *) a1->mUnk_e58, (s32(*)())(entry->mUnk_00 | 0x10000000));
+        struct Unkov003_02107494W *found =
+            (Unkov003_02107494W *) ((CActorManage *) a1->mUnk_e58)->func_02012e2c(entry->mUnk_00 | 0x10000000);
         if (found) {
             func_02010968(pokemon, found->mUnk_124);
             ((Unkov003_02107494U *) pokemon)->mUnk_4000.mUnk_00 |= 4;

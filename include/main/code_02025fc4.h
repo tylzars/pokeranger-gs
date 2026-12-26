@@ -8,7 +8,6 @@
 
 class IDrawableListener;
 struct Unk02026704X_2;
-struct Unk02026704Y_2;
 struct Unk02026044_2;
 struct Unk020b6468_17;
 class CActor;
@@ -131,16 +130,6 @@ struct Unk020305c4B {
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
-};
-
-struct Unk02030ad0B {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
-    /* a */ s16 mUnk_0a;
 };
 
 struct Unk02030fe4 {

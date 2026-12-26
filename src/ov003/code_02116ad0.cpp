@@ -109,7 +109,7 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
             to.mUnk_00 = px - 0x100000;
             to.mUnk_04 = py;
             func_v10(&to);
-            func_02013d90((struct Unk02013d90_24 *) &mUnk_f0, 0x8000, 0x1e, 0);
+            func_02013d90((struct Unk02013d90 *) &mUnk_f0, 0x8000, 0x1e, 0);
         } else if (v7 >= 0x3c) {
             mUnk_3ffc = 0;
             mUnk_21a = 0;

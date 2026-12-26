@@ -217,9 +217,9 @@ void CEnvEffectRain::func_v3(IDrawableListener *a1) {
         } else {
             a0->mUnk_a8.mUnk_18 = v4;
         }
-        ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
+        ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B *) &a0->mUnk_a8);
         a0->mUnk_a8.mUnk_18 = v2->mUnk_00;
-        ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
+        ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B *) &a0->mUnk_a8);
         MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
         for (v5 = 0; v5 < a0->mUnk_174; v5++) {
             G3_PushMtx();
@@ -243,7 +243,7 @@ void CEnvEffectRain::func_v3(IDrawableListener *a1) {
                 } else {
                     a0->mUnk_2a0.mUnk_18 = v10;
                 }
-                ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_2a0);
+                ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B *) &a0->mUnk_2a0);
                 MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
                 a0->mUnk_34c.mUnk_0a = v8->mUnk_38;
                 a0->mUnk_34c.mUnk_08 = v8->mUnk_3a;

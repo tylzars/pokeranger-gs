@@ -107,7 +107,7 @@ void CEnvEvRecollection::func_v7(struct Unk02033348B *a1) {
     a0->mUnk_ac = a0->mUnk_170;
     a0->mUnk_b0 = 3;
     a0->mUnk_b4 = 3;
-    ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
+    ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B *) &a0->mUnk_a8);
     v1 = 0;
     a0->mUnk_148 = v1;
     a0->mUnk_15c = b1->mUnk_2c;
@@ -195,7 +195,7 @@ void CEnvEvRecollection::func_v3(IDrawableListener *a1) {
         a0->mUnk_a8.mUnk_04 = (Unk020292c4C *) (a0->mUnk_16c[v1]);
         a0->mUnk_a8.mUnk_14 = v1 + 0x32;
         a0->mUnk_a8.mUnk_18 = a0->mUnk_178[v1].mUnk_00;
-        ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
+        ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B *) &a0->mUnk_a8);
         reg_G3_MTX_MODE = 3;
         reg_G3_MTX_IDENTITY = 0;
         v3 = a0->mUnk_160;

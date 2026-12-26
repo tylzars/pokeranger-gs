@@ -15,7 +15,7 @@
 #include "graphics_hardware_startup.h"
 #include "code_02094ec4.h"
 #include "code_02069274.h"
-#include "code_020761cc.h"
+#include "code_02076170.h"
 #include "unk_virtuals.h"
 
 u8 data_020a2368[512] = {

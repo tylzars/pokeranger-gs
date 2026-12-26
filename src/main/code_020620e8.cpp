@@ -225,7 +225,7 @@ void CMultiPlayMenuScene::func_v5() {
 }
 
 void CMultiPlayMenuScene::func_v7(s32 a1) {
-    func_02018320((struct Unk02018320_2 *) &mUnk_10);
+    func_02018320((struct Unk02018320 *) &mUnk_10);
 }
 
 void CMultiPlayMenuScene::func_v14(s32 a1) {}

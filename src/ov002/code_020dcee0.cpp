@@ -81,7 +81,7 @@ s32 func_ov002_020dcee0(CFieldTargetClearState *a0, CFieldContext *a1) {
 }
 
 void func_ov002_020dd0b8(void *a0, CFieldContext *a1) {
-    func_02012ae0((struct Unk02012ae0_8 *) &data_ov002_02126138);
+    func_02012ae0((CActorManage *) &data_ov002_02126138);
     func_0200e978((struct Unk0200e724Z *) &a1->mUnk_1ea4);
 }
 

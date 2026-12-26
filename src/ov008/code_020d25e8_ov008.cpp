@@ -25,7 +25,7 @@ void CBrowserScene::func_v3() {
 void CBrowserScene::func_v5() {}
 
 void CBrowserScene::func_v7(s32 a1) {
-    func_02018320((struct Unk02018320_2 *) &mUnk_2c);
+    func_02018320((struct Unk02018320 *) &mUnk_2c);
 }
 
 struct Unkov008_020d260cZ {

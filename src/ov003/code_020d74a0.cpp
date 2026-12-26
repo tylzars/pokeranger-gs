@@ -443,7 +443,7 @@ void CCaptureUpperResultScreen::func_v9() {
 }
 
 void CCaptureUpperResultScreen::func_v10() {
-    func_02018320((Unk02018320_2 *) &mUnk_08);
+    func_02018320((Unk02018320 *) &mUnk_08);
 }
 
 void CCaptureUpperResultScreen::func_ov003_020d7fc0() {

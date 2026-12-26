@@ -3,6 +3,11 @@
 #include "types.h"
 #include "code_0206c0ec.h"
 
+struct Unk0209ca20 {
+    /* 0 */ u8 mUnk_00;
+    /* 1 */ u8 mUnk_01;
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif

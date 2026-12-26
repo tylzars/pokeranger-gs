@@ -108,7 +108,7 @@ void CFieldUpperSingle::func_v9() {
 }
 
 void CFieldUpperSingle::func_v10() {
-    func_02018320((struct Unk02018320_2 *) &mUnk_08);
+    func_02018320((struct Unk02018320 *) &mUnk_08);
 }
 
 CFieldUpperPokemon::CFieldUpperPokemon() {
@@ -150,5 +150,5 @@ void CFieldUpperPokemon::func_v9() {
 }
 
 void CFieldUpperPokemon::func_v10() {
-    func_02018320((struct Unk02018320_2 *) &mUnk_40);
+    func_02018320((struct Unk02018320 *) &mUnk_40);
 }

@@ -334,7 +334,7 @@ void CEnvEffectStormSmoke::func_v3(IDrawableListener *a1) {
                     G3_MtxMode(1);
                     mUnk_a8.mUnk_14 = 0x20;
                     mUnk_a8.mUnk_18 = v5->mUnk_0c;
-                    func_020292c4((struct Unk02029298B_15 *) &mUnk_a8);
+                    func_020292c4((struct Unk02029298B *) &mUnk_a8);
                     MI_SendGXCommand(3, mUnk_1c, mUnk_24);
                     G3_PushMtx();
                     s32 w = mUnk_98 << 0xc;

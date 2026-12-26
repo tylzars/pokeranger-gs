@@ -124,7 +124,7 @@ s32 CCaptureActor::func_v25(void *a1, void *a2, s32 a3) {
     }
     Unkov003_020f8d30Z sp0(*(Unk020031ac *) &mUnk_1d4);
     sp0.mUnk_08 = mUnk_1dc;
-    return func_02003ca0((Unk02003ca0_2 *) p1, (s32) p2, (s32) a3, (Unk02003a90_3 *) &sp0);
+    return func_02003ca0((Unk02003ca0_2 *) p1, (s32) p2, (s32) a3, (Unk02003a90B *) &sp0);
 }
 
 struct Unkov003_020f8dd4 {

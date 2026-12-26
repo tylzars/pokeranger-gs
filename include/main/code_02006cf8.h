@@ -35,5 +35,5 @@ public:
     /* 08 */ struct Unk0200696cB *mUnk_08;
     /* 0c */ struct Unk0200724cB *mUnk_0c;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 mUnk_14[0x34];
+    /* 14 */ struct Unk0200747c mUnk_14;
 };

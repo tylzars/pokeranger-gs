@@ -193,7 +193,7 @@ void func_02021070(UnkStruct_0201fd68 *a0) {
     MI_CpuFill8(&a0->mUnk_34dc, 0, 0xc);
     MI_CpuFill8(&a0->mUnk_34fc, 0, 0x30);
     a0->mUnk_34dc = func_020212f8(a0, 0x18fc, 0xf);
-    v3 = func_02012934((struct Unk02012934B *) &a0->mUnk_34e8, 0, 1);
+    v3 = a0->mUnk_34e8.func_02012934(0, 1);
     if (v3) {
         func_02010668(v3, a0->mUnk_34dc, 0);
         v3->func_v9(0x80000, 0x60000);
@@ -205,7 +205,7 @@ void func_02021070(UnkStruct_0201fd68 *a0) {
     a0->mUnk_34fc.mUnk_00 = v3;
     a0->mUnk_34fc.func_0201fd68_inline(0);
     a0->mUnk_34e0 = func_020212f8(a0, 0x1900, 0xf);
-    v5 = func_02012934((struct Unk02012934B *) &a0->mUnk_34e8, 0, 1);
+    v5 = a0->mUnk_34e8.func_02012934(0, 1);
     if (v5) {
         func_02010668(v5, a0->mUnk_34e0, 0);
         v5->func_v9(0x80000, 0x60000);
@@ -217,7 +217,7 @@ void func_02021070(UnkStruct_0201fd68 *a0) {
     a0->mUnk_350c.mUnk_00 = v5;
     a0->mUnk_350c.func_0201fd68_inline(1);
     a0->mUnk_34e4 = func_020212f8(a0, 0x1901, 0xf);
-    v7 = func_02012934((struct Unk02012934B *) &a0->mUnk_34e8, 0, 1);
+    v7 = a0->mUnk_34e8.func_02012934(0, 1);
     if (v7) {
         func_02010668(v7, a0->mUnk_34e4, 0);
         v7->func_v9(0x80000, 0x60000);

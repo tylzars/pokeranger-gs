@@ -13,10 +13,9 @@
 #include "main/code_0200ab40.h"
 #include "main/code_0200c14c.h"
 #include "main/code_02010000.h"
-#include "code_020761cc.h"
+#include "code_02076170.h"
 #include "code_020792f0.h"
 #include "code_02070dfc.h"
-#include "code_02076170.h"
 #include "ov002/code_021125c8.h"
 #include "ov002/code_02112bc8.h"
 

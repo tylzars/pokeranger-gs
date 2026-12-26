@@ -8,6 +8,8 @@ struct Unk02005fc4;
 
 class UnkStruct_020b617c {
 public:
+    UnkStruct_020b617c();
+    ~UnkStruct_020b617c();
     void func_02021770();
     void func_020218b4();
     void func_02021900(s32 a1);

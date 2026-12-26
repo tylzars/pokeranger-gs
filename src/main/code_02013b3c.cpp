@@ -16,7 +16,7 @@
 #include "code_02094ec4.h"
 #include "code_02076130.h"
 #include "main/code_02012314.h"
-#include "code_020761cc.h"
+#include "code_02076170.h"
 #include "code_020697b0.h"
 #include "ov028/code_020d5ac4_ov028.h"
 #include "main/code_0200191c.h"
@@ -24,7 +24,6 @@
 #include "main/code_02003060.h"
 #include "unk_virtuals.h"
 #include "code_02069274.h"
-#include "code_02076170.h"
 #include "code_02079fa8.h"
 #include "main/code_02019e94.h"
 #include "main/code_0201a78c.h"
@@ -58,21 +57,7 @@ struct Unk0209cb44_7 {
     /* 02 */ s16 mUnk_02[1];
 };
 
-struct Unk02013b3c_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x8];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-};
-
-static inline u16 StepAngle(struct Unk02013b3c_2 *a0, s32 flags) {
+static inline u16 StepAngle(struct Unk02013b3c *a0, s32 flags) {
     if (a0->mUnk_10 <= 0) {
         return 0;
     }
@@ -83,7 +68,7 @@ static inline u16 StepAngle(struct Unk02013b3c_2 *a0, s32 flags) {
     }
     return (u32) (a0->mUnk_1c * a0->mUnk_10) / (u32) a0->mUnk_0c;
 }
-void func_02013b3c(struct Unk02013b3c_2 *a0, s32 a1) {
+void func_02013b3c(struct Unk02013b3c *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v4;
@@ -183,18 +168,7 @@ void func_02013b3c(struct Unk02013b3c_2 *a0, s32 a1) {
     }
 }
 
-struct Unk02013d90_24 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
-void func_02013d90(struct Unk02013d90_24 *a0, s32 a1, s32 a2, s32 a3) {
+void func_02013d90(struct Unk02013d90 *a0, s32 a1, s32 a2, s32 a3) {
     s64 v1;
 
     a0->mUnk_00 &= ~0xf;
@@ -211,7 +185,7 @@ void func_02013d90(struct Unk02013d90_24 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_1c = 0x8000 - func_02072fc0((s32) v1, (s32) (v1 >> 32));
 }
 
-void func_02013df8(struct Unk02013d90_24 *a0) {
+void func_02013df8(struct Unk02013d90 *a0) {
     s32 v1;
 
     a0->mUnk_00 &= ~0xf;
@@ -238,7 +212,7 @@ void func_02013e24(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 void func_02013e58(struct Unk02013d90 *a0, s32 a1, s32 a2) {
-    func_02013d90((struct Unk02013d90_24 *) a0, a1, a2 << 1, 0);
+    func_02013d90((struct Unk02013d90 *) a0, a1, a2 << 1, 0);
     a0->mUnk_10 = a2;
 }
 

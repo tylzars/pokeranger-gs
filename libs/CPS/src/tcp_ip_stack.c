@@ -905,7 +905,6 @@ void func_ov004_022a16ac(void *a0, s32 a1, struct Unkov004_022a16acX *a2) {
     func_ov004_022a1404(v3, 8, a0, a1, a2->mUnk_1c, 0x11);
 }
 
-// non-matching: size, frame
 static inline u16 func_ov004_022a17e8_inline(u16 a0) {
     return (a0 >> 8) | (a0 << 8);
 }
@@ -2834,6 +2833,7 @@ struct Unkov004_022a3f04T {
 };
 
 BOOL dhcp_discover_server(void);
+s32 func_ov004_022a49a8(u32 *a0, s32 a1);
 void CPS_SocRegister(void *socket);
 void CPS_SocUnRegister(void);
 void OS_WakeupThreadDirect(struct OSThread *thread);

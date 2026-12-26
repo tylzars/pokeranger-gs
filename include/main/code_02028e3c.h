@@ -9,7 +9,6 @@ class IDrawableListener;
 struct Unk02001fa4_46;
 struct Unk02029624B;
 struct Unk02029424;
-struct Unk02029298B_15;
 
 struct Unk02029150 {
     /* 000 */ s32 mUnk_00[4];
@@ -439,7 +438,7 @@ extern struct Unk020a1e78 data_020a29bc;
 
 s32 func_02028f20(struct Unk02028f20Z *a0, s32 a1);
 void func_02028fb4(struct Unk02028fb4 *a0, s32 a1);
-void func_020292c4(CEnvEffectBase *a0, struct Unk02029298B_15 *a1);
+void func_020292c4(CEnvEffectBase *a0, struct Unk02029298B *a1);
 struct Unk020296f4 {
     /* 00 */ u8 pad_00[0xa8];
     /* a8 */ struct Unk02029298B mUnk_a8;

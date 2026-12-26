@@ -69,6 +69,7 @@ struct Unk020c9aa0 {
 
 struct Unk020c9a60 data_020c9a60;
 struct Unk020c9aa0 data_020c9aa0 __attribute__((aligned(32)));
+u8 data_020c9b10[0x59f0];
 
 void func_020897c0(struct Unk020897c0 *a0) {
     struct Unk020897c0 *v1;

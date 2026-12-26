@@ -78,7 +78,7 @@ void CEnvEffectPrimTriSurfaceWater::func_v8(u32 a1) {
             }
             func_02030e3c(&a0->mUnk_158, 0);
             a0->mUnk_a8.mUnk_18 = a0->mUnk_158.mUnk_04;
-            ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
+            ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B *) &a0->mUnk_a8);
             break;
     }
     CEnvEffectPrimTri::func_v27();

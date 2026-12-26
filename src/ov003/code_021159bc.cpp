@@ -79,7 +79,7 @@ void func_ov003_02115bac(Unkov003_02115bac_3 *a0, s32 a1, s32 a2) {
 }
 
 void func_ov003_02115c50(s32 a0) {
-    func_02006d98((Unk02006d08_4 *) (a0 + 0x1d4));
+    func_02006d98((COBJText *) (a0 + 0x1d4));
 }
 
 void CSkyObjMessage::func_ov003_02115c60(Unk0200e61cY *a1) {

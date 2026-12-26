@@ -403,8 +403,8 @@ void CDoubleScreenColorFilter::func_v3(IDrawableListener *a1) {
 }
 
 CDoubleScreenObject *func_ov025_020d0a98(s32 a0) {
-    return (CDoubleScreenObject *) (Unk02012e2cZ *) func_02012e2c(
-        (Unk020c15a8_4 *) data_ov025_020d2b10.mUnk_12c.mUnk_1c, (s32(*)())(a0 | 0x10000000));
+    return (CDoubleScreenObject *) (Unk02012e2cZ *) ((CActorManage *) data_ov025_020d2b10.mUnk_12c.mUnk_1c)
+        ->func_02012e2c(a0 | 0x10000000);
 }
 
 s32 func_ov025_020d0ab8(s32 *a0) {

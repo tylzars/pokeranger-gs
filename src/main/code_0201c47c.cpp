@@ -56,14 +56,6 @@ UnkStruct_0201c520::~UnkStruct_0201c520() {}
 extern u8 data_020a2e70[];
 extern u8 data_020a2ed8[];
 
-struct Unk0201c65cC {
-    u32 mUnk_00_00 : 14;
-    u32 mUnk_00_14 : 2;
-    u32 mUnk_00_16 : 14;
-    u32 mUnk_00_30 : 2;
-    u32 mUnk_04;
-};
-
 static inline s32 func_0201c65c_area(struct Unk0200696cB *p) {
     return p->mUnk_30 * p->mUnk_34;
 }
@@ -97,8 +89,8 @@ void UnkStruct_020b4da4::func_0201c65c(s32 a1, s32 a2, s32 a3) {
             v5 = func_0201c65c_area(&a0->mUnk_50.mUnk_08[i]);
         }
         for (j = 0; j < a0->mUnk_50.mUnk_0c[i].mUnk_0c; j++) {
-            a0->mUnk_98[i].mUnk_24[j] = ((struct Unk0201c65cC *) a0->mUnk_50.mUnk_0c[i].mUnk_00)[j].mUnk_00_14;
-            a0->mUnk_98[i].mUnk_4c[j] = ((struct Unk0201c65cC *) a0->mUnk_50.mUnk_0c[i].mUnk_00)[j].mUnk_00_30;
+            a0->mUnk_98[i].mUnk_24[j] = a0->mUnk_50.mUnk_0c[i].mUnk_00[j].mUnk_00_14;
+            a0->mUnk_98[i].mUnk_4c[j] = a0->mUnk_50.mUnk_0c[i].mUnk_00[j].mUnk_00_30;
         }
         func_02007b08(&a0->mUnk_98[i], (struct Unk02007b08B *) &a0->mUnk_50.mUnk_08[i], a0->mUnk_50.mUnk_0c[i].mUnk_0c,
                       a0->mUnk_50.mUnk_0c[i].mUnk_18);
@@ -108,7 +100,7 @@ void UnkStruct_020b4da4::func_0201c65c(s32 a1, s32 a2, s32 a3) {
     func_02006de4(a0, 0, 0, (v4 << 3) + 0x7000300, 9, 2, 8, 0xc0, v5 + 0x300, -1, 0, 0xe, 0x1000115, 0, 0);
     a0->mUnk_3d4 = 0;
     func_0201d7e4((s32) a0);
-    func_0201e4ec((s32) a0->mUnk_8bc);
+    func_0201e4ec((s32) &a0->mUnk_8bc);
     if (a1 < 0) {
         return;
     }
@@ -243,7 +235,7 @@ void func_0201cccc(void *b0, struct Unk02026704Y *a1, s32 a2, s32 a3, s32 a4, s3
 }
 
 s32 UnkStruct_020b4da4::func_0201ceac() {
-    return func_02008b64((Unk02007b08 *) &mUnk_98[mUnk_3b0]);
+    return func_02008b64(&mUnk_98[mUnk_3b0]);
 }
 
 void UnkStruct_020b4da4::func_0201cec8() {
@@ -251,9 +243,9 @@ void UnkStruct_020b4da4::func_0201cec8() {
     UnkStruct_020b617c *v2;
 
     mUnk_3d4 = 0;
-    func_02007c28((struct Unk02007b08 *) &mUnk_98[mUnk_3b0]);
-    func_0201de40((struct Unk02006d08_2 *) this, 0, 5, 0x20, 5, 0, 0);
-    func_0201de40((struct Unk02006d08_2 *) this, 0, 5, 0x20, 7, 0, 0x11);
+    func_02007c28(&mUnk_98[mUnk_3b0]);
+    func_0201de40((UnkStruct_0201c520 *) this, 0, 5, 0x20, 5, 0, 0);
+    func_0201de40((UnkStruct_0201c520 *) this, 0, 5, 0x20, 7, 0, 0x11);
     if (mUnk_3c0 != 1) {
         return;
     }

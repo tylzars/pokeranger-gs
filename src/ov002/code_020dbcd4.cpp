@@ -139,7 +139,7 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             func_ov002_020dc53c();
             func_ov002_020dd0b8(this, a1);
             data_020b6468.mUnk_4e8.mUnk_2ac = 0;
-            func_02012ae0((struct Unk02012ae0_8 *) &data_020b6468.mUnk_4e8.mUnk_298);
+            func_02012ae0((CActorManage *) &data_020b6468.mUnk_4e8.mUnk_298);
             ((CFieldTargetLineHandle *) &mUnk_7b0)->func_ov002_020d3f64();
             CFieldUpper *v6 = a1->mUnk_1f48;
             switch (v6->mUnk_04) {

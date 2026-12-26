@@ -16,7 +16,6 @@ class IDrawableListener;
 struct Unk02010980;
 
 struct Unkov003_0211e4dc;
-struct Unk02012934_2;
 struct Unk020031ac {
     s32 func_020031ac();
 
@@ -402,7 +401,7 @@ public:
     virtual s32 func_v8();
     CActor *func_02012dd0(u32 a1);
     CActor *func_02012e2c(s32 a1);
-    struct Unk02012934_2 *func_02012934(CActor *a1, s32 a2);
+    CActor *func_02012934(CActor *a1, s32 a2);
 
     /* 04 */ u32 mUnk_04;
     /* 08 */ s32 *mUnk_08;

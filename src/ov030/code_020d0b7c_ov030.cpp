@@ -249,8 +249,8 @@ void CSignMemoListState::func_v5(struct Unkov030_020d05e0 *a1) {
         v4++;
         v3++;
     } while (v4 < 0x1f);
-    func_0200650c((struct Unk020064c4_2 *) ((struct Unk0200650cZ *) &mUnk_1acc0));
-    func_0200650c((struct Unk020064c4_2 *) ((struct Unk0200650cZ *) &mUnk_1ad0c));
+    func_0200650c(&mUnk_1acc0);
+    func_0200650c(&mUnk_1ad0c);
     func_ov030_020d1840(&mUnk_1ad58);
     reg_G2_BG1OFS = 0;
     reg_G2_BG2OFS = 0;

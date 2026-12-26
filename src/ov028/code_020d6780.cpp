@@ -5,7 +5,7 @@
 #include "ov028/code_020d1b80_ov028.h"
 #include "ov028/code_020d5ac4_ov028.h"
 #include "ov028/code_020d7418.h"
-#include "code_020761cc.h"
+#include "code_02076170.h"
 #include "code_0207638c.h"
 #include "code_02074b58.h"
 #include "code_02074bf8.h"
@@ -18,7 +18,6 @@
 #include "matrix_4x3_basic_2.h"
 #include "unk_virtuals.h"
 #include "code_02069274.h"
-#include "code_02076170.h"
 #include "code_02074af8.h"
 #include "code_02074eec.h"
 #include "code_02074bb4.h"
@@ -52,36 +51,23 @@ s32 CDemoLargeBmpMap::func_v2(s32 a1, struct Unk020291bcB *a2) {
 
 typedef s32 (*FN)(...);
 
-struct Unkov028_020d68bcD {
-    /* 00 */ struct Unkov028_020d68bcG *mUnk_00;
-    /* 04 */ u8 pad_04[0x20];
-};
-
-struct Unkov028_020d68bc {
-    /* 0000 */ u8 pad_00[0xa8];
-    /* 00a8 */ struct Unkov028_020d68bcF *mUnk_a8;
-    /* 00ac */ u8 pad_ac[0xd15c];
-    /* d208 */ struct Unkov028_020d68bcD mUnk_d208;
-};
-
 void CDemoLargeBmpMap::func_v3(IDrawableListener *a1) {
-    struct Unkov028_020d68bc *a0 = (struct Unkov028_020d68bc *) this;
-    FN **p1 = (FN **) a1;
-    struct Unkov028_020d68bcF **v1;
+    IDrawableListener *p1 = a1;
+    CDemoLargeBmpMapLayerPlane *v1;
     u32 v3;
-    struct Unkov028_020d68bcD *v4;
+    CDemoLargeBmpMapLayerObjects *v4;
 
-    v1 = &a0->mUnk_a8;
-    ((UnkVirtuals *) v1)->func_v3(p1);
-    struct Unkov028_020d68bcD *v2 = &a0->mUnk_d208;
+    v1 = &mUnk_a8;
+    v1->func_v3(p1);
+    CDemoLargeBmpMapLayerObjects *v2 = mUnk_d208;
     v3 = 0;
     do {
         v4 = v2;
-        ((UnkVirtuals *) v4)->func_v3(p1);
+        v4->func_v3(p1);
         v3++;
         v2++;
     } while (v3 < 4);
-    func_ov028_020d692c((CDemoLargeBmpMap *) a0);
+    func_ov028_020d692c(this);
     if (!p1) {
         return;
     }

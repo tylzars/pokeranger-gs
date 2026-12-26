@@ -62,11 +62,11 @@ Unk02021700B *func_02021700(CScriptData *a0) {
     return v1;
 }
 
-UnkStruct_0202172c::UnkStruct_0202172c() {
+UnkStruct_020b617c::UnkStruct_020b617c() {
     mUnk_00 = 0;
 }
 
-UnkStruct_0202172c::~UnkStruct_0202172c() {
+UnkStruct_020b617c::~UnkStruct_020b617c() {
     struct Unk02005fc4Z *v1;
 
     v1 = mUnk_00;

@@ -96,98 +96,37 @@ s32 CEnvEffectGimickStorm::func_0203271c() {
     return res;
 }
 
-struct Unk0203271c {
-    /* 000 */ struct Unk020329d8 *mUnk_00;
-    /* 004 */ u8 pad_04[0x10];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ u8 pad_18[0x86];
-    /* 09e */ u16 mUnk_9e;
-    /* 0a0 */ u8 pad_a0[0x4c];
-    /* 0ec */ s32 mUnk_ec;
-    /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ u8 pad_f4[0x4];
-    /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ u8 pad_fc[0x70];
-    /* 16c */ struct Unk02030ad0B mUnk_16c;
-    /* 178 */ u8 pad_178[0x4];
-    /* 17c */ s32 mUnk_17c;
-    /* 180 */ u8 pad_180[0x4];
-    /* 184 */ s32 mUnk_184;
-    /* 188 */ u8 pad_188[0x8];
-    /* 190 */ s32 mUnk_190;
-    /* 194 */ s32 mUnk_194;
-    /* 198 */ struct Unk0203271cB *mUnk_198;
-    /* 19c */ struct Unk0203271cC *mUnk_19c;
-};
-
-struct Unk020329d8 {
-    /* 00 */ u8 pad_00[0x4c];
-    /* 4c */ s32 (*mUnk_4c)(...);
-};
-
 void CEnvEffectGimickStorm::func_v8(u32 a1) {
-    struct Unk0203271c *a0 = (struct Unk0203271c *) this;
     s32 v1;
 
-    v1 = a0->mUnk_ec;
+    v1 = mUnk_ec;
     switch (v1) {
         case 1:
-            ((UnkVirtuals *) a0)->func_v19();
+            ((UnkVirtuals *) this)->func_v19();
             break;
         case 2:
-            ((CEnvEffectGimickStorm *) a0)->func_0203271c();
+            func_0203271c();
             break;
         case 3:
-            ((CEnvEffectGimickStorm *) a0)->func_0203271c();
-            if (func_02030e3c(&a0->mUnk_16c, 0) == 1) {
-                a0->mUnk_ec = 4;
+            func_0203271c();
+            if (func_02030e3c(&mUnk_16c, 0) == 1) {
+                mUnk_ec = 4;
             }
-            a0->mUnk_9e = a0->mUnk_16c.mUnk_04;
+            mUnk_9e = mUnk_16c.mUnk_04;
             break;
         case 4:
-            a0->mUnk_ec = 0;
+            mUnk_ec = 0;
             break;
     }
-    a0->mUnk_f0 = a0->mUnk_f0 + 1;
+    mUnk_f0 = mUnk_f0 + 1;
 }
-
-struct Unk02032a60 {
-    /* 000 */ u8 pad_00[0x10];
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ u8 pad_14[0x8];
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ u8 pad_20[0x4];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ u8 pad_2c[0x10];
-    /* 03c */ s32 mUnk_3c;
-    /* 040 */ u8 pad_40[0x5e];
-    /* 09e */ u16 mUnk_9e;
-    /* 0a0 */ u8 pad_a0[0x8];
-    /* 0a8 */ struct Unk02029298B mUnk_a8;
-    /* 0cc */ u8 pad_cc[0xb0];
-    /* 17c */ s32 mUnk_17c;
-    /* 180 */ u8 pad_180[0x1c];
-    /* 19c */ struct Unk02032a60C *mUnk_19c;
-};
-
-struct Unk02032a60C {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x10];
-};
 
 typedef s32 (*FN)(...);
 
 void CEnvEffectGimickStorm::func_v3(IDrawableListener *a1) {
-    struct Unk02032a60 *a0 = (struct Unk02032a60 *) this;
     IDrawableListener *p1 = a1;
     IDrawableListener *v1 __attribute__((aligned(4)));
-    struct Unk02032a60C *v3;
+    struct Unk02032b74B *v3;
     s32 v2;
     u32 v4;
     u32 v5;
@@ -196,28 +135,28 @@ void CEnvEffectGimickStorm::func_v3(IDrawableListener *a1) {
     IDrawableListener *v8;
 
     v1 = p1;
-    if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
+    if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
         v2 = 0;
         G3_MtxMode(3);
         reg_G3_MTX_IDENTITY = v2;
         G3_MtxMode(1);
-        v3 = a0->mUnk_19c;
-        while (v2 < a0->mUnk_17c) {
+        v3 = mUnk_19c;
+        while (v2 < mUnk_17c) {
             G3_PushMtx();
             v4 = v3->mUnk_00;
-            v5 = a0->mUnk_9e;
+            v5 = mUnk_9e;
             if (v4 > v5) {
-                a0->mUnk_a8.mUnk_18 = v5;
+                mUnk_a8.mUnk_18 = v5;
             } else {
-                a0->mUnk_a8.mUnk_18 = v4;
+                mUnk_a8.mUnk_18 = v4;
             }
-            ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
-            MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
+            func_020292c4(&mUnk_a8);
+            MI_SendGXCommand(3, (const void *) mUnk_1c, mUnk_24);
             v6 = v3->mUnk_08;
             G3_Translate(v3->mUnk_04, v6, 0);
             v7 = v3->mUnk_10;
             G3_Scale(v3->mUnk_0c, v7, 0x1000);
-            MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
+            MI_SendGXCommand(3, (const void *) mUnk_28[0], mUnk_3c[0]);
             G3_PopMtx(1);
             v3++;
             v2++;
@@ -272,22 +211,12 @@ void CEnvEffectGimickStorm::func_v19() {
     mUnk_14 = 1;
 }
 
-struct Unk02032d80 {
-    /* 000 */ u8 pad_00[0x14];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ u8 pad_18[0xd4];
-    /* 0ec */ s32 mUnk_ec;
-    /* 0f0 */ u8 pad_f0[0x7c];
-    /* 16c */ struct Unk02030ad0B mUnk_16c;
-};
-
 extern const struct Unk0209bdb8 data_0209c0c8;
 
 void CEnvEffectGimickStorm::func_v20() {
-    struct Unk02032d80 *a0 = (struct Unk02032d80 *) this;
-    func_02030dc8((struct Unk0209bdb8 *) &data_0209c0c8, &a0->mUnk_16c);
-    a0->mUnk_ec = 3;
-    a0->mUnk_14 = 0;
+    func_02030dc8((struct Unk0209bdb8 *) &data_0209c0c8, &mUnk_16c);
+    mUnk_ec = 3;
+    mUnk_14 = 0;
 }
 
 void CEnvEffectGimickStorm::func_v5(s32 a1) {
@@ -433,7 +362,6 @@ void CEnvEffMassPrimBase::func_02032fe8(s32 a1, struct Unk0202cd98C *a2) {
 }
 
 void CEnvEffMassPrimBase::func_020330b8(s32 a1, s32 a2) {
-    struct Unk020292c4 *a0 = (struct Unk020292c4 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -447,48 +375,42 @@ void CEnvEffMassPrimBase::func_020330b8(s32 a1, s32 a2) {
         if (a1 == 1) {
             sp0.mUnk_00 = 1;
             v2 = 0;
-            sp0.mUnk_08 = a0->mUnk_9c;
-            v3 = a0->mUnk_9c << 0xc;
+            sp0.mUnk_08 = mUnk_9c;
+            v3 = mUnk_9c << 0xc;
             v4 = (s32) ((((s64) v2 << 32 | (u32) 0x1f000000) / (s64) v3));
         } else {
             sp0.mUnk_00 = 2;
             sp0.mUnk_08 = 0;
             sp0.mUnk_06 = -sp0.mUnk_06;
-            v6 = a0->mUnk_9c << 0xc;
+            v6 = mUnk_9c << 0xc;
             v2 = (s32) ((0x1f000000 / (s64) v6));
             v4 = 0;
         }
         sp0.mUnk_08 = v4;
         sp0.mUnk_04 = v2;
-        func_02030dc8(&sp0, (struct Unk02030ad0B *) a0->mUnk_3bc);
+        func_02030dc8(&sp0, &mUnk_3bc);
         return;
     }
     if (a1 == 1) {
-        a0->mUnk_9e = a0->mUnk_9c;
-        ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(1, -1);
-        a0->mUnk_e8 = 1;
+        mUnk_9e = mUnk_9c;
+        CEnvEffectBase::func_v18(1, -1);
+        mUnk_e8 = 1;
         return;
     }
-    a0->mUnk_9e = 1;
-    ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(0, -1);
-    a0->mUnk_e8 = 0;
+    mUnk_9e = 1;
+    CEnvEffectBase::func_v18(0, -1);
+    mUnk_e8 = 0;
 }
 
-struct Unk020331c4 {
-    /* 000 */ u8 pad_00[0x3bc];
-    /* 3bc */ struct Unk02030ad0B mUnk_3bc;
-};
-
 s32 CEnvEffMassPrimBase::func_020331c4() {
-    struct Unk020331c4 *a0 = (struct Unk020331c4 *) this;
     u32 v1;
 
-    func_02030e3c(&a0->mUnk_3bc, 0);
-    v1 = a0->mUnk_3bc.mUnk_04;
+    func_02030e3c(&mUnk_3bc, 0);
+    v1 = mUnk_3bc.mUnk_04;
     if (v1 > 1) {
-        ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(1, -1);
+        CEnvEffectBase::func_v18(1, -1);
     } else {
-        ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(0, -1);
+        CEnvEffectBase::func_v18(0, -1);
     }
     return v1;
 }

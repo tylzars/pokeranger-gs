@@ -6,10 +6,6 @@
 extern const struct Unk0206af0cD data_0209ca08;
 extern const struct Unk0206af0cD data_0209ca14;
 
-struct Unk0209ca20 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-};
 
 extern const struct Unk0209ca20 data_0209ca20[4][4];
 

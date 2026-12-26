@@ -162,7 +162,7 @@ void CWaterGameOverState::func_v1(Unkov023_020d2654 *param_1, s32 a2) {
 }
 
 void CWaterGameOverState::func_v4(Unkov023_020d2654 *a1) {
-    func_0200650c((Unk020064c4_2 *) &mUnk_08);
+    func_0200650c(&mUnk_08);
 }
 
 void CWaterGameOverState::func_v3() {}

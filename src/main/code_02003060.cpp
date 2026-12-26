@@ -156,15 +156,8 @@ s32 func_0200326c(s32 a0) {
     return data_02096714[a0];
 }
 
-struct Unk0200327cD_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 // non-matching: regs, order
-s32 func_0200327c(Vec3 *a0, struct Unk0200327cB *a1, struct Unk0200327cC *a2, struct Unk0200327cD_2 *a3) {
+s32 func_0200327c(Vec3 *a0, struct Unk0200327cB *a1, struct Unk0200327cC *a2, struct Unk0200327cD *a3) {
     s32 left = a1->mUnk_00;
     s32 x = a0->x;
     s32 dx = 0;
@@ -268,8 +261,7 @@ struct Unk020034b0W {
     /* 04 */ s32 mUnk_04;
 };
 
-s32 func_020034b0(struct Unk02003a90_2 *a0, struct Unk0200327cD_2 *a1, struct Unk020031e4Z *a2,
-                  struct Unk020034b0W *a3) {
+s32 func_020034b0(struct Unk02003a90_2 *a0, struct Unk0200327cD *a1, struct Unk020031e4Z *a2, struct Unk020034b0W *a3) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -338,7 +330,7 @@ s32 func_02003670(void *a0_, void *a1_, void *a2_, void *a3_) {
     Vec3 *a0 = (Vec3 *) a0_;
     struct Unk0200327cB *a1 = (struct Unk0200327cB *) a1_;
     struct Unk0200327cC *a2 = (struct Unk0200327cC *) a2_;
-    struct Unk0200327cD_2 *a3 = (struct Unk0200327cD_2 *) a3_;
+    struct Unk0200327cD *a3 = (struct Unk0200327cD *) a3_;
 
     if (func_02003228(a1->mUnk_08 - a1->mUnk_0c) < 0x2000) {
         struct Unk02003a90_2 v1 = {a1->mUnk_00 + (a1->mUnk_08 >> 1), a1->mUnk_04 + (a1->mUnk_0c >> 1),
@@ -400,7 +392,7 @@ struct Unk02003880Y {
     /* 0c */ s32 mUnk_0c;
 };
 
-s32 func_02003880(struct Unk0200327cD_2 *a0, struct Unk02003880Y *a1) {
+s32 func_02003880(struct Unk0200327cD *a0, struct Unk02003880Y *a1) {
     s32 x0 = a0->mUnk_00 < a1->mUnk_00 ? a0->mUnk_00 : a1->mUnk_00;
     s32 x1 =
         a0->mUnk_00 + a0->mUnk_08 > a1->mUnk_00 + a1->mUnk_08 ? a0->mUnk_00 + a0->mUnk_08 : a1->mUnk_00 + a1->mUnk_08;

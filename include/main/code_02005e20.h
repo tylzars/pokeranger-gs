@@ -6,7 +6,6 @@
 #include "sound_archive_stream.h"
 #include "main/code_02000b98.h"
 
-struct Unk020064c4_2;
 struct Unk02005e20X;
 struct Unk02005e20Y;
 struct Unk02005fc4Z;
@@ -14,7 +13,6 @@ struct Unk0200650cZ;
 struct Unk0200696cB;
 struct Unk0200747cB;
 struct Unk02009008;
-struct Unk02009008B;
 struct Unk0205e8b0Y;
 struct Unk020aa0bc;
 class CBGText;
@@ -53,6 +51,19 @@ struct Unk02005fc4Z {
     /* d4 */ s32 mUnk_d4;
 };
 
+struct Unk0200747c {
+    /* 00 */ u8 *mUnk_00;
+    /* 04 */ u8 *mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24[4];
+};
+
 struct Unk0200747cB {
     /* 0 */ Unk0206af0cC *mUnk_00;
     /* 4 */ NNSG2dFont *mUnk_04;
@@ -70,16 +81,13 @@ struct Unk0200696cB {
     /* 38 */ s32 mUnk_38;
 };
 
+struct Unk02008cdcZ;
+
 struct Unk02009008 {
     void func_02008f54(s32 a1);
     void func_02008f9c(s32 a1, s32 a2);
     /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unk02009008B *mUnk_04;
-};
-
-struct Unk02009008B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x20];
+    /* 4 */ struct Unk02008cdcZ *mUnk_04;
 };
 
 struct Unk0205e8b0Y {
@@ -122,7 +130,7 @@ public:
     /* 08 */ s32 mUnk_08;
     /* 0c */ u8 pad_0c[0x8];
     /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 mUnk_18[0x34];
+    /* 18 */ struct Unk0200747c mUnk_18;
 };
 
 extern u8 data_020a2048[];

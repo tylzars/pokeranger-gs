@@ -35,25 +35,14 @@ struct Unk02027504Y {
     /* e8 */ struct Unk02027504Z mUnk_e8;
 };
 
-struct Unk02027504X {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 pad_11[0x7];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
 struct Unk02027504W {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u8 pad_02[0xe];
-    /* 10 */ struct Unk02027504X mUnk_10[1];
+    /* 10 */ struct Unk02027504 mUnk_10[1];
 };
 
 struct Unk02027504S {
-    /* 00 */ struct Unk02027504X *mUnk_00;
+    /* 00 */ struct Unk02027504 *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -801,7 +790,7 @@ struct Unk02027504S3 {
     u16 a, b, c;
 };
 
-static inline struct Unk02027504X *func_02027504_entry(struct Unk02027504W *t, s32 i) {
+static inline struct Unk02027504 *func_02027504_entry(struct Unk02027504W *t, s32 i) {
     return &t->mUnk_10[i];
 }
 void func_02027504(struct Unk02027504Y *a0, s32 a1) {
@@ -809,7 +798,7 @@ void func_02027504(struct Unk02027504Y *a0, s32 a1) {
     struct Unk02027504Z *v2;
     struct Unk02027504W *v3;
     u32 v4;
-    struct Unk02027504X *v5;
+    struct Unk02027504 *v5;
     s32 v6;
     s32 v7;
     s32 v9;
