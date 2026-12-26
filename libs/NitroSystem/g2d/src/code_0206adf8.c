@@ -698,7 +698,11 @@ extern const struct Unk0209ca20 gObjSizes[4][4];
 
 const struct CharCanvasVtable data_0209ca08 = {DrawGlyphLine, ClearContinuous, ClearAreaLine};
 
+const struct CharCanvasVtable data_0209c9fc = {DrawGlyphLine, FillCharCanvas, ClearAreaLine};
+
 const struct CharCanvasVtable data_0209ca14 = {DrawGlyph1D, ClearContinuous, ClearArea1D};
+
+const u32 data_0209c9f0[3] = {0xffffffff, 0xffffffff, 0xffffffff};
 
 void NNS_G2dCharCanvasInitForBG(void *pCanvas, void *charBase, s32 areaWidth, s32 areaHeight, s32 colorMode) {
     InitCharCanvas(pCanvas, charBase, areaWidth, areaHeight, colorMode, &data_0209ca08, areaWidth);
