@@ -6,7 +6,7 @@
 #include "main/code_0200fbcc.h"
 #include "main/code_02010000.h"
 
-struct Unk0200fe6cB;
+struct Unk0200da64C;
 struct Unk02011668;
 struct Unk0200bb78;
 class CFieldCompanionState;

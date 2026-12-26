@@ -34,7 +34,7 @@ UnkStruct_020126e4::UnkStruct_020126e4() {
     mUnk_8c = 0;
 }
 
-void UnkStruct_020126e4::func_02011884(Unk0200fe6cB *a1) {
+void UnkStruct_020126e4::func_02011884(Unk0200da64C *a1) {
     s32 v1;
     s32 v2;
 

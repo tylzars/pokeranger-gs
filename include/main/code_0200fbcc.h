@@ -10,7 +10,6 @@ class CFieldCompanionState;
 #include "main/code_0200c14c.h"
 
 struct Unk020106e8_2;
-struct Unk0200fe6c;
 struct Unk0200fbcc;
 struct Unk0200fbccE;
 class CActorDLCell;
@@ -21,8 +20,7 @@ struct Unk02010668;
 struct Unk0200ee10;
 struct Unk0200f478;
 struct Unk0200fe58C;
-struct Unk0200fe58Y;
-struct Unk0200fe6cB;
+struct Unk0200da64C;
 struct Unk0200f448;
 struct Unk0201071cF;
 struct Unk02010a20T;
@@ -46,11 +44,6 @@ struct Unk0200fe58C {
     /* 08 */ CActorDLCell **mUnk_08;
     /* 0c */ CActorDLCell **mUnk_0c;
     /* 10 */ s32 mUnk_10;
-};
-
-struct Unk0200fe58Y {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 mUnk_08;
 };
 
 struct Unk0201071cF {

@@ -69,12 +69,12 @@ void CSkyDirectionActor::func_v3() {
     s32 v14;
     s32 v15;
     s32 spc[4];
-    s32 a1;
+    struct Unk0200da64C *a1;
 
     if (mUnk_04_0 == 0 || (a1 = mUnk_10) == 0) {
         return;
     }
-    v1 = mUnk_1c->func_0200fe58((Unk0200fe58Y *) a1);
+    v1 = mUnk_1c->func_0200fe58(a1);
     if (!v1) {
         return;
     }

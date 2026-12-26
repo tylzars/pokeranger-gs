@@ -130,13 +130,13 @@ s32 func_0200fbcc(struct Unk0200fbcc *a0, struct Unk02003040B **a1, struct Unk02
     return a3;
 }
 
-struct Unk0200fe58C *Unk02010668::func_0200fe58(struct Unk0200fe58Y *a1) {
+struct Unk0200fe58C *Unk02010668::func_0200fe58(struct Unk0200da64C *a1) {
     return &mUnk_24[a1->mUnk_08];
 }
 
-Unk0200fe6cB *Unk0200fe6c::func_0200fe6c(s32 a1) {
+Unk0200da64C *Unk02010668::func_0200fe6c(s32 a1) {
     u32 v1 __attribute__((aligned(4)));
-    Unk0200fe6cB *v2;
+    Unk0200da64C *v2;
 
     v1 = 0;
     if (v1 < mUnk_14) {

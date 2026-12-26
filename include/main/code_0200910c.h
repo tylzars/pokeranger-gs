@@ -101,7 +101,6 @@ struct Unkov026_020dcfac {
     /* 8b */ u8 pad_8b[0x1];
 };
 
-struct Unk0200fe58Y;
 struct Unk0200fe58C;
 struct Unk020114d4 {
     /* 00 */ u8 pad_00[0x18];

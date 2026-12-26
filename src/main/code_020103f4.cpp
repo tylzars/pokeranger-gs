@@ -164,7 +164,7 @@ void CActor::func_v3() {
     s32 v4;
     Unk0201071cF *v6;
     Unk02010668 *v1;
-    s32 v2;
+    struct Unk0200da64C *v2;
     s32 v7;
     u32 v11;
     s32 v12;
@@ -181,7 +181,7 @@ void CActor::func_v3() {
     }
     v2 = mUnk_10;
     if (v2 != 0) {
-        v3 = (struct Unk0200fe58C_2 *) v1->func_0200fe58((struct Unk0200fe58Y *) v2);
+        v3 = (struct Unk0200fe58C_2 *) v1->func_0200fe58(v2);
         if (v3) {
             v4 = mUnk_20.mUnk_22;
             v6 = GetCell(v3, v4);
@@ -228,15 +228,15 @@ void CActor::func_v3() {
 void CActor::func_v5(s32 a1, s32 a2) {
     CActor *a0 = this;
     Unk02010668 *v1;
-    Unk0200fe6cB *v2;
+    Unk0200da64C *v2;
 
     if (a0->mUnk_0c == a1 && a2 == 0) {
         return;
     }
     v1 = a0->mUnk_1c;
     if (v1) {
-        a0->mUnk_10 = (int) ((struct Unk0200fe6c *) v1)->func_0200fe6c(a1);
-        v2 = (Unk0200fe6cB *) a0->mUnk_10;
+        a0->mUnk_10 = v1->func_0200fe6c(a1);
+        v2 = a0->mUnk_10;
         if (v2) {
             a0->mUnk_20.func_02011884(v2);
             a0->mUnk_18 = -1;
@@ -252,12 +252,12 @@ void CActor::func_v5(s32 a1, s32 a2) {
 }
 
 void CActor::func_02010938() {
-    s32 v2;
+    struct Unk0200da64C *v2;
 
     if (mUnk_1c == 0 || (v2 = mUnk_10) == 0) {
         return;
     }
-    mUnk_20.func_02011884((Unk0200fe6cB *) v2);
+    mUnk_20.func_02011884(v2);
     mUnk_18 = -1;
 }
 
@@ -284,9 +284,9 @@ void CActor::func_02010980(UnkS32x2 *a1) {
 }
 
 BOOL CActor::func_020109d8(u32 a1) {
-    struct Unk0200fe6c *v1;
+    struct Unk02010668 *v1;
 
-    v1 = (struct Unk0200fe6c *) mUnk_1c;
+    v1 = mUnk_1c;
     if (v1 != 0) {
         return v1->func_0200fe6c(a1) != 0;
     }

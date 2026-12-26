@@ -68,7 +68,7 @@ void CSkyActor::func_v3() {
     if (mUnk_1c == 0 || mUnk_10 == 0) {
         return;
     }
-    struct Unk0200fe58C *a = mUnk_1c->func_0200fe58((Unk0200fe58Y *) mUnk_10);
+    struct Unk0200fe58C *a = mUnk_1c->func_0200fe58(mUnk_10);
     if (a == 0) {
         return;
     }

@@ -4,8 +4,6 @@
 
 #include "main/code_0200fbcc.h"
 
-struct Unk0200fe6c;
-struct Unk0200fe6cB;
 struct Unk020108b8;
 struct Unk02010a20T;
 struct Unk02010a20V;
@@ -16,22 +14,6 @@ struct Unk02010a20Z;
 struct Unk02056c88Y;
 struct Unk02056c88Z;
 class CActor;
-
-struct Unk0200fe6c {
-    Unk0200fe6cB *func_0200fe6c(s32 a1);
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ u8 pad_18[0x10];
-    /* 28 */ struct Unk0200fe6cB *mUnk_28;
-};
-
-struct Unk0200fe6cB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u8 pad_08[0x4];
-    /* c */ s32 mUnk_0c;
-};
 
 struct Unk02010a20Z {
     /* 0 */ s32 pad_00[2];

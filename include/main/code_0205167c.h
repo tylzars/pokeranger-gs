@@ -5,7 +5,6 @@
 
 struct Unk01ff8050B;
 struct Unk02010668;
-struct Unk0200fe58Y;
 struct Unk020114b8;
 struct Unk0204f71c;
 struct Unk0204f71cB;

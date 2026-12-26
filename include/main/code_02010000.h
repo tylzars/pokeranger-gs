@@ -13,6 +13,7 @@ struct Unk01ff8050B;
 struct Unk02010a20T;
 class CActor;
 struct Unk02010668;
+struct Unk0200da64C;
 
 #include "fx_sincos.h"
 
@@ -179,7 +180,7 @@ public:
     /* 004 */ u32 mUnk_04_1 : 1;
     /* 008 */ s32 mUnk_08;
     /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
+    /* 010 */ struct Unk0200da64C *mUnk_10;
     /* 014 */ s32 mUnk_14;
     /* 018 */ s32 mUnk_18;
     /* 01c */ struct Unk02010668 *mUnk_1c;

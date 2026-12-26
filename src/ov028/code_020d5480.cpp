@@ -33,7 +33,7 @@ static inline s32 func_ov028_020d54d8_inline(CDemoActor *a0) {
 }
 
 void CDemoActor::func_v3() {
-    s32 v1;
+    struct Unk0200da64C *v1;
     struct Unk0200fe58C_7 *v2;
     s32 v3;
     Unk0201071cF *v5;
@@ -54,7 +54,7 @@ void CDemoActor::func_v3() {
         if (v1 == 0) {
             return;
         }
-        v2 = (struct Unk0200fe58C_7 *) mUnk_1c->func_0200fe58((struct Unk0200fe58Y *) v1);
+        v2 = (struct Unk0200fe58C_7 *) mUnk_1c->func_0200fe58(v1);
         if (!v2) {
             return;
         }
