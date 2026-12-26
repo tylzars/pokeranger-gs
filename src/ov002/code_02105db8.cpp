@@ -176,9 +176,7 @@ void func_ov002_02106158(Unk020108b8 *a0, s32 a1, s32 a2, s16 a3, s16 a4) {
     a0->mUnk_804 = 0;
 }
 
-u8 data_ov002_02124798[23] = "BinaryFileLoadManage.h";
 #pragma explicit_zero_data on
-u8 data_ov002_021247b0[4] = {0, 0, 0, 0};
 #pragma explicit_zero_data reset
 
 static inline BOOL func_ov002_021061a4_inline(s32 a, s32 b, s32 c, s32 d, const struct Unk020031ac &e) {
@@ -460,8 +458,6 @@ void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     ((v5))->func_02022538(1, 0xa, 1);
 }
 
-extern u8 data_ov002_02124798[];
-extern u8 data_ov002_021247b0[];
 
 s32 func_ov002_02106970(CFieldUpper *a0, s32 a1) {
     __typeof__(data_020b61b0) &w = data_020b61b0;
@@ -488,11 +484,11 @@ s32 func_ov002_02106970(CFieldUpper *a0, s32 a1) {
             v4->func_v12();
             if (a1 != 0) {
                 v5 = v2->mUnk_08;
-                (v2)->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_021247b0);
+                (v2)->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
                 do {
                     v6 = a0->mUnk_0c;
                 } while (v6->func_v13() == 0);
-                (v2)->func_02002960(v5, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_021247b0);
+                (v2)->func_02002960(v5, "BinaryFileLoadManage.h", 0x18a, "");
                 v7 = a0->mUnk_0c;
                 v7->func_v2();
                 if (a0->mUnk_18 == 0) {
@@ -512,11 +508,11 @@ s32 func_ov002_02106970(CFieldUpper *a0, s32 a1) {
     v9->func_v4();
     if (a1 != 0) {
         v10 = v2->mUnk_08;
-        (v2)->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_021247b0);
+        (v2)->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
         do {
             v11 = a0->mUnk_0c;
         } while (v11->func_v5() == 0);
-        (v2)->func_02002960(v10, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_021247b0);
+        (v2)->func_02002960(v10, "BinaryFileLoadManage.h", 0x18a, "");
         v12 = a0->mUnk_0c;
         v12->func_v2();
         if (a0->mUnk_18 == 0) {
