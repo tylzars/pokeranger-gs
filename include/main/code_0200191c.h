@@ -136,10 +136,21 @@ public:
     void func_02001854(s32 a1);
     void func_02001798(s32 a1);
 
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
+    // Two positions, each also read one half at a time.
+    union {
+        struct UnkU16x2 mPos; /* 04 */
+        struct {
+            /* 04 */ u16 mUnk_04;
+            /* 06 */ u16 mUnk_06;
+        };
+    };
+    union {
+        struct UnkU16x2 mStartPos; /* 08 */
+        struct {
+            /* 08 */ u16 mUnk_08;
+            /* 0a */ u16 mUnk_0a;
+        };
+    };
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u8 mUnk_0e;
@@ -147,7 +158,8 @@ public:
     /* 10 */ u16 mUnk_10;
     /* 12 */ s16 mUnk_12;
     /* 14 */ s16 mUnk_14;
-    /* 16 */ u8 mUnk_16;
+    /* 16 */ u8 mUnk_16_0 : 1;
+    /* 16 */ u8 mUnk_16_1 : 1;
     /* 17 */ s8 mUnk_17;
     /* 18 */ struct UnkU16x2 mUnk_18[2][4];
     /* 38 */ s32 mUnk_38[2];

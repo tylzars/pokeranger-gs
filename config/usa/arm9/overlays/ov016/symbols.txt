@@ -33,7 +33,7 @@ _ZTS15CFieldMenuScene kind:data(byte[18]) addr:0x020d209c weak
 _ZTV15CFieldMenuScene kind:data(any) addr:0x020d20b0
 @5781 kind:data(byte[19]) addr:0x020d20f0 local
 _ZTI22CFieldMenuSuspendScene kind:data(any) addr:0x020d2104 weak
-__FUNCTION__$5354 kind:data(byte[13]) addr:0x020d2110 local
+__FUNCTION__$5369 kind:data(byte[13]) addr:0x020d2110 local
 _ZTS22CFieldMenuSuspendScene kind:data(byte[25]) addr:0x020d2120 weak
 _ZTV22CFieldMenuSuspendScene kind:data(any) addr:0x020d213c
-@5431 kind:data(byte[26]) addr:0x020d217c local
+@5446 kind:data(byte[26]) addr:0x020d217c local

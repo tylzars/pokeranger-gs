@@ -52,8 +52,8 @@ static inline void func_02001798_inline(UnkU16x2 *d) {
 }
 
 CTouchPanel::CTouchPanel() {
-    func_02001798_inline((UnkU16x2 *) &mUnk_04);
-    func_02001798_inline((UnkU16x2 *) &mUnk_08);
+    func_02001798_inline(&mPos);
+    func_02001798_inline(&mStartPos);
     mUnk_12 = 0x18;
     mUnk_14 = 4;
     func_02001798(-1);
@@ -66,16 +66,11 @@ CTouchPanel::CTouchPanel() {
             func_02001798_inline(&mUnk_18[j][i]);
         } while (++i < 4);
     } while (++j < 2);
-    mUnk_16 &= ~1;
+    mUnk_16_0 = 0;
     mUnk_17 = 0;
 }
 
 CTouchPanel::~CTouchPanel() {}
-
-struct Unk020015b8F {
-    u8 b0 : 1;
-    u8 b1 : 1;
-};
 
 void CTouchPanel::func_v2() {
     CTouchPanel *a0 = this;
@@ -90,19 +85,18 @@ void CTouchPanel::func_v2() {
     }
     v1 = a0->mUnk_0d;
     v2 = sp0.mUnk_04 & 0xff;
-    Unk020015b8F *f = (Unk020015b8F *) &a0->mUnk_16;
-    if (f->b0) {
+    if (a0->mUnk_16_0) {
         if (v2 != 0 && a0->mUnk_17 != 0) {
             if (a0->mUnk_17 > 0) {
                 a0->mUnk_17 = a0->mUnk_17 - 1;
             }
             return;
         }
-        f->b0 = 0;
+        a0->mUnk_16_0 = 0;
         a0->mUnk_17 = 0;
     }
-    if (f->b1) {
-        f->b1 = v2 != 0;
+    if (a0->mUnk_16_1) {
+        a0->mUnk_16_1 = v2 != 0;
     }
     v6 = v2 ^ v1;
     a0->mUnk_0d = v2;
@@ -174,8 +168,8 @@ void CTouchPanel::func_02001798(s32 a1) {
 }
 
 void CTouchPanel::func_02001854(s32 a1) {
-    func_02001798_inline((UnkU16x2 *) &mUnk_04);
-    func_02001798_inline((UnkU16x2 *) &mUnk_08);
+    func_02001798_inline(&mPos);
+    func_02001798_inline(&mStartPos);
     mUnk_0c = 0;
     mUnk_0d = 0;
     mUnk_0e = 0;
@@ -183,8 +177,8 @@ void CTouchPanel::func_02001854(s32 a1) {
     mUnk_10 = 0;
     mUnk_12 = 0x18;
     mUnk_14 = 4;
-    mUnk_16 = (mUnk_16 & ~1) | 1;
-    mUnk_16 |= 2;
+    mUnk_16_0 = 1;
+    mUnk_16_1 = 1;
     mUnk_17 = a1;
 }
 
