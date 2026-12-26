@@ -12,15 +12,6 @@ NNSFndList sFreeCommandList;
 
 NNSSndStrmPlayer sStrmPlayer[4];
 
-struct Unk020cfca8_7 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk020c6594 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ struct Unk020cfca8_7 *mUnk_10;
-    /* 14 */ struct Unk020cfca8_7 *mUnk_14;
-};
-
 struct Unk020c5660 {
     /* 00 */ u8 pad_00[0x30];
 };
@@ -28,7 +19,7 @@ struct Unk020c5660 {
 extern struct Unk020c5660 sCommandPool[8];
 extern u8 sDecodeBufferStorage[];
 s32 SetupStrmPlayers();
-struct Unk020cfca8_7 *OS_InitMutex();
+OSMutex *OS_InitMutex();
 s32 FS_InitFile();
 s32 InitStrm();
 s32 StartStrmThread();

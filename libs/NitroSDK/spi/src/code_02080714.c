@@ -72,7 +72,7 @@ void RTC_Init(void) {
     PXI_SetFifoRecvCallback(RTC_PXI_TAG, RtcCommonCallback);
 }
 
-s32 func_0208086c(struct Unk020811d4 *a0, s32 (*a1)(...), s32 a2) {
+s32 func_0208086c(RTCDate *a0, s32 (*a1)(...), s32 a2) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
@@ -93,7 +93,7 @@ s32 func_0208086c(struct Unk020811d4 *a0, s32 (*a1)(...), s32 a2) {
 RTCResult RTC_GetDate(RTCDate *a0) {
     s32 v1;
 
-    v1 = func_0208086c((struct Unk020811d4 *) ((void *) a0), (s32(*)(...)) func_02081034, 0);
+    v1 = func_0208086c(a0, (s32(*)(...)) func_02081034, 0);
     gClockRequest.mUnk_2c = v1;
     if (v1 == 0) {
         MicWaitBusy();
@@ -101,7 +101,7 @@ RTCResult RTC_GetDate(RTCDate *a0) {
     return gClockRequest.mUnk_2c;
 }
 
-s32 func_02080914(struct Unk020811d4 *a0, s32 (*a1)(...), s32 a2) {
+s32 func_02080914(RTCTime *a0, s32 (*a1)(...), s32 a2) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
@@ -122,7 +122,7 @@ s32 func_02080914(struct Unk020811d4 *a0, s32 (*a1)(...), s32 a2) {
 RTCResult RTC_GetTime(RTCTime *a0) {
     s32 v1;
 
-    v1 = func_02080914((struct Unk020811d4 *) ((void *) a0), (s32(*)(...)) func_02081034, 0);
+    v1 = func_02080914(a0, (s32(*)(...)) func_02081034, 0);
     gClockRequest.mUnk_2c = v1;
     if (v1 == 0) {
         MicWaitBusy();

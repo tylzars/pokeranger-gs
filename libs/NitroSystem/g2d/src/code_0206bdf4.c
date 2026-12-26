@@ -1,4 +1,5 @@
 #include "code_0206bdf4.h"
+#include "code_0206bbd8.h"
 #include "main/oam_entry.h"
 #include "types.h"
 #include "count_leading_zeros.h"
@@ -13,11 +14,6 @@
 #include "screen_data_unpack.h"
 
 struct OamEntry;
-
-struct Unk0209ca20 {
-    /* 0 */ u8 mWidthShift;
-    /* 1 */ u8 mHeightShift;
-};
 
 extern const struct Unk0209ca20 gObjSizes[4][4];
 
@@ -66,7 +62,7 @@ s32 NNS_G2dArrangeOBJ1D(struct OamEntry *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32
         v9 = 2;
     }
     v14 = 0;
-    v16 = OBJSizeToShape((struct Unk0206aef0 *) v2);
+    v16 = OBJSizeToShape(v2);
     v10 = a1 >> v5;
     v15 = a2 >> v6;
     v11 = (v9 << v5 << v6) >> a7;

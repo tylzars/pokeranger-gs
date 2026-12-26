@@ -6,17 +6,6 @@
 #include "code_02085854.h"
 #include "ov027/code_020d57fc.h"
 
-struct Unkov027_020d5e0cB_3 {
-    /* 000 */ u8 pad_00[0x40];
-    /* 040 */ u8 mUnk_40[0x2e4];
-    /* 324 */ s32 mUnk_324;
-    /* 328 */ s32 mUnk_328;
-    /* 32c */ u8 pad_32c[0x4];
-    /* 330 */ s32 mUnk_330;
-    /* 334 */ s32 mUnk_334;
-    /* 338 */ s32 (*mUnk_338)();
-};
-
 s32 func_ov027_020d641c(void) {
     s32 v1;
 

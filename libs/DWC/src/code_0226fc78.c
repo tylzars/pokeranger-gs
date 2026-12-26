@@ -170,15 +170,6 @@ void DWC_Auth_GetResult(s32 *result) {
     }
 }
 
-struct Unk020cfca8_6 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk020c6594 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ struct Unk020cfca8_6 *mUnk_10;
-    /* 14 */ struct Unk020cfca8_6 *mUnk_14;
-};
-
 struct Unkov004_022705fcB_2 {
     /* 0000 */ u8 pad_00[0x1000];
     /* 1000 */ u8 mUnk_1000[0x4];
@@ -206,7 +197,7 @@ struct Unkov004_022705fcB_2 {
     /* 1318 */ u8 mUnk_1318[0x6c];
     /* 1384 */ s32 mUnk_1384;
     /* 1388 */ u8 pad_1388[0x50];
-    /* 13d8 */ struct Unk020cfca8_6 mUnk_13d8;
+    /* 13d8 */ OSMutex mUnk_13d8;
     /* 13f0 */ s32 mUnk_13f0;
 };
 

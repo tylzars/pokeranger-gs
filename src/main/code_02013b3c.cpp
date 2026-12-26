@@ -996,15 +996,15 @@ s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct UnkS32x2 *p2) {
     if (a2->mUnk_10 != 0) {
         MTX_RotZ43_(spc, a2->mUnk_08, a2->mUnk_0c);
         v3 = (MtxFx43 *) mUnk_b8;
-        func_02070fdc((struct Unk02070fdcZ *) v3, (struct Unk02070fdcZ *) v3, 0x80000, 0x60000, 0);
+        func_02070fdc((MtxFx43 *) v3, (MtxFx43 *) v3, 0x80000, 0x60000, 0);
         v4 = (MtxFx43 *) mUnk_b8;
         func_020714b8((const MtxFx43 *) spc, v4, v4);
         v5 = (MtxFx43 *) mUnk_b8;
-        func_02070fdc((struct Unk02070fdcZ *) v5, (struct Unk02070fdcZ *) v5, -((rp.x >> 0xc) % mUnk_e8 + 0x80 << 0xc),
+        func_02070fdc((MtxFx43 *) v5, (MtxFx43 *) v5, -((rp.x >> 0xc) % mUnk_e8 + 0x80 << 0xc),
                       -((rp.y >> 0xc) % mUnk_ea + 0x60 << 0xc), a1 + 1);
     } else {
         v6 = (MtxFx43 *) mUnk_b8;
-        func_02070fdc((struct Unk02070fdcZ *) v6, (struct Unk02070fdcZ *) v6, -((rp.x >> 0xc) % mUnk_e8 << 0xc),
+        func_02070fdc((MtxFx43 *) v6, (MtxFx43 *) v6, -((rp.x >> 0xc) % mUnk_e8 << 0xc),
                       -((rp.y >> 0xc) % mUnk_ea << 0xc), a1 + 1);
     }
     v7 = (MtxFx43 *) mUnk_b8;

@@ -135,7 +135,7 @@ void CCommuScene::ReleaseResource() {
     CCommuFieldUpper *v1;
 
     func_02001e44((s32) &gEventFlags, (s32) func_0200de38);
-    func_020775d8((struct Unk020c6594_11 *) &data_020b9a00, 0);
+    func_020775d8((OSThread *) &data_020b9a00, 0);
     data_020bcf0c.func_0204b814();
     v1 = data_020b99f4;
     if (v1) {

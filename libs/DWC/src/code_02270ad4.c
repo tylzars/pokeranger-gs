@@ -46,19 +46,6 @@ struct Unkov004_02274288 {
     /* 12 */ u8 mUnk_12[0x4];
 };
 
-struct Unkov004_02270ad4Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unkov004_02270ad4Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 pad_0c[1];
-};
-
 s32 FillAuthPostData(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *a1) {
     s32 v5;
     u8 *v3;
@@ -72,8 +59,8 @@ s32 FillAuthPostData(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *a1)
     void *v12;
     u16 sp14;
     u8 sp16[6];
-    struct Unkov004_02270ad4Y sp28;
-    struct Unkov004_02270ad4Z sp1c;
+    RTCDate sp28;
+    RTCTime sp1c;
     OSOwnerInfo sp38;
 
     MI_CpuFill8(a0, 0, 0x94);
@@ -110,11 +97,11 @@ s32 FillAuthPostData(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *a1)
     OS_SNPrintf(a0->mUnk_2c, 3, (u8 *) "%02x", sp38.language);
     ((struct Unkov004_022f2d06_23 * (*) ()) MI_CpuCopy8)(sp38.nickName, a0->mUnk_7e, 0x14);
     OS_SNPrintf(a0->mUnk_2f, 5, (u8 *) "%02x%02x", sp38.birthMonth, sp38.birthDay);
-    if (GetDateAndTime((struct Unk020811d4 *) &sp28, (struct Unk02080a74 *) &sp1c) != 0) {
+    if (GetDateAndTime(&sp28, &sp1c) != 0) {
         return 0;
     }
-    OS_SNPrintf(a0->mUnk_34, 0xd, (u8 *) "%02d%02d%02d%02d%02d%02d", sp28.mUnk_00, sp28.mUnk_04, sp28.mUnk_08,
-                sp1c.mUnk_00, sp1c.mUnk_04, sp1c.mUnk_08);
+    OS_SNPrintf(a0->mUnk_34, 0xd, (u8 *) "%02d%02d%02d%02d%02d%02d", sp28.year, sp28.month, sp28.day,
+                sp1c.mHour, sp1c.mMinute, sp1c.mSecond);
     v7 = OS_DisableInterrupts();
     v8 = WCM_GetApMacAddress();
     DC_InvalidateRange(v8, 6);
@@ -198,27 +185,18 @@ struct Unkov004_022722fc {
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unk020cfca8_4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk020c6594 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ struct Unk020cfca8_4 *mUnk_10;
-    /* 14 */ struct Unk020cfca8_4 *mUnk_14;
-};
-
 struct Unkov004_022708c4 {
     /* 0000 */ u8 pad_00[0x1f8];
     /* 01f8 */ struct Unkov004_02271938 mUnk_1f8;
     /* 1a08 */ struct Unkov004_02271c74 mUnk_1a08;
-    /* 1a18 */ struct Unk020cfca8_4 mUnk_1a18;
+    /* 1a18 */ OSMutex mUnk_1a18;
     /* 1a30 */ s32 mUnk_1a30;
     /* 1a34 */ s32 mUnk_1a34;
     /* 1a38 */ struct Unkov004_022722fc mUnk_1a38[32];
     /* 1b38 */ u8 mUnk_1b38[0x6c];
     /* 1ba4 */ s32 mUnk_1ba4;
     /* 1ba8 */ u8 pad_1ba8[0x50];
-    /* 1bf8 */ struct Unk020cfca8_4 mUnk_1bf8;
+    /* 1bf8 */ OSMutex mUnk_1bf8;
     /* 1c10 */ s32 mUnk_1c10;
 };
 

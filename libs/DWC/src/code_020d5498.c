@@ -7,10 +7,6 @@ s32 func_ov027_020d5498(void) {
     return 0x20;
 }
 
-struct Unkov027_020d56fc_2 {
-    /* 00 */ u8 pad_00[0x46];
-};
-
 struct Unkov027_020d54a0Z_2 {
     /* 00 */ s32 pad_00[4];
     /* 10 */ u8 mUnk_10;

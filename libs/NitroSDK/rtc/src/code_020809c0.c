@@ -9,7 +9,7 @@
 #include "rtc.h"
 #include "code_020781a8.h"
 
-s32 func_020809c0(struct Unk020811d4 *a0, struct Unk02080a74 *a1, s32 (*a2)(...), s32 a3) {
+s32 func_020809c0(RTCDate *a0, RTCTime *a1, s32 (*a2)(...), s32 a3) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
@@ -28,7 +28,7 @@ s32 func_020809c0(struct Unk020811d4 *a0, struct Unk02080a74 *a1, s32 (*a2)(...)
     return SendReadDateTimeCommand() != 0 ? 0 : 3;
 }
 
-s32 GetDateAndTime(struct Unk020811d4 *a0, struct Unk02080a74 *a1) {
+s32 GetDateAndTime(RTCDate *a0, RTCTime *a1) {
     s32 v1;
 
     v1 = func_020809c0(a0, a1, (s32(*)(...)) func_02081034, 0);

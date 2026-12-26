@@ -76,18 +76,7 @@ extern struct Unkov004_022736a4D *gSvcLocWork;
 }
 #endif
 
-struct Unkov004_02273d24Z;
 struct Unkov004_02273f6c;
-struct Unkov004_02273f6cZ;
-struct Unkov004_022740f4;
-struct Unkov004_02272354;
-
-struct Unkov004_02273d24Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x41];
-    /* 45 */ u8 mUnk_45[0x4];
-};
-
 struct Unkov004_02273f6c {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
@@ -95,19 +84,3 @@ struct Unkov004_02273f6c {
     /* 03 */ u8 mUnk_03;
 };
 
-struct Unkov004_02273f6cZ {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 pad_03[0x1];
-};
-
-struct Unkov004_022740f4 {
-    /* 00 */ s8 mUnk_00[4];
-};
-
-struct Unkov004_02272354 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-};

@@ -39,8 +39,6 @@ struct Unkov004_022ef354_2;
 struct Unkov004_0226f1b0E;
 struct Unkov004_0226f1b0F;
 struct Unkov004_0226f680;
-struct Unkov004_022b01f8B_2;
-
 struct Unk02067e0c_3 {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
@@ -125,16 +123,6 @@ struct Unkov004_0226f680 {
     /* 6b */ u8 mUnk_6b;
     /* 6c */ u8 mUnk_6c;
     /* 6d */ u8 pad_6d[0xb];
-};
-
-struct Unkov004_022b01f8B_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 (*mUnk_0c)();
-    /* 10 */ s32 (*mUnk_10)();
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
 };
 
 // The buffers the found access point is copied to.

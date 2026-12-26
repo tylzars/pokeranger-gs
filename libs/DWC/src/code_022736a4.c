@@ -66,7 +66,7 @@ s32 ParseServerDate(char *a0) {
         a0[19] != ':' || a0[22] != ':' || a0[25] != ' ') {
         goto fail;
     }
-    if ((RTCResult) GetDateAndTime((struct Unk020811d4 *) &v3, (struct Unk02080a74 *) &v2) != 0) {
+    if ((RTCResult) GetDateAndTime(&v3, &v2) != 0) {
         goto fail;
     }
     v4 = RTC_ConvertDateTimeToSecond(&v3, &v2);

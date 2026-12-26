@@ -8,11 +8,6 @@
 #include "code_02079c48.h"
 #include "code_0206abf8.h"
 
-struct Unk0206aef0 {
-    /* 00 */ u8 mWidthShift;
-    /* 01 */ u8 mHeightShift;
-};
-
 struct Unk0209ca40 {
     /* 00 */ s32 mShape[4];
 };
@@ -92,7 +87,7 @@ s32 GetCharIndex1D(u32 a0, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     }
 }
 
-s32 OBJSizeToShape(const struct Unk0206aef0 *pSize) {
+s32 OBJSizeToShape(const struct Unk0209ca20 *pSize) {
     return gObjShapes[pSize->mHeightShift].mShape[pSize->mWidthShift];
 }
 

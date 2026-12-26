@@ -676,12 +676,12 @@ s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct UnkS32x2 *a2) {
     MTX_Identity43_(mUnk_d130);
     if (p2->mUnk_10 != 0) {
         MTX_RotZ43_(spc, p2->mUnk_08, p2->mUnk_0c);
-        func_02070fdc((struct Unk02070fdcZ *) mUnk_d130, (struct Unk02070fdcZ *) mUnk_d130, 0x80000, 0x60000, 0);
+        func_02070fdc((MtxFx43 *) mUnk_d130, (MtxFx43 *) mUnk_d130, 0x80000, 0x60000, 0);
         func_020714b8((const MtxFx43 *) spc, (const MtxFx43 *) mUnk_d130, (MtxFx43 *) mUnk_d130);
-        func_02070fdc((struct Unk02070fdcZ *) mUnk_d130, (struct Unk02070fdcZ *) mUnk_d130,
+        func_02070fdc((MtxFx43 *) mUnk_d130, (MtxFx43 *) mUnk_d130,
                       -((rp.x >> 0xc) % 0x140 + 0x80 << 0xc), -((rp.y >> 0xc) % 0x200 + 0x60 << 0xc), a1 + 1);
     } else {
-        func_02070fdc((struct Unk02070fdcZ *) mUnk_d130, (struct Unk02070fdcZ *) mUnk_d130,
+        func_02070fdc((MtxFx43 *) mUnk_d130, (MtxFx43 *) mUnk_d130,
                       -((rp.x >> 0xc) % 0x140 << 0xc), -((rp.y >> 0xc) % 0x200 << 0xc), a1 + 1);
     }
     MTX_ScaleApply43((const MtxFx43 *) mUnk_d130, (MtxFx43 *) mUnk_d130, 0x1000000, 0x1000000, 0x1000);
