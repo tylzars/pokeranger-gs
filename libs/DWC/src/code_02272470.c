@@ -17,8 +17,6 @@ char data_ov004_022b0710[] = "FREE DWCnetcheck->body_302";
 s32 DWC_Auth_Base64Decode(const s8 *a0, u32 a1, char *a2, u32 a3);
 s32 strcmp(const char *a0, const char *a1);
 int strncmp(const char *left, const char *right, u32 count);
-extern char data_ov004_022b049c[];
-extern char data_ov004_022b04cc[];
 char *strstr(const char *a0, const char *a1);
 
 u32 DWC_Netcheck_Create(DWCNetcheckParam *a0) {

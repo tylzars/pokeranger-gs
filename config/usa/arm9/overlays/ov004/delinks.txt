@@ -210,7 +210,7 @@ libs/DWC/src/code_02270ad4.c:
 // provisional: file name and boundaries
 libs/DWC/src/code_022710d0.c:
     .text       start:0x022710d0 end:0x02272470
-    .data       start:0x022b0580 end:0x022b0590
+    .data       start:0x022b0428 end:0x022b06b4
 
 // provisional: file name and boundaries
 libs/DWC/src/code_02272470.c:

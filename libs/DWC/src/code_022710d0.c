@@ -17,7 +17,6 @@
 #include "code_02273d24.h"
 #include "code_02271be0.h"
 
-char data_ov004_022b049c[] = "\r\n\r\n";
 char *strstr(const char *a0, const char *a1);
 void *memmove(void *dst, const void *src, u32 count);
 s32 GrowHttpBuffer(struct Http *a0, struct HttpBuffer *a1, s32 a2);
@@ -53,7 +52,6 @@ u32 DWCi_Http_CPSCallback(u32 a0, struct HttpsState *a1, s32 a2);
 void CPS_SocFlush(void);
 const u8 *CPS_SocRead(s32 *a0);
 s32 CPS_SocGetLength(void);
-char data_ov004_022b04cc[] = "\r\n";
 u32 CPS_Resolve(const char *name);
 extern s32 gHttpIgnoreCa;
 s32 DWCi_Http_SetHostinfo(struct Http *a0, const char *a1);
@@ -461,8 +459,6 @@ struct Unkov004_02273f6c_2 {
     /* 03 */ u8 mUnk_03;
 };
 
-extern u8 data_ov004_022b0580[];
-extern u8 data_ov004_022b0584[];
 
 struct Unk02271ad4 {
     /* 00 */ char *mUnk_00;
@@ -470,8 +466,6 @@ struct Unk02271ad4 {
     /* 08 */ char *mUnk_08;
 };
 
-u8 data_ov004_022b0580[4] = "%s=";
-u8 data_ov004_022b0584[5] = "&%s=";
 
 // non-matching: regs
 s32 DWC_Http_Add_PostBase64Item(struct Http *http, char *name, const void *data, s32 dataSize) {
@@ -542,8 +536,6 @@ void ReleaseHttp(struct Http *a0);
 s32 DWC_Auth_Base64Decode(const s8 *a0, u32 a1, char *a2, u32 a3);
 s32 strcmp(const char *a0, const char *a1);
 int strncmp(const char *left, const char *right, u32 count);
-extern char data_ov004_022b049c[];
-extern char data_ov004_022b04cc[];
 char *strstr(const char *a0, const char *a1);
 
 u32 InitHttpBuffer(struct Http *a0, struct HttpBuffer *a1, s32 a2) {
@@ -689,7 +681,7 @@ s32 DWC_Http_ParseResult(struct Http *a0, s32 a1) {
     v9.mCount = 0;
     MI_CpuFill8(a0->mLabelValues, 0, sizeof(a0->mLabelValues));
     v1 = a0->mReceiveBuffer.mStart;
-    v2 = strstr(v1, data_ov004_022b049c);
+    v2 = strstr(v1, "\r\n\r\n");
     if (v2 == NULL) {
         return 0;
     }
@@ -708,7 +700,7 @@ s32 DWC_Http_ParseResult(struct Http *a0, s32 a1) {
     if (a1 == 1 || strncmp(v3 + 1, "200", 3) != 0) {
         return 1;
     }
-    v4 = strstr(v3 + 5, data_ov004_022b04cc);
+    v4 = strstr(v3 + 5, "\r\n");
     if (v4 == NULL) {
         return 0;
     }
@@ -721,7 +713,7 @@ s32 DWC_Http_ParseResult(struct Http *a0, s32 a1) {
         c2 = *v5;
         *v5 = 0;
         v6 = v5 + 2;
-        v7 = strstr(v6, data_ov004_022b04cc);
+        v7 = strstr(v6, "\r\n");
         if (v7 == NULL) {
             *v5 = c2;
             break;
@@ -748,7 +740,7 @@ s32 DWC_Http_ParseResult(struct Http *a0, s32 a1) {
         v11 = v10 + 1;
         v7 = strstr(v11, "&");
         if (v7 == NULL) {
-            v7 = strstr(v11, data_ov004_022b04cc);
+            v7 = strstr(v11, "\r\n");
         }
         if (v7 != NULL) {
             c3 = *v7;
