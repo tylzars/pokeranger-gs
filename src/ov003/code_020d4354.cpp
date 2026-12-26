@@ -99,12 +99,6 @@ extern "C" s32 _ZN15CCapturePokemonD1Ev(...);
 
 u8 data_ov003_0211e514[4];
 
-CCaptureActorDataManage::~CCaptureActorDataManage() {}
-
-CCaptureBeforeEventActorDataManage::~CCaptureBeforeEventActorDataManage() {}
-
-CCapturePokemonSkillActorDataManage::~CCapturePokemonSkillActorDataManage() {}
-
 void func_ov003_020d43e4(struct UnkS32x2 *a0, s32 a1, s32 a2, s32 a3) {
     if (a3 >= 1) {
         OS_Terminate();
