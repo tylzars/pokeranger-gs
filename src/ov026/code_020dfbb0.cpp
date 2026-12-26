@@ -124,7 +124,7 @@ void CMultiPlayQuestFailureScene::func_ov026_020dfdc0(s32 a1) {
     }
 }
 
-void Unkov026_020dfdd8::func_ov026_020dfdd8(s32 a1) {
+void CMultiPlayQuestFailureScene::func_ov026_020dfdd8(s32 a1) {
     s32 v1;
     s32 v2;
 

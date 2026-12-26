@@ -27,7 +27,6 @@ struct Unk0200f448;
 struct Unk0200f478;
 struct Unk0200fe58C;
 struct Unk020aa7d4;
-struct Unkov026_020dc350;
 
 struct Unk0200e3c0Z {
     /* 0 */ s32 pad_00[2];
@@ -119,16 +118,6 @@ public:
     void func_0200e398();
 
     /* 4 */ CScene *mUnk_04;
-};
-
-struct Unkov026_020dc350 {
-    /* 0000 */ struct Unk01ff8050B *mUnk_00;
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ s32 mUnk_08;
-    /* 000c */ s32 mUnk_0c;
-    /* 0010 */ u8 pad_10[0x2404];
-    /* 2414 */ s32 mUnk_2414;
-    /* 2418 */ s32 mUnk_2418;
 };
 
 extern struct Unk0200e3c0Z data_020b4d88;

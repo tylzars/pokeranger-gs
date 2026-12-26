@@ -130,14 +130,14 @@ void CMultiPlayQuestStartScene::ReleaseResource() {
     func_v23();
 }
 
-void Unkov026_020dce70::func_ov026_020dce70(s32 a1) {
+void CMultiPlayQuestStartScene::func_ov026_020dce70(s32 a1) {
     mUnk_23cc = a1;
     if (a1 < 0) {
         mUnk_23cc = 1;
     }
 }
 
-void Unkov026_020dce88::func_ov026_020dce88(s32 a1) {
+void CMultiPlayQuestStartScene::func_ov026_020dce88(s32 a1) {
     s32 v1;
     s32 v2;
 
@@ -151,11 +151,11 @@ void Unkov026_020dce88::func_ov026_020dce88(s32 a1) {
     mUnk_23d0 = v1;
 }
 
-void Unkov026_020dcec8Y::func_ov026_020dcec8(struct Unkov026_020dcec8X a1) {
-    mUnk_240c = a1.mUnk_00;
+void CMultiPlayQuestStartScene::func_ov026_020dcec8(struct Unkov026_020d201c a1) {
+    mUnk_240c.mUnk_00 = a1.mUnk_00;
 }
 
-void Unkov026_020dcee8::func_ov026_020dcee8(s32 a1, s32 a2, s32 a3) {
+void CMultiPlayQuestStartScene::func_ov026_020dcee8(s32 a1, s32 a2, s32 a3) {
     mUnk_2420 = a1;
     if ((u32) (a1 & 0xff) >= 7) {
         mUnk_2420 = 0;

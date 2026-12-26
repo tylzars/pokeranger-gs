@@ -108,7 +108,7 @@ CMultiPlayQuestResultScene::CMultiPlayQuestResultScene()
 
 CMultiPlayQuestResultScene::~CMultiPlayQuestResultScene() {}
 
-void Unkov026_020e0f3c::func_ov026_020e0f3c(s32 a1, s32 a2) {
+void CMultiPlayQuestResultScene::func_ov026_020e0f3c(s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
 
@@ -120,7 +120,7 @@ void Unkov026_020e0f3c::func_ov026_020e0f3c(s32 a1, s32 a2) {
         }
     }
     mUnk_23c8 = v1;
-    mUnk_2484.func_ov026_020de3ac(a2);
+    ((Unkov026_020de3ac *) &mUnk_2484)->func_ov026_020de3ac(a2);
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e0f8c(struct Unkov026_020d201c a1) {

@@ -449,6 +449,7 @@ struct UnkStruct_020dc1ecB : public Unkov026_020d20e0Z {
 class CMultiPlayQuestSelectMemberScene : public CMultiPlayQuestSelectScene {
 public:
     CMultiPlayQuestSelectMemberScene();
+    void func_ov026_020dc3b0(s32 a1);
     virtual ~CMultiPlayQuestSelectMemberScene();
     virtual s32 func_v13();
     virtual void func_v21();
@@ -525,6 +526,10 @@ struct UnkStruct_020dfbb0B : public Unkov026_020d201c {
 class CMultiPlayQuestStartScene : public CMultiPlayTransmissionMenuScene {
 public:
     CMultiPlayQuestStartScene();
+    void func_ov026_020dce70(s32 a1);
+    void func_ov026_020dce88(s32 a1);
+    void func_ov026_020dcec8(struct Unkov026_020d201c a1);
+    void func_ov026_020dcee8(s32 a1, s32 a2, s32 a3);
     void func_ov026_020ddc28(s32 a1);
     void func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s32 a4);
     virtual ~CMultiPlayQuestStartScene();
@@ -657,6 +662,7 @@ public:
 class CMultiPlayQuestFailureScene : public CMultiPlayMenuScene {
 public:
     CMultiPlayQuestFailureScene();
+    void func_ov026_020dfdd8(s32 a1);
     void func_ov026_020e0330();
     void func_ov026_020e0d40(s32 a1);
     virtual ~CMultiPlayQuestFailureScene();
@@ -698,6 +704,7 @@ public:
 class CMultiPlayQuestResultScene : public CMultiPlayMenuScene {
 public:
     CMultiPlayQuestResultScene();
+    void func_ov026_020e0f3c(s32 a1, s32 a2);
     void func_ov026_020de274(struct Unk0201620cY *a1, s32 a2);
     void func_ov026_020de3ec();
     s32 func_ov026_020de4c0();

@@ -7,7 +7,6 @@ struct Unk02003040B;
 struct Unk0200bb78;
 struct Unk0200da64C;
 struct Unk0200fe58C;
-struct Unkov026_020dc350;
 
 struct Unk0200f448 {
     /* 0 */ s32 mUnk_00;

@@ -8,6 +8,7 @@
 #include "main/code_02044308.h"
 
 class CMultiPlayQuestFailureScene;
+class CMultiPlayQuestStartScene;
 class CMultiPlayQuestResultScene;
 class CMultiPlayTradeScene;
 
@@ -45,7 +46,7 @@ public:
     void func_02046b28();
     void func_02046c64();
     void func_02046cc4();
-    void func_02046dac(CScene *a1);
+    void func_02046dac(CMultiPlayQuestStartScene *a1);
     void func_02046e7c(CMultiPlayQuestFailureScene *a1);
     void func_02046f1c(CMultiPlayQuestResultScene *a1);
     s32 func_02047264(CMultiPlayTradeScene *a1);

@@ -126,12 +126,12 @@ void CMultiPlayQuestSelectMemberScene::func_v24() {
     CMultiPlayQuestSelectScene::func_v24();
 }
 
-void func_ov026_020dc350(struct Unkov026_020dc350 *a0) {
+void func_ov026_020dc350(class CMultiPlayQuestSelectMemberScene *a0) {
     a0->mUnk_2414 = 1;
     a0->mUnk_2418 = 0;
 }
 
-void func_ov026_020dc368(struct Unkov026_020d20e0Z *a0, struct Unkov026_020dc368Z *a1) {
+void func_ov026_020dc368(struct Unkov026_020d20e0Z *a0, class CMultiPlayQuestSelectMemberScene *a1) {
     func_ov026_020d20cc(a0);
     if (func_ov026_020d22b8(a1->mUnk_2420) <= 0) {
         return;
@@ -139,7 +139,7 @@ void func_ov026_020dc368(struct Unkov026_020d20e0Z *a0, struct Unkov026_020dc368
     func_ov026_020d2118(a0, func_ov026_020d22f0(a1->mUnk_2420, a1->mUnk_23c8));
 }
 
-void Unkov026_020dc3b0Z::func_ov026_020dc3b0(s32 a1) {
+void CMultiPlayQuestSelectMemberScene::func_ov026_020dc3b0(s32 a1) {
     if (((CMultiPlayMenuScene *) this)->func_02062524() != 0) {
         return;
     }
@@ -208,7 +208,7 @@ void CMultiPlayQuestSelectMemberScene::func_v36() {
     CCommuDataManager *v2;
     struct Unkov026_020d20e0Z b0;
 
-    func_ov026_020dc368(&b0, (struct Unkov026_020dc368Z *) this);
+    func_ov026_020dc368(&b0, this);
     v1 = mUnk_2398->func_0200918c(0x10000f4, b0.mUnk_01);
     v2 = data_020b99f8;
     if (v2 == 0) {

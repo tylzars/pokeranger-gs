@@ -5,6 +5,5 @@
 
 struct Unk01ff8050B;
 class CCommuDataManager;
-struct Unkov026_020dc350;
 
 s32 func_020463cc(void);

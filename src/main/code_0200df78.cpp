@@ -191,14 +191,14 @@ void CSceneManage::func_0200e348() {
 }
 
 void CSceneManage::func_0200e370(s32 a1) {
-    struct Unkov026_020dc350 *v1;
+    CScene *v1;
     s32 v2;
 
-    v1 = (struct Unkov026_020dc350 *) mUnk_04;
+    v1 = mUnk_04;
     if (!v1 || (v2 = v1->mUnk_08) == 0) {
         return;
     }
-    v1->mUnk_00->mUnk_1c(v1);
+    (*(struct Unk01ff8050B **) v1)->mUnk_1c(v1);
 }
 
 void CSceneManage::func_0200e398() {
