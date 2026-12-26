@@ -8,7 +8,6 @@
 
 class CCaptureScene;
 
-struct Unkov003_020d02dc;
 struct Unk01ff8050B;
 struct Unk0200bb78B;
 struct Unk020a2368;
@@ -246,5 +245,4 @@ extern u8 data_ov003_0211ddf0[];
 
 extern class CCaptureContext data_ov003_0211e244;
 
-void func_ov003_020d0304(struct Unkov003_020d02dc *a0);
 class CCapturePokemonManage *func_ov003_020d0b9c(void);

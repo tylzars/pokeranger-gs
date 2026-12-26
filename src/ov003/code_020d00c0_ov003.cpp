@@ -91,19 +91,10 @@ void CCaptureScene::func_ov003_020d01a4() {
     func_02009e60(sp20);
 }
 
-struct Unkov003_020d02dc {
-    /* 00 */ struct Unkov003_020d02dcB *mUnk_00;
-    /* 04 */ u8 pad_04[0x10];
-    /* 14 */ CCaptureState *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unkov003_020d02dcB;
-
 void CCaptureScene::LoadResource() {
     func_ov003_020d00c0();
     func_v14();
-    func_ov003_020d0304(((Unkov003_020d02dc *) this));
+    func_ov003_020d0304();
 }
 
 struct Unkov003_02122498B;
@@ -112,7 +103,7 @@ extern u8 data_ov003_0211a78c[];
 extern struct Unkov003_02122498B *data_ov003_02122498;
 extern struct Unkov003_02122498B *data_ov003_0212250c;
 
-void func_ov003_020d0304(Unkov003_020d02dc *a0) {
+void CCaptureScene::func_ov003_020d0304() {
     CCaptureContext *v1;
     CCaptureContext *v2;
     CCaptureContext *v3;
@@ -122,30 +113,30 @@ void func_ov003_020d0304(Unkov003_020d02dc *a0) {
 
     data_020aa2d4->func_02002960(0, "CaptureScene.cpp", 0xef, (const char *) data_ov003_0211a78c);
     v1 = data_ov003_0211dde0;
-    v1->Init((struct Unk01ff8050B **) a0);
+    v1->Init((struct Unk01ff8050B **) this);
     v2 = data_ov003_0211dde0;
     if (v2->mUnk_4f == 0) {
         if ((v2->mUnk_2d & 1) == 0) {
-            a0->mUnk_14 = (CCaptureState *) &data_ov003_02122498;
+            mUnk_14 = (CCaptureState *) &data_ov003_02122498;
             ((CCaptureState *) &data_ov003_02122498)->Init(data_ov003_0211dde0);
             v5 = data_ov003_0211dde0;
             v5->mUnk_0c = v5->mUnk_10;
             v5->mUnk_10 = 8;
         } else {
-            a0->mUnk_14 = (CCaptureState *) &data_ov003_0212250c;
+            mUnk_14 = (CCaptureState *) &data_ov003_0212250c;
             ((CCaptureState *) &data_ov003_0212250c)->Init(data_ov003_0211dde0);
             v6 = data_ov003_0211dde0;
             v6->mUnk_0c = v6->mUnk_10;
             v6->mUnk_10 = 1;
         }
     } else if (v2->func_ov003_020d40fc() == 0) {
-        a0->mUnk_14 = (CCaptureState *) &data_ov003_0212250c;
+        mUnk_14 = (CCaptureState *) &data_ov003_0212250c;
         ((CCaptureState *) &data_ov003_0212250c)->Init(data_ov003_0211dde0);
         v3 = data_ov003_0211dde0;
         v3->mUnk_0c = v3->mUnk_10;
         v3->mUnk_10 = 1;
     } else {
-        a0->mUnk_14 = (CCaptureState *) &data_ov003_0212250c;
+        mUnk_14 = (CCaptureState *) &data_ov003_0212250c;
         ((CCaptureState *) &data_ov003_0212250c)->Init(data_ov003_0211dde0);
         v4 = data_ov003_0211dde0;
         v4->mUnk_0c = v4->mUnk_10;

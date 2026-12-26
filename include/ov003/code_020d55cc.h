@@ -116,7 +116,7 @@ public:
     /* 24a8 */ s32 mUnk_24a8;
     /* 24ac */ s32 mUnk_24ac;
     /* 24b0 */ s32 mUnk_24b0;
-    /* 24b4 */ u8 pad_24b4[0x4];
+    /* 24b4 */ s32 mUnk_24b4;
     /* 24b8 */ s32 mUnk_24b8;
     /* 24bc */ s32 mUnk_24bc;
     /* 24c0 */ u16 mUnk_24c0[4];

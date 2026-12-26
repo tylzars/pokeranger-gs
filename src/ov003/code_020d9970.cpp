@@ -255,15 +255,7 @@ void CCaptureUpperPartyScreen::func_v4() {
     mUnk_24e4 = 0;
 }
 
-struct Unkov003_020da29c {
-    /* 0000 */ u8 pad_00[0x8];
-    /* 0008 */ UnkStruct_ov003_020d9b80 mUnk_08;
-    /* 015c */ u8 mUnk_15c[0x2388];
-    /* 24e4 */ s32 mUnk_24e4;
-};
-
 s32 CCaptureUpperPartyScreen::func_v5() {
-    struct Unkov003_020da29c *a0 = (Unkov003_020da29c *) this;
     UnkStruct_ov003_020d9b80 *v1;
 
     v1 = &mUnk_08;
