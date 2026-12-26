@@ -25,14 +25,13 @@ struct Unk0200bb78;
 struct Unk02010668;
 struct Unk020114d4;
 struct Unk02012934;
-struct Unk02012e70;
 struct Unk020161dc;
 struct Unk02017d5c;
 struct Unk02017d5cD;
 struct Unk02017d5cE;
 struct Unk02018574;
 struct Unk0203fdd8;
-struct Unk020400b0;
+class CMapPlacementDataLayerActor;
 struct Unk0204f2c4;
 struct Unk020a1e78;
 struct Unk020bd31c;
@@ -107,18 +106,6 @@ struct Unk02012934 {
     /* 83c */ u8 pad_83c[0x24];
     /* 860 */ s32 mUnk_860;
     /* 864 */ u8 pad_864[0x3794];
-};
-
-struct Unk02012e70 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 *mUnk_14;
-    /* 18 */ s32 *mUnk_18;
-    /* 1c */ s32 *mUnk_1c;
-    /* 20 */ s32 *mUnk_20;
 };
 
 struct Unk02017d5cD {
@@ -283,7 +270,7 @@ struct Unk02018574 {
 
 struct Unk0203fdd8 {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unk020400b0 **mUnk_04;
+    /* 4 */ class CMapPlacementDataLayerActor **mUnk_04;
     /* 8 */ s32 mUnk_08;
 };
 

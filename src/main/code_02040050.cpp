@@ -25,10 +25,10 @@ s32 CMapPlacementDataLayerObject::func_v3(u8 *a1) {
     return func_0203f5b8(a1, data_0209c38c, 0xb);
 }
 
-struct Unk02040068B *func_02040068(struct Unk02040068 *a0, s32 a1) {
+struct Unk020400f8B *func_02040068(class CMapPlacementDataLayerActor *a0, s32 a1) {
     s32 v2;
-    struct Unk02040068B *v4;
-    struct Unk02040068B *v3;
+    struct Unk020400f8B *v4;
+    struct Unk020400f8B *v3;
     s32 v1;
 
     v1 = a0->mUnk_04;
@@ -47,7 +47,7 @@ struct Unk02040068B *func_02040068(struct Unk02040068 *a0, s32 a1) {
     return 0;
 }
 
-struct Unk020400b0B *func_020400b0(struct Unk020400b0 *a0, s32 a1) {
+struct Unk020400f8B *func_020400b0(class CMapPlacementDataLayerActor *a0, s32 a1) {
     for (s32 i = 0; i < a0->mUnk_04; i++) {
         if (a1 == a0->mUnk_08[i].mUnk_0e) {
             return &a0->mUnk_08[i];
@@ -179,8 +179,8 @@ void CMapPlacementDataLayerRunawayPoint::func_020403d0(s32 a1, s32 a2) {
     v1[a1].mUnk_00[a2] = 0;
 }
 
-void func_020403f8(struct Unk020400b0 *a0, s32 a1, s32 a2, s16 *a3, s16 *a4) {
-    struct Unk020400b0B *v1;
+void func_020403f8(class CMapPlacementDataLayerActor *a0, s32 a1, s32 a2, s16 *a3, s16 *a4) {
+    struct Unk020400f8B *v1;
     s32 v3;
     struct Unk020403f8Y b0;
 

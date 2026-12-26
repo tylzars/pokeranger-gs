@@ -744,7 +744,7 @@ void *CCommuContext::func_v14(s32 a1) {
     }
 }
 
-struct Unk02040068;
+CMapPlacementDataLayerActor;
 
 struct Unkov002_0210ec20D {
     void func_ov002_0210ec20_inline(s32 a, s32 b) {
@@ -820,7 +820,7 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
             if (r == NULL) {
                 continue;
             }
-            struct UnkS16x2 *u = (struct UnkS16x2 *) func_02040068((struct Unk02040068 *) l, i);
+            struct UnkS16x2 *u = (struct UnkS16x2 *) func_02040068((CMapPlacementDataLayerActor *) l, i);
             if (u == NULL) {
                 continue;
             }

@@ -1059,15 +1059,15 @@ void CFieldContext::func_v9(Unk0203f4a8 *a1) {
 
 const s32 data_ov002_0211f9f0[4] = {0x41a, -1, 0x41b, 0x416};
 
-static inline BOOL func_ov002_020d6408_inline(struct Unk020d6408E *a, s32 b) {
+static inline BOOL func_ov002_020d6408_inline(CMapPlacementDataLayerActor *a, s32 b) {
     return a->mUnk_08 != NULL && b < a->mUnk_04;
 }
 
-static inline struct Unk020d6408H *func_ov002_020d6408_inline2(struct Unk020d6408E *a, s32 b) {
+static inline struct Unk020400f8B *func_ov002_020d6408_inline2(CMapPlacementDataLayerActor *a, s32 b) {
     return func_ov002_020d6408_inline(a, b) ? &a->mUnk_08[b] : NULL;
 }
 
-static inline struct Unk020d6408H *func_ov002_020d6408_inline12(struct Unk020d6408E *a, s32 b) {
+static inline struct Unk020400f8B *func_ov002_020d6408_inline12(CMapPlacementDataLayerActor *a, s32 b) {
     if (a->mUnk_08 != NULL && b < a->mUnk_04) {
         return &a->mUnk_08[b];
     }
@@ -1163,12 +1163,12 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     v.mUnk_00 = x1;
     v.mUnk_04 = y1;
     if (a->mUnk_59 >= 0 && a->mUnk_59 < 9) {
-        struct Unk020d6408E *l = (struct Unk020d6408E *) mUnk_1f74.func_0203fdd8(5);
+        CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mUnk_1f74.func_0203fdd8(5);
         BOOL f = FALSE;
 
         if (l != NULL) {
             for (s32 i1 = 0; i1 < l->mUnk_04; i1++) {
-                struct Unk020d6408H *e = func_ov002_020d6408_inline12(l, i1);
+                struct Unk020400f8B *e = func_ov002_020d6408_inline12(l, i1);
                 if (e != NULL && e->mUnk_0e == a->mUnk_59) {
                     v.mUnk_00 += e->mUnk_00 << 12;
                     v.mUnk_04 += e->mUnk_02 << 12;
@@ -1258,12 +1258,12 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     h = &mUnk_1e6c;
     {
         CFieldTargetObjectManage *o = func_ov002_020d6408_inline13(this);
-        struct Unk020d6408E *l = (struct Unk020d6408E *) mUnk_1f74.func_0203fdd8(3);
+        CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mUnk_1f74.func_0203fdd8(3);
 
         if (l != NULL) {
             o->mUnk_14 = a->mUnk_48;
             for (s32 i = 0; i < l->mUnk_04; i++) {
-                struct Unk020d6408H *e = func_ov002_020d6408_inline2(l, i);
+                struct Unk020400f8B *e = func_ov002_020d6408_inline2(l, i);
                 Unk0205f2b4 *d = data_020bd3a4.func_0205f2b4(e->mUnk_06);
                 struct Unk02010668 *r;
                 CFieldTargetObject *p;
@@ -1321,11 +1321,11 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     {
         struct CFieldActorManage *o = func_ov002_020d6408_inline14(this);
         struct Unk020d6408M *q = a->mUnk_40;
-        struct Unk020d6408E *l = (struct Unk020d6408E *) mUnk_1f74.func_0203fdd8(1);
+        CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mUnk_1f74.func_0203fdd8(1);
 
         if (l != NULL) {
             for (s32 i = 0; i < l->mUnk_04; i++) {
-                struct Unk020d6408H *e = func_ov002_020d6408_inline2(l, i);
+                struct Unk020400f8B *e = func_ov002_020d6408_inline2(l, i);
                 Unk0205f25c *d = data_020bd37c.func_0205f25c(e->mUnk_06);
                 CFieldWildPokemon *p = (CFieldWildPokemon *) o->func_02012934(func_v34(), 1);
                 struct Unk02010668 *r;
@@ -1557,7 +1557,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     }
     {
         struct CFieldActorManage *o = func_ov002_020d6408_inline15(this);
-        struct Unk020d6408E *l = (struct Unk020d6408E *) mUnk_1f74.func_0203fdd8(2);
+        CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mUnk_1f74.func_0203fdd8(2);
 
         if (l != NULL && o != NULL) {
             s32 g = 3;
@@ -1568,7 +1568,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                 f |= 0x1f8;
             }
             for (s32 i = 0; i < l->mUnk_04; i++) {
-                struct Unk020d6408H *e = func_ov002_020d6408_inline2(l, i);
+                struct Unk020400f8B *e = func_ov002_020d6408_inline2(l, i);
                 struct Unk02010668 *r;
                 CFieldNpc *p;
                 s32 x = 0x4cc;

@@ -861,23 +861,23 @@ CActor *CActorManage::func_02012e2c(s32 a1) {
     return 0;
 }
 
-s32 func_02012e70(struct Unk02012e70 *a0, class CActorEffect *a1) {
+s32 func_02012e70(CActorManage *a0, class CActorEffect *a1) {
     u32 v2;
-    s32 v91;
+    CActor *v91;
 
     if (a1 == 0) {
         return -1;
     }
     for (v2 = 0; v2 < a0->mUnk_04; v2++) {
         v91 = a0->mUnk_08[v2];
-        if (v91 == (s32) a1) {
+        if (v91 == a1) {
             return v2;
         }
     }
     return -1;
 }
 
-s32 func_02012eb4(struct Unk02012eb4 *a0, void *a1) {
+s32 func_02012eb4(CActorManage *a0, void *a1) {
     u32 i;
 
     if (a0->mUnk_08 && a1) {

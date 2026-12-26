@@ -381,7 +381,7 @@ void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
         if (v6 != 0) {
             v6->func_0204c1e4();
         }
-        if (v5 != 0 && (v7 = (struct UnkS16x2 *) func_02040068((struct Unk02040068 *) v2, 0))) {
+        if (v5 != 0 && (v7 = (struct UnkS16x2 *) func_02040068((CMapPlacementDataLayerActor *) v2, 0))) {
             v8 = (UnkStruct_021100d8 *) (void *) mUnk_237c->func_02012934(0, 1);
             v8->mUnk_7f4 = 2;
             v8->func_v9(v7->mUnk_00 << 0xc, v7->mUnk_02 << 0xc);

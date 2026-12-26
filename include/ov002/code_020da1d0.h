@@ -54,7 +54,6 @@ inline CFieldContext::~CFieldContext() {
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020d3a54.h"
 
-struct Unk02012e70;
 
 struct Unk020daeacA {
     /* 00 */ u8 pad_00[0x8];

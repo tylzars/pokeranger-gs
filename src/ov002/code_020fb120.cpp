@@ -1356,7 +1356,7 @@ s32 CFieldWildPokemon::func_ov002_020fd5d4(s32 a) {
                     mUnk_1020 = 0;
                     break;
                 }
-                struct Unk020400b0 *c = (struct Unk020400b0 *) b->mUnk_1f74.func_0203fdd8(6);
+                CMapPlacementDataLayerActor *c = (CMapPlacementDataLayerActor *) b->mUnk_1f74.func_0203fdd8(6);
                 s32 d = mUnk_bd2;
                 if (c != NULL && c->mUnk_04 > 0) {
                     if (d < 0) {
@@ -1367,14 +1367,14 @@ s32 CFieldWildPokemon::func_ov002_020fd5d4(s32 a) {
                             s32 s;
 
                             for (s = 0; s < 2; s++) {
-                                struct Unk020400b0B *t = func_020400b0(c, s);
+                                struct Unk020400f8B *t = func_020400b0(c, s);
                                 func_ov002_020fd5d4_inline6(&p[s], t->mUnk_00 << 12, t->mUnk_02 << 12);
                                 q[s] = func_02003108(p[s].mUnk_00 - func_v11()->mUnk_00,
                                                      p[s].mUnk_04 - func_v11()->mUnk_04);
                                 r[s] = s;
                             }
                             for (s = 2; s < c->mUnk_04; s++) {
-                                struct Unk020400b0B *t = func_020400b0(c, s);
+                                struct Unk020400f8B *t = func_020400b0(c, s);
                                 struct Unk020031ac u;
                                 func_ov002_020fd5d4_inline6(&u, t->mUnk_00 << 12, t->mUnk_02 << 12);
                                 s32 v = func_02003108(u.mUnk_00 - func_v11()->mUnk_00, u.mUnk_04 - func_v11()->mUnk_04);
@@ -1399,9 +1399,9 @@ s32 CFieldWildPokemon::func_ov002_020fd5d4(s32 a) {
                             d = 0;
                         }
                     } else {
-                        struct Unk020400b0B *g[4];
+                        struct Unk020400f8B *g[4];
                         s32 f[4];
-                        struct Unk020400b0B *e = func_020400b0(c, d);
+                        struct Unk020400f8B *e = func_020400b0(c, d);
                         s32 h = 0;
                         if (e->mUnk_10 != 0xffff) {
                             f[h] = e->mUnk_10;
@@ -1425,7 +1425,7 @@ s32 CFieldWildPokemon::func_ov002_020fd5d4(s32 a) {
                         }
                         s32 p = -0x3e8000;
                         for (s32 q = 0; q < h; q++) {
-                            struct Unk020400b0B *r = g[q];
+                            struct Unk020400f8B *r = g[q];
                             if (r != NULL) {
                                 s32 s = func_02003108((r->mUnk_00 << 12) - k->func_v11()->mUnk_00,
                                                       (r->mUnk_02 << 12) - k->func_v11()->mUnk_04);
@@ -1448,18 +1448,18 @@ s32 CFieldWildPokemon::func_ov002_020fd5d4(s32 a) {
             break;
         }
         case 6: {
-            struct Unk020400b0 *c = (struct Unk020400b0 *) b->mUnk_1f74.func_0203fdd8(6);
+            CMapPlacementDataLayerActor *c = (CMapPlacementDataLayerActor *) b->mUnk_1f74.func_0203fdd8(6);
             s32 d = mUnk_bd2;
             if (c != NULL && c->mUnk_04 > 0) {
                 if (d < 0) {
                     if (c->mUnk_04 >= 2) {
-                        struct Unk020400b0B *i = func_020400b0(c, 0);
+                        struct Unk020400f8B *i = func_020400b0(c, 0);
                         struct Unk020031ac n;
                         func_ov002_020fd5d4_inline6(&n, i->mUnk_00 << 12, i->mUnk_02 << 12);
                         s32 j = func_02003108(n.mUnk_00 - func_v11()->mUnk_00, n.mUnk_04 - func_v11()->mUnk_04);
                         d = 0;
                         for (s32 k = 1; k < c->mUnk_04; k++) {
-                            struct Unk020400b0B *l = func_020400b0(c, k);
+                            struct Unk020400f8B *l = func_020400b0(c, k);
                             struct Unk020031ac o;
                             func_ov002_020fd5d4_inline6(&o, l->mUnk_00 << 12, l->mUnk_02 << 12);
                             s32 m = func_02003108(o.mUnk_00 - func_v11()->mUnk_00, o.mUnk_04 - func_v11()->mUnk_04);
@@ -1473,7 +1473,7 @@ s32 CFieldWildPokemon::func_ov002_020fd5d4(s32 a) {
                     }
                 } else {
                     s32 f[4];
-                    struct Unk020400b0B *e = func_020400b0(c, d);
+                    struct Unk020400f8B *e = func_020400b0(c, d);
                     s32 h = 0;
                     if (e->mUnk_10 != 0xffff) {
                         f[h] = e->mUnk_10;

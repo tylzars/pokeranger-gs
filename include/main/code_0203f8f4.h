@@ -6,10 +6,6 @@
 #include "main/code_0203ed84.h"
 #include "main/code_0203f3b8.h"
 
-struct Unk02040068;
-struct Unk02040068B;
-struct Unk020400b0;
-struct Unk020400b0B;
 struct Unk020403f8Y;
 struct Unk020401acB;
 class CMapPlacementDataLayerRunawayPoint;
@@ -17,41 +13,6 @@ class CMapPlacementDataLayerRunawayPoint;
 struct Unk020031ac;
 struct Unk020401acB {
     /* 00 */ s32 mUnk_00[9];
-};
-
-struct Unk02040068 {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ struct Unk02040068B *mUnk_08;
-};
-
-struct Unk02040068B {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ u8 pad_04[0xa];
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u8 pad_10[0xe];
-};
-
-struct Unk020400b0 {
-    /* 00 */ s32 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk020400b0B *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u16 *mUnk_14;
-};
-
-struct Unk020400b0B {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ u8 pad_04[0xa];
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 pad_18[3];
 };
 
 struct Unk020403f8Y {
@@ -140,6 +101,6 @@ extern u8 data_020a4954[];
 extern u8 data_020a4958[];
 extern u8 data_020a495c[];
 
-struct Unk02040068B *func_02040068(struct Unk02040068 *a0, s32 a1);
-struct Unk020400b0B *func_020400b0(struct Unk020400b0 *a0, s32 a1);
-void func_020403f8(struct Unk020400b0 *a0, s32 a1, s32 a2, s16 *a3, s16 *a4);
+struct Unk020400f8B *func_02040068(class CMapPlacementDataLayerActor *a0, s32 a1);
+struct Unk020400f8B *func_020400b0(class CMapPlacementDataLayerActor *a0, s32 a1);
+void func_020403f8(class CMapPlacementDataLayerActor *a0, s32 a1, s32 a2, s16 *a3, s16 *a4);

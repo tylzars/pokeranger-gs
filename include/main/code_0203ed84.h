@@ -11,8 +11,8 @@ struct Unk0203f4a8;
 struct Unk020400f8B;
 
 struct Unk020400f8B {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ s16 mUnk_02;
     /* 04 */ u8 mUnk_04;
     /* 05 */ u8 mUnk_05;
     /* 06 */ u16 mUnk_06;
