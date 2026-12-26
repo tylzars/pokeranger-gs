@@ -8,8 +8,6 @@
 class IDrawableListener;
 struct Unkov023_020d7a78X;
 struct Unkov023_020d7280_2;
-struct Unkov023_020d71b0;
-struct Unkov023_020d9488_2;
 struct Unk01ff8050B;
 struct Unk0204f230;
 struct Unk020a1e78;
@@ -75,6 +73,8 @@ class CWaterPlayer : public CWaterActor {
 public:
     CWaterPlayer();
     s32 func_ov023_020d6a74();
+    void func_ov023_020d70bc();
+    void func_ov023_020d71b0();
     void func_ov023_020d6c0c();
     virtual ~CWaterPlayer() {}
     virtual void func_v2(s32 a1);
@@ -156,8 +156,6 @@ struct Unkov023_020d7668 {
     /* 30 */ s32 mUnk_30;
 };
 
-void func_ov023_020d70bc(struct Unkov023_020d9488_2 *a0);
-void func_ov023_020d71b0(struct Unkov023_020d71b0 *a0);
 void func_ov023_020d71d8(struct Unkov023_020d7144Z *a0, s32 a1, s32 a2);
 void func_ov023_020d7254(struct Unkov023_020d7254 *a0);
 void func_ov023_020d7280(struct Unkov023_020d7280_2 *a0);

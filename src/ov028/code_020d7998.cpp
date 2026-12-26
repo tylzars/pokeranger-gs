@@ -120,7 +120,7 @@ void CDemoLine::func_ov028_020d7a74(s32 a1) {
     v1 = 2;
     v2 = gGameData.func_02001d9c();
     if (v2->mUnk_0d != 0) {
-        func_ov028_020d7b08((struct Unkov028_020d7b08Y *) this, v2->mUnk_04 - 0x80 << 0xc, v2->mUnk_06 - 0x60 << 0xc);
+        func_ov028_020d7b08(v2->mUnk_04 - 0x80 << 0xc, v2->mUnk_06 - 0x60 << 0xc);
         v1 = 1;
     }
     v3 = mUnk_0c + v1;
@@ -132,17 +132,7 @@ void CDemoLine::func_ov028_020d7a74(s32 a1) {
     func_ov028_020d8350();
 }
 
-struct Unkov028_020d7b08Y {
-    /* 000 */ s32 pad_00[4];
-    /* 010 */ struct UnkS32x2 mUnk_10;
-    /* 018 */ s32 pad_18[509];
-    /* 80c */ u16 mUnk_80c[1];
-    /* 80e */ u16 mUnk_80e[1];
-    /* 810 */ u16 mUnk_810[256];
-    /* a10 */ s32 mUnk_a10;
-};
-
-void func_ov028_020d7b08(struct Unkov028_020d7b08Y *a0, s32 a1, s32 a2) {
+void CDemoLine::func_ov028_020d7b08(s32 a1, s32 a2) {
     u32 v1;
     struct UnkS32x2 *v2;
     u32 v3;
@@ -157,14 +147,14 @@ void func_ov028_020d7b08(struct Unkov028_020d7b08Y *a0, s32 a1, s32 a2) {
     s32 v12;
     u16 v13;
 
-    v1 = a0->mUnk_a10;
+    v1 = mUnk_a10;
     if (v1 >= 0x100) {
         return;
     }
-    v2 = &a0->mUnk_10;
+    v2 = mUnk_10;
     v2[v1].mUnk_00 = a1;
     v2[v1].mUnk_04 = a2;
-    v3 = a0->mUnk_a10;
+    v3 = mUnk_a10;
     if (v3 >= 1) {
         v4 = v3 - 1;
         __typeof__(v2[v4]) *r6e = &v2[v4];
@@ -174,29 +164,29 @@ void func_ov028_020d7b08(struct Unkov028_020d7b08Y *a0, s32 a1, s32 a2) {
             return;
         }
         v8 = FX_Atan2Idx(v6, v5);
-        v7 = a0->mUnk_a10;
+        v7 = mUnk_a10;
         if (v7 >= 2) {
-            v9 = (s16) (v8 - a0->mUnk_80c[v7]);
+            v9 = (s16) (v8 - (mUnk_810 - 2)[v7]);
             if (v9 < 0) {
                 v9 = -v9;
             }
             if (v9 < 0x71c) {
-                v10 = &a0->mUnk_10;
+                v10 = mUnk_10;
                 v11 = v7 - 1;
                 v10[v11].mUnk_00 = a1;
                 v10[v11].mUnk_04 = a2;
-                v12 = a0->mUnk_a10 - 2;
-                a0->mUnk_80c[a0->mUnk_a10] = FX_Atan2Idx(a2 - v10[v12].mUnk_04, a1 - v10[v12].mUnk_00);
+                v12 = mUnk_a10 - 2;
+                (mUnk_810 - 2)[mUnk_a10] = FX_Atan2Idx(a2 - v10[v12].mUnk_04, a1 - v10[v12].mUnk_00);
                 return;
             }
         }
         v13 = v8;
-        a0->mUnk_80e[v7] = v13;
-        a0->mUnk_810[a0->mUnk_a10] = v13;
-        a0->mUnk_a10 = a0->mUnk_a10 + 1;
+        (mUnk_810 - 1)[v7] = v13;
+        mUnk_810[mUnk_a10] = v13;
+        mUnk_a10 = mUnk_a10 + 1;
         return;
     }
-    a0->mUnk_a10 = v3 + 1;
+    mUnk_a10 = v3 + 1;
 }
 
 void CDemoLine::func_ov028_020d7c40() {

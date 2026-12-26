@@ -8,7 +8,6 @@
 class CDemoContext;
 class IDrawableListener;
 class CDemoLargeBmpMap;
-struct Unkov028_020d7b08Y;
 struct Unk02003040B;
 class CDemoLine;
 class CDemoLargeBmpMap;
@@ -38,6 +37,7 @@ public:
     CDemoLine();
     void func_ov028_020d79e8();
     void func_ov028_020d7a74(s32 a1);
+    void func_ov028_020d7b08(s32 a1, s32 a2);
     void func_ov028_020d7c40();
     void func_ov028_020d82c8();
     void func_ov028_020d8350();
@@ -136,4 +136,3 @@ void func_ov028_020d78e0(s32 a0, s8 *a1);
 void func_ov028_020d7910(s32 a0, s8 *a1);
 void func_ov028_020d7938(s32 a0, s8 *a1);
 s32 func_ov028_020d795c(struct Unkov028_020d795c *a0);
-void func_ov028_020d7b08(struct Unkov028_020d7b08Y *a0, s32 a1, s32 a2);
