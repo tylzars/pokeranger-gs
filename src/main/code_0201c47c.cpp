@@ -271,7 +271,6 @@ void UnkStruct_0201c520::func_0201cec8() {
     }
 }
 
-UnkStruct_0201c520 data_020b4da4;
 
 static inline void func_0201cfa4_se(UnkStruct_020b617c *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     UnkStruct_020b617c *p = a0;
@@ -650,6 +649,8 @@ void func_0201dad8(s32 obj) {
     func_0201de40(a0, 0, 0x1b, 0x20, 2, 0, 0x15);
     func_0201de40(a0, 0, 0x1f, 0x20, 1, 0, 0x17);
 }
+
+UnkStruct_0201c520 data_020b4da4;
 
 void func_0201dcc0(UnkStruct_0201c520 *a0) {
     s32 v2;
