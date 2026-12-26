@@ -3,42 +3,37 @@
 #include "types.h"
 #include "multiboot_communication.h"
 #include "code_02085794.h"
+#include "main/code_02067d74.h"
 
-struct Unk020d0c84 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 pad_02[0x2];
-    /* 004 */ u8 mUnk_04[0x100];
-};
-
-struct Unk020d0848B {
+// The download of the data that a parent sends in its beacons, in chunks of 0x68 bytes.
+struct BeaconDownload {
     /* 0000 */ u8 pad_0000[0xf00];
-    /* 0f00 */ u8 mUnk_f00[0xc0];
-    /* 0fc0 */ ScanParam mUnk_fc0;
-    /* 0fe0 */ char mUnk_fe0[0x68];
-    /* 1048 */ s32 mUnk_1048;
-    /* 104c */ struct Unk020d0c84 mUnk_104c;
-    /* 1150 */ s32 mUnk_1150;
-    /* 1154 */ s32 mUnk_1154;
-    /* 1158 */ u16 mUnk_1158;
-    /* 115a */ u16 mUnk_115a;
-    /* 115c */ u16 mUnk_115c;
-    /* 115e */ u16 mUnk_115e;
-    /* 1160 */ u32 mUnk_1160;
-    /* 1164 */ u32 mUnk_1164;
-    /* 1168 */ s32 mUnk_1168;
-    /* 116c */ s32 mUnk_116c;
-    /* 1170 */ u8 mUnk_1170[6];
-    /* 1176 */ u16 mUnk_1176;
-    /* 1178 */ u8 *mUnk_1178;
-    /* 117c */ void (*mUnk_117c)(s32 a0);
-    /* 1180 */ u8 mUnk_1180[1];
+    /* 0f00 */ u8 mBeaconBuffer[0xc0];
+    /* 0fc0 */ ScanParam mScanParam;
+    /* 0fe0 */ char mInfoChunk[0x68];
+    /* 1048 */ s32 mHasInfoChunk;
+    /* 104c */ struct Rc4ByteState mRc4State;
+    /* 1150 */ s32 mState;
+    /* 1154 */ s32 mErrorCode;
+    /* 1158 */ u16 mReceiveState;
+    /* 115a */ u16 mChecksum;
+    /* 115c */ u16 mChunkCount;
+    /* 115e */ u16 mReceivedChunkCount;
+    /* 1160 */ u32 mDataSize;
+    /* 1164 */ u32 mMismatchCount;
+    /* 1168 */ s32 mChunkIndex;
+    /* 116c */ s32 mLinkLevel;
+    /* 1170 */ u8 mParentMacAddress[6];
+    /* 1176 */ u16 mChannelCursor;
+    /* 1178 */ u8 *mDataBuffer;
+    /* 117c */ void (*mEventCallback)(s32 event);
+    /* 1180 */ u8 mChunkReceived[1];
 };
 
-struct Unk020d0164 {
-    /* 0 */ void (*mUnk_00)(const char *a0, ...);
-    /* 4 */ struct Unk020d0848B *mUnk_04;
-    /* 8 */ s32 mUnk_08;
+struct BeaconDownloadControl {
+    /* 0 */ void (*mLog)(const char *format, ...);
+    /* 4 */ struct BeaconDownload *mBeaconDownload;
+    /* 8 */ s32 mRadioInitialized;
 };
 
 #ifdef __cplusplus

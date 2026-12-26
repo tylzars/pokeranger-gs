@@ -1,20 +1,20 @@
 #include "code_020d00c0.h"
 
-extern struct Unk020d0164 data_ov027_020eac80;
+extern struct BeaconDownloadControl data_ov027_020eac80;
 
 void func_ov027_020d00c0(s32 a0) {
-    if (data_ov027_020eac80.mUnk_00 != NULL) {
-        data_ov027_020eac80.mUnk_00("%s -> ", data_ov027_020ea954[data_ov027_020eac80.mUnk_04->mUnk_1150]);
+    if (data_ov027_020eac80.mLog != NULL) {
+        data_ov027_020eac80.mLog("%s -> ", data_ov027_020ea954[data_ov027_020eac80.mBeaconDownload->mState]);
     }
-    data_ov027_020eac80.mUnk_04->mUnk_1150 = a0;
-    if (data_ov027_020eac80.mUnk_00 != NULL) {
-        data_ov027_020eac80.mUnk_00("%s\n", data_ov027_020ea954[data_ov027_020eac80.mUnk_04->mUnk_1150]);
+    data_ov027_020eac80.mBeaconDownload->mState = a0;
+    if (data_ov027_020eac80.mLog != NULL) {
+        data_ov027_020eac80.mLog("%s\n", data_ov027_020ea954[data_ov027_020eac80.mBeaconDownload->mState]);
     }
 }
 
 void func_ov027_020d0140(s32 a0) {
-    if ((u32) (data_ov027_020eac80.mUnk_04->mUnk_1150 - 9) > 1) {
-        data_ov027_020eac80.mUnk_04->mUnk_1154 = a0;
+    if ((u32) (data_ov027_020eac80.mBeaconDownload->mState - 9) > 1) {
+        data_ov027_020eac80.mBeaconDownload->mErrorCode = a0;
     }
 }
 

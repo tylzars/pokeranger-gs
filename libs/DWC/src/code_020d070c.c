@@ -4,7 +4,7 @@
 #include "code_020858dc.h"
 
 s32 func_ov027_020d0818(void);
-extern struct Unk020d0164 data_ov027_020eac80;
+extern struct BeaconDownloadControl data_ov027_020eac80;
 void func_ov027_020d00c0(s32 a0);
 void func_ov027_020d05fc(struct WirelessMessage *a0);
 s32 func_ov027_020d0164(void);
@@ -26,19 +26,19 @@ void func_ov027_020d070c(struct WirelessMessage *a0) {
         return;
     }
     func_ov027_020d00c0(1);
-    data_ov027_020eac80.mUnk_08 = 1;
+    data_ov027_020eac80.mRadioInitialized = 1;
     func_ov027_020d0164();
 }
 
 s32 func_ov027_020d0770(void) {
-    if (data_ov027_020eac80.mUnk_04->mUnk_1150 != 1) {
+    if (data_ov027_020eac80.mBeaconDownload->mState != 1) {
         OS_Terminate();
     }
     func_ov027_020d00c0(3);
     if (WM_End(func_ov027_020d05fc) != 2) {
         func_ov027_020d00c0(9);
-        if (data_ov027_020eac80.mUnk_04->mUnk_117c != NULL) {
-            data_ov027_020eac80.mUnk_04->mUnk_117c(4);
+        if (data_ov027_020eac80.mBeaconDownload->mEventCallback != NULL) {
+            data_ov027_020eac80.mBeaconDownload->mEventCallback(4);
         }
         return 0;
     }
@@ -46,7 +46,7 @@ s32 func_ov027_020d0770(void) {
 }
 
 s32 func_ov027_020d07e8(void) {
-    if (data_ov027_020eac80.mUnk_04->mUnk_1150 == 1) {
+    if (data_ov027_020eac80.mBeaconDownload->mState == 1) {
         return func_ov027_020d0770();
     }
     return func_ov027_020d0818();
