@@ -198,7 +198,7 @@ void CCaptureStylerChargePoint::func_v3(IDrawableListener *a1) {
     if (!a1) {
         return;
     }
-    ((UnkVirtuals *) a1)->func_v0();
+    a1->func_v0();
 }
 
 void func_ov003_020e6d94(CCaptureDeltaChargePoint *a0) {

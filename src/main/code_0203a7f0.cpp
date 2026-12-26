@@ -80,7 +80,7 @@ void CEnvEffectEventSign::func_v7(struct Unk02033348B *a1) {
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
     mUnk_74 = mUnk_f8->mUnk_06;
-    ((UnkVirtuals *) this)->func_v5(p1->mUnk_74);
+    func_v5(p1->mUnk_74);
     func_02029624(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c((struct Unk02032e1c *) this, (struct Unk02030ad0 *) p1->mUnk_10);
     func_020305c4(mUnk_fc, &mUnk_124);
@@ -89,7 +89,7 @@ void CEnvEffectEventSign::func_v7(struct Unk02033348B *a1) {
     mUnk_f4 = 0;
     func_02029290(1);
     mUnk_a8.mUnk_14 = 0x30;
-    ((UnkVirtuals *) this)->func_v27(0);
+    func_v27(0);
 }
 
 void CEnvEffectEventSign::func_v8(u32 a1) {

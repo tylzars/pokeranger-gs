@@ -159,7 +159,7 @@ s32 CStaffrollScene::func_ov003_02118a6c(CStaffrollContext *a1, s32 a2) {
         v7 = mUnk_10;
         if (v6 != v7) {
             if (v7) {
-                ((UnkVirtuals *) v7)->func_v5(a1);
+                v7->func_v5(a1);
             }
             mUnk_10 = v6;
             a1->mUnk_e40 = v5;

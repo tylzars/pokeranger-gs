@@ -315,7 +315,7 @@ void CFieldActor::func_v2(s32 a1) {
         } else {
             ((CActorIcon *) &mUnk_1d8)->func_0204f2c4(0, 0, 0x20000);
         }
-        ((UnkVirtuals *) &mUnk_1d8)->func_v0(a1);
+        mUnk_1d8.func_v0(a1);
     }
     if (mUnk_5e0.mUnk_04_0) {
         Unk020031acB v4 = func_v2_inline(*func_v11(), *(Unk020031ac *) ((u8 *) this + 0x44));
@@ -363,17 +363,17 @@ void CFieldActor::func_v2(s32 a1) {
                 v5.mUnk_04 += ((s16 *) v7)[1] << 4;
             }
         }
-        ((UnkVirtuals *) mUnk_5b0[i])->func_v10(&v5);
-        v6->mUnk_22fc.func_ov002_020db2ac((UnkStruct_02051784 *) mUnk_5b0[i], 1);
+        mUnk_5b0[i]->func_v10(&v5);
+        func_ov002_020db2ac((struct Unk02012e70 *) &v6->mUnk_22fc, (s32) mUnk_5b0[i], 1);
         switch (mUnk_5d0[i]) {
             case 1:
                 if (func_ov002_020d9e58((CFieldContext *) v6, *(struct UnkS32x2 *) &v5)) {
                     if (!func_v2_inline4((CActorEffect *) mUnk_5b0[i])) {
-                        ((UnkVirtuals *) mUnk_5b0[i])->func_v22(v9, -1, 0);
+                        mUnk_5b0[i]->func_v22(v9, -1, 0);
                     }
                 } else {
                     if (func_v2_inline4((CActorEffect *) mUnk_5b0[i])) {
-                        ((UnkVirtuals *) mUnk_5b0[i])->func_v23(0);
+                        mUnk_5b0[i]->func_v23(0);
                     }
                 }
                 break;
