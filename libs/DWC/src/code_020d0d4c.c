@@ -8,7 +8,7 @@ s32 func_ov027_020d0d4c(void) {
 
 struct CommandDispatcher *func_020010ec();
 
-void func_ov027_020d0d58(struct CommandHandler *a0, s32 a1, s32 a2) {
+void func_ov027_020d0d58(const struct CommandHandler *a0, s32 a1, s32 a2) {
     struct CommandDispatcher **v1;
     s32 v2;
 

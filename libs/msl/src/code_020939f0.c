@@ -79,7 +79,7 @@ UnwindEntry *FindRecordCoveringAddress(UnwindEntry *a, s32 b, u32 c) {
     return 0;
 }
 
-void FindExceptionRecordForAddress(u32 a0, struct Unk020954ac *a1) {
+void FindExceptionRecordForAddress(u32 a0, UnwindInfo *a1) {
     UnwindEntry *p;
     u8 *q;
     u32 c;
@@ -88,9 +88,9 @@ void FindExceptionRecordForAddress(u32 a0, struct Unk020954ac *a1) {
     s32 e0;
     s32 e1;
     s32 e2;
-    struct UnwindInfo *v1;
+    UnwindInfo *v1;
 
-    v1 = (struct UnwindInfo *) a1;
+    v1 = a1;
     v1->mFrameHeader = 0;
     v1->mAction = 0;
     if (__FindExceptionTable(v1, a0) == 0) {

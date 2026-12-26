@@ -20,7 +20,7 @@ s32 StepUnwindWalk(UnwindWalk *a0) {
         if (v1 == 0 || (*v1 & 0x80)) {
             FindExceptionRecordForAddress(
                 RestoreFrameRegistersFromStack(&a0->mState, (UnwindInfo *) a0, v1),
-                (struct Unk020954ac *) a0);
+                (UnwindInfo *) a0);
             if (a0->mInfo.mFrameHeader == 0) {
                 return 0xff;
             }

@@ -29,7 +29,7 @@ void DispatchThrow(ThrowState *a0) {
     struct CatchAction b4;
     u32 b0;
 
-    FindExceptionRecordForAddress(a0->mReturnAddress, (struct Unk020954ac *) &b16);
+    FindExceptionRecordForAddress(a0->mReturnAddress, &b16);
     if (b16.mFrameHeader == NULL) {
         CallTerminateHandler();
     }

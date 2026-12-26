@@ -791,7 +791,7 @@ static inline u16 send_tcp_inline(u16 a0) {
 }
 
 void send_tcp(const u8 *data, u32 length, CPSSoc *socket, u32 flag, u16 urgent) {
-    u8 *v1;
+    TcpHeader *v1;
     u32 v2;
     u32 v3;
     u16 v4;
@@ -801,36 +801,36 @@ void send_tcp(const u8 *data, u32 length, CPSSoc *socket, u32 flag, u16 urgent) 
         return;
     }
     if (OSi_ThreadInfo.mCurrentThread == &gTcpipThread) {
-        v1 = (data_ov004_022f316c + 0x22);
+        v1 = (TcpHeader *) (data_ov004_022f316c + 0x22);
     } else {
-        v1 = socket->mSendBuffer.mStart + 0x22;
+        v1 = (TcpHeader *) (socket->mSendBuffer.mStart + 0x22);
     }
     v2 = flag & 2 ? 0x18 : 0x14;
     v3 = v2 + length;
-    *(u16 *) (v1 - 0xc) = send_tcp_inline(CPSMyIp >> 16);
-    *(u16 *) (v1 - 0xa) = send_tcp_inline(CPSMyIp);
-    *(u16 *) (v1 - 8) = send_tcp_inline(socket->mRemoteIp >> 16);
-    *(u16 *) (v1 - 6) = send_tcp_inline(socket->mRemoteIp);
-    *(u16 *) (v1 - 4) = 0x600;
-    *(u16 *) (v1 - 2) = send_tcp_inline(v3);
-    ((TcpHeader *) v1)->mSourcePort = send_tcp_inline(socket->mLocalPort);
-    ((TcpHeader *) v1)->mDestPort = send_tcp_inline(socket->mRemotePort);
-    ((TcpHeader *) v1)->mSeqNoHigh = send_tcp_inline(socket->mSeqNo >> 16);
-    ((TcpHeader *) v1)->mSeqNoLow = send_tcp_inline(socket->mSeqNo);
-    ((TcpHeader *) v1)->mAckNoHigh = send_tcp_inline(socket->mAckNo >> 16);
-    ((TcpHeader *) v1)->mAckNoLow = send_tcp_inline(socket->mAckNo);
-    ((TcpHeader *) v1)->mDataOffset = (v2 >> 2) << 4;
-    ((TcpHeader *) v1)->mFlags = flag;
-    ((TcpHeader *) v1)->mWindow = send_tcp_inline(socket->mReceiveBuffer.mSize - socket->mReceiveBufferLength);
-    ((TcpHeader *) v1)->mChecksum = 0;
-    ((TcpHeader *) v1)->mUrgent = 0;
+    ((struct IpPseudoHeader *) v1)[-1].mSourceIpHigh = send_tcp_inline(CPSMyIp >> 16);
+    ((struct IpPseudoHeader *) v1)[-1].mSourceIpLow = send_tcp_inline(CPSMyIp);
+    ((struct IpPseudoHeader *) v1)[-1].mDestIpHigh = send_tcp_inline(socket->mRemoteIp >> 16);
+    ((struct IpPseudoHeader *) v1)[-1].mDestIpLow = send_tcp_inline(socket->mRemoteIp);
+    ((struct IpPseudoHeader *) v1)[-1].mProtocol = 0x600;
+    ((struct IpPseudoHeader *) v1)[-1].mLength = send_tcp_inline(v3);
+    v1->mSourcePort = send_tcp_inline(socket->mLocalPort);
+    v1->mDestPort = send_tcp_inline(socket->mRemotePort);
+    v1->mSeqNoHigh = send_tcp_inline(socket->mSeqNo >> 16);
+    v1->mSeqNoLow = send_tcp_inline(socket->mSeqNo);
+    v1->mAckNoHigh = send_tcp_inline(socket->mAckNo >> 16);
+    v1->mAckNoLow = send_tcp_inline(socket->mAckNo);
+    v1->mDataOffset = (v2 >> 2) << 4;
+    v1->mFlags = flag;
+    v1->mWindow = send_tcp_inline(socket->mReceiveBuffer.mSize - socket->mReceiveBufferLength);
+    v1->mChecksum = 0;
+    v1->mUrgent = 0;
     if (flag & 2) {
-        ((TcpHeader *) v1)->mMssOptionHigh = send_tcp_inline((data_ov004_022f2c7e + 0x2040000u) >> 16);
-        ((TcpHeader *) v1)->mMssOptionLow = send_tcp_inline(data_ov004_022f2c7e + 0x2040000);
+        v1->mMssOptionHigh = send_tcp_inline((data_ov004_022f2c7e + 0x2040000u) >> 16);
+        v1->mMssOptionLow = send_tcp_inline(data_ov004_022f2c7e + 0x2040000);
     }
-    v5 = calc_checksum_do(v1 - 0xc, v2 + 0xc, 0);
+    v5 = calc_checksum_do((struct IpPseudoHeader *) v1 - 1, v2 + 0xc, 0);
     v4 = invert_checksum(calc_checksum_do(data, length, v5));
-    ((TcpHeader *) v1)->mChecksum = send_tcp_inline(v4);
+    v1->mChecksum = send_tcp_inline(v4);
     send_ip(v1, v2, data, length, socket->mRemoteIp, 6);
     socket->mSeqNo += length;
     if (flag & 3) {

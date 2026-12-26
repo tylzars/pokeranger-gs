@@ -22,8 +22,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
     while (TRUE) {
         p = b->mAction;
         if (p == NULL) {
-            FindExceptionRecordForAddress(RestoreFrameRegistersFromStack(a, b, p),
-                                          (struct Unk020954ac *) b);
+            FindExceptionRecordForAddress(RestoreFrameRegistersFromStack(a, b, p), b);
             if (b->mFrameHeader == NULL) {
                 CallTerminateHandler();
             }

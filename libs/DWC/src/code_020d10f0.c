@@ -15,7 +15,7 @@ const struct CommandHandler data_ov027_020e9f7c[2] = {
     {func_ov027_020d209c, func_ov027_020d20bc, func_ov027_020d20c4}, {func_ov027_020d20d8, func_ov027_020d0fec, 0}};
 
 void func_ov027_020d10f0(s32 a0) {
-    func_ov027_020d0d58((struct CommandHandler *) data_ov027_020e9f7c, 2, a0);
+    func_ov027_020d0d58(data_ov027_020e9f7c, 2, a0);
 }
 
 void *func_020010ec(s32 a0, s32 a1);

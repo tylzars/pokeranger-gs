@@ -15,7 +15,7 @@ struct CommandHandler {
 
 // The game's command table and the context that its handlers are given.
 struct CommandDispatcher {
-    /* 00 */ struct CommandHandler *mTable;
+    /* 00 */ const struct CommandHandler *mTable;
     /* 04 */ s32 mTableCount;
     /* 08 */ s32 mContext;
     /* 0c */ u8 mReported[8];

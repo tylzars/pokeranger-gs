@@ -20,7 +20,7 @@ s32 CheckDuplicate(void) {
     u8 *v2;
     u8 v5;
 
-    v1 = (ACWORK *) data_ov004_022ef340.mWork;
+    v1 = data_ov004_022ef340.mWork;
     v2 = v1->mBssDesc[0].mBssid;
     v3 = v1->mConnectNo;
     v2 += v3 * 0xc0;
