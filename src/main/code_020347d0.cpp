@@ -152,9 +152,9 @@ void CEnvEffectSnow::func_v29() {
         w->mUnk_00 = w->mUnk_00 + w->mUnk_02;
         s32 v3 = mUnk_7c;
         if (!(v3 != 0x14 && (u32) (v3 - 0x1a) > 2)) {
-            w->mUnk_04 = ((struct Unk0209cb44_7 *) &FX_SinCosTable_)[w->mUnk_00 >> 4].mUnk_00;
+            w->mUnk_04 = FX_SinCosTable_[(w->mUnk_00 >> 4) * 2];
         } else if (v3 == 0x13) {
-            w->mUnk_04 = (s32) (((s64) ((struct Unk0209cb44_7 *) &FX_SinCosTable_)[w->mUnk_00 >> 4].mUnk_00 << 0xc) /
+            w->mUnk_04 = (s32) (((s64) FX_SinCosTable_[(w->mUnk_00 >> 4) * 2] << 0xc) /
                                 (s64) (k + 2 << 0xc));
         }
     }

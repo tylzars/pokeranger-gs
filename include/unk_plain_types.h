@@ -80,11 +80,6 @@ struct Unk0205f634 {
     /* 6 */ u16 mUnk_06;
 };
 
-struct Unk0209cb44_7 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02[1];
-};
-
 struct Unk020f4380 {
     s32 x, y, w, h;
 };
