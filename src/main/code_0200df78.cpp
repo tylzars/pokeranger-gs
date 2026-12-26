@@ -40,6 +40,8 @@
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
 
+struct Unk0200e3c0Z data_020b4d88;
+
 CSceneManage::CSceneManage() : mUnk_04(0) {}
 
 CSceneManage::~CSceneManage() {

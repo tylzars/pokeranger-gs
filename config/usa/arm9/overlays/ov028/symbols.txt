@@ -441,20 +441,20 @@ _ZTI22CDemoTextureDataManage kind:data(any) addr:0x020dd178
 _ZTV22CDemoTextureDataManage kind:data(any) addr:0x020dd180
 data_ov028_020dd188 kind:data(any) addr:0x020dd188
 _ZTS22CDemoTextureDataManage kind:data(any) addr:0x020dd190
-_ZTI28CDemoLargeBmpMapLayerObjects kind:data(any) addr:0x020dd1ac
-_ZTI16CDemoLargeBmpMap kind:data(any) addr:0x020dd1b8
-_ZTI26CDemoLargeBmpMapLayerPlane kind:data(any) addr:0x020dd1c4
-_ZTS16CDemoLargeBmpMap kind:data(any) addr:0x020dd1d0
+_ZTI28CDemoLargeBmpMapLayerObjects kind:data(any) addr:0x020dd1ac weak
+_ZTI16CDemoLargeBmpMap kind:data(any) addr:0x020dd1b8 weak
+_ZTI26CDemoLargeBmpMapLayerPlane kind:data(any) addr:0x020dd1c4 weak
+_ZTS16CDemoLargeBmpMap kind:data(any) addr:0x020dd1d0 weak
 _ZTV26CDemoLargeBmpMapLayerPlane kind:data(any) addr:0x020dd1e4
 data_ov028_020dd1ec kind:data(any) addr:0x020dd1ec
 _ZTV28CDemoLargeBmpMapLayerObjects kind:data(any) addr:0x020dd1fc
 data_ov028_020dd204 kind:data(any) addr:0x020dd204
 _ZTV16CDemoLargeBmpMap kind:data(any) addr:0x020dd214
 data_ov028_020dd21c kind:data(any) addr:0x020dd21c
-_ZTS26CDemoLargeBmpMapLayerPlane kind:data(any) addr:0x020dd22c
-_ZTS28CDemoLargeBmpMapLayerObjects kind:data(any) addr:0x020dd24c
-data_ov028_020dd26c kind:data(any) addr:0x020dd26c
-data_ov028_020dd280 kind:data(any) addr:0x020dd280
+_ZTS26CDemoLargeBmpMapLayerPlane kind:data(any) addr:0x020dd22c weak
+_ZTS28CDemoLargeBmpMapLayerObjects kind:data(any) addr:0x020dd24c weak
+@7281 kind:data(any) addr:0x020dd26c local
+@7351 kind:data(any) addr:0x020dd280 local
 _ZTS9CDemoLine kind:data(any) addr:0x020dd28c weak
 _ZTI9CDemoLine kind:data(any) addr:0x020dd298 weak
 _ZTV9CDemoLine kind:data(any) addr:0x020dd2a4

@@ -627,7 +627,7 @@ void CFieldContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
         CFieldPokemon *p;
         s32 n;
 
-        func_020418d4((struct Unkov002_02111658D *) q);
+        func_020418d4((struct Unk020418d4Y *) q);
         n = ((CFieldPokemon *) mUnk_1f28)->mUnk_85f;
         if (data_020bd32c.func_0205e3f8()) {
             n = 2;

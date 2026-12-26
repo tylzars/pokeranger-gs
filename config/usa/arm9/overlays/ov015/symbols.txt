@@ -20,12 +20,12 @@ _ZN11CQuestScene19func_ov015_020d145cEi kind:function(arm,size=0x19c) addr:0x020
 _ZN11CQuestScene19func_ov015_020d15f8Ev kind:function(arm,size=0xec) addr:0x020d15f8
 _ZN11CQuestScene19func_ov015_020d16e4Ev kind:function(arm,size=0x11c) addr:0x020d16e4
 _ZN11CQuestScene19func_ov015_020d1800Ev kind:function(arm,size=0x2c8) addr:0x020d1800
-_ZTI11CQuestScene kind:data(any) addr:0x020d1ae0
-data_ov015_020d1aec kind:data(any) addr:0x020d1aec
-_ZTS11CQuestScene kind:data(any) addr:0x020d1afc
+_ZTI11CQuestScene kind:data(any) addr:0x020d1ae0 weak
+__FUNCTION__$4104 kind:data(any) addr:0x020d1aec local
+_ZTS11CQuestScene kind:data(any) addr:0x020d1afc weak
 _ZTV11CQuestScene kind:data(any) addr:0x020d1b0c
 data_ov015_020d1b14 kind:data(any) addr:0x020d1b14
 data_ov015_020d1b4c kind:data(any) addr:0x020d1b4c
-data_ov015_020d1d3c kind:data(any) addr:0x020d1d3c
-data_ov015_020d1d4c kind:data(any) addr:0x020d1d4c
+@4559 kind:data(any) addr:0x020d1d3c local
+@4587 kind:data(any) addr:0x020d1d4c local
 data_ov015_020d1d54 kind:data(any) addr:0x020d1d54

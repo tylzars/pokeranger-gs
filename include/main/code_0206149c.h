@@ -101,7 +101,7 @@ void func_020418d4(struct Unk020418d4Y *a0);
 
 struct Unk020b797c {
     Unk020b797c() {
-        func_020418d4((struct Unkov002_02111658D *) this);
+        func_020418d4((struct Unk020418d4Y *) this);
     }
     void func_020419d0(s32 a1, s32 a2);
 

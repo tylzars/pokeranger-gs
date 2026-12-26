@@ -10487,3 +10487,7 @@ alias _ZN23CCaptureAddBrowserState19func_ov003_020fb8a8EP15CCaptureContextiP21CC
 
 alias data_ov002_02120ab0 _ZTV14CFieldContextP 8
 
+alias data_020b4d90 data_020b4d88 8
+alias data_020b4d94 data_020b4d88 12
+alias data_ov015_020d1b14 _ZTV11CQuestScene 8
+alias data_ov028_020dd21c _ZTV16CDemoLargeBmpMap 8

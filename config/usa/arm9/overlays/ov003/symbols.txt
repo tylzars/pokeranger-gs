@@ -1957,12 +1957,12 @@ _ZN17Unkov003_0211926419func_ov003_02119588Ev kind:function(arm,size=0x30) addr:
 data_ov003_021195e0 kind:data(any) addr:0x021195e0
 data_ov003_021195e8 kind:data(any) addr:0x021195e8
 data_ov003_02119628 kind:data(any) addr:0x02119628
-@8277 kind:data(any) addr:0x02119638 local
+@8322 kind:data(any) addr:0x02119638 local
 data_ov003_02119654 kind:data(any) addr:0x02119654 local
 data_ov003_0211966c kind:data(any) addr:0x0211966c
 data_ov003_02119688 kind:data(any) addr:0x02119688
-data_ov003_021196a4 kind:data(any) addr:0x021196a4
-@5486 kind:data(any) addr:0x021196c4 local
+@5951 kind:data(any) addr:0x021196a4 local
+@5933 kind:data(any) addr:0x021196c4 local
 data_ov003_021196f4 kind:data(any) addr:0x021196f4
 @5140 kind:data(any) addr:0x02119764 local
 @6005 kind:data(any) addr:0x02119770 local
@@ -2340,8 +2340,8 @@ _ZTI11CSkyContext kind:data(any) addr:0x0211c920
 data_ov003_0211c928 kind:data(any) addr:0x0211c928
 _ZTS11CSkyContext kind:data(any) addr:0x0211c934 weak
 _ZTV11CSkyContext kind:data(any) addr:0x0211c944
-@8189 kind:data(any) addr:0x0211c970 local
-@8191 kind:data(any) addr:0x0211c978 local
+@8234 kind:data(any) addr:0x0211c970 local
+@8236 kind:data(any) addr:0x0211c978 local
 _ZTI15CSkyColorFilter kind:data(any) addr:0x0211c988 weak
 _ZTS15CSkyColorFilter kind:data(any) addr:0x0211c994 weak
 _ZTV15CSkyColorFilter kind:data(any) addr:0x0211c9a8

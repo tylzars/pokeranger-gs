@@ -219,6 +219,3 @@ struct Unk0200e018_3 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ struct Unkov026_020dc350 *mUnk_04;
 };
-
-s32 *data_020b4d94;
-s32 *data_020b4d90;

@@ -634,5 +634,5 @@ _ZTS20CMultiPlayTradeScene kind:data(any) addr:0x020e6cbc weak
 _ZTV20CMultiPlayTradeScene kind:data(any) addr:0x020e6cd4
 data_ov026_020e6cdc kind:data(any) addr:0x020e6cdc
 data_ov026_020e6d60 kind:bss addr:0x020e6d60
-@5703 kind:bss addr:0x020e6d64 local
+@5748 kind:bss addr:0x020e6d64 local
 data_ov026_020e6d70 kind:bss addr:0x020e6d70

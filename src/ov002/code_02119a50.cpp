@@ -667,7 +667,7 @@ s32 func_ov002_0211a554(void) {
 }
 
 s32 func_ov002_0211a56c(void) {
-    func_020418d4((struct Unkov002_02111658D *) (&data_020b797c));
+    func_020418d4((struct Unk020418d4Y *) (&data_020b797c));
     return 0;
 }
 

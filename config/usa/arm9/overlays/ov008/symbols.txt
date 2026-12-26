@@ -37,13 +37,13 @@ _ZN13CBrowserScene19func_ov008_020d3f9cEv kind:function(arm,size=0x22c) addr:0x0
 _ZN13CBrowserScene19func_ov008_020d41c8Ev kind:function(arm,size=0xdc) addr:0x020d41c8
 data_ov008_020d42a4 kind:data(any) addr:0x020d42a4
 data_ov008_020d42cc kind:data(any) addr:0x020d42cc
-@3554 kind:data(any) addr:0x020d42f4 local
+@5181 kind:data(any) addr:0x020d42f4 local
 data_ov008_020d4320 kind:data(any) addr:0x020d4320
 data_ov008_020d4368 kind:data(any) addr:0x020d4368
 _ZTI13CBrowserScene kind:data(any) addr:0x020d43c0 weak
-__FUNCTION__$4922 kind:data(any) addr:0x020d43cc local
+__FUNCTION__$4967 kind:data(any) addr:0x020d43cc local
 _ZTS13CBrowserScene kind:data(any) addr:0x020d43dc weak
 _ZTV13CBrowserScene kind:data(any) addr:0x020d43ec
 data_ov008_020d43f4 kind:data(any) addr:0x020d43f4
-@6145 kind:data(any) addr:0x020d442c local
+@6190 kind:data(any) addr:0x020d442c local
 data_ov008_020d4440 kind:data(any) addr:0x020d4440

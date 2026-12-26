@@ -799,10 +799,10 @@ data_ov027_020eac24 kind:data(any) addr:0x020eac24
 data_ov027_020eac28 kind:data(any) addr:0x020eac28
 data_ov027_020eac30 kind:data(any) addr:0x020eac30
 data_ov027_020eac38 kind:data(any) addr:0x020eac38
-@3943 kind:data(any) addr:0x020eac3c local
-@3944 kind:data(any) addr:0x020eac44 local
-@3945 kind:data(any) addr:0x020eac58 local
-@3962 kind:data(any) addr:0x020eac74 local
+@3988 kind:data(any) addr:0x020eac3c local
+@3989 kind:data(any) addr:0x020eac44 local
+@3990 kind:data(any) addr:0x020eac58 local
+@4007 kind:data(any) addr:0x020eac74 local
 data_ov027_020eac80 kind:bss addr:0x020eac80
 data_ov027_020eac8c kind:bss addr:0x020eac8c
 data_ov027_020eac90 kind:bss addr:0x020eac90
