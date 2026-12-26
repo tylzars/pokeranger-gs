@@ -2216,11 +2216,11 @@ _ZTI25IFieldButtonInputListener kind:data(any) addr:0x02120d40
 _ZTI11CFieldState kind:data(any) addr:0x02120d48
 _ZTI17CFieldNormalState kind:data(any) addr:0x02120d50
 _ZTI21CFieldNormalStateBase kind:data(any) addr:0x02120d5c
-_ZTS11CFieldState kind:data(any) addr:0x02120d68
+_ZTS11CFieldState kind:data(byte[14]) addr:0x02120d68
 _ZTV16CFieldButtonable kind:data(any) addr:0x02120d78
 _ZTV15CFieldTouchable kind:data(any) addr:0x02120d88
-_ZTS15CFieldTouchable kind:data(any) addr:0x02120d98
-_ZTS16CFieldButtonable kind:data(any) addr:0x02120dac
+_ZTS15CFieldTouchable kind:data(byte[18]) addr:0x02120d98
+_ZTS16CFieldButtonable kind:data(byte[19]) addr:0x02120dac
 _ZTS17CFieldNormalState kind:data(any) addr:0x02120dc0
 _ZTS21CFieldNormalStateBase kind:data(any) addr:0x02120dd4
 _ZTV25IFieldButtonInputListener kind:data(any) addr:0x02120dec
@@ -2229,7 +2229,7 @@ _ZTV24IFieldTouchInputListener kind:data(any) addr:0x02120e24
 _ZTV11CFieldState kind:data(any) addr:0x02120e44
 _ZTV17CFieldNormalState kind:data(any) addr:0x02120e64
 _ZTV21CFieldNormalStateBase kind:data(any) addr:0x02120e84
-data_ov002_02120ea4 kind:data(any) addr:0x02120ea4
+@5458 kind:data(byte[14]) addr:0x02120ea4 local
 data_ov002_02120eb4 kind:data(byte[5]) addr:0x02120eb4
 _ZTI25IFieldSystemEventListener kind:data(any) addr:0x02120ebc weak
 data_ov002_02120ec4 kind:data(byte[10]) addr:0x02120ec4
