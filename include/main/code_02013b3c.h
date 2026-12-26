@@ -435,6 +435,7 @@ public:
     void func_02017c30(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     void func_02017c64(s32 a1);
     s32 func_02017cc0();
+    s32 func_02017ce0();
     void func_02017d00(s32 a1, s32 a2);
     s32 func_02017d1c();
     s32 func_02017d3c();
@@ -483,6 +484,7 @@ public:
     s32 func_02017964(s32 a1, s32 a2);
     s32 func_02017988(s32 a1, s32 a2);
     void func_020179ac(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    s32 func_02017c84();
     void func_02017c94();
     void *func_02017ca0();
     void func_02017f7c(s32 a1);

@@ -79,8 +79,8 @@ void UnkStruct_0201c520::Init(s32 a1, s32 a2, s32 a3) {
     s32 j;
 
     v2 = func_020aa2d4_inline()->mUnk_08;
-    func_02008e30((Unk02008e30 *) &data_020aa714, 1, 0, 0xe, 0x1000117);
-    func_02008e30((Unk02008e30 *) &data_020aa714, 1, 0, 0xf, 0x1000116);
+    data_020aa714.func_02008e30(1, 0, 0xe, 0x1000117);
+    data_020aa714.func_02008e30(1, 0, 0xf, 0x1000116);
     data_020aa2d4->func_02002960(v2, "MessageWindow.cpp", 0x5a, __FUNCTION__);
     v1 = &a0->mUnk_50;
     v1->func_v2(3);

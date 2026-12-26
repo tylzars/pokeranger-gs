@@ -14,7 +14,6 @@ struct Unk01ff8050B;
 struct Unk02007b08;
 struct Unk02008230B;
 struct Unk02008cdcZ;
-struct Unk02008e30;
 struct Unk02008ea4;
 struct Unk02008f0c;
 struct Unk02009354B;
@@ -37,13 +36,6 @@ struct Unk02008cdcZ {
     /* 1c */ u8 mUnk_1c[0x8];
 };
 
-struct Unk02008e30 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk02008ea4 *mUnk_18;
-};
-
 struct Unk02008ea4 {
     /* 0 */ u8 pad_00[0xc];
     /* c */ s32 mUnk_0c;
@@ -54,6 +46,8 @@ struct Unk020aa714 {
     ~Unk020aa714() {}
     void func_02008dd8(s32 a1, s32 a2);
     s32 func_02008e9c();
+    void func_02008e30(s32 a1, s32 a2, s32 a3, s32 a4);
+    void func_02008ea4(s32 a1, s32 a2, s32 a3, s32 a4);
     /* 00 */ CNCLRFile mUnk_00[2];
     /* 38 */ s32 mUnk_38;
 };
@@ -81,5 +75,3 @@ extern u8 data_020a2124[];
 s32 func_02008bc4(void);
 s32 func_02008c24(void);
 void LoadFontFile(struct Unk02008cdcZ *a0, s32 a1);
-void func_02008e30(struct Unk02008e30 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_02008ea4(struct Unk02008e30 *a0, s32 a1, s32 a2, s32 a3, s32 a4);

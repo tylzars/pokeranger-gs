@@ -51,6 +51,7 @@
 #include "main/code_0205ea50.h"
 #include "gx_inlines.h"
 #include "main/code_02062d28.h"
+#include "main/code_02008470.h"
 
 CMultiPlayQuestDictionaryScene::CMultiPlayQuestDictionaryScene()
     : CMultiPlayScrollMenuScene(0), mUnk_23c8(3), mUnk_23cc(3), mUnk_23d8(0), mUnk_23ec(0), mUnk_23f0(0), mUnk_23f4(0),
@@ -132,8 +133,8 @@ void CMultiPlayQuestDictionaryScene::func_v22() {
     v1 = new COBJText();
     mUnk_2474 = v1;
     mUnk_2474->func_v2(0xa);
-    func_02008e30((struct Unk02008e30 *) (&data_020aa714), 1, 1, 0xe, 0x1000117);
-    func_02008e30((struct Unk02008e30 *) (&data_020aa714), 1, 1, 0xf, 0x1000116);
+    data_020aa714.func_02008e30(1, 1, 0xe, 0x1000117);
+    data_020aa714.func_02008e30(1, 1, 0xf, 0x1000116);
     func_ov026_020d289c();
     func_ov026_020d29ec();
     mUnk_10.func_02016dfc(0, 0x17, 1);

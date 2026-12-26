@@ -42,7 +42,7 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
     (&mUnk_08)->func_v6();
     a1->mUnk_994.func_ov023_020d5f00();
     ((CWaterContext *) a1)->func_ov023_020d0f40(0x100010f);
-    func_02008e30((Unk02008e30 *) &data_020aa714, 0, 0, 0xf, 0x1000116);
+    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
     ((CBGText *) &mUnk_1dc)->func_02006544(1, 2, 5);
     ((CBGText *) &mUnk_1dc)->func_v2(1);
     ((CBGText *) &mUnk_1dc)->func_02006818(0, 0x20, 0xc, 0, 0xa, 1, 0, 0, 0xf, 0x1000113, 0);

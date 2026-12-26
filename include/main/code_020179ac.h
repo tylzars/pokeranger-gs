@@ -341,7 +341,6 @@ struct CMultiPlayPartnerInfo {
 class CMultiPlayPartnerSelectScene : public CMultiPlayScrollMenuScene {
 public:
     CMultiPlayPartnerSelectScene();
-    s32 func_02017c84();
     void func_ov026_020d5314();
     virtual ~CMultiPlayPartnerSelectScene();
     virtual s32 func_v2();
@@ -408,7 +407,6 @@ public:
 class CQuestScene : public CScene {
 public:
     CQuestScene();
-    s32 func_02017ce0();
     void func_ov015_020d0f8c();
     void func_ov015_020d0fc8();
     void func_ov015_020d102c(s32 a1, s32 a2);

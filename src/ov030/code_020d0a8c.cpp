@@ -81,6 +81,7 @@
 #include "ov007/code_020d0b1c.h"
 #include "ov002/code_021160d8.h"
 #include "main/code_0203e000.h"
+#include "main/code_02008470.h"
 
 CSignMemoListState data_ov030_020d5eec;
 
@@ -421,8 +422,8 @@ void CSignMemoListState::func_ov030_020d1864() {
     CBGText *v4;
 
     func_ov030_020d08a8((Unkov030_020d05e0 *) (*(Unkov030_020d1564Y *) &data_ov030_020d5e20).mUnk_00, 0x1000104);
-    func_02008e30((Unk02008e30 *) &data_020aa714, 0, 0, 0xe, 0x1000117);
-    func_02008e30((Unk02008e30 *) &data_020aa714, 0, 0, 0xf, 0x1000116);
+    data_020aa714.func_02008e30(0, 0, 0xe, 0x1000117);
+    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
     mUnk_1acc0.func_02006544(2, 4, 3);
     v1 = &mUnk_1acc0;
     v1->func_v2(1);

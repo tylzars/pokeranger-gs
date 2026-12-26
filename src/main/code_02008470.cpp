@@ -376,17 +376,17 @@ void Unk020aa714::func_02008dd8(s32 a1, s32 a2) {
     func_0200113c(v1);
 }
 
-void func_02008e30(struct Unk02008e30 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void Unk020aa714::func_02008e30(s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
-    struct Unk02008e30 *v2;
+    CNCLRFile *v2;
     s32 v3;
 
     v1 = 0;
-    v2 = a0;
+    v2 = mUnk_00;
     do {
         v3 = v2->mUnk_14 == 5;
         if (v3 != 0 && a4 == v2->mUnk_10) {
-            func_02008ea4(a0, v1, a1, a2, a3);
+            func_02008ea4(v1, a1, a2, a3);
             return;
         }
         v1++;
@@ -398,17 +398,17 @@ s32 Unk020aa714::func_02008e9c() {
     return 1;
 }
 
-void func_02008ea4(struct Unk02008e30 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    struct Unk02008e30 *v1;
+void Unk020aa714::func_02008ea4(s32 a1, s32 a2, s32 a3, s32 a4) {
+    CNCLRFile *v1;
     s32 v2;
     struct Unk02008ea4 *v3;
 
-    v1 = &a0[a1];
+    v1 = &mUnk_00[a1];
     v2 = v1->mUnk_14 == 5;
     if (v2 == 0) {
         return;
     }
-    v3 = v1->mUnk_18;
+    v3 = (struct Unk02008ea4 *) v1->mUnk_18;
     if (a2 == 0) {
         func_020098c4(a3, v3->mUnk_0c, a4 << 5, 0x20);
         return;

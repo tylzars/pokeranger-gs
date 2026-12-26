@@ -398,7 +398,7 @@ void CQuestScene::func_ov015_020d1144() {
         }
         break;
     }
-    v2 = ((CQuestScene *) &mUnk_18)->func_02017ce0();
+    v2 = mUnk_18.func_02017ce0();
     if (v2 < 0) {
         return;
     }

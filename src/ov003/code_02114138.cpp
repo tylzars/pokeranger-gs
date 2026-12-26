@@ -361,7 +361,7 @@ struct Unkov003_021156e8 {
 };
 
 void func_ov003_021156e8(struct Unkov003_021156e8 *a0) {
-    func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 0, 0xc, 0x1000116);
+    data_020aa714.func_02008e30(0, 0, 0xc, 0x1000116);
     ((CBGText *) &a0->mUnk_10)->func_02006544(3, 5, 1);
     ((CBGText *) &a0->mUnk_10)->func_v2(1);
 }

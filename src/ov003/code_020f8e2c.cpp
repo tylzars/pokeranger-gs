@@ -150,7 +150,7 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
     }
     v10 = &mUnk_210;
     v10->func_v2(3);
-    func_02008e30((Unk02008e30 *) &data_020aa714, 1, 0, 0xf, 0x1000117);
+    data_020aa714.func_02008e30(1, 0, 0xf, 0x1000117);
     v12 = 0x50;
     v13 = 0x10c;
     v14 = 0x60;
@@ -458,7 +458,7 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
 
     data_020aa770.func_0200910c(0x1000000);
     data_020aa770.func_0200910c(0x100010c);
-    func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 0, 0xf, 0x1000117);
+    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000117);
     a = new CBGText;
     a->func_02006544(2, 1, 3);
     a->func_v2(1);

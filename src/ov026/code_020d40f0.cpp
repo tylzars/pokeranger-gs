@@ -646,7 +646,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d54d0(s32 a1) {
 void CMultiPlayPartnerSelectScene::func_ov026_020d5658() {
     struct UnkS32x2 *v1;
 
-    if (((CMultiPlayPartnerSelectScene *) &mUnk_10)->func_02017c84() == 0) {
+    if (mUnk_10.func_02017c84() == 0) {
         return;
     }
     v1 = (struct UnkS32x2 *) mUnk_10.func_02017ca0();

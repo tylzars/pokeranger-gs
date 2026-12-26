@@ -40,6 +40,7 @@
 #include "ov023/code_020d0d98.h"
 #include "main/code_02010000.h"
 #include "registers.h"
+#include "main/code_02008470.h"
 
 u8 data_ov023_020d93bc[5] = "init";
 
@@ -176,8 +177,8 @@ void func_ov023_020d83c8(s32 *a0) {
 
     v2 = new CBGText();
     v4 = new CBGText();
-    func_02008e30((Unk02008e30 *) &data_020aa714, 0, 0, 0xf, 0x1000116);
-    func_02008e30((Unk02008e30 *) &data_020aa714, 0, 1, 0xf, 0x1000116);
+    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
+    data_020aa714.func_02008e30(0, 1, 0xf, 0x1000116);
     ((CBGText *) v2)->func_02006544(3, 0xf, 1);
     v2->func_v2(2);
     ((CBGText *) v4)->func_02006544(7, 0xf, 1);

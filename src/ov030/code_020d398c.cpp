@@ -77,6 +77,7 @@
 #include "main/code_0203f3b8.h"
 #include "main/code_0201ab68.h"
 #include "main/code_0205f000.h"
+#include "main/code_02008470.h"
 
 CSignMemoNewState::CSignMemoNewState() {}
 
@@ -224,8 +225,8 @@ void CSignMemoNewState::func_v17() {
     CBGText *v2;
     s32 v4;
 
-    func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 0, 0xe, 0x1000117);
-    func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 0, 0xf, 0x1000116);
+    data_020aa714.func_02008e30(0, 0, 0xe, 0x1000117);
+    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
     v2 = new CBGText();
     v2->func_02006544(2, 6, 3);
     v2->func_v2(1);

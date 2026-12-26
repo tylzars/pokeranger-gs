@@ -105,7 +105,7 @@ void CWaterGameOverState::func_v0(CWaterContext *param_1) {
     a1->mUnk_1874 = 0;
     a1->mUnk_14.mUnk_980.func_ov023_020d5f00();
     ((CWaterContext *) a1)->func_ov023_020d0f40(0x100010f);
-    func_02008e30((Unk02008e30 *) ((Unk020aa714 *) ((Unk020aa714 *) &data_020aa714)), 0, 0, 0xf, 0x1000116);
+    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
     *(vu16 *) 0x5000000 = 0;
     mUnk_08.func_02006544(2, 4, 6);
     (&mUnk_08)->func_v2(1);

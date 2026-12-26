@@ -28,6 +28,7 @@
 #include "ov028/code_020d7418.h"
 #include "ov028/code_020d9310.h"
 #include "ov028/code_020d34e4.h"
+#include "main/code_02008470.h"
 
 const u8 data_ov028_020dc998[24] = {0, 0, 0x42, 0, 4, 0, 1, 0, 0, 0, 0x66, 0, 6, 0, 1, 0, 0, 0, 0xaa, 0, 8, 0, 1, 0};
 const u8 data_ov028_020dc9b0[48] = {0, 0, 0xe,  0, 5, 0, 1, 0, 0x3c, 0, 0x4b, 0, 7,    0,    1,   0,
@@ -44,9 +45,9 @@ void func_ov028_020dc33c(s32 a0) {
     s32 z9;
 
     data_ov028_020dd700->func_ov028_020d2854(0x10000e8);
-    func_02008e30((struct Unk02008e30 *) (s32) &data_020aa714, 0, 0, 0xe, 0x1000117);
-    func_02008e30((struct Unk02008e30 *) (s32) &data_020aa714, 0, 1, 0xe, 0x1000117);
-    func_02008e30((struct Unk02008e30 *) (s32) &data_020aa714, 0, 0, 0xf, 0x1000116);
+    data_020aa714.func_02008e30(0, 0, 0xe, 0x1000117);
+    data_020aa714.func_02008e30(0, 1, 0xe, 0x1000117);
+    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
     v2 = new CBGText();
     v2->func_02006544(2, 4, 1);
     v2->func_v2(1);

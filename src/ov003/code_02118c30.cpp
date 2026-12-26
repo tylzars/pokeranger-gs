@@ -29,6 +29,7 @@
 #include "unk_virtuals.h"
 #include "cache_flush_and_invalidate.h"
 #include "main/code_02016094.h"
+#include "main/code_02008470.h"
 
 void CStaffrollContext::func_v5() {
     s32 v4;
@@ -168,8 +169,8 @@ Unkov003_02119264::Unkov003_02119264() : mUnk_9c(0), mUnk_a0(0), mUnk_a4(0), mUn
 void Unkov003_02119264::func_ov003_0211929c(Unk02009064 *a1) {
     mUnk_98 = a1;
     mUnk_a8 = a1->func_02009370();
-    func_02008e30((Unk02008e30 *) &data_020aa714, 0, 0, 0xc, 0x1000117);
-    func_02008e30((Unk02008e30 *) &data_020aa714, 0, 1, 0xc, 0x1000117);
+    data_020aa714.func_02008e30(0, 0, 0xc, 0x1000117);
+    data_020aa714.func_02008e30(0, 1, 0xc, 0x1000117);
     mUnk_00.func_02006544(3, 5, 1);
     mUnk_00.func_v2(1);
     mUnk_00.func_02006818(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);

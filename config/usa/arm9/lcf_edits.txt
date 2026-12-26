@@ -482,7 +482,7 @@ alias func_02008c90 _ZN11Unk02007b0813func_02008c90Ei 0
 alias func_02008c9c _ZN12Unk02008cdcZC1Ev 0
 alias func_02008db4 _ZN11Unk020aa714D1Ev 0
 alias func_02008e9c _ZN11Unk020aa71413func_02008e9cEv 0
-alias func_02008ea4 _Z13func_02008ea4P11Unk02008e30iiii 0
+alias func_02008ea4 _ZN11Unk020aa71413func_02008ea4Eiiii 0
 alias func_02008f0c _ZN11Unk02008f0cC1Ev 0
 alias func_02008f54 _ZN11Unk02008f0c13func_02008f54Ei 0
 alias func_02008f9c _ZN11Unk02008f0c13func_02008f9cEii 0
@@ -563,7 +563,7 @@ alias func_0200baa8 _ZN11Unk0200b91c13func_0200baa8Ev 0
 alias func_0200badc _ZN11Unk0200b91c13func_0200badcEv 0
 alias func_0200baf8 _Z13func_0200baf8P11Unk0200baf8P7UnkU8x4ii 0
 alias func_0200bb40 _ZN11Unk0200b91c13func_0200bb40Ev 0
-alias func_0200bb50 __arraydtor$5090 0
+alias func_0200bb50 __arraydtor$5088 0
 alias func_0200bbbc _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi 0
 alias func_0200bd90 _Z13func_0200bd90PvP12Unk0200bb78Yi 0
 alias func_0200be4c _ZN17CTextureVramBlock13func_0200be4cEii 0
@@ -6064,7 +6064,7 @@ alias func_02008c24 _Z13func_02008c24v 0
 alias func_02008cb4 _ZN12Unk02008cdcZD1Ev 0
 alias func_02008d74 _ZN11Unk020aa714C1Ev 0
 alias func_02008dd8 _ZN11Unk020aa71413func_02008dd8Eii 0
-alias func_02008e30 _Z13func_02008e30P11Unk02008e30iiii 0
+alias func_02008e30 _ZN11Unk020aa71413func_02008e30Eiiii 0
 alias func_02008f1c _ZN11Unk02008f0cD1Ev 0
 alias func_02008fb8 _ZN11Unk02008f0c13func_02008fb8Ei 0
 alias func_02009008 _ZN11Unk02008f0c13func_02009008Ei 0

@@ -163,11 +163,11 @@ void UnkStruct_02016094::func_02016468(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
 
 void UnkStruct_02016094::func_020164b0(s32 a1) {
     if (data_020aa2d4->mUnk_08 == 0) {
-        func_02008e30((struct Unk02008e30 *) (&data_020aa714), 1, a1, 0xe, 0x1000117);
-        func_02008e30((struct Unk02008e30 *) (&data_020aa714), 1, a1, 0xf, 0x1000116);
+        data_020aa714.func_02008e30(1, a1, 0xe, 0x1000117);
+        data_020aa714.func_02008e30(1, a1, 0xf, 0x1000116);
         return;
     }
-    func_02008e30((struct Unk02008e30 *) (&data_020aa714), 1, a1, 0xe, 0x1000117);
+    data_020aa714.func_02008e30(1, a1, 0xe, 0x1000117);
 }
 
 s32 UnkStruct_02016094::func_02016538() {
@@ -178,7 +178,7 @@ s32 UnkStruct_02016094::func_02016538() {
         case 0:
             if (data_020aa714.func_02008e9c() != 0) {
                 mUnk_270 = 1;
-                func_02008e30((struct Unk02008e30 *) (&data_020aa714), 1, mUnk_254, 0xf, 0x1000116);
+                data_020aa714.func_02008e30(1, mUnk_254, 0xf, 0x1000116);
             }
             return 0;
         case 1:
@@ -194,11 +194,11 @@ s32 UnkStruct_02016094::func_02016538() {
 
 void UnkStruct_02016094::func_020165d8(s32 a1) {
     if (data_020aa2d4->mUnk_08 == 0) {
-        func_02008e30((struct Unk02008e30 *) (&data_020aa714), 0, a1, 0xe, 0x1000117);
-        func_02008e30((struct Unk02008e30 *) (&data_020aa714), 0, a1, 0xf, 0x1000116);
+        data_020aa714.func_02008e30(0, a1, 0xe, 0x1000117);
+        data_020aa714.func_02008e30(0, a1, 0xf, 0x1000116);
         return;
     }
-    func_02008e30((struct Unk02008e30 *) (&data_020aa714), 0, a1, 0xe, 0x1000117);
+    data_020aa714.func_02008e30(0, a1, 0xe, 0x1000117);
 }
 
 s32 UnkStruct_02016094::func_02016660() {
@@ -209,7 +209,7 @@ s32 UnkStruct_02016094::func_02016660() {
         case 0:
             if (data_020aa714.func_02008e9c() != 0) {
                 mUnk_270 = 1;
-                func_02008e30((struct Unk02008e30 *) (&data_020aa714), 0, mUnk_254, 0xf, 0x1000116);
+                data_020aa714.func_02008e30(0, mUnk_254, 0xf, 0x1000116);
             }
             return 0;
         case 1:
@@ -1042,7 +1042,7 @@ void UnkStruct_02016094::func_020179ac(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s
 s32 UnkStruct_02016094::func_02017a6c(s32 a1) {
     s32 v3;
     u32 v6;
-    s32 v4;
+    CMenu *v4;
     u32 v5;
     s32 v8;
     CMenuComponent *v9;
@@ -1058,14 +1058,14 @@ s32 UnkStruct_02016094::func_02017a6c(s32 a1) {
         v3++;
         v2 += 0x24;
     } while (v3 < 4);
-    v4 = *(s32 *) ((u8 *) ((s32) this + 0x27c + a1 * 0x1074) + 0xfe0);
+    v4 = *(CMenu **) ((u8 *) ((s32) this + 0x27c + a1 * 0x1074) + 0xfe0);
     if (v4 == 0) {
         return 0;
     }
-    v5 = ((CMenu *) v4)->mUnk_5c;
+    v5 = v4->mUnk_5c;
     for (v6 = 0; v6 < v5; v6++) {
-        v8 = ((CMenu *) v4)->func_0201a644(v6);
-        v9 = ((CMenu *) v4)->func_0201a5f8(v8);
+        v8 = v4->func_0201a644(v6);
+        v9 = v4->func_0201a5f8(v8);
         if (v9) {
             v10 = v9->mUnk_0c;
             if (v10 == 1) {
@@ -1104,8 +1104,8 @@ void UnkStruct_02016094::func_02017c64(s32 a1) {
     mUnk_2364->mUnk_74 = a1;
 }
 
-s32 CMultiPlayPartnerSelectScene::func_02017c84() {
-    return (((UnkStruct_02016094 *) this)->mUnk_2364)->mUnk_74;
+s32 UnkStruct_02016094::func_02017c84() {
+    return mUnk_2364->mUnk_74;
 }
 
 void UnkStruct_02016094::func_02017c94() {
@@ -1132,10 +1132,10 @@ s32 UnkStruct_02016094::func_02017cc0() {
     return v1->func_0201c458();
 }
 
-s32 CQuestScene::func_02017ce0() {
+s32 UnkStruct_02016094::func_02017ce0() {
     struct Unk0201b7f8Y *v1;
 
-    v1 = ((UnkStruct_02016094 *) this)->mUnk_2364;
+    v1 = mUnk_2364;
     if (v1 == 0) {
         return -1;
     }
@@ -1231,7 +1231,7 @@ void UnkStruct_02016094::func_02017d5c() {
         delete mUnk_2364;
         mUnk_2364 = 0;
     }
-    ((struct Unk0200b91c *) &data_020aa7d4)->func_0200bb40();
+    data_020aa7d4[0].func_0200bb40();
     data_020aa7d4[1].func_0200bb40();
     if (mUnk_278 != 0) {
         return;
