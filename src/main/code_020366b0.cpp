@@ -55,8 +55,8 @@ void CEnvEvRecollection::func_v7(struct Unk02033348B *a1) {
     mUnk_160 = b1->mUnk_30;
     mUnk_164[0] = (struct Unk020292c4B *) b1->mUnk_00;
     mUnk_16c[0] = (struct UnkS32x2 *) b1->mUnk_04;
-    mUnk_164[1] = (struct Unk020292c4B *) b1->mUnk_38;
-    mUnk_16c[1] = (struct UnkS32x2 *) b1->mUnk_3c;
+    mUnk_164[1] = b1->mUnk_38;
+    mUnk_16c[1] = b1->mUnk_3c;
     mUnk_a8.mUnk_20 = b1->mUnk_34;
     mUnk_a8.mUnk_18 = b1->mUnk_20;
     CEnvEffectFilterBase::func_v28((struct Unk02033348B *) b1);

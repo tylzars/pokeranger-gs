@@ -75,7 +75,7 @@ s32 func_ov027_020e3254(struct Unkov027_020e3254Z *a0, s32 a1, s32 a2) {
 void func_ov027_020e3384(struct Unkov027_020e3384Z *a0, s32 a1, s32 a2) {
     s32 v1;
     const char *v2;
-    void *v3;
+    class UnkStruct_020aa770 *v3;
 
     v1 = 0x14;
     if (a2 != 0) {
@@ -88,9 +88,9 @@ void func_ov027_020e3384(struct Unkov027_020e3384Z *a0, s32 a1, s32 a2) {
     } else if (a1 == 2) {
         v2 = ((UnkStruct_020aa770 *) a0->mUnk_08)->func_0200918c(0x10000f9, 0x40);
     } else {
-        v3 = a0->mUnk_08;
-        v2 = a1 == 3 ? ((UnkStruct_020aa770 *) v3)->func_0200918c(0x10000f9, 0x54)
-                     : ((UnkStruct_020aa770 *) v3)->func_0200918c(0x10000f9, 0x41);
+        v3 = (UnkStruct_020aa770 *) a0->mUnk_08;
+        v2 = a1 == 3 ? v3->func_0200918c(0x10000f9, 0x54)
+                     : v3->func_0200918c(0x10000f9, 0x41);
     }
     ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016750(0, 0x16, (void *) v2, v1, 0x55, 0xd, 0, 0);
 }

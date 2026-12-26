@@ -356,9 +356,9 @@ void CMapScene::ReleaseResource() {
 }
 
 s32 CMapScene::func_v2() {
-    void *v1;
+    class UnkStruct_020b617c *v1;
 
-    v1 = ((u8 *) &data_020b617c);
+    v1 = (UnkStruct_020b617c *) ((u8 *) &data_020b617c);
     if (mUnk_10 == 0 && data_020b61b0.func_02022664(0) != 0) {
         mUnk_14.func_02017f4c(0x1000);
         return -2;
@@ -369,7 +369,7 @@ s32 CMapScene::func_v2() {
             return -2;
         }
         if (mUnk_14.func_0201692c(1) == 0xb) {
-            ((UnkStruct_020b617c *) v1)->func_0202208c(0xe7);
+            v1->func_0202208c(0xe7);
             mUnk_14.func_02016c84(0, 0xb, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);
             data_020b61b0.func_02022538(1, 0x1e, 1);
@@ -382,7 +382,7 @@ s32 CMapScene::func_v2() {
             return -2;
         }
         if ((u16) (gChapterProgress.func_0200148c()->mUnk_06 & 2) != 0) {
-            ((UnkStruct_020b617c *) v1)->func_0202208c(0xe7);
+            v1->func_0202208c(0xe7);
             mUnk_14.func_02016c84(0, 0xb, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);
             data_020b61b0.func_02022538(1, 0x1e, 1);

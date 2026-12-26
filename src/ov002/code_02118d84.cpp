@@ -465,15 +465,15 @@ s32 func_ov002_02119568(s32 *a0) {
 
 s32 func_ov002_02119594(struct UnkS32x2 *a0) {
     s32 v1;
-    struct Unk0201046c_4 *v2;
-    struct Unk0201046c_4 *v3;
+    class CActor *v2;
+    class CActor *v3;
 
     v1 = a0->mUnk_04;
-    v2 = (struct Unk0201046c_4 *) func_ov002_02118414(a0->mUnk_00, 1);
-    v3 = (struct Unk0201046c_4 *) func_ov002_02118414(v1, 1);
+    v2 = (CActor *) (struct Unk0201046c_4 *) func_ov002_02118414(a0->mUnk_00, 1);
+    v3 = (CActor *) (struct Unk0201046c_4 *) func_ov002_02118414(v1, 1);
     if (v2 && v3) {
-        ((CActor *) v2)->func_02010980((UnkS32x2 *) ((CActor *) v3)->func_v11());
-        ((CActor *) v3)->func_02010980((UnkS32x2 *) ((CActor *) v2)->func_v11());
+        v2->func_02010980((UnkS32x2 *) v3->func_v11());
+        v3->func_02010980((UnkS32x2 *) v2->func_v11());
     }
     return 0;
 }

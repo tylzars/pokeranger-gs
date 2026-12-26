@@ -263,7 +263,7 @@ static inline BOOL func_v2_inline3(u32 a0, u32 a1) {
 void CFieldActor::func_v2(s32 a1) {
     CFieldContext *v6;
     struct UnkS16x3 *v7;
-    void *v8;
+    class CMapPlacementDataLayerWallAttribute *v8;
     s32 v9;
     s32 i;
 
@@ -399,10 +399,10 @@ void CFieldActor::func_v2(s32 a1) {
     }
     i = 0;
     if (func_ov002_020e9be0_inline(0x80) && !func_v2_inline2(mUnk_7e0, 0)) {
-        v8 = func_0203fdd8((struct Unk0203f8f4Z *) &v6->mUnk_1f74, 10);
+        v8 = (CMapPlacementDataLayerWallAttribute *) func_0203fdd8((struct Unk0203f8f4Z *) &v6->mUnk_1f74, 10);
         if (v8) {
-            v9 = ((CMapPlacementDataLayerWallAttribute *) v8)
-                     ->func_02040834(((CMapPlacementDataLayerWallAttribute *) v8)->func_02040910(func_v11()));
+            v9 = v8
+                     ->func_02040834(v8->func_02040910(func_v11()));
             if (v9 >= 1 && v9 <= 50) {
                 i = 1;
             }

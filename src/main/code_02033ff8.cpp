@@ -211,7 +211,7 @@ void CEnvEffectSpot::func_v7(struct Unk02033348B *a1) {
     v3 = (struct UnkS32x2 *) p1->mUnk_04;
     mUnk_f8[1] = v2;
     mUnk_100[1] = v3;
-    mUnk_f8[0] = (struct Unk020292c4B *) p1->mUnk_24;
+    mUnk_f8[0] = p1->mUnk_24;
     mUnk_100[0] = (struct UnkS32x2 *) p1->mUnk_28;
     mUnk_80 = n << v2->mUnk_20;
     mUnk_84 = n << v2->mUnk_24;

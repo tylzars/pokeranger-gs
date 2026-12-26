@@ -1682,19 +1682,19 @@ s32 CFieldTargetClearState::func_ov002_020dea6c(CActor *a1) {
 }
 
 void CFieldTargetClearState::func_ov002_020deab0(s32 a1, s32 a2) {
-    void *v1;
+    class UnkStruct_0201c520 *v1;
     s32 v2;
     s32 v3;
     s32 ks;
 
-    v1 = ((u8 *) &data_020b4da4);
+    v1 = (UnkStruct_0201c520 *) ((u8 *) &data_020b4da4);
     if (mUnk_54 == 1) {
         v2 = 0x1a;
     } else {
-        ((UnkStruct_0201c520 *) v1)->func_0201df04(0, func_ov002_020de514(mUnk_78[0]));
+        v1->func_0201df04(0, func_ov002_020de514(mUnk_78[0]));
         v2 = 0x19;
     }
-    ((UnkStruct_0201c520 *) v1)->func_0201cccc(0x100010e, v2, 0, 1, 0, 1, 1, 0);
+    v1->func_0201cccc(0x100010e, v2, 0, 1, 0, 1, 1, 0);
     ks = 0x1e;
     ks += mUnk_74 * 0x3c;
     mUnk_350.mUnk_0a = ks;

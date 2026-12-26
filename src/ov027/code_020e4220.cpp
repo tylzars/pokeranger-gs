@@ -79,7 +79,7 @@ void UnkStruct_ov027_020e3984::func_ov027_020e42c0(s32 a1) {
 }
 
 void func_ov027_020e4350(Unkov027_020e3a00 *a0, s32 a1) {
-    struct Unk02016900 *v1;
+    class UnkStruct_02016094 *v1;
 
     ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016d6c(0, a0->mUnk_14, a1 == 1);
     ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016d6c(0, a0->mUnk_18, a1 == 2);
@@ -88,14 +88,14 @@ void func_ov027_020e4350(Unkov027_020e3a00 *a0, s32 a1) {
         ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016d6c(0, a0->mUnk_1c, 1);
         return;
     }
-    v1 = (Unk02016900 *) (a0->mUnk_04);
+    v1 = (UnkStruct_02016094 *) (Unk02016900 *) (a0->mUnk_04);
     switch (a1) {
         case 4:
-            ((UnkStruct_02016094 *) v1)->func_02016c84(0, a0->mUnk_1c, 5);
+            v1->func_02016c84(0, a0->mUnk_1c, 5);
             ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016d6c(0, a0->mUnk_1c, 1);
             return;
     }
-    ((UnkStruct_02016094 *) v1)->func_02016d6c(0, a0->mUnk_1c, 0);
+    v1->func_02016d6c(0, a0->mUnk_1c, 0);
 }
 
 void func_ov027_020e4408(Unkov027_020dfe50 *a0, UnkS32x5 *a1, s32 a2) {

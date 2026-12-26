@@ -223,7 +223,7 @@ void CQuestScene::ReleaseResource() {
 }
 
 s32 CQuestScene::func_v2() {
-    void *v1;
+    class UnkStruct_020b617c *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -231,7 +231,7 @@ s32 CQuestScene::func_v2() {
     s32 v6;
     s32 v8;
 
-    v1 = ((u8 *) &data_020b617c);
+    v1 = (UnkStruct_020b617c *) ((u8 *) &data_020b617c);
     if (mUnk_10 == -1) {
         if (data_020b61b0.func_02022664(0) != 0) {
             mUnk_18.func_02017f4c(0x1000);
@@ -285,7 +285,7 @@ s32 CQuestScene::func_v2() {
                 }
                 break;
             case 3:
-                ((UnkStruct_020b617c *) v1)->func_0202208c(0xe7);
+                v1->func_0202208c(0xe7);
                 mUnk_18.func_02016c84(0, 3, 1);
                 data_020b61b0.func_02022538(0, 0x1e, 1);
                 data_020b61b0.func_02022538(1, 0x1e, 1);
@@ -295,7 +295,7 @@ s32 CQuestScene::func_v2() {
         }
         v5 = gChapterProgress.func_0200148c()->mUnk_06;
         if ((u16) (v5 & 2) != 0) {
-            ((UnkStruct_020b617c *) v1)->func_0202208c(0xe7);
+            v1->func_0202208c(0xe7);
             mUnk_18.func_02016c84(0, 3, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);
             data_020b61b0.func_02022538(1, 0x1e, 1);

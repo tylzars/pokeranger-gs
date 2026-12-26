@@ -606,7 +606,7 @@ struct Unk0201a190Y {
     /* 00 */ u8 pad_00[0x2c];
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 pad_30[2];
-    /* 38 */ s32 mUnk_38;
+    /* 38 */ struct Unk02018650X *mUnk_38;
     /* 3c */ struct Unk0201a190Y *mUnk_3c[1];
 };
 
@@ -631,7 +631,7 @@ void func_0201a190(struct Unk0201a190Y *a0, struct Unk0201a190W *a1) {
         s32 v9 = func_02019b08((v4 << 2) + 0x9e2);
         s32 v10 = func_02019b08((v5 << 2) + 0x9e3);
         s32 v11 = func_02019b08((v6 << 2) + 0x9e4);
-        a0->mUnk_3c[i] = (struct Unk0201a190Y *) func_02018650((struct Unk02018650X *) a0->mUnk_38, a0->mUnk_2c, v8, v9,
+        a0->mUnk_3c[i] = (struct Unk0201a190Y *) func_02018650(a0->mUnk_38, a0->mUnk_2c, v8, v9,
                                                                v10, v11, v7);
     }
 }

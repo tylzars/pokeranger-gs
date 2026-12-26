@@ -336,7 +336,7 @@ s32 func_ov003_020fd550(CCaptureDataChangeState *a0, CCaptureContext *a1) {
     s32 v1;
     struct Unkov003_020fd550X *v2;
     s32 v3;
-    void *v5;
+    class UnkStruct_020b617c *v5;
     CCapturePokemonManage *v7;
     struct Unkov003_020fd550X *v8;
     s32 v9;
@@ -355,18 +355,18 @@ s32 func_ov003_020fd550(CCaptureDataChangeState *a0, CCaptureContext *a1) {
                         func_ov003_020e2e68((Unkov003_020e26e8Z *) *(*(Unkov003_020fd550W ***) &data_ov003_0211e230));
                         func_ov003_020e4a8c((s32 *) (*(Unkov003_020fd550W ***) &data_ov003_0211e230));
                     }
-                    v5 = ((u8 *) &data_020b617c);
-                    ((UnkStruct_020b617c *) v5)->func_02021dc8();
-                    ((UnkStruct_020b617c *) v5)->func_02021d6c(0x87);
-                    ((UnkStruct_020b617c *) v5)->func_02021d6c(0x7f);
-                    ((UnkStruct_020b617c *) v5)->func_02021d6c(0x73);
-                    ((UnkStruct_020b617c *) v5)->func_02021d6c(0x8f);
+                    v5 = (UnkStruct_020b617c *) ((u8 *) &data_020b617c);
+                    v5->func_02021dc8();
+                    v5->func_02021d6c(0x87);
+                    v5->func_02021d6c(0x7f);
+                    v5->func_02021d6c(0x73);
+                    v5->func_02021d6c(0x8f);
                     if (func_ov003_020d40cc(a1) && (*(Unkov003_020fd550W ***) &data_ov003_0211e230) &&
                         (*(*(Unkov003_020fd550W ***) &data_ov003_0211e230))->mUnk_33b0 != 0) {
-                        ((UnkStruct_020b617c *) v5)->func_02021d6c(0xd2);
-                        ((UnkStruct_020b617c *) v5)->func_02021d6c(0xbc);
+                        v5->func_02021d6c(0xd2);
+                        v5->func_02021d6c(0xbc);
                     }
-                    ((UnkStruct_020b617c *) v5)->func_02021c40(0x100);
+                    v5->func_02021c40(0x100);
                     v7 = data_ov003_0211e22c;
                     if (v7->func_ov003_020f3ef4() != 0) {
                         v7->func_ov003_020f3f4c();

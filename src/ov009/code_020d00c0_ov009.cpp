@@ -589,19 +589,19 @@ s32 data_ov009_020d4238[153] = {
 
 s32 CDictionaryScene::func_ov009_020d1764() {
     s32 v1;
-    void *v2;
+    class UnkStruct_020b617c *v2;
     s32 v3;
     UnkStruct_020aa0f4 *v4;
     s32 v5;
 
     v1 = mUnk_25a4;
-    v2 = ((u8 *) &data_020b617c);
+    v2 = (UnkStruct_020b617c *) ((u8 *) &data_020b617c);
     switch (v1) {
         case 0:
             v3 = mUnk_20.func_0201692c(1);
             switch (v3) {
                 case 0:
-                    ((UnkStruct_020b617c *) v2)->func_0202208c(0xe7);
+                    v2->func_0202208c(0xe7);
                     mUnk_20.func_02016c84(0, 0, 1);
                     (this)->func_ov009_020d2094();
                     mUnk_25a4 = 1;
@@ -618,7 +618,7 @@ s32 CDictionaryScene::func_ov009_020d1764() {
                     v4 = gChapterProgress.func_0200148c();
                     v5 = v4->mUnk_06;
                     if ((u16) (v5 & 2) != 0) {
-                        ((UnkStruct_020b617c *) v2)->func_0202208c(0xe7);
+                        v2->func_0202208c(0xe7);
                         mUnk_20.func_02016c84(0, 0, 1);
                         (this)->func_ov009_020d2094();
                         mUnk_25a4 = 1;
@@ -929,7 +929,7 @@ s32 data_ov009_020d449c[289] = {
     0};
 
 void CDictionaryScene::func_ov009_020d219c() {
-    struct Unk02009064 *v1;
+    class UnkStruct_020aa770 *v1;
     s32 i;
 
     mUnk_20.func_02017c64(1);
@@ -943,19 +943,19 @@ void CDictionaryScene::func_ov009_020d219c() {
     mUnk_20.func_02016878(0, 0x12, 0);
     switch (mUnk_14) {
         case 0:
-            mUnk_20.func_02016750(0, 0xb, ((UnkStruct_020aa770 *) v1)->func_0200918c(0x10000df, 1), 0x20, 3, 3, 1, 0);
-            mUnk_20.func_02016750(0, 0xc, ((UnkStruct_020aa770 *) v1)->func_0200918c(0x10000df, 2), 0x20, 3, 7, 1, 0);
-            mUnk_20.func_02016750(0, 0xd, ((UnkStruct_020aa770 *) v1)->func_0200918c(0x10000df, 3), 0x20, 3, 7, 1, 0);
+            mUnk_20.func_02016750(0, 0xb, v1->func_0200918c(0x10000df, 1), 0x20, 3, 3, 1, 0);
+            mUnk_20.func_02016750(0, 0xc, v1->func_0200918c(0x10000df, 2), 0x20, 3, 7, 1, 0);
+            mUnk_20.func_02016750(0, 0xd, v1->func_0200918c(0x10000df, 3), 0x20, 3, 7, 1, 0);
             break;
         case 1:
-            mUnk_20.func_02016750(0, 0xb, ((UnkStruct_020aa770 *) v1)->func_0200918c(0x10000df, 1), 0x20, 3, 7, 1, 0);
-            mUnk_20.func_02016750(0, 0xc, ((UnkStruct_020aa770 *) v1)->func_0200918c(0x10000df, 2), 0x20, 3, 3, 1, 0);
-            mUnk_20.func_02016750(0, 0xd, ((UnkStruct_020aa770 *) v1)->func_0200918c(0x10000df, 3), 0x20, 3, 7, 1, 0);
+            mUnk_20.func_02016750(0, 0xb, v1->func_0200918c(0x10000df, 1), 0x20, 3, 7, 1, 0);
+            mUnk_20.func_02016750(0, 0xc, v1->func_0200918c(0x10000df, 2), 0x20, 3, 3, 1, 0);
+            mUnk_20.func_02016750(0, 0xd, v1->func_0200918c(0x10000df, 3), 0x20, 3, 7, 1, 0);
             break;
         case 2:
-            mUnk_20.func_02016750(0, 0xb, ((UnkStruct_020aa770 *) v1)->func_0200918c(0x10000df, 1), 0x20, 3, 7, 1, 0);
-            mUnk_20.func_02016750(0, 0xc, ((UnkStruct_020aa770 *) v1)->func_0200918c(0x10000df, 2), 0x20, 3, 7, 1, 0);
-            mUnk_20.func_02016750(0, 0xd, ((UnkStruct_020aa770 *) v1)->func_0200918c(0x10000df, 3), 0x20, 3, 3, 1, 0);
+            mUnk_20.func_02016750(0, 0xb, v1->func_0200918c(0x10000df, 1), 0x20, 3, 7, 1, 0);
+            mUnk_20.func_02016750(0, 0xc, v1->func_0200918c(0x10000df, 2), 0x20, 3, 7, 1, 0);
+            mUnk_20.func_02016750(0, 0xd, v1->func_0200918c(0x10000df, 3), 0x20, 3, 3, 1, 0);
             break;
     }
     MIi_CpuClearFast(0, G2_GetBG0ScrPtr(), 0x800);

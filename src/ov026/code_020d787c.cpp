@@ -104,14 +104,14 @@ void func_ov026_020d7b70(struct Unkov026_020d7b70 *a0) {
 
 void func_ov026_020d7bb8(struct Unkov026_020d7bb8Z *a0, s32 a1) {
     s32 v1;
-    struct Unk02016900 *v2;
+    class UnkStruct_02016094 *v2;
 
     for (v1 = 0; v1 < 3; v1++) {
-        v2 = a0->mUnk_04;
+        v2 = (UnkStruct_02016094 *) a0->mUnk_04;
         if (v1 == a1) {
-            ((UnkStruct_02016094 *) v2)->func_02016900(1, v1);
+            v2->func_02016900(1, v1);
         } else {
-            ((UnkStruct_02016094 *) v2)->func_02016900(1, v1 + 3);
+            v2->func_02016900(1, v1 + 3);
         }
     }
 }
@@ -917,16 +917,16 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d98fc(s32 a1) {
 }
 
 s32 CMultiPlayLevelUpScene::func_ov026_020d99a0(s32 a1) {
-    void *v1;
+    class Unk020bd32c *v1;
 
     v1 = &data_020bd32c;
     if (a1 == 0) {
-        return ((Unk020bd32c *) v1)->func_0205e068(mUnk_23c8) < mUnk_2490;
+        return v1->func_0205e068(mUnk_23c8) < mUnk_2490;
     }
     if (a1 == 1) {
-        return ((Unk020bd32c *) v1)->func_0205e0d0(mUnk_23c8) < mUnk_2494;
+        return v1->func_0205e0d0(mUnk_23c8) < mUnk_2494;
     }
-    return ((Unk020bd32c *) v1)->func_0205e138(mUnk_23c8) < mUnk_2498;
+    return v1->func_0205e138(mUnk_23c8) < mUnk_2498;
 }
 
 void CMultiPlayLevelUpScene::func_ov026_020d9a24() {

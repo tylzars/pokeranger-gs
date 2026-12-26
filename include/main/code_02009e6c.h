@@ -61,7 +61,7 @@ public:
     virtual ~CNSCRFile();
     virtual s32 func_v2();
 
-    /* 18 */ s32 mUnk_18;
+    /* 18 */ struct UnkU16x3 *mUnk_18;
 };
 
 struct Unk0200a910 {

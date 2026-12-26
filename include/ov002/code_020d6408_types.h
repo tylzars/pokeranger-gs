@@ -263,7 +263,7 @@ public:
     /* 804 */ s32 mUnk_804;
     /* 808 */ CFieldTouchable mUnk_808;
     /* 81c */ struct Unk02010668 *mUnk_81c;
-    /* 820 */ struct Unk02010668 *mUnk_820;
+    /* 820 */ struct UnkS32x3 *mUnk_820;
     /* 824 */ struct Unk02010668 *mUnk_824;
     /* 828 */ s32 mUnk_828;
     /* 82c */ s32 mUnk_82c;
@@ -646,7 +646,7 @@ struct CLargeBmpMapBase : public CDrawable {
     /* 1160 */ s32 mUnk_1160;
     /* 1164 */ s32 mUnk_1164;
     /* 1168 */ s32 mUnk_1168;
-    /* 116c */ void *mUnk_116c;
+    /* 116c */ struct Unk02003040B *mUnk_116c;
     /* 1170 */ void *mUnk_1170;
     /* 1174 */ s32 mUnk_1174;
     /* 1178 */ s32 mUnk_1178;
@@ -1047,7 +1047,7 @@ public:
     /* 1f1c */ s32 mUnk_1f1c;
     /* 1f20 */ CActor *mUnk_1f20;
     /* 1f24 */ s32 mUnk_1f24;
-    /* 1f28 */ s32 mUnk_1f28;
+    /* 1f28 */ class CFieldPokemon *mUnk_1f28;
     /* 1f2c */ s32 mUnk_1f2c;
     /* 1f30 */ s32 mUnk_1f30;
     /* 1f34 */ s32 mUnk_1f34;

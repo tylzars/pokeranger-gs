@@ -461,7 +461,7 @@ void func_ov003_020d7ff0(Unkov003_020d7ff0W *a0) {
     s32 v8;
     s32 v7;
     s32 v9;
-    struct Unkov003_020d7ff0Z *v10;
+    class UnkStruct_02016094 *v10;
     s32 v11;
     s32 v12;
     s32 v13;
@@ -487,12 +487,12 @@ void func_ov003_020d7ff0(Unkov003_020d7ff0W *a0) {
                                 (void *) (s32) data_020aa770.func_0200918c(0x10000e9, data_ov003_0211ae74[v8]), 2, 1, 5,
                                 0, 0);
             v9 = func_ov003_020d52a8(v3, v7);
-            v10 = &a0->mUnk_08;
+            v10 = (UnkStruct_02016094 *) &a0->mUnk_08;
             v11 = v6 + 0x1c;
             if (v9 >= 0xa) {
-                ((UnkStruct_02016094 *) v10)->func_02016c84(1, v11, v9 / 0xa + 0xa);
+                v10->func_02016c84(1, v11, v9 / 0xa + 0xa);
             } else {
-                ((UnkStruct_02016094 *) v10)->func_02016d6c(1, v11, 0);
+                v10->func_02016d6c(1, v11, 0);
             }
             ((UnkStruct_02016094 *) &a0->mUnk_08)->func_02016c84(1, v6 + 0x14, v9 % 0xa + 0xa);
             v6++;

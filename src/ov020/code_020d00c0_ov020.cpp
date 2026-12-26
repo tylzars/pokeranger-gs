@@ -905,7 +905,7 @@ void CNameEntryScene::func_ov020_020d2100() {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unkov020_020d2100Z *v4;
+    class UnkStruct_02016094 *v4;
 
     v1 = mUnk_239c;
     for (v2 = 0; v2 < v1; v2++) {
@@ -913,12 +913,12 @@ void CNameEntryScene::func_ov020_020d2100() {
         v1 = mUnk_239c;
     }
     v3 = mUnk_23a0;
-    v4 = (struct Unkov020_020d2100Z *) &mUnk_14;
+    v4 = (UnkStruct_02016094 *) (struct Unkov020_020d2100Z *) &mUnk_14;
     if (v1 == v3) {
-        ((UnkStruct_02016094 *) v4)->func_02016c84(0, v3, 3);
+        v4->func_02016c84(0, v3, 3);
         return;
     }
-    ((UnkStruct_02016094 *) v4)->func_02016c84(0, v3 + 1, 3);
+    v4->func_02016c84(0, v3 + 1, 3);
 }
 
 void CNameEntryScene::func_ov020_020d2178() {

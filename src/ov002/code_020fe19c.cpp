@@ -702,17 +702,17 @@ void func_ov002_020ff388(struct Unkov002_020f7d84 *a0) {
 }
 
 void func_ov002_020ff3d0(struct Unkov002_020f7d84 *a0) {
-    Unkov002_020f7d84 *v1;
+    class CActor *v1;
 
     if (func_ov002_020ff2dc(a0)) {
         return;
     }
-    v1 = func_ov002_020ff450(a0);
+    v1 = (CActor *) func_ov002_020ff450(a0);
     if (!v1) {
         return;
     }
-    ((CActor *) v1)->func_v6();
-    ((CActor *) v1)->func_v10(((CActor *) a0)->func_v11());
+    v1->func_v6();
+    v1->func_v10(((CActor *) a0)->func_v11());
     data_020bd32c.func_0205d2ec(((u32) v1->mUnk_08 >> 16) & 0xfff, (u16) v1->mUnk_08, 0);
 }
 

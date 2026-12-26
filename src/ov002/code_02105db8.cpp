@@ -322,17 +322,17 @@ void CFieldUpper::func_ov002_02106654(s32 a1) {
 
 s32 CFieldUpper::func_v5(s32 a1) {
     s32 v1;
-    struct Unk020aa0c8 *v2;
+    struct Unk020011cc *v2;
     s32 v3;
     s32 v4;
     CUpperScreenBase *v5;
     s32 v6;
 
     v1 = mUnk_04;
-    v2 = (struct Unk020aa0c8 *) &data_020aa0c8;
+    v2 = (Unk020011cc *) (struct Unk020aa0c8 *) &data_020aa0c8;
     v3 = v2->mUnk_1c;
     v4 = mUnk_10;
-    v5 = (CUpperScreenBase *) ((Unk020011cc *) v2)->func_02000ff0(1);
+    v5 = (CUpperScreenBase *) v2->func_02000ff0(1);
     if (v4 != 2) {
         v5 = mUnk_0c;
         if (v5) {
@@ -351,7 +351,7 @@ s32 CFieldUpper::func_v5(s32 a1) {
         }
     }
     func_ov002_02106b74();
-    ((Unk020011cc *) v2)->func_02000ff0(v3);
+    v2->func_02000ff0(v3);
     return 1;
 }
 
@@ -1129,18 +1129,18 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
     struct CFieldActorManage *v5;
     struct Unk0201a5f8Z *v15;
     s32 v18;
-    s32 v2;
+    struct Unk0201a5f8Y *v2;
     struct Unk0201a5f8Z *v20;
     u32 v10;
     s32 v7;
     s32 v17;
 
     s32 sp10[8] = {36, 37, 38, 39, 40, 41, 42, 43};
-    v2 = mUnk_08.mUnk_27c[1].mUnk_fe0;
+    v2 = (Unk0201a5f8Y *) mUnk_08.mUnk_27c[1].mUnk_fe0;
     if (v2 == 0) {
         return;
     }
-    v3 = func_0201a5f8((struct Unk0201a5f8Y *) v2, 0xa);
+    v3 = func_0201a5f8(v2, 0xa);
     if (v3 == 0 || (v1 = data_ov002_021260e0) == 0) {
         return;
     }
@@ -1166,7 +1166,7 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
                 default:
                     continue;
             }
-            v15 = func_0201a5f8((struct Unk0201a5f8Y *) v2, sp10[v10]);
+            v15 = func_0201a5f8(v2, sp10[v10]);
             s32 x = v12->func_v11()->mUnk_00;
             s32 y = v12->func_v11()->mUnk_04;
             v17 = (x >> 0xc) / v7 + 8 - mUnk_23ec;
@@ -1187,7 +1187,7 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
         }
     }
     for (; v10 < 8; v10++) {
-        v20 = func_0201a5f8((struct Unk0201a5f8Y *) v2, sp10[v10]);
+        v20 = func_0201a5f8(v2, sp10[v10]);
         v20->mUnk_04 = 0;
     }
 }

@@ -481,7 +481,7 @@ u8 data_ov027_020eac30[8] = "%s %05d";
 s32 data_ov027_020eac38 = 3;
 
 void UnkStruct_ov027_020e84e0::func_ov027_020e8844(s32 a1) {
-    void *v1;
+    class UnkStruct_020aa770 *v1;
 
     func_ov027_020e8c50(1);
     ((UnkStruct_02016094 *) mUnk_00)->func_02016878(1, 0, 0);
@@ -496,12 +496,12 @@ void UnkStruct_ov027_020e84e0::func_ov027_020e8844(s32 a1) {
             8, 0x14, 1, 0, 0);
     ((UnkStruct_020aa770 *) mUnk_04)->func_0200918c(0x10000f9, 0x4a);
     ((UnkStruct_020aa770 *) mUnk_04)->func_0200918c(0x10000f9, 0x3c);
-    v1 = mUnk_04;
+    v1 = (UnkStruct_020aa770 *) mUnk_04;
     if (a1 == 0) {
-        ((UnkStruct_020aa770 *) v1)->func_0200918c(0x10000f9, 0x3b);
+        v1->func_0200918c(0x10000f9, 0x3b);
         return;
     }
-    ((UnkStruct_020aa770 *) v1)->func_0200918c(0x10000f9, 0x3d);
+    v1->func_0200918c(0x10000f9, 0x3d);
 }
 
 void UnkStruct_ov027_020e84e0::func_ov027_020e8958(s32 a1, s32 a2, s32 a3) {

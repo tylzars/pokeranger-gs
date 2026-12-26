@@ -65,7 +65,7 @@ struct Unkov030_020d4990S {
 
 void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
     struct Unkov030_020d05e0 *a1 = (Unkov030_020d05e0 *) param_1;
-    void *v1;
+    class UnkStruct_020b61b0 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -81,12 +81,12 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
     s32 v14;
     s32 v15;
 
-    v1 = ((u8 *) &data_020b61b0);
+    v1 = (UnkStruct_020b61b0 *) ((u8 *) &data_020b61b0);
     CSignMemoInputState::func_v1((Unkov030_020d05e0 *) ((s32) a1), (s32) a2);
     v2 = mUnk_04;
     switch (v2) {
         case 5:
-            v3 = ((UnkStruct_020b61b0 *) v1)->func_02022664(0);
+            v3 = v1->func_02022664(0);
             if (v3 != 0) {
                 return;
             }
@@ -114,12 +114,12 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
             ((UnkStruct_0201fd68 *) mUnk_0c)->func_02020abc();
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
-            ((UnkStruct_020b61b0 *) v1)->func_020224f0(0, 0xf, 2);
-            ((UnkStruct_020b61b0 *) v1)->func_020224f0(1, 0xf, 2);
+            v1->func_020224f0(0, 0xf, 2);
+            v1->func_020224f0(1, 0xf, 2);
             mUnk_04 = 8;
             return;
         case 8:
-            v8 = ((UnkStruct_020b61b0 *) v1)->func_02022664(0);
+            v8 = v1->func_02022664(0);
             if (v8 != 0) {
                 return;
             }
@@ -148,7 +148,7 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
             mUnk_04 = 6;
             return;
         case 6:
-            v14 = ((UnkStruct_020b61b0 *) v1)->func_02022664(0);
+            v14 = v1->func_02022664(0);
             if (v14 != 0) {
                 return;
             }

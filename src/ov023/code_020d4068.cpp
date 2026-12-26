@@ -296,16 +296,16 @@ s32 func_ov023_020d41e0(s32 a0, CActor *a1, struct Unkov023_020d41e0B a2) {
 
 void func_ov023_020d449c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     struct Unkov023_020d449cZ *v1;
-    void *v2;
+    struct Unk0200e724Z *v2;
 
     v1 = (struct Unkov023_020d449cZ *) func_ov023_020d45bc(a0, a1);
     if (!v1) {
         return;
     }
-    v2 = (u8 *) &data_ov023_020d9470.mUnk_1814;
-    v1->mUnk_00 = func_0200e724((struct Unk0200e724Z *) v2, a2, -1, 5, 0, 0, 0, 0, 0, 0);
+    v2 = (Unk0200e724Z *) (u8 *) &data_ov023_020d9470.mUnk_1814;
+    v1->mUnk_00 = func_0200e724(v2, a2, -1, 5, 0, 0, 0, 0, 0, 0);
     if (a3 != 0) {
-        v1->mUnk_04 = func_0200e724((struct Unk0200e724Z *) v2, a3, -1, 5, 0, 0, 0, 0, 0, 0);
+        v1->mUnk_04 = func_0200e724(v2, a3, -1, 5, 0, 0, 0, 0, 0, 0);
     }
     v1->mUnk_08 = a4;
     v1->mUnk_0c = a5;

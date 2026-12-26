@@ -219,7 +219,7 @@ s32 func_ov002_0211ab24(void) {
         v2->func_ov002_0210107c();
         v2->func_v5(1, 1);
         v2->mUnk_f0.mUnk_04 = 0;
-        func_0200e920((struct Unk0200e724Z *) &v1->mUnk_1dfc, (struct UnkS32x3 *) v2->mUnk_820);
+        func_0200e920((struct Unk0200e724Z *) &v1->mUnk_1dfc, v2->mUnk_820);
         v2->mUnk_820 = 0;
         v3 = v2->mUnk_824;
         if (v3 != 0) {
@@ -278,7 +278,7 @@ s32 func_ov002_0211ad20(void) {
         v2->func_ov002_0210107c();
         v2->func_v5(1, 1);
         v2->mUnk_f0.mUnk_04 = 0;
-        func_0200e920((struct Unk0200e724Z *) &v1->mUnk_1dfc, (struct UnkS32x3 *) v2->mUnk_820);
+        func_0200e920((struct Unk0200e724Z *) &v1->mUnk_1dfc, v2->mUnk_820);
         v2->mUnk_820 = 0;
         v3 = v2->mUnk_824;
         if (v3 != 0) {

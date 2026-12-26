@@ -125,7 +125,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             a->func_v11(-1)->func_v5(0x100, 0);
             data_020b617c.func_0202208c(8);
             CFieldPlayer *v1 = a->func_v11(-1);
-            func_0200e920((struct Unk0200e724Z *) &a->mUnk_1dfc, (struct UnkS32x3 *) v1->mUnk_820);
+            func_0200e920((struct Unk0200e724Z *) &a->mUnk_1dfc, v1->mUnk_820);
             CFieldPlayer *v2 = a->func_v11(-1);
             v2->mUnk_820 = NULL;
             CFieldPlayer *v3 = a->func_v11(-1);

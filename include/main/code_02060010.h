@@ -20,7 +20,7 @@ struct Unkov003_02106bbc_112;
 struct Unk02060148 {
     /* 00 */ u8 pad_00[0xc4];
     /* c4 */ s32 mUnk_c4[8];
-    /* e4 */ struct Unk02016900 *mUnk_e4;
+    /* e4 */ class UnkStruct_02016094 *mUnk_e4;
 };
 
 struct Unk02018354Z {

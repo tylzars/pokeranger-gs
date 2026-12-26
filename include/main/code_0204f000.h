@@ -43,7 +43,7 @@ public:
     void func_020506b4(s32 a1);
 
     /* 004 */ CActor mUnk_04[2];
-    /* 3ac */ s32 mUnk_3ac;
+    /* 3ac */ class CActorDataManage *mUnk_3ac;
     /* 3b0 */ CActor *mUnk_3b0;
     /* 3b4 */ s32 mUnk_3b4;
     /* 3b8 */ s32 mUnk_3b8;

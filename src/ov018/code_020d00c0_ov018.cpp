@@ -303,7 +303,7 @@ void CStylerCustomScene::func_ov018_020d0a68() {
     s32 v6;
     s32 v7;
     s32 v8;
-    u8 *v9;
+    class UnkStruct_02016094 *v9;
     s32 v10;
     s32 v11;
     s32 v12;
@@ -350,12 +350,12 @@ void CStylerCustomScene::func_ov018_020d0a68() {
             v8 = mUnk_30.func_02017408(0, 0x2b);
             mUnk_30.func_0201734c(0, 0x29, v8, mUnk_30.func_020174a8(0, 0x29));
         } else {
-            v9 = (u8 *) &mUnk_30;
+            v9 = (UnkStruct_02016094 *) (u8 *) &mUnk_30;
             if (v7 < 0x3e8) {
-                v10 = ((UnkStruct_02016094 *) v9)->func_02017408(0, 0x2a);
+                v10 = v9->func_02017408(0, 0x2a);
                 mUnk_30.func_0201734c(0, 0x29, v10, mUnk_30.func_020174a8(0, 0x29));
             } else {
-                ((UnkStruct_02016094 *) v9)->func_02017548(0, 0x29);
+                v9->func_02017548(0, 0x29);
             }
         }
     }

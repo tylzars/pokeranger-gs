@@ -686,7 +686,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d2ba4() {
 
 void CMultiPlayQuestDictionaryScene::func_ov026_020d2c14(s32 a1, s32 a2) {
     s32 v1;
-    void *v2;
+    class Unk020bd32c *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -694,12 +694,12 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d2c14(s32 a1, s32 a2) {
 
     func_020168ac((struct Unk02016750 *) &mUnk_10, 0, 0xb, 0, 0, a1 << 4, 0xb0, 0x10);
     v1 = mUnk_23cc;
-    v2 = ((u8 *) &data_020bd32c);
+    v2 = (Unk020bd32c *) ((u8 *) &data_020bd32c);
     if (a2 < mUnk_23e4[v1]) {
         switch (v1) {
             case 0:
                 v3 = mUnk_23d8[v1][a2];
-                v4 = ((Unk020bd32c *) v2)->func_0205d6e8(v3) == 2;
+                v4 = v2->func_0205d6e8(v3) == 2;
                 if (v4 != 0) {
                     mUnk_10.func_02016900(0, a1);
                 } else {
@@ -710,7 +710,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d2c14(s32 a1, s32 a2) {
                 break;
             case 1:
                 v5 = mUnk_23d8[v1][a2];
-                v6 = ((Unk020bd32c *) v2)->func_0205d614(v5) == 2;
+                v6 = v2->func_0205d614(v5) == 2;
                 if (v6 != 0) {
                     mUnk_10.func_02016900(0, a1);
                 } else {

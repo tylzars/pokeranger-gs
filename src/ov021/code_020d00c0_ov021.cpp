@@ -845,7 +845,7 @@ void CNameEntryUsScene::func_ov021_020d1f2c() {
 
 void CNameEntryUsScene::func_ov021_020d20f8() {
     s32 v1;
-    void *v2;
+    class UnkStruct_020b617c *v2;
     class UnkStruct_020aa770 *v3;
     s32 v4;
     s32 v5;
@@ -855,7 +855,7 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
     u8 sp14[52];
 
     v1 = 0;
-    v2 = ((u8 *) &data_020b617c);
+    v2 = (UnkStruct_020b617c *) ((u8 *) &data_020b617c);
     v3 = &data_020aa770;
     v4 = 0;
     while (v4 < 8) {
@@ -866,7 +866,7 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
         }
     }
     if (v1 > 0 || mUnk_23b0[0].mUnk_04 == -1) {
-        ((UnkStruct_020b617c *) v2)->func_0202208c(0xe5);
+        v2->func_0202208c(0xe5);
         mUnk_14.func_02016c84(0, 0x4c, 0x15);
         mUnk_23a8 = 0x40;
         func_ov021_020d1894();
@@ -894,5 +894,5 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
                               0, 1, 1, 0);
         return;
     }
-    ((UnkStruct_020b617c *) v2)->func_0202208c(0xe1);
+    v2->func_0202208c(0xe1);
 }

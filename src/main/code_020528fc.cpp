@@ -845,7 +845,7 @@ s32 CPokemonSkill::func_02053fac() {
     struct Unk02055da8C *v8;
     s32 v9;
     s32 v10;
-    s32 v11;
+    struct Unk02021700B *v11;
     s32 v12;
     UnkStruct_02053858 *v13;
     struct Unk02055da8C *v14;
@@ -880,11 +880,11 @@ s32 CPokemonSkill::func_02053fac() {
                     v10 = (s32) func_0200e61c((CActorDataManage *) mUnk_194, v9 + 0x190d, 1, 0x65);
                 }
             }
-            v11 = (s32) func_02052cc4((struct Unk02052cc4 *) &mUnk_88, mUnk_178);
+            v11 = func_02052cc4((struct Unk02052cc4 *) &mUnk_88, mUnk_178);
             if (v11 == 0) {
                 return 0;
             }
-            mUnk_90 = (struct Unk02021700B *) v11;
+            mUnk_90 = v11;
             v12 = 0;
             if (mUnk_18c > 0) {
                 do {

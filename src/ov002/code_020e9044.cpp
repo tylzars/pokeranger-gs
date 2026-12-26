@@ -503,7 +503,7 @@ struct Unkov002_020e96ccZ {
     /* 000 */ s32 pad_00[5];
     /* 014 */ u8 mUnk_14[0x108];
     /* 11c */ class CFieldPartyNpc *mUnk_11c;
-    /* 120 */ s32 mUnk_120;
+    /* 120 */ class CFieldPartyNpc *mUnk_120;
 };
 
 struct Unkov002_020e96ccY {
@@ -529,7 +529,7 @@ void func_ov002_020e96cc(struct Unkov002_020e96ccZ *a0, struct Unkov002_020e96cc
     UnkS32x2 spc;
 
     UnkS32x2 *v1 __attribute__((aligned(4))) =
-        (UnkS32x2 *) func_ov002_020ec5a4((s32) a0->mUnk_14, (CFieldPartyNpc *) a0->mUnk_120);
+        (UnkS32x2 *) func_ov002_020ec5a4((s32) a0->mUnk_14, a0->mUnk_120);
     func_ov002_020ec2b4((struct Unkov002_020ec5d8Z *) a0->mUnk_14, v1);
     v2 = func_02003108(v1->mUnk_00 - a1->mUnk_b4, v1->mUnk_04 - a1->mUnk_b8);
     if (a1->mUnk_0c == 1) {

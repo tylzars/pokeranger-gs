@@ -204,7 +204,7 @@ void Unkov003_0210baec::func_ov003_0210bb3c() {
     mUnk_04.func_0200a8b8(&mUnk_04.mUnk_3c, v1 + 1, 0);
     mUnk_04.func_0200a8b8(&mUnk_04.mUnk_20, v1 + 2, 0);
     DC_StoreAll();
-    v2 = (struct UnkU16x3 *) mUnk_04.mUnk_20.mUnk_18;
+    v2 = mUnk_04.mUnk_20.mUnk_18;
     v3 = v2->mUnk_00;
     Unkov003_0210bb3cE v4 = (v2->mUnk_04 == 0) ? Unkov003_0210bb3cE_0 : Unkov003_0210bb3cE_1;
     *(vu16 *) 0x400000a =
