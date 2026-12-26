@@ -1961,7 +1961,7 @@ void CFieldContext::func_ov002_020d8698(s32 a1) {
     v1 = data_020bd3f4.func_0205f364(a1);
     v2 = data_020bd32c.func_0205e9f4()->mUnk_00 >> 8;
     func_02079fa8(data_020bd32c.func_0205e9f4(), mUnk_2370);
-    func_0200200c((struct Unk0200200cZ *) &mUnk_1fd0, mUnk_2370, v2, 1);
+    mUnk_1fd0.func_0200200c(mUnk_2370, v2, 1);
     mUnk_2378->func_0200925c(v1->mUnk_03 + 0x1000003, mUnk_2374);
     data_020aa770.func_0200916c(mUnk_2378);
     mUnk_2188 = v1->mUnk_03 + 0x1000003;

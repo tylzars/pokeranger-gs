@@ -6,11 +6,8 @@
 #include "code_02068e10.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unk02002218;
 struct Unk01ff8050B;
 struct Unk02001f6c;
-struct Unk0200200cZ;
-struct Unk02002038Z;
 struct Unk02002330;
 struct Unk0200bb78;
 struct Unk0207bb44;
@@ -42,20 +39,6 @@ struct Unk02001f6c {
     /* c */ s32 mUnk_0c;
 };
 
-struct Unk0200200cZ {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ struct Unk0200bb78 **mUnk_0c;
-};
-
-struct Unk02002038Z {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ void *mUnk_0c;
-};
-
 struct Unk0207d590 {
     /* 00 */ struct Unk0207bb44 *mUnk_00;
     /* 04 */ struct Unk0207d590 *mUnk_04;
@@ -72,11 +55,23 @@ struct Unk0207d590 {
     /* 38 */ s32 mUnk_38;
 };
 
+struct Unk02002ea8Z {
+    void func_02002ea8(FSFile *a1, s32 a2, struct Unk0200bb78 **a3, s32 a4);
+    void func_02002f38();
+    void func_02002f8c();
+    void func_02002fec();
+    /* 000 */ FSFile *mUnk_00;
+    /* 004 */ struct Unk0200bb78 **mUnk_04;
+    /* 008 */ s32 mUnk_08;
+    /* 00c */ s32 mUnk_0c;
+    /* 010 */ s32 mUnk_10;
+    /* 014 */ u8 mUnk_14[0x21c];
+    /* 230 */ s32 mUnk_230;
+};
+
 struct Unk02002330 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk0207d590 mUnk_08;
-    /* 44 */ u8 pad_44[0xc];
+    /* 00 */ FSFileID mUnk_00;
+    /* 08 */ FSFile mUnk_08;
     /* 50 */ u8 mUnk_50[0x4];
     /* 54 */ s32 mUnk_54;
     /* 58 */ s32 mUnk_58;
@@ -199,8 +194,14 @@ struct E02002190 {
     s32 mUnk_00;
     CBinaryFile *mUnk_04;
     struct Unk02002330 *mUnk_08;
-    u8 mUnk_0c[0x48];
+    FSFile mUnk_0c;
     u8 mUnk_54[0xc];
+};
+
+// a thread with its stack
+struct Unk02002a34Thread {
+    /* 0000 */ OSThread mUnk_00;
+    /* 00c0 */ u8 mUnk_c0[0x1000];
 };
 
 class CBinaryFileLoadManage {
@@ -216,9 +217,14 @@ public:
     void func_02002330(s32 a1);
     void func_020028bc();
     s32 func_02002960(s32 a1, const char *file, s32 line, const char *function);
-    s32 func_02002a34(struct Unk02002a34B *p1);
+    s32 func_02002a34(E02002190 *a1);
     s32 func_02002e10();
-    s32 func_02002d14(struct Unk02002d14Y *a1);
+    s32 func_02002d14(E02002190 *a1);
+    s32 func_02002254(u32 a1, char *a2, s32 a3);
+    void func_02002800(class CBinaryFile *a1);
+    s32 func_020029a0(s32 a1);
+    s32 func_020023ac(class CBinaryFile *a1, u32 a2, s32 a3, s32 a4);
+    s32 func_020029bc(s32 a1, s32 a2, s32 a3);
 
     /* 0004 */ s32 mUnk_04;
     /* 0008 */ s32 mUnk_08;
@@ -230,14 +236,13 @@ public:
     /* 0428 */ s32 mUnk_428;
     /* 042c */ s32 mUnk_42c;
     /* 0430 */ s32 mUnk_430;
-    /* 0434 */ u8 mUnk_434[0x234];
+    /* 0434 */ struct Unk02002ea8Z mUnk_434;
     /* 0668 */ u16 mUnk_668;
     /* 066a */ u16 mUnk_66a;
     /* 066c */ E02002190 mUnk_66c[256];
-    /* 666c */ u8 mUnk_666c[0x64];
-    /* 66d0 */ s32 mUnk_66d0;
-    /* 66d4 */ u8 pad_66d4[0x2058];
-    /* 872c */ u8 mUnk_872c[0x10c0];
+    /* 666c */ OSThread mUnk_666c;
+    /* 672c */ u8 mUnk_672c[0x2000];
+    /* 872c */ struct Unk02002a34Thread mUnk_872c;
 };
 
 class CTouchPanelNone : public CTouchPanel {

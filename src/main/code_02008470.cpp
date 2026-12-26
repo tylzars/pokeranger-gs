@@ -372,7 +372,7 @@ void Unk020aa714::func_02008dd8(s32 a1, s32 a2) {
 
     v1 = func_02001154();
     func_0200113c(0);
-    data_020aa2d4->func_v0((void *) ((s32) this + a1 * 0x1c), a2, 0, 0);
+    data_020aa2d4->func_v0(&mUnk_00[a1], a2, 0, 0);
     func_0200113c(v1);
 }
 

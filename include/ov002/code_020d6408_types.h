@@ -28,6 +28,8 @@ class CBinaryFileBase {
 public:
     CBinaryFileBase();
     virtual ~CBinaryFileBase();
+    void *func_0200200c(void *a1, s32 a2, s32 a3);
+    void Release();
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
