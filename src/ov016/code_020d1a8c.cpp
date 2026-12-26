@@ -1,3 +1,4 @@
+#include "main/code_02003ca0.h"
 #include "unk_plain_types.h"
 #include "ov016/code_020d00c0_ov016.h"
 #include "code_02073038.h"
@@ -92,7 +93,7 @@ void CFieldMenuSuspendScene::LoadResource() {
     (&mUnk_10)->func_0201620c(1, 0);
     mUnk_2398.func_0205f88c();
     data_020bd32c.func_0205e43c(0, 0);
-    func_020228ec((Unk020228ec *) (Unk020b6208 *) func_020227d8(), 0x41);
+    func_020227d8()->func_020228ec(0x41);
     ((data_020aa2d4))
         ->func_02002960(v1, "FieldMenuSuspendScene.cpp", 0x9b, __FUNCTION__);
     data_020b61b0.func_020225a0(0);
@@ -122,7 +123,7 @@ s32 CFieldMenuSuspendScene::func_v2() {
         }
     } else {
         if (v1 == 1) {
-            if (func_02022800((u16 *) (Unk020b6208 *) func_020227d8()) != 0) {
+            if (func_020227d8()->func_02022800() != 0) {
                 return -2;
             }
             data_020b61b0.func_02022538(0, 0x1e, 1);

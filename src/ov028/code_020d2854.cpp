@@ -1,3 +1,4 @@
+#include "main/code_02003ca0.h"
 #include "unk_plain_types.h"
 #include "main/code_02023f64.h"
 #include "ov028/code_020d2854.h"
@@ -85,21 +86,21 @@ s32 func_ov028_020d28c0(s32 a0, s32 a1) {
 }
 
 void func_ov028_020d2924(CDemoContext *a0, s32 a1, s32 a2, s32 a3) {
-    Unk020228b8 *v1;
+    Unk020b6208 *v1;
     s32 v2;
 
     a0->mUnk_1c8 = a0->mUnk_1c8 | 8;
-    v1 = (Unk020228b8 *) func_020227d8();
+    v1 = func_020227d8();
     if (a3 == 0) {
-        func_02022bb8(v1);
+        v1->func_02022bb8();
     }
     a0->mUnk_66c = a2;
     if (a2 == 1) {
-        func_02022a6c(v1, a1);
+        v1->func_02022a6c(a1);
     } else {
         data_020bd32c.func_0205bd10();
         data_020b617c.func_02021814();
-        func_02022a04(v1, a1);
+        v1->func_02022a04(a1);
     }
     if (a3 != 0) {
         return;
@@ -108,7 +109,7 @@ void func_ov028_020d2924(CDemoContext *a0, s32 a1, s32 a2, s32 a3) {
         func_ov028_020d29d4(a0);
         v2 = (a0->mUnk_1c8 & 8) != 0;
     } while (v2 == 1);
-    func_02022bc4(v1);
+    v1->func_02022bc4();
 }
 
 static inline s32 Unk020d29d4_Pending(CDemoContext *a0) {
@@ -116,18 +117,18 @@ static inline s32 Unk020d29d4_Pending(CDemoContext *a0) {
 }
 
 void func_ov028_020d29d4(CDemoContext *a0) {
-    Unk020228b8 *v2;
+    Unk020b6208 *v2;
     s32 v3;
 
     if (!Unk020d29d4_Pending(a0)) {
         return;
     }
-    v2 = (Unk020228b8 *) func_020227d8();
-    v3 = func_02022b3c((Unk020228b8_2 *) v2);
+    v2 = func_020227d8();
+    v3 = v2->func_02022b3c();
     if (v3 == 0) {
         return;
     }
-    func_02022b84(v2);
+    v2->func_02022b84();
     a0->mUnk_1c8 = a0->mUnk_1c8 & ~8;
     a0->mUnk_670 = 0;
     if ((v3 & 0x80) != 0) {

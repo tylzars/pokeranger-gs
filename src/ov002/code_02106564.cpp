@@ -75,8 +75,6 @@
 #include "gx_inlines.h"
 #include "main/code_02008470.h"
 
-typedef s32 (*FN)(...);
-
 CFieldUpper::CFieldUpper() {
     mUnk_0c = 0;
     mUnk_04 = 0;

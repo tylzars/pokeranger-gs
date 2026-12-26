@@ -75,14 +75,6 @@
 #include "ov002/code_020e2f54.h"
 #include "ov003/code_021198c8.h"
 
-extern CCommuCaptureCommandManage data_ov003_02122ae0;
-
-struct Unkov003_020ffbd8Z {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0xa];
-};
-
 CCommuCapturePlayer::CCommuCapturePlayer() {}
 
 CCommuCapturePlayer::~CCommuCapturePlayer() {}

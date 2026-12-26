@@ -485,39 +485,9 @@ s32 CMultiPlayPartnerInfo::func_ov026_020d7db0(s32 a1) {
 extern s32 data_ov026_020e6d60;
 
 extern s32 data_ov026_020e6d60;
-s32 func_ov026_020d9754(...);
-
-struct Unkov026_020d8404Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 (*mUnk_04)(...);
-};
-
-struct A8404 {
-    u8 pad[0x2474];
-    UnkVirtuals *a[3];
-    UnkVirtuals *b[3];
-};
-
-s32 func_ov026_020d8c58(...);
-
-s32 func_ov026_020d9dc4(...);
-s32 func_ov026_020d986c(...);
-s32 func_ov026_020d98fc(...);
-s32 func_ov026_020d9c14(...);
-s32 func_ov026_020d9c58(...);
-s32 func_ov026_020d9c9c(...);
-
-extern s32 data_ov026_020e6570[];
 
 inline CCsv2BinData::~CCsv2BinData() {}
 
 // non-matching: size, frame
-struct B9d1c {
-    u8 pad[0x2438];
-    struct Unk020f4380 r[2];
-};
-struct P9d1c {
-    s32 x, y;
-};
 
 UnkStruct_ov026_020e6d70 data_ov026_020e6d70;

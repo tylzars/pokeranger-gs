@@ -419,7 +419,7 @@ src/main/code_0202271c.cpp:
     .init       start:0x02095e40 end:0x02095e6c
     .ctor       start:0x020a1bc0 end:0x020a1bc4
     .data       start:0x020a2ff0 end:0x020a3020
-    .bss        start:0x020b61fc end:0x020b6454
+    .bss        start:0x020b61fc end:0x020b645c
 
 // provisional: file name and boundaries
 src/main/code_020228ec.cpp:

@@ -127,27 +127,8 @@
 #include "main/code_020596a0.h"
 
 typedef s32 (*FN)(...);
-s32 func_02058300(...);
-s32 func_ov002_02115438(...);
-
-struct Unkov002_0211518cV {
-    /* 000 */ u8 pad_00[0x860];
-    /* 860 */ s32 mUnk_860;
-};
-
-struct Unkov002_0211518cU {
-    /* 000 */ u8 pad_00[0x148];
-    /* 148 */ s32 mUnk_148;
-};
 
 typedef s32 (*FN)(...);
-
-struct O02115970 {
-    u8 pad_0000[0x57b4];
-    u8 mUnk_57b4;
-    u8 pad_57b5[0x17];
-    u8 mUnk_57cc[4][6];
-};
 
 CCommuWaitingRoomState::CCommuWaitingRoomState() {
     mUnk_04 = &mUnk_08;

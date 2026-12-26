@@ -80,11 +80,6 @@ CCapturePokemon::~CCapturePokemon() {
     func_v27();
 }
 
-struct Unkov003_020f85d8_2 {
-    /* 000 */ u8 pad_00[0x534];
-    /* 534 */ u8 mUnk_534;
-};
-
 void CCapturePokemon::func_v26() {
     s32 v2;
     UnkStruct_020edb9cD *v1;

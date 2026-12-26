@@ -60,8 +60,6 @@ void CWaterContext::func_v0() {
     func_ov023_020d60ec(&a0->mUnk_994);
 }
 
-class ScriptRunner;
-
 void *CWaterContext::func_v1(s32 a1) {
     switch (a1) {
         case 1:

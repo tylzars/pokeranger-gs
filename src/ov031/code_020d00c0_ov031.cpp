@@ -30,11 +30,8 @@
 #include "main/code_0205c000.h"
 #include "gx_inlines.h"
 
-struct Unk020228ec;
-struct Unk020b6208;
-struct Unk020b6208 *func_020227d8(void);
-s32 func_02022800(u16 *a0);
-s32 func_020228ec(struct Unk020228ec *a0, s32 a1);
+#include "main/code_0202271c.h"
+#include "main/code_02003ca0.h"
 
 extern class UnkStruct_020bd3f4 data_020bd3f4;
 struct Xy31_ {
@@ -89,7 +86,7 @@ void CSaveBetweenChaptersScene::LoadResource() {
     if (data_020bd32c.func_0205c418(v4) == 0) {
         v4 |= 0x80;
     }
-    func_020228ec((struct Unk020228ec *) (struct Unk020b6208_5 *) func_020227d8(), v4);
+    func_020227d8()->func_020228ec(v4);
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
     data_020b61b0.func_020224f0(0, 0, 1);
@@ -146,7 +143,7 @@ s32 CSaveBetweenChaptersScene::func_v2() {
     v1 = mUnk_10;
     switch (v1) {
         case 0:
-            if (func_02022800((u16 *) func_020227d8()) == 0) {
+            if (func_020227d8()->func_02022800() == 0) {
                 data_020b61b0.func_02022538(0, 0x1e, 1);
                 data_020b61b0.func_02022538(1, 0x1e, 1);
                 mUnk_10 = 1;

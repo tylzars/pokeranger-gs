@@ -250,12 +250,3 @@ void CSkyUpper::func_ov003_02112c34() {
     }
 }
 
-struct Unkov003_02113568B {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unkov003_02113568C {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ struct Unkov003_02113568B mUnk_08[4];
-};

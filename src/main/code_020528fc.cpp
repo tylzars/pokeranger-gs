@@ -255,11 +255,6 @@ s32 CPokemonSkillScriptManage::func_02052c50() {
     return 1;
 }
 
-struct Unk02052cc4 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk02052cc4B *mUnk_04;
-};
-
 static inline BOOL Done_i(struct Item_i *p) {
     return p->mUnk_18 == 5;
 }
@@ -829,8 +824,6 @@ s32 CPokemonSkill::func_02053fac() {
             return 0;
     }
 }
-
-class ScriptRunner;
 
 s32 CPokemonSkill::func_v11(s32 a1) {
     s32 v1;

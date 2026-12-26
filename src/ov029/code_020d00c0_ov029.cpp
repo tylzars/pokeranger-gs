@@ -1,3 +1,4 @@
+#include "main/code_02003ca0.h"
 #include "unk_plain_types.h"
 #include "ov029/code_020d00c0_ov029.h"
 #include "registers.h"
@@ -243,7 +244,7 @@ void CMultiPlayToFieldScene::LoadResource() {
     data_020b617c.func_02021c8c();
     data_020aa7a0.func_02009db0();
     data_020bd32c.func_0205e43c(NULL, NULL);
-    func_020228ec((struct Unk020228ec *) func_020227d8(), 0x80);
+    func_020227d8()->func_020228ec(0x80);
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
     data_020b61b0.func_020224f0(0, 0, 1);
@@ -295,7 +296,7 @@ s32 CMultiPlayToFieldScene::func_v2() {
     v1 = mUnk_68;
     switch (v1) {
         case 0:
-            if (func_02022800((u16 *) (Unk020b6208 *) func_020227d8()) == 0) {
+            if (func_020227d8()->func_02022800() == 0) {
                 data_020b61b0.func_02022538(0, 0x1e, 1);
                 data_020b61b0.func_02022538(1, 0x1e, 1);
                 mUnk_68 = 1;

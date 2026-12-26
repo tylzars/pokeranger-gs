@@ -80,11 +80,6 @@ public:
     /* 0004 */ CDemoWave mUnk_04;
     /* 08f0 */ CDemoCloud mUnk_8f0;
     /* 19c8 */ CDemoSky mUnk_19c8;
-};
-
-// The object reaches past the 0x1be8 bytes of the class: data_ov028_020ee9d0 is
-// its tail, which the symbol rows still list on its own.
-struct UnkStruct_020da2acTail : public UnkStruct_020da2ac {
     /* 1be8 */ struct UnkS32x4 mUnk_1be8;
     /* 1bf8 */ struct UnkS32x4 mUnk_1bf8;
     /* 1c08 */ s32 mUnk_1c08;

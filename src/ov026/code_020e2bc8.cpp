@@ -79,47 +79,14 @@
 #include "ov026/code_020e2a08_ov026.h"
 #include "main/code_0201ab68.h"
 
-s32 func_020624e4(...);
 s32 func_020445fc(...);
 s32 func_ov026_020e0d40(...);
 
 s32 func_ov026_020defc4(...);
 
-s32 func_ov026_020df794(...);
-
-s32 func_ov026_020df208(...);
 s32 func_ov026_020e0d40(...);
-s32 func_ov026_020df074(...);
-s32 func_ov026_020df6a0(...);
-s32 func_ov026_020df740(...);
-
-struct Unkov026_020e1048Z {
-    /* 00 */ s32 pad_00[16];
-};
-
-struct Unkov026_020e1048Y {
-    /* 00 */ struct Unkov026_020e1048Z mUnk_00;
-};
 
 s32 func_ov026_020defc4(...);
-
-s32 _Znwm(...);
-
-struct Unkov026_020e1dd0 {
-    /* 0000 */ u8 pad_00[0x10];
-    /* 10 */ class UnkStruct_02016094 mUnk_10;
-    /* 2398 */ class UnkStruct_020aa770 *mUnk_2398;
-    /* 239c */ u8 pad_239c[0x48];
-    /* 23e4 */ s32 mUnk_23e4;
-    /* 23e8 */ u8 pad_23e8[0x4];
-    /* 23ec */ s32 mUnk_23ec;
-    /* 23f0 */ u8 pad_23f0[0x1e4];
-    /* 25d4 */ s32 mUnk_25d4;
-};
-
-s32 _ZN19CMultiPlayMenuScene7func_v3Ev(...);
-
-class UnkStruct_020422a4;
 
 CMultiPlaySealInfo::CMultiPlaySealInfo() : mUnk_04(0) {
     struct UnkS32x2 *v2;

@@ -1,3 +1,4 @@
+#include "main/code_02003ca0.h"
 #include "main/code_0200d5ec.h"
 #include "main/code_0200ce30.h"
 #include "main/code_0200d554.h"
@@ -132,7 +133,7 @@ void CGameSystem::InitSystem(struct Unk0200d668 *a1) {
     data_020aa714.func_02008dd8(1, 0x1000117);
     data_020aa770.func_02009080();
     data_020bd2ac.func_0204efcc(-1);
-    func_02022848((struct Unk02022848Z *) func_020227d8());
+    func_020227d8()->func_02022848();
     data_020aa0c8.func_02000ff0(2);
     data_020b61b0.func_02022474();
     data_020b61b0.func_020225d8(0);

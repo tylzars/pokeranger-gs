@@ -142,7 +142,7 @@ src/ov028/code_020da290.cpp:
     .init       start:0x020dcd60 end:0x020dcd8c
     .ctor       start:0x020dcdb8 end:0x020dcdbc
     .data       start:0x020dd550 end:0x020dd63c
-    .bss        start:0x020ecddc end:0x020ee9d0
+    .bss        start:0x020ecddc end:0x020ee9f4
 
 // provisional: file name and boundaries
 src/ov028/code_020db7a4.cpp:

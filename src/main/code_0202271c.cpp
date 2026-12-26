@@ -72,45 +72,35 @@ struct Unk020b6208 *func_020227d8(void) {
 }
 
 Unk020b6208::~Unk020b6208() {
-    func_020228b8(this);
+    func_020228b8();
 }
 
-s32 func_02022800(u16 *a0) {
+s32 Unk020b6208::func_02022800() {
     s32 v1;
 
-    v1 = *a0;
-    if (v1 != 0 && v1 == 1 && ((ScriptRunner *) (a0 + 6))->ExecInstructions(0xfffff) == 2) {
-        *a0 = 0;
+    v1 = mUnk_00;
+    if (v1 != 0 && v1 == 1 && mUnk_0c.ExecInstructions(0xfffff) == 2) {
+        mUnk_00 = 0;
         return 0;
     }
-    return func_02022bd0(a0);
+    return func_02022bd0();
 }
 
-struct Unk02022848Z {
-    /* 000 */ u16 mUnk_00;
-    /* 002 */ u8 pad_02[0x6];
-    /* 008 */ s32 mUnk_08;
-    /* 0c */ class ScriptRunner mUnk_0c;
-    /* 030 */ u8 mUnk_30[0x200];
-    /* 230 */ u8 mUnk_230[0x1c];
-    /* 24c */ s32 mUnk_24c;
-};
-
-void func_02022848(struct Unk02022848Z *a0) {
-    TryIdentifyBackup((struct Unk020b6208 *) a0);
-    a0->mUnk_00 = 0;
-    a0->mUnk_0c.func_02065940((u8 *) a0->mUnk_30, 0x80);
-    data_020aa2d4->func_v0(a0->mUnk_230, 0x699, 0, 0);
-    a0->mUnk_08 = (s32) func_02021700((CScriptData *) a0->mUnk_230);
-    a0->mUnk_24c = 1;
+void Unk020b6208::func_02022848() {
+    TryIdentifyBackup(this);
+    mUnk_00 = 0;
+    mUnk_0c.func_02065940(mUnk_30, 0x80);
+    data_020aa2d4->func_v0(&mUnk_230, 0x699, 0, 0);
+    mUnk_08 = func_02021700(&mUnk_230);
+    mUnk_24c = 1;
 }
 
-void func_020228b8(Unk020b6208 *a0) {
+void Unk020b6208::func_020228b8() {
     s32 v1;
     s32 v2;
 
-    func_02022b84((struct Unk020228b8 *) a0);
-    v1 = a0->mUnk_230.mUnk_14;
+    func_02022b84();
+    v1 = mUnk_230.mUnk_14;
     v2 = 1;
     if (v1 != 5 && v1 != 0) {
         v2 = 0;
@@ -118,7 +108,7 @@ void func_020228b8(Unk020b6208 *a0) {
     if (v2 == 0) {
         return;
     }
-    a0->mUnk_230.func_02002150();
+    mUnk_230.func_02002150();
 }
 
 Unk020b6208 data_020b6208;

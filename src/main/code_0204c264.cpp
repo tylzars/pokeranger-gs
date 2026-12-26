@@ -447,8 +447,6 @@ s32 func_0204cf2c(CCommuFieldUpperNormal *a0) {
     return 0;
 }
 
-typedef s32 (*FN)(...);
-
 // non-matching: regs, order
 void CCommuFieldUpperNormal::func_0204cfb8(s32 a1, s32 a2) {
     s32 v2;

@@ -154,36 +154,3 @@ void CMenuLabel::func_0201adb4(struct Unk0201adb4B *a1, s32 a2, s32 a3, s32 a4) 
     mUnk_60 = (mUnk_50 - mUnk_58) / mUnk_64;
 }
 
-struct Unk0201b624Y {
-    /* 00 */ struct UnkS32x2 mUnk_00[1];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 pad_6c[2];
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ s32 pad_78;
-    /* 7c */ struct UnkS32x2 mUnk_7c[0x10];
-    /* fc */ s32 mUnk_fc;
-};

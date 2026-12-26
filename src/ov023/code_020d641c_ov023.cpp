@@ -414,8 +414,6 @@ void CWaterPlayer::func_ov023_020d7030() {
     }
 }
 
-struct Unkov023_020d1f38B;
-
 void CWaterPlayer::func_ov023_020d70bc() {
     struct Unk02010668 *v1;
     CActor *v2;

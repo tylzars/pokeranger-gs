@@ -776,4 +776,3 @@ void CActorIcon::func_020506b4(s32 a1) {
     }
 }
 
-s32 func_02050b60(...);

@@ -81,11 +81,11 @@ s32 CRetryScene::func_v2() {
     v1->func_0201d5b4();
     switch (mUnk_10) {
         case 0:
-            func_02022a04((struct Unk020228b8 *) func_020227d8(), 0);
+            func_020227d8()->func_02022a04(0);
             mUnk_10 = 1;
             break;
         case 1:
-            v2 = func_02022b3c((struct Unk020228b8_2 *) func_020227d8()) & 0xff;
+            v2 = func_020227d8()->func_02022b3c() & 0xff;
             if (v2 != 0) {
                 if (v2 & 0x80) {
                     switch (v2 & ~0x80) {
@@ -107,7 +107,7 @@ s32 CRetryScene::func_v2() {
                 } else {
                     mUnk_10 = 2;
                 }
-                func_02022b84((struct Unk020228b8 *) func_020227d8());
+                func_020227d8()->func_02022b84();
             }
             break;
         case 2:
@@ -138,11 +138,11 @@ s32 CRetryScene::func_v2() {
             }
             break;
         case 8:
-            func_02022a6c((struct Unk020228b8 *) func_020227d8(), 0);
+            func_020227d8()->func_02022a6c(0);
             mUnk_10 = 9;
             break;
         case 9:
-            if (func_02022b3c((struct Unk020228b8_2 *) func_020227d8()) != 0) {
+            if (func_020227d8()->func_02022b3c() != 0) {
                 data_020b61b0.func_020224f0(0, 0, 0);
                 data_020b61b0.func_020224f0(1, 0, 0);
                 mUnk_18++;

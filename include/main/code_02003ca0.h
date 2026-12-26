@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_020646d4.h"
 #include "unk_plain_types.h"
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
@@ -75,9 +76,31 @@ struct Unk0205ec58 {
 struct Unk020b6208 {
     Unk020b6208();
     ~Unk020b6208();
-    /* 000 */ u8 pad_00[0x230];
+    s32 func_02022800();
+    void func_02022848();
+    void func_020228b8();
+    s32 func_020228ec(s32 a1);
+    s32 func_02022944(s32 a1);
+    void func_0202299c(s32 a1);
+    void func_02022a04(s32 a1);
+    void func_02022a6c(s32 a1);
+    void func_02022ad4(s32 a1);
+    s32 func_02022b3c();
+    void func_02022b84();
+    void func_02022bb8();
+    void func_02022bc4();
+    s32 func_02022bd0();
+
+    /* 000 */ u16 mUnk_00;
+    /* 002 */ u8 pad_02[0x2];
+    /* 004 */ struct Unk02004304 *mUnk_04;
+    /* 008 */ struct ScriptBlock *mUnk_08;
+    /* 00c */ ScriptRunner mUnk_0c;
+    /* 030 */ u8 mUnk_30[0x200];
     /* 230 */ CScriptData mUnk_230;
     /* 248 */ s32 mUnk_248;
+    /* 24c */ s32 mUnk_24c;
+    /* 250 */ s32 mUnk_250;
 };
 
 struct Unk020bd358 {

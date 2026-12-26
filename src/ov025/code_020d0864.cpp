@@ -44,8 +44,6 @@
 #include "main/code_0206149c.h"
 #include "unk_virtuals.h"
 
-extern CDoubleScreenObjectManage data_ov025_020d2f1c;
-
 CDoubleScreenContext::~CDoubleScreenContext() {}
 
 CDoubleScreenColorFilter::CDoubleScreenColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {

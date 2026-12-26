@@ -249,30 +249,6 @@ void UnkStruct_02023088B::func_02023088() {
 
 UnkStruct_020287f4 data_020b6468;
 
-struct Unk020260d0_2 {
-    /* 00 */ struct Unk02025fc4_2 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x70];
-    /* 78 */ s32 mUnk_78;
-};
-
-struct Unk02025fc4_2 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ u8 pad_08[0x8];
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ u8 pad_14[0x10];
-    /* 24 */ s32 (*mUnk_24)(...);
-    /* 28 */ s32 (*mUnk_28)(...);
-    /* 2c */ s32 (*mUnk_2c)(...);
-    /* 30 */ s32 (*mUnk_30)(...);
-    /* 34 */ u8 pad_34[0x18];
-    /* 4c */ s32 (*mUnk_4c)(...);
-    /* 50 */ s32 (*mUnk_50)(...);
-    /* 54 */ u8 pad_54[0x14];
-    /* 68 */ s32 (*mUnk_68)(...);
-};
-
 const struct UnkU16x2 data_02096c58[2] = {{0xf0, 1}, {0, 0}};
 const struct UnkU16x2 data_02096c6a[3] = {{0xe8, 1}, {0xe9, 1}, {0, 0}};
 const struct UnkU16x2 data_02096c76[3] = {{0xef, 1}, {0xf1, 1}, {0, 0}};

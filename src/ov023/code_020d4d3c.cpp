@@ -315,11 +315,3 @@ void CWaterLaser::func_ov023_020d58a8() {
 
 CWaterLaser::~CWaterLaser() {}
 
-struct Unkov023_020d5b18Z;
-
-struct Unk0200fe58C_5 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ Unk0201071cF **mUnk_08;
-    /* 0c */ s32 *mUnk_0c;
-};

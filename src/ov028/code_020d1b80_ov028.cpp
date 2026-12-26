@@ -317,7 +317,7 @@ void func_ov028_020d2410(CDemoContext *a0) {
             v3++;
         } while (v3 < a0->mUnk_658);
     }
-    func_02022b84((struct Unk020228b8 *) (s32) func_020227d8());
+    func_020227d8()->func_02022b84();
     reg_G2_BLDCNT = 0;
 }
 

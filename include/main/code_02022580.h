@@ -20,16 +20,11 @@ class IDrawableListener;
 class UnkStruct_020b61b0;
 struct Unk02022d24Y_2;
 struct Unk02022d24Z_2;
-struct Unk020228b8_2;
-struct Unk02022848Z;
 struct Unk02032f8cB;
 struct Unk01ff8050B;
 struct Unk02004304;
 struct ScriptBlock;
 struct Unk02022610;
-struct Unk020228b8;
-struct Unk020228ec;
-struct Unk0202299c;
 struct Unk02026a20;
 struct Unk02027504;
 struct Unk0202815cB;
@@ -116,13 +111,6 @@ struct Unk020228b8 {
     /* 248 */ u8 pad_248[0x4];
     /* 24c */ s32 mUnk_24c;
     /* 250 */ s32 mUnk_250;
-};
-
-struct Unk0202299c {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ struct Unk02004304 *mUnk_04;
-    /* 008 */ u8 pad_08[0x244];
-    /* 24c */ s32 mUnk_24c;
 };
 
 struct Unk02026a20 {

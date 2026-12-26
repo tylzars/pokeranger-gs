@@ -104,65 +104,6 @@
 #include "unk_virtuals.h"
 #include "main/code_02062d28.h"
 
-struct Unkov002_0210adb0P {
-    void func_ov002_0210adb0_inline(s32 a, s32 b) {
-        mUnk_08 = a;
-        mUnk_0c = b;
-    }
-
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x3];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-struct Unkov002_0210adb0G {
-    /* 00 */ struct Unkov002_0210adb0P mUnk_00[4];
-    /* 40 */ void *mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ u16 mUnk_54;
-    /* 56 */ u8 mUnk_56;
-    /* 57 */ u8 mUnk_57;
-    /* 58 */ u8 mUnk_58;
-    /* 59 */ u8 pad_59[0x5];
-    /* 5e */ u16 mUnk_5e;
-    /* 60 */ u16 mUnk_60;
-    /* 62 */ u16 mUnk_62;
-    /* 64 */ u16 mUnk_64;
-    /* 66 */ u16 mUnk_66;
-    /* 68 */ u16 mUnk_68;
-    /* 6a */ u16 mUnk_6a;
-    /* 6c */ u16 mUnk_6c;
-    /* 6e */ u16 mUnk_6e;
-    /* 70 */ u16 mUnk_70;
-    /* 72 */ u16 mUnk_72;
-    /* 74 */ u16 mUnk_74;
-    /* 76 */ u8 pad_76[0x6];
-    /* 7c */ UnkStruct_020422a4 *mUnk_7c;
-    /* 80 */ u8 mUnk_80;
-    /* 81 */ u8 pad_81[0x3];
-};
-
-extern s32 data_ov002_0212c264;
-
-void *operator new(unsigned long a);
-void func_020226a8(void);
-
-struct Unkov002_0210b420 {
-    /* 00 */ Unk020a1e78 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-extern Unk020a1e78 data_ov002_02121764;
-
 CCommuPlayer::CCommuPlayer() {
     func_ov002_020f7724(0x1cc, 0x18);
     mUnk_7dc |= 0x200;

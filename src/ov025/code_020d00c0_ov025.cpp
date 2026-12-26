@@ -189,4 +189,3 @@ void CDoubleScreenScene::func_v7(s32 a1) {
     v3->func_v0();
 }
 
-extern CDoubleScreenObjectManage data_ov025_020d2f1c;

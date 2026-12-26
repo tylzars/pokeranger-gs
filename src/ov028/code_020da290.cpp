@@ -101,11 +101,11 @@ s32 UnkStruct_020da2ac::func_ov028_020da4c4() {
         return v1;
     }
     mUnk_00 = mUnk_00 | 2;
-    MI_CpuFill8(&((UnkStruct_020da2acTail *) this)->mUnk_1be8, 0, 0x10);
+    MI_CpuFill8(&mUnk_1be8, 0, 0x10);
     mUnk_04.func_ov028_020da8f4();
     mUnk_8f0.func_ov028_020dae4c();
     mUnk_19c8.func_ov028_020db270();
-    MI_CpuFill8(&((UnkStruct_020da2acTail *) this)->mUnk_1bf8, 0, 0x10);
+    MI_CpuFill8(&mUnk_1bf8, 0, 0x10);
     v2 = (mUnk_00 & 8) != 0;
     if (v2 == 1) {
         data_020b6468.func_02022f5c();
@@ -156,7 +156,7 @@ s32 UnkStruct_020da2ac::func_ov028_020da71c(s32 a1) {
     UnkVirtuals *v2;
     UnkVirtuals *v3;
     s32 v4;
-    UnkStruct_020da2acTail *a0 = (UnkStruct_020da2acTail *) this;
+    UnkStruct_020da2ac *a0 = this;
 
     v1 = (mUnk_00 & 1) != 0;
     if (v1 == 0) {

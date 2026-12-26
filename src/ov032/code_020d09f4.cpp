@@ -108,11 +108,11 @@ s32 CDownloadMissionEndScene::func_v2() {
     ((UnkStruct_0201c520 *) v1)->func_0201d5b4();
     switch (mUnk_10) {
         case 0:
-            func_02022a04((struct Unk020228b8 *) func_020227d8(), 0);
+            func_020227d8()->func_02022a04(0);
             mUnk_10 = 1;
             break;
         case 1: {
-            u8 v2 = func_02022b3c((struct Unk020228b8_2 *) (struct Unk020228b8 *) func_020227d8());
+            u8 v2 = func_020227d8()->func_02022b3c();
             if (v2 == 0) {
                 break;
             }
@@ -136,7 +136,7 @@ s32 CDownloadMissionEndScene::func_v2() {
             } else {
                 mUnk_10 = 2;
             }
-            func_02022b84((struct Unk020228b8 *) func_020227d8());
+            func_020227d8()->func_02022b84();
             break;
         }
         case 2: {
@@ -187,11 +187,11 @@ s32 CDownloadMissionEndScene::func_v2() {
         case 3:
             data_020b61b0.func_020224f0(0, 0, 1);
             data_020b61b0.func_020224f0(1, 0, 1);
-            func_020228ec((struct Unk020228ec *) func_020227d8(), 0x80);
+            func_020227d8()->func_020228ec(0x80);
             mUnk_10 = 4;
             break;
         case 4:
-            if (func_02022800((u16 *) func_020227d8()) == 0) {
+            if (func_020227d8()->func_02022800() == 0) {
                 data_020b61b0.func_02022538(0, 30, 1);
                 data_020b61b0.func_02022538(1, 30, 1);
                 mUnk_10 = 5;

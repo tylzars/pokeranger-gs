@@ -733,7 +733,3 @@ void CCapturePichuSupport::func_v7() {
     mUnk_1e4 = 0;
 }
 
-struct Unkov003_020dc96cX {
-    /* 0000 */ s32 pad_00[2507];
-    /* 272c */ s32 mUnk_272c;
-};

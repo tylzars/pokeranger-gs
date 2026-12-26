@@ -88,10 +88,6 @@ struct Unk02040ec4 {
     /* a4 */ s32 mUnk_a4;
 };
 
-struct Unkov002_02107bb0Z {
-    /* 00 */ s32 mUnk_00[7];
-};
-
 typedef s32 (*FN)(...);
 
 CFieldUpperSingle::CFieldUpperSingle() {}

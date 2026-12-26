@@ -395,13 +395,6 @@ void CReleaseScene::func_v7(s32 a1) {
     data_020b4da4.func_0201d6b4();
 }
 
-struct Unkov002_02117c34 {
-    /* 00 */ struct Unkov002_02117c34B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-};
-
 void CReleaseScene::func_ov002_021172d0() {
     CActorManage *v1;
     CActorManage *v2;
