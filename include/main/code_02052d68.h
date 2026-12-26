@@ -228,7 +228,6 @@ public:
 
 class CCapturePokemonSkill : public CPokemonSkill {
 public:
-    CCapturePokemonSkill() {}
     virtual ~CCapturePokemonSkill();
     virtual s32 func_v14(s32 a1);
 };

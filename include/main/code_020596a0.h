@@ -24,6 +24,7 @@ public:
 };
 
 struct UnkStruct_0205aec4 {
+    UnkStruct_0205aec4() {}
     ~UnkStruct_0205aec4() {}
     void func_0205aec4();
     BOOL func_0205afe4(s32 a1, struct Unk0200e61cY *a2, s32 a3);
