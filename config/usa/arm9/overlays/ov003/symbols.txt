@@ -2124,11 +2124,11 @@ _ZTS16CCaptureParticle kind:data(any) addr:0x0211ab78 weak
 _ZTV16CCaptureParticle kind:data(any) addr:0x0211ab8c
 data_ov003_0211ab94 kind:data(any) addr:0x0211ab94
 data_ov003_0211abac kind:data(any) addr:0x0211abac
-_ZTI16CUpperScreenBase kind:data(any) addr:0x0211ac28
-_ZTI13CCaptureUpper kind:data(any) addr:0x0211ac30
-_ZTI24CCaptureUpperClearScreen kind:data(any) addr:0x0211ac38
-_ZTS13CCaptureUpper kind:data(any) addr:0x0211ac44
-data_ov003_0211ac54 kind:data(any) addr:0x0211ac54
+_ZTI16CUpperScreenBase kind:data(any) addr:0x0211ac28 weak
+_ZTI13CCaptureUpper kind:data(any) addr:0x0211ac30 weak
+_ZTI24CCaptureUpperClearScreen kind:data(any) addr:0x0211ac38 weak
+_ZTS13CCaptureUpper kind:data(any) addr:0x0211ac44 weak
+_ZTS16CUpperScreenBase kind:data(any) addr:0x0211ac54 weak
 _ZTS24CCaptureUpperClearScreen kind:data(any) addr:0x0211ac68 weak
 _ZTV13CCaptureUpper kind:data(any) addr:0x0211ac84
 data_ov003_0211ac8c kind:data(any) addr:0x0211ac8c
