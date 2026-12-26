@@ -5837,7 +5837,7 @@ _ZTV15CTouchEmulation kind:data(any) addr:0x020a9438
 data_020a9440 kind:data(any) addr:0x020a9440
 data_020a9498 kind:data(any) addr:0x020a9498
 gPrintSettings kind:data(any) addr:0x020a957c
-@3584 kind:data(any) addr:0x020a9584 local
+@3515 kind:data(any) addr:0x020a9584 local
 gScriptNameChars kind:data(any) addr:0x020a9588
 @4740 kind:data(any) addr:0x020a95b0 local
 @4741 kind:data(any) addr:0x020a95cc local
