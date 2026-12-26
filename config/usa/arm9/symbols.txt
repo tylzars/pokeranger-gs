@@ -5624,8 +5624,8 @@ data_020a8890 kind:data(any) addr:0x020a8890
 data_020a8898 kind:data(byte[5]) addr:0x020a8898
 @3603 kind:data(byte[29]) addr:0x020a88a0 local
 data_020a88c0 kind:data(any) addr:0x020a88c0
-table$3261 kind:data(any) addr:0x020a8c80 local
-@3169 kind:data(byte[5]) addr:0x020a8c88 local
+table$3058 kind:data(any) addr:0x020a8c80 local
+data_020a8c88 kind:data(byte[5]) addr:0x020a8c88
 data_020a8c90 kind:data(any) addr:0x020a8c90
 data_020a8e80 kind:data(any) addr:0x020a8e80
 data_020a8e8c kind:data(any) addr:0x020a8e8c
