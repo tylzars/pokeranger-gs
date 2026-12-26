@@ -69,7 +69,7 @@ void CEnvEffectSnow::func_v6() {
     mUnk_3d4 = (struct Unk02034e8c *) func_020010ec(mUnk_174 * 0x38, 4);
 }
 
-void CEnvEffectSnow::func_v7(struct Unk02033348B *a1) {
+void CEnvEffectSnow::func_v7(void *a1) {
     struct Unk0202bfd0B *p1 = (struct Unk0202bfd0B *) a1;
     s32 v1 __attribute__((aligned(4)));
     s32 v4;

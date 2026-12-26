@@ -30,7 +30,7 @@ public:
     virtual ~CEnvEffectWaterGameFilter();
     virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v7(struct Unk02033348B *a1);
+    virtual void func_v7(void *a1);
     virtual void func_v8(u32 a1);
     virtual void func_v19();
     virtual void func_v20();
@@ -48,7 +48,7 @@ public:
     virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
-    virtual void func_v7(struct Unk02033348B *a1);
+    virtual void func_v7(void *a1);
     virtual void func_v8(u32 a1);
     virtual void func_v9();
     virtual void func_v20();

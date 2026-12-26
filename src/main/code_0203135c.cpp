@@ -81,7 +81,7 @@ static inline s32 func_02031444_size(s32 count) {
     return ((count * 2 + 3) & ~3) + count * 8 + 0x20;
 }
 
-void CEnvEffectAvalanche::func_v7(struct Unk02033348B *a1) {
+void CEnvEffectAvalanche::func_v7(void *a1) {
     struct Unk02031444W *p1 = (struct Unk02031444W *) a1;
     s32 i;
     i = 0;

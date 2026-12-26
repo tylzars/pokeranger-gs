@@ -1,5 +1,6 @@
 #pragma once
 
+struct Unk02033348B;
 #include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02022580.h"
@@ -13,7 +14,6 @@ struct Unk0202da6cB;
 struct Unk0202dbbc;
 struct Unk0202e22cY;
 struct Unk0202e3fc;
-struct Unk02033348B;
 struct Unk0209bfb0;
 
 struct Unk0202ed8c;
@@ -97,7 +97,7 @@ public:
     virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
-    virtual void func_v7(struct Unk02033348B *a1);
+    virtual void func_v7(void *a1);
     virtual void func_v8(u32 a1);
     virtual void func_v9();
     virtual void func_v19();
@@ -140,7 +140,6 @@ struct Unk0202ed8c;
 struct Unk0202ef24V;
 struct Unk020268d4;
 struct Unk0202f5f4;
-struct Unk02033348B;
 class CEnvEffectStormSmoke;
 class CEnvEffectStormEdge;
 class CEnvEffectEmitterBase;
@@ -174,7 +173,7 @@ public:
     virtual ~CEnvEffectStormEdge();
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
-    virtual void func_v7(struct Unk02033348B *a1);
+    virtual void func_v7(void *a1);
     virtual void func_v8(u32 a1);
     virtual void func_v9();
     s32 func_0202ede0(struct Unk0202ed8c *a1, s32 a2);

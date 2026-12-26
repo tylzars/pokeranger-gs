@@ -282,7 +282,7 @@ public:
     virtual s32 func_v4();
     virtual void func_v5(s32 a1);
     virtual void func_v6();
-    virtual void func_v7(struct Unk02033348B *a1);
+    virtual void func_v7(void *a1);
     virtual void func_v8(u32 a1);
     virtual void func_v9();
     virtual void func_v10(struct UnkS32x2 *a1, s32 a2);
@@ -393,6 +393,7 @@ struct Unk02022c14B {
 };
 
 struct Unk02027a38B;
+struct Unk020268d4;
 class UnkStruct_020287f4 {
 public:
     UnkStruct_020287f4();
@@ -414,7 +415,7 @@ public:
     CEnvEffectPrimTri *func_02026a44(struct Unk02026a44 *a1);
     void SetupEffectTexture(s32 a1, s32 a2);
     s32 func_0202815c(s32 a1, s32 a2, s32 a3);
-    struct Unk02096e1c *func_02028700(s32 a1, struct Unk02028700 *a2);
+    const struct Unk02096e1c *func_02028700(s32 a1, struct Unk02028700 *a2);
     void func_02028820(s32 a1, s32 a2);
     void func_020288e4(u32 a1, s32 a2);
     void func_02028af4(s32 a1, s32 a2);
@@ -466,6 +467,11 @@ public:
     s32 func_02028130();
     void func_02026448(s32 a1, s32 a2, s32 a3);
     void func_0202359c();
+    s32 func_020268d4(struct Unk020268d4 *a1, s32 a2, s32 a3);
+    void *func_02024c78(s32 a1);
+    void func_02028fb4(s32 a1);
+    void func_0202878c();
+    s32 func_02026a20(struct Unk02026a20 *a1);
 
     /* 000 */ CEnvEffectBase *mUnk_00[32];
     /* 080 */ s32 mUnk_80[32];

@@ -1465,7 +1465,7 @@ void CFieldTargetClearState::func_ov002_020de528() {
     CActor *v6;
     UnkStruct_020287f4 *v1 = &data_020b6468;
 
-    v3 = (s32) func_02024c78((s32) v1, 0x10d);
+    v3 = (s32) v1->func_02024c78(0x10d);
     v4 = 0x1000;
     for (v2 = 0; v2 < 0x11; v2++) {
         v6 = (CActor *) ((UnkStruct_02029a00 *) &v1->mUnk_4e8)->func_0202a30c();

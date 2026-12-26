@@ -33,7 +33,8 @@
 
 CEnvEffectSnowFilter::CEnvEffectSnowFilter() {}
 
-void CEnvEffectSnowFilter::func_v7(struct Unk02033348B *a1) {
+void CEnvEffectSnowFilter::func_v7(void *p) {
+    struct Unk02033348B *a1 = (struct Unk02033348B *) p;
     s32 v1;
 
     mUnk_e8 = a1->mUnk_24;

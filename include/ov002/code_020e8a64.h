@@ -7,8 +7,6 @@
 #include "ov002/code_020e8ff8.h"
 
 struct Unkov002_020e8f30;
-struct Unk02028fb4;
-struct Unk02028fb4B;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
 struct Unkov002_020e71a8W;
@@ -17,18 +15,6 @@ struct Unkov002_020f7764Z;
 struct Unkov002_020f9ff8;
 struct Unkov002_020e8ef8;
 struct Unk020bd31c;
-
-struct Unk02028fb4B {
-    /* 000 */ u8 pad_00[0x400];
-    /* 400 */ u8 mUnk_400[0x1];
-};
-
-struct Unk02028fb4 {
-    /* 000 */ u8 pad_00[0xe8];
-    /* 0e8 */ struct Unk02028fb4B mUnk_e8;
-    /* 4e9 */ u8 pad_4e9[0x38b];
-    /* 874 */ s32 mUnk_874;
-};
 
 class CFieldPartyAbsorbState : public CFieldState {
 public:

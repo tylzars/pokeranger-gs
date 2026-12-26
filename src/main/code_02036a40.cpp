@@ -36,7 +36,7 @@ void CEnvEffectPrimTriSurfaceWater::func_v6() {
     CEnvEffectPrimTri::func_v6();
 }
 
-void CEnvEffectPrimTriSurfaceWater::func_v7(struct Unk02033348B *a1) {
+void CEnvEffectPrimTriSurfaceWater::func_v7(void *a1) {
     CEnvEffectPrimTri::func_v7(a1);
     mUnk_e8 = 0;
     mUnk_154 = 0;

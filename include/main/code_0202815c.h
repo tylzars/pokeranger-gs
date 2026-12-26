@@ -75,4 +75,3 @@ struct Unk02096e1c {
 
 extern const struct Unk02096e1c data_02096e1c[20];
 
-void func_0202878c(s32 a0);

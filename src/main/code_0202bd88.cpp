@@ -132,7 +132,7 @@ void CEnvEffectLenzFlare::func_v27(s32 a1) {
     func_v25(0, 0);
 }
 
-void CEnvEffectLenzFlare::func_v7(struct Unk02033348B *a1) {
+void CEnvEffectLenzFlare::func_v7(void *a1) {
     struct Unk0202bfd0B *p1 = (struct Unk0202bfd0B *) a1;
     s32 v3;
     struct Unk0202cd98C *v4 __attribute__((aligned(4)));

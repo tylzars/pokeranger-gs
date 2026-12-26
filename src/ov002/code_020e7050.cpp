@@ -609,7 +609,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v4(CFieldContext *a1) {
     data_ov002_02126138.func_02012ae0();
     ((CActorDataManage *) ((s32) ((s32) a1) + 0x1ea4))->func_0200e978();
     if (mUnk_72 != 0) {
-        func_02028fb4((struct Unk02028fb4 *) ((s32) &data_020b6468), 0x7e);
+        data_020b6468.func_02028fb4(0x7e);
         mUnk_72 = 0;
     }
     a1->mUnk_1f48->func_ov002_021068a8(1, 0, 1, 0);

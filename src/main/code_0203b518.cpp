@@ -77,7 +77,7 @@ s32 data_020a44ec[7] = {0, 1, 1, 2, 2, 3, 3};
 
 s32 data_020a4508[7] = {0, 0, 3, 0, 3, 0, 3};
 
-void CEnvEffectEmitPrim::func_v7(struct Unk02033348B *a1) {
+void CEnvEffectEmitPrim::func_v7(void *a1) {
     struct Unk0202bfd0B *b1 = (struct Unk0202bfd0B *) a1;
     struct Unk02030ad0 *v1 __attribute__((aligned(4)));
 

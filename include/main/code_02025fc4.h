@@ -47,7 +47,6 @@ struct Unk020268d4 : public Unk020270cc {
     }
 };
 
-s32 func_020268d4(s32 a0, struct Unk020268d4 *a1, s32 a2, s32 a3);
 
 struct Unk02030500B {
     /* 00 */ u8 pad_00[0x8];
@@ -90,7 +89,7 @@ public:
     virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
-    virtual void func_v7(struct Unk02033348B *a1);
+    virtual void func_v7(void *a1);
     virtual void func_v8(u32 a1);
     virtual void func_v9();
     virtual void func_v10(struct UnkS32x2 *a1, s32 a2);
@@ -142,4 +141,3 @@ public:
     /* 1d0 */ struct Unk02031304 mUnk_1d0;
 };
 
-s32 func_02026a20(void *a0, struct Unk02026a20 *a1);

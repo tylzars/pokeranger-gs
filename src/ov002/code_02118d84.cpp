@@ -2786,7 +2786,7 @@ s32 func_ov002_0211c754(struct UnkS32x7 *a0) {
 }
 
 s32 func_ov002_0211c7d4(void) {
-    func_0202878c((s32) (&data_020b6468));
+    data_020b6468.func_0202878c();
     return 0;
 }
 

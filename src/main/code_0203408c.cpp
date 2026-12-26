@@ -43,7 +43,7 @@ const u8 data_0209c108[10] = {3, 0, 0, 0, 0, 0, 0x40, 0, 0, 8};
 
 CEnvEffectFilter::CEnvEffectFilter() {}
 
-void CEnvEffectFilter::func_v7(struct Unk02033348B *a1) {
+void CEnvEffectFilter::func_v7(void *a1) {
     struct Unk02033dd8B *b1 = (struct Unk02033dd8B *) a1;
     s32 v1;
 
@@ -69,7 +69,7 @@ void CEnvEffectFilter::func_v7(struct Unk02033348B *a1) {
         mUnk_a8.mUnk_20 = 0x7fff;
         mUnk_a8.mUnk_18 = 0x1e;
     }
-    CEnvEffectFilterBase::func_v28((struct Unk02033348B *) b1);
+    CEnvEffectFilterBase::func_v28(b1);
 }
 
 void CEnvEffectFilter::func_v8(u32 a1) {

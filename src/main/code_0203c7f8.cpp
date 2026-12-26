@@ -80,7 +80,8 @@ static inline s16 func_0203c828_inline(s32 a0) {
     return ((a0 * 2 + 3) & ~3) + a0 * 0x20 + 0x20;
 }
 
-void CEnvEffectMorpthPrimTri::func_v7(struct Unk02033348B *a1) {
+void CEnvEffectMorpthPrimTri::func_v7(void *arg) {
+    struct Unk02033348B *a1 = (struct Unk02033348B *) arg;
     CEnvEffectPrimTri::func_v7(a1);
     mUnk_154.mUnk_2c = a1->mUnk_60;
     mUnk_154.mUnk_2e = a1->mUnk_62;

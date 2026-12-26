@@ -79,7 +79,7 @@ void CEnvEffectFilterBase::func_v8(u32 a1) {
 
 void CEnvEffectFilterBase::func_v27() {}
 
-void CEnvEffectFilterBase::func_v28(struct Unk02033348B *a1) {
+void CEnvEffectFilterBase::func_v28(void *a1) {
     struct Unk02033dd8B *b1 = (struct Unk02033dd8B *) a1;
     s32 v1 __attribute__((aligned(4)));
 

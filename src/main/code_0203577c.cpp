@@ -61,7 +61,7 @@ void CEnvEffectVolcano::func_v6() {
     mUnk_3d4 = (struct Unk02035dcc_2 *) func_020010ec(mUnk_174 * 0x3c, 4);
 }
 
-void CEnvEffectVolcano::func_v7(struct Unk02033348B *a1) {
+void CEnvEffectVolcano::func_v7(void *a1) {
     struct Unk0202bfd0B *p1 = (struct Unk0202bfd0B *) a1;
     s32 v1 __attribute__((aligned(4)));
 

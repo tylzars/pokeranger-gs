@@ -86,7 +86,7 @@ s32 func_020374e8(...);
 
 s32 func_020374e8(...);
 
-void CEnvEffMassEmitter::func_v7(struct Unk02033348B *a1) {
+void CEnvEffMassEmitter::func_v7(void *a1) {
     Unk020374e8B *b1 = (Unk020374e8B *) a1;
     s32 v1 __attribute__((aligned(4)));
     s32 v4;

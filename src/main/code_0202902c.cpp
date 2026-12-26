@@ -194,16 +194,6 @@ extern const struct Unk02096cc8 data_02096cc8[4];
 
 extern const u16 data_02096c60[];
 
-struct Unk02026cacZ {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0xe];
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s32 pad_14[7];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 pad_34[18];
-};
-
 struct Unk02027504Z {
     /* 000 */ s32 pad_00[256];
     /* 400 */ u8 mUnk_400[0x4];

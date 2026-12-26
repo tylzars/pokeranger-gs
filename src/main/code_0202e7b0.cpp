@@ -53,7 +53,8 @@ void CEnvEffectStormEdge::func_v6() {
     mUnk_84 = 0;
 }
 
-void CEnvEffectStormEdge::func_v7(struct Unk02033348B *a1) {
+void CEnvEffectStormEdge::func_v7(void *p) {
+    struct Unk02033348B *a1 = (struct Unk02033348B *) p;
     Unk020292c4B *v1;
     s32 v3;
     s32 v4;

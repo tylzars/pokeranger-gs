@@ -49,7 +49,7 @@ void CEnvEffectPokemonTeleport::func_v6() {
     mUnk_19c = (struct Unk0203ad40B *) func_020010ec(mUnk_174 * 0x60, 4);
 }
 
-void CEnvEffectPokemonTeleport::func_v7(struct Unk02033348B *a1) {
+void CEnvEffectPokemonTeleport::func_v7(void *a1) {
     struct Unk0202bfd0B *p1 = (struct Unk0202bfd0B *) a1;
     s32 v1 __attribute__((aligned(4)));
 

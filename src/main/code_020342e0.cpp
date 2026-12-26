@@ -90,7 +90,7 @@ static inline void SetUnkF0_02034400(CEnvEffectSpot *a0, s32 x) {
 }
 
 #pragma opt_propagation off
-void CEnvEffectSpot::func_v7(struct Unk02033348B *a1) {
+void CEnvEffectSpot::func_v7(void *a1) {
     struct Unk02034400 *p1 = (struct Unk02034400 *) a1;
     s32 v1;
     struct Unk020292c4B *v2;

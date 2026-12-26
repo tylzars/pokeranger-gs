@@ -55,7 +55,8 @@ void CEnvEffectPrimTri::func_v6() {
     func_02029678(0x40, 0x40, 0x80, 0x80, 0);
 }
 
-void CEnvEffectPrimTri::func_v7(struct Unk02033348B *a1) {
+void CEnvEffectPrimTri::func_v7(void *p) {
+    struct Unk02033348B *a1 = (struct Unk02033348B *) p;
     struct Unk020292c4B *v1;
     s32 v2;
     s32 v3;

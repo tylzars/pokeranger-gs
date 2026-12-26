@@ -122,7 +122,7 @@ void CEnvEffectEncounter::func_0202b27c(struct Unk0202b684Z *a1) {
     a1->mUnk_24 = 0x800;
 }
 
-void CEnvEffectEncounter::func_v7(struct Unk02033348B *a1) {
+void CEnvEffectEncounter::func_v7(void *a1) {
     struct Unk02034400 *p1 = (struct Unk02034400 *) a1;
     s32 v1 __attribute__((aligned(4)));
     struct Unk020292c4B *v2;

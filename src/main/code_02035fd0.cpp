@@ -31,7 +31,8 @@ const u8 data_0209c13c[10] = {3, 0, 0, 0, 0, 1, 0, 2, 0, 4};
 
 CEnvEffectRuinThunderFilter::CEnvEffectRuinThunderFilter() {}
 
-void CEnvEffectRuinThunderFilter::func_v7(struct Unk02033348B *a1) {
+void CEnvEffectRuinThunderFilter::func_v7(void *p) {
+    struct Unk02033348B *a1 = (struct Unk02033348B *) p;
     mUnk_7c = a1->mUnk_28;
     func_02030dc8((struct Unk0209bdb8 *) data_0209c13c, &mUnk_130);
     mUnk_a8.mUnk_18 = 1;

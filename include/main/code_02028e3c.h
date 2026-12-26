@@ -60,7 +60,6 @@ struct Unk02029150 {
 typedef s32 (*FN)(...);
 
 struct Unk02029150Y;
-struct Unk02028fb4;
 struct Unk02028f20Z;
 struct Unk01ff8050B;
 class UnkStruct_020287f4;
@@ -436,5 +435,4 @@ struct Unk0203ab90C {
 extern struct Unk020a1e78 data_020a29bc;
 
 s32 func_02028f20(struct Unk02028f20Z *a0, s32 a1);
-void func_02028fb4(struct Unk02028fb4 *a0, s32 a1);
 void func_020292c4(CEnvEffectBase *a0, struct Unk02029298B *a1);
