@@ -2018,7 +2018,7 @@ gHttpFormDataHeader kind:data(any) addr:0x022aff34
 gHttpBinaryHeader kind:data(any) addr:0x022aff5c
 @208 kind:data(any) addr:0x022affa8 local
 gDownloadBase64Chars kind:data(any) addr:0x022affcc
-data_ov004_022b0010 kind:data(any) addr:0x022b0010
+@395 kind:data(byte[13]) addr:0x022b0010 local
 gDownloadActionCount kind:data(any) addr:0x022b0020
 gDownloadActionList kind:data(any) addr:0x022b002c
 gDownloadActionContents kind:data(any) addr:0x022b0038
@@ -2475,29 +2475,29 @@ gTextCanvasNftrNames kind:data(any) addr:0x022b2cc4
 @1391 kind:data(any) addr:0x022b2e28 local
 gDownloadAuthorityExponent kind:data(any) addr:0x022b2e30
 gDownloadAuthority kind:data(any) addr:0x022b2e34
-data_ov004_022b2e48 kind:data(any) addr:0x022b2e48
+gDownloadAuthorityDn kind:data(byte[79]) addr:0x022b2e48
 gDownloadAuthorityModulus kind:data(any) addr:0x022b2e98
-data_ov004_022b2f18 kind:data(any) addr:0x022b2f18
+@467 kind:data(byte[21]) addr:0x022b2f18 local
 gDownloadAuthorities kind:data(any) addr:0x022b2f30
-data_ov004_022b2f34 kind:data(any) addr:0x022b2f34
-data_ov004_022b2f44 kind:data(any) addr:0x022b2f44
-data_ov004_022b2f50 kind:data(any) addr:0x022b2f50
-data_ov004_022b2f5c kind:data(any) addr:0x022b2f5c
-data_ov004_022b2f64 kind:data(any) addr:0x022b2f64
-data_ov004_022b2f70 kind:data(any) addr:0x022b2f70
-data_ov004_022b2f78 kind:data(any) addr:0x022b2f78
-data_ov004_022b2f80 kind:data(any) addr:0x022b2f80
-data_ov004_022b2f88 kind:data(any) addr:0x022b2f88
-data_ov004_022b2f90 kind:data(any) addr:0x022b2f90
-data_ov004_022b2f98 kind:data(any) addr:0x022b2f98
-data_ov004_022b2fa0 kind:data(any) addr:0x022b2fa0
-data_ov004_022b2fa8 kind:data(any) addr:0x022b2fa8
-data_ov004_022b2fb0 kind:data(any) addr:0x022b2fb0
-data_ov004_022b2fb8 kind:data(any) addr:0x022b2fb8
-data_ov004_022b2fc8 kind:data(any) addr:0x022b2fc8
-data_ov004_022b2fd0 kind:data(any) addr:0x022b2fd0
-data_ov004_022b2fd4 kind:data(any) addr:0x022b2fd4
-data_ov004_022b2fe0 kind:data(any) addr:0x022b2fe0
+@888 kind:data(byte[15]) addr:0x022b2f34 local
+@889 kind:data(byte[9]) addr:0x022b2f44 local
+@931 kind:data(byte[11]) addr:0x022b2f50 local
+@932 kind:data(byte[7]) addr:0x022b2f5c local
+@933 kind:data(byte[9]) addr:0x022b2f64 local
+@934 kind:data(byte[7]) addr:0x022b2f70 local
+@935 kind:data(byte[6]) addr:0x022b2f78 local
+@936 kind:data(byte[7]) addr:0x022b2f80 local
+@937 kind:data(byte[7]) addr:0x022b2f88 local
+@938 kind:data(byte[7]) addr:0x022b2f90 local
+@939 kind:data(byte[6]) addr:0x022b2f98 local
+@940 kind:data(byte[6]) addr:0x022b2fa0 local
+@941 kind:data(byte[6]) addr:0x022b2fa8 local
+@942 kind:data(byte[7]) addr:0x022b2fb0 local
+@943 kind:data(any) addr:0x022b2fb8 local
+@982 kind:data(byte[7]) addr:0x022b2fc8 local
+@983 kind:data(any) addr:0x022b2fd0 local
+@1009 kind:data(byte[9]) addr:0x022b2fd4 local
+@1100 kind:data(byte[15]) addr:0x022b2fe0 local
 SOCLiConfigPtr kind:data(any) addr:0x022b2ff0
 SOCLiResultCodeInConnecting kind:data(any) addr:0x022b2ff4
 SOCLSocketParamUDP kind:data(any) addr:0x022b2ff8
