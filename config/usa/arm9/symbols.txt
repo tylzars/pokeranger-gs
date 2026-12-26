@@ -1989,7 +1989,7 @@ _Z13func_0203fb18P12Unk0203f8f4Zi kind:function(arm,size=0x2c0) addr:0x0203fb18
 _Z13func_0203fdd8P12Unk0203f8f4Zi kind:function(arm,size=0x70) addr:0x0203fdd8
 _ZN28CMapPlacementDataLayerShadow7func_v0Ev kind:function(arm,size=0x8) addr:0x0203fe48
 _ZN32CMapPlacementDataLayerStartPoint7func_v0Ev kind:function(arm,size=0x8) addr:0x0203fe50
-_Z13func_0203fe58PP13Unk020a483c_2 kind:function(arm,size=0x30) addr:0x0203fe58
+_ZN27CMapPlacementDataLayerActorD0Ev kind:function(arm,size=0x30) addr:0x0203fe58
 _ZN27CMapPlacementDataLayerActorD2Ev kind:function(arm,size=0x28) addr:0x0203fe88
 _ZN32CMapPlacementDataLayerStartPointD1Ev kind:function(arm,size=0x28) addr:0x0203feb0
 _ZN32CMapPlacementDataLayerStartPointD0Ev kind:function(arm,size=0x30) addr:0x0203fed8
@@ -5327,7 +5327,7 @@ _ZTS16CFieldTargetLine kind:data(byte[19]) addr:0x020a4798
 _ZTV16CFieldTargetLine kind:data(any) addr:0x020a47ac
 _ZTI19CFieldMapDataManage kind:data(any) addr:0x020a47c4
 _ZTV19CFieldMapDataManage kind:data(any) addr:0x020a47cc
-_ZTS19CFieldMapDataManage kind:data(any) addr:0x020a47d8
+_ZTS19CFieldMapDataManage kind:data(byte[22]) addr:0x020a47d8
 _ZTI26CMapPlacementDataLayerBase kind:data(any) addr:0x020a47f0
 _ZTI28CMapPlacementDataLayerShadow kind:data(any) addr:0x020a47f8
 _ZTI32CMapPlacementDataLayerStartPoint kind:data(any) addr:0x020a4804
@@ -5335,7 +5335,6 @@ _ZTI27CMapPlacementDataLayerActor kind:data(any) addr:0x020a4810
 _ZTI28CMapPlacementDataLayerObject kind:data(any) addr:0x020a481c
 _ZTI35CMapPlacementDataLayerWallAttribute kind:data(any) addr:0x020a4828
 _ZTV27CMapPlacementDataLayerActor kind:data(any) addr:0x020a4834
-data_020a483c kind:data(any) addr:0x020a483c
 _ZTV32CMapPlacementDataLayerStartPoint kind:data(any) addr:0x020a4850
 _ZTV28CMapPlacementDataLayerShadow kind:data(any) addr:0x020a486c
 _ZTS26CMapPlacementDataLayerBase kind:data(any) addr:0x020a4888 weak
@@ -5352,7 +5351,7 @@ _ZTS25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a496c weak
 _ZTV25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a4988
 _ZTI27CMapPlacementDataLayerEnemy kind:data(any) addr:0x020a49a4 weak
 _ZTV27CMapPlacementDataLayerEnemy kind:data(any) addr:0x020a49b0
-_ZTS27CMapPlacementDataLayerEnemy kind:data(any) addr:0x020a49cc weak
+_ZTS27CMapPlacementDataLayerEnemy kind:data(byte[30]) addr:0x020a49cc weak
 _ZTI34CMapPlacementDataLayerRunawayPoint kind:data(any) addr:0x020a49ec weak
 _ZTV34CMapPlacementDataLayerRunawayPoint kind:data(any) addr:0x020a49f8
 _ZTV28CMapPlacementDataLayerObject kind:data(any) addr:0x020a4a14
@@ -5872,7 +5871,7 @@ data_020b6d0c kind:bss(size=0x4) addr:0x020b6d0c
 data_020b6d10 kind:bss(size=0x4) addr:0x020b6d10
 @4975 kind:bss addr:0x020b6d14 local
 data_020b6d20 kind:bss(size=0xc28) addr:0x020b6d20
-@4403 kind:bss addr:0x020b7948 local
+@4333 kind:bss addr:0x020b7948 local
 data_020b7954 kind:bss(size=0x28) addr:0x020b7954
 data_020b797c kind:bss addr:0x020b797c
 data_020b7988 kind:bss addr:0x020b7988

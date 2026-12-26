@@ -21,14 +21,6 @@
 #include "fx_mtx44.h"
 #include "code_02070dfc.h"
 
-extern struct Unk020a483c_2 data_020a483c;
-
-struct Unk020a483c_2 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-};
-
 s32 CMapPlacementDataLayerNpc::func_v3(u8 *a1) {
     func_0203f5b8(a1, (struct UnkU8x2 *) data_0209c358, 0xc);
 }
