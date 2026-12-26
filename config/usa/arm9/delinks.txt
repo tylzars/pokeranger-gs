@@ -1085,12 +1085,12 @@ src/main/code_02065160.cpp:
 // provisional: file name and boundaries
 src/main/code_02065940.cpp:
     .text       start:0x02065940 end:0x020673e0
-    .data       start:0x020a95ec end:0x020a97f0
+    .data       start:0x020a95ec end:0x020a96b0
 
 // provisional: file name and boundaries
 src/main/code_020673e0.cpp:
     .text       start:0x020673e0 end:0x02067948
-    .data       start:0x020a97f0 end:0x020a97fc
+    .data       start:0x020a96b0 end:0x020a97fc
     .bss        start:0x020c21cc end:0x020c21d0
 
 // provisional: file name and boundaries

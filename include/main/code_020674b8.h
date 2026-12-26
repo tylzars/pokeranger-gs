@@ -38,7 +38,6 @@ struct Unk020677d8 {
     /* 08 */ struct Unk020677d8B mUnk_08;
 };
 
-extern u8 data_020a97f4[];
 extern u8 data_020a97fc[];
 extern struct Unk02067818 *data_020c21cc;
 

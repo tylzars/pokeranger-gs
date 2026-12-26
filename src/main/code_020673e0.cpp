@@ -42,14 +42,12 @@
 #include "unk_virtuals.h"
 #include "registers.h"
 
-u8 data_020a97f0[3] = "%s";
-
 s32 NopSyscall0(void) {
     return 0;
 }
 
 s32 PrintLineSyscall(s32 *a0, s32 a1, s32 a2, s32 a3) {
-    PrintLine((s32) data_020a97f0, (s32) *a0, (s32) a2, (s32) a3);
+    PrintLine((s32) "%s", (s32) *a0, (s32) a2, (s32) a3);
     return 0;
 }
 
@@ -91,8 +89,6 @@ s32 CosSyscall(s32 *a0) {
 
 extern "C" s32 LookUpArctan(s32 a0);
 extern "C" s32 FX_Atan2(s32 a0, s32 a1);
-
-u8 data_020a97f4[5] = "Name";
 
 struct Unk02067818 *data_020c21cc;
 
@@ -331,7 +327,7 @@ struct Unk020678a4 *func_020678a4(struct Unk02067818 *a0, s32 a1) {
     struct Unk020678a4 *t;
     s32 r;
     struct Unk020678a4 *q;
-    base = func_02067818(a0, (s32) data_020a97f4)->mUnk_00;
+    base = func_02067818(a0, (s32) "Name")->mUnk_00;
     n = a0->mUnk_14;
     if (n != 0) {
         i = 0;
@@ -360,3 +356,83 @@ struct Unk020678a4 *func_020678a4(struct Unk02067818 *a0, s32 a1) {
     return 0;
 }
 
+void (*gSyscallPage0[80])(void) = {(void (*)(void)) NopSyscall0,
+                                   (void (*)(void)) PrintLineSyscall,
+                                   (void (*)(void)) func_02067404,
+                                   (void (*)(void)) PrintTwinSyscall,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   (void (*)(void)) func_02067748,
+                                   (void (*)(void)) func_02067768,
+                                   (void (*)(void)) func_02067780,
+                                   (void (*)(void)) func_020677a8,
+                                   (void (*)(void)) func_020677c0,
+                                   (void (*)(void)) func_020677d8,
+                                   (void (*)(void)) func_02067800,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   (void (*)(void)) MulFixedSyscall,
+                                   (void (*)(void)) DivFixedSyscall,
+                                   (void (*)(void)) SinRadiansSyscall,
+                                   (void (*)(void)) CosRadiansSyscall,
+                                   (void (*)(void)) RandomSyscall,
+                                   (void (*)(void)) SqrtFixedSyscall,
+                                   (void (*)(void)) InvFixedSyscall,
+                                   (void (*)(void)) InvSqrtFixedSyscall,
+                                   (void (*)(void)) SinSyscall,
+                                   (void (*)(void)) CosSyscall,
+                                   (void (*)(void)) RandomFixedSyscall,
+                                   (void (*)(void)) RandomFixedCenteredSyscall,
+                                   (void (*)(void)) DegreesToRadiansSyscall,
+                                   (void (*)(void)) func_02067608,
+                                   (void (*)(void)) DegreesToAngleSyscall,
+                                   (void (*)(void)) NopSyscall47,
+                                   (void (*)(void)) NopSyscall48,
+                                   (void (*)(void)) NopSyscall49,
+                                   (void (*)(void)) NopSyscall50,
+                                   (void (*)(void)) NopSyscall51,
+                                   (void (*)(void)) AtanSyscall,
+                                   (void (*)(void)) Atan2Syscall,
+                                   (void (*)(void)) NopSyscall54,
+                                   (void (*)(void)) NopSyscall55,
+                                   (void (*)(void)) NopSyscall56,
+                                   (void (*)(void)) FloorFixedSyscall,
+                                   (void (*)(void)) AbsSyscall,
+                                   (void (*)(void)) IntToFixedSyscall,
+                                   (void (*)(void)) FixedToIntSyscall,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   (void (*)(void)) StringLengthSyscall,
+                                   (void (*)(void)) func_02067708,
+                                   (void (*)(void)) func_0206771c,
+                                   (void (*)(void)) func_02067730,
+                                   0,
+                                   0,
+                                   0,
+                                   0};
