@@ -6,5 +6,5 @@
 // provisional: file name and boundaries
 src/ov005/code_020d00c0_ov005.cpp:
     .text       start:0x020d00c0 end:0x020d0f8c
-    .data       start:0x020d0fa0 end:0x020d1010
+    .data       start:0x020d0fac end:0x020d1010
     .bss        start:0x020d1040 end:0x020d1720
