@@ -41,6 +41,10 @@
 #include "ov002/code_020dcee0.h"
 #include "registers.h"
 
+// non-matching: order
+
+CCommuFieldAuthoringEventState data_ov002_0212cc78;
+
 s32 data_ov002_0212cc64[2];
 
 void CCommuFieldAuthoringEventState::func_v0(CFieldContext *param_1) {

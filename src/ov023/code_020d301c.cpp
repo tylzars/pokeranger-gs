@@ -169,8 +169,4 @@ void CWaterGameOverState::func_v3() {}
 
 CWaterGameOverState::~CWaterGameOverState() {}
 
-CActor *CWaterEnemyObjectManage::func_v8() {
-    return new CWaterEnemyObject;
-}
-
 CWaterGameOverState data_ov023_020db270;

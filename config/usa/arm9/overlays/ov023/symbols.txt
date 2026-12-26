@@ -438,7 +438,7 @@ data_ov023_020dafcc kind:bss addr:0x020dafcc
 @2599 kind:bss addr:0x020dafd0 local
 @2623 kind:bss addr:0x020dafdc local
 data_ov023_020dafe8 kind:bss addr:0x020dafe8
-@7191 kind:bss addr:0x020db264 local
+@6985 kind:bss addr:0x020db264 local
 data_ov023_020db270 kind:bss addr:0x020db270
 @7515 kind:bss addr:0x020db2c8 local
 data_ov023_020db2d4 kind:bss addr:0x020db2d4

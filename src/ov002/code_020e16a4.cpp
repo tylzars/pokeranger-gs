@@ -1,0 +1,117 @@
+#include "ov002/code_020e0dc4.h"
+#include "ov002/code_020d8404_ov002.h"
+#include "types.h"
+#include "ov002/code_020f6224.h"
+#include "ov002/code_021006d4.h"
+#include "ov002/code_020e9be0.h"
+#include "ov002/code_020ea8c0.h"
+#include "ov002/code_020eb434.h"
+#include "main/code_02059f14.h"
+#include "main/code_0200e724.h"
+#include "ov002/code_020da1d0.h"
+#include "main/code_0201071c.h"
+#include "main/code_0201c47c.h"
+#include "ov002/code_020e1638.h"
+#include "ov002/code_020e18b4.h"
+#include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
+#include "ov002/code_020d2f50.h"
+#include "ov002/code_020daedc.h"
+#include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
+#include "ov002/code_020d3a54.h"
+#include "main/code_020218b4.h"
+#include "main/code_020646d4.h"
+#include "unk_virtuals.h"
+#include "ov002/code_02105590.h"
+#include "ov002/code_02105bc4.h"
+#include "ov002/code_02105b6c.h"
+
+struct Unkov002_020e16a4X {
+    /* 00 */ s32 pad_00[11];
+    /* 2c */ s32 (*mUnk_2c)(...);
+};
+
+struct Unkov002_020e16a4W {
+    /* 00 */ s32 pad_00[5];
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+};
+
+struct Unkov002_020e16a4V {
+    /* 0000 */ struct Unkov002_020e16a4X *mUnk_00;
+    /* 0004 */ s32 pad_04[43];
+    /* 00b0 */ u8 mUnk_b0[0x40];
+    /* 00f0 */ s32 mUnk_f0;
+    /* 00f4 */ s32 mUnk_f4;
+    /* 00f8 */ s32 pad_f8[1939];
+    /* 1f44 */ s32 mUnk_1f44;
+    /* 1f48 */ struct Unkov002_020e16a4W *mUnk_1f48;
+    /* 1f4c */ s32 pad_1f4c[6];
+    /* 1f64 */ s32 mUnk_1f64;
+    /* 1f68 */ s32 pad_1f68[145];
+    /* 21ac */ s32 mUnk_21ac;
+};
+
+struct P020e16a4 {
+    s32 x, y;
+};
+void CFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
+    struct Unkov002_020e16a4V *a1 = (struct Unkov002_020e16a4V *) param_1;
+    for (s32 i = 0; i < 0x10; i++) {
+        mUnk_48[i] = -1;
+        mUnk_88[i] = 0;
+    }
+    for (s32 i = 0; i < 2; i++) {
+        mUnk_d0[i] = -1;
+        mUnk_118[i] = -1;
+    }
+    for (s32 i = 0; i < 0xa; i++) {
+        mUnk_120[i] = -1;
+        mUnk_148[i] = -1;
+    }
+    mUnk_174 = a1->mUnk_21ac;
+    P020e16a4 v = *(P020e16a4 *) &a1->mUnk_f0;
+    s32 v8 = data_020b61b0.func_02022580(0);
+    if (v8 == 1 || mUnk_174 == 0) {
+        if (v.x == 0 && v.y == 0) {
+            mUnk_cc = 2;
+        } else {
+            P020e16a4 z;
+            z.x = 0;
+            z.y = 0;
+            ((UnkStruct_020d3894 *) a1->mUnk_b0)->func_ov002_020d3bb0(*(const struct Unk020031ac *) &z, (s32) 0x3000);
+            mUnk_cc = 1;
+        }
+        if (mUnk_174 != 0) {
+            a1->mUnk_1f64 = 0xcb2cf;
+        } else {
+            a1->mUnk_1f64 = 0xcbaff;
+        }
+    } else {
+        struct Unkov002_020e16a4W *v12 = a1->mUnk_1f48;
+        v12->mUnk_1c = 0;
+        v12->mUnk_14 = 0;
+        a1->mUnk_1f48->mUnk_18 = 0;
+        data_020b61b0.func_02022538(1, 0x1e, 1);
+        data_020b61b0.func_02022538(0, 0x1e, 1);
+        mUnk_cc = 0;
+        a1->mUnk_1f64 = 0xcbaff;
+        if (v.x != 0 || v.y != 0) {
+            P020e16a4 z;
+            z.x = 0;
+            z.y = 0;
+            ((UnkStruct_020d3894 *) a1->mUnk_b0)->func_ov002_020d3bb0(*(const struct Unk020031ac *) &z, (s32) 0x3000);
+        }
+    }
+    func_02065940((struct Unk02065940 *) mUnk_17c, (u8 *) mUnk_1a0, 0x80);
+    ((CActor *) (((UnkVirtuals *) a1)->func_v11(-1)))->func_02010a04(1, 0);
+    func_ov002_02105c3c((CFieldActorManage *) a1->mUnk_1f44);
+    mUnk_178 = 0;
+    mUnk_3a0 &= ~1;
+    mUnk_3a0 &= ~2;
+    mUnk_3a0 &= ~4;
+    ((CFieldContext *) a1)->func_ov002_020da5d4();
+}

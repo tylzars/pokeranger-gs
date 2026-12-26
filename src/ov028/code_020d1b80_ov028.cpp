@@ -51,6 +51,9 @@
 #include "main/code_0200d218.h"
 #include "gx_inlines.h"
 
+// non-matching: pool
+CDemoContext data_ov028_020dd710;
+
 u8 data_ov028_020dce40[16] = {0x44, 0x65, 0x6d, 0x6f, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0};
 u8 data_ov028_020dddd4[12];
 u8 data_ov028_020dddec[12];

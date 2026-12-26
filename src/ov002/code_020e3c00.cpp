@@ -10,6 +10,8 @@
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020e2f54.h"
 
+CFieldChargeState data_ov002_02129050;
+
 s32 func_0205f3fc(s32 a);
 
 static inline void func_ov002_020e3c00_inline(CFieldActor *a, struct Unk020031ac b) {

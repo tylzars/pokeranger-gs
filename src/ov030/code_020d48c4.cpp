@@ -1,0 +1,217 @@
+#include "ov030/code_020d4640_ov030.h"
+#include "ov030/code_020d5114.h"
+#include "ov030/code_020d4eb4.h"
+#include "main/code_02000b98.h"
+#include "main/code_0200ab40.h"
+#include "main/code_02012314.h"
+#include "main/code_02013b3c.h"
+#include "main/code_0201f814.h"
+#include "main/code_0202068c.h"
+#include "main/code_0203e6e4.h"
+#include "ov030/code_020d0b7c_ov030.h"
+#include "ov030/code_020d2ed4.h"
+#include "ov030/code_020d3a38_ov030.h"
+#include "main/code_02016094.h"
+#include "main/code_02006ae4.h"
+#include "ov030/code_020d00c0_ov030.h"
+#include "main/code_02005e20.h"
+#include "main/code_020064ac.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c43c.h"
+#include "main/code_020218b4.h"
+#include "main/code_0201ab68.h"
+#include "unk_virtuals.h"
+#include "main/code_0200148c.h"
+#include "main/code_0203ed84.h"
+#include "main/code_0203f3b8.h"
+#include "graphics_hardware_startup.h"
+#include "main/code_0201d73c.h"
+#include "main/code_0201c47c.h"
+#include "main/code_0201c000.h"
+#include "ov030/code_020d226c.h"
+#include "main/code_0205f000.h"
+#include "main/code_0203e000.h"
+#include "registers.h"
+
+CSignMemoRegisterState::CSignMemoRegisterState() {}
+
+void CSignMemoRegisterState::func_v0(Unkov030_020d05e0 *param_1) {
+    struct Unkov030_020d05e0 *a1 = (Unkov030_020d05e0 *) param_1;
+    CActor *v2;
+
+    CSignMemoInputState::func_v0((Unkov030_020d05e0 *) a1);
+    a1->mUnk_9c = data_020bd32c.func_0205c3a4(0x1d);
+    data_020bd32c.func_0205c43c((s32) 0xf,
+                                (s32) func_ov030_020d0a58((s32) ((u8 *) &data_ov030_020d5ed0), (s32) a1->mUnk_9c));
+    v2 = mUnk_10.func_02012dd0(1);
+    v2->func_v7();
+    func_ov030_020d4cf4((s32) this);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x200;
+    data_020b61b0.func_020224f0(0, 0x1e, 1);
+    data_020b61b0.func_020224f0(1, 0x1e, 1);
+}
+
+struct Unkov030_020d4990T {
+    /* 000 */ s32 pad_00[770];
+    /* c08 */ s32 mUnk_c08;
+};
+
+struct Unkov030_020d4990S {
+    /* 00 */ u8 pad_00[0x2e];
+    /* 2e */ u16 mUnk_2e;
+};
+
+void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
+    struct Unkov030_020d05e0 *a1 = (Unkov030_020d05e0 *) param_1;
+    void *v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+    CActor *v7;
+    s32 v8;
+    s32 v9;
+    s32 v10;
+    CTouchPanel *v11;
+    UnkStruct_020aa0f4 *v12;
+    s32 v13;
+    s32 v14;
+    s32 v15;
+
+    v1 = ((u8 *) &data_020b61b0);
+    CSignMemoInputState::func_v1((Unkov030_020d05e0 *) ((s32) a1), (s32) a2);
+    v2 = mUnk_04;
+    switch (v2) {
+        case 5:
+            v3 = ((UnkStruct_020b61b0 *) v1)->func_02022664(0);
+            if (v3 != 0) {
+                return;
+            }
+            data_020b6d20.func_0203f0f0(a1->mUnk_9c, 0);
+            v4 = (*(Unkov030_020d4990T *) &data_020b6d20).mUnk_c08;
+            MIi_CpuCopy32(data_020b6d20.mUnk_0c, mUnk_40.mUnk_0c, v4 << 3);
+            mUnk_40.mUnk_c08 = v4;
+            func_ov030_020d5088((Unkov030_020d5088 *) &mUnk_40);
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x300;
+            GX_ResetBankForSubOBJ();
+            GX_SetBankForLCDC(8);
+            v5 = mUnk_08 | 1;
+            mUnk_08 = v5;
+            mUnk_04 = 7;
+            return;
+        case 7:
+            v6 = (mUnk_08 & 1) != 0;
+            if (v6 != 0) {
+                return;
+            }
+            GX_SetBankForSubOBJ(8);
+            v7 = mUnk_10.func_02012dd0(1);
+            v7->func_v7();
+            func_v14();
+            ((UnkStruct_0201fd68 *) mUnk_0c)->func_02020abc();
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
+            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
+            ((UnkStruct_020b61b0 *) v1)->func_020224f0(0, 0xf, 2);
+            ((UnkStruct_020b61b0 *) v1)->func_020224f0(1, 0xf, 2);
+            mUnk_04 = 8;
+            return;
+        case 8:
+            v8 = ((UnkStruct_020b61b0 *) v1)->func_02022664(0);
+            if (v8 != 0) {
+                return;
+            }
+            v9 = func_ov030_020d0968(((u8 *) &data_ov030_020d5ed0), a1->mUnk_9c);
+            if (v9 > 0) {
+                data_020b4da4.func_0201df04(0, ((Unkov030_020d4990S *) data_020bd37c.func_0205f25c(v9))->mUnk_2e);
+                data_020b4da4.func_0201cccc(0x1000104, 0x23, 0, 1, 0, 1, 1, 0);
+            } else {
+                data_020b4da4.func_0201cccc(0x1000104, 0x24, 0, 1, 0, 1, 1, 0);
+            }
+            mUnk_04 = 9;
+            return;
+        case 9:
+            v10 = data_020b4da4.func_0201ceac();
+            if (v10 != 0) {
+                return;
+            }
+            v11 = gGameData.func_02001d9c();
+            v12 = gChapterProgress.func_0200148c();
+            if (v11->mUnk_0c == 0 && (v13 = (u16) (v12->mUnk_06 & 1)) == 0) {
+                return;
+            }
+            data_020b4da4.func_0201cec8();
+            ((UnkStruct_020b61b0 *) ((s32) v1))->func_02022538((s32) 0, (s32) 0x1e, (s32) 1);
+            ((UnkStruct_020b61b0 *) ((s32) v1))->func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
+            mUnk_04 = 6;
+            return;
+        case 6:
+            v14 = ((UnkStruct_020b61b0 *) v1)->func_02022664(0);
+            if (v14 != 0) {
+                return;
+            }
+            data_020b617c.func_02021c30(0x14);
+            v2 = a1->mUnk_60;
+            v15 = a1->mUnk_64;
+            if (v2 < 0) {
+                a1->mUnk_60 = v15;
+            }
+            break;
+    }
+}
+
+s32 CSignMemoRegisterState::func_v8(Unkov030_020d4494B *a1) {
+    mUnk_0c->func_02020bc8();
+    return mUnk_3c == ((Unkov030_020d4cbcB *) a1)->mUnk_9c;
+}
+
+void CSignMemoRegisterState::func_v3() {
+    CSignMemoInputState::func_v3();
+}
+
+void func_ov030_020d4cf4(s32 a0) {
+    s32 v1;
+
+    struct Unk0200a910 b0;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4;
+    b0.mUnk_00 = 1;
+    b0.func_0200a8b8(&b0.mUnk_04, 0x2599, 0);
+    b0.func_0200a8b8(&b0.mUnk_3c, 0x259a, 0);
+    b0.func_0200a8b8(&b0.mUnk_20, 0x259b, 0);
+    DC_StoreAll();
+    b0.func_0200a910(0, 0, 0);
+    b0.func_0200a988(0, 0, 0);
+    b0.func_0200aa00(0, 0, 0);
+    reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x84;
+    b0.mUnk_00 = 5;
+    v1 = func_ov030_020d0a00(((u8 *) &data_ov030_020d5ed0), (*(Unkov030_020d5e30 *) &data_ov030_020d5e30).mUnk_9c);
+    if (v1 > 0) {
+        b0.func_0200a8b8(&b0.mUnk_04, v1, 0);
+        b0.func_0200a8b8(&b0.mUnk_3c, v1 + 1, 0);
+        b0.func_0200a8b8(&b0.mUnk_20, v1 + 2, 0);
+        DC_StoreAll();
+        b0.func_0200a910(0, 0, 0);
+        b0.func_0200a988(0, 0, 0);
+        b0.func_0200aa00(0, 0, 0);
+    }
+    b0.func_0200a8e0();
+    b0.func_0200a8f0();
+    b0.func_0200a900();
+}
+
+CSignMemoRegisterState::~CSignMemoRegisterState() {}
+
+struct Unkov030_020d5088B {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
+
+struct Unkov030_020d5088 {
+    /* 000 */ u8 pad_00[0xc];
+    /* 00c */ struct Unkov030_020d5088B mUnk_0c[383];
+    /* c04 */ u8 pad_c04[0x4];
+    /* c08 */ s32 mUnk_c08;
+    /* c0c */ u8 pad_c0c[0x28];
+    /* c34 */ s32 mUnk_c34;
+    /* c38 */ s32 mUnk_c38;
+};

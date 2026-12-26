@@ -26,6 +26,8 @@
 #include "ov028/code_020d7cac.h"
 #include "gx_inlines.h"
 
+CDemoWaterState data_ov028_020de848;
+
 struct Unk020c15a8_13 {
     /* 000 */ struct Unkov002_0210d3ecD_6 *mUnk_00;
     /* 004 */ u32 mUnk_04;

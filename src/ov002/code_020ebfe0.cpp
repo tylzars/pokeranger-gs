@@ -14,6 +14,8 @@
 #include "ov002/code_020eb434.h"
 #include "ov002/code_020e457c.h"
 
+Unkov002_020ec7a8 data_ov002_021298b0;
+
 static inline s32 func_ov002_020ebfe0_mul(s32 a0, s32 a1) {
     return MUL_FIXED12_ROUNDED(a0, a1);
 }
@@ -444,31 +446,4 @@ void Unkov002_020ec7a8::func_ov002_020ec92c(CFieldContext *a1) {
 
 void Unkov002_020ec7a8::func_ov002_020ecc30(CFieldTouchable *a1) {
     mUnk_14 = a1;
-}
-
-Unkov002_020ecc38::Unkov002_020ecc38() {
-    mUnk_00 = 0;
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = 0;
-    mUnk_10 = 0;
-}
-
-Unkov002_020ecc38::~Unkov002_020ecc38() {}
-
-void func_ov002_020ecc58(struct Unkov002_020ecc58 *a0, s32 a1) {
-    void *v1;
-
-    v1 = a0->mUnk_00;
-    if (v1 != 0) {
-        FreeArray(v1);
-        a0->mUnk_00 = 0;
-    }
-    a0->mUnk_04 = a1;
-    if (a1 != 0) {
-        a0->mUnk_00 = AllocArray(a1 << 2);
-        a0->mUnk_08 = 0;
-        a0->mUnk_0c = a1 - 1;
-    }
-    a0->mUnk_10 = 0;
 }

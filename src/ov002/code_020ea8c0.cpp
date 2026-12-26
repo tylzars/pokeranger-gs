@@ -22,6 +22,8 @@
 #include "main/code_02040e90.h"
 #include "main/code_02040710.h"
 
+CFieldPartyManage data_ov002_0212981c;
+
 const s32 data_ov002_0211fa88[7] = {0x28, 0x38, 0x48, 0x58, 0x68, 0x18, 0x18};
 
 s32 func_ov002_020ea8c0(CActorManage *a0, s32 a1, s32 a2) {

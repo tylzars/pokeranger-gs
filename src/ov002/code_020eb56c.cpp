@@ -22,6 +22,10 @@
 #include "main/code_0201071c.h"
 #include "ov002/code_020d6408_types.h"
 
+// non-matching: order
+
+CFieldPartyNpcManage data_ov002_02129858;
+
 static inline void setOffset020eb56c(CFieldPartyNpc *npc, s32 x, s32 y) {
     npc->mUnk_a14 = x;
     npc->mUnk_a18 = y;
