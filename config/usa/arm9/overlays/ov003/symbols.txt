@@ -2501,11 +2501,10 @@ data_ov003_021227dc kind:bss addr:0x021227dc
 data_ov003_021227ec kind:bss(size=0x24) addr:0x021227ec
 data_ov003_02122810 kind:bss(size=0xc) addr:0x02122810
 data_ov003_0212281c kind:bss addr:0x0212281c
-data_ov003_02122820 kind:bss addr:0x02122820
+@1906 kind:bss addr:0x02122820 local
 data_ov003_0212282c kind:bss addr:0x0212282c
-@1327 kind:bss addr:0x02122848 local
-data_ov003_02122854 kind:bss addr:0x02122854
-@6834 kind:bss addr:0x02122898 local
+data_ov003_02122854 kind:bss(size=0x44) addr:0x02122854
+@6795 kind:bss addr:0x02122898 local
 data_ov003_021228a4 kind:bss(size=0x230) addr:0x021228a4
 @7305 kind:bss addr:0x02122ad4 local
 data_ov003_02122ae0 kind:bss(size=0x1ec) addr:0x02122ae0
