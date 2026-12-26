@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020646d4.h"
 
 class CFieldWildPokemon;
 
@@ -265,3 +266,5 @@ void func_ov002_0211e384(Unk020108b8 **a0);
 void func_ov002_0211e3cc(CFieldWildPokemon **a0);
 void func_ov002_0211e4e8(struct Unkov002_0211e4e8 *a0);
 void func_ov002_0211e540(struct Unkov002_0211e540 *a0);
+
+extern Unk020c20cc data_ov002_02125e74[90];

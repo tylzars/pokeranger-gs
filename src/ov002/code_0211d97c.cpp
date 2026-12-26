@@ -21,6 +21,40 @@
 #include "main/code_02062d28.h"
 #include "main/code_02055f40.h"
 #include "main/code_0205c000.h"
+#include "ov002/code_0211e628.h"
+
+Unk020c20cc data_ov002_02125e74[90] = {
+    (Unk020c20cc) func_ov002_0211db14, (Unk020c20cc) func_ov002_0211db38, (Unk020c20cc) func_ov002_0211db4c,
+    (Unk020c20cc) func_ov002_0211db90, (Unk020c20cc) func_ov002_0211dbb0, (Unk020c20cc) func_ov002_0211dcb4,
+    (Unk020c20cc) func_ov002_0211dd18, (Unk020c20cc) func_ov002_0211dc1c, (Unk020c20cc) func_ov002_0211dc44,
+    (Unk020c20cc) func_ov002_0211dd74, (Unk020c20cc) func_ov002_0211dd9c, (Unk020c20cc) func_ov002_0211ddd0,
+    (Unk020c20cc) func_ov002_0211de58, (Unk020c20cc) func_ov002_0211de74, (Unk020c20cc) func_ov002_0211de84,
+    (Unk020c20cc) func_ov002_0211dfe0, (Unk020c20cc) func_ov002_0211e000, (Unk020c20cc) func_ov002_0211e024,
+    (Unk020c20cc) func_ov002_0211e048, (Unk020c20cc) func_ov002_0211e06c, (Unk020c20cc) func_ov002_0211e090,
+    (Unk020c20cc) func_ov002_0211e0d0, (Unk020c20cc) func_ov002_0211e108, (Unk020c20cc) func_ov002_0211e128,
+    (Unk020c20cc) func_ov002_0211e148, (Unk020c20cc) func_ov002_0211e168, (Unk020c20cc) func_ov002_0211e1a0,
+    (Unk020c20cc) func_ov002_0211e1d8, (Unk020c20cc) func_ov002_0211e224, (Unk020c20cc) func_ov002_0211e270,
+    (Unk020c20cc) func_ov002_0211e2b0, (Unk020c20cc) func_ov002_0211e2f0, (Unk020c20cc) func_ov002_0211e324,
+    (Unk020c20cc) func_ov002_0211e350, (Unk020c20cc) func_ov002_0211e384, (Unk020c20cc) func_ov002_0211e3cc,
+    (Unk020c20cc) func_ov002_0211e414, (Unk020c20cc) func_ov002_0211e448, (Unk020c20cc) func_ov002_0211e47c,
+    (Unk020c20cc) func_ov002_0211e4b0, (Unk020c20cc) func_ov002_0211e4c4, (Unk020c20cc) func_ov002_0211e4e8,
+    (Unk020c20cc) func_ov002_0211e540, (Unk020c20cc) func_ov002_0211e590, (Unk020c20cc) func_ov002_0211e5b0,
+    (Unk020c20cc) func_ov002_0211e5d0, (Unk020c20cc) func_ov002_0211e5ec, (Unk020c20cc) func_ov002_0211e608,
+    (Unk020c20cc) func_ov002_0211e618, (Unk020c20cc) func_ov002_0211e628, (Unk020c20cc) func_ov002_0211e680,
+    (Unk020c20cc) func_ov002_0211e698, (Unk020c20cc) func_ov002_0211e6a8, (Unk020c20cc) func_ov002_0211e6b8,
+    (Unk020c20cc) func_ov002_0211e70c, (Unk020c20cc) func_ov002_0211e778, (Unk020c20cc) func_ov002_0211e788,
+    (Unk020c20cc) func_ov002_0211e798, (Unk020c20cc) func_ov002_0211e7b0, (Unk020c20cc) func_ov002_0211e7bc,
+    (Unk020c20cc) func_ov002_0211e7d4, (Unk020c20cc) func_ov002_0211db60, (Unk020c20cc) func_ov002_0211db80,
+    (Unk020c20cc) func_ov002_0211e7e0, (Unk020c20cc) func_ov002_0211e7f4, (Unk020c20cc) func_ov002_0211e80c,
+    (Unk020c20cc) func_ov002_0211e8e8, (Unk020c20cc) func_ov002_0211e8a0, (Unk020c20cc) func_ov002_0211e888,
+    (Unk020c20cc) func_ov002_0211e8f8, (Unk020c20cc) func_ov002_0211e914, (Unk020c20cc) func_ov002_0211e924,
+    (Unk020c20cc) func_ov002_0211e948, (Unk020c20cc) func_ov002_0211e958, (Unk020c20cc) func_ov002_0211e96c,
+    (Unk020c20cc) func_ov002_0211dab4, (Unk020c20cc) func_ov002_0211e9a4, (Unk020c20cc) func_ov002_0211e9b8,
+    (Unk020c20cc) func_ov002_0211e9c8, (Unk020c20cc) func_ov002_0211ea04, (Unk020c20cc) func_ov002_0211ea54,
+    (Unk020c20cc) func_ov002_0211ea6c, (Unk020c20cc) func_ov002_0211ea8c, (Unk020c20cc) func_ov002_0211eaa0,
+    (Unk020c20cc) func_ov002_0211eab4, (Unk020c20cc) func_ov002_0211ead4, (Unk020c20cc) func_ov002_0211eaec,
+    (Unk020c20cc) func_ov002_0211eb20, (Unk020c20cc) func_ov002_0211eb3c, (Unk020c20cc) func_ov002_0211eb10,
+};
 
 s32 func_ov002_0211d97c(s32 *a0) {
     data_020bd32c.func_0205c3a4_inline()->mUnk_1dfe = *a0;

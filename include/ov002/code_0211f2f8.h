@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "main/code_020646d4.h"
 
 
 s32 func_ov002_0211f4c8(void);
@@ -33,3 +34,5 @@ s32 func_ov002_0211f850(s32 *a0);
 s32 func_ov002_0211f8b4(s32 *a0);
 s32 func_ov002_0211f90c(void);
 s32 func_ov002_0211f93c(void);
+
+extern Unk020c20cc data_ov002_021260c0[8];

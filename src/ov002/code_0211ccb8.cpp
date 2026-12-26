@@ -35,6 +35,37 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 #include "ov003/code_021018e4.h"
+#include "ov002/code_0211bfe4.h"
+#include "ov002/code_0211d97c.h"
+
+Unk020c20cc data_ov002_02125d3c[78] = {
+    (Unk020c20cc) func_ov002_0211cc28, (Unk020c20cc) func_ov002_0211cc70, (Unk020c20cc) func_ov002_0211ccb8,
+    (Unk020c20cc) func_ov002_0211cd10, (Unk020c20cc) func_ov002_0211cd68, (Unk020c20cc) func_ov002_0211cd88,
+    (Unk020c20cc) func_ov002_0211cdd4, (Unk020c20cc) func_ov002_0211cec8, (Unk020c20cc) func_ov002_0211cef8,
+    (Unk020c20cc) func_ov002_0211cf28, (Unk020c20cc) func_ov002_0211cfa0, (Unk020c20cc) func_ov002_0211cfd0,
+    (Unk020c20cc) func_ov002_0211d000, (Unk020c20cc) func_ov002_0211cf4c, (Unk020c20cc) func_ov002_0211cf74,
+    (Unk020c20cc) func_ov002_0211ce44, (Unk020c20cc) func_ov002_0211d024, (Unk020c20cc) func_ov002_0211d054,
+    (Unk020c20cc) func_ov002_0211d084, (Unk020c20cc) func_ov002_0211d118, (Unk020c20cc) func_ov002_0211d158,
+    (Unk020c20cc) func_ov002_0211d190, (Unk020c20cc) func_ov002_0211d1d4, (Unk020c20cc) func_ov002_0211d1f4,
+    (Unk020c20cc) func_ov002_0211d20c, (Unk020c20cc) func_ov002_0211d228, (Unk020c20cc) func_ov002_0211d244,
+    (Unk020c20cc) func_ov002_0211d270, (Unk020c20cc) func_ov002_0211d2b0, (Unk020c20cc) func_ov002_0211d2e8,
+    (Unk020c20cc) func_ov002_0211d310, (Unk020c20cc) func_ov002_0211d338, (Unk020c20cc) func_ov002_0211d34c,
+    (Unk020c20cc) func_ov002_0211d3ac, (Unk020c20cc) func_ov002_0211d3dc, (Unk020c20cc) func_ov002_0211d3fc,
+    (Unk020c20cc) func_ov002_0211d434, (Unk020c20cc) func_ov002_0211d454, (Unk020c20cc) func_ov002_0211d488,
+    (Unk020c20cc) func_ov002_0211d4bc, (Unk020c20cc) func_ov002_0211d4f0, (Unk020c20cc) func_ov002_0211d514,
+    (Unk020c20cc) func_ov002_0211d538, (Unk020c20cc) func_ov002_0211d560, (Unk020c20cc) func_ov002_0211d584,
+    (Unk020c20cc) func_ov002_0211d5a8, (Unk020c20cc) func_ov002_0211d5f0, (Unk020c20cc) func_ov002_0211d614,
+    (Unk020c20cc) func_ov002_0211d62c, (Unk020c20cc) func_ov002_0211d654, (Unk020c20cc) func_ov002_0211d684,
+    (Unk020c20cc) func_ov002_0211d6ac, (Unk020c20cc) func_ov002_0211d6c8, (Unk020c20cc) func_ov002_0211d6e0,
+    (Unk020c20cc) func_ov002_0211d74c, (Unk020c20cc) func_ov002_0211d764, (Unk020c20cc) func_ov002_0211d77c,
+    (Unk020c20cc) func_ov002_0211d7d8, (Unk020c20cc) func_ov002_0211d7f8, (Unk020c20cc) func_ov002_0211d818,
+    (Unk020c20cc) func_ov002_0211d838, (Unk020c20cc) func_ov002_0211d854, (Unk020c20cc) func_ov002_0211d86c,
+    (Unk020c20cc) func_ov002_0211d884, (Unk020c20cc) func_ov002_0211d89c, (Unk020c20cc) func_ov002_0211d8b8,
+    (Unk020c20cc) func_ov002_0211d8d4, (Unk020c20cc) func_ov002_0211d8e8, (Unk020c20cc) func_ov002_0211d904,
+    (Unk020c20cc) func_ov002_0211d91c, (Unk020c20cc) func_ov002_0211d95c, (Unk020c20cc) func_ov002_0211d97c,
+    (Unk020c20cc) func_ov002_0211d9a4, (Unk020c20cc) func_ov002_0211d9c4, (Unk020c20cc) func_ov002_0211d9ec,
+    (Unk020c20cc) func_ov002_0211da10, (Unk020c20cc) func_ov002_0211da38, (Unk020c20cc) func_ov002_0211da58,
+};
 
 s32 func_ov002_0211ccb8(struct Unkov002_0211ccb8 *a0) {
     CFieldContext *v1;

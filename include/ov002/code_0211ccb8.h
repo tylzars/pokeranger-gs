@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "main/code_020646d4.h"
 
 struct UnkStruct_020ed510B;
 struct Unk020bd508;
@@ -144,3 +145,5 @@ s32 func_ov002_0211d77c(struct UnkS32x3 *a0);
 s32 func_ov002_0211d8e8(void);
 s32 func_ov002_0211d904(void);
 s32 func_ov002_0211d91c(s32 *a0);
+
+extern Unk020c20cc data_ov002_02125d3c[78];

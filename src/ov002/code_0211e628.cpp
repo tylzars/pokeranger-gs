@@ -30,6 +30,29 @@
 #include "ov002/code_0210c5e8.h"
 #include "ov002/code_020de7f0.h"
 #include "main/code_02003060.h"
+#include "ov002/code_0211f2f8.h"
+
+Unk020c20cc data_ov002_02125fdc[57] = {
+    (Unk020c20cc) func_ov002_0211ec94, (Unk020c20cc) func_ov002_0211ec9c, (Unk020c20cc) func_ov002_0211efac,
+    (Unk020c20cc) func_ov002_0211f030, (Unk020c20cc) func_ov002_0211f078, (Unk020c20cc) func_ov002_0211f1cc,
+    (Unk020c20cc) func_ov002_0211f1ec, (Unk020c20cc) func_ov002_0211f210, (Unk020c20cc) func_ov002_0211f234,
+    (Unk020c20cc) func_ov002_0211f0ec, (Unk020c20cc) func_ov002_0211f054, (Unk020c20cc) func_ov002_0211f160,
+    (Unk020c20cc) func_ov002_0211f258, (Unk020c20cc) func_ov002_0211f274, (Unk020c20cc) func_ov002_0211f2b0,
+    (Unk020c20cc) func_ov002_0211f2c4, (Unk020c20cc) func_ov002_0211f2dc, (Unk020c20cc) func_ov002_0211f340,
+    (Unk020c20cc) func_ov002_0211f2f8, (Unk020c20cc) func_ov002_0211f3a4, (Unk020c20cc) func_ov002_0211f3d8,
+    (Unk020c20cc) func_ov002_0211f45c, (Unk020c20cc) func_ov002_0211f4c8, (Unk020c20cc) func_ov002_0211f4e8,
+    (Unk020c20cc) func_ov002_0211f50c, (Unk020c20cc) func_ov002_0211f528, (Unk020c20cc) func_ov002_0211f558,
+    (Unk020c20cc) func_ov002_0211f58c, (Unk020c20cc) func_ov002_0211f5ac, (Unk020c20cc) func_ov002_0211f5cc,
+    (Unk020c20cc) func_ov002_0211f614, (Unk020c20cc) func_ov002_0211f62c, (Unk020c20cc) func_ov002_0211f64c,
+    (Unk020c20cc) func_ov002_0211f668, (Unk020c20cc) func_ov002_0211eca4, (Unk020c20cc) func_ov002_0211ecac,
+    (Unk020c20cc) func_ov002_0211ecc0, (Unk020c20cc) func_ov002_0211ecd4, (Unk020c20cc) func_ov002_0211ed1c,
+    (Unk020c20cc) func_ov002_0211ed5c, (Unk020c20cc) func_ov002_0211eda8, (Unk020c20cc) func_ov002_0211ede4,
+    (Unk020c20cc) func_ov002_0211ee14, (Unk020c20cc) func_ov002_0211ee1c, (Unk020c20cc) func_ov002_0211ee24,
+    (Unk020c20cc) func_ov002_0211ee40, (Unk020c20cc) func_ov002_0211ee5c, (Unk020c20cc) func_ov002_0211ee80,
+    (Unk020c20cc) func_ov002_0211ee88, (Unk020c20cc) func_ov002_0211ee90, (Unk020c20cc) func_ov002_0211ef40,
+    (Unk020c20cc) func_ov002_0211ef94, (Unk020c20cc) func_ov002_0211f6c4, (Unk020c20cc) func_ov002_0211f788,
+    (Unk020c20cc) func_ov002_0211f7ec, (Unk020c20cc) func_ov002_0211f838, (Unk020c20cc) func_ov002_0211f850,
+};
 
 struct Unkov002_0211e628Z {
     /* 000 */ s32 pad_00[545];
