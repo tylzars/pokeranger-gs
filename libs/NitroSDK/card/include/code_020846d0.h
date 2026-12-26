@@ -16,16 +16,9 @@ s32 WM_Finish(void);
 }
 #endif
 
-struct Unk02084f80Z;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-struct Unk02084f80Z {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 mUnk_04;
-};
 
 s32 InitWirelessCore(WMArm9Buf *a0, u16 a1, u32 a2);
 
@@ -89,33 +82,6 @@ int WMi_CheckStateEx(int paramNum, ...);
 #include "code_02085794.h"
 
 struct Unk02084bb8D;
-
-struct Unk02084bb8;
-
-struct Unk02084bb8B;
-
-struct Unk02084bb8 {
-    /* 000 */ u8 mUnk_00[0x4];
-    /* 004 */ struct Unk02084bb8B *mUnk_04;
-    /* 008 */ u8 pad_08[0x8];
-    /* 010 */ struct Unk02084bb8D *mUnk_10;
-    /* 014 */ u8 pad_14[0x2];
-    /* 016 */ u16 mUnk_16;
-    /* 018 */ s32 (*mUnk_18[44])(...);
-    /* 0c8 */ s32 (*mUnk_c8)(...);
-    /* 0cc */ s32 (*mUnk_cc[16])(...);
-    /* 10c */ s32 (*mUnk_10c[16])(...);
-    /* 14c */ s32 (*mUnk_14c)(...);
-    /* 150 */ u16 mUnk_150;
-};
-
-struct Unk02084bb8B {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x70];
-    /* 72 */ u16 mUnk_72;
-    /* 74 */ u8 pad_74[0x12];
-    /* 86 */ u16 mUnk_86;
-};
 
 #ifdef __cplusplus
 extern "C" {

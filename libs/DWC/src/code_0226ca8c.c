@@ -6,14 +6,6 @@
 #include "code_0226cde0.h"
 #include "code_0226c980.h"
 
-struct Unkov004_022ef340_2 {
-    /* 00 */ struct Unkov004_022f464c *mUnk_00;
-    /* 04 */ struct Unkov004_022f464c *mUnk_04;
-    /* 08 */ struct Unkov004_022f464c *mUnk_08;
-    /* 0c */ struct Unkov004_0226c210B *mUnk_0c;
-    /* 10 */ struct Unkov004_022f464c *mUnk_10;
-};
-
 s32 func_ov004_0226c740();
 
 void FreeDisused(void) {

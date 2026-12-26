@@ -9,8 +9,6 @@
 #include "code_02275a28.h"
 
 struct Unkov004_02275b58;
-struct Unkov004_022ef47c;
-
 typedef struct Unkov004_02275b58 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u16 mUnk_04;
@@ -29,18 +27,6 @@ typedef struct Unkov004_02275b58 {
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-typedef struct Unkov004_022ef47c {
-    /* 000 */ s32 (*mUnk_00)(...);
-    /* 004 */ s32 (*mUnk_04)(...);
-    /* 008 */ u8 mUnk_08[0x20];
-    /* 028 */ u8 mUnk_28[0x20];
-    /* 048 */ s32 mUnk_48;
-    /* 04c */ u8 mUnk_4c[0x4];
-    /* 050 */ char mUnk_50[0x41];
-    /* 091 */ u8 mUnk_91[0x92f];
-    /* 9c0 */ OSThread mUnk_9c0;
-} Unkov004_022ef47c;
 
 s32 func_ov004_0226c4f4(void);
 s32 func_ov004_0226c524(u8 *a0);

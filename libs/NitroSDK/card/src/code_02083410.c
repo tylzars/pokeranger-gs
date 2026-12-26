@@ -14,10 +14,6 @@ void OS_WakeupThreadDirect(OSThread *thread);
 
 extern BuildInfoLayout BuildInfo;
 
-struct Unk02083abc_2 {
-    /* 00 */ u8 pad_00[0x1];
-};
-
 void CARDi_IdentifyBackupCore(s32 id) {
     CardCommandArg *commandArg = gAccessState.mCmd;
     u32 size;

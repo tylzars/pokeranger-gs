@@ -2,15 +2,6 @@
 #include "ov027/code_020d0e0c.h"
 #include "code_020d1004.h"
 
-struct Unkov027_020d0e0cZ {
-    /* 00 */ s32 (*mUnk_00)();
-    /* 04 */ s32 pad_04[2];
-};
-
-struct Unkov027_020d0e0cY {
-    /* 00 */ struct Unkov027_020d0e0cZ mUnk_00[1];
-};
-
 s32 func_ov027_020d5480();
 
 s32 func_ov027_020d1240();

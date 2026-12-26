@@ -33,10 +33,6 @@ void ReleaseApStore(void);
 }
 #endif
 
-struct Unkov004_02290730 {
-    /* 00 */ u8 mUnk_00[0xf0];
-};
-
 extern const u8 gAddressNone[];
 
 #ifdef __cplusplus

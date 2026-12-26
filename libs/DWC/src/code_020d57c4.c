@@ -65,17 +65,6 @@ struct Unk02078118_9 {
     /* b96 */ u8 pad_b96[0x2];
 };
 
-struct Unkov027_020d5e0cB_2 {
-    /* 000 */ u8 pad_00[0x40];
-    /* 040 */ u8 mUnk_40[0x2e4];
-    /* 324 */ s32 mUnk_324;
-    /* 328 */ s32 mUnk_328;
-    /* 32c */ u8 pad_32c[0x4];
-    /* 330 */ s32 mUnk_330;
-    /* 334 */ s32 mUnk_334;
-    /* 338 */ s32 (*mUnk_338)();
-};
-
 struct Unk02084f80 *WMi_GetStatusAddress();
 struct Unk02078118_9 *DC_InvalidateRange();
 s32 DC_FlushRange();

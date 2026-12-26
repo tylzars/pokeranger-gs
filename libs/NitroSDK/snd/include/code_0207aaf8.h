@@ -43,20 +43,9 @@ BOOL IsCommandAvailable(void);
 #include "code_02068e10.h"
 #include "snd_work.h"
 
-struct Unk0207ad8c;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-struct Unk0207ad8c {
-    /* 00 */ struct Unk0207ad8c *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ SNDSharedWork *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
 
 extern OSMutex sSndMutex;
 

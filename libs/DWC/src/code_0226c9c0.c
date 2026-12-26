@@ -7,27 +7,6 @@
 #include "code_02079d64.h"
 #include "code_0226c9c0.h"
 
-struct Unkov004_022ef340_5 {
-    /* 00 */ struct Unkov004_022f464c *mUnk_00;
-    /* 04 */ struct Unkov004_022f464c *mUnk_04;
-    /* 08 */ struct Unkov004_022f464c *mUnk_08;
-    /* 0c */ struct Unkov004_0226c210B_3 *mUnk_0c;
-    /* 10 */ struct Unkov004_022f464c *mUnk_10;
-};
-
-struct Unkov004_0226c210B_3 {
-    /* 00 */ s32 (*mUnk_00)();
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x6];
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ u8 mUnk_18[0x4];
-};
-
 s32 DWCi_AC_GetError(void) {
     return data_ov004_022ef340.mUnk_0c->mUnk_0c;
 }

@@ -19,12 +19,6 @@
 struct Unkov027_020da5a8;
 struct Unkov027_020da5a8 *GetBeaconBuffer(void);
 
-struct Unkov004_022f2d06_15 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x6];
-    /* 08 */ struct Unkov004_022f2d06_15 *mUnk_08;
-};
-
 struct Unkov027_020da6d8_2 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -84,42 +78,6 @@ void UnscrambleWirelessPacket(struct Unkov027_020da9fc *a0) {
 s32 IsPacketCrcOk(struct Unkov027_020da9fc *a0) {
     return GetCRC16(0, (u8 *) a0 + a0->mHeaderSize, a0->mDataSize) == a0->mCrc;
 }
-
-struct Unkov004_02291f80_5 {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u8 mUnk_06[1];
-};
-
-struct Unkov004_022afdecB_6 {
-    /* 00 */ struct UsbScanEntry *mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x6];
-};
-
-struct Unkov004_02291ae4_6 {
-    /* 00 */ struct Unkov004_022afdecB_6 mUnk_00;
-};
-
-struct Unk02078118_6 {
-    /* 000 */ u8 pad_00[0x300];
-    /* 300 */ struct Unkov004_02291f80_5 mUnk_300;
-    /* 307 */ u8 pad_307[0x69];
-    /* 370 */ s32 (*mUnk_370)();
-    /* 374 */ struct Unkov004_02291ae4_6 mUnk_374;
-    /* 384 */ u8 pad_384[0x4];
-    /* 388 */ u8 mUnk_388[0x9];
-    /* 391 */ u8 mUnk_391;
-    /* 392 */ u8 pad_392[0x2];
-    /* 394 */ u8 mUnk_394[0x24];
-    /* 3b8 */ u16 mUnk_3b8;
-    /* 3ba */ u8 pad_3ba[0x7ce];
-    /* b88 */ s64 mUnk_b88;
-    /* b90 */ s32 mUnk_b90;
-    /* b94 */ u8 mUnk_b94;
-    /* b95 */ u8 mUnk_b95;
-    /* b96 */ u8 pad_b96[0x2];
-};
 
 void _Z12NopLinkErrori() {}
 

@@ -340,42 +340,6 @@ BOOL ParseTaggedItem(HttpsState *httpsState, u8 **position, s32 depth, s32 index
     return FALSE;
 }
 
-struct Unkov004_02291f80_6 {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u8 mUnk_06[1];
-};
-
-struct Unkov004_022afdecB_7 {
-    /* 00 */ struct UsbScanEntry *mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x6];
-};
-
-struct Unkov004_02291ae4_7 {
-    /* 00 */ struct Unkov004_022afdecB_7 mUnk_00;
-};
-
-struct Unk02078118_7 {
-    /* 000 */ u8 pad_00[0x300];
-    /* 300 */ struct Unkov004_02291f80_6 mUnk_300;
-    /* 307 */ u8 pad_307[0x69];
-    /* 370 */ s32 (*mUnk_370)();
-    /* 374 */ struct Unkov004_02291ae4_7 mUnk_374;
-    /* 384 */ u8 pad_384[0x4];
-    /* 388 */ u8 mUnk_388[0x9];
-    /* 391 */ u8 mUnk_391;
-    /* 392 */ u8 pad_392[0x2];
-    /* 394 */ u8 mUnk_394[0x24];
-    /* 3b8 */ u16 mUnk_3b8;
-    /* 3ba */ u8 pad_3ba[0x7ce];
-    /* b88 */ s64 mUnk_b88;
-    /* b90 */ s32 mUnk_b90;
-    /* b94 */ u8 mUnk_b94;
-    /* b95 */ u8 mUnk_b95;
-    /* b96 */ u8 pad_b96[0x2];
-};
-
 s32 CheckTransformedBytesHoldPaddedDigest(HttpsState *httpsState, CPSCaInfo *authority) {
     u16 *result;
     s32 digitCount;

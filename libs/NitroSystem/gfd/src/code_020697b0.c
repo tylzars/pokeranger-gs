@@ -95,15 +95,6 @@ struct Unk02069948Table {
 
 NNS_GfdLnkTexVramManager gTexVramManager;
 
-struct Unk02069948W {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u32 mUnk_18;
-};
-
 static inline void NNS_GfdResetLnkTexVramState_inline(void *mgr, void *list, u32 offset, u32 szByte) {
     if (szByte != 0) {
         NNSi_GfdAddNewFreeBlock(mgr, list, offset, szByte);

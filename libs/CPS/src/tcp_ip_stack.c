@@ -64,23 +64,10 @@ u8 data_ov004_022f34c0[0x800] __attribute__((aligned(32)));
 
 u32 data_ov004_022b3040 = 0x10;
 
-struct Unkov004_022a03f8S {
-    /* 00 */ struct OSThread *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08;
-};
-
-struct Unkov004_022a03f8T {
-    /* 00 */ u8 pad_00[0x68];
-    /* 68 */ struct Unkov004_022a03f8T *mUnk_68;
-    /* 6c */ u8 pad_6c[0x38];
-    /* a4 */ struct Unkov004_022a03f8S *mUnk_a4;
-};
-
 void reset_network_vars(u32 a0) {
     BOOL v1;
     OSThread *v2;
-    struct Unkov004_022a03f8S *v3;
+    CPSSoc *v3;
     s32 i;
 
     v1 = CPSMyIp != 0;
@@ -97,13 +84,13 @@ void reset_network_vars(u32 a0) {
     MI_CpuFill8(data_ov004_022f2cfc, 0, 0x60);
     for (v2 = OSi_ThreadInfo.mListHead; v2 != NULL; v2 = v2->mNext) {
         v3 = v2->mSpecific[0];
-        if (v3 != NULL && v3->mUnk_00 != NULL) {
-            if (v3->mUnk_08 != 10 && v3->mUnk_08 != 11) {
-                v3->mUnk_08 = 0;
+        if (v3 != NULL && v3->mThread != NULL) {
+            if (v3->mState != 10 && v3->mState != 11) {
+                v3->mState = 0;
             }
-            if (v3->mUnk_04 != 0) {
-                v3->mUnk_04 = 0;
-                OS_WakeupThreadDirect(v3->mUnk_00);
+            if (v3->mBlockType != 0) {
+                v3->mBlockType = 0;
+                OS_WakeupThreadDirect(v3->mThread);
             }
         }
     }
@@ -201,20 +188,6 @@ s32 CPS_CalmDown(void) {
 void CPS_SetScavengerCallback(void (*callback)(void)) {
     data_ov004_022f2cb8 = callback;
 }
-
-struct Unk02077058_4 {
-    /* 00 */ struct Unk020cfca8 *mUnk_00;
-    /* 04 */ struct Unk020cfca8 *mUnk_04;
-};
-
-struct Unk0208bdf4 {
-    /* 00 */ struct Unk0208bdf4 *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ s32 (*mUnk_08)();
-    /* 0c */ s32 (*mUnk_0c)();
-    /* 10 */ struct Unk0208bb94B *mUnk_10;
-    /* 14 */ struct Unk0208bb94 *mUnk_14;
-};
 
 void CPS_Cleanup(void) {
     CPS_CalmDown();
@@ -338,27 +311,6 @@ BOOL is_multicast(u32 address) {
     return FALSE;
 }
 
-struct Unkov004_022f2d06_22 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x6];
-    /* 08 */ struct Unkov004_022f2d06_22 *mUnk_08;
-};
-
-struct Unkov004_022a24f4_4 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x1];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[0x1];
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-};
-
 s32 is_broadcast();
 
 s32 ip_isme(s32 a0) {
@@ -380,12 +332,6 @@ u8 gIpv4LlcSnapHeader[12] = {0xaa, 0xaa, 0x03, 0, 0, 0, 8, 0};
 
 s32 ip_islocal(s32 a0);
 
-struct Unkov004_022f2d06_10 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x6];
-    /* 08 */ struct Unkov004_022f2d06_10 *mUnk_08;
-};
-
 s32 func_ov004_022ac748();
 
 u8 data_ov004_022b3044[8] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0};
@@ -394,15 +340,6 @@ void send_packet(s32 a0, s32 a1, s32 a2, s32 a3) {
     MI_CpuCopy8(gIpv4LlcSnapHeader, a0 + 6, 6);
     gSendFailed = func_ov004_022ac748(a0, a0 + 6, a1 - 6, a2, a3) < 0;
 }
-
-struct Unkov004_022a0b44 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 pad_03[0x3];
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
-};
 
 void put_in_buffer(const void *a0, const void *a1, u8 *a2, u32 a3, void *a4, u32 a5) {
     u32 v5;
@@ -471,17 +408,6 @@ void CPSi_RecvCallbackFunc(void *a0, void *a1, void *a2, u16 a3) {
         OS_WakeupThreadDirect(data_ov004_022f2cd0);
     }
 }
-
-struct Unkov004_022a0d90Y {
-    /* 00 */ s32 pad_00[10];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 pad_2c[1];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 pad_34[8];
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-};
 
 s32 receive_packet(s32 *a0) {
     s32 v1;
@@ -685,27 +611,6 @@ void send_ether(u8 *header, u32 headerLength, void *body, u32 bodyLength, u32 ad
 
 void reg_arpcache(u8 *a0, u32 a1, u32 a2);
 
-struct Unkov004_022f2d06_9 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x6];
-    /* 08 */ struct Unkov004_022f2d06_9 *mUnk_08;
-};
-
-struct Unkov004_022a24f4_2 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x1];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[0x1];
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-};
-
 void put_in_buffer(const void *a0, const void *a1, u8 *a2, u32 a3, void *a4, u32 a5);
 
 void send_ip_frag(void *header, s32 headerLength, void *body, s32 bodyLength, u32 addressTo, s32 offset) {
@@ -828,16 +733,9 @@ void send_ping(void *pattern, u32 length, CPSSoc *socket) {
 
 u16 data_ov004_022f2c7e;
 u16 data_ov004_022f2c82;
-struct Unkov004_022a16acZ {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-};
-
 struct Unkov004_022a16acY {
     /* 00 */ u8 pad_00[0x22];
-    /* 22 */ struct Unkov004_022a16acZ mUnk_22;
+    /* 22 */ UdpHeader mUnk_22;
 };
 
 struct Unkov004_022a16acP {
@@ -852,7 +750,7 @@ struct Unkov004_022a16acP {
 void send_udp(void *a0, s32 a1, struct CPSSoc *a2) {
     u16 v1;
     struct Unkov004_022a16acY *v2;
-    struct Unkov004_022a16acZ *v3;
+    UdpHeader *v3;
     u16 v4;
     u16 v5;
     u16 v6;
@@ -876,12 +774,12 @@ void send_udp(void *a0, s32 a1, struct CPSSoc *a2) {
     v3->mUnk_04 = (v6 >> 8) | (v6 << 8);
     ((struct Unkov004_022a16acP *) v3)[-1].mUnk_0a = v3->mUnk_04;
     v8 = a2->mRemotePort;
-    v3->mUnk_02 = (v8 >> 8) | (v8 << 8);
+    v3->mDestPort = (v8 >> 8) | (v8 << 8);
     v9 = a2->mLocalPort;
-    v2->mUnk_22.mUnk_00 = (v9 >> 8) | (v9 << 8);
-    v3->mUnk_06 = 0;
+    v2->mUnk_22.mSourcePort = (v9 >> 8) | (v9 << 8);
+    v3->mChecksum = 0;
     v10 = invert_checksum(calc_checksum_do(a0, a1, calc_checksum_do((struct Unkov004_022a16acP *) v3 - 1, 0x14, 0)));
-    v3->mUnk_06 = (v10 >> 8) | (v10 << 8);
+    v3->mChecksum = (v10 >> 8) | (v10 << 8);
     send_ip(v3, 8, a0, a1, a2->mRemoteIp, 0x11);
 }
 
@@ -1600,32 +1498,6 @@ void dispatch_udp(IpHeader *ipHeader, UdpHeader *udpHeader, u32 length) {
     OS_RestoreInterrupts(interruptState);
 }
 
-struct Unkov004_022f2d06_6 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x6];
-    /* 08 */ struct Unkov004_022f2d06_6 *mUnk_08;
-};
-
-struct Unkov004_022a24f4 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x1];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[0x1];
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-};
-
-struct Unkov004_022a2e10Z {
-    /* 00 */ u8 pad_00[0xe];
-    /* 0e */ struct Unkov004_022a24f4 mUnk_0e;
-};
-
 IpHeader *check_frag(IpHeader *packet, u32 *fragmented) {
     u16 v11;
     u32 headerLength;
@@ -1719,28 +1591,6 @@ IpHeader *check_frag(IpHeader *packet, u32 *fragmented) {
     return rebuilt;
 }
 
-struct Unkov004_022a30dcZ {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x1];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 pad_04[1];
-};
-
-struct Unkov004_022a30dcY {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x1];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x5];
-    /* 09 */ u8 mUnk_09;
-};
-
-struct Unkov004_022a30dcX {
-    /* 00 */ s32 pad_00[16];
-    /* 40 */ s32 (*mUnk_40)();
-    /* 44 */ s32 pad_44[3];
-    /* 50 */ s32 mUnk_50;
-};
-
 s32 ip_isme(s32 a0);
 void reg_arpcache(u8 *a0, u32 a1, u32 a2);
 
@@ -1814,45 +1664,11 @@ void tcpip(void) {
     }
 }
 
-struct Unkov004_022f2dc0_4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ struct Unkov004_022a80dc *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u32 mUnk_24;
-    /* 28 */ u32 mUnk_28;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u16 mUnk_2e;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 pad_38[0x4];
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ u8 pad_48[0x4];
-    /* 4c */ struct Unkov004_022a17e8 *mUnk_4c;
-};
-
-struct Unkov004_022a3f04_2 {
-    /* 00 */ u8 pad_00[0x68];
-    /* 68 */ struct Unkov004_022a3f04_2 *mUnk_68;
-    /* 6c */ u8 pad_6c[0x38];
-    /* a4 */ struct Unkov004_022f2dc0_4 *mUnk_a4;
-};
-
 s32 CPS_SocGetEport(void) {
     s32 v2;
     OSThread *v4;
     s32 v5;
-    struct Unkov004_022f2dc0_4 *v6;
+    CPSSoc *v6;
     s32 v7;
 
     do {
@@ -1867,8 +1683,8 @@ s32 CPS_SocGetEport(void) {
             do {
                 v6 = v4->mSpecific[0];
                 if (v6) {
-                    v7 = v6->mUnk_00;
-                    if (v7 != 0 && v6->mUnk_0a == v5) {
+                    v7 = v6->mThread;
+                    if (v7 != 0 && v6->mLocalPort == v5) {
                         v2 = 1;
                         break;
                     }
@@ -1903,168 +1719,6 @@ void CPS_SocDatagramMode(void) {
     socket->mState = 0xa;
     socket->mReceiveBufferLength = 0;
 }
-
-struct Unkov004_022a8f38_6 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u32 mUnk_18;
-    /* 1c */ u8 mUnk_1c[0x4];
-};
-
-struct Unkov004_022a866c_6 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 mUnk_18[0x4];
-};
-
-struct Unkov004_022a6e84_5 {
-    /* 000 */ struct Unk020c6594_13 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 mUnk_08;
-    /* 009 */ u8 mUnk_09;
-    /* 00a */ u16 mUnk_0a;
-    /* 00c */ struct Unkov004_022a6e84_5 *mUnk_0c;
-    /* 010 */ u8 pad_10[0x8];
-    /* 018 */ u16 mUnk_18;
-    /* 01a */ u16 mUnk_1a;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 pad_24[0x8];
-    /* 02c */ u16 mUnk_2c;
-    /* 02e */ u16 mUnk_2e;
-    /* 030 */ u8 mUnk_30;
-    /* 031 */ u8 mUnk_31;
-    /* 032 */ u16 mUnk_32;
-    /* 034 */ u8 mUnk_34[0x4];
-    /* 038 */ s32 mUnk_38;
-    /* 03c */ s32 mUnk_3c;
-    /* 040 */ s32 mUnk_40;
-    /* 044 */ s32 mUnk_44;
-    /* 048 */ u8 pad_48[0xc];
-    /* 054 */ u8 mUnk_54[0x8];
-    /* 05c */ s32 mUnk_5c;
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ u8 pad_64[0x10];
-    /* 074 */ u8 mUnk_74[0x160];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ u8 pad_1d8[0x10c];
-    /* 2e4 */ u8 mUnk_2e4[0x8];
-    /* 2ec */ u8 mUnk_2ec;
-    /* 2ed */ u8 pad_2ed[0x5b];
-    /* 348 */ struct Unkov004_022a8f38_6 mUnk_348;
-    /* 368 */ u8 pad_368[0x3c];
-    /* 3a4 */ u8 mUnk_3a4[0x58];
-    /* 3fc */ struct Unkov004_022a866c_6 mUnk_3fc;
-    /* 418 */ u8 pad_418[0x3c];
-    /* 454 */ u8 mUnk_454;
-    /* 455 */ u8 mUnk_455;
-    /* 456 */ u8 mUnk_456;
-    /* 457 */ u8 pad_457[0x1];
-    /* 458 */ s32 mUnk_458;
-    /* 45c */ s32 mUnk_45c;
-    /* 460 */ struct Unkov004_022a5554B *mUnk_460;
-    /* 464 */ struct Unkov004_022a5554B *mUnk_464;
-    /* 468 */ u8 mUnk_468[0x14];
-    /* 47c */ s32 mUnk_47c;
-    /* 480 */ u8 mUnk_480[0x4];
-    /* 484 */ s32 mUnk_484;
-    /* 488 */ struct Unkov004_022a5554B *mUnk_488;
-    /* 48c */ s32 mUnk_48c;
-    /* 490 */ struct Unkov004_022a5554B *mUnk_490;
-    /* 494 */ u8 mUnk_494[0x100];
-    /* 594 */ u32 mUnk_594;
-    /* 598 */ u8 mUnk_598[0x8];
-    /* 5a0 */ s32 mUnk_5a0;
-    /* 5a4 */ struct Unkov004_022a5554B *mUnk_5a4;
-    /* 5a8 */ s32 mUnk_5a8;
-    /* 5ac */ u8 mUnk_5ac;
-    /* 5ad */ u8 mUnk_5ad;
-    /* 5ae */ u8 mUnk_5ae;
-    /* 5af */ u8 mUnk_5af;
-    /* 5b0 */ u8 mUnk_5b0;
-    /* 5b1 */ u8 pad_5b1[0xff];
-    /* 6b0 */ u8 mUnk_6b0;
-    /* 6b1 */ u8 pad_6b1[0xff];
-    /* 7b0 */ u8 mUnk_7b0[80];
-    /* 800 */ s32 mUnk_800;
-    /* 804 */ struct Unkov004_022a5d60 *mUnk_804;
-    /* 808 */ s32 mUnk_808;
-    /* 80c */ s32 mUnk_80c;
-    /* 810 */ s32 (*mUnk_810)();
-    /* 814 */ s32 **mUnk_814;
-    /* 818 */ s32 mUnk_818;
-    /* 81c */ s32 mUnk_81c;
-    /* 820 */ u8 pad_820[0x4];
-    /* 824 */ struct Unkov004_022a6a50 *mUnk_824;
-    /* 828 */ s32 mUnk_828;
-    /* 82c */ s32 mUnk_82c;
-};
-
-struct Unk02077058_12 {
-    /* 00 */ struct Unk020cfca8 *mUnk_00;
-    /* 04 */ struct Unk020cfca8 *mUnk_04;
-};
-
-struct Unk0208bdf4_9 {
-    /* 00 */ struct Unk0208bdf4_9 *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ s32 (*mUnk_08)();
-    /* 0c */ s32 (*mUnk_0c)();
-    /* 10 */ struct Unk0208bb94B *mUnk_10;
-    /* 14 */ struct Unk0208bb94 *mUnk_14;
-};
-
-struct Unk020c6594_13 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 (*mUnk_3c)();
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ u8 pad_48[0x1c];
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ struct Unk020c6594_13 *mUnk_68;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ u32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ struct Unk020c6594_13 *mUnk_7c;
-    /* 80 */ struct Unk020c6594_13 *mUnk_80;
-    /* 84 */ struct Unk020cfca8 *mUnk_84;
-    /* 88 */ struct Unk02077058_12 mUnk_88;
-    /* 90 */ s32 *mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
-    /* a0 */ s32 mUnk_a0;
-    /* a4 */ struct Unkov004_022a6e84_5 *mUnk_a4;
-    /* a8 */ u8 pad_a8[0x8];
-    /* b0 */ struct OSVAlarm *mUnk_b0;
-    /* b4 */ s32 (*mUnk_b4)();
-    /* b8 */ u8 pad_b8[0x8];
-    /* c0 */ struct Unk0208bdf4_9 *mUnk_c0;
-    /* c4 */ struct Unk0208bdf4_9 mUnk_c4;
-};
 
 s32 CPS_SocGetEport();
 
@@ -2204,168 +1858,6 @@ void CPS_TcpShutdown(void) {
     CPSi_TcpShutdownRaw(socket);
 }
 
-struct Unkov004_022a8f38_5 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u32 mUnk_18;
-    /* 1c */ u8 mUnk_1c[0x4];
-};
-
-struct Unkov004_022a866c_5 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 mUnk_18[0x4];
-};
-
-struct Unkov004_022a6e84_4 {
-    /* 000 */ struct Unk020c6594_12 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 mUnk_08;
-    /* 009 */ u8 mUnk_09;
-    /* 00a */ u16 mUnk_0a;
-    /* 00c */ struct Unkov004_022a6e84_4 *mUnk_0c;
-    /* 010 */ u8 pad_10[0x8];
-    /* 018 */ u16 mUnk_18;
-    /* 01a */ u16 mUnk_1a;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 pad_24[0x8];
-    /* 02c */ u16 mUnk_2c;
-    /* 02e */ u16 mUnk_2e;
-    /* 030 */ u8 mUnk_30;
-    /* 031 */ u8 mUnk_31;
-    /* 032 */ u16 mUnk_32;
-    /* 034 */ u8 mUnk_34[0x4];
-    /* 038 */ s32 mUnk_38;
-    /* 03c */ s32 mUnk_3c;
-    /* 040 */ s32 mUnk_40;
-    /* 044 */ s32 mUnk_44;
-    /* 048 */ u8 pad_48[0xc];
-    /* 054 */ u8 mUnk_54[0x8];
-    /* 05c */ s32 mUnk_5c;
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ u8 pad_64[0x10];
-    /* 074 */ u8 mUnk_74[0x160];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ u8 pad_1d8[0x10c];
-    /* 2e4 */ u8 mUnk_2e4[0x8];
-    /* 2ec */ u8 mUnk_2ec;
-    /* 2ed */ u8 pad_2ed[0x5b];
-    /* 348 */ struct Unkov004_022a8f38_5 mUnk_348;
-    /* 368 */ u8 pad_368[0x3c];
-    /* 3a4 */ u8 mUnk_3a4[0x58];
-    /* 3fc */ struct Unkov004_022a866c_5 mUnk_3fc;
-    /* 418 */ u8 pad_418[0x3c];
-    /* 454 */ u8 mUnk_454;
-    /* 455 */ u8 mUnk_455;
-    /* 456 */ u8 mUnk_456;
-    /* 457 */ u8 pad_457[0x1];
-    /* 458 */ s32 mUnk_458;
-    /* 45c */ s32 mUnk_45c;
-    /* 460 */ struct Unkov004_022a5554B *mUnk_460;
-    /* 464 */ struct Unkov004_022a5554B *mUnk_464;
-    /* 468 */ u8 mUnk_468[0x14];
-    /* 47c */ s32 mUnk_47c;
-    /* 480 */ u8 mUnk_480[0x4];
-    /* 484 */ s32 mUnk_484;
-    /* 488 */ struct Unkov004_022a5554B *mUnk_488;
-    /* 48c */ s32 mUnk_48c;
-    /* 490 */ struct Unkov004_022a5554B *mUnk_490;
-    /* 494 */ u8 mUnk_494[0x100];
-    /* 594 */ u32 mUnk_594;
-    /* 598 */ u8 mUnk_598[0x8];
-    /* 5a0 */ s32 mUnk_5a0;
-    /* 5a4 */ struct Unkov004_022a5554B *mUnk_5a4;
-    /* 5a8 */ s32 mUnk_5a8;
-    /* 5ac */ u8 mUnk_5ac;
-    /* 5ad */ u8 mUnk_5ad;
-    /* 5ae */ u8 mUnk_5ae;
-    /* 5af */ u8 mUnk_5af;
-    /* 5b0 */ u8 mUnk_5b0;
-    /* 5b1 */ u8 pad_5b1[0xff];
-    /* 6b0 */ u8 mUnk_6b0;
-    /* 6b1 */ u8 pad_6b1[0xff];
-    /* 7b0 */ u8 mUnk_7b0[80];
-    /* 800 */ s32 mUnk_800;
-    /* 804 */ struct Unkov004_022a5d60 *mUnk_804;
-    /* 808 */ s32 mUnk_808;
-    /* 80c */ s32 mUnk_80c;
-    /* 810 */ s32 (*mUnk_810)();
-    /* 814 */ s32 **mUnk_814;
-    /* 818 */ s32 mUnk_818;
-    /* 81c */ s32 mUnk_81c;
-    /* 820 */ u8 pad_820[0x4];
-    /* 824 */ struct Unkov004_022a6a50 *mUnk_824;
-    /* 828 */ s32 mUnk_828;
-    /* 82c */ s32 mUnk_82c;
-};
-
-struct Unk02077058_11 {
-    /* 00 */ struct Unk020cfca8 *mUnk_00;
-    /* 04 */ struct Unk020cfca8 *mUnk_04;
-};
-
-struct Unk0208bdf4_8 {
-    /* 00 */ struct Unk0208bdf4_8 *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ s32 (*mUnk_08)();
-    /* 0c */ s32 (*mUnk_0c)();
-    /* 10 */ struct Unk0208bb94B *mUnk_10;
-    /* 14 */ struct Unk0208bb94 *mUnk_14;
-};
-
-struct Unk020c6594_12 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 (*mUnk_3c)();
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ u8 pad_48[0x1c];
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ struct Unk020c6594_12 *mUnk_68;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ u32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ struct Unk020c6594_12 *mUnk_7c;
-    /* 80 */ struct Unk020c6594_12 *mUnk_80;
-    /* 84 */ struct Unk020cfca8 *mUnk_84;
-    /* 88 */ struct Unk02077058_11 mUnk_88;
-    /* 90 */ s32 *mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
-    /* a0 */ s32 mUnk_a0;
-    /* a4 */ struct Unkov004_022a6e84_4 *mUnk_a4;
-    /* a8 */ u8 pad_a8[0x8];
-    /* b0 */ struct OSVAlarm *mUnk_b0;
-    /* b4 */ s32 (*mUnk_b4)();
-    /* b8 */ u8 pad_b8[0x8];
-    /* c0 */ struct Unk0208bdf4_8 *mUnk_c0;
-    /* c4 */ struct Unk0208bdf4_8 mUnk_c4;
-};
-
 s32 ResetHttpsState();
 void yield_thread(void);
 
@@ -2479,33 +1971,6 @@ void CPS_SocConsume(u32 length) {
     CPSi_SocConsumeRaw(length, socket);
 }
 
-struct Unkov004_022f2dc0_5 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ struct Unkov004_022a80dc *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u32 mUnk_24;
-    /* 28 */ u32 mUnk_28;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u16 mUnk_2e;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 pad_38[0x4];
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ u8 pad_48[0x4];
-    /* 4c */ struct Unkov004_022a17e8 *mUnk_4c;
-};
-
 s32 tcp_write_do(const u8 *a0, s32 a1, CPSSoc *a2, s32 a3) {
     u32 v1;
     u32 v2;
@@ -2560,17 +2025,6 @@ void tcp_write_do2(const u8 *buffer, s32 length, const u8 *secondBuffer, s32 sec
         tcp_write_do(secondBuffer, secondLength, socket, 0);
     }
 }
-
-struct Unkov004_022a3a40Z {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 pad_09[0x1f];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u8 pad_2e[0x2];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-};
 
 void yield_thread(void);
 
@@ -2748,13 +2202,6 @@ void set_fixed_ip(void) {
     }
 }
 
-struct Unkov004_022a3f04T {
-    /* 00 */ u8 pad_00[0x68];
-    /* 68 */ struct Unkov004_022a3f04T *mUnk_68;
-    /* 6c */ u8 pad_6c[0x38];
-    /* a4 */ CPSSoc *mUnk_a4;
-};
-
 BOOL dhcp_discover_server(void);
 s32 dhcp_request_server(u32 *a0, s32 a1);
 void CPS_SocRegister(void *socket);
@@ -2896,17 +2343,6 @@ void scavenger(void) {
     }
     CPS_SocUnRegister();
 }
-
-struct Unkov004_022f3164 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ u8 mUnk_08[0x4];
-};
-
-struct Unkov004_022f2d06_7 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x6];
-    /* 08 */ struct Unkov004_022f2d06_7 *mUnk_08;
-};
 
 struct DhcpRequestMessage {
     /* 000 */ u16 mOpAndHardwareType;
@@ -3185,64 +2621,6 @@ BOOL dhcp_discover_server(void) {
     return FALSE;
 }
 
-struct Unk02077058_8 {
-    /* 00 */ struct Unk020cfca8 *mUnk_00;
-    /* 04 */ struct Unk020cfca8 *mUnk_04;
-};
-
-struct Unk0208bdf4_5 {
-    /* 00 */ struct Unk0208bdf4_5 *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ s32 (*mUnk_08)();
-    /* 0c */ s32 (*mUnk_0c)();
-    /* 10 */ struct Unk0208bb94B *mUnk_10;
-    /* 14 */ struct Unk0208bb94 *mUnk_14;
-};
-
-struct Unk020c6594_9 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 (*mUnk_3c)();
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ u8 pad_48[0x1c];
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ struct Unk020c6594_9 *mUnk_68;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ u32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ struct Unk020c6594_9 *mUnk_7c;
-    /* 80 */ struct Unk020c6594_9 *mUnk_80;
-    /* 84 */ struct Unk020cfca8 *mUnk_84;
-    /* 88 */ struct Unk02077058_8 mUnk_88;
-    /* 90 */ s32 *mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
-    /* a0 */ s32 mUnk_a0;
-    /* a4 */ struct Unkov004_022a6e84 *mUnk_a4;
-    /* a8 */ u8 pad_a8[0x8];
-    /* b0 */ struct OSVAlarm *mUnk_b0;
-    /* b4 */ s32 (*mUnk_b4)();
-    /* b8 */ u8 pad_b8[0x8];
-    /* c0 */ struct Unk0208bdf4_5 *mUnk_c0;
-    /* c4 */ struct Unk0208bdf4_5 mUnk_c4;
-};
-
 s32 dhcp_analyze_response();
 s32 dhcp_send_request();
 
@@ -3497,69 +2875,6 @@ s32 resolve_sub(const u8 *a0, s32 a1, s32 a2) {
     CPS_SocRelease();
     return v1;
 }
-
-struct Unkov004_022f2d06_18 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x6];
-    /* 08 */ struct Unkov004_022f2d06_18 *mUnk_08;
-};
-
-struct Unkov004_022a8f38_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u32 mUnk_18;
-    /* 1c */ u8 mUnk_1c[0x4];
-};
-
-struct Unkov004_022a866c_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 mUnk_18[0x4];
-};
-
-struct Unkov004_02291f80_7 {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u8 mUnk_06[1];
-};
-
-struct Unkov004_022afdecB_8 {
-    /* 00 */ struct UsbScanEntry *mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x6];
-};
-
-struct Unkov004_02291ae4_8 {
-    /* 00 */ struct Unkov004_022afdecB_8 mUnk_00;
-};
-
-struct Unk02078118_8 {
-    /* 000 */ u8 pad_00[0x300];
-    /* 300 */ struct Unkov004_02291f80_7 mUnk_300;
-    /* 307 */ u8 pad_307[0x69];
-    /* 370 */ s32 (*mUnk_370)();
-    /* 374 */ struct Unkov004_02291ae4_8 mUnk_374;
-    /* 384 */ u8 pad_384[0x4];
-    /* 388 */ u8 mUnk_388[0x9];
-    /* 391 */ u8 mUnk_391;
-    /* 392 */ u8 pad_392[0x2];
-    /* 394 */ u8 mUnk_394[0x24];
-    /* 3b8 */ u16 mUnk_3b8;
-    /* 3ba */ u8 pad_3ba[0x7ce];
-    /* b88 */ s64 mUnk_b88;
-    /* b90 */ s32 mUnk_b90;
-    /* b94 */ u8 mUnk_b94;
-    /* b95 */ u8 mUnk_b95;
-    /* b96 */ u8 pad_b96[0x2];
-};
 
 u32 CPS_Resolve(const char *name) {
     u32 address;
