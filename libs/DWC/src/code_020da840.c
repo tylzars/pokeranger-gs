@@ -86,7 +86,6 @@ void NopLinkParentEvent(void) {}
 ParentParameter *_Z22GetLinkParentParameterv();
 struct Unkov027_020d8b60Z *GetChildTable();
 s32 GetBeaconGameInfoSize();
-s32 WM_SetParentParameter();
 s32 _Z27LinkParentParameterCallbackP17Unkov027_020d8cc8();
 void _Z12NopLinkErrori();
 
@@ -142,7 +141,7 @@ s32 RequestLinkSetParentParameter(void) {
     v1->mChannel = GetChildTable()->mUnk_10;
     v1->mUserGameInfo = v2;
     v1->mUserGameInfoLength = GetBeaconGameInfoSize();
-    if (WM_SetParentParameter(_Z27LinkParentParameterCallbackP17Unkov027_020d8cc8, v1) == 2) {
+    if (WM_SetParentParameter((WirelessMessageCallback) _Z27LinkParentParameterCallbackP17Unkov027_020d8cc8, v1) == 2) {
         return 1;
     }
     _Z12NopLinkErrori();

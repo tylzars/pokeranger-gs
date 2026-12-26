@@ -6,7 +6,6 @@
 #include "code_020846d0.h"
 #include "code_02076f40.h"
 
-int fwide(FILE *a0, int a1);
 
 int printf(const char *format, ...) {
     va_list args;

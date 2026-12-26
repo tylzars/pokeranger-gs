@@ -5,7 +5,6 @@
 #include "code_020d11a0.h"
 #include "code_020d0d4c.h"
 
-s32 func_ov027_020d0fec();
 s32 func_ov027_020d209c();
 s32 func_ov027_020d20bc();
 s32 func_ov027_020d20c4();

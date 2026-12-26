@@ -34,7 +34,6 @@ typedef s32 (*FN)();
 extern const u8 data_ov004_022acc14[];
 extern u8 data_ov004_022ef354[];
 s32 _Z16InitRc4ByteStateP12Rc4ByteStatePhj();
-s32 CryptRc4Bytes();
 
 #define WORK (*(struct UsbApScanWork **) data_ov004_022ef354)
 

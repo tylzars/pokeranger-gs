@@ -79,7 +79,6 @@ extern u8 data_ov004_022ef354[];
 s32 DC_InvalidateRange();
 s32 MI_CpuCopy8();
 s32 _Z16InitRc4ByteStateP12Rc4ByteStatePhj();
-s32 CryptRc4Bytes();
 s32 MI_CpuFill8();
 
 static inline BOOL func_ov004_0226f1b0_inline(WMBssDesc *entry) {

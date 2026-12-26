@@ -14,7 +14,6 @@ NNSSndStrmPlayer sStrmPlayer[4];
 
 extern LoadCommand sCommandPool[8];
 extern u8 sDecodeBufferStorage[];
-s32 SetupStrmPlayers();
 OSMutex *OS_InitMutex();
 s32 FS_InitFile();
 s32 InitStrm();

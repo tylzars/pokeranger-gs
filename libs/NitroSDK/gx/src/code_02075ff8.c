@@ -5,7 +5,6 @@
 
 void MI_WaitDma(u32 dmaNo);
 void MI_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, MIDmaCallback callback, void *arg);
-void MIi_CpuCopy32(const void *src, void *dest, u32 size);
 
 void GXS_BeginLoadBGExtPltt(void) {
     gSubBgExtPaletteLoadBankMask.mSubBgExtPaletteLoadBankMask = GX_ResetBankForSubBGExtPltt();
