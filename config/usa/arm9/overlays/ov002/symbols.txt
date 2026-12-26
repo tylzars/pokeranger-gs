@@ -2407,7 +2407,7 @@ _ZTV35CFieldTargetObjectStayRockForAction kind:data(any) addr:0x02122c10
 _ZTI30CFieldTargetObjectClumbleFloor kind:data(any) addr:0x02122d10
 _ZTS30CFieldTargetObjectClumbleFloor kind:data(byte[33]) addr:0x02122d28
 _ZTV30CFieldTargetObjectClumbleFloor kind:data(any) addr:0x02122d4c
-@5884 kind:data(byte[19]) addr:0x02122e4c local
+@5934 kind:data(byte[19]) addr:0x02122e4c local
 _ZTI28CFieldTargetObjectPokeSwitch kind:data(any) addr:0x02122e60
 _ZTS28CFieldTargetObjectPokeSwitch kind:data(byte[31]) addr:0x02122e78
 _ZTV28CFieldTargetObjectPokeSwitch kind:data(any) addr:0x02122e98

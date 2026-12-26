@@ -176,66 +176,66 @@ CFieldTargetObject *CFieldTargetObjectManage::func_ov002_020ecf5c(s32 a1) {
         case 32:
             return new CFieldTargetObject();
         case 1:
-            return new CFieldTargetObjectSwitchPress();
+            return (CFieldTargetObject *) new CFieldTargetObjectSwitchPress();
         case 2:
-            return new CFieldTargetObjectSwitchOnce();
+            return (CFieldTargetObject *) new CFieldTargetObjectSwitchOnce();
         case 3:
         case 33:
-            return new CFieldTargetObjectDoorCoupledWithSwitch();
+            return (CFieldTargetObject *) new CFieldTargetObjectDoorCoupledWithSwitch();
         case 4:
-            return new CFieldTargetObjectBossZone();
+            return (CFieldTargetObject *) new CFieldTargetObjectBossZone();
         case 5:
-            return new CFieldTargetObjectThunderBar();
+            return (CFieldTargetObject *) new CFieldTargetObjectThunderBar();
         case 6:
-            return new CFieldTargetObjectMine();
+            return (CFieldTargetObject *) new CFieldTargetObjectMine();
         case 7:
-            return new CFieldTargetObjectFallRock();
+            return (CFieldTargetObject *) new CFieldTargetObjectFallRock();
         case 8:
-            return new CFieldTargetObjectFallRockGround();
+            return (CFieldTargetObject *) new CFieldTargetObjectFallRockGround();
         case 9:
             return new CFieldTargetObjectStayRock();
         case 10:
             return new CFieldTargetObjectStayRockForAction();
         case 11:
-            return new CFieldTargetObjectClumbleFloor();
+            return (CFieldTargetObject *) new CFieldTargetObjectClumbleFloor();
         case 12:
-            return new CFieldTargetObjectPokeSwitch();
+            return (CFieldTargetObject *) new CFieldTargetObjectPokeSwitch();
         case 13:
-            return new CFieldTargetObjectRaikouJump();
+            return (CFieldTargetObject *) new CFieldTargetObjectRaikouJump();
         case 28:
-            return new CFieldTargetObjectSuikunJump();
+            return (CFieldTargetObject *) new CFieldTargetObjectSuikunJump();
         case 14:
-            return new CFieldTargetObjectDropItem1P();
+            return (CFieldTargetObject *) new CFieldTargetObjectDropItem1P();
         case 15:
-            return new CFieldTargetObjectDropItem3P();
+            return (CFieldTargetObject *) new CFieldTargetObjectDropItem3P();
         case 16:
-            return new CFieldTargetObjectDropItem5P();
+            return (CFieldTargetObject *) new CFieldTargetObjectDropItem5P();
         case 17:
-            return new CFieldTargetObjectSplinterFloor();
+            return (CFieldTargetObject *) new CFieldTargetObjectSplinterFloor();
         case 18:
-            return new CFieldTargetObjectFlyingPlate();
+            return (CFieldTargetObject *) new CFieldTargetObjectFlyingPlate();
         case 19:
-            return new CFieldTargetObjectFallFloor();
+            return (CFieldTargetObject *) new CFieldTargetObjectFallFloor();
         case 20:
-            return new CFieldTargetObjectElectricFloor();
+            return (CFieldTargetObject *) new CFieldTargetObjectElectricFloor();
         case 21:
-            return new CFieldTargetObjectStayRockExplosion();
+            return (CFieldTargetObject *) new CFieldTargetObjectStayRockExplosion();
         case 22:
-            return new CFieldTargetObjectFallRockPlayer();
+            return (CFieldTargetObject *) new CFieldTargetObjectFallRockPlayer();
         case 23:
-            return new CFieldTargetObjectThrowRock();
+            return (CFieldTargetObject *) new CFieldTargetObjectThrowRock();
         case 24:
-            return new CFieldTargetObjectMagmaFloor();
+            return (CFieldTargetObject *) new CFieldTargetObjectMagmaFloor();
         case 25:
-            return new CFieldTargetObjectSpout();
+            return (CFieldTargetObject *) new CFieldTargetObjectSpout();
         case 26:
-            return new CFieldTargetObjectTreasureBox();
+            return (CFieldTargetObject *) new CFieldTargetObjectTreasureBox();
         case 27:
-            return new CFieldTargetObjectTreasureEffect();
+            return (CFieldTargetObject *) new CFieldTargetObjectTreasureEffect();
         case 29:
-            return new CFieldTargetObjectFallIcicle();
+            return (CFieldTargetObject *) new CFieldTargetObjectFallIcicle();
         case 30:
-            return new CFieldTargetObjectFallVertical();
+            return (CFieldTargetObject *) new CFieldTargetObjectFallVertical();
         case 31:
             return new CFieldTargetObject();
         default:

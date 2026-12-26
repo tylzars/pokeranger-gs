@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov002/code_020ed988.h"
 
-class CFieldTargetObjectFallRock : public CFieldTargetObject {
+class CFieldTargetObjectFallRock : private CFieldTargetObject {
 public:
     CFieldTargetObjectFallRock();
     virtual void func_v3();
@@ -48,7 +48,7 @@ public:
     virtual void func_v49(class CFieldContext *a1, s32 a2);
 };
 
-class CFieldTargetObjectClumbleFloor : public CFieldTargetObject {
+class CFieldTargetObjectClumbleFloor : private CFieldTargetObject {
 public:
     CFieldTargetObjectClumbleFloor();
     virtual ~CFieldTargetObjectClumbleFloor();

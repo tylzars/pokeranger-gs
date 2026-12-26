@@ -5,7 +5,7 @@
 
 class CFieldContext;
 class CFieldPlayer;
-class CFieldTargetObjectThunderBar : public CFieldTargetObject {
+class CFieldTargetObjectThunderBar : private CFieldTargetObject {
 public:
     CFieldTargetObjectThunderBar();
     virtual ~CFieldTargetObjectThunderBar();
@@ -23,7 +23,7 @@ public:
     /* 924 */ u16 mUnk_924;
 };
 
-class CFieldTargetObjectMine : public CFieldTargetObject {
+class CFieldTargetObjectMine : private CFieldTargetObject {
 public:
     CFieldTargetObjectMine();
     virtual ~CFieldTargetObjectMine();
