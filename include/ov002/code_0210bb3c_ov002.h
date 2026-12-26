@@ -93,8 +93,8 @@ public:
     virtual s32 func_v20();
     virtual s32 func_v21(s32 a1);
     virtual s32 func_v22(s32 a1);
-    virtual s32 func_v23();
-    virtual s32 func_v24();
+    virtual s32 func_v23(s32 a1);
+    virtual s32 func_v24(s32 a1);
     virtual void func_v25(s32 a1, s32 a2);
     virtual void func_v26(s32 a1, s32 a2);
     virtual void func_v27(s32 a1);

@@ -568,7 +568,7 @@ alias func_0200baa8 _Z13func_0200baa8P11Unk0200b91c 0
 alias func_0200badc _Z13func_0200badcP11Unk0200b91c 0
 alias func_0200baf8 _Z13func_0200baf8P11Unk0200baf8P7UnkU8x4ii 0
 alias func_0200bb40 _Z13func_0200bb40P11Unk0200b91c 0
-alias func_0200bb50 __arraydtor$5069 0
+alias func_0200bb50 __arraydtor$5071 0
 alias func_0200bbbc _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi 0
 alias func_0200bd90 _Z13func_0200bd90PvP12Unk0200bb78Yi 0
 alias func_0200be4c _ZN17CTextureVramBlock13func_0200be4cEii 0

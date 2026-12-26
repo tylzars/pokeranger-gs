@@ -150,11 +150,11 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
                 struct Unkov002_02111658E *e = &d->mUnk_6c[v5];
                 e->mUnk_09 = a1->func_v22(-1);
                 e->mUnk_0a = a1->func_v21(-1);
-                e->mUnk_0b = ((UnkVirtuals *) a1)->func_v23(-1);
-                e->mUnk_0c = ((UnkVirtuals *) a1)->func_v24(-1);
+                e->mUnk_0b = a1->func_v23(-1);
+                e->mUnk_0c = a1->func_v24(-1);
                 struct Unkov003_020d1d38W *g = &d->mUnk_13c;
                 g->mUnk_02 = a1->func_v20();
-                g->mUnk_00 = ((UnkVirtuals *) a1)->func_v37();
+                g->mUnk_00 = ((CCommuContext *) a1)->func_v37();
                 ((CCommuPlayer *) a1->func_v11(-1))->func_ov002_02100678();
                 break;
             }

@@ -950,11 +950,11 @@ s32 CCommuContext::func_v22(s32 a1) {
     return data_020b874c.mUnk_12c[func_ov002_0210f358(a1)].mUnk_21a.mUnk_02[0];
 }
 
-s32 CCommuContext::func_v23() {
+s32 CCommuContext::func_v23(s32 a1) {
     return 0;
 }
 
-s32 CCommuContext::func_v24() {
+s32 CCommuContext::func_v24(s32 a1) {
     return 0;
 }
 

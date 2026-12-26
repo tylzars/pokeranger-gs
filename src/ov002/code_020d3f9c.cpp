@@ -2049,11 +2049,11 @@ s32 CFieldContext::func_v22(s32 a1) {
     return (data_020bd32c.func_0205c3a4_inline()->mUnk_3d ^ data_020bd32c.func_0205c3a4_inline()->mUnk_1ded) & 0xff;
 }
 
-s32 CFieldContext::func_v23() {
+s32 CFieldContext::func_v23(s32 a) {
     return data_020bd32c.func_0205c3a4_inline()->mUnk_3e;
 }
 
-s32 CFieldContext::func_v24() {
+s32 CFieldContext::func_v24(s32 a) {
     return data_020bd32c.func_0205d7fc() & 0xff;
 }
 
