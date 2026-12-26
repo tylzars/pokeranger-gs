@@ -210,6 +210,7 @@ public:
     s32 func_ov027_020e24ac(s32 a1);
     s32 func_ov027_020e24c0();
     void func_ov027_020e1bd4();
+    void func_ov027_020e17ec(CRangerNetScene *a1, class UnkStruct_02016094 *a2);
 
     /* 00 */ CRangerNetScene *mUnk_00;
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
@@ -423,6 +424,8 @@ public:
 
 class UnkStruct_ov027_020e8268 {
 public:
+    ~UnkStruct_ov027_020e8268();
+    s32 func_ov027_020e8400();
     void func_ov027_020e848c();
     void func_ov027_020e82c8(s32 a, s32 b, s32 c);
     void func_ov027_020e839c();
@@ -440,6 +443,7 @@ public:
 
 class UnkStruct_ov027_020e84e0 {
 public:
+    ~UnkStruct_ov027_020e84e0();
     void func_ov027_020e8588();
     void func_ov027_020e8598(s32 a);
     void func_ov027_020e86f4(s32 a);

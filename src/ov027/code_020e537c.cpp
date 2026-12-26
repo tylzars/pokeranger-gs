@@ -1766,7 +1766,7 @@ UnkStruct_ov027_020e8268 *UnkStruct_ov027_020e8268::func_ov027_020e8268() {
     return this;
 }
 
-void func_ov027_020e8290(void *a0) {}
+UnkStruct_ov027_020e8268::~UnkStruct_ov027_020e8268() {}
 
 void UnkStruct_ov027_020e8268::func_ov027_020e8294(CRangerNetScene *a1, UnkStruct_02016094 *a2, UnkStruct_020aa770 *a3) {
     mUnk_08 = a1;
@@ -1803,14 +1803,14 @@ void UnkStruct_ov027_020e8268::func_ov027_020e839c() {
     mUnk_00 = 2;
 }
 
-s32 func_ov027_020e8400(s32 *a0) {
-    return *a0 != 2;
+s32 UnkStruct_ov027_020e8268::func_ov027_020e8400() {
+    return mUnk_00 != 2;
 }
 
 s32 UnkStruct_ov027_020e8268::func_ov027_020e8414(s32 a1) {
     s32 v1;
 
-    if (func_ov027_020e8400((s32 *) this) == 0) {
+    if (func_ov027_020e8400() == 0) {
         return 0;
     }
     v1 = 1;
@@ -1859,7 +1859,7 @@ UnkStruct_ov027_020e84e0 *UnkStruct_ov027_020e84e0::func_ov027_020e84e0() {
     return this;
 }
 
-void func_ov027_020e84f4(void *a0) {}
+UnkStruct_ov027_020e84e0::~UnkStruct_ov027_020e84e0() {}
 
 void UnkStruct_ov027_020e84e0::func_ov027_020e84f8(UnkStruct_02016094 *a1, UnkStruct_020aa770 *a2) {
     mUnk_00 = a1;
