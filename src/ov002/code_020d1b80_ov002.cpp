@@ -232,8 +232,8 @@ void CFieldScene::LoadResource() {
         }
     }
 
-    Unk020d6408G *m = mUnk_14->func_v31();
-    MIi_CpuClearFast(0, m, sizeof(Unk020d6408G));
+    Unk0203f4a8 *m = mUnk_14->func_v31();
+    MIi_CpuClearFast(0, m, sizeof(Unk0203f4a8));
     data_020b7954.func_ov002_020d1cec_inline(b, m);
     if (i) {
         switch (data_020bd2ac.func_0204efd4()) {
@@ -347,7 +347,7 @@ void CFieldScene::LoadResource() {
     mUnk_14->mUnk_21c0 = 0;
 }
 
-struct Unk020d6408G *CFieldContext::func_v31() {
+Unk0203f4a8 *CFieldContext::func_v31() {
     return &mUnk_04;
 }
 
@@ -360,7 +360,7 @@ static inline void func_ov002_020d31d4_inline_j(struct Unk020031ac a0) {
 }
 
 void CFieldScene::InitData(s32 a1, s32 a2) {
-    struct Unk020d6408G *v1;
+    Unk0203f4a8 *v1;
     CFieldContext *v3;
 
     SetSyscallPage(3, (u8 *) data_ov002_02125860);
@@ -372,7 +372,7 @@ void CFieldScene::InitData(s32 a1, s32 a2) {
         data_020b4da4.Init(1, 0, 1);
     }
     data_020b617c.func_02021c8c();
-    v1 = (struct Unk020d6408G *) a1;
+    v1 = (Unk0203f4a8 *) a1;
     mUnk_14->func_v2(v1);
     mUnk_10->func_v0(mUnk_14);
     v3 = mUnk_14;
@@ -381,7 +381,7 @@ void CFieldScene::InitData(s32 a1, s32 a2) {
     v1->mUnk_59 = -1;
     v1->mUnk_5a = mUnk_14->func_v11(-1)->func_v11()->mUnk_00 >> 0xc;
     v1->mUnk_5c = mUnk_14->func_v11(-1)->func_v11()->mUnk_04 >> 0xc;
-    mUnk_14->func_v9((struct Unk02022d24Y *) v1);
+    mUnk_14->func_v9(v1);
     data_020aa2d4->func_02002960(1, "FieldScene.cpp", 0x2b5, __FUNCTION__);
 }
 

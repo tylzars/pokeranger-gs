@@ -135,17 +135,9 @@ UnkStruct_020287f4::~UnkStruct_020287f4() {
     func_02023108();
 }
 
-struct Unk02022d24Y_2 {
-    /* 00 */ s32 pad_00[21];
-    /* 54 */ u16 mUnk_54;
-    /* 56 */ u8 mUnk_56;
-    /* 57 */ u8 pad_57[0x1d];
-    /* 74 */ u16 mUnk_74;
-};
-
 extern const struct Unk02034e8cB data_02096ce8[11];
 
-void UnkStruct_020287f4::func_02022d24(struct Unk02022d24Y_2 *a1) {
+void UnkStruct_020287f4::func_02022d24(Unk0203f4a8 *a1) {
     s32 v1;
     s32 v2;
     u32 v4;

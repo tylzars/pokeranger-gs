@@ -128,7 +128,7 @@
 
 CCommuWaitingRoomContext::~CCommuWaitingRoomContext() {}
 
-void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
+void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
     CSkyEnvEffectManage *v1;
     s32 v2;
     s32 v3;
@@ -354,8 +354,8 @@ void CCommuWaitingRoomContext::func_v42(struct Unkov002_02114490Z **a1, s32 a2) 
     ((CCommuDataManager *) a1)->func_02044308(a2);
 }
 
-void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
-    struct Unk020d6408G *a1 = (struct Unk020d6408G *) param_1;
+void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
+    Unk0203f4a8 *a1 = (Unk0203f4a8 *) param_1;
     CCommuDataManager *v1;
     s32 v2;
     struct Unk020422a4B *v4;
@@ -365,7 +365,7 @@ void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
     UnkStruct_021100d8 *v8;
     CCommuFieldUpper *v9;
 
-    data_020b6468.func_02022d24((struct Unk02022d24Y_2 *) a1);
+    data_020b6468.func_02022d24(a1);
     mUnk_1f30 = a1->mUnk_54;
     mUnk_1f34 = a1->mUnk_50;
     func_ov002_020d6408(a1, 0, 1);

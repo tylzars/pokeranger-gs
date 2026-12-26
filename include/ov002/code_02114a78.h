@@ -5,7 +5,7 @@
 #include "ov002/code_0210bb3c_ov002.h"
 
 struct Unk02010668;
-struct Unk02022d24Y;
+Unk0203f4a8;
 class CCommuDataManager;
 class CCommuWaitingRoomContext;
 struct Unkov002_02114490Z;
@@ -20,11 +20,11 @@ public:
     void func_ov002_021157f8();
     s32 func_ov002_02115970();
     virtual ~CCommuWaitingRoomContext();
-    virtual void func_v2(struct Unk020d6408G *a1);
+    virtual void func_v2(Unk0203f4a8 *a1);
     virtual void func_v3();
     virtual void func_v4(s32 a1, CCommuDataManager *a2);
     virtual void func_v5();
-    virtual void func_v9(struct Unk02022d24Y *a1);
+    virtual void func_v9(Unk0203f4a8 *a1);
     virtual void func_v17();
     virtual void func_v40(s32 a1, s32 a2);
     virtual void func_v42(struct Unkov002_02114490Z **a1, s32 a2);

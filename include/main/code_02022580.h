@@ -20,7 +20,6 @@ class CCapturePokemon;
 
 class IDrawableListener;
 class UnkStruct_020b61b0;
-struct Unk02022d24Y_2;
 struct Unk01ff8050B;
 struct ScriptBlock;
 struct Unk02022610;
@@ -49,7 +48,6 @@ struct Unk020305c4;
 struct Unk02030ad0;
 struct Unk0203ad40B;
 struct Unk0203b020Z;
-struct Unk0203f4a8;
 struct CPokemonSkillScriptManage;
 struct Unk02052b14;
 struct Unk02053650;
@@ -452,7 +450,7 @@ public:
     void func_020287f4(struct Unk020031ac a1, struct Unk020031ac a2);
     void func_02028880(s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4);
     void func_02028d10(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    void func_02022d24(struct Unk02022d24Y_2 *a1);
+    void func_02022d24(Unk0203f4a8 *a1);
     s32 func_02024bb0(s32 a1, s32 a2);
     s32 func_02028f20(s32 a1);
     void func_020287a0(s32 a1, s32 a2);
@@ -569,7 +567,7 @@ public:
 };
 
 struct Unk0203f478;
-struct Unk020d6408G;
+Unk0203f4a8;
 
 class CFieldMapDataManage {
 public:
@@ -580,7 +578,7 @@ public:
     void func_ov002_020d832c(s32 a1);
     virtual void func_v0(s32 a1, s32 a2, struct Unk0203f4a8 *a3);
 
-    void func_ov002_020d1cec_inline(s32 a1, struct Unk020d6408G *a2) {
+    void func_ov002_020d1cec_inline(s32 a1, Unk0203f4a8 *a2) {
         func_v0(a1, -1, (struct Unk0203f4a8 *) a2);
     }
 

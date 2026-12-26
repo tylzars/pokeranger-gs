@@ -14,7 +14,7 @@
 
 struct Unk01ff8050B;
 struct Unk020031ac;
-struct Unk02022d24Y;
+Unk0203f4a8;
 class CCommuDataManager;
 class CFieldPartyManage;
 class CFieldTargetObjectManage;
@@ -55,12 +55,12 @@ public:
     s32 func_ov002_0211050c(struct Unk020031ac a1, s32 a2, s32 a3);
     s32 func_ov002_0210ff64(u16 a1, u16 a2, s32 a3);
     virtual ~CCommuContext();
-    virtual void func_v2(struct Unk020d6408G *a1);
+    virtual void func_v2(Unk0203f4a8 *a1);
     virtual void func_v3();
     virtual void func_v4(s32 a1, CCommuDataManager *a2);
     virtual void func_v5();
     virtual void func_v7(s32 a1, s32 a2, class CCommuDataManager *a3);
-    virtual void func_v9(struct Unk02022d24Y *a1);
+    virtual void func_v9(Unk0203f4a8 *a1);
     virtual void func_v10();
     virtual CFieldPlayer *func_v11(s32 a1);
     virtual s32 func_v12(s32 a1);
@@ -79,7 +79,7 @@ public:
     virtual void func_v27(s32 a1);
     virtual void func_v28();
     virtual s32 func_v29();
-    virtual struct Unk020d6408G *func_v31();
+    virtual Unk0203f4a8 *func_v31();
     virtual s32 func_v32(s32 a1);
     virtual s32 func_v33();
     virtual CFieldWildPokemon *func_v34();

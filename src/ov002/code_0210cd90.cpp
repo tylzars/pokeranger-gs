@@ -97,7 +97,7 @@ static inline u8 func_ov002_0210d3ec_inline(u8 a) {
     return data_020b874c.mUnk_12c[a].mUnk_0a;
 }
 
-void CCommuContext::func_v2(struct Unk020d6408G *a) {
+void CCommuContext::func_v2(Unk0203f4a8 *a) {
     data_020aa0c8.func_02000ff0(2);
     CCommuDataManager *b = data_020b99f8;
     mUnk_128 = NULL;
@@ -667,7 +667,7 @@ void CCommuContext::func_v7(s32 a1, s32 a2, CCommuDataManager *a3) {
     sp0.mUnk_44 = func_ov002_0210ea5c(sp0.mUnk_54, data_ov002_0212c5ac, (s32) a3);
     sp0.mUnk_40 = data_ov002_0212c5ac;
     sp0.mUnk_48 = v1->mUnk_02 + 0x20000000;
-    func_v9((struct Unk02022d24Y *) &sp0);
+    func_v9((Unk0203f4a8 *) &sp0);
     for (v5 = 0; v5 < 4; v5++) {
         if (a3->func_v18(v5) != 0) {
             v6 = func_v39(v5);
@@ -763,10 +763,10 @@ static inline BOOL func_ov002_0210ec20_inline3(u32 a, u16 b) {
     return (a & (1 << b)) != 0;
 }
 
-void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
-    struct Unk020d6408G *a = (struct Unk020d6408G *) a1;
+void CCommuContext::func_v9(Unk0203f4a8 *a1) {
+    Unk0203f4a8 *a = a1;
 
-    data_020b6468.func_02022d24((struct Unk02022d24Y_2 *) a1);
+    data_020b6468.func_02022d24(a1);
     mUnk_1f30 = a->mUnk_54;
     mUnk_1f34 = a->mUnk_50;
     func_ov002_020d6408(a, 0x1fffe0, 1);

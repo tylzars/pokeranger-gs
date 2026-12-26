@@ -51,7 +51,7 @@ struct Unk0203f478 {
     /* 1e */ s16 mUnk_1e;
     /* 20 */ s16 mUnk_20;
     /* 22 */ s16 mUnk_22;
-    /* 24 */ u8 pad_24[0x2];
+    /* 24 */ s16 mUnk_24;
     /* 26 */ s16 mUnk_26;
     /* 28 */ s16 mUnk_28[17];
     /* 4a */ s16 mUnk_4a[17];
@@ -61,8 +61,32 @@ struct Unk0203f478 {
     /* 7c */ u8 mUnk_7c;
 };
 
+struct Unk020d6408L {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 pad_01[0x7];
+    /* 08 */ struct Unk020031ac mUnk_08;
+};
+
+struct Unk020d6408M {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u16 mUnk_10;
+};
+
+// The record of the map being entered: CFieldMapDataManage fills it, the field context keeps it.
 struct Unk0203f4a8 {
-    /* 00 */ u8 pad_00[0x48];
+    /* 00 */ union {
+        struct {
+            /* 00 */ u8 mUnk_00;
+            /* 01 */ u8 pad_01[0x7];
+            /* 08 */ struct Unk020031ac mUnk_08;
+        };
+        struct Unk020d6408L mUnk_00_a[4];
+    };
+    /* 40 */ struct Unk020d6408M *mUnk_40;
+    /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 mUnk_50;
@@ -70,8 +94,10 @@ struct Unk0203f4a8 {
     /* 56 */ u8 mUnk_56;
     /* 57 */ u8 mUnk_57;
     /* 58 */ u8 mUnk_58;
-    /* 59 */ u8 mUnk_59;
-    /* 5a */ u8 pad_5a[0x6];
+    /* 59 */ s8 mUnk_59;
+    /* 5a */ s16 mUnk_5a;
+    /* 5c */ s16 mUnk_5c;
+    /* 5e */ u16 mUnk_5e;
     /* 60 */ u16 mUnk_60;
     /* 62 */ u16 mUnk_62;
     /* 64 */ u16 mUnk_64;
@@ -87,8 +113,11 @@ struct Unk0203f4a8 {
     /* 78 */ u16 mUnk_78;
     /* 7a */ u8 mUnk_7a;
     /* 7b */ u8 mUnk_7b;
-    /* 7c */ u8 pad_7c[0x28];
+    /* 7c */ u8 pad_7c[0x4];
+    /* 80 */ u8 mUnk_80;
+    /* 81 */ u8 pad_81[0x23];
     /* a4 */ struct Unk0203f478 *mUnk_a4;
+    /* a8 */ s32 mUnk_a8;
 };
 
 class CMapPlacementDataLayerBase {

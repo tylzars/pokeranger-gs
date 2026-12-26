@@ -10,6 +10,7 @@
 #include "ov002/code_020ea39c.h"
 #include "ov002/code_020eb56c.h"
 #include "types.h"
+#include "main/code_0203ed84.h"
 
 class CActorEffect;
 #include "ov002/field_follow_trail.h"
@@ -20,7 +21,7 @@ class CActorEffect;
 class CMapPlacementDataLayerBase;
 
 class IDrawableListener;
-struct Unk02022d24Y;
+Unk0203f4a8;
 class CFieldContext;
 class CSkyCapturePokemon;
 class CCommuDataManager;
@@ -889,63 +890,6 @@ public:
     /* 14 */ s32 mUnk_14;
 };
 
-struct Unk020d6408L {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x7];
-    /* 08 */ struct Unk020031ac mUnk_08;
-};
-
-struct Unk020d6408M {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-};
-
-struct Unk020d6408G {
-    /* 00 */ union {
-        struct {
-            /* 00 */ u8 mUnk_00;
-            /* 01 */ u8 pad_01[0x7];
-            /* 08 */ struct Unk020031ac mUnk_08;
-        };
-        struct Unk020d6408L mUnk_00_a[4];
-    };
-    /* 40 */ struct Unk020d6408M *mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ u16 mUnk_54;
-    /* 56 */ u8 mUnk_56;
-    /* 57 */ u8 mUnk_57;
-    /* 58 */ u8 mUnk_58;
-    /* 59 */ s8 mUnk_59;
-    /* 5a */ s16 mUnk_5a;
-    /* 5c */ s16 mUnk_5c;
-    /* 5e */ u16 mUnk_5e;
-    /* 60 */ u16 mUnk_60;
-    /* 62 */ u16 mUnk_62;
-    /* 64 */ u16 mUnk_64;
-    /* 66 */ u16 mUnk_66;
-    /* 68 */ u16 mUnk_68;
-    /* 6a */ u16 mUnk_6a;
-    /* 6c */ u16 mUnk_6c;
-    /* 6e */ u16 mUnk_6e;
-    /* 70 */ u16 mUnk_70;
-    /* 72 */ u16 mUnk_72;
-    /* 74 */ u16 mUnk_74;
-    /* 76 */ u16 mUnk_76;
-    /* 78 */ u16 mUnk_78;
-    /* 7a */ u8 mUnk_7a;
-    /* 7b */ u8 mUnk_7b;
-    /* 7c */ u8 pad_7c[0x4];
-    /* 80 */ u8 mUnk_80;
-    /* 81 */ u8 pad_81[0x27];
-    /* a8 */ s32 mUnk_a8;
-};
-
 struct Unk020d4140B {
     /* 00 */ s32 mUnk_00[12];
 };
@@ -982,16 +926,16 @@ struct Unkov002_020d3fe4E {
 class CFieldContext {
 public:
     CFieldContext();
-    void func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c);
+    void func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c);
     inline virtual ~CFieldContext();
-    virtual void func_v2(struct Unk020d6408G *a);
+    virtual void func_v2(Unk0203f4a8 *a);
     virtual void func_v3();
     virtual void func_v4(s32 a, CCommuDataManager *b);
     virtual void func_v5();
     virtual void func_v6();
     virtual void func_v7(s32 a, s32 b, class CCommuDataManager *c);
     virtual void func_v8(s32 a, s32 b, s32 c, u16 d, s32 e);
-    virtual void func_v9(struct Unk02022d24Y *a);
+    virtual void func_v9(Unk0203f4a8 *a);
     virtual void func_v10();
     virtual CFieldPlayer *func_v11(s32 a);
     virtual s32 func_v12(s32 a);
@@ -1013,7 +957,7 @@ public:
     virtual void func_v28();
     virtual s32 func_v29();
     virtual s32 func_v30();
-    virtual struct Unk020d6408G *func_v31();
+    virtual Unk0203f4a8 *func_v31();
     virtual s32 func_v32(s32 a);
     virtual s32 func_v33();
     virtual CFieldWildPokemon *func_v34();
@@ -1078,7 +1022,7 @@ public:
     void func_ov002_020da1d0();
     void func_ov002_020da258();
 
-    /* 0004 */ struct Unk020d6408G mUnk_04;
+    /* 0004 */ Unk0203f4a8 mUnk_04;
     /* 00b0 */ struct UnkStruct_020d3894 mUnk_b0;
     /* 0128 */ CFieldPlayer *mUnk_128;
     /* 012c */ CFieldPokemon *mUnk_12c;
