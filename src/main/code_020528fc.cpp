@@ -1248,7 +1248,7 @@ void UnkStruct_02054900::func_02054900(s32 a1) {
     struct UnkS32x2 v2;
     UnkStruct_02054900B *v3 = &mUnk_198[mUnk_190];
 
-    func_02055f40((struct Unk02055f40 *) this, (Unk020031ac *) &v2);
+    ((CPokemonSkill *) this)->func_02055f40((Unk020031ac *) &v2);
     v3->func_v9(v2.mUnk_00, v2.mUnk_04);
     switch (mUnk_16) {
         case 0: {
@@ -1316,7 +1316,7 @@ void func_02054cbc(struct Unk02054cbcV *a0, s32 a1) {
 
     v1 = a0->mUnk_190 * 0x274;
     v2 = a0->mUnk_198;
-    func_02055f40((struct Unk02055f40 *) a0, (Unk020031ac *) (&b0));
+    ((CPokemonSkill *) a0)->func_02055f40((Unk020031ac *) (&b0));
     v3 = (struct Unk02054cbcZ **) ((u8 *) v2 + v1);
     ((UnkStruct_02053858 *) v3)->func_v9(b0.mUnk_00, b0.mUnk_04);
     ((CActor *) ((u8 *) v2 + v1))->func_02010968(a1);
@@ -1369,7 +1369,7 @@ void CPokemonSkill::func_02054d8c(s32 a1) {
     }
     v1 = mUnk_190 * 0x274;
     v2 = mUnk_198;
-    func_02055f40((struct Unk02055f40 *) this, &sp10);
+    func_02055f40(&sp10);
     v3 = (struct Unk02054d8cZ **) ((u8 *) v2 + v1);
     ((UnkStruct_02053858 *) v3)->func_v9(sp10.mUnk_00, sp10.mUnk_04);
     v4 = mUnk_180;
@@ -1402,7 +1402,7 @@ void CPokemonSkill::func_02054e98(s32 a1) {
     u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
     actor->func_02010968(dir);
     func_02054e98_move(this, mUnk_180->mUnk_00, angle);
-    func_02055f40((struct Unk02055f40 *) this, &pos);
+    func_02055f40(&pos);
     actor->func_v9(pos.mUnk_00, pos.mUnk_04);
     func_02054830(this, actor);
     struct Unk02053650 *data = mUnk_180;
@@ -1580,7 +1580,7 @@ Unk02055da8C *CPokemonSkill::func_02055370(s32 a1) {
     sp8.mUnk_02 = (*(struct Unk0209c49c_2 *) &data_0209c49c).mUnk_2a;
     sp8.mUnk_04 = (*(struct Unk0209c49c_2 *) &data_0209c49c).mUnk_2c;
     sp8.mUnk_06 = (*(struct Unk0209c49c_2 *) &data_0209c49c).mUnk_2e;
-    func_02055f40((struct Unk02055f40 *) this, &sp0);
+    func_02055f40(&sp0);
     ((UnkStruct_02053858 *) (v2 + v1))->func_v9(sp0.mUnk_00, sp0.mUnk_04);
     v4 = mUnk_16;
     switch (v4) {
@@ -1647,7 +1647,7 @@ s32 CPokemonSkill::func_020555d0(s32 a1, s32 a2, s32 a3, u16 a4) {
     struct Unk02055becT angles = *(struct Unk02055becT *) &((struct Unk0209c49c_2 *) &data_0209c49c)->mUnk_30;
     Unk020031ac pos;
     UnkStruct_02053858 *actor = &mUnk_198[mUnk_190];
-    func_02055f40((struct Unk02055f40 *) this, &pos);
+    func_02055f40(&pos);
     actor->func_v9(pos.mUnk_00, pos.mUnk_04);
     switch (mUnk_16) {
         case 0: {
@@ -1783,7 +1783,7 @@ void CPokemonSkill::func_020559c0(s32 a1, s16 a2) {
     sp8.mUnk_02 = (*(struct Unk0209c49c_2 *) &data_0209c49c).mUnk_42;
     sp8.mUnk_04 = (*(struct Unk0209c49c_2 *) &data_0209c49c).mUnk_44;
     sp8.mUnk_06 = (*(struct Unk0209c49c_2 *) &data_0209c49c).mUnk_46;
-    func_02055f40((struct Unk02055f40 *) this, &sp0);
+    func_02055f40(&sp0);
     ((UnkStruct_02053858 *) (v2 + v1))->func_v9(sp0.mUnk_00, sp0.mUnk_04);
     v4 = o->mUnk_188->mUnk_124;
     v5 = sp8.mUnk_00[v4 >> 0xe] + (u16) ((a1 << 0x10) / 0x168);
@@ -1983,61 +1983,45 @@ struct CPlayerGauge *data_020bd31c;
 
 inline CCsv2BinData::~CCsv2BinData() {}
 
-struct Unk02055f40 {
-    /* 000 */ u8 pad_00[0x64];
-    /* 064 */ s32 mUnk_64;
-    /* 068 */ s32 mUnk_68;
-    /* 06c */ u8 mUnk_6c;
-    /* 06d */ u8 pad_6d[0x113];
-    /* 180 */ struct Unk02055f40B *mUnk_180;
-    /* 184 */ u8 pad_184[0x4];
-    /* 188 */ CActor *mUnk_188;
-};
-
-struct Unk02055f40B {
-    /* 00 */ u8 pad_00[0x19];
-    /* 19 */ u8 mUnk_19;
-};
-
-s32 func_02055f40(struct Unk02055f40 *a0, Unk020031ac *a1) {
+s32 CPokemonSkill::func_02055f40(Unk020031ac *a1) {
     struct UnkS16x3 *v2;
 
-    if (a0->mUnk_180->mUnk_19 == 0) {
+    if (mUnk_180->mUnk_19 == 0) {
         s32 v1 = 1;
-        if ((a0->mUnk_6c & 8) != 0) {
+        if ((mUnk_6c & 8) != 0) {
             v1 = 2;
         }
-        v2 = a0->mUnk_188->mUnk_20.func_020126e4(v1);
+        v2 = mUnk_188->mUnk_20.func_020126e4(v1);
         if (v2) {
             {
-                s32 dx = (s32) (((s64) (v2->mUnk_00 << 4) * a0->mUnk_188->mUnk_148.mUnk_18 + 0x800) >> 12);
-                s32 dy = (s32) (((s64) (v2->mUnk_02 << 4) * a0->mUnk_188->mUnk_148.mUnk_1c + 0x800) >> 12);
-                a1->mUnk_00 = a0->mUnk_188->func_v11()->mUnk_00 + dx;
-                s32 h = a0->mUnk_188->mUnk_f0.mUnk_04 + a0->mUnk_188->mUnk_f0.mUnk_08;
-                a1->mUnk_04 = a0->mUnk_188->func_v11()->mUnk_04 - h + dy;
+                s32 dx = (s32) (((s64) (v2->mUnk_00 << 4) * mUnk_188->mUnk_148.mUnk_18 + 0x800) >> 12);
+                s32 dy = (s32) (((s64) (v2->mUnk_02 << 4) * mUnk_188->mUnk_148.mUnk_1c + 0x800) >> 12);
+                a1->mUnk_00 = mUnk_188->func_v11()->mUnk_00 + dx;
+                s32 h = mUnk_188->mUnk_f0.mUnk_04 + mUnk_188->mUnk_f0.mUnk_08;
+                a1->mUnk_04 = mUnk_188->func_v11()->mUnk_04 - h + dy;
             }
         } else {
             {
-                Unk020031ac *p = a0->mUnk_188->func_v11();
+                Unk020031ac *p = mUnk_188->func_v11();
                 a1->mUnk_00 = p->mUnk_00;
                 a1->mUnk_04 = p->mUnk_04;
-                a1->mUnk_04 -= a0->mUnk_188->mUnk_f0.mUnk_04 + a0->mUnk_188->mUnk_f0.mUnk_08;
+                a1->mUnk_04 -= mUnk_188->mUnk_f0.mUnk_04 + mUnk_188->mUnk_f0.mUnk_08;
             }
         }
     } else {
         {
-            Unk020031ac *p = a0->mUnk_188->func_v11();
+            Unk020031ac *p = mUnk_188->func_v11();
             a1->mUnk_00 = p->mUnk_00;
             a1->mUnk_04 = p->mUnk_04;
-            a1->mUnk_04 -= a0->mUnk_188->mUnk_f0.mUnk_04 + a0->mUnk_188->mUnk_f0.mUnk_08;
+            a1->mUnk_04 -= mUnk_188->mUnk_f0.mUnk_04 + mUnk_188->mUnk_f0.mUnk_08;
         }
     }
-    if ((a0->mUnk_6c & 2) != 0) {
-        a1->mUnk_00 += a0->mUnk_64;
-        a1->mUnk_04 += a0->mUnk_68;
-    } else if ((a0->mUnk_6c & 4) != 0) {
-        a1->mUnk_00 = a0->mUnk_64;
-        a1->mUnk_04 = a0->mUnk_68;
+    if ((mUnk_6c & 2) != 0) {
+        a1->mUnk_00 += mUnk_64;
+        a1->mUnk_04 += mUnk_68;
+    } else if ((mUnk_6c & 4) != 0) {
+        a1->mUnk_00 = mUnk_64;
+        a1->mUnk_04 = mUnk_68;
     }
     return 1;
 }

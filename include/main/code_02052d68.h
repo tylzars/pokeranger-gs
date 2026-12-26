@@ -85,6 +85,7 @@ public:
     void func_02055b04(s32 a1, s32 a2, s32 a3, s32 a4, u16 a5, u16 a6);
     void func_0205651c(s32 a1);
     s32 func_020560d4(Unk020031ac *a1);
+    s32 func_02055f40(Unk020031ac *a1);
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
