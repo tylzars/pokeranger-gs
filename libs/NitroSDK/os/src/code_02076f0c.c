@@ -1,7 +1,7 @@
 #include "code_02076f0c.h"
 #include "code_0208d0b8.h"
 #include "formatted_text_to_buffer.h"
-#include "code_02084924.h"
+#include "code_020846d0.h"
 
 s32 func_02076f0c(u8 *a0, s32 a1, u8 *a2, ...) {
     va_list ap;

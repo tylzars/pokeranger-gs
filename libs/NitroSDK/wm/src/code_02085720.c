@@ -1,6 +1,6 @@
 #include "code_02085720.h"
 #include "code_02084568.h"
-#include "code_02084924.h"
+#include "code_020846d0.h"
 #include "code_02085794.h"
 
 s32 func_02085720(WirelessMessageCallback a0) {

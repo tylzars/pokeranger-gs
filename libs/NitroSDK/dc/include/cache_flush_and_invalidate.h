@@ -7,6 +7,7 @@ extern "C" {
 #endif
 
 void DC_InvalidateRange(void *addr, u32 size);
+void DC_StoreRange(const void *addr, u32 size);
 void DC_FlushRange(const void *addr, u32 size);
 void DC_StoreAll(void);
 

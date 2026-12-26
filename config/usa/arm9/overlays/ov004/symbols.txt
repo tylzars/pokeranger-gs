@@ -2489,7 +2489,7 @@ data_ov004_022b3040 kind:data(any) addr:0x022b3040
 data_ov004_022b3044 kind:data(any) addr:0x022b3044
 data_ov004_022b304c kind:data(any) addr:0x022b304c
 data_ov004_022b3054 kind:data(any) addr:0x022b3054
-@3860 kind:data(any) addr:0x022b3058 local
+@4381 kind:data(any) addr:0x022b3058 local
 data_ov004_022b3064 kind:data(any) addr:0x022b3064
 data_ov004_022b3068 kind:data(any) addr:0x022b3068
 data_ov004_022b306c kind:data(any) addr:0x022b306c

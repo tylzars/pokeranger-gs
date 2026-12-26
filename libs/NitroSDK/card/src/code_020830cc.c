@@ -28,7 +28,7 @@ void CARDi_LockResource(u32 id, u32 target) {
 CARDiCommon gAccessState __attribute__((aligned(32)));
 u32 data_020c88c0[0x100];
 
-CardCommandArg data_020c8640;
+CardCommandArg data_020c8640 __attribute__((aligned(32)));
 void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void DC_FlushRange(const void *addr, u32 size);
 void OS_WakeupThreadDirect(OSThread *thread);
@@ -91,4 +91,34 @@ void CARDi_InitCommon(void) {
         return;
     }
     func_02083314(1);
+}
+
+s32 data_020c8620;
+
+s32 func_020832ec(void) {
+    return data_020c8620;
+}
+
+void func_020832fc(void) {
+    if (func_020832ec() != 0) {
+        return;
+    }
+    func_020793c0();
+}
+
+void func_02083314(u32 a0) {
+    data_020c8620 = a0;
+}
+
+s32 func_02083324(void) {
+    CARDiCommon *v1 __attribute__((aligned(4)));
+    s32 v2;
+
+    v1 = &gAccessState;
+    v2 = OS_DisableInterrupts();
+    while ((v1->mFlag & 4) != 0) {
+        OS_SleepThread((OSThreadQueue *) (&v1->mBusyQ));
+    }
+    OS_RestoreInterrupts(v2);
+    return v1->mCmd->mResult == 0;
 }

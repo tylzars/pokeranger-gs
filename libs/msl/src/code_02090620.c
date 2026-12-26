@@ -3,7 +3,7 @@
 #include "code_0208dc20.h"
 #include "code_02077ff0.h"
 #include "code_02077ebc.h"
-#include "code_02084924.h"
+#include "code_020846d0.h"
 #include "code_02076f40.h"
 
 int func_0209106c(FILE *a0, int a1);

@@ -1,5 +1,5 @@
 #include "code_020842e8.h"
-#include "code_020832ec.h"
+#include "code_020830cc.h"
 #include "code_02083c0c.h"
 
 void func_020842e8(void) {

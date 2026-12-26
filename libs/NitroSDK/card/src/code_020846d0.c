@@ -1,44 +1,24 @@
+#include "code_020846d0.h"
 #include "types.h"
 #include "code_02084568.h"
-#include "code_02084924.h"
+#include "code_0207b834.h"
+#include "code_0207b828.h"
+#include "code_02077c2c.h"
+#include "code_02077c6c.h"
+#include "code_020793dc.h"
+#include "processor_interrupt_flags_and_halt.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_020792f0.h"
+#include "code_02079d64.h"
+#include "mi_memory.h"
 
-struct Unk020846d0S {
-    /* 000 */ u8 pad_00[0x19c];
-};
-
-struct Unk020846d0V {
-    /* 000 */ u32 mUnk_000;
-    /* 004 */ struct Unk020846d0S *st;
-    /* 008 */ u8 mUnk_008[4];
-    /* 00c */ void *mUnk_00c;
-    /* 010 */ void *mUnk_010;
-    /* 014 */ u16 mUnk_014;
-    /* 016 */ u16 mUnk_016;
-    /* 018 */ s32 cbTable[0x2c];
-    /* 0c8 */ s32 mUnk_0c8;
-    /* 0cc */ s32 indCb[16];
-    /* 10c */ void *indArg[16];
-    /* 14c */ u32 bitmap;
-    /* 150 */ u16 mUnk_150;
-};
-
-extern u8 data_020c8f48[];
+WMState wmInitialized;
+OSMessageQueue bufMsgQ;
+OSMessage data_020c8f48[10];
+WMInd data_020c8f70;
 u16 data_020c8fc0[10][0x80] __attribute__((aligned(32)));
-s32 OS_DisableInterrupts();
-s32 OS_RestoreInterrupts();
-s32 func_0207b828();
-s32 PXI_IsCallbackReady();
-s32 DC_InvalidateRange();
-s32 MI_DmaFill32();
-void WmClearFifoRecvFlag(void);
-s32 OS_InitMessageQueue();
-s32 DC_StoreRange();
-s32 OS_SendMessage();
-s32 PXI_SetFifoRecvCallback();
 
-u8 data_020c8f48[40];
-
-s32 func_020846d0(struct Unk020846d0V *a0, u16 a1, u32 a2) {
+s32 func_020846d0(WMArm9Buf *a0, u16 a1, u32 a2) {
     u32 e;
     int j;
     int i;
@@ -67,8 +47,8 @@ s32 func_020846d0(struct Unk020846d0V *a0, u16 a1, u32 a2) {
     }
     DC_InvalidateRange(a0, a2);
     MI_DmaFill32(a1, a0, 0, a2);
-    wmInitialized.work = (WMArm9Buf *) a0;
-    ((struct Unk020846d0V *) a0)->mUnk_000 = (u32) a0 + 0x200;
+    wmInitialized.work = a0;
+    a0->mUnk_000 = (u32) a0 + 0x200;
     wmInitialized.work->st = (WMStatus *) (wmInitialized.work->mUnk_000 + 0x300);
     wmInitialized.work->mUnk_00c = (u8 *) wmInitialized.work->st + 0x800;
     wmInitialized.work->mUnk_010 = (u8 *) wmInitialized.work->mUnk_00c + 0x100;
@@ -90,4 +70,276 @@ s32 func_020846d0(struct Unk020846d0V *a0, u16 a1, u32 a2) {
     wmInitialized.init = 1;
     OS_RestoreInterrupts(e);
     return 0;
+}
+
+s32 func_020848b4(void) {
+    s32 v1;
+    s32 v2;
+
+    v1 = OS_DisableInterrupts();
+    if (WMi_CheckInitialized() != 0) {
+        OS_RestoreInterrupts(v1);
+        return 3;
+    }
+    v2 = WMi_CheckStateEx(1, 0);
+    if (v2 != 0) {
+        return v2;
+    }
+    WmClearFifoRecvFlag();
+    PXI_SetFifoRecvCallback(0xa, 0);
+    wmInitialized.work = 0;
+    wmInitialized.init = 0;
+    OS_RestoreInterrupts(v1);
+    return 0;
+}
+
+// Stores callback as the handler of the command id.
+void WMi_SetCallbackTable(u32 id, WMCallback callback) {
+    wmInitialized.work->cbTable[id] = callback;
+}
+
+void *WmGetCommandBuffer4Arm7(void) {
+    u16 *msg;
+    if (!OS_ReceiveMessage(&bufMsgQ, (void **) &msg, 0)) {
+        return NULL;
+    }
+    DC_InvalidateRange(msg, 2);
+    if (*msg & 0x8000) {
+        return msg;
+    }
+    OS_JamMessage(&bufMsgQ, msg, 1);
+    return NULL;
+}
+
+// Sends command id with paramNum words to the other processor through a free message of the ring. Returns 8 when no
+// message is free or the send fails, otherwise 2.
+int WMi_SendCommand(u32 id, u16 paramNum, ...) {
+    va_list ap;
+    int i;
+    int r;
+    struct {
+        u16 mUnk_00;
+        u16 pad_02;
+        u32 mUnk_04[1];
+    } *msg = WmGetCommandBuffer4Arm7();
+    if (msg == NULL) {
+        return 8;
+    }
+    msg->mUnk_00 = id;
+    va_start(ap, paramNum);
+    for (i = 0; i < paramNum; i++) {
+        msg->mUnk_04[i] = *(u32 *) ((ap += 4) - 4);
+    }
+    DC_StoreRange(msg, 0x100);
+    r = PXI_SendWordByFifo(0xa, (u32) msg, 0);
+    OS_SendMessage(&bufMsgQ, msg, 1);
+    return r < 0 ? 8 : 2;
+}
+
+int WMi_SendCommandDirect(void *src, u32 len) {
+    int r;
+    void *msg = WmGetCommandBuffer4Arm7();
+    if (msg == NULL) {
+        return 8;
+    }
+    MI_CpuCopy8(src, msg, len);
+    DC_StoreRange(msg, len);
+    r = PXI_SendWordByFifo(0xa, (u32) msg, 0);
+    OS_SendMessage(&bufMsgQ, msg, 1);
+    return r < 0 ? 8 : 2;
+}
+
+WMArm9Buf *func_02084ab0(void) {
+    return wmInitialized.work;
+}
+
+s32 WMi_CheckInitialized(void) {
+    if (wmInitialized.init != 0) {
+        return 0;
+    }
+    return 3;
+}
+
+// Returns 3 when the library is not set up or the state is 0 or 1, otherwise 0.
+int WMi_CheckIdle(void) {
+    int result = WMi_CheckInitialized();
+    if (result != 0) {
+        return result;
+    }
+    DC_InvalidateRange(wmInitialized.work->st, 2);
+    if (wmInitialized.work->st->mUnk_000 <= 1) {
+        return 3;
+    }
+    return 0;
+}
+
+// Returns 0 when the wireless state equals one of the paramNum state numbers that follow, otherwise 3.
+int WMi_CheckStateEx(int paramNum, ...) {
+    int result = WMi_CheckInitialized();
+    va_list args;
+    u32 st;
+    if (result != 0) {
+        return result;
+    }
+    DC_InvalidateRange(wmInitialized.work->st, 2);
+    st = wmInitialized.work->st->mUnk_000;
+    va_start(args, paramNum);
+    result = 3;
+    if (paramNum == 0) {
+        return 3;
+    }
+    do {
+        if (*(u32 *) ((args += 4) - 4) == st) {
+            result = 0;
+        }
+    } while (--paramNum != 0);
+    return result;
+}
+
+void func_02084bb8(int a0, u32 a1, int a2) {
+    WirelessMessage *v1 = (WirelessMessage *) a1;
+    u32 l;
+    WMArm9Buf *p = wmInitialized.work;
+    u32 i;
+    u32 j;
+    u32 m;
+    u16 k;
+    u16 d;
+    WMCallback e;
+    u8 *g;
+    u8 *f;
+    u32 h;
+    WMInd *n;
+
+    if (a2 != 0) {
+        return;
+    }
+    DC_InvalidateRange(p->mUnk_010, 0x100);
+    if (p->mUnk_016 == 0) {
+        DC_InvalidateRange(p->st, 0x800);
+    }
+    if (v1 != p->mUnk_010) {
+        DC_InvalidateRange(v1, 0x100);
+    }
+    d = v1->mCommand;
+    if (d >= 0x2c) {
+        if (d == 0x80) {
+            if (v1->mResultCode == 0x13) {
+                func_020793c0();
+            }
+            e = p->mUnk_0c8;
+            if (e != 0) {
+                e(v1);
+            }
+        } else if (d == 0x82) {
+            n = (WMInd *) v1;
+            if (p->indCb[v1->mPort] != 0) {
+                n->mUnk_1c = p->indArg[v1->mPort];
+                n->mUnk_22 = p->bitmap;
+                DC_InvalidateRange(v1->mRecvBuf, p->st->mUnk_072);
+                p->indCb[v1->mPort](v1);
+            }
+        } else if (d == 0x81) {
+            n = (WMInd *) v1;
+            v1->mCommand = 0xf;
+            if (n->mUnk_1c != 0) {
+                ((WMCallback) n->mUnk_1c)(v1);
+            }
+        }
+    } else {
+        if (d == 14) {
+            if ((u16) (v1->mState + 0xfff5) <= 1) {
+                if (v1->mResultCode == 0) {
+                    DC_InvalidateRange(v1->mRecvBuf, p->st->mUnk_072);
+                }
+            }
+        }
+        d = v1->mCommand;
+        if (d == 2 && v1->mResultCode == 0) {
+            e = p->cbTable[d];
+            func_020848b4();
+            if (e == 0) {
+                return;
+            }
+            e(v1);
+            return;
+        }
+        e = p->cbTable[d];
+        if (e != 0) {
+            e(v1);
+            if (wmInitialized.init == 0) {
+                return;
+            }
+        }
+        d = v1->mCommand;
+        if (d == 8 || d == 12) {
+            if (d == 8) {
+                g = v1->mMacAddress;
+                i = v1->mReplyState;
+                j = v1->mLength;
+                k = v1->mAid;
+                f = v1->mPeerBytes;
+                m = 0;
+                h = v1->mUnk_24_h[4];
+                l = v1->mUnk_24_h[5];
+            } else if (d == 12) {
+                i = v1->mReplyState;
+                m = v1->mBusyRatio;
+                k = v1->mUnk_08_h[2];
+                j = 0;
+                f = 0;
+                g = v1->mUnk_10_b;
+                h = v1->mUnk_14_h[1];
+                l = v1->mUnk_14_h[2];
+            }
+            if (i == 7 || i == 9 || i == 0x1a) {
+                if (i == 7) {
+                    p->bitmap |= 1 << j;
+                } else {
+                    p->bitmap &= ~(1 << j);
+                }
+                p->mUnk_150 = m;
+                MI_CpuFill8(&data_020c8f70, 0, sizeof(data_020c8f70));
+                data_020c8f70.id = 0x82;
+                data_020c8f70.mUnk_02 = 0;
+                data_020c8f70.mUnk_04 = i;
+                data_020c8f70.mUnk_08 = 0;
+                data_020c8f70.mUnk_0c = 0;
+                data_020c8f70.mUnk_10 = 0;
+                data_020c8f70.mUnk_12 = j;
+                data_020c8f70.mUnk_20 = m;
+                data_020c8f70.mUnk_22 = p->bitmap;
+                data_020c8f70.mUnk_1a = 0xffff;
+                data_020c8f70.mUnk_3c = k;
+                MI_CpuCopy8(g, data_020c8f70.mac, 6);
+                if (f != 0) {
+                    MIi_CpuCopy16(f, data_020c8f70.mUnk_24, 0x18);
+                } else {
+                    MIi_CpuClear16(0, data_020c8f70.mUnk_24, 0x18);
+                }
+                data_020c8f70.mUnk_40 = m == 0 ? h : l;
+                data_020c8f70.mUnk_42 = m == 0 ? l : h;
+                for (d = 0; d < 16; d++) {
+                    data_020c8f70.mUnk_06 = d;
+                    if (p->indCb[d] != 0) {
+                        data_020c8f70.mUnk_1c = p->indArg[d];
+                        p->indCb[d](&data_020c8f70);
+                    }
+                }
+            }
+        }
+    }
+    DC_InvalidateRange(p->mUnk_010, 0x100);
+    WmClearFifoRecvFlag();
+    if (v1 == p->mUnk_010) {
+        return;
+    }
+    v1->mCommand |= 0x8000;
+    DC_StoreRange(v1, 0x100);
+}
+
+void WmClearFifoRecvFlag(void) {
+    if ((SYSTEM_WORK_PTR->mWmCallbackControl & 1) != 0) {
+        SYSTEM_WORK_PTR->mWmCallbackControl &= ~1;
+    }
 }

@@ -5,7 +5,7 @@
 #include "code_0229fcb8.h"
 #include "code_022a0034.h"
 #include "types.h"
-#include "code_02084924.h"
+#include "code_020846d0.h"
 #include "code_02085554.h"
 
 struct Unkov004_022779cc;

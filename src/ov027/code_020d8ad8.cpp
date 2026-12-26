@@ -5,7 +5,7 @@
 #include "code_020854c0.h"
 #include "code_020da4ec.h"
 #include "code_020da500.h"
-#include "code_020848b4.h"
+#include "code_020846d0.h"
 #include "code_020792f0.h"
 #include "ov027/code_020d7df8.h"
 #include "cache_flush_and_invalidate.h"

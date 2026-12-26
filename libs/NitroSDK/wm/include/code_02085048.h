@@ -20,7 +20,11 @@ typedef struct {
     /* 1c */ void *mUnk_1c;
     /* 20 */ u16 mUnk_20;
     /* 22 */ u16 mUnk_22;
-    /* 24 */ u8 mUnk_24[0x20];
+    /* 24 */ u8 mUnk_24[0x18];
+    /* 3c */ u16 mUnk_3c;
+    /* 3e */ u8 pad_3e[0x2];
+    /* 40 */ u16 mUnk_40;
+    /* 42 */ u16 mUnk_42;
 } WMInd;
 
 #ifdef __cplusplus

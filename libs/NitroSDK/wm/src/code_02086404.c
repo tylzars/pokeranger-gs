@@ -1,6 +1,6 @@
 #include "code_02086404.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_02084924.h"
+#include "code_020846d0.h"
 
 WMArm9Buf *func_02084ab0(void);
 void DC_StoreRange(const void *addr, u32 size);
