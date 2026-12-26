@@ -63,20 +63,14 @@ struct Unk0203f478 {
 
 struct Unk020d6408L {
     /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x7];
+    /* 01 */ u8 pad_01[0x3];
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 pad_06[0x2];
     /* 08 */ struct Unk020031ac mUnk_08;
 };
 
-struct Unk020d6408M {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-};
-
-// The record of the map being entered: CFieldMapDataManage fills it, the field context keeps it.
-struct Unk0203f4a8 {
+// Which map to enter and how.
+struct Unk02113de0 {
     /* 00 */ union {
         struct {
             /* 00 */ u8 mUnk_00;
@@ -85,7 +79,7 @@ struct Unk0203f4a8 {
         };
         struct Unk020d6408L mUnk_00_a[4];
     };
-    /* 40 */ struct Unk020d6408M *mUnk_40;
+    /* 40 */ struct Unkov002_0212c268 *mUnk_40;
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
@@ -113,9 +107,13 @@ struct Unk0203f4a8 {
     /* 78 */ u16 mUnk_78;
     /* 7a */ u8 mUnk_7a;
     /* 7b */ u8 mUnk_7b;
-    /* 7c */ u8 pad_7c[0x4];
+    /* 7c */ class CCommuDataManager *mUnk_7c;
     /* 80 */ u8 mUnk_80;
-    /* 81 */ u8 pad_81[0x23];
+};
+
+// What CFieldMapDataManage makes of it, kept by the field context.
+struct Unk0203f4a8 : public Unk02113de0 {
+    /* 84 */ u8 pad_84[0x20];
     /* a4 */ struct Unk0203f478 *mUnk_a4;
     /* a8 */ s32 mUnk_a8;
 };

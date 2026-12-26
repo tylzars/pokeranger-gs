@@ -369,7 +369,7 @@ void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
     mUnk_1f30 = a1->mUnk_54;
     mUnk_1f34 = a1->mUnk_50;
     func_ov002_020d6408(a1, 0, 1);
-    v1 = *(CCommuDataManager **) a1->pad_7c;
+    v1 = a1->mUnk_7c;
     v1->mUnk_fc.func_0204b7b4(a1->mUnk_54);
     v2 = (s32) mUnk_1f74.func_0203fdd8(5);
     u8 y = mUnk_1f30;

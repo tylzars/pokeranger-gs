@@ -419,14 +419,14 @@ void CCaptureUpperNormalScreen::func_ov003_020d6c44() {
     mUnk_24ac = 1;
 }
 
-static inline s32 isBusy020d6da4(Unkov003_020d6da4V *v1) {
+static inline s32 isBusy020d6da4(CBinaryFileLoadManage *v1) {
     return v1->mUnk_668 != v1->mUnk_66a;
 }
 s32 CCaptureUpperNormalScreen::func_ov003_020d6da4() {
     s32 v3;
 
     if (mUnk_24ac == 1) {
-        if (!isBusy020d6da4(*(Unkov003_020d6da4V **) &data_020aa2d4)) {
+        if (!isBusy020d6da4(data_020aa2d4)) {
             for (v3 = 0; v3 < 4; v3++) {
                 if (mUnk_24c0[v3] != 0xffff) {
                     (mUnk_2440[v3])->func_0200ac1c(1, 0, mUnk_2440[v3]->mUnk_70, 0);

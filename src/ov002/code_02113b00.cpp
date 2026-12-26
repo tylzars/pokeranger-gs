@@ -176,15 +176,15 @@ void CCommuWaitingRoom::LoadResource() {
     a.mUnk_80 = mUnk_20->func_v29();
     func_ov002_02114490();
     for (s32 i = 0; i < 4; i++) {
-        ((Unk02113de0A *) &a)[i].mUnk_00 = 1;
+        a.mUnk_00_a[i].mUnk_00 = 1;
         s32 x, y;
         x = data_020b874c_inline3(i)->mUnk_04[0];
         y = data_020b874c_inline3(i)->mUnk_04[1];
         x <<= 12;
         y = (s32) (y << 12);
-        ((Unk02113de0A *) &a)[i].mUnk_08.mUnk_00 = x;
-        ((Unk02113de0A *) &a)[i].mUnk_08.mUnk_04 = y;
-        ((Unk02113de0A *) &a)[i].mUnk_04 = data_020b874c_inline2(i)->mUnk_08;
+        a.mUnk_00_a[i].mUnk_08.mUnk_00 = x;
+        a.mUnk_00_a[i].mUnk_08.mUnk_04 = y;
+        a.mUnk_00_a[i].mUnk_04 = data_020b874c_inline2(i)->mUnk_08;
     }
     a.mUnk_40 = NULL;
     a.mUnk_44 = 0;

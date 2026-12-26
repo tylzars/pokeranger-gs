@@ -589,38 +589,6 @@ struct Unk0204b7b4B_15 {
     /* 0c */ s32 mUnk_0c;
 };
 
-struct Unkov002_0210e89cY {
-    /* 00 */ s32 pad_00[16];
-    /* 40 */ struct Unkov002_0212c268 *mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ u16 mUnk_54;
-    /* 56 */ u8 mUnk_56;
-    /* 57 */ u8 mUnk_57;
-    /* 58 */ u8 mUnk_58;
-    /* 59 */ u8 mUnk_59;
-    /* 5a */ u16 mUnk_5a;
-    /* 5c */ u16 mUnk_5c;
-    /* 5e */ u8 pad_5e[0x2];
-    /* 60 */ u16 mUnk_60;
-    /* 62 */ u16 mUnk_62;
-    /* 64 */ u16 mUnk_64;
-    /* 66 */ u16 mUnk_66;
-    /* 68 */ u16 mUnk_68;
-    /* 6a */ u16 mUnk_6a;
-    /* 6c */ u16 mUnk_6c;
-    /* 6e */ u16 mUnk_6e;
-    /* 70 */ u16 mUnk_70;
-    /* 72 */ u16 mUnk_72;
-    /* 74 */ u16 mUnk_74;
-    /* 76 */ u8 pad_76[0x6];
-    /* 7c */ CCommuDataManager *mUnk_7c;
-    /* 80 */ u8 mUnk_80;
-    /* 81 */ u8 pad_81[0x3];
-};
-
 extern s32 data_ov002_0212c5a8;
 struct Unkov002_0212c268 data_ov002_0212c5ac[32];
 
@@ -632,12 +600,12 @@ void CCommuContext::func_v7(s32 a1, s32 a2, CCommuDataManager *a3) {
     s32 v3;
     s32 v2;
     struct Unk0204b7b4B_15 *v1;
-    struct Unkov002_0210e89cY sp0;
+    Unk02113de0 sp0;
 
     data_ov002_021298b0.func_ov002_020ec858();
     data_ov002_021298dc.func_ov002_020eccd4();
     func_v10();
-    MIi_CpuClearFast(0, &sp0, 0x84);
+    MIi_CpuClearFast(0, &sp0, sizeof(sp0));
     sp0.mUnk_7c = a3;
     sp0.mUnk_80 = a3->func_v29();
     v1 = (struct Unk0204b7b4B_15 *) a3->mUnk_fc.func_0204b7b4(a1);
@@ -771,7 +739,7 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
     mUnk_1f34 = a->mUnk_50;
     func_ov002_020d6408(a, 0x1fffe0, 1);
 
-    CCommuDataManager *g = *(CCommuDataManager **) a->pad_7c;
+    CCommuDataManager *g = a->mUnk_7c;
     g->mUnk_fc.func_0204b7b4(a->mUnk_54);
     void *l = mUnk_1f74.func_0203fdd8(5);
     u8 k = mUnk_1f30;

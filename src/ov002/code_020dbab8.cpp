@@ -892,9 +892,9 @@ void CFieldTargetClearState::func_ov002_020dd518(s32 a1) {
 }
 
 s32 func_ov002_020dd574(void) {
-    struct Unkov003_020d6da4V *v1;
+    CBinaryFileLoadManage *v1;
 
-    v1 = (struct Unkov003_020d6da4V *) data_020aa2d4;
+    v1 = data_020aa2d4;
     return v1->mUnk_668 != v1->mUnk_66a;
 }
 

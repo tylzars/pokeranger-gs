@@ -1320,7 +1320,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     }
     {
         struct CFieldActorManage *o = func_ov002_020d6408_inline14(this);
-        struct Unk020d6408M *q = a->mUnk_40;
+        struct Unkov002_0212c268 *q = a->mUnk_40;
         CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mUnk_1f74.func_0203fdd8(1);
 
         if (l != NULL) {
