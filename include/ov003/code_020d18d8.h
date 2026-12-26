@@ -660,14 +660,14 @@ public:
     virtual ~CCaptureActorDataManage();
 };
 
-class CCapturePokemonSkillActorDataManage : public CActorDataManage {
-public:
-    virtual ~CCapturePokemonSkillActorDataManage();
-};
-
 class CCaptureBeforeEventActorDataManage : public CActorDataManage {
 public:
     virtual ~CCaptureBeforeEventActorDataManage();
+};
+
+class CCapturePokemonSkillActorDataManage : public CActorDataManage {
+public:
+    virtual ~CCapturePokemonSkillActorDataManage();
 };
 
 struct Unkov003_020d41c8Z {
