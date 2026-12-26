@@ -9,12 +9,12 @@ _ZN15CSubMap003Scene7func_v3Ev kind:function(arm,size=0x10) addr:0x020d0e20
 _ZN15CSubMap003Scene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d0e30
 _ZN15CSubMap003Scene7func_v7Ei kind:function(arm,size=0x10) addr:0x020d0e34
 _ZN15CSubMap003Scene19func_ov013_020d0e44Ev kind:function(arm,size=0x22c) addr:0x020d0e44
-@4813 kind:data(any) addr:0x020d1070 local
-@4835 kind:data(any) addr:0x020d108c local
-@4821 kind:data(any) addr:0x020d10ac local
-@4934 kind:data(any) addr:0x020d10e4 local
+@4808 kind:data(any) addr:0x020d1070 local
+@4830 kind:data(any) addr:0x020d108c local
+@4816 kind:data(any) addr:0x020d10ac local
+@4929 kind:data(any) addr:0x020d10e4 local
 _ZTI15CSubMap003Scene kind:data(any) addr:0x020d11a0 weak
-__FUNCTION__$4793 kind:data(byte[13]) addr:0x020d11ac local
+__FUNCTION__$4788 kind:data(byte[13]) addr:0x020d11ac local
 _ZTS15CSubMap003Scene kind:data(byte[18]) addr:0x020d11bc weak
 _ZTV15CSubMap003Scene kind:data(any) addr:0x020d11d0
-@5104 kind:data(byte[19]) addr:0x020d1210 local
+@5099 kind:data(byte[19]) addr:0x020d1210 local

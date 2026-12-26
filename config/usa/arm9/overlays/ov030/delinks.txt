@@ -32,12 +32,17 @@ src/ov030/code_020d0a74.cpp:
 
 // provisional: file name and boundaries
 src/ov030/code_020d0a8c.cpp:
-    .text       start:0x020d0a8c end:0x020d398c
+    .text       start:0x020d0a8c end:0x020d2c44
     .rodata     start:0x020d5738 end:0x020d5798
     .init       start:0x020d58c4 end:0x020d58f0
     .ctor       start:0x020d597c end:0x020d5980
-    .data       start:0x020d5a68 end:0x020d5b34
+    .data       start:0x020d5a68 end:0x020d5ac8
     .bss        start:0x020d5ee0 end:0x020f10f4
+
+// provisional: file name and boundaries
+src/ov030/code_020d2c44.cpp:
+    .text       start:0x020d2c44 end:0x020d398c
+    .data       start:0x020d5ac8 end:0x020d5b34
 
 // provisional: file name and boundaries
 src/ov030/code_020d398c.cpp:
