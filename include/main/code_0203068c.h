@@ -10,7 +10,7 @@
 
 class IDrawableListener;
 struct Unk02031304;
-struct Unk02030500B;
+class UnkStruct_02023088;
 struct Unk020305c4B;
 struct Unk02030a88;
 struct Unk02030ad0;
@@ -76,7 +76,7 @@ public:
     virtual void func_v10(struct UnkS32x2 *a1, s32 a2);
     virtual void func_v19();
     virtual void func_v20();
-    virtual void func_v21(struct Unk02030500B *a1);
+    virtual void func_v21(class UnkStruct_02023088 *a1);
     virtual void func_v26(s32 a1, s32 a2, s32 a3);
 
     /* 0cc */ struct Unk020293ecB mUnk_cc;

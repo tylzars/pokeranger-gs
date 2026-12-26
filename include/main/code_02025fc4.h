@@ -19,7 +19,7 @@ class UnkStruct_020287f4;
 struct Unk02029298B;
 struct Unk020292c4B;
 struct Unk020293ecB;
-struct Unk02030500B;
+class UnkStruct_02023088;
 struct Unk020305c4;
 struct Unk020305c4B;
 struct Unk02030ad0;
@@ -47,15 +47,6 @@ struct Unk020268d4 : public Unk020270cc {
     }
 };
 
-
-struct Unk02030500B {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 pad_0c[0x28];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-};
 
 struct Unk02030fe4 {
     s32 func_02031148();
@@ -100,7 +91,7 @@ public:
     virtual void func_v13(s32 a1, s32 a2);
     virtual void func_v19();
     virtual void func_v20();
-    virtual void func_v21(struct Unk02030500B *a1);
+    virtual void func_v21(class UnkStruct_02023088 *a1);
 
     /* 0cc */ struct Unk020293ecB mUnk_cc;
     /* 0e8 */ s32 mUnk_e8;

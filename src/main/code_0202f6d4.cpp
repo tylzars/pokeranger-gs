@@ -528,7 +528,7 @@ void CEnvEfParamPrim::func_v20() {
     }
 }
 
-void CEnvEfParamPrim::func_v21(struct Unk02030500B *a1) {
+void CEnvEfParamPrim::func_v21(UnkStruct_02023088 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -540,12 +540,12 @@ void CEnvEfParamPrim::func_v21(struct Unk02030500B *a1) {
         mUnk_f8 = 1;
         mUnk_104 = a1->mUnk_0a;
     }
-    v1 = a1->mUnk_34;
+    v1 = a1->mUnk_34.mUnk_00;
     if (v1 != 0xffff) {
         mUnk_14c = v1;
         mUnk_88 = v1 >> 0xc;
     }
-    v2 = a1->mUnk_38;
+    v2 = a1->mUnk_34.mUnk_04;
     if (v2 != 0xffff) {
         mUnk_150 = v2;
         mUnk_8c = v2 >> 0xc;

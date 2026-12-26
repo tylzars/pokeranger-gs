@@ -1909,22 +1909,22 @@ void UnkStruct_020287f4::func_020266dc(s32 a1, s32 a2) {
     func_02026468(0, a1, a2);
 }
 
-void UnkStruct_020287f4::func_02026704(s32 a1, u32 a2, void *a3) {
+void UnkStruct_020287f4::func_02026704(s32 a1, u32 a2, UnkStruct_02023088 *a3) {
     s32 v1;
 
     for (v1 = 0; v1 < 0x20; v1++) {
         if (mUnk_00[v1] != 0 && a1 == mUnk_00[v1]->func_v4() && a2 == mUnk_00[v1]->mUnk_78) {
-            mUnk_00[v1]->func_v21((struct Unk02030500B *) a3);
+            mUnk_00[v1]->func_v21(a3);
         }
     }
     for (v1 = 0; v1 < 0x54; v1++) {
         if (mUnk_100[v1] != 0 && a1 == mUnk_100[v1]->func_v4() && a2 == mUnk_100[v1]->mUnk_78) {
-            mUnk_100[v1]->func_v21((struct Unk02030500B *) a3);
+            mUnk_100[v1]->func_v21(a3);
         }
     }
 }
 
-void CEnvEffectBase::func_v21(struct Unk02030500B *a1) {}
+void CEnvEffectBase::func_v21(UnkStruct_02023088 *a1) {}
 
 s32 UnkStruct_020287f4::func_020267c4(s32 a1, s32 a2, s32 a3) {
     s32 v1;
