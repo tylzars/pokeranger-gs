@@ -36,7 +36,7 @@ class CCaptureState {
 public:
     virtual void Init(CCaptureContext *a1) = 0;
     virtual void func_v1(CCaptureContext *a1, s32 a2) = 0;
-    virtual s32 func_v2();
+    virtual s32 func_v2() {}
     virtual void func_v3() = 0;
     virtual void func_v4(struct Unkov003_020f953cY *a1) = 0;
     virtual s32 func_v5() {
