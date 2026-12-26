@@ -142,10 +142,6 @@ struct Unkov032_020d00c0Z {
     /* 14 */ s32 mUnk_14;
 };
 
-extern u8 data_ov032_020d150c[];
-
-u8 data_ov032_020d150c[12] = "c%03d_start";
-
 static inline void setPosition(Unk020031ac *pos, s32 x, s32 y) {
     pos->mUnk_00 = x;
     pos->mUnk_04 = y;
@@ -168,7 +164,7 @@ void CDownloadMissionStartScene::LoadResource() {
     struct Unk0205f364_2 *info =
         (struct Unk0205f364_2 *) func_0205f364((void *) ((u8 *) &data_020bd3f4), a0->mUnk_14 + 0x2d);
     char name[32];
-    OS_SPrintf(name, (const char *) data_ov032_020d150c, info->mUnk_08);
+    OS_SPrintf(name, "c%03d_start", info->mUnk_08);
     ((Unk020bd32c *) player)->func_0205c4d4(name, 1);
     data_020bd32c.func_0205c3a4_inline()->mUnk_2c = info->mUnk_00;
     setPosition(&data_020bd32c.func_0205c3a4_inline()->mUnk_24, info->mUnk_04 << 0xc, info->mUnk_06 << 0xc);

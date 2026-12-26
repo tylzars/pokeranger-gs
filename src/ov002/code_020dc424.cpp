@@ -28,7 +28,7 @@
 #include "ov002/code_020d3a54.h"
 #include "ov002/code_020d4a24.h"
 #include "ov002/code_020d9e58.h"
-#include "ov002/code_020daeac_ov002.h"
+#include "ov002/code_020da1d0.h"
 #include "ov002/code_020daedc.h"
 #include "ov002/code_020dbab8.h"
 #include "ov002/code_020dcee0.h"

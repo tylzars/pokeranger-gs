@@ -31,7 +31,6 @@
 #include "main/code_02001000.h"
 #include "main/code_02022000.h"
 #include "ov003/code_020d18d8.h"
-#include "ov003/code_020d3f24.h"
 #include "ov003/code_020f26f4.h"
 
 void func_ov003_020e9ebc(struct Unkov003_020ea56cV *a0) {

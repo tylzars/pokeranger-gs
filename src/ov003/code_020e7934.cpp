@@ -11,12 +11,11 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 #include "main/code_0203e6e4.h"
-#include "ov003/code_020d3254.h"
+#include "ov003/code_020d18d8.h"
 #include "ov003/code_020e6dfc.h"
 #include "ov003/code_020e71e0.h"
 #include "ov003/code_020e8508.h"
 #include "geometry_rotation_and_camera_matrices.h"
-#include "ov003/code_020d25ac.h"
 #include "g3_inlines.h"
 
 struct Unkov003_020e7e10Y {

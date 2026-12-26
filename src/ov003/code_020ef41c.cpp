@@ -9,7 +9,7 @@
 #include "main/code_020667e0.h"
 #include "ov003/code_020f4420.h"
 #include "main/code_0201071c.h"
-#include "ov003/code_020d25ac.h"
+#include "ov003/code_020d18d8.h"
 #include "main/code_0204f230.h"
 #include "ov003/code_020f12e0.h"
 #include "unk_virtuals.h"

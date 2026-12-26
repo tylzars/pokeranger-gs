@@ -1,4 +1,4 @@
-#include "ov003/code_02112084.h"
+#include "ov003/code_021113a4.h"
 #include "ov003/code_021122e0.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200ce30.h"
@@ -17,7 +17,6 @@
 #include "ov003/code_020d8cc8_ov003.h"
 #include "ov003/code_0210046c.h"
 #include "ov003/code_021018e4.h"
-#include "ov003/code_021113a4.h"
 #include "ov003/code_02112c34.h"
 #include "ov003/code_02113810.h"
 #include "ov003/code_02113aec.h"
@@ -31,7 +30,7 @@
 #include "registers.h"
 #include "ov003/code_02103d64.h"
 #include "fx_mtx44.h"
-#include "ov003/code_020ff7fc.h"
+#include "ov003/code_020feb94.h"
 
 struct Unkov003_0210bee0_3 {
     /* 000 */ u8 pad_00[0x35c];

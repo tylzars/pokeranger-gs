@@ -85,3 +85,7 @@ s32 func_ov003_020f928c(struct Unkov003_020f8eacT *a0);
 struct Unk0200b874 *func_ov003_020f9294(struct Unkov003_020f8eacT *a0, s32 a1);
 void func_ov003_020f92a4(struct Unkov003_020f92a4 *a0, s32 a1, s32 a2);
 s32 func_ov003_020f9330(struct Unkov003_020f8eacT *a0);
+
+struct Unkov003_020f93e4Y;
+class CCaptureBeforeState;
+class CCaptureContext;

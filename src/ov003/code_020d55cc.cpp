@@ -19,7 +19,7 @@
 #include "main/code_02022580.h"
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
-#include "ov003/code_020d25ac.h"
+#include "ov003/code_020d18d8.h"
 #include "ov003/code_020da4c8.h"
 #include "main/code_0205aab0.h"
 #include "main/code_02013b3c.h"

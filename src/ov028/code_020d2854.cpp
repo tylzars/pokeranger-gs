@@ -30,7 +30,7 @@
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020d7cb4.h"
 #include "ov002/code_020e6f90.h"
-#include "ov003/code_020ff7fc.h"
+#include "ov003/code_020feb94.h"
 #include "ov028/code_020d1b80_ov028.h"
 #include "ov028/code_020d4e70.h"
 #include "ov028/code_020d7418.h"

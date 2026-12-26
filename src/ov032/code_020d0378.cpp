@@ -142,8 +142,6 @@ struct Unkov032_020d00c0Z {
     /* 14 */ s32 mUnk_14;
 };
 
-extern u8 data_ov032_020d150c[];
-
 struct Unk02009064_26 {
     /* 00 */ u8 pad_00[0x28];
     /* 28 */ struct Unk02009064_26 *mUnk_28;

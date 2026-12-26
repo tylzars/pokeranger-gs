@@ -20,7 +20,7 @@
 #include "unk_virtuals.h"
 #include "g3_inlines.h"
 #include "main/code_02010d78.h"
-#include "ov003/code_020ff7fc.h"
+#include "ov003/code_020feb94.h"
 
 void CSkyPlayer::func_ov003_0210dc60() {
     s32 v1;

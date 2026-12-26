@@ -6,13 +6,13 @@
 #include "main/code_0205f000.h"
 #include "ov002/code_020d6408.h"
 #include "ov002/code_020e457c.h"
-#include "ov003/code_0210fb5c.h"
+#include "ov003/code_0210f6c4.h"
 #include "main/code_02025fc4.h"
 #include "main/code_0200da64.h"
 #include "main/code_0200e470.h"
 #include "main/code_0200df78.h"
 #include "main/code_0205ea50.h"
-#include "ov003/code_02112084.h"
+#include "ov003/code_021113a4.h"
 #include "ov003/code_021122e0.h"
 
 static inline BOOL IsActorSlotActive(struct Unkov003_02122cd8 *a) {

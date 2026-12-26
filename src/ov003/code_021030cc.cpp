@@ -17,7 +17,7 @@
 #include "main/code_02062d28.h"
 #include "ov003/code_021018e4.h"
 #include "ov003/code_0210aa8c.h"
-#include "ov003/code_0210ef20.h"
+#include "ov003/code_0210eac0.h"
 #include "ov003/code_0210f6c4.h"
 #include "ov003/code_0210f230.h"
 #include "ov003/code_021106e4.h"

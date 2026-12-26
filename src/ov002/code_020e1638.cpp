@@ -3,7 +3,7 @@
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
 #include "ov002/code_020d2f50.h"
-#include "ov002/code_020daeac_ov002.h"
+#include "ov002/code_020da1d0.h"
 #include "ov002/code_020daedc.h"
 #include "main/code_02022580.h"
 #include "main/code_020228ec.h"
@@ -16,7 +16,6 @@
 #include "ov002/code_02105590.h"
 #include "ov002/code_02105bc4.h"
 #include "ov002/code_02105b6c.h"
-#include "ov002/code_020da1d0.h"
 
 void CFieldGetoffPokemonState::func_v4(CFieldContext *a1) {
     *(s32 *) ((u8 *) a1->func_v11(-1) + 0x7f8) = 0x1ccc;

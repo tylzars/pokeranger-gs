@@ -23,13 +23,13 @@
 #include "main/code_0205ea50.h"
 #include "main/code_020646d4.h"
 #include "ov002/code_020d2f50.h"
-#include "ov003/code_020ff7fc.h"
+#include "ov003/code_020feb94.h"
 #include "ov003/code_0210046c.h"
 #include "ov003/code_02104a44.h"
 #include "ov003/code_02107b10.h"
 #include "ov003/code_0210b67c.h"
 #include "ov003/code_0210c32c.h"
-#include "ov003/code_02112084.h"
+#include "ov003/code_021113a4.h"
 #include "ov003/code_021122e0.h"
 #include "ov003/code_02113810.h"
 #include "ov003/code_02113aec.h"
@@ -52,7 +52,6 @@
 #include "main/code_0200148c.h"
 #include "ov003/code_021018e4.h"
 #include "registers.h"
-#include "ov003/code_021113a4.h"
 #include "ov002/code_020e2f54.h"
 
 struct Unkov003_02118410Y {

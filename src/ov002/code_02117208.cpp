@@ -16,7 +16,7 @@
 #include "main/code_0205ea50.h"
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_02117438_ov002.h"
-#include "ov003/code_020d3254.h"
+#include "ov003/code_020d18d8.h"
 #include "main/code_0205787c.h"
 #include "main/code_0201d73c.h"
 #include "code_02074f54.h"

@@ -17,7 +17,7 @@
 #include "main/code_0202271c.h"
 #include "main/code_0203f8f4.h"
 #include "main/code_0203f000.h"
-#include "ov002/code_020daeac_ov002.h"
+#include "ov002/code_020da1d0.h"
 #include "ov002/code_020daedc.h"
 #include "main/code_0205c43c.h"
 #include "main/code_02010000.h"

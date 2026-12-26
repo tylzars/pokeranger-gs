@@ -4,7 +4,7 @@
 #include "main/code_02003ca0.h"
 #include "main/code_02004398.h"
 #include "main/code_02010000.h"
-#include "ov003/code_020d25ac.h"
+#include "ov003/code_020d18d8.h"
 #include "main/code_02012314.h"
 
 class IDrawableListener;

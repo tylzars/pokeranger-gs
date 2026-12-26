@@ -3,7 +3,7 @@
 #include "main/code_02016094.h"
 #include "main/code_020179ac.h"
 #include "main/code_0204ccf0.h"
-#include "ov002/code_02106254.h"
+#include "ov002/code_02105db8.h"
 
 void CFieldUpperLobby::func_v6() {
     ((UnkStruct_02016094 *) &mUnk_08)->func_02017d5c();

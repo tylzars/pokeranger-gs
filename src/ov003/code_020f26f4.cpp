@@ -5,7 +5,7 @@
 #include "main/code_0201071c.h"
 #include "main/code_02012fe8.h"
 #include "main/code_02013b3c.h"
-#include "ov003/code_020d3f24.h"
+#include "ov003/code_020d18d8.h"
 
 char data_ov003_0211bc7c[12] = "proc_Action";
 

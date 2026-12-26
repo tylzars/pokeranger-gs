@@ -24,7 +24,7 @@
 #include "main/code_02022000.h"
 #include "main/code_02056bc8.h"
 #include "main/code_0206149c.h"
-#include "ov003/code_020ff7fc.h"
+#include "ov003/code_020feb94.h"
 #include "ov003/code_021018e4.h"
 #include "ov003/code_02105720.h"
 #include "ov003/code_02107b10.h"

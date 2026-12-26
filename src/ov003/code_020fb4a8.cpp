@@ -27,9 +27,7 @@
 #include "ov002/code_021125c8.h"
 #include "ov002/code_02112bc8.h"
 #include "ov003/code_020d00c0_ov003.h"
-#include "ov003/code_020d25ac.h"
-#include "ov003/code_020d3254.h"
-#include "ov003/code_020d3f24.h"
+#include "ov003/code_020d18d8.h"
 #include "ov003/code_020d4908_ov003.h"
 #include "ov003/code_020d4fc0.h"
 #include "ov003/code_020d55cc.h"
@@ -349,8 +347,6 @@ CCaptureAddBrowserState::~CCaptureAddBrowserState() {}
 CCaptureCheckReleaseState::CCaptureCheckReleaseState() {}
 
 extern u8 data_020b7c78[];
-extern u8 data_ov003_0211e46c[];
-extern u8 data_ov003_0211e4a4[];
 
 void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     class CCaptureCheckReleaseState *a1 = (CCaptureCheckReleaseState *) p1;
@@ -367,8 +363,8 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     data_020bd32c.func_0205c4b0(2, 3);
     func_ov003_020d5c00((Unkov003_0211e524 *) a1->mUnk_08, 5);
     func_ov003_020f833c(data_ov003_0211e228);
-    func_0200e588((Unk0200e724Z *) data_ov003_0211e46c);
-    func_0200e588((Unk0200e724Z *) data_ov003_0211e4a4);
+    func_0200e588((Unk0200e724Z *) &data_ov003_0211e46c);
+    func_0200e588((Unk0200e724Z *) &data_ov003_0211e4a4);
     v1 = &mUnk_1c;
     v1->func_v3(2);
     mUnk_30 = (CActor *) ((CActorManage *) &mUnk_1c)->func_02012934(0, 1);

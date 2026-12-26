@@ -17,7 +17,7 @@
 #include "main/code_02025fc4.h"
 #include "ov003/code_021018e4.h"
 #include "main/code_0205167c.h"
-#include "ov003/code_020ff7fc.h"
+#include "ov003/code_020feb94.h"
 
 struct Unkov003_021106e4Z {
     /* 000 */ s32 pad_00[76];

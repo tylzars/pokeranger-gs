@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov028/code_020dd2bc.h"
 #include "ov028/code_020d6780.h"
-#include "ov003/code_020ff7fc.h"
+#include "ov003/code_020feb94.h"
 #include "main/code_0200ce30.h"
 #include "main/code_0200d5ec.h"
 #include "main/code_0200d554.h"

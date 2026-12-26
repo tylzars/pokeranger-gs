@@ -8,7 +8,7 @@
 #include "main/code_0205c000.h"
 #include "main/code_0205ea50.h"
 #include "main/code_0205f000.h"
-#include "ov003/code_020ff7fc.h"
+#include "ov003/code_020feb94.h"
 #include "ov003/code_02106bbc.h"
 #include "ov003/code_021159bc.h"
 #include "main/code_02000b98.h"

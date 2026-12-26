@@ -8,7 +8,7 @@
 #include "main/code_020179ac.h"
 #include "main/code_0204ccf0.h"
 #include "ov003/code_020d0c58.h"
-#include "ov003/code_020d25ac.h"
+#include "ov003/code_020d18d8.h"
 #include "ov003/code_020d55cc.h"
 #include "registers.h"
 #include "main/code_02006ae4.h"

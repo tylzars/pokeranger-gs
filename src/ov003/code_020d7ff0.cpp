@@ -10,7 +10,7 @@
 #include "ov003/code_020d4908_ov003.h"
 #include "ov003/code_020d4fc0.h"
 #include "ov003/code_020d8cc8_ov003.h"
-#include "ov003/code_020d3f24.h"
+#include "ov003/code_020d18d8.h"
 #include "main/code_02022000.h"
 #include "main/code_02019e94.h"
 #include "main/code_0201a78c.h"

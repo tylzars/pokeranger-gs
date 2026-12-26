@@ -3,7 +3,7 @@
 #include "ov003/code_020edb9c.h"
 #include "types.h"
 #include "ov003/code_020d00c0_ov003.h"
-#include "ov003/code_020d25ac.h"
+#include "ov003/code_020d18d8.h"
 
 union Unkov003_020f26f4 {
     struct {

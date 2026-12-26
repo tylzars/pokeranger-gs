@@ -34,6 +34,11 @@
 #include "main/code_02022580.h"
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
+#include "ov032/code_020d09f4.h"
+#include "main/code_02003ca0.h"
+#include "main/code_02004398.h"
+#include "main/code_0205b768.h"
+#include "gx_inlines.h"
 
 struct Unk0205f364_2 {
     /* 00 */ u16 mUnk_00;
@@ -141,8 +146,6 @@ struct Unkov032_020d00c0Z {
     /* 00 */ s32 pad_00[5];
     /* 14 */ s32 mUnk_14;
 };
-
-extern u8 data_ov032_020d150c[];
 
 struct Unk02009064_26 {
     /* 00 */ u8 pad_00[0x28];
@@ -269,4 +272,198 @@ void CDownloadMissionEndScene::ReleaseResource() {
     func_02009094(&data_020aa770);
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
+}
+
+static inline struct Unk020bd320A *func_ov032_020d0d84_inline() {
+    return (struct Unk020bd320A *) ((s32 *) data_020bd32c.mUnk_00 + data_020bd32c.mUnk_04);
+}
+
+s32 CDownloadMissionEndScene::func_v2() {
+    u8 *v1 = (u8 *) &data_020b4da4;
+
+    ((UnkStruct_020b4da4 *) v1)->func_0201d5b4();
+    switch (mUnk_10) {
+        case 0:
+            func_02022a04((struct Unk020228b8 *) func_020227d8(), 0);
+            mUnk_10 = 1;
+            break;
+        case 1: {
+            u8 v2 = func_02022b3c((struct Unk020228b8_2 *) (struct Unk020228b8 *) func_020227d8());
+            if (v2 == 0) {
+                break;
+            }
+            if (v2 & 0x80) {
+                switch (v2 & ~0x80) {
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 8:
+                        mUnk_10 = 8;
+                        break;
+                    case 10:
+                        mUnk_10 = 6;
+                        break;
+                    case 3:
+                    case 9:
+                    case 11:
+                        mUnk_10 = 6;
+                        break;
+                }
+            } else {
+                mUnk_10 = 2;
+            }
+            func_02022b84((struct Unk020228b8 *) func_020227d8());
+            break;
+        }
+        case 2: {
+            s32 v4;
+            Unk020bd32c *v3 = &data_020bd32c;
+
+            ((Unk020bd32c *) v3)->func_0205eaa0(mUnk_14);
+            ((Unk020bd32c *) v3)->func_0205d448(mUnk_18);
+            ((Unk020bd32c *) v3)->func_0205eaf0(mUnk_1a);
+            for (v4 = 0; v4 < 7; v4++) {
+                ((Unk020bd32c *) v3)->func_0205d734(v4, mUnk_1b[v4]);
+            }
+            func_ov032_020d0d84_inline()->mUnk_47 = mUnk_22;
+            func_ov032_020d0d84_inline()->mUnk_48 = mUnk_23;
+            for (v4 = 0; v4 < 0x1f4; v4++) {
+                func_0205da18((s32) v3, v4, mUnk_24[v4][1]);
+                func_0205daf4(v3, v4, mUnk_24[v4][0], 0);
+            }
+            for (s32 v6 = 0; v6 < 0x1f; v6++) {
+                for (s32 v7 = 0; v7 < 0x200; v7++) {
+                    func_ov032_020d0d84_inline()->mUnk_1f0c[v6][v7] = mUnk_40c[v6][v7];
+                }
+                func_ov032_020d0d84_inline()->func_ov032_020d0d84_inline2()[v6] = mUnk_420c[v6];
+            }
+            func_ov032_020d0d84_inline()->mUnk_18c8 = mUnk_422c;
+            func_ov032_020d0d84_inline()->mUnk_18cc = mUnk_4230;
+            func_ov032_020d0d84_inline()->mUnk_18cd = mUnk_4231;
+            func_ov032_020d0d84_inline()->mUnk_18ce = mUnk_4232;
+            data_020bd358.func_0205efd8(mUnk_4234, 1);
+            switch (mUnk_4234) {
+                case 0:
+                    data_020bd358.func_0205ec58(0, 1);
+                    break;
+                case 1:
+                    data_020bd358.func_0205ec58(1, 1);
+                    break;
+                case 2:
+                    data_020bd358.func_0205ec58(2, 1);
+                    break;
+                case 3:
+                case 4:
+                case 5:
+                    break;
+            }
+            mUnk_10 = 3;
+            break;
+        }
+        case 3:
+            data_020b61b0.func_020224f0(0, 0, 1);
+            data_020b61b0.func_020224f0(1, 0, 1);
+            func_020228ec((struct Unk020228ec *) func_020227d8(), 0x80);
+            mUnk_10 = 4;
+            break;
+        case 4:
+            if (func_02022800((u16 *) func_020227d8()) == 0) {
+                data_020b61b0.func_02022538(0, 30, 1);
+                data_020b61b0.func_02022538(1, 30, 1);
+                mUnk_10 = 5;
+            }
+            break;
+        case 5:
+            if (data_020b61b0.func_02022664(0) == 0) {
+                return 0x25;
+            }
+            break;
+        case 6:
+            func_0201cccc(v1, (struct Unk02026704Y *) 0x0100010e, 0x3e, 0, 1, 0, 1, 1, 0);
+            data_020b61b0.func_020224f0(0, 5, 0);
+            data_020b61b0.func_020224f0(1, 5, 0);
+            mUnk_10 = 7;
+            break;
+        case 7:
+            if (((UnkStruct_020b4da4 *) v1)->func_0201ceac() == 0) {
+                ((UnkStruct_020b4da4 *) v1)->func_0201cec8();
+                mUnk_10 = 10;
+            }
+            break;
+        case 8:
+            func_0201cccc(v1, (struct Unk02026704Y *) 0x010000e8, 0xd, 0, 1, 0, 1, 1, 0);
+            data_020b61b0.func_020224f0(0, 5, 0);
+            data_020b61b0.func_020224f0(1, 5, 0);
+            mUnk_10 = 9;
+            break;
+        case 9:
+            break;
+        case 10:
+            data_020b61b0.func_02022538(0, 30, 1);
+            data_020b61b0.func_02022538(1, 30, 1);
+            mUnk_10 = 11;
+            break;
+        case 11:
+            if (data_020b61b0.func_02022664(0) == 0 && data_020b61b0.func_02022664(1) == 0) {
+                return 0x25;
+            }
+            break;
+    }
+    return -2;
+}
+
+void CDownloadMissionEndScene::func_v3() {
+    ((UnkStruct_020b4da4 *) ((struct Unk0201d6b4 *) ((s32) &data_020b4da4)))->func_0201dd18();
+}
+
+void CDownloadMissionEndScene::func_v7(s32 a1) {
+    ((UnkStruct_020b4da4 *) (((s32) &data_020b4da4)))->func_0201d6b4();
+}
+
+struct Unkov032_020d12d0Z {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+};
+
+void CDownloadMissionEndScene::InitGraphics() {
+    u8 sp20[32];
+    struct Unkov032_020d12d0Z sp4;
+
+    data_020aa7a0.func_02009aa0();
+    GX_SetGraphicsMode(1, 0, 1);
+    data_020aa7a0.func_02009dd0(3);
+    data_020aa7a0.func_02009de4(0x40);
+    func_02073708(0x10);
+    GX_SetBankForBG(0x20);
+    GX_SetBankForSubBG(4);
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
+    GX_SetVisiblePlane(0x12);
+    G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
+    G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
+    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    data_020aa7a0.func_02009db0();
+    func_020094f8(1, 1);
+    func_02009e34((struct Unk02009e34 *) sp20);
+    func_02009e64((struct Unk02009e34 *) sp20, 4);
+    sp4.mUnk_00 = 0;
+    sp4.mUnk_0c = 0;
+    sp4.mUnk_10 = 0;
+    sp4.mUnk_04 = 2;
+    sp4.mUnk_08 = 0;
+    sp4.mUnk_14 = 0;
+    sp4.mUnk_18 = 0;
+    sp4.mUnk_00 = 2;
+    sp4.mUnk_04 = 2;
+    sp4.mUnk_08 = 7;
+    sp4.mUnk_0c = 0;
+    sp4.mUnk_10 = 0;
+    func_02009e6c((struct Unk02009e34 *) sp20, (struct Unk02009e6c *) &sp4);
+    GXS_SetVisiblePlane(0x1);
+    func_02009e60(sp20);
 }

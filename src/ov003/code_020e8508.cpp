@@ -12,7 +12,7 @@
 #include "ov003/code_020e71e0.h"
 #include "ov003/code_020e7934.h"
 #include "ov003/code_020d0c58.h"
-#include "ov003/code_020d25ac.h"
+#include "ov003/code_020d18d8.h"
 #include "ov003/code_020e4864.h"
 #include "ov003/code_020e54e4.h"
 #include "registers.h"

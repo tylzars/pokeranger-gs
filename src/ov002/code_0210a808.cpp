@@ -39,7 +39,7 @@
 #include "ov002/code_020d2f50_types.h"
 #include "ov002/code_020d6408_types.h"
 #include "registers.h"
-#include "ov002/code_02106254.h"
+#include "ov002/code_02105db8.h"
 
 static inline struct Unkov002_0210a808D *func_ov002_0210a808_inline() {
     return (struct Unkov002_0210a808D *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2));

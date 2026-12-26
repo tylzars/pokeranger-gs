@@ -12,7 +12,7 @@
 #include "main/code_02012fe8.h"
 #include "main/code_02013b3c.h"
 #include "main/code_02022000.h"
-#include "ov003/code_020d25ac.h"
+#include "ov003/code_020d18d8.h"
 #include "ov003/code_020d9970.h"
 #include "ov003/code_020db134.h"
 #include "ov003/code_020dbd2c_ov003.h"

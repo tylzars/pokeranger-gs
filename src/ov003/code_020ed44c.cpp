@@ -16,7 +16,7 @@
 #include "main/code_0200df78.h"
 #include "main/code_02010000.h"
 #include "main/code_0201ab68.h"
-#include "ov003/code_020d3f24.h"
+#include "ov003/code_020d18d8.h"
 #include "ov003/code_020da4c8.h"
 #include "ov003/code_020deddc.h"
 #include "ov003/code_020ec980.h"

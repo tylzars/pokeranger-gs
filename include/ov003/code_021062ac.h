@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov003/code_0211a6a8.h"
-#include "ov003/code_020ff7fc.h"
+#include "ov003/code_020feb94.h"
 
 class CSkyCaptureState;
 class CStaffrollContext;

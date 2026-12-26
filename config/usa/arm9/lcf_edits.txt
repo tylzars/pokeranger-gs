@@ -10813,3 +10813,4 @@ alias data_020a4cdc _ZTV17CCommuDataManager 8
 alias data_020a86c0 _ZTV24CActorEffectPokemonSkill 8
 alias data_020a8840 _ZTV12CPlayerGauge 8
 alias _Z13func_02003108ii _Z15func_02003108_jii 0
+alias data_ov032_020d14d4 _ZTV26CDownloadMissionStartScene 8

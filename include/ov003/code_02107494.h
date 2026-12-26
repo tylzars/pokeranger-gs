@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02006cf8.h"
 #include "main/code_0200fbcc.h"
-#include "ov003/code_020ff7fc.h"
+#include "ov003/code_020feb94.h"
 
 class IDrawableListener;
 struct Unk01ff8050B;

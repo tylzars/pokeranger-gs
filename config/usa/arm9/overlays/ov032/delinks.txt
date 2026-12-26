@@ -6,7 +6,7 @@
 // provisional: file name and boundaries
 src/ov032/code_020d00c0_ov032.cpp:
     .text       start:0x020d00c0 end:0x020d0378
-    .data       start:0x020d150c end:0x020d1518
+    .data       start:0x020d14a0 end:0x020d1518
 
 // provisional: file name and boundaries
 src/ov032/code_020d0378.cpp:
@@ -15,9 +15,5 @@ src/ov032/code_020d0378.cpp:
 
 // provisional: file name and boundaries
 src/ov032/code_020d09f4.cpp:
-    .text       start:0x020d09f4 end:0x020d0d84
-
-// provisional: file name and boundaries
-src/ov032/code_020d0d84_ov032.cpp:
-    .text       start:0x020d0d84 end:0x020d1488
+    .text       start:0x020d09f4 end:0x020d1488
     .data       start:0x020d1584 end:0x020d1600

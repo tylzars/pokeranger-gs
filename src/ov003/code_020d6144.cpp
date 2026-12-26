@@ -16,9 +16,8 @@
 #include "main/code_0205f000.h"
 #include "ov003/code_020d00c0_ov003.h"
 #include "ov003/code_020d0c58.h"
-#include "ov003/code_020d3f24.h"
+#include "ov003/code_020d18d8.h"
 #include "ov003/code_020d55cc.h"
-#include "ov003/code_020d25ac.h"
 #include "ov003/code_020d68d4.h"
 #include "main/code_0205ea50.h"
 

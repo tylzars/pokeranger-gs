@@ -9,7 +9,7 @@
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
 #include "matrix_4x3_basic_2.h"
-#include "ov003/code_020ff7fc.h"
+#include "ov003/code_020feb94.h"
 #include "fx_mtx44.h"
 #include "code_0207182c.h"
 #include "fx_vec.h"

@@ -3,11 +3,9 @@
 #include "types.h"
 #include "main/code_020528fc.h"
 #include "ov003/code_020d0c58.h"
-#include "ov003/code_020d25ac.h"
-#include "ov003/code_020d3254.h"
+#include "ov003/code_020d18d8.h"
 #include "ov003/code_020dca10.h"
 #include "ov003/code_020e91e8_ov003.h"
-#include "ov003/code_020d3f24.h"
 
 struct Unkov003_020e2ec4U;
 struct Unk01ff8050B;

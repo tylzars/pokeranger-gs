@@ -22,7 +22,7 @@
 #include "ov016/code_020d0b0c.h"
 #include "main/code_02001000.h"
 #include "main/code_020218b4.h"
-#include "ov003/code_020d3254.h"
+#include "ov003/code_020d18d8.h"
 #include "code_02074f54.h"
 #include "main/code_0201d73c.h"
 #include "main/code_0204123c.h"

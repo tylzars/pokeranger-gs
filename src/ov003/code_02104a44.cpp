@@ -30,8 +30,7 @@
 #include "ov002/code_020d4a24.h"
 #include "ov002/code_0211b408.h"
 #include "ov003/code_020d00c0_ov003.h"
-#include "ov003/code_020d25ac.h"
-#include "ov003/code_020d3f24.h"
+#include "ov003/code_020d18d8.h"
 #include "ov003/code_021018e4.h"
 #include "ov003/code_0210b67c.h"
 #include "ov003/code_021159bc.h"
@@ -43,7 +42,7 @@
 #include "main/code_02058300.h"
 #include "ov002/code_0210b420.h"
 #include "ov003/code_02102428.h"
-#include "ov003/code_0210fb5c.h"
+#include "ov003/code_0210f6c4.h"
 #include "ov003/code_020e3874.h"
 
 s32 func_ov003_02104a44(s32 *a0) {

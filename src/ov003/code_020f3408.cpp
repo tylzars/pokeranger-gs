@@ -15,11 +15,9 @@
 #include "ov003/code_020f12e0.h"
 #include "main/code_0201071c.h"
 #include "ov003/code_020f4420.h"
-#include "ov003/code_020d3f24.h"
+#include "ov003/code_020d18d8.h"
 #include "ov003/code_020edb9c.h"
 #include "ov003/code_020ef41c.h"
-#include "ov003/code_020d18d8.h"
-#include "ov003/code_020d25ac.h"
 #include "main/code_02029ac4.h"
 
 struct Unkov003_020f360cY *data_ov003_02122164;

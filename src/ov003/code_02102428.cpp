@@ -25,7 +25,7 @@
 #include "ov003/code_0210046c.h"
 #include "ov003/code_021018e4.h"
 #include "ov003/code_02105720.h"
-#include "ov003/code_0210ef20.h"
+#include "ov003/code_0210eac0.h"
 #include "ov003/code_0210f6c4.h"
 #include "ov003/code_0210f230.h"
 #include "ov003/code_021113a4.h"
@@ -35,7 +35,7 @@
 #include "main/code_02062d28.h"
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"
-#include "ov003/code_020d3f24.h"
+#include "ov003/code_020d18d8.h"
 #include "main/code_0205167c.h"
 
 struct Unkov003_02102428Z {
