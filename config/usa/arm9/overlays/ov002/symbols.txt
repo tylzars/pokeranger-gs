@@ -2688,10 +2688,10 @@ _ZTV16CFieldUpperLobby kind:data(any) addr:0x02124c64
 data_ov002_02124c6c kind:data(any) addr:0x02124c6c
 _ZTI11CCommuField kind:data(any) addr:0x02124ca4
 _ZTS11CCommuField kind:data(any) addr:0x02124cb0
-data_ov002_02124cc0 kind:data(any) addr:0x02124cc0
+__FUNCTION__$4926 kind:data(any) addr:0x02124cc0 local
 _ZTV11CCommuField kind:data(any) addr:0x02124cd0
 data_ov002_02124cd8 kind:data(any) addr:0x02124cd8
-@5010 kind:data(any) addr:0x02124d14 local
+@5047 kind:data(any) addr:0x02124d14 local
 _ZTI12CCommuPlayer kind:data(any) addr:0x02124d24
 _ZTS12CCommuPlayer kind:data(any) addr:0x02124d30
 _ZTV12CCommuPlayer kind:data(any) addr:0x02124d40

@@ -2408,10 +2408,10 @@ data_ov004_022b2a40 kind:data(any) addr:0x022b2a40
 data_ov004_022b2a64 kind:data(any) addr:0x022b2a64
 data_ov004_022b2a8c kind:data(any) addr:0x022b2a8c
 data_ov004_022b2a94 kind:data(any) addr:0x022b2a94
-data_ov004_022b2a98 kind:data(any) addr:0x022b2a98
-data_ov004_022b2ac4 kind:data(any) addr:0x022b2ac4
-@488 kind:data(any) addr:0x022b2af0 local
-@523 kind:data(any) addr:0x022b2b10 local
+@488 kind:data(any) addr:0x022b2a98 local
+@489 kind:data(any) addr:0x022b2ac4 local
+@490 kind:data(any) addr:0x022b2af0 local
+@525 kind:data(any) addr:0x022b2b10 local
 gWhEndParentFailedText kind:data(any) addr:0x022b2b40
 data_ov004_022b2b68 kind:data(any) addr:0x022b2b68
 data_ov004_022b2b80 kind:data(any) addr:0x022b2b80

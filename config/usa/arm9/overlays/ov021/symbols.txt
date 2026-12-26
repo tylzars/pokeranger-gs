@@ -24,12 +24,10 @@ data_ov021_020d2388 kind:data(any) addr:0x020d2388
 @2448 kind:data(any) addr:0x020d23a0 local
 data_ov021_020d23c0 kind:data(any) addr:0x020d23c0
 data_ov021_020d23f0 kind:data(any) addr:0x020d23f0
-data_ov021_020d25fc kind:data(any) addr:0x020d25fc ambiguous
-data_ov021_020d2638 kind:data(any) addr:0x020d2638 ambiguous
 _ZTI17CNameEntryUsScene kind:data(any) addr:0x020d26e0 weak
-data_ov021_020d26ec kind:data(any) addr:0x020d26ec
+__FUNCTION__$3671 kind:data(any) addr:0x020d26ec local
 _ZTS17CNameEntryUsScene kind:data(any) addr:0x020d26fc weak
 _ZTV17CNameEntryUsScene kind:data(any) addr:0x020d2710
 data_ov021_020d2718 kind:data(any) addr:0x020d2718
-@3692 kind:data(any) addr:0x020d2750 local
+@3698 kind:data(any) addr:0x020d2750 local
 data_ov021_020d2768 kind:data(any) addr:0x020d2768

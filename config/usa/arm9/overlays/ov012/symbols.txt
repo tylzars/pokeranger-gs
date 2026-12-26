@@ -15,7 +15,7 @@ data_ov012_020d10a0 kind:data(any) addr:0x020d10a0
 data_ov012_020d10bc kind:data(any) addr:0x020d10bc
 data_ov012_020d10f4 kind:data(any) addr:0x020d10f4
 _ZTI15CSubMap002Scene kind:data(any) addr:0x020d11a0 weak
-data_ov012_020d11ac kind:data(any) addr:0x020d11ac
+__FUNCTION__$3887 kind:data(any) addr:0x020d11ac local
 _ZTS15CSubMap002Scene kind:data(any) addr:0x020d11bc weak
 _ZTV15CSubMap002Scene kind:data(any) addr:0x020d11d0
 data_ov012_020d11d8 kind:data(any) addr:0x020d11d8

@@ -2256,9 +2256,9 @@ data_ov003_0211c240 kind:data(any) addr:0x0211c240
 data_ov003_0211c270 kind:data(any) addr:0x0211c270
 data_ov003_0211c29c kind:data(any) addr:0x0211c29c
 data_ov003_0211c2ac kind:data(any) addr:0x0211c2ac
-data_ov003_0211c2c4 kind:data(any) addr:0x0211c2c4
-data_ov003_0211c2d0 kind:data(any) addr:0x0211c2d0
-data_ov003_0211c2d4 kind:data(any) addr:0x0211c2d4
+@5151 kind:data(any) addr:0x0211c2c4 local
+@5152 kind:data(any) addr:0x0211c2d0 local
+@5153 kind:data(any) addr:0x0211c2d4 local
 _ZTI19CCaptureNormalState kind:data(any) addr:0x0211c2d8
 _ZTS19CCaptureNormalState kind:data(any) addr:0x0211c2e4
 _ZTV19CCaptureNormalState kind:data(any) addr:0x0211c2fc
