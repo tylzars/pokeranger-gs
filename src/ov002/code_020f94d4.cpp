@@ -227,7 +227,7 @@ void CFieldPokemon::func_v2(s32 a1) {
                 func_ov002_020fa160(a1);
                 break;
             case 5:
-                ((s32(*)(...))::func_ov002_020fa5ac)(this, a1);
+                func_ov002_020fa5ac(a1);
                 break;
             case 4:
                 func_ov002_020fa338(a1);

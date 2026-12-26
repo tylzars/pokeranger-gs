@@ -128,14 +128,14 @@ void CSkyMenuState::func_ov003_02108424() {
     menu->mUnk_300.func_0200a8b8(&menu->mUnk_300.mUnk_04, 0x2519, 0);
     menu->mUnk_300.func_0200a8b8(&menu->mUnk_300.mUnk_3c, 0x251a, 0);
     menu->mUnk_300.func_0200a8b8(&menu->mUnk_300.mUnk_20, 0x251b, 0);
-    ((void (*)(void *, u16)) func_0200b0dc)(&menu->mUnk_100[0].mUnk_54, 0xa02);
-    ((void (*)(void *, u16)) func_0200b0dc)(&menu->mUnk_100[0].mUnk_38, 0xa01);
-    ((void (*)(void *, u16)) func_0200b0dc)(&menu->mUnk_100[0].mUnk_00, 0xa03);
-    ((void (*)(void *, u16)) func_0200b0dc)(&menu->mUnk_100[0].mUnk_1c, 0xa04);
+    func_0200b0dc(&menu->mUnk_100[0].mUnk_54, 0xa02);
+    func_0200b0dc(&menu->mUnk_100[0].mUnk_38, 0xa01);
+    func_0200b0dc(&menu->mUnk_100[0].mUnk_00, 0xa03);
+    func_0200b0dc(&menu->mUnk_100[0].mUnk_1c, 0xa04);
     ((void (*)(void *, u16)) func_0200b0dc)(&menu->mUnk_100[1].mUnk_54, 0x252d);
-    ((void (*)(void *, u16)) func_0200b0dc)(&menu->mUnk_100[1].mUnk_38, 0x252e);
-    ((void (*)(void *, u16)) func_0200b0dc)(&menu->mUnk_100[1].mUnk_00, 0x252f);
-    ((void (*)(void *, u16)) func_0200b0dc)(&menu->mUnk_100[1].mUnk_1c, 0x2530);
+    func_0200b0dc(&menu->mUnk_100[1].mUnk_38, 0x252e);
+    func_0200b0dc(&menu->mUnk_100[1].mUnk_00, 0x252f);
+    func_0200b0dc(&menu->mUnk_100[1].mUnk_1c, 0x2530);
 }
 
 static inline BOOL func_ov003_02108580_inline(s32 a0) {

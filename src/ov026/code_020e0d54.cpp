@@ -275,7 +275,7 @@ void CMultiPlayQuestResultScene::func_v22() {
     CMultiPlayQuestResultScene *a0 = this;
     class UnkStruct_02016094 *v1;
     class CAnimatedDoubleDigitCounter *v2;
-    s32 v3;
+    CAnimatedQuadrupleDigitCounter *v3;
     class CAnimatedTimeCounter *v4;
 
     v1 = new UnkStruct_02016094();
@@ -293,8 +293,8 @@ void CMultiPlayQuestResultScene::func_v22() {
     a0->func_ov026_020e1dd0();
     v2 = new CAnimatedDoubleDigitCounter(&a0->mUnk_10, 0, 0x14, 0x15, 0, a0->mUnk_23e0, 0x3c);
     a0->mUnk_25c8 = v2;
-    v3 = (s32) new CAnimatedQuadrupleDigitCounter(&a0->mUnk_10, 0, 0x19, 0x1a, 0x1b, 0x1c, 0, a0->mUnk_23f0, 0x3c);
-    a0->mUnk_25cc = (CAnimatedQuadrupleDigitCounter *) v3;
+    v3 = new CAnimatedQuadrupleDigitCounter(&a0->mUnk_10, 0, 0x19, 0x1a, 0x1b, 0x1c, 0, a0->mUnk_23f0, 0x3c);
+    a0->mUnk_25cc = v3;
     v4 = new CAnimatedTimeCounter(&a0->mUnk_10, 0, 0xc, 0xd, 0, 0xf, 0x10, 0, a0->mUnk_23dc, 0x3c);
     a0->mUnk_25d0 = v4;
     a0->mUnk_10.func_02016d6c(0, 0, 0);

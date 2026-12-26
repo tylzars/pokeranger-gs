@@ -10235,3 +10235,5 @@ alias data_020b4d94 data_020b4d88 12
 alias _Z14MIi_CpuClear32jPvj MIi_CpuClear32 0
 
 alias func_ov004_0226c034 _ZN17Unkov004_0226c03419func_ov004_0226c034Ev 0
+
+alias _ZN13CFieldPokemon19func_ov002_020fa5acEi _Z19func_ov002_020fa5acP18Unkov002_020fa5acZ 0

@@ -157,10 +157,10 @@ void CStaffrollContext::InitBase(s32 a1) {
     (v3)->func_0200e724(0x18dd, -1, 5, 0, 0, 0, 0, 0, 0);
     data_020aa2d4->func_02002960(1, "StaffrollContext.cpp", 0x106, __FUNCTION__);
     for (v1 = 0; v1 <= 0xa; v1++) {
-        ((void *(*) (...)) func_0200e9cc)(v3, v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
+        func_0200e9cc(v3, v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }
     for (v1 = 0; v1 < mUnk_2304; v1++) {
-        ((void *(*) (...)) func_0200e9cc)(v3, mUnk_2284[v1], -1, 5, 0, 0, 0, 0, 0, 0);
+        func_0200e9cc(v3, mUnk_2284[v1], -1, 5, 0, 0, 0, 0, 0, 0);
     }
 }
 
