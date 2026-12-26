@@ -349,7 +349,7 @@ void CFieldContext::func_ov002_020d4ae8(struct Unk020d4140B *info) {
     mUnk_1edc.func_0200e4f0(info->mUnk_00[11]);
     data_ov002_021298b0.func_ov002_020ec7d0(info->mUnk_00[6]);
     data_ov002_021298dc.func_ov002_020ecc58(info->mUnk_00[7]);
-    v1 = self->mUnk_1f38;
+    v1 = mUnk_1f38;
     v1->func_v3(info->mUnk_00[8]);
     v2 = mUnk_1f3c;
     v2->func_v3(info->mUnk_00[9]);

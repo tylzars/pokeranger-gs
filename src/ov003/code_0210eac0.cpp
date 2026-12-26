@@ -34,76 +34,38 @@ CActor *CSkyEnvEffectManage::func_v8() {
     return new CSkyEnvEffect;
 }
 
-struct Unkov003_0210ec64 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ struct Unkov003_0210ec64C **mUnk_08;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x8];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 pad_38[0x8];
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ u8 pad_44[0x4];
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ struct Unkov003_02102004 mUnk_4c;
-    /* ac */ u8 pad_ac[0x4];
-    /* b0 */ s32 mUnk_b0;
-};
-
-struct Unkov003_0210ec64C {
-    /* 000 */ struct Unkov003_0210ec64D *mUnk_00;
-    /* 004 */ u8 pad_04[0x4];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 pad_0c[0x11c];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ u8 pad_12c[0x34];
-    /* 160 */ s32 mUnk_160;
-    /* 164 */ s32 mUnk_164;
-    /* 168 */ u8 pad_168[0x6a];
-    /* 1d2 */ u8 mUnk_1d2;
-    /* 1d3 */ u8 pad_1d3[0xd];
-    /* 1e0 */ struct Unkov003_02122cd8 *mUnk_1e0;
-};
-
-struct Unkov003_0210ec64D;
-
-void func_ov003_0210ec64(Unkov003_0210ec64 *a0, CCaptureActorDataManage *a1) {
+void CSkyEnvEffectManage::func_ov003_0210ec64(CCaptureActorDataManage *a1) {
     struct Unk02010668 *v1;
     u32 v2;
-    struct Unkov003_0210ec64C *v3;
+    CSkyEnvEffect *v3;
 
-    a0->mUnk_18 = 0;
-    a0->mUnk_1c = 0x200000;
-    a0->mUnk_34 = 0;
-    a0->mUnk_28 = -0x80000;
-    a0->mUnk_2c = 0x80000;
-    a0->mUnk_30 = 0;
-    a0->mUnk_48 = 0;
-    a0->mUnk_40 = 0;
-    a0->mUnk_b0 = 0;
-    if (!a0->mUnk_08) {
+    mUnk_18 = 0;
+    mUnk_1c = 0x200000;
+    mUnk_34 = 0;
+    mUnk_28 = -0x80000;
+    mUnk_2c = 0x80000;
+    mUnk_30 = 0;
+    mUnk_48 = 0;
+    mUnk_40 = 0;
+    mUnk_b0 = 0;
+    if (!mUnk_08) {
         return;
     }
     v1 = (Unk02010668 *) (a1)->func_0200e724(0x2534, -1, 7, 0, 0, 0, 0, 0, 0);
-    a0->mUnk_4c.func_ov003_02102218((Unkov003_02102218B *) v1->mUnk_18, 0);
+    mUnk_4c.func_ov003_02102218((Unkov003_02102218B *) v1->mUnk_18, 0);
     v2 = 0;
-    for (; v2 < a0->mUnk_04; v2++) {
-        ((CActorManage *) a0)->func_02012934(0, 1);
-        v3 = a0->mUnk_08[v2];
-        ((CActor *) v3)->func_02010668(v1, 0);
+    for (; v2 < mUnk_04; v2++) {
+        func_02012934(0, 1);
+        v3 = (CSkyEnvEffect *) mUnk_08[v2];
+        v3->func_02010668(v1, 0);
         v3->mUnk_128 = 1;
-        ((UnkVirtuals *) v3)->func_v5(1, 0);
-        v3->mUnk_1d2 = 3;
-        ((UnkVirtuals *) v3)->func_v7();
+        v3->func_v5(1, 0);
+        v3->mUnk_148.mUnk_8a = 3;
+        v3->func_v7();
         v3->mUnk_08 = v2 | 0x30000000;
         v3->mUnk_1e0 = &data_ov003_02122cd8[1];
-        v3->mUnk_160 = 0x2000;
-        v3->mUnk_164 = 0x2000;
+        v3->mUnk_148.mUnk_18 = 0x2000;
+        v3->mUnk_148.mUnk_1c = 0x2000;
     }
 }
 

@@ -14,7 +14,7 @@
 #include "ov003/code_020e9ebc.h"
 #include "ov003/code_020de234.h"
 
-s32 func_ov003_020e34f8(CCapturePlayer *a0) {
+s32 CCapturePlayer::func_ov003_020e34f8() {
     CCaptureCommandManage *v1;
     s32 v2;
     s32 v4;
@@ -34,9 +34,9 @@ s32 func_ov003_020e34f8(CCapturePlayer *a0) {
     v4 = mUnk_94;
 
     if ((v4 & 1) != 0) {
-        a0->mUnk_23c = 1;
-        if (a0->mUnk_170.mUnk_48 == 1) {
-            a0->mUnk_23c = 2;
+        mUnk_23c = 1;
+        if (mUnk_170.mUnk_48 == 1) {
+            mUnk_23c = 2;
         }
     } else if ((v4 & 4) != 0) {
         mUnk_23c = 3;
@@ -51,7 +51,7 @@ s32 func_ov003_020e34f8(CCapturePlayer *a0) {
     v5->mUnk_02 = v6;
     v5->mUnk_02 = (v6 & 0xff) | (mUnk_1c << 3);
     v5->mUnk_01 = v5->mUnk_01 & ~0x20;
-    v7 = (s32) a0->mUnk_33ac;
+    v7 = (s32) mUnk_33ac;
     if (v7 != 0 && func_ov003_020ec94c((Unkov003_020ec94c *) v7) == 2) {
         v5->mUnk_01 = v5->mUnk_01 | 0x20;
     }
@@ -135,7 +135,7 @@ void func_ov003_020e3610(CCapturePlayer *a0, Unkov003_020d11d4C *a1) {
                     a0->mUnk_170.mUnk_48 = 1;
                     a0->mUnk_170.mUnk_4a = 0;
                     func_ov003_020e2e08(a0, 0x218);
-                    func_ov003_020df904(a0, 1);
+                    (a0)->func_ov003_020df904(1);
                     v14 = &a0->mUnk_3764;
                     v14->func_v5(0x10, 1);
                 }

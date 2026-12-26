@@ -65,7 +65,7 @@ void Unkov002_020ecc38::func_ov002_020eccb0() {
     if (v1 == 0) {
         return;
     }
-    FreeArray(v1);
+    operator delete[](v1);
     mUnk_00 = 0;
 }
 
@@ -302,37 +302,36 @@ void CFieldTargetObjectManage::func_ov002_020ed57c(struct Unk01ff8050B **a1) {
     func_0204c234((CCommuFieldUpper *) v3, v1);
 }
 
-void func_ov002_020ed6c0(CFieldTargetObjectManage *a0, s32 a1, s32 a2, s32 a3) {
+void CFieldTargetObjectManage::func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, UnkStruct_020422a4 *a3) {
     u32 v1;
     CFieldTargetObject *v2;
 
-    if (a0->mUnk_08) {
-        for (v1 = 0; v1 < a0->mUnk_04; v1++) {
-            v2 = (CFieldTargetObject *) a0->mUnk_08[v1];
+    if (mUnk_08) {
+        for (v1 = 0; v1 < mUnk_04; v1++) {
+            v2 = (CFieldTargetObject *) mUnk_08[v1];
             if (v2 && v2->mUnk_04_0 != 0) {
-                v2->func_v49((void *) a2, a3);
+                v2->func_v49((void *) a2, (s32) a3);
             }
         }
     }
-    a0->func_v6(a1);
+    func_v6(a1);
 }
 
 void CFieldTargetObject::func_v49(void *a1, s32 a2) {}
 
-void func_ov002_020ed750(CFieldTargetObjectManage *a0, s32 a1, s32 a2, s32 a3) {
+void CFieldTargetObjectManage::func_ov002_020ed750(s32 a1, class CFieldContext *a2, UnkStruct_020422a4 *a3) {
     u32 v1;
     CFieldTargetObject *v2;
 
-    if (a0->mUnk_08) {
-        for (v1 = 0; v1 < a0->mUnk_04; v1++) {
-            v2 = (CFieldTargetObject *) a0->mUnk_08[v1];
+    if (mUnk_08) {
+        for (v1 = 0; v1 < mUnk_04; v1++) {
+            v2 = (CFieldTargetObject *) mUnk_08[v1];
             if (v2 && v2->mUnk_04_0 != 0) {
-                v2
-                    ->func_v50((void *) a2, ((UnkStruct_020422a4 *) a3)->func_02043e98((u16) v2->mUnk_08), a3);
+                v2->func_v50((void *) a2, a3->func_02043e98((u16) v2->mUnk_08), (s32) a3);
             }
         }
     }
-    a0->func_v6(a1);
+    func_v6(a1);
 }
 
 void CFieldTargetObject::func_v50(void *a1, s32 a2, s32 a3) {}
@@ -796,7 +795,7 @@ s32 CFieldTargetObject::func_ov002_020ee90c() {
     return 0;
 }
 
-s32 func_ov002_020ee93c(CFieldTargetObject *a0, CFieldContext *a1) {
+s32 CFieldTargetObject::func_ov002_020ee93c(CFieldContext *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -815,7 +814,7 @@ s32 func_ov002_020ee93c(CFieldTargetObject *a0, CFieldContext *a1) {
                         data_020bd32c.func_0205c4b0(0, (s16) mUnk_870);
                         a1->mUnk_1f48->mUnk_18 = 1;
                         a1->mUnk_1f48->func_ov002_021068a8(2, 1, 1, 0);
-                        func_ov002_020f7764(a0, 0x3f0, 0xb4);
+                        func_ov002_020f7764(0x3f0, 0xb4);
                         data_020b617c.func_0202208c(4);
                     }
                 } else {

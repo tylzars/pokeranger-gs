@@ -351,7 +351,7 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
                 v3 = v2->mUnk_668 != v2->mUnk_66a;
                 if (v3 == 0) {
                     a1->func_v4();
-                    if (func_ov003_020d40cc(a1) && (*&data_ov003_0211e230)) {
+                    if (a1->func_ov003_020d40cc() && (*&data_ov003_0211e230)) {
                         func_ov003_020e2e68((CCapturePlayer *) *(*(Unkov003_020fd550W ***) &data_ov003_0211e230));
                         func_ov003_020e4a8c((s32 *) (*(Unkov003_020fd550W ***) &data_ov003_0211e230));
                     }

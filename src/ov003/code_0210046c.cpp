@@ -517,7 +517,7 @@ void CSkyContext::InitBase(s32 a1) {
     ((CTutorialManage *) &data_020c15a8)->func_02012fe4();
     mUnk_d24.mUnk_00 = (Unkov003_02122cd8 *) data_ov003_02122cd8;
     CCaptureActorDataManage *v5 = (CCaptureActorDataManage *) &mUnk_e08;
-    func_ov003_0210ec64((struct Unkov003_0210ec64 *) mUnk_e54, (CCaptureActorDataManage *) v5);
+    ((CSkyEnvEffectManage *) mUnk_e54)->func_ov003_0210ec64((CCaptureActorDataManage *) v5);
     data_020bd31c->func_02058300(1, (class CFieldStationedActorDataManage *) &mUnk_e08, 0);
     data_020bd31c->func_020586c8();
     data_020bd31c->func_0205a4dc(0, 0);

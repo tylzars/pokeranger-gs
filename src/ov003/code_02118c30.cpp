@@ -40,25 +40,12 @@ void CStaffrollContext::func_v5() {
     mUnk_d24.func_ov003_0210bc7c();
     func_ov003_02105708((s32) &mUnk_1fd0);
     data_020b6468.func_02023108();
-    func_ov003_021193dc((s32) &mUnk_23d0);
+    mUnk_23d0.func_ov003_021193dc();
     for (v4 = 0; v4 < mUnk_2274; v4++) {
         data_020aa770.func_020091b0(mUnk_2254[v4]);
     }
     data_ov003_02123148 = 0;
 }
-
-struct Unkov003_021193f4_2 {
-    /* 00 */ struct Unkov003_021193f4B *mUnk_00;
-    /* 04 */ u8 pad_04[0x48];
-    /* 4c */ struct Unkov003_021193f4D *mUnk_4c;
-    /* 50 */ u8 pad_50[0x48];
-    /* 98 */ struct Unk02009064 *mUnk_98;
-    /* 9c */ s32 mUnk_9c;
-    /* a0 */ s32 mUnk_a0;
-    /* a4 */ s32 mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
-    /* ac */ s32 mUnk_ac;
-};
 
 void CStaffrollContext::func_v2() {
     func_0202359c(&data_020b6468);
@@ -94,8 +81,8 @@ void CStaffrollContext::InitBase(s32 a1) {
     data_020b6468.func_02022f5c();
     ((Unkov003_0210baec *) &mUnk_d24)->func_ov003_0210bb3c();
     v3 = (CCaptureActorDataManage *) &mUnk_e08;
-    func_ov003_0210ec64((Unkov003_0210ec64 *) mUnk_e54, (CCaptureActorDataManage *) v3);
-    func_ov003_0211929c((Unkov003_0211929c *) &mUnk_23d0, (Unk02009064 *) func_ov003_021019e8(0x25d8));
+    ((CSkyEnvEffectManage *) mUnk_e54)->func_ov003_0210ec64((CCaptureActorDataManage *) v3);
+    mUnk_23d0.func_ov003_0211929c((Unk02009064 *) func_ov003_021019e8(0x25d8));
     func_ov003_02100378(data_ov003_02122cd8, 3, 0, 0);
     struct Unkov003_02122cd8 *v5 = &data_ov003_02122cd8[3];
     v5->mUnk_00 |= 0xa;
@@ -144,48 +131,31 @@ void CStaffrollContext::InitBase(s32 a1) {
     }
 }
 
-struct Unkov003_0211929c {
-    /* 00 */ struct Unk02009064 *mUnk_00;
-    /* 04 */ u8 pad_04[0x48];
-    /* 4c */ struct Unk02009064 *mUnk_4c;
-    /* 50 */ u8 pad_50[0x48];
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ u8 pad_9c[0xc];
-    /* a8 */ s32 mUnk_a8;
-};
-
 extern u8 data_ov003_0211dd6c[];
 
 Unkov003_02119264::Unkov003_02119264() : mUnk_9c(0), mUnk_a0(0), mUnk_a4(0), mUnk_ac(0xe49) {}
 
-void func_ov003_0211929c(Unkov003_0211929c *a0, Unk02009064 *a1) {
-    struct Unk02009064 **v1;
-
-    a0->mUnk_98 = (s32) a1;
-    a0->mUnk_a8 = a1->func_02009370();
+void Unkov003_02119264::func_ov003_0211929c(Unk02009064 *a1) {
+    mUnk_98 = a1;
+    mUnk_a8 = a1->func_02009370();
     func_02008e30((Unk02008e30 *) &data_020aa714, 0, 0, 0xc, 0x1000117);
     func_02008e30((Unk02008e30 *) &data_020aa714, 0, 1, 0xc, 0x1000117);
-    ((CBGText *) a0)->func_02006544(3, 5, 1);
-    ((UnkVirtuals *) a0)->func_v2(1);
-    ((CBGText *) a0)->func_02006818(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
-    ((CBGText *) &a0->mUnk_4c)->func_02006544(7, 5, 1);
-    v1 = &a0->mUnk_4c;
-    ((UnkVirtuals *) v1)->func_v2(1);
-    ((CBGText *) &a0->mUnk_4c)->func_02006818(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
+    mUnk_00.func_02006544(3, 5, 1);
+    mUnk_00.func_v2(1);
+    mUnk_00.func_02006818(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
+    mUnk_4c.func_02006544(7, 5, 1);
+    mUnk_4c.func_v2(1);
+    mUnk_4c.func_02006818(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
 }
 
-void func_ov003_021193dc(s32 a0) {
-    func_0200650c((CBGText *) a0);
-    func_0200650c((CBGText *) (a0 + 0x4c));
+void Unkov003_02119264::func_ov003_021193dc() {
+    func_0200650c(&mUnk_00);
+    func_0200650c(&mUnk_4c);
 }
 
 static inline s32 func_ov003_02118cf8_inline(CCaptureActorDataManage *a0) {
     return a0->mUnk_14 != 0 || a0->mUnk_34 != 0;
 }
-
-struct Unkov003_021193f4B;
-
-struct Unkov003_021193f4D;
 
 void CStaffrollContext::func_v1(s32 a1) {
     if (mUnk_e48 & 1) {
@@ -200,7 +170,7 @@ void CStaffrollContext::func_v1(s32 a1) {
         }
         data_020b6468.func_020232c8(a1);
         mUnk_d24.func_ov003_0210bc98(a1);
-        func_ov003_021193f4((Unkov003_021193f4_2 *) &mUnk_23d0, a1);
+        mUnk_23d0.func_ov003_021193f4(a1);
         func_ov003_02100394((Unkov003_02122cd8 *) data_ov003_02122cd8, a1);
     }
     mUnk_cfc.func_ov003_02101e64(a1);
@@ -215,7 +185,7 @@ void CStaffrollContext::func_v1(s32 a1) {
 
 extern u8 data_ov003_0211dd6c[];
 
-void func_ov003_021193f4(Unkov003_021193f4_2 *a0, s32 a1) {
+void Unkov003_02119264::func_ov003_021193f4(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -226,33 +196,33 @@ void func_ov003_021193f4(Unkov003_021193f4_2 *a0, s32 a1) {
     s32 v9;
     s32 v10;
     s32 v11;
-    struct Unkov003_021193f4D **v12;
+    CBGText *v12;
     s32 v13;
-    struct Unkov003_021193f4D **v14;
+    CBGText *v14;
 
-    v2 = a0->mUnk_a0 >> 0xc;
-    a0->mUnk_a0 += a0->mUnk_ac;
-    v4 = a0->mUnk_a0 >> 0xc;
+    v2 = mUnk_a0 >> 0xc;
+    mUnk_a0 += mUnk_ac;
+    v4 = mUnk_a0 >> 0xc;
     if (v4 == v2) {
         return;
     }
-    a0->mUnk_9c = v4 & 0xff;
+    mUnk_9c = v4 & 0xff;
     if ((v4 >> 4) != v2 >> 4) {
-        v6 = a0->mUnk_a4;
-        if (v6 < a0->mUnk_a8) {
-            a0->mUnk_a4 = v6 + 1;
+        v6 = mUnk_a4;
+        if (v6 < mUnk_a8) {
+            mUnk_a4 = v6 + 1;
         }
         v7 = (v4 >> 4) - 1;
         if (v7 < 0) {
             return;
         }
-        v8 = (a0->mUnk_9c + 0xd0) & 0xf0;
-        ((UnkVirtuals *) a0)->func_v8(0, 0, 0, v8, 0xf0, 0x10);
-        if (v7 >= a0->mUnk_a4) {
+        v8 = (mUnk_9c + 0xd0) & 0xf0;
+        mUnk_00.func_v8(0, 0, 0, v8, 0xf0, 0x10);
+        if (v7 >= mUnk_a4) {
             return;
         }
-        v9 = (s32) a0->mUnk_98->func_02009354(v7);
-        ((UnkVirtuals *) a0)->func_v3(0, 0x80, v8, 1, v9, 1);
+        v9 = (s32) mUnk_98->func_02009354(v7);
+        mUnk_00.func_v3(0, 0x80, v8, 1, (const void *) v9, 1);
         return;
     }
     if (v4 >> 3 == v2 >> 3) {
@@ -262,15 +232,15 @@ void func_ov003_021193f4(Unkov003_021193f4_2 *a0, s32 a1) {
     if (v10 < 0) {
         return;
     }
-    v11 = (a0->mUnk_9c + 0xd0) & 0xf0;
-    v12 = &a0->mUnk_4c;
-    ((UnkVirtuals *) v12)->func_v8(0, 0, 0, v11, 0xf0, 0x10);
-    if (v10 >= a0->mUnk_a4) {
+    v11 = (mUnk_9c + 0xd0) & 0xf0;
+    v12 = &mUnk_4c;
+    v12->func_v8(0, 0, 0, v11, 0xf0, 0x10);
+    if (v10 >= mUnk_a4) {
         return;
     }
-    v13 = (s32) a0->mUnk_98->func_02009354(v10);
-    v14 = &a0->mUnk_4c;
-    ((UnkVirtuals *) v14)->func_v3(0, 0x80, v11, 1, v13, 1);
+    v13 = (s32) mUnk_98->func_02009354(v10);
+    v14 = &mUnk_4c;
+    v14->func_v3(0, 0x80, v11, 1, (const void *) v13, 1);
 }
 
 void Unkov003_02119264::func_ov003_02119588() {

@@ -204,7 +204,7 @@ s32 CFieldFollowTrail::func_ov002_020ec5d8(CFieldActor *a1, s32 a2) {
         return 1;
     }
     if (v3.mUnk_00 != mUnk_00[mUnk_104].mUnk_00 || v3.mUnk_04 != mUnk_00[mUnk_104].mUnk_04) {
-        if (func_ov002_020eaec8(&data_ov002_0212981c, &v4, &v3, 0x7000, 0, 1) == 0) {
+        if (data_ov002_0212981c.func_ov002_020eaec8(&v4, &v3, 0x7000, 0, 1) == 0) {
             mUnk_100 = 0;
             func_ov002_020ec2b4((struct UnkS32x2 *) &v3);
         } else {

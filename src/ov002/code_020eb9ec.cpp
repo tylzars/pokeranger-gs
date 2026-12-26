@@ -34,11 +34,11 @@
 #include "ov002/code_020d6408_types.h"
 
 CFieldPartyNpc::CFieldPartyNpc() {
-    mUnk_a04 = 0;
-    mUnk_a0c = 0;
-    mUnk_a10 = 0;
-    mUnk_a14 = 0;
-    mUnk_a18 = 0;
+    mUnk_904.mUnk_100 = 0;
+    mUnk_904.mUnk_108 = 0;
+    mUnk_904.mUnk_10c = 0;
+    mUnk_904.mUnk_110.mUnk_00 = 0;
+    mUnk_904.mUnk_110.mUnk_04 = 0;
     mUnk_a1c = 0;
     mUnk_a20 = 0;
     mUnk_a24 = 0;
@@ -67,7 +67,7 @@ void CFieldPartyNpc::func_v2(s32 a1) {
     if (mUnk_a1c == 1) {
         mUnk_a20 = mUnk_a20 & ~4;
         v3 = func_v11();
-        v4 = ::func_ov002_020ec5a4((s32) mUnk_904, (CFieldPartyNpc *) mUnk_a0c);
+        v4 = mUnk_904.func_ov002_020ec5a4(mUnk_904.mUnk_108);
         v5 = a1 + (a1 << 1);
         v6 = v3->mUnk_04 - v4->mUnk_04;
         if (func_02003228(v3->mUnk_00 - v4->mUnk_00) < (u32) (v5 << 0xc) && func_02003228(v6) < (u32) (v5 << 0xc)) {
@@ -78,11 +78,11 @@ void CFieldPartyNpc::func_v2(s32 a1) {
         }
     } else {
         if (v1 && v1->mUnk_1f14 != 7) {
-            if (mUnk_a0c == 0) {
+            if (mUnk_904.mUnk_108 == 0) {
                 data_ov002_02129858.func_ov002_020eb798(this);
             }
-            if (func_ov002_020ec788((struct Unkov002_020ec788Y *) mUnk_904) == 0) {
-                if (func_ov002_020ec5d8((struct Unkov002_020ec5d8Z *) mUnk_904, this, 0x1ccc) == 1) {
+            if (mUnk_904.func_ov002_020ec788() == 0) {
+                if (mUnk_904.func_ov002_020ec5d8(this, 0x1ccc) == 1) {
                     v2 = 1;
                     v8 = mUnk_a20 | 1;
                     mUnk_a20 = v8;
@@ -100,15 +100,15 @@ void CFieldPartyNpc::func_v2(s32 a1) {
                 mUnk_a20 = mUnk_a20 & ~4;
                 Unk020031acB sp14 = *func_v11();
                 Unk020031ac spc;
-                v12 = (UnkS32x2 *) ::func_ov002_020ec5a4((s32) mUnk_904, (CFieldPartyNpc *) mUnk_a10);
-                func_ov002_020ec2b4((struct Unkov002_020ec5d8Z *) mUnk_904, v12);
+                v12 = (UnkS32x2 *) mUnk_904.func_ov002_020ec5a4(mUnk_904.mUnk_10c);
+                mUnk_904.func_ov002_020ec2b4(v12);
                 if (func_02003108(v12->mUnk_00 - sp14.mUnk_00, v12->mUnk_04 - sp14.mUnk_04) > 0x1f800) {
                     v13 = data_ov002_021260e0;
                     v14 = v13->func_v11(-1)->mUnk_7f8;
                     if (v14 == 0) {
                         v14 = 0x1ccc;
                     }
-                    func_ov002_020ebfe0(mUnk_904, (struct UnkS32x4 *) &sp14,
+                    mUnk_904.func_ov002_020ebfe0((struct UnkS32x4 *) &sp14,
                                         v12, (struct UnkS32x2 *) &spc, 0x20000,
                                         (v14 + 0x800) * a1, 1);
                     Unk020031acB delta = CFieldPartyNpc_func_v2_delta(spc, sp14);
@@ -121,7 +121,7 @@ void CFieldPartyNpc::func_v2(s32 a1) {
                 }
             }
         } else {
-            mUnk_a04 = 0;
+            mUnk_904.mUnk_100 = 0;
         }
     }
     if (v2 != 0) {

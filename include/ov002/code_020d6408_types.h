@@ -871,8 +871,8 @@ public:
     virtual ~CFieldTargetObjectManage() {}
     virtual CActor *func_v8();
     void func_ov002_020ed57c(struct Unk01ff8050B **a1);
-    void func_ov002_020ed6c0(s32 a, class CFieldContext *b, UnkStruct_020422a4 *c);
-    void func_ov002_020ed750(s32 a, class CFieldContext *b, UnkStruct_020422a4 *c);
+    void func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, UnkStruct_020422a4 *a3);
+    void func_ov002_020ed750(s32 a1, class CFieldContext *a2, UnkStruct_020422a4 *a3);
     void func_ov002_020ed7fc(struct UnkStruct_020d3894 *a1);
     CFieldTargetObject *func_ov002_020ecf5c(s32 a1);
     CFieldTargetObject *func_ov002_020ed510(s32 a1);

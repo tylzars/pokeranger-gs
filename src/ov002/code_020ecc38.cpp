@@ -30,12 +30,12 @@ void Unkov002_020ecc38::func_ov002_020ecc58(s32 a1) {
 
     v1 = mUnk_00;
     if (v1 != 0) {
-        FreeArray(v1);
+        operator delete[](v1);
         mUnk_00 = 0;
     }
     mUnk_04 = a1;
     if (a1 != 0) {
-        mUnk_00 = (CFieldButtonable **) AllocArray(a1 << 2);
+        mUnk_00 = (CFieldButtonable **) operator new[](a1 << 2);
         mUnk_08 = 0;
         mUnk_0c = a1 - 1;
     }
