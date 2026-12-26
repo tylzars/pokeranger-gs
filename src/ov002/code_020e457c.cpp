@@ -91,7 +91,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             break;
         case 2:
             func_ov002_020e457c_inline(1);
-            data_020b6468.func_02026ee0(0x7e, 1);
+            data_020b6468.SetupEffectTexture(0x7e, 1);
             func_ov002_020f6224((struct Unkov002_020f6224Z *) &mUnk_0c);
             if (func_ov002_020f6258((struct Unkov002_020f6224Z *) &mUnk_0c, (u8 *) &a->mUnk_1ea4,
                                     mUnk_58->mUnk_1c->mUnk_00, 0x3b, 5, 0, 0, 0, 0, 0, 0) != 0) {
@@ -286,7 +286,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             mUnk_54->func_v10(&w);
             mUnk_54->func_v6();
             if (data_020b6468.func_02028f20(0x7e) == 0) {
-                data_020b6468.func_02026ee0(0x7e, 0);
+                data_020b6468.SetupEffectTexture(0x7e, 0);
                 mUnk_6c = 1;
             }
             data_020b6468.func_02028cec(0x7e, a->func_v11(-1)->func_v11()->mUnk_00 >> 12,

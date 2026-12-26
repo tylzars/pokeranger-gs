@@ -52,8 +52,8 @@ struct Unk02010668 *func_0200e724(struct Unk0200e724Z *a0, s32 a1, s32 a2, s32 a
         }
     }
     if (v1 == 0) {
-        v1 = (struct Unk0200ed34 *) func_0200e850((s32) a0, (s32) a1, (s32) a2, (s32) a3, (s32) a4, (s32) a5, (s32) a6,
-                                                  (s32) a7, (s32) a8, (s32) a9);
+        v1 = (struct Unk0200ed34 *) LoadNewData((s32) a0, (s32) a1, (s32) a2, (s32) a3, (s32) a4, (s32) a5, (s32) a6,
+                                                (s32) a7, (s32) a8, (s32) a9);
         a0->mUnk_04[v2] = v1;
     }
     return (struct Unk02010668 *) v1;
@@ -61,14 +61,14 @@ struct Unk02010668 *func_0200e724(struct Unk0200e724Z *a0, s32 a1, s32 a2, s32 a
 
 typedef s32 (*FN)(...);
 
-s32 func_0200e850(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9) {
+s32 LoadNewData(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9) {
     FN **v1;
     s32 v2;
 
     v1 = (*(FN ***) &data_020aa2d4);
     CBinaryFile sp18;
     ((CBinaryFileLoadManage *) ((*(FN ***) &data_020aa2d4)))
-        ->func_02002960(0, "ActorDataManage.cpp", 0xfb, "LoadNewData");
+        ->func_02002960(0, "ActorDataManage.cpp", 0xfb, __FUNCTION__);
     ((UnkVirtuals *) v1)->func_v0(&sp18, a1, 0, 1);
     v2 = func_0200feac((s32) sp18.mUnk_0c, a1, a2, a3, a4, a5, a6, a7, a8, a9);
     return v2;

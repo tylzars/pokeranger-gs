@@ -297,8 +297,8 @@ src/main/code_0201c47c.cpp:
     .text       start:0x0201c47c end:0x0201e44c
     .init       start:0x02095d98 end:0x02095dc4
     .ctor       start:0x020a1bb0 end:0x020a1bb4
-    .rodata     start:0x02096c40 end:0x02096c58
-    .data       start:0x020a2ea4 end:0x020a2eb4
+    .rodata     start:0x02096c28 end:0x02096c58
+    .data       start:0x020a2e70 end:0x020a2ed8
     .bss        start:0x020b4d98 end:0x020b6154
 
 // provisional: file name and boundaries

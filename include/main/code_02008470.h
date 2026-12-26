@@ -143,7 +143,7 @@ s32 func_02008bc4(void);
 s32 func_02008c24(void);
 void func_02008c84(struct Unk02007b08 *a0, s32 a1, s32 a2);
 s32 func_02008c90(struct Unk02007b08 *a0, s32 a1);
-void func_02008cdc(struct Unk02008cdcZ *a0, s32 a1);
+void LoadFontFile(struct Unk02008cdcZ *a0, s32 a1);
 void func_02008e30(struct Unk02008e30 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_02008ea4(struct Unk02008e30 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 NNSG2dFont *func_02008fb8(struct Unk02008f0c *a0, s32 a1);

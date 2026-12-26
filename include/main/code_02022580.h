@@ -452,7 +452,7 @@ public:
     void func_02022ffc();
     s32 func_02024b2c(s32 a1, UnkStruct_02023088 *a2, s32 a3);
     CEnvEffectPrimTri *func_02026a44(struct Unk02026a44 *a1);
-    void func_02026ee0(s32 a1, s32 a2);
+    void SetupEffectTexture(s32 a1, s32 a2);
     s32 func_0202815c(s32 a1, s32 a2, s32 a3);
     struct Unk02096e1c *func_02028700(s32 a1, struct Unk02028700 *a2);
     void func_02028820(s32 a1, s32 a2);

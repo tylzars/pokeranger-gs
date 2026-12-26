@@ -236,7 +236,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             mUnk_60->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(d->mUnk_4e));
             ((CFieldActor *) mUnk_60)->func_ov002_020f6cf8();
             if (!data_020b6468.func_02028f20(0x7e)) {
-                data_020b6468.func_02026ee0(0x7e, 1);
+                data_020b6468.SetupEffectTexture(0x7e, 1);
                 mUnk_72 = 1;
                 mUnk_04 = 5;
                 return;

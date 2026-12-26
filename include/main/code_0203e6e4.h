@@ -955,7 +955,7 @@ public:
 class CFieldScene : public CScene {
 public:
     CFieldScene();
-    void func_ov002_020d2f70(s32 a1, s32 a2);
+    void InitData(s32 a1, s32 a2);
     s32 func_ov002_020d337c(class CFieldContext *a1, UnkStruct_020422a4 *a2);
     void func_ov002_020d3660();
     virtual ~CFieldScene();
@@ -1137,7 +1137,7 @@ public:
     virtual s32 func_v13();
     s32 func_ov005_020d0f64(s32 a1, s32 a2);
     s32 func_ov005_020d0f78(s32 a1);
-    s32 func_ov005_020d0154();
+    s32 FieldInit();
 
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;

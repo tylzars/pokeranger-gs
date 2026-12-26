@@ -33,9 +33,6 @@
 #include "main/code_0201f814.h"
 #include "main/code_020096fc.h"
 
-u8 data_020a2e70[5] = "Init";
-u8 data_020a2e84[13] = "InitGraphics";
-
 void func_0201c47c(struct Unk0201b7f8Y *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
@@ -67,13 +64,11 @@ UnkStruct_0201c520::UnkStruct_0201c520() {}
 
 UnkStruct_0201c520::~UnkStruct_0201c520() {}
 
-extern u8 data_020a2e70[];
-
 static inline s32 func_0201c65c_area(struct Unk0200696cB *p) {
     return p->mUnk_30 * p->mUnk_34;
 }
 
-void UnkStruct_0201c520::func_0201c65c(s32 a1, s32 a2, s32 a3) {
+void UnkStruct_0201c520::Init(s32 a1, s32 a2, s32 a3) {
     UnkStruct_0201c520 *a0 = this;
     COBJText *v1;
     s32 v2;
@@ -85,7 +80,7 @@ void UnkStruct_0201c520::func_0201c65c(s32 a1, s32 a2, s32 a3) {
     v2 = data_020aa2d4->mUnk_08;
     func_02008e30((Unk02008e30 *) &data_020aa714, (s32) 1, (s32) 0, (s32) 0xe, (s32) 0x1000117);
     func_02008e30((Unk02008e30 *) &data_020aa714, (s32) 1, (s32) 0, (s32) 0xf, (s32) 0x1000116);
-    data_020aa2d4->func_02002960(v2, "MessageWindow.cpp", 0x5a, (const char *) data_020a2e70);
+    data_020aa2d4->func_02002960(v2, "MessageWindow.cpp", 0x5a, __FUNCTION__);
     v1 = &a0->mUnk_50;
     v1->func_v2(3);
     func_02006de4(&a0->mUnk_50, 0, 0, -0xf8fffd00, 0x1e, 4, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
@@ -112,22 +107,20 @@ void UnkStruct_0201c520::func_0201c65c(s32 a1, s32 a2, s32 a3) {
     v1->func_v2(1);
     func_02006de4(a0, 0, 0, (v4 << 3) + 0x7000300, 9, 2, 8, 0xc0, v5 + 0x300, -1, 0, 0xe, 0x1000115, 0, 0);
     a0->mUnk_3d4 = 0;
-    func_0201d7e4((s32) a0);
+    a0->WindowInit();
     func_0201e4ec((s32) &a0->mUnk_8bc);
     if (a1 < 0) {
         return;
     }
-    a0->func_0201c9b0((s32) a1, (s32) a3);
+    a0->InitGraphics((s32) a1, (s32) a3);
 }
 
-extern u8 data_020a2e84[];
-
-void UnkStruct_0201c520::func_0201c9b0(s32 a1, s32 a2) {
+void UnkStruct_0201c520::InitGraphics(s32 a1, s32 a2) {
     s32 v1;
 
     mUnk_434 = a1;
     v1 = data_020aa2d4->mUnk_08;
-    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0xa2, (const char *) data_020a2e84);
+    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0xa2, __FUNCTION__);
     mUnk_3dc.mUnk_00 = mUnk_434;
     mUnk_3dc.func_0200a8b8(&mUnk_3dc.mUnk_04, 0x1902, 0);
     mUnk_3dc.func_0200a8b8(&mUnk_3dc.mUnk_20, 0x1904, 0);
@@ -139,7 +132,7 @@ void UnkStruct_0201c520::func_0201c9b0(s32 a1, s32 a2) {
     mUnk_3dc.func_0200a8e0();
     mUnk_3dc.func_0200a8f0();
     mUnk_3dc.func_0200a900();
-    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0xb3, (const char *) data_020a2e84);
+    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0xb3, __FUNCTION__);
     if (a2 != 0) {
         switch (mUnk_434) {
             case 0:
@@ -524,11 +517,6 @@ void UnkStruct_0201c520::func_0201d718() {
     func_020089e4(&mUnk_98[2]);
 }
 
-u8 data_020a2e78[11] = "WindowInit";
-u8 data_020a2eb4[16] = "LoadYesNoButton";
-u8 data_020a2ec4[18] = "LoadReleaseButton";
-u8 data_020a2e94[15] = "WindowCharInit";
-
 void UnkStruct_0201c520::func_0201d73c(s32 a1) {
     func_020089f0(&mUnk_98[0], a1);
     func_020089f0(&mUnk_98[1], a1);
@@ -553,58 +541,52 @@ void UnkStruct_0201c520::func_0201d7c0() {
     func_02008a34(&mUnk_98[2]);
 }
 
-extern u8 data_020a2e78[];
-
-void func_0201d7e4(s32 obj) {
-    UnkStruct_0201c520 *a0 = (UnkStruct_0201c520 *) obj;
+void UnkStruct_0201c520::WindowInit() {
     s32 v1;
     struct UnkStruct_0200ab40 *v2;
     s32 v4;
     struct UnkStruct_0200ab40 *v5;
 
-    func_0201d94c((s32) a0);
+    WindowCharInit();
     v1 = data_020aa2d4->mUnk_08;
-    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x34c, (const char *) data_020a2e78);
-    func_0200b0dc(&a0->mUnk_438.mUnk_38, 0x1000167);
-    func_0200b0dc(&a0->mUnk_438.mUnk_54, 0x1000168);
+    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x34c, __FUNCTION__);
+    func_0200b0dc(&mUnk_438.mUnk_38, 0x1000167);
+    func_0200b0dc(&mUnk_438.mUnk_54, 0x1000168);
     DC_StoreAll();
-    v2 = &a0->mUnk_438;
-    a0->mUnk_4b0.mUnk_00 = v2;
+    v2 = &mUnk_438;
+    mUnk_4b0.mUnk_00 = v2;
     for (v4 = 0; v4 < 4; v4++) {
-        a0->mUnk_540[v4].mUnk_00 = v2;
+        mUnk_540[v4].mUnk_00 = v2;
     }
-    func_02007b9c(&a0->mUnk_98[0], a0->mUnk_540, a0->mUnk_760);
-    func_02007b9c(&a0->mUnk_98[1], a0->mUnk_540, a0->mUnk_760);
-    func_02007b9c(&a0->mUnk_98[2], a0->mUnk_540, a0->mUnk_760);
-    v5 = &a0->mUnk_438;
-    a0->mUnk_780[0].mUnk_00 = v5;
-    a0->mUnk_780[1].mUnk_00 = v5;
+    func_02007b9c(&mUnk_98[0], mUnk_540, mUnk_760);
+    func_02007b9c(&mUnk_98[1], mUnk_540, mUnk_760);
+    func_02007b9c(&mUnk_98[2], mUnk_540, mUnk_760);
+    v5 = &mUnk_438;
+    mUnk_780[0].mUnk_00 = v5;
+    mUnk_780[1].mUnk_00 = v5;
     data_020aa770.func_0200910c(0x100010b);
     data_020aa770.func_0200910c(0x100010c);
     data_020aa770.func_0200910c(0x100010a);
     data_020aa770.func_0200910c(0x100010d);
     data_020aa770.func_0200910c(0x1000108);
     data_020aa770.func_0200910c(0x1000107);
-    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0x36b, (const char *) data_020a2e78);
-    a0->mUnk_13b0 = 0;
+    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0x36b, __FUNCTION__);
+    mUnk_13b0 = 0;
 }
 
-extern u8 data_020a2e94[];
-
-void func_0201d94c(s32 obj) {
-    UnkStruct_0201c520 *a0 = (UnkStruct_0201c520 *) obj;
+void UnkStruct_0201c520::WindowCharInit() {
     s32 v1;
 
     v1 = data_020aa2d4->mUnk_08;
-    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x37a, (const char *) data_020a2e94);
-    func_0200b0dc(&a0->mUnk_438.mUnk_00, 0x1000165);
-    func_0200b0dc(&a0->mUnk_438.mUnk_1c, 0x1000166);
+    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x37a, __FUNCTION__);
+    func_0200b0dc(&mUnk_438.mUnk_00, 0x1000165);
+    func_0200b0dc(&mUnk_438.mUnk_1c, 0x1000166);
     DC_StoreAll();
-    func_0200ac1c(&a0->mUnk_438, 0, 0, 0, 0);
-    func_0200aca8(&a0->mUnk_438, 0, 0, 0, 0x60);
-    func_0200abe0(&a0->mUnk_438);
-    func_0200abec((s32) &a0->mUnk_438);
-    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0x38a, (const char *) data_020a2e94);
+    func_0200ac1c(&mUnk_438, 0, 0, 0, 0);
+    func_0200aca8(&mUnk_438, 0, 0, 0, 0x60);
+    func_0200abe0(&mUnk_438);
+    func_0200abec((s32) &mUnk_438);
+    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0x38a, __FUNCTION__);
 }
 
 void func_0201da34(s32 obj) {
@@ -808,79 +790,10 @@ void UnkStruct_0201c520::func_0201df70() {
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 8, 1, 0x1d, 2);
             break;
     }
-    func_0201d94c((s32) this);
+    WindowCharInit();
 }
 
-extern u8 data_020a2eb4[];
-
-void func_0201e030(s32 obj) {
-    UnkStruct_0201c520 *a0 = (UnkStruct_0201c520 *) obj;
-    s32 v1;
-    struct UnkStruct_0200ab40 *v2;
-    s32 v3;
-
-    func_0200abfc(obj + 0x438);
-    func_0200ac0c(obj + 0x438);
-    v1 = data_020aa2d4->mUnk_08;
-    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x4a8, (const char *) data_020a2eb4);
-    func_0200b0dc(&a0->mUnk_438.mUnk_00, 0x1000165);
-    func_0200b0dc(&a0->mUnk_438.mUnk_1c, 0x1000166);
-    DC_StoreAll();
-    func_0200ac1c(&a0->mUnk_438, 0, 0, 0, 0);
-    func_0200aca8(&a0->mUnk_438, 0, 0, 0, 0x60);
-    func_0200abe0(&a0->mUnk_438);
-    func_0200abec(obj + 0x438);
-    func_0200b0dc(&a0->mUnk_438.mUnk_38, 0x1000167);
-    func_0200b0dc(&a0->mUnk_438.mUnk_54, 0x1000168);
-    v2 = &a0->mUnk_438;
-    a0->mUnk_4b0.mUnk_00 = v2;
-    for (v3 = 0; v3 < 4; v3++) {
-        a0->mUnk_540[v3].mUnk_00 = v2;
-    }
-    a0->mUnk_780[0].mUnk_00 = v2;
-    a0->mUnk_780[1].mUnk_00 = v2;
-    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0x4c5, (const char *) data_020a2eb4);
-    a0->mUnk_13b0 = 0;
-}
-
-extern u8 data_020a2ec4[];
-
-void func_0201e190(u8 *raw) {
-    s32 obj = (s32) raw;
-    UnkStruct_0201c520 *a0 = (UnkStruct_0201c520 *) obj;
-    s32 v1;
-    struct UnkStruct_0200ab40 *v2;
-    s32 v3;
-
-    func_0200abfc(obj + 0x438);
-    func_0200ac0c(obj + 0x438);
-    v1 = data_020aa2d4->mUnk_08;
-    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x4d6, (const char *) data_020a2ec4);
-    func_0200b0dc(&a0->mUnk_438.mUnk_00, 0x1000169);
-    func_0200b0dc(&a0->mUnk_438.mUnk_1c, 0x100016a);
-    DC_StoreAll();
-    func_0200ac1c(&a0->mUnk_438, 0, 0, 0, 0);
-    func_0200aca8(&a0->mUnk_438, 0, 0, 0, 0x60);
-    func_0200abe0(&a0->mUnk_438);
-    func_0200abec(obj + 0x438);
-    func_0200b0dc(&a0->mUnk_438.mUnk_38, 0x100016b);
-    func_0200b0dc(&a0->mUnk_438.mUnk_54, 0x100016c);
-    v2 = &a0->mUnk_438;
-    a0->mUnk_4b0.mUnk_00 = v2;
-    for (v3 = 0; v3 < 4; v3++) {
-        a0->mUnk_540[v3].mUnk_00 = v2;
-    }
-    a0->mUnk_780[0].mUnk_00 = v2;
-    a0->mUnk_780[1].mUnk_00 = v2;
-    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0x4f2, (const char *) data_020a2ec4);
-    a0->mUnk_13b0 = 1;
-}
-
-extern u8 data_020a2ea4[];
-
-u8 data_020a2ea4[15] = "LoadSaveButton";
-
-void UnkStruct_0201c520::func_0201e2f0() {
+void UnkStruct_0201c520::LoadYesNoButton() {
     s32 v1 __attribute__((aligned(4)));
     struct UnkStruct_0200ab40 *v2;
     s32 v3;
@@ -889,7 +802,75 @@ void UnkStruct_0201c520::func_0201e2f0() {
     func_0200abfc((s32) &mUnk_438);
     func_0200ac0c((s32) &mUnk_438);
     v1 = data_020aa2d4->mUnk_08;
-    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x503, (const char *) data_020a2ea4);
+    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x4a8, __FUNCTION__);
+    func_0200b0dc(&mUnk_438.mUnk_00, 0x1000165);
+    func_0200b0dc(&mUnk_438.mUnk_1c, 0x1000166);
+    DC_StoreAll();
+    func_0200ac1c(&mUnk_438, 0, 0, 0, 0);
+    func_0200aca8(&mUnk_438, 0, 0, 0, 0x60);
+    func_0200abe0(&mUnk_438);
+    func_0200abec((s32) &mUnk_438);
+    func_0200b0dc(&mUnk_438.mUnk_38, 0x1000167);
+    func_0200b0dc(&mUnk_438.mUnk_54, 0x1000168);
+    v2 = &mUnk_438;
+    mUnk_4b0.mUnk_00 = v2;
+    v3 = 0;
+    v4 = this;
+    do {
+        v3++;
+        v4->mUnk_540[0].mUnk_00 = v2;
+        v4 = (UnkStruct_0201c520 *) ((struct CG2DCell *) v4 + 1);
+    } while (v3 < 4);
+    mUnk_780[0].mUnk_00 = v2;
+    mUnk_780[1].mUnk_00 = v2;
+    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0x4c5, __FUNCTION__);
+    mUnk_13b0 = 0;
+}
+
+void UnkStruct_0201c520::LoadReleaseButton() {
+    s32 v1 __attribute__((aligned(4)));
+    struct UnkStruct_0200ab40 *v2;
+    s32 v3;
+    UnkStruct_0201c520 *v4;
+
+    func_0200abfc((s32) &mUnk_438);
+    func_0200ac0c((s32) &mUnk_438);
+    v1 = data_020aa2d4->mUnk_08;
+    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x4d6, __FUNCTION__);
+    func_0200b0dc(&mUnk_438.mUnk_00, 0x1000169);
+    func_0200b0dc(&mUnk_438.mUnk_1c, 0x100016a);
+    DC_StoreAll();
+    func_0200ac1c(&mUnk_438, 0, 0, 0, 0);
+    func_0200aca8(&mUnk_438, 0, 0, 0, 0x60);
+    func_0200abe0(&mUnk_438);
+    func_0200abec((s32) &mUnk_438);
+    func_0200b0dc(&mUnk_438.mUnk_38, 0x100016b);
+    func_0200b0dc(&mUnk_438.mUnk_54, 0x100016c);
+    v2 = &mUnk_438;
+    mUnk_4b0.mUnk_00 = v2;
+    v3 = 0;
+    v4 = this;
+    do {
+        v3++;
+        v4->mUnk_540[0].mUnk_00 = v2;
+        v4 = (UnkStruct_0201c520 *) ((struct CG2DCell *) v4 + 1);
+    } while (v3 < 4);
+    mUnk_780[0].mUnk_00 = v2;
+    mUnk_780[1].mUnk_00 = v2;
+    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0x4f2, __FUNCTION__);
+    mUnk_13b0 = 1;
+}
+
+void UnkStruct_0201c520::LoadSaveButton() {
+    s32 v1 __attribute__((aligned(4)));
+    struct UnkStruct_0200ab40 *v2;
+    s32 v3;
+    UnkStruct_0201c520 *v4;
+
+    func_0200abfc((s32) &mUnk_438);
+    func_0200ac0c((s32) &mUnk_438);
+    v1 = data_020aa2d4->mUnk_08;
+    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x503, __FUNCTION__);
     func_0200b0dc(&mUnk_438, 0x1905);
     func_0200b0dc(&mUnk_438.mUnk_1c, 0x1906);
     DC_StoreAll();
@@ -910,6 +891,6 @@ void UnkStruct_0201c520::func_0201e2f0() {
     } while (v3 < 4);
     mUnk_780[0].mUnk_00 = v2;
     mUnk_780[1].mUnk_00 = v2;
-    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0x520, (const char *) data_020a2ea4);
+    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0x520, __FUNCTION__);
     mUnk_13b0 = 1;
 }

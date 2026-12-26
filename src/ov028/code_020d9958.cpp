@@ -60,7 +60,7 @@ void CDemoContinueState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     v1 = &a1->mUnk_120;
     v1->mUnk_44 = v1->mUnk_2c = 0;
     func_ov028_020d2c7c(v1, 0, 0, 0, 0x10000);
-    data_020b4da4.func_0201c65c(3, 0, 1);
+    data_020b4da4.Init(3, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
     a1->mUnk_16c = (a1->mUnk_16c | 2) & ~5;
     a1->mUnk_1c8 = a1->mUnk_1c8 | 0x30;

@@ -91,7 +91,7 @@ void CDemoErrorState::func_v0(Unkov028_020d8fd8Z *param_1) {
     a1->mUnk_1c8 = a1->mUnk_1c8 & ~4;
     func_ov028_020d2854((Unkov028_020d2854 *) a1, 0x100010e);
     func_ov028_020d2854((Unkov028_020d2854 *) a1, 0x10000e8);
-    data_020b4da4.func_0201c65c(3, 0, 1);
+    data_020b4da4.Init(3, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
     s32 v1 = 0;
     *(vu16 *) 0x5000000 = v1;

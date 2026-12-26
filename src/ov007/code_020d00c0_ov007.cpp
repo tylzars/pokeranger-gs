@@ -225,7 +225,7 @@ void CSignScene::LoadResource() {
     mUnk_5a68 = mUnk_5a60;
     mUnk_5a6c = 0;
     func_ov007_020d1dd8();
-    data_020b4da4.func_0201c65c(1, 1, 0);
+    data_020b4da4.Init(1, 1, 0);
     s32 c = data_020bd32c.func_0205c3a4(0xe);
     s32 d = (s32) mUnk_04;
     if (data_020bd32c.func_0205c3a4(0x1f) == 0) {

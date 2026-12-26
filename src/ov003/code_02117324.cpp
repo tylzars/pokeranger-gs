@@ -367,7 +367,7 @@ void CSkyGameScene::LoadResource() {
     mUnk_14 = &data_ov003_02123158;
     mUnk_10 = (CSkyState *) mUnk_14->func_v6(5);
     mUnk_14->mUnk_e40 = 5;
-    data_020b4da4.func_0201c65c(2, 0, 1);
+    data_020b4da4.Init(2, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 5, 0xb, 0x1d, 2);
     func_ov003_02117cb4();
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;

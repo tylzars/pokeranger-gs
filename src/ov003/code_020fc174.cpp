@@ -51,10 +51,9 @@
 #include "main/code_02003060.h"
 #include "main/code_020596a0.h"
 
-u8 data_ov003_0211c504[9] = "ProcMain";
 u8 data_ov003_0211c558[29] = "CaptureCheckReleaseState.cpp";
 
-static inline UnkStruct_020fc174 *func_ov003_020fc174_inline() {
+static inline UnkStruct_020fc174 *ProcMain_inline() {
     for (s32 i = 0; i < 4; i++) {
         UnkStruct_020fc174 *a = ((UnkStruct_020fc174 **) data_ov003_0211e230)[i];
 
@@ -65,13 +64,13 @@ static inline UnkStruct_020fc174 *func_ov003_020fc174_inline() {
     return NULL;
 }
 
-s32 CCaptureCheckReleaseState::func_ov003_020fc174(Unkov003_020fc174B *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
+s32 CCaptureCheckReleaseState::ProcMain(Unkov003_020fc174B *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
     UnkStruct_020fc174 *a;
     BOOL b;
     struct Unkov003_020d1d38T *c;
 
     gGameData.func_02001d9c();
-    a = func_ov003_020fc174_inline();
+    a = ProcMain_inline();
     switch (mUnk_16) {
         case 0:
             if (a1->mUnk_08->mUnk_10 == 0) {
@@ -86,10 +85,9 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc174(Unkov003_020fc174B *a1, s32 a
                 data_020b617c.func_02021d6c(0x87);
                 ((CPlayerGauge *) data_020bd31c)->func_0205a3a4(2);
                 func_0201da34((s32) &data_020b4da4);
-                data_020b4da4.func_0201c65c(1, 0, 1);
-                func_0201e190((u8 *) &data_020b4da4);
-                data_020aa2d4->func_02002960(1, "CaptureCheckReleaseState.cpp", 0xee,
-                                             (const char *) data_ov003_0211c504);
+                data_020b4da4.Init(1, 0, 1);
+                data_020b4da4.LoadReleaseButton();
+                data_020aa2d4->func_02002960(1, "CaptureCheckReleaseState.cpp", 0xee, __FUNCTION__);
                 mUnk_08 = data_020aa770.func_0200910c(0x10000e9);
                 mUnk_0c = data_020aa770.func_0200910c(0x100010e);
                 mUnk_10 = 0;
@@ -134,7 +132,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc174(Unkov003_020fc174B *a1, s32 a
             break;
         case 4:
             if (++mUnk_10 == 10) {
-                func_0201e030((s32) &data_020b4da4);
+                data_020b4da4.LoadYesNoButton();
             }
             if (mUnk_10 == 20) {
                 data_020b4da4.func_0201cccc(0x10000e9, 0x25, 0, 1, 0, 0, 1, 0);
@@ -181,7 +179,6 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc174(Unkov003_020fc174B *a1, s32 a
     return 0;
 }
 
-extern u8 data_ov003_0211c504[];
 extern u8 data_ov003_0211c558[];
 s32 func_02021c8c(...);
 s32 func_02021d6c(...);

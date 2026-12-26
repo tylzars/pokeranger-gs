@@ -166,7 +166,7 @@ void CStylerCustomScene::InitGraphics() {
     func_020094f8(6, 2);
     func_020094f8(7, 3);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1d00;
-    data_020b4da4.func_0201c65c(0, 1, 1);
+    data_020b4da4.Init(0, 1, 1);
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
     data_020aa2d4->func_02002960(v1, "StylerCustomScene.cpp", 0xf5, __FUNCTION__);

@@ -498,7 +498,7 @@ s32 CCaptureResultState::func_ov003_020fb218(CCaptureContext *a1, s32 a2, CCaptu
         case 1:
             mUnk_06 = mUnk_06 + 1;
             if (mUnk_06 == 0xa) {
-                data_020b4da4.func_0201c65c(1, 0, 1);
+                data_020b4da4.Init(1, 0, 1);
                 ((CBinaryFileLoadManage *) ((*(Unk020aa2d4_7 **) &data_020aa2d4)))
                     ->func_02002960(1, (const char *) data_ov003_0211c47c, 0xdd, (const char *) data_ov003_0211c42c);
                 data_020b4da4.func_0201df04(0, a1->mUnk_89);

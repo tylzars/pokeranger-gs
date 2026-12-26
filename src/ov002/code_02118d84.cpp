@@ -106,12 +106,12 @@ void func_ov002_02118f18(void) {
 }
 
 s32 func_ov002_02118f2c(void) {
-    (&data_020b4da4)->func_0201e2f0();
+    (&data_020b4da4)->LoadSaveButton();
     return 0;
 }
 
 s32 func_ov002_02118f44(void) {
-    func_0201e030((s32) &data_020b4da4);
+    data_020b4da4.LoadYesNoButton();
     return 0;
 }
 

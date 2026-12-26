@@ -68,7 +68,6 @@
 #include "main/code_0204123c.h"
 #include "main/code_02041f08.h"
 
-u8 data_ov003_0211da08[19] = "LoadCapturePokemon";
 u8 data_ov003_0211da4c[216] = {
     0xe2, 0x18, 0, 0, 0xff, 0,    0,    0,    0x45, 0, 0, 0, 0xdf, 0x18, 0, 0, 0xff, 0,    0,    0,    0x45, 0, 0, 0,
     0xd9, 0x18, 0, 0, 0xff, 0,    0,    0,    0x45, 0, 0, 0, 0xdc, 0x18, 0, 0, 1,    0,    0,    0,    0x45, 0, 0, 0,
@@ -214,10 +213,9 @@ void func_ov003_02117248(CCaptureContext *a0) {
     func_ov003_020d3724(a0, 0);
 }
 
-extern u8 data_ov003_0211da08[];
 extern u8 data_ov003_0211db84[];
 
-void func_ov003_02117258(CSkyCaptureContext *a0) {
+void LoadCapturePokemon(CSkyCaptureContext *a0) {
     u8 *ge4dc;
     CBinaryFileLoadManage *v1;
     s32 v2;
@@ -225,12 +223,11 @@ void func_ov003_02117258(CSkyCaptureContext *a0) {
 
     v1 = data_020aa2d4;
     v2 = v1->mUnk_08;
-    ((CBinaryFileLoadManage *) v1)
-        ->func_02002960(1, "SkyCaptureContext.cpp", 0x11a, (const char *) data_ov003_0211da08);
+    ((CBinaryFileLoadManage *) v1)->func_02002960(1, "SkyCaptureContext.cpp", 0x11a, __FUNCTION__);
     ge4dc = (u8 *) &data_ov003_0211e4dc;
     for (v3 = 0; v3 < a0->mUnk_204; v3++) {
         func_0200e9cc(ge4dc, a0->mUnk_208[v3].mUnk_00, a0->mUnk_208[v3].mUnk_04, a0->mUnk_208[v3].mUnk_08, 0, 0, 0, 0,
                       0, 0);
     }
-    data_020aa2d4->func_02002960(v2, "SkyCaptureContext.cpp", 0x123, (const char *) data_ov003_0211da08);
+    data_020aa2d4->func_02002960(v2, "SkyCaptureContext.cpp", 0x123, __FUNCTION__);
 }

@@ -413,7 +413,7 @@ void CSignMemoInputState::func_v0(struct Unkov030_020d05e0 *a1) {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x318 | 0x400;
-    data_020b4da4.func_0201c65c(3, 0, 1);
+    data_020b4da4.Init(3, 0, 1);
     mUnk_08 = 0;
     mUnk_30 = 0;
     mUnk_38 = 0;

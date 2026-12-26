@@ -510,7 +510,7 @@ s32 func_ov003_021054a8(void) {
 }
 
 s32 func_ov003_021054c0(s32 *a0) {
-    data_020b6468.func_02026ee0(*a0, 0);
+    data_020b6468.SetupEffectTexture(*a0, 0);
     return 0;
 }
 

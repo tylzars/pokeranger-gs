@@ -137,7 +137,7 @@ void CReleaseScene::InitGraphics() {
     *(vu16 *) 0x400000a = *(vu16 *) 0x400000a & ~3;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
     func_0200ce64((struct Unk0200ce64 *) &data_020ab4a0);
-    data_020b4da4.func_0201c65c(1, 1, 1);
+    data_020b4da4.Init(1, 1, 1);
     data_020aa7a0.func_02009db0();
     func_0205f6dc((s32) &mUnk_23ec);
 }

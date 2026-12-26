@@ -69,7 +69,7 @@ void CDemoMenuState::func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2) {
         case 6:
             if (data_020b61b0.func_02022664(0) == 0) {
                 func_ov028_020dba64((struct Unkov028_020db9d8_3 *) &mUnk_0c);
-                data_020b4da4.func_0201c65c(3, 0, 1);
+                data_020b4da4.Init(3, 0, 1);
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
                 data_020b4da4.func_0201cccc(0x10000e8, 0x14, 0, 1, 0, 1, 1, 0);
                 mUnk_2dc = 1;

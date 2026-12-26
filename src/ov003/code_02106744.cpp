@@ -135,7 +135,7 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
             table->mUnk_0c = 6;
         }
     }
-    func_ov003_02117258(a->mUnk_23b0);
+    LoadCapturePokemon(a->mUnk_23b0);
     for (u32 m = 0; m < 2; m++) {
         mUnk_270[m] = 0;
     }

@@ -62,4 +62,4 @@ s32 func_ov002_0211c870(struct Unkov002_0211c870 *a0);
 s32 func_ov002_0211c93c(struct Unkov002_0211c870 *a0);
 s32 func_ov002_0211c998(s32 *a0);
 s32 func_ov002_0211ca34(struct Unkov002_0211ca34 *a0);
-void func_ov002_0211cb88(s32 *a0);
+void _syscall_debug_message_load(s32 *a0);

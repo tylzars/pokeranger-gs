@@ -284,7 +284,7 @@ void CCommuField::LoadResource() {
         ((CCommuContext *) data_ov002_021260e0)->func_ov002_0210ea5c(b.mUnk_54, data_ov002_0212c268, (s32) mUnk_20);
     b.mUnk_40 = data_ov002_0212c268;
     b.mUnk_48 = q->mUnk_02 + 0x20000000;
-    func_ov002_020d2f70((s32) &b, 1);
+    InitData((s32) &b, 1);
 
     struct Unk0204b8b8 *r = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20);
     data_020b617c.func_02021968(r->mUnk_00);

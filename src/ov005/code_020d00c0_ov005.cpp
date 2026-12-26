@@ -40,12 +40,11 @@ void CCommuAreaChangeScene::LoadResource() {}
 void CCommuAreaChangeScene::ReleaseResource() {}
 
 s32 CCommuAreaChangeScene::func_v2() {
-    func_ov005_020d0154();
+    FieldInit();
 }
 
 void CCommuAreaChangeScene::func_v3() {}
 
-u8 data_ov005_020d0fa0[10] = "FieldInit";
 static struct Unkov005_020d1040 data_ov005_020d1040[32];
 static s8 data_ov005_020d11c0[10][48];
 static struct Unkov005_020d13a0 data_ov005_020d13a0;
@@ -64,11 +63,11 @@ struct Unkov005_020d0154Y {
 };
 
 struct Unkov005_020d0154X {
-    BOOL func_ov005_020d0154_inline(s32 a) {
+    BOOL FieldInit_inline(s32 a) {
         return mUnk_08 != NULL && a < mUnk_04;
     }
-    struct Unkov005_020d0154Y *func_ov005_020d0154_inline2(s32 a) {
-        return func_ov005_020d0154_inline(a) ? &mUnk_08[a] : NULL;
+    struct Unkov005_020d0154Y *FieldInit_inline2(s32 a) {
+        return FieldInit_inline(a) ? &mUnk_08[a] : NULL;
     }
 
     /* 0 */ s32 mUnk_00;
@@ -81,19 +80,19 @@ struct Unkov005_020d0154V {
     /* 2 */ u16 mUnk_02;
 };
 
-static inline struct Unk020422a4C *func_ov005_020d0154_inline4(s32 a) {
+static inline struct Unk020422a4C *FieldInit_inline4(s32 a) {
     struct Unk020422a4C *v1 = data_020b874c.mUnk_9bc[a / 3].mUnk_14;
 
     return &v1[a % 3];
 }
 
-static inline s32 *func_ov005_020d0154_inline5(s32 a) {
+static inline s32 *FieldInit_inline5(s32 a) {
     s32 *v1 = data_020b874c.mUnk_9bc[a / 3].mUnk_08;
 
     return &v1[a % 3];
 }
 
-static inline s32 func_ov005_020d0154_inline3(u16 a, u16 b) {
+static inline s32 FieldInit_inline3(u16 a, u16 b) {
     s32 ret = 0;
     if (a != 0) {
         ret = 1;
@@ -104,7 +103,7 @@ static inline s32 func_ov005_020d0154_inline3(u16 a, u16 b) {
 }
 
 // non-matching: sched
-s32 CCommuAreaChangeScene::func_ov005_020d0154() {
+s32 CCommuAreaChangeScene::FieldInit() {
     UnkStruct_020422a4 *v1 = data_020b99f8;
     s32 i;
     s32 v3 = v1->vfunc_74();
@@ -188,7 +187,7 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
                     ((CCommuAreaChangeScene *) this)->func_ov005_020d0f64(data_ov005_020d13a0.mUnk_bc, i);
             }
             mUnk_20 = data_020aa2d4->mUnk_08;
-            data_020aa2d4->func_02002960(1, "CommuAreaChangeScene.cpp", 0x125, (const char *) data_ov005_020d0fa0);
+            data_020aa2d4->func_02002960(1, "CommuAreaChangeScene.cpp", 0x125, __FUNCTION__);
             data_ov005_020d13a0.mUnk_b4 = 0;
             mUnk_14 = 0;
             mUnk_1c = 0;
@@ -219,7 +218,7 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
                 struct Unkov005_020d0154X *p = (struct Unkov005_020d0154X *) func_0203fdd8(file, 1);
                 if (p != NULL) {
                     for (s32 i = 0; i < p->mUnk_04; i++) {
-                        struct Unkov005_020d0154Y *e = p->func_ov005_020d0154_inline2(i);
+                        struct Unkov005_020d0154Y *e = p->FieldInit_inline2(i);
                         struct Unk020422a4C *f = &data_ov005_020d13a0.mUnk_148[data_ov005_020d13a0.mUnk_b4];
                         s32 kind;
 
@@ -232,7 +231,7 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
                         f->mUnk_08 = e->mUnk_00;
                         f->mUnk_0a = e->mUnk_02;
                         data_ov005_020d13a0.mUnk_c8[data_ov005_020d13a0.mUnk_b4] = e->mUnk_06;
-                        kind = func_ov005_020d0154_inline3(e->mUnk_1a, e->mUnk_1c);
+                        kind = FieldInit_inline3(e->mUnk_1a, e->mUnk_1c);
                         f->mUnk_04 = (u16) ((kind << 14) & 0xc000) | (u16) (f->mUnk_04 & 0x3fff);
                         if (e->mUnk_05 != 0) {
                             data_ov005_020d13a0.mUnk_b8 |= 1 << data_ov005_020d13a0.mUnk_b4;
@@ -258,7 +257,7 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
                 if (q != NULL) {
                     v4->mUnk_0c[mUnk_14].mUnk_03 = q->mUnk_04;
                     for (k = 0; k < v4->mUnk_0c[mUnk_14].mUnk_03; k++) {
-                        struct Unkov005_020d0154Y *e = q->func_ov005_020d0154_inline2(k);
+                        struct Unkov005_020d0154Y *e = q->FieldInit_inline2(k);
                         struct Unk0205f2b4 *g = data_020bd3a4.func_0205f2b4(e->mUnk_06);
                         s8 n = -1;
 
@@ -345,13 +344,12 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
             party5 = v4->mUnk_01;
             s32 n;
 
-            data_020aa2d4->func_02002960(mUnk_20, "CommuAreaChangeScene.cpp", 0x224,
-                                         (const char *) data_ov005_020d0fa0);
+            data_020aa2d4->func_02002960(mUnk_20, "CommuAreaChangeScene.cpp", 0x224, __FUNCTION__);
             MIi_CpuCopyFast(&data_ov005_020d13a0, v4, 0xac);
             n = data_ov005_020d13a0.mUnk_b4;
             for (s32 i = 0; i < n; i++) {
-                struct Unk020422a4C *p = func_ov005_020d0154_inline4(i);
-                s32 *t = func_ov005_020d0154_inline5(i);
+                struct Unk020422a4C *p = FieldInit_inline4(i);
+                s32 *t = FieldInit_inline5(i);
 
                 *p = data_ov005_020d13a0.mUnk_148[i];
                 *t = data_ov005_020d13a0.mUnk_c8[i];

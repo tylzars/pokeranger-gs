@@ -267,7 +267,7 @@ void CFieldScene::LoadResource() {
     m->mUnk_5e = data_020bd32c.func_0205c3a4_inline()->mUnk_2f << 8;
     m->mUnk_48 = (m->mUnk_54 << 16) | 0x20000000;
     m->mUnk_4c = (m->mUnk_54 << 16) | 0x30000000;
-    func_ov002_020d2f70((s32) m, TRUE);
+    InitData((s32) m, TRUE);
 
     CFieldActorManage *n;
     CFieldActorManage *p;
@@ -344,105 +344,105 @@ void CFieldScene::LoadResource() {
 }
 
 Unk020c20cc data_ov002_02125860[296] = {
-    (Unk020c20cc) func_ov002_02118680, (Unk020c20cc) func_ov002_0211869c, (Unk020c20cc) func_ov002_021186bc,
-    (Unk020c20cc) func_ov002_021186e4, (Unk020c20cc) func_ov002_0211870c, (Unk020c20cc) func_ov002_0211874c,
-    (Unk020c20cc) func_ov002_0211879c, (Unk020c20cc) func_ov002_021187d0, (Unk020c20cc) func_ov002_02118800,
-    (Unk020c20cc) func_ov002_02118830, (Unk020c20cc) func_ov002_0211887c, (Unk020c20cc) func_ov002_021188d4,
-    (Unk020c20cc) func_ov002_02118914, (Unk020c20cc) func_ov002_0211894c, (Unk020c20cc) func_ov002_02118984,
-    (Unk020c20cc) func_ov002_0211899c, (Unk020c20cc) func_ov002_021189b8, (Unk020c20cc) func_ov002_021189d0,
-    (Unk020c20cc) func_ov002_021189e8, (Unk020c20cc) func_ov002_02118a04, (Unk020c20cc) func_ov002_02118a20,
-    (Unk020c20cc) func_ov002_02118a3c, (Unk020c20cc) func_ov002_02118a54, (Unk020c20cc) func_ov002_02118a70,
-    (Unk020c20cc) func_ov002_02118a8c, (Unk020c20cc) func_ov002_02118aa8, (Unk020c20cc) func_ov002_02118ac4,
-    (Unk020c20cc) func_ov002_02118ae0, (Unk020c20cc) func_ov002_02118afc, (Unk020c20cc) func_ov002_02118b18,
-    (Unk020c20cc) func_ov002_02118b34, (Unk020c20cc) func_ov002_02118b50, (Unk020c20cc) func_ov002_02118b6c,
-    (Unk020c20cc) func_ov002_02118b88, (Unk020c20cc) func_ov002_02118ba4, (Unk020c20cc) func_ov002_02118bbc,
-    (Unk020c20cc) func_ov002_02118be4, (Unk020c20cc) func_ov002_02118bec, (Unk020c20cc) func_ov002_02118bf4,
-    (Unk020c20cc) func_ov002_02118c0c, (Unk020c20cc) func_ov002_02118c28, (Unk020c20cc) func_ov002_02118c3c,
-    (Unk020c20cc) func_ov002_02118cac, (Unk020c20cc) func_ov002_02118cc8, (Unk020c20cc) func_ov002_02118d04,
-    (Unk020c20cc) func_ov002_02118d44, (Unk020c20cc) func_ov002_02118d84, (Unk020c20cc) func_ov002_02118de8,
-    (Unk020c20cc) func_ov002_02118dfc, (Unk020c20cc) func_ov002_02118e14, (Unk020c20cc) func_ov002_02118e48,
-    (Unk020c20cc) func_ov002_02118e64, (Unk020c20cc) func_ov002_02118e7c, (Unk020c20cc) func_ov002_02118e94,
-    (Unk020c20cc) func_ov002_02118eb0, (Unk020c20cc) func_ov002_02118ec8, (Unk020c20cc) func_ov002_02118ee4,
-    (Unk020c20cc) func_ov002_02118efc, (Unk020c20cc) func_ov002_02118f04, (Unk020c20cc) func_ov002_02118f18,
-    (Unk020c20cc) func_ov002_02118f2c, (Unk020c20cc) func_ov002_02118f44, (Unk020c20cc) func_ov002_02118f5c,
-    (Unk020c20cc) func_ov002_02118f74, (Unk020c20cc) func_ov002_02118f94, (Unk020c20cc) func_ov002_02118fac,
-    (Unk020c20cc) func_ov002_02118fcc, (Unk020c20cc) func_ov002_02118fe4, (Unk020c20cc) func_ov002_02119004,
-    (Unk020c20cc) func_ov002_0211901c, (Unk020c20cc) func_ov002_02119040, (Unk020c20cc) func_ov002_02119068,
-    (Unk020c20cc) func_ov002_02119094, (Unk020c20cc) func_ov002_021190b8, (Unk020c20cc) func_ov002_021190d4,
-    (Unk020c20cc) func_ov002_021190ec, (Unk020c20cc) func_ov002_02119108, (Unk020c20cc) func_ov002_02119120,
-    (Unk020c20cc) func_ov002_02119178, (Unk020c20cc) func_ov002_021191d4, (Unk020c20cc) func_ov002_0211922c,
-    (Unk020c20cc) func_ov002_02119284, (Unk020c20cc) func_ov002_021192b8, (Unk020c20cc) func_ov002_02119314,
-    (Unk020c20cc) func_ov002_02119350, (Unk020c20cc) func_ov002_02119384, (Unk020c20cc) func_ov002_021193b8,
-    (Unk020c20cc) func_ov002_021193ec, (Unk020c20cc) func_ov002_02119478, (Unk020c20cc) func_ov002_021194a4,
-    (Unk020c20cc) func_ov002_021194d0, (Unk020c20cc) func_ov002_02119520, (Unk020c20cc) func_ov002_02119568,
-    (Unk020c20cc) func_ov002_02119594, (Unk020c20cc) func_ov002_02119604, (Unk020c20cc) func_ov002_02119644,
-    (Unk020c20cc) func_ov002_02119688, (Unk020c20cc) func_ov002_021196b8, (Unk020c20cc) func_ov002_021196e4,
-    (Unk020c20cc) func_ov002_02119710, (Unk020c20cc) func_ov002_0211973c, (Unk020c20cc) func_ov002_0211976c,
-    (Unk020c20cc) func_ov002_02119794, (Unk020c20cc) func_ov002_02119814, (Unk020c20cc) func_ov002_02119898,
-    (Unk020c20cc) func_ov002_021198d4, (Unk020c20cc) func_ov002_021198f8, (Unk020c20cc) func_ov002_0211993c,
-    (Unk020c20cc) func_ov002_0211997c, (Unk020c20cc) func_ov002_021199bc, (Unk020c20cc) func_ov002_021199e0,
-    (Unk020c20cc) func_ov002_02119a50, (Unk020c20cc) func_ov002_02119ac4, (Unk020c20cc) func_ov002_02119afc,
-    (Unk020c20cc) func_ov002_02119b58, (Unk020c20cc) func_ov002_02119bb0, (Unk020c20cc) func_ov002_02119bec,
-    (Unk020c20cc) func_ov002_02119c7c, (Unk020c20cc) func_ov002_02119cb4, (Unk020c20cc) func_ov002_02119cdc,
-    (Unk020c20cc) func_ov002_02119ce4, (Unk020c20cc) func_ov002_02119d14, (Unk020c20cc) func_ov002_02119d38,
-    (Unk020c20cc) func_ov002_02119d74, (Unk020c20cc) func_ov002_02119dd0, (Unk020c20cc) func_ov002_02119dd8,
-    (Unk020c20cc) func_ov002_02119e28, (Unk020c20cc) func_ov002_02119e94, (Unk020c20cc) func_ov002_02119ec0,
-    (Unk020c20cc) func_ov002_02119f00, (Unk020c20cc) func_ov002_02119f40, (Unk020c20cc) func_ov002_02119fc0,
-    (Unk020c20cc) func_ov002_02119fec, (Unk020c20cc) func_ov002_0211a018, (Unk020c20cc) func_ov002_0211a060,
-    (Unk020c20cc) func_ov002_0211a09c, (Unk020c20cc) func_ov002_0211a0d8, (Unk020c20cc) func_ov002_0211a114,
-    (Unk020c20cc) func_ov002_0211a158, (Unk020c20cc) func_ov002_0211a178, (Unk020c20cc) func_ov002_0211a198,
-    (Unk020c20cc) func_ov002_0211a20c, (Unk020c20cc) func_ov002_0211a240, (Unk020c20cc) func_ov002_0211a268,
-    (Unk020c20cc) func_ov002_0211a294, (Unk020c20cc) func_ov002_0211a2b4, (Unk020c20cc) func_ov002_0211a2d4,
-    (Unk020c20cc) func_ov002_0211a2fc, (Unk020c20cc) func_ov002_0211a358, (Unk020c20cc) func_ov002_0211a378,
-    (Unk020c20cc) func_ov002_0211a398, (Unk020c20cc) func_ov002_0211a3c8, (Unk020c20cc) func_ov002_0211a42c,
-    (Unk020c20cc) func_ov002_0211a450, (Unk020c20cc) func_ov002_0211a468, (Unk020c20cc) func_ov002_0211a494,
-    (Unk020c20cc) func_ov002_0211a4c0, (Unk020c20cc) func_ov002_0211a4e0, (Unk020c20cc) func_ov002_0211a510,
-    (Unk020c20cc) func_ov002_0211a528, (Unk020c20cc) func_ov002_0211a53c, (Unk020c20cc) func_ov002_0211a554,
-    (Unk020c20cc) func_ov002_0211a56c, (Unk020c20cc) func_ov002_0211a584, (Unk020c20cc) func_ov002_0211a5a4,
-    (Unk020c20cc) func_ov002_0211a5c4, (Unk020c20cc) func_ov002_0211a5f4, (Unk020c20cc) func_ov002_0211a624,
-    (Unk020c20cc) func_ov002_0211a63c, (Unk020c20cc) func_ov002_0211a658, (Unk020c20cc) func_ov002_0211a670,
-    (Unk020c20cc) func_ov002_0211a688, (Unk020c20cc) func_ov002_0211a6a4, (Unk020c20cc) func_ov002_0211a6bc,
-    (Unk020c20cc) func_ov002_0211a728, (Unk020c20cc) func_ov002_0211a7b8, (Unk020c20cc) func_ov002_0211a7c8,
-    (Unk020c20cc) func_ov002_0211a7e0, (Unk020c20cc) func_ov002_0211a7f8, (Unk020c20cc) func_ov002_0211a814,
-    (Unk020c20cc) func_ov002_0211a830, (Unk020c20cc) func_ov002_0211a84c, (Unk020c20cc) func_ov002_0211a860,
-    (Unk020c20cc) func_ov002_0211a878, (Unk020c20cc) func_ov002_0211a8c4, (Unk020c20cc) func_ov002_0211a928,
-    (Unk020c20cc) func_ov002_0211a944, (Unk020c20cc) func_ov002_0211a94c, (Unk020c20cc) func_ov002_0211a954,
-    (Unk020c20cc) func_ov002_0211a95c, (Unk020c20cc) func_ov002_0211a980, (Unk020c20cc) func_ov002_0211a988,
-    (Unk020c20cc) func_ov002_0211a9b4, (Unk020c20cc) func_ov002_0211aa04, (Unk020c20cc) func_ov002_0211aa30,
-    (Unk020c20cc) func_ov002_0211aa54, (Unk020c20cc) func_ov002_0211aa78, (Unk020c20cc) func_ov002_0211aadc,
-    (Unk020c20cc) func_ov002_0211aafc, (Unk020c20cc) func_ov002_0211ab24, (Unk020c20cc) func_ov002_0211ad20,
-    (Unk020c20cc) func_ov002_0211afcc, (Unk020c20cc) func_ov002_0211b0ac, (Unk020c20cc) func_ov002_0211b100,
-    (Unk020c20cc) func_ov002_0211b140, (Unk020c20cc) func_ov002_0211b17c, (Unk020c20cc) func_ov002_0211b184,
-    (Unk020c20cc) func_ov002_0211b18c, (Unk020c20cc) func_ov002_0211b1b4, (Unk020c20cc) func_ov002_0211b1cc,
-    (Unk020c20cc) func_ov002_0211b1e8, (Unk020c20cc) func_ov002_0211b22c, (Unk020c20cc) func_ov002_0211b290,
-    (Unk020c20cc) func_ov002_0211b2d4, (Unk020c20cc) func_ov002_0211b2ec, (Unk020c20cc) func_ov002_0211b310,
-    (Unk020c20cc) func_ov002_0211b32c, (Unk020c20cc) func_ov002_0211b390, (Unk020c20cc) func_ov002_0211b3f4,
-    (Unk020c20cc) func_ov002_0211b408, (Unk020c20cc) func_ov002_0211b41c, (Unk020c20cc) func_ov002_0211b464,
-    (Unk020c20cc) func_ov002_0211b4ac, (Unk020c20cc) func_ov002_0211b4e4, (Unk020c20cc) func_ov002_0211b534,
-    (Unk020c20cc) func_ov002_0211b574, (Unk020c20cc) func_ov002_0211b590, (Unk020c20cc) func_ov002_0211b618,
-    (Unk020c20cc) func_ov002_0211b670, (Unk020c20cc) func_ov002_0211b678, (Unk020c20cc) func_ov002_0211b700,
-    (Unk020c20cc) func_ov002_0211b778, (Unk020c20cc) func_ov002_0211b7f0, (Unk020c20cc) func_ov002_0211b850,
-    (Unk020c20cc) func_ov002_0211b88c, (Unk020c20cc) func_ov002_0211b954, (Unk020c20cc) func_ov002_0211ba40,
-    (Unk020c20cc) func_ov002_0211bb00, (Unk020c20cc) func_ov002_0211bb14, (Unk020c20cc) func_ov002_0211bc44,
-    (Unk020c20cc) func_ov002_0211bc4c, (Unk020c20cc) func_ov002_0211bc54, (Unk020c20cc) func_ov002_0211bc5c,
-    (Unk020c20cc) func_ov002_0211bc64, (Unk020c20cc) func_ov002_0211bc7c, (Unk020c20cc) func_ov002_0211bce4,
-    (Unk020c20cc) func_ov002_0211bd8c, (Unk020c20cc) func_ov002_0211bd94, (Unk020c20cc) func_ov002_0211bdb4,
-    (Unk020c20cc) func_ov002_0211be38, (Unk020c20cc) func_ov002_0211be40, (Unk020c20cc) func_ov002_0211be48,
-    (Unk020c20cc) func_ov002_0211be6c, (Unk020c20cc) func_ov002_0211be74, (Unk020c20cc) func_ov002_0211be7c,
-    (Unk020c20cc) func_ov002_0211bf00, (Unk020c20cc) func_ov002_0211bf7c, (Unk020c20cc) func_ov002_0211bfa0,
-    (Unk020c20cc) func_ov002_0211bfc4, (Unk020c20cc) func_ov002_0211bfe4, (Unk020c20cc) func_ov002_0211c11c,
-    (Unk020c20cc) func_ov002_0211c1ec, (Unk020c20cc) func_ov002_0211c20c, (Unk020c20cc) func_ov002_0211c270,
-    (Unk020c20cc) func_ov002_0211c290, (Unk020c20cc) func_ov002_0211c2b0, (Unk020c20cc) func_ov002_0211c31c,
-    (Unk020c20cc) func_ov002_0211c37c, (Unk020c20cc) func_ov002_0211c58c, (Unk020c20cc) func_ov002_0211c5cc,
-    (Unk020c20cc) func_ov002_0211c628, (Unk020c20cc) func_ov002_0211c600, (Unk020c20cc) func_ov002_0211c648,
-    (Unk020c20cc) func_ov002_0211c694, (Unk020c20cc) func_ov002_0211c6cc, (Unk020c20cc) func_ov002_0211c6ec,
-    (Unk020c20cc) func_ov002_0211c754, (Unk020c20cc) func_ov002_0211c7d4, (Unk020c20cc) func_ov002_0211c7ec,
-    (Unk020c20cc) func_ov002_0211c808, (Unk020c20cc) func_ov002_0211c870, (Unk020c20cc) func_ov002_0211c904,
-    (Unk020c20cc) func_ov002_0211c920, (Unk020c20cc) func_ov002_0211c93c, (Unk020c20cc) func_ov002_0211c998,
-    (Unk020c20cc) func_ov002_0211c9c8, (Unk020c20cc) func_ov002_0211c9f8, (Unk020c20cc) func_ov002_0211ca14,
-    (Unk020c20cc) func_ov002_0211ca34, (Unk020c20cc) func_ov002_0211caa0, (Unk020c20cc) func_ov002_0211cad8,
-    (Unk020c20cc) func_ov002_0211caf8, (Unk020c20cc) func_ov002_0211cb58, (Unk020c20cc) func_ov002_0211cb6c,
-    (Unk020c20cc) func_ov002_0211cb88, (Unk020c20cc) func_ov002_0211cc0c,
+    (Unk020c20cc) func_ov002_02118680,         (Unk020c20cc) func_ov002_0211869c, (Unk020c20cc) func_ov002_021186bc,
+    (Unk020c20cc) func_ov002_021186e4,         (Unk020c20cc) func_ov002_0211870c, (Unk020c20cc) func_ov002_0211874c,
+    (Unk020c20cc) func_ov002_0211879c,         (Unk020c20cc) func_ov002_021187d0, (Unk020c20cc) func_ov002_02118800,
+    (Unk020c20cc) func_ov002_02118830,         (Unk020c20cc) func_ov002_0211887c, (Unk020c20cc) func_ov002_021188d4,
+    (Unk020c20cc) func_ov002_02118914,         (Unk020c20cc) func_ov002_0211894c, (Unk020c20cc) func_ov002_02118984,
+    (Unk020c20cc) func_ov002_0211899c,         (Unk020c20cc) func_ov002_021189b8, (Unk020c20cc) func_ov002_021189d0,
+    (Unk020c20cc) func_ov002_021189e8,         (Unk020c20cc) func_ov002_02118a04, (Unk020c20cc) func_ov002_02118a20,
+    (Unk020c20cc) func_ov002_02118a3c,         (Unk020c20cc) func_ov002_02118a54, (Unk020c20cc) func_ov002_02118a70,
+    (Unk020c20cc) func_ov002_02118a8c,         (Unk020c20cc) func_ov002_02118aa8, (Unk020c20cc) func_ov002_02118ac4,
+    (Unk020c20cc) func_ov002_02118ae0,         (Unk020c20cc) func_ov002_02118afc, (Unk020c20cc) func_ov002_02118b18,
+    (Unk020c20cc) func_ov002_02118b34,         (Unk020c20cc) func_ov002_02118b50, (Unk020c20cc) func_ov002_02118b6c,
+    (Unk020c20cc) func_ov002_02118b88,         (Unk020c20cc) func_ov002_02118ba4, (Unk020c20cc) func_ov002_02118bbc,
+    (Unk020c20cc) func_ov002_02118be4,         (Unk020c20cc) func_ov002_02118bec, (Unk020c20cc) func_ov002_02118bf4,
+    (Unk020c20cc) func_ov002_02118c0c,         (Unk020c20cc) func_ov002_02118c28, (Unk020c20cc) func_ov002_02118c3c,
+    (Unk020c20cc) func_ov002_02118cac,         (Unk020c20cc) func_ov002_02118cc8, (Unk020c20cc) func_ov002_02118d04,
+    (Unk020c20cc) func_ov002_02118d44,         (Unk020c20cc) func_ov002_02118d84, (Unk020c20cc) func_ov002_02118de8,
+    (Unk020c20cc) func_ov002_02118dfc,         (Unk020c20cc) func_ov002_02118e14, (Unk020c20cc) func_ov002_02118e48,
+    (Unk020c20cc) func_ov002_02118e64,         (Unk020c20cc) func_ov002_02118e7c, (Unk020c20cc) func_ov002_02118e94,
+    (Unk020c20cc) func_ov002_02118eb0,         (Unk020c20cc) func_ov002_02118ec8, (Unk020c20cc) func_ov002_02118ee4,
+    (Unk020c20cc) func_ov002_02118efc,         (Unk020c20cc) func_ov002_02118f04, (Unk020c20cc) func_ov002_02118f18,
+    (Unk020c20cc) func_ov002_02118f2c,         (Unk020c20cc) func_ov002_02118f44, (Unk020c20cc) func_ov002_02118f5c,
+    (Unk020c20cc) func_ov002_02118f74,         (Unk020c20cc) func_ov002_02118f94, (Unk020c20cc) func_ov002_02118fac,
+    (Unk020c20cc) func_ov002_02118fcc,         (Unk020c20cc) func_ov002_02118fe4, (Unk020c20cc) func_ov002_02119004,
+    (Unk020c20cc) func_ov002_0211901c,         (Unk020c20cc) func_ov002_02119040, (Unk020c20cc) func_ov002_02119068,
+    (Unk020c20cc) func_ov002_02119094,         (Unk020c20cc) func_ov002_021190b8, (Unk020c20cc) func_ov002_021190d4,
+    (Unk020c20cc) func_ov002_021190ec,         (Unk020c20cc) func_ov002_02119108, (Unk020c20cc) func_ov002_02119120,
+    (Unk020c20cc) func_ov002_02119178,         (Unk020c20cc) func_ov002_021191d4, (Unk020c20cc) func_ov002_0211922c,
+    (Unk020c20cc) func_ov002_02119284,         (Unk020c20cc) func_ov002_021192b8, (Unk020c20cc) func_ov002_02119314,
+    (Unk020c20cc) func_ov002_02119350,         (Unk020c20cc) func_ov002_02119384, (Unk020c20cc) func_ov002_021193b8,
+    (Unk020c20cc) func_ov002_021193ec,         (Unk020c20cc) func_ov002_02119478, (Unk020c20cc) func_ov002_021194a4,
+    (Unk020c20cc) func_ov002_021194d0,         (Unk020c20cc) func_ov002_02119520, (Unk020c20cc) func_ov002_02119568,
+    (Unk020c20cc) func_ov002_02119594,         (Unk020c20cc) func_ov002_02119604, (Unk020c20cc) func_ov002_02119644,
+    (Unk020c20cc) func_ov002_02119688,         (Unk020c20cc) func_ov002_021196b8, (Unk020c20cc) func_ov002_021196e4,
+    (Unk020c20cc) func_ov002_02119710,         (Unk020c20cc) func_ov002_0211973c, (Unk020c20cc) func_ov002_0211976c,
+    (Unk020c20cc) func_ov002_02119794,         (Unk020c20cc) func_ov002_02119814, (Unk020c20cc) func_ov002_02119898,
+    (Unk020c20cc) func_ov002_021198d4,         (Unk020c20cc) func_ov002_021198f8, (Unk020c20cc) func_ov002_0211993c,
+    (Unk020c20cc) func_ov002_0211997c,         (Unk020c20cc) func_ov002_021199bc, (Unk020c20cc) func_ov002_021199e0,
+    (Unk020c20cc) func_ov002_02119a50,         (Unk020c20cc) func_ov002_02119ac4, (Unk020c20cc) func_ov002_02119afc,
+    (Unk020c20cc) func_ov002_02119b58,         (Unk020c20cc) func_ov002_02119bb0, (Unk020c20cc) func_ov002_02119bec,
+    (Unk020c20cc) func_ov002_02119c7c,         (Unk020c20cc) func_ov002_02119cb4, (Unk020c20cc) func_ov002_02119cdc,
+    (Unk020c20cc) func_ov002_02119ce4,         (Unk020c20cc) func_ov002_02119d14, (Unk020c20cc) func_ov002_02119d38,
+    (Unk020c20cc) func_ov002_02119d74,         (Unk020c20cc) func_ov002_02119dd0, (Unk020c20cc) func_ov002_02119dd8,
+    (Unk020c20cc) func_ov002_02119e28,         (Unk020c20cc) func_ov002_02119e94, (Unk020c20cc) func_ov002_02119ec0,
+    (Unk020c20cc) func_ov002_02119f00,         (Unk020c20cc) func_ov002_02119f40, (Unk020c20cc) func_ov002_02119fc0,
+    (Unk020c20cc) func_ov002_02119fec,         (Unk020c20cc) func_ov002_0211a018, (Unk020c20cc) func_ov002_0211a060,
+    (Unk020c20cc) func_ov002_0211a09c,         (Unk020c20cc) func_ov002_0211a0d8, (Unk020c20cc) func_ov002_0211a114,
+    (Unk020c20cc) func_ov002_0211a158,         (Unk020c20cc) func_ov002_0211a178, (Unk020c20cc) func_ov002_0211a198,
+    (Unk020c20cc) func_ov002_0211a20c,         (Unk020c20cc) func_ov002_0211a240, (Unk020c20cc) func_ov002_0211a268,
+    (Unk020c20cc) func_ov002_0211a294,         (Unk020c20cc) func_ov002_0211a2b4, (Unk020c20cc) func_ov002_0211a2d4,
+    (Unk020c20cc) func_ov002_0211a2fc,         (Unk020c20cc) func_ov002_0211a358, (Unk020c20cc) func_ov002_0211a378,
+    (Unk020c20cc) func_ov002_0211a398,         (Unk020c20cc) func_ov002_0211a3c8, (Unk020c20cc) func_ov002_0211a42c,
+    (Unk020c20cc) func_ov002_0211a450,         (Unk020c20cc) func_ov002_0211a468, (Unk020c20cc) func_ov002_0211a494,
+    (Unk020c20cc) func_ov002_0211a4c0,         (Unk020c20cc) func_ov002_0211a4e0, (Unk020c20cc) func_ov002_0211a510,
+    (Unk020c20cc) func_ov002_0211a528,         (Unk020c20cc) func_ov002_0211a53c, (Unk020c20cc) func_ov002_0211a554,
+    (Unk020c20cc) func_ov002_0211a56c,         (Unk020c20cc) func_ov002_0211a584, (Unk020c20cc) func_ov002_0211a5a4,
+    (Unk020c20cc) func_ov002_0211a5c4,         (Unk020c20cc) func_ov002_0211a5f4, (Unk020c20cc) func_ov002_0211a624,
+    (Unk020c20cc) func_ov002_0211a63c,         (Unk020c20cc) func_ov002_0211a658, (Unk020c20cc) func_ov002_0211a670,
+    (Unk020c20cc) func_ov002_0211a688,         (Unk020c20cc) func_ov002_0211a6a4, (Unk020c20cc) func_ov002_0211a6bc,
+    (Unk020c20cc) func_ov002_0211a728,         (Unk020c20cc) func_ov002_0211a7b8, (Unk020c20cc) func_ov002_0211a7c8,
+    (Unk020c20cc) func_ov002_0211a7e0,         (Unk020c20cc) func_ov002_0211a7f8, (Unk020c20cc) func_ov002_0211a814,
+    (Unk020c20cc) func_ov002_0211a830,         (Unk020c20cc) func_ov002_0211a84c, (Unk020c20cc) func_ov002_0211a860,
+    (Unk020c20cc) func_ov002_0211a878,         (Unk020c20cc) func_ov002_0211a8c4, (Unk020c20cc) func_ov002_0211a928,
+    (Unk020c20cc) func_ov002_0211a944,         (Unk020c20cc) func_ov002_0211a94c, (Unk020c20cc) func_ov002_0211a954,
+    (Unk020c20cc) func_ov002_0211a95c,         (Unk020c20cc) func_ov002_0211a980, (Unk020c20cc) func_ov002_0211a988,
+    (Unk020c20cc) func_ov002_0211a9b4,         (Unk020c20cc) func_ov002_0211aa04, (Unk020c20cc) func_ov002_0211aa30,
+    (Unk020c20cc) func_ov002_0211aa54,         (Unk020c20cc) func_ov002_0211aa78, (Unk020c20cc) func_ov002_0211aadc,
+    (Unk020c20cc) func_ov002_0211aafc,         (Unk020c20cc) func_ov002_0211ab24, (Unk020c20cc) func_ov002_0211ad20,
+    (Unk020c20cc) func_ov002_0211afcc,         (Unk020c20cc) func_ov002_0211b0ac, (Unk020c20cc) func_ov002_0211b100,
+    (Unk020c20cc) func_ov002_0211b140,         (Unk020c20cc) func_ov002_0211b17c, (Unk020c20cc) func_ov002_0211b184,
+    (Unk020c20cc) func_ov002_0211b18c,         (Unk020c20cc) func_ov002_0211b1b4, (Unk020c20cc) func_ov002_0211b1cc,
+    (Unk020c20cc) func_ov002_0211b1e8,         (Unk020c20cc) func_ov002_0211b22c, (Unk020c20cc) func_ov002_0211b290,
+    (Unk020c20cc) func_ov002_0211b2d4,         (Unk020c20cc) func_ov002_0211b2ec, (Unk020c20cc) func_ov002_0211b310,
+    (Unk020c20cc) func_ov002_0211b32c,         (Unk020c20cc) func_ov002_0211b390, (Unk020c20cc) func_ov002_0211b3f4,
+    (Unk020c20cc) func_ov002_0211b408,         (Unk020c20cc) func_ov002_0211b41c, (Unk020c20cc) func_ov002_0211b464,
+    (Unk020c20cc) func_ov002_0211b4ac,         (Unk020c20cc) func_ov002_0211b4e4, (Unk020c20cc) func_ov002_0211b534,
+    (Unk020c20cc) func_ov002_0211b574,         (Unk020c20cc) func_ov002_0211b590, (Unk020c20cc) func_ov002_0211b618,
+    (Unk020c20cc) func_ov002_0211b670,         (Unk020c20cc) func_ov002_0211b678, (Unk020c20cc) func_ov002_0211b700,
+    (Unk020c20cc) func_ov002_0211b778,         (Unk020c20cc) func_ov002_0211b7f0, (Unk020c20cc) func_ov002_0211b850,
+    (Unk020c20cc) func_ov002_0211b88c,         (Unk020c20cc) func_ov002_0211b954, (Unk020c20cc) func_ov002_0211ba40,
+    (Unk020c20cc) func_ov002_0211bb00,         (Unk020c20cc) func_ov002_0211bb14, (Unk020c20cc) func_ov002_0211bc44,
+    (Unk020c20cc) func_ov002_0211bc4c,         (Unk020c20cc) func_ov002_0211bc54, (Unk020c20cc) func_ov002_0211bc5c,
+    (Unk020c20cc) func_ov002_0211bc64,         (Unk020c20cc) func_ov002_0211bc7c, (Unk020c20cc) func_ov002_0211bce4,
+    (Unk020c20cc) func_ov002_0211bd8c,         (Unk020c20cc) func_ov002_0211bd94, (Unk020c20cc) func_ov002_0211bdb4,
+    (Unk020c20cc) func_ov002_0211be38,         (Unk020c20cc) func_ov002_0211be40, (Unk020c20cc) func_ov002_0211be48,
+    (Unk020c20cc) func_ov002_0211be6c,         (Unk020c20cc) func_ov002_0211be74, (Unk020c20cc) func_ov002_0211be7c,
+    (Unk020c20cc) func_ov002_0211bf00,         (Unk020c20cc) func_ov002_0211bf7c, (Unk020c20cc) func_ov002_0211bfa0,
+    (Unk020c20cc) func_ov002_0211bfc4,         (Unk020c20cc) func_ov002_0211bfe4, (Unk020c20cc) func_ov002_0211c11c,
+    (Unk020c20cc) func_ov002_0211c1ec,         (Unk020c20cc) func_ov002_0211c20c, (Unk020c20cc) func_ov002_0211c270,
+    (Unk020c20cc) func_ov002_0211c290,         (Unk020c20cc) func_ov002_0211c2b0, (Unk020c20cc) func_ov002_0211c31c,
+    (Unk020c20cc) func_ov002_0211c37c,         (Unk020c20cc) func_ov002_0211c58c, (Unk020c20cc) func_ov002_0211c5cc,
+    (Unk020c20cc) func_ov002_0211c628,         (Unk020c20cc) func_ov002_0211c600, (Unk020c20cc) func_ov002_0211c648,
+    (Unk020c20cc) func_ov002_0211c694,         (Unk020c20cc) func_ov002_0211c6cc, (Unk020c20cc) func_ov002_0211c6ec,
+    (Unk020c20cc) func_ov002_0211c754,         (Unk020c20cc) func_ov002_0211c7d4, (Unk020c20cc) func_ov002_0211c7ec,
+    (Unk020c20cc) func_ov002_0211c808,         (Unk020c20cc) func_ov002_0211c870, (Unk020c20cc) func_ov002_0211c904,
+    (Unk020c20cc) func_ov002_0211c920,         (Unk020c20cc) func_ov002_0211c93c, (Unk020c20cc) func_ov002_0211c998,
+    (Unk020c20cc) func_ov002_0211c9c8,         (Unk020c20cc) func_ov002_0211c9f8, (Unk020c20cc) func_ov002_0211ca14,
+    (Unk020c20cc) func_ov002_0211ca34,         (Unk020c20cc) func_ov002_0211caa0, (Unk020c20cc) func_ov002_0211cad8,
+    (Unk020c20cc) func_ov002_0211caf8,         (Unk020c20cc) func_ov002_0211cb58, (Unk020c20cc) func_ov002_0211cb6c,
+    (Unk020c20cc) _syscall_debug_message_load, (Unk020c20cc) func_ov002_0211cc0c,
 };
 
 Unk020c20cc data_ov002_02125d3c[78] = {
@@ -540,7 +540,6 @@ Unk020c20cc data_ov002_021260c0[8] = {
     NULL,
 };
 
-u8 data_ov002_02120880[9] = "InitData";
 void func_ov002_020d2f50(void) {}
 
 static inline void func_ov002_020d31d4_inline_j(struct Unk020031ac a0) {
@@ -602,7 +601,7 @@ struct Unk020d6408G *CFieldContext::func_v31() {
     return &mUnk_04;
 }
 
-void CFieldScene::func_ov002_020d2f70(s32 a1, s32 a2) {
+void CFieldScene::InitData(s32 a1, s32 a2) {
     struct Unk020d6408G *v1;
     CFieldContext *v3;
 
@@ -612,7 +611,7 @@ void CFieldScene::func_ov002_020d2f70(s32 a1, s32 a2) {
     SetSyscallPage(0xa, (u8 *) data_ov002_02125fdc);
     SetSyscallPage(0x10, (u8 *) data_ov002_021260c0);
     if (a2 != 0) {
-        data_020b4da4.func_0201c65c(1, 0, 1);
+        data_020b4da4.Init(1, 0, 1);
     }
     data_020b617c.func_02021c8c();
     v1 = (struct Unk020d6408G *) a1;
@@ -625,8 +624,7 @@ void CFieldScene::func_ov002_020d2f70(s32 a1, s32 a2) {
     v1->mUnk_5a = mUnk_14->func_v11(-1)->func_v11()->mUnk_00 >> 0xc;
     v1->mUnk_5c = mUnk_14->func_v11(-1)->func_v11()->mUnk_04 >> 0xc;
     mUnk_14->func_v9((struct Unk02022d24Y *) v1);
-    ((CBinaryFileLoadManage *) data_020aa2d4)
-        ->func_02002960(1, "FieldScene.cpp", 0x2b5, (const char *) data_ov002_02120880);
+    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(1, "FieldScene.cpp", 0x2b5, __FUNCTION__);
 }
 
 void CFieldScene::ReleaseResource() {

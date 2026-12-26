@@ -22,7 +22,7 @@ class CCaptureAddBrowserState : public CCaptureState {
 public:
     CCaptureAddBrowserState();
     ~CCaptureAddBrowserState();
-    void func_ov003_020fb8a8_inline(u8 a1) {
+    void ProcMain_inline(u8 a1) {
         mUnk_04 = a1;
         mUnk_06 = 0;
     }
@@ -31,8 +31,7 @@ public:
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4(struct Unkov003_020f953cY *a1);
-    s32 func_ov003_020fb8a8(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3,
-                            struct Unkov003_020fb8a8B *a4);
+    s32 ProcMain(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, struct Unkov003_020fb8a8B *a4);
 
     /* 008 */ void *mUnk_08;
     /* 00c */ struct Unkov003_020fb8a8C *mUnk_0c;

@@ -644,7 +644,7 @@ void CCaptureContext::func_ov003_020d1d38() {
     data_020aa770.func_0200910c(0x1000001);
     data_020aa770.func_0200910c(0x10000e4);
     if (::func_ov003_020d40cc(this) != 0) {
-        data_020b4da4.func_0201c65c(1, 2, 1);
+        data_020b4da4.Init(1, 2, 1);
     } else {
         struct Unkov003_020f8eacT *v7 = new Unkov003_020f8eacT;
         mUnk_54 = v7;

@@ -120,7 +120,7 @@ void CCommuErrorMessageScene::LoadResource() {
     ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)->func_0200a8e0();
     ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)->func_0200a8f0();
     ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)->func_0200a900();
-    data_020b4da4.func_0201c65c(1, 0, 1);
+    data_020b4da4.Init(1, 0, 1);
     data_020aa770.func_0200910c(0x1000112);
     data_020b617c.func_02021c8c();
     data_020aa7a0.func_02009db0();

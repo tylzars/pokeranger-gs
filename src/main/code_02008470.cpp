@@ -25,7 +25,6 @@
 #include "main/code_020064ac.h"
 
 u8 data_020a2120[3] = "%d";
-u8 data_020a2124[13] = "LoadFontFile";
 s32 func_02008470(struct Unk02007b08 *a0) {
     s32 v4;
 
@@ -351,17 +350,17 @@ Unk02008cdcZ::~Unk02008cdcZ() {
     v1->func_v2();
 }
 
-void func_02008cdc(struct Unk02008cdcZ *a0, s32 a1) {
+void LoadFontFile(struct Unk02008cdcZ *a0, s32 a1) {
     CBinaryFileLoadManage *v1;
     s32 v2;
 
     v1 = data_020aa2d4;
     a0->mUnk_00 = a1;
     v2 = v1->mUnk_08;
-    data_020aa2d4->func_02002960(0, "TextFont.cpp", 0x31, (const char *) data_020a2124);
+    data_020aa2d4->func_02002960(0, "TextFont.cpp", 0x31, __FUNCTION__);
     v1->func_v0(&a0->mUnk_04, a0->mUnk_00, 0, 0);
     func_0206ab68((NNSG2dFont *) a0->mUnk_1c, a0->mUnk_04.mUnk_0c);
-    data_020aa2d4->func_02002960(v2, "TextFont.cpp", 0x3f, (const char *) data_020a2124);
+    data_020aa2d4->func_02002960(v2, "TextFont.cpp", 0x3f, __FUNCTION__);
 }
 
 Unk020aa714::Unk020aa714() : mUnk_38(0) {}
@@ -435,7 +434,7 @@ void Unk02008f0c::func_02008f54(s32 a1) {
 }
 
 void Unk02008f0c::func_02008f9c(s32 a1, s32 a2) {
-    func_02008cdc(&mUnk_04[a1], a2);
+    LoadFontFile(&mUnk_04[a1], a2);
 }
 
 NNSG2dFont *func_02008fb8(struct Unk02008f0c *a0, s32 a1) {

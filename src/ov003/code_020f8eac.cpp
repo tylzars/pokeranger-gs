@@ -275,7 +275,7 @@ void CCaptureBeforeState::func_v4(Unkov003_020f953cY *a1) {
     data_020aa770.func_020091b0(0x1000000);
     data_020aa770.func_020091b0(0x100010c);
     if (func_ov003_020d40cc((CCaptureContext *) a1) != 0) {
-        data_020b4da4.func_0201c65c(1, 2, 1);
+        data_020b4da4.Init(1, 2, 1);
     }
     func_02009e60((u8 *) b32);
 }

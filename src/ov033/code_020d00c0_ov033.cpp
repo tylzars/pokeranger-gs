@@ -39,7 +39,7 @@ void CRetryScene::LoadResource() {
     v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_00_6;
     data_020bd32c.func_0205bd10();
     data_020b617c.func_02021814();
-    data_020b4da4.func_0201c65c(1, 0, 1);
+    data_020b4da4.Init(1, 0, 1);
     data_020aa770.func_0200910c(0x100010e);
     data_020aa770.func_0200910c(0x10000eb);
     data_020aa770.func_0200910c(0x10000e8);

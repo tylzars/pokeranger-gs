@@ -53,5 +53,5 @@ struct Unkov003_02106744C {
     /* 48 */ u8 mUnk_48;
 };
 
-void func_ov003_02117258(CSkyCaptureContext *a0);
+void LoadCapturePokemon(CSkyCaptureContext *a0);
 void func_ov003_02117388(CSkyCaptureContext *a0, s32 a1, s32 a2);
