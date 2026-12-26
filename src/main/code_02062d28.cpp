@@ -305,31 +305,7 @@ void CTutorialManage::func_020634f4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     func_020639d0();
 }
 
-struct Unk02063570B {
-    u8 pad_00[0x14];
-    s32 mUnk_14;
-    u8 pad_18[0x4];
-    s32 done() {
-        return mUnk_14 == 5;
-    }
-};
-
-struct Unk02063570E {
-    struct Unk02063570B mUnk_00[4];
-    u8 pad_70[0x8];
-    s32 mUnk_78;
-    s32 mUnk_7c;
-};
-
-struct Unk02063570 {
-    u8 pad_00[0x2c];
-    struct Unk02063570E mUnk_2c[8];
-    s32 mUnk_42c;
-    s32 mUnk_430;
-};
-
-s32 func_02063570(s32 a0, s32 a1) {
-    struct Unk02063570 *p = (struct Unk02063570 *) a0;
+s32 func_02063570(CTutorialManage *p, s32 a1) {
     s32 free = -1;
     for (u32 i = 0; i < 8; i++) {
         if (free < 0 && p->mUnk_2c[i].mUnk_78 < 0) {
@@ -343,13 +319,13 @@ s32 func_02063570(s32 a0, s32 a1) {
         }
     }
     if (free >= 0) {
-        struct Unk02063570E *e = &p->mUnk_2c[free];
+        struct UnkStruct_02062f84 *e = &p->mUnk_2c[free];
         p->mUnk_2c[free].mUnk_78 = a1;
         p->mUnk_2c[free].mUnk_7c = 1;
-        func_0200b0dc(&e->mUnk_00[3], a1);
-        func_0200b0dc(&e->mUnk_00[2], a1 + 1);
-        func_0200b0dc(&e->mUnk_00[0], a1 + 2);
-        func_0200b0dc(&e->mUnk_00[1], a1 + 3);
+        func_0200b0dc(&e->mUnk_00.mUnk_54, a1);
+        func_0200b0dc(&e->mUnk_00.mUnk_38, a1 + 1);
+        func_0200b0dc(&e->mUnk_00.mUnk_00, a1 + 2);
+        func_0200b0dc(&e->mUnk_00.mUnk_1c, a1 + 3);
     }
     return 0;
 }
@@ -358,17 +334,21 @@ static inline s32 isBusy(CActorDataManage *v1) {
     return v1->mUnk_14 != 0 || v1->mUnk_34 != 0;
 }
 
+static inline s32 isDone(CBinaryFile &a0) {
+    return a0.mUnk_14 == 5;
+}
+
 void CTutorialManage::func_02063620() {
-    struct Unk02063570 *p = (struct Unk02063570 *) (s32) this;
-    CActorDataManage *v1 = (this)->mUnk_28;
+    CTutorialManage *p = (CTutorialManage *) (s32) this;
+    CActorDataManage *v1 = p->mUnk_28;
     if (v1 != 0 && isBusy(v1) == 1) {
         (v1)->func_0200eb58();
     }
     for (u32 i = 0; i < 8; i++) {
-        if (p->mUnk_2c[i].mUnk_7c == 1 && p->mUnk_2c[i].mUnk_00[0].done() && p->mUnk_2c[i].mUnk_00[1].done() &&
-            p->mUnk_2c[i].mUnk_00[2].done() && p->mUnk_2c[i].mUnk_00[3].done()) {
-            p->mUnk_42c += func_0200ac1c((struct UnkStruct_0200ab40 *) &p->mUnk_2c[i], 0, 0, p->mUnk_42c, 0);
-            p->mUnk_430 += func_0200aca8((struct UnkStruct_0200ab40 *) &p->mUnk_2c[i], 0, 0, p->mUnk_430, 0x20);
+        if (p->mUnk_2c[i].mUnk_7c == 1 && isDone(p->mUnk_2c[i].mUnk_00.mUnk_00) && isDone(p->mUnk_2c[i].mUnk_00.mUnk_1c) &&
+            isDone(p->mUnk_2c[i].mUnk_00.mUnk_38) && isDone(p->mUnk_2c[i].mUnk_00.mUnk_54)) {
+            p->mUnk_42c += func_0200ac1c(&p->mUnk_2c[i].mUnk_00, 0, 0, p->mUnk_42c, 0);
+            p->mUnk_430 += func_0200aca8(&p->mUnk_2c[i].mUnk_00, 0, 0, p->mUnk_430, 0x20);
             func_0200abe0(&p->mUnk_2c[i]);
             func_0200abec((s32) &p->mUnk_2c[i]);
             p->mUnk_2c[i].mUnk_7c = 0;
@@ -515,7 +495,7 @@ void CTutorialObject::func_v2(s32 a1) {
             mUnk_260 = mUnk_260 & ~2;
         }
     }
-    if ((mUnk_260 & 8) != 0 && (v5 = func_02063570((s32) &data_020c15a8, (s32) mUnk_2ac)) != 0) {
+    if ((mUnk_260 & 8) != 0 && (v5 = func_02063570(&data_020c15a8, (s32) mUnk_2ac)) != 0) {
         CG2DCell::mUnk_00 = (struct UnkStruct_0200ab40 *) v5;
         func_0200b888((CG2DCell *) &this->CG2DCell::mUnk_00, mUnk_2a8, 0x1000, 0);
         mUnk_260 = (mUnk_260 & ~8) | 0x20;
@@ -760,7 +740,7 @@ void func_020643f0(struct Unk020643f0 *a0, s32 a1) {
     s32 v2;
 
     a0->mUnk_2ac = a1;
-    v1 = func_02063570((s32) &data_020c15a8, a1);
+    v1 = func_02063570(&data_020c15a8, a1);
     a0->mUnk_1d4 = v1;
     v2 = a0->mUnk_260;
     if (v1 != 0) {
