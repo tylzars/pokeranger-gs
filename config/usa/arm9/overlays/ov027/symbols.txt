@@ -740,14 +740,14 @@ data_ov027_020ea034 kind:data(any) addr:0x020ea034 local
 data_ov027_020ea064 kind:data(any) addr:0x020ea064 local
 data_ov027_020ea2ec kind:data(any) addr:0x020ea2ec
 data_ov027_020ea35c kind:data(any) addr:0x020ea35c
-data_ov027_020ea464 kind:data(any) addr:0x020ea464
+data_ov027_020ea464 kind:data(any) addr:0x020ea464 local
 data_ov027_020ea474 kind:data(any) addr:0x020ea474
-data_ov027_020ea494 kind:data(any) addr:0x020ea494
-data_ov027_020ea4c4 kind:data(any) addr:0x020ea4c4
-data_ov027_020ea4f4 kind:data(any) addr:0x020ea4f4
+data_ov027_020ea494 kind:data(any) addr:0x020ea494 local
+data_ov027_020ea4c4 kind:data(any) addr:0x020ea4c4 local
+data_ov027_020ea4f4 kind:data(any) addr:0x020ea4f4 local
 data_ov027_020ea524 kind:data(any) addr:0x020ea524
 data_ov027_020ea55c kind:data(any) addr:0x020ea55c
-data_ov027_020ea594 kind:data(any) addr:0x020ea594
+data_ov027_020ea594 kind:data(any) addr:0x020ea594 local
 data_ov027_020ea5f8 kind:data(any) addr:0x020ea5f8
 data_ov027_020ea860 kind:data(any) addr:0x020ea860
 data_ov027_020ea874 kind:data(any) addr:0x020ea874
