@@ -1903,10 +1903,10 @@ gEditAddrKeyboardDigitKeySize kind:data(any) addr:0x022af7e0
 gEditAddrKeyboardRowTextAreaSize kind:data(any) addr:0x022af7e4
 gEditAddrKeyboardExtraKeySize kind:data(any) addr:0x022af7e8
 gEditAddrKeyboardRow4KeySize kind:data(any) addr:0x022af7ec
-@754 kind:data(any) addr:0x022af7f0 local
-@750 kind:data(any) addr:0x022af7f5 local
-@752 kind:data(any) addr:0x022af7fa local
-@480 kind:data(any) addr:0x022af800 local
+@756 kind:data(any) addr:0x022af7f0 local
+@752 kind:data(any) addr:0x022af7f5 local
+@754 kind:data(any) addr:0x022af7fa local
+@482 kind:data(any) addr:0x022af800 local
 gEditAddrKeyboardExtraKeyPositions kind:data(any) addr:0x022af808
 gEditAddrKeyboardRow4KeyPositions kind:data(any) addr:0x022af810
 gEditAddrKeyboardKeyTexts kind:data(any) addr:0x022af818
