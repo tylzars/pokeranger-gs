@@ -383,7 +383,7 @@ s32 CG2DCell::func_0200b300(s32 a1, struct Unk0206a700Y *a2, s32 a3, s32 a4, str
                 return v1;
         }
         v6 = &a2[a3];
-        v1 = mUnk_00->func_0200ad34(a1, v5, v6, a4 - a3, (struct UnkS32x2 *) &sp14, mUnk_7c,
+        v1 = mUnk_00->func_0200ad34(a1, v5, v6, a4 - a3, &sp14, mUnk_7c,
                                     mUnk_80, mUnk_84);
         mUnk_6b = 0;
         mUnk_6a = v1;

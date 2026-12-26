@@ -191,7 +191,7 @@ void func_0205f0d0(u8 *a0) {
 
     CBinaryFileLoadManage *d = data_020aa2d4;
     v2 = d->mUnk_08;
-    ((CBinaryFileLoadManage *) d)->func_02002960(0, "StationedParamDataManage.cpp", 0x23, (const char *) data_020a8898);
+    d->func_02002960(0, "StationedParamDataManage.cpp", 0x23, (const char *) data_020a8898);
     data_020bd37c.func_0205f224();
     data_020bd37c.func_0205f228(0x9b0);
     data_020bd3a4.func_0205f27c();

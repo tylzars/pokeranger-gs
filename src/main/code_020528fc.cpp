@@ -767,7 +767,7 @@ s32 CPokemonSkill::func_02053fac() {
             if (v11 == 0) {
                 return 0;
             }
-            mUnk_90 = (struct ScriptBlock *) v11;
+            mUnk_90 = v11;
             v12 = 0;
             if (mUnk_18c > 0) {
                 do {
@@ -1957,7 +1957,7 @@ void CPokemonSkill::func_0205651c(s32 a1) {
         if (!v3) {
             return;
         }
-        ((CActorEffectPokemonSkill *) v3)->func_02056fa4((Unk02056f20B *) v4);
+        ((CActorEffectPokemonSkill *) v3)->func_02056fa4(v4);
         if (v3->mUnk_04_0 != 0) {
             func_v13(v3);
             mUnk_0f = 1;

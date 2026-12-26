@@ -321,7 +321,7 @@ s32 func_02003670(void *a0_, void *a1_, void *a2_, void *a3_) {
         struct UnkS32x3 v1 = {a1->mUnk_00 + (a1->mUnk_08 >> 1), a1->mUnk_04 + (a1->mUnk_0c >> 1),
                                    a1->mUnk_08 >= a1->mUnk_0c ? a1->mUnk_08 / 2 : a1->mUnk_0c / 2};
 
-        return func_02003908(a0, v1, (struct UnkS32x2 *) a2, (struct UnkS32x2 *) a3);
+        return func_02003908(a0, v1, a2, (struct UnkS32x2 *) a3);
     }
     if (a1->mUnk_08 > a1->mUnk_0c) {
         s32 v3 = (a1->mUnk_08 - a1->mUnk_0c) / 2;
@@ -334,7 +334,7 @@ s32 func_02003670(void *a0_, void *a1_, void *a2_, void *a3_) {
             v6.mUnk_04 = a1->mUnk_04 + (a1->mUnk_0c >> 1);
             v6.mUnk_00 = v4;
             v6.mUnk_08 = a1->mUnk_0c / 2;
-            return func_02003908(a0, v6, (struct UnkS32x2 *) a2, (struct UnkS32x2 *) a3);
+            return func_02003908(a0, v6, a2, (struct UnkS32x2 *) a3);
         }
         if (a0->x > v5) {
             struct UnkS32x3 v7;
@@ -342,7 +342,7 @@ s32 func_02003670(void *a0_, void *a1_, void *a2_, void *a3_) {
             v7.mUnk_04 = a1->mUnk_04 + (a1->mUnk_0c >> 1);
             v7.mUnk_00 = v5;
             v7.mUnk_08 = a1->mUnk_0c / 2;
-            return func_02003908(a0, v7, (struct UnkS32x2 *) a2, (struct UnkS32x2 *) a3);
+            return func_02003908(a0, v7, a2, (struct UnkS32x2 *) a3);
         }
         return func_0200327c(a0, a1, a2, a3);
     } else {
@@ -356,7 +356,7 @@ s32 func_02003670(void *a0_, void *a1_, void *a2_, void *a3_) {
             v12.mUnk_00 = a1->mUnk_00 + (a1->mUnk_08 >> 1);
             v12.mUnk_04 = v10;
             v12.mUnk_08 = a1->mUnk_08 / 2;
-            return func_02003908(a0, v12, (struct UnkS32x2 *) a2, (struct UnkS32x2 *) a3);
+            return func_02003908(a0, v12, a2, (struct UnkS32x2 *) a3);
         }
         if (a0->y > v11) {
             struct UnkS32x3 v13;
@@ -364,7 +364,7 @@ s32 func_02003670(void *a0_, void *a1_, void *a2_, void *a3_) {
             v13.mUnk_00 = a1->mUnk_00 + (a1->mUnk_08 >> 1);
             v13.mUnk_04 = v11;
             v13.mUnk_08 = a1->mUnk_08 / 2;
-            return func_02003908(a0, v13, (struct UnkS32x2 *) a2, (struct UnkS32x2 *) a3);
+            return func_02003908(a0, v13, a2, (struct UnkS32x2 *) a3);
         }
         return func_0200327c(a0, a1, a2, a3);
     }

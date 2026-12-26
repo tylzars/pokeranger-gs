@@ -181,7 +181,7 @@ void CActor::func_v3() {
     }
     v2 = mUnk_10;
     if (v2 != 0) {
-        v3 = (struct Unk0200fe58C_2 *) ((struct Unk02010668 *) v1)->func_0200fe58((struct Unk0200fe58Y *) v2);
+        v3 = (struct Unk0200fe58C_2 *) v1->func_0200fe58((struct Unk0200fe58Y *) v2);
         if (v3) {
             v4 = mUnk_20.mUnk_22;
             v6 = GetCell(v3, v4);

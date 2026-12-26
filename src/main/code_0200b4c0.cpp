@@ -80,8 +80,8 @@ s32 CG2DCell::func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, stru
         }
         if (v5 != 0) {
             v13 = &a2->mUnk_00[a3];
-            v4 = mUnk_00->func_0200af00(a1, v10, v13, a4 - a3, (struct UnkS32x2 *) &v3,
-                                        (struct Unk0200b4c0Y *) &v2, a6, v6, mUnk_7c, mUnk_80, mUnk_84);
+            v4 = mUnk_00->func_0200af00(a1, v10, v13, a4 - a3, &v3,
+                                        &v2, a6, v6, mUnk_7c, mUnk_80, mUnk_84);
             v14 = &((struct Unk0200b4c0B *) a2)[a6];
             v14->mUnk_06 = v1.mUnk_00[0] >> 4;
             v14->mUnk_0e = v1.mUnk_00[1] >> 4;
@@ -89,7 +89,7 @@ s32 CG2DCell::func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, stru
             v14->mUnk_1e = v1.mUnk_00[3] >> 4;
         } else {
             v13 = &a2->mUnk_00[a3];
-            v4 = mUnk_00->func_0200ad34(a1, v10, v13, a4 - a3, (struct UnkS32x2 *) &v3,
+            v4 = mUnk_00->func_0200ad34(a1, v10, v13, a4 - a3, &v3,
                                         mUnk_7c, mUnk_80, mUnk_84);
         }
         mUnk_6b = v5 != 0;

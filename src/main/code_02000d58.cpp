@@ -132,7 +132,7 @@ s32 Unk020011cc::func_02000ef8(void *a1) {
     } else {
         v2 = 0;
     }
-    if (v2 != 0 && ((CHeap *) v1)->func_02000e38(a1) != 0) {
+    if (v2 != 0 && v1->func_02000e38(a1) != 0) {
         return 1;
     }
     for (v3 = 0; v3 < 3; v3++) {

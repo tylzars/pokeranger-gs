@@ -29,7 +29,7 @@ s32 func_02003ca0(struct UnkS32x2 *a0, s32 a1, s32 a2, struct UnkS32x4 *a3) {
     struct UnkS32x2 sp0;
 
     v1 = a3->mUnk_08 + a2;
-    func_02003a90((struct UnkS32x2 *) &sp0, (struct UnkS32x4 *) a1, (struct Vec3 *) a3);
+    func_02003a90(&sp0, (struct UnkS32x4 *) a1, (struct Vec3 *) a3);
     v2 = sp0.mUnk_00 - a3->mUnk_00;
     v3 = sp0.mUnk_04 - a3->mUnk_04;
     if (v1 < func_02003228(v2) || v1 < func_02003228(v3) ||
