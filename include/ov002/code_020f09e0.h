@@ -19,15 +19,15 @@ public:
     /* 930 */ s32 mUnk_930;
 };
 
-class CFieldTargetObjectFallRockPlayer : public CFieldTargetObjectFallRock {
-public:
-    virtual ~CFieldTargetObjectFallRockPlayer();
-    virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-};
-
 class CFieldTargetObjectFallRockGround : public CFieldTargetObjectFallRock {
 public:
     virtual ~CFieldTargetObjectFallRockGround();
+    virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
+};
+
+class CFieldTargetObjectFallRockPlayer : public CFieldTargetObjectFallRock {
+public:
+    virtual ~CFieldTargetObjectFallRockPlayer();
     virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
 };
 
@@ -40,15 +40,15 @@ public:
     virtual s32 func_v53(s32 a1, s32 a2);
 };
 
-class CFieldTargetObjectStayRockExplosion : public CFieldTargetObjectStayRock {
-public:
-    virtual ~CFieldTargetObjectStayRockExplosion();
-    virtual void func_v49(void *a1, s32 a2);
-};
-
 class CFieldTargetObjectStayRockForAction : public CFieldTargetObjectStayRock {
 public:
     virtual ~CFieldTargetObjectStayRockForAction();
+    virtual void func_v49(void *a1, s32 a2);
+};
+
+class CFieldTargetObjectStayRockExplosion : public CFieldTargetObjectStayRock {
+public:
+    virtual ~CFieldTargetObjectStayRockExplosion();
     virtual void func_v49(void *a1, s32 a2);
 };
 
