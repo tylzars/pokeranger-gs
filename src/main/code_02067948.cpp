@@ -43,7 +43,7 @@ struct WvrState {
     /* 08 */ s32 (*mCallback)(...);
 };
 
-extern struct WvrState gWvrState;
+struct WvrState gWvrState;
 
 s32 WVR_StartUpAsync(s32 a0, s32 (*a1)(), s32 a2) {
     s32 v1;
@@ -183,7 +183,7 @@ void WvrReceiveCallback(s32 a0, s32 a1) {
     }
     gWvrState.mCallback = 0;
     gWvrState.mArg = 0;
-    v3(v4, v2, &gWvrState, 0);
+    v3(v4, v2);
 }
 
 void WvrDummyAsyncCallback(void) {}

@@ -1100,6 +1100,7 @@ src/main/code_020673e0.cpp:
 src/main/code_02067948.cpp:
     .text       start:0x02067948 end:0x02067d74
     .data       start:0x020a97fc end:0x020a9800
+    .bss        start:0x020c21d0 end:0x020c21dc
 
 // provisional: file name and boundaries
 src/main/code_02067d74.cpp:
