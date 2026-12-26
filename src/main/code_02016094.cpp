@@ -763,7 +763,7 @@ s32 UnkStruct_02016094::func_0201725c(s32 a1, s32 a2) {
     if (v2->mUnk_40 != 1) {
         return -1;
     }
-    return ((struct Unk0201725cX *) v1->mUnk_00)->mUnk_08->mUnk_28[v2->mUnk_38].mUnk_00;
+    return v1->mUnk_00->mUnk_08[v2->mUnk_38].mUnk_28;
 }
 
 s32 UnkStruct_02016094::func_020172ac(s32 a1, s32 a2) {
@@ -775,7 +775,7 @@ s32 UnkStruct_02016094::func_020172ac(s32 a1, s32 a2) {
     if (v2->mUnk_40 != 1) {
         return -1;
     }
-    return ((struct Unk020172acX *) v1->mUnk_00)->mUnk_08->mUnk_2c[v2->mUnk_38].mUnk_00;
+    return v1->mUnk_00->mUnk_08[v2->mUnk_38].mUnk_2c;
 }
 
 void UnkStruct_02016094::func_020172fc(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
@@ -787,7 +787,7 @@ void UnkStruct_02016094::func_020172fc(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     if (v2->mUnk_40 != 1) {
         return;
     }
-    v2->func_0201adb4((struct Unk0201adb4B *) v1->mUnk_00, a3, a4, a5);
+    v2->func_0201adb4(v1->mUnk_00, a3, a4, a5);
 }
 
 void UnkStruct_02016094::func_0201734c(s32 a1, s32 a2, s32 a3, s32 a4) {
@@ -968,7 +968,7 @@ void UnkStruct_02016094::func_02017708(s32 a1, s32 a2, s32 a3) {
         if (v7->mUnk_40 != 1) {
             return;
         }
-        v7->func_0201adb4((struct Unk0201adb4B *) v1->mUnk_00, v5, v6, a3);
+        v7->func_0201adb4(v1->mUnk_00, v5, v6, a3);
         return;
     }
     if (v4 != 3) {
@@ -1388,23 +1388,19 @@ void UnkStruct_02016094::func_02018248() {
     } while (v1 < 2);
 }
 
-s32 UnkStruct_02016094::func_020182e8() {
+void UnkStruct_02016094::func_020182e8() {
     s32 v2;
-    s32 v3;
-    s32 v4;
+    CMenu *v3;
+    struct UnkStruct_02016148 *v1;
 
-    s32 v1 = (s32) mUnk_27c;
-    v2 = 0;
-    do {
-        v3 = (s32) ((struct UnkStruct_02016148 *) v1)->mUnk_fe0;
+    v1 = mUnk_27c;
+    for (v2 = 0; v2 < 2; v2++) {
+        v3 = v1->mUnk_fe0;
         if (v3 != 0) {
-            ((CMenu *) v3)->func_02019dd4();
+            v3->func_02019dd4();
         }
-        v4 = v1 + 0x74;
-        v2++;
-        v1 = v4 + 0x1000;
-    } while (v2 < 2);
-    return v4;
+        v1++;
+    }
 }
 
 void UnkStruct_02016094::func_0201831c() {}

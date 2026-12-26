@@ -219,7 +219,7 @@ public:
     void func_0201ad44(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     CMenuLabel *func_0201ad8c(s32 a1);
     void func_0201ad9c(s32 a1, s32 a2);
-    void func_0201adb4(struct Unk0201adb4B *a1, s32 a2, s32 a3, s32 a4);
+    void func_0201adb4(class COBJText *a1, s32 a2, s32 a3, s32 a4);
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v4();
@@ -491,7 +491,7 @@ public:
     void func_02017fe0();
     void func_0201803c();
     void func_02018248();
-    s32 func_020182e8();
+    void func_020182e8();
     void func_0201831c();
     void func_02018320();
     class CMenu *func_02018574(s32 a1, s32 a2);

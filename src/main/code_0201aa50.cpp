@@ -24,6 +24,7 @@
 #include "code_020744a4.h"
 #include "main/code_02008470.h"
 #include "main/code_02016d6c.h"
+#include "main/code_02006cf8.h"
 #include "main/code_02005e20.h"
 #include "main/code_020064ac.h"
 
@@ -134,19 +135,19 @@ void CMenuLabel::func_0201ad9c(s32 a1, s32 a2) {
     mUnk_34->func_v11(a1, a2);
 }
 
-void CMenuLabel::func_0201adb4(struct Unk0201adb4B *a1, s32 a2, s32 a3, s32 a4) {
+void CMenuLabel::func_0201adb4(COBJText *a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
 
     if (a4 <= 0) {
         a4 = 1;
     }
-    mUnk_44 = (COBJText *) a1;
+    mUnk_44 = a1;
     mUnk_48 = 1;
     mUnk_4c = a2 << 0xc;
     mUnk_50 = a3 << 0xc;
     v1 = a4;
-    mUnk_54 = ((struct Unk0201adb4B *) mUnk_44)->mUnk_08->mUnk_28[mUnk_38].mUnk_00 << 0xc;
-    mUnk_58 = ((struct Unk0201adb4B *) mUnk_44)->mUnk_08->mUnk_28[mUnk_38].mUnk_04 << 0xc;
+    mUnk_54 = mUnk_44->mUnk_08[mUnk_38].mUnk_28 << 0xc;
+    mUnk_58 = mUnk_44->mUnk_08[mUnk_38].mUnk_2c << 0xc;
     mUnk_64 = v1;
     mUnk_68 = 0;
     mUnk_5c = (mUnk_4c - mUnk_54) / mUnk_64;
