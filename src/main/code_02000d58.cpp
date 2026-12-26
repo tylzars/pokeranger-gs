@@ -136,7 +136,7 @@ s32 Unk020011cc::func_02000ef8(void *a1) {
         return 1;
     }
     for (v3 = 0; v3 < 3; v3++) {
-        if (((CHeap *) mUnk_00[v3])->func_02000e38(a1) != 0) {
+        if (mUnk_00[v3]->func_02000e38(a1) != 0) {
             return 1;
         }
     }
@@ -220,7 +220,7 @@ s32 Unk020011cc::func_02001068() {
     v1 = 1;
     v2 = 0;
     do {
-        v3 = ((CHeap *) mUnk_00[v2])->func_02000eb0();
+        v3 = mUnk_00[v2]->func_02000eb0();
         v2++;
         v1 &= v3;
     } while (v2 < 4);

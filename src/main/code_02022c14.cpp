@@ -3322,8 +3322,8 @@ void UnkStruct_020287f4::func_02027a38(struct Unk02027a38B *a1, struct UnkS16x2 
 
     Unk020268d4 v5;
 
-    v5.mUnk_10 = (struct Unk02026a20 *) &mUnk_878->mUnk_10[v1];
-    v5.mUnk_14 = (struct Unk02026a20 *) &mUnk_880->mUnk_10[((u8 *) v5.mUnk_10)[0x11]];
+    v5.mUnk_10 = &mUnk_878->mUnk_10[v1];
+    v5.mUnk_14 = &mUnk_880->mUnk_10[((u8 *) v5.mUnk_10)[0x11]];
     func_020268d4(&v5, 1, 0);
 
     UnkStruct_02023088 v6;
@@ -3391,7 +3391,7 @@ void UnkStruct_020287f4::func_02027cac(s32 a1) {
             for (v6 = 0; v6 < 8; v6++) {
                 v7 = v1->mUnk_02[v6];
                 if (v7 != 0) {
-                    v8 = func_02026a20(&((struct Unk02026a20 *) v5->mUnk_10)[v7 - 1]);
+                    v8 = func_02026a20(&(v5->mUnk_10)[v7 - 1]);
                     if (v8 != 0) {
                         mUnk_4e8.func_02029ac4(v8);
                         mUnk_4e8.func_02029d8c(v8 + 1);

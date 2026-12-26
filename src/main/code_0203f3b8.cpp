@@ -57,7 +57,7 @@ void CFieldMapDataManage::func_v0(s32 a1, s32 a2, struct Unk0203f4a8 *a3) {
     s32 v3;
     s32 v4;
 
-    v1 = (struct Unk0203f478 *) func_0203f478(a1);
+    v1 = func_0203f478(a1);
     a3->mUnk_54 = a1;
     a3->mUnk_56 = v1->mUnk_00;
     a3->mUnk_57 = v1->mUnk_01;
