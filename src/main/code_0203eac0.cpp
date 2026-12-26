@@ -55,6 +55,8 @@
 #include "registers.h"
 #include "main/code_0205b768.h"
 
+CFieldCaptureLine data_020b6d20;
+
 struct Unk0203e714Z {
     /* 00 */ s32 pad_00[1];
     /* 04 */ s32 mUnk_04;
