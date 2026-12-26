@@ -477,11 +477,16 @@ void func_ov023_020d7254(Unkov023_020d7254 *a0) {
     func_ov023_020d7898(a0->mUnk_918);
 }
 
+struct Unkov023_020d7280D_2 {
+    /* 0 */ u8 pad_00[0xc];
+    /* c */ s32 mUnk_0c;
+};
+
 struct Unkov023_020d7280C_2 {
     /* 000 */ u8 pad_00[0xc0];
     /* 0c0 */ s32 mUnk_c0;
-    /* 0c4 */ u8 pad_c4[0x748];
-    /* 80c */ s32 mUnk_80c;
+    /* 0c4 */ u8 pad_c4[0x73c];
+    /* 800 */ struct Unkov023_020d7280D_2 mUnk_800;
 };
 
 struct Unkov023_020d7280_2 {
@@ -503,15 +508,14 @@ struct Unkov023_020d7280Y {
     /* 3c */ s32 pad_3c[16];
 };
 
-// non-matching: order
 void func_ov023_020d7280(Unkov023_020d7280_2 *a0) {
-    struct Unkov023_020d7280C_2 *v1;
-    struct UnkS32x2 *v2;
+    struct Unkov023_020d7280D_2 *v1;
+    struct UnkS32x2 *v2 __attribute__((aligned(4)));
     struct Unkov023_020d7280Y sp0;
 
-    v1 = &a0->mUnk_118;
-    *(u16 *) &v1->mUnk_80c |= 1;
-    a0->mUnk_118.mUnk_c0 = a0->mUnk_118.mUnk_c0 | 0x400000;
+    v1 = &a0->mUnk_118.mUnk_800;
+    v1->mUnk_0c |= 1;
+    a0->mUnk_118.mUnk_c0 |= 0x400000;
     ((UnkStruct_02023088B *) &sp0)->func_02023088();
     sp0.mUnk_02 = 0x1e;
     v2 = (UnkS32x2 *) (((CActor *) a0)->func_v11());
