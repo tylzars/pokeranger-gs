@@ -9,6 +9,7 @@
 #include "ov002/code_020ea39c.h"
 #include "ov002/code_020eb56c.h"
 #include "types.h"
+#include "ov002/field_follow_trail.h"
 #include "code_02074a94.h"
 #include "main/code_0200d080.h"
 #include "main/code_02052d68.h"
@@ -368,13 +369,7 @@ public:
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
 
     /* 8e4 */ char mUnk_8e4[0x20];
-    /* 904 */ u8 mUnk_904[0x100];
-    /* a04 */ s32 mUnk_a04;
-    /* a08 */ u8 pad_a08[0x4];
-    /* a0c */ CActor *mUnk_a0c;
-    /* a10 */ CActor *mUnk_a10;
-    /* a14 */ s32 mUnk_a14;
-    /* a18 */ s32 mUnk_a18;
+    /* 904 */ CFieldFollowTrail mUnk_904;
     /* a1c */ s32 mUnk_a1c;
     /* a20 */ s32 mUnk_a20;
     /* a24 */ s32 mUnk_a24;

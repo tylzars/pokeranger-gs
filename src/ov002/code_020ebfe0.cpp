@@ -30,19 +30,18 @@ static inline s32 func_ov002_020ebfe0_cos(u16 a0) {
     return FX_SinCosTable_[(a0 >> 4) * 2 + 1];
 }
 
-void func_ov002_020ebfe0(void *a0, struct UnkS32x4 *a1, struct UnkS32x2 *a2,
-                         struct UnkS32x2 *a3, s32 a4, s32 a5, s32 a6) {
+void CFieldFollowTrail::func_ov002_020ebfe0(struct UnkS32x4 *a1, struct UnkS32x2 *a2,
+                                            struct UnkS32x2 *a3, s32 a4, s32 a5, s32 a6) {
     struct UnkS32x2 b8;
 
-    func_ov002_020ec3c4((struct Unkov002_020ec2b4_9 *) a0, a1, a2, (struct UnkS32x2 *) &b8);
+    func_ov002_020ec3c4(a1, a2, (struct UnkS32x2 *) &b8);
     s32 v2, v1;
     v1 = b8.mUnk_00 - a1->mUnk_00;
     v2 = b8.mUnk_04 - a1->mUnk_04;
     s32 v3 = func_02003108(v1, v2);
     if (a6 == 1 && v3 < a5) {
         struct UnkS32x2 b0 = b8;
-        func_ov002_020ec3c4((struct Unkov002_020ec2b4_9 *) a0, (struct UnkS32x4 *) &b0, a2,
-                            (struct UnkS32x2 *) &b8);
+        func_ov002_020ec3c4((struct UnkS32x4 *) &b0, a2, (struct UnkS32x2 *) &b8);
         v1 = b8.mUnk_00 - a1->mUnk_00;
         v2 = b8.mUnk_04 - a1->mUnk_04;
         v3 = func_02003108(v1, v2);
@@ -80,13 +79,13 @@ void func_ov002_020ebfe0(void *a0, struct UnkS32x4 *a1, struct UnkS32x2 *a2,
     a3->mUnk_04 = b8.mUnk_04;
 }
 
-static inline void func_ov002_020ec2b4_inline(struct Unkov002_020ec5d8Z *a0, struct UnkS32x2 *p, s32 i) {
-    struct UnkS32x2 *d = &a0->mUnk_00[i];
+static inline void func_ov002_020ec2b4_inline(CFieldFollowTrail *a0, struct UnkS32x2 *p, s32 i) {
+    Unk020031ac *d = &a0->mUnk_00[i];
     d->mUnk_00 = p->mUnk_00;
     d->mUnk_04 = p->mUnk_04;
     a0->mUnk_100++;
 }
-void func_ov002_020ec2b4(struct Unkov002_020ec5d8Z *a0, struct UnkS32x2 *a1) {
+void CFieldFollowTrail::func_ov002_020ec2b4(struct UnkS32x2 *a1) {
     s32 v5;
     s32 v6;
     u32 v7 __attribute__((aligned(4)));
@@ -95,20 +94,20 @@ void func_ov002_020ec2b4(struct Unkov002_020ec5d8Z *a0, struct UnkS32x2 *a1) {
     s32 v1;
     s32 v4;
 
-    v1 = a0->mUnk_100;
+    v1 = mUnk_100;
     v2 = a1->mUnk_04 & ~0x7fff;
     v3 = a1->mUnk_00 & ~0x7fff;
     if (v1 != 0) {
-        v4 = a0->mUnk_104 + v1;
+        v4 = mUnk_104 + v1;
         v5 = (v4 - 1) & 0x1f;
-        if (v3 == (a0->mUnk_00[v5].mUnk_00 & ~0x7fff) && v2 == (a0->mUnk_00[v5].mUnk_04 & ~0x7fff)) {
+        if (v3 == (mUnk_00[v5].mUnk_00 & ~0x7fff) && v2 == (mUnk_00[v5].mUnk_04 & ~0x7fff)) {
             return;
         }
         v6 = 0;
         if (v1 > 0) {
             do {
-                if (v3 == (a0->mUnk_00[v5].mUnk_00 & ~0x7fff) && v2 == (a0->mUnk_00[v5].mUnk_04 & ~0x7fff)) {
-                    a0->mUnk_100 = a0->mUnk_100 - v6;
+                if (v3 == (mUnk_00[v5].mUnk_00 & ~0x7fff) && v2 == (mUnk_00[v5].mUnk_04 & ~0x7fff)) {
+                    mUnk_100 = mUnk_100 - v6;
                     return;
                 }
                 v5 = (v5 - 1) & 0x1f;
@@ -119,33 +118,16 @@ void func_ov002_020ec2b4(struct Unkov002_020ec5d8Z *a0, struct UnkS32x2 *a1) {
             return;
         }
         v7 = v4 << 0x1b;
-        *(s32 *) ((u8 *) a0 + (v7 >> 0x18)) = a1->mUnk_00;
-        *(s32 *) ((u8 *) a0 + (v7 >> 0x18) + 4) = a1->mUnk_04;
-        a0->mUnk_100 = a0->mUnk_100 + 1;
+        *(s32 *) ((u8 *) this + (v7 >> 0x18)) = a1->mUnk_00;
+        *(s32 *) ((u8 *) this + (v7 >> 0x18) + 4) = a1->mUnk_04;
+        mUnk_100 = mUnk_100 + 1;
         return;
     }
-    a0->mUnk_104 = 0;
-    func_ov002_020ec2b4_inline(a0, a1, a0->mUnk_104);
+    mUnk_104 = 0;
+    func_ov002_020ec2b4_inline(this, a1, mUnk_104);
 }
 
-struct Unkov002_020ec2b4_9 {
-    /* 000 */ Unk020031ac mUnk_00[4];
-    /* 020 */ u8 pad_20[0x4];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ u8 pad_2c[0x8];
-    /* 034 */ struct Unk02058a20_19 *mUnk_34;
-    /* 038 */ u8 pad_38[0xc8];
-    /* 100 */ s32 mUnk_100;
-    /* 104 */ s32 mUnk_104;
-    /* 108 */ struct Unk020b617c *mUnk_108;
-    /* 10c */ struct Unk020b617c *mUnk_10c;
-    /* 110 */ s32 mUnk_110;
-    /* 114 */ s32 mUnk_114;
-};
-
-void func_ov002_020ec3c4(struct Unkov002_020ec2b4_9 *a0, struct UnkS32x4 *a1, struct UnkS32x2 *a2,
-                         struct UnkS32x2 *a3) {
+void CFieldFollowTrail::func_ov002_020ec3c4(struct UnkS32x4 *a1, struct UnkS32x2 *a2, struct UnkS32x2 *a3) {
     s32 v8;
     s32 v9;
     s32 v10;
@@ -155,15 +137,15 @@ void func_ov002_020ec3c4(struct Unkov002_020ec2b4_9 *a0, struct UnkS32x4 *a1, st
 
     s32 x = a1->mUnk_00 >> 0xc;
     s32 y = a1->mUnk_04 >> 0xc;
-    if (x == a0->mUnk_00[a0->mUnk_104].mUnk_00 >> 0xc && y == a0->mUnk_00[a0->mUnk_104].mUnk_04 >> 0xc &&
-        a0->mUnk_100 > 1) {
-        a0->mUnk_104 = (a0->mUnk_104 + 1) & 0x1f;
-        a0->mUnk_100 = a0->mUnk_100 - 1;
+    if (x == mUnk_00[mUnk_104].mUnk_00 >> 0xc && y == mUnk_00[mUnk_104].mUnk_04 >> 0xc &&
+        mUnk_100 > 1) {
+        mUnk_104 = (mUnk_104 + 1) & 0x1f;
+        mUnk_100 = mUnk_100 - 1;
     }
-    a3->mUnk_00 = a0->mUnk_00[a0->mUnk_104].mUnk_00;
-    a3->mUnk_04 = a0->mUnk_00[a0->mUnk_104].mUnk_04;
+    a3->mUnk_00 = mUnk_00[mUnk_104].mUnk_00;
+    a3->mUnk_04 = mUnk_00[mUnk_104].mUnk_04;
     v8 = FX_Atan2Idx(a2->mUnk_04 - a1->mUnk_04, a2->mUnk_00 - a1->mUnk_00) << 0x10;
-    Unk020031ac *next = &a0->mUnk_00[a0->mUnk_104];
+    Unk020031ac *next = &mUnk_00[mUnk_104];
     s32 v6 = next->mUnk_00 - a1->mUnk_00;
     s32 v7 = next->mUnk_04 - a1->mUnk_04;
     v9 = (s16) ((v8 >> 0x10) - (s16) FX_Atan2Idx(v7, v6));
@@ -173,23 +155,23 @@ void func_ov002_020ec3c4(struct Unkov002_020ec2b4_9 *a0, struct UnkS32x4 *a1, st
     if (v9 <= 0x4000) {
         return;
     }
-    v10 = a0->mUnk_100;
-    v11 = (a0->mUnk_104 + v10 - 1) & 0x1f;
+    v10 = mUnk_100;
+    v11 = (mUnk_104 + v10 - 1) & 0x1f;
     v12 = 1;
-    for (; v12 < a0->mUnk_100; v12++) {
+    for (; v12 < mUnk_100; v12++) {
         v13 = (s16) ((v8 >> 0x10) - (s16) FX_Atan2Idx(v7, v6));
         if (v13 < 0) {
             v13 = -v13;
         }
         if (v13 > 0x4000) {
-            Unk020031acB sp10 = a0->mUnk_00[v11];
+            Unk020031acB sp10 = mUnk_00[v11];
             u8 sp8[8];
             if (data_ov002_0212981c.func_ov002_020eaec8((Unk020031ac *) a1, (Unk020031ac *) &sp10, (s32) 0x7000,
                                     (Unk020031ac *) sp8, (s32) 1) == 0) {
-                a0->mUnk_100 = a0->mUnk_100 - ((v11 - a0->mUnk_104 + 0x20) & 0x1f);
-                a0->mUnk_104 = v11;
-                a3->mUnk_00 = a0->mUnk_00[v11].mUnk_00;
-                a3->mUnk_04 = a0->mUnk_00[a0->mUnk_104].mUnk_04;
+                mUnk_100 = mUnk_100 - ((v11 - mUnk_104 + 0x20) & 0x1f);
+                mUnk_104 = v11;
+                a3->mUnk_00 = mUnk_00[v11].mUnk_00;
+                a3->mUnk_04 = mUnk_00[mUnk_104].mUnk_04;
                 return;
             }
         }
@@ -197,7 +179,7 @@ void func_ov002_020ec3c4(struct Unkov002_020ec2b4_9 *a0, struct UnkS32x4 *a1, st
     }
 }
 
-Unk020031ac *func_ov002_020ec5a4(s32 a0, CFieldPartyNpc *a1) {
+Unk020031ac *CFieldFollowTrail::func_ov002_020ec5a4(CFieldActor *a1) {
     switch ((((u32) a1->mUnk_08 >> 0x1c) & 0xf)) {
         case 1:
             return &a1->mUnk_b0.mUnk_04;
@@ -209,30 +191,30 @@ static inline Unk020031acB func_ov002_020ec5d8_inline(const Unk020031ac &a, cons
     return Unk020031acB(a.mUnk_00 - b.mUnk_00, a.mUnk_04 - b.mUnk_04);
 }
 
-s32 func_ov002_020ec5d8(struct Unkov002_020ec5d8Z *a0, CFieldPartyNpc *a1, s32 a2) {
-    Unk020031ac v1 = *func_ov002_020ec5a4((s32) a0, a0->mUnk_108);
-    Unk020031ac v2 = *func_ov002_020ec5a4((s32) a0, a0->mUnk_10c);
+s32 CFieldFollowTrail::func_ov002_020ec5d8(CFieldActor *a1, s32 a2) {
+    Unk020031ac v1 = *func_ov002_020ec5a4(mUnk_108);
+    Unk020031ac v2 = *func_ov002_020ec5a4(mUnk_10c);
     Unk020031ac v3;
-    v3.mUnk_00 = v1.mUnk_00 + a0->mUnk_110.mUnk_00;
-    v3.mUnk_04 = v1.mUnk_04 + a0->mUnk_110.mUnk_04;
-    Unk020031ac v4 = *func_ov002_020ec5a4((s32) a0, a1);
+    v3.mUnk_00 = v1.mUnk_00 + mUnk_110.mUnk_00;
+    v3.mUnk_04 = v1.mUnk_04 + mUnk_110.mUnk_04;
+    Unk020031ac v4 = *func_ov002_020ec5a4(a1);
     Unk020031acB v5 = func_ov002_020ec5d8_inline(v3, v4);
     if (v5.mUnk_00 == 0 && v5.mUnk_04 == 0) {
-        a0->mUnk_100 = 0;
+        mUnk_100 = 0;
         return 1;
     }
-    if (v3.mUnk_00 != a0->mUnk_00[a0->mUnk_104].mUnk_00 || v3.mUnk_04 != a0->mUnk_00[a0->mUnk_104].mUnk_04) {
-        if (data_ov002_0212981c.func_ov002_020eaec8(&v4, &v3, 0x7000, 0, 1) == 0) {
-            a0->mUnk_100 = 0;
-            func_ov002_020ec2b4(a0, (struct UnkS32x2 *) &v3);
+    if (v3.mUnk_00 != mUnk_00[mUnk_104].mUnk_00 || v3.mUnk_04 != mUnk_00[mUnk_104].mUnk_04) {
+        if (func_ov002_020eaec8(&data_ov002_0212981c, &v4, &v3, 0x7000, 0, 1) == 0) {
+            mUnk_100 = 0;
+            func_ov002_020ec2b4((struct UnkS32x2 *) &v3);
         } else {
-            func_ov002_020ec2b4(a0, (struct UnkS32x2 *) &v2);
-            func_ov002_020ec3c4((struct Unkov002_020ec2b4_9 *) a0, (struct UnkS32x4 *) &v4,
+            func_ov002_020ec2b4((struct UnkS32x2 *) &v2);
+            func_ov002_020ec3c4((struct UnkS32x4 *) &v4,
                                 (struct UnkS32x2 *) &v2, (struct UnkS32x2 *) &v3);
             if (v4.mUnk_00 == v3.mUnk_00 && v4.mUnk_04 == v3.mUnk_04) {
-                v3 = Unk020031acB(v1.mUnk_00 + a0->mUnk_110.mUnk_00, v1.mUnk_04 + a0->mUnk_110.mUnk_04);
-                a0->mUnk_100 = 0;
-                func_ov002_020ec2b4(a0, (struct UnkS32x2 *) &v3);
+                v3 = Unk020031acB(v1.mUnk_00 + mUnk_110.mUnk_00, v1.mUnk_04 + mUnk_110.mUnk_04);
+                mUnk_100 = 0;
+                func_ov002_020ec2b4((struct UnkS32x2 *) &v3);
             }
         }
     }
@@ -240,13 +222,13 @@ s32 func_ov002_020ec5d8(struct Unkov002_020ec5d8Z *a0, CFieldPartyNpc *a1, s32 a
     return 0;
 }
 
-s32 func_ov002_020ec788(struct Unkov002_020ec788Y *a0) {
-    struct Unkov002_020ec788Z *v1;
+s32 CFieldFollowTrail::func_ov002_020ec788() {
+    CFieldActor *v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = a0->mUnk_108;
+    v1 = mUnk_108;
     v2 = 1;
     v3 = v1->mUnk_134;
     if (v3 == 0) {

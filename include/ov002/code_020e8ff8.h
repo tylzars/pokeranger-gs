@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov002/field_follow_trail.h"
 #include "types.h"
 
 class CFieldPlayer;
@@ -24,10 +25,6 @@ public:
     /* 008 */ s32 mUnk_08;
     /* 00c */ s32 mUnk_0c;
     /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ u8 pad_1c[0xc];
-    /* 028 */ s32 mUnk_28;
 };
 
 struct Unk020bd31c;
@@ -37,35 +34,32 @@ public:
         mUnk_08 = -0x8000;
         mUnk_0c = -0x8000;
         mUnk_10 = 0x8000;
-        mUnk_114 = 0;
-        mUnk_11c = 0;
-        mUnk_120 = 0;
-        mUnk_124 = 0;
-        mUnk_128 = 0;
+        mUnk_14.mUnk_100 = 0;
+        mUnk_14.mUnk_108 = 0;
+        mUnk_14.mUnk_10c = 0;
+        mUnk_14.mUnk_110.mUnk_00 = 0;
+        mUnk_14.mUnk_110.mUnk_04 = 0;
         mUnk_12c = 0;
         mUnk_130 = 0;
     }
     ~CFieldCompanionState() {}
-    void func_ov002_020e946c(void *a1, s32 a2);
+    void func_ov002_020e946c(class CActor *a1, s32 a2);
+    void func_ov002_020e96cc(class CActor *a1, s32 a2);
+    void func_ov002_020e986c(struct Unk020bd31c *a1, s32 a2);
+    void func_ov002_020e98a4(struct Unk020bd31c *a1, struct UnkS32x4 *a2, struct UnkS32x4 *a3);
     void func_ov002_020d8cf8_inline2(s32 a, s32 b) {
         mUnk_08 = a;
         mUnk_0c = b;
     }
     void func_ov002_020eab28_inline(s32 a, s32 b) {
-        mUnk_124 = a;
-        mUnk_128 = b;
+        mUnk_14.mUnk_110.mUnk_00 = a;
+        mUnk_14.mUnk_110.mUnk_04 = b;
     }
     virtual void func_v0();
     virtual void func_v1(s32 a1, void *a2);
     virtual void func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2);
 
-    /* 02c */ u8 pad_2c[0xe8];
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ u8 pad_118[0x4];
-    /* 11c */ CFieldPlayer *mUnk_11c;
-    /* 120 */ s32 mUnk_120;
-    /* 124 */ s32 mUnk_124;
-    /* 128 */ s32 mUnk_128;
+    /* 014 */ CFieldFollowTrail mUnk_14;
     /* 12c */ s32 mUnk_12c;
     /* 130 */ s32 mUnk_130;
 };

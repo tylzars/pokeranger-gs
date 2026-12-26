@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov002/field_follow_trail.h"
 #include "ov003/code_020eb170.h"
 #include "unk_plain_types.h"
 #include "types.h"
@@ -37,7 +38,6 @@ struct Unk02096bac;
 struct Unk020a1e78;
 struct Unk020bd31c;
 struct Unkov002_020e9214B;
-struct Unkov002_020ec2b4;
 struct Unkov002_020ec880B;
 struct Unkov002_0210b5bcA;
 struct Unkov002_0210d3ecC;
@@ -417,22 +417,6 @@ struct Unkov002_020ec880B {
     /* c */ s32 mUnk_0c;
 };
 
-struct Unkov002_020ec2b4 {
-    /* 000 */ struct UnkS32x2 mUnk_00[4];
-    /* 020 */ u8 pad_20[0x4];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ u8 pad_2c[0x8];
-    /* 034 */ struct Unk01ff8050B *mUnk_34;
-    /* 038 */ u8 pad_38[0xc8];
-    /* 100 */ s32 mUnk_100;
-    /* 104 */ s32 mUnk_104;
-    /* 108 */ struct Unk020bd31c *mUnk_108;
-    /* 10c */ struct Unk020bd31c *mUnk_10c;
-    /* 110 */ s32 mUnk_110;
-    /* 114 */ s32 mUnk_114;
-};
-
 struct Unkov002_0210b5bcA {
     /* 000 */ void *mUnk_00;
     /* 004 */ s32 mUnk_04;
@@ -608,7 +592,7 @@ struct Unk020bd31c {
     /* 08c4 */ s32 mUnk_8c4;
     /* 08c8 */ s32 mUnk_8c8;
     /* 08cc */ u8 pad_8cc[0x38];
-    /* 0904 */ struct Unkov002_020ec2b4 mUnk_904;
+    /* 0904 */ CFieldFollowTrail mUnk_904;
     /* 0a1c */ s32 mUnk_a1c;
     /* 0a20 */ s32 mUnk_a20;
     /* 0a24 */ u8 pad_a24[0x74];

@@ -85,6 +85,11 @@ public:
     virtual void func_v5(s32 a1, s32 a2);
     virtual void func_v7(s32 a1, struct Unkov002_020f9ff8 *a2);
     virtual void func_v8();
+
+    /* 014 */ s32 mUnk_14;
+    /* 018 */ s32 mUnk_18;
+    /* 01c */ u8 pad_1c[0xc];
+    /* 028 */ s32 mUnk_28;
 };
 
 struct Unkov002_020e8ef8 {

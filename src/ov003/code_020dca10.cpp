@@ -208,7 +208,7 @@ struct Unk020b617c_23 {
     /* 08c4 */ s32 mUnk_8c4;
     /* 08c8 */ s32 mUnk_8c8;
     /* 08cc */ u8 pad_8cc[0x38];
-    /* 0904 */ Unkov002_020ec2b4 mUnk_904;
+    /* 0904 */ CFieldFollowTrail mUnk_904;
     /* 0a1c */ s32 mUnk_a1c;
     /* 0a20 */ s32 mUnk_a20;
     /* 0a24 */ u8 pad_a24[0x74];

@@ -6,7 +6,6 @@
 
 struct Unk020bd31c;
 
-struct Unkov002_020e9214;
 struct Unk01ff8050B;
 struct ScriptBlock;
 struct Unkov002_020db5b4Y;
@@ -27,5 +26,3 @@ struct Unkov002_020f9ff8 {
     /* 85e */ u8 mUnk_85e;
 };
 
-void func_ov002_020e986c(s32 a0, Unk020bd31c *a1, s32 a2);
-void func_ov002_020e98a4(struct Unkov002_020e9214 *a0, Unk020bd31c *a1, UnkS32x4 *a2, UnkS32x4 *a3);
