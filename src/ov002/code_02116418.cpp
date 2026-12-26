@@ -571,7 +571,7 @@ void CReleaseScene::func_ov002_021175d4() {
 }
 
 s32 CReleaseScene::func_ov002_02117838() {
-    Unk020031ac b0 = data_ov002_0211fbfc[4];
+    Unk020031ac b0 = {0x48, 0xa0};
     CTouchPanel *v7;
     UnkStruct_020b617c *b1 = &data_020b617c;
 
@@ -597,7 +597,7 @@ s32 CReleaseScene::func_ov002_02117838() {
 }
 
 s32 CReleaseScene::func_ov002_0211791c() {
-    Unk020031ac b0 = data_ov002_0211fbfc[3];
+    Unk020031ac b0 = {0xe1, -2};
     CTouchPanel *v3;
     UnkStruct_020b617c *b1 = &data_020b617c;
 
@@ -724,7 +724,6 @@ void CReleaseScene::func_ov002_02117d90() {
     } while (v1 < mUnk_18);
 }
 
-// non-matching: pool
 s32 CReleaseScene::func_ov002_02117e00(s32 a1) {
     if (mUnk_18 == 0) {
         return 0;
@@ -743,7 +742,6 @@ s32 CReleaseScene::func_ov002_02117e00(s32 a1) {
     return t[mUnk_18 - 1][a1];
 }
 
-// non-matching: pool
 s32 CReleaseScene::func_ov002_02117f20(s32 a1) {
     if (mUnk_18 == 0) {
         return 0;

@@ -682,7 +682,7 @@ src/ov002/code_02115a64.cpp:
 // provisional: file name and boundaries
 src/ov002/code_02116418.cpp:
     .text       start:0x02116418 end:0x02118d84
-    .rodata     start:0x0211fbfc end:0x0211fc84
+    .rodata     start:0x0211fbfc end:0x0211fd8c
     .data       start:0x021257c4 end:0x02125844
 
 // provisional: file name and boundaries
