@@ -173,7 +173,6 @@ void CCaptureResultState::func_v1(CCaptureContext *a1, s32 a2) {
     ProcMain((CCaptureContext *) a1, a2, data_ov003_0211e234, (Unkov003_020fb218B *) b4);
 }
 
-
 s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3,
                                              Unkov003_020fb218B *a4) {
     s32 v1;
@@ -248,8 +247,6 @@ s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandMa
     }
     return 0;
 }
-
-u8 data_ov003_0211c4e8[27] = "CaptureAddBrowserState.cpp";
 
 void CCaptureResultState::func_ov003_020fb4a8() {
     s32 v1;
@@ -336,6 +333,5 @@ struct Unkov003_020fb78cB {
     /* 8c */ s16 mUnk_8c;
 };
 
-extern u8 data_ov003_0211c4e8[];
 s32 func_02021c7c(...);
 s32 func_02021b1c(...);

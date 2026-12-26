@@ -29,7 +29,6 @@
 #include "main/code_02022580.h"
 #include "main/code_0203f3b8.h"
 
-char data_020a8c88[] = "%03d";
 s32 data_020a8c90[124] = {
     0,    0,    0,    0,    0,    0,    0,    0,    0x56, 0xb3, 0x53, 0xae, 0x5a, 0xaf, 0x60, 0x9d, 0x57, 0x9d,
     0x57, 0x96, 0x6e, 0xa3, 0x6b, 0xab, 0x6b, 0xab, 0,    0,    0x76, 0x9b, 0x76, 0x95, 0x6d, 0x95, 0x61, 0x93,
@@ -147,8 +146,8 @@ void func_02060e54(struct Unk02060e54Z *a0) {
         (a0->mUnk_00)
             ->func_02016750(1, 7, v1->func_0200918c(0x10000e4, 7), 0xe, 0, 7, 0, 0);
     }
-    OS_SPrintf(b20, data_020a8c88, v2);
-    ((UnkStruct_02016094 *) a0->mUnk_00)->func_02016750(1, 7, b20, 0x1b, 0, 7, 0, 0);
+    OS_SPrintf(b20, "%03d", v2);
+    a0->mUnk_00->func_02016750(1, 7, b20, 0x1b, 0, 7, 0, 0);
     if (a0->mUnk_14 >= 0x1f4) {
         (a0->mUnk_00)
             ->func_02016750(1, 0xa, v1->func_0200918c(0x100003d, 0x1f1), 4, 1, 0xb, 0, 0);

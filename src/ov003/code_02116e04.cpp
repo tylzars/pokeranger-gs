@@ -1,4 +1,7 @@
 #include "unk_plain_types.h"
+#include "ov003/code_020ef41c.h"
+#include "ov003/code_020fde3c.h"
+#include "ov003/code_021198c8.h"
 #include "ov003/code_02116e04.h"
 #include "ov003/code_020f3408.h"
 #include "ov003/code_02116654.h"
@@ -91,10 +94,6 @@
 #include "main/code_02010000.h"
 #include "gx_inlines.h"
 #include "ov002/code_020e4224.h"
-
-#include "ov003/code_020ef41c.h"
-#include "ov003/code_020fde3c.h"
-#include "ov003/code_021198c8.h"
 
 struct Unkov003_0211e228 *data_ov003_0211e228;
 

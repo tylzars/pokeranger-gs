@@ -52,6 +52,10 @@
 #include "main/code_0200d218.h"
 #include "gx_inlines.h"
 
+typedef s32 (*FN)(...);
+
+extern "C" char SDK_OVERLAY_OV000_ID[];
+
 void *CDemoContext::func_v0(s32 a1) {
     switch (a1) {
         case 1:
@@ -76,7 +80,7 @@ void *CDemoContext::func_v0(s32 a1) {
     return 0;
 }
 
-void func_ov028_020d27fc(struct Unkov028_020d27fcZ *a0, void *a1) {
+void func_ov028_020d27fc(CDemoContext *a0, void *a1) {
     func_ov028_020d2838((s32) a0);
     MI_CpuCopy8(a1, a0->mUnk_674, GetStringLength(a1));
     a0->mUnk_1cc = a0->mUnk_1cc | 2;

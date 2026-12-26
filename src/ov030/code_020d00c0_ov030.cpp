@@ -41,11 +41,9 @@
 #include "unk_virtuals.h"
 #include "gx_inlines.h"
 
-// non-matching: pool
 CSignMemoContext data_ov030_020d5e30;
 
 struct Unkov030_020d1564Y *data_ov030_020d5e20;
-
 
 CSignMemoScene::CSignMemoScene() {}
 

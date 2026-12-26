@@ -5,9 +5,10 @@
 
 struct Unk020c5630 data_020c5630;
 
+OSMutex sDecodeMutex;
+
 NNSFndList sFreeCommandList;
 
-OSMutex sDecodeMutex;
 
 NNSSndStrmPlayer sStrmPlayer[4];
 

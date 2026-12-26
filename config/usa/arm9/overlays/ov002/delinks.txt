@@ -91,7 +91,7 @@ src/ov002/code_020e16a4.cpp:
     .text       start:0x020e16a4 end:0x020e3004
     .init       start:0x0211ffdc end:0x0212003c
     .ctor       start:0x021207d4 end:0x021207d8
-    .data       start:0x02121140 end:0x02121188
+    .data       start:0x02121140 end:0x021211b0
     .bss        start:0x02128bfc end:0x02128fb4
 
 // provisional: file name and boundaries
@@ -239,7 +239,7 @@ src/ov002/code_020eb434.cpp:
     .text       start:0x020eb434 end:0x020ebfe0
     .init       start:0x0212027c end:0x021202d4
     .ctor       start:0x02120814 end:0x02120818
-    .data       start:0x02121788 end:0x021217d8
+    .data       start:0x02121788 end:0x02121924
     .bss        start:0x02129848 end:0x021298a4
 
 // provisional: file name and boundaries
@@ -524,7 +524,7 @@ src/ov002/code_0210c2b4.cpp:
 src/ov002/code_0210cd90.cpp:
     .text       start:0x0210cd90 end:0x0210ff64
     .rodata     start:0x0211fb94 end:0x0211fbc4
-    .data       start:0x02125088 end:0x0212509c
+    .data       start:0x02124fb8 end:0x0212509c
     .bss        start:0x0212c5a8 end:0x0212c82c
 
 // provisional: file name and boundaries
@@ -543,29 +543,10 @@ src/ov002/code_02110c04.cpp:
 // provisional: file name and boundaries
 src/ov002/code_02110c58.cpp:
     .text       start:0x02110c58 end:0x02110f90
-    .data       start:0x02125160 end:0x021251cc
-
-// provisional: file name and boundaries
-src/ov002/code_02110f90.cpp:
-    .text       start:0x02110f90 end:0x0211126c
-    .data       start:0x021251cc end:0x02125210
-
-// provisional: file name and boundaries
-src/ov002/code_0211126c.cpp:
-    .text       start:0x0211126c end:0x0211164c
-    .data       start:0x02125210 end:0x02125258
-
-// provisional: file name and boundaries
-src/ov002/code_0211164c.cpp:
-    .text       start:0x0211164c end:0x0211192c
-    .data       start:0x02125258 end:0x021252a0
-
-// provisional: file name and boundaries
-src/ov002/code_02110c58.cpp:
-    .text       start:0x02110c58 end:0x02110f90
     .init       start:0x021205c0 end:0x021205f8
     .ctor       start:0x02120848 end:0x0212084c
     .bss        start:0x0212c84c end:0x0212c86c
+    .data       start:0x02125160 end:0x021251cc
 
 // provisional: file name and boundaries
 src/ov002/code_02110f90.cpp:

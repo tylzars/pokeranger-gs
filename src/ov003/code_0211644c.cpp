@@ -86,6 +86,84 @@
 #include "main/code_0204123c.h"
 #include "main/code_02041f08.h"
 
+s32 Unkov003_0211644c::func_ov003_0211644c(s32 a1, UnkS32x2 *a2) {
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+    s32 v7;
+    s32 v8;
+    s32 v10;
+    s32 v11;
+    s32 v12;
+    s32 v13;
+
+    switch (mUnk_14) {
+        case 1:
+        case 2:
+            v3 = ((a2->mUnk_04 >> 0xc) + 0xcc0) * 0xc0;
+            v4 = ((a2->mUnk_00 >> 0xc) + 0x1100) * 0x100;
+            v5 = v4 / 0x2200;
+            v6 = v3 / 0x1980;
+            v7 = 0;
+            if (mUnk_260 == 0) {
+                v8 = mUnk_00;
+                v7 = v5 >= v8 && v5 < v8 + mUnk_08 && v6 >= mUnk_04 && v6 < mUnk_04 + mUnk_0c;
+            } else {
+                v10 = v6 - mUnk_04;
+                v11 = v5 - mUnk_00;
+                v12 = mUnk_08;
+                if (v11 * v11 + v10 * v10 < v12 * v12) {
+                    v7 = 1;
+                }
+            }
+            if ((mUnk_258 & 1) != 0) {
+                v7 = v7 == 0;
+            }
+            v13 = 0;
+            if (v7 == 1) {
+                if (mUnk_14 == 1) {
+                    ((UnkStruct_02113da0 *) ((a1 + 0xe60)))->func_ov003_021140b8(mUnk_20, mUnk_24);
+                } else {
+                    ((ScriptRunner *) mUnk_2c)->func_02065940((u8 *) mUnk_50, 0x80);
+                    ((ScriptRunner *) mUnk_2c)
+                        ->StartNamedFunction(func_02021700((CScriptData *) (a1 + 0x1fd0)),
+                                             (void *) mUnk_254);
+                    mUnk_14 = 3;
+                    v13 = 1;
+                }
+            }
+            if (!v13) {
+                break;
+            }
+        case 3:
+            v2 = ((ScriptRunner *) mUnk_2c)->ExecInstructions(0xfffff);
+            mUnk_250 = v2;
+            if (v2 == 2) {
+                mUnk_14 = 2;
+            }
+            break;
+    }
+    return 0;
+}
+
+void Unkov003_0211644c::func_ov003_021165e8(s32 a1, Unk020f4380 a2, s32 a3, s32 a4) {
+    mUnk_10 = 1;
+    mUnk_00 = a2.x;
+    mUnk_04 = a2.y;
+    mUnk_08 = a2.w;
+    mUnk_0c = a2.h;
+    mUnk_18 = a1;
+    mUnk_254 = a4;
+    mUnk_14 = 2;
+    if (a3 != 0) {
+        mUnk_258 = mUnk_258 | 1;
+    }
+    mUnk_25c = 2;
+    mUnk_260 = 0;
+}
+
 void Unkov003_0211644c::func_ov003_02116654(s32 a1, Vec3 a2, s32 a3, s32 a4) {
     mUnk_10 = 1;
     mUnk_00 = a2.x;
@@ -266,3 +344,5 @@ static inline s32 Mul12_(s32 a) {
 }
 
 
+extern u8 data_ov003_0211da08[];
+extern u8 data_ov003_0211db84[];

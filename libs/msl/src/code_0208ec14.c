@@ -276,8 +276,6 @@ void RoundDigitText(DecDigits *record, int keepCount) {
     record->len = keepCount;
 }
 
-
-
 static inline int FormatFloat_inline(int c) {
     return ISUPPER(c);
 }

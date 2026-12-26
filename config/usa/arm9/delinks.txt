@@ -299,7 +299,7 @@ src/main/code_0200df78.cpp:
 // provisional: file name and boundaries
 src/main/code_0200e470.cpp:
     .text       start:0x0200e470 end:0x0200f3b8
-    .data       start:0x020a27ac end:0x020a27d0
+    .data       start:0x020a2798 end:0x020a27e4
 
 // provisional: file name and boundaries
 src/main/code_0200f3b8.cpp:
@@ -990,10 +990,12 @@ src/main/code_02061940.cpp:
 // provisional: file name and boundaries
 src/main/code_02061d00.cpp:
     .text       start:0x02061d00 end:0x02061d18
+    .data       start:0x020a9204 end:0x020a9244
 
 // provisional: file name and boundaries
 src/main/code_02061d18.cpp:
     .text       start:0x02061d18 end:0x020628b4
+    .data       start:0x020a9244 end:0x020a9304
 
 // provisional: file name and boundaries
 src/main/code_020628b4.cpp:
@@ -2940,8 +2942,8 @@ libs/msl/src/code_02090b3c.c:
     .text       start:0x02090b3c end:0x02091f60
     .exceptix   start:0x020957e8 end:0x0209586c
     .rodata     start:0x020a196c end:0x020a1b6c
-    .data       start:0x020a9ec8 end:0x020a9f9c
     .bss        start:0x020d0080 end:0x020d0084
+    .data       start:0x020a9ec8 end:0x020a9f9c
 
 // provisional: file name and boundaries
 libs/msl/src/soft_double_arithmetic_and_float_add.s:

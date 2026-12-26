@@ -9,7 +9,6 @@
 #include "stream_write_and_wide_string_conversion.h"
 #include "print_memory_multibyte_write.h"
 
-
 u32 FwriteBody(const char *data, u32 itemSize, u32 itemCount, FILE *stream);
 
 void ConvertNewlinesNop(u8 *buffer, u32 *length);

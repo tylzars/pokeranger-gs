@@ -35,6 +35,8 @@ const u8 data_ov028_020dc998[24] = {0, 0, 0x42, 0, 4, 0, 1, 0, 0, 0, 0x66, 0, 6,
 const u8 data_ov028_020dc9b0[48] = {0, 0, 0xe,  0, 5, 0, 1, 0, 0x3c, 0, 0x4b, 0, 7,    0,    1,   0,
                                     0, 0, 0x69, 0, 4, 0, 1, 0, 0,    0, 0x8d, 0, 6,    0,    1,   0,
                                     0, 0, 0xa9, 0, 8, 0, 1, 0, 0x80, 0, 0x2d, 0, 0xff, 0xff, 0xd, 0};
+u8 data_ov028_020dd6bc[19] = "GameTitleScene.cpp";
+
 void func_ov028_020dc33c(s32 a0) {
     CBGText *v2 __attribute__((aligned(4)));
     s32 v5;
@@ -147,7 +149,6 @@ CGameTitleScene::CGameTitleScene() {}
 
 CGameTitleScene::~CGameTitleScene() {}
 
-
 void CGameTitleScene::LoadResource() {
     data_020aa2d4->func_02002960(0, "GameTitleScene.cpp", 0x36, __FUNCTION__);
     CDemoContext *gp;
@@ -172,3 +173,27 @@ void CGameTitleScene::func_v14() {
     mUnk_14->mUnk_1c4 = 0;
 }
 
+/* the handlers of the demo system calls, installed as syscall page 0xe */
+void (*data_ov028_020dceb4[66])(void) = {
+    (void (*)(void)) func_ov028_020d3248, (void (*)(void)) func_ov028_020d3280, (void (*)(void)) func_ov028_020d329c,
+    (void (*)(void)) func_ov028_020d32b8, (void (*)(void)) func_ov028_020d32e0, (void (*)(void)) func_ov028_020d3324,
+    (void (*)(void)) func_ov028_020d3354, (void (*)(void)) func_ov028_020d3380, (void (*)(void)) func_ov028_020d33b0,
+    (void (*)(void)) func_ov028_020d33d4, (void (*)(void)) func_ov028_020d33f8, (void (*)(void)) func_ov028_020d3438,
+    (void (*)(void)) func_ov028_020d3490, (void (*)(void)) func_ov028_020d34e4, (void (*)(void)) func_ov028_020d353c,
+    (void (*)(void)) func_ov028_020d3570, (void (*)(void)) func_ov028_020d3594, (void (*)(void)) func_ov028_020d35c4,
+    (void (*)(void)) func_ov028_020d35e4, (void (*)(void)) func_ov028_020d3624, (void (*)(void)) func_ov028_020d366c,
+    (void (*)(void)) func_ov028_020d36b4, (void (*)(void)) func_ov028_020d36e8, (void (*)(void)) func_ov028_020d3724,
+    (void (*)(void)) func_ov028_020d376c, (void (*)(void)) func_ov028_020d37b4, (void (*)(void)) func_ov028_020d37cc,
+    (void (*)(void)) func_ov028_020d382c, (void (*)(void)) func_ov028_020d3850, (void (*)(void)) func_ov028_020d3874,
+    (void (*)(void)) func_ov028_020d389c, (void (*)(void)) func_ov028_020d38c4, (void (*)(void)) func_ov028_020d38f4,
+    (void (*)(void)) func_ov028_020d391c, (void (*)(void)) func_ov028_020d3930, (void (*)(void)) func_ov028_020d3958,
+    (void (*)(void)) func_ov028_020d3990, (void (*)(void)) func_ov028_020d39b8, (void (*)(void)) func_ov028_020d39f0,
+    (void (*)(void)) func_ov028_020d3a18, (void (*)(void)) func_ov028_020d3a38, (void (*)(void)) func_ov028_020d3a64,
+    (void (*)(void)) func_ov028_020d3a80, (void (*)(void)) func_ov028_020d3acc, (void (*)(void)) func_ov028_020d3b04,
+    (void (*)(void)) func_ov028_020d3b34, (void (*)(void)) func_ov028_020d3bb0, (void (*)(void)) func_ov028_020d3bcc,
+    (void (*)(void)) func_ov028_020d3bfc, (void (*)(void)) func_ov028_020d3c10, (void (*)(void)) func_ov028_020d3c24,
+    (void (*)(void)) func_ov028_020d3c44, (void (*)(void)) func_ov028_020d3c80, (void (*)(void)) func_ov028_020d3cc0,
+    (void (*)(void)) func_ov028_020d3cdc, (void (*)(void)) func_ov028_020d3cf8, (void (*)(void)) func_ov028_020d3d14,
+    (void (*)(void)) func_ov028_020d3d2c, (void (*)(void)) func_ov028_020d3d48, (void (*)(void)) func_ov028_020d3d64,
+    (void (*)(void)) func_ov028_020d3d80, (void (*)(void)) func_ov028_020d3d9c, (void (*)(void)) func_ov028_020d3db8,
+    (void (*)(void)) func_ov028_020d3dd4, (void (*)(void)) func_ov028_020d3df4, 0};

@@ -1,3 +1,4 @@
+#include "ov003/code_0211a514.h"
 #include "unk_plain_types.h"
 #include "ov003/code_0210b67c.h"
 #include "main/code_02000b98.h"
@@ -69,6 +70,8 @@
 #include "main/code_02010d78.h"
 #include "ov003/code_020feb94.h"
 
+Unk0210bec8 data_ov003_02126308;
+
 const u8 data_ov003_02119798[24] = {0, 1, 0, 1, 0, 0, 0, 1, 0, 2, 2, 0, 0, 2, 0, 1, 1, 0, 0, 2, 0, 2, 3, 0};
 
 Unkov003_0210baec::Unkov003_0210baec() {
@@ -81,7 +84,8 @@ Unkov003_0210baec::~Unkov003_0210baec() {}
 
 extern const u8 data_ov003_02119798[];
 
-typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 } Unkov003_0210bb3cE;
+typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 }
+ Unkov003_0210bb3cE;
 
 void Unkov003_0210baec::func_ov003_0210bb3c() {
     s32 v1;
@@ -126,7 +130,7 @@ void Unkov003_0210baec::func_ov003_0210bc98(s32 a1) {
 }
 
 void Unkov003_0210baec::func_ov003_0210bcb4() {
-    Unkov003_021007a8 *v1;
+    Unkov003_02122cd8 *v1;
     s32 v2;
     s32 v3;
     u32 v4;
@@ -138,9 +142,9 @@ void Unkov003_0210baec::func_ov003_0210bcb4() {
 
     v1 = mUnk_00;
     if (v1) {
-        v2 = (u16) v1->mUnk_5c * 0x600;
+        v2 = (u16) v1->mUnk_58.y * 0x600;
         v3 = v2 / 0x10000;
-        s32 w = (u16) (v1->mUnk_58 + 0xaaa);
+        s32 w = (u16) (v1->mUnk_58.x + 0xaaa);
         if (w > 0x3555) {
             w = 0;
         }
@@ -226,7 +230,7 @@ inline CCsv2BinData::~CCsv2BinData() {}
 
 Unkov003_0210bec8::~Unkov003_0210bec8() {}
 
-s32 func_0204f158(...);
+typedef s32 (*FN)(...);
 
 CSkyPlayer::CSkyPlayer()
     : mUnk_258(0), mUnk_25c(0), mUnk_262(0), mUnk_264(0xc000), mUnk_2a4(0), mUnk_2a8(0), mUnk_2bc(0), mUnk_698(0x80000),
@@ -809,7 +813,7 @@ void CSkyPlayer::func_ov003_0210ce88() {
     }
     Vec3 a;
 
-    func_ov003_021008d8((Unkov003_02100394 *) mUnk_1d8, (UnkS32x6 *) func_v11(), mUnk_22c, (Unk0207178c *) &a);
+    mUnk_1d8->func_ov003_021008d8((UnkS32x6 *) func_v11(), mUnk_22c, (Unk0207178c *) &a);
     Vec3 b = a;
 
     mUnk_1dc.x = b.x;
@@ -1079,7 +1083,7 @@ void CSkyPlayer::func_ov003_0210d69c() {
         return;
     }
     func_ov003_0210dfd4((s32) &mUnk_b3c, (s32) v4, (s32) &mUnk_1dc);
-    func_0200ce9c(&data_020ab4a0, &mUnk_b3c);
+    data_020ab4a0.func_0200ce9c(&mUnk_b3c);
 }
 
 extern const u8 data_ov003_0211982c[];
@@ -1118,7 +1122,7 @@ void func_ov003_0210d70c(void *a0, Unkov003_02122cd8 *a1, CCaptureActorDataManag
                               -0x100, 5);
     actor->mUnk_1e8 = 0;
     ((CSkyPlayer *) actor)->func_ov003_0210c6e4(0);
-    actor->mUnk_1d8 = (Unkov003_021007a8 *) a1;
+    actor->mUnk_1d8 = (Unkov003_02122cd8 *) a1;
     actor->mUnk_20c = 0;
     actor->func_v9(0x80000, 0x78000);
     actor->func_v6();
@@ -1213,7 +1217,7 @@ s32 CSkyPlayer::func_ov003_0210d9d8(s32 a1) {
         mUnk_262 -= a1;
         mUnk_278 = -a1;
     }
-    mUnk_1d8->mUnk_5c = mUnk_262;
+    mUnk_1d8->mUnk_58.y = mUnk_262;
     return v1;
 }
 
@@ -1518,8 +1522,7 @@ void CSkyPlayer::CDrawBlur::func_v3(IDrawableListener *a1) {
     for (i = p->mUnk_198 - 1; i >= 1; i--) {
         if (p->mUnk_10[i].mUnk_04 != 0) {
             G3_RestoreMtx(0);
-            func_ov003_021007a8((Unkov003_021007a8 *) *(Unkov003_021007a8 **) (p->mUnk_0c + 0x1d8),
-                                (Unk0207178c *) &p->mUnk_10[i].mUnk_08, (s32 *) &sp4, (s32 *) &sp0);
+            (*(Unkov003_02122cd8 **) (p->mUnk_0c + 0x1d8))->func_ov003_021007a8((Unk0207178c *) &p->mUnk_10[i].mUnk_08, (s32 *) &sp4, (s32 *) &sp0);
             G3_Translate(sp4, sp0, mUnk_1a4);
             v8 = (u16) p->mUnk_10[i].mUnk_14 >> 4;
             G3_RotZ(((s16 *) &FX_SinCosTable_)[v8 << 1], ((s16 *) &FX_SinCosTable_)[(v8 << 1) + 1]);

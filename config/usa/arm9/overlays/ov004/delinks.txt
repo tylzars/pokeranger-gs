@@ -809,8 +809,8 @@ src/ov004/multiboot_parent_download.cpp:
 // provisional: file name and boundaries
 src/ov004/code_022939c8.cpp:
     .text       start:0x022939c8 end:0x02294b68
-    .data       start:0x022b2928 end:0x022b2c90
     .bss        start:0x022f1aa4 end:0x022f1aac
+    .data       start:0x022b2928 end:0x022b2c90
 
 // provisional: file name and boundaries
 src/ov004/child_wait_session.c:
@@ -958,15 +958,15 @@ src/ov004/code_0229c288.cpp:
 // provisional: file name and boundaries
 src/ov004/code_0229c4e8.cpp:
     .text       start:0x0229c4e8 end:0x0229c698
+    .bss        start:0x022f2a20 end:0x022f2a5c
     .rodata     start:0x022b0010 end:0x022b0020
     .data       start:0x022b2e30 end:0x022b2f30
-    .bss        start:0x022f2a20 end:0x022f2a5c
 
 // provisional: file name and boundaries
 src/ov004/code_0229c698.cpp:
     .text       start:0x0229c698 end:0x0229d610
-    .data       start:0x022b2f30 end:0x022b2ff0
     .bss        start:0x022f2a5c end:0x022f2b5c
+    .data       start:0x022b2f30 end:0x022b2ff0
 
 // provisional: file name and boundaries
 src/ov004/code_0229d610.cpp:
