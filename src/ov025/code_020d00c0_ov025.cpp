@@ -44,7 +44,30 @@
 #include "main/code_0206149c.h"
 #include "unk_virtuals.h"
 
-extern CDoubleScreenContext data_ov025_020d2b10;
+class CDoubleScreenContext *data_ov025_020d2b00;
+// non-matching: size
+CDoubleScreenContext data_ov025_020d2b10;
+
+Unk020c20cc data_ov025_020d28a8[54] = {
+    (Unk020c20cc) func_ov025_020d0ab8, (Unk020c20cc) func_ov025_020d0af0, (Unk020c20cc) func_ov025_020d0b0c,
+    (Unk020c20cc) func_ov025_020d0b28, (Unk020c20cc) func_ov025_020d0b50, (Unk020c20cc) func_ov025_020d0b7c,
+    (Unk020c20cc) func_ov025_020d0ba8, (Unk020c20cc) func_ov025_020d0bd0, (Unk020c20cc) func_ov025_020d0bf4,
+    (Unk020c20cc) func_ov025_020d0c44, (Unk020c20cc) func_ov025_020d0c84, (Unk020c20cc) func_ov025_020d0cdc,
+    (Unk020c20cc) func_ov025_020d0d30, (Unk020c20cc) func_ov025_020d0d88, (Unk020c20cc) func_ov025_020d0dbc,
+    (Unk020c20cc) func_ov025_020d0de0, (Unk020c20cc) func_ov025_020d0e10, (Unk020c20cc) func_ov025_020d0e30,
+    (Unk020c20cc) func_ov025_020d0e70, (Unk020c20cc) func_ov025_020d0eb8, (Unk020c20cc) func_ov025_020d0f00,
+    (Unk020c20cc) func_ov025_020d0f34, (Unk020c20cc) func_ov025_020d0f70, (Unk020c20cc) func_ov025_020d0f9c,
+    (Unk020c20cc) func_ov025_020d0fb0, (Unk020c20cc) func_ov025_020d1018, (Unk020c20cc) func_ov025_020d103c,
+    (Unk020c20cc) func_ov025_020d1060, (Unk020c20cc) func_ov025_020d1088, (Unk020c20cc) func_ov025_020d10b0,
+    (Unk020c20cc) func_ov025_020d10e0, (Unk020c20cc) func_ov025_020d1108, (Unk020c20cc) func_ov025_020d111c,
+    (Unk020c20cc) func_ov025_020d1144, (Unk020c20cc) func_ov025_020d117c, (Unk020c20cc) func_ov025_020d11a4,
+    (Unk020c20cc) func_ov025_020d11dc, (Unk020c20cc) func_ov025_020d1204, (Unk020c20cc) func_ov025_020d1224,
+    (Unk020c20cc) func_ov025_020d124c, (Unk020c20cc) func_ov025_020d1270, (Unk020c20cc) func_ov025_020d1298,
+    (Unk020c20cc) func_ov025_020d12b4, (Unk020c20cc) func_ov025_020d12d0, (Unk020c20cc) func_ov025_020d12ec,
+    (Unk020c20cc) func_ov025_020d1304, (Unk020c20cc) func_ov025_020d1320, (Unk020c20cc) func_ov025_020d133c,
+    (Unk020c20cc) func_ov025_020d1358, (Unk020c20cc) func_ov025_020d1374, (Unk020c20cc) func_ov025_020d1390,
+    (Unk020c20cc) func_ov025_020d13ac, (Unk020c20cc) func_ov025_020d13cc, NULL,
+};
 
 CDoubleScreenScene::CDoubleScreenScene() {}
 
