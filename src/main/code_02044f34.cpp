@@ -101,7 +101,7 @@ void CCommuScene::InitGraphics() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    func_02001e44((s32) &gEventFlags, (s32) func_02046510);
+    gEventFlags.func_02001e44(func_02046510);
     func_02009e60(&sp1c);
 }
 
@@ -134,7 +134,7 @@ void CCommuScene::LoadResource() {
 void CCommuScene::ReleaseResource() {
     CCommuFieldUpper *v1;
 
-    func_02001e44((s32) &gEventFlags, (s32) func_0200de38);
+    gEventFlags.func_02001e44(func_0200de38);
     func_020775d8((OSThread *) &data_020b9a00, 0);
     data_020bcf0c.func_0204b814();
     v1 = data_020b99f4;

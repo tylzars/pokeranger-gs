@@ -104,7 +104,7 @@ void CGameSystem::InitSystem(struct Unk020aa0a8 *a1) {
     data_020aa0c8.func_02000ff0(0);
     data_020aa7a0.func_0200998c();
     gEventFlags.func_02001e10();
-    func_02001e44((s32) &gEventFlags, (s32) func_0200de38);
+    gEventFlags.func_02001e44(func_0200de38);
     data_020aa7a0.func_02009aa0();
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
@@ -140,7 +140,7 @@ void CGameSystem::InitSystem(struct Unk020aa0a8 *a1) {
     data_020b61b0.func_020225d8(1);
     func_02005f5c();
     func_02005f88(0);
-    func_02005f98((s32(*)(...)) func_0200da20);
+    func_02005f98(func_0200da20);
     OS_CreateThread(&data_020ab4c8, (void (*)(void *)) func_0200dec4, &data_020ab588, (u8 *) data_020ab4b8 + 0x200,
                     0x200, 2);
     func_020778d4(&data_020ab4c8, 0x40);

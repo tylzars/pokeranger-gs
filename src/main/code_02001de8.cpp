@@ -30,13 +30,13 @@ CIrqControl::~CIrqControl() {}
 void CIrqControl::func_02001e10() {
     u16 r6old = reg_OS_IME;
     reg_OS_IME = 1;
-    func_02001e44((s32) this, (s32) 0);
-    func_02001e7c((s32) this, (s32) 0);
+    func_02001e44(0);
+    func_02001e7c(0);
 }
 
-void func_02001e44(s32 a0, s32 a1) {
+void CIrqControl::func_02001e44(void (*a1)(void)) {
     if (a1 != 0) {
-        OS_SetIrqFunction(1, (void (*)(void)) a1);
+        OS_SetIrqFunction(1, a1);
     } else {
         OS_SetIrqFunction(1, func_02001ec4);
     }
@@ -44,9 +44,9 @@ void func_02001e44(s32 a0, s32 a1) {
     GX_VBlankIntr(1);
 }
 
-void func_02001e7c(s32 a0, s32 a1) {
+void CIrqControl::func_02001e7c(void (*a1)(void)) {
     if (a1 != 0) {
-        OS_SetIrqFunction(2, (void (*)(void)) a1);
+        OS_SetIrqFunction(2, a1);
         OS_EnableIrqMask(2);
         GX_HBlankIntr(1);
         return;

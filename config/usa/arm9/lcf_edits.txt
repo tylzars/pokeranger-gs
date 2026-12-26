@@ -553,7 +553,7 @@ alias func_0200baa8 _ZN11Unk0200b91c13func_0200baa8Ev 0
 alias func_0200badc _ZN11Unk0200b91c13func_0200badcEv 0
 alias func_0200baf8 _ZN11Unk0200baf813func_0200baf8EP7UnkU8x4ii 0
 alias func_0200bb40 _ZN11Unk0200b91c13func_0200bb40Ev 0
-alias func_0200bb50 __arraydtor$5341 0
+alias func_0200bb50 __arraydtor$5339 0
 alias func_0200bbbc _Z13func_0200bbbcP8CTextureP12Unk0200bbbcYi 0
 alias func_0200bd90 _Z13func_0200bd90P12CTextureBaseP12Unk0200bbbcYi 0
 alias func_0200be4c _ZN17CTextureVramBlock13func_0200be4cEii 0
@@ -3602,7 +3602,7 @@ alias func_02002330 _ZN21CBinaryFileLoadManage13func_02002330Ei 0
 alias func_02005f5c _Z13func_02005f5cv 0
 alias func_02005f74 _Z13func_02005f74v 0
 alias func_02005f88 _Z13func_02005f88j 0
-alias func_02005f98 _Z13func_02005f98PFizE 0
+alias func_02005f98 _Z13func_02005f98PFvvE 0
 alias func_02005fa8 _ZN12CPowerManageD1Ev 0
 alias func_02005fac _ZN12Unk02005fc4ZC1Ev 0
 alias func_02005fb0 _ZN12Unk02005fc4ZD1Ev 0
@@ -4185,7 +4185,7 @@ alias _Z18_Z13func_02046510vz _Z13func_02046510v 0
 alias _Z18_Z13func_020472ecvz _ZN11CCommuScene13func_020472ecEv 0
 alias _Z18_Z13func_0204b810iz _ZN18UnkStruct_020bcf0c13func_0204b810Ev 0
 alias _Z19_Z10FreeObjectPvz _ZdlPv 0
-alias _Z19_Z13func_02001e44iiz _Z13func_02001e44ii 0
+alias _Z19_Z13func_02001e44iiz _ZN11CIrqControl13func_02001e44EPFvvE 0
 alias _Z19_Z13func_020094f8iiz _Z13func_020094f8ii 0
 alias _Z19_Z13func_02009db0Piz _ZN18UnkStruct_02009df813func_02009db0Ev 0
 alias _Z19_Z13func_02009e60Phz _Z13func_02009e60P8UnkS32x8 0
@@ -4539,8 +4539,8 @@ alias _Z13func_020018e0z _ZN17CTouchPanelDirectC1Ev 0
 alias _Z13func_02001b34z _Z13func_02001b34v 0
 alias _Z13func_02001c3cz _ZN19CTouchPanelEmulatorD1Ev 0
 alias _Z13func_02001d64z _ZN18UnkStruct_02001c9c13func_02001d64Ev 0
-alias _Z13func_02001e44PiPFvvE _Z13func_02001e44ii 0
-alias _Z13func_02001e7cz _Z13func_02001e7cii 0
+alias _Z13func_02001e44PiPFvvE _ZN11CIrqControl13func_02001e44EPFvvE 0
+alias _Z13func_02001e7cz _ZN11CIrqControl13func_02001e7cEPFvvE 0
 alias _Z13func_02001ec4z _Z13func_02001ec4v 0
 alias _Z13func_02001ee0z _Z13func_02001ee0v 0
 alias _Z13func_02001efcz _Z13func_02001efcP21CBinaryFileLoadManage 0
@@ -5950,8 +5950,8 @@ alias func_02001d64 _ZN18UnkStruct_02001c9c13func_02001d64Ev 0
 alias func_02001d9c _ZN18UnkStruct_02001c9c13func_02001d9cEv 0
 alias func_02001de8 _ZN11CIrqControlC1Ev 0
 alias func_02001e10 _ZN11CIrqControl13func_02001e10Ev 0
-alias func_02001e44 _Z13func_02001e44ii 0
-alias func_02001e7c _Z13func_02001e7cii 0
+alias func_02001e44 _ZN11CIrqControl13func_02001e44EPFvvE 0
+alias func_02001e7c _ZN11CIrqControl13func_02001e7cEPFvvE 0
 alias func_02001ec4 _Z13func_02001ec4v 0
 alias func_02001ee0 _Z13func_02001ee0v 0
 alias func_02001efc _Z13func_02001efcP21CBinaryFileLoadManage 0

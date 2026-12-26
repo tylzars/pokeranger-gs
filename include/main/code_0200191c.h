@@ -200,6 +200,8 @@ public:
     CIrqControl();
     virtual ~CIrqControl();
     void func_02001e10();
+    void func_02001e44(void (*a1)(void));
+    void func_02001e7c(void (*a1)(void));
 };
 
 struct E02002190 {

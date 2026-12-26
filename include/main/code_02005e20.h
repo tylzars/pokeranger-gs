@@ -158,7 +158,7 @@ extern struct Unk02008f0c data_020aa750;
 s32 func_02005f5c(void);
 void func_02005f74(void);
 void func_02005f88(u32 a0);
-void func_02005f98(s32 (*a0)(...));
+void func_02005f98(void (*a0)(void));
 s32 func_02006448(s8 *a0, u8 *a1, s32 a2);
 CBGText *func_020064ac(CBGText *a0);
 void **func_020064c4(void **a0);

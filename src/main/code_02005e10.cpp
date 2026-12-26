@@ -62,8 +62,8 @@ u8 data_020a2048[28] = "/data/sound/sound_data.sdat";
 void CPowerManage::func_v1() {
     s32 v1;
     s32 v2;
-    s32 (*v3)(...);
-    s32 (*v4)(...);
+    void (*v3)(void);
+    void (*v4)(void);
     RTCTime b16;
     RTCDate b0;
 
@@ -125,7 +125,7 @@ void func_02005f88(u32 a0) {
     data_020aa6f8.mUnk_08 = a0;
 }
 
-void func_02005f98(s32 (*a0)(...)) {
+void func_02005f98(void (*a0)(void)) {
     data_020aa6f8.mUnk_0c = a0;
 }
 

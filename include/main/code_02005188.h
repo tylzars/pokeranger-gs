@@ -92,7 +92,7 @@ public:
 
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
-    /* c */ s32 (*mUnk_0c)(...);
+    /* c */ void (*mUnk_0c)(void);
 };
 
 void func_020059fc(struct Unk020059fc *a0);
