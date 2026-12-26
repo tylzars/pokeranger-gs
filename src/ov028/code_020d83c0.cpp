@@ -235,8 +235,4 @@ void CDemoLogoState::func_ov028_020d8798(s32 a1, s32 a2, s32 a3) {
     b0.func_0200a900();
 }
 
-s32 func_ov028_020d9e38(...);
-
-s32 func_ov028_020d9e38(...);
-
 CDemoLogoState data_ov028_020dddd4;

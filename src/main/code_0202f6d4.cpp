@@ -41,8 +41,6 @@
 #include "main/code_02025778.h"
 #include "fx_sincos.h"
 
-s32 func_02029298(...);
-
 typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);
@@ -94,8 +92,6 @@ void CEnvEfParamPrim::func_v6() {
     func_02029678(0x40, 0x40, 0x80, 0x80, 0);
     mUnk_20 = 0;
 }
-
-s32 func_02029298(...);
 
 void CEnvEfParamPrim::func_v7(void *a1) {
     struct Unk020270cc *b1 = (struct Unk020270cc *) a1;

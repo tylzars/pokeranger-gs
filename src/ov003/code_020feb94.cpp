@@ -373,8 +373,6 @@ s32 func_ov003_020ff4a0(s32 a0) {
     return v1->mUnk_02;
 }
 
-s32 func_0205a868(...);
-
 struct Unkov003_020ff4b8V {
     /* 00 */ u8 pad_00[0x5];
     /* 05 */ u8 mUnk_05;
@@ -540,8 +538,6 @@ struct Unkov003_020ff918Z {
     /* 00 */ u8 pad_00[0x5];
     /* 05 */ u8 mUnk_05;
 };
-
-s32 func_ov003_020ff8a8(...);
 
 s32 CCommuCaptureContext::func_ov003_020ff918() {
     CCommuDataManager *v1;

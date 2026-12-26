@@ -310,10 +310,6 @@ void CMultiPlayQuestFailureScene::func_ov026_020e0330() {
     mUnk_2508 = 1;
 }
 
-s32 func_020624e4(...);
-s32 func_020445fc(...);
-s32 func_ov026_020e0d40(...);
-
 void CMultiPlayQuestFailureScene::func_v23() {
     s32 v1;
 
@@ -330,10 +326,6 @@ void CMultiPlayQuestFailureScene::func_v23() {
         mUnk_23c4 = NULL;
     }
 }
-
-s32 func_ov026_020defc4(...);
-
-s32 func_ov026_020df794(...);
 
 void CMultiPlayQuestFailureScene::func_v24() {
     s32 i;
@@ -426,12 +418,6 @@ void CMultiPlayQuestFailureScene::func_v24() {
     }
 }
 
-s32 func_ov026_020df208(...);
-s32 func_ov026_020e0d40(...);
-s32 func_ov026_020df074(...);
-s32 func_ov026_020df6a0(...);
-s32 func_ov026_020df740(...);
-
 void CMultiPlayQuestFailureScene::func_v3() {
     CMultiPlayMenuScene::func_v3();
     mUnk_23c4->func_020182e8();
@@ -456,5 +442,3 @@ void CMultiPlayQuestFailureScene::func_ov026_020e0d40(s32 a1) {
     mUnk_244c = a1;
     mUnk_2450 = 0;
 }
-
-s32 func_ov026_020defc4(...);

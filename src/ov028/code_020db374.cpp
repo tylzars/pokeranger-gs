@@ -2,10 +2,6 @@
 #include "cache_flush_and_invalidate.h"
 #include "main/code_02016094.h"
 
-s32 func_ov028_020d9e38(...);
-
-s32 func_ov028_020d9e38(...);
-
 Unkov028_020db374::Unkov028_020db374() {}
 
 Unkov028_020db374::~Unkov028_020db374() {}

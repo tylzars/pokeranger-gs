@@ -3774,10 +3774,6 @@ void UnkStruct_020287f4::func_0202878c() {
     mUnk_7f8.func_02023088();
 }
 
-s32 func_02029a60(...);
-s32 func_02029a00(...);
-s32 func_02029a30(...);
-
 void UnkStruct_020287f4::func_020287a0(s32 a1, s32 a2) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -3911,8 +3907,6 @@ void UnkStruct_020287f4::func_020289b8(s32 a1) {
         func_02028980(q->mUnk_10);
     }
 }
-
-s32 func_02023088(...);
 
 struct Unk02025d04_2 {
     /* 000 */ Unk020a1e78 *mUnk_00;

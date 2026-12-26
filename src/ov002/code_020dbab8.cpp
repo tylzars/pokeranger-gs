@@ -824,10 +824,8 @@ void CFieldTargetClearState::func_v0(s32 a1, s32 a2) {
 }
 
 extern u8 data_ov002_02120fa8[];
-s32 ExecInstructions(...);
 
 extern u8 data_ov002_02120fa8[];
-s32 ExecInstructions(...);
 
 s32 CFieldTargetClearState::func_ov002_020dd3bc() {
     s32 v1;

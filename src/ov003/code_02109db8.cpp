@@ -160,8 +160,6 @@ s32 CSkyActor::func_ov003_0210a67c(Vec3 *a1) {
     return mUnk_1d8->func_ov003_02100968(a1);
 }
 
-s32 func_ov003_0210a974(...);
-
 void CSkyActor::func_ov003_0210a6ac(s32 a1, s32 a2) {
     Unk020031ac *v1;
 

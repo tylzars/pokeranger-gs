@@ -222,9 +222,6 @@ void CSkyCaptureAddBrowserState::func_v4() {
     mUnk_94->func_v10(0);
 }
 
-s32 func_02021c7c(...);
-s32 func_02021b1c(...);
-
 void CSkyCaptureAddBrowserState::func_v3() {
     COBJText *v1;
     struct Unk020031ac sp0;

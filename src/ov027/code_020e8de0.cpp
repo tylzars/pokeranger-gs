@@ -289,9 +289,6 @@ void UnkStruct_ov027_020e8de0::func_ov027_020e939c(s32 a1) {
 }
 
 extern s32 data_ov027_020eac38;
-s32 func_ov027_020e940c(...);
-s32 func_ov027_020e9dc0(...);
-s32 func_ov027_020e9e30(...);
 
 void UnkStruct_ov027_020e8de0::func_ov027_020e93a4(s32 *a1, s32 a2) {
     s32 v4;

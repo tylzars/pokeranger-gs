@@ -1,13 +1,9 @@
 #include "main/code_02028e3c.h"
 #include "main/code_0202f9c8.h"
 
-s32 func_02029298(...);
-
 typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);
-
-s32 func_02029298(...);
 
 void Unk020305c4::func_020305c4(struct Unk020305c4B *a1) {
     a1->mUnk_00.mUnk_00 = 0;

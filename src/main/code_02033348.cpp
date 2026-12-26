@@ -139,9 +139,6 @@ void CEnvEffectPrimTri::func_v7(void *p) {
     mUnk_e8 = 0;
 }
 
-s32 func_02029298(...);
-s32 func_02033c28(...);
-
 extern const struct Unk0209bdb8 data_0209c0dc;
 extern const struct Unk0209bdb8 data_0209c0f0;
 

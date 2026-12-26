@@ -434,11 +434,6 @@ s32 CSignScene::func_v2() {
     return -2;
 }
 
-s32 func_0201fd68(...);
-s32 func_02020bbc(...);
-s32 func_02020bc8(...);
-s32 func_02020bd4(...);
-
 s32 CSignScene::func_ov007_020d12a4() {
     CTouchPanel *v1;
     UnkStruct_020b617c *v2;

@@ -112,7 +112,3 @@ s32 CEnvEffectSnowFilter::func_v2(s32 a1, struct Unk020031ac *a2) {
 }
 
 CEnvEffectSnowFilter::~CEnvEffectSnowFilter() {}
-
-s32 func_020374e8(...);
-
-s32 func_020374e8(...);

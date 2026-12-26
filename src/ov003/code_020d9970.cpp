@@ -233,8 +233,6 @@ s32 UnkStruct_ov003_020d9b80::func_ov003_020d9cf8() {
     return 0;
 }
 
-s32 func_02060044(...);
-
 CCaptureUpperPartyScreen::CCaptureUpperPartyScreen() {
     mUnk_24e4 = 0;
 }

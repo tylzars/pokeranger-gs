@@ -203,9 +203,6 @@ void CEnvEffectStormSmoke::func_v7(void *p) {
     mUnk_100 = 0;
 }
 
-s32 func_02029298(...);
-s32 func_0202da6c(...);
-
 void CEnvEffectStormSmoke::func_v9() {
     CEnvEffectBase::func_v18(0, -1);
     CEnvEffectBase::func_v9();

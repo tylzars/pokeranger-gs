@@ -79,15 +79,6 @@
 #include "ov026/code_020e2a08_ov026.h"
 #include "main/code_0201ab68.h"
 
-s32 func_020445fc(...);
-s32 func_ov026_020e0d40(...);
-
-s32 func_ov026_020defc4(...);
-
-s32 func_ov026_020e0d40(...);
-
-s32 func_ov026_020defc4(...);
-
 CMultiPlaySealInfo::CMultiPlaySealInfo() : mUnk_04(0) {
     struct Unk020031ac *v2;
     struct Unk020031ac *v1;
@@ -237,8 +228,6 @@ void CMultiPlaySealInfo::func_ov026_020e3220() {
         mUnk_04->func_02016d6c(1, v1 + 0x14, 0);
     }
 }
-
-s32 func_020445fc(...);
 
 void CMultiPlaySealInfo::func_ov026_020e3294() {
     s32 v1;

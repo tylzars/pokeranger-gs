@@ -36,8 +36,6 @@
 #include "main/code_0203068c.h"
 #include "main/code_0202f9c8.h"
 
-s32 func_02029298(...);
-
 typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);
@@ -257,5 +255,3 @@ void CEnvEffectEmitter::func_v9() {}
 s32 CEnvEffectEmitter::func_v3() {
     return mUnk_14;
 }
-
-s32 func_02029298(...);

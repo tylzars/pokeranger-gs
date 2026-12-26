@@ -79,10 +79,6 @@
 #include "main/code_0205167c.h"
 #include "geometry_rotation_and_camera_matrices.h"
 
-s32 func_ov028_020d9e38(...);
-
-s32 func_ov028_020d9e38(...);
-
 const s32 data_ov028_020dc940[2] = {0x2576, 0x257b};
 const s32 data_ov028_020dc938[2] = {0x257f, 0x257d};
 const s32 data_ov028_020dc948[10] = {0x10001d9, 0x10001db, 0x10001dd, 0x10001df, 0x10001e1,

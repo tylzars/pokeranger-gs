@@ -84,10 +84,6 @@
 #include "code_02074ddc.h"
 #include "cache_flush_and_invalidate.h"
 
-s32 func_02029a60(...);
-s32 func_02029a00(...);
-s32 func_02029a30(...);
-
 CEnvEffectBase::CEnvEffectBase() {
     s32 i;
     mUnk_50 = 0;

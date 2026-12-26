@@ -455,8 +455,6 @@ typedef s32 (*FN)(...);
 
 extern const struct Unk0209bdb8 data_0209bf68;
 
-s32 func_02029298(...);
-
 typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);

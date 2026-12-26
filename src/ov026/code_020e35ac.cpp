@@ -295,8 +295,6 @@ void CMultiPlayTradeScene::func_ov026_020e3e88() {
     }
 }
 
-s32 func_020445fc(...);
-
 void CMultiPlayTradeScene::func_ov026_020e3ffc() {
     s32 j;
     s32 i;
@@ -786,9 +784,6 @@ void CMultiPlayTradeScene::func_ov026_020e5458(s32 a1) {
     func_ov026_020e4520();
     func_ov026_020e4600();
 }
-
-s32 func_ov026_020e2db0(...);
-s32 func_ov026_020e3934(...);
 
 static inline s32 func_ov026_020e54a8_inl(UnkS32x4 *r, s32 x, s32 y) {
     if (x >= r->mUnk_00 && x < r->mUnk_00 + r->mUnk_08 && y >= r->mUnk_04 && y < r->mUnk_04 + r->mUnk_0c) {

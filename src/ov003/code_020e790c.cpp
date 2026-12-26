@@ -634,8 +634,6 @@ void Unkov003_020e461c::func_ov003_020e8aa0() {
     mUnk_08 = (total * 0x8) * (s32) ((((s64) scale * 0x2800) + 0x800) >> 12) >> 0xc;
 }
 
-s32 func_020220cc(...);
-
 void Unkov003_020e461c::func_ov003_020e8c3c(s32 a1) {
     struct Unkov003_020e45d8 *v2 = (data_ov003_0211e230);
     s32 v9;

@@ -297,14 +297,6 @@ void CCapturePichuSupportBigIcon::func_v7() {
     a0->CActor::func_v2(1);
 }
 
-s32 func_ov003_020e5dec(...);
-
-s32 func_ov003_020e5dec(...);
-
-s32 func_ov003_020e2380(...);
-
-s32 func_ov003_020e2380(...);
-
 typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);

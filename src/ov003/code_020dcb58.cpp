@@ -733,8 +733,6 @@ static inline void func_ov003_020de4d4_inline(CPlayerGauge *p) {
     }
 }
 
-s32 func_ov003_020e0bac(...);
-
 s32 CCapturePlayer::func_v15() {
     if (mUnk_159 == 1 && mUnk_272c == 0 && mUnk_16c != 0) {
         if (!func_ov003_020e0bac()) {
@@ -803,10 +801,6 @@ s32 CCapturePlayer::func_ov003_020de60c() {
 void CCapturePlayer::func_ov003_020de690(s32 a1) {
     func_ov003_020e0a44(a1);
 }
-
-s32 func_ov003_020e5dec(...);
-
-s32 func_ov003_020e5dec(...);
 
 void CCapturePlayer::func_ov003_020de69c(s32 a1) {
     CActor *v1;
@@ -897,10 +891,6 @@ void CCapturePlayer::func_ov003_020de69c(s32 a1) {
         mUnk_15b = v16 - 1;
     }
 }
-
-s32 func_ov003_020e2380(...);
-
-s32 func_ov003_020e2380(...);
 
 void CCapturePlayer::func_ov003_020de920(s32 a1) {
     Unkov003_020e461c *v1;
@@ -2598,8 +2588,6 @@ s32 CCapturePlayer::func_ov003_020e16d0() {
     return v3;
 }
 
-s32 func_ov003_020e21c8(...);
-
 s32 CCapturePlayer::func_ov003_020e1a78(Vec3 *a1) {
     s32 v1;
     s32 v2;
@@ -2837,7 +2825,6 @@ s32 func_ov003_020e20b8(void) {
 }
 
 typedef s32 (*FN)(...);
-s32 func_ov003_020e1af8(...);
 
 void CCapturePlayer::func_ov003_020e20c0(Unk020031ac *a1, s32 a2, s32 a3, s32 a4, u8 a5) {
     CCapturePlayer *p = (CCapturePlayer *) this;

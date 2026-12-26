@@ -393,11 +393,6 @@ void CCommuFieldUpperNormal::func_v10() {
     v2->func_020411b8();
 }
 
-s32 func_0204dfac(...);
-s32 func_0204da44(...);
-
-s32 func_0204da44(...);
-
 s32 CCommuFieldUpperNormal::func_0204cf2c() {
     CCommuDataManager *v1;
     s32 v2;

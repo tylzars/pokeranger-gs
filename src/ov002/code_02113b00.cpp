@@ -90,8 +90,6 @@ CCommuWaitingRoom::CCommuWaitingRoom() {
 
 CCommuWaitingRoom::~CCommuWaitingRoom() {}
 
-s32 func_02044610(...);
-
 void CCommuWaitingRoom::InitGraphics() {
     CCommuDataManager *v1;
 
@@ -146,10 +144,6 @@ void CCommuWaitingRoom::ReleaseResource() {
         data_020b874c_inline3(v4)->mUnk_08 = 0x4000;
     }
 }
-
-s32 InitData(...);
-s32 func_02021968(...);
-s32 func_02021b1c(...);
 
 void CCommuWaitingRoom::LoadResource() {
     CFieldContext *b = new CCommuWaitingRoomContext;

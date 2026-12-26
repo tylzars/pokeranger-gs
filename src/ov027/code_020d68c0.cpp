@@ -584,10 +584,6 @@ s32 UnkStruct_ov027_020d68c0::func_ov027_020d752c() {
     return mUnk_168;
 }
 
-s32 func_ov027_020de0ac(...);
-s32 func_ov027_020de128(...);
-s32 func_ov027_020de13c(...);
-
 struct Unkov027_020d7534V {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u16 *mUnk_04;

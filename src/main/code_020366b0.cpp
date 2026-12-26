@@ -157,7 +157,3 @@ s32 CEnvEvRecollection::func_v2(s32 a1, struct Unk020031ac *a2) {
 }
 
 CEnvEvRecollection::~CEnvEvRecollection() {}
-
-s32 func_020374e8(...);
-
-s32 func_020374e8(...);

@@ -199,8 +199,6 @@ void Unkov003_020da348::func_ov003_020da4c8(s32 a1) {
     mUnk_17fc &= ~2;
 }
 
-s32 func_02021c60(...);
-
 s32 Unkov003_020da348::func_ov003_020da83c() {
     s32 v1;
     CActor *v2;

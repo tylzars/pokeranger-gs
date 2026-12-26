@@ -204,8 +204,6 @@ void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
 }
 
 typedef s32 (*FN)(...);
-s32 func_02058300(...);
-s32 func_ov002_02115438(...);
 
 void CCommuWaitingRoomContext::func_v3() {
     data_ov002_0212c838.func_02012868();

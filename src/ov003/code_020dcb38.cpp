@@ -107,14 +107,6 @@ Unkov003_020dcb38::Unkov003_020dcb38() {
     mUnk_04 = (struct UnkU16x4 *) data_ov003_021195e0;
 }
 
-s32 func_ov003_020e5dec(...);
-
-s32 func_ov003_020e5dec(...);
-
-s32 func_ov003_020e2380(...);
-
-s32 func_ov003_020e2380(...);
-
 typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);

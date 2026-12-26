@@ -69,9 +69,6 @@
 #include "main/code_020596a0.h"
 #include "ov003/code_021198c8.h"
 
-s32 func_02021c7c(...);
-s32 func_02021b1c(...);
-
 CCaptureCheckReleaseState::CCaptureCheckReleaseState() {}
 
 void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
@@ -248,11 +245,6 @@ s32 CCaptureCheckReleaseState::ProcMain(Unkov003_020fc174B *a1, s32 a2, CCapture
     }
     return 0;
 }
-
-s32 func_02021c8c(...);
-s32 func_02021d6c(...);
-s32 func_02021c7c(...);
-s32 func_02021b1c(...);
 
 struct Unkov003_020fc6b8V;
 

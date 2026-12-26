@@ -374,7 +374,6 @@ void CMultiPlayQuestStartScene::func_v24() {
 }
 
 extern s32 data_ov026_020e69c4[];
-s32 func_ov026_020ddc28(...);
 
 struct Unkov026_020ddbb4C {
     /* 00 */ u8 pad_00[0xc];

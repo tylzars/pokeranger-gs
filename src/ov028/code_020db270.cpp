@@ -87,10 +87,6 @@ void CDemoSky::func_ov028_020db270() {
 
 void CDemoSky::func_ov028_020db288() {}
 
-s32 func_ov028_020d9e38(...);
-
-s32 func_ov028_020d9e38(...);
-
 void CDemoSky::func_v2(s32 a1) {}
 
 void CActor::func_ov028_020db290() {

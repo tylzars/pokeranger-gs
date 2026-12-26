@@ -175,10 +175,6 @@ void CStylerCustomScene::InitGraphics() {
     data_020aa2d4->func_02002960(v1, "StylerCustomScene.cpp", 0xf5, __FUNCTION__);
 }
 
-s32 func_02021d7c(...);
-s32 func_02021968(...);
-s32 func_02021b1c(...);
-
 void CStylerCustomScene::LoadResource() {
     mUnk_23bc->func_0200910c(0x10000e7);
     mUnk_10 = 0;

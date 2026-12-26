@@ -79,20 +79,6 @@
 #include "ov026/code_020e2a08_ov026.h"
 #include "main/code_0201ab68.h"
 
-s32 func_020624e4(...);
-s32 func_020445fc(...);
-s32 func_ov026_020e0d40(...);
-
-s32 func_ov026_020defc4(...);
-
-s32 func_ov026_020df794(...);
-
-s32 func_ov026_020df208(...);
-s32 func_ov026_020e0d40(...);
-s32 func_ov026_020df074(...);
-s32 func_ov026_020df6a0(...);
-s32 func_ov026_020df740(...);
-
 CMultiPlayQuestResultScene::CMultiPlayQuestResultScene()
     : CMultiPlayMenuScene(1), mUnk_23c4(0), mUnk_23c8(0), mUnk_23dc(0), mUnk_23e0(0), mUnk_23e4(0), mUnk_23e8(1),
       mUnk_23ec(6), mUnk_23f0(0), mUnk_242c(0) {
@@ -264,8 +250,6 @@ void CMultiPlayQuestResultScene::func_v21() {
 void CMultiPlayQuestResultScene::func_v19() {
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
 }
-
-s32 func_ov026_020defc4(...);
 
 extern "C" s32 _Znwm(...);
 
@@ -754,5 +738,3 @@ s32 CMultiPlayQuestResultScene::func_ov026_020e2b70() {
     }
     return 0;
 }
-
-s32 func_020445fc(...);

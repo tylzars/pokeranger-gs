@@ -32,8 +32,6 @@
 #include "main/code_0203271c.h"
 #include "registers.h"
 
-s32 func_02029298(...);
-
 typedef s32 (*FN)(...);
 
 CEnvEffectSpot::CEnvEffectSpot() {
@@ -78,8 +76,6 @@ void CEnvEffectSpot::func_v11(struct Unk020031ac *a1, s32 a2) {
     mUnk_ec = v1;
     mUnk_e8 = MUL_FIXED12_ROUNDED(v1, 2);
 }
-
-s32 func_0203435c(...);
 
 static inline void SetUnkF0_02034400(CEnvEffectSpot *a0, s32 x) {
     if (!x) {

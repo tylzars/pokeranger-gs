@@ -58,8 +58,6 @@ CPlayerGauge *data_020bd31c;
 
 CPlayerGauge::CPlayerGauge() : mUnk_160c(0), mUnk_160d(3), mUnk_2218(NULL), mUnk_221c(NULL) {}
 
-s32 func_02058584(...);
-
 CPlayerGauge::~CPlayerGauge() {
     func_02058584();
 }
@@ -262,8 +260,6 @@ void CPlayerGauge::func_v0(s32 a) {
     }
     func_020596a0();
 }
-
-s32 func_020596a0(...);
 
 BOOL CPlayerGauge::func_02058ddc() {
     s32 i;

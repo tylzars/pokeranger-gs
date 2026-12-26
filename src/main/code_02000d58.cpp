@@ -29,8 +29,6 @@
 
 CHeap::CHeap() : mUnk_04(0) {}
 
-s32 func_02000dec(...);
-
 CHeap::~CHeap() {
     func_02000dec();
 }
@@ -114,8 +112,6 @@ s32 CHeap::func_02000eb8(s32 a1) {
 }
 
 Unk020011cc data_020aa0c8;
-
-s32 func_02000dec(...);
 
 void *Unk020011cc::func_02000edc(s32 a1, s32 a2) {
     return (void *) func_02000fb4(mUnk_1c, a1, a2);

@@ -93,10 +93,6 @@ void CDemoCloud::func_ov028_020daed0() {
     mUnk_10d0 = 0;
 }
 
-s32 func_ov028_020d9e38(...);
-
-s32 func_ov028_020d9e38(...);
-
 struct Unkov028_020dabd8Z {
     /* 00 */ s32 pad_00[1];
     /* 04 */ s32 mUnk_04;

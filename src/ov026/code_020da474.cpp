@@ -65,8 +65,6 @@ void CMultiPlayDeokisisCheckScene::func_v21() {
     GXS_SetVisiblePlane(0x1);
 }
 
-s32 func_ov026_020daad0(...);
-
 void CMultiPlayDeokisisCheckScene::func_v22() {
     CMultiPlayDeokisisCheckScene *a0 = this;
     u16 sp0;

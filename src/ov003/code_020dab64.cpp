@@ -68,8 +68,6 @@
 
 u16 data_ov003_0211b044[4] = {0x369, 0x36a, 0x36b, 0x36c};
 
-s32 func_02021c60(...);
-
 CCapturePichuSupport::CCapturePichuSupport() {}
 
 CCapturePichuSupport::~CCapturePichuSupport() {}

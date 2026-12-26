@@ -119,13 +119,9 @@ struct Unkov023_020d4660 {
     /* 2d4c */ s32 mUnk_2d4c;
 };
 
-s32 func_ov023_020d4cd4(...);
-
 CWaterShotObject::CWaterShotObject() {
     func_ov023_020d4cd4();
 }
-
-s32 func_ov023_020d4798(...);
 
 void CWaterShotObject::func_v2(s32 a1) {
     s32 v1;
@@ -341,8 +337,7 @@ s32 CWaterShotObject::func_ov023_020d4cf8() {
     if ((mUnk_270 & 2) == 0) {
         return 0;
     }
-    return ((CWaterActor *) (((s32) data_ov023_020d9460 + 0x18)))
-        ->func_ov023_020d5a7c((struct UnkS32x3 *) &mUnk_218);
+    return ((CWaterActor *) (((s32) data_ov023_020d9460 + 0x18)))->func_ov023_020d5a7c((struct UnkS32x3 *) &mUnk_218);
 }
 
 CWaterShotObject::~CWaterShotObject() {}

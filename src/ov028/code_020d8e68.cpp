@@ -141,8 +141,4 @@ void CDemoSkyState::func_v3() {}
 
 void CDemoSkyState::func_v4() {}
 
-s32 func_ov028_020d9e38(...);
-
-s32 func_ov028_020d9e38(...);
-
 CDemoSkyState data_ov028_020eca6c;

@@ -455,8 +455,6 @@ s32 UnkStruct_0201fa34::func_02020bd4() {
     return mUnk_3470;
 }
 
-s32 func_0203eb9c(...);
-
 void UnkStruct_0201fa34::func_02020be0(StrokePointList *a1, s32 a2, s32 a3) {
     s32 v2;
     s32 v3;

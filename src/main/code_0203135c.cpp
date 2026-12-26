@@ -63,8 +63,6 @@ void CEnvEffectAvalanche::func_v6() {
     mUnk_26c = (struct Unk020320b8B *) func_020010ec(mUnk_1dc * 0x2c, 4);
 }
 
-s32 func_02031c6c(...);
-
 static inline s32 func_02031444_size(s32 count) {
     return ((count * 2 + 3) & ~3) + count * 8 + 0x20;
 }

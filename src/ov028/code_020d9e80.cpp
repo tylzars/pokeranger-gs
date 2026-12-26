@@ -79,10 +79,6 @@
 #include "main/code_0205167c.h"
 #include "geometry_rotation_and_camera_matrices.h"
 
-s32 func_ov028_020d9e38(...);
-
-s32 func_ov028_020d9e38(...);
-
 CDemoErrorState::CDemoErrorState() {}
 
 void CDemoErrorState::func_v0(CDemoContext *param_1) {

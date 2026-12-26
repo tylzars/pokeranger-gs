@@ -32,8 +32,6 @@
 #include "main/code_0203271c.h"
 #include "registers.h"
 
-s32 func_02029298(...);
-
 typedef s32 (*FN)(...);
 
 CEnvEffectFilterBase::CEnvEffectFilterBase() {

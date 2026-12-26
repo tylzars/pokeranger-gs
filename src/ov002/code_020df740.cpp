@@ -89,10 +89,8 @@
 typedef s32 (*FN)(...);
 
 extern u8 data_ov002_02120fa8[];
-s32 ExecInstructions(...);
 
 extern u8 data_ov002_02120fa8[];
-s32 ExecInstructions(...);
 
 typedef s32 (*FN)(...);
 

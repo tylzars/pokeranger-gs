@@ -94,7 +94,3 @@ void CEnvEffectPrimTriSurfaceWater::func_v9() {
 }
 
 CEnvEffectPrimTriSurfaceWater::~CEnvEffectPrimTriSurfaceWater() {}
-
-s32 func_020374e8(...);
-
-s32 func_020374e8(...);

@@ -314,8 +314,6 @@ s32 CPlayerSelectScene::func_v2() {
     return -2;
 }
 
-s32 func_02021c30(...);
-
 void CPlayerSelectScene::func_v3() {
     G3X_Reset();
     data_020ab4a0.func_0200ce88();

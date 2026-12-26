@@ -188,8 +188,6 @@ struct Unkov023_020d4660 *func_ov023_020d4184(struct Unkov023_020d4184 *a0, s32 
     return 0;
 }
 
-s32 func_ov023_020d4cd4(...);
-
 struct Unkov023_020d41e0B {
     s32 x;
     s32 y;

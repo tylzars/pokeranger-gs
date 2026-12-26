@@ -79,8 +79,6 @@
 #include "main/code_0205167c.h"
 #include "geometry_rotation_and_camera_matrices.h"
 
-s32 func_ov028_020d9e38(...);
-
 CDemoGameTitleState::CDemoGameTitleState() {}
 
 void CDemoGameTitleState::func_v0(CDemoContext *param_1) {
@@ -132,7 +130,5 @@ void CDemoGameTitleState::func_v3() {}
 void CDemoGameTitleState::func_v4() {}
 
 void CDemoGameTitleState::func_ov028_020d9950(CDemoContext *a1) {}
-
-s32 func_ov028_020d9e38(...);
 
 CDemoGameTitleState data_ov028_020ecd94;

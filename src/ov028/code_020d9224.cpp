@@ -105,8 +105,6 @@ void CDemoMenuState::func_v0(CDemoContext *param_1) {
     mUnk_04 = 1;
 }
 
-s32 func_ov028_020d9e38(...);
-
 void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
     switch (mUnk_04) {
         case 1:
@@ -257,7 +255,5 @@ void CDemoMenuState::func_ov028_020d97d0(CDemoContext *a1) {
 }
 
 CDemoMenuState::~CDemoMenuState() {}
-
-s32 func_ov028_020d9e38(...);
 
 CDemoMenuState data_ov028_020ecaa4;

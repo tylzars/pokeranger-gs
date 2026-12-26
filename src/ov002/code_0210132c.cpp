@@ -739,9 +739,6 @@ void CFieldPlayerControl::func_ov002_02102e44(BOOL a1, CFieldContext *a2, Unk020
     func_ov002_02104334(a1, a2, a3, a4, a6, a7, v2, 1, 0);
 }
 
-s32 func_ov002_02104334(...);
-s32 func_ov002_02104cdc(...);
-
 static inline BOOL func_ov002_02102f0c_inline(CFieldPlayer *a) {
     return a->mUnk_20.mUnk_04 == 0;
 }
@@ -1502,5 +1499,3 @@ void CFieldPlayerControl::func_ov002_02104cdc(void *a1) {
             break;
     }
 }
-
-s32 func_020220cc(...);

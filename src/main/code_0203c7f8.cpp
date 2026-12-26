@@ -165,8 +165,6 @@ void CEnvEffectMorpthPrimTri::func_v9() {
     CEnvEffectPrimTri::func_v9();
 }
 
-s32 func_0203d128(...);
-
 void CEnvEffectMorpthPrimTri::func_v8(u32 a1) {
     u16 v1;
     s32 v2;

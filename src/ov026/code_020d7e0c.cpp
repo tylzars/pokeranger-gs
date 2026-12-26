@@ -174,7 +174,6 @@ void CMultiPlayLevelUpScene::func_v21() {
 }
 
 extern s32 data_ov026_020e6d60;
-s32 func_ov026_020d9754(...);
 
 void CMultiPlayLevelUpScene::func_v22() {
     CMultiPlayLevelUpScene *a0 = this;
@@ -290,8 +289,6 @@ void CMultiPlayLevelUpScene::func_ov026_020d864c() {
     mUnk_10.func_02016750(0, 0x25, mUnk_2398->func_0200918c(0x10000fe, 5), 0, 0, 0xb, 0, 0);
     mUnk_10.func_02016750(0, 0x26, mUnk_2398->func_0200918c(0x10000fe, 4), 0, 0, 0xb, 0, 0);
 }
-
-s32 func_ov026_020d8c58(...);
 
 void CMultiPlayLevelUpScene::func_v24() {
     CMultiPlayLevelUpScene *a0 = this;
@@ -528,13 +525,6 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d8c58(s32 a1) {
     }
     return v1;
 }
-
-s32 func_ov026_020d9dc4(...);
-s32 func_ov026_020d986c(...);
-s32 func_ov026_020d98fc(...);
-s32 func_ov026_020d9c14(...);
-s32 func_ov026_020d9c58(...);
-s32 func_ov026_020d9c9c(...);
 
 void CMultiPlayLevelUpScene::func_ov026_020d90ec() {
     mUnk_248c = data_020bd32c.func_0205c3a4_inline()->mUnk_1af0 ^ data_020bd32c.func_0205c3a4_inline()->mUnk_1dc0;

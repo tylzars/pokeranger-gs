@@ -576,8 +576,6 @@ struct Unkov002_020e2cd0Z {
     /* 00 */ s32 pad_00[1];
 };
 
-s32 func_ov002_02106860(...);
-
 #include "main/code_0205c3a4.h"
 #include "main/code_02059f14.h"
 #include "main/code_0205c000.h"

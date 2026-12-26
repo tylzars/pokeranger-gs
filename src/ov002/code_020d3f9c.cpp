@@ -899,8 +899,6 @@ struct Unkov002_020d5f14T {
     /* a4 */ struct Unkov002_020d5f14U *mUnk_a4;
 };
 
-s32 func_02021d3c(...);
-
 static inline s32 conv020d5f14(s32 v) {
     switch (v) {
         case 1:

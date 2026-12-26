@@ -381,8 +381,4 @@ void CDemoLine::func_ov028_020d8350() {
     mUnk_a1c = v3;
 }
 
-s32 func_ov028_020d9e38(...);
-
-s32 func_ov028_020d9e38(...);
-
 typedef s32 (*FN)(...);

@@ -247,8 +247,4 @@ void CDemoSignState::func_v4() {
     ((vu16 *) HW_DB_BG_PLTT)[0] = 0;
 }
 
-s32 func_ov028_020d9e38(...);
-
-s32 func_ov028_020d9e38(...);
-
 CDemoSignState data_ov028_020dddec;

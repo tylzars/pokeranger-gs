@@ -658,8 +658,6 @@ s32 func_ov003_020d2ea8(s32 a0) {
     return data_020b874c.mUnk_34[a0].mUnk_00;
 }
 
-s32 func_ov003_020d3208(...);
-
 void CCaptureContext::func_ov003_020d2ec0() {
     s32 i __attribute__((aligned(4)));
 

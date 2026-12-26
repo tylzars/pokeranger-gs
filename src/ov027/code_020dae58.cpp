@@ -2346,8 +2346,6 @@ void Unkov027_020dec64::func_ov027_020e0fc8(u32 a1, struct Unkov027_020dfe50C a2
     mUnk_0c = a1 + 1;
 }
 
-s32 func_ov027_020e169c(...);
-
 const s32 data_ov027_020e9fe8[7] = {0x973, 0x81e, 0x824, 0x7ac, 0x7ad, 0x7ae, 0x7af};
 
 void Unkov027_020dec64::func_ov027_020e1048(const struct Unkov027_020e1298 &a1, const struct Unkov027_020e1298 &a2,
@@ -2562,8 +2560,6 @@ void UnkStruct_ov027_020e1754::func_ov027_020e1bd4() {
     delete mUnk_54;
     mUnk_54 = 0;
 }
-
-s32 func_ov027_020e2488(...);
 
 void UnkStruct_ov027_020e1754::func_ov027_020e1c48() {
     s32 v1;

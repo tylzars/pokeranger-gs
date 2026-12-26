@@ -191,9 +191,6 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
 
 void CCommuFieldAuthoringEventState::func_v3() {}
 
-s32 ExecInstructions(...);
-s32 func_02021b1c(...);
-
 struct Unkov002_02112b80 {
     /* 0000 */ struct Unkov002_02112b80B *mUnk_00;
     /* 0004 */ u8 pad_04[0x1ea0];
