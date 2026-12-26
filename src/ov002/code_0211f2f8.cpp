@@ -330,7 +330,7 @@ s32 func_ov002_0211f90c(void) {
 
     v1 = 0;
     for (s32 v3 = 0; v3 < 4; v3++) {
-        if ((data_020b974c.mUnk_198 & (1 << v3)) != 0) {
+        if ((data_020b874c.mUnk_1198 & (1 << v3)) != 0) {
             v1++;
         }
     }
@@ -347,7 +347,7 @@ s32 func_ov002_0211f93c(void) {
     v1 = data_020b99f8;
     v2 = v1->vfunc_74();
     v3 = 0;
-    v4 = data_020b974c.mUnk_198;
+    v4 = data_020b874c.mUnk_1198;
     v5 = 0;
     do {
         if (v5 != v2) {

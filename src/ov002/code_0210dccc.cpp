@@ -18,7 +18,7 @@ static inline BOOL func_ov002_0210dccc_inline3(u32 a, u16 b) {
 }
 
 static inline BOOL func_ov002_0210dccc_inline4() {
-    return (data_020b974c.mUnk_58 & 1) != 0;
+    return (data_020b874c.mUnk_1058 & 1) != 0;
 }
 
 static inline void func_ov002_0210dccc_inline5(CCommuPokemonManage *a, s32 b, UnkStruct_020422a4 *c) {
@@ -39,7 +39,7 @@ static inline BOOL func_ov002_0210dccc_inline7(u64 a) {
 }
 
 static inline BOOL func_ov002_0210dccc_inline8(s32 b) {
-    return ((1 << b) & data_020b874c.mUnk_cc) != 0;
+    return ((1 << b) & data_020b874c.mUnk_c4.mUnk_08) != 0;
 }
 
 void CCommuContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
@@ -55,7 +55,7 @@ void CCommuContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
             break;
     }
     func_ov002_0210fa18();
-    s32 *v3 = &data_020b974c.mUnk_178;
+    s32 *v3 = &data_020b874c.mUnk_1178;
     if (*v3 == 0) {
         Unk02012f04_2 v4;
         func_02012f04(&v4, &data_ov002_0212c838);
@@ -112,8 +112,8 @@ void CCommuContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
     CCommuPokemonManage *v6 = &data_ov002_0212c590;
     u32 j;
     CFieldPokemon *p;
-    u32 v7 = data_020b874c.mUnk_c4;
-    u32 v8 = data_020b874c.mUnk_cc;
+    u32 v7 = data_020b874c.mUnk_c4.mUnk_00;
+    u32 v8 = data_020b874c.mUnk_c4.mUnk_08;
     Unk02012f04_2 v9;
     func_02012f04(&v9, v6);
     for (j = 0; j < v6->mUnk_0c; j++) {

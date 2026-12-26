@@ -20,9 +20,6 @@
 #include "main/code_0200148c.h"
 #include "ov002/code_020d2f50.h"
 
-extern u8 data_020b9768[];
-extern s32 data_020b9794[];
-
 s32 CMultiPlayTradeScene::func_ov026_020e4c9c() {
     s32 v1;
     s32 v9;
@@ -37,15 +34,15 @@ s32 CMultiPlayTradeScene::func_ov026_020e4c9c() {
     v1 = mUnk_2488;
     v2 = data_020b99f8;
     if (v1 != 0) {
-        v3 = data_020b9794;
+        v3 = data_020b874c.mUnk_1048;
         if (*v3 == 6) {
             v3[v2->vfunc_74()] = 7;
-            data_020b974c.mUnk_178 = 3;
+            data_020b874c.mUnk_1178 = 3;
             func_v27(-3);
             func_ov026_020e4f18();
             return 1;
         }
-        v4 = data_020b9768;
+        v4 = data_020b874c.mUnk_101c;
         if (*v4 != v4[v1]) {
             return 1;
         }
@@ -55,7 +52,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e4c9c() {
             v3[v2->vfunc_74()] = 0;
         }
     } else {
-        if ((v6 = data_020b9794)[v2->vfunc_74()] == 6) {
+        if ((v6 = data_020b874c.mUnk_1048)[v2->vfunc_74()] == 6) {
             for (v7 = 1; v7 < 4; v7++) {
                 if (v2->vfunc_48(v7) != 0) {
                     if (v2->func_02043d20(v7 & 0xff) == 5) {
@@ -78,7 +75,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e4c9c() {
             }
         } else {
             if (mUnk_2588 != 0) {
-                if (((UnkStruct_020422a4 *) v2)->func_020449d8() == 0) {
+                if ((v2)->func_020449d8() == 0) {
                     for (v9 = 1; v9 < 4; v9++) {
                         if (v2->vfunc_48(v9) != 0) {
                             v10 = v9;
@@ -91,7 +88,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e4c9c() {
                         }
                     }
                     if (v9 >= 4) {
-                        data_020b974c.mUnk_178 = 3;
+                        data_020b874c.mUnk_1178 = 3;
                         v6[v2->vfunc_74()] = 6;
                         return 1;
                     }
@@ -261,7 +258,6 @@ void CMultiPlayTradeScene::func_ov026_020e5458(s32 a1) {
 }
 
 typedef s32 (*FN)(...);
-extern u8 data_020b9778[];
 s32 func_ov026_020e2db0(...);
 s32 func_ov026_020e3934(...);
 

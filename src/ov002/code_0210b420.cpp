@@ -83,12 +83,12 @@ s32 CCommuField::func_v2() {
     s32 v1;
 
     if (((UnkStruct_020422a4 *) mUnk_20)->func_020449d8() != 0) {
-        v1 = data_020b974c.mUnk_178;
+        v1 = data_020b874c.mUnk_1178;
         if (v1 != 2 && v1 != 3) {
-            data_020b974c.mUnk_194 = 1;
+            data_020b874c.mUnk_1194 = 1;
             return -2;
         }
-        data_020b974c.mUnk_194 = 2;
+        data_020b874c.mUnk_1194 = 2;
     }
     data_020b4da4.func_0201d5b4();
     func_02022694();
@@ -158,7 +158,7 @@ void func_ov002_0210b774(struct Unkov002_0210b774 *a0, s32 a1) {
 }
 
 static inline BOOL func_ov002_0210b784_inline() {
-    return (data_020b974c.mUnk_58 & 2) != 0;
+    return (data_020b874c.mUnk_1058 & 2) != 0;
 }
 
 // non-matching: regs, order
@@ -172,7 +172,7 @@ s32 CCommuPlayer::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     s32 v7;
     s32 v8;
     CCommuContext *v9;
-    s32 v10;
+    CFieldState *v10;
 
     v1 = data_020b99f8;
     v2 = a0->mUnk_8aa;
@@ -203,7 +203,7 @@ s32 CCommuPlayer::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     if (((CFieldPlayer *) a0)->CFieldPlayer::func_v34(a1, a2, a3, v4, a5, a6) != 0) {
         v9 = (CCommuContext *) data_ov002_021260e0;
         v10 = data_020b99fc->mUnk_10;
-        if (v10 == (s32) v9->func_v14(0x18)) {
+        if (v10 == v9->func_v14(0x18)) {
             v9->mUnk_1f18 = 1;
             v9->mUnk_1f1c = 0;
         }

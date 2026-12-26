@@ -79,8 +79,7 @@ void func_ov002_020f49a0(struct Unkov002_020f49a0Y *a0, struct Unkov002_020f49a0
             if (v3 == -1) {
                 v3 = 0;
             }
-            if (v3 != 0 &&
-                v3 == data_020b99f8->func_020443e8(((struct Unkov002_020f49a0W *) data_020b8878)[v2].mUnk_08)) {
+            if (v3 != 0 && v3 == data_020b99f8->func_020443e8((s16) data_020b874c_inline2(v2)->mUnk_08)) {
                 ((CFieldTargetObjectTreasureBox *) a0)->func_v62(v2);
                 return;
             }
@@ -218,11 +217,11 @@ static inline void func_ov002_020f4d20_inline(Unk020031ac &a, const Unk020031ac 
 }
 
 static inline BOOL func_ov002_020f4d20_inline2() {
-    return (data_020b874c.mUnk_d0 & 4) != 0;
+    return (data_020b874c.mUnk_c4.mUnk_0c & 4) != 0;
 }
 
 static inline void func_ov002_020f4d20_inline3(u8 a) {
-    data_020b974c.mUnk_19c |= 1ULL << a;
+    data_020b874c.mUnk_119c |= 1ULL << a;
 }
 
 s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
@@ -341,13 +340,14 @@ static inline BOOL func_ov002_020f51d0_inline(u64 a, u64 b) {
 }
 
 static inline u8 func_ov002_020f51d0_inline1(s32 a1) {
-    return data_020b8a94[a1].mUnk_00;
+    return data_020b874c.mUnk_12c[a1].mUnk_21a.mUnk_02[0];
 }
 
 static inline u8 func_ov002_020f51d0_inline2(s32 a1) {
-    struct Unk020b8a94 *v1 = &data_020b8a94[a1];
+    s32 v1 = a1;
+    u8 *v2 = data_020b874c.mUnk_12c[v1].mUnk_21a.mUnk_02;
 
-    return v1->mUnk_01;
+    return v2[1];
 }
 
 void UnkStruct_020f51d0::func_ov002_020f51d0() {
@@ -360,15 +360,15 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
     a = mUnk_08 & 0xff;
     b = data_020b99f8;
     if (mUnk_858 == 2 || mUnk_858 == 6) {
-        if (func_ov002_020f51d0_inline(data_020b974c.mUnk_1cc, (u64) 1 << a)) {
+        if (func_ov002_020f51d0_inline(data_020b874c.mUnk_11cc, (u64) 1 << a)) {
             func_v34(-1);
         }
     }
-    if (!(((s64) 1 << a) & data_020b974c.mUnk_1c4)) {
+    if (!(((s64) 1 << a) & data_020b874c.mUnk_11c4)) {
         return;
     }
     y = (u64) 1 << a;
-    x = &data_020b974c.mUnk_1cc;
+    x = &data_020b874c.mUnk_11cc;
     z = *x;
     if (func_ov002_020f51d0_inline(z, y)) {
         return;
@@ -376,7 +376,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
     *x = z | y;
     c = (CCommuContext *) data_ov002_021260e0;
     CFieldPlayer *d = c->func_v11(-1);
-    s32 e = data_020b974c.mUnk_1e4[a];
+    s32 e = data_020b874c.mUnk_11e4[a];
     switch (e) {
         case 1:
         case 2:
@@ -395,9 +395,9 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
             s32 g = b->vfunc_74();
             if (func_ov002_020f51d0_inline1(g) < func_ov002_020f51d0_inline2(g)) {
                 if (f + func_ov002_020f51d0_inline1(g) > func_ov002_020f51d0_inline2(g)) {
-                    data_020b8a94[g].mUnk_00 = func_ov002_020f51d0_inline2(g);
+                    data_020b874c.mUnk_12c[g].mUnk_21a.mUnk_02[0] = func_ov002_020f51d0_inline2(g);
                 } else {
-                    data_020b8a94[g].mUnk_00 = f + func_ov002_020f51d0_inline1(g);
+                    data_020b874c.mUnk_12c[g].mUnk_21a.mUnk_02[0] = f + func_ov002_020f51d0_inline1(g);
                 }
             }
             if (c->mUnk_2434 != NULL) {
@@ -435,14 +435,13 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
             }
             func_ov002_0210ba14((CCommuPlayer *) d, j);
             s32 k = 1 << (e - 10);
-            data_020b974c.mUnk_58 |= (u8) k;
+            data_020b874c.mUnk_1058 |= (u8) k;
             if (func_v52() == 3) {
                 s32 l = b->vfunc_74();
-                struct Unk020b8a92 *m = data_020b8a92;
-                m += l;
-                u8 n = m->mUnk_01[0] & 0xf;
-                data_020b974c.mUnk_59[l] |= (u8) k;
-                data_020b974c.mUnk_60[l][e - 10] = n;
+                struct Unk020422a4B *m = &data_020b874c.mUnk_12c[l].mUnk_21a;
+                u8 n = m->mUnk_01 & 0xf;
+                data_020b874c.mUnk_1059[l] |= (u8) k;
+                data_020b874c.mUnk_1060[l][e - 10] = n;
             }
             func_ov002_020ee218(0x1f2);
             return;

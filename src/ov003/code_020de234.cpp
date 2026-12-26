@@ -314,7 +314,7 @@ Unkov003_020e45d8 *func_ov003_020de60c(Unkov003_020de158 *a0) {
     }
     func_ov003_020ffa44((Unkov003_020d2284 *) data_ov003_0211e224.mUnk_00);
     v2 = 0;
-    v3 = data_020b974c.mUnk_58;
+    v3 = data_020b874c.mUnk_1058;
     v4 = (v3 & 2) != 0;
     if (v4 != 0) {
         v2 = (Unkov003_020e45d8 *) (((s32) v2 | 2) & 0xff);

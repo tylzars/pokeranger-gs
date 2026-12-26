@@ -3,12 +3,12 @@
 #include "types.h"
 #include "code_02085554.h"
 #include "main/code_020422a4.h"
+#include "main/code_0205f000.h"
 
 struct Unk02041f84Z;
 struct Unk02042074;
 struct Unk02044664Z;
 struct Unk0204b68c;
-struct Unk020b8cc0;
 struct Unkov002_02117438;
 
 struct Unk02041f84Z {
@@ -30,30 +30,10 @@ struct Unk0204b68c {
     /* 8 */ s32 mUnk_08;
 };
 
-struct Unk020b8cc0 {
-    /* 000 */ u8 pad_00[0xa18];
-    /* a18 */ s32 mUnk_a18;
-    /* a1c */ u8 pad_a1c[0x18];
-    /* a34 */ s32 mUnk_a34;
-    /* a38 */ u8 pad_a38[0x78];
-    /* ab0 */ s32 mUnk_ab0;
-    /* ab4 */ s32 mUnk_ab4;
-    /* ab8 */ u8 pad_ab8[0x143];
-    /* bfb */ u8 mUnk_bfb;
-    /* bfc */ u8 pad_bfc[0x8];
-    /* c04 */ s32 mUnk_c04;
-    /* c08 */ u8 pad_c08[0x18];
-    /* c20 */ s32 mUnk_c20;
-    /* c24 */ u8 mUnk_c24;
-    /* c25 */ u8 pad_c25[0xba];
-    /* cdf */ u8 mUnk_cdf;
-    /* ce0 */ u8 pad_ce0[0x17];
-    /* cf7 */ s8 mUnk_cf7;
-};
-
 struct UnkStruct_020420f8 {
     UnkStruct_020420f8();
     ~UnkStruct_020420f8();
+    s32 func_02042100();
 
     /* 0 */ u8 pad_00[0x2];
 };
@@ -95,7 +75,7 @@ public:
     virtual s32 func_v18(s32 a1);
     virtual void func_v19();
     virtual void func_v20();
-    virtual void func_v21();
+    virtual void func_v21(s32 a1);
     virtual UserGameInfo *func_v22(s32 a1);
     virtual s32 func_v23();
     virtual void func_v24(s32 a1);
@@ -165,10 +145,5 @@ struct Unkov002_02117438 {
     /* 53 */ u8 mUnk_53;
 };
 
-extern u8 data_020b7c78[];
-extern u8 data_020b7ca4[];
-extern struct Unk020b8cc0 data_020b8cc0;
-
 s32 func_02041f84(s32 a0, s32 a1);
-s32 func_02042100(u8 *a0);
 s32 func_02042298(void);

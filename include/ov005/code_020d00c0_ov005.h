@@ -45,8 +45,5 @@ struct Unkov005_020d13a0 {
     /* 344 */ s8 mUnk_344[48];
 };
 
-extern u8 data_020b9920[];
-extern u8 data_020b99a0[];
-extern u8 data_020bcf5c[];
 extern u8 data_ov005_020d0fa0[];
 s32 func_0208cbbc(u16 *a0, s32 a1, s32 a2, s32 (*a3)(...), s32 a4);

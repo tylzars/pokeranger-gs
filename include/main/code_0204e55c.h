@@ -11,7 +11,6 @@ struct Unk02016704;
 struct Unk0204e640;
 struct Unk0204e650Z;
 struct Unk0204e9e8Y;
-struct Unk0204e9e8Z;
 struct Unk0204ef0c;
 struct Unk0204efdc;
 class CActor;
@@ -19,23 +18,13 @@ class CActorIcon;
 
 struct Unk0204e9e8Y {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk02016900 *mUnk_04;
-    /* 08 */ struct Unk0204e9e8Z **mUnk_08;
+    /* 04 */ class UnkStruct_02016094 *mUnk_04;
+    /* 08 */ struct Unk0204b8b8 **mUnk_08;
     /* 0c */ s8 mUnk_0c;
     /* 0d */ u8 pad_0d[0x3f];
     /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 mUnk_50;
     /* 54 */ s32 mUnk_54;
-};
-
-struct Unk0204e9e8Z {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 pad_0c[0xa];
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 pad_17[0x5d];
-    /* 74 */ s32 (*mUnk_74)(...);
 };
 
 struct Unk0204e650Z {

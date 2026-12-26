@@ -9,7 +9,6 @@
 
 struct Unk02044664Z;
 struct Unk020499a0;
-struct Unk020ba620;
 struct Unk020ba700;
 
 struct Unk02044664Z {
@@ -29,20 +28,12 @@ struct Unk020ba700 {
     /* 0 */ u8 mUnk_00[6];
 };
 
-extern const char *data_020a5600[34];
-extern void *data_020a5688[];
-extern u8 data_020a56f4[];
-extern u8 data_020a56f8[];
-extern u8 data_020a5700[];
-extern u8 data_020a5704[];
-extern u8 data_020a5734[];
-extern u8 data_020a5764[];
-extern u8 data_020a57a0[];
-extern s32 data_020b7cc4;
+extern const char *data_020a5600[11];
+extern const char *data_020a562c[23];
+extern const char *data_020a5688[27];
 extern WMBssDesc data_020b7ccc[];
 extern s32 data_020b99b8[];
-extern struct Unk020ba620 data_020ba620 __attribute__((aligned(32)));
-extern u8 data_020ba680[];
+extern u16 data_020ba680[];
 extern ParentParameter data_020ba6c0;
 extern struct Unk020ba700 data_020ba700[] __attribute__((aligned(32)));
 extern WMDataSharing data_020baa20;
@@ -53,7 +44,7 @@ void func_02049388(WMBssDesc *a0);
 void func_020495b8(s32 a0);
 s32 func_0204970c(void);
 s32 func_02049728(void);
-void *func_02049770(u32 a0, s32 a1);
+const char *func_02049770(u32 a0, s32 a1);
 void func_0204978c(int a0);
 void func_020497f0(int a0);
 s32 func_0204980c(void);

@@ -10,7 +10,6 @@
 class CMultiPlayQuestFailureScene;
 class CMultiPlayQuestResultScene;
 class CMultiPlayTradeScene;
-struct Unk02047974F;
 
 class CCommuScene : public CScene {
 public:
@@ -24,7 +23,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual void func_02047974() = 0;
+    virtual void func_02047974();
     s32 func_02046d68();
     s32 func_020456b4();
     void func_020459d8();

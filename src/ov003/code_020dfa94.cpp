@@ -189,9 +189,6 @@ void func_ov003_020dfdec(CCapturePlayer *a0) {
     v2->func_ov003_020dab1c();
 }
 
-extern u8 data_020b7c78[];
-extern u8 data_020b7ca4[];
-
 struct Unk02042074_2 {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
@@ -241,8 +238,7 @@ s32 CCapturePlayer::func_v13(s32 a1, s32 a2) {
         return 0;
     }
     data_020bd37c.func_0205f25c(a1);
-    struct Unkov003_02041f5c_13 *v2 =
-        (struct Unkov003_02041f5c_13 *) ((UnkStruct_020b7c78 *) data_020b7c78)->func_02041f5c(a1 & 0xffff);
+    struct Unkov003_02041f5c_13 *v2 = (struct Unkov003_02041f5c_13 *) data_020b7c78.func_02041f5c(a1 & 0xffff);
     mUnk_20[mUnk_1e].mUnk_00 = a1;
     mUnk_20[mUnk_1e].mUnk_0b = v2->mUnk_4b;
     mUnk_20[mUnk_1e].mUnk_0c = v2->mUnk_4b;
@@ -280,9 +276,9 @@ s32 CCapturePlayer::func_v13(s32 a1, s32 a2) {
             }
         }
     }
-    mUnk_20[mUnk_1e].mUnk_0a = ((struct Unk02042074_2 *) ((UnkStruct_020b7ca4 *) data_020b7ca4)
-                                    ->func_02042074(func_ov003_020dfe24_get(mUnk_33ac, mUnk_1e)->mUnk_02))
-                                   ->mUnk_06;
+    mUnk_20[mUnk_1e].mUnk_0a =
+        ((struct Unk02042074_2 *) data_020b7ca4.func_02042074(func_ov003_020dfe24_get(mUnk_33ac, mUnk_1e)->mUnk_02))
+            ->mUnk_06;
     if ((s32) func_ov003_020d40cc(mUnk_44c8) != 0) {
         func_ov003_020ed3e0((struct Unkov003_020ed3e0 *) func_ov003_020e0518(this), (u16) a1, a2 ? 1 : 0);
     }
@@ -357,7 +353,7 @@ s32 func_ov003_020e00f8(CCapturePlayer *a0, s32 a1) {
     };
 
     data_020bd37c.func_0205f25c(a1);
-    v1 = (struct Unkov003_020e00f8Z *) ((UnkStruct_020b7c78 *) data_020b7c78)->func_02041f5c((u16) a1);
+    v1 = (struct Unkov003_020e00f8Z *) data_020b7c78.func_02041f5c((u16) a1);
     a0->mUnk_20[a0->mUnk_1e].mUnk_00 = a1;
     a0->mUnk_20[a0->mUnk_1e].mUnk_0b = v1->mUnk_4b;
     a0->mUnk_20[a0->mUnk_1e].mUnk_0c = v1->mUnk_4b;
@@ -383,7 +379,7 @@ s32 func_ov003_020e00f8(CCapturePlayer *a0, s32 a1) {
         v12 = v10->mUnk_ed5;
         v13 = v11 >= v12 ? 0 : &v10->mUnk_ec8[v11 + (v11 << 2)];
         a0->mUnk_20[a0->mUnk_1e].mUnk_0a =
-            ((struct Unk02042074_2 *) ((UnkStruct_020b7ca4 *) data_020b7ca4)->func_02042074(v13->mUnk_02))->mUnk_06;
+            ((struct Unk02042074_2 *) data_020b7ca4.func_02042074(v13->mUnk_02))->mUnk_06;
         a0->mUnk_1e = a0->mUnk_1e + 1;
         return 1;
     }

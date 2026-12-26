@@ -449,7 +449,7 @@ void func_ov003_020f0fa4(Unkov003_020f0fa4Z_2 *a0, s32 a1) {
     s32 v1;
     s32 v2;
 
-    v1 = (s32) ((UnkStruct_020b7c78 *) data_020b7c78)->func_02041f5c((s32) a1);
+    v1 = (s32) data_020b7c78.func_02041f5c((s32) a1);
     a0->mUnk_24c = (s32) data_020bd37c.func_0205f25c(a1);
     v2 = data_ov003_0211e134.mUnk_00.mUnk_04 != 0;
     if (v2 != 0) {

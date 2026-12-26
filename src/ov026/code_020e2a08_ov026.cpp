@@ -62,8 +62,7 @@ s32 CMultiPlayQuestResultScene::func_ov026_020e2b70() {
     UnkStruct_020422a4 *v1;
 
     v1 = (*(UnkStruct_020422a4 **) &data_020b99f8);
-    if (mUnk_23c8 > 1 && func_ov026_020de3b4((s32) &mUnk_2484) != 0 && v1 &&
-        (*(Unk020b974c *) &data_020b974c).mUnk_194 == 0) {
+    if (mUnk_23c8 > 1 && func_ov026_020de3b4((s32) &mUnk_2484) != 0 && v1 && data_020b874c.mUnk_1194 == 0) {
         return 1;
     }
     return 0;

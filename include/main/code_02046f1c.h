@@ -13,7 +13,6 @@ void func_020477a8(struct Unk020477a8 *a0, s32 a1);
 struct Unk020474cc;
 struct Unk020477e0;
 struct Unk0204785c;
-struct Unk020b95c4;
 
 struct Unk020477e0 {
     /* 00 */ s32 mUnk_00;
@@ -29,15 +28,6 @@ struct Unk0204785c {
     /* 00 */ u8 pad_00[0x3c];
     /* 3c */ s32 mUnk_3c;
 };
-
-struct Unk020b95c4 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x1];
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 pad_03[0x35];
-};
-
-extern struct Unk020b95c4 data_020b95c4[];
 
 void func_020474c0(const char *a0, ...);
 void func_020474cc(struct Unk020474cc *a0);

@@ -40,7 +40,7 @@ public:
     virtual s32 func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     virtual void func_v35();
 
-    /* 890 */ u8 pad_890[0x4];
+    /* 890 */ s32 mUnk_890;
     /* 894 */ Unk020031ac mUnk_894;
     /* 89c */ Unk020031ac mUnk_89c;
     /* 8a4 */ s32 mUnk_8a4;

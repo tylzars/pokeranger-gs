@@ -5,4 +5,4 @@
 #include "main/code_02012314.h"
 #include "main/code_02012fcc.h"
 
-void func_02041f08(s32 *a0);
+#include "main/code_0205f000.h"

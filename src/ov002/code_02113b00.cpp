@@ -89,14 +89,13 @@ void CCommuWaitingRoom::InitGraphics() {
     data_020b61b0.func_020225a0(1);
     v1 = data_020b99f8;
     v1->func_02044610(v1->vfunc_74(), (void *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4));
-    data_020b974c.mUnk_20 = -1;
+    data_020b874c.mUnk_1020 = -1;
 }
 
 extern u8 data_ov002_02125620[];
 
 void CCommuWaitingRoom::ReleaseResource() {
     s32 v4;
-    Unk020b8a92 *v3;
     CFieldContext *v2;
     CFieldState *v1;
 
@@ -115,12 +114,8 @@ void CCommuWaitingRoom::ReleaseResource() {
     data_020b617c.func_02021c30(0x14);
     func_0201da34((s32) &data_020b4da4);
     func_ov002_020d3fac();
-    v3 = data_020b8a92;
-    v4 = 0;
     data_020ab588.mUnk_97fc.mUnk_00_0 = 1;
-    do {
-        v4++;
-        v3->mUnk_08 = 0x4000;
-        v3++;
-    } while (v4 < 4);
+    for (v4 = 0; v4 < 4; v4++) {
+        data_020b874c_inline3(v4)->mUnk_08 = 0x4000;
+    }
 }

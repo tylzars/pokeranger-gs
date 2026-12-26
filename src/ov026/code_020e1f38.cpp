@@ -224,7 +224,7 @@ void CMultiPlayQuestResultScene::func_v24() {
                 func_020624f8(0x16f);
                 if (func_ov026_020e2b70()) {
                     if (data_020b99f8 != NULL && data_020b99f8->func_020449d8()) {
-                        data_020b974c.mUnk_194 = 3;
+                        data_020b874c.mUnk_1194 = 3;
                     }
                     func_v27(40);
                 } else {

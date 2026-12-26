@@ -140,6 +140,7 @@ struct Unk020b797c {
     /* 156 */ u16 mUnk_156;
     /* 158 */ u8 pad_158[0x4];
     /* 15c */ s32 mUnk_15c;
+    /* 160 */ u8 pad_160[0x50];
 };
 
 class CCaptureToFieldSceneP : public CCaptureToFieldScene {

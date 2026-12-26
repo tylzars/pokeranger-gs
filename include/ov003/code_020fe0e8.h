@@ -12,9 +12,6 @@ struct Unkov003_020fe310 {
     /* 8 */ s32 mUnk_08;
 };
 
-extern u8 data_020b940c[];
-extern u8 data_020b9414[];
-extern u8 data_020b9426[];
 extern class CCommuCaptureContext data_ov003_021228a4;
 
 void func_ov003_020fe250(void);

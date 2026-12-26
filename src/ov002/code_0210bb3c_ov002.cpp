@@ -45,7 +45,7 @@ void CCommuFieldState::Proc(CFieldContext *param_1, s32 a2) {
 
     v1 = data_020b99f8;
     v1->vfunc_74();
-    v2 = data_020b974c.mUnk_178 != 0;
+    v2 = data_020b874c.mUnk_1178 != 0;
     if (v2) {
         return;
     }
@@ -123,9 +123,10 @@ void CCommuPokemon::func_v35(s32 a1) {
         return;
     }
     v2 = v1->vfunc_74();
-    ((Unk020b8838 *) &data_020b8838)[v2].mUnk_00 &= -0xff000001;
-    ((Unk020b8838 *) &data_020b8838)[v2].mUnk_00 |= 0x2000000;
-    ((Unk020b8838 *) &data_020b8838)[v2].mUnk_0c = a1;
+    data_020b874c.mUnk_ec[v2].mUnk_00 &= -0xff000001;
+    data_020b874c.mUnk_ec[v2].mUnk_00 |= 0x2000000;
+    struct Unk020b8838 *v3 = &data_020b874c.mUnk_ec[v2];
+    v3->mUnk_0c = a1;
 }
 
 void CCommuPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk02010668 *a6, s32 a7) {
@@ -235,7 +236,7 @@ void CCommuPokemon::func_v39() {}
 void CCommuPokemonManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
     s32 v1;
 
-    v1 = a2->func_02043da0(data_020b8780[a2->vfunc_74()].mUnk_00);
+    v1 = a2->func_02043da0(data_020b874c.mUnk_34[a2->vfunc_74()].mUnk_00);
     switch (v1) {
         case 1:
             ::func_ov002_0210c334(this, a1, (s32) a2);
@@ -273,7 +274,7 @@ void func_ov002_0210c334(CCommuPokemonManage *a0, s32 a1, s32 a2) {
             v8 = (u16) v6->mUnk_08;
             if (v3 <= v8 && v8 < v5) {
                 v9 = 1;
-                v9 = (data_020b874c.mUnk_c8 & (v9 << v8)) == 0 ? 0 : v9;
+                v9 = (data_020b874c.mUnk_c4.mUnk_04 & (v9 << v8)) == 0 ? 0 : v9;
                 if (v9 != 0) {
                     func_ov002_0210c520(a0, (CFieldWildPokemon *) v6);
                 } else if (data_020b874c.mUnk_04 != 0) {
@@ -313,7 +314,7 @@ void func_ov002_0210c444(CCommuPokemonManage *a0, s32 a1, s32 a2) {
             v3 = v2->mUnk_08;
             if (data_020b874c.mUnk_9bc[v3 / 3].mUnk_04 != 0) {
                 a0->func_ov002_0210c978(a2, v2, v3);
-                v4 = (data_020b874c.mUnk_c8 & (1 << v3)) != 0;
+                v4 = (data_020b874c.mUnk_c4.mUnk_04 & (1 << v3)) != 0;
                 if (v4 != 0) {
                     func_ov002_0210c520(a0, v2);
                 }

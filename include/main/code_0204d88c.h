@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020422a4.h"
 #include "main/code_0200ab40.h"
 #include "main/code_02009e6c.h"
 #include "main/code_02022580.h"
@@ -10,8 +11,6 @@
 struct Unk01ff8050B;
 struct Unk0201973c;
 struct Unk0201973cB;
-struct Unk0204dbd0Z;
-struct Unk020b97ee;
 class CCommuFieldUpperNormal;
 
 struct Unk0201973cB {
@@ -33,19 +32,6 @@ struct Unk0201973c {
     /* 1ec */ s32 mUnk_1ec[36];
     /* 27c */ struct Unk0201973cB mUnk_27c[2];
 };
-
-struct Unk0204dbd0Z {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ u16 mUnk_08;
-};
-
-struct Unk020b97ee {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x3];
-};
-
-extern struct Unk020b97ee data_020b97ee[];
-extern class UnkStruct_020bcf34 data_020bcf34;
 
 s32 func_0204decc(struct Unk01ff8050B **a0);
 class CCommuFieldUpperNormal;

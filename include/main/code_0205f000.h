@@ -3,7 +3,9 @@
 #include "main/code_02022000.h"
 #include "types.h"
 
+struct Unk0204b9a8;
 struct Unk0205f2b4;
+struct Unk02042074;
 
 struct Unk0205f4b0;
 struct Unk0205f25c {
@@ -212,12 +214,34 @@ public:
     /* 00 */ CCsv2BinData mUnk_00;
 };
 
+struct Unk0204b8c4Z {
+    /* 00 */ u16 mUnk_00[8];
+};
+
+struct Unk0204b8b8 {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u16 mUnk_0a;
+    /* 0c */ u8 mUnk_0c;
+    /* 0d */ u8 pad_0d;
+    /* 0e */ u16 mUnk_0e[4];
+    /* 16 */ u8 mUnk_16;
+    /* 17 */ u8 mUnk_17;
+    /* 18 */ s16 mUnk_18[8];
+    /* 28 */ struct Unk0204b8c4Z mUnk_28[4];
+    /* 68 */ u8 mUnk_68;
+    /* 69 */ u8 mUnk_69;
+};
+
 class UnkStruct_020bcf34 {
 public:
     ~UnkStruct_020bcf34();
     void func_0204b880();
     void func_0204b884(s32 a1);
-    void *func_0204b8b8(s32 a1);
+    struct Unk0204b8b8 *func_0204b8b8(s32 a1);
     s32 func_0204b8c4(s32 a1, s32 a2);
 
     /* 00 */ CCsv2BinData mUnk_00;
@@ -233,9 +257,15 @@ public:
     /* 00 */ CCsv2BinData mUnk_00;
 };
 
+extern UnkStruct_020b7ca4 data_020b7ca4;
+extern UnkStruct_020bcf34 data_020bcf34;
+extern UnkStruct_020bcf5c data_020bcf5c;
+
 class UnkStruct_020b7c78 {
 public:
     ~UnkStruct_020b7c78();
+
+    void func_02041f08();
     void func_02041f14(s32 a1);
     void func_02041f4c();
     void *func_02041f5c(s32 a1);
@@ -243,6 +273,8 @@ public:
     /* 00 */ s32 mUnk_00;
     /* 04 */ CCsv2BinData mUnk_04;
 };
+
+extern UnkStruct_020b7c78 data_020b7c78;
 
 class UnkStruct_020bd2c4 {
 public:

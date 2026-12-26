@@ -61,7 +61,7 @@ s32 CCommuWaitingRoomState::func_ov002_021160d8(struct Unkov002_021160d8 *a1, st
     }
     v1 = mUnk_94;
     if (v1 != 0x2d && v1 != 0x2f) {
-        data_020b974c.mUnk_28 = 0;
+        data_020b874c.mUnk_1028 = 0;
         func_02005f88(0);
     }
     v2 = mUnk_94;
@@ -75,7 +75,7 @@ s32 CCommuWaitingRoomState::func_ov002_02116170(UnkStruct_020422a4 *a1) {
     s32 v1;
 
     v1 = 0;
-    if (data_020b974c.mUnk_28 == 0 || a1->vfunc_30() != 0) {
+    if (data_020b874c.mUnk_1028 == 0 || a1->vfunc_30() != 0) {
         v1 = 1;
     } else if (a1->vfunc_74() != 0 && ((UnkStruct_020422a4 *) a1)->func_020449d8() != 0) {
         v1 = 1;

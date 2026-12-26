@@ -141,7 +141,7 @@ void CMultiPlayQuestFailureScene::func_v22() {
     mUnk_10.func_02016704(1, 1, 1, 0x1000115, -1, -1);
     mUnk_10.func_02016704(1, 3, 2, 0x1000115, -1, -1);
     v1 = data_020b99f8;
-    v2 = data_020b974c.mUnk_16f;
+    v2 = data_020b874c.mUnk_116f;
     if (v2 == 0xa) {
         mUnk_10.func_02016750(1, 0, (const char *) mUnk_2398->func_0200918c(0x10000ef, 0x1c), 0, 0, 1, 0, 0);
         mUnk_10.func_02016750(1, 1, (const char *) mUnk_2398->func_0200918c(0x10000ef, 0x1d), 0, 0, 1, 0, 0);

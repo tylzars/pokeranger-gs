@@ -23,7 +23,7 @@ public:
     virtual s32 func_v17();
     virtual void func_v19();
     virtual void func_v20();
-    virtual void func_v21();
+    virtual void func_v21(s32 a1);
     virtual s32 func_v29();
     virtual void func_v30(s32 a1, s32 a2);
     virtual s32 func_v31(s32 a1);
@@ -32,6 +32,10 @@ public:
     virtual s32 func_v34();
     void func_020487c8(s32 a1);
     void func_0204872c();
+    void func_020487d8();
+    void func_020488ec();
+    void func_02048988();
+    void func_020489f4();
 
     /* 1d4 */ u8 pad_1d4[0x70];
     /* 244 */ s32 mUnk_244;

@@ -7,6 +7,58 @@
 #include "main/code_0200e470.h"
 #include "main/code_0200df78.h"
 #include "fx_sincos.h"
+#include "main/code_0204e55c.h"
+#include "code_0206ac44.h"
+#include "code_02076ecc.h"
+#include "main/code_02000b98.h"
+#include "main/code_02003ca0.h"
+#include "main/code_02004398.h"
+#include "main/code_02005e20.h"
+#include "main/code_020064ac.h"
+#include "main/code_02008470.h"
+#include "main/code_02009000.h"
+#include "main/code_0200ab40.h"
+#include "main/code_02016094.h"
+#include "main/code_020179ac.h"
+#include "main/code_0204058c.h"
+#include "main/code_02040e90.h"
+#include "main/code_02040710.h"
+#include "main/code_0204ccf0.h"
+#include "main/code_0205ea50.h"
+#include "main/code_02016d6c.h"
+#include "main/code_0204f230.h"
+#include "code_02094ec4.h"
+#include "main/code_0200fbcc.h"
+#include "code_0208cf44.h"
+#include "main/code_02045bb4.h"
+#include "main/code_02043bdc.h"
+#include "main/code_020422a4.h"
+#include "main/code_0204d88c.h"
+#include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
+#include "main/code_0204b960.h"
+
+CActorIcon::CActorIcon() {
+    for (s32 i = 0; i < 2; i++) {
+        mUnk_04[i].func_v7();
+    }
+    mUnk_3ac = 0;
+    mUnk_3b4 = -1;
+    mUnk_3b0 = 0;
+    mUnk_3b8 = 0;
+    mUnk_3bc = 0;
+    mUnk_3c0 = 0;
+    mUnk_3c4 = 0;
+    mUnk_3c8 = 0;
+    mUnk_3cc = 0;
+    mUnk_3d0 = 0;
+    mUnk_3d4 = 0;
+}
+
+CActorIcon::~CActorIcon() {
+    func_0204f340();
+}
 
 void CActorIcon::func_0204f230(s32 a1, CActor *a2, s32 a3, s32 a4, s32 a5) {
     CActor *v1;

@@ -171,8 +171,8 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
     CCommuPokemonManage *v6 = &data_ov002_0212c590;
     u32 j;
     CFieldWildPokemon *p;
-    u32 v7 = data_020b874c.mUnk_c4;
-    u32 v8 = data_020b874c.mUnk_cc;
+    u32 v7 = data_020b874c.mUnk_c4.mUnk_00;
+    u32 v8 = data_020b874c.mUnk_c4.mUnk_08;
     for (j = 0; j < v6->mUnk_0c; j++) {
         p = (CFieldWildPokemon *) v6->func_02012dd0(j);
         if (p == NULL) {

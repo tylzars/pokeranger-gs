@@ -386,7 +386,7 @@ void CFieldTargetObjectTreasureBox::func_ov002_020f4670(s32 a1) {
 
     v1 = data_020b99f8;
     v2 = data_ov002_021260e0;
-    v3 = ((UnkStruct_020422a4 *) v1)->func_020443e8(*(s16 *) &data_020b8878[a1].mUnk_08) - 1;
+    v3 = (v1)->func_020443e8((s16) data_020b874c_inline2(a1)->mUnk_08) - 1;
     if (v3 < 0) {
         v3 = 0;
     }

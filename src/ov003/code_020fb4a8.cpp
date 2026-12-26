@@ -342,8 +342,6 @@ CCaptureAddBrowserState::~CCaptureAddBrowserState() {}
 
 CCaptureCheckReleaseState::CCaptureCheckReleaseState() {}
 
-extern u8 data_020b7c78[];
-
 void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     class CCaptureCheckReleaseState *a1 = (CCaptureCheckReleaseState *) p1;
     s32 v4;
@@ -364,7 +362,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     v1 = &mUnk_1c;
     v1->func_v3(2);
     mUnk_30 = (CActor *) ((CActorManage *) &mUnk_1c)->func_02012934(0, 1);
-    mUnk_38 = (Unkov003_020fc174E *) ((UnkStruct_020b7c78 *) data_020b7c78)->func_02041f5c((s32) (u16) mUnk_14);
+    mUnk_38 = (Unkov003_020fc174E *) data_020b7c78.func_02041f5c((s32) (u16) mUnk_14);
     mUnk_3c = (Unkov003_020fc174F *) data_020bd37c.func_0205f25c((u16) mUnk_14);
     v2 = mUnk_38;
     v3 = 0x4c;

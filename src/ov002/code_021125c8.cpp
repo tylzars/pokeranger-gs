@@ -45,7 +45,7 @@ s32 data_ov002_0212cc64[2];
 
 void CCommuFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
     CFieldContext *a1 = param_1;
-    s32 v2;
+    struct Unk020422a4B *v2;
 
     mUnk_50 = a1->mUnk_21ac;
     mUnk_48 = 1;
@@ -53,17 +53,17 @@ void CCommuFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
     func_02065940((struct Unk02065940 *) mUnk_58, (u8 *) mUnk_7c, 0x80);
     func_02010a04((CSkyCapturePokemon *) a1->func_v11(-1), 1, 0);
     mUnk_54 = 0;
-    v2 = (data_020b99f8->vfunc_74() & 0xff) * 0x224;
-    ((u8 *) &data_020b8a92)[v2] &= 0x7f;
-    ((u8 *) &data_020b8a92)[v2] |= 0x80;
+    v2 = &data_020b874c.mUnk_12c[(u8) data_020b99f8->vfunc_74()].mUnk_21a;
+    v2->mUnk_00 &= 0x7f;
+    v2->mUnk_00 |= 0x80;
 }
 
 static inline BOOL func_ov002_02112670_inline(u8 a) {
-    return (data_020b8a92[a].mUnk_00 & 0x80) ? TRUE : FALSE;
+    return (data_020b874c_inline3(a)->mUnk_00 & 0x80) ? TRUE : FALSE;
 }
 
 static inline void func_ov002_02112670_inline2(u8 a) {
-    data_020b8a92[a].mUnk_00 &= 0x7f;
+    data_020b874c_inline3(a)->mUnk_00 &= 0x7f;
 }
 
 void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
@@ -103,7 +103,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             return;
         case 1: {
             UnkStruct_020422a4 *c = data_020b99f8;
-            if (!c->vfunc_30() && data_020b974c.mUnk_178 != 2) {
+            if (!c->vfunc_30() && data_020b874c.mUnk_1178 != 2) {
                 s32 d = c->vfunc_74();
                 s32 i;
                 for (i = 0; i < 4; i++) {
@@ -147,7 +147,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             if (b->mUnk_1f18 != 0) {
                 return;
             }
-            if (data_020b974c.mUnk_178 != 2) {
+            if (data_020b874c.mUnk_1178 != 2) {
                 if (!c->vfunc_30()) {
                     s32 i;
                     for (i = 0; i < 4; i++) {
@@ -190,7 +190,6 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
 void CCommuFieldAuthoringEventState::func_v3() {}
 
 typedef s32 (*FN)(...);
-extern u8 data_020b9718[];
 s32 ExecInstructions(...);
 s32 func_020219b4(...);
 s32 func_02021b1c(...);

@@ -235,7 +235,7 @@ void CCommuCaptureScene::InitGraphics() {
 }
 
 void CCommuCaptureScene::LoadResource() {
-    mUnk_18 = (UnkStruct_0204c1c8 *) data_020b99f4.mUnk_00;
+    mUnk_18 = (UnkStruct_0204c1c8 *) data_020b99f4;
     CCaptureScene::LoadResource();
 }
 
@@ -273,7 +273,7 @@ void func_ov003_020fe590(void) {
     for (v7 = 0; v7 < 4; v7++) {
         if (v7 != func_ov003_020feb84()->vfunc_74() && ((1 << v7) & 0xff & v3) != 0) {
             func_ov003_020feb84();
-            v1->mUnk_d8[v7] = ((u8(*)[0x38]) data_020b9414)[v7][2];
+            v1->mUnk_d8[v7] = data_020b874c_inline5(v7)->mUnk_02;
         }
     }
 }
@@ -283,25 +283,16 @@ s32 func_ov003_020fe698(void) {
 }
 
 struct Unk020b8780 *func_ov003_020fe6a8(s32 a0) {
-    return &data_020b8780[a0];
+    return &data_020b874c.mUnk_34[a0];
 }
-
-struct Unk020b9414 {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 pad_03[0x3];
-    /* 06 */ u8 mUnk_06[0x32];
-};
 
 void func_ov003_020fe6bc(void) {
     s32 v1;
-    struct Unk020b9414 *v2;
     UnkStruct_020422a4 *v3;
     Unkov003_020d11d4C *v4;
 
-    v1 = 0;
-    v2 = (Unk020b9414 *) (data_020b9414);
-    do {
+    for (v1 = 0; v1 < 4; v1++) {
+        struct Unk020422a4E *v2 = data_020b874c_inline5(v1);
         v3 = func_ov003_020feb84();
         if (v1 != v3->vfunc_74() && (func_ov003_020feb84())->func_02043d20(v1 & 0xff) == 2) {
             func_ov003_020feb84();
@@ -312,27 +303,11 @@ void func_ov003_020fe6bc(void) {
                 MI_CpuCopy8(v2->mUnk_06, &v4[v1], 0xc);
             }
         }
-        v2++;
-        v1++;
-    } while (v1 < 4);
+    }
 }
 
-struct Unkov003_020fe76cY {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u8 mUnk_04[0x1];
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
-    /* 08 */ s32 pad_08[12];
-};
-
-struct Unkov003_020fe76cX {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u8 mUnk_02[0x36];
-};
-
 void func_ov003_020fe76c(void) {
-    struct Unkov003_020fe76cY *v3;
+    struct Unk020422a4D *v3;
     UnkStruct_020422a4 *v5;
     Unkov003_020d11d4C *v6;
     UnkStruct_020422a4 *v7;
@@ -343,7 +318,7 @@ void func_ov003_020fe76c(void) {
     s32 v1;
     for (v1 = 0; v1 < 4; v1++) {
         v5 = func_ov003_020feb84();
-        struct Unk020b9414 *b = &((Unk020b9414 *) &data_020b9414)[v1];
+        struct Unk020422a4E *b = data_020b874c_inline5(v1);
         if (v1 != v5->vfunc_74() && (func_ov003_020feb84())->func_02043d20(v1 & 0xff) == 2) {
             func_ov003_020feb84();
             v6 = data_ov003_0211e234->mUnk_08;
@@ -353,18 +328,18 @@ void func_ov003_020fe76c(void) {
             v7 = func_ov003_020feb84();
             if (v1 == (func_ov003_020fe6a8(v7->vfunc_74())->mUnk_02 & 0xff)) {
                 func_ov003_020feb84();
-                v3 = &((Unkov003_020fe76cY *) &data_020b940c)[v1];
-                if (v3->mUnk_05 != 0) {
+                v3 = data_020b874c_inline7(v1);
+                if (v3->mUnk_04[1] != 0) {
                     v8 = data_ov003_0211e234;
                     v8->func_v2(v3->mUnk_04, 1);
                     func_ov003_020feb84();
                     v9 = data_ov003_0211e234;
-                    v9->mUnk_06 = v3->mUnk_06;
-                    v9->mUnk_07 = v3->mUnk_07;
+                    v9->mUnk_06 = v3->mUnk_04[2];
+                    v9->mUnk_07 = v3->mUnk_04[3];
                 }
                 v10 = data_ov003_0211e234;
                 func_ov003_020feb84();
-                MI_CpuCopy8(((Unkov003_020fe76cX *) &data_020b9426)[v1].mUnk_02, v10->mUnk_38, 0x14);
+                MI_CpuCopy8(&data_020b874c_inline6(v1)->mUnk_02, v10->mUnk_38, 0x14);
             }
         }
     }
@@ -379,18 +354,12 @@ void CCommuCaptureScene::func_ov003_020fe888() {
     v2 = func_ov003_020feb84();
     v3 = v2->vfunc_74();
     func_ov003_020feb84();
-    MI_CpuCopy8((void *) (v1 + 4), (void *) (v3 * 0x38 + (s32) data_020b940c + 4), 4);
+    MI_CpuCopy8((void *) (v1 + 4), data_020b874c_inline7(v3)->mUnk_04, 4);
     func_ov003_020feb84();
-    MI_CpuCopy8((void *) (v3 * 0xc + (v1 + 8)), (void *) (v3 * 0x38 + (s32) data_020b9414 + 6), 0xc);
+    MI_CpuCopy8((void *) (v3 * 0xc + (v1 + 8)), data_020b874c_inline5(v3)->mUnk_06, 0xc);
     func_ov003_020feb84();
-    MI_CpuCopy8((void *) (v1 + 0x38), (void *) (v3 * 0x38 + (s32) data_020b9426 + 2), 0x14);
+    MI_CpuCopy8((void *) (v1 + 0x38), &data_020b874c_inline6(v3)->mUnk_02, 0x14);
 }
-
-struct Unkov003_020fe91cU {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x222];
-};
 
 struct Unkov003_020fe91c_110 {
     /* 00 */ u8 pad_00[0x12];
@@ -410,7 +379,7 @@ s32 CCommuCaptureScene::func_v2() {
 
     if (func_ov003_020feb84()->func_020449d8() != 0) {
         func_ov003_020feb84();
-        data_020b974c.mUnk_194 = 1;
+        data_020b874c.mUnk_1194 = 1;
         return -2;
     }
     data_ov003_0211e234->func_ov003_020d0990();
@@ -425,8 +394,8 @@ s32 CCommuCaptureScene::func_v2() {
     v3 = data_ov003_0211e234->mUnk_d8[func_ov003_020feb84()->vfunc_74()];
     v5 = func_ov003_020feb84()->vfunc_74();
     func_ov003_020feb84();
-    ((Unk020b9414 *) &data_020b9414)[v5].mUnk_02 = v3;
-    data_ov003_0212281c.mUnk_12 = ((Unk020b9414 *) &data_020b9414)[v5].mUnk_02;
+    data_020b874c_inline5(v5)->mUnk_02 = v3;
+    data_ov003_0212281c.mUnk_12 = data_020b874c_inline5(v5)->mUnk_02;
     if (func_ov003_020feb84()->func_02043d20(func_ov003_020feb84()->vfunc_74()) == 1) {
         Unk020b797c *state = &data_020b797c;
         func_020474c0((const char *) "DMODE : Field!\n");
@@ -443,7 +412,7 @@ s32 CCommuCaptureScene::func_v2() {
         ((s32(*)(s32, s32))(s32) func_02043c74)(1, 0);
         v10 = func_ov003_020feb84()->vfunc_74();
         func_ov003_020feb84();
-        v11 = ((Unkov003_020fe91cU *) &data_020b8a92)[v10].mUnk_01 & 0xf;
+        v11 = data_020b874c_inline3(v10)->mUnk_01 & 0xf;
         func_ov003_020feb84();
         ((s32(*)(s32))(s32) func_02047798)(v11);
         v1 = -2;

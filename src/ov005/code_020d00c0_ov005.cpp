@@ -1,4 +1,5 @@
 #include "ov005/code_020d00c0_ov005.h"
+#include "main/code_0205f000.h"
 #include "main/code_0200da64.h"
 #include "main/code_0200e470.h"
 #include "main/code_0200df78.h"
@@ -75,22 +76,22 @@ struct Unkov005_020d0154X {
     /* 8 */ struct Unkov005_020d0154Y *mUnk_08;
 };
 
-struct Unkov005_020d0154W {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[0xf];
-    /* 17 */ u8 mUnk_17;
-};
-
-struct Unkov005_020d0154U {
-    /* 00 */ struct Unk020422a4C mUnk_00[3];
-    /* 2a */ u8 pad_2a[0x16];
-};
-
 struct Unkov005_020d0154V {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
 };
+
+static inline struct Unk020422a4C *func_ov005_020d0154_inline4(s32 a) {
+    struct Unk020422a4C *v1 = data_020b874c.mUnk_9bc[a / 3].mUnk_14;
+
+    return &v1[a % 3];
+}
+
+static inline s32 *func_ov005_020d0154_inline5(s32 a) {
+    s32 *v1 = data_020b874c.mUnk_9bc[a / 3].mUnk_08;
+
+    return &v1[a % 3];
+}
 
 static inline s32 func_ov005_020d0154_inline3(u16 a, u16 b) {
     s32 ret = 0;
@@ -113,7 +114,7 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
     s32 party;
     s32 place;
 
-    if (mUnk_10 != 12 && ((UnkStruct_020422a4 *) v1)->func_020449d8()) {
+    if (mUnk_10 != 12 && (v1)->func_020449d8()) {
         data_020b874c.mUnk_1194 = 1;
         return -2;
     }
@@ -140,23 +141,23 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
             func_0204b478((s32) v4);
             struct Unk020b8838 *e = &data_020b874c.mUnk_ec[v3];
             e->mUnk_04 &= 0xffffffffffffull;
-            data_020b874c.mUnk_c4 = 0;
-            data_020b874c.mUnk_c8 = 0;
-            data_020b874c.mUnk_d0 = 0;
-            data_020b874c.mUnk_d4 = -1;
-            data_020b874c.mUnk_d8[4] = 0;
+            data_020b874c.mUnk_c4.mUnk_00 = 0;
+            data_020b874c.mUnk_c4.mUnk_04 = 0;
+            data_020b874c.mUnk_c4.mUnk_0c = 0;
+            data_020b874c.mUnk_c4.mUnk_10 = -1;
+            data_020b874c.mUnk_c4.mUnk_24 = 0;
             for (s32 i = 0; i < 4; i++) {
-                data_020b874c.mUnk_d8[i] = 0;
+                data_020b874c.mUnk_c4.mUnk_14[i] = 0;
             }
             for (s32 i = 0; i < 12; i++) {
                 data_020b874c.mUnk_c7c[i] = 0;
             }
-            ((UnkStruct_020422a4 *) v1)->func_02044350();
-            ((UnkStruct_020422a4 *) v1)->func_0204438c();
+            (v1)->func_02044350();
+            (v1)->func_0204438c();
             data_020b874c.mUnk_f94 = 0;
             data_020b874c.mUnk_1020 = -1;
             data_020b874c.mUnk_1058 = 0;
-            ((UnkStruct_020422a4 *) v1)->func_020446f4();
+            (v1)->func_020446f4();
             data_020b874c.mUnk_1178 = 0;
             data_020b874c.mUnk_1190 = 0;
             for (s32 i = 0; i < 4; i++) {
@@ -165,8 +166,7 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
                     data_020b874c.mUnk_1060[i][j] = -1;
                 }
                 data_020b874c.mUnk_101c[i] = 0;
-                struct Unk020b8a92 *p = (struct Unk020b8a92 *) &data_020b874c.mUnk_12c[(u8) i].mUnk_21a;
-                p->mUnk_00 &= 0x7f;
+                data_020b874c_inline3((u8) i)->mUnk_00 &= 0x7f;
             }
             for (s32 i = 0; i < 48; i++) {
                 data_020b874c.mUnk_c88[i] = 0;
@@ -177,10 +177,8 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
             }
             ((UnkStruct_0204b7b4 *) v4)
                 ->func_0204b484(data_020b874c.mUnk_20,
-                                data_020c20bc_inline((s32) ((struct Unkov005_020d0154W *) data_020bcf34.func_0204b8b8(
-                                                                data_020b874c.mUnk_20))
-                                                         ->mUnk_17),
-                                (s32) data_020b99a0);
+                                data_020c20bc_inline((s32) data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_17),
+                                (s32) data_020b874c.mUnk_1254);
             data_ov005_020d13a0.mUnk_bc = data_020b874c.mUnk_20;
             data_ov005_020d13a0.mUnk_ac = 0;
             data_ov005_020d13a0.mUnk_b0 = 0;
@@ -242,8 +240,7 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
                         if (data_020b874c.mUnk_20 != 0x18) {
                             s32 r = func_02003234(10000);
                             struct Unkov005_020d0154V *g =
-                                (struct Unkov005_020d0154V *) ((UnkStruct_020bcf5c *) data_020bcf5c)
-                                    ->func_0204b9a8(e->mUnk_06);
+                                (struct Unkov005_020d0154V *) data_020bcf5c.func_0204b9a8(e->mUnk_06);
 
                             if (r < g->mUnk_00) {
                                 data_ov005_020d1040[mUnk_18].mUnk_00 = data_ov005_020d13a0.mUnk_b4;
@@ -353,10 +350,8 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
             MIi_CpuCopyFast(&data_ov005_020d13a0, v4, 0xac);
             n = data_ov005_020d13a0.mUnk_b4;
             for (s32 i = 0; i < n; i++) {
-                s32 r = i % 3;
-                s32 q = i / 3;
-                struct Unk020422a4C *p = &((struct Unkov005_020d0154U *) data_020b911c)[q].mUnk_00[r];
-                s32 *t = &data_020b9110[q].mUnk_00[r];
+                struct Unk020422a4C *p = func_ov005_020d0154_inline4(i);
+                s32 *t = func_ov005_020d0154_inline5(i);
 
                 *p = data_ov005_020d13a0.mUnk_148[i];
                 *t = data_ov005_020d13a0.mUnk_c8[i];
@@ -377,17 +372,17 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
                 data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_04[1] = data_ov005_020d13a0.mUnk_b0 + y;
                 data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_02[0] = data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_02[1] =
                     ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f640(data_020b874c.mUnk_10a0[i].mUnk_02);
-                data_020b874c.mUnk_d8[i] = -1;
+                data_020b874c.mUnk_c4.mUnk_14[i] = -1;
                 data_020b874c.mUnk_11a4[i] = 0;
             }
             data_020b874c.mUnk_20 = data_ov005_020d13a0.mUnk_bc;
-            s32 t = ((struct Unkov005_020d0154W *) data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20))->mUnk_06;
+            s32 t = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_06;
             data_020b874c.mUnk_f90 = 0;
-            ((UnkStruct_020422a4 *) v1)->func_0204416c(t % 100, t / 100);
+            (v1)->func_0204416c(t % 100, t / 100);
             func_02043f14(v3, 0, 0);
-            data_020b874c.mUnk_c4 = data_ov005_020d13a0.mUnk_b8;
-            data_020b874c.mUnk_cc = 0;
-            data_020b874c.mUnk_d0 = 0;
+            data_020b874c.mUnk_c4.mUnk_00 = data_ov005_020d13a0.mUnk_b8;
+            data_020b874c.mUnk_c4.mUnk_08 = 0;
+            data_020b874c.mUnk_c4.mUnk_0c = 0;
             data_020b874c.mUnk_18 = data_ov005_020d13a0.mUnk_b4;
             if (data_020b874c.mUnk_18 % 3 != 0) {
                 data_020b874c.mUnk_1c = data_020b874c.mUnk_18 / 3 + 1;

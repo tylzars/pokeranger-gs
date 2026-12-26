@@ -210,6 +210,12 @@ struct Unkov003_020fd260_2 {
     /* 2c */ s32 mUnk_2c;
 };
 
+static inline struct Unk020b8878 *func_ov003_020fd2c8_inline(u8 a) {
+    s32 v1 = a;
+
+    return data_020b874c_inline2(v1);
+}
+
 void func_ov003_020fd2c8(Unkov003_020fd260_2 *a0, s32 a1) {
     struct CG2DCell *v7;
     s32 v6;
@@ -223,7 +229,7 @@ void func_ov003_020fd2c8(Unkov003_020fd260_2 *a0, s32 a1) {
     v1 = (*(UnkStruct_020422a4 **) &data_020b99f8);
     v2 = v1->vfunc_74();
     v3 = a0->mUnk_2c;
-    if (((Unk020b8878 *) &data_020b8878)[v3 & 0xff].mUnk_0a == 0) {
+    if (func_ov003_020fd2c8_inline(v3)->mUnk_0a == 0) {
         v4 = 1;
     } else {
         v4 = 0;

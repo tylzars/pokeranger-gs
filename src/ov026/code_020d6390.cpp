@@ -121,10 +121,10 @@ CMultiPlayPartnerInfo::~CMultiPlayPartnerInfo() {
 void CMultiPlayPartnerInfo::func_ov026_020d67a0(UnkStruct_02016094 *a1, s32 a2) {
 
     mUnk_04 = a1;
-    func_02041f08((s32 *) data_020b7c78);
-    ((UnkStruct_020b7c78 *) data_020b7c78)->func_02041f14(1);
-    ((UnkStruct_020b7ca4 *) data_020b7ca4)->func_02042030();
-    ((UnkStruct_020b7ca4 *) data_020b7ca4)->func_02042040();
+    data_020b7c78.func_02041f08();
+    data_020b7c78.func_02041f14(1);
+    data_020b7ca4.func_02042030();
+    data_020b7ca4.func_02042040();
     mUnk_08->func_0200910c(0x10000fd);
     mUnk_08->func_0200910c(0x10000fe);
     mUnk_08->func_0200910c(0x100010c);
@@ -169,8 +169,8 @@ void CMultiPlayPartnerInfo::func_ov026_020d6a10() {
         delete mUnk_34;
         mUnk_34 = 0;
     }
-    ((UnkStruct_020b7ca4 *) data_020b7ca4)->func_02042034();
-    ((UnkStruct_020b7c78 *) data_020b7c78)->func_02041f4c();
+    data_020b7ca4.func_02042034();
+    data_020b7c78.func_02041f4c();
 }
 
 void CMultiPlayPartnerInfo::func_ov026_020d6ab8() {

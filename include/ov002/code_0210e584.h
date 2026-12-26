@@ -3,20 +3,10 @@
 #include "types.h"
 #include "main/code_020422a4.h"
 
-struct Unk020b8a92;
 class CCommuContext;
 struct Unkov002_0210ea5cV;
 struct Unkov002_0210ea5cZ;
 struct Unkov002_02114490Z;
-
-struct Unk020b8a92 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01[3];
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u8 pad_0a[0x21a];
-};
 
 struct Unkov002_0210ea5cV {
     /* 00 */ struct Unk020422a4C mUnk_00[3];
@@ -38,7 +28,6 @@ struct Unkov002_02114490Z {
     /* 74 */ s32 (*mUnk_74)(...);
 };
 
-extern struct Unk020b8a92 data_020b8a92[];
 extern u8 data_ov002_0212c4f4[];
 extern u8 data_ov002_0212c858[];
 extern u8 data_ov002_0212c878[];

@@ -1,4 +1,5 @@
 #include "ov005/code_020d0f4c_ov005.h"
+#include "main/code_0205f000.h"
 #include "main/code_0200da64.h"
 #include "main/code_0200e470.h"
 #include "main/code_0200df78.h"
@@ -21,5 +22,5 @@ s32 CCommuAreaChangeScene::func_ov005_020d0f64(s32 a1, s32 a2) {
 }
 
 s32 CCommuAreaChangeScene::func_ov005_020d0f78(s32 a1) {
-    return ((UnkStruct_020bcf5c *) data_020bcf5c)->func_0204b9b4(a1);
+    return data_020bcf5c.func_0204b9b4(a1);
 }

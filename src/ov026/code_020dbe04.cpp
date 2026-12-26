@@ -88,10 +88,8 @@ void CMultiPlayQuestSelectLeaderScene::func_v36() {
     if (!v2) {
         return;
     }
-    v2->func_02044990((void *) v1);
+    v2->func_02044990((s8 *) v1);
 }
-
-extern s8 data_020b99b6;
 
 void CMultiPlayQuestSelectLeaderScene::func_ov026_020dc144() {
     Unk020bd32c *gd32c = &data_020bd32c;
@@ -104,7 +102,7 @@ void CMultiPlayQuestSelectLeaderScene::func_ov026_020dc144() {
     if (v1 < 0) {
         return;
     }
-    flag = &data_020b99b6;
+    flag = &data_020b874c.mUnk_126a;
     do {
         v3 = 0;
         if (v1 == 0x18) {
@@ -247,7 +245,7 @@ void CMultiPlayQuestSelectMemberScene::func_v36() {
     if (v2 == 0) {
         return;
     }
-    v2->func_02044990((void *) v1);
+    v2->func_02044990((s8 *) v1);
 }
 
 s32 CMultiPlayQuestSelectMemberScene::func_v34() {

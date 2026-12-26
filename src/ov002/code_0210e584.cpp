@@ -73,43 +73,43 @@ void CCommuContext::func_v17() {
 
 void CCommuContext::func_v42(struct Unkov002_02114490Z **a1, s32 a2) {
     CFieldPlayer *v1;
-    struct Unk020b8a92 *v2;
+    struct Unk020422a4B *v2;
     s32 v3;
     s32 v4;
 
     v1 = func_v11(-1);
-    v2 = (struct Unk020b8a92 *) (a2 * sizeof(struct Unk020b8a92) + (s32) data_020b8a92);
-    v3 = data_020b8a92[a2].mUnk_00 & 0x80;
+    v2 = data_020b874c_inline3(a2);
+    v3 = v2->mUnk_00 & 0x80;
     v3 |= v1->mUnk_7f4 & 0xff;
-    ((u8 *) data_020b8a92)[a2 * sizeof(struct Unk020b8a92)] = v3;
+    v2->mUnk_00 = v3;
     v4 = v2->mUnk_00 & 0x7f;
     switch (v4) {
         case 9:
-            v2->mUnk_04 = v1->func_v11()->mUnk_00 >> 0xc;
-            v2->mUnk_06 = v1->func_v11()->mUnk_04 >> 0xc;
+            v2->mUnk_04[0] = v1->func_v11()->mUnk_00 >> 0xc;
+            v2->mUnk_04[1] = v1->func_v11()->mUnk_04 >> 0xc;
             v2->mUnk_08 = ((struct Unkov002_0210b774 *) v1)->mUnk_8a4;
             break;
         case 3:
             v2->mUnk_08 = v1->mUnk_124;
-            v2->mUnk_04 = v1->mUnk_b0.mUnk_14 >> 0xc;
-            v2->mUnk_06 = v1->mUnk_b0.mUnk_18 >> 0xc;
+            v2->mUnk_04[0] = v1->mUnk_b0.mUnk_14 >> 0xc;
+            v2->mUnk_04[1] = v1->mUnk_b0.mUnk_18 >> 0xc;
             break;
         case 1:
             v2->mUnk_08 = v1->mUnk_124;
-            v2->mUnk_04 = v1->mUnk_b0.mUnk_14 >> 0xc;
-            v2->mUnk_06 = v1->mUnk_b0.mUnk_18 >> 0xc;
+            v2->mUnk_04[0] = v1->mUnk_b0.mUnk_14 >> 0xc;
+            v2->mUnk_04[1] = v1->mUnk_b0.mUnk_18 >> 0xc;
             break;
         case 0xa:
             v2->mUnk_08 = v1->mUnk_124;
-            v2->mUnk_04 = v1->func_v11()->mUnk_00 >> 0xc;
-            v2->mUnk_06 = v1->func_v11()->mUnk_04 >> 0xc;
+            v2->mUnk_04[0] = v1->func_v11()->mUnk_00 >> 0xc;
+            v2->mUnk_04[1] = v1->func_v11()->mUnk_04 >> 0xc;
             break;
         case 0:
         case 4:
         case 5:
             v2->mUnk_08 = v1->mUnk_124;
-            v2->mUnk_04 = v1->func_v11()->mUnk_00 >> 0xc;
-            v2->mUnk_06 = v1->func_v11()->mUnk_04 >> 0xc;
+            v2->mUnk_04[0] = v1->func_v11()->mUnk_00 >> 0xc;
+            v2->mUnk_04[1] = v1->func_v11()->mUnk_04 >> 0xc;
             break;
         case 2:
         case 6:
@@ -117,12 +117,12 @@ void CCommuContext::func_v42(struct Unkov002_02114490Z **a1, s32 a2) {
         case 8:
         default:
             v2->mUnk_08 = v1->mUnk_124;
-            v2->mUnk_04 = v1->mUnk_b0.mUnk_14 >> 0xc;
-            v2->mUnk_06 = v1->mUnk_b0.mUnk_18 >> 0xc;
+            data_020b874c_inline3(a2)->mUnk_04[0] = v1->mUnk_b0.mUnk_14 >> 0xc;
+            data_020b874c_inline3(a2)->mUnk_04[1] = v1->mUnk_b0.mUnk_18 >> 0xc;
             break;
     }
     for (u8 i = 0; i < 4; i++) {
-        data_020b874c.mUnk_12c[i].mUnk_214 = data_020b8a92[i].mUnk_01[0] & 0xf;
+        data_020b874c.mUnk_12c[i].mUnk_214 = data_020b874c_inline3(i)->mUnk_01 & 0xf;
     }
     ((UnkStruct_020422a4 *) a1)->func_02044308(a2);
 }
@@ -236,6 +236,18 @@ void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
     }
 }
 
+static inline struct Unk020422a4C *func_ov002_0210ea5c_inline(s32 a, s32 b) {
+    struct Unk020422a4C *v1 = data_020b874c.mUnk_9bc[a].mUnk_14;
+
+    return &v1[b];
+}
+
+static inline s32 *func_ov002_0210ea5c_inline2(s32 a, s32 b) {
+    s32 *v1 = data_020b874c.mUnk_9bc[a].mUnk_08;
+
+    return &v1[b];
+}
+
 s32 CCommuContext::func_ov002_0210ea5c(s32 a1, struct Unkov002_0210ea5cZ *a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -247,13 +259,13 @@ s32 CCommuContext::func_ov002_0210ea5c(s32 a1, struct Unkov002_0210ea5cZ *a2, s3
     for (v2 = 0; v2 < data_020b874c.mUnk_18; v2++) {
         v3 = v2 % 3;
         v4 = v2 / 3;
-        v5 = &((struct Unkov002_0210ea5cV *) data_020b911c)[v4].mUnk_00[v3];
+        v5 = func_ov002_0210ea5c_inline(v4, v3);
         if (v5->mUnk_01 == a1) {
             u16 v6 = v5->mUnk_04 & 0x3fff;
             u16 v7 = v5->mUnk_06 & 0x3fff;
 
             a2->mUnk_00 = v2 | 0x20000000;
-            a2->mUnk_04 = data_020b9110[v4].mUnk_00[v3];
+            a2->mUnk_04 = *func_ov002_0210ea5c_inline2(v4, v3);
             a2->mUnk_08 = v6 << 12;
             a2->mUnk_0c = v7 << 12;
             a2->mUnk_10 = v5->mUnk_0c;

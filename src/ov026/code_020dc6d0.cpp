@@ -421,8 +421,8 @@ void CMultiPlayQuestStartScene::func_v24() {
             break;
         case 8:
             if (mUnk_248c >= 0xb4) {
-                if (v1 != NULL && ((UnkStruct_020422a4 *) v1)->func_020449d8() != 0) {
-                    data_020b974c.mUnk_194 = 3;
+                if (v1 != NULL && (v1)->func_020449d8() != 0) {
+                    data_020b874c.mUnk_1194 = 3;
                 } else if (v1->func_02043d20(v1->vfunc_74()) != 1) {
                     func_02043c74(1, 0);
                     data_020b874c.mUnk_0e = 0;

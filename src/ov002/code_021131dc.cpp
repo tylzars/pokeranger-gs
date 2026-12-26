@@ -260,18 +260,13 @@ s32 CCommuFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
 }
 
 s32 CCommuFieldPlayerGauge::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
-    struct Unk020b974c *v1;
-    s32 v2;
 
     if (mUnk_1614 == 1 && func_0205a7c0(2) != 0 && mUnk_2de0.mUnk_10 == 2) {
         if (mUnk_160c == 0) {
-            v1 = &data_020b974c;
-            v2 = 0;
+            data_020b874c.mUnk_1199 = 0;
         } else {
-            v1 = &data_020b974c;
-            v2 = 1;
+            data_020b874c.mUnk_1199 = 1;
         }
-        v1->mUnk_199 = v2;
         func_0205add8(mUnk_2de0.mUnk_10);
     }
     return 1;
@@ -292,15 +287,11 @@ u16 CCommuFieldPlayerGauge::func_v0(u16 a1) {
 }
 
 u16 CCommuFieldPlayerGauge::func_v1(CFieldContext *a1, u16 a2) {
-    struct Unk020b974c *v1;
-
     if (mUnk_1614 == 1 && func_0205a7c0(2) != 0 && (a2 & 0x100)) {
         if (mUnk_160c == 0) {
-            v1 = &data_020b974c;
-            v1->mUnk_199 = 0;
+            data_020b874c.mUnk_1199 = 0;
         } else {
-            v1 = &data_020b974c;
-            v1->mUnk_199 = 1;
+            data_020b874c.mUnk_1199 = 1;
         }
         func_0205add8(2);
         return 0x100;

@@ -22,7 +22,7 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
     UnkStruct_020422a4 *b = data_020b99f8;
     mUnk_128 = NULL;
     mUnk_1f48 = NULL;
-    mUnk_2434 = (UnkStruct_0204c1c8 *) data_020b99f4.mUnk_00;
+    mUnk_2434 = (UnkStruct_0204c1c8 *) data_020b99f4;
     mUnk_1f38 = &data_ov002_0212c590;
     mUnk_1f3c = &data_ov002_021298fc;
     mUnk_1f40 = &data_ov002_0212c838;
@@ -49,7 +49,7 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
     mUnk_2184->func_0205a2a8(v2, 0);
     if (b->func_02044e28() > 1) {
         mUnk_2184->func_0205a68c(1);
-        if (func_ov002_0210d3ec_inline2(&data_020b974c.mUnk_199)) {
+        if (func_ov002_0210d3ec_inline2(&data_020b874c.mUnk_1199)) {
             mUnk_2184->func_0205a4f4(0);
         } else {
             mUnk_2184->func_0205a4f4(1);
@@ -74,9 +74,9 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
     struct Unk02010668 *v8 = func_0200e724((struct Unk0200e724Z *) v5, 0x6ac, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
     struct CActorDataManage *v9 = &mUnk_1e6c;
     *v5 = *v9;
-    s32 *v10 = &data_020b974c.mUnk_178;
-    u8 *v11 = &data_020b974c.mUnk_198;
-    s8 *v12 = &data_020b974c.mUnk_199;
+    s32 *v10 = &data_020b874c.mUnk_1178;
+    u8 *v11 = &data_020b874c.mUnk_1198;
+    s8 *v12 = &data_020b874c.mUnk_1199;
     for (s32 i = 0; i < 4; i++) {
         func_v39(i)->func_v3(1);
         CCommuPlayer *p =

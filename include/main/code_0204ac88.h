@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0205f000.h"
 #include "code_02085794.h"
 #include "code_02085554.h"
 #include "code_020865dc.h"
@@ -10,32 +11,14 @@ struct Unk0204b1b4;
 struct Unk0204b68c;
 class UnkStruct_0204b7b4;
 struct Unk0204b7b4;
-struct Unk0204b8c4Y;
 struct Unk0204b8c4Z;
 struct Unk020a5ff4;
-struct Unk020ba620;
 struct Unk020ba700;
 
 struct Unk0204b1b4 {
     /* 00 */ u8 pad_00[0x1c];
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-};
-
-struct Unk0204b8b8 {
-    /* 00 */ u8 pad_00[0x68];
-    /* 68 */ u8 mUnk_68;
-    /* 69 */ u8 mUnk_69;
-};
-
-struct Unk0204b8c4Z {
-    /* 0 */ u16 mUnk_00[8];
-};
-
-struct Unk0204b8c4Y {
-    /* 00 */ s32 pad_00[6];
-    /* 18 */ s16 mUnk_18[8];
-    /* 28 */ struct Unk0204b8c4Z mUnk_28[1];
 };
 
 struct Unk020a5ff4B {
@@ -56,11 +39,6 @@ struct Unk020a7250 {
     /* 10 */ s32 mUnk_10;
 };
 
-extern u8 data_020a5824[];
-extern u8 data_020a583c[];
-extern u8 data_020a5a48[];
-extern u8 data_020a5a64[];
-extern u8 data_020a5a80[];
 extern struct Unk020a5ff4B data_020a5a9c[2][9];
 extern struct Unk020a5ff4B data_020a5ae4[4][9];
 extern struct Unk020a5ff4B data_020a5b74[4][9];
@@ -101,7 +79,7 @@ void DC_WaitWriteBufferEmpty(void);
 
 s32 func_0204ac88(s32 a0);
 s32 func_0204ad64(void);
-struct Unk020ba620 *func_0204adb4(void);
+void func_0204adb4(void);
 void func_0204ae08(WirelessMessage *a0);
 s32 func_0204ae28(void);
 s32 func_0204ae78(void);

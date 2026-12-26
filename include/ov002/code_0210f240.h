@@ -1,17 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020422a4.h"
 #include "ov002/code_020dbab8.h"
 
-struct Unk020b8a94;
+struct Unk0200e470A;
+struct Unk02012ae0Y;
 class CFieldUpper;
 struct Unkov002_020f8854;
 struct Unkov002_02126138;
-
-struct Unk020b8a94 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 pad_02[0x222];
-};
-
-extern struct Unk020b8a94 data_020b8a94[];

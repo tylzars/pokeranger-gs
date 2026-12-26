@@ -59,12 +59,6 @@ struct Unkov002_0210ff64Y {
     /* 2394 */ s32 mUnk_2394;
 };
 
-struct Unkov002_0210ff64W {
-    /* 00 */ s32 pad_00[26];
-    /* 68 */ u8 mUnk_68;
-    /* 69 */ u8 mUnk_69;
-};
-
 s32 func_ov002_0210ff64(struct Unkov002_0210ff64Y *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -76,7 +70,7 @@ s32 func_ov002_0210ff64(struct Unkov002_0210ff64Y *a0, s32 a1, s32 a2, s32 a3) {
     if (v1 != 0) {
         return v1;
     }
-    v2 = ((*(Unk020b874c *) &data_020b874c).mUnk_d0 & 4) != 0;
+    v2 = (data_020b874c.mUnk_c4.mUnk_0c & 4) != 0;
     if (v2 != 0) {
         return v2;
     }
@@ -85,8 +79,7 @@ s32 func_ov002_0210ff64(struct Unkov002_0210ff64Y *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_2394 = a3;
     a0->mUnk_1f18 = 3;
     a0->mUnk_1f1c = 0;
-    v3 =
-        ((struct Unkov002_0210ff64W *) data_020bcf34.func_0204b8b8((*(Unk020b874c *) &data_020b874c).mUnk_20))->mUnk_68;
+    v3 = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_68;
     v4 = 0;
     if (a3 != 0) {
         switch (v3) {
@@ -112,8 +105,7 @@ s32 func_ov002_0210ff64(struct Unkov002_0210ff64Y *a0, s32 a1, s32 a2, s32 a3) {
                 v3 = 0x40;
                 break;
         }
-        v5 = ((struct Unkov002_0210ff64W *) data_020bcf34.func_0204b8b8((*(Unk020b874c *) &data_020b874c).mUnk_20))
-                 ->mUnk_69;
+        v5 = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_69;
         switch (v5) {
             default:
                 if (v5 == 2) {
@@ -173,7 +165,7 @@ static inline s32 func_ov002_021100d8_inline6(s32 a) {
 }
 
 static inline BOOL func_ov002_021100d8_inline3(s32 a, u64 b) {
-    return (data_020b8838[a].mUnk_04 & b) != 0;
+    return (data_020b874c_inline9(a)->mUnk_04 & b) != 0;
 }
 
 static inline BOOL func_ov002_021100d8_inline4(s32 a) {
@@ -212,11 +204,10 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                 break;
             case 0xfd:
                 if (c == 0) {
-                    s32 k = func_ov002_021100d8_inline6(
-                        ((struct Unk0204b8b8 *) data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20))->mUnk_69);
+                    s32 k = func_ov002_021100d8_inline6(data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_69);
                     if (func_ov002_0211050c(*h->func_v11(), 0xa8000, k)) {
                         data_020b874c.mUnk_f90 = 0;
-                        data_020b8838[c].mUnk_04 |= 1ULL << 49;
+                        data_020b874c_inline9(c)->mUnk_04 |= 1ULL << 49;
                     }
                 }
                 break;
@@ -226,7 +217,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                                                     0x20000)) {
                         g = TRUE;
                         if (func_ov002_021100d8_inline4(mUnk_23a0)) {
-                            ((UnkStruct_020422a4 *) b)->func_02044060(h->mUnk_7f1, 0);
+                            (b)->func_02044060(h->mUnk_7f1, 0);
                             f = TRUE;
                         }
                     }
@@ -236,7 +227,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                 if (func_ov002_021100d8_inline5(e, h->func_v11()->mUnk_00, h->func_v11()->mUnk_04, 0x20000, 0x18000)) {
                     g = TRUE;
                     if (func_ov002_021100d8_inline4(mUnk_23a0)) {
-                        ((UnkStruct_020422a4 *) b)->func_02044060(h->mUnk_7f0, h->mUnk_7f1);
+                        (b)->func_02044060(h->mUnk_7f0, h->mUnk_7f1);
                         f = TRUE;
                     }
                 }
@@ -255,32 +246,9 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
 
 s32 func_0202208c(...);
 
-struct Unkov002_0211050cY {
-    /* 000 */ u8 mUnk_00;
-    /* 001 */ u8 pad_01[0x222];
-    /* 223 */ u8 mUnk_223[0x1];
-};
-
-struct Unkov002_0211050cX {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ struct Unkov002_0211050cY mUnk_01[1];
-};
-
-struct Unkov002_0211050cW {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 pad_04[272];
-};
-
-struct Unkov002_0211050cV {
-    /* 000 */ u8 pad_00[0x34a];
-    /* 34a */ struct Unkov002_0211050cW mUnk_34a[1];
-};
-
 s32 func_ov002_0211050c(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3) {
     s32 v4;
     s32 v5;
-    struct Unkov002_0211050cX *v6;
     s32 v8;
     s32 v7;
     s32 v9;
@@ -290,11 +258,10 @@ s32 func_ov002_0211050c(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3) {
     UnkStruct_020422a4 *v2 = data_020b99f8;
     v4 = a1.mUnk_04;
     v5 = v2->vfunc_74();
-    v6 = ((struct Unkov002_0211050cX *) &data_020b8a92);
-    v8 = v6->mUnk_01[v5].mUnk_00 & 0xf;
+    v8 = data_020b874c_inline3(v5)->mUnk_01 & 0xf;
     for (v7 = 0; v7 < 4; v7++) {
         if (v7 != v5 && v2->vfunc_48(v7) != 0 &&
-            (v2->func_02043d20(v7 & 0xff) == 2 || v8 != (v6->mUnk_01[v7].mUnk_00 & 0xf))) {
+            (v2->func_02043d20(v7 & 0xff) == 2 || v8 != (data_020b874c_inline3(v7)->mUnk_01 & 0xf))) {
             break;
         }
     }
@@ -304,9 +271,8 @@ s32 func_ov002_0211050c(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3) {
     v9 = a1.mUnk_00;
     for (v10 = 0; v10 < 4; v10 = (v10 + 1) & 0xff) {
         if (v2->vfunc_48(v10) != 0) {
-            v11 = ((*(struct Unkov002_0211050cV *) &data_020b874c).mUnk_34a[v10].mUnk_02 * 0x1000) - v4;
-            if (func_02003228(((*(struct Unkov002_0211050cV *) &data_020b874c).mUnk_34a[v10].mUnk_00 * 0x1000) - v9) >
-                    a2 ||
+            v11 = (data_020b874c.mUnk_12c[v10].mUnk_21a.mUnk_04[1] * 0x1000) - v4;
+            if (func_02003228((data_020b874c.mUnk_12c[v10].mUnk_21a.mUnk_04[0] * 0x1000) - v9) > a2 ||
                 func_02003228(v11) > a3) {
                 return 0;
             }
@@ -320,15 +286,15 @@ struct Unk020d6408G *CCommuContext::func_v31() {
 }
 
 static inline BOOL func_ov002_02110668_inline2() {
-    return data_020b98c4 != 0;
+    return data_020b874c.mUnk_1178 != 0;
 }
 
 static inline BOOL func_ov002_02110668_inline3() {
-    return (data_020b874c.mUnk_d0 & 4) != 0;
+    return (data_020b874c.mUnk_c4.mUnk_0c & 4) != 0;
 }
 
 static inline BOOL func_ov002_02110668_inline4() {
-    return data_020b98e5 == 1;
+    return data_020b874c.mUnk_1199 == 1;
 }
 
 static inline void func_ov002_02110668_inline(Unk020031ac &a, long b) {
@@ -353,10 +319,9 @@ static inline s32 func_ov002_02110668_inline8(const Unk020422a4B *a) {
     return a->mUnk_00 & 0x7f;
 }
 
-// non-matching: order
 void CCommuPlayerManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
     long b = a2->vfunc_74();
-    BOOL c = data_020b98c4 == 0;
+    BOOL c = data_020b874c.mUnk_1178 == 0;
 
     for (u32 i = 0; i < 4; i++) {
         CCommuPlayer *d = (CCommuPlayer *) func_02012dd0(i);
@@ -475,7 +440,5 @@ extern u8 data_ov002_021251b0[];
 s32 func_02043d20(...);
 
 typedef s32 (*FN)(...);
-extern u8 data_020b8758[];
-extern s32 data_020b9794[];
 
 CCommuPlayerManage data_ov002_0212c838;

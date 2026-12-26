@@ -37,13 +37,11 @@ s32 CCommuContext::func_v19() {
 }
 
 s32 CCommuContext::func_v21(s32 a1) {
-    struct Unk020b8a94 *v0 = &data_020b8a94[func_ov002_0210f358(a1)];
-
-    return v0->mUnk_01;
+    return data_020b874c_inline4(func_ov002_0210f358(a1))[1];
 }
 
 s32 CCommuContext::func_v22(s32 a1) {
-    return data_020b8a94[func_ov002_0210f358(a1)].mUnk_00;
+    return data_020b874c.mUnk_12c[func_ov002_0210f358(a1)].mUnk_21a.mUnk_02[0];
 }
 
 s32 CCommuContext::func_v23() {
@@ -55,13 +53,11 @@ s32 CCommuContext::func_v24() {
 }
 
 void CCommuContext::func_v25(s32 a1, s32 a2) {
-    struct Unk020b8a94 *v0 = &data_020b8a94[func_ov002_0210f358(a2)];
-
-    v0->mUnk_01 = a1;
+    data_020b874c_inline4(func_ov002_0210f358(a2))[1] = a1;
 }
 
 void CCommuContext::func_v26(s32 a1, s32 a2) {
-    data_020b8a94[func_ov002_0210f358(a2)].mUnk_00 = a1;
+    data_020b874c.mUnk_12c[func_ov002_0210f358(a2)].mUnk_21a.mUnk_02[0] = a1;
 }
 
 void CCommuContext::func_v27(s32 a1) {}
@@ -82,7 +78,7 @@ struct Unkov002_0210f37cB {
 
 s32 CCommuContext::func_v29() {
     struct Unkov002_0210f37cB **a0 = (struct Unkov002_0210f37cB **) this;
-    struct Unk020b8878 *v0 = &data_020b8878[(*a0)->mUnk_4c(a0)];
+    struct Unk020b8878 *v0 = &data_020b874c.mUnk_12c[(*a0)->mUnk_4c(a0)];
 
     return v0->mUnk_08 == 0xd5;
 }

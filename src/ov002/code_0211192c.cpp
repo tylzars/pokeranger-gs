@@ -134,12 +134,6 @@ void CCommuFieldTargetClearState::func_v0(CFieldContext *a1) {
     func_ov002_021123dc();
 }
 
-struct Unkov002_02111d28_110 {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x222];
-};
-
 s32 func_ov002_02111fec(...);
 
 void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
@@ -231,7 +225,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     if (v13 != 0) {
         return;
     }
-    if (v12->mUnk_fc.mUnk_05 != (((struct Unkov002_02111d28_110 *) &data_020b8a92)[v13].mUnk_01 & 0xf)) {
+    if (v12->mUnk_fc.mUnk_05 != (data_020b874c_inline3(v13)->mUnk_01 & 0xf)) {
         return;
     }
     p1->func_ov002_021100d8(a2);

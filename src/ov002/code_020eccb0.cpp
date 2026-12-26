@@ -243,7 +243,7 @@ void func_ov002_020ed57c(Unkov002_020ed510 *a0, struct Unk01ff8050B **a1) {
     }
     v1 = 0;
     v2 = 0;
-    Unk0204c220Z *v3 = (Unk0204c220Z *) data_020b99f4.mUnk_00;
+    Unk0204c220Z *v3 = (Unk0204c220Z *) data_020b99f4;
     for (; v2 < a0->mUnk_04; v2++) {
         v4 = a0->mUnk_08[v2];
         if (v4 && (u32) (v4->mUnk_04 << 0x1f) >> 0x1f != 0) {
