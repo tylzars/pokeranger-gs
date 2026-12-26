@@ -494,27 +494,3 @@ void CCommuFieldTargetClearState::func_ov002_021124c8() {
     }
     mUnk_2d0 = 0;
 }
-
-void CCommuFieldPartnerPokemonState::func_v3(struct Unkov002_020db5b4Y *param_1, struct Unkov002_020f7764Z *param_2) {
-    CFieldContext *a1 = (CFieldContext *) param_1;
-    CActor *a2 = (CActor *) param_2;
-    CFieldPlayer *v1;
-
-    if (mUnk_148 == 0) {
-        return;
-    }
-    v1 = a1->func_v11(-1);
-    if (v1 && v1->mUnk_7f4 == 3) {
-        return;
-    }
-    if (a1->mUnk_1f14 != 1) {
-        return;
-    }
-    a1->mUnk_1f20 = a2;
-    a1->mUnk_1f18 = 0x18;
-    a1->mUnk_1f1c = 0;
-}
-
-void CCommuFieldPartnerPokemonState::func_v4(s32 a1, s32 a2) {}
-
-void CCommuFieldPartnerPokemonState::func_v5(s32 a1, s32 a2) {}
