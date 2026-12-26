@@ -60,8 +60,7 @@ CFieldPlayerGauge::CFieldPlayerGauge() {
 void CFieldPlayerGauge::func_v0(s32 a1) {
     CPlayerGauge::func_v0(a1);
     data_ov002_021298b0.func_ov002_020ec880(&mUnk_2dcc, 1);
-    func_ov002_020eccf0((struct Unkov002_020eccf0 *) ((s32) &data_ov002_021298dc),
-                        (struct Unkov002_020eccf0B *) ((s32) this + 0x2de0), 1);
+    data_ov002_021298dc.func_ov002_020eccf0(&mUnk_2de0, 1);
 }
 
 static inline BOOL func_ov002_021051b4_inline(CFieldContext *a1) {

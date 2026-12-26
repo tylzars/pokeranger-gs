@@ -1,4 +1,5 @@
 #include "ov002/code_020ebfe0.h"
+#include "ov002/code_020d6408_types.h"
 #include "fixed_arctangent.h"
 #include "fixed_vector_math.h"
 #include "main/code_02000b98.h"
@@ -24,21 +25,21 @@ Unkov002_020ecc38::Unkov002_020ecc38() {
 
 Unkov002_020ecc38::~Unkov002_020ecc38() {}
 
-void func_ov002_020ecc58(struct Unkov002_020ecc58 *a0, s32 a1) {
+void Unkov002_020ecc38::func_ov002_020ecc58(s32 a1) {
     void *v1;
 
-    v1 = a0->mUnk_00;
+    v1 = mUnk_00;
     if (v1 != 0) {
-        operator delete[](v1);
-        a0->mUnk_00 = 0;
+        FreeArray(v1);
+        mUnk_00 = 0;
     }
-    a0->mUnk_04 = a1;
+    mUnk_04 = a1;
     if (a1 != 0) {
-        a0->mUnk_00 = operator new[](a1 << 2);
-        a0->mUnk_08 = 0;
-        a0->mUnk_0c = a1 - 1;
+        mUnk_00 = (CFieldButtonable **) AllocArray(a1 << 2);
+        mUnk_08 = 0;
+        mUnk_0c = a1 - 1;
     }
-    a0->mUnk_10 = 0;
+    mUnk_10 = 0;
 }
 
 Unkov002_020ecc38 data_ov002_021298dc;

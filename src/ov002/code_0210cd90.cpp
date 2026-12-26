@@ -644,7 +644,7 @@ void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
     struct Unkov002_0210e89cY sp0;
 
     data_ov002_021298b0.func_ov002_020ec858();
-    func_ov002_020eccd4((struct Unkov002_020eccd4 *) &data_ov002_021298dc);
+    data_ov002_021298dc.func_ov002_020eccd4();
     func_v10();
     MIi_CpuClearFast(0, &sp0, 0x84);
     sp0.mUnk_7c = a3;

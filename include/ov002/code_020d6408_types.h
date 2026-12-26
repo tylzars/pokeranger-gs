@@ -230,7 +230,7 @@ public:
     virtual ~CFieldButtonable();
 
     /* 04 */ IFieldButtonInputListener *mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ CFieldButtonable *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
 };

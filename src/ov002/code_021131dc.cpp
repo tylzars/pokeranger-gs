@@ -243,8 +243,7 @@ CCommuFieldPlayerGauge::CCommuFieldPlayerGauge() {
 void CCommuFieldPlayerGauge::func_v0(s32 a1) {
     CPlayerGauge::func_v0(a1);
     data_ov002_021298b0.func_ov002_020ec880(&mUnk_2dcc, 1);
-    func_ov002_020eccf0((struct Unkov002_020eccf0 *) ((s32) &data_ov002_021298dc),
-                        (struct Unkov002_020eccf0B *) &mUnk_2de0, 1);
+    data_ov002_021298dc.func_ov002_020eccf0(&mUnk_2de0, 1);
 }
 
 s32 CCommuFieldPlayerGauge::func_v0(s32 a1, s32 a2) {

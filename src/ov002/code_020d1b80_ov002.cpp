@@ -524,7 +524,7 @@ s32 CFieldScene::func_ov002_020d337c(CFieldContext *a1, UnkStruct_020422a4 *a2) 
         a1->mUnk_1f18 = 0;
         a1->mUnk_1f1c = 0;
         data_ov002_021298b0.func_ov002_020ec858();
-        func_ov002_020eccd4((struct Unkov002_020eccd4 *) &data_ov002_021298dc);
+        data_ov002_021298dc.func_ov002_020eccd4();
     }
     v10 = a1->mUnk_1f2c;
     if (v10 >= 0) {

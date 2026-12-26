@@ -58,48 +58,48 @@
 #include "main/code_020667e0.h"
 #include "main/code_02062d28.h"
 
-void func_ov002_020eccb0(void **a0) {
+void Unkov002_020ecc38::func_ov002_020eccb0() {
     void *v1;
 
-    v1 = *a0;
+    v1 = mUnk_00;
     if (v1 == 0) {
         return;
     }
-    operator delete[](v1);
-    *a0 = 0;
+    FreeArray(v1);
+    mUnk_00 = 0;
 }
 
-void func_ov002_020eccd4(struct Unkov002_020eccd4 *a0) {
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = a0->mUnk_04 - 1;
-    a0->mUnk_10 = 0;
+void Unkov002_020ecc38::func_ov002_020eccd4() {
+    mUnk_08 = 0;
+    mUnk_0c = mUnk_04 - 1;
+    mUnk_10 = 0;
 }
 
-s32 func_ov002_020eccf0(struct Unkov002_020eccf0 *a0, struct Unkov002_020eccf0B *a1, s32 a2) {
+s32 Unkov002_020ecc38::func_ov002_020eccf0(CFieldButtonable *a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unkov002_020eccf0B *v4;
-    struct Unkov002_020eccf0B *v5;
+    CFieldButtonable *v4;
+    CFieldButtonable *v5;
 
     v1 = 0;
     if (a2 != 0) {
-        v2 = a0->mUnk_08;
-        if (v2 <= a0->mUnk_0c) {
-            a0->mUnk_08 = v2 + 1;
+        v2 = mUnk_08;
+        if (v2 <= mUnk_0c) {
+            mUnk_08 = v2 + 1;
             v1 = 1;
-            a0->mUnk_00[v2] = a1;
+            mUnk_00[v2] = a1;
         }
     } else {
-        v3 = a0->mUnk_0c;
-        if (v3 >= a0->mUnk_08) {
-            a0->mUnk_0c = v3 - 1;
+        v3 = mUnk_0c;
+        if (v3 >= mUnk_08) {
+            mUnk_0c = v3 - 1;
             v1 = 1;
-            a0->mUnk_00[v3] = a1;
+            mUnk_00[v3] = a1;
         }
     }
     if (v1 != 0) {
-        v4 = a0->mUnk_10;
+        v4 = mUnk_10;
         v5 = 0;
         for (; v4; v4 = v4->mUnk_08) {
             if (v4->mUnk_0c <= a1->mUnk_0c) {
@@ -109,7 +109,7 @@ s32 func_ov002_020eccf0(struct Unkov002_020eccf0 *a0, struct Unkov002_020eccf0B 
         }
         a1->mUnk_08 = v4;
         if (!v5) {
-            a0->mUnk_10 = a1;
+            mUnk_10 = a1;
         } else {
             v5->mUnk_08 = a1;
         }
@@ -117,8 +117,8 @@ s32 func_ov002_020eccf0(struct Unkov002_020eccf0 *a0, struct Unkov002_020eccf0B 
     return 0;
 }
 
-void func_ov002_020ecd9c(struct Unkov002_020ecd9cX *a0, CFieldContext *a1) {
-    struct Unkov002_020ecd9cX *v1 __attribute__((aligned(4)));
+void Unkov002_020ecc38::func_ov002_020ecd9c(CFieldContext *a1) {
+    Unkov002_020ecc38 *v1 __attribute__((aligned(4)));
     struct Unkov002_020ecd9cW *v2;
     u16 v3;
     u32 v4;
@@ -128,12 +128,12 @@ void func_ov002_020ecd9c(struct Unkov002_020ecd9cX *a0, CFieldContext *a1) {
     u16 v8;
     u16 v9;
     u16 v10;
-    struct Unkov002_020ecd9cY *v11;
-    struct Unkov002_020ecd9cZ **v12;
+    CFieldButtonable *v11;
+    IFieldButtonInputListener *v12;
     s32 v13;
-    struct Unkov002_020ecd9cX *v14;
+    Unkov002_020ecc38 *v14;
 
-    v1 = a0;
+    v1 = this;
     v2 = (struct Unkov002_020ecd9cW *) gChapterProgress.func_0200148c();
     v3 = v2->mUnk_06 & 0x2fff;
     v7 = v2->mUnk_04 & 0x2fff;
@@ -141,23 +141,23 @@ void func_ov002_020ecd9c(struct Unkov002_020ecd9cX *a0, CFieldContext *a1) {
     v9 = v2->mUnk_0a & 0x2fff;
     v10 = v3 | v7 | v8 | v9;
     if (v10 != 0) {
-        for (v11 = v1->mUnk_10; v11 && v10 != 0; v11 = (struct Unkov002_020ecd9cY *) v11->mUnk_08) {
+        for (v11 = v1->mUnk_10; v11 && v10 != 0; v11 = v11->mUnk_08) {
             v12 = v11->mUnk_04;
             if (v12) {
-                v13 = ((IFieldButtonInputListener *) v12)->func_v0(v10);
+                v13 = v12->func_v0(v10);
                 if (v13 != 0) {
                     if ((v3 & v13) != 0) {
-                        v3 &= ~((IFieldButtonInputListener *) v12)->func_v1(a1, v3);
+                        v3 &= ~v12->func_v1(a1, v3);
                     }
                     if ((v7 & v13) != 0) {
-                        v7 = (u16) (v7 & ~((IFieldButtonInputListener *) v12)->func_v2(a1, v7));
+                        v7 = (u16) (v7 & ~v12->func_v2(a1, v7));
                     }
                     if ((v8 & v13) != 0) {
-                        ((IFieldButtonInputListener *) v12)->func_v3(a1, v7);
+                        v12->func_v3(a1, v7);
                         v8 = (u16) (v8 & ~v13);
                     }
                     if ((v9 & v13) != 0) {
-                        v9 = (u16) (v9 & ~((IFieldButtonInputListener *) v12)->func_v4(a1, v7));
+                        v9 = (u16) (v9 & ~v12->func_v4(a1, v7));
                     }
                 }
                 v10 = v3 | v7 | v8 | v9;

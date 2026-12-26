@@ -271,7 +271,7 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
 }
 
 void CFieldPlayerControl::func_ov002_02101b8c(CFieldContext *a1) {
-    func_ov002_020eccf0((struct Unkov002_020eccf0 *) &data_ov002_021298dc, (struct Unkov002_020eccf0B *) &mUnk_24, 1);
+    data_ov002_021298dc.func_ov002_020eccf0(&mUnk_24, 1);
 }
 
 static inline s32 func_ov002_02101bac_inline3(s32 a, s32 b, s32 c) {
