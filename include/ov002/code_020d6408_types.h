@@ -732,6 +732,7 @@ struct UnkStruct_02105938 {
     ~UnkStruct_02105938();
     void func_ov002_02105938(s32 a1);
     void func_ov002_02105978();
+    s32 func_ov002_02105a28(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     s32 func_ov002_021059b4(s32 a1, struct Unk020031ac *a2);
 
     /* 0 */ s32 mUnk_00;

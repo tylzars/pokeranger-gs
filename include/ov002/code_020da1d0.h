@@ -55,18 +55,6 @@ inline CFieldContext::~CFieldContext() {
 #include "ov002/code_020d3a54.h"
 
 
-struct Unk020daeacA {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ u8 pad_10[0x24];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 pad_38[0x8];
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ u8 pad_44[0x2c];
-    /* 70 */ s32 mUnk_70;
-};
-
 class CFieldNormalStateBase : public CFieldState {
 public:
     CFieldNormalStateBase();

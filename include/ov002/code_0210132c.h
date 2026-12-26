@@ -50,7 +50,7 @@ public:
     void func_ov002_021048f4();
 
     /* 08 */ CFieldPlayer *mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
+    /* 0c */ struct UnkStruct_020d3894 *mUnk_0c;
     /* 10 */ CFieldTouchable mUnk_10;
     /* 24 */ CFieldButtonable mUnk_24;
     /* 38 */ Unk020031ac mUnk_38;

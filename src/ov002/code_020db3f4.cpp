@@ -6,14 +6,14 @@ CFieldNormalStateBase::CFieldNormalStateBase() {}
 
 void CFieldNormalStateBase::func_v0(CFieldContext *a1) {
     CFieldContext *v1;
-    struct Unk020daeacA *v2;
+    CFieldPlayerControl *v2;
     CFieldPlayer *v3;
 
     v1 = a1;
     if (mUnk_04) {
         v3 = v1->func_v11(-1);
-        v2 = (struct Unk020daeacA *) mUnk_04;
-        v2->mUnk_34 = 0;
+        v2 = mUnk_04;
+        v2->mUnk_24.mUnk_10 = 0;
         v2->mUnk_40 = 0;
         v2->mUnk_08 = v3;
         v2->mUnk_0c = &v1->mUnk_b0;

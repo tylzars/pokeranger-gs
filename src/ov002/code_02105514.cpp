@@ -45,7 +45,7 @@ Unkov002_02105590::Unkov002_02105590() {
     mUnk_14 = 0;
     mUnk_40 = 0;
     mUnk_18 = 2;
-    ((struct Unkov002_02105514 *) this)->func_ov002_0210575c();
+    func_ov002_0210575c();
 }
 
 Unkov002_02105590::~Unkov002_02105590() {
@@ -138,7 +138,7 @@ s32 func_ov002_02105590(Unkov002_02105590 *a0, s32 a1, Unk020031ac *a2) {
     return 0;
 }
 
-void Unkov002_02105514::func_ov002_0210575c() {
+void Unkov002_02105590::func_ov002_0210575c() {
     struct UnkS32x4 b0 = {0, 0, 0, 0};
 
     mUnk_00 = 0;
@@ -149,7 +149,7 @@ void Unkov002_02105514::func_ov002_0210575c() {
     mUnk_48 = 0;
     mUnk_18 = 2;
     if (mUnk_40 == 0) {
-        mUnk_40 = (s32) func_020010ec(0x100, 4);
+        mUnk_40 = (u8 *) func_020010ec(0x100, 4);
         return;
     }
     MIi_CpuClear32(0, (void *) mUnk_40, 0x100);
@@ -179,7 +179,7 @@ void Unkov002_02105590::func_ov002_021057e0() {
     mUnk_18 = 2;
 }
 
-void Unkov002_02105514::func_ov002_02105850(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+void Unkov002_02105590::func_ov002_02105850(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     func_ov002_0210575c();
     mUnk_10 = 1;
     mUnk_00 = a1;
@@ -250,7 +250,7 @@ s32 UnkStruct_02105938::func_ov002_021059b4(s32 a1, Unk020031ac *a2) {
     return v1;
 }
 
-s32 Unkov002_02105a28::func_ov002_02105a28(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+s32 UnkStruct_02105938::func_ov002_02105a28(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     if (a5 >= mUnk_00) {
         return -1;
     }

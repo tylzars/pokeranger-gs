@@ -6,7 +6,6 @@
 #include "ov002/code_020d9e58.h"
 #include "ov002/code_020e8ff8.h"
 
-struct Unkov002_020e8f30;
 struct Unkov002_020e8ef8;
 struct Unk020bd31c;
 
@@ -80,4 +79,4 @@ struct Unkov002_020e8ef8 {
     /* 004 */ CFieldEnemyPokemonState mUnk_04[0x20];
 };
 
-void func_ov002_020e8f30(struct Unkov002_020e8f30 *a0);
+void func_ov002_020e8f30(struct Unkov002_020e8ef8 *a0);
