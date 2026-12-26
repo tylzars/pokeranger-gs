@@ -1,8 +1,8 @@
 #include "code_02082c54.h"
 #include "code_02081290.h"
 
-s32 func_02082c54(struct Unk02082c54Z *a0, s32 *a1, s32 a2, s32 a3, struct Unk020812e8B *a4, s32 a5,
-                  struct Unk02082c54W *a6) {
+s32 func_02082c54(u16 *a0, s32 *a1, s32 a2, s32 a3, struct PRCStrokes *a4, s32 a5,
+                  void *a6) {
     s32 count;
     s32 read;
     s32 write;
@@ -12,7 +12,7 @@ s32 func_02082c54(struct Unk02082c54Z *a0, s32 *a1, s32 a2, s32 a3, struct Unk02
     u16 *starts;
     u16 *ends;
     s32 limit;
-    struct Unk020812e8 *points;
+    struct PRCPoint *points;
     u16 cur;
     s32 i;
     s32 j;
@@ -20,11 +20,11 @@ s32 func_02082c54(struct Unk02082c54Z *a0, s32 *a1, s32 a2, s32 a3, struct Unk02
     limit = a5 * a5;
     cur = 0;
     points = a4->mPoints;
-    starts = (u16 *) a6;
+    starts = a6;
     size = a4->mCount;
     strokes = 0;
     n = 0;
-    ends = (u16 *) a6 + a2;
+    ends = starts + a2;
     while (TRUE) {
         u16 first;
         u16 last;
@@ -43,15 +43,15 @@ s32 func_02082c54(struct Unk02082c54Z *a0, s32 *a1, s32 a2, s32 a3, struct Unk02
             cur++;
         }
         if (cur < size) {
-            a0->mUnk_00[n] = cur;
+            a0[n] = cur;
             n++;
         } else {
-            a0->mUnk_00[n] = 0xffff;
+            a0[n] = 0xffff;
             n++;
         }
         last = cur - 1;
-        a0->mUnk_00[n] = first;
-        a0->mUnk_00[n + 1] = last;
+        a0[n] = first;
+        a0[n + 1] = last;
         n += 2;
         strokes++;
         if (n >= a2) {
@@ -120,7 +120,7 @@ s32 func_02082c54(struct Unk02082c54Z *a0, s32 *a1, s32 a2, s32 a3, struct Unk02
                         }
                     }
                     if (max * max >= limit * (dx * dx + dy * dy)) {
-                        a0->mUnk_00[n] = found;
+                        a0[n] = found;
                         n++;
                         starts[write] = found;
                         ends[write] = end;
@@ -146,10 +146,10 @@ s32 func_02082c54(struct Unk02082c54Z *a0, s32 *a1, s32 a2, s32 a3, struct Unk02
     *a1 = n;
     for (i = 0; i < n - 1; i++) {
         for (j = i + 1; j < n; j++) {
-            if (a0->mUnk_00[i] > a0->mUnk_00[j]) {
-                u16 t = a0->mUnk_00[i];
-                a0->mUnk_00[i] = a0->mUnk_00[j];
-                a0->mUnk_00[j] = t;
+            if (a0[i] > a0[j]) {
+                u16 t = a0[i];
+                a0[i] = a0[j];
+                a0[j] = t;
             }
         }
     }

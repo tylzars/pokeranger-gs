@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_02081290.h"
+#include "code_02081844.h"
 #include "main/code_02009e6c.h"
 #include "main/code_0200da64.h"
 #include "main/code_0200e470.h"
@@ -40,22 +41,20 @@ public:
     ~UnkStruct_02021334();
 
     /* 0000 */ CBinaryFile mUnk_00;
-    /* 0018 */ struct Unk02081684 *mUnk_18;
-    /* 001c */ Unk02081344 mUnk_1c;
+    /* 0018 */ struct PRCPrototypeEntry *mUnk_18;
+    /* 001c */ PRCPrototypeList mUnk_1c;
     /* 0030 */ CBinaryFile mUnk_30;
     /* 0048 */ s8 *mUnk_48[0x40];
-    /* 0148 */ Unk020812e8 mUnk_148[0x400];
-    /* 1148 */ Unk020812e8B mUnk_1148;
+    /* 0148 */ PRCPoint mUnk_148[0x400];
+    /* 1148 */ PRCStrokes mUnk_1148;
     /* 1154 */ Unk0201fd68D mUnk_1154[2];
     /* 32dc */ s32 mUnk_32dc;
     /* 32e0 */ s32 mUnk_32e0;
     /* 32e4 */ s32 mUnk_32e4;
-    /* 32e8 */ u8 mUnk_32e8[0x38];
-    /* 3320 */ s32 mUnk_3320;
-    /* 3324 */ u8 pad_3324[0xc];
-    /* 3330 */ u8 mUnk_3330[0x40];
+    /* 32e8 */ PRCPrototypeDB mUnk_32e8;
+    /* 3330 */ PRCInputPattern mUnk_3330;
     /* 3370 */ s32 mUnk_3370;
-    /* 3374 */ s32 mUnk_3374;
+    /* 3374 */ void *mUnk_3374;
     /* 3378 */ s32 mUnk_3378;
     /* 337c */ OSThread mUnk_337c;
     /* 343c */ s32 mUnk_343c;
@@ -96,7 +95,7 @@ public:
     s32 func_02020bbc();
     s32 func_02020bc8();
     s32 func_02020bd4();
-    void func_02020be0(Unk020812e8B *a1, s32 a2, s32 a3);
+    void func_02020be0(PRCStrokes *a1, s32 a2, s32 a3);
     s32 func_02020c60(Unk0201fd68E **a1, s32 *a2);
     void func_02020d10(s32 a1);
     void func_02020d30(s32 a1);

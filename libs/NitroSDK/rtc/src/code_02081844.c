@@ -6,11 +6,11 @@
 #include "fixed_arctangent.h"
 #include "fixed_vector_math.h"
 
-static inline BOOL func_02081844_inline(const struct Unk020812e8 *a0) {
+static inline BOOL func_02081844_inline(const struct PRCPoint *a0) {
     return a0->mX == -1;
 }
 
-s32 func_02081844(struct Unk02081460 *a0, struct Unk020812e8B *a1, s32 a2, s32 a3, struct Unk02081844V *a4) {
+s32 func_02081844(struct PRCInputPattern *a0, struct PRCStrokes *a1, s32 a2, s32 a3, struct PRCInputPatternParam *a4) {
     u16 v10;
     s32 v7;
     s32 v2;
@@ -18,7 +18,7 @@ s32 func_02081844(struct Unk02081460 *a0, struct Unk020812e8B *a1, s32 a2, s32 a
     u16 v9;
     u16 v25;
     s32 v8;
-    struct Unk020812e8 *v24;
+    struct PRCPoint *v24;
     s32 v34;
     s32 v3;
     s32 b40;
@@ -35,16 +35,16 @@ s32 func_02081844(struct Unk02081460 *a0, struct Unk020812e8B *a1, s32 a2, s32 a
     s32 v4;
     s32 v32;
     s32 v33;
-    struct Unk020812e8 *v14;
+    struct PRCPoint *v14;
     s32 v20;
-    struct Unk020812e8 *v16;
-    struct Unk020812e8 *v30;
-    struct Unk020812e8 *v13;
+    struct PRCPoint *v16;
+    struct PRCPoint *v30;
+    struct PRCPoint *v13;
     s32 v23;
     s32 v21;
     s32 j;
     s32 v29;
-    struct Unk020812e8 b36;
+    struct PRCPoint b36;
     s32 v11;
 
     if (!a4) {
@@ -52,9 +52,9 @@ s32 func_02081844(struct Unk02081460 *a0, struct Unk020812e8B *a1, s32 a2, s32 a
         v2 = 3;
         v3 = 5;
     } else {
-        v1 = a4->mUnk_00;
-        v2 = a4->mUnk_04;
-        v3 = a4->mUnk_08;
+        v1 = a4->mNormalizeSize;
+        v2 = a4->mResampleMethod;
+        v3 = a4->mResampleThreshold;
     }
     if (v1 > 0) {
         v20 = 0x200;
@@ -87,11 +87,11 @@ s32 func_02081844(struct Unk02081460 *a0, struct Unk020812e8B *a1, s32 a2, s32 a
         v7 = (v20 + v22) / 2 - v4 / 2;
         v8 = (v21 + v23) / 2 - v4 / 2;
     }
-    v12 = a0->mUnk_18;
+    v12 = a0->mData.mLineSegmentAngles;
     v19 = 0;
     b40 = 0;
     if (v2 == 0) {
-        if (!func_02082730(v12, &b40, a2, a3, a1, 0, a0->mUnk_04)) {
+        if (!func_02082730(v12, &b40, a2, a3, a1, 0, a0->mData.mPoints)) {
             b40 = 0;
         }
     } else {
@@ -103,14 +103,14 @@ s32 func_02081844(struct Unk02081460 *a0, struct Unk020812e8B *a1, s32 a2, s32 a
         }
         switch (v2) {
             case 1:
-                v19 = func_020827bc(v12, &b40, a2, a3, a1, v3, a0->mUnk_04);
+                v19 = func_020827bc(v12, &b40, a2, a3, a1, v3, a0->mData.mPoints);
                 break;
             case 2:
-                v19 = func_02082964(v12, &b40, a2, a3, a1, v3, a0->mUnk_04);
+                v19 = func_02082964(v12, &b40, a2, a3, a1, v3, a0->mData.mPoints);
                 break;
             case 3:
-                v19 = func_02082c54((struct Unk02082c54Z *) v12, &b40, a2, a3, a1, v3,
-                                    (struct Unk02082c54W *) a0->mUnk_04);
+                v19 = func_02082c54(v12, &b40, a2, a3, a1, v3,
+                                    a0->mData.mPoints);
                 break;
         }
         if (v19 == 0) {
@@ -123,7 +123,7 @@ s32 func_02081844(struct Unk02081460 *a0, struct Unk020812e8B *a1, s32 a2, s32 a
         b36.mX = -1;
         b36.mY = -1;
         v13 = a1->mPoints;
-        v14 = a0->mUnk_04;
+        v14 = a0->mData.mPoints;
         v11 = 0;
         if (v1 > 0) {
             v15 = (v1 << 16) / (u32) (v4 + 1);
@@ -186,44 +186,44 @@ s32 func_02081844(struct Unk02081460 *a0, struct Unk020812e8B *a1, s32 a2, s32 a
             }
         }
     }
-    a0->mUnk_02 = v9;
-    a0->mUnk_00 = v10;
+    a0->mData.mPointCount = v9;
+    a0->mData.mStrokeCount = v10;
     if (v9 == 0) {
-        a0->mUnk_34 = v1 > 0 ? v1 : 1;
+        a0->mNormalizeSize = v1 > 0 ? v1 : 1;
         return 0;
     }
-    func_02081d64((struct Unk02081684B *) a0);
+    func_02081d64(&a0->mData);
     if (v1 > 0) {
-        a0->mUnk_34 = v1;
+        a0->mNormalizeSize = v1;
     } else {
-        a0->mUnk_34 = a0->mUnk_30 - a0->mUnk_2c;
-        if (a0->mUnk_34 < a0->mUnk_32 - a0->mUnk_2e) {
-            a0->mUnk_34 = a0->mUnk_32 - a0->mUnk_2e;
+        a0->mNormalizeSize = a0->mData.mWholeBox.mX2 - a0->mData.mWholeBox.mX1;
+        if (a0->mNormalizeSize < a0->mData.mWholeBox.mY2 - a0->mData.mWholeBox.mY1) {
+            a0->mNormalizeSize = a0->mData.mWholeBox.mY2 - a0->mData.mWholeBox.mY1;
         }
     }
     return 1;
 }
 
-void func_02081d64(struct Unk02081684B *a0) {
+void func_02081d64(struct PRCiPatternData *a0) {
     s32 i;
     s32 v1;
     s32 v4;
-    struct Unk020812e8 *v12;
+    struct PRCPoint *v12;
     s32 v6;
     s32 v2;
     s32 v3;
     s32 v5;
     u16 v11;
-    struct Unk02081d64J b44;
-    struct Unk020812e8 b40;
+    struct PRCiBoundingBox b44;
+    struct PRCPoint b40;
 
-    a0->mUnk_24 = 0;
-    a0->mUnk_2c = 0x200;
-    a0->mUnk_2e = 0x200;
-    a0->mUnk_30 = -0x200;
-    a0->mUnk_32 = -0x200;
-    v1 = a0->mUnk_02;
-    v12 = a0->mUnk_04;
+    a0->mWholeLength = 0;
+    a0->mWholeBox.mX1 = 0x200;
+    a0->mWholeBox.mY1 = 0x200;
+    a0->mWholeBox.mX2 = -0x200;
+    a0->mWholeBox.mY2 = -0x200;
+    v1 = a0->mPointCount;
+    v12 = a0->mPoints;
     if (v1 >= 2 && v12[1].mX != -1) {
         b40.mX = v12[0].mX * 2 - v12[1].mX;
         b40.mY = v12[0].mY * 2 - v12[1].mY;
@@ -235,27 +235,27 @@ void func_02081d64(struct Unk02081684B *a0) {
     for (i = 0; i < v1; i++) {
         if (v12->mX != -1) {
             if (v3) {
-                a0->mUnk_08[v2] = i;
+                a0->mStrokes[v2] = i;
                 v4 = 0;
                 v5 = 0;
-                b44.mUnk_00 = v12->mX;
-                b44.mUnk_02 = v12->mY;
-                b44.mUnk_04 = v12->mX;
-                b44.mUnk_06 = v12->mY;
+                b44.mX1 = v12->mX;
+                b44.mY1 = v12->mY;
+                b44.mX2 = v12->mX;
+                b44.mY2 = v12->mY;
                 v6 = 0;
                 v11 = FX_Atan2Idx(v12->mY - b40.mY, v12->mX - b40.mX);
             } else {
-                if (v12->mX < b44.mUnk_00) {
-                    b44.mUnk_00 = v12->mX;
+                if (v12->mX < b44.mX1) {
+                    b44.mX1 = v12->mX;
                 }
-                if (v12->mX > b44.mUnk_04) {
-                    b44.mUnk_04 = v12->mX;
+                if (v12->mX > b44.mX2) {
+                    b44.mX2 = v12->mX;
                 }
-                if (v12->mY < b44.mUnk_02) {
-                    b44.mUnk_02 = v12->mY;
+                if (v12->mY < b44.mY1) {
+                    b44.mY1 = v12->mY;
                 }
-                if (v12->mY > b44.mUnk_06) {
-                    b44.mUnk_06 = v12->mY;
+                if (v12->mY > b44.mY2) {
+                    b44.mY2 = v12->mY;
                 }
                 v6 = FX_Sqrt(((b40.mX - v12->mX) * (b40.mX - v12->mX) +
                               (b40.mY - v12->mY) * (b40.mY - v12->mY))
@@ -273,8 +273,8 @@ void func_02081d64(struct Unk02081684B *a0) {
             if (v4 == 0) {
                 v4 = 1;
             }
-            a0->mUnk_1c[v2] = v4;
-            a0->mUnk_0c[v2] = v5;
+            a0->mStrokeLengths[v2] = v4;
+            a0->mStrokeSizes[v2] = v5;
             if (i + 1 < v1) {
                 v6 = FX_Sqrt(((b40.mX - v12[1].mX) * (b40.mX - v12[1].mX) +
                               (b40.mY - v12[1].mY) * (b40.mY - v12[1].mY))
@@ -291,41 +291,41 @@ void func_02081d64(struct Unk02081684B *a0) {
                     v11 = 0;
                 }
             }
-            a0->mUnk_28[v2] = b44;
-            if (b44.mUnk_00 < a0->mUnk_2c) {
-                a0->mUnk_2c = b44.mUnk_00;
+            a0->mStrokeBoxes[v2] = b44;
+            if (b44.mX1 < a0->mWholeBox.mX1) {
+                a0->mWholeBox.mX1 = b44.mX1;
             }
-            if (b44.mUnk_04 > a0->mUnk_30) {
-                a0->mUnk_30 = b44.mUnk_04;
+            if (b44.mX2 > a0->mWholeBox.mX2) {
+                a0->mWholeBox.mX2 = b44.mX2;
             }
-            if (b44.mUnk_02 < a0->mUnk_2e) {
-                a0->mUnk_2e = b44.mUnk_02;
+            if (b44.mY1 < a0->mWholeBox.mY1) {
+                a0->mWholeBox.mY1 = b44.mY1;
             }
-            if (b44.mUnk_06 > a0->mUnk_32) {
-                a0->mUnk_32 = b44.mUnk_06;
+            if (b44.mY2 > a0->mWholeBox.mY2) {
+                a0->mWholeBox.mY2 = b44.mY2;
             }
-            a0->mUnk_24 += v4;
+            a0->mWholeLength += v4;
             v2++;
             v3 = 1;
         }
-        a0->mUnk_10[i] = v6;
-        a0->mUnk_18[i] = v11;
+        a0->mLineSegmentLengths[i] = v6;
+        a0->mLineSegmentAngles[i] = v11;
         v12++;
     }
-    if (a0->mUnk_24 == 0) {
-        a0->mUnk_24 = 1;
+    if (a0->mWholeLength == 0) {
+        a0->mWholeLength = 1;
     }
     {
         s32 v16;
         s32 v15;
         s32 v14;
         s32 v13;
-        struct Unk020812e8 *v19;
+        struct PRCPoint *v19;
         s32 v17;
         s32 v18;
 
         v17 = 0;
-        v19 = a0->mUnk_04;
+        v19 = a0->mPoints;
         v15 = 0;
         v16 = 0;
         v13 = 0;
@@ -334,15 +334,15 @@ void func_02081d64(struct Unk02081684B *a0) {
         for (i = 0; i < v1; i++) {
             s16 v20;
 
-            v16 += a0->mUnk_10[i];
-            v20 = FX_Div(v16, a0->mUnk_1c[v17]);
-            a0->mUnk_14[i] = v20 - v14;
+            v16 += a0->mLineSegmentLengths[i];
+            v20 = FX_Div(v16, a0->mStrokeLengths[v17]);
+            a0->mLineSegmentRatios[i] = v20 - v14;
             v14 = v20;
             if (v19->mX != -1) {
                 if (v18) {
-                    v15 += a0->mUnk_1c[v17];
-                    v20 = FX_Div(v15, a0->mUnk_24);
-                    a0->mUnk_20[v17] = v20 - v13;
+                    v15 += a0->mStrokeLengths[v17];
+                    v20 = FX_Div(v15, a0->mWholeLength);
+                    a0->mStrokeRatios[v17] = v20 - v13;
                     v13 = v20;
                     v18 = 0;
                 }
@@ -355,12 +355,12 @@ void func_02081d64(struct Unk02081684B *a0) {
     }
 }
 
-void func_02082174(struct Unk020812e8B *a0, struct Unk02081460 *a1) {
-    a0->mCount = a1->mUnk_02;
-    a0->mCapacity = a1->mUnk_02;
-    a0->mPoints = a1->mUnk_04;
+void func_02082174(struct PRCStrokes *a0, struct PRCInputPattern *a1) {
+    a0->mCount = a1->mData.mPointCount;
+    a0->mCapacity = a1->mData.mPointCount;
+    a0->mPoints = a1->mData.mPoints;
 }
 
-s32 func_02082190(s32 a0, s32 a1, struct Unk02081384 *a2, s32 a3) {
+s32 func_02082190(s32 a0, s32 a1, struct PRCPrototypeDB *a2, s32 a3) {
     return 1;
 }

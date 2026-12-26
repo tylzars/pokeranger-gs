@@ -44,17 +44,17 @@
 #include "main/code_0201f814.h"
 #include "main/code_02062d28.h"
 
-static inline void func_0201fd68_inline(Unk020812e8B *a0, u16 a1, u16 a2) {
+static inline void func_0201fd68_inline(PRCStrokes *a0, u16 a1, u16 a2) {
     a0->mPoints[a0->mCount].mX = a1;
     a0->mPoints[a0->mCount].mY = a2;
     a0->mCount++;
 }
 
-static inline BOOL func_0201fd68_inline2(Unk020812e8B *a0) {
+static inline BOOL func_0201fd68_inline2(PRCStrokes *a0) {
     return a0->mCount >= a0->mCapacity;
 }
 
-static inline BOOL func_0201fd68_inline3(Unk020812e8B *a0) {
+static inline BOOL func_0201fd68_inline3(PRCStrokes *a0) {
     return a0->mCount == 0;
 }
 
@@ -210,7 +210,7 @@ void UnkStruct_0201fa34::func_0201fd68() {
         }
     }
     if (mUnk_32e4 > 0 && mUnk_1154[mUnk_32dc].mUnk_00 == 1) {
-        Unk020812e8B v11;
+        PRCStrokes v11;
         Unk0201fd68E **v12;
         s32 *v13;
         s32 v14;
@@ -457,12 +457,12 @@ s32 UnkStruct_0201fa34::func_02020bd4() {
 
 s32 func_0203eb9c(...);
 
-void UnkStruct_0201fa34::func_02020be0(Unk020812e8B *a1, s32 a2, s32 a3) {
+void UnkStruct_0201fa34::func_02020be0(PRCStrokes *a1, s32 a2, s32 a3) {
     s32 v2;
     s32 v3;
     s32 v4;
 
-    Unk020812e8 *v1 = a1->mPoints;
+    PRCPoint *v1 = a1->mPoints;
     v2 = 0;
     if (a1->mCount <= 0) {
         return;
@@ -522,11 +522,11 @@ void UnkStruct_0201fa34::func_02020d30(s32 a1) {
 void UnkStruct_0201fa34::func_02020d98() {
     func_02081290();
     mUnk_3370 = (s32) data_020aa0c8.func_02000edc(func_02081344(&mUnk_1c, -1, 0, 0), 4);
-    if (((s32(*)(...)) func_02081384)(mUnk_32e8, mUnk_3370, &mUnk_1c, -1, 0, 0) == 0) {
+    if (((s32(*)(...)) func_02081384)(&mUnk_32e8, mUnk_3370, &mUnk_1c, -1, 0, 0) == 0) {
         OS_Terminate();
     }
-    mUnk_3374 = (s32) data_020aa0c8.func_02000edc(func_02081454(0x28, 0x14), 4);
-    mUnk_3378 = (s32) data_020aa0c8.func_02000edc(func_02082190(0x28, 0x14, (struct Unk02081384 *) mUnk_32e8, 0), 4);
+    mUnk_3374 = data_020aa0c8.func_02000edc(func_02081454(0x28, 0x14), 4);
+    mUnk_3378 = (s32) data_020aa0c8.func_02000edc(func_02082190(0x28, 0x14, &mUnk_32e8, 0), 4);
     OS_InitMessageQueue(&mUnk_3440, mUnk_3460, 2);
     mUnk_343c = (s32) data_020aa0c8.func_02000edc(0x4000, 4);
     OS_CreateThread(&mUnk_337c, (void (*)(void *)) func_0201fa20, &data_020b6158, (void *) (mUnk_343c + 0x4000), 0x4000,
@@ -541,7 +541,7 @@ void UnkStruct_0201fa34::func_02020ed0() {
     }
     data_020aa0c8.func_02000ef8((void *) mUnk_343c);
     data_020aa0c8.func_02000ef8((void *) mUnk_3378);
-    data_020aa0c8.func_02000ef8((void *) mUnk_3374);
+    data_020aa0c8.func_02000ef8(mUnk_3374);
     data_020aa0c8.func_02000ef8((void *) mUnk_3370);
 }
 
@@ -556,22 +556,22 @@ void UnkStruct_0201fa34::func_02020f70(s32 a1) {
     Unk0201fd68D *v5;
     s32 v1;
     Unk0201fd68D *sp10;
-    struct UnkS32x3 sp20;
-    Unk020812e8B sp14;
+    struct PRCInputPatternParam sp20;
+    PRCStrokes sp14;
 
-    v1 = mUnk_3320;
-    sp20.mUnk_04 = 3;
-    sp20.mUnk_08 = 2;
-    sp20.mUnk_00 = v1;
+    v1 = mUnk_32e8.mNormalizeSize;
+    sp20.mResampleMethod = 3;
+    sp20.mResampleThreshold = 2;
+    sp20.mNormalizeSize = v1;
     while (TRUE) {
         OS_ReceiveMessage(&mUnk_3440, (void **) &sp10, 1);
         v5 = sp10;
         if (!v5) {
             break;
         }
-        if (func_02081460((struct Unk02081460 *) mUnk_3330, mUnk_3374, &v5->mUnk_04, 0x28, 0x14, (void *) &sp20) != 0) {
-            ((s32(*)(...)) func_02082198)(v5->mUnk_1010, v5->mUnk_1014, 1, mUnk_3378, mUnk_3330, mUnk_32e8, -1, 0);
-            func_020814fc(&sp14, (struct Unk02081460 *) mUnk_3330);
+        if (func_02081460(&mUnk_3330, mUnk_3374, &v5->mUnk_04, 0x28, 0x14, &sp20) != 0) {
+            ((s32(*)(...)) func_02082198)(v5->mUnk_1010, v5->mUnk_1014, 1, mUnk_3378, &mUnk_3330, &mUnk_32e8, -1, 0);
+            func_020814fc(&sp14, &mUnk_3330);
             func_020812e8(&sp14, &v5->mUnk_1018);
         } else {
             v5->mUnk_1018.mCount = 0;
@@ -662,7 +662,7 @@ s32 UnkStruct_0201fa34::func_02021394(s32 a1) {
     v1 = data_020aa2d4;
     v1->func_02002960(0, (const char *) data_020a2f08, 0x2d, (const char *) data_020a2ef8);
     v1->func_v0(&mUnk_00, a1, 0, 0);
-    mUnk_1c.mPoints = (Unk020812e8 *) mUnk_00.mUnk_0c;
+    mUnk_1c.mPoints = (PRCPoint *) mUnk_00.mUnk_0c;
     mUnk_1c.mPointCount = (u32) mUnk_00.mUnk_04 >> 2;
     mUnk_1c.mEntryCount = 0;
     for (v2 = 0; v2 < mUnk_1c.mPointCount; v2++) {
@@ -670,7 +670,7 @@ s32 UnkStruct_0201fa34::func_02021394(s32 a1) {
             mUnk_1c.mEntryCount++;
         }
     }
-    mUnk_18 = (struct Unk02081684 *) func_020010ec(mUnk_1c.mEntryCount * 0x18, 4);
+    mUnk_18 = (struct PRCPrototypeEntry *) func_020010ec(mUnk_1c.mEntryCount * 0x18, 4);
     v7 = 0;
     sp104[0] = 0;
     sp4[0] = 0;
@@ -683,17 +683,17 @@ s32 UnkStruct_0201fa34::func_02021394(s32 a1) {
         }
     }
     for (v17 = 0; v17 < mUnk_1c.mEntryCount; v17++) {
-        mUnk_18[v17].mUnk_00 = 1;
-        mUnk_18[v17].mUnk_04 = 1;
+        mUnk_18[v17].mEnabled = 1;
+        mUnk_18[v17].mKind = 1;
         mUnk_18[v17].mUnk_08 = v17;
-        mUnk_18[v17].mUnk_0a = 0;
+        mUnk_18[v17].mCorrection = 0;
         mUnk_18[v17].mUnk_0c = 0;
-        mUnk_18[v17].mUnk_10 = sp104[v17];
-        mUnk_18[v17].mUnk_14 = sp4[v17];
-        mUnk_18[v17].mUnk_16 = 1;
+        mUnk_18[v17].mPointIndex = sp104[v17];
+        mUnk_18[v17].mPointCount = sp4[v17];
+        mUnk_18[v17].mStrokeCount = 1;
     }
     mUnk_1c.mEntries = mUnk_18;
-    mUnk_1c.mUnk_10 = 0x40;
+    mUnk_1c.mNormalizeSize = 0x40;
     return 0x40;
 }
 

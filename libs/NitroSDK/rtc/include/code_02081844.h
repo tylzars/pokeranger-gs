@@ -2,72 +2,106 @@
 
 #include "types.h"
 
-struct Unk020812e8;
-struct Unk020812e8B;
-struct Unk02081344;
-struct Unk02081384;
-struct Unk02081460;
-struct Unk02081684;
-struct Unk02081684B;
-struct Unk02081844V;
-struct Unk02081d64J;
+struct PRCPoint;
+struct PRCStrokes;
+struct PRCPrototypeList;
+struct PRCPrototypeEntry;
+struct PRCInputPatternParam;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-struct Unk02081384 {
-    /* 00 */ struct Unk02081684B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ struct Unk02081344 *mUnk_3c;
-    /* 40 */ void *mUnk_40;
-    /* 44 */ s32 mUnk_44;
+struct PRCiBoundingBox {
+    /* 0 */ s16 mX1;
+    /* 2 */ s16 mY1;
+    /* 4 */ s16 mX2;
+    /* 6 */ s16 mY2;
 };
 
-struct Unk02081684B {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ struct Unk020812e8 *mUnk_04;
-    /* 08 */ s32 *mUnk_08;
-    /* 0c */ s32 *mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-    /* 14 */ u16 *mUnk_14;
-    /* 18 */ u16 *mUnk_18;
-    /* 1c */ s32 *mUnk_1c;
-    /* 20 */ u16 *mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ struct Unk02081d64J *mUnk_28;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ s16 mUnk_32;
-    /* 34 */ struct Unk02081684 *mUnk_34;
+// The strokes of one pattern and what is measured from them.
+struct PRCiPatternData {
+    /* 00 */ u16 mStrokeCount;
+    /* 02 */ u16 mPointCount;
+    /* 04 */ struct PRCPoint *mPoints;
+    /* 08 */ s32 *mStrokes;
+    /* 0c */ s32 *mStrokeSizes;
+    /* 10 */ s32 *mLineSegmentLengths;
+    /* 14 */ u16 *mLineSegmentRatios;
+    /* 18 */ u16 *mLineSegmentAngles;
+    /* 1c */ s32 *mStrokeLengths;
+    /* 20 */ u16 *mStrokeRatios;
+    /* 24 */ s32 mWholeLength;
+    /* 28 */ struct PRCiBoundingBox *mStrokeBoxes;
+    /* 2c */ struct PRCiBoundingBox mWholeBox;
 };
 
-struct Unk02081d64J {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
+// A pattern made from a prototype.
+struct PRCiPrototypeData {
+    /* 00 */ struct PRCiPatternData mData;
+    /* 34 */ struct PRCPrototypeEntry *mEntry;
 };
 
-s32 func_02081844(struct Unk02081460 *a0, struct Unk020812e8B *a1, s32 a2, s32 a3, struct Unk02081844V *a4);
-void func_02081d64(struct Unk02081684B *a0);
-void func_02082174(struct Unk020812e8B *a0, struct Unk02081460 *a1);
-s32 func_02082190(s32 a0, s32 a1, struct Unk02081384 *a2, s32 a3);
+// A pattern made from the strokes that were drawn.
+struct PRCInputPattern {
+    /* 00 */ struct PRCiPatternData mData;
+    /* 34 */ s32 mNormalizeSize;
+    /* 38 */ void *mBuffer;
+    /* 3c */ s32 mBufferSize;
+};
+
+// The patterns of a prototype list and the arrays they share.
+struct PRCPrototypeDB {
+    /* 00 */ struct PRCiPrototypeData *mPatterns;
+    /* 04 */ s32 mPatternCount;
+    /* 08 */ s32 *mLineSegmentLengths;
+    /* 0c */ u16 *mLineSegmentRatios;
+    /* 10 */ u16 *mLineSegmentAngles;
+    /* 14 */ s32 mPointCount;
+    /* 18 */ s32 *mStrokes;
+    /* 1c */ s32 *mStrokeSizes;
+    /* 20 */ s32 *mStrokeLengths;
+    /* 24 */ u16 *mStrokeRatios;
+    /* 28 */ struct PRCiBoundingBox *mStrokeBoxes;
+    /* 2c */ s32 mStrokeCount;
+    /* 30 */ s32 mMaxPointCount;
+    /* 34 */ s32 mMaxStrokeCount;
+    /* 38 */ s32 mNormalizeSize;
+    /* 3c */ struct PRCPrototypeList *mPrototypeList;
+    /* 40 */ void *mBuffer;
+    /* 44 */ s32 mBufferSize;
+};
+
+// Where the arrays of a PRCPrototypeDB lie in its buffer.
+struct PRCPrototypeDBBuffer {
+    /* 00 */ struct PRCiPrototypeData *mPatterns;
+    /* 04 */ s32 *mLineSegmentLengths;
+    /* 08 */ u16 *mLineSegmentRatios;
+    /* 0c */ u16 *mLineSegmentAngles;
+    /* 10 */ s32 *mStrokes;
+    /* 14 */ s32 *mStrokeSizes;
+    /* 18 */ s32 *mStrokeLengths;
+    /* 1c */ u16 *mStrokeRatios;
+    /* 20 */ struct PRCiBoundingBox *mStrokeBoxes;
+};
+
+// Where the arrays of a PRCInputPattern lie in its buffer.
+struct PRCInputPatternBuffer {
+    /* 00 */ struct PRCPoint *mPoints;
+    /* 04 */ s32 *mStrokes;
+    /* 08 */ s32 *mStrokeSizes;
+    /* 0c */ s32 *mLineSegmentLengths;
+    /* 10 */ u16 *mLineSegmentRatios;
+    /* 14 */ u16 *mLineSegmentAngles;
+    /* 18 */ s32 *mStrokeLengths;
+    /* 1c */ u16 *mStrokeRatios;
+    /* 20 */ struct PRCiBoundingBox *mStrokeBoxes;
+};
+
+s32 func_02081844(struct PRCInputPattern *a0, struct PRCStrokes *a1, s32 a2, s32 a3, struct PRCInputPatternParam *a4);
+void func_02081d64(struct PRCiPatternData *a0);
+void func_02082174(struct PRCStrokes *a0, struct PRCInputPattern *a1);
+s32 func_02082190(s32 a0, s32 a1, struct PRCPrototypeDB *a2, s32 a3);
 
 #ifdef __cplusplus
 }

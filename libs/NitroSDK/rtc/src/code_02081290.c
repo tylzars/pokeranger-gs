@@ -9,11 +9,11 @@ void func_02081290(void) {
     }
 }
 
-void func_020812ac(struct Unk020812e8B *a0, struct Unk02081344 *a1, struct Unk02081684 *a2) {
+void func_020812ac(struct PRCStrokes *a0, struct PRCPrototypeList *a1, struct PRCPrototypeEntry *a2) {
     if (a2) {
-        a0->mPoints = &a1->mPoints[a2->mUnk_10];
-        a0->mCount = a2->mUnk_14;
-        a0->mCapacity = a2->mUnk_14;
+        a0->mPoints = &a1->mPoints[a2->mPointIndex];
+        a0->mCount = a2->mPointCount;
+        a0->mCapacity = a2->mPointCount;
     } else {
         a0->mPoints = 0;
         a0->mCount = 0;
@@ -21,11 +21,11 @@ void func_020812ac(struct Unk020812e8B *a0, struct Unk02081344 *a1, struct Unk02
     }
 }
 
-BOOL func_020812e8(struct Unk020812e8B *a0, struct Unk020812e8B *a1) {
+BOOL func_020812e8(struct PRCStrokes *a0, struct PRCStrokes *a1) {
     s32 n;
     s32 i;
-    struct Unk020812e8 *d;
-    struct Unk020812e8 *s;
+    struct PRCPoint *d;
+    struct PRCPoint *s;
 
     n = a0->mCount;
     if (n > a1->mCapacity) {
@@ -42,7 +42,7 @@ BOOL func_020812e8(struct Unk020812e8B *a0, struct Unk020812e8B *a1) {
     return TRUE;
 }
 
-s32 func_02081344(struct Unk02081344 *a0, s32 a1, s32 a2, s32 a3) {
+s32 func_02081344(struct PRCPrototypeList *a0, s32 a1, s32 a2, s32 a3) {
     s32 b32;
     s32 b28;
     s32 b24;
@@ -53,42 +53,30 @@ s32 func_02081344(struct Unk02081344 *a0, s32 a1, s32 a2, s32 a3) {
     return func_020815d0(b32, b28, b24);
 }
 
-struct Unk02081384Z {
-    /* 00 */ struct Unk02081684B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-};
-
 s32 func_02081604();
 s32 func_02081684();
 
-s32 func_02081384(struct Unk02081384 *a0, s32 a1, struct Unk02081344 *a2, s32 a3, s32 a4) {
+s32 func_02081384(struct PRCPrototypeDB *a0, void *a1, struct PRCPrototypeList *a2, s32 a3, s32 a4) {
     s32 *v1;
     s32 v2;
-    struct Unk02081384Z sp10;
+    struct PRCPrototypeDBBuffer sp10;
 
-    v1 = &a0->mUnk_34;
-    ((s32(*)()) func_02081508)(&a0->mUnk_14, &a0->mUnk_2c, &a0->mUnk_04, &a0->mUnk_30, v1, a2, a3, a4);
-    v2 = func_02081604(&sp10, a1, a0->mUnk_14, a0->mUnk_2c, a0->mUnk_04);
-    a0->mUnk_00 = sp10.mUnk_00;
-    a0->mUnk_08 = sp10.mUnk_04;
-    a0->mUnk_0c = sp10.mUnk_08;
-    a0->mUnk_10 = sp10.mUnk_0c;
-    a0->mUnk_18 = sp10.mUnk_10;
-    a0->mUnk_1c = sp10.mUnk_14;
-    a0->mUnk_20 = sp10.mUnk_18;
-    a0->mUnk_24 = sp10.mUnk_1c;
-    a0->mUnk_28 = sp10.mUnk_20;
-    a0->mUnk_38 = a2->mUnk_10;
-    a0->mUnk_3c = a2;
-    a0->mUnk_40 = a1;
-    a0->mUnk_44 = v2;
+    v1 = &a0->mMaxStrokeCount;
+    ((s32(*)()) func_02081508)(&a0->mPointCount, &a0->mStrokeCount, &a0->mPatternCount, &a0->mMaxPointCount, v1, a2, a3, a4);
+    v2 = func_02081604(&sp10, a1, a0->mPointCount, a0->mStrokeCount, a0->mPatternCount);
+    a0->mPatterns = sp10.mPatterns;
+    a0->mLineSegmentLengths = sp10.mLineSegmentLengths;
+    a0->mLineSegmentRatios = sp10.mLineSegmentRatios;
+    a0->mLineSegmentAngles = sp10.mLineSegmentAngles;
+    a0->mStrokes = sp10.mStrokes;
+    a0->mStrokeSizes = sp10.mStrokeSizes;
+    a0->mStrokeLengths = sp10.mStrokeLengths;
+    a0->mStrokeRatios = sp10.mStrokeRatios;
+    a0->mStrokeBoxes = sp10.mStrokeBoxes;
+    a0->mNormalizeSize = a2->mNormalizeSize;
+    a0->mPrototypeList = a2;
+    a0->mBuffer = a1;
+    a0->mBufferSize = v2;
     return func_02081684(a0, a3, a4);
 }
 
@@ -96,38 +84,38 @@ s32 func_02081454(s32 a0, s32 a1) {
     return func_0208179c(a0, a1);
 }
 
-s32 func_02081460(struct Unk02081460 *a0, s32 a1, void *a2, s32 a3, s32 a4, void *a5) {
+s32 func_02081460(struct PRCInputPattern *a0, void *a1, struct PRCStrokes *a2, s32 a3, s32 a4, struct PRCInputPatternParam *a5) {
     s32 v1;
-    struct Unk02081460Z b4;
+    struct PRCInputPatternBuffer b4;
 
     v1 = func_020817cc(&b4, a1, a3, a4);
-    a0->mUnk_04 = b4.mUnk_00;
-    a0->mUnk_08 = b4.mUnk_04;
-    a0->mUnk_0c = b4.mUnk_08;
-    a0->mUnk_10 = b4.mUnk_0c;
-    a0->mUnk_14 = b4.mUnk_10;
-    a0->mUnk_18 = b4.mUnk_14;
-    a0->mUnk_1c = b4.mUnk_18;
-    a0->mUnk_20 = b4.mUnk_1c;
-    a0->mUnk_28 = b4.mUnk_20;
-    a0->mUnk_38 = a1;
-    a0->mUnk_3c = v1;
+    a0->mData.mPoints = b4.mPoints;
+    a0->mData.mStrokes = b4.mStrokes;
+    a0->mData.mStrokeSizes = b4.mStrokeSizes;
+    a0->mData.mLineSegmentLengths = b4.mLineSegmentLengths;
+    a0->mData.mLineSegmentRatios = b4.mLineSegmentRatios;
+    a0->mData.mLineSegmentAngles = b4.mLineSegmentAngles;
+    a0->mData.mStrokeLengths = b4.mStrokeLengths;
+    a0->mData.mStrokeRatios = b4.mStrokeRatios;
+    a0->mData.mStrokeBoxes = b4.mStrokeBoxes;
+    a0->mBuffer = a1;
+    a0->mBufferSize = v1;
     return func_02081844(a0, a2, a3, a4, a5);
 }
 
-void func_020814fc(struct Unk020812e8B *a0, struct Unk02081460 *a1) {
+void func_020814fc(struct PRCStrokes *a0, struct PRCInputPattern *a1) {
     func_02082174(a0, a1);
 }
 
 // non-matching: size
-void func_02081508(s32 *a0, s32 *a1, s32 *a2, s32 *a3, s32 *a4, struct Unk02081344 *a5, s32 a6, s32 a7) {
+void func_02081508(s32 *a0, s32 *a1, s32 *a2, s32 *a3, s32 *a4, struct PRCPrototypeList *a5, s32 a6, s32 a7) {
     s32 i;
     s32 sum1;
     s32 sum2;
     s32 n2;
     s32 max1;
     s32 max2;
-    struct Unk02081684 *p;
+    struct PRCPrototypeEntry *p;
 
     n2 = 0;
     sum2 = 0;
@@ -136,15 +124,15 @@ void func_02081508(s32 *a0, s32 *a1, s32 *a2, s32 *a3, s32 *a4, struct Unk020813
     max1 = 0;
     p = a5->mEntries;
     for (i = 0; a5->mEntryCount > i; i++, p++) {
-        if ((p->mUnk_00 != 0 || a7 == 0) && (p->mUnk_04 & a6) != 0) {
+        if ((p->mEnabled != 0 || a7 == 0) && (p->mKind & a6) != 0) {
             n2++;
-            sum1 += p->mUnk_14;
-            sum2 += p->mUnk_16;
-            if (max1 < p->mUnk_14) {
-                max1 = p->mUnk_14;
+            sum1 += p->mPointCount;
+            sum2 += p->mStrokeCount;
+            if (max1 < p->mPointCount) {
+                max1 = p->mPointCount;
             }
-            if (max2 < p->mUnk_16) {
-                max2 = p->mUnk_16;
+            if (max2 < p->mStrokeCount) {
+                max2 = p->mStrokeCount;
             }
         }
     }
@@ -177,21 +165,21 @@ s32 func_020815d0(s32 a0, s32 a1, s32 a2) {
 }
 #pragma opt_propagation reset
 
-static inline s32 reserveAddress(u32 *size, u32 length, s32 base) {
+static inline void *reserveAddress(u32 *size, u32 length, void *base) {
     *size += length;
-    return base + *size;
+    return (u8 *) base + *size;
 }
 
-s32 func_02081604(struct Unk02081384Z *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+s32 func_02081604(struct PRCPrototypeDBBuffer *a0, void *a1, s32 a2, s32 a3, s32 a4) {
     u32 size = 0;
-    s32 address0;
-    s32 address1;
-    s32 address2;
-    s32 address3;
-    s32 address4;
-    s32 address5;
-    s32 address6;
-    s32 address7;
+    void *address0;
+    void *address1;
+    void *address2;
+    void *address3;
+    void *address4;
+    void *address5;
+    void *address6;
+    void *address7;
 
     address0 = reserveAddress(&size, a4 * 0x38, a1);
     address1 = reserveAddress(&size, (a2 + 1) * 4, a1);
@@ -201,48 +189,48 @@ s32 func_02081604(struct Unk02081384Z *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     address5 = reserveAddress(&size, a3 * 8, a1);
     address6 = reserveAddress(&size, (a2 + 1) * 2, a1);
     address7 = reserveAddress(&size, (a2 + 1) * 2, a1);
-    a0->mUnk_00 = (struct Unk02081684B *) a1;
-    a0->mUnk_04 = address0;
-    a0->mUnk_10 = address1;
-    a0->mUnk_14 = address2;
-    a0->mUnk_18 = address3;
-    a0->mUnk_20 = address4;
-    a0->mUnk_08 = address5;
-    a0->mUnk_0c = address6;
-    a0->mUnk_1c = address7;
+    a0->mPatterns = a1;
+    a0->mLineSegmentLengths = address0;
+    a0->mStrokes = address1;
+    a0->mStrokeSizes = address2;
+    a0->mStrokeLengths = address3;
+    a0->mStrokeBoxes = address4;
+    a0->mLineSegmentRatios = address5;
+    a0->mLineSegmentAngles = address6;
+    a0->mStrokeRatios = address7;
     return size + a3 * 2;
 }
 
-s32 func_02081684(struct Unk02081384 *a0, u32 a1, s32 a2) {
+s32 func_02081684(struct PRCPrototypeDB *a0, u32 a1, s32 a2) {
     s32 i;
     s32 k;
     s32 j;
     s32 n;
-    struct Unk02081684 *p;
-    struct Unk02081684B *d;
+    struct PRCPrototypeEntry *p;
+    struct PRCiPrototypeData *d;
 
-    n = a0->mUnk_3c->mEntryCount;
-    p = a0->mUnk_3c->mEntries;
-    d = a0->mUnk_00;
+    n = a0->mPrototypeList->mEntryCount;
+    p = a0->mPrototypeList->mEntries;
+    d = a0->mPatterns;
     j = 0;
     k = 0;
     for (i = 0; i < n; i++, p++) {
-        if ((p->mUnk_00 != 0 || a2 == 0) && (p->mUnk_04 & a1) != 0) {
-            d->mUnk_34 = p;
-            d->mUnk_00 = p->mUnk_16;
-            d->mUnk_02 = p->mUnk_14;
-            d->mUnk_04 = (struct Unk020812e8 *) ((s32 *) a0->mUnk_3c->mPoints + p->mUnk_10);
-            d->mUnk_08 = (s32 *) a0->mUnk_18 + j;
-            d->mUnk_0c = (s32 *) a0->mUnk_1c + j;
-            d->mUnk_1c = (s32 *) a0->mUnk_20 + j;
-            d->mUnk_20 = (u16 *) a0->mUnk_24 + j;
-            d->mUnk_28 = (struct Unk02081d64J *) a0->mUnk_28 + j;
-            d->mUnk_10 = (s32 *) a0->mUnk_08 + k;
-            d->mUnk_14 = (u16 *) a0->mUnk_0c + k;
-            d->mUnk_18 = (u16 *) a0->mUnk_10 + k;
-            func_02081d64(d);
-            k += p->mUnk_14;
-            j += p->mUnk_16;
+        if ((p->mEnabled != 0 || a2 == 0) && (p->mKind & a1) != 0) {
+            d->mEntry = p;
+            d->mData.mStrokeCount = p->mStrokeCount;
+            d->mData.mPointCount = p->mPointCount;
+            d->mData.mPoints = &a0->mPrototypeList->mPoints[p->mPointIndex];
+            d->mData.mStrokes = a0->mStrokes + j;
+            d->mData.mStrokeSizes = a0->mStrokeSizes + j;
+            d->mData.mStrokeLengths = a0->mStrokeLengths + j;
+            d->mData.mStrokeRatios = a0->mStrokeRatios + j;
+            d->mData.mStrokeBoxes = a0->mStrokeBoxes + j;
+            d->mData.mLineSegmentLengths = a0->mLineSegmentLengths + k;
+            d->mData.mLineSegmentRatios = a0->mLineSegmentRatios + k;
+            d->mData.mLineSegmentAngles = a0->mLineSegmentAngles + k;
+            func_02081d64(&d->mData);
+            k += p->mPointCount;
+            j += p->mStrokeCount;
             d++;
         }
     }
@@ -266,16 +254,16 @@ s32 func_0208179c(s32 a0, s32 a1) {
     return n;
 }
 
-s32 func_020817cc(struct Unk02081460Z *a0, s32 a1, s32 a2, s32 a3) {
+s32 func_020817cc(struct PRCInputPatternBuffer *a0, void *a1, s32 a2, s32 a3) {
     u32 size = 0;
-    s32 address1;
-    s32 address2;
-    s32 address3;
-    s32 address4;
-    s32 address5;
-    s32 address6;
-    s32 address7;
-    s32 address8;
+    void *address1;
+    void *address2;
+    void *address3;
+    void *address4;
+    void *address5;
+    void *address6;
+    void *address7;
+    void *address8;
 
     address1 = reserveAddress(&size, a2 * 4, a1);
     address2 = reserveAddress(&size, a3 * 4, a1);
@@ -285,14 +273,14 @@ s32 func_020817cc(struct Unk02081460Z *a0, s32 a1, s32 a2, s32 a3) {
     address6 = reserveAddress(&size, a3 * 8, a1);
     address7 = reserveAddress(&size, (a2 + 1) * 2, a1);
     address8 = reserveAddress(&size, (a2 + 1) * 2, a1);
-    a0->mUnk_00 = (struct Unk020812e8 *) a1;
-    a0->mUnk_04 = address1;
-    a0->mUnk_08 = address2;
-    a0->mUnk_0c = address3;
-    a0->mUnk_18 = address4;
-    a0->mUnk_20 = address5;
-    a0->mUnk_10 = address6;
-    a0->mUnk_14 = (u16 *) address7;
-    a0->mUnk_1c = address8;
+    a0->mPoints = a1;
+    a0->mStrokes = address1;
+    a0->mStrokeSizes = address2;
+    a0->mLineSegmentLengths = address3;
+    a0->mStrokeLengths = address4;
+    a0->mStrokeBoxes = address5;
+    a0->mLineSegmentRatios = address6;
+    a0->mLineSegmentAngles = address7;
+    a0->mStrokeRatios = address8;
     return size + a3 * 2;
 }
