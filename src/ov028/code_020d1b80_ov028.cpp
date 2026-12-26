@@ -205,8 +205,6 @@ s32 CDemoScene::func_ov028_020d20b8(CDemoContext *a1, s32 a2) {
     return v2;
 }
 
-void CDemoState::func_v2(CDemoContext *a1, s32 a2) {}
-
 void CDemoScene::func_v3() {
     func_ov028_020d21cc();
 }
@@ -255,8 +253,6 @@ void CDemoScene::func_v7(s32 a1) {
     }
     func_ov028_020d2674(v2);
 }
-
-void CDemoState::func_v4() {}
 
 void func_ov028_020d22f0(void) {
     func_0200e418((s32) data_020ab588.mUnk_97f0, 0);

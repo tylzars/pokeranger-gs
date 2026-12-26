@@ -403,10 +403,10 @@ __sinit_ov028_020dcd60 kind:function(arm,size=0x2c) addr:0x020dcd60
 .p__sinit_ov028_020dcd60 kind:data(word) addr:0x020dcdb8
 _ZTI10CDemoScene kind:data(any) addr:0x020dcdc0
 _ZTS10CDemoScene kind:data(byte[13]) addr:0x020dcdcc
-__FUNCTION__$6897 kind:data(byte[13]) addr:0x020dcddc local
-__FUNCTION__$6908 kind:data(byte[16]) addr:0x020dcdec local
+__FUNCTION__$6942 kind:data(byte[13]) addr:0x020dcddc local
+__FUNCTION__$6953 kind:data(byte[16]) addr:0x020dcdec local
 _ZTV10CDemoScene kind:data(any) addr:0x020dcdfc
-@7212 kind:data(byte[14]) addr:0x020dce40 local
+@7258 kind:data(byte[14]) addr:0x020dce40 local
 _ZTI12CDemoContext kind:data(any) addr:0x020dce50
 _ZTV12CDemoContext kind:data(any) addr:0x020dce58
 _ZTS12CDemoContext kind:data(byte[15]) addr:0x020dce64
@@ -498,28 +498,27 @@ _ZTV15CGameTitleScene kind:data(any) addr:0x020dd678
 @6578 kind:data(byte[11]) addr:0x020dd6d0 local
 @6579 kind:data(byte[11]) addr:0x020dd6dc local
 data_ov028_020dd700 kind:bss addr:0x020dd700
-@6906 kind:bss addr:0x020dd704 local
+@6916 kind:bss addr:0x020dd704 local
 data_ov028_020dd710 kind:bss(size=0x694) addr:0x020dd710
-@7042 kind:bss addr:0x020ddda4 local
+@7064 kind:bss addr:0x020ddda4 local
 data_ov028_020dddb0 kind:bss(size=0x18) addr:0x020dddb0
-@1546 kind:bss addr:0x020dddc8 local
+@6992 kind:bss addr:0x020dddc8 local
 data_ov028_020dddd4 kind:bss(size=0xc) addr:0x020dddd4
-data_ov028_020ddde0 kind:bss addr:0x020ddde0
+@6959 kind:bss addr:0x020ddde0 local
 data_ov028_020dddec kind:bss(size=0xa50) addr:0x020dddec
-@6922 kind:bss addr:0x020de83c local
+@6938 kind:bss addr:0x020de83c local
 data_ov028_020de848 kind:bss(size=0xe224) addr:0x020de848
 data_ov028_020eca6c kind:bss addr:0x020eca6c
-@6933 kind:bss(size=0xc) addr:0x020eca74 local
-data_ov028_020eca80 kind:bss addr:0x020eca80
-data_ov028_020eca8c kind:bss addr:0x020eca8c
-data_ov028_020eca94 kind:bss addr:0x020eca94
-@6984 kind:bss addr:0x020eca98 local
+@6943 kind:bss(size=0xc) addr:0x020eca74 local
+@6960 kind:bss addr:0x020eca80 local
+data_ov028_020eca8c kind:bss(size=0xc) addr:0x020eca8c
+@6994 kind:bss addr:0x020eca98 local
 data_ov028_020ecaa4 kind:bss(size=0x2e4) addr:0x020ecaa4
-@1876 kind:bss addr:0x020ecd88 local
+@6945 kind:bss addr:0x020ecd88 local
 data_ov028_020ecd94 kind:bss(size=0xc) addr:0x020ecd94
-@6977 kind:bss addr:0x020ecda0 local
+@6987 kind:bss addr:0x020ecda0 local
 data_ov028_020ecdac kind:bss(size=0x14) addr:0x020ecdac
-@6973 kind:bss addr:0x020ecdc0 local
+@6983 kind:bss addr:0x020ecdc0 local
 data_ov028_020ecdcc kind:bss(size=0x10) addr:0x020ecdcc
-@6994 kind:bss addr:0x020ecddc local
+@6988 kind:bss addr:0x020ecddc local
 data_ov028_020ecde8 kind:bss(size=0x1c0c) addr:0x020ecde8

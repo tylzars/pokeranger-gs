@@ -39,6 +39,7 @@ public:
     void func_ov028_020d91f4(CDemoContext *a1);
 
     /* 4 */ s32 mUnk_04;
+    /* 8 */ u8 pad_08[0x4];
 };
 
 struct Unkov028_020d42a8Y {
