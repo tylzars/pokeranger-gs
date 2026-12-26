@@ -23,6 +23,7 @@ struct Unk020b7988;
 class CCapturePokemonState;
 class CCapturePokemonManage : public CActorManage {
 public:
+    CCapturePokemonManage() : mUnk_14(0), mUnk_18(0) {}
     virtual ~CCapturePokemonManage() {}
     virtual void func_v6(s32 a1);
     virtual CActor *func_v8();
@@ -48,7 +49,8 @@ public:
     void func_ov003_020f404c(s32 a1, Unkov003_020f727cB *a2);
     CCapturePokemon *func_ov003_020f360c(struct Unkov003_020f360cZ *a1, CCapturePokemonState *a2);
 
-    /* 14 */ u8 pad_14[0x8];
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
     /* 1c */ u16 mUnk_1c;
     /* 1e */ u8 mUnk_1e;
     /* 1f */ u8 pad_1f[0x1];

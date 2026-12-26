@@ -210,7 +210,6 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct Unkov003_020f
 
 CCapturePokemonManage data_ov003_02122174;
 
-// non-matching: order
 // The screen positions of one, then two, then three Pokemon and so on up to eight.
 Unk020031acB data_ov003_02122194[36] = {
     Unk020031acB(0x80000, 0x60000),
