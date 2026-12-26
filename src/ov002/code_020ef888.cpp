@@ -73,14 +73,13 @@ void CFieldTargetObjectDoorCoupledWithSwitch::func_v49(void *a1, s32 a2) {
     func_ov002_020efa18((struct Unkov002_020efa18Y *) (s32) this, (struct Unkov002_020efa18W *) p1);
 }
 
-// non-matching: sched
 static inline s32 id020efa18(CFieldTargetObject *target, s32 index) {
     return (&target->mUnk_860)[index];
 }
 static inline s32 base020efa18(UnkStruct_020ed510B *list) {
     return list->mUnk_14;
 }
-// non-matching: sched
+
 void func_ov002_020efa18(struct Unkov002_020efa18Y *a0, struct Unkov002_020efa18W *a1) {
     CFieldTargetObject *obj = (CFieldTargetObject *) a0;
     s16 v1 __attribute__((aligned(4)));
@@ -113,12 +112,15 @@ void func_ov002_020efa18(struct Unkov002_020efa18Y *a0, struct Unkov002_020efa18
             if (v6 != 0) {
                 do {
                     v7 = (CFieldTargetObject *) func_02012f54(&sp4);
-                    if (v7 && v7->mUnk_08 == v2->mUnk_14 + (&obj->mUnk_860)[v3]) {
-                        if (v7->func_v37() != 0) {
-                            v4++;
+                    if (v7) {
+                        s32 a = v7->mUnk_08;
+                        if (a == id020efa18(obj, v3) + base020efa18(v2)) {
+                            if (v7->func_v37() != 0) {
+                                v4++;
+                                break;
+                            }
                             break;
                         }
-                        break;
                     }
                     v8 = sp4.mUnk_04 >= 0;
                 } while (v8 != 0);
