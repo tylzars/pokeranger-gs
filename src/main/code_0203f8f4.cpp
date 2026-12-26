@@ -20,9 +20,6 @@
 #include "fx_mtx44.h"
 #include "code_02070dfc.h"
 
-u8 data_020a4954[4] = "MPK";
-u8 data_020a4958[4] = "MLY";
-u8 data_020a495c[4] = "MLG";
 
 s32 func_0203f8f4(struct Unk0203f8f4Z *a0) {
     s32 v1;
@@ -40,7 +37,7 @@ s32 func_0203f8f4(struct Unk0203f8f4Z *a0) {
     if (a0->mUnk_00 == 0) {
         v1 = a0->mUnk_20 == 5;
         if (v1 != 0) {
-            if (ArchiveLoadFromMemory((NNSFndArchive *) (&b212), data_020a4954, a0->mUnk_18) != 0) {
+            if (ArchiveLoadFromMemory((NNSFndArchive *) (&b212), "MPK", a0->mUnk_18) != 0) {
                 v2 = 0;
                 v3 = b212.mUnk_60->mUnk_08;
                 for (v4 = 0; v4 < v3; v4++) {
@@ -53,8 +50,8 @@ s32 func_0203f8f4(struct Unk0203f8f4Z *a0) {
                     }
                 }
                 if (v2 != 0) {
-                    if (ArchiveLoadFromMemory((NNSFndArchive *) b108, data_020a4958, v2) != 0) {
-                        if (ArchiveLoadFromMemory((NNSFndArchive *) (&b4), data_020a495c,
+                    if (ArchiveLoadFromMemory((NNSFndArchive *) b108, "MLY", v2) != 0) {
+                        if (ArchiveLoadFromMemory((NNSFndArchive *) (&b4), "MLG",
                                                   NNS_FndGetArchiveFileByIndex((NNSFndArchive *) b108, 0)) != 0) {
                             v8 = b4.mUnk_60->mUnk_08;
                             a0->mUnk_08 = v8;

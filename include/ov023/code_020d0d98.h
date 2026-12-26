@@ -357,7 +357,7 @@ extern u8 data_ov023_020dafcc[];
 extern u8 data_ov023_020dafe8[];
 extern class CWaterGameOverState data_ov023_020db270;
 
-void func_ov023_020d0e44(s32 a0, u8 *a1);
+void func_ov023_020d0e44(s32 a0, const char *a1);
 s8 *func_ov023_020d0e74(s32 a0);
 void func_ov023_020d0e80(s32 a0);
 void func_ov023_020d0e9c(struct Unkov023_020d0e9cZ *a0);

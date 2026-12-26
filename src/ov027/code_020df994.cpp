@@ -16,7 +16,6 @@ u32 data_ov027_020eaaa8 = 0;
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset
 
-u8 data_ov027_020eaacc[] = "Memory allocation failure";
 
 static inline u32 func_ov027_020df994_inline() {
     s32 v1 = data_ov027_020eadcc;
@@ -32,7 +31,7 @@ static inline s32 *func_ov027_020df994_inline2() {
     s32 *v1 = (s32 *) operator new(0x400);
 
     if (!v1) {
-        printf((const char *) data_ov027_020eaacc);
+        printf("Memory allocation failure");
         abort();
     }
     return v1;

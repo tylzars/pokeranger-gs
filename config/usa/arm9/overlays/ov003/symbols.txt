@@ -2244,7 +2244,7 @@ data_ov003_0211c0b4 kind:data(any) addr:0x0211c0b4
 _ZTV13CCaptureActor kind:data(any) addr:0x0211c140
 data_ov003_0211c148 kind:data(any) addr:0x0211c148
 data_ov003_0211c1b0 kind:data(any) addr:0x0211c1b0
-__FUNCTION__$6751 kind:data(any) addr:0x0211c1b8 local
+__FUNCTION__$6453 kind:data(any) addr:0x0211c1b8 local
 _ZTI13CCaptureState kind:data(any) addr:0x0211c1c0 weak
 _ZTS13CCaptureState kind:data(any) addr:0x0211c1c8 weak
 _ZTS19CCaptureBeforeState kind:data(any) addr:0x0211c1d8 weak
@@ -2255,10 +2255,10 @@ _ZTV19CCaptureBeforeState kind:data(any) addr:0x0211c238
 data_ov003_0211c240 kind:data(any) addr:0x0211c240
 data_ov003_0211c270 kind:data(any) addr:0x0211c270
 data_ov003_0211c29c kind:data(any) addr:0x0211c29c
-@7175 kind:data(any) addr:0x0211c2ac local
-@7289 kind:data(any) addr:0x0211c2c4 local
-@7290 kind:data(any) addr:0x0211c2d0 local
-@7291 kind:data(any) addr:0x0211c2d4 local
+@6873 kind:data(any) addr:0x0211c2ac local
+@6987 kind:data(any) addr:0x0211c2c4 local
+@6988 kind:data(any) addr:0x0211c2d0 local
+@6989 kind:data(any) addr:0x0211c2d4 local
 _ZTI19CCaptureNormalState kind:data(any) addr:0x0211c2d8
 _ZTS19CCaptureNormalState kind:data(any) addr:0x0211c2e4
 _ZTV19CCaptureNormalState kind:data(any) addr:0x0211c2fc
@@ -2370,9 +2370,9 @@ _ZTI22CSkyCaptureBeforeState kind:data(any) addr:0x0211ceb4 weak
 _ZTV22CSkyCaptureBeforeState kind:data(any) addr:0x0211ced4
 data_ov003_0211cedc kind:data(any) addr:0x0211cedc
 data_ov003_0211cf08 kind:data(any) addr:0x0211cf08
-@7075 kind:data(any) addr:0x0211cf2c local
-@7076 kind:data(any) addr:0x0211cf38 local
-@7077 kind:data(any) addr:0x0211cf3c local
+@6770 kind:data(any) addr:0x0211cf2c local
+@6771 kind:data(any) addr:0x0211cf38 local
+@6772 kind:data(any) addr:0x0211cf3c local
 _ZTI21CSkyCaptureAfterState kind:data(any) addr:0x0211cf40
 _ZTS21CSkyCaptureAfterState kind:data(any) addr:0x0211cf4c
 _ZTV21CSkyCaptureAfterState kind:data(any) addr:0x0211cf64
@@ -2574,7 +2574,7 @@ data_ov003_0211e694 kind:bss addr:0x0211e694
 data_ov003_0211e6a4 kind:bss addr:0x0211e6a4
 data_ov003_02122160 kind:bss addr:0x02122160
 data_ov003_02122164 kind:bss addr:0x02122164
-@282 kind:bss addr:0x02122168 local
+@5778 kind:bss addr:0x02122168 local
 data_ov003_02122174 kind:bss addr:0x02122174
 data_ov003_02122194 kind:bss addr:0x02122194
 data_ov003_0212219c kind:bss addr:0x0212219c

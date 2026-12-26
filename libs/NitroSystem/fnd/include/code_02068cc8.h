@@ -22,7 +22,7 @@ typedef struct NNSFndArchive {
 extern "C" {
 #endif
 
-u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const u8 *name, void *header);
+u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const char *name, void *header);
 
 #ifdef __cplusplus
 }

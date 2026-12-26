@@ -515,7 +515,7 @@ _Z13func_0200baa8P11Unk0200b91c kind:function(arm,size=0x34) addr:0x0200baa8
 _Z13func_0200badcP11Unk0200b91c kind:function(arm,size=0x1c) addr:0x0200badc
 _Z13func_0200baf8P11Unk0200baf8P12Unk0200baf8Bii kind:function(arm,size=0x48) addr:0x0200baf8
 _Z13func_0200bb40P11Unk0200b91c kind:function(arm,size=0x10) addr:0x0200bb40
-__arraydtor$4694 kind:function(arm,size=0x28) addr:0x0200bb50
+__arraydtor$4727 kind:function(arm,size=0x28) addr:0x0200bb50
 _Z13func_0200bb78P12Unk0200bb78ZP12Unk0200bb78Yi kind:function(arm,size=0x44) addr:0x0200bb78
 _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi kind:function(arm,size=0x11c) addr:0x0200bbbc
 _ZN8CTexture7func_v2EP18UnkStruct_0200c704iii kind:function(arm,size=0xb8) addr:0x0200bcd8
@@ -5096,7 +5096,7 @@ _ZTV8COBJText kind:data(any) addr:0x020a20e4
 data_020a20ec kind:data(any) addr:0x020a20ec
 data_020a2120 kind:data(any) addr:0x020a2120
 data_020a2124 kind:data(any) addr:0x020a2124
-@3375 kind:data(any) addr:0x020a2134 local
+@3000 kind:data(any) addr:0x020a2134 local
 data_020a2144 kind:data(any) addr:0x020a2144
 data_020a2154 kind:data(any) addr:0x020a2154
 data_020a216c kind:data(any) addr:0x020a216c
@@ -5442,29 +5442,29 @@ _ZTV32CMapPlacementDataLayerStartPoint kind:data(any) addr:0x020a4850
 data_020a4858 kind:data(any) addr:0x020a4858
 _ZTV28CMapPlacementDataLayerShadow kind:data(any) addr:0x020a486c
 data_020a4874 kind:data(any) addr:0x020a4874
-_ZTS26CMapPlacementDataLayerBase kind:data(any) addr:0x020a4888
-_ZTS27CMapPlacementDataLayerActor kind:data(any) addr:0x020a48a8
-_ZTS28CMapPlacementDataLayerObject kind:data(any) addr:0x020a48c8
-_ZTS28CMapPlacementDataLayerShadow kind:data(any) addr:0x020a48e8
-_ZTS32CMapPlacementDataLayerStartPoint kind:data(any) addr:0x020a4908
-_ZTS35CMapPlacementDataLayerWallAttribute kind:data(any) addr:0x020a492c
-data_020a4954 kind:data(any) addr:0x020a4954
-data_020a4958 kind:data(any) addr:0x020a4958
-data_020a495c kind:data(any) addr:0x020a495c
-_ZTI25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a4960
-_ZTS25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a496c
+_ZTS26CMapPlacementDataLayerBase kind:data(any) addr:0x020a4888 weak
+_ZTS27CMapPlacementDataLayerActor kind:data(any) addr:0x020a48a8 weak
+_ZTS28CMapPlacementDataLayerObject kind:data(any) addr:0x020a48c8 weak
+_ZTS28CMapPlacementDataLayerShadow kind:data(any) addr:0x020a48e8 weak
+_ZTS32CMapPlacementDataLayerStartPoint kind:data(any) addr:0x020a4908 weak
+_ZTS35CMapPlacementDataLayerWallAttribute kind:data(any) addr:0x020a492c weak
+@3427 kind:data(any) addr:0x020a4954 local
+@3428 kind:data(any) addr:0x020a4958 local
+@3429 kind:data(any) addr:0x020a495c local
+_ZTI25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a4960 weak
+_ZTS25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a496c weak
 _ZTV25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a4988
 data_020a4990 kind:data(any) addr:0x020a4990
-_ZTI27CMapPlacementDataLayerEnemy kind:data(any) addr:0x020a49a4
+_ZTI27CMapPlacementDataLayerEnemy kind:data(any) addr:0x020a49a4 weak
 _ZTV27CMapPlacementDataLayerEnemy kind:data(any) addr:0x020a49b0
 data_020a49b8 kind:data(any) addr:0x020a49b8
-_ZTS27CMapPlacementDataLayerEnemy kind:data(any) addr:0x020a49cc
-_ZTI34CMapPlacementDataLayerRunawayPoint kind:data(any) addr:0x020a49ec
+_ZTS27CMapPlacementDataLayerEnemy kind:data(any) addr:0x020a49cc weak
+_ZTI34CMapPlacementDataLayerRunawayPoint kind:data(any) addr:0x020a49ec weak
 _ZTV34CMapPlacementDataLayerRunawayPoint kind:data(any) addr:0x020a49f8
 data_020a4a00 kind:data(any) addr:0x020a4a00
 _ZTV28CMapPlacementDataLayerObject kind:data(any) addr:0x020a4a14
 data_020a4a1c kind:data(any) addr:0x020a4a1c
-_ZTS34CMapPlacementDataLayerRunawayPoint kind:data(any) addr:0x020a4a30
+_ZTS34CMapPlacementDataLayerRunawayPoint kind:data(any) addr:0x020a4a30 weak
 _ZTI31CMapPlacementDataLayerEventRect kind:data(any) addr:0x020a4a58
 _ZTV31CMapPlacementDataLayerEventRect kind:data(any) addr:0x020a4a64
 data_020a4a6c kind:data(any) addr:0x020a4a6c
@@ -5750,7 +5750,7 @@ _ZTV18CPlayerMapLocation kind:data(any) addr:0x020a8878
 data_020a8880 kind:data(any) addr:0x020a8880
 data_020a8890 kind:data(any) addr:0x020a8890
 data_020a8898 kind:data(any) addr:0x020a8898
-@4096 kind:data(any) addr:0x020a88a0 local
+@3367 kind:data(any) addr:0x020a88a0 local
 data_020a88c0 kind:data(any) addr:0x020a88c0
 data_020a8c80 kind:data(any) addr:0x020a8c80
 @3294 kind:data(any) addr:0x020a8c88 local

@@ -1,37 +1,83 @@
-#include "ov003/code_020d0c58.h"
-#include "g3_inlines.h"
-#include "ov003/code_02117324.h"
+#include "ov003/code_02116e04.h"
+#include "ov003/code_020f3408.h"
+#include "ov003/code_02116654.h"
+#include "ov003/code_0211a6a8.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
-#include "main/code_020023ac.h"
+#include "main/code_02004774.h"
+#include "main/code_02008470.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200b4c0.h"
+#include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 #include "main/code_0200da64.h"
 #include "main/code_0200e470.h"
 #include "main/code_0200df78.h"
-#include "main/code_0200e724.h"
 #include "main/code_0200fbcc.h"
+#include "main/code_02012314.h"
+#include "main/code_020218b4.h"
+#include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
+#include "main/code_0203e6e4.h"
+#include "main/code_02041f14.h"
+#include "main/code_02051c24.h"
+#include "main/code_020524c8.h"
+#include "main/code_020522c0.h"
+#include "main/code_020528fc.h"
+#include "main/code_02053fac.h"
+#include "main/code_02062d28.h"
+#include "ov002/code_020d2f50.h"
+#include "ov002/code_020d4a24.h"
+#include "ov002/code_020dbab8.h"
+#include "ov002/code_021125c8.h"
+#include "ov002/code_02112bc8.h"
+#include "ov002/code_0211b408.h"
+#include "ov003/code_020d00c0_ov003.h"
+#include "ov003/code_020d0c58.h"
+#include "ov003/code_020d18d8.h"
+#include "ov003/code_020da4c8.h"
+#include "ov003/code_020dca10.h"
+#include "ov003/code_020dd640.h"
+#include "ov003/code_020e3fb4.h"
+#include "ov003/code_020e91e8_ov003.h"
+#include "ov003/code_020f81fc.h"
+#include "ov003/code_02107b10.h"
+#include "ov003/code_0210b67c.h"
+#include "ov003/code_021159bc.h"
+#include "ov003/code_02117324.h"
+#include "ov003/code_021018e4.h"
+#include "ov003/code_020e062c.h"
+#include "main/code_0205aab0.h"
+#include "main/code_02059f14.h"
+#include "ov003/code_020f37b8.h"
 #include "main/code_0201071c.h"
+#include "main/code_02023108.h"
+#include "main/code_02025778.h"
+#include "main/code_02003060.h"
+#include "fixed_arctangent.h"
+#include "ov002/code_0211ccb8.h"
+#include "main/code_0200e724.h"
+#include "ov003/code_020e4864.h"
+#include "main/code_020646d4.h"
+#include "main/code_0204123c.h"
+#include "main/code_02041f08.h"
+#include "g3_inlines.h"
+#include "main/code_020023ac.h"
 #include "main/code_02011414.h"
 #include "main/code_0201cfa4.h"
 #include "main/code_0201d5ac.h"
 #include "main/code_0201d73c.h"
-#include "main/code_020218b4.h"
-#include "main/code_0203e6e4.h"
 #include "main/code_0205167c.h"
 #include "main/code_02056bc8.h"
 #include "main/code_0205ea50.h"
-#include "main/code_020646d4.h"
-#include "ov002/code_020d2f50.h"
-#include "ov003/code_020d18d8.h"
-#include "ov003/code_020f81fc.h"
-#include "ov003/code_02107b10.h"
-#include "ov003/code_020da4c8.h"
 #include "main/code_02012fe8.h"
-#include "ov002/code_0211ccb8.h"
 #include "main/code_02001000.h"
-#include "main/code_02041f14.h"
 #include "main/code_020096fc.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
@@ -40,51 +86,19 @@
 #include "main/code_0201c47c.h"
 #include "g3_util.h"
 #include "unk_virtuals.h"
-#include "ov003/code_02116654.h"
-#include "ov003/code_02116e04.h"
-#include "ov003/code_021018e4.h"
 #include "ov003/code_020feb94.h"
 #include "main/code_02010000.h"
 #include "gx_inlines.h"
 #include "ov002/code_020e4224.h"
-#include "ov003/code_020d00c0_ov003.h"
+
+#include "ov003/code_020ef41c.h"
+
+extern u8 data_ov003_0211da4c[];
+
+extern u8 data_ov003_0211db84[];
 
 u8 data_ov003_0211dc98[20] = {0x53, 0x6b, 0x79, 0x47, 0x61, 0x6d, 0x65, 0x53, 0x63, 0x65,
                               0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0};
-
-void CSkyCaptureContext::func_ov003_02117324() {
-    u8 *ge4dc = ((u8 *) &data_ov003_0211e4dc);
-    s32 v1;
-
-    for (v1 = 0; v1 < mUnk_204; v1++) {
-        func_0200e920((Unk0200e724Z *) ge4dc,
-                      (Unk0200e61cZ *) ((s32) func_0200e61c((CActorDataManage *) ge4dc, mUnk_208[v1].mUnk_00,
-                                                            mUnk_208[v1].mUnk_04, mUnk_208[v1].mUnk_08)));
-    }
-    mUnk_204 = 0;
-}
-
-void func_ov003_02117388(CSkyCaptureContext *a0, s32 a1, s32 a2) {
-    u32 v1 = a0->mUnk_204;
-    for (s32 v2 = 0; v2 < (s32) v1; v2++) {
-        if (a1 == a0->mUnk_208[v2].mUnk_00) {
-            return;
-        }
-    }
-    if ((u32) v1 >= 0x20) {
-        return;
-    }
-    a0->mUnk_208[v1].mUnk_00 = a1;
-    a0->mUnk_208[a0->mUnk_204].mUnk_04 = -1;
-    a0->mUnk_208[a0->mUnk_204].mUnk_08 = a2;
-    a0->mUnk_204++;
-}
-
-void CSkyCaptureContext::func_ov003_021173fc() {
-    func_0200e978((Unk0200e724Z *) &mUnk_564);
-    data_ov003_0211e228->func_ov003_020f82d4();
-    data_ov003_0211e228->func_ov003_020f8228((void *) &mUnk_564);
-}
 
 struct Unkov003_02117438Z {
     /* 00 */ u16 mUnk_00[16];
@@ -129,51 +143,6 @@ struct Unkov003_02117438U {
     /* 98 */ struct Unkov003_02117438V mUnk_98;
     /* ec */ s32 mUnk_ec;
 };
-
-void func_ov003_02117438(Unkov003_02117438Y *a0) {
-    s32 v1 __attribute__((aligned(4)));
-    u16 *v3;
-    s32 v4;
-    struct Unkov003_02117438U *v5;
-    struct Unkov003_02117438V *v6;
-    struct Unkov003_02117438W *v7;
-
-    data_ov003_0211e234->func_ov003_020d0958((CCaptureContext *) a0);
-    v1 = 0;
-    a0->mUnk_04 = v1;
-    a0->mUnk_10 = v1;
-    a0->mUnk_14 = v1;
-    struct Unkov003_02117438Z *v2 = &a0->mUnk_8c;
-    do {
-        v2->mUnk_00[v1] = 0xffff;
-        v3 = &v2->mUnk_00[v1];
-        v1++;
-        *(u16 *) ((u8 *) v3 + 0x10) = 0xffff;
-    } while (v1 < 8);
-    v4 = 0;
-    v2->mUnk_20 = v4;
-    v5 = *(*(Unkov003_02117438U ***) &data_ov003_0211e230);
-    v6 = &v5->mUnk_98;
-    v6->mUnk_48 = v4;
-    v6->mUnk_4e = v4;
-    v6->mUnk_4c = v4;
-    v6->mUnk_40 = v4;
-    v6->mUnk_44 = v4;
-    v6->mUnk_4f = v4;
-    v6->mUnk_50 = v4;
-    v6->mUnk_51 = v4;
-    v6->mUnk_52 = v4;
-    do {
-        v6->mUnk_00[v4].mUnk_00 = 0;
-        v7 = &v6->mUnk_00[v4];
-        v4++;
-        v7->mUnk_04 = 0;
-    } while (v4 < 8);
-    ((UnkVirtuals *) v5)->func_v12(0, 1);
-    v5->mUnk_ec = 0;
-    func_ov003_021176e4((Unkov003_021176e4 *) a0->mUnk_388);
-    func_ov003_021176f8((Unkov003_021176e4 *) a0->mUnk_388);
-}
 
 CSkyRatiButton::CSkyRatiButton() {}
 

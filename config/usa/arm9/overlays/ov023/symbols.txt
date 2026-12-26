@@ -20,7 +20,7 @@ _ZN13CWaterContext19func_ov023_020d0ca8Ev kind:function(arm,size=0xec) addr:0x02
 _Z19func_ov023_020d0d94P13CWaterContext kind:function(arm,size=0x4) addr:0x020d0d94
 _ZN13CWaterContext7func_v0Ev kind:function(arm,size=0x24) addr:0x020d0d98
 _ZN13CWaterContext7func_v1Ei kind:function(arm,size=0x88) addr:0x020d0dbc
-_Z19func_ov023_020d0e44iPh kind:function(arm,size=0x30) addr:0x020d0e44
+_Z19func_ov023_020d0e44iPKc kind:function(arm,size=0x30) addr:0x020d0e44
 _Z19func_ov023_020d0e74i kind:function(arm,size=0xc) addr:0x020d0e74
 _Z19func_ov023_020d0e80i kind:function(arm,size=0x1c) addr:0x020d0e80
 _Z19func_ov023_020d0e9cP18Unkov023_020d0e9cZ kind:function(arm,size=0x50) addr:0x020d0e9c
@@ -331,19 +331,19 @@ __sinit_ov023_020d8af0 kind:function(arm,size=0x5c) addr:0x020d8af0
 .p__sinit_ov023_020d8ac4 kind:data(word) addr:0x020d8b64
 .p__sinit_ov023_020d8af0 kind:data(word) addr:0x020d8b68
 _ZTI11CWaterScene kind:data(any) addr:0x020d8b80
-__FUNCTION__$5383 kind:data(any) addr:0x020d8b8c local
+data_ov023_020d8b8c kind:data(any) addr:0x020d8b8c
 _ZTS11CWaterScene kind:data(any) addr:0x020d8b9c
 data_ov023_020d8bac kind:data(any) addr:0x020d8bac
 _ZTV11CWaterScene kind:data(any) addr:0x020d8bbc
 data_ov023_020d8bc4 kind:data(any) addr:0x020d8bc4
 data_ov023_020d8bfc kind:data(any) addr:0x020d8bfc
-_ZTI13CWaterContext kind:data(any) addr:0x020d8c0c
+_ZTI13CWaterContext kind:data(any) addr:0x020d8c0c weak
 _ZTV13CWaterContext kind:data(any) addr:0x020d8c14
-_ZTS13CWaterContext kind:data(any) addr:0x020d8c24
-data_ov023_020d8c34 kind:data(any) addr:0x020d8c34
-data_ov023_020d8c3c kind:data(any) addr:0x020d8c3c
-_ZTI17CWaterColorFilter kind:data(any) addr:0x020d8c48
-_ZTS17CWaterColorFilter kind:data(any) addr:0x020d8c54
+_ZTS13CWaterContext kind:data(any) addr:0x020d8c24 weak
+@5982 kind:data(any) addr:0x020d8c34 local
+@5987 kind:data(any) addr:0x020d8c3c local
+_ZTI17CWaterColorFilter kind:data(any) addr:0x020d8c48 weak
+_ZTS17CWaterColorFilter kind:data(any) addr:0x020d8c54 weak
 _ZTV17CWaterColorFilter kind:data(any) addr:0x020d8c68
 data_ov023_020d8c70 kind:data(any) addr:0x020d8c70
 data_ov023_020d8c80 kind:data(any) addr:0x020d8c80
@@ -418,7 +418,6 @@ _ZTI14CWaterObjTitle kind:data(any) addr:0x020d93c4
 _ZTS14CWaterObjTitle kind:data(any) addr:0x020d93d0
 _ZTV14CWaterObjTitle kind:data(any) addr:0x020d93e4
 data_ov023_020d93ec kind:data(any) addr:0x020d93ec
-data_ov023_020d9444 kind:data(any) addr:0x020d9444
 data_ov023_020d9460 kind:bss addr:0x020d9460
 @5567 kind:bss addr:0x020d9464 local
 data_ov023_020d9470 kind:bss addr:0x020d9470

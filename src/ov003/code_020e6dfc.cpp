@@ -168,39 +168,4 @@ void func_ov003_020e6fc4(Unkov003_020e6f5c_14 *a0, s32 a1) {
     }
 }
 
-s32 func_ov003_020e70bc(struct Unkov003_020e7380Z a0, struct Unkov003_020e70bcY a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-
-    v1 = a0.mUnk_00[1];
-    v2 = a0.mUnk_00[0];
-    v3 = a0.mUnk_00[2] - v2;
-    v4 = a1.mUnk_04 - v1;
-    v5 = 0;
-    v6 = a0.mUnk_00[3] - v1;
-    v7 = a1.mUnk_00 - v2;
-    if ((s32) (((s64) v3 * v4 + 0x800) >> 12) - (s32) (((s64) v6 * v7 + 0x800) >> 12) <= 0) {
-        v5 = 1;
-    }
-    return v5;
-}
-
-s32 func_ov003_020e7130(struct Unkov003_020e70bcY a0, struct Unkov003_020e7380Z a1) {
-    if ((a0.mUnk_04 <= a1.mUnk_00[1]) != (a0.mUnk_04 <= a1.mUnk_00[3])) {
-        struct Unkov003_020e70bcY v1;
-
-        v1.mUnk_00 = a0.mUnk_00 - 0x100000;
-        v1.mUnk_04 = a0.mUnk_04;
-        if (func_ov003_020e70bc(a1, a0) != func_ov003_020e70bc(a1, v1)) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
 typedef s32 (*FN)(...);

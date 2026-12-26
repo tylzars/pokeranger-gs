@@ -105,13 +105,7 @@ struct Unkov002_0210d3ecD_6 {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-extern u8 data_ov028_020dd354[];
 
-u8 data_ov028_020dd354[11] = "sign_scene";
-u8 data_ov028_020dd3a0[12] = "water_scene";
-u8 data_ov028_020dd3e8[10] = "sky_scene";
-u8 data_ov028_020dd434[5] = "init";
-u8 data_ov028_020dd43c[12] = "title_scene";
 
 void CDemoSignState::func_v0(Unkov028_020d8fd8Z *param_1) {
     struct Unkov028_020d2924_5 *a1 = (Unkov028_020d2924_5 *) param_1;
@@ -137,7 +131,7 @@ void CDemoSignState::func_v0(Unkov028_020d8fd8Z *param_1) {
     mUnk_0c.func_ov028_020d79e8();
     a1->mUnk_65c = 0;
     a1->mUnk_1c8 = a1->mUnk_1c8 & ~4;
-    func_ov028_020d78e0((s32) a1->mUnk_1e0, (s8 *) data_ov028_020dd354);
+    func_ov028_020d78e0((s32) a1->mUnk_1e0, (s8 *) "sign_scene");
     mUnk_04 = 0;
     if (a1->mUnk_660 != 1) {
         return;
@@ -232,7 +226,6 @@ CDemoSignState::~CDemoSignState() {}
 
 CDemoWaterState::CDemoWaterState() {}
 
-extern u8 data_ov028_020dd3a0[];
 
 void CDemoWaterState::func_v0(Unkov028_020d8fd8Z *param_1) {
     Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
@@ -247,7 +240,7 @@ void CDemoWaterState::func_v0(Unkov028_020d8fd8Z *param_1) {
     pl0 = GX_GetVisiblePlane();
     GX_SetVisiblePlane(pl0 | 2);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 0x40;
-    func_ov028_020d78e0((s32) a1->mUnk_1e0, (s8 *) data_ov028_020dd3a0);
+    func_ov028_020d78e0((s32) a1->mUnk_1e0, (s8 *) "water_scene");
     mUnk_04 = 0;
 }
 
@@ -341,7 +334,6 @@ struct Unkov028_020da4c4_2 {
     /* 19c8 */ Unkov028_020db270 mUnk_19c8;
 };
 
-extern u8 data_ov028_020dd3e8[];
 
 void CDemoSkyState::func_v0(Unkov028_020d8fd8Z *param_1) {
     struct Unkov028_020d8e78B_2 *a1 = (Unkov028_020d8e78B_2 *) param_1;
@@ -359,7 +351,7 @@ void CDemoSkyState::func_v0(Unkov028_020d8fd8Z *param_1) {
     pl0 = GX_GetVisiblePlane();
     GX_SetVisiblePlane(pl0 | 2);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 0x20;
-    func_ov028_020d78e0((s32) a1->mUnk_1e0, (s8 *) data_ov028_020dd3e8);
+    func_ov028_020d78e0((s32) a1->mUnk_1e0, (s8 *) "sky_scene");
     mUnk_04 = 0;
 }
 
@@ -424,8 +416,6 @@ struct Unkov028_020d9020B_2 {
     /* 1e0 */ u8 mUnk_1e0[0x4];
 };
 
-extern u8 data_ov028_020dd434[];
-extern u8 data_ov028_020dd43c[];
 
 // non-matching: regs, order
 static inline s32 GetVisiblePlane_inline() {
@@ -452,8 +442,8 @@ void CDemoTitleState::func_v0(Unkov028_020d8fd8Z *param_1) {
     v1->mUnk_44 = v1->mUnk_2c = 0;
     func_ov028_020d2c7c(v1, 0, 0, 0, 0x10000);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 0x30;
-    func_ov028_020d7910((s32) a1->mUnk_1e0, (s8 *) data_ov028_020dd434);
-    func_ov028_020d78e0((s32) a1->mUnk_1e0, (s8 *) data_ov028_020dd43c);
+    func_ov028_020d7910((s32) a1->mUnk_1e0, (s8 *) "init");
+    func_ov028_020d78e0((s32) a1->mUnk_1e0, (s8 *) "title_scene");
     mUnk_04 = 0;
 }
 

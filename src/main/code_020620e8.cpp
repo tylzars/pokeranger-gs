@@ -529,7 +529,7 @@ s32 func_02062c5c(s32 a0, s32 a1, void *a2) {
     char b72[100];
     FSFile b0;
 
-    if (!ArchiveLoadFromMemory((NNSFndArchive *) (a0 + 0x4008), (u8 *) "PRS", a2)) {
+    if (!ArchiveLoadFromMemory((NNSFndArchive *) (a0 + 0x4008), "PRS", a2)) {
         return 0;
     }
     OS_SPrintf(b172, (char *) "chapterex05%d.fsz", a1 + 1);

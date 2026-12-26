@@ -5,7 +5,7 @@
 #include "code_0207cdb0.h"
 #include "string.h"
 
-u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const u8 *name, void *header) {
+u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const char *name, void *header) {
     Unk02068e38 *d;
     Unk02068e38 *e;
     u8 *f;

@@ -1,12 +1,75 @@
-#include "main/code_0200910c.h"
+#include "main/code_02008470.h"
+#include "code_02094ec4.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
 #include "main/code_02006ae4.h"
-#include "main/code_02008470.h"
-#include "registers.h"
+#include "main/code_02007794.h"
+#include "main/code_0200910c.h"
+#include "main/code_020096fc.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
+#include "code_02076ecc.h"
+#include "array_delete.h"
+#include "code_0206ab68.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200148c.h"
 #include "main/code_02009000.h"
+#include "main/code_02001000.h"
+#include "main/code_02005e20.h"
+#include "main/code_020064ac.h"
+#include "registers.h"
 #include "main/code_02062d28.h"
+
+extern u8 data_020a2120[];
+
+UnkStruct_020aa770::UnkStruct_020aa770() {
+    mUnk_28 = 0;
+    mUnk_2c = 0;
+}
+
+UnkStruct_020aa770::~UnkStruct_020aa770() {
+    func_02009094();
+}
+
+void UnkStruct_020aa770::func_02009080() {
+    if (!mUnk_28) {
+        mUnk_28 = ((struct Unk02009064 *) this);
+        mUnk_2c = ((struct Unk02009064 *) this);
+    }
+}
+
+void UnkStruct_020aa770::func_02009094() {
+    struct Unk02009064 *v1;
+    struct Unk02009064 *v2;
+
+    v1 = mUnk_28;
+    while (v1 != this) {
+        v2 = v1;
+        v1 = v1->mUnk_28;
+        if (v2) {
+            delete v2;
+        }
+    }
+    mUnk_28 = this;
+    mUnk_2c = this;
+}
+
+struct Unk02009064 *UnkStruct_020aa770::func_020090dc(s32 a1) {
+    struct Unk02009064 *v1;
+
+    for (v1 = mUnk_28; v1 != this; v1 = v1->mUnk_28) {
+        if (a1 == v1->mUnk_00) {
+            return v1;
+        }
+    }
+    return 0;
+}
 
 const struct Unk02096bac data_02096bac[8] = {{{4, 8, 0xf}},        {{5, 9, 0xf}},        {{6, 0xa, 0xf}},
                                              {{7, 0xb, 0xf}},      {{0x14, 0x18, 0x1f}}, {{0x15, 0x19, 0x1f}},

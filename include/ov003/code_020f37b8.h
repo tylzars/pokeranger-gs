@@ -80,10 +80,4 @@ void func_ov003_020f4300(UnkStruct_ov003_020ee51c *a0, s32 a1);
 void func_ov003_020f4354(UnkStruct_ov003_020ee51c *a0);
 void func_ov003_020f4404(UnkStruct_ov003_020ee51c *a0, s32 a1);
 
-struct Unkov003_020f37b8T {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-extern struct Unkov003_020f37b8T data_ov003_02122194[1];
 Unkov003_020f0b38 *func_ov003_020f3968(s32 a0, s32 a1, s32 a2, struct Unkov003_020f3968Z *a3, FN **a4, s32 a5);

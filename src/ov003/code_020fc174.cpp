@@ -53,7 +53,7 @@
 
 u8 data_ov003_0211c558[29] = "CaptureCheckReleaseState.cpp";
 
-static inline UnkStruct_020fc174 *ProcMain_inline() {
+static inline UnkStruct_020fc174 *func_ov003_020fc174_inline() {
     for (s32 i = 0; i < 4; i++) {
         UnkStruct_020fc174 *a = ((UnkStruct_020fc174 **) data_ov003_0211e230)[i];
 
@@ -70,7 +70,7 @@ s32 CCaptureCheckReleaseState::ProcMain(Unkov003_020fc174B *a1, s32 a2, CCapture
     struct Unkov003_020d1d38T *c;
 
     gGameData.func_02001d9c();
-    a = ProcMain_inline();
+    a = func_ov003_020fc174_inline();
     switch (mUnk_16) {
         case 0:
             if (a1->mUnk_08->mUnk_10 == 0) {

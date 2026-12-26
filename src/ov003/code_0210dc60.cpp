@@ -305,29 +305,3 @@ struct Unkov003_0210e2d0V {
     /* 00 */ s32 pad_00[12];
     /* 30 */ struct Unkov003_0210e2d0W mUnk_30[1];
 };
-
-void func_ov003_0210e2d0(Unkov003_0210e2d0Y *a0, Unkov003_0210e2d0X *a1) {
-    s32 v1;
-
-    a0->mUnk_10 = 0;
-    a0->mUnk_0c = 0;
-    a0->mUnk_04 = &a1->mUnk_18;
-    a0->mUnk_08 = (u8 *) data_ov003_02122cd8;
-    func_ov003_0210d99c((Unkov003_0210d99c *) a0->mUnk_04);
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
-    if (a0->mUnk_04->mUnk_890 == 0) {
-        if (!(((Unkov003_0210e2d0V *) data_020bd32c.mUnk_00)->mUnk_30[data_020bd32c.mUnk_04].mUnk_00 < 0x3e8)) {
-            a0->mUnk_20 = 0x1800;
-            v1 = 0x2800;
-        } else {
-            a0->mUnk_20 = 0x1000;
-            v1 = 0x2000;
-        }
-        a0->mUnk_24 = v1;
-        a1->mUnk_1f60 = a1->mUnk_1f60 | 0x4000;
-    } else {
-        a0->mUnk_20 = 0x1800;
-    }
-    a0->mUnk_1c = a0->mUnk_20;
-}

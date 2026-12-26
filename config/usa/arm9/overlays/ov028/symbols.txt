@@ -459,30 +459,30 @@ _ZTS9CDemoLine kind:data(any) addr:0x020dd28c weak
 _ZTI9CDemoLine kind:data(any) addr:0x020dd298 weak
 _ZTV9CDemoLine kind:data(any) addr:0x020dd2a4
 data_ov028_020dd2ac kind:data(any) addr:0x020dd2ac
-data_ov028_020dd2bc kind:data(any) addr:0x020dd2bc
+_ZTI10CDemoState kind:data(any) addr:0x020dd2bc
 _ZTI14CDemoLogoState kind:data(any) addr:0x020dd2c4
-data_ov028_020dd2d0 kind:data(any) addr:0x020dd2d0
+_ZTS10CDemoState kind:data(any) addr:0x020dd2d0
 _ZTS14CDemoLogoState kind:data(any) addr:0x020dd2e0
 _ZTV14CDemoLogoState kind:data(any) addr:0x020dd2f4
-_ZTI14CDemoSignState kind:data(any) addr:0x020dd314
-_ZTS14CDemoSignState kind:data(any) addr:0x020dd320
+_ZTI14CDemoSignState kind:data(any) addr:0x020dd314 weak
+_ZTS14CDemoSignState kind:data(any) addr:0x020dd320 weak
 _ZTV14CDemoSignState kind:data(any) addr:0x020dd334
-data_ov028_020dd354 kind:data(any) addr:0x020dd354
-_ZTI15CDemoWaterState kind:data(any) addr:0x020dd360
-_ZTS15CDemoWaterState kind:data(any) addr:0x020dd36c
+@6484 kind:data(any) addr:0x020dd354 local
+_ZTI15CDemoWaterState kind:data(any) addr:0x020dd360 weak
+_ZTS15CDemoWaterState kind:data(any) addr:0x020dd36c weak
 _ZTV15CDemoWaterState kind:data(any) addr:0x020dd380
-data_ov028_020dd3a0 kind:data(any) addr:0x020dd3a0
-_ZTI13CDemoSkyState kind:data(any) addr:0x020dd3ac
-_ZTS13CDemoSkyState kind:data(any) addr:0x020dd3b8
+@6526 kind:data(any) addr:0x020dd3a0 local
+_ZTI13CDemoSkyState kind:data(any) addr:0x020dd3ac weak
+_ZTS13CDemoSkyState kind:data(any) addr:0x020dd3b8 weak
 _ZTV13CDemoSkyState kind:data(any) addr:0x020dd3c8
-data_ov028_020dd3e8 kind:data(any) addr:0x020dd3e8
-_ZTI15CDemoTitleState kind:data(any) addr:0x020dd3f4
-_ZTS15CDemoTitleState kind:data(any) addr:0x020dd400
+@6568 kind:data(any) addr:0x020dd3e8 local
+_ZTI15CDemoTitleState kind:data(any) addr:0x020dd3f4 weak
+_ZTS15CDemoTitleState kind:data(any) addr:0x020dd400 weak
 _ZTV15CDemoTitleState kind:data(any) addr:0x020dd414
 data_ov028_020dd434 kind:data(any) addr:0x020dd434
 data_ov028_020dd43c kind:data(any) addr:0x020dd43c
-_ZTI14CDemoMenuState kind:data(any) addr:0x020dd448
-_ZTS14CDemoMenuState kind:data(any) addr:0x020dd454
+_ZTI14CDemoMenuState kind:data(any) addr:0x020dd448 weak
+_ZTS14CDemoMenuState kind:data(any) addr:0x020dd454 weak
 _ZTV14CDemoMenuState kind:data(any) addr:0x020dd468
 _ZTI19CDemoGameTitleState kind:data(any) addr:0x020dd488
 _ZTS19CDemoGameTitleState kind:data(any) addr:0x020dd494

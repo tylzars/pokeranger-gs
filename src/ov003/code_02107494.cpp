@@ -175,7 +175,3 @@ void CSkyCaptureBeforeState::func_v4() {
 }
 
 CSkyCaptureBeforeState::~CSkyCaptureBeforeState() {}
-
-CSkyCaptureAfterState::CSkyCaptureAfterState() {
-    mUnk_08 = 0;
-}

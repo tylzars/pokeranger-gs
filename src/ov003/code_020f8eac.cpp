@@ -629,5 +629,3 @@ void CCaptureBeforeState::func_v3(IDrawableListener *a1) {
         ((UnkStruct_020a29a4B *) a1)->func_v0();
     }
 }
-
-CCaptureNormalState::CCaptureNormalState() {}

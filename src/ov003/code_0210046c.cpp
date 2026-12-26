@@ -886,7 +886,7 @@ void Unkov003_02102004::func_ov003_02102004(s32 a1) {
         MIi_CpuCopy16(mUnk_08, mUnk_10, 0x20);
     } else {
         for (s32 i = 0; i < 0x10; i++) {
-            union Unk02102004Color c2, c1, out;
+            union PaletteColor c2, c1, out;
             c2.raw = mUnk_30[i].raw;
             c1.raw = mUnk_08[i].raw;
             out.bits.r = mUnk_50 * (c1.bits.r - c2.bits.r) / mUnk_54 + c2.bits.r;
@@ -913,7 +913,7 @@ void Unkov003_02102004::func_ov003_02102180(s32 a1, s32 a2, s32 a3) {
         MIi_CpuCopy16(mUnk_10, mUnk_30, 0x20);
     }
     mUnk_5c = a2;
-    mUnk_08 = (union Unk02102004Color *) (mUnk_0c + (a2 << 5));
+    mUnk_08 = (union PaletteColor *) (mUnk_0c + (a2 << 5));
     mUnk_50 = 0;
     mUnk_54 = a3;
 }

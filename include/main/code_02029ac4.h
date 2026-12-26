@@ -78,16 +78,16 @@ public:
     /* 108 */ struct Unk0202a830W *mUnk_108;
 };
 
-struct Unk02102004Rgb {
+struct PaletteColorBits {
     u16 r : 5;
     u16 g : 5;
     u16 b : 5;
     u16 a : 1;
 };
 
-union Unk02102004Color {
+union PaletteColor {
     u16 raw;
-    struct Unk02102004Rgb bits;
+    struct PaletteColorBits bits;
 };
 
 struct Unkov003_02102004 {
@@ -101,10 +101,10 @@ struct Unkov003_02102004 {
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ union Unk02102004Color *mUnk_08;
+    /* 08 */ union PaletteColor *mUnk_08;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ union Unk02102004Color mUnk_10[0x10];
-    /* 30 */ union Unk02102004Color mUnk_30[0x10];
+    /* 10 */ union PaletteColor mUnk_10[0x10];
+    /* 30 */ union PaletteColor mUnk_30[0x10];
     /* 50 */ s32 mUnk_50;
     /* 54 */ s32 mUnk_54;
     /* 58 */ s32 mUnk_58;

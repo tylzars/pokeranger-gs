@@ -22,7 +22,7 @@ class CCaptureAddBrowserState : public CCaptureState {
 public:
     CCaptureAddBrowserState();
     ~CCaptureAddBrowserState();
-    void ProcMain_inline(u8 a1) {
+    void func_ov003_020fb8a8_inline(u8 a1) {
         mUnk_04 = a1;
         mUnk_06 = 0;
     }

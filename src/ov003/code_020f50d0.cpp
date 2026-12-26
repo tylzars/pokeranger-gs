@@ -55,7 +55,7 @@ struct Unkov003_020f50d0Z {
     /* 06 */ u8 pad_06[0x6];
 };
 
-class CCaptureCommandManage *data_ov003_0211e234;
+
 
 void CCapturePokemon::func_ov003_020f50d0(s32 a1) {
     class CCaptureCommandManage *v1;

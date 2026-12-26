@@ -51,8 +51,6 @@
 #include "ov023/code_020d7ec0.h"
 #include "main/code_02006ae4.h"
 
-u8 data_ov023_020d8c34[6] = "clear";
-u8 data_ov023_020d8c3c[9] = "gameover";
 u8 data_ov023_020daf94[56];
 u8 data_ov023_020dafcc[4];
 u8 data_ov023_020dafe8[636];
@@ -85,9 +83,9 @@ void *CWaterContext::func_v1(s32 a1) {
     return 0;
 }
 
-void func_ov023_020d0e44(s32 a0, u8 *a1) {
+void func_ov023_020d0e44(s32 a0, const char *a1) {
     func_ov023_020d0e80(a0);
-    MI_CpuCopy8(a1, (void *) (a0 + 0x1b04), GetStringLength(a1));
+    MI_CpuCopy8(a1, (void *) (a0 + 0x1b04), GetStringLength((u8 *) a1));
 }
 
 s8 *func_ov023_020d0e74(s32 a0) {
@@ -100,7 +98,7 @@ void func_ov023_020d0e80(s32 a0) {
 
 void func_ov023_020d0e9c(Unkov023_020d0e9cZ *a0) {
     data_020bd504.mUnk_02 = 0;
-    func_ov023_020d0e44((s32) a0, data_ov023_020d8c34);
+    func_ov023_020d0e44((s32) a0, "clear");
     a0->mUnk_185c = 2;
     a0->mUnk_1850 = 2;
     a0->mUnk_1f0 = a0->mUnk_1f0 & ~0x40000000;
@@ -109,7 +107,7 @@ void func_ov023_020d0e9c(Unkov023_020d0e9cZ *a0) {
 
 void func_ov023_020d0eec(Unkov023_020d0eecZ *a0) {
     data_020bd504.mUnk_02 = 1;
-    func_ov023_020d0e44((s32) a0, data_ov023_020d8c3c);
+    func_ov023_020d0e44((s32) a0, "gameover");
     a0->mUnk_185c = 3;
     a0->mUnk_1850 = 2;
     a0->mUnk_1f0 = a0->mUnk_1f0 | 0x80000000;
@@ -296,7 +294,7 @@ s32 func_ov023_020d13bc(void) {
 }
 
 s32 func_ov023_020d13e8(s32 *a0) {
-    func_ov023_020d0e44((s32) &data_ov023_020d9470, (u8 *) *a0);
+    func_ov023_020d0e44((s32) &data_ov023_020d9470, (const char *) *a0);
     return 0;
 }
 
