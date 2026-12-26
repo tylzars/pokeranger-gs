@@ -2265,8 +2265,8 @@ _ZTI18CCommuCaptureScene kind:data(any) addr:0x0211c67c
 _ZTS18CCommuCaptureScene kind:data(any) addr:0x0211c688
 _ZTV18CCommuCaptureScene kind:data(any) addr:0x0211c6a0
 @7357 kind:data(any) addr:0x0211c6e4 local
-_ZTI20CCommuCaptureContext kind:data(any) addr:0x0211c6f4
-_ZTS20CCommuCaptureContext kind:data(byte[23]) addr:0x0211c700
+_ZTI20CCommuCaptureContext kind:data(any) addr:0x0211c6f4 weak
+_ZTS20CCommuCaptureContext kind:data(byte[23]) addr:0x0211c700 weak
 _ZTV20CCommuCaptureContext kind:data(any) addr:0x0211c718
 @7731 kind:data(byte[11]) addr:0x0211c778 local
 @7954 kind:data(byte[19]) addr:0x0211c784 local
@@ -2511,7 +2511,7 @@ data_ov003_0212282c kind:bss addr:0x0212282c
 data_ov003_02122854 kind:bss addr:0x02122854
 @6734 kind:bss addr:0x02122898 local
 data_ov003_021228a4 kind:bss(size=0x230) addr:0x021228a4
-@5776 kind:bss addr:0x02122ad4 local
+@7194 kind:bss addr:0x02122ad4 local
 data_ov003_02122ae0 kind:bss addr:0x02122ae0
 data_ov003_02122bf0 kind:bss addr:0x02122bf0
 @5618 kind:bss addr:0x02122ccc local

@@ -77,10 +77,10 @@
 
 CCommuCaptureCommandManage data_ov003_02122ae0;
 
-struct Unkov003_0211de04 data_ov003_0211de04;
+extern struct Unkov003_0211de04 data_ov003_0211de04;
 
 
-u8 data_ov003_0212282c[28];
+extern u8 data_ov003_0212282c[28];
 s32 _Znwm(...);
 
 void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
