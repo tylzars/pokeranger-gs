@@ -835,8 +835,14 @@ void CSkyPlayer::func_ov003_0210d338() {
     fx32 y = FX_Mul(FX_SinCosTable_[phase], mUnk_b20);
     s32 angle = FX_Atan2Idx(mUnk_b30 - mUnk_b28, mUnk_b2c - mUnk_b24) >> 4 << 1;
     func_02070dfc(&mtx, FX_SinCosTable_[angle], FX_SinCosTable_[angle + 1]);
-    pos.mUnk_00 = mUnk_b24 + (FX_Mul(mtx.mUnk_00, x) + FX_Mul(mtx.mUnk_08, y));
-    pos.mUnk_04 = mUnk_b28 + (FX_Mul(mtx.mUnk_04, x) + FX_Mul(mtx.mUnk_0c, y));
+    s32 dx = FX_Mul(mtx.mUnk_00, x);
+    dx += FX_Mul(mtx.mUnk_08, y);
+    s32 centreX = mUnk_b24;
+    s32 centreY = mUnk_b28;
+    centreX += dx;
+    pos.mUnk_00 = centreX;
+    s32 dy = FX_Mul(mtx.mUnk_04, x) + FX_Mul(mtx.mUnk_0c, y);
+    pos.mUnk_04 = centreY + dy;
     func_v10((Unk020031ac *) &pos);
 }
 
