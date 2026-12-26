@@ -149,7 +149,7 @@ public:
     s32 func_0204cf2c();
     void func_0204cfb8(s32 a1, s32 a2);
     void func_0204d550();
-    void func_0204d668(struct Unk01ff8050B **a1);
+    void func_0204d668(UnkStruct_020422a4 *a1);
     void func_0204da00();
     s32 func_0204da44();
     void func_0204daa0(s32 a1, s32 a2);
@@ -160,7 +160,7 @@ public:
     void func_0204dfac();
     void func_0204e110(s32 a1, s32 a2, s32 a3);
     void func_0204e1cc(s32 a1, s32 a2);
-    void func_0204e2d8(struct Unk01ff8050B **a1);
+    void func_0204e2d8(UnkStruct_020422a4 *a1);
     void func_0204e45c(UnkStruct_020422a4 *a1);
     virtual void func_v0(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5);
     virtual void func_v1();
@@ -182,6 +182,7 @@ public:
     s32 func_0204e0f8(s32 a1);
     void func_0204d88c(s32 a1, s32 a2, s32 a3);
     void func_0204d800(s32 a1, s32 a2, s32 a3);
+    void func_0204d45c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, void *a9);
 
     /* 004 */ UnkStruct_020422a4 *mUnk_04;
     /* 008 */ class CMenuButton *mUnk_08;
