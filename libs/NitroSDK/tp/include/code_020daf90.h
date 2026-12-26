@@ -7,7 +7,6 @@
 extern "C" {
 #endif
 
-int TP_WaitCalibratedResult(TPData *result);
 
 #ifdef __cplusplus
 }

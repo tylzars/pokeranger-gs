@@ -269,7 +269,7 @@ void CMultiPlayQuestResultScene::func_v19() {
 
 s32 func_ov026_020defc4(...);
 
-s32 _Znwm(...);
+extern "C" s32 _Znwm(...);
 
 void CMultiPlayQuestResultScene::func_v22() {
     CMultiPlayQuestResultScene *a0 = this;
@@ -701,7 +701,7 @@ void CMultiPlayQuestResultScene::func_v24() {
     func_02062474(54, 53);
 }
 
-s32 _ZN19CMultiPlayMenuScene7func_v3Ev(...);
+extern "C" s32 _ZN19CMultiPlayMenuScene7func_v3Ev(void *self);
 
 void CMultiPlayQuestResultScene::func_v3() {
     CRenderer *v1;

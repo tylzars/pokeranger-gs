@@ -199,8 +199,6 @@ void CFieldPokemon::func_v4() {
     func_ov002_020f99b4();
 }
 
-s32 func_ov002_020fa14c(...);
-s32 func_ov002_020fa138(...);
 
 void CFieldPokemon::func_v2(s32 a1) {
     CFieldCompanionState *v1 __attribute__((aligned(4)));
@@ -240,12 +238,12 @@ void CFieldPokemon::func_v2(s32 a1) {
                 ::func_ov002_020fa76c((Unk020108b8 *) this, a1);
                 break;
             case 1:
-                ::func_ov002_020fa14c(this, a1);
+                CFieldPokemon::func_ov002_020fa14c(a1);
                 break;
             case 0:
             case 6:
             default:
-                ::func_ov002_020fa138(this, a1);
+                CFieldPokemon::func_ov002_020fa138(a1);
                 break;
         }
     } else {

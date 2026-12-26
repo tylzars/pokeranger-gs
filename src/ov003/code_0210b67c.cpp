@@ -48,7 +48,7 @@ void CSkyDirectionActor::func_v2(s32 a1) {
     func_ov003_0210ba50();
 }
 
-s32 SetScaleMatrix2x2(...);
+extern "C" s32 SetScaleMatrix2x2(void *a0, s32 a1, s32 a2);
 
 static inline s32 func_ov003_0210b824_inline(CActor *a0) {
     return a0->mUnk_20.mUnk_2c;

@@ -168,7 +168,7 @@ void CWaterScene::func_v3() {
     func_ov023_020d053c();
 }
 
-s32 func_02071960(...);
+extern "C" s32 func_02071960(void *a0, s32 a1, s32 a2);
 
 void CWaterScene::func_ov023_020d053c() {
     CRenderer *v1;

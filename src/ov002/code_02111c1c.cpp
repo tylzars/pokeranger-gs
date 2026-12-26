@@ -58,7 +58,6 @@ void CCommuFieldTargetClearState::func_v0(CFieldContext *a1) {
     func_ov002_021123dc();
 }
 
-s32 func_ov002_02111fec(...);
 
 void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     CCommuContext *p1 = (CCommuContext *) a1;
@@ -138,7 +137,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             }
             break;
         case 0xb:
-            func_ov002_02111fec(this, p1);
+            ((CCommuFieldTargetClearState *) this)->CCommuFieldTargetClearState::func_v4((CFieldContext *) p1);
             (p1->func_v11(-1))->func_ov002_021005e0();
             p1->mUnk_1f18 = 1;
             p1->mUnk_1f1c = 0;

@@ -51,5 +51,4 @@ public:
 extern struct UnkS32x2 data_ov002_02128bfc;
 extern class CFieldUpper data_ov002_02129980;
 
-void func_ov002_020ebef0(CFieldActor *a, s8 *b);
 void func_ov002_0210779c(CFieldUpperNormal *a, s32 b);

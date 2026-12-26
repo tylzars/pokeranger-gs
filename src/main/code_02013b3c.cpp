@@ -1039,7 +1039,7 @@ void CLargeBmpMapLayerPlane::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-s32 MTX_Identity44_(...);
+extern "C" void MTX_Identity44_(void *a0);
 
 void CLargeBmpMapLayerPlane::func_0201582c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     s32 v1;
@@ -1192,7 +1192,7 @@ void CLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
     u16 v8;
     u8 sp4[64];
 
-    MTX_Identity44_((s32) sp4);
+    MTX_Identity44_((void *) (s32) sp4);
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_IDENTITY = 0;
     reg_G3_MTX_TRANS = 0;

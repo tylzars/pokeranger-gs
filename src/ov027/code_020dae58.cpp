@@ -82,11 +82,9 @@ CRangerNetScene::~CRangerNetScene() {}
 
 void func_02005f88(u32 a0);
 
-int func_02061e80(TPData *result);
-
-int TP_WaitCalibratedResult(TPData *result) {
+void CRangerNetScene::LoadResource() {
     func_02005f88(1);
-    return func_02061e80(result);
+    CMultiPlayMenuScene::LoadResource();
 }
 
 void CRangerNetScene::ReleaseResource() {

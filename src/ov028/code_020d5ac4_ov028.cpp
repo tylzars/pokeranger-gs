@@ -763,7 +763,7 @@ void CDemoLargeBmpMapLayerPlane::func_ov028_020d705c(s32 a1, s32 a2, s32 a3, s32
     DC_StoreRange(mUnk_6c, mUnk_c6f4);
 }
 
-s32 MTX_Identity44_(...);
+extern "C" void MTX_Identity44_(void *a0);
 
 CDemoLargeBmpMapLayerObjects::CDemoLargeBmpMapLayerObjects() : mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_16(0) {}
 

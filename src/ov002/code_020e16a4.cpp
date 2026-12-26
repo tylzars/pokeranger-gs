@@ -343,7 +343,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         s->func_v5(1, 0);
                         s->func_02010968(0);
                         s->func_02010a04(1, 0);
-                        func_ov002_020ebef0(s, mUnk_d8[i]);
+                        s->func_ov002_020ebef0((char *) mUnk_d8[i]);
                         s->mUnk_148.mUnk_8a = 3;
                         if (a1->mUnk_22b8 == 1) {
                             s->mUnk_5e0.func_v7();
@@ -530,7 +530,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     s->func_v5(1, 0);
                     s->func_02010968(0);
                     s->func_02010a04(1, 0);
-                    func_ov002_020ebef0(s, mUnk_d8[i]);
+                    s->func_ov002_020ebef0((char *) mUnk_d8[i]);
                     s->mUnk_148.mUnk_8a = 3;
                     mUnk_cc = 4;
                     if (a1->mUnk_22b8 == 1) {

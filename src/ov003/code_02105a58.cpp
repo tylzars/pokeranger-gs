@@ -519,7 +519,7 @@ struct V02106360 {
 };
 extern struct Unkov003_02106360U data_ov003_0211d980;
 
-s32 func_ov003_020edb9c(...);
+extern "C" void _ZN15CCapturePokemonC2Ev(void *self);
 
 void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
     s32 v2;
@@ -560,7 +560,7 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
     v3 = &data_ov003_02126550;
     v4 = (Unkov003_02106360T *) operator new(0x4004);
     if (v4) {
-        func_ov003_020edb9c(v4);
+        _ZN15CCapturePokemonC2Ev(v4);
         v4->mUnk_00 = &data_ov003_0211d980;
         v4->mUnk_3ff8 = 0;
         v4->mUnk_3ffc = 0;

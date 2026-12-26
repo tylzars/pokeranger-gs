@@ -140,8 +140,6 @@ void CTutorialManage::func_02012868() {
     func_02063264();
 }
 
-s32 func_02012868(...);
-
 void CTutorialManage::func_02063264() {
     CTutorialManage *self = this;
     struct Unk02063a0cB *v1;
@@ -156,7 +154,7 @@ void CTutorialManage::func_02063264() {
     if (v1 != 0) {
         func_02064558(v1);
     }
-    ::func_02012868(this);
+    CActorManage::func_02012868();
     if (self->mUnk_28 != 0) {
         delete self->mUnk_28;
         self->mUnk_28 = 0;

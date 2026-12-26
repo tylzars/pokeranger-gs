@@ -96,6 +96,8 @@
 #include "main/code_0200148c.h"
 #include "ov003/code_021198c8.h"
 
+extern "C" void _ZN15CCapturePokemonC1Ev(void *self);
+
 struct Unkov003_0211e228 *data_ov003_0211e228;
 CCaptureContext *data_ov003_0211e224;
 class CCapturePokemonManage *data_ov003_0211e22c;
@@ -203,7 +205,7 @@ void CCaptureContext::func_ov003_020d1d38() {
                 v5 = 1;
             }
             data_ov003_02122164 = (struct Unkov003_020f360cY *) func_02094f20(
-                v5, 0x3ff8, 8, (s32(*)(...)) func_ov003_020ee5d4, (s32(*)(...)) _ZN15CCapturePokemonD1Ev);
+                v5, 0x3ff8, 8, (s32(*)(...)) _ZN15CCapturePokemonC1Ev, (s32(*)(...)) _ZN15CCapturePokemonD1Ev);
             data_ov003_02122160 = v5;
             data_ov003_0211e22c->func_v3(v5);
         } else {
@@ -211,7 +213,7 @@ void CCaptureContext::func_ov003_020d1d38() {
         }
     } else {
         data_ov003_02122164 = (struct Unkov003_020f360cY *) func_02094f20(
-            1, 0x3ff8, 8, (s32(*)(...)) func_ov003_020ee5d4, (s32(*)(...)) _ZN15CCapturePokemonD1Ev);
+            1, 0x3ff8, 8, (s32(*)(...)) _ZN15CCapturePokemonC1Ev, (s32(*)(...)) _ZN15CCapturePokemonD1Ev);
         data_ov003_02122160 = 1;
         data_ov003_0211e22c->func_v3(1);
     }
@@ -1496,7 +1498,7 @@ void func_ov003_020d4230(s32 a0) {
         data_ov003_02122164 = 0;
     }
     data_ov003_02122160 = 0;
-    data_ov003_02122164 = (struct Unkov003_020f360cY *) func_02094f20(3, 0x3ff8, 8, (s32(*)(...)) func_ov003_020ee5d4,
+    data_ov003_02122164 = (struct Unkov003_020f360cY *) func_02094f20(3, 0x3ff8, 8, (s32(*)(...)) _ZN15CCapturePokemonC1Ev,
                                                                       (s32(*)(...)) _ZN15CCapturePokemonD1Ev);
     data_ov003_02122160 = 3;
     data_ov003_0211e22c->func_v3(3);

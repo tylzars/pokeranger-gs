@@ -164,8 +164,8 @@ static inline u32 func_ov000_020d11c4_inline(u32 a0) {
     return (a0 & 1) ? a0 >> 1 : (a0 >> 1) ^ 0xedb88320;
 }
 
-s32 func_ov000_020d1258(...);
-s32 func_ov000_020d1294(...);
+extern "C" s32 func_ov000_020d1258(u32 *a0, u32 a1, u32 a2);
+extern "C" s32 func_ov000_020d1294(u32 *a0, u32 a1);
 
 u32 func_ov000_020d11c4(u8 *a0, s32 a1) {
     u32 v;

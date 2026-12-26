@@ -71,5 +71,4 @@ public:
     /* 2928 */ u8 pad_2928[0x4];
 };
 
-CActor *func_0204effc(CActor *a0);
 CActorIcon *func_0204f1f8(CActorIcon *a0);

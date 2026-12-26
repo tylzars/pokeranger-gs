@@ -118,7 +118,7 @@ void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
         case 2:
             if (func_ov028_020d2b2c(a1) == 1) {
                 mUnk_04 = 9;
-            } else if (func_ov028_020dbc7c(&mUnk_0c) == 1) {
+            } else if (mUnk_0c.func_ov028_020dbc7c() == 1) {
                 mUnk_08 = 0;
                 if (a1->mUnk_660 == 4 && mUnk_0c.mUnk_28c == 1) {
                     mUnk_04 = 5;

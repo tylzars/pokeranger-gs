@@ -25,7 +25,7 @@ void func_ov004_0226c034(struct Unkov004_0226c034 *a0) {
     a0->mUnk_68 = 0;
 }
 
-s32 _ZN5CHeap7func_v0EPhi(...);
+extern "C" s32 _ZN5CHeap7func_v0EPhi(void *a0, void *a1, s32 a2);
 
 s32 func_ov004_0226c040(void *a0) {
     void *v1;
