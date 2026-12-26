@@ -240,6 +240,6 @@ s32 FinishCommandList(struct CommandListWriter *a0) {
         *a0->mNextWord++ = 0;
         a0->mNeedsZeroParam = FALSE;
     }
-    a0->mCurrent = (u8 *) a0->mNextWord;
+    a0->mCurrent = a0->mNextWord;
     return a0->mCurrent - a0->mStart;
 }

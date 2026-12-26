@@ -21,9 +21,9 @@ struct Unk0206ff10 *PopLoadCommand(struct NNSFndList *a0) {
     struct Unk0206ff10B *v3;
 
     v1 = OS_DisableInterrupts();
-    v2 = (struct Unk0206ff10 *) NNS_FndGetNextListObject((NNSFndList *) a0, 0);
+    v2 = NNS_FndGetNextListObject(a0, 0);
     if (v2) {
-        NNS_FndRemoveListObject((NNSFndList *) a0, (void *) v2);
+        NNS_FndRemoveListObject(a0, v2);
         v3 = v2->mUnk_08;
         v3->mUnk_11c = v3->mUnk_11c - 1;
     }
@@ -36,7 +36,7 @@ LoadCommand *AllocLoadCommand(void) {
     LoadCommand *command;
 
     enabled = OS_DisableInterrupts();
-    command = (LoadCommand *) NNS_FndGetNextListObject(&sFreeCommandList, 0);
+    command = NNS_FndGetNextListObject(&sFreeCommandList, 0);
     if (command != 0) {
         NNS_FndRemoveListObject(&sFreeCommandList, command);
     }

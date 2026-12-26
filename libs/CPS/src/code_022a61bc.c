@@ -74,7 +74,7 @@ void decrypt_premaster_secret(u8 *a0, u8 *a1, struct Unkov004_022a6258 *a2) {
         return;
     }
     n = a2->mModulusLength * 2 / 2 + 1;
-    p0 = (u16 *) data_ov004_022f2c90(n * 0x14);
+    p0 = data_ov004_022f2c90(n * 0x14);
     if (p0 == NULL) {
         return;
     }
@@ -204,9 +204,9 @@ void DeriveBytesAndInitKeyStreamStates(HttpsState *httpsState) {
 }
 
 void rcv_client_key_exchange(HttpsState *a0, u8 *a1) {
-    decrypt_premaster_secret((u8 *) a0->mMasterSecret, (u8 *) a1, (struct Unkov004_022a6258 *) a0->mPrivateKey);
+    decrypt_premaster_secret(a0->mMasterSecret, a1, (struct Unkov004_022a6258 *) a0->mPrivateKey);
     DeriveMasterSecret(a0);
-    AddEntryOrReplaceLongestUnused((HttpsState *) a0, 0, 0);
+    AddEntryOrReplaceLongestUnused(a0, 0, 0);
     DeriveBytesAndInitKeyStreamStates(a0);
     a0->mSetupState = 5;
 }

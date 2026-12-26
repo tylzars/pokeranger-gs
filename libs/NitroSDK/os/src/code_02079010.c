@@ -18,7 +18,7 @@ s32 func_02079010(s32 a0) {
     if (IsBootedFromMultiboot()) {
         OS_Terminate();
     }
-    CARD_LockRom((u16) OS_GetLockID());
+    CARD_LockRom(OS_GetLockID());
     OS_SetIrqMask(0x40000);
     OS_ResetRequestIrqMask(~0x40000);
     MI_StopDma(0);

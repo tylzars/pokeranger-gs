@@ -152,18 +152,18 @@ void CPS_Startup(CPSConfig *config) {
     } else {
         data_ov004_022f2cc4 = (u32(*)(void)) default_link_is_on;
     }
-    data_ov004_022f2cd4 = (u8 *) config->mLanBuf;
+    data_ov004_022f2cd4 = config->mLanBuf;
     data_ov004_022f2cd8 = config->mLanBufLen;
     data_ov004_022f2cac = 0;
     data_ov004_022f2ca4 = 0;
     data_ov004_022f2c84 = MATH_Rand32(&data_ov004_022f2ce4, 0xf88) + 0x400;
     OS_GetMacAddress(CPSMyMac);
     data_ov004_022f2c7d = 0;
-    OS_CreateThread((OSThread *) &gTcpipThread, (void (*)(void *)) tcpip, 0,
+    OS_CreateThread(&gTcpipThread, (void (*)(void *)) tcpip, 0,
                     data_ov004_022f3cc0 + sizeof(data_ov004_022f3cc0), 0x800, data_ov004_022b3040);
     OS_CreateThread(&data_ov004_022f2e24, (void (*)(void *)) scavenger, 0,
                     data_ov004_022f34c0 + sizeof(data_ov004_022f34c0), 0x800, data_ov004_022b3040);
-    OS_WakeupThreadDirect((OSThread *) &gTcpipThread);
+    OS_WakeupThreadDirect(&gTcpipThread);
     OS_WakeupThreadDirect(&data_ov004_022f2e24);
 }
 
@@ -192,7 +192,7 @@ void CPS_SetScavengerCallback(void (*callback)(void)) {
 void CPS_Cleanup(void) {
     CPS_CalmDown();
     OS_JoinThread(&data_ov004_022f2e24);
-    OS_DestroyThread((OSThread *) &gTcpipThread);
+    OS_DestroyThread(&gTcpipThread);
     data_ov004_022f2cd0 = 0;
     reset_network_vars(0);
     data_ov004_022f2cd4 = 0;
@@ -423,7 +423,7 @@ s32 receive_packet(s32 *a0) {
     OS_RestoreInterrupts(v1);
     v2 = data_ov004_022f2cd4;
     do {
-        if ((u32) (data_ov004_022f2cd8 - data_ov004_022f2cac) < 2) {
+        if ((data_ov004_022f2cd8 - data_ov004_022f2cac) < 2) {
             data_ov004_022f2cac = 0;
         }
         v3 = *(u16 *) ((u8 *) v2 + data_ov004_022f2cac);
@@ -797,7 +797,7 @@ void send_tcp(const u8 *data, u32 length, CPSSoc *socket, u32 flag, u16 urgent) 
     if (socket->mState == 0) {
         return;
     }
-    if ((void *) OSi_ThreadInfo.mCurrentThread == (void *) &gTcpipThread) {
+    if (OSi_ThreadInfo.mCurrentThread == &gTcpipThread) {
         v1 = (data_ov004_022f316c + 0x22);
     } else {
         v1 = socket->mSendBuffer.mStart + 0x22;
@@ -826,7 +826,7 @@ void send_tcp(const u8 *data, u32 length, CPSSoc *socket, u32 flag, u16 urgent) 
         ((TcpHeader *) v1)->mMssOptionLow = send_tcp_inline(data_ov004_022f2c7e + 0x2040000);
     }
     v5 = calc_checksum_do(v1 - 0xc, v2 + 0xc, 0);
-    v4 = invert_checksum((u16) calc_checksum_do(data, length, v5));
+    v4 = invert_checksum(calc_checksum_do(data, length, v5));
     ((TcpHeader *) v1)->mChecksum = send_tcp_inline(v4);
     send_ip(v1, v2, data, length, socket->mRemoteIp, 6);
     socket->mSeqNo += length;
@@ -946,7 +946,7 @@ void process_icmp_reply(IpHeader *ipHeader, IcmpHeader *icmp, u32 length) {
             continue;
         }
         if (socket->mRemoteIp !=
-            (u32) (((u16) ((ipHeader->mSourceAddressHigh >> 8) | (ipHeader->mSourceAddressHigh << 8)) << 16) |
+            (((u16) ((ipHeader->mSourceAddressHigh >> 8) | (ipHeader->mSourceAddressHigh << 8)) << 16) |
                    (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8)))) {
             continue;
         }
@@ -978,10 +978,10 @@ void reply_icmp(IpHeader *v1, IcmpHeader *v2, u32 v3);
 
 void dispatch_icmp(IpHeader *ipHeader, IcmpHeader *icmp, s32 length) {
     if (calc_checksum(icmp, length) == 0xffff) {
-        if (valid_IP((u32) (((u16) ((ipHeader->mSourceAddressHigh >> 8) | (ipHeader->mSourceAddressHigh << 8)) << 16) |
-                            (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8))),
-                     (u32) (((u16) ((ipHeader->mDestAddressHigh >> 8) | (ipHeader->mDestAddressHigh << 8)) << 16) |
-                            (u16) ((ipHeader->mDestAddressLow >> 8) | (ipHeader->mDestAddressLow << 8)))) != 0) {
+        if (valid_IP(((u16) ((ipHeader->mSourceAddressHigh >> 8) | (ipHeader->mSourceAddressHigh << 8)) << 16) |
+                            (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8)),
+                     ((u16) ((ipHeader->mDestAddressHigh >> 8) | (ipHeader->mDestAddressHigh << 8)) << 16) |
+                            (u16) ((ipHeader->mDestAddressLow >> 8) | (ipHeader->mDestAddressLow << 8))) != 0) {
             switch (icmp->mType) {
                 case 0:
                     process_icmp_reply(ipHeader, icmp, length);
@@ -1015,7 +1015,7 @@ CPSSoc *check_listener(const IpHeader *ipHeader, const TcpHeader *tcpHeader) {
         }
         if (socket->mRemoteIp != 0 &&
             socket->mRemoteIp !=
-                (u32) (((u16) ((ipHeader->mSourceAddressHigh >> 8) | (ipHeader->mSourceAddressHigh << 8)) << 16) |
+                (((u16) ((ipHeader->mSourceAddressHigh >> 8) | (ipHeader->mSourceAddressHigh << 8)) << 16) |
                        (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8)))) {
             continue;
         }
@@ -1045,7 +1045,7 @@ BOOL check_socket(const IpHeader *ipHeader, const TcpHeader *tcpHeader, const CP
     }
     if (remotePortMatches != 0) {
         if (socket->mRemoteIp ==
-            (u32) (((u16) ((ipHeader->mSourceAddressHigh >> 8) | (ipHeader->mSourceAddressHigh << 8)) << 16) |
+            (((u16) ((ipHeader->mSourceAddressHigh >> 8) | (ipHeader->mSourceAddressHigh << 8)) << 16) |
                    (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8)))) {
             matches = 1;
         }
@@ -1143,7 +1143,7 @@ void tcp_send_rst(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length, u16 urge
         return;
     }
     socket->mSeqNo = 0;
-    socket->mAckNo = length + (u32) (((u16) ((tcpHeader->mSeqNoHigh >> 8) | (tcpHeader->mSeqNoHigh << 8)) << 16) |
+    socket->mAckNo = length + (((u16) ((tcpHeader->mSeqNoHigh >> 8) | (tcpHeader->mSeqNoHigh << 8)) << 16) |
                                      (u16) ((tcpHeader->mSeqNoLow >> 8) | (tcpHeader->mSeqNoLow << 8)));
     if ((tcpHeader->mFlags & (SEGMENT_FLAG_FIN | SEGMENT_FLAG_SYN)) != 0) {
         socket->mAckNo++;
@@ -1159,7 +1159,7 @@ void dt_syn_listen(IpHeader *ipHeader, TcpHeader *tcpHeader, CPSSoc *socket) {
     socket->mRemotePort = (tcpHeader->mSourcePort >> 8) | (tcpHeader->mSourcePort << 8);
     socket->mRemoteIp = ((u16) ((ipHeader->mSourceAddressHigh >> 8) | (ipHeader->mSourceAddressHigh << 8)) << 16) |
                         (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8));
-    socket->mAckNo = (u32) (((u16) ((tcpHeader->mSeqNoHigh >> 8) | (tcpHeader->mSeqNoHigh << 8)) << 16) |
+    socket->mAckNo = (((u16) ((tcpHeader->mSeqNoHigh >> 8) | (tcpHeader->mSeqNoHigh << 8)) << 16) |
                             (u16) ((tcpHeader->mSeqNoLow >> 8) | (tcpHeader->mSeqNoLow << 8))) +
                      1;
     parse_mss(tcpHeader, socket);
@@ -1193,10 +1193,10 @@ CPSSoc *check_listener(const IpHeader *ipHeader, const TcpHeader *tcpHeader);
 void dt_syn(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length) {
     CPSSoc *socket;
 
-    if (valid_IP((u32) (((u16) ((ipHeader->mSourceAddressHigh >> 8) | (ipHeader->mSourceAddressHigh << 8)) << 16) |
-                        (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8))),
-                 (u32) (((u16) ((ipHeader->mDestAddressHigh >> 8) | (ipHeader->mDestAddressHigh << 8)) << 16) |
-                        (u16) ((ipHeader->mDestAddressLow >> 8) | (ipHeader->mDestAddressLow << 8)))) != 0) {
+    if (valid_IP(((u16) ((ipHeader->mSourceAddressHigh >> 8) | (ipHeader->mSourceAddressHigh << 8)) << 16) |
+                        (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8)),
+                 ((u16) ((ipHeader->mDestAddressHigh >> 8) | (ipHeader->mDestAddressHigh << 8)) << 16) |
+                        (u16) ((ipHeader->mDestAddressLow >> 8) | (ipHeader->mDestAddressLow << 8))) != 0) {
         if (find_specific_socket(ipHeader, tcpHeader, length) == FALSE) {
             socket = check_listener(ipHeader, tcpHeader);
             if (socket != NULL) {
@@ -1597,9 +1597,9 @@ void reg_arpcache(u8 *a0, u32 a1, u32 a2);
 void dispatch_ip(IpHeader *a0, u32 a1) {
     u32 b0;
 
-    if ((u32) (((u16) ((a0->mDestAddressHigh >> 8) | (a0->mDestAddressHigh << 8)) << 16) |
+    if ((((u16) ((a0->mDestAddressHigh >> 8) | (a0->mDestAddressHigh << 8)) << 16) |
                (u16) ((a0->mDestAddressLow >> 8) | (a0->mDestAddressLow << 8))) !=
-        (u32) (((u16) ((a0->mSourceAddressHigh >> 8) | (a0->mSourceAddressHigh << 8)) << 16) |
+        (((u16) ((a0->mSourceAddressHigh >> 8) | (a0->mSourceAddressHigh << 8)) << 16) |
                (u16) ((a0->mSourceAddressLow >> 8) | (a0->mSourceAddressLow << 8)))) {
         if (ip_isme(((u16) ((a0->mDestAddressHigh >> 8) | (a0->mDestAddressHigh << 8)) << 16) |
                     (u16) ((a0->mDestAddressLow >> 8) | (a0->mDestAddressLow << 8))) == 0) {
@@ -1611,7 +1611,7 @@ void dispatch_ip(IpHeader *a0, u32 a1) {
         if (calc_checksum(a0, (a0->mVersionIhl & 0xf) << 2) != 0xffff) {
             return;
         }
-        if (CPSMyIp == (u32) (((u16) ((a0->mDestAddressHigh >> 8) | (a0->mDestAddressHigh << 8)) << 16) |
+        if (CPSMyIp == (((u16) ((a0->mDestAddressHigh >> 8) | (a0->mDestAddressHigh << 8)) << 16) |
                               (u16) ((a0->mDestAddressLow >> 8) | (a0->mDestAddressLow << 8)))) {
             reg_arpcache((u8 *) a0 - 8,
                          ((u16) ((a0->mSourceAddressHigh >> 8) | (a0->mSourceAddressHigh << 8)) << 16) |
@@ -1865,7 +1865,7 @@ void CPS_TcpClose(void) {
     CPSSoc *v1;
     s32 v2;
 
-    v1 = (CPSSoc *) OSi_ThreadInfo.mCurrentThread->mSpecific[0];
+    v1 = OSi_ThreadInfo.mCurrentThread->mSpecific[0];
     if (!v1) {
         return;
     }
@@ -2049,7 +2049,7 @@ s32 CPSi_TcpWrite2Raw(const u8 *a0, u32 a1, const u8 *a2, s32 a3, CPSSoc *a4) {
         } while (data_ov004_022f2cc4() != 0 && a4->mState == 4 && a4->mSeqNo != a4->mRemoteAckNo &&
                  (s32) ((u32) (OS_GetTick() >> 16) - v5) < 0xf && (v6 == FALSE || a4->mRemoteWin == 0));
         v4 = a4->mRemoteAckNo - v2;
-        if (v4 > (u32) (a4->mSeqNo - v2)) {
+        if (v4 > (a4->mSeqNo - v2)) {
             v4 = 0;
         }
         v1 += v4;
@@ -2102,18 +2102,18 @@ s32 CPSi_SocWrite2(const u8 *v2, s32 v3, const u8 *v4, s32 v5) {
         v7 = v6->mState;
         if (v7 == 10) {
             if (v3 != 0) {
-                send_udp((void *) v2, v3, (CPSSoc *) v6);
+                send_udp(v2, v3, v6);
             }
             if (v5 != 0) {
-                send_udp((void *) v4, v5, (CPSSoc *) v6);
+                send_udp(v4, v5, v6);
             }
             v1 = v3 + v5;
         } else if (v7 == 11) {
             if (v3 != 0) {
-                send_ping((void *) v2, v3, v6);
+                send_ping(v2, v3, v6);
             }
             if (v5 != 0) {
-                send_ping((void *) v4, v5, v6);
+                send_ping(v4, v5, v6);
             }
             v1 = v3 + v5;
         } else if (v6->mUseHttps != 0) {
@@ -2720,7 +2720,7 @@ static inline u16 func_ov004_022a4b40_read16(const u8 *p) {
 }
 
 static inline u32 func_ov004_022a4b40_read32(const u8 *p) {
-    return (u32) (func_ov004_022a4b40_read16(p) << 16) | func_ov004_022a4b40_read16(p + 2);
+    return (func_ov004_022a4b40_read16(p) << 16) | func_ov004_022a4b40_read16(p + 2);
 }
 
 s32 resolve_common(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
@@ -2799,7 +2799,7 @@ s32 resolve_common(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
                             const u8 *hi = q + 6;
                             const u8 *lo = q + 8;
 
-                            state = (u32) (func_ov004_022a4b40_read16(hi + size) << 16) |
+                            state = (func_ov004_022a4b40_read16(hi + size) << 16) |
                                     func_ov004_022a4b40_read16(lo + size);
                         } else if (size > a4) {
                             state = 2;

@@ -28,7 +28,7 @@ BOOL func_020812e8(struct Unk020812e8B *a0, struct Unk020812e8B *a1) {
     struct Unk020812e8 *s;
 
     n = a0->mUnk_04;
-    if ((u32) n > a1->mUnk_08) {
+    if (n > a1->mUnk_08) {
         return FALSE;
     }
     a1->mUnk_04 = n;
@@ -49,7 +49,7 @@ s32 func_02081344(struct Unk02081344 *a0, s32 a1, s32 a2, s32 a3) {
     u8 b20[4];
     u8 b16[4];
 
-    func_02081508(&b32, &b28, &b24, (s32 *) b20, (s32 *) b16, a0, a1, a2);
+    func_02081508(&b32, &b28, &b24, b20, b16, a0, a1, a2);
     return func_020815d0(b32, b28, b24);
 }
 
@@ -150,11 +150,11 @@ s32 func_02081460(struct Unk02081460 *a0, s32 a1, void *a2, s32 a3, s32 a4, void
     a0->mUnk_28 = b4.mUnk_20;
     a0->mUnk_38 = a1;
     a0->mUnk_3c = v1;
-    return func_02081844(a0, (struct Unk02081844 *) a2, a3, a4, (struct Unk02081844V *) a5);
+    return func_02081844(a0, a2, a3, a4, a5);
 }
 
 void func_020814fc(struct Unk02082174 *a0, void *a1) {
-    func_02082174(a0, (struct Unk02082174B *) a1);
+    func_02082174(a0, a1);
 }
 
 // non-matching: size

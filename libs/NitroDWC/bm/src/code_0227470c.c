@@ -275,7 +275,7 @@ s32 DWC_BM_Init(void *work) {
     u16 crc;
     s32 valid[4];
 
-    pages = (struct NvramPages *) work;
+    pages = work;
     MI_CpuFill8(pages, 0, 0x700);
     if (ReadNvramEntriesOffset((struct Unkov004_02274e38 *) pages) == 0) {
         return -0x2711;

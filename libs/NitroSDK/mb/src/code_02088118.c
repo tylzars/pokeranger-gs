@@ -106,7 +106,7 @@ void MBi_ReloadCache(struct Unk020882b0 *a0) {
 
     v1 = a0->mUnk_14;
     v2 = a0->mUnk_10;
-    v3 = (struct Unk0207cc78 *) FS_FindArchive((const u8 *) v1->mUnk_10, v1->mUnk_14);
+    v3 = (struct Unk0207cc78 *) FS_FindArchive(v1->mUnk_10, v1->mUnk_14);
     v4 = sp4;
     if (!v3) {
         v3 = v1->mUnk_18;

@@ -101,7 +101,7 @@ void FindExceptionRecordForAddress(u32 a0, struct Unk020954ac *a1) {
         return;
     }
     if ((p->mSizeFlags & 1) != 0) {
-        v1->mFrameHeader = (u8 *) &p->mData;
+        v1->mFrameHeader = &p->mData;
     } else {
         v1->mFrameHeader = (u8 *) p->mData;
     }
@@ -110,12 +110,12 @@ void FindExceptionRecordForAddress(u32 a0, struct Unk020954ac *a1) {
     q = SkipExceptionRecordHeader(v1->mFrameHeader);
     d = 0;
     for (;;) {
-        q = ReadUnsignedVariableLengthValue(q, (u32 *) &e0);
+        q = ReadUnsignedVariableLengthValue(q, &e0);
         if (e0 == 0) {
             return;
         }
-        q = ReadUnsignedVariableLengthValue(q, (u32 *) &e1);
-        q = ReadUnsignedVariableLengthValue(q, (u32 *) &e2);
+        q = ReadUnsignedVariableLengthValue(q, &e1);
+        q = ReadUnsignedVariableLengthValue(q, &e2);
         f = d + e0;
         if (c < f) {
             return;
@@ -125,5 +125,5 @@ void FindExceptionRecordForAddress(u32 a0, struct Unk020954ac *a1) {
             break;
         }
     }
-    v1->mAction = (void *) ((u8 *) v1->mFrameHeader + e2);
+    v1->mAction = v1->mFrameHeader + e2;
 }

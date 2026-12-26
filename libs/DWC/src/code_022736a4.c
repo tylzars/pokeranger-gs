@@ -66,7 +66,7 @@ s32 ParseServerDate(char *a0) {
         a0[19] != ':' || a0[22] != ':' || a0[25] != ' ') {
         goto fail;
     }
-    if ((RTCResult) GetDateAndTime(&v3, &v2) != 0) {
+    if (GetDateAndTime(&v3, &v2) != 0) {
         goto fail;
     }
     v4 = RTC_ConvertDateTimeToSecond(&v3, &v2);
@@ -94,7 +94,7 @@ s32 ParseServerDate(char *a0) {
             break;
         }
     }
-    if ((u32) v3.month > 12) {
+    if (v3.month > 12) {
         goto fail;
     }
     gLibErrorCode = 0;
@@ -181,7 +181,7 @@ s32 StartSvcLocRequest(const char *a0, void *a1) {
         return 0;
     }
     if (GetWiFiInfoAndFillAuthPostData(&v2) == 0 ||
-        AddAuthPostItems((struct Unkov004_022708c4 *) &gSvcLocWork->mHttp, (struct Unkov004_022705fcB *) &v2, 0) == 0) {
+        AddAuthPostItems((struct Unkov004_022708c4 *) &gSvcLocWork->mHttp, &v2, 0) == 0) {
         ReleaseHttp(&gSvcLocWork->mHttp);
         DWCi_SetError(9, 0xffffa1dc);
         return 0;
@@ -261,7 +261,7 @@ s32 ParseSvcLocResponse(void) {
         return 0;
     }
     v4 = StrtolBase10(v3);
-    if ((*(s32 *) &gLibErrorCode) == 0x22) {
+    if ((gLibErrorCode) == 0x22) {
         DWCi_SetError(0x10, 0xffff9df3);
         return 0;
     }
@@ -269,12 +269,12 @@ s32 ParseSvcLocResponse(void) {
         DWCi_SetError(0x10, 0xffff9e58 - v4);
         return 0;
     }
-    if (DWC_Http_GetBase64DecodedResult(&v1->mHttp, (const char *) "returncd", (char *) &sp0, 4) <= 0) {
+    if (DWC_Http_GetBase64DecodedResult(&v1->mHttp, (const char *) "returncd", &sp0, 4) <= 0) {
         DWCi_SetError(0x10, 0xffff9df3);
         return 0;
     }
     v5 = StrtolBase10(&sp0);
-    if ((*(s32 *) &gLibErrorCode) == 0x22) {
+    if ((gLibErrorCode) == 0x22) {
         DWCi_SetError(0x10, 0xffff9df3);
         return 0;
     }
@@ -283,10 +283,10 @@ s32 ParseSvcLocResponse(void) {
         return 0;
     }
     if (DWC_Http_GetBase64DecodedResult(&v1->mHttp, (const char *) "svchost",
-                                        (char *) ((u8 *) gSvcLocWork->mResult + 4), 0x40) < 0 ||
+                                        (u8 *) gSvcLocWork->mResult + 4, 0x40) < 0 ||
         DWC_Http_GetBase64DecodedResult(&v1->mHttp, (const char *) "servicetoken",
-                                        (char *) gSvcLocWork->mResult->mServiceToken, 0x12c) < 0 ||
-        DWC_Http_GetBase64DecodedResult(&v1->mHttp, (const char *) "statusdata", (char *) &sp0, 1) < 0) {
+                                        gSvcLocWork->mResult->mServiceToken, 0x12c) < 0 ||
+        DWC_Http_GetBase64DecodedResult(&v1->mHttp, (const char *) "statusdata", &sp0, 1) < 0) {
         DWCi_SetError(0x10, 0xffff9df3);
         return 0;
     }

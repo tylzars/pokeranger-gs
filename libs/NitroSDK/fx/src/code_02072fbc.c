@@ -58,13 +58,13 @@ void GX_Init(void) {
     reg_GX_DISPSTAT = 0;
     reg_GX_DISPCNT = 0;
     if (GXi_DmaId != -1) {
-        MI_DmaFill32(GXi_DmaId, (void *) &reg_G2_BG0CNT, 0, 0x60);
+        MI_DmaFill32(GXi_DmaId, &reg_G2_BG0CNT, 0, 0x60);
         reg_GX_MASTER_BRIGHT = 0;
-        MI_DmaFill32(GXi_DmaId, (void *) &reg_GXS_DB_DISPCNT, 0, 0x70);
+        MI_DmaFill32(GXi_DmaId, &reg_GXS_DB_DISPCNT, 0, 0x70);
     } else {
-        MIi_CpuClear32(0, (void *) &reg_G2_BG0CNT, 0x60);
+        MIi_CpuClear32(0, &reg_G2_BG0CNT, 0x60);
         reg_GX_MASTER_BRIGHT = 0;
-        MIi_CpuClear32(0, (void *) &reg_GXS_DB_DISPCNT, 0x70);
+        MIi_CpuClear32(0, &reg_GXS_DB_DISPCNT, 0x70);
     }
     reg_G2_BG2PA = 0x100;
     reg_G2_BG2PD = 0x100;
@@ -125,7 +125,7 @@ void GX_DispOn(void) {
 void GX_SetGraphicsMode(u32 dispMode, u32 bgMode, u32 bg0As) {
     u16 isDispOn = gDispOn;
     u32 cur = reg_GX_DISPCNT;
-    gSavedDispMode = (u16) dispMode;
+    gSavedDispMode = dispMode;
     if (isDispOn == 0) {
         dispMode = 0;
     }

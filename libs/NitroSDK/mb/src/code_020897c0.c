@@ -188,7 +188,7 @@ void MBi_SendFixedBeacon(u32 a0, u16 a1, u8 a2) {
     } else {
         data_020c9a60.mUnk_24 = 4;
     }
-    WM_SetGameInfo(0, &gGameInfoBlock, sizeof(gGameInfoBlock), a0, a1, (u8) (a2 | 3));
+    WM_SetGameInfo(0, &gGameInfoBlock, sizeof(gGameInfoBlock), a0, a1, a2 | 3);
 }
 
 void MBi_InitSendVolatBeacon(void) {
@@ -242,7 +242,7 @@ void MBi_SendVolatBeacon(u32 a0, u16 a1, u8 a2) {
     if (data_020c9a60.mUnk_1c->mBroadcastedPlayerFlag == data_020c9a60.mUnk_1c->mNowPlayerFlag) {
         data_020c9a60.mUnk_24 = 1;
     }
-    WM_SetGameInfo(NULL, &gGameInfoBlock, sizeof(gGameInfoBlock), a0, a1, (u8) (a2 | 3));
+    WM_SetGameInfo(NULL, &gGameInfoBlock, sizeof(gGameInfoBlock), a0, a1, a2 | 3);
     if (data_020c9a60.mUnk_10 == 1 && data_020c9a60.mUnk_14 != NULL) {
         data_020c9a60.mUnk_14(data_020c9a60.mUnk_1c->mGgid);
     }

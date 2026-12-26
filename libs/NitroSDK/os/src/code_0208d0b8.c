@@ -287,7 +287,7 @@ int OS_VSNPrintf(char *v1, size_t v2, const char *v3, char *v4) {
         } else {
             if (v8 & 0x100) {
                 v4 += 4;
-                v18 = *(s8 *) (v4 - 4);
+                v18 = *(v4 - 4);
             } else if (v8 & 0x40) {
                 v4 += 4;
                 v18 = *(s16 *) (v4 - 4);

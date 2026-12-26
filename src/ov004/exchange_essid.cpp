@@ -892,7 +892,7 @@ s32 InitExchangeWiFi(s32 entryCount) {
     }
     gAlignedBuffer = (u8 *) (u32) (((u64) (u32) gAllocatedBuffer + 0x1f) & ~0x1f);
     bufferSize = entriesSize + 0x2490;
-    gRawEntries = (WMBssDesc *) (u32) (((u64) ((u32) gAlignedBuffer + bufferSize) + 0x1f) & ~0x1f);
+    gRawEntries = (WMBssDesc *) (u32) (((u64) (gAlignedBuffer + bufferSize) + 0x1f) & ~0x1f);
     if (InitExchangeWcm(EnqueueEventEx, gAlignedBuffer, bufferSize) == FALSE) {
         return -2;
     }

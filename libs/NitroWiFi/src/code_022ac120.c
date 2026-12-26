@@ -88,11 +88,11 @@ void WCMi_EntryApList(WMBssDesc *bssDesc, u16 linkLevel) {
     WCMWork *work;
     WCMApList *entry;
 
-    work = (WCMWork *) WCMi_GetSystemWork();
+    work = WCMi_GetSystemWork();
     if (work != NULL && work->mApListLock == 0 && bssDesc->mGameInfoLength == 0) {
         entry = WcmSearchApList(bssDesc->mBssid);
         if (entry == NULL) {
-            entry = (WCMApList *) WcmAllocApList();
+            entry = WcmAllocApList();
         }
         if (entry == NULL && work->mNbdMode == 1) {
             entry = WcmGetOldestApList();

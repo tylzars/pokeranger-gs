@@ -102,7 +102,7 @@ void func_ov027_020d03ac(struct Unkov027_020d03ac *a0) {
             v1 = func_ov027_020d0d4c();
             if (a0->mUnk_36 < 8 || a0->mUnk_3c != v1) {
                 if (data_ov027_020eac80.mUnk_00 != 0) {
-                    data_ov027_020eac80.mUnk_00((const char *) data_ov027_020ea988, a0->mUnk_3c, v1);
+                    data_ov027_020eac80.mUnk_00(data_ov027_020ea988, a0->mUnk_3c, v1);
                 }
                 break;
             }

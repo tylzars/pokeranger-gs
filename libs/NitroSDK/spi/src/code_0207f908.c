@@ -25,7 +25,7 @@ BOOL PMi_Lock(void) {
 }
 
 void func_0207f928(void) {
-    vu32 *l = (vu32 *) &gPowerCommand.lock;
+    vu32 *l = &gPowerCommand.lock;
 
     if (gPowerCommand.lock == 0) {
         return;
@@ -38,7 +38,7 @@ void func_0207f928(void) {
 }
 
 void func_0207f968(void) {
-    vu32 *l = (vu32 *) &gPowerCommand.lock;
+    vu32 *l = &gPowerCommand.lock;
 
     if (gPowerCommand.lock == 0) {
         return;
@@ -51,7 +51,7 @@ void func_0207f968(void) {
 }
 
 void func_0207f9b8(void) {
-    vu32 *l = (vu32 *) &gPowerCommand.lock;
+    vu32 *l = &gPowerCommand.lock;
 
     if (gPowerCommand.lock == 0) {
         return;
@@ -202,7 +202,7 @@ int func_0207fcc8(u32 a0, u32 a1, u16 *a2, void (*a3)(u32, u32 *), u32 *a4) {
         return 1;
     }
     gPowerCommand.cb = (void (*)(u32, void *)) a3;
-    gPowerCommand.cbArg = ((s32 *) a4);
+    gPowerCommand.cbArg = a4;
     gPowerCommand.resultPtr = a2;
     PMi_SendPxiData((a0 & 0xff) | 0x6100 | 0x2000000);
     PMi_SendPxiData(0x1010000 | (u16) a1);
@@ -214,7 +214,7 @@ int func_0207fd4c(u32 a0, u32 a1, u16 *a2) {
     s32 v1;
     s32 b4;
 
-    v1 = func_0207fcc8(a0, a1, a2, (void (*)(u32, u32 *))((s32(*)(...)) PMi_DummyCallback), (u32 *) &b4);
+    v1 = func_0207fcc8(a0, a1, a2, (void (*)(u32, u32 *))((s32(*)(...)) PMi_DummyCallback), &b4);
     if (v1 != 0) {
         return v1;
     }
@@ -308,7 +308,7 @@ s32 func_0207fee4(s32 (*a0)(...), s32 *a1) {
     data_020a9b1c[0] = (s32(*)(...)) func_0207f9b8;
     func_02080774();
     data_020a9b1c[0] = v1;
-    return func_0207fcc8(0xe, 0, 0, (void (*)(u32, u32 *)) a0, (u32 *) a1);
+    return func_0207fcc8(0xe, 0, 0, (void (*)(u32, u32 *)) a0, a1);
 }
 
 s32 func_0207ff38(void) {
@@ -561,7 +561,7 @@ u32 PM_GetLEDPattern(u32 *a0) {
     s32 v1;
     u16 b0;
     s32 *v2;
-    v2 = (s32 *) a0;
+    v2 = a0;
 
     v1 = func_0207fd4c(0xf, 6, &b0);
     if (v1 != 0) {

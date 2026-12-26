@@ -259,7 +259,7 @@ void DWCi_Netcheck_Thread(void *a0) {
                         DWCi_Netcheck_SetError(2);
                         goto end;
                     }
-                    data_ov004_022ef388.mNetcheck->mBody302 = (char *) v4(body302Tag, strlen(s) + 1);
+                    data_ov004_022ef388.mNetcheck->mBody302 = v4(body302Tag, strlen(s) + 1);
                     if (data_ov004_022ef388.mNetcheck->mBody302 == NULL) {
                         ReleaseHttp(data_ov004_022ef388.mHttp);
                         DWCi_Netcheck_SetError(4);
@@ -321,7 +321,7 @@ void DWCi_Netcheck_Thread(void *a0) {
             break;
         }
         if (GetWiFiInfoAndFillAuthPostData(&b2) == 0 ||
-            AddAuthPostItems((struct Unkov004_022708c4 *) data_ov004_022ef388.mHttp, (struct Unkov004_022705fcB *) &b2,
+            AddAuthPostItems((struct Unkov004_022708c4 *) data_ov004_022ef388.mHttp, &b2,
                              1) == 0) {
             ReleaseHttp(data_ov004_022ef388.mHttp);
             DWCi_Netcheck_SetError(8);
@@ -417,20 +417,20 @@ void DWCi_Netcheck_Thread(void *a0) {
             break;
         }
         v11 = DWC_Http_GetBase64DecodedResult(data_ov004_022ef388.mHttp, "wait", 0, 0);
-        v1 = (char *) v4(urlTag, v9 + 1);
+        v1 = v4(urlTag, v9 + 1);
         if (v1 == NULL) {
             ReleaseHttp(data_ov004_022ef388.mHttp);
             DWCi_Netcheck_SetError(4);
             break;
         }
-        v2 = (char *) v4(dataTag, v10 + 1);
+        v2 = v4(dataTag, v10 + 1);
         if (v2 == NULL) {
             ReleaseHttp(data_ov004_022ef388.mHttp);
             DWCi_Netcheck_SetError(4);
             break;
         }
         if (v11 > 0) {
-            v3 = (char *) v4(waitTag, v11 + 1);
+            v3 = v4(waitTag, v11 + 1);
             if (v3 == NULL) {
                 ReleaseHttp(data_ov004_022ef388.mHttp);
                 DWCi_Netcheck_SetError(4);
@@ -512,7 +512,7 @@ void DWCi_Netcheck_Thread(void *a0) {
             DWCi_Netcheck_SetError(2);
             break;
         }
-        data_ov004_022ef388.mNetcheck->mBodyWayport = (char *) v4(wayportTag, strlen(s2) + 1);
+        data_ov004_022ef388.mNetcheck->mBodyWayport = v4(wayportTag, strlen(s2) + 1);
         if (data_ov004_022ef388.mNetcheck->mBodyWayport == NULL) {
             ReleaseHttp(data_ov004_022ef388.mHttp);
             DWCi_Netcheck_SetError(4);

@@ -84,7 +84,7 @@ s32 DWC_AC_Create(struct DWCACConfig *config) {
     struct DWCACConfig *v3;
     s32 v4;
 
-    data_ov004_022ef340.mUnk_0c = (struct Unkov004_0226c210B *) config->mAlloc(1, 0x24);
+    data_ov004_022ef340.mUnk_0c = config->mAlloc(1, 0x24);
     MIi_CpuClear32(0, data_ov004_022ef340.mUnk_0c, 0x24);
     v1 = (ACHOLD *) data_ov004_022ef340.mUnk_0c;
     v1->mAlloc = config->mAlloc;

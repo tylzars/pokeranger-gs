@@ -450,7 +450,7 @@ s32 DWCi_Auth_Prepare_FirstPost(struct Http *a0, char *a1, u16 *a2) {
                          (struct Unkov004_02274288 *) &data_ov004_022ef364.mWiFiInfo) == 0) {
         return 5;
     }
-    if (AddAuthPostItems((struct Unkov004_022708c4 *) a0, (struct Unkov004_022705fcB *) &b0, data_ov004_022ef38c) ==
+    if (AddAuthPostItems((struct Unkov004_022708c4 *) a0, &b0, data_ov004_022ef38c) ==
         0) {
         return 8;
     }

@@ -71,9 +71,9 @@ s32 SetSocketSsl(s32 socketHandle, struct HttpsState *httpsState) {
     if (v2 == 0) {
         return -0x1c;
     }
-    v3 = (enum func_022a02d8_inline_enum) 0;
+    v3 = 0;
     if (v4 && (v4->mStatusFlags & 1) != 0) {
-        v3 = (enum func_022a02d8_inline_enum) 1;
+        v3 = 1;
     }
     if (v3 == 0) {
         return -0x27;

@@ -113,7 +113,7 @@ s32 DWCi_AC_CheckFreespot(s32 a0) {
     s32 v1;
 
     v1 = (u32) (((struct Unkov004_0226da84Z *) DWCi_AC_GetMemPtr(0x10))->mUnk_d0c << 0x1c) >> 0x1c;
-    if ((v1 == 0 || v1 == 6) && strncmp(a0 + 0xc, (u8 *) data_ov004_022acb38, 8) == 0) {
+    if ((v1 == 0 || v1 == 6) && strncmp(a0 + 0xc, data_ov004_022acb38, 8) == 0) {
         return 8;
     }
     return 0;

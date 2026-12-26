@@ -149,7 +149,7 @@ void MBi_CommParentRecvData(void *header) {
     for (i = 1; i <= 15; i++) {
         p = (u16 *) WM_ReadMPData(header, i);
         if (p != 0 && *p != 0xffff && *p != 0) {
-            MBi_CommParentRecvDataPerChild((u8 *) p, i);
+            MBi_CommParentRecvDataPerChild(p, i);
         }
     }
 }

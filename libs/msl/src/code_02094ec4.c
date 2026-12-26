@@ -10,7 +10,7 @@
 
 void DestructElementsDownTo(void *a0, u8 *a1, s32 a2, s32 (*a3)(...)) {
     try {
-        while (a1 > (u8 *) a0) {
+        while (a1 > a0) {
             a1 -= a2;
             a3(a1);
         }

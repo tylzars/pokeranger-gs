@@ -22,12 +22,12 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
     while (TRUE) {
         p = b->mAction;
         if (p == NULL) {
-            FindExceptionRecordForAddress(RestoreFrameRegistersFromStack((ThrowState *) a, (UnwindInfo *) b, p),
+            FindExceptionRecordForAddress(RestoreFrameRegistersFromStack(a, b, p),
                                           (struct Unk020954ac *) b);
             if (b->mFrameHeader == NULL) {
                 CallTerminateHandler();
             }
-            ParseExceptionFrameRecord((ThrowState *) a, (UnwindInfo *) b);
+            ParseExceptionFrameRecord(a, b);
             p = b->mAction;
             if (p == NULL) {
                 continue;
@@ -57,7 +57,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
                 f = RunUnwindActions_inline(s);
                 p = s + 4;
-                if ((e ? (u8) a->mFrame.mRegisters[b0] : *(u8 *) (a->mFramePointer + b0)) != 0) {
+                if ((e ? (u8) a->mFrame.mRegisters[b0] : *(a->mFramePointer + b0)) != 0) {
                     ((void (*)(void *, s32)) f)(a->mFramePointer + b1, -1);
                 }
                 b->mAction = p;
@@ -69,7 +69,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s = ReadSignedVariableLengthValue(p + 1, &b0);
                 f = RunUnwindActions_inline(s);
                 p = s + 4;
-                ((void (*)(void *, s32)) f)(e ? (void *) a->mFrame.mRegisters[b0] : *(void **) (a->mFramePointer + b0),
+                ((void (*)(void *, s32)) f)(e ? a->mFrame.mRegisters[b0] : *(void **) (a->mFramePointer + b0),
                                             -1);
                 b->mAction = p;
                 break;
@@ -97,7 +97,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
                 f = RunUnwindActions_inline(s);
                 p = s + 4;
-                q = e ? (u8 *) a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
+                q = e ? a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
                 ((void (*)(void *, s32)) f)(q + b1, 0);
                 b->mAction = p;
                 break;
@@ -109,7 +109,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
                 f = RunUnwindActions_inline(s);
                 p = s + 4;
-                q = e ? (u8 *) a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
+                q = e ? a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
                 ((void (*)(void *, s32)) f)(q + b1, -1);
                 b->mAction = p;
                 break;
@@ -124,7 +124,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 f = RunUnwindActions_inline(s);
                 p = s + 4;
                 if (((d & 0x40) ? (s16) a->mFrame.mRegisters[b0] : *(s16 *) (a->mFramePointer + b0)) != 0) {
-                    q = g ? (u8 *) a->mFrame.mRegisters[b1] : *(u8 **) (a->mFramePointer + b1);
+                    q = g ? a->mFrame.mRegisters[b1] : *(u8 **) (a->mFramePointer + b1);
                     ((void (*)(void *, s32)) f)(q + b2, -1);
                 }
                 b->mAction = p;
@@ -162,7 +162,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s = ReadSignedVariableLengthValue(p + 1, &b0);
                 f = RunUnwindActions_inline(s);
                 p = s + 4;
-                ((void (*)(void *)) f)(e ? (void *) a->mFrame.mRegisters[b0] : *(void **) (a->mFramePointer + b0));
+                ((void (*)(void *)) f)(e ? a->mFrame.mRegisters[b0] : *(void **) (a->mFramePointer + b0));
                 b->mAction = p;
                 break;
             }
@@ -174,8 +174,8 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
                 f = RunUnwindActions_inline(s);
                 p = s + 4;
-                if (((d & 0x40) ? (u8) a->mFrame.mRegisters[b0] : *(u8 *) (a->mFramePointer + b0)) != 0) {
-                    ((void (*)(void *)) f)(g ? (void *) a->mFrame.mRegisters[b1] : *(void **) (a->mFramePointer + b1));
+                if (((d & 0x40) ? (u8) a->mFrame.mRegisters[b0] : *(a->mFramePointer + b0)) != 0) {
+                    ((void (*)(void *)) f)(g ? a->mFrame.mRegisters[b1] : *(void **) (a->mFramePointer + b1));
                 }
                 b->mAction = p;
                 break;
@@ -229,7 +229,7 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s = ReadSignedVariableLengthValue(s + 4, &b2);
                 f = RunUnwindActions_inline(s);
                 p = s + 4;
-                q = e ? (u8 *) a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
+                q = e ? a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
                 ((void (*)(void *, u32)) f)(q + b1, b3 + b2);
                 b->mAction = p;
                 break;
@@ -245,8 +245,8 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(s, &b1), &b3);
                 f = RunUnwindActions_inline(s);
                 p = s + 4;
-                q = e ? (u8 *) a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
-                u8 *r = g ? (u8 *) a->mFrame.mRegisters[b1] : *(u8 **) (a->mFramePointer + b1);
+                q = e ? a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
+                u8 *r = g ? a->mFrame.mRegisters[b1] : *(u8 **) (a->mFramePointer + b1);
                 ((void (*)(void *, void *)) f)(q + b2, r + b3);
                 b->mAction = p;
                 break;

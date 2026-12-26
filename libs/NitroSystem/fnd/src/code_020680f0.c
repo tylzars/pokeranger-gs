@@ -160,12 +160,12 @@ void NNSi_FndInitHeapHead(NNSiFndHeapHead *heap, u32 signature, void *heapStart,
         NNS_FndInitList(&sRootList, 4);
         gHeapListInitialized = 1;
     }
-    NNS_FndAppendListObject(FindListContainHeap((NNSFndHeapHandle) heap), heap);
+    NNS_FndAppendListObject(FindListContainHeap(heap), heap);
 }
 
 // Removes the heap from the list of the heap that contains it.
 void NNSi_FndFinalizeHeap(NNSiFndHeapHead *heap) {
-    NNS_FndRemoveListObject(FindListContainHeap((NNSFndHeapHandle) heap), heap);
+    NNS_FndRemoveListObject(FindListContainHeap(heap), heap);
 }
 
 void GetRegionOfMBlock(NNSiMemRegion *region, NNSiFndExpHeapMBlockHead *block) {
@@ -221,7 +221,7 @@ NNSiFndExpHeapMBlockHead *InitMBlock(const NNSiMemRegion *region, u16 signature)
     newBlock = region->mStart;
     newBlock->mSignature = signature;
     newBlock->mAttribute = 0;
-    newBlock->mBlockSize = (u32) region->mEnd - (u32) (newBlock + 1);
+    newBlock->mBlockSize = region->mEnd - (newBlock + 1);
     newBlock->mMBHeadPrev = 0;
     newBlock->mMBHeadNext = 0;
     return newBlock;

@@ -126,7 +126,7 @@ s32 func_02081844(struct Unk02081460 *a0, struct Unk02081844 *a1, s32 a2, s32 a3
         v14 = (struct Unk02082c54B *) a0->mUnk_04;
         v11 = 0;
         if (v1 > 0) {
-            v15 = (u32) (v1 << 16) / (u32) (v4 + 1);
+            v15 = (v1 << 16) / (u32) (v4 + 1);
             for (i = 0; i < b40; i++) {
                 v16 = &v13[v12[i]];
 

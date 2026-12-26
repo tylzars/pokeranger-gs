@@ -26,8 +26,8 @@ char *strcat(char *dst, char *src) {
 }
 
 s32 strcmp(const char *left, const char *right) {
-    const u8 *leftCursor = (const u8 *) left;
-    const u8 *rightCursor = (const u8 *) right;
+    const u8 *leftCursor = left;
+    const u8 *rightCursor = right;
     u32 leftValue;
     u32 diff;
     u32 leftByte;

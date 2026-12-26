@@ -60,7 +60,7 @@ void CreateMessageBox(u32 messageIndex, s32 kind, u8 adjustBrightness, u32 colum
     SetOamRangePosition(gMessageBox->mBox, OAM_RANGE_ALL_ENTRIES, 0x100, 0);
     SetOamRangePriority(gMessageBox->mBox, OAM_RANGE_ALL_ENTRIES, 0);
     buttonIndex = 0;
-    buttonCount = ((u8 *) gMessageBoxButtonCounts)[kind];
+    buttonCount = gMessageBoxButtonCounts[kind];
     if (buttonCount > 0) {
         imageIdCursor = gMessageBoxButtonImageIds[kind];
         buttonY = 0;

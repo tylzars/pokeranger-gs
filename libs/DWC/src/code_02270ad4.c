@@ -65,9 +65,9 @@ s32 FillAuthPostData(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *a1)
 
     MI_CpuFill8(a0, 0, 0x94);
     if (a1->mUnk_00 != 0) {
-        OS_SNPrintf((u8 *) a0, 0xe, (u8 *) "%013llu", a1->mUnk_00);
+        OS_SNPrintf(a0, 0xe, (u8 *) "%013llu", a1->mUnk_00);
     } else {
-        OS_SNPrintf((u8 *) a0, 0xe, (u8 *) "%013llu", a1->mUnk_08);
+        OS_SNPrintf(a0, 0xe, (u8 *) "%013llu", a1->mUnk_08);
     }
     OS_SNPrintf(a0->mUnk_0e, 7, (u8 *) "%03u", a1->mUnk_10);
     if (*(vu8 *) 0x27ffe0c == 0) {
@@ -121,7 +121,7 @@ s32 FillAuthPostData(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *a1)
         v11 = 0x63;
     }
     OS_SNPrintf(a0->mUnk_6f, 0xe, (u8 *) "%02d:0000000-00", v11);
-    v12 = WCM_GetApEssid((u8 *) &sp14);
+    v12 = WCM_GetApEssid(&sp14);
     DC_InvalidateRange(v12, 0x20);
     if (!v12) {
         OS_RestoreInterrupts(v7);
@@ -212,7 +212,7 @@ s32 AddAuthPostItems(struct Unkov004_022708c4 *a0, struct Unkov004_022705fcB *a1
     if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "sdkver", sp4, strlen(sp4)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "userid", (s32) a1, strlen((s32) a1)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "userid", a1, strlen((s32) a1)) != 0) {
         return 0;
     }
     if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "passwd", (s32) a1 + 0xe, strlen((s32) a1 + 0xe)) != 0) {

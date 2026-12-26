@@ -130,7 +130,7 @@ s32 WriteNvramEntriesWithCrc16(u8 *a0) {
     u32 v1;
     u8 *p;
 
-    v1 = (*(struct Unkov004_02274534X *) &data_ov004_022ef41c).mUnk_08;
+    v1 = (data_ov004_022ef41c).mUnk_08;
     p = a0;
     for (i = 0; i < 4; i++) {
         ((struct Unk02274534 *) a0)[i].mUnk_fe = MATH_CalcCRC16(a0 + 0x500, p, 0xfe);

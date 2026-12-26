@@ -193,7 +193,7 @@ s32 NNS_SndArcReadFile(u32 a0, void *a1, s32 a2, s32 a3) {
                 v10 = v5;
             }
             v11 = v9 - v4;
-            if ((u32) v10 > v11) {
+            if (v10 > v11) {
                 v10 = v11;
             }
             if (v10 != 0) {

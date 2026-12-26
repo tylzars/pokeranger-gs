@@ -13,19 +13,19 @@ WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *a0, u32 a1) {
     struct Unk0208529c *v5;
 
     v5 = (struct Unk0208529c *) a0;
-    v1 = (struct Unk02084ab0 *) ((void *) GetSystemWork());
+    v1 = (void *) GetSystemWork();
     if (WMi_CheckInitialized() != 0) {
-        return (WMMpRecvData *) (0);
+        return 0;
     }
     if (a1 < 1 || a1 > 0xf) {
-        return (WMMpRecvData *) (0);
+        return 0;
     }
     DC_InvalidateRange(&v1->mUnk_04->mUnk_182, 2);
     if ((v1->mUnk_04->mUnk_182 & (1 << a1)) == 0) {
-        return (WMMpRecvData *) (0);
+        return 0;
     }
     if (v5->mUnk_04 == 0) {
-        return (WMMpRecvData *) (0);
+        return 0;
     }
     b0[0] = &v5->mUnk_0a;
     v2 = 0;
@@ -37,7 +37,7 @@ WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *a0, u32 a1) {
         v2++;
         b0[v2] = (struct Unk0208529cB *) ((u32) b0[v2 - 1] + v5->mUnk_06);
     } while (v2 < v5->mUnk_04);
-    return (WMMpRecvData *) (0);
+    return 0;
 }
 
 void OS_GetMacAddress(void *macAddress);

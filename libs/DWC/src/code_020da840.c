@@ -292,7 +292,7 @@ void *_Z16GetScanParameterv();
 
 s32 _Z20RequestLinkStartScanv(void) {
     if (WM_StartScan((WirelessMessageCallback) _Z21StartLinkScanCallbackP15WirelessMessage,
-                     (ScanParam *) _Z16GetScanParameterv()) == 2) {
+                     _Z16GetScanParameterv()) == 2) {
         return 1;
     }
     _Z12NopLinkErrori();
@@ -322,9 +322,9 @@ s32 RequestLinkConnect(void) {
     s32 v1;
 
     v1 = GetConnectSsid();
-    if ((s32) WM_StartConnectEx((WirelessMessageCallback) _Z19ConnectLinkCallbackP17Unkov027_020d93cc,
+    if (WM_StartConnectEx((WirelessMessageCallback) _Z19ConnectLinkCallbackP17Unkov027_020d93cc,
                                 (u16 *) (struct Unkov027_020da5a8_3 *) GetBeaconBuffer(), (void *) v1, (BOOL) 1,
-                                (u16) 0) == 2) {
+                                0) == 2) {
         return 1;
     }
     _Z12NopLinkErrori();
@@ -335,7 +335,7 @@ s32 _Z30DisconnectLinkChildrenCallbackP15WirelessMessage();
 
 s32 RequestLinkDisconnectChildren(s32 a0) {
     if (WM_DisconnectChildren((WirelessMessageCallback) _Z30DisconnectLinkChildrenCallbackP15WirelessMessage,
-                              (s32) a0) == 2) {
+                              a0) == 2) {
         return 1;
     }
     _Z12NopLinkErrori();
@@ -355,7 +355,7 @@ s32 RequestLinkStartMP(void) {
     s32 v3;
     s32 v4;
 
-    if ((s32) WM_SetPortCallback((u32) 4, (WirelessMessageCallback) _Z16LinkPortCallbackP15WirelessMessage, 0) != 0) {
+    if (WM_SetPortCallback(4, (WirelessMessageCallback) _Z16LinkPortCallbackP15WirelessMessage, 0) != 0) {
         _Z12NopLinkErrori();
         return 0;
     }
@@ -363,8 +363,8 @@ s32 RequestLinkStartMP(void) {
     v2 = GetRecvBuffer();
     v3 = GetRecvBufferSize();
     v4 = GetSendBuffer();
-    if ((s32) WM_StartMP((WirelessMessageCallback) _Z19StartLinkMPCallbackP15WirelessMessage, (u32) v2, (u32) (u16) v3,
-                         (u32) v4, (u16) (u16) GetSendBufferSize(), (u16) (u16) v1) == 2) {
+    if (WM_StartMP((WirelessMessageCallback) _Z19StartLinkMPCallbackP15WirelessMessage, v2, (u16) v3,
+                         v4, GetSendBufferSize(), v1) == 2) {
         return 1;
     }
     _Z12NopLinkErrori();

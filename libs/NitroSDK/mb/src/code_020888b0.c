@@ -101,7 +101,7 @@ BOOL MB_ReadSegment(FSFile *a0, SegmentBuffer *a1, u32 a2) {
         if (n < 16) {
             n = 0;
         } else {
-            m = (u32 *) p;
+            m = p;
             m[0] = 0;
             m[1] = a1->mUnk_020 + (b + a0->mProp.w.mUnk_04);
             m[2] = a1->mUnk_030 + (b + a0->mProp.w.mUnk_04);

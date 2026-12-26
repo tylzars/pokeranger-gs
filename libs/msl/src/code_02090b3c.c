@@ -15,20 +15,20 @@ char *strstr(const char *haystack, const char *needle) {
     u32 needleChar;
 
     if (needle == 0 || (needleFirst = *(const u8 *) needle) == 0) {
-        return (char *) haystack;
+        return haystack;
     }
-    cursor = (const u8 *) haystack + 1;
+    cursor = haystack + 1;
     haystackChar = *(const u8 *) haystack;
     for (; haystackChar != 0; haystackChar = *cursor++) {
         if (haystackChar == needleFirst) {
             haystackScan = cursor;
-            needleScan = (const u8 *) needle + 1;
+            needleScan = needle + 1;
             do {
                 needleChar = *needleScan++;
                 scanChar = *haystackScan++;
             } while (scanChar == needleChar && scanChar != 0);
             if (needleChar == 0) {
-                return (char *) (cursor - 1);
+                return cursor - 1;
             }
         }
     }

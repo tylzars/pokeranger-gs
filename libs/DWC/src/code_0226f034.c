@@ -89,7 +89,7 @@ static inline BOOL func_ov004_0226f1b0_inline(struct Unkov004_0226f1b0E *entry) 
     u32 i;
 
     i = 0;
-    if (i < (u32) work->mUnk_1a88) {
+    if (i < work->mUnk_1a88) {
         id = entry->mUnk_48;
         do {
             u16 storedId = work->mUnk_1a68[i];
@@ -99,7 +99,7 @@ static inline BOOL func_ov004_0226f1b0_inline(struct Unkov004_0226f1b0E *entry) 
                 break;
             }
             i++;
-        } while (i < (u32) work->mUnk_1a88);
+        } while (i < work->mUnk_1a88);
     }
     return found;
 }
@@ -318,7 +318,7 @@ s32 func_ov004_0226f830(void) {
             break;
         case 4:
             v8 = OS_GetTick();
-            if (((u64) v8 - data_ov004_022ef358.mUnk_00->mUnk_004) * 64 / 0x82ea < 0xbb8) {
+            if ((v8 - data_ov004_022ef358.mUnk_00->mUnk_004) * 64 / 0x82ea < 0xbb8) {
                 data_ov004_022ef358.mUnk_08 = 2;
             } else {
                 data_ov004_022ef358.mUnk_08 = 5;
@@ -340,9 +340,9 @@ s32 func_ov004_0226f830(void) {
             for (; v12 < 0x10; v12++) {
                 if (data_ov004_022ef358.mUnk_00->mUnk_00c[v12].mUnk_00 != 0 &&
                     (data_ov004_022ef358.mUnk_00->mUnk_00c[v12].mUnk_6c & 2) != 0 &&
-                    (u32) data_ov004_022ef358.mUnk_00->mUnk_00c[v12].mUnk_6b <= 3 &&
+                    data_ov004_022ef358.mUnk_00->mUnk_00c[v12].mUnk_6b <= 3 &&
                     func_ov004_0226fbe0(data_ov004_022ef358.mUnk_00->mUnk_00c[v12].mUnk_26) != 0) {
-                    if ((u32) data_ov004_022ef358.mUnk_00->mUnk_00c[v12].mUnk_04 >= v13) {
+                    if (data_ov004_022ef358.mUnk_00->mUnk_00c[v12].mUnk_04 >= v13) {
                         data_ov004_022ef358.mUnk_00->mUnk_78c = v12;
                         v13 = data_ov004_022ef358.mUnk_00->mUnk_00c[v12].mUnk_04;
                     }

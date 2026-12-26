@@ -340,7 +340,7 @@ void DrawGlyphLine(NNSG2dCharCanvas *pCanvas, NNSG2dFont *pFont, s32 drawX, s32 
     for (curY = drawY; curY > limitY; curY -= 8) {
         info.mOfsY = curY;
         for (curX = drawX; curX > limitX; curX -= 8) {
-            info.mDst = (u32 *) pTile;
+            info.mDst = pTile;
             info.mOfsX = curX;
             LetterChar(&info);
             pTile += bytesPerChar;
@@ -443,7 +443,7 @@ void DrawGlyph1D(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, N
         v16 = v5;
         for (v13 = a2; v13 > v14; v13 -= 8) {
             v23 = GetCharIndex1D(v16, v17, v25, v24, v22, v21);
-            v1.mDst = (u32 *) (v19 + v23 * v20);
+            v1.mDst = v19 + v23 * v20;
             v1.mOfsX = v13;
             LetterChar(&v1);
             v16++;
@@ -722,5 +722,5 @@ void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *a0, void *a1, s32 a2, s32 a
     v2 = &gObjSizes[v3][v4];
     v1.mUnk_00_bits.mUnk_00 = v2->mWidthShift;
     v1.mUnk_00_bits.mUnk_01 = v2->mHeightShift;
-    InitCharCanvas(a0, (u8 *) a1, a2, a3, a4, &data_0209ca14, v1.mUnk_00);
+    InitCharCanvas(a0, a1, a2, a3, a4, &data_0209ca14, v1.mUnk_00);
 }

@@ -23,7 +23,7 @@ void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *a0, NNSiFndExpHeapMBlockHe
     } else {
         InsertMBlock(&a0->mMbFreeList, InitMBlock(&b8, 0x4652), v1);
     }
-    AllocUsedBlockFromFreeBlock_inline2((NNSiFndHeapHead *) a0 - 1, b16.mEnd, (u32) b8.mStart - (u32) b16.mEnd);
+    AllocUsedBlockFromFreeBlock_inline2((NNSiFndHeapHead *) a0 - 1, b16.mEnd, b8.mStart - b16.mEnd);
     b0.mStart = (void *) ((u32) a2 - 0x10);
     b0.mEnd = b8.mStart;
     v2 = InitMBlock(&b0, 0x5544);

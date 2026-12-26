@@ -24,11 +24,11 @@ void MBi_CommParentCallback(s32 eventCode, struct WirelessMessage *eventData) {
 
     switch (eventCode) {
         case 21:
-            MBi_CommChangeParentState(0, 1, (void *) ((s32) eventData));
+            MBi_CommChangeParentState(0, 1, eventData);
             break;
         case 0:
             if (eventData->mLength != 0 && eventData->mLength < 16) {
-                MBi_CommChangeParentState(eventData->mLength, 2, (void *) ((s32) eventData));
+                MBi_CommChangeParentState(eventData->mLength, 2, eventData);
             }
             break;
         case 1:
@@ -55,7 +55,7 @@ void MBi_CommParentCallback(s32 eventCode, struct WirelessMessage *eventData) {
                 if (mbc->mPCommState[eventData->mLength - 1] == 8) {
                     MBi_CommChangeParentState(eventData->mLength, 9, (void *) 0);
                 }
-                MBi_CommChangeParentState(eventData->mLength, 3, (void *) ((s32) eventData));
+                MBi_CommChangeParentState(eventData->mLength, 3, eventData);
                 mbc->mPCommState[eventData->mLength - 1] = 0;
             }
             break;

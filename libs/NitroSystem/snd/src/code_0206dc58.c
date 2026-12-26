@@ -48,7 +48,7 @@ void func_0206dc58(struct Unkov004_022f1a8c_4 *a0, void *a1, void *a2, s32 a3) {
     a0->mUnk_84 = 0;
     a0->mUnk_88 = 0;
     a0->mUnk_90 = 0;
-    if ((s32) FS_ConvertPathToFileID(&a0->mUnk_7c, (const char *) a1) == 0) {
+    if (FS_ConvertPathToFileID(&a0->mUnk_7c, a1) == 0) {
         return;
     }
     FS_InitFile((FSFile *) &a0->mUnk_34);
@@ -56,7 +56,7 @@ void func_0206dc58(struct Unkov004_022f1a8c_4 *a0, void *a1, void *a2, s32 a3) {
         return;
     }
     a0->mUnk_30 = 1;
-    if (NNS_SndArcSetup((NNSSndArc *) a0, (void *) a2, a3) != 0) {
+    if (NNS_SndArcSetup((NNSSndArc *) a0, a2, a3) != 0) {
         sCurrent = (NNSSndArc *) a0;
     }
 }

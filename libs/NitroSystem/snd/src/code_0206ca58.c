@@ -92,7 +92,7 @@ s32 func_0206cbc4(s32 a0) {
     s32 v4;
 
     v1 = 0;
-    v2 = NNS_FndGetNextListObject((s32) &sPrioList, v1);
+    v2 = NNS_FndGetNextListObject(&sPrioList, v1);
     switch (v2) {
         case 0:
             break;
@@ -105,7 +105,7 @@ s32 func_0206cbc4(s32 a0) {
                         v1++;
                     }
                 }
-                v2 = NNS_FndGetNextListObject((s32) &sPrioList, v2);
+                v2 = NNS_FndGetNextListObject(&sPrioList, v2);
             } while (v2 != 0);
             break;
     }

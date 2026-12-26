@@ -69,9 +69,9 @@ s32 func_02082198(struct Unk02081684 **a0, s32 *a1, s32 a2, s32 a3, struct Unk02
                     v13 = 0;
                     v20 = &v7->mUnk_18[v9];
                     v21 = &a4->mUnk_18[v10];
-                    v22 = (s16 *) &v7->mUnk_14[v9];
-                    v23 = (s16 *) &a4->mUnk_14[v10];
-                    v14 = ((s16 *) v7->mUnk_20)[j];
+                    v22 = &v7->mUnk_14[v9];
+                    v23 = &a4->mUnk_14[v10];
+                    v14 = (v7->mUnk_20)[j];
                     if (v14 == 0x1000) {
                         v15 = v5;
                     } else if (v14 >= 0x800) {
@@ -202,7 +202,7 @@ s32 func_02082730(u16 *a0, s32 *a1, s32 a2, s32 a3, struct Unk02081844 *a7, s32 
         }
         *a1 = i;
         if (a4->mUnk_00[v1 - 1].mUnk_00 != -1) {
-            func_02082678((u16 *) a0, (s32 *) a1, a2, (struct Unk02082678Z **) a4);
+            func_02082678(a0, a1, a2, (struct Unk02082678Z **) a4);
         }
     }
     return *a1 > 0;

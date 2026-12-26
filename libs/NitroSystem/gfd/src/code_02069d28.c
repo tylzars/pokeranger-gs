@@ -19,7 +19,7 @@ s32 UnpackAnimBankFile(NNSG2dBinaryFileHeader *file, AnimBank **bank) {
 }
 
 s32 UnpackAnimBankFileWrapper(NNSG2dBinaryFileHeader *a0, s32 *a1) {
-    return UnpackAnimBankFile((s32) a0, (s32) a1);
+    return UnpackAnimBankFile(a0, (s32) a1);
 }
 
 void NNS_G2dUnpackNAN(AnimBank *v1) {

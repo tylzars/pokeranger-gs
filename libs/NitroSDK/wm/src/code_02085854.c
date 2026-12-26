@@ -27,7 +27,7 @@ s32 func_0208587c(void *a0, s32 (*a1)(...), u16 a2, s32 a3) {
         return v1;
     }
     WMi_SetCallbackTable(0, (WirelessMessageCallback) a1);
-    v2 = (struct Unk02085730Z *) ((void *) GetSystemWork());
+    v2 = (void *) GetSystemWork();
     v3 = WMi_SendCommand(0, 4, v2->mUnk_00, v2->mUnk_04, v2->mUnk_10, a3);
     if (v3 == 0) {
         v3 = 2;

@@ -44,7 +44,7 @@ void *OS_GetInitArenaLo(OSArenaId a0) {
             return (void *) (0x22f46a0);
         case 2:
             if (sArenaState.exArena == 0 || (OS_GetConsoleType() & 3) == 1) {
-                return (void *) (0);
+                return 0;
             }
             return (void *) (0x23e0000);
         case 3:
@@ -56,5 +56,5 @@ void *OS_GetInitArenaLo(OSArenaId a0) {
         case 6:
             return (void *) (0x37f8000);
     }
-    return (void *) (0);
+    return 0;
 }

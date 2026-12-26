@@ -15,11 +15,11 @@
 RTCWork gClockRequest;
 
 void PM_PrependPreSleepCallback(PMSleepCallbackInfo *a0) {
-    PMi_PrependList(&gPowerCommand.preList, (PMSleepCallbackInfo *) ((void *) a0));
+    PMi_PrependList(&gPowerCommand.preList, a0);
 }
 
 void PM_AppendPostSleepCallback(PMSleepCallbackInfo *a0) {
-    PMi_AppendList(&gPowerCommand.postList, (PMSleepCallbackInfo *) ((void *) a0));
+    PMi_AppendList(&gPowerCommand.postList, a0);
 }
 
 void PM_DeletePreSleepCallback(PMSleepCallbackInfo *a0) {
