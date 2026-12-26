@@ -284,7 +284,7 @@ void CSkyMenuState::Proc(class CSkyContext *a1, s32 a2) {
                     data_020bd518 = mUnk_10[mUnk_fc].mUnk_08;
                     data_020b617c.func_0202208c(0x1c8);
                     p1->mUnk_e50 = 0x1a;
-                    func_ov003_0210576c((u8 *) &p1->mUnk_1fd0, (s8 *) "descent");
+                    p1->mUnk_1fd0.func_ov003_0210576c((s8 *) "descent");
                     mUnk_04 = 4;
                 } else {
                     mUnk_b0.func_v3(0, 0, mUnk_fc * 16 + 1, 1,

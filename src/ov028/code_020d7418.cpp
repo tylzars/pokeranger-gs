@@ -199,28 +199,28 @@ void Unkov028_020d7844::func_ov028_020d78b8() {
     mUnk_00.func_02002150();
 }
 
-void func_ov028_020d78c4(s32 a0) {
-    ((ScriptRunner *) (a0 + 0x30))->func_02065940((u8 *) (a0 + 0x54), 0x100);
+void Unkov028_020d7844::func_ov028_020d78c4() {
+    mUnk_30.func_02065940(mUnk_54, 0x100);
 }
 
-void func_ov028_020d78e0(s32 a0, s8 *a1) {
-    ((ScriptRunner *) ((a0 + 0x30)))->Reset();
-    ((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(((CScriptData *) a0)->func_02021700(), a1);
+void Unkov028_020d7844::func_ov028_020d78e0(s8 *a1) {
+    mUnk_30.Reset();
+    mUnk_30.StartNamedFunction(mUnk_00.func_02021700(), a1);
 }
 
-void func_ov028_020d7910(s32 a0, s8 *a1) {
-    ((ScriptRunner *) (a0 + 0x30))->RunNamedFunction(((CScriptData *) a0)->func_02021700(), a1, 0);
+void Unkov028_020d7844::func_ov028_020d7910(s8 *a1) {
+    mUnk_30.RunNamedFunction(mUnk_00.func_02021700(), a1, 0);
 }
 
-void func_ov028_020d7938(s32 a0, s8 *a1) {
-    ((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(((CScriptData *) a0)->func_02021700(), a1);
+void Unkov028_020d7844::func_ov028_020d7938(s8 *a1) {
+    mUnk_30.StartNamedFunction(mUnk_00.func_02021700(), a1);
 }
 
-s32 Unkov028_020d795c::func_ov028_020d795c() {
+s32 Unkov028_020d7844::func_ov028_020d795c() {
     s32 v1;
     s32 v2;
 
-    v1 = mUnk_14 == 5;
+    v1 = mUnk_00.mUnk_14 == 5;
     if (v1 == 0) {
         return 0;
     }

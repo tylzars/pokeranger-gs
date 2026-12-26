@@ -94,7 +94,7 @@ void CDemoWaterState::func_v0(CDemoContext *param_1) {
     pl0 = GX_GetVisiblePlane();
     GX_SetVisiblePlane(pl0 | 2);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 0x40;
-    func_ov028_020d78e0((s32) &a1->mUnk_1e0, (s8 *) "water_scene");
+    a1->mUnk_1e0.func_ov028_020d78e0((s8 *) "water_scene");
     mUnk_04 = 0;
 }
 
@@ -110,7 +110,7 @@ void CDemoWaterState::func_v1(CDemoContext *param_1, s32 a2) {
     v3 = mUnk_04;
     switch (v3) {
         case 0:
-            if (((Unkov028_020d795c *) &a1->mUnk_1e0)->func_ov028_020d795c() == 2) {
+            if (a1->mUnk_1e0.func_ov028_020d795c() == 2) {
                 a1->mUnk_1c4 = 4;
                 return;
             }

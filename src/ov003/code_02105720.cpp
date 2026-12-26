@@ -67,38 +67,36 @@ CSkyNormalState data_ov003_02125534;
 u8 data_ov003_0211cd98[5] = "init";
 u8 data_ov003_0211cda0[5] = "main";
 
-class ScriptRunner;
-
-void func_ov003_02105720(u8 *a0) {
-    ((ScriptRunner *) (a0 + 0x30))->func_02065940((u8 *) (a0 + 0x54), 0x80);
-    ((ScriptRunner *) (a0 + 0x30))->RunNamedFunction(((CScriptData *) a0)->func_02021700(), data_ov003_0211cd98, 0);
-    func_ov003_0210576c(a0, (s8 *) data_ov003_0211cda0);
+void Unkov003_0210566c::func_ov003_02105720() {
+    mUnk_30.func_02065940(mUnk_54, 0x80);
+    mUnk_30.RunNamedFunction(mUnk_00.func_02021700(), data_ov003_0211cd98, 0);
+    func_ov003_0210576c((s8 *) data_ov003_0211cda0);
 }
 
-void func_ov003_0210576c(u8 *a0, s8 *a1) {
-    ((ScriptRunner *) ((a0 + 0x30)))->Reset();
-    ((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(((CScriptData *) a0)->func_02021700(), a1);
+void Unkov003_0210566c::func_ov003_0210576c(s8 *a1) {
+    mUnk_30.Reset();
+    mUnk_30.StartNamedFunction(mUnk_00.func_02021700(), a1);
 }
 
-void func_ov003_0210579c(s32 a0, s8 *a1) {
-    if (((ScriptRunner *) (a0 + 0x30))->RunNamedFunction(((CScriptData *) (a0 + 0x18))->func_02021700(), a1, 0) != -1) {
+void Unkov003_0210566c::func_ov003_0210579c(s8 *a1) {
+    if (mUnk_30.RunNamedFunction(mUnk_18.func_02021700(), a1, 0) != -1) {
         return;
     }
-    ((ScriptRunner *) (a0 + 0x30))->RunNamedFunction(((CScriptData *) a0)->func_02021700(), a1, 0);
+    mUnk_30.RunNamedFunction(mUnk_00.func_02021700(), a1, 0);
 }
 
-void func_ov003_021057f0(s32 a0, s8 *a1) {
-    if (((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(((CScriptData *) (a0 + 0x18))->func_02021700(), a1) != 0) {
+void Unkov003_0210566c::func_ov003_021057f0(s8 *a1) {
+    if (mUnk_30.StartNamedFunction(mUnk_18.func_02021700(), a1) != 0) {
         return;
     }
-    ((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(((CScriptData *) a0)->func_02021700(), a1);
+    mUnk_30.StartNamedFunction(mUnk_00.func_02021700(), a1);
 }
 
-s32 Unkov003_02105838::func_ov003_02105838() {
+s32 Unkov003_0210566c::func_ov003_02105838() {
     s32 v1;
     s32 v2;
 
-    v1 = mUnk_14 == 5;
+    v1 = mUnk_00.mUnk_14 == 5;
     if (v1 == 0) {
         return 0;
     }
@@ -138,7 +136,7 @@ void CSkyNormalState::Proc(class CSkyContext *param_1, s32 a2) {
             a1->mUnk_222c = 0x8000ffff;
             mUnk_04 = 1;
         case 1:
-            if (((Unkov003_02105838 *) &a1->mUnk_1fd0)->func_ov003_02105838() == 2) {
+            if ((&a1->mUnk_1fd0)->func_ov003_02105838() == 2) {
                 a1->mUnk_e44 = 6;
             }
             break;

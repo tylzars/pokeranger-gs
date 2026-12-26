@@ -6,8 +6,8 @@
 
 class ScriptRunner;
 
-void *func_ov023_020d12d8(s32 a0) {
-    return data_ov023_020d9470.mUnk_1864->func_02012e2c(a0 | 0x10000000);
+CWaterEnemyObject *func_ov023_020d12d8(s32 a0) {
+    return (CWaterEnemyObject *) data_ov023_020d9470.mUnk_1864->func_02012e2c(a0 | 0x10000000);
 }
 
 s32 func_ov023_020d12f8(s32 *a0) {
@@ -158,7 +158,7 @@ s32 func_ov023_020d1598(void) {
 s32 func_ov023_020d15b4(void) {
     s32 v1;
 
-    v1 = ((CWaterActor *) func_ov023_020d12d8(0))->mUnk_1e0 - data_ov023_020d9470.mUnk_18.mUnk_1e0;
+    v1 = (func_ov023_020d12d8(0))->mUnk_1e0 - data_ov023_020d9470.mUnk_18.mUnk_1e0;
     if (v1 < 0) {
         v1 = -v1;
     }
@@ -174,12 +174,12 @@ s32 func_ov023_020d15fc(UnkS32x4 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unkov023_020d15fcY *v4;
+    CWaterEnemyObject *v4;
 
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_08;
     v3 = a0->mUnk_0c;
-    v4 = (Unkov023_020d15fcY *) func_ov023_020d12d8(a0->mUnk_00);
+    v4 = func_ov023_020d12d8(a0->mUnk_00);
     if (v4) {
         if (v3 == 0xc000) {
             v2 = -v2;
@@ -200,7 +200,7 @@ s32 func_ov023_020d163c(UnkS32x3 *a0) {
 
     v1 = a0->mUnk_08;
     s32 v2 = a0->mUnk_04 << 0xc;
-    v3 = (CWaterEnemyObject *) (func_ov023_020d12d8(a0->mUnk_00));
+    v3 = func_ov023_020d12d8(a0->mUnk_00);
     if (v3) {
         v4 = v3->func_v11();
         v6 = v5;
@@ -222,7 +222,7 @@ s32 func_ov023_020d16a4(UnkS32x4 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unkov023_020d16a4Y *v4;
+    CWaterEnemyObject *v4;
     Unk020031ac b0;
 
     v1 = a0->mUnk_00;
@@ -230,7 +230,7 @@ s32 func_ov023_020d16a4(UnkS32x4 *a0) {
     b0.mUnk_00 = a0->mUnk_04 << 0xc;
     b0.mUnk_04 = v2;
     v3 = a0->mUnk_0c;
-    v4 = (Unkov023_020d16a4Y *) func_ov023_020d12d8(v1);
+    v4 = func_ov023_020d12d8(v1);
     if (v4) {
         v4->mUnk_b0.func_020139a0(&b0, v3);
         v4->mUnk_1d4 = 4;
@@ -255,7 +255,7 @@ s32 func_ov023_020d16fc(UnkS32x5 *a0) {
     sp0.mUnk_04 = t0;
     s32 v3 = a0->mUnk_10;
     v4 = a0->mUnk_0c << 0xc;
-    v5 = (CWaterEnemyObject *) (func_ov023_020d12d8(v1));
+    v5 = func_ov023_020d12d8(v1);
     if (v5) {
         v5->func_ov023_020d3e08(&sp0, v4, v3);
     }
@@ -269,7 +269,7 @@ s32 func_ov023_020d1754(UnkS32x3 *a0) {
 
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_08 << 0xc;
-    v3 = (CWaterEnemyObject *) func_ov023_020d12d8(a0->mUnk_00);
+    v3 = func_ov023_020d12d8(a0->mUnk_00);
     if (v3 != 0) {
         v3->func_ov023_020d3ed0(v1, v2);
     }
@@ -277,19 +277,19 @@ s32 func_ov023_020d1754(UnkS32x3 *a0) {
 }
 
 s32 func_ov023_020d1788(s32 *a0) {
-    struct Unkov023_020d5a44Y *v1;
+    CWaterEnemyObject *v1;
 
-    v1 = (Unkov023_020d5a44Y *) func_ov023_020d12d8(*a0);
+    v1 = func_ov023_020d12d8(*a0);
     if (v1 != 0) {
-        ((CWaterEnemyObject *) v1)->func_ov023_020d5a44(2);
+        v1->func_ov023_020d5a44(2);
     }
     return 0;
 }
 
 s32 func_ov023_020d17ac(s32 *a0) {
-    struct Unkov023_020d17acZ *v1;
+    CWaterEnemyObject *v1;
 
-    v1 = (Unkov023_020d17acZ *) func_ov023_020d12d8(*a0);
+    v1 = func_ov023_020d12d8(*a0);
     if (v1) {
         return v1->mUnk_1d4 != 1;
     }
@@ -298,10 +298,10 @@ s32 func_ov023_020d17ac(s32 *a0) {
 
 s32 func_ov023_020d17dc(UnkS32x2 *a0) {
     s32 v1;
-    struct Unkov023_020d17dcY *v2;
+    CWaterEnemyObject *v2;
 
     v1 = a0->mUnk_04;
-    v2 = (Unkov023_020d17dcY *) func_ov023_020d12d8(a0->mUnk_00);
+    v2 = func_ov023_020d12d8(a0->mUnk_00);
     if (v2) {
         v2->mUnk_1f0 = v1;
     }
@@ -315,7 +315,7 @@ s32 func_ov023_020d17fc(UnkS32x3 *a0) {
 
     v1 = a0->mUnk_04 << 0xc;
     v2 = a0->mUnk_08 << 0xc;
-    v3 = (CWaterEnemyObject *) (func_ov023_020d12d8(a0->mUnk_00));
+    v3 = func_ov023_020d12d8(a0->mUnk_00);
     if (v3) {
         v3->func_v9(v1, v2);
         v3->mUnk_b0.mUnk_00 = 1;
@@ -329,7 +329,7 @@ s32 func_ov023_020d184c(s32 *a0) {
     CWaterEnemyObject *v1;
     Unk020031ac *v2;
 
-    v1 = (CWaterEnemyObject *) (func_ov023_020d12d8(*a0));
+    v1 = func_ov023_020d12d8(*a0);
     if (!v1) {
         return 0;
     }
@@ -342,7 +342,7 @@ s32 func_ov023_020d1894(s32 *a0) {
     CWaterEnemyObject *v1;
     Unk020031ac *v2;
 
-    v1 = (CWaterEnemyObject *) (func_ov023_020d12d8(*a0));
+    v1 = func_ov023_020d12d8(*a0);
     if (!v1) {
         return 0;
     }
@@ -356,7 +356,7 @@ s32 func_ov023_020d18dc(UnkS32x2 *a0) {
     CWaterEnemyObject *v2;
 
     v1 = a0->mUnk_04;
-    v2 = (CWaterEnemyObject *) (func_ov023_020d12d8(a0->mUnk_00));
+    v2 = func_ov023_020d12d8(a0->mUnk_00);
     if (v2) {
         v2->func_v5(v1, 0);
     }
@@ -367,7 +367,7 @@ s32 func_ov023_020d1910(s32 *a0) {
     CWaterEnemyObject *v1;
     s32 v2;
 
-    v1 = (CWaterEnemyObject *) (func_ov023_020d12d8(*a0));
+    v1 = func_ov023_020d12d8(*a0);
     if (v1) {
         v2 = !v1->mUnk_20.mUnk_04;
         return v2 != 1;
@@ -403,20 +403,20 @@ s32 func_ov023_020d19b4(Unkov023_020d19b4Z *a0) {
     struct ScriptBlock *v3;
 
     v1 = a0->mUnk_04;
-    v2 = (CWaterEnemyObject *) func_ov023_020d12d8(a0->mUnk_00);
+    v2 = func_ov023_020d12d8(a0->mUnk_00);
     if (v2) {
-        v3 = ((CScriptData *) &data_ov023_020d9470.mUnk_1878)->func_02021700();
-        ((ScriptRunner *) v2->mUnk_720)->func_02065940(v2->mUnk_744, 0x80);
-        ((ScriptRunner *) v2->mUnk_720)->Reset();
-        ((ScriptRunner *) v2->mUnk_720)->StartNamedFunction(v3, v1);
+        v3 = data_ov023_020d9470.mUnk_1878.mUnk_00.func_02021700();
+        v2->mUnk_720.func_02065940(v2->mUnk_744, 0x80);
+        v2->mUnk_720.Reset();
+        v2->mUnk_720.StartNamedFunction(v3, v1);
     }
     return 0;
 }
 
 s32 func_ov023_020d1a10(s32 *a0) {
-    struct Unkov023_020d1a10Z *v1;
+    CWaterEnemyObject *v1;
 
-    v1 = (Unkov023_020d1a10Z *) func_ov023_020d12d8(*a0);
+    v1 = func_ov023_020d12d8(*a0);
     if (v1) {
         v1->mUnk_1d8 = v1->mUnk_1d8 | 0x20000000;
     }
@@ -424,9 +424,9 @@ s32 func_ov023_020d1a10(s32 *a0) {
 }
 
 s32 func_ov023_020d1a34(s32 *a0) {
-    struct Unkov023_020d1a10Z *v1;
+    CWaterEnemyObject *v1;
 
-    v1 = (Unkov023_020d1a10Z *) func_ov023_020d12d8(*a0);
+    v1 = func_ov023_020d12d8(*a0);
     if (v1) {
         v1->mUnk_1d8 = v1->mUnk_1d8 & ~0x20000000;
     }

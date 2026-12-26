@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_02079d64.h"
 #include "main/code_02012314.h"
+#include "ov003/code_02104a44.h"
 
 struct Unkov003_0210e2d0X;
 struct Unkov003_0210e2d0Y;
@@ -94,7 +95,8 @@ struct Unkov003_0210e384 {
     /* 0e58 */ u8 pad_e58[0x434];
     /* 128c */ struct Unkov003_0210e3a4C mUnk_128c;
     /* 1f70 */ u8 pad_1f70[0x60];
-    /* 1fd0 */ u8 mUnk_1fd0[0x25c];
+    /* 1fd0 */ struct Unkov003_0210566c mUnk_1fd0;
+    /* 2228 */ u8 pad_2228[0x4];
     /* 222c */ s32 mUnk_222c;
 };
 

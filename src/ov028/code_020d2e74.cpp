@@ -198,12 +198,12 @@ s32 func_ov028_020d3380(s32 *a0) {
 }
 
 s32 func_ov028_020d33b0(s32 *a0) {
-    func_ov028_020d7910((s32) data_ov028_020dd700 + 0x1e0, (s8 *) *a0);
+    data_ov028_020dd700->mUnk_1e0.func_ov028_020d7910((s8 *) *a0);
     return 0;
 }
 
 s32 func_ov028_020d33d4(s32 *a0) {
-    func_ov028_020d7938((s32) data_ov028_020dd700 + 0x1e0, (s8 *) *a0);
+    data_ov028_020dd700->mUnk_1e0.func_ov028_020d7938((s8 *) *a0);
     return 0;
 }
 

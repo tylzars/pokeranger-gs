@@ -192,8 +192,8 @@ void Unkov002_02105514::func_ov002_02105850(s32 a1, s32 a2, s32 a3, s32 a4, s32 
 
 s32 Unkov002_02105590::func_ov002_02105898(s8 *a1, s32 a2) {
     if (a2 != 0) {
-        ((ScriptRunner *) mUnk_1c)->func_02065940((u8 *) mUnk_40, 0x40);
-        if (((ScriptRunner *) mUnk_1c)->StartNamedFunction((struct ScriptBlock *) a2, a1) == 0) {
+        mUnk_1c.func_02065940((u8 *) mUnk_40, 0x40);
+        if (mUnk_1c.StartNamedFunction((struct ScriptBlock *) a2, a1) == 0) {
             return 0;
         }
         mUnk_18 = 8;
@@ -204,7 +204,7 @@ s32 Unkov002_02105590::func_ov002_02105898(s8 *a1, s32 a2) {
 }
 
 void Unkov002_02105590::func_ov002_021058f4() {
-    mUnk_18 = ((ScriptRunner *) mUnk_1c)->ExecInstructions(0xfffff);
+    mUnk_18 = mUnk_1c.ExecInstructions(0xfffff);
 }
 
 UnkStruct_02105938::UnkStruct_02105938() {

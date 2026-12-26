@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_020646d4.h"
 #include "main/code_0200da64.h"
 #include "unk_plain_types.h"
 #include "types.h"
@@ -32,10 +33,16 @@ struct Unkov028_020d7844 {
     ~Unkov028_020d7844();
     void func_ov028_020d7884(s32 a1);
     void func_ov028_020d78b8();
+    void func_ov028_020d78c4();
+    void func_ov028_020d78e0(s8 *a1);
+    void func_ov028_020d7910(s8 *a1);
+    void func_ov028_020d7938(s8 *a1);
+    s32 func_ov028_020d795c();
 
     /* 000 */ CScriptData mUnk_00;
     /* 018 */ CScriptData mUnk_18;
-    /* 030 */ u8 mUnk_30[0x424];
+    /* 030 */ ScriptRunner mUnk_30;
+    /* 054 */ u8 mUnk_54[0x400];
     /* 454 */ s32 mUnk_454;
 };
 

@@ -88,7 +88,7 @@ static inline void SetVisiblePlane_inline(s32 p) {
     (reg_GX_DISPCNT) = (u32) (((reg_GX_DISPCNT) & ~0x1f00) | (p << 8));
 }
 static inline void ChangeSubState_inline(CDemoContext *a0, const char *name) {
-    func_ov028_020d7910((s32) &a0->mUnk_1e0, (s8 *) name);
+    a0->mUnk_1e0.func_ov028_020d7910((s8 *) name);
 }
 void CDemoTitleState::func_v0(CDemoContext *param_1) {
     CDemoContext *a1 = param_1;
@@ -108,7 +108,7 @@ void CDemoTitleState::func_v0(CDemoContext *param_1) {
     v1->func_ov028_020d2c7c(0, 0, 0, 0x10000);
     a1->mUnk_1c8 |= 0x30;
     ChangeSubState_inline(a1, "init");
-    func_ov028_020d78e0((s32) &a1->mUnk_1e0, (s8 *) "title_scene");
+    a1->mUnk_1e0.func_ov028_020d78e0((s8 *) "title_scene");
     mUnk_04 = 0;
 }
 
@@ -119,7 +119,7 @@ void CDemoTitleState::func_v1(CDemoContext *param_1, s32 a2) {
     v1 = mUnk_04;
     switch (v1) {
         case 0:
-            if (((Unkov028_020d795c *) &a1->mUnk_1e0)->func_ov028_020d795c() == 2) {
+            if (a1->mUnk_1e0.func_ov028_020d795c() == 2) {
                 a1->mUnk_1c8 &= ~0x10;
                 a1->mUnk_1c8 &= ~0x20;
                 func_ov028_020d91f4(a1);

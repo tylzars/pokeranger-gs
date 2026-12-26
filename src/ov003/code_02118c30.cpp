@@ -39,7 +39,7 @@ void CStaffrollContext::func_v5() {
     mUnk_e5c->func_02012868();
     mUnk_e08.func_0200e588();
     mUnk_d24.func_ov003_0210bc7c();
-    func_ov003_02105708((s32) &mUnk_1fd0);
+    mUnk_1fd0.func_ov003_02105708();
     data_020b6468.func_02023108();
     mUnk_23d0.func_ov003_021193dc();
     for (v4 = 0; v4 < mUnk_2274; v4++) {
@@ -122,8 +122,8 @@ void CStaffrollContext::InitBase(s32 a1) {
     mUnk_e58->func_ov003_0210f6e0(v5);
     mUnk_e5c->func_ov003_02111d68();
     mUnk_2330 = 0;
-    func_ov003_021056ac(&mUnk_1fd0, 0x536);
-    func_ov003_02105720((u8 *) &mUnk_1fd0);
+    mUnk_1fd0.func_ov003_021056ac(0x536);
+    mUnk_1fd0.func_ov003_02105720();
     mUnk_e54->func_ov003_0210f150();
     {
         struct Unk0200a910 v2;

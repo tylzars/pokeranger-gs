@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov003/code_02104a44.h"
 #include "main/code_020646d4.h"
 #include "types.h"
 #include "ov003/code_0211a6a8.h"
@@ -8,7 +9,7 @@
 
 class CStaffrollContext;
 class CSkyContext;
-struct Unkov003_02105838;
+struct Unkov003_0210566c;
 struct Unkov003_021058a0B;
 class CSkyContext;
 
@@ -26,17 +27,3 @@ public:
     /* 08 */ CSkyPlayerControl mUnk_08;
 };
 
-struct Unkov003_02105838 {
-    s32 func_ov003_02105838();
-    /* 000 */ u8 mUnk_00[0x14];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ u8 pad_18[0x18];
-    /* 30 */ class ScriptRunner mUnk_30;
-    /* 54 */ u8 mUnk_54[0x200];
-    /* 254 */ s32 mUnk_254;
-};
-
-void func_ov003_02105720(u8 *a0);
-void func_ov003_0210576c(u8 *a0, s8 *a1);
-void func_ov003_0210579c(s32 a0, s8 *a1);
-void func_ov003_021057f0(s32 a0, s8 *a1);

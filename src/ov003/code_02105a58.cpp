@@ -418,7 +418,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
                 }
                 (*(CBinaryFileLoadManage **) &data_020aa2d4)
                     ->func_02002960(v3, "SkyCaptureState.cpp", 0x14f, __FUNCTION__);
-                func_ov003_0210576c((u8 *) &a1->mUnk_1fd0, (s8 *) "gameover");
+                a1->mUnk_1fd0.func_ov003_0210576c((s8 *) "gameover");
                 a1->mUnk_e44 = 4;
             }
             break;

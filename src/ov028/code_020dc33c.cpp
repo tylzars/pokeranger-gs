@@ -155,9 +155,9 @@ void CGameTitleScene::LoadResource() {
     mUnk_14->mUnk_1c0 = 7;
     func_v14();
     mUnk_14->mUnk_1e0.func_ov028_020d7884(0x69f);
-    func_ov028_020d78c4((s32) &mUnk_14->mUnk_1e0);
-    func_ov028_020d7910((s32) &mUnk_14->mUnk_1e0, (s8 *) "title_init");
-    func_ov028_020d78e0((s32) &mUnk_14->mUnk_1e0, (s8 *) "title_main");
+    mUnk_14->mUnk_1e0.func_ov028_020d78c4();
+    mUnk_14->mUnk_1e0.func_ov028_020d7910((s8 *) "title_init");
+    mUnk_14->mUnk_1e0.func_ov028_020d78e0((s8 *) "title_main");
     data_020b61b0.func_020224f0(0, 0x1e, 1);
     data_020b61b0.func_020224f0(1, 0x1e, 1);
 }

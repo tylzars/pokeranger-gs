@@ -14,7 +14,6 @@ struct Unkov028_020d7404B;
 class CDemoLargeBmpMap;
 struct Unkov028_020d6460;
 struct Unkov028_020d76f0;
-struct Unkov028_020d795c;
 
 struct Unkov028_020d7cacZ {
     /* 0 */ u8 pad_00[0x4];
@@ -100,7 +99,3 @@ struct Unkov028_020d76f0 {
     /* c730 */ s32 *mUnk_c730[1];
 };
 
-void func_ov028_020d78c4(s32 a0);
-void func_ov028_020d78e0(s32 a0, s8 *a1);
-void func_ov028_020d7910(s32 a0, s8 *a1);
-void func_ov028_020d7938(s32 a0, s8 *a1);

@@ -233,7 +233,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
         data_020b617c.func_0202208c(0x1c8);
         a1->mUnk_222c &= 0x7fffffff;
         a1->mUnk_e50 = 0x1a;
-        func_ov003_0210576c(a1->mUnk_1fd0, (s8 *) "descent");
+        a1->mUnk_1fd0.func_ov003_0210576c((s8 *) "descent");
     } else if (func_ov003_0210e3a4_inline(b, 0x1000) == TRUE) {
         if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
             b->mUnk_cd0 &= ~1;

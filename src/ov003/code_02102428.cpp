@@ -341,12 +341,12 @@ s32 func_ov003_02102524(void) {
 }
 
 s32 func_ov003_02102548(UnkS32x7 *a0) {
-    func_ov003_0210579c((s32) &data_ov003_02123148->mUnk_1fd0, (s8 *) a0->mUnk_00);
+    data_ov003_02123148->mUnk_1fd0.func_ov003_0210579c((s8 *) a0->mUnk_00);
     return 0;
 }
 
 s32 func_ov003_02102570(UnkS32x7 *a0) {
-    func_ov003_021057f0((s32) &data_ov003_02123148->mUnk_1fd0, (s8 *) a0->mUnk_00);
+    data_ov003_02123148->mUnk_1fd0.func_ov003_021057f0((s8 *) a0->mUnk_00);
     return 0;
 }
 

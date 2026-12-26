@@ -287,13 +287,13 @@ _ZN15CWaterEnvEffectD1Ev kind:function(arm,size=0x14) addr:0x020d7dcc
 _ZN15CWaterEnvEffectD0Ev kind:function(arm,size=0x1c) addr:0x020d7de0
 _ZN17Unkov023_020d7dfcC1Ev kind:function(arm,size=0x1c) addr:0x020d7dfc
 _ZN17Unkov023_020d7dfcD1Ev kind:function(arm,size=0x24) addr:0x020d7e18
-_Z19func_ov023_020d7e3cii kind:function(arm,size=0x6c) addr:0x020d7e3c
+_ZN17Unkov023_020d7dfc19func_ov023_020d7e3cEi kind:function(arm,size=0x6c) addr:0x020d7e3c
 _ZN17Unkov023_020d7dfc19func_ov023_020d7ea8Ev kind:function(arm,size=0x18) addr:0x020d7ea8
 _ZN17Unkov023_020d7dfc19func_ov023_020d7ec0Ev kind:function(arm,size=0x3c) addr:0x020d7ec0
 _ZN17Unkov023_020d7dfc19func_ov023_020d7efcEPa kind:function(arm,size=0x30) addr:0x020d7efc
 _ZN17Unkov023_020d7dfc19func_ov023_020d7f2cEPa kind:function(arm,size=0x54) addr:0x020d7f2c
 _ZN17Unkov023_020d7dfc19func_ov023_020d7f80EPa kind:function(arm,size=0x48) addr:0x020d7f80
-_ZN17Unkov023_020d7fc819func_ov023_020d7fc8Ev kind:function(arm,size=0x3c) addr:0x020d7fc8
+_ZN17Unkov023_020d7dfc19func_ov023_020d7fc8Ev kind:function(arm,size=0x3c) addr:0x020d7fc8
 _ZN17Unkov023_020d8004C1Ev kind:function(arm,size=0x4) addr:0x020d8004
 _ZN17Unkov023_020d8004D1Ev kind:function(arm,size=0x4) addr:0x020d8008
 _ZN17Unkov023_020d800419func_ov023_020d800cEv kind:function(arm,size=0x104) addr:0x020d800c
@@ -331,11 +331,11 @@ __sinit_ov023_020d8af0 kind:function(arm,size=0x5c) addr:0x020d8af0
 .p__sinit_ov023_020d8ac4 kind:data(word) addr:0x020d8b64
 .p__sinit_ov023_020d8af0 kind:data(word) addr:0x020d8b68
 _ZTI11CWaterScene kind:data(any) addr:0x020d8b80 weak
-__FUNCTION__$5599 kind:data(byte[13]) addr:0x020d8b8c local
+__FUNCTION__$5551 kind:data(byte[13]) addr:0x020d8b8c local
 _ZTS11CWaterScene kind:data(byte[14]) addr:0x020d8b9c weak
-__FUNCTION__$5607 kind:data(any) addr:0x020d8bac local
+__FUNCTION__$5559 kind:data(any) addr:0x020d8bac local
 _ZTV11CWaterScene kind:data(any) addr:0x020d8bbc
-@5722 kind:data(byte[15]) addr:0x020d8bfc local
+@5674 kind:data(byte[15]) addr:0x020d8bfc local
 _ZTI13CWaterContext kind:data(any) addr:0x020d8c0c weak
 _ZTV13CWaterContext kind:data(any) addr:0x020d8c14
 _ZTS13CWaterContext kind:data(any) addr:0x020d8c24 weak

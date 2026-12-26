@@ -3,6 +3,7 @@
 #include "main/code_0204f000.h"
 #include "unk_plain_types.h"
 #include "types.h"
+#include "main/code_020646d4.h"
 #include "ov003/code_0210aa8c.h"
 #include "ov003/code_021030cc.h"
 #include "main/code_02012214.h"
@@ -73,7 +74,9 @@ public:
     /* 794 */ s32 mUnk_794;
     /* 798 */ s32 mUnk_798;
     /* 79c */ s32 mUnk_79c;
-    /* 7a0 */ u8 mUnk_7a0[0xf0];
+    /* 7a0 */ ScriptRunner mUnk_7a0;
+    /* 7c4 */ u8 mUnk_7c4[0x80];
+    /* 844 */ u8 pad_844[0x4c];
     /* 890 */ s32 mUnk_890;
     /* 894 */ s32 mUnk_894;
     /* 898 */ s32 mUnk_898;

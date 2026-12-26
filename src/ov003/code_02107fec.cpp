@@ -87,14 +87,14 @@ void CSkyEventFlightState::Proc(class CSkyContext *a1, s32 a2) {
             state->mUnk_10 = 1;
         case 1:
             if (ctx->mUnk_18.mUnk_2ac <= 0) {
-                func_ov003_0210576c((u8 *) &ctx->mUnk_1fd0, (s8 *) "gameover");
+                ctx->mUnk_1fd0.func_ov003_0210576c((s8 *) "gameover");
                 state->mUnk_10 = 2;
             }
             break;
         case 2:
             break;
     }
-    if (((struct Unkov003_02105838 *) &ctx->mUnk_1fd0)->func_ov003_02105838() == 2) {
+    if ((&ctx->mUnk_1fd0)->func_ov003_02105838() == 2) {
         ctx->mUnk_e44 = 6;
     }
     v2 = &state->mUnk_14;

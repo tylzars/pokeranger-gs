@@ -156,7 +156,7 @@ void CDemoSignState::func_v0(CDemoContext *param_1) {
     mUnk_0c.func_ov028_020d79e8();
     a1->mUnk_65c = 0;
     a1->mUnk_1c8 = a1->mUnk_1c8 & ~4;
-    func_ov028_020d78e0((s32) &a1->mUnk_1e0, (s8 *) "sign_scene");
+    a1->mUnk_1e0.func_ov028_020d78e0((s8 *) "sign_scene");
     mUnk_04 = 0;
     if (a1->mUnk_660 != 1) {
         return;
@@ -195,7 +195,7 @@ void CDemoSignState::func_v1(CDemoContext *param_1, s32 a2) {
             }
             break;
         case 0:
-            if (((Unkov028_020d795c *) &a1->mUnk_1e0)->func_ov028_020d795c() == 2) {
+            if (a1->mUnk_1e0.func_ov028_020d795c() == 2) {
                 a1->mUnk_1c4 = 3;
                 return;
             }

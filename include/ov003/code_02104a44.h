@@ -1,12 +1,13 @@
 #pragma once
 
+#include "main/code_020646d4.h"
 #include "unk_plain_types.h"
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 
 struct Unkov003_02110478_11;
 
-struct Unkov003_02105838;
+struct Unkov003_0210566c;
 struct Unk01ff8050B;
 struct Unkov003_02104d0cA;
 class S02104bf0;
@@ -69,15 +70,21 @@ s32 func_ov003_02105644(struct UnkS32x7 *a0);
 struct Unkov003_0210566c {
     Unkov003_0210566c();
     ~Unkov003_0210566c();
+    void func_ov003_021056ac(s32 a1);
+    void func_ov003_02105708();
+    void func_ov003_02105720();
+    void func_ov003_0210576c(s8 *a1);
+    void func_ov003_0210579c(s8 *a1);
+    void func_ov003_021057f0(s8 *a1);
+    s32 func_ov003_02105838();
 
     /* 000 */ CScriptData mUnk_00;
     /* 018 */ CScriptData mUnk_18;
-    /* 030 */ u8 mUnk_30[0x224];
+    /* 030 */ ScriptRunner mUnk_30;
+    /* 054 */ u8 mUnk_54[0x200];
     /* 254 */ s32 mUnk_254;
 };
 
-void func_ov003_021056ac(void *a0, s32 a1);
-void func_ov003_02105708(s32 a0);
 s32 func_ov003_02104b60(s32 *a0);
 s32 func_ov003_02104ba8(s32 *a0);
 s32 func_ov003_02104bf0(S02104bf0 *a0);

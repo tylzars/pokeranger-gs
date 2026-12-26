@@ -48,7 +48,7 @@ struct Unkov023_020d3ed0Y;
 struct Unkov023_020d3ed0Z;
 struct Unkov023_020d5a44Y;
 struct Unkov023_020d5a44Z;
-struct Unkov023_020d7fc8;
+struct Unkov023_020d7dfc;
 struct Unkov023_020d9ddc;
 
 class CWaterColorFilter : public CDrawable {
@@ -104,7 +104,6 @@ public:
     /* 1870 */ CPlayerGauge *mUnk_1870;
     /* 1874 */ s32 mUnk_1874;
     /* 1878 */ struct Unkov023_020d7dfc mUnk_1878;
-    /* 1acc */ u8 pad_1acc[0x4];
     /* 1ad0 */ s32 mUnk_1ad0;
     /* 1ad4 */ s32 mUnk_1ad4;
     /* 1ad8 */ s32 mUnk_1ad8;
@@ -148,16 +147,6 @@ struct Unkov023_020d0fbc {
     /* 1ad4 */ s32 mUnk_1ad4;
 };
 
-struct Unkov023_020d7fc8 {
-    s32 func_ov023_020d7fc8();
-    /* 000 */ u8 pad_00[0x14];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ u8 pad_18[0x18];
-    /* 30 */ class ScriptRunner mUnk_30;
-    /* 54 */ u8 mUnk_54[0x200];
-    /* 254 */ s32 mUnk_254;
-};
-
 struct Unkov023_020d0ff8 {
     void func_ov023_020d0ff8();
     /* 0000 */ u8 pad_00[0x744];
@@ -167,7 +156,7 @@ struct Unkov023_020d0ff8 {
     /* 1854 */ u8 pad_1854[0x8];
     /* 185c */ s32 mUnk_185c;
     /* 1860 */ u8 pad_1860[0x18];
-    /* 1878 */ struct Unkov023_020d7fc8 mUnk_1878;
+    /* 1878 */ struct Unkov023_020d7dfc mUnk_1878;
 };
 
 struct Unkov023_020d1108 {
@@ -316,7 +305,7 @@ extern class CWaterGameOverState data_ov023_020db270;
 void func_ov023_020d0e44(s32 a0, const char *a1);
 s8 *func_ov023_020d0e74(s32 a0);
 void func_ov023_020d0e80(s32 a0);
-void *func_ov023_020d12d8(s32 a0);
+class CWaterEnemyObject *func_ov023_020d12d8(s32 a0);
 s32 func_ov023_020d1330(struct UnkS32x3 *a0);
 s32 func_ov023_020d134c(struct UnkS32x3 *a0);
 s32 func_ov023_020d1368(s32 *a0);

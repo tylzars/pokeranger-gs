@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_020646d4.h"
 #include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02010000.h"
@@ -119,7 +120,7 @@ public:
     /* 718 */ s32 mUnk_718;
     /* 71c */ u16 mUnk_71c;
     /* 71e */ u16 mUnk_71e;
-    /* 720 */ u8 mUnk_720[0x24];
+    /* 720 */ ScriptRunner mUnk_720;
     /* 744 */ u8 mUnk_744[0x80];
     /* 7c4 */ u8 pad_7c4[0x180];
     /* 944 */ s32 mUnk_944;

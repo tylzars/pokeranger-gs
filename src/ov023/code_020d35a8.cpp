@@ -48,7 +48,7 @@ void CWaterEnemyObject::func_v2(s32 a1) {
     s32 v4;
 
     if (func_ov023_020d37d4_inline(data_ov023_020d9470.mUnk_1854) == 1 && (mUnk_1d8 & 0x20000000) != 0) {
-        ((ScriptRunner *) ((u8 *) this + 0x720))->ExecInstructions(0xfffff);
+        mUnk_720.ExecInstructions(0xfffff);
     }
     switch (mUnk_1d4) {
         case 6:

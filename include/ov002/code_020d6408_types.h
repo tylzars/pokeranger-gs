@@ -367,9 +367,7 @@ public:
     /* 838 */ s32 mUnk_838;
     /* 83c */ u16 mUnk_83c;
     /* 83e */ u8 pad_83e[0x2];
-    /* 840 */ s32 mUnk_840;
-    /* 844 */ s32 *mUnk_844;
-    /* 848 */ u8 pad_848[0x1c];
+    /* 840 */ ScriptRunner mUnk_840;
     /* 864 */ u8 mUnk_864[0x80];
 };
 

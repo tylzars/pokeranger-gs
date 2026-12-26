@@ -89,7 +89,7 @@ CFieldNpc::CFieldNpc() : mUnk_834(0), mUnk_838(0) {
     mUnk_804 = 0x8000;
     mUnk_808.mUnk_04 = this;
     mUnk_808.mUnk_0c = 0x6000;
-    ((ScriptRunner *) &mUnk_840)->func_02065940(mUnk_864, 0x20);
+    mUnk_840.func_02065940(mUnk_864, 0x20);
     mUnk_7dc |= 0x80;
     mUnk_81c.mUnk_04 = this;
 }
@@ -222,9 +222,9 @@ s32 CFieldNpc::func_ov002_021063d8(CFieldContext *a1) {
             (a1->func_v11(-1)->mUnk_83c < 0 || a1->func_v11(-1)->mUnk_870 == 0)) {
             v1 = a1->mUnk_2018.func_02021700();
             if (v1) {
-                *--mUnk_844 = mUnk_08;
+                *--mUnk_840.mStackTop = mUnk_08;
                 OS_SPrintf(v2, "Touch%03d", mUnk_83c);
-                ((ScriptRunner *) &mUnk_840)->RunNamedFunction(v1, v2, 1);
+                mUnk_840.RunNamedFunction(v1, v2, 1);
             }
         }
     }

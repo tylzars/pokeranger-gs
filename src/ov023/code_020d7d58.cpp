@@ -67,13 +67,13 @@ Unkov023_020d7dfc::~Unkov023_020d7dfc() {
     func_ov023_020d7ea8();
 }
 
-void func_ov023_020d7e3c(s32 a0, s32 a1) {
+void Unkov023_020d7dfc::func_ov023_020d7e3c(s32 a1) {
     CBinaryFileLoadManage *v2;
 
     v2 = func_020aa2d4_inline();
-    data_020aa2d4->func_v0((void *) a0, a1, 0, 0);
-    v2->func_v0((void *) (a0 + 0x18), 0x512, 0, 0);
-    ((ScriptRunner *) (a0 + 0x30))->func_02065940((u8 *) (a0 + 0x54), 0x80);
+    data_020aa2d4->func_v0(&mUnk_00, a1, 0, 0);
+    v2->func_v0(&mUnk_18, 0x512, 0, 0);
+    mUnk_30.func_02065940(mUnk_54, 0x80);
 }
 
 void Unkov023_020d7dfc::func_ov023_020d7ea8() {

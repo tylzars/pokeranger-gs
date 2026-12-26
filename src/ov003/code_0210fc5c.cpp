@@ -109,7 +109,7 @@ static inline void func_ov003_0210fd6c_inline(CSkyEnemyObject *a0, Vec3 a1) {
 
 void CSkyEnemyObject::func_v2(s32 a1) {
     if ((mUnk_1e8 & 0x10000000) && !(mUnk_1e8 & 0x8200000)) {
-        ((ScriptRunner *) mUnk_7a0)->ExecInstructions(0xfffff);
+        mUnk_7a0.ExecInstructions(0xfffff);
     }
     switch (mUnk_1d4) {
         case 7:
@@ -1080,9 +1080,9 @@ void Unkov003_0210a90c::func_ov003_02111a40() {
     CSkyContext *v1;
 
     v1 = data_ov003_02123148;
-    ((ScriptRunner *) mUnk_7a0)->func_02065940(mUnk_7c4, 0x80);
-    ((ScriptRunner *) mUnk_7a0)->Reset();
-    ((ScriptRunner *) mUnk_7a0)->StartNamedFunction(((CScriptData *) &v1->mUnk_1fd0)->func_02021700(), mUnk_9c8);
+    mUnk_7a0.func_02065940(mUnk_7c4, 0x80);
+    mUnk_7a0.Reset();
+    mUnk_7a0.StartNamedFunction(v1->mUnk_1fd0.mUnk_00.func_02021700(), mUnk_9c8);
 }
 
 void CSkyEnemyObject::func_ov003_02111a94(s32 a1, s32 a2) {

@@ -27,11 +27,14 @@ struct Unkov023_020d7dfc {
     void func_ov023_020d7f2c(s8 *a1);
     void func_ov023_020d7f80(s8 *a1);
     void func_ov023_020d7ea8();
+    void func_ov023_020d7e3c(s32 a1);
+    s32 func_ov023_020d7fc8();
 
     /* 000 */ CScriptData mUnk_00;
     /* 018 */ CScriptData mUnk_18;
     /* 030 */ class ScriptRunner mUnk_30;
     /* 054 */ u8 mUnk_54[0x200];
+    /* 254 */ s32 mUnk_254;
 };
 
 struct Unkov023_020d8004 {
@@ -51,4 +54,3 @@ struct Unkov023_020d83c0 {
 
 extern u8 data_ov023_020d93bc[];
 
-void func_ov023_020d7e3c(s32 a0, s32 a1);

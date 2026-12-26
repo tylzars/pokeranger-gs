@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov028/code_020d1b80_ov028.h"
 #include "main/code_020646d4.h"
 #include "types.h"
 #include "ov028/code_020dd2bc.h"
@@ -13,7 +14,6 @@ class CDemoContext;
 struct Unk0200a910;
 class CDemoGameTitleState;
 struct Unkov028_020d42a8Y;
-struct Unkov028_020d795c;
 struct Unkov028_020d9968B;
 struct Unkov028_020db9d8;
 
@@ -102,12 +102,3 @@ public:
     /* 10 */ s32 mUnk_10;
 };
 
-struct Unkov028_020d795c {
-    s32 func_ov028_020d795c();
-    /* 000 */ u8 pad_00[0x14];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ u8 pad_18[0x18];
-    /* 30 */ class ScriptRunner mUnk_30;
-    /* 54 */ u8 mUnk_54[0x400];
-    /* 454 */ s32 mUnk_454;
-};
