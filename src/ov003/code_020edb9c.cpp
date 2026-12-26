@@ -101,7 +101,7 @@ void CCapturePokemon::func_v26() {
     mUnk_23c = 0;
     mUnk_212 = 1;
     mUnk_230 = 0x4c;
-    ((CCapturePokemon *) &mUnk_2fe4)->func_ov003_020f85d8();
+    mUnk_2fe4.func_ov003_020f85d8();
     mUnk_23e = 0;
     mUnk_241 = 0;
     mUnk_244 = 0;
@@ -369,7 +369,7 @@ void func_ov003_020ef740(s32 a0, s32 a1) {
     obj->mUnk_720.func_ov003_020f4698(a1);
     obj->mUnk_3c4c.func_v2(a1);
     obj->mUnk_3e20.func_v2(a1);
-    func_ov003_020f8668((Unkov003_020f8668 *) &obj->mUnk_2fe4, a1);
+    obj->mUnk_2fe4.func_ov003_020f8668(a1);
 }
 
 void CCapturePokemon::func_ov003_020ef91c(s32 a1) {
@@ -529,7 +529,7 @@ void CCapturePokemon::func_ov003_020efc34(s32 a1) {
                 return;
             }
             data_020b6468.func_020266dc(0xa4, -1);
-            func_ov003_020f88b0((Unkov003_020f8770 *) &mUnk_2fe4);
+            mUnk_2fe4.func_ov003_020f88b0();
             func_ov003_020f1c34();
             v3 = &mUnk_2e10;
             mUnk_f0.mUnk_04 = 0x190000;
@@ -869,7 +869,7 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
                 p->mUnk_3c4c.func_v6();
                 p->mUnk_3a78.func_02010668(v7, 0);
                 p->mUnk_3a78.func_v6();
-                ((CActor *) &p->mUnk_2fe4)->func_ov003_020f85e4(&data_ov003_0211e4dc);
+                p->mUnk_2fe4.func_ov003_020f85e4(&data_ov003_0211e4dc);
                 p->mUnk_2c3c.func_02010668(m->func_0200e61c(0x18d9, 0xff, 0x45), 0);
                 v10 = v2->func_ov003_020d4088() != 0 ? m->func_0200e61c(0x18dd, 1, 0x45)
                                                      : m->func_0200e61c(0x18dc, 1, 0x45);
@@ -1205,7 +1205,7 @@ void CCapturePokemon::func_v3() {
     } else {
         mUnk_720.func_ov003_020f483c(mUnk_1ea);
         mUnk_720.func_ov003_020f46e0();
-        func_ov003_020f872c((Unkov003_020f872c_2 *) &mUnk_2fe4);
+        mUnk_2fe4.func_ov003_020f872c();
         if (mUnk_369c != 0) {
             for (s32 i = 0; i < 8; i++) {
                 mUnk_351c[i].func_v5();
@@ -1585,7 +1585,7 @@ void CCapturePokemon::func_ov003_020f1a0c() {
     v1 = &data_020b797c.mUnk_13c;
     v2 = data_ov003_0211e22c->mUnk_1e;
     v3 = (v1->mUnk_06 & 1) != 0 ? 0xf0 : v2 * 6 + 0x3c;
-    func_ov003_020f8770((struct Unkov003_020f872c_2 *) &mUnk_2fe4, (Unkov003_020f8770V *) this, (u16) v3);
+    mUnk_2fe4.func_ov003_020f8770(this, (u16) v3);
     v4 = data_ov003_0211e22c;
     v4->mUnk_1e = v4->mUnk_1e + 1;
     if ((v1->mUnk_06 & 1) != 0) {

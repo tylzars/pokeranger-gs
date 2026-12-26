@@ -173,7 +173,6 @@ public:
     }
     void func_02010980(UnkS32x2 *a1);
     void func_ov028_020db290();
-    void func_ov003_020f85e4(CCaptureActorDataManage *a1);
     s32 func_ov002_020f5544();
 
     /* 004 */ u32 mUnk_04_0 : 1;

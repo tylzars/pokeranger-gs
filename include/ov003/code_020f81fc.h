@@ -10,9 +10,6 @@
 
 class CCapturePichuSupport;
 
-struct Unkov003_020f8770V;
-struct Unkov003_020f872c_2;
-struct Unkov003_020f8668;
 class CCaptureActorDataManage;
 struct Unkov003_020f8508_2;
 struct UnkStruct_020edb9cC;
@@ -92,7 +89,3 @@ struct Unkov003_0211c0b4 {
 extern struct Unkov003_0211c0b4 data_ov003_0211c0b4[10];
 
 void func_ov003_020f8508(struct Unkov003_020f8508_2 *a0, s32 a1, struct UnkStruct_020edb9cD *a2);
-void func_ov003_020f8668(struct Unkov003_020f8668 *a0, s32 a1);
-void func_ov003_020f872c(struct Unkov003_020f872c_2 *a0);
-void func_ov003_020f8770(struct Unkov003_020f872c_2 *a0, struct Unkov003_020f8770V *a1, u16 a2);
-void func_ov003_020f88b0(struct Unkov003_020f8770 *a0);

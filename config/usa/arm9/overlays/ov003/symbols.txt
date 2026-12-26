@@ -921,12 +921,12 @@ _ZN17Unkov003_0211e22819func_ov003_020f8478EPv kind:function(arm,size=0x68) addr
 _ZN17Unkov003_0211e22819func_ov003_020f84e0Ev kind:function(arm,size=0x28) addr:0x020f84e0
 _Z19func_ov003_020f8508P19Unkov003_020f8508_2iP19UnkStruct_020edb9cD kind:function(arm,size=0x80) addr:0x020f8508
 _ZN17Unkov003_020f850819func_ov003_020f8588Ev kind:function(arm,size=0x50) addr:0x020f8588
-_ZN15CCapturePokemon19func_ov003_020f85d8Ev kind:function(arm,size=0xc) addr:0x020f85d8
-_ZN6CActor19func_ov003_020f85e4EP23CCaptureActorDataManage kind:function(arm,size=0x84) addr:0x020f85e4
-_Z19func_ov003_020f8668P17Unkov003_020f8668i kind:function(arm,size=0xc4) addr:0x020f8668
-_Z19func_ov003_020f872cP19Unkov003_020f872c_2 kind:function(arm,size=0x44) addr:0x020f872c
-_Z19func_ov003_020f8770P19Unkov003_020f872c_2P18Unkov003_020f8770Vt kind:function(arm,size=0x140) addr:0x020f8770
-_Z19func_ov003_020f88b0P17Unkov003_020f8770 kind:function(arm,size=0xc) addr:0x020f88b0
+_ZN19UnkStruct_020edb9cC19func_ov003_020f85d8Ev kind:function(arm,size=0xc) addr:0x020f85d8
+_ZN19UnkStruct_020edb9cC19func_ov003_020f85e4EP23CCaptureActorDataManage kind:function(arm,size=0x84) addr:0x020f85e4
+_ZN19UnkStruct_020edb9cC19func_ov003_020f8668Ei kind:function(arm,size=0xc4) addr:0x020f8668
+_ZN19UnkStruct_020edb9cC19func_ov003_020f872cEv kind:function(arm,size=0x44) addr:0x020f872c
+_ZN19UnkStruct_020edb9cC19func_ov003_020f8770EP15CCapturePokemont kind:function(arm,size=0x140) addr:0x020f8770
+_ZN19UnkStruct_020edb9cC19func_ov003_020f88b0Ev kind:function(arm,size=0xc) addr:0x020f88b0
 _ZN13CCaptureActorC2Ev kind:function(arm,size=0x170) addr:0x020f88bc
 _ZN13CCaptureActorC1Ev kind:function(arm,size=0x170) addr:0x020f8a2c
 _ZN13CCaptureActorD1Ev kind:function(arm,size=0x14) addr:0x020f8b9c
@@ -2418,11 +2418,11 @@ _ZTI14CSkyRatiButton kind:data(any) addr:0x0211db9c
 _ZTS14CSkyRatiButton kind:data(byte[17]) addr:0x0211dba8
 _ZTV14CSkyRatiButton kind:data(any) addr:0x0211dbbc
 _ZTI13CSkyGameScene kind:data(any) addr:0x0211dc1c weak
-__FUNCTION__$7882 kind:data(byte[13]) addr:0x0211dc28 local
-__FUNCTION__$7890 kind:data(any) addr:0x0211dc38 local
+__FUNCTION__$7800 kind:data(byte[13]) addr:0x0211dc28 local
+__FUNCTION__$7808 kind:data(any) addr:0x0211dc38 local
 _ZTS13CSkyGameScene kind:data(any) addr:0x0211dc48 weak
 _ZTV13CSkyGameScene kind:data(any) addr:0x0211dc58
-@8020 kind:data(byte[17]) addr:0x0211dc98 local
+@7938 kind:data(byte[17]) addr:0x0211dc98 local
 _ZTI21CSkyGamePlayerControl kind:data(any) addr:0x0211dcac weak
 _ZTV21CSkyGamePlayerControl kind:data(any) addr:0x0211dcb4
 _ZTS21CSkyGamePlayerControl kind:data(any) addr:0x0211dcc0 weak

@@ -97,13 +97,19 @@ struct UnkStruct_020edb9cB {
 };
 
 struct UnkStruct_020edb9cC {
-    void func_ov003_020f85e4(struct Unk0200e61cY *a1);
+    void func_ov003_020f85d8();
+    void func_ov003_020f85e4(class CCaptureActorDataManage *a1);
+    void func_ov003_020f8668(s32 a1);
+    void func_ov003_020f872c();
+    void func_ov003_020f8770(class CCapturePokemon *a1, u16 a2);
+    void func_ov003_020f88b0();
 
     /* 000 */ CActor mUnk_00[2];
     /* 3a8 */ CCaptureParticle mUnk_3a8[8];
-    /* 528 */ u8 pad_528[0x8];
+    /* 528 */ s32 mUnk_528;
+    /* 52c */ s32 mUnk_52c;
     /* 530 */ u16 mUnk_530;
-    /* 532 */ u8 pad_532[0x2];
+    /* 532 */ u16 mUnk_532;
     /* 534 */ u8 mUnk_534;
     /* 535 */ u8 pad_535[0x3];
 };
@@ -206,7 +212,6 @@ public:
     void func_ov003_020f7744(s32 a1);
     void func_ov003_020f7804(u16 a1);
     void func_ov003_020f7944(s32 a1);
-    void func_ov003_020f85d8();
     void func_ov003_020ef53c();
     void func_ov003_020ef63c(u32 a1);
     void func_ov003_020efc34(s32 a1);
