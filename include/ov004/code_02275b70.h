@@ -15,7 +15,7 @@ extern "C" {
 s32 func_ov004_0226c4f4(void);
 s32 func_ov004_0226c524(u8 *a0);
 s32 func_ov004_0226c5b8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
-s32 func_ov004_0226f7c0(u8 *a0, s32 a1);
+s32 func_ov004_0226f7c0(UsbApResult *a0, s32 a1);
 s32 func_ov004_0226f830(void);
 s32 DWC_Free(s32 a0, void *a1, s32 a2);
 s32 func_ov004_022a5314(void);

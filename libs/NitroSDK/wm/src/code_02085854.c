@@ -7,7 +7,7 @@ s32 WM_Initialize(void *workBuffer, WirelessMessageCallback callback, u16 dmaNo)
     return func_0208587c(workBuffer, (s32(*)(...)) callback, dmaNo, 0);
 }
 
-s32 func_02085864(struct Unkov027_020d03acB *a0, void (*a1)(...), u16 a2, s32 a3) {
+s32 func_02085864(void *a0, void (*a1)(...), u16 a2, s32 a3) {
     s32 v1;
 
     v1 = 1;

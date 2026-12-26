@@ -36,9 +36,9 @@ extern u8 data_ov004_022ef354[];
 s32 _Z16InitRc4ByteStateP12Rc4ByteStatePhj();
 s32 CryptRc4Bytes();
 
-#define WORK (*(struct Unkov004_022ef354_2 **) data_ov004_022ef354)
+#define WORK (*(struct UsbApScanWork **) data_ov004_022ef354)
 
-extern struct Unkov004_022ef358 data_ov004_022ef358;
+extern struct UsbApSearchGlobals data_ov004_022ef358;
 
 void func_ov004_0226fc14();
 s32 func_ov004_0226f580();

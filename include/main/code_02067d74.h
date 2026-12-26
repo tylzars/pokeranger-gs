@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
 class Rc4State {
 public:
     void Init(const u8 *a1, u32 a2);
@@ -11,6 +12,7 @@ public:
     /* 004 */ s32 mSecondIndex;
     /* 008 */ s32 mTable[0x100];
 };
+#endif
 
 struct Rc4ByteState {
     /* 0 */ u8 mFirstIndex;
@@ -19,8 +21,10 @@ struct Rc4ByteState {
     /* 004 */ u8 mTable[0x100];
 };
 
+#ifdef __cplusplus
 extern "C" {
 void CryptRc4Bytes(void *a0, u8 *a1, u32 a2, u8 *a3);
 }
 
 void InitRc4ByteState(struct Rc4ByteState *a0, u8 *a1, u32 a2);
+#endif

@@ -4,6 +4,10 @@
 #include "code_022ab20c.h"
 #include "ov004/code_0226c000.h"
 #include "code_02085854.h"
+#include "code_02085554.h"
+#include "code_022a9fb4.h"
+#include "internet_connection.h"
+#include "main/code_02067d74.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -30,93 +34,54 @@ extern struct AccessPointKeys gAccessPointKeys;
 }
 #endif
 
-struct Unkov004_0226f830B;
-struct Unkov004_0226f830;
-struct Unkov004_022ef358;
-struct Unkov004_0226f1b0D_2;
-struct Unkov004_0226f1b0C_2;
-struct Unkov004_022ef354_2;
-struct Unkov004_0226f1b0E;
-struct Unkov004_0226f1b0F;
-struct Unkov004_0226f680;
-struct Unkov004_0226f1b0D_2 {
-    /* 00 */ u8 pad_00[0x6e];
-    /* 6e */ u16 mUnk_6e;
+struct WMBssDesc;
+
+// The settings of an access point, as the search returns them.
+struct UsbApRecord {
+    /* 00 */ u8 mSsid[0x20];
+    /* 20 */ u8 mUnk_20[0x24];
+    /* 44 */ u8 mWepKey[0x21];
+    /* 65 */ u8 mWepMode;
+    /* 66 */ u8 mFlags;
+    /* 67 */ u8 pad_67[0x7];
+    /* 6e */ u16 mCrc;
 };
 
-struct Unkov004_0226f1b0C_2 {
-    /* 00 */ struct Unkov004_0226f1b0D_2 mUnk_00[16];
-};
-
-struct Unkov004_022ef354_2 {
+struct UsbApScanWork {
     /* 0000 */ u8 pad_00[0xf00];
     /* 0f00 */ u8 mScanBuf[0x400];
     /* 1300 */ ScanExParam mScanExParam;
-    /* 1344 */ s32 (*mUnk_1344)();
-    /* 1348 */ struct Unkov004_0226f1b0C_2 mUnk_1348;
-    /* 1a48 */ u16 mUnk_1a48[16];
-    /* 1a68 */ u16 mUnk_1a68[16];
-    /* 1a88 */ s32 mUnk_1a88;
-    /* 1a8c */ s32 mUnk_1a8c;
-    /* 1a90 */ s32 mUnk_1a90;
+    /* 1344 */ s32 (*mScanCallback)();
+    /* 1348 */ struct UsbApRecord mRecords[16];
+    /* 1a48 */ u16 mLinkLevels[16];
+    /* 1a68 */ u16 mTgids[16];
+    /* 1a88 */ s32 mRecordCount;
+    /* 1a8c */ s32 mNextRecord;
+    /* 1a90 */ s32 mState;
     /* 1a94 */ u16 mUnk_1a94;
     /* 1a96 */ u16 mUnk_1a96;
     /* 1a98 */ u8 pad_1a98[0x1fe];
-    /* 1c96 */ struct Unk02067e0c mUnk_1c96;
+    /* 1c96 */ struct Rc4ByteState mRc4State;
 };
 
-struct Unkov004_0226f1b0E {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x2];
-    /* 06 */ u8 mUnk_06[0x3a];
-    /* 40 */ u16 mUnk_40;
-    /* 42 */ u8 pad_42[0x2];
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ u16 mUnk_48;
-    /* 4a */ u8 pad_4a[0x6];
-    /* 50 */ u8 mUnk_50[1];
+// One found access point.
+struct UsbApEntry {
+    /* 00 */ s32 mIsValid;
+    /* 04 */ u16 mLinkLevel;
+    /* 06 */ struct UsbApRecord mRecord;
+    /* 76 */ u8 pad_76[0x2];
 };
 
-struct Unkov004_0226f1b0F {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x4];
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ struct Unkov004_0226f1b0E *mUnk_10[1];
-};
-
-struct Unkov004_0226f680 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 mUnk_06[0x20];
-    /* 26 */ u8 mUnk_26[0x24];
-    /* 4a */ u8 mUnk_4a[0x21];
-    /* 6b */ u8 mUnk_6b;
-    /* 6c */ u8 mUnk_6c;
-    /* 6d */ u8 pad_6d[0xb];
-};
-
-// The buffers the found access point is copied to.
-struct Unkov004_0226f830B {
-    /* 00 */ u8 mUnk_00[0x20];
-    /* 20 */ u8 mUnk_20[0x20];
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ u8 mUnk_44[0xa];
-};
-
-struct Unkov004_0226f830 {
-    /* 000 */ struct Unkov004_0226f830B *mUnk_000;
-    /* 004 */ u64 mUnk_004;
-    /* 00c */ struct Unkov004_0226f680 mUnk_00c[0x10];
-    /* 78c */ s32 mUnk_78c;
+struct UsbApSearchWork {
+    /* 000 */ struct UsbApResult *mResult;
+    /* 004 */ u64 mStartTick;
+    /* 00c */ struct UsbApEntry mEntries[0x10];
+    /* 78c */ s32 mBestIndex;
     /* 790 */ s32 mUnk_790;
 };
 
-struct Unkov004_022ef358 {
-    /* 00 */ struct Unkov004_0226f830 *mUnk_00;
-    /* 04 */ struct Unkov004_022ef354_2 *mUnk_04;
-    /* 08 */ s32 mUnk_08;
+struct UsbApSearchGlobals {
+    /* 00 */ struct UsbApSearchWork *mWork;
+    /* 04 */ struct UsbApScanWork *mScanWork;
+    /* 08 */ s32 mState;
 };

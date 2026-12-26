@@ -97,8 +97,8 @@ s32 func_ov004_02275d28(void) {
             func_ov004_0226fb84();
             v4 = data_ov004_022ef470.mUnk_04;
             func_ov004_02275c74(
-                (s32) (v4)->mUnk_14, (s32) (v4)->mUnk_34,
-                (v4)->mUnk_54, (s32) (v4)->mUnk_58, 8);
+                (s32) (v4)->mUsbAp.mSsid, (s32) (v4)->mUsbAp.mWepKey,
+                (v4)->mUsbAp.mWepMode, (s32) (v4)->mUsbAp.mUnk_44, 8);
             v5 = (s32) data_ov004_022ef470.mUnk_04;
             ((DWCInetControl *) v5)->mUnk_10 = 0;
             return v5;
@@ -192,7 +192,7 @@ s32 func_ov004_02275e44(void) {
             data_ov004_022ef470.mUnk_00 = v4;
             func_ov004_02276018();
             DWC_InitInetEx(v5, v6, 1, (u16) v7);
-            func_ov004_0226f7c0(data_ov004_022ef470.mUnk_04->mUnk_14, 1);
+            func_ov004_0226f7c0(&data_ov004_022ef470.mUnk_04->mUsbAp, 1);
             data_ov004_022ef470.mUnk_04->mUnk_10 = 1;
             data_ov004_022ef470.mUnk_04->mAcState = 0;
             return 2;

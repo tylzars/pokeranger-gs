@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unkov004_022ef358;
+struct UsbApSearchGlobals;
 
 #ifdef __cplusplus
 extern "C" {
