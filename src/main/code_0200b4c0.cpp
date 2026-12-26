@@ -151,7 +151,7 @@ s32 CG2DCell::func_0200b888(s32 a1, s32 a2, s32 a3) {
     mUnk_08 = a1;
     v1 = mUnk_00;
     NNS_G2dInitCellAnimation((struct NNSG2dCellAnimation *) &mUnk_10,
-                             (NNSG2dAnimSequenceData *) NNS_G2dGetAnimSequenceByIdx(v1->mUnk_54.mUnk_18, (u16) a1),
+                             NNS_G2dGetAnimSequenceByIdx(v1->mUnk_54.mUnk_18, (u16) a1),
                              v1->mUnk_38.mUnk_18);
     if (a2 >= 0) {
         mUnk_18 = 0;

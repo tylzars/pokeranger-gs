@@ -33,7 +33,7 @@ s32 func_02067948(struct Unk02067818 *a0, s32 a1) {
     if (!v1) {
         return 0;
     }
-    return *(s32 *) (v1->mUnk_04 + func_02067818((struct Unk02067818 *) v1->mUnk_00, (s32) data_020a97fc)->mUnk_00);
+    return *(s32 *) (v1->mUnk_04 + func_02067818(v1->mUnk_00, (s32) data_020a97fc)->mUnk_00);
 }
 
 struct WvrState {

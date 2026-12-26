@@ -353,7 +353,7 @@ void CPokemonSkill::func_020530b4(s32 a1) {
     mUnk_5c = 0;
     mUnk_60 = 0;
     mUnk_0c = a1;
-    mUnk_180 = (Unk02053650 *) (func_v14(a1));
+    mUnk_180 = func_v14(a1);
     if (mUnk_0c == 0) {
         return;
     }
@@ -533,7 +533,7 @@ s32 CPokemonSkill::func_02053768(s32 a1) {
     class CCaptureActorDataManage *v3;
     s32 v4;
 
-    v1 = (struct Unk02053650 *) func_v14(a1);
+    v1 = func_v14(a1);
     if (!v1) {
         return 0;
     }

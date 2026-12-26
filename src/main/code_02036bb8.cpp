@@ -1463,7 +1463,7 @@ void func_02039924(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         b.mUnk_02 = 0x54;
         b.mUnk_34.mUnk_00 = a2->mUnk_38.mUnk_00;
         b.mUnk_34.mUnk_04 = a2->mUnk_38.mUnk_04;
-        data_020b6468.func_020237f0((UnkStruct_02023088 *) (&b));
+        data_020b6468.func_020237f0(&b);
         a1->mUnk_40 = 0;
     }
     a2->mUnk_58.func_020307c4(1);

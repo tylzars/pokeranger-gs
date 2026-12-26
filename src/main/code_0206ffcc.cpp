@@ -66,7 +66,7 @@ void QueueLoadCommand(s32 a0, s32 a1, void *a2[], u32 a3, u32 a4, void *a5) {
         v2->mCommandCount--;
         FreeCommandBuffer(v1);
     }
-    v1 = (LoadCommand *) AllocLoadCommand();
+    v1 = AllocLoadCommand();
     v1->mPlayer = v2;
     v1->mStatus = a0;
     v1->mChannelCount = a1;

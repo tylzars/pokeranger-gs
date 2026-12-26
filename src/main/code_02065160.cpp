@@ -82,7 +82,7 @@ struct ScriptFunction *FindFunctionInBlocks(ScriptNameWords *a0, struct ScriptBl
     struct ScriptBlock *v1;
     struct ScriptFunction *v2;
 
-    for (v1 = (struct ScriptBlock *) gScriptTables.mUnk_00; v1 != 0; v1 = v1->mNext) {
+    for (v1 = gScriptTables.mUnk_00; v1 != 0; v1 = v1->mNext) {
         v2 = FindFunctionEntry(v1, a0);
         if (v2 != 0) {
             if (a1 != 0) {

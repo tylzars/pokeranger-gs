@@ -408,7 +408,7 @@ void CActorEffect::func_v25(s32 a1) {
             case 7: {
                 struct Unk0205103cD *b = &a->mUnk_224.mUnk_00_9;
                 a->mUnk_b0.func_02013a88(b->mUnk_14, b->mUnk_08);
-                a->mUnk_208 = *(Unk020031ac *) func_v11();
+                a->mUnk_208 = *func_v11();
                 func_0205103c_inline3(a, a->mUnk_124, a->mUnk_148.mUnk_18 << 7);
                 break;
             }

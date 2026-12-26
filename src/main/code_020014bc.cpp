@@ -242,7 +242,7 @@ s32 CTouchPanelDirect::func_v3(struct UnkU16x4 *a1) {
 
 void CTouchPanelDirect::func_02001ab8() {
     if (mUnk_92 != 1) {
-        TP_RequestAutoSamplingStartAsync(0, 4, (TPData *) &mUnk_42, 9);
+        TP_RequestAutoSamplingStartAsync(0, 4, &mUnk_42, 9);
         TP_WaitBusy(2);
         TP_CheckError(2);
     }

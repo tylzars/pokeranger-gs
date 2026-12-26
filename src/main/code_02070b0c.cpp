@@ -80,7 +80,7 @@ void StrmWorkerLoop(void *a0) {
         OS_SleepThread(&v1->mThreadQueue);
         while (TRUE) {
             OS_LockMutex(&v1->mLoadMutex);
-            v2 = PopLoadCommand((struct NNSFndList *) &v1->mCommandList);
+            v2 = (struct Unk0206ff10Y *) PopLoadCommand(&v1->mCommandList);
             if (!v2) {
                 OS_UnlockMutex(&v1->mLoadMutex);
                 break;

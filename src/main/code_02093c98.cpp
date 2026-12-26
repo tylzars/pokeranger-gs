@@ -19,12 +19,12 @@ s32 StepUnwindWalk(UnwindWalk *a0) {
         v1 = a0->mInfo.mAction;
         if (v1 == 0 || (*v1 & 0x80)) {
             FindExceptionRecordForAddress(
-                RestoreFrameRegistersFromStack((ThrowState *) &a0->mState, (UnwindInfo *) a0, v1),
+                RestoreFrameRegistersFromStack(&a0->mState, (UnwindInfo *) a0, v1),
                 (struct Unk020954ac *) a0);
             if (a0->mInfo.mFrameHeader == 0) {
                 return 0xff;
             }
-            ParseExceptionFrameRecord((ThrowState *) &a0->mState, (UnwindInfo *) a0);
+            ParseExceptionFrameRecord(&a0->mState, (UnwindInfo *) a0);
             if (a0->mInfo.mAction == 0) {
                 continue;
             }
