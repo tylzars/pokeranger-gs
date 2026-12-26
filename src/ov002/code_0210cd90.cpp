@@ -977,14 +977,8 @@ s32 CCommuContext::func_ov002_0210f358(s32 a1) {
     return a1;
 }
 
-struct Unkov002_0210f37cB {
-    /* 00 */ u8 pad_00[0x4c];
-    /* 4c */ s32 (*mUnk_4c)(...);
-};
-
 s32 CCommuContext::func_v29() {
-    struct Unkov002_0210f37cB **a0 = (struct Unkov002_0210f37cB **) this;
-    struct Unk020b8878 *v0 = &data_020b874c.mUnk_12c[(*a0)->mUnk_4c(a0)];
+    struct Unk020b8878 *v0 = &data_020b874c.mUnk_12c[func_v19()];
 
     return v0->mUnk_08 == 0xd5;
 }

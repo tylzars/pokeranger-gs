@@ -83,8 +83,7 @@ struct Unkov002_020defd4_3 {
     /* 53 */ u8 mUnk_53;
     /* 54 */ struct Unkov002_020dbab8A mUnk_54[3];
     /* b4 */ struct Unkov002_02126750 mUnk_b4;
-    /* bc */ s32 mUnk_bc;
-    /* c0 */ s32 mUnk_c0;
+    /* bc */ Unk020031ac mUnk_bc;
 };
 
 struct Unkov002_020ddbd0V_2 {

@@ -1491,53 +1491,18 @@ void CFieldTargetClearState::func_ov002_020de528() {
 
 typedef s32 (*FN)(...);
 
-struct Unk020de5fcObj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual struct Unk020fa76c *v11();
-};
-struct Unk020de5fcEl {
-    struct Unk020fa76c p0, p1, p2;
-    u8 pad[0x10];
-};
-struct Unk020de5fcSub {
-    u8 pad[0x38];
-    s32 mUnk_38;
-    u8 pad3c[0x24];
-    struct Unk020de5fcEl el[4];
-};
-struct Unk020de5fcThis {
-    u8 pad[0x78];
-    struct Unk020de5fcObj *mUnk_78[4];
-    u8 pad88[0x2c8];
-    struct Unk020de5fcSub mUnk_350;
-    u8 pad450[0x56c - 0x350 - sizeof(struct Unk020de5fcSub)];
-    struct Unk020fa76c mUnk_56c;
-    u8 pad574[0x238];
-    struct Unk020de5fcObj *mUnk_7ac;
-};
 void CFieldTargetClearState::func_ov002_020de5fc() {
-    struct Unk020de5fcThis *t = (struct Unk020de5fcThis *) (s32) this;
-    struct Unk020de5fcSub *s = &t->mUnk_350;
-    struct Unk020fa76c v1 = *t->mUnk_7ac->v11();
+    Unkov002_020ddbd0V_2 *s = &mUnk_350;
+    Unk020031ac v1 = *mUnk_7ac->func_v11();
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (t->mUnk_78[i]) {
-            s->el[i].p0 = s->el[i].p1 = *t->mUnk_78[i]->v11();
+        if (mUnk_78[i]) {
+            s->mUnk_50[i].mUnk_10 = s->mUnk_50[i].mUnk_18 = *mUnk_78[i]->func_v11();
         }
-        s->el[i].p2 = v1;
+        s->mUnk_50[i].mUnk_20 = v1;
     }
-    t->mUnk_350.mUnk_38 = 0;
-    t->mUnk_56c = v1;
+    mUnk_350.mUnk_38 = 0;
+    mUnk_350.mUnk_160.mUnk_bc = v1;
 }
 
 void CFieldTargetClearState::func_ov002_020de6a4() {
@@ -1867,8 +1832,8 @@ void CFieldTargetClearState::func_ov002_020dedf4() {
     s32 base = mUnk_7ac->mUnk_f0.mUnk_04 + mUnk_7ac->mUnk_f0.mUnk_08;
     pos.mUnk_04 = mUnk_7ac->func_v11()->mUnk_04 - base + y;
     pos.mUnk_00 += (MATH_Rand16_i(&gRandContext, 0xc) - 6) << 0xc;
-    mUnk_350.mUnk_160.mUnk_bc = pos.mUnk_00;
-    mUnk_350.mUnk_160.mUnk_c0 = pos.mUnk_04;
+    mUnk_350.mUnk_160.mUnk_bc.mUnk_00 = pos.mUnk_00;
+    mUnk_350.mUnk_160.mUnk_bc.mUnk_04 = pos.mUnk_04;
 }
 
 struct Unkov002_020defd4Pos {
