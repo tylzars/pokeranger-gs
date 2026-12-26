@@ -387,7 +387,7 @@ void UnkStruct_020ea1a0::func_ov002_020ea54c(CFieldPokemon *a1) {
             }
             q->mUnk_14.mUnk_10c = (CFieldActor *) mUnk_00;
         } else {
-            q->mUnk_14.mUnk_10c = (CFieldActor *) mUnk_04[k - 2];
+            q->mUnk_14.mUnk_10c = mUnk_04[k - 2];
         }
     }
     (mUnk_04 + mUnk_28)[-1] = 0;

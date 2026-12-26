@@ -88,7 +88,7 @@ void CCommuPokemonManage::func_ov002_0210c334(s32 a1, s32 a2) {
                 if (v9 != 0) {
                     func_ov002_0210c520(v6);
                 } else if (data_020b874c.mUnk_04 != 0) {
-                    func_ov002_0210cd4c(a1, (CFieldWildPokemon *) v6);
+                    func_ov002_0210cd4c(a1, v6);
                 }
                 func_ov002_0210c5e8((CCommuDataManager *) a2, v6, v8);
             }
