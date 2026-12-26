@@ -1531,7 +1531,6 @@ void func_02039c6c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
     }
 }
 
-// non-matching: size, frame
 static inline s32 func_02039e60_inline(s32 x, s32 y) {
     return FX_Atan2Idx(x, y);
 }
