@@ -111,10 +111,36 @@ s32 func_ov026_020df074(...);
 s32 func_ov026_020df6a0(...);
 s32 func_ov026_020df740(...);
 
-// non-matching: sched
+void CMultiPlayQuestFailureScene::func_v3() {
+    CMultiPlayMenuScene::func_v3();
+    func_020182e8((u8 *) mUnk_23c4);
+    if (mUnk_2508 == 0) {
+        return;
+    }
+    G3X_Reset();
+    void *v1 = &data_020ab4a0;
+    func_0200ce88((Unk0200ce64 *) v1);
+    func_0200cf88((Unk0200ce64 *) v1);
+    for (s32 i = 0; i < 4; i++) {
+        if (mUnk_24f0[i]) {
+            mUnk_24f0[i]->mUnk_13c = mUnk_2500;
+            mUnk_24f0[i]->func_v3();
+        }
+    }
+    func_0200cef8((Unk0200ce64 *) v1);
+    reg_G3_SWAP_BUFFERS = 1;
+}
+
+void CMultiPlayQuestFailureScene::func_ov026_020e0d40(s32 a1) {
+    mUnk_244c = a1;
+    mUnk_2450 = 0;
+}
+
 CMultiPlayQuestResultScene::CMultiPlayQuestResultScene()
     : CMultiPlayMenuScene(1), mUnk_23c4(0), mUnk_23c8(0), mUnk_23dc(0), mUnk_23e0(0), mUnk_23e4(0), mUnk_23e8(1),
       mUnk_23ec(6), mUnk_23f0(0), mUnk_242c(0) {
+    CMultiPlayQuestResultScene *self = this;
+
     mUnk_25c0 = 0x19;
     mUnk_25c4 = 0x19;
     mUnk_25c8 = 0;
@@ -127,14 +153,14 @@ CMultiPlayQuestResultScene::CMultiPlayQuestResultScene()
     MI_CpuFill8(mUnk_2430, 0, 0x10);
     MI_CpuFill8(mUnk_2440, 0, 0x20);
     MI_CpuFill8(mUnk_2460, 0, 0x10);
-    mUnk_2440[0] = -0x28;
-    mUnk_2440[1] = -0xa;
-    mUnk_2440[2] = 0x28;
-    mUnk_2440[3] = -0xa;
-    mUnk_2440[4] = -0x48;
-    mUnk_2440[5] = -0x1a;
-    mUnk_2440[6] = 0x48;
-    mUnk_2440[7] = -0x1a;
+    self->mUnk_2440[0] = -0x28;
+    self->mUnk_2440[1] = -0xa;
+    self->mUnk_2440[2] = 0x28;
+    self->mUnk_2440[3] = -0xa;
+    self->mUnk_2440[4] = -0x48;
+    self->mUnk_2440[5] = -0x1a;
+    self->mUnk_2440[6] = 0x48;
+    self->mUnk_2440[7] = -0x1a;
 }
 
 CMultiPlayQuestResultScene::~CMultiPlayQuestResultScene() {}
