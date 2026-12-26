@@ -72,7 +72,7 @@ struct Unkov023_020d7a78X {
 };
 
 void func_ov023_020d7a78(Unkov023_020d7a78X *a0, s32 a1) {
-    s32 v1;
+    Unk02010668 *v1;
     u32 v2;
     struct Unkov023_020d7a78Y *v4;
     s32 v6;
@@ -80,10 +80,10 @@ void func_ov023_020d7a78(Unkov023_020d7a78X *a0, s32 a1) {
     if (!a0->mUnk_08) {
         return;
     }
-    v1 = (s32) ((CActorDataManage *) a1)->func_0200e724(0x24e9, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+    v1 = ((CActorDataManage *) a1)->func_0200e724(0x24e9, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     for (v2 = 0; v2 < a0->mUnk_04; v2++) {
         ((CActorManage *) a0)->func_02012934(0, 1);
-        ((CActor *) a0->mUnk_08[v2])->func_02010668((Unk02010668 *) v1, 0);
+        ((CActor *) a0->mUnk_08[v2])->func_02010668(v1, 0);
         a0->mUnk_08[v2]->mUnk_128 = 1;
         a0->mUnk_08[v2]->mUnk_130 = 0x300;
         a0->mUnk_08[v2]->mUnk_00->mUnk_14(a0->mUnk_08[v2], 1, 0);

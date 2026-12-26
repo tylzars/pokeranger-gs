@@ -524,18 +524,18 @@ s32 CFieldPlayer::func_ov002_02101068() {
 }
 
 void CFieldPlayer::func_ov002_0210107c() {
-    s32 v1;
+    Unk02010668 *v1;
     CActor *v2;
 
     func_02010668(mUnk_81c, (s32) mUnk_888);
     mUnk_7c4 = 0x4cc;
     mUnk_7c8 = 0x4cc;
     mUnk_7ba = 0;
-    v1 = (s32) data_ov002_021260f0.mUnk_38;
+    v1 = data_ov002_021260f0.mUnk_38;
     if (v1 == 0) {
         return;
     }
-    mUnk_5e0.func_02010668((Unk02010668 *) v1, 0);
+    mUnk_5e0.func_02010668(v1, 0);
     v2 = &mUnk_5e0;
     v2->func_v5(1, 0);
 }
@@ -545,7 +545,7 @@ void CFieldPlayer::func_ov002_021010e4() {
     Unk0205f25c *v2;
     s32 v3;
     s32 v4;
-    s32 v5;
+    Unk02010668 *v5;
     CActor *v6;
 
     func_02010668(mUnk_820, (s32) mUnk_88c);
@@ -570,11 +570,11 @@ void CFieldPlayer::func_ov002_021010e4() {
     mUnk_7c4 = v4;
     mUnk_7c8 = v4;
     mUnk_7ba = 4;
-    v5 = (s32) data_ov002_021260f0.mUnk_38;
+    v5 = data_ov002_021260f0.mUnk_38;
     if (v5 == 0) {
         return;
     }
-    mUnk_5e0.func_02010668((Unk02010668 *) v5, 0);
+    mUnk_5e0.func_02010668(v5, 0);
     v6 = &mUnk_5e0;
     v6->func_v5(1, 0);
 }

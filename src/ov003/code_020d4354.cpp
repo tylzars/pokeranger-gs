@@ -131,7 +131,7 @@ void func_ov003_020d4774(s32 a0) {
     u8 *ge4dc = ((u8 *) &data_ov003_0211e4dc);
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
-    s32 v3;
+    Unk02010668 *v3;
     class CActor *v4;
     class CActor *v5;
 
@@ -148,14 +148,14 @@ void func_ov003_020d4774(s32 a0) {
     ((UnkStruct_0205aec4 *) &o->mUnk_00[1])->func_0205b424(0x28, 1);
     ((UnkStruct_0205aec4 *) &o->mUnk_00[2])->func_0205b424(0x28, 1);
     ((UnkStruct_0205aec4 *) &o->mUnk_00[2])->func_0205b46c(0x7fff);
-    v3 = (s32) ((CActorDataManage *) ge4dc)->func_0200e61c(0x1000160, -1, 0x45);
+    v3 = ((CActorDataManage *) ge4dc)->func_0200e61c(0x1000160, -1, 0x45);
     if (v3 != 0) {
-        o->mUnk_117c.func_02010668((Unk02010668 *) v3, 0);
+        o->mUnk_117c.func_02010668(v3, 0);
         v4 = &o->mUnk_117c;
         v4->func_v5(0x400, 1);
         o->mUnk_117c.mUnk_128 = 1;
         o->mUnk_117c.mUnk_130 = 0x8ab;
-        o->mUnk_1350.func_02010668((Unk02010668 *) v3, 0);
+        o->mUnk_1350.func_02010668(v3, 0);
         v5 = &o->mUnk_1350;
         v5->func_v5(0x800, 1);
         o->mUnk_1350.mUnk_128 = 1;

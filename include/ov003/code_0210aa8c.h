@@ -25,7 +25,7 @@ public:
     void func_ov003_0210acc8();
     void func_ov003_0210b0e4(s32 a1);
     void func_ov003_0210b358();
-    void func_ov003_0210b3a8(void *a1);
+    void func_ov003_0210b3a8(class Unkov003_02122cd8 *a1);
     void func_ov003_0210b3c4(s32 a1);
 
     /* 004 */ CSkyActor mUnk_04[2];

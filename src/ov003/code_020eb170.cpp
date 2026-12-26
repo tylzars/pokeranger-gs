@@ -358,8 +358,8 @@ void Unkov003_020eb7c4::func_ov003_020ebad8() {
 }
 
 s32 Unkov003_020eb7c4::func_ov003_020ebbd0() {
-    s32 v2;
-    s32 v3;
+    Unk02010668 *v2;
+    Unk02010668 *v3;
     s32 v4;
     CActor *v7;
     CActor *v8;
@@ -371,22 +371,22 @@ s32 Unkov003_020eb7c4::func_ov003_020ebbd0() {
     if (mUnk_eb8->func_0200e61c(0x18df, 0xff, 0x45) == 0) {
         return 0;
     }
-    v2 = (s32) mUnk_eb8->func_0200e61c(0x18dc, 1, 0x45);
+    v2 = mUnk_eb8->func_0200e61c(0x18dc, 1, 0x45);
     if (v2 == 0) {
         return 0;
     }
-    v3 = (s32) mUnk_eb8->func_0200e61c(0x18d9, 0xff, 0x45);
+    v3 = mUnk_eb8->func_0200e61c(0x18d9, 0xff, 0x45);
     if (v3 == 0) {
         return 0;
     }
     for (v4 = 0; v4 < 8; v4++) {
-        mUnk_14[v4].func_02010668((Unk02010668 *) v3, 0);
+        mUnk_14[v4].func_02010668(v3, 0);
         mUnk_14[v4].mUnk_128 = 1;
         mUnk_14[v4].mUnk_130 = 0x841;
     }
     v7 = mUnk_ec4;
     if (v7) {
-        v7->func_02010668((Unk02010668 *) v2, 0);
+        v7->func_02010668(v2, 0);
         v8 = mUnk_ec4;
         v8->func_v5(1, 0);
         mUnk_ec4->mUnk_12c = -0x100;

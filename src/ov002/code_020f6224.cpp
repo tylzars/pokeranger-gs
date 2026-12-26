@@ -106,7 +106,7 @@ CFieldActor::CFieldActor() {
 }
 
 void CFieldActor::func_v4() {
-    s32 v1;
+    Unk02010668 *v1;
 
     CActor::func_v4();
     mUnk_04_1 = 1;
@@ -120,9 +120,9 @@ void CFieldActor::func_v4() {
     mUnk_7c8 = 0x4cc;
     mUnk_7cc.mUnk_00 = 0;
     mUnk_7cc.mUnk_04 = 0;
-    v1 = (s32) data_ov002_021260f0.mUnk_38;
+    v1 = data_ov002_021260f0.mUnk_38;
     if (v1 != 0) {
-        mUnk_5e0.func_02010668((Unk02010668 *) v1, 0);
+        mUnk_5e0.func_02010668(v1, 0);
         mUnk_5e0.func_v6();
         mUnk_5e0.func_v5(1, 0);
         mUnk_5e0.mUnk_12c = -0x100;

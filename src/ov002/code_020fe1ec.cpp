@@ -668,13 +668,13 @@ void CFieldWildPokemon::func_v36(s32 a1) {
 }
 
 s32 CFieldWildPokemon::func_ov002_020ff2dc() {
-    struct Unk020bd32c_12 *v1;
+    Unk020bd32c *v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
-    v1 = (Unk020bd32c_12 *) (&data_020bd32c);
+    v1 = (&data_020bd32c);
     v2 = mUnk_08;
     v3 = 1;
     if ((v1->mUnk_00->mUnk_1ce8[v1->mUnk_04] & (1 << (u16) v2)) == 0) {
@@ -684,8 +684,8 @@ s32 CFieldWildPokemon::func_ov002_020ff2dc() {
         return 1;
     }
     for (v4 = 0; v4 < 4; v4++) {
-        for (v5 = 0; v5 < ((Unk020bd32c *) v1)->func_0205cbb4(v4); v5++) {
-            if (v2 == ((Unk020bd32c *) v1)->func_0205ccf0(v5, v4)) {
+        for (v5 = 0; v5 < v1->func_0205cbb4(v4); v5++) {
+            if (v2 == v1->func_0205ccf0(v5, v4)) {
                 return 1;
             }
         }

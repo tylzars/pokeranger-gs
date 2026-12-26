@@ -361,7 +361,7 @@ void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
     UnkStruct_020422a4 *v1;
     s32 v2;
     struct Unk020422a4B *v4;
-    s32 v5;
+    Unk02010668 *v5;
     CCommuFieldUpper *v6;
     struct UnkS16x2 *v7;
     UnkStruct_021100d8 *v8;
@@ -378,7 +378,7 @@ void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
     v4 = &data_020b874c.mUnk_12c[v1->vfunc_74()].mUnk_21a;
     v4->mUnk_01 = (v4->mUnk_01 & 0xf0) | (y & 0xf);
     if (v2 != 0) {
-        v5 = (s32) data_ov002_021260f0.func_0200e61c(0x8a5, -1, 5);
+        v5 = data_ov002_021260f0.func_0200e61c(0x8a5, -1, 5);
         v6 = mUnk_2434;
         if (v6 != 0) {
             v6->func_0204c1e4();
@@ -387,7 +387,7 @@ void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
             v8 = (UnkStruct_021100d8 *) (void *) mUnk_237c->func_02012934(0, 1);
             v8->mUnk_7f4 = 2;
             v8->func_v9(v7->mUnk_00 << 0xc, v7->mUnk_02 << 0xc);
-            v8->func_02010668((Unk02010668 *) v5, 0);
+            v8->func_02010668(v5, 0);
             v8->func_v6();
             v8->func_v5(4, 0);
             v8->mUnk_7f0 = 0;
