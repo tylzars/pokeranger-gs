@@ -6,11 +6,11 @@
 #include "string.h"
 
 u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const char *name, void *header) {
-    Unk02068e38 *d;
-    Unk02068e38 *e;
+    ArchiveBlock *d;
+    ArchiveBlock *e;
     u8 *f;
     s32 h;
-    Unk02068e38 *g;
+    ArchiveBlock *g;
     u8 *i;
     d = 0;
     e = 0;
@@ -20,7 +20,7 @@ u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const char *name, void *header
     }
     g = (header + ((NNSiFndArchiveHeader *) header)->mHeaderSize);
     for (h = 0; h < ((NNSiFndArchiveHeader *) header)->mDataBlocks; h++) {
-        switch (g->mUnk_00) {
+        switch (g->mKind) {
             case 0x46415442:
                 d = g;
                 break;
@@ -34,7 +34,7 @@ u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const char *name, void *header
                 break;
         }
 
-        g = PTR_AT(Unk02068e38, g, g->mUnk_04);
+        g = PTR_AT(ArchiveBlock, g, g->mSize);
     }
 
     FS_InitArchive(&archive->mFsArchive);
@@ -46,7 +46,7 @@ u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const char *name, void *header
     if (!FS_RegisterArchiveName(&archive->mFsArchive, name, strlen(name))) {
         return 0;
     }
-    if (FS_LoadArchive(&archive->mFsArchive, f, (u8 *) d + 12 - f, d->mUnk_04 - 12, (u8 *) e + 8 - f, e->mUnk_04 - 8, 0,
+    if (FS_LoadArchive(&archive->mFsArchive, f, (u8 *) d->mEntries - f, d->mSize - 12, (u8 *) e + 8 - f, e->mSize - 8, 0,
                        0)) {
         return 1;
     }

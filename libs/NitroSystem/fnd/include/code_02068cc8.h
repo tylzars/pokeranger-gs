@@ -5,16 +5,24 @@
 #include "code_02068b4c.h"
 #include "code_02068e10.h"
 
-typedef struct Unk02068e38 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-} Unk02068e38;
+// File table entry: the start and end of a file.
+typedef struct FSArchiveFAT {
+    /* 0 */ u32 mTop;
+    /* 4 */ u32 mBottom;
+} FSArchiveFAT;
+
+// One block of an archive: its kind and size; in the file table block, the number of files and then their offsets.
+typedef struct ArchiveBlock {
+    /* 00 */ u32 mKind;
+    /* 04 */ u32 mSize;
+    /* 08 */ u16 mNumFiles;
+    /* 0c */ FSArchiveFAT mEntries[1];
+} ArchiveBlock;
 
 typedef struct NNSFndArchive {
     /* 00 */ FSArchive mFsArchive;
     /* 5c */ void *mArcBinary;
-    /* 60 */ Unk02068e38 *mFatData;
+    /* 60 */ ArchiveBlock *mFatData;
     /* 64 */ u8 *mFileImage;
 } NNSFndArchive;
 
