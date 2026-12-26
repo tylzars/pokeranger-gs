@@ -560,9 +560,19 @@ src/main/code_02036a40.cpp:
 
 // provisional: file name and boundaries
 src/main/code_02036bb8.cpp:
-    .text       start:0x02036bb8 end:0x0203a9c8
-    .rodata     start:0x0209c1d4 end:0x0209c1f4
-    .data       start:0x020a4194 end:0x020a437c
+    .text       start:0x02036bb8 end:0x0203a4d8
+    .rodata     start:0x0209c1c0 end:0x0209c260
+    .data       start:0x020a4194 end:0x020a42d8
+
+// provisional: file name and boundaries
+src/main/code_0203a4d8.cpp:
+    .text       start:0x0203a4d8 end:0x0203a7f0
+    .rodata     start:0x0209c260 end:0x0209c274
+    .data       start:0x020a42d8 end:0x020a437c
+
+// provisional: file name and boundaries
+src/main/code_0203a7f0.cpp:
+    .text       start:0x0203a7f0 end:0x0203a9c8
 
 // provisional: file name and boundaries
 src/main/code_0203a9c8.cpp:
