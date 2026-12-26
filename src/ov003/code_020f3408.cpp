@@ -293,7 +293,7 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f3968(s32 a1, s32 a2, Unko
     v1->func_ov003_020f158c(a4);
     v1->mUnk_1ea = v1->func_ov003_020f1e60();
     v1->func_ov003_020f217c(0, 0);
-    ((CActor *) v1)->func_v6();
+    v1->func_v6();
     v3 = v1->mUnk_1ea;
     v1->mUnk_720.func_ov003_020f4504(v2->mUnk_48, v3, v1->func_ov003_020f1e60());
     v1->mUnk_212 = v1->mUnk_212 | 4;
@@ -303,8 +303,8 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f3968(s32 a1, s32 a2, Unko
     }
     v6 = v4 + a1;
     Unk020031ac p = data_ov003_02122194[v6];
-    ((CActor *) v1)->func_v9(p.mUnk_00, p.mUnk_04);
-    ((CActor *) v1)->func_02010968(0x6000);
+    v1->func_v9(p.mUnk_00, p.mUnk_04);
+    v1->func_02010968(0x6000);
     v1->mUnk_212 = v1->mUnk_212 | 1;
     return v1;
 }

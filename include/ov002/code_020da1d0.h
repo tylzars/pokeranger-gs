@@ -22,6 +22,15 @@ class CFieldEventActorManage : public CActorManage {
 public:
     virtual ~CFieldEventActorManage() {}
     virtual CActor *func_v8();
+    class CFieldActor *func_02012934(CActor *a1, s32 a2) {
+        return (class CFieldActor *) CActorManage::func_02012934(a1, a2);
+    }
+    class CFieldActor *func_02012dd0(u32 a1) {
+        return (class CFieldActor *) CActorManage::func_02012dd0(a1);
+    }
+    class CFieldActor *func_02012e2c(s32 a1) {
+        return (class CFieldActor *) CActorManage::func_02012e2c(a1);
+    }
 };
 
 void func_ov002_020dabcc(s32 (****a0)(...), s32 a1, void *a2);

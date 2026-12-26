@@ -2237,22 +2237,22 @@ _ZTV20CCaptureRunawayState kind:data(any) addr:0x0211c3c0
 _ZTI19CCaptureRewardState kind:data(any) addr:0x0211c3e0 weak
 _ZTS19CCaptureRewardState kind:data(byte[22]) addr:0x0211c3ec weak
 _ZTV19CCaptureRewardState kind:data(any) addr:0x0211c404
-__FUNCTION__$7610 kind:data(byte[5]) addr:0x0211c424 local
-__FUNCTION__$7651 kind:data(byte[9]) addr:0x0211c42c local
+__FUNCTION__$7636 kind:data(byte[5]) addr:0x0211c424 local
+__FUNCTION__$7676 kind:data(byte[9]) addr:0x0211c42c local
 _ZTI19CCaptureResultState kind:data(any) addr:0x0211c438 weak
 _ZTS19CCaptureResultState kind:data(byte[22]) addr:0x0211c444 weak
 _ZTV19CCaptureResultState kind:data(any) addr:0x0211c45c
-@7773 kind:data(byte[23]) addr:0x0211c47c local
-__FUNCTION__$6982 kind:data(byte[9]) addr:0x0211c494 local
+@7798 kind:data(byte[23]) addr:0x0211c47c local
+__FUNCTION__$6991 kind:data(byte[9]) addr:0x0211c494 local
 _ZTI23CCaptureAddBrowserState kind:data(any) addr:0x0211c4a0 weak
 _ZTS23CCaptureAddBrowserState kind:data(byte[26]) addr:0x0211c4ac weak
 _ZTV23CCaptureAddBrowserState kind:data(any) addr:0x0211c4c8
-@7166 kind:data(byte[27]) addr:0x0211c4e8 local
-__FUNCTION__$7251 kind:data(byte[9]) addr:0x0211c504 local
+@7175 kind:data(byte[27]) addr:0x0211c4e8 local
+__FUNCTION__$7306 kind:data(byte[9]) addr:0x0211c504 local
 _ZTI25CCaptureCheckReleaseState kind:data(any) addr:0x0211c510 weak
 _ZTS25CCaptureCheckReleaseState kind:data(any) addr:0x0211c51c weak
 _ZTV25CCaptureCheckReleaseState kind:data(any) addr:0x0211c538
-@7588 kind:data(byte[29]) addr:0x0211c558 local
+@7643 kind:data(byte[29]) addr:0x0211c558 local
 _ZTI22CCaptureIntrusionState kind:data(any) addr:0x0211c578 weak
 _ZTS22CCaptureIntrusionState kind:data(byte[25]) addr:0x0211c584 weak
 _ZTV22CCaptureIntrusionState kind:data(any) addr:0x0211c5a0
@@ -2491,11 +2491,11 @@ data_ov003_02122518 kind:bss(size=0xc) addr:0x02122518
 data_ov003_02122524 kind:bss(size=0x14) addr:0x02122524
 data_ov003_02122538 kind:bss(size=0xc) addr:0x02122538
 data_ov003_02122544 kind:bss(size=0x10) addr:0x02122544
-@7601 kind:bss addr:0x02122554 local
+@7627 kind:bss addr:0x02122554 local
 data_ov003_02122560 kind:bss(size=0x114) addr:0x02122560
 @6944 kind:bss addr:0x02122674 local
 data_ov003_02122680 kind:bss(size=0x120) addr:0x02122680
-@7230 kind:bss addr:0x021227a0 local
+@7285 kind:bss addr:0x021227a0 local
 data_ov003_021227ac kind:bss(size=0x40) addr:0x021227ac
 data_ov003_021227ec kind:bss(size=0x24) addr:0x021227ec
 data_ov003_02122810 kind:bss(size=0xc) addr:0x02122810

@@ -220,7 +220,7 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_04 = 4;
             break;
         case 4:
-            mUnk_5c = (CFieldActor *) data_ov002_02126138.func_02012934(NULL, 1);
+            mUnk_5c = data_ov002_02126138.func_02012934(NULL, 1);
             mUnk_5c->func_v10(mUnk_64->func_v11());
             mUnk_5c->mUnk_f0.mUnk_04 = mUnk_64->mUnk_f0.mUnk_04 + mUnk_64->mUnk_f0.mUnk_08;
             mUnk_5c->func_02010668(mUnk_58, 0);
