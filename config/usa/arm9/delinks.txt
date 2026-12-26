@@ -133,8 +133,14 @@ src/main/code_020064ac.cpp:
 
 // provisional: file name and boundaries
 src/main/code_02006ae4.cpp:
-    .text       start:0x02006ae4 end:0x02007794
+    .text       start:0x02006ae4 end:0x0200747c
+    .rodata     start:0x02096b14 end:0x02096b44
     .data       start:0x020a20cc end:0x020a2120
+
+// provisional: file name and boundaries
+src/main/code_0200747c.cpp:
+    .text       start:0x0200747c end:0x02007794
+    .rodata     start:0x02096b44 end:0x02096b60
 
 // provisional: file name and boundaries
 src/main/code_02007794.cpp:

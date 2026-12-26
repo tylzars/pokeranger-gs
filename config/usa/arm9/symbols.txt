@@ -4792,8 +4792,8 @@ __sinit_02096690 kind:function(arm,size=0x2c) addr:0x02096690
 __sinit_020966bc kind:function(arm,size=0x2c) addr:0x020966bc
 __sinit_020966e8 kind:function(arm,size=0x2c) addr:0x020966e8
 data_02096714 kind:data(any) addr:0x02096714
-data_02096b14 kind:data(any) addr:0x02096b14
-data_02096b44 kind:data(any) addr:0x02096b44
+@2819 kind:data(any) addr:0x02096b14 local
+@2599 kind:data(any) addr:0x02096b44 local
 data_02096b60 kind:data(any) addr:0x02096b60 local
 @2627 kind:data(any) addr:0x02096b64 local
 @2540 kind:data(any) addr:0x02096b7c local
