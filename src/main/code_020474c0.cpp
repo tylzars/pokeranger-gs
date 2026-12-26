@@ -16,17 +16,17 @@ Unk020474cc::Unk020474cc() {
 
 Unk020474cc::~Unk020474cc() {}
 
-s32 func_020474e4(s32 a0, s32 a1, s32 a2, s32 a3) {
+struct Unk020477e0 *func_020474e4(struct Unk020477e0 *a0, s32 a1, s32 a2, s32 a3) {
     s32 i;
 
     for (i = 0; i < 0x2a; i++) {
-        ((struct Unk020477e0 *) (a0 + i))->mUnk_08[0] = 0;
+        a0->mUnk_08[i] = 0;
     }
-    ((struct Unk020477e0 *) a0)->mUnk_3c = a1;
-    ((struct Unk020477e0 *) a0)->mUnk_34 = a2;
-    ((struct Unk020477e0 *) a0)->mUnk_38 = a3;
-    ((struct Unk020477e0 *) a0)->mUnk_00 = 0;
-    ((struct Unk020477e0 *) a0)->mUnk_04 = 0;
+    a0->mUnk_3c = a1;
+    a0->mUnk_34 = a2;
+    a0->mUnk_38 = a3;
+    a0->mUnk_00 = 0;
+    a0->mUnk_04 = 0;
     return a0;
 }
 

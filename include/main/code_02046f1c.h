@@ -32,7 +32,7 @@ struct Unk0204785c {
 void func_020474c0(const char *a0, ...);
 void func_020474cc(struct Unk020474cc *a0);
 void func_020474e0(s32 a0);
-s32 func_020474e4(s32 a0, s32 a1, s32 a2, s32 a3);
+struct Unk020477e0 *func_020474e4(struct Unk020477e0 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_0204751c(struct Unk020477e0 *a0);
 void func_02047798(s32 a0);
 s32 func_020477e0(struct Unk020477e0 *a0, s32 a1);

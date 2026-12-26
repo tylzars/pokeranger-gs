@@ -328,7 +328,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
             break;
         }
         case 6:
-            func_020474e4((s32) &mUnk_48, 2, (s32) &data_ov005_020d13a0, 0x374);
+            func_020474e4((struct Unk020477e0 *) &mUnk_48, 2, (s32) &data_ov005_020d13a0, 0x374);
             mUnk_10 = 7;
         case 7:
             if (func_0204751c((struct Unk020477e0 *) &mUnk_48) &&
