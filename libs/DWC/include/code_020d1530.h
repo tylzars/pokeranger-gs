@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+
+struct Unkov027_020d1530;
 #include "code_020d1600.h"
 
 #ifdef __cplusplus

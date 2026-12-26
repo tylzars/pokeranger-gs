@@ -2,8 +2,6 @@
 
 #include "types.h"
 
-struct Unkov027_020d1530;
-
 struct Unkov027_020d1a14;
 
 struct Unkov027_020d1a14B;
@@ -11,7 +9,6 @@ struct Unkov027_020d1a14B;
 struct Unkov027_020d1530 {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0xc];
 };
 
 struct Unkov027_020d1a14B {

@@ -9,7 +9,6 @@ struct Unkov027_020d00c0;
 struct Unkov027_020d0234;
 struct Unkov027_020d03acB;
 struct Unkov027_020d0c50;
-struct Unkov027_020d1530;
 #ifdef __cplusplus
 extern "C" {
 #endif

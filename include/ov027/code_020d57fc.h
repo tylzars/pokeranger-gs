@@ -11,7 +11,6 @@
 #include "code_020d6104.h"
 #include "code_020d63f8.h"
 
-struct Unkov027_020d1530;
 struct Unkov027_020d5894Z;
 struct Unkov027_020d5ac4;
 struct Unkov027_020d5b78;

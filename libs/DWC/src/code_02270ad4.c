@@ -11,12 +11,6 @@
 #include "ov004/code_02275b70.h"
 #include "code_02270ad4.h"
 
-struct Unkov004_022f2d06_5 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x6];
-    /* 08 */ struct Unkov004_022f2d06_5 *mUnk_08;
-};
-
 struct Unkov004_02270ad4 {
     /* 00 */ u8 pad_00[0x2];
 };
@@ -92,11 +86,11 @@ s32 FillAuthPostData(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *a1)
     if (*(vu8 *) 0x27ffe0c == 0) {
         OS_Terminate();
     }
-    ((struct Unkov004_022f2d06_5 * (*) ()) MI_CpuCopy8)(0x27ffe0c, a0->mUnk_15, 4);
+    ((struct Unkov004_022f2d06_23 * (*) ()) MI_CpuCopy8)(0x27ffe0c, a0->mUnk_15, 4);
     if (*(vu8 *) 0x27ffe10 == 0) {
         OS_Terminate();
     }
-    ((struct Unkov004_022f2d06_5 * (*) ()) MI_CpuCopy8)(0x27ffe10, a0->mUnk_1a, 2);
+    ((struct Unkov004_022f2d06_23 * (*) ()) MI_CpuCopy8)(0x27ffe10, a0->mUnk_1a, 2);
     a0->mUnk_1d = 0x30;
     OS_GetMacAddress(sp16);
     v3 = sp16;
@@ -114,7 +108,7 @@ s32 FillAuthPostData(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *a1)
         sp38.language = 1;
     }
     OS_SNPrintf(a0->mUnk_2c, 3, (u8 *) "%02x", sp38.language);
-    ((struct Unkov004_022f2d06_5 * (*) ()) MI_CpuCopy8)(sp38.nickName, a0->mUnk_7e, 0x14);
+    ((struct Unkov004_022f2d06_23 * (*) ()) MI_CpuCopy8)(sp38.nickName, a0->mUnk_7e, 0x14);
     OS_SNPrintf(a0->mUnk_2f, 5, (u8 *) "%02x%02x", sp38.birthMonth, sp38.birthDay);
     if (GetDateAndTime((struct Unk020811d4 *) &sp28, (struct Unk02080a74 *) &sp1c) != 0) {
         return 0;
@@ -146,7 +140,7 @@ s32 FillAuthPostData(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *a1)
         OS_RestoreInterrupts(v7);
         return 0;
     }
-    ((struct Unkov004_022f2d06_5 * (*) ()) MI_CpuCopy8)(v12, a0->mUnk_4e, 0x20);
+    ((struct Unkov004_022f2d06_23 * (*) ()) MI_CpuCopy8)(v12, a0->mUnk_4e, 0x20);
     func_ov004_0226c524(a0->mUnk_72);
     OS_RestoreInterrupts(v7);
     return 1;

@@ -87,14 +87,6 @@ void *DWCi_AC_Alloc(u8 name, u32 size) {
     return NULL;
 }
 
-struct Unkov004_022ef340_4 {
-    /* 00 */ struct Unkov004_022f464c *mUnk_00;
-    /* 04 */ struct Unkov004_022f464c *mUnk_04;
-    /* 08 */ struct Unkov004_022f464c *mUnk_08;
-    /* 0c */ struct Unkov004_0226c210B *mUnk_0c;
-    /* 10 */ struct Unkov004_022f464c *mUnk_10;
-};
-
 struct Unkov004_0226c740Z {
     /* 00 */ s32 pad_00[1];
     /* 04 */ s32 (*mUnk_04)();
@@ -166,7 +158,7 @@ void DWCi_AC_FreeAll(void) {
     }
     v1->mUnk_08 = v6 & ~1;
     v1->mUnk_04(1, v1, 0x24);
-    (*(struct Unkov004_022ef340_4 *) &data_ov004_022ef340).mUnk_0c = 0;
+    data_ov004_022ef340.mUnk_0c = 0;
 }
 
 void *DWCi_AC_GetMemPtr(u32 name) {

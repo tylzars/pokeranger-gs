@@ -11,32 +11,6 @@
 #include "code_0227470c.h"
 #include "code_02273c50.h"
 
-struct Unkov004_02273d24Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x41];
-    /* 45 */ u8 mUnk_45[0x4];
-};
-
-struct Unkov004_022f2d06_8 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x6];
-    /* 08 */ struct Unkov004_022f2d06_8 *mUnk_08;
-};
-
-struct Unkov004_02273f6c {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-};
-
-struct Unkov004_02273f6cZ {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 pad_03[0x1];
-};
-
 const char *gBase64Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-";
 
 s32 DWC_Auth_Base64Encode(const char *src, u32 srcLength, char *dst, u32 dstLength) {
@@ -87,16 +61,6 @@ s32 DWC_Auth_Base64Encode(const char *src, u32 srcLength, char *dst, u32 dstLeng
     }
     return dstCursor - dst;
 }
-
-struct Unkov004_022740f4 {
-    /* 00 */ s8 mUnk_00[4];
-};
-
-struct Unkov004_02272354 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-};
 
 s32 DWC_Auth_Base64Decode(const s8 *a0, u32 a1, char *a2, u32 a3) {
     s32 v1;

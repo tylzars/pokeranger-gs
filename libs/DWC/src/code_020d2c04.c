@@ -1,4 +1,6 @@
 #include "code_020d2c04.h"
+
+struct Unkov027_020d1530;
 #include "code_020d2934.h"
 
 void func_ov027_020d37cc(void);

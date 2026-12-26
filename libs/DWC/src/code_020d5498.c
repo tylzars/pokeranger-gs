@@ -11,44 +11,33 @@ struct Unkov027_020d56fc_2 {
     /* 00 */ u8 pad_00[0x46];
 };
 
-struct Unkov027_020eacb0_2 {
-    /* 000 */ struct Unkov027_020eacb0_2 *mUnk_00;
-    /* 004 */ u8 pad_04[0xc];
-    /* 010 */ u8 mUnk_10[8];
-    /* 018 */ struct Unkov027_020d56fc_2 mUnk_18[8];
-    /* 248 */ u8 mUnk_248[8];
-    /* 250 */ u8 mUnk_250;
-    /* 251 */ u8 mUnk_251;
-    /* 252 */ u8 mUnk_252;
-};
-
 struct Unkov027_020d54a0Z_2 {
     /* 00 */ s32 pad_00[4];
     /* 10 */ u8 mUnk_10;
 };
 
-struct Unkov027_020eacb0_2 *func_020010ec();
+struct Unkov027_020d56fcB *func_020010ec();
 
 void func_ov027_020d54a0(s32 a0) {
-    struct Unkov027_020eacb0_2 *v1;
+    struct Unkov027_020d56fcB *v1;
     s32 v2;
     struct Unkov027_020d54a0Z_2 *v3;
 
-    if (!(*(struct Unkov027_020eacb0_2 *) &data_ov027_020eacb0).mUnk_00) {
+    if (!data_ov027_020eacb0) {
         v1 = func_020010ec(0x253, 4);
-        (*(struct Unkov027_020eacb0_2 *) &data_ov027_020eacb0).mUnk_00 = v1;
+        data_ov027_020eacb0 = v1;
         MI_CpuFill8(v1, 0, 0x253);
     }
     v2 = 0;
     do {
-        v3 = (struct Unkov027_020d54a0Z_2 *) ((u8 *) (*(struct Unkov027_020eacb0_2 *) &data_ov027_020eacb0).mUnk_00 +
+        v3 = (struct Unkov027_020d54a0Z_2 *) ((u8 *) data_ov027_020eacb0 +
                                               v2);
         v2++;
         v3->mUnk_10 = 0xff;
     } while (v2 < 8);
-    (*(struct Unkov027_020eacb0_2 *) &data_ov027_020eacb0).mUnk_00->mUnk_250 = 0xff;
-    (*(struct Unkov027_020eacb0_2 *) &data_ov027_020eacb0).mUnk_00->mUnk_251 = 0xff;
-    (*(struct Unkov027_020eacb0_2 *) &data_ov027_020eacb0).mUnk_00->mUnk_252 = 0;
+    data_ov027_020eacb0->mUnk_250 = 0xff;
+    data_ov027_020eacb0->mUnk_251 = 0xff;
+    data_ov027_020eacb0->mUnk_252 = 0;
 }
 
 struct Unkov027_020d56fcB *data_ov027_020eacb0;

@@ -5,4 +5,3 @@
 
 class CRangerNetScene;
 class UnkStruct_ov027_020d68c0;
-struct Unkov027_020d1530;
