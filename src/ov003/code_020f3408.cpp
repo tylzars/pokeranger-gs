@@ -189,5 +189,3 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct Unkov003_020f
     }
     return v7;
 }
-
-void CCapturePokemonState::func_v0() {}

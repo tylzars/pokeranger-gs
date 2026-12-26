@@ -55,6 +55,7 @@ void func_ov003_020d1a14(struct Unkov003_020d18d8 *a0, struct Unkov003_020d1a14 
 #include "ov002/code_020d4a24.h"
 #include "ov003/code_020d00c0_ov003.h"
 #include "main/code_02010000.h"
+#include "ov003/code_020e6140.h"
 
 struct Unk020b7988 {
     /* 00 */ u8 pad_00[0x4];
@@ -494,21 +495,6 @@ struct Unk020a82a8 {
     /* c */ s32 (*mUnk_0c)(...);
 };
 
-class CCaptureDeltaChargePoint : public CDrawable {
-public:
-    CCaptureDeltaChargePoint();
-    virtual ~CCaptureDeltaChargePoint() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(IDrawableListener *a1);
-
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u8 pad_1e[0x2];
-};
-
 class CCaptureCircle : public CDrawable {
 public:
     s32 func_ov003_020e7380(struct Unk020031ac *a1);
@@ -721,23 +707,6 @@ void func_ov003_020d37a4(CCaptureContext *a0, s32 a1, void *a2);
 void func_ov003_020d37d0(struct Unkov003_020d37d0Z *a0);
 s32 func_ov003_020d3a14(CCaptureContext *a0);
 s32 func_ov003_020d3ca4(CCaptureContext *a0);
-
-class UnkStruct_ov003_020d3254 {
-public:
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual s32 func_v2();
-    virtual void func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5();
-    virtual s32 func_v6();
-    virtual void func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v11();
-    virtual void func_v12(s32 a1, s32 a2);
-};
 
 struct Unkov003_020d3254A {
     /* 0 */ u8 mUnk_00;

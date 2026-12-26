@@ -123,7 +123,6 @@ CDemoObject *func_ov028_020d44ec(s32 a0, s32 a1, s32 a2) {
     return (CDemoObject *) v1;
 }
 
-CDemoObjectManage::~CDemoObjectManage() {}
 
 extern u8 data_ov028_020dd06c[];
 extern u8 data_ov028_020dd108[];

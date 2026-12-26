@@ -85,7 +85,7 @@ class CSignMemoState {
 public:
     virtual void func_v0(struct Unkov030_020d05e0 *a1) = 0;
     virtual void func_v1(struct Unkov030_020d05e0 *a1, s32 a2) = 0;
-    virtual void func_v2(struct Unkov030_020d05e0 *a1, s32 a2);
+    virtual void func_v2(struct Unkov030_020d05e0 *a1, s32 a2) {}
     virtual void func_v3() = 0;
     virtual void func_v4() = 0;
     virtual void func_v5(struct Unkov030_020d05e0 *a1) = 0;

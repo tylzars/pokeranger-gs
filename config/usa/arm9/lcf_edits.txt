@@ -10443,3 +10443,5 @@ alias data_ov004_022b0038 gDownloadActionContents 0
 alias MIi_CpuClear32 _Z14MIi_CpuClear32jPvj 0
 alias _Z19NNS_G2dArrangeOBJ1DP8OamEntryiiiiiii NNS_G2dArrangeOBJ1D 0
 alias _Z24InvalidateLinkScanBufferPv InvalidateLinkScanBuffer 0
+alias data_ov003_0211bcb4 _ZTV21CCapturePokemonManage 8
+alias data_ov003_0211c1f8 _ZTV13CCaptureState 8

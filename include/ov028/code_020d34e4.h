@@ -26,7 +26,7 @@ struct Unkov028_020d82a0;
 class CDemoObjectManage : public CActorManage {
 public:
     CDemoObjectManage() : mUnk_14(-1) {}
-    virtual ~CDemoObjectManage();
+    virtual ~CDemoObjectManage() {}
     virtual void func_v6(s32 a1);
     virtual void func_v3();
     virtual CActor *func_v8();

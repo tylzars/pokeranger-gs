@@ -3151,8 +3151,6 @@ void func_ov003_020e2e68(Unkov003_020e26e8Z *a0) {
     func_ov003_020e26e8(a0, 0);
 }
 
-CCapturePlayerData::~CCapturePlayerData() {}
-
 struct Unkov003_020e2ec4W {
     /* 00 */ s32 pad_00[13];
     /* 34 */ u16 mUnk_34;

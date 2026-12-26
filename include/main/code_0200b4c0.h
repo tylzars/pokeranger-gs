@@ -179,7 +179,9 @@ public:
     CTextureBase() : mUnk_04(0), mUnk_08(1), mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_18(0), mUnk_1a(0), mUnk_1c(0) {}
     virtual ~CTextureBase();
     virtual void func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) = 0;
-    virtual s32 func_v3();
+    virtual s32 func_v3() {
+        return mUnk_14;
+    }
 
     void *operator new(unsigned long a, void *p) {
         return p;
@@ -201,7 +203,9 @@ public:
     void func_0200be4c(s32 a, s32 b);
     virtual ~CTextureVramBlock() {}
     virtual void func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4);
-    virtual s32 func_v3();
+    virtual s32 func_v3() {
+        return mUnk_20;
+    }
 
     /* 20 */ s32 mUnk_20;
 };

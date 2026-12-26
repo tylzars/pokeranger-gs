@@ -448,8 +448,6 @@ void CCapturePokemonManage::func_ov003_020f404c(s32 a1, Unkov003_020f727cB *a2) 
     } while (v1 != 0);
 }
 
-CCapturePokemonManage::~CCapturePokemonManage() {}
-
 void CCapturePokemonHPBar::func_ov003_020f40f4(s32 a1, s32 a2, s32 a3, u16 a4) {
     u32 v1;
 

@@ -73,10 +73,6 @@ void func_ov003_020e9238(Unkov003_020e9238 *a0) {
     a0->mUnk_54 = func_ov003_020e922c((s32 *) data_ov003_0211e658, ((CCapturePokeAssist *) a0)->func_v10());
 }
 
-s32 CCapturePokeAssist::func_v10() {
-    return 0;
-}
-
 Unkov003_020e92ac::Unkov003_020e92ac() {
 
     for (s32 v1 = 0; v1 < 7; v1++) {
@@ -412,10 +408,6 @@ void CCapturePokeAssistMaelstrom::func_v6() {
 
 s32 CCapturePokeAssistMaelstrom::func_v9() {
     return 0;
-}
-
-s32 CCapturePokeAssistMaelstrom::func_v10() {
-    return 6;
 }
 
 struct Unkov003_020e9b44Z {

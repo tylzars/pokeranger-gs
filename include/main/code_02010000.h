@@ -314,7 +314,7 @@ class CActorManage {
 public:
     CActorManage() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0) {}
     virtual ~CActorManage();
-    virtual void func_02012fe4();
+    virtual void func_02012fe4() {}
     virtual void func_v3(s32 a1);
     virtual s32 func_02012868();
     virtual void func_v5(struct Unk01ff8050B **a1);

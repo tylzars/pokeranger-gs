@@ -411,8 +411,6 @@ void func_020102e8(struct Unk0200f478 *a0) {
     a0->mUnk_00 = 0;
 }
 
-inline CCellData::~CCellData() {}
-
 CActorDLCell::CActorDLCell(void *a1, s32 a2, u16 a3) {
     mUnk_10.mUnk_14 = (s32) a1;
     mUnk_10.mUnk_18 = a2;

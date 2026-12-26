@@ -109,7 +109,3 @@ s32 CMapPlacementDataLayerFloorAttribute::func_02040df8(struct Unk020031ac *a1) 
     }
     return func_02040dc8(&b0);
 }
-
-s32 CMapPlacementDataLayerFloorAttribute::func_v0() {
-    return 8;
-}

@@ -42,7 +42,7 @@ public:
     CUpperScreenBaseReload() {
         mUnk_04 = 1;
     }
-    virtual ~CUpperScreenBaseReload();
+    virtual ~CUpperScreenBaseReload() {}
 };
 
 struct UnkStruct_02106cc4B {

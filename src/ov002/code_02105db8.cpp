@@ -173,8 +173,6 @@ void func_ov002_02106158(Unk020108b8 *a0, s32 a1, s32 a2, s16 a3, s16 a4) {
     a0->mUnk_804 = 0;
 }
 
-inline CUpperScreenBaseReload::~CUpperScreenBaseReload() {}
-
 struct Unkov002_02106254U {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

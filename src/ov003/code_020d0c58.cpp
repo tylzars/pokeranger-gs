@@ -174,10 +174,6 @@ s32 CCaptureCommandManage::func_ov003_020d10e4() {
     return v1->func_v14();
 }
 
-s32 CCaptureContext::func_v14() {
-    return 1;
-}
-
 void CCaptureCommandManage::func_ov003_020d1110(s32 a1) {
     Unkov003_020d11d4D *v1;
     s32 v2;
@@ -440,10 +436,6 @@ struct Unkov003_020d1634 *func_ov003_020d1634(void) {
 
 s32 func_ov003_020d1644(void) {
     return func_ov003_020e4d80((struct Unkov003_020e4d80Z **) &data_ov003_0211e558);
-}
-
-s32 CCapturePlayerData::func_v2() {
-    return mUnk_09;
 }
 
 s32 func_ov003_020d1660(void) {

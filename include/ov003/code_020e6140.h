@@ -4,12 +4,25 @@
 #include "main/code_02012314.h"
 #include "main/code_02012fcc.h"
 
-class CCaptureDeltaChargePoint;
-
 class IDrawableListener;
 struct Unk020291bcB;
 struct Unkov003_020e6be4Z;
 struct Unkov003_020e6c58;
+
+class CCaptureDeltaChargePoint : public CDrawable {
+public:
+    CCaptureDeltaChargePoint();
+    virtual ~CCaptureDeltaChargePoint() {}
+    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual void func_v3(IDrawableListener *a1);
+
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ u16 mUnk_1c;
+    /* 1e */ u8 pad_1e[0x2];
+};
 
 class CCaptureStylerChargePoint : public CDrawable {
 public:

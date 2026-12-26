@@ -356,28 +356,6 @@ void CCaptureUpper::func_ov003_020d5ca0() {
     }
 }
 
-void CCaptureUpperClearScreen::func_v10() {}
-
-void CCaptureUpperClearScreen::func_v9() {}
-
-void CCaptureUpperClearScreen::func_v8() {}
-
-s32 CCaptureUpperClearScreen::func_v7() {
-    return 1;
-}
-
-void CCaptureUpperClearScreen::func_v6() {}
-
-s32 CCaptureUpperClearScreen::func_v5() {
-    return 1;
-}
-
-void CCaptureUpperClearScreen::func_v4() {}
-
-void CCaptureUpperClearScreen::func_v3() {}
-
-void CCaptureUpperClearScreen::func_v2() {}
-
 u16 *func_ov003_020d5e8c(u16 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;

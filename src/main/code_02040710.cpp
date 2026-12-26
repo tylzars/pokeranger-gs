@@ -182,7 +182,3 @@ s32 func_020409c4(CMapPlacementDataLayerWallAttribute *a0, struct Unk020409c4W a
     }
     return 0;
 }
-
-s32 CMapPlacementDataLayerWallAttribute::func_v0() {
-    return 9;
-}

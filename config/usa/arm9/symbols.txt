@@ -5207,7 +5207,7 @@ _ZTV6CActor kind:data(any) addr:0x020a2924
 data_020a292c kind:data(any) addr:0x020a292c
 _ZTI12CActorManage kind:data(any) addr:0x020a2984 weak
 _ZTS12CActorManage kind:data(any) addr:0x020a298c weak
-_ZTV9CDrawable kind:data(any) addr:0x020a299c
+_ZTV9CDrawable kind:data(any) addr:0x020a299c weak
 data_020a29a4 kind:data(any) addr:0x020a29a4
 _ZTV12CActorManage kind:data(any) addr:0x020a29b4
 data_020a29bc kind:data(any) addr:0x020a29bc

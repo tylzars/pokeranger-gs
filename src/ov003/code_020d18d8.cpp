@@ -1090,14 +1090,6 @@ void CCaptureContext::func_ov003_020d2a64(s32 a1) {
 }
 #pragma optimize_for_size reset
 
-s32 CCaptureContext::func_v15() {
-    return 1;
-}
-
-s32 CCaptureContext::func_v18() {
-    return 1;
-}
-
 s32 CCaptureContext::func_ov003_020d2e58() {
     s32 v2;
     s32 v1;
@@ -1236,10 +1228,6 @@ void CCaptureContext::func_ov003_020d2f6c() {
     if (mUnk_33 == 6) {
         mUnk_2e = 0;
     }
-}
-
-s32 CCaptureContext::func_v13() {
-    return 1;
 }
 
 #pragma opt_propagation off
@@ -1472,7 +1460,7 @@ void func_ov003_020d3724(void *a0, s32 a1) {
 }
 
 void CCaptureContext::func_ov003_020d3754(s32 a1) {
-    UnkStruct_ov003_020d3254 *p = (UnkStruct_ov003_020d3254 *) data_ov003_0211e224.mUnk_0c->mUnk_00[a1];
+    CCapturePlayer *p = data_ov003_0211e224.mUnk_0c->mUnk_00[a1];
     struct Unkov003_020d3254C *r = (Unkov003_020d3254C *) func_v20();
 
     if (p != 0) {
@@ -1528,7 +1516,7 @@ void CCaptureContext::func_v19() {
         struct Unkov003_020d3254A *e = &r->mUnk_04[i];
         CCapturePlayer *p = data_ov003_0211e224.mUnk_0c->mUnk_00[i];
         if (e != 0 && p != 0 && (e->mUnk_01 = p->mUnk_159) != 0) {
-            e->mUnk_04 = ((UnkStruct_ov003_020d3254 *) p)->func_v2();
+            e->mUnk_04 = p->func_v2();
         }
     }
     u32 i;
@@ -1595,11 +1583,10 @@ void CCaptureContext::func_ov003_020d3a5c() {
     if (p == 0) {
         return;
     }
-    UnkStruct_ov003_020d3254 *v = (UnkStruct_ov003_020d3254 *) p;
     if ((mUnk_2d & 1) == 0) {
-        d->mUnk_05 = v->func_v2();
-        d->mUnk_06 = v->func_v4();
-        d->mUnk_07 = v->func_v6();
+        d->mUnk_05 = p->func_v2();
+        d->mUnk_06 = p->func_v4();
+        d->mUnk_07 = p->func_v6();
         d->mUnk_04 = p->mUnk_08;
         d->mUnk_00 = p->mUnk_04;
         d->mUnk_09 = func_ov003_020d52bc((Unkov003_020d52bc *) ((u8 *) this + 0x60));
@@ -1611,8 +1598,8 @@ void CCaptureContext::func_ov003_020d3a5c() {
     } else {
         *(s32 *) b = 4;
         d->mUnk_05 = c->mUnk_75;
-        d->mUnk_06 = v->func_v4();
-        d->mUnk_07 = v->func_v6();
+        d->mUnk_06 = p->func_v4();
+        d->mUnk_07 = p->func_v6();
         d->mUnk_04 = p->mUnk_08;
         d->mUnk_00 = p->mUnk_04;
         d->mUnk_0c = c->mUnk_8a;
@@ -1620,14 +1607,6 @@ void CCaptureContext::func_ov003_020d3a5c() {
             d->mUnk_10[i] = 0;
         }
     }
-}
-
-s32 CCapturePlayerData::func_v4() {
-    return mUnk_0a;
-}
-
-s32 CCapturePlayerData::func_v6() {
-    return mUnk_0b;
 }
 
 s32 CCaptureContext::func_v17() {
@@ -1943,12 +1922,6 @@ void func_ov003_020d4230(s32 a0) {
 
 void func_ov003_020d42f4(struct Unkov003_020d42f4Z *a0) {
     a0->mUnk_2d = a0->mUnk_2d & ~1;
-}
-
-CCaptureContext::~CCaptureContext() {}
-
-s32 CCaptureContext::func_v21() {
-    return 0x80;
 }
 
 CCaptureActorDataManage::~CCaptureActorDataManage() {}

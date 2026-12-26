@@ -88,7 +88,7 @@ public:
         mUnk_08 = 0;
         mUnk_0c = 0;
     }
-    virtual ~CCellData();
+    virtual ~CCellData() {}
     virtual void func_v2(s32 a1, s32 a2) = 0;
     virtual void func_v3(s32 a1) = 0;
 

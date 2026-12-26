@@ -336,8 +336,6 @@ void CCaptureScene::func_v7(s32 a1) {
     data_ov003_0211dde0->func_v7();
 }
 
-s32 CCaptureState::func_v2() {}
-
 void Unkov003_0211de30::func_ov003_020d0838() {
     mUnk_00 = 0;
     mUnk_1c = 0;
@@ -470,10 +468,6 @@ void CCaptureCommandManage::func_ov003_020d0bac() {
         func_ov003_020d1038();
     }
     func_ov003_020d1098();
-}
-
-s32 CCaptureContext::func_v16() {
-    return mUnk_1c;
 }
 
 CCaptureCommandManage data_ov003_0211df3c;

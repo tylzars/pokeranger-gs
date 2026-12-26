@@ -45,7 +45,3 @@ void CMapPlacementDataLayerEventRect::func_v4() {
     }
     mUnk_04 = 0;
 }
-
-s32 CMapPlacementDataLayerEventRect::func_v0() {
-    return 4;
-}

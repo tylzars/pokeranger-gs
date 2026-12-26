@@ -163,7 +163,7 @@ public:
     virtual void func_v3();
     virtual void func_v4(CFieldContext *a1);
     virtual void func_v0(s32 a1, s32 a2);
-    virtual ~CFieldTargetClearState();
+    virtual ~CFieldTargetClearState() {}
     void func_ov002_020dbcd4_inline(s32 *a) {
         mUnk_7b0.mUnk_0c = a[0];
         mUnk_7b0.mUnk_10 = a[1];

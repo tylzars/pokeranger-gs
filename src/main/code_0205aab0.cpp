@@ -572,8 +572,6 @@ CPlayerMapLocation::CPlayerMapLocation() {
     func_0205b5f8();
 }
 
-inline CDrawable::~CDrawable() {}
-
 CPlayerMapLocation::~CPlayerMapLocation() {
     func_0205b61c();
 }

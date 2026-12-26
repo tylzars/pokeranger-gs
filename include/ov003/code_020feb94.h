@@ -37,7 +37,10 @@ public:
     virtual s32 func_v15();
     virtual s32 func_v16();
     virtual s32 func_v17();
-    virtual s32 func_v18();
+    virtual s32 func_v18() {
+        return mUnk_214;
+    }
+
     virtual struct Unkov003_0211de30 *func_v20();
     virtual s32 func_v21();
 
@@ -155,11 +158,11 @@ class CSkyState {
 public:
     virtual void func_v0(CStaffrollContext *a1) = 0;
     virtual void Proc(class CSkyContext *a1, s32 a2) = 0;
-    virtual void func_v2();
+    virtual void func_v2(class CSkyContext *a1, s32 a2) {}
     virtual void func_v3() = 0;
-    virtual void func_v4();
+    virtual void func_v4() {}
     virtual void func_v5() = 0;
-    virtual void func_v6();
+    virtual void func_v6(class CSkyContext *a1, s32 a2) {}
 };
 
 struct Unkov003_020ffa44 {

@@ -1359,7 +1359,7 @@ public:
     /* 14 */ CWaterContext *mUnk_14;
 };
 
-class CPlayerSelectScene : public CScene, public CActorManage {
+class CPlayerSelectScene : public CScene, private CActorManage {
 public:
     CPlayerSelectScene();
     void func_ov024_020d1030();

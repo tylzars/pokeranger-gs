@@ -17,10 +17,9 @@ class CCaptureContext;
 struct Unkov003_020f8eacT;
 struct Unkov003_020f953cY;
 
-class CCaptureBeforeState : public CCaptureState, public CActorManage, public CDrawable {
+class CCaptureBeforeState : public CCaptureState, private CActorManage, private CDrawable {
 public:
     CCaptureBeforeState();
-    virtual ~CCaptureBeforeState() {}
     virtual void Init(CCaptureContext *a1);
     virtual void func_v1(CCaptureContext *a1, s32 a2);
     virtual s32 func_v2();
@@ -31,6 +30,9 @@ public:
     void func_ov003_020f9aec(CCaptureContext *a1);
     void func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1);
     void func_ov003_020f99f0(CCaptureContext *a1);
+    CActor *func_ov003_020f9fd4_inline(u32 a1) {
+        return func_02012dd0(a1);
+    }
 
     /* 28 */ CActorDataManage mUnk_28;
     /* 60 */ s32 mUnk_60;

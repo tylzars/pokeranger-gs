@@ -68,15 +68,21 @@ public:
 class CCaptureUpperClearScreen : public UnkStruct_02112d98 {
 public:
     virtual ~CCaptureUpperClearScreen() {}
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual s32 func_v5();
-    virtual void func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
-    virtual void func_v10();
+    virtual void func_v2() {}
+    virtual void func_v3() {}
+    virtual void func_v4() {}
+    virtual s32 func_v5() {
+        return 1;
+    }
+
+    virtual void func_v6() {}
+    virtual s32 func_v7() {
+        return 1;
+    }
+
+    virtual void func_v8() {}
+    virtual void func_v9() {}
+    virtual void func_v10() {}
 };
 
 struct Unkov003_020d5eb8B {

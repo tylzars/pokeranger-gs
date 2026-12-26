@@ -41,7 +41,10 @@ public:
         mUnk_04 = 0;
         mUnk_08 = 0;
     }
-    virtual s32 func_v0();
+    virtual s32 func_v0() {
+        return 4;
+    }
+
     virtual ~CMapPlacementDataLayerEventRect() {
         func_v4();
     }
@@ -59,7 +62,10 @@ public:
         mUnk_0c = 0;
         mUnk_10 = 0;
     }
-    virtual s32 func_v0();
+    virtual s32 func_v0() {
+        return 8;
+    }
+
     virtual ~CMapPlacementDataLayerFloorAttribute() {
         func_v4();
     }

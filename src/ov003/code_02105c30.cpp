@@ -46,8 +46,6 @@
 #include "ov003/code_020f37b8.h"
 #include "ov003/code_020d68d4.h"
 
-u8 data_ov003_0211ce8c[9] = "gameover";
-
 static inline struct Unkov003_020d6144Y *func_ov003_02105c30_inline() {
     s32 i;
 
@@ -198,7 +196,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
                 }
                 ((CBinaryFileLoadManage *) ((*(CBinaryFileLoadManage **) &data_020aa2d4)))
                     ->func_02002960(v3, "SkyCaptureState.cpp", 0x14f, __FUNCTION__);
-                func_ov003_0210576c((u8 *) &a1->mUnk_1fd0, (s8 *) data_ov003_0211ce8c);
+                func_ov003_0210576c((u8 *) &a1->mUnk_1fd0, (s8 *) "gameover");
                 a1->mUnk_e44 = 4;
             }
             break;

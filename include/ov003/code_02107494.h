@@ -71,7 +71,7 @@ public:
     /* 428 */ s32 mUnk_428;
 };
 
-class CSkyCaptureBeforeState : public CSkyState, public CActorManage {
+class CSkyCaptureBeforeState : public CSkyState, private CActorManage {
 public:
     CSkyCaptureBeforeState();
     virtual void func_v3();

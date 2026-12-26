@@ -2169,8 +2169,6 @@ s32 CFieldTargetClearState::func_ov002_020df634(s32 a1) {
     return (s8) (MATH_Rand16_i(&gRandContext, a1) - a1 / 2);
 }
 
-CFieldTargetClearState::~CFieldTargetClearState() {}
-
 extern u8 data_ov002_02121014[];
 
 void func_ov002_020df740(void **a0) {

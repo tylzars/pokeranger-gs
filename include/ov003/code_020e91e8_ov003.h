@@ -30,7 +30,9 @@ public:
     virtual s32 func_v7(s32 a1) = 0;
     virtual void func_v8() = 0;
     virtual s32 func_v9() = 0;
-    virtual s32 func_v10();
+    virtual s32 func_v10() {
+        return 0;
+    }
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x4];
@@ -52,7 +54,9 @@ public:
     virtual s32 func_v7(s32 a1);
     virtual void func_v8();
     virtual s32 func_v9();
-    virtual s32 func_v10();
+    virtual s32 func_v10() {
+        return 6;
+    }
 };
 
 struct Unkov003_020e97c8 {

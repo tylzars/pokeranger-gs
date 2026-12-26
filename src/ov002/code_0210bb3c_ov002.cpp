@@ -229,8 +229,6 @@ void func_ov002_0210c23c(void *a0) {
     ((CFieldPokemon *) a0)->func_ov002_020fa110();
 }
 
-void CCommuPokemon::func_v39() {}
-
 void CCommuPokemonManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
     s32 v1;
 

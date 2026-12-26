@@ -175,10 +175,6 @@ void func_ov003_02117438(Unkov003_02117438Y *a0) {
     func_ov003_021176f8((Unkov003_021176e4 *) a0->mUnk_388);
 }
 
-inline CCaptureContext::~CCaptureContext() {}
-
-CSkyCaptureContext::~CSkyCaptureContext() {}
-
 CSkyRatiButton::CSkyRatiButton() {}
 
 CSkyRatiButton::~CSkyRatiButton() {}

@@ -664,12 +664,6 @@ s32 CCommuCaptureContext::func_v15() {
     return 0;
 }
 
-s32 CCommuCaptureContext::func_v18() {
-    return mUnk_214;
-}
-
-inline CCaptureContext::~CCaptureContext() {}
-
 CCommuCapturePokemonNormalState::CCommuCapturePokemonNormalState() {}
 
 struct Unkov003_020ffbd8Z {
@@ -823,16 +817,16 @@ s32 CSkyScene::func_ov003_02100174(CSkyContext *a1, s32 a2) {
     v1 = mUnk_10;
     v2 = -2;
     if (v1) {
-        ((UnkVirtuals *) v1)->func_v6(a1, 1);
+        v1->func_v6(a1, 1);
     }
     v3 = mUnk_10;
     if (v3) {
-        ((UnkVirtuals *) v3)->func_v1(a1, 1);
+        v3->Proc(a1, 1);
     }
     a1->func_v1(1);
     v4 = mUnk_10;
     if (v4) {
-        ((UnkVirtuals *) v4)->func_v2(a1, 1);
+        v4->func_v2(a1, 1);
     }
     s32 v5 = a1->mUnk_e44;
     if (v5 != 0) {
@@ -857,10 +851,6 @@ s32 CSkyScene::func_ov003_02100174(CSkyContext *a1, s32 a2) {
     }
     return v2;
 }
-
-void CSkyState::func_v6() {}
-
-void CSkyState::func_v2() {}
 
 void CSkyScene::func_v3() {
     func_ov003_0210029c();
@@ -901,8 +891,6 @@ void CSkyScene::func_v7(s32 a1) {
     }
     mUnk_10->func_v4();
 }
-
-void CSkyState::func_v4() {}
 
 void func_ov003_02100378(Unkov003_02122cd8 *a0, s32 a1, s32 a2, void *a3) {
     func_ov003_0210046c((Unkov003_02100394 *) &a0[a1], a2, (Unk0207178c *) a3);

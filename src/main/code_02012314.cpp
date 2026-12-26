@@ -580,7 +580,3 @@ CActor *func_02012f54(struct Unk02012f04_2 *a0) {
     }
     return v2;
 }
-
-CDrawable::~CDrawable() {}
-
-void CActorManage::func_02012fe4() {}

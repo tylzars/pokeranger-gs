@@ -113,7 +113,10 @@ public:
         mUnk_0c = 0;
         mUnk_10 = 0;
     }
-    virtual s32 func_v0();
+    virtual s32 func_v0() {
+        return 9;
+    }
+
     virtual ~CMapPlacementDataLayerWallAttribute() {
         func_v4();
     }

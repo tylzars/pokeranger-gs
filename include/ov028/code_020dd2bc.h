@@ -43,8 +43,8 @@ class CDemoState {
 public:
     virtual void func_v0(struct Unkov028_020d8fd8Z *a1) = 0;
     virtual void func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2) = 0;
-    virtual void func_v2(struct Unkov028_020d8fd8Z *a1, s32 a2);
+    virtual void func_v2(struct Unkov028_020d8fd8Z *a1, s32 a2) {}
     virtual void func_v3() = 0;
-    virtual void func_v4() = 0;
+    virtual void func_v4() {}
     virtual void func_v5(struct Unkov028_020d8fd8Z *a1) = 0;
 };

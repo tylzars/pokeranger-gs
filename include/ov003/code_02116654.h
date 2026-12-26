@@ -23,7 +23,7 @@ struct Unkov003_0211db2cB {
 class CSkyCaptureContext : public CCaptureContext {
 public:
     CSkyCaptureContext() : mUnk_204(0) {}
-    virtual ~CSkyCaptureContext();
+    virtual ~CSkyCaptureContext() {}
     virtual void Init(struct Unk01ff8050B **a1);
     virtual void Term();
     virtual void func_v5(s32 a1);

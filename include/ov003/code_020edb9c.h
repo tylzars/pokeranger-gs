@@ -27,9 +27,6 @@ struct Unkov003_020f26f4B;
 struct Unkov003_020f26f4C;
 struct Unkov003_020f8084;
 
-extern char data_ov003_0211bc74[];
-extern char data_ov003_0211bc7c[];
-
 class CCapturePokemonHPBar : public CDrawable {
 public:
     virtual ~CCapturePokemonHPBar() {}
@@ -152,7 +149,6 @@ public:
     virtual void func_v28();
     virtual void func_v29();
     virtual BOOL func_v30(s32 a1, Unkov003_020f26f4 *a2);
-    virtual void func_v30();
     void func_ov003_020ef91c(s32 a1);
     void func_ov003_020efebc(s32 a1);
     s32 func_ov003_020f06f8();
@@ -214,13 +210,6 @@ public:
 
     BOOL func_ov003_020e16d0_inline() {
         return mUnk_1ea != 0;
-    }
-    void func_ov003_020f26f4_inline() {
-        mUnk_298[1].Reset();
-        Unk02065970B *v1 = mUnk_298[1].Reset_inline();
-        v1->mUnk_00 = this;
-        v1->mUnk_04 = mUnk_702;
-        mUnk_298[1].StartNamedFunction(mUnk_294, data_ov003_0211bc7c);
     }
     void func_ov003_020f12e0(s32 a1, s32 a2);
     void func_ov003_020f217c(s32 a1, s32 a2);

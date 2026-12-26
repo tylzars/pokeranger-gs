@@ -36,10 +36,12 @@ class CCaptureState {
 public:
     virtual void Init(CCaptureContext *a1) = 0;
     virtual void func_v1(CCaptureContext *a1, s32 a2) = 0;
-    virtual s32 func_v2();
+    virtual s32 func_v2() {}
     virtual void func_v3() = 0;
     virtual void func_v4(struct Unkov003_020f953cY *a1) = 0;
-    virtual s32 func_v5();
+    virtual s32 func_v5() {
+        return 1;
+    }
 
     /* 4 */ u8 mUnk_04;
     /* 5 */ u8 pad_05[0x1];
@@ -107,7 +109,7 @@ public:
     void func_ov003_020d3754(s32 a1);
     BOOL func_ov003_020d4088();
     BOOL func_ov003_020d40cc();
-    virtual ~CCaptureContext();
+    virtual ~CCaptureContext() {}
     virtual void Init(struct Unk01ff8050B **a1);
     virtual void Term();
     virtual void func_v4();
@@ -119,15 +121,33 @@ public:
     virtual void func_v10();
     virtual void func_v11();
     virtual void func_v12();
-    virtual s32 func_v13();
-    virtual s32 func_v14();
-    virtual s32 func_v15();
-    virtual s32 func_v16();
+    virtual s32 func_v13() {
+        return 1;
+    }
+
+    virtual s32 func_v14() {
+        return 1;
+    }
+
+    virtual s32 func_v15() {
+        return 1;
+    }
+
+    virtual s32 func_v16() {
+        return mUnk_1c;
+    }
+
     virtual s32 func_v17();
-    virtual s32 func_v18();
+    virtual s32 func_v18() {
+        return 1;
+    }
+
     virtual void func_v19();
     virtual struct Unkov003_0211de30 *func_v20();
-    virtual s32 func_v21();
+    virtual s32 func_v21() {
+        return 0x80;
+    }
+
     void func_ov003_020d351c(s32 a1);
     s32 func_ov003_020d382c();
     void func_ov003_020d3a5c();
