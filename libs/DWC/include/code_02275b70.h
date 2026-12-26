@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void DWC_SetAuthServer(s32 a0);
+void DWC_SetAuthServer(s32 type);
 
 #ifdef __cplusplus
 }

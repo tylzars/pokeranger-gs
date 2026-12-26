@@ -3,10 +3,12 @@
 
 s32 recv(s32 sock, void *buf, s32 len, s32 flags);
 
-void WCMi_CpsifRecvCallback(WMDcfRecvBuf *recv) {
-    WCMRecvInd callback = gWcmCpsifWork.mRecvCallback;
+void WCMi_CpsifRecvCallback(struct WMDcfRecvBuf *recv) {
+    WCMRecvInd callback;
 
-    if (callback != NULL) {
-        callback(recv->mSrcAdrs, recv->mDestAdrs, recv->mData, recv->mLength);
+    callback = gWcmCpsifWork.mRecvCallback;
+    if (callback == 0) {
+        return;
     }
+    callback(recv->mSrcAdrs, recv->mDestAdrs, recv->mData, recv->mLength);
 }

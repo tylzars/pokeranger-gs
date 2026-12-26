@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u16 WM_GetDispersionScanPeriod(void);
+s32 WM_GetDispersionScanPeriod(void);
 
 #ifdef __cplusplus
 }
@@ -17,7 +17,7 @@ u16 WM_GetDispersionScanPeriod(void);
 extern "C" {
 #endif
 
-u16 WM_GetDispersionScanPeriod(void);
+s32 WM_GetDispersionScanPeriod(void);
 
 #ifdef __cplusplus
 }

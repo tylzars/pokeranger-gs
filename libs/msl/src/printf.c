@@ -19,7 +19,7 @@ char *FormatInt(int val, char *end, FmtSpec spec) {
         case 'i':
             base = 10;
             if (val < 0) {
-                if (val != (int) 0x80000000) {
+                if (val != 0x80000000) {
                     u = -val;
                 }
                 neg = 1;

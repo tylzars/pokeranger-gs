@@ -4,13 +4,13 @@
 FileCommandData current_dir_pos;
 
 BOOL FS_ChangeDir(const char *path) {
-    FSFile b;
-    FileCommandData c;
+    FileCommandData dirPos;
+    FSFile searchFile;
 
-    FS_InitFile(&b);
-    if (FSi_FindPath(&b, (const u8 *) path, 0, &c) == 0) {
-        return 0;
+    FS_InitFile(&searchFile);
+    if (FSi_FindPath(&searchFile, path, 0, &dirPos) == FALSE) {
+        return FALSE;
     }
-    current_dir_pos = c;
-    return 1;
+    current_dir_pos = dirPos;
+    return TRUE;
 }

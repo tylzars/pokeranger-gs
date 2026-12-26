@@ -18,7 +18,7 @@ static inline s32 SOCL_SocketIsTCP(SOCLSocket *socket) {
 extern "C" {
 #endif
 
-s32 SOCL_WriteTo(u32 a0, void *a1, u32 a2, u16 a3, u32 a4, u32 a5);
+s32 SOCL_WriteTo(u32 socketHandle, void *buffer, u32 length, u16 remotePort, u32 peerAddr, u32 flags);
 
 #ifdef __cplusplus
 }
@@ -28,7 +28,7 @@ s32 SOCL_WriteTo(u32 a0, void *a1, u32 a2, u16 a3, u32 a4, u32 a5);
 extern "C" {
 #endif
 
-s32 SOCLi_WriteBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 a3, u32 a4, s32 a5);
+s32 SOCLi_WriteBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 remotePort, u32 peerAddr, s32 isBlocking);
 
 #ifdef __cplusplus
 }
@@ -38,7 +38,7 @@ s32 SOCLi_WriteBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 a3, u32 a4, s32 a5);
 extern "C" {
 #endif
 
-s32 SOCLi_GetWriteBufferFreeSize(SOCLSocket *a0);
+s32 SOCLi_GetWriteBufferFreeSize(SOCLSocket *socket);
 
 #ifdef __cplusplus
 }

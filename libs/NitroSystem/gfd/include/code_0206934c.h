@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void AddVramBlockSize(s32 a0, s32 a1, s32 *a2);
+void AddVramBlockSize(s32 addr, s32 size, s32 *total);
 
 #ifdef __cplusplus
 }

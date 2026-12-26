@@ -10,9 +10,9 @@ extern "C" {
 
 extern u8 gRandomByteStateMixed;
 
-void UpdateMessageHashes(HttpsState *a0, u8 *a1, s32 a2);
-void ProcessHttpsRecord(HttpsState *a0, u8 *a1);
-u8 ReadHttpsRecordAndSetState(CPSSoc *a0);
+void UpdateMessageHashes(HttpsState *httpsState, u8 *bytes, s32 byteCount);
+void ProcessHttpsRecord(HttpsState *httpsState, u8 *recordArg);
+u8 ReadHttpsRecordAndSetState(CPSSoc *connection);
 void FillNonzeroRandomBytes(u8 *a0, s32 a1);
 
 #ifdef __cplusplus

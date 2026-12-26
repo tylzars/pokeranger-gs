@@ -4,22 +4,20 @@
 
 s32 SOCLi_ConsumeBuffer(SOCLSocket *socket);
 
-s32 SOCLi_ReadAndConsumeBuffer(SOCLSocket *socket, void *buffer, s32 length, u16 *remotePort, u32 *remoteIp,
+s32 SOCLi_ReadAndConsumeBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 *remotePort, u32 *remoteIp,
                                s32 isBlocking, s32 flags) {
-    SOCLiSocketRecvCommandPipe *inPipe = socket->mReceiveBlock;
+    SOCLiSocketRecvCommandPipe *inPipe;
+    s32 isPeek;
     s32 savedNoConsume;
     s32 result;
-    BOOL isPeek;
-    if ((flags & 2) != 0 && inPipe != NULL) {
-        isPeek = TRUE;
-    } else {
-        isPeek = FALSE;
-    }
-    if (isPeek != FALSE) {
+
+    inPipe = socket->mReceiveBlock;
+    isPeek = (flags & 2) != 0 && inPipe;
+    if (isPeek != 0) {
         savedNoConsume = inPipe->mNoConsume;
         inPipe->mNoConsume = 1;
     }
-    if (socket->mFlagMode == SOCKET_MODE_DATAGRAM_RECEIVE) {
+    if (socket->mFlagMode == 1) {
         result = SOCLi_ReadUdpBuffer(socket, buffer, length, remotePort, remoteIp, isBlocking);
     } else {
         result = SOCLi_ReadBuffer(socket, buffer, length, remotePort, remoteIp, isBlocking);
@@ -27,7 +25,7 @@ s32 SOCLi_ReadAndConsumeBuffer(SOCLSocket *socket, void *buffer, s32 length, u16
             SOCLi_ConsumeBuffer(socket);
         }
     }
-    if (isPeek != FALSE) {
+    if (isPeek != 0) {
         inPipe->mNoConsume = savedNoConsume;
     }
     return result;

@@ -151,13 +151,10 @@ u32 _Z16GetArcFileOffsetj(u32 a0) {
     return f->mFiles[a0].mOffset;
 }
 
-s32 NNS_SndArcGetFileSize(u32 fileId) {
+u32 NNS_SndArcGetFileSize(u32 fileId) {
     NNSSndArcFat *fat = sCurrent->mFat;
 
-    if (fileId >= fat->mCount) {
-        return 0;
-    }
-    return fat->mFiles[fileId].mSize;
+    return fileId >= fat->mCount ? 0 : fat->mFiles[fileId].mSize;
 }
 
 s32 NNS_SndArcReadFile(u32 a0, void *a1, s32 a2, s32 a3) {
@@ -218,8 +215,8 @@ s32 NNS_SndArcReadFile(u32 a0, void *a1, s32 a2, s32 a3) {
     return v8;
 }
 
-void GetArcFileId(FSFileID *a0) {
-    *a0 = ((struct Unk0206e30cX *) sCurrent)->mUnk_7c;
+void GetArcFileId(FSFileID *fileIdOut) {
+    *fileIdOut = sCurrent->mFileId;
 }
 
 void *NNS_SndArcGetFileAddress(u32 fileId) {
@@ -235,5 +232,5 @@ void NNS_SndArcSetFileAddress(u32 fileId, void *address) {
 void InfoDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     NNSSndArc *arc = data1;
 
-    arc->mInfo = 0;
+    arc->mInfo = NULL;
 }

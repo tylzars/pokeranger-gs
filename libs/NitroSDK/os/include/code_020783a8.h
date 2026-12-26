@@ -9,7 +9,7 @@ extern "C" {
 
 void *OS_GetInitArenaLo(OSArenaId a0);
 
-s32 OS_GetInitArenaHi(s32 a0);
+void *OS_GetInitArenaHi(OSArenaId id);
 
 #ifdef __cplusplus
 }

@@ -4,5 +4,5 @@
 BOOL readNvram(u32 address, u32 size, void *buf);
 
 BOOL ReadNvramEntries(void *buffer) {
-    return readNvram(data_ov004_022ef41c.mUnk_08, 0x400, buffer) != 0;
+    return readNvram(data_ov004_022ef41c.mUnk_08, 0x400, buffer) != FALSE;
 }

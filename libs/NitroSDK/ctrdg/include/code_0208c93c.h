@@ -32,7 +32,7 @@ extern "C" {
 
 void CTRDGi_InitTaskThread(CTRDGTaskWork *p);
 void CTRDGi_InitTaskInfo(void *p);
-void CTRDGi_TaskThread(CTRDGTaskWork *w);
+void CTRDGi_TaskThread(void *arg);
 
 #ifdef __cplusplus
 }

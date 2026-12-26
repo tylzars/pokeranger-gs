@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void WcmKeepAliveAlarm(s32 a0);
+void WcmKeepAliveAlarm(void *arg);
 
 #ifdef __cplusplus
 }

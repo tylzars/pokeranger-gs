@@ -8,18 +8,19 @@
 
 WorkerQueue *mbi_task_work;
 
-void MBi_InitTaskThread(WorkerQueue *a0, u32 a1) {
-    u32 v1;
-    u32 v2;
+void MBi_InitTaskThread(WorkerQueue *workerQueue, u32 totalSize) {
+    u32 savedInterrupts;
+    u32 stackSize;
 
-    v1 = OS_DisableInterrupts();
+    savedInterrupts = OS_DisableInterrupts();
     if (mbi_task_work == 0) {
-        mbi_task_work = a0;
-        MBi_InitTaskInfo(&a0->mStopTask);
-        a0->mFirstTask = 0;
-        v2 = (a1 - 0xe4) & ~3;
-        OS_CreateThread(&a0->mThread, (void (*)(void *)) MBi_TaskThread, a0, a0->mUnk_d4 + 0x10 + v2, v2, 0);
-        OS_WakeupThreadDirect(&a0->mThread);
+        mbi_task_work = workerQueue;
+        MBi_InitTaskInfo(&workerQueue->mStopTask);
+        workerQueue->mFirstTask = 0;
+        stackSize = (totalSize - 0xe4) & ~3;
+        OS_CreateThread(&workerQueue->mThread, (void (*)(void *)) MBi_TaskThread, workerQueue,
+                        workerQueue->mUnk_d4 + 0x10 + stackSize, stackSize, 0);
+        OS_WakeupThreadDirect(&workerQueue->mThread);
     }
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(savedInterrupts);
 }

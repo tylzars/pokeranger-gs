@@ -6,62 +6,63 @@ s32 SOCLi_WriteCallBack(SOCLiCommandPacket *a0);
 s32 CPS_SocGetEport(void);
 SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
 
-s32 SOCLi_ExecWriteCommand(SOCLSocket *a0, u8 *a1, s32 a2, s32 a3, u16 a4, u32 a5, s32 a6) {
-    SOCLiSocketSendCommandPipe *v6 = a0->mSendBlock;
-    SOCLiCommandWrite *v1;
-    u8 *v2;
-    s32 v3;
-    s32 v4;
-    u16 v5;
-    v1 = (SOCLiCommandWrite *) SOCLi_CreateCommandPacket(SOCLi_WriteCallBack, v6->mExeSocket, a6);
-    if (v1 == NULL) {
+s32 SOCLi_ExecWriteCommand(SOCLSocket *socket, u8 *buffer, s32 length, s32 ringIn, u16 remotePort, u32 remoteIp,
+                           s32 isBlocking) {
+    SOCLiSocketSendCommandPipe *outPipe = socket->mSendBlock;
+    SOCLiCommandWrite *writePacket;
+    u8 *ringStart;
+    s32 ringSize;
+    s32 ringEnd;
+    u16 savedBufferIn;
+    writePacket = (SOCLiCommandWrite *) SOCLi_CreateCommandPacket(SOCLi_WriteCallBack, outPipe->mExeSocket, isBlocking);
+    if (writePacket == NULL) {
         return -33;
     }
-    if ((a6 & 1) != 0 && a0->mFlagMode != SOCKET_MODE_DATAGRAM_RECEIVE) {
-        v1->mFlagBlock = 3;
+    if ((isBlocking & 1) != 0 && socket->mFlagMode != SOCKET_MODE_DATAGRAM_RECEIVE) {
+        writePacket->mFlagBlock = 3;
     } else {
-        v1->mFlagBlock = 0;
+        writePacket->mFlagBlock = 0;
     }
-    v2 = v6->mBufferArea.mStart;
-    v3 = v6->mBufferArea.mSize;
-    v4 = a3 + a2;
-    if (v4 < v3) {
-        v1->mBuffer1 = v2 + a3;
-        v1->mBuffer1Len = a2;
-        v1->mBuffer2 = 0;
-        a3 = v4;
-        v1->mBuffer2Len = 0;
+    ringStart = outPipe->mBufferArea.mStart;
+    ringSize = outPipe->mBufferArea.mSize;
+    ringEnd = ringIn + length;
+    if (ringEnd < ringSize) {
+        writePacket->mBuffer1 = ringStart + ringIn;
+        writePacket->mBuffer1Len = length;
+        writePacket->mBuffer2 = 0;
+        ringIn = ringEnd;
+        writePacket->mBuffer2Len = 0;
     } else {
-        v1->mBuffer1 = v2 + a3;
-        v1->mBuffer1Len = v3 - a3;
-        v1->mBuffer2 = v2;
-        a3 = a2 - v1->mBuffer1Len;
-        v1->mBuffer2Len = a3;
-        MI_CpuCopy8(a1 + v1->mBuffer1Len, v1->mBuffer2, a3);
+        writePacket->mBuffer1 = ringStart + ringIn;
+        writePacket->mBuffer1Len = ringSize - ringIn;
+        writePacket->mBuffer2 = ringStart;
+        ringIn = length - writePacket->mBuffer1Len;
+        writePacket->mBuffer2Len = ringIn;
+        MI_CpuCopy8(buffer + writePacket->mBuffer1Len, writePacket->mBuffer2, ringIn);
     }
-    MI_CpuCopy8(a1, v1->mBuffer1, v1->mBuffer1Len);
-    v5 = v6->mBufferIn;
-    v1->mWriteBufferAfter = a3;
-    v6->mBufferIn = v1->mWriteBufferAfter;
-    if (a0->mFlagMode == SOCKET_MODE_DATAGRAM_RECEIVE) {
-        if (a0->mLocalPort == 0) {
-            a0->mLocalPort = CPS_SocGetEport();
-            a0->mCps.mLocalPort = a0->mLocalPort;
+    MI_CpuCopy8(buffer, writePacket->mBuffer1, writePacket->mBuffer1Len);
+    savedBufferIn = outPipe->mBufferIn;
+    writePacket->mWriteBufferAfter = ringIn;
+    outPipe->mBufferIn = writePacket->mWriteBufferAfter;
+    if (socket->mFlagMode == SOCKET_MODE_DATAGRAM_RECEIVE) {
+        if (socket->mLocalPort == 0) {
+            socket->mLocalPort = CPS_SocGetEport();
+            socket->mCps.mLocalPort = socket->mLocalPort;
         }
-        v1->mLocalPort = a0->mLocalPort;
-        if (a0->mRemoteIp == 0 || a5 != 0) {
-            v1->mRemoteIp = a5;
-            v1->mRemotePort = a4;
+        writePacket->mLocalPort = socket->mLocalPort;
+        if (socket->mRemoteIp == 0 || remoteIp != 0) {
+            writePacket->mRemoteIp = remoteIp;
+            writePacket->mRemotePort = remotePort;
         } else {
-            v1->mRemoteIp = a0->mRemoteIp;
-            v1->mRemotePort = a0->mRemotePort;
+            writePacket->mRemoteIp = socket->mRemoteIp;
+            writePacket->mRemotePort = socket->mRemotePort;
         }
     } else {
-        v1->mRemoteIp = 0;
+        writePacket->mRemoteIp = 0;
     }
-    if (SOCLi_ExecCommandPacketInSendPipe(v6->mExeSocket, v1) != 0) {
-        a2 = 0;
-        v6->mBufferIn = v5;
+    if (SOCLi_ExecCommandPacketInSendPipe(outPipe->mExeSocket, writePacket) != 0) {
+        length = 0;
+        outPipe->mBufferIn = savedBufferIn;
     }
-    return a2;
+    return length;
 }

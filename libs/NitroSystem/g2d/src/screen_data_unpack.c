@@ -1,11 +1,11 @@
 #include "screen_data_unpack.h"
 
-u32 NNS_G2dGetUnpackedScreenData(NNSG2dBinaryFileHeader *pNscrFile, NNSG2dBinaryBlockHeader **ppScrData) {
+u32 NNS_G2dGetUnpackedScreenData(NNSG2dBinaryFileHeader *pNscrFile, struct NNSG2dBinaryBlockHeader **ppScrData) {
     NNSG2dBinaryBlockHeader *part;
 
     part = FindPartByTag(pNscrFile, 0x5343524e);
     if (part != 0) {
-        *ppScrData = part + 1;
+        *ppScrData = (struct NNSG2dBinaryBlockHeader *) (part + 1);
         return 1;
     }
     *ppScrData = 0;

@@ -6,9 +6,9 @@
 extern "C" {
 #endif
 
-char *strcat(char *a0, char *a1);
-s32 strcmp(const char *a0, const char *a1);
-int strncmp(const char *a0, const char *a1, u32 a2);
+char *strcat(char *dst, char *src);
+s32 strcmp(const char *left, const char *right);
+int strncmp(const char *left, const char *right, u32 count);
 
 #ifdef __cplusplus
 }

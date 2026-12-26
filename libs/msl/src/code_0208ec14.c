@@ -22,7 +22,7 @@ char *FormatLongLong(long long val, char *end, FmtSpec spec) {
         case 'i':
             base = 10;
             if (val < 0) {
-                if (val != (long long) 0x8000000000000000ULL) {
+                if (val != 0x8000000000000000LL) {
                     u = -val;
                 }
                 neg = 1;
@@ -128,16 +128,16 @@ char *FormatHexFloat(double x, char *end, FmtSpec spec) {
         if (d.sign) {
             p = end - 5;
             if (spec.conv == 'A') {
-                __memcpy(p, data_020a9e90, 5);
+                __memcpy(p, "-INF", 5);
             } else {
-                __memcpy(p, data_020a9e98, 5);
+                __memcpy(p, "-inf", 5);
             }
         } else {
             p = end - 4;
             if (spec.conv == 'A') {
-                __memcpy(p, data_020a9ea0, 4);
+                __memcpy(p, "INF", 4);
             } else {
-                __memcpy(p, data_020a9ea4, 4);
+                __memcpy(p, "inf", 4);
             }
         }
         return p;
@@ -146,16 +146,16 @@ char *FormatHexFloat(double x, char *end, FmtSpec spec) {
         if (d.sign) {
             p = end - 5;
             if (spec.conv == 'A') {
-                __memcpy(p, data_020a9ea8, 5);
+                __memcpy(p, "-NAN", 5);
             } else {
-                __memcpy(p, data_020a9eb0, 5);
+                __memcpy(p, "-nan", 5);
             }
         } else {
             p = end - 4;
             if (spec.conv == 'A') {
-                __memcpy(p, data_020a9eb8, 4);
+                __memcpy(p, "NAN", 4);
             } else {
-                __memcpy(p, data_020a9ebc, 4);
+                __memcpy(p, "nan", 4);
             }
         }
         return p;
@@ -228,59 +228,60 @@ char *FormatHexFloat(double x, char *end, FmtSpec spec) {
 }
 
 /* round a DecDigits digit string to n digits (half to even) */
-void RoundDigitText(DecDigits *d, int n) {
-    char *t;
-    int len;
-    char *p;
+void RoundDigitText(DecDigits *record, int keepCount) {
+    s8 *digitStart;
+    int digitCount;
+    s8 *cursor;
     int carry;
-    int c;
-    if (n < 0) {
+    s8 digit;
+
+    if (keepCount < 0) {
     zero:
-        d->exp = 0;
-        d->len = 1;
-        d->text[0] = '0';
+        record->exp = 0;
+        record->len = 1;
+        record->text[0] = 0x30;
         return;
     }
-    len = d->len;
-    if (n >= len) {
+    digitCount = record->len;
+    if (keepCount >= digitCount) {
         return;
     }
-    t = d->text;
-    p = t + n + 1;
-    c = (char) (*--p - '0');
-    if (c == 5) {
-        char *tail = t + len;
+    digitStart = record->text;
+    cursor = digitStart + keepCount + 1;
+    digit = *--cursor - 0x30;
+    if (digit == 5) {
+        s8 *tail = digitStart + digitCount;
         do {
             tail--;
-        } while (tail > p && *tail == '0');
-        if (tail == p) {
-            carry = p[-1] & 1;
+        } while (tail > cursor && *tail == 0x30);
+        if (tail == cursor) {
+            carry = cursor[-1] & 1;
         } else {
             carry = 1;
         }
     } else {
-        carry = c > 5;
+        carry = digit > 5;
     }
-    while (n != 0) {
-        c = (char) (*--p - '0' + carry);
-        carry = c > 9;
-        if (carry != 0 || c == 0) {
-            n--;
+    while (keepCount != 0) {
+        digit = *--cursor - 0x30 + carry;
+        carry = digit > 9;
+        if (carry != 0 || digit == 0) {
+            keepCount--;
         } else {
-            *p = c + '0';
+            *cursor = digit + 0x30;
             break;
         }
     }
     if (carry) {
-        d->exp++;
-        d->len = 1;
-        d->text[0] = '1';
+        record->exp++;
+        record->len = 1;
+        record->text[0] = 0x31;
         return;
     }
-    if (n == 0) {
+    if (keepCount == 0) {
         goto zero;
     }
-    d->len = n;
+    record->len = keepCount;
 }
 
 extern char data_020a9e90[];
@@ -306,20 +307,30 @@ static inline int FormatFloat_inline(int c) {
 }
 
 char *FormatFloat(double x, char *end, FmtSpec spec) {
-    DecDigits d;
-    DecForm f;
+    int sign;
+    int alt;
+    int prec;
+    int conv;
     char *p;
-    int a, c, n, m, k;
-    char *q;
-
-    if (spec.prec > 509) {
+    char *digitPos;
+    DecForm f;
+    DecDigits d;
+    int ex, n, i, k;
+    char esign;
+    int whole;   /* digits before the point (%f) */
+    int frac;    /* digits after the point (%f) */
+    alt = spec.alt;
+    sign = spec.sign;
+    prec = spec.prec;
+    conv = spec.conv;
+    if (prec > 509) {
         return 0;
     }
     f.mode = 0;
     f.ndigits = 32;
     DoubleToAsciiDigits(&f, x, &d);
-    q = (char *) d.text + d.len;
-    while (d.len > 1 && *--q == '0') {
+    digitPos = d.text + d.len;
+    while (d.len > 1 && *--digitPos == '0') {
         d.len--;
         d.exp++;
     }
@@ -330,160 +341,163 @@ char *FormatFloat(double x, char *end, FmtSpec spec) {
         case 'I':
             if (x < 0.0) {
                 p = end - 5;
-                if (FormatFloat_inline(spec.conv)) {
-                    __memcpy(p, data_020a9e90, 5);
+                if (ISUPPER(conv)) {
+                    __memcpy(p, "-INF", 5);
                 } else {
-                    __memcpy(p, data_020a9e98, 5);
+                    __memcpy(p, "-inf", 5);
                 }
             } else {
                 p = end - 4;
-                if (FormatFloat_inline(spec.conv)) {
-                    __memcpy(p, data_020a9ea0, 4);
+                if (ISUPPER(conv)) {
+                    __memcpy(p, "INF", 4);
                 } else {
-                    __memcpy(p, data_020a9ea4, 4);
+                    __memcpy(p, "inf", 4);
                 }
             }
             return p;
         case 'N':
             if (d.sign) {
                 p = end - 5;
-                if (FormatFloat_inline(spec.conv)) {
-                    __memcpy(p, data_020a9ea8, 5);
+                if (ISUPPER(conv)) {
+                    __memcpy(p, "-NAN", 5);
                 } else {
-                    __memcpy(p, data_020a9eb0, 5);
+                    __memcpy(p, "-nan", 5);
                 }
             } else {
                 p = end - 4;
-                if (FormatFloat_inline(spec.conv)) {
-                    __memcpy(p, data_020a9eb8, 4);
+                if (ISUPPER(conv)) {
+                    __memcpy(p, "NAN", 4);
                 } else {
-                    __memcpy(p, data_020a9ebc, 4);
+                    __memcpy(p, "nan", 4);
                 }
             }
             return p;
     }
-    d.exp += d.len - 1;
     p = end;
+    d.exp += d.len - 1;
     *--p = 0;
-    switch (spec.conv) {
+    switch (conv) {
         case 'g':
         case 'G':
-            if (d.len > spec.prec) {
-                RoundDigitText(&d, spec.prec);
+            if (d.len > prec) {
+                RoundDigitText(&d, prec);
             }
-            if (d.exp < -4 || d.exp >= spec.prec) {
-                if (spec.alt) {
-                    spec.prec--;
+            if (d.exp < -4 || d.exp >= prec) {
+                if (alt) {
+                    prec--;
                 } else {
-                    spec.prec = d.len - 1;
+                    prec = d.len - 1;
                 }
                 if (spec.conv == 'g') {
                     spec.conv = 'e';
                 } else {
                     spec.conv = 'E';
                 }
-                goto efmt;
-            }
-            if (spec.alt) {
-                spec.prec -= d.exp + 1;
+                goto do_e;
             } else {
-                spec.prec = d.len - (d.exp + 1);
-                if (spec.prec < 0) {
-                    spec.prec = 0;
+                if (alt) {
+                    prec -= d.exp + 1;
+                } else {
+                    prec = d.len - (d.exp + 1);
+                    if (prec < 0) {
+                        prec = 0;
+                    }
                 }
+                goto do_f;
             }
-            goto ffmt;
         case 'e':
         case 'E':
-        efmt:
-            if (d.len > spec.prec + 1) {
-                RoundDigitText(&d, spec.prec + 1);
+        do_e:
+            if (d.len > prec + 1) {
+                RoundDigitText(&d, prec + 1);
             }
-            a = d.exp;
-            c = '+';
-            if (a < 0) {
-                a = -a;
-                c = '-';
+            ex = d.exp;
+            esign = '+';
+            n = 0;
+            if (ex < 0) {
+                ex = -ex;
+                esign = '-';
             }
-            for (n = 0; a != 0 || n < 2; n++) {
-                *--p = a % 10 + '0';
-                a /= 10;
+            while (ex != 0 || n < 2) {
+                *--p = ex % 10 + '0';
+                ex /= 10;
+                n++;
             }
-            *--p = c;
+            *--p = esign;
             *--p = spec.conv;
-            if (end - p + spec.prec > 509) {
+            if ((end - p) + prec > 509) {
                 return 0;
             }
-            if (d.len < spec.prec + 1) {
-                for (n = spec.prec + 2 - d.len; --n;) {
+            if (d.len < prec + 1) {
+                for (i = prec + 2 - d.len; --i != 0;) {
                     *--p = '0';
                 }
             }
-            q = (char *) d.text + d.len;
-            for (n = d.len; --n;) {
-                *--p = *--q;
+            digitPos = d.text + d.len;
+            for (i = d.len - 1; i != 0; i--) {
+                *--p = *--digitPos;
             }
-            if (spec.prec || spec.alt) {
+            if (prec != 0 || alt != 0) {
                 *--p = '.';
             }
             *--p = d.text[0];
             if (d.sign) {
                 *--p = '-';
-            } else if (spec.sign == 1) {
+            } else if (sign == 1) {
                 *--p = '+';
-            } else if (spec.sign == 2) {
+            } else if (sign == 2) {
                 *--p = ' ';
             }
             break;
         case 'f':
         case 'F':
-        ffmt:
-            k = d.len - d.exp - 1;
-            if (k < 0) {
-                k = 0;
+        do_f:
+            frac = d.len - d.exp - 1;
+            if (frac < 0) {
+                frac = 0;
             }
-            if (k > spec.prec) {
-                RoundDigitText(&d, d.len - (k - spec.prec));
-                k = d.len - d.exp - 1;
-                if (k < 0) {
-                    k = 0;
+            if (frac > prec) {
+                RoundDigitText(&d, d.len - (frac - prec));
+                frac = d.len - d.exp - 1;
+                if (frac < 0) {
+                    frac = 0;
                 }
             }
-            m = d.exp + 1;
-            if (m < 0) {
-                m = 0;
+            whole = d.exp + 1;
+            if (whole < 0) {
+                whole = 0;
             }
-            if (m + k > 509) {
+            if (whole + frac > 509) {
                 return 0;
             }
-            q = (char *) d.text + d.len;
-            for (n = 0; n < spec.prec - k; n++) {
+            digitPos = d.text + d.len;
+            for (i = 0; i < prec - frac; i++) {
                 *--p = '0';
             }
-            for (n = 0; n < k && n < d.len; n++) {
-                *--p = *--q;
+            for (i = 0; i < frac && i < d.len; i++) {
+                *--p = *--digitPos;
             }
-            for (; n < k; n++) {
+            for (; i < frac; i++) {
                 *--p = '0';
             }
-            if (spec.prec || spec.alt) {
+            if (prec != 0 || alt != 0) {
                 *--p = '.';
             }
-            if (m) {
-                for (n = 0; n < m - d.len; n++) {
+            if (whole != 0) {
+                for (k = 0; k < whole - d.len; k++) {
                     *--p = '0';
                 }
-                for (; n < m; n++) {
-                    *--p = *--q;
+                for (; k < whole; k++) {
+                    *--p = *--digitPos;
                 }
             } else {
                 *--p = '0';
             }
             if (d.sign) {
                 *--p = '-';
-            } else if (spec.sign == 1) {
+            } else if (sign == 1) {
                 *--p = '+';
-            } else if (spec.sign == 2) {
+            } else if (sign == 2) {
                 *--p = ' ';
             }
             break;

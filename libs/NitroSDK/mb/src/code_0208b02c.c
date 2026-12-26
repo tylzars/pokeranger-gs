@@ -20,19 +20,17 @@
 #include "code_02085d68.h"
 #include "code_0208a800.h"
 
-u32 MBi_GetBeaconPeriodDispersion(void) {
-    u8 a[6];
-    u32 b;
+s32 MBi_GetBeaconPeriodDispersion(void) {
+    u8 macAddress[6];
+    u32 byteSum;
     s32 i;
 
-    OS_GetMacAddress(a);
-    i = 0;
-    b = 0;
-    for (; i < 6; i++) {
-        b += a[i];
+    OS_GetMacAddress(macAddress);
+    for (i = 0, byteSum = 0; i < 6; i++) {
+        byteSum += macAddress[i];
     }
-    b = (b + SYSTEM_WORK_PTR->mVblankCount) * 7;
-    return b % 20;
+    byteSum = (byteSum + SYSTEM_WORK_PTR->mVblankCount) * 7;
+    return byteSum % 0x14;
 }
 
 // non-matching: order
@@ -479,12 +477,12 @@ void MBi_SetMaxScanTime(u16 a0) {
 
 int WM_SetMPDataToPortEx(WMCallback callback, void *arg, void *sendData, u16 size, u16 x, u16 port, u16 prio);
 
-s32 MBi_SetMPData(WirelessMessageCallback callback, void *data, u16 dataSize, u16 unusedValue, u16 childMask) {
-    s32 f;
+s32 MBi_SetMPData(WMCallback callback, void *data, u16 dataSize, u16 unusedValue, u16 childMask) {
+    s32 result;
 
-    f = WM_SetMPDataToPortEx((WMCallback) callback, NULL, data, dataSize, childMask, 1, 3);
-    MBi_CheckWmErrcode(15, f);
-    return f;
+    result = WM_SetMPDataToPortEx(callback, 0, data, dataSize, childMask, 1, 3);
+    MBi_CheckWmErrcode(0xf, result);
+    return result;
 }
 
 int MBi_SendMP(void *data, u32 size, u32 childMask) {

@@ -111,7 +111,7 @@ struct Unk02091d38 {
     /* 5 */ u8 mUnk_05;
 };
 
-void RoundUpDigits(DecDigits *a0, int a1);
+void RoundUpDigits(DecDigits *record, int digitCount);
 
 #ifdef __cplusplus
 }

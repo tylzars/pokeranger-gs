@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void ParseOfferMessage(HttpsState *a0, u8 *a1);
+void ParseOfferMessage(HttpsState *httpsState, u8 *message);
 
 #ifdef __cplusplus
 }

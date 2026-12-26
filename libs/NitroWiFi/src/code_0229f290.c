@@ -1,7 +1,7 @@
 #include "code_0229f290.h"
 #include "code_02079d64.h"
 
-s32 SOCLi_MemCpy(const void *destination, s32 capacity, SOCLiCommandWrite *command) {
+s32 SOCLi_MemCpy(u8 *destination, s32 capacity, SOCLiCommandWrite *command) {
     s32 firstLength = command->mBuffer1Len;
     s32 secondLength = command->mBuffer2Len;
     if (firstLength > capacity) {
@@ -16,7 +16,7 @@ s32 SOCLi_MemCpy(const void *destination, s32 capacity, SOCLiCommandWrite *comma
         command->mBuffer1Len -= firstLength;
     }
     if (secondLength > 0) {
-        MI_CpuCopy8(command->mBuffer2, (u8 *) destination + firstLength, secondLength);
+        MI_CpuCopy8(command->mBuffer2, destination + firstLength, secondLength);
         command->mBuffer2 += secondLength;
         command->mBuffer2Len -= secondLength;
     }

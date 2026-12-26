@@ -136,90 +136,78 @@ static inline u64 NVRAMm_ExecuteCommand_inline4(u64 a0) {
 }
 
 // non-matching: size
-BOOL NVRAMm_ExecuteCommand(u32 a0, u32 a1, u16 a2, u8 *a3) {
-    BOOL v1 = FALSE;
-    u64 v2;
+BOOL NVRAMm_ExecuteCommand(u32 nv_state, u32 addr, u16 size, u8 *srcp) {
+    BOOL sending = FALSE;
+    OSTick startTick;
+    u8 *status = data_ov004_022ef440;
 
     while (TRUE) {
-        if (!v1) {
+        if (!sending) {
             data_ov004_022ef41c.mUnk_04 = 0;
-            switch (a0) {
-                case NVRAM_STATE_READ:
-                    v1 = NVRAMm_ExecuteCommand_inline(a1, a2, a3);
+            switch (nv_state) {
+                case 1:
+                    sending = SendNvramReadCommand(addr, size, srcp);
                     break;
-                case NVRAM_STATE_WRITE_ENABLE:
-                    if (PXI_SendWordByFifo(4, 0x03002000, 0) < 0) {
-                        v1 = FALSE;
-                    } else {
-                        v1 = TRUE;
-                    }
+                case 2:
+                    sending = SendNvramCommandWord(0x03002000);
                     break;
-                case NVRAM_STATE_PAGE_WRITE:
-                    v1 = NVRAMm_ExecuteCommand_inline2(a1, a2, a3);
-                    v2 = OS_GetTick();
+                case 3:
+                    sending = SendNvramWriteCommand(addr, size, srcp);
+                    startTick = OS_GetTick();
                     break;
-                case NVRAM_STATE_CHECK_WRITE_ENABLED:
-                case NVRAM_STATE_WAIT_WRITE_DONE:
-                    v1 = NVRAMm_ExecuteCommand_inline3(data_ov004_022ef440);
+                case 4:
+                case 5:
+                    sending = SendNvramStatusCommand(status);
                     break;
-                case NVRAM_STATE_WRITE_FAILED:
-                    if (PXI_SendWordByFifo(4, 0x03002d00, 0) < 0) {
-                        v1 = FALSE;
-                    } else {
-                        v1 = TRUE;
-                    }
+                case 6:
+                    sending = SendNvramCommandWord(0x03002d00);
                     break;
-                case NVRAM_STATE_WRITE_DISABLE:
-                    if (PXI_SendWordByFifo(4, 0x03002100, 0) < 0) {
-                        v1 = FALSE;
-                    } else {
-                        v1 = TRUE;
-                    }
+                case 7:
+                    sending = SendNvramCommandWord(0x03002100);
                     break;
             }
         } else if (data_ov004_022ef41c.mUnk_04 == 1) {
-            v1 = FALSE;
-            if (data_ov004_022ef41c.mUnk_00 != 0) {
-                break;
-            }
-            switch (a0) {
-                case NVRAM_STATE_READ:
-                    return TRUE;
-                case NVRAM_STATE_WRITE_ENABLE:
-                    a0 = NVRAM_STATE_CHECK_WRITE_ENABLED;
-                    break;
-                case NVRAM_STATE_PAGE_WRITE:
-                    a0 = NVRAM_STATE_WAIT_WRITE_DONE;
-                    break;
-                case NVRAM_STATE_CHECK_WRITE_ENABLED:
-                case NVRAM_STATE_WAIT_WRITE_DONE:
-                    DC_InvalidateRange(data_ov004_022ef440, 1);
-                    if (a0 == NVRAM_STATE_CHECK_WRITE_ENABLED) {
-                        if (data_ov004_022ef440[0] & 2) {
-                            a0 = NVRAM_STATE_PAGE_WRITE;
+            sending = FALSE;
+            if (data_ov004_022ef41c.mUnk_00 == 0) {
+                switch (nv_state) {
+                    case 1:
+                        return TRUE;
+                    case 2:
+                        nv_state = 4;
+                        break;
+                    case 3:
+                        nv_state = 5;
+                        break;
+                    case 4:
+                    case 5:
+                        DC_InvalidateRange(status, 1);
+                        if (nv_state == 4) {
+                            if (status[0] & 2) {
+                                nv_state = 3;
+                            } else {
+                                return sending;
+                            }
                         } else {
-                            return v1;
+                            if (!(status[0] & 1)) {
+                                return TRUE;
+                            }
+                            if ((status[0] & 0x20) || (OS_GetTick() - startTick) * 64 / 0x82ea > 4000) {
+                                nv_state = 6;
+                            } else {
+                                WaitByLoop(0x4000);
+                            }
                         }
-                    } else {
-                        if (!(data_ov004_022ef440[0] & 1)) {
-                            return TRUE;
-                        }
-                        if ((data_ov004_022ef440[0] & 0x20) ||
-                            NVRAMm_ExecuteCommand_inline4(OS_GetTick() - v2) > 4000) {
-                            a0 = NVRAM_STATE_WRITE_FAILED;
-                        } else {
-                            WaitByLoop(0x4000);
-                        }
-                    }
-                    break;
-                case NVRAM_STATE_WRITE_FAILED:
-                    return v1;
-                case NVRAM_STATE_WRITE_DISABLE:
-                    return TRUE;
+                        break;
+                    case 6:
+                        return sending;
+                    case 7:
+                        return TRUE;
+                }
+            } else {
+                return sending;
             }
         }
     }
-    return v1;
 }
 
 void WaitByLoop(u32 count);
@@ -229,30 +217,30 @@ BOOL readNvram(u32 address, u32 size, void *buf) {
     u32 tag; // also holds the command state after the wait
     DC_InvalidateRange(buf, size);
     tag = 4;
-    while (PXI_IsCallbackReady(tag, 1) == 0) {
+    while (PXI_IsCallbackReady(tag, 1) == FALSE) {
     }
     PXI_SetFifoRecvCallback(4, (PXIFifoCallback) Callback_NVRAM);
     tag = NVRAM_STATE_READ;
     while (1) {
-        if (NVRAMm_ExecuteCommand(tag, address, size, buf) == 1) {
+        if (NVRAMm_ExecuteCommand(tag, address, size, buf) == TRUE) {
             break;
         }
         WaitByLoop(0x40000);
     }
     DC_InvalidateRange(buf, size);
-    return 1;
+    return TRUE;
 }
 
 void writeNvram(u32 address, u16 size, void *data) {
     u32 tag; // also holds the command state after the wait
     tag = 4;
-    while (PXI_IsCallbackReady(tag, 1) == 0) {
+    while (PXI_IsCallbackReady(tag, 1) == FALSE) {
     }
     PXI_SetFifoRecvCallback(4, (PXIFifoCallback) Callback_NVRAM);
     DC_StoreRange(data, size);
     tag = NVRAM_STATE_WRITE_ENABLE;
     while (1) {
-        if (NVRAMm_ExecuteCommand(tag, address, size, data) == 1) {
+        if (NVRAMm_ExecuteCommand(tag, address, size, data) == TRUE) {
             break;
         }
         WaitByLoop(0x40000);
@@ -260,13 +248,13 @@ void writeNvram(u32 address, u16 size, void *data) {
 }
 
 BOOL verify(const u8 *src, u32 address, u32 size, const u8 *work) {
-    if (readNvram(address, size, work) == 0) {
-        return 0;
+    if (readNvram(address, size, work) == FALSE) {
+        return FALSE;
     }
     if (memcmp(src, work, size) == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL writeDisable(void) {
@@ -276,19 +264,19 @@ BOOL writeDisable(void) {
     u32 zero;
     tag = 4;
     proc = 1;
-    while (PXI_IsCallbackReady(tag, proc) == 0) {
+    while (PXI_IsCallbackReady(tag, proc) == FALSE) {
     }
     PXI_SetFifoRecvCallback(4, (PXIFifoCallback) Callback_NVRAM);
     delay = 0x40000;
     tag = NVRAM_STATE_WRITE_DISABLE;
     zero = 0;
     while (1) {
-        if (NVRAMm_ExecuteCommand(tag, zero, zero, (u8 *) zero) == 1) {
+        if (NVRAMm_ExecuteCommand(tag, zero, zero, (u8 *) zero) == TRUE) {
             break;
         }
         WaitByLoop(delay);
     }
-    return 1;
+    return TRUE;
 }
 
 struct Unkov004_022ef41c data_ov004_022ef41c;
@@ -305,17 +293,17 @@ u16 Callback_NVRAM(u32 tag, u32 data, u32 err) {
     return data_ov004_022ef41c.mUnk_00;
 }
 
-u8 *DWCi_BACKUPlConvWifiInfo(const DWCWiFiInfo *a0) {
-    u64 b0;
+u8 *DWCi_BACKUPlConvWifiInfo(const DWCWiFiInfo *info) {
+    u64 notAttestedId;
 
-    b0 = a0->mNotAttestedId;
-    MI_CpuCopy8(a0, gPackedWiFiInfo, 5);
-    gPackedWiFiInfo[5] = ((a0->mAttestedUserId >> 40) & 7) | ((b0 & 0x1f) << 3);
-    b0 >>= 5;
-    MI_CpuCopy8(&b0, data_ov004_022ef42e, 4);
-    gPackedWiFiInfo[10] = ((b0 >> 32) & 0x3f) | ((a0->mPass & 3) << 6);
-    gPackedWiFiInfo[11] = a0->mPass >> 2;
-    MI_CpuCopy8(&a0->mRandomHistory, data_ov004_022ef434, 2);
+    notAttestedId = info->mNotAttestedId;
+    MI_CpuCopy8(info, gPackedWiFiInfo, 5);
+    gPackedWiFiInfo[5] = ((info->mAttestedUserId >> 40) & 7) | ((notAttestedId & 0x1f) << 3);
+    notAttestedId >>= 5;
+    MI_CpuCopy8(&notAttestedId, &gPackedWiFiInfo[6], 4);
+    gPackedWiFiInfo[10] = ((notAttestedId >> 32) & 0x3f) | ((info->mPass & 3) << 6);
+    gPackedWiFiInfo[11] = info->mPass >> 2;
+    MI_CpuCopy8(&info->mRandomHistory, &gPackedWiFiInfo[12], 2);
     return gPackedWiFiInfo;
 }
 

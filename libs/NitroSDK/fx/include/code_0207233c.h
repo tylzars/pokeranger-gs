@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-s32 FX_Div(s32 a0, s32 a1);
-s32 FX_Inv(s32 a0);
+s32 FX_Div(s32 numer, s32 denom);
+s32 FX_Inv(s32 denom);
 
 #ifdef __cplusplus
 }

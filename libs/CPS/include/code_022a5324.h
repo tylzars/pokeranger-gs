@@ -16,11 +16,11 @@ struct Unk022a6084 {
 extern "C" {
 #endif
 
-void SetSslLowThreadPriority(u32 a0);
+void SetSslLowThreadPriority(u32 priority);
 s32 LowerSslThreadPriority(void);
-void RestoreSslThreadPriority(u32 a0);
-void SetAuthorityTable(CPSCaInfo **a0, s32 a1);
-CPSCaInfo *FindAuthorityByName(HttpsState *a0, const char *a1);
+void RestoreSslThreadPriority(u32 priority);
+void SetAuthorityTable(CPSCaInfo **table, s32 count);
+CPSCaInfo *FindAuthorityByName(HttpsState *httpsState, const char *name);
 
 #ifdef __cplusplus
 }

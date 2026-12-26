@@ -2,24 +2,24 @@
 #include "code_02077c6c.h"
 #include "code_0229dcac.h"
 
-SOCLiSocketCommandPipe *GetSocketCtrlPipe(SOCLSocket *a0) {
-    SOCLiSocketCommandPipe *v1;
+SOCLiSocketCommandPipe *GetSocketCtrlPipe(SOCLSocket *socket) {
+    SOCLiSocketCommandPipe *pipe;
 
-    v1 = &a0->mReceiveBlock->mCommandPipe;
-    if (v1 == 0) {
-        v1 = &a0->mSendBlock->mCommandPipe;
+    pipe = &socket->mReceiveBlock->mCommandPipe;
+    if (pipe == 0) {
+        pipe = &socket->mSendBlock->mCommandPipe;
     }
-    return v1;
+    return pipe;
 }
 
-s32 SOCLi_SendCommandPacket(SOCLiSocketCommandPipe *a0, SOCLiCommandPacket *a1) {
-    s32 v1;
-    s32 v2;
+s32 SOCLi_SendCommandPacket(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *packet) {
+    s32 sendFlags;
+    s32 result;
 
-    v1 = !a1 || (a1->mFlagBlock & 1) != 0;
-    v2 = OS_SendMessage(&a0->mQueue, a1, v1);
-    if (v2 == 0) {
-        SOCLi_FreeCommandPacket(a1);
+    sendFlags = !packet || (packet->mFlagBlock & 1) != 0;
+    result = OS_SendMessage(&pipe->mQueue, packet, sendFlags);
+    if (result == 0) {
+        SOCLi_FreeCommandPacket(packet);
     }
-    return v2 != 0 ? 0 : -0x2a;
+    return result != 0 ? 0 : -0x2a;
 }

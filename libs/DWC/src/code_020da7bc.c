@@ -2,26 +2,26 @@
 #include "code_02078944.h"
 
 s32 MakeScrambleSeed(void) {
-    u16 v1 = reg_GX_VCOUNT;
-    OSTick v2 = OS_GetTick();
+    u16 lineCount = reg_GX_VCOUNT;
+    OSTick tick = OS_GetTick();
 
-    return ((u32) (v2 + v1) & ~1) + 1;
+    return ((u32) (tick + lineCount) & ~1) + 1;
 }
 
-s32 ScramblePacketWords(u32 a0, u32 a1, s32 *a2) {
-    u32 v2;
-    u32 v1;
-    u16 v3;
-    u16 v4;
+s32 ScramblePacketWords(u32 seed, u32 size, s32 *data) {
+    u32 i;
+    u32 wordCount;
+    u16 high;
+    u16 low;
 
-    v1 = a1 >> 2;
-    for (v2 = 0; v2 < v1; v2++) {
-        a0 = a0 * 0x5d588b65 + 0x269ec3;
-        v3 = a0 >> 0x10;
-        a0 = a0 * 0x5d588b65 + 0x269ec3;
-        v4 = a0 >> 0x10;
-        *a2 ^= v3 << 0x10 | v4;
-        a2++;
+    wordCount = size >> 2;
+    for (i = 0; i < wordCount; i++) {
+        seed = seed * 0x5d588b65 + 0x269ec3;
+        high = seed >> 0x10;
+        seed = seed * 0x5d588b65 + 0x269ec3;
+        low = seed >> 0x10;
+        *data ^= high << 0x10 | low;
+        data++;
     }
-    return a0;
+    return seed;
 }

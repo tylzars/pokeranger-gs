@@ -58,14 +58,14 @@ BOOL NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
     oldHead = frmHeap->mHeadAllocator;
     state = AllocFromHead_(frmHeap, 0x10, 4);
     if (state == 0) {
-        return 0;
+        return FALSE;
     }
     state->mTagName = tagName;
     state->mHeadAllocator = oldHead;
     state->mTailAllocator = frmHeap->mTailAllocator;
     state->mPrevState = frmHeap->mState;
     frmHeap->mState = state;
-    return 1;
+    return TRUE;
 }
 
 // Goes back to the state recorded under tagName, or to the newest one when tagName is 0; returns 0 when there is none.
@@ -84,12 +84,12 @@ BOOL NNS_FndFreeByStateToFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
         } while (state != 0);
     }
     if (state == 0) {
-        return 0;
+        return FALSE;
     }
     frmHeap->mHeadAllocator = state->mHeadAllocator;
     frmHeap->mTailAllocator = state->mTailAllocator;
     frmHeap->mState = state->mPrevState;
-    return 1;
+    return TRUE;
 }
 
 u32 ArchiveHeaderMatches(NNSiFndArchiveHeader *header) {

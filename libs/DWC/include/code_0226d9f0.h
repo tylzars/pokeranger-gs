@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u8 DWCi_AC_MakeSearchList(u32 a0);
+u8 DWCi_AC_MakeSearchList(u32 type);
 
 #ifdef __cplusplus
 }

@@ -4,8 +4,8 @@ BOOL DWC_BACKUPlCheckSsid(const u8 *ssid) {
     s32 byteIndex;
     for (byteIndex = 0; byteIndex < 0x20; byteIndex++) {
         if (ssid[byteIndex] != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }

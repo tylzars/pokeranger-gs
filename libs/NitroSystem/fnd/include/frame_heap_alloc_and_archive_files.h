@@ -13,8 +13,8 @@ static inline void func_02056940_inline(s32 a, void *b, u32 c) {
 extern "C" {
 #endif
 
-void *AllocFromHead_(NNSiFndFrmHeapHead *a, u32 b, u32 c);
-void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, u32 alignment);
+void *AllocFromHead_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment);
+void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment);
 
 #ifdef __cplusplus
 }

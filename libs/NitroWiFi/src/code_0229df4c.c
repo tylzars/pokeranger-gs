@@ -8,18 +8,18 @@
 extern struct SOCLConfig *SOCLiConfigPtr;
 
 SOCLSocket *SOCLi_StartupSocket(SOCLSocketParam *param) {
-    s32 v1;
-    SOCLSocket *v3;
-    u32 v2;
+    s32 size;
+    SOCLSocket *sockObj;
+    u32 interruptState;
 
-    v1 = SOCLi_GetSizeSocket(param);
-    v2 = OS_DisableInterrupts();
-    v3 = SOCLiConfigPtr->mAlloc(v1);
-    if (v3 != NULL) {
-        MI_CpuFill8(v3, 0, v1);
-        SOCLi_InitSocket(v3, param);
-        SOCLi_SocketRegister(v3);
+    size = SOCLi_GetSizeSocket(param);
+    interruptState = OS_DisableInterrupts();
+    sockObj = SOCLiConfigPtr->mAlloc(size);
+    if (sockObj != NULL) {
+        MI_CpuFill8(sockObj, 0, size);
+        SOCLi_InitSocket(sockObj, param);
+        SOCLi_SocketRegister(sockObj);
     }
-    OS_RestoreInterrupts(v2);
-    return v3;
+    OS_RestoreInterrupts(interruptState);
+    return sockObj;
 }

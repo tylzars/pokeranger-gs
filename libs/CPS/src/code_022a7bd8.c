@@ -19,34 +19,34 @@ struct Unkov004_022a7bd8Y {
     /* 0c */ struct Unkov004_022a7bd8Z *mUnk_0c;
 };
 
-s32 ReadHttpsRecordsUntilBytesReceived(s32 *a0, struct Unkov004_022a7bd8Y *a1) {
-    struct Unkov004_022a7bd8Z *v1;
-    s32 v2;
-    s32 v3;
+u8 *ReadHttpsRecordsUntilBytesReceived(s32 *unreadCount, CPSSoc *connection) {
+    HttpsState *httpsState;
+    u8 *receivedBlock;
+    s32 offset;
 
-    v1 = a1->mUnk_0c;
-    v2 = v1->mUnk_824;
-    if (v2 != 0 && v1->mUnk_456 == 0) {
-        v3 = v1->mUnk_82c;
-        if ((s32) ReadExactReceivedBytes((u8 *) (v2 + v3), v1->mUnk_828 - v3, (CPSSoc *) a1) != 0) {
-            (*(s32(**)()) & data_ov004_022f2cbc)(v1->mUnk_824);
-            v1->mUnk_824 = 0;
-            *a0 = 0;
+    httpsState = connection->mHttpsState;
+    receivedBlock = httpsState->mReceivedBlock;
+    if (receivedBlock != 0 && httpsState->mReceivedBlockReady == 0) {
+        offset = httpsState->mReceivedBlockOffset;
+        if (ReadExactReceivedBytes(receivedBlock + offset, httpsState->mReceivedBlockEnd - offset, connection) != 0) {
+            data_ov004_022f2cbc(httpsState->mReceivedBlock);
+            httpsState->mReceivedBlock = 0;
+            *unreadCount = 0;
             return 0;
         }
-        ProcessHttpsRecord((HttpsState *) v1, (u8 *) v1->mUnk_824);
-        if (v1->mUnk_456 == 0) {
-            v1->mUnk_824 = 0;
+        ProcessHttpsRecord(httpsState, httpsState->mReceivedBlock);
+        if (httpsState->mReceivedBlockReady == 0) {
+            httpsState->mReceivedBlock = 0;
         }
     }
-    while (v1->mUnk_824 == 0) {
-        if ((s32) ReadHttpsRecordAndSetState((CPSSoc *) a1) == 9) {
-            *a0 = 0;
+    while (httpsState->mReceivedBlock == 0) {
+        if (ReadHttpsRecordAndSetState(connection) == 9) {
+            *unreadCount = 0;
             return 0;
         }
     }
-    *a0 = v1->mUnk_828 - v1->mUnk_82c;
-    return v1->mUnk_824 + v1->mUnk_82c;
+    *unreadCount = httpsState->mReceivedBlockEnd - httpsState->mReceivedBlockOffset;
+    return httpsState->mReceivedBlock + httpsState->mReceivedBlockOffset;
 }
 
 struct Unkov004_022a8f38_2 {
@@ -173,20 +173,20 @@ struct Unkov004_022a6a50 {
     /* 05 */ struct Unkov004_022a90fcB mUnk_05;
 };
 
-void SkipHttpsReceivedBytes(u32 a0, struct Unkov004_022a6e84 *a1) {
-    struct Unkov004_022a6e84 *v1;
-    struct Unkov004_022a6a50 *v3 __attribute__((aligned(4)));
+void SkipHttpsReceivedBytes(u32 count, CPSSoc *connection) {
+    HttpsState *httpsState;
+    u8 *receivedBlock;
 
-    v1 = a1->mUnk_0c;
-    if (a0 >= (u32) (v1->mUnk_828 - v1->mUnk_82c)) {
-        v3 = v1->mUnk_824;
-        if (v3) {
-            data_ov004_022f2cbc(v3);
+    httpsState = connection->mHttpsState;
+    if (count >= (httpsState->mReceivedBlockEnd - httpsState->mReceivedBlockOffset)) {
+        receivedBlock = httpsState->mReceivedBlock;
+        if (receivedBlock) {
+            data_ov004_022f2cbc(receivedBlock);
         }
-        v1->mUnk_824 = 0;
+        httpsState->mReceivedBlock = 0;
         return;
     }
-    v1->mUnk_82c = v1->mUnk_82c + a0;
+    httpsState->mReceivedBlockOffset += count;
 }
 
 struct Unkov004_022f2d06_17 {
@@ -203,49 +203,49 @@ struct Unkov004_022a3798 {
     /* 04 */ u8 mUnk_04;
 };
 
-void ReadBufferedHttpsRecord(CPSSoc *a0) {
-    HttpsState *v1;
-    u8 *v2;
+void ReadBufferedHttpsRecord(CPSSoc *connection) {
+    HttpsState *httpsState;
+    u8 *chunk;
     u32 n;
-    s32 v3;
+    s32 isComplete;
 
-    v1 = a0->mHttpsState;
-    if (v1->mReceivedBlock == 0) {
-        if (a0->mReceiveBufferLength < 5) {
+    httpsState = connection->mHttpsState;
+    if (httpsState->mReceivedBlock == 0) {
+        if (connection->mReceiveBufferLength < 5) {
             return;
         }
-        v2 = CPSi_TcpReadRaw(&n, a0);
-        n = (v2[3] << 8) + v2[4] + 5;
+        chunk = CPSi_TcpReadRaw(&n, connection);
+        n = (chunk[3] << 8) + chunk[4] + 5;
         if (n > 0x4805) {
-            v1->mSetupState = 9;
+            httpsState->mSetupState = 9;
             return;
         }
-        v1->mReceivedBlock = data_ov004_022f2c90(n);
-        if (v1->mReceivedBlock == 0) {
-            v1->mSetupState = 9;
+        httpsState->mReceivedBlock = data_ov004_022f2c90(n);
+        if (httpsState->mReceivedBlock == 0) {
+            httpsState->mSetupState = 9;
             return;
         }
-        v1->mReceivedBlockEnd = n;
-        v1->mReceivedBlockOffset = 0;
-        v1->mReceivedBlockReady = 0;
-    } else if (a0->mReceiveBufferLength == 0) {
+        httpsState->mReceivedBlockEnd = n;
+        httpsState->mReceivedBlockOffset = 0;
+        httpsState->mReceivedBlockReady = 0;
+    } else if (connection->mReceiveBufferLength == 0) {
         return;
     }
-    v2 = CPSi_TcpReadRaw(&n, a0);
-    if (n >= v1->mReceivedBlockEnd - v1->mReceivedBlockOffset) {
-        n = v1->mReceivedBlockEnd - v1->mReceivedBlockOffset;
-        v3 = 1;
+    chunk = CPSi_TcpReadRaw(&n, connection);
+    if (n >= httpsState->mReceivedBlockEnd - httpsState->mReceivedBlockOffset) {
+        n = httpsState->mReceivedBlockEnd - httpsState->mReceivedBlockOffset;
+        isComplete = 1;
     } else {
-        v3 = 0;
+        isComplete = 0;
     }
-    MI_CpuCopy8(v2, v1->mReceivedBlock + v1->mReceivedBlockOffset, n);
-    CPSi_SocConsumeRaw(n, a0);
-    if (v3) {
-        ProcessHttpsRecord(v1, v1->mReceivedBlock);
-        if (v1->mReceivedBlockReady == 0) {
-            v1->mReceivedBlock = 0;
+    MI_CpuCopy8(chunk, httpsState->mReceivedBlock + httpsState->mReceivedBlockOffset, n);
+    CPSi_SocConsumeRaw(n, connection);
+    if (isComplete) {
+        ProcessHttpsRecord(httpsState, httpsState->mReceivedBlock);
+        if (httpsState->mReceivedBlockReady == 0) {
+            httpsState->mReceivedBlock = 0;
         }
     } else {
-        v1->mReceivedBlockOffset += n;
+        httpsState->mReceivedBlockOffset += n;
     }
 }

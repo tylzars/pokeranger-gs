@@ -95,7 +95,7 @@ u32 FS_LoadOverlayImage(FSOverlayInfo *info) {
 
     FS_InitFile(&file);
     FS_GetOverlayFileID(&fileID, info);
-    if (FS_OpenFileFast(&file, fileID) == 0) {
+    if (FS_OpenFileFast(&file, fileID) == FALSE) {
         return 0;
     }
     size = FSi_GetOverlayBinarySize(info);

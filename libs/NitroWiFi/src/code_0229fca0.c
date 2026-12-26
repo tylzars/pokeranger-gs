@@ -3,6 +3,6 @@
 #include "code_0229fca0.h"
 #include "code_0229f740.h"
 
-void SOCLi_SocketUnregisterTrash(s32 a0) {
-    SOCLi_SocketUnregisterList(&SOCLiSocketListTrash, (SOCLSocket *) a0);
+void SOCLi_SocketUnregisterTrash(SOCLSocket *socket) {
+    SOCLi_SocketUnregisterList(&SOCLiSocketListTrash, socket);
 }

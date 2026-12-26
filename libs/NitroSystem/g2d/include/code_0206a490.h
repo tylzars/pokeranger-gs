@@ -8,8 +8,8 @@
 extern "C" {
 #endif
 
-s32 NNS_G2dResetAnimCtrlState(struct NNSG2dAnimController *a0);
-void NNS_G2dBindAnimCtrl(struct NNSG2dAnimController *a0, NNSG2dAnimSequenceData *a1);
+s32 NNS_G2dResetAnimCtrlState(struct NNSG2dAnimController *animCtrl);
+void NNS_G2dBindAnimCtrl(struct NNSG2dAnimController *animCtrl, NNSG2dAnimSequenceData *animSequence);
 
 #ifdef __cplusplus
 }

@@ -10,8 +10,9 @@
 extern "C" {
 #endif
 
-s32 NNSi_GfdAllocLnkVram(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, u32 *a2, u32 a3);
-s32 NNS_GfdGetLnkTexVramManagerWorkSize(s32 a0);
+s32 NNSi_GfdAllocLnkVram(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead, u32 *outAddr,
+                         u32 size);
+s32 NNS_GfdGetLnkTexVramManagerWorkSize(s32 numMemBlk);
 
 #ifdef __cplusplus
 }

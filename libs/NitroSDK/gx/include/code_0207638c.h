@@ -31,11 +31,11 @@ struct Unk0207638cB {
 extern "C" {
 #endif
 
-void GX_LoadTexPltt(const void *a0, u32 a1, u32 a2);
+void GX_LoadTexPltt(const void *src, u32 offset, u32 size);
 void GX_EndLoadTexPltt(void);
 void GX_BeginLoadClearImage(void);
-void GX_LoadClearImageColor(const void *a0, u32 a1);
-void GX_LoadClearImageDepth(const void *a0, u32 a1);
+void GX_LoadClearImageColor(const void *src, u32 size);
+void GX_LoadClearImageDepth(const void *src, u32 size);
 void GX_EndLoadClearImage(void);
 void InitCommandList(struct Unk0207638cB *a0, void *a1, s32 a2);
 s32 FinishCommandList(struct Unk0207638cB *a0);

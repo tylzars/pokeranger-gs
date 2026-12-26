@@ -126,9 +126,9 @@ BOOL TP_GetUserInfo(TPCalibrateParam *calibrate) {
         calibrate->y0 = 0;
         calibrate->xDotSize = 0;
         calibrate->yDotSize = 0;
-        return 1;
+        return TRUE;
     }
-    return 1;
+    return TRUE;
 }
 
 // Stores the calibration, with 0x10000000 divided by each dot size.

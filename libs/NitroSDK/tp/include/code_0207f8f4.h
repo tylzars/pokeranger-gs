@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 TP_CheckError(u32 a0);
+u32 TP_CheckError(u32 commandFlgs);
 
 #ifdef __cplusplus
 }

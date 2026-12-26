@@ -9,7 +9,7 @@ extern "C" {
 #endif
 
 void InitStrm(NNSSndStrm *stream);
-BOOL AllocStrmChannels(NNSSndStrm *stream, s32 count, u8 *channels);
+s32 AllocStrmChannels(NNSSndStrm *stream, s32 count, u8 *channels);
 
 #ifdef __cplusplus
 }

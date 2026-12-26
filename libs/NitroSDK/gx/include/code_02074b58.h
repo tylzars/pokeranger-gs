@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void AdvanceCommandList(struct Unk02074ddc *a0, s32 a1);
+void AdvanceCommandList(struct Unk02074ddc *info, s32 paramCount);
 
 #ifdef __cplusplus
 }

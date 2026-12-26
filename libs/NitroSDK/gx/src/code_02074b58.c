@@ -1,17 +1,17 @@
 #include "code_02074b58.h"
 
-void AdvanceCommandList(struct Unk02074ddc *a0, s32 a1) {
-    u8 *v1;
+void AdvanceCommandList(struct Unk02074ddc *info, s32 paramCount) {
+    u8 *nextCommand;
 
-    a0->mNextWord += a1;
-    v1 = a0->mCurrent + 1;
-    a0->mCurrent = v1;
-    if (((s32) v1 & 3) != 0) {
+    info->mNextWord += paramCount;
+    nextCommand = info->mCurrent + 1;
+    info->mCurrent = nextCommand;
+    if (((s32) nextCommand & 3) != 0) {
         return;
     }
-    if (a0->mNeedsZeroParam != 0) {
-        *a0->mNextWord++ = 0;
-        a0->mNeedsZeroParam = 0;
+    if (info->mNeedsZeroParam != 0) {
+        *info->mNextWord++ = 0;
+        info->mNeedsZeroParam = 0;
     }
-    a0->mCurrent = (u8 *) a0->mNextWord++;
+    info->mCurrent = (u8 *) info->mNextWord++;
 }

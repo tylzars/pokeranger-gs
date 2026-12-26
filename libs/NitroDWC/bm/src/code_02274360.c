@@ -10,22 +10,22 @@ u8 *DWCi_BACKUPlConvWifiInfo(const DWCWiFiInfo *a0);
 
 BOOL DWCi_BM_SetWiFiInfo(const DWCWiFiInfo *info, u8 *work) {
     s32 i;
-    u32 v1;
+    u32 address;
 
-    v1 = data_ov004_022ef41c.mUnk_08;
+    address = data_ov004_022ef41c.mUnk_08;
     DWCi_BACKUPlConvWifiInfo(info);
     MATHi_CRC16InitTableRev(work + 0x200, 0xa001);
     for (i = 0; i < 2; i++) {
-        if (readNvram(v1, 0x100, work) == 0) {
+        if (readNvram(address, 0x100, work) == FALSE) {
             OS_Terminate();
-            return 0;
+            return FALSE;
         }
         MI_CpuCopy8(gPackedWiFiInfo, work + 0xf0, 0xe);
         *(u16 *) (work + 0xfe) = MATH_CalcCRC16(work + 0x200, work, 0xfe);
         do {
-            writeNvram(v1, 0x100, work);
-        } while (verify(work, v1, 0x100, work + 0x100) == 0);
-        v1 += 0x100;
+            writeNvram(address, 0x100, work);
+        } while (verify(work, address, 0x100, work + 0x100) == FALSE);
+        address += 0x100;
     }
-    return writeDisable() != 0;
+    return writeDisable() != FALSE;
 }

@@ -15,7 +15,7 @@ BOOL SOCL_IsClosed(SOCLSocket *socket) {
     int checkResult;
     if (((0 <= (s32) socket) && (checkResult = SOCL_SocketIsInvalid(socket), checkResult != 0)) &&
         (checkResult = SOCL_SocketIsInTrash(socket), checkResult == 0)) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

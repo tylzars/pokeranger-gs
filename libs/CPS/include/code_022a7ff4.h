@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void CPSi_SslShutdown(CPSSoc *a0);
+void CPSi_SslShutdown(CPSSoc *connection);
 
 #ifdef __cplusplus
 }

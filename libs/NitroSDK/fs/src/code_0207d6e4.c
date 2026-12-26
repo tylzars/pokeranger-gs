@@ -2,6 +2,6 @@
 #include "code_02068e10.h"
 #include "code_0207d19c.h"
 
-s32 FS_ReadFile(FSFile *a0, void *a1, s32 a2) {
-    return FSi_ReadFileCore((FSFile *) ((void *) a0), a1, a2, 0);
+s32 FS_ReadFile(FSFile *file, void *dst, s32 len) {
+    return FSi_ReadFileCore(file, dst, len, 0);
 }

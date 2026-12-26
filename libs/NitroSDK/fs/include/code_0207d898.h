@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-FSResult FSi_ReadDummyCallback(FSArchive *a0, void *a1, u32 a2, u32 a3);
-FSResult FSi_EmptyArchiveProc(FSFile *a0, FSCommandType a1);
+FSResult FSi_ReadDummyCallback(FSArchive *archive, void *dst, u32 src, u32 len);
+FSResult FSi_EmptyArchiveProc(FSFile *file, FSCommandType command);
 
 #ifdef __cplusplus
 }

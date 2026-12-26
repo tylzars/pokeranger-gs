@@ -41,11 +41,11 @@ static inline BOOL NNS_G2dTickAnimCtrl_inline2(struct NNSG2dAnimController *a0) 
 extern "C" {
 #endif
 
-void RelocateOffsetTable(struct Unk0206a11cB *a0);
-void SequenceEdgeHandle_(struct NNSG2dAnimController *a0);
-void *NNS_G2dGetAnimCtrlCurrentElement(struct NNSG2dAnimController *a0);
+void RelocateOffsetTable(struct Unk0206a11cB *table);
+void SequenceEdgeHandle_(struct NNSG2dAnimController *animCtrl);
+void *NNS_G2dGetAnimCtrlCurrentElement(struct NNSG2dAnimController *animCtrl);
 s32 NNS_G2dTickAnimCtrl(struct NNSG2dAnimController *a0, s32 a1);
-void NNS_G2dInitAnimCtrl(struct NNSG2dAnimController *a0);
+void NNS_G2dInitAnimCtrl(struct NNSG2dAnimController *animCtrl);
 
 #ifdef __cplusplus
 }

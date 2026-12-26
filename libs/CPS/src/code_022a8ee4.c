@@ -28,9 +28,9 @@ void CPSi_sha1_calc(void *rawContext, const u8 *input, u32 inputLength) {
     if (inputLength >= inputOffset) {
         MI_CpuCopy8(input, &context->mBuffer[bufferIndex], inputOffset);
         bufferIndex = 0;
-        _Z15CPSi_sha1_blockP13Hash20ContextPKh(context, context->mBuffer);
+        CPSi_sha1_block(context, context->mBuffer);
         for (; inputOffset + 63 < inputLength; inputOffset += 64) {
-            _Z15CPSi_sha1_blockP13Hash20ContextPKh(context, input + inputOffset);
+            CPSi_sha1_block(context, input + inputOffset);
         }
     } else {
         inputOffset = 0;

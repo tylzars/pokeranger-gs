@@ -11,7 +11,7 @@
 extern "C" {
 #endif
 
-void OS_Sleep(u32 a0);
+void OS_Sleep(u32 msec);
 
 #ifdef __cplusplus
 }
@@ -21,7 +21,7 @@ void OS_Sleep(u32 a0);
 extern "C" {
 #endif
 
-void OSi_SleepAlarmCallback(OSThread **a0);
+void OSi_SleepAlarmCallback(OSThread **arg);
 
 #ifdef __cplusplus
 }

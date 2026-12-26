@@ -18,7 +18,7 @@ enum {
 extern "C" {
 #endif
 
-s32 FSi_ReadMemoryCore(FSArchive *archive, void *dst, u32 pos, u32 size);
+FSResult FSi_ReadMemoryCore(FSArchive *archive, void *dst, u32 pos, u32 size);
 
 #ifdef __cplusplus
 }

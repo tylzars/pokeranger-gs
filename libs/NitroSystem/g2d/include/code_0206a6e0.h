@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void NNS_G2dTickCellAnimation(struct NNSG2dCellAnimation *a0, s32 a1);
+void NNS_G2dTickCellAnimation(struct NNSG2dCellAnimation *cellAnim, s32 frames);
 
 #ifdef __cplusplus
 }

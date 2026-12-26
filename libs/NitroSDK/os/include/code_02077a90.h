@@ -9,7 +9,7 @@ extern "C" {
 s32 OS_EnableInterrupts(...);
 void OS_Halt(void);
 
-void OSi_IdleThreadProc(void);
+void OSi_IdleThreadProc(void *arg);
 
 #ifdef __cplusplus
 }

@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct CPSSoc;
+
 struct Unkov004_022a6e84;
 struct Unkov004_022a7bd8Y;
 
@@ -9,8 +11,8 @@ struct Unkov004_022a7bd8Y;
 extern "C" {
 #endif
 
-s32 ReadHttpsRecordsUntilBytesReceived(s32 *a0, struct Unkov004_022a7bd8Y *a1);
-void SkipHttpsReceivedBytes(u32 a0, struct Unkov004_022a6e84 *a1);
+u8 *ReadHttpsRecordsUntilBytesReceived(s32 *unreadCount, struct CPSSoc *connection);
+void SkipHttpsReceivedBytes(u32 count, struct CPSSoc *connection);
 
 #ifdef __cplusplus
 }

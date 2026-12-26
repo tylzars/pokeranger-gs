@@ -26,51 +26,52 @@ struct Unkov004_022a7ec0Z {
 
 s32 CPSi_TcpWrite2Raw(const u8 *a0, u32 a1, const u8 *a2, s32 a3, CPSSoc *a4);
 
-s32 SendHttpsBytesInChunks(const u8 *a0, u32 a1, const u8 *a2, u32 a3, CPSSoc *a4) {
-    HttpsState *v1;
-    u8 *v5;
-    s32 v2;
-    s32 v3;
+s32 SendHttpsBytesInChunks(const u8 *firstBytes, u32 firstLength, const u8 *secondBytes, u32 secondLength,
+                           CPSSoc *connection) {
+    HttpsState *httpsState;
+    u8 *record;
+    s32 remaining;
+    s32 sentCount;
     u32 v6;
-    s32 v4;
-    u32 v7;
+    s32 chunkLength;
+    u32 secondChunkLength;
 
-    v1 = a4->mHttpsState;
-    v2 = a1 + a3;
-    v3 = 0;
+    httpsState = connection->mHttpsState;
+    remaining = firstLength + secondLength;
+    sentCount = 0;
     do {
-        if (v2 > 0xb4f) {
-            v4 = 0xb4f;
+        if (remaining > 0xb4f) {
+            chunkLength = 0xb4f;
         } else {
-            v4 = v2;
+            chunkLength = remaining;
         }
-        v5 = data_ov004_022f2c90(v4 + 0x19);
-        if (v5 == 0) {
+        record = data_ov004_022f2c90(chunkLength + 0x19);
+        if (record == 0) {
             break;
         }
-        if (a1 >= v4) {
-            v6 = v4;
+        if (firstLength >= chunkLength) {
+            v6 = chunkLength;
         } else {
-            v6 = a1;
+            v6 = firstLength;
         }
-        v7 = v4 - v6;
-        MI_CpuCopy8(a0, v5 + 5, v6);
-        a0 += v6;
-        a1 -= (u32) v6;
-        MI_CpuCopy8(a2, v5 + 5 + v6, v7);
-        v5[0] = 0x17;
-        v5[1] = 3;
-        v5[2] = 0;
-        v5[3] = v4 >> 8;
-        a2 += v7;
-        v5[4] = v4;
-        v6 = AppendDigestAndXorSentRecordWithKeyStream(v1, v5);
-        if (CPSi_TcpWrite2Raw(v5, v6, 0, 0, a4) < v6) {
-            v4 = 0;
+        secondChunkLength = chunkLength - v6;
+        MI_CpuCopy8(firstBytes, record + 5, v6);
+        firstBytes += v6;
+        firstLength -= (u32) v6;
+        MI_CpuCopy8(secondBytes, record + 5 + v6, secondChunkLength);
+        record[0] = 0x17;
+        record[1] = 3;
+        record[2] = 0;
+        record[3] = chunkLength >> 8;
+        secondBytes += secondChunkLength;
+        record[4] = chunkLength;
+        v6 = AppendDigestAndXorSentRecordWithKeyStream(httpsState, record);
+        if (CPSi_TcpWrite2Raw(record, v6, 0, 0, connection) < v6) {
+            chunkLength = 0;
         }
-        data_ov004_022f2cbc(v5);
-        v2 -= v4;
-        v3 += v4;
-    } while (v2 != 0 && v4 != 0);
-    return v3;
+        data_ov004_022f2cbc(record);
+        remaining -= chunkLength;
+        sentCount += chunkLength;
+    } while (remaining != 0 && chunkLength != 0);
+    return sentCount;
 }

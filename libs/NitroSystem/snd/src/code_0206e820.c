@@ -143,7 +143,7 @@ NNSSndArcLoadResult NNSi_SndArcLoadBank(s32 bankNo, u32 loadFlag, NNSSndHeap *he
                 return result;
             }
             if ((waveEntry->mFlags & 1) && loadWave) {
-                if (LoadSingleWaves(loadedWaveArc, bank, waveArcIndex, waveEntry->mFileId, heap) == 0) {
+                if (LoadSingleWaves(loadedWaveArc, bank, waveArcIndex, waveEntry->mFileId, heap) == FALSE) {
                     return NNS_SND_ARC_LOAD_ERROR_FAILED_LOAD_WAVE;
                 }
             }

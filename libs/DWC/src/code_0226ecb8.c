@@ -3,8 +3,8 @@
 
 s32 MakeUsbWepKey();
 
-void DWCi_AC_GetNintendoUSBWepKey(s32 a0, s32 a1) {
-    MakeUsbWepKey(a0 + 0xc, a1);
+void DWCi_AC_GetNintendoUSBWepKey(const u8 *input, u8 *output) {
+    MakeUsbWepKey(input + 0xc, output);
 }
 
 struct Unk022acbdb {
@@ -14,36 +14,39 @@ struct Unk022acbdb {
 struct Unk022b0178 data_ov004_022b0178 = {"38g6zxjk20gvmv]6^=j&%vY1", "gwi'6&fs=0Nf~", "952uybjnpmu903bia@bk5m[-",
                                           "%(egEr)ag(s&m"};
 
-void DecodeSsid(const u8 *a0, u8 *a1) {
-    struct Unk022acbdb v1 = {{0x17, 0x14, 0x11, 0x0d, 0x0b, 6, 0x0f, 0x0e, 9, 0x15, 0x0c, 4,
-                              2,    1,    0x12, 0x10, 5,    3, 0x13, 0x0a, 7, 8,    0,    0x16}};
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    u32 v6;
-    u32 v7;
-    u8 *v8;
+void DecodeSsid(const u8 *ssid, u8 *decoded) {
+    u8 unused[3] = {'a', 'a', 'a'};
+    u8 order[24] = {
+        0x17, 0x14, 0x11, 0x0d, 0x0b, 6, 0x0f, 0x0e, 9, 0x15, 0x0c, 4,
+        2,    1,    0x12, 0x10, 5,    3, 0x13, 0x0a, 7, 8,    0,    0x16,
+    };
+    s32 i;
+    s32 previousIndex;
+    s32 currentIndex;
+    s32 secondXorIndex;
+    u32 moving;
+    u32 displaced;
+    u8 *entry;
 
-    DecodeBase64(a0, a1, 32, 24);
-    for (v2 = 0; v2 < 24; v2++) {
-        a1[v2] ^= data_ov004_022b0178.mSsidDecodeFirstXorKey[v2];
+    DecodeBase64(ssid, decoded, 32, 24);
+    for (i = 0; i < 24; i++) {
+        decoded[i] ^= data_ov004_022b0178.mSsidDecodeFirstXorKey[i];
     }
-    for (v2 = 0; v2 < 24; v2++) {
-        v3 = (u8) v2;
-        v4 = v3;
-        v6 = a1[v2];
-        while (v1.mUnk_00[v4] != 0xff) {
-            v8 = &v1.mUnk_00[v4];
-            v4 = v1.mUnk_00[v4];
-            v7 = a1[v4];
-            a1[v1.mUnk_00[v3]] = v6;
-            v3 = v4;
-            *v8 = 0xff;
-            v6 = v7;
+    for (i = 0; i < 24; i++) {
+        previousIndex = (u8) i;
+        currentIndex = previousIndex;
+        moving = decoded[i];
+        while (order[currentIndex] != 0xff) {
+            entry = &order[currentIndex];
+            currentIndex = order[currentIndex];
+            displaced = decoded[currentIndex];
+            decoded[order[previousIndex]] = moving;
+            previousIndex = currentIndex;
+            *entry = 0xff;
+            moving = displaced;
         }
     }
-    for (v5 = 0; v5 < 24; v5++) {
-        a1[v5] ^= data_ov004_022b0178.mSsidDecodeSecondXorKey[v5];
+    for (secondXorIndex = 0; secondXorIndex < 24; secondXorIndex++) {
+        decoded[secondXorIndex] ^= data_ov004_022b0178.mSsidDecodeSecondXorKey[secondXorIndex];
     }
 }

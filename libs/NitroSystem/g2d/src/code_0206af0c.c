@@ -6,259 +6,259 @@
 
 s32 GetCharIndex1D(u32 a0, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 
-void ClearChar(u8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, s32 a6) {
-    u32 v1;
-    u32 *v2;
-    u32 *v3;
-    u32 v4;
-    u32 v5;
-    u32 v6;
-    u32 v7;
-    u32 v8;
-    u32 v9;
-    u32 v11;
-    u32 v10;
-    u32 *v12;
-    u32 *v13;
+void ClearChar(u8 *pChar, s32 startX, s32 startY, s32 width, s32 height, u32 cl8, s32 dstBpp) {
+    u32 color;
+    u32 *pRow;
+    u32 *pEnd;
+    u32 mask;
+    u32 rightPad;
+    u32 extra;
+    u32 bitStart;
+    u32 maskLo;
+    u32 maskHi;
+    u32 colorLo;
+    u32 colorHi;
+    u32 *pRow8;
+    u32 *pEnd8;
 
-    if (a3 == 8 && a4 == 8) {
-        MIi_CpuClearFast(a5, a0, a6 << 3);
+    if (width == 8 && height == 8) {
+        MIi_CpuClearFast(cl8, pChar, dstBpp << 3);
         return;
     }
-    if (a6 == 4) {
-        v7 = a1 * 4;
-        v5 = 32 - (v7 + a3 * 4);
-        v4 = (0xffffffffu >> v7) << (v5 + v7);
-        v1 = a5 & (v4 >> v5);
-        v4 = ~(v4 >> v5);
-        v2 = (u32 *) a0 + a2;
-        v3 = v2 + a4;
-        for (; v2 < v3; v2++) {
-            *v2 = v1 | (*v2 & v4);
+    if (dstBpp == 4) {
+        bitStart = startX * 4;
+        rightPad = 32 - (bitStart + width * 4);
+        mask = (0xffffffffu >> bitStart) << (rightPad + bitStart);
+        color = cl8 & (mask >> rightPad);
+        mask = ~(mask >> rightPad);
+        pRow = (u32 *) pChar + startY;
+        pEnd = pRow + height;
+        for (; pRow < pEnd; pRow++) {
+            *pRow = color | (*pRow & mask);
         }
     } else {
-        v7 = a1 * 8;
-        v5 = 64 - (v7 + a3 * 8);
-        v8 = 0xffffffffu >> v7;
-        if (v5 >= 32) {
-            v6 = v5 - 32;
-            v8 = (v8 << (v7 + v6)) >> v6;
+        bitStart = startX * 8;
+        rightPad = 64 - (bitStart + width * 8);
+        maskLo = 0xffffffffu >> bitStart;
+        if (rightPad >= 32) {
+            extra = rightPad - 32;
+            maskLo = (maskLo << (bitStart + extra)) >> extra;
         } else {
-            v8 = v8 << v7;
+            maskLo = maskLo << bitStart;
         }
-        v9 = 0xffffffffu << v5;
-        if (v7 >= 32) {
-            v6 = v7 - 32;
-            v9 = (v9 >> (v6 + v5)) << v6;
+        maskHi = 0xffffffffu << rightPad;
+        if (bitStart >= 32) {
+            extra = bitStart - 32;
+            maskHi = (maskHi >> (extra + rightPad)) << extra;
         } else {
-            v9 = v9 >> v5;
+            maskHi = maskHi >> rightPad;
         }
-        v12 = (u32 *) a0 + a2 * 2;
-        v13 = v12 + a4 * 2;
-        v11 = a5 & v8;
-        v10 = a5 & v9;
-        v8 = ~v8;
-        v9 = ~v9;
-        for (; v12 < v13; v12 += 2) {
-            v12[0] = v11 | (v12[0] & v8);
-            v12[1] = v10 | (v12[1] & v9);
+        pRow8 = (u32 *) pChar + startY * 2;
+        pEnd8 = pRow8 + height * 2;
+        colorLo = cl8 & maskLo;
+        colorHi = cl8 & maskHi;
+        maskLo = ~maskLo;
+        maskHi = ~maskHi;
+        for (; pRow8 < pEnd8; pRow8 += 2) {
+            pRow8[0] = colorLo | (pRow8[0] & maskLo);
+            pRow8[1] = colorHi | (pRow8[1] & maskHi);
         }
     }
 }
 
-void LetterChar(struct LetterCharInfo *a0) {
-    s32 v12;
-    u32 v4;
-    u32 v16;
-    s32 v14;
-    u32 v17;
-    u32 v15;
-    s32 v19;
-    u32 v18;
-    s32 v23;
-    u32 v2;
-    u8 *v1;
-    s32 v10;
-    s32 v3;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    u32 *v11;
-    u32 *v13;
-    NNSiG2dBitReader v20;
-    u32 v21;
-    NNSiG2dBitReader v22;
+void LetterChar(struct LetterCharInfo *pInfo) {
+    s32 bitPos;
+    u32 colorBase8;
+    u32 rowLo;
+    s32 bitX;
+    u32 rowHi;
+    u32 colorBase;
+    s32 srcBpp;
+    u32 row;
+    s32 bitX8;
+    u32 xEnd;
+    u8 *pGlyphBits;
+    s32 offsetY;
+    s32 xStart;
+    s32 yStart;
+    s32 yEnd;
+    s32 bitsPerRow;
+    s32 dstBpp;
+    s32 offsetX;
+    u32 *pRow;
+    u32 *pRowEnd;
+    NNSiG2dBitReader bitStream;
+    u32 pixel;
+    NNSiG2dBitReader bitStream8;
 
-    v9 = a0->mOfsX;
-    v10 = a0->mOfsY;
-    v3 = v9 >= 0 ? v9 : 0;
-    v2 = v9 + a0->mWidth;
-    if (v10 >= 0) {
-        v5 = v10;
+    offsetX = pInfo->mOfsX;
+    offsetY = pInfo->mOfsY;
+    xStart = offsetX >= 0 ? offsetX : 0;
+    xEnd = offsetX + pInfo->mWidth;
+    if (offsetY >= 0) {
+        yStart = offsetY;
     } else {
-        v5 = 0;
+        yStart = 0;
     }
-    v6 = v10 + a0->mHeight;
-    if ((s32) v2 >= 8) {
-        v2 = 8;
+    yEnd = offsetY + pInfo->mHeight;
+    if ((s32) xEnd >= 8) {
+        xEnd = 8;
     }
-    v6 = v6 >= 8 ? 8 : v6;
-    if (v10 > 0) {
-        v10 = 0;
+    yEnd = yEnd >= 8 ? 8 : yEnd;
+    if (offsetY > 0) {
+        offsetY = 0;
     }
-    v10 = -v10;
-    if (v9 > 0) {
-        v9 = 0;
+    offsetY = -offsetY;
+    if (offsetX > 0) {
+        offsetX = 0;
     }
-    v19 = a0->mSrcBpp;
-    v7 = a0->mDsrc;
-    v12 = v10 * v7 + v19 * -v9;
-    v8 = a0->mDstBpp;
-    v3 = v3 * v8;
-    v2 = v2 * v8;
-    v1 = a0->mSrc;
-    if (v8 == 4) {
-        v15 = a0->mCl;
-        v11 = a0->mDst + v5;
-        v13 = a0->mDst + v6;
-        if (v11 < v13) {
+    srcBpp = pInfo->mSrcBpp;
+    bitsPerRow = pInfo->mDsrc;
+    bitPos = offsetY * bitsPerRow + srcBpp * -offsetX;
+    dstBpp = pInfo->mDstBpp;
+    xStart = xStart * dstBpp;
+    xEnd = xEnd * dstBpp;
+    pGlyphBits = pInfo->mSrc;
+    if (dstBpp == 4) {
+        colorBase = pInfo->mCl;
+        pRow = pInfo->mDst + yStart;
+        pRowEnd = pInfo->mDst + yEnd;
+        if (pRow < pRowEnd) {
             do {
-                v18 = *v11;
-                v20.mSrc = v1 + ((u32) v12 >> 3);
-                v20.mAvailableBits = 0;
-                v20.mBits = 0;
-                NNSi_G2dBitReaderRead(&v20, v12 % 8);
-                for (v14 = v3; v14 < v2; v14 += 4) {
-                    v21 = NNSi_G2dBitReaderRead(&v20, v19);
-                    if (v21 != 0) {
-                        v18 = (v18 & ~(0xf << v14)) | ((v15 + v21) << v14);
+                row = *pRow;
+                bitStream.mSrc = pGlyphBits + ((u32) bitPos >> 3);
+                bitStream.mAvailableBits = 0;
+                bitStream.mBits = 0;
+                NNSi_G2dBitReaderRead(&bitStream, bitPos % 8);
+                for (bitX = xStart; bitX < xEnd; bitX += 4) {
+                    pixel = NNSi_G2dBitReaderRead(&bitStream, srcBpp);
+                    if (pixel != 0) {
+                        row = (row & ~(0xf << bitX)) | ((colorBase + pixel) << bitX);
                     }
                 }
-                *v11 = v18;
-                v12 += v7;
-                v11++;
-            } while (v11 < v13);
+                *pRow = row;
+                bitPos += bitsPerRow;
+                pRow++;
+            } while (pRow < pRowEnd);
         }
         return;
     }
-    v4 = a0->mCl;
-    v11 = a0->mDst + v5 * 2;
-    v13 = a0->mDst + v6 * 2;
-    for (; v11 < v13; v11 += 2) {
-        v16 = v11[0];
-        v17 = v11[1];
-        v22.mSrc = v1 + ((u32) v12 >> 3);
-        v22.mAvailableBits = 0;
-        v22.mBits = 0;
-        NNSi_G2dBitReaderRead(&v22, v12 % 8);
-        for (v23 = v3; v23 < v2; v23 += 8) {
-            v21 = NNSi_G2dBitReaderRead(&v22, v19);
-            if (v21 != 0) {
-                if ((u32) v23 < 0x20) {
-                    v16 = (v16 & ~(0xff << v23)) | ((v4 + v21) << v23);
+    colorBase8 = pInfo->mCl;
+    pRow = pInfo->mDst + yStart * 2;
+    pRowEnd = pInfo->mDst + yEnd * 2;
+    for (; pRow < pRowEnd; pRow += 2) {
+        rowLo = pRow[0];
+        rowHi = pRow[1];
+        bitStream8.mSrc = pGlyphBits + ((u32) bitPos >> 3);
+        bitStream8.mAvailableBits = 0;
+        bitStream8.mBits = 0;
+        NNSi_G2dBitReaderRead(&bitStream8, bitPos % 8);
+        for (bitX8 = xStart; bitX8 < xEnd; bitX8 += 8) {
+            pixel = NNSi_G2dBitReaderRead(&bitStream8, srcBpp);
+            if (pixel != 0) {
+                if ((u32) bitX8 < 0x20) {
+                    rowLo = (rowLo & ~(0xff << bitX8)) | ((colorBase8 + pixel) << bitX8);
                 } else {
-                    v17 = (v17 & ~(0xff << (u32) (v23 - 0x20))) | ((v4 + v21) << (u32) (v23 - 0x20));
+                    rowHi = (rowHi & ~(0xff << (u32) (bitX8 - 0x20))) | ((colorBase8 + pixel) << (u32) (bitX8 - 0x20));
                 }
             }
         }
-        v11[0] = v16;
-        v11[1] = v17;
-        v12 += v7;
+        pRow[0] = rowLo;
+        pRow[1] = rowHi;
+        bitPos += bitsPerRow;
     }
 }
 
-void DrawGlyphLine(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNSG2dGlyph *a5) {
-    struct LetterCharInfo v1;
-    s32 v2;
-    s32 v3;
-    u32 v4;
-    s32 v5;
-    u32 v6;
-    u32 v7;
-    u32 v8;
-    s32 v9;
-    s32 v11;
-    u32 v10;
-    u32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    u32 v17;
-    u8 *v18;
-    s32 v19;
-    u8 *v20;
+void DrawGlyphLine(NNSG2dCharCanvas *pCanvas, NNSG2dFont *pFont, s32 drawX, s32 drawY, u32 color, NNSG2dGlyph *pGlyph) {
+    struct LetterCharInfo info;
+    s32 inkWidth;
+    s32 rowSkip;
+    u32 canvasW;
+    s32 curX;
+    u32 canvasH;
+    u32 firstY;
+    u32 endX;
+    s32 glyphHeight;
+    s32 numX;
+    u32 endY;
+    u32 firstX;
+    s32 numY;
+    s32 limitX;
+    s32 limitY;
+    s32 curY;
+    u32 stride;
+    u8 *pTile;
+    s32 bytesPerChar;
+    u8 *pBase;
 
-    v19 = (a0->mDstBpp * 0x40) / 8;
-    v2 = a5->mPWidths->mGlyphWidth;
-    v4 = a0->mAreaWidth;
-    v6 = a0->mAreaHeight;
-    v20 = a0->mCharBase;
-    v9 = a1->mPRes->mPGlyph->mCellHeight;
-    if (v2 == 0) {
+    bytesPerChar = (pCanvas->mDstBpp * 0x40) / 8;
+    inkWidth = pGlyph->mPWidths->mGlyphWidth;
+    canvasW = pCanvas->mAreaWidth;
+    canvasH = pCanvas->mAreaHeight;
+    pBase = pCanvas->mCharBase;
+    glyphHeight = pFont->mPRes->mPGlyph->mCellHeight;
+    if (inkWidth == 0) {
         return;
     }
-    if (a2 + v2 < 0) {
+    if (drawX + inkWidth < 0) {
         return;
     }
-    if (a3 + v9 < 0) {
+    if (drawY + glyphHeight < 0) {
         return;
     }
-    if (a2 <= 0) {
-        v12 = 0;
+    if (drawX <= 0) {
+        firstX = 0;
     } else {
-        v12 = (u32) a2 >> 3;
+        firstX = (u32) drawX >> 3;
     }
-    if (a3 <= 0) {
-        v7 = 0;
+    if (drawY <= 0) {
+        firstY = 0;
     } else {
-        v7 = (u32) a3 >> 3;
+        firstY = (u32) drawY >> 3;
     }
-    v8 = (u32) (a2 + v2 + 7) >> 3;
-    if (v4 <= v8) {
-        v8 = v4;
+    endX = (u32) (drawX + inkWidth + 7) >> 3;
+    if (canvasW <= endX) {
+        endX = canvasW;
     }
-    v10 = (u32) (a3 + v9 + 7) >> 3;
-    if (v6 <= v10) {
-        v10 = v6;
+    endY = (u32) (drawY + glyphHeight + 7) >> 3;
+    if (canvasH <= endY) {
+        endY = canvasH;
     }
-    v11 = v8 - v12;
-    v13 = v10 - v7;
-    if (v11 < 0) {
+    numX = endX - firstX;
+    numY = endY - firstY;
+    if (numX < 0) {
         return;
     }
-    if (v13 < 0) {
+    if (numY < 0) {
         return;
     }
-    v17 = a0->mParam;
-    v18 = v20 + v19 * (v17 * v7 + v12);
-    v3 = v19 * (v17 - v11);
-    if (a2 >= 0) {
-        a2 &= 7;
+    stride = pCanvas->mParam;
+    pTile = pBase + bytesPerChar * (stride * firstY + firstX);
+    rowSkip = bytesPerChar * (stride - numX);
+    if (drawX >= 0) {
+        drawX &= 7;
     }
-    if (a3 >= 0) {
-        a3 &= 7;
+    if (drawY >= 0) {
+        drawY &= 7;
     }
-    v1.mSrc = a5->mImage;
-    v15 = a3 - v13 * 8;
-    v1.mWidth = v2;
-    v1.mCl = a4 - 1;
-    v1.mHeight = v9;
-    v14 = a2 - v11 * 8;
-    v1.mSrcBpp = a1->mPRes->mPGlyph->mBpp;
-    v1.mDstBpp = a0->mDstBpp;
-    v1.mDsrc = v1.mSrcBpp * a1->mPRes->mPGlyph->mCellWidth;
-    for (v16 = a3; v16 > v15; v16 -= 8) {
-        v1.mOfsY = v16;
-        for (v5 = a2; v5 > v14; v5 -= 8) {
-            v1.mDst = (u32 *) v18;
-            v1.mOfsX = v5;
-            LetterChar(&v1);
-            v18 += v19;
+    info.mSrc = pGlyph->mImage;
+    limitY = drawY - numY * 8;
+    info.mWidth = inkWidth;
+    info.mCl = color - 1;
+    info.mHeight = glyphHeight;
+    limitX = drawX - numX * 8;
+    info.mSrcBpp = pFont->mPRes->mPGlyph->mBpp;
+    info.mDstBpp = pCanvas->mDstBpp;
+    info.mDsrc = info.mSrcBpp * pFont->mPRes->mPGlyph->mCellWidth;
+    for (curY = drawY; curY > limitY; curY -= 8) {
+        info.mOfsY = curY;
+        for (curX = drawX; curX > limitX; curX -= 8) {
+            info.mDst = (u32 *) pTile;
+            info.mOfsX = curX;
+            LetterChar(&info);
+            pTile += bytesPerChar;
         }
-        v18 += v3;
+        pTile += rowSkip;
     }
 }
 
@@ -365,110 +365,110 @@ void DrawGlyph1D(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, N
     }
 }
 
-void ClearContinuous(NNSG2dCharCanvas *v2, u32 a1) {
-    s32 v1;
+void ClearContinuous(NNSG2dCharCanvas *pCanvas, u32 color) {
+    s32 bytes;
 
-    if (v2->mDstBpp == 4) {
-        a1 = a1 | (a1 << 4);
-        a1 = a1 | (a1 << 8);
-        a1 = a1 | (a1 << 16);
+    if (pCanvas->mDstBpp == 4) {
+        color = color | (color << 4);
+        color = color | (color << 8);
+        color = color | (color << 16);
     } else {
-        a1 = a1 | (a1 << 8);
-        a1 = a1 | (a1 << 16);
+        color = color | (color << 8);
+        color = color | (color << 16);
     }
-    v1 = v2->mAreaWidth * v2->mAreaHeight;
-    v1 *= (v2->mDstBpp * 0x40) / 8;
-    MIi_CpuClearFast(a1, v2->mCharBase, v1);
+    bytes = pCanvas->mAreaWidth * pCanvas->mAreaHeight;
+    bytes *= (pCanvas->mDstBpp * 0x40) / 8;
+    MIi_CpuClearFast(color, pCanvas->mCharBase, bytes);
 }
 
-void FillCharCanvas(NNSG2dCharCanvas *v6, u32 a1) {
-    s32 v5;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    u8 *v1;
+void FillCharCanvas(NNSG2dCharCanvas *pCanvas, u32 color) {
+    s32 rowIdx;
+    s32 bytesPerChar;
+    s32 rowStep;
+    s32 rowBytes;
+    u8 *pRow;
 
-    if (v6->mDstBpp == 4) {
-        a1 = a1 | (a1 << 4);
-        a1 = a1 | (a1 << 8);
-        a1 = a1 | (a1 << 16);
+    if (pCanvas->mDstBpp == 4) {
+        color = color | (color << 4);
+        color = color | (color << 8);
+        color = color | (color << 16);
     } else {
-        a1 = a1 | (a1 << 8);
-        a1 = a1 | (a1 << 16);
+        color = color | (color << 8);
+        color = color | (color << 16);
     }
-    v2 = (v6->mDstBpp * 0x40) / 8;
-    v3 = v2 * v6->mParam;
-    v4 = v2 * v6->mAreaWidth;
-    v1 = v6->mCharBase;
-    for (v5 = 0; v5 < v6->mAreaHeight; v5++) {
-        MIi_CpuClearFast(a1, v1, v4);
-        v1 += v3;
+    bytesPerChar = (pCanvas->mDstBpp * 0x40) / 8;
+    rowStep = bytesPerChar * pCanvas->mParam;
+    rowBytes = bytesPerChar * pCanvas->mAreaWidth;
+    pRow = pCanvas->mCharBase;
+    for (rowIdx = 0; rowIdx < pCanvas->mAreaHeight; rowIdx++) {
+        MIi_CpuClearFast(color, pRow, rowBytes);
+        pRow += rowStep;
     }
 }
 
-void ClearAreaLine(NNSG2dCharCanvas *v17, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    u8 *v5;
-    s32 v6;
-    s32 v8;
-    s32 v9;
-    s32 v12;
-    s32 v10;
-    s32 v13;
-    u8 *v14;
-    s32 v11;
-    s32 v15;
+void ClearAreaLine(NNSG2dCharCanvas *pCanvas, u32 color, s32 areaX, s32 areaY, s32 areaWidth, s32 areaHeight) {
+    s32 pixelY;
+    s32 xEnd;
+    s32 yEnd;
+    s32 yEndAligned;
+    u8 *pRow;
+    s32 xAligned;
+    s32 bytesPerChar;
+    s32 rowStep;
+    s32 pixelX;
+    s32 rows;
+    s32 xEndAligned;
+    u8 *charData;
+    s32 rowOffset;
+    s32 colOffset;
     s32 v16;
-    u8 v7;
+    u8 dstBpp;
 
-    v7 = v17->mDstBpp;
-    v2 = a2 + a4;
-    v3 = a3 + a5;
-    if (v7 == 4) {
-        a1 = a1 | (a1 << 4);
-        a1 = a1 | (a1 << 8);
-        a1 = a1 | (a1 << 16);
+    dstBpp = pCanvas->mDstBpp;
+    xEnd = areaX + areaWidth;
+    yEnd = areaY + areaHeight;
+    if (dstBpp == 4) {
+        color = color | (color << 4);
+        color = color | (color << 8);
+        color = color | (color << 16);
     } else {
-        a1 = a1 | (a1 << 8);
-        a1 = a1 | (a1 << 16);
+        color = color | (color << 8);
+        color = color | (color << 16);
     }
-    v1 = a3 & ~7;
-    v6 = a2 & ~7;
-    v8 = (v7 * 0x40) / 8;
-    v13 = (v2 + 7) & ~7;
-    v4 = (v3 + 7) & ~7;
-    v5 = v17->mCharBase + v8 * ((v1 / 8) * v17->mParam + v6 / 8);
-    v9 = v17->mParam * v8;
-    for (; v1 < v4; v1 += 8) {
-        if (v1 < a3) {
-            v11 = a3 - v1;
+    pixelY = areaY & ~7;
+    xAligned = areaX & ~7;
+    bytesPerChar = (dstBpp * 0x40) / 8;
+    xEndAligned = (xEnd + 7) & ~7;
+    yEndAligned = (yEnd + 7) & ~7;
+    pRow = pCanvas->mCharBase + bytesPerChar * ((pixelY / 8) * pCanvas->mParam + xAligned / 8);
+    rowStep = pCanvas->mParam * bytesPerChar;
+    for (; pixelY < yEndAligned; pixelY += 8) {
+        if (pixelY < areaY) {
+            rowOffset = areaY - pixelY;
         } else {
-            v11 = 0;
+            rowOffset = 0;
         }
-        v16 = v3 - v1;
+        v16 = yEnd - pixelY;
         if (v16 > 8) {
             v16 = 8;
         }
-        v10 = v16 - v11;
-        v14 = v5;
-        for (v12 = v6; v12 < v13; v12 += 8) {
-            if (v12 < a2) {
-                v15 = a2 - v12;
+        rows = v16 - rowOffset;
+        charData = pRow;
+        for (pixelX = xAligned; pixelX < xEndAligned; pixelX += 8) {
+            if (pixelX < areaX) {
+                colOffset = areaX - pixelX;
             } else {
-                v15 = 0;
+                colOffset = 0;
             }
-            v16 = v2 - v12;
+            v16 = xEnd - pixelX;
             if (v16 > 8) {
                 v16 = 8;
             }
-            v16 -= v15;
-            ClearChar(v14, v15, v11, v16, v10, a1, v7);
-            v14 += v8;
+            v16 -= colOffset;
+            ClearChar(charData, colOffset, rowOffset, v16, rows, color, dstBpp);
+            charData += bytesPerChar;
         }
-        v5 += v9;
+        pRow += rowStep;
     }
 }
 
@@ -552,47 +552,49 @@ void ClearArea1D(NNSG2dCharCanvas *v12, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) 
     }
 }
 
-void InitCharCanvas(NNSG2dCharCanvas *v1, u8 *a1, s32 a2, s32 a3, s32 a4, const struct CharCanvasVtable *a5, u32 a6) {
-    v1->mAreaWidth = a2;
-    v1->mAreaHeight = a3;
-    v1->mDstBpp = a4;
-    v1->mCharBase = a1;
-    v1->mVtable = a5;
-    v1->mParam = a6;
+void InitCharCanvas(NNSG2dCharCanvas *pCanvas, u8 *charBase, s32 areaWidth, s32 areaHeight, s32 dstBpp,
+                    const struct CharCanvasVtable *vtable, u32 param) {
+    pCanvas->mAreaWidth = areaWidth;
+    pCanvas->mAreaHeight = areaHeight;
+    pCanvas->mDstBpp = dstBpp;
+    pCanvas->mCharBase = charBase;
+    pCanvas->mVtable = vtable;
+    pCanvas->mParam = param;
 }
 
-s32 NNS_G2dCharCanvasDrawChar(NNSG2dCharCanvas *v4, NNSG2dFont *v5, s32 a2, s32 a3, u32 a4, s32 a5) {
-    NNSG2dGlyph v1;
-    u32 v2;
-    FontGlyph *v3;
+s32 NNS_G2dCharCanvasDrawChar(NNSG2dCharCanvas *pCanvas, NNSG2dFont *pFont, s32 drawX, s32 drawY, u32 color,
+                              s32 ccode) {
+    NNSG2dGlyph glyphInfo;
+    u32 glyphIdx;
+    FontGlyph *pRes;
 
-    v2 = NNS_G2dFontFindGlyphIndex(v5, *(u16 *) &a5);
-    if (v2 == 0xffff) {
-        v2 = v5->mPRes->mAlterCharIndex;
+    glyphIdx = NNS_G2dFontFindGlyphIndex(pFont, *(u16 *) &ccode);
+    if (glyphIdx == 0xffff) {
+        glyphIdx = pFont->mPRes->mAlterCharIndex;
     }
-    v1.mPWidths = NNS_G2dFontGetCharWidthsFromIndex(v5, v2);
-    v3 = v5->mPRes->mPGlyph;
-    v1.mImage = &v3->mGlyphTable[v2 * v3->mCellSize];
-    switch (v5->mPRes->mPGlyph->mFlags) {
+    glyphInfo.mPWidths = NNS_G2dFontGetCharWidthsFromIndex(pFont, glyphIdx);
+    pRes = pFont->mPRes->mPGlyph;
+    glyphInfo.mImage = &pRes->mGlyphTable[glyphIdx * pRes->mCellSize];
+    switch (pFont->mPRes->mPGlyph->mFlags) {
         case 0:
         case 7:
-            a2 += v1.mPWidths->mLeft;
+            drawX += glyphInfo.mPWidths->mLeft;
             break;
         case 1:
         case 2:
-            a2 -= v5->mPRes->mPGlyph->mCellWidth;
-            a3 += v1.mPWidths->mLeft;
+            drawX -= pFont->mPRes->mPGlyph->mCellWidth;
+            drawY += glyphInfo.mPWidths->mLeft;
             break;
         case 3:
         case 4:
-            a2 -= v1.mPWidths->mLeft + v1.mPWidths->mGlyphWidth;
-            a3 -= v5->mPRes->mPGlyph->mCellHeight;
+            drawX -= glyphInfo.mPWidths->mLeft + glyphInfo.mPWidths->mGlyphWidth;
+            drawY -= pFont->mPRes->mPGlyph->mCellHeight;
             break;
         case 5:
         case 6:
-            a3 -= v1.mPWidths->mLeft + v5->mPRes->mPGlyph->mCellHeight;
+            drawY -= glyphInfo.mPWidths->mLeft + pFont->mPRes->mPGlyph->mCellHeight;
             break;
     }
-    v4->mVtable->mPDrawGlyph(v4, v5, a2, a3, a4, &v1);
-    return v1.mPWidths->mCharWidth;
+    pCanvas->mVtable->mPDrawGlyph(pCanvas, pFont, drawX, drawY, color, &glyphInfo);
+    return glyphInfo.mPWidths->mCharWidth;
 }

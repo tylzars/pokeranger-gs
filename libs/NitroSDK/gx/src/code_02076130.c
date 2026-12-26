@@ -5,11 +5,11 @@
 #include "code_02075da8.h"
 
 void GXS_EndLoadOBJExtPltt(void) {
-    s32 v1;
+    s32 dmaId;
 
-    v1 = GXi_DmaId;
-    if (v1 != -1) {
-        MI_WaitDma(v1);
+    dmaId = GXi_DmaId;
+    if (dmaId != -1) {
+        MI_WaitDma(dmaId);
     }
     GX_SetBankForSubOBJExtPltt(gSubBgExtPaletteLoadBankMask.mSubObjExtPaletteLoadBankMask);
     gSubBgExtPaletteLoadBankMask.mSubObjExtPaletteLoadBankMask = 0;

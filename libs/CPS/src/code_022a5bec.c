@@ -5,41 +5,41 @@
 s32 CheckTransformedBytesHoldPaddedDigest(struct HttpsState *a0, struct CPSCaInfo *a1);
 CPSCaInfo *FindAuthorityByName(HttpsState *a0, const char *a1);
 
-s32 ComputeParsedItemCheckFlags(HttpsState *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    u8 *v4;
-    u8 *v5;
-    CPSCaInfo *v6;
+s32 ComputeParsedItemCheckFlags(HttpsState *httpsState) {
+    s32 prefixIndex;
+    s32 flags;
+    s32 digestKind;
+    u8 *md5Input;
+    u8 *sha1Input;
+    CPSCaInfo *authority;
 
-    v1 = a0->mTaggedItemPrefixIndex;
-    v2 = a0->mDateInRange != 0 ? 0 : 0x8000;
-    if (v1 == -1) {
-        return v2 | 4;
+    prefixIndex = httpsState->mTaggedItemPrefixIndex;
+    flags = httpsState->mDateInRange != 0 ? 0 : 0x8000;
+    if (prefixIndex == -1) {
+        return flags | 4;
     }
-    v3 = a0->mDigestKind;
-    switch (v3) {
+    digestKind = httpsState->mDigestKind;
+    switch (digestKind) {
         case 3:
-            CPSi_md5_init(&a0->mScratchHash16);
-            v4 = a0->mDigestStart;
-            CPSi_md5_calc(&a0->mScratchHash16, v4, a0->mDigestEnd - v4);
-            CPSi_md5_result(&a0->mScratchHash16, a0->mRangeDigest);
-            a0->mRangeDigestLength = 0x10;
+            CPSi_md5_init(&httpsState->mScratchHash16);
+            md5Input = httpsState->mDigestStart;
+            CPSi_md5_calc(&httpsState->mScratchHash16, md5Input, httpsState->mDigestEnd - md5Input);
+            CPSi_md5_result(&httpsState->mScratchHash16, httpsState->mRangeDigest);
+            httpsState->mRangeDigestLength = 0x10;
             break;
         case 4:
-            CPSi_sha1_init(&a0->mScratchHash20);
-            v5 = a0->mDigestStart;
-            CPSi_sha1_calc(&a0->mScratchHash20, v5, a0->mDigestEnd - v5);
-            CPSi_sha1_result(&a0->mScratchHash20, a0->mRangeDigest);
-            a0->mRangeDigestLength = 0x14;
+            CPSi_sha1_init(&httpsState->mScratchHash20);
+            sha1Input = httpsState->mDigestStart;
+            CPSi_sha1_calc(&httpsState->mScratchHash20, sha1Input, httpsState->mDigestEnd - sha1Input);
+            CPSi_sha1_result(&httpsState->mScratchHash20, httpsState->mRangeDigest);
+            httpsState->mRangeDigestLength = 0x14;
             break;
         default:
-            return v2 | 3;
+            return flags | 3;
     }
-    v6 = FindAuthorityByName(a0, a0->mAuthorityName);
-    if (v6 == 0) {
-        return v2 | 1;
+    authority = FindAuthorityByName(httpsState, httpsState->mAuthorityName);
+    if (authority == 0) {
+        return flags | 1;
     }
-    return v2 | CheckTransformedBytesHoldPaddedDigest(a0, v6);
+    return flags | CheckTransformedBytesHoldPaddedDigest(httpsState, authority);
 }

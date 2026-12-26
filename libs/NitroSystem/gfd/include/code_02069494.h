@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void NNSi_GfdInitLnkVramMan(NNSiGfdLnkVramBlock **a0);
+void NNSi_GfdInitLnkVramMan(NNSiGfdLnkVramBlock **blockList);
 
 #ifdef __cplusplus
 }

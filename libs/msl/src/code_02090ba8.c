@@ -25,66 +25,66 @@ const u8 data_020a19ec[128] = {
 
 u32 ScanInt32(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSource *source, int *usedCount,
               int *negative, int *overflow) {
-    int v1;
-    int v2;
-    int v3;
-    int c;
-    u32 v4;
-    u32 v5;
+    int state;
+    int scanCount;
+    int spaceCount;
+    int curChar;
+    u32 result;
+    u32 limit;
 
-    v3 = 0;
+    spaceCount = 0;
     *negative = *overflow = 0;
-    v2 = v3;
-    v4 = v3;
-    v1 = 1;
-    v5 = v3;
+    scanCount = spaceCount;
+    result = spaceCount;
+    state = 1;
+    limit = spaceCount;
     if (base < 0 || base == 1 || base > 36 || maxChars < 1) {
-        v1 = 0x40;
+        state = 0x40;
     } else {
-        v2++;
-        c = readChar(source, 0, 0);
+        scanCount++;
+        curChar = readChar(source, 0, 0);
     }
     if (base != 0) {
-        v5 = 0xffffffffU / base;
+        limit = 0xffffffffU / base;
     }
-    while (v2 <= maxChars && c != -1 && !(v1 & 0x60)) {
-        switch (v1) {
+    while (scanCount <= maxChars && curChar != -1 && !(state & 0x60)) {
+        switch (state) {
             case 1:
-                if (((c < 0 || c >= 128) ? 0 : (data_020a1a6c[c] & 0x100))) {
-                    c = readChar(source, 0, 0);
-                    v3++;
+                if (((curChar < 0 || curChar >= 128) ? 0 : (data_020a1a6c[curChar] & 0x100))) {
+                    curChar = readChar(source, 0, 0);
+                    spaceCount++;
                 } else {
-                    if (c == '+') {
-                        v2++;
-                        c = readChar(source, 0, 0);
-                    } else if (c == '-') {
-                        v2++;
-                        c = readChar(source, 0, 0);
+                    if (curChar == '+') {
+                        scanCount++;
+                        curChar = readChar(source, 0, 0);
+                    } else if (curChar == '-') {
+                        scanCount++;
+                        curChar = readChar(source, 0, 0);
                         *negative = 1;
                     }
-                    v1 = 2;
+                    state = 2;
                 }
                 break;
             case 2:
-                if ((base == 0 || base == 16) && c == '0') {
-                    v1 = 4;
-                    v2++;
-                    c = readChar(source, 0, 0);
+                if ((base == 0 || base == 16) && curChar == '0') {
+                    state = 4;
+                    scanCount++;
+                    curChar = readChar(source, 0, 0);
                 } else {
-                    v1 = 8;
+                    state = 8;
                 }
                 break;
             case 4:
-                if (c == 'X' || c == 'x') {
+                if (curChar == 'X' || curChar == 'x') {
                     base = 16;
-                    v1 = 8;
-                    v2++;
-                    c = readChar(source, 0, 0);
+                    state = 8;
+                    scanCount++;
+                    curChar = readChar(source, 0, 0);
                 } else {
                     if (base == 0) {
                         base = 8;
                     }
-                    v1 = 0x10;
+                    state = 0x10;
                 }
                 break;
             case 8:
@@ -92,54 +92,54 @@ u32 ScanInt32(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSourc
                 if (base == 0) {
                     base = 10;
                 }
-                if (v5 == 0) {
-                    v5 = 0xffffffffU / base;
+                if (limit == 0) {
+                    limit = 0xffffffffU / base;
                 }
-                if (((c < 0 || c >= 128) ? 0 : (data_020a1a6c[c] & 8))) {
-                    c -= '0';
-                    if (c >= base) {
-                        if (v1 == 0x10) {
-                            v1 = 0x20;
+                if (((curChar < 0 || curChar >= 128) ? 0 : (data_020a1a6c[curChar] & 8))) {
+                    curChar -= '0';
+                    if (curChar >= base) {
+                        if (state == 0x10) {
+                            state = 0x20;
                         } else {
-                            v1 = 0x40;
+                            state = 0x40;
                         }
-                        c += '0';
+                        curChar += '0';
                         break;
                     }
                 } else {
-                    if (!(((c < 0 || c >= 128) ? 0 : (data_020a1a6c[c] & 1)) &&
-                          ((c < 0 || c >= 128) ? c : data_020a19ec[c]) - 0x37 < base)) {
-                        if (v1 == 0x10) {
-                            v1 = 0x20;
+                    if (!(((curChar < 0 || curChar >= 128) ? 0 : (data_020a1a6c[curChar] & 1)) &&
+                          ((curChar < 0 || curChar >= 128) ? curChar : data_020a19ec[curChar]) - 0x37 < base)) {
+                        if (state == 0x10) {
+                            state = 0x20;
                         } else {
-                            v1 = 0x40;
+                            state = 0x40;
                         }
                         break;
                     }
-                    c = (c < 0 || c >= 128) ? c : data_020a19ec[c];
-                    c -= 0x37;
+                    curChar = (curChar < 0 || curChar >= 128) ? curChar : data_020a19ec[curChar];
+                    curChar -= 0x37;
                 }
-                if (v4 > v5) {
+                if (result > limit) {
                     *overflow = 1;
                 }
-                v4 *= base;
-                if (c > 0xffffffffU - v4) {
+                result *= base;
+                if (curChar > 0xffffffffU - result) {
                     *overflow = 1;
                 }
-                v4 += c;
-                v1 = 0x10;
-                v2++;
-                c = readChar(source, 0, 0);
+                result += curChar;
+                state = 0x10;
+                scanCount++;
+                curChar = readChar(source, 0, 0);
                 break;
         }
     }
-    if (!(v1 & 0x34)) {
-        *usedCount = v4 = 0;
+    if (!(state & 0x34)) {
+        *usedCount = result = 0;
     } else {
-        *usedCount = v2 - 1 + v3;
+        *usedCount = scanCount - 1 + spaceCount;
     }
-    readChar(source, c, 1);
-    return v4;
+    readChar(source, curChar, 1);
+    return result;
 }
 
 int gLibErrorCode;
@@ -295,28 +295,25 @@ int GetRoundDirection(const DecDigits *d, int n) {
     return (d->text[n - 1] & 1) ? 1 : -1;
 }
 
-void RoundUpDigits(DecDigits *a0, int a1) {
-    u8 *v1;
-    u8 *v2;
-    u32 v3;
-    struct Unk02091d38 *v4;
+void RoundUpDigits(DecDigits *record, int digitCount) {
+    u8 *first;
+    u8 *last;
+    u8 zero;
 
-    v4 = (struct Unk02091d38 *) a0;
-    v1 = &v4->mUnk_05;
-    v2 = v1 + a1 - 1;
-    while (TRUE) {
-        v3 = *v2;
-        if (v3 < 9) {
-            *v2 = v3 + 1;
+    first = record->text;
+    last = first + digitCount - 1;
+    zero = 0;
+    for (;;) {
+        if (*last < 9) {
+            *last = *last + 1;
             return;
         }
-        if (v2 == v1) {
-            *v2 = 1;
-            v4->mUnk_02 = v4->mUnk_02 + 1;
+        if (last == first) {
+            *last = 1;
+            record->exp++;
             return;
         }
-        *v2 = 0;
-        v2--;
+        *last-- = zero;
     }
 }
 

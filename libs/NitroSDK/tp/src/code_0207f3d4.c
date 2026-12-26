@@ -5,12 +5,12 @@
 
 extern TPWork gTouchPanelState;
 
-s32 TP_WaitRawResult(TPData *a0) {
+s32 TP_WaitRawResult(TPData *result) {
     TP_WaitBusy(1);
     if ((gTouchPanelState.err & 1) != 0) {
         return 1;
     }
-    *a0 = gTouchPanelState.raw;
+    *result = gTouchPanelState.raw;
     return 0;
 }
 
@@ -52,25 +52,25 @@ void TP_RequestAutoSamplingStartAsync(u16 a0, u16 a1, void *a2, u16 a3) {
 }
 
 void TP_RequestAutoSamplingStopAsync(void) {
-    s32 v1;
-    s32 v2;
-    void (*v3)(u32 cmd, u32 arg, u32 sampleIndex);
+    s32 enabled;
+    s32 sent;
+    void (*callback)(u32 cmd, u32 arg, u32 sampleIndex);
 
-    v1 = OS_DisableInterrupts();
-    v2 = PXI_SendWordByFifo(6, 0x3000200, 0) >= 0;
-    if (v2 == 0) {
-        OS_RestoreInterrupts(v1);
+    enabled = OS_DisableInterrupts();
+    sent = PXI_SendWordByFifo(6, 0x3000200, 0) >= 0;
+    if (sent == 0) {
+        OS_RestoreInterrupts(enabled);
         gTouchPanelState.err = gTouchPanelState.err | 4;
-        v3 = gTouchPanelState.callback;
-        if (v3 == 0) {
+        callback = gTouchPanelState.callback;
+        if (callback == 0) {
             return;
         }
-        v3(2, 4, 0);
+        callback(2, 4, 0);
         return;
     }
     gTouchPanelState.busy = gTouchPanelState.busy | 4;
     gTouchPanelState.err = gTouchPanelState.err & ~4;
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(enabled);
 }
 
 u32 TP_GetLatestIndexInAuto(void) {

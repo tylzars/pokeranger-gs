@@ -15,7 +15,7 @@ typedef struct Unk0208bf70B {
 extern "C" {
 #endif
 
-void MBi_EndTaskThread(void (*a)(void));
+void MBi_EndTaskThread(void (*done)(void));
 
 #ifdef __cplusplus
 }
@@ -35,9 +35,9 @@ struct PieceState {
 extern "C" {
 #endif
 
-void MBi_SetChildMPMaxSize(s32 a0);
-void MBi_SetParentPieceBuffer(MbRequestPieceBuf *a0);
-void MBi_ClearParentPieceBuffer(s32 a0);
+void MBi_SetChildMPMaxSize(s32 packetSize);
+void MBi_SetParentPieceBuffer(MbRequestPieceBuf *buffer);
+void MBi_ClearParentPieceBuffer(s32 child);
 
 #ifdef __cplusplus
 }

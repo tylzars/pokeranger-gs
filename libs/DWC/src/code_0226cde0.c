@@ -5,122 +5,123 @@
 
 int strncmp(const char *left, const char *right, u32 count);
 
-s32 FindApTypeBySsid(WMBssDesc *a0, ACWORK *a1) {
-    s32 v1;
+s32 FindApTypeBySsid(WMBssDesc *bssdesc, ACWORK *work) {
+    s32 listIndex;
     s32 v3;
-    u16 v4;
+    u16 ssidLength;
 
-    if (a0->mSsidLength == 0x20) {
-        v3 = DWCi_AC_CheckNintendoSSID(a0);
+    if (bssdesc->mSsidLength == 0x20) {
+        v3 = DWCi_AC_CheckNintendoSSID(bssdesc);
         if (v3 > 0) {
             return v3;
         }
     }
-    v3 = a1->mFindListNum;
-    v1 = 0;
+    v3 = work->mFindListNum;
+    listIndex = 0;
     if (v3 > 0) {
-        v4 = a0->mSsidLength;
+        ssidLength = bssdesc->mSsidLength;
         do {
-            if (v4 == a1->mBssDesc[v1].mSsidLength) {
-                if (strncmp(a0->mSsid, a1->mBssDesc[v1].mSsid, v4) == 0) {
-                    return a1->mFindList[v1].mApType;
+            if (ssidLength == work->mBssDesc[listIndex].mSsidLength) {
+                if (strncmp(bssdesc->mSsid, work->mBssDesc[listIndex].mSsid, ssidLength) == 0) {
+                    return work->mFindList[listIndex].mApType;
                 }
             }
-            v1++;
-        } while (v1 < v3);
+            listIndex++;
+        } while (listIndex < v3);
     }
     return -1;
 }
 
-s32 AddList(u32 a0, WMBssDesc *a1, u8 a2, ACWORK *a3) {
-    s32 v1;
-    s32 v2;
-    u8 *v3;
-    s32 v4;
+s32 AddList(u32 type, WMBssDesc *bssdesc, u8 channel, ACWORK *work) {
+    s32 findIndex;
+    s32 found;
+    u8 *entryBssid;
+    s32 findListNum;
 
-    v2 = -1;
-    v1 = 0;
-    v4 = a3->mFindListNum;
-    if (v4 > 0) {
-        v3 = a3->mBssDesc[0].mBssid;
+    found = -1;
+    findIndex = 0;
+    findListNum = work->mFindListNum;
+    if (findListNum > 0) {
+        entryBssid = work->mBssDesc[0].mBssid;
         do {
-            if (a1->mBssid[0] == v3[0] && a1->mBssid[1] == v3[1] && a1->mBssid[2] == v3[2] && a1->mBssid[3] == v3[3] &&
-                a1->mBssid[4] == v3[4] && a1->mBssid[5] == v3[5]) {
-                v2 = v1;
+            if (bssdesc->mBssid[0] == entryBssid[0] && bssdesc->mBssid[1] == entryBssid[1] &&
+                bssdesc->mBssid[2] == entryBssid[2] && bssdesc->mBssid[3] == entryBssid[3] &&
+                bssdesc->mBssid[4] == entryBssid[4] && bssdesc->mBssid[5] == entryBssid[5]) {
+                found = findIndex;
                 break;
             }
-            v3 += 0xc0;
-            v1++;
-        } while (v1 < a3->mFindListNum);
+            entryBssid += 0xc0;
+            findIndex++;
+        } while (findIndex < work->mFindListNum);
     }
-    if (v2 == -1) {
-        SetDataListTail(a0, a1, a2, a3);
-        if (a3->mFindListNum < 10) {
-            a3->mFindListNum++;
+    if (found == -1) {
+        SetDataListTail(type, bssdesc, channel, work);
+        if (work->mFindListNum < 10) {
+            work->mFindListNum++;
         }
-        v2 = 10;
+        found = 10;
     } else {
-        UpDateList(v2, a1, a2, a3);
+        UpDateList(found, bssdesc, channel, work);
     }
-    return v2;
+    return found;
 }
 
-void SetDataListTail(u8 a0, WMBssDesc *a1, u8 a2, ACWORK *a3) {
-    ACFL *v1;
-    WMBssDesc *v2;
-    u16 v3;
+void SetDataListTail(u8 type, WMBssDesc *bssdesc, u8 channel, ACWORK *work) {
+    ACFL *tailFind;
+    WMBssDesc *tailBss;
+    u16 rssiWord;
 
-    v1 = &a3->mFindList[10];
-    v2 = &a3->mBssDesc[10];
-    v1->mApType = a0;
-    v3 = a1->mRssi;
-    v1->mRssi = (v3 & 2) != 0 ? (u8) (v3 >> 2) : (u8) ((v3 >> 2) + 0x19);
-    v1->mChannel = a2;
-    MIi_CpuCopy32(a1, v2, 0xc0);
+    tailFind = &work->mFindList[10];
+    tailBss = &work->mBssDesc[10];
+    tailFind->mApType = type;
+    rssiWord = bssdesc->mRssi;
+    tailFind->mRssi = (rssiWord & 2) != 0 ? (u8) (rssiWord >> 2) : (u8) ((rssiWord >> 2) + 0x19);
+    tailFind->mChannel = channel;
+    MIi_CpuCopy32(bssdesc, tailBss, 0xc0);
 }
 
-void UpDateList(u32 a0, WMBssDesc *a1, u8 a2, ACWORK *a3) {
-    ACFL *v1;
-    WMBssDesc *v2;
-    u16 v3;
-    u8 v4;
-    s32 v5;
+void UpDateList(u32 listIndex, WMBssDesc *bssdesc, u8 channel, ACWORK *work) {
+    ACFL *findEntry;
+    WMBssDesc *bssEntry;
+    u16 rssiWord;
+    u8 rssiLevelByte;
+    s32 rssiLevel;
 
-    v1 = &a3->mFindList[a0];
-    v2 = &a3->mBssDesc[a0];
-    v3 = a1->mRssi;
-    v5 = (v3 & 2) != 0 ? (u8) (v3 >> 2) : (u8) ((v3 >> 2) + 0x19);
-    v4 = v5;
-    if (v4 > v1->mRssi) {
-        v1->mRssi = v4;
-        v1->mChannel = a2;
+    findEntry = &work->mFindList[listIndex];
+    bssEntry = &work->mBssDesc[listIndex];
+    rssiWord = bssdesc->mRssi;
+    rssiLevel = (rssiWord & 2) != 0 ? (u8) (rssiWord >> 2) : (u8) ((rssiWord >> 2) + 0x19);
+    rssiLevelByte = rssiLevel;
+    if (rssiLevelByte > findEntry->mRssi) {
+        findEntry->mRssi = rssiLevelByte;
+        findEntry->mChannel = channel;
     }
-    MIi_CpuCopy32(a1, v2, 0xc0);
+    MIi_CpuCopy32(bssdesc, bssEntry, 0xc0);
 }
 
-void SortList(u32 a0, ACWORK *a1) {
-    s32 v3;
-    WMBssDesc v4;
-    ACFL *v1;
-    WMBssDesc *v2;
+void SortList(u32 listIndex, ACWORK *work) {
+    s32 previousIndex;
+    WMBssDesc swapBss;
+    ACFL *findList;
+    WMBssDesc *bssDescList;
 
-    v1 = a1->mFindList;
-    v2 = a1->mBssDesc;
-    for (v3 = a0 - 1; v3 >= 0; v3--) {
-        ACFL v5;
+    findList = work->mFindList;
+    bssDescList = work->mBssDesc;
+    for (previousIndex = listIndex - 1; previousIndex >= 0; previousIndex--) {
+        ACFL swapFind;
 
-        if (v1[a0].mRssi < v1[v3].mRssi) {
+        if (findList[listIndex].mRssi < findList[previousIndex].mRssi) {
             break;
         }
-        MIi_CpuCopy32(&v1[v3], &v5, 4);
-        MIi_CpuCopy32(&v1[a0], &v1[v3], 4);
-        MIi_CpuCopy32(&v5, &v1[a0], 4);
-        MIi_CpuCopy32(&v2[v3], &v4, 0xc0);
-        MIi_CpuCopy32(&v2[a0], &v2[v3], 0xc0);
-        MIi_CpuCopy32(&v4, &v2[a0], 0xc0);
-        a0 = v3;
+        MIi_CpuCopy32(&findList[previousIndex], &swapFind, 4);
+        MIi_CpuCopy32(&findList[listIndex], &findList[previousIndex], 4);
+        MIi_CpuCopy32(&swapFind, &findList[listIndex], 4);
+        MIi_CpuCopy32(&bssDescList[previousIndex], &swapBss, 0xc0);
+        MIi_CpuCopy32(&bssDescList[listIndex], &bssDescList[previousIndex], 0xc0);
+        MIi_CpuCopy32(&swapBss, &bssDescList[listIndex], 0xc0);
+        listIndex = previousIndex;
     }
-    v1 += 10;
-    MIi_CpuClear32(0, v1, 4);
-    MIi_CpuClear32(0, v2 + 10, 0xc0);
+    findList += 10;
+    MIi_CpuClear32(0, findList, 4);
+    MIi_CpuClear32(0, bssDescList + 10, 0xc0);
 }

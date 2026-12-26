@@ -67,17 +67,17 @@ s32 IsTypeListed(u8 *a0, struct ExceptionSpec *a1) {
     return FALSE;
 }
 
-void EnterUnexpectedBlock(ThrowState *a0, UnwindInfo *a1, struct ExceptionSpec *a2, u8 *a3) {
+void EnterUnexpectedBlock(ThrowState *state, UnwindInfo *info, struct ExceptionSpec *spec, u8 *action) {
+    CatchRecord *record;
 #pragma exception_terminate
-    struct CatchRecord *v1;
 
-    RunUnwindActions(a0, a1, a3);
-    v1 = (struct CatchRecord *) (a0->mFramePointer + a2->mRecordOffset);
-    v1->mObject = a0->mObject;
-    v1->mTypeName = a0->mTypeName;
-    v1->mDestructor = a0->mDestructor;
-    v1->mAction = a3;
-    func_0209559c(a0, a1, a1->mFunction + a2->mCodeOffset);
+    RunUnwindActions(state, info, action);
+    record = (CatchRecord *) (state->mFramePointer + spec->mRecordOffset);
+    record->mObject = state->mObject;
+    record->mTypeName = state->mTypeName;
+    record->mDestructor = state->mDestructor;
+    record->mAction = action;
+    func_0209559c(state, info, info->mFunction + spec->mCodeOffset);
 }
 
 u8 *FindMatchingCatch(ThrowState *a0, UnwindInfo *a1, u32 *a2) {

@@ -28,7 +28,7 @@ extern NNSSndStrmThread sStrmThread;
 extern "C" {
 #endif
 
-void ForceStopStrm_(NNSSndStrmPlayer *a0);
+void ForceStopStrm_(NNSSndStrmPlayer *player);
 
 void StrmBufferDisposeCallback(void *a0, u32 a1, void *a2, u32 a3);
 void QueueLoadCommand(s32 a0, s32 a1, void *a2[], u32 a3, u32 a4, void *a5);

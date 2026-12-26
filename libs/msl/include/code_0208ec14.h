@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void RoundDigitText(DecDigits *d, int n);
+void RoundDigitText(DecDigits *record, int keepCount);
 
 #ifdef __cplusplus
 }
@@ -50,7 +50,6 @@ char *FormatLongLong(long long val, char *end, FmtSpec spec);
 #ifdef __cplusplus
 }
 #endif
-
 
 #define XB ((unsigned char *) &x)
 

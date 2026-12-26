@@ -77,46 +77,45 @@ const s16 data_020a0ebc[896] = {
     -1646,  -1529,  -1412,  -1295,  -1178,  -1060,  -943,   -825,   -708,   -590,   -472,   -354,   -236,   -118};
 
 void NNSi_SndPlayerMain(void) {
-    s32 v1;
-    struct Unk0206ce60Y *v2;
-    struct Unk0206ce60Y *v3;
-    s32 v7;
-    s32 v5;
-    s32 v6;
-    s32 v4;
-    s32 t5;
+    u32 status;
+    NNSSndSeqPlayer *seq;
+    NNSSndSeqPlayer *next;
+    s32 extDecibel;
+    s32 initDecibel;
+    s32 playerDecibel;
+    s32 volume;
 
-    v1 = func_0207b2f4();
-    for (v2 = (struct Unk0206ce60Y *) NNS_FndGetNextListObject(&sPrioList, 0); v2 != 0; v2 = v3) {
-        v3 = (struct Unk0206ce60Y *) NNS_FndGetNextListObject(&sPrioList, v2);
-        if (v2->mUnk_2d == 0 && SND_IsFinishedCommandTag(v2->mUnk_30) != 0) {
-            v2->mUnk_2d = 1;
+    status = SND_GetPlayerStatus();
+    for (seq = NNS_FndGetNextListObject(&sPrioList, 0); seq != 0; seq = next) {
+        next = NNS_FndGetNextListObject(&sPrioList, seq);
+        if (seq->mStartFlag == 0 && SND_IsFinishedCommandTag(seq->mCommandTag) != 0) {
+            seq->mStartFlag = 1;
         }
-        if (v2->mUnk_2d != 0 && (v1 & (1 << v2->mUnk_3c)) == 0) {
-            ShutdownPlayer((NNSSndSeqPlayer *) v2);
+        if (seq->mStartFlag != 0 && (status & (1 << seq->mPlayerNo)) == 0) {
+            ShutdownPlayer(seq);
             continue;
         }
-        NNSi_SndFaderUpdate((NNSSndFader *) v2->mUnk_1c);
-        v5 = data_020a0ebc[v2->mUnk_41];
-        v6 = data_020a0ebc[v2->mUnk_40];
-        v4 = data_020a0ebc[v2->mUnk_04->mUnk_20];
-        v7 = data_020a0ebc[NNSi_SndFaderGet((NNSSndFader *) v2->mUnk_1c) >> 8];
-        v7 += v4 + (v6 + v5);
-        if (v7 < -0x8000) {
-            v7 = -0x8000;
-        } else if (v7 > 0x7fff) {
-            v7 = 0x7fff;
+        NNSi_SndFaderUpdate(&seq->mFader);
+        extDecibel = data_020a0ebc[seq->mExtVolume];
+        initDecibel = data_020a0ebc[seq->mInitVolume];
+        playerDecibel = data_020a0ebc[seq->mPlayer->mVolume];
+        volume = data_020a0ebc[NNSi_SndFaderGet(&seq->mFader) >> 8];
+        volume += playerDecibel + (initDecibel + extDecibel);
+        if (volume < -0x8000) {
+            volume = -0x8000;
+        } else if (volume > 0x7fff) {
+            volume = 0x7fff;
         }
-        if (v7 != v2->mUnk_3e) {
-            SND_SetPlayerVolume(v2->mUnk_3c, v7);
-            v2->mUnk_3e = v7;
+        if (volume != seq->mVolume) {
+            SND_SetPlayerVolume(seq->mPlayerNo, volume);
+            seq->mVolume = volume;
         }
-        if (v2->mUnk_2c == 2 && NNSi_SndFaderIsFinished((NNSSndFader *) v2->mUnk_1c) != 0) {
-            ForceStopSeq((NNSSndSeqPlayer *) v2);
+        if (seq->mStatus == 2 && NNSi_SndFaderIsFinished(&seq->mFader) != 0) {
+            ForceStopSeq(seq);
         }
-        if (v2->mUnk_2f != 0) {
-            SND_StartPreparedSeq(v2->mUnk_3c);
-            v2->mUnk_2f = 0;
+        if (seq->mPrepareFlag != 0) {
+            SND_StartPreparedSeq(seq->mPlayerNo);
+            seq->mPrepareFlag = 0;
         }
     }
 }

@@ -1,133 +1,133 @@
 #include "code_02090988.h"
 
-char *strcat(char *a0, char *a1) {
-    char *v1;
-    s32 v2;
-    char *v3;
-    s32 v4;
-    char *v5;
-    char *v6;
-    v6 = a1;
+char *strcat(char *dst, char *src) {
+    char *scan;
+    s32 scanned;
+    char *cursor;
+    s32 copied;
+    char *last;
+    char *srcCursor;
+    srcCursor = src;
 
-    v1 = a0;
+    scan = dst;
     do {
-        v2 = *v1;
-        v1++;
-    } while (v2 != 0);
-    v3 = v1 - 1;
+        scanned = *scan;
+        scan++;
+    } while (scanned != 0);
+    cursor = scan - 1;
     do {
-        v4 = *v6;
-        v6++;
-        v5 = v3;
-        *v3 = v4;
-        v3++;
-    } while (*v5 != 0);
-    return a0;
+        copied = *srcCursor;
+        srcCursor++;
+        last = cursor;
+        *cursor = copied;
+        cursor++;
+    } while (*last != 0);
+    return dst;
 }
 
-s32 strcmp(const char *a0, const char *a1) {
-    const u8 *v1 = (const u8 *) a0;
-    const u8 *v2 = (const u8 *) a1;
-    u32 v3;
-    u32 v4;
-    u32 v5;
-    u32 v6;
-    u32 v7;
-    u32 v8;
-    u32 v9;
-    u32 v10;
-    u32 v11;
+s32 strcmp(const char *left, const char *right) {
+    const u8 *leftCursor = (const u8 *) left;
+    const u8 *rightCursor = (const u8 *) right;
+    u32 leftValue;
+    u32 diff;
+    u32 leftByte;
+    u32 byteDiff;
+    u32 rightValue;
+    u32 zeroTestAdd;
+    u32 zeroTestMask;
+    u32 leftAlign;
+    u32 rightAlign;
 
-    v3 = *v1;
-    v4 = v3 - *v2;
-    if (v4 != 0) {
-        return v4;
+    leftValue = *leftCursor;
+    diff = leftValue - *rightCursor;
+    if (diff != 0) {
+        return diff;
     }
-    v10 = (u32) v1 & 3;
-    v11 = (u32) v2 & 3;
-    if (v11 == v10) {
-        if (v10 != 0) {
-            if (v3 == 0) {
+    leftAlign = (u32) leftCursor & 3;
+    rightAlign = (u32) rightCursor & 3;
+    if (rightAlign == leftAlign) {
+        if (leftAlign != 0) {
+            if (leftValue == 0) {
                 return 0;
             }
-            v10 = 3 - v10;
-            if (v10 != 0) {
+            leftAlign = 3 - leftAlign;
+            if (leftAlign != 0) {
                 do {
-                    v5 = *++v1;
-                    v6 = v5 - *++v2;
-                    if (v6 != 0) {
-                        return v6;
+                    leftByte = *++leftCursor;
+                    byteDiff = leftByte - *++rightCursor;
+                    if (byteDiff != 0) {
+                        return byteDiff;
                     }
-                    if (v5 == 0) {
+                    if (leftByte == 0) {
                         return 0;
                     }
-                } while (--v10 != 0);
+                } while (--leftAlign != 0);
             }
-            v1++;
-            v2++;
+            leftCursor++;
+            rightCursor++;
         }
-        v3 = *(u32 *) v1;
-        v8 = 0xfefefeff;
-        v9 = 0x80808080;
-        v7 = *(u32 *) v2;
-        v5 = v3 + v8;
-        if ((v5 & ~v3 & v9) == 0) {
-            if (v3 == v7) {
+        leftValue = *(u32 *) leftCursor;
+        zeroTestAdd = 0xfefefeff;
+        zeroTestMask = 0x80808080;
+        rightValue = *(u32 *) rightCursor;
+        leftByte = leftValue + zeroTestAdd;
+        if ((leftByte & ~leftValue & zeroTestMask) == 0) {
+            if (leftValue == rightValue) {
                 do {
-                    v3 = *(u32 *) (v1 += 4);
-                    v7 = *(u32 *) (v2 += 4);
-                    if (((v3 + v8) & v9) != 0) {
+                    leftValue = *(u32 *) (leftCursor += 4);
+                    rightValue = *(u32 *) (rightCursor += 4);
+                    if (((leftValue + zeroTestAdd) & zeroTestMask) != 0) {
                         goto tail;
                     }
-                } while (v3 == v7);
+                } while (leftValue == rightValue);
             }
-            v1--;
-            v2--;
+            leftCursor--;
+            rightCursor--;
             goto slow;
         }
     tail:
-        v3 = *v1;
-        v4 = v3 - *v2;
-        if (v4 != 0) {
-            return v4;
+        leftValue = *leftCursor;
+        diff = leftValue - *rightCursor;
+        if (diff != 0) {
+            return diff;
         }
     }
 slow:
-    if (v3 == 0) {
+    if (leftValue == 0) {
         return 0;
     }
     do {
-        v5 = *++v1;
-        v6 = v5 - *++v2;
-        if (v6 != 0) {
-            return v6;
+        leftByte = *++leftCursor;
+        byteDiff = leftByte - *++rightCursor;
+        if (byteDiff != 0) {
+            return byteDiff;
         }
-    } while (v5 != 0);
+    } while (leftByte != 0);
     return 0;
 }
 
-int strncmp(const char *a0, const char *a1, u32 a2) {
-    s32 v1;
-    s32 v2;
-    u8 *v3;
-    u8 *v4;
-    s32 v5;
-    v3 = a0;
-    v4 = a1;
-    v5 = a2;
+int strncmp(const char *left, const char *right, u32 count) {
+    s32 rightChar;
+    s32 leftChar;
+    u8 *leftCursor;
+    u8 *rightCursor;
+    s32 remaining;
+    leftCursor = left;
+    rightCursor = right;
+    remaining = count;
 
-    while (v5 != 0) {
-        v1 = *v4;
-        v4++;
-        v2 = *v3;
-        v3++;
-        if (v2 != v1) {
-            return v2 - v1;
+    while (remaining != 0) {
+        rightChar = *rightCursor;
+        rightCursor++;
+        leftChar = *leftCursor;
+        leftCursor++;
+        if (leftChar != rightChar) {
+            return leftChar - rightChar;
         }
-        if (v2 == 0) {
+        if (leftChar == 0) {
             break;
         }
-        v5--;
+        remaining--;
     }
     return 0;
 }

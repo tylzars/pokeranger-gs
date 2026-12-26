@@ -25,7 +25,7 @@ extern "C" {
 
 u8 *MBi_SetRecvBufferFromChild(u8 *a0, struct ChildMessage *a1, u32 a2);
 u8 *MBi_ReceiveRequestDataPiece(struct ChildMessage *a0, s32 a1);
-s32 IsGetAllRequestData(s32 a0);
+s32 IsGetAllRequestData(s32 child);
 
 #ifdef __cplusplus
 }

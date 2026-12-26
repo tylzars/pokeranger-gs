@@ -2,5 +2,5 @@
 #include "sound_archive_open_and_lookup.h"
 
 NNSSndArc *NNS_SndArcGetCurrent(void) {
-    return *(NNSSndArc **) &sCurrent;
+    return sCurrent;
 }

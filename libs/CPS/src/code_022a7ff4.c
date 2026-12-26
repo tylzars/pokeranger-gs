@@ -3,20 +3,21 @@
 s32 AppendDigestAndXorSentRecordWithKeyStream(HttpsState *a0, u8 *a1);
 s32 CPSi_TcpWrite2Raw(const u8 *a0, u32 a1, const u8 *a2, s32 a3, CPSSoc *a4);
 
-void CPSi_SslShutdown(CPSSoc *a0) {
-    HttpsState *v1;
-    u8 b4[0x1c];
+void CPSi_SslShutdown(CPSSoc *connection) {
+    HttpsState *httpsState;
+    u8 alertRecord[0x1c];
 
-    v1 = a0->mHttpsState;
-    if (v1->mSetupState == 8) {
-        b4[0] = 0x15;
-        b4[1] = 3;
-        b4[2] = 0;
-        b4[3] = 0;
-        b4[4] = 2;
-        b4[5] = 1;
-        b4[6] = 0;
-        CPSi_TcpWrite2Raw(b4, AppendDigestAndXorSentRecordWithKeyStream(v1, b4), 0, 0, a0);
+    httpsState = connection->mHttpsState;
+    if (httpsState->mSetupState == 8) {
+        alertRecord[0] = 0x15;
+        alertRecord[1] = 3;
+        alertRecord[2] = 0;
+        alertRecord[3] = 0;
+        alertRecord[4] = 2;
+        alertRecord[5] = 1;
+        alertRecord[6] = 0;
+        CPSi_TcpWrite2Raw(alertRecord, AppendDigestAndXorSentRecordWithKeyStream(httpsState, alertRecord), 0, 0,
+                          connection);
     }
-    v1->mSetupState = 0;
+    httpsState->mSetupState = 0;
 }

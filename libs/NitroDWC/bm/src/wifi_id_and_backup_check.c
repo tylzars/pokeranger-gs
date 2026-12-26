@@ -9,8 +9,8 @@ BOOL DWCi_AUTH_UpDateWiFiID(DWCWiFiInfo *info, u8 *work) {
     DWCi_BM_GetWiFiInfo(&stored);
     info->mAttestedUserId = info->mNotAttestedId;
     info->mNotAttestedId = stored.mNotAttestedId;
-    if (DWCi_BM_SetWiFiInfo(info, work) != 0) {
-        return 1;
+    if (DWCi_BM_SetWiFiInfo(info, work) != FALSE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

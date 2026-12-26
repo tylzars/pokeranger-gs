@@ -3,27 +3,27 @@
 struct Unk0229ffdc data_ov004_022f2c04;
 s32 SOCL_Startup(SOCLConfig *a0);
 
-void *AllocFunc_SOCL(u32 v3) {
-    s32 v1;
-    s32 *v2;
+void *AllocFunc_SOCL(u32 size) {
+    s32 totalSize;
+    s32 *memory;
 
-    v1 = v3 + 4;
-    v2 = data_ov004_022f2c04.mAlloc(0, v1);
-    if (v2) {
-        *v2 = v1;
-        v2++;
+    totalSize = size + 4;
+    memory = data_ov004_022f2c04.mAlloc(0, totalSize);
+    if (memory) {
+        *memory = totalSize;
+        memory++;
     }
-    return v2;
+    return memory;
 }
 
-void FreeFunc_SOCL(void *v2) {
-    s32 *v1 = v2;
+void FreeFunc_SOCL(void *memory) {
+    s32 *block = memory;
 
-    if (v1 == 0) {
+    if (block == 0) {
         return;
     }
-    v1--;
-    data_ov004_022f2c04.mFree(0, v1, *v1);
+    block--;
+    data_ov004_022f2c04.mFree(0, block, *block);
 }
 
 s32 SOC_Startup(void *a0) {

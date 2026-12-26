@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 ReadHttpsRecordIfBufferedAndGetUnreadByteCount(CPSSoc *a0);
+s32 ReadHttpsRecordIfBufferedAndGetUnreadByteCount(CPSSoc *connection);
 
 #ifdef __cplusplus
 }

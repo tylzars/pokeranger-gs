@@ -12,46 +12,46 @@ s32 SOCL_Close(SOCLSocket *a0);
 SOCLSocket *SOCLiUDPSendSocket;
 
 s32 SOCL_CalmDown(void) {
-    s32 v1;
+    s32 result;
 
     if (SOCLiUDPSendSocket != 0) {
-        v1 = SOCL_CloseAll();
-        if (v1 == 0) {
+        result = SOCL_CloseAll();
+        if (result == 0) {
             SOCL_Close(SOCLiUDPSendSocket);
-            if (SOCL_IsClosed(SOCLiUDPSendSocket) != 0) {
+            if (SOCL_IsClosed(SOCLiUDPSendSocket) != FALSE) {
                 SOCLiUDPSendSocket = 0;
             }
-            v1 = -0x1a;
+            result = -0x1a;
         }
         SOCLi_TrashSocket();
     } else if (CPS_CalmDown() == 0) {
-        v1 = -0x1a;
+        result = -0x1a;
     } else {
         WCM_SetRecvDCFCallback(0);
-        v1 = 0;
+        result = 0;
     }
-    return v1;
+    return result;
 }
 
-s32 SOCL_Resolve(const char *a0) {
-    CPSSoc v1;
-    u8 *v2;
-    s32 v3;
-    if (a0 == NULL) {
+s32 SOCL_Resolve(const char *hostname) {
+    CPSSoc soc;
+    u8 *memory;
+    s32 resolvedAddr;
+    if (hostname == NULL) {
         return 0;
     }
-    v2 = SOCLiConfigPtr->mAlloc(0xfd0);
-    if (v2 == NULL) {
+    memory = SOCLiConfigPtr->mAlloc(0xfd0);
+    if (memory == NULL) {
         return 0;
     }
-    MI_CpuFill8(&v1, 0, sizeof(v1));
-    v1.mReceiveBuffer.mStart = v2;
-    v1.mReceiveBuffer.mSize = 0xb68;
-    v1.mSendBuffer.mStart = v2 + 0xb68;
-    v1.mSendBuffer.mSize = 0x466;
-    CPS_SocRegister(&v1);
-    v3 = CPS_Resolve(a0);
+    MI_CpuFill8(&soc, 0, sizeof(soc));
+    soc.mReceiveBuffer.mStart = memory;
+    soc.mReceiveBuffer.mSize = 0xb68;
+    soc.mSendBuffer.mStart = memory + 0xb68;
+    soc.mSendBuffer.mSize = 0x466;
+    CPS_SocRegister(&soc);
+    resolvedAddr = CPS_Resolve(hostname);
     CPS_SocUnRegister();
-    SOCLiConfigPtr->mFree(v2);
-    return v3;
+    SOCLiConfigPtr->mFree(memory);
+    return resolvedAddr;
 }

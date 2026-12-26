@@ -1,29 +1,29 @@
 #include "code_02090b3c.h"
 
-char *strstr(const char *a0, const char *a1) {
-    const u8 *v3;
-    u32 v1;
-    u32 v2;
-    u32 v7;
-    const u8 *v4;
-    const u8 *v5;
-    u32 v6;
+char *strstr(const char *haystack, const char *needle) {
+    const u8 *cursor;
+    u32 needleFirst;
+    u32 haystackChar;
+    u32 scanChar;
+    const u8 *haystackScan;
+    const u8 *needleScan;
+    u32 needleChar;
 
-    if (a1 == 0 || (v1 = *(const u8 *) a1) == 0) {
-        return (char *) a0;
+    if (needle == 0 || (needleFirst = *(const u8 *) needle) == 0) {
+        return (char *) haystack;
     }
-    v3 = (const u8 *) a0 + 1;
-    v2 = *(const u8 *) a0;
-    for (; v2 != 0; v2 = *v3++) {
-        if (v2 == v1) {
-            v4 = v3;
-            v5 = (const u8 *) a1 + 1;
+    cursor = (const u8 *) haystack + 1;
+    haystackChar = *(const u8 *) haystack;
+    for (; haystackChar != 0; haystackChar = *cursor++) {
+        if (haystackChar == needleFirst) {
+            haystackScan = cursor;
+            needleScan = (const u8 *) needle + 1;
             do {
-                v6 = *v5++;
-                v7 = *v4++;
-            } while (v7 == v6 && v7 != 0);
-            if (v6 == 0) {
-                return (char *) (v3 - 1);
+                needleChar = *needleScan++;
+                scanChar = *haystackScan++;
+            } while (scanChar == needleChar && scanChar != 0);
+            if (needleChar == 0) {
+                return (char *) (cursor - 1);
             }
         }
     }

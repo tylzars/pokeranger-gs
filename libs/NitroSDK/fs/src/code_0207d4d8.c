@@ -24,16 +24,16 @@ BOOL FS_OpenFileFast(FSFile *file, FSFileID fileID) {
 BOOL FS_OpenFile(FSFile *file, const char *path) {
     FSFileID fileID;
 
-    if (FS_ConvertPathToFileID(&fileID, path) != 0) {
-        if (FS_OpenFileFast(file, fileID) != 0) {
-            return 1;
+    if (FS_ConvertPathToFileID(&fileID, path) != FALSE) {
+        if (FS_OpenFileFast(file, fileID) != FALSE) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 u32 FS_CloseFile(FSFile *file) {
-    if (FSi_SendCommand(file, 8) == 0) {
+    if (FSi_SendCommand(file, 8) == FALSE) {
         return 0;
     }
     file->mArc = 0;

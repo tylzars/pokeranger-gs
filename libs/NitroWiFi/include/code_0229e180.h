@@ -11,7 +11,7 @@
 extern "C" {
 #endif
 
-u8 *SOCLi_InitCommandPipe(u8 *messages, SOCLiSocketCommandPipe *pipe, SOCLSocketCommandPipeParam *param);
+u8 *SOCLi_InitCommandPipe(OSMessage *messages, SOCLiSocketCommandPipe *pipe, SOCLSocketCommandPipeParam *param);
 
 #ifdef __cplusplus
 }

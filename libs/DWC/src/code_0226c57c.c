@@ -14,11 +14,11 @@ BOOL DWC_AC_Destroy(void) {
     phase = DWCi_AC_GetPhase();
     if (phase == 0 || phase == AC_PHASE_END) {
         DWCi_AC_FreeAll();
-        return 1;
+        return TRUE;
     }
     DWCi_AC_CloseNetwork(&phase);
     DWCi_AC_SetPhase(phase);
-    return 0;
+    return FALSE;
 }
 
 void *DWCi_AC_GetMemPtr(u32 name);

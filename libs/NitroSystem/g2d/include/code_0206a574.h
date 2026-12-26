@@ -36,7 +36,7 @@ static inline BOOL ApplyCurrentAnimResult__inline(const struct NNSG2dCellAnimati
 extern "C" {
 #endif
 
-void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *a0);
+void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *ctrl);
 void ApplyCurrentAnimResult_(struct NNSG2dCellAnimation *a0);
 void NNS_G2dInitCellAnimation(struct NNSG2dCellAnimation *a0, NNSG2dAnimSequenceData *a1, NNSG2dCellDataBank *a2);
 

@@ -1,31 +1,31 @@
 #include "code_0208d04c.h"
 
-s32 CompareStrings(const char *a0, const char *a1) {
-    const char *v3;
-    const char *v4;
-    v3 = a0;
-    v4 = a1;
+s32 CompareStrings(const char *first, const char *second) {
+    const char *firstCursor;
+    const char *secondCursor;
+    firstCursor = first;
+    secondCursor = second;
 
-    while (*v3 == *v4 && *v3 != 0) {
-        v3++;
-        v4++;
+    while (*firstCursor == *secondCursor && *firstCursor != 0) {
+        firstCursor++;
+        secondCursor++;
     }
-    return *v3 - *v4;
+    return *firstCursor - *secondCursor;
 }
 
-s32 CompareMemoryBytes(const void *a0, const void *a1, s32 a2) {
-    const u8 *v4 = a0;
-    const u8 *v5 = a1;
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 CompareMemoryBytes(const void *first, const void *second, s32 size) {
+    const u8 *firstBytes = first;
+    const u8 *secondBytes = second;
+    s32 i;
+    s32 firstByte;
+    s32 secondByte;
 
-    if (a2 != 0) {
-        for (v1 = 0; v1 < a2; v1++) {
-            v2 = v4[v1];
-            v3 = v5[v1];
-            if (v2 != v3) {
-                return v2 - v3;
+    if (size != 0) {
+        for (i = 0; i < size; i++) {
+            firstByte = firstBytes[i];
+            secondByte = secondBytes[i];
+            if (firstByte != secondByte) {
+                return firstByte - secondByte;
             }
         }
     }

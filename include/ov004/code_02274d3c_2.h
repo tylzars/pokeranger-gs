@@ -43,7 +43,7 @@ extern u8 data_ov004_022ef434[];
 
 u16 Callback_NVRAM(u32 tag, u32 data, u32 err);
 
-u8 *DWCi_BACKUPlConvWifiInfo(const DWCWiFiInfo *a0);
+u8 *DWCi_BACKUPlConvWifiInfo(const DWCWiFiInfo *info);
 u8 *GetPackedWiFiInfo(void);
 s32 DWC_BM_Init(void *a0);
 s32 checkAp(struct ApPage *a0);

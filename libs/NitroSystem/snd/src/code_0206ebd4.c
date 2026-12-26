@@ -4,7 +4,7 @@
 
 void DC_StoreRange(const void *addr, u32 size);
 
-void *NNSi_SndArcLoadFile(u32 fileId, NNSSndHeapDisposeCallback callback, void *data1, u32 data2, NNSSndHeap *heap) {
+void *NNSi_SndArcLoadFile(u32 fileId, Unk0205f320Cb callback, void *data1, u32 data2, NNSSndHeap *heap) {
     u32 size;
     u8 *buffer;
 

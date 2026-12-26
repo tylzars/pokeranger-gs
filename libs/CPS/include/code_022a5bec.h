@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 ComputeParsedItemCheckFlags(HttpsState *a0);
+s32 ComputeParsedItemCheckFlags(HttpsState *httpsState);
 
 #ifdef __cplusplus
 }

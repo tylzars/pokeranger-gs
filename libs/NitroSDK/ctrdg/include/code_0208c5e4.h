@@ -61,7 +61,7 @@ void CTRDGi_InitModuleInfo(void);
 extern "C" {
 #endif
 
-void ReceiveCtrdgPxiReply(void);
+void ReceiveCtrdgPxiReply(int tag, u32 data, BOOL err);
 
 #ifdef __cplusplus
 }

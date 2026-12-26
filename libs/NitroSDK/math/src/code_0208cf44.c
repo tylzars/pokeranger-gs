@@ -1,16 +1,16 @@
 #include "code_0208cf44.h"
 
-s32 CopyString(void *a0, const void *a1) {
-    u8 *v1;
-    u8 *v2;
-    s8 *v3;
-    v2 = a0;
-    v3 = (s8 *) a1;
+s32 CopyString(void *dst, const void *src) {
+    u8 *result;
+    u8 *dstCursor;
+    s8 *srcCursor;
+    dstCursor = dst;
+    srcCursor = (s8 *) src;
 
-    v1 = v2;
-    while (*v3 != 0) {
-        *v2++ = *v3++;
+    result = dstCursor;
+    while (*srcCursor != 0) {
+        *dstCursor++ = *srcCursor++;
     }
-    *v2 = 0;
-    return (s32) (v1);
+    *dstCursor = 0;
+    return (s32) (result);
 }

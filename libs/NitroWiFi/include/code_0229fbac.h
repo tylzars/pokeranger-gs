@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 SOCLi_GetReadBufferOccpiedSize(SOCLSocket *a0);
+s32 SOCLi_GetReadBufferOccpiedSize(SOCLSocket *socket);
 
 #ifdef __cplusplus
 }

@@ -10,17 +10,17 @@ extern "C" {
 
 extern u32 GXi_DmaId;
 
-void GXS_LoadBG2Scr(void *a0, s32 a1, u32 a2);
-void GX_LoadBG3Scr(const void *a0, u32 a1, u32 a2);
-void GXS_LoadBG3Scr(void *a0, s32 a1, u32 a2);
-void GX_LoadBG0Char(void *a0, s32 a1, u32 a2);
-void GXS_LoadBG0Char(void *a0, s32 a1, u32 a2);
-void GX_LoadBG1Char(void *a0, s32 a1, u32 a2);
-void GXS_LoadBG1Char(const void *a0, u32 a1, u32 a2);
-void GX_LoadBG2Char(const void *a0, u32 a1, u32 a2);
-void GXS_LoadBG2Char(void *a0, s32 a1, u32 a2);
-void GX_LoadBG3Char(void *a0, s32 a1, u32 a2);
-void GXS_LoadBG3Char(void *a0, s32 a1, u32 a2);
+void GXS_LoadBG2Scr(const void *src, u32 offset, u32 size);
+void GX_LoadBG3Scr(const void *src, u32 offset, u32 size);
+void GXS_LoadBG3Scr(const void *src, u32 offset, u32 size);
+void GX_LoadBG0Char(const void *src, u32 offset, u32 size);
+void GXS_LoadBG0Char(const void *src, u32 offset, u32 size);
+void GX_LoadBG1Char(const void *src, u32 offset, u32 size);
+void GXS_LoadBG1Char(const void *src, u32 offset, u32 size);
+void GX_LoadBG2Char(const void *src, u32 offset, u32 size);
+void GXS_LoadBG2Char(const void *src, u32 offset, u32 size);
+void GX_LoadBG3Char(const void *src, u32 offset, u32 size);
+void GXS_LoadBG3Char(const void *src, u32 offset, u32 size);
 
 #ifdef __cplusplus
 }

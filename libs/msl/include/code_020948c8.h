@@ -32,7 +32,7 @@ extern "C" {
 
 struct CatchRecord *FindActiveCatch(ThrowState *a0, UnwindInfo *a1);
 s32 IsTypeListed(u8 *a0, struct ExceptionSpec *a1);
-void EnterUnexpectedBlock(ThrowState *a0, UnwindInfo *a1, struct ExceptionSpec *a2, u8 *a3);
+void EnterUnexpectedBlock(ThrowState *state, UnwindInfo *info, ExceptionSpec *spec, u8 *action);
 u8 *FindMatchingCatch(ThrowState *a0, UnwindInfo *a1, u32 *a2);
 
 #ifdef __cplusplus

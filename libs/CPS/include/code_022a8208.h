@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void CPSi_md5_block(CPSMd5Ctx *a0, const u8 *a1);
+void CPSi_md5_block(CPSMd5Ctx *context, const u8 *block);
 
 #ifdef __cplusplus
 }

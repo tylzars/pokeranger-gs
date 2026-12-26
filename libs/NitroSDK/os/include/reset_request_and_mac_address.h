@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void SendPxiWordUntilResultZero(u32 command);
+void SendPxiWordUntilResultZero(s32 command);
 
 #ifdef __cplusplus
 }

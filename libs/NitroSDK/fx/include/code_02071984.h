@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void MTX_Concat44(const MtxFx44 *a0, const MtxFx44 *a1, MtxFx44 *a2);
+void MTX_Concat44(const MtxFx44 *lhs, const MtxFx44 *rhs, MtxFx44 *product);
 
 #ifdef __cplusplus
 }

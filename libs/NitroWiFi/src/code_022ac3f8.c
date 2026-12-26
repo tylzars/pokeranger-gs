@@ -9,7 +9,7 @@ BOOL WCM_CompareBssID(const u8 *bssidLeft, const u8 *bssidRight);
 WCMApList *WcmGetOldestApList(void) {
     WCMWork *work;
 
-    work = (WCMWork *) WCMi_GetSystemWork();
+    work = WCMi_GetSystemWork();
     if (work->mPbdBuffer != NULL && work->mNbdBuffer > 0xc) {
         return work->mPbdBuffer->mHead;
     }
@@ -21,7 +21,7 @@ WCMApList *WcmSearchApList(const u8 *bssid) {
     WCMApListHeader *aplistHeader;
     WCMApList *apNode;
 
-    work = (WCMWork *) WCMi_GetSystemWork();
+    work = WCMi_GetSystemWork();
     aplistHeader = work->mPbdBuffer;
     apNode = NULL;
     if (bssid == NULL) {
@@ -29,7 +29,7 @@ WCMApList *WcmSearchApList(const u8 *bssid) {
     }
     if (aplistHeader != NULL && work->mNbdBuffer > 0xc) {
         for (apNode = aplistHeader->mHead; apNode != NULL; apNode = apNode->mNext) {
-            if (WCM_CompareBssID(apNode->mData + 4, bssid) != 0) {
+            if (WCM_CompareBssID(apNode->mData + 4, bssid) != FALSE) {
                 break;
             }
         }
@@ -42,7 +42,7 @@ WCMApList *WcmSearchIndexedApList(u32 index) {
     WCMApListHeader *aplistHeader;
     WCMApList *apNode;
 
-    work = (WCMWork *) WCMi_GetSystemWork();
+    work = WCMi_GetSystemWork();
     aplistHeader = work->mPbdBuffer;
     apNode = NULL;
     if (aplistHeader != NULL && work->mNbdBuffer > 0xc) {
@@ -60,7 +60,7 @@ void WcmAppendApList(WCMApList *aplist) {
     WCMApListHeader *aplistHeader;
     WCMApList *entry;
 
-    work = (WCMWork *) WCMi_GetSystemWork();
+    work = WCMi_GetSystemWork();
     aplistHeader = work->mPbdBuffer;
     if (aplist != NULL && aplistHeader != NULL && work->mNbdBuffer > 0xc) {
         for (entry = aplistHeader->mHead; entry != NULL; entry = entry->mNext) {

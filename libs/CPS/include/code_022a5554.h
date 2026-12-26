@@ -16,7 +16,7 @@ extern u8 data_ov004_022b30a0[12];
 extern u8 data_ov004_022b30ac[12];
 extern const u8 *data_ov004_022b3074[6];
 
-BOOL ParseTaggedItem(HttpsState *a0, u8 **a1, s32 a2, s32 a3, s32 a4);
+BOOL ParseTaggedItem(HttpsState *httpsState, u8 **position, s32 depth, s32 index, s32 mode);
 
 #ifdef __cplusplus
 }

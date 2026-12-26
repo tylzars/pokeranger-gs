@@ -27,7 +27,7 @@ u8 *WCM_GetApMacAddress(void) {
     WCMWork *work;
     u32 savedInterrupts;
 
-    work = (WCMWork *) WCMi_GetSystemWork();
+    work = WCMi_GetSystemWork();
     savedInterrupts = OS_DisableInterrupts();
     if (work != NULL && work->mPhase == WIFI_LINK_PHASE_CONNECTED && work->mResetting == 0) {
         mac = work->mBssDesc.mBssid;
@@ -42,7 +42,7 @@ u8 *WCM_GetApEssid(u16 *length) {
     WCMWork *work;
     u32 savedInterrupts;
 
-    work = (WCMWork *) WCMi_GetSystemWork();
+    work = WCMi_GetSystemWork();
     savedInterrupts = OS_DisableInterrupts();
     if (work != NULL && work->mPhase == WIFI_LINK_PHASE_CONNECTED && work->mResetting == 0) {
         ssidBytes = work->mBssDesc.mSsid;

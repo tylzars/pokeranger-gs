@@ -16,18 +16,18 @@ s32 func_ov004_022ab17c(s32 a0, s32 a1);
 s32 func_ov004_022ab1a8(s32 a0);
 s32 WM_Finish(void);
 
-void WcmWmcbCommon(WirelessMessage *a0) {
-    s32 v1;
-    WCMWork *v2;
-    WCMWork *v3;
-    s32 v4;
+void WcmWmcbCommon(WirelessMessage *callback) {
+    s32 result;
+    WCMWork *work;
+    WCMWork *connectWork;
+    s32 option;
 
-    v1 = 0x14;
-    switch (a0->mResultCode) {
+    result = 0x14;
+    switch (callback->mResultCode) {
         case 0:
-            switch (a0->mCommand) {
+            switch (callback->mCommand) {
                 case 3:
-                    v1 = WM_PowerOn((WirelessMessageCallback) WcmWmcbCommon);
+                    result = WM_PowerOn((WirelessMessageCallback) WcmWmcbCommon);
                     break;
                 case 4:
                     switch (WM_Finish()) {
@@ -47,30 +47,31 @@ void WcmWmcbCommon(WirelessMessage *a0) {
                     WcmNotify(0, 0, 0, 0x673);
                     return;
                 case 6:
-                    v1 = WM_Disable((WirelessMessageCallback) WcmWmcbCommon);
+                    result = WM_Disable((WirelessMessageCallback) WcmWmcbCommon);
                     break;
                 case 0x1d:
-                    v1 = WM_SetBeaconIndication((WirelessMessageCallback) WcmWmcbCommon, 0);
+                    result = WM_SetBeaconIndication((WirelessMessageCallback) WcmWmcbCommon, 0);
                     break;
                 case 0x19:
-                    v2 = gWcmWork;
-                    v1 = WM_SetWEPKeyEx((WirelessMessageCallback) WcmWmcbCommon, v2->mWepMode, v2->mWepKeyId,
-                                        v2->mWepKey);
+                    work = gWcmWork;
+                    result = WM_SetWEPKeyEx((WirelessMessageCallback) WcmWmcbCommon, work->mWepMode, work->mWepKeyId,
+                                            work->mWepKey);
                     break;
                 case 0x27:
-                    v3 = gWcmWork;
-                    v4 = v3->mOption;
+                    connectWork = gWcmWork;
+                    option = connectWork->mOption;
                     {
-                        u16 v5 = (v4 & 0xc0000) == 0xc0000 ? 1 : 0;
-                        BOOL v6 = (v4 & 0x30000) == 0x30000 ? 0 : 1;
-                        v1 = WM_StartConnectEx(WcmWmcbConnect, &v3->mBssDesc.mLength, 0, v6, v5);
+                        u16 authMode = (option & 0xc0000) == 0xc0000 ? 1 : 0;
+                        BOOL powerSave = (option & 0x30000) == 0x30000 ? 0 : 1;
+                        result =
+                            WM_StartConnectEx(WcmWmcbConnect, &connectWork->mBssDesc.mLength, 0, powerSave, authMode);
                     }
                     break;
             }
-            if (v1 == 2) {
+            if (result == 2) {
                 return;
             }
-            if (v1 != 3 && v1 == 8) {
+            if (result != 3 && result == 8) {
                 WcmSetPhase(0xc);
                 WcmNotify(1, gWcmWork->mNotifyId == 5 ? &gWcmWork->mBssDesc : 0, 0, 0x6af);
                 return;
@@ -92,63 +93,64 @@ void WcmWmcbCommon(WirelessMessage *a0) {
     WcmNotify(7, gWcmWork->mNotifyId == 5 ? &gWcmWork->mBssDesc : 0, 0, 0x6e8);
 }
 
-void WcmWmcbScanEx(WMStartScanExCallback *a0) {
-    s32 v1;
-    s32 v2;
-    WCMWork *v3;
-    s32 v4;
-    WCMWork *v5;
-    s32 v6;
-    s32 v7;
-    u32 v8;
-    u32 v9;
-    WCMWork *v10;
-    WCMWork *v11;
+void WcmWmcbScanEx(WMStartScanExCallback *callback) {
+    s32 errcode;
+    s32 result;
+    WCMWork *work;
+    s32 phase;
+    WCMWork *scanWork;
+    s32 index;
+    s32 option;
+    u32 channelCount;
+    u32 scanCount;
+    WCMWork *rescanWork;
+    WCMWork *countWork;
 
-    v1 = a0->mErrcode;
-    v2 = 0x14;
-    switch (v1) {
+    errcode = callback->mErrcode;
+    result = 0x14;
+    switch (errcode) {
         case 0:
             if (gWcmWork->mPhase == 5) {
                 WcmSetPhase(6);
                 WcmNotify(0, 0, 0, 0x704);
             }
-            v3 = gWcmWork;
-            v4 = v3->mPhase;
-            switch (v4) {
+            work = gWcmWork;
+            phase = work->mPhase;
+            switch (phase) {
                 case 6:
-                    v3->mNotifyId = 7;
-                    if (a0->mState == 5) {
-                        v5 = gWcmWork;
-                        DC_InvalidateRange(v5->mScanExParam.mScanBuf, v5->mScanExParam.mScanBufSize);
-                        for (v6 = 0; v6 < a0->mBssDescCount; v6++) {
-                            WCMi_EntryApList(a0->mBssDesc[v6], a0->mLinkLevel[v6]);
-                            WcmNotifyEx(7, 0, a0->mBssDesc[v6], (u32) a0, 0x71a);
+                    work->mNotifyId = 7;
+                    if (callback->mState == 5) {
+                        scanWork = gWcmWork;
+                        DC_InvalidateRange(scanWork->mScanExParam.mScanBuf, scanWork->mScanExParam.mScanBufSize);
+                        for (index = 0; index < callback->mBssDescCount; index++) {
+                            WCMi_EntryApList(callback->mBssDesc[index], callback->mLinkLevel[index]);
+                            WcmNotifyEx(7, 0, callback->mBssDesc[index], (u32) callback, 0x71a);
                         }
                     }
-                    v7 = gWcmWork->mOption;
-                    if ((v7 & 0xc00000) == 0xc00000 && (v8 = func_ov004_022ab17c(v7 & 0x3ffe, v7)) != 0) {
-                        v9 = gWcmWork->mScanCount;
-                        if (v9 % v8 == 0) {
-                            WcmNotifyEx(8, 0, (void *) v9, 0, 0x728);
+                    option = gWcmWork->mOption;
+                    if ((option & 0xc00000) == 0xc00000 &&
+                        (channelCount = func_ov004_022ab17c(option & 0x3ffe, option)) != 0) {
+                        scanCount = gWcmWork->mScanCount;
+                        if (scanCount % channelCount == 0) {
+                            WcmNotifyEx(8, 0, (void *) scanCount, 0, 0x728);
                         }
                     }
                     gWcmWork->mScanExParam.mChannelList =
-                        1 << WcmGetNextScanChannel(0x20 - func_ov004_022ab1a8(a0->mChannelList)) >> 1;
-                    v10 = gWcmWork;
-                    DC_InvalidateRange(v10->mScanExParam.mScanBuf, v10->mScanExParam.mScanBufSize);
-                    v11 = gWcmWork;
-                    v11->mScanCount = v11->mScanCount + 1;
-                    v2 = WM_StartScanEx((WirelessMessageCallback) WcmWmcbScanEx, &gWcmWork->mScanExParam);
+                        1 << WcmGetNextScanChannel(0x20 - func_ov004_022ab1a8(callback->mChannelList)) >> 1;
+                    rescanWork = gWcmWork;
+                    DC_InvalidateRange(rescanWork->mScanExParam.mScanBuf, rescanWork->mScanExParam.mScanBufSize);
+                    countWork = gWcmWork;
+                    countWork->mScanCount = countWork->mScanCount + 1;
+                    result = WM_StartScanEx((WirelessMessageCallback) WcmWmcbScanEx, &gWcmWork->mScanExParam);
                     break;
                 case 7:
-                    v2 = WM_EndScan((WirelessMessageCallback) WcmWmcbEndScan);
+                    result = WM_EndScan((WirelessMessageCallback) WcmWmcbEndScan);
                     break;
                 case 0xd:
                     WcmWmReset();
                     return;
             }
-            switch (v2) {
+            switch (result) {
                 case 2:
                     return;
                 case 8:
@@ -174,11 +176,11 @@ void WcmWmcbScanEx(WMStartScanExCallback *a0) {
     WcmNotify(7, 0, 0, 0x76d);
 }
 
-void WcmWmcbEndScan(WirelessMessage *a0) {
-    s32 v1;
+void WcmWmcbEndScan(WirelessMessage *callback) {
+    s32 resultCode;
 
-    v1 = a0->mResultCode;
-    switch (v1) {
+    resultCode = callback->mResultCode;
+    switch (resultCode) {
         case 0:
             WcmSetPhase(3);
             WcmNotify(0, 0, 0, 0x783);
@@ -196,32 +198,32 @@ void WcmWmcbEndScan(WirelessMessage *a0) {
     WcmNotify(7, 0, 0, 0x793);
 }
 
-void WcmWmcbConnect(WirelessMessage *a0) {
-    s32 v1;
-    s32 v2;
-    WCMWork *v3;
-    u32 v4;
-    s32 v5;
-    WCMWork *v6;
-    s32 v7;
+void WcmWmcbConnect(WirelessMessage *callback) {
+    s32 resultCode;
+    s32 replyState;
+    WCMWork *work;
+    u32 authId;
+    s32 result;
+    WCMWork *phaseWork;
+    s32 phaseOffset;
 
-    v1 = a0->mResultCode;
-    switch (v1) {
+    resultCode = callback->mResultCode;
+    switch (resultCode) {
         case 0:
-            v2 = a0->mReplyState;
-            switch (v2) {
+            replyState = callback->mReplyState;
+            switch (replyState) {
                 case 8:
                 case 9:
-                    v6 = gWcmWork;
-                    v7 = v6->mPhase - 8;
-                    switch (v7) {
+                    phaseWork = gWcmWork;
+                    phaseOffset = phaseWork->mPhase - 8;
+                    switch (phaseOffset) {
                         case 2:
-                            v6->mAuthId = 0;
+                            phaseWork->mAuthId = 0;
                         case 0:
                             WcmSetPhase(0xc);
                             return;
                         case 1:
-                            v6->mAuthId = 0;
+                            phaseWork->mAuthId = 0;
                             gWcmWork->mNotifyId = 6;
                         case 4:
                             WcmWmReset();
@@ -231,17 +233,17 @@ void WcmWmcbConnect(WirelessMessage *a0) {
                 case 6:
                     break;
                 case 7:
-                    v3 = gWcmWork;
-                    if (v3->mPhase == 0xc) {
+                    work = gWcmWork;
+                    if (work->mPhase == 0xc) {
                         WcmSetPhase(8);
                         WcmWmReset();
                         return;
                     }
-                    v4 = a0->mOwnAid;
-                    if (v4 >= 1 && v4 <= 0x7d7) {
-                        v3->mAuthId = v4;
-                        v5 = WM_StartDCF(WcmWmcbStartDCF, gWcmWork->mRecvBuf, 0x620);
-                        switch (v5) {
+                    authId = callback->mOwnAid;
+                    if (authId >= 1 && authId <= 0x7d7) {
+                        work->mAuthId = authId;
+                        result = WM_StartDCF(WcmWmcbStartDCF, gWcmWork->mRecvBuf, 0x620);
+                        switch (result) {
                             case 2:
                                 return;
                             case 8:
@@ -261,12 +263,12 @@ void WcmWmcbConnect(WirelessMessage *a0) {
                     break;
                 default:
                     WcmSetPhase(0xb);
-                    WcmNotify(7, &gWcmWork->mBssDesc, a0->mReplyState, 0x804);
+                    WcmNotify(7, &gWcmWork->mBssDesc, callback->mReplyState, 0x804);
                     return;
             }
             break;
         case 1:
-            gWcmWork->mWlStatusOnConnectFail = a0->mUnk_08_h[3];
+            gWcmWork->mWlStatusOnConnectFail = callback->mUnk_08_h[3];
         case 6:
         case 0xb:
         case 0xc:
@@ -288,20 +290,20 @@ void WcmWmcbConnect(WirelessMessage *a0) {
     }
 }
 
-void WcmWmcbDisconnect(WirelessMessage *a0) {
-    s32 v1;
-    WCMWork *v2;
+void WcmWmcbDisconnect(WirelessMessage *callback) {
+    s32 resultCode;
+    WCMWork *work;
 
-    v1 = a0->mResultCode;
-    switch (v1) {
+    resultCode = callback->mResultCode;
+    switch (resultCode) {
         case 0:
-            v2 = gWcmWork;
-            if (v2->mPhase == 0xc) {
+            work = gWcmWork;
+            if (work->mPhase == 0xc) {
                 WcmSetPhase(0xa);
                 WcmWmReset();
                 return;
             }
-            v2->mAuthId = 0;
+            work->mAuthId = 0;
             WcmSetPhase(3);
             WcmNotify(0, &gWcmWork->mBssDesc, 0, 0x83d);
             return;
@@ -359,20 +361,20 @@ void WcmWmcbStartDCF(WirelessMessage *a0) {
     }
 }
 
-void WcmWmcbEndDCF(WirelessMessage *a0) {
-    s32 v1;
-    s32 v2;
+void WcmWmcbEndDCF(WirelessMessage *callback) {
+    s32 resultCode;
+    s32 result;
 
-    v1 = a0->mResultCode;
-    switch (v1) {
+    resultCode = callback->mResultCode;
+    switch (resultCode) {
         case 0:
             if (gWcmWork->mPhase == 0xc) {
                 WcmSetPhase(0xa);
                 WcmWmReset();
                 return;
             }
-            v2 = WM_Disconnect(WcmWmcbDisconnect, 0);
-            switch (v2) {
+            result = WM_Disconnect(WcmWmcbDisconnect, 0);
+            switch (result) {
                 case 2:
                     return;
                 case 8:
@@ -402,25 +404,25 @@ void WcmWmcbEndDCF(WirelessMessage *a0) {
     }
 }
 
-void WcmWmcbReset(WirelessMessage *a0) {
-    s32 v10;
-    s32 v4;
-    s32 v13;
-    s32 v8;
-    WCMWork *v9;
-    s32 v5;
-    WCMWork *v3;
-    WCMWork *v6;
-    u16 v12;
-    s32 v2;
-    s32 v14;
+void WcmWmcbReset(WirelessMessage *callback) {
+    s32 option;
+    s32 phase;
+    s32 result;
+    s32 powerSave;
+    WCMWork *connectWork;
+    s32 failStatus;
+    WCMWork *work;
+    WCMWork *rateWork;
+    u16 authMode;
+    s32 authModeValue;
+    s32 powerOffResult;
 
-    if (a0->mResultCode == 0) {
+    if (callback->mResultCode == 0) {
         gWcmWork->mResetting = 0;
         gWcmWork->mAuthId = 0;
-        v3 = gWcmWork;
-        v4 = v3->mPhase;
-        switch (v4) {
+        work = gWcmWork;
+        phase = work->mPhase;
+        switch (phase) {
             case 5:
             case 6:
                 WcmSetPhase(3);
@@ -431,36 +433,37 @@ void WcmWmcbReset(WirelessMessage *a0) {
                 WcmNotify(0, 0, 0, 0x8fb);
                 return;
             case 8:
-                v5 = v3->mWlStatusOnConnectFail;
-                v3->mWlStatusOnConnectFail = 0;
-                if (v5 == 0x12) {
-                    v6 = gWcmWork;
-                    if ((v6->mBssDesc.mRateSet.mSupport & 0x24) != 0x24) {
-                        v6->mBssDesc.mRateSet.mSupport |= 0x24;
-                        v9 = gWcmWork;
-                        v10 = v9->mOption;
-                        v2 = 0;
-                        if ((v10 & 0xc0000) == 0xc0000) {
-                            v2 = 1;
+                failStatus = work->mWlStatusOnConnectFail;
+                work->mWlStatusOnConnectFail = 0;
+                if (failStatus == 0x12) {
+                    rateWork = gWcmWork;
+                    if ((rateWork->mBssDesc.mRateSet.mSupport & 0x24) != 0x24) {
+                        rateWork->mBssDesc.mRateSet.mSupport |= 0x24;
+                        connectWork = gWcmWork;
+                        option = connectWork->mOption;
+                        authModeValue = 0;
+                        if ((option & 0xc0000) == 0xc0000) {
+                            authModeValue = 1;
                         }
-                        v12 = v2;
-                        v8 = (v10 & 0x30000) != 0x30000;
-                        v13 = WM_StartConnectEx(WcmWmcbConnect, &v9->mBssDesc.mLength, 0, v8, v12);
-                        if (v13 == 2) {
+                        authMode = authModeValue;
+                        powerSave = (option & 0x30000) != 0x30000;
+                        result =
+                            WM_StartConnectEx(WcmWmcbConnect, &connectWork->mBssDesc.mLength, 0, powerSave, authMode);
+                        if (result == 2) {
                             return;
                         }
-                        if (v13 != 3 && v13 == 8) {
+                        if (result != 3 && result == 8) {
                             WcmSetPhase(0xc);
-                            WcmNotify(1, &gWcmWork->mBssDesc, v5, 0x91c);
+                            WcmNotify(1, &gWcmWork->mBssDesc, failStatus, 0x91c);
                             return;
                         }
                         WcmSetPhase(0xb);
-                        WcmNotify(7, &gWcmWork->mBssDesc, v5, 0x925);
+                        WcmNotify(7, &gWcmWork->mBssDesc, failStatus, 0x925);
                         return;
                     }
                 }
                 WcmSetPhase(3);
-                WcmNotify(1, &gWcmWork->mBssDesc, v5, 0x92d);
+                WcmNotify(1, &gWcmWork->mBssDesc, failStatus, 0x92d);
                 return;
             case 9:
             case 0xc:
@@ -472,11 +475,11 @@ void WcmWmcbReset(WirelessMessage *a0) {
                 WcmNotify(0, &gWcmWork->mBssDesc, 0, 0x93c);
                 return;
             case 0xd:
-                v14 = WM_PowerOff((WirelessMessageCallback) WcmWmcbCommon);
-                if (v14 == 2) {
+                powerOffResult = WM_PowerOff((WirelessMessageCallback) WcmWmcbCommon);
+                if (powerOffResult == 2) {
                     return;
                 }
-                if (v14 != 3 && v14 == 8) {
+                if (powerOffResult != 3 && powerOffResult == 8) {
                     WcmSetPhase(0xc);
                     WcmNotify(1, 0, 0, 0x94a);
                     return;

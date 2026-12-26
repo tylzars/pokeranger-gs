@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-s32 RunSetupBySendingOfferRecord(CPSSoc *a0);
-s32 CPSi_SslConnect(CPSSoc *a0);
+s32 RunSetupBySendingOfferRecord(CPSSoc *connection);
+s32 CPSi_SslConnect(CPSSoc *connection);
 
 #ifdef __cplusplus
 }

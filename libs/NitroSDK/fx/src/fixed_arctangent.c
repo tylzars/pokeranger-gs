@@ -11,37 +11,39 @@ const s16 FX_AtanIdxTable_[128 + 1] = {
     7589, 7635, 7679, 7724, 7768, 7812, 7856, 7899, 7942, 7984, 8026, 8068, 8110, 8151, 8192};
 s32 FX_Div(s32 numer, s32 denom);
 
-u16 FX_Atan2Idx(s32 y, s32 x) {
-    s32 c;
-    s32 d;
-    s32 e;
-    s32 f;
+u16 FX_Atan2Idx(fx32 y, fx32 x) {
+    s32 small;
+    s32 large;
+    s32 base;
+    s32 add;
 
     if (y > 0) {
         if (x > 0) {
             if (x > y) {
-                c = y;
-                d = 0;
-                e = 1;
+                small = y;
+                large = x;
+                base = 0;
+                add = 1;
             } else if (x < y) {
-                c = x;
-                x = y;
-                d = 0x4000;
-                e = 0;
+                small = x;
+                large = y;
+                base = 0x4000;
+                add = 0;
             } else {
                 return 0x2000;
             }
         } else if (x < 0) {
             x = -x;
             if (x < y) {
-                c = x;
-                x = y;
-                d = 0x4000;
-                e = 1;
+                small = x;
+                large = y;
+                base = 0x4000;
+                add = 1;
             } else if (x > y) {
-                c = y;
-                d = 0x8000;
-                e = 0;
+                small = y;
+                large = x;
+                base = 0x8000;
+                add = 0;
             } else {
                 return 0x6000;
             }
@@ -49,31 +51,33 @@ u16 FX_Atan2Idx(s32 y, s32 x) {
             return 0x4000;
         }
     } else if (y < 0) {
-        f = -y;
+        y = -y;
         if (x < 0) {
             x = -x;
-            if (x > f) {
-                d = -0x8000;
-                c = f;
-                e = 1;
-            } else if (x < f) {
-                c = x;
-                x = f;
-                d = -0x4000;
-                e = 0;
+            if (x > y) {
+                small = y;
+                large = x;
+                base = -0x8000;
+                add = 1;
+            } else if (x < y) {
+                small = x;
+                large = y;
+                base = -0x4000;
+                add = 0;
             } else {
                 return 0xa000;
             }
         } else if (x > 0) {
-            if (x < f) {
-                c = x;
-                x = f;
-                d = -0x4000;
-                e = 1;
-            } else if (x > f) {
-                d = 0;
-                c = f;
-                e = 0;
+            if (x < y) {
+                small = x;
+                large = y;
+                base = -0x4000;
+                add = 1;
+            } else if (x > y) {
+                base = 0;
+                small = y;
+                large = x;
+                add = base;
             } else {
                 return 0xe000;
             }
@@ -86,11 +90,11 @@ u16 FX_Atan2Idx(s32 y, s32 x) {
         }
         return 0x8000;
     }
-    if (x == 0) {
+    if (large == 0) {
         return 0;
     }
-    if (e != 0) {
-        return d + FX_AtanIdxTable_[FX_Div(c, x) >> 5];
+    if (add != 0) {
+        return base + FX_AtanIdxTable_[FX_Div(small, large) >> 5];
     }
-    return d - FX_AtanIdxTable_[FX_Div(c, x) >> 5];
+    return base - FX_AtanIdxTable_[FX_Div(small, large) >> 5];
 }

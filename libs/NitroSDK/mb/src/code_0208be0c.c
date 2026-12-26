@@ -6,72 +6,72 @@
 
 s32 MBi_IsTaskAvailable(void);
 
-void MBi_SetTask(WorkerTask *a0, void *a1, void *a2, s32 a3) {
-    WorkerQueue *v1;
-    u32 v2;
-    u32 v3;
-    s32 v4;
-    WorkerTask *v7;
-    WorkerTask *v8;
-    WorkerTask *v9;
+void MBi_SetTask(WorkerTask *task, void *run, void *done, s32 priority) {
+    WorkerQueue *workerQueue;
+    u32 taskPriority;
+    u32 threadPriority;
+    s32 savedInterrupts;
+    WorkerTask *previous;
+    WorkerTask *next;
+    WorkerTask *last;
 
-    v1 = mbi_task_work;
-    v2 = a3;
+    workerQueue = mbi_task_work;
+    taskPriority = priority;
     if (MBi_IsTaskAvailable() == 0) {
         return;
     }
-    if (a0->mInUse != 0) {
+    if (task->mInUse != 0) {
         return;
     }
-    if (v2 > 0x1f) {
-        v3 = OS_GetThreadPriority(&v1->mThread);
-        if (v2 == 0x20) {
-            if (v3 != 0) {
-                v2 = v3 - 1;
+    if (taskPriority > 0x1f) {
+        threadPriority = OS_GetThreadPriority(&workerQueue->mThread);
+        if (taskPriority == 0x20) {
+            if (threadPriority != 0) {
+                taskPriority = threadPriority - 1;
             } else {
-                v2 = 0;
+                taskPriority = 0;
             }
-        } else if (v2 == 0x21) {
-            if (v3 < 0x1f) {
-                v2 = v3 + 1;
+        } else if (taskPriority == 0x21) {
+            if (threadPriority < 0x1f) {
+                taskPriority = threadPriority + 1;
             } else {
-                v2 = 0x1f;
+                taskPriority = 0x1f;
             }
-        } else if (v2 == 0x22) {
-            v2 = v3;
+        } else if (taskPriority == 0x22) {
+            taskPriority = threadPriority;
         } else {
-            v2 = 0x1f;
+            taskPriority = 0x1f;
         }
     }
-    v4 = OS_DisableInterrupts();
-    a0->mInUse = 1;
-    a0->mPriority = v2;
-    a0->mRun = a1;
-    a0->mDone = a2;
-    if (!v1->mFirstTask) {
-        if (a0 == &v1->mStopTask) {
+    savedInterrupts = OS_DisableInterrupts();
+    task->mInUse = 1;
+    task->mPriority = taskPriority;
+    task->mRun = run;
+    task->mDone = done;
+    if (!workerQueue->mFirstTask) {
+        if (task == &workerQueue->mStopTask) {
             mbi_task_work = 0;
         }
-        v1->mFirstTask = a0;
-        OS_WakeupThreadDirect(&v1->mThread);
+        workerQueue->mFirstTask = task;
+        OS_WakeupThreadDirect(&workerQueue->mThread);
     } else {
-        v7 = v1->mFirstTask;
-        if (a0 == &v1->mStopTask) {
-            for (v9 = v7->mNext; v9; v9 = v9->mNext) {
-                v7 = v9;
+        previous = workerQueue->mFirstTask;
+        if (task == &workerQueue->mStopTask) {
+            for (last = previous->mNext; last; last = last->mNext) {
+                previous = last;
             }
-            v7->mNext = a0;
+            previous->mNext = task;
             mbi_task_work = 0;
-        } else if (v7->mPriority > v2) {
-            v1->mFirstTask = a0;
-            a0->mNext = v7;
+        } else if (previous->mPriority > taskPriority) {
+            workerQueue->mFirstTask = task;
+            task->mNext = previous;
         } else {
-            while ((v8 = v7->mNext) != 0 && v8->mPriority <= v2) {
-                v7 = v8;
+            while ((next = previous->mNext) != 0 && next->mPriority <= taskPriority) {
+                previous = next;
             }
-            a0->mNext = v8;
-            v7->mNext = a0;
+            task->mNext = next;
+            previous->mNext = task;
         }
     }
-    OS_RestoreInterrupts(v4);
+    OS_RestoreInterrupts(savedInterrupts);
 }

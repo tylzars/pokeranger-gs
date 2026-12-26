@@ -7,41 +7,42 @@ void IC_InvalidateAll(void);
 void InvalidateEntireDataCache(void);
 
 void ReadHeaderAndTwoRegionsFromCard(void) {
-    u32 romBase;
-    u32 firstSrc;
-    u32 firstDst;
-    u32 firstSize;
-    u32 secondSrc;
-    u32 secondDst;
-    u32 secondSize;
-    u32 enabled;
+    u32 romOffset;
+    u32 mainRomOffset;
+    u32 mainRamAddress;
+    u32 mainSize;
+    u32 subRomOffset;
+    u32 subRamAddress;
+    u32 subSize;
+    u32 savedInterrupts;
     u32 i;
-    romBase = SYSTEM_WORK_PTR->mUnk_02c;
-    if (romBase >= 0x8000) {
-        ReadCardBlocksToBuffer(romBase, 0x027ffe00, 0x160);
+
+    romOffset = SYSTEM_WORK_PTR->mUnk_02c;
+    if (romOffset >= 0x8000) {
+        ReadCardBlocksToBuffer(romOffset, 0x027ffe00, 0x160);
     }
-    firstSrc = SYSTEM_WORK_PTR->mRomHeader.mHead.mMainRomOffset;
-    firstDst = SYSTEM_WORK_PTR->mRomHeader.mHead.mMainRamAddress;
-    firstSize = SYSTEM_WORK_PTR->mRomHeader.mHead.mMainSize;
-    secondSrc = SYSTEM_WORK_PTR->mRomHeader.mHead.mSubRomOffset;
-    secondDst = SYSTEM_WORK_PTR->mRomHeader.mHead.mSubRamAddress;
-    secondSize = SYSTEM_WORK_PTR->mRomHeader.mHead.mSubSize;
-    enabled = OS_DisableInterrupts();
+    mainRomOffset = SYSTEM_WORK_PTR->mRomHeader.mHead.mMainRomOffset;
+    mainRamAddress = SYSTEM_WORK_PTR->mRomHeader.mHead.mMainRamAddress;
+    mainSize = SYSTEM_WORK_PTR->mRomHeader.mHead.mMainSize;
+    subRomOffset = SYSTEM_WORK_PTR->mRomHeader.mHead.mSubRomOffset;
+    subRamAddress = SYSTEM_WORK_PTR->mRomHeader.mHead.mSubRamAddress;
+    subSize = SYSTEM_WORK_PTR->mRomHeader.mHead.mSubSize;
+    savedInterrupts = OS_DisableInterrupts();
     DC_StoreAll();
     InvalidateEntireDataCache();
-    OS_RestoreInterrupts(enabled);
+    OS_RestoreInterrupts(savedInterrupts);
     IC_InvalidateAll();
     DC_WaitWriteBufferEmpty();
-    firstSrc += romBase;
-    secondSrc += romBase;
-    if (firstSrc < 0x8000) {
-        i = 0x8000 - firstSrc;
-        firstDst += i;
-        firstSize -= i;
-        firstSrc = 0x8000;
+    mainRomOffset += romOffset;
+    subRomOffset += romOffset;
+    if (mainRomOffset < 0x8000) {
+        i = 0x8000 - mainRomOffset;
+        mainRamAddress += i;
+        mainSize -= i;
+        mainRomOffset = 0x8000;
     }
-    ReadCardBlocksToBuffer(firstSrc, firstDst, firstSize);
-    ReadCardBlocksToBuffer(secondSrc, secondDst, secondSize);
+    ReadCardBlocksToBuffer(mainRomOffset, mainRamAddress, mainSize);
+    ReadCardBlocksToBuffer(subRomOffset, subRamAddress, subSize);
 }
 
 void ReadCardBlocksToBuffer(u32 src, u32 dst, s32 size) {

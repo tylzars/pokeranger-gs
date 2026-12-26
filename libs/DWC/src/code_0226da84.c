@@ -31,48 +31,48 @@ s32 DWCi_AC_CheckFreespot(s32 a0) {
     return 0;
 }
 
-u8 MakeAroundList(ACWORK *a0) {
-    u8 v1;
-    ACSL *v2;
+u8 MakeAroundList(ACWORK *work) {
+    u8 num;
+    ACSL *list;
 
-    v2 = a0->mSearchList;
-    v1 = MakeUserList(a0);
-    v2 += v1;
-    if (a0->mConnectType == AUTO_CONNECT_TYPE_ANY || a0->mConnectType == AUTO_CONNECT_TYPE_FREESPOT_SSID) {
-        MI_CpuCopy8(data_ov004_022acb38, v2->mSsid, 8);
-        v2->mSsidLength = 8;
-        v2->mApType = AUTO_CONNECT_AP_TYPE_FREESPOT_SSID;
-        v1++;
+    list = work->mSearchList;
+    num = MakeUserList(work);
+    list += num;
+    if (work->mConnectType == AUTO_CONNECT_TYPE_ANY || work->mConnectType == AUTO_CONNECT_TYPE_FREESPOT_SSID) {
+        MI_CpuCopy8(data_ov004_022acb38, list->mSsid, 8);
+        list->mSsidLength = 8;
+        list->mApType = AUTO_CONNECT_AP_TYPE_FREESPOT_SSID;
+        num++;
     }
-    return v1;
+    return num;
 }
 
-u8 MakeStealthList(ACWORK *a0) {
-    u8 v1;
-    ACSL *v2;
+u8 MakeStealthList(ACWORK *work) {
+    u8 num;
+    ACSL *list;
 
-    v2 = a0->mSearchList;
-    v1 = MakeUserList(a0);
-    v2 += v1;
-    if (a0->mConnectType == AUTO_CONNECT_TYPE_ANY || a0->mConnectType == AUTO_CONNECT_TYPE_NWCUSBAP_SSID) {
-        MI_CpuCopy8(data_ov004_022b0160, v2->mSsid, 8);
-        v2->mSsidLength = 8;
-        v2->mApType = AUTO_CONNECT_AP_TYPE_NWCUSBAP_SSID;
-        v1++;
-        v2++;
+    list = work->mSearchList;
+    num = MakeUserList(work);
+    list += num;
+    if (work->mConnectType == AUTO_CONNECT_TYPE_ANY || work->mConnectType == AUTO_CONNECT_TYPE_NWCUSBAP_SSID) {
+        MI_CpuCopy8(data_ov004_022b0160, list->mSsid, 8);
+        list->mSsidLength = 8;
+        list->mApType = AUTO_CONNECT_AP_TYPE_NWCUSBAP_SSID;
+        num++;
+        list++;
     }
-    if (a0->mConnectType == AUTO_CONNECT_TYPE_ANY || a0->mConnectType == AUTO_CONNECT_TYPE_WAYPORT2_SSID) {
-        MI_CpuCopy8(data_ov004_022acb30, v2->mSsid, 8);
-        v2->mSsidLength = 8;
-        v2->mApType = AUTO_CONNECT_AP_TYPE_WAYPORT2_SSID;
-        v1++;
-        v2++;
+    if (work->mConnectType == AUTO_CONNECT_TYPE_ANY || work->mConnectType == AUTO_CONNECT_TYPE_WAYPORT2_SSID) {
+        MI_CpuCopy8(data_ov004_022acb30, list->mSsid, 8);
+        list->mSsidLength = 8;
+        list->mApType = AUTO_CONNECT_AP_TYPE_WAYPORT2_SSID;
+        num++;
+        list++;
     }
-    if (a0->mConnectType == AUTO_CONNECT_TYPE_ANY || a0->mConnectType == AUTO_CONNECT_TYPE_NINTENDOWFC_SSID) {
-        MI_CpuCopy8(data_ov004_022acb40, v2->mSsid, 0xb);
-        v2->mSsidLength = 0xb;
-        v2->mApType = AUTO_CONNECT_AP_TYPE_NINTENDOWFC_SSID;
-        v1++;
+    if (work->mConnectType == AUTO_CONNECT_TYPE_ANY || work->mConnectType == AUTO_CONNECT_TYPE_NINTENDOWFC_SSID) {
+        MI_CpuCopy8(data_ov004_022acb40, list->mSsid, 0xb);
+        list->mSsidLength = 0xb;
+        list->mApType = AUTO_CONNECT_AP_TYPE_NINTENDOWFC_SSID;
+        num++;
     }
-    return v1;
+    return num;
 }

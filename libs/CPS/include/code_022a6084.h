@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 FindOfferedValueInList(u8 *a0, s32 a1, s32 a2);
+s32 FindOfferedValueInList(u8 *list, s32 count, s32 width);
 
 #ifdef __cplusplus
 }

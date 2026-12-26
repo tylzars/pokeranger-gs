@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void DWCi_BACKUPlConvMaskAddr(s32 a0, u8 *a1);
+void DWCi_BACKUPlConvMaskAddr(s32 mask, u8 *buf);
 
 #ifdef __cplusplus
 }

@@ -14,7 +14,7 @@ extern "C" {
 extern "C" {
 #endif
 
-void *memmove(void *a0, const void *a1, u32 a2);
+void *memmove(void *dst, const void *src, u32 count);
 
 #ifdef __cplusplus
 }

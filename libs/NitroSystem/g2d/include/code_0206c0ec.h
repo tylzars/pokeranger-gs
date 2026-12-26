@@ -43,8 +43,10 @@ typedef struct TextDirection {
 extern "C" {
 #endif
 
-void NNSi_G2dTextCanvasDrawString(TextCanvas *a0, s32 a1, s32 a2, s32 a3, u8 *a4, u8 **a5, TextDirection a6);
-void NNSi_G2dTextCanvasDrawTextAlign(TextCanvas *a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, u8 *a6, TextDirection a7);
+void NNSi_G2dTextCanvasDrawString(TextCanvas *txn, s32 drawX, s32 drawY, s32 color, u8 *str, u8 **pPos,
+                                  TextDirection direction);
+void NNSi_G2dTextCanvasDrawTextAlign(TextCanvas *txn, s32 drawX, s32 drawY, s32 areaWidth, s32 color, u32 flags,
+                                     u8 *txt, TextDirection direction);
 
 #ifdef __cplusplus
 }

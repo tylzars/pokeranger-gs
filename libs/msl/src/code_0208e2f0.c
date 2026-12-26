@@ -42,7 +42,7 @@ s32 memcmp(const void *a, const void *b, u32 count) {
 
 void FillBytes(void *dst, int val, size_t n) {
     unsigned char *p = dst;
-    unsigned v = (unsigned char) val;
+    unsigned v = val & 0xff;
     if (n >= 32) {
         unsigned a = -(unsigned) p & 3;
         if (a) {

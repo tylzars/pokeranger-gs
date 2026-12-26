@@ -3,41 +3,41 @@
 #include "processor_interrupt_flags_and_halt.h"
 
 void OS_YieldThread(void) {
-    OSThread *v1;
-    OSThread *v2;
-    OSThread *v4;
-    OSThread *v3;
-    s32 v5;
-    OSIntrMode v6;
-    OSThread *v7;
+    OSThread *currentPrev;
+    OSThread *lastEqual;
+    OSThread *thread;
+    OSThread *prev;
+    s32 count;
+    OSIntrMode savedInterrupts;
+    OSThread *runningThread;
 
-    v1 = NULL;
-    v2 = NULL;
-    v5 = 0;
-    v7 = data_020c6560.ti.mCurrentThread;
-    v6 = OS_DisableInterrupts();
-    v3 = NULL;
-    for (v4 = data_020c6560.ti.mListHead; v4 != NULL; v4 = v4->mNext) {
-        if (v4 == v7) {
-            v1 = v3;
+    currentPrev = NULL;
+    lastEqual = NULL;
+    count = 0;
+    runningThread = data_020c6560.ti.mCurrentThread;
+    savedInterrupts = OS_DisableInterrupts();
+    prev = NULL;
+    for (thread = data_020c6560.ti.mListHead; thread != NULL; thread = thread->mNext) {
+        if (thread == runningThread) {
+            currentPrev = prev;
         }
-        if (v7->mPriority == v4->mPriority) {
-            v2 = v4;
-            v5++;
+        if (runningThread->mPriority == thread->mPriority) {
+            lastEqual = thread;
+            count++;
         }
-        v3 = v4;
+        prev = thread;
     }
-    if (v5 <= 1 || v2 == v7) {
-        OS_RestoreInterrupts(v6);
+    if (count <= 1 || lastEqual == runningThread) {
+        OS_RestoreInterrupts(savedInterrupts);
         return;
     }
-    if (v1 == NULL) {
-        data_020c6560.ti.mListHead = v7->mNext;
+    if (currentPrev == NULL) {
+        data_020c6560.ti.mListHead = runningThread->mNext;
     } else {
-        v1->mNext = v7->mNext;
+        currentPrev->mNext = runningThread->mNext;
     }
-    v7->mNext = v2->mNext;
-    v2->mNext = v7;
+    runningThread->mNext = lastEqual->mNext;
+    lastEqual->mNext = runningThread;
     OSi_RescheduleThread();
-    OS_RestoreInterrupts(v6);
+    OS_RestoreInterrupts(savedInterrupts);
 }

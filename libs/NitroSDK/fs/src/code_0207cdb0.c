@@ -33,26 +33,26 @@ BOOL FS_LoadArchive(FSArchive *archive, u8 *base, u32 fat, u32 fat_size, u32 fnt
 }
 
 u32 FS_UnloadArchive(FSArchive *archive) {
-    u32 v1;
-    FSFile *v2;
-    FSFile *v3;
-    u32 v4;
+    u32 savedInterrupts;
+    FSFile *file;
+    FSFile *next;
+    u32 suspendedHere;
 
-    v1 = OS_DisableInterrupts();
+    savedInterrupts = OS_DisableInterrupts();
     if (((archive->mFlag & ARCHIVE_FLAG_LOADED) ? 1 : 0) != 0) {
         archive->mFlag;
-        v4 = FS_SuspendArchive(archive);
+        suspendedHere = FS_SuspendArchive(archive);
         archive->mFlag |= ARCHIVE_FLAG_UNLOADING;
-        v2 = archive->mList.mNext;
-        if (v2 != 0) {
+        file = archive->mList.mNext;
+        if (file != 0) {
             do {
-                v3 = v2->mLink.mNext;
-                FSi_ReleaseCommand(v2, ARCHIVE_RESULT_CANCELED);
-                v2 = v3;
-            } while (v3 != 0);
+                next = file->mLink.mNext;
+                FSi_ReleaseCommand(file, ARCHIVE_RESULT_CANCELED);
+                file = next;
+            } while (next != 0);
         }
         archive->mList.mNext = 0;
-        if (v4 != 0) {
+        if (suspendedHere != 0) {
             FS_ResumeArchive(archive);
         }
         archive->mBase = 0;
@@ -64,100 +64,96 @@ u32 FS_UnloadArchive(FSArchive *archive) {
         archive->mFatBak = archive->mFntBak;
         archive->mFlag &= ~(ARCHIVE_FLAG_LOADED | ARCHIVE_FLAG_CANCEL_PENDING | ARCHIVE_FLAG_UNLOADING);
     }
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(savedInterrupts);
     return 1;
 }
 
-u32 FS_LoadArchiveTables(FSArchive *a0, void *a1, u32 a2) {
-    FSFile v1;
-    u32 v2;
+u32 FS_LoadArchiveTables(FSArchive *archive, void *mem, u32 maxSize) {
+    FSFile tableFile;
+    u32 totalSize;
 
-    v2 = ((a0->mFatSize + a0->mFntSize + 32) + 31) & ~31;
-    if (v2 <= a2) {
-        u8 *v3 = (u8 *) (((u32) a1 + 31) & ~31);
-        FS_InitFile(&v1);
-        if (FS_OpenFileDirect(&v1, a0, a0->mFat, a0->mFat + a0->mFatSize, -1) != 0) {
-            if (FS_ReadFile(&v1, v3, a0->mFatSize) < 0) {
-                MI_CpuFill8(v3, 0, a0->mFatSize);
+    totalSize = ((archive->mFatSize + archive->mFntSize + 32) + 31) & ~31;
+    if (totalSize <= maxSize) {
+        u8 *tableDst = (u8 *) (((u32) mem + 31) & ~31);
+        FS_InitFile(&tableFile);
+        if (FS_OpenFileDirect(&tableFile, archive, archive->mFat, archive->mFat + archive->mFatSize, -1) != 0) {
+            if (FS_ReadFile(&tableFile, tableDst, archive->mFatSize) < 0) {
+                MI_CpuFill8(tableDst, 0, archive->mFatSize);
             }
-            FS_CloseFile(&v1);
+            FS_CloseFile(&tableFile);
         }
-        a0->mFat = (u32) v3;
-        v3 += a0->mFatSize;
-        if (FS_OpenFileDirect(&v1, a0, a0->mFnt, a0->mFnt + a0->mFntSize, -1) != 0) {
-            if (FS_ReadFile(&v1, v3, a0->mFntSize) < 0) {
-                MI_CpuFill8(v3, 0, a0->mFntSize);
+        archive->mFat = (u32) tableDst;
+        tableDst += archive->mFatSize;
+        if (FS_OpenFileDirect(&tableFile, archive, archive->mFnt, archive->mFnt + archive->mFntSize, -1) != 0) {
+            if (FS_ReadFile(&tableFile, tableDst, archive->mFntSize) < 0) {
+                MI_CpuFill8(tableDst, 0, archive->mFntSize);
             }
-            FS_CloseFile(&v1);
+            FS_CloseFile(&tableFile);
         }
-        a0->mFnt = (u32) v3;
-        a0->mLoadMem = (u32) a1;
-        a0->mTable = FSi_ReadMemoryCore;
-        a0->mFlag |= 4;
+        archive->mFnt = (u32) tableDst;
+        archive->mLoadMem = (u32) mem;
+        archive->mTable = FSi_ReadMemoryCore;
+        archive->mFlag |= 4;
     }
-    return v2;
+    return totalSize;
 }
 
-s32 FS_UnloadArchiveTables(FSArchive *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 FS_UnloadArchiveTables(FSArchive *archive) {
+    s32 mem;
+    s32 isLoaded;
+    s32 suspendedHere;
+    s32 tablesInMemory;
 
-    v1 = 0;
-    v2 = (a0->mFlag & 2) != 0;
-    if (v2 != 0) {
-        v3 = FS_SuspendArchive(a0);
-        v4 = (a0->mFlag & 4) != 0;
-        if (v4 != 0) {
-            a0->mFlag = a0->mFlag & ~4;
-            v1 = a0->mLoadMem;
-            a0->mLoadMem = 0;
-            a0->mFat = a0->mFatBak;
-            a0->mFnt = a0->mFntBak;
-            a0->mTable = a0->mRead;
+    mem = 0;
+    isLoaded = (archive->mFlag & 2) != 0;
+    if (isLoaded != 0) {
+        suspendedHere = FS_SuspendArchive(archive);
+        tablesInMemory = (archive->mFlag & 4) != 0;
+        if (tablesInMemory != 0) {
+            archive->mFlag = archive->mFlag & ~4;
+            mem = archive->mLoadMem;
+            archive->mLoadMem = 0;
+            archive->mFat = archive->mFatBak;
+            archive->mFnt = archive->mFntBak;
+            archive->mTable = archive->mRead;
         }
-        if (v3 != 0) {
-            FS_ResumeArchive(a0);
+        if (suspendedHere != 0) {
+            FS_ResumeArchive(archive);
         }
     }
-    return v1;
+    return mem;
 }
 
-u32 FS_SuspendArchive(FSArchive *a0) {
-    u32 v1 = OS_DisableInterrupts();
-    u32 v2 = ((a0->mFlag & FS_ARCHIVE_STOPPED) ? TRUE : FALSE) == 0;
-    if (v2) {
-        BOOL v3 = (a0->mFlag & ARCHIVE_FLAG_RUNNING) ? TRUE : FALSE;
-        u32 v4 = a0->mFlag;
-        if (v3 != 0) {
-            a0->mFlag = v4 | FS_ARCHIVE_STOP_REQUESTED;
+u32 FS_SuspendArchive(FSArchive *archive) {
+    u32 savedInterrupts = OS_DisableInterrupts();
+    u32 result = ((archive->mFlag & FS_ARCHIVE_STOPPED) ? TRUE : FALSE) == 0;
+    if (result) {
+        BOOL isRunning = (archive->mFlag & ARCHIVE_FLAG_RUNNING) ? TRUE : FALSE;
+        u32 flags = archive->mFlag;
+        if (isRunning != 0) {
+            archive->mFlag = flags | FS_ARCHIVE_STOP_REQUESTED;
             do {
-                OS_SleepThread(&a0->mStatQ);
-            } while (((a0->mFlag & FS_ARCHIVE_STOP_REQUESTED) ? TRUE : FALSE) != 0);
+                OS_SleepThread(&archive->mStatQ);
+            } while (((archive->mFlag & FS_ARCHIVE_STOP_REQUESTED) ? TRUE : FALSE) != 0);
         } else {
-            a0->mFlag = v4 | FS_ARCHIVE_STOPPED;
+            archive->mFlag = flags | FS_ARCHIVE_STOPPED;
         }
     }
-    OS_RestoreInterrupts(v1);
-    return v2;
+    OS_RestoreInterrupts(savedInterrupts);
+    return result;
 }
 
 // Lets a suspended archive start commands again; returns whether it was not suspended.
 u32 FS_ResumeArchive(FSArchive *archive) {
-    FSFile *next;
-    u32 savedInterrupts;
-    u32 result;
-
-    next = 0;
-    savedInterrupts = OS_DisableInterrupts();
-    result = ((archive->mFlag & ARCHIVE_FLAG_BIT_SUSPENDED) ? 1 : 0) == 0;
+    FSFile *next = NULL;
+    u32 savedInterrupts = OS_DisableInterrupts();
+    u32 result = ((archive->mFlag & FS_ARCHIVE_STOPPED) ? TRUE : FALSE) == 0;
     if (!result) {
-        archive->mFlag &= ~ARCHIVE_FLAG_BIT_SUSPENDED;
+        archive->mFlag &= ~FS_ARCHIVE_STOPPED;
         next = FSi_NextCommand(archive);
     }
     OS_RestoreInterrupts(savedInterrupts);
-    if (next != 0) {
+    if (next != NULL) {
         FSi_ExecuteAsyncCommand(next);
     }
     return result;

@@ -41,51 +41,51 @@ struct Unk02078118_7 {
     /* b96 */ u8 pad_b96[0x2];
 };
 
-s32 CheckTransformedBytesHoldPaddedDigest(HttpsState *a0, CPSCaInfo *a1) {
-    u16 *v2;
-    s32 v1;
+s32 CheckTransformedBytesHoldPaddedDigest(HttpsState *httpsState, CPSCaInfo *authority) {
+    u16 *result;
+    s32 digitCount;
     u16 *v3;
-    u16 *v4;
-    u16 *v5;
-    s32 v6;
-    s32 v7;
-    enum { UNK_0 } v8;
+    u16 *exponent;
+    u16 *modulus;
+    s32 savedPriority;
+    s32 status;
+    enum { UNK_0 } padIndex;
 
-    if (a0->mCheckedBytes == 0 || a0->mCheckedBytesLength == 0 || a1->mExponent == 0 || a1->mExponentLen == 0 ||
-        a1->mModulus == 0 || a1->mModulusLen == 0) {
+    if (httpsState->mCheckedBytes == 0 || httpsState->mCheckedBytesLength == 0 || authority->mExponent == 0 ||
+        authority->mExponentLen == 0 || authority->mModulus == 0 || authority->mModulusLen == 0) {
         return 2;
     }
-    v1 = a1->mModulusLen * 2;
-    v1 = v1 / 2;
-    v2 = (u16 *) data_ov004_022f2c90(v1 * 8);
-    if (v2 == 0) {
+    digitCount = authority->mModulusLen * 2;
+    digitCount = digitCount / 2;
+    result = data_ov004_022f2c90(digitCount * 8);
+    if (result == 0) {
         return 2;
     }
-    v3 = v2 + v1;
-    v4 = v3 + v1;
-    v5 = v4 + v1;
-    CPSi_big_from_char(v3, a0->mCheckedBytes, a0->mCheckedBytesLength, v1);
-    CPSi_big_from_char(v4, a1->mExponent, a1->mExponentLen, v1);
-    CPSi_big_from_char(v5, a1->mModulus, a1->mModulusLen, v1);
-    v6 = LowerSslThreadPriority();
-    CPSi_big_power(v2, v3, v4, v1, v5);
-    RestoreSslThreadPriority(v6);
-    CPSi_char_from_big((u8 *) v3, v2, a1->mModulusLen, v1);
-    v7 = 0;
+    v3 = result + digitCount;
+    exponent = v3 + digitCount;
+    modulus = exponent + digitCount;
+    CPSi_big_from_char(v3, httpsState->mCheckedBytes, httpsState->mCheckedBytesLength, digitCount);
+    CPSi_big_from_char(exponent, authority->mExponent, authority->mExponentLen, digitCount);
+    CPSi_big_from_char(modulus, authority->mModulus, authority->mModulusLen, digitCount);
+    savedPriority = LowerSslThreadPriority();
+    CPSi_big_power(result, v3, exponent, digitCount, modulus);
+    RestoreSslThreadPriority(savedPriority);
+    CPSi_char_from_big(v3, result, authority->mModulusLen, digitCount);
+    status = 0;
     if (((u8 *) v3)[0] != 0 || ((u8 *) v3)[1] != 1) {
-        v7 = 2;
+        status = 2;
     } else {
-        for (v8 = 2; v8 < a1->mModulusLen; v8++) {
-            if (((u8 *) v3)[v8] != 0xff) {
+        for (padIndex = 2; padIndex < authority->mModulusLen; padIndex++) {
+            if (((u8 *) v3)[padIndex] != 0xff) {
                 break;
             }
         }
-        if (v8 + 1 >= a1->mModulusLen || ((u8 *) v3)[v8] != 0 || ((u8 *) v3)[v8 + 1] != 0x30 ||
-            memcmp(a0->mRangeDigest, (u8 *) v3 + a1->mModulusLen - a0->mRangeDigestLength, a0->mRangeDigestLength) !=
-                0) {
-            v7 = 2;
+        if (padIndex + 1 >= authority->mModulusLen || ((u8 *) v3)[padIndex] != 0 || ((u8 *) v3)[padIndex + 1] != 0x30 ||
+            memcmp(httpsState->mRangeDigest, (u8 *) v3 + authority->mModulusLen - httpsState->mRangeDigestLength,
+                   httpsState->mRangeDigestLength) != 0) {
+            status = 2;
         }
     }
-    data_ov004_022f2cbc(v2);
-    return v7;
+    data_ov004_022f2cbc(result);
+    return status;
 }

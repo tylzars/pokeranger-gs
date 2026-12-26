@@ -14,89 +14,89 @@ const s16 gAtanTable[130] = {0,     0x20,  0x40,  0x60,  0x80,  0xa0,  0xc0,  0x
                              0xaeb, 0xafe, 0xb11, 0xb24, 0xb37, 0xb49, 0xb5c, 0xb6e, 0xb80, 0xb92, 0xba4, 0xbb6, 0xbc8,
                              0xbd9, 0xbeb, 0xbfc, 0xc0d, 0xc1e, 0xc2f, 0xc3f, 0xc50, 0xc60, 0xc71, 0xc81, 0xc91, 0};
 
-s32 LookUpArctan(s32 a0) {
-    if (a0 >= 0) {
-        if (a0 > 0x1000) {
-            return (s16) (0x1922 - gAtanTable[FX_Inv(a0) >> 5]);
+s32 LookUpArctan(s32 x) {
+    if (x >= 0) {
+        if (x > 0x1000) {
+            return (s16) (0x1922 - gAtanTable[FX_Inv(x) >> 5]);
         }
-        if (a0 >= 0x1000) {
+        if (x >= 0x1000) {
             return 0xc91;
         }
-        return gAtanTable[a0 >> 5];
+        return gAtanTable[x >> 5];
     }
-    if (a0 < -0x1000) {
-        return (s16) (gAtanTable[FX_Inv(-a0) >> 5] + 0xffffe6de);
+    if (x < -0x1000) {
+        return (s16) (gAtanTable[FX_Inv(-x) >> 5] + 0xffffe6de);
     }
-    if (a0 <= -0x1000) {
+    if (x <= -0x1000) {
         return -0xc91;
     }
-    return (s16) -gAtanTable[-a0 >> 5];
+    return (s16) -gAtanTable[-x >> 5];
 }
 
-s32 FX_Atan2(s32 a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+s16 FX_Atan2(s32 y, s32 x) {
+    s32 absY;
+    s32 offsetAngle;
+    s32 num;
+    s32 addAtan;
+    s32 numer;
 
-    if (a0 > 0) {
-        if (a1 > 0) {
-            if (a1 > a0) {
-                v3 = a0;
-                v2 = 0;
-                v4 = 1;
-            } else if (a1 < a0) {
-                v3 = a1;
-                a1 = a0;
-                v2 = 0x1922;
-                v4 = 0;
+    if (y > 0) {
+        if (x > 0) {
+            if (x > y) {
+                num = y;
+                offsetAngle = 0;
+                addAtan = 1;
+            } else if (x < y) {
+                num = x;
+                x = y;
+                offsetAngle = 0x1922;
+                addAtan = 0;
             } else {
                 return 0xc91;
             }
-        } else if (a1 < 0) {
-            a1 = -a1;
-            if (a1 < a0) {
-                v3 = a1;
-                a1 = a0;
-                v2 = 0x1922;
-                v4 = 1;
-            } else if (a1 > a0) {
-                v3 = a0;
-                v2 = 0x3244;
-                v4 = 0;
+        } else if (x < 0) {
+            x = -x;
+            if (x < y) {
+                num = x;
+                x = y;
+                offsetAngle = 0x1922;
+                addAtan = 1;
+            } else if (x > y) {
+                num = y;
+                offsetAngle = 0x3244;
+                addAtan = 0;
             } else {
                 return 0x25b3;
             }
         } else {
             return 0x1922;
         }
-    } else if (a0 < 0) {
-        v1 = -a0;
-        if (a1 < 0) {
-            a1 = -a1;
-            if (a1 > v1) {
-                v3 = v1;
-                v2 = 0xffffcdbc;
-                v4 = 1;
-            } else if (a1 < v1) {
-                v3 = a1;
-                a1 = v1;
-                v2 = 0xffffe6de;
-                v4 = 0;
+    } else if (y < 0) {
+        absY = -y;
+        if (x < 0) {
+            x = -x;
+            if (x > absY) {
+                num = absY;
+                offsetAngle = 0xffffcdbc;
+                addAtan = 1;
+            } else if (x < absY) {
+                num = x;
+                x = absY;
+                offsetAngle = 0xffffe6de;
+                addAtan = 0;
             } else {
                 return 0xffffda4d;
             }
-        } else if (a1 > 0) {
-            if (a1 < v1) {
-                v3 = a1;
-                a1 = v1;
-                v2 = 0xffffe6de;
-                v4 = 1;
-            } else if (a1 > v1) {
-                v2 = 0;
-                v3 = v1;
-                v4 = 0;
+        } else if (x > 0) {
+            if (x < absY) {
+                num = x;
+                x = absY;
+                offsetAngle = 0xffffe6de;
+                addAtan = 1;
+            } else if (x > absY) {
+                offsetAngle = 0;
+                num = absY;
+                addAtan = 0;
             } else {
                 return -0xc91;
             }
@@ -104,14 +104,17 @@ s32 FX_Atan2(s32 a0, s32 a1) {
             return 0xffffe6de;
         }
     } else {
-        return a1 >= 0 ? 0 : 0x3244;
+        if (x >= 0) {
+            return 0;
+        }
+        return 0x3244;
     }
-    if (a1 == 0) {
+    if (x == 0) {
         return 0;
     }
-    v5 = v3;
-    if (v4 != 0) {
-        return (s16) (v2 + gAtanTable[FX_Div(v5, a1) >> 5]);
+    numer = num;
+    if (addAtan != 0) {
+        return (s16) (offsetAngle + gAtanTable[FX_Div(numer, x) >> 5]);
     }
-    return (s16) (v2 - gAtanTable[FX_Div(v5, a1) >> 5]);
+    return (s16) (offsetAngle - gAtanTable[FX_Div(numer, x) >> 5]);
 }

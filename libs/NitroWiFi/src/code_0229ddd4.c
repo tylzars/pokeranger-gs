@@ -8,8 +8,8 @@
 #include "code_0229dcac.h"
 #include "code_0229ddd4.h"
 
-s32 SOCLi_ExecCommandPacketInCtrlPipe(s32 a0, s32 a1) {
-    return SOCLi_ExecCommandPacket(GetSocketCtrlPipe(a0), a1);
+s32 SOCLi_ExecCommandPacketInCtrlPipe(SOCLSocket *socket, SOCLiCommandPacket *packet) {
+    return SOCLi_ExecCommandPacket(GetSocketCtrlPipe(socket), packet);
 }
 
 struct Unk02077c44_2 {
@@ -40,28 +40,29 @@ struct Unkov004_0229ddecY {
     /* 08 */ s32 mUnk_08;
 };
 
-void SOCLi_CommandPacketHandler(struct Unk02077c44_2 *a0) {
-    struct Unkov004_0229ddecY *v2;
-    u32 v4;
-    s32 v3;
+void SOCLi_CommandPacketHandler(void *queueArgument) {
+    OSMessageQueue *queue = queueArgument;
+    SOCLiCommandPacket *packet;
+    u32 interruptState;
+    s32 result;
 
     while (TRUE) {
-        OS_ReadMessage((OSMessageQueue *) a0, (OSMessage *) &v2, 1);
-        if (!v2) {
+        OS_ReadMessage(queue, (OSMessage *) &packet, 1);
+        if (!packet) {
             break;
         }
-        v3 = v2->mUnk_00(v2);
-        v4 = OS_DisableInterrupts();
+        result = packet->mHandler(packet);
+        interruptState = OS_DisableInterrupts();
         OS_DisableScheduler();
-        OS_ReceiveMessage((OSMessageQueue *) a0, 0, 0);
-        if (v2->mUnk_04) {
-            v2->mUnk_04->mUnk_6c = v3;
+        OS_ReceiveMessage(queue, 0, 0);
+        if (packet->mSocket) {
+            packet->mSocket->mEntryResult = result;
         }
-        if (v2->mUnk_08 != 0) {
-            OS_SendMessage((OSMessageQueue *) v2->mUnk_08, (void *) v3, 0);
+        if (packet->mResponse != 0) {
+            OS_SendMessage(packet->mResponse, (void *) result, 0);
         }
-        SOCLi_FreeCommandPacket((void *) v2);
+        SOCLi_FreeCommandPacket(packet);
         OS_EnableScheduler();
-        OS_RestoreInterrupts(v4);
+        OS_RestoreInterrupts(interruptState);
     }
 }

@@ -8,8 +8,8 @@ struct Unk02077c44_2;
 extern "C" {
 #endif
 
-s32 SOCLi_ExecCommandPacketInCtrlPipe(s32 a0, s32 a1);
-void SOCLi_CommandPacketHandler(struct Unk02077c44_2 *a0);
+s32 SOCLi_ExecCommandPacketInCtrlPipe(SOCLSocket *socket, SOCLiCommandPacket *packet);
+void SOCLi_CommandPacketHandler(void *queueArgument);
 
 #ifdef __cplusplus
 }

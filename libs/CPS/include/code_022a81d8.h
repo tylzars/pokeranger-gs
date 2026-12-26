@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-void Md5ResultCopyBytes(s32 a0, s32 a1, s32 a2);
-void Md5BlockCopyBytes(s32 a0, s32 a1, s32 a2);
+void Md5ResultCopyBytes(void *destination, const void *source, u32 size);
+void Md5BlockCopyBytes(void *destination, const void *source, u32 size);
 
 #ifdef __cplusplus
 }

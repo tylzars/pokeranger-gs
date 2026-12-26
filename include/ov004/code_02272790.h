@@ -38,7 +38,7 @@ extern char data_ov004_022b085c[];
 extern struct Unkov004_022736a4G data_ov004_022ef388;
 extern struct DWCHttpParam data_ov004_022ef3a0;
 extern struct AuthCreateParams data_ov004_022ef3bc;
-s32 DWC_Http_Add_PostBase64Item(struct Http *a0, char *a1, const void *a2, s32 a3);
+s32 DWC_Http_Add_PostBase64Item(struct Http *http, char *name, const void *data, s32 dataSize);
 
 void DWCi_Netcheck_Thread(void *a0);
 

@@ -54,25 +54,25 @@ s32 SOCLi_ReadUdpBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4, s32 a5
 }
 
 s32 SOCLi_UdpRecvCallback(void *data, u32 length, SOCLSocket *socket) {
-    SOCLiSocketRecvCommandPipe *v1 = socket->mReceiveBlock;
-    SOCLiSocketUdpData *v3;
-    u32 v2 = OS_DisableInterrupts();
+    SOCLiSocketRecvCommandPipe *inPipe = socket->mReceiveBlock;
+    SOCLiSocketUdpData *datagram;
+    u32 interruptState = OS_DisableInterrupts();
 
-    if (v1->mUdpDataSizeMax >= v1->mUdpDataSize + length) {
-        v3 = SOCLiConfigPtr->mAlloc(length + 0xc);
-        if (v3 != 0) {
-            v1->mUdpDataSize += length;
-            v3->mNext = 0;
-            v3->mSize = length;
-            v3->mRemotePort = socket->mCps.mRemotePort;
-            v3->mRemoteIp = socket->mCps.mRemoteIp;
-            MI_CpuCopy8(data, v3->mData, length);
-            if (((const SOCLiSocketRecvCommandPipe *) v1)->mUdpDataIn != 0) {
-                v1->mUdpDataIn->mNext = v3;
+    if (inPipe->mUdpDataSizeMax >= inPipe->mUdpDataSize + length) {
+        datagram = SOCLiConfigPtr->mAlloc(length + 0xc);
+        if (datagram != 0) {
+            inPipe->mUdpDataSize += length;
+            datagram->mNext = 0;
+            datagram->mSize = length;
+            datagram->mRemotePort = socket->mCps.mRemotePort;
+            datagram->mRemoteIp = socket->mCps.mRemoteIp;
+            MI_CpuCopy8(data, datagram->mData, length);
+            if (((const SOCLiSocketRecvCommandPipe *) inPipe)->mUdpDataIn != 0) {
+                inPipe->mUdpDataIn->mNext = datagram;
             }
-            v1->mUdpDataIn = v3;
-            if (v1->mUdpDataOut == 0) {
-                v1->mUdpDataOut = v3;
+            inPipe->mUdpDataIn = datagram;
+            if (inPipe->mUdpDataOut == 0) {
+                inPipe->mUdpDataOut = datagram;
             }
         } else {
             data_ov004_022f2bf4[0]++;
@@ -85,7 +85,7 @@ s32 SOCLi_UdpRecvCallback(void *data, u32 length, SOCLSocket *socket) {
     }
     socket->mCps.mRemotePort = socket->mCps.mRemotePortBound;
     socket->mCps.mRemoteIp = socket->mCps.mRemoteIpBound;
-    OS_WakeupThread(&v1->mUdpDataWaiting);
-    OS_RestoreInterrupts(v2);
+    OS_WakeupThread(&inPipe->mUdpDataWaiting);
+    OS_RestoreInterrupts(interruptState);
     return 1;
 }

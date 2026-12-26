@@ -58,7 +58,7 @@ u8 *MBi_ReceiveRequestDataPiece(struct ChildMessage *a0, s32 a1) {
     return 0;
 }
 
-s32 IsGetAllRequestData(s32 a0) {
+s32 IsGetAllRequestData(s32 child) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -67,7 +67,7 @@ s32 IsGetAllRequestData(s32 a0) {
     {
         u16 i;
         for (i = 0; i < data_020cf544.mPieceCount; i++) {
-            if ((data_020cf544.mPieceBuffer->mDataBmp[a0 - 1] & (1 << i)) == 0) {
+            if ((data_020cf544.mPieceBuffer->mDataBmp[child - 1] & (1 << i)) == 0) {
                 return 0;
             }
         }

@@ -1,17 +1,17 @@
 #include "code_0229dc6c.h"
 #include "code_0229db68.h"
 
-SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler a0, SOCLSocket *a1, s32 a2) {
-    SOCLiCommandPacket *v1;
+SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag) {
+    SOCLiCommandPacket *packet;
 
-    v1 = SOCLi_AllocCommandPacket(a2);
-    if (!v1) {
-        return v1;
+    packet = SOCLi_AllocCommandPacket(flag);
+    if (!packet) {
+        return packet;
     }
-    v1->mHandler = a0;
-    v1->mSocket = a1;
-    v1->mResponse = 0;
-    v1->mFlagMode = a1->mFlagMode;
-    v1->mFlagBlock = a2;
-    return v1;
+    packet->mHandler = handler;
+    packet->mSocket = socket;
+    packet->mResponse = 0;
+    packet->mFlagMode = socket->mFlagMode;
+    packet->mFlagBlock = flag;
+    return packet;
 }

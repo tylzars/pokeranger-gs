@@ -11,7 +11,7 @@
 extern "C" {
 #endif
 
-BOOL DWCi_AUTH_RemakeWiFiID(DWCWiFiInfo *a0);
+BOOL DWCi_AUTH_RemakeWiFiID(DWCWiFiInfo *info);
 
 #ifdef __cplusplus
 }

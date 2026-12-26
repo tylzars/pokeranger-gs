@@ -9,7 +9,6 @@ struct Unkov004_0229dce0 {
     /* 0d */ s8 mFlagBlock;
 };
 
-void SendSocketCommandPacketInCtrlPipe(s32 a0, struct Unkov004_0229dce0 *a1) {
-    SOCLi_SendCommandPacket((SOCLiSocketCommandPipe *) (s32) GetSocketCtrlPipe((SOCLSocket *) a0),
-                            (SOCLiCommandPacket *) a1);
+void SendSocketCommandPacketInCtrlPipe(SOCLSocket *socket, SOCLiCommandPacket *packet) {
+    SOCLi_SendCommandPacket(GetSocketCtrlPipe(socket), packet);
 }

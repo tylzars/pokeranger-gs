@@ -131,17 +131,17 @@ struct Unkov004_022a6a50_2 {
     /* 05 */ struct Unkov004_022a90fcB_2 mUnk_05;
 };
 
-s32 ResetHttpsState(struct Unkov004_022a6e84_3 *a0) {
-    struct Unkov004_022a6e84_3 *v1;
-    struct Unkov004_022a6a50_2 *v2;
+s32 ResetHttpsState(CPSSoc *connection) {
+    HttpsState *httpsState;
+    u8 *receivedBlock;
 
-    v1 = a0->mUnk_0c;
-    v1->mUnk_455 = 0;
-    v2 = v1->mUnk_824;
-    if (v2) {
-        data_ov004_022f2cbc(v2);
+    httpsState = connection->mHttpsState;
+    httpsState->mSetupState = 0;
+    receivedBlock = httpsState->mReceivedBlock;
+    if (receivedBlock) {
+        data_ov004_022f2cbc(receivedBlock);
     }
-    v1->mUnk_824 = 0;
+    httpsState->mReceivedBlock = 0;
     return 0;
 }
 

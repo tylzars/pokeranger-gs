@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler a0, SOCLSocket *a1, s32 a2);
+SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
 
 #ifdef __cplusplus
 }

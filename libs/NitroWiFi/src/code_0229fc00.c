@@ -5,6 +5,6 @@
 
 SOCLSocket *SOCLiSocketList;
 
-void SOCLi_SocketRegister(s32 a0) {
-    SOCLi_SocketRegisterList((SOCLSocket **) &SOCLiSocketList, (SOCLSocket *) a0);
+void SOCLi_SocketRegister(SOCLSocket *socket) {
+    SOCLi_SocketRegisterList(&SOCLiSocketList, socket);
 }

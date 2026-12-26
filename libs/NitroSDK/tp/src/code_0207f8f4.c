@@ -2,6 +2,6 @@
 
 extern TPWork gTouchPanelState;
 
-u32 TP_CheckError(u32 a0) {
-    return gTouchPanelState.err & a0;
+u32 TP_CheckError(u32 commandFlgs) {
+    return gTouchPanelState.err & commandFlgs;
 }

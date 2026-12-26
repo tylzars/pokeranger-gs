@@ -7,22 +7,22 @@ extern const u8 WCM_Essid_Any[];
 void ScanStart(const u8 *bssid, const u8 *essid, s32 channel, u32 mode);
 
 void DWCi_AC_SearchReStart(u32 phase) {
-    ACWORK *v1;
+    ACWORK *work;
 
-    v1 = DWCi_AC_GetMemPtr(AC_MEM_WORK);
+    work = DWCi_AC_GetMemPtr(AC_MEM_WORK);
     switch (phase) {
         case AC_PHASE_SEARCH_AROUND:
-            v1->mTimeOut = OS_GetTick();
-            ScanStart(WCM_Bssid_Any, WCM_Essid_Any, v1->mSearchChannel, 0x200000);
+            work->mTimeOut = OS_GetTick();
+            ScanStart(WCM_Bssid_Any, WCM_Essid_Any, work->mSearchChannel, 0x200000);
             break;
         case AC_PHASE_SEARCH_DIFFER_CHANNEL:
-            v1->mTimeOut = OS_GetTick();
-            ScanStart(v1->mBssDesc[v1->mSearchListNo].mBssid, v1->mBssDesc[v1->mSearchListNo].mSsid,
-                      v1->mBssDesc[v1->mSearchListNo].mChannel - 1, 0x300000);
+            work->mTimeOut = OS_GetTick();
+            ScanStart(work->mBssDesc[work->mSearchListNo].mBssid, work->mBssDesc[work->mSearchListNo].mSsid,
+                      work->mBssDesc[work->mSearchListNo].mChannel - 1, 0x300000);
             break;
         case AC_PHASE_SEARCH_STEALTH:
-            v1->mTimeOut = OS_GetTick();
-            ScanStart(WCM_Bssid_Any, v1->mSearchList[v1->mSearchListNo].mSsid, v1->mSearchChannel, 0x300000);
+            work->mTimeOut = OS_GetTick();
+            ScanStart(WCM_Bssid_Any, work->mSearchList[work->mSearchListNo].mSsid, work->mSearchChannel, 0x300000);
             break;
     }
 }

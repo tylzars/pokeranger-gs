@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void MBi_InitTaskThread(WorkerQueue *a0, u32 a1);
+void MBi_InitTaskThread(WorkerQueue *workerQueue, u32 totalSize);
 
 #ifdef __cplusplus
 }

@@ -5,210 +5,162 @@
 #include "mi_memory.h"
 #include "code_020757a8.h"
 
-void GX_LoadBG0Scr(void *a0, s32 a1, u32 a2) {
-    s32 v1;
-    s32 v2;
+void GX_LoadBG0Scr(const void *src, u32 offset, u32 size) {
+    u8 *screenBase = G2_GetBG0ScrPtr();
 
-    v1 = G2_GetBG0ScrPtr();
-    v2 = GXi_DmaId;
-    if (v2 != -1 && a2 > 0x1c) {
-        MI_DmaCopy16(v2, a0, v1 + a1, a2);
-        return;
+    if (GXi_DmaId != -1 && size > 0x1c) {
+        MI_DmaCopy16(GXi_DmaId, src, screenBase + offset, size);
+    } else {
+        MIi_CpuCopy16(src, screenBase + offset, size);
     }
-    MIi_CpuCopy16(a0, v1 + a1, a2);
 }
 
-void GXS_LoadBG0Scr(const void *a0, s32 a1, u32 a2) {
-    s32 v1;
-    s32 v2;
+void GXS_LoadBG0Scr(const void *src, u32 offset, u32 size) {
+    u8 *screenBase = G2S_GetBG0ScrPtr();
 
-    v1 = G2S_GetBG0ScrPtr();
-    v2 = GXi_DmaId;
-    if (v2 != -1 && a2 > 0x1c) {
-        MI_DmaCopy16(v2, a0, v1 + a1, a2);
-        return;
+    if (GXi_DmaId != -1 && size > 0x1c) {
+        MI_DmaCopy16(GXi_DmaId, src, screenBase + offset, size);
+    } else {
+        MIi_CpuCopy16(src, screenBase + offset, size);
     }
-    MIi_CpuCopy16(a0, v1 + a1, a2);
 }
 
-void GX_LoadBG1Scr(const void *a0, s32 a1, u32 a2) {
-    s32 v1;
-    s32 v2;
+void GX_LoadBG1Scr(const void *src, u32 offset, u32 size) {
+    u8 *screenBase = G2_GetBG1ScrPtr();
 
-    v1 = G2_GetBG1ScrPtr();
-    v2 = GXi_DmaId;
-    if (v2 != -1 && a2 > 0x1c) {
-        MI_DmaCopy16(v2, a0, v1 + a1, a2);
-        return;
+    if (GXi_DmaId != -1 && size > 0x1c) {
+        MI_DmaCopy16(GXi_DmaId, src, screenBase + offset, size);
+    } else {
+        MIi_CpuCopy16(src, screenBase + offset, size);
     }
-    MIi_CpuCopy16(a0, v1 + a1, a2);
 }
 
-void GXS_LoadBG1Scr(const void *a0, s32 a1, u32 a2) {
-    s32 v1;
-    s32 v2;
+void GXS_LoadBG1Scr(const void *src, u32 offset, u32 size) {
+    u8 *screenBase = G2S_GetBG1ScrPtr();
 
-    v1 = G2S_GetBG1ScrPtr();
-    v2 = GXi_DmaId;
-    if (v2 != -1 && a2 > 0x1c) {
-        MI_DmaCopy16(v2, a0, v1 + a1, a2);
-        return;
+    if (GXi_DmaId != -1 && size > 0x1c) {
+        MI_DmaCopy16(GXi_DmaId, src, screenBase + offset, size);
+    } else {
+        MIi_CpuCopy16(src, screenBase + offset, size);
     }
-    MIi_CpuCopy16(a0, v1 + a1, a2);
 }
 
-void GX_LoadBG2Scr(const void *a0, s32 a1, u32 a2) {
-    s32 v1;
-    s32 v2;
+void GX_LoadBG2Scr(const void *src, u32 offset, u32 size) {
+    u8 *screenBase = (u8 *) G2_GetBG2ScrPtr();
 
-    v1 = G2_GetBG2ScrPtr();
-    v2 = GXi_DmaId;
-    if (v2 != -1 && a2 > 0x1c) {
-        MI_DmaCopy16(v2, a0, v1 + a1, a2);
-        return;
+    if (GXi_DmaId != -1 && size > 0x1c) {
+        MI_DmaCopy16(GXi_DmaId, src, screenBase + offset, size);
+    } else {
+        MIi_CpuCopy16(src, screenBase + offset, size);
     }
-    MIi_CpuCopy16(a0, v1 + a1, a2);
 }
 
-void GXS_LoadBG2Scr(void *a0, s32 a1, u32 a2) {
-    s32 v1;
-    s32 v2;
+void GXS_LoadBG2Scr(const void *src, u32 offset, u32 size) {
+    u8 *screenBase = (u8 *) G2S_GetBG2ScrPtr();
 
-    v1 = G2S_GetBG2ScrPtr();
-    v2 = GXi_DmaId;
-    if (v2 != -1 && a2 > 0x1c) {
-        MI_DmaCopy16(v2, a0, v1 + a1, a2);
-        return;
+    if (GXi_DmaId != -1 && size > 0x1c) {
+        MI_DmaCopy16(GXi_DmaId, src, screenBase + offset, size);
+    } else {
+        MIi_CpuCopy16(src, screenBase + offset, size);
     }
-    MIi_CpuCopy16(a0, v1 + a1, a2);
 }
 
-void GX_LoadBG3Scr(const void *a0, u32 a1, u32 a2) {
-    s32 v1;
-    s32 v2;
+void GX_LoadBG3Scr(const void *src, u32 offset, u32 size) {
+    u8 *screenBase = (u8 *) G2_GetBG3ScrPtr();
 
-    v1 = G2_GetBG3ScrPtr();
-    v2 = GXi_DmaId;
-    if (v2 != -1 && a2 > 0x1c) {
-        MI_DmaCopy16(v2, a0, v1 + a1, a2);
-        return;
+    if (GXi_DmaId != -1 && size > 0x1c) {
+        MI_DmaCopy16(GXi_DmaId, src, screenBase + offset, size);
+    } else {
+        MIi_CpuCopy16(src, screenBase + offset, size);
     }
-    MIi_CpuCopy16(a0, v1 + a1, a2);
 }
 
-void GXS_LoadBG3Scr(void *a0, s32 a1, u32 a2) {
-    s32 v1;
-    s32 v2;
+void GXS_LoadBG3Scr(const void *src, u32 offset, u32 size) {
+    u8 *screenBase = (u8 *) G2S_GetBG3ScrPtr();
 
-    v1 = G2S_GetBG3ScrPtr();
-    v2 = GXi_DmaId;
-    if (v2 != -1 && a2 > 0x1c) {
-        MI_DmaCopy16(v2, a0, v1 + a1, a2);
-        return;
+    if (GXi_DmaId != -1 && size > 0x1c) {
+        MI_DmaCopy16(GXi_DmaId, src, screenBase + offset, size);
+    } else {
+        MIi_CpuCopy16(src, screenBase + offset, size);
     }
-    MIi_CpuCopy16(a0, v1 + a1, a2);
 }
 
-void GX_LoadBG0Char(void *a0, s32 a1, u32 a2) {
-    s32 v1;
-    s32 v2;
+void GX_LoadBG0Char(const void *src, u32 offset, u32 size) {
+    u8 *charBase = G2_GetBG0CharPtr();
 
-    v1 = G2_GetBG0CharPtr();
-    v2 = GXi_DmaId;
-    if (v2 != -1 && a2 > 0x30) {
-        MI_DmaCopy32(v2, a0, v1 + a1, a2);
-        return;
+    if (GXi_DmaId != -1 && size > 0x30) {
+        MI_DmaCopy32(GXi_DmaId, src, charBase + offset, size);
+    } else {
+        MIi_CpuCopy32(src, charBase + offset, size);
     }
-    MIi_CpuCopy32(a0, v1 + a1, a2);
 }
 
-void GXS_LoadBG0Char(void *a0, s32 a1, u32 a2) {
-    s32 v1;
-    s32 v2;
+void GXS_LoadBG0Char(const void *src, u32 offset, u32 size) {
+    u8 *charBase = G2S_GetBG0CharPtr();
 
-    v1 = G2S_GetBG0CharPtr();
-    v2 = GXi_DmaId;
-    if (v2 != -1 && a2 > 0x30) {
-        MI_DmaCopy32(v2, a0, v1 + a1, a2);
-        return;
+    if (GXi_DmaId != -1 && size > 0x30) {
+        MI_DmaCopy32(GXi_DmaId, src, charBase + offset, size);
+    } else {
+        MIi_CpuCopy32(src, charBase + offset, size);
     }
-    MIi_CpuCopy32(a0, v1 + a1, a2);
 }
 
-void GX_LoadBG1Char(void *a0, s32 a1, u32 a2) {
-    s32 v1;
-    s32 v2;
+void GX_LoadBG1Char(const void *src, u32 offset, u32 size) {
+    u8 *charBase = G2_GetBG1CharPtr();
 
-    v1 = G2_GetBG1CharPtr();
-    v2 = GXi_DmaId;
-    if (v2 != -1 && a2 > 0x30) {
-        MI_DmaCopy32(v2, a0, v1 + a1, a2);
-        return;
+    if (GXi_DmaId != -1 && size > 0x30) {
+        MI_DmaCopy32(GXi_DmaId, src, charBase + offset, size);
+    } else {
+        MIi_CpuCopy32(src, charBase + offset, size);
     }
-    MIi_CpuCopy32(a0, v1 + a1, a2);
 }
 
-void GXS_LoadBG1Char(const void *a0, u32 a1, u32 a2) {
-    s32 v1;
-    s32 v2;
+void GXS_LoadBG1Char(const void *src, u32 offset, u32 size) {
+    u8 *charBase = G2S_GetBG1CharPtr();
 
-    v1 = G2S_GetBG1CharPtr();
-    v2 = GXi_DmaId;
-    if (v2 != -1 && a2 > 0x30) {
-        MI_DmaCopy32(v2, a0, v1 + a1, a2);
-        return;
+    if (GXi_DmaId != -1 && size > 0x30) {
+        MI_DmaCopy32(GXi_DmaId, src, charBase + offset, size);
+    } else {
+        MIi_CpuCopy32(src, charBase + offset, size);
     }
-    MIi_CpuCopy32(a0, v1 + a1, a2);
 }
 
-void GX_LoadBG2Char(const void *a0, u32 a1, u32 a2) {
-    s32 v1;
-    s32 v2;
+void GX_LoadBG2Char(const void *src, u32 offset, u32 size) {
+    u8 *charBase = (u8 *) G2_GetBG2CharPtr();
 
-    v1 = G2_GetBG2CharPtr();
-    v2 = GXi_DmaId;
-    if (v2 != -1 && a2 > 0x30) {
-        MI_DmaCopy32(v2, a0, v1 + a1, a2);
-        return;
+    if (GXi_DmaId != -1 && size > 0x30) {
+        MI_DmaCopy32(GXi_DmaId, src, charBase + offset, size);
+    } else {
+        MIi_CpuCopy32(src, charBase + offset, size);
     }
-    MIi_CpuCopy32(a0, v1 + a1, a2);
 }
 
-void GXS_LoadBG2Char(void *a0, s32 a1, u32 a2) {
-    s32 v1;
-    s32 v2;
+void GXS_LoadBG2Char(const void *src, u32 offset, u32 size) {
+    u8 *charBase = (u8 *) G2S_GetBG2CharPtr();
 
-    v1 = G2S_GetBG2CharPtr();
-    v2 = GXi_DmaId;
-    if (v2 != -1 && a2 > 0x30) {
-        MI_DmaCopy32(v2, a0, v1 + a1, a2);
-        return;
+    if (GXi_DmaId != -1 && size > 0x30) {
+        MI_DmaCopy32(GXi_DmaId, src, charBase + offset, size);
+    } else {
+        MIi_CpuCopy32(src, charBase + offset, size);
     }
-    MIi_CpuCopy32(a0, v1 + a1, a2);
 }
 
-void GX_LoadBG3Char(void *a0, s32 a1, u32 a2) {
-    s32 v1;
-    s32 v2;
+void GX_LoadBG3Char(const void *src, u32 offset, u32 size) {
+    u8 *charBase = (u8 *) G2_GetBG3CharPtr();
 
-    v1 = G2_GetBG3CharPtr();
-    v2 = GXi_DmaId;
-    if (v2 != -1 && a2 > 0x30) {
-        MI_DmaCopy32(v2, a0, v1 + a1, a2);
-        return;
+    if (GXi_DmaId != -1 && size > 0x30) {
+        MI_DmaCopy32(GXi_DmaId, src, charBase + offset, size);
+    } else {
+        MIi_CpuCopy32(src, charBase + offset, size);
     }
-    MIi_CpuCopy32(a0, v1 + a1, a2);
 }
 
-void GXS_LoadBG3Char(void *a0, s32 a1, u32 a2) {
-    s32 v1;
-    s32 v2;
+void GXS_LoadBG3Char(const void *src, u32 offset, u32 size) {
+    u8 *charBase = (u8 *) G2S_GetBG3CharPtr();
 
-    v1 = G2S_GetBG3CharPtr();
-    v2 = GXi_DmaId;
-    if (v2 != -1 && a2 > 0x30) {
-        MI_DmaCopy32(v2, a0, v1 + a1, a2);
-        return;
+    if (GXi_DmaId != -1 && size > 0x30) {
+        MI_DmaCopy32(GXi_DmaId, src, charBase + offset, size);
+    } else {
+        MIi_CpuCopy32(src, charBase + offset, size);
     }
-    MIi_CpuCopy32(a0, v1 + a1, a2);
 }

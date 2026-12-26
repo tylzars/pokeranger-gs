@@ -38,34 +38,34 @@ s32 SOCLi_CloseCallBack(SOCLiCommandPacket *command) {
     return 0;
 }
 
-void SOCLi_CleanupSocket(SOCLSocket *a0) {
-    SOCLiSocketUdpData *v1;
-    SOCLiSocketUdpData *v2;
-    u32 v3;
-    if (a0 != NULL) {
-        a0->mStatusFlags = 0;
-        if (SOCL_SocketIsTCP(a0) != 0) {
-            SOCLi_FreeCommandPipe(&a0->mSendBlock->mCommandPipe);
-            SOCLi_FreeCommandPipe(&a0->mReceiveBlock->mCommandPipe);
-        } else if (a0->mFlagMode == SOCKET_MODE_DATAGRAM_RECEIVE) {
-            v1 = a0->mReceiveBlock->mUdpDataOut;
-            while (v1 != NULL) {
-                v2 = v1->mNext;
-                SOCLiConfigPtr->mFree(v1);
-                v1 = v2;
+void SOCLi_CleanupSocket(SOCLSocket *socket) {
+    SOCLiSocketUdpData *datagram;
+    SOCLiSocketUdpData *nextDatagram;
+    u32 interruptState;
+    if (socket != NULL) {
+        socket->mStatusFlags = 0;
+        if (SOCL_SocketIsTCP(socket) != 0) {
+            SOCLi_FreeCommandPipe(&socket->mSendBlock->mCommandPipe);
+            SOCLi_FreeCommandPipe(&socket->mReceiveBlock->mCommandPipe);
+        } else if (socket->mFlagMode == SOCKET_MODE_DATAGRAM_RECEIVE) {
+            datagram = socket->mReceiveBlock->mUdpDataOut;
+            while (datagram != NULL) {
+                nextDatagram = datagram->mNext;
+                SOCLiConfigPtr->mFree(datagram);
+                datagram = nextDatagram;
             }
-            a0->mReceiveBlock->mUdpDataSize = 0;
-            a0->mReceiveBlock->mUdpDataIn = NULL;
-            a0->mReceiveBlock->mUdpDataOut = NULL;
-            OS_WakeupThread(&a0->mReceiveBlock->mUdpDataWaiting);
-            SOCLi_FreeCommandPipe(&a0->mReceiveBlock->mCommandPipe);
-        } else if (a0->mFlagMode == SOCKET_MODE_DATAGRAM_SEND) {
-            SOCLi_FreeCommandPipe(&a0->mSendBlock->mCommandPipe);
+            socket->mReceiveBlock->mUdpDataSize = 0;
+            socket->mReceiveBlock->mUdpDataIn = NULL;
+            socket->mReceiveBlock->mUdpDataOut = NULL;
+            OS_WakeupThread(&socket->mReceiveBlock->mUdpDataWaiting);
+            SOCLi_FreeCommandPipe(&socket->mReceiveBlock->mCommandPipe);
+        } else if (socket->mFlagMode == SOCKET_MODE_DATAGRAM_SEND) {
+            SOCLi_FreeCommandPipe(&socket->mSendBlock->mCommandPipe);
         }
-        v3 = OS_DisableInterrupts();
-        SOCLi_SocketUnregister(a0);
-        SOCLi_SocketUnregisterTrash(a0);
-        SOCLiConfigPtr->mFree(a0);
-        OS_RestoreInterrupts(v3);
+        interruptState = OS_DisableInterrupts();
+        SOCLi_SocketUnregister(socket);
+        SOCLi_SocketUnregisterTrash(socket);
+        SOCLiConfigPtr->mFree(socket);
+        OS_RestoreInterrupts(interruptState);
     }
 }

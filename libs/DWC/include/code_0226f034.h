@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 DecodeBase64(const u8 *a0, u8 *a1, s32 a2, u32 a3);
+s32 DecodeBase64(const u8 *encoded, u8 *decoded, s32 encodedLength, u32 capacity);
 
 #ifdef __cplusplus
 }

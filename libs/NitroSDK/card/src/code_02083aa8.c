@@ -57,10 +57,10 @@ s32 CARD_IdentifyBackup(s32 a0) {
     return v1->mCmd->mResult == 0;
 }
 
-s32 CARD_WaitBackupAsync(void) {
+int CARD_WaitBackupAsync(void) {
     return CARDi_WaitAsync();
 }
 
-s32 CARD_TryWaitBackupAsync(void) {
+int CARD_TryWaitBackupAsync(void) {
     return CARDi_TryWaitAsync();
 }

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 NopStartup(s32 a0);
+s32 NopStartup(s32 argument);
 
 #ifdef __cplusplus
 }

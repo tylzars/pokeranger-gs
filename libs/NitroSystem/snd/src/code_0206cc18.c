@@ -3,17 +3,17 @@
 #include "code_02070cf4.h"
 #include "code_0206cb98.h"
 
-s32 CountSeqArcPlayers(s32 a0, s32 a1) {
-    s32 v1;
-    NNSSndSeqPlayer *v2;
+s32 CountSeqArcPlayers(s32 seqArcNo, s32 index) {
+    s32 count;
+    NNSSndSeqPlayer *seq;
 
-    v1 = 0;
-    for (v2 = NNS_FndGetNextListObject(&sPrioList, 0); v2 != 0; v2 = NNS_FndGetNextListObject(&sPrioList, v2)) {
-        if (v2->mSeqType == SOUND_SEQ_TYPE_ARCHIVE && v2->mSeqNo == a0 && v2->mSeqArcIndex == a1) {
-            v1++;
+    count = 0;
+    for (seq = NNS_FndGetNextListObject(&sPrioList, 0); seq != 0; seq = NNS_FndGetNextListObject(&sPrioList, seq)) {
+        if (seq->mSeqType == SOUND_SEQ_TYPE_ARCHIVE && seq->mSeqNo == seqArcNo && seq->mSeqArcIndex == index) {
+            count++;
         }
     }
-    return v1;
+    return count;
 }
 
 void NNS_SndPlayerSetVolume(NNSSndSeqPlayer **a0, int a1) {

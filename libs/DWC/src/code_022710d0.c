@@ -85,17 +85,17 @@ s32 DWC_Http_Create(struct Http *a0, struct DWCHttpParam *a1) {
     return a0->mResult;
 }
 
-s32 DWC_Http_FinishHeader(struct Http *a0) {
-    char b[7];
-    s32 n;
+s32 DWC_Http_FinishHeader(struct Http *http) {
+    char contentLengthText[7];
+    s32 contentLength;
 
-    if (DWC_Http_Add_HeaderItem(a0, "Connection", "close") != 0) {
+    if (DWC_Http_Add_HeaderItem(http, "Connection", "close") != 0) {
         return 1;
     }
-    n = strlen(strstr(a0->mSendBuffer.mStart, data_ov004_022b049c) + 4);
-    if (n != 0) {
-        OS_SNPrintf(b, 7, "%d", n);
-        if (DWC_Http_Add_HeaderItem(a0, "Content-Length", b) != 0) {
+    contentLength = strlen(strstr(http->mSendBuffer.mStart, "\r\n\r\n") + 4);
+    if (contentLength != 0) {
+        OS_SNPrintf(contentLengthText, 7, "%d", contentLength);
+        if (DWC_Http_Add_HeaderItem(http, "Content-Length", contentLengthText) != 0) {
             return 1;
         }
     }
@@ -118,29 +118,29 @@ void DWC_Http_StartThread(struct Http *a0, s32 a1) {
     OS_WakeupThreadDirect(&a0->mThread);
 }
 
-void DWC_Http_Abort(struct Http *a0) {
-    if (a0->mInitFlag != 0xff) {
+void DWC_Http_Abort(struct Http *http) {
+    if (http->mInitFlag != 0xff) {
         return;
     }
-    OS_LockMutex(&a0->mAbortMutex);
-    a0->mAbort = 1;
-    OS_UnlockMutex(&a0->mAbortMutex);
-    if (a0->mThread.mId != 0) {
-        OS_JoinThread(&a0->mThread);
+    OS_LockMutex(&http->mAbortMutex);
+    http->mAbort = 1;
+    OS_UnlockMutex(&http->mAbortMutex);
+    if (http->mThread.mId != 0) {
+        OS_JoinThread(&http->mThread);
     }
 }
 
-s32 SleepUnlessHttpAborted(struct Http *a0) {
-    if (a0->mUseHttps == 1) {
-        OS_GetLowEntropyData(a0->mEntropy);
-        MixBytesIntoRandomState(a0->mEntropy, 0x20);
+s32 SleepUnlessHttpAborted(struct Http *http) {
+    if (http->mUseHttps == 1) {
+        OS_GetLowEntropyData(http->mEntropy);
+        MixBytesIntoRandomState(http->mEntropy, 0x20);
     }
-    OS_LockMutex(&a0->mAbortMutex);
-    if (a0->mAbort == 1) {
-        OS_UnlockMutex(&a0->mAbortMutex);
+    OS_LockMutex(&http->mAbortMutex);
+    if (http->mAbort == 1) {
+        OS_UnlockMutex(&http->mAbortMutex);
         return 0;
     }
-    OS_UnlockMutex(&a0->mAbortMutex);
+    OS_UnlockMutex(&http->mAbortMutex);
     OS_Sleep(10);
     return 1;
 }
@@ -154,37 +154,37 @@ void RegisterHttpSocket(struct Http *a0) {
     CPS_SocRegister(&a0->mSoc);
 }
 
-s32 ResolveHttpHostAddress(struct Http *a0) {
-    return CPS_Resolve(a0->mHost);
+s32 ResolveHttpHostAddress(struct Http *http) {
+    return CPS_Resolve(http->mHost);
 }
 
-s32 ParseHttpContentLength(struct Http *a0) {
-    char *v1 = a0->mReceiveBuffer.mStart;
-    struct HttpBuffer *v2 = &a0->mReceiveBuffer;
-    char *v3;
-    char *v4;
-    s32 n;
-    char c;
+s32 ParseHttpContentLength(struct Http *http) {
+    char *text = http->mReceiveBuffer.mStart;
+    struct HttpBuffer *receiveBuffer = &http->mReceiveBuffer;
+    char *contentLengthText;
+    char *lengthEnd;
+    s32 labelLength;
+    char savedByte;
 
-    if (!strstr(v1, data_ov004_022b049c)) {
+    if (!strstr(text, "\r\n\r\n")) {
         return 0;
     }
-    v1 = strstr(v1, data_ov004_022b049c) + 4;
-    OS_LockMutex(&a0->mReceiveMutex);
-    a0->mReceivedBodyLength = v2->mCursor - v1;
-    OS_UnlockMutex(&a0->mReceiveMutex);
-    v3 = strstr(v2->mStart, "Content-Length: ");
-    if (!v3) {
+    text = strstr(text, "\r\n\r\n") + 4;
+    OS_LockMutex(&http->mReceiveMutex);
+    http->mReceivedBodyLength = receiveBuffer->mCursor - text;
+    OS_UnlockMutex(&http->mReceiveMutex);
+    contentLengthText = strstr(receiveBuffer->mStart, "Content-Length: ");
+    if (!contentLengthText) {
         return 1;
     }
-    n = strlen("Content-Length: ");
-    v4 = strstr(v3 + n, data_ov004_022b04cc);
-    c = *v4;
-    *v4 = 0;
-    OS_LockMutex(&a0->mReceiveMutex);
-    a0->mContentLength = StrtolBase10(v3 + n);
-    OS_UnlockMutex(&a0->mReceiveMutex);
-    *v4 = c;
+    labelLength = strlen("Content-Length: ");
+    lengthEnd = strstr(contentLengthText + labelLength, "\r\n");
+    savedByte = *lengthEnd;
+    *lengthEnd = 0;
+    OS_LockMutex(&http->mReceiveMutex);
+    http->mContentLength = StrtolBase10(contentLengthText + labelLength);
+    OS_UnlockMutex(&http->mReceiveMutex);
+    *lengthEnd = savedByte;
     return 1;
 }
 
@@ -302,73 +302,73 @@ end:
     CPS_SocUnRegister();
 }
 
-void ReleaseHttp(struct Http *a0) {
-    void (*v1)(char *, void *, s32) = a0->mUnk_1004.mFree;
+void ReleaseHttp(struct Http *httpContext) {
+    void (*freeFunc)(char *, void *, s32) = httpContext->mUnk_1004.mFree;
 
-    if (a0 == NULL) {
+    if (httpContext == NULL) {
         return;
     }
-    FreeHttpLabelValues(a0, a0->mLabelValues, 0x20);
-    FreeHttpBuffer(a0, &a0->mReceiveBuffer);
-    FreeHttpBuffer(a0, &a0->mSendBuffer);
-    if (a0->mLowReceiveBuffer != NULL) {
-        v1("FREE http->lowrecvbuf", a0->mLowReceiveBuffer, 0);
-        a0->mLowReceiveBuffer = NULL;
+    FreeHttpLabelValues(httpContext, httpContext->mLabelValues, 0x20);
+    FreeHttpBuffer(httpContext, &httpContext->mReceiveBuffer);
+    FreeHttpBuffer(httpContext, &httpContext->mSendBuffer);
+    if (httpContext->mLowReceiveBuffer != NULL) {
+        freeFunc("FREE http->lowrecvbuf", httpContext->mLowReceiveBuffer, 0);
+        httpContext->mLowReceiveBuffer = NULL;
     }
-    if (a0->mLowSendBuffer != NULL) {
-        v1("FREE http->lowsendbuf", a0->mLowSendBuffer, 0);
-        a0->mLowSendBuffer = NULL;
+    if (httpContext->mLowSendBuffer != NULL) {
+        freeFunc("FREE http->lowsendbuf", httpContext->mLowSendBuffer, 0);
+        httpContext->mLowSendBuffer = NULL;
     }
-    MI_CpuFill8(a0, 0, 0x1c14);
+    MI_CpuFill8(httpContext, 0, 0x1c14);
 }
 
-s32 DWCi_Http_WriteBasicHeader(struct Http *a0) {
-    struct HttpBuffer *v1 = &a0->mSendBuffer;
-    char *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+s32 DWCi_Http_WriteBasicHeader(struct Http *http) {
+    struct HttpBuffer *sendBuffer = &http->mSendBuffer;
+    char *format;
+    s32 hostLength;
+    s32 formatLength;
+    s32 totalLength;
 
-    if (a0->mUnk_1004.mAction == 0) {
-        v2 = "POST /%s HTTP/1.0\r\nContent-type: application/x-www-form-urlencoded\r\nHost: %s\r\n\r\n";
+    if (http->mUnk_1004.mAction == 0) {
+        format = "POST /%s HTTP/1.0\r\nContent-type: application/x-www-form-urlencoded\r\nHost: %s\r\n\r\n";
     } else {
-        v2 = "GET /%s HTTP/1.0\r\nHost: %s\r\n\r\n";
+        format = "GET /%s HTTP/1.0\r\nHost: %s\r\n\r\n";
     }
-    v3 = strlen(a0->mHost);
-    v4 = strlen(v2);
-    v5 = v3 + (v4 - 4 + strlen(a0->mPath));
-    if (InitHttpBuffer(a0, &a0->mSendBuffer, v5 + 0x400) != 1) {
+    hostLength = strlen(http->mHost);
+    formatLength = strlen(format);
+    totalLength = hostLength + (formatLength - 4 + strlen(http->mPath));
+    if (InitHttpBuffer(http, &http->mSendBuffer, totalLength + 0x400) != 1) {
         return 1;
     }
-    v1->mCursor += OS_SNPrintf(v1->mCursor, v1->mSize, v2, a0->mPath, a0->mHost);
+    sendBuffer->mCursor += OS_SNPrintf(sendBuffer->mCursor, sendBuffer->mSize, format, http->mPath, http->mHost);
     return 0;
 }
 
-s32 DWC_Http_Add_HeaderItem(struct Http *a0, const char *a1, const char *a2) {
-    s32 v2;
-    struct HttpBuffer *v1;
-    s32 v3;
-    s8 v6;
-    char *v5;
-    char *v7;
-    s32 v4;
+s32 DWC_Http_Add_HeaderItem(struct Http *http, const char *name, const char *value) {
+    s32 itemLength;
+    struct HttpBuffer *sendBuffer;
+    s32 formatLength;
+    s8 savedByte;
+    char *insertPos;
+    char *headerEnd;
+    s32 length;
 
-    v1 = &a0->mSendBuffer;
-    v2 = strlen(a2);
-    v3 = strlen("%s: %s\r\n");
-    v2 += v3 - 4 + strlen(a1);
-    v4 = v1->mEnd - v1->mCursor;
-    if (v2 + 1 > v4) {
-        if (GrowHttpBuffer(a0, v1, v2 - v4 + 1) == 0) {
+    sendBuffer = &http->mSendBuffer;
+    itemLength = strlen(value);
+    formatLength = strlen("%s: %s\r\n");
+    itemLength += formatLength - 4 + strlen(name);
+    length = sendBuffer->mEnd - sendBuffer->mCursor;
+    if (itemLength + 1 > length) {
+        if (GrowHttpBuffer(http, sendBuffer, itemLength - length + 1) == 0) {
             return 1;
         }
     }
-    v7 = strstr(v1->mStart, data_ov004_022b049c);
-    v5 = v7 + 2;
-    v6 = v7[2];
-    memmove(v5 + v2, v5, strlen(v5) + 1);
-    v4 = OS_SNPrintf(v5, v2 + 1, "%s: %s\r\n", a1, a2);
-    v5[v4] = v6;
-    v1->mCursor += v2;
+    headerEnd = strstr(sendBuffer->mStart, "\r\n\r\n");
+    insertPos = headerEnd + 2;
+    savedByte = headerEnd[2];
+    memmove(insertPos + itemLength, insertPos, strlen(insertPos) + 1);
+    length = OS_SNPrintf(insertPos, itemLength + 1, "%s: %s\r\n", name, value);
+    insertPos[length] = savedByte;
+    sendBuffer->mCursor += itemLength;
     return 0;
 }

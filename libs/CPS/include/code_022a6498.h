@@ -8,9 +8,9 @@
 extern "C" {
 #endif
 
-void ComputeLabeledDigest16(u8 *a0, u8 *a1, HttpsState *a2);
+void ComputeLabeledDigest16(u8 *digest, u8 *label, HttpsState *httpsState);
 void DeriveMasterSecret(HttpsState *a0);
-void DeriveBytesAndInitKeyStreamStates(HttpsState *a0);
+void DeriveBytesAndInitKeyStreamStates(HttpsState *httpsState);
 void rcv_client_key_exchange(HttpsState *a0, u8 *a1);
 
 #ifdef __cplusplus

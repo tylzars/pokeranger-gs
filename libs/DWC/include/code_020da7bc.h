@@ -9,7 +9,7 @@ extern "C" {
 #endif
 
 s32 MakeScrambleSeed(void);
-s32 ScramblePacketWords(u32 a0, u32 a1, s32 *a2);
+s32 ScramblePacketWords(u32 seed, u32 size, s32 *data);
 
 #ifdef __cplusplus
 }

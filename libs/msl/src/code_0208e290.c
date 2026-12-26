@@ -1,43 +1,43 @@
 #include "code_0208e290.h"
 
-void *memmove(void *a0, const void *a1, u32 a2) {
-    s8 *v1;
-    s32 v2;
-    s8 *v3;
-    s8 *v4;
-    s32 v5;
-    s8 *v6;
-    s8 *v7;
-    s32 v8;
-    v6 = a0;
-    v7 = a1;
-    v8 = a2;
+void *memmove(void *dst, const void *src, u32 count) {
+    s8 *dstBytes;
+    s32 frontByte;
+    s8 *srcEnd;
+    s8 *dstEnd;
+    s32 backByte;
+    s8 *dstStart;
+    s8 *srcBytes;
+    s32 remaining;
+    dstStart = dst;
+    srcBytes = src;
+    remaining = count;
 
-    if (v7 >= v6) {
-        v1 = v6;
-        if (v8 == 0) {
-            return v6;
+    if (srcBytes >= dstStart) {
+        dstBytes = dstStart;
+        if (remaining == 0) {
+            return dstStart;
         }
         do {
-            v2 = *v7;
-            v7++;
-            v8--;
-            *v1 = v2;
-            v1++;
-        } while (v8 != 0);
-        return v6;
+            frontByte = *srcBytes;
+            srcBytes++;
+            remaining--;
+            *dstBytes = frontByte;
+            dstBytes++;
+        } while (remaining != 0);
+        return dstStart;
     }
-    v3 = &v7[v8];
-    v4 = &v6[v8];
-    if (v8 == 0) {
-        return v6;
+    srcEnd = &srcBytes[remaining];
+    dstEnd = &dstStart[remaining];
+    if (remaining == 0) {
+        return dstStart;
     }
     do {
-        v3--;
-        v5 = *v3;
-        v8--;
-        v4--;
-        *v4 = v5;
-    } while (v8 != 0);
-    return v6;
+        srcEnd--;
+        backByte = *srcEnd;
+        remaining--;
+        dstEnd--;
+        *dstEnd = backByte;
+    } while (remaining != 0);
+    return dstStart;
 }

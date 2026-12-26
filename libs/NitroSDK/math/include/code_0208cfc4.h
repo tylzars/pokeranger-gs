@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 CopyStringUpToSize(char *a0, const char *a1, s32 a2);
+s32 CopyStringUpToSize(char *dst, const char *src, s32 size);
 
 #ifdef __cplusplus
 }

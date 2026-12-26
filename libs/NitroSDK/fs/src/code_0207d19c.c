@@ -146,5 +146,5 @@ BOOL FS_ConvertPathToFileID(FSFileID *fileID, const char *path) {
     FSFile file;
 
     FS_InitFile(&file);
-    return FSi_FindPath(&file, path, fileID, 0) != 0;
+    return FSi_FindPath(&file, path, fileID, 0) != FALSE;
 }

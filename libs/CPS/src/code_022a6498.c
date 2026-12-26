@@ -7,18 +7,18 @@
 #include "code_022a6258.h"
 #include "tcp_ip_stack.h"
 
-void ComputeLabeledDigest16(u8 *a0, u8 *a1, HttpsState *a2) {
-    u8 b0[20];
+void ComputeLabeledDigest16(u8 *digest, u8 *label, HttpsState *httpsState) {
+    u8 innerDigest[20];
 
-    CPSi_sha1_init(&a2->mScratchHash20);
-    CPSi_sha1_calc(&a2->mScratchHash20, a1, strlen(a1));
-    CPSi_sha1_calc(&a2->mScratchHash20, a2->mMasterSecret, 0x30);
-    CPSi_sha1_calc(&a2->mScratchHash20, a2->mOfferBlock, 0x40);
-    CPSi_sha1_result(&a2->mScratchHash20, b0);
-    CPSi_md5_init(&a2->mScratchHash16);
-    CPSi_md5_calc(&a2->mScratchHash16, a2->mMasterSecret, 0x30);
-    CPSi_md5_calc(&a2->mScratchHash16, b0, 0x14);
-    CPSi_md5_result(&a2->mScratchHash16, a0);
+    CPSi_sha1_init(&httpsState->mScratchHash20);
+    CPSi_sha1_calc(&httpsState->mScratchHash20, label, strlen(label));
+    CPSi_sha1_calc(&httpsState->mScratchHash20, httpsState->mMasterSecret, 0x30);
+    CPSi_sha1_calc(&httpsState->mScratchHash20, httpsState->mOfferBlock, 0x40);
+    CPSi_sha1_result(&httpsState->mScratchHash20, innerDigest);
+    CPSi_md5_init(&httpsState->mScratchHash16);
+    CPSi_md5_calc(&httpsState->mScratchHash16, httpsState->mMasterSecret, 0x30);
+    CPSi_md5_calc(&httpsState->mScratchHash16, innerDigest, 0x14);
+    CPSi_md5_result(&httpsState->mScratchHash16, digest);
 }
 
 void DeriveMasterSecret(HttpsState *a0) {
@@ -32,67 +32,67 @@ void DeriveMasterSecret(HttpsState *a0) {
     MI_CpuCopy8(b0, a0->mMasterSecret, 0x30);
 }
 
-void DeriveBytesAndInitKeyStreamStates(HttpsState *a0) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v10;
-    s32 v7;
-    u8 b0[0x15];
-    Hash20Context *v8;
-    CPSMd5Ctx *v9;
+void DeriveBytesAndInitKeyStreamStates(HttpsState *httpsState) {
+    s32 digestLength;
+    s32 keyStreamLength;
+    s32 extraLength;
+    s32 blockIndex;
+    s32 totalLength;
+    s32 repeatIndex;
+    s32 outputOffset;
+    u8 labelAndDigest[0x15];
+    Hash20Context *scratchHash20;
+    CPSMd5Ctx *scratchHash16;
 
-    switch (a0->mCommonValue) {
+    switch (httpsState->mCommonValue) {
         case 4:
-            v2 = 0x10;
-            v3 = 0x10;
-            v4 = 0;
+            digestLength = 0x10;
+            keyStreamLength = 0x10;
+            extraLength = 0;
             break;
         case 5:
-            v2 = 0x14;
-            v3 = 0x10;
-            v4 = 0;
+            digestLength = 0x14;
+            keyStreamLength = 0x10;
+            extraLength = 0;
             break;
     }
-    v6 = (v2 + v3 + v4) * 2;
-    v5 = 0;
-    if (v6 > 0) {
-        v7 = 0;
+    totalLength = (digestLength + keyStreamLength + extraLength) * 2;
+    blockIndex = 0;
+    if (totalLength > 0) {
+        outputOffset = 0;
         do {
-            v8 = &a0->mScratchHash20;
-            CPSi_sha1_init(v8);
-            b0[0] = v5 + 0x41;
-            for (v10 = 0; v10 < v5 + 1; v10++) {
-                CPSi_sha1_calc(v8, b0, 1);
+            scratchHash20 = &httpsState->mScratchHash20;
+            CPSi_sha1_init(scratchHash20);
+            labelAndDigest[0] = blockIndex + 0x41;
+            for (repeatIndex = 0; repeatIndex < blockIndex + 1; repeatIndex++) {
+                CPSi_sha1_calc(scratchHash20, labelAndDigest, 1);
             }
-            CPSi_sha1_calc(v8, a0->mMasterSecret, 0x30);
-            CPSi_sha1_calc(v8, a0->mAnswerBlock, 0x20);
-            CPSi_sha1_calc(v8, a0->mOfferBlock, 0x20);
-            CPSi_sha1_result(v8, b0 + 1);
-            v9 = &a0->mScratchHash16;
-            CPSi_md5_init(v9);
-            CPSi_md5_calc(v9, a0->mMasterSecret, 0x30);
-            CPSi_md5_calc(v9, b0 + 1, 0x14);
-            CPSi_md5_result(v9, a0->mDerivedBytes + v7);
-            v7 += 0x10;
-            v5++;
-        } while (v7 < v6);
+            CPSi_sha1_calc(scratchHash20, httpsState->mMasterSecret, 0x30);
+            CPSi_sha1_calc(scratchHash20, httpsState->mAnswerBlock, 0x20);
+            CPSi_sha1_calc(scratchHash20, httpsState->mOfferBlock, 0x20);
+            CPSi_sha1_result(scratchHash20, labelAndDigest + 1);
+            scratchHash16 = &httpsState->mScratchHash16;
+            CPSi_md5_init(scratchHash16);
+            CPSi_md5_calc(scratchHash16, httpsState->mMasterSecret, 0x30);
+            CPSi_md5_calc(scratchHash16, labelAndDigest + 1, 0x14);
+            CPSi_md5_result(scratchHash16, httpsState->mDerivedBytes + outputOffset);
+            outputOffset += 0x10;
+            blockIndex++;
+        } while (outputOffset < totalLength);
     }
-    if (a0->mReceivesOfferRecord != 0) {
-        a0->mReceiveDigestBytes = a0->mDerivedBytes;
-        a0->mReceiveKeyStreamBytes = a0->mReceiveDigestBytes + v2 * 2;
-        a0->mSendDigestBytes = a0->mDerivedBytes + v2;
-        a0->mSendKeyStreamBytes = a0->mSendDigestBytes + v2 + v3;
+    if (httpsState->mReceivesOfferRecord != 0) {
+        httpsState->mReceiveDigestBytes = httpsState->mDerivedBytes;
+        httpsState->mReceiveKeyStreamBytes = httpsState->mReceiveDigestBytes + digestLength * 2;
+        httpsState->mSendDigestBytes = httpsState->mDerivedBytes + digestLength;
+        httpsState->mSendKeyStreamBytes = httpsState->mSendDigestBytes + digestLength + keyStreamLength;
     } else {
-        a0->mSendDigestBytes = a0->mDerivedBytes;
-        a0->mSendKeyStreamBytes = a0->mSendDigestBytes + v2 * 2;
-        a0->mReceiveDigestBytes = a0->mDerivedBytes + v2;
-        a0->mReceiveKeyStreamBytes = a0->mReceiveDigestBytes + v2 + v3;
+        httpsState->mSendDigestBytes = httpsState->mDerivedBytes;
+        httpsState->mSendKeyStreamBytes = httpsState->mSendDigestBytes + digestLength * 2;
+        httpsState->mReceiveDigestBytes = httpsState->mDerivedBytes + digestLength;
+        httpsState->mReceiveKeyStreamBytes = httpsState->mReceiveDigestBytes + digestLength + keyStreamLength;
     }
-    CPSi_rc4_init(a0->mReceiveKeyStreamState, a0->mReceiveKeyStreamBytes, 0x10);
-    CPSi_rc4_init(a0->mSendKeyStreamState, a0->mSendKeyStreamBytes, 0x10);
+    CPSi_rc4_init(httpsState->mReceiveKeyStreamState, httpsState->mReceiveKeyStreamBytes, 0x10);
+    CPSi_rc4_init(httpsState->mSendKeyStreamState, httpsState->mSendKeyStreamBytes, 0x10);
 }
 
 void rcv_client_key_exchange(HttpsState *a0, u8 *a1) {

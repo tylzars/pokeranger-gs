@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 ComputeInverseSqrt(s32 value);
+s32 ComputeInverseSqrt(s32 radicand);
 
 #ifdef __cplusplus
 }

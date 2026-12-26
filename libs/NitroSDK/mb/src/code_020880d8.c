@@ -7,6 +7,6 @@ u8 *MBi_MakeParentSendBuffer(ParentMessage *message, u8 *output);
 int MBi_CommParentSendMsg(u8 messageKind, u32 childMask) {
     ParentMessage message;
     message.mKind = messageKind;
-    MBi_MakeParentSendBuffer(&message, (u8 *) mbc);
+    MBi_MakeParentSendBuffer(&message, mbc->mSendBuffer);
     return MBi_BlockHeaderEnd(6, childMask, mbc);
 }

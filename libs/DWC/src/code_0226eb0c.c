@@ -3,38 +3,38 @@
 #include "code_0226ca7c.h"
 #include "code_0229ff38.h"
 
-s32 ConvNetMask(s32 a0) {
-    s32 v3;
-    u32 v2;
-    s32 v1;
+s32 ConvNetMask(s32 prefixLength) {
+    s32 shiftCount;
+    u32 mask;
+    s32 hostBits;
 
-    v1 = 0x20 - a0;
-    v2 = -1;
-    v3 = 0;
-    if (v1 > 0) {
+    hostBits = 0x20 - prefixLength;
+    mask = -1;
+    shiftCount = 0;
+    if (hostBits > 0) {
         do {
-            v3++;
-            v2 <<= 1;
-        } while (v3 < v1);
+            shiftCount++;
+            mask <<= 1;
+        } while (shiftCount < hostBits);
     }
-    return (v2 << 0x18) & 0xff000000 | ((v2 << 8) & 0xff0000 | ((v2 >> 0x18) & 0xff | (v2 >> 8) & 0xff00));
+    return (mask << 0x18) & 0xff000000 | ((mask << 8) & 0xff0000 | ((mask >> 0x18) & 0xff | (mask >> 8) & 0xff00));
 }
 
-void CheckSetDNS(ACWORK *a0) {
-    DWCMemPage *v1;
-    s32 v2;
-    u32 v3;
-    u32 v4;
-    u64 v5;
+void CheckSetDNS(ACWORK *work) {
+    DWCMemPage *info;
+    s32 dnsSum;
+    u32 dns1;
+    u32 dns2;
+    u64 firstByte;
 
-    if (a0->mConnectApType < AUTO_CONNECT_AP_TYPE_NWCUSBAP_SSID) {
-        v1 = &a0->mUserInfo[DWCi_ConvConnectAPType(a0->mConnectApType)];
-        v5 = v1->mDns1[0];
-        v2 = v1->mDns1[3] + (v1->mDns1[2] + ((u8) v5 + v1->mDns1[1]));
-        if (v1->mIp[0] == 0 && v2 != 0) {
-            v3 = ConvAddress(v1->mDns1);
-            v4 = ConvAddress(v1->mDns2);
-            SOC_SetResolver(&v3, &v4);
+    if (work->mConnectApType < AUTO_CONNECT_AP_TYPE_NWCUSBAP_SSID) {
+        info = &work->mUserInfo[DWCi_ConvConnectAPType(work->mConnectApType)];
+        firstByte = info->mDns1[0];
+        dnsSum = info->mDns1[3] + (info->mDns1[2] + ((u8) firstByte + info->mDns1[1]));
+        if (info->mIp[0] == 0 && dnsSum != 0) {
+            dns1 = ConvAddress(info->mDns1);
+            dns2 = ConvAddress(info->mDns2);
+            SOC_SetResolver(&dns1, &dns2);
         }
     }
 }

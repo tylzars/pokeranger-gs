@@ -2,8 +2,8 @@
 #include "code_020830cc.h"
 #include "code_02083c0c.h"
 
-void CARD_WaitRomAsync(void) {
-    CARDi_WaitAsync();
+s32 CARD_WaitRomAsync(void) {
+    return CARDi_WaitAsync();
 }
 
 s32 CARDi_GetRomAccessor(void) {

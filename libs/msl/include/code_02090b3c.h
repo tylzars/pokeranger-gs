@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-char *strstr(const char *a0, const char *a1);
+char *strstr(const char *haystack, const char *needle);
 
 #ifdef __cplusplus
 }

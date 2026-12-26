@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void OS_DestroyThread(OSThread *v1);
+void OS_DestroyThread(OSThread *thread);
 
 #ifdef __cplusplus
 }

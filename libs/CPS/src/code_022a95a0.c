@@ -4,39 +4,39 @@
 
 void CPSi_big_add_part(u16 *a0, u32 a1, s32 a2, s32 a3);
 
-void CPSi_big_sqr(u16 *a0, const u16 *a1, s32 a2) {
+void CPSi_big_sqr(u16 *result, const u16 *value, s32 digitCount) {
     s32 i;
     s32 j;
-    s32 n;
+    s32 position;
     s32 k;
-    s32 v1;
-    u32 v2;
+    s32 valueDigitCount;
+    u32 product;
 
-    v1 = count_digits(a1, a2);
-    i = v1 * 2;
-    if (i < a2) {
-        MI_CpuFill8(a0 + i, 0, (a2 - i) * 2);
+    valueDigitCount = count_digits(value, digitCount);
+    i = valueDigitCount * 2;
+    if (i < digitCount) {
+        MI_CpuFill8(result + i, 0, (digitCount - i) * 2);
     }
-    for (k = 0; k < v1; k++) {
+    for (k = 0; k < valueDigitCount; k++) {
         j = k * 2;
-        if (j >= a2) {
+        if (j >= digitCount) {
             break;
         }
-        v2 = a1[k] * a1[k];
-        a0[j] = v2;
-        if (j == a2 - 1) {
+        product = value[k] * value[k];
+        result[j] = product;
+        if (j == digitCount - 1) {
             break;
         }
-        a0[j + 1] = v2 >> 16;
+        result[j + 1] = product >> 16;
     }
-    for (i = 0; i < v1; i++) {
-        for (j = i + 1; j < v1 && (n = i + j) < a2; j++) {
-            v2 = a1[j] * a1[i];
-            if (v2 <= 0x7fff8000) {
-                CPSi_big_add_part(a0, v2 * 2, n, a2);
+    for (i = 0; i < valueDigitCount; i++) {
+        for (j = i + 1; j < valueDigitCount && (position = i + j) < digitCount; j++) {
+            product = value[j] * value[i];
+            if (product <= 0x7fff8000) {
+                CPSi_big_add_part(result, product * 2, position, digitCount);
             } else {
-                CPSi_big_add_part(a0, v2, n, a2);
-                CPSi_big_add_part(a0, v2, n, a2);
+                CPSi_big_add_part(result, product, position, digitCount);
+                CPSi_big_add_part(result, product, position, digitCount);
             }
         }
     }

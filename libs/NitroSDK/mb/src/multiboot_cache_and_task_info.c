@@ -6,39 +6,39 @@
 
 s32 MBi_IsTaskAvailable(void);
 
-void MBi_EndTaskThread(void (*a)(void)) {
-    u32 b;
+void MBi_EndTaskThread(void (*done)(void)) {
+    s32 savedInterrupts;
 
-    b = OS_DisableInterrupts();
+    savedInterrupts = OS_DisableInterrupts();
     if (MBi_IsTaskAvailable() != 0) {
-        MBi_SetTask(&mbi_task_work->mStopTask, 0, a, 0);
+        MBi_SetTask(&mbi_task_work->mStopTask, 0, done, 0);
     }
-    OS_RestoreInterrupts(b);
+    OS_RestoreInterrupts(savedInterrupts);
 }
 
 struct PieceState data_020cf544;
 
-void MBi_SetChildMPMaxSize(s32 a0) {
-    s32 v1;
+void MBi_SetChildMPMaxSize(s32 packetSize) {
+    s32 pieceSize;
 
-    v1 = a0 - 2;
-    data_020cf544.mPieceSize = v1;
-    data_020cf544.mPieceCount = 0x1e / v1;
+    pieceSize = packetSize - 2;
+    data_020cf544.mPieceSize = pieceSize;
+    data_020cf544.mPieceCount = 0x1e / pieceSize;
     data_020cf544.mBufSize = 0x1e;
 }
 
-void MBi_SetParentPieceBuffer(MbRequestPieceBuf *a0) {
-    data_020cf544.mPieceBuffer = a0;
-    MI_CpuFill8(a0, 0, sizeof(MbRequestPieceBuf));
+void MBi_SetParentPieceBuffer(MbRequestPieceBuf *buffer) {
+    data_020cf544.mPieceBuffer = buffer;
+    MI_CpuFill8(buffer, 0, sizeof(MbRequestPieceBuf));
 }
 
-void MBi_ClearParentPieceBuffer(s32 a0) {
-    s32 v1;
+void MBi_ClearParentPieceBuffer(s32 child) {
+    s32 childIndex;
 
     if (data_020cf544.mPieceBuffer == 0) {
         return;
     }
-    v1 = a0 - 1;
-    MI_CpuFill8(data_020cf544.mPieceBuffer->mDataBuf + v1 * 32, 0, 30);
-    data_020cf544.mPieceBuffer->mDataBmp[v1] = 0;
+    childIndex = child - 1;
+    MI_CpuFill8(data_020cf544.mPieceBuffer->mDataBuf + childIndex * 32, 0, 30);
+    data_020cf544.mPieceBuffer->mDataBmp[childIndex] = 0;
 }

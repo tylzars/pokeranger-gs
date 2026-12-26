@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 FS_UnloadOverlayImage(FSOverlayInfo *a0);
+u32 FS_UnloadOverlayImage(FSOverlayInfo *info);
 
 #ifdef __cplusplus
 }

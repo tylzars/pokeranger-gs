@@ -12,7 +12,7 @@ extern "C" {
 
 extern const struct CharCanvasVtable data_0209ca08;
 
-void NNS_G2dCharCanvasInitForBG(void *a0, u8 *a1, s32 a2, s32 a3, s32 a4);
+void NNS_G2dCharCanvasInitForBG(void *pCanvas, void *charBase, s32 areaWidth, s32 areaHeight, s32 colorMode);
 
 #ifdef __cplusplus
 }

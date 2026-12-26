@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void StrmAlarmCallback(NNSSndStrm *a0);
+void StrmAlarmCallback(void *stream);
 
 #ifdef __cplusplus
 }

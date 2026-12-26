@@ -24,10 +24,10 @@ void *NNS_SndHeapAlloc(NNSSndHeap *heap, s32 size, Unk0205f320Cb callback, void 
 }
 
 s32 NNS_SndHeapSaveState(NNSSndHeap *heap) {
-    if (NNS_FndRecordStateForFrmHeap(heap->mHandle, heap->mSectionList.mCount) == 0) {
+    if (NNS_FndRecordStateForFrmHeap(heap->mHandle, heap->mSectionList.mCount) == FALSE) {
         return -1;
     }
-    if (NewSection(heap) != 0) {
+    if (NewSection(heap) != FALSE) {
         return heap->mSectionList.mCount - 1;
     }
     NNS_FndFreeByStateToFrmHeap(heap->mHandle, 0);

@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-void BankDisposeCallback(s32 a0, s32 a1, NNSSndArc *a2, s32 a3);
-void WaveArcDisposeCallback(s32 a0, s32 a1, NNSSndArc *a2, s32 a3);
+void BankDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
+void WaveArcDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 
 #ifdef __cplusplus
 }

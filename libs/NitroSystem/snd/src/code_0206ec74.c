@@ -8,64 +8,52 @@
 #include "code_0206ef2c.h"
 #include "code_0206efac.h"
 
-NNSSndSeqData *LoadSeq(u32 a0, NNSSndHeap *a1, BOOL a2) {
-    void *v1;
-    void *v2;
+NNSSndSeqData *LoadSeq(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {
+    NNSSndSeqData *p = NNS_SndArcGetFileAddress(fileId);
 
-    v1 = NNS_SndArcGetFileAddress(a0);
-    if (v1 == 0) {
-        v2 = a2 == 0 ? 0 : ((u8 *) NNS_SndArcGetCurrent());
-        v1 = NNSi_SndArcLoadFile(a0, (s32) SeqDisposeCallback, v2, a0, a1);
-        if (a2 != 0 && v1 != 0) {
-            NNS_SndArcSetFileAddress(a0, v1);
+    if (p == 0) {
+        p = NNSi_SndArcLoadFile(fileId, SeqDisposeCallback, bSetAddr ? NNS_SndArcGetCurrent() : 0, fileId, heap);
+        if (bSetAddr != 0 && p != 0) {
+            NNS_SndArcSetFileAddress(fileId, p);
         }
     }
-    return (NNSSndSeqData *) (v1);
+    return p;
 }
 
-NNSSndSeqArc *LoadSeqArc(u32 a0, NNSSndHeap *a1, BOOL a2) {
-    void *v1;
-    void *v2;
+NNSSndSeqArc *LoadSeqArc(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {
+    NNSSndSeqArc *p = NNS_SndArcGetFileAddress(fileId);
 
-    v1 = NNS_SndArcGetFileAddress(a0);
-    if (v1 == 0) {
-        v2 = a2 == 0 ? 0 : ((u8 *) NNS_SndArcGetCurrent());
-        v1 = NNSi_SndArcLoadFile(a0, (s32) SeqDisposeCallback, v2, a0, a1);
-        if (a2 != 0 && v1 != 0) {
-            NNS_SndArcSetFileAddress(a0, v1);
+    if (p == 0) {
+        p = NNSi_SndArcLoadFile(fileId, SeqDisposeCallback, bSetAddr ? NNS_SndArcGetCurrent() : 0, fileId, heap);
+        if (bSetAddr != 0 && p != 0) {
+            NNS_SndArcSetFileAddress(fileId, p);
         }
     }
-    return (NNSSndSeqArc *) (v1);
+    return p;
 }
 
-SNDBankData *LoadBank(u32 a0, NNSSndHeap *a1, BOOL a2) {
-    void *v1;
-    void *v2;
+SNDBankData *LoadBank(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {
+    SNDBankData *p = NNS_SndArcGetFileAddress(fileId);
 
-    v1 = NNS_SndArcGetFileAddress(a0);
-    if (v1 == 0) {
-        v2 = a2 == 0 ? 0 : ((u8 *) NNS_SndArcGetCurrent());
-        v1 = NNSi_SndArcLoadFile(a0, (s32) BankDisposeCallback, v2, a0, a1);
-        if (a2 != 0 && v1 != 0) {
-            NNS_SndArcSetFileAddress(a0, v1);
+    if (p == 0) {
+        p = NNSi_SndArcLoadFile(fileId, BankDisposeCallback, bSetAddr ? NNS_SndArcGetCurrent() : 0, fileId, heap);
+        if (bSetAddr != 0 && p != 0) {
+            NNS_SndArcSetFileAddress(fileId, p);
         }
     }
-    return (SNDBankData *) (v1);
+    return p;
 }
 
-SNDWaveArc *LoadWaveArc(u32 a0, NNSSndHeap *a1, BOOL a2) {
-    void *v1;
-    void *v2;
+SNDWaveArc *LoadWaveArc(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {
+    SNDWaveArc *p = NNS_SndArcGetFileAddress(fileId);
 
-    v1 = NNS_SndArcGetFileAddress(a0);
-    if (v1 == 0) {
-        v2 = a2 == 0 ? 0 : ((u8 *) NNS_SndArcGetCurrent());
-        v1 = NNSi_SndArcLoadFile(a0, (s32) WaveArcDisposeCallback, v2, a0, a1);
-        if (a2 != 0 && v1 != 0) {
-            NNS_SndArcSetFileAddress(a0, v1);
+    if (p == 0) {
+        p = NNSi_SndArcLoadFile(fileId, WaveArcDisposeCallback, bSetAddr ? NNS_SndArcGetCurrent() : 0, fileId, heap);
+        if (bSetAddr != 0 && p != 0) {
+            NNS_SndArcSetFileAddress(fileId, p);
         }
     }
-    return (SNDWaveArc *) (v1);
+    return p;
 }
 
 struct Unkov004_022f2d06_3 {

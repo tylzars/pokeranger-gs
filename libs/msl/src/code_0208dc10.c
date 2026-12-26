@@ -1,10 +1,15 @@
 #include "code_0208dc10.h"
 
-s32 Abs(s32 a0) {
-    if (a0 < 0) {
-        a0 = -a0;
+u32 Abs(u32 value) {
+    u32 absValue = value;
+    s32 left;
+    s32 right;
+    left = absValue;
+    right = 0u;
+    if (left < right) {
+        absValue = (0u) - (absValue);
     }
-    return a0;
+    return absValue;
 }
 
-void ConvertNewlinesNop(u8 *a0, u32 *a1) {}
+void ConvertNewlinesNop(u8 *buffer, u32 *remaining) {}

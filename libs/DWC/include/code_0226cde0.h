@@ -8,11 +8,11 @@
 extern "C" {
 #endif
 
-s32 FindApTypeBySsid(WMBssDesc *a0, ACWORK *a1);
-s32 AddList(u32 a0, WMBssDesc *a1, u8 a2, ACWORK *a3);
-void SetDataListTail(u8 a0, WMBssDesc *a1, u8 a2, ACWORK *a3);
-void UpDateList(u32 a0, WMBssDesc *a1, u8 a2, ACWORK *a3);
-void SortList(u32 a0, ACWORK *a1);
+s32 FindApTypeBySsid(WMBssDesc *bssdesc, ACWORK *work);
+s32 AddList(u32 type, WMBssDesc *bssdesc, u8 channel, ACWORK *work);
+void SetDataListTail(u8 type, WMBssDesc *bssdesc, u8 channel, ACWORK *work);
+void UpDateList(u32 listIndex, WMBssDesc *bssdesc, u8 channel, ACWORK *work);
+void SortList(u32 listIndex, ACWORK *work);
 
 #ifdef __cplusplus
 }

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 SOC_Recv(s32 a0, void *a1, s32 a2, s32 a3);
+s32 SOC_Recv(s32 sockObj, void *buffer, s32 length, s32 flags);
 
 #ifdef __cplusplus
 }

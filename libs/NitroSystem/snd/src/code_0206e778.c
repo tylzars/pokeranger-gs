@@ -11,7 +11,7 @@ void NNS_FndInitList(NNSFndList *list, u16 offset);
 BOOL InitHeap(NNSSndHeap *heap, void *handle) {
     NNS_FndInitList(&heap->mSectionList, 12);
     heap->mHandle = handle;
-    return NewSection(heap) != 0;
+    return NewSection(heap) != FALSE;
 }
 
 BOOL NewSection(NNSSndHeap *heap) {
@@ -19,11 +19,11 @@ BOOL NewSection(NNSSndHeap *heap) {
 
     newSection = NNS_FndAllocFromFrmHeapEx(heap->mHandle, 0x14, 4);
     if (newSection == 0) {
-        return 0;
+        return FALSE;
     }
     InitHeapSection(newSection);
     NNS_FndAppendListObject(&heap->mSectionList, newSection);
-    return 1;
+    return TRUE;
 }
 
 void EraseSync(void) {

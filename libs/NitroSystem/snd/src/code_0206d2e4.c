@@ -5,18 +5,17 @@
 extern NNSFndList sFreeList;
 
 void ShutdownPlayer(NNSSndSeqPlayer *seq) {
-    NNSSndHandle *h = seq->mHandle;
-    NNSSndPlayer *g;
+    NNSSndPlayer *playerSlot;
 
-    if (h != 0) {
-        h->mPlayer = 0;
+    if (seq->mHandle != 0) {
+        seq->mHandle->mPlayer = 0;
         seq->mHandle = 0;
     }
-    g = seq->mPlayer;
-    NNS_FndRemoveListObject(&g->mPlayerList, seq);
+    playerSlot = seq->mPlayer;
+    NNS_FndRemoveListObject(&playerSlot->mPlayerList, seq);
     seq->mPlayer = 0;
     if (seq->mHeap != 0) {
-        NNS_FndAppendListObject(&g->mHeapList, seq->mHeap);
+        NNS_FndAppendListObject(&playerSlot->mHeapList, seq->mHeap);
         seq->mHeap->mPlayer = 0;
         seq->mHeap = 0;
     }

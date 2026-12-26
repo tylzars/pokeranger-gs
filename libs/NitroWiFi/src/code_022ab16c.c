@@ -14,7 +14,7 @@ struct Unkov004_022ac614_2 {
     /* 2144 */ u8 mUnk_2144[0x4];
 };
 
-void WcmKeepAliveAlarm(s32 a0) {
+void WcmKeepAliveAlarm(void *arg) {
     WCMi_CpsifSendNullPacket();
     WCMi_ResetKeepAliveAlarm();
 }

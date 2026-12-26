@@ -4,10 +4,10 @@
 #include "code_02076cb4.h"
 #include "code_02076de4.h"
 
-void OS_LockCard(u16 a0) {
-    OS_LockByWord(a0, (OSLockWord *) 0x27fffe0, (void (*)(...)) OSi_AllocateCardBus);
+s32 OS_LockCard(u16 lockID) {
+    return OS_LockByWord(lockID, OS_CARD_LOCK, OSi_AllocateCardBus);
 }
 
-void OS_UnlockCard(u16 a0) {
-    OS_UnlockByWord(a0, (OSLockWord *) 0x27fffe0, (void (*)(...)) OSi_FreeCardBus);
+s32 OS_UnlockCard(u16 lockID) {
+    return OS_UnlockByWord(lockID, OS_CARD_LOCK, OSi_FreeCardBus);
 }

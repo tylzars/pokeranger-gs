@@ -1,7 +1,8 @@
 #include "code_020687f4.h"
 
 NNSiFndHeapHead *InitExpHeap(void *startAddress, void *endAddress, u16 optFlag);
-NNSiFndExpHeapMBlockHead *InsertMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *target, NNSiFndExpHeapMBlockHead *prev);
+NNSiFndExpHeapMBlockHead *InsertMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *target,
+                                       NNSiFndExpHeapMBlockHead *prev);
 NNSiFndExpHeapMBlockHead *RemoveMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *block);
 NNSiFndExpHeapMBlockHead *InitMBlock(const NNSiMemRegion *region, u16 signature);
 
@@ -32,10 +33,10 @@ BOOL RecycleRegion(NNSiFndExpMBlockList *expHeap, NNSiMemRegion *region) {
         d = RemoveMBlock(expHeap, d);
     }
     if ((u32) e.mEnd - (u32) e.mStart < 16) {
-        return 0;
+        return FALSE;
     }
     InsertMBlock(expHeap, InitMBlock(&e, 0x4652), d);
-    return 1;
+    return TRUE;
 }
 
 // Sets up an Exp heap in the memory of size bytes at startAddress, or returns NULL when it is too small.

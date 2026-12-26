@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-void CPSi_big_add_part(u16 *a0, u32 a1, s32 a2, s32 a3);
-void CPSi_big_mult(u16 *a0, const u16 *a1, const u16 *a2, s32 a3);
+void CPSi_big_add_part(u16 *digits, u32 addend, s32 position, s32 digitCount);
+void CPSi_big_mult(u16 *result, const u16 *first, const u16 *second, s32 digitCount);
 
 #ifdef __cplusplus
 }

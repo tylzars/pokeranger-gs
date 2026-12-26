@@ -9,11 +9,11 @@ extern "C" {
 
 void ComputeLabeledMessageDigest16(HttpsState *a0, u8 *a1, u32 a2);
 void ComputeLabeledMessageDigest20(HttpsState *a0, u8 *a1, u32 a2);
-void CheckMessageDigestsAndSetState(HttpsState *a0, u8 *a1);
-void IncrementBigEndianBytes(u8 *a0);
-s32 XorReceivedBytesWithKeyStream(HttpsState *a0, u8 *a1, s32 a2);
-s32 XorReceivedRecordWithKeyStreamAndCheckDigest(HttpsState *a0, u8 *a1);
-s32 AppendDigestAndXorSentRecordWithKeyStream(HttpsState *a0, u8 *a1);
+void CheckMessageDigestsAndSetState(HttpsState *httpsState, u8 *receivedDigests);
+void IncrementBigEndianBytes(u8 *bytes);
+s32 XorReceivedBytesWithKeyStream(HttpsState *httpsState, u8 *bytes, s32 count);
+s32 XorReceivedRecordWithKeyStreamAndCheckDigest(HttpsState *httpsState, u8 *record);
+s32 AppendDigestAndXorSentRecordWithKeyStream(HttpsState *httpsState, u8 *record);
 
 #ifdef __cplusplus
 }

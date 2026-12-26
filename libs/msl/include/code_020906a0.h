@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-int ScanStringSourceOp(void *a0, int a1, int a2);
+int ScanStringSourceOp(void *context, int character, int operation);
 
 #ifdef __cplusplus
 }

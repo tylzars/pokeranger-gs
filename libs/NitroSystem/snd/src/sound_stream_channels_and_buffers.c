@@ -22,9 +22,10 @@ void InitStrm(NNSSndStrm *stream) {
     stream->mStartFlag = 0;
 }
 
-BOOL AllocStrmChannels(NNSSndStrm *stream, s32 count, u8 *channels) {
-    u32 mask;
+s32 AllocStrmChannels(NNSSndStrm *stream, s32 count, u8 *channels) {
+    s32 mask;
     s32 i;
+    s32 result;
 
     mask = 0;
     for (i = 0; i < count; i++) {
@@ -32,9 +33,11 @@ BOOL AllocStrmChannels(NNSSndStrm *stream, s32 count, u8 *channels) {
         mask |= 1 << channels[i];
     }
     if (NNS_SndLockChannel(mask) == 0) {
-        return FALSE;
+        result = 0;
+    } else {
+        stream->mNumChannels = count;
+        stream->mChBitMask = mask;
+        result = 1;
     }
-    stream->mNumChannels = count;
-    stream->mChBitMask = mask;
-    return TRUE;
+    return result;
 }

@@ -5,10 +5,10 @@
 #include "code_020776b4.h"
 #include "code_02077ebc.h"
 
-void StartStrmThread(NNSSndStrmThread *a0, u32 a1) {
-    OS_CreateThread(&a0->mThread, StrmWorkerLoop, a0, &a0->mThreadQueue, 0x400, a1);
-    NNS_FndInitList(&a0->mCommandList, 0);
-    OS_InitMutex(&a0->mLoadMutex);
-    a0->mThreadQueue.mHead = a0->mThreadQueue.mTail = 0;
-    OS_WakeupThreadDirect(&a0->mThread);
+void StartStrmThread(NNSSndStrmThread *worker, u32 priority) {
+    OS_CreateThread(&worker->mThread, StrmWorkerLoop, worker, &worker->mThreadQueue, 0x400, priority);
+    NNS_FndInitList(&worker->mCommandList, 0);
+    OS_InitMutex(&worker->mLoadMutex);
+    worker->mThreadQueue.mHead = worker->mThreadQueue.mTail = 0;
+    OS_WakeupThreadDirect(&worker->mThread);
 }

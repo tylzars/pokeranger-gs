@@ -7,39 +7,41 @@ u8 gWcmRssiIndex;
 u8 gWcmRssi[16];
 void OS_IrqHandler(void);
 
-BOOL WcmCpsifTryLockMutexInIRQ(OSMutex *a0) {
-    if (a0->mHolder == 0) {
-        a0->mHolder = (OSThread *) OS_IrqHandler;
-        a0->mLockCount = a0->mLockCount + 1;
-        return 1;
+BOOL WcmCpsifTryLockMutexInIRQ(OSMutex *mutex) {
+    if (mutex->mHolder == 0) {
+        mutex->mHolder = (OSThread *) OS_IrqHandler;
+        mutex->mLockCount = mutex->mLockCount + 1;
+        return TRUE;
     }
-    if (a0->mHolder == (OSThread *) OS_IrqHandler) {
-        a0->mLockCount = a0->mLockCount + 1;
-        return 1;
+    if (mutex->mHolder == (OSThread *) OS_IrqHandler) {
+        mutex->mLockCount = mutex->mLockCount + 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void WcmCpsifUnlockMutexInIRQ(OSMutex *a0) {
-    if (a0->mHolder != (OSThread *) OS_IrqHandler) {
+void WcmCpsifUnlockMutexInIRQ(OSMutex *mutex) {
+    if (mutex->mHolder != (OSThread *) OS_IrqHandler) {
         return;
     }
-    if (--a0->mLockCount != 0) {
+    if (--mutex->mLockCount != 0) {
         return;
     }
-    a0->mHolder = 0;
-    OS_WakeupThread(&a0->mQueue);
+    mutex->mHolder = 0;
+    OS_WakeupThread(&mutex->mQueue);
 }
 
 BOOL WCM_CompareBssID(const u8 *bssidLeft, const u8 *bssidRight) {
     int byteIndex;
 
-    for (byteIndex = 0; byteIndex < 6; byteIndex++) {
+    byteIndex = 0;
+    do {
         if (bssidLeft[byteIndex] != bssidRight[byteIndex]) {
-            return 0;
+            return FALSE;
         }
-    }
-    return 1;
+        byteIndex++;
+    } while (byteIndex < 6);
+    return TRUE;
 }
 
 u32 WCM_GetLinkLevel(void) {
@@ -48,7 +50,7 @@ u32 WCM_GetLinkLevel(void) {
     u32 level;
 
     savedInterrupts = OS_DisableInterrupts();
-    work = (WCMWork *) WCMi_GetSystemWork();
+    work = WCMi_GetSystemWork();
     level = 0;
     if (work != NULL && work->mPhase == WIFI_LINK_PHASE_CONNECTED) {
         level = WcmGetLinkLevel();

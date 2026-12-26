@@ -36,7 +36,7 @@ NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size) {
     if (handle == 0) {
         return 0;
     }
-    if (InitHeap(heap, handle) != 0) {
+    if (InitHeap(heap, handle) != FALSE) {
         return heap;
     }
     NNS_FndDestroyFrmHeap(handle);

@@ -15,7 +15,7 @@ void NNS_FndFreeToFrmHeap(NNSFndHeapHandle heap, int mode);
 }
 #endif
 
-s32 Abs(s32 a);
+u32 Abs(u32 value);
 
 static inline s32 func_020567f4_inline(s32 a) {
     return Abs(a);

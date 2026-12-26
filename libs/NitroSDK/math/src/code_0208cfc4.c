@@ -1,26 +1,26 @@
 #include "code_0208cfc4.h"
 #include "code_0208d024.h"
 
-s32 CopyStringUpToSize(char *a0, const char *a1, s32 a2) {
-    s32 v1;
-    s32 v3;
-    s8 *v2;
+s32 CopyStringUpToSize(char *dst, const char *src, s32 size) {
+    s32 maxLength;
+    s32 i;
+    s8 *srcCursor;
 
-    v1 = a2 - 1;
-    v2 = ((s8 *) a1);
-    v3 = 0;
-    if (v1 > 0) {
+    maxLength = size - 1;
+    srcCursor = ((s8 *) src);
+    i = 0;
+    if (maxLength > 0) {
         do {
-            a0[v3] = *v2;
-            if (*v2 == 0) {
+            dst[i] = *srcCursor;
+            if (*srcCursor == 0) {
                 break;
             }
-            v3++;
-            v2++;
-        } while (v3 < v1);
+            i++;
+            srcCursor++;
+        } while (i < maxLength);
     }
-    if (v3 >= a2 - 1 && a2 != 0) {
-        a0[v3] = 0;
+    if (i >= size - 1 && size != 0) {
+        dst[i] = 0;
     }
-    return GetStringLength(a1);
+    return GetStringLength(src);
 }

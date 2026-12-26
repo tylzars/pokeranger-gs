@@ -6,7 +6,7 @@ BOOL DWC_Auth_CheckWiFiIDNeedCreate(void) {
     DWCWiFiInfo info;
     DWCi_BM_GetWiFiInfo(&info);
     if (info.mNotAttestedId == 0 && info.mAttestedUserId == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

@@ -2,22 +2,22 @@
 
 void AddVramBlockSize(s32 a0, s32 a1, s32 *a2);
 
-void SumVramBlockSizes(NNSiGfdLnkVramBlock *a0, u32 a1) {
-    s32 b0;
+void SumVramBlockSizes(NNSiGfdLnkVramBlock *head, u32 szByte) {
+    s32 total;
 
-    b0 = 0;
-    ForEachVramBlock(a0, (s32(*)(...)) AddVramBlockSize, &b0);
+    total = 0;
+    ForEachVramBlock(head, (s32(*)(...)) AddVramBlockSize, &total);
 }
 
-void ForEachVramBlock(NNSiGfdLnkVramBlock *a0, s32 (*a1)(...), s32 *a2) {
-    NNSiGfdLnkVramBlock *v1;
+void ForEachVramBlock(NNSiGfdLnkVramBlock *head, s32 (*callback)(...), s32 *arg) {
+    NNSiGfdLnkVramBlock *block;
 
-    v1 = a0;
-    if (!v1) {
+    block = head;
+    if (!block) {
         return;
     }
     do {
-        a1(v1->mAddr, v1->mSzByte, a2);
-        v1 = v1->mPBlkNext;
-    } while (v1);
+        callback(block->mAddr, block->mSzByte, arg);
+        block = block->mPBlkNext;
+    } while (block);
 }

@@ -5,11 +5,11 @@ s32 SOCL_InetAtoH(const char *hostname);
 BOOL SOC_InetAtoN(const char *addressString, u32 *addressOut) {
     u32 hostAddress = SOCL_InetAtoH(addressString);
     if (hostAddress == 0) {
-        return 0;
+        return FALSE;
     }
     *addressOut = ((hostAddress << 24) & 0xff000000) |
                   (((hostAddress << 8) & 0xff0000) | (((hostAddress >> 24) & 0xff) | ((hostAddress >> 8) & 0xff00)));
-    return 1;
+    return TRUE;
 }
 
 void SOC_U32to4U8(u32 word, u8 *bytes) {

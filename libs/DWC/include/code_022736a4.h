@@ -48,9 +48,9 @@ struct Unkov004_022736a4C {
 extern "C" {
 #endif
 
-void DWCi_Netcheck_SetError(s32 a0);
+void DWCi_Netcheck_SetError(s32 error);
 s32 ParseServerDate(char *a0);
-s32 CreateSvcLoc(void *(*a0)(char *, s32), void (*a1)(char *, void *, s32));
+s32 CreateSvcLoc(void *(*alloc)(char *, s32), void (*freeFunc)(char *, void *, s32));
 void ReleaseSvcLoc(void);
 s32 StartSvcLocRequest(const char *a0, void *a1);
 s32 UpdateSvcLoc(void);

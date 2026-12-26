@@ -8,8 +8,8 @@ extern "C" {
 #endif
 
 void FS_ReleaseArchiveName(FSArchive *a0);
-u32 FS_LoadArchiveTables(FSArchive *a0, void *a1, u32 a2);
-s32 FS_UnloadArchiveTables(FSArchive *a0);
+u32 FS_LoadArchiveTables(FSArchive *archive, void *mem, u32 maxSize);
+s32 FS_UnloadArchiveTables(FSArchive *archive);
 
 #ifdef __cplusplus
 }

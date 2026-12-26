@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 CopyString(void *a0, const void *a1);
+s32 CopyString(void *dst, const void *src);
 
 #ifdef __cplusplus
 }

@@ -92,53 +92,53 @@ struct Unkov004_02273f6cZ {
 
 const char *gBase64Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-";
 
-s32 DWC_Auth_Base64Encode(const u8 *a0, u32 a1, char *a2, u32 a3) {
-    s32 v2;
-    u32 v3;
-    s32 v4;
-    const u8 *v1;
-    char *v6;
-    u8 v7[3];
+s32 DWC_Auth_Base64Encode(const char *src, u32 srcLength, char *dst, u32 dstLength) {
+    s32 remainingBits;
+    u32 requiredSize;
+    s32 outputChars;
+    const char *srcEnd;
+    char *dstCursor;
+    u8 readBuffer[3];
 
-    v3 = a1 / 3 * 4 + (a1 % 3 != 0 ? 4 : 0);
-    if (a2 == NULL) {
-        return v3;
+    requiredSize = srcLength / 3 * 4 + (srcLength % 3 != 0 ? 4 : 0);
+    if (dst == NULL) {
+        return requiredSize;
     }
-    if (a3 < v3) {
+    if (dstLength < requiredSize) {
         return -1;
     }
-    v1 = a0 + a1;
-    v6 = a2;
-    while (a0 != v1) {
-        s32 v5 = v1 - a0;
+    srcEnd = src + srcLength;
+    dstCursor = dst;
+    while (src != srcEnd) {
+        s32 inputBytes = srcEnd - src;
 
-        v2 = v5 * 8;
-        v4 = v2 / 6 + (v2 % 6 != 0 ? 1 : 0);
-        if (v5 >= 3) {
-            v5 = 3;
+        remainingBits = inputBytes * 8;
+        outputChars = remainingBits / 6 + (remainingBits % 6 != 0 ? 1 : 0);
+        if (inputBytes >= 3) {
+            inputBytes = 3;
         }
-        MI_CpuFill8(v7, 0, 3);
-        MI_CpuCopy8(a0, v7, v5);
-        v6[0] = gBase64Alphabet[v7[0] >> 2];
-        if (v4 >= 2) {
-            v6[1] = gBase64Alphabet[(v7[0] << 4 & 0x3f) | v7[1] >> 4];
+        MI_CpuFill8(readBuffer, 0, 3);
+        MI_CpuCopy8(src, readBuffer, inputBytes);
+        dstCursor[0] = gBase64Alphabet[readBuffer[0] >> 2];
+        if (outputChars >= 2) {
+            dstCursor[1] = gBase64Alphabet[(readBuffer[0] << 4 & 0x3f) | readBuffer[1] >> 4];
         } else {
-            v6[1] = '*';
+            dstCursor[1] = '*';
         }
-        if (v4 >= 3) {
-            v6[2] = gBase64Alphabet[(v7[1] << 2 & 0x3f) | v7[2] >> 6];
+        if (outputChars >= 3) {
+            dstCursor[2] = gBase64Alphabet[(readBuffer[1] << 2 & 0x3f) | readBuffer[2] >> 6];
         } else {
-            v6[2] = '*';
+            dstCursor[2] = '*';
         }
-        if (v4 >= 4) {
-            v6[3] = gBase64Alphabet[v7[2] & 0x3f];
+        if (outputChars >= 4) {
+            dstCursor[3] = gBase64Alphabet[readBuffer[2] & 0x3f];
         } else {
-            v6[3] = '*';
+            dstCursor[3] = '*';
         }
-        v6 += 4;
-        a0 += v5;
+        dstCursor += 4;
+        src += inputBytes;
     }
-    return v6 - a2;
+    return dstCursor - dst;
 }
 
 struct Unkov004_022740f4 {

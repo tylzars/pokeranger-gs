@@ -227,7 +227,7 @@ FSResult FSi_FindPathCommand(FSFile *p_dir) {
     const u8 *path = p_dir->mPath;
     u32 wantsDir = p_dir->mFindDirectory;
     FSi_TranslateCommand(p_dir, ARCHIVE_COMMAND_MOVE_DIR_CURSOR);
-    while (*path != 0) {
+    for (; *path != 0; path += (*path != 0)) {
         int nameLen = 0;
         u32 terminator;
         while (IsPathNameChar(terminator = path[nameLen])) {
@@ -242,14 +242,14 @@ FSResult FSi_FindPathCommand(FSFile *p_dir) {
         if (*path == '.') {
             if (nameLen == 1) {
                 path += 1;
-                goto next;
+                continue;
             }
             if ((nameLen == 2) & (path[1] == '.')) {
                 if (p_dir->mProp.h.mOwnId != 0) {
                     FSi_SeekDirDirect(p_dir, p_dir->mParentId);
                 }
                 path += 2;
-                goto next;
+                continue;
             }
         }
         if (nameLen > FS_NAME_MAX) {
@@ -274,8 +274,6 @@ FSResult FSi_FindPathCommand(FSFile *p_dir) {
             p_dir->mResult->d.mId = entry.mId.mFileId;
             return ARCHIVE_RESULT_SUCCESS;
         }
-    next:
-        path += (*path != 0);
     }
     if (wantsDir == 0) {
         return ARCHIVE_RESULT_FAILED;

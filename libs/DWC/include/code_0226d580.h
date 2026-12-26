@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-s32 GetPowerMode(ACWORK *a0);
-s32 GetAuthMode(ACWORK *a0);
+s32 GetPowerMode(ACWORK *work);
+s32 GetAuthMode(ACWORK *work);
 
 #ifdef __cplusplus
 }

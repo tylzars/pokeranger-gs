@@ -33,8 +33,7 @@ s32 SOCLi_StartupCommandPacketQueue(s32 count) {
 }
 
 s32 SOCLi_CleanupCommandPacketQueue(void) {
-    if (((struct Unk0229db68 *) &SOCLiCommandPackets)->mUnk_04.usedCount <
-        ((struct Unk0229db68 *) &SOCLiCommandPackets)->mUnk_04.msgCount) {
+    if (SOCLiCommandPacketQueue.usedCount < SOCLiCommandPacketQueue.msgCount) {
         return -1;
     }
     SOCLiConfigPtr->mFree(SOCLiCommandPackets);

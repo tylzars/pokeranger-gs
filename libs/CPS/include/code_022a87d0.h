@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void char_from_long(u8 *a0, u32 *a1, u32 a2);
+void char_from_long(u8 *bytes, u32 *words, u32 byteCount);
 
 #ifdef __cplusplus
 }

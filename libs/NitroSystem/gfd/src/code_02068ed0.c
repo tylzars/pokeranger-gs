@@ -11,164 +11,164 @@
 #include "code_0207638c.h"
 #include "vram_load_2d_graphics.h"
 
-void DoTransfer3dTex(void *a0, s32 a1, s32 a2) {
+void DoTransfer3dTex(void *source, s32 offset, s32 byteCount) {
     GX_BeginLoadTex();
-    GX_LoadTex(a0, a1, a2);
+    GX_LoadTex(source, offset, byteCount);
     GX_EndLoadTex();
 }
 
-void DoTransfer3dTexPltt(void *a0, s32 a1, s32 a2) {
+void DoTransfer3dTexPltt(void *source, s32 offset, s32 byteCount) {
     GX_BeginLoadTexPltt();
-    GX_LoadTexPltt(a0, a1, a2);
+    GX_LoadTexPltt(source, offset, byteCount);
     GX_EndLoadTexPltt();
 }
 
-void DoTransfer3dClearImageColor(void *a0, s32 a1, s32 a2) {
+void DoTransfer3dClearImageColor(void *source, s32 offset, s32 byteCount) {
     GX_BeginLoadClearImage();
-    GX_LoadClearImageColor(a0, a2);
+    GX_LoadClearImageColor(source, byteCount);
     GX_EndLoadClearImage();
 }
 
-void DoTransfer3dClearImageDepth(void *a0, s32 a1, s32 a2) {
+void DoTransfer3dClearImageDepth(void *source, s32 offset, s32 byteCount) {
     GX_BeginLoadClearImage();
-    GX_LoadClearImageDepth(a0, a2);
+    GX_LoadClearImageDepth(source, byteCount);
     GX_EndLoadClearImage();
 }
 
-void DoTransfer2dBG0CharMain(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG0Char(a0, a1, a2);
+void DoTransfer2dBG0CharMain(void *source, s32 offset, s32 byteCount) {
+    GX_LoadBG0Char(source, offset, byteCount);
 }
 
-void DoTransfer2dBG1CharMain(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG1Char(a0, a1, a2);
+void DoTransfer2dBG1CharMain(void *source, s32 offset, s32 byteCount) {
+    GX_LoadBG1Char(source, offset, byteCount);
 }
 
-void DoTransfer2dBG2CharMain(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG2Char(a0, a1, a2);
+void DoTransfer2dBG2CharMain(void *source, s32 offset, s32 byteCount) {
+    GX_LoadBG2Char(source, offset, byteCount);
 }
 
-void DoTransfer2dBG3CharMain(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG3Char(a0, a1, a2);
+void DoTransfer2dBG3CharMain(void *source, s32 offset, s32 byteCount) {
+    GX_LoadBG3Char(source, offset, byteCount);
 }
 
-void DoTransfer2dBG0ScrMain(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG0Scr(a0, a1, a2);
+void DoTransfer2dBG0ScrMain(void *source, s32 offset, s32 byteCount) {
+    GX_LoadBG0Scr(source, offset, byteCount);
 }
 
-void DoTransfer2dBG1ScrMain(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG1Scr(a0, a1, a2);
+void DoTransfer2dBG1ScrMain(void *source, s32 offset, s32 byteCount) {
+    GX_LoadBG1Scr(source, offset, byteCount);
 }
 
-void DoTransfer2dBG2ScrMain(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG2Scr(a0, a1, a2);
+void DoTransfer2dBG2ScrMain(void *source, s32 offset, s32 byteCount) {
+    GX_LoadBG2Scr(source, offset, byteCount);
 }
 
-void DoTransfer2dBG3ScrMain(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG3Scr(a0, a1, a2);
+void DoTransfer2dBG3ScrMain(void *source, s32 offset, s32 byteCount) {
+    GX_LoadBG3Scr(source, offset, byteCount);
 }
 
-void DoTransfer2dBG2BmpMain(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG2Scr(a0, a1, a2);
+void DoTransfer2dBG2BmpMain(void *source, s32 offset, s32 byteCount) {
+    GX_LoadBG2Scr(source, offset, byteCount);
 }
 
-void DoTransfer2dBG3BmpMain(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG3Scr(a0, a1, a2);
+void DoTransfer2dBG3BmpMain(void *source, s32 offset, s32 byteCount) {
+    GX_LoadBG3Scr(source, offset, byteCount);
 }
 
-void DoTransfer2dObjPlttMain(void *a0, s32 a1, s32 a2) {
-    GX_LoadOBJPltt(a0, a1, a2);
+void DoTransfer2dObjPlttMain(void *source, s32 offset, s32 byteCount) {
+    GX_LoadOBJPltt(source, offset, byteCount);
 }
 
-void DoTransfer2dBGPlttMain(void *a0, s32 a1, s32 a2) {
-    GX_LoadBGPltt(a0, a1, a2);
+void DoTransfer2dBGPlttMain(void *source, s32 offset, s32 byteCount) {
+    GX_LoadBGPltt(source, offset, byteCount);
 }
 
-void DoTransfer2dObjExtPlttMain(void *a0, s32 a1, s32 a2) {
+void DoTransfer2dObjExtPlttMain(void *source, s32 offset, s32 byteCount) {
     GX_BeginLoadOBJExtPltt();
-    GX_LoadOBJExtPltt(a0, a1, a2);
+    GX_LoadOBJExtPltt(source, offset, byteCount);
     GX_EndLoadOBJExtPltt();
 }
 
-void DoTransfer2dBGExtPlttMain(void *a0, s32 a1, s32 a2) {
+void DoTransfer2dBGExtPlttMain(void *source, s32 offset, s32 byteCount) {
     GX_BeginLoadBGExtPltt();
-    GX_LoadBGExtPltt(a0, a1, a2);
+    GX_LoadBGExtPltt(source, offset, byteCount);
     GX_EndLoadBGExtPltt();
 }
 
-void DoTransfer2dObjOamMain(void *a0, s32 a1, s32 a2) {
-    GX_LoadOAM(a0, a1, a2);
+void DoTransfer2dObjOamMain(void *source, s32 offset, s32 byteCount) {
+    GX_LoadOAM(source, offset, byteCount);
 }
 
-void DoTransfer2dObjCharMain(void *a0, s32 a1, s32 a2) {
-    GX_LoadOBJ(a0, a1, a2);
+void DoTransfer2dObjCharMain(void *source, s32 offset, s32 byteCount) {
+    GX_LoadOBJ(source, offset, byteCount);
 }
 
-void DoTransfer2dBG0CharSub(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBG0Char(a0, a1, a2);
+void DoTransfer2dBG0CharSub(void *source, s32 offset, s32 byteCount) {
+    GXS_LoadBG0Char(source, offset, byteCount);
 }
 
-void DoTransfer2dBG1CharSub(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBG1Char(a0, a1, a2);
+void DoTransfer2dBG1CharSub(void *source, s32 offset, s32 byteCount) {
+    GXS_LoadBG1Char(source, offset, byteCount);
 }
 
-void DoTransfer2dBG2CharSub(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBG2Char(a0, a1, a2);
+void DoTransfer2dBG2CharSub(void *source, s32 offset, s32 byteCount) {
+    GXS_LoadBG2Char(source, offset, byteCount);
 }
 
-void DoTransfer2dBG3CharSub(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBG3Char(a0, a1, a2);
+void DoTransfer2dBG3CharSub(void *source, s32 offset, s32 byteCount) {
+    GXS_LoadBG3Char(source, offset, byteCount);
 }
 
-void DoTransfer2dBG0ScrSub(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBG0Scr(a0, a1, a2);
+void DoTransfer2dBG0ScrSub(void *source, s32 offset, s32 byteCount) {
+    GXS_LoadBG0Scr(source, offset, byteCount);
 }
 
-void DoTransfer2dBG1ScrSub(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBG1Scr(a0, a1, a2);
+void DoTransfer2dBG1ScrSub(void *source, s32 offset, s32 byteCount) {
+    GXS_LoadBG1Scr(source, offset, byteCount);
 }
 
-void DoTransfer2dBG2ScrSub(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBG2Scr(a0, a1, a2);
+void DoTransfer2dBG2ScrSub(void *source, s32 offset, s32 byteCount) {
+    GXS_LoadBG2Scr(source, offset, byteCount);
 }
 
-void DoTransfer2dBG3ScrSub(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBG3Scr(a0, a1, a2);
+void DoTransfer2dBG3ScrSub(void *source, s32 offset, s32 byteCount) {
+    GXS_LoadBG3Scr(source, offset, byteCount);
 }
 
-void DoTransfer2dBG2BmpSub(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBG2Scr(a0, a1, a2);
+void DoTransfer2dBG2BmpSub(void *source, s32 offset, s32 byteCount) {
+    GXS_LoadBG2Scr(source, offset, byteCount);
 }
 
-void DoTransfer2dBG3BmpSub(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBG3Scr(a0, a1, a2);
+void DoTransfer2dBG3BmpSub(void *source, s32 offset, s32 byteCount) {
+    GXS_LoadBG3Scr(source, offset, byteCount);
 }
 
-void DoTransfer2dObjPlttSub(void *a0, s32 a1, s32 a2) {
-    GXS_LoadOBJPltt(a0, a1, a2);
+void DoTransfer2dObjPlttSub(void *source, s32 offset, s32 byteCount) {
+    GXS_LoadOBJPltt(source, offset, byteCount);
 }
 
-void DoTransfer2dBGPlttSub(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBGPltt(a0, a1, a2);
+void DoTransfer2dBGPlttSub(void *source, s32 offset, s32 byteCount) {
+    GXS_LoadBGPltt(source, offset, byteCount);
 }
 
-void DoTransfer2dObjExtPlttSub(void *a0, s32 a1, s32 a2) {
+void DoTransfer2dObjExtPlttSub(void *source, s32 offset, s32 byteCount) {
     GXS_BeginLoadOBJExtPltt();
-    GXS_LoadOBJExtPltt(a0, a1, a2);
+    GXS_LoadOBJExtPltt(source, offset, byteCount);
     GXS_EndLoadOBJExtPltt();
 }
 
-void DoTransfer2dBGExtPlttSub(void *a0, s32 a1, s32 a2) {
+void DoTransfer2dBGExtPlttSub(void *source, s32 offset, s32 byteCount) {
     GXS_BeginLoadBGExtPltt();
-    GXS_LoadBGExtPltt(a0, a1, a2);
+    GXS_LoadBGExtPltt(source, offset, byteCount);
     GXS_EndLoadBGExtPltt();
 }
 
-void DoTransfer2dObjOamSub(void *a0, s32 a1, s32 a2) {
-    GXS_LoadOAM(a0, a1, a2);
+void DoTransfer2dObjOamSub(void *source, s32 offset, s32 byteCount) {
+    GXS_LoadOAM(source, offset, byteCount);
 }
 
-void DoTransfer2dObjCharSub(void *a0, s32 a1, s32 a2) {
-    GXS_LoadOBJ(a0, a1, a2);
+void DoTransfer2dObjCharSub(void *source, s32 offset, s32 byteCount) {
+    GXS_LoadOBJ(source, offset, byteCount);
 }
 
 void DoTransfer_(NNSGfdVramTransferTask *a0) {

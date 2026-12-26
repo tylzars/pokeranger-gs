@@ -24,7 +24,7 @@ extern "C" {
 extern "C" {
 #endif
 
-u32 GX_HBlankIntr(s32 enable);
+s32 GX_HBlankIntr(s32 enable);
 
 #ifdef __cplusplus
 }

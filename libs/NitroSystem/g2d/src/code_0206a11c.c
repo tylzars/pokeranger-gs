@@ -4,79 +4,79 @@
 
 s32 NNS_G2dResetAnimCtrlState(struct NNSG2dAnimController *a0);
 
-void RelocateOffsetTable(struct Unk0206a11cB *a0) {
-    u16 v1;
+void RelocateOffsetTable(struct Unk0206a11cB *table) {
+    u16 i;
 
-    a0->mEntries = OFFSET_PTR(u8 *, a0->mEntries, (u32) a0);
-    for (v1 = 0; v1 < a0->mNumEntries; v1++) {
-        a0->mEntries[v1] = OFFSET_PTR(u8, a0, (u32) a0->mEntries[v1]);
+    table->mEntries = OFFSET_PTR(u8 *, table->mEntries, (u32) table);
+    for (i = 0; i < table->mNumEntries; i++) {
+        table->mEntries[i] = OFFSET_PTR(u8, table, (u32) table->mEntries[i]);
     }
 }
 
-void SequenceEdgeHandle_(struct NNSG2dAnimController *a0) {
-    s32 v1;
-    NNSG2dAnimSequenceData *v2;
-    s32 v3;
-    s32 v4;
-    NNSG2dAnimSequenceData *v5;
-    NNSG2dAnimFrameData *v6;
-    NNSG2dAnimFrameData *v7;
-    NNSG2dAnimFrameData *v8;
+void SequenceEdgeHandle_(struct NNSG2dAnimController *animCtrl) {
+    s32 playMode;
+    NNSG2dAnimSequenceData *sequence;
+    s32 bouncePlayMode;
+    s32 oneWayPlayMode;
+    NNSG2dAnimSequenceData *animSequence;
+    NNSG2dAnimFrameData *current;
+    NNSG2dAnimFrameData *first;
+    NNSG2dAnimFrameData *last;
 
-    v1 = a0->mOverriddenPlayMode;
-    if (v1 == 0) {
-        v1 = a0->mPAnimSequence->mPlayMode;
+    playMode = animCtrl->mOverriddenPlayMode;
+    if (playMode == 0) {
+        playMode = animCtrl->mPAnimSequence->mPlayMode;
     }
-    switch (v1) {
+    switch (playMode) {
         case 3:
         case 4:
-            a0->mReverse ^= 1;
-            v2 = a0->mPAnimSequence;
-            if (a0->mPCurrent <= v2->mPAnmFrameArray + v2->mLoopStartFrameIdx - 1) {
-                if (a0->mCallbackFunctor.mType == 1) {
-                    a0->mCallbackFunctor.mFunc(a0->mCallbackFunctor.mParam, a0->mCurrentTime);
+            animCtrl->mReverse ^= 1;
+            sequence = animCtrl->mPAnimSequence;
+            if (animCtrl->mPCurrent <= sequence->mPAnmFrameArray + sequence->mLoopStartFrameIdx - 1) {
+                if (animCtrl->mCallbackFunctor.mType == 1) {
+                    animCtrl->mCallbackFunctor.mFunc(animCtrl->mCallbackFunctor.mParam, animCtrl->mCurrentTime);
                 }
-                v3 = a0->mOverriddenPlayMode;
-                if (v3 == 0) {
-                    v3 = a0->mPAnimSequence->mPlayMode;
+                bouncePlayMode = animCtrl->mOverriddenPlayMode;
+                if (bouncePlayMode == 0) {
+                    bouncePlayMode = animCtrl->mPAnimSequence->mPlayMode;
                 }
-                if (v3 != 2 && v3 != 4) {
-                    a0->mActive = 0;
+                if (bouncePlayMode != 2 && bouncePlayMode != 4) {
+                    animCtrl->mActive = 0;
                 } else {
-                    NNS_G2dResetAnimCtrlState(a0);
+                    NNS_G2dResetAnimCtrlState(animCtrl);
                 }
             }
             break;
         default:
-            if (a0->mCallbackFunctor.mType == 1) {
-                a0->mCallbackFunctor.mFunc(a0->mCallbackFunctor.mParam, a0->mCurrentTime);
+            if (animCtrl->mCallbackFunctor.mType == 1) {
+                animCtrl->mCallbackFunctor.mFunc(animCtrl->mCallbackFunctor.mParam, animCtrl->mCurrentTime);
             }
-            v4 = a0->mOverriddenPlayMode;
-            if (v4 == 0) {
-                v4 = a0->mPAnimSequence->mPlayMode;
+            oneWayPlayMode = animCtrl->mOverriddenPlayMode;
+            if (oneWayPlayMode == 0) {
+                oneWayPlayMode = animCtrl->mPAnimSequence->mPlayMode;
             }
-            if (v4 != 2 && v4 != 4) {
-                a0->mActive = 0;
+            if (oneWayPlayMode != 2 && oneWayPlayMode != 4) {
+                animCtrl->mActive = 0;
             } else {
-                NNS_G2dResetAnimCtrlState(a0);
+                NNS_G2dResetAnimCtrlState(animCtrl);
             }
             break;
     }
-    v5 = a0->mPAnimSequence;
-    v6 = a0->mPCurrent;
-    v7 = v5->mPAnmFrameArray;
-    v8 = v7 + v5->mNumFrames - 1;
-    if (v6 > v8) {
-        a0->mPCurrent = v8;
+    animSequence = animCtrl->mPAnimSequence;
+    current = animCtrl->mPCurrent;
+    first = animSequence->mPAnmFrameArray;
+    last = first + animSequence->mNumFrames - 1;
+    if (current > last) {
+        animCtrl->mPCurrent = last;
         return;
     }
-    if (v6 < v7) {
-        a0->mPCurrent = v7;
+    if (current < first) {
+        animCtrl->mPCurrent = first;
     }
 }
 
-void *NNS_G2dGetAnimCtrlCurrentElement(struct NNSG2dAnimController *a0) {
-    return (void *) a0->mShownFrame->mPContent;
+void *NNS_G2dGetAnimCtrlCurrentElement(struct NNSG2dAnimController *animCtrl) {
+    return animCtrl->mShownFrame->mPContent;
 }
 
 s32 NNS_G2dTickAnimCtrl(struct NNSG2dAnimController *a0, s32 a1) {
@@ -121,14 +121,14 @@ s32 NNS_G2dTickAnimCtrl(struct NNSG2dAnimController *a0, s32 a1) {
     return v1;
 }
 
-void NNS_G2dInitAnimCtrl(struct NNSG2dAnimController *a0) {
-    NNS_G2dInitAnimCallBackFunctor(&a0->mCallbackFunctor);
-    a0->mPCurrent = 0;
-    a0->mShownFrame = 0;
-    a0->mReverse = 0;
-    a0->mActive = 1;
-    a0->mCurrentTime = 0;
-    a0->mSpeed = 0x1000;
-    a0->mOverriddenPlayMode = 0;
-    a0->mPAnimSequence = 0;
+void NNS_G2dInitAnimCtrl(struct NNSG2dAnimController *animCtrl) {
+    NNS_G2dInitAnimCallBackFunctor(&animCtrl->mCallbackFunctor);
+    animCtrl->mPCurrent = 0;
+    animCtrl->mShownFrame = 0;
+    animCtrl->mReverse = 0;
+    animCtrl->mActive = 1;
+    animCtrl->mCurrentTime = 0;
+    animCtrl->mSpeed = 0x1000;
+    animCtrl->mOverriddenPlayMode = 0;
+    animCtrl->mPAnimSequence = 0;
 }

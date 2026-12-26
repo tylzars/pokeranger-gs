@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void NNS_G2dSetCellAnimationSequence(s32 a0, s32 a1);
+void NNS_G2dSetCellAnimationSequence(struct NNSG2dCellAnimation *cellAnim, NNSG2dAnimSequenceData *animSeq);
 
 #ifdef __cplusplus
 }

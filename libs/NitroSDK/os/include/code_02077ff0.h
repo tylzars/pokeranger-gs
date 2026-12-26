@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-BOOL OS_TryLockMutex(OSMutex *mutex);
+s32 OS_TryLockMutex(OSMutex *mutex);
 
 #ifdef __cplusplus
 }

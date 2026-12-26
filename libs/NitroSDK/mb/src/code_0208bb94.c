@@ -2,25 +2,25 @@
 #include "code_02079d64.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-s32 MBi_ReadFromCache(MBiCacheList *a0, s32 a1, void *a2, u32 a3) {
-    s32 v1;
-    u32 v2;
-    MBiCacheInfo *v4;
-    s32 v3;
+s32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount) {
+    s32 result;
+    u32 savedInterrupts;
+    MBiCacheInfo *range;
+    s32 rangeOffset;
 
-    v1 = 0;
-    v2 = OS_DisableInterrupts();
-    for (v4 = a0->mList; v4 < a0->mList + 4; v4++) {
-        if (v4->mState >= 2) {
-            v3 = a1 - v4->mSrc;
-            if (v3 >= 0 && v3 + a3 <= v4->mLen) {
-                MI_CpuCopy8(v4->mPtr + v3, a2, a3);
-                v1 = 1;
-                a0->mLifetime = 0;
+    result = 0;
+    savedInterrupts = OS_DisableInterrupts();
+    for (range = table->mList; range < table->mList + 4; range++) {
+        if (range->mState >= 2) {
+            rangeOffset = offset - range->mSrc;
+            if (rangeOffset >= 0 && rangeOffset + byteCount <= range->mLen) {
+                MI_CpuCopy8(range->mPtr + rangeOffset, destination, byteCount);
+                result = 1;
+                table->mLifetime = 0;
                 break;
             }
         }
     }
-    OS_RestoreInterrupts(v2);
-    return v1;
+    OS_RestoreInterrupts(savedInterrupts);
+    return result;
 }

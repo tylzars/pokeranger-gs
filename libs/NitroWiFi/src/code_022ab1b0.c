@@ -5,13 +5,13 @@
 #include "code_022aad80.h"
 
 void WcmWmReset(void) {
-    WCMWork *v1;
+    WCMWork *work;
 
-    v1 = gWcmWork;
-    if (v1->mResetting != 0) {
+    work = gWcmWork;
+    if (work->mResetting != 0) {
         return;
     }
-    v1->mResetting = 1;
+    work->mResetting = 1;
     if (WM_Reset(WcmWmcbReset) == 2) {
         return;
     }

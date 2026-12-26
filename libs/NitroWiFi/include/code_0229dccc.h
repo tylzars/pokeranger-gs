@@ -9,8 +9,8 @@
 extern "C" {
 #endif
 
-SOCLiSocketCommandPipe *GetSocketCtrlPipe(SOCLSocket *a0);
-s32 SOCLi_SendCommandPacket(SOCLiSocketCommandPipe *a0, SOCLiCommandPacket *a1);
+SOCLiSocketCommandPipe *GetSocketCtrlPipe(SOCLSocket *socket);
+s32 SOCLi_SendCommandPacket(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *packet);
 
 #ifdef __cplusplus
 }

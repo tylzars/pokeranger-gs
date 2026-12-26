@@ -106,19 +106,16 @@ void CARD_CheckEnabled(void) {
     OS_Terminate();
 }
 
-void CARD_Enable(u32 a0) {
-    gCardEnabled = a0;
+void CARD_Enable(u32 enable) {
+    gCardEnabled = enable;
 }
 
-s32 CARDi_WaitAsync(void) {
-    CARDiCommon *v1 __attribute__((aligned(4)));
-    s32 v2;
-
-    v1 = &gAccessState;
-    v2 = OS_DisableInterrupts();
-    while ((v1->mFlag & 4) != 0) {
-        OS_SleepThread((OSThreadQueue *) (&v1->mBusyQ));
+int CARDi_WaitAsync(void) {
+    CARDiCommon *c = &gAccessState;
+    u32 e = OS_DisableInterrupts();
+    while (c->mFlag & ACCESS_FLAG_BUSY) {
+        OS_SleepThread(&c->mBusyQ);
     }
-    OS_RestoreInterrupts(v2);
-    return v1->mCmd->mResult == 0;
+    OS_RestoreInterrupts(e);
+    return c->mCmd->mResult == 0;
 }

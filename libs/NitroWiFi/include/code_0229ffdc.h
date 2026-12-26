@@ -40,8 +40,8 @@ static inline u32 SOC_Startup_inline(u32 a0) {
 extern "C" {
 #endif
 
-void *AllocFunc_SOCL(u32 v3);
-void FreeFunc_SOCL(void *v2);
+void *AllocFunc_SOCL(u32 size);
+void FreeFunc_SOCL(void *memory);
 s32 SOC_Startup(void *a0);
 
 #ifdef __cplusplus

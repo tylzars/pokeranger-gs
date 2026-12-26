@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-NNSiGfdLnkVramBlock *NNSi_GfdInitLnkVramBlockPool(NNSiGfdLnkVramBlock *a0, s32 a1);
+NNSiGfdLnkVramBlock *NNSi_GfdInitLnkVramBlockPool(NNSiGfdLnkVramBlock *blocks, s32 count);
 
 #ifdef __cplusplus
 }

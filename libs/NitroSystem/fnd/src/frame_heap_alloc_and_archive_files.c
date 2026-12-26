@@ -1,37 +1,41 @@
 #include "frame_heap_alloc_and_archive_files.h"
 
-void *AllocFromHead_(NNSiFndFrmHeapHead *a, u32 b, u32 c) {
-    u8 *d;
-    u8 *e;
-    u8 *f;
-    u32 g;
-    f = a->mHeadAllocator;
-    d = (u8 *) (~(c - 1) & c - 1 + (u32) f);
-    e = (u8 *) (b + (u32) d);
-    if (e > a->mTailAllocator) {
-        return 0;
+void *AllocFromHead_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment) {
+    s32 oldHead;
+    s32 mask;
+    s32 start;
+    u32 end;
+    s32 clearSize;
+
+    oldHead = (s32) frmHeap->mHeadAllocator;
+    mask = alignment - 1;
+    start = ~mask & (mask + oldHead);
+    end = size + start;
+    if (end > (u32) frmHeap->mTailAllocator) {
+        return NULL;
     }
-    g = e - f;
-    if ((u16) (((NNSiFndHeapHead *) a - 1)->mAttribute & 0xff) & 1) {
-        MIi_CpuClear32(0, f, g);
+    clearSize = end - oldHead;
+    if (((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & 0xff) & 1) != 0) {
+        MIi_CpuClear32(0, (void *) oldHead, clearSize);
     }
-    a->mHeadAllocator = e;
-    return d;
+    frmHeap->mHeadAllocator = (u8 *) end;
+    return (void *) (start);
 }
 
-void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, u32 alignment) {
-    u8 *d;
-    u8 *e;
-    s32 f;
-    e = frmHeap->mTailAllocator;
-    d = (u8 *) ((u32) e - size & ~(alignment - 1));
-    if (d < frmHeap->mHeadAllocator) {
-        return 0;
+void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment) {
+    s32 oldTail;
+    u32 start;
+    s32 clearSize;
+
+    oldTail = (s32) frmHeap->mTailAllocator;
+    start = ~(alignment - 1) & (oldTail - size);
+    if (start < (u32) frmHeap->mHeadAllocator) {
+        return NULL;
     }
-    f = e - d;
-    if ((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & 0xff) & 1) {
-        func_02056940_inline(0, d, f);
+    clearSize = oldTail - start;
+    if (((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & 0xff) & 1) != 0) {
+        MIi_CpuClear32(0, (void *) start, clearSize);
     }
-    frmHeap->mTailAllocator = d;
-    return d;
+    frmHeap->mTailAllocator = (u8 *) start;
+    return (void *) (start);
 }

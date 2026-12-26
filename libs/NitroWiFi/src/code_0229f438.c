@@ -6,43 +6,43 @@
 s32 SOCLi_SendCommandPacket(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *packet);
 SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
 
-s32 SOCL_Close(SOCLSocket *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    SOCLiCommandPacket *v4;
-    volatile SOCLSocket *v5 = a0;
+s32 SOCL_Close(SOCLSocket *socketHandle) {
+    s32 isCreated;
+    s32 isTcp;
+    s32 flagMode;
+    SOCLiCommandPacket *cmdPacket;
+    volatile SOCLSocket *volatileSocket = socketHandle;
 
-    if ((s32) a0 <= 0) {
+    if ((s32) socketHandle <= 0) {
         return -0x1c;
     }
-    if (SOCL_SocketIsInTrash(a0) != 0) {
+    if (SOCL_SocketIsInTrash(socketHandle) != FALSE) {
         return -0x1a;
     }
-    if (SOCL_SocketIsInvalid(a0) != 0) {
+    if (SOCL_SocketIsInvalid(socketHandle) != FALSE) {
         return 0;
     }
-    v1 = 0;
-    if (a0 != 0) {
-        v1 = (a0->mStatusFlags & 1) != 0;
+    isCreated = 0;
+    if (socketHandle != 0) {
+        isCreated = (socketHandle->mStatusFlags & 1) != 0;
     }
-    if (v1 == 0) {
+    if (isCreated == 0) {
         return -0x27;
     }
-    if ((v5->mStatusFlags & 0x10) != 0) {
+    if ((volatileSocket->mStatusFlags & 0x10) != 0) {
         return -0x1a;
     }
-    v2 = 1;
-    v5->mStatusFlags |= 0x18;
-    v3 = a0->mFlagMode;
-    if (v3 != 0 && v3 != 4) {
-        v2 = 0;
+    isTcp = 1;
+    volatileSocket->mStatusFlags |= 0x18;
+    flagMode = socketHandle->mFlagMode;
+    if (flagMode != 0 && flagMode != 4) {
+        isTcp = 0;
     }
-    if (v2 != 0) {
-        SOCLi_SendCommandPacket(&a0->mSendBlock->mCommandPipe, 0);
+    if (isTcp != 0) {
+        SOCLi_SendCommandPacket(&socketHandle->mSendBlock->mCommandPipe, 0);
     }
-    v4 = SOCLi_CreateCommandPacket(SOCLi_CloseCallBack, a0, 1);
-    v4->mResponse = 0;
-    SendSocketCommandPacketInCtrlPipe(a0, (struct Unkov004_0229dce0 *) v4);
+    cmdPacket = SOCLi_CreateCommandPacket(SOCLi_CloseCallBack, socketHandle, 1);
+    cmdPacket->mResponse = 0;
+    SendSocketCommandPacketInCtrlPipe(socketHandle, cmdPacket);
     return 0;
 }

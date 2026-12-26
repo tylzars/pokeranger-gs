@@ -20,154 +20,154 @@ void ParseAndCheckItemListMessage(HttpsState *a0, u8 *a1);
 void ParseAnswerMessage(HttpsState *a0, u8 *a1);
 s32 XorReceivedRecordWithKeyStreamAndCheckDigest(struct HttpsState *a0, u8 *a1);
 
-void UpdateMessageHashes(HttpsState *a0, u8 *a1, s32 a2) {
-    CPSi_sha1_calc(&a0->mMessageHash20, a1, a2);
-    CPSi_md5_calc(&a0->mMessageHash16, a1, a2);
+void UpdateMessageHashes(HttpsState *httpsState, u8 *bytes, s32 byteCount) {
+    CPSi_sha1_calc(&httpsState->mMessageHash20, bytes, byteCount);
+    CPSi_md5_calc(&httpsState->mMessageHash16, bytes, byteCount);
 }
 
-void ProcessHttpsRecord(HttpsState *a0, u8 *a1) {
-    u8 *v1 = a1;
-    u8 *v3;
-    u32 v2;
-    u8 v4;
-    u8 v5;
-    s32 v6;
+void ProcessHttpsRecord(HttpsState *httpsState, u8 *recordArg) {
+    u8 *record = recordArg;
+    u8 *body;
+    u32 length;
+    u8 recordType;
+    u8 messageType;
+    s32 messageLength;
 
-    if (a0->mSetupState == 9) {
-        data_ov004_022f2cbc(v1);
+    if (httpsState->mSetupState == 9) {
+        data_ov004_022f2cbc(record);
         return;
     }
-    v2 = ((v1[3] << 8) + v1[4]) + 5;
-    v4 = v1[0];
-    if (((u8) (a0->mSetupState + 0xf9) <= 1 && v4 != 0x15) || (v4 == 0x15 && v2 > 7)) {
-        v2 = XorReceivedRecordWithKeyStreamAndCheckDigest(a0, v1);
-        if (a0->mSetupState == 9) {
-            data_ov004_022f2cbc(v1);
+    length = ((record[3] << 8) + record[4]) + 5;
+    recordType = record[0];
+    if (((u8) (httpsState->mSetupState + 0xf9) <= 1 && recordType != 0x15) || (recordType == 0x15 && length > 7)) {
+        length = XorReceivedRecordWithKeyStreamAndCheckDigest(httpsState, record);
+        if (httpsState->mSetupState == 9) {
+            data_ov004_022f2cbc(record);
             return;
         }
     }
-    v3 = v1 + 5;
-    v2 -= 5;
-    switch (v4) {
+    body = record + 5;
+    length -= 5;
+    switch (recordType) {
         case 0x14:
-            if (a0->mReceiveDigestBytes == 0) {
-                a0->mSetupState = 9;
+            if (httpsState->mReceiveDigestBytes == 0) {
+                httpsState->mSetupState = 9;
                 break;
             }
-            MI_CpuFill8(a0->mReceiveRecordCount, 0, 8);
-            a0->mSetupState = 7;
+            MI_CpuFill8(httpsState->mReceiveRecordCount, 0, 8);
+            httpsState->mSetupState = 7;
             break;
         case 0x15:
-            if (v3[0] == 2) {
-                a0->mSetupState = 9;
+            if (body[0] == 2) {
+                httpsState->mSetupState = 9;
             }
             break;
         case 0x16:
             do {
-                v5 = v3[0];
-                v6 = v3[3] + ((v3[1] << 16) + (v3[2] << 8));
-                v3 += 4;
-                switch (v5) {
+                messageType = body[0];
+                messageLength = body[3] + ((body[1] << 16) + (body[2] << 8));
+                body += 4;
+                switch (messageType) {
                     case 1:
-                        if (a0->mReceivesOfferRecord != 0 && a0->mSetupState == 0) {
-                            ParseOfferMessage(a0, v3);
+                        if (httpsState->mReceivesOfferRecord != 0 && httpsState->mSetupState == 0) {
+                            ParseOfferMessage(httpsState, body);
                         }
                         break;
                     case 0x10:
-                        rcv_client_key_exchange(a0, v3);
+                        rcv_client_key_exchange(httpsState, body);
                         break;
                     case 2:
-                        ParseAnswerMessage(a0, v3);
+                        ParseAnswerMessage(httpsState, body);
                         break;
                     case 0xb:
-                        ParseAndCheckItemListMessage(a0, v3);
-                        a0->mDatesSeen = 0;
+                        ParseAndCheckItemListMessage(httpsState, body);
+                        httpsState->mDatesSeen = 0;
                         break;
                     case 0xd:
-                        a0->mDatesSeen = 1;
+                        httpsState->mDatesSeen = 1;
                         break;
                     case 0xe:
-                        a0->mSetupState = 4;
+                        httpsState->mSetupState = 4;
                         break;
                     case 0x14:
-                        CheckMessageDigestsAndSetState(a0, v3);
+                        CheckMessageDigestsAndSetState(httpsState, body);
                         break;
                     default:
-                        a0->mSetupState = 9;
+                        httpsState->mSetupState = 9;
                         break;
                 }
-                UpdateMessageHashes(a0, v3 - 4, v6 + 4);
-                v3 += v6;
-                v2 -= v6 + 4;
-                if (v2 == 0) {
+                UpdateMessageHashes(httpsState, body - 4, messageLength + 4);
+                body += messageLength;
+                length -= messageLength + 4;
+                if (length == 0) {
                     break;
                 }
-            } while (a0->mSetupState != 9);
+            } while (httpsState->mSetupState != 9);
             break;
         case 0x17:
-            a0->mReceivedBlock = a1;
-            a0->mReceivedBlockOffset = 5;
-            a0->mReceivedBlockEnd = v2 + 5;
-            a0->mReceivedBlockReady = 1;
+            httpsState->mReceivedBlock = recordArg;
+            httpsState->mReceivedBlockOffset = 5;
+            httpsState->mReceivedBlockEnd = length + 5;
+            httpsState->mReceivedBlockReady = 1;
             return;
         default:
-            a0->mSetupState = 9;
+            httpsState->mSetupState = 9;
             break;
     }
-    data_ov004_022f2cbc(v1);
+    data_ov004_022f2cbc(record);
 }
 
-u8 ReadHttpsRecordAndSetState(CPSSoc *a0) {
-    HttpsState *v1 = a0->mHttpsState;
-    u32 v2;
-    u8 *v3;
-    u8 *v4;
+u8 ReadHttpsRecordAndSetState(CPSSoc *connection) {
+    HttpsState *httpsState = connection->mHttpsState;
+    u32 length;
+    u8 *header;
+    u8 *record;
 
     do {
-        v3 = CPSi_TcpReadRaw(&v2, a0);
-        if (v2 == 0) {
-            v1->mSetupState = 9;
-            return v1->mSetupState;
+        header = CPSi_TcpReadRaw(&length, connection);
+        if (length == 0) {
+            httpsState->mSetupState = 9;
+            return httpsState->mSetupState;
         }
-    } while (v2 < 5);
-    if (v3[0] == 0x80) {
-        if (v1->mReceivesOfferRecord != 0 && v1->mSetupState == 0) {
-            v2 = v3[1];
-            CPSi_SocConsumeRaw(2, a0);
-            v4 = data_ov004_022f2c90(v2);
-            if (v4 == NULL) {
-                v1->mSetupState = 9;
-                return v1->mSetupState;
+    } while (length < 5);
+    if (header[0] == 0x80) {
+        if (httpsState->mReceivesOfferRecord != 0 && httpsState->mSetupState == 0) {
+            length = header[1];
+            CPSi_SocConsumeRaw(2, connection);
+            record = data_ov004_022f2c90(length);
+            if (record == NULL) {
+                httpsState->mSetupState = 9;
+                return httpsState->mSetupState;
             }
-            if (ReadExactReceivedBytes(v4, v2, a0) == 0 && v4[0] == 1) {
-                ParseOfferMessageWithThreeByteValues(v1, v4 + 1);
+            if (ReadExactReceivedBytes(record, length, connection) == 0 && record[0] == 1) {
+                ParseOfferMessageWithThreeByteValues(httpsState, record + 1);
             } else {
-                v1->mSetupState = 9;
+                httpsState->mSetupState = 9;
             }
-            UpdateMessageHashes(v1, v4, v2);
-            data_ov004_022f2cbc(v4);
+            UpdateMessageHashes(httpsState, record, length);
+            data_ov004_022f2cbc(record);
         } else {
-            v1->mSetupState = 9;
+            httpsState->mSetupState = 9;
         }
     } else {
-        v2 = ((v3[3] << 8) + v3[4]) + 5;
-        if (v2 > 0x4805) {
-            v1->mSetupState = 9;
-            return v1->mSetupState;
+        length = ((header[3] << 8) + header[4]) + 5;
+        if (length > 0x4805) {
+            httpsState->mSetupState = 9;
+            return httpsState->mSetupState;
         }
-        v4 = data_ov004_022f2c90(v2);
-        if (v4 == NULL) {
-            v1->mSetupState = 9;
-            return v1->mSetupState;
+        record = data_ov004_022f2c90(length);
+        if (record == NULL) {
+            httpsState->mSetupState = 9;
+            return httpsState->mSetupState;
         }
-        if (ReadExactReceivedBytes(v4, v2, a0) != 0) {
-            data_ov004_022f2cbc(v4);
-            v1->mSetupState = 9;
-            return v1->mSetupState;
+        if (ReadExactReceivedBytes(record, length, connection) != 0) {
+            data_ov004_022f2cbc(record);
+            httpsState->mSetupState = 9;
+            return httpsState->mSetupState;
         }
-        ProcessHttpsRecord(v1, v4);
+        ProcessHttpsRecord(httpsState, record);
     }
-    return v1->mSetupState;
+    return httpsState->mSetupState;
 }
 
 void FillNonzeroRandomBytes(u8 *a0, s32 a1) {

@@ -27,7 +27,9 @@ void CTRDGi_InitTaskInfo(void *p) {
     MI_CpuFill8(p, 0, 0x24);
 }
 
-void CTRDGi_TaskThread(CTRDGTaskWork *w) {
+void CTRDGi_TaskThread(void *arg) {
+    CTRDGTaskWork *w = arg;
+
     CTRDGTask t;
     u32 e;
     void (*cb)(CTRDGTask *);

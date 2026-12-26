@@ -4,61 +4,61 @@
 
 s32 strcmp(const char *a0, const char *a1);
 
-void SetSslLowThreadPriority(u32 a0) {
-    data_ov004_022b306c.mSslLowThreadPriority = a0;
+void SetSslLowThreadPriority(u32 priority) {
+    data_ov004_022b306c.mSslLowThreadPriority = priority;
 }
 
 s32 LowerSslThreadPriority(void) {
-    OSThread *v1;
-    s32 v2;
+    OSThread *thread;
+    s32 savedPriority;
 
     if (data_ov004_022b306c.mSslLowThreadPriority >= 0x20) {
         return -1;
     }
-    v1 = OSi_ThreadInfo.mCurrentThread;
-    v2 = OS_GetThreadPriority(v1);
-    OS_SetThreadPriority(v1, data_ov004_022b306c.mSslLowThreadPriority);
-    return v2;
+    thread = OSi_ThreadInfo.mCurrentThread;
+    savedPriority = OS_GetThreadPriority(thread);
+    OS_SetThreadPriority(thread, data_ov004_022b306c.mSslLowThreadPriority);
+    return savedPriority;
 }
 
-void RestoreSslThreadPriority(u32 a0) {
-    if (a0 >= 0x20) {
+void RestoreSslThreadPriority(u32 priority) {
+    if (priority >= 0x20) {
         return;
     }
-    OS_SetThreadPriority(OSi_ThreadInfo.mCurrentThread, a0);
+    OS_SetThreadPriority(OSi_ThreadInfo.mCurrentThread, priority);
 }
 
-void SetAuthorityTable(CPSCaInfo **a0, s32 a1) {
-    CPSSoc *v2;
-    HttpsState *v1;
+void SetAuthorityTable(CPSCaInfo **table, s32 count) {
+    CPSSoc *connection;
+    HttpsState *httpsState;
 
-    v2 = OSi_ThreadInfo.mCurrentThread->mSpecific[0];
-    if (v2) {
-        v1 = v2->mHttpsState;
-        if (v1) {
-            v1->mAuthorities = a0;
-            v1->mAuthorityCount = a1;
+    connection = OSi_ThreadInfo.mCurrentThread->mSpecific[0];
+    if (connection) {
+        httpsState = connection->mHttpsState;
+        if (httpsState) {
+            httpsState->mAuthorities = table;
+            httpsState->mAuthorityCount = count;
         }
     }
 }
 
-CPSCaInfo *FindAuthorityByName(HttpsState *a0, const char *a1) {
-    s32 v2;
-    CPSCaInfo **v3;
-    s32 v1;
-    CPSCaInfo *v4;
+CPSCaInfo *FindAuthorityByName(HttpsState *httpsState, const char *name) {
+    s32 index;
+    CPSCaInfo **table;
+    s32 authorityCount;
+    CPSCaInfo *authority;
 
-    v1 = a0->mAuthorityCount;
-    v2 = 0;
-    if (v1 > 0) {
-        v3 = a0->mAuthorities;
+    authorityCount = httpsState->mAuthorityCount;
+    index = 0;
+    if (authorityCount > 0) {
+        table = httpsState->mAuthorities;
         do {
-            v4 = v3[v2];
-            if (strcmp(v4->mDn, a1) == 0) {
-                return v4;
+            authority = table[index];
+            if (strcmp(authority->mDn, name) == 0) {
+                return authority;
             }
-            v2++;
-        } while (v2 < v1);
+            index++;
+        } while (index < authorityCount);
     }
     return 0;
 }

@@ -10,7 +10,8 @@
 extern "C" {
 #endif
 
-s32 SOCLi_ExecWriteCommand(SOCLSocket *a0, u8 *a1, s32 a2, s32 a3, u16 a4, u32 a5, s32 a6);
+s32 SOCLi_ExecWriteCommand(SOCLSocket *socket, u8 *buffer, s32 length, s32 ringIn, u16 remotePort, u32 remoteIp,
+                           s32 isBlocking);
 
 #ifdef __cplusplus
 }

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void StopSeqPlayersBySeqNoAndArc(s32 a, s32 b, s32 c);
+void StopSeqPlayersBySeqNoAndArc(s32 seqArcNo, s32 index, u32 fadeSteps);
 
 #ifdef __cplusplus
 }

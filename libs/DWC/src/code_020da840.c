@@ -153,8 +153,8 @@ void _Z12NopLinkErrori() {}
 
 void _Z12NopLinkStatei() {}
 
-void InvalidateLinkScanBuffer(struct Unkov027_020da5a8 *a0) {
-    DC_InvalidateRange(a0, 0xc0);
+void InvalidateLinkScanBuffer(void *scanBuffer) {
+    DC_InvalidateRange(scanBuffer, 0xc0);
 }
 
 void NopLinkScanResult(void) {}

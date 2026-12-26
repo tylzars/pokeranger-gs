@@ -2,18 +2,18 @@
 
 s32 NNS_G2dTickAnimCtrl(struct NNSG2dAnimController *a0, s32 a1);
 
-s32 NNS_G2dResetAnimCtrlState(struct NNSG2dAnimController *a0) {
-    if (((a0->mSpeed > 0) ^ a0->mReverse) != 0) {
-        a0->mPCurrent = a0->mPAnimSequence->mPAnmFrameArray + a0->mPAnimSequence->mLoopStartFrameIdx;
+s32 NNS_G2dResetAnimCtrlState(struct NNSG2dAnimController *animCtrl) {
+    if (((animCtrl->mSpeed > 0) ^ animCtrl->mReverse) != 0) {
+        animCtrl->mPCurrent = animCtrl->mPAnimSequence->mPAnmFrameArray + animCtrl->mPAnimSequence->mLoopStartFrameIdx;
     } else {
-        a0->mPCurrent = a0->mPAnimSequence->mPAnmFrameArray + a0->mPAnimSequence->mNumFrames - 1;
+        animCtrl->mPCurrent = animCtrl->mPAnimSequence->mPAnmFrameArray + animCtrl->mPAnimSequence->mNumFrames - 1;
     }
-    a0->mShownFrame = a0->mPCurrent;
-    a0->mCurrentTime = 0;
-    return NNS_G2dTickAnimCtrl(a0, 0);
+    animCtrl->mShownFrame = animCtrl->mPCurrent;
+    animCtrl->mCurrentTime = 0;
+    return NNS_G2dTickAnimCtrl(animCtrl, 0);
 }
 
-void NNS_G2dBindAnimCtrl(struct NNSG2dAnimController *a0, NNSG2dAnimSequenceData *a1) {
-    a0->mPAnimSequence = a1;
-    NNS_G2dResetAnimCtrlState(a0);
+void NNS_G2dBindAnimCtrl(struct NNSG2dAnimController *animCtrl, NNSG2dAnimSequenceData *animSequence) {
+    animCtrl->mPAnimSequence = animSequence;
+    NNS_G2dResetAnimCtrlState(animCtrl);
 }

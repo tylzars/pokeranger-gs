@@ -12,8 +12,8 @@ const struct CharCanvasVtable data_0209ca08 = {DrawGlyphLine, ClearContinuous, C
 
 const struct CharCanvasVtable data_0209ca14 = {DrawGlyph1D, ClearContinuous, ClearArea1D};
 
-void NNS_G2dCharCanvasInitForBG(void *a0, u8 *a1, s32 a2, s32 a3, s32 a4) {
-    InitCharCanvas((NNSG2dCharCanvas *) a0, (u8 *) a1, a2, a3, a4, &data_0209ca08, a2);
+void NNS_G2dCharCanvasInitForBG(void *pCanvas, void *charBase, s32 areaWidth, s32 areaHeight, s32 colorMode) {
+    InitCharCanvas(pCanvas, charBase, areaWidth, areaHeight, colorMode, &data_0209ca08, areaWidth);
 }
 
 void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *a0, s32 a1, s32 a2, s32 a3, s32 a4) {

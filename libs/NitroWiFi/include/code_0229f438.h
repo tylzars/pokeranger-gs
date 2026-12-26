@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-s32 SOCL_Close(SOCLSocket *a0);
+s32 SOCL_Close(SOCLSocket *socketHandle);
 
 #ifdef __cplusplus
 }

@@ -1,11 +1,11 @@
 #include "types.h"
 
-void SplitPeerId(u32 a0, s32 *a1, s32 *a2) {
-    u32 v1;
+void SplitPeerId(u32 peerId, s32 *lowPart, s32 *highPart) {
+    u32 quotient;
 
-    v1 = a0 / 0x2710;
-    *a1 = a0 % 0x2710;
-    *a2 = v1 % 0x2710;
+    quotient = peerId / 0x2710;
+    *lowPart = peerId % 0x2710;
+    *highPart = quotient % 0x2710;
 }
 
 s32 GetPacketHeaderSize(void) {

@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-s32 SOCLi_ExecCommandPacket(SOCLiSocketCommandPipe *a0, SOCLiCommandPacket *a1);
+s32 SOCLi_ExecCommandPacket(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *packet);
 
 #ifdef __cplusplus
 }

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 DWC_GetLastError(s32 *a0);
+s32 DWC_GetLastError(s32 *errorCode);
 
 #ifdef __cplusplus
 }

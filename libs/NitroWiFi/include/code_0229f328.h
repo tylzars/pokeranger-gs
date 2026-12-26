@@ -18,7 +18,7 @@ static inline s32 SOCL_SocketIsCreated(SOCLSocket *socket) {
 extern "C" {
 #endif
 
-s32 SOCL_Shutdown(s32 socketHandle);
+s32 SOCL_Shutdown(SOCLSocket *socketHandle);
 
 #ifdef __cplusplus
 }

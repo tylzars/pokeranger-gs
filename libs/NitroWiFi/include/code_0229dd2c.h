@@ -2,13 +2,16 @@
 
 #include "types.h"
 
+struct SOCLSocket;
+struct SOCLiCommandPacket;
+
 struct Unkov004_0229dce0;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void SendSocketCommandPacketInCtrlPipe(s32 a0, struct Unkov004_0229dce0 *a1);
+void SendSocketCommandPacketInCtrlPipe(struct SOCLSocket *socket, struct SOCLiCommandPacket *packet);
 
 #ifdef __cplusplus
 }

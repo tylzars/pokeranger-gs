@@ -1,12 +1,12 @@
 #include "code_0207769c.h"
 #include "code_02078ce0.h"
 
-void OSi_CancelThreadAlarmForSleep(OSThread *a0) {
-    OSAlarm *v1;
+void OSi_CancelThreadAlarmForSleep(OSThread *thread) {
+    OSAlarm *alarm;
 
-    v1 = a0->mSpecific[3];
-    if (v1 == 0) {
+    alarm = thread->mSpecific[3];
+    if (alarm == 0) {
         return;
     }
-    OS_CancelAlarm(v1);
+    OS_CancelAlarm(alarm);
 }

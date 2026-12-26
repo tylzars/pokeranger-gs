@@ -16,7 +16,7 @@ extern "C" {
 #endif
 
 s32 SOCLi_CloseCallBack(SOCLiCommandPacket *command);
-void SOCLi_CleanupSocket(SOCLSocket *a0);
+void SOCLi_CleanupSocket(SOCLSocket *socket);
 
 #ifdef __cplusplus
 }

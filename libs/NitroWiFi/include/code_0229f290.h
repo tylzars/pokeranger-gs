@@ -29,7 +29,7 @@ typedef struct SOCLiCommandWrite {
 extern "C" {
 #endif
 
-s32 SOCLi_MemCpy(const void *destination, s32 capacity, SOCLiCommandWrite *command);
+s32 SOCLi_MemCpy(u8 *destination, s32 capacity, SOCLiCommandWrite *command);
 
 #ifdef __cplusplus
 }

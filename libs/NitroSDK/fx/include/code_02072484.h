@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void FX_SqrtAsync(s32 value);
+s32 FX_SqrtAsync(s32 radicand);
 
 #ifdef __cplusplus
 }

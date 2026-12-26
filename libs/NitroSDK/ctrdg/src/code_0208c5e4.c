@@ -127,6 +127,6 @@ void CTRDG_TerminateForPulledOut(void) {
     OS_Terminate();
 }
 
-void ReceiveCtrdgPxiReply(void) {
+void ReceiveCtrdgPxiReply(int tag, u32 data, BOOL err) {
     sCtrdgWork.mUnk_00 = 0;
 }

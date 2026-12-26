@@ -5,30 +5,37 @@
 
 SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
 
-s32 SOCL_Shutdown(s32 socketHandle) {
-    volatile SOCLSocket *volatileSocket;
-    SOCLSocket *sockObj = (SOCLSocket *) socketHandle;
+s32 SOCL_Shutdown(SOCLSocket *socketHandle) {
+    SOCLSocket *exeSocket;
+    volatile SOCLSocket *volatileSocket = socketHandle;
+    BOOL isCreated;
     SOCLiSocketSendCommandPipe *outPipe;
     SOCLiCommandPacket *cmdPacket;
-    volatileSocket = sockObj;
-    if (SOCL_SocketIsInvalid(sockObj) != 0) {
+
+    if (SOCL_SocketIsInvalid(socketHandle) != FALSE) {
         return -0x1c;
     }
-    if (SOCL_SocketIsCreated(sockObj) == 0) {
+    isCreated = FALSE;
+    if (socketHandle != NULL) {
+        isCreated = (socketHandle->mStatusFlags & SOCKET_STATUS_CREATED) != 0;
+    }
+    if (isCreated == FALSE) {
         return -0x27;
     }
-    if ((volatileSocket->mStatusFlags & SOCKET_STATUS_CONNECTED) == 0 ||
-        (volatileSocket->mStatusFlags & SOCKET_STATUS_CLOSING) != 0) {
+    if ((volatileSocket->mStatusFlags & 4) == 0 || (volatileSocket->mStatusFlags & 8) != 0) {
         return -0x38;
     }
-    volatileSocket->mStatusFlags |= SOCKET_STATUS_CLOSING;
-    outPipe = sockObj->mSendBlock;
-    if (outPipe != NULL && outPipe->mExeSocket != NULL) {
-        cmdPacket = SOCLi_CreateCommandPacket(SOCLi_ShutdownCallBack, outPipe->mExeSocket, sockObj->mFlagBlock);
-        if (cmdPacket == NULL) {
-            return -0x21;
+    volatileSocket->mStatusFlags |= 8;
+    outPipe = socketHandle->mSendBlock;
+    if (outPipe) {
+        exeSocket = outPipe->mExeSocket;
+        if (exeSocket) {
+            cmdPacket = SOCLi_CreateCommandPacket(SOCLi_ShutdownCallBack, exeSocket, socketHandle->mFlagBlock);
+            if (!cmdPacket) {
+                return -0x21;
+            }
+            return SOCLi_ExecCommandPacketInSendPipe(outPipe->mExeSocket, cmdPacket);
         }
-        return SOCLi_ExecCommandPacketInSendPipe(outPipe->mExeSocket, cmdPacket);
     }
     return 0;
 }

@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-s32 SOCL_Resolve(const char *a0);
+s32 SOCL_Resolve(const char *hostname);
 
 #ifdef __cplusplus
 }

@@ -101,30 +101,28 @@ u8 data_ov004_022b0580[4] = "%s=";
 u8 data_ov004_022b0584[5] = "&%s=";
 
 // non-matching: regs
-s32 DWC_Http_Add_PostBase64Item(struct Http *object, char *a1, const void *a2, s32 a3) {
-    struct Unkov004_022708c4_2 *a0 = (struct Unkov004_022708c4_2 *) object;
-    s32 v2;
-    struct Unk02271ad4 *v1 = (struct Unk02271ad4 *) &a0->mUnk_1f8.mUnk_1800;
-    char *v3 = a0->mUnk_1f8.mUnk_17fc == 0 ? (char *) data_ov004_022b0580 : (char *) data_ov004_022b0584;
-    s32 v4;
-    s32 v5;
+s32 DWC_Http_Add_PostBase64Item(struct Http *http, char *name, const void *data, s32 dataSize) {
+    s32 encodedLength;
+    struct HttpBuffer *sendBuffer = &http->mSendBuffer;
+    char *format = http->mPairCount == 0 ? "%s=" : "&%s=";
+    s32 spaceLeft;
+    s32 neededLength;
 
-    a0->mUnk_1f8.mUnk_17fc++;
-    v2 = ((s32(*)(const u8 *, u32, char *, u32)) DWC_Auth_Base64Encode)((const u8 *) a2, a3, 0, 0);
-    v5 = v2 + (strlen(v3) - 2 + strlen(a1));
-    v4 = v1->mUnk_08 - v1->mUnk_04;
-    if (v5 > v4) {
-        if (GrowHttpBuffer((struct Http *) a0, (struct HttpBuffer *) v1, v5 - v4 + 1) == 0) {
+    http->mPairCount++;
+    encodedLength = DWC_Auth_Base64Encode(data, dataSize, NULL, 0);
+    neededLength = encodedLength + (strlen(format) - 2 + strlen(name));
+    spaceLeft = sendBuffer->mEnd - sendBuffer->mCursor;
+    if (neededLength > spaceLeft) {
+        if (GrowHttpBuffer(http, sendBuffer, neededLength - spaceLeft + 1) == 0) {
             return 1;
         }
-        v4 = v1->mUnk_08 - v1->mUnk_04;
+        spaceLeft = sendBuffer->mEnd - sendBuffer->mCursor;
     }
-    v1->mUnk_04 += ((s32(*)(char *, s32, const char *, ...)) OS_SNPrintf)(v1->mUnk_04, v4, v3, a1);
-    if (((s32(*)(const u8 *, u32, char *, u32)) DWC_Auth_Base64Encode)((const u8 *) a2, a3, v1->mUnk_04,
-                                                                       v1->mUnk_08 - v1->mUnk_04 - 1) < 0) {
+    sendBuffer->mCursor += OS_SNPrintf(sendBuffer->mCursor, spaceLeft, format, name);
+    if (DWC_Auth_Base64Encode(data, dataSize, sendBuffer->mCursor, sendBuffer->mEnd - sendBuffer->mCursor - 1) < 0) {
         return 1;
     }
-    v1->mUnk_04 += v2;
-    *v1->mUnk_04 = 0;
+    sendBuffer->mCursor += encodedLength;
+    *sendBuffer->mCursor = 0;
     return 0;
 }

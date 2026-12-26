@@ -23,8 +23,8 @@ struct Unk0207e5e0 {
 extern "C" {
 #endif
 
-void DGT_Hash2SetSource(DGTHash2Context *v1, const u8 *v2, u32 v3);
-void DGT_Hash2GetDigest(DGTHash2Context *a0, u8 *a1);
+void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length);
+void DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest);
 
 #ifdef __cplusplus
 }

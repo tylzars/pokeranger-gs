@@ -6,23 +6,23 @@
 
 void NNSi_G2dTextCanvasDrawTextAlign(TextCanvas *a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, u8 *a6, TextDirection a7);
 
-void NNSi_G2dTextCanvasDrawTextRect(TextCanvas *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u32 a6, u8 *a7,
-                                    TextDirection a8) {
-    s32 v1;
-    s32 v2;
+void NNSi_G2dTextCanvasDrawTextRect(TextCanvas *txn, s32 drawX, s32 drawY, s32 areaWidth, s32 areaHeight, s32 color,
+                                    u32 flags, u8 *txt, TextDirection direction) {
+    s32 textHeight;
+    s32 offset;
 
-    if (a6 & 0x100) {
-        v1 = NNSi_G2dFontGetTextHeight(a0->mFont, a0->mLineSpacing, a7);
-        v2 = a4 - v1;
-        a1 += v2 * -a8.mY;
-        a2 += v2 * a8.mX;
-    } else if (a6 & 0x80) {
-        v1 = NNSi_G2dFontGetTextHeight(a0->mFont, a0->mLineSpacing, a7);
-        v2 = (a4 + 1) / 2 - (v1 + 1) / 2;
-        a1 += v2 * -a8.mY;
-        a2 += v2 * a8.mX;
+    if (flags & 0x100) {
+        textHeight = NNSi_G2dFontGetTextHeight(txn->mFont, txn->mLineSpacing, txt);
+        offset = areaHeight - textHeight;
+        drawX += offset * -direction.mY;
+        drawY += offset * direction.mX;
+    } else if (flags & 0x80) {
+        textHeight = NNSi_G2dFontGetTextHeight(txn->mFont, txn->mLineSpacing, txt);
+        offset = (areaHeight + 1) / 2 - (textHeight + 1) / 2;
+        drawX += offset * -direction.mY;
+        drawY += offset * direction.mX;
     }
-    NNSi_G2dTextCanvasDrawTextAlign(a0, a1, a2, a3, a5, a6, a7, a8);
+    NNSi_G2dTextCanvasDrawTextAlign(txn, drawX, drawY, areaWidth, color, flags, txt, direction);
 }
 
 s32 NNSi_G2dGetUnpackedFont(NNSG2dBinaryFileHeader *v2, NNSG2dFontInformation **v3) {

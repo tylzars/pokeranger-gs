@@ -8,83 +8,84 @@
 u32 OS_GetProcMode(void);
 s32 CPS_TcpConnect(void);
 
-s32 SOCLi_BindCallBack(SOCLiCommandPacket *a0) {
-    SOCLSocket *v1;
-    SOCLiSocketRecvCommandPipe *v3;
-    s32 v2;
-    s32 v4;
-    volatile SOCLSocket *v5;
+s32 SOCLi_BindCallBack(SOCLiCommandPacket *packet) {
+    SOCLSocket *sockObj;
+    SOCLiSocketRecvCommandPipe *inPipe;
+    s32 connectResult;
+    s32 flagMode;
+    volatile SOCLSocket *volatileSocket;
 
-    v1 = a0->mSocket;
-    v2 = 0;
-    v3 = v1->mReceiveBlock;
-    OS_LockMutex(&v3->mCommandPipe.mInUse);
-    CPS_SocBind(a0->mLocalPort, a0->mRemotePort, a0->mRemoteIp);
-    v3->mConsumed = v2;
-    v4 = a0->mFlagMode;
-    if (v4 == 0 || v4 == 4) {
-        v2 = CPS_TcpConnect();
+    sockObj = packet->mSocket;
+    connectResult = 0;
+    inPipe = sockObj->mReceiveBlock;
+    OS_LockMutex(&inPipe->mCommandPipe.mInUse);
+    CPS_SocBind(packet->mLocalPort, packet->mRemotePort, packet->mRemoteIp);
+    inPipe->mConsumed = connectResult;
+    flagMode = packet->mFlagMode;
+    if (flagMode == 0 || flagMode == 4) {
+        connectResult = CPS_TcpConnect();
     }
-    OS_UnlockMutex(&v3->mCommandPipe.mInUse);
-    v5 = v1;
-    if (v2 != 0) {
-        v5->mStatusFlags |= 0x40;
+    OS_UnlockMutex(&inPipe->mCommandPipe.mInUse);
+    volatileSocket = sockObj;
+    if (connectResult != 0) {
+        volatileSocket->mStatusFlags |= 0x40;
         return -0x4c;
     }
-    v5->mStatusFlags |= 4;
+    volatileSocket->mStatusFlags |= 4;
     return 0;
 }
 
-s32 SOCL_ReadFrom(SOCLSocket *a0, void *a1, unsigned int a2, u16 *a3, u32 *a4, unsigned int a5) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    SOCLiSocketRecvCommandPipe *v5;
-    s32 v1;
-    OSMutex *v6;
-    s32 v7;
-    volatile SOCLSocket *v8;
+s32 SOCL_ReadFrom(SOCLSocket *socketHandle, void *buffer, unsigned int length, u16 *remotePort, u32 *peerAddr,
+                  unsigned int flags) {
+    s32 isCreated;
+    s32 flagMode;
+    s32 isTcp;
+    SOCLiSocketRecvCommandPipe *inPipe;
+    s32 isBlocking;
+    OSMutex *mutex;
+    s32 result;
+    volatile SOCLSocket *volatileSocket;
 
-    if (SOCL_SocketIsInvalid(a0) != 0) {
+    if (SOCL_SocketIsInvalid(socketHandle) != FALSE) {
         return -0x1c;
     }
-    if ((a5 & 4) != 0 || a0->mFlagBlock == 0) {
-        if (a0->mFlagMode == 4) {
+    if ((flags & 4) != 0 || socketHandle->mFlagBlock == 0) {
+        if (socketHandle->mFlagMode == 4) {
             return -0x1c;
         }
-        v1 = 0;
+        isBlocking = 0;
     } else {
         if (OS_GetProcMode() == 0x12) {
             return -0x1c;
         }
-        v1 = 1;
+        isBlocking = 1;
     }
-    v2 = 0;
-    if (a0) {
-        v2 = (a0->mStatusFlags & 1) != 0;
+    isCreated = 0;
+    if (socketHandle) {
+        isCreated = (socketHandle->mStatusFlags & 1) != 0;
     }
-    if (v2 == 0) {
+    if (isCreated == 0) {
         return -0x27;
     }
-    v3 = a0->mFlagMode;
-    v4 = 1;
-    if (v3 != 0 && v3 != 4) {
-        v4 = 0;
+    flagMode = socketHandle->mFlagMode;
+    isTcp = 1;
+    if (flagMode != 0 && flagMode != 4) {
+        isTcp = 0;
     }
-    v8 = a0;
-    if (v4 != 0 && ((v8->mStatusFlags & 4) == 0 || (v8->mStatusFlags & 8) != 0)) {
+    volatileSocket = socketHandle;
+    if (isTcp != 0 && ((volatileSocket->mStatusFlags & 4) == 0 || (volatileSocket->mStatusFlags & 8) != 0)) {
         return -0x38;
     }
-    v5 = a0->mReceiveBlock;
-    v6 = &v5->mCommandPipe.mInUse;
-    if ((v1 & 1) == 0) {
-        if (OS_TryLockMutex(v6) == 0) {
+    inPipe = socketHandle->mReceiveBlock;
+    mutex = &inPipe->mCommandPipe.mInUse;
+    if ((isBlocking & 1) == 0) {
+        if (OS_TryLockMutex(mutex) == 0) {
             return -6;
         }
     } else {
-        OS_LockMutex(v6);
+        OS_LockMutex(mutex);
     }
-    v7 = SOCLi_ReadAndConsumeBuffer(a0, a1, a2, a3, a4, v1, a5);
-    OS_UnlockMutex(&v5->mCommandPipe.mInUse);
-    return v7;
+    result = SOCLi_ReadAndConsumeBuffer(socketHandle, buffer, length, remotePort, peerAddr, isBlocking, flags);
+    OS_UnlockMutex(&inPipe->mCommandPipe.mInUse);
+    return result;
 }

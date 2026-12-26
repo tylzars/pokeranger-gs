@@ -3,16 +3,16 @@
 
 void FX_SqrtAsync(s32 value);
 
-s32 ComputeInverseSqrt(s32 value) {
+s32 ComputeInverseSqrt(s32 radicand) {
     s64 inverse;
 
-    if (value > 0) {
-        FX_InvAsync(value);
-        FX_SqrtAsync(value);
+    if (radicand > 0) {
+        FX_InvAsync(radicand);
+        FX_SqrtAsync(radicand);
         inverse = FX_GetDivResultFx64c();
-        while (reg_CP_SQRTCNT & REG_CP_SQRTCNT_BUSY_MASK) {
+        while ((reg_CP_SQRTCNT & 0x8000) != 0) {
         }
-        return (inverse * reg_CP_SQRT_RESULT + 0x20000000000LL) >> 42;
+        return (s32) ((inverse * reg_CP_SQRT_RESULT + 0x20000000000) >> 42);
     }
     return 0;
 }

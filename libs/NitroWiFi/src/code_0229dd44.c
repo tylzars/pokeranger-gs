@@ -4,19 +4,19 @@
 
 s32 SOCLi_SendCommandPacket(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *packet);
 
-s32 SOCLi_ExecCommandPacket(SOCLiSocketCommandPipe *a0, SOCLiCommandPacket *a1) {
-    s32 v1;
-    OSMessage v2;
-    OSMessageQueue v3;
+s32 SOCLi_ExecCommandPacket(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *packet) {
+    s32 result;
+    OSMessage reply;
+    OSMessageQueue replyQueue;
 
-    if (a1->mFlagBlock == 1) {
-        OS_InitMessageQueue(&v3, &v2, 1);
-        a1->mResponse = &v3;
-        SOCLi_SendCommandPacket(a0, a1);
-        OS_ReceiveMessage(&v3, (OSMessage *) &v1, 1);
+    if (packet->mFlagBlock == 1) {
+        OS_InitMessageQueue(&replyQueue, &reply, 1);
+        packet->mResponse = &replyQueue;
+        SOCLi_SendCommandPacket(pipe, packet);
+        OS_ReceiveMessage(&replyQueue, (OSMessage *) &result, 1);
     } else {
-        a1->mResponse = NULL;
-        v1 = SOCLi_SendCommandPacket(a0, a1);
+        packet->mResponse = NULL;
+        result = SOCLi_SendCommandPacket(pipe, packet);
     }
-    return v1;
+    return result;
 }

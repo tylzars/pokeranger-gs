@@ -9,8 +9,9 @@
 extern "C" {
 #endif
 
-s32 SOCLi_BindCallBack(SOCLiCommandPacket *a0);
-s32 SOCL_ReadFrom(SOCLSocket *a0, void *a1, unsigned int a2, u16 *a3, u32 *a4, unsigned int a5);
+s32 SOCLi_BindCallBack(SOCLiCommandPacket *packet);
+s32 SOCL_ReadFrom(SOCLSocket *socketHandle, void *buffer, unsigned int length, u16 *remotePort, u32 *peerAddr,
+                  unsigned int flags);
 
 #ifdef __cplusplus
 }

@@ -2,33 +2,33 @@
 #include "code_0208dc20.h"
 #include "print_memory_multibyte_write.h"
 
-s32 fflush(FILE *file) {
-    if (file == 0) {
+int fflush(FILE *stream) {
+    if (!stream) {
         return FflushAll();
     }
-    if (file->mFailed != 0 || file->mKind == 0) {
+    if (stream->mFailed != 0 || stream->mKind == 0) {
         return -1;
     }
-    if (file->mWriteMode == 1) {
+    if (stream->mWriteMode == 1) {
         return 0;
     }
-    if (file->mWriteState >= 3) {
-        file->mWriteState = 2;
+    if (stream->mWriteState >= 3) {
+        stream->mWriteState = 2;
     }
-    if (file->mWriteState == 2) {
-        file->mBufferRemaining = 0;
+    if (stream->mWriteState == 2) {
+        stream->mBufferRemaining = 0;
     }
-    if (file->mWriteState != 1) {
-        file->mWriteState = 0;
+    if (stream->mWriteState != 1) {
+        stream->mWriteState = 0;
         return 0;
     }
-    if (FileFlushBuffer(file, 0) != 0) {
-        file->mFailed = 1;
-        file->mBufferRemaining = 0;
+    if (FileFlushBuffer(stream, 0) != 0) {
+        stream->mFailed = 1;
+        stream->mBufferRemaining = 0;
         return -1;
     }
-    file->mWriteState = 0;
-    file->mPosition = 0;
-    file->mBufferRemaining = 0;
+    stream->mWriteState = 0;
+    stream->mPosition = 0;
+    stream->mBufferRemaining = 0;
     return 0;
 }

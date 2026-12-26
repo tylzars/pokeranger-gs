@@ -9,8 +9,8 @@
 extern "C" {
 #endif
 
-void ParseAndCheckItemListMessage(HttpsState *a0, u8 *a1);
-void ParseAnswerMessage(HttpsState *a0, u8 *a1);
+void ParseAndCheckItemListMessage(HttpsState *httpsState, u8 *cursor);
+void ParseAnswerMessage(HttpsState *httpsState, u8 *cursor);
 
 #ifdef __cplusplus
 }

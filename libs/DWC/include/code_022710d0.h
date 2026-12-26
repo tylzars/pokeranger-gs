@@ -12,17 +12,17 @@ extern "C" {
 #endif
 
 s32 DWC_Http_Create(struct Http *a0, struct DWCHttpParam *a1);
-s32 DWC_Http_FinishHeader(struct Http *a0);
+s32 DWC_Http_FinishHeader(struct Http *http);
 void DWC_Http_StartThread(struct Http *a0, s32 a1);
-void DWC_Http_Abort(struct Http *a0);
-s32 SleepUnlessHttpAborted(struct Http *a0);
+void DWC_Http_Abort(struct Http *http);
+s32 SleepUnlessHttpAborted(struct Http *http);
 void RegisterHttpSocket(struct Http *a0);
-s32 ResolveHttpHostAddress(struct Http *a0);
-s32 ParseHttpContentLength(struct Http *a0);
+s32 ResolveHttpHostAddress(struct Http *http);
+s32 ParseHttpContentLength(struct Http *http);
 void DWCi_Http_Thread(void *a0);
-void ReleaseHttp(struct Http *a0);
-s32 DWCi_Http_WriteBasicHeader(struct Http *a0);
-s32 DWC_Http_Add_HeaderItem(struct Http *a0, const char *a1, const char *a2);
+void ReleaseHttp(struct Http *httpContext);
+s32 DWCi_Http_WriteBasicHeader(struct Http *http);
+s32 DWC_Http_Add_HeaderItem(struct Http *http, const char *name, const char *value);
 
 #ifdef __cplusplus
 }

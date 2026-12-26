@@ -87,6 +87,6 @@ s32 GetCharIndex1D(u32 a0, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     }
 }
 
-s32 OBJSizeToShape(struct Unk0206aef0 *a0) {
-    return gObjShapes[a0->mHeightShift].mShape[a0->mWidthShift];
+s32 OBJSizeToShape(const struct Unk0206aef0 *pSize) {
+    return gObjShapes[pSize->mHeightShift].mShape[pSize->mWidthShift];
 }

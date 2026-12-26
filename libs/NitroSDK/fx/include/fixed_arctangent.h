@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-u16 FX_Atan2Idx(s32 y, s32 x);
+u16 FX_Atan2Idx(fx32 y, fx32 x);
 
 #ifdef __cplusplus
 }

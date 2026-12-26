@@ -8,8 +8,8 @@
 extern "C" {
 #endif
 
-s32 ConvNetMask(s32 a0);
-void CheckSetDNS(ACWORK *a0);
+s32 ConvNetMask(s32 prefixLength);
+void CheckSetDNS(ACWORK *work);
 
 #ifdef __cplusplus
 }

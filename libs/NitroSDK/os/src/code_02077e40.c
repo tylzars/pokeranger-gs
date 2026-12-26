@@ -2,21 +2,21 @@
 #include "code_020776b4.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-BOOL OS_ReadMessage(OSMessageQueue *v1, OSMessage *v2, s32 v3) {
-    OSIntrMode v4 = OS_DisableInterrupts();
+BOOL OS_ReadMessage(OSMessageQueue *queue, OSMessage *message, s32 flags) {
+    OSIntrMode enabled = OS_DisableInterrupts();
 
-    if (v1->usedCount == 0) {
+    if (queue->usedCount == 0) {
         do {
-            if ((v3 & 1) == 0) {
-                OS_RestoreInterrupts(v4);
+            if ((flags & 1) == 0) {
+                OS_RestoreInterrupts(enabled);
                 return FALSE;
             }
-            OS_SleepThread(&v1->queueReceive);
-        } while (v1->usedCount == 0);
+            OS_SleepThread(&queue->queueReceive);
+        } while (queue->usedCount == 0);
     }
-    if (v2 != NULL) {
-        *v2 = v1->msgArray[v1->firstIndex];
+    if (message != NULL) {
+        *message = queue->msgArray[queue->firstIndex];
     }
-    OS_RestoreInterrupts(v4);
+    OS_RestoreInterrupts(enabled);
     return TRUE;
 }

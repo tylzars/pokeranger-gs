@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-s32 NNS_SndArcSetup(NNSSndArc *arc, void *heap, s32 symbolLoadFlag);
+s32 NNS_SndArcSetup(NNSSndArc *arc, NNSSndHeap *heap, s32 symbolLoadFlag);
 
 #ifdef __cplusplus
 }

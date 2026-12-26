@@ -9,8 +9,8 @@ struct HttpRequest;
 extern "C" {
 #endif
 
-struct HttpRequest *SOC_Shutdown(s32 a0, s32 a1);
-s32 SOC_Close(s32 a0);
+s32 SOC_Shutdown(s32 descriptor, s32 a1);
+s32 SOC_Close(s32 descriptor);
 
 #ifdef __cplusplus
 }

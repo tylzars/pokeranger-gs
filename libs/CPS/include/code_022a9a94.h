@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void CPSi_big_modinv(u16 *a0, u16 *a1, u16 *a2, s32 a3, u16 *a4);
+void CPSi_big_modinv(u16 *inverse, u16 *value, u16 *modulus, s32 digitCount, u16 *work);
 
 #ifdef __cplusplus
 }

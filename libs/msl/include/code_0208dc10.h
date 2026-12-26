@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void ConvertNewlinesNop(u8 *a0, u32 *a1);
+void ConvertNewlinesNop(u8 *buffer, u32 *remaining);
 
 #ifdef __cplusplus
 }

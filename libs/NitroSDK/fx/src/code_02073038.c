@@ -7,18 +7,18 @@
 #include "mi_memory.h"
 
 void GX_Init(void) {
-    s32 v1;
+    s32 newLockId;
 
     reg_GX_POWCNT |= 0x8000;
     reg_GX_POWCNT = (reg_GX_POWCNT & ~0x20e) | 0x20e;
     reg_GX_POWCNT |= 1;
     GX_InitGXState();
     while (gVramLockId == 0) {
-        v1 = OS_GetLockID();
-        if (v1 == -3) {
+        newLockId = OS_GetLockID();
+        if (newLockId == -3) {
             OS_Terminate();
         }
-        gVramLockId = v1;
+        gVramLockId = newLockId;
     }
     reg_GX_DISPSTAT = 0;
     reg_GX_DISPCNT = 0;
@@ -41,14 +41,14 @@ void GX_Init(void) {
     reg_G2S_DB_BG3PD = 0x100;
 }
 
-u32 GX_HBlankIntr(s32 enable) {
-    u32 prevEnable;
+s32 GX_HBlankIntr(s32 enable) {
+    s32 prevEnable;
 
     prevEnable = reg_GX_DISPSTAT & 0x10;
     if (enable != 0) {
-        reg_GX_DISPSTAT |= 0x10;
+        reg_GX_DISPSTAT = reg_GX_DISPSTAT | 0x10;
     } else {
-        reg_GX_DISPSTAT &= ~0x10;
+        reg_GX_DISPSTAT = reg_GX_DISPSTAT & ~0x10;
     }
     return prevEnable;
 }

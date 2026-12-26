@@ -10,8 +10,8 @@
 extern "C" {
 #endif
 
-BOOL WcmCpsifTryLockMutexInIRQ(OSMutex *a0);
-void WcmCpsifUnlockMutexInIRQ(OSMutex *a0);
+BOOL WcmCpsifTryLockMutexInIRQ(OSMutex *mutex);
+void WcmCpsifUnlockMutexInIRQ(OSMutex *mutex);
 BOOL WCM_CompareBssID(const u8 *bssidLeft, const u8 *bssidRight);
 u32 WCM_GetLinkLevel(void);
 u8 WCMi_GetRssiAverage(void);

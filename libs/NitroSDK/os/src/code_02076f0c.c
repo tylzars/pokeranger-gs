@@ -3,11 +3,11 @@
 #include "formatted_text_to_buffer.h"
 #include "code_020846d0.h"
 
-s32 OS_SNPrintf(u8 *a0, s32 a1, u8 *a2, ...) {
-    va_list ap;
+int OS_SNPrintf(void *dst, size_t len, const char *fmt, ...) {
+    va_list args;
 
-    va_start(ap, a2);
-    return VSNPrintfWrapper((char *) a0, a1, (const char *) a2, ap);
+    va_start(args, fmt);
+    return VSNPrintfWrapper(dst, len, fmt, args);
 }
 
 int VSNPrintfWrapper(char *a0, size_t a1, const char *a2, char *a3) {

@@ -5,7 +5,7 @@ NNSG2dCellDataWithBR *NNS_G2dGetCellDataByIdx(NNSG2dCellDataBank *bank, u32 idx)
         return 0;
     }
     if (bank->mCellBankAttr & 1) {
-        return (NNSG2dCellDataWithBR *) (bank->mPCellDataArrayHead + idx * 16);
+        return OFFSET_PTR(NNSG2dCellDataWithBR, bank->mPCellDataArrayHead, idx * 16);
     }
-    return (NNSG2dCellDataWithBR *) (bank->mPCellDataArrayHead + idx * 8);
+    return OFFSET_PTR(NNSG2dCellDataWithBR, bank->mPCellDataArrayHead, idx * 8);
 }

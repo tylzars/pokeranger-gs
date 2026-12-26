@@ -10,44 +10,44 @@
 
 RTCResult RTC_GetDate(RTCDate *date);
 
-BOOL DWCi_AUTH_RemakeWiFiID(DWCWiFiInfo *a0) {
-    u8 b;
-    u32 v1;
-    u8 v2[6] = {0, 0, 0, 0, 0, 0};
-    RTCDate v3;
-    RTCTime v4;
-    s64 v5;
-    u32 v6;
-    DWCi_BM_GetWiFiInfo(a0);
+BOOL DWCi_AUTH_RemakeWiFiID(DWCWiFiInfo *info) {
+    u8 vendor;
+    u32 macLow;
+    u8 mac[6] = {0, 0, 0, 0, 0, 0};
+    RTCDate date;
+    RTCTime time;
+    s64 seconds;
+    u32 seed;
+    DWCi_BM_GetWiFiInfo(info);
     RTC_Init();
-    if (RTC_GetDate(&v3) != 0) {
-        return 0;
+    if (RTC_GetDate(&date) != 0) {
+        return FALSE;
     }
-    if (RTC_GetTime(&v4) != 0) {
-        return 0;
+    if (RTC_GetTime(&time) != 0) {
+        return FALSE;
     }
-    v5 = RTC_ConvertDateTimeToSecond(&v3, &v4);
-    if (v5 < 0) {
-        return 0;
+    seconds = RTC_ConvertDateTimeToSecond(&date, &time);
+    if (seconds < 0) {
+        return FALSE;
     }
     if (OS_IsTickAvailable() != 0) {
-        v5 += (u32) OS_GetTick;
+        seconds += (u32) OS_GetTick;
     }
-    v6 = v5;
-    OS_GetMacAddress(v2);
-    b = (v2[0] << 16 | v2[1] << 8 | v2[2]) != 0x9bf;
-    v1 = v2[5];
-    v1 |= (v2[3] << 16 | v2[4] << 8);
-    v6 = v6 * 0x5d588b65 + 0x269ec3;
-    a0->mPass = ((v6 >> 16) * 1000) >> 16;
-    a0->mNotAttestedId = 0;
-    while (a0->mNotAttestedId == 0) {
-        v6 = v6 * 0x5d588b65 + 0x269ec3;
-        while (v6 == 0 || a0->mRandomHistory == (u16) v6) {
-            v6 = v6 * 0x5d588b65 + 0x269ec3;
+    seed = seconds;
+    OS_GetMacAddress(mac);
+    vendor = (mac[0] << 16 | mac[1] << 8 | mac[2]) != 0x9bf;
+    macLow = mac[5];
+    macLow |= (mac[3] << 16 | mac[4] << 8);
+    seed = seed * 0x5d588b65 + 0x269ec3;
+    info->mPass = ((seed >> 16) * 1000) >> 16;
+    info->mNotAttestedId = 0;
+    while (info->mNotAttestedId == 0) {
+        seed = seed * 0x5d588b65 + 0x269ec3;
+        while (seed == 0 || info->mRandomHistory == (u16) seed) {
+            seed = seed * 0x5d588b65 + 0x269ec3;
         }
-        a0->mRandomHistory = v6;
-        a0->mNotAttestedId = DWCi_Util_WiFiId_scrambleUid(a0->mRandomHistory, v1, b, 0);
+        info->mRandomHistory = seed;
+        info->mNotAttestedId = DWCi_Util_WiFiId_scrambleUid(info->mRandomHistory, macLow, vendor, 0);
     }
-    return 1;
+    return TRUE;
 }

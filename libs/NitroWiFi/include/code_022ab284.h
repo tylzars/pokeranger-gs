@@ -23,14 +23,14 @@ struct Unk022ab284 {
 extern "C" {
 #endif
 
-void WcmWmcbCommon(WirelessMessage *a0);
-void WcmWmcbScanEx(WMStartScanExCallback *a0);
-void WcmWmcbEndScan(WirelessMessage *a0);
-void WcmWmcbConnect(WirelessMessage *a0);
-void WcmWmcbDisconnect(WirelessMessage *a0);
+void WcmWmcbCommon(WirelessMessage *callback);
+void WcmWmcbScanEx(WMStartScanExCallback *callback);
+void WcmWmcbEndScan(WirelessMessage *callback);
+void WcmWmcbConnect(WirelessMessage *callback);
+void WcmWmcbDisconnect(WirelessMessage *callback);
 void WcmWmcbStartDCF(WirelessMessage *a0);
-void WcmWmcbEndDCF(WirelessMessage *a0);
-void WcmWmcbReset(WirelessMessage *a0);
+void WcmWmcbEndDCF(WirelessMessage *callback);
+void WcmWmcbReset(WirelessMessage *callback);
 
 #ifdef __cplusplus
 }

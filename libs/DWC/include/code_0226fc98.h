@@ -27,13 +27,13 @@ struct DWCAuth {
 extern "C" {
 #endif
 
-s32 DWC_Auth_Create(struct AuthCreateParams *a0, struct Http *a1);
+s32 DWC_Auth_Create(struct AuthCreateParams *createParams, struct Http *http);
 void DWCi_Auth_StartThread(void);
 void DWC_Auth_Abort(void);
 void DWC_Auth_Destroy(void);
 void DWC_Auth_Join(void);
 s32 DWC_Auth_GetError(void);
-void DWC_Auth_GetResult(s32 *a0);
+void DWC_Auth_GetResult(s32 *result);
 
 #ifdef __cplusplus
 }

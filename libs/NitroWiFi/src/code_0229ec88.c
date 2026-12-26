@@ -9,84 +9,85 @@ s32 SOCLi_WriteBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 a3, u32 a4, s32 a5);
 s32 OS_TryLockMutex(OSMutex *a0);
 BOOL SOCL_SocketIsInvalid(SOCLSocket *socket);
 
-s32 SOCL_WriteTo(u32 a0, void *a1, u32 a2, u16 a3, u32 a4, u32 a5) {
-    volatile SOCLSocket *v1;
-    SOCLSocket *v2 = (SOCLSocket *) a0;
-    SOCLiSocketSendCommandPipe *v3;
-    BOOL v4;
-    s32 v5;
-    s32 v6;
-    v1 = v2;
-    if (SOCL_SocketIsInvalid(v2) != 0) {
+s32 SOCL_WriteTo(u32 socketHandle, void *buffer, u32 length, u16 remotePort, u32 peerAddr, u32 flags) {
+    volatile SOCLSocket *volatileSocket;
+    SOCLSocket *sockObj = (SOCLSocket *) socketHandle;
+    SOCLiSocketSendCommandPipe *outPipe;
+    BOOL isCreated;
+    s32 result;
+    s32 isBlocking;
+    volatileSocket = sockObj;
+    if (SOCL_SocketIsInvalid(sockObj) != FALSE) {
         return -28;
     }
-    v4 = FALSE;
-    if (v2 != NULL) {
-        v4 = (v2->mStatusFlags & SOCKET_STATUS_CREATED) != 0;
+    isCreated = FALSE;
+    if (sockObj != NULL) {
+        isCreated = (sockObj->mStatusFlags & SOCKET_STATUS_CREATED) != 0;
     }
-    if (v4 == FALSE) {
+    if (isCreated == FALSE) {
         return -39;
     }
-    if (SOCL_SocketIsTCP(v2) != 0) {
-        if ((v1->mStatusFlags & SOCKET_STATUS_CONNECTED) == 0 || (v1->mStatusFlags & SOCKET_STATUS_CLOSING) != 0) {
+    if (SOCL_SocketIsTCP(sockObj) != 0) {
+        if ((volatileSocket->mStatusFlags & SOCKET_STATUS_CONNECTED) == 0 ||
+            (volatileSocket->mStatusFlags & SOCKET_STATUS_CLOSING) != 0) {
             return -56;
         }
     }
-    v3 = v2->mSendBlock;
-    if ((a5 & 4) != 0 || v2->mFlagBlock == 0) {
-        if (OS_TryLockMutex(&v3->mCommandPipe.mInUse) == 0) {
+    outPipe = sockObj->mSendBlock;
+    if ((flags & 4) != 0 || sockObj->mFlagBlock == 0) {
+        if (OS_TryLockMutex(&outPipe->mCommandPipe.mInUse) == 0) {
             return -6;
         }
-        v6 = 0;
+        isBlocking = 0;
     } else {
-        OS_LockMutex(&v3->mCommandPipe.mInUse);
-        v6 = 1;
+        OS_LockMutex(&outPipe->mCommandPipe.mInUse);
+        isBlocking = 1;
     }
-    v5 = SOCLi_WriteBuffer(v2, a1, a2, a3, a4, v6);
-    OS_UnlockMutex(&v3->mCommandPipe.mInUse);
-    return v5;
+    result = SOCLi_WriteBuffer(sockObj, buffer, length, remotePort, peerAddr, isBlocking);
+    OS_UnlockMutex(&outPipe->mCommandPipe.mInUse);
+    return result;
 }
 
 s32 SOCLi_ExecWriteCommand(SOCLSocket *a0, u8 *a1, s32 a2, s32 a3, u16 a4, u32 a5, s32 a6);
 s32 SOCLi_AllocWriteBuffer(SOCLSocket *a0, s32 a1, s32 a2, u32 *a3, s32 a4);
 
-s32 SOCLi_WriteBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 a3, u32 a4, s32 a5) {
-    s32 v1;
-    s32 v3;
-    s32 v2;
-    u32 v4;
-    v1 = a0->mSendBlock->mExeSocket->mCps.mSendBuffer.mSize;
-    v2 = 0;
-    if (a0->mFlagMode == SOCKET_MODE_DATAGRAM_RECEIVE) {
-        v1 -= 0x2a;
-        if (a2 > v1) {
+s32 SOCLi_WriteBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 remotePort, u32 peerAddr, s32 isBlocking) {
+    s32 chunkLimit;
+    s32 writeLength;
+    s32 copiedLength;
+    u32 ringIn;
+    chunkLimit = socket->mSendBlock->mExeSocket->mCps.mSendBuffer.mSize;
+    copiedLength = 0;
+    if (socket->mFlagMode == SOCKET_MODE_DATAGRAM_RECEIVE) {
+        chunkLimit -= 0x2a;
+        if (length > chunkLimit) {
             return -35;
         }
-        v1 = a2;
+        chunkLimit = length;
     } else {
-        v1 -= 0x36;
-        if (a2 <= v1) {
-            v1 = a2;
+        chunkLimit -= 0x36;
+        if (length <= chunkLimit) {
+            chunkLimit = length;
         }
     }
-    while (a2 > 0) {
-        v3 = SOCLi_AllocWriteBuffer(a0, a2, v1, &v4, a5);
-        if (v3 > 0) {
-            if (SOCLi_ExecWriteCommand(a0, a1, v3, v4, a3, a4, a5) <= 0) {
+    while (length > 0) {
+        writeLength = SOCLi_AllocWriteBuffer(socket, length, chunkLimit, &ringIn, isBlocking);
+        if (writeLength > 0) {
+            if (SOCLi_ExecWriteCommand(socket, buffer, writeLength, ringIn, remotePort, peerAddr, isBlocking) <= 0) {
                 return -6;
             }
-            a1 += v3;
-            a2 -= v3;
-            v2 += v3;
+            buffer += writeLength;
+            length -= writeLength;
+            copiedLength += writeLength;
         }
-        if ((a5 & 1) == 0) {
-            if (v3 > 0) {
+        if ((isBlocking & 1) == 0) {
+            if (writeLength > 0) {
                 break;
             }
             return -6;
         }
     }
-    return v2;
+    return copiedLength;
 }
 
 struct Unkov004_0229fadc {
@@ -145,13 +146,13 @@ s32 SOCLi_AllocWriteBuffer(SOCLSocket *a0, s32 a1, s32 a2, u32 *a3, s32 a4) {
     return v1;
 }
 
-s32 SOCLi_GetWriteBufferFreeSize(SOCLSocket *a0) {
-    SOCLiSocketSendCommandPipe *v1 = a0->mSendBlock;
-    s32 v2 = v1->mBufferArea.mSize;
-    s32 v3 = v1->mBufferIn;
-    v3 = v1->mBufferOut - v3 - 1;
-    if (v3 < 0) {
-        v3 += v2;
+s32 SOCLi_GetWriteBufferFreeSize(SOCLSocket *socket) {
+    SOCLiSocketSendCommandPipe *outPipe = socket->mSendBlock;
+    s32 ringSize = outPipe->mBufferArea.mSize;
+    s32 freeSize = outPipe->mBufferIn;
+    freeSize = outPipe->mBufferOut - freeSize - 1;
+    if (freeSize < 0) {
+        freeSize += ringSize;
     }
-    return v3;
+    return freeSize;
 }

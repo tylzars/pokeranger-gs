@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 fflush(FILE *file);
+int fflush(FILE *stream);
 
 #ifdef __cplusplus
 }

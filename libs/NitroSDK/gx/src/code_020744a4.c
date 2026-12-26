@@ -58,14 +58,14 @@ u32 G2_GetBG2ScrPtr(void) {
         case GX_BGMODE_2:
         case GX_BGMODE_3:
         case GX_BGMODE_4:
-            return offset + 0x6000000 + (block << 11);
+            return offset + HW_BG_VRAM + (block << 11);
         case GX_BGMODE_5:
             if (control & 0x80) {
-                return (block << 14) + 0x6000000;
+                return (block << 14) + HW_BG_VRAM;
             }
-            return offset + 0x6000000 + (block << 11);
+            return offset + HW_BG_VRAM + (block << 11);
         case GX_BGMODE_6:
-            return 0x6000000;
+            return HW_BG_VRAM;
     }
     return 0;
 }
@@ -85,12 +85,12 @@ u32 G2S_GetBG2ScrPtr(void) {
         case GX_BGMODE_2:
         case GX_BGMODE_3:
         case GX_BGMODE_4:
-            return (block << 11) + 0x6200000;
+            return (block << 11) + HW_DB_BG_VRAM;
         case GX_BGMODE_5:
             if (control & 0x80) {
-                return (block << 14) + 0x6200000;
+                return (block << 14) + HW_DB_BG_VRAM;
             }
-            return (block << 11) + 0x6200000;
+            return (block << 11) + HW_DB_BG_VRAM;
         case GX_BGMODE_6:
             return 0;
     }
@@ -112,14 +112,14 @@ u32 G2_GetBG3ScrPtr(void) {
         case GX_BGMODE_0:
         case GX_BGMODE_1:
         case GX_BGMODE_2:
-            return offset + 0x6000000 + (block << 11);
+            return offset + HW_BG_VRAM + (block << 11);
         case GX_BGMODE_3:
         case GX_BGMODE_4:
         case GX_BGMODE_5:
             if (control & 0x80) {
-                return (block << 14) + 0x6000000;
+                return (block << 14) + HW_BG_VRAM;
             }
-            return offset + 0x6000000 + (block << 11);
+            return offset + HW_BG_VRAM + (block << 11);
         case GX_BGMODE_6:
             return 0;
     }
@@ -139,14 +139,14 @@ u32 G2S_GetBG3ScrPtr(void) {
         case GX_BGMODE_0:
         case GX_BGMODE_1:
         case GX_BGMODE_2:
-            return (block << 11) + 0x6200000;
+            return (block << 11) + HW_DB_BG_VRAM;
         case GX_BGMODE_3:
         case GX_BGMODE_4:
         case GX_BGMODE_5:
             if (control & 0x80) {
-                return (block << 14) + 0x6200000;
+                return (block << 14) + HW_DB_BG_VRAM;
             }
-            return (block << 11) + 0x6200000;
+            return (block << 11) + HW_DB_BG_VRAM;
         case GX_BGMODE_6:
             return 0;
     }

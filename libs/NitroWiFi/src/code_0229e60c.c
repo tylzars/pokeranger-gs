@@ -3,20 +3,20 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "socket_runtime.h"
 
-s32 SOCLi_ReadBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4, s32 a5) {
-    s32 v1;
+s32 SOCLi_ReadBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 *remotePort, u32 *peerAddr, s32 isBlocking) {
+    s32 result;
 
-    if (a0->mFlagMode == 4) {
-        return SOCLi_ExecReadCommand(a0, a1, a2, a3, a4);
+    if (socket->mFlagMode == 4) {
+        return SOCLi_ExecReadCommand(socket, buffer, length, remotePort, peerAddr);
     }
-    v1 = SOCLi_CopyCPSBuffer(a0, a1, a2, a3, a4);
-    if (v1 != -6) {
-        return v1;
+    result = SOCLi_CopyCPSBuffer(socket, buffer, length, remotePort, peerAddr);
+    if (result != -6) {
+        return result;
     }
-    if ((a5 & 1) == 0) {
-        return v1;
+    if ((isBlocking & 1) == 0) {
+        return result;
     }
-    return SOCLi_ExecReadCommand(a0, a1, a2, a3, a4);
+    return SOCLi_ExecReadCommand(socket, buffer, length, remotePort, peerAddr);
 }
 
 s32 SOCLi_CopyCPSBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4) {
@@ -69,27 +69,27 @@ s32 SOCLi_CopyCPSBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4) {
     return v7;
 }
 
-void *SOCLi_ReadCPSBuffer(SOCLSocket *a0, s32 *a1, u16 *a2, u16 *a3, s32 *a4) {
-    SOCLiSocketRecvCommandPipe *v1;
-    CPSSoc *v2;
-    s32 v3;
-    s32 v4;
+void *SOCLi_ReadCPSBuffer(SOCLSocket *socket, s32 *lengthOut, u16 *localPortOut, u16 *remotePortOut, s32 *remoteIpOut) {
+    SOCLiSocketRecvCommandPipe *inPipe;
+    CPSSoc *cpsSocket;
+    s32 consumed;
+    s32 available;
 
-    v1 = a0->mReceiveBlock;
-    v2 = v1->mCommandPipe.mThread.mSpecific[0];
-    v3 = v1->mConsumed;
-    v4 = v2->mReceiveBufferLength - v3;
-    if (v4 >= 0) {
-        *a2 = v2->mLocalPort;
-        *a3 = v2->mRemotePort;
-        *a4 = v2->mRemoteIp;
-        *a1 = v4;
-        if (v4 == 0 && v2->mState != 4) {
+    inPipe = socket->mReceiveBlock;
+    cpsSocket = inPipe->mCommandPipe.mThread.mSpecific[0];
+    consumed = inPipe->mConsumed;
+    available = cpsSocket->mReceiveBufferLength - consumed;
+    if (available >= 0) {
+        *localPortOut = cpsSocket->mLocalPort;
+        *remotePortOut = cpsSocket->mRemotePort;
+        *remoteIpOut = cpsSocket->mRemoteIp;
+        *lengthOut = available;
+        if (available == 0 && cpsSocket->mState != 4) {
             return 0;
         }
     } else {
-        *a1 = -1;
+        *lengthOut = -1;
         return 0;
     }
-    return v2->mReceiveBuffer.mStart + v3;
+    return cpsSocket->mReceiveBuffer.mStart + consumed;
 }

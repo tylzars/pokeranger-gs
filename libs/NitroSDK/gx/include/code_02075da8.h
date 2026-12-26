@@ -21,10 +21,10 @@ extern "C" {
 #endif
 
 void GX_BeginLoadBGExtPltt(void);
-void GX_LoadBGExtPltt(const void *a0, u32 a1, u32 a2);
+void GX_LoadBGExtPltt(const void *src, u32 offset, u32 size);
 void GX_EndLoadBGExtPltt(void);
 void GX_BeginLoadOBJExtPltt(void);
-void GX_LoadOBJExtPltt(const void *a0, u32 a1, u32 a2);
+void GX_LoadOBJExtPltt(const void *src, u32 offset, u32 size);
 void GX_EndLoadOBJExtPltt(void);
 
 #ifdef __cplusplus

@@ -8,22 +8,22 @@
 
 void OSi_CancelThreadAlarmForSleep(OSThread *a0);
 
-void OS_DestroyThread(OSThread *v1) {
-    OSIntrMode v2 = OS_DisableInterrupts();
+void OS_DestroyThread(OSThread *thread) {
+    OSIntrMode enabled = OS_DisableInterrupts();
 
-    if (data_020c6560.ti.mCurrentThread == v1) {
+    if (data_020c6560.ti.mCurrentThread == thread) {
         OSi_ExitThread_Destroy();
     }
     OS_DisableScheduler();
-    OSi_UnlockAllMutex(v1);
-    OSi_CancelThreadAlarmForSleep(v1);
-    if (v1->mQueue != NULL) {
-        OSi_RemoveSpecifiedLinkFromQueue(v1->mQueue, v1);
+    OSi_UnlockAllMutex(thread);
+    OSi_CancelThreadAlarmForSleep(thread);
+    if (thread->mQueue != NULL) {
+        OSi_RemoveSpecifiedLinkFromQueue(thread->mQueue, thread);
     }
-    OSi_RemoveThreadFromList(v1);
-    v1->mState = THREAD_STATE_FINISHED;
-    OS_WakeupThread(&v1->mExitQueue);
+    OSi_RemoveThreadFromList(thread);
+    thread->mState = THREAD_STATE_FINISHED;
+    OS_WakeupThread(&thread->mExitQueue);
     OS_EnableScheduler();
-    OS_RestoreInterrupts(v2);
+    OS_RestoreInterrupts(enabled);
     OS_RescheduleThread();
 }

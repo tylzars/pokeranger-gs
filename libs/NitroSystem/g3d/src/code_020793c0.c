@@ -3,7 +3,7 @@
 #include "code_02077a90.h"
 
 void OS_Terminate(void) {
-    while (TRUE) {
+    while (1) {
         OS_DisableInterrupts();
         OS_Halt();
     }

@@ -7,7 +7,8 @@
 extern "C" {
 #endif
 
-s32 NNSi_GfdAllocLnkVramAligned(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, u32 *a2, u32 a3, u32 a4);
+s32 NNSi_GfdAllocLnkVramAligned(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead, u32 *outAddr,
+                                u32 size, u32 alignment);
 
 #ifdef __cplusplus
 }

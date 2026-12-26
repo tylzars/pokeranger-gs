@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void StartStrmThread(NNSSndStrmThread *a0, u32 a1);
+void StartStrmThread(NNSSndStrmThread *worker, u32 priority);
 
 #ifdef __cplusplus
 }

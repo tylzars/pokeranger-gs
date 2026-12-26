@@ -4,25 +4,25 @@
 
 s32 GrowHttpBuffer(struct Http *a0, struct HttpBuffer *a1, s32 a2);
 
-s32 DWC_Http_Add_Body(struct Http *a0, char *a1) {
-    s32 v2;
-    struct HttpBuffer *v1;
-    s32 v3;
-    s32 v4;
+s32 DWC_Http_Add_Body(struct Http *http, char *body) {
+    s32 bodyLength;
+    struct HttpBuffer *sendBuffer;
+    s32 spaceLeft;
+    s32 printed;
 
-    v1 = &a0->mSendBuffer;
-    v2 = strlen(a1);
-    v3 = v1->mEnd - v1->mCursor;
-    if (v2 > v3) {
-        if (GrowHttpBuffer(a0, v1, v2 - v3 + 1) == 0) {
+    sendBuffer = &http->mSendBuffer;
+    bodyLength = strlen(body);
+    spaceLeft = sendBuffer->mEnd - sendBuffer->mCursor;
+    if (bodyLength > spaceLeft) {
+        if (GrowHttpBuffer(http, sendBuffer, bodyLength - spaceLeft + 1) == 0) {
             return 1;
         }
-        v3 = v1->mEnd - v1->mCursor;
+        spaceLeft = sendBuffer->mEnd - sendBuffer->mCursor;
     }
-    v4 = OS_SNPrintf(v1->mCursor, v3, "%s", a1);
-    if (v4 != v2) {
+    printed = OS_SNPrintf(sendBuffer->mCursor, spaceLeft, "%s", body);
+    if (printed != bodyLength) {
         return 1;
     }
-    v1->mCursor += v4;
+    sendBuffer->mCursor += printed;
     return 0;
 }

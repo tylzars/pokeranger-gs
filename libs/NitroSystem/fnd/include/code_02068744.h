@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void *AllocFromTail(NNSiFndHeapHead *a0, u32 a1, int a2);
+void *AllocFromTail(NNSiFndHeapHead *heap, u32 size, int alignment);
 
 #ifdef __cplusplus
 }

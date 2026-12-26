@@ -1,15 +1,15 @@
 #include "code_0207d68c.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-void FS_CancelFile(FSFile *a0) {
-    s32 v1;
-    s32 v2;
+void FS_CancelFile(FSFile *file) {
+    s32 savedInterrupts;
+    s32 isBusy;
 
-    v1 = OS_DisableInterrupts();
-    v2 = (a0->mStat & 1) != 0;
-    if (v2 != 0) {
-        a0->mStat |= 2;
-        a0->mArc->mFlag |= 0x20;
+    savedInterrupts = OS_DisableInterrupts();
+    isBusy = (file->mStat & 1) != 0;
+    if (isBusy != 0) {
+        file->mStat |= 2;
+        file->mArc->mFlag |= 0x20;
     }
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(savedInterrupts);
 }

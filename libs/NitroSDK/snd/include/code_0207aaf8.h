@@ -63,7 +63,7 @@ extern OSMutex sSndMutex;
 void SNDi_LockMutex(void);
 void SNDi_UnlockMutex(void);
 void SND_CommandInit(void);
-const SNDCommand *SND_RecvCommandReply(u32 a0);
+const SNDCommand *SND_RecvCommandReply(u32 flags);
 
 #ifdef __cplusplus
 }

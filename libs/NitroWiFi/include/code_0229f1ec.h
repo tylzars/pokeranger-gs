@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-s32 RoundSendSizeToMss(s32 a0);
+s32 RoundSendSizeToMss(s32 capacity);
 
 #ifdef __cplusplus
 }

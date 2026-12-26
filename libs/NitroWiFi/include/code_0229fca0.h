@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void SOCLi_SocketUnregisterTrash(s32 a0);
+void SOCLi_SocketUnregisterTrash(SOCLSocket *socket);
 
 #ifdef __cplusplus
 }

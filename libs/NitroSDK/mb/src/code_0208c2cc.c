@@ -7,10 +7,10 @@ CTRDGState gCartridgeWork;
 u32 gCtrdgEnabled;
 
 void CTRDGi_InitCommon(void) {
-    u32 v1;
+    u32 zero;
 
-    v1 = 0;
-    CpuSet(&v1, &gCartridgeWork, 0x05000001);
+    zero = 0;
+    CpuSet(&zero, &gCartridgeWork, 0x05000001);
     gCartridgeWork.id = OS_GetLockID();
 }
 
@@ -22,7 +22,7 @@ u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
 
 int CTRDG_IsOptionCartridge(void) {
     if (CTRDG_IsExisting() != 0) {
-        if (CTRDGi_IsAgbCartridgeAtInit() == 0) {
+        if (CTRDGi_IsAgbCartridgeAtInit() == FALSE) {
             return 1;
         }
     }

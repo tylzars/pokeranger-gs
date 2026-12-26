@@ -9,10 +9,10 @@
 void NNS_G2dInitAnimCtrl(struct NNSG2dAnimController *a0);
 void *NNS_G2dGetAnimCtrlCurrentElement(struct NNSG2dAnimController *a0);
 
-void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *a0) {
-    MIi_CpuClear16(0, &a0->mScaleX, 0x18);
-    a0->mScaleX = 0x1000;
-    a0->mScaleY = 0x1000;
+void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *ctrl) {
+    MIi_CpuClear16(0, &ctrl->mScaleX, 0x18);
+    ctrl->mScaleX = 0x1000;
+    ctrl->mScaleY = 0x1000;
 }
 
 void ApplyCurrentAnimResult_(struct NNSG2dCellAnimation *a0) {

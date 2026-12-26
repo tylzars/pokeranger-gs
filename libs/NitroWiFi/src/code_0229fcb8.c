@@ -15,9 +15,9 @@ SOCLSocket **SOCLi_SocketGetNextPtr(SOCLSocket **head, SOCLSocket *node);
 
 BOOL SOCL_SocketIsInvalid(SOCLSocket *socket) {
     if ((s32) socket <= 0 || SOCLi_SocketGetNextPtr(&SOCLiSocketList, socket) == NULL) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL SOCL_SocketIsInTrash(SOCLSocket *node) {

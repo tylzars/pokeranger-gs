@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 OS_SNPrintf(u8 *a0, s32 a1, u8 *a2, ...);
+int OS_SNPrintf(void *dst, size_t len, const char *fmt, ...);
 int VSNPrintfWrapper(char *a0, size_t a1, const char *a2, char *a3);
 
 #ifdef __cplusplus

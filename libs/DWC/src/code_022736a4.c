@@ -30,9 +30,9 @@ char *gHttpMonthNames[12] = {
 };
 extern struct Unkov004_022736a4G data_ov004_022ef388;
 
-void DWCi_Netcheck_SetError(s32 a0) {
+void DWCi_Netcheck_SetError(s32 error) {
     OS_LockMutex(&data_ov004_022ef388.mNetcheck->mMutex);
-    data_ov004_022ef388.mNetcheck->mError = a0;
+    data_ov004_022ef388.mNetcheck->mError = error;
     OS_UnlockMutex(&data_ov004_022ef388.mNetcheck->mMutex);
 }
 
@@ -112,19 +112,19 @@ fail:
     return 0;
 }
 
-s32 CreateSvcLoc(void *(*a0)(char *, s32), void (*a1)(char *, void *, s32)) {
+s32 CreateSvcLoc(void *(*alloc)(char *, s32), void (*freeFunc)(char *, void *, s32)) {
     if (gSvcLocWork != NULL) {
         DWCi_SetError(9, 0xffffa1dc);
         return 0;
     }
-    gSvcLocWork = a0("ALLOC intwork", 0x1c20);
+    gSvcLocWork = alloc("ALLOC intwork", 0x1c20);
     if (gSvcLocWork == NULL) {
         DWCi_SetError(9, 0xffffa1dc);
         return 0;
     }
     MI_CpuFill8(gSvcLocWork, 0, 0x1c20);
-    gSvcLocWork->mAlloc = a0;
-    gSvcLocWork->mFree = a1;
+    gSvcLocWork->mAlloc = alloc;
+    gSvcLocWork->mFree = freeFunc;
     return 1;
 }
 
@@ -190,18 +190,18 @@ s32 StartSvcLocRequest(const char *a0, void *a1) {
 }
 
 s32 UpdateSvcLoc(void) {
-    struct Unkov004_022736a4D *v1;
+    struct Unkov004_022736a4D *work;
 
-    v1 = gSvcLocWork;
-    if (v1 == NULL) {
+    work = gSvcLocWork;
+    if (work == NULL) {
         return 0;
     }
-    if (v1->mHttp.mThread.mId == 0) {
+    if (work->mHttp.mThread.mId == 0) {
         return 1;
     }
-    if (OS_IsThreadTerminated(&v1->mHttp.mThread) == 1) {
-        v1 = gSvcLocWork;
-        switch (v1->mHttp.mResult) {
+    if (OS_IsThreadTerminated(&work->mHttp.mThread) == 1) {
+        work = gSvcLocWork;
+        switch (work->mHttp.mResult) {
             case 8:
                 if (ParseSvcLocResponse() == 0) {
                     ReleaseHttp(&gSvcLocWork->mHttp);
@@ -210,10 +210,10 @@ s32 UpdateSvcLoc(void) {
                 ReleaseHttp(&gSvcLocWork->mHttp);
                 return 3;
             case 7:
-                ReleaseHttp(&v1->mHttp);
+                ReleaseHttp(&work->mHttp);
                 return 5;
             default:
-                ReleaseHttp(&v1->mHttp);
+                ReleaseHttp(&work->mHttp);
                 DWCi_SetError(0x11, 0xffffa1db);
                 return 4;
         }

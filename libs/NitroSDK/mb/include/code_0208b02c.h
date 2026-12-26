@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 MBi_GetBeaconPeriodDispersion(void);
+s32 MBi_GetBeaconPeriodDispersion(void);
 
 #ifdef __cplusplus
 }
@@ -60,7 +60,7 @@ void MBi_SetMaxScanTime(u16 a0);
 extern "C" {
 #endif
 
-s32 MBi_SetMPData(WirelessMessageCallback callback, void *data, u16 dataSize, u16 unusedValue, u16 childMask);
+s32 MBi_SetMPData(WMCallback callback, void *data, u16 dataSize, u16 unusedValue, u16 childMask);
 
 #ifdef __cplusplus
 }

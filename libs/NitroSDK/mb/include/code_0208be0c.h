@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void MBi_SetTask(WorkerTask *a0, void *a1, void *a2, s32 a3);
+void MBi_SetTask(WorkerTask *task, void *run, void *done, s32 priority);
 
 #ifdef __cplusplus
 }

@@ -17,8 +17,8 @@ void SumTexVramBlockSizes(void) {
     SumVramBlockSizes(gTexVramManager.mMgr4x4, gTexVramManager.mSzByteFor4x4);
 }
 
-s32 NNS_GfdGetLnkTexVramManagerWorkSize(s32 a0) {
-    return a0 << 4;
+s32 NNS_GfdGetLnkTexVramManagerWorkSize(s32 numMemBlk) {
+    return numMemBlk << 4;
 }
 
 void NNS_GfdResetLnkTexVramState(void);

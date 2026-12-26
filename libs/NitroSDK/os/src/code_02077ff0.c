@@ -2,53 +2,55 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_02076f40.h"
 
-BOOL OS_TryLockMutex(OSMutex *mutex) {
-    u32 enabled;
-    BOOL acquired;
+s32 OS_TryLockMutex(OSMutex *mutex) {
+    s32 enabled;
     OSThread *current;
-
+    s32 acquired;
     enabled = OS_DisableInterrupts();
     current = OSi_ThreadInfo.mCurrentThread;
-    if (mutex->mHolder == 0) {
+    if (!mutex->mHolder) {
         mutex->mHolder = current;
         mutex->mLockCount = mutex->mLockCount + 1;
         OSi_EnqueueTail(current, mutex);
         acquired = 1;
-    } else if (mutex->mHolder == current) {
-        mutex->mLockCount = mutex->mLockCount + 1;
-        acquired = 1;
-    } else {
+    } else if (mutex->mHolder != current) {
         acquired = 0;
+    } else {
+        acquired = 1;
+        mutex->mLockCount = mutex->mLockCount + 1;
     }
     OS_RestoreInterrupts(enabled);
     return acquired;
 }
 
 void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex) {
-    OSMutex *c = thread->mMutexQueue.mTail;
+    OSMutex *tail;
 
-    if (c == 0) {
+    tail = thread->mMutexQueue.mTail;
+    if (!tail) {
         thread->mMutexQueue.mHead = mutex;
     } else {
-        c->mNext = mutex;
+        tail->mNext = mutex;
     }
-    mutex->mPrev = c;
+    mutex->mPrev = tail;
     mutex->mNext = 0;
     thread->mMutexQueue.mTail = mutex;
 }
 
 void OSi_DequeueItem(OSThread *thread, OSMutex *mutex) {
-    OSMutex *c = mutex->mNext;
-    OSMutex *d = mutex->mPrev;
+    OSMutex *next;
+    OSMutex *prev;
 
-    if (c == 0) {
-        thread->mMutexQueue.mTail = d;
+    next = mutex->mNext;
+    prev = mutex->mPrev;
+    if (!next) {
+        thread->mMutexQueue.mTail = prev;
     } else {
-        c->mPrev = d;
+        next->mPrev = prev;
     }
-    if (d == 0) {
-        thread->mMutexQueue.mHead = c;
+    if (!prev) {
+        thread->mMutexQueue.mHead = next;
     } else {
-        d->mNext = c;
+        prev->mNext = next;
     }
 }

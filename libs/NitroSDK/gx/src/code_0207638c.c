@@ -8,22 +8,22 @@
 s32 GX_ResetBankForClearImage(void);
 void GX_SetBankForTexPltt(s32 a0);
 
-void GX_LoadTexPltt(const void *a0, u32 a1, u32 a2) {
-    u32 v1 = data_020c64dc->mTexturePaletteLoadBase + a1;
+void GX_LoadTexPltt(const void *src, u32 offset, u32 size) {
+    u32 dest = data_020c64dc->mTexturePaletteLoadBase + offset;
 
     if (GXi_DmaId != -1) {
-        MI_DmaCopy32Async(GXi_DmaId, a0, (void *) v1, a2, NULL, NULL);
+        MI_DmaCopy32Async(GXi_DmaId, src, (void *) dest, size, NULL, NULL);
     } else {
-        MIi_CpuCopy32(a0, (void *) v1, a2);
+        MIi_CpuCopy32(src, (void *) dest, size);
     }
 }
 
 void GX_EndLoadTexPltt(void) {
-    s32 v1;
+    s32 dmaId;
 
-    v1 = GXi_DmaId;
-    if (v1 != -1) {
-        MI_WaitDma(v1);
+    dmaId = GXi_DmaId;
+    if (dmaId != -1) {
+        MI_WaitDma(dmaId);
     }
     GX_SetBankForTexPltt(data_020c64dc->mTexturePaletteLoadBankMask);
     data_020c64dc->mTexturePaletteLoadBankMask = 0;
@@ -31,11 +31,11 @@ void GX_EndLoadTexPltt(void) {
 }
 
 void GX_BeginLoadClearImage(void) {
-    s32 v1;
+    s32 bankMask;
 
-    v1 = GX_ResetBankForClearImage();
-    data_020c64dc->mClearImageLoadBankMask = v1;
-    switch (v1) {
+    bankMask = GX_ResetBankForClearImage();
+    data_020c64dc->mClearImageLoadBankMask = bankMask;
+    switch (bankMask) {
         case 0:
             break;
         case 5:
@@ -67,32 +67,32 @@ void GX_BeginLoadClearImage(void) {
     }
 }
 
-void GX_LoadClearImageColor(const void *a0, u32 a1) {
-    u32 v1 = data_020c64dc->mClearImageLoadBase;
+void GX_LoadClearImageColor(const void *src, u32 size) {
+    u32 dest = data_020c64dc->mClearImageLoadBase;
 
     if (GXi_DmaId != -1) {
-        MI_DmaCopy32Async(GXi_DmaId, a0, (void *) v1, a1, NULL, NULL);
+        MI_DmaCopy32Async(GXi_DmaId, src, (void *) dest, size, NULL, NULL);
     } else {
-        MIi_CpuCopy32(a0, (void *) v1, a1);
+        MIi_CpuCopy32(src, (void *) dest, size);
     }
 }
 
-void GX_LoadClearImageDepth(const void *a0, u32 a1) {
-    u32 v1 = data_020c64dc->mClearImageLoadBase;
+void GX_LoadClearImageDepth(const void *src, u32 size) {
+    u32 base = data_020c64dc->mClearImageLoadBase;
 
     if (GXi_DmaId != -1) {
-        MI_DmaCopy32Async(GXi_DmaId, a0, (void *) (v1 + 0x20000), a1, NULL, NULL);
+        MI_DmaCopy32Async(GXi_DmaId, src, (void *) (base + 0x20000), size, NULL, NULL);
     } else {
-        MIi_CpuCopy32(a0, (void *) (v1 + 0x20000), a1);
+        MIi_CpuCopy32(src, (void *) (base + 0x20000), size);
     }
 }
 
 void GX_EndLoadClearImage(void) {
-    s32 v1;
+    s32 dmaId;
 
-    v1 = GXi_DmaId;
-    if (v1 != -1) {
-        MI_WaitDma(v1);
+    dmaId = GXi_DmaId;
+    if (dmaId != -1) {
+        MI_WaitDma(dmaId);
     }
     GX_SetBankForClearImage(data_020c64dc->mClearImageLoadBankMask);
     data_020c64dc->mClearImageLoadBankMask = 0;

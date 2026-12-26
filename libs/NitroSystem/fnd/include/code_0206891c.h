@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void NNS_FndDestroyExpHeap(NNSFndHeapHandle a0);
+void NNS_FndDestroyExpHeap(NNSFndHeapHandle heap);
 
 #ifdef __cplusplus
 }

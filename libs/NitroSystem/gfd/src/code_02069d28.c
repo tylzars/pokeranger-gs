@@ -3,15 +3,15 @@
 
 void NNS_G2dUnpackNAN(AnimBank *v1);
 
-s32 UnpackAnimBankFile(NNSG2dBinaryFileHeader *a0, AnimBank **a1) {
-    NNSG2dBinaryBlockHeader *v1;
+s32 UnpackAnimBankFile(NNSG2dBinaryFileHeader *file, AnimBank **bank) {
+    NNSG2dBinaryBlockHeader *block;
 
-    v1 = FindPartByTag(a0, 0x41424e4b);
-    if (v1 == 0) {
-        *a1 = 0;
+    block = FindPartByTag(file, 0x41424e4b);
+    if (block == 0) {
+        *bank = 0;
         return 0;
     }
-    NNS_G2dUnpackNAN((AnimBank *) (v1 + 1));
-    *a1 = (AnimBank *) (v1 + 1);
+    NNS_G2dUnpackNAN((AnimBank *) (block + 1));
+    *bank = (AnimBank *) (block + 1);
     return 1;
 }

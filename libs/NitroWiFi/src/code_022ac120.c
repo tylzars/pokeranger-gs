@@ -15,7 +15,7 @@ void WCM_ClearApList(void) {
     WCMWork *work;
 
     savedInterrupts = OS_DisableInterrupts();
-    work = (WCMWork *) WCMi_GetSystemWork();
+    work = WCMi_GetSystemWork();
     if (work == NULL) {
         OS_RestoreInterrupts(savedInterrupts);
         return;
@@ -32,7 +32,7 @@ u32 WCM_CountApList(void) {
     WCMWork *work;
 
     savedInterrupts = OS_DisableInterrupts();
-    work = (WCMWork *) WCMi_GetSystemWork();
+    work = WCMi_GetSystemWork();
     count = 0;
     if (work == NULL) {
         OS_RestoreInterrupts(savedInterrupts);
@@ -50,7 +50,7 @@ u32 WCM_LockApList(u32 lock) {
     WCMWork *work;
 
     savedInterrupts = OS_DisableInterrupts();
-    work = (WCMWork *) WCMi_GetSystemWork();
+    work = WCMi_GetSystemWork();
     if (work == NULL) {
         OS_RestoreInterrupts(savedInterrupts);
         return 0;

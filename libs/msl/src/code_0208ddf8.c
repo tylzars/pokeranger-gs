@@ -5,96 +5,98 @@
 
 int fwide(FILE *a0, int a1);
 
-u32 FwriteBody(const char *a0, u32 a1, u32 a2, FILE *a3) {
-    u8 *v1;
-    u32 v2;
-    u32 v3;
-    s32 v7;
-    u32 v8;
-    u8 *v9;
-    u8 *v10;
-    u32 v11;
-    u8 *v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    u8 *v16;
-    u32 v17;
-    u32 b4;
+u32 FwriteBody(const char *source, u32 size, u32 count, FILE *file) {
+    u8 *sourceCursor;
+    u32 elementSize;
+    u32 remaining;
+    s32 buffered;
+    u32 written;
+    u8 *buffer;
+    u8 *bufferNext;
+    u32 space;
+    u8 *newline;
+    s32 scanLength;
+    s32 copyLength;
+    s32 copied;
+    u8 *oldBuffer;
+    u32 oldSize;
+    u32 chunk;
 
-    v1 = (u8 *) a0;
-    v2 = a1;
-    if (fwide(a3, 0) == 0) {
-        fwide(a3, -1);
+    sourceCursor = (u8 *) source;
+    elementSize = size;
+    if (fwide(file, 0) == 0) {
+        fwide(file, -1);
     }
-    v3 = v2 * a2;
-    if (v3 == 0 || a3->mFailed != 0 || a3->mKind == 0) {
+    remaining = elementSize * count;
+    if (remaining == 0 || file->mFailed != 0 || file->mKind == 0) {
         return 0;
     }
-    v7 = !a3->mNoNewlineConversion || a3->mBufferMode == 2 || a3->mBufferMode == 1;
-    if (a3->mWriteState == 0 && (a3->mWriteMode & 2) != 0) {
-        a3->mWriteState = 1;
-        FileResetBuffer(a3);
+    buffered = !file->mNoNewlineConversion || file->mBufferMode == 2 || file->mBufferMode == 1;
+    if (file->mWriteState == 0 && (file->mWriteMode & 2) != 0) {
+        file->mWriteState = 1;
+        FileResetBuffer(file);
     }
-    if (a3->mWriteState != 1) {
-        a3->mFailed = 1;
-        a3->mBufferRemaining = 0;
+    if (file->mWriteState != 1) {
+        file->mFailed = 1;
+        file->mBufferRemaining = 0;
         return 0;
     }
-    v8 = 0;
-    if (v3 != 0) {
-        v9 = a3->mBuffer;
-        v10 = a3->mBufferNext;
-        if (v10 != v9 || v7 != 0) {
-            a3->mBufferRemaining = a3->mBufferSize - (v10 - v9);
+    written = 0;
+    if (remaining != 0) {
+        buffer = file->mBuffer;
+        bufferNext = file->mBufferNext;
+        if (bufferNext != buffer || buffered != 0) {
+            file->mBufferRemaining = file->mBufferSize - (bufferNext - buffer);
             do {
-                v11 = a3->mBufferRemaining;
-                v12 = 0;
-                b4 = v11;
-                if (v11 > v3) {
-                    b4 = v3;
+                space = file->mBufferRemaining;
+                newline = 0;
+                chunk = space;
+                if (space > remaining) {
+                    chunk = remaining;
                 }
-                if (a3->mBufferMode == 1 && (v13 = b4) != 0 && (v12 = MemChrBackward(v1, 0xa, v13))) {
-                    b4 = v12 + 1 - v1;
+                if (file->mBufferMode == 1 && (scanLength = chunk) != 0 &&
+                    (newline = MemChrBackward(sourceCursor, 0xa, scanLength))) {
+                    chunk = newline + 1 - sourceCursor;
                 }
-                v14 = b4;
-                if (v14 != 0) {
-                    memcpy(a3->mBufferNext, v1, v14);
-                    v15 = b4;
-                    v1 += v15;
-                    a3->mBufferNext = a3->mBufferNext + v15;
-                    v3 -= v15;
-                    a3->mBufferRemaining = a3->mBufferRemaining - b4;
+                copyLength = chunk;
+                if (copyLength != 0) {
+                    memcpy(file->mBufferNext, sourceCursor, copyLength);
+                    copied = chunk;
+                    sourceCursor += copied;
+                    file->mBufferNext = file->mBufferNext + copied;
+                    remaining -= copied;
+                    file->mBufferRemaining = file->mBufferRemaining - chunk;
                 }
-                if ((a3->mBufferRemaining == 0 || v12 || a3->mBufferMode == 0) && FileFlushBuffer(a3, 0) != 0) {
-                    a3->mFailed = 1;
-                    v3 = 0;
-                    a3->mBufferRemaining = v3;
+                if ((file->mBufferRemaining == 0 || newline || file->mBufferMode == 0) &&
+                    FileFlushBuffer(file, 0) != 0) {
+                    file->mFailed = 1;
+                    remaining = 0;
+                    file->mBufferRemaining = remaining;
                     break;
                 }
-                v8 += b4;
-            } while (v3 != 0 && v7 != 0);
+                written += chunk;
+            } while (remaining != 0 && buffered != 0);
         }
     }
-    if (v3 != 0 && v7 == 0) {
-        v16 = a3->mBuffer;
-        v17 = a3->mBufferSize;
-        a3->mBuffer = v1;
-        a3->mBufferSize = v3;
-        a3->mBufferNext = v1 + v3;
-        if (FileFlushBuffer(a3, &b4) == 0) {
-            v8 += b4;
+    if (remaining != 0 && buffered == 0) {
+        oldBuffer = file->mBuffer;
+        oldSize = file->mBufferSize;
+        file->mBuffer = sourceCursor;
+        file->mBufferSize = remaining;
+        file->mBufferNext = sourceCursor + remaining;
+        if (FileFlushBuffer(file, &chunk) == 0) {
+            written += chunk;
         } else {
-            a3->mFailed = 1;
-            a3->mBufferRemaining = 0;
+            file->mFailed = 1;
+            file->mBufferRemaining = 0;
         }
-        a3->mBuffer = v16;
-        a3->mBufferSize = v17;
-        FileResetBuffer(a3);
-        a3->mBufferRemaining = 0;
+        file->mBuffer = oldBuffer;
+        file->mBufferSize = oldSize;
+        FileResetBuffer(file);
+        file->mBufferRemaining = 0;
     }
-    if (a3->mBufferMode != 2) {
-        a3->mBufferRemaining = 0;
+    if (file->mBufferMode != 2) {
+        file->mBufferRemaining = 0;
     }
-    return v8 / v2;
+    return written / elementSize;
 }

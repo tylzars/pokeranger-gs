@@ -1,29 +1,29 @@
 #include "code_020da6f8.h"
 
-s32 ReadMacTail(u8 *a0) {
-    u32 v1;
+s32 ReadMacTail(u8 *address) {
+    u32 i;
     union {
-        s32 v3;
-        u8 v4[4];
-    } v2;
+        s32 value;
+        u8 bytes[4];
+    } tail;
 
-    v2.v3 = 0;
-    for (v1 = 0; v1 < 4; v1++) {
-        v2.v4[v1] = a0[v1 + 2];
+    tail.value = 0;
+    for (i = 0; i < 4; i++) {
+        tail.bytes[i] = address[i + 2];
     }
-    return v2.v3;
+    return tail.value;
 }
 
-s16 ReadMacHead(u8 *a0) {
-    u32 v1;
+s16 ReadMacHead(u8 *address) {
+    u32 i;
     union {
-        s16 v3;
-        u8 v4[2];
-    } v2;
+        s16 value;
+        u8 bytes[2];
+    } head;
 
-    v2.v3 = 0;
-    for (v1 = 0; v1 < 2; v1++) {
-        v2.v4[v1] = a0[v1];
+    head.value = 0;
+    for (i = 0; i < 2; i++) {
+        head.bytes[i] = address[i];
     }
-    return v2.v3;
+    return head.value;
 }

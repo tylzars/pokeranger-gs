@@ -4,28 +4,28 @@
 
 s32 FindOfferedValueInList(u8 *a0, s32 a1, s32 a2);
 
-void ParseOfferMessageWithThreeByteValues(HttpsState *a0, u8 *a1) {
-    s32 v1;
-    u16 v2;
-    s32 v3;
-    s32 v4;
+void ParseOfferMessageWithThreeByteValues(HttpsState *httpsState, u8 *message) {
+    s32 valueListLength;
+    u16 offeredValue;
+    s32 idLength;
+    s32 blockLength;
 
-    if (IsFirstArgumentThree(a1[0], a1[1]) != 0) {
-        v1 = (a1[2] << 8) + a1[3];
-        v2 = FindOfferedValueInList(a1 + 8, v1 / 3, 3);
-        if (v2 != 0) {
-            a0->mCommonValue = v2;
-            v3 = (a1[4] << 8) + a1[5];
-            v4 = (a1[6] << 8) + a1[7];
-            a0->mReusedEntry = 0;
-            a1 += v1 + 8 + v3;
-            if (v4 >= 0x20) {
-                MI_CpuCopy8(a1, a0->mOfferBlock, 0x20);
+    if (IsFirstArgumentThree(message[0], message[1]) != 0) {
+        valueListLength = (message[2] << 8) + message[3];
+        offeredValue = FindOfferedValueInList(message + 8, valueListLength / 3, 3);
+        if (offeredValue != 0) {
+            httpsState->mCommonValue = offeredValue;
+            idLength = (message[4] << 8) + message[5];
+            blockLength = (message[6] << 8) + message[7];
+            httpsState->mReusedEntry = 0;
+            message += valueListLength + 8 + idLength;
+            if (blockLength >= 0x20) {
+                MI_CpuCopy8(message, httpsState->mOfferBlock, 0x20);
             } else {
-                MI_CpuFill8(a0->mOfferBlock, 0, 0x20 - v4);
-                MI_CpuCopy8(a1, a0->mAnswerBlock - v4, v4);
+                MI_CpuFill8(httpsState->mOfferBlock, 0, 0x20 - blockLength);
+                MI_CpuCopy8(message, httpsState->mAnswerBlock - blockLength, blockLength);
             }
-            a0->mSetupState = 1;
+            httpsState->mSetupState = 1;
         }
     }
 }

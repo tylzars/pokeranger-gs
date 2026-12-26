@@ -5,35 +5,35 @@
 
 CPSConfig SOCLiCPSConfig;
 
-s32 RoundSendSizeToMss(s32 a0) {
-    CPSSoc *v1 = OSi_ThreadInfo.mCurrentThread->mSpecific[0];
-    u32 v2;
-    s32 v3;
+s32 RoundSendSizeToMss(s32 capacity) {
+    CPSSoc *soc = OSi_ThreadInfo.mCurrentThread->mSpecific[0];
+    u32 interruptState;
+    s32 segmentPairSize;
     s32 v4;
-    s32 v5;
-    v2 = OS_DisableInterrupts();
-    if (v1 != NULL) {
-        if ((v4 = v1->mRemoteMss) != 0 && (v5 = v1->mRemoteWin) != 0) {
-            s32 v6 = SOCLiCPSConfig.mMyMss;
-            if (v4 > v5) {
-                v4 = v5;
+    s32 remoteWindow;
+    interruptState = OS_DisableInterrupts();
+    if (soc != NULL) {
+        if ((v4 = soc->mRemoteMss) != 0 && (remoteWindow = soc->mRemoteWin) != 0) {
+            s32 myMss = SOCLiCPSConfig.mMyMss;
+            if (v4 > remoteWindow) {
+                v4 = remoteWindow;
             }
-            if (v4 > v6) {
-                v4 = v6;
+            if (v4 > myMss) {
+                v4 = myMss;
             }
-            v3 = v4 * 2;
+            segmentPairSize = v4 * 2;
         } else {
-            v3 = SOCLiCPSConfig.mMyMss * 2;
+            segmentPairSize = SOCLiCPSConfig.mMyMss * 2;
         }
     } else {
-        v3 = SOCLiCPSConfig.mMyMss * 2;
+        segmentPairSize = SOCLiCPSConfig.mMyMss * 2;
     }
-    OS_RestoreInterrupts(v2);
-    if (v3 > 0) {
-        v4 = a0 / v3;
+    OS_RestoreInterrupts(interruptState);
+    if (segmentPairSize > 0) {
+        v4 = capacity / segmentPairSize;
         if (v4 > 0) {
-            return v3 * v4;
+            return segmentPairSize * v4;
         }
     }
-    return a0;
+    return capacity;
 }

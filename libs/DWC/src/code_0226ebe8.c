@@ -12,9 +12,9 @@ BOOL DWCi_AC_CheckNintendoShopAP(const u8 *ssid) {
     DecodeSsid(ssid, decoded);
     compare = memcmp(decoded, gShopSsidPrefix, 8);
     if (compare == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void DWCi_AC_GetNintendoShopWepKey(const u8 *ssid, u8 *wepKey) {

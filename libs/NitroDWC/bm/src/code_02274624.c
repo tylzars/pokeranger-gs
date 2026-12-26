@@ -1,11 +1,11 @@
 #include "code_02274624.h"
 
-void DWCi_BACKUPlConvMaskAddr(s32 a0, u8 *a1) {
-    u32 v1;
+void DWCi_BACKUPlConvMaskAddr(s32 mask, u8 *buf) {
+    u32 maskWord;
     s32 i;
 
-    v1 = 0xffffffff ^ (0xffffffff >> a0);
+    maskWord = 0xffffffff ^ (0xffffffff >> mask);
     for (i = 0; i < 4; i++) {
-        a1[i] = v1 >> (24 - i * 8);
+        buf[i] = maskWord >> (24 - i * 8);
     }
 }

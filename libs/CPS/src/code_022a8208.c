@@ -16,67 +16,83 @@ u8 data_ov004_022b30d4[64] = {
     5, 8, 11, 14, 1, 4, 7, 10, 13, 0, 3,  6,  9,  12, 15, 2,  0, 7, 14, 5, 12, 3,  10, 1, 8, 15, 6, 13, 4,  11, 2, 9,
 };
 
-void CPSi_md5_block(CPSMd5Ctx *a0, const u8 *a1) {
-    u32 b[16];
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 v4;
-    u32 v5;
+void CPSi_md5_block(CPSMd5Ctx *context, const u8 *block) {
+    u32 words[16];
+    u32 stateA;
+    u32 stateB;
+    u32 stateC;
+    u32 stateD;
+    u32 tableIndex;
     s32 i;
 
-    v1 = a0->mStateA;
-    v2 = a0->mStateB;
-    v3 = a0->mStateC;
-    v4 = a0->mStateD;
-    Md5BlockCopyBytes((s32) b, (s32) a1, (s32) 0x40);
-    v5 = 0;
+    stateA = context->mStateA;
+    stateB = context->mStateB;
+    stateC = context->mStateC;
+    stateD = context->mStateD;
+    Md5BlockCopyBytes(words, block, 0x40);
+    tableIndex = 0;
     for (i = 0; i < 4; i++) {
-        v1 += (v4 ^ (v2 & (v3 ^ v4))) + b[data_ov004_022b30d4[v5]] + data_ov004_022b3154[v5];
-        v1 = v2 + ((v1 << 7) | (v1 >> 25));
-        v4 += (v3 ^ (v1 & (v2 ^ v3))) + b[data_ov004_022b30d4[v5 + 1]] + data_ov004_022b3154[v5 + 1];
-        v4 = v1 + ((v4 << 12) | (v4 >> 20));
-        v3 += (v2 ^ (v4 & (v1 ^ v2))) + b[data_ov004_022b30d4[v5 + 2]] + data_ov004_022b3154[v5 + 2];
-        v3 = v4 + ((v3 << 17) | (v3 >> 15));
-        v2 += (v1 ^ (v3 & (v4 ^ v1))) + b[data_ov004_022b30d4[v5 + 3]] + data_ov004_022b3154[v5 + 3];
-        v2 = v3 + ((v2 << 22) | (v2 >> 10));
-        v5 += 4;
+        stateA += (stateD ^ (stateB & (stateC ^ stateD))) + words[data_ov004_022b30d4[tableIndex]] +
+                  data_ov004_022b3154[tableIndex];
+        stateA = stateB + ((stateA << 7) | (stateA >> 25));
+        stateD += (stateC ^ (stateA & (stateB ^ stateC))) + words[data_ov004_022b30d4[tableIndex + 1]] +
+                  data_ov004_022b3154[tableIndex + 1];
+        stateD = stateA + ((stateD << 12) | (stateD >> 20));
+        stateC += (stateB ^ (stateD & (stateA ^ stateB))) + words[data_ov004_022b30d4[tableIndex + 2]] +
+                  data_ov004_022b3154[tableIndex + 2];
+        stateC = stateD + ((stateC << 17) | (stateC >> 15));
+        stateB += (stateA ^ (stateC & (stateD ^ stateA))) + words[data_ov004_022b30d4[tableIndex + 3]] +
+                  data_ov004_022b3154[tableIndex + 3];
+        stateB = stateC + ((stateB << 22) | (stateB >> 10));
+        tableIndex += 4;
     }
     for (i = 0; i < 4; i++) {
-        v1 += (v3 ^ (v4 & (v2 ^ v3))) + b[data_ov004_022b30d4[v5]] + data_ov004_022b3154[v5];
-        v1 = v2 + ((v1 << 5) | (v1 >> 27));
-        v4 += (v2 ^ (v3 & (v1 ^ v2))) + b[data_ov004_022b30d4[v5 + 1]] + data_ov004_022b3154[v5 + 1];
-        v4 = v1 + ((v4 << 9) | (v4 >> 23));
-        v3 += (v1 ^ (v2 & (v4 ^ v1))) + b[data_ov004_022b30d4[v5 + 2]] + data_ov004_022b3154[v5 + 2];
-        v3 = v4 + ((v3 << 14) | (v3 >> 18));
-        v2 += (v4 ^ (v1 & (v3 ^ v4))) + b[data_ov004_022b30d4[v5 + 3]] + data_ov004_022b3154[v5 + 3];
-        v2 = v3 + ((v2 << 20) | (v2 >> 12));
-        v5 += 4;
+        stateA += (stateC ^ (stateD & (stateB ^ stateC))) + words[data_ov004_022b30d4[tableIndex]] +
+                  data_ov004_022b3154[tableIndex];
+        stateA = stateB + ((stateA << 5) | (stateA >> 27));
+        stateD += (stateB ^ (stateC & (stateA ^ stateB))) + words[data_ov004_022b30d4[tableIndex + 1]] +
+                  data_ov004_022b3154[tableIndex + 1];
+        stateD = stateA + ((stateD << 9) | (stateD >> 23));
+        stateC += (stateA ^ (stateB & (stateD ^ stateA))) + words[data_ov004_022b30d4[tableIndex + 2]] +
+                  data_ov004_022b3154[tableIndex + 2];
+        stateC = stateD + ((stateC << 14) | (stateC >> 18));
+        stateB += (stateD ^ (stateA & (stateC ^ stateD))) + words[data_ov004_022b30d4[tableIndex + 3]] +
+                  data_ov004_022b3154[tableIndex + 3];
+        stateB = stateC + ((stateB << 20) | (stateB >> 12));
+        tableIndex += 4;
     }
     for (i = 0; i < 4; i++) {
-        v1 += (v4 ^ (v2 ^ v3)) + b[data_ov004_022b30d4[v5]] + data_ov004_022b3154[v5];
-        v1 = v2 + ((v1 << 4) | (v1 >> 28));
-        v4 += (v3 ^ (v1 ^ v2)) + b[data_ov004_022b30d4[v5 + 1]] + data_ov004_022b3154[v5 + 1];
-        v4 = v1 + ((v4 << 11) | (v4 >> 21));
-        v3 += (v2 ^ (v4 ^ v1)) + b[data_ov004_022b30d4[v5 + 2]] + data_ov004_022b3154[v5 + 2];
-        v3 = v4 + ((v3 << 16) | (v3 >> 16));
-        v2 += (v1 ^ (v3 ^ v4)) + b[data_ov004_022b30d4[v5 + 3]] + data_ov004_022b3154[v5 + 3];
-        v2 = v3 + ((v2 << 23) | (v2 >> 9));
-        v5 += 4;
+        stateA +=
+            (stateD ^ (stateB ^ stateC)) + words[data_ov004_022b30d4[tableIndex]] + data_ov004_022b3154[tableIndex];
+        stateA = stateB + ((stateA << 4) | (stateA >> 28));
+        stateD += (stateC ^ (stateA ^ stateB)) + words[data_ov004_022b30d4[tableIndex + 1]] +
+                  data_ov004_022b3154[tableIndex + 1];
+        stateD = stateA + ((stateD << 11) | (stateD >> 21));
+        stateC += (stateB ^ (stateD ^ stateA)) + words[data_ov004_022b30d4[tableIndex + 2]] +
+                  data_ov004_022b3154[tableIndex + 2];
+        stateC = stateD + ((stateC << 16) | (stateC >> 16));
+        stateB += (stateA ^ (stateC ^ stateD)) + words[data_ov004_022b30d4[tableIndex + 3]] +
+                  data_ov004_022b3154[tableIndex + 3];
+        stateB = stateC + ((stateB << 23) | (stateB >> 9));
+        tableIndex += 4;
     }
     for (i = 0; i < 4; i++) {
-        v1 += (v3 ^ (v2 | ~v4)) + b[data_ov004_022b30d4[v5]] + data_ov004_022b3154[v5];
-        v1 = v2 + ((v1 << 6) | (v1 >> 26));
-        v4 += (v2 ^ (v1 | ~v3)) + b[data_ov004_022b30d4[v5 + 1]] + data_ov004_022b3154[v5 + 1];
-        v4 = v1 + ((v4 << 10) | (v4 >> 22));
-        v3 += (v1 ^ (v4 | ~v2)) + b[data_ov004_022b30d4[v5 + 2]] + data_ov004_022b3154[v5 + 2];
-        v3 = v4 + ((v3 << 15) | (v3 >> 17));
-        v2 += (v4 ^ (v3 | ~v1)) + b[data_ov004_022b30d4[v5 + 3]] + data_ov004_022b3154[v5 + 3];
-        v2 = v3 + ((v2 << 21) | (v2 >> 11));
-        v5 += 4;
+        stateA +=
+            (stateC ^ (stateB | ~stateD)) + words[data_ov004_022b30d4[tableIndex]] + data_ov004_022b3154[tableIndex];
+        stateA = stateB + ((stateA << 6) | (stateA >> 26));
+        stateD += (stateB ^ (stateA | ~stateC)) + words[data_ov004_022b30d4[tableIndex + 1]] +
+                  data_ov004_022b3154[tableIndex + 1];
+        stateD = stateA + ((stateD << 10) | (stateD >> 22));
+        stateC += (stateA ^ (stateD | ~stateB)) + words[data_ov004_022b30d4[tableIndex + 2]] +
+                  data_ov004_022b3154[tableIndex + 2];
+        stateC = stateD + ((stateC << 15) | (stateC >> 17));
+        stateB += (stateD ^ (stateC | ~stateA)) + words[data_ov004_022b30d4[tableIndex + 3]] +
+                  data_ov004_022b3154[tableIndex + 3];
+        stateB = stateC + ((stateB << 21) | (stateB >> 11));
+        tableIndex += 4;
     }
-    a0->mStateA += v1;
-    a0->mStateB += v2;
-    a0->mStateC += v3;
-    a0->mStateD += v4;
+    context->mStateA += stateA;
+    context->mStateB += stateB;
+    context->mStateC += stateC;
+    context->mStateD += stateD;
 }

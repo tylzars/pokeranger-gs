@@ -2,29 +2,29 @@
 #include "code_02079d64.h"
 #include "code_022a8ee4.h"
 
-void CPSi_big_add_part(u16 *a0, u32 a1, s32 a2, s32 a3) {
-    u16 v1;
+void CPSi_big_add_part(u16 *digits, u32 addend, s32 position, s32 digitCount) {
+    u16 digit;
 
-    for (; a1 != 0 && a2 < a3; a2++) {
-        v1 = a0[a2];
-        a1 += v1;
-        a0[a2] = a1;
-        a1 >>= 16;
+    for (; addend != 0 && position < digitCount; position++) {
+        digit = digits[position];
+        addend += digit;
+        digits[position] = addend;
+        addend >>= 16;
     }
 }
 
-void CPSi_big_mult(u16 *a0, const u16 *a1, const u16 *a2, s32 a3) {
-    s32 v1;
-    s32 v2;
+void CPSi_big_mult(u16 *result, const u16 *first, const u16 *second, s32 digitCount) {
+    s32 firstDigitCount;
+    s32 secondDigitCount;
     s32 i;
     s32 j;
 
-    MI_CpuFill8(a0, 0, a3 * 2);
-    v1 = count_digits(a1, a3);
-    v2 = count_digits(a2, a3);
-    for (i = 0; i < v2; i++) {
-        for (j = 0; j < v1 && j < a3 - i; j++) {
-            CPSi_big_add_part(a0, a1[j] * a2[i], i + j, a3);
+    MI_CpuFill8(result, 0, digitCount * 2);
+    firstDigitCount = count_digits(first, digitCount);
+    secondDigitCount = count_digits(second, digitCount);
+    for (i = 0; i < secondDigitCount; i++) {
+        for (j = 0; j < firstDigitCount && j < digitCount - i; j++) {
+            CPSi_big_add_part(result, first[j] * second[i], i + j, digitCount);
         }
     }
 }

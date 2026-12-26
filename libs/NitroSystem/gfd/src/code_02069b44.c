@@ -14,8 +14,8 @@ void SumPlttVramBlockSizes(void) {
     SumVramBlockSizes(gPlttVramManager.mMgr, gPlttVramManager.mSzByte);
 }
 
-s32 NNS_GfdGetLnkPlttVramManagerWorkSize(s32 a0) {
-    return a0 << 4;
+s32 NNS_GfdGetLnkPlttVramManagerWorkSize(s32 numMemBlk) {
+    return numMemBlk << 4;
 }
 
 s32 NNSi_GfdAllocLnkVramAligned(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead, u32 *outAddr,

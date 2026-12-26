@@ -17,8 +17,8 @@ extern "C" {
 
 extern struct ExitState data_020cfb50;
 
-s32 abort(void);
-s32 exit(s32 a0);
+void abort(void);
+void exit(s32 status);
 
 #ifdef __cplusplus
 }

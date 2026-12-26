@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 RTCi_ConvertTimeToSecond(const RTCTime *a0);
+s32 RTCi_ConvertTimeToSecond(const RTCTime *time);
 
 #ifdef __cplusplus
 }

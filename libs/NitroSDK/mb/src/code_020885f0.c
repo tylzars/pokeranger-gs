@@ -85,47 +85,47 @@ s32 MBi_CommParentSendBlock(void) {
 }
 
 s32 MBi_CommParentSendData(void) {
-    u16 f[5];
-    u16 i;
-    MB_CommPWork *p;
-    s32 r;
+    u16 childMasks[5];
+    u16 childNo;
+    struct MB_CommPWork *work;
+    s32 result;
 
-    MIi_CpuClear16(0, f, 10);
-    p = mbc;
-    for (i = 1; i <= 15; i++) {
-        switch (p->mPCommState[i - 1]) {
+    MIi_CpuClear16(0, childMasks, sizeof(childMasks));
+    work = mbc;
+    for (childNo = 1; childNo <= 15; childNo++) {
+        switch (work->mPCommState[childNo - 1]) {
             case 2:
-                f[0] |= 1 << i;
+                childMasks[0] |= 1 << childNo;
                 break;
             case 5:
-                f[1] |= 1 << i;
+                childMasks[1] |= 1 << childNo;
                 break;
             case 4:
-                f[2] |= 1 << i;
+                childMasks[2] |= 1 << childNo;
                 break;
             case 8:
-                f[3] |= 1 << i;
+                childMasks[3] |= 1 << childNo;
                 break;
             case 11:
-                f[4] |= 1 << i;
+                childMasks[4] |= 1 << childNo;
                 break;
         }
     }
-    if (f[3] != 0) {
-        r = MBi_CommParentSendMsg(5, f[3]);
-    } else if (f[0] != 0) {
-        r = MBi_CommParentSendMsg(1, f[0]);
-    } else if (f[4] != 0) {
-        r = MBi_CommParentSendMsg(6, f[4]);
-    } else if (f[2] != 0) {
-        r = MBi_CommParentSendMsg(2, f[2]);
-    } else if (f[1] != 0) {
-        r = MBi_CommParentSendDLFileInfo();
+    if (childMasks[3] != 0) {
+        result = MBi_CommParentSendMsg(5, childMasks[3]);
+    } else if (childMasks[0] != 0) {
+        result = MBi_CommParentSendMsg(1, childMasks[0]);
+    } else if (childMasks[4] != 0) {
+        result = MBi_CommParentSendMsg(6, childMasks[4]);
+    } else if (childMasks[2] != 0) {
+        result = MBi_CommParentSendMsg(2, childMasks[2]);
+    } else if (childMasks[1] != 0) {
+        result = MBi_CommParentSendDLFileInfo();
     } else {
-        r = MBi_CommParentSendBlock();
+        result = MBi_CommParentSendBlock();
     }
-    if (r != 21) {
-        return r;
+    if (result != 0x15) {
+        return result;
     }
     return MBi_CommParentSendMsg(0, 0xffff);
 }

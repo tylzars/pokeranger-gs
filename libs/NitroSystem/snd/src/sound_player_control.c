@@ -3,13 +3,15 @@
 
 extern NNSSndSeqPlayer sSeqPlayer[16];
 
-void StopSeqPlayersBySeqNoAndArc(s32 a, s32 b, s32 c) {
+void StopSeqPlayersBySeqNoAndArc(s32 seqArcNo, s32 index, u32 fadeSteps) {
     s32 i;
-    NNSSndSeqPlayer *p = sSeqPlayer;
+    NNSSndSeqPlayer *seq;
 
-    for (i = 0; i < 16; i++, p++) {
-        if (p->mStatus != 0 && p->mSeqType == 2 && p->mSeqNo == a && p->mSeqArcIndex == b) {
-            NNSi_SndPlayerStopSeq(p, c);
+    for (i = 0; i < 16; i++) {
+        seq = &sSeqPlayer[i];
+        if (seq->mStatus != 0 && seq->mSeqType == SOUND_SEQ_TYPE_ARCHIVE && seq->mSeqNo == seqArcNo &&
+            seq->mSeqArcIndex == index) {
+            NNSi_SndPlayerStopSeq(seq, fadeSteps);
         }
     }
 }

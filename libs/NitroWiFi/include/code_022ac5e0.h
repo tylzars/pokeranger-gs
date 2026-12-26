@@ -16,7 +16,7 @@ typedef struct WMDcfRecvBuf {
 extern "C" {
 #endif
 
-void WCMi_CpsifRecvCallback(WMDcfRecvBuf *recv);
+void WCMi_CpsifRecvCallback(struct WMDcfRecvBuf *recv);
 
 #ifdef __cplusplus
 }

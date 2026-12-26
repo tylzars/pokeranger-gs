@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-BOOL NVRAMm_ExecuteCommand(u32 a0, u32 a1, u16 a2, u8 *a3);
+BOOL NVRAMm_ExecuteCommand(u32 nv_state, u32 addr, u16 size, u8 *srcp);
 
 #ifdef __cplusplus
 }

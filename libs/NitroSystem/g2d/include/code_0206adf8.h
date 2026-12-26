@@ -8,7 +8,7 @@ struct Unk0206aef0;
 extern "C" {
 #endif
 
-s32 OBJSizeToShape(struct Unk0206aef0 *a0);
+s32 OBJSizeToShape(const struct Unk0206aef0 *pSize);
 
 #ifdef __cplusplus
 }

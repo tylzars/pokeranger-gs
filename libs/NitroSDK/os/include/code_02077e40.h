@@ -11,7 +11,7 @@
 extern "C" {
 #endif
 
-BOOL OS_ReadMessage(OSMessageQueue *v1, OSMessage *v2, s32 v3);
+BOOL OS_ReadMessage(OSMessageQueue *queue, OSMessage *message, s32 flags);
 
 #ifdef __cplusplus
 }

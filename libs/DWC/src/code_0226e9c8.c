@@ -4,11 +4,11 @@
 s32 SOCL_CalmDown(void);
 
 s32 ConnectTestRetry(void) {
-    s32 v1;
+    s32 result;
 
     if (SOCL_CalmDown() != 0) {
         return 0xb;
     }
-    v1 = SOC_Cleanup();
-    return v1 == 0 || v1 == -0x27 ? 9 : 0xb;
+    result = SOC_Cleanup();
+    return result == 0 || result == -0x27 ? 9 : 0xb;
 }

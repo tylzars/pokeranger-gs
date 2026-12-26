@@ -3,15 +3,15 @@
 
 void NNS_G2dUnpackNCE(NNSG2dCellDataBank *a0);
 
-s32 UnpackCellBankFile(void *a0, NNSG2dCellDataBank **a1) {
-    NNSG2dBinaryBlockHeader *v1;
+s32 UnpackCellBankFile(void *file, NNSG2dCellDataBank **bank) {
+    NNSG2dBinaryBlockHeader *block;
 
-    v1 = FindPartByTag(a0, 0x4345424b);
-    if (v1 == 0) {
-        *a1 = 0;
+    block = FindPartByTag(file, 0x4345424b);
+    if (block == 0) {
+        *bank = 0;
         return 0;
     }
-    NNS_G2dUnpackNCE((NNSG2dCellDataBank *) (v1 + 1));
-    *a1 = (NNSG2dCellDataBank *) (v1 + 1);
+    NNS_G2dUnpackNCE((NNSG2dCellDataBank *) (block + 1));
+    *bank = (NNSG2dCellDataBank *) (block + 1);
     return 1;
 }

@@ -4,10 +4,10 @@
 #include "code_0229fc28.h"
 #include "code_0229f740.h"
 
-void SOCLi_SocketRegisterTrash(s32 a0) {
-    SOCLi_SocketRegisterList(&SOCLiSocketListTrash, (SOCLSocket *) a0);
+void SOCLi_SocketRegisterTrash(SOCLSocket *socket) {
+    SOCLi_SocketRegisterList(&SOCLiSocketListTrash, socket);
 }
 
-void SOCLi_SocketUnregister(s32 a0) {
-    SOCLi_SocketUnregisterList((SOCLSocket **) &SOCLiSocketList, (SOCLSocket *) a0);
+void SOCLi_SocketUnregister(SOCLSocket *socket) {
+    SOCLi_SocketUnregisterList(&SOCLiSocketList, socket);
 }

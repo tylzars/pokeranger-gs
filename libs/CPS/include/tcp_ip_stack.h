@@ -14,7 +14,7 @@ extern OSThread data_ov004_022f2e24;
 
 extern u32 data_ov004_022b3040;
 
-void CPS_SetThreadPriority(s32 a0);
+void CPS_SetThreadPriority(s32 priority);
 
 #ifdef __cplusplus
 }
@@ -104,7 +104,7 @@ struct Unk022a09c8 {
 extern "C" {
 #endif
 
-u32 get_targetip(u32 a0);
+u32 get_targetip(u32 address);
 
 #ifdef __cplusplus
 }
@@ -236,7 +236,7 @@ typedef struct IcmpHeader {
 extern "C" {
 #endif
 
-void dispatch_icmp(IpHeader *a0, IcmpHeader *a1, s32 a2);
+void dispatch_icmp(IpHeader *ipHeader, IcmpHeader *icmp, s32 length);
 
 #ifdef __cplusplus
 }
@@ -296,7 +296,7 @@ struct Unkov004_022a24f4_3;
 extern "C" {
 #endif
 
-void tcp_send_rst(struct Unkov004_022a24f4_3 *a0, struct Unkov004_022a24f4B *a1, s32 a2, s32 a3);
+void tcp_send_rst(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length, u16 urgent);
 
 #ifdef __cplusplus
 }
@@ -308,7 +308,7 @@ void tcp_send_rst(struct Unkov004_022a24f4_3 *a0, struct Unkov004_022a24f4B *a1,
 extern "C" {
 #endif
 
-void dt_syn_listen(IpHeader *a0, TcpHeader *a1, CPSSoc *a2);
+void dt_syn_listen(IpHeader *ipHeader, TcpHeader *tcpHeader, CPSSoc *socket);
 BOOL find_specific_socket(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length);
 
 #ifdef __cplusplus
@@ -350,8 +350,8 @@ void dt_rst(const IpHeader *ipHeader, const TcpHeader *tcpHeader);
 extern "C" {
 #endif
 
-void reply_icmp(IpHeader *v1, IcmpHeader *v2, u32 v3);
-void process_icmp_reply(IpHeader *v1, IcmpHeader *v2, u32 v3);
+void reply_icmp(IpHeader *ipHeader, IcmpHeader *icmp, u32 length);
+void process_icmp_reply(IpHeader *ipHeader, IcmpHeader *icmp, u32 length);
 
 #ifdef __cplusplus
 }
@@ -361,9 +361,9 @@ void process_icmp_reply(IpHeader *v1, IcmpHeader *v2, u32 v3);
 extern "C" {
 #endif
 
-void dt_synack(IpHeader *v1, TcpHeader *v2, u32 v3);
-void dt_ack(IpHeader *v1, TcpHeader *v2, u32 v3);
-void dt_fin(IpHeader *v1, TcpHeader *v2, u32 v3);
+void dt_synack(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length);
+void dt_ack(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length);
+void dt_fin(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length);
 
 #ifdef __cplusplus
 }
@@ -380,8 +380,8 @@ typedef struct UdpHeader {
 extern "C" {
 #endif
 
-void dispatch_tcp(IpHeader *a0, TcpHeader *a1, s32 a2);
-void dispatch_udp(IpHeader *a0, UdpHeader *a1, u32 a2);
+void dispatch_tcp(IpHeader *ipHeader, TcpHeader *tcpHeader, s32 length);
+void dispatch_udp(IpHeader *ipHeader, UdpHeader *udpHeader, u32 length);
 
 #ifdef __cplusplus
 }
@@ -443,7 +443,7 @@ void CPS_SocDatagramMode(void);
 extern "C" {
 #endif
 
-void CPS_SocBind(s32 a0, s32 a1, s32 a2);
+void CPS_SocBind(int ownPort, u16 remotePort, int remoteAddress);
 
 #ifdef __cplusplus
 }
@@ -468,7 +468,7 @@ struct Unkov004_022a353cZ;
 extern "C" {
 #endif
 
-s32 CPSi_TcpConnectRaw(struct Unkov004_022a353cZ *a0);
+s32 CPSi_TcpConnectRaw(CPSSoc *socket);
 
 #ifdef __cplusplus
 }
@@ -508,11 +508,11 @@ void CPS_TcpShutdown(void);
 extern "C" {
 #endif
 
-u8 *udp_read_raw(u32 *a0, CPSSoc *a1);
-u8 *CPSi_TcpReadRaw(u32 *a0, CPSSoc *a1);
-const u8 *CPS_SocRead(s32 *a0);
-void CPSi_SocConsumeRaw(u32 a0, CPSSoc *a1);
-void CPS_SocConsume(u32 a0);
+u8 *udp_read_raw(u32 *length, CPSSoc *socket);
+u8 *CPSi_TcpReadRaw(u32 *length, CPSSoc *socket);
+const u8 *CPS_SocRead(s32 *length);
+void CPSi_SocConsumeRaw(u32 length, CPSSoc *socket);
+void CPS_SocConsume(u32 length);
 
 #ifdef __cplusplus
 }
@@ -534,7 +534,7 @@ extern "C" {
 #endif
 
 s32 CPSi_SocWrite2(const u8 *v2, s32 v3, const u8 *v4, s32 v5);
-s32 CPS_SocWrite(const void *a0, s32 a1);
+s32 CPS_SocWrite(const void *buffer, s32 length);
 s32 CPS_SocGetLength(void);
 void CPS_SocFlush(void);
 
@@ -618,8 +618,8 @@ s32 resolve_common(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4);
 extern "C" {
 #endif
 
-s32 strtol10(u8 *a0, u8 **a1);
-s32 rawip(u8 *a0, u32 *a1);
+s32 strtol10(u8 *text, u8 **end);
+s32 rawip(u8 *name, u32 *address);
 
 #ifdef __cplusplus
 }

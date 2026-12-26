@@ -38,8 +38,8 @@ static inline BOOL NNSi_G2dGetUnpackedFont_inline3(NNSG2dBinaryFileHeader *a0, u
 extern "C" {
 #endif
 
-void NNSi_G2dTextCanvasDrawTextRect(TextCanvas *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u32 a6, u8 *a7,
-                                    TextDirection a8);
+void NNSi_G2dTextCanvasDrawTextRect(TextCanvas *txn, s32 drawX, s32 drawY, s32 areaWidth, s32 areaHeight, s32 color,
+                                    u32 flags, u8 *txt, TextDirection direction);
 s32 NNSi_G2dGetUnpackedFont(NNSG2dBinaryFileHeader *v2, NNSG2dFontInformation **v3);
 
 #ifdef __cplusplus

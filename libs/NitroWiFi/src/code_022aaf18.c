@@ -16,14 +16,16 @@ u16 WcmGetNextScanChannel(u16 channel) {
     s32 candidate;
     u32 option;
 
+    offset = 0;
     candidate = channel;
     option = gWcmWork->mOption;
-    for (offset = 0; offset < 13; offset++) {
+    do {
         if (option & (1 << (candidate % 13 + 1))) {
             break;
         }
         candidate++;
-    }
+        offset++;
+    } while (offset < 13);
     return (channel + offset) % 13 + 1;
 }
 
@@ -59,7 +61,7 @@ void WcmSetPhase(u32 phase) {
         gWcmWork->mPhase = phase;
     }
     if (phase == WIFI_LINK_PHASE_CONNECTED) {
-        OS_SetAlarm(&gWcmWork->mKeepAliveAlarm, 0x22f5341, (void (*)(void *)) WcmKeepAliveAlarm, NULL);
+        OS_SetAlarm(&gWcmWork->mKeepAliveAlarm, 0x22f5341, WcmKeepAliveAlarm, NULL);
     }
     OS_RestoreInterrupts(savedInterrupts);
 }
@@ -70,7 +72,7 @@ void WCMi_ResetKeepAliveAlarm(void) {
     savedInterrupts = OS_DisableInterrupts();
     OS_CancelAlarm(&gWcmWork->mKeepAliveAlarm);
     if (gWcmWork->mPhase == WIFI_LINK_PHASE_CONNECTED) {
-        OS_SetAlarm(&gWcmWork->mKeepAliveAlarm, 0x22f5341, (void (*)(void *)) WcmKeepAliveAlarm, NULL);
+        OS_SetAlarm(&gWcmWork->mKeepAliveAlarm, 0x22f5341, WcmKeepAliveAlarm, NULL);
     }
     OS_RestoreInterrupts(savedInterrupts);
 }

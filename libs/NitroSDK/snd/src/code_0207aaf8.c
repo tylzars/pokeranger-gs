@@ -27,13 +27,13 @@ void SNDi_UnlockMutex(void) {
 }
 
 void SND_CommandInit(void) {
-    s32 v1;
-    struct Unk0207ad8c *v2;
+    SNDCommand *command;
+    s32 i;
 
     InitPXI();
     sCommandFreeList = sCommandArray;
-    for (v1 = 0; v1 < 0xff; v1++) {
-        sCommandArray[v1].mNext = &sCommandArray[v1 + 1];
+    for (i = 0; i < 255; i++) {
+        sCommandArray[i].mNext = &sCommandArray[i + 1];
     }
     sCommandArray[255].mNext = 0;
     sCommandFreeListEnd = &sCommandArray[255];
@@ -46,51 +46,51 @@ void SND_CommandInit(void) {
     sFinishedTag = 0;
     SNDi_SharedWork = &sSharedWork;
     SNDi_InitSharedWork(&sSharedWork);
-    v2 = (struct Unk0207ad8c *) SND_AllocCommand(1);
-    if (!v2) {
+    command = SND_AllocCommand(1);
+    if (command == 0) {
         return;
     }
-    v2->mUnk_04 = 0x1d;
-    v2->mUnk_08 = SNDi_SharedWork;
-    SND_PushCommand((SNDCommand *) v2);
+    command->mId = 29;
+    command->mArg[0] = (u32) SNDi_SharedWork;
+    SND_PushCommand(command);
     SND_FlushCommand(1);
 }
 
-const SNDCommand *SND_RecvCommandReply(u32 a0) {
-    s32 v1;
-    SNDCommand *v4;
-    SNDCommand *v5;
-    SNDCommand *v6;
+const SNDCommand *SND_RecvCommandReply(u32 flags) {
+    u32 enabled;
+    SNDCommand *chain;
+    SNDCommand *chainEnd;
 
-    v1 = OS_DisableInterrupts();
-    if ((a0 & 1) != 0) {
+    enabled = OS_DisableInterrupts();
+    if (flags & 1) {
         while (sFinishedTag == SNDi_GetFinishedCommandTag()) {
-            OS_RestoreInterrupts(v1);
-            OS_SpinWait(0x64);
-            v1 = OS_DisableInterrupts();
+            OS_RestoreInterrupts(enabled);
+            OS_SpinWait(100);
+            enabled = OS_DisableInterrupts();
         }
     } else if (sFinishedTag == SNDi_GetFinishedCommandTag()) {
-        OS_RestoreInterrupts(v1);
-        return (const SNDCommand *) (0);
+        OS_RestoreInterrupts(enabled);
+        return NULL;
     }
-    v4 = sWaitingCommandListQueue[sWaitingCommandListQueueRead];
+    chain = sWaitingCommandListQueue[sWaitingCommandListQueueRead];
     sWaitingCommandListQueueRead++;
     if (sWaitingCommandListQueueRead > 8) {
         sWaitingCommandListQueueRead = 0;
     }
-    for (v5 = v4; v5->mNext; v5 = v5->mNext) {
+    chainEnd = chain;
+    while (chainEnd->mNext != NULL) {
+        chainEnd = chainEnd->mNext;
     }
-    v6 = sCommandFreeListEnd;
-    if (v6) {
-        v6->mNext = v4;
+    if (sCommandFreeListEnd != NULL) {
+        sCommandFreeListEnd->mNext = chain;
     } else {
-        sCommandFreeList = v4;
+        sCommandFreeList = chain;
     }
-    sCommandFreeListEnd = v5;
-    sWaitingCommandListCount = sWaitingCommandListCount - 1;
-    sFinishedTag = sFinishedTag + 1;
-    OS_RestoreInterrupts(v1);
-    return v4;
+    sCommandFreeListEnd = chainEnd;
+    sWaitingCommandListCount--;
+    sFinishedTag++;
+    OS_RestoreInterrupts(enabled);
+    return chain;
 }
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
@@ -295,15 +295,15 @@ void PxiFifoCallback(int tag, u32 data, BOOL err) {
 // Sets the sound FIFO callback and, when the command channel is available, waits until the other side is ready.
 void InitPXI(void) {
     PXI_SetFifoRecvCallback(7, PxiFifoCallback);
-    if (IsCommandAvailable() == 0) {
+    if (IsCommandAvailable() == FALSE) {
         return;
     }
-    if (PXI_IsCallbackReady(7, 1) != 0) {
+    if (PXI_IsCallbackReady(7, 1) != FALSE) {
         return;
     }
     do {
         OS_SpinWait(0x64);
-    } while (PXI_IsCallbackReady(7, 1) == 0);
+    } while (PXI_IsCallbackReady(7, 1) == FALSE);
 }
 
 // Sends the request-command-processing message until the FIFO takes it.

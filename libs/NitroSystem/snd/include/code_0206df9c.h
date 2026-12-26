@@ -54,7 +54,7 @@ NNSSndArcSeqInfo *NNS_SndArcGetSeqInfo(s32 seqNo);
 NNSSndArcSeqArcInfo *NNS_SndArcGetSeqArcInfo(s32 seqArcNo);
 NNSSndArcBankInfo *NNS_SndArcGetBankInfo(s32 bankNo);
 NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(s32 waveArcNo);
-void GetArcFileId(FSFileID *a0);
+void GetArcFileId(FSFileID *fileIdOut);
 
 #ifdef __cplusplus
 }
@@ -134,7 +134,7 @@ NNSSndArcGroupInfo *NNS_SndArcGetGroupInfo(s32 groupNo);
 extern "C" {
 #endif
 
-s32 NNS_SndArcGetFileSize(u32 fileId);
+u32 NNS_SndArcGetFileSize(u32 fileId);
 
 #ifdef __cplusplus
 }

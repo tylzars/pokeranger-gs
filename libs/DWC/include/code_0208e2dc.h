@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 memset(void *a0, s32 a1, s32 a2);
+void *memset(void *dst, s32 fillByte, s32 count);
 
 #ifdef __cplusplus
 }

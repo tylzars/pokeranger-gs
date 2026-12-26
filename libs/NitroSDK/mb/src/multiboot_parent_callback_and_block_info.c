@@ -4,39 +4,38 @@
 #include "code_020892e8.h"
 
 s32 MB_CommResponseRequest(s32 child, s32 pairIndex) {
-    s32 y;
-    s32 c;
-    u32 intr;
-
+    s32 newRequest;
+    s32 expectedState;
+    s32 intr;
+    s32 childIndex;
     intr = OS_DisableInterrupts();
     switch (pairIndex) {
         case 0:
-            c = 10;
-            y = 4;
+            expectedState = 0xa;
+            newRequest = 4;
             break;
         case 1:
-            c = 10;
-            y = 3;
+            expectedState = 0xa;
+            newRequest = 3;
             break;
         case 2:
-            c = 14;
-            y = 2;
+            expectedState = 0xe;
+            newRequest = 2;
             break;
         case 3:
-            c = 7;
-            y = 5;
+            expectedState = 7;
+            newRequest = 5;
             break;
         default:
             OS_RestoreInterrupts(intr);
             return 0;
     }
-    if (mbc != 0) {
-        if (IsChildAidValid(child) != 0) {
-            if (c == mbc->mPCommState[child - 1]) {
-                mbc->mReq2child[child - 1] = y;
-                OS_RestoreInterrupts(intr);
-                return 1;
-            }
+    if (mbc && IsChildAidValid(child) != 0) {
+        childIndex = child - 1;
+        if (expectedState == mbc->mPCommState[childIndex]) {
+            mbc->mReq2child[childIndex] = newRequest;
+            OS_RestoreInterrupts(intr);
+            return 1;
         }
     }
     OS_RestoreInterrupts(intr);

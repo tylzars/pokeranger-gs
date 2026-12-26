@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-s32 DWC_Http_Add_Body(struct Http *a0, char *a1);
+s32 DWC_Http_Add_Body(struct Http *http, char *body);
 
 #ifdef __cplusplus
 }

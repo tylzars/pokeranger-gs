@@ -17,6 +17,6 @@ s32 func_0206e744(s32 a0) {
     return v1 < 0x20 ? 0 : (v1 - 0x20) & ~0x1f;
 }
 
-void InitHeapSection(NNSSndHeapSection *a0) {
-    NNS_FndInitList(((NNSFndList *) a0), 0);
+void InitHeapSection(NNSSndHeapSection *section) {
+    NNS_FndInitList(&section->mBlockList, 0);
 }

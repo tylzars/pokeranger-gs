@@ -5,25 +5,25 @@
 #include "code_0229dcac.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-void SOCLi_FreeCommandPipe(SOCLiSocketCommandPipe *a0) {
-    SOCLiCommandPacket *v1;
-    u32 v2;
-    if (a0 != NULL) {
-        OS_JoinThread(&a0->mThread);
-        v2 = OS_DisableInterrupts();
+void SOCLi_FreeCommandPipe(SOCLiSocketCommandPipe *pipe) {
+    SOCLiCommandPacket *cmdPacket;
+    u32 interruptState;
+    if (pipe != NULL) {
+        OS_JoinThread(&pipe->mThread);
+        interruptState = OS_DisableInterrupts();
         OS_DisableScheduler();
-        if (OS_ReceiveMessage(&a0->mQueue, (void **) &v1, 0) != 0) {
+        if (OS_ReceiveMessage(&pipe->mQueue, (void **) &cmdPacket, 0) != FALSE) {
             do {
-                if (v1 != NULL) {
-                    if (v1->mResponse != NULL) {
-                        OS_SendMessage(v1->mResponse, (void *) -11, 0);
+                if (cmdPacket != NULL) {
+                    if (cmdPacket->mResponse != NULL) {
+                        OS_SendMessage(cmdPacket->mResponse, (void *) -11, 0);
                     }
-                    SOCLi_FreeCommandPacket(v1);
+                    SOCLi_FreeCommandPacket(cmdPacket);
                 }
-            } while (OS_ReceiveMessage(&a0->mQueue, (void **) &v1, 0) != 0);
+            } while (OS_ReceiveMessage(&pipe->mQueue, (void **) &cmdPacket, 0) != FALSE);
         }
         OS_EnableScheduler();
         OS_RescheduleThread();
-        OS_RestoreInterrupts(v2);
+        OS_RestoreInterrupts(interruptState);
     }
 }

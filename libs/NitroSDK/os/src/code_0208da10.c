@@ -8,22 +8,22 @@ struct ExitState data_020cfb50;
 s32 ExitTail(s32 a0);
 s32 raise(s32 a0);
 
-s32 abort(void) {
+void abort(void) {
     raise(1);
     data_020cfb50.mAborted = 1;
-    return exit(1);
+    exit(1);
 }
 
-s32 exit(s32 a0) {
-    void (*v1)(void);
+void exit(s32 status) {
+    void (*exitHook)(void);
 
     if (data_020cfb50.mAborted == 0) {
         RunListNodeCallbacks();
-        v1 = data_020cfb50.mExitCallback;
-        if (v1 != 0) {
-            v1();
+        exitHook = data_020cfb50.mExitCallback;
+        if (exitHook != 0) {
+            exitHook();
             data_020cfb50.mExitCallback = 0;
         }
     }
-    return ExitTail(a0);
+    ExitTail(status);
 }
