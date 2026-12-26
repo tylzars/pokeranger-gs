@@ -4921,6 +4921,8 @@ gTransferFunctions kind:data(any) addr:0x0209c900
 @177 kind:data(any) addr:0x0209c990 local
 data_0209c9c0 kind:data(any) addr:0x0209c9c0
 data_0209c9d8 kind:data(any) addr:0x0209c9d8
+data_0209c9f0 kind:data(any) addr:0x0209c9f0
+data_0209c9fc kind:data(any) addr:0x0209c9fc
 data_0209ca08 kind:data(any) addr:0x0209ca08
 data_0209ca14 kind:data(any) addr:0x0209ca14
 gObjSizes kind:data(any) addr:0x0209ca20

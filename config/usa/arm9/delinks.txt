@@ -1298,8 +1298,8 @@ libs/NitroSystem/g2d/src/code_0206a564.c:
 // provisional: file name and boundaries
 libs/NitroSystem/g2d/src/code_0206a574.c:
     .text       start:0x0206a574 end:0x0206aa7c
-    .rodata     start:0x0209c9c0 end:0x0209ca08
-    .bss        start:0x020c2230 end:0x020c2240
+    .rodata     start:0x0209c9c0 end:0x0209c9f0
+    .bss        start:0x020c2230 end:0x020c223c
 
 // provisional: file name and boundaries
 libs/NitroSystem/g2d/src/code_0206aa7c.c:
