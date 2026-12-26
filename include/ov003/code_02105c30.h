@@ -3,4 +3,3 @@
 #include "types.h"
 
 class CSkyUpper;
-struct Unkov003_020d52bc;

@@ -143,10 +143,10 @@ s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandMa
                     if (v3->mUnk_f4 == 0) {
                         v3->mUnk_f0 = 1;
                     } else {
-                        v4 = a1->mUnk_89;
+                        v4 = a1->mUnk_60.mUnk_29;
                         if (v4 > 0) {
                             data_020b617c.func_0202208c(0x16f);
-                            a1->mUnk_88 = 1;
+                            a1->mUnk_60.mUnk_28 = 1;
                             data_020bd31c->func_0205a3a4(2);
                             func_0200b0dc((u8 *) &mUnk_10 + 0x38, 0xa55);
                             func_0200b0dc((u8 *) &mUnk_10 + 0x54, 0xa56);
@@ -168,7 +168,7 @@ s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandMa
                 data_020b4da4.Init(1, 0, 1);
                 ((CBinaryFileLoadManage *) ((*(Unk020aa2d4_7 **) &data_020aa2d4)))
                     ->func_02002960(1, "CaptureResultState.cpp", 0xdd, __FUNCTION__);
-                data_020b4da4.func_0201df04(0, a1->mUnk_89);
+                data_020b4da4.func_0201df04(0, a1->mUnk_60.mUnk_29);
                 data_020b4da4.func_0201cccc(0x10000e9, 0x27, 0, 1, 0, 0, 0, 0);
                 func_ov003_020fb4a8();
                 a1->func_ov003_020d41c8(2);

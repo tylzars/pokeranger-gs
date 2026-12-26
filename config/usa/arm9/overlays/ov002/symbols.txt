@@ -2556,11 +2556,11 @@ _ZTV18CCommuPlayerManage kind:data(any) addr:0x021250c0
 _ZTI19CCommuPlayerControl kind:data(any) addr:0x021250f0
 _ZTS19CCommuPlayerControl kind:data(byte[22]) addr:0x021250fc
 _ZTV19CCommuPlayerControl kind:data(any) addr:0x02125114
-__FUNCTION__$6659 kind:data(byte[5]) addr:0x02125160 local
-_ZTI23CCommuFieldMapJumpState kind:data(any) addr:0x02125168
-_ZTS23CCommuFieldMapJumpState kind:data(byte[26]) addr:0x02125174
+__FUNCTION__$6662 kind:data(byte[5]) addr:0x02125160 local
+_ZTI23CCommuFieldMapJumpState kind:data(any) addr:0x02125168 weak
+_ZTS23CCommuFieldMapJumpState kind:data(byte[26]) addr:0x02125174 weak
 _ZTV23CCommuFieldMapJumpState kind:data(any) addr:0x02125190
-@6751 kind:data(byte[27]) addr:0x021251b0 local
+@6754 kind:data(byte[27]) addr:0x021251b0 local
 _ZTI21CCommuFieldClearState kind:data(any) addr:0x021251cc
 _ZTS21CCommuFieldClearState kind:data(any) addr:0x021251d8
 _ZTV21CCommuFieldClearState kind:data(any) addr:0x021251f0
@@ -2698,7 +2698,7 @@ data_ov002_0212c5a8 kind:bss addr:0x0212c5a8
 data_ov002_0212c5ac kind:bss(size=0x280) addr:0x0212c5ac
 @6916 kind:bss addr:0x0212c82c local
 data_ov002_0212c838 kind:bss(size=0x14) addr:0x0212c838
-@6699 kind:bss addr:0x0212c84c local
+@6702 kind:bss addr:0x0212c84c local
 data_ov002_0212c858 kind:bss(size=0x14) addr:0x0212c858
 @6729 kind:bss addr:0x0212c86c local
 data_ov002_0212c878 kind:bss(size=0x18) addr:0x0212c878

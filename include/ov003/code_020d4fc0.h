@@ -7,4 +7,3 @@
 #include "main/code_020596a0.h"
 
 struct Unkov003_020d4fc0;
-struct Unkov003_020d52bc;

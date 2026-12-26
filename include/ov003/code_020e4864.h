@@ -12,7 +12,6 @@ struct Unkov003_020e498cY;
 struct Unkov003_020e4d48Z;
 struct Unkov003_020e4f10Z;
 struct Unkov003_020e4f88Z;
-struct Unkov003_020e53e8Z;
 struct Unkov003_020e45d8;
 
 struct Unkov003_020e4d48Z {
@@ -33,12 +32,6 @@ struct Unkov003_020e4f88Z {
     /* 094 */ u16 mUnk_94;
     /* 096 */ u8 pad_96[0xc3];
     /* 159 */ u8 mUnk_159;
-};
-
-struct Unkov003_020e53e8Z {
-    void func_ov003_020e53e8(s32 a1);
-    /* 00 */ s32 pad_00[22];
-    /* 58 */ s32 mUnk_58;
 };
 
 void func_ov003_020e498c(CCapturePlayer **a0, struct Unkov003_020e498cY *a1, s32 a2);

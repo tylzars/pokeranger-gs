@@ -44,6 +44,7 @@ public:
     void func_ov003_020e6200();
     void func_ov003_020e6550();
     void func_ov003_020e6774();
+    void func_ov003_020e53e8(s32 a1);
     CCaptureStylerLine();
     virtual s32 func_v7();
     virtual ~CCaptureStylerLine();

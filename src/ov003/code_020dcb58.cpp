@@ -306,7 +306,7 @@ void CCapturePlayer::func_ov003_020dd8c8() {
     mUnk_428c.func_ov003_020e6f9c(v3);
     mUnk_170.func_ov003_020e53e0(v2);
     mUnk_170.mUnk_54 = 0x7fff;
-    ((Unkov003_020e53e8Z *) &mUnk_170)->func_ov003_020e53e8(v3);
+    mUnk_170.func_ov003_020e53e8(v3);
     if (!mUnk_44c8->func_ov003_020d40cc()) {
         mUnk_3764.func_02010668(v2, 0);
         mUnk_3764.mUnk_148.mUnk_21 = v3;
@@ -1178,7 +1178,7 @@ void CCapturePlayer::func_ov003_020df1a8() {
     }
     mUnk_4088.func_ov003_020e6f9c(v3);
     mUnk_428c.func_ov003_020e6f9c(v3);
-    ((Unkov003_020e53e8Z *) &mUnk_170)->func_ov003_020e53e8(v3);
+    mUnk_170.func_ov003_020e53e8(v3);
     if (mUnk_170.CLineBase::mUnk_08 != 0) {
         if (mUnk_159 == 1) {
             gGameData.func_02001d9c();

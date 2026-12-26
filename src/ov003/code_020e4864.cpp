@@ -620,7 +620,7 @@ void CCaptureStylerLine::func_ov003_020e53e0(Unk02010668 *a1) {
     mUnk_5c = a1;
 }
 
-void Unkov003_020e53e8Z::func_ov003_020e53e8(s32 a1) {
+void CCaptureStylerLine::func_ov003_020e53e8(s32 a1) {
     mUnk_58 = a1;
 }
 

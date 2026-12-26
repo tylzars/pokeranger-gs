@@ -48,7 +48,6 @@ struct Unk020a1e78;
 struct Unk020bd31c;
 class CPokemonSkill;
 class CCaptureContext;
-struct Unkov003_020d52bc;
 struct Unkov003_020da348;
 class CCapturePlayer;
 struct Unkov003_020ea56cV;

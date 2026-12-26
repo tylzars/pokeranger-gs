@@ -351,10 +351,10 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
                     if (v2->mUnk_f4 == 0) {
                         v2->mUnk_f0 = 1;
                     } else {
-                        s32 v5 = a1->mUnk_23b0->mUnk_89;
+                        s32 v5 = a1->mUnk_23b0->mUnk_60.mUnk_29;
                         if (v5 > 0) {
                             data_020b617c.func_0202208c(0x16f);
-                            a1->mUnk_23b0->mUnk_88 = 1;
+                            a1->mUnk_23b0->mUnk_60.mUnk_28 = 1;
                             data_020bd31c->func_0205a3a4(2);
                             mUnk_1c = 0;
                             mUnk_04 = 11;
@@ -369,7 +369,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
             if (mUnk_1c < 2) {
                 mUnk_1c++;
             } else {
-                data_020b4da4.func_0201df04(0, a1->mUnk_23b0->mUnk_89);
+                data_020b4da4.func_0201df04(0, a1->mUnk_23b0->mUnk_60.mUnk_29);
                 data_020b4da4.func_0201cccc(0x10000e9, 0x27, 0, 1, 0, 0, 0, 0);
                 mUnk_04 = 12;
             }

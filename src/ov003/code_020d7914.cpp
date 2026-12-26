@@ -194,10 +194,10 @@ s32 CCaptureUpperResultScreen::func_v7() {
             break;
         case 4:
             v3 = mUnk_2438;
-            if (v3->mUnk_88 != 0) {
+            if (v3->mUnk_60.mUnk_28 != 0) {
                 mUnk_23c9 = 1;
                 mUnk_08.mUnk_27c[0].mUnk_fe0->func_02019c38();
-                v3->mUnk_88 = 0;
+                v3->mUnk_60.mUnk_28 = 0;
             }
             break;
     }
@@ -249,7 +249,7 @@ struct Unkov003_0211aef0 data_ov003_0211aef0[8] = {
     {{3, 0xb, 0x17, 0x1f}}, {{2, 0xa, 0x16, 0x1e}}, {{1, 9, 0x15, 0x1d}},   {{0, 8, 0x14, 0x1c}}};
 
 static inline struct Unkov003_020d4fc0 *func_ov003_020d7ff0_inline0(CCaptureUpperResultScreen *a0) {
-    return (struct Unkov003_020d4fc0 *) &a0->mUnk_2438->mUnk_60;
+    return &a0->mUnk_2438->mUnk_60;
 }
 
 static inline s32 func_ov003_020d7ff0_inline1(struct Unkov003_020d4fc0 *a0, s32 a1) {

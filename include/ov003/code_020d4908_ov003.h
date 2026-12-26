@@ -8,7 +8,6 @@
 #include "main/code_020596a0.h"
 
 class IDrawableListener;
-struct Unkov003_020d52bc;
 
 class CCaptureParticle : public CDrawable {
 public:
@@ -71,13 +70,5 @@ struct UnkStruct_020d5304 {
     /* 981 */ u8 pad_981[0x3];
 };
 
-struct Unkov003_020d4fc0 {
-    s32 func_ov003_020d52a8(s32 a1);
-    /* 000 */ s32 mUnk_00[8];
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ u8 pad_28[0x1];
-    /* 029 */ u8 mUnk_29;
-};
 
 extern s32 data_ov003_0211abac[];
