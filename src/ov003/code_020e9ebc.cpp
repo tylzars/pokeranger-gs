@@ -271,7 +271,7 @@ void Unkov003_020ea56cV::func_ov003_020ea56c(s32 a1) {
             if (func_ov003_020ea378() == 0) {
                 return;
             }
-            mUnk_f8.mUnk_1dc = mUnk_4f4->mUnk_44 >> 1 << 0xc;
+            mUnk_f8.mUnk_1d4.mUnk_08 = mUnk_4f4->mUnk_44 >> 1 << 0xc;
             mUnk_f8.mUnk_1e0 = 0;
             mUnk_22 = 2;
             break;

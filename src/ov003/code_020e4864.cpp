@@ -517,7 +517,7 @@ s32 func_ov003_020e4f88(Unkov003_020e4f88Z **a0) {
     return 0;
 }
 
-s32 func_ov003_020e5000(struct Sg5_ a0, struct Pt5_ a1) {
+s32 func_ov003_020e5000(Unkov003_020e5758B a0, struct Unk020031ac a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -527,12 +527,12 @@ s32 func_ov003_020e5000(struct Sg5_ a0, struct Pt5_ a1) {
     s32 v7;
     s32 v8;
 
-    v1 = a0.a.y;
-    v2 = a0.a.x;
-    v3 = a0.b.x - v2 >> 2;
-    v4 = a1.y - v1 >> 2;
-    v5 = a0.b.y - v1 >> 2;
-    v6 = a1.x - v2 >> 2;
+    v1 = a0.mUnk_00.mUnk_04;
+    v2 = a0.mUnk_00.mUnk_00;
+    v3 = a0.mUnk_08.mUnk_00 - v2 >> 2;
+    v4 = a1.mUnk_04 - v1 >> 2;
+    v5 = a0.mUnk_08.mUnk_04 - v1 >> 2;
+    v6 = a1.mUnk_00 - v2 >> 2;
     v7 = (s32) (((s64) v3 * v4 + 0x800) >> 12) - (s32) (((s64) v5 * v6 + 0x800) >> 12);
     v8 = 0;
     if (v7 < 0) {
@@ -544,7 +544,7 @@ s32 func_ov003_020e5000(struct Sg5_ a0, struct Pt5_ a1) {
     return (s8) v8;
 }
 
-s32 func_ov003_020e509c(struct Sg5_ a0, struct Sg5_ a1) {
+s32 func_ov003_020e509c(Unkov003_020e5758B a0, Unkov003_020e5758B a1) {
     s32 dy;
     s32 cy;
     s32 ay;
@@ -553,18 +553,18 @@ s32 func_ov003_020e509c(struct Sg5_ a0, struct Sg5_ a1) {
     s32 ax;
     s32 bx __attribute__((aligned(4)));
 
-    bx = a0.b.x;
-    ax = a0.a.x;
-    dx = a1.b.x;
-    by = a0.b.y;
-    ay = a0.a.y;
-    cy = a1.a.y;
-    dy = a1.b.y;
+    bx = a0.mUnk_08.mUnk_00;
+    ax = a0.mUnk_00.mUnk_00;
+    dx = a1.mUnk_08.mUnk_00;
+    by = a0.mUnk_08.mUnk_04;
+    ay = a0.mUnk_00.mUnk_04;
+    cy = a1.mUnk_00.mUnk_04;
+    dy = a1.mUnk_08.mUnk_04;
     if (ax >= bx) {
-        if ((ax < a1.a.x && ax < dx) || (bx > a1.a.x && bx > dx)) {
+        if ((ax < a1.mUnk_00.mUnk_00 && ax < dx) || (bx > a1.mUnk_00.mUnk_00 && bx > dx)) {
             return 0;
         }
-    } else if ((bx < a1.a.x && bx < dx) || (a0.a.x > a1.a.x && a0.a.x > dx)) {
+    } else if ((bx < a1.mUnk_00.mUnk_00 && bx < dx) || (a0.mUnk_00.mUnk_00 > a1.mUnk_00.mUnk_00 && a0.mUnk_00.mUnk_00 > dx)) {
         return 0;
     }
     if (ay >= by) {
@@ -577,16 +577,16 @@ s32 func_ov003_020e509c(struct Sg5_ a0, struct Sg5_ a1) {
     return 1;
 }
 
-s32 func_ov003_020e5194(struct Sg5_ a0, struct Sg5_ a1) {
+s32 func_ov003_020e5194(Unkov003_020e5758B a0, Unkov003_020e5758B a1) {
     if (func_ov003_020e509c(a0, a1) == 0) {
         return 0;
     }
-    s32 v = func_ov003_020e5000(a0, a1.a);
-    if ((s8) (v * func_ov003_020e5000(a0, a1.b)) > 0) {
+    s32 v = func_ov003_020e5000(a0, a1.mUnk_00);
+    if ((s8) (v * func_ov003_020e5000(a0, a1.mUnk_08)) > 0) {
         return 0;
     }
-    s32 w = func_ov003_020e5000(a1, a0.a);
-    return (s8) (w * func_ov003_020e5000(a1, a0.b)) <= 0;
+    s32 w = func_ov003_020e5000(a1, a0.mUnk_00);
+    return (s8) (w * func_ov003_020e5000(a1, a0.mUnk_08)) <= 0;
 }
 
 CCaptureStylerLine::CCaptureStylerLine() {
@@ -630,8 +630,8 @@ void CCaptureStylerLine::func_v4(s32 a1, s32 a2) {
     u32 v3;
     u32 v4;
     s32 v5;
-    Sg5_ *v6;
-    struct Sg5_ *v7;
+    Unk020524c8C *v6;
+    struct Unk020524c8C *v7;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -649,13 +649,13 @@ void CCaptureStylerLine::func_v4(s32 a1, s32 a2) {
     if (v3 >= v4) {
         v3 -= v4;
     }
-    v6 = (Sg5_ *) CLineBase::mUnk_20;
+    v6 = (Unk020524c8C *) (s32) CLineBase::mUnk_20;
     *(s32 *) ((u8 *) v6 + (v3 << 4)) = *(s32 *) ((u8 *) v5 + (v3 << 3));
     v7 = &(v6)[v3];
     *(s32 *) ((u8 *) v7 + 4) = *(s32 *) ((u8 *) v5 + (v3 << 3) + 4);
-    v7->b.x = a1;
-    v7->b.y = a2;
-    v8 = FX_Atan2Idx(a2 - v7->a.y, v7->b.x - (v6)[v3].a.x) >> 4 << 1;
+    v7->mUnk_08.mUnk_00 = a1;
+    v7->mUnk_08.mUnk_04 = a2;
+    v8 = FX_Atan2Idx(a2 - v7->mUnk_00.mUnk_04, v7->mUnk_08.mUnk_00 - (v6)[v3].mUnk_00.mUnk_00) >> 4 << 1;
     v9 = FX_SinCosTable_[v8];
     v10 = (s32) CLineBase::mUnk_24;
     *(s32 *) ((u8 *) v10 + (v3 << 3)) = v9;
@@ -683,7 +683,7 @@ void CCaptureStylerLine::func_v6() {
     }
 }
 
-s32 CCaptureStylerLine::func_ov003_020e54e4(s32 a1) {
+s32 CCaptureStylerLine::func_ov003_020e54e4(struct Unkov003_020e5758B *a1) {
     s32 v1;
     u32 v4;
 
@@ -692,7 +692,7 @@ s32 CCaptureStylerLine::func_ov003_020e54e4(s32 a1) {
         if (v4 >= CLineBase::mUnk_04) {
             v4 -= CLineBase::mUnk_04;
         }
-        if (func_ov003_020e5194(*(struct Sg5_ *) a1, *(struct Sg5_ *) &mUnk_20[v4]) != 0) {
+        if (func_ov003_020e5194(*a1, mUnk_20[v4]) != 0) {
             mUnk_40 = v1;
             mUnk_44 = CLineBase::mUnk_08 - mUnk_40 - 1;
             return 1;
@@ -700,11 +700,6 @@ s32 CCaptureStylerLine::func_ov003_020e54e4(s32 a1) {
     }
     return 0;
 }
-
-struct Unkov003_020e5758B {
-    /* 0 */ struct Unk020031ac mUnk_00;
-    /* 8 */ struct Unk020031ac mUnk_08;
-};
 
 #include "fx_sincos.h"
 #include "main/code_02009e6c.h"
@@ -726,7 +721,7 @@ static inline void func_ov003_020e5580_set(struct Unk020031ac *p, s32 x, s32 y) 
 void CCaptureStylerLine::func_ov003_020e5580(CCaptureCircle *circle) {
     s32 rest;
     s32 n = mUnk_44;
-    struct Unkov003_020e5758B *v5 = (struct Unkov003_020e5758B *) circle->mUnk_10;
+    struct Unkov003_020e5758B *v5 = circle->mUnk_10;
     struct Unk020031ac *v6 = circle->mUnk_14;
 
     if (n + func_ov003_020e5580_wrap() <= CLineBase::mUnk_04) {
@@ -751,7 +746,7 @@ void CCaptureStylerLine::func_ov003_020e5580(CCaptureCircle *circle) {
     } else {
         circle->mUnk_1c = 0;
     }
-    func_ov003_020e7300((struct Unkov003_020e5580B_2 *) circle);
+    circle->func_ov003_020e7300();
     func_v5(-mUnk_44);
 }
 
@@ -762,7 +757,7 @@ void CCaptureStylerLine::func_ov003_020e5758(CCaptureCircle *a1) {
     struct Unkov003_020e5758B *v2;
 
     v1 = mUnk_44;
-    v2 = (struct Unkov003_020e5758B *) a1->mUnk_10;
+    v2 = a1->mUnk_10;
     struct Unk020031ac *v3 = a1->mUnk_14;
     if ((u32) (mUnk_0c + v1) <= CLineBase::mUnk_04) {
         MIi_CpuCopyFast(mUnk_20 + mUnk_0c, v2, v1 * sizeof(struct Unkov003_020e5758B));
@@ -796,17 +791,12 @@ void CCaptureStylerLine::func_ov003_020e5758(CCaptureCircle *a1) {
     }
     a1->mUnk_18 = mUnk_44 + v4 + 1;
     a1->mUnk_1c = 2;
-    func_ov003_020e7300((struct Unkov003_020e5580B_2 *) a1);
+    a1->func_ov003_020e7300();
     func_v5(mUnk_44);
 }
 
 s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
-    struct {
-        s32 mUnk_00;
-        s32 mUnk_04;
-        s32 mUnk_08;
-        s32 mUnk_0c;
-    } b0;
+    Unkov003_020e5758B b0;
     Unk020031ac b1;
     struct Unk020031ac b2;
     s32 v1;
@@ -820,14 +810,14 @@ s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
         return 1;
     }
     func_02052988(&b1);
-    b0.mUnk_00 = b1.mUnk_00;
-    b0.mUnk_08 = a1;
-    b0.mUnk_0c = a2;
-    b0.mUnk_04 = b1.mUnk_04;
-    if (CLineBase::mUnk_08 >= 3 && func_ov003_020e54e4((s32) &b0) != 0) {
+    b0.mUnk_00.mUnk_00 = b1.mUnk_00;
+    b0.mUnk_08.mUnk_00 = a1;
+    b0.mUnk_08.mUnk_04 = a2;
+    b0.mUnk_00.mUnk_04 = b1.mUnk_04;
+    if (CLineBase::mUnk_08 >= 3 && func_ov003_020e54e4(&b0) != 0) {
         func_ov003_020e5580(a3);
         *a4 = 1;
-    } else if (mUnk_60 != 0 && mUnk_60->func_ov003_020e5ee8((s32) &b0, CLineBase::mUnk_08) != 0) {
+    } else if (mUnk_60 != 0 && mUnk_60->func_ov003_020e5ee8(&b0, CLineBase::mUnk_08) != 0) {
         mUnk_44 = CLineBase::mUnk_08 - 1;
         func_ov003_020e5758(a3);
         *a4 = 1;
@@ -901,7 +891,7 @@ static inline u32 func_ov003_020e5cec_inline(CCaptureStylerLine *r, u32 i) {
     return n;
 }
 
-s32 CCaptureStylerLine::func_ov003_020e5cec(s32 a1, s32 a2) {
+s32 CCaptureStylerLine::func_ov003_020e5cec(struct Unkov003_020e5758B *a1, s32 a2) {
     s32 v1;
     u32 v5;
     struct Unkov003_020e5cecV_ {
@@ -915,12 +905,12 @@ s32 CCaptureStylerLine::func_ov003_020e5cec(s32 a1, s32 a2) {
     }
     sp10.z = a2 + 0x1000;
     for (v1 = 0; v1 < CLineBase::mUnk_08 - 1; v1++) {
-        struct Sg5_ *v6 = (struct Sg5_ *) mUnk_20;
+        struct Unk020524c8C *v6 = mUnk_20;
         v5 = func_ov003_020e5cec_inline(this, v1);
         sp10.x = *(s32 *) &v6[v5];
         sp10.y = *((s32 *) &v6[v5] + 1);
         v5 = func_ov003_020e5cec_inline(this, v1);
-        if (func_ov003_020e5194(*(struct Sg5_ *) a1, *(struct Sg5_ *) &mUnk_20[v5]) != 0 &&
+        if (func_ov003_020e5194(*a1, mUnk_20[v5]) != 0 &&
             func_02003be4((void *) a1, (struct UnkS32x3 *) &sp10) != 0) {
             v5 = func_ov003_020e5cec_inline(this, v1);
             return (s32) &mUnk_20[v5];
@@ -961,12 +951,7 @@ s32 CCaptureStylerLine::func_ov003_020e5dec() {
     return 1;
 }
 
-struct Unk02052954_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-s32 CCaptureStylerLine::func_ov003_020e5e70(struct Unk02052954_2 *a1) {
+s32 CCaptureStylerLine::func_ov003_020e5e70(struct Unk020031ac *a1) {
     struct Unk020031ac *v1;
     Unk020031ac sp0;
 
@@ -982,7 +967,7 @@ s32 CCaptureStylerLine::func_ov003_020e5e70(struct Unk02052954_2 *a1) {
     return sp0.func_020031ac() < 0x100000;
 }
 
-s32 CCaptureStylerLine::func_ov003_020e5ee8(s32 a1, s32 a2) {
+s32 CCaptureStylerLine::func_ov003_020e5ee8(struct Unkov003_020e5758B *a1, s32 a2) {
     s32 v1;
     s32 v2;
     u32 v5;
@@ -993,7 +978,7 @@ s32 CCaptureStylerLine::func_ov003_020e5ee8(s32 a1, s32 a2) {
         if (v5 >= (CLineBase::mUnk_04)) {
             v5 -= (CLineBase::mUnk_04);
         }
-        if (func_ov003_020e5194(*(struct Sg5_ *) a1, *(struct Sg5_ *) &mUnk_20[v5]) != 0) {
+        if (func_ov003_020e5194(*a1, mUnk_20[v5]) != 0) {
             mUnk_40 = v2;
             mUnk_44 = v2 + 1;
             return 1;

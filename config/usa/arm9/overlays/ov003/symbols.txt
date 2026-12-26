@@ -504,9 +504,9 @@ _ZN17Unkov003_020e45d819func_ov003_020e4e3cEv kind:function(arm,size=0x90) addr:
 _Z19func_ov003_020e4eccPP14CCapturePlayer kind:function(arm,size=0x44) addr:0x020e4ecc
 _Z19func_ov003_020e4f10PP18Unkov003_020e4f10Z kind:function(arm,size=0x78) addr:0x020e4f10
 _Z19func_ov003_020e4f88PP18Unkov003_020e4f88Z kind:function(arm,size=0x78) addr:0x020e4f88
-_Z19func_ov003_020e50004Sg5_4Pt5_ kind:function(arm,size=0x9c) addr:0x020e5000
-_Z19func_ov003_020e509c4Sg5_S_ kind:function(arm,size=0xf8) addr:0x020e509c
-_Z19func_ov003_020e51944Sg5_S_ kind:function(arm,size=0x104) addr:0x020e5194
+_Z19func_ov003_020e500018Unkov003_020e5758B11Unk020031ac kind:function(arm,size=0x9c) addr:0x020e5000
+_Z19func_ov003_020e509c18Unkov003_020e5758BS_ kind:function(arm,size=0xf8) addr:0x020e509c
+_Z19func_ov003_020e519418Unkov003_020e5758BS_ kind:function(arm,size=0x104) addr:0x020e5194
 _ZN18CCaptureStylerLineC1Ev kind:function(arm,size=0x70) addr:0x020e5298
 _ZN18CCaptureStylerLineD1Ev kind:function(arm,size=0x3c) addr:0x020e5308
 _ZN18CCaptureStylerLineD0Ev kind:function(arm,size=0x44) addr:0x020e5344
@@ -516,15 +516,15 @@ _ZN18CCaptureStylerLine19func_ov003_020e53e0EP11Unk02010668 kind:function(arm,si
 _ZN18Unkov003_020e53e8Z19func_ov003_020e53e8Ei kind:function(arm,size=0x8) addr:0x020e53e8
 _ZN18CCaptureStylerLine7func_v4Eii kind:function(arm,size=0xc8) addr:0x020e53f0
 _ZN18CCaptureStylerLine7func_v6Ev kind:function(arm,size=0x2c) addr:0x020e54b8
-_ZN18CCaptureStylerLine19func_ov003_020e54e4Ei kind:function(arm,size=0x9c) addr:0x020e54e4
+_ZN18CCaptureStylerLine19func_ov003_020e54e4EP18Unkov003_020e5758B kind:function(arm,size=0x9c) addr:0x020e54e4
 _ZN18CCaptureStylerLine19func_ov003_020e5580EP14CCaptureCircle kind:function(arm,size=0x1d8) addr:0x020e5580
 _ZN18CCaptureStylerLine19func_ov003_020e5758EP14CCaptureCircle kind:function(arm,size=0x22c) addr:0x020e5758
 _ZN18CCaptureStylerLine7func_v9EiiP14CCaptureCirclePi kind:function(arm,size=0x2d4) addr:0x020e5984
 _ZN18CCaptureStylerLine19func_ov003_020e5c58EP4Vec3 kind:function(arm,size=0x94) addr:0x020e5c58
-_ZN18CCaptureStylerLine19func_ov003_020e5cecEii kind:function(arm,size=0x100) addr:0x020e5cec
+_ZN18CCaptureStylerLine19func_ov003_020e5cecEP18Unkov003_020e5758Bi kind:function(arm,size=0x100) addr:0x020e5cec
 _ZN18CCaptureStylerLine19func_ov003_020e5decEv kind:function(arm,size=0x84) addr:0x020e5dec
-_ZN18CCaptureStylerLine19func_ov003_020e5e70EP13Unk02052954_2 kind:function(arm,size=0x78) addr:0x020e5e70
-_ZN18CCaptureStylerLine19func_ov003_020e5ee8Eii kind:function(arm,size=0x9c) addr:0x020e5ee8
+_ZN18CCaptureStylerLine19func_ov003_020e5e70EP11Unk020031ac kind:function(arm,size=0x78) addr:0x020e5e70
+_ZN18CCaptureStylerLine19func_ov003_020e5ee8EP18Unkov003_020e5758Bi kind:function(arm,size=0x9c) addr:0x020e5ee8
 _ZN18CCaptureStylerLine19func_ov003_020e5f84Ei kind:function(arm,size=0x74) addr:0x020e5f84
 _ZN18CCaptureStylerLine19func_ov003_020e5ff8EP11Unk020031ac kind:function(arm,size=0x64) addr:0x020e5ff8
 _ZN18CCaptureStylerLine19func_ov003_020e605cEv kind:function(arm,size=0x14) addr:0x020e605c
@@ -555,25 +555,25 @@ _ZN18UnkStruct_020dce3019func_ov003_020e6fb0Ei kind:function(arm,size=0x14) addr
 _ZN18UnkStruct_020dce3019func_ov003_020e6fc4Ei kind:function(arm,size=0xd0) addr:0x020e6fc4
 _ZN24CCaptureDeltaChargePointD0Ev kind:function(arm,size=0x14) addr:0x020e7094
 _ZN25CCaptureStylerChargePointD0Ev kind:function(arm,size=0x14) addr:0x020e70a8
-_Z19func_ov003_020e70bc18Unkov003_020e7380Z11Unk020031ac kind:function(arm,size=0x74) addr:0x020e70bc
-_Z19func_ov003_020e713011Unk020031ac18Unkov003_020e7380Z kind:function(arm,size=0xb0) addr:0x020e7130
+_Z19func_ov003_020e70bc18Unkov003_020e5758B11Unk020031ac kind:function(arm,size=0x74) addr:0x020e70bc
+_Z19func_ov003_020e713011Unk020031ac18Unkov003_020e5758B kind:function(arm,size=0xb0) addr:0x020e7130
 _ZN14CCaptureCircleC1Ev kind:function(arm,size=0x34) addr:0x020e71e0
 _ZN14CCaptureCircleD1Ev kind:function(arm,size=0x20) addr:0x020e7214
 _ZN14CCaptureCircleD0Ev kind:function(arm,size=0x28) addr:0x020e7234
 _ZN14CCaptureCircle19func_ov003_020e725cEi kind:function(arm,size=0x68) addr:0x020e725c
 _ZN14CCaptureCircle19func_ov003_020e72c4Ev kind:function(arm,size=0x3c) addr:0x020e72c4
-_Z19func_ov003_020e7300P20Unkov003_020e5580B_2 kind:function(arm,size=0x80) addr:0x020e7300
+_ZN14CCaptureCircle19func_ov003_020e7300Ev kind:function(arm,size=0x80) addr:0x020e7300
 _ZN14CCaptureCircle19func_ov003_020e7380EP11Unk020031ac kind:function(arm,size=0xc8) addr:0x020e7380
 _Z19func_ov003_020e7448P11Unk0200cef8 kind:function(arm,size=0x18) addr:0x020e7448
 _ZN14CCaptureCircle7func_v2EiP11Unk020031ac kind:function(arm,size=0x28) addr:0x020e7460
 _ZN14CCaptureCircle7func_v3EP17IDrawableListener kind:function(arm,size=0x1a4) addr:0x020e7488
-_Z19func_ov003_020e762c8UnkS32x411Unk020031ac kind:function(arm,size=0x74) addr:0x020e762c
-_Z19func_ov003_020e76a011Unk020031ac8UnkS32x4 kind:function(arm,size=0xb0) addr:0x020e76a0
-_Z19func_ov003_020e7750iiii kind:function(arm,size=0xe8) addr:0x020e7750
-_Z19func_ov003_020e7838i kind:function(arm,size=0x68) addr:0x020e7838
-_Z19func_ov003_020e78a0Pv kind:function(arm,size=0x18) addr:0x020e78a0
-_ZN18Unkov003_020e78b8Z19func_ov003_020e78b8Ev kind:function(arm,size=0x10) addr:0x020e78b8
-_ZN18Unkov003_020e78c8Z19func_ov003_020e78c8Ev kind:function(arm,size=0x2c) addr:0x020e78c8
+_Z19func_ov003_020e762c18Unkov003_020e5758B11Unk020031ac kind:function(arm,size=0x74) addr:0x020e762c
+_Z19func_ov003_020e76a011Unk020031ac18Unkov003_020e5758B kind:function(arm,size=0xb0) addr:0x020e76a0
+_Z19func_ov003_020e7750P11Unk020031acS0_S0_S0_ kind:function(arm,size=0xe8) addr:0x020e7750
+_Z19func_ov003_020e7838P11Unk020031ac kind:function(arm,size=0x68) addr:0x020e7838
+_Z19func_ov003_020e78a0P17CCaptureDeltaLine kind:function(arm,size=0x18) addr:0x020e78a0
+_ZN17CCaptureDeltaLine19func_ov003_020e78b8Ev kind:function(arm,size=0x10) addr:0x020e78b8
+_ZN17CCaptureDeltaLine19func_ov003_020e78c8Ev kind:function(arm,size=0x2c) addr:0x020e78c8
 _ZN9CDrawable19func_ov003_020e78f4Ev kind:function(arm,size=0x18) addr:0x020e78f4
 _ZN17CCaptureDeltaLine7func_v2EiP11Unk020031ac kind:function(arm,size=0x28) addr:0x020e790c
 _ZN17CCaptureDeltaLine7func_v3EP17IDrawableListener kind:function(arm,size=0x208) addr:0x020e7934
@@ -792,7 +792,7 @@ _ZN21CCapturePokemonManage19func_ov003_020f3ac0Ev kind:function(arm,size=0x78) a
 _ZN21CCapturePokemonManage19func_ov003_020f3b38Ev kind:function(arm,size=0x78) addr:0x020f3b38
 _ZN21CCapturePokemonManage19func_ov003_020f3bb0Ev kind:function(arm,size=0x5c) addr:0x020f3bb0
 _ZN21CCapturePokemonManage19func_ov003_020f3c0cEv kind:function(arm,size=0x74) addr:0x020f3c0c
-_ZN21CCapturePokemonManage19func_ov003_020f3c80EP18Unkov003_020eb170C kind:function(arm,size=0x84) addr:0x020f3c80
+_ZN21CCapturePokemonManage19func_ov003_020f3c80EP18Unkov003_020e16d0V kind:function(arm,size=0x84) addr:0x020f3c80
 _ZN21CCapturePokemonManage19func_ov003_020f3d04EP11Unk020031acP18Unkov003_020eb170Di kind:function(arm,size=0x9c) addr:0x020f3d04
 _ZN21CCapturePokemonManage19func_ov003_020f3da0Ei kind:function(arm,size=0x88) addr:0x020f3da0
 _ZN21CCapturePokemonManage19func_ov003_020f3e28Ev kind:function(arm,size=0x6c) addr:0x020f3e28
@@ -2237,13 +2237,13 @@ _ZTV20CCaptureRunawayState kind:data(any) addr:0x0211c3c0
 _ZTI19CCaptureRewardState kind:data(any) addr:0x0211c3e0 weak
 _ZTS19CCaptureRewardState kind:data(byte[22]) addr:0x0211c3ec weak
 _ZTV19CCaptureRewardState kind:data(any) addr:0x0211c404
-__FUNCTION__$7685 kind:data(byte[5]) addr:0x0211c424 local
-__FUNCTION__$7725 kind:data(byte[9]) addr:0x0211c42c local
+__FUNCTION__$7674 kind:data(byte[5]) addr:0x0211c424 local
+__FUNCTION__$7714 kind:data(byte[9]) addr:0x0211c42c local
 _ZTI19CCaptureResultState kind:data(any) addr:0x0211c438 weak
 _ZTS19CCaptureResultState kind:data(byte[22]) addr:0x0211c444 weak
 _ZTV19CCaptureResultState kind:data(any) addr:0x0211c45c
-@7847 kind:data(byte[23]) addr:0x0211c47c local
-__FUNCTION__$7073 kind:data(byte[9]) addr:0x0211c494 local
+@7836 kind:data(byte[23]) addr:0x0211c47c local
+__FUNCTION__$7041 kind:data(byte[9]) addr:0x0211c494 local
 _ZTI23CCaptureAddBrowserState kind:data(any) addr:0x0211c4a0 weak
 _ZTS23CCaptureAddBrowserState kind:data(byte[26]) addr:0x0211c4ac weak
 _ZTV23CCaptureAddBrowserState kind:data(any) addr:0x0211c4c8
@@ -2491,7 +2491,7 @@ data_ov003_02122518 kind:bss(size=0xc) addr:0x02122518
 data_ov003_02122524 kind:bss(size=0x14) addr:0x02122524
 data_ov003_02122538 kind:bss(size=0xc) addr:0x02122538
 data_ov003_02122544 kind:bss(size=0x10) addr:0x02122544
-@7676 kind:bss addr:0x02122554 local
+@7665 kind:bss addr:0x02122554 local
 data_ov003_02122560 kind:bss(size=0x114) addr:0x02122560
 @7035 kind:bss addr:0x02122674 local
 data_ov003_02122680 kind:bss(size=0x120) addr:0x02122680

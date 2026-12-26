@@ -83,7 +83,7 @@ void CCapturePichuSupport::func_ov003_020daef8() {
 
     v1 = (Unkov003_020db134Z *) data_020bd37c.func_0205f25c(0x6b);
     mUnk_1f8 = v1;
-    mUnk_1dc = v1->mUnk_4c >> 1 << 0xc;
+    mUnk_1d4.mUnk_08 = v1->mUnk_4c >> 1 << 0xc;
     func_02010a04(1, 0);
     mUnk_1e0 = 0;
     v2 = mUnk_1f8;
@@ -373,7 +373,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
                 if (v5) {
                     do {
                         v7 = func_v11();
-                        Unkov003_020e16d0V pos = *(Unkov003_020e16d0V *) &v5->mUnk_1d4;
+                        Unkov003_020e16d0V pos = v5->mUnk_1d4;
                         v10 = pos.mUnk_00 - v7->mUnk_00;
                         v11 = pos.mUnk_04 - v7->mUnk_04;
                         v13 = func_02003108(v10, v11);
@@ -615,7 +615,7 @@ s32 func_ov003_020dbd2c(struct Unkov003_020dbd2cW *a0) {
                         sp18.mUnk_04 -= 0x56000;
                         sp18.mUnk_04 += (s32) ((((s64) v9->mUnk_160 * 0x50000) + 0x800) >> 12);
                     }
-                    s32 hit = v2->func_ov003_020f3c80((Unkov003_020eb170C *) &sp18);
+                    s32 hit = v2->func_ov003_020f3c80((Unkov003_020e16d0V *) &sp18);
                     if (hit != 0) {
                         v9->mUnk_270 = 0x1e;
                         for (s32 k = 0; k < 8; k++) {

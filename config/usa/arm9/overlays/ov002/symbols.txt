@@ -2255,11 +2255,11 @@ _ZTS20CFieldToCaptureState kind:data(byte[23]) addr:0x02120fdc
 _ZTS21CFieldToCaptureStateP kind:data(any) addr:0x02120ff4
 _ZTV20CFieldToCaptureState kind:data(any) addr:0x0212100c
 _ZTV21CFieldToCaptureStateP kind:data(any) addr:0x0212102c
-__FUNCTION__$7132 kind:data(byte[5]) addr:0x0212104c local
+__FUNCTION__$7121 kind:data(byte[5]) addr:0x0212104c local
 _ZTI18CFieldMapJumpState kind:data(any) addr:0x02121054 weak
 _ZTS18CFieldMapJumpState kind:data(byte[21]) addr:0x02121060 weak
 _ZTV18CFieldMapJumpState kind:data(any) addr:0x02121078
-@7315 kind:data(byte[22]) addr:0x02121098 local
+@7304 kind:data(byte[22]) addr:0x02121098 local
 _ZTI22CFieldRidePokemonState kind:data(any) addr:0x021210b0 weak
 _ZTS22CFieldRidePokemonState kind:data(byte[25]) addr:0x021210bc weak
 _ZTV22CFieldRidePokemonState kind:data(any) addr:0x021210d8
@@ -2630,7 +2630,7 @@ data_ov002_02126158 kind:bss(size=0x88) addr:0x02126158
 @7123 kind:bss addr:0x021261e0 local
 data_ov002_021261ec kind:bss(size=0x28f4) addr:0x021261ec
 data_ov002_02128ae0 kind:bss(size=0x10) addr:0x02128ae0
-@7181 kind:bss addr:0x02128af0 local
+@7170 kind:bss addr:0x02128af0 local
 data_ov002_02128afc kind:bss(size=0x10) addr:0x02128afc
 @5702 kind:bss addr:0x02128b0c local
 data_ov002_02128b18 kind:bss(size=0x70) addr:0x02128b18

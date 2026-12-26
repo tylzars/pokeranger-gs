@@ -84,7 +84,7 @@ static inline u32 func_02052688_inline(CLineBase *a0, s32 a1) {
 void CLineBase::func_v4(s32 a1, s32 a2) {
     Unk020031ac v1;
     Unk020031ac *p1;
-    UnkS32x4 *p2;
+    Unk020524c8C *p2;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -133,11 +133,11 @@ void CLineBase::func_v4(s32 a1, s32 a2) {
     v5 = func_02052688_inline(this, mUnk_08 - 2);
     p2 = &mUnk_20[v5];
     p1 = &mUnk_18[v5];
-    p2->mUnk_00 = p1->mUnk_00;
-    p2->mUnk_04 = p1->mUnk_04;
-    p2->mUnk_08 = a1;
-    p2->mUnk_0c = a2;
-    v7 = FX_Atan2Idx(a2 - p2->mUnk_04, p2->mUnk_08 - p2->mUnk_00) >> 4;
+    p2->mUnk_00.mUnk_00 = p1->mUnk_00;
+    p2->mUnk_00.mUnk_04 = p1->mUnk_04;
+    p2->mUnk_08.mUnk_00 = a1;
+    p2->mUnk_08.mUnk_04 = a2;
+    v7 = FX_Atan2Idx(a2 - p2->mUnk_00.mUnk_04, p2->mUnk_08.mUnk_00 - p2->mUnk_00.mUnk_00) >> 4;
     p1 = &mUnk_24[v5];
     p1->mUnk_00 = FX_SinCosTable_[v7 << 1];
     p1->mUnk_04 = FX_SinCosTable_[(v7 << 1) + 1];

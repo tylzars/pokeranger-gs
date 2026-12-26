@@ -1419,9 +1419,9 @@ void CCapturePokemon::func_ov003_020f752c(Unkov003_020f26f4B *a1) {
     }
     s32 v3 = a1->mUnk_44;
     Unkov003_020f752cP p1;
-    mUnk_1d4 = 0;
-    mUnk_1d8 = 0;
-    mUnk_1dc = v3 >> 1 << 0xc;
+    mUnk_1d4.mUnk_00 = 0;
+    mUnk_1d4.mUnk_04 = 0;
+    mUnk_1d4.mUnk_08 = v3 >> 1 << 0xc;
     Unkov003_020f752cP p2;
     mUnk_f0.mUnk_04 = mUnk_248->mUnk_4a << 0xc;
     UnkStruct_020edb9cD *v7 = mUnk_250;

@@ -3,8 +3,12 @@
 #include "main/code_02010000.h"
 #include "types.h"
 
-struct Unkov003_020eb170C {
-    /* 0 */ struct Unk020031ac mUnk_00;
+/* a position: the point and its height */
+struct Unkov003_020e16d0V : public Unk020031ac {
+    Unkov003_020e16d0V() {}
+    Unkov003_020e16d0V(const Unk020031ac &a1) : Unk020031ac(a1) {}
+    Unkov003_020e16d0V(const Unkov003_020e16d0V &a) : Unk020031ac(a), mUnk_08(a.mUnk_08) {}
+
     /* 8 */ s32 mUnk_08;
 };
 
@@ -22,13 +26,11 @@ public:
     void func_ov003_020f8dd4(s32 a1, s32 a2);
 
     Unk020031ac func_1d4_inline() {
-        struct Unkov003_020eb170C v1;
-        v1 = *(struct Unkov003_020eb170C *) &mUnk_1d4;
-        return v1.mUnk_00;
+        struct Unkov003_020e16d0V v1;
+        v1 = mUnk_1d4;
+        return v1;
     }
 
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
+    /* 1d4 */ Unkov003_020e16d0V mUnk_1d4;
     /* 1e0 */ s32 mUnk_1e0;
 };

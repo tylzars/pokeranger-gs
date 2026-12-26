@@ -408,7 +408,7 @@ s32 CCapturePokemonManage::func_ov003_020f3c0c() {
     return v1;
 }
 
-s32 CCapturePokemonManage::func_ov003_020f3c80(Unkov003_020eb170C *a1) {
+s32 CCapturePokemonManage::func_ov003_020f3c80(Unkov003_020e16d0V *a1) {
     s32 v1;
     CCapturePokemon *v2;
     CCapturePokemon *v4;

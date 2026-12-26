@@ -5,7 +5,7 @@
 struct Unkov003_020eb170D;
 struct Unkov003_020f3968Z;
 struct Unkov003_020f727cB;
-struct Unkov003_020eb170C;
+struct Unkov003_020e16d0V;
 
 class CCapturePokemon;
 struct Unkov003_020f360cZ;
@@ -42,7 +42,7 @@ public:
     s32 func_ov003_020f3b38();
     s32 func_ov003_020f3bb0();
     s32 func_ov003_020f3c0c();
-    s32 func_ov003_020f3c80(Unkov003_020eb170C *a1);
+    s32 func_ov003_020f3c80(Unkov003_020e16d0V *a1);
     s32 func_ov003_020f3d04(Unk020031ac *a1, Unkov003_020eb170D *a2, s32 a3);
     s32 func_ov003_020f3da0(s32 a1);
     void func_ov003_020f3e28();

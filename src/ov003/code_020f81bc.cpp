@@ -305,7 +305,7 @@ void UnkStruct_020edb9cC::func_ov003_020f872c() {
 }
 
 static inline Unkov003_020e16d0V func_ov003_020f8770_pos(CCapturePokemon *a) {
-    return *(Unkov003_020e16d0V *) &a->mUnk_1d4;
+    return a->mUnk_1d4;
 }
 static inline struct Unk020031ac func_ov003_020f8770_xy(Unkov003_020e16d0V v) {
     return v;

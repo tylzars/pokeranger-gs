@@ -57,10 +57,10 @@ s32 CCaptureActor::func_v22(void *a1) {
     if (mUnk_1e0 == 0) {
         return 0;
     }
-    sp0.mUnk_00 = func_02003228(p1->mUnk_00 - mUnk_1d4);
-    v1 = func_02003228(p1->mUnk_04 - mUnk_1d8);
+    sp0.mUnk_00 = func_02003228(p1->mUnk_00 - mUnk_1d4.mUnk_00);
+    v1 = func_02003228(p1->mUnk_04 - mUnk_1d4.mUnk_04);
     sp0.mUnk_04 = v1;
-    v2 = p1->mUnk_08 + mUnk_1dc;
+    v2 = p1->mUnk_08 + mUnk_1d4.mUnk_08;
     if (sp0.mUnk_00 > v2 || v1 > v2) {
         return 0;
     }
@@ -79,10 +79,10 @@ s32 CCaptureActor::func_v23(Unk020031ac *a1) {
     if (mUnk_1e0 == 0) {
         return 0;
     }
-    sp0.mUnk_00 = func_02003228(p1->mUnk_00 - mUnk_1d4);
-    v1 = func_02003228(p1->mUnk_04 - mUnk_1d8);
+    sp0.mUnk_00 = func_02003228(p1->mUnk_00 - mUnk_1d4.mUnk_00);
+    v1 = func_02003228(p1->mUnk_04 - mUnk_1d4.mUnk_04);
     sp0.mUnk_04 = v1;
-    v2 = mUnk_1dc;
+    v2 = mUnk_1d4.mUnk_08;
     if (sp0.mUnk_00 > v2 || v1 > v2) {
         return 0;
     }
@@ -91,19 +91,13 @@ s32 CCaptureActor::func_v23(Unk020031ac *a1) {
     return v3;
 }
 
-struct Unkov003_020f8d30Z : public Unk020031ac {
-    Unkov003_020f8d30Z(const Unk020031ac &a1) : Unk020031ac(a1) {}
-
-    /* 08 */ s32 mUnk_08;
-};
-
 s32 CCaptureActor::func_v24(void *a1, s32 a2) {
     s32 p1 = (s32) a1;
     if (mUnk_1e0 == 0) {
         return 0;
     }
-    Unkov003_020f8d30Z sp0(*(Unk020031ac *) &mUnk_1d4);
-    sp0.mUnk_08 = mUnk_1dc + a2;
+    Unkov003_020e16d0V sp0((const Unk020031ac &) mUnk_1d4);
+    sp0.mUnk_08 = mUnk_1d4.mUnk_08 + a2;
     return func_02003be4((void *) p1, (UnkS32x3 *) &sp0);
 }
 
@@ -113,15 +107,15 @@ s32 CCaptureActor::func_v25(void *a1, void *a2, s32 a3) {
     if (mUnk_1e0 == 0) {
         return 0;
     }
-    Unkov003_020f8d30Z sp0(*(Unk020031ac *) &mUnk_1d4);
-    sp0.mUnk_08 = mUnk_1dc;
-    return func_02003ca0((Unk020031ac *) p1, p2, a3, (UnkS32x4 *) &sp0);
+    Unkov003_020e16d0V sp0((const Unk020031ac &) mUnk_1d4);
+    sp0.mUnk_08 = mUnk_1d4.mUnk_08;
+    return func_02003ca0((Unk020031ac *) p1, (s32) p2, (s32) a3, (UnkS32x4 *) &sp0);
 }
 
 void CCaptureActor::func_ov003_020f8dd4(s32 a1, s32 a2) {
     Unk020031ac *v1 = func_v11();
-    mUnk_1d4 = v1->mUnk_00;
-    mUnk_1d8 = v1->mUnk_04;
-    mUnk_1d4 = mUnk_1d4 + a1;
-    mUnk_1d8 = mUnk_1d8 + (a2 - (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08));
+    mUnk_1d4.mUnk_00 = v1->mUnk_00;
+    mUnk_1d4.mUnk_04 = v1->mUnk_04;
+    mUnk_1d4.mUnk_00 = mUnk_1d4.mUnk_00 + a1;
+    mUnk_1d4.mUnk_04 = mUnk_1d4.mUnk_04 + (a2 - (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08));
 }

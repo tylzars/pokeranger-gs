@@ -2,16 +2,11 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "ov003/code_020f88bc.h"
 #include "main/code_02012314.h"
 
 class CCapturePlayer;
 
-
-struct Unkov003_020e16d0V : public Unk020031ac {
-    Unkov003_020e16d0V(const Unkov003_020e16d0V &a) : Unk020031ac(a), mUnk_08(a.mUnk_08) {}
-
-    /* 8 */ s32 mUnk_08;
-};
 
 struct Unkov003_020e16d0W {
     /* 0 */ u8 mUnk_00;

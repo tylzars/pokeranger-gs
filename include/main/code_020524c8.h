@@ -10,6 +10,12 @@ struct Unk020524c8B : public Unk020031ac {
     Unk020524c8B();
 };
 
-struct Unk020524c8C : public UnkS32x4 {
+/* a segment: its two ends */
+struct Unkov003_020e5758B {
+    /* 0 */ Unk020031ac mUnk_00;
+    /* 8 */ Unk020031ac mUnk_08;
+};
+
+struct Unk020524c8C : public Unkov003_020e5758B {
     Unk020524c8C();
 };

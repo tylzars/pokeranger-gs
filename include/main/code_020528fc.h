@@ -13,7 +13,7 @@ struct ScriptBlock;
 class IDrawableListener;
 class CLineBase;
 struct Unk02053168D;
-struct Unk02052954_2;
+struct Unkov003_020e5758B;
 class CCaptureCircle;
 struct Unk01ff8050B;
 Unk020031ac;
@@ -32,15 +32,15 @@ struct Unk02052b14 {
 
 class CCaptureStylerLine : public CLineBase, public CDrawable {
 public:
-    s32 func_ov003_020e5cec(s32 a1, s32 a2);
+    s32 func_ov003_020e5cec(struct Unkov003_020e5758B *a1, s32 a2);
     s32 func_ov003_020e5dec();
     s32 func_02052954(struct Unk020031ac *a1);
     void func_ov003_020e53e0(struct Unk02010668 *a1);
-    s32 func_ov003_020e54e4(s32 a1);
+    s32 func_ov003_020e54e4(struct Unkov003_020e5758B *a1);
     s32 func_ov003_020e5c58(struct Vec3 *a1);
     void func_ov003_020e5580(CCaptureCircle *circle);
     void func_ov003_020e5758(CCaptureCircle *a1);
-    s32 func_ov003_020e5e70(struct Unk02052954_2 *a1);
+    s32 func_ov003_020e5e70(struct Unk020031ac *a1);
     void func_ov003_020e6200();
     void func_ov003_020e6550();
     void func_ov003_020e6774();
@@ -54,7 +54,7 @@ public:
     virtual s32 func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4);
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    s32 func_ov003_020e5ee8(s32 a1, s32 a2);
+    s32 func_ov003_020e5ee8(struct Unkov003_020e5758B *a1, s32 a2);
     void func_ov003_020e5f84(s32 a1);
     s32 func_ov003_020e5ff8(struct Unk020031ac *a1);
     s32 func_ov003_020e605c();

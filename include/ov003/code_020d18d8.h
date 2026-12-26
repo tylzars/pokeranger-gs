@@ -160,7 +160,7 @@ struct Unkov003_020d3394;
 struct Unkov003_020d5830;
 struct Unkov003_020dce30B;
 struct Unkov003_020dce30C;
-struct Unkov003_020e7488C;
+struct Unk020524c8C;
 struct Unkov003_020e7934C;
 struct Unkov003_0211e228;
 
@@ -174,16 +174,20 @@ public:
     virtual void func_v3(IDrawableListener *a1);
     void func_ov003_020e725c(s32 a1);
     void func_ov003_020e72c4();
+    void func_ov003_020e7300();
 
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ struct Unkov003_020e7488C *mUnk_10;
+    /* 10 */ struct Unk020524c8C *mUnk_10;
     /* 14 */ struct Unk020031ac *mUnk_14;
     /* 18 */ u32 mUnk_18;
     /* 1c */ u8 mUnk_1c;
     /* 1d */ u8 pad_1d[0x3];
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
-    /* 28 */ u8 pad_28[0x10];
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mUnk_2c;
+    /* 30 */ s32 mUnk_30;
+    /* 34 */ s32 mUnk_34;
     /* 38 */ u16 mUnk_38;
     /* 3a */ u8 pad_3a[0x2];
 };
@@ -195,6 +199,8 @@ public:
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     s32 func_ov003_020e7b3c(Unk020031ac *a1, Unk020031ac *a2);
+    void func_ov003_020e78b8();
+    void func_ov003_020e78c8();
 
     /* 0c */ struct Unk020031ac mUnk_0c;
     /* 14 */ s32 mUnk_14;

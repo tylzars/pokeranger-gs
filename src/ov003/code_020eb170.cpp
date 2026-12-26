@@ -69,7 +69,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
             }
             if (v6->mUnk_242 != 7) {
                 Unkov003_020e16d0V pos = *(Unkov003_020e16d0V *) &v6->mUnk_218;
-                v7 = v2->func_ov003_020f3c80((struct Unkov003_020eb170C *) &pos);
+                v7 = v2->func_ov003_020f3c80(&pos);
                 if (v7 == 0) {
                     continue;
                 }
@@ -242,8 +242,8 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
                                 struct UnkS32x3 sp10;
                                 *&sp1c = *(struct Quad_b4f4 *) &v11->mUnk_208;
                                 v20 = func_02056c70((struct Unk02056c28 *) v11);
-                                set_xy_b4f4(&sp10, mUnk_f8.mUnk_1d4, mUnk_f8.mUnk_1d8);
-                                sp10.mUnk_08 = mUnk_f8.mUnk_1dc + v20;
+                                set_xy_b4f4(&sp10, mUnk_f8.mUnk_1d4.mUnk_00, mUnk_f8.mUnk_1d4.mUnk_04);
+                                sp10.mUnk_08 = mUnk_f8.mUnk_1d4.mUnk_08 + v20;
                                 if (func_02003be4(&sp1c, &sp10) != 0) {
                                     mUnk_14 = 0x1e;
                                     return dec_b4f4(this);

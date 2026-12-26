@@ -9,6 +9,8 @@
 Unk020031ac;
 class CActorEffect;
 
+struct Unk020524c8C;
+
 class CLineBase {
 public:
     CLineBase();
@@ -30,7 +32,7 @@ public:
     /* 14 */ s32 mUnk_14;
     /* 18 */ struct Unk020031ac *mUnk_18;
     /* 1c */ s32 *mUnk_1c;
-    /* 20 */ struct UnkS32x4 *mUnk_20;
+    /* 20 */ struct Unk020524c8C *mUnk_20;
     /* 24 */ struct Unk020031ac *mUnk_24;
     /* 28 */ u8 pad_28[0x8];
 };

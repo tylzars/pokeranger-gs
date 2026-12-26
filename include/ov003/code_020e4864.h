@@ -2,14 +2,9 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "main/code_020524c8.h"
 class CCapturePlayer;
 
-struct Pt5_ {
-    s32 x, y;
-};
-struct Sg5_ {
-    struct Pt5_ a, b;
-};
 class CCaptureContext;
 struct Unkov003_020e45d8;
 struct Unkov003_020e45d8;
@@ -52,6 +47,6 @@ s32 func_ov003_020e4d80(CCapturePlayer **a0);
 s32 func_ov003_020e4ecc(CCapturePlayer **a0);
 s32 func_ov003_020e4f10(struct Unkov003_020e4f10Z **a0);
 s32 func_ov003_020e4f88(struct Unkov003_020e4f88Z **a0);
-s32 func_ov003_020e5000(struct Sg5_ a0, struct Pt5_ a1);
-s32 func_ov003_020e509c(struct Sg5_ a0, struct Sg5_ a1);
-s32 func_ov003_020e5194(struct Sg5_ a0, struct Sg5_ a1);
+s32 func_ov003_020e5000(struct Unkov003_020e5758B a0, struct Unk020031ac a1);
+s32 func_ov003_020e509c(struct Unkov003_020e5758B a0, struct Unkov003_020e5758B a1);
+s32 func_ov003_020e5194(struct Unkov003_020e5758B a0, struct Unkov003_020e5758B a1);

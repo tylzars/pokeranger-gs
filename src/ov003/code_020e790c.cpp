@@ -190,7 +190,7 @@ void CCaptureDeltaPolygon::func_ov003_020e7bac(Unk020031ac *a1, s32 a2) {
             v3.mUnk_0c = mUnk_1c[3].mUnk_04;
             if (func_02003e50(&v2, &v3, 0) == 0) {
                 mUnk_44 = mUnk_44 | 1;
-                mUnk_40 = func_ov003_020e7838((s32) mUnk_1c);
+                mUnk_40 = func_ov003_020e7838(mUnk_1c);
             }
         }
     }
@@ -679,7 +679,7 @@ void Unkov003_020e461c::func_ov003_020e8c3c(s32 a1) {
 }
 
 struct Unkov003_020e8eb8Y {
-    /* 00 */ struct UnkS32x4 mUnk_00;
+    /* 00 */ Unkov003_020e5758B mUnk_00;
 };
 
 s32 Unkov003_020e461c::func_ov003_020e8eb8(Unk020031ac *a1) {
@@ -699,11 +699,11 @@ s32 Unkov003_020e461c::func_ov003_020e8eb8(Unk020031ac *a1) {
     v5 = mUnk_1c;
     for (; v4 < 4; v4++) {
         if ((mUnk_0b & (1 << v4)) != 0) {
-            sp8.mUnk_00.mUnk_00 = v5->mUnk_0c.mUnk_00;
-            sp8.mUnk_00.mUnk_04 = v5->mUnk_0c.mUnk_04;
-            sp8.mUnk_00.mUnk_08 = v5->mUnk_14;
-            sp8.mUnk_00.mUnk_0c = v5->mUnk_18;
-            if (func_ov003_020e76a0(*a1, sp8.mUnk_00) != 0) {
+            sp8.mUnk_00.mUnk_00.mUnk_00 = v5->mUnk_0c.mUnk_00;
+            sp8.mUnk_00.mUnk_00.mUnk_04 = v5->mUnk_0c.mUnk_04;
+            sp8.mUnk_00.mUnk_08.mUnk_00 = v5->mUnk_14;
+            sp8.mUnk_00.mUnk_08.mUnk_04 = v5->mUnk_18;
+            if (func_ov003_020e76a0(*a1, *&sp8.mUnk_00) != 0) {
                 v3++;
             }
         }
