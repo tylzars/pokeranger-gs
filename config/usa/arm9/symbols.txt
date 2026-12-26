@@ -5752,7 +5752,7 @@ data_020a8890 kind:data(any) addr:0x020a8890
 data_020a8898 kind:data(any) addr:0x020a8898
 @3367 kind:data(any) addr:0x020a88a0 local
 data_020a88c0 kind:data(any) addr:0x020a88c0
-data_020a8c80 kind:data(any) addr:0x020a8c80
+table$3022 kind:data(any) addr:0x020a8c80 local
 @3294 kind:data(any) addr:0x020a8c88 local
 data_020a8c90 kind:data(any) addr:0x020a8c90
 data_020a8e80 kind:data(any) addr:0x020a8e80
