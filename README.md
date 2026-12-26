@@ -20,11 +20,11 @@ The section below is recorded from a build (`python3 tools/configure.py`):
 
 | Measure | Progress |
 |---|---|
-| Matched code | 98.39% (1,931,332 / 1,962,880 bytes) |
+| Matched code | 98.53% (1,933,968 / 1,962,880 bytes) |
 | Linked code (complete units) | 7.10% (139,276 bytes) |
-| Overall accuracy (fuzzy) | 99.83% |
-| Matched functions | 13,197 / 13,274 |
-| Matched data | 98.94% (867,592 / 876,888 bytes) |
+| Overall accuracy (fuzzy) | 99.90% |
+| Matched functions | 13,206 / 13,274 |
+| Matched data | 98.94% (867,632 / 876,900 bytes) |
 | Linked data (complete units) | 5.86% (51,420 bytes) |
 
 _Last updated 2026-12-26. Over time: [graph](progress/usa/progress.svg), [`progress/usa/history.csv`](progress/usa/history.csv)._
