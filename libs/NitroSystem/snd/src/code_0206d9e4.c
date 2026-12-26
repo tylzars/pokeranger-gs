@@ -3,7 +3,7 @@
 #include "code_02070d74.h"
 #include "code_02077c6c.h"
 #include "code_0207a7c0.h"
-#include "code_0207ad04.h"
+#include "code_0207aaf8.h"
 #include "mi_memory.h"
 #include "sound_channel_alarm_and_capture_locks.h"
 #include "sound_fader.h"

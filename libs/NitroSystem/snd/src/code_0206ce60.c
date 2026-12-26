@@ -6,7 +6,7 @@
 #include "code_0206d2e4.h"
 #include "code_02070d74.h"
 #include "code_0207a6f4.h"
-#include "code_0207ad04.h"
+#include "code_0207aaf8.h"
 #include "code_0207b2f4.h"
 #include "sound_fader.h"
 

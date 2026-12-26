@@ -10807,8 +10807,8 @@ from:0x0207abcc kind:arm_call to:0x0207ad8c module:main
 from:0x0207abd4 kind:arm_call to:0x0207adc4 module:main
 from:0x0207abdc kind:load to:0x020c6c00 module:main
 from:0x0207abe0 kind:load to:0x020c6920 module:main
-from:0x0207abe4 kind:load to:0x020c7920 module:main
-from:0x0207abe8 kind:load to:0x020c7920 add:0xac8 module:main
+from:0x0207abe4 kind:load to:0x020c6c00 add:0xd20 module:main
+from:0x0207abe8 kind:load to:0x020c6c00 add:0x17e8 module:main
 from:0x0207abec kind:load to:0x020c6980 module:main
 from:0x0207abf0 kind:load to:0x020c8460 module:main
 from:0x0207abfc kind:arm_call to:0x02078ec4 module:main

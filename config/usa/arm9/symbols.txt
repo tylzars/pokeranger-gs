@@ -6242,10 +6242,17 @@ MIi_GXDmaParams kind:bss addr:0x020c68e0
 sSndInitialized kind:bss addr:0x020c6900
 sSndMutex kind:bss addr:0x020c6904
 sCommandFreeList kind:bss addr:0x020c6920
-data_020c6944 kind:bss addr:0x020c6944
-data_020c6980 kind:bss addr:0x020c6980
-data_020c6c00 kind:bss addr:0x020c6c00
-data_020c7920 kind:bss addr:0x020c7920
+sFinishedTag kind:bss addr:0x020c6924
+sReserveList kind:bss addr:0x020c6928
+sReserveListEnd kind:bss addr:0x020c692c
+sCommandFreeListEnd kind:bss addr:0x020c6930
+sWaitingCommandListQueueRead kind:bss addr:0x020c6934
+sWaitingCommandListQueueWrite kind:bss addr:0x020c6938
+sWaitingCommandListCount kind:bss addr:0x020c693c
+sCurrentTag kind:bss addr:0x020c6940
+sWaitingCommandListQueue kind:bss addr:0x020c6944
+sSharedWork kind:bss addr:0x020c6980
+sCommandArray kind:bss addr:0x020c6c00
 sCallbackTable kind:bss addr:0x020c8400
 SNDi_SharedWork kind:bss addr:0x020c8460
 pxiInitialized kind:bss addr:0x020c8464
@@ -6294,7 +6301,8 @@ mbi_task_work kind:bss addr:0x020cf540
 data_020cf544 kind:bss addr:0x020cf544
 data_020cf558 kind:bss addr:0x020cf558
 gCartridgeWork kind:bss addr:0x020cf55c
-data_020cf560 kind:bss addr:0x020cf560
+isInitialized$142 kind:bss addr:0x020cf560 local
+sCtrdgWork kind:bss addr:0x020cf564 local
 data_020cf57c kind:bss addr:0x020cf57c
 data_020cf580 kind:bss addr:0x020cf580
 data_020cf584 kind:bss addr:0x020cf584

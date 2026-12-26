@@ -1,6 +1,6 @@
 #include "code_0206d878.h"
 #include "code_0207a7c0.h"
-#include "code_0207ad04.h"
+#include "code_0207aaf8.h"
 #include "processor_interrupt_flags_and_halt.h"
 
 NNSSndStrmChannel sStrmChannel[16];

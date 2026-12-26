@@ -20,6 +20,7 @@ extern "C" {
 #endif
 
 extern struct Unk0208c304B data_020cf558;
+extern CTRDGState gCartridgeWork;
 
 void CTRDGi_InitCommon(void);
 

@@ -3,9 +3,6 @@
 #include "code_0207b834.h"
 #include "code_0208c2cc.h"
 #include "code_0208c59c.h"
-#include "code_0208c88c.h"
-#include "code_0208c8b8.h"
-#include "code_0208c928.h"
 #include "code_0208c93c.h"
 #include "os_reset.h"
 #include "code_0208c304.h"
@@ -18,16 +15,17 @@ void DC_FlushAll(void);
 void MIi_CpuCopy32(const void *src, void *dest, u32 size);
 void WaitByLoop(u32 count);
 
+static CTRDGWork sCtrdgWork;
 struct Unk0208c304 data_020cf580 __attribute__((aligned(32)));
 struct Unk020cf640 data_020cf640;
 
 void CTRDG_Init(void) {
-    if (data_020cf560.init != 0) {
+    if (sCtrdgWork.init != 0) {
         return;
     }
-    data_020cf560.init = 1;
+    sCtrdgWork.init = 1;
     CTRDGi_InitCommon();
-    data_020cf560.mUnk_0c = 0;
+    sCtrdgWork.mPulledOut = 0;
     func_0207b828();
     while (PXI_IsCallbackReady(0xd, 1) == 0) {
     }
@@ -35,14 +33,11 @@ void CTRDG_Init(void) {
     func_0208c698();
     PXI_SetFifoRecvCallback(0xd, 0);
     PXI_SetFifoRecvCallback(0xd, (PXIFifoCallback) CTRDGi_PulledOutCallback);
-    data_020cf560.cb = 0;
+    sCtrdgWork.cb = 0;
     CTRDGi_InitTaskThread((Unk0208c93c *) (&data_020cf640));
     PXI_SetFifoRecvCallback(0x11, (PXIFifoCallback) func_0208c928);
     CTRDG_Enable(0);
 }
-
-extern struct Unk0208c304 data_020cf580 __attribute__((aligned(32)));
-extern CTRDGState gCartridgeWork;
 
 void func_0208c698(void) {
     static BOOL isInitialized;
@@ -96,4 +91,45 @@ void func_0208c698(void) {
     v5 = reg_OS_IME;
     reg_OS_IME = v4;
     OS_SetIrqMask(v3);
+}
+
+void func_020793c0(void);
+
+void CTRDGi_CallbackForInitModuleInfo(int tag, u32 data, BOOL err) {
+    if ((data & 0x3f) == 1) {
+        gCartridgeWork.flag = 1;
+        return;
+    }
+    func_020793c0();
+}
+
+void CTRDGi_SendtoPxi(u32 data);
+void func_020793c0(void);
+
+void CTRDGi_PulledOutCallback(int tag, u32 data, BOOL err) {
+    if ((data & 0x3f) == 0x11) {
+        u32 r;
+        if (sCtrdgWork.mPulledOut != 0) {
+            return;
+        }
+        r = 0;
+        if (sCtrdgWork.cb) {
+            r = sCtrdgWork.cb();
+        }
+        if (r) {
+            CTRDG_TerminateForPulledOut();
+        }
+        sCtrdgWork.mPulledOut = 1;
+        return;
+    }
+    func_020793c0();
+}
+
+void CTRDG_TerminateForPulledOut(void) {
+    CTRDGi_SendtoPxi(2);
+    func_020793c0();
+}
+
+void func_0208c928(void) {
+    sCtrdgWork.mUnk_00 = 0;
 }
