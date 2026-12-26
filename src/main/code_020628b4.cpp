@@ -11,6 +11,8 @@
 #include "main/code_02005e20.h"
 #include "main/code_020064ac.h"
 #include "main/code_020096fc.h"
+#include "main/code_02062d28.h"
+#include "main/code_02067d74.h"
 #include "main/code_02009e6c.h"
 #include "main/code_0200da64.h"
 #include "main/code_0200e470.h"
@@ -247,3 +249,52 @@ s32 func_02062c5c(s32 a0, s32 a1, void *a2) {
 }
 
 Unk020628b4 data_020bd52c;
+
+struct Unk0209c8f0 {
+    u8 mUnk_00[0x10];
+};
+
+s32 Unk020628b4::func_02062d28(void **a1) {
+    if (a1) {
+        *a1 = 0;
+    }
+    MI_CpuFill8((&data_020bd52c), 0, 0x4000);
+    func_020629b8(this);
+    s32 v1;
+    do {
+        v1 = func_02062a58(6);
+        if (v1 == -2) {
+            return 1;
+        }
+        if (v1 == -1) {
+            return 2;
+        }
+    } while (v1 != 1);
+    struct Unk0209c8f0 key = {0xa0, 0x24, 0x13, 0x96, 0xb1, 0xc9, 0x56, 0x74,
+                              0xa2, 0x9b, 0x6d, 0x3f, 0x43, 0x87, 0x54, 0x20};
+    u8 work[1032];
+    ((Rc4State *) work)->Init((const u8 *) &key, 0x10);
+    ((Rc4State *) work)->Crypt((u8 *) this, 0x4000, (u8 *) this);
+    s32 len = mUnk_00;
+    if (len <= 0 || (u32) len >= 0x3ffc || len % 4 != 0) {
+        return 3;
+    }
+    u8 *body = (u8 *) &mUnk_04;
+    s8 sum[4];
+    MI_CpuFill8(sum, 0, 4);
+    for (s32 i = 0; i < len; i += 4) {
+        u8 *p = body + i;
+        for (s32 j = 0; j < 4; j++) {
+            sum[j] ^= p[j];
+        }
+    }
+    for (s32 k = 0; k < 4; k++) {
+        if (sum[k] != 0) {
+            return 4;
+        }
+    }
+    if (a1) {
+        *a1 = &((struct Unk02062d28B *) body)->mUnk_10;
+    }
+    return 0;
+}

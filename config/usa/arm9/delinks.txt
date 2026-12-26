@@ -1037,16 +1037,16 @@ src/main/code_02061d18.cpp:
 
 // provisional: file name and boundaries
 src/main/code_020628b4.cpp:
-    .text       start:0x020628b4 end:0x02062d28
+    .text       start:0x020628b4 end:0x02062ee0
     .init       start:0x02096690 end:0x020966bc
     .ctor       start:0x020a1c3c end:0x020a1c40
+    .rodata     start:0x0209c8f0 end:0x0209c900
     .data       start:0x020a9304 end:0x020a9324
     .bss        start:0x020bd520 end:0x020c1534
 
 // provisional: file name and boundaries
 src/main/code_02062d28.cpp:
-    .text       start:0x02062d28 end:0x02063a30
-    .rodata     start:0x0209c8f0 end:0x0209c900
+    .text       start:0x02062ee0 end:0x02063a30
     .init       start:0x020966bc end:0x020966e8
     .ctor       start:0x020a1c40 end:0x020a1c44
     .data       start:0x020a9324 end:0x020a9370
