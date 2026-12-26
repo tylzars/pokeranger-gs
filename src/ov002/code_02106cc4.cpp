@@ -594,6 +594,9 @@ void CFieldUpperNormal::func_ov002_02107ebc() {
     }
     v3->mUnk_04 = 0;
 }
+/* nothing reads it */
+s32 data_ov002_021299a0;
+
 
 typedef s32 (*FN)(...);
 
