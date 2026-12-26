@@ -198,8 +198,12 @@ src/main/code_0200b4c0.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0200c14c.cpp:
-    .text       start:0x0200c14c end:0x0200ce30
+    .text       start:0x0200c14c end:0x0200c7e8
     .bss        start:0x020ab004 end:0x020ab008
+
+// provisional: file name and boundaries
+src/main/code_0200c7e8.cpp:
+    .text       start:0x0200c7e8 end:0x0200ce30
 
 // provisional: file name and boundaries
 src/main/code_0200ce30.cpp:
