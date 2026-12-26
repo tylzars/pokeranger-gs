@@ -6,7 +6,10 @@
 typedef struct WMDcfRecvBuf {
     /* 00 */ u8 mUnk_00[6];
     /* 06 */ u16 mLength;
-    /* 08 */ u8 mUnk_08[0x10];
+    /* 08 */ u8 mUnk_08[6];
+    // The high byte is the signal strength of the frame.
+    /* 0e */ u16 mRssiWord;
+    /* 10 */ u8 mUnk_10[8];
     /* 18 */ u8 mDestAdrs[6];
     /* 1e */ u8 mSrcAdrs[0xe];
     /* 2c */ u8 mData[1];

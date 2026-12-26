@@ -340,9 +340,9 @@ void WcmWmcbStartDCF(struct WirelessMessage *a0) {
                     WcmNotify(0, &gWcmWork->mBssDesc, 0, 0x872);
                     return;
                 case 0xf: {
-                    struct Unk022ab284 *v3 = a0->mRecvBuf;
+                    WMDcfRecvBuf *v3 = a0->mRecvBuf;
 
-                    WCMi_ShelterRssi((v3->mUnk_0e >> 8) & 0xff);
+                    WCMi_ShelterRssi((v3->mRssiWord >> 8) & 0xff);
                     DC_InvalidateRange(a0->mRecvBuf, 0x620);
                     WCMi_CpsifRecvCallback(a0->mRecvBuf);
                     return;
