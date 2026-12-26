@@ -2279,12 +2279,12 @@ _ZTV26CCommuCaptureCommandManage kind:data(any) addr:0x0211c808
 _ZTI19CCommuCapturePlayer kind:data(any) addr:0x0211c828
 _ZTS19CCommuCapturePlayer kind:data(byte[22]) addr:0x0211c834
 _ZTV19CCommuCapturePlayer kind:data(any) addr:0x0211c84c
-_ZTS9CSkyScene kind:data(byte[11]) addr:0x0211c898
-_ZTI9CSkyScene kind:data(any) addr:0x0211c8a4
-__FUNCTION__$7573 kind:data(byte[13]) addr:0x0211c8b0 local
-__FUNCTION__$7581 kind:data(any) addr:0x0211c8c0 local
+_ZTS9CSkyScene kind:data(byte[11]) addr:0x0211c898 weak
+_ZTI9CSkyScene kind:data(any) addr:0x0211c8a4 weak
+__FUNCTION__$7295 kind:data(byte[13]) addr:0x0211c8b0 local
+__FUNCTION__$7303 kind:data(any) addr:0x0211c8c0 local
 _ZTV9CSkyScene kind:data(any) addr:0x0211c8d0
-@7755 kind:data(byte[13]) addr:0x0211c910 local
+@7477 kind:data(byte[13]) addr:0x0211c910 local
 _ZTI11CSkyContext kind:data(any) addr:0x0211c920 weak
 __FUNCTION__$7653 kind:data(byte[9]) addr:0x0211c928 local
 _ZTS11CSkyContext kind:data(byte[14]) addr:0x0211c934 weak
@@ -2417,12 +2417,12 @@ _ZTV18CSkyCaptureContext kind:data(any) addr:0x0211db24
 _ZTI14CSkyRatiButton kind:data(any) addr:0x0211db9c
 _ZTS14CSkyRatiButton kind:data(byte[17]) addr:0x0211dba8
 _ZTV14CSkyRatiButton kind:data(any) addr:0x0211dbbc
-_ZTI13CSkyGameScene kind:data(any) addr:0x0211dc1c
-__FUNCTION__$7886 kind:data(byte[13]) addr:0x0211dc28 local
-__FUNCTION__$7894 kind:data(any) addr:0x0211dc38 local
-_ZTS13CSkyGameScene kind:data(any) addr:0x0211dc48
+_ZTI13CSkyGameScene kind:data(any) addr:0x0211dc1c weak
+__FUNCTION__$7601 kind:data(byte[13]) addr:0x0211dc28 local
+__FUNCTION__$7609 kind:data(any) addr:0x0211dc38 local
+_ZTS13CSkyGameScene kind:data(any) addr:0x0211dc48 weak
 _ZTV13CSkyGameScene kind:data(any) addr:0x0211dc58
-@8024 kind:data(byte[17]) addr:0x0211dc98 local
+@7739 kind:data(byte[17]) addr:0x0211dc98 local
 _ZTI21CSkyGamePlayerControl kind:data(any) addr:0x0211dcac weak
 _ZTV21CSkyGamePlayerControl kind:data(any) addr:0x0211dcb4
 _ZTS21CSkyGamePlayerControl kind:data(any) addr:0x0211dcc0 weak
