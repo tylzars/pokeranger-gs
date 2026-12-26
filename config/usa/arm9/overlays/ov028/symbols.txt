@@ -410,9 +410,9 @@ data_ov028_020dce40 kind:data(any) addr:0x020dce40
 _ZTI12CDemoContext kind:data(any) addr:0x020dce50
 _ZTV12CDemoContext kind:data(any) addr:0x020dce58
 _ZTS12CDemoContext kind:data(any) addr:0x020dce64
-_ZTIN16CDemoColorFilter5CDrawE kind:data(any) addr:0x020dce74
+_ZTIN16CDemoColorFilter5CDrawE kind:data(any) addr:0x020dce74 weak
 _ZTVN16CDemoColorFilter5CDrawE kind:data(any) addr:0x020dce80
-data_ov028_020dce98 kind:data(any) addr:0x020dce98
+_ZTSN16CDemoColorFilter5CDrawE kind:data(any) addr:0x020dce98 weak
 data_ov028_020dceb4 kind:data(any) addr:0x020dceb4
 _ZTI17CDemoObjectManage kind:data(any) addr:0x020dcfbc weak
 _ZTS17CDemoObjectManage kind:data(any) addr:0x020dcfc8 weak

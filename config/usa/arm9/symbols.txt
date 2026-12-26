@@ -5058,10 +5058,10 @@ _ZTI12CPowerManage kind:data(any) addr:0x020a2020 weak
 _ZTS12CPowerManage kind:data(byte[15]) addr:0x020a2028 weak
 _ZTV12CPowerManage kind:data(any) addr:0x020a2038
 data_020a2048 kind:data(any) addr:0x020a2048
-_ZTI9CTextBase kind:data(any) addr:0x020a2064
-_ZTS7CBGText kind:data(any) addr:0x020a206c
-_ZTS9CTextBase kind:data(any) addr:0x020a2078
-_ZTI7CBGText kind:data(any) addr:0x020a2084
+_ZTI9CTextBase kind:data(any) addr:0x020a2064 weak
+_ZTS7CBGText kind:data(any) addr:0x020a206c weak
+_ZTS9CTextBase kind:data(any) addr:0x020a2078 weak
+_ZTI7CBGText kind:data(any) addr:0x020a2084 weak
 _ZTV7CBGText kind:data(any) addr:0x020a2090
 _ZTS8COBJText kind:data(any) addr:0x020a20cc weak
 _ZTI8COBJText kind:data(any) addr:0x020a20d8 weak
