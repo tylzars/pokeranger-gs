@@ -348,25 +348,24 @@ void CWaterEnemyObject::func_ov023_020d3f94(s32 a1, s32 a2, s32 a3) {
     mUnk_95a = a2;
 }
 
-// non-matching: regs, sched
+static inline s32 Interpolate(s32 from, s32 to, s32 time, s32 duration) {
+    return (from * (duration - time) + to * time) / duration;
+}
+
 void CWaterEnemyObject::func_ov023_020d3fbc() {
-    s32 v1;
-    s32 v2;
-    s16 v3;
+    s16 v1;
 
     if (mUnk_956 == 0) {
         return;
     }
-    mUnk_954 = mUnk_954 + 1;
-    v1 = mUnk_956;
-    v2 = mUnk_954;
-    v3 = mUnk_95a;
-    if (v2 >= v1) {
+    mUnk_954++;
+    if (mUnk_954 >= mUnk_956) {
+        v1 = mUnk_95a;
         mUnk_956 = 0;
     } else {
-        v3 = (mUnk_958 * (v1 - v2) + v2 * v3) / v1;
+        v1 = Interpolate(mUnk_958, mUnk_95a, mUnk_954, mUnk_956);
     }
-    mUnk_13c = v3;
+    mUnk_13c = v1;
 }
 
 CWaterEnemyObject::~CWaterEnemyObject() {}
