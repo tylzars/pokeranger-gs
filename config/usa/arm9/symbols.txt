@@ -4822,16 +4822,9 @@ data_0209bca8 kind:data(any) addr:0x0209bca8
 data_0209bcb0 kind:data(any) addr:0x0209bcb0 local
 data_0209bcf0 kind:data(any) addr:0x0209bcf0
 data_0209bd80 kind:data(any) addr:0x0209bd80
-data_0209bd81 kind:data(any) addr:0x0209bd81
-data_0209bd82 kind:data(any) addr:0x0209bd82
-data_0209bd83 kind:data(any) addr:0x0209bd83
 data_0209bd84 kind:data(any) addr:0x0209bd84
 data_0209bd94 kind:data(any) addr:0x0209bd94
 data_0209bda4 kind:data(any) addr:0x0209bda4
-data_0209bda8 kind:data(any) addr:0x0209bda8
-data_0209bdac kind:data(any) addr:0x0209bdac
-data_0209bdb0 kind:data(any) addr:0x0209bdb0
-data_0209bdb4 kind:data(any) addr:0x0209bdb4
 data_0209bdb8 kind:data(any) addr:0x0209bdb8
 data_0209bdd8 kind:data(any) addr:0x0209bdd8
 data_0209be50 kind:data(any) addr:0x0209be50 local
@@ -5285,12 +5278,12 @@ _ZTI14CEnvEffectBase kind:data(any) addr:0x020a3284 weak
 _ZTS14CEnvEffectBase kind:data(any) addr:0x020a3290 weak
 _ZTV14CEnvEffectBase kind:data(any) addr:0x020a32a4
 data_020a32ac kind:data(any) addr:0x020a32ac
-_ZTI18CEnvEffectFlyBoost kind:data(any) addr:0x020a3318
-_ZTS18CEnvEffectFlyBoost kind:data(any) addr:0x020a3324
+_ZTI18CEnvEffectFlyBoost kind:data(any) addr:0x020a3318 weak
+_ZTS18CEnvEffectFlyBoost kind:data(any) addr:0x020a3324 weak
 _ZTV18CEnvEffectFlyBoost kind:data(any) addr:0x020a333c
 data_020a3344 kind:data(any) addr:0x020a3344
-_ZTI15CEnvEffectStorm kind:data(any) addr:0x020a33b4
-_ZTS15CEnvEffectStorm kind:data(any) addr:0x020a33c0
+_ZTI15CEnvEffectStorm kind:data(any) addr:0x020a33b4 weak
+_ZTS15CEnvEffectStorm kind:data(any) addr:0x020a33c0 weak
 _ZTV15CEnvEffectStorm kind:data(any) addr:0x020a33d4
 data_020a33dc kind:data(any) addr:0x020a33dc
 _ZTI19CEnvEffectEncounter kind:data(any) addr:0x020a3448 weak
