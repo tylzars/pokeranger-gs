@@ -54,6 +54,10 @@
 #include "ov003/code_020deddc.h"
 #include "ov003/code_020e4864.h"
 #include "ov003/code_020e3874.h"
+#include "ov003/code_021198c8.h"
+#include "ov003/code_020feb94.h"
+
+CCommuCaptureContext data_ov003_021228a4;
 
 struct Unkov003_020edb9c_3;
 

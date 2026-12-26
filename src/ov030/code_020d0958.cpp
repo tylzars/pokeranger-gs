@@ -40,6 +40,8 @@
 #include "unk_virtuals.h"
 #include "gx_inlines.h"
 
+UnkStruct_020d0958 data_ov030_020d5ed0;
+
 const struct Unkov030_020d55c4 data_ov030_020d55b8 = {0xfb, 5, 0, 0x25ab};
 
 UnkStruct_020d0958::UnkStruct_020d0958() {
@@ -50,7 +52,7 @@ static inline u8 func_ov030_020d0968_inline(void) {
     return data_020bd32c.mUnk_00[data_020bd32c.mUnk_04].mUnk_00_0;
 }
 
-s32 func_ov030_020d0968(u8 *a0, s32 a1) {
+s32 UnkStruct_020d0958::func_ov030_020d0968(s32 a1) {
     s32 v1;
 
     v1 = data_ov030_020d55c4[a1].mUnk_00;
@@ -63,29 +65,25 @@ s32 func_ov030_020d0968(u8 *a0, s32 a1) {
     return v1;
 }
 
-s32 func_ov030_020d09ac(u8 *a0, s32 a1) {
+s32 UnkStruct_020d0958::func_ov030_020d09ac(s32 a1) {
     if (data_ov030_020d55c4[a1].mUnk_00 == 0xfd && func_ov030_020d0968_inline() != 0) {
         return data_ov030_020d55b8.mUnk_04;
     }
     return data_ov030_020d55c4[a1].mUnk_04;
 }
 
-s32 func_ov030_020d0a00(u8 *a0, s32 a1) {
+s32 UnkStruct_020d0958::func_ov030_020d0a00(s32 a1) {
     if (data_ov030_020d55c4[a1].mUnk_00 == 0xfd && func_ov030_020d0968_inline() != 0) {
         return data_ov030_020d55b8.mUnk_0a;
     }
     return data_ov030_020d55c4[a1].mUnk_0a;
 }
 
-s32 func_ov030_020d0a58(s32 a0, s32 a1) {
+s32 UnkStruct_020d0958::func_ov030_020d0a58(s32 a1) {
     return data_ov030_020d55c4[a1].mUnk_08;
 }
 
 UnkStruct_020d0958::~UnkStruct_020d0958() {}
-
-Unkov030_020d0f5c::~Unkov030_020d0f5c() {}
-
-CSignMemoListState::CSignMemoListState() {}
 
 const struct Unkov030_020d55c4 data_ov030_020d55c4[31] = {
     {0xb5, 1, 0, 0x25a2},   {0xba, 2, 0, 0x25a5},     {0xbb, 3, 0, 0x25a8},    {0xfd, 4, 0, 0x25ae},
@@ -96,5 +94,3 @@ const struct Unkov030_020d55c4 data_ov030_020d55c4[31] = {
     {0x106, 0x16, 0, -1},   {0x44, 0x17, 0, -1},      {2, 0x18, 0, -1},        {0x122, 0x19, 0, -1},
     {0, 0x1a, 0, 0x25cc},   {0x12f, 0x1b, 0, 0x25d5}, {0x16, 0x1c, 0, 0x25d2}, {0x21, 0x1d, 0, 0x25cf},
     {0x7f, 0x1e, 0, -1},    {0xd9, 0x1f, 0, -1},      {0x14f, 0x20, 0, -1}};
-
-Unkov030_020d0f5c::Unkov030_020d0f5c() {}

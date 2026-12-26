@@ -431,21 +431,8 @@ libs/DWC/src/code_020da840.c:
 
 // provisional: file name and boundaries
 src/ov027/code_020dae58.cpp:
-    .text       start:0x020dae58 end:0x020daf90
+    .text       start:0x020dae58 end:0x020e03e4
     .data       start:0x020eab04 end:0x020eab7c
-
-// provisional: file name and boundaries
-libs/NitroSDK/tp/src/code_020daf90.c:
-    complete
-    .text       start:0x020daf90 end:0x020dafac
-
-// provisional: file name and boundaries
-src/ov027/code_020dafac.cpp:
-    .text       start:0x020dafac end:0x020df994
-
-// provisional: file name and boundaries
-src/ov027/code_020df994.cpp:
-    .text       start:0x020df994 end:0x020e03e4
     .bss        start:0x020eadc8 end:0x020eadcc
 
 // provisional: file name and boundaries

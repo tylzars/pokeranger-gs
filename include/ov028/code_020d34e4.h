@@ -56,7 +56,6 @@ public:
     };
 
     CDemoActor() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1dc(0), mUnk_200(this) {}
-    virtual ~CDemoActor() {}
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     void func_ov028_020d548c(s32 a1);

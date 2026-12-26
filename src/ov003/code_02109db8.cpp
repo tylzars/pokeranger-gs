@@ -26,6 +26,12 @@
 #include "unk_virtuals.h"
 #include "code_02070dfc.h"
 #include "registers.h"
+#include "ov003/code_0210aa8c.h"
+#include "code_02094ec4.h"
+#include "ov003/code_021018e4.h"
+#include "ov003/code_02102428.h"
+#include "fx_mtx44.h"
+#include "fx_sincos.h"
 
 CSkyActor::CSkyActor()
     : mUnk_1d4(0), mUnk_1d8(0), mUnk_1e8(0), mUnk_1f8(0), mUnk_1fc(0), mUnk_200(0), mUnk_204(0), mUnk_208(0),
@@ -295,3 +301,20 @@ s32 CSkyActor::CDrawPers::func_v2(s32 a1, Unk020291bcB *a2) {
     }
     return v4;
 }
+
+void CSkyActor::CDrawPers::func_v3(IDrawableListener *param_1) {
+    CActor::CDrawImp *v1;
+
+    v1 = &mUnk_0c->mUnk_148;
+    v1->func_v3(param_1);
+}
+
+s32 func_ov003_0210aaa8(s32 a0) {
+    FreeObject((void *) a0);
+    return a0;
+}
+
+struct Unk0209cb44_10 {
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ s16 mUnk_02[1];
+};

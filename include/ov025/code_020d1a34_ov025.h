@@ -13,7 +13,6 @@ struct Unk020031ac;
 class CDoubleScreenActor : public CActor {
 public:
     CDoubleScreenActor() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1dc(0) {}
-    virtual ~CDoubleScreenActor() {}
     virtual void func_v2(s32 a1);
 
     /* 1d4 */ s32 mUnk_1d4;

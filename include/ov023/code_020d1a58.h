@@ -258,13 +258,6 @@ struct Unkov023_020d9d70 {
     /* 66 */ u8 pad_66[6];
 };
 
-class UnkStruct_020d2644 {
-public:
-    UnkStruct_020d2644();
-    ~UnkStruct_020d2644();
-    /* 0 */ s32 mUnk_00;
-};
-
 s32 func_ov023_020d1a58(s32 *a0);
 s32 func_ov023_020d1a80(s32 *a0);
 s32 func_ov023_020d1aa8(struct Unkov023_020d1aa8Z *a0);

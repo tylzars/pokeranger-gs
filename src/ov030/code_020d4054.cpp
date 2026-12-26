@@ -34,9 +34,6 @@
 
 CSignMemoOverwriteState data_ov030_020f1d9c;
 
-s32 func_ov030_020d0968(u8 *a0, s32 a1);
-s32 func_ov030_020d09ac(u8 *a0, s32 a1);
-s32 func_ov030_020d0a58(s32 a0, s32 a1);
 
 struct Unkov030_020d3a38S {
     /* 00 */ u8 pad_00[0x2e];
@@ -52,7 +49,7 @@ void CSignMemoOverwriteState::func_v0(struct Unkov030_020d05e0 *a1) {
     GXS_SetVisiblePlane(0x10);
     CSignMemoInputState::func_v0(a1);
     mUnk_c84 = 2;
-    data_020bd32c.func_0205c43c(0xf, func_ov030_020d0a58((s32) &data_ov030_020d5ed0, (s32) a1->mUnk_9c));
+    data_020bd32c.func_0205c43c(0xf, data_ov030_020d5ed0.func_ov030_020d0a58((s32) a1->mUnk_9c));
     data_020b61b0.func_020224f0(0, 0xf, 1);
     data_020b61b0.func_020224f0(1, 0xf, 1);
     mUnk_04 = 1;

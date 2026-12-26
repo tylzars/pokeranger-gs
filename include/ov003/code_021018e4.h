@@ -208,14 +208,22 @@ struct Unkov003_02125534 {
 };
 
 extern CSkyContext *data_ov003_02123148;
-extern struct Unkov003_02125534 data_ov003_02125534;
-extern struct Unkov003_02125534 data_ov003_02125564;
-extern struct Unkov003_02125534 data_ov003_021255cc;
-extern struct Unkov003_02125534 data_ov003_02125858;
-extern struct Unkov003_02125534 data_ov003_02125870;
-extern struct Unkov003_02125534 data_ov003_021258bc;
-extern struct Unkov003_02125534 data_ov003_021258dc;
-extern struct Unkov003_02125534 data_ov003_02126264;
+class CSkyNormalState;
+extern class CSkyNormalState data_ov003_02125534;
+class CSkyCaptureState;
+extern class CSkyCaptureState data_ov003_02125564;
+class CSkyCaptureBeforeState;
+extern class CSkyCaptureBeforeState data_ov003_021255cc;
+class CSkyCaptureAfterState;
+extern class CSkyCaptureAfterState data_ov003_02125858;
+class CSkyEventFlightState;
+extern class CSkyEventFlightState data_ov003_02125870;
+class CSkyExitState;
+extern class CSkyExitState data_ov003_021258bc;
+class UnkStruct_ov003_021082c8;
+extern class UnkStruct_ov003_021082c8 data_ov003_021258dc;
+struct Unkov003_02109598;
+extern struct Unkov003_02109598 data_ov003_02126264;
 
 void func_ov003_02101ba4(struct Unkov003_02101ba4 *a0);
 

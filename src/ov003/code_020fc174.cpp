@@ -50,6 +50,7 @@
 #include "main/code_0201071c.h"
 #include "main/code_02003060.h"
 #include "main/code_020596a0.h"
+#include "ov003/code_021198c8.h"
 
 u8 data_ov003_0211c558[29] = "CaptureCheckReleaseState.cpp";
 

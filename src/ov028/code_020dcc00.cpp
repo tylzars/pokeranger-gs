@@ -1,3 +1,3 @@
-#include "ov028/code_020d7cac.h"
+#include "ov028/code_020d7418.h"
 
-Unkov028_020d8864 data_ov028_020dddec;
+CDemoSignState data_ov028_020dddec;

@@ -24,6 +24,7 @@
 #include "ov003/code_020d0c58.h"
 #include "ov003/code_02105c30.h"
 #include "registers.h"
+#include "ov003/code_021198c8.h"
 
 s32 data_ov003_0211abac[31] = {0,   1,   3, 3, 2, 3, 4, 1, 2, 3, 4, 5, 6,   7, 8, 9,
                                0xa, 0xa, 1, 3, 5, 3, 1, 2, 3, 1, 3, 1, 0xa, 1, 1};

@@ -88,6 +88,7 @@
 #include "main/code_02023108.h"
 #include "main/code_02056bc8.h"
 #include "fixed_arctangent.h"
+#include "ov003/code_021198c8.h"
 
 const s16 data_ov003_021195e0[4] = {1, 20, 180, 50};
 

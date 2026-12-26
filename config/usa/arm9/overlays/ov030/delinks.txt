@@ -8,17 +8,25 @@
 // provisional: file name and boundaries
 src/ov030/code_020d00c0_ov030.cpp:
     .text       start:0x020d00c0 end:0x020d0958
+    .init       start:0x020d57f8 end:0x020d5898
+    .ctor       start:0x020d5974 end:0x020d5978
+    .bss        start:0x020d5e20 end:0x020d5ed0
 
 // provisional: file name and boundaries
 src/ov030/code_020d0958.cpp:
-    .text       start:0x020d0958 end:0x020d0b7c
+    .text       start:0x020d0958 end:0x020d0a74
     .rodata     start:0x020d55b8 end:0x020d5738
+    .init       start:0x020d5898 end:0x020d58c4
+    .ctor       start:0x020d5978 end:0x020d597c
+    .bss        start:0x020d5ed0 end:0x020d5ee0
 
 // provisional: file name and boundaries
-src/ov030/code_020d0b7c_ov030.cpp:
-    .text       start:0x020d0b7c end:0x020d226c
+src/ov030/code_020d0a74.cpp:
+    .text       start:0x020d0a74 end:0x020d226c
+    .init       start:0x020d58c4 end:0x020d58f0
+    .ctor       start:0x020d597c end:0x020d5980
     .data       start:0x020d5a68 end:0x020d5ac8
-    .bss        start:0x020d5e20 end:0x020d5e24
+    .bss        start:0x020d5ee0 end:0x020f1098
 
 // provisional: file name and boundaries
 src/ov030/code_020d226c.cpp:
@@ -48,7 +56,10 @@ src/ov030/code_020d4640_ov030.cpp:
 // provisional: file name and boundaries
 src/ov030/code_020d48c4.cpp:
     .text       start:0x020d48c4 end:0x020d4eb4
+    .init       start:0x020d5948 end:0x020d5974
+    .ctor       start:0x020d5988 end:0x020d598c
     .data       start:0x020d5c1c end:0x020d5c8c
+    .bss        start:0x020f366c end:0x020f4320
 
 // provisional: file name and boundaries
 src/ov030/code_020d4eb4.cpp:
@@ -71,25 +82,3 @@ src/ov030/code_020d5468.cpp:
     .data       start:0x020d5d7c end:0x020d5e20
 
 // provisional: file name and boundaries
-src/ov030/code_020d57f8.cpp:
-    .init       start:0x020d57f8 end:0x020d5898
-    .ctor       start:0x020d5974 end:0x020d5978
-    .bss        start:0x020d5e24 end:0x020d5ed0
-
-// provisional: file name and boundaries
-src/ov030/code_020d5898.cpp:
-    .init       start:0x020d5898 end:0x020d58c4
-    .ctor       start:0x020d5978 end:0x020d597c
-    .bss        start:0x020d5ed0 end:0x020d5ee0
-
-// provisional: file name and boundaries
-src/ov030/code_020d58c4.cpp:
-    .init       start:0x020d58c4 end:0x020d58f0
-    .ctor       start:0x020d597c end:0x020d5980
-    .bss        start:0x020d5ee0 end:0x020f1098
-
-// provisional: file name and boundaries
-src/ov030/code_020d5948.cpp:
-    .init       start:0x020d5948 end:0x020d5974
-    .ctor       start:0x020d5988 end:0x020d598c
-    .bss        start:0x020f366c end:0x020f4320

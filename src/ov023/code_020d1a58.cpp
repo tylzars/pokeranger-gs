@@ -23,6 +23,8 @@
 #include "unk_virtuals.h"
 #include "ov003/code_0210cff4.h"
 
+CWaterNormalState data_ov023_020daf94;
+
 u8 data_ov023_020d8e58[5] = "main";
 
 s32 func_ov023_020d1a58(s32 *a0) {

@@ -22,13 +22,6 @@ public:
     /* 8 */ s32 mUnk_08;
 };
 
-class UnkStruct_020d83c0 {
-public:
-    UnkStruct_020d83c0();
-    ~UnkStruct_020d83c0();
-    /* 0 */ u8 pad_00[0xc];
-};
-
 struct Unkov028_020d7998 {
     /* 000 */ struct Unk020a1e78 *mUnk_00;
     /* 004 */ s32 mUnk_04;
@@ -39,10 +32,3 @@ struct Unkov028_020d7998 {
     /* a16 */ u8 pad_a16[0x2];
 };
 
-struct Unkov028_020d8864 {
-    Unkov028_020d8864();
-    ~Unkov028_020d8864();
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
-    /* 0c */ struct Unkov028_020d7998 mUnk_0c;
-};

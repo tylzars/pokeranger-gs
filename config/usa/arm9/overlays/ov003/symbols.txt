@@ -2259,23 +2259,23 @@ data_ov003_0211c29c kind:data(any) addr:0x0211c29c
 @6987 kind:data(any) addr:0x0211c2c4 local
 @6988 kind:data(any) addr:0x0211c2d0 local
 @6989 kind:data(any) addr:0x0211c2d4 local
-_ZTI19CCaptureNormalState kind:data(any) addr:0x0211c2d8
-_ZTS19CCaptureNormalState kind:data(any) addr:0x0211c2e4
+_ZTI19CCaptureNormalState kind:data(any) addr:0x0211c2d8 weak
+_ZTS19CCaptureNormalState kind:data(any) addr:0x0211c2e4 weak
 _ZTV19CCaptureNormalState kind:data(any) addr:0x0211c2fc
 data_ov003_0211c304 kind:data(any) addr:0x0211c304
-_ZTI16CCaptureWinState kind:data(any) addr:0x0211c31c
-_ZTS16CCaptureWinState kind:data(any) addr:0x0211c328
+_ZTI16CCaptureWinState kind:data(any) addr:0x0211c31c weak
+_ZTS16CCaptureWinState kind:data(any) addr:0x0211c328 weak
 _ZTV16CCaptureWinState kind:data(any) addr:0x0211c33c
-_ZTI17CCaptureLoseState kind:data(any) addr:0x0211c35c
-_ZTS17CCaptureLoseState kind:data(any) addr:0x0211c368
+_ZTI17CCaptureLoseState kind:data(any) addr:0x0211c35c weak
+_ZTS17CCaptureLoseState kind:data(any) addr:0x0211c368 weak
 _ZTV17CCaptureLoseState kind:data(any) addr:0x0211c37c
 data_ov003_0211c384 kind:data(any) addr:0x0211c384
-_ZTI20CCaptureRunawayState kind:data(any) addr:0x0211c39c
-_ZTS20CCaptureRunawayState kind:data(any) addr:0x0211c3a8
+_ZTI20CCaptureRunawayState kind:data(any) addr:0x0211c39c weak
+_ZTS20CCaptureRunawayState kind:data(any) addr:0x0211c3a8 weak
 _ZTV20CCaptureRunawayState kind:data(any) addr:0x0211c3c0
 data_ov003_0211c3c8 kind:data(any) addr:0x0211c3c8
-_ZTI19CCaptureRewardState kind:data(any) addr:0x0211c3e0
-_ZTS19CCaptureRewardState kind:data(any) addr:0x0211c3ec
+_ZTI19CCaptureRewardState kind:data(any) addr:0x0211c3e0 weak
+_ZTS19CCaptureRewardState kind:data(any) addr:0x0211c3ec weak
 _ZTV19CCaptureRewardState kind:data(any) addr:0x0211c404
 data_ov003_0211c424 kind:data(any) addr:0x0211c424
 data_ov003_0211c42c kind:data(any) addr:0x0211c42c
@@ -2351,11 +2351,11 @@ data_ov003_0211c9c8 kind:data(any) addr:0x0211c9c8
 data_ov003_0211cd8c kind:data(any) addr:0x0211cd8c
 data_ov003_0211cd98 kind:data(any) addr:0x0211cd98
 data_ov003_0211cda0 kind:data(any) addr:0x0211cda0
-_ZTI9CSkyState kind:data(any) addr:0x0211cda8
-_ZTS9CSkyState kind:data(any) addr:0x0211cdb0
-_ZTI15CSkyNormalState kind:data(any) addr:0x0211cdbc
-_ZTS15CSkyNormalState kind:data(any) addr:0x0211cdc8
-_ZTV9CSkyState kind:data(any) addr:0x0211cddc
+_ZTI9CSkyState kind:data(any) addr:0x0211cda8 weak
+_ZTS9CSkyState kind:data(any) addr:0x0211cdb0 weak
+_ZTI15CSkyNormalState kind:data(any) addr:0x0211cdbc weak
+_ZTS15CSkyNormalState kind:data(any) addr:0x0211cdc8 weak
+_ZTV9CSkyState kind:data(any) addr:0x0211cddc weak
 data_ov003_0211cde4 kind:data(any) addr:0x0211cde4
 _ZTV15CSkyNormalState kind:data(any) addr:0x0211ce00
 data_ov003_0211ce24 kind:data(any) addr:0x0211ce24
@@ -2373,21 +2373,21 @@ data_ov003_0211cf08 kind:data(any) addr:0x0211cf08
 @6770 kind:data(any) addr:0x0211cf2c local
 @6771 kind:data(any) addr:0x0211cf38 local
 @6772 kind:data(any) addr:0x0211cf3c local
-_ZTI21CSkyCaptureAfterState kind:data(any) addr:0x0211cf40
-_ZTS21CSkyCaptureAfterState kind:data(any) addr:0x0211cf4c
+_ZTI21CSkyCaptureAfterState kind:data(any) addr:0x0211cf40 weak
+_ZTS21CSkyCaptureAfterState kind:data(any) addr:0x0211cf4c weak
 _ZTV21CSkyCaptureAfterState kind:data(any) addr:0x0211cf64
-_ZTS20CSkyEventFlightState kind:data(any) addr:0x0211cf88
-_ZTI20CSkyEventFlightState kind:data(any) addr:0x0211cfa0
+_ZTS20CSkyEventFlightState kind:data(any) addr:0x0211cf88 weak
+_ZTI20CSkyEventFlightState kind:data(any) addr:0x0211cfa0 weak
 _ZTV20CSkyEventFlightState kind:data(any) addr:0x0211cfc0
 data_ov003_0211cfc8 kind:data(any) addr:0x0211cfc8
 data_ov003_0211cffc kind:data(any) addr:0x0211cffc
-data_ov003_0211d00c kind:data(any) addr:0x0211d00c
-_ZTI13CSkyExitState kind:data(any) addr:0x0211d018
-_ZTS13CSkyExitState kind:data(any) addr:0x0211d024
+@6846 kind:data(any) addr:0x0211d00c local
+_ZTI13CSkyExitState kind:data(any) addr:0x0211d018 weak
+_ZTS13CSkyExitState kind:data(any) addr:0x0211d024 weak
 _ZTV13CSkyExitState kind:data(any) addr:0x0211d034
 data_ov003_0211d03c kind:data(any) addr:0x0211d03c
-_ZTI13CSkyMenuState kind:data(any) addr:0x0211d058
-_ZTS13CSkyMenuState kind:data(any) addr:0x0211d064
+_ZTI13CSkyMenuState kind:data(any) addr:0x0211d058 weak
+_ZTS13CSkyMenuState kind:data(any) addr:0x0211d064 weak
 _ZTV13CSkyMenuState kind:data(any) addr:0x0211d074
 data_ov003_0211d07c kind:data(any) addr:0x0211d07c
 data_ov003_0211d098 kind:data(any) addr:0x0211d098
@@ -2395,10 +2395,10 @@ _ZTI26CSkyCaptureAddBrowserState kind:data(any) addr:0x0211d0a0 weak
 _ZTS26CSkyCaptureAddBrowserState kind:data(any) addr:0x0211d0ac weak
 _ZTV26CSkyCaptureAddBrowserState kind:data(any) addr:0x0211d0cc
 data_ov003_0211d0d4 kind:data(any) addr:0x0211d0d4
-_ZTS9CSkyActor kind:data(any) addr:0x0211d0f0
-_ZTIN9CSkyActor9CDrawPersE kind:data(any) addr:0x0211d0fc
-_ZTI9CSkyActor kind:data(any) addr:0x0211d108
-_ZTSN9CSkyActor9CDrawPersE kind:data(any) addr:0x0211d114
+_ZTS9CSkyActor kind:data(any) addr:0x0211d0f0 weak
+_ZTIN9CSkyActor9CDrawPersE kind:data(any) addr:0x0211d0fc weak
+_ZTI9CSkyActor kind:data(any) addr:0x0211d108 weak
+_ZTSN9CSkyActor9CDrawPersE kind:data(any) addr:0x0211d114 weak
 _ZTVN9CSkyActor9CDrawPersE kind:data(any) addr:0x0211d12c
 _ZTV9CSkyActor kind:data(any) addr:0x0211d144
 data_ov003_0211d14c kind:data(any) addr:0x0211d14c
@@ -2546,7 +2546,7 @@ data_ov003_0211e228 kind:bss addr:0x0211e228
 data_ov003_0211e22c kind:bss addr:0x0211e22c
 data_ov003_0211e230 kind:bss addr:0x0211e230
 data_ov003_0211e234 kind:bss addr:0x0211e234
-@2090 kind:bss addr:0x0211e238 local
+@4807 kind:bss addr:0x0211e238 local
 data_ov003_0211e244 kind:bss addr:0x0211e244
 @5100 kind:bss addr:0x0211e448 local
 @5102 kind:bss addr:0x0211e454 local
@@ -2622,7 +2622,7 @@ data_ov003_02122518 kind:bss addr:0x02122518
 data_ov003_02122524 kind:bss addr:0x02122524
 data_ov003_02122538 kind:bss addr:0x02122538
 data_ov003_02122544 kind:bss addr:0x02122544
-@2140 kind:bss addr:0x02122554 local
+@6925 kind:bss addr:0x02122554 local
 data_ov003_02122560 kind:bss addr:0x02122560
 @2349 kind:bss addr:0x02122674 local
 data_ov003_02122680 kind:bss addr:0x02122680

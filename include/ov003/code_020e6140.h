@@ -46,8 +46,10 @@ struct Unkov003_020e6be4Z {
 extern const s32 data_ov003_0211966c[];
 extern const s32 data_ov003_02119688[];
 extern u8 data_ov003_0211e57c[];
-extern u8 data_ov003_0211e5a0[];
-extern u8 data_ov003_0211e5bc[];
+class CNCGRFile;
+class CNCLRFile;
+extern class CNCLRFile data_ov003_0211e5a0;
+extern class CNCGRFile data_ov003_0211e5bc;
 
 void func_ov003_020e69f0(void);
 void func_ov003_020e6be4(void);

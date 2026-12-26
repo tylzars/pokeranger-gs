@@ -721,6 +721,10 @@ struct Unkov003_020e5758B {
 };
 
 #include "fx_sincos.h"
+#include "main/code_02009e6c.h"
+
+CNCGRFile data_ov003_0211e5bc;
+CNCLRFile data_ov003_0211e5a0;
 
 static inline u32 func_ov003_020e5580_wrap(CCaptureStylerLine *a0) {
     u32 i = a0->mUnk_40 + a0->mUnk_0c;
@@ -1106,8 +1110,6 @@ const u8 data_ov003_02119654[24] = {0x1f, 0x42, 0x1f, 0x43, 0xff, 0x43, 0xf8, 0x
 const s32 data_ov003_02119688[7] = {0x4000, 0x3999, 0x3333, 0x2ccc, 0x2666, 0x2333, 0x2000};
 const s32 data_ov003_0211966c[7] = {0x2000, 0x1ccc, 0x1999, 0x1666, 0x1333, 0x1199, 0x1000};
 u8 data_ov003_0211e57c[12];
-u8 data_ov003_0211e5a0[28];
-u8 data_ov003_0211e5bc[28];
 u8 data_ov003_0211e5d8[128];
 
 void CCaptureStylerLine::func_v3(IDrawableListener *a1) {
@@ -1429,8 +1431,8 @@ void func_ov003_020e69f0(void) {
 
     func_ov003_020e6be4();
     CBinaryFileLoadManage *v1 = data_020aa2d4;
-    v1->func_v0(data_ov003_0211e5bc, 0x1ab1, 0, 0);
-    v1->func_v0(data_ov003_0211e5a0, 0x1ab2, 0, 0);
+    v1->func_v0(&data_ov003_0211e5bc, 0x1ab1, 0, 0);
+    v1->func_v0(&data_ov003_0211e5a0, 0x1ab2, 0, 0);
     (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04 = (struct Unkov003_020e69f0Z *) func_0200bff4(
         (struct Unk020ab014 *) &data_020ab014,
         (struct Unk0200bbbcY *) (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_58, 0, 1);
@@ -1466,7 +1468,7 @@ void func_ov003_020e6be4(void) {
     v1 = (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_04;
     if (v1 != 0) {
         data_020ab014.func_0200c37c(v1);
-        ((CBinaryFile *) data_ov003_0211e5bc)->func_02002150();
+        ((CBinaryFile *) &data_ov003_0211e5bc)->func_02002150();
         (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_04 = 0;
     }
     v2 = (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_08;
@@ -1474,7 +1476,7 @@ void func_ov003_020e6be4(void) {
         return;
     }
     data_020ab234.func_0200cbb0(v2);
-    ((CBinaryFile *) data_ov003_0211e5a0)->func_02002150();
+    ((CBinaryFile *) &data_ov003_0211e5a0)->func_02002150();
     (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_08 = 0;
 }
 

@@ -62,7 +62,6 @@ public:
         mUnk_1e0 = 0;
         mUnk_1e4 = 0;
     }
-    virtual ~CWaterActor() {}
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     s32 func_ov023_020d5a7c(struct Unkov023_020d5a7cY *a1);

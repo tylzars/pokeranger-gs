@@ -179,51 +179,6 @@ CFieldPlayer::CFieldPlayer()
     mUnk_824 = 0;
 }
 
-void func_ov002_02100188(CFieldPlayer *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-
-    if (a0->mUnk_7f4 == 3) {
-        v1 = a0->mUnk_82c - a1;
-        a0->mUnk_82c = v1;
-        if (v1 <= 0) {
-            func_ov002_021005e0(a0);
-            a0->mUnk_1d8.func_0204f508();
-            a0->mUnk_82c = 0;
-            a0->func_v16();
-        } else if ((v1 & 4) != 0) {
-            a0->func_v15(0x1f);
-        } else {
-            a0->func_v16();
-        }
-    }
-    v2 = a0->mUnk_848;
-    if (v2 > 0) {
-        v3 = v2 - a1;
-        a0->mUnk_848 = v3;
-        if (v3 <= 0) {
-            a0->mUnk_848 = 0;
-        }
-        v4 = a0->mUnk_848;
-        if (v4 > 0 && a0->mUnk_7f4 != 3) {
-            if ((v4 & 4) != 0) {
-                a0->mUnk_13c = 0x10;
-            } else {
-                a0->mUnk_13c = 0x1f;
-            }
-        } else {
-            a0->mUnk_13c = 0x1f;
-        }
-    }
-    a0->CFieldActor::func_v2(a1);
-}
-
-static inline s32 func_ov002_020fffb4_inline(s32 a) {
-    return !a;
-}
-
 void CFieldPlayer::func_v2(s32 a1) {
     s32 v1;
     CMapPlacementDataLayerFloorAttribute *v2;
@@ -268,6 +223,51 @@ void CFieldPlayer::func_v2(s32 a1) {
             mUnk_5e0.func_v5(1, 1);
         }
     }
+}
+
+static inline s32 func_ov002_020fffb4_inline(s32 a) {
+    return !a;
+}
+
+void func_ov002_02100188(CFieldPlayer *a0, s32 a1) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+
+    if (a0->mUnk_7f4 == 3) {
+        v1 = a0->mUnk_82c - a1;
+        a0->mUnk_82c = v1;
+        if (v1 <= 0) {
+            func_ov002_021005e0(a0);
+            a0->mUnk_1d8.func_0204f508();
+            a0->mUnk_82c = 0;
+            a0->func_v16();
+        } else if ((v1 & 4) != 0) {
+            a0->func_v15(0x1f);
+        } else {
+            a0->func_v16();
+        }
+    }
+    v2 = a0->mUnk_848;
+    if (v2 > 0) {
+        v3 = v2 - a1;
+        a0->mUnk_848 = v3;
+        if (v3 <= 0) {
+            a0->mUnk_848 = 0;
+        }
+        v4 = a0->mUnk_848;
+        if (v4 > 0 && a0->mUnk_7f4 != 3) {
+            if ((v4 & 4) != 0) {
+                a0->mUnk_13c = 0x10;
+            } else {
+                a0->mUnk_13c = 0x1f;
+            }
+        } else {
+            a0->mUnk_13c = 0x1f;
+        }
+    }
+    a0->CFieldActor::func_v2(a1);
 }
 
 static inline s32 abs0210026c(s32 a) {

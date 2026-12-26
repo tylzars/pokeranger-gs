@@ -28,6 +28,7 @@
 #include "main/code_02003060.h"
 #include "main/code_02010000.h"
 #include "main/code_020528fc.h"
+#include "ov003/code_021198c8.h"
 
 struct Unkov003_020e7e10Y {
     /* 00 */ u8 pad_00[0x3d];

@@ -39,6 +39,9 @@
 #include "main/code_0205c000.h"
 #include "main/code_0200148c.h"
 #include "gx_inlines.h"
+#include "ov003/code_0211a514.h"
+
+Unk0210bec8 data_ov003_02126308;
 
 s8 data_ov003_0211d098[8] = "descent";
 
@@ -320,7 +323,7 @@ void CSkyMenuState::func_ov003_02108ee0() {
             struct Unkov003_0210beb8 *c;
             s32 b = e->mUnk_1c;
 
-            c = (Unkov003_0210beb8 *) func_ov003_0210beb8((s32) data_ov003_02126308, b);
+            c = (Unkov003_0210beb8 *) func_ov003_0210beb8((s32) &data_ov003_02126308, b);
 
             if (c->mUnk_0a != 0x20 || (d)->func_0205c3a4(0x24)) {
                 if (d->func_0205c3a4_inline()->mUnk_1830[c->mUnk_0a] == 1) {

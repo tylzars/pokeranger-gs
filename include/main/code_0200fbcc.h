@@ -102,7 +102,7 @@ public:
     CActorG2dCell(struct Unk02069f44 *a1) : mUnk_10(a1) {
         mUnk_04 = *(u16 *) a1;
     }
-    virtual ~CActorG2dCell() {}
+    virtual ~CActorG2dCell();
     virtual void func_v2(s32 a1, s32 a2);
     virtual void func_v3(s32 a1);
 
@@ -120,7 +120,7 @@ public:
     }
 
     CActorDLCell(void *a1, s32 a2, u16 a3);
-    virtual ~CActorDLCell() {}
+    virtual ~CActorDLCell();
     virtual void func_v2(s32 a1, s32 a2);
     virtual void func_v3(s32 a1);
 

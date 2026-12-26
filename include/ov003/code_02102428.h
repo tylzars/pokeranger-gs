@@ -103,3 +103,5 @@ struct Unkov003_02102b7cB {
     /* 04 */ u8 pad_04[0x58];
     /* 5c */ struct Unkov003_02102004 mUnk_5c;
 };
+
+extern Unk020c20cc data_ov003_0211c9c8[241];

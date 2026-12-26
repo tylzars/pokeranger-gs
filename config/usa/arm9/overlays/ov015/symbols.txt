@@ -27,4 +27,4 @@ _ZTV11CQuestScene kind:data(any) addr:0x020d1b0c
 data_ov015_020d1b14 kind:data(any) addr:0x020d1b14
 data_ov015_020d1b4c kind:data(any) addr:0x020d1b4c
 @4559 kind:data(any) addr:0x020d1d3c local
-@4587 kind:data(any) addr:0x020d1d4c local
+@4587 kind:data(byte[8]) addr:0x020d1d4c local

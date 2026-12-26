@@ -352,9 +352,9 @@ extern u8 data_ov023_020d8c3c[];
 extern CWaterContext data_ov023_020d9470;
 // The same bytes as data_ov023_020d9470 + 0x1000: two functions load this address on its own.
 extern struct Unkov023_020d37d4X data_ov023_020da470;
-extern u8 data_ov023_020daf94[];
-extern u8 data_ov023_020dafcc[];
-extern u8 data_ov023_020dafe8[];
+extern class CWaterNormalState data_ov023_020daf94;
+extern class CWaterEventState data_ov023_020dafcc;
+extern class CWaterInfoState data_ov023_020dafe8;
 extern class CWaterGameOverState data_ov023_020db270;
 
 void func_ov023_020d0e44(s32 a0, const char *a1);

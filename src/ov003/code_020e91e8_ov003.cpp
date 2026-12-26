@@ -42,6 +42,12 @@
 #include "registers.h"
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"
+
+Unkov003_0211e65c data_ov003_0211e65c[7] = {
+    Unkov003_0211e65c(0x50000, 0x3c000), Unkov003_0211e65c(0x80000, 0x3c000), Unkov003_0211e65c(0xb0000, 0x3c000),
+    Unkov003_0211e65c(0x38000, 0x78000), Unkov003_0211e65c(0x68000, 0x78000), Unkov003_0211e65c(0x98000, 0x78000),
+    Unkov003_0211e65c(0xc8000, 0x78000),
+};
 struct Unkov003_0211e22c_18;
 
 const s32 data_ov003_021196f4[7][4] = {
@@ -313,7 +319,6 @@ struct Unkov003_020e9924Z {
     /* 04 */ s32 mUnk_04;
 };
 
-extern struct Unkov003_0211e65c data_ov003_0211e65c[];
 
 static inline s32 func_ov003_020e9924_inline2() {
     return reg_GX_DISPCNT & 0x300010;

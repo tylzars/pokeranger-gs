@@ -102,25 +102,4 @@ struct Unkov028_020d795c {
     /* 454 */ s32 mUnk_454;
 };
 
-class UnkStruct_ov028_020d982c {
-public:
-    UnkStruct_ov028_020d982c();
-    ~UnkStruct_ov028_020d982c();
-    /* 0 */ u8 pad_00[0xc];
-};
-
-class UnkStruct_ov028_020d9958 {
-public:
-    UnkStruct_ov028_020d9958();
-    ~UnkStruct_ov028_020d9958();
-    /* 0 */ u8 pad_00[0x14];
-};
-
-class UnkStruct_ov028_020d9e80 {
-public:
-    UnkStruct_ov028_020d9e80();
-    ~UnkStruct_ov028_020d9e80();
-    /* 0 */ u8 pad_00[0x10];
-};
-
 void func_ov028_020d9950(CDemoGameTitleState *a0, struct Unkov028_020d8fd8Z *a1);

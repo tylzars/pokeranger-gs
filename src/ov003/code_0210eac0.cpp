@@ -27,6 +27,8 @@
 #include "g3_inlines.h"
 #include "ov003/code_0210eac0_types.h"
 
+CSkyEnvEffectManage data_ov003_02126334;
+
 CActor *CSkyEnvEffectManage::func_v8() {
     return new CSkyEnvEffect;
 }

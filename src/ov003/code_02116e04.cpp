@@ -103,6 +103,8 @@ u8 data_ov003_0211da4c[216] = {
     0xf9, 0x18, 0, 0, 0xff, 0xff, 0xff, 0xff, 0x65, 0, 0, 0, 0x60, 1,    0, 1, 0xff, 0xff, 0xff, 0xff, 0x45, 0, 0, 0};
 
 #include "ov003/code_020ef41c.h"
+#include "ov003/code_020fde3c.h"
+#include "ov003/code_021198c8.h"
 
 struct Unkov003_0211e228 *data_ov003_0211e228;
 

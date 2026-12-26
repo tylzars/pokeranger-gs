@@ -484,7 +484,7 @@ s32 func_ov003_021053d0(void) {
 }
 
 s32 func_ov003_021053f8(void) {
-    data_ov003_02125564.mUnk_08 = 6;
+    ((Unkov003_02125534 *) &data_ov003_02125564)->mUnk_08 = 6;
     return 0;
 }
 

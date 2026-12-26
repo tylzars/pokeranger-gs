@@ -785,7 +785,7 @@ void CSignMemoInputState::func_v14() {
     Unk02010668 *v5;
 
     v1 = &data_ov030_020d5e30;
-    v2 = func_ov030_020d0968(((u8 *) &data_ov030_020d5ed0), v1->mUnk_9c);
+    v2 = data_ov030_020d5ed0.func_ov030_020d0968(v1->mUnk_9c);
     if (v2 == 0) {
         v2 = 0xc1;
     }

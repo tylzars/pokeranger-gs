@@ -21,6 +21,7 @@
 #include "ov003/code_020e4864.h"
 #include "ov003/code_020f81fc.h"
 #include "ov003/code_020d9970.h"
+#include "ov003/code_021198c8.h"
 
 void func_ov003_020ead48(struct Unkov003_020ea56cV *a0, struct Unkov003_020ead48 *a1, s32 a2) {
     a0->mUnk_08 = a1->mUnk_00;

@@ -316,6 +316,7 @@ public:
     virtual void func_v7();
     virtual s32 func_v3(CFieldContext *a1, s32 a2, s32 a3);
     virtual void func_v5(CFieldContext *a1, s32 a2, s32 a3);
+    virtual ~CFieldNpc() {}
 
     /* 7f4 */ s32 mUnk_7f4;
     /* 7f8 */ s32 mUnk_7f8;

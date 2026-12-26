@@ -37,6 +37,7 @@
 #include "main/code_02062d28.h"
 #include "ov026/code_020d787c.h"
 #include "main/code_0203e6e4.h"
+#include "ov003/code_021198c8.h"
 
 struct Unkov003_020d74a0B {
     /* 00 */ s32 mUnk_00;

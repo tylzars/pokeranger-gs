@@ -56,6 +56,7 @@
 #include "fixed_arctangent.h"
 #include "main/code_02003060.h"
 #include "main/code_02012214.h"
+#include "ov003/code_021198c8.h"
 
 CCapturePokemon::CCapturePokemon() : mUnk_6e4(0), mUnk_700(0), mUnk_702(0), mUnk_704(0), mUnk_71c(0) {
     mUnk_21a = 0;

@@ -55,15 +55,6 @@
 CDemoContext data_ov028_020dd710;
 
 u8 data_ov028_020dce40[16] = {0x44, 0x65, 0x6d, 0x6f, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0};
-u8 data_ov028_020dddd4[12];
-u8 data_ov028_020dddec[12];
-u8 data_ov028_020eca6c[8];
-u8 data_ov028_020eca8c[12];
-u8 data_ov028_020ecaa4[740];
-u8 data_ov028_020ecd94[12];
-u8 data_ov028_020ecdac[20];
-u8 data_ov028_020ecdcc[16];
-u8 data_ov028_020ecde8[7192];
 
 s32 func_ov028_020d1b80(s32 (*a0)()) {
     if (a0 != 0) {
@@ -281,7 +272,7 @@ void func_ov028_020d230c(s32 a0, s32 (*a1)(...)) {
 
 void func_ov028_020d233c(struct Unkov028_020d233c *a0) {
     a0->mUnk_1d8 = &data_ov028_020dddb0;
-    a0->mUnk_178 = (struct Unkov028_020ecde8 *) data_ov028_020ecde8;
+    a0->mUnk_178 = (struct Unkov028_020ecde8 *) &data_ov028_020ecde8;
     data_ov028_020dd700.mUnk_00 = a0;
     func_ov028_020d2838((s32) a0);
     func_0200e4f0((struct Unk0200e724Z *) a0->mUnk_17c, 0x20);
@@ -421,23 +412,23 @@ void func_ov028_020d2674(struct Unkov028_020d2674 *a0) {
 void *CDemoContext::func_v0(s32 a1) {
     switch (a1) {
         case 1:
-            return data_ov028_020dddd4;
+            return &data_ov028_020dddd4;
         case 2:
-            return data_ov028_020dddec;
+            return &data_ov028_020dddec;
         case 3:
             return &data_ov028_020de848;
         case 4:
-            return data_ov028_020eca6c;
+            return &data_ov028_020eca6c;
         case 5:
-            return data_ov028_020eca8c;
+            return &data_ov028_020eca8c;
         case 6:
-            return data_ov028_020ecaa4;
+            return &data_ov028_020ecaa4;
         case 7:
-            return data_ov028_020ecd94;
+            return &data_ov028_020ecd94;
         case 8:
-            return data_ov028_020ecdac;
+            return &data_ov028_020ecdac;
         case 9:
-            return data_ov028_020ecdcc;
+            return &data_ov028_020ecdcc;
     }
     return 0;
 }

@@ -717,16 +717,6 @@ void func_ov002_020d5920(CFieldContext *a0, s32 a1) {
     a0->mUnk_c50.func_020153b8(a1, a0->mUnk_b0.mUnk_70.mUnk_00 >> 0xc, a0->mUnk_b0.mUnk_70.mUnk_04 >> 0xc);
 }
 
-void CFieldContext::func_v6() {
-    CFieldUpper *v1;
-
-    v1 = mUnk_1f48;
-    if (!v1) {
-        return;
-    }
-    v1->func_v6();
-}
-
 void CFieldContext::func_v5() {
     CActor *v1;
 
@@ -740,6 +730,16 @@ void CFieldContext::func_v5() {
         data_ov002_02126138.func_v3();
     }
     func_ov002_020d5b44(this);
+}
+
+void CFieldContext::func_v6() {
+    CFieldUpper *v1;
+
+    v1 = mUnk_1f48;
+    if (!v1) {
+        return;
+    }
+    v1->func_v6();
 }
 
 struct Unk020d5b44Keys {

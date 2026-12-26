@@ -282,4 +282,4 @@ struct Unkov030_020d5294Y {
     /* d28 */ u8 mUnk_d28[0x4];
 };
 
-extern u8 data_ov030_020d5ed0[];
+extern class UnkStruct_020d0958 data_ov030_020d5ed0;

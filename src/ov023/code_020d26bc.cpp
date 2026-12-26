@@ -28,6 +28,8 @@
 #include "main/code_0202271c.h"
 #include "main/code_020218b4.h"
 
+CWaterInfoState data_ov023_020dafe8;
+
 void CWaterEventState::func_v1(Unkov023_020d2654 *a1, s32 a2) {
     struct Unkov023_020d0ff8 *p1 = (Unkov023_020d0ff8 *) a1;
     s32 v1;

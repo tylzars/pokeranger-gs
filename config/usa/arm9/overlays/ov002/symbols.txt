@@ -2063,7 +2063,7 @@ data_ov002_0211fb68 kind:data(any) addr:0x0211fb68
 data_ov002_0211fb88 kind:data(any) addr:0x0211fb88
 @7819 kind:data(any) addr:0x0211fb94 local
 data_ov002_0211fbc4 kind:data(any) addr:0x0211fbc4 local
-@6830 kind:data(any) addr:0x0211fbcc local
+@6524 kind:data(any) addr:0x0211fbcc local
 data_ov002_0211fbfc kind:data(any) addr:0x0211fbfc
 data_ov002_0211fc24 kind:data(any) addr:0x0211fc24
 data_ov002_0211fc30 kind:data(any) addr:0x0211fc30
@@ -2779,12 +2779,12 @@ _ZTV22CCommuFieldPlayerGauge kind:data(any) addr:0x021255a4
 data_ov002_021255ac kind:data(any) addr:0x021255ac
 data_ov002_021255e0 kind:data(any) addr:0x021255e0
 data_ov002_02125600 kind:data(any) addr:0x02125600
-_ZTI17CCommuWaitingRoom kind:data(any) addr:0x02125614
-data_ov002_02125620 kind:data(any) addr:0x02125620
+_ZTI17CCommuWaitingRoom kind:data(any) addr:0x02125614 weak
+__FUNCTION__$6518 kind:data(any) addr:0x02125620 local
 _ZTS17CCommuWaitingRoom kind:data(any) addr:0x02125630 weak
 _ZTV17CCommuWaitingRoom kind:data(any) addr:0x02125644
 data_ov002_0212564c kind:data(any) addr:0x0212564c
-@7104 kind:data(any) addr:0x02125688 local
+@6784 kind:data(any) addr:0x02125688 local
 _ZTI24CCommuWaitingRoomContext kind:data(any) addr:0x021256a0 weak
 _ZTS24CCommuWaitingRoomContext kind:data(any) addr:0x021256ac weak
 _ZTV24CCommuWaitingRoomContext kind:data(any) addr:0x021256c8
@@ -2893,7 +2893,7 @@ data_ov002_021299a0 kind:bss addr:0x021299a0
 data_ov002_021299b0 kind:bss addr:0x021299b0
 data_ov002_0212c264 kind:bss addr:0x0212c264
 data_ov002_0212c268 kind:bss addr:0x0212c268
-@6816 kind:bss addr:0x0212c4e8 local
+@6341 kind:bss addr:0x0212c4e8 local
 data_ov002_0212c4f4 kind:bss addr:0x0212c4f4
 @6394 kind:bss addr:0x0212c584 local
 data_ov002_0212c590 kind:bss addr:0x0212c590

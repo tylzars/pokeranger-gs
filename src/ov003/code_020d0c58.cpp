@@ -24,6 +24,7 @@
 #include "ov003/code_020f4420.h"
 #include "unk_virtuals.h"
 #include "ov003/code_020dd640.h"
+#include "ov003/code_021198c8.h"
 
 static inline struct Unkov003_020d0c58 *func_ov003_020d0c58_inline(struct Unkov003_020d0c58 **a) {
     for (s32 b = 0; b < 4; b++) {

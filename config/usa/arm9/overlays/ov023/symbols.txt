@@ -312,8 +312,8 @@ _Z19func_ov023_020d83c8Pi kind:function(arm,size=0x350) addr:0x020d83c8
 _Z19func_ov023_020d8718i kind:function(arm,size=0x4) addr:0x020d8718
 _Z19func_ov023_020d871cPiP7CBGTextS1_iiii kind:function(arm,size=0x15c) addr:0x020d871c
 data_ov023_020d8878 kind:data(any) addr:0x020d8878 local
-data_ov023_020d8884 kind:data(any) addr:0x020d8884
-data_ov023_020d889c kind:data(any) addr:0x020d889c
+data_ov023_020d8884 kind:data(any) addr:0x020d8884 local
+data_ov023_020d889c kind:data(any) addr:0x020d889c local
 __sinit_ov023_020d88b4 kind:function(arm,size=0x118) addr:0x020d88b4
 __sinit_ov023_020d89cc kind:function(arm,size=0x14) addr:0x020d89cc
 __sinit_ov023_020d89e0 kind:function(arm,size=0x2c) addr:0x020d89e0
@@ -417,7 +417,7 @@ data_ov023_020d93bc kind:data(any) addr:0x020d93bc
 _ZTI14CWaterObjTitle kind:data(any) addr:0x020d93c4
 _ZTS14CWaterObjTitle kind:data(any) addr:0x020d93d0
 _ZTV14CWaterObjTitle kind:data(any) addr:0x020d93e4
-data_ov023_020d93ec kind:data(any) addr:0x020d93ec
+data_ov023_020d93ec kind:data(byte[88]) addr:0x020d93ec
 data_ov023_020d9460 kind:bss addr:0x020d9460
 @5567 kind:bss addr:0x020d9464 local
 data_ov023_020d9470 kind:bss addr:0x020d9470

@@ -35,6 +35,7 @@
 #include "ov003/code_020e4864.h"
 #include "main/code_02096684.h"
 #include "main/code_0204b960.h"
+#include "ov003/code_021198c8.h"
 
 s32 CCaptureIntrusionState::func_v2() {
     ((CCaptureContext *) data_ov003_0211e224.mUnk_00)->mUnk_54->func_ov003_020f91e0();

@@ -23,6 +23,8 @@
 #include "ov003/code_020f4420.h"
 #include "ov003/code_020f37b8.h"
 
+CSkyCaptureBeforeState data_ov003_021255cc;
+
 struct Unkov003_02107494V;
 
 struct Unkov003_02107494U {

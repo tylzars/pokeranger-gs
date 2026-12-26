@@ -40,9 +40,13 @@
 #include "unk_virtuals.h"
 #include "gx_inlines.h"
 
+// non-matching: pool
+CSignMemoContext data_ov030_020d5e30;
+
+struct Unkov030_020d1564Y *data_ov030_020d5e20;
+
 u8 data_ov030_020d5a2c[20] = {0x53, 0x69, 0x67, 0x6e, 0x4d, 0x65, 0x6d, 0x6f, 0x53, 0x63,
                               0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0};
-u8 data_ov030_020f3678[3240];
 
 CSignMemoScene::CSignMemoScene() {}
 
@@ -278,7 +282,7 @@ void *CSignMemoContext::func_v0(s32 a1) {
         case 3:
             return &data_ov030_020f1100;
         case 4:
-            return data_ov030_020f3678;
+            return &data_ov030_020f3678;
     }
     return 0;
 }

@@ -19,6 +19,26 @@
 #include "ov003/code_020e062c.h"
 #include "unk_virtuals.h"
 #include "ov003/code_020eb170.h"
+#include "ov003/code_020fe0e8.h"
+#include "ov003/code_020fd768.h"
+#include "ov003/code_021198c8.h"
+
+Unk020c20cc data_ov003_0211c608[2] = {
+    (Unk020c20cc) func_ov003_020fd768,
+    (Unk020c20cc) func_ov003_020fde3c,
+};
+
+Unk020c20cc data_ov003_0211c610[27] = {
+    (Unk020c20cc) func_ov003_020fe01c, (Unk020c20cc) func_ov003_020fe038, (Unk020c20cc) func_ov003_020fe064,
+    (Unk020c20cc) func_ov003_020fe094, (Unk020c20cc) func_ov003_020fe0c4, (Unk020c20cc) func_ov003_020fe0e8,
+    (Unk020c20cc) func_ov003_020fe188, (Unk020c20cc) func_ov003_020fe1a4, (Unk020c20cc) func_ov003_020fe1c0,
+    (Unk020c20cc) func_ov003_020fe1dc, (Unk020c20cc) func_ov003_020fe1f8, (Unk020c20cc) func_ov003_020fe224,
+    (Unk020c20cc) func_ov003_020fe250, (Unk020c20cc) func_ov003_020fe268, (Unk020c20cc) func_ov003_020fe288,
+    (Unk020c20cc) func_ov003_020fe2a4, (Unk020c20cc) func_ov003_020fe2b8, (Unk020c20cc) func_ov003_020fe310,
+    (Unk020c20cc) func_ov003_020fe354, (Unk020c20cc) func_ov003_020fe370, (Unk020c20cc) func_ov003_020fe3bc,
+    (Unk020c20cc) func_ov003_020fe3d8, (Unk020c20cc) func_ov003_020fe3f4, (Unk020c20cc) func_ov003_020fe410,
+    (Unk020c20cc) func_ov003_020fe42c, (Unk020c20cc) func_ov003_020fe48c, NULL,
+};
 
 struct Unkov003_020eb7a8 {
     /* 000 */ u8 pad_00[0x28];

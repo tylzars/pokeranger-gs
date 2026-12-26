@@ -17,6 +17,7 @@ struct Unkov003_020fefb4B {
 
 class CCommuCaptureContext : public CCaptureContext {
 public:
+    CCommuCaptureContext() : mUnk_204(0), mUnk_208(0), mUnk_20c(0), mUnk_210(0), mUnk_218(0) {}
     void func_ov003_020fedd4();
     void func_ov003_020fee4c(struct Unkov003_0211de30 *a1, s32 a2);
     void func_ov003_020feef4();
@@ -46,10 +47,10 @@ public:
 
     /* 204 */ CCommuIcon *mUnk_204;
     /* 208 */ struct Unkov003_020fefb4B *mUnk_208;
-    /* 20c */ u8 pad_20c[0x4];
+    /* 20c */ s32 mUnk_20c;
     /* 210 */ s32 mUnk_210;
     /* 214 */ s32 mUnk_214;
-    /* 218 */ u8 pad_218[0x4];
+    /* 218 */ s32 mUnk_218;
     /* 21c */ s32 mUnk_21c;
     /* 220 */ s32 mUnk_220;
     /* 224 */ s32 mUnk_224;
@@ -211,8 +212,6 @@ struct Unkov003_02100448 {
     /* 000 */ struct Unkov003_0210041c mUnk_00[4];
 };
 
-extern char data_ov003_0211c784[];
-extern u8 data_ov003_0211c910[];
 
 void *func_ov003_020ffa44(CCaptureContext *a0);
 void func_ov003_02100378(struct Unkov003_02122cd8 *a0, s32 a1, s32 a2, void *a3);

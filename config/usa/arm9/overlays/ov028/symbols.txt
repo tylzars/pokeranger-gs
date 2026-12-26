@@ -310,7 +310,7 @@ _ZN15CDemoErrorState19func_ov028_020da254EP18Unkov028_020d8fd8Z kind:function(ar
 _ZN15CDemoErrorStateD1Ev kind:function(arm,size=0x4) addr:0x020da28c
 _ZN9CDemoWaveD1Ev kind:function(arm,size=0x4) addr:0x020da290
 _ZN10CDemoCloudD1Ev kind:function(arm,size=0x4) addr:0x020da294
-_ZN15CDemoErrorStateD0Ev kind:function(arm,size=0x14) addr:0x020da298
+_ZN8CDemoSkyD1Ev kind:function(arm,size=0x14) addr:0x020da298
 _ZN18UnkStruct_020da2acC1Ev kind:function(arm,size=0x1fc) addr:0x020da2ac
 _ZN18UnkStruct_020da2acD1Ev kind:function(arm,size=0x1c) addr:0x020da4a8
 _Z19func_ov028_020da4c4Pi kind:function(arm,size=0xa0) addr:0x020da4c4
@@ -369,9 +369,9 @@ _ZN15CGameTitleSceneD1Ev kind:function(arm,size=0x14) addr:0x020dc7c4
 _ZN15CGameTitleSceneD0Ev kind:function(arm,size=0x1c) addr:0x020dc7d8
 _ZN15CGameTitleScene12LoadResourceEv kind:function(arm,size=0xf0) addr:0x020dc7f4
 _ZN15CGameTitleScene8func_v14Ev kind:function(arm,size=0x54) addr:0x020dc8e4
-data_ov028_020dc938 kind:data(any) addr:0x020dc938 local
-data_ov028_020dc940 kind:data(any) addr:0x020dc940 local
-data_ov028_020dc948 kind:data(any) addr:0x020dc948 local
+data_ov028_020dc938 kind:data(any) addr:0x020dc938
+data_ov028_020dc940 kind:data(any) addr:0x020dc940
+data_ov028_020dc948 kind:data(any) addr:0x020dc948
 data_ov028_020dc970 kind:data(any) addr:0x020dc970
 data_ov028_020dc980 kind:data(any) addr:0x020dc980
 data_ov028_020dc998 kind:data(any) addr:0x020dc998 local

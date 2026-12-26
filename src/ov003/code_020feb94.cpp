@@ -72,6 +72,9 @@
 #include "unk_virtuals.h"
 #include "gx_inlines.h"
 #include "ov002/code_020e2f54.h"
+#include "ov003/code_021198c8.h"
+
+CCommuCaptureCommandManage data_ov003_02122ae0;
 
 struct Unkov003_0211de04 data_ov003_0211de04;
 
@@ -513,13 +516,7 @@ void CCommuCaptureContext::func_v8() {
     func_0204bf30(v1);
 }
 
-struct Unkov003_020e45d8 *data_ov003_0211e230;
 
-extern CCommuCaptureCommandManage data_ov003_02122ae0;
-
-char data_ov003_0211c784[20] = {'A', 'd', 'd', ' ', 'C', 'h', 'i', 'l', 'd', '!',
-                                '!', ' ', 'n', 'o', ':', '%', 'd', 0xa, 0,   0};
-u8 data_ov003_0211c910[16] = {0x53, 0x6b, 0x79, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0};
 
 void CCommuCaptureContext::func_v10() {
     s32 v2;
@@ -540,7 +537,7 @@ void CCommuCaptureContext::func_ov003_020ff8a8(s32 a1) {
     struct Unkov003_020ffa44 *v1;
     struct Unkov003_020ffa44 *v2;
 
-    func_020474c0(data_ov003_0211c784);
+    func_020474c0("Add Child!! no:%d\n");
     v1 = (Unkov003_020ffa44 *) func_ov003_020ffa44(this);
     func_ov003_020d36c0(a1, v1->mUnk_00->mUnk_74(v1));
     func_ov003_020ffa44(this);
@@ -664,237 +661,11 @@ s32 CCommuCaptureContext::func_v15() {
     return 0;
 }
 
-CCommuCapturePokemonNormalState::CCommuCapturePokemonNormalState() {}
-
 struct Unkov003_020ffbd8Z {
     /* 00 */ u8 pad_00[0x1];
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 pad_02[0xa];
 };
-
-void CCommuCapturePokemonNormalState::func_v1(s32 a1, Unkov003_020f49f0Z **a2) {
-    UnkStruct_020422a4 *v1;
-    s32 v2;
-    struct Unkov003_020ffbd8Z sp0;
-
-    v1 = (UnkStruct_020422a4 *) data_020b99f8;
-    v2 = data_020b874c.mUnk_34[v1->vfunc_74()].mUnk_00;
-    switch (v2) {
-        case 5:
-            sp0.mUnk_01 = 0;
-            func_ov003_020f49f0(this, a2, &data_ov003_02122ae0, (u8 *) &sp0);
-            break;
-        case 10:
-            break;
-    }
-}
-
-CCommuCaptureCommandManage::CCommuCaptureCommandManage() {}
-
-CCommuCaptureCommandManage::~CCommuCaptureCommandManage() {}
-
-CCommuCapturePlayer::CCommuCapturePlayer() {}
-
-CCommuCapturePlayer::~CCommuCapturePlayer() {}
-
-s32 CCommuCapturePlayer::func_v4() {
-    return data_020b874c_inline4(mUnk_158)[1];
-}
-
-s32 CCommuCapturePlayer::func_v2() {
-    return data_020b874c.mUnk_12c[mUnk_158].mUnk_21a.mUnk_02[0];
-}
-
-s32 CCommuCapturePlayer::func_v6() {
-    return 0;
-}
-
-s32 CCommuCapturePlayer::func_v8() {
-    return 0;
-}
-
-void CCommuCapturePlayer::func_v5(s32 a1) {
-    UnkStruct_020422a4 *v1;
-
-    v1 = (UnkStruct_020422a4 *) data_020b99f8;
-    data_020b874c_inline4(v1->vfunc_74())[1] = a1;
-}
-
-void CCommuCapturePlayer::func_v3(s32 a1) {
-    UnkStruct_020422a4 *v1;
-
-    v1 = data_020b99f8;
-    data_020b874c.mUnk_12c[v1->vfunc_74()].mUnk_21a.mUnk_02[0] = a1;
-}
-
-void CCommuCapturePlayer::func_v7(s32 a1) {}
-
-void CCommuCapturePlayer::func_v9(s32 a1) {}
-
-void CCommuCapturePlayer::func_v14(Unkov003_020e2ec4U *a1) {}
-
-CSkyScene::CSkyScene() {}
-
-CSkyScene::~CSkyScene() {}
-
-void CSkyScene::InitGraphics() {
-    InitRandom();
-    data_020aa7a0.func_02009aa0();
-    GX_SetGraphicsMode(1, 0, 1);
-    data_020aa7a0.func_02009dd0(7);
-    data_020aa7a0.func_02009de4(0x20);
-    GX_SetBankForBG(8);
-    GX_SetBankForBGExtPltt(0x40);
-    GX_SetBankForOBJ(0x10);
-    GX_SetOBJVRamModeChar(0x10);
-    reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x400;
-    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x104 | 0x400;
-    reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
-    reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
-    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
-    reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
-    GX_SetVisiblePlane(0x15);
-    GX_SetBankForSubOBJ(0x100);
-    GX_SetBankForSubBG(0x80);
-    GXS_SetOBJVRamModeChar(0x10);
-    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
-    reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
-    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
-    reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~3;
-    GXS_SetVisiblePlane(0);
-    G2x_SetBlendAlpha_((vu16 *) 0x4000050, 1, 0xf, 0, 0);
-    G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    reg_G3_VIEWPORT = 0xbfff0000;
-    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-}
-
-void CSkyScene::LoadResource() {
-    data_020aa2d4->func_02002960(0, (const char *) data_ov003_0211c910, 0x98, __FUNCTION__);
-    mUnk_14 = &data_ov003_02123158;
-    mUnk_10 = (CSkyState *) mUnk_14->func_v6(1);
-    mUnk_14->mUnk_e40 = 1;
-    data_020b4da4.Init(2, 0, 1);
-    G2x_SetBlendAlpha_((vu16 *) 0x4000050, 5, 0xb, 0x1d, 2);
-    this->func_ov003_02100078();
-    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
-    reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
-    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
-    reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
-}
-
-void CSkyScene::func_ov003_02100078() {
-    mUnk_14->mUnk_2250 = 0;
-    mUnk_14->func_v0((s32) this);
-    mUnk_10->func_v0((CStaffrollContext *) mUnk_14);
-    mUnk_14->mUnk_e44 = 0;
-}
-
-void CSkyScene::ReleaseResource() {
-    data_020aa2d4->func_020028bc();
-    data_020aa2d4->func_02002960(0, (const char *) data_ov003_0211c910, 0xcf, __FUNCTION__);
-    mUnk_14->func_v5();
-    mUnk_14 = 0;
-    func_0206515c();
-    data_020b617c.func_02021c30(0x14);
-    func_0201da34((s32) &data_020b4da4);
-}
-
-s32 CSkyScene::func_v2() {
-    data_020b4da4.func_0201d5b4();
-    func_ov003_02100174(mUnk_14, 0);
-}
-
-s32 CSkyScene::func_ov003_02100174(CSkyContext *a1, s32 a2) {
-    CSkyState *v1;
-    s32 v2;
-    CSkyState *v3;
-    CSkyState *v4;
-    CSkyState *v6;
-    CSkyState *v7;
-    CSkyState *v8;
-    s32 v9;
-
-    v1 = mUnk_10;
-    v2 = -2;
-    if (v1) {
-        v1->func_v6(a1, 1);
-    }
-    v3 = mUnk_10;
-    if (v3) {
-        v3->Proc(a1, 1);
-    }
-    a1->func_v1(1);
-    v4 = mUnk_10;
-    if (v4) {
-        v4->func_v2(a1, 1);
-    }
-    s32 v5 = a1->mUnk_e44;
-    if (v5 != 0) {
-        v6 = (CSkyState *) a1->func_v6(v5);
-        v7 = mUnk_10;
-        if (v6 != v7) {
-            if (v7) {
-                ((UnkVirtuals *) v7)->func_v5(a1);
-            }
-            mUnk_10 = v6;
-            a1->mUnk_e40 = v5;
-            v8 = mUnk_10;
-            if (v8) {
-                ((UnkVirtuals *) v8)->func_v0(a1);
-            }
-        }
-        a1->mUnk_e44 = 0;
-    }
-    v9 = a1->mUnk_e4c;
-    if (v9 >= 0) {
-        v2 = v9;
-    }
-    return v2;
-}
-
-void CSkyScene::func_v3() {
-    func_ov003_0210029c();
-    data_020b4da4.func_0201dd18();
-}
-
-void CSkyScene::func_ov003_0210029c() {
-    Unk0200ce64 *v1;
-    CSkyContext *v2;
-    CSkyState *v3;
-
-    v1 = ((Unk0200ce64 *) &data_020ab4a0);
-    v2 = mUnk_14;
-    G3X_Reset();
-    func_0200ce88(v1);
-    ((Unk0200ce64 *) v1)->func_0200cee4((Unk0200d0a8 *) ((s32 *) v2 + 1));
-    v2->func_v2();
-    v3 = mUnk_10;
-    if (v3) {
-        v3->func_v3();
-    }
-    func_0200cf88(v1);
-    func_0200cef8(v1);
-    reg_G3_SWAP_BUFFERS = 1;
-}
-
-void CSkyScene::func_v4() {
-    mUnk_14->func_v3();
-}
-
-void CSkyScene::func_v7(s32 a1) {
-    data_020b4da4.func_0201d6b4();
-    if (mUnk_14 != 0) {
-        mUnk_14->func_v4();
-    }
-    if (mUnk_10 == 0) {
-        return;
-    }
-    mUnk_10->func_v4();
-}
-
-void func_ov003_02100378(Unkov003_02122cd8 *a0, s32 a1, s32 a2, void *a3) {
-    func_ov003_0210046c((Unkov003_02100394 *) &a0[a1], a2, (Unk0207178c *) a3);
-}
 
 struct Unkov003_02100394B {
     /* 00 */ s32 mUnk_00;
@@ -920,39 +691,3 @@ struct Unkov003_02100394_2 {
     /* 114 */ s32 mUnk_114;
     /* 118 */ s32 mUnk_118;
 };
-
-#pragma opt_propagation off
-void func_ov003_02100394(Unkov003_02100394_2 *a0, s32 a1) {
-    s32 v5;
-    struct Unkov003_02100394B sp0 = a0->mUnk_58;
-    s32 v2 = sp0.mUnk_00;
-    s32 v3 = sp0.mUnk_04;
-    s32 v4 = sp0.mUnk_08;
-
-    v5 = 0;
-    do {
-        if ((a0->mUnk_00 & 1) != 0) {
-            if (v5 != 0) {
-                if ((a0->mUnk_00 & 2) != 0) {
-                    a0->mUnk_58.mUnk_00 = v2;
-                }
-                if ((a0->mUnk_00 & 4) != 0) {
-                    a0->mUnk_58.mUnk_04 = v3;
-                }
-                if ((a0->mUnk_00 & 8) != 0) {
-                    a0->mUnk_58.mUnk_08 = v4;
-                }
-            }
-            func_ov003_02100508((Unkov003_02100394 *) a0, a1);
-        }
-        v5++;
-        a0++;
-    } while (v5 < 4);
-}
-#pragma opt_propagation reset
-
-Unkov003_0210041c::Unkov003_0210041c() : mUnk_00(0), mUnk_18(0) {}
-
-Unkov003_0210041c::~Unkov003_0210041c() {}
-
-Unkov003_02100448::~Unkov003_02100448() {}

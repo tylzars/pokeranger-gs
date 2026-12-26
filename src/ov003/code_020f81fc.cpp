@@ -31,6 +31,8 @@
 #include "ov003/code_020f88bc.h"
 #include "main/code_02010000.h"
 
+Unkov003_0211e228 data_ov003_021222c0;
+
 Unkov003_0211e228::~Unkov003_0211e228() {
     func_ov003_020f82d4();
 }

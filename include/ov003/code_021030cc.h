@@ -34,7 +34,6 @@ public:
     };
 
     CSkyActor();
-    virtual ~CSkyActor() {}
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v5(s32 a1, s32 a2);

@@ -62,6 +62,8 @@
 #include "main/code_0206149c.h"
 #include "g3_inlines.h"
 
+CCaptureBeforeState data_ov003_02122498;
+
 struct Unkov003_020f8eacS;
 
 u8 data_ov003_0211c1b0[5] = "%s%s";

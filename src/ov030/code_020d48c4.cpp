@@ -33,6 +33,8 @@
 #include "main/code_0203e000.h"
 #include "registers.h"
 
+CSignMemoRegisterState data_ov030_020f3678;
+
 CSignMemoRegisterState::CSignMemoRegisterState() {}
 
 void CSignMemoRegisterState::func_v0(Unkov030_020d05e0 *param_1) {
@@ -42,7 +44,7 @@ void CSignMemoRegisterState::func_v0(Unkov030_020d05e0 *param_1) {
     CSignMemoInputState::func_v0((Unkov030_020d05e0 *) a1);
     a1->mUnk_9c = data_020bd32c.func_0205c3a4(0x1d);
     data_020bd32c.func_0205c43c((s32) 0xf,
-                                (s32) func_ov030_020d0a58((s32) ((u8 *) &data_ov030_020d5ed0), (s32) a1->mUnk_9c));
+                                (s32) data_ov030_020d5ed0.func_ov030_020d0a58((s32) a1->mUnk_9c));
     v2 = mUnk_10.func_02012dd0(1);
     v2->func_v7();
     func_ov030_020d4cf4((s32) this);
@@ -121,7 +123,7 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
             if (v8 != 0) {
                 return;
             }
-            v9 = func_ov030_020d0968(((u8 *) &data_ov030_020d5ed0), a1->mUnk_9c);
+            v9 = data_ov030_020d5ed0.func_ov030_020d0968(a1->mUnk_9c);
             if (v9 > 0) {
                 data_020b4da4.func_0201df04(0, ((Unkov030_020d4990S *) data_020bd37c.func_0205f25c(v9))->mUnk_2e);
                 data_020b4da4.func_0201cccc(0x1000104, 0x23, 0, 1, 0, 1, 1, 0);
@@ -184,7 +186,7 @@ void func_ov030_020d4cf4(s32 a0) {
     b0.func_0200aa00(0, 0, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x84;
     b0.mUnk_00 = 5;
-    v1 = func_ov030_020d0a00(((u8 *) &data_ov030_020d5ed0), (*(Unkov030_020d5e30 *) &data_ov030_020d5e30).mUnk_9c);
+    v1 = data_ov030_020d5ed0.func_ov030_020d0a00((*(Unkov030_020d5e30 *) &data_ov030_020d5e30).mUnk_9c);
     if (v1 > 0) {
         b0.func_0200a8b8(&b0.mUnk_04, v1, 0);
         b0.func_0200a8b8(&b0.mUnk_3c, v1 + 1, 0);

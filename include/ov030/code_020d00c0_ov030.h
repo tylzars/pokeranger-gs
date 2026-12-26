@@ -106,14 +106,11 @@ class UnkStruct_020d0958 {
 public:
     UnkStruct_020d0958();
     ~UnkStruct_020d0958();
+    s32 func_ov030_020d0968(s32 a1);
+    s32 func_ov030_020d09ac(s32 a1);
+    s32 func_ov030_020d0a00(s32 a1);
+    s32 func_ov030_020d0a58(s32 a1);
     /* 0 */ s32 mUnk_00;
-};
-
-class UnkStruct_020d0a8c {
-public:
-    UnkStruct_020d0a8c();
-    ~UnkStruct_020d0a8c();
-    /* 0 */ u8 pad_00[0x1b1ac];
 };
 
 extern const struct Unkov030_020d55c4 data_ov030_020d55b8;
@@ -121,10 +118,10 @@ extern const struct Unkov030_020d55c4 data_ov030_020d55c4[31];
 extern u8 data_ov030_020d5a2c[];
 extern struct Unkov030_020d1564Y *data_ov030_020d5e20;
 extern CSignMemoContext data_ov030_020d5e30;
-extern UnkStruct_020d0a8c data_ov030_020d5eec;
+extern class CSignMemoListState data_ov030_020d5eec;
 extern class CSignMemoNewState data_ov030_020f1100;
 extern class CSignMemoOverwriteState data_ov030_020f1d9c;
-extern u8 data_ov030_020f3678[];
+extern class CSignMemoRegisterState data_ov030_020f3678;
 
 void func_ov030_020d05e0(struct Unkov030_020d05e0Z *a0);
 void func_ov030_020d0640(struct Unkov030_020d05e0Z *a0);
@@ -135,8 +132,4 @@ void func_ov030_020d06dc(CSignMemoContext *a0);
 void func_ov030_020d0790(struct Unkov030_020d0790 *a0);
 s32 func_ov030_020d08a8(Unkov030_020d05e0 *a0, s32 a1);
 void func_ov030_020d0958(struct Unkov030_020d55c4 **a0);
-s32 func_ov030_020d0968(u8 *a0, s32 a1);
-s32 func_ov030_020d09ac(u8 *a0, s32 a1);
-s32 func_ov030_020d0a00(u8 *a0, s32 a1);
-s32 func_ov030_020d0a58(s32 a0, s32 a1);
 void func_ov030_020d0a70(void);

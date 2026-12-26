@@ -52,6 +52,7 @@
 #include "main/code_02041f14.h"
 #include "main/code_0200ab40.h"
 #include "ov002/code_020dcee0.h"
+#include "ov003/code_021198c8.h"
 
 extern u8 data_ov003_0211ac8c[];
 

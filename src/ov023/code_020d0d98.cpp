@@ -51,9 +51,6 @@
 #include "ov023/code_020d7ec0.h"
 #include "main/code_02006ae4.h"
 
-u8 data_ov023_020daf94[56];
-u8 data_ov023_020dafcc[4];
-u8 data_ov023_020dafe8[636];
 
 void CWaterContext::func_v0() {
     CWaterContext *a0 = this;
@@ -71,12 +68,12 @@ void *CWaterContext::func_v1(s32 a1) {
             mUnk_185c = 1;
             mUnk_994.mUnk_90 = mUnk_994.mUnk_90 | 1;
             mUnk_18.mUnk_1d8 = mUnk_18.mUnk_1d8 | 0x40000000;
-            return data_ov023_020daf94;
+            return &data_ov023_020daf94;
         case 2:
             mUnk_994.mUnk_90 = mUnk_994.mUnk_90 & ~1;
-            return data_ov023_020dafcc;
+            return &data_ov023_020dafcc;
         case 3:
-            return data_ov023_020dafe8;
+            return &data_ov023_020dafe8;
         case 4:
             return &data_ov023_020db270;
     }
