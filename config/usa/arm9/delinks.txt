@@ -86,7 +86,7 @@ src/main/code_02001efc.cpp:
 src/main/code_02002190.cpp:
     .text       start:0x02002190 end:0x02003060
     .data       start:0x020a1ea8 end:0x020a1ed4
-    .bss        start:0x020aa2d4 end:0x020aa4e4
+    .bss        start:0x020aa2d4 end:0x020aa6e0
 
 // provisional: file name and boundaries
 src/main/code_02003060.cpp:
@@ -97,6 +97,7 @@ src/main/code_02003060.cpp:
 src/main/code_02003ca0.cpp:
     .text       start:0x02003ca0 end:0x02004398
     .data       start:0x020a1ed4 end:0x020a1f0c
+    .bss        start:0x020aa6e0 end:0x020aa6ec
 
 // provisional: file name and boundaries
 src/main/code_02004398.cpp:
@@ -106,7 +107,6 @@ src/main/code_02004398.cpp:
 // provisional: file name and boundaries
 src/main/code_02004774.cpp:
     .text       start:0x02004774 end:0x02005188
-    .bss        start:0x020aa6e8 end:0x020aa6ec
 
 // provisional: file name and boundaries
 src/main/code_02005188.cpp:

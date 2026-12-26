@@ -5825,7 +5825,6 @@ gEventFlags kind:bss addr:0x020aa2c4
 @1629 kind:bss(size=0xc) addr:0x020aa2c8 local
 data_020aa2d4 kind:bss addr:0x020aa2d4
 data_020aa2e0 kind:bss addr:0x020aa2e0
-data_020aa4e4 kind:bss addr:0x020aa4e4
 gBackupIdentified kind:bss addr:0x020aa6e0
 data_020aa6e4 kind:bss addr:0x020aa6e4
 data_020aa6e8 kind:bss(size=0x4) addr:0x020aa6e8

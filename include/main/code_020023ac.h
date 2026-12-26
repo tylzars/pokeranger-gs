@@ -96,7 +96,7 @@ struct Unk020aa2e0 {
     /* 004 */ struct Unk0207a2f0 mUnk_04;
     /* 024 */ u8 pad_24[0x1dc];
     /* 200 */ struct Unk0201406c mUnk_200;
-    /* 201 */ u8 pad_201[0x3];
+    /* 201 */ u8 pad_201[0x1ff];
 };
 
 extern struct Unk020aa2e0 data_020aa2e0;

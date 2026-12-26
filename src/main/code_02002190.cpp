@@ -118,7 +118,7 @@ void CBinaryFileLoadManage::func_0200236c() {
 
 CBinaryFileLoadManage *volatile data_020aa2d4;
 
-struct Unk020aa2e0 data_020aa2e0;
+struct Unk020aa2e0 data_020aa2e0 __attribute__((aligned(32)));
 
 struct Unk020023ac;
 struct Unk02002a34B;

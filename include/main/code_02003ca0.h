@@ -188,7 +188,7 @@ extern struct Unk02005054Z data_020a1f14[2];
 extern struct Unk02005054Z data_020a1f48[5];
 extern struct Unk02005054Z data_020a1f70[5];
 extern struct Unk02005054Z *data_020a1f24[9];
-extern struct Vec3 gBackupIdentified __attribute__((aligned(32)));
+extern s32 gBackupIdentified;
 extern u8 data_020bd330[];
 extern struct Unk020bd358 data_020bd358;
 extern u8 data_020bd35c[];

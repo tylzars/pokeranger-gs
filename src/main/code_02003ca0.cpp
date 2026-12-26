@@ -15,8 +15,9 @@
 #include "main/code_02274d3c_types.h"
 #include "main/code_020620e8.h"
 
-u8 data_020bd330[40];
-u8 data_020bd35c[4];
+s32 gBackupIdentified;
+s32 data_020aa6e4;
+u32 data_020aa6e8;
 
 s32 func_02003ca0(struct UnkS32x2 *a0, s32 a1, s32 a2, struct UnkS32x4 *a3) {
     s32 v1;
@@ -132,7 +133,7 @@ CBackupBase::~CBackupBase() {
 s32 CBackupBase::func_v2() {
     s32 v1;
 
-    if (gBackupIdentified.x == 0) {
+    if (gBackupIdentified == 0) {
         return 0;
     }
     if (mIsOpen == 0) {
@@ -182,12 +183,13 @@ s32 CBackupBase::TryReadByte() {
     return v1;
 }
 
+#pragma opt_common_subs off
 s32 TryIdentifyBackup(struct Unk020b6208 *a0) {
     s32 v1;
     s32 v2;
 
     v1 = OS_GetLockID();
-    gBackupIdentified.x = 0;
+    gBackupIdentified = 0;
     if (v1 == -3) {
         return 0;
     }
@@ -197,14 +199,15 @@ s32 TryIdentifyBackup(struct Unk020b6208 *a0) {
     v2 = CARD_GetResultCode();
     CARD_UnlockBackup((u16) v1);
     if (v2 == 0) {
-        gBackupIdentified.y = GetBackupPageSize();
-        gBackupIdentified.z = CARD_GetBackupTotalSize();
-        gBackupIdentified.x = 1;
+        data_020aa6e4 = GetBackupPageSize();
+        data_020aa6e8 = CARD_GetBackupTotalSize();
+        gBackupIdentified = 1;
     }
     func_02076e84((u16) v1);
-    return gBackupIdentified.x;
+    return gBackupIdentified;
 }
 
+#pragma opt_common_subs reset
 void *func_020042c0(void) {
     return data_020bd35c;
 }
