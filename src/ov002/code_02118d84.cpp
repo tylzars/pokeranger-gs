@@ -524,9 +524,9 @@ s32 func_ov002_021193ec(s32 *a0) {
 }
 
 s32 func_ov002_02119478(s32 *a0) {
-    CSkyCapturePokemon *v1;
+    CActor *v1;
 
-    v1 = (CSkyCapturePokemon *) func_ov002_02118414(*a0, 1);
+    v1 = func_ov002_02118414(*a0, 1);
     if (v1 != 0) {
         v1->func_02010a04(0, 0);
     }
@@ -534,9 +534,9 @@ s32 func_ov002_02119478(s32 *a0) {
 }
 
 s32 func_ov002_021194a4(s32 *a0) {
-    CSkyCapturePokemon *v1;
+    CActor *v1;
 
-    v1 = (CSkyCapturePokemon *) func_ov002_02118414(*a0, 1);
+    v1 = func_ov002_02118414(*a0, 1);
     if (v1 != 0) {
         v1->func_02010a04(1, 0);
     }
@@ -559,11 +559,11 @@ s32 func_ov002_021194d0(struct Unkov002_02119644 *a0) {
 
 s32 func_ov002_02119520(struct Unk020031ac *a0) {
     s32 v1;
-    CSkyCapturePokemon *v2;
+    CActor *v2;
     CActor *v3;
 
     v1 = a0->mUnk_04;
-    v2 = (CSkyCapturePokemon *) func_ov002_02118414(a0->mUnk_00, 1);
+    v2 = func_ov002_02118414(a0->mUnk_00, 1);
     v3 = func_ov002_02118414(v1, 1);
     if (v2 != 0 && v3 != 0) {
         v2->func_02010a04(2, v3);
@@ -572,9 +572,9 @@ s32 func_ov002_02119520(struct Unk020031ac *a0) {
 }
 
 s32 func_ov002_02119568(s32 *a0) {
-    CSkyCapturePokemon *v1;
+    CActor *v1;
 
-    v1 = (CSkyCapturePokemon *) func_ov002_02118414(*a0, 1);
+    v1 = func_ov002_02118414(*a0, 1);
     if (v1 != 0) {
         v1->func_02010a04(1, 0);
     }

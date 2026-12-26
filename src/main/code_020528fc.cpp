@@ -830,7 +830,7 @@ void CPokemonSkill::func_v12() {
     mUnk_1a0.func_v3();
 }
 
-void CPokemonSkill::func_020542f0(CSkyCapturePokemon *a1) {
+void CPokemonSkill::func_020542f0(CActor *a1) {
     s32 v1;
     UnkStruct_02053858 *v2;
     UnkStruct_02053858 *v3;
@@ -872,7 +872,7 @@ void CPokemonSkill::func_020542f0(CSkyCapturePokemon *a1) {
     mUnk_5c = 0;
 }
 
-void CPokemonSkill::func_v2(CSkyCapturePokemon *a1, s32 a2) {
+void CPokemonSkill::func_v2(CActor *a1, s32 a2) {
     func_020542f0(a1);
     mUnk_04 = a2;
     mUnk_1c = 0x78;
@@ -883,12 +883,12 @@ void CPokemonSkill::func_v2(CSkyCapturePokemon *a1, s32 a2) {
     func_020546c4();
 }
 
-void CPokemonSkill::func_v3(CSkyCapturePokemon *a1, s32 a2) {
+void CPokemonSkill::func_v3(CActor *a1, s32 a2) {
     func_v2(a1, a2);
     mUnk_17 = mUnk_17 | 1;
 }
 
-void CPokemonSkill::func_v4(CSkyCapturePokemon *a1, struct Unk020031ac *a2) {
+void CPokemonSkill::func_v4(CActor *a1, struct UnkS32x2 *a2) {
     func_020542f0(a1);
     mUnk_16 = 2;
     mUnk_74.mUnk_00 = a2->mUnk_00;
@@ -900,7 +900,7 @@ void CPokemonSkill::func_v4(CSkyCapturePokemon *a1, struct Unk020031ac *a2) {
     func_020546c4();
 }
 
-void CPokemonSkill::func_v5(CSkyCapturePokemon *a1, struct Unk020031ac *a2) {
+void CPokemonSkill::func_v5(CActor *a1, struct UnkS32x2 *a2) {
     func_020542f0(a1);
     mUnk_16 = 1;
     mUnk_74.mUnk_00 = a2->mUnk_00;
@@ -912,7 +912,7 @@ void CPokemonSkill::func_v5(CSkyCapturePokemon *a1, struct Unk020031ac *a2) {
     func_020546c4();
 }
 
-void CPokemonSkill::func_v6(CSkyCapturePokemon *a1, s32 a2) {
+void CPokemonSkill::func_v6(CActor *a1, s32 a2) {
     func_020542f0(a1);
     mUnk_04 = a2;
     mUnk_1c = 0x78;
@@ -923,7 +923,7 @@ void CPokemonSkill::func_v6(CSkyCapturePokemon *a1, s32 a2) {
     func_020546c4();
 }
 
-void CPokemonSkill::func_v7(CSkyCapturePokemon *a1, struct Unk020031ac *a2) {
+void CPokemonSkill::func_v7(CActor *a1, struct UnkS32x2 *a2) {
     func_020542f0(a1);
     mUnk_1c = 0x78;
     mUnk_16 = 4;
@@ -936,7 +936,7 @@ void CPokemonSkill::func_v7(CSkyCapturePokemon *a1, struct Unk020031ac *a2) {
     func_020546c4();
 }
 
-void CPokemonSkill::func_v8(CSkyCapturePokemon *a1, s32 a2) {
+void CPokemonSkill::func_v8(CActor *a1, s32 a2) {
     func_020542f0(a1);
     mUnk_04 = a2;
     mUnk_1c = 0;
@@ -1649,7 +1649,7 @@ void CPokemonSkill::func_02055bec(s32 a1, s32 a2, s32 a3, u16 a4) {
     func_02054710(actor, 0);
 }
 
-void CPokemonSkill::func_02055d44(CSkyCapturePokemon *a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, u16 a7, u8 a8) {
+void CPokemonSkill::func_02055d44(CActor *a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, u16 a7, u8 a8) {
     mUnk_14 = a8;
     func_020542f0(a1);
     mUnk_16 = 0;

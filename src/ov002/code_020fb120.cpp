@@ -126,7 +126,7 @@ void CFieldWildPokemon::func_ov002_020fb42c() {
     mUnk_c04 = new CPokemonSkill;
     mUnk_c04->func_02052e78(8, &v2->mUnk_1edc);
     mUnk_c04->func_02053038(0x5c);
-    mUnk_c04->func_v3((CSkyCapturePokemon *) this, 0);
+    mUnk_c04->func_v3(this, 0);
     mUnk_c04->mUnk_08 = -0x12c;
 }
 
@@ -990,12 +990,12 @@ void CFieldWildPokemon::func_ov002_020fcc00(s32 a1) {
             if (v4 == v5 && v4 == 0) {
                 func_02010968(mUnk_bb4);
                 CPokemonSkill *s0 = &mUnk_c08;
-                s0->func_v6((CSkyCapturePokemon *) this, mUnk_124);
+                s0->func_v6(this, mUnk_124);
             } else {
                 v6 = func_v11();
                 func_02010968(FX_Atan2Idx(sp0.mUnk_04 - v6->mUnk_04, sp0.mUnk_00 - v6->mUnk_00));
                 CPokemonSkill *s1 = &mUnk_c08;
-                s1->func_v7((CSkyCapturePokemon *) this, (struct Unk020031ac *) &sp0);
+                s1->func_v7(this, (struct UnkS32x2 *) &sp0);
             }
             mUnk_bc5 = 2;
             mUnk_bc8 = mUnk_838->mUnk_28;
@@ -1273,7 +1273,7 @@ void CFieldWildPokemon::func_ov002_020fd168(s32 a1) {
             } else if (mUnk_bc8 == 0) {
                 mUnk_bc8 = mUnk_838->mUnk_28;
                 mUnk_bc5 = 2;
-                mUnk_c08.func_v2((CSkyCapturePokemon *) this, mUnk_124);
+                mUnk_c08.func_v2(this, mUnk_124);
                 if (mUnk_838->mUnk_24 >= 0) {
                     func_v5(8 << mUnk_838->mUnk_24, 0);
                 } else {

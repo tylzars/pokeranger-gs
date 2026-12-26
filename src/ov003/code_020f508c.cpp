@@ -1151,7 +1151,7 @@ void CCapturePokemon::func_ov003_020f6d54(s32 a1) {
                     v8 = mUnk_2c38 ? mUnk_2c38->mUnk_18[3] : 0;
                     v8->mUnk_18 = 1;
                     (mUnk_2c38 ? mUnk_2c38->mUnk_18[3] : 0)
-                        ->func_02055d44((CSkyCapturePokemon *) this, 0, 0, 0x800, 0x1000, 0, 0, 0);
+                        ->func_02055d44(this, 0, 0, 0x800, 0x1000, 0, 0, 0);
                     mUnk_700 = 2;
                     mUnk_6e4 = 0xa;
                     return;

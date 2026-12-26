@@ -15,7 +15,6 @@ class CActor;
 class CPokemonSkill;
 struct Unk02053168D;
 class UnkStruct_02053858;
-class CSkyCapturePokemon;
 
 struct Unk02010668;
 struct Unk020031ac;
@@ -90,13 +89,13 @@ public:
     }
 
     virtual ~CPokemonSkill();
-    virtual void func_v2(CSkyCapturePokemon *a1, s32 a2);
-    virtual void func_v3(CSkyCapturePokemon *a1, s32 a2);
-    virtual void func_v4(CSkyCapturePokemon *a1, struct Unk020031ac *a2);
-    virtual void func_v5(CSkyCapturePokemon *a1, struct Unk020031ac *a2);
-    virtual void func_v6(CSkyCapturePokemon *a1, s32 a2);
-    virtual void func_v7(CSkyCapturePokemon *a1, struct Unk020031ac *a2);
-    virtual void func_v8(CSkyCapturePokemon *a1, s32 a2);
+    virtual void func_v2(CActor *a1, s32 a2);
+    virtual void func_v3(CActor *a1, s32 a2);
+    virtual void func_v4(CActor *a1, struct UnkS32x2 *a2);
+    virtual void func_v5(CActor *a1, struct UnkS32x2 *a2);
+    virtual void func_v6(CActor *a1, s32 a2);
+    virtual void func_v7(CActor *a1, struct UnkS32x2 *a2);
+    virtual void func_v8(CActor *a1, s32 a2);
     virtual void func_v9();
     virtual s32 func_v10(s32 a1);
     virtual s32 func_v11(s32 a1);
@@ -112,8 +111,8 @@ public:
     void func_020546c4();
     s32 func_020555d0(s32 a1, s32 a2, s32 a3, u16 a4);
     void func_02055bec(s32 a1, s32 a2, s32 a3, u16 a4);
-    void func_02055d44(CSkyCapturePokemon *a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, u16 a7, u8 a8);
-    void func_020542f0(CSkyCapturePokemon *a1);
+    void func_02055d44(CActor *a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, u16 a7, u8 a8);
+    void func_020542f0(CActor *a1);
     void func_02054d8c(s32 a1);
     Unk02055da8C *func_02055370(s32 a1);
     void func_02052f98();

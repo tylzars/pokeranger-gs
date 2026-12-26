@@ -52,7 +52,7 @@ void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
                         mUnk_29 = 0;
                     }
                 }
-                mUnk_f4->func_v6((CSkyCapturePokemon *) &mUnk_f8, mUnk_f8.mUnk_124);
+                mUnk_f4->func_v6(&mUnk_f8, mUnk_f8.mUnk_124);
                 mUnk_24 = 0x1e;
             }
             break;

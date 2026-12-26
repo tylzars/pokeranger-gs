@@ -369,7 +369,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
             mUnk_14 = 0x1000;
             func_v5(0x80, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
-            v2->func_v6((CSkyCapturePokemon *) this, 0);
+            v2->func_v6(this, 0);
             mUnk_1f4 = 2;
         case 2: {
             if (func_02054708((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != 0) {
@@ -437,7 +437,7 @@ void CCapturePichuSupport::func_ov003_020db958() {
             mUnk_14 = 0x1800;
             func_v5(0x80, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
-            v2->func_v6((CSkyCapturePokemon *) this, 0);
+            v2->func_v6(this, 0);
             mUnk_1f4 = 2;
         case 2: {
             if (func_02054708((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != 0) {
@@ -484,7 +484,7 @@ void CCapturePichuSupport::func_ov003_020dbab0() {
             mUnk_14 = 0x2000;
             func_v5(0x80, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
-            v2->func_v2((CSkyCapturePokemon *) this, mUnk_124);
+            v2->func_v2(this, mUnk_124);
             mUnk_1f4 = 2;
         case 2: {
             if (func_02054708((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != 0) {
@@ -528,7 +528,7 @@ void CCapturePichuSupport::func_ov003_020dbc04() {
             mUnk_14 = 0x1000;
             func_v5(0x400, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
-            v2->func_v6((CSkyCapturePokemon *) this, 0);
+            v2->func_v6(this, 0);
             mUnk_1f4 = 2;
             break;
         case 2:
