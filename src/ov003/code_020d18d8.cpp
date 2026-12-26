@@ -98,12 +98,11 @@
 
 // non-matching: order
 
-class CCaptureCommandManage *data_ov003_0211e234;
+struct Unkov003_020e45d8 *data_ov003_0211e230;
 CCaptureContext data_ov003_0211e244;
 
-struct Unkov003_020e45d8 *data_ov003_0211e230;
+class CCaptureCommandManage *data_ov003_0211e234;
 
-void *data_ov003_0211e658[1];
 
 u8 data_ov003_0211a89c[48] = {0x60, 1, 0, 1, 0xff, 0xff, 0xff, 0xff, 0x45, 0,    0, 0, 0x6f, 1, 0, 1,
                               7,    0, 0, 0, 0x45, 0,    0,    0,    0xae, 0x1a, 0, 0, 0xff, 0, 0, 0,

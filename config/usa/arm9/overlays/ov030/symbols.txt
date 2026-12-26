@@ -180,14 +180,14 @@ _ZTV18CSignRegisterScene kind:data(any) addr:0x020d5db0
 @4815 kind:data(byte[22]) addr:0x020d5dfc local
 data_ov030_020d5e20 kind:bss addr:0x020d5e20
 @4857 kind:bss addr:0x020d5e24 local
-data_ov030_020d5e30 kind:bss addr:0x020d5e30
+data_ov030_020d5e30 kind:bss(size=0xa0) addr:0x020d5e30
 data_ov030_020d5ed0 kind:bss addr:0x020d5ed0
-@4857 kind:bss addr:0x020d5ed4 local
+@4857 kind:bss(size=0xc) addr:0x020d5ed4 local
 @7034 kind:bss addr:0x020d5ee0 local
-data_ov030_020d5eec kind:bss addr:0x020d5eec
+data_ov030_020d5eec kind:bss(size=0x1b208) addr:0x020d5eec
 @5109 kind:bss addr:0x020f10f4 local
-data_ov030_020f1100 kind:bss addr:0x020f1100
+data_ov030_020f1100 kind:bss(size=0xc90) addr:0x020f1100
 @5109 kind:bss addr:0x020f1d90 local
-data_ov030_020f1d9c kind:bss addr:0x020f1d9c
+data_ov030_020f1d9c kind:bss(size=0x18d0) addr:0x020f1d9c
 @5116 kind:bss addr:0x020f366c local
 data_ov030_020f3678 kind:bss(size=0xc90) addr:0x020f3678

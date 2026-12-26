@@ -59,4 +59,4 @@ data_ov000_020d1b2c kind:data(any) addr:0x020d1b2c
 .p__sinit_ov000_020d0e70 kind:data(word) addr:0x020d1b3c
 .p__sinit_ov000_020d1608 kind:data(word) addr:0x020d1b40
 .p__sinit_ov000_020d1ac8 kind:data(word) addr:0x020d1b44
-DSProt_BSS kind:bss addr:0x020d1b60
+DSProt_BSS kind:bss(size=0x20) addr:0x020d1b60

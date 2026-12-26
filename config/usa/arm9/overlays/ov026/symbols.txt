@@ -514,7 +514,7 @@ _ZTI25CMultiPlayScrollMenuScene kind:data(any) addr:0x020e60c0
 _ZTS25CMultiPlayScrollMenuScene kind:data(any) addr:0x020e60cc
 _ZTV25CMultiPlayScrollMenuScene kind:data(any) addr:0x020e60e8
 _ZTI31CMultiPlayTransmissionMenuScene kind:data(any) addr:0x020e6160
-_ZTS31CMultiPlayTransmissionMenuScene kind:data(any) addr:0x020e616c
+_ZTS31CMultiPlayTransmissionMenuScene kind:data(byte[34]) addr:0x020e616c
 _ZTV31CMultiPlayTransmissionMenuScene kind:data(any) addr:0x020e6190
 _ZTI19CSingleDigitCounter kind:data(any) addr:0x020e6208
 _ZTI14CButtonStamper kind:data(any) addr:0x020e6210
@@ -557,16 +557,16 @@ _ZTV21CMultiPlayPartnerInfo kind:data(any) addr:0x020e653c
 _ZTS21CMultiPlayPartnerInfo kind:data(any) addr:0x020e654c weak
 _ZTI22CMultiPlayLevelUpScene kind:data(any) addr:0x020e6564 weak
 data_ov026_020e6570 kind:data(any) addr:0x020e6570
-_ZTS22CMultiPlayLevelUpScene kind:data(any) addr:0x020e657c weak
+_ZTS22CMultiPlayLevelUpScene kind:data(byte[25]) addr:0x020e657c weak
 _ZTV22CMultiPlayLevelUpScene kind:data(any) addr:0x020e6598
 _ZTI28CMultiPlayDeokisisCheckScene kind:data(any) addr:0x020e6610 weak
-_ZTS28CMultiPlayDeokisisCheckScene kind:data(any) addr:0x020e661c weak
+_ZTS28CMultiPlayDeokisisCheckScene kind:data(byte[31]) addr:0x020e661c weak
 _ZTV28CMultiPlayDeokisisCheckScene kind:data(any) addr:0x020e663c
 _ZTI25CMultiPlayModeSelectScene kind:data(any) addr:0x020e66b4 weak
 _ZTS25CMultiPlayModeSelectScene kind:data(any) addr:0x020e66c0 weak
 _ZTV25CMultiPlayModeSelectScene kind:data(any) addr:0x020e66dc
 _ZTI26CMultiPlayQuestSelectScene kind:data(any) addr:0x020e6754 weak
-_ZTS26CMultiPlayQuestSelectScene kind:data(any) addr:0x020e6760 weak
+_ZTS26CMultiPlayQuestSelectScene kind:data(byte[29]) addr:0x020e6760 weak
 _ZTV26CMultiPlayQuestSelectScene kind:data(any) addr:0x020e6780
 _ZTI32CMultiPlayQuestSelectLeaderScene kind:data(any) addr:0x020e681c weak
 _ZTS32CMultiPlayQuestSelectLeaderScene kind:data(byte[35]) addr:0x020e6828 weak
@@ -607,6 +607,6 @@ _ZTS18CMultiPlaySealInfo kind:data(byte[21]) addr:0x020e6c98 weak
 _ZTI20CMultiPlayTradeScene kind:data(any) addr:0x020e6cb0 weak
 _ZTS20CMultiPlayTradeScene kind:data(byte[23]) addr:0x020e6cbc weak
 _ZTV20CMultiPlayTradeScene kind:data(any) addr:0x020e6cd4
-data_ov026_020e6d60 kind:bss addr:0x020e6d60
+data_ov026_020e6d60 kind:bss(size=0x4) addr:0x020e6d60
 @5532 kind:bss addr:0x020e6d64 local
-data_ov026_020e6d70 kind:bss addr:0x020e6d70
+data_ov026_020e6d70 kind:bss(size=0x1c) addr:0x020e6d70

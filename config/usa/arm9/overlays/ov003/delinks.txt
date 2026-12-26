@@ -106,7 +106,7 @@ src/ov003/code_020dcb38.cpp:
 src/ov003/code_020dcb58.cpp:
     .text       start:0x020dcb58 end:0x020e2ec4
     .rodata     start:0x02119628 end:0x02119654
-    .data       start:0x0211b21c end:0x0211b458
+    .data       start:0x0211b188 end:0x0211b458
 
 src/ov003/code_020e2ec4.cpp:
     .text       start:0x020e2ec4 end:0x020e34f8
@@ -138,7 +138,8 @@ src/ov003/code_020e69f0.cpp:
     .init       start:0x02119ba8 end:0x02119bf8
     .ctor       start:0x0211a6cc end:0x0211a6d0
     .rodata     start:0x0211966c end:0x021196a4
-    .data       start:0x0211b510 end:0x0211b544
+    .data       start:0x0211b4e0 end:0x0211b560
+    .bss        start:0x0211e57c end:0x0211e658
 
 // provisional: file name and boundaries
 src/ov003/code_020e70bc.cpp:
@@ -484,7 +485,7 @@ src/ov003/code_021082c8.cpp:
     .init       start:0x0211a4bc end:0x0211a4e8
     .ctor       start:0x0211a738 end:0x0211a73c
     .data       start:0x0211d058 end:0x0211d098
-    .bss        start:0x021258d0 end:0x021260e0
+    .bss        start:0x021258d0 end:0x02126258
 
 // provisional: file name and boundaries
 src/ov003/code_02108580.cpp:

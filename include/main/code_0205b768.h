@@ -11,7 +11,6 @@ struct Unk0205ba6cX;
 struct Unk0205cde0;
 class Unk020bd32c;
 struct Unk0209c50c;
-struct Unk020bd320;
 struct Unk020bd320A;
 struct Unk020bd320B;
 
@@ -157,25 +156,10 @@ struct Unk020bd320A {
     /* 5d64 */ u8 pad_5d64[0x2dbc];
 };
 
-struct Unk020bd320 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ struct Unk0205cde0 *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
 extern const struct Unk0209c50c data_0209c50c;
 extern const s8 data_0209c524[0xc];
 extern const s8 data_0209c530[0xc];
 extern s8 *data_020a8890[2];
-extern struct Unk020bd320 data_020bd320;
-
-static inline struct Unk020bd320A *func_0205bd10_inline(void) {
-    return (struct Unk020bd320A *) ((s32) data_020bd320.mUnk_0c + (data_020bd320.mUnk_10 << 2));
-}
-
-static inline struct Unk020bd320A *func_0205bd10_inline2(void) {
-    return (struct Unk020bd320A *) ((data_020bd320.mUnk_10 << 2) + (s32) data_020bd320.mUnk_0c);
-}
 
 static inline u8 func_0206149c_inline(struct Unk020bd320A *a) {
     return a->mUnk_00_0;

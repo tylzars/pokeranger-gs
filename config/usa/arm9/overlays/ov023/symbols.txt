@@ -361,11 +361,11 @@ _ZTI19CWaterGameOverState kind:data(any) addr:0x020d8ed8 weak
 _ZTS19CWaterGameOverState kind:data(any) addr:0x020d8ee4 weak
 _ZTV19CWaterGameOverState kind:data(any) addr:0x020d8efc
 _ZTI23CWaterEnemyObjectManage kind:data(any) addr:0x020d8f18 weak
-_ZTS23CWaterEnemyObjectManage kind:data(any) addr:0x020d8f24 weak
+_ZTS23CWaterEnemyObjectManage kind:data(byte[26]) addr:0x020d8f24 weak
 _ZTV23CWaterEnemyObjectManage kind:data(any) addr:0x020d8f40
 _ZTI11CWaterActor kind:data(any) addr:0x020d8f6c weak
 _ZTI17CWaterEnemyObject kind:data(any) addr:0x020d8f78 weak
-_ZTS11CWaterActor kind:data(any) addr:0x020d8f84 weak
+_ZTS11CWaterActor kind:data(byte[14]) addr:0x020d8f84 weak
 _ZTS17CWaterEnemyObject kind:data(any) addr:0x020d8f94 weak
 _ZTV17CWaterEnemyObject kind:data(any) addr:0x020d8fa8
 _ZTI22CWaterShotObjectManage kind:data(any) addr:0x020d9008 weak
@@ -415,16 +415,16 @@ data_ov023_020daaa8 kind:bss addr:0x020daaa8
 data_ov023_020dac84 kind:bss addr:0x020dac84
 data_ov023_020dace8 kind:bss addr:0x020dace8
 data_ov023_020daf3c kind:bss addr:0x020daf3c
-data_ov023_020daf94 kind:bss addr:0x020daf94
+data_ov023_020daf94 kind:bss(size=0x38) addr:0x020daf94
 data_ov023_020dafcc kind:bss addr:0x020dafcc
-@2332 kind:bss addr:0x020dafd0 local
+@2332 kind:bss(size=0xc) addr:0x020dafd0 local
 @6949 kind:bss addr:0x020dafdc local
-data_ov023_020dafe8 kind:bss addr:0x020dafe8
+data_ov023_020dafe8 kind:bss(size=0x27c) addr:0x020dafe8
 @7002 kind:bss addr:0x020db264 local
-data_ov023_020db270 kind:bss addr:0x020db270
+data_ov023_020db270 kind:bss(size=0x58) addr:0x020db270
 @7152 kind:bss addr:0x020db2c8 local
-data_ov023_020db2d4 kind:bss addr:0x020db2d4
+data_ov023_020db2d4 kind:bss(size=0x18) addr:0x020db2d4
 @3686 kind:bss addr:0x020db2ec local
-data_ov023_020db2f8 kind:bss addr:0x020db2f8
-@7507 kind:bss addr:0x020db474 local
-data_ov023_020db480 kind:bss addr:0x020db480
+data_ov023_020db2f8 kind:bss(size=0x17c) addr:0x020db2f8
+@7332 kind:bss addr:0x020db474 local
+data_ov023_020db480 kind:bss(size=0x1c) addr:0x020db480

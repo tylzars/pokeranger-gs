@@ -802,21 +802,21 @@ data_ov027_020eac38 kind:data(any) addr:0x020eac38
 @3887 kind:data(byte[17]) addr:0x020eac44 local
 @3888 kind:data(byte[25]) addr:0x020eac58 local
 @3905 kind:data(byte[1]) addr:0x020eac74 local
-data_ov027_020eac80 kind:bss addr:0x020eac80
-data_ov027_020eac8c kind:bss addr:0x020eac8c
-data_ov027_020eac90 kind:bss addr:0x020eac90
-data_ov027_020eac94 kind:bss addr:0x020eac94
-data_ov027_020eaca0 kind:bss addr:0x020eaca0
-data_ov027_020eaca4 kind:bss addr:0x020eaca4
-data_ov027_020eaca8 kind:bss addr:0x020eaca8
-data_ov027_020eacb0 kind:bss addr:0x020eacb0
+data_ov027_020eac80 kind:bss(size=0xc) addr:0x020eac80
+data_ov027_020eac8c kind:bss(size=0x4) addr:0x020eac8c
+data_ov027_020eac90 kind:bss(size=0x4) addr:0x020eac90
+data_ov027_020eac94 kind:bss(size=0xc) addr:0x020eac94
+data_ov027_020eaca0 kind:bss(size=0x4) addr:0x020eaca0
+data_ov027_020eaca4 kind:bss(size=0x4) addr:0x020eaca4
+data_ov027_020eaca8 kind:bss(size=0x8) addr:0x020eaca8
+data_ov027_020eacb0 kind:bss(size=0x4) addr:0x020eacb0
 data_ov027_020eacb4 kind:bss addr:0x020eacb4
-data_ov027_020eacbc kind:bss addr:0x020eacbc
-data_ov027_020eacc4 kind:bss addr:0x020eacc4
+data_ov027_020eacbc kind:bss(size=0x8) addr:0x020eacbc
+data_ov027_020eacc4 kind:bss(size=0x4) addr:0x020eacc4
 data_ov027_020eacc8 kind:bss addr:0x020eacc8
-gWirelessLink kind:bss addr:0x020eacdc
-data_ov027_020eadc8 kind:bss addr:0x020eadc8
+gWirelessLink kind:bss(size=0xec) addr:0x020eacdc
+data_ov027_020eadc8 kind:bss(size=0x4) addr:0x020eadc8
 data_ov027_020eadcc kind:bss addr:0x020eadcc
-data_ov027_020eadd0 kind:bss addr:0x020eadd0
-data_ov027_020eadd4 kind:bss addr:0x020eadd4
-gMissionDownloadFlags kind:bss addr:0x020eadd8
+data_ov027_020eadd0 kind:bss(size=0x4) addr:0x020eadd0
+data_ov027_020eadd4 kind:bss(size=0x4) addr:0x020eadd4
+gMissionDownloadFlags kind:bss(size=0xc) addr:0x020eadd8

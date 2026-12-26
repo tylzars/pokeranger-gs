@@ -394,6 +394,7 @@ src/ov004/essid_packet_steps.c:
 // provisional: file name and boundaries
 src/ov004/essid_wifi_session.c:
     .text       start:0x02278da4 end:0x02279384
+    .data       start:0x022b1830 end:0x022b1860
 
 // provisional: file name and boundaries
 src/ov004/code_02279384.cpp:
@@ -683,6 +684,7 @@ src/ov004/ap_screen.cpp:
 // provisional: file name and boundaries
 src/ov004/code_0228d8e4.cpp:
     .text       start:0x0228d8e4 end:0x0228e09c
+    .bss        start:0x022f1a54 end:0x022f1a5c
 
 // provisional: file name and boundaries
 src/ov004/connect.cpp:
@@ -804,6 +806,7 @@ src/ov004/multiboot_parent_download.cpp:
 // provisional: file name and boundaries
 src/ov004/code_022939c8.cpp:
     .text       start:0x022939c8 end:0x02294b68
+    .bss        start:0x022f1aa4 end:0x022f1aac
 
 // provisional: file name and boundaries
 src/ov004/child_wait_session.c:
@@ -951,10 +954,12 @@ src/ov004/code_0229c288.cpp:
 // provisional: file name and boundaries
 src/ov004/code_0229c4e8.cpp:
     .text       start:0x0229c4e8 end:0x0229c698
+    .bss        start:0x022f2a20 end:0x022f2a5c
 
 // provisional: file name and boundaries
 src/ov004/code_0229c698.cpp:
     .text       start:0x0229c698 end:0x0229d610
+    .bss        start:0x022f2a5c end:0x022f2b5c
 
 // provisional: file name and boundaries
 src/ov004/code_0229d610.cpp:
@@ -1032,6 +1037,7 @@ libs/NitroWiFi/src/code_0229e180.c:
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229e1f4.c:
     .text       start:0x0229e1f4 end:0x0229e3a4
+    .data       start:0x022b2ff4 end:0x022b2ff8
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229e3a4.c:
@@ -1132,6 +1138,7 @@ libs/NitroWiFi/src/code_0229fca0.c:
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229fcb8.c:
     .text       start:0x0229fcb8 end:0x0229fdc4
+    .data       start:0x022b2ff8 end:0x022b3028
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229fdc4.c:
@@ -1282,7 +1289,7 @@ libs/CPS/src/https_session_upkeep.c:
 // provisional: file name and boundaries
 libs/CPS/src/code_022a81d8.c:
     .text       start:0x022a81d8 end:0x022a87d0
-    .data       start:0x022b3114 end:0x022b3154
+    .data       start:0x022b30d4 end:0x022b3254
 
 // provisional: file name and boundaries
 libs/CPS/src/code_022a87d0.c:
