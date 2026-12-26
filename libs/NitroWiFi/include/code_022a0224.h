@@ -6,7 +6,6 @@
 #include "types.h"
 
 struct Unk022a0224Z;
-struct Unkov004_0229a0acB;
 
 #ifdef __cplusplus
 extern "C" {
