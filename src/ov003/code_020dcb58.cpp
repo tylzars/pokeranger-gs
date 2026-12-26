@@ -1,3 +1,4 @@
+#include "ov003/code_020e9ebc.h"
 #include "unk_plain_types.h"
 #include "ov003/code_020dca10.h"
 #include "ov003/code_020dd640.h"
@@ -1637,11 +1638,11 @@ struct Unkov003_020dfe24V {
     /* 0 */ u16 mUnk_00_12 : 4;
 };
 
-static inline struct Unkov003_020e3610B *func_ov003_020dfe24_get(struct Unkov003_020ead48 *p, s32 i) {
+static inline struct Unkov003_020ea56cV *func_ov003_020dfe24_get(struct Unkov003_020ead48 *p, s32 i) {
     if (i >= p->mUnk_ed5) {
         return 0;
     }
-    return &p->mUnk_ec8[i * 5];
+    return &p->mUnk_ec8[i];
 }
 
 s32 CCapturePlayer::func_v13(s32 a1, s32 a2) {
@@ -1706,7 +1707,7 @@ struct Unkov003_020e00f8Z {
 };
 
 s32 func_ov003_020e00f8(CCapturePlayer *a0, s32 a1) {
-    struct Unkov003_020e3610B *v13;
+    struct Unkov003_020ea56cV *v13;
     void *v2;
     s32 v12;
     s32 v11;
@@ -1791,7 +1792,7 @@ s32 func_ov003_020e00f8(CCapturePlayer *a0, s32 a1) {
         v10 = a0->mUnk_33ac;
         v11 = a0->mUnk_1e;
         v12 = v10->mUnk_ed5;
-        v13 = v11 >= v12 ? 0 : &v10->mUnk_ec8[v11 + (v11 << 2)];
+        v13 = v11 >= v12 ? 0 : &v10->mUnk_ec8[v11];
         a0->mUnk_20[a0->mUnk_1e].mUnk_0a =
             ((struct Unk02042074 *) data_020b7ca4.func_02042074(v13->mUnk_02))->mUnk_06;
         a0->mUnk_1e = a0->mUnk_1e + 1;
