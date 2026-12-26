@@ -339,8 +339,8 @@ data_ov023_020d8bfc kind:data(any) addr:0x020d8bfc
 _ZTI13CWaterContext kind:data(any) addr:0x020d8c0c weak
 _ZTV13CWaterContext kind:data(any) addr:0x020d8c14
 _ZTS13CWaterContext kind:data(any) addr:0x020d8c24 weak
-@5982 kind:data(any) addr:0x020d8c34 local
-@5987 kind:data(any) addr:0x020d8c3c local
+@5773 kind:data(any) addr:0x020d8c34 local
+@5778 kind:data(any) addr:0x020d8c3c local
 _ZTI17CWaterColorFilter kind:data(any) addr:0x020d8c48 weak
 _ZTS17CWaterColorFilter kind:data(any) addr:0x020d8c54 weak
 _ZTV17CWaterColorFilter kind:data(any) addr:0x020d8c68
