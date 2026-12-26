@@ -5344,9 +5344,9 @@ _ZTS28CMapPlacementDataLayerObject kind:data(any) addr:0x020a48c8 weak
 _ZTS28CMapPlacementDataLayerShadow kind:data(any) addr:0x020a48e8 weak
 _ZTS32CMapPlacementDataLayerStartPoint kind:data(any) addr:0x020a4908 weak
 _ZTS35CMapPlacementDataLayerWallAttribute kind:data(any) addr:0x020a492c weak
-@3427 kind:data(any) addr:0x020a4954 local
-@3428 kind:data(any) addr:0x020a4958 local
-@3429 kind:data(any) addr:0x020a495c local
+@3521 kind:data(any) addr:0x020a4954 local
+@3522 kind:data(any) addr:0x020a4958 local
+@3523 kind:data(any) addr:0x020a495c local
 _ZTI25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a4960 weak
 _ZTS25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a496c weak
 _ZTV25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a4988
