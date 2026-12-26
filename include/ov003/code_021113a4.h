@@ -275,7 +275,7 @@ public:
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ UnkStruct_02112d98 *mUnk_0c;
+    /* 0c */ CUpperScreenBase *mUnk_0c;
     /* 10 */ s32 mUnk_10;
 };
 
@@ -306,7 +306,7 @@ public:
     /* 2a4 */ CSkyShadow mUnk_2a4;
 };
 
-class CSkyUpperFreeMap : public UnkStruct_02112d98 {
+class CSkyUpperFreeMap : public CUpperScreenBase {
 public:
     CSkyUpperFreeMap();
     s32 func_ov003_02113ce4();

@@ -181,27 +181,27 @@ _ZN13CCaptureUpper7func_v9Ev kind:function(arm,size=0x18) addr:0x020d59b0
 _ZN13CCaptureUpper7func_v3Ev kind:function(arm,size=0x8) addr:0x020d59c8
 _ZN13CCaptureUpper7func_v4Ev kind:function(arm,size=0x14) addr:0x020d59d0
 _ZN13CCaptureUpper19func_ov003_020d59e4Ev kind:function(arm,size=0x54) addr:0x020d59e4
-_ZN18UnkStruct_02112d987func_v6Ev kind:function(arm,size=0x4) addr:0x020d5a38
-_ZN18UnkStruct_02112d98D0Ev kind:function(arm,size=0x14) addr:0x020d5a3c
+_ZN16CUpperScreenBase7func_v6Ev kind:function(arm,size=0x4) addr:0x020d5a38
+_ZN16CUpperScreenBaseD0Ev kind:function(arm,size=0x14) addr:0x020d5a3c
 _ZN13CCaptureUpper19func_ov003_020d5a50Ei kind:function(arm,size=0xec) addr:0x020d5a50
 _ZN13CCaptureUpper7func_v5Ev kind:function(arm,size=0x38) addr:0x020d5b3c
-_ZN18UnkStruct_02112d987func_v7Ev kind:function(arm,size=0x8) addr:0x020d5b74
+_ZN16CUpperScreenBase7func_v7Ev kind:function(arm,size=0x8) addr:0x020d5b74
 _ZN13CCaptureUpper7func_v6Ev kind:function(arm,size=0x28) addr:0x020d5b7c
-_ZN18UnkStruct_02112d987func_v8Ev kind:function(arm,size=0x4) addr:0x020d5ba4
+_ZN16CUpperScreenBase7func_v8Ev kind:function(arm,size=0x4) addr:0x020d5ba4
 _ZN13CCaptureUpper7func_v7Ev kind:function(arm,size=0x28) addr:0x020d5ba8
-_ZN18UnkStruct_02112d987func_v9Ev kind:function(arm,size=0x4) addr:0x020d5bd0
+_ZN16CUpperScreenBase7func_v9Ev kind:function(arm,size=0x4) addr:0x020d5bd0
 _ZN13CCaptureUpper7func_v8Ev kind:function(arm,size=0x28) addr:0x020d5bd4
-_ZN18UnkStruct_02112d988func_v10Ev kind:function(arm,size=0x4) addr:0x020d5bfc
+_ZN16CUpperScreenBase8func_v10Ev kind:function(arm,size=0x4) addr:0x020d5bfc
 _ZN13CCaptureUpper19func_ov003_020d5c00Ei kind:function(arm,size=0x54) addr:0x020d5c00
 _ZN13CCaptureUpper19func_ov003_020d5c54Ei kind:function(arm,size=0x4c) addr:0x020d5c54
 _ZN13CCaptureUpper19func_ov003_020d5ca0Ev kind:function(arm,size=0x180) addr:0x020d5ca0
-_ZN18UnkStruct_02112d988func_v12Ev kind:function(arm,size=0x4) addr:0x020d5e20
-_ZN18UnkStruct_02112d987func_v3Ev kind:function(arm,size=0x4) addr:0x020d5e24
-_ZN18UnkStruct_02112d987func_v4Ev kind:function(arm,size=0x4) addr:0x020d5e28
-_ZN18UnkStruct_02112d987func_v5Ev kind:function(arm,size=0x8) addr:0x020d5e2c
-_ZN18UnkStruct_02112d988func_v13Ev kind:function(arm,size=0x8) addr:0x020d5e34
-_ZN18UnkStruct_02112d987func_v2Ev kind:function(arm,size=0x4) addr:0x020d5e3c
-_ZN18UnkStruct_02112d988func_v11Ev kind:function(arm,size=0x4) addr:0x020d5e40
+_ZN16CUpperScreenBase8func_v12Ev kind:function(arm,size=0x4) addr:0x020d5e20
+_ZN16CUpperScreenBase7func_v3Ev kind:function(arm,size=0x4) addr:0x020d5e24
+_ZN16CUpperScreenBase7func_v4Ev kind:function(arm,size=0x4) addr:0x020d5e28
+_ZN16CUpperScreenBase7func_v5Ev kind:function(arm,size=0x8) addr:0x020d5e2c
+_ZN16CUpperScreenBase8func_v13Ev kind:function(arm,size=0x8) addr:0x020d5e34
+_ZN16CUpperScreenBase7func_v2Ev kind:function(arm,size=0x4) addr:0x020d5e3c
+_ZN16CUpperScreenBase8func_v11Ev kind:function(arm,size=0x4) addr:0x020d5e40
 _ZN24CCaptureUpperClearScreenD0Ev kind:function(arm,size=0x14) addr:0x020d5e44
 _ZN24CCaptureUpperClearScreen8func_v10Ev kind:function(arm,size=0x4) addr:0x020d5e58
 _ZN24CCaptureUpperClearScreen7func_v9Ev kind:function(arm,size=0x4) addr:0x020d5e5c
@@ -213,7 +213,7 @@ _ZN24CCaptureUpperClearScreen7func_v4Ev kind:function(arm,size=0x4) addr:0x020d5
 _ZN24CCaptureUpperClearScreen7func_v3Ev kind:function(arm,size=0x4) addr:0x020d5e7c
 _ZN24CCaptureUpperClearScreen7func_v2Ev kind:function(arm,size=0x4) addr:0x020d5e80
 _ZN24CCaptureUpperClearScreenD1Ev kind:function(arm,size=0x4) addr:0x020d5e84
-_ZN18UnkStruct_02112d98D1Ev kind:function(arm,size=0x4) addr:0x020d5e88
+_ZN16CUpperScreenBaseD1Ev kind:function(arm,size=0x4) addr:0x020d5e88
 _Z19func_ov003_020d5e8cPtiii kind:function(arm,size=0x2c) addr:0x020d5e8c
 _ZN25CCaptureUpperNormalScreenC1Ev kind:function(arm,size=0x50) addr:0x020d5eb8
 _ZN25CCaptureUpperNormalScreenD1Ev kind:function(arm,size=0x30) addr:0x020d5f08
@@ -2124,7 +2124,7 @@ _ZTS16CCaptureParticle kind:data(any) addr:0x0211ab78 weak
 _ZTV16CCaptureParticle kind:data(any) addr:0x0211ab8c
 data_ov003_0211ab94 kind:data(any) addr:0x0211ab94
 data_ov003_0211abac kind:data(any) addr:0x0211abac
-_ZTI18UnkStruct_02112d98 kind:data(any) addr:0x0211ac28
+_ZTI16CUpperScreenBase kind:data(any) addr:0x0211ac28
 _ZTI13CCaptureUpper kind:data(any) addr:0x0211ac30
 _ZTI24CCaptureUpperClearScreen kind:data(any) addr:0x0211ac38
 _ZTS13CCaptureUpper kind:data(any) addr:0x0211ac44
@@ -2132,7 +2132,7 @@ data_ov003_0211ac54 kind:data(any) addr:0x0211ac54
 _ZTS24CCaptureUpperClearScreen kind:data(any) addr:0x0211ac68 weak
 _ZTV13CCaptureUpper kind:data(any) addr:0x0211ac84
 data_ov003_0211ac8c kind:data(any) addr:0x0211ac8c
-_ZTV18UnkStruct_02112d98 kind:data(any) addr:0x0211acb4 weak
+_ZTV16CUpperScreenBase kind:data(any) addr:0x0211acb4 weak
 data_ov003_0211acbc kind:data(any) addr:0x0211acbc
 _ZTV24CCaptureUpperClearScreen kind:data(any) addr:0x0211acf4 weak
 _ZTI25CCaptureUpperNormalScreen kind:data(any) addr:0x0211ad34 weak
@@ -2555,7 +2555,7 @@ data_ov003_0211e46c kind:bss addr:0x0211e46c
 data_ov003_0211e4a4 kind:bss addr:0x0211e4a4
 data_ov003_0211e4dc kind:bss addr:0x0211e4dc
 data_ov003_0211e514 kind:bss addr:0x0211e514
-@5777 kind:bss addr:0x0211e518 local
+@5795 kind:bss addr:0x0211e518 local
 data_ov003_0211e524 kind:bss addr:0x0211e524
 data_ov003_0211e538 kind:bss addr:0x0211e538
 @6904 kind:bss addr:0x0211e540 local

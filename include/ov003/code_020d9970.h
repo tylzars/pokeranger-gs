@@ -41,7 +41,7 @@ public:
     s32 func_ov003_020d9cf8();
 };
 
-class CCaptureUpperPartyScreen : public UnkStruct_02112d98 {
+class CCaptureUpperPartyScreen : public CUpperScreenBase {
 public:
     CCaptureUpperPartyScreen();
     virtual ~CCaptureUpperPartyScreen();
