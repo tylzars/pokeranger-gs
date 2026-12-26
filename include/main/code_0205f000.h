@@ -198,7 +198,7 @@ public:
     void func_02042030();
     void func_02042034();
     void func_02042040();
-    void *func_02042074(s32 a1);
+    struct Unk02042074 *func_02042074(s32 a1);
     struct Unk02042074 *func_02042080(s32 a1, s32 a2);
 
     /* 00 */ CCsv2BinData mUnk_00;

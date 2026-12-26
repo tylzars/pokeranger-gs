@@ -133,7 +133,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 func_02043c74(7, 0);
                 break;
             }
-            func_0204b478((s32) v4);
+            func_0204b478(v4);
             struct Unk020b8838 *e = &data_020b874c.mUnk_ec[v3];
             e->mUnk_04 &= 0xffffffffffffull;
             data_020b874c.mUnk_c4.mUnk_00 = 0;

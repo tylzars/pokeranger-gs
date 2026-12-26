@@ -14,8 +14,8 @@ void UnkStruct_020b7ca4::func_02042040() {
     data_020aa2d4->func_v0(&mUnk_00, 0x1abf, 0, 0);
 }
 
-void *UnkStruct_020b7ca4::func_02042074(s32 a1) {
-    return mUnk_00.func_02022754(a1);
+struct Unk02042074 *UnkStruct_020b7ca4::func_02042074(s32 a1) {
+    return (struct Unk02042074 *) mUnk_00.func_02022754(a1);
 }
 
 struct Unk02042074 *UnkStruct_020b7ca4::func_02042080(s32 a1, s32 a2) {
@@ -27,7 +27,7 @@ struct Unk02042074 *UnkStruct_020b7ca4::func_02042080(s32 a1, s32 a2) {
     v1 = 0;
     if (mUnk_00.func_0202272c() > 0) {
         do {
-            v2 = (struct Unk02042074 *) func_02042074(v1);
+            v2 = func_02042074(v1);
             v3 = v2->mUnk_06;
             if (a1 == v3) {
                 v4 = v2->mUnk_07;

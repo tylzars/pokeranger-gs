@@ -458,7 +458,7 @@ void CCommuScene::func_02045d2c(s32 a1) {
     s32 v9;
     s32 v10;
     s32 v11;
-    u8 *pD = (u8 *) &data_020b61b0;
+    UnkStruct_020b61b0 *pD = &data_020b61b0;
 
     if (mUnk_894 != 0) {
         data_020b874c.mUnk_04 = 0;
@@ -474,10 +474,10 @@ void CCommuScene::func_02045d2c(s32 a1) {
         return;
     }
     func_02022694();
-    if (((UnkStruct_020b61b0 *) pD)->func_02022664(0) != 0) {
+    if (pD->func_02022664(0) != 0) {
         return;
     }
-    if (((UnkStruct_020b61b0 *) pD)->func_02022664(1) != 0) {
+    if (pD->func_02022664(1) != 0) {
         return;
     }
     data_020b874c.mUnk_116f = 0xa;

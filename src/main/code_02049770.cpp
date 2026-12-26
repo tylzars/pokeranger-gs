@@ -1473,6 +1473,6 @@ void func_0204b450(void) {
     DC_FlushRange(data_020bba80, 0x1c0);
 }
 
-void func_0204b478(s32 a0) {
-    ((UnkStruct_0204b7b4 *) a0)->func_0204b7ec();
+void func_0204b478(UnkStruct_0204b7b4 *a0) {
+    a0->func_0204b7ec();
 }

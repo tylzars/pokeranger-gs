@@ -68,4 +68,4 @@ public:
     /* 48 */ s32 mUnk_48;
 };
 
-void func_020221a8(void *a0);
+void func_020221a8(class CFaderBase *a0);

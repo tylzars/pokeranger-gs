@@ -549,8 +549,8 @@ CFaderBase::CFaderBase() {
 
 CFaderBase::~CFaderBase() {}
 
-void func_020221a8(void *a0) {
-    ((CFaderBase *) a0)->func_020221b4();
+void func_020221a8(CFaderBase *a0) {
+    a0->func_020221b4();
 }
 
 void CFaderBase::func_020221b4() {

@@ -132,9 +132,9 @@ s32 func_02057a70(void) {
     return v1 >= 0x12c;
 }
 
-void func_02057a94(s32 a0) {
+void func_02057a94(CPlayerGauge *a0) {
     if (a0 != 0) {
-        data_020bd31c = (CPlayerGauge *) a0;
+        data_020bd31c = a0;
         return;
     }
     data_020bd31c = new CPlayerGauge();

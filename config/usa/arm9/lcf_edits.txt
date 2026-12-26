@@ -856,7 +856,7 @@ alias func_0202210c _ZN18UnkStruct_020b617c13func_0202210cEv 0
 alias func_0202213c _ZN18UnkStruct_020b617c13func_0202213cEi 0
 alias func_0202214c _ZN18UnkStruct_020b617c13func_0202214cEi 0
 alias func_0202215c _ZN18UnkStruct_020b617c13func_0202215cEv 0
-alias func_020221a8 _Z13func_020221a8Pv 0
+alias func_020221a8 _Z13func_020221a8P10CFaderBase 0
 alias func_020221b4 _ZN10CFaderBase13func_020221b4Ev 0
 alias func_020221d0 _ZN10CFaderBase13func_020221d0Ei 0
 alias func_02022234 _ZN10CFaderBase13func_02022234Ev 0
@@ -1136,7 +1136,7 @@ alias func_0204b41c _Z13func_0204b41cv 0
 alias func_0204b42c _Z13func_0204b42ch 0
 alias func_0204b440 _Z13func_0204b440PFizE 0
 alias func_0204b450 _Z13func_0204b450v 0
-alias func_0204b478 _Z13func_0204b478i 0
+alias func_0204b478 _Z13func_0204b478P18UnkStruct_0204b7b4 0
 alias func_0204b484 _ZN18UnkStruct_0204b7b413func_0204b484Eiii 0
 alias func_0204b68c _ZN18UnkStruct_0204b7b4D1Ev 0
 alias func_0204b698 _ZN18UnkStruct_0204b7b413func_0204b698Eii 0
@@ -1266,7 +1266,7 @@ alias func_02057a20 _Z13func_02057a20i 0
 alias func_02057a3c _Z13func_02057a3ci 0
 alias func_02057a58 _Z13func_02057a58v 0
 alias func_02057a70 _Z13func_02057a70v 0
-alias func_02057a94 _Z13func_02057a94i 0
+alias func_02057a94 _Z13func_02057a94P12CPlayerGauge 0
 alias func_02057ad0 _Z13func_02057ad0v 0
 alias func_02057ea0 _ZN18UnkStruct_0205aec4D1Ev 0
 alias func_020586c8 _ZN12CPlayerGauge13func_020586c8Ev 0
@@ -4877,7 +4877,7 @@ alias _Z13func_0205646cz _ZN13CPokemonSkill13func_0205646cEi 0
 alias _Z13func_0205651cz _ZN13CPokemonSkill13func_0205651cEi 0
 alias _Z13func_020565c4z _Z13func_020565c4iP23CCaptureActorDataManage 0
 alias _Z13func_02056fa4z _ZN24CActorEffectPokemonSkill13func_02056fa4EP12Unk02056f20B 0
-alias _Z13func_02057a94z _Z13func_02057a94i 0
+alias _Z13func_02057a94z _Z13func_02057a94P12CPlayerGauge 0
 alias _Z13func_02057ad0z _Z13func_02057ad0v 0
 alias _Z13func_02057b0cz _ZN12CPlayerGaugeC2Ev 0
 alias _Z13func_02057ea0i _ZN18UnkStruct_0205aec4D1Ev 0

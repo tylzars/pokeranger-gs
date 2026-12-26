@@ -42,7 +42,7 @@ s32 func_02041f84(s32 a0, s32 a1) {
     v5 = 0;
     if (data_020b7ca4.mUnk_00.func_0202272c() > 0) {
         do {
-            v6 = (struct Unk02042074 *) data_020b7ca4.func_02042074(v5);
+            v6 = data_020b7ca4.func_02042074(v5);
             v7 = v6->mUnk_06;
             if (v3 == v7) {
                 v8 = v6->mUnk_07;
