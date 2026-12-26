@@ -173,7 +173,7 @@ void CSignMemoListState::func_v0(struct Unkov030_020d05e0 *a1) {
         mUnk_1b200 = 0;
     }
     func_ov030_020d1564();
-    func_ov030_020d1864((struct Unkov030_020d1864 *) this);
+    func_ov030_020d1864();
     func_ov030_020d1ad0();
     func_ov030_020d1ecc((struct Unkov030_020d1ecc *) this, mUnk_1b1fc << 2);
     func_ov030_020d4fa0((struct Unkov030_020d4fa0Z *) &mUnk_10);
@@ -415,39 +415,28 @@ void CSignMemoListState::func_ov030_020d1840(Unk0200a910 *a1) {
     a1->func_0200a900();
 }
 
-struct Unkov030_020d1864 {
-    /* 00000 */ u8 pad_00[0x1acc0];
-    /* 1acc0 */ struct Unkov030_020d1864D *mUnk_1acc0;
-    /* 1acc4 */ u8 pad_1acc4[0x48];
-    /* 1ad0c */ struct Unkov030_020d1864E *mUnk_1ad0c;
-};
-
-struct Unkov030_020d1864D;
-
-struct Unkov030_020d1864E;
-
-void func_ov030_020d1864(Unkov030_020d1864 *a0) {
-    struct Unkov030_020d1864D **v1;
-    struct Unkov030_020d1864E **v2;
+void CSignMemoListState::func_ov030_020d1864() {
+    CBGText *v1;
+    CBGText *v2;
     s32 v3;
-    struct Unkov030_020d1864E **v4;
+    CBGText *v4;
 
     func_ov030_020d08a8((Unkov030_020d05e0 *) (*(Unkov030_020d1564Y *) &data_ov030_020d5e20).mUnk_00, 0x1000104);
     func_02008e30((Unk02008e30 *) &data_020aa714, 0, 0, 0xe, 0x1000117);
     func_02008e30((Unk02008e30 *) &data_020aa714, 0, 0, 0xf, 0x1000116);
-    ((CBGText *) &a0->mUnk_1acc0)->func_02006544(2, 4, 3);
-    v1 = &a0->mUnk_1acc0;
-    ((UnkVirtuals *) v1)->func_v2(1);
-    ((CBGText *) &a0->mUnk_1acc0)->func_02006818(0, 0x20, 4, 0, 0x16, 0x100, -1, 0, 0xe, 0x1000115, 0);
-    ((CBGText *) &a0->mUnk_1ad0c)->func_02006544(2, 5, 3);
-    v2 = &a0->mUnk_1ad0c;
-    ((UnkVirtuals *) v2)->func_v2(3);
-    ((CBGText *) &a0->mUnk_1ad0c)->func_02006818(0, 0xa, 3, 0xb, 0x14, 1, -1, 0, 0xe, 0x1000115, 0);
-    ((CBGText *) &a0->mUnk_1ad0c)->func_02006818(1, 0xd, 3, 1, 1, 0x1f, -1, 0, 0xe, 0x1000115, 0);
+    mUnk_1acc0.func_02006544(2, 4, 3);
+    v1 = &mUnk_1acc0;
+    v1->func_v2(1);
+    mUnk_1acc0.func_02006818(0, 0x20, 4, 0, 0x16, 0x100, -1, 0, 0xe, 0x1000115, 0);
+    mUnk_1ad0c.func_02006544(2, 5, 3);
+    v2 = &mUnk_1ad0c;
+    v2->func_v2(3);
+    mUnk_1ad0c.func_02006818(0, 0xa, 3, 0xb, 0x14, 1, -1, 0, 0xe, 0x1000115, 0);
+    mUnk_1ad0c.func_02006818(1, 0xd, 3, 1, 1, 0x1f, -1, 0, 0xe, 0x1000115, 0);
     v3 = (s32) data_020aa770.func_0200918c(0x1000104, 0x25);
-    v4 = &a0->mUnk_1ad0c;
-    ((UnkVirtuals *) v4)->func_v3(1, 0x33, 7, 3, v3, 1);
-    ((CBGText *) &a0->mUnk_1ad0c)->func_02006818(2, 0xb, 3, 0xf, 2, 0x46, -1, 0, 0xe, 0x1000115, 0);
+    v4 = &mUnk_1ad0c;
+    v4->func_v3(1, 0x33, 7, 3, (const void *) v3, 1);
+    mUnk_1ad0c.func_02006818(2, 0xb, 3, 0xf, 2, 0x46, -1, 0, 0xe, 0x1000115, 0);
     *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | 0xc | 0x4400;
 }
 

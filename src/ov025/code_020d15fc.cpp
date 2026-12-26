@@ -95,27 +95,6 @@ void CDoubleScreenObject::func_v2(s32 a1) {
     func_ov025_020d1e8c();
 }
 
-struct Unkov025_020d18c8Z {
-    /* 000 */ s32 pad_00[44];
-    /* 0b0 */ s32 mUnk_b0;
-    /* 0b4 */ s32 pad_b4[4];
-    /* 0c4 */ s32 mUnk_c4;
-    /* 0c8 */ s32 mUnk_c8;
-    /* 0cc */ s32 pad_cc[66];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 pad_1d8[2];
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ s32 pad_1e4[2];
-    /* 1ec */ s32 mUnk_1ec;
-    /* 1f0 */ s32 mUnk_1f0;
-    /* 1f4 */ s32 mUnk_1f4;
-    /* 1f8 */ s32 mUnk_1f8;
-    /* 1fc */ s32 mUnk_1fc;
-    /* 200 */ s32 pad_200[246];
-    /* 5d8 */ s32 mUnk_5d8;
-    /* 5dc */ s32 mUnk_5dc;
-};
-
 struct Unkov025_020d18c8Y {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -127,14 +106,13 @@ static inline s32 Unk020d18c8_Mul(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
 
-static inline void Unk020d18c8_SetPosition(Unkov025_020d18c8Z *a0, s32 x, s32 y) {
-    a0->mUnk_b0 = 1;
-    a0->mUnk_c4 = x;
-    a0->mUnk_c8 = y;
+static inline void Unk020d18c8_SetPosition(CDoubleScreenObject *a0, s32 x, s32 y) {
+    a0->mUnk_b0.mUnk_00 = 1;
+    a0->mUnk_b0.mUnk_14 = x;
+    a0->mUnk_b0.mUnk_18 = y;
 }
 
 void CDoubleScreenObject::func_ov025_020d18c8() {
-    Unkov025_020d18c8Z *a0 = (Unkov025_020d18c8Z *) this;
     s32 v1;
     s32 v2;
     u32 v3;
@@ -149,27 +127,27 @@ void CDoubleScreenObject::func_ov025_020d18c8() {
     s32 v15;
     struct Unkov025_020d18c8Y sp0;
 
-    v1 = a0->mUnk_1ec + 1;
-    a0->mUnk_1ec = v1;
-    v2 = a0->mUnk_1e0;
+    v1 = mUnk_1ec + 1;
+    mUnk_1ec = v1;
+    v2 = mUnk_1e0;
     if (v1 >= v2) {
-        a0->mUnk_1ec = v2;
-        a0->mUnk_1d4 = 1;
+        mUnk_1ec = v2;
+        mUnk_1d4 = 1;
     }
-    v3 = (u16) ((a0->mUnk_1ec << 0xf) / a0->mUnk_1e0) >> 4 << 1;
+    v3 = (u16) ((mUnk_1ec << 0xf) / mUnk_1e0) >> 4 << 1;
     v4 = FX_SinCosTable_[v3 + 1];
-    v5 = a0->mUnk_5d8;
+    v5 = mUnk_5d8;
     v6 = FX_SinCosTable_[v3];
-    v7 = a0->mUnk_5dc;
+    v7 = mUnk_5dc;
     v8 = (s32) (((s64) v4 * v5 + 0x800) >> 12);
     v9 = (s32) (((s64) v6 * v7 + 0x800) >> 12);
-    v10 = FX_Atan2Idx(a0->mUnk_1fc - a0->mUnk_1f4, a0->mUnk_1f8 - a0->mUnk_1f0) >> 4 << 1;
+    v10 = FX_Atan2Idx(mUnk_1fc - mUnk_1f4, mUnk_1f8 - mUnk_1f0) >> 4 << 1;
     func_02070dfc(&sp0, FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
-    v14 = a0->mUnk_1f0;
-    v15 = a0->mUnk_1f4;
+    v14 = mUnk_1f0;
+    v15 = mUnk_1f4;
     v14 += Unk020d18c8_Mul(sp0.mUnk_00, v8) + Unk020d18c8_Mul(sp0.mUnk_08, v9);
     v15 += Unk020d18c8_Mul(sp0.mUnk_04, v8) + Unk020d18c8_Mul(sp0.mUnk_0c, v9);
-    Unk020d18c8_SetPosition(a0, v14, v15);
+    Unk020d18c8_SetPosition(this, v14, v15);
 }
 
 void CDoubleScreenObject::func_ov025_020d1a34() {
