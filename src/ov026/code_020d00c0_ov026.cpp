@@ -55,17 +55,17 @@ void CMultiPlayScrollMenuScene::func_v27(s32 a1) {
     CMultiPlayMenuScene::func_v27(a1);
 }
 
-void func_ov026_020d0204(CMultiPlayQuestSelectScene *a0) {
+void CMultiPlayQuestSelectScene::func_ov026_020d0204() {
     struct UnkS32x2 *v1;
 
-    v1 = (struct UnkS32x2 *) a0->mUnk_10.func_02017ca0();
+    v1 = (struct UnkS32x2 *) mUnk_10.func_02017ca0();
     if (!v1) {
         return;
     }
     do {
         v1->mUnk_00 = -1;
         v1->mUnk_04 = -1;
-        v1 = (struct UnkS32x2 *) a0->mUnk_10.func_02017ca0();
+        v1 = (struct UnkS32x2 *) mUnk_10.func_02017ca0();
     } while (v1);
 }
 

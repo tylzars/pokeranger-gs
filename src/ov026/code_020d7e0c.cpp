@@ -1064,47 +1064,47 @@ void CMultiPlayLevelUpScene::func_ov026_020da188(s32 a1, s32 a2) {
     switch (a1) {
         case 0:
             mUnk_10.func_0201734c(0, 7, 0xbe, 0x3f);
-            func_ov026_020da338(this, 0);
+            func_ov026_020da338(0);
             break;
         case 1:
             mUnk_10.func_0201734c(0, 7, 0xdb, 0x3f);
-            func_ov026_020da338(this, 0);
+            func_ov026_020da338(0);
             break;
         case 2:
             mUnk_10.func_0201734c(0, 7, 0xbe, 0x4f);
-            func_ov026_020da338(this, 0);
+            func_ov026_020da338(0);
             break;
         case 3:
             mUnk_10.func_0201734c(0, 7, 0xdb, 0x4f);
-            func_ov026_020da338(this, 0);
+            func_ov026_020da338(0);
             break;
         case 4:
             mUnk_10.func_0201734c(0, 7, 0xbe, 0x5f);
-            func_ov026_020da338(this, 0);
+            func_ov026_020da338(0);
             break;
         case 5:
             mUnk_10.func_0201734c(0, 7, 0xdb, 0x5f);
-            func_ov026_020da338(this, 0);
+            func_ov026_020da338(0);
             break;
         case 6:
             mUnk_10.func_0201734c(0, 8, 0x1d, 0x86);
-            func_ov026_020da338(this, 1);
+            func_ov026_020da338(1);
             break;
         case 7:
             mUnk_10.func_0201734c(0, 8, 0x8d, 0x86);
-            func_ov026_020da338(this, 1);
+            func_ov026_020da338(1);
             break;
     }
 }
 
-void func_ov026_020da338(CMultiPlayLevelUpScene *a0, s32 a1) {
+void CMultiPlayLevelUpScene::func_ov026_020da338(s32 a1) {
     s32 v1;
     s32 v2;
 
     v1 = a1 == 1;
     v2 = v1 == 0;
-    a0->mUnk_10.func_02016d6c(0, 7, v2);
-    a0->mUnk_10.func_02016d6c(0, 8, v1);
+    mUnk_10.func_02016d6c(0, 7, v2);
+    mUnk_10.func_02016d6c(0, 8, v1);
 }
 
 void CMultiPlayLevelUpScene::func_ov026_020da380(s32 a1) {

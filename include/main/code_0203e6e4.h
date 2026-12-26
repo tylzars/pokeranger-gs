@@ -373,6 +373,7 @@ public:
     s32 func_ov026_020da038(s32 a1);
     void func_ov026_020d9a88();
     s32 func_ov026_020d9b04();
+    void func_ov026_020da338(s32 a1);
 
     /* 23c4 */ s32 mUnk_23c4;
     /* 23c8 */ s32 mUnk_23c8;
@@ -454,6 +455,7 @@ public:
     s32 func_ov026_020dbbc0(s32 a1);
     void func_ov026_020dbc54(s32 a1, s32 a2);
     void func_ov026_020dbcc0(s32 a1, s32 a2);
+    void func_ov026_020d0204();
 
     /* 23c8 */ s32 mUnk_23c8;
     /* 23cc */ s32 mUnk_23cc;
@@ -1353,6 +1355,7 @@ public:
     virtual s32 func_v13();
     s32 func_ov024_020d0d18();
     s32 func_ov024_020d0eb8();
+    void func_ov024_020d05a4();
 
     /* 24 */ CActorDataManage mUnk_24;
     /* 5c */ s32 mUnk_5c;

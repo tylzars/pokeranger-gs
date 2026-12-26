@@ -160,6 +160,7 @@ public:
     s32 func_ov003_020d4110();
     void func_ov003_02117248();
     void func_ov003_020d4230();
+    void func_ov003_020d3fe8();
 
     /* 004 */ u32 mUnk_04;
     /* 008 */ class CCaptureUpper *mUnk_08;

@@ -1358,8 +1358,8 @@ void CCaptureContext::func_ov003_020d3fd8(s32 a1) {
     func_ov003_020d3d80(4);
 }
 
-void func_ov003_020d3fe8(CCaptureContext *a0) {
-    a0->func_ov003_020d3d80(4);
+void CCaptureContext::func_ov003_020d3fe8() {
+    func_ov003_020d3d80(4);
 }
 
 void func_ov003_020d3ff8(s32 a0, struct UnkS32x3 *a1, s32 a2) {

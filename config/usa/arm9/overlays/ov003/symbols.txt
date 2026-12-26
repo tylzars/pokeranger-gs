@@ -125,7 +125,7 @@ _ZN15CCaptureContext19func_ov003_020d3ca4Ev kind:function(arm,size=0xdc) addr:0x
 _ZN15CCaptureContext19func_ov003_020d3d80Ei kind:function(arm,size=0x1a4) addr:0x020d3d80
 _ZN15CCaptureContext19func_ov003_020d3f24EP18Unkov003_020d1578B kind:function(arm,size=0xb4) addr:0x020d3f24
 _ZN15CCaptureContext19func_ov003_020d3fd8Ei kind:function(arm,size=0x10) addr:0x020d3fd8
-_Z19func_ov003_020d3fe8P15CCaptureContext kind:function(arm,size=0x10) addr:0x020d3fe8
+_ZN15CCaptureContext19func_ov003_020d3fe8Ev kind:function(arm,size=0x10) addr:0x020d3fe8
 _Z19func_ov003_020d3ff8iP8UnkS32x3i kind:function(arm,size=0x90) addr:0x020d3ff8
 _ZN15CCaptureContext19func_ov003_020d4088Ev kind:function(arm,size=0x44) addr:0x020d4088
 _ZN15CCaptureContext19func_ov003_020d40ccEv kind:function(arm,size=0x14) addr:0x020d40cc
@@ -574,7 +574,7 @@ _Z19func_ov003_020e7838i kind:function(arm,size=0x68) addr:0x020e7838
 _Z19func_ov003_020e78a0Pv kind:function(arm,size=0x18) addr:0x020e78a0
 _ZN18Unkov003_020e78b8Z19func_ov003_020e78b8Ev kind:function(arm,size=0x10) addr:0x020e78b8
 _ZN18Unkov003_020e78c8Z19func_ov003_020e78c8Ev kind:function(arm,size=0x2c) addr:0x020e78c8
-_Z19func_ov003_020e78f4P9CDrawable kind:function(arm,size=0x18) addr:0x020e78f4
+_ZN9CDrawable19func_ov003_020e78f4Ev kind:function(arm,size=0x18) addr:0x020e78f4
 _ZN17CCaptureDeltaLine7func_v2EiP8UnkS32x2 kind:function(arm,size=0x28) addr:0x020e790c
 _ZN17CCaptureDeltaLine7func_v3EP17IDrawableListener kind:function(arm,size=0x208) addr:0x020e7934
 _ZN17CCaptureDeltaLine19func_ov003_020e7b3cEP11Unk020031acS1_ kind:function(arm,size=0x70) addr:0x020e7b3c
@@ -2431,12 +2431,12 @@ __FUNCTION__$7200 kind:data(byte[13]) addr:0x0211dce4 local
 __FUNCTION__$7210 kind:data(any) addr:0x0211dcf4 local
 _ZTS15CStaffrollScene kind:data(byte[18]) addr:0x0211dd04 weak
 _ZTV15CStaffrollScene kind:data(any) addr:0x0211dd18
-@7361 kind:data(byte[19]) addr:0x0211dd58 local
-__FUNCTION__$6999 kind:data(byte[9]) addr:0x0211dd6c local
+@7110 kind:data(byte[19]) addr:0x0211dd58 local
+__FUNCTION__$6725 kind:data(byte[9]) addr:0x0211dd6c local
 _ZTI17CStaffrollContext kind:data(any) addr:0x0211dd78 weak
 _ZTS17CStaffrollContext kind:data(any) addr:0x0211dd84 weak
 _ZTV17CStaffrollContext kind:data(any) addr:0x0211dd98
-@7145 kind:data(byte[21]) addr:0x0211ddc4 local
+@6874 kind:data(byte[21]) addr:0x0211ddc4 local
 data_ov003_0211dde0 kind:bss addr:0x0211dde0
 @6217 kind:bss addr:0x0211dde4 local
 data_ov003_0211ddf0 kind:bss addr:0x0211ddf0

@@ -162,6 +162,5 @@ struct Unkov023_020d7668 {
 
 void func_ov023_020d7280(struct Unkov023_020d7280_2 *a0);
 void func_ov023_020d75f0(void);
-void func_ov023_020d76e4(class CDrawable *a0);
 void func_ov023_020d7898(u8 *a0);
 void func_ov023_020d7a78(struct Unkov023_020d7a78X *a0, s32 a1);

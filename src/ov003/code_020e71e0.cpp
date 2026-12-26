@@ -252,6 +252,6 @@ void Unkov003_020e78c8Z::func_ov003_020e78c8() {
     mUnk_28 = (UnkS32x3 *) ((&data_ov003_0211e4dc))->func_0200e61c(0x18ff, 0xff, 0x65);
 }
 
-void func_ov003_020e78f4(CDrawable *a0) {
-    data_020ab4a0.func_0200ce9c(a0);
+void CDrawable::func_ov003_020e78f4() {
+    data_020ab4a0.func_0200ce9c(this);
 }

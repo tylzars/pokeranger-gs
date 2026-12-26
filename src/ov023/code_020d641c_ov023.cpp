@@ -123,7 +123,7 @@ void CWaterPlayer::func_v3() {
     if ((mUnk_1d8 & 0x2000000) == 0) {
         return;
     }
-    func_ov023_020d76e4(&mUnk_918);
+    mUnk_918.func_ov023_020d76e4();
 }
 
 static inline s32 func_ov023_020d69ec_distance(const struct UnkS32x2 *a, const Unk020031ac *b) {

@@ -126,7 +126,7 @@ void CMultiPlayQuestSelectScene::func_v22() {
     for (s32 i = 0; i < 7; i++) {
         func_v32(i, i);
     }
-    func_ov026_020d0204(this);
+    func_ov026_020d0204();
     func_v30();
     func_v33();
     mUnk_10.func_02017c64(0);

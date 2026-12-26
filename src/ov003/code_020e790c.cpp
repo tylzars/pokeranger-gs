@@ -483,7 +483,7 @@ void Unkov003_020e461c::func_ov003_020e884c() {
         v2 = 0;
         do {
             if ((mUnk_0b & (1 << v2)) != 0) {
-                func_ov003_020e78f4(v1);
+                v1->func_ov003_020e78f4();
             }
             v2++;
             v1++;
@@ -495,7 +495,7 @@ void Unkov003_020e461c::func_ov003_020e884c() {
     v4 = 0;
     do {
         if (mUnk_11[v4] != 0xff) {
-            func_ov003_020e78f4(v3);
+            v3->func_ov003_020e78f4();
         }
         v4++;
         v3++;

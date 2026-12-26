@@ -81,7 +81,6 @@ public:
     /* 008 */ CDoubleDigitCounter *mUnk_08;
 };
 
-void func_ov026_020d0204(class CMultiPlayQuestSelectScene *a0);
 s32 func_ov026_020d023c(s32 a0);
 
 #include "ov016/code_020d0b0c_types.h"

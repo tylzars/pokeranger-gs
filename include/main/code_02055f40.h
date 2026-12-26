@@ -221,6 +221,7 @@ public:
     virtual void func_v61(s32 a1);
     virtual void func_v63(struct Unk020031ac *a1);
     virtual void func_v64(s32 a1);
+    void func_ov002_0210c23c();
 
     /* 1024 */ u8 mUnk_1024;
     /* 1025 */ u8 pad_1025[0x1];

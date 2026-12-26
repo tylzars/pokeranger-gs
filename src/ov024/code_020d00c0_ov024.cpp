@@ -116,7 +116,7 @@ void CPlayerSelectScene::LoadResource() {
     b0.func_0200a8f0();
     b0.func_0200a900();
     data_020aa770.func_0200910c(0x10000e8);
-    func_ov024_020d05a4(this);
+    func_ov024_020d05a4();
     data_020b617c.func_02021968(0x33);
     data_020b617c.func_02021b1c(0x32, 0);
     data_020b617c.func_02021d7c();
@@ -128,7 +128,7 @@ void CPlayerSelectScene::LoadResource() {
     data_020aa7a0.func_02009db0();
 }
 
-void func_ov024_020d05a4(CPlayerSelectScene *a0) {
+void CPlayerSelectScene::func_ov024_020d05a4() {
     s32 v1;
     const struct UnkS32x5 *v2;
     s32 v3;
@@ -139,13 +139,13 @@ void func_ov024_020d05a4(CPlayerSelectScene *a0) {
     s32 v8;
     CActor *v9;
 
-    a0->mUnk_24.func_0200e4f0(8);
-    ((CActorManage *) ((s32) a0 + 0x10))->CActorManage::func_v3(9);
+    mUnk_24.func_0200e4f0(8);
+    ((CActorManage *) ((s32) this + 0x10))->CActorManage::func_v3(9);
     v1 = 0;
     v2 = data_ov024_020d1118;
     for (; v1 < 9; v1++) {
-        v3 = (s32) a0->mUnk_24.func_0200e724(v2->mUnk_00, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-        v4 = ((CActorManage *) (((s32) a0 + 0x10)))->func_02012934(0, 1);
+        v3 = (s32) mUnk_24.func_0200e724(v2->mUnk_00, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+        v4 = ((CActorManage *) (((s32) this + 0x10)))->func_02012934(0, 1);
         v4->func_02010668((void *) v3, 0);
         v4->func_v5(v2->mUnk_10, 0);
         v4->mUnk_128 = 1;
@@ -153,15 +153,15 @@ void func_ov024_020d05a4(CPlayerSelectScene *a0) {
         v4->func_v9(v2->mUnk_04, v2->mUnk_08);
         v2++;
     }
-    v5 = ((CActorManage *) ((s32) a0 + 0x10))->func_02012dd0(0);
+    v5 = ((CActorManage *) ((s32) this + 0x10))->func_02012dd0(0);
     v5->func_v6();
-    v6 = ((CActorManage *) ((s32) a0 + 0x10))->func_02012dd0(1);
+    v6 = ((CActorManage *) ((s32) this + 0x10))->func_02012dd0(1);
     v6->func_v6();
-    v7 = ((CActorManage *) ((s32) a0 + 0x10))->func_02012dd0(2);
+    v7 = ((CActorManage *) ((s32) this + 0x10))->func_02012dd0(2);
     v7->func_v15(0x7fff);
     v8 = 3;
     do {
-        v9 = ((CActorManage *) ((s32) a0 + 0x10))->func_02012dd0(v8);
+        v9 = ((CActorManage *) ((s32) this + 0x10))->func_02012dd0(v8);
         v9->func_v15(0x7f20);
         v8++;
         v9->mUnk_13c = 0;

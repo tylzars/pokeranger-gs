@@ -2147,7 +2147,7 @@ s32 CCapturePlayer::func_ov003_020e0aa8() {
         if (mUnk_44c8->func_ov003_020d40cc() != 0) {
             mUnk_44bc->func_0205add8(1);
             func_ov003_020e2d90(0x172);
-            func_ov003_020d3fe8(mUnk_44c8);
+            mUnk_44c8->func_ov003_020d3fe8();
         }
         return 1;
     }

@@ -380,6 +380,7 @@ public:
     void func_ov026_020d5f98(s32 a1);
     void func_ov026_020d61a4(s32 a1);
     void func_ov026_020d645c(s32 a1);
+    s32 func_ov026_020d6584(u16 a1, u16 a2, s32 a3, s32 a4, s32 a5);
 
     /* 23c8 */ struct Unk0201b440 mUnk_23c8;
     /* 23dc */ s32 mUnk_23dc;
@@ -443,8 +444,6 @@ public:
     /* 24ac */ s32 mUnk_24ac;
     /* 24b0 */ s32 mUnk_24b0;
 };
-
-
 
 struct UnkStruct_0201b0f0 {
     UnkStruct_0201b0f0();

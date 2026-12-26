@@ -704,7 +704,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d56ac(s32 a1, s32 a2) {
         v10 = (v1)->func_0205e138(v3);
         v12 = a1 << 1;
         for (v11 = 0; v11 < 5; v11++) {
-            func_ov026_020d6584(this, v11 + 0x16, v12, v8 > 0, v9 > 0, v10 > 0);
+            func_ov026_020d6584(v11 + 0x16, v12, v8 > 0, v9 > 0, v10 > 0);
             v8--;
             v9--;
             v10--;
@@ -713,7 +713,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d56ac(s32 a1, s32 a2) {
     }
     v17 = a1 << 1;
     for (v16 = 0; v16 < 5; v16++) {
-        func_ov026_020d6584(this, v16 + 0x16, v17, 0, 0, 0);
+        func_ov026_020d6584(v16 + 0x16, v17, 0, 0, 0);
     }
 }
 
@@ -1037,7 +1037,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d645c(s32 a1) {
     mUnk_10.func_02016750(0, 0x12, mUnk_2398->func_0200918c(0x1000108, v2 - 0xa), 0x28, 0, 1, 1, 0);
 }
 
-s32 func_ov026_020d6584(CMultiPlayPartnerSelectScene *a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5) {
+s32 CMultiPlayPartnerSelectScene::func_ov026_020d6584(u16 a1, u16 a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
     u16 v2;
 
@@ -1065,8 +1065,8 @@ s32 func_ov026_020d6584(CMultiPlayPartnerSelectScene *a0, u16 a1, u16 a2, s32 a3
         v2 = 0x1a;
         v1 = v1 != 0 ? 0x1e : 0x1f;
     }
-    a0->mUnk_23c8.func_0201b470(0, 2, v1, v2, 1, 2, a1, a2);
-    a0->mUnk_23c8.func_0201b5a8();
+    mUnk_23c8.func_0201b470(0, 2, v1, v2, 1, 2, a1, a2);
+    mUnk_23c8.func_0201b5a8();
 }
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d664c() {
