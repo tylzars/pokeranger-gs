@@ -3094,7 +3094,7 @@ s32 CCapturePlayer::func_ov003_020e26e8(s32 a1) {
     v1 = mUnk_92;
     if ((u32) v1 >= 5) {
         if (v1 % 5 == 0) {
-            ((CCapturePlayer *) this)->func_ov003_020e2d90(0x15e);
+            func_ov003_020e2d90(0x15e);
         }
     }
     v2 = mUnk_98.mUnk_4e;

@@ -135,7 +135,7 @@ void CCommuPlayer::func_ov002_0210b72c() {
     if (mUnk_1d8.mUnk_3b4 == 4) {
         return;
     }
-    ((CActorIcon *) (&mUnk_1d8))->func_0204f3a8(4);
+    mUnk_1d8.func_0204f3a8(4);
     data_020b617c.func_0202208c(0);
 }
 

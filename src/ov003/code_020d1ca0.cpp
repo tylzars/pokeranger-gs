@@ -1458,7 +1458,7 @@ s32 Unkov003_020d41c8Z::func_ov003_020d41dc() {
 }
 
 void CCaptureContext::func_ov003_020d4230() {
-    ((CCaptureContext *) this)->mUnk_2d |= 1;
+    mUnk_2d |= 1;
     data_020b797c.mUnk_00 = 0;
     data_020b797c.mUnk_85 = 4;
     data_020b797c.mUnk_15c.mUnk_00 = 4;

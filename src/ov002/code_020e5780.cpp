@@ -74,8 +74,7 @@ void CFieldPokePortState::func_v0(CFieldContext *a1) {
     mUnk_24 = 0;
     mUnk_10 = mUnk_0c;
     func_ov002_020f6224(&mUnk_28);
-    mUnk_28.func_ov002_020f6258(&a1->mUnk_1ea4, 0x871, 0x21, 5, 0, 0, 0, 0, 0,
-                        0);
+    mUnk_28.func_ov002_020f6258(&a1->mUnk_1ea4, 0x871, 0x21, 5, 0, 0, 0, 0, 0, 0);
     data_020b617c.func_02021d6c(0x17a);
     v3 = a1->func_v11(-1);
     v3->func_v35();
@@ -237,7 +236,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
         case 12:
             data_020b61b0.func_020224f0(0, 0x1e, 1);
             for (s32 i = 0; i < mUnk_0c; i++) {
-                CFieldActor *s = (CFieldActor *) (struct Unk02012e2cZ *) data_ov002_02126138.func_02012e2c(i + 0x80);
+                CFieldActor *s = (CFieldActor *) data_ov002_02126138.func_02012e2c(i + 0x80);
                 s->func_v12(&Unk020031acB((i / 2 * 0x34 + 0x154 + i % 2 * 0x1e) << 12, (i % 2 * 0x30 + 0x5c) << 12),
                             0x2000);
             }
@@ -250,7 +249,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             return;
         case 14:
             for (s32 i = 0; i < mUnk_0c; i++) {
-                CFieldActor *s = (CFieldActor *) (struct Unk02012e2cZ *) data_ov002_02126138.func_02012e2c(i + 0x80);
+                CFieldActor *s = (CFieldActor *) data_ov002_02126138.func_02012e2c(i + 0x80);
                 if (!s->func_v13()) {
                     s->func_v5(1, 0);
                     if (i == mUnk_0c - 1) {
@@ -298,7 +297,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             for (s32 i = 0; i < mUnk_0c; i++) {
                 if (mUnk_18[i].mUnk_00 && func_ov002_020e58f0_inline3(&mUnk_18[i].mUnk_04, &w)) {
                     mUnk_1c = i;
-                    mUnk_20 = (CFieldActor *) (struct Unk02012e2cZ *) data_ov002_02126138.func_02012e2c(i + 0x80);
+                    mUnk_20 = (CFieldActor *) data_ov002_02126138.func_02012e2c(i + 0x80);
                     data_020bd32c.func_0205c4b0(0, mUnk_18[mUnk_1c].mUnk_16);
                     data_020bd32c.func_0205c4b0(1, 0);
                     a1->mUnk_1f48->mUnk_18 = 1;

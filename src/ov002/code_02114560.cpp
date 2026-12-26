@@ -238,7 +238,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
         v4 = param_2->func_020449d8();
     }
     for (v5 = 0; v5 < 4; v5 = (v5 + 1) & 0xff) {
-        v6 = (CCommuPlayer *) (CFieldPlayer *) data_ov002_0212c838.func_02012dd0(v5);
+        v6 = (CCommuPlayer *) data_ov002_0212c838.func_02012dd0(v5);
         if (v6) {
             v7 = v3;
             v6->mUnk_884 = data_020b874c_inline3(v5)->mUnk_01 & 0xf;

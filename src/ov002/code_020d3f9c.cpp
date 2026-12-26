@@ -851,7 +851,7 @@ CFieldWildPokemon *CFieldContext::func_v15() {
         CFieldPlayer *o = func_v11(-1);
         Unk020031ac p = *o->func_v11();
         for (i = 0; i < n; i++) {
-            e = (CFieldWildPokemon *) (CFieldPokemon *) mUnk_1f38->func_02012dd0(i);
+            e = (CFieldWildPokemon *) mUnk_1f38->func_02012dd0(i);
             if (e->func_ov002_020fe73c() != 0 && (u32) e->mUnk_13c >= 0x1f) {
                 Unk020031ac q = *e->func_v11();
                 dx = q.mUnk_00 - p.mUnk_00;
