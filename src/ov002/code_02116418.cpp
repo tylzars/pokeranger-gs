@@ -102,7 +102,6 @@
 
 typedef s32 (*FN)(...);
 
-void func_02057a94(class CPlayerGauge *a0);
 void func_02057ad0(void);
 
 CReleaseScene::CReleaseScene() {
