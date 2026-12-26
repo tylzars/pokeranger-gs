@@ -3990,7 +3990,6 @@ struct Unk02025d04_2 {
     /* 3e4 */ s32 mUnk_3e4;
 };
 
-// non-matching: regs, sched
 void UnkStruct_020287f4::func_02028af4(s32 a1, s32 a2) {
     u32 v2;
     struct Unk02025d04_2 *v5;

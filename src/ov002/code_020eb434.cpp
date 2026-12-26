@@ -84,7 +84,6 @@ static inline void setOffset020eb56c(CFieldPartyNpc *npc, s32 x, s32 y) {
     npc->mUnk_a14 = x;
     npc->mUnk_a18 = y;
 }
-// non-matching: order
 s32 CFieldPartyNpcManage::func_ov002_020eb56c(Unk020031ac *a1) {
     static Unk020031acB offsets[7] = {
         Unk020031acB(-0x10000, -0x11000), Unk020031acB(0x10000, -0x11000), Unk020031acB(-0x10000, 0x11000),

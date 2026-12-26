@@ -384,7 +384,6 @@ void CFieldUpperNormal::func_ov002_021077b8() {
     func_ov002_02107a0c();
 }
 
-// non-matching: order
 s32 CFieldUpperNormal::func_ov002_0210783c() {
     static s32 data_ov002_021247d8[7] = {0xb, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15};
     static s32 data_ov002_021247bc[7] = {0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c};
@@ -558,7 +557,6 @@ void CFieldUpperNormal::func_ov002_02107e00(s32 a1) {
     v1->func_0201a6e0(v2);
 }
 
-// non-matching: order
 void CFieldUpperNormal::func_ov002_02107ebc() {
     static s32 data_ov002_021247f4[124] = {
         0,    0,    0,    0,    0,    0,    0,    0,    0x25, 0x60, 0x23, 0x5d, 0x27, 0x5e, 0x2c, 0x53, 0x24, 0x53,

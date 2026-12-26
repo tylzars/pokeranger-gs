@@ -619,8 +619,6 @@ s32 func_ov002_02106860(...);
 #include "main/code_0205c000.h"
 #include "ov002/code_020dcee0.h"
 
-// non-matching: order
-
 void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     CFieldContext *a1 = param_1;
     struct Unkov002_020e2cd0Z *v2;

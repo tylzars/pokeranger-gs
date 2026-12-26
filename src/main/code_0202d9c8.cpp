@@ -308,7 +308,6 @@ s32 func_0202e204(struct Unk0202e22cY **a0, struct Unk0202e22cY **a1) {
 
 typedef s32 (*FN)(...);
 
-// non-matching: regs, sched
 void CEnvEffectStormSmoke::func_v3(IDrawableListener *a1) {
     if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
         s32 i __attribute__((aligned(4)));

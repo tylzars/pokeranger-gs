@@ -1195,7 +1195,7 @@ static inline void func_02017d5c_inline(struct UnkStruct_02016148 *v1) {
             }
         }
         if (v1->mUnk_fdc) {
-            FreeArray(v1->mUnk_fdc);
+            operator delete[](v1->mUnk_fdc);
             v1->mUnk_fdc = 0;
         }
     }

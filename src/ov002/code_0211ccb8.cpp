@@ -448,7 +448,6 @@ s32 func_ov002_0211d338(void) {
 static inline s32 twice(u8 v) {
     return v << 1;
 }
-// non-matching: regs
 s32 func_ov002_0211d34c(s32 *a0) {
     s32 b = Bit0(((Unkov026_020df464 *) data_020bd32c.mUnk_00)->mUnk_00[data_020bd32c.mUnk_04]);
     s32 v = (b << 1) + *a0;

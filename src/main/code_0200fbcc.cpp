@@ -95,7 +95,6 @@ static inline void func_0200fbcc_inline(struct Unk0200fbccF *f, s32 value, s32 c
     }
 }
 
-// non-matching: regs, sched
 s32 func_0200fbcc(struct Unk0200fbcc *a0, s32 a1, struct Unk0200fbccB *a2, s32 a3, s32 a4, s32 a5, s32 *a6, s32 *a7,
                   struct Unk0200fbccE *a8, s32 a9) {
     struct Unk0200fbccG *entries = a2->mUnk_1c;

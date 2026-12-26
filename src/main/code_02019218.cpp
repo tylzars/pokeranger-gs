@@ -583,7 +583,6 @@ s32 CMenu::func_0201a248() {
     return mUnk_38->func_020188bc() != 0;
 }
 
-// non-matching: size
 void CMenu::func_0201a264(s32 a1) {
     u8 *p = (u8 *) a1;
     u32 n = *(u32 *) p;

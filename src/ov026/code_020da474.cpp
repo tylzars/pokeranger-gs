@@ -58,8 +58,6 @@ extern s32 data_ov026_020e6d60;
 
 inline CCsv2BinData::~CCsv2BinData() {}
 
-// non-matching: size, frame
-
 CMultiPlayDeokisisCheckScene::CMultiPlayDeokisisCheckScene() : CMultiPlayMenuScene(0), mUnk_23c4(0xc) {}
 
 CMultiPlayDeokisisCheckScene::~CMultiPlayDeokisisCheckScene() {}
