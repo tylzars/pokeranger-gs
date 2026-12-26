@@ -2416,14 +2416,14 @@ data_ov003_0211da4c kind:data(any) addr:0x0211da4c
 _ZTV18CSkyCaptureContext kind:data(any) addr:0x0211db24
 @7614 kind:data(byte[22]) addr:0x0211db84 local
 _ZTI14CSkyRatiButton kind:data(any) addr:0x0211db9c
-_ZTS14CSkyRatiButton kind:data(any) addr:0x0211dba8
+_ZTS14CSkyRatiButton kind:data(byte[17]) addr:0x0211dba8
 _ZTV14CSkyRatiButton kind:data(any) addr:0x0211dbbc
 _ZTI13CSkyGameScene kind:data(any) addr:0x0211dc1c
-data_ov003_0211dc28 kind:data(any) addr:0x0211dc28
-data_ov003_0211dc38 kind:data(any) addr:0x0211dc38
+__FUNCTION__$7400 kind:data(byte[13]) addr:0x0211dc28 local
+__FUNCTION__$7408 kind:data(any) addr:0x0211dc38 local
 _ZTS13CSkyGameScene kind:data(any) addr:0x0211dc48
 _ZTV13CSkyGameScene kind:data(any) addr:0x0211dc58
-data_ov003_0211dc98 kind:data(any) addr:0x0211dc98
+@7515 kind:data(byte[17]) addr:0x0211dc98 local
 _ZTI21CSkyGamePlayerControl kind:data(any) addr:0x0211dcac weak
 _ZTV21CSkyGamePlayerControl kind:data(any) addr:0x0211dcb4
 _ZTS21CSkyGamePlayerControl kind:data(any) addr:0x0211dcc0 weak

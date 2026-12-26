@@ -94,10 +94,6 @@
 
 #include "ov003/code_020ef41c.h"
 
-extern u8 data_ov003_0211da4c[];
-
-extern u8 data_ov003_0211db84[];
-
 struct Unkov003_02117438Z {
     /* 00 */ u16 mUnk_00[16];
     /* 20 */ u8 mUnk_20;
