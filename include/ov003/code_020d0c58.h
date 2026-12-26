@@ -18,7 +18,7 @@ struct Unkov003_020d1670Z;
 struct Unkov003_020e498cY;
 class CCapturePokemon;
 struct Unkov003_020f24c0;
-struct Unkov003_020f2690;
+union Unkov003_020f26f4;
 
 class CCaptureCommandManage : public CCaptureCommandManageData {
 public:
@@ -94,19 +94,22 @@ struct Unkov003_020d0c58B {
     /* 5 */ u8 pad_05[0x7];
 };
 
-struct Unkov003_020f2690 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
-    /* 4 */ u8 mUnk_04;
-    /* 5 */ u8 pad_05[0x1];
+union Unkov003_020f26f4 {
+    struct {
+        /* 0 */ s16 mUnk_00;
+        /* 2 */ s16 mUnk_02;
+        /* 4 */ s16 mUnk_04;
+        /* 6 */ s16 mUnk_06;
+    } mUnk_00;
+    /* 0 */ u16 mUnk_00_2[4];
+    /* 0 */ u8 mUnk_00_3[8];
 };
 
 struct Unkov003_020d1578B {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
     /* 2 */ u8 pad_02[0x2];
-    /* 4 */ struct Unkov003_020f2690 mUnk_04;
+    /* 4 */ union Unkov003_020f26f4 mUnk_04;
 };
 
 struct Unkov003_020d1634 {

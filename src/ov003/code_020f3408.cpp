@@ -133,7 +133,7 @@ void CCapturePokemonManage::func_ov003_020f35b8(Unkov003_020d1578B *a1, s32 a2) 
     if (!v2) {
         return;
     }
-    ((Unkov003_020f2690Y *) v2)->func_ov003_020f2690(v1, a2, (Unkov003_020f2690X *) (&a1->mUnk_04));
+    v2->func_ov003_020f2690(v1, a2, &a1->mUnk_04);
 }
 
 CActor *CCapturePokemonManage::func_v8() {

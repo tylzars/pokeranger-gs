@@ -46,6 +46,7 @@
 #include "ov003/code_020d00c0_ov003.h"
 #include "main/code_0203e6e4.h"
 #include "fixed_arctangent.h"
+#include "ov003/code_020f26f4.h"
 
 CCapturePokemonNormalState::CCapturePokemonNormalState() {
     mUnk_14 = 0;
@@ -82,18 +83,7 @@ struct Unkov003_020f4a14 {
     /* 09 */ u8 mUnk_09;
     /* 0a */ u8 mUnk_0a;
     /* 0b */ u8 mUnk_0b;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-};
-
-struct Unkov003_020f4a14Z {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 pad_05[0x3];
+    /* 0c */ Unkov003_020f26f4 mUnk_0c;
 };
 
 struct Unkov003_020f4a14P {
@@ -110,13 +100,13 @@ void CCapturePokemon::func_ov003_020f4a14(Unkov003_020f4a14 *a1) {
     s32 v5;
     s32 v6;
     s32 v8;
-    struct Unkov003_020f4a14Z sp0;
+    Unkov003_020f26f4 sp0;
 
     if (a1->mUnk_06 != 0) {
         v1 = a1->mUnk_0b & 7;
         if (mUnk_23f != v1) {
             mUnk_23f = v1;
-            ((Unkov003_020f2690Y *) this)->func_v30(a1->mUnk_06, (Unkov003_020f2690X *) &a1->mUnk_0c);
+            func_v30(a1->mUnk_06, &a1->mUnk_0c);
             mUnk_212 = mUnk_212 | 2;
         }
     } else if (!func_ov003_020d1634()) {
@@ -128,18 +118,18 @@ void CCapturePokemon::func_ov003_020f4a14(Unkov003_020f4a14 *a1) {
         v3 = a1->mUnk_07;
         if ((v3 & 0x13) != 0) {
             v4 = (v3 & 1) != 0 ? 1 : 2;
-            sp0.mUnk_00 = a1->mUnk_00;
-            sp0.mUnk_02 = a1->mUnk_08 & 0x3f;
-            sp0.mUnk_03 = 0;
+            sp0.mUnk_00_2[0] = a1->mUnk_00;
+            sp0.mUnk_00_3[2] = a1->mUnk_08 & 0x3f;
+            sp0.mUnk_00_3[3] = 0;
             if (data_ov003_0211e224->func_ov003_020d40cc()) {
-                sp0.mUnk_04 = a1->mUnk_0a;
+                sp0.mUnk_00_3[4] = a1->mUnk_0a;
             } else {
-                sp0.mUnk_04 = 0;
+                sp0.mUnk_00_3[4] = 0;
             }
             if ((a1->mUnk_07 & 1) != 0) {
-                sp0.mUnk_03 = a1->mUnk_09;
+                sp0.mUnk_00_3[3] = a1->mUnk_09;
             }
-            ((Unkov003_020f2690Y *) this)->func_ov003_020f2690(v4, 1, (Unkov003_020f2690X *) &sp0);
+            func_ov003_020f2690(v4, 1, &sp0);
         }
     }
     if (!func_ov003_020d1634()) {

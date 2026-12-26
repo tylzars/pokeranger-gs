@@ -1910,11 +1910,11 @@ u16 CCapturePokemon::func_ov003_020f2674(s32 a1) {
     return 0;
 }
 
-s32 Unkov003_020f2690Y::func_ov003_020f2690(s32 a1, s32 a2, struct Unkov003_020f2690X *a3) {
+s32 CCapturePokemon::func_ov003_020f2690(s32 a1, s32 a2, Unkov003_020f26f4 *a3) {
     switch (a1) {
         case 1:
         case 2:
-            mUnk_720.func_ov003_020f4890(a3->mUnk_00, a3->mUnk_03);
+            mUnk_720.func_ov003_020f4890(a3->mUnk_00_2[0], a3->mUnk_00_3[3]);
             break;
         case 3:
             break;
