@@ -9,7 +9,6 @@ struct Unk01ff8050B;
 struct Unk02000e68;
 struct Unk020a1e78;
 struct Unk020aa0a0;
-struct Unk020aa0bc;
 class CHeap;
 class CPadKey;
 class CTouchPanelDirect;
@@ -179,50 +178,6 @@ struct Unk020aa0a0 {
     /* 08 */ struct Unk020aa0a8 mUnk_08;
 };
 
-struct Unk020aa0bc {
-    /* 000 */ struct Unk020aa0bc *mUnk_00;
-    /* 004 */ s32 (*mUnk_04)(...);
-    /* 008 */ s32 (*mUnk_08)(...);
-    /* 00c */ struct Unk020a1e78 *mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ struct Unk020a1e78 *mUnk_24;
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ void *mUnk_2c;
-    /* 030 */ s32 mUnk_30;
-    /* 034 */ s32 mUnk_34;
-    /* 038 */ s32 mUnk_38;
-    /* 03c */ s32 mUnk_3c;
-    /* 040 */ s32 mUnk_40;
-    /* 044 */ u8 pad_44[0x8];
-    /* 04c */ s32 mUnk_4c;
-    /* 050 */ u8 pad_50[0x8];
-    /* 058 */ s32 mUnk_58;
-    /* 05c */ struct Unk020a1e78 *mUnk_5c;
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ s32 mUnk_64;
-    /* 068 */ s32 mUnk_68;
-    /* 06c */ u8 pad_6c[0x8];
-    /* 074 */ s32 mUnk_74;
-    /* 078 */ u8 pad_78[0x18];
-    /* 090 */ s32 mUnk_90;
-    /* 094 */ struct Unk020a1e78 *mUnk_94;
-    /* 098 */ s32 mUnk_98;
-    /* 09c */ s32 mUnk_9c;
-    /* 0a0 */ s32 mUnk_a0;
-    /* 0a4 */ u8 pad_a4[0x8];
-    /* 0ac */ s32 mUnk_ac;
-    /* 0b0 */ u8 pad_b0[0x18];
-    /* 0c8 */ s32 mUnk_c8;
-    /* 0cc */ u8 pad_cc[0xb48];
-    /* c14 */ s32 mUnk_c14;
-    /* c18 */ u8 pad_c18[0x4];
-    /* c1c */ s32 mUnk_c1c;
-};
-
 class CHeap {
 public:
     CHeap();
@@ -280,7 +235,6 @@ struct Unk020011cc {
 
 extern const char *data_020a1c60[3];
 extern struct Unk020aa0a0 data_020aa0a0;
-extern struct Unk020aa0bc data_020aa0bc;
 extern struct Unk020011cc data_020aa0c8;
 #ifdef __cplusplus
 extern "C" {

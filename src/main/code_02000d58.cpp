@@ -241,7 +241,7 @@ void *CHeapP::func_v1(s32 a1, s32 a2) {
 }
 
 void *func_020010ec(s32 a0, s32 a1) {
-    data_020aa0c8.func_02001018(data_020aa0bc.mUnk_28);
+    data_020aa0c8.func_02001018(data_020aa0c8.mUnk_1c);
     return data_020aa0c8.func_02000edc(a0, a1);
 }
 
@@ -254,7 +254,7 @@ void func_0200113c(s32 a0) {
 }
 
 s32 func_02001154(void) {
-    return data_020aa0bc.mUnk_28;
+    return data_020aa0c8.mUnk_1c;
 }
 
 void *operator new(unsigned long a0) {

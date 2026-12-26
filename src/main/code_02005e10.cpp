@@ -122,11 +122,11 @@ void func_02005f74(void) {
 }
 
 void func_02005f88(u32 a0) {
-    data_020aa6ec.mUnk_14 = a0;
+    data_020aa6f8.mUnk_08 = a0;
 }
 
-void func_02005f98(s32 a0) {
-    data_020aa6ec.mUnk_18 = a0;
+void func_02005f98(s32 (*a0)(...)) {
+    data_020aa6f8.mUnk_0c = a0;
 }
 
 CPowerManage::~CPowerManage() {}

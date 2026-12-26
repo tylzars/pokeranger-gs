@@ -732,7 +732,7 @@ data_ov027_020e9f7c kind:data(any) addr:0x020e9f7c
 @7 kind:data(byte[26]) addr:0x020e9f94 local
 data_ov027_020e9fb0 kind:data(any) addr:0x020e9fb0
 data_ov027_020e9fcc kind:data(any) addr:0x020e9fcc
-@4200 kind:data(any) addr:0x020e9fd8 local
+@4248 kind:data(any) addr:0x020e9fd8 local
 data_ov027_020e9fe8 kind:data(any) addr:0x020e9fe8
 data_ov027_020ea004 kind:data(any) addr:0x020ea004
 data_ov027_020ea01c kind:data(any) addr:0x020ea01c local
@@ -785,23 +785,23 @@ data_ov027_020eaae8 kind:data(any) addr:0x020eaae8
 _ZTV15CRangerNetScene kind:data(any) addr:0x020eab04
 data_ov027_020eab7c kind:data(any) addr:0x020eab7c
 data_ov027_020eab94 kind:data(any) addr:0x020eab94
-@4347 kind:data(byte[13]) addr:0x020eaba8 local
-@3838 kind:data(byte[13]) addr:0x020eabb8 local
-@3839 kind:data(byte[2]) addr:0x020eabc8 local
-@3844 kind:data(byte[6]) addr:0x020eabcc local
-@3858 kind:data(any) addr:0x020eabd4 local
+@4427 kind:data(byte[13]) addr:0x020eaba8 local
+@3801 kind:data(byte[13]) addr:0x020eabb8 local
+@3802 kind:data(byte[2]) addr:0x020eabc8 local
+@3807 kind:data(byte[6]) addr:0x020eabcc local
+@3821 kind:data(any) addr:0x020eabd4 local
 data_ov027_020eabdc kind:data(any) addr:0x020eabdc
 _ZZ27func_ov027_020e44a8_inline2vEs kind:data(byte[26]) addr:0x020eabe0 weak
-@5576 kind:data(byte[21]) addr:0x020eabfc local
-@7549 kind:data(byte[14]) addr:0x020eac14 local
-@7550 kind:data(byte[2]) addr:0x020eac24 local
-@7555 kind:data(byte[6]) addr:0x020eac28 local
-@7562 kind:data(any) addr:0x020eac30 local
+@5535 kind:data(byte[21]) addr:0x020eabfc local
+@7419 kind:data(byte[14]) addr:0x020eac14 local
+@7420 kind:data(byte[2]) addr:0x020eac24 local
+@7425 kind:data(byte[6]) addr:0x020eac28 local
+@7432 kind:data(any) addr:0x020eac30 local
 data_ov027_020eac38 kind:data(any) addr:0x020eac38
-@6278 kind:data(byte[5]) addr:0x020eac3c local
-@6279 kind:data(byte[17]) addr:0x020eac44 local
-@6280 kind:data(byte[25]) addr:0x020eac58 local
-@6297 kind:data(byte[1]) addr:0x020eac74 local
+@6189 kind:data(byte[5]) addr:0x020eac3c local
+@6190 kind:data(byte[17]) addr:0x020eac44 local
+@6191 kind:data(byte[25]) addr:0x020eac58 local
+@6208 kind:data(byte[1]) addr:0x020eac74 local
 data_ov027_020eac80 kind:bss(size=0xc) addr:0x020eac80
 data_ov027_020eac8c kind:bss(size=0x4) addr:0x020eac8c
 data_ov027_020eac90 kind:bss(size=0x4) addr:0x020eac90
