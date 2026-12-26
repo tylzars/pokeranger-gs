@@ -22,12 +22,6 @@ struct Unk01ff8050B;
 struct Unk0207178c;
 class CDemoScene;
 struct Unkov002_02126138;
-struct Unkov028_020d233c;
-struct Unkov028_020d257c;
-struct Unkov028_020d25c0;
-struct Unkov028_020d2674;
-struct Unkov028_020d27fcZ;
-struct Unkov028_020d29d4Z;
 class CDemoColorFilter;
 struct Unkov028_020d2e74;
 struct Unkov028_020d6460;
@@ -35,7 +29,6 @@ struct Unkov028_020d6becC;
 struct Unkov028_020d8e0cZ;
 struct Unkov028_020da71c;
 struct Unkov028_020da81c;
-struct Unkov028_020db7a4;
 struct Unkov028_020ecde8;
 
 struct Unkov028_020d7844 {
@@ -61,7 +54,9 @@ struct Unkov028_020dd714 {
 
 class CDemoContext {
 public:
-    CDemoContext() : mUnk_658(0), mUnk_65c(0) {}
+    CDemoContext()
+        : mUnk_1c0(0), mUnk_1c4(0), mUnk_1c8(3), mUnk_1cc(0), mUnk_1d0(-1), mUnk_1d4(-1), mUnk_1d8(0), mUnk_658(0),
+          mUnk_65c(0) {}
     ~CDemoContext();
     virtual void *func_v0(s32 a1);
 
@@ -69,13 +64,28 @@ public:
     /* 120 */ class CDemoColorFilter mUnk_120;
     /* 168 */ struct Unkov028_020d5a4c mUnk_168;
     /* 16c */ struct Unkov028_020db374 mUnk_16c;
+    /* 178 */ struct Unkov028_020ecde8 *mUnk_178;
     /* 17c */ CActorDataManage mUnk_17c;
     /* 1b4 */ CDemoTextureDataManage mUnk_1b4;
+    /* 1c0 */ s32 mUnk_1c0;
+    /* 1c4 */ s32 mUnk_1c4;
+    /* 1c8 */ s32 mUnk_1c8;
+    /* 1cc */ s32 mUnk_1cc;
+    /* 1d0 */ s32 mUnk_1d0;
+    /* 1d4 */ s32 mUnk_1d4;
+    /* 1d8 */ class CDemoObjectManage *mUnk_1d8;
+    /* 1dc */ s32 mUnk_1dc;
     /* 1e0 */ struct Unkov028_020d7844 mUnk_1e0;
-    /* 638 */ u8 pad_638[0x20];
+    /* 638 */ s32 mUnk_638[8];
     /* 658 */ s32 mUnk_658;
     /* 65c */ s32 mUnk_65c;
-    /* 660 */ u8 pad_660[0x34];
+    /* 660 */ s32 mUnk_660;
+    /* 664 */ s32 mUnk_664;
+    /* 668 */ s32 mUnk_668;
+    /* 66c */ s32 mUnk_66c;
+    /* 670 */ s32 mUnk_670;
+    /* 674 */ u8 mUnk_674[0x4];
+    /* 678 */ u8 pad_678[0x1c];
 };
 
 extern CDemoContext data_ov028_020dd710;
@@ -157,102 +167,14 @@ class CDemoWaterState : public CDemoState {
 public:
     CDemoWaterState();
     ~CDemoWaterState();
-    virtual void func_v0(struct Unkov028_020d8fd8Z *a1);
-    virtual void func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2);
+    virtual void func_v0(CDemoContext *a1);
+    virtual void func_v1(CDemoContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v5(struct Unkov028_020d8fd8Z *a1);
+    virtual void func_v5(CDemoContext *a1);
 
     /* 0004 */ s32 mUnk_04;
     /* 0008 */ u8 pad_08[0x4];
     /* 000c */ CDemoLargeBmpMap mUnk_0c;
-};
-
-struct Unkov028_020d233c {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x110];
-    /* 120 */ CDemoColorFilter mUnk_120;
-    /* 168 */ u8 mUnk_168[0x4];
-    /* 16c */ u8 mUnk_16c[0xc];
-    /* 178 */ struct Unkov028_020ecde8 *mUnk_178;
-    /* 17c */ class CActorDataManage mUnk_17c;
-    /* 1b4 */ u8 mUnk_1b4[0xc];
-    /* 1c0 */ s32 mUnk_1c0;
-    /* 1c4 */ s32 mUnk_1c4;
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ s32 mUnk_1cc;
-    /* 1d0 */ s32 mUnk_1d0;
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ class CDemoObjectManage *mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 mUnk_1e0[0x458];
-    /* 638 */ s32 mUnk_638[8];
-    /* 658 */ s32 mUnk_658;
-    /* 65c */ s32 mUnk_65c;
-    /* 660 */ s32 mUnk_660;
-    /* 664 */ u8 pad_664[0x4];
-    /* 668 */ s32 mUnk_668;
-};
-
-struct Unkov028_020d257c {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x110];
-    /* 120 */ s32 mUnk_120;
-    /* 124 */ u8 pad_124[0x54];
-    /* 178 */ struct Unkov028_020da81c *mUnk_178;
-    /* 17c */ u8 pad_17c[0x4c];
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0xc];
-    /* 1d8 */ class CDemoObjectManage *mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 pad_1e0[0x47c];
-    /* 65c */ s32 mUnk_65c;
-};
-
-struct Unkov028_020d25c0 {
-    /* 000 */ u8 pad_00[0x1c8];
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x490];
-    /* 65c */ s32 mUnk_65c;
-};
-
-struct Unkov028_020db7a4 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x4];
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov028_020d2674 {
-    /* 000 */ u8 pad_00[0x168];
-    /* 168 */ u8 mUnk_168[0x4];
-    /* 16c */ struct Unkov028_020db7a4 mUnk_16c;
-    /* 178 */ u8 pad_178[0x50];
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x10];
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 pad_1e0[0x47c];
-    /* 65c */ s32 mUnk_65c;
-};
-
-struct Unkov028_020d27fcZ {
-    /* 000 */ s32 pad_00[115];
-    /* 1cc */ s32 mUnk_1cc;
-    /* 1d0 */ s32 pad_1d0[297];
-    /* 674 */ u8 mUnk_674[0x4];
-};
-
-struct Unkov028_020d29d4Z {
-    /* 000 */ s32 pad_00[114];
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ s32 pad_1cc[294];
-    /* 664 */ s32 mUnk_664;
-    /* 668 */ s32 pad_668[1];
-    /* 66c */ s32 mUnk_66c;
-    /* 670 */ s32 mUnk_670;
 };
 
 struct Unkov028_020d2e74 {
@@ -310,7 +232,7 @@ struct Unkov028_020ecde8 {
 };
 
 extern s32 *data_020b4d90;
-extern struct Unkov028_020d233c *data_ov028_020dd700;
+extern CDemoContext *data_ov028_020dd700;
 extern class CDemoObjectManage data_ov028_020dddb0;
 extern class CDemoLogoState data_ov028_020dddd4;
 extern class CDemoSignState data_ov028_020dddec;
@@ -326,13 +248,13 @@ extern class UnkStruct_020da2ac data_ov028_020ecde8;
 s32 func_ov028_020d1b80(s32 (*a0)());
 void func_ov028_020d22f0(void);
 void func_ov028_020d230c(s32 a0, s32 (*a1)(...));
-void func_ov028_020d233c(struct Unkov028_020d233c *a0);
-void func_ov028_020d23c0(struct Unkov028_020d233c *a0);
-void func_ov028_020d2410(struct Unkov028_020d233c *a0);
-void func_ov028_020d24f0(struct Unkov028_020d233c *a0, s32 a1, s32 a2);
-void func_ov028_020d257c(struct Unkov028_020d257c *a0);
-struct Unkov028_020d25c0 *func_ov028_020d25c0(struct Unkov028_020d25c0 *a0);
+void func_ov028_020d233c(CDemoContext *a0);
+void func_ov028_020d23c0(CDemoContext *a0);
+void func_ov028_020d2410(CDemoContext *a0);
+void func_ov028_020d24f0(CDemoContext *a0, s32 a1, s32 a2);
+void func_ov028_020d257c(CDemoContext *a0);
+CDemoContext *func_ov028_020d25c0(CDemoContext *a0);
 void func_ov028_020d25e4(void);
-void func_ov028_020d2674(struct Unkov028_020d2674 *a0);
-void func_ov028_020d27fc(struct Unkov028_020d27fcZ *a0, void *a1);
+void func_ov028_020d2674(CDemoContext *a0);
+void func_ov028_020d27fc(CDemoContext *a0, void *a1);
 void func_ov028_020d2838(s32 a0);

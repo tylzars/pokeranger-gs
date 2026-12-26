@@ -5,6 +5,7 @@
 #include "ov028/code_020dd2bc.h"
 #include "main/code_02012314.h"
 
+class CDemoContext;
 class IDrawableListener;
 class CDemoLargeBmpMap;
 struct Unkov028_020d7b08Y;
@@ -70,11 +71,11 @@ class CDemoSignState : public CDemoState {
 public:
     CDemoSignState();
     ~CDemoSignState();
-    virtual void func_v0(struct Unkov028_020d8fd8Z *a1);
-    virtual void func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2);
+    virtual void func_v0(CDemoContext *a1);
+    virtual void func_v1(CDemoContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v5(struct Unkov028_020d8fd8Z *a1);
+    virtual void func_v5(CDemoContext *a1);
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ u8 pad_08[0x4];

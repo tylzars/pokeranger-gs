@@ -41,9 +41,9 @@ const struct UnkS16x4 data_ov028_020dc980[3] = {
     {48, 128, 160, 40},
 };
 
-s32 func_ov028_020db7a4(Unkov028_020db7a4 *a0) {
+s32 func_ov028_020db7a4(Unkov028_020db374 *a0) {
     s32 v1;
-    struct Unkov028_020d233c *v2;
+    CDemoContext *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -104,7 +104,7 @@ void Unkov028_020db9d8::func_ov028_020db9d8() {
 }
 
 void func_ov028_020db9e4(Unkov028_020db9d8 *a0) {
-    func_ov028_020d2854((Unkov028_020d2854 *) data_ov028_020dd700, 0x10000e8);
+    func_ov028_020d2854(data_ov028_020dd700, 0x10000e8);
     if (data_ov028_020dd700->mUnk_660 == 4) {
         a0->mUnk_00 = a0->mUnk_00 | 4;
     }
@@ -160,7 +160,7 @@ void Unkov028_020db9d8::func_ov028_020dbaf0() {
 }
 
 void Unkov028_020db9d8::func_ov028_020dbb7c() {
-    struct Unkov028_020d233c *v1;
+    CDemoContext *v1;
     u32 pl0;
     u32 pl1;
     u32 pl2;

@@ -9,11 +9,11 @@
 #include "ov028/code_020db7a4.h"
 #include "main/code_0200ab40.h"
 
+class CDemoContext;
 struct Unk0200a910;
 class CDemoGameTitleState;
 struct Unkov028_020d42a8Y;
 struct Unkov028_020d795c;
-struct Unkov028_020d8fd8Z;
 struct Unkov028_020d9968B;
 struct Unkov028_020db9d8;
 
@@ -50,12 +50,12 @@ class CDemoMenuState : public CDemoState {
 public:
     CDemoMenuState();
     ~CDemoMenuState();
-    virtual void func_v0(struct Unkov028_020d8fd8Z *a1);
-    virtual void func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2);
+    virtual void func_v0(CDemoContext *a1);
+    virtual void func_v1(CDemoContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v5(struct Unkov028_020d8fd8Z *a1);
-    void func_ov028_020d97d0(struct Unkov028_020d8fd8Z *a1);
+    virtual void func_v5(CDemoContext *a1);
+    void func_ov028_020d97d0(CDemoContext *a1);
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
@@ -69,11 +69,11 @@ class CDemoGameTitleState : public CDemoState {
 public:
     CDemoGameTitleState();
     ~CDemoGameTitleState();
-    virtual void func_v0(struct Unkov028_020d8fd8Z *a1);
-    virtual void func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2);
+    virtual void func_v0(CDemoContext *a1);
+    virtual void func_v1(CDemoContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v5(struct Unkov028_020d8fd8Z *a1);
+    virtual void func_v5(CDemoContext *a1);
 
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
@@ -83,12 +83,12 @@ class CDemoContinueState : public CDemoState {
 public:
     CDemoContinueState();
     ~CDemoContinueState();
-    void func_ov028_020d9e38(struct Unkov028_020d8fd8Z *a1);
-    virtual void func_v0(struct Unkov028_020d8fd8Z *a1);
-    virtual void func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2);
+    void func_ov028_020d9e38(CDemoContext *a1);
+    virtual void func_v0(CDemoContext *a1);
+    virtual void func_v1(CDemoContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v5(struct Unkov028_020d8fd8Z *a1);
+    virtual void func_v5(CDemoContext *a1);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -105,4 +105,4 @@ struct Unkov028_020d795c {
     /* 454 */ s32 mUnk_454;
 };
 
-void func_ov028_020d9950(CDemoGameTitleState *a0, struct Unkov028_020d8fd8Z *a1);
+void func_ov028_020d9950(CDemoGameTitleState *a0, CDemoContext *a1);

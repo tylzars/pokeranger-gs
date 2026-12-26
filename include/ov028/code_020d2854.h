@@ -6,14 +6,11 @@
 #include "main/code_02012314.h"
 #include "main/code_02012fcc.h"
 
-struct Unkov028_020d8fd8Z;
+class CDemoContext;
 class IDrawableListener;
 struct Unkov028_020d2fd4X_2;
-struct Unkov028_020d2854;
 struct Unk01ff8050B;
 struct Unk0207178c;
-struct Unkov028_020d233c;
-struct Unkov028_020d29d4Z;
 class CDemoColorFilter;
 struct Unkov028_020d2e74;
 struct Unkov028_020d3228;
@@ -101,12 +98,12 @@ struct Unkov028_020d3228 {
     /* 488 */ s32 mUnk_488;
 };
 
-s32 func_ov028_020d2854(struct Unkov028_020d2854 *a0, s32 a1);
+s32 func_ov028_020d2854(CDemoContext *a0, s32 a1);
 s32 func_ov028_020d28c0(s32 a0, s32 a1);
-void func_ov028_020d2924(Unkov028_020d29d4Z *a0, s32 a1, s32 a2, s32 a3);
-void func_ov028_020d29d4(struct Unkov028_020d29d4Z *a0);
-void func_ov028_020d2a8c(struct Unkov028_020d29d4Z *a0);
-s32 func_ov028_020d2b2c(Unkov028_020d8fd8Z *a0);
+void func_ov028_020d2924(CDemoContext *a0, s32 a1, s32 a2, s32 a3);
+void func_ov028_020d29d4(CDemoContext *a0);
+void func_ov028_020d2a8c(CDemoContext *a0);
+s32 func_ov028_020d2b2c(CDemoContext *a0);
 
 void func_ov028_020d2c7c(CDemoColorFilter *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov028_020d2cb4(CDemoColorFilter *a0, s32 a1);

@@ -5,27 +5,26 @@
 #include "ov028/code_020dd2bc.h"
 #include "ov028/code_020d8888.h"
 
+class CDemoContext;
 struct Unkov028_020da8f4Z;
 struct Unkov028_020da564Z;
 class CDemoErrorState;
-struct Unkov028_020d233c;
 struct Unkov028_020d42a8Y;
 struct Unkov028_020da71c;
 struct Unkov028_020da81c;
 struct Unkov028_020da964;
 struct Unkov028_020daed0;
 
-struct Unkov028_020d8fd8Z;
 class CDemoErrorState : public CDemoState {
 public:
     CDemoErrorState();
     ~CDemoErrorState();
-    virtual void func_v0(struct Unkov028_020d8fd8Z *a1);
-    virtual void func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2);
+    virtual void func_v0(CDemoContext *a1);
+    virtual void func_v1(CDemoContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v5(struct Unkov028_020d8fd8Z *a1);
-    void func_ov028_020da254(struct Unkov028_020d8fd8Z *a1);
+    virtual void func_v5(CDemoContext *a1);
+    void func_ov028_020da254(CDemoContext *a1);
 
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;

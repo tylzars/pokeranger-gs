@@ -47,7 +47,7 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 
-void func_ov028_020d5ac4(u8 *a0) {
+void func_ov028_020d5ac4(struct Unkov028_020d5a4c *a0) {
     struct Unk0200a910 b0;
 
     b0.func_0200a8b8(&b0.mUnk_04, 0x256c, 0);

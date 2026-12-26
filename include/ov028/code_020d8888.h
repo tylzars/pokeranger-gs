@@ -7,23 +7,22 @@
 #include "main/code_0200df78.h"
 #include "ov028/code_020d4e70.h"
 
+class CDemoContext;
 class CDemoTitleState;
 struct Unkov028_020d42a8Z;
-struct Unkov028_020d8fd8Z;
 struct Unkov028_020d8e78B;
 struct Unkov028_020d8f14B;
-struct Unkov028_020d8fd8Z;
 struct Unkov028_020d9020B;
 
 class CDemoSkyState : public CDemoState {
 public:
     CDemoSkyState();
     ~CDemoSkyState();
-    virtual void func_v0(struct Unkov028_020d8fd8Z *a1);
-    virtual void func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2);
+    virtual void func_v0(CDemoContext *a1);
+    virtual void func_v1(CDemoContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v5(struct Unkov028_020d8fd8Z *a1);
+    virtual void func_v5(CDemoContext *a1);
 
     /* 4 */ s32 mUnk_04;
 };
@@ -32,12 +31,12 @@ class CDemoTitleState : public CDemoState {
 public:
     CDemoTitleState();
     ~CDemoTitleState();
-    virtual void func_v0(struct Unkov028_020d8fd8Z *a1);
-    virtual void func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2);
+    virtual void func_v0(CDemoContext *a1);
+    virtual void func_v1(CDemoContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v5(struct Unkov028_020d8fd8Z *a1);
-    void func_ov028_020d91f4(struct Unkov028_020d8fd8Z *a1);
+    virtual void func_v5(CDemoContext *a1);
+    void func_ov028_020d91f4(CDemoContext *a1);
 
     /* 4 */ s32 mUnk_04;
 };

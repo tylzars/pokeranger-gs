@@ -76,7 +76,9 @@ struct Unkov028_020db374 {
     Unkov028_020db374();
     ~Unkov028_020db374();
 
-    /* 0 */ s32 mUnk_00[4];
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ u8 pad_04[0x4];
+    /* 8 */ s32 mUnk_08;
 };
 
 struct Unkov028_020db270 {

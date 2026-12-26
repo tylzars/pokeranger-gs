@@ -50,13 +50,7 @@
 #include "code_0207112c.h"
 #include "main/code_02001000.h"
 
-struct Unkov028_020d2854 {
-    /* 000 */ u8 pad_00[0x638];
-    /* 638 */ s32 mUnk_638[8];
-    /* 658 */ s32 mUnk_658;
-};
-
-s32 func_ov028_020d2854(Unkov028_020d2854 *a0, s32 a1) {
+s32 func_ov028_020d2854(CDemoContext *a0, s32 a1) {
     s32 v1;
     s32 v2;
 
@@ -90,7 +84,7 @@ s32 func_ov028_020d28c0(s32 a0, s32 a1) {
     return 1;
 }
 
-void func_ov028_020d2924(Unkov028_020d29d4Z *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov028_020d2924(CDemoContext *a0, s32 a1, s32 a2, s32 a3) {
     Unk020228b8 *v1;
     s32 v2;
 
@@ -117,11 +111,11 @@ void func_ov028_020d2924(Unkov028_020d29d4Z *a0, s32 a1, s32 a2, s32 a3) {
     func_02022bc4(v1);
 }
 
-static inline s32 Unk020d29d4_Pending(Unkov028_020d29d4Z *a0) {
+static inline s32 Unk020d29d4_Pending(CDemoContext *a0) {
     return (a0->mUnk_1c8 & 8) != 0;
 }
 
-void func_ov028_020d29d4(Unkov028_020d29d4Z *a0) {
+void func_ov028_020d29d4(CDemoContext *a0) {
     Unk020228b8 *v2;
     s32 v3;
 
@@ -161,7 +155,7 @@ void func_ov028_020d29d4(Unkov028_020d29d4Z *a0) {
     }
 }
 
-void func_ov028_020d2a8c(Unkov028_020d29d4Z *a0) {
+void func_ov028_020d2a8c(CDemoContext *a0) {
     UnkStruct_020b617c *v1;
 
     v1 = &data_020b617c;
@@ -185,7 +179,7 @@ void func_ov028_020d2a8c(Unkov028_020d29d4Z *a0) {
     v1->func_020220ac(0xcb, 0xf);
 }
 
-s32 func_ov028_020d2b2c(Unkov028_020d8fd8Z *a0) {
+s32 func_ov028_020d2b2c(CDemoContext *a0) {
     CTouchPanel *gp;
 
     gp = &gGameData.mUnk_00;
@@ -467,7 +461,7 @@ s32 func_ov028_020d32e0(s32 a0) {
     v2 = ((s32 *) a0)[1];
     v3 = ((s32 *) a0)[2];
     v4 = ((s32 *) a0)[3];
-    v5 = &((Unkov028_020d233c *) data_ov028_020dd700)->mUnk_120;
+    v5 = &data_ov028_020dd700->mUnk_120;
     if (v5 != 0) {
         v5->mUnk_18[0].mUnk_14 = v1;
         v5->mUnk_18[1].mUnk_14 = v1;
@@ -496,10 +490,10 @@ s32 func_ov028_020d3354(s32 a0) {
 }
 
 s32 func_ov028_020d3380(s32 *a0) {
-    Unkov028_020d233c *v1;
+    CDemoContext *v1;
 
     v1 = data_ov028_020dd700;
-    func_ov028_020d27fc((Unkov028_020d27fcZ *) v1, (void *) *a0);
+    func_ov028_020d27fc(v1, (void *) *a0);
     v1->mUnk_1cc = v1->mUnk_1cc | 1;
     return 0;
 }

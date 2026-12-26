@@ -448,21 +448,21 @@ s32 func_ov028_020d3bcc(UnkS32x5 *a0) {
 }
 
 s32 func_ov028_020d3bfc(void) {
-    return data_ov028_020dd700->mUnk_08;
+    return data_ov028_020dd700->mUnk_04.mUnk_04.mUnk_00.mUnk_00;
 }
 
 s32 func_ov028_020d3c10(void) {
-    return data_ov028_020dd700->mUnk_0c;
+    return data_ov028_020dd700->mUnk_04.mUnk_04.mUnk_00.mUnk_04;
 }
 
 s32 func_ov028_020d3c24(UnkS32x2 *a0) {
-    Unkov028_020d233c *v1;
+    CDemoContext *v1;
     s32 v2;
 
     v1 = (data_ov028_020dd700);
     v2 = a0->mUnk_04;
-    v1->mUnk_08 = a0->mUnk_00;
-    v1->mUnk_0c = v2;
+    v1->mUnk_04.mUnk_04.mUnk_00.mUnk_00 = a0->mUnk_00;
+    v1->mUnk_04.mUnk_04.mUnk_00.mUnk_04 = v2;
     return 0;
 }
 
@@ -584,8 +584,8 @@ void CDemoObjectManage::func_v6(s32 a1) {
                 (mUnk_08)[v2]->func_v2(1);
             }
         }
-        Unkov028_020d233c *v6 = data_ov028_020dd700;
-        Unk020031ac pos = *(Unk020031ac *) &v6->mUnk_08;
+        CDemoContext *v6 = data_ov028_020dd700;
+        Unk020031ac pos = *(Unk020031ac *) &v6->mUnk_04.mUnk_04.mUnk_00;
         s32 limit = pos.mUnk_04 - 0x60000;
         for (u32 v5 = 0x20; v5 < 0x44; v5 += 6) {
             CActor *v11 = (mUnk_08)[v5];
@@ -617,7 +617,7 @@ s32 CDemoObject::func_v21() {
 }
 
 void CDemoObjectManage::func_v3() {
-    Unkov028_020d233c *v1;
+    CDemoContext *v1;
     u32 v2;
     u32 v7;
     CActor *v8;
@@ -627,7 +627,7 @@ void CDemoObjectManage::func_v3() {
     }
     v1 = (data_ov028_020dd700);
     v2 = mUnk_04;
-    struct Unk020031ac w = *(Unk020031ac *) &v1->mUnk_08;
+    struct Unk020031ac w = *(Unk020031ac *) &v1->mUnk_04.mUnk_04.mUnk_00;
     for (v7 = 0; v7 < mUnk_04; v7++) {
         v8 = (mUnk_08)[v7];
         if (v8 && v8->mUnk_04_0 && func_02003228(w.mUnk_00 - v8->func_v11()->mUnk_00) < 0xc0000) {
@@ -718,8 +718,7 @@ CDemoObject *func_ov028_020d44ec(s32 a0, s32 a1, s32 a2) {
 
     v1 = (CDemoObject *) ((CDemoObjectManage *) a0)->func_02012dd0(a1);
     if (v1) {
-        v2 = (s32) ((CDemoTextureDataManage *) (&((CDemoContext *) data_ov028_020dd700)->mUnk_1b4))
-                 ->func_ov028_020d57d8(a2);
+        v2 = (s32) data_ov028_020dd700->mUnk_1b4.func_ov028_020d57d8(a2);
         v1->func_ov028_020d4788();
         v1->func_02010668(0, 0);
         v1->mUnk_49c.mUnk_18 = (Unkov028_020d5294D *) v2;

@@ -29,6 +29,7 @@
 #include "ov018/code_020d00c0_ov018.h"
 #include "ov027/code_020db65c_types.h"
 #include "ov021/code_020d0be4.h"
+class CDemoContext;
 class CSignMemoContext;
 
 class CActor;
@@ -81,7 +82,6 @@ struct Unkov026_020d1cd4Z;
 struct Unkov026_020d201c;
 struct Unkov027_020e2aa8Z;
 struct Unkov028_020d22b8Z;
-struct Unkov028_020d233c;
 class CDemoState;
 struct Unkov030_020d05acZ;
 class CSignMemoInputState;
@@ -514,11 +514,11 @@ public:
     virtual void ReleaseResource();
     virtual s32 func_v13();
     virtual void func_v14();
-    s32 func_ov028_020d20b8(struct Unkov028_020d233c *a1, s32 a2);
+    s32 func_ov028_020d20b8(CDemoContext *a1, s32 a2);
     void func_ov028_020d21cc();
 
     /* 10 */ CDemoState *mUnk_10;
-    /* 14 */ struct Unkov028_020d233c *mUnk_14;
+    /* 14 */ CDemoContext *mUnk_14;
 };
 
 class CGameTitleScene : public CDemoScene {
