@@ -105,23 +105,14 @@ void OS_Terminate(void);
 }
 #endif
 
-struct Unk02067790;
-
-struct Unk02067790 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-#ifdef __cplusplus
-}
-#endif
+// The entropy words gathered for seeding a random generator.
+typedef struct LowEntropyData {
+    /* 00 */ u32 mTickAndVcount;
+    /* 04 */ u32 mMacAddressAndTickOverflow;
+    /* 08 */ u32 mTickOverflowMacAddressVblankAndGxStat;
+    /* 0c */ u32 mRealTimeClockFirstWord;
+    /* 10 */ u32 mClockSecond;
+    /* 14 */ u32 mMicrophone;
+    /* 18 */ u32 mTouchPanel;
+    /* 1c */ u32 mWmRssiPoolAndButtons;
+} LowEntropyData;

@@ -11,20 +11,20 @@ void OS_GetLowEntropyData(void *a0) {
     u16 v1;
     OSSystemWork *v2;
     u8 *v4;
-    struct Unk02067790 *v5 = a0;
+    LowEntropyData *v5 = a0;
 
     v2 = SYSTEM_WORK_PTR;
     v4 = v2->mNvramUserInfo.mMacAddress;
     v1 = reg_GX_VCOUNT;
-    v5->mUnk_00 = OS_GetTickLo() | (v1 << 0x10);
-    v5->mUnk_04 = (*(u16 *) (v4 + 4) << 0x10) ^ gTickOverflowCount;
-    v5->mUnk_08 = *(u32 *) &v2->mVblankCount ^ ((gTickOverflowCount >> 32) ^ *(u32 *) v4);
-    v5->mUnk_08 = v5->mUnk_08 ^ reg_G3X_GXSTAT;
-    v5->mUnk_0c = v2->mRealTimeClock.mWords[0];
-    v5->mUnk_10 = v2->mRealTimeClock.mWords[1];
-    v5->mUnk_14 = (v2->mMicSamplingData << 0x10) ^ v2->mMicLastAddress;
-    v5->mUnk_18 = (v2->mTouchPanel[0] << 0x10) | v2->mTouchPanel[1];
-    v5->mUnk_1c = reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY | (v2->mUnk_398 << 0x10);
+    v5->mTickAndVcount = OS_GetTickLo() | (v1 << 0x10);
+    v5->mMacAddressAndTickOverflow = (*(u16 *) (v4 + 4) << 0x10) ^ gTickOverflowCount;
+    v5->mTickOverflowMacAddressVblankAndGxStat = *(u32 *) &v2->mVblankCount ^ ((gTickOverflowCount >> 32) ^ *(u32 *) v4);
+    v5->mTickOverflowMacAddressVblankAndGxStat = v5->mTickOverflowMacAddressVblankAndGxStat ^ reg_G3X_GXSTAT;
+    v5->mRealTimeClockFirstWord = v2->mRealTimeClock.mWords[0];
+    v5->mClockSecond = v2->mRealTimeClock.mWords[1];
+    v5->mMicrophone = (v2->mMicSamplingData << 0x10) ^ v2->mMicLastAddress;
+    v5->mTouchPanel = (v2->mTouchPanel[0] << 0x10) | v2->mTouchPanel[1];
+    v5->mWmRssiPoolAndButtons = reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY | (v2->mUnk_398 << 0x10);
 }
 
 void OS_Terminate(void) {

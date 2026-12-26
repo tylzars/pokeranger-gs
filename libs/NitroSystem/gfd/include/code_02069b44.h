@@ -47,7 +47,7 @@ extern "C" {
 #endif
 
 void NNS_GfdResetLnkPlttVramState(void);
-s32 UnpackAnimBankFileWrapper(NNSG2dBinaryFileHeader *a0, s32 *a1);
+s32 UnpackAnimBankFileWrapper(NNSG2dBinaryFileHeader *a0, AnimBank **a1);
 
 #ifdef __cplusplus
 }

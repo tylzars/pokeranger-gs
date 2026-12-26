@@ -172,47 +172,46 @@ void DoTransfer2dObjCharSub(void *source, s32 offset, s32 byteCount) {
 }
 
 void DoTransfer_(NNSGfdVramTransferTask *a0) {
-    s32 (*v1)(...);
+    void (*v1)(void *source, s32 offset, s32 byteCount);
 
-    v1 = gTransferFunctions[((struct Unk02069170 *) a0)->mUnk_00];
-    DC_FlushRange(((struct Unk02069170 *) a0)->mUnk_04, ((struct Unk02069170 *) a0)->mUnk_0c);
-    v1(((struct Unk02069170 *) a0)->mUnk_04, ((struct Unk02069170 *) a0)->mUnk_08,
-       ((struct Unk02069170 *) a0)->mUnk_0c);
+    v1 = gTransferFunctions[a0->mType];
+    DC_FlushRange(a0->mPSrc, a0->mSzByte);
+    v1((void *) a0->mPSrc, a0->mDstAddr, a0->mSzByte);
 }
 
-s32 (*const gTransferFunctions[36])(...) = {(s32(*)(...)) DoTransfer3dTex,
-                                            (s32(*)(...)) DoTransfer3dTexPltt,
-                                            (s32(*)(...)) DoTransfer3dClearImageColor,
-                                            (s32(*)(...)) DoTransfer3dClearImageDepth,
-                                            (s32(*)(...)) DoTransfer2dBG0CharMain,
-                                            (s32(*)(...)) DoTransfer2dBG1CharMain,
-                                            (s32(*)(...)) DoTransfer2dBG2CharMain,
-                                            (s32(*)(...)) DoTransfer2dBG3CharMain,
-                                            (s32(*)(...)) DoTransfer2dBG0ScrMain,
-                                            (s32(*)(...)) DoTransfer2dBG1ScrMain,
-                                            (s32(*)(...)) DoTransfer2dBG2ScrMain,
-                                            (s32(*)(...)) DoTransfer2dBG3ScrMain,
-                                            (s32(*)(...)) DoTransfer2dBG2BmpMain,
-                                            (s32(*)(...)) DoTransfer2dBG3BmpMain,
-                                            (s32(*)(...)) DoTransfer2dObjPlttMain,
-                                            (s32(*)(...)) DoTransfer2dBGPlttMain,
-                                            (s32(*)(...)) DoTransfer2dObjExtPlttMain,
-                                            (s32(*)(...)) DoTransfer2dBGExtPlttMain,
-                                            (s32(*)(...)) DoTransfer2dObjOamMain,
-                                            (s32(*)(...)) DoTransfer2dObjCharMain,
-                                            (s32(*)(...)) DoTransfer2dBG0CharSub,
-                                            (s32(*)(...)) DoTransfer2dBG1CharSub,
-                                            (s32(*)(...)) DoTransfer2dBG2CharSub,
-                                            (s32(*)(...)) DoTransfer2dBG3CharSub,
-                                            (s32(*)(...)) DoTransfer2dBG0ScrSub,
-                                            (s32(*)(...)) DoTransfer2dBG1ScrSub,
-                                            (s32(*)(...)) DoTransfer2dBG2ScrSub,
-                                            (s32(*)(...)) DoTransfer2dBG3ScrSub,
-                                            (s32(*)(...)) DoTransfer2dBG2BmpSub,
-                                            (s32(*)(...)) DoTransfer2dBG3BmpSub,
-                                            (s32(*)(...)) DoTransfer2dObjPlttSub,
-                                            (s32(*)(...)) DoTransfer2dBGPlttSub,
-                                            (s32(*)(...)) DoTransfer2dObjExtPlttSub,
-                                            (s32(*)(...)) DoTransfer2dBGExtPlttSub,
-                                            (s32(*)(...)) DoTransfer2dObjOamSub,
-                                            (s32(*)(...)) DoTransfer2dObjCharSub};
+void (*const gTransferFunctions[36])(void *source, s32 offset, s32 byteCount) = {DoTransfer3dTex,
+                                            DoTransfer3dTexPltt,
+                                            DoTransfer3dClearImageColor,
+                                            DoTransfer3dClearImageDepth,
+                                            DoTransfer2dBG0CharMain,
+                                            DoTransfer2dBG1CharMain,
+                                            DoTransfer2dBG2CharMain,
+                                            DoTransfer2dBG3CharMain,
+                                            DoTransfer2dBG0ScrMain,
+                                            DoTransfer2dBG1ScrMain,
+                                            DoTransfer2dBG2ScrMain,
+                                            DoTransfer2dBG3ScrMain,
+                                            DoTransfer2dBG2BmpMain,
+                                            DoTransfer2dBG3BmpMain,
+                                            DoTransfer2dObjPlttMain,
+                                            DoTransfer2dBGPlttMain,
+                                            DoTransfer2dObjExtPlttMain,
+                                            DoTransfer2dBGExtPlttMain,
+                                            DoTransfer2dObjOamMain,
+                                            DoTransfer2dObjCharMain,
+                                            DoTransfer2dBG0CharSub,
+                                            DoTransfer2dBG1CharSub,
+                                            DoTransfer2dBG2CharSub,
+                                            DoTransfer2dBG3CharSub,
+                                            DoTransfer2dBG0ScrSub,
+                                            DoTransfer2dBG1ScrSub,
+                                            DoTransfer2dBG2ScrSub,
+                                            DoTransfer2dBG3ScrSub,
+                                            DoTransfer2dBG2BmpSub,
+                                            DoTransfer2dBG3BmpSub,
+                                            DoTransfer2dObjPlttSub,
+                                            DoTransfer2dBGPlttSub,
+                                            DoTransfer2dObjExtPlttSub,
+                                            DoTransfer2dBGExtPlttSub,
+                                            DoTransfer2dObjOamSub,
+                                            DoTransfer2dObjCharSub};

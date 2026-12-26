@@ -5,14 +5,14 @@
 #include "code_02069ec0.h"
 
 typedef struct Unk02069d70 {
-    /* 0 */ u16 mUnk_00;
-    /* 4 */ void *mUnk_04;
-    /* 8 */ u32 *mUnk_08;
+    /* 0 */ u16 mNumFrames;
+    /* 4 */ void *mAttributes;
+    /* 8 */ u32 *mFrameAttributes;
 } Unk02069d70;
 
 typedef struct Unk02069d70B {
-    /* 0 */ u16 mUnk_00;
-    /* 4 */ Unk02069d70 *mUnk_04;
+    /* 0 */ u16 mNumSequences;
+    /* 4 */ Unk02069d70 *mSequenceAttrs;
 } Unk02069d70B;
 
 #ifdef __cplusplus

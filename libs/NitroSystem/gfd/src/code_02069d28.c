@@ -18,8 +18,8 @@ s32 UnpackAnimBankFile(NNSG2dBinaryFileHeader *file, AnimBank **bank) {
     return 1;
 }
 
-s32 UnpackAnimBankFileWrapper(NNSG2dBinaryFileHeader *a0, s32 *a1) {
-    return UnpackAnimBankFile(a0, (s32) a1);
+s32 UnpackAnimBankFileWrapper(NNSG2dBinaryFileHeader *a0, AnimBank **a1) {
+    return UnpackAnimBankFile(a0, a1);
 }
 
 void NNS_G2dUnpackNAN(AnimBank *v1) {
@@ -52,13 +52,13 @@ void NNS_G2dUnpackNAN(AnimBank *v1) {
     }
     v1->mExtendedData = OFFSET_PTR(void, v1->mExtendedData, (u32) v1);
     v5 = OFFSET_PTR(Unk02069d70B, v1->mExtendedData, 8);
-    v5->mUnk_04 = OFFSET_PTR(Unk02069d70, v5->mUnk_04, (u32) v5);
-    for (k = 0; k < v5->mUnk_00; k++) {
-        Unk02069d70 *v7 = &v5->mUnk_04[k];
-        v7->mUnk_04 = OFFSET_PTR(void, v7->mUnk_04, (u32) v5);
-        v7->mUnk_08 = OFFSET_PTR(u32, v7->mUnk_08, (u32) v5);
-        for (l = 0; l < v7->mUnk_00; l++) {
-            *(u32 *) ((u8 *) v7->mUnk_08 + l * 4) += (u32) v5;
+    v5->mSequenceAttrs = OFFSET_PTR(Unk02069d70, v5->mSequenceAttrs, (u32) v5);
+    for (k = 0; k < v5->mNumSequences; k++) {
+        Unk02069d70 *v7 = &v5->mSequenceAttrs[k];
+        v7->mAttributes = OFFSET_PTR(void, v7->mAttributes, (u32) v5);
+        v7->mFrameAttributes = OFFSET_PTR(u32, v7->mFrameAttributes, (u32) v5);
+        for (l = 0; l < v7->mNumFrames; l++) {
+            *(u32 *) ((u8 *) v7->mFrameAttributes + l * 4) += (u32) v5;
         }
     }
 }

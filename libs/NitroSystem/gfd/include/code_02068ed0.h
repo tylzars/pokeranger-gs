@@ -3,20 +3,11 @@
 #include "types.h"
 #include "code_02069274.h"
 
-struct Unk02069170;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-struct Unk02069170 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ void *mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
-extern s32 (*const gTransferFunctions[36])(...);
+extern void (*const gTransferFunctions[36])(void *source, s32 offset, s32 byteCount);
 
 void DoTransfer3dTex(void *source, s32 offset, s32 byteCount);
 void DoTransfer3dTexPltt(void *source, s32 offset, s32 byteCount);
