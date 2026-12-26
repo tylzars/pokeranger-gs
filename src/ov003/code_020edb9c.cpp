@@ -1919,105 +1919,102 @@ struct Unkov003_020f1fe0X;
 struct Unkov003_020f209cX;
 
 void CCapturePokemon::func_ov003_020f1e6c(s32 a1) {
-    CCapturePokemon *a0 = (CCapturePokemon *) this;
     s32 v1;
 
-    if (a0->mUnk_21b != 0) {
+    if (mUnk_21b != 0) {
         return;
     }
-    a0->func_02010a04(1, 0);
-    v1 = a0->mUnk_250[a1].mUnk_08;
+    func_02010a04(1, 0);
+    v1 = mUnk_250[a1].mUnk_08;
     switch (v1) {
         case 0:
         case 3:
         case 6:
-            a0->func_v5(8, 1);
+            func_v5(8, 1);
             break;
         default:
             break;
         case 1:
         case 4:
         case 7:
-            a0->func_v5(0x40, 1);
+            func_v5(0x40, 1);
             break;
         case 2:
         case 5:
         case 8:
-            a0->func_v5(0x200, 1);
+            func_v5(0x200, 1);
             break;
         case 9:
-            a0->func_v5(0x10, 1);
+            func_v5(0x10, 1);
             break;
         case 0xa:
-            a0->func_v5(0x80, 1);
+            func_v5(0x80, 1);
             break;
         case 0xb:
-            a0->func_v5(0x400, 1);
+            func_v5(0x400, 1);
             break;
         case 0xc:
-            a0->func_v5(0x10, 1);
+            func_v5(0x10, 1);
             break;
         case 0xd:
-            a0->func_v5(0x80, 1);
+            func_v5(0x80, 1);
             break;
         case 0xe:
-            a0->func_v5(0x400, 1);
+            func_v5(0x400, 1);
             break;
     }
 }
 
 void CCapturePokemon::func_ov003_020f1fe0(s32 a1) {
-    CCapturePokemon *a0 = (CCapturePokemon *) this;
     s32 v1;
 
-    if (a0->mUnk_21b != 0) {
+    if (mUnk_21b != 0) {
         return;
     }
-    v1 = a0->mUnk_250[a1].mUnk_08;
+    v1 = mUnk_250[a1].mUnk_08;
     switch (v1) {
         case 0:
         case 3:
-            a0->func_02010a04(1, 0);
-            a0->func_v5(0x10, 1);
+            func_02010a04(1, 0);
+            func_v5(0x10, 1);
             break;
         default:
             break;
         case 1:
         case 4:
-            a0->func_02010a04(1, 0);
-            a0->func_v5(0x80, 1);
+            func_02010a04(1, 0);
+            func_v5(0x80, 1);
             break;
         case 2:
         case 5:
-            a0->func_02010a04(1, 0);
-            a0->func_v5(0x400, 1);
+            func_02010a04(1, 0);
+            func_v5(0x400, 1);
             break;
     }
 }
 
 void CCapturePokemon::func_ov003_020f209c(s32 a1) {
-    CCapturePokemon *a0 = (CCapturePokemon *) this;
     s32 v1;
 
-    if (a0->mUnk_21b != 0) {
+    if (mUnk_21b != 0) {
         return;
     }
-    v1 = a0->mUnk_250[a1].mUnk_08;
+    v1 = mUnk_250[a1].mUnk_08;
     switch (v1) {
         case 3:
         case 0xc:
-            a0->func_02010a04(1, 0);
-            a0->func_v5(0x20, 1);
+            func_02010a04(1, 0);
+            func_v5(0x20, 1);
             return;
         case 4:
         case 0xd:
-            a0->func_02010a04(1, 0);
-            a0->func_v5(0x100, 1);
+            func_02010a04(1, 0);
+            func_v5(0x100, 1);
             return;
         case 5:
         case 0xe:
-            a0->func_02010a04(1, 0);
-            a0->func_v5(0x800, 1);
+            func_02010a04(1, 0);
+            func_v5(0x800, 1);
             return;
     }
 }

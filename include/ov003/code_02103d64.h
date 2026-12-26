@@ -109,8 +109,7 @@ public:
     /* a2c */ s32 mUnk_a2c;
     /* a30 */ CSkyShadow mUnk_a30;
     /* c90 */ s32 mUnk_c90;
-    /* c94 */ u8 mUnk_c94[0x4];
-    /* c98 */ u8 pad_c98[0x8];
+    /* c94 */ struct Vec3 mUnk_c94;
 };
 
 struct Unkov003_02104950Z {

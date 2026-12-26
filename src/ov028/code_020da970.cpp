@@ -209,24 +209,11 @@ void CDemoWave::func_v3(IDrawableListener *a1) {
 }
 
 void CDemoCloud::func_ov028_020dae4c() {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v3;
-    u32 v4;
-    s32 *v5;
-
-    v1 = 0;
-    u8 *v2 = (u8 *) this;
-    do {
-        v3 = 0;
-        do {
-            v4 = MATH_Rand16_i(&gRandContext, 0);
-            v5 = (s32 *) v2 + v3;
-            v3++;
-            *(s32 *) ((u8 *) v5 + 0x10) = v4;
-        } while (v3 <= 0x14);
-        v1++;
-        v2 += 0x54;
-    } while (v1 <= 0x10);
+    for (s32 i = 0; i <= 0x10; i++) {
+        for (s32 j = 0; j <= 0x14; j++) {
+            mUnk_10[i][j] = MATH_Rand16_i(&gRandContext, 0);
+        }
+    }
     ((UnkVirtuals *) this)->func_v4(1);
     mUnk_04 = -0x1000;
 }

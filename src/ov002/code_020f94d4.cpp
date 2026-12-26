@@ -156,41 +156,40 @@ CFieldPokemon::CFieldPokemon()
 struct Unkov002_020fa0f4Z;
 
 void CFieldPokemon::func_ov002_020f99b4() {
-    CFieldPokemon *a0 = (CFieldPokemon *) this;
     UnkS32x4 *v1 __attribute__((aligned(4)));
     UnkS32x4 sp0;
 
-    a0->mUnk_804 = 0;
-    a0->mUnk_810 = 0x1ccc;
+    mUnk_804 = 0;
+    mUnk_810 = 0x1ccc;
     v1 = &sp0;
     v1->mUnk_00 = 0;
     v1->mUnk_04 = 0;
     v1->mUnk_08 = 0;
     v1->mUnk_0c = 0;
-    a0->mUnk_814.mUnk_00 = 0;
-    a0->mUnk_814.mUnk_04 = sp0.mUnk_04;
-    a0->mUnk_814.mUnk_08 = sp0.mUnk_08;
-    a0->mUnk_814.mUnk_0c = sp0.mUnk_0c;
-    a0->mUnk_85c = 0;
-    a0->mUnk_808 = 1;
-    a0->mUnk_80c = 1;
-    a0->mUnk_860_0 = 0;
-    a0->mUnk_85f = 0;
-    a0->mUnk_860_1 = 0;
-    a0->mUnk_860_2 = 1;
-    a0->mUnk_7dc = a0->mUnk_7dc | 0x80;
-    a0->mUnk_85e = 0;
-    a0->mUnk_838 = 0;
-    a0->mUnk_83c.mUnk_00 = 0;
-    a0->mUnk_83c.mUnk_04 = 0;
-    a0->mUnk_844 = 0;
-    a0->mUnk_848 = 0;
-    a0->mUnk_84c.mUnk_00 = 0;
-    a0->mUnk_84c.mUnk_04 = 0;
-    a0->mUnk_854 = 0;
-    a0->mUnk_858 = 0;
-    a0->mUnk_860_0 = 0;
-    a0->mUnk_824.mUnk_0c = 0x2000;
+    mUnk_814.mUnk_00 = 0;
+    mUnk_814.mUnk_04 = sp0.mUnk_04;
+    mUnk_814.mUnk_08 = sp0.mUnk_08;
+    mUnk_814.mUnk_0c = sp0.mUnk_0c;
+    mUnk_85c = 0;
+    mUnk_808 = 1;
+    mUnk_80c = 1;
+    mUnk_860_0 = 0;
+    mUnk_85f = 0;
+    mUnk_860_1 = 0;
+    mUnk_860_2 = 1;
+    mUnk_7dc = mUnk_7dc | 0x80;
+    mUnk_85e = 0;
+    mUnk_838 = 0;
+    mUnk_83c.mUnk_00 = 0;
+    mUnk_83c.mUnk_04 = 0;
+    mUnk_844 = 0;
+    mUnk_848 = 0;
+    mUnk_84c.mUnk_00 = 0;
+    mUnk_84c.mUnk_04 = 0;
+    mUnk_854 = 0;
+    mUnk_858 = 0;
+    mUnk_860_0 = 0;
+    mUnk_824.mUnk_0c = 0x2000;
 }
 
 void CFieldPokemon::func_v4() {

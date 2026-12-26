@@ -10,7 +10,6 @@
 struct Unk02012dd0Z;
 void *func_ov003_0210f810(struct Unk02012dd0Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 
-struct Unkov003_021105c4Z;
 struct Unk020c15a8_4;
 struct Unkov003_02111e08B;
 class CSkyEnemyObject;

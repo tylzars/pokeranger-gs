@@ -10,8 +10,6 @@
 #include "main/code_02055f40.h"
 
 void CFieldWildPokemon::func_ov002_020fe060(s32 a1, s32 a2) {
-    Unk020108b8 *self = (Unk020108b8 *) this;
-
     CMapPlacementDataLayerRunawayPoint *v1;
     s32 v2;
     s32 v3;
@@ -33,12 +31,12 @@ void CFieldWildPokemon::func_ov002_020fe060(s32 a1, s32 a2) {
     v3 = sp4 * 0x1000;
     sp8.mUnk_00 = sp6 * 0x1000;
     sp8.mUnk_04 = v3;
-    ((CActor *) self)->func_02010a04(1, 0);
-    v4 = (self->mUnk_3f4.mUnk_3e8 & 4) != 0;
+    func_02010a04(1, 0);
+    v4 = (mUnk_7dc & 4) != 0;
     if (v4 == 0) {
-        ((UnkVirtuals *) self)->func_v5(2, 0);
+        func_v5(2, 0);
     }
-    ((UnkVirtuals *) self)->func_v49(&sp8, mUnk_838->mUnk_34);
+    ((UnkVirtuals *) this)->func_v49(&sp8, mUnk_838->mUnk_34);
     if (a2 == 0) {
         return;
     }
@@ -46,5 +44,5 @@ void CFieldWildPokemon::func_ov002_020fe060(s32 a1, s32 a2) {
         return;
     }
     mUnk_1020 = 1;
-    ((CFieldPokemon *) self)->func_ov002_020fa110();
+    func_ov002_020fa110();
 }

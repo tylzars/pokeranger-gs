@@ -479,33 +479,7 @@ s32 CSkyMenuState::func_ov003_02109000() {
     return a;
 }
 
-struct Unkov003_0210919cZ {
-    /* 00 */ s32 pad_00[1];
-};
-
-struct Unkov003_0210919cY {
-    /* 00 */ struct Unkov003_0210919cZ mUnk_00[2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[59];
-    /* fc */ s32 mUnk_fc;
-};
-
-struct Unkov003_0210919cX {
-    /* 000 */ struct Unkov003_0210919cY mUnk_00[3];
-    /* 300 */ s32 pad_300[24];
-    /* 360 */ s32 mUnk_360;
-    /* 364 */ struct UnkS16x2 mUnk_364[2][0xc0];
-    /* 964 */ s32 mUnk_964;
-    /* 968 */ s32 mUnk_968;
-    /* 96c */ s32 mUnk_96c;
-    /* 970 */ s32 mUnk_970;
-    /* 974 */ s32 mUnk_974;
-};
-
 s32 CSkyMenuState::func_ov003_0210919c(s32 a1, s32 a2, s32 a3) {
-    Unkov003_0210919cX *self = (Unkov003_0210919cX *) this;
-
     s32 v1;
     s32 v2;
     s32 i;
@@ -520,7 +494,7 @@ s32 CSkyMenuState::func_ov003_0210919c(s32 a1, s32 a2, s32 a3) {
         v1++;
         mUnk_968 = v1;
         mUnk_964 = a1 + v1 * (a2 - a1) / a3;
-        self->mUnk_00[0].mUnk_08 |= 4;
+        mUnk_08 |= 4;
     }
     mUnk_96c = mUnk_974 - (mUnk_964 >> 1);
     mUnk_970 = mUnk_974 + (mUnk_964 >> 1);

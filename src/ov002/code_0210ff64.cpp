@@ -40,36 +40,14 @@
 #include "main/code_02041f08.h"
 #include "ov002/code_020ffa8c.h"
 
-struct Unkov002_0210ff64Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-    /* 30 */ s32 pad_30[24];
-    /* 90 */ s32 (*mUnk_90)(...);
-    /* 94 */ s32 pad_94[1];
-    /* 98 */ s32 (*mUnk_98)(...);
-};
-
-struct Unkov002_0210ff64Y {
-    /* 0000 */ struct Unkov002_0210ff64Z *mUnk_00;
-    /* 0004 */ s32 pad_04[1989];
-    /* 1f18 */ s32 mUnk_1f18;
-    /* 1f1c */ s32 mUnk_1f1c;
-    /* 1f20 */ s32 pad_1f20[283];
-    /* 238c */ s32 mUnk_238c;
-    /* 2390 */ s32 mUnk_2390;
-    /* 2394 */ s32 mUnk_2394;
-};
-
 s32 CCommuContext::func_ov002_0210ff64(u16 a1, u16 a2, s32 a3) {
-    Unkov002_0210ff64Y *self = (Unkov002_0210ff64Y *) this;
-
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
-    v1 = *(s32 *) ((u8 *) ((UnkVirtuals *) self)->func_v11(-1) + 0x848) != 0;
+    v1 = *(s32 *) ((u8 *) ((UnkVirtuals *) this)->func_v11(-1) + 0x848) != 0;
     if (v1 != 0) {
         return v1;
     }
@@ -77,9 +55,9 @@ s32 CCommuContext::func_ov002_0210ff64(u16 a1, u16 a2, s32 a3) {
     if (v2 != 0) {
         return v2;
     }
-    self->mUnk_238c = a1;
-    self->mUnk_2390 = a2;
-    self->mUnk_2394 = a3;
+    mUnk_238c = a1;
+    mUnk_2390 = a2;
+    mUnk_2394 = a3;
     mUnk_1f18 = 3;
     mUnk_1f1c = 0;
     v3 = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_68;
@@ -123,8 +101,8 @@ s32 CCommuContext::func_ov002_0210ff64(u16 a1, u16 a2, s32 a3) {
                 break;
         }
     }
-    ((UnkVirtuals *) self)->func_v36(v3);
-    return ((UnkVirtuals *) self)->func_v38(v4);
+    ((UnkVirtuals *) this)->func_v36(v3);
+    return ((UnkVirtuals *) this)->func_v38(v4);
 }
 
 static inline BOOL func_ov002_021100d8_inline(const UnkS32x4 &a, const Unk020031ac &b) {
