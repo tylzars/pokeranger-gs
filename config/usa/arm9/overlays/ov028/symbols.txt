@@ -533,11 +533,11 @@ data_ov028_020eca8c kind:bss addr:0x020eca8c
 data_ov028_020eca94 kind:bss addr:0x020eca94
 @1932 kind:bss addr:0x020eca98 local
 data_ov028_020ecaa4 kind:bss addr:0x020ecaa4
-@1932 kind:bss addr:0x020ecd88 local
+@1650 kind:bss addr:0x020ecd88 local
 data_ov028_020ecd94 kind:bss addr:0x020ecd94
 @1932 kind:bss addr:0x020ecda0 local
 data_ov028_020ecdac kind:bss addr:0x020ecdac
-@1932 kind:bss addr:0x020ecdc0 local
+@1587 kind:bss addr:0x020ecdc0 local
 data_ov028_020ecdcc kind:bss addr:0x020ecdcc
 @2598 kind:bss addr:0x020ecddc local
 data_ov028_020ecde8 kind:bss addr:0x020ecde8

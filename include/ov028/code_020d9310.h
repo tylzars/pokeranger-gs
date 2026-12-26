@@ -76,6 +76,7 @@ public:
     virtual void func_v5(struct Unkov028_020d8fd8Z *a1);
 
     /* 4 */ s32 mUnk_04;
+    /* 8 */ s32 mUnk_08;
 };
 
 class CDemoContinueState : public CDemoState {
