@@ -5146,13 +5146,13 @@ _ZTS9CNANRFile kind:data(any) addr:0x020a26a4
 _ZTI9CNANRFile kind:data(any) addr:0x020a26b0
 _ZTV9CNANRFile kind:data(any) addr:0x020a26bc
 data_020a26c4 kind:data(any) addr:0x020a26c4
-_ZTI11CGameSystem kind:data(any) addr:0x020a26d0
-data_020a26d8 kind:data(any) addr:0x020a26d8
-_ZTS11CGameSystem kind:data(any) addr:0x020a26e4
+_ZTI11CGameSystem kind:data(any) addr:0x020a26d0 weak
+__FUNCTION__$3528 kind:data(any) addr:0x020a26d8 local
+_ZTS11CGameSystem kind:data(any) addr:0x020a26e4 weak
 _ZTV11CGameSystem kind:data(any) addr:0x020a26f4
 data_020a26fc kind:data(any) addr:0x020a26fc
-data_020a2704 kind:data(any) addr:0x020a2704
-data_020a2710 kind:data(any) addr:0x020a2710
+@3600 kind:data(any) addr:0x020a2704 local
+@3601 kind:data(any) addr:0x020a2710 local
 _ZTS6CScene kind:data(any) addr:0x020a2720 weak
 _ZTI6CScene kind:data(any) addr:0x020a2728 weak
 _ZTV6CScene kind:data(any) addr:0x020a2730 weak
@@ -5987,7 +5987,7 @@ data_020ab450 kind:bss addr:0x020ab450
 data_020ab48c kind:bss addr:0x020ab48c
 data_020ab4a0 kind:bss addr:0x020ab4a0
 data_020ab4b8 kind:bss addr:0x020ab4b8
-data_020ab4bc kind:bss addr:0x020ab4bc
+@3548 kind:bss addr:0x020ab4bc local
 data_020ab4c8 kind:bss addr:0x020ab4c8
 @1125 kind:bss addr:0x020ab57c local
 data_020ab588 kind:bss addr:0x020ab588
