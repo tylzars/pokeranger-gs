@@ -8,7 +8,6 @@
 #include "code_020d56fc.h"
 
 struct Unkov027_020d22c0B;
-struct Unkov027_020d3cf4;
 struct RecvCommand;
 struct Unkov027_020d54a0Z;
 struct Unkov027_020eac90;

@@ -23,9 +23,6 @@ struct Unkov027_020d0f8cZ;
 struct PlayerProfile;
 struct Unkov027_020d14e8Z;
 struct Unkov027_020d166c;
-struct Unkov027_020d3cf4;
-struct Unkov027_020d4980;
-struct Unkov027_020d4980B;
 
 struct Unkov027_020d0d58Z {
     /* 0 */ s32 pad_00[3];
@@ -80,30 +77,6 @@ struct Unkov027_020d14e8Z {
 struct Unkov027_020d166c {
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ u16 mUnk_04;
-};
-
-struct Unkov027_020d4980B {
-    /* 0 */ u8 pad_00[0x1];
-};
-
-struct Unkov027_020d4980 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
-    /* 4 */ u8 mUnk_04;
-    /* 5 */ struct Unkov027_020d4980B mUnk_05;
-    /* 6 */ u8 pad_06[0xba];
-};
-
-struct Unkov027_020d3cf4 {
-    /* 000 */ u8 pad_00[0x154];
-    /* 154 */ struct Unkov027_020d4980 mUnk_154[6];
-    /* 5d4 */ u8 pad_5d4[0x60];
-    /* 634 */ struct Unkov027_020d3cf4 *mUnk_634[18];
-    /* 67c */ u8 mUnk_67c;
-    /* 67d */ u8 pad_67d[0x2];
-    /* 67f */ u8 mUnk_67f;
 };
 
 void func_ov027_020d0e0c(s32 a0, s32 a1, s32 a2, void *a3);
