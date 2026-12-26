@@ -139,11 +139,11 @@ __sinit_ov030_020d5948 kind:function(arm,size=0x2c) addr:0x020d5948
 .p__sinit_ov030_020d591c kind:data(word) addr:0x020d5984
 .p__sinit_ov030_020d5948 kind:data(word) addr:0x020d5988
 _ZTI14CSignMemoScene kind:data(any) addr:0x020d59a0 weak
-__FUNCTION__$5267 kind:data(byte[13]) addr:0x020d59ac local
-__FUNCTION__$5275 kind:data(any) addr:0x020d59bc local
+__FUNCTION__$5323 kind:data(byte[13]) addr:0x020d59ac local
+__FUNCTION__$5331 kind:data(any) addr:0x020d59bc local
 _ZTS14CSignMemoScene kind:data(byte[17]) addr:0x020d59cc weak
 _ZTV14CSignMemoScene kind:data(any) addr:0x020d59e0
-@5380 kind:data(byte[18]) addr:0x020d5a2c local
+@5436 kind:data(byte[18]) addr:0x020d5a2c local
 _ZTI16CSignMemoContext kind:data(any) addr:0x020d5a40
 _ZTV16CSignMemoContext kind:data(any) addr:0x020d5a48
 _ZTS16CSignMemoContext kind:data(byte[19]) addr:0x020d5a54

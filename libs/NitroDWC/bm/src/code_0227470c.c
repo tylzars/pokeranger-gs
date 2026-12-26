@@ -277,7 +277,7 @@ s32 DWC_BM_Init(void *work) {
 
     pages = work;
     MI_CpuFill8(pages, 0, 0x700);
-    if (ReadNvramEntriesOffset((struct Unkov004_02274e38 *) pages) == 0) {
+    if (ReadNvramEntriesOffset(pages) == 0) {
         return -0x2711;
     }
     MATHi_CRC16InitTableRev(pages->mCrcTable, 0xa001);
@@ -301,15 +301,15 @@ s32 DWC_BM_Init(void *work) {
     }
     if (valid[0] == 0 && valid[1] == 0 && valid[2] == 0 && valid[3] == 0) {
         InitNvramEntries(pages->mPages);
-        return WriteNvramEntriesWithCrc16((u8 *) pages) != FALSE ? 0 : -0x2710;
+        return WriteNvramEntriesWithCrc16(pages) != FALSE ? 0 : -0x2710;
     }
     if ((valid[0] == 0 || valid[1] == 0) && (valid[2] == 0 || valid[3] == 0)) {
         InitNvramEntries(pages->mPages);
-        return WriteNvramEntriesWithCrc16((u8 *) pages) != FALSE ? 0 : -0x2710;
+        return WriteNvramEntriesWithCrc16(pages) != FALSE ? 0 : -0x2710;
     }
     if (valid[0] == 0 && valid[1] == 0) {
         InitNvramEntries(pages->mPages);
-        return WriteNvramEntriesWithCrc16((u8 *) pages) != FALSE ? -0x2713 : -0x2710;
+        return WriteNvramEntriesWithCrc16(pages) != FALSE ? -0x2713 : -0x2710;
     }
     if (valid[0] == 0) {
         initPage(pages->mPages, 0);
@@ -334,7 +334,7 @@ s32 DWC_BM_Init(void *work) {
             dropped = 1;
         }
     }
-    if (WriteNvramEntriesWithCrc16((u8 *) pages) == FALSE) {
+    if (WriteNvramEntriesWithCrc16(pages) == FALSE) {
         return -0x2710;
     }
     return dropped != 0 ? -0x2712 : 0;

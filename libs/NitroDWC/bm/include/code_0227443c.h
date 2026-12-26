@@ -2,13 +2,13 @@
 
 #include "types.h"
 
-struct Unkov004_02274e38;
+struct NvramPages;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-s32 ReadNvramEntriesOffset(struct Unkov004_02274e38 *a0);
+s32 ReadNvramEntriesOffset(struct NvramPages *pages);
 
 #ifdef __cplusplus
 }

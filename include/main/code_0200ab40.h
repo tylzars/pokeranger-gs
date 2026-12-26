@@ -4,7 +4,7 @@
 #include "unk_plain_types.h"
 struct UnkStruct_0200ab40;
 #include "types.h"
-#include "main/oam_attr.h"
+#include "code_0206a700.h"
 #include "main/code_020023ac.h"
 #include "main/code_02009e6c.h"
 #include "screen_data_unpack.h"
@@ -20,7 +20,7 @@ struct Unk0200b91c;
 struct CG2DCell {
     CG2DCell();
     ~CG2DCell();
-    s32 func_0200b300(s32 a1, struct Unk0206a700Y *a2, s32 a3, s32 a4, struct UnkS32x2 *a5);
+    s32 func_0200b300(s32 a1, GXOamAttr *a2, s32 a3, s32 a4, struct UnkS32x2 *a5);
     s32 func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, struct UnkS32x2 *a5, s32 a6);
     void func_0200b908();
     s32 func_0200b874(s32 a1);
@@ -96,9 +96,9 @@ struct UnkStruct_0200ab40 {
     ~UnkStruct_0200ab40();
     s32 func_0200ac1c(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 func_0200aca8(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 func_0200af00(s32 a1, s32 a2, struct Unk0200ad34_2 *a3, s32 a4, struct UnkS32x2 *a5, MtxFx22 *a6,
-                      s32 a7, s32 a8, s32 a9, s32 a10, s32 a11);
-    s32 func_0200ad34(s32 a1, s32 a2, struct Unk0206a700Y *a3, s32 a4, struct UnkS32x2 *a5, s32 a6, s32 a7, s32 a8);
+    s32 func_0200af00(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct UnkS32x2 *a5, MtxFx22 *a6, s32 a7, s32 a8, s32 a9,
+                      s32 a10, s32 a11);
+    s32 func_0200ad34(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct UnkS32x2 *a5, s32 a6, s32 a7, s32 a8);
 
     /* 00 */ CNCGRFile mUnk_00;
     /* 1c */ CNCLRFile mUnk_1c;
@@ -114,7 +114,7 @@ void func_0200abec(s32 a0);
 void func_0200abfc(s32 a0);
 void func_0200ac0c(s32 a0);
 s32 func_0200b0dc(void *a0, s32 a1);
-s32 func_0200b110(s32 a0, s32 a1, struct Unk0206a700Y *a2, s32 a3);
+s32 func_0200b110(s32 a0, s32 a1, GXOamAttr *a2, s32 a3);
 struct CG2DCell *func_0200b248(struct CG2DCell *a0);
 void func_0200b294(void *a0);
 void func_0200b298(void **a0);

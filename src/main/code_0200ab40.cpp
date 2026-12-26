@@ -90,23 +90,23 @@ s32 UnkStruct_0200ab40::func_0200aca8(s32 a1, s32 a2, s32 a3, s32 a4) {
     return 0;
 }
 
-s32 UnkStruct_0200ab40::func_0200ad34(s32 a1, s32 a2, struct Unk0206a700Y *a3, s32 a4, struct UnkS32x2 *a5, s32 a6,
-                                      s32 a7, s32 a8) {
+s32 UnkStruct_0200ab40::func_0200ad34(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct UnkS32x2 *a5, s32 a6, s32 a7,
+                                      s32 a8) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
-    struct Unk0206a700Y *v3;
+    GXOamAttr *v3;
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unk0206a700Y *v7;
+    GXOamAttr *v7;
     s32 v8;
     s32 v9;
     s32 v10;
     s32 v11;
-    struct Unk0206a700Y *v12;
+    GXOamAttr *v12;
     s32 v13;
     s32 v14;
-    struct Unk0206a700Y *v15;
+    GXOamAttr *v15;
     u32 v16;
     s32 v17;
 
@@ -117,10 +117,9 @@ s32 UnkStruct_0200ab40::func_0200ad34(s32 a1, s32 a2, struct Unk0206a700Y *a3, s
         v2 = 0;
     }
     v3 = a3;
-    if (v2 != 0 &&
-        (v1 = (s32) func_0206a700((GXOamAttr *) v3, (u16) a4,
-                                  (const NNSG2dCellDataWithBR *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)), 0,
-                                  (const s32 *) a5, 0, 0)) != 0) {
+    if (v2 != 0 && (v1 = (s32) func_0206a700(
+                        v3, (u16) a4, (const NNSG2dCellDataWithBR *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)),
+                        0, (const s32 *) a5, 0, 0)) != 0) {
         func_0200b110(mUnk_38.mUnk_18->mMappingMode, a1, v3, v1);
         v4 = mUnk_70;
         if (v4 > 0) {
@@ -182,23 +181,23 @@ s32 UnkStruct_0200ab40::func_0200ad34(s32 a1, s32 a2, struct Unk0206a700Y *a3, s
     return v1;
 }
 
-s32 UnkStruct_0200ab40::func_0200af00(s32 a1, s32 a2, struct Unk0200ad34_2 *a3, s32 a4, struct UnkS32x2 *a5,
-                                      MtxFx22 *a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11) {
+s32 UnkStruct_0200ab40::func_0200af00(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct UnkS32x2 *a5, MtxFx22 *a6, s32 a7,
+                                      s32 a8, s32 a9, s32 a10, s32 a11) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
-    struct Unk0206a700Y *v3;
+    GXOamAttr *v3;
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unk0206a700Y *v7;
+    GXOamAttr *v7;
     s32 v8;
     s32 v9;
     s32 v10;
     s32 v11;
-    struct Unk0206a700Y *v12;
+    GXOamAttr *v12;
     s32 v13;
     s32 v14;
-    struct Unk0206a700Y *v15;
+    GXOamAttr *v15;
     u32 v16;
     s32 v17;
 
@@ -209,10 +208,9 @@ s32 UnkStruct_0200ab40::func_0200af00(s32 a1, s32 a2, struct Unk0200ad34_2 *a3, 
         v2 = 0;
     }
     v3 = a3;
-    if (v2 != 0 &&
-        (v1 = (s32) func_0206a700((GXOamAttr *) v3, (u16) a4,
-                                  (const NNSG2dCellDataWithBR *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)),
-                                  (const MtxFx22 *) a6, (const s32 *) a5, (u16) a7, a8)) != 0) {
+    if (v2 != 0 && (v1 = (s32) func_0206a700(
+                        v3, (u16) a4, (const NNSG2dCellDataWithBR *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)),
+                        (const MtxFx22 *) a6, (const s32 *) a5, (u16) a7, a8)) != 0) {
         func_0200b110(mUnk_38.mUnk_18->mMappingMode, a1, v3, v1);
         v4 = mUnk_70;
         if (v4 > 0) {
@@ -281,7 +279,7 @@ s32 func_0200b0dc(void *a0, s32 a1) {
     return v1->func_v0(a0, a1, 0, 0);
 }
 
-s32 func_0200b110(s32 a0, s32 a1, struct Unk0206a700Y *a2, s32 a3) {
+s32 func_0200b110(s32 a0, s32 a1, GXOamAttr *a2, s32 a3) {
     s32 v1;
     s32 v3;
     s32 v2;
@@ -348,13 +346,13 @@ void CG2DCell::func_0200b2c0() {
     }
 }
 
-s32 CG2DCell::func_0200b300(s32 a1, struct Unk0206a700Y *a2, s32 a3, s32 a4, struct UnkS32x2 *a5) {
+s32 CG2DCell::func_0200b300(s32 a1, GXOamAttr *a2, s32 a3, s32 a4, struct UnkS32x2 *a5) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
-    struct Unk0206a700Y *v6;
+    GXOamAttr *v6;
     s32 v7;
     s32 v8;
     u32 v9;

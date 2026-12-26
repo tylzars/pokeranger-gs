@@ -44,8 +44,8 @@ const s32 data_0209bcb0[16] = {0, 6, 5, 4, 3, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0};
 s32 UnkStruct_02029a00::func_02029ac4(s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk02029a00Tex *v4;
-    struct Unk02029a00Tex *v5;
+    struct Unk02029a00B *v4;
+    struct Unk02029a00B *v5;
     CTexture *v6;
 
     v1 = 1;
@@ -75,8 +75,8 @@ s32 UnkStruct_02029a00::func_02029ac4(s32 a1) {
 s32 UnkStruct_02029a00::func_02029c04(s32 a1) {
     s32 v1;
     u32 v2;
-    struct Unk02029a00Tex *v4;
-    struct Unk02029a00Tex *v5;
+    struct Unk02029a00B *v4;
+    struct Unk02029a00B *v5;
     CTexture *v6;
 
     v1 = -1;
@@ -120,8 +120,8 @@ s32 UnkStruct_02029a00::func_02029d8c(s32 a1) {
     s32 v1;
     s32 v2;
     CBinaryFileLoadManage *v3 __attribute__((aligned(4)));
-    struct Unk02029a00Pltt *v4;
-    struct Unk02029a00Pltt *v5;
+    struct Unk02029a00C *v4;
+    struct Unk02029a00C *v5;
     struct Unkov002_02113460Y *v6;
 
     v1 = 1;
@@ -153,9 +153,9 @@ s32 UnkStruct_02029a00::func_02029d8c(s32 a1) {
 s32 UnkStruct_02029a00::func_02029e9c(s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk02029a00Pltt *v3;
+    struct Unk02029a00C *v3;
     CBinaryFileLoadManage *v4 __attribute__((aligned(4)));
-    struct Unk02029a00Pltt *v5;
+    struct Unk02029a00C *v5;
     struct Unkov002_02113460Y *v6;
 
     v1 = -1;
@@ -198,8 +198,8 @@ s32 UnkStruct_02029a00::func_02029f84(s32 a1) {
 s32 UnkStruct_02029a00::func_02029ff4(s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk02029a00File *v3;
-    struct Unk02029a00File *v4;
+    struct Unk02029a00D *v3;
+    struct Unk02029a00D *v4;
 
     v1 = 1;
     if (func_0202a34c(2, a1) == -1) {
@@ -221,7 +221,7 @@ s32 UnkStruct_02029a00::func_02029ff4(s32 a1) {
 s32 UnkStruct_02029a00::func_0202a09c(s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk02029a00Res *v3;
+    struct Unk02029a00F *v3;
 
     v1 = 1;
     if (func_0202a34c(3, a1) == -1) {
@@ -273,8 +273,8 @@ void UnkStruct_02029a00::func_0202a1c0(struct Unk02010668 *a1) {
 }
 
 void UnkStruct_02029a00::func_0202a1d0(s32 a1) {
-    struct Unk02029a00Tex *v1;
-    struct Unk02029a00Tex *v2;
+    struct Unk02029a00B *v1;
+    struct Unk02029a00B *v2;
     u32 v3;
 
     v1 = mUnk_38;
@@ -295,8 +295,8 @@ void UnkStruct_02029a00::func_0202a1d0(s32 a1) {
 }
 
 void UnkStruct_02029a00::func_0202a23c(s32 a1) {
-    struct Unk02029a00Pltt *v1;
-    struct Unk02029a00Pltt *v2;
+    struct Unk02029a00C *v1;
+    struct Unk02029a00C *v2;
     s32 v3;
 
     v1 = mUnk_100;
@@ -317,8 +317,8 @@ void UnkStruct_02029a00::func_0202a23c(s32 a1) {
 }
 
 void UnkStruct_02029a00::func_0202a290(s32 a1) {
-    struct Unk02029a00File *v1;
-    struct Unk02029a00File *v2;
+    struct Unk02029a00D *v1;
+    struct Unk02029a00D *v2;
 
     v1 = mUnk_1c0;
     v2 = &v1[a1];
@@ -335,8 +335,8 @@ void UnkStruct_02029a00::func_0202a290(s32 a1) {
 }
 
 void UnkStruct_02029a00::func_0202a2e0(s32 a1) {
-    struct Unk02029a00Res *v1;
-    struct Unk02029a00Res *v2;
+    struct Unk02029a00F *v1;
+    struct Unk02029a00F *v2;
 
     v1 = mUnk_240;
     v2 = &v1[a1];

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+
+struct NvramPages;
 #include "code_02274480.h"
 #include "code_0227425c.h"
 #include "wifi_settings_nvram_backup.h"
@@ -9,7 +11,7 @@
 extern "C" {
 #endif
 
-BOOL WriteNvramEntriesWithCrc16(u8 *a0);
+BOOL WriteNvramEntriesWithCrc16(struct NvramPages *pages);
 
 #ifdef __cplusplus
 }

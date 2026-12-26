@@ -6,19 +6,14 @@
 
 struct Unkov004_022ef470_3 data_ov004_022ef470;
 
-struct Unkov004_02275a40 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-};
-
 s32 DWC_Free(s32 a0, void *a1, s32 a2) {
-    struct Unkov004_02275a40 *v1;
+    struct DwcAllocHeader *v1;
 
     if (a1 == 0) {
         return a0;
     }
     v1 = GetDwcAllocHeader(a1);
-    return ((s32(*)()) data_ov004_022ef468.mUnk_00)(a0, v1, v1->mUnk_04 + 0x20);
+    return ((s32(*)()) data_ov004_022ef468.mUnk_00)(a0, v1, v1->mSize + 0x20);
 }
 
 s32 MI_CpuFill8();

@@ -4,17 +4,37 @@
 #include "code_02069f44.h"
 #include "code_02070e08.h"
 
-// One OAM entry as four halfwords; the cell code writes the three attribute halfwords.
+// One OAM entry; the cell code writes the three attribute halfwords.
 typedef struct GXOamAttr {
-    /* 00 */ u16 mAttrs[4];
+    union {
+        u16 mAttrs[4];
+        struct {
+            union {
+                u32 mUnk_00;
+                struct {
+                    u32 mUnk_00_0 : 14;
+                    u32 mUnk_00_14 : 2;
+                    u32 mUnk_00_16 : 14;
+                    u32 mUnk_00_30 : 2;
+                };
+            };
+            union {
+                s32 mUnk_04;
+                struct {
+                    u32 mUnk_04_0 : 10;
+                    u32 mUnk_04_10 : 22;
+                };
+            };
+        };
+    };
 } GXOamAttr;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-u16 func_0206a700(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellDataWithBR *pCell,
-                  const MtxFx22 *pMtxSR, const s32 *pBaseTrans, u16 affineIndex, BOOL bDoubleAffine);
+u16 func_0206a700(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellDataWithBR *pCell, const MtxFx22 *pMtxSR,
+                  const s32 *pBaseTrans, u16 affineIndex, BOOL bDoubleAffine);
 
 #ifdef __cplusplus
 }

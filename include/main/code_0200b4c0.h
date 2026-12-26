@@ -7,7 +7,6 @@
 #include "main/code_02001de8.h"
 #include "code_020697b0.h"
 
-struct Unk0206a700Y;
 struct Unk0200b4c0B;
 struct Unk0200b91c;
 struct CG2DCell;
@@ -170,5 +169,5 @@ s32 func_0200b91c(void *a0, s32 a1, struct Unk0200b91c *a2, void *a3);
 struct Unk0200b91c *func_0200b9bc(struct Unk0200b91c *a0);
 struct Unk0200b91c *func_0200b9e0(struct Unk0200b91c *a0);
 void func_0200bb50(void);
-void func_0200bbbc(class CTexture *a0, struct Unk0200bbbcY *a1, s32 a2);
-void func_0200bd90(class CTextureBase *a0, struct Unk0200bbbcY *a1, s32 a2);
+void func_0200bbbc(CTexture *a0, struct Unk0200bbbcY *a1, s32 a2);
+void func_0200bd90(CTextureBase *a0, struct Unk0200bbbcY *a1, s32 a2);
