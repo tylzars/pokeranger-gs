@@ -83,47 +83,17 @@ s32 func_ov028_020d9e38(...);
 
 CDemoGameTitleState::CDemoGameTitleState() {}
 
-struct Unkov028_020da8f4 {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x4];
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x4];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ u8 mUnk_18[0x8c4];
-    /* 8dc */ s32 mUnk_8dc;
-    /* 8e0 */ s32 mUnk_8e0;
-    /* 8e4 */ s32 mUnk_8e4;
-    /* 8e8 */ s32 mUnk_8e8;
-};
-
-struct Unkov028_020dae4c {
-    /* 00 */ u8 mUnk_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4c];
-};
-
-struct Unkov028_020da4c4 {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ struct Unkov028_020da8f4 mUnk_04;
-    /* 08f0 */ struct Unkov028_020dae4c mUnk_8f0;
-    /* 0944 */ u8 pad_944[0x107c];
-    /* 19c0 */ s32 mUnk_19c0;
-    /* 19c4 */ u8 pad_19c4[0x4];
-    /* 19c8 */ Unkov028_020db270 mUnk_19c8;
-};
-
 void CDemoGameTitleState::func_v0(CDemoContext *param_1) {
     CDemoContext *a1 = param_1;
-    struct Unkov028_020da4c4 *v1;
+    UnkStruct_020da2ac *v1;
 
     a1->mUnk_1dc = 0x3f;
     a1->mUnk_04.mUnk_04.mUnk_00.mUnk_00 = 0x80000;
     a1->mUnk_04.mUnk_04.mUnk_00.mUnk_04 = 0x60000;
     func_ov028_020d5ac4(&a1->mUnk_168);
-    v1 = (Unkov028_020da4c4 *) a1->mUnk_178;
+    v1 = a1->mUnk_178;
     v1->mUnk_00 = v1->mUnk_00 | 8;
-    func_ov028_020da4c4((s32 *) a1->mUnk_178);
+    a1->mUnk_178->func_ov028_020da4c4();
     a1->mUnk_1c8 = a1->mUnk_1c8 | 4;
     GX_SetVisiblePlane(0x3);
     GXS_SetVisiblePlane(0);

@@ -1,3 +1,4 @@
+#include "ov028/code_020dab74.h"
 #include "ov028/code_020d34e4.h"
 #include "unk_plain_types.h"
 #include "main/code_02000b98.h"
@@ -466,18 +467,18 @@ s32 func_ov028_020d3c24(UnkS32x2 *a0) {
 }
 
 s32 func_ov028_020d3c44(s32 *a0) {
-    struct Unkov028_020ecde8 *v1;
+    UnkStruct_020da2ac *v1;
 
     v1 = data_ov028_020dd700->mUnk_178;
-    func_ov028_020da88c((s32) v1, &v1->mUnk_1be8, v1->mUnk_8e4, a0[0], a0[1]);
+    v1->func_ov028_020da88c(&((UnkStruct_020da2acTail *) v1)->mUnk_1be8, v1->mUnk_04.mUnk_8e0, a0[0], a0[1]);
     return 0;
 }
 
 s32 func_ov028_020d3c80(s32 *a0) {
-    struct Unkov028_020ecde8 *v1;
+    UnkStruct_020da2ac *v1;
 
     v1 = data_ov028_020dd700->mUnk_178;
-    func_ov028_020da88c((s32) v1, &v1->mUnk_1bf8, v1->mUnk_1c08, a0[0], a0[1]);
+    v1->func_ov028_020da88c(&((UnkStruct_020da2acTail *) v1)->mUnk_1bf8, ((UnkStruct_020da2acTail *) v1)->mUnk_1c08, a0[0], a0[1]);
     return 0;
 }
 

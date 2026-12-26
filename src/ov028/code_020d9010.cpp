@@ -98,7 +98,7 @@ void CDemoTitleState::func_v0(CDemoContext *param_1) {
     a1->mUnk_1dc = 0x3f;
     a1->mUnk_04.mUnk_04.mUnk_00.mUnk_00 = 0x80000;
     a1->mUnk_04.mUnk_04.mUnk_00.mUnk_04 = 0x60000;
-    func_ov028_020da4c4((s32 *) a1->mUnk_178);
+    a1->mUnk_178->func_ov028_020da4c4();
     a1->mUnk_16c.mUnk_00 = (a1->mUnk_16c.mUnk_00 | 5) & ~2;
     a1->mUnk_1c8 = a1->mUnk_1c8 | 4;
     SetVisiblePlane_inline((GetVisiblePlane_inline() | 3) & ~0x18);
@@ -158,7 +158,7 @@ void CDemoTitleState::func_ov028_020d91f4(CDemoContext *a1) {
     a1->mUnk_17c.func_0200e978();
     a1->mUnk_1b4.func_ov028_020d59fc();
     func_ov028_020d42a8(a1->mUnk_1d8);
-    func_ov028_020da7e0((s32 *) a1->mUnk_178);
+    a1->mUnk_178->func_ov028_020da7e0();
 }
 
 CDemoTitleState::~CDemoTitleState() {}

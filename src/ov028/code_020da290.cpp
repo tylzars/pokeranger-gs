@@ -92,38 +92,28 @@ UnkStruct_020da2ac::UnkStruct_020da2ac() : mUnk_00(0) {}
 
 UnkStruct_020da2ac::~UnkStruct_020da2ac() {}
 
-s32 func_ov028_020da4c4(s32 *a0) {
+s32 UnkStruct_020da2ac::func_ov028_020da4c4() {
     s32 v1;
     s32 v2;
 
-    v1 = (*a0 & 2) != 0;
+    v1 = (mUnk_00 & 2) != 0;
     if (v1 != 0) {
         return v1;
     }
-    *a0 = *a0 | 2;
-    MI_CpuFill8(a0 + 1786, 0, 0x10);
-    func_ov028_020da8f4((Unkov028_020da8f4Z *) (a0 + 1));
-    func_ov028_020dae4c((Unkov028_020dae4cY *) (a0 + 572));
-    func_ov028_020db270((Unkov028_020db270 *) (a0 + 1650));
-    MI_CpuFill8(a0 + 1790, 0, 0x10);
-    v2 = (*a0 & 8) != 0;
+    mUnk_00 = mUnk_00 | 2;
+    MI_CpuFill8(&((UnkStruct_020da2acTail *) this)->mUnk_1be8, 0, 0x10);
+    mUnk_04.func_ov028_020da8f4();
+    mUnk_8f0.func_ov028_020dae4c();
+    mUnk_19c8.func_ov028_020db270();
+    MI_CpuFill8(&((UnkStruct_020da2acTail *) this)->mUnk_1bf8, 0, 0x10);
+    v2 = (mUnk_00 & 8) != 0;
     if (v2 == 1) {
         data_020b6468.func_02022f5c();
     }
-    return func_ov028_020da564((Unkov028_020da564Z *) a0);
+    return func_ov028_020da564();
 }
 
-struct Unkov028_020da564Z {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ s32 pad_04[567];
-    /* 08e0 */ s32 mUnk_8e0;
-    /* 08e4 */ s32 pad_8e4[1079];
-    /* 19c0 */ s32 mUnk_19c0;
-    /* 19c4 */ s32 pad_19c4[1];
-    /* 19c8 */ u8 mUnk_19c8[0x4];
-};
-
-s32 func_ov028_020da564(Unkov028_020da564Z *a0) {
+s32 UnkStruct_020da2ac::func_ov028_020da564() {
     s32 v1;
     CDemoContext *v3;
     u32 v4;
@@ -131,22 +121,22 @@ s32 func_ov028_020da564(Unkov028_020da564Z *a0) {
     u32 v6;
     s32 v7;
 
-    v1 = (a0->mUnk_00 & 4) != 0;
+    v1 = (mUnk_00 & 4) != 0;
     if (v1 != 0) {
         return v1;
     }
-    a0->mUnk_00 = a0->mUnk_00 | 5;
+    mUnk_00 = mUnk_00 | 5;
     v3 = data_ov028_020dd700;
     for (u32 v2 = 0; v2 < 2; v2++) {
         v3->mUnk_17c.func_0200e724(data_ov028_020dc940[v2], -1, 5, 0, 0, 0, 0, 0, 0);
     }
-    ((CActor *) a0->mUnk_19c8)->func_ov028_020db290();
+    mUnk_19c8.func_ov028_020db290();
     for (v4 = 0; v4 < 2; v4++) {
         v3->mUnk_1b4.func_ov028_020d57d8(data_ov028_020dc938[v4]);
     }
-    a0->mUnk_8e0 = (s32) v3->mUnk_1b4.func_ov028_020d5954(0x257f);
-    a0->mUnk_19c0 = (s32) v3->mUnk_1b4.func_ov028_020d5954(0x257d);
-    v5 = (a0->mUnk_00 & 8) != 0;
+    mUnk_04.mUnk_8dc = (struct Unkov028_020dabd8X *) v3->mUnk_1b4.func_ov028_020d5954(0x257f);
+    mUnk_8f0.mUnk_10d0 = (struct Unkov028_020dabd8X *) v3->mUnk_1b4.func_ov028_020d5954(0x257d);
+    v5 = (mUnk_00 & 8) != 0;
     if (v5 == 1) {
         data_020b6468.func_02025e2c(5, data_020b6468.func_02023648(5), 0);
         data_020b6468.func_020266bc(5, -1);
@@ -161,23 +151,24 @@ s32 func_ov028_020da564(Unkov028_020da564Z *a0) {
     return v7;
 }
 
-s32 func_ov028_020da71c(Unkov028_020da71c *a0, s32 a1) {
+s32 UnkStruct_020da2ac::func_ov028_020da71c(s32 a1) {
     s32 v1;
     UnkVirtuals *v2;
     UnkVirtuals *v3;
     s32 v4;
+    UnkStruct_020da2acTail *a0 = (UnkStruct_020da2acTail *) this;
 
-    v1 = (a0->mUnk_00 & 1) != 0;
+    v1 = (mUnk_00 & 1) != 0;
     if (v1 == 0) {
         return v1;
     }
-    a0->mUnk_8e4 = func_ov028_020da8ac(a0, &a0->mUnk_1be8);
-    v2 = (UnkVirtuals *) &a0->mUnk_04;
+    mUnk_04.mUnk_8e0 = func_ov028_020da8ac(&a0->mUnk_1be8);
+    v2 = (UnkVirtuals *) &mUnk_04;
     v2->func_v4(a1);
-    v3 = (UnkVirtuals *) &a0->mUnk_8f0;
+    v3 = (UnkVirtuals *) &mUnk_8f0;
     v3->func_v4(a1);
-    a0->mUnk_1c08 = func_ov028_020da8ac(a0, &a0->mUnk_1bf8);
-    v4 = (a0->mUnk_00 & 8) != 0;
+    a0->mUnk_1c08 = func_ov028_020da8ac(&a0->mUnk_1bf8);
+    v4 = (mUnk_00 & 8) != 0;
     if (v4 != 1) {
         return v4;
     }
@@ -185,39 +176,39 @@ s32 func_ov028_020da71c(Unkov028_020da71c *a0, s32 a1) {
     data_020b6468.func_020232c8(a1);
 }
 
-void func_ov028_020da7e0(s32 *a0) {
-    func_ov028_020da964((Unkov028_020da964 *) (a0 + 1));
-    func_ov028_020daed0((Unkov028_020daed0 *) (a0 + 572));
-    func_ov028_020db288(a0 + 1650);
+void UnkStruct_020da2ac::func_ov028_020da7e0() {
+    mUnk_04.func_ov028_020da964();
+    mUnk_8f0.func_ov028_020daed0();
+    mUnk_19c8.func_ov028_020db288();
     data_020b6468.func_02023108();
-    *a0 = 0;
+    mUnk_00 = 0;
 }
 
-s32 func_ov028_020da81c(Unkov028_020da81c *a0) {
+s32 UnkStruct_020da2ac::func_ov028_020da81c() {
     s32 v1;
     CDemoWave *v2;
     CDemoCloud *v3;
     CDemoSky *v4;
     s32 v5;
 
-    v1 = a0->mUnk_00;
+    v1 = mUnk_00;
     if ((v1 & 1) == 0) {
         return v1;
     }
-    v2 = (CDemoWave *) &a0->mUnk_04;
+    v2 = &mUnk_04;
     v2->func_v5();
-    v3 = (CDemoCloud *) &a0->mUnk_8f0;
+    v3 = &mUnk_8f0;
     v3->func_v5();
-    v4 = (CDemoSky *) &a0->mUnk_19c8;
+    v4 = &mUnk_19c8;
     v4->func_v3();
-    v5 = (a0->mUnk_00 & 8) != 0;
+    v5 = (mUnk_00 & 8) != 0;
     if (v5 != 1) {
         return v5;
     }
     return ((s32(*)(...)) func_0202359c)(&data_020b6468);
 }
 
-void func_ov028_020da88c(s32 a0, UnkS32x4 *a1, s32 a2, s32 a3, s32 a4) {
+void UnkStruct_020da2ac::func_ov028_020da88c(UnkS32x4 *a1, s32 a2, s32 a3, s32 a4) {
     if (a4 != 0) {
         a1->mUnk_00 = 0;
         a1->mUnk_04 = a4;
@@ -228,7 +219,7 @@ void func_ov028_020da88c(s32 a0, UnkS32x4 *a1, s32 a2, s32 a3, s32 a4) {
     a1->mUnk_0c = a3;
 }
 
-s32 func_ov028_020da8ac(Unkov028_020da71c *a0, UnkS32x4 *a1) {
+s32 UnkStruct_020da2ac::func_ov028_020da8ac(UnkS32x4 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -244,33 +235,20 @@ s32 func_ov028_020da8ac(Unkov028_020da71c *a0, UnkS32x4 *a1) {
     return a1->mUnk_0c;
 }
 
-struct Unkov028_020da8f4Z {
-    /* 000 */ s32 pad_00[1];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 pad_08[1];
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 pad_10[1];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ u8 mUnk_18[0x8c8];
-    /* 8e0 */ s32 mUnk_8e0;
-    /* 8e4 */ s32 mUnk_8e4;
-    /* 8e8 */ s32 mUnk_8e8;
-};
-
-void func_ov028_020da8f4(Unkov028_020da8f4Z *a0) {
+void CDemoWave::func_ov028_020da8f4() {
     u32 v1;
 
-    a0->mUnk_8e0 = 0;
-    a0->mUnk_8e4 = 0;
-    a0->mUnk_8e8 = 0;
-    a0->mUnk_0c = (s32) data_ov028_020dd700 + 4;
-    a0->mUnk_14 = MATH_Rand16_i(&gRandContext, 0);
-    MIi_CpuClear32(0, a0->mUnk_18, 0x8c4);
-    a0->mUnk_04 = 0x10001;
+    mUnk_8e0 = 0;
+    mUnk_8e4 = 0;
+    mUnk_8e8 = 0;
+    mUnk_0c = (s32) data_ov028_020dd700 + 4;
+    mUnk_14 = MATH_Rand16_i(&gRandContext, 0);
+    MIi_CpuClear32(0, mUnk_18, 0x8c4);
+    mUnk_04 = 0x10001;
 }
 
-void func_ov028_020da964(Unkov028_020da964 *a0) {
-    a0->mUnk_8dc = 0;
+void CDemoWave::func_ov028_020da964() {
+    mUnk_8dc = 0;
 }
 
 static inline s32 mul020da970(s32 a, s32 b) {
@@ -375,39 +353,31 @@ void CDemoWave::func_v3(IDrawableListener *a1) {
     }
 }
 
-struct Unkov028_020dae4cZ;
-
-struct Unkov028_020dae4cY {
-    /* 00 */ struct Unkov028_020dae4cZ *mUnk_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[19];
-};
-
-void func_ov028_020dae4c(Unkov028_020dae4cY *a0) {
+void CDemoCloud::func_ov028_020dae4c() {
     s32 v1 __attribute__((aligned(4)));
     s32 v3;
     u32 v4;
-    struct Unkov028_020dae4cZ **v5;
+    s32 *v5;
 
     v1 = 0;
-    struct Unkov028_020dae4cY *v2 = a0;
+    u8 *v2 = (u8 *) this;
     do {
         v3 = 0;
         do {
             v4 = MATH_Rand16_i(&gRandContext, 0);
-            v5 = &v2->mUnk_00[v3];
+            v5 = (s32 *) v2 + v3;
             v3++;
             *(s32 *) ((u8 *) v5 + 0x10) = v4;
         } while (v3 <= 0x14);
         v1++;
-        v2++;
+        v2 += 0x54;
     } while (v1 <= 0x10);
-    ((UnkVirtuals *) a0)->func_v4(1);
-    a0->mUnk_04 = -0x1000;
+    ((UnkVirtuals *) this)->func_v4(1);
+    mUnk_04 = -0x1000;
 }
 
-void func_ov028_020daed0(Unkov028_020daed0 *a0) {
-    a0->mUnk_10d0 = 0;
+void CDemoCloud::func_ov028_020daed0() {
+    mUnk_10d0 = 0;
 }
 
 CDemoCloud *CDemoCloud::func_ov028_020daee0() {
@@ -497,12 +467,12 @@ void CDemoCloud::func_v3(IDrawableListener *a1) {
     }
 }
 
-void func_ov028_020db270(Unkov028_020db270 *a0) {
-    a0->mUnk_128 = 1;
-    a0->mUnk_130 = -0x1000;
+void CDemoSky::func_ov028_020db270() {
+    mUnk_128 = 1;
+    mUnk_130 = -0x1000;
 }
 
-void func_ov028_020db288(s32 *a0) {}
+void CDemoSky::func_ov028_020db288() {}
 
 void CDemoSky::func_v2(s32 a1) {}
 

@@ -27,9 +27,6 @@ struct Unkov028_020d2e74;
 struct Unkov028_020d6460;
 struct Unkov028_020d6becC;
 struct Unkov028_020d8e0cZ;
-struct Unkov028_020da71c;
-struct Unkov028_020da81c;
-struct Unkov028_020ecde8;
 
 struct Unkov028_020d7844 {
     Unkov028_020d7844();
@@ -64,7 +61,7 @@ public:
     /* 120 */ class CDemoColorFilter mUnk_120;
     /* 168 */ struct Unkov028_020d5a4c mUnk_168;
     /* 16c */ struct Unkov028_020db374 mUnk_16c;
-    /* 178 */ struct Unkov028_020ecde8 *mUnk_178;
+    /* 178 */ class UnkStruct_020da2ac *mUnk_178;
     /* 17c */ CActorDataManage mUnk_17c;
     /* 1b4 */ CDemoTextureDataManage mUnk_1b4;
     /* 1c0 */ s32 mUnk_1c0;
@@ -198,37 +195,6 @@ struct Unkov028_020d2e74 {
     /* 108 */ u8 mUnk_108[0xc];
     /* 114 */ s32 mUnk_114;
     /* 118 */ s32 mUnk_118;
-};
-
-struct Unkov028_020da71c {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ struct Unk01ff8050B *mUnk_04;
-    /* 0008 */ u8 pad_08[0x8dc];
-    /* 08e4 */ s32 mUnk_8e4;
-    /* 08e8 */ u8 pad_8e8[0x8];
-    /* 08f0 */ struct Unk01ff8050B *mUnk_8f0;
-    /* 08f4 */ u8 pad_8f4[0x12f4];
-    /* 1be8 */ struct UnkS32x4 mUnk_1be8;
-    /* 1bf8 */ struct UnkS32x4 mUnk_1bf8;
-    /* 1c08 */ s32 mUnk_1c08;
-};
-
-struct Unkov028_020da81c {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ struct Unk01ff8050B *mUnk_04;
-    /* 0008 */ u8 pad_08[0x8e8];
-    /* 08f0 */ struct Unk01ff8050B *mUnk_8f0;
-    /* 08f4 */ u8 pad_8f4[0x10d4];
-    /* 19c8 */ struct Unk01ff8050B *mUnk_19c8;
-};
-
-struct Unkov028_020ecde8 {
-    /* 0000 */ u8 pad_00[0x8e4];
-    /* 08e4 */ s32 mUnk_8e4;
-    /* 08e8 */ u8 pad_8e8[0x1300];
-    /* 1be8 */ struct UnkS32x4 mUnk_1be8;
-    /* 1bf8 */ struct UnkS32x4 mUnk_1bf8;
-    /* 1c08 */ s32 mUnk_1c08;
 };
 
 extern s32 *data_020b4d90;

@@ -229,7 +229,7 @@ void CDemoContinueState::func_ov028_020d9e38(CDemoContext *a1) {
     a1->mUnk_17c.func_0200e978();
     a1->mUnk_1b4.func_ov028_020d59fc();
     func_ov028_020d42a8(a1->mUnk_1d8);
-    func_ov028_020da7e0((s32 *) a1->mUnk_178);
+    a1->mUnk_178->func_ov028_020da7e0();
     func_0201da34((s32) &data_020b4da4);
     mUnk_10 = 0;
 }
