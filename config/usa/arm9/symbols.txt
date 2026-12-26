@@ -4828,13 +4828,13 @@ data_0209bdb8 kind:data(byte[30]) addr:0x0209bdb8
 data_0209bdd8 kind:data(any) addr:0x0209bdd8
 data_0209be50 kind:data(any) addr:0x0209be50 local
 data_0209be58 kind:data(any) addr:0x0209be58
-data_0209be64 kind:data(byte[22]) addr:0x0209be64
-data_0209be7a kind:data(byte[30]) addr:0x0209be7a
+data_0209be64 kind:data(byte[22]) addr:0x0209be64 local
+data_0209be7a kind:data(byte[30]) addr:0x0209be7a local
 data_0209be98 kind:data(any) addr:0x0209be98
-data_0209bebc kind:data(any) addr:0x0209bebc
-data_0209bee4 kind:data(any) addr:0x0209bee4
-data_0209bf10 kind:data(any) addr:0x0209bf10
-data_0209bf3c kind:data(any) addr:0x0209bf3c
+data_0209bebc kind:data(any) addr:0x0209bebc local
+data_0209bee4 kind:data(any) addr:0x0209bee4 local
+data_0209bf10 kind:data(any) addr:0x0209bf10 local
+data_0209bf3c kind:data(any) addr:0x0209bf3c local
 data_0209bf68 kind:data(byte[10]) addr:0x0209bf68 local
 data_0209bf74 kind:data(any) addr:0x0209bf74
 data_0209bf75 kind:data(any) addr:0x0209bf75
