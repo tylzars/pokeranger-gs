@@ -4,6 +4,8 @@
 #include "main/code_02022000.h"
 #include "types.h"
 
+struct Unk02055da8C;
+
 struct Unk0204b9a8;
 struct Unk0205f2b4;
 
@@ -282,7 +284,7 @@ public:
     void func_02056734();
     void func_02056738();
     void *func_020567a0(s32 a1, s32 a2);
-    struct Unk02053768V *func_020567c0(s32 a1);
+    struct Unk02055da8C *func_020567c0(s32 a1);
     void func_020567d0();
     void func_02056808();
     void func_02056818();

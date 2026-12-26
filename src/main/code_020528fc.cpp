@@ -462,10 +462,10 @@ void CPokemonSkill::func_0205341c(struct Unk02053650 *a1, s32 a2) {
 
     mUnk_180 = a1;
     mUnk_0f = 0;
-    mUnk_184 = (struct Unk02055da8C *) data_020bd2c4.func_020567c0(mUnk_180->mUnk_06);
+    mUnk_184 = data_020bd2c4.func_020567c0(mUnk_180->mUnk_06);
     for (v1 = 0; v1 < mUnk_18c; v1++) {
         mUnk_198[v1].func_02010668(0, 0);
-        ((struct Unk02056878B *) &mUnk_198[v1])->func_02056878((struct Unk02056878 *) mUnk_184);
+        ((struct Unk02056878B *) &mUnk_198[v1])->func_02056878(mUnk_184);
     }
     mUnk_0e = 1;
     if (a2 == 0) {
@@ -537,7 +537,7 @@ s32 CPokemonSkill::func_02053768(s32 a1) {
     if (!v1) {
         return 0;
     }
-    v2 = (struct Unk02055da8C *) data_020bd2c4.func_020567c0(v1->mUnk_06);
+    v2 = data_020bd2c4.func_020567c0(v1->mUnk_06);
     if (!v2) {
         return 0;
     }
@@ -1977,19 +1977,18 @@ struct Unk020567a0 {
 };
 
 void func_020565c4(s32 a0, CCaptureActorDataManage *a1) {
-    struct Unk02056878 *v1;
-    struct Unk02056878 *v2;
+    s32 v1;
+    struct Unk02055da8C *v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
-    v1 = (struct Unk02056878 *) data_020bd2c4.func_020567c0(
+    v2 = data_020bd2c4.func_020567c0(
         (s32) ((struct Unk020567a0 *) data_020bd2c4.func_020567a0(a0, 1))->mUnk_06);
-    v2 = v1;
     if (v2) {
-        v1 = (Unk02056878 *) (v2->mUnk_12);
+        v1 = v2->mUnk_12;
         if (v1) {
-            (s32) func_0200e9cc(a1, (s32) v1->mUnk_190d, (s32) 1, (s32) 0x65, (s32) 0, (s32) 0, (s32) 0,
+            (s32) func_0200e9cc(a1, v1 + 0x190d, (s32) 1, (s32) 0x65, (s32) 0, (s32) 0, (s32) 0,
                                 (s32) 0, (s32) 0, (s32) 0);
         }
     }
@@ -2024,8 +2023,8 @@ void *UnkStruct_020bd2c4::func_020567a0(s32 a1, s32 a2) {
     return mUnk_1c.func_02022754(a1);
 }
 
-struct Unk02053768V *UnkStruct_020bd2c4::func_020567c0(s32 a1) {
-    return (struct Unk02053768V *) mUnk_38.func_02022754(a1);
+struct Unk02055da8C *UnkStruct_020bd2c4::func_020567c0(s32 a1) {
+    return (struct Unk02055da8C *) mUnk_38.func_02022754(a1);
 }
 
 void UnkStruct_020bd2c4::func_020567d0() {
@@ -2040,7 +2039,7 @@ void UnkStruct_020bd2c4::func_02056818() {
     data_020aa2d4->func_v0(&mUnk_1c, 0x19f5, 0, 0);
 }
 
-void Unk02056878B::func_02056878(struct Unk02056878 *a1) {
+void Unk02056878B::func_02056878(struct Unk02055da8C *a1) {
     mUnk_26c = a1;
     if (a1) {
         mUnk_1e4 = a1->mUnk_20;
