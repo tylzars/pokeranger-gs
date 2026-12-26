@@ -1160,6 +1160,7 @@ public:
     s32 func_ov009_020d1218();
     s32 func_ov009_020d1764();
     void func_ov009_020d19b0();
+    void func_ov009_020d1a44();
     void func_ov009_020d1d04();
     void func_ov009_020d2094();
     void func_ov009_020d219c();
