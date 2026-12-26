@@ -143,7 +143,7 @@ void Unk02005fc4Z::func_02005fc4() {
     mUnk_a0 = NNS_SndHeapCreate(mUnk_00, 0x50000);
     mUnk_a4 = NNS_SndHeapCreate(mUnk_04, 0x1b800);
     mUnk_a8 = NNS_SndHeapCreate(mUnk_08, 0xf000);
-    func_0206dc58((struct Unkov004_022f1a8c_4 *) mUnk_0c, (void *) data_020a2048, (void *) mUnk_a8, 0);
+    func_0206dc58((NNSSndArc *) mUnk_0c, (void *) data_020a2048, (void *) mUnk_a8, 0);
     InitStrmPlayers((s32) 0xa, (s32) mUnk_a8);
     InitStrmHandle((u8 *) &mUnk_ac);
     NNS_SndHandleInit(&mUnk_b0);

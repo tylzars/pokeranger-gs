@@ -39,10 +39,11 @@ void StrmWorkerLoop(void *a0);
 }
 #endif
 
-typedef struct Unk0205e63c {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01[1];
-} Unk0205e63c;
+// Stream player entry of the info block: the channels it may use.
+typedef struct StrmPlayerInfo {
+    /* 0 */ u8 mChannelCount;
+    /* 1 */ u8 mChannelNo[1];
+} StrmPlayerInfo;
 
 #ifdef __cplusplus
 extern "C" {

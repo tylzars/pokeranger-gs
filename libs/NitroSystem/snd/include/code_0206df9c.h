@@ -4,10 +4,11 @@
 #include "sound_archive_open_and_lookup.h"
 #include "code_02068e10.h"
 
-typedef struct Unk0206e258 {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ u32 mUnk_04[1];
-} Unk0206e258;
+// Table in the info block: mCount offsets from the start of the block.
+typedef struct NNSSndArcOffsetTable {
+    /* 0 */ u32 mCount;
+    /* 4 */ u32 mOffset[1];
+} NNSSndArcOffsetTable;
 
 // Playback settings of a sequence: bank, volume, priorities and player number.
 typedef struct NNSSndSeqParam {
@@ -98,11 +99,6 @@ NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(s32 playerNo);
 }
 #endif
 
-typedef struct Unk0206e1f4 {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ u32 mUnk_04[1];
-} Unk0206e1f4;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -141,39 +137,6 @@ extern "C" {
 #endif
 
 u32 NNS_SndArcGetFileSize(u32 fileId);
-
-#ifdef __cplusplus
-}
-#endif
-
-struct Unk0206e30cX;
-struct Unk0206e30cY;
-struct Unk0206e30cZ;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-struct Unk0206e30cX {
-    /* 00 */ s32 pad_00[13];
-    /* 34 */ u8 mUnk_34[0x48];
-    /* 7c */ FSFileID mUnk_7c;
-    /* 84 */ struct Unk0206e30cY *mUnk_84;
-    /* 88 */ s32 pad_88[2];
-    /* 90 */ s32 mUnk_90;
-};
-
-struct Unk0206e30cZ {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 pad_08[2];
-};
-
-struct Unk0206e30cY {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ u32 mUnk_08;
-    /* c */ struct Unk0206e30cZ mUnk_0c;
-};
 
 #ifdef __cplusplus
 }

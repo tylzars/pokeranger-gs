@@ -8,10 +8,10 @@
 s32 NNS_SndHeapClear(NNSSndHeap *a0);
 
 s32 NNS_SndHeapLoadState(NNSSndHeap *a0, s32 a1) {
-    s32 (*v4)(...);
+    NNSSndHeapDisposeCallback v4;
     NNSSndHeapSection *v3;
     s32 v2;
-    struct Unk0206e654 *v1;
+    NNSSndHeapBlock *v1;
 
     v1 = 0;
     v2 = 0;
@@ -22,9 +22,9 @@ s32 NNS_SndHeapLoadState(NNSSndHeap *a0, s32 a1) {
         v3 = NNS_FndGetPrevListObject(&a0->mSectionList, 0);
         for (v1 = NNS_FndGetPrevListObject(&v3->mBlockList, v1); v1;
              v1 = NNS_FndGetPrevListObject(&v3->mBlockList, v1)) {
-            v4 = v1->mUnk_0c;
+            v4 = v1->mCallback;
             if (v4 != 0) {
-                v4(v1->mUnk_20, v1->mUnk_08, v1->mUnk_10, v1->mUnk_14);
+                v4(v1->mData, v1->mSize, v1->mData1, v1->mData2);
                 v2 = 1;
             }
         }

@@ -12,11 +12,7 @@ NNSFndList sFreeCommandList;
 
 NNSSndStrmPlayer sStrmPlayer[4];
 
-struct Unk020c5660 {
-    /* 00 */ u8 pad_00[0x30];
-};
-
-extern struct Unk020c5660 sCommandPool[8];
+extern LoadCommand sCommandPool[8];
 extern u8 sDecodeBufferStorage[];
 s32 SetupStrmPlayers();
 OSMutex *OS_InitMutex();
@@ -26,7 +22,7 @@ s32 StartStrmThread();
 
 #pragma optimization_level 2
 
-struct Unk020c5660 sCommandPool[8];
+LoadCommand sCommandPool[8];
 u8 sDecodeBufferStorage[512] __attribute__((aligned(32)));
 
 void InitStrmPlayers(s32 a0, s32 a1) {

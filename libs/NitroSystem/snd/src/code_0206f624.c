@@ -20,7 +20,7 @@ BOOL SetupStrmPlayers(NNSSndHeap *v1) {
     s32 i;
     s32 j;
     u32 v2;
-    Unk0205e63c *v3;
+    StrmPlayerInfo *v3;
     void *v4;
     NNSSndStrmPlayer *v5 = sStrmPlayer;
 
@@ -29,9 +29,9 @@ BOOL SetupStrmPlayers(NNSSndHeap *v1) {
         if (v3 == 0) {
             continue;
         }
-        v5->mChannelCapacity = v3->mUnk_00;
-        for (j = 0; j < v3->mUnk_00; j++) {
-            v5->mPlayerChannelNo[j] = v3->mUnk_01[j];
+        v5->mChannelCapacity = v3->mChannelCount;
+        for (j = 0; j < v3->mChannelCount; j++) {
+            v5->mPlayerChannelNo[j] = v3->mChannelNo[j];
         }
         if (v1 == 0) {
             continue;

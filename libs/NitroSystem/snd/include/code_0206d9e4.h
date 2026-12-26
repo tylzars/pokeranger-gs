@@ -11,24 +11,32 @@ struct Unk020c4ffc {
     /* 20 */ void *mMessages[8];
 };
 
+// State of the capture effect.
+typedef struct CaptureParam {
+    /* 00 */ s32 mActiveFlag;
+    /* 04 */ s32 mType;
+    /* 08 */ s32 mFormat;
+    /* 0c */ void *mBufferL;
+    /* 10 */ void *mBufferR;
+    /* 14 */ u32 mBufLen;
+    /* 18 */ s32 mBlockSize;
+    /* 1c */ u32 mCurBuffer;
+    /* 20 */ u32 mChBitMask;
+    /* 24 */ s32 mPlayChBitMask;
+    /* 28 */ u32 mCapBitMask;
+    /* 2c */ s32 mAlarmNo;
+    /* 30 */ s32 mInterval;
+    /* 34 */ void *mCallback;
+    /* 38 */ void *mCallbackArg;
+    /* 3c */ NNSSndFader mFader;
+    /* 4c */ s32 mFadeOutFlag;
+    /* 50 */ s32 mVolume;
+} CaptureParam;
+
+// The capture state, followed by the rest of its block.
 struct Unk0206d9e4B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ void *mUnk_10;
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ s32 pad_18[1];
-    /* 1c */ u32 mUnk_1c;
-    /* 20 */ u32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 pad_30[3];
-    /* 3c */ NNSSndFader mUnk_3c;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ u8 pad_54[0x560];
+    /* 000 */ CaptureParam mParam;
+    /* 054 */ u8 pad_54[0x560];
 };
 
 #ifdef __cplusplus

@@ -10,7 +10,7 @@ typedef struct NNSSndPlayer NNSSndPlayer;
 
 typedef struct NNSSndSeqPlayer NNSSndSeqPlayer;
 
-typedef struct Unk0206d368 Unk0206d368;
+typedef struct NNSSndPlayerHeap NNSSndPlayerHeap;
 
 typedef struct NNSSndHeap {
     /* 00 */ void *mHandle;
@@ -32,7 +32,7 @@ typedef struct NNSSndFader {
 struct NNSSndSeqPlayer {
     /* 00 */ NNSSndHandle *mHandle;
     /* 04 */ struct NNSSndPlayer *mPlayer;
-    /* 08 */ struct Unk0206d368 *mHeap;
+    /* 08 */ NNSSndPlayerHeap *mHeap;
     /* 0c */ NNSFndLink mPlayerLink;
     /* 14 */ NNSFndLink mPrioLink;
     /* 1c */ NNSSndFader mFader;
@@ -53,15 +53,15 @@ struct NNSSndSeqPlayer {
     /* 42 */ u8 mPad3[2];
 };
 
-struct Unk0206d368 {
+struct NNSSndPlayerHeap {
     /* 00 */ NNSFndLink mLink;
-    /* 08 */ void *mHeap;
+    /* 08 */ NNSSndHeap *mHandle;
     /* 0c */ NNSSndSeqPlayer *mPlayer;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 mUnk_14[1];
+    /* 10 */ s32 mPlayerNo;
+    /* 14 */ u8 mHeapStorage[1];
 };
 
-typedef void (*Unk0205f320Cb)(void *mem, u32 size, void *data1, u32 data2);
+typedef void (*NNSSndHeapDisposeCallback)(void *mem, u32 size, void *data1, u32 data2);
 
 struct NNSSndPlayer {
     /* 00 */ NNSFndList mPlayerList;

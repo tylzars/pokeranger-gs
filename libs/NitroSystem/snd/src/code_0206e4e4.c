@@ -4,19 +4,19 @@
 #include "code_0206e778.h"
 
 s32 NNS_SndHeapClear(NNSSndHeap *a0) {
-    s32 (*v4)(...);
+    NNSSndHeapDisposeCallback v4;
     NNSSndHeapSection *v2;
     s32 v1;
-    struct Unk0206e654 *v3;
+    NNSSndHeapBlock *v3;
 
     v1 = 0;
     for (v2 = NNS_FndGetPrevListObject(&a0->mSectionList, NULL); v2;
          v2 = NNS_FndGetPrevListObject(&a0->mSectionList, 0)) {
         for (v3 = NNS_FndGetPrevListObject(&v2->mBlockList, 0); v3;
              v3 = NNS_FndGetPrevListObject(&v2->mBlockList, v3)) {
-            v4 = v3->mUnk_0c;
+            v4 = v3->mCallback;
             if (v4 != 0) {
-                v4(v3->mUnk_20, v3->mUnk_08, v3->mUnk_10, v3->mUnk_14);
+                v4(v3->mData, v3->mSize, v3->mData1, v3->mData2);
                 v1 = 1;
             }
         }

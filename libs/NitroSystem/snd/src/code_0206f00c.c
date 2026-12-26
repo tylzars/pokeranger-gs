@@ -25,7 +25,7 @@ u32 SND_GetWaveDataCount(SNDWaveArc *waveArc);
 void *SND_GetWaveDataAddress(SNDWaveArc *waveArc, u32 index);
 s32 NNS_SndArcReadFile(u32 a0, void *a1, s32 a2, s32 a3);
 void DC_StoreRange(const void *addr, u32 size);
-void *NNS_SndHeapAlloc(NNSSndHeap *heap, s32 size, Unk0205f320Cb callback, void *data1, u32 data2);
+void *NNS_SndHeapAlloc(NNSSndHeap *heap, s32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
 void SND_SetWaveDataAddress(SNDWaveArc *waveArc, u32 index, void *address);
 void SND_InvalidateWaveData(const void *start, const void *end);
 void DisposeCallback(void *mem, NNSSndArc *arc, u32 fileId);

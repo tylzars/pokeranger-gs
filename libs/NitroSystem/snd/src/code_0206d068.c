@@ -51,7 +51,7 @@ void NNSi_SndPlayerStopSeq(NNSSndSeqPlayer *seq, int fadeSteps) {
 
 void *NNSi_SndPlayerAllocHeap(s32 index, NNSSndSeqPlayer *seq) {
     NNSSndPlayer *g = &sPlayer[index];
-    Unk0206d368 *p = NNS_FndGetNextListObject(&g->mHeapList, 0);
+    NNSSndPlayerHeap *p = NNS_FndGetNextListObject(&g->mHeapList, 0);
 
     if (p == 0) {
         return 0;
@@ -59,8 +59,8 @@ void *NNSi_SndPlayerAllocHeap(s32 index, NNSSndSeqPlayer *seq) {
     NNS_FndRemoveListObject(&g->mHeapList, p);
     p->mPlayer = seq;
     seq->mHeap = p;
-    NNS_SndHeapClear(p->mHeap);
-    return p->mHeap;
+    NNS_SndHeapClear(p->mHandle);
+    return p->mHandle;
 }
 
 void InitPlayer(NNSSndSeqPlayer *seq) {

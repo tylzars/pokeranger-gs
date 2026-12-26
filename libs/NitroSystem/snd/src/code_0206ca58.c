@@ -17,7 +17,7 @@
 void NNS_FndAppendListObject(NNSFndList *list, void *object);
 NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size);
 extern NNSSndPlayer sPlayer[32];
-void *NNS_SndHeapAlloc(NNSSndHeap *heap, s32 size, Unk0205f320Cb callback, void *data1, u32 data2);
+void *NNS_SndHeapAlloc(NNSSndHeap *heap, s32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
 void PlayerHeapDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 
 // Sets NNSSndPlayer.mPlayableSeqCount.
@@ -31,7 +31,7 @@ void NNS_SndPlayerSetAllocatableChannel(s32 index, s32 channels) {
 }
 
 BOOL NNS_SndPlayerCreateHeap(int index, NNSSndHeap *heap, u32 size) {
-    Unk0206d368 *block;
+    NNSSndPlayerHeap *block;
     NNSSndHeap *inner;
 
     block = NNS_SndHeapAlloc(heap, size + 0x14, PlayerHeapDisposeCallback, 0, 0);
@@ -39,13 +39,13 @@ BOOL NNS_SndPlayerCreateHeap(int index, NNSSndHeap *heap, u32 size) {
         return FALSE;
     }
     block->mPlayer = 0;
-    block->mUnk_10 = index;
-    block->mHeap = 0;
-    inner = NNS_SndHeapCreate(block->mUnk_14, size);
+    block->mPlayerNo = index;
+    block->mHandle = 0;
+    inner = NNS_SndHeapCreate(block->mHeapStorage, size);
     if (inner == 0) {
         return FALSE;
     }
-    block->mHeap = inner;
+    block->mHandle = inner;
     NNS_FndAppendListObject(&sPlayer[index].mHeapList, block);
     return TRUE;
 }

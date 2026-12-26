@@ -8,19 +8,19 @@ void NNS_SndHeapDestroy(NNSSndHeap *heap);
 extern NNSSndPlayer sPlayer[32];
 
 void PlayerHeapDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
-    Unk0206d368 *a = mem;
+    NNSSndPlayerHeap *a = mem;
     NNSSndSeqPlayer *n;
 
-    if (a->mHeap == 0) {
+    if (a->mHandle == 0) {
         return;
     }
-    NNS_SndHeapDestroy(a->mHeap);
+    NNS_SndHeapDestroy(a->mHandle);
     n = a->mPlayer;
     if (n != NULL) {
         n->mHeap = 0;
         return;
     }
-    NNS_FndRemoveListObject(&sPlayer[a->mUnk_10].mHeapList, a);
+    NNS_FndRemoveListObject(&sPlayer[a->mPlayerNo].mHeapList, a);
 }
 
 void SetPlayerPriority(NNSSndSeqPlayer *seq, u32 priority) {

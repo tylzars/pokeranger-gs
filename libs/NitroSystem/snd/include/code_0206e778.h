@@ -10,6 +10,17 @@ typedef struct NNSSndHeapSection {
     /* 0c */ NNSFndLink mLink;
 } NNSSndHeapSection;
 
+// One allocation: its link in the section, what to call when it is freed, and the data.
+typedef struct NNSSndHeapBlock {
+    /* 00 */ NNSFndLink mLink;
+    /* 08 */ u32 mSize;
+    /* 0c */ NNSSndHeapDisposeCallback mCallback;
+    /* 10 */ void *mData1;
+    /* 14 */ u32 mData2;
+    /* 18 */ u8 mPadding[8];
+    /* 20 */ u8 mData[1];
+} NNSSndHeapBlock;
+
 #ifdef __cplusplus
 extern "C" {
 #endif

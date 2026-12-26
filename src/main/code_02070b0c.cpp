@@ -74,19 +74,19 @@ void NopStopMemoryStrm(NNSSndStrmPlayer *a0) {}
 
 void StrmWorkerLoop(void *a0) {
     NNSSndStrmThread *v1 = (NNSSndStrmThread *) a0;
-    struct Unk0206ff10Y *v2;
+    LoadCommand *v2;
 
     while (TRUE) {
         OS_SleepThread(&v1->mThreadQueue);
         while (TRUE) {
             OS_LockMutex(&v1->mLoadMutex);
-            v2 = (struct Unk0206ff10Y *) PopLoadCommand((struct NNSFndList *) &v1->mCommandList);
+            v2 = PopLoadCommand((struct NNSFndList *) &v1->mCommandList);
             if (!v2) {
                 OS_UnlockMutex(&v1->mLoadMutex);
                 break;
             }
-            ExecLoadCommand((LoadCommand *) v2);
-            FreeCommandBuffer((LoadCommand *) v2);
+            ExecLoadCommand(v2);
+            FreeCommandBuffer(v2);
             OS_UnlockMutex(&v1->mLoadMutex);
         }
     }
