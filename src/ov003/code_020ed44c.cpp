@@ -42,7 +42,7 @@ static inline void func_ov003_020ed44c_inline2(struct UnkStruct_0200ab40 *a0) {
     DC_FlushRange((void *) a0->mUnk_00.func_0200d2e4(), a0->mUnk_00.func_0200d2f8());
 }
 
-s32 Unkov003_020ed91c::func_ov003_020ed44c() {
+s32 Unkov003_020ed1d0::func_ov003_020ed44c() {
     s32 a;
     s32 b;
     s32 c;
@@ -84,7 +84,7 @@ s32 Unkov003_020ed91c::func_ov003_020ed44c() {
     func_0200abec((s32) &mUnk_08);
     mUnk_108.mUnk_00 = &mUnk_08;
     for (s32 i = 0; i < mUnk_3a70; i++) {
-        struct Unkov003_020ecd08 *g = this->func_ov003_020ed44c_inline(i);
+        Unkov003_020ecb40 *g = this->func_ov003_020ed44c_inline(i);
         s32 k = i * 0xc0;
         func_ov003_020ed44c_inline2(&g->mUnk_04);
         g->mUnk_04.func_0200ac1c(0, 0, a + k, 0);
@@ -122,11 +122,11 @@ s32 Unkov003_020ed91c::func_ov003_020ed44c() {
         g->mUnk_64c.mUnk_128 = 1;
         g->mUnk_64c.mUnk_130 = 0x1029;
     }
-    func_ov003_020ed9f4((Unkov003_020ed9f4 *) this);
+    func_ov003_020ed9f4();
     return 1;
 }
 
-void Unkov003_020ed91c::func_ov003_020ed870(s32 a1) {
+void Unkov003_020ed1d0::func_ov003_020ed870(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -156,16 +156,16 @@ void Unkov003_020ed91c::func_ov003_020ed870(s32 a1) {
     }
     v4 = (s32) &mUnk_190[0];
     do {
-        func_ov003_020ecba4((struct Unkov003_020ecba4 *) v4, a1);
+        ((Unkov003_020ecb40 *) v4)->func_ov003_020ecba4(a1);
         v2++;
         v4 += 0x820;
     } while (v2 < mUnk_3a70);
 }
 
-void Unkov003_020ed91c::func_ov003_020ed91c() {
+void Unkov003_020ed1d0::func_ov003_020ed91c() {
     s32 v1;
     s32 v2;
-    struct Unkov003_020ecd08 *v3;
+    Unkov003_020ecb40 *v3;
 
     if (mUnk_04 < 3) {
         return;
@@ -177,7 +177,7 @@ void Unkov003_020ed91c::func_ov003_020ed91c() {
     }
     v3 = mUnk_190;
     do {
-        func_ov003_020ecd08((struct Unkov003_020ecd08_2 *) v3);
+        v3->func_ov003_020ecd08();
         v1++;
         v3++;
     } while (v1 < mUnk_3a70);
@@ -185,7 +185,7 @@ void Unkov003_020ed91c::func_ov003_020ed91c() {
 
 void func_ov003_020ed964(void) {}
 
-void func_ov003_020ed968(s32 a0) {
+void Unkov003_020ed1d0::func_ov003_020ed968() {
     s32 v1;
     s32 v2;
     u8 *v3;
@@ -193,52 +193,50 @@ void func_ov003_020ed968(s32 a0) {
     s32 v4;
     s32 v6;
 
-    struct Unkov003_020ed91c *p = (struct Unkov003_020ed91c *) a0;
-
     v1 = 0;
-    v2 = p->mUnk_3a70;
+    v2 = mUnk_3a70;
     if (v2 > 0) {
-        v3 = (u8 *) a0;
-        v4 = (s32) &p->mUnk_190[0];
+        v3 = (u8 *) this;
+        v4 = (s32) &mUnk_190[0];
         v5 = 5;
         do {
-            if (((struct Unkov003_020ed91c *) v3)->mUnk_190[0].mUnk_29c != 0) {
-                ((struct Unkov003_020ed91c *) v3)->mUnk_190[0].mUnk_298 = v5;
-                func_ov003_020ece40((struct Unkov003_020ece40 *) v4, 0x100000, 0x94000);
+            if (((Unkov003_020ed1d0 *) v3)->mUnk_190[0].mUnk_29c != 0) {
+                ((Unkov003_020ed1d0 *) v3)->mUnk_190[0].mUnk_298 = v5;
+                ((Unkov003_020ecb40 *) v4)->func_ov003_020ece40(0x100000, 0x94000);
             }
             v1++;
             v3 += 0x820;
-            v6 = p->mUnk_3a70;
+            v6 = mUnk_3a70;
             v5 += 2;
             v4 += 0x820;
         } while (v1 < v6);
     }
     reg_G2_BLDCNT = 0;
-    p->mUnk_04 = 3;
+    mUnk_04 = 3;
 }
 
-void func_ov003_020ed9f4(Unkov003_020ed9f4 *a0) {
-    for (s32 i = 0; i < a0->mUnk_3a70; i++) {
-        func_ov003_020ece40((struct Unkov003_020ece40 *) &a0->mUnk_190[i], (i * 0x22 + 0xb) << 0xc, 0xd0000);
+void Unkov003_020ed1d0::func_ov003_020ed9f4() {
+    for (s32 i = 0; i < mUnk_3a70; i++) {
+        mUnk_190[i].func_ov003_020ece40((i * 0x22 + 0xb) << 0xc, 0xd0000);
     }
-    a0->mUnk_04 = 2;
+    mUnk_04 = 2;
 }
 
-void func_ov003_020eda50(struct Unkov003_020ed9f4 *a0) {
-    if (a0->mUnk_04 < 3) {
+void Unkov003_020ed1d0::func_ov003_020eda50() {
+    if (mUnk_04 < 3) {
         return;
     }
-    func_ov003_020ed9f4(a0);
+    func_ov003_020ed9f4();
 }
 
-static inline BOOL func_ov003_020eda68_inline(struct Unkov003_020ecd08 *a0, s32 a1, s32 a2) {
+static inline BOOL func_ov003_020eda68_inline(Unkov003_020ecb40 *a0, s32 a1, s32 a2) {
     s32 x = a0->mUnk_290;
     s32 y = a0->mUnk_294;
 
     return a1 >= x && a1 < x + 0x1e000 && a2 >= y && a2 < y + 0x28000;
 }
 
-s32 Unkov003_020ed91c::func_ov003_020eda68(s32 a1, s32 a2) {
+s32 Unkov003_020ed1d0::func_ov003_020eda68(s32 a1, s32 a2) {
     a1 <<= 12;
     a2 <<= 12;
     for (s32 i = 0; i < mUnk_3a70; i++) {

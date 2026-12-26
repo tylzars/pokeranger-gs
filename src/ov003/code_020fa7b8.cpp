@@ -95,7 +95,7 @@ extern CCapturePokemonManage *data_ov003_0211e22c;
 
 void CCaptureNormalState::Init(CCaptureContext *a1) {
     if (a1->func_ov003_020d40cc() != 0) {
-        func_ov003_020ed230((Unkov003_020ed230 *) &data_ov003_0211e6a4);
+        data_ov003_0211e6a4.func_ov003_020ed230();
     }
     mUnk_04 = 0;
 }
