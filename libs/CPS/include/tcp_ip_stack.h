@@ -13,6 +13,8 @@ extern OSThread gTcpipThread;
 extern OSThread data_ov004_022f2e24;
 
 extern u32 data_ov004_022b3040;
+extern u16 data_ov004_022f2c7e;
+extern u16 data_ov004_022f2c82;
 
 void CPS_SetThreadPriority(s32 priority);
 
@@ -191,13 +193,12 @@ void send_ether(u8 *header, u32 headerLength, void *body, u32 bodyLength, u32 ad
 
 struct Unkov004_022a1a5c;
 struct Unkov004_022a16acX;
-struct Unkov004_022a15fc;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void send_ping(s32 a0, s32 a1, struct Unkov004_022a15fc *a2);
+void send_ping(void *pattern, u32 length, CPSSoc *socket);
 void send_udp(void *a0, s32 a1, struct Unkov004_022a16acX *a2);
 void send_tcp(const u8 *data, u32 length, CPSSoc *socket, u32 flag, u16 urgent);
 void dispatch_arp(struct Unkov004_022a1a5c *a0, u32 a1);

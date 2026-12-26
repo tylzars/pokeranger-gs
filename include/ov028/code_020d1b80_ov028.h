@@ -39,7 +39,6 @@ struct Unkov028_020da88c;
 struct Unkov028_020da8ac;
 struct Unkov028_020db37c;
 struct Unkov028_020db7a4;
-struct Unkov028_020dd700;
 struct Unkov028_020ecde8;
 
 struct Unkov028_020d6cb0;
@@ -342,12 +341,6 @@ struct Unkov028_020db37c {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unkov028_020dd700 {
-    /* 00 */ struct Unkov028_020d233c *mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
-    /* 10 */ void *mUnk_10;
-};
-
 struct Unkov028_020ecde8 {
     /* 0000 */ u8 pad_00[0x8e4];
     /* 08e4 */ s32 mUnk_8e4;
@@ -359,7 +352,7 @@ struct Unkov028_020ecde8 {
 
 extern s32 *data_020b4d90;
 extern u8 data_ov028_020dce40[];
-extern struct Unkov028_020dd700 data_ov028_020dd700;
+extern struct Unkov028_020d233c *data_ov028_020dd700;
 extern class CDemoObjectManage data_ov028_020dddb0;
 extern class CDemoLogoState data_ov028_020dddd4;
 extern class CDemoSignState data_ov028_020dddec;

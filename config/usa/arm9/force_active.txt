@@ -12,7 +12,6 @@ data_ov003_02122bf0
 data_ov003_0212588c
 data_ov000_020d1b14
 data_ov030_020d5e80
-data_ov030_020f1098
 data_ov030_020f29c4
 data_ov028_020ddd48
 data_ov023_020daf3c

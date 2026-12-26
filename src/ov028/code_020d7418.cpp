@@ -247,7 +247,7 @@ void CDemoLine::func_ov028_020d79e8() {
 
 void CDemoLine::func_ov028_020d7a1c() {
     struct Unkov028_020d79e8 *a0 = (struct Unkov028_020d79e8 *) this;
-    a0->mUnk_a38 = (s32) func_0200e724((struct Unk0200e724Z *) data_ov028_020dd700.mUnk_00->mUnk_17c, 0x18ff, -1, 5, 0,
+    a0->mUnk_a38 = (s32) func_0200e724((struct Unk0200e724Z *) data_ov028_020dd700->mUnk_17c, 0x18ff, -1, 5, 0,
                                        0, 0, 0, 0, 0);
 }
 

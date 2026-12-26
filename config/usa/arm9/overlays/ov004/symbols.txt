@@ -2512,7 +2512,7 @@ data_ov004_022b3040 kind:data(any) addr:0x022b3040
 data_ov004_022b3044 kind:data(any) addr:0x022b3044
 gIpv4LlcSnapHeader kind:data(any) addr:0x022b304c
 data_ov004_022b3054 kind:data(any) addr:0x022b3054
-@4390 kind:data(any) addr:0x022b3058 local
+@4392 kind:data(any) addr:0x022b3058 local
 data_ov004_022b3064 kind:data(any) addr:0x022b3064
 data_ov004_022b3068 kind:data(any) addr:0x022b3068
 data_ov004_022b306c kind:data(any) addr:0x022b306c
@@ -2791,7 +2791,7 @@ data_ov004_022f2c04 kind:bss addr:0x022f2c04
 gSendFailed kind:bss addr:0x022f2c7c
 data_ov004_022f2c7d kind:bss addr:0x022f2c7d
 data_ov004_022f2c7e kind:bss addr:0x022f2c7e
-data_ov004_022f2c80 kind:bss addr:0x022f2c80
+pingSequence$915 kind:bss addr:0x022f2c80 local
 data_ov004_022f2c82 kind:bss addr:0x022f2c82
 data_ov004_022f2c84 kind:bss addr:0x022f2c84
 data_ov004_022f2c88 kind:bss addr:0x022f2c88

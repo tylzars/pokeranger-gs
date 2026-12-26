@@ -124,7 +124,7 @@ s32 func_0200ad34(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, struct Unk0200a
     if (v2 != 0 &&
         (v1 = (s32) func_0206a700((struct Unk0206a700Y *) v3, (u16) a4,
                                   (const struct Unk0206a700W *) (a0->mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)),
-                                  0, (const struct Unk0206a700U *) a5, 0, 0)) != 0) {
+                                  0, (const s32 *) a5, 0, 0)) != 0) {
         func_0200b110(a0->mUnk_38.mUnk_18->mMappingMode, a1, v3, v1);
         v4 = a0->mUnk_70;
         if (v4 > 0) {
@@ -213,10 +213,10 @@ s32 func_0200af00(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, struct Unk0200a
         v2 = 0;
     }
     v3 = a3;
-    if (v2 != 0 && (v1 = (s32) func_0206a700(
-                        (struct Unk0206a700Y *) v3, (u16) a4,
-                        (const struct Unk0206a700W *) (a0->mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)),
-                        (const struct Unk0206a700V *) a6, (const struct Unk0206a700U *) a5, (u16) a7, a8)) != 0) {
+    if (v2 != 0 &&
+        (v1 = (s32) func_0206a700((struct Unk0206a700Y *) v3, (u16) a4,
+                                  (const struct Unk0206a700W *) (a0->mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)),
+                                  (const struct Unk0206a700V *) a6, (const s32 *) a5, (u16) a7, a8)) != 0) {
         func_0200b110(a0->mUnk_38.mUnk_18->mMappingMode, a1, v3, v1);
         v4 = a0->mUnk_70;
         if (v4 > 0) {

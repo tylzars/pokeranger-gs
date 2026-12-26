@@ -679,7 +679,7 @@ void CDemoWaterState::func_v5(Unkov028_020d8fd8Z *a1) {
 }
 
 void CDemoWaterState::func_v3() {
-    ((CDemoLargeBmpMap *) &mUnk_0c)->func_ov028_020d6cb0((Unkov028_020d6cb0 *) &data_ov028_020dd700.mUnk_00->mUnk_08);
+    ((CDemoLargeBmpMap *) &mUnk_0c)->func_ov028_020d6cb0((Unkov028_020d6cb0 *) &data_ov028_020dd700->mUnk_08);
 }
 
 CDemoWaterState::~CDemoWaterState() {}
@@ -1320,7 +1320,7 @@ void CDemoContinueState::func_v4() {
     data_020b4da4.func_0201d6b4();
     reg_G2_BG2OFS = 0x100;
     reg_G2_BG3OFS = 0;
-    if (data_ov028_020dd700.mUnk_00->mUnk_65c != 0) {
+    if (data_ov028_020dd700->mUnk_65c != 0) {
         v1 = GX_GetVisiblePlane();
         GX_SetVisiblePlane(v1 & ~0x18 | 4);
         return;
@@ -1571,7 +1571,7 @@ s32 func_ov028_020da564(Unkov028_020da564Z *a0) {
         return v1;
     }
     a0->mUnk_00 = a0->mUnk_00 | 5;
-    v3 = (*(s32 *) &data_ov028_020dd700);
+    v3 = (s32) data_ov028_020dd700;
     for (u32 v2 = 0; v2 < 2; v2++) {
         func_0200e724((Unk0200e724Z *) (v3 + 0x17c), data_ov028_020dc940[v2], -1, 5, 0, 0, 0, 0, 0, 0);
     }
@@ -1699,7 +1699,7 @@ void func_ov028_020da8f4(Unkov028_020da8f4Z *a0) {
     a0->mUnk_8e0 = 0;
     a0->mUnk_8e4 = 0;
     a0->mUnk_8e8 = 0;
-    a0->mUnk_0c = (*(s32 *) &data_ov028_020dd700) + 4;
+    a0->mUnk_0c = (s32) data_ov028_020dd700 + 4;
     a0->mUnk_14 = MATH_Rand16_i(&gRandContext, 0);
     MIi_CpuClear32(0, a0->mUnk_18, 0x8c4);
     a0->mUnk_04 = 0x10001;
@@ -1740,7 +1740,7 @@ void CDemoWave::func_v4() {
 }
 
 void CDemoWave::func_v5() {
-    if (data_ov028_020dd700.mUnk_00->mUnk_65c != 0) {
+    if (data_ov028_020dd700->mUnk_65c != 0) {
         return;
     }
     func_0200ce9c(&data_020ab4a0, (Unk0200cef8 *) this);
@@ -1879,7 +1879,7 @@ CDemoCloud *CDemoCloud::func_ov028_020daee0() {
 }
 
 void CDemoCloud::func_v5() {
-    if (data_ov028_020dd700.mUnk_00->mUnk_65c != 1) {
+    if (data_ov028_020dd700->mUnk_65c != 1) {
         return;
     }
     func_0200ce9c(&data_020ab4a0, (Unk0200cef8 *) this);
@@ -1951,7 +1951,7 @@ void CDemoSky::func_v2(s32 a1) {}
 
 void CActor::func_ov028_020db290() {
     func_02010668(
-        (void *) func_0200e724((Unk0200e724Z *) (*(Unkov028_020dd700 *) &data_ov028_020dd700).mUnk_00->mUnk_17c, 0x257c,
+        (void *) func_0200e724((Unk0200e724Z *) data_ov028_020dd700->mUnk_17c, 0x257c,
                                -1, 5, 0, 0, 0, 0, 0, 0),
         0);
     func_v6();
@@ -1960,7 +1960,7 @@ void CActor::func_ov028_020db290() {
 }
 
 void CDemoSky::func_v3() {
-    if (data_ov028_020dd700.mUnk_00->mUnk_65c != 1) {
+    if (data_ov028_020dd700->mUnk_65c != 1) {
         return;
     }
     CDemoActor::func_v3();
@@ -2015,7 +2015,7 @@ void func_ov028_020db38c(s32 a0) {
     b0.func_0200a8e0();
     b0.func_0200a8f0();
     b0.func_0200a900();
-    func_ov028_020d2854((Unkov028_020d2854 *) data_ov028_020dd700.mUnk_00, 0x10000e8);
+    func_ov028_020d2854((Unkov028_020d2854 *) data_ov028_020dd700, 0x10000e8);
     v4 = data_020aa770.func_0200918c(0x10000e8, 9);
     ((CBGText *) v1)->func_02006818(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
     v1->func_v3(0, 0x80, 2, 1, v4, 1);

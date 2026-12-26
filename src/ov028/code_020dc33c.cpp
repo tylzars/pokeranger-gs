@@ -48,7 +48,7 @@ void func_ov028_020dc33c(s32 a0) {
     u8 sp20[32];
     s32 z9;
 
-    func_ov028_020d2854((struct Unkov028_020d2854 *) data_ov028_020dd700.mUnk_00, 0x10000e8);
+    func_ov028_020d2854((struct Unkov028_020d2854 *) data_ov028_020dd700, 0x10000e8);
     func_02008e30((struct Unk02008e30 *) (s32) &data_020aa714, 0, 0, 0xe, 0x1000117);
     func_02008e30((struct Unk02008e30 *) (s32) &data_020aa714, 0, 1, 0xe, 0x1000117);
     func_02008e30((struct Unk02008e30 *) (s32) &data_020aa714, 0, 0, 0xf, 0x1000116);

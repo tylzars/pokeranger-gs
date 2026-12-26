@@ -51,7 +51,7 @@
 #include "main/code_0200d218.h"
 #include "gx_inlines.h"
 
-// non-matching: pool
+struct Unkov028_020d233c *data_ov028_020dd700;
 CDemoContext data_ov028_020dd710;
 
 u8 data_ov028_020dce40[16] = {0x44, 0x65, 0x6d, 0x6f, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0};
@@ -273,7 +273,7 @@ void func_ov028_020d230c(s32 a0, s32 (*a1)(...)) {
 void func_ov028_020d233c(struct Unkov028_020d233c *a0) {
     a0->mUnk_1d8 = &data_ov028_020dddb0;
     a0->mUnk_178 = (struct Unkov028_020ecde8 *) &data_ov028_020ecde8;
-    data_ov028_020dd700.mUnk_00 = a0;
+    data_ov028_020dd700 = a0;
     func_ov028_020d2838((s32) a0);
     func_0200e4f0((struct Unk0200e724Z *) a0->mUnk_17c, 0x20);
     ((CDemoTextureDataManage *) (&((CDemoContext *) a0)->mUnk_1b4))->func_ov028_020d576c(0x10);
@@ -313,7 +313,7 @@ void func_ov028_020d2410(struct Unkov028_020d233c *a0) {
     func_ov028_020db740((s32) a0->mUnk_16c);
     func_ov028_020da7e0((s32 *) a0->mUnk_178);
     v3 = 0;
-    data_ov028_020dd700.mUnk_00 = (struct Unkov028_020d233c *) v3;
+    data_ov028_020dd700 = (struct Unkov028_020d233c *) v3;
     if (a0->mUnk_658 > 0) {
         do {
             data_020aa770.func_020091b0(a0->mUnk_638[v3]);

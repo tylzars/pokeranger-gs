@@ -49,13 +49,13 @@ static inline u32 func_02013018_shape(const union Unk02013018R *a0) {
 static inline s32 func_02013018_inline(u32 a0) {
     s32 shape = (s32) (a0 & 0xc000) >> 14;
     s32 size = (a0 & 0xc0000000) >> 30;
-    return data_0209c9d8[shape].mUnk_00[size];
+    return data_0209c9d8[shape][size];
 }
 
 static inline s32 func_02013018_inline2(u32 a0) {
     s32 shape = (s32) (a0 & 0xc000) >> 14;
     s32 size = (a0 & 0xc0000000) >> 30;
-    return data_0209c9c0[shape].mUnk_00[size];
+    return data_0209c9c0[shape][size];
 }
 
 static inline u32 func_02013018_inline3(const union Unk02013018R *a0) {

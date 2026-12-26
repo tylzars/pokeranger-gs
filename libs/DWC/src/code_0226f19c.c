@@ -118,7 +118,9 @@ static inline BOOL func_ov004_0226f1b0_inline(struct Unkov004_0226f1b0E *entry) 
     if (i < (u32) work->mUnk_1a88) {
         id = entry->mUnk_48;
         do {
-            if (id == work->mUnk_1a68[i]) {
+            u16 storedId = work->mUnk_1a68[i];
+
+            if (storedId == id) {
                 found = 1;
                 break;
             }
@@ -130,7 +132,6 @@ static inline BOOL func_ov004_0226f1b0_inline(struct Unkov004_0226f1b0E *entry) 
 
 #define WORK (*(struct Unkov004_022ef354_2 **) data_ov004_022ef354)
 
-// non-matching: regs
 void func_ov004_0226f1b0(struct Unkov004_0226f1b0F *a0) {
     u32 i;
 

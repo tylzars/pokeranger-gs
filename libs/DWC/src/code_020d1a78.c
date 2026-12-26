@@ -37,7 +37,6 @@ struct Unkov027_020d1a78Y {
     /* 08 */ struct Unkov027_020d1a78Z *mUnk_08;
 };
 
-// non-matching: order
 void func_ov027_020d1a78(u32 a0) {
     s32 v1;
     struct Unkov027_020d1a78Z *v2;
@@ -79,30 +78,30 @@ void func_ov027_020d1a78(u32 a0) {
             v8 = v7->mUnk_d9e;
             if (v8 == 1) {
                 func_ov027_020d190c();
-                return;
+                break;
             }
             if (v8 == 2) {
                 v7->mUnk_d9e = 3;
             }
-            return;
+            break;
         case 1:
             if ((*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08->mUnk_d9e == 1 &&
                 func_ov027_020d6744() != 0) {
-                return;
+                break;
             }
             if ((*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08->mUnk_d9e == 2 &&
                 func_ov027_020d6744() != 0) {
-                return;
+                break;
             }
             return;
         case 8:
         case 9:
             v15 = (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08;
             if (!v15) {
-                return;
+                break;
             }
             v15->mUnk_da1_0 = 1;
-            return;
+            break;
         case 7:
             v9 = func_ov027_020d61e4();
             v10 = (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08;
@@ -124,13 +123,13 @@ void func_ov027_020d1a78(u32 a0) {
                                 func_ov027_020d1dd4((u16) func_ov027_020d2cac()),
                                 (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08->mUnk_da1_5);
             (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08->mUnk_d9c = v13;
-            return;
+            break;
         case 2:
         case 3:
         case 4:
         case 5:
         case 6:
         default:
-            return;
+            break;
     }
 }

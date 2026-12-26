@@ -421,7 +421,7 @@ void func_ov028_020d31b0(s32 a0) {
 }
 
 void *func_ov028_020d3228(s32 a0) {
-    return (Unk02012e2cZ *) ((CActorManage *) ((Unkov028_020d233c *) data_ov028_020dd700.mUnk_00)->mUnk_1d8)
+    return (Unk02012e2cZ *) ((CActorManage *) ((Unkov028_020d233c *) data_ov028_020dd700)->mUnk_1d8)
         ->func_02012e2c(a0 | 0x10000000);
 }
 
@@ -466,7 +466,7 @@ s32 func_ov028_020d32e0(s32 a0) {
     v2 = ((s32 *) a0)[1];
     v3 = ((s32 *) a0)[2];
     v4 = ((s32 *) a0)[3];
-    v5 = (Unkov028_020d2c7c *) &((Unkov028_020d233c *) data_ov028_020dd700.mUnk_00)->mUnk_120;
+    v5 = (Unkov028_020d2c7c *) &((Unkov028_020d233c *) data_ov028_020dd700)->mUnk_120;
     if (v5 != 0) {
         *(u16 *) ((u8 *) v5 + 0x2c) = v1;
         *(u16 *) ((u8 *) v5 + 0x44) = v1;
@@ -478,7 +478,7 @@ s32 func_ov028_020d32e0(s32 a0) {
 s32 func_ov028_020d3324(void) {
     s32 v1;
 
-    v1 = (s32) & ((Unkov028_020d233c *) data_ov028_020dd700.mUnk_00)->mUnk_120;
+    v1 = (s32) & ((Unkov028_020d233c *) data_ov028_020dd700)->mUnk_120;
     if (v1 != 0) {
         return (((Unkov028_020d2c7c *) v1)->mUnk_00 & 2) == 0;
     }
@@ -489,7 +489,7 @@ s32 func_ov028_020d3354(s32 a0) {
     s32 v1;
 
     v1 = *(s32 *) a0;
-    ((Unkov028_020d233c *) data_ov028_020dd700.mUnk_00)->mUnk_1d4 = 0x1a;
+    ((Unkov028_020d233c *) data_ov028_020dd700)->mUnk_1d4 = 0x1a;
     *(s32 *) &data_020bd518 = v1;
     return 0;
 }
@@ -497,19 +497,19 @@ s32 func_ov028_020d3354(s32 a0) {
 s32 func_ov028_020d3380(s32 *a0) {
     Unkov028_020d233c *v1;
 
-    v1 = ((Unkov028_020d233c *) data_ov028_020dd700.mUnk_00);
+    v1 = ((Unkov028_020d233c *) data_ov028_020dd700);
     func_ov028_020d27fc((Unkov028_020d27fcZ *) v1, (void *) *a0);
     v1->mUnk_1cc = v1->mUnk_1cc | 1;
     return 0;
 }
 
 s32 func_ov028_020d33b0(s32 *a0) {
-    func_ov028_020d7910((s32) data_ov028_020dd700.mUnk_00 + 0x1e0, (s8 *) *a0);
+    func_ov028_020d7910((s32) data_ov028_020dd700 + 0x1e0, (s8 *) *a0);
     return 0;
 }
 
 s32 func_ov028_020d33d4(s32 *a0) {
-    func_ov028_020d7938((s32) data_ov028_020dd700.mUnk_00 + 0x1e0, (s8 *) *a0);
+    func_ov028_020d7938((s32) data_ov028_020dd700 + 0x1e0, (s8 *) *a0);
     return 0;
 }
 

@@ -26,7 +26,7 @@ src/ov030/code_020d0a74.cpp:
     .init       start:0x020d58c4 end:0x020d58f0
     .ctor       start:0x020d597c end:0x020d5980
     .data       start:0x020d5a68 end:0x020d5ac8
-    .bss        start:0x020d5ee0 end:0x020f1098
+    .bss        start:0x020d5ee0 end:0x020f10f4
 
 // provisional: file name and boundaries
 src/ov030/code_020d226c.cpp:
@@ -59,7 +59,7 @@ src/ov030/code_020d48c4.cpp:
     .init       start:0x020d5948 end:0x020d5974
     .ctor       start:0x020d5988 end:0x020d598c
     .data       start:0x020d5c1c end:0x020d5c8c
-    .bss        start:0x020f366c end:0x020f4320
+    .bss        start:0x020f366c end:0x020f4308
 
 // provisional: file name and boundaries
 src/ov030/code_020d4eb4.cpp:

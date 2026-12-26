@@ -23,38 +23,35 @@
 #include "code_022a8074.h"
 #include "code_0208e2f0.h"
 
+u16 data_ov004_022f2c84;
 u8 gSendFailed;
 u8 data_ov004_022f2c7d;
-u16 data_ov004_022f2c80;
-u16 data_ov004_022f2c82;
-u16 data_ov004_022f2c7e;
-u16 data_ov004_022f2c84;
-volatile u32 data_ov004_022f2ca4;
-u32 (*data_ov004_022f2cc4)(void);
 u32 data_ov004_022f2cb0;
+void (*data_ov004_022f2cbc)(void *block);
+u32 CPSMyIp;
+void *(*data_ov004_022f2c90)(u32 size);
+volatile u32 data_ov004_022f2cac;
+u32 data_ov004_022f2cb4;
 volatile u32 data_ov004_022f2cd8;
 void (*data_ov004_022f2c94)(void);
-s32 data_ov004_022f2c8c;
-u32 data_ov004_022f2c9c;
-s32 data_ov004_022f2ca0;
-void *(*data_ov004_022f2c90)(u32 size);
-u8 *data_ov004_022f2cd4;
-volatile u32 data_ov004_022f2cac;
-s32 data_ov004_022f2c88;
-u32 data_ov004_022f2cb4;
-s32 CPSGatewayIp;
-void (*data_ov004_022f2cb8)(void);
-void (*data_ov004_022f2cbc)(void *block);
-s32 data_ov004_022f2cc0;
 s32 CPSNetMask;
-u32 data_ov004_022f2cc8;
-u32 CPSMyIp;
 OSThread *volatile data_ov004_022f2cd0;
+s32 data_ov004_022f2ca0;
+volatile u32 data_ov004_022f2ca4;
+u8 *data_ov004_022f2cd4;
+s32 CPSGatewayIp;
+u32 data_ov004_022f2c9c;
+s32 data_ov004_022f2c88;
+void (*data_ov004_022f2cb8)(void);
+u32 data_ov004_022f2cc8;
+s32 data_ov004_022f2cc0;
+u32 (*data_ov004_022f2cc4)(void);
+s32 data_ov004_022f2c8c;
 u32 CPSDnsIp[2];
 MATHRandContext32 data_ov004_022f2ce4;
 struct CPSArpCache data_ov004_022f2cfc[8];
-CPSSoc data_ov004_022f2d5c;
 CPSSoc data_ov004_022f2dc0;
+CPSSoc data_ov004_022f2d5c;
 OSThread gTcpipThread;
 OSThread data_ov004_022f2e24;
 struct CPSFragTable data_ov004_022f2fa4[8];
@@ -802,42 +799,35 @@ void send_ip(void *a0, s32 a1, void *a2, u32 a3, u32 a4, u8 a5) {
     send_ip_frag(a0, v7, v8, v9, a4, v1);
 }
 
-struct Unkov004_022a15fc {
-    /* 00 */ u8 pad_00[0xa];
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 pad_0c[0x10];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x2c];
-    /* 4c */ struct Unkov004_022a15fcB *mUnk_4c;
-};
-
-struct Unkov004_022a15fcB {
+struct PingFrame {
     /* 00 */ u8 pad_00[0x22];
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ u16 mUnk_28;
+    /* 22 */ u16 mTypeAndCode;
+    /* 24 */ u16 mChecksum;
+    /* 26 */ u16 mIdentifier;
+    /* 28 */ u16 mSequence;
 };
 
-// non-matching: order
-void send_ping(s32 a0, s32 a1, struct Unkov004_022a15fc *a2) {
-    struct Unkov004_022a15fcB *v1;
-    u16 v2;
-    s32 v3;
+void send_ping(void *pattern, u32 length, CPSSoc *socket) {
+    static u16 pingSequence;
+    struct PingFrame *sendBuffer;
+    u16 sequence;
+    s32 invertedChecksum;
 
-    v1 = a2->mUnk_4c;
-    v1->mUnk_22 = 8;
-    v2 = data_ov004_022f2c80;
-    v1->mUnk_26 = OSi_ThreadInfo.mCurrentThread;
-    a2->mUnk_0a = v2;
-    data_ov004_022f2c80 = v2 + 1;
-    v1->mUnk_28 = v2;
-    v1->mUnk_24 = 0;
-    v3 = invert_checksum((u16) calc_checksum_do(a0, a1, calc_checksum_do(&v1->mUnk_22, 8, 0)));
-    v1->mUnk_24 = (v3 >> 8) | (v3 << 8);
-    send_ip(&v1->mUnk_22, 8, a0, a1, a2->mUnk_1c, 1);
+    sendBuffer = (struct PingFrame *) socket->mSendBuffer.mStart;
+    sendBuffer->mTypeAndCode = 8;
+    sendBuffer->mIdentifier = (u32) OSi_ThreadInfo.mCurrentThread;
+    sequence = pingSequence++;
+    sendBuffer->mChecksum = 0;
+    socket->mLocalPort = sequence;
+    sendBuffer->mSequence = sequence;
+    invertedChecksum =
+        invert_checksum(calc_checksum_do(pattern, length, calc_checksum_do(&sendBuffer->mTypeAndCode, 8, 0)));
+    sendBuffer->mChecksum = (invertedChecksum >> 8) | (invertedChecksum << 8);
+    send_ip(&sendBuffer->mTypeAndCode, 8, pattern, length, socket->mRemoteIp, 1);
 }
 
+u16 data_ov004_022f2c7e;
+u16 data_ov004_022f2c82;
 struct Unkov004_022a16acZ {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
@@ -1690,97 +1680,97 @@ struct Unkov004_022a2e10Z {
 };
 
 // non-matching: order
-IpHeader *check_frag(IpHeader *a0, u32 *a1) {
+IpHeader *check_frag(IpHeader *packet, u32 *fragmented) {
     u16 v11;
-    u32 v5;
+    u32 headerLength;
     u32 i;
-    u32 v3;
-    struct CPSFragTable *v1 = NULL;
-    struct CPSFragTable *v2;
-    u32 v6;
-    u32 v7;
-    u32 v8;
-    u32 v9;
-    u32 v14;
-    u16 v13;
+    u32 fragField;
+    struct CPSFragTable *freeSlot = NULL;
+    struct CPSFragTable *slot;
+    u32 fragmentBytes;
+    u32 fragOffset;
+    u32 size;
+    u32 fragEnd;
+    u32 fragCount;
+    u16 last;
     u32 j;
-    u32 v10;
-    u32 v4;
-    IpHeader *v12;
+    u32 coveredUpTo;
+    u32 sourceAddress;
+    IpHeader *rebuilt;
 
-    *a1 = 0;
-    v3 = (u16) ((a0->mFragOffset >> 8) | (a0->mFragOffset << 8));
-    if ((v3 & 0x3fff) == 0) {
-        return a0;
+    *fragmented = 0;
+    fragField = (u16) ((packet->mFragOffset >> 8) | (packet->mFragOffset << 8));
+    if ((fragField & 0x3fff) == 0) {
+        return packet;
     }
-    v5 = (a0->mVersionIhl & 0xf) * 4;
-    v4 = ((u16) ((a0->mSourceAddressHigh >> 8) | (a0->mSourceAddressHigh << 8)) << 16) |
-         (u16) ((a0->mSourceAddressLow >> 8) | (a0->mSourceAddressLow << 8));
-    v11 = a0->mIdentifier;
-    for (i = 0, v2 = data_ov004_022f2fa4; i < 8; i++, v2++) {
-        if (v2->mFrags != 0 && v2->mIpFrom == v4 && v2->mId == v11) {
+    headerLength = (packet->mVersionIhl & 0xf) * 4;
+    sourceAddress = ((u16) ((packet->mSourceAddressHigh >> 8) | (packet->mSourceAddressHigh << 8)) << 16) |
+                    (u16) ((packet->mSourceAddressLow >> 8) | (packet->mSourceAddressLow << 8));
+    v11 = packet->mIdentifier;
+    for (i = 0, slot = data_ov004_022f2fa4; i < 8; i++, slot++) {
+        if (slot->mFrags != 0 && slot->mIpFrom == sourceAddress && slot->mId == v11) {
             break;
         }
-        if (v2->mFrags == 0 && v1 == NULL) {
-            v1 = v2;
+        if (slot->mFrags == 0 && freeSlot == NULL) {
+            freeSlot = slot;
         }
     }
-    v6 = (u16) ((a0->mTotalLength >> 8) | (a0->mTotalLength << 8)) - v5;
-    v7 = v3 & 0x1fff;
-    v8 = v6 + v7 * 8;
+    fragmentBytes = (u16) ((packet->mTotalLength >> 8) | (packet->mTotalLength << 8)) - headerLength;
+    fragOffset = fragField & 0x1fff;
+    size = fragmentBytes + fragOffset * 8;
     if (i == 8) {
-        if (v1 == NULL || v8 > 0x1000) {
+        if (freeSlot == NULL || size > 0x1000) {
             return NULL;
         }
-        v2 = v1;
-        v1->mBuf = data_ov004_022f2c90(v5 + 0xe + 0x1000);
-        if (v1->mBuf == NULL) {
+        slot = freeSlot;
+        freeSlot->mBuf = data_ov004_022f2c90(headerLength + 0xe + 0x1000);
+        if (freeSlot->mBuf == NULL) {
             return NULL;
         }
-        v1->mIpFrom = v4;
-        v1->mId = v11;
-        v1->mLast = 0;
-        v1->mWhen = OS_GetTick() >> 16;
-        v1->mOfs0 = v1->mBuf + 0xe + v5;
-        MI_CpuCopy8(a0, v1->mBuf + 0xe, v5);
+        freeSlot->mIpFrom = sourceAddress;
+        freeSlot->mId = v11;
+        freeSlot->mLast = 0;
+        freeSlot->mWhen = OS_GetTick() >> 16;
+        freeSlot->mOfs0 = freeSlot->mBuf + 0xe + headerLength;
+        MI_CpuCopy8(packet, freeSlot->mBuf + 0xe, headerLength);
     }
-    if (v2->mFrags == 8 || v8 > 0x1000) {
-        v2->mFrags = 0;
-        data_ov004_022f2cbc(v2->mBuf);
+    if (slot->mFrags == 8 || size > 0x1000) {
+        slot->mFrags = 0;
+        data_ov004_022f2cbc(slot->mBuf);
         return NULL;
     }
-    v9 = v7 + ((v6 + 7) >> 3);
-    if ((v3 & 0x2000) == 0) {
-        v2->mSize = v8;
-        v2->mLast = v9;
+    fragEnd = fragOffset + ((fragmentBytes + 7) >> 3);
+    if ((fragField & 0x2000) == 0) {
+        slot->mSize = size;
+        slot->mLast = fragEnd;
     }
-    v2->mFrom[v2->mFrags] = v7;
-    v2->mTo[v2->mFrags] = v9;
-    v2->mFrags++;
-    MI_CpuCopy8((u8 *) a0 + v5, v2->mOfs0 + v7 * 8, v6);
-    v13 = v2->mLast;
-    if (v13 == 0) {
+    slot->mFrom[slot->mFrags] = fragOffset;
+    slot->mTo[slot->mFrags] = fragEnd;
+    slot->mFrags++;
+    MI_CpuCopy8((u8 *) packet + headerLength, slot->mOfs0 + fragOffset * 8, fragmentBytes);
+    last = slot->mLast;
+    if (last == 0) {
         return NULL;
     }
-    v14 = v2->mFrags;
-    v10 = 0;
-    for (j = 0; j < v14;) {
-        if (v2->mFrom[j] <= v10 && v10 < v2->mTo[j]) {
-            v10 = v2->mTo[j];
+    fragCount = slot->mFrags;
+    coveredUpTo = 0;
+    for (j = 0; j < fragCount;) {
+        if (slot->mFrom[j] <= coveredUpTo && coveredUpTo < slot->mTo[j]) {
+            coveredUpTo = slot->mTo[j];
             j = 0;
         } else {
             j++;
         }
     }
-    if (v10 < v13) {
+    if (coveredUpTo < last) {
         return NULL;
     }
-    v12 = (IpHeader *) (v2->mBuf + 0xe);
-    v11 = v2->mSize + (v12->mVersionIhl & 0xf) * 4;
-    v12->mTotalLength = (v11 >> 8) | (v11 << 8);
-    v2->mFrags = 0;
-    *a1 = 1;
-    return v12;
+    rebuilt = (IpHeader *) (slot->mBuf + 0xe);
+    v11 = slot->mSize + (rebuilt->mVersionIhl & 0xf) * 4;
+    rebuilt->mTotalLength = (v11 >> 8) | (v11 << 8);
+    slot->mFrags = 0;
+    *fragmented = 1;
+    return rebuilt;
 }
 
 struct Unkov004_022a30dcZ {
@@ -2730,10 +2720,10 @@ s32 CPSi_SocWrite2(const u8 *v2, s32 v3, const u8 *v4, s32 v5) {
             v1 = v3 + v5;
         } else if (v7 == 11) {
             if (v3 != 0) {
-                send_ping(v2, v3, (struct Unkov004_022a15fc *) v6);
+                send_ping((void *) v2, v3, v6);
             }
             if (v5 != 0) {
-                send_ping(v4, v5, (struct Unkov004_022a15fc *) v6);
+                send_ping((void *) v4, v5, v6);
             }
             v1 = v3 + v5;
         } else if (v6->mUseHttps != 0) {
