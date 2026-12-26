@@ -60,7 +60,6 @@ struct Unk020270cc {
 struct Unk020292c4B;
 struct Unk02030ad0;
 struct Unk020305c4;
-struct Unk0202cd98C;
 struct Unk02032f8cB;
 
 // Unk020270cc as a particle effect reads it.
@@ -76,7 +75,7 @@ struct Unk0202bfd0B {
     /* 20 */ s32 mUnk_20;
     /* 24 */ u8 pad_24[0x4];
     /* 28 */ s32 mUnk_28;
-    /* 2c */ struct Unk0202cd98C *mUnk_2c[4];
+    /* 2c */ struct Unk02030ad0 *mUnk_2c[4];
     /* 3c */ struct Unk020305c4 *mUnk_3c[4];
     /* 4c */ u16 mUnk_4c;
     /* 4e */ u16 mUnk_4e;

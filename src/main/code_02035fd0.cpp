@@ -74,7 +74,7 @@ void CEnvEffectRuinThunderFilter::func_v27() {
             }
             break;
         case 5:
-            if (func_02030e3c(&a0->mUnk_130, 0) == 1) {
+            if (a0->mUnk_130.func_02030e3c(0) == 1) {
                 a0->mUnk_a8.mUnk_18 = a0->mUnk_130.mUnk_04;
                 a0->mUnk_e8 = 3;
             }
@@ -97,7 +97,7 @@ void CEnvEffectRuinThunderFilter::func_v27() {
             }
             break;
         case 2:
-            if (func_02030e3c(&a0->mUnk_130, 0) == 1) {
+            if (a0->mUnk_130.func_02030e3c(0) == 1) {
                 v4 = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
                 v5 = (u16) ((v4 >> 0x10) * 0x20 >> 0x10);
                 gRandContext.mValue = v4;

@@ -12,30 +12,8 @@ class IDrawableListener;
 struct Unk0202b684Y;
 struct Unk0202b684Z;
 struct Unk0202cadcB;
-struct Unk02030960;
 struct Unk02033348B;
 struct Vec3;
-
-struct Unk02030960 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x1];
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 pad_04[0x8];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x4];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-};
 
 struct Unk0202b684Z {
     /* 00 */ s32 pad_00[1];
@@ -59,7 +37,7 @@ struct Unk0202b684Z {
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 pad_50[14];
-    /* 88 */ struct Unk02030960 mUnk_88;
+    /* 88 */ struct Unk020305c4B mUnk_88;
     /* c8 */ struct Unk02030ad0B mUnk_c8;
 };
 

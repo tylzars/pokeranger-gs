@@ -5,14 +5,13 @@
 #include "main/code_0202bfd0.h"
 
 struct Unk02030ad0;
-struct Unk02032e1c;
+class CEnvEffMassPrimBase;
 struct Unk020305c4B;
 struct Unk02030ad0B;
 struct Unk02032b74;
 struct Unk02032b74B;
 struct Unk02032f8cB;
 struct Unk0209bdb8;
-struct Unk0202cd98C;
 class CEnvEffMassPrimBase;
 class CEnvEffectRain;
 class CEnvEffectGimickStorm;
@@ -38,22 +37,6 @@ struct Unk02032b74B {
     /* 20 */ s32 mUnk_20;
 };
 
-struct Unk0202cd98C {
-    /* 00 */ u8 pad_00[0x9];
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 pad_0d[0x1];
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 pad_0f[0x3];
-    /* 12 */ u8 mUnk_12;
-    /* 13 */ u8 pad_13[0x1];
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 mUnk_16;
-};
-
 struct Unk02032f8cB {
     /* 00 */ u8 pad_00[0xb];
     /* 0b */ u8 mUnk_0b;
@@ -69,4 +52,3 @@ struct Unk02032f8cB {
 
 extern const struct Unk0209bdb8 data_0209c0d2;
 
-void func_02032e1c(struct Unk02032e1c *a0, struct Unk02030ad0 *a1);

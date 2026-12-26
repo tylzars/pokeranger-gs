@@ -12,7 +12,6 @@ class IDrawableListener;
 struct Unk02031304;
 struct Unk02030500B;
 struct Unk020305c4B;
-struct Unk02030960;
 struct Unk02030a88;
 struct Unk02030ad0;
 struct Unk02030ad0B;
@@ -22,6 +21,8 @@ struct Unk0209bdb8;
 struct Unk0209c03a;
 
 struct Unk02030ad0 {
+    void func_02030ad0(struct Unk02030ad0B *a1, s32 a2);
+    void func_02030fe4(struct Unk02030fe4 *a1);
     /* 00 */ u8 pad_00[0x2];
     /* 02 */ u8 mUnk_02;
     /* 03 */ u8 pad_03[0x1];
@@ -119,17 +120,10 @@ extern const struct Unk0209c03a data_0209c03a[];
 extern const struct Unk0209c03a data_0209c076[];
 extern s32 data_020b6d0c;
 
-void func_0203068c(struct Unk020305c4B *a0, s32 a1);
-s32 func_020307c4(struct Unk020305c4B *a0, s32 a1);
-s32 func_02030888(struct Unk020305c4B *a0);
-s32 func_02030960(struct Unk02030960 *a0);
 void func_02030a88(s32 a0, struct Unk02030a88 *a1);
-void func_02030ad0(struct Unk02030ad0 *a0, struct Unk02030ad0B *a1, s32 a2);
 void func_02030cc8(s32 a0, struct Unk02030ad0B *a1);
 void func_02030d34(const struct Unk0209bdb8 *a0, struct Unk02030ad0B *a1, s32 a2);
 void func_02030dc8(const struct Unk0209bdb8 *a0, struct Unk02030ad0B *a1);
-s32 func_02030e3c(struct Unk02030ad0B *a0, s32 a1);
-void func_02030fe4(struct Unk02030ad0 *a0, struct Unk02030fe4 *a1);
 void func_02031054(struct Unk02030fe4 *a0, s32 a1);
 s32 func_02031148(struct Unk02030fe4 *a0);
 s32 func_02031304(struct Unk02031304 *a0, s32 a1);

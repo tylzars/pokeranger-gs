@@ -93,7 +93,7 @@ void CEnvEffectAvalanche::func_v7(void *a1) {
         i++;
     }
     func_02029678(p1->mUnk_08, p1->mUnk_0c, mUnk_10c[0]->mUnk_0b, mUnk_10c[0]->mUnk_0c, 0);
-    func_02030fe4(mUnk_10c[0], &mUnk_18c);
+    mUnk_10c[0]->func_02030fe4(&mUnk_18c);
     func_02031054(&mUnk_18c, 0x100);
     func_02029624(p1->mUnk_00, p1->mUnk_04);
     mUnk_58 = 4;
@@ -230,7 +230,7 @@ void CEnvEffectAvalanche::func_v8(u32 a1) {
         case 4:
             mUnk_f8 = 5;
         case 5:
-            if (func_02030e3c(&mUnk_1cc, 0) == 1) {
+            if (mUnk_1cc.func_02030e3c(0) == 1) {
                 CEnvEffectBase::func_v18(0, -1);
                 mUnk_f8 = 6;
             }
@@ -406,7 +406,7 @@ void CEnvEffectAvalanche::func_02031c6c() {
         b->mUnk_1c.mUnk_00 = b->mUnk_0c << 0xc;
         b->mUnk_1c.mUnk_04 = b->mUnk_10 << 0xc;
         b++;
-        func_02030fe4(mUnk_10c[0], &c->mUnk_30);
+        mUnk_10c[0]->func_02030fe4(&c->mUnk_30);
         func_02031054(&c->mUnk_30, 0x100);
         c++;
     }
@@ -479,7 +479,7 @@ void CEnvEffectAvalanche::func_020320b8() {
     for (j = 0; j < mUnk_1dc; j++, v4++, v3++) {
         if (v4->mUnk_04 != 0) {
             v4->mUnk_04--;
-        } else if (func_02030e3c(&v4->mUnk_40, 0) == 1) {
+        } else if (v4->mUnk_40.func_02030e3c(0) == 1) {
             v3->mUnk_00 = 0;
         } else {
             v3->mUnk_08 = v4->mUnk_40.mUnk_04;
@@ -493,7 +493,7 @@ void CEnvEffectAvalanche::func_020320b8() {
         if (v4->mUnk_20.mUnk_04 >= 0x2800) {
             v4->mUnk_20.mUnk_04 = 0x2800;
         }
-        func_020307c4(&v4->mUnk_4c, 1);
+        v4->mUnk_4c.func_020307c4(1);
         v3->mUnk_14 = v4->mUnk_4c.mUnk_00.mUnk_0c;
         v3->mUnk_18 = v4->mUnk_4c.mUnk_00.mUnk_10;
     }
@@ -529,7 +529,7 @@ s32 CEnvEffectAvalanche::func_02032314(s32 a1, s32 a2, s32 a3) {
             func_020305c4(mUnk_11c[1], &v3->mUnk_4c);
             v2->mUnk_14 = v3->mUnk_4c.mUnk_00.mUnk_0c;
             v2->mUnk_18 = v3->mUnk_4c.mUnk_00.mUnk_10;
-            func_02030ad0(mUnk_10c[1], &v3->mUnk_40, 0);
+            mUnk_10c[1]->func_02030ad0(&v3->mUnk_40, 0);
             v2->mUnk_08 = 0x10;
             return 0x10;
         }

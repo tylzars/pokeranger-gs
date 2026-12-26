@@ -68,7 +68,7 @@ void CEnvEffectPrimTriSurfaceWater::func_v8(u32 a1) {
             } else {
                 mUnk_74 = v2 - 1;
             }
-            func_02030e3c(&mUnk_158, 0);
+            mUnk_158.func_02030e3c(0);
             mUnk_a8.mUnk_18 = mUnk_158.mUnk_04;
             func_020292c4(&mUnk_a8);
             break;

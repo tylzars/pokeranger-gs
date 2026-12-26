@@ -64,7 +64,7 @@ void CEnvEffectWaterGameFilter::func_v7(void *a1) {
     ((CEnvEffectBase *) this)->func_020292c4((struct Unk02029298B *) &mUnk_a8);
     mUnk_e8 = 0;
     ((CEnvEffectBase *) this)->CEnvEffectBase::func_v18(0, -1);
-    func_02030cc8(1, (struct Unk02030ad0B *) &mUnk_130);
+    func_02030cc8(1, &mUnk_130);
     func_02030a88(1, (struct Unk02030a88 *) &mUnk_13c);
     mUnk_ec = 0;
     mUnk_150 = 0;
@@ -90,7 +90,7 @@ void CEnvEffectWaterGameFilter::func_v27() {
     s32 v4;
 
     v1 = mUnk_e8;
-    if (v1 != 0 && (v1 == 1 || v1 == 2) && func_02030e3c((struct Unk02030ad0B *) &mUnk_130, 0) == 1) {
+    if (v1 != 0 && (v1 == 1 || v1 == 2) && mUnk_130.func_02030e3c(0) == 1) {
         if (mUnk_e8 == 2) {
             CEnvEffectBase::func_v18(0, -1);
             mUnk_13c.mUnk_04 = 0;
@@ -141,7 +141,7 @@ void CEnvEffectWaterGameFilter::func_v3(IDrawableListener *a1) {
 
 
 void CEnvEffectWaterGameFilter::func_v19() {
-    func_02030dc8(&data_0209c260, (struct Unk02030ad0B *) &mUnk_130);
+    func_02030dc8(&data_0209c260, &mUnk_130);
     mUnk_13c.mUnk_04 = 0x1f;
     CEnvEffectBase::func_v18(1, -1);
     mUnk_e8 = 1;
@@ -149,7 +149,7 @@ void CEnvEffectWaterGameFilter::func_v19() {
 
 
 void CEnvEffectWaterGameFilter::func_v20() {
-    func_02030dc8(&data_0209c26a, (struct Unk02030ad0B *) &mUnk_130);
+    func_02030dc8(&data_0209c26a, &mUnk_130);
     mUnk_e8 = 2;
 }
 

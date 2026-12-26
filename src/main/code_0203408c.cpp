@@ -92,7 +92,7 @@ void CEnvEffectFilter::func_v27() {
     v1 = mUnk_e8;
     if (v1 == 1 || v1 == 3 || v1 == 7 || v1 == 2) {
         CEnvEffectBase::func_v18(1, -1);
-        func_02030e3c(&mUnk_130, 0);
+        mUnk_130.func_02030e3c(0);
         mUnk_a8.mUnk_18 = mUnk_130.mUnk_04;
         func_020292c4(&mUnk_a8);
         if (mUnk_e8 == 2 && mUnk_a8.mUnk_18 <= 1) {

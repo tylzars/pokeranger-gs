@@ -177,7 +177,7 @@ void CEnvEffectPrimTri::func_v8(u32 a1) {
             ((s32(*)(...)) func_02030d34)(data_0209c0f0, &a0->mUnk_148, a0->mUnk_a8.mUnk_18);
             a0->mUnk_e8 = 4;
         case 4:
-            if (func_02030e3c(&a0->mUnk_148, 0) == 1) {
+            if (a0->mUnk_148.func_02030e3c(0) == 1) {
                 a0->mUnk_e8 = 2;
             } else {
                 a0->mUnk_a8.mUnk_18 = a0->mUnk_148.mUnk_04;
@@ -190,7 +190,7 @@ void CEnvEffectPrimTri::func_v8(u32 a1) {
             break;
         case 6:
             if (a0->mUnk_74 != 0) {
-                func_02030e3c(&a0->mUnk_148, 0);
+                a0->mUnk_148.func_02030e3c(0);
                 a0->mUnk_a8.mUnk_18 = a0->mUnk_148.mUnk_04;
                 a0->func_020292c4(&a0->mUnk_a8);
                 a0->mUnk_74 = a0->mUnk_74 - 1;
@@ -200,7 +200,7 @@ void CEnvEffectPrimTri::func_v8(u32 a1) {
             }
             break;
         case 7:
-            if (func_02030e3c(&a0->mUnk_148, 0) == 1) {
+            if (a0->mUnk_148.func_02030e3c(0) == 1) {
                 a0->mUnk_e8 = 5;
                 a0->CEnvEffectBase::func_v18(0, -1);
             } else {

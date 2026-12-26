@@ -90,13 +90,13 @@ void CEnvEffectEncounter::func_0202b27c(struct Unk0202b684Z *a1) {
     if (v3 == 0xf2 || (u32) (v3 - 0xf5) <= 1) {
         v1 = 2;
     }
-    func_02030620(&data_0209bdd8[v1], (struct Unk02030620 *) &a1->mUnk_88);
+    func_02030620(&data_0209bdd8[v1], &a1->mUnk_88);
     func_02030dc8(&data_0209bdb8[v1], &a1->mUnk_c8);
     v4 = mUnk_ec;
     if (v4 == 0xf7) {
         a1->mUnk_88.mUnk_3c = 0x800;
         a1->mUnk_88.mUnk_38 = 0x800;
-        a1->mUnk_88.mUnk_03 = 0xc;
+        a1->mUnk_88.mUnk_00.mUnk_03 = 0xc;
         a1->mUnk_34 = 4;
         a1->mUnk_38 = 0x10;
         a1->mUnk_30 = 0;
@@ -106,7 +106,7 @@ void CEnvEffectEncounter::func_0202b27c(struct Unk0202b684Z *a1) {
     if (v4 == 0xf2 || v4 == 0xf6) {
         a1->mUnk_88.mUnk_3c = 0x800;
         a1->mUnk_88.mUnk_38 = 0x800;
-        a1->mUnk_88.mUnk_03 = 0xc;
+        a1->mUnk_88.mUnk_00.mUnk_03 = 0xc;
         a1->mUnk_34 = 2;
         a1->mUnk_38 = 0x20;
         a1->mUnk_30 = 0;
@@ -115,7 +115,7 @@ void CEnvEffectEncounter::func_0202b27c(struct Unk0202b684Z *a1) {
     }
     a1->mUnk_88.mUnk_3c = 0x399;
     a1->mUnk_88.mUnk_38 = 0x399;
-    a1->mUnk_88.mUnk_03 = 0xa;
+    a1->mUnk_88.mUnk_00.mUnk_03 = 0xa;
     a1->mUnk_34 = 0x20;
     a1->mUnk_38 = 0x80;
     a1->mUnk_30 = 0;
@@ -258,11 +258,11 @@ void CEnvEffectEncounter::func_v8(u32 a1) {
                         if (v9 != 0) {
                             v8->mUnk_04 = v9 - 1;
                         } else {
-                            v10 = func_02030960(&v8->mUnk_88);
-                            v11 = v8->mUnk_88.mUnk_0c;
+                            v10 = v8->mUnk_88.func_02030960();
+                            v11 = v8->mUnk_88.mUnk_00.mUnk_0c;
                             v12 = mUnk_fc;
                             v8->mUnk_48 = (s32) (((s64) v11 * v12 + 0x800) >> 12);
-                            v13 = v8->mUnk_88.mUnk_10;
+                            v13 = v8->mUnk_88.mUnk_00.mUnk_10;
                             v14 = mUnk_100;
                             v8->mUnk_4c = (s32) (((s64) v13 * v14 + 0x800) >> 12);
                             v15 = v8->mUnk_08;
@@ -271,7 +271,7 @@ void CEnvEffectEncounter::func_v8(u32 a1) {
                                     v8->mUnk_08 = 1;
                                 }
                             } else if (v15 == 1) {
-                                if (func_02030e3c(&v8->mUnk_c8, 0) == 1) {
+                                if (v8->mUnk_c8.func_02030e3c(0) == 1) {
                                     v8->mUnk_0c = 0;
                                 } else {
                                     v8->mUnk_0c = v8->mUnk_c8.mUnk_04;

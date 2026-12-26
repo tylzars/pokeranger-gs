@@ -160,7 +160,7 @@ void CEnvEffectFilterBase::func_v24(s32 a1) {
 s32 CEnvEffectFilterBase::func_02033ff8() {
     u32 v1;
 
-    func_02030e3c(&mUnk_13c, 0);
+    mUnk_13c.func_02030e3c(0);
     v1 = mUnk_13c.mUnk_04;
     if (v1 > 1) {
         CEnvEffectBase::func_v18(1, -1);

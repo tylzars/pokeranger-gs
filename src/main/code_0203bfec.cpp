@@ -57,14 +57,14 @@ void CEnvEffectRoar::func_v6() {
 void CEnvEffectRoar::func_v7(void *a1) {
     struct Unk0202bfd0B *p1 = (struct Unk0202bfd0B *) a1;
     s32 v1 __attribute__((aligned(4)));
-    Unk0202cd98C *v2;
+    Unk02030ad0 *v2;
     s32 v3;
 
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
     func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
     func_02029624(p1->mUnk_00, p1->mUnk_04);
-    func_02032e1c((struct Unk02032e1c *) this, p1->mUnk_10);
+    func_02032e1c(p1->mUnk_10);
     for (v1 = 0; v1 < 4; v1++) {
         v2 = p1->mUnk_2c[v1];
         if (v2) {
@@ -140,8 +140,8 @@ void CEnvEffectRoar::func_v29() {
             if (v3 != 0) {
                 v1->mUnk_04 = v3 - 1;
             } else {
-                func_02030e3c(&v1->mUnk_44, 0);
-                func_02030888(&v1->mUnk_50);
+                v1->mUnk_44.func_02030e3c(0);
+                v1->mUnk_50.func_02030888();
                 v4 = v1->mUnk_06;
                 if (v4 != 0) {
                     v1->mUnk_06 = v4 - 1;
@@ -157,8 +157,8 @@ void CEnvEffectRoar::func_v29() {
             if (v7 != 0) {
                 v6->mUnk_04 = v7 - 1;
             } else {
-                func_02030e3c(&v6->mUnk_44, 0);
-                func_02030888(&v6->mUnk_50);
+                v6->mUnk_44.func_02030e3c(0);
+                v6->mUnk_50.func_02030888();
                 v8 = v6->mUnk_06;
                 if (v8 != 0) {
                     v6->mUnk_06 = v8 - 1;
@@ -296,7 +296,7 @@ s32 CEnvEffectRoar::func_0203c61c(s32 a1, s32 a2, s32 a3) {
         v1->mUnk_04 = v5;
         v1->mUnk_08 = a3 + v4 % 8;
         func_02030dc8(&data_0209c2de, &v1->mUnk_44);
-        func_02030620(&data_0209c2f4, (struct Unk02030620 *) &v1->mUnk_50);
+        func_02030620(&data_0209c2f4, &v1->mUnk_50);
         v4++;
         v1++;
     } while (v4 < 3);
@@ -316,7 +316,7 @@ s32 CEnvEffectRoar::func_0203c61c(s32 a1, s32 a2, s32 a3) {
         v7->mUnk_30 = 0;
         v7->mUnk_08 = a3 + v8 % 8;
         func_02030dc8(&data_0209c2e8, &v7->mUnk_44);
-        func_02030620(&data_0209c31c, (struct Unk02030620 *) &v7->mUnk_50);
+        func_02030620(&data_0209c31c, &v7->mUnk_50);
         v14 = v6 + 0x2000 << 0x10;
         v6 = v14 >> 0x10;
         v7++;

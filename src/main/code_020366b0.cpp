@@ -68,7 +68,7 @@ void CEnvEvRecollection::func_v7(void *a1) {
     mUnk_160 = b1->mUnk_30;
     while (v1 < 2) {
         func_02030dc8(&data_0209c150[v1], &mUnk_174[v1]);
-        func_02030620(&data_0209c164[v1], (struct Unk02030620 *) &mUnk_18c[v1]);
+        func_02030620(&data_0209c164[v1], &mUnk_18c[v1]);
         mUnk_18c[v1].mUnk_00.mUnk_00 = 1;
         mUnk_154[v1] = 0;
         mUnk_14c[v1] = 0;
@@ -80,12 +80,12 @@ void CEnvEvRecollection::func_v27() {
     s32 i __attribute__((aligned(4))) = 0;
 
     while (i < 2) {
-        if (func_02030e3c(&mUnk_174[i], 0) == 1) {
+        if (mUnk_174[i].func_02030e3c(0) == 1) {
             mUnk_154[i] = 0;
         } else {
             mUnk_154[i]++;
         }
-        if (func_020307c4(&mUnk_18c[i], 1) == 1) {
+        if (mUnk_18c[i].func_020307c4(1) == 1) {
             mUnk_14c[i] = 0;
         } else {
             mUnk_14c[i]++;

@@ -101,7 +101,7 @@ void CEnvEffectLenzFlare::func_v27(s32 a1) {
             if (mUnk_3c8.mUnk_04 == 1) {
                 v2->mUnk_1a = 0x7fff;
                 v2->mUnk_48 = -0x4000;
-                func_02030620(&data_0209bebc, (struct Unk02030620 *) &v2->mUnk_50);
+                func_02030620(&data_0209bebc, &v2->mUnk_50);
                 v2->mUnk_50.mUnk_00.mUnk_00 = 1;
                 v2->mUnk_3c = 0x1000;
             } else {
@@ -125,7 +125,7 @@ void CEnvEffectLenzFlare::func_v27(s32 a1) {
             v2->mUnk_00.y = 0;
             v2->mUnk_00.z = 0;
             v2->mUnk_34 = 0x1000;
-            func_02030dc8(&data_0209be7a[2], (struct Unk02030ad0B *) &v2->mUnk_90);
+            func_02030dc8(&data_0209be7a[2], &v2->mUnk_90);
             v1++;
         } while (v1 < mUnk_3f4);
     }
@@ -135,7 +135,7 @@ void CEnvEffectLenzFlare::func_v27(s32 a1) {
 void CEnvEffectLenzFlare::func_v7(void *a1) {
     struct Unk0202bfd0B *p1 = (struct Unk0202bfd0B *) a1;
     s32 v3;
-    struct Unk0202cd98C *v4 __attribute__((aligned(4)));
+    struct Unk02030ad0 *v4 __attribute__((aligned(4)));
 
     mUnk_48c.x = 0x100000;
     mUnk_48c.z = 0;
@@ -165,7 +165,7 @@ void CEnvEffectLenzFlare::func_v7(void *a1) {
     mUnk_fc = p1->mUnk_14;
     func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
     func_02029624(p1->mUnk_00, p1->mUnk_04);
-    func_02032e1c((struct Unk02032e1c *) this, (struct Unk02030ad0 *) p1->mUnk_10);
+    func_02032e1c(p1->mUnk_10);
     for (v3 = 0; v3 < 4; v3++) {
         v4 = p1->mUnk_2c[v3];
         if (v4 != 0) {
@@ -330,7 +330,7 @@ void CEnvEffectLenzFlare::func_v8(u32 a1) {
                         }
                     }
                 }
-                func_02030e3c(&v14->mUnk_90, 0);
+                v14->mUnk_90.func_02030e3c(0);
                 v34 = v14->mUnk_90.mUnk_04;
                 v35 = v34;
                 if (v34 <= 1) {
@@ -358,7 +358,7 @@ void CEnvEffectLenzFlare::func_v8(u32 a1) {
                 v14->mUnk_34 = v14->mUnk_3c;
                 v14->mUnk_18 = mUnk_3ec;
             } else {
-                func_02030888(&v14->mUnk_50);
+                v14->mUnk_50.func_02030888();
                 v14->mUnk_34 = v14->mUnk_50.mUnk_00.mUnk_0c;
             }
             v6++;

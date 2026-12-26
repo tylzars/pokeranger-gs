@@ -82,9 +82,9 @@ void CEnvEffectEventSign::func_v7(void *a1) {
     mUnk_74 = mUnk_f8->mUnk_06;
     func_v5(p1->mUnk_74);
     func_02029624(p1->mUnk_00, p1->mUnk_04);
-    func_02032e1c((struct Unk02032e1c *) this, (struct Unk02030ad0 *) p1->mUnk_10);
+    func_02032e1c(p1->mUnk_10);
     func_020305c4(mUnk_fc, &mUnk_124);
-    func_02030ad0(mUnk_f8, &mUnk_164, 1);
+    mUnk_f8->func_02030ad0(&mUnk_164, 1);
     mUnk_f0 = 0;
     mUnk_f4 = 0;
     func_02029290(1);
@@ -119,7 +119,7 @@ void CEnvEffectEventSign::func_v29() {
     v1 = 0;
     v2 = mUnk_19c;
     while (v1 < mUnk_174) {
-        func_02030e3c(&v2->mUnk_54, 0);
+        v2->mUnk_54.func_02030e3c(0);
         v1++;
         v2->mUnk_00 = v2->mUnk_54.mUnk_04;
         v2++;
@@ -130,7 +130,7 @@ void CEnvEffectEventSign::func_v29() {
         mUnk_f0 = 1;
         mUnk_f4 = 0;
     } else if (v3 == 1) {
-        func_02030e3c(&mUnk_164, 0);
+        mUnk_164.func_02030e3c(0);
         mUnk_a8.mUnk_18 = mUnk_164.mUnk_04;
         func_020292c4(&mUnk_a8);
         if (mUnk_f4 == 2) {

@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "main/code_02022580.h"
 #include "main/code_02000b98.h"
 #include "main/code_02025fc4.h"
 
@@ -77,7 +78,6 @@ struct Unk0202d274D;
 struct Unk0202dbbcC;
 struct Unk0202dbbcD;
 struct Unk0202dbbcE;
-struct Unk02030620;
 struct Unk02030a88;
 struct Unk02030ad0B;
 struct Unk020318ecB;
@@ -97,26 +97,6 @@ struct Unk02030a88 {
     /* 6 */ u16 mUnk_06;
     /* 8 */ u16 mUnk_08;
     /* a */ u16 mUnk_0a;
-};
-
-struct Unk02030620 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 pad_04[0x8];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x4];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 pad_38[0x8];
 };
 
 struct Unk02029290 {
@@ -175,7 +155,7 @@ struct Unk02029290 {
     /* 170 */ s32 mUnk_170;
     /* 174 */ struct Unk02030ad0B mUnk_174;
     /* 180 */ u8 pad_180[0xc];
-    /* 18c */ struct Unk02030620 mUnk_18c[1];
+    /* 18c */ struct Unk020305c4B mUnk_18c[1];
     /* 1cc */ u8 pad_1cc[0x1fc];
     /* 3c8 */ void *mUnk_3c8;
     /* 3cc */ void *mUnk_3cc;

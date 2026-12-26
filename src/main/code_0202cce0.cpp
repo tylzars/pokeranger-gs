@@ -67,14 +67,14 @@ void CEnvEffectRain::func_v6() {
 void CEnvEffectRain::func_v7(void *a1) {
     struct Unk0202bfd0B *p1 = (struct Unk0202bfd0B *) a1;
     s32 v1 __attribute__((aligned(4)));
-    Unk0202cd98C *v2;
+    Unk02030ad0 *v2;
     s32 v3;
 
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
     func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
     func_02029624(p1->mUnk_00, p1->mUnk_04);
-    func_02032e1c((struct Unk02032e1c *) this, p1->mUnk_10);
+    func_02032e1c(p1->mUnk_10);
     for (v1 = 0; v1 < 4; v1++) {
         v2 = p1->mUnk_2c[v1];
         if (v2) {
@@ -180,7 +180,7 @@ void CEnvEffectRain::func_v29() {
             p->mUnk_08 = (p->mUnk_20 >> 12) - x;
             p->mUnk_0c = (p->mUnk_24 >> 12) - y;
             if (func_02031148(&p->mUnk_30) == 1) {
-                if (func_02030e3c(&p->mUnk_40, 0) == 1) {
+                if (p->mUnk_40.func_02030e3c(0) == 1) {
                     p->mUnk_04 = 0;
                 } else {
                     p->mUnk_00 = p->mUnk_40.mUnk_04;
@@ -313,7 +313,7 @@ void CEnvEffectRain::func_v27(s32 a1) {
         p->mUnk_24 = (p->mUnk_0c + mUnk_194) << 12;
         p->mUnk_28 = p->mUnk_2c = 0;
         p->mUnk_10 = p->mUnk_14 = 0x1000;
-        func_02030fe4((struct Unk02030ad0 *) mUnk_104[1], &p->mUnk_30);
+        mUnk_104[1]->func_02030fe4(&p->mUnk_30);
         func_02030dc8(&data_0209bf68, &p->mUnk_40);
     }
     n = data_020c20bc_inline(16) + 0x80;
@@ -385,7 +385,7 @@ void CEnvEffectRain::func_0202d8d0(s32 a1, s32 a2) {
             v2->mUnk_24 = a2 + mUnk_194 << 0xc;
             v2->mUnk_08 = v2->mUnk_20 >> 0xc;
             v2->mUnk_0c = v2->mUnk_24 >> 0xc;
-            func_02030fe4((struct Unk02030ad0 *) mUnk_104[1], &v2->mUnk_30);
+            mUnk_104[1]->func_02030fe4(&v2->mUnk_30);
             func_02030dc8(&data_0209bf68, &v2->mUnk_40);
             v2->mUnk_00 = 0xf;
             v2->mUnk_04 = 1;

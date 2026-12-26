@@ -27,7 +27,6 @@ struct Unk020a38f4 {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unk0202cd98C;
 
 class CEnvEffectGimickStorm : public CEnvEffectBase {
 public:
@@ -53,7 +52,7 @@ public:
     /* 0f4 */ struct Unk02030ad0 *mUnk_f4;
     /* 0f8 */ struct Unk020305c4 *mUnk_f8;
     /* 0fc */ s32 mUnk_fc;
-    /* 100 */ struct Unk0202cd98C *mUnk_100[4];
+    /* 100 */ struct Unk02030ad0 *mUnk_100[4];
     /* 110 */ struct Unk020305c4 *mUnk_110[4];
     /* 120 */ struct Unk020305c4B mUnk_120;
     /* 160 */ struct Unk02030ad0B mUnk_160;

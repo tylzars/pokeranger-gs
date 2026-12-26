@@ -365,7 +365,7 @@ void CEnvEffectMorpthPrimTri::func_0203d128() {
             }
             break;
         case 0:
-            if (func_02030e3c(&mUnk_148, 0) == 1) {
+            if (mUnk_148.func_02030e3c(0) == 1) {
                 v1->mUnk_28 = 1;
             }
             break;
@@ -375,7 +375,7 @@ void CEnvEffectMorpthPrimTri::func_0203d128() {
                 func_0203d128_inline(&mUnk_148, data_0209c344[1].mUnk_04);
                 v1->mUnk_28 = 2;
             } else {
-                func_02030e3c(&mUnk_148, 0);
+                mUnk_148.func_02030e3c(0);
             }
             break;
         case 2:
@@ -387,7 +387,7 @@ void CEnvEffectMorpthPrimTri::func_0203d128() {
                 v1->mUnk_28 = 0;
                 CEnvEffectBase::func_v18(1, -1);
             } else {
-                func_02030e3c(&mUnk_148, 0);
+                mUnk_148.func_02030e3c(0);
             }
             break;
     }

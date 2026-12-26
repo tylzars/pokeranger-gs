@@ -103,13 +103,8 @@ struct Unk02038960C {
     /* 38 */ struct Unk020031ac mUnk_38;
     /* 40 */ s32 pad_40[2];
     /* 48 */ struct Unk02030fe4 mUnk_48;
-    /* 58 */ u8 mUnk_58;
-    /* 59 */ u8 pad_59[0x17];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ s32 pad_78[8];
-    /* 98 */ u8 mUnk_98[0x4];
-    /* 9c */ u16 mUnk_9c;
+    /* 58 */ struct Unk020305c4B mUnk_58;
+    /* 98 */ struct Unk02030ad0B mUnk_98;
 };
 
 struct Unk020392e4X {
@@ -120,8 +115,7 @@ struct Unk020392e4X {
     /* 38 */ struct Unk020031ac mUnk_38;
     /* 40 */ s32 pad_40[6];
     /* 58 */ struct Unk020305c4B mUnk_58;
-    /* 98 */ u8 mUnk_98[0x4];
-    /* 9c */ u16 mUnk_9c;
+    /* 98 */ struct Unk02030ad0B mUnk_98;
 };
 
 extern const struct Unk0209bdb8 data_0209c206;

@@ -8,10 +8,10 @@
 #include "main/code_0202271c.h"
 #include "main/code_0202bfd0.h"
 #include "main/code_0202f9c8.h"
+struct Unk02030ad0;
 
 class IDrawableListener;
 struct Unk02033348B;
-struct Unk0202cd98C;
 struct Unk02037244X;
 struct Unk020374e8B;
 struct Unk020398bcC;
@@ -31,7 +31,7 @@ struct Unk02037244X {
     /* 3c */ s32 mUnk_3c;
     /* 40 */ u8 pad_40[0x8];
     /* 48 */ struct Unk02030fe4 mUnk_48;
-    /* 58 */ u8 mUnk_58[0x40];
+    /* 58 */ struct Unk020305c4B mUnk_58;
     /* 98 */ struct Unk02030ad0B mUnk_98;
 };
 
@@ -39,7 +39,7 @@ struct Unk020374e8B {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x14];
-    /* 1c */ struct Unk0202cd98C *mUnk_1c[4];
+    /* 1c */ struct Unk02030ad0 *mUnk_1c[4];
     /* 2c */ struct Unk020305c4 *mUnk_2c[4];
     /* 3c */ u8 pad_3c[0x4];
     /* 40 */ struct Unk02032f8cB *mUnk_40[4];
@@ -127,7 +127,7 @@ struct Unk020398bcC {
 class CEnvEffMassEmitter : public CEnvEffMassPrimBase {
 public:
     void func_020374e8(struct Unk020374e8B *a1);
-    void func_02037b38(s32 a1, struct Unk0202cd98C *a2);
+    void func_02037b38(s32 a1, struct Unk02030ad0 *a2);
     CEnvEffMassEmitter();
     virtual ~CEnvEffMassEmitter();
     virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);

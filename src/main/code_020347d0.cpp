@@ -86,7 +86,7 @@ void CEnvEffectSnow::func_v7(void *a1) {
     mUnk_fc = p1->mUnk_14;
     mUnk_74 = mUnk_f8->mUnk_06;
     func_02029624(p1->mUnk_00, p1->mUnk_04);
-    func_02032e1c((struct Unk02032e1c *) this, p1->mUnk_10);
+    func_02032e1c(p1->mUnk_10);
     func_v27(0);
     mUnk_170 = 0;
     mUnk_184 = 1;
@@ -282,7 +282,7 @@ void CEnvEffectSnow::func_v27(s32 a1) {
         if (mUnk_7c == 0x13 || mUnk_7c == 0x19 || mUnk_7c == 0x1a || mUnk_7c == 0x1b || mUnk_7c == 0x1c ||
             mUnk_7c == 0x14) {
             mUnk_9c = 0x1f;
-            func_02030fe4((struct Unk02030ad0 *) mUnk_104[data_020c20bc_inline(3)], &b->mUnk_28);
+            mUnk_104[data_020c20bc_inline(3)]->func_02030fe4(&b->mUnk_28);
             b->mUnk_00 = i % 8;
         } else {
             mUnk_9c = 0x10;
