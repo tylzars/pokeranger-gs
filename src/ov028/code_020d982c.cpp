@@ -133,8 +133,6 @@ void CDemoGameTitleState::func_v4() {}
 
 void CDemoGameTitleState::func_ov028_020d9950(CDemoContext *a1) {}
 
-CDemoGameTitleState::~CDemoGameTitleState() {}
-
 s32 func_ov028_020d9e38(...);
 
 CDemoGameTitleState data_ov028_020ecd94;

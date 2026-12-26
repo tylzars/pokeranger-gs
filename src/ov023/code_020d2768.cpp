@@ -187,5 +187,3 @@ void CWaterInfoState::func_ov023_020d2f58(s32 a1, s32 a2, s32 a3) {
     v3 = &mUnk_1dc[a1];
     v3->func_v3(0, a2, func_ov023_020d2f28((s32) this, (Unk0206abb0 *) v1, v2), 1, (const void *) v2, 0);
 }
-
-CWaterInfoState::~CWaterInfoState() {}

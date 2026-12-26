@@ -12,7 +12,7 @@ struct Unkov002_02111620Z;
 
 class CCommuFieldMapJumpState : public CFieldMapJumpState {
 public:
-    ~CCommuFieldMapJumpState();
+    ~CCommuFieldMapJumpState() {}
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void func_v3();
@@ -24,7 +24,7 @@ public:
 
 class CCommuFieldClearState : public CFieldMapJumpState {
 public:
-    ~CCommuFieldClearState();
+    ~CCommuFieldClearState() {}
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void func_v3();
@@ -36,7 +36,7 @@ public:
 
 class CCommuFieldGameOverState : public CFieldMapJumpState {
 public:
-    ~CCommuFieldGameOverState();
+    ~CCommuFieldGameOverState() {}
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void func_v3();
@@ -48,7 +48,7 @@ public:
 
 class CCommuFieldToCaptureState : public CFieldMapJumpState {
 public:
-    ~CCommuFieldToCaptureState();
+    ~CCommuFieldToCaptureState() {}
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void func_v3();

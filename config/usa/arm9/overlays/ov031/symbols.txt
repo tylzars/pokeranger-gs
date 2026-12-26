@@ -9,4 +9,4 @@ _ZN25CSaveBetweenChaptersSceneD1Ev kind:function(arm,size=0x4) addr:0x020d05bc
 _ZTI25CSaveBetweenChaptersScene kind:data(any) addr:0x020d05e0 weak
 _ZTS25CSaveBetweenChaptersScene kind:data(any) addr:0x020d05ec weak
 _ZTV25CSaveBetweenChaptersScene kind:data(any) addr:0x020d0608
-@5252 kind:data(byte[12]) addr:0x020d0648 local
+@5443 kind:data(byte[12]) addr:0x020d0648 local

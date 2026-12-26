@@ -35,7 +35,7 @@ public:
 class CCaptureCheckReleaseState : public CCaptureState {
 public:
     CCaptureCheckReleaseState();
-    ~CCaptureCheckReleaseState();
+    ~CCaptureCheckReleaseState() {}
     s32 ProcMain(struct Unkov003_020fc174B *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
     s32 func_ov003_020fc6b8(struct Unkov003_020fc174B *a1);
     s32 func_ov003_020fc9fc();

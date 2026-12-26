@@ -189,10 +189,7 @@ void func_ov030_020d4cf4(s32 a0) {
     b0.func_0200a900();
 }
 
-CSignMemoRegisterState::~CSignMemoRegisterState() {}
-
 struct Unkov030_020d5088B {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
-

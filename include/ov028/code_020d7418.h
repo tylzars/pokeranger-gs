@@ -72,7 +72,7 @@ public:
 class CDemoSignState : public CDemoState {
 public:
     CDemoSignState();
-    ~CDemoSignState();
+    ~CDemoSignState() {}
     virtual void func_v0(CDemoContext *a1);
     virtual void func_v1(CDemoContext *a1, s32 a2);
     virtual void func_v3();

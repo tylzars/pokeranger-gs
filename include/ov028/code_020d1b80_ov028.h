@@ -175,7 +175,7 @@ public:
 class CDemoWaterState : public CDemoState {
 public:
     CDemoWaterState();
-    ~CDemoWaterState();
+    ~CDemoWaterState() {}
     virtual void func_v0(CDemoContext *a1);
     virtual void func_v1(CDemoContext *a1, s32 a2);
     virtual void func_v3();

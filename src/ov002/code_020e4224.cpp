@@ -497,5 +497,3 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
 }
 
 void CFieldTeleportState::func_v3() {}
-
-CFieldTeleportState::~CFieldTeleportState() {}

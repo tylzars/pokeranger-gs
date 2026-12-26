@@ -31,8 +31,6 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 
-inline CCsv2BinData::~CCsv2BinData() {}
-
 CFieldMapDataManage::CFieldMapDataManage() : mUnk_04(0), mUnk_08(0) {}
 
 CFieldMapDataManage::~CFieldMapDataManage() {

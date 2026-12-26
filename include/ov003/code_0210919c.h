@@ -19,7 +19,7 @@ class CSkyContext;
 class CSkyCaptureAddBrowserState : public CSkyState {
 public:
     CSkyCaptureAddBrowserState();
-    ~CSkyCaptureAddBrowserState();
+    ~CSkyCaptureAddBrowserState() {}
     void func_ov003_02109744_inline(u8 a1) {
         mUnk_17 = a1;
         mUnk_14 = 0;

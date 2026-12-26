@@ -737,6 +737,4 @@ void func_02021678(s32 a0) {
     SetSyscallPage(2, (u8 *) data_020a2f18);
 }
 
-UnkStruct_02021694::~UnkStruct_02021694() {}
-
 UnkStruct_02021694 data_020b6160;

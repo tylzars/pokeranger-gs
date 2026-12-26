@@ -299,8 +299,6 @@ void func_ov002_0210b420(struct Unkov002_0210b420 *a0) {
 
 CCommuFieldPartnerPokemonState::CCommuFieldPartnerPokemonState() : mUnk_148(0) {}
 
-CCommuFieldPartnerPokemonState::~CCommuFieldPartnerPokemonState() {}
-
 BOOL CCommuField::func_v11() {
     LoadResource();
     mUnk_08 = 1;

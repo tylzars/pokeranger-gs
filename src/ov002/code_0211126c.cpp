@@ -159,6 +159,4 @@ void CCommuFieldGameOverState::func_v4(CFieldContext *a1) {
 
 void CCommuFieldGameOverState::func_v3() {}
 
-CCommuFieldGameOverState::~CCommuFieldGameOverState() {}
-
 CCommuFieldGameOverState data_ov002_0212c89c;

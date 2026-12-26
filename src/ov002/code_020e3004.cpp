@@ -157,6 +157,3 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
 }
 
 void CFieldToSignState::func_v3() {}
-
-CFieldToSignState::~CFieldToSignState() {}
-

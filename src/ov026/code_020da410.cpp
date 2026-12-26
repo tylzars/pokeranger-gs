@@ -1,7 +1,5 @@
 #include "ov026/code_020d98fc.h"
 
-inline CCsv2BinData::~CCsv2BinData() {}
-
 UnkStruct_ov026_020e6d70 data_ov026_020e6d70;
 
 void UnkStruct_ov026_020e6d70::func_ov026_020da410() {}

@@ -61,8 +61,6 @@ void *CCsv2BinData::func_02022754(s32 a1) {
     return 0;
 }
 
-CCsv2BinData::~CCsv2BinData() {}
-
 void func_020227bc(void) {}
 
 Unk020b6208::Unk020b6208() {}

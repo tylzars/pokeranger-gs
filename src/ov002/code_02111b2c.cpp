@@ -47,8 +47,6 @@
 #include "main/code_02012fcc.h"
 #include "main/code_02062d28.h"
 
-inline CFieldTargetLine::~CFieldTargetLine() {}
-
 CActor *CCommuWarpPointManage::func_v8() {
     return new CCommuWarpPoint;
 }

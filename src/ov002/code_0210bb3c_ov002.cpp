@@ -89,6 +89,4 @@ void CCommuFieldState::func_v4(CFieldContext *param_1) {
     v1->func_v35();
 }
 
-CCommuFieldState::~CCommuFieldState() {}
-
 CCommuFieldState data_ov002_0212c4f4;

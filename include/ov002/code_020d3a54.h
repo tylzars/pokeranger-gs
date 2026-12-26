@@ -41,7 +41,7 @@ public:
 
 struct Unkov002_020ec7a8 {
     Unkov002_020ec7a8();
-    ~Unkov002_020ec7a8();
+    ~Unkov002_020ec7a8() {}
     void func_ov002_020ec7d0(s32 a1);
     void func_ov002_020ec834();
     void func_ov002_020ec858();

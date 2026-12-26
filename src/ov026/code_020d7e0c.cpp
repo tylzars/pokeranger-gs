@@ -769,8 +769,6 @@ void CMultiPlayLevelUpScene::func_ov026_020d986c(s32 a1) {
     mUnk_10.func_02016750(0, 0x29, mUnk_2398->func_0200918c(0x10000fe, v1), 0, 0, 0xb, 0, 0);
 }
 
-inline CCsv2BinData::~CCsv2BinData() {}
-
 s32 CMultiPlayLevelUpScene::func_ov026_020d98fc(s32 a1) {
     s32 v1;
     s32 v2;

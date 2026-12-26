@@ -257,5 +257,3 @@ void CSignMemoNewState::func_ov030_020d3fa0() {
         v2->mUnk_98 = v6 + 1;
     }
 }
-
-CSignMemoNewState::~CSignMemoNewState() {}

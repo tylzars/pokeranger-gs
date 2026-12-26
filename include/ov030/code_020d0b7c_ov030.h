@@ -132,7 +132,7 @@ public:
 class CSignMemoNewState : public CSignMemoInputState {
 public:
     CSignMemoNewState();
-    ~CSignMemoNewState();
+    ~CSignMemoNewState() {}
     virtual void func_v0(struct Unkov030_020d05e0 *a1);
     virtual void func_v1(struct Unkov030_020d05e0 *a1, s32 a2);
     virtual void func_v3();
@@ -145,7 +145,7 @@ public:
 class CSignMemoOverwriteState : public CSignMemoInputState {
 public:
     CSignMemoOverwriteState();
-    ~CSignMemoOverwriteState();
+    ~CSignMemoOverwriteState() {}
     virtual void func_v0(struct Unkov030_020d05e0 *a1);
     virtual void func_v1(struct Unkov030_020d05e0 *a1, s32 a2);
     virtual void func_v3();
@@ -169,7 +169,7 @@ struct Unkov030_020d0f5c {
 class CSignMemoListState : public CSignMemoState {
 public:
     CSignMemoListState();
-    ~CSignMemoListState();
+    ~CSignMemoListState() {}
     virtual void func_v0(struct Unkov030_020d05e0 *a1);
     virtual void func_v1(struct Unkov030_020d05e0 *a1, s32 a2);
     virtual void func_v3();

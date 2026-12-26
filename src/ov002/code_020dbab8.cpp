@@ -2046,8 +2046,6 @@ Unk020031ac CFieldTargetClearState::func_ov002_020df420() {
     return mUnk_350.mUnk_160.mUnk_00[func_ov002_020df3ac()].mUnk_04;
 }
 
-inline CFieldTargetLine::~CFieldTargetLine() {}
-
 struct func_ov002_020df450_pair {
     u16 mUnk_00;
     u16 mUnk_02;
@@ -2134,4 +2132,3 @@ void func_ov002_020df450(s32 a0, s32 a1, s32 a2) {
 s32 CFieldTargetClearState::func_ov002_020df634(s32 a1) {
     return (s8) (MATH_Rand16_i(&gRandContext, a1) - a1 / 2);
 }
-

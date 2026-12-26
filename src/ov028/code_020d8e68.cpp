@@ -141,8 +141,6 @@ void CDemoSkyState::func_v3() {}
 
 void CDemoSkyState::func_v4() {}
 
-CDemoSkyState::~CDemoSkyState() {}
-
 s32 func_ov028_020d9e38(...);
 
 s32 func_ov028_020d9e38(...);

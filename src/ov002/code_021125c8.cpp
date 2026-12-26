@@ -212,6 +212,3 @@ void CCommuFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     a1->mUnk_1ea4.func_0200e978();
     (((CFieldContext *) a1)->func_v11(-1))->func_02010a04(0, 0);
 }
-
-CCommuFieldAuthoringEventState::~CCommuFieldAuthoringEventState() {}
-

@@ -12,7 +12,7 @@ struct Unkov028_020d42a8Y;
 class CDemoErrorState : public CDemoState {
 public:
     CDemoErrorState();
-    ~CDemoErrorState();
+    ~CDemoErrorState() {}
     virtual void func_v0(CDemoContext *a1);
     virtual void func_v1(CDemoContext *a1, s32 a2);
     virtual void func_v3();

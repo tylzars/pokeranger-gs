@@ -428,5 +428,3 @@ void CCaptureCheckReleaseState::func_v3() {
     v1 = &mUnk_1c;
     v1->func_v3();
 }
-
-CCaptureCheckReleaseState::~CCaptureCheckReleaseState() {}

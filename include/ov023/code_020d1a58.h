@@ -63,7 +63,7 @@ public:
 class CWaterEventState : public CWaterState {
 public:
     CWaterEventState();
-    ~CWaterEventState();
+    ~CWaterEventState() {}
     virtual void func_v0(CWaterContext *a1);
     virtual void func_v1(CWaterContext *a1, s32 a2);
     virtual void func_v3();

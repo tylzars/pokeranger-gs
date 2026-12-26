@@ -16,7 +16,7 @@ struct Unkov030_020d4fa0Z;
 class CSignMemoRegisterState : public CSignMemoInputState {
 public:
     CSignMemoRegisterState();
-    ~CSignMemoRegisterState();
+    ~CSignMemoRegisterState() {}
     virtual void func_v0(struct Unkov030_020d05e0 *a1);
     virtual void func_v1(struct Unkov030_020d05e0 *a1, s32 a2);
     virtual void func_v3();

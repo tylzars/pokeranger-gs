@@ -10,7 +10,7 @@ struct Unkov028_020d84ccB;
 class CDemoLogoState : public CDemoState {
 public:
     CDemoLogoState();
-    ~CDemoLogoState();
+    ~CDemoLogoState() {}
     virtual void func_v0(CDemoContext *a1);
     virtual void func_v1(CDemoContext *a1, s32 a2);
     virtual void func_v3();

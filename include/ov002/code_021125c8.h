@@ -118,7 +118,7 @@ public:
 
 class CCommuFieldAuthoringEventState : public CFieldState {
 public:
-    ~CCommuFieldAuthoringEventState();
+    ~CCommuFieldAuthoringEventState() {}
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void func_v3();

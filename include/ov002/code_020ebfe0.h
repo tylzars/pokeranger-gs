@@ -12,7 +12,7 @@ struct Unkov002_020ecc38;
 
 struct Unkov002_020ecc38 {
     Unkov002_020ecc38();
-    ~Unkov002_020ecc38();
+    ~Unkov002_020ecc38() {}
         void func_ov002_020ecc58(s32 a1);
     void func_ov002_020eccb0();
     void func_ov002_020eccd4();

@@ -43,8 +43,6 @@
 #include "fx_mtx44.h"
 #include "code_02070dfc.h"
 
-inline CCsv2BinData::~CCsv2BinData() {}
-
 void CMapPlacementDataLayerActor::func_v4() {
     void *v1;
 
@@ -335,4 +333,3 @@ s32 CMapPlacementDataLayerShadow::func_v0() {
 s32 CMapPlacementDataLayerStartPoint::func_v0() {
     return 5;
 }
-

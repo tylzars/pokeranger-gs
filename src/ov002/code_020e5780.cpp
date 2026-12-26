@@ -559,5 +559,3 @@ void CFieldPokePortState::func_v4(CFieldContext *a1) {
     v5 = a1->mUnk_1f44->func_02012e2c(0x30d10002);
     v5->func_v6();
 }
-
-CFieldPokePortState::~CFieldPokePortState() {}

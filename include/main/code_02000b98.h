@@ -216,7 +216,7 @@ struct Unk020011cc {
     Unk020011cc() : mUnk_1c(-1) {
         mUnk_00[0] = &mUnk_10;
     }
-    ~Unk020011cc();
+    ~Unk020011cc() {}
     s32 func_02000ff0(s32 a1);
     s32 func_02000f98(s32 a1);
     s32 func_02000f64(s32 a1, s32 a2, s32 a3);

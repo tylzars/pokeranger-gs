@@ -56,8 +56,6 @@ extern s32 data_ov026_020e6d60;
 
 extern s32 data_ov026_020e6d60;
 
-inline CCsv2BinData::~CCsv2BinData() {}
-
 CMultiPlayModeSelectScene::CMultiPlayModeSelectScene() : CMultiPlayMenuScene(1) {}
 
 CMultiPlayModeSelectScene::~CMultiPlayModeSelectScene() {}

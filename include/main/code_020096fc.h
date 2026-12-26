@@ -12,7 +12,7 @@ struct Unk020ab234;
 struct Unkov002_02113460Y;
 struct Unk02009dfc {
     Unk02009dfc();
-    ~Unk02009dfc();
+    ~Unk02009dfc() {}
     void func_02009e14();
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
@@ -85,7 +85,7 @@ struct Unk020ab234 {
 
 class UnkStruct_02009df8 {
 public:
-    ~UnkStruct_02009df8();
+    ~UnkStruct_02009df8() {}
     void func_0200998c();
     s32 func_02009aa0();
     void func_02009bb0(s32 a1);

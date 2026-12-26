@@ -11,7 +11,7 @@ struct Unkov003_020dcb38;
 
 struct Unkov003_020dcb38 {
     Unkov003_020dcb38();
-    ~Unkov003_020dcb38();
+    ~Unkov003_020dcb38() {}
     /* 0 */ struct Unkov003_020db71cB *mUnk_00;
     /* 4 */ struct UnkU16x4 *mUnk_04;
 };

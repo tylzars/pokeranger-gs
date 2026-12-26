@@ -562,6 +562,3 @@ void CSkyMenuState::func_ov003_0210945c() {
     }
     DC_FlushRange((const void *) screen, func_0200d540((Unk0200d540 *) &mUnk_300.mUnk_20));
 }
-
-CSkyMenuState::~CSkyMenuState() {}
-

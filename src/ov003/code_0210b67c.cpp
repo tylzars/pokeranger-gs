@@ -181,6 +181,3 @@ CSkyDirectionActor::~CSkyDirectionActor() {}
 
 typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 }
  Unkov003_0210bb3cE;
-
-inline CCsv2BinData::~CCsv2BinData() {}
-

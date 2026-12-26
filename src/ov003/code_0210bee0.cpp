@@ -77,8 +77,6 @@ typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 }
 
 typedef s32 (*FN)(...);
 
-inline CCsv2BinData::~CCsv2BinData() {}
-
 typedef s32 (*FN)(...);
 
 CSkyPlayer::CSkyPlayer()

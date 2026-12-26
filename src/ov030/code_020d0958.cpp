@@ -83,8 +83,6 @@ s32 UnkStruct_020d0958::func_ov030_020d0a58(s32 a1) {
     return data_ov030_020d55c4[a1].mUnk_08;
 }
 
-UnkStruct_020d0958::~UnkStruct_020d0958() {}
-
 const struct Unkov030_020d55c4 data_ov030_020d55c4[31] = {
     {0xb5, 1, 0, 0x25a2},   {0xba, 2, 0, 0x25a5},     {0xbb, 3, 0, 0x25a8},    {0xfd, 4, 0, 0x25ae},
     {-1, 6, 0, -1},         {0xc0, 7, 2, 0x25b1},     {0x51, 8, 4, 0x25b4},    {0x4e, 9, 4, 0x25b7},

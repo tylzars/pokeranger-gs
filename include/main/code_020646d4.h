@@ -110,7 +110,7 @@ struct Unk020c20c8 {
 
 struct Unk02064f0cZ {
     Unk02064f0cZ();
-    ~Unk02064f0cZ();
+    ~Unk02064f0cZ() {}
     s32 func_02064f40(s32 a1);
     /* 00 */ s32 mUnk_00[1];
     /* 04 */ s32 mUnk_04;

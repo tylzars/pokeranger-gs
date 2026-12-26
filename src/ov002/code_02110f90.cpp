@@ -142,6 +142,4 @@ void CCommuFieldClearState::func_v4(CFieldContext *a1) {
 
 void CCommuFieldClearState::func_v3() {}
 
-CCommuFieldClearState::~CCommuFieldClearState() {}
-
 CCommuFieldClearState data_ov002_0212c878;

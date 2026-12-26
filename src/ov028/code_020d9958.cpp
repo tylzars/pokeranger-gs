@@ -233,6 +233,4 @@ void CDemoContinueState::func_ov028_020d9e38(CDemoContext *a1) {
     mUnk_10 = 0;
 }
 
-CDemoContinueState::~CDemoContinueState() {}
-
 CDemoContinueState data_ov028_020ecdac;

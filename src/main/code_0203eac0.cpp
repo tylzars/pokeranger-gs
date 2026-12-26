@@ -161,8 +161,6 @@ s32 CFieldCaptureLine::func_v2(s32 a1, struct UnkS32x2 *a2) {
     return v1;
 }
 
-inline CCsv2BinData::~CCsv2BinData() {}
-
 struct Unk0203ed84B {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ u32 mUnk_04;

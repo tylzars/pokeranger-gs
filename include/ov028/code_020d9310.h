@@ -72,7 +72,7 @@ public:
 class CDemoGameTitleState : public CDemoState {
 public:
     CDemoGameTitleState();
-    ~CDemoGameTitleState();
+    ~CDemoGameTitleState() {}
     virtual void func_v0(CDemoContext *a1);
     virtual void func_v1(CDemoContext *a1, s32 a2);
     virtual void func_v3();
@@ -87,7 +87,7 @@ public:
 class CDemoContinueState : public CDemoState {
 public:
     CDemoContinueState();
-    ~CDemoContinueState();
+    ~CDemoContinueState() {}
     void func_ov028_020d9e38(CDemoContext *a1);
     virtual void func_v0(CDemoContext *a1);
     virtual void func_v1(CDemoContext *a1, s32 a2);

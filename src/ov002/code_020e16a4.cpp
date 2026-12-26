@@ -713,6 +713,3 @@ void CFieldAuthoringEventState::func_ov002_020e2fbc(u8 *a1) {
     mUnk_cc = 3;
     ((CFieldContext *) data_ov002_021260e0)->func_ov002_020d8568((char *) a1, 1, 0);
 }
-
-CFieldAuthoringEventState::~CFieldAuthoringEventState() {}
-

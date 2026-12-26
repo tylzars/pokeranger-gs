@@ -140,8 +140,6 @@ void CDemoWaterState::func_v3() {
     ((CDemoLargeBmpMap *) &mUnk_0c)->func_ov028_020d6cb0((UnkS32x2 *) &data_ov028_020dd700->mUnk_04.mUnk_04.mUnk_00);
 }
 
-CDemoWaterState::~CDemoWaterState() {}
-
 s32 func_ov028_020d9e38(...);
 
 s32 func_ov028_020d9e38(...);

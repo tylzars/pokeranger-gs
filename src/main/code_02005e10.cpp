@@ -129,8 +129,6 @@ void func_02005f98(s32 (*a0)(...)) {
     data_020aa6f8.mUnk_0c = a0;
 }
 
-CPowerManage::~CPowerManage() {}
-
 Unk02005fc4Z::Unk02005fc4Z() {}
 
 Unk02005fc4Z::~Unk02005fc4Z() {

@@ -76,5 +76,3 @@
 #include "ov003/code_021198c8.h"
 
 Unkov003_02100448 data_ov003_02122cd8;
-
-Unkov003_02100448::~Unkov003_02100448() {}

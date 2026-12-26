@@ -10,7 +10,7 @@ struct Unkov002_020dfaa8Y;
 class CFieldToSignState : public CFieldState {
 public:
     CFieldToSignState();
-    ~CFieldToSignState();
+    ~CFieldToSignState() {}
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void func_v3();
@@ -70,7 +70,7 @@ public:
 
 class CFieldChapterJumpState : public CFieldState {
 public:
-    ~CFieldChapterJumpState();
+    ~CFieldChapterJumpState() {}
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void func_v3();

@@ -4,8 +4,6 @@ UnkStruct_020bd2ac data_020bd2ac;
 
 UnkStruct_020bd2ac::UnkStruct_020bd2ac() {}
 
-UnkStruct_020bd2ac::~UnkStruct_020bd2ac() {}
-
 struct Unk0204efdc *UnkStruct_020bd2ac::func_0204efcc(s32 a1) {
     mUnk_00 = a1;
     return this;

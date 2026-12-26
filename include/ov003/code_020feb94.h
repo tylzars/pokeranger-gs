@@ -179,7 +179,7 @@ class CSkyContext;
 extern CSkyContext data_ov003_02123158;
 
 struct Unkov003_02100448 {
-    ~Unkov003_02100448();
+    ~Unkov003_02100448() {}
 
     /* 000 */ struct Unkov003_02122cd8 mUnk_00[4];
 };

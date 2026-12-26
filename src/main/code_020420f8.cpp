@@ -9,8 +9,6 @@
 #include "code_0208cf44.h"
 #include "main/code_0204a018.h"
 
-inline CCsv2BinData::~CCsv2BinData() {}
-
 UnkStruct_020420f8::UnkStruct_020420f8() {}
 
 UnkStruct_020420f8::~UnkStruct_020420f8() {}

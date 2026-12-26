@@ -247,7 +247,7 @@ public:
 
 struct UnkStruct_02001c9c {
     UnkStruct_02001c9c();
-    ~UnkStruct_02001c9c();
+    ~UnkStruct_02001c9c() {}
     CTouchPanel *func_02001d9c();
     void func_02001d10(s32 a1);
     void func_02001d64();

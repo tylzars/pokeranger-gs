@@ -291,5 +291,3 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
 void CFieldRidePokemonState::func_v4(CFieldContext *a1) {}
 
 void CFieldRidePokemonState::func_v3() {}
-
-CFieldRidePokemonState::~CFieldRidePokemonState() {}

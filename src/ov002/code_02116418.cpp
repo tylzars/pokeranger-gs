@@ -105,8 +105,6 @@ typedef s32 (*FN)(...);
 void func_02057a94(s32 a0);
 void func_02057ad0(void);
 
-inline CCommuFieldState::~CCommuFieldState() {}
-
 CReleaseScene::CReleaseScene() {
     UnkStruct_020b617c *v0 = &data_020b617c;
 

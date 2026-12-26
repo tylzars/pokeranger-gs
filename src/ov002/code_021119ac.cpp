@@ -49,8 +49,6 @@
 
 CCommuFieldAreaChangeState data_ov002_0212c8e0;
 
-inline CFieldTargetLine::~CFieldTargetLine() {}
-
 CCommuFieldAreaChangeState::CCommuFieldAreaChangeState() {
     mUnk_04 = 0;
 }
@@ -96,4 +94,3 @@ void CCommuFieldAreaChangeState::Proc(CFieldContext *a1, s32 a2) {
 }
 
 void CCommuFieldAreaChangeState::func_v3() {}
-

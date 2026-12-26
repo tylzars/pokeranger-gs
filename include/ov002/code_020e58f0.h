@@ -21,7 +21,7 @@ struct Unkov002_020e58f0 {
 class CFieldPokePortState : public CFieldState {
 public:
     CFieldPokePortState();
-    ~CFieldPokePortState();
+    ~CFieldPokePortState() {}
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void func_v3();

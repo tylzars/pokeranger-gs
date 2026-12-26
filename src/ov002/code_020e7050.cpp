@@ -616,6 +616,3 @@ void CMultiPlayPartnerAddFieldPartyState::func_v4(CFieldContext *a1) {
 }
 
 void CMultiPlayPartnerAddFieldPartyState::func_v3() {}
-
-CMultiPlayPartnerAddFieldPartyState::~CMultiPlayPartnerAddFieldPartyState() {}
-

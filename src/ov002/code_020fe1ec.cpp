@@ -965,8 +965,6 @@ void CFieldPokemonScriptManage::func_ov002_020ffb2c() {
     } while (v2 < 0x14);
 }
 
-UnkStruct_020ffbc8::~UnkStruct_020ffbc8() {}
-
 UnkStruct_020ffbc8::UnkStruct_020ffbc8() {}
 
 s32 CFieldPokemonScriptManage::func_ov002_020ffbe0() {

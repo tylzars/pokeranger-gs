@@ -31,7 +31,7 @@ s32 func_ov002_020ffbc8(s32 a0);
 
 struct UnkStruct_020ffbc8 {
     UnkStruct_020ffbc8();
-    ~UnkStruct_020ffbc8();
+    ~UnkStruct_020ffbc8() {}
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ CScriptData mUnk_04;

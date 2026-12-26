@@ -335,5 +335,3 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
 }
 
 void CFieldChargeState::func_v3() {}
-
-CFieldChargeState::~CFieldChargeState() {}

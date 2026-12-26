@@ -220,6 +220,4 @@ void CDemoErrorState::func_ov028_020da254(CDemoContext *a1) {
     func_0201da34((s32) &data_020b4da4);
 }
 
-CDemoErrorState::~CDemoErrorState() {}
-
 CDemoErrorState data_ov028_020ecdcc;

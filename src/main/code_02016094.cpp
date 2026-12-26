@@ -65,8 +65,6 @@ UnkStruct_02016094::UnkStruct_02016094() {
 
 UnkStruct_02016148::UnkStruct_02016148() {}
 
-UnkStruct_02016148::~UnkStruct_02016148() {}
-
 UnkStruct_02016094::~UnkStruct_02016094() {
     func_02017d5c();
 }

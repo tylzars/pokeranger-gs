@@ -4,8 +4,6 @@
 #include "main/code_0202271c.h"
 #include "main/code_0205f000.h"
 
-inline CCsv2BinData::~CCsv2BinData() {}
-
 void UnkStruct_020b7ca4::func_02042030() {}
 
 void UnkStruct_020b7ca4::func_02042034() {
@@ -42,7 +40,5 @@ struct Unk02042074 *UnkStruct_020b7ca4::func_02042080(s32 a1, s32 a2) {
     }
     return 0;
 }
-
-UnkStruct_020b7ca4::~UnkStruct_020b7ca4() {}
 
 UnkStruct_020b7ca4 data_020b7ca4;

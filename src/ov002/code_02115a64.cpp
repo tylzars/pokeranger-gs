@@ -331,6 +331,4 @@ s32 CCommuWaitingRoomState::func_ov002_0211635c(CCommuContext *a1) {
     return 0;
 }
 
-inline CCommuFieldState::~CCommuFieldState() {}
-
 CCommuWaitingRoomState data_ov002_0212cf00;

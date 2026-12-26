@@ -32,8 +32,6 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 
-inline CCsv2BinData::~CCsv2BinData() {}
-
 static inline void func_0203ed84_inline3(s16 a0, s16 a1, s16 a2) {
     reg_G3_VTX_16 = (u16) a0 | ((u16) a1 << 0x10);
     reg_G3_VTX_16 = (u16) a2;
@@ -74,5 +72,3 @@ void CFieldTargetLine::func_v3(IDrawableListener *a1) {
         a1->func_v0();
     }
 }
-
-CFieldTargetLine::~CFieldTargetLine() {}

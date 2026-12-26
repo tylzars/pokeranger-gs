@@ -30,7 +30,7 @@ struct Unk020bd31c;
 class CCommuFieldState : public CFieldNormalStateBase {
 public:
     CCommuFieldState();
-    ~CCommuFieldState();
+    ~CCommuFieldState() {}
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void func_v2(CFieldContext *a1, s32 a2);
     virtual void func_v4(CFieldContext *a1);

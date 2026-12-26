@@ -78,6 +78,3 @@ void CFieldChapterJumpState::Proc(CFieldContext *a1, s32 a2) {
 void CFieldChapterJumpState::func_v4(CFieldContext *a1) {}
 
 void CFieldChapterJumpState::func_v3() {}
-
-CFieldChapterJumpState::~CFieldChapterJumpState() {}
-

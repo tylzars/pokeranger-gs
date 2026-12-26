@@ -14,7 +14,7 @@ class CWaterContext;
 class CWaterInfoState : public CWaterState {
 public:
     CWaterInfoState();
-    ~CWaterInfoState();
+    ~CWaterInfoState() {}
     virtual void func_v0(CWaterContext *a1);
     virtual void func_v1(CWaterContext *a1, s32 a2);
     virtual void func_v3();
@@ -31,7 +31,7 @@ public:
 class CWaterGameOverState : public CWaterState {
 public:
     CWaterGameOverState();
-    ~CWaterGameOverState();
+    ~CWaterGameOverState() {}
     virtual void func_v0(CWaterContext *a1);
     virtual void func_v1(CWaterContext *a1, s32 a2);
     virtual void func_v3();

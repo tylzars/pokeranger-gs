@@ -17,7 +17,7 @@ struct Unkov028_020d9020B;
 class CDemoSkyState : public CDemoState {
 public:
     CDemoSkyState();
-    ~CDemoSkyState();
+    ~CDemoSkyState() {}
     virtual void func_v0(CDemoContext *a1);
     virtual void func_v1(CDemoContext *a1, s32 a2);
     virtual void func_v3();
@@ -30,7 +30,7 @@ public:
 class CDemoTitleState : public CDemoState {
 public:
     CDemoTitleState();
-    ~CDemoTitleState();
+    ~CDemoTitleState() {}
     virtual void func_v0(CDemoContext *a1);
     virtual void func_v1(CDemoContext *a1, s32 a2);
     virtual void func_v3();

@@ -304,6 +304,3 @@ void CFieldGetoffPokemonState::func_v4(CFieldContext *a1) {
 }
 
 void CFieldGetoffPokemonState::func_v3() {}
-
-CFieldGetoffPokemonState::~CFieldGetoffPokemonState() {}
-

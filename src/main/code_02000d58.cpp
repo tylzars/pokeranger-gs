@@ -272,6 +272,3 @@ void operator delete(void *a0) throw() {
 void operator delete[](void *a0) throw() {
     data_020aa0c8.func_02000ef8(a0);
 }
-
-Unk020011cc::~Unk020011cc() {}
-

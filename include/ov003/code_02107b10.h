@@ -26,7 +26,7 @@ struct Unkov003_02122cd8;
 class CSkyCaptureAfterState : public CSkyState {
 public:
     CSkyCaptureAfterState();
-    ~CSkyCaptureAfterState();
+    ~CSkyCaptureAfterState() {}
     virtual void func_v0(CStaffrollContext *a1);
     virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void func_v3();
@@ -54,7 +54,7 @@ public:
 class CSkyExitState : public CSkyState {
 public:
     CSkyExitState();
-    ~CSkyExitState();
+    ~CSkyExitState() {}
     virtual void func_v0(CStaffrollContext *a1);
     virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void func_v3();
@@ -66,7 +66,7 @@ public:
 class CSkyMenuState : public CSkyState {
 public:
     CSkyMenuState();
-    ~CSkyMenuState();
+    ~CSkyMenuState() {}
     void func_ov003_02108ee0();
     virtual void func_v0(CStaffrollContext *a1);
     virtual void Proc(class CSkyContext *a1, s32 a2);

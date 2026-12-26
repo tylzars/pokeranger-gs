@@ -182,8 +182,6 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
     }
 }
 
-inline CFieldTargetLine::~CFieldTargetLine() {}
-
 void CCommuFieldToCaptureState::func_v4(CFieldContext *a1) {
     a1->mUnk_1f68 = 0xffff;
     a1->mUnk_1f6a = 0;
@@ -199,7 +197,5 @@ void CCommuFieldToCaptureState::func_ov002_02111950() {
 }
 
 void CCommuFieldToCaptureState::func_v3() {}
-
-CCommuFieldToCaptureState::~CCommuFieldToCaptureState() {}
 
 CCommuFieldToCaptureState data_ov002_0212c8c0;

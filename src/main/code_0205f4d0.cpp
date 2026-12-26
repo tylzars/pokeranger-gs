@@ -23,8 +23,6 @@
 
 UnkStruct_020bd494 data_020bd494;
 
-inline CCsv2BinData::~CCsv2BinData() {}
-
 void UnkStruct_020bd494::func_0205f4d0() {
     mUnk_04.func_02002150();
 }
@@ -36,5 +34,3 @@ void UnkStruct_020bd494::func_0205f4e0() {
 struct Unk0205f518 *UnkStruct_020bd494::func_0205f518(u16 a1) {
     return (struct Unk0205f518 *) mUnk_04.func_02022754(a1);
 }
-
-UnkStruct_020bd494::~UnkStruct_020bd494() {}

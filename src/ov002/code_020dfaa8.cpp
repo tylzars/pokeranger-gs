@@ -95,8 +95,6 @@ s32 ExecInstructions(...);
 
 typedef s32 (*FN)(...);
 
-inline CFieldTargetLine::~CFieldTargetLine() {}
-
 void CFieldMapJumpState::func_v0(CFieldContext *a1) {
     mUnk_04 = 0;
     a1->mUnk_1f64 = 0xcbbff;
@@ -198,7 +196,5 @@ void CFieldMapJumpState::func_v4(CFieldContext *a1) {
 }
 
 void CFieldMapJumpState::func_v3() {}
-
-Unkov002_020dfeec::~Unkov002_020dfeec() {}
 
 Unkov002_020dfeec data_ov002_02128afc;

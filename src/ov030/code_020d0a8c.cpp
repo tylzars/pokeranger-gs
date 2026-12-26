@@ -927,5 +927,3 @@ s32 func_ov030_020d2b4c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, 
     }
     return v1;
 }
-
-CSignMemoListState::~CSignMemoListState() {}

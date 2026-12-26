@@ -166,6 +166,4 @@ void CWaterGameOverState::func_v4(CWaterContext *a1) {
 
 void CWaterGameOverState::func_v3() {}
 
-CWaterGameOverState::~CWaterGameOverState() {}
-
 CWaterGameOverState data_ov023_020db270;

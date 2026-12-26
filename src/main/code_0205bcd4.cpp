@@ -1304,8 +1304,6 @@ void func_0205ea00(s32 a0, s32 a1) {
     func_0205bd10_inline()->mUnk_1af8 = a1 ^ func_0205bd10_inline()->mUnk_1db8;
 }
 
-inline CCsv2BinData::~CCsv2BinData() {}
-
 void func_0205ea50(s32 a0, s32 a1) {
     func_0205bd10_inline()->mUnk_1dbc = func_02003234(-1);
     func_0205bd10_inline()->mUnk_1af4 = a1 ^ func_0205bd10_inline()->mUnk_1dbc;
@@ -1326,5 +1324,3 @@ s32 Unk020bd32c::func_0205eb40() {
 }
 
 void Unk020bd32c::func_0205eb48() {}
-
-Unk020bd32c::~Unk020bd32c() {}

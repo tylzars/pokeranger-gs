@@ -371,6 +371,3 @@ s32 CCommuErrorMessageScene::func_v13() {
 s32 CRetryScene::func_v13() {
     return 0x39;
 }
-
-inline CCsv2BinData::~CCsv2BinData() {}
-

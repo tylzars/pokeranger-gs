@@ -647,5 +647,3 @@ s32 func_ov002_02115970(s32 a0) {
     }
     return v3;
 }
-
-inline CCommuFieldState::~CCommuFieldState() {}

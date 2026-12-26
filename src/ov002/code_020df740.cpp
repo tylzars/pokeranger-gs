@@ -96,8 +96,6 @@ s32 ExecInstructions(...);
 
 typedef s32 (*FN)(...);
 
-inline CFieldTargetLine::~CFieldTargetLine() {}
-
 extern u8 data_ov002_02121014[];
 
 void func_ov002_020df740(void **a0) {

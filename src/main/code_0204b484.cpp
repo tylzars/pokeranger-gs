@@ -2,8 +2,6 @@
 #include "main/code_0204ac88.h"
 #include "main/code_0202271c.h"
 
-inline CCsv2BinData::~CCsv2BinData() {}
-
 struct UnkS16x2 data_020a5a9c[2][9] = {
     {{-2, -1}, {-4, 1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}},
     {{0, 1}, {-3, -1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}}};
@@ -406,7 +404,5 @@ void *UnkStruct_020bcf0c::func_0204b854(s32 a1) {
 s32 UnkStruct_020bcf0c::func_0204b860() {
     return mUnk_00.func_0202272c();
 }
-
-UnkStruct_020bcf0c::~UnkStruct_020bcf0c() {}
 
 UnkStruct_020bcf0c data_020bcf0c;

@@ -27,8 +27,6 @@ Unk020bd358 data_020bd358;
 u8 data_020a8898[5] = "Init";
 
 
-inline CCsv2BinData::~CCsv2BinData() {}
-
 static inline struct UnkU16x4 *func_0205eb90_inline(void) {
     return (struct UnkU16x4 *) &data_020bd358.mUnk_00[data_020bd358.mUnk_04];
 }
@@ -57,8 +55,6 @@ void func_0205eb50(void) {
 }
 
 Unk020bd358::Unk020bd358() {}
-
-Unk020bd358::~Unk020bd358() {}
 
 s32 func_0205eb90(void) {
     struct UnkU16x4 *v1;

@@ -49,5 +49,3 @@ s32 Unk02064f0cZ::func_02064f40(s32 a1) {
     }
     return 0;
 }
-
-Unk02064f0cZ::~Unk02064f0cZ() {}

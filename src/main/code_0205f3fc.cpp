@@ -22,8 +22,6 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 
-inline CCsv2BinData::~CCsv2BinData() {}
-
 s32 func_0205f3fc(s32 a0) {
     static u8 table[8] = {0, 0xa, 0x14, 0x1e, 0x28, 0x32, 0, 0};
 

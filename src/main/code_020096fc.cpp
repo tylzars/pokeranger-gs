@@ -266,5 +266,3 @@ void UnkStruct_02009df8::func_02009dd0(s32 a1) {
 void UnkStruct_02009df8::func_02009de4(s32 a1) {
     data_020ab234.func_0200c8b0(a1);
 }
-
-UnkStruct_02009df8::~UnkStruct_02009df8() {}

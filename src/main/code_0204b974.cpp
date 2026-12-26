@@ -2,8 +2,6 @@
 #include "main/code_0202271c.h"
 #include "main/code_0205f000.h"
 
-inline CCsv2BinData::~CCsv2BinData() {}
-
 void UnkStruct_020bcf5c::func_0204b974(s32 a1) {
     data_020aa2d4->func_v0(&mUnk_00, a1, 0, 0);
 }
@@ -47,7 +45,5 @@ s32 UnkStruct_020bcf5c::func_0204b9b4(s32 a1) {
     }
     return v1->mUnk_0a[v10];
 }
-
-UnkStruct_020bcf5c::~UnkStruct_020bcf5c() {}
 
 UnkStruct_020bcf5c data_020bcf5c;

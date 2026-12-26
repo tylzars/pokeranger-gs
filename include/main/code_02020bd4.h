@@ -26,7 +26,7 @@ struct Unk02021814Z {
 
 class UnkStruct_02021694 {
 public:
-    ~UnkStruct_02021694();
+    ~UnkStruct_02021694() {}
     /* 0 */ s32 mUnk_00;
 };
 

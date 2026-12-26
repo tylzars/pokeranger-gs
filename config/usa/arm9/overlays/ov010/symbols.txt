@@ -11,7 +11,7 @@ _ZN9CMapScene7func_v7Ei kind:function(arm,size=0x10) addr:0x020d12c4
 _ZN9CMapScene19func_ov010_020d12d4Ev kind:function(arm,size=0x7b4) addr:0x020d12d4
 _ZTS9CMapScene kind:data(byte[11]) addr:0x020d1aa0 weak
 _ZTI9CMapScene kind:data(any) addr:0x020d1aac weak
-__FUNCTION__$4846 kind:data(byte[13]) addr:0x020d1ab8 local
+__FUNCTION__$5037 kind:data(byte[13]) addr:0x020d1ab8 local
 _ZTV9CMapScene kind:data(any) addr:0x020d1ac8
 data_ov010_020d1b08 kind:data(any) addr:0x020d1b08
-@5314 kind:data(byte[13]) addr:0x020d1cf8 local
+@5505 kind:data(byte[13]) addr:0x020d1cf8 local

@@ -68,7 +68,7 @@ CCapturePokemonScriptManage::~CCapturePokemonScriptManage() {
 
 struct Unkov003_020f7ae0 {
     Unkov003_020f7ae0();
-    ~Unkov003_020f7ae0();
+    ~Unkov003_020f7ae0() {}
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ CScriptData mUnk_04;
@@ -87,8 +87,6 @@ void CCapturePokemonScriptManage::func_ov003_020f7a48() {
     mUnk_04 = v2;
     v2->mUnk_00 = 0;
 }
-
-Unkov003_020f7ae0::~Unkov003_020f7ae0() {}
 
 Unkov003_020f7ae0::Unkov003_020f7ae0() {}
 

@@ -27,8 +27,6 @@ Unk02009dfc::Unk02009dfc() {
     func_02009e14();
 }
 
-Unk02009dfc::~Unk02009dfc() {}
-
 void Unk02009dfc::func_02009e14() {
     mUnk_00 = 0xff;
     mUnk_01 = 0xff;

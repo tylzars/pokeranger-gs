@@ -47,7 +47,7 @@ struct Unk0204efdc {
 class UnkStruct_020bd2ac : public Unk0204efdc {
 public:
     UnkStruct_020bd2ac();
-    ~UnkStruct_020bd2ac();
+    ~UnkStruct_020bd2ac() {}
     s32 func_0204efd4();
     s32 func_0204eff4();
     struct Unk0204efdc *func_0204efcc(s32 a1);

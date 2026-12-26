@@ -46,8 +46,6 @@ struct UnkS32x4 data_020a88c0[60] = {
     {0x17, 0xed, 0x30ed0000, 0x15}, {0x13, 0x3a, 0x303a0006, 0x12}, {0xe, 0x11, 0x30110002, 0xf},
     {0x18, 0xf, 0x300f0000, 5},     {0x13, 0x3a, 0x303a0006, 0x12}, {0x62, 0xd1, 0x30d10001, 0x14}};
 
-inline CCsv2BinData::~CCsv2BinData() {}
-
 void UnkStruct_020bd41c::func_0205f384() {
     mUnk_00.func_02002150();
 }
@@ -59,8 +57,6 @@ void UnkStruct_020bd41c::func_0205f390(s32 a1) {
 struct Unkov003_020e2fa4X *UnkStruct_020bd41c::func_0205f3c4(s32 a1) {
     return (struct Unkov003_020e2fa4X *) mUnk_00.func_02022754(a1);
 }
-
-UnkStruct_020bd41c::~UnkStruct_020bd41c() {}
 
 struct UnkS32x4 *func_0205f3e4(u32 a0) {
     return a0 < 0x3c ? &data_020a88c0[a0] : 0;

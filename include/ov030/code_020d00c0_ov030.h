@@ -107,7 +107,7 @@ struct Unkov030_020d5e30 {
 class UnkStruct_020d0958 {
 public:
     UnkStruct_020d0958();
-    ~UnkStruct_020d0958();
+    ~UnkStruct_020d0958() {}
     s32 func_ov030_020d0968(s32 a1);
     s32 func_ov030_020d09ac(s32 a1);
     s32 func_ov030_020d0a00(s32 a1);

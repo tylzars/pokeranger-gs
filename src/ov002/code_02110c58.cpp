@@ -169,6 +169,4 @@ void CCommuFieldMapJumpState::func_ov002_02110f48() {
 
 void CCommuFieldMapJumpState::func_v3() {}
 
-CCommuFieldMapJumpState::~CCommuFieldMapJumpState() {}
-
 CCommuFieldMapJumpState data_ov002_0212c858;

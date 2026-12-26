@@ -160,8 +160,6 @@ void CDemoTitleState::func_ov028_020d91f4(CDemoContext *a1) {
     a1->mUnk_178->func_ov028_020da7e0();
 }
 
-CDemoTitleState::~CDemoTitleState() {}
-
 s32 func_ov028_020d9e38(...);
 
 s32 func_ov028_020d9e38(...);
