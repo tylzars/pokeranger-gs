@@ -54,12 +54,12 @@ CCaptureLoseState data_ov003_02122524;
 CCaptureLoseState::CCaptureLoseState() {}
 
 void CCaptureLoseState::Init(CCaptureContext *a1) {
-    s32 *v1;
+    Unkov003_020e45d8 *v1;
 
     a1->mUnk_2b = 4;
-    v1 = (s32 *) data_ov003_0211e230;
+    v1 = data_ov003_0211e230;
     if (v1 != 0) {
-        func_ov003_020e4a60(v1);
+        v1->func_ov003_020e4a60();
     }
     mUnk_10 = 0;
     mUnk_0c = 0;

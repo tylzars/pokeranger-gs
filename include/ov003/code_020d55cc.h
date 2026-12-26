@@ -14,7 +14,6 @@ class CActor;
 class CCaptureUpperNormalScreen;
 struct Unk0200ac1c;
 struct Unkov003_020d5604;
-struct Unkov003_020d6144Y;
 
 class CCaptureUpperClearScreen;
 class UnkStruct_02112d98;
@@ -150,7 +149,7 @@ public:
     /* 252e */ s16 mUnk_252e;
     /* 2530 */ CCaptureContext *mUnk_2530;
     /* 2534 */ class CCapturePokemonManage *mUnk_2534;
-    /* 2538 */ struct Unkov003_020d6144Y *mUnk_2538;
+    /* 2538 */ CCapturePlayer *mUnk_2538;
 };
 
 u16 *func_ov003_020d5e8c(u16 *a0, s32 a1, s32 a2, s32 a3);

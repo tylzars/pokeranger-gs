@@ -5,8 +5,6 @@
 
 #include "ov003/code_020d18d8.h"
 
-struct Unkov003_020d6144Y;
-struct Unkov003_020dcb58A;
 class CCapturePlayer;
 struct Unkov003_020e45d8;
 struct Unkov003_020e4824C;
@@ -17,5 +15,5 @@ struct Unkov003_020e4824C {
     /* 16c */ u8 mUnk_16c;
 };
 
-struct Unkov003_020d6144Y **func_ov003_020e4820(struct Unkov003_020d6144Y **a0);
+CCapturePlayer **func_ov003_020e4820(CCapturePlayer **a0);
 void func_ov003_020e4824(struct Unkov003_020e4824C **a0, s32 a1, struct UnkU8x2 *a2, s32 a3);

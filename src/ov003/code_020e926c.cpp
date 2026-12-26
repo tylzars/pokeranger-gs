@@ -219,10 +219,10 @@ void Unkov003_020e92ac::func_ov003_020e96cc() {
     mUnk_c54 = 0;
 }
 
-s32 CCapturePlayer::func_ov003_020e9718() {
+s32 Unkov003_020e92ac::func_ov003_020e9718() {
     CCapturePokeAssist *v1;
 
-    v1 = ((Unkov003_020e92ac *) this)->mUnk_c54;
+    v1 = mUnk_c54;
     if (v1 == 0) {
         return 0;
     }

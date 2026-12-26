@@ -517,7 +517,7 @@ void CCommuCaptureContext::func_v10() {
     data_ov003_0211e228 = &data_ov003_021222c0;
     data_ov003_0211e234 = &data_ov003_02122ae0;
     for (v2 = 0; v2 < 4; v2++) {
-        data_ov003_0211e230->func_ov003_020e4614(v2, (Unkov003_020dcb58A *) new CCommuCapturePlayer);
+        data_ov003_0211e230->func_ov003_020e4614(v2, new CCommuCapturePlayer);
     }
     mUnk_4f = 1;
     data_ov003_0211e224 = (this);

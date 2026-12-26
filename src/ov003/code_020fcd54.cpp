@@ -353,8 +353,8 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
                 if (v3 == 0) {
                     a1->func_v4();
                     if (a1->func_ov003_020d40cc() && (*&data_ov003_0211e230)) {
-                        ((CCapturePlayer *) *(*(Unkov003_020fd550W ***) &data_ov003_0211e230))->func_ov003_020e2e68();
-                        func_ov003_020e4a8c((s32 *) (*(Unkov003_020fd550W ***) &data_ov003_0211e230));
+                        data_ov003_0211e230->mUnk_00[0]->func_ov003_020e2e68();
+                        data_ov003_0211e230->func_ov003_020e4a8c();
                     }
                     v5 = &data_020b617c;
                     v5->func_02021dc8();
@@ -388,7 +388,7 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
                 mUnk_0a = 2;
                 v10 = (*(Unkov003_020fd550W ***) &data_ov003_0211e230);
                 if (v10) {
-                    func_ov003_020e4abc((s32 *) v10);
+                    ((Unkov003_020e45d8 *) v10)->func_ov003_020e4abc();
                 }
                 if (func_ov003_020d1634() != 0) {
                     (a1)->func_ov003_020d3d80(1);

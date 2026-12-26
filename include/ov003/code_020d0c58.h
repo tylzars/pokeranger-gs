@@ -15,7 +15,6 @@ struct Unkov003_020d0c58B;
 struct Unkov003_020d1578B;
 struct Unkov003_020d1634;
 struct Unkov003_020d1670Z;
-struct Unkov003_020d6144Y;
 struct Unkov003_020e498cY;
 class CCapturePokemon;
 struct Unkov003_020f24c0;
@@ -154,18 +153,6 @@ struct Unkov003_0211e134 {
     /* ec */ s32 mUnk_ec;
 };
 
-struct Unkov003_020d6144Y {
-    /* 000 */ u8 pad_00[0xe0];
-    /* 0e0 */ s32 mUnk_e0;
-    /* 0e4 */ u16 mUnk_e4;
-    /* 0e6 */ u8 mUnk_e6;
-    /* 0e7 */ u8 pad_e7[0x9];
-    /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ u8 pad_f8[0x61];
-    /* 159 */ u8 mUnk_159;
-};
-
 struct Unkov003_020e498cY {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
@@ -188,7 +175,8 @@ struct Unkov003_020f24c0 {
 extern struct Unkov003_020e45d8 data_ov003_0211e558;
 extern class CCapturePokemonManage data_ov003_02122174;
 
-void *func_ov003_020d0fc4(void);
+struct Unkov003_020e45d8;
+struct Unkov003_020e45d8 *func_ov003_020d0fc4(void);
 struct Unkov003_020d1634 *func_ov003_020d1634(void);
 s32 func_ov003_020d1644(void);
 s32 func_ov003_020d1660(void);

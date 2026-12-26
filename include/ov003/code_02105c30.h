@@ -4,4 +4,3 @@
 
 class CSkyUpper;
 struct Unkov003_020d52bc;
-struct Unkov003_020d6144Y;

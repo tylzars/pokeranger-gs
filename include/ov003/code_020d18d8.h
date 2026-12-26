@@ -134,7 +134,6 @@ struct Unkov003_0211e228 {
     /* 1c9 */ u8 pad_1c9[0x3];
 };
 
-struct Unkov003_020dcb58A;
 struct Unkov003_020e45d8 {
     Unkov003_020e45d8();
     ~Unkov003_020e45d8();
@@ -143,11 +142,15 @@ struct Unkov003_020e45d8 {
     void func_ov003_020e4864(s32 a1);
     void func_ov003_020e4948();
     void func_ov003_020e4a34();
+    void func_ov003_020e4a60();
+    void func_ov003_020e4a8c();
+    void func_ov003_020e4abc();
+    void func_ov003_020e4cb0();
     s32 func_ov003_020e4aec();
     void func_ov003_020e4cf4(s32 a1);
     s32 func_ov003_020e4db0();
     s32 func_ov003_020e4e3c();
-    void func_ov003_020e4614(s32 a1, struct Unkov003_020dcb58A *a2);
+    void func_ov003_020e4614(s32 a1, CCapturePlayer *a2);
     void func_ov003_020e461c(s32 a1, s32 a2, class CCaptureContext *a3);
     void func_ov003_020e472c();
     void func_ov003_020e47c0();
@@ -185,7 +188,6 @@ class CCaptureDeltaLine;
 struct Unkov003_020d32dcZ;
 struct Unkov003_020d3394;
 struct Unkov003_020d5830;
-struct Unkov003_020dcb58A;
 struct Unkov003_020dce30;
 struct Unkov003_020dce30B;
 struct Unkov003_020dce30C;
@@ -378,36 +380,6 @@ struct Unkov003_020dce30 {
     /* 1f8 */ s32 mUnk_1f8;
     /* 1fc */ u8 pad_1fc[0x4];
     /* 200 */ s32 mUnk_200;
-};
-
-struct Unkov003_020dcb58A {
-    /* 0000 */ void *mUnk_00;
-    /* 0004 */ u8 pad_04[0x155];
-    /* 0159 */ u8 mUnk_159;
-    /* 015a */ u8 pad_15a[0x6];
-    /* 0160 */ s32 mUnk_160;
-    /* 0164 */ u8 mUnk_164[0xc];
-    /* 0170 */ struct Unk020524c8A mUnk_170;
-    /* 01d4 */ CCaptureCircle mUnk_1d4;
-    /* 0210 */ CCaptureDeltaLine mUnk_210;
-    /* 023c */ u8 pad_23c[0x4];
-    /* 0240 */ u8 mUnk_240[0x24fc];
-    /* 273c */ struct Unkov003_020e926c mUnk_273c;
-    /* 33a8 */ s32 mUnk_33a8;
-    /* 33ac */ struct Unkov003_020eb7c4 *mUnk_33ac;
-    /* 33b0 */ u8 pad_33b0[0xc];
-    /* 33bc */ u8 mUnk_33bc[0x1d4];
-    /* 3590 */ u8 mUnk_3590[0x1d4];
-    /* 3764 */ u8 mUnk_3764[0x1d4];
-    /* 3938 */ u8 mUnk_3938[0x1d4];
-    /* 3b0c */ u8 mUnk_3b0c[0x1d4];
-    /* 3ce0 */ u8 mUnk_3ce0[0x1d4];
-    /* 3eb4 */ u8 mUnk_3eb4[0x1d4];
-    /* 4088 */ struct Unkov003_020dce30 mUnk_4088;
-    /* 428c */ struct Unkov003_020dce30 mUnk_428c;
-    /* 4490 */ CCaptureDeltaChargePoint mUnk_4490;
-    /* 44b0 */ s32 mUnk_44b0;
-    /* 44b4 */ s32 mUnk_44b4;
 };
 
 extern CCaptureBG data_020b7b38;

@@ -921,7 +921,7 @@ void CCaptureContext::func_v9() {
 
 void CCaptureContext::func_v10() {
     data_ov003_0211e230 = &data_ov003_0211e558;
-    data_ov003_0211e230->func_ov003_020e4614(0, (Unkov003_020dcb58A *) new CCapturePlayer);
+    data_ov003_0211e230->func_ov003_020e4614(0, new CCapturePlayer);
     data_ov003_0211e22c = &data_ov003_02122174;
     data_ov003_0211e228 = &data_ov003_021222c0;
     data_ov003_0211e234 = &data_ov003_0211df3c;

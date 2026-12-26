@@ -88,6 +88,7 @@ struct Unkov003_020e92ac : public Unkov003_020e9740 {
     ~Unkov003_020e92ac();
     void func_ov003_020e92c8(CCapturePlayer *a1);
     void func_ov003_020e92f4();
+    s32 func_ov003_020e9718();
     void func_ov003_020e94a0();
     CCapturePokeAssistMaelstrom *func_ov003_020e94d4(s32 a1, s32 a2);
     s32 func_ov003_020e9580(s32 a1);

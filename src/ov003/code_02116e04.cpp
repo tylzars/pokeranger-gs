@@ -218,7 +218,7 @@ void CSkyCaptureContext::func_v10() {
 
     data_ov003_0211e230 = &data_ov003_0211e558;
     v1 = new CSkyCapturePlayer;
-    data_ov003_0211e230->func_ov003_020e4614(0, (struct Unkov003_020dcb58A *) v1);
+    data_ov003_0211e230->func_ov003_020e4614(0, v1);
     data_ov003_0211e22c = &data_ov003_02122174;
     data_ov003_0211e228 = &data_ov003_021222c0;
     data_ov003_0211e234 = &data_ov003_0211df3c;

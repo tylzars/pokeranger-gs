@@ -1,5 +1,6 @@
 #include "unk_plain_types.h"
 #include "ov003/code_020d55cc.h"
+#include "ov003/code_020dd640.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
 #include "code_02094ec4.h"
@@ -107,12 +108,12 @@ void CCaptureUpperNormalScreen::func_v4() {
     mUnk_24b0 = 0;
 }
 
-static inline struct Unkov003_020d6144Y *func_ov003_020d6144_inline() {
+static inline CCapturePlayer *func_ov003_020d6144_inline() {
     s32 i;
-    struct Unkov003_020d6144Y *v0;
+    CCapturePlayer *v0;
 
     for (i = 0; i < 4; i++) {
-        v0 = ((struct Unkov003_020d6144Y *) data_ov003_0211e230->mUnk_00[i]);
+        v0 = data_ov003_0211e230->mUnk_00[i];
         if (v0 != NULL && v0->mUnk_159 == 1) {
             return v0;
         }
@@ -544,10 +545,10 @@ void CCaptureUpperNormalScreen::func_ov003_020d6fdc() {
     mUnk_08.func_02016c84(1, 0x14, v4 / 10);
     mUnk_08.func_02016c84(1, 0x13, v3 % 10);
     mUnk_08.func_02016c84(1, 0x12, v3 / 10);
-    if (mUnk_24e4 == 0 && mUnk_2538->mUnk_e0 != 0) {
+    if (mUnk_24e4 == 0 && mUnk_2538->mUnk_98.mUnk_48 != 0) {
         mUnk_08.func_02016d6c(1, 8, 1);
     }
-    v2 = mUnk_2538->mUnk_e4;
+    v2 = mUnk_2538->mUnk_98.mUnk_4c;
     mUnk_24e8 = v2;
     v4 = v2 % 60 * 100 / 60;
     v3 = v2 / 60;
@@ -559,7 +560,7 @@ void CCaptureUpperNormalScreen::func_ov003_020d6fdc() {
     mUnk_08.func_02016c84(1, 0x1e, v4 / 10 + 0xe);
     mUnk_08.func_02016c84(1, 0x1d, v3 % 10);
     mUnk_08.func_02016c84(1, 0x1c, v3 / 10);
-    mUnk_24ea = mUnk_2538->mUnk_e6;
+    mUnk_24ea = mUnk_2538->mUnk_98.mUnk_4e;
     mUnk_08.func_02016c84(1, 0x22, mUnk_24ea % 10);
     mUnk_08.func_02016c84(1, 0x21, mUnk_24ea / 10);
 }

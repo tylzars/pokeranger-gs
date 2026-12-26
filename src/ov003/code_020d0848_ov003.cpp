@@ -257,7 +257,7 @@ void CCaptureCommandManage::func_ov003_020d0c58() {
     func_ov003_020d0c58_inline4(this, e, r, s, p, q, n, o);
 }
 
-void *func_ov003_020d0fc4(void) {
+struct Unkov003_020e45d8 *func_ov003_020d0fc4(void) {
     return data_ov003_0211e230;
 }
 

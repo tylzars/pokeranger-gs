@@ -268,11 +268,11 @@ void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
     a0->mUnk_04 = a0->mUnk_08 = 0;
 }
 
-static inline struct Unkov003_020d6144Y *func_ov003_02105c30_inline() {
+static inline CCapturePlayer *func_ov003_02105c30_inline() {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        struct Unkov003_020d6144Y *p = ((struct Unkov003_020d6144Y *) data_ov003_0211e230->mUnk_00[i]);
+        CCapturePlayer *p = data_ov003_0211e230->mUnk_00[i];
         if (p != 0 && p->mUnk_159 == 1) {
             return p;
         }
@@ -319,7 +319,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
             if (data_020b61b0.func_02022610(0) != 0) {
                 data_020b61b0.func_020224f0(0, 1, 0);
             }
-            ((CCapturePlayer *) func_ov003_02105c30_inline())->func_ov003_020e2fa4();
+            func_ov003_02105c30_inline()->func_ov003_020e2fa4();
             data_020b617c.func_020219b4(0x57);
             data_020b617c.func_02021b1c(0x56, 0);
             a1->mUnk_23b0->mUnk_10 = 2;
@@ -347,7 +347,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
                     if (v8->mUnk_0c == 0 && (u16) (v7->mUnk_06 & 1) == 0) {
                         break;
                     }
-                    struct Unkov003_020d6144Y *v2 = func_ov003_02105c30_inline();
+                    CCapturePlayer *v2 = func_ov003_02105c30_inline();
                     if (v2->mUnk_f4 == 0) {
                         v2->mUnk_f0 = 1;
                     } else {
@@ -436,9 +436,9 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
         CSkyCaptureContext *v5 = a1->mUnk_23b0;
         v5->mUnk_388.mUnk_1d4 &= ~8;
         v5->mUnk_388.func_ov003_021178d4();
-        void *v4 = *(void **) func_ov003_020d0fc4();
+        CCapturePlayer *v4 = func_ov003_020d0fc4()->mUnk_00[0];
         ((CSkyCapturePlayer *) v4)->func_ov003_02116a60();
-        func_ov003_020dfa94((CCapturePlayer *) v4);
+        func_ov003_020dfa94(v4);
     }
 }
 
@@ -585,7 +585,7 @@ void CSkyCaptureState::func_ov003_021065f4(class CSkyContext *a1) {
     s32 v4;
     s32 v5;
 
-    v1 = ((Unkov003_020e45d8 *) func_ov003_020d0fc4())->mUnk_00[0];
+    v1 = func_ov003_020d0fc4()->mUnk_00[0];
     if ((data_020bd508.mUnk_02 & 1) != 0) {
         return;
     }
