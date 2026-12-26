@@ -12,6 +12,8 @@
 #include "code_02081170.h"
 #include "code_02085554.h"
 
+RTCWork gClockRequest;
+
 void PM_PrependPreSleepCallback(PMSleepCallbackInfo *a0) {
     PMi_PrependList(&gPowerCommand.preList, (PMSleepCallbackInfo *) ((void *) a0));
 }

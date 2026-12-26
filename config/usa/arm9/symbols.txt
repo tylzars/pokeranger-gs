@@ -6078,7 +6078,6 @@ fsi_arc_rom kind:bss(size=0x5c) addr:0x020c8514
 gTouchPanelState kind:bss(size=0x3c) addr:0x020c8570
 gPowerCommand kind:bss(size=0x2c) addr:0x020c85ac
 gClockRequest kind:bss addr:0x020c85d8
-gMicrophoneCommand kind:bss addr:0x020c85e0
 data_020c8608 kind:bss(size=0x4) addr:0x020c8608
 data_020c860c kind:bss addr:0x020c860c
 gCardEnabled kind:bss(size=0x4) addr:0x020c8620
