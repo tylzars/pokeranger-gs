@@ -33,11 +33,11 @@
 #include "main/code_02012214.h"
 
 void CCaptureUpperPokemonScreen::func_v4() {
-    mUnk_08 = (struct Unk02009064 *) data_020aa770.func_0200910c(0x100010c);
-    mUnk_0c = (struct Unk02009064 *) data_020aa770.func_0200910c(0x1000106);
-    mUnk_10 = (struct Unk02009064 *) data_020aa770.func_0200910c(0x1000108);
-    mUnk_14 = (struct Unk02009064 *) data_020aa770.func_0200910c(0x1000109);
-    mUnk_18 = (struct Unk02009064 *) data_020aa770.func_0200910c(0x100003d);
+    mUnk_08 = data_020aa770.func_0200910c(0x100010c);
+    mUnk_0c = data_020aa770.func_0200910c(0x1000106);
+    mUnk_10 = data_020aa770.func_0200910c(0x1000108);
+    mUnk_14 = data_020aa770.func_0200910c(0x1000109);
+    mUnk_18 = data_020aa770.func_0200910c(0x100003d);
     (&mUnk_54)->func_0201620c(
         1, data_ov003_0211e224->func_ov003_020d4088());
     mUnk_23e0 = 0;

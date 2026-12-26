@@ -184,4 +184,4 @@ struct Unkov003_02100448 {
     /* 000 */ struct Unkov003_02122cd8 mUnk_00[4];
 };
 
-void *func_ov003_020ffa44(CCaptureContext *a0);
+class UnkStruct_020422a4 *func_ov003_020ffa44(CCaptureContext *a0);

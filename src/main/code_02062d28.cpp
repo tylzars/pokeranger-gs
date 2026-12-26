@@ -318,7 +318,7 @@ Unk02009064 *CTutorialManage::func_02063768(s32 a1) {
         mUnk_454 = mUnk_454 + 1;
         mUnk_434[v1] = a1;
         func_020639b0(1);
-        v3 = (Unk02009064 *) data_020aa770.func_0200910c(a1);
+        v3 = data_020aa770.func_0200910c(a1);
         func_020639d0();
         if (v3->func_0200937c() == 1) {
             return v3;

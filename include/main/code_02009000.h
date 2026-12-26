@@ -30,7 +30,7 @@ public:
     ~UnkStruct_020aa770();
     void func_02009094();
     struct Unk02009064 *func_020090dc(s32 a1);
-    void *func_0200910c(u32 a1);
+    struct Unk02009064 *func_0200910c(u32 a1);
     const char *func_0200918c(u32 a1, s32 a2);
     void func_020091b0(u32 a1);
     s32 func_02009200(s32 a1);

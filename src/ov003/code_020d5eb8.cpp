@@ -94,8 +94,8 @@ void CCaptureUpperNormalScreen::func_v3() {
 
 void CCaptureUpperNormalScreen::func_v4() {
     mUnk_24a8 = 0;
-    mUnk_24a0 = (Unk02009064 *) data_020aa770.func_0200910c(0x10000ea);
-    mUnk_24a4 = (Unk02009064 *) data_020aa770.func_0200910c(0x100010c);
+    mUnk_24a0 = data_020aa770.func_0200910c(0x10000ea);
+    mUnk_24a4 = data_020aa770.func_0200910c(0x100010c);
     for (s32 i = 0; i < 4; i++) {
         mUnk_24c0[i] = 0xffff;
         mUnk_24d0[i] = 0;

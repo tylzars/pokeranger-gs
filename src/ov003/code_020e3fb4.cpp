@@ -137,7 +137,7 @@ s32 CCapturePlayer::func_ov003_020e413c(Unkov003_020eb170B *a1) {
         v1 = a1->mUnk_00;
         v2 = (*&data_ov003_0211e234);
         v3 = (*(Unkov003_0211e22c_12 **) &data_ov003_0211e22c);
-        v4 = (Unk02042074 *) data_020b7ca4.func_02042074(v1);
+        v4 = data_020b7ca4.func_02042074(v1);
         v5 = v4->mUnk_08;
         v6 = v4->mUnk_02;
         if (!mUnk_44c8->func_ov003_020d40cc() && (v5 == 1 || v5 == 4)) {

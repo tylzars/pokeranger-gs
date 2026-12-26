@@ -75,7 +75,7 @@ const struct Unk02096bac data_02096bac[8] = {{{4, 8, 0xf}},        {{5, 9, 0xf}}
                                              {{7, 0xb, 0xf}},      {{0x14, 0x18, 0x1f}}, {{0x15, 0x19, 0x1f}},
                                              {{0x16, 0x1a, 0x1f}}, {{0x17, 0x1b, 0x1f}}};
 
-void *UnkStruct_020aa770::func_0200910c(u32 a1) {
+struct Unk02009064 *UnkStruct_020aa770::func_0200910c(u32 a1) {
     struct Unk02009064 *v1;
     struct Unk02009064 *v3;
 

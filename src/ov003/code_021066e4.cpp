@@ -208,11 +208,11 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     for (u32 m = 0; m < 2; m++) {
         mUnk_270[m] = 0;
     }
-    struct Unk02009064 *n = (struct Unk02009064 *) data_020aa770.func_0200910c(0x100010c);
+    struct Unk02009064 *n = data_020aa770.func_0200910c(0x100010c);
     if (n->func_0200937c() == 0) {
         mUnk_270[0] = n;
     }
-    n = (struct Unk02009064 *) data_020aa770.func_0200910c(0x1000000);
+    n = data_020aa770.func_0200910c(0x1000000);
     if (n->func_0200937c() == 0) {
         mUnk_270[1] = n;
     }

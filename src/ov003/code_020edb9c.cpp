@@ -1337,7 +1337,7 @@ void Unkov003_020f0fa4Z::func_ov003_020f12bc(s32 a1) {
     ((Unkov003_020f147c *) (s32) this)->func_ov003_020f147c(0x2000);
 }
 
-void *func_ov003_020ffa44(CCaptureContext *a0);
+class UnkStruct_020422a4 *func_ov003_020ffa44(CCaptureContext *a0);
 
 void CCapturePokemon::func_ov003_020f12e0(s32 a1, s32 a2) {
     s32 v1;
