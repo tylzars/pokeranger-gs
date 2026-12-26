@@ -537,6 +537,10 @@ void func_02012ae0(struct Unk02012ae0_8 *a0) {
     a0->mUnk_0c = 0;
 }
 
+s32 CActorManage::func_v8() {
+    return (s32) new CActor;
+}
+
 void CActorManage::func_v6(s32 a1) {
     u32 i;
     CActor *v1;
@@ -565,10 +569,6 @@ void CActorManage::func_v3() {
             v1->func_v3();
         }
     }
-}
-
-s32 CActorManage::func_v8() {
-    return (s32) new CActor;
 }
 
 s32 func_02012dd0(struct Unk02012dd0Z *a0, u32 a1) {

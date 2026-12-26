@@ -64,9 +64,9 @@ void CWaterEventState::func_v4(Unkov023_020d2654 *a1) {}
 
 void CWaterEventState::func_v3() {}
 
-CWaterInfoState::CWaterInfoState() {}
-
 CWaterEventState::~CWaterEventState() {}
+
+CWaterInfoState::CWaterInfoState() {}
 
 void CWaterInfoState::func_v0(Unkov023_020d2654 *a1) {
     struct Unk02009064 *v1;
@@ -293,84 +293,3 @@ void func_ov023_020d2f58(CWaterInfoState *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 CWaterInfoState::~CWaterInfoState() {}
-
-CWaterGameOverState::CWaterGameOverState() {}
-
-void CWaterGameOverState::func_v0(Unkov023_020d2654 *param_1) {
-    struct Unkov023_020d9470 *a1 = (Unkov023_020d9470 *) param_1;
-    struct Unk02008fb8B *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-
-    a1->mUnk_1874 = 0;
-    func_ov023_020d5f00((Unkov023_020d5ed8 *) &a1->mUnk_14.mUnk_980);
-    ((CWaterContext *) a1)->func_ov023_020d0f40(0x100010f);
-    func_02008e30((Unk02008e30 *) ((Unk020aa714 *) ((Unk020aa714 *) &data_020aa714)), 0, 0, 0xf, 0x1000116);
-    *(vu16 *) 0x5000000 = 0;
-    mUnk_08.func_02006544(2, 4, 6);
-    (&mUnk_08)->func_v2(1);
-    mUnk_08.func_02006818(0, 4, 0x18, 0xe, 0, 1, 1, 2, 0xf, 0x1000114, 0);
-    v1 = (Unk02008fb8B *) func_02008fb8(&data_020aa750, 0x1000114);
-    v2 = (s32) func_0200918c((void *) &data_020aa770, (Unk02026704Y *) 0x100010f, 0xe);
-    v3 = func_0206ac44((NNSG2dFont *) v1, 1, (const u8 *) v2, 0);
-    (&mUnk_08)->func_v3(0, 0x20, 0x60 - (v3 / 2 + v3 % 2), 1, (const void *) v2, 0);
-    v4 = (s32) func_0200918c((void *) &data_020aa770, (Unk02026704Y *) 0x100010f, 0xf);
-    v5 = func_0206ac44((NNSG2dFont *) v1, 1, (const u8 *) v4, 0);
-    (&mUnk_08)->func_v3(0, 0x10, 0x60 - (v5 / 2 + v5 % 2), 1, (const void *) v4, 0);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x400;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
-    data_020b617c.func_020219e4(0x35);
-    data_020b617c.func_02021b1c(0x34, 0);
-    data_020b61b0.func_020224f0(0, 0x1e, 0);
-    data_020b61b0.func_020224f0(1, 0x1e, 0);
-    mUnk_04 = 1;
-}
-
-void CWaterGameOverState::func_v1(Unkov023_020d2654 *param_1, s32 a2) {
-    struct Unkov023_020d2654 *a1 = (Unkov023_020d2654 *) param_1;
-    s32 v1;
-    s32 v2;
-
-    v1 = mUnk_04;
-    switch (v1) {
-        case 1:
-            if (data_020b61b0.func_02022664(0) != 0) {
-                return;
-            }
-            mUnk_54 = 0;
-            mUnk_04 = 2;
-            break;
-        case 2:
-            v2 = mUnk_54 + 1;
-            mUnk_54 = v2;
-            if (v2 < 0xb4) {
-                return;
-            }
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
-            mUnk_04 = 3;
-            break;
-        case 3:
-            if (data_020b61b0.func_02022664(0) != 0) {
-                return;
-            }
-            if (a1->mUnk_1858 < 0) {
-                a1->mUnk_1858 = 0x39;
-            }
-            break;
-    }
-}
-
-void CWaterGameOverState::func_v4(Unkov023_020d2654 *a1) {
-    func_0200650c((Unk020064c4_2 *) &mUnk_08);
-}
-
-void CWaterGameOverState::func_v3() {}
-
-CWaterGameOverState::~CWaterGameOverState() {}
-
-s32 CWaterEnemyObjectManage::func_v8() {
-    return (s32) new CWaterEnemyObject;
-}

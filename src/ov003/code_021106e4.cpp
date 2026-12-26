@@ -12,6 +12,7 @@
 #include "ov003/code_02109db8.h"
 #include "unk_virtuals.h"
 #include "ov003/code_021113a4.h"
+#include "ov003/code_02111cf8.h"
 #include "ov003/code_02103d64.h"
 #include "main/code_02023f64.h"
 #include "main/code_02025fc4.h"

@@ -242,10 +242,7 @@ void func_ov003_02111a94(CSkyEnemyObject *a0, s32 a1, s32 a2);
 void func_ov003_02111ac8(CSkyEnemyObject *a0);
 void func_ov003_02111b78(struct Unkov003_0210a16c *a0, s32 a1, s32 a2);
 void func_ov003_02111bb8(struct Unkov003_0210a16c *a0);
-s32 func_ov003_02111d68(CSkyShotObjectManage *a0);
 void func_ov003_0211175c(CSkyEnemyObject *a0);
-class CSkyShotObject *func_ov003_02111e08(CSkyShotObjectManage *a0);
-class CSkyShotObject *func_ov003_02111e4c(CSkyShotObjectManage *a0, Unk020031ac a1, Unk020031ac a2, s32 a3, s32 a4);
 
 struct Unkov003_02100a38;
 struct Unkov003_0211c94c;
@@ -339,5 +336,3 @@ public:
     /* 60 */ s32 mUnk_60;
     /* 64 */ s32 mUnk_64;
 };
-
-void func_ov003_021120fc(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3);

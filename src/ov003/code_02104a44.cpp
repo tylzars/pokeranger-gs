@@ -43,6 +43,7 @@
 #include "ov002/code_0210b420.h"
 #include "ov003/code_02102428.h"
 #include "ov003/code_0210f6c4.h"
+#include "ov003/code_0210fc5c.h"
 #include "ov003/code_020e3874.h"
 
 s32 func_ov003_02104a44(s32 *a0) {

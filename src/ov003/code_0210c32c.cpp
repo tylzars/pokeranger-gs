@@ -23,6 +23,7 @@
 #include "ov003/code_02109db8.h"
 #include "main/code_0205167c.h"
 #include "ov003/code_0210f6c4.h"
+#include "ov003/code_0210fc5c.h"
 
 const struct Unkov003_0210c870 data_ov003_021197b0[2] = {{1, 0}, {20, 0}};
 const struct Unkov003_0210c870 data_ov003_021197bc[2] = {{1, 0}, {19, 0}};

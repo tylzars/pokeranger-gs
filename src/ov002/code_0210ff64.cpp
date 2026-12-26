@@ -182,6 +182,8 @@ static inline BOOL func_ov002_021100d8_inline4(s32 a) {
     return a == 0;
 }
 
+void CCommuContext::func_v35(s32 a1) {}
+
 // non-matching: regs, order
 void CCommuContext::func_ov002_021100d8(s32 a1) {
     UnkStruct_021100d8 *h;
@@ -252,8 +254,6 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
     mUnk_23a0 = 0;
     mUnk_23a8 = 0;
 }
-
-void CCommuContext::func_v35(s32 a1) {}
 
 s32 func_0202208c(...);
 

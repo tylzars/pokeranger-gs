@@ -36,6 +36,7 @@
 #include "code_0207112c.h"
 #include "ov003/code_020d18d8.h"
 #include "ov003/code_021113a4.h"
+#include "ov003/code_02111cf8.h"
 
 void func_ov003_0210046c(Unkov003_02100394 *a0, s32 a1, Unk0207178c *a2) {
     a0->mUnk_00 = a0->mUnk_00 | 1;
