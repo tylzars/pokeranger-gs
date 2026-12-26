@@ -3,7 +3,6 @@
 #include "types.h"
 
 class UnkStruct_02016094;
-struct Unk0201b624Y;
 struct Unk0201b7f8Y;
 struct Unk0201adb4B;
 struct UnkStruct_0200ab40;
@@ -51,5 +50,3 @@ void DC_StoreAll(void);
 
 void func_0201b440(struct Unk0201b440 *a0);
 void func_0201b46c(s32 a0);
-void func_0201b624(struct Unk0201b624Y *a0, class UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
-                   s32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13);

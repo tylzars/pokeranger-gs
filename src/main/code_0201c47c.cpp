@@ -34,31 +34,31 @@
 #include "main/code_0201f814.h"
 #include "main/code_020096fc.h"
 
-void func_0201c47c(struct Unk0201b7f8Y *a0, s32 a1, s32 a2) {
+void Unk0201b7f8Y::func_0201c47c(s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
 
     v1 = 0;
-    a0->mUnk_78 = v1;
+    mUnk_78 = v1;
     if (a1 > 0) {
         do {
-            func_0201bfb8(a0, 2, 1, 0);
-            a0->mUnk_00->func_02017fe0();
+            func_0201bfb8(2, 1, 0);
+            mUnk_00->func_02017fe0();
             v1++;
         } while (v1 < a1);
     }
     for (v2 = 0; v2 < a2; v2++) {
-        func_0201bfb8(a0, 2, 1, 1);
+        func_0201bfb8(2, 1, 1);
     }
-    a0->mUnk_78 = 1;
+    mUnk_78 = 1;
 }
 
-s32 func_0201c510(struct Unk0201b7f8Y *a0) {
-    return a0->mUnk_04;
+s32 Unk0201b7f8Y::func_0201c510() {
+    return mUnk_04;
 }
 
-s32 func_0201c518(struct Unk0201b7f8Y *a0) {
-    return a0->mUnk_08;
+s32 Unk0201b7f8Y::func_0201c518() {
+    return mUnk_08;
 }
 
 UnkStruct_0201c520::UnkStruct_0201c520() {}

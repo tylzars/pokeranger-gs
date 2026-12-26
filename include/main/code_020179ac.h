@@ -195,6 +195,19 @@ struct Unk02019f44B {
 struct Unk0201b7f8Y {
     Unk0201b7f8Y();
     ~Unk0201b7f8Y();
+    void func_0201b7f8(s32 a1);
+    void func_0201b9b8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void func_0201ba20();
+    void func_0201bfb8(s32 a1, s32 a2, s32 a3);
+    void func_0201c418(s32 a1, s32 a2);
+    struct UnkS32x2 *func_0201c428();
+    s32 func_0201c458();
+    s32 func_0201c468();
+    void func_0201c47c(s32 a1, s32 a2);
+    s32 func_0201c510();
+    s32 func_0201c518();
+    void func_0201b624(class UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+                   s32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13);
 
     /* 00 */ class UnkStruct_02016094 *mUnk_00;
     /* 04 */ s32 mUnk_04;

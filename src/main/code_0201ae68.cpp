@@ -313,90 +313,56 @@ Unk0201b7f8Y::Unk0201b7f8Y() {
 
 Unk0201b7f8Y::~Unk0201b7f8Y() {}
 
-struct Unk0201b624Y {
-    /* 00 */ struct UnkS32x2 mUnk_00[1];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 pad_6c[2];
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ s32 pad_78;
-    /* 7c */ struct UnkS32x2 mUnk_7c[0x10];
-    /* fc */ s32 mUnk_fc;
-};
-
-void func_0201b624(struct Unk0201b624Y *a0, class UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+void Unk0201b7f8Y::func_0201b624(class UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                    s32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13) {
     s32 v1;
     s32 v3;
     s32 v6;
     s32 z9;
 
-    a0->mUnk_00[0].mUnk_00 = (s32) a1;
-    a0->mUnk_00[0].mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = ((UnkStruct_02016094 *) a0->mUnk_00[0].mUnk_00)->func_020174a8(0, a12);
-    a0->mUnk_10 = a5;
-    a0->mUnk_14 = a6;
-    a0->mUnk_18 = a7;
-    a0->mUnk_1c = a8;
-    a0->mUnk_20 = a2;
-    a0->mUnk_24 = a3;
-    a0->mUnk_28 = a4;
-    a0->mUnk_44 = a9;
-    a0->mUnk_48 = a10;
-    a0->mUnk_4c = a11;
-    a0->mUnk_50 = a12;
-    a0->mUnk_2c = a13;
-    a0->mUnk_30 = ((UnkStruct_02016094 *) a0->mUnk_00[0].mUnk_00)->func_020174a8(0, a0->mUnk_4c) << 0xc;
-    v1 = a0->mUnk_20;
-    a0->mUnk_34 = (v1 - 3 << 0x10) / (a0->mUnk_24 - v1);
-    a0->mUnk_38 = a0->mUnk_30;
-    a0->mUnk_3c = a0->mUnk_30 + (a0->mUnk_20 - 3 << 0x10);
-    a0->mUnk_40 = 0;
-    a0->mUnk_58 = ((UnkStruct_02016094 *) a0->mUnk_00[0].mUnk_00)->func_02016cd0(0, a0->mUnk_44);
-    a0->mUnk_54 = a0->mUnk_58;
-    a0->mUnk_5c = a0->mUnk_58;
-    v3 = ((UnkStruct_02016094 *) a0->mUnk_00[0].mUnk_00)->func_02016cd0(0, a0->mUnk_48);
-    a0->mUnk_64 = v3;
-    a0->mUnk_60 = v3;
-    a0->mUnk_68 = a0->mUnk_64;
-    a0->mUnk_fc = -1;
-    if (a0->mUnk_24 <= a0->mUnk_20) {
-        ((UnkStruct_02016094 *) a0->mUnk_00[0].mUnk_00)->func_02016d6c(0, a0->mUnk_4c, 0);
+    mUnk_00 = a1;
+    mUnk_04 = 0;
+    mUnk_08 = 0;
+    mUnk_0c = mUnk_00->func_020174a8(0, a12);
+    mUnk_10 = a5;
+    mUnk_14 = a6;
+    mUnk_18 = a7;
+    mUnk_1c = a8;
+    mUnk_20 = a2;
+    mUnk_24 = a3;
+    mUnk_28 = a4;
+    mUnk_44 = a9;
+    mUnk_48 = a10;
+    mUnk_4c = a11;
+    mUnk_50 = a12;
+    mUnk_2c = a13;
+    mUnk_30 = mUnk_00->func_020174a8(0, mUnk_4c) << 0xc;
+    v1 = mUnk_20;
+    mUnk_34 = (v1 - 3 << 0x10) / (mUnk_24 - v1);
+    mUnk_38 = mUnk_30;
+    mUnk_3c = mUnk_30 + (mUnk_20 - 3 << 0x10);
+    mUnk_40 = 0;
+    mUnk_58 = mUnk_00->func_02016cd0(0, mUnk_44);
+    mUnk_54 = mUnk_58;
+    mUnk_5c = mUnk_58;
+    v3 = mUnk_00->func_02016cd0(0, mUnk_48);
+    mUnk_64 = v3;
+    mUnk_60 = v3;
+    mUnk_68 = mUnk_64;
+    mUnk_fc = -1;
+    if (mUnk_24 <= mUnk_20) {
+        mUnk_00->func_02016d6c(0, mUnk_4c, 0);
     }
-    if (a0->mUnk_24 == 0) {
-        ((UnkStruct_02016094 *) a0->mUnk_00[0].mUnk_00)->func_02016d6c(0, a0->mUnk_50, 0);
+    if (mUnk_24 == 0) {
+        mUnk_00->func_02016d6c(0, mUnk_50, 0);
     }
     for (s32 v4 = 0; v4 < 0x10; v4++) {
         z9 = -1;
-        a0->mUnk_7c[v4].mUnk_00 = z9;
-        a0->mUnk_7c[v4].mUnk_04 = z9;
+        mUnk_7c[v4].mUnk_00 = z9;
+        mUnk_7c[v4].mUnk_04 = z9;
     }
     v6 = -a6;
-    ((UnkStruct_02016094 *) a0->mUnk_00[0].mUnk_00)->func_020177e0(0, 0, 0, v6);
-    ((UnkStruct_02016094 *) a0->mUnk_00[0].mUnk_00)->func_020177e0(0, a0->mUnk_2c, 0, v6);
-    a0->mUnk_74 = 1;
+    mUnk_00->func_020177e0(0, 0, 0, v6);
+    mUnk_00->func_020177e0(0, mUnk_2c, 0, v6);
+    mUnk_74 = 1;
 }

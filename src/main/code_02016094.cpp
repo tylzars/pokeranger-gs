@@ -1088,15 +1088,15 @@ s32 UnkStruct_02016094::func_02017a6c(s32 a1) {
 void UnkStruct_02016094::func_02017b80(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10,
                                        s32 a11, s32 a12) {
     mUnk_2364 = new Unk0201b7f8Y;
-    func_0201b624((struct Unk0201b624Y *) mUnk_2364, this, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+    mUnk_2364->func_0201b624(this, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
 }
 
 void UnkStruct_02016094::func_02017c1c(s32 a1) {
-    func_0201b7f8((struct Unk0201b7f8Y_2 *) mUnk_2364, a1);
+    mUnk_2364->func_0201b7f8(a1);
 }
 
 void UnkStruct_02016094::func_02017c30(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    func_0201b9b8(mUnk_2364, a1, a2, a3, a4, a5, a6);
+    mUnk_2364->func_0201b9b8(a1, a2, a3, a4, a5, a6);
 }
 
 void UnkStruct_02016094::func_02017c64(s32 a1) {
@@ -1119,7 +1119,7 @@ void *UnkStruct_02016094::func_02017ca0() {
     if (v1 == 0) {
         return 0;
     }
-    return func_0201c428(v1);
+    return v1->func_0201c428();
 }
 
 s32 UnkStruct_02016094::func_02017cc0() {
@@ -1129,7 +1129,7 @@ s32 UnkStruct_02016094::func_02017cc0() {
     if (v1 == 0) {
         return -1;
     }
-    return func_0201c458(v1);
+    return v1->func_0201c458();
 }
 
 s32 CQuestScene::func_02017ce0() {
@@ -1139,7 +1139,7 @@ s32 CQuestScene::func_02017ce0() {
     if (v1 == 0) {
         return -1;
     }
-    return func_0201c468(v1);
+    return v1->func_0201c468();
 }
 
 void UnkStruct_02016094::func_02017d00(s32 a1, s32 a2) {
@@ -1149,7 +1149,7 @@ void UnkStruct_02016094::func_02017d00(s32 a1, s32 a2) {
     if (v1 == 0) {
         return;
     }
-    func_0201c47c(v1, a1, a2);
+    v1->func_0201c47c(a1, a2);
 }
 
 s32 UnkStruct_02016094::func_02017d1c() {
@@ -1159,7 +1159,7 @@ s32 UnkStruct_02016094::func_02017d1c() {
     if (v1 == 0) {
         return 0;
     }
-    return func_0201c510(v1);
+    return v1->func_0201c510();
 }
 
 s32 UnkStruct_02016094::func_02017d3c() {
@@ -1169,7 +1169,7 @@ s32 UnkStruct_02016094::func_02017d3c() {
     if (v1 == 0) {
         return 0;
     }
-    return func_0201c518(v1);
+    return v1->func_0201c518();
 }
 
 static inline void func_02017d5c_inline(struct UnkStruct_02016148 *v1) {
@@ -1251,7 +1251,7 @@ void UnkStruct_02016094::func_02017f4c(s32 a1) {
 
     v1 = mUnk_2364;
     if (v1 != 0) {
-        func_0201ba20(v1);
+        v1->func_0201ba20();
     }
     func_02017f7c(a1);
 }

@@ -376,7 +376,7 @@ data_ov028_020dc970 kind:data(any) addr:0x020dc970
 data_ov028_020dc980 kind:data(any) addr:0x020dc980
 data_ov028_020dc998 kind:data(any) addr:0x020dc998 local
 data_ov028_020dc9b0 kind:data(any) addr:0x020dc9b0 local
-@6683 kind:data(any) addr:0x020dc9e0 local
+@6437 kind:data(any) addr:0x020dc9e0 local
 __sinit_ov028_020dca80 kind:function(arm,size=0xf4) addr:0x020dca80
 __sinit_ov028_020dcb74 kind:function(arm,size=0x60) addr:0x020dcb74
 __sinit_ov028_020dcbd4 kind:function(arm,size=0x2c) addr:0x020dcbd4
@@ -491,12 +491,12 @@ _ZTI8CDemoSky kind:data(any) addr:0x020dd5d0
 _ZTV8CDemoSky kind:data(any) addr:0x020dd5dc
 @7139 kind:data(byte[10]) addr:0x020dd63c local
 _ZTI15CGameTitleScene kind:data(any) addr:0x020dd648 weak
-__FUNCTION__$6723 kind:data(byte[13]) addr:0x020dd654 local
+__FUNCTION__$6477 kind:data(byte[13]) addr:0x020dd654 local
 _ZTS15CGameTitleScene kind:data(byte[18]) addr:0x020dd664 weak
 _ZTV15CGameTitleScene kind:data(any) addr:0x020dd678
-@6818 kind:data(byte[19]) addr:0x020dd6bc local
-@6819 kind:data(byte[11]) addr:0x020dd6d0 local
-@6820 kind:data(byte[11]) addr:0x020dd6dc local
+@6572 kind:data(byte[19]) addr:0x020dd6bc local
+@6573 kind:data(byte[11]) addr:0x020dd6d0 local
+@6574 kind:data(byte[11]) addr:0x020dd6dc local
 data_ov028_020dd700 kind:bss addr:0x020dd700
 @6644 kind:bss addr:0x020dd704 local
 data_ov028_020dd710 kind:bss(size=0x694) addr:0x020dd710

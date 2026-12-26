@@ -2044,7 +2044,7 @@ _Z19func_ov002_0211f8b4Pi kind:function(arm,size=0x58) addr:0x0211f8b4
 _Z19func_ov002_0211f90cv kind:function(arm,size=0x30) addr:0x0211f90c
 _Z19func_ov002_0211f93cv kind:function(arm,size=0x58) addr:0x0211f93c
 _Z19func_ov002_0211f994Pi kind:function(arm,size=0x4c) addr:0x0211f994
-@6740 kind:data(any) addr:0x0211f9e0 local
+@6581 kind:data(any) addr:0x0211f9e0 local
 data_ov002_0211f9f0 kind:data(any) addr:0x0211f9f0
 @8278 kind:data(any) addr:0x0211fa00 local
 data_ov002_0211fa30 kind:data(any) addr:0x0211fa30 local
@@ -2175,19 +2175,19 @@ __sinit_ov002_02120788 kind:function(arm,size=0x2c) addr:0x02120788
 .p__sinit_ov002_02120724 kind:data(word) addr:0x02120860
 .p__sinit_ov002_02120750 kind:data(word) addr:0x02120864
 .p__sinit_ov002_02120788 kind:data(word) addr:0x02120868
-__FUNCTION__$6593 kind:data(byte[9]) addr:0x02120880 local
+__FUNCTION__$6461 kind:data(byte[9]) addr:0x02120880 local
 _ZTI11CFieldScene kind:data(any) addr:0x0212088c weak
-__FUNCTION__$6432 kind:data(byte[13]) addr:0x02120898 local
+__FUNCTION__$6273 kind:data(byte[13]) addr:0x02120898 local
 _ZTS11CFieldScene kind:data(byte[14]) addr:0x021208a8 weak
-__FUNCTION__$6601 kind:data(any) addr:0x021208b8 local
+__FUNCTION__$6469 kind:data(any) addr:0x021208b8 local
 _ZTV11CFieldScene kind:data(any) addr:0x021208c8
-@7678 kind:data(byte[15]) addr:0x02120908 local
-@7695 kind:data(byte[13]) addr:0x02120918 local
-@7696 kind:data(byte[10]) addr:0x02120928 local
-@7698 kind:data(byte[11]) addr:0x02120934 local
-@7699 kind:data(byte[13]) addr:0x02120940 local
-@7700 kind:data(byte[13]) addr:0x02120950 local
-@7701 kind:data(byte[11]) addr:0x02120960 local
+@7519 kind:data(byte[15]) addr:0x02120908 local
+@7536 kind:data(byte[13]) addr:0x02120918 local
+@7537 kind:data(byte[10]) addr:0x02120928 local
+@7539 kind:data(byte[11]) addr:0x02120934 local
+@7540 kind:data(byte[13]) addr:0x02120940 local
+@7541 kind:data(byte[13]) addr:0x02120950 local
+@7542 kind:data(byte[11]) addr:0x02120960 local
 _ZTI24IFieldTouchInputListener kind:data(any) addr:0x0212096c weak
 _ZTI22CFieldTargetLineHandle kind:data(any) addr:0x02120974 weak
 _ZTS22CFieldTargetLineHandle kind:data(byte[25]) addr:0x02120980 weak
