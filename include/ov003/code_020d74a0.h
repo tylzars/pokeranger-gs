@@ -50,6 +50,7 @@ public:
     void func_ov003_020d9518();
     void func_ov003_020d9594();
     void func_ov003_020d7ff0();
+    void func_ov003_020d9744(s32 a1);
 
     /* 0008 */ UnkStruct_02016094 mUnk_08;
     /* 2390 */ s32 mUnk_2390;
@@ -63,7 +64,7 @@ public:
     /* 23b0 */ s32 mUnk_23b0;
     /* 23b4 */ s32 mUnk_23b4;
     /* 23b8 */ s32 mUnk_23b8;
-    /* 23bc */ u8 pad_23bc[0x4];
+    /* 23bc */ s32 mUnk_23bc;
     /* 23c0 */ u8 mUnk_23c0;
     /* 23c1 */ u8 pad_23c1[0x7];
     /* 23c8 */ u8 mUnk_23c8;
