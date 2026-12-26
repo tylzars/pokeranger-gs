@@ -44,6 +44,6 @@ public:
     virtual void func_v29();
     virtual void func_v30(s32 a1);
 
-    /* 3d0 */ s32 mUnk_3d0;
+    /* 3d0 */ u8 *mUnk_3d0;
     /* 3d4 */ struct Unk02035dcc_2 *mUnk_3d4;
 };

@@ -224,14 +224,8 @@ struct Unkov003_0211de30 *CCommuCaptureContext::func_v20() {
 }
 
 void CCommuCaptureContext::Term() {
-    CCommuIcon *v1;
-
-    v1 = mUnk_204;
-    if (v1 != 0) {
-        if (v1 != 0) {
-            v1->~CCommuIcon();
-            operator delete(v1);
-        }
+    if (mUnk_204 != 0) {
+        delete mUnk_204;
         mUnk_204 = 0;
     }
     CCaptureContext::Term();

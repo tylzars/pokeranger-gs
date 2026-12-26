@@ -58,15 +58,12 @@
 #include "main/code_020667e0.h"
 #include "main/code_02062d28.h"
 
-void Unkov002_020ecc38::func_ov002_020eccb0() {
-    void *v1;
-
-    v1 = mUnk_00;
-    if (v1 == 0) {
+void func_ov002_020eccb0(void **a0) {
+    if (*a0 == 0) {
         return;
     }
-    operator delete[](v1);
-    mUnk_00 = 0;
+    delete[] *a0;
+    *a0 = 0;
 }
 
 void Unkov002_020ecc38::func_ov002_020eccd4() {

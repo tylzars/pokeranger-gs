@@ -295,7 +295,7 @@ void CMenu::func_02019ba4(u32 a1) {
     if (a1 == 0) {
         return;
     }
-    mUnk_60 = (CMenuComponent **) operator new[](a1 << 2);
+    mUnk_60 = new CMenuComponent *[a1];
     for (v1 = 0; v1 < a1; v1++) {
         mUnk_60[v1] = 0;
     }
@@ -303,11 +303,8 @@ void CMenu::func_02019ba4(u32 a1) {
 }
 
 void CMenu::func_02019bec() {
-    UnkStruct_0201b0f0 *v1;
-
-    v1 = mUnk_64;
-    if (v1 != 0) {
-        delete v1;
+    if (mUnk_64 != 0) {
+        delete mUnk_64;
         mUnk_64 = 0;
     }
     mUnk_64 = new UnkStruct_0201b0f0;
@@ -315,34 +312,26 @@ void CMenu::func_02019bec() {
 
 void CMenu::func_02019c38() {
     u32 v1;
-    CMenuComponent *v2;
-    CMenuComponent **v3;
-    UnkStruct_0201b0f0 *v4;
-    Unk0201b440 *v5;
 
     if (mUnk_60) {
         for (v1 = 0; v1 < mUnk_5c; v1++) {
-            v2 = mUnk_60[v1];
-            if (v2) {
-                delete v2;
+            if (mUnk_60[v1] != 0) {
+                delete mUnk_60[v1];
                 mUnk_60[v1] = 0;
             }
         }
-        v3 = mUnk_60;
-        if (v3) {
-            operator delete[](v3);
+        if (mUnk_60 != 0) {
+            delete[] mUnk_60;
             mUnk_60 = 0;
         }
     }
     mUnk_5c = 0;
-    v4 = mUnk_64;
-    if (v4 != 0) {
-        delete v4;
+    if (mUnk_64 != 0) {
+        delete mUnk_64;
         mUnk_64 = 0;
     }
-    v5 = mUnk_68;
-    if (v5 != 0) {
-        delete[] v5;
+    if (mUnk_68 != 0) {
+        delete[] mUnk_68;
         mUnk_68 = 0;
     }
     MIi_CpuClearFast(0, mUnk_3c, 0x20);

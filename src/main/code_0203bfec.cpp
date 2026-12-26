@@ -84,32 +84,23 @@ void CEnvEffectRoar::func_v7(struct Unk02033348B *a1) {
 }
 
 void CEnvEffectRoar::func_v9() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-
     CEnvEffectBase::func_v9();
-    v1 = (s32) mUnk_198;
-    if (v1 != 0) {
-        operator delete((void *) v1);
+    if (mUnk_198 != 0) {
+        delete mUnk_198;
         mUnk_198 = 0;
     }
-    v2 = (s32) mUnk_19c;
-    if (v2 != 0) {
-        operator delete((void *) v2);
+    if (mUnk_19c != 0) {
+        delete mUnk_19c;
         mUnk_19c = 0;
     }
-    v3 = mUnk_3c8.mUnk_00;
-    if (v3 != 0) {
-        operator delete((void *) v3);
+    if (mUnk_3c8.mUnk_00 != 0) {
+        delete (struct Unk0203c61c *) mUnk_3c8.mUnk_00;
         mUnk_3c8.mUnk_00 = 0;
     }
-    v4 = mUnk_3c8.mUnk_04;
-    if (v4 == 0) {
+    if (mUnk_3c8.mUnk_04 == 0) {
         return;
     }
-    operator delete((void *) v4);
+    delete (struct Unk0203c61c *) mUnk_3c8.mUnk_04;
     mUnk_3c8.mUnk_04 = 0;
 }
 

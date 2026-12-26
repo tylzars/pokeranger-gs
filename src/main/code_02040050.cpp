@@ -77,18 +77,16 @@ s32 CMapPlacementDataLayerRunawayPoint::func_020400f8(s32 a1) {
 }
 
 s32 CMapPlacementDataLayerRunawayPoint::func_v3(u8 *a1) {
-    struct Unk020401acB *v1;
     s32 v2;
 
     if (CMapPlacementDataLayerObject::func_v3(a1) == 0) {
         return 0;
     }
-    v1 = mUnk_0c;
-    if (v1) {
-        operator delete(v1);
+    if (mUnk_0c != 0) {
+        delete mUnk_0c;
         mUnk_0c = 0;
     }
-    mUnk_0c = (struct Unk020401acB *) operator new[](mUnk_04 * sizeof(struct Unk020401acB));
+    mUnk_0c = new struct Unk020401acB[mUnk_04];
     for (v2 = 0; v2 < mUnk_04; v2++) {
         func_02040360(v2);
     }
@@ -134,11 +132,8 @@ s32 CMapPlacementDataLayerRunawayPoint::func_020401ac(s32 a1) {
 CMapPlacementDataLayerRunawayPoint::CMapPlacementDataLayerRunawayPoint() : mUnk_0c(0) {}
 
 CMapPlacementDataLayerRunawayPoint::~CMapPlacementDataLayerRunawayPoint() {
-    struct Unk020401acB *v1;
-
-    v1 = mUnk_0c;
-    if (v1 != 0) {
-        operator delete(v1);
+    if (mUnk_0c != 0) {
+        delete mUnk_0c;
         mUnk_0c = 0;
     }
 }

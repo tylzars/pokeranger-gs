@@ -141,20 +141,6 @@ void CCommuFieldUpperNormal::func_v11() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
 }
 
-static inline void func_0204c5f8_inline(UnkStruct_0204e5d0 *a) {
-    if (a) {
-        a->~UnkStruct_0204e5d0();
-        operator delete(a);
-    }
-}
-
-static inline void func_0204c5f8_inline2(UnkStruct_0200ab40 *a) {
-    if (a) {
-        a->~UnkStruct_0200ab40();
-        operator delete(a);
-    }
-}
-
 static inline BOOL func_0204c5f8_inline3(UnkStruct_0200ab40 *a) {
     return a->mUnk_1c.mUnk_14 == 5;
 }
@@ -177,7 +163,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
                 mUnk_29c = new UnkStruct_02016094();
             }
             if (mUnk_16c) {
-                func_0204c5f8_inline(mUnk_16c);
+                delete mUnk_16c;
                 mUnk_16c = 0;
             }
             mUnk_16c = new UnkStruct_0204e5d0;
@@ -232,7 +218,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
             MIi_CpuCopy16((void *) func_0200d3f4(&mUnk_180->mUnk_1c), mUnk_184, 0x100);
             func_0200abec((s32) mUnk_180);
             if (mUnk_180) {
-                func_0204c5f8_inline2(mUnk_180);
+                delete mUnk_180;
                 mUnk_180 = 0;
             }
             s32 a = data_020aa0c8.mUnk_1c;
@@ -332,8 +318,6 @@ CFieldPlayer *CFieldContext::func_v11(s32 a1) {
 }
 
 void CCommuFieldUpperNormal::func_v6() {
-    s32 v3;
-
     data_020aa770.func_020091b0(0x1000112);
     if (mUnk_2f8) {
         mUnk_2f8->func_v4();
@@ -342,12 +326,8 @@ void CCommuFieldUpperNormal::func_v6() {
         delete mUnk_2f8;
         mUnk_2f8 = 0;
     }
-    v3 = (s32) mUnk_16c;
-    if (v3 != 0) {
-        if (v3 != 0) {
-            ((UnkStruct_0204e5d0 *) v3)->~UnkStruct_0204e5d0();
-            operator delete((void *) v3);
-        }
+    if (mUnk_16c != 0) {
+        delete mUnk_16c;
         mUnk_16c = 0;
     }
     mUnk_304 = 0;

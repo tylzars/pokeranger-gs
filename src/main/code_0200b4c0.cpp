@@ -450,13 +450,10 @@ Unk020ab014::Unk020ab014() {
 }
 
 Unk020ab014::~Unk020ab014() {
-    void *v1;
-
     func_0200c6a4(&mUnk_0c);
     mUnk_08 = 0;
-    v1 = mUnk_04;
-    if (v1 != 0) {
-        operator delete[](v1);
+    if (mUnk_04 != 0) {
+        delete[] mUnk_04;
         mUnk_04 = 0;
     }
     mUnk_00 = 0;
@@ -468,12 +465,9 @@ void Unk020ab014::func_0200bf90(s32 a1) {
 }
 
 void func_0200bfb4(struct Unk020ab014 *a0) {
-    void *v1;
-
     a0->mUnk_08 = 0;
-    v1 = a0->mUnk_04;
-    if (v1 != 0) {
-        operator delete[](v1);
+    if (a0->mUnk_04 != 0) {
+        delete[] a0->mUnk_04;
         a0->mUnk_04 = 0;
     }
     a0->mUnk_00 = 0;

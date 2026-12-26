@@ -53,6 +53,6 @@ public:
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ u8 pad_2c[0x4];
-    /* 30 */ void *mUnk_30;
-    /* 34 */ void *mUnk_34;
+    /* 30 */ s32 *mUnk_30;
+    /* 34 */ s32 *mUnk_34;
 };

@@ -78,20 +78,13 @@
 #include "unk_virtuals.h"
 #include "ov002/code_020f99b4.h"
 
-static inline void func_ov002_0210cd90_inline(CCommuIcon *a) {
-    if (a) {
-        a->~CCommuIcon();
-        operator delete(a);
-    }
-}
-
 CCommuContext::~CCommuContext() {
     if (mUnk_5698) {
         delete mUnk_5698;
         mUnk_5698 = 0;
     }
     if (mUnk_569c) {
-        func_ov002_0210cd90_inline(mUnk_569c);
+        delete mUnk_569c;
         mUnk_569c = 0;
     }
 }

@@ -39,7 +39,6 @@ void CFieldUpperMap::func_v5(s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v3;
     s32 v4;
     s32 v5;
-    void *v6;
 
     mUnk_a8 = a3;
     mUnk_ac = a4;
@@ -55,12 +54,11 @@ void CFieldUpperMap::func_v5(s32 a1, s32 a2, s32 a3, s32 a4) {
     v5 = v4 / 8;
     mUnk_c4 = v5;
     mUnk_c8 = mUnk_c0 * v5;
-    v6 = mUnk_9c;
-    if (v6 != 0) {
-        operator delete(v6);
+    if (mUnk_9c != 0) {
+        delete mUnk_9c;
         mUnk_9c = 0;
     }
-    mUnk_9c = (u16 *) operator new[](mUnk_c8 << 1);
+    mUnk_9c = new u16[mUnk_c8];
 }
 
 static inline s32 isDone02040ff8(s32 x) {
@@ -121,14 +119,11 @@ s32 CFieldUpperMap::func_v9() {
 }
 
 void CFieldUpperMap::func_v4() {
-    void *v1;
-
     mUnk_04.func_0200a8f0();
-    v1 = mUnk_9c;
-    if (v1 == 0) {
+    if (mUnk_9c == 0) {
         return;
     }
-    operator delete(v1);
+    delete mUnk_9c;
     mUnk_9c = 0;
 }
 

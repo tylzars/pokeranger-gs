@@ -189,14 +189,11 @@ void CEnvEffectLenzFlare::func_v7(struct Unk02033348B *a1) {
 }
 
 void CEnvEffectLenzFlare::func_v9() {
-    void *v1;
-
     CEnvEffectBase::func_v9();
-    v1 = mUnk_4c8;
-    if (v1 == 0) {
+    if (mUnk_4c8 == 0) {
         return;
     }
-    operator delete(v1);
+    delete mUnk_4c8;
     mUnk_4c8 = 0;
 }
 

@@ -202,12 +202,9 @@ void CEnvEffectEncounter::func_v7(struct Unk02033348B *a1) {
 }
 
 void CEnvEffectEncounter::func_v9() {
-    void *v1;
-
     CEnvEffectBase::func_v9();
-    v1 = mUnk_104;
-    if (v1 != 0) {
-        operator delete(v1);
+    if (mUnk_104 != 0) {
+        delete mUnk_104;
         mUnk_104 = 0;
     }
     mUnk_70 = 0;

@@ -72,8 +72,6 @@ void CEnvEffectSnow::func_v6() {
 void CEnvEffectSnow::func_v7(struct Unk02033348B *a1) {
     struct Unk0202bfd0B *p1 = (struct Unk0202bfd0B *) a1;
     s32 v1 __attribute__((aligned(4)));
-    s32 *v2;
-    struct Unk0203489cZ **v3;
     s32 v4;
 
     mUnk_100 = p1->mUnk_28;
@@ -111,30 +109,21 @@ void CEnvEffectSnow::func_v7(struct Unk02033348B *a1) {
 }
 
 void CEnvEffectSnow::func_v9() {
-    void *v1;
-    void *v2;
-    void *v3;
-    void *v4;
-
     CEnvEffectBase::func_v9();
-    v1 = mUnk_198;
-    if (v1 != 0) {
-        operator delete(v1);
+    if (mUnk_198 != 0) {
+        delete mUnk_198;
         mUnk_198 = 0;
     }
-    v2 = mUnk_19c;
-    if (v2 != 0) {
-        operator delete(v2);
+    if (mUnk_19c != 0) {
+        delete mUnk_19c;
         mUnk_19c = 0;
     }
-    v3 = mUnk_3d0;
-    if (v3 != 0) {
-        operator delete(v3);
+    if (mUnk_3d0 != 0) {
+        delete mUnk_3d0;
         mUnk_3d0 = 0;
     }
-    v4 = mUnk_3d4;
-    if (v4 != 0) {
-        operator delete(v4);
+    if (mUnk_3d4 != 0) {
+        delete mUnk_3d4;
         mUnk_3d4 = 0;
     }
     mUnk_70 = 0;

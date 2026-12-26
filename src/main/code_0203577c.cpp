@@ -57,7 +57,7 @@ void CEnvEffectVolcano::func_v6() {
     mUnk_174 = 0x20;
     mUnk_3c8.mUnk_04 = 0x20;
     mUnk_58 = mUnk_174;
-    mUnk_3d0 = (int) (func_020010ec(mUnk_174 * 0xc, 4));
+    mUnk_3d0 = (u8 *) func_020010ec(mUnk_174 * 0xc, 4);
     mUnk_3d4 = (struct Unk02035dcc_2 *) func_020010ec(mUnk_174 * 0x3c, 4);
 }
 
@@ -94,30 +94,21 @@ void CEnvEffectVolcano::func_v7(struct Unk02033348B *a1) {
 }
 
 void CEnvEffectVolcano::func_v9() {
-    void *v1;
-    void *v2;
-    s32 v3;
-    void *v4;
-
     CEnvEffectBase::func_v9();
-    v1 = mUnk_198;
-    if (v1 != 0) {
-        operator delete(v1);
+    if (mUnk_198 != 0) {
+        delete mUnk_198;
         mUnk_198 = 0;
     }
-    v2 = mUnk_19c;
-    if (v2 != 0) {
-        operator delete(v2);
+    if (mUnk_19c != 0) {
+        delete mUnk_19c;
         mUnk_19c = 0;
     }
-    v3 = mUnk_3d0;
-    if (v3 != 0) {
-        operator delete((void *) v3);
+    if (mUnk_3d0 != 0) {
+        delete mUnk_3d0;
         mUnk_3d0 = 0;
     }
-    v4 = mUnk_3d4;
-    if (v4 != 0) {
-        operator delete(v4);
+    if (mUnk_3d4 != 0) {
+        delete mUnk_3d4;
         mUnk_3d4 = 0;
     }
     mUnk_70 = 0;
@@ -247,7 +238,6 @@ void CEnvEffectVolcano::func_v20() {
 void CEnvEffectVolcano::func_v27(s32 a1) {
     struct Unk02035dcc_2 *v1;
     s32 v2;
-    u32 v3;
     s32 v4;
     u32 v5;
     s32 v6;
@@ -307,9 +297,6 @@ void CEnvEffectVolcano::func_v27(s32 a1) {
 }
 
 void func_02035dcc(CEnvEffectVolcano *a0, struct Unk02035dcc_2 *a1, s32 a2) {
-    u32 v1;
-    u32 v2;
-
     if (a2 == 1) {
         a1->mUnk_00 = 0;
         a1->mUnk_04 = 0x258;

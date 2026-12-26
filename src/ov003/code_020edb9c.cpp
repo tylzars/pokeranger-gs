@@ -122,12 +122,10 @@ void CCapturePokemon::func_v26() {
 }
 
 void CCapturePokemon::func_v27() {
-    void *v1;
     Unkov003_020f8084 *v2;
 
-    v1 = mUnk_71c;
-    if (v1 != 0) {
-        operator delete(v1);
+    if (mUnk_71c != 0) {
+        delete mUnk_71c;
         mUnk_71c = 0;
     }
     mUnk_28c.func_ov003_020f7ae0();
@@ -1668,11 +1666,8 @@ void func_ov003_020f14dc(s32 a0, CCaptureActorDataManage *a1) {
 }
 
 void CCapturePokemon::func_ov003_020f158c(CCapturePokemonState *a1) {
-    void *v1;
-
-    v1 = mUnk_71c;
-    if (v1 != 0) {
-        operator delete(v1);
+    if (mUnk_71c != 0) {
+        delete mUnk_71c;
         mUnk_71c = 0;
     }
     mUnk_71c = a1;

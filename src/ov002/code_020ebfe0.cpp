@@ -253,16 +253,13 @@ Unkov002_020ec7a8::Unkov002_020ec7a8() {
 Unkov002_020ec7a8::~Unkov002_020ec7a8() {}
 
 void Unkov002_020ec7a8::func_ov002_020ec7d0(s32 a1) {
-    void *v1;
-
-    v1 = mUnk_00;
-    if (v1 != 0) {
-        operator delete[](v1);
+    if (mUnk_00 != 0) {
+        delete[] mUnk_00;
         mUnk_00 = 0;
     }
     mUnk_04 = a1;
     if (a1 != 0) {
-        mUnk_00 = (CFieldTouchable **) operator new[](a1 << 2);
+        mUnk_00 = new CFieldTouchable *[a1];
         mUnk_08 = 0;
         mUnk_0c = a1 - 1;
     }
@@ -273,13 +270,10 @@ void Unkov002_020ec7a8::func_ov002_020ec7d0(s32 a1) {
 }
 
 void Unkov002_020ec7a8::func_ov002_020ec834() {
-    void *v1;
-
-    v1 = mUnk_00;
-    if (v1 == 0) {
+    if (mUnk_00 == 0) {
         return;
     }
-    operator delete[](v1);
+    delete[] mUnk_00;
     mUnk_00 = 0;
 }
 

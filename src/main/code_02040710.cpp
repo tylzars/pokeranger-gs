@@ -36,7 +36,7 @@ s32 CMapPlacementDataLayerWallAttribute::func_v3(u8 *a1) {
     a0->mUnk_08 = sp8;
     a0->mUnk_0c = sp4;
     a0->mUnk_10 = sp10;
-    a0->mUnk_14 = (u16 *) operator new[](spc << 1);
+    a0->mUnk_14 = new u16[spc];
     v2 = 0;
     if (spc > 0) {
         do {
@@ -54,11 +54,8 @@ s32 CMapPlacementDataLayerWallAttribute::func_v3(u8 *a1) {
 }
 
 void CMapPlacementDataLayerWallAttribute::func_v4() {
-    void *v1;
-
-    v1 = mUnk_14;
-    if (v1 != 0) {
-        operator delete[](v1);
+    if (mUnk_14 != 0) {
+        delete[] mUnk_14;
         mUnk_14 = 0;
     }
     mUnk_04 = 0;

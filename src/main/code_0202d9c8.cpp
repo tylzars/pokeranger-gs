@@ -205,13 +205,10 @@ s32 func_02029298(...);
 s32 func_0202da6c(...);
 
 void CEnvEffectStormSmoke::func_v9() {
-    struct Unk0202dbbc *v1;
-
     CEnvEffectBase::func_v18(0, -1);
     CEnvEffectBase::func_v9();
-    v1 = mUnk_114;
-    if (v1 != 0) {
-        operator delete(v1);
+    if (mUnk_114 != 0) {
+        delete mUnk_114;
         mUnk_114 = 0;
     }
     mUnk_70 = 0;

@@ -67,11 +67,8 @@ void CCaptureIntrusionState::Init(CCaptureContext *a1) {
 }
 
 void CCaptureIntrusionState::func_v4(Unkov003_020f953cY *a1) {
-    void *v1;
-
-    v1 = mUnk_1c;
-    if (v1 != 0) {
-        operator delete(v1);
+    if (mUnk_1c != 0) {
+        delete mUnk_1c;
         mUnk_1c = 0;
     }
     mUnk_20 = 0;

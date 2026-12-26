@@ -195,10 +195,7 @@ s32 CFieldUpperNormal::func_v5() {
             mUnk_08.func_0201620c(1, 0);
             CMenu *p = mUnk_23fc;
             if (p != 0) {
-                if (p != 0) {
-                    p->CMenu::~CMenu();
-                    operator delete(p);
-                }
+                delete p;
                 mUnk_23fc = 0;
             }
             func_v15();
@@ -270,15 +267,13 @@ s32 CFieldUpperNormal::func_v13() {
 
 void CFieldUpperNormal::func_v6() {
     CFieldUpperMap *v1;
-    CFieldUpperMap *v2;
 
     v1 = mUnk_23e8;
     if (v1) {
         v1->func_v4();
     }
-    v2 = mUnk_23e8;
-    if (v2) {
-        delete v2;
+    if (mUnk_23e8 != 0) {
+        delete mUnk_23e8;
         mUnk_23e8 = 0;
     }
     mUnk_23f4 = 0;

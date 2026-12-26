@@ -96,30 +96,21 @@ void CEnvEffectRain::func_v7(struct Unk02033348B *a1) {
 }
 
 void CEnvEffectRain::func_v9() {
-    void *v1;
-    void *v2;
-    void *v3;
-    void *v4;
-
     CEnvEffectBase::func_v9();
-    v1 = mUnk_198;
-    if (v1 != 0) {
-        operator delete(v1);
+    if (mUnk_198 != 0) {
+        delete mUnk_198;
         mUnk_198 = 0;
     }
-    v2 = mUnk_19c;
-    if (v2 != 0) {
-        operator delete(v2);
+    if (mUnk_19c != 0) {
+        delete mUnk_19c;
         mUnk_19c = 0;
     }
-    v3 = mUnk_3dc;
-    if (v3 != 0) {
-        operator delete(v3);
+    if (mUnk_3dc != 0) {
+        delete mUnk_3dc;
         mUnk_3dc = 0;
     }
-    v4 = mUnk_3e4;
-    if (v4 != 0) {
-        operator delete(v4);
+    if (mUnk_3e4 != 0) {
+        delete mUnk_3e4;
         mUnk_3e4 = 0;
     }
     mUnk_70 = 0;

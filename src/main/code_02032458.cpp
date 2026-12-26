@@ -125,18 +125,13 @@ void CEnvEffectGimickStorm::func_v7(struct Unk02033348B *a1) {
 }
 
 void CEnvEffectGimickStorm::func_v9() {
-    void *v1;
-    void *v2;
-
     CEnvEffectBase::func_v9();
-    v1 = mUnk_198;
-    if (v1 != 0) {
-        operator delete(v1);
+    if (mUnk_198 != 0) {
+        delete mUnk_198;
         mUnk_198 = 0;
     }
-    v2 = mUnk_19c;
-    if (v2 != 0) {
-        operator delete(v2);
+    if (mUnk_19c != 0) {
+        delete mUnk_19c;
         mUnk_19c = 0;
     }
     mUnk_70 = 0;
@@ -529,20 +524,15 @@ void CEnvEffMassPrimBase::func_02033214() {
 }
 
 void CEnvEffMassPrimBase::func_v9() {
-    void *v1;
-    void *v2;
-
     CEnvEffectBase::func_v9();
-    v1 = mUnk_198;
-    if (v1 != 0) {
-        operator delete(v1);
+    if (mUnk_198 != 0) {
+        delete mUnk_198;
         mUnk_198 = 0;
     }
-    v2 = mUnk_19c;
-    if (v2 == 0) {
+    if (mUnk_19c == 0) {
         return;
     }
-    operator delete(v2);
+    delete mUnk_19c;
     mUnk_19c = 0;
 }
 

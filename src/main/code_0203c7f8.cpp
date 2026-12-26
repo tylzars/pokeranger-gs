@@ -166,35 +166,24 @@ void CEnvEffectMorpthPrimTri::func_v7(struct Unk02033348B *a1) {
 }
 
 void CEnvEffectMorpthPrimTri::func_v9() {
-    void *v1;
-    void *v2;
-    void *v3;
-    void *v4;
-    void *v5;
-
-    v1 = mUnk_154.mUnk_58;
-    if (v1 != 0) {
-        operator delete(v1);
+    if (mUnk_154.mUnk_58 != 0) {
+        delete mUnk_154.mUnk_58;
         mUnk_154.mUnk_58 = 0;
     }
-    v2 = mUnk_154.mUnk_5c;
-    if (v2 != 0) {
-        operator delete(v2);
+    if (mUnk_154.mUnk_5c != 0) {
+        delete mUnk_154.mUnk_5c;
         mUnk_154.mUnk_5c = 0;
     }
-    v3 = mUnk_154.mUnk_4c;
-    if (v3 != 0) {
-        operator delete(v3);
+    if (mUnk_154.mUnk_4c != 0) {
+        delete mUnk_154.mUnk_4c;
         mUnk_154.mUnk_4c = 0;
     }
-    v4 = mUnk_154.mUnk_48;
-    if (v4 != 0) {
-        operator delete(v4);
+    if (mUnk_154.mUnk_48 != 0) {
+        delete mUnk_154.mUnk_48;
         mUnk_154.mUnk_48 = 0;
     }
-    v5 = mUnk_154.mUnk_50;
-    if (v5 != 0) {
-        operator delete(v5);
+    if (mUnk_154.mUnk_50 != 0) {
+        delete mUnk_154.mUnk_50;
         mUnk_154.mUnk_50 = 0;
     }
     CEnvEffectPrimTri::func_v9();
@@ -206,7 +195,6 @@ void CEnvEffectMorpthPrimTri::func_v8(u32 a1) {
     u16 v1;
     s32 v2;
     s32 *v3;
-    s32 v4;
     s32 v5;
     s32 v6;
 

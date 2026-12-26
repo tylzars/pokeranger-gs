@@ -53,11 +53,8 @@
 CDLChainProcessor data_020ab450;
 
 CDLChainProcessor::~CDLChainProcessor() {
-    void *v1;
-
-    v1 = mUnk_08;
-    if (v1 != 0) {
-        operator delete[](v1);
+    if (mUnk_08 != 0) {
+        delete[] mUnk_08;
         mUnk_08 = 0;
     }
 }

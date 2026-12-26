@@ -218,13 +218,10 @@ void CEnvEffectStorm::func_v7(struct Unk02033348B *a1) {
 }
 
 void CEnvEffectStorm::func_v9() {
-    struct Unk0202ac50D *v1;
-
     CEnvEffectBase::func_v18(0, -1);
     CEnvEffectBase::func_v9();
-    v1 = mUnk_110;
-    if (v1 != 0) {
-        operator delete(v1);
+    if (mUnk_110 != 0) {
+        delete mUnk_110;
         mUnk_110 = 0;
     }
     mUnk_70 = 0;
