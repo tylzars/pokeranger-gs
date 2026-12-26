@@ -65,15 +65,15 @@ void CEnvEffMassEmitter::func_v6() {
 }
 
 void CEnvEffMassEmitter::func_02036c80() {
-    s32 v2;
-    s32 v3;
+    struct Unk02037244X *v2;
+    struct Unk020398bcC *v3;
 
     for (s32 v1 = 0; v1 < 4; v1++) {
-        v2 = (int) (func_020010ec(mUnk_3dc[v1] * 0xa4, 4));
-        mUnk_41c = (struct Unk02037244X *) v2;
-        (&mUnk_438)[v1] = (struct Unk02037244X *) v2;
-        v3 = (int) (func_020010ec(mUnk_3dc[v1] << 7, 4));
-        mUnk_418 = (struct Unk020398bcC *) v3;
+        v2 = (struct Unk02037244X *) func_020010ec(mUnk_3dc[v1] * 0xa4, 4);
+        mUnk_41c = v2;
+        (&mUnk_438)[v1] = v2;
+        v3 = (struct Unk020398bcC *) func_020010ec(mUnk_3dc[v1] << 7, 4);
+        mUnk_418 = v3;
         (&mUnk_428)[v1] = mUnk_418;
     }
     mUnk_418 = mUnk_428;
@@ -183,50 +183,24 @@ const struct Unk0209bdb8 data_0209c1c0 = {2, {0, 0}, 0x1000, -64, 0};
 const struct Unk0209bdd8 data_0209c210 = {0x1000, 0x1000, 5, 0x66, 0x1800, 0, 0x3000, 0, 0, 0};
 const struct Unk0209bdd8 data_0209c238 = {0x1000, 0x1000, 5, 0x33, 0x1400, 0, 0x1400, 0, 0, 0};
 
-struct A6ee8 {
-    u8 pad_00[0x80];
-};
-struct B6ee8 {
-    u8 pad_00[8];
-    s32 mUnk_08;
-    s32 mUnk_0c;
-    s32 mUnk_10;
-    s32 mUnk_14;
-    u8 pad_18[0x20];
-    s32 mUnk_38;
-    s32 mUnk_3c;
-    u8 pad_40[8];
-    u8 mUnk_48[0x1c];
-    s32 mUnk_64;
-    s32 mUnk_68;
-    u8 pad_6c[0x38];
-};
-struct V6ee8 {
-    s32 x;
-    s32 y;
-};
-struct C6ee8 {
-    u8 pad_00[0x41];
-    u8 mUnk_41;
-};
-typedef void (CEnvEffMassEmitter::*Pmf6ee8)(A6ee8 *, B6ee8 *);
+typedef void (CEnvEffMassEmitter::*Pmf6ee8)(Unk020398bcC *, Unk02037244X *);
 void CEnvEffMassEmitter::func_v29() {
     s32 v18;
-    B6ee8 *p = (B6ee8 *) mUnk_438;
-    mUnk_41c = (struct Unk02037244X *) p;
-    u8 *q = (u8 *) mUnk_428;
-    mUnk_418 = (struct Unk020398bcC *) q;
+    struct Unk02037244X *p = mUnk_438;
+    mUnk_41c = p;
+    struct Unk020398bcC *q = mUnk_428;
+    mUnk_418 = q;
     for (s32 i = 0; i < mUnk_3ec; i++) {
-        (this->*((Pmf6ee8 *) data_020a4238)[((C6ee8 *) q)->mUnk_41])(&((A6ee8 *) mUnk_418)[i],
-                                                                     &((B6ee8 *) mUnk_41c)[i]);
-        q += 0x80;
-        p->mUnk_10 = -(MUL_FIXED12_ROUNDED(mUnk_254[0], p->mUnk_64) >> 12);
-        p->mUnk_14 = -(MUL_FIXED12_ROUNDED(mUnk_268[0], p->mUnk_68) >> 12);
-        V6ee8 v = *(V6ee8 *) &p->mUnk_38;
+        (this->*((Pmf6ee8 *) data_020a4238)[q->mUnk_41])(&mUnk_418[i],
+                                                                     &mUnk_41c[i]);
+        q++;
+        p->mUnk_10 = -(MUL_FIXED12_ROUNDED(mUnk_254[0], p->mUnk_58.mUnk_00.mUnk_0c) >> 12);
+        p->mUnk_14 = -(MUL_FIXED12_ROUNDED(mUnk_268[0], p->mUnk_58.mUnk_00.mUnk_10) >> 12);
+        Unk020fa76c v = p->mUnk_38;
         p->mUnk_08 = v.x >> 12;
         p->mUnk_0c = v.y >> 12;
         if (mUnk_f4 % mUnk_3d9 == 0) {
-            ((struct Unk02030fe4 *) p->mUnk_48)->func_02031148();
+            p->mUnk_48.func_02031148();
         }
         p++;
     }
@@ -257,28 +231,28 @@ static inline void func_02037054_inline3(s32 x, s32 y, s32 z) {
 static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
     CEnvEffMassEmitter *draw = self;
     s32 i;
-    u8 *particle = (u8 *) (&self->mUnk_438)[group];
+    struct Unk02037244X *particle = (&self->mUnk_438)[group];
 
-    self->mUnk_41c = (struct Unk02037244X *) particle;
-    for (i = 0; i < (&self->mUnk_3ec)[group]; particle += 0xa4, i++) {
+    self->mUnk_41c = particle;
+    for (i = 0; i < (&self->mUnk_3ec)[group]; particle++, i++) {
         reg_G3_MTX_PUSH = 0;
-        u32 life = *(u16 *) particle;
+        u32 life = particle->mUnk_00;
         if (life != 0) {
             u32 limit = self->mUnk_9e;
             if (limit < life) {
-                draw->mUnk_27c[*(u16 *) (particle + 6)].mUnk_18 = limit;
+                draw->mUnk_27c[particle->mUnk_06].mUnk_18 = limit;
             } else {
-                draw->mUnk_27c[*(u16 *) (particle + 6)].mUnk_18 = life;
+                draw->mUnk_27c[particle->mUnk_06].mUnk_18 = life;
             }
-            self->func_020292c4(&draw->mUnk_27c[*(u16 *) (particle + 6)]);
+            self->func_020292c4(&draw->mUnk_27c[particle->mUnk_06]);
             MI_SendGXCommand(3, (const void *) self->mUnk_1c, self->mUnk_24);
-            draw->mUnk_330[group].mUnk_0a = *(u16 *) (particle + 0x50);
-            draw->mUnk_330[group].mUnk_08 = *(u16 *) (particle + 0x52);
+            draw->mUnk_330[group].mUnk_0a = particle->mUnk_48.mUnk_08;
+            draw->mUnk_330[group].mUnk_08 = particle->mUnk_48.mUnk_0a;
             self->func_02029424(&draw->mUnk_330[group], 0);
-            func_02037054_inline2(*(s32 *) (particle + 8), *(s32 *) (particle + 0xc), 0);
-            G3_RotZ(*(s32 *) (particle + 0x30), *(s32 *) (particle + 0x34));
-            func_02037054_inline2(*(s32 *) (particle + 0x10), *(s32 *) (particle + 0x14), 0);
-            func_02037054_inline3(*(s32 *) (particle + 0x64), *(s32 *) (particle + 0x68), 0x1000);
+            func_02037054_inline2(particle->mUnk_08, particle->mUnk_0c, 0);
+            G3_RotZ(particle->mUnk_30, particle->mUnk_34);
+            func_02037054_inline2(particle->mUnk_10, particle->mUnk_14, 0);
+            func_02037054_inline3(particle->mUnk_58.mUnk_00.mUnk_0c, particle->mUnk_58.mUnk_00.mUnk_10, 0x1000);
             MI_SendGXCommand(3, (const void *) self->mUnk_28[group], self->mUnk_3c[group]);
         }
         G3_PopMtx(1);
@@ -592,8 +566,8 @@ void CEnvEffMassEmitter::func_v27(s32 a1) {
         Unk020fa76c p;
         p.x = v5->mUnk_00 + v5->mUnk_10;
         p.y = v5->mUnk_04 + v5->mUnk_14;
-        *(Unk020fa76c *) &v3->mUnk_38 = p;
-        func_020379e0_inline(v3, *(Unk020fa76c *) &v3->mUnk_38);
+        v3->mUnk_38 = p;
+        func_020379e0_inline(v3, v3->mUnk_38);
         mUnk_104[0]->func_02030fe4(&v3->mUnk_48);
         func_02031054(&v3->mUnk_48, 0x10);
         mUnk_114[0]->func_020305c4(&v3->mUnk_58);

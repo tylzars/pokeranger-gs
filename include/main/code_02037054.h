@@ -24,11 +24,12 @@ struct Unk02037244X {
     /* 06 */ u16 mUnk_06;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x20];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ u8 pad_18[0x18];
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+    /* 38 */ struct Unk020fa76c mUnk_38;
     /* 40 */ u8 pad_40[0x8];
     /* 48 */ struct Unk02030fe4 mUnk_48;
     /* 58 */ struct Unk020305c4B mUnk_58;
