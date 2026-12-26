@@ -65,3 +65,5 @@ void func_0206f520(s32 a0, s32 a1) {
     func_0206f624(a1);
     func_0206fe40(&data_020c57e0, a0);
 }
+
+Unk0206fe40 data_020c57e0;

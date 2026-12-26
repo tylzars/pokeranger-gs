@@ -264,3 +264,5 @@ u8 *func_ov004_022a4274(struct Unkov004_022a4274 *a0, s32 a1, s32 *a2) {
     a0->mUnk_10c = 6;
     return a0->mUnk_10d;
 }
+
+CPSSoc data_ov004_022f2d5c;

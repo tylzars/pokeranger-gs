@@ -14,7 +14,6 @@ FSResult FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len);
 void FS_SetArchiveProc(FSArchive *archive, FS_ARCHIVE_PROC_FUNC proc, u32 flags);
 FSResult func_0207d8a0(FSFile *file, FSCommandType command);
 char gRomArchiveLabel[] = "rom";
-extern FSRomWork data_020c84fc;
 
 // Registers the "rom" archive and loads its tables as the card header describes them.
 void FSi_InitRom(u32 dmaNo) {
@@ -23,20 +22,20 @@ void FSi_InitRom(u32 dmaNo) {
     u32 fnt, fat;
     data_020c84fc.dma = dmaNo;
     data_020c84fc.lock_id = OS_GetLockID();
-    data_020c84fc.mUnk_08 = 0;
-    data_020c84fc.mUnk_0c = 0;
-    data_020c84fc.mUnk_10 = 0;
-    data_020c84fc.mUnk_14 = 0;
+    data_020c84fc.mFat.mOffset = 0;
+    data_020c84fc.mFat.mLength = 0;
+    data_020c84fc.mFnt.mOffset = 0;
+    data_020c84fc.mFnt.mLength = 0;
     CARD_Init();
     FS_InitArchive(&fsi_arc_rom);
     FS_RegisterArchiveName(&fsi_arc_rom, gRomArchiveLabel, 3);
     addr = FS_MODE_ADDR;
     header = (volatile FSRomInfo *) addr;
     if (header->mode == FS_MODE_NO_TABLES) {
-        data_020c84fc.mUnk_08 = -1;
-        data_020c84fc.mUnk_0c = 0;
-        data_020c84fc.mUnk_10 = -1;
-        data_020c84fc.mUnk_14 = 0;
+        data_020c84fc.mFat.mOffset = -1;
+        data_020c84fc.mFat.mLength = 0;
+        data_020c84fc.mFnt.mOffset = -1;
+        data_020c84fc.mFnt.mLength = 0;
         FS_SetArchiveProc(&fsi_arc_rom, func_0207d8a0, -1);
         FS_LoadArchive(&fsi_arc_rom, 0, 0, 0, 0, 0, func_0207d898, func_0207d824);
     } else {

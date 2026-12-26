@@ -2261,6 +2261,7 @@ libs/CPS/src/code_022a0abc.c:
 libs/CPS/src/code_022a0ae8.c:
     .text       start:0x022a0ae8 end:0x022a120c
     .data       start:0x022b3044 end:0x022b304c
+    .bss        start:0x022f2cfc end:0x022f2d5c
 
 // provisional: file name and boundaries
 libs/CPS/src/code_022a120c.c:

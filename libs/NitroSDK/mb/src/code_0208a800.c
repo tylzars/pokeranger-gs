@@ -223,3 +223,5 @@ void func_0208a800(WirelessMessage *a0) {
             break;
     }
 }
+
+ScanParam data_020cf520;

@@ -59,3 +59,5 @@ u32 PM_ForceToPowerOff(void) {
         OS_Halt();
     }
 }
+
+s32 (*data_020a9b1c[1])(...) = {(s32(*)(...)) func_0207f928};

@@ -10,14 +10,14 @@
 #pragma opt_propagation off
 const u8 data_ov000_020d1b2c[8] = {0xff, 0xf6, 0x40, 0xff, 0xff, 0xce, 0, 0};
 
-// non-matching: regs, order: 26 words differ
+// non-matching: regs, order
 s32 func_ov000_020d0d90(s32 a0, s32 a1, s32 a2) {
     u32 b[4];
-    struct Unkov000_020d1b60 *p;
+    u8 *p;
     u32 base;
 
-    p = &DSProt_BSS;
-    base = (u32) p->mUnk_1600;
+    p = DSProt_BSS;
+    base = (u32) (p + 0x1600);
     a0 -= base;
     a0 += (u32) a1 >> 20;
     a2 -= base;
@@ -93,8 +93,7 @@ s32 func_ov000_020d0f4c(void) {
 }
 
 #pragma opt_propagation off
-// non-matching: size: ldr of &reg_MI_MCCMD0_B0 for the eight strb vs mov of the register page; two add of sp for b at
-// +0x68 vs one; 12 bytes larger (0x15c vs 0x150)
+// non-matching: size
 void func_ov000_020d1074(u8 *a0, u32 a1, s32 a2) {
     u8 b[8];
     s32 i;
@@ -364,7 +363,7 @@ s32 func_ov000_020d1740(u32 *a0) {
     return 0;
 }
 
-// non-matching: regs, sched: 18 words differ (first +0x34)
+// non-matching: regs, sched
 s32 func_ov000_020d1778(struct Unkov000_020d16e8 *a0, u8 *a1, u8 *a2, u32 a3) {
     u32 v1;
     u8 b0[256];
@@ -419,7 +418,7 @@ static inline void func_ov000_020d1890_inline(struct Unkov000_020d16e8 *a0, u8 *
     a2[3] = a1[3];
 }
 
-// non-matching: regs: 24 words differ (first +0x34)
+// non-matching: regs
 s32 func_ov000_020d1890(struct Unkov000_020d16e8 *a0, u8 *a1, u8 *a2, u32 a3) {
     u32 v1;
     u8 b0[256];

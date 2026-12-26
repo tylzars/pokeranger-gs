@@ -2291,6 +2291,7 @@ libs/NitroSDK/os/src/exception_capture.s:
 libs/NitroSDK/os/src/exception_context_display.c:
     complete
     .text       start:0x02078794 end:0x02078824
+    .bss        start:0x020c6810 end:0x020c6890
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/exception_callback.s:
@@ -2649,6 +2650,7 @@ libs/NitroSDK/fs/src/code_0207d760.c:
 libs/NitroSDK/fs/src/fs_rom.c:
     complete
     .text       start:0x0207d7b8 end:0x0207d824
+    .bss        start:0x020c84fc end:0x020c8514
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0207d824.c:
@@ -2791,6 +2793,7 @@ libs/NitroSDK/spi/src/code_0207f908.c:
 // provisional: file name and boundaries
 libs/NitroSDK/spi/src/code_0207f928.c:
     .text       start:0x0207f928 end:0x0207fa14
+    .bss        start:0x020c85ac end:0x020c85d8
 
 // provisional: file name and boundaries
 libs/NitroSDK/spi/src/code_0207fa14.c:
@@ -2874,7 +2877,6 @@ libs/NitroSDK/spi/src/code_020806ec.c:
 // provisional: file name and boundaries
 libs/NitroSDK/spi/src/code_02080714.c:
     .text       start:0x02080714 end:0x02080800
-    .bss        start:0x020c85c0 end:0x020c85c8
 
 // provisional: file name and boundaries
 libs/NitroSDK/rtc/src/code_02080800.c:
@@ -3375,6 +3377,7 @@ libs/NitroSDK/mb/src/code_0208a790.c:
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_0208a800.c:
     .text       start:0x0208a800 end:0x0208b02c
+    .bss        start:0x020cf520 end:0x020cf540
 
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_0208b02c.c:

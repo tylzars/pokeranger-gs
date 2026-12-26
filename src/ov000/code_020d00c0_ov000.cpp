@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ov000/code_020d0bcc.h"
 
 extern u8 func_ov000_020d0af8[];
 extern u8 func_ov000_020d1500[];
@@ -331,3 +332,5 @@ s32 func_ov000_020d0964(void) {
     }
     return p[0x160f] != 0x12 ? 0xb5b1 : 0xbd3b;
 }
+
+u8 DSProt_BSS[0x20] __attribute__((aligned(32)));

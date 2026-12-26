@@ -2,7 +2,6 @@
 
 void CARD_LockRom(u16 lockId);
 void CARD_UnlockRom(u16 lockId);
-extern FSRomWork data_020c84fc;
 
 // ROM archive callback: locks and unlocks the card.
 FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command) {

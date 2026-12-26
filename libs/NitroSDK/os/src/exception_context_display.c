@@ -42,3 +42,5 @@ asm void OSi_SetExContext(u32 exinfo) {
     msr cpsr_fsxc, r0
     bx lr
 }
+
+u8 OSi_ExContext[0x80];

@@ -5867,6 +5867,7 @@ data_020a9a84 kind:data(any) addr:0x020a9a84
 data_020a9a9c kind:data(any) addr:0x020a9a9c
 data_020a9ad8 kind:data(any) addr:0x020a9ad8
 data_020a9b1c kind:data(any) addr:0x020a9b1c
+data_020a9b20 kind:data(any) addr:0x020a9b20
 data_020a9b50 kind:data(any) addr:0x020a9b50
 tgid_bak kind:data(any) addr:0x020a9b54
 data_020a9b58 kind:data(any) addr:0x020a9b58
@@ -6197,8 +6198,6 @@ sFreeCommandList kind:bss addr:0x020c563c
 data_020c5648 kind:bss addr:0x020c5648
 data_020c5660 kind:bss addr:0x020c5660
 data_020c57e0 kind:bss addr:0x020c57e0
-data_020c5ca8 kind:bss addr:0x020c5ca8
-data_020c5cc0 kind:bss addr:0x020c5cc0
 data_020c5ccc kind:bss addr:0x020c5ccc
 data_020c62a0 kind:bss addr:0x020c62a0
 gSavedDispMode kind:bss addr:0x020c64a0
@@ -6255,14 +6254,9 @@ arc_list kind:bss addr:0x020c84e8
 current_dir_pos kind:bss addr:0x020c84ec
 is_init kind:bss addr:0x020c84f8
 data_020c84fc kind:bss addr:0x020c84fc
-data_020c8504 kind:bss addr:0x020c8504
-data_020c850c kind:bss addr:0x020c850c
 fsi_arc_rom kind:bss addr:0x020c8514
 gTouchPanelState kind:bss addr:0x020c8570
 gPowerCommand kind:bss addr:0x020c85ac
-data_020c85c0 kind:bss addr:0x020c85c0
-data_020c85c4 kind:bss addr:0x020c85c4
-data_020c85c8 kind:bss addr:0x020c85c8
 gClockRequest kind:bss addr:0x020c85d8
 gMicrophoneCommand kind:bss addr:0x020c85e0
 data_020c8608 kind:bss addr:0x020c8608

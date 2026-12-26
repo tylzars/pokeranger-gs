@@ -21,17 +21,17 @@ void func_02070068(s32 a0, s32 a1, void *a2[], u32 a3, u32 a4, void *a5) {
     Unk0206fe40 *v3;
 
     if (v2->mCommandCount >= 2) {
-        v1 = (struct Unk020702e4 *) NNS_FndGetNextListObject(&data_020c5cc0, 0);
+        v1 = (struct Unk020702e4 *) NNS_FndGetNextListObject(&data_020c57e0.mUnk_4e0, 0);
         while (v1) {
             if ((void *) v1->mUnk_08 == v2) {
                 break;
             }
-            v1 = (struct Unk020702e4 *) NNS_FndGetNextListObject(&data_020c5cc0, v1);
+            v1 = (struct Unk020702e4 *) NNS_FndGetNextListObject(&data_020c57e0.mUnk_4e0, v1);
         }
         for (i = 0; i < v1->mUnk_10; i++) {
             MI_CpuFill8(v1->mUnk_14[i], 0, v1->mUnk_2c);
         }
-        NNS_FndRemoveListObject(&data_020c5cc0, v1);
+        NNS_FndRemoveListObject(&data_020c57e0.mUnk_4e0, v1);
         v2->mCommandCount--;
         FreeCommandBuffer((LoadCommand *) v1);
     }
@@ -97,14 +97,14 @@ void func_020701a0(NNSSndStrmPlayer *a0) {
 }
 
 static inline void func_0206ffcc_inline(void) {
-    OS_LockMutex(&data_020c5ca8);
+    OS_LockMutex(&data_020c57e0.mUnk_4c8);
     if (data_020c5630.mUnk_04) {
         OS_LockMutex(&data_020c5630.mUnk_04->mUnk_4c8);
     }
 }
 
 static inline void func_0206ffcc_inline2(void) {
-    OS_UnlockMutex(&data_020c5ca8);
+    OS_UnlockMutex(&data_020c57e0.mUnk_4c8);
     if (data_020c5630.mUnk_04) {
         OS_UnlockMutex(&data_020c5630.mUnk_04->mUnk_4c8);
     }
@@ -127,6 +127,3 @@ void func_0206ffcc(void *a0, u32 a1, void *a2, u32 a3) {
     }
     func_0206ffcc_inline2();
 }
-
-OSMutex data_020c5ca8;
-NNSFndList data_020c5cc0;

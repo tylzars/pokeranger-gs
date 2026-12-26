@@ -25,7 +25,7 @@ void func_ov000_020d0c08(struct Unkov000_020d0c08 *a0) {
     v2[0] = v2[1] = v2[2] = 0;
     do {
         v4 = (u32 *) (a0->mUnk_00 - 0x1600);
-        v3 = a0->mUnk_04 - (u32) &DSProt_BSS - 0x1600;
+        v3 = a0->mUnk_04 - (u32) DSProt_BSS - 0x1600;
         v5 = (u32 *) ((u8 *) v4 + (v3 & ~3));
         v6 = 0xf0618c46;
         for (v4 = (u32 *) (a0->mUnk_00 - 0x1600); v4 < v5; v4++) {
@@ -63,9 +63,9 @@ s32 func_ov000_020d0d08(u32 a0, s32 a1, u32 a2) {
     u32 v2;
     struct Unkov000_020d0d08Z b0;
 
-    v1 = a0 - ((u32) &DSProt_BSS + 0x1600);
+    v1 = a0 - ((u32) DSProt_BSS + 0x1600);
     v2 = a2;
-    v2 -= (u32) &DSProt_BSS + 0x1600;
+    v2 -= (u32) DSProt_BSS + 0x1600;
     b0.mUnk_00 = v1 ^ v2;
     b0.mUnk_04 = v2 ^ func_ov000_020d0d08_inline(v1, 8);
     b0.mUnk_08 = v2 ^ func_ov000_020d0d08_inline(v1, 0x10);

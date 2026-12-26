@@ -1,5 +1,6 @@
 #include "code_0207db68.h"
 #include "code_0207da70.h"
+#include "fs_rom.h"
 
 s32 func_0207d6e4(FSFile *a0, void *a1, s32 a2);
 void FS_ClearOverlayImage(FSOverlayInfo *info);
@@ -10,8 +11,6 @@ s32 func_0207d9f0(FSOverlayInfo *a0);
 void FS_InitFile(FSFile *file);
 extern FSArchive fsi_arc_rom;
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
-CARDRomRegion data_020c8504;
-CARDRomRegion data_020c850c;
 
 u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {
     FSFile d;
@@ -21,9 +20,9 @@ u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {
     CARDRomRegion *i;
 
     if (selector == 0) {
-        f = &data_020c8504;
+        f = &data_020c84fc.mFat;
     } else {
-        f = &data_020c850c;
+        f = &data_020c84fc.mFnt;
     }
     if (f->mOffset != 0) {
         if (index << 5 >= f->mLength) {

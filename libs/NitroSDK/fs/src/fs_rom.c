@@ -1,7 +1,6 @@
 #include "fs_rom.h"
 
 void CARDi_ReadRom(u32 dma, u32 src, void *dst, u32 len, void (*cb)(void *), void *callbackArg, int isAsync);
-extern FSRomWork data_020c84fc;
 BOOL func_02084558(void);
 void FS_NotifyArchiveAsyncEnd(FSArchive *p_arc, FSResult result);
 
@@ -15,3 +14,5 @@ FSResult FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len) {
     CARDi_ReadRom(data_020c84fc.dma, src, dst, len, FSi_OnRomReadDone, archive, 1);
     return ARCHIVE_RESULT_RUNNING_IN_BACKGROUND;
 }
+
+FSRomWork data_020c84fc;

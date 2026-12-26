@@ -2712,7 +2712,6 @@ data_ov004_022f2cd0 kind:bss addr:0x022f2cd0
 CPSDnsIp kind:bss addr:0x022f2cdc
 data_ov004_022f2ce4 kind:bss addr:0x022f2ce4
 data_ov004_022f2cfc kind:bss addr:0x022f2cfc
-data_ov004_022f2d06 kind:bss addr:0x022f2d06
 data_ov004_022f2d5c kind:bss addr:0x022f2d5c
 data_ov004_022f2d7c kind:bss addr:0x022f2d7c
 data_ov004_022f2dc0 kind:bss addr:0x022f2dc0

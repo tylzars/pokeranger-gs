@@ -7,9 +7,6 @@
 extern "C" {
 #endif
 
-extern u8 data_020c85c0[];
-extern u8 data_020c85c4[];
-
 void func_02080714(PMSleepCallbackInfo *a0);
 void func_0208072c(PMSleepCallbackInfo *a0);
 void func_02080744(PMSleepCallbackInfo *a0);
