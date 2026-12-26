@@ -5,9 +5,9 @@
 #include "code_02068e10.h"
 #include "code_02274d3c_types.h"
 
-struct Unk022a6084;
+struct SslSettings;
 
-struct Unk022a6084 {
+struct SslSettings {
     /* 0 */ u16 mOfferedValues[2];
     /* 4 */ u32 mSslLowThreadPriority;
 };
@@ -29,7 +29,7 @@ CPSCaInfo *FindAuthorityByName(HttpsState *httpsState, const char *name);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unk022a6084 data_ov004_022b306c;
+extern struct SslSettings data_ov004_022b306c;
 #ifdef __cplusplus
 }
 #endif

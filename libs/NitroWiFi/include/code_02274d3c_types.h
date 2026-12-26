@@ -16,6 +16,22 @@ typedef struct SOCLiSocketUdpData SOCLiSocketUdpData;
 
 typedef struct CPSPrivateKey CPSPrivateKey;
 
+// An RSA private key with the numbers for the Chinese remainder theorem.
+struct CPSPrivateKey {
+    /* 00 */ s32 mModulusLength;
+    /* 04 */ u8 *mModulus;
+    /* 08 */ s32 mPrime1Length;
+    /* 0c */ u8 *mPrime1;
+    /* 10 */ s32 mPrime2Length;
+    /* 14 */ u8 *mPrime2;
+    /* 18 */ s32 mExponent1Length;
+    /* 1c */ u8 *mExponent1;
+    /* 20 */ s32 mExponent2Length;
+    /* 24 */ u8 *mExponent2;
+    /* 28 */ s32 mCoefficientLength;
+    /* 2c */ u8 *mCoefficient;
+};
+
 // Length and pointer of the item list an answer record sends (mItemList).
 typedef struct ItemList {
     /* 0 */ u32 mLength;

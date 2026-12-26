@@ -16,7 +16,7 @@
 
 s32 strcmp(const char *a0, const char *a1);
 
-struct Unk022a6084 data_ov004_022b306c = {{4, 5}, 0xffffffff};
+struct SslSettings data_ov004_022b306c = {{4, 5}, 0xffffffff};
 
 s32 func_ov004_022a5314(void) {
     return data_ov004_022b306c.mSslLowThreadPriority;

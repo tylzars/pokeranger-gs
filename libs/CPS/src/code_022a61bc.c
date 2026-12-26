@@ -42,24 +42,9 @@ void ParseOfferMessage(HttpsState *httpsState, u8 *message) {
     }
 }
 
-struct Unkov004_022a6258 {
-    /* 00 */ s32 mModulusLength;
-    /* 04 */ s32 mModulus;
-    /* 08 */ s32 mPrime1Length;
-    /* 0c */ s32 mPrime1;
-    /* 10 */ s32 mPrime2Length;
-    /* 14 */ s32 mPrime2;
-    /* 18 */ s32 mExponent1Length;
-    /* 1c */ s32 mExponent1;
-    /* 20 */ s32 mExponent2Length;
-    /* 24 */ s32 mExponent2;
-    /* 28 */ s32 mCoefficientLength;
-    /* 2c */ s32 mCoefficient;
-};
-
 void CPSi_big_montpower(u16 *a0, u16 *a1, u16 *a2, s32 a3, u16 *a4);
 
-void decrypt_premaster_secret(u8 *a0, u8 *a1, struct Unkov004_022a6258 *a2) {
+void decrypt_premaster_secret(u8 *a0, u8 *a1, CPSPrivateKey *a2) {
     s32 n;
     u16 *p0;
     u16 *p1;
@@ -204,7 +189,7 @@ void DeriveBytesAndInitKeyStreamStates(HttpsState *httpsState) {
 }
 
 void rcv_client_key_exchange(HttpsState *a0, u8 *a1) {
-    decrypt_premaster_secret(a0->mMasterSecret, a1, (struct Unkov004_022a6258 *) a0->mPrivateKey);
+    decrypt_premaster_secret(a0->mMasterSecret, a1, a0->mPrivateKey);
     DeriveMasterSecret(a0);
     AddEntryOrReplaceLongestUnused(a0, 0, 0);
     DeriveBytesAndInitKeyStreamStates(a0);
