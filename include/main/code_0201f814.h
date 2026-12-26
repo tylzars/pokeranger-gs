@@ -40,10 +40,8 @@ public:
     ~UnkStruct_02021334();
 
     /* 0000 */ CBinaryFile mUnk_00;
-    /* 0018 */ struct Unk020812ac *mUnk_18;
-    /* 001c */ Unk020812acB mUnk_1c;
-    /* 0028 */ s32 mUnk_28;
-    /* 002c */ s32 mUnk_2c;
+    /* 0018 */ struct Unk02081684 *mUnk_18;
+    /* 001c */ Unk02081344 mUnk_1c;
     /* 0030 */ CBinaryFile mUnk_30;
     /* 0048 */ s8 *mUnk_48[0x40];
     /* 0148 */ Unk020812e8 mUnk_148[0x400];

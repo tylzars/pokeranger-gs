@@ -141,9 +141,9 @@ UnkStruct_0201fa34::UnkStruct_0201fa34() {}
 UnkStruct_0201fa34::~UnkStruct_0201fa34() {}
 
 static inline void init0201fad4(Unk020812e8B *v, Unk020812e8 *buf, s32 cap) {
-    v->mUnk_00 = buf;
-    v->mUnk_08 = cap;
-    v->mUnk_04 = 0;
+    v->mPoints = buf;
+    v->mCapacity = cap;
+    v->mCount = 0;
 }
 void UnkStruct_0201fa34::func_0201fad4(s32 a1, s32 a2) {
     func_02021394(a1);
@@ -157,8 +157,8 @@ void UnkStruct_0201fa34::func_0201fad4(s32 a1, s32 a2) {
     data_020b6158.mUnk_00 = this;
     data_020b6158.mUnk_04 = 0;
     func_02020d98();
-    for (s32 i = 0; i < mUnk_1c.mUnk_04; i++) {
-        mUnk_1c.mUnk_00[i].mUnk_0c = i;
+    for (s32 i = 0; i < mUnk_1c.mEntryCount; i++) {
+        mUnk_1c.mEntries[i].mUnk_0c = i;
     }
     init0201fad4(&mUnk_1148, mUnk_148, 0x400);
     for (s32 j = 0; j < 2; j++) {

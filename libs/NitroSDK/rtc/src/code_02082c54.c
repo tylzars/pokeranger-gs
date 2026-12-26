@@ -1,7 +1,7 @@
 #include "code_02082c54.h"
 #include "code_02081290.h"
 
-s32 func_02082c54(struct Unk02082c54Z *a0, s32 *a1, s32 a2, s32 a3, struct Unk02081844 *a4, s32 a5,
+s32 func_02082c54(struct Unk02082c54Z *a0, s32 *a1, s32 a2, s32 a3, struct Unk020812e8B *a4, s32 a5,
                   struct Unk02082c54W *a6) {
     s32 count;
     s32 read;
@@ -12,16 +12,16 @@ s32 func_02082c54(struct Unk02082c54Z *a0, s32 *a1, s32 a2, s32 a3, struct Unk02
     u16 *starts;
     u16 *ends;
     s32 limit;
-    struct Unk02082c54B *points;
+    struct Unk020812e8 *points;
     u16 cur;
     s32 i;
     s32 j;
 
     limit = a5 * a5;
     cur = 0;
-    points = a4->mUnk_00;
+    points = a4->mPoints;
     starts = (u16 *) a6;
-    size = a4->mUnk_04;
+    size = a4->mCount;
     strokes = 0;
     n = 0;
     ends = (u16 *) a6 + a2;
@@ -32,14 +32,14 @@ s32 func_02082c54(struct Unk02082c54Z *a0, s32 *a1, s32 a2, s32 a3, struct Unk02
         if (n + 3 > a2 || strokes > a3) {
             break;
         }
-        while (cur < size && points[cur].mUnk_00 == -1) {
+        while (cur < size && points[cur].mX == -1) {
             cur++;
         }
         first = cur;
         if (cur >= size) {
             break;
         }
-        while (cur < size && points[cur].mUnk_00 != -1) {
+        while (cur < size && points[cur].mX != -1) {
             cur++;
         }
         if (cur < size) {
@@ -91,10 +91,10 @@ s32 func_02082c54(struct Unk02082c54Z *a0, s32 *a1, s32 a2, s32 a3, struct Unk02
                 }
                 count--;
                 if (end - start > 1) {
-                    x0 = points[start].mUnk_00;
-                    y0 = points[start].mUnk_02;
-                    x1 = points[end].mUnk_00;
-                    y1 = points[end].mUnk_02;
+                    x0 = points[start].mX;
+                    y0 = points[start].mY;
+                    x1 = points[end].mX;
+                    y1 = points[end].mY;
                     dx = x1 - x0;
                     dy = y1 - y0;
                     c = -(x0 * y1 - x1 * y0);
@@ -103,8 +103,8 @@ s32 func_02082c54(struct Unk02082c54Z *a0, s32 *a1, s32 a2, s32 a3, struct Unk02
                     px = -1;
                     py = -1;
                     for (k = start + 1; k < end; k++) {
-                        x = points[k].mUnk_00;
-                        y = points[k].mUnk_02;
+                        x = points[k].mX;
+                        y = points[k].mY;
 
                         if (px != x || py != y) {
                             px = x;

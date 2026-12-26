@@ -2,17 +2,15 @@
 
 #include "types.h"
 
+struct Unk020812e8;
+struct Unk020812e8B;
 struct Unk02081344;
 struct Unk02081384;
 struct Unk02081460;
 struct Unk02081684;
 struct Unk02081684B;
-struct Unk02081844;
 struct Unk02081844V;
-struct Unk02081d64B;
 struct Unk02081d64J;
-struct Unk02082174;
-struct Unk02082174B;
 
 #ifdef __cplusplus
 extern "C" {
@@ -42,7 +40,7 @@ struct Unk02081384 {
 struct Unk02081684B {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
-    /* 04 */ struct Unk02081d64B *mUnk_04;
+    /* 04 */ struct Unk020812e8 *mUnk_04;
     /* 08 */ s32 *mUnk_08;
     /* 0c */ s32 *mUnk_0c;
     /* 10 */ s32 *mUnk_10;
@@ -59,11 +57,6 @@ struct Unk02081684B {
     /* 34 */ struct Unk02081684 *mUnk_34;
 };
 
-struct Unk02081d64B {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-};
-
 struct Unk02081d64J {
     /* 0 */ s16 mUnk_00;
     /* 2 */ s16 mUnk_02;
@@ -71,9 +64,9 @@ struct Unk02081d64J {
     /* 6 */ s16 mUnk_06;
 };
 
-s32 func_02081844(struct Unk02081460 *a0, struct Unk02081844 *a1, s32 a2, s32 a3, struct Unk02081844V *a4);
+s32 func_02081844(struct Unk02081460 *a0, struct Unk020812e8B *a1, s32 a2, s32 a3, struct Unk02081844V *a4);
 void func_02081d64(struct Unk02081684B *a0);
-void func_02082174(struct Unk02082174 *a0, struct Unk02082174B *a1);
+void func_02082174(struct Unk020812e8B *a0, struct Unk02081460 *a1);
 s32 func_02082190(s32 a0, s32 a1, struct Unk02081384 *a2, s32 a3);
 
 #ifdef __cplusplus
