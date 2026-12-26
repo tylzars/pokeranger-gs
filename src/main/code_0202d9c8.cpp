@@ -309,19 +309,6 @@ s32 func_0202e204(struct Unk0202e22cY **a0, struct Unk0202e22cY **a1) {
 typedef s32 (*FN)(...);
 
 // non-matching: regs, sched
-static inline void func_0202e22c_inline0(u32 reg, s32 x, s32 y, s32 z) {
-    *(volatile s32 *) reg = x;
-    *(volatile s32 *) reg = y;
-    *(volatile s32 *) reg = z;
-}
-
-static inline void func_0202e22c_inline1(u32 reg, const s32 *v, s32 z) {
-    *(volatile s32 *) reg = v[0];
-    *(volatile s32 *) reg = v[1];
-    *(volatile s32 *) reg = z;
-}
-
-// non-matching: regs, sched
 void CEnvEffectStormSmoke::func_v3(IDrawableListener *a1) {
     if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
         s32 i __attribute__((aligned(4)));
@@ -342,12 +329,17 @@ void CEnvEffectStormSmoke::func_v3(IDrawableListener *a1) {
                     s32 h = mUnk_9a << 0xc;
                     w = MUL_FIXED12_ROUNDED(w, v5->mUnk_40.mUnk_0c) >> 0xc;
                     h = MUL_FIXED12_ROUNDED(h, v5->mUnk_40.mUnk_10) >> 0xc;
-                    func_0202e22c_inline0(0x4000470, v5->mUnk_20 + (v5->mUnk_2c >> 0xc),
-                                          v5->mUnk_24 + (v5->mUnk_30 >> 0xc), 0);
+                    s32 y = v5->mUnk_24 + (v5->mUnk_30 >> 0xc);
+                    reg_G3_MTX_TRANS = v5->mUnk_20 + (v5->mUnk_2c >> 0xc);
+                    reg_G3_MTX_TRANS = y;
+                    reg_G3_MTX_TRANS = 0;
                     s32 angle = (u16) mUnk_70 >> 4;
                     G3_RotZ(((s16 *) &FX_SinCosTable_)[angle * 2], ((s16 *) &FX_SinCosTable_)[angle * 2 + 1]);
-                    func_0202e22c_inline0(0x4000470, -w, -h, 0);
-                    func_0202e22c_inline1(0x400046c, &v5->mUnk_40.mUnk_0c, 0x1000);
+                    G3_Translate(-w, -h, 0);
+                    s32 scaleY = v5->mUnk_40.mUnk_10;
+                    reg_G3_MTX_SCALE = v5->mUnk_40.mUnk_0c;
+                    reg_G3_MTX_SCALE = scaleY;
+                    reg_G3_MTX_SCALE = 0x1000;
                     MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
                     G3_PopMtx(1);
                 }
