@@ -2352,7 +2352,7 @@ _ZTS18CSkyDirectionActor kind:data(byte[21]) addr:0x0211d250
 _ZTV18CSkyDirectionActor kind:data(any) addr:0x0211d268
 _ZTI10CSkyPlayer kind:data(any) addr:0x0211d2c8
 _ZTIN10CSkyPlayer9CDrawBlurE kind:data(any) addr:0x0211d2d4
-_ZTS10CSkyPlayer kind:data(any) addr:0x0211d2e0
+_ZTS10CSkyPlayer kind:data(byte[13]) addr:0x0211d2e0
 _ZTVN10CSkyPlayer9CDrawBlurE kind:data(any) addr:0x0211d2f0
 _ZTSN10CSkyPlayer9CDrawBlurE kind:data(byte[25]) addr:0x0211d308
 data_ov003_0211d324 kind:data(any) addr:0x0211d324
