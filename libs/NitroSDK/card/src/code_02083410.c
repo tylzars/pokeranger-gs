@@ -12,7 +12,6 @@ void DC_WaitWriteBufferEmpty(void);
 void OS_WakeupThread(OSThreadQueue *queue);
 void OS_WakeupThreadDirect(OSThread *thread);
 
-extern BuildInfoLayout BuildInfo;
 
 void CARDi_IdentifyBackupCore(s32 id) {
     CardCommandArg *commandArg = gAccessState.mCmd;

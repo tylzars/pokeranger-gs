@@ -23,7 +23,7 @@ do_autoload kind:function(arm,size=0x90) addr:0x02000a1c
 AutoloadCallback kind:function(arm,size=0x4) addr:0x02000aac
 init_cp15 kind:function(arm,size=0xe8) addr:0x02000ab0
 NitroStartUp kind:function(arm,size=0x4) addr:0x02000b98
-_Z15OSi_ReferSymbolPKv kind:function(arm,size=0x4) addr:0x02000b9c
+OSi_ReferSymbol kind:function(arm,size=0x4) addr:0x02000b9c
 BuildInfo kind:data(any) addr:0x02000ba0
 main kind:function(arm,size=0xa8) addr:0x02000c74
 _Z13func_02000d1cv kind:function(arm,size=0x3c) addr:0x02000d1c

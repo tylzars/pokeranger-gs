@@ -12,6 +12,7 @@
 #include "code_022a8074.h"
 #include "code_02076f40.h"
 #include "https_session_upkeep.h"
+#include "card_rom_backup_access.h"
 
 u8 *ReadHttpsRecordsUntilBytesReceived(s32 *unreadCount, CPSSoc *connection) {
     HttpsState *httpsState;
@@ -214,12 +215,10 @@ s32 ResetHttpsState(CPSSoc *connection) {
     return 0;
 }
 
-s32 _Z15OSi_ReferSymbolPKv();
-
 void CPS_SetSsl(s32 a0) {
     CPSSoc *v1;
 
-    _Z15OSi_ReferSymbolPKv(0x2000c5c);
+    OSi_ReferSymbol(BuildInfo.mCps + 0xc);
     v1 = OSi_ThreadInfo.mCurrentThread->mSpecific[0];
     if (v1) {
         v1->mUseHttps = a0;

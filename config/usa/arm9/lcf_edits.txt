@@ -372,7 +372,6 @@ alias func_01ff8000 _Z13func_01ff8000P11Unk0200ce0ciii 0
 alias func_01ff8050 _Z13func_01ff8050PPPFizE 0
 alias func_01ff806c _ZN17CDLChainProcessor13func_01ff806cEi 0
 alias func_01ff80ec _ZN17CDLChainProcessor13func_01ff80ecEv 0
-alias OSi_ReferSymbol _Z15OSi_ReferSymbolPKv 0
 alias func_02000d1c _Z13func_02000d1cv 0
 alias func_02000e38 _ZN5CHeap13func_02000e38EPv 0
 alias func_02000e68 _ZN5CHeap13func_02000e68EPv 0

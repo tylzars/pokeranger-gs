@@ -11,6 +11,7 @@
 #include "code_0207699c.h"
 #include "os_interrupt.h"
 #include "code_020805dc.h"
+#include "card_rom_backup_access.h"
 
 struct TaskList *gTaskLists;
 
@@ -127,7 +128,7 @@ s32 DWC_Init(void *work) {
     s32 createdWiFiId;
 
     createdWiFiId = FALSE;
-    OSi_ReferSymbol((void *) 0x2000bdc);
+    OSi_ReferSymbol(BuildInfo.mDwc);
     backupResult = DWC_BM_Init(work);
     if (DWC_Auth_CheckWiFiIDNeedCreate() != FALSE) {
         WriteNewWiFiInfoToNvram(work);

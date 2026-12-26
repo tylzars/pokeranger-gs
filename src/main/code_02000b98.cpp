@@ -35,8 +35,8 @@ s32 NitroStartUp(s32 a0) {
     return a0;
 }
 
-const void *OSi_ReferSymbol(const void *a0) {
-    return a0;
+const void *OSi_ReferSymbol(const void *symbol) {
+    return symbol;
 }
 
 int main(void) {

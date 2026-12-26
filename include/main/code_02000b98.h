@@ -247,10 +247,10 @@ extern "C" {
 extern "C" {
 #endif
 s32 NitroStartUp(s32 a0);
+const void *OSi_ReferSymbol(const void *symbol);
 #ifdef __cplusplus
 }
 #endif
-const void *OSi_ReferSymbol(const void *a0);
 void func_02000d1c(void);
 CHeap *func_02000d88(CHeap *a0);
 void func_02001034(s32 a0, s32 a1);

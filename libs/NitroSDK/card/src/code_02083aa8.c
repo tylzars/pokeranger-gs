@@ -6,12 +6,12 @@
 #include "code_02084300.h"
 #include "code_02076f40.h"
 #include "code_02083370.h"
+#include "card_rom_backup_access.h"
 
 s32 GetBackupPageSize(void) {
     return gAccessState.mCmd->mAddrWidth;
 }
 
-s32 _Z15OSi_ReferSymbolPKv();
 s32 CARDi_IdentifyBackupCore();
 
 s32 CARD_IdentifyBackup(s32 a0) {
@@ -22,7 +22,7 @@ s32 CARD_IdentifyBackup(s32 a0) {
     s32 (*v3)();
 
     v1 = &gAccessState;
-    _Z15OSi_ReferSymbolPKv(0x2000bc4);
+    OSi_ReferSymbol(BuildInfo.mBackup);
     if (a0 == 0) {
         OS_Terminate();
     }

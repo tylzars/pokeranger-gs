@@ -12,6 +12,7 @@
 #include "code_022a0358.h"
 #include "code_022ac3f8.h"
 #include "wifi_stack_bridge.h"
+#include "card_rom_backup_access.h"
 
 struct SOCLSocket *SOCLiUDPSendSocket;
 u32 SOCLiDhcpState;
@@ -21,7 +22,7 @@ CPSConfig SOCLiCPSConfig;
 const SOCLConfig *SOCLiConfigPtr;
 
 s32 SOCL_Startup(struct SOCLConfig *config) {
-    OSi_ReferSymbol((const void *) 0x2000c1c);
+    OSi_ReferSymbol(BuildInfo.mWifi + 0xc);
     if (SOCLiConfigPtr != NULL) {
         return 0;
     }

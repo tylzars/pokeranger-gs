@@ -5,9 +5,7 @@
 #include "code_02076f40.h"
 #include "code_02083370.h"
 
-extern BuildInfoLayout BuildInfo;
 void CARDi_RequestStreamCommandCore(CARDiCommon *common);
-const void *OSi_ReferSymbol(const void *symbol);
 
 // Starts a backup transfer of the given source, destination and length. Waits for the previous transfer first. The
 // game always passes isAsync 1, which queues CARDi_RequestStreamCommandCore on the worker thread.
