@@ -205,12 +205,6 @@ struct Unk02027504Y {
     /* e8 */ struct Unk02027504Z mUnk_e8;
 };
 
-struct Unk02027504W {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0xe];
-    /* 10 */ struct Unk02027504 mUnk_10[1];
-};
-
 struct Unk02027504S {
     /* 00 */ struct Unk02027504 *mUnk_00;
     /* 04 */ s32 mUnk_04;
