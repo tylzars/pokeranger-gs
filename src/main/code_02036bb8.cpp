@@ -1034,7 +1034,7 @@ void func_02038a0c(s32 a0, struct Unk020382f0B *a1, struct Unk020382f0C *a2) {
     s32 v9;
     s32 v10;
     s32 v11;
-    u8 b32[48];
+    MtxFx43 b32;
     struct Vec3 b20;
     struct Vec3 b8;
 
@@ -1043,9 +1043,9 @@ void func_02038a0c(s32 a0, struct Unk020382f0B *a1, struct Unk020382f0C *a2) {
         b8.x = pos.mUnk_00;
         b8.y = 0;
         b8.z = pos.mUnk_04;
-        MTX_Identity43_(b32);
-        MTX_RotX43_(b32, SIN_OF_ANGLE(DEG_TO_ANGLE(60 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(60 << 12)));
-        MTX_MultVec43(&b8, (MtxFx43 *) b32, &b20);
+        MTX_Identity43_(&b32);
+        MTX_RotX43_(&b32, SIN_OF_ANGLE(DEG_TO_ANGLE(60 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(60 << 12)));
+        MTX_MultVec43(&b8, &b32, &b20);
         v3 = a1->mUnk_04;
         v4 = a1->mUnk_10.mUnk_04 + b20.z;
         a2->mUnk_38.mUnk_00 = a1->mUnk_00 + (a1->mUnk_10.mUnk_00 + b20.x);
@@ -1100,17 +1100,17 @@ void func_02038bcc(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         a1->mUnk_10.mUnk_04 += a1->mUnk_1c;
 
         struct Unk020031ac pos = *&a1->mUnk_10;
-        u8 mtx[48];
+        MtxFx43 mtx;
         struct Vec3 dst;
         struct Vec3 src;
         s32 angle = a1->mUnk_3c;
         src.x = pos.mUnk_00;
         src.y = 0;
         src.z = pos.mUnk_04;
-        MTX_Identity43_(mtx);
+        MTX_Identity43_(&mtx);
         angle <<= 0xc;
-        MTX_RotX43_(mtx, FX_SinIdx(DEG_TO_ANGLE(angle)), FX_CosIdx(DEG_TO_ANGLE(angle)));
-        MTX_MultVec43(&src, (MtxFx43 *) mtx, &dst);
+        MTX_RotX43_(&mtx, FX_SinIdx(DEG_TO_ANGLE(angle)), FX_CosIdx(DEG_TO_ANGLE(angle)));
+        MTX_MultVec43(&src, &mtx, &dst);
         s32 py = a1->mUnk_04;
         s32 dz = dst.z;
         a2->mUnk_38.mUnk_00 = a1->mUnk_00 + dst.x;
@@ -1140,17 +1140,17 @@ void func_02038bcc(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         a1->mUnk_10.mUnk_04 = FX_Mul(a1->mUnk_54, FX_SinCosTable_[idx + 1]);
 
         struct Unk020031ac pos = *&a1->mUnk_10;
-        u8 mtx[48];
+        MtxFx43 mtx;
         struct Vec3 dst;
         struct Vec3 src;
         s32 angle = a1->mUnk_3c;
         src.x = pos.mUnk_00;
         src.y = 0;
         src.z = pos.mUnk_04;
-        MTX_Identity43_(mtx);
+        MTX_Identity43_(&mtx);
         angle <<= 0xc;
-        MTX_RotX43_(mtx, FX_SinIdx(DEG_TO_ANGLE(angle)), FX_CosIdx(DEG_TO_ANGLE(angle)));
-        MTX_MultVec43(&src, (MtxFx43 *) mtx, &dst);
+        MTX_RotX43_(&mtx, FX_SinIdx(DEG_TO_ANGLE(angle)), FX_CosIdx(DEG_TO_ANGLE(angle)));
+        MTX_MultVec43(&src, &mtx, &dst);
         s32 py = a1->mUnk_04;
         s32 dz = dst.z;
         a2->mUnk_38.mUnk_00 = a1->mUnk_00 + dst.x;
@@ -1178,17 +1178,17 @@ void func_02038f5c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         a1->mUnk_10.mUnk_04 += a1->mUnk_1c;
 
         struct Unk020031ac pos = *&a1->mUnk_10;
-        u8 mtx[48];
+        MtxFx43 mtx;
         struct Vec3 dst;
         struct Vec3 src;
         s32 angle = a1->mUnk_3c;
         src.x = pos.mUnk_00;
         src.y = 0;
         src.z = pos.mUnk_04;
-        MTX_Identity43_(mtx);
+        MTX_Identity43_(&mtx);
         angle <<= 0xc;
-        MTX_RotX43_(mtx, FX_SinIdx(DEG_TO_ANGLE(angle)), FX_CosIdx(DEG_TO_ANGLE(angle)));
-        MTX_MultVec43(&src, (MtxFx43 *) mtx, &dst);
+        MTX_RotX43_(&mtx, FX_SinIdx(DEG_TO_ANGLE(angle)), FX_CosIdx(DEG_TO_ANGLE(angle)));
+        MTX_MultVec43(&src, &mtx, &dst);
         s32 py = a1->mUnk_04;
         s32 dz = dst.z;
         a2->mUnk_38.mUnk_00 = a1->mUnk_00 + dst.x;
@@ -1219,17 +1219,17 @@ void func_02038f5c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         a1->mUnk_10.mUnk_04 = FX_Mul(a1->mUnk_54, FX_SinCosTable_[idx + 1]);
 
         struct Unk020031ac pos = *&a1->mUnk_10;
-        u8 mtx[48];
+        MtxFx43 mtx;
         struct Vec3 dst;
         struct Vec3 src;
         s32 angle = a1->mUnk_3c;
         src.x = pos.mUnk_00;
         src.y = 0;
         src.z = pos.mUnk_04;
-        MTX_Identity43_(mtx);
+        MTX_Identity43_(&mtx);
         angle <<= 0xc;
-        MTX_RotX43_(mtx, FX_SinIdx(DEG_TO_ANGLE(angle)), FX_CosIdx(DEG_TO_ANGLE(angle)));
-        MTX_MultVec43(&src, (MtxFx43 *) mtx, &dst);
+        MTX_RotX43_(&mtx, FX_SinIdx(DEG_TO_ANGLE(angle)), FX_CosIdx(DEG_TO_ANGLE(angle)));
+        MTX_MultVec43(&src, &mtx, &dst);
         s32 py = a1->mUnk_04;
         s32 dz = dst.z;
         a2->mUnk_38.mUnk_00 = a1->mUnk_00 + dst.x;
@@ -1562,18 +1562,18 @@ void func_02039e60(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
     a1->mUnk_10.mUnk_04 = (s32) (((s64) a1->mUnk_54 * cos + 0x800) >> 12);
 
     struct Unk020031ac pos = *&a1->mUnk_10;
-    u8 mtx[48];
+    MtxFx43 mtx;
     struct Vec3 dst;
     struct Vec3 src;
     s32 angle = a1->mUnk_3c;
     src.x = pos.mUnk_00;
     src.y = 0;
     src.z = pos.mUnk_04;
-    MTX_Identity43_(mtx);
+    MTX_Identity43_(&mtx);
     angle <<= 0xc;
-    MTX_RotX43_(mtx, FX_SinCosTable_[DEG_TO_ANGLE(angle) >> 4 << 1],
+    MTX_RotX43_(&mtx, FX_SinCosTable_[DEG_TO_ANGLE(angle) >> 4 << 1],
                 FX_SinCosTable_[(DEG_TO_ANGLE(angle) >> 4 << 1) + 1]);
-    MTX_MultVec43(&src, (MtxFx43 *) mtx, &dst);
+    MTX_MultVec43(&src, &mtx, &dst);
     s32 y = a1->mUnk_04 + dst.z;
     a2->mUnk_38.mUnk_00 = a1->mUnk_00 + dst.x;
     a2->mUnk_38.mUnk_04 = y;
@@ -1626,18 +1626,18 @@ void func_0203a14c(struct Unk0203a14cZ *a0, struct Unk020382f0B *a1, struct Unk0
     a1->mUnk_10.mUnk_04 = (s32) (((s64) a1->mUnk_54 * cos + 0x800) >> 12);
 
     struct Unk020031ac pos = *&a1->mUnk_10;
-    u8 mtx[48];
+    MtxFx43 mtx;
     struct Vec3 dst;
     struct Vec3 src;
     s32 angle = a1->mUnk_3c;
     src.x = pos.mUnk_00;
     src.y = 0;
     src.z = pos.mUnk_04;
-    MTX_Identity43_(mtx);
+    MTX_Identity43_(&mtx);
     angle <<= 0xc;
-    MTX_RotX43_(mtx, FX_SinCosTable_[DEG_TO_ANGLE(angle) >> 4 << 1],
+    MTX_RotX43_(&mtx, FX_SinCosTable_[DEG_TO_ANGLE(angle) >> 4 << 1],
                 FX_SinCosTable_[(DEG_TO_ANGLE(angle) >> 4 << 1) + 1]);
-    MTX_MultVec43(&src, (MtxFx43 *) mtx, &dst);
+    MTX_MultVec43(&src, &mtx, &dst);
     s32 y = a1->mUnk_04 + dst.z;
     a2->mUnk_38.mUnk_00 = a1->mUnk_00 + dst.x;
     a2->mUnk_38.mUnk_04 = y;
