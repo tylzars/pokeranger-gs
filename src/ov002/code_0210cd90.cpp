@@ -1113,8 +1113,7 @@ s32 CCommuContext::func_v41(s32 a1) {
 }
 
 struct Unk02010668 *CCommuContext::func_ov002_0210f864(s32 a1, s32 a2, s32 a3) {
-    return ((CActorDataManage *) ((s32) this + 0x1e34))
-        ->func_0200e724(*(s32 *) data_020bd37c.func_0205f25c(a1) + 0x6b7, a2, a3, 0, 0, 0, 0, 0, 0);
+    return (&mUnk_1e34)->func_0200e724(*(s32 *) data_020bd37c.func_0205f25c(a1) + 0x6b7, a2, a3, 0, 0, 0, 0, 0, 0);
 }
 
 s32 CCommuContext::func_v33() {

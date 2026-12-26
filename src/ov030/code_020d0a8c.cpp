@@ -805,88 +805,85 @@ void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
     if (v2 == 1) {
         return;
     }
-    v3 = *(s32 *) ((u8 *) this + 0x1b1ec);
+    v3 = mUnk_1b1ec;
     v4 = (*(s32 *) ((u8 *) *(s32 *) &data_ov030_020d5e20 + 0x58) & 8) != 0;
     if (v4 == 1) {
         v3++;
     }
-    v5 = *(s32 *) ((u8 *) this + 0x1b1f8);
-    v6 = *(s32 *) ((u8 *) this + 0x1b1f4);
-    v7 = *(s32 *) ((u8 *) this + 0x1b1fc);
+    v5 = mUnk_1b1f8;
+    v6 = mUnk_1b1f4;
+    v7 = mUnk_1b1fc;
     v8 = v6 + (v5 << 2);
     switch (a1) {
         case 0:
-            *(s32 *) ((u8 *) this + 0x1b1f4) = a2 & 3;
-            *(s32 *) ((u8 *) this + 0x1b1f8) = (s32) a2 >> 2;
+            mUnk_1b1f4 = a2 & 3;
+            mUnk_1b1f8 = (s32) a2 >> 2;
             break;
         case 1:
-            *(s32 *) ((u8 *) this + 0x1b1f4) = v6 + a2;
+            mUnk_1b1f4 = v6 + a2;
             v9 = 3;
-            v10 = *(s32 *) ((u8 *) this + 0x1b1fc) + *(s32 *) ((u8 *) this + 0x1b1f8) << 2;
+            v10 = mUnk_1b1fc + mUnk_1b1f8 << 2;
             if (v10 + 4 > v3 && (v9 = v3 - v10 - 1) < 0) {
                 v9 = 0;
             }
-            v11 = *(s32 *) ((u8 *) this + 0x1b1f4);
+            v11 = mUnk_1b1f4;
             if (v11 < 0) {
-                *(s32 *) ((u8 *) this + 0x1b1f4) = 0;
+                mUnk_1b1f4 = 0;
             } else if (v11 > v9) {
-                *(s32 *) ((u8 *) this + 0x1b1f4) = v9;
+                mUnk_1b1f4 = v9;
             }
             break;
         case 2:
             if (a2 < 0) {
                 if (v5 > 0) {
-                    *(s32 *) ((u8 *) this + 0x1b1f8) = v5 - 1;
+                    mUnk_1b1f8 = v5 - 1;
                 } else {
-                    *(s32 *) ((u8 *) this + 0x1b1fc) = v7 - 1;
-                    *(s32 *) ((u8 *) this + 0x1b1f8) = 0;
+                    mUnk_1b1fc = v7 - 1;
+                    mUnk_1b1f8 = 0;
                 }
             } else if (v5 <= 0) {
-                *(s32 *) ((u8 *) this + 0x1b1f8) = 1;
+                mUnk_1b1f8 = 1;
             } else {
-                *(s32 *) ((u8 *) this + 0x1b1fc) = v7 + 1;
-                *(s32 *) ((u8 *) this + 0x1b1f8) = 1;
+                mUnk_1b1fc = v7 + 1;
+                mUnk_1b1f8 = 1;
             }
             break;
         case 3:
-            *(s32 *) ((u8 *) this + 0x1b1fc) = v7 + a2;
+            mUnk_1b1fc = v7 + a2;
             break;
     }
-    v12 = *(s32 *) ((u8 *) this + 0x1b1fc);
+    v12 = mUnk_1b1fc;
     if (v12 < 0) {
-        *(s32 *) ((u8 *) this + 0x1b1fc) = 0;
+        mUnk_1b1fc = 0;
     } else {
-        v13 = *(s32 *) ((u8 *) this + 0x1b200);
+        v13 = mUnk_1b200;
         if (v12 > v13) {
-            *(s32 *) ((u8 *) this + 0x1b1fc) = v13;
+            mUnk_1b1fc = v13;
         }
     }
-    if (*(s32 *) ((u8 *) this + 0x1b1f4) + (*(s32 *) ((u8 *) this + 0x1b1fc) + *(s32 *) ((u8 *) this + 0x1b1f8) << 2) >=
-        v3) {
-        *(s32 *) ((u8 *) this + 0x1b1f8) = 0;
+    if (mUnk_1b1f4 + (mUnk_1b1fc + mUnk_1b1f8 << 2) >= v3) {
+        mUnk_1b1f8 = 0;
     }
-    *(s32 *) ((u8 *) this + 0x1b1f0) =
-        *(s32 *) ((u8 *) this + 0x1b1f4) + (*(s32 *) ((u8 *) this + 0x1b1fc) + *(s32 *) ((u8 *) this + 0x1b1f8) << 2);
-    if (*(s32 *) ((u8 *) this + 0x1b1fc) != v7) {
+    mUnk_1b1f0 = mUnk_1b1f4 + (mUnk_1b1fc + mUnk_1b1f8 << 2);
+    if (mUnk_1b1fc != v7) {
         v14 = *(s32 *) ((u8 *) this + 0x1b1b0);
         *(s32 *) ((u8 *) b8 + 4) = *(s32 *) ((u8 *) this + 0x1b1b4);
         *(s32 *) ((u8 *) b8) = v14;
-        *(s32 *) ((u8 *) b8 + 4) = *(s32 *) ((u8 *) this + 0x1b1fc) * -0x38000;
+        *(s32 *) ((u8 *) b8 + 4) = mUnk_1b1fc * -0x38000;
         ((UnkStruct_020139a0 *) ((s32) ((void *) this) + 0x1b1ac))->func_020139a0((Unk020031ac *) ((s32) b8), a4);
-        func_ov030_020d1ecc(*(s32 *) ((u8 *) this + 0x1b1fc) << 2);
-        if (*(s32 *) ((u8 *) this + 0x1b200) != 0) {
+        func_ov030_020d1ecc(mUnk_1b1fc << 2);
+        if (mUnk_1b200 != 0) {
             struct Unk020fa76c *p = ((struct Unk020fa76c *) ((u8 *) this + 0x1afd8));
             *(s32 *) b8 = *(s32 *) ((u8 *) this + 0x1afd8);
             *(s32 *) (b8 + 4) = p->y;
-            *(s32 *) ((u8 *) b8 + 4) = (s32) (((s64) (*(s32 *) ((u8 *) this + 0x1b1fc) << 0x12) << 0xc) /
-                                              (s64) (*(s32 *) ((u8 *) this + 0x1b200) << 0xc)) +
-                                       0x38000;
+            *(s32 *) ((u8 *) b8 + 4) =
+                (s32) (((s64) (mUnk_1b1fc << 0x12) << 0xc) / (s64) (mUnk_1b200 << 0xc)) + 0x38000;
             ((UnkStruct_020139a0 *) ((s32) ((void *) this) + 0x1afd4))->func_020139a0((Unk020031ac *) ((s32) b8), a4);
         }
         data_020b617c.func_0202208c(0xf2);
     }
-    v17 = *(s32 *) ((u8 *) this + 0x1b1f8);
-    v18 = *(s32 *) ((u8 *) this + 0x1b1f4);
+    v17 = mUnk_1b1f8;
+    v18 = mUnk_1b1f4;
     s32 sum = v18 + (v17 << 2);
     if (sum == v8) {
         return;

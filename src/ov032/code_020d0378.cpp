@@ -191,7 +191,7 @@ void CDownloadMissionRestartScene::func_v3() {
 }
 
 void CDownloadMissionRestartScene::func_v7(s32 a1) {
-    if (*(s32 *) ((u8 *) this + 0x14) < 0) {
+    if (mUnk_14 < 0) {
         return;
     }
     data_020b4da4.func_0201d6b4();

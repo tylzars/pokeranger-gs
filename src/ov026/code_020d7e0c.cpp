@@ -1103,8 +1103,8 @@ void func_ov026_020da338(CMultiPlayLevelUpScene *a0, s32 a1) {
 
     v1 = a1 == 1;
     v2 = v1 == 0;
-    ((UnkStruct_02016094 *) ((s32) a0 + 0x10))->func_02016d6c(0, 7, v2);
-    ((UnkStruct_02016094 *) ((s32) a0 + 0x10))->func_02016d6c(0, 8, v1);
+    a0->mUnk_10.func_02016d6c(0, 7, v2);
+    a0->mUnk_10.func_02016d6c(0, 8, v1);
 }
 
 void CMultiPlayLevelUpScene::func_ov026_020da380(s32 a1) {

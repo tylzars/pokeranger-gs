@@ -64,7 +64,7 @@ void CDoubleScreenObject::func_v2(s32 a1) {
     s32 v3;
 
     if (mUnk_1d8 & 0x20000000) {
-        ((ScriptRunner *) ((u8 *) this + 0x5e4))->ExecInstructions(0xfffff);
+        mUnk_5e4.ExecInstructions(0xfffff);
     }
     switch (mUnk_1d4) {
         case 4:
@@ -88,7 +88,7 @@ void CDoubleScreenObject::func_v2(s32 a1) {
             break;
     }
     CActor::func_v2(a1);
-    v1 = (CActorIcon *) ((u8 *) this + 0x200);
+    v1 = &mUnk_200;
     v1->func_v0(a1);
     func_ov025_020d1d78();
     func_ov025_020d1e00();
@@ -347,4 +347,3 @@ void CDoubleScreenObject::func_ov025_020d1f4c(s32 a1) {
     mUnk_b0.mUnk_38 = 0;
     mUnk_1d4 = 1;
 }
-

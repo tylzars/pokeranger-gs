@@ -161,14 +161,14 @@ void Unkov026_020dc3b0Z::func_ov026_020dc3b0(s32 a1) {
 }
 
 void CMultiPlayQuestSelectMemberScene::func_v29() {
-    ((UnkStruct_02016094 *) ((s32) this + 0x10))->func_02017b80(7, 0, 0x100, 0x10, 0x28, 0xd0, 0x70, 7, 9, 8, 6, 3);
-    ((UnkStruct_02016094 *) ((s32) this + 0x10))->func_02017c30(2, 1, 0, 5, 4, 3);
+    mUnk_10.func_02017b80(7, 0, 0x100, 0x10, 0x28, 0xd0, 0x70, 7, 9, 8, 6, 3);
+    mUnk_10.func_02017c30(2, 1, 0, 5, 4, 3);
     func_ov026_020dcaec();
 }
 
 void CMultiPlayQuestSelectMemberScene::func_v30() {
-    ((UnkStruct_02016094 *) ((s32) this + 0x10))->func_02016d6c(0, 2, 0);
-    ((UnkStruct_02016094 *) ((s32) this + 0x10))->func_02016d6c(1, 0x16, 1);
+    mUnk_10.func_02016d6c(0, 2, 0);
+    mUnk_10.func_02016d6c(1, 0x16, 1);
     func_02062400(1, 0x16, 0);
 }
 

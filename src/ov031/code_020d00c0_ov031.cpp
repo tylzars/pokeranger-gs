@@ -75,9 +75,9 @@ void CSaveBetweenChaptersScene::LoadResource() {
     ((&data_020bd32c))->func_0205c668();
     *(u16 *) ((u8 *) (s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x2c) = *(u16 *) ((u8 *) v2);
     Set31_((struct Xy31_ *) ((u8 *) (s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x24),
-           *(s16 *) ((u8 *) v2 + 4) << 0xc, *(s16 *) ((u8 *) v2 + 6) << 0xc);
+           v2->mUnk_04 << 0xc, v2->mUnk_06 << 0xc);
     *(u8 *) ((u8 *) (s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x2f) = 0;
-    OS_SPrintf((char *) sp0, "c%03d_start", *(u8 *) ((u8 *) v2 + 8));
+    OS_SPrintf((char *) sp0, "c%03d_start", v2->mUnk_08);
     data_020bd32c.func_0205c4d4((char *) sp0, 1);
     v4 = 0;
     v5 = (s32) data_020bd32c.mUnk_00;

@@ -105,7 +105,7 @@ void CSignMemoInputState::func_v0(struct Unkov030_020d05e0 *a1) {
     mUnk_c80 = NULL;
     mUnk_c84 = 3;
     *(s32 *) ((u8 *) a1 + 0x90) = 0;
-    *(s32 *) ((u8 *) a1 + 0x58) &= ~4;
+    a1->mUnk_58 &= ~4;
     mUnk_0c = new UnkStruct_0201fa34();
     mUnk_0c->func_0201fad4(0x230f, 0x2310);
     mUnk_0c->func_02020b70();
@@ -358,7 +358,7 @@ void CSignMemoInputState::func_v10(struct Unkov030_020d05e0 *param_1, s32 a2) {
 void CSignMemoInputState::func_v11(struct Unkov030_020d44f4Y *a1) {
     struct Unk02010668 *v1;
 
-    v1 = ((CActorDataManage *) (((s32) a1) + 0x18))->func_0200e724(0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
+    v1 = a1->mUnk_18.func_0200e724(0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
     ((struct Unkov030_020d4fa0Z *) &mUnk_40)->func_ov030_020d4fa0();
     mUnk_40.func_0203ead4(v1);
     mUnk_40.mUnk_c28 = 0x1000;

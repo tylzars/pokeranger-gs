@@ -877,7 +877,7 @@ CFieldWildPokemon *CFieldContext::func_v15() {
 }
 
 Unk020031ac *CFieldPokemon::func_v11() {
-    return (Unk020031ac *) ((s32) this + 0x83c);
+    return &mUnk_83c;
 }
 
 struct Unk02022d24Y_2;

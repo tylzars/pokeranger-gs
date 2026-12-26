@@ -368,7 +368,7 @@ s32 CNameEntryScene::func_v2() {
 }
 
 void CNameEntryScene::func_v3() {
-    ((UnkStruct_02016094 *) (((s32) this) + 0x14))->func_020182e8();
+    mUnk_14.func_020182e8();
 }
 
 void CNameEntryScene::func_v5() {}

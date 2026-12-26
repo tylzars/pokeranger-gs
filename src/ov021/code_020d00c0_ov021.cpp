@@ -220,9 +220,9 @@ void CNameEntryUsScene::LoadResource() {
     mUnk_14.func_02016704(0, 79, 1, 0x1000115, -1, -1);
     mUnk_14.func_02016704(0, 80, 2, 0x1000115, -1, -1);
     mUnk_14.func_02016704(0, 81, 3, 0x1000115, -1, -1);
-    (&mUnk_14)->func_02016750(0, 80, v1->func_0200918c(0x10000ff, 1), (&mUnk_14)->func_02017408(0, 8) + 3, 5, 1, 0, 0);
-    (&mUnk_14)->func_02016750(0, 80, v1->func_0200918c(0x10000ff, 2), (&mUnk_14)->func_02017408(0, 9) + 3, 5, 1, 0, 0);
-    (&mUnk_14)->func_02016750(0, 80, v1->func_0200918c(0x10000ff, 3), (&mUnk_14)->func_02017408(0, 10) + 1, 5, 1, 0, 0);
+    mUnk_14.func_02016750(0, 80, v1->func_0200918c(0x10000ff, 1), mUnk_14.func_02017408(0, 8) + 3, 5, 1, 0, 0);
+    mUnk_14.func_02016750(0, 80, v1->func_0200918c(0x10000ff, 2), mUnk_14.func_02017408(0, 9) + 3, 5, 1, 0, 0);
+    mUnk_14.func_02016750(0, 80, v1->func_0200918c(0x10000ff, 3), mUnk_14.func_02017408(0, 10) + 1, 5, 1, 0, 0);
     mUnk_14.func_02016750(0, 81, v1->func_0200918c(0x10000ff, 5), 52, 5, 1, 1, 0);
     mUnk_14.func_02016704(0, 82, 0, 0x1000115, -1, -1);
     mUnk_14.func_02016704(0, 83, 1, 0x1000115, -1, -1);
@@ -242,7 +242,7 @@ void CNameEntryUsScene::LoadResource() {
 }
 
 void CNameEntryUsScene::ReleaseResource() {
-    (((class UnkStruct_02016094 *) (((s32) this) + 0x14)))->func_02017d5c();
+    ((&mUnk_14))->func_02017d5c();
     data_020aa770.func_02009094();
 }
 
@@ -389,7 +389,7 @@ s32 CNameEntryUsScene::func_v2() {
 }
 
 void CNameEntryUsScene::func_v3() {
-    ((UnkStruct_02016094 *) (((s32) this) + 0x14))->func_020182e8();
+    mUnk_14.func_020182e8();
 }
 
 void CNameEntryUsScene::func_v5() {}
@@ -683,10 +683,10 @@ void CNameEntryUsScene::func_ov021_020d1934(s32 a1) {
 }
 
 void CNameEntryUsScene::func_ov021_020d1b14() {
-    ((UnkStruct_02016094 *) ((s32) this + 0x14))->func_02016c84(0, 8, 5);
-    ((UnkStruct_02016094 *) ((s32) this + 0x14))->func_02016c84(0, 9, 5);
-    ((UnkStruct_02016094 *) ((s32) this + 0x14))->func_02016c84(0, 0xa, 5);
-    ((UnkStruct_02016094 *) ((s32) this + 0x14))->func_02016c84(0, *(s32 *) ((u8 *) this + 0x23ac) + 8, 4);
+    mUnk_14.func_02016c84(0, 8, 5);
+    mUnk_14.func_02016c84(0, 9, 5);
+    mUnk_14.func_02016c84(0, 0xa, 5);
+    mUnk_14.func_02016c84(0, mUnk_23ac + 8, 4);
 }
 
 void CNameEntryUsScene::func_ov021_020d1b78() {

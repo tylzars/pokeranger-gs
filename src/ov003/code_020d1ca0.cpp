@@ -1105,13 +1105,13 @@ s32 CCaptureContext::func_ov003_020d39bc() {
 }
 
 s32 CCaptureContext::func_ov003_020d3a14() {
-    if ((*(u8 *) ((u8 *) this + 0x2d) & 1) != 0) {
+    if ((mUnk_2d & 1) != 0) {
         return 0;
     }
     if (data_ov003_0211e22c->func_ov003_020f3b38() != 0) {
         return 1;
     }
-    return *(u8 *) ((u8 *) this + 0x4e) != 0;
+    return mUnk_4e != 0;
 }
 
 static inline CCapturePlayer *func_ov003_020d3a5c_inline(Unkov003_020e45d8 *manager) {
@@ -1142,7 +1142,7 @@ void CCaptureContext::func_ov003_020d3a5c() {
         d->mUnk_07 = p->func_v6();
         d->mUnk_04 = p->mUnk_08;
         d->mUnk_00 = p->mUnk_04;
-        d->mUnk_09 = ((Unkov003_020d52bc *) ((u8 *) this + 0x60))->func_ov003_020d52bc();
+        d->mUnk_09 = mUnk_60.func_ov003_020d52bc();
         d->mUnk_0a = p->mUnk_8c;
         d->mUnk_0c = c->mUnk_8a;
         for (s32 i = 0; i < d->mUnk_0c; i++) {

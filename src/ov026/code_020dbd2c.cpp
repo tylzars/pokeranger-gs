@@ -101,8 +101,8 @@ void CMultiPlayQuestSelectLeaderScene::func_v29() {
 }
 
 void CMultiPlayQuestSelectLeaderScene::func_v30() {
-    ((UnkStruct_02016094 *) ((s32) this + 0x10))->func_02016d6c(0, 2, 1);
-    ((UnkStruct_02016094 *) ((s32) this + 0x10))->func_02016d6c(1, 0x16, 0);
+    mUnk_10.func_02016d6c(0, 2, 1);
+    mUnk_10.func_02016d6c(1, 0x16, 0);
 }
 
 void CMultiPlayQuestSelectLeaderScene::func_v31() {
@@ -173,4 +173,3 @@ void CMultiPlayQuestSelectLeaderScene::func_ov026_020dc144() {
         v1--;
     } while (v1 >= 0);
 }
-
