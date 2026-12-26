@@ -178,6 +178,16 @@ struct Unk020a4238 data_020a4238[20] = {
     {(void (*)(void)) func_02038a0c, 0}, {(void (*)(void)) func_02038f5c, 0}, {(void (*)(void)) func_020392e4, 0},
     {(void (*)(void)) func_02039924, 0}, {(void (*)(void)) func_02039e60, 0}, {(void (*)(void)) func_02039c6c, 0},
     {(void (*)(void)) func_0203a14c, 0}, {(void (*)(void)) func_02039924, 0}};
+const struct Unk0209bdb8 data_0209c206 = {2, {0, 0}, 4096, -128, 0};
+const struct Unk0209bdb8 data_0209c1fc = {2, {0, 0}, 0x1000, -64, 0};
+const struct Unk0209bdb8 data_0209c1de = {2, {0, 0}, 2048, -256, 0};
+const struct Unk0209bdb8 data_0209c1ca = {2, {0, 0}, 0x1000, -512, 0};
+const struct Unk0209bdb8 data_0209c1f2 = {1, {0, 0}, 0, 0x400, 0x1000};
+const struct Unk0209bdb8 data_0209c1d4 = {1, {0, 0}, 0xa80, 0x40, 0xd68};
+const struct Unk0209bdb8 data_0209c1e8 = {2, {0, 0}, 0xd00, -128, 0xb00};
+const struct Unk0209bdb8 data_0209c1c0 = {2, {0, 0}, 0x1000, -64, 0};
+const struct Unk0209bdd8 data_0209c210 = {0x1000, 0x1000, 5, 0x66, 0x1800, 0, 0x3000, 0, 0, 0};
+const struct Unk0209bdd8 data_0209c238 = {0x1000, 0x1000, 5, 0x33, 0x1400, 0, 0x1400, 0, 0, 0};
 
 struct A6ee8 {
     u8 pad_00[0x80];
@@ -241,11 +251,6 @@ void CEnvEffMassEmitter::func_v29() {
 }
 
 typedef s32 (*FN)(...);
-
-const struct Unk0209bdb8 data_0209c1c0 = {2, {0, 0}, 0x1000, -64, 0};
-const struct Unk0209bdb8 data_0209c1fc = {2, {0, 0}, 0x1000, -64, 0};
-const struct Unk0209bdd8 data_0209c210 = {0x1000, 0x1000, 5, 0x66, 0x1800, 0, 0x3000, 0, 0, 0};
-const struct Unk0209bdd8 data_0209c238 = {0x1000, 0x1000, 5, 0x33, 0x1400, 0, 0x1400, 0, 0, 0};
 
 struct Unk02037054A {
     /* 000 */ u8 pad_00[0x27c];
@@ -658,8 +663,6 @@ void CEnvEffMassEmitter::func_02037b38(s32 a1, struct Unk0202cd98C *a2) {
     func_020293ec(&((struct Unk02037b38 *) this)->mUnk_330[a1], a1);
 }
 
-const struct Unk0209bdb8 data_0209c206 = {2, {0, 0}, 4096, -128, 0};
-
 void func_02037c78(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02038960C *a2) {
     s32 v1;
     s32 v2;
@@ -979,8 +982,6 @@ void func_02038614(struct Unk02038614Y *a0, struct Unk02038614X *a1, struct Unk0
     }
 }
 
-const struct Unk0209bdb8 data_0209c1ca = {2, {0, 0}, 0x1000, -512, 0};
-
 void func_020388a0(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02038960C *a2) {
     u32 v3;
 
@@ -1261,12 +1262,8 @@ void func_02038f5c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
     func_020307c4(&a2->mUnk_58, 1);
 }
 
-const struct Unk0209bdb8 data_0209c1de = {2, {0, 0}, 2048, -256, 0};
-
-extern const u8 data_0209c1d4[10];
-extern const u8 data_0209c1e8[10];
-const u8 data_0209c1d4[10] = {1, 0, 0, 0, 0x80, 0xa, 0x40, 0, 0x68, 0xd};
-const u8 data_0209c1e8[10] = {2, 0, 0, 0, 0, 0xd, 0x80, 0xff, 0, 0xb};
+extern const struct Unk0209bdb8 data_0209c1d4;
+extern const struct Unk0209bdb8 data_0209c1e8;
 
 void func_020392e4(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk020392e4X *a2) {
     s32 v1;
@@ -1422,8 +1419,6 @@ void CEnvEffMassEmitter::func_v10(struct UnkS32x2 *a1, s32 a2) {
     } while (v2 < mUnk_3ec);
 }
 
-extern const u8 data_0209c1d4[];
-extern const u8 data_0209c1e8[];
 s32 func_02023088(...);
 
 static inline s16 func_02039924_sin(s32 a) {
@@ -1480,7 +1475,7 @@ void func_02039924(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         a1->mUnk_46 += a1->mUnk_64;
         u16 end = a1->mUnk_48 + a1->mUnk_64;
         if (a1->mUnk_46 >= a1->mUnk_48 && a1->mUnk_46 < end) {
-            func_02030dc8((struct Unk0209bdb8 *) data_0209c1e8, (struct Unk02030ad0B *) a2->mUnk_98);
+            func_02030dc8((struct Unk0209bdb8 *) &data_0209c1e8, (struct Unk02030ad0B *) a2->mUnk_98);
             a1->mUnk_3a = 1;
         }
     }
@@ -1501,8 +1496,8 @@ void func_02039924(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         }
         a1->mUnk_44 = (a1->mUnk_44 + 1) % 3;
         a1->mUnk_54 = a1->mUnk_50 + (u16) (s32) data_020c20bc_inline(a1->mUnk_52 - a1->mUnk_50) << 0xc;
-        func_0203068c(&a2->mUnk_58, (u16) (s32) data_020c20bc_inline(0x20));
-        func_02030dc8((struct Unk0209bdb8 *) data_0209c1d4, (struct Unk02030ad0B *) a2->mUnk_98);
+        func_0203068c((struct Unk020305c4B *) a2->mUnk_58, (u16) (s32) data_020c20bc_inline(0x20));
+        func_02030dc8((struct Unk0209bdb8 *) &data_0209c1d4, (struct Unk02030ad0B *) a2->mUnk_98);
         a1->mUnk_3a = 0;
     }
     a2->mUnk_00 = a2->mUnk_9c;
@@ -1556,8 +1551,6 @@ void func_02039c6c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         a1->mUnk_68 = v16 - 1;
     }
 }
-
-const struct Unk0209bdb8 data_0209c1f2 = {1, {0, 0}, 0, 0x400, 0x1000};
 
 // non-matching: size, frame
 static inline s32 func_02039e60_inline(s32 x, s32 y) {
