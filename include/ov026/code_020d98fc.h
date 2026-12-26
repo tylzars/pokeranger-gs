@@ -47,7 +47,6 @@ struct Unkov026_020da128Z {
 
 class UnkStruct_ov026_020e6d70 {
 public:
-    ~UnkStruct_ov026_020e6d70();
     void func_ov026_020da410();
     void func_ov026_020da414();
     void func_ov026_020da420(s32 a1);

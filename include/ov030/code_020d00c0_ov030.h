@@ -21,7 +21,6 @@ struct Unkov030_020d5e30;
 class CSignMemoContext {
 public:
     CSignMemoContext() : mUnk_50(0), mUnk_54(0), mUnk_58(3), mUnk_5c(0), mUnk_60(-1), mUnk_8c(0) {}
-    ~CSignMemoContext();
     virtual void *func_v0(s32 a1);
     void func_ov030_020d0700();
 

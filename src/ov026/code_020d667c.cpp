@@ -486,8 +486,5 @@ extern s32 data_ov026_020e6d60;
 
 extern s32 data_ov026_020e6d60;
 
-inline CCsv2BinData::~CCsv2BinData() {}
-
 // non-matching: size, frame
 
-UnkStruct_ov026_020e6d70 data_ov026_020e6d70;

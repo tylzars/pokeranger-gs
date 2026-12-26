@@ -480,8 +480,6 @@ struct Unk02010668 *CCommuWaitingRoomContext::func_ov002_02115308(s32 a1, s32 a2
     return v5;
 }
 
-CCommuWaitingRoomState data_ov002_0212cf00;
-
 s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     s32 b;
     s32 c;

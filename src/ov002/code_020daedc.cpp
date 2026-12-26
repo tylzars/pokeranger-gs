@@ -1,32 +1,4 @@
-#include "ov002/code_020daedc.h"
-#include "ov002/code_020da1d0.h"
-#include "main/code_02000b98.h"
-#include "main/code_0200191c.h"
-#include "main/code_02001de8.h"
-#include "main/code_0200910c.h"
-#include "main/code_02012314.h"
-#include "main/code_02016094.h"
-#include "main/code_02022580.h"
-#include "main/code_020228ec.h"
-#include "main/code_0202271c.h"
-#include "main/code_0205167c.h"
-#include "main/code_02051c24.h"
-#include "main/code_020524c8.h"
-#include "main/code_020522c0.h"
-#include "main/code_02059f14.h"
-#include "main/code_0205aab0.h"
-#include "ov002/code_020d2f50.h"
-#include "ov002/code_020d3a54.h"
-#include "ov002/code_0210132c.h"
-#include "ov002/code_020d5920.h"
-#include "ov002/code_02104334.h"
-#include "ov002/code_020e9be0.h"
-#include "ov002/code_020d4a24.h"
-#include "ov002/code_020d8404_ov002.h"
 #include "ov002/code_02101bac.h"
-#include "main/code_02003ca0.h"
-#include "main/code_02004398.h"
-#include "main/code_0205c000.h"
 
 CFieldActorEffectManage::CFieldActorEffectManage() {
     mUnk_14 = 0;
@@ -263,4 +235,3 @@ void CFieldActorEffectManage::func_ov002_020db374(UnkStruct_02051784 *a1, s32 a2
     v4[v3] = v4[v3] & ~(1 << v2);
 }
 
-CFieldNormalState data_ov002_02126158;

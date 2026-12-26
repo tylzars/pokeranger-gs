@@ -39,15 +39,19 @@ src/ov026/code_020d40f0.cpp:
 // provisional: file name and boundaries
 src/ov026/code_020d667c.cpp:
     .text       start:0x020d667c end:0x020d7e0c
-    .init       start:0x020e606c end:0x020e60b4
-    .ctor       start:0x020e60b4 end:0x020e60b8
     .data       start:0x020e6534 end:0x020e6564
-    .bss        start:0x020e6d64 end:0x020e6da0
 
 // provisional: file name and boundaries
 src/ov026/code_020d7e0c.cpp:
-    .text       start:0x020d7e0c end:0x020da474
+    .text       start:0x020d7e0c end:0x020da410
     .data       start:0x020e6564 end:0x020e6610
+
+// provisional: file name and boundaries
+src/ov026/code_020da410.cpp:
+    .init       start:0x020e606c end:0x020e60b4
+    .ctor       start:0x020e60b4 end:0x020e60b8
+    .bss        start:0x020e6d64 end:0x020e6da0
+    .text       start:0x020da410 end:0x020da474
 
 // provisional: file name and boundaries
 src/ov026/code_020da474.cpp:
