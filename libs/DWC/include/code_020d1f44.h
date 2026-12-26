@@ -5,16 +5,17 @@
 #include "code_020d11a0.h"
 #include "code_020d2934.h"
 
-struct Unkov027_020d1f44;
+struct PlayerExchangeWork;
 
-struct Unkov027_020d1f44 {
+// The work block of the exchange of player data after a session starts.
+struct PlayerExchangeWork {
     /* 000 */ s32 mContext;
     /* 004 */ MATHRandContext32 mRand;
     /* 01c */ void (*mUpdateFunc)(void);
     /* 020 */ u16 mUnk_20;
     /* 022 */ u8 mUnk_22;
     /* 023 */ u8 mSenderAid;
-    /* 024 */ struct Unkov027_020d14c8 *mPlayerData[16];
+    /* 024 */ struct PlayerProfile *mPlayerData[16];
     /* 064 */ u8 mRecvBuf[0x358];
     /* 3bc */ u8 mReceived;
     /* 3bd */ u8 mUnk_3bd[16];
@@ -44,7 +45,7 @@ void func_ov027_020d20f4(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unkov027_020d1f44 *data_ov027_020eaca0;
+extern struct PlayerExchangeWork *data_ov027_020eaca0;
 #ifdef __cplusplus
 }
 #endif

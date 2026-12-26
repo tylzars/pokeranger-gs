@@ -6,10 +6,10 @@ s32 func_ov027_020d0d4c(void) {
     return 0x401190;
 }
 
-struct Unkov027_020d0ddc *func_020010ec();
+struct CommandDispatcher *func_020010ec();
 
-void func_ov027_020d0d58(struct Unkov027_020d1004 *a0, s32 a1, s32 a2) {
-    struct Unkov027_020d0ddc **v1;
+void func_ov027_020d0d58(struct CommandHandler *a0, s32 a1, s32 a2) {
+    struct CommandDispatcher **v1;
     s32 v2;
 
     if (!data_ov027_020eac8c) {
@@ -27,4 +27,4 @@ void func_ov027_020d0d58(struct Unkov027_020d1004 *a0, s32 a1, s32 a2) {
     data_ov027_020eac8c->mUnk_14 = 0;
 }
 
-struct Unkov027_020d0ddc *data_ov027_020eac8c;
+struct CommandDispatcher *data_ov027_020eac8c;

@@ -3,6 +3,6 @@
 #include "code_020d1e04.h"
 #include "code_020d1600.h"
 
-struct Unkov027_020d1530 *func_ov027_020d1e04(void) {
+struct SessionProfile *func_ov027_020d1e04(void) {
     return data_ov027_020eac94.mWork->mUnk_d90;
 }

@@ -20,7 +20,7 @@ struct Unkov027_020d0ea0Z;
 struct Unkov027_020d0f8cX;
 struct Unkov027_020d0f8cY;
 struct Unkov027_020d0f8cZ;
-struct Unkov027_020d14c8;
+struct PlayerProfile;
 struct Unkov027_020d14e8Z;
 struct Unkov027_020d166c;
 struct Unkov027_020d3cf4;
@@ -117,7 +117,7 @@ void func_ov027_020d110c(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-struct Unkov027_020d14c8 *func_ov027_020d1484(s32 a0);
+struct PlayerProfile *func_ov027_020d1484(s32 a0);
 #ifdef __cplusplus
 }
 #endif

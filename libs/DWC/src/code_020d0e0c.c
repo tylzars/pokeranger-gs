@@ -26,7 +26,7 @@ s32 func_ov027_020d0fec(void);
 s32 func_ov027_020d0ff4(void);
 s32 func_ov027_020d0ffc(void);
 
-const struct Unkov027_020d1004 data_ov027_020e9e80[21] = {{0, func_ov027_020d0fec, 0},
+const struct CommandHandler data_ov027_020e9e80[21] = {{0, func_ov027_020d0fec, 0},
                                                           {0, func_ov027_020d0fec, 0},
                                                           {func_ov027_020d5388, func_ov027_020d0fec, 0},
                                                           {func_ov027_020d1310, func_ov027_020d1240, 0},
@@ -50,8 +50,8 @@ const struct Unkov027_020d1004 data_ov027_020e9e80[21] = {{0, func_ov027_020d0fe
 
 void func_ov027_020d0e0c(s32 a0, s32 a1, s32 a2, void *a3) {
     s32 (*v1)();
-    struct Unkov027_020d0ddc *v2;
-    struct Unkov027_020d0ddc *v3;
+    struct CommandDispatcher *v2;
+    struct CommandDispatcher *v3;
 
     if (a1 < 0x16) {
         v1 = data_ov027_020e9e80[a1].mUnk_00;
@@ -77,7 +77,7 @@ void func_ov027_020d0e0c(s32 a0, s32 a1, s32 a2, void *a3) {
 s32 func_ov027_020d0ea0(s32 a0) {
     s32 v1;
     s32 (*v2)();
-    struct Unkov027_020d0ddc *v3;
+    struct CommandDispatcher *v3;
 
     v1 = 0;
     if (a0 < 0x16) {
@@ -108,7 +108,7 @@ s32 func_ov027_020d0f30(s32 a0) {
 }
 
 s32 func_ov027_020d0f8c(s32 a0, s32 a1, s32 a2) {
-    struct Unkov027_020d0ddc *v1;
+    struct CommandDispatcher *v1;
 
     if (a0 < 0x16) {
         return data_ov027_020e9e80[a0].mUnk_08(a1, 0, a2);

@@ -2,13 +2,13 @@
 
 #include "types.h"
 
-struct Unkov027_020d1530;
+struct SessionProfile;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-struct Unkov027_020d1530 *func_ov027_020d1e04(void);
+struct SessionProfile *func_ov027_020d1e04(void);
 
 #ifdef __cplusplus
 }

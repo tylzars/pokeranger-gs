@@ -41,7 +41,7 @@ s32 func_ov027_020d17f0(void) {
 }
 
 s32 func_ov027_020d18cc(void) {
-    struct Unkov027_020d1a14B *v1;
+    struct ConnectionWork *v1;
 
     v1 = data_ov027_020eac94.mWork;
     if (v1 != 0 && v1->mEndState == 0) {

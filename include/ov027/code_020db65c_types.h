@@ -18,7 +18,7 @@ struct UnkStruct_02004304;
 class CActor;
 class CRangerNetScene;
 class UnkStruct_ov027_020e8de0;
-struct Unkov027_020d14c8;
+struct PlayerProfile;
 class UnkStruct_ov027_020e2978;
 
 class UnkStruct_ov027_020e3984 {
@@ -179,7 +179,7 @@ public:
     /* 004 */ u8 mUnk_04[0x3a8];
     /* 3ac */ s32 mUnk_3ac;
     /* 3b0 */ s32 mUnk_3b0;
-    /* 3b4 */ struct Unkov027_020d14c8 *mUnk_3b4;
+    /* 3b4 */ struct PlayerProfile *mUnk_3b4;
     /* 3b8 */ CRangerNetScene *mUnk_3b8;
     /* 3bc */ void *mUnk_3bc;
     /* 3c0 */ s32 mUnk_3c0;

@@ -4,14 +4,14 @@
 #include "math_rand.h"
 #include "code_020d1600.h"
 
-struct Unkov027_020d2c04;
+struct SessionSyncWork;
 
 
-struct Unkov027_020d2c04 {
+struct SessionSyncWork {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ MATHRandContext32 mRand;
     /* 20 */ void (*mUpdateFunc)(void);
-    /* 24 */ struct Unkov027_020d1530 *mUnk_24;
+    /* 24 */ struct SessionProfile *mUnk_24;
     /* 28 */ u8 pad_28[0x6];
     /* 2e */ u16 mWaitTimer;
     /* 30 */ u8 mUnk_30;
@@ -44,7 +44,7 @@ void func_ov027_020d2a08(void (*a0)(void), s32 a1);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unkov027_020d2c04 *data_ov027_020eaca4;
+extern struct SessionSyncWork *data_ov027_020eaca4;
 #ifdef __cplusplus
 }
 #endif

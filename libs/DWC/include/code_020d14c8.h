@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_ov027_020d14c8(struct Unkov027_020d14c8 *a0);
+void func_ov027_020d14c8(struct PlayerProfile *a0);
 
 #ifdef __cplusplus
 }

@@ -3,9 +3,10 @@
 #include "types.h"
 #include "code_02085794.h"
 
-struct Unkov027_020d14c8;
+struct PlayerProfile;
 
-struct Unkov027_020d14c8 {
+// The name and number that a player sends to the others.
+struct PlayerProfile {
     /* 00 */ u16 mName[0x8];
     /* 10 */ s32 mNumber;
     /* 14 */ u8 pad_14[0x5];
@@ -13,20 +14,22 @@ struct Unkov027_020d14c8 {
     /* 1a */ u8 pad_1a[0x6];
 };
 
-struct Unkov027_020d11a0C;
+struct PlayerTable;
 
-struct Unkov027_020d11a0B {
+// The entry of one player of the session.
+struct PlayerEntry {
     /* 00 */ u8 pad_00[0x20];
-    /* 20 */ struct Unkov027_020d14c8 mData;
+    /* 20 */ struct PlayerProfile mData;
     /* 40 */ u8 pad_40[0x1c];
     /* 5c */ u8 mMacAddress[6];
     /* 62 */ u8 mAid;
     /* 63 */ u8 pad_63[0x5];
 };
 
-struct Unkov027_020d11a0C {
-    /* 000 */ struct Unkov027_020d11a0B mPlayers[8];
-    /* 340 */ struct Unkov027_020d14c8 *mPlayerData[20];
+// The entries of all players and their states.
+struct PlayerTable {
+    /* 000 */ struct PlayerEntry mPlayers[8];
+    /* 340 */ struct PlayerProfile *mPlayerData[20];
     /* 390 */ u8 mPlayerState[8];
     /* 398 */ u8 mUnk_398;
     /* 399 */ u8 mHasOtherPlayer;
@@ -41,8 +44,8 @@ void func_ov027_020d11a0(void);
 void func_ov027_020d11fc(void);
 s32 func_ov027_020d1240(void);
 void func_ov027_020d1248(void);
-void func_ov027_020d1264(s32 a0, s32 a1, struct Unkov027_020d11a0B *a2);
-void func_ov027_020d1310(s32 a0, s32 a1, struct Unkov027_020d11a0B *a2);
+void func_ov027_020d1264(s32 a0, s32 a1, struct PlayerEntry *a2);
+void func_ov027_020d1310(s32 a0, s32 a1, struct PlayerEntry *a2);
 void func_ov027_020d13c8(s32 a0);
 void func_ov027_020d1400(void);
 
@@ -53,7 +56,7 @@ void func_ov027_020d1400(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unkov027_020d11a0C *data_ov027_020eac90;
+extern struct PlayerTable *data_ov027_020eac90;
 #ifdef __cplusplus
 }
 #endif

@@ -2,18 +2,20 @@
 
 #include "types.h"
 
-struct Unkov027_020d1004;
+struct CommandHandler;
 
-struct Unkov027_020d0ddc;
+struct CommandDispatcher;
 
-struct Unkov027_020d1004 {
+// How one command of the session is handled: its receiver, and the size and buffer of its data.
+struct CommandHandler {
     /* 0 */ s32 (*mUnk_00)();
     /* 4 */ s32 (*mUnk_04)(void);
     /* 8 */ s32 (*mUnk_08)();
 };
 
-struct Unkov027_020d0ddc {
-    /* 00 */ struct Unkov027_020d1004 *mTable;
+// The game's command table and the context that its handlers are given.
+struct CommandDispatcher {
+    /* 00 */ struct CommandHandler *mTable;
     /* 04 */ s32 mTableCount;
     /* 08 */ s32 mContext;
     /* 0c */ u8 mReported[8];
@@ -35,7 +37,7 @@ void func_ov027_020d10c0(s32 a0);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unkov027_020d0ddc *data_ov027_020eac8c;
+extern struct CommandDispatcher *data_ov027_020eac8c;
 #ifdef __cplusplus
 }
 #endif

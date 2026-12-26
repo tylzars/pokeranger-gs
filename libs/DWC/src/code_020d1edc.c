@@ -5,10 +5,10 @@
 #include "code_020d5344.h"
 #include "code_020d1f44.h"
 
-struct Unkov027_020d1f44 *func_020010ec();
+struct PlayerExchangeWork *func_020010ec();
 
 void func_ov027_020d1edc(s32 a0) {
-    struct Unkov027_020d1f44 *v1;
+    struct PlayerExchangeWork *v1;
 
     if (data_ov027_020eaca0) {
         return;
@@ -22,4 +22,4 @@ void func_ov027_020d1edc(s32 a0) {
     ((s32(*)()) func_ov027_020d53b8)(&data_ov027_020eaca0->mRand);
 }
 
-struct Unkov027_020d1f44 *data_ov027_020eaca0;
+struct PlayerExchangeWork *data_ov027_020eaca0;

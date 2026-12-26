@@ -10,7 +10,7 @@
 #include "code_020d2510.h"
 #include "code_020d2664.h"
 
-struct Unkov027_020d14c8;
+struct PlayerProfile;
 struct Unkov027_020d1f60Z;
 struct Unkov027_020d2124;
 struct Unkov027_020d2124B;

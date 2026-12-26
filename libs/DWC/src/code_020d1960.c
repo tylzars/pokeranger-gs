@@ -12,9 +12,9 @@
 
 void func_ov027_020d1960(void) {
     s32 v1;
-    struct Unkov027_020d1530 *v2;
-    struct Unkov027_020d1a14B *v3;
-    struct Unkov027_020d1a14B *v4;
+    struct SessionProfile *v2;
+    struct ConnectionWork *v3;
+    struct ConnectionWork *v4;
 
     v1 = func_ov027_020d2cac();
     v2 = func_ov027_020d1e04();

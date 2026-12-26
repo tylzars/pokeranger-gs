@@ -8,12 +8,12 @@ void *func_020010ec(s32 a0, s32 a1);
 s32 func_ov027_020d63ec(void);
 void func_ov027_020d1694(void);
 
-void func_ov027_020d1530(struct Unkov027_020d1530 *a0) {
+void func_ov027_020d1530(struct SessionProfile *a0) {
     if (data_ov027_020eac94.mWork != 0) {
         return;
     }
-    data_ov027_020eac94.mWork = func_020010ec(sizeof(struct Unkov027_020d1a14B), 0x20);
-    MI_CpuFill8(data_ov027_020eac94.mWork, 0, sizeof(struct Unkov027_020d1a14B));
+    data_ov027_020eac94.mWork = func_020010ec(sizeof(struct ConnectionWork), 0x20);
+    MI_CpuFill8(data_ov027_020eac94.mWork, 0, sizeof(struct ConnectionWork));
     data_ov027_020eac94.mWork->mUnk_d84 = func_020010ec(func_ov027_020d63ec(), 0x20);
     MI_CpuFill8(data_ov027_020eac94.mWork->mUnk_d84, 0, func_ov027_020d63ec());
     data_ov027_020eac94.mWork->mGgid = 0x333;
@@ -28,4 +28,4 @@ void func_ov027_020d15c8(s32 a0, s32 a1) {
     data_ov027_020eac94.mWvrState = 2;
 }
 
-struct Unkov027_020d1a14 data_ov027_020eac94;
+struct ConnectionGlobals data_ov027_020eac94;

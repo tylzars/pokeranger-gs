@@ -2,16 +2,18 @@
 
 #include "types.h"
 
-struct Unkov027_020d1a14;
+struct ConnectionGlobals;
 
-struct Unkov027_020d1a14B;
+struct ConnectionWork;
 
-struct Unkov027_020d1530 {
+// What the game gives to open a session.
+struct SessionProfile {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 mUnk_10;
 };
 
-struct Unkov027_020d1a14B {
+// The work block of the wireless connection.
+struct ConnectionWork {
     /* 000 */ s32 mUnk_00;
     /* 004 */ u8 mMode;
     /* 005 */ u8 mUnk_05;
@@ -29,7 +31,7 @@ struct Unkov027_020d1a14B {
     /* d88 */ s32 mUnk_d88;
     /* d8c */ u8 mUnk_d8c;
     /* d8d */ u8 pad_d8d[0x3];
-    /* d90 */ struct Unkov027_020d1530 *mUnk_d90;
+    /* d90 */ struct SessionProfile *mUnk_d90;
     /* d94 */ s32 mGgid;
     /* d98 */ u16 mChannel;
     /* d9a */ u16 mInitialConnectedBitmap;
@@ -47,10 +49,10 @@ struct Unkov027_020d1a14B {
     /* da2 */ u8 pad_da2[0x2];
 };
 
-struct Unkov027_020d1a14 {
+struct ConnectionGlobals {
     /* 0 */ u16 mTgid;
     /* 4 */ s32 mWvrState;
-    /* 8 */ struct Unkov027_020d1a14B *mWork;
+    /* 8 */ struct ConnectionWork *mWork;
 };
 
 #ifdef __cplusplus
@@ -67,7 +69,7 @@ s32 func_ov027_020d1638(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unkov027_020d1a14 data_ov027_020eac94;
+extern struct ConnectionGlobals data_ov027_020eac94;
 #ifdef __cplusplus
 }
 #endif

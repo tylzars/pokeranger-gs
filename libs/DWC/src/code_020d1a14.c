@@ -7,7 +7,7 @@ void func_ov027_020d5ecc(void *a0, s32 a1);
 void func_ov027_020d6830(void *a0, s32 a1, s32 a2, s32 a3);
 
 void func_ov027_020d1a14(void) {
-    struct Unkov027_020d1a14B *v1;
+    struct ConnectionWork *v1;
 
     v1 = data_ov027_020eac94.mWork;
     if (v1->mConnectedCount == func_ov027_020d1d48()) {

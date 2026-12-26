@@ -11,11 +11,11 @@ s32 func_ov027_020d20bc();
 s32 func_ov027_020d20c4();
 s32 func_ov027_020d20d8();
 
-const struct Unkov027_020d1004 data_ov027_020e9f7c[2] = {
+const struct CommandHandler data_ov027_020e9f7c[2] = {
     {func_ov027_020d209c, func_ov027_020d20bc, func_ov027_020d20c4}, {func_ov027_020d20d8, func_ov027_020d0fec, 0}};
 
 void func_ov027_020d10f0(s32 a0) {
-    func_ov027_020d0d58((struct Unkov027_020d1004 *) data_ov027_020e9f7c, 2, a0);
+    func_ov027_020d0d58((struct CommandHandler *) data_ov027_020e9f7c, 2, a0);
 }
 
 void *func_020010ec(s32 a0, s32 a1);
@@ -26,8 +26,8 @@ void func_ov027_020d110c(void) {
     if (data_ov027_020eac90 != 0) {
         return;
     }
-    data_ov027_020eac90 = func_020010ec(sizeof(struct Unkov027_020d11a0C), 4);
-    MI_CpuFill8(data_ov027_020eac90, 0, sizeof(struct Unkov027_020d11a0C));
+    data_ov027_020eac90 = func_020010ec(sizeof(struct PlayerTable), 4);
+    MI_CpuFill8(data_ov027_020eac90, 0, sizeof(struct PlayerTable));
     for (i = 0; i < 8; i++) {
         data_ov027_020eac90->mPlayerData[i] = &data_ov027_020eac90->mPlayers[i].mData;
         func_ov027_020d13c8(i);
@@ -37,4 +37,4 @@ void func_ov027_020d110c(void) {
     data_ov027_020eac90->mLastAid = 0;
 }
 
-struct Unkov027_020d11a0C *data_ov027_020eac90;
+struct PlayerTable *data_ov027_020eac90;

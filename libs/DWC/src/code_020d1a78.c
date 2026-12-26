@@ -16,18 +16,18 @@
 
 void func_ov027_020d1a78(u32 a0) {
     s32 v1;
-    struct Unkov027_020d1a14B *v2;
-    struct Unkov027_020d1a14B *v4;
-    struct Unkov027_020d1a14B *v5;
-    struct Unkov027_020d1a14B *v7;
+    struct ConnectionWork *v2;
+    struct ConnectionWork *v4;
+    struct ConnectionWork *v5;
+    struct ConnectionWork *v7;
     s32 v8;
     s32 v9;
-    struct Unkov027_020d1a14B *v10;
+    struct ConnectionWork *v10;
     s32 v11;
-    struct Unkov027_020d1a14B *v12;
+    struct ConnectionWork *v12;
     s32 v13;
     s32 v14;
-    struct Unkov027_020d1a14B *v15;
+    struct ConnectionWork *v15;
 
     v1 = func_ov027_020d5f50();
     func_ov027_020d1400();
