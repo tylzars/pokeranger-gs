@@ -13,6 +13,11 @@ class CSingleDigitCounter {
 public:
     CSingleDigitCounter();
     virtual ~CSingleDigitCounter();
+    void func_ov026_020d036c(class UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4);
+    void func_ov026_020d0390(class UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void func_ov026_020d03c8(s32 a1);
+    void func_ov026_020d040c(s32 a1);
+    void func_ov026_020d0424(s32 a1);
 
     /* 004 */ class UnkStruct_02016094 *mUnk_04;
     /* 008 */ s32 mUnk_08;
@@ -29,6 +34,8 @@ public:
     CDoubleDigitCounter();
     virtual ~CDoubleDigitCounter();
     void func_ov026_020d065c(s32 a1, s32 a2);
+    void func_ov026_020d0498(class UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void func_ov026_020d0730(s32 a1);
 
     /* 004 */ CSingleDigitCounter *mUnk_04;
     /* 008 */ CSingleDigitCounter *mUnk_08;
@@ -41,6 +48,9 @@ class CTripleDigitCounter {
 public:
     CTripleDigitCounter();
     virtual ~CTripleDigitCounter();
+    void func_ov026_020d0840(class UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void func_ov026_020d08d0(s32 a1, s32 a2);
+    void func_ov026_020d0978(s32 a1);
 
     /* 004 */ CSingleDigitCounter *mUnk_04;
     /* 008 */ CDoubleDigitCounter *mUnk_08;
@@ -52,6 +62,8 @@ public:
     CQuadrupleDigitCounter();
     virtual ~CQuadrupleDigitCounter();
     void func_ov026_020d0ba0(s32 a1, s32 a2);
+    void func_ov026_020d0b08(class UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    void func_ov026_020d0c74(s32 a1);
 
     /* 004 */ CDoubleDigitCounter *mUnk_04;
     /* 008 */ CDoubleDigitCounter *mUnk_08;
@@ -61,6 +73,9 @@ class CQuintupleDigitCounter {
 public:
     CQuintupleDigitCounter();
     virtual ~CQuintupleDigitCounter();
+    void func_ov026_020d0d84(class UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+    void func_ov026_020d0e24(s32 a1, s32 a2);
+    void func_ov026_020d0ee4(s32 a1);
 
     /* 004 */ CTripleDigitCounter *mUnk_04;
     /* 008 */ CDoubleDigitCounter *mUnk_08;

@@ -37,38 +37,38 @@ CSingleDigitCounter::CSingleDigitCounter() {
 
 CSingleDigitCounter::~CSingleDigitCounter() {}
 
-void func_ov026_020d036c(struct CSingleDigitCounter *a0, UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4) {
-    a0->mUnk_04 = a1;
-    a0->mUnk_08 = a2;
-    a0->mUnk_0c = a3;
-    a0->mUnk_10 = a4;
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1c = 0;
+void CSingleDigitCounter::func_ov026_020d036c(UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4) {
+    mUnk_04 = a1;
+    mUnk_08 = a2;
+    mUnk_0c = a3;
+    mUnk_10 = a4;
+    mUnk_14 = 0;
+    mUnk_18 = 0;
+    mUnk_1c = 0;
 }
 
-void func_ov026_020d0390(struct CSingleDigitCounter *a0, UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    func_ov026_020d036c(a0, a1, a2, a3, a4);
-    a0->mUnk_18 = a5;
-    a0->mUnk_1c = a6;
-    a0->mUnk_14 = 1;
+void CSingleDigitCounter::func_ov026_020d0390(UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    func_ov026_020d036c(a1, a2, a3, a4);
+    mUnk_18 = a5;
+    mUnk_1c = a6;
+    mUnk_14 = 1;
 }
 
-void func_ov026_020d03c8(struct CSingleDigitCounter *a0, s32 a1) {
-    if (a0->mUnk_14 != 0 && a1 >= a0->mUnk_18) {
-        ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016c84(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_1c);
+void CSingleDigitCounter::func_ov026_020d03c8(s32 a1) {
+    if (mUnk_14 != 0 && a1 >= mUnk_18) {
+        ((UnkStruct_02016094 *) mUnk_04)->func_02016c84(mUnk_08, mUnk_0c, mUnk_1c);
         return;
     }
-    ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016c84(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10 + a1);
+    ((UnkStruct_02016094 *) mUnk_04)->func_02016c84(mUnk_08, mUnk_0c, mUnk_10 + a1);
 }
 
-void func_ov026_020d040c(struct CSingleDigitCounter *a0, s32 a1) {
-    ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016d6c(a0->mUnk_08, a0->mUnk_0c, a1);
+void CSingleDigitCounter::func_ov026_020d040c(s32 a1) {
+    ((UnkStruct_02016094 *) mUnk_04)->func_02016d6c(mUnk_08, mUnk_0c, a1);
 }
 
-void func_ov026_020d0424(struct CSingleDigitCounter *a0, s32 a1) {
-    func_ov026_020d040c(a0, 1);
-    ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016c84(a0->mUnk_08, a0->mUnk_0c, a1);
+void CSingleDigitCounter::func_ov026_020d0424(s32 a1) {
+    func_ov026_020d040c(1);
+    ((UnkStruct_02016094 *) mUnk_04)->func_02016c84(mUnk_08, mUnk_0c, a1);
 }
 
 CDoubleDigitCounter::CDoubleDigitCounter() {
@@ -79,19 +79,19 @@ CDoubleDigitCounter::CDoubleDigitCounter() {
     mUnk_14 = 0;
 }
 
-void func_ov026_020d0498(struct CDoubleDigitCounter *a0, UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void CDoubleDigitCounter::func_ov026_020d0498(UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     CSingleDigitCounter *v1;
     CSingleDigitCounter *v2;
 
     v1 = new CSingleDigitCounter();
-    a0->mUnk_04 = v1;
-    func_ov026_020d036c(a0->mUnk_04, a1, a2, a3, a5);
+    mUnk_04 = v1;
+    mUnk_04->func_ov026_020d036c(a1, a2, a3, a5);
     v2 = new CSingleDigitCounter();
-    a0->mUnk_08 = v2;
-    func_ov026_020d036c(a0->mUnk_08, a1, a2, a4, a5);
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
+    mUnk_08 = v2;
+    mUnk_08->func_ov026_020d036c(a1, a2, a4, a5);
+    mUnk_0c = 0;
+    mUnk_10 = 0;
+    mUnk_14 = 0;
 }
 
 CDoubleDigitCounter::~CDoubleDigitCounter() {
@@ -110,29 +110,29 @@ void CDoubleDigitCounter::func_ov026_020d065c(s32 a1, s32 a2) {
     s32 v2;
 
     if (mUnk_0c != 0 && a1 >= mUnk_10) {
-        func_ov026_020d040c(mUnk_08, 0);
-        func_ov026_020d03c8(mUnk_04, 0xa);
+        mUnk_08->func_ov026_020d040c(0);
+        mUnk_04->func_ov026_020d03c8(0xa);
         return;
     }
     func_ov026_020d070c(1);
     v1 = a1 / 0xa;
     v2 = a1 % 0xa;
     if (a2 != 0 && v1 == 0) {
-        func_ov026_020d040c(mUnk_04, 0);
+        mUnk_04->func_ov026_020d040c(0);
     } else {
-        func_ov026_020d03c8(mUnk_04, v1);
+        mUnk_04->func_ov026_020d03c8(v1);
     }
-    func_ov026_020d03c8(mUnk_08, v2);
+    mUnk_08->func_ov026_020d03c8(v2);
 }
 
 void CDoubleDigitCounter::func_ov026_020d070c(s32 a1) {
-    func_ov026_020d040c(mUnk_04, a1);
-    func_ov026_020d040c(mUnk_08, a1);
+    mUnk_04->func_ov026_020d040c(a1);
+    mUnk_08->func_ov026_020d040c(a1);
 }
 
-void func_ov026_020d0730(CDoubleDigitCounter *a0, s32 a1) {
-    func_ov026_020d0424((a0)->mUnk_04, a1);
-    func_ov026_020d0424((a0)->mUnk_08, a1);
+void CDoubleDigitCounter::func_ov026_020d0730(s32 a1) {
+    ((this)->mUnk_04)->func_ov026_020d0424(a1);
+    ((this)->mUnk_08)->func_ov026_020d0424(a1);
 }
 
 CTripleDigitCounter::CTripleDigitCounter() {
@@ -151,44 +151,44 @@ CTripleDigitCounter::~CTripleDigitCounter() {
     }
 }
 
-void func_ov026_020d0840(struct CTripleDigitCounter *a0, UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+void CTripleDigitCounter::func_ov026_020d0840(UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     CSingleDigitCounter *v1;
     CDoubleDigitCounter *v2;
 
     v1 = new CSingleDigitCounter();
-    a0->mUnk_04 = v1;
-    func_ov026_020d036c(a0->mUnk_04, a1, a2, a3, a6);
+    mUnk_04 = v1;
+    mUnk_04->func_ov026_020d036c(a1, a2, a3, a6);
     v2 = new CDoubleDigitCounter();
-    a0->mUnk_08 = v2;
-    func_ov026_020d0498(a0->mUnk_08, a1, a2, a4, a5, a6);
+    mUnk_08 = v2;
+    mUnk_08->func_ov026_020d0498(a1, a2, a4, a5, a6);
 }
 
-void func_ov026_020d08d0(struct CTripleDigitCounter *a0, s32 a1, s32 a2) {
+void CTripleDigitCounter::func_ov026_020d08d0(s32 a1, s32 a2) {
     struct CSingleDigitCounter *v3;
     s32 v2;
     s32 v1;
 
     v1 = a1 % 0x64;
     v2 = a1 / 0x64;
-    func_ov026_020d0978(a0, 1);
+    func_ov026_020d0978(1);
     if (a2 != 0) {
-        v3 = a0->mUnk_04;
+        v3 = mUnk_04;
         if (v2 == 0) {
-            func_ov026_020d040c(v3, 0);
-            a0->mUnk_08->func_ov026_020d065c(v1, 1);
+            v3->func_ov026_020d040c(0);
+            mUnk_08->func_ov026_020d065c(v1, 1);
             return;
         }
-        func_ov026_020d03c8(v3, v2);
-        a0->mUnk_08->func_ov026_020d065c(v1, 0);
+        v3->func_ov026_020d03c8(v2);
+        mUnk_08->func_ov026_020d065c(v1, 0);
         return;
     }
-    func_ov026_020d03c8(a0->mUnk_04, v2);
-    a0->mUnk_08->func_ov026_020d065c(v1, 0);
+    mUnk_04->func_ov026_020d03c8(v2);
+    mUnk_08->func_ov026_020d065c(v1, 0);
 }
 
-void func_ov026_020d0978(struct CTripleDigitCounter *a0, s32 a1) {
-    func_ov026_020d040c(a0->mUnk_04, a1);
-    a0->mUnk_08->func_ov026_020d070c(a1);
+void CTripleDigitCounter::func_ov026_020d0978(s32 a1) {
+    mUnk_04->func_ov026_020d040c(a1);
+    mUnk_08->func_ov026_020d070c(a1);
 }
 
 CQuadrupleDigitCounter::CQuadrupleDigitCounter() {
@@ -207,16 +207,16 @@ CQuadrupleDigitCounter::~CQuadrupleDigitCounter() {
     }
 }
 
-void func_ov026_020d0b08(struct CQuadrupleDigitCounter *a0, UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+void CQuadrupleDigitCounter::func_ov026_020d0b08(UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     CDoubleDigitCounter *v1;
     CDoubleDigitCounter *v2;
 
     v1 = new CDoubleDigitCounter();
-    a0->mUnk_04 = v1;
-    func_ov026_020d0498(a0->mUnk_04, a1, a2, a3, a4, a7);
+    mUnk_04 = v1;
+    mUnk_04->func_ov026_020d0498(a1, a2, a3, a4, a7);
     v2 = new CDoubleDigitCounter();
-    a0->mUnk_08 = v2;
-    func_ov026_020d0498(a0->mUnk_08, a1, a2, a5, a6, a7);
+    mUnk_08 = v2;
+    mUnk_08->func_ov026_020d0498(a1, a2, a5, a6, a7);
 }
 
 void CQuadrupleDigitCounter::func_ov026_020d0ba0(s32 a1, s32 a2) {
@@ -247,9 +247,9 @@ void CQuadrupleDigitCounter::func_ov026_020d0c50(s32 a1) {
     mUnk_08->func_ov026_020d070c(a1);
 }
 
-void func_ov026_020d0c74(struct CQuadrupleDigitCounter *a0, s32 a1) {
-    func_ov026_020d0730(a0->mUnk_04, a1);
-    func_ov026_020d0730(a0->mUnk_08, a1);
+void CQuadrupleDigitCounter::func_ov026_020d0c74(s32 a1) {
+    mUnk_04->func_ov026_020d0730(a1);
+    mUnk_08->func_ov026_020d0730(a1);
 }
 
 CQuintupleDigitCounter::CQuintupleDigitCounter() {
@@ -268,46 +268,46 @@ CQuintupleDigitCounter::~CQuintupleDigitCounter() {
     }
 }
 
-void func_ov026_020d0d84(struct CQuintupleDigitCounter *a0, UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+void CQuintupleDigitCounter::func_ov026_020d0d84(UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                          s32 a8) {
     CTripleDigitCounter *v1;
     CDoubleDigitCounter *v2;
 
     v1 = new CTripleDigitCounter();
-    a0->mUnk_04 = v1;
-    func_ov026_020d0840(a0->mUnk_04, a1, a2, a3, a4, a5, a8);
+    mUnk_04 = v1;
+    mUnk_04->func_ov026_020d0840(a1, a2, a3, a4, a5, a8);
     v2 = new CDoubleDigitCounter();
-    a0->mUnk_08 = v2;
-    func_ov026_020d0498(a0->mUnk_08, a1, a2, a6, a7, a8);
+    mUnk_08 = v2;
+    mUnk_08->func_ov026_020d0498(a1, a2, a6, a7, a8);
 }
 
-void func_ov026_020d0e24(struct CQuintupleDigitCounter *a0, s32 a1, s32 a2) {
+void CQuintupleDigitCounter::func_ov026_020d0e24(s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     struct CTripleDigitCounter *v3;
 
-    func_ov026_020d0ee4(a0, 1);
+    func_ov026_020d0ee4(1);
     v1 = a1 / 0x64;
     v2 = a1 % 0x64;
-    func_ov026_020d0ee4(a0, 1);
+    func_ov026_020d0ee4(1);
     if (a2 != 0) {
-        v3 = a0->mUnk_04;
+        v3 = mUnk_04;
         if (v1 == 0) {
-            func_ov026_020d0978(v3, 0);
-            a0->mUnk_08->func_ov026_020d065c(v2, 1);
+            v3->func_ov026_020d0978(0);
+            mUnk_08->func_ov026_020d065c(v2, 1);
             return;
         }
-        func_ov026_020d08d0(v3, v1, 1);
-        a0->mUnk_08->func_ov026_020d065c(v2, 0);
+        v3->func_ov026_020d08d0(v1, 1);
+        mUnk_08->func_ov026_020d065c(v2, 0);
         return;
     }
-    func_ov026_020d08d0(a0->mUnk_04, v1, 0);
-    a0->mUnk_08->func_ov026_020d065c(v2, 0);
+    mUnk_04->func_ov026_020d08d0(v1, 0);
+    mUnk_08->func_ov026_020d065c(v2, 0);
 }
 
-void func_ov026_020d0ee4(struct CQuintupleDigitCounter *a0, s32 a1) {
-    func_ov026_020d0978(a0->mUnk_04, a1);
-    a0->mUnk_08->func_ov026_020d070c(a1);
+void CQuintupleDigitCounter::func_ov026_020d0ee4(s32 a1) {
+    mUnk_04->func_ov026_020d0978(a1);
+    mUnk_08->func_ov026_020d070c(a1);
 }
 
 CAnimatedDoubleDigitCounter::CAnimatedDoubleDigitCounter(UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
@@ -315,7 +315,7 @@ CAnimatedDoubleDigitCounter::CAnimatedDoubleDigitCounter(UnkStruct_02016094 *a1,
     mUnk_1c = 0;
     mUnk_20 = a7;
     mUnk_24 = 0;
-    func_ov026_020d0498(this, a1, a2, a3, a4, a5);
+    func_ov026_020d0498(a1, a2, a3, a4, a5);
 }
 
 CAnimatedDoubleDigitCounter::~CAnimatedDoubleDigitCounter() {}
@@ -360,7 +360,7 @@ CAnimatedQuadrupleDigitCounter::CAnimatedQuadrupleDigitCounter(UnkStruct_0201609
     mUnk_10 = 0;
     mUnk_14 = a9;
     mUnk_18 = 0;
-    func_ov026_020d0b08(this, a1, a2, a3, a4, a5, a6, a7);
+    func_ov026_020d0b08(a1, a2, a3, a4, a5, a6, a7);
 }
 
 CAnimatedQuadrupleDigitCounter::~CAnimatedQuadrupleDigitCounter() {}
@@ -406,9 +406,9 @@ CAnimatedTimeCounter::CAnimatedTimeCounter(UnkStruct_02016094 *a1, s32 a2, s32 a
     mUnk_0c = a10;
     mUnk_10 = 0;
     mUnk_14[0] = new CDoubleDigitCounter();
-    func_ov026_020d0498(mUnk_14[0], a1, a2, a3, a4, a5);
+    mUnk_14[0]->func_ov026_020d0498(a1, a2, a3, a4, a5);
     mUnk_14[1] = new CDoubleDigitCounter();
-    func_ov026_020d0498(mUnk_14[1], a1, a2, a6, a7, a8);
+    mUnk_14[1]->func_ov026_020d0498(a1, a2, a6, a7, a8);
 }
 
 CAnimatedTimeCounter::~CAnimatedTimeCounter() {
