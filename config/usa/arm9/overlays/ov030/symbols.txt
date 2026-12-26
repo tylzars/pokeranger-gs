@@ -138,12 +138,12 @@ __sinit_ov030_020d5948 kind:function(arm,size=0x2c) addr:0x020d5948
 .p__sinit_ov030_020d58f0 kind:data(word) addr:0x020d5980
 .p__sinit_ov030_020d591c kind:data(word) addr:0x020d5984
 .p__sinit_ov030_020d5948 kind:data(word) addr:0x020d5988
-_ZTI14CSignMemoScene kind:data(any) addr:0x020d59a0
-__FUNCTION__$4875 kind:data(byte[13]) addr:0x020d59ac local
-__FUNCTION__$4883 kind:data(any) addr:0x020d59bc local
-_ZTS14CSignMemoScene kind:data(byte[17]) addr:0x020d59cc
+_ZTI14CSignMemoScene kind:data(any) addr:0x020d59a0 weak
+__FUNCTION__$5080 kind:data(byte[13]) addr:0x020d59ac local
+__FUNCTION__$5088 kind:data(any) addr:0x020d59bc local
+_ZTS14CSignMemoScene kind:data(byte[17]) addr:0x020d59cc weak
 _ZTV14CSignMemoScene kind:data(any) addr:0x020d59e0
-@5037 kind:data(byte[18]) addr:0x020d5a2c local
+@5241 kind:data(byte[18]) addr:0x020d5a2c local
 _ZTI16CSignMemoContext kind:data(any) addr:0x020d5a40
 _ZTV16CSignMemoContext kind:data(any) addr:0x020d5a48
 _ZTS16CSignMemoContext kind:data(byte[19]) addr:0x020d5a54
@@ -179,7 +179,7 @@ _ZTS18CSignRegisterScene kind:data(byte[21]) addr:0x020d5d98 weak
 _ZTV18CSignRegisterScene kind:data(any) addr:0x020d5db0
 @5002 kind:data(byte[22]) addr:0x020d5dfc local
 data_ov030_020d5e20 kind:bss addr:0x020d5e20
-@5044 kind:bss addr:0x020d5e24 local
+@5062 kind:bss addr:0x020d5e24 local
 data_ov030_020d5e30 kind:bss(size=0xa0) addr:0x020d5e30
 data_ov030_020d5ed0 kind:bss addr:0x020d5ed0
 @5044 kind:bss(size=0xc) addr:0x020d5ed4 local

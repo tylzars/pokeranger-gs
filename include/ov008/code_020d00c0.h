@@ -25,6 +25,7 @@ public:
     s32 func_ov008_020d3f9c();
     void func_ov008_020d41c8();
     s32 func_ov008_020d260c(s32 a1, s32 a2);
+    s32 func_ov008_020d2fcc(s32 a1);
     void func_ov008_020d286c();
     void func_ov008_020d28a4(s32 a1);
     void func_ov008_020d3024();
