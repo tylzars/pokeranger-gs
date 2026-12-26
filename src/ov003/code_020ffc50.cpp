@@ -75,6 +75,8 @@
 #include "ov002/code_020e2f54.h"
 #include "ov003/code_021198c8.h"
 
+CCommuCaptureCommandManage data_ov003_02122ae0;
+
 CCommuCaptureCommandManage::CCommuCaptureCommandManage() {}
 
 CCommuCaptureCommandManage::~CCommuCaptureCommandManage() {}

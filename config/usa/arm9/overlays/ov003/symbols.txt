@@ -2264,17 +2264,17 @@ data_ov003_0211c610 kind:data(any) addr:0x0211c610
 _ZTI18CCommuCaptureScene kind:data(any) addr:0x0211c67c weak
 _ZTS18CCommuCaptureScene kind:data(byte[21]) addr:0x0211c688 weak
 _ZTV18CCommuCaptureScene kind:data(any) addr:0x0211c6a0
-@7465 kind:data(any) addr:0x0211c6e4 local
+@7414 kind:data(any) addr:0x0211c6e4 local
 _ZTI20CCommuCaptureContext kind:data(any) addr:0x0211c6f4 weak
 _ZTS20CCommuCaptureContext kind:data(byte[23]) addr:0x0211c700 weak
 _ZTV20CCommuCaptureContext kind:data(any) addr:0x0211c718
-@7848 kind:data(byte[11]) addr:0x0211c778 local
-@8071 kind:data(byte[19]) addr:0x0211c784 local
+@7949 kind:data(byte[11]) addr:0x0211c778 local
+@8172 kind:data(byte[19]) addr:0x0211c784 local
 _ZTI31CCommuCapturePokemonNormalState kind:data(any) addr:0x0211c798
 _ZTV31CCommuCapturePokemonNormalState kind:data(any) addr:0x0211c7a4
 _ZTS31CCommuCapturePokemonNormalState kind:data(byte[34]) addr:0x0211c7b8
-_ZTI26CCommuCaptureCommandManage kind:data(any) addr:0x0211c7dc
-_ZTS26CCommuCaptureCommandManage kind:data(byte[29]) addr:0x0211c7e8
+_ZTI26CCommuCaptureCommandManage kind:data(any) addr:0x0211c7dc weak
+_ZTS26CCommuCaptureCommandManage kind:data(byte[29]) addr:0x0211c7e8 weak
 _ZTV26CCommuCaptureCommandManage kind:data(any) addr:0x0211c808
 _ZTI19CCommuCapturePlayer kind:data(any) addr:0x0211c828
 _ZTS19CCommuCapturePlayer kind:data(byte[22]) addr:0x0211c834
@@ -2504,7 +2504,7 @@ data_ov003_0212281c kind:bss addr:0x0212281c
 @1924 kind:bss addr:0x02122820 local
 data_ov003_0212282c kind:bss addr:0x0212282c
 data_ov003_02122854 kind:bss(size=0x44) addr:0x02122854
-@6840 kind:bss addr:0x02122898 local
+@7311 kind:bss addr:0x02122898 local
 data_ov003_021228a4 kind:bss(size=0x230) addr:0x021228a4
 @7311 kind:bss addr:0x02122ad4 local
 data_ov003_02122ae0 kind:bss(size=0x1ec) addr:0x02122ae0

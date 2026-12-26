@@ -58,8 +58,6 @@
 #include "ov003/code_021198c8.h"
 #include "ov003/code_020feb94.h"
 
-CCommuCaptureContext data_ov003_021228a4;
-
 struct Unkov003_020edb9c_3;
 
 s32 func_ov003_020fe0e8(s32 *a0) {

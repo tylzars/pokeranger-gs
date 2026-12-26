@@ -75,11 +75,13 @@
 #include "ov002/code_020e2f54.h"
 #include "ov003/code_021198c8.h"
 
-CCommuCaptureCommandManage data_ov003_02122ae0;
-
-extern struct Unkov003_0211de04 data_ov003_0211de04;
+CCommuCaptureContext data_ov003_021228a4;
 
 extern u8 data_ov003_0212282c[];
+
+extern CCommuCaptureCommandManage data_ov003_02122ae0;
+
+extern struct Unkov003_0211de04 data_ov003_0211de04;
 
 void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
     UnkStruct_020422a4 *v1;
