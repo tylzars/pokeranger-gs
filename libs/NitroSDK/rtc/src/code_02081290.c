@@ -223,40 +223,39 @@ s32 func_020815d0(s32 a0, s32 a1, s32 a2) {
 }
 #pragma opt_propagation reset
 
-static inline u32 reserveSize(u32 *a0, u32 a1) {
-    *a0 += a1;
-    return *a0;
+static inline s32 reserveAddress(u32 *size, u32 length, s32 base) {
+    *size += length;
+    return base + *size;
 }
 
-// non-matching: regs
 s32 func_02081604(struct Unk02081384Z *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     u32 size = 0;
-    u32 o0;
-    u32 o1;
-    u32 o2;
-    u32 o3;
-    u32 o4;
-    u32 o5;
-    u32 o6;
-    u32 o7;
+    s32 address0;
+    s32 address1;
+    s32 address2;
+    s32 address3;
+    s32 address4;
+    s32 address5;
+    s32 address6;
+    s32 address7;
 
-    o0 = reserveSize(&size, a4 * 0x38);
-    o1 = reserveSize(&size, (a2 + 1) * 4);
-    o2 = reserveSize(&size, a3 * 4);
-    o3 = reserveSize(&size, a3 * 4);
-    o4 = reserveSize(&size, a3 * 4);
-    o5 = reserveSize(&size, a3 * 8);
-    o6 = reserveSize(&size, (a2 + 1) * 2);
-    o7 = reserveSize(&size, (a2 + 1) * 2);
+    address0 = reserveAddress(&size, a4 * 0x38, a1);
+    address1 = reserveAddress(&size, (a2 + 1) * 4, a1);
+    address2 = reserveAddress(&size, a3 * 4, a1);
+    address3 = reserveAddress(&size, a3 * 4, a1);
+    address4 = reserveAddress(&size, a3 * 4, a1);
+    address5 = reserveAddress(&size, a3 * 8, a1);
+    address6 = reserveAddress(&size, (a2 + 1) * 2, a1);
+    address7 = reserveAddress(&size, (a2 + 1) * 2, a1);
     a0->mUnk_00 = (struct Unk02081684B_2 *) a1;
-    a0->mUnk_04 = a1 + o0;
-    a0->mUnk_10 = a1 + o1;
-    a0->mUnk_14 = a1 + o2;
-    a0->mUnk_18 = a1 + o3;
-    a0->mUnk_20 = a1 + o4;
-    a0->mUnk_08 = a1 + o5;
-    a0->mUnk_0c = a1 + o6;
-    a0->mUnk_1c = a1 + o7;
+    a0->mUnk_04 = address0;
+    a0->mUnk_10 = address1;
+    a0->mUnk_14 = address2;
+    a0->mUnk_18 = address3;
+    a0->mUnk_20 = address4;
+    a0->mUnk_08 = address5;
+    a0->mUnk_0c = address6;
+    a0->mUnk_1c = address7;
     return size + a3 * 2;
 }
 
@@ -313,34 +312,33 @@ s32 func_0208179c(s32 a0, s32 a1) {
     return n;
 }
 
-// non-matching: regs
 s32 func_020817cc(struct Unk02081460Z *a0, s32 a1, s32 a2, s32 a3) {
     u32 size = 0;
-    u32 o1;
-    u32 o2;
-    u32 o3;
-    u32 o4;
-    u32 o5;
-    u32 o6;
-    u32 o7;
-    u32 o8;
+    s32 address1;
+    s32 address2;
+    s32 address3;
+    s32 address4;
+    s32 address5;
+    s32 address6;
+    s32 address7;
+    s32 address8;
 
-    o1 = reserveSize(&size, a2 * 4);
-    o2 = reserveSize(&size, a3 * 4);
-    o3 = reserveSize(&size, a3 * 4);
-    o4 = reserveSize(&size, (a2 + 1) * 4);
-    o5 = reserveSize(&size, a3 * 4);
-    o6 = reserveSize(&size, a3 * 8);
-    o7 = reserveSize(&size, (a2 + 1) * 2);
-    o8 = reserveSize(&size, (a2 + 1) * 2);
+    address1 = reserveAddress(&size, a2 * 4, a1);
+    address2 = reserveAddress(&size, a3 * 4, a1);
+    address3 = reserveAddress(&size, a3 * 4, a1);
+    address4 = reserveAddress(&size, (a2 + 1) * 4, a1);
+    address5 = reserveAddress(&size, a3 * 4, a1);
+    address6 = reserveAddress(&size, a3 * 8, a1);
+    address7 = reserveAddress(&size, (a2 + 1) * 2, a1);
+    address8 = reserveAddress(&size, (a2 + 1) * 2, a1);
     a0->mUnk_00 = (struct Unk02081844C *) a1;
-    a0->mUnk_04 = a1 + o1;
-    a0->mUnk_08 = a1 + o2;
-    a0->mUnk_0c = a1 + o3;
-    a0->mUnk_18 = a1 + o4;
-    a0->mUnk_20 = a1 + o5;
-    a0->mUnk_10 = a1 + o6;
-    a0->mUnk_14 = (struct Unk02082678 *) (a1 + o7);
-    a0->mUnk_1c = a1 + o8;
+    a0->mUnk_04 = address1;
+    a0->mUnk_08 = address2;
+    a0->mUnk_0c = address3;
+    a0->mUnk_18 = address4;
+    a0->mUnk_20 = address5;
+    a0->mUnk_10 = address6;
+    a0->mUnk_14 = (struct Unk02082678 *) address7;
+    a0->mUnk_1c = address8;
     return size + a3 * 2;
 }
