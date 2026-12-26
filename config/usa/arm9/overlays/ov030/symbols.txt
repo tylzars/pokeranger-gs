@@ -139,14 +139,14 @@ __sinit_ov030_020d5948 kind:function(arm,size=0x2c) addr:0x020d5948
 .p__sinit_ov030_020d591c kind:data(word) addr:0x020d5984
 .p__sinit_ov030_020d5948 kind:data(word) addr:0x020d5988
 _ZTI14CSignMemoScene kind:data(any) addr:0x020d59a0
-data_ov030_020d59ac kind:data(any) addr:0x020d59ac
-data_ov030_020d59bc kind:data(any) addr:0x020d59bc
-_ZTS14CSignMemoScene kind:data(any) addr:0x020d59cc
+__FUNCTION__$4875 kind:data(byte[13]) addr:0x020d59ac local
+__FUNCTION__$4883 kind:data(any) addr:0x020d59bc local
+_ZTS14CSignMemoScene kind:data(byte[17]) addr:0x020d59cc
 _ZTV14CSignMemoScene kind:data(any) addr:0x020d59e0
-data_ov030_020d5a2c kind:data(any) addr:0x020d5a2c
+@5037 kind:data(byte[18]) addr:0x020d5a2c local
 _ZTI16CSignMemoContext kind:data(any) addr:0x020d5a40
 _ZTV16CSignMemoContext kind:data(any) addr:0x020d5a48
-_ZTS16CSignMemoContext kind:data(any) addr:0x020d5a54
+_ZTS16CSignMemoContext kind:data(byte[19]) addr:0x020d5a54
 _ZTI14CSignMemoState kind:data(any) addr:0x020d5a68 weak
 _ZTI18CSignMemoListState kind:data(any) addr:0x020d5a70 weak
 _ZTS14CSignMemoState kind:data(byte[17]) addr:0x020d5a7c weak
