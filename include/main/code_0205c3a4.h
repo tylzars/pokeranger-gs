@@ -129,6 +129,8 @@ struct Unk020bd32cA {
     /* 5d0c */ Unk020bd32cC<31> mUnk_5d0c;
 };
 
+struct Unk020bd320A;
+
 class Unk020bd32c {
 public:
     ~Unk020bd32c() {}
@@ -265,3 +267,9 @@ public:
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
 };
+
+extern Unk020bd32c data_020bd32c;
+
+static inline struct Unk020bd320A *func_0205c3a4_inline7(void) {
+    return (struct Unk020bd320A *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2));
+}
