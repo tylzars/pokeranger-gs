@@ -66,7 +66,7 @@ void CStaffrollContext::func_v1(s32 a1) {
         data_020b6468.func_020232c8(a1);
         mUnk_d24.func_ov003_0210bc98(a1);
         mUnk_23d0.func_ov003_021193f4(a1);
-        ((Unkov003_02122cd8 *) data_ov003_02122cd8)->func_ov003_02100394(a1);
+        data_ov003_02122cd8->func_ov003_02100394(a1);
     }
     mUnk_cfc.func_ov003_02101e64(a1);
     if (mUnk_2278 != 0 && mUnk_2278->func_0200937c() == 1) {
@@ -74,7 +74,7 @@ void CStaffrollContext::func_v1(s32 a1) {
     }
     CCaptureActorDataManage *v1 = (CCaptureActorDataManage *) &mUnk_e08;
     if (func_ov003_02118cf8_inline(v1)) {
-        (&mUnk_e08)->func_0200eb58();
+        mUnk_e08.func_0200eb58();
     }
 }
 
@@ -182,36 +182,6 @@ void Unkov003_02119264::func_ov003_0211929c(Unk02009064 *a1) {
 void Unkov003_02119264::func_ov003_021193dc() {
     mUnk_00.func_0200650c();
     mUnk_4c.func_0200650c();
-}
-
-static inline s32 func_ov003_02118cf8_inline(CCaptureActorDataManage *a0) {
-    return a0->mUnk_14 != 0 || a0->mUnk_34 != 0;
-}
-
-void CStaffrollContext::func_v1(s32 a1) {
-    if (mUnk_e48 & 1) {
-        if (mUnk_222c & 0x10) {
-            mUnk_e58->func_v6(a1);
-        }
-        if (mUnk_222c & 4) {
-            mUnk_e5c->func_v6(a1);
-        }
-        if (mUnk_222c & 0x40) {
-            mUnk_e54->func_v6(a1);
-        }
-        data_020b6468.func_020232c8(a1);
-        mUnk_d24.func_ov003_0210bc98(a1);
-        mUnk_23d0.func_ov003_021193f4(a1);
-        data_ov003_02122cd8->func_ov003_02100394(a1);
-    }
-    mUnk_cfc.func_ov003_02101e64(a1);
-    if (mUnk_2278 != 0 && mUnk_2278->func_0200937c() == 1) {
-        mUnk_2278 = 0;
-    }
-    CCaptureActorDataManage *v1 = (CCaptureActorDataManage *) &mUnk_e08;
-    if (func_ov003_02118cf8_inline(v1)) {
-        mUnk_e08.func_0200eb58();
-    }
 }
 
 extern u8 data_ov003_0211dd6c[];

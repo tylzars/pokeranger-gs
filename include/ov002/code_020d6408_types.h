@@ -14,6 +14,7 @@
 #include "main/code_0200d080.h"
 #include "main/code_02052d68.h"
 #include "main/code_020646d4.h"
+class CMapPlacementDataLayerBase;
 
 class IDrawableListener;
 struct Unk02022d24Y;

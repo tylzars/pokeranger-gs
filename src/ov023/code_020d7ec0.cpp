@@ -176,8 +176,8 @@ void func_ov023_020d83c8(s32 *a0) {
 
     v2 = new CBGText();
     v4 = new CBGText();
-    func_02008e30((Unk02008e30 *) &data_020aa714, 0, 0, 0xf, 0x1000116);
-    func_02008e30((Unk02008e30 *) &data_020aa714, 0, 1, 0xf, 0x1000116);
+    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
+    data_020aa714.func_02008e30(0, 1, 0xf, 0x1000116);
     v2->func_02006544(3, 0xf, 1);
     v2->func_v2(2);
     v4->func_02006544(7, 0xf, 1);

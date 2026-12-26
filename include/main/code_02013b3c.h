@@ -458,7 +458,7 @@ public:
     s8 *func_02016808(s32 a1, s32 a2, void *a3, s32 a4);
     void func_020168ac(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
     s32 func_020169a8();
-    s32 func_02016a28(void *a1, s32 a2);
+    s32 func_02016a28(class UnkS32x2 *a1, s32 a2);
     void func_02016b24(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 func_02016b70(s32 a1, s32 a2);
     s32 func_02016bbc(s32 a1, s32 a2);

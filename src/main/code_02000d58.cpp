@@ -196,12 +196,12 @@ s32 Unk020011cc::func_02001018(s32 a1) {
 
 void func_02001034(s32 a0, s32 a1) {}
 
-void Unk020011cc::func_02001038(s32 a1, void *a2) {
+void Unk020011cc::func_02001038(s32 a1, CHeap *a2) {
     if (a1 < 0) {
         return;
     }
     if (a1 < 4) {
-        mUnk_00[a1] = (CHeap *) a2;
+        mUnk_00[a1] = a2;
     }
 }
 

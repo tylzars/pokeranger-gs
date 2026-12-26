@@ -225,7 +225,7 @@ struct Unk020011cc {
     CHeap *func_0200104c(s32 a1);
     void *func_02000edc(s32 a1, s32 a2);
     s32 func_02000ef8(void *a1);
-    void func_02001038(s32 a1, void *a2);
+    void func_02001038(s32 a1, class CHeap *a2);
     s32 func_02000fb4(s32 a1, s32 a2, s32 a3);
 
     /* 00 */ CHeap *mUnk_00[4];

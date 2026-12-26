@@ -183,5 +183,3 @@ void CSkyCaptureAfterState::Proc(class CSkyContext *param_1, s32 a2) {
 void CSkyCaptureAfterState::func_v5(CSkyContext *a1) {}
 
 void CSkyCaptureAfterState::func_v3() {}
-
-CSkyCaptureAfterState::~CSkyCaptureAfterState() {}

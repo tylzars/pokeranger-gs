@@ -479,4 +479,3 @@ extern s32 data_ov026_020e6d60;
 
 extern s32 data_ov026_020e6d60;
 
-// non-matching: size, frame

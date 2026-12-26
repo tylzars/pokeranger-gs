@@ -94,5 +94,3 @@ void CWaterEventState::func_v1(CWaterContext *a1, s32 a2) {
 void CWaterEventState::func_v4(CWaterContext *a1) {}
 
 void CWaterEventState::func_v3() {}
-
-CWaterEventState::~CWaterEventState() {}

@@ -1145,7 +1145,7 @@ void CCapturePokemon::func_ov003_020f0a7c(s32 a1) {
         v1 = mUnk_2c38;
         v2 = v1 ? v1->mUnk_30 : 0;
         if (v2 && func_02055e38(v2) != 0) {
-            func_ov003_020f8114(mUnk_2c38);
+            mUnk_2c38->func_ov003_020f8114();
         }
     }
     CCaptureActor::func_v2(a1);
@@ -1389,10 +1389,44 @@ void CCapturePokemon::func_v3() {
         } else {
             mUnk_720.func_ov003_020f483c(mUnk_220);
         }
-        v1 = mUnk_2c38;
-        v2 = v1 ? v1->mUnk_30 : 0;
-        if (v2 && func_02055e38(v2) != 0) {
-            mUnk_2c38->func_ov003_020f8114();
+        Unkov003_020f26f4B *g = mUnk_248;
+        Unk020031ac *n = func_v11();
+        Unk020031ac *o = func_v11();
+        mUnk_720.func_ov003_020f4810(n->mUnk_00, o->mUnk_04 + (g->mUnk_49 << 12));
+        mUnk_720.func_ov003_020f46e0();
+        if ((mUnk_213 & 0xf) != 0) {
+            struct UnkS16x3 *h = mUnk_20.func_020126e4(0);
+
+            if (h != NULL) {
+                s32 j = MUL_FIXED12_ROUNDED(h->mUnk_00 << 4, mUnk_228);
+                s32 k = MUL_FIXED12_ROUNDED(h->mUnk_02 << 4, mUnk_228);
+                s32 l = mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08;
+
+                mUnk_3c4c.func_v9(j + func_v11()->mUnk_00 + 0x9000, k + (func_v11()->mUnk_04 - l));
+                mUnk_3c4c.func_v3();
+            }
+            b = TRUE;
+        }
+        if (mUnk_3a78.mUnk_04_0) {
+            struct UnkS16x3 *h = mUnk_20.func_020126e4(0);
+
+            if (h != NULL) {
+                s32 j = MUL_FIXED12_ROUNDED(h->mUnk_00 << 4, mUnk_228);
+                s32 k = MUL_FIXED12_ROUNDED(h->mUnk_02 << 4, mUnk_228);
+                s32 l = mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08;
+
+                mUnk_3a78.func_v9(j + func_v11()->mUnk_00 - 0x9000, k + (func_v11()->mUnk_04 - l));
+            }
+            mUnk_3a78.func_v3();
+        }
+    } else {
+        mUnk_720.func_ov003_020f483c(mUnk_1ea);
+        mUnk_720.func_ov003_020f46e0();
+        func_ov003_020f872c((Unkov003_020f872c_2 *) &mUnk_2fe4);
+        if (mUnk_369c != 0) {
+            for (s32 i = 0; i < 8; i++) {
+                mUnk_351c[i].func_v5();
+            }
         }
     }
     CCaptureActor::func_v3();

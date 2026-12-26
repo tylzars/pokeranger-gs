@@ -331,11 +331,11 @@ __sinit_ov023_020d8af0 kind:function(arm,size=0x5c) addr:0x020d8af0
 .p__sinit_ov023_020d8ac4 kind:data(word) addr:0x020d8b64
 .p__sinit_ov023_020d8af0 kind:data(word) addr:0x020d8b68
 _ZTI11CWaterScene kind:data(any) addr:0x020d8b80 weak
-__FUNCTION__$5315 kind:data(byte[13]) addr:0x020d8b8c local
+__FUNCTION__$5543 kind:data(byte[13]) addr:0x020d8b8c local
 _ZTS11CWaterScene kind:data(byte[14]) addr:0x020d8b9c weak
-__FUNCTION__$5323 kind:data(any) addr:0x020d8bac local
+__FUNCTION__$5551 kind:data(any) addr:0x020d8bac local
 _ZTV11CWaterScene kind:data(any) addr:0x020d8bbc
-@5438 kind:data(byte[15]) addr:0x020d8bfc local
+@5666 kind:data(byte[15]) addr:0x020d8bfc local
 _ZTI13CWaterContext kind:data(any) addr:0x020d8c0c weak
 _ZTV13CWaterContext kind:data(any) addr:0x020d8c14
 _ZTS13CWaterContext kind:data(any) addr:0x020d8c24 weak

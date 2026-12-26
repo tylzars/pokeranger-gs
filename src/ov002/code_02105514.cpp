@@ -45,11 +45,11 @@ Unkov002_02105590::Unkov002_02105590() {
     mUnk_14 = 0;
     mUnk_40 = 0;
     mUnk_18 = 2;
-    func_ov002_0210575c((struct Unkov002_02105514 *) this);
+    ((struct Unkov002_02105514 *) this)->func_ov002_0210575c();
 }
 
 Unkov002_02105590::~Unkov002_02105590() {
-    func_ov002_021057e0(this);
+    func_ov002_021057e0();
 }
 
 static inline s32 Contains(Unkov002_02105590 *a0, Unk020031ac *a2) {

@@ -2304,12 +2304,12 @@ _ZTI19CFieldTeleportState kind:data(any) addr:0x02121400 weak
 _ZTS19CFieldTeleportState kind:data(byte[22]) addr:0x0212140c weak
 _ZTV19CFieldTeleportState kind:data(any) addr:0x02121424
 data_ov002_02121444 kind:data(any) addr:0x02121444
-@6206 kind:data(byte[23]) addr:0x02121480 local
-__FUNCTION__$5334 kind:data(byte[5]) addr:0x02121498 local
+@6386 kind:data(byte[23]) addr:0x02121480 local
+__FUNCTION__$5555 kind:data(byte[5]) addr:0x02121498 local
 _ZTI19CFieldPokePortState kind:data(any) addr:0x021214a0 weak
 _ZTS19CFieldPokePortState kind:data(byte[22]) addr:0x021214ac weak
 _ZTV19CFieldPokePortState kind:data(any) addr:0x021214c4
-@6117 kind:data(byte[23]) addr:0x021214e4 local
+@6331 kind:data(byte[23]) addr:0x021214e4 local
 _ZTI35CMultiPlayPartnerAddFieldPartyState kind:data(any) addr:0x021214fc weak
 _ZTV35CMultiPlayPartnerAddFieldPartyState kind:data(any) addr:0x02121508
 _ZTS35CMultiPlayPartnerAddFieldPartyState kind:data(byte[38]) addr:0x02121528 weak
@@ -2652,7 +2652,7 @@ data_ov002_02129040 kind:bss(size=0x4) addr:0x02129040
 data_ov002_02129050 kind:bss(size=0x68) addr:0x02129050
 @5722 kind:bss addr:0x021290b8 local
 data_ov002_021290c4 kind:bss(size=0x70) addr:0x021290c4
-@5282 kind:bss addr:0x02129134 local
+@5503 kind:bss addr:0x02129134 local
 data_ov002_02129140 kind:bss(size=0x74) addr:0x02129140
 @5969 kind:bss addr:0x021291b4 local
 data_ov002_021291c0 kind:bss(size=0x74) addr:0x021291c0

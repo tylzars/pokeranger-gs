@@ -2243,11 +2243,11 @@ _ZTI19CCaptureResultState kind:data(any) addr:0x0211c438 weak
 _ZTS19CCaptureResultState kind:data(byte[22]) addr:0x0211c444 weak
 _ZTV19CCaptureResultState kind:data(any) addr:0x0211c45c
 @7693 kind:data(byte[23]) addr:0x0211c47c local
-__FUNCTION__$6878 kind:data(byte[9]) addr:0x0211c494 local
-_ZTI23CCaptureAddBrowserState kind:data(any) addr:0x0211c4a0
-_ZTS23CCaptureAddBrowserState kind:data(byte[26]) addr:0x0211c4ac
+__FUNCTION__$6857 kind:data(byte[9]) addr:0x0211c494 local
+_ZTI23CCaptureAddBrowserState kind:data(any) addr:0x0211c4a0 weak
+_ZTS23CCaptureAddBrowserState kind:data(byte[26]) addr:0x0211c4ac weak
 _ZTV23CCaptureAddBrowserState kind:data(any) addr:0x0211c4c8
-@7062 kind:data(byte[27]) addr:0x0211c4e8 local
+@7041 kind:data(byte[27]) addr:0x0211c4e8 local
 __FUNCTION__$7176 kind:data(byte[9]) addr:0x0211c504 local
 _ZTI25CCaptureCheckReleaseState kind:data(any) addr:0x0211c510 weak
 _ZTS25CCaptureCheckReleaseState kind:data(any) addr:0x0211c51c weak
@@ -2281,10 +2281,10 @@ _ZTS19CCommuCapturePlayer kind:data(byte[22]) addr:0x0211c834
 _ZTV19CCommuCapturePlayer kind:data(any) addr:0x0211c84c
 _ZTS9CSkyScene kind:data(byte[11]) addr:0x0211c898 weak
 _ZTI9CSkyScene kind:data(any) addr:0x0211c8a4 weak
-__FUNCTION__$7298 kind:data(byte[13]) addr:0x0211c8b0 local
-__FUNCTION__$7306 kind:data(any) addr:0x0211c8c0 local
+__FUNCTION__$7556 kind:data(byte[13]) addr:0x0211c8b0 local
+__FUNCTION__$7564 kind:data(any) addr:0x0211c8c0 local
 _ZTV9CSkyScene kind:data(any) addr:0x0211c8d0
-@7480 kind:data(byte[13]) addr:0x0211c910 local
+@7738 kind:data(byte[13]) addr:0x0211c910 local
 _ZTI11CSkyContext kind:data(any) addr:0x0211c920 weak
 __FUNCTION__$7637 kind:data(byte[9]) addr:0x0211c928 local
 _ZTS11CSkyContext kind:data(byte[14]) addr:0x0211c934 weak
@@ -2431,12 +2431,12 @@ __FUNCTION__$7200 kind:data(byte[13]) addr:0x0211dce4 local
 __FUNCTION__$7210 kind:data(any) addr:0x0211dcf4 local
 _ZTS15CStaffrollScene kind:data(byte[18]) addr:0x0211dd04 weak
 _ZTV15CStaffrollScene kind:data(any) addr:0x0211dd18
-@7110 kind:data(byte[19]) addr:0x0211dd58 local
-__FUNCTION__$6725 kind:data(byte[9]) addr:0x0211dd6c local
+@7361 kind:data(byte[19]) addr:0x0211dd58 local
+__FUNCTION__$6999 kind:data(byte[9]) addr:0x0211dd6c local
 _ZTI17CStaffrollContext kind:data(any) addr:0x0211dd78 weak
 _ZTS17CStaffrollContext kind:data(any) addr:0x0211dd84 weak
 _ZTV17CStaffrollContext kind:data(any) addr:0x0211dd98
-@6874 kind:data(byte[21]) addr:0x0211ddc4 local
+@7145 kind:data(byte[21]) addr:0x0211ddc4 local
 data_ov003_0211dde0 kind:bss addr:0x0211dde0
 @6217 kind:bss addr:0x0211dde4 local
 data_ov003_0211ddf0 kind:bss addr:0x0211ddf0
@@ -2493,7 +2493,7 @@ data_ov003_02122538 kind:bss(size=0xc) addr:0x02122538
 data_ov003_02122544 kind:bss(size=0x10) addr:0x02122544
 @7521 kind:bss addr:0x02122554 local
 data_ov003_02122560 kind:bss(size=0x114) addr:0x02122560
-@6840 kind:bss addr:0x02122674 local
+@6819 kind:bss addr:0x02122674 local
 data_ov003_02122680 kind:bss(size=0x120) addr:0x02122680
 @7155 kind:bss addr:0x021227a0 local
 data_ov003_021227ac kind:bss(size=0x40) addr:0x021227ac

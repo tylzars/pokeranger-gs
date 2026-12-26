@@ -207,8 +207,8 @@ void CSignMemoOverwriteState::func_v17() {
     s32 v9;
 
     v1 = &data_020aa770;
-    func_02008e30((Unk02008e30 *) (&data_020aa714), 0, 0, 0xe, 0x1000117);
-    func_02008e30((Unk02008e30 *) (&data_020aa714), 0, 0, 0xf, 0x1000116);
+    data_020aa714.func_02008e30(0, 0, 0xe, 0x1000117);
+    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
     v3 = new CBGText();
     v3->func_02006544(2, 6, 3);
     v3->func_v2(1);

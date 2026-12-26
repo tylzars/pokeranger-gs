@@ -21,10 +21,10 @@ Unkov002_02129918::Unkov002_02129918() {
     mUnk_00 = 0;
 }
 
-void func_ov002_020f80bc(struct Unkov002_020f80bc *a0, struct Unkov002_020f80bcB *a1) {
+void Unkov002_020f80bc::func_ov002_020f80bc(struct Unkov002_020f80bcB *a1) {
     if (a1) {
-        a1->mUnk_00 = a0->mUnk_00;
-        a0->mUnk_00 = a1;
+        a1->mUnk_00 = mUnk_00;
+        mUnk_00 = a1;
     }
 }
 

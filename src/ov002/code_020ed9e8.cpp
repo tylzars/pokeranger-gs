@@ -20,7 +20,7 @@ CFieldTargetObject::CFieldTargetObject()
     mUnk_81c = this;
     mUnk_83c = this;
     mUnk_7dc &= ~8;
-    ((ScriptRunner *) mUnk_87c)->func_02065940(mUnk_8a0, 0x20);
+    mUnk_87c.func_02065940(mUnk_8a0, 0x20);
     mUnk_874_0 = 0;
     mUnk_874_1 = 0;
 }
@@ -170,8 +170,8 @@ void CFieldTargetObject::func_ov002_020edf6c(s32 a1, s32 a2, s32 a3, s32 a4, s32
     mUnk_840.mUnk_08 = w;
     mUnk_840.mUnk_0c = h;
     mUnk_854 = a5;
-    func_ov002_020f80bc((struct Unkov002_020f80bc *) &data_ov002_02129918, (struct Unkov002_020f80bcB *) &mUnk_818);
-    func_ov002_020f80bc((struct Unkov002_020f80bc *) &data_ov002_02129914, (struct Unkov002_020f80bcB *) &mUnk_838);
+    ((struct Unkov002_020f80bc *) &data_ov002_02129918)->func_ov002_020f80bc((struct Unkov002_020f80bcB *) &mUnk_818);
+    ((struct Unkov002_020f80bc *) &data_ov002_02129914)->func_ov002_020f80bc((struct Unkov002_020f80bcB *) &mUnk_838);
 }
 
 s32 CFieldTargetObject::func_v36(s32 a1) {
@@ -264,8 +264,7 @@ void CFieldTargetObject::func_ov002_020ee218(s32 a1) {
         return;
     }
     v1 = (struct Unkov002_020d8a9cZ *) data_ov002_021260e0;
-    v2 = func_ov002_020d8a9c(v1, (struct UnkS32x2 *) ((CFieldTargetObject *) this)->func_v11(), 0x30, 0x60,
-                             0x260);
+    v2 = v1->func_ov002_020d8a9c((struct UnkS32x2 *) func_v11(), 0x30, 0x60, 0x260);
     if (v2 <= 0) {
         return;
     }
@@ -383,9 +382,9 @@ s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
                 if (v5 != 0) {
                     char v4[32];
 
-                    *--mUnk_880 = mUnk_08;
+                    *--mUnk_87c.mStackTop = mUnk_08;
                     OS_SPrintf(v4, "Touch%03d", mUnk_878);
-                    ((ScriptRunner *) mUnk_87c)->RunNamedFunction(v5, v4, 1);
+                    mUnk_87c.RunNamedFunction(v5, v4, 1);
                 }
             }
         }
@@ -449,7 +448,7 @@ s32 CFieldTargetObject::func_ov002_020ee90c() {
 s32 CFieldTargetObject::func_ov002_020ee93c(CFieldContext *a1) {
     s32 v1;
     s32 v2;
-    s32 v3;
+    ScriptBlock *v3;
     u8 sp4[32];
 
     v1 = a1->mUnk_1f14;
@@ -469,12 +468,12 @@ s32 CFieldTargetObject::func_ov002_020ee93c(CFieldContext *a1) {
                         data_020b617c.func_0202208c(4);
                     }
                 } else {
-                    v3 = (s32) data_ov002_021260e0->mUnk_2030.func_02021700();
+                    v3 = data_ov002_021260e0->mUnk_2030.func_02021700();
                     if (v3 != 0) {
-                        mUnk_880 = (mUnk_880 - 1);
-                        *mUnk_880 = mUnk_08;
+                        mUnk_87c.mStackTop = (mUnk_87c.mStackTop - 1);
+                        *mUnk_87c.mStackTop = mUnk_08;
                         OS_SPrintf((char *) sp4, "Touch%03d", mUnk_878);
-                        ((ScriptRunner *) mUnk_87c)->RunNamedFunction((struct ScriptBlock *) v3, sp4, 1);
+                        mUnk_87c.RunNamedFunction(v3, sp4, 1);
                     }
                 }
                 return 1;

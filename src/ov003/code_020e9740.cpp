@@ -109,7 +109,7 @@ void Unkov003_020e92ac::func_ov003_020e9924() {
         sp0.mUnk_00 = data_ov003_0211e65c[v2].mUnk_00 - 0x30000;
         sp0.mUnk_04 = data_ov003_0211e65c[v2].mUnk_04 - 0x30000;
         UnkS32x2 *q = &sp0;
-        ((CG2DCell *) &v3->mUnk_84)->func_0200b95c(func_ov003_020e9924_inline2(), ga7d4, q);
+        v3->mUnk_84.func_0200b95c(func_ov003_020e9924_inline2(), ga7d4, q);
         v2++;
         v3++;
     } while (v2 < mUnk_108);

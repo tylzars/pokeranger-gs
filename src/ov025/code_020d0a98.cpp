@@ -1,10 +1,10 @@
+#include "ov025/code_020d0d88.h"
 #include "ov025/code_020d00c0_ov025.h"
 #include "ov002/code_020e6f90.h"
 #include "main/code_0206149c.h"
 
 CDoubleScreenObject *func_ov025_020d0a98(s32 a0) {
-    return (CDoubleScreenObject *) (Unk02012e2cZ *) ((CActorManage *) data_ov025_020d2b10.mUnk_12c.mUnk_1c)
-        ->func_02012e2c(a0 | 0x10000000);
+    return (CDoubleScreenObject *) data_ov025_020d2b10.mUnk_12c.mUnk_1c->func_02012e2c(a0 | 0x10000000);
 }
 
 s32 func_ov025_020d0ab8(s32 *a0) {
@@ -23,7 +23,7 @@ s32 func_ov025_020d0af0(UnkS32x5 *a0) {
 }
 
 s32 func_ov025_020d0b0c(UnkS32x5 *a0) {
-    ((UnkStruct_020b61b0 *) ((s32) (&data_020b61b0)))->func_02022538(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+    data_020b61b0.func_02022538(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
     return 0;
 }
 
@@ -100,7 +100,7 @@ s32 func_ov025_020d0bf4(s32 *a0) {
     class CActorDataManage *v2;
 
     v1 = *a0;
-    v2 = (CActorDataManage *) &data_ov025_020d2b10.mUnk_f4;
+    v2 = &data_ov025_020d2b10.mUnk_f4;
     if (v2) {
         v2->func_0200e724(v1, 0xff, 5, 0, 0, 0, 0, 0, 0);
     }
@@ -133,7 +133,7 @@ s32 func_ov025_020d0c84(UnkS32x5 *a0) {
     s32 v2;
     s32 v3;
     CDoubleScreenObject *v4;
-    struct UnkS32x2 b0;
+    Unk020031ac b0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;
@@ -142,7 +142,7 @@ s32 func_ov025_020d0c84(UnkS32x5 *a0) {
     v3 = a0->mUnk_0c;
     v4 = func_ov025_020d0a98(v1);
     if (v4) {
-        v4->mUnk_b0.func_020139a0((Unk020031ac *) (&b0), v3);
+        v4->mUnk_b0.func_020139a0(&b0, v3);
         v4->mUnk_1d4 = 4;
     }
     return 0;
@@ -173,8 +173,8 @@ s32 func_ov025_020d0d30(UnkS32x5 *a0) {
     s32 v1;
     s32 v2;
     s32 v4;
-    struct Unkov025_020d0a98_2 *v5;
-    struct UnkS32x2 sp0;
+    CDoubleScreenObject *v5;
+    Unk020031ac sp0;
     s32 t0;
     s32 t1;
 
@@ -186,9 +186,9 @@ s32 func_ov025_020d0d30(UnkS32x5 *a0) {
     sp0.mUnk_04 = t0;
     s32 v3 = a0->mUnk_10;
     v4 = a0->mUnk_0c << 0xc;
-    v5 = (Unkov025_020d0a98_2 *) (func_ov025_020d0a98(v1));
+    v5 = (func_ov025_020d0a98(v1));
     if (v5) {
-        ((CDoubleScreenObject *) v5)->func_ov025_020d1bf4((Unk020031ac *) &sp0, v4, v3);
+        v5->func_ov025_020d1bf4(&sp0, v4, v3);
     }
     return 0;
 }
