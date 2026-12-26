@@ -11,6 +11,7 @@ struct Unkov003_020ea56cV;
 class CPokemonSkill;
 struct Unkov003_020e94d4Y;
 struct Unkov003_020e99d0Z;
+struct Unkov003_020e9238;
 
 class CCapturePokeAssist {
 public:
@@ -117,6 +118,7 @@ extern const s32 data_ov003_021196f4[7][4];
 void func_ov003_020e9210(void **a0);
 void func_ov003_020e921c(void **a0);
 s32 func_ov003_020e922c(s32 *a0, s32 a1);
+void func_ov003_020e9238(struct Unkov003_020e9238 *a0);
 s32 func_ov003_020e93ac(Unkov003_020e92ac *a0, s32 a1);
 void func_ov003_020e9920(void);
 s32 func_ov003_020e9b44(s32 a0, s32 a1);
