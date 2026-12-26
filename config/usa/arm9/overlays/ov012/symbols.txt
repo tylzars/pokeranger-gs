@@ -1,9 +1,9 @@
 _ZN15CSubMap002SceneC1Ev kind:function(arm,size=0x98) addr:0x020d00c0
 _ZN15CSubMap002SceneD1Ev kind:function(arm,size=0x3c) addr:0x020d0158
 _ZN15CSubMap002SceneD0Ev kind:function(arm,size=0x44) addr:0x020d0194
-_ZN15CSubMap002Scene7func_v9Ev kind:function(arm,size=0x294) addr:0x020d01d8
-_ZN15CSubMap002Scene8func_v10Ev kind:function(arm,size=0x814) addr:0x020d046c
-_ZN15CSubMap002Scene8func_v12Ev kind:function(arm,size=0x3c) addr:0x020d0c80
+_ZN15CSubMap002Scene12InitGraphicsEv kind:function(arm,size=0x294) addr:0x020d01d8
+_ZN15CSubMap002Scene12LoadResourceEv kind:function(arm,size=0x814) addr:0x020d046c
+_ZN15CSubMap002Scene15ReleaseResourceEv kind:function(arm,size=0x3c) addr:0x020d0c80
 _ZN15CSubMap002Scene7func_v2Ev kind:function(arm,size=0x178) addr:0x020d0cbc
 _ZN15CSubMap002Scene7func_v3Ev kind:function(arm,size=0x10) addr:0x020d0e34
 _ZN15CSubMap002Scene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d0e44

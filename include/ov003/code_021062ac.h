@@ -16,7 +16,7 @@ public:
     s32 func_ov003_021062b0(struct Unkov003_021062b0X *a1);
     void func_ov003_02106360(struct Unkov003_021062b0X *a1);
     virtual void func_v0(CStaffrollContext *a1);
-    virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2);
+    virtual void Proc(struct Unkov003_021062b0X *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v5();
     void func_ov003_021065f4(struct Unkov003_021062b0X *a1);

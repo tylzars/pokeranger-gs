@@ -561,7 +561,7 @@ extern u8 data_ov003_0211a870[];
 extern u8 data_ov003_0211e46c[];
 extern u8 data_ov003_0211e4a4[];
 
-void CCaptureContext::func_v2(s32 a1) {
+void CCaptureContext::Init(s32 a1) {
     mUnk_50 = a1;
     func_v10();
     func_0200e4f0((struct Unk0200e724Z *) &data_ov003_0211e4dc, 0x80);

@@ -32,7 +32,7 @@ CBossProduceScene::~CBossProduceScene() {}
 
 extern u8 data_ov022_020d0bec[];
 
-void CBossProduceScene::func_v9() {
+void CBossProduceScene::InitGraphics() {
     struct Unk02009e34 sp20;
     struct Unk02009e6c screen;
 
@@ -107,7 +107,7 @@ struct Unkov022_020d03e8Z {
     /* 0c */ s32 mUnk_0c;
 };
 
-void CBossProduceScene::func_v10() {
+void CBossProduceScene::LoadResource() {
     CBossProduceScene *a0 = this;
     struct Unkov022_020d03e8Z sp20;
     struct Unkov022_020d03e8Z sp10;
@@ -154,7 +154,7 @@ void CBossProduceScene::func_v10() {
     data_020b61b0.func_020224f0(1, 1, 1);
 }
 
-void CBossProduceScene::func_v12() {
+void CBossProduceScene::ReleaseResource() {
     ((UnkStruct_02016094 *) &mUnk_28)->func_02017d5c();
 }
 

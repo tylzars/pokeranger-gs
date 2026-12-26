@@ -6,7 +6,7 @@
 #include "main/code_020179ac.h"
 #include "ov021/code_020d0be4.h"
 
-void CNameEntryUsScene::func_v12() {
+void CNameEntryUsScene::ReleaseResource() {
     ((UnkStruct_02016094 *) (((struct Unk02017d5cU *) (((s32) this) + 0x14))))->func_02017d5c();
     func_02009094(&data_020aa770);
 }

@@ -80,7 +80,7 @@ CFieldMenuSuspendScene::CFieldMenuSuspendScene() {
 
 CFieldMenuSuspendScene::~CFieldMenuSuspendScene() {}
 
-void CFieldMenuSuspendScene::func_v9() {
+void CFieldMenuSuspendScene::InitGraphics() {
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
     data_020aa7a0.func_02009dd0(0xf);
@@ -111,7 +111,7 @@ struct Unk020aa2d4_17 {
 
 extern u8 data_ov016_020d2110[];
 
-void CFieldMenuSuspendScene::func_v10() {
+void CFieldMenuSuspendScene::LoadResource() {
     s32 v1;
 
     v1 = (*(Unk020aa2d4_17 **) &data_020aa2d4)->mUnk_08;
@@ -135,7 +135,7 @@ void CFieldMenuSuspendScene::func_v10() {
     data_020b61b0.func_020224f0(1, 0x1e, 1);
 }
 
-void CFieldMenuSuspendScene::func_v12() {
+void CFieldMenuSuspendScene::ReleaseResource() {
     func_0201da34((s32) &data_020b4da4);
     func_02009094(&data_020aa770);
     ((UnkStruct_02016094 *) &mUnk_10)->func_02017d5c();

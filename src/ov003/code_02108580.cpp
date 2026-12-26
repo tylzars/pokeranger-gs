@@ -102,7 +102,7 @@ s32 CSkyMenuState::func_ov003_02108580() {
     return 1;
 }
 
-void CSkyMenuState::func_v1(Unkov003_021062b0X *a1, s32 a2) {
+void CSkyMenuState::Proc(Unkov003_021062b0X *a1, s32 a2) {
     struct Unkov003_0210884cB *p1 = (Unkov003_0210884cB *) a1;
     u8 *a = (u8 *) &data_020b4da4;
     s32 b;

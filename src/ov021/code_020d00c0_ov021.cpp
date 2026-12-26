@@ -31,7 +31,7 @@ CNameEntryUsScene::CNameEntryUsScene() {
 
 CNameEntryUsScene::~CNameEntryUsScene() {}
 
-void CNameEntryUsScene::func_v9() {
+void CNameEntryUsScene::InitGraphics() {
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
 

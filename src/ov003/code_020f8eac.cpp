@@ -248,7 +248,7 @@ s32 func_ov003_020f9330(Unkov003_020f8eacT *a0) {
 
 CCaptureBeforeState::CCaptureBeforeState() {}
 
-void CCaptureBeforeState::func_v0(CCaptureContext *a1) {
+void CCaptureBeforeState::Init(CCaptureContext *a1) {
     struct Unk0205f0d0Z *v1;
     s32 v2;
 

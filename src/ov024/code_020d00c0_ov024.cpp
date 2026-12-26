@@ -52,7 +52,7 @@ extern u8 data_ov024_020d1230[];
 
 CPlayerSelectScene::~CPlayerSelectScene() {}
 
-void CPlayerSelectScene::func_v9() {
+void CPlayerSelectScene::InitGraphics() {
     func_0206512c();
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
@@ -84,7 +84,7 @@ void CPlayerSelectScene::func_v9() {
 
 extern u8 data_ov024_020d11e0[];
 
-void CPlayerSelectScene::func_v10() {
+void CPlayerSelectScene::LoadResource() {
     struct Unk0200a910 b0;
     ((CBinaryFileLoadManage *) data_020aa2d4)
         ->func_02002960(0, (u8 *) "PlayerSelectScene.cpp", 0x8f, data_ov024_020d11e0);
@@ -173,7 +173,7 @@ const struct Unkov024_020d05a4Z data_ov024_020d1118[10] = {
     {0x6ac, 0x80000, 0x64000, 0, 1},       {0, 0, 0, 0, 0},
 };
 
-void CPlayerSelectScene::func_v12() {
+void CPlayerSelectScene::ReleaseResource() {
     func_0206515c();
     func_0200e588((struct Unk0200e724Z *) &mUnk_24);
     func_020091b0(&data_020aa770, 0x10000e8);

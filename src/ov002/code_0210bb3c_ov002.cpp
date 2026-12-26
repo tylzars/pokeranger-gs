@@ -369,7 +369,7 @@ struct Unkov002_0210bdc4E {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-void CCommuFieldState::func_v1(CFieldContext *param_1, s32 a2) {
+void CCommuFieldState::Proc(CFieldContext *param_1, s32 a2) {
     struct Unkov002_0210bdc4B_2 *a1 = (struct Unkov002_0210bdc4B_2 *) param_1;
     UnkStruct_020422a4 *v1;
     struct Unk020b617c_37 *v2;

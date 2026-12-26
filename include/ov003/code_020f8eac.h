@@ -26,7 +26,7 @@ class CCaptureBeforeState : public CCaptureState, public CActorManage, public CD
 public:
     CCaptureBeforeState();
     virtual ~CCaptureBeforeState();
-    virtual void func_v0(CCaptureContext *a1);
+    virtual void Init(CCaptureContext *a1);
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
     virtual s32 func_v2();
     virtual void func_v3();

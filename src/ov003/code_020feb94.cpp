@@ -39,7 +39,7 @@ extern u8 data_ov003_0211e4a4[];
 u8 data_ov003_0212282c[28];
 s32 _Znwm(...);
 
-void CCommuCaptureContext::func_v2(s32 a1) {
+void CCommuCaptureContext::Init(s32 a1) {
     CCommuCaptureContext *a0 = (CCommuCaptureContext *) this;
     UnkStruct_020422a4 *v1;
     struct Unkov002_0210d3ecD *v2;
@@ -279,7 +279,7 @@ struct Unkov003_0211de30 *CCommuCaptureContext::func_v20() {
     return (struct Unkov003_0211de30 *) (&data_ov003_0211de04);
 }
 
-void CCommuCaptureContext::func_v3() {
+void CCommuCaptureContext::Term() {
     CCommuIcon *v1;
 
     v1 = mUnk_204;
@@ -290,7 +290,7 @@ void CCommuCaptureContext::func_v3() {
         }
         mUnk_204 = 0;
     }
-    CCaptureContext::func_v3();
+    CCaptureContext::Term();
     func_020474c0(data_ov003_0211c778);
 }
 

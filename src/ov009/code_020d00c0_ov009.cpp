@@ -54,7 +54,7 @@ struct Unkov009_020d014cY {
 extern u8 data_ov009_020d2d8c[];
 extern u8 data_ov009_020d4920[];
 
-void CDictionaryScene::func_v9() {
+void CDictionaryScene::InitGraphics() {
     u8 sp34[32];
     struct Unk02009e6c sp18;
     struct Unkov009_020d014cY sp8;
@@ -136,7 +136,7 @@ void CDictionaryScene::func_v9() {
     func_02009e60((u8 *) (sp34));
 }
 
-void CDictionaryScene::func_v10() {
+void CDictionaryScene::LoadResource() {
     data_020aa770.func_0200910c(0x10000de);
     data_020aa770.func_0200910c(0x10000df);
     data_020aa770.func_0200910c(0x10000e0);
@@ -194,7 +194,7 @@ void CDictionaryScene::func_v10() {
     data_020b61b0.func_020224f0(1, 0x1e, 1);
 }
 
-void CDictionaryScene::func_v12() {
+void CDictionaryScene::ReleaseResource() {
     COBJText *v1;
 
     ((UnkStruct_02016094 *) &mUnk_20)->func_02017d5c();

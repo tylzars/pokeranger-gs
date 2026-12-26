@@ -58,7 +58,7 @@ static inline void func_ov002_020e457c_inline8(UnkStruct_020b61b0 *a, s32 b, s32
     }
 }
 
-void CFieldTeleportState::func_v1(CFieldContext *a, s32 b) {
+void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
     UnkStruct_020b4da4 *p = &data_020b4da4;
     UnkStruct_020b61b0 *q = &data_020b61b0;
 

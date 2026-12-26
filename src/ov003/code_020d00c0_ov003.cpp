@@ -52,7 +52,7 @@ CCaptureScene::CCaptureScene() {}
 
 CCaptureScene::~CCaptureScene() {}
 
-void CCaptureScene::func_v9() {
+void CCaptureScene::InitGraphics() {
     func_0206512c();
     data_020aa7a0.func_02009aa0();
     data_020aa7a0.func_02009dd0(0xf);
@@ -114,7 +114,7 @@ struct Unkov003_020d02dc {
 
 struct Unkov003_020d02dcB;
 
-void CCaptureScene::func_v10() {
+void CCaptureScene::LoadResource() {
     func_ov003_020d00c0();
     func_v14();
     func_ov003_020d0304(((Unkov003_020d02dc *) this));
@@ -137,31 +137,31 @@ void func_ov003_020d0304(Unkov003_020d02dc *a0) {
 
     ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, data_ov003_0211a7e4, 0xef, data_ov003_0211a78c);
     v1 = data_ov003_0211dde0;
-    v1->func_v2((s32) a0);
+    v1->Init((s32) a0);
     v2 = data_ov003_0211dde0;
     if (v2->mUnk_4f == 0) {
         if ((v2->mUnk_2d & 1) == 0) {
             a0->mUnk_14 = (CCaptureState *) &data_ov003_02122498;
-            ((CCaptureState *) &data_ov003_02122498)->func_v0(data_ov003_0211dde0);
+            ((CCaptureState *) &data_ov003_02122498)->Init(data_ov003_0211dde0);
             v5 = data_ov003_0211dde0;
             v5->mUnk_0c = v5->mUnk_10;
             v5->mUnk_10 = 8;
         } else {
             a0->mUnk_14 = (CCaptureState *) &data_ov003_0212250c;
-            ((CCaptureState *) &data_ov003_0212250c)->func_v0(data_ov003_0211dde0);
+            ((CCaptureState *) &data_ov003_0212250c)->Init(data_ov003_0211dde0);
             v6 = data_ov003_0211dde0;
             v6->mUnk_0c = v6->mUnk_10;
             v6->mUnk_10 = 1;
         }
     } else if (((CCaptureContext *) v2)->func_ov003_020d40fc() == 0) {
         a0->mUnk_14 = (CCaptureState *) &data_ov003_0212250c;
-        ((CCaptureState *) &data_ov003_0212250c)->func_v0(data_ov003_0211dde0);
+        ((CCaptureState *) &data_ov003_0212250c)->Init(data_ov003_0211dde0);
         v3 = data_ov003_0211dde0;
         v3->mUnk_0c = v3->mUnk_10;
         v3->mUnk_10 = 1;
     } else {
         a0->mUnk_14 = (CCaptureState *) &data_ov003_0212250c;
-        ((CCaptureState *) &data_ov003_0212250c)->func_v0(data_ov003_0211dde0);
+        ((CCaptureState *) &data_ov003_0212250c)->Init(data_ov003_0211dde0);
         v4 = data_ov003_0211dde0;
         v4->mUnk_0c = v4->mUnk_10;
         v4->mUnk_10 = 1;
@@ -171,12 +171,12 @@ void func_ov003_020d0304(Unkov003_020d02dc *a0) {
 
 extern u8 data_ov003_0211a77c[];
 
-void CCaptureScene::func_v12() {
+void CCaptureScene::ReleaseResource() {
     CCaptureContext *v1;
 
     v1 = data_ov003_0211dde0;
     if (v1) {
-        v1->func_v3();
+        v1->Term();
         data_ov003_0211dde0 = 0;
     }
     func_0206515c();
@@ -301,7 +301,7 @@ void func_ov003_020d05c4(Unkov003_020d0520 *a0) {
         v6->mUnk_10 = v2;
         v7 = a0->mUnk_14;
         if (v7) {
-            v7->func_v0(data_ov003_0211dde0);
+            v7->Init(data_ov003_0211dde0);
         }
     }
     data_ov003_0211dde0->mUnk_14 = 0;

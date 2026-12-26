@@ -125,7 +125,7 @@ public:
     virtual void func_v5();
     virtual struct Unkov003_02125534 *func_v6(s32 a1);
     virtual void func_v7();
-    virtual void func_v8(s32 a1);
+    virtual void InitBase(s32 a1);
     void func_ov003_0210199c(void *a1);
     void func_ov003_021019cc();
     void func_ov003_02101b48(s32 a1);
@@ -189,7 +189,7 @@ public:
     virtual void func_v4();
     virtual void func_v5();
     virtual void func_v7();
-    virtual void func_v8(s32 a1);
+    virtual void InitBase(s32 a1);
     void func_ov003_02101c74();
     void func_ov003_02101ce0();
     struct Unk020b617c_52 *func_ov003_021019e8(s32 a1);

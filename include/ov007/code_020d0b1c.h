@@ -25,9 +25,9 @@ public:
     virtual void func_v3();
     virtual void func_v5();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
     void func_ov007_020d238c(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
 

@@ -407,7 +407,7 @@ CSkyScene::CSkyScene() {}
 
 CSkyScene::~CSkyScene() {}
 
-void CSkyScene::func_v9() {
+void CSkyScene::InitGraphics() {
     func_0206512c();
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
@@ -469,7 +469,7 @@ struct Unkov003_02114138O_3;
 struct Unkov003_02114138H_3;
 
 extern u8 data_ov003_0211c8b0[];
-void CSkyScene::func_v10() {
+void CSkyScene::LoadResource() {
     struct Unkov003_020fff8c *a0 = (Unkov003_020fff8c *) this;
     ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, &data_ov003_0211c910, 0x98, data_ov003_0211c8b0);
     a0->mUnk_14 = &data_ov003_02123158;
@@ -494,7 +494,7 @@ void CSkyScene::func_ov003_02100078() {
     mUnk_14->mUnk_e44 = 0;
 }
 
-void CSkyScene::func_v12() {
+void CSkyScene::ReleaseResource() {
     data_020aa2d4->func_020028bc();
     data_020aa2d4->func_02002960(0, (void *) data_ov003_0211c910, 0xcf, (void *) data_ov003_0211c8c0);
     ((CSkyContext *) mUnk_14)->func_v5();

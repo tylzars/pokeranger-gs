@@ -149,7 +149,7 @@ struct Unkov003_020fb78cB {
     /* 8c */ s16 mUnk_8c;
 };
 
-void CCaptureAddBrowserState::func_v0(CCaptureContext *p1) {
+void CCaptureAddBrowserState::Init(CCaptureContext *p1) {
     struct Unkov003_020fb78cB *a1 = (Unkov003_020fb78cB *) p1;
     COBJText *v2;
 
@@ -346,7 +346,7 @@ extern u8 data_020b7c78[];
 extern u8 data_ov003_0211e46c[];
 extern u8 data_ov003_0211e4a4[];
 
-void CCaptureCheckReleaseState::func_v0(CCaptureContext *p1) {
+void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     class CCaptureCheckReleaseState *a1 = (CCaptureCheckReleaseState *) p1;
     s32 v4;
     void *v6;

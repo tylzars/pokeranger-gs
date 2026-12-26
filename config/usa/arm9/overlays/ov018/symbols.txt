@@ -1,9 +1,9 @@
 _ZN18CStylerCustomSceneC1Ev kind:function(arm,size=0xc0) addr:0x020d00c0
 _ZN18CStylerCustomSceneD1Ev kind:function(arm,size=0x18) addr:0x020d0180
 _ZN18CStylerCustomSceneD0Ev kind:function(arm,size=0x20) addr:0x020d0198
-_ZN18CStylerCustomScene7func_v9Ev kind:function(arm,size=0x3e8) addr:0x020d01b8
-_ZN18CStylerCustomScene8func_v10Ev kind:function(arm,size=0x298) addr:0x020d05a0
-_ZN18CStylerCustomScene8func_v12Ev kind:function(arm,size=0x2c) addr:0x020d0838
+_ZN18CStylerCustomScene12InitGraphicsEv kind:function(arm,size=0x3e8) addr:0x020d01b8
+_ZN18CStylerCustomScene12LoadResourceEv kind:function(arm,size=0x298) addr:0x020d05a0
+_ZN18CStylerCustomScene15ReleaseResourceEv kind:function(arm,size=0x2c) addr:0x020d0838
 _ZN18CStylerCustomScene7func_v2Ev kind:function(arm,size=0x1c8) addr:0x020d0864
 _ZN18CStylerCustomScene7func_v3Ev kind:function(arm,size=0x1c) addr:0x020d0a2c
 _ZN18CStylerCustomScene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d0a48

@@ -69,7 +69,7 @@ public:
     void func_ov002_020dedd4(s32 a1);
     void func_ov002_020defd4(CFieldContext *a1);
     virtual void func_v0(CFieldContext *a1);
-    virtual void func_v1(CFieldContext *a1, s32 a2);
+    virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(CFieldContext *a1);
     virtual void func_v0(s32 a1, s32 a2);

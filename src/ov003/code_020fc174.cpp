@@ -422,7 +422,7 @@ CCaptureIntrusionState::CCaptureIntrusionState() {
     mUnk_20 = 0;
 }
 
-void CCaptureIntrusionState::func_v0(CCaptureContext *a1) {
+void CCaptureIntrusionState::Init(CCaptureContext *a1) {
     func_ov003_020d29a0(((s32) a1));
     ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(0, 5, 1);
     mUnk_18 = 0;

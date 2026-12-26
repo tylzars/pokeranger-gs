@@ -107,7 +107,7 @@ struct Unkov003_0211e228 *func_ov003_02107e10(void) {
     return data_ov003_0211e228;
 }
 
-void CSkyCaptureAfterState::func_v1(struct Unkov003_021062b0X *param_1, s32 a2) {
+void CSkyCaptureAfterState::Proc(struct Unkov003_021062b0X *param_1, s32 a2) {
     CSkyContext *ctx = (CSkyContext *) param_1;
     s32 v1;
     CPlayerGauge *v2;
@@ -1118,7 +1118,7 @@ void CSkyEventFlightState::func_v0(CStaffrollContext *a1) {
 
 extern u8 data_ov003_0211d00c[];
 
-void CSkyEventFlightState::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
+void CSkyEventFlightState::Proc(struct Unkov003_021062b0X *a1, s32 a2) {
     struct Unkov003_021080e0Y *p1 = (struct Unkov003_021080e0Y *) a1;
     CSkyEventFlightState *state = (CSkyEventFlightState *) this;
     CSkyContext *ctx = (CSkyContext *) p1;
@@ -1169,7 +1169,7 @@ void CSkyExitState::func_v0(CStaffrollContext *a1) {
     a1->mUnk_e48 = a1->mUnk_e48 & ~1;
 }
 
-void CSkyExitState::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
+void CSkyExitState::Proc(struct Unkov003_021062b0X *a1, s32 a2) {
     CSkyContext *ctx = (CSkyContext *) a1;
     s32 v1;
 

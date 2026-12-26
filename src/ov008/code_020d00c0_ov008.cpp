@@ -31,7 +31,7 @@ CBrowserScene::CBrowserScene() {
 
 CBrowserScene::~CBrowserScene() {}
 
-void CBrowserScene::func_v9() {
+void CBrowserScene::InitGraphics() {
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
 

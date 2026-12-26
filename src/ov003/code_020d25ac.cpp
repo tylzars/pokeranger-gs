@@ -195,7 +195,7 @@ extern u8 data_ov003_0211e46c[];
 extern u8 data_ov003_0211e4a4[];
 extern "C" s32 _ZN15CCapturePokemonD1Ev(...);
 
-void CCaptureContext::func_v3() {
+void CCaptureContext::Term() {
     struct Unkov003_020d273c *a0 = (Unkov003_020d273c *) this;
     struct Unkov003_020d273cC **v1;
     s32 v2;

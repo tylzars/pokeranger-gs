@@ -34,7 +34,7 @@
 #include "main/code_0205b768.h"
 #include "gx_inlines.h"
 
-u8 data_ov007_020d24fc[13] = "LoadResource";
+u8 data_ov007_020d24fc[16] = "LoadResource";
 CSignScene::CSignScene() {
     UnkStruct_020b617c *a = &data_020b617c;
     a->func_02021d7c();
@@ -44,7 +44,7 @@ CSignScene::CSignScene() {
 
 CSignScene::~CSignScene() {}
 
-void CSignScene::func_v9() {
+void CSignScene::InitGraphics() {
     u8 b32[32];
     struct Unk02009e6c b4;
 
@@ -113,7 +113,7 @@ void CSignScene::func_v9() {
     func_02009e60(b32);
 }
 
-void CSignScene::func_v10() {
+void CSignScene::LoadResource() {
     ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, (u8 *) "SignScene.cpp", 0xde, data_ov007_020d24fc);
     mUnk_10.func_0201fad4(0x230f, 0x2310);
     mUnk_58f4 = 0;
@@ -229,7 +229,7 @@ struct Unkov007_020d0a70Y {
     /* 5a24 */ struct Unkov007_020d0a70Z *mUnk_5a24;
 };
 
-void CSignScene::func_v12() {
+void CSignScene::ReleaseResource() {
     struct Unkov007_020d0a70Y *a0 = (struct Unkov007_020d0a70Y *) this;
     void *v1;
     struct Unkov007_020d0a70Z **v2;

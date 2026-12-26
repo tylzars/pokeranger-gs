@@ -71,7 +71,7 @@ CDemoScene::CDemoScene() {}
 
 CDemoScene::~CDemoScene() {}
 
-void CDemoScene::func_v9() {
+void CDemoScene::InitGraphics() {
     func_0206512c();
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
@@ -117,7 +117,7 @@ typedef s32 (*FN)(...);
 extern u8 data_ov028_020dcddc[];
 
 extern "C" char SDK_OVERLAY_OV000_ID[];
-void CDemoScene::func_v10() {
+void CDemoScene::LoadResource() {
     s32 v1;
 
     v1 = data_020b4d94 != 0 ? *data_020b4d94 : 0;
@@ -155,7 +155,7 @@ void CDemoScene::func_v14() {
     mUnk_14->mUnk_1c4 = 0;
 }
 
-void CDemoScene::func_v12() {
+void CDemoScene::ReleaseResource() {
     data_020aa2d4->func_020028bc();
     data_020aa2d4->func_02002960(0, (void *) ((u8 *) ((s32) data_ov028_020dce40)), 0x10e,
                                  (void *) ((u8 *) ((s32) data_ov028_020dcdec)));

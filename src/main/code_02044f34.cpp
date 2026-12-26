@@ -64,7 +64,7 @@ struct Unk020451a8Z {
     /* 18 */ s32 mUnk_18;
 };
 
-void CCommuScene::func_v9() {
+void CCommuScene::InitGraphics() {
     u8 sp1c[32];
     struct Unk020451a8Z sp0;
 
@@ -142,7 +142,7 @@ struct Unk0204537cT {
 
 extern u8 data_020a4e38[];
 
-void CCommuScene::func_v10() {
+void CCommuScene::LoadResource() {
     struct Unk0204537cY *v1;
     s32 v2;
     s32 v4;
@@ -201,7 +201,7 @@ struct Unk02046a30B {
 
 struct Unk020b9a00 data_020b9a00;
 
-void CCommuScene::func_v12() {
+void CCommuScene::ReleaseResource() {
     struct Unk02046a30_4 *v1;
 
     func_02001e44((s32) ((u8 *) &data_020aa2c4), (s32) func_0200de38);

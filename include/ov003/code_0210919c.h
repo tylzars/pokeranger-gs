@@ -26,7 +26,7 @@ public:
         mUnk_14 = 0;
     }
     virtual void func_v0(CStaffrollContext *a1);
-    virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2);
+    virtual void Proc(struct Unkov003_021062b0X *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5();

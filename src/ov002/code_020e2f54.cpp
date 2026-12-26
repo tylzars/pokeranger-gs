@@ -73,7 +73,7 @@ void CFieldToCaptureState::func_ov002_020e2fbc(u8 *a1) {
 
 CFieldAuthoringEventState::~CFieldAuthoringEventState() {}
 
-void CFieldToSignState::func_v1(CFieldContext *a1, s32 a2) {
+void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
 
     switch (mUnk_04) {
         case 0:
@@ -212,7 +212,7 @@ void CFieldToTitleState::func_v4(CFieldContext *a1) {
     data_020bd32c.func_0205e93c();
 }
 
-void CFieldToTitleState::func_v1(CFieldContext *a1, s32 a2) {
+void CFieldToTitleState::Proc(CFieldContext *a1, s32 a2) {
     if (data_020b61b0.func_02022664(0) != 0) {
         return;
     }
@@ -243,7 +243,7 @@ void CFieldMenuState::func_v4(CFieldContext *param_1) {
     data_020bd2ac.func_0204efdc(((CFieldContext *) a1)->func_v20());
 }
 
-void CFieldMenuState::func_v1(CFieldContext *param_1, s32 a2) {
+void CFieldMenuState::Proc(CFieldContext *param_1, s32 a2) {
     CFieldContext *a1 = param_1;
     if (data_020b61b0.func_02022664(0) != 0) {
         return;
@@ -265,7 +265,7 @@ void CFieldToFreeSkyState::func_v0(CFieldContext *a1) {}
 
 void CFieldToFreeSkyState::func_v4(CFieldContext *a1) {}
 
-void CFieldToFreeSkyState::func_v1(CFieldContext *a1, s32 a2) {
+void CFieldToFreeSkyState::Proc(CFieldContext *a1, s32 a2) {
     CFieldContext *p1 = a1;
     s32 v1;
     struct Unk0203f478B *v2;
@@ -300,7 +300,7 @@ void CFieldToEventSkyState::func_v0(CFieldContext *a1) {}
 
 void CFieldToEventSkyState::func_v4(CFieldContext *a1) {}
 
-void CFieldToEventSkyState::func_v1(CFieldContext *a1, s32 a2) {
+void CFieldToEventSkyState::Proc(CFieldContext *a1, s32 a2) {
     if (a1->mUnk_1f2c < 0) {
         a1->mUnk_1f2c = 0x18;
     }
@@ -320,7 +320,7 @@ extern u8 data_ov002_021212fc[];
 extern u8 data_ov002_0212134c[];
 extern u8 data_ov002_02121368[];
 
-void CFieldChapterJumpState::func_v1(CFieldContext *a1, s32 a2) {
+void CFieldChapterJumpState::Proc(CFieldContext *a1, s32 a2) {
     s32 v1;
     Unk0205f364 *v2;
     u8 sp4[32];
@@ -360,7 +360,7 @@ void CFieldRestartState::func_v0(CFieldContext *a1) {
 
 void CFieldRestartState::func_v4(CFieldContext *a1) {}
 
-void CFieldRestartState::func_v1(CFieldContext *a1, s32 a2) {
+void CFieldRestartState::Proc(CFieldContext *a1, s32 a2) {
     if (data_020b61b0.func_02022664(0) != 0) {
         return;
     }

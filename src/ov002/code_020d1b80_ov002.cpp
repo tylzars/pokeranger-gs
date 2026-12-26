@@ -24,7 +24,7 @@ CFieldScene::CFieldScene() : mUnk_18(0) {}
 
 CFieldScene::~CFieldScene() {}
 
-void CFieldScene::func_v9() {
+void CFieldScene::InitGraphics() {
     func_0206512c();
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);

@@ -1647,7 +1647,7 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
 
 CSkyCapturePokemon::~CSkyCapturePokemon() {}
 
-void CSkyCaptureContext::func_v2(s32 a1) {
+void CSkyCaptureContext::Init(s32 a1) {
     func_02065930(8, (u8 *) data_ov003_0211c608);
     func_02052d50();
     mUnk_50 = a1;
@@ -1668,7 +1668,7 @@ void CSkyCaptureContext::func_v2(s32 a1) {
     func_ov003_021176e4((struct Unkov003_021176e4 *) &mUnk_388);
 }
 
-void CSkyCaptureContext::func_v3() {
+void CSkyCaptureContext::Term() {
     func_ov003_020e472c((struct Unkov003_020e472cY *) data_ov003_0211e230);
     ((CActorManage *) data_ov003_0211e22c)->func_02012868();
     func_ov003_020f82d4(data_ov003_0211e228);

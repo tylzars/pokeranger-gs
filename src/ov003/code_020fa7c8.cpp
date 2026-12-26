@@ -52,7 +52,7 @@ u8 data_ov003_0211c42c[9] = "ProcMain";
 u8 data_ov003_0211c47c[24] = {0x43, 0x61, 0x70, 0x74, 0x75, 0x72, 0x65, 0x52, 0x65, 0x73, 0x75, 0x6c,
                               0x74, 0x53, 0x74, 0x61, 0x74, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0};
 
-void CCaptureNormalState::func_v0(CCaptureContext *a1) {
+void CCaptureNormalState::Init(CCaptureContext *a1) {
     if (func_ov003_020d40cc(a1) != 0) {
         func_ov003_020ed230((Unkov003_020ed230 *) &data_ov003_0211e6a4);
     }
@@ -153,7 +153,7 @@ void CCaptureNormalState::func_v3() {}
 
 CCaptureWinState::CCaptureWinState() {}
 
-void CCaptureWinState::func_v0(CCaptureContext *param_1) {
+void CCaptureWinState::Init(CCaptureContext *param_1) {
     CCaptureWinState *a0 = (CCaptureWinState *) this;
     CCaptureContext *a1 = (CCaptureContext *) param_1;
     if (!(Unkov003_0211e230 *) func_ov003_020d40cc(a1)) {
@@ -210,7 +210,7 @@ void CCaptureWinState::func_v4(Unkov003_020f953cY *a1) {}
 
 CCaptureLoseState::CCaptureLoseState() {}
 
-void CCaptureLoseState::func_v0(CCaptureContext *a1) {
+void CCaptureLoseState::Init(CCaptureContext *a1) {
     s32 *v1;
 
     a1->mUnk_2b = 4;
@@ -274,7 +274,7 @@ void CCaptureLoseState::func_v3() {}
 
 CCaptureRunawayState::CCaptureRunawayState() {}
 
-void CCaptureRunawayState::func_v0(CCaptureContext *a1) {
+void CCaptureRunawayState::Init(CCaptureContext *a1) {
     s32 *v1;
 
     a1->mUnk_2b = 4;
@@ -314,7 +314,7 @@ void CCaptureRunawayState::func_v3() {}
 
 CCaptureRewardState::CCaptureRewardState() {}
 
-void CCaptureRewardState::func_v0(CCaptureContext *a1) {
+void CCaptureRewardState::Init(CCaptureContext *a1) {
     CCaptureRewardState *a0 = (CCaptureRewardState *) this;
     a0->mUnk_0c = 0;
     a0->mUnk_08 = 0;
@@ -409,7 +409,7 @@ struct Unk020aa2d4_7;
 extern u8 data_ov003_0211c424[];
 extern u8 data_ov003_0211c47c[];
 
-void CCaptureResultState::func_v0(CCaptureContext *p1) {
+void CCaptureResultState::Init(CCaptureContext *p1) {
     struct Unkov003_020fb09c *a0 = (Unkov003_020fb09c *) this;
     struct Unkov003_020d37d0 *a1 = (Unkov003_020d37d0 *) p1;
     s32 v1;

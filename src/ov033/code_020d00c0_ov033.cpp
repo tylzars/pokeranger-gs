@@ -27,7 +27,7 @@
 #include "main/code_02009488.h"
 #include "gx_inlines.h"
 
-void CRetryScene::func_v10() {
+void CRetryScene::LoadResource() {
     CRetryScene *a0 = this;
     s32 v1;
     s32 v2;
@@ -62,7 +62,7 @@ void CRetryScene::func_v10() {
     a0->mUnk_18 = 0;
 }
 
-void CRetryScene::func_v12() {
+void CRetryScene::ReleaseResource() {
     func_0201da34((s32) &data_020b4da4);
     func_02009094(&data_020aa770);
     data_020b61b0.func_020225a0(0);
@@ -190,7 +190,7 @@ struct Unkov033_020d0678Z {
     /* 18 */ s32 mUnk_18;
 };
 
-void CRetryScene::func_v9() {
+void CRetryScene::InitGraphics() {
     u8 sp20[32];
     struct Unkov033_020d0678Z sp4;
 

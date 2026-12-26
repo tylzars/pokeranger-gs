@@ -24,7 +24,7 @@ inline void CFieldScene::func_ov002_020d1cec_inline(s32 a) {
     mUnk_14->mUnk_1f14 = a;
 }
 
-void CFieldScene::func_v10() {
+void CFieldScene::LoadResource() {
     s32 a = 0xdeff4d;
     FS_LoadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
     a += (~(u32) func_ov002_020d3758 ==

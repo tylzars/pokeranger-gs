@@ -21,7 +21,7 @@ extern u8 data_ov016_020d20f0[];
 u8 data_ov016_020d208c[13] = "LoadResource";
 u8 data_ov016_020d20f0[8] = {0x46, 0x69, 0x65, 0x6c, 0x64, 0x4d, 0x65, 0x6e};
 
-void CFieldMenuScene::func_v10() {
+void CFieldMenuScene::LoadResource() {
     CFieldMenuScene *a0 = this;
     UnkStruct_020aa770 *v1;
     s32 v2;

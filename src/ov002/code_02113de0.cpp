@@ -208,7 +208,7 @@ void CCommuWaitingRoom::func_ov002_02114490() {
 
 void CCommuWaitingRoom::func_v14() {}
 
-void CCommuWaitingRoom::func_v10() {
+void CCommuWaitingRoom::LoadResource() {
     CFieldContext *b = new CCommuWaitingRoomContext;
     b->func_ov002_020d3f9c();
     mUnk_20 = data_020b99f8;

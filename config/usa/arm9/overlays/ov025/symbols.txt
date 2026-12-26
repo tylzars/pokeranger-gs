@@ -1,10 +1,10 @@
 _ZN18CDoubleScreenSceneC1Ev kind:function(arm,size=0x10) addr:0x020d00c0
 _ZN18CDoubleScreenSceneD1Ev kind:function(arm,size=0x4) addr:0x020d00d0
 _ZN18CDoubleScreenSceneD0Ev kind:function(arm,size=0x14) addr:0x020d00d4
-_ZN18CDoubleScreenScene7func_v9Ev kind:function(arm,size=0x1a8) addr:0x020d00e8
-_ZN18CDoubleScreenScene8func_v10Ev kind:function(arm,size=0x80) addr:0x020d0290
+_ZN18CDoubleScreenScene12InitGraphicsEv kind:function(arm,size=0x1a8) addr:0x020d00e8
+_ZN18CDoubleScreenScene12LoadResourceEv kind:function(arm,size=0x80) addr:0x020d0290
 _ZN18CDoubleScreenScene19func_ov025_020d0310Ev kind:function(arm,size=0x38) addr:0x020d0310
-_ZN18CDoubleScreenScene8func_v12Ev kind:function(arm,size=0x60) addr:0x020d0348
+_ZN18CDoubleScreenScene15ReleaseResourceEv kind:function(arm,size=0x60) addr:0x020d0348
 _ZN18CDoubleScreenScene7func_v2Ev kind:function(arm,size=0x14) addr:0x020d03a8
 _ZN18CDoubleScreenScene19func_ov025_020d03bcEP20CDoubleScreenContexti kind:function(arm,size=0x2c) addr:0x020d03bc
 _ZN18CDoubleScreenScene7func_v3Ev kind:function(arm,size=0xc) addr:0x020d03e8

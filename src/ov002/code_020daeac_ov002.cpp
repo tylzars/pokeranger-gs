@@ -304,7 +304,7 @@ void CFieldNormalStateBase::func_v5(CFieldContext *a1, s32 a2) {
     func_ov002_02101b8c((s32) mUnk_04, (s32) a1);
 }
 
-void CFieldNormalStateBase::func_v1(CFieldContext *a1, s32 a2) {
+void CFieldNormalStateBase::Proc(CFieldContext *a1, s32 a2) {
     UnkStruct_0210132c *v1;
     CFieldContext *v2;
     CFieldPlayer *v3;
@@ -368,8 +368,8 @@ void CFieldNormalState::func_v0(CFieldContext *a1) {
     data_020b6468.mUnk_7ec = 1;
 }
 
-void CFieldNormalState::func_v1(CFieldContext *a1, s32 a2) {
-    CFieldNormalStateBase::func_v1(a1, a2);
+void CFieldNormalState::Proc(CFieldContext *a1, s32 a2) {
+    CFieldNormalStateBase::Proc(a1, a2);
 }
 
 struct Unkov002_0210173cB_2 {

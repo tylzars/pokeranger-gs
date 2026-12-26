@@ -62,7 +62,7 @@ CStylerCustomScene::CStylerCustomScene() {
     }
 }
 
-void CStylerCustomScene::func_v9() {
+void CStylerCustomScene::InitGraphics() {
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
     s32 v1;
@@ -172,7 +172,7 @@ CStylerCustomScene::~CStylerCustomScene() {}
 
 extern u8 data_ov018_020d594c[];
 
-void CStylerCustomScene::func_v10() {
+void CStylerCustomScene::LoadResource() {
     func_0200910c((void *) mUnk_23bc, 0x10000e7);
     mUnk_10 = 0;
     mUnk_14 = -1;
@@ -221,7 +221,7 @@ void CStylerCustomScene::func_v10() {
 
 struct Unk020161dc_5;
 
-void CStylerCustomScene::func_v12() {
+void CStylerCustomScene::ReleaseResource() {
     ((UnkStruct_02016094 *) &mUnk_30)->func_02017d5c();
     func_02009094((Unk02009064 *) mUnk_23bc);
     func_0201da34((s32) ((u8 *) &data_020b4da4));

@@ -147,7 +147,7 @@ static inline void setPosition(Unk020031ac *pos, s32 x, s32 y) {
     pos->mUnk_04 = y;
 }
 
-void CDownloadMissionStartScene::func_v10() {
+void CDownloadMissionStartScene::LoadResource() {
     struct Unkov032_020d00c0Z *a0 = (struct Unkov032_020d00c0Z *) this;
     Unk020bd32c *player = &data_020bd32c;
     a0->mUnk_14 = data_020bd32c.func_0205c3a4_inline()->mUnk_32 - 0x2d;
@@ -177,7 +177,7 @@ void CDownloadMissionStartScene::func_v10() {
     data_020bd32c.func_0205c43c(0x1a, 0);
 }
 
-void CDownloadMissionStartScene::func_v12() {}
+void CDownloadMissionStartScene::ReleaseResource() {}
 
 s32 CDownloadMissionStartScene::func_v2() {
     return 1;
@@ -187,7 +187,7 @@ void CDownloadMissionStartScene::func_v3() {}
 
 void CDownloadMissionStartScene::func_v7(s32 a1) {}
 
-void CDownloadMissionStartScene::func_v9() {
+void CDownloadMissionStartScene::InitGraphics() {
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
     data_020aa7a0.func_02009dd0(0xf);
@@ -232,7 +232,7 @@ struct Unkov032_020d0378W {
     /* 04 */ s32 mUnk_04;
 };
 
-void CDownloadMissionRestartScene::func_v10() {
+void CDownloadMissionRestartScene::LoadResource() {
     u32 v1;
 
     mUnk_10 = 0;
@@ -268,7 +268,7 @@ void CDownloadMissionRestartScene::func_v10() {
     mUnk_18.func_0200a900();
 }
 
-void CDownloadMissionRestartScene::func_v12() {
+void CDownloadMissionRestartScene::ReleaseResource() {
     if (mUnk_14 < 0) {
         return;
     }
@@ -419,7 +419,7 @@ struct Unkov032_020d0840Z {
     /* 18 */ s32 mUnk_18;
 };
 
-void CDownloadMissionRestartScene::func_v9() {
+void CDownloadMissionRestartScene::InitGraphics() {
     u8 sp20[32];
     struct Unkov032_020d0840Z sp4;
 
@@ -456,7 +456,7 @@ void CDownloadMissionRestartScene::func_v9() {
     func_02009e60(sp20);
 }
 
-void CDownloadMissionEndScene::func_v10() {
+void CDownloadMissionEndScene::LoadResource() {
     struct Unkov032_020d09f4 *a0 = (struct Unkov032_020d09f4 *) this;
     Unk020bd32c *v2 = &data_020bd32c;
 
@@ -508,7 +508,7 @@ void CDownloadMissionEndScene::func_v10() {
     a0->mUnk_4238.func_0200a900();
 }
 
-void CDownloadMissionEndScene::func_v12() {
+void CDownloadMissionEndScene::ReleaseResource() {
     func_0201da34((s32) ((u8 *) &data_020b4da4));
     func_02009094(&data_020aa770);
     data_020b61b0.func_020225a0(0);

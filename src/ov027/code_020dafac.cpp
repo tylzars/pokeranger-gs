@@ -14,8 +14,8 @@
 #include "ov027/code_020db13c.h"
 #include "main/code_0205c3a4.h"
 
-void CRangerNetScene::func_v12() {
-    CMultiPlayMenuScene::func_v12();
+void CRangerNetScene::ReleaseResource() {
+    CMultiPlayMenuScene::ReleaseResource();
     func_02005f88(0);
 }
 

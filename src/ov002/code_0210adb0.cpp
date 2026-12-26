@@ -70,10 +70,10 @@ void func_020226a8(void);
 s32 data_ov002_0212c264;
 
 // non-matching: sched
-void CCommuField::func_v10() {
+void CCommuField::LoadResource() {
     CFieldContext *d = new CCommuContext();
     d->func_ov002_020d3f9c();
-    func_v9();
+    InitGraphics();
     mUnk_20 = data_020b99f8;
     mUnk_14 = data_ov002_021260e0;
     mUnk_10 = (CFieldState *) data_ov002_0212c4f4;

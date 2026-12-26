@@ -11,9 +11,9 @@ public:
     virtual ~CFieldMenuScene();
     virtual s32 func_v2();
     virtual s32 func_v13();
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual void func_v3();
     virtual void func_v5();
     virtual void func_v7(s32 a1);

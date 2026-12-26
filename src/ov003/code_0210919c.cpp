@@ -208,7 +208,7 @@ void CSkyCaptureAddBrowserState::func_v0(CStaffrollContext *p1) {
     a0->mUnk_14 = 0;
 }
 
-void CSkyCaptureAddBrowserState::func_v1(Unkov003_021062b0X *a1, s32 a2) {
+void CSkyCaptureAddBrowserState::Proc(Unkov003_021062b0X *a1, s32 a2) {
     u8 b4[12];
 
     func_ov003_02109744(((Unkov003_02109744V *) a1), a2, func_ov003_020fe698(), (s32) b4);

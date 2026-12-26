@@ -40,7 +40,7 @@ struct Unk0200bb78B {
 
 class CCaptureState {
 public:
-    virtual void func_v0(CCaptureContext *a1) = 0;
+    virtual void Init(CCaptureContext *a1) = 0;
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2) = 0;
     virtual s32 func_v2();
     virtual void func_v3() = 0;
@@ -87,8 +87,8 @@ public:
     BOOL func_ov003_020d4088();
     BOOL func_ov003_020d40cc();
     virtual ~CCaptureContext();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Init(s32 a1);
+    virtual void Term();
     virtual void func_v4();
     virtual void func_v5(s32 a1);
     virtual void func_v6();

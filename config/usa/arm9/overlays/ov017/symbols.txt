@@ -1,9 +1,9 @@
 _ZN18CPlayerStatusSceneC1Ev kind:function(arm,size=0x3c) addr:0x020d00c0
 _ZN18CPlayerStatusSceneD1Ev kind:function(arm,size=0x24) addr:0x020d00fc
 _ZN18CPlayerStatusSceneD0Ev kind:function(arm,size=0x2c) addr:0x020d0120
-_ZN18CPlayerStatusScene7func_v9Ev kind:function(arm,size=0x3c8) addr:0x020d014c
-_ZN18CPlayerStatusScene8func_v10Ev kind:function(arm,size=0xfb4) addr:0x020d0514
-_ZN18CPlayerStatusScene8func_v12Ev kind:function(arm,size=0x28) addr:0x020d14c8
+_ZN18CPlayerStatusScene12InitGraphicsEv kind:function(arm,size=0x3c8) addr:0x020d014c
+_ZN18CPlayerStatusScene12LoadResourceEv kind:function(arm,size=0xfb4) addr:0x020d0514
+_ZN18CPlayerStatusScene15ReleaseResourceEv kind:function(arm,size=0x28) addr:0x020d14c8
 _ZN18CPlayerStatusScene7func_v2Ev kind:function(arm,size=0x2b4) addr:0x020d14f0
 _ZN18CPlayerStatusScene7func_v3Ev kind:function(arm,size=0x10) addr:0x020d17a4
 _ZN18CPlayerStatusScene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d17b4

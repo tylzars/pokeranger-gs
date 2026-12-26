@@ -11,11 +11,11 @@ typedef s32 (*FN)(...);
 
 CMissionScene::~CMissionScene() {}
 
-void CMissionScene::func_v9() {}
+void CMissionScene::InitGraphics() {}
 
-void CMissionScene::func_v10() {}
+void CMissionScene::LoadResource() {}
 
-void CMissionScene::func_v12() {}
+void CMissionScene::ReleaseResource() {}
 
 s32 CMissionScene::func_v2() {
     return (u16) (data_020aa0f4.func_0200148c()->mUnk_06 & 2) != 0 ? 1 : -2;

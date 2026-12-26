@@ -39,7 +39,7 @@ CNameEntryScene::CNameEntryScene() {
 
 CNameEntryScene::~CNameEntryScene() {}
 
-void CNameEntryScene::func_v9() {
+void CNameEntryScene::InitGraphics() {
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
 
@@ -137,7 +137,7 @@ void CNameEntryScene::func_v9() {
     func_02009e60((u8 *) &b32);
 }
 
-void CNameEntryScene::func_v10() {
+void CNameEntryScene::LoadResource() {
     struct Unkov020_020d04e4 a = {
         6,  8,  6,  8,  6,  8,  6, 8, 6, 8, 6,  8,  6, 8,  6,  8,  6, 8, 6, 8, 6, 8,  6,  8,  6,  8,  6,  8,  6,  8,
         6,  8,  6,  8,  6,  8,  6, 8, 6, 8, 6,  8,  6, 10, 6,  10, 6, 8, 6, 8, 6, 8,  6,  8,  6,  10, 6,  10, 6,  8,
@@ -212,7 +212,7 @@ void CNameEntryScene::func_v10() {
     data_020b61b0.func_020224f0(1, 0x1e, 1);
 }
 
-void CNameEntryScene::func_v12() {
+void CNameEntryScene::ReleaseResource() {
     ((UnkStruct_02016094 *) &mUnk_14)->func_02017d5c();
     func_02009094(&data_020aa770);
 }

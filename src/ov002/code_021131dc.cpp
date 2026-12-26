@@ -429,7 +429,7 @@ CCommuWaitingRoom::~CCommuWaitingRoom() {}
 
 s32 func_02044610(...);
 
-void CCommuWaitingRoom::func_v9() {
+void CCommuWaitingRoom::InitGraphics() {
     UnkStruct_020422a4 *v1;
 
     func_0206512c();
@@ -477,7 +477,7 @@ struct Unkov002_02113cf8E {
 
 extern u8 data_ov002_02125620[];
 
-void CCommuWaitingRoom::func_v12() {
+void CCommuWaitingRoom::ReleaseResource() {
     struct Unkov002_02113cf8 *a0 = (struct Unkov002_02113cf8 *) this;
     s32 v4;
     Unk020b8a92 *v3;

@@ -17,7 +17,7 @@
 struct Unk02022610;
 s32 func_02022664(Unk02022610 *a0, s32 a1);
 
-void CMapScene::func_v12() {
+void CMapScene::ReleaseResource() {
     ((UnkStruct_02016094 *) &mUnk_14)->func_02017d5c();
     func_02009094(&data_020aa770);
     if (mUnk_2458 == 0) {

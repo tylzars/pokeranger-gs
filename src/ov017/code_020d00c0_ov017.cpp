@@ -48,7 +48,7 @@ CPlayerStatusScene::CPlayerStatusScene() {
 
 CPlayerStatusScene::~CPlayerStatusScene() {}
 
-void CPlayerStatusScene::func_v9() {
+void CPlayerStatusScene::InitGraphics() {
     s32 v1;
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
@@ -149,7 +149,7 @@ void CPlayerStatusScene::func_v9() {
     func_02009e60((u8 *) &b32);
 }
 
-void CPlayerStatusScene::func_v10() {
+void CPlayerStatusScene::LoadResource() {
     data_020bd444.func_0205f40c();
     if (data_020bd32c.func_0205c3a4(0x25) == 1) {
         data_020bd444.func_0205f41c(0x9b6);
@@ -345,7 +345,7 @@ void CPlayerStatusScene::func_v10() {
     data_020b61b0.func_020224f0(1, 30, 1);
 }
 
-void CPlayerStatusScene::func_v12() {
+void CPlayerStatusScene::ReleaseResource() {
     ((UnkStruct_02016094 *) &mUnk_14)->func_02017d5c();
     func_02009094(&data_020aa770);
     data_020bd444.func_0205f410();

@@ -16,7 +16,7 @@
 #include "main/code_0200148c.h"
 #include "main/code_02022580.h"
 
-void CFieldTargetClearState::func_v1(CFieldContext *a1, s32 a2) {
+void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     ((CFieldTargetLineHandle *) &mUnk_7b0)->func_ov002_020d3cf0();
     mUnk_7b0.func_ov002_020d3d10();
     if (mUnk_4c >= 1) {

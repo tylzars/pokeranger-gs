@@ -24,7 +24,7 @@ class CCommuWaitingRoomState : public CCommuFieldState {
 public:
     CCommuWaitingRoomState();
     ~CCommuWaitingRoomState();
-    virtual void func_v1(CFieldContext *a1, s32 a2);
+    virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void func_v2(CFieldContext *a1, s32 a2);
     s32 func_ov002_021160d8(struct Unkov002_021160d8 *a1, struct Unk01ff8050B **a2);
     s32 func_ov002_02116170(UnkStruct_020422a4 *a1);

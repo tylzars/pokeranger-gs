@@ -16,8 +16,6 @@
 #include "code_0208712c.h"
 #include "code_02087184.h"
 
-u8 data_ov004_022b2a98[44] = "StartParent - new child (aid %x) connected\n";
-u8 data_ov004_022b2ac4[43] = "StartParent - child (aid %x) disconnected\n";
 s32 func_ov004_02293aa0(void) {
     s32 v1;
 
@@ -134,7 +132,7 @@ void func_ov004_02293c50(struct Unkov004_02293c50 *a0) {
         case 7:
             v5 = gWhPrintFunction.mUnk_00;
             if (v5 != 0) {
-                v5(0x8000000, (const char *) data_ov004_022b2a98, v1);
+                v5(0x8000000, "StartParent - new child (aid %x) connected\n", v1);
             }
             v6 = gWhPrintFunction.mUnk_04->mUnk_4c;
             if (v6 != 0 && v6(a0) == 0) {
@@ -152,7 +150,7 @@ void func_ov004_02293c50(struct Unkov004_02293c50 *a0) {
         case 9:
             v9 = gWhPrintFunction.mUnk_00;
             if (v9 != 0) {
-                v9(0x8000000, (const char *) data_ov004_022b2ac4, v1);
+                v9(0x8000000, "StartParent - child (aid %x) disconnected\n", v1);
             }
             v10 = gWhPrintFunction.mUnk_04;
             v10->mUnk_52 = v10->mUnk_52 & ~v3;

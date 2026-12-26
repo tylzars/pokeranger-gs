@@ -5,7 +5,7 @@
 
 CStartScene::CStartScene() : mUnk_10(0) {}
 
-void CStartScene::func_v10() {}
+void CStartScene::LoadResource() {}
 
 s32 CStartScene::func_v2() {
     s32 v1;

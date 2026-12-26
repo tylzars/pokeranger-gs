@@ -24,7 +24,7 @@ CSignRegisterScene::CSignRegisterScene() {}
 
 CSignRegisterScene::~CSignRegisterScene() {}
 
-void CSignRegisterScene::func_v10() {
+void CSignRegisterScene::LoadResource() {
     data_020aa2d4->func_02002960(0, (void *) ((u8 *) "SignRegisterScene.cpp"), 0x2f,
                                  (void *) ((u8 *) data_ov030_020d5d88));
     mUnk_14 = (CSignMemoContext *) &data_ov030_020d5e30;

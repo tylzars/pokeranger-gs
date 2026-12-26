@@ -32,8 +32,6 @@ struct Unkov004_02293e58 {
     /* 4 */ u16 mUnk_04;
 };
 
-extern u8 data_ov004_022b2a98[];
-extern u8 data_ov004_022b2ac4[];
 
 s32 func_ov004_02293aa0(void);
 void func_ov004_02293ae4(struct Unkov004_02293ae4 *a0);

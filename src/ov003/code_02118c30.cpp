@@ -131,7 +131,7 @@ void CStaffrollContext::func_v4() {
     mUnk_23d0.func_ov003_02119588();
 }
 
-void CStaffrollContext::func_v8(s32 a1) {
+void CStaffrollContext::InitBase(s32 a1) {
     s32 v1;
     struct Unkov003_0211e4dc *v3;
     u32 v4;

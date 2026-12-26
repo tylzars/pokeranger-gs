@@ -69,7 +69,7 @@ CDoubleScreenScene::CDoubleScreenScene() {}
 
 CDoubleScreenScene::~CDoubleScreenScene() {}
 
-void CDoubleScreenScene::func_v9() {
+void CDoubleScreenScene::InitGraphics() {
     func_0206512c();
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
@@ -104,7 +104,7 @@ struct Unk020aa2d4_12;
 
 extern u8 data_ov025_020d27ac[];
 
-void CDoubleScreenScene::func_v10() {
+void CDoubleScreenScene::LoadResource() {
     ((CBinaryFileLoadManage *) (*(Unk020aa2d4_12 **) &data_020aa2d4))
         ->func_02002960(0, ((u8 *) &data_ov025_020d2824), 0x81, data_ov025_020d27ac);
     mUnk_14 = &data_ov025_020d2b10;
@@ -120,7 +120,7 @@ void CDoubleScreenScene::func_ov025_020d0310() {
     ((CDoubleScreenContext *) mUnk_14)->func_ov025_020d05e4();
 }
 
-void CDoubleScreenScene::func_v12() {
+void CDoubleScreenScene::ReleaseResource() {
     ((CBinaryFileLoadManage *) data_020aa2d4)->func_020028bc();
     ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, data_ov025_020d2824, 0xb2, data_ov025_020d27bc);
     ((CDoubleScreenContext *) mUnk_14)->func_ov025_020d06a0();

@@ -48,7 +48,7 @@ CMapScene::CMapScene() {
 u8 data_ov010_020d1ab8[13] = "InitGraphics";
 CMapScene::~CMapScene() {}
 
-void CMapScene::func_v9() {
+void CMapScene::InitGraphics() {
     s32 v1;
     u8 b32[32];
     struct Unk02009e6c b4;
@@ -154,7 +154,7 @@ s32 data_ov010_020d1b08[124] = {
     0xce, 0x3f, 0x83, 0x66, 0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
-void CMapScene::func_v10() {
+void CMapScene::LoadResource() {
     mUnk_10 = 0;
     mUnk_23b0 = -1;
     mUnk_23b4 = -1;

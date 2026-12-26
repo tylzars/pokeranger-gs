@@ -43,7 +43,7 @@ struct Unkov006_020d0144Z {
     /* 18 */ s32 mUnk_18;
 };
 
-void CCommuErrorMessageScene::func_v9() {
+void CCommuErrorMessageScene::InitGraphics() {
     u8 sp20[32];
     struct Unkov006_020d0144Z sp4;
 
@@ -96,10 +96,10 @@ struct Unkov006_020d02bcY {
     /* 50 */ u8 mUnk_50[0x4];
 };
 
-void CCommuErrorMessageScene::func_v10() {
+void CCommuErrorMessageScene::LoadResource() {
     s32 v2;
 
-    func_v9();
+    InitGraphics();
     CBinaryFileLoadManage *v1 = data_020aa2d4;
     v2 = (s64) v1->mUnk_08;
     ((CBinaryFileLoadManage *) v1)->func_02002960(0, (u8 *) "BinaryFileLoadManage.h", 0x18a, (u8 *) "");
@@ -129,10 +129,10 @@ void CCommuErrorMessageScene::func_v10() {
 }
 
 void CCommuErrorMessageScene::func_ov006_020d0448() {
-    func_v12();
+    ReleaseResource();
 }
 
-void CCommuErrorMessageScene::func_v12() {
+void CCommuErrorMessageScene::ReleaseResource() {
     func_0201da34((s32) &data_020b4da4);
     func_02009094(&data_020aa770);
 }

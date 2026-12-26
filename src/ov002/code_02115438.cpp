@@ -224,7 +224,7 @@ CCommuWaitingRoomState::CCommuWaitingRoomState() {
     mUnk_94 = -2;
 }
 
-void CCommuWaitingRoomState::func_v1(CFieldContext *a1, s32 a2) {
+void CCommuWaitingRoomState::Proc(CFieldContext *a1, s32 a2) {
     s32 v1;
     UnkStruct_020422a4 *v2;
 

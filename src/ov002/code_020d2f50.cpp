@@ -333,7 +333,7 @@ void CFieldScene::func_ov002_020d2f70(s32 a1, s32 a2) {
         ->func_02002960(1, (u8 *) ((s32) data_ov002_02120908), 0x2b5, (u8 *) ((s32) data_ov002_02120880));
 }
 
-void CFieldScene::func_v12() {
+void CFieldScene::ReleaseResource() {
     CFieldState *v1;
 
     ((CBinaryFileLoadManage *) data_020aa2d4)->func_020028bc();
@@ -398,7 +398,7 @@ s32 func_ov002_020d337c(CFieldScene *a0, CFieldContext *a1, s32 a2) {
     ((CFieldContext *) a1)->func_ov002_020d5170(v1);
     v4 = a0->mUnk_10;
     if (v4) {
-        v4->func_v1(a1, v1);
+        v4->Proc(a1, v1);
     }
     a1->func_v4(v1, (UnkStruct_020422a4 *) a2);
     v5 = a0->mUnk_10;

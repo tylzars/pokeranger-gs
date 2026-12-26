@@ -227,7 +227,7 @@ struct Unk020aa2d4_7 {
 
 extern u8 data_ov002_021257d0[];
 
-void CReleaseScene::func_v9() {
+void CReleaseScene::InitGraphics() {
     ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_7 **) &data_020aa2d4)))
         ->func_02002960(0, (void *) "ReleaseScene.cpp", 0x63, (void *) data_ov002_021257d0);
     data_020aa7a0.func_02009aa0();
@@ -266,7 +266,7 @@ struct Unkov002_02116704S {
     /* 04 */ s32 mUnk_04;
 };
 
-void CReleaseScene::func_v10() {
+void CReleaseScene::LoadResource() {
     s32 v1 __attribute__((aligned(4)));
     s32 v3;
     s32 v4;
@@ -737,7 +737,7 @@ struct Unkov002_021169c8C {
     /* 10 */ s32 (*mUnk_10)(...);
 };
 
-void CReleaseScene::func_v12() {
+void CReleaseScene::ReleaseResource() {
     struct Unkov002_021169c8 *a0 = (struct Unkov002_021169c8 *) this;
     CActorManage *v1;
 

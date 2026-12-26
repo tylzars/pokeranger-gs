@@ -260,7 +260,7 @@ void CSkyNormalState::func_v0(CStaffrollContext *param_1) {
     a0->mUnk_04 = 0;
 }
 
-void CSkyNormalState::func_v1(Unkov003_021062b0X *param_1, s32 a2) {
+void CSkyNormalState::Proc(Unkov003_021062b0X *param_1, s32 a2) {
     struct Unkov003_02105954A *a0 = (Unkov003_02105954A *) this;
     CSkyContext *a1 = (CSkyContext *) param_1;
     switch (a0->mUnk_04) {

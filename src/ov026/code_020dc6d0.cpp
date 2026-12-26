@@ -170,7 +170,7 @@ CMultiPlayQuestStartScene::CMultiPlayQuestStartScene()
 
 CMultiPlayQuestStartScene::~CMultiPlayQuestStartScene() {}
 
-void CMultiPlayQuestStartScene::func_v9() {
+void CMultiPlayQuestStartScene::InitGraphics() {
     data_020aa7a0.func_02009bb0(0);
     func_v15();
     func_v16();
@@ -184,7 +184,7 @@ void CMultiPlayQuestStartScene::func_v9() {
     data_020b61b0.func_020224f0(0, 0x1e, 1);
 }
 
-void CMultiPlayQuestStartScene::func_v12() {
+void CMultiPlayQuestStartScene::ReleaseResource() {
     ((UnkStruct_02016094 *) &mUnk_10)->func_02017d5c();
     func_020091b0(mUnk_2398, 0x10000f4);
     func_v23();

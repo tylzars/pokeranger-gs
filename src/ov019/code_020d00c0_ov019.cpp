@@ -7,11 +7,11 @@ CSCustomTutoScene::CSCustomTutoScene() {}
 
 CSCustomTutoScene::~CSCustomTutoScene() {}
 
-void CSCustomTutoScene::func_v9() {}
+void CSCustomTutoScene::InitGraphics() {}
 
-void CSCustomTutoScene::func_v10() {}
+void CSCustomTutoScene::LoadResource() {}
 
-void CSCustomTutoScene::func_v12() {}
+void CSCustomTutoScene::ReleaseResource() {}
 
 s32 CSCustomTutoScene::func_v2() {
     return 1;

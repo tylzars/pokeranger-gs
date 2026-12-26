@@ -288,7 +288,7 @@ CMultiPlayMenuScene::CMultiPlayMenuScene(s32 a1) {
 
 CMultiPlayMenuScene::~CMultiPlayMenuScene() {}
 
-void CMultiPlayMenuScene::func_v9() {
+void CMultiPlayMenuScene::InitGraphics() {
     data_020aa7a0.func_02009bb0(1);
     func_v15();
     func_v16();
@@ -302,7 +302,7 @@ void CMultiPlayMenuScene::func_v9() {
     func_020625b0();
 }
 
-void CMultiPlayMenuScene::func_v10() {
+void CMultiPlayMenuScene::LoadResource() {
     ((CBinaryFileLoadManage *) ((*(s32 *) ((u8 *) &data_020aa2d4))))
         ->func_02002960(0, (void *) ((u8 *) data_020a92f0), 0x2f, (void *) ((u8 *) data_020a9250));
     ((UnkStruct_02016094 *) (((s32) this + 0x10)))->func_0201620c(1, 0);
@@ -311,7 +311,7 @@ void CMultiPlayMenuScene::func_v10() {
     mUnk_23a8 = 1;
 }
 
-void CMultiPlayMenuScene::func_v12() {
+void CMultiPlayMenuScene::ReleaseResource() {
     ((UnkStruct_02016094 *) &mUnk_10)->func_02017d5c();
     func_02009094((struct Unk02009064 *) mUnk_2398);
     func_v23();

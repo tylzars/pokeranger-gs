@@ -31,7 +31,7 @@ public:
     CFieldPokePortState();
     ~CFieldPokePortState();
     virtual void func_v0(CFieldContext *a1);
-    virtual void func_v1(CFieldContext *a1, s32 a2);
+    virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(CFieldContext *a1);
 

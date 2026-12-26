@@ -151,7 +151,7 @@ extern u8 data_ov028_020dd6bc[];
 extern u8 data_ov028_020dd6d0[];
 extern u8 data_ov028_020dd6dc[];
 
-void CGameTitleScene::func_v10() {
+void CGameTitleScene::LoadResource() {
     data_020aa2d4->func_02002960(0, (void *) ((void *) data_ov028_020dd6bc), 0x36,
                                  (void *) ((void *) data_ov028_020dd654));
     CDemoContext *gp;

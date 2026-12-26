@@ -28,9 +28,9 @@ CCommuAreaChangeScene::CCommuAreaChangeScene() {
 
 CCommuAreaChangeScene::~CCommuAreaChangeScene() {}
 
-void CCommuAreaChangeScene::func_v10() {}
+void CCommuAreaChangeScene::LoadResource() {}
 
-void CCommuAreaChangeScene::func_v12() {}
+void CCommuAreaChangeScene::ReleaseResource() {}
 
 s32 CCommuAreaChangeScene::func_v2() {
     func_ov005_020d0154();

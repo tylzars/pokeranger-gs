@@ -156,9 +156,9 @@ public:
     virtual void func_v4();
     virtual void func_v5();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
     virtual void func_v14();
     void func_ov003_020d01a4();
@@ -173,9 +173,9 @@ public:
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
 
     /* 10 */ s32 mUnk_10;
@@ -189,9 +189,9 @@ public:
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
 
     /* 10 */ u8 pad_10[0x8];
@@ -204,9 +204,9 @@ public:
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
 
     /* 10 */ s32 mUnk_10;
@@ -223,9 +223,9 @@ public:
     virtual void func_v4();
     virtual void func_v5();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
 
     /* 0010 */ UnkStruct_02016094 mUnk_10;
@@ -306,9 +306,9 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
     virtual s32 func_v14(s32 a1, s32 a2);
     virtual void func_v15();
@@ -330,7 +330,7 @@ class CSignRegisterScene : public CSignMemoScene {
 public:
     CSignRegisterScene();
     virtual ~CSignRegisterScene();
-    virtual void func_v10();
+    virtual void LoadResource();
     virtual s32 func_v13();
     virtual void func_v15();
 };
@@ -420,7 +420,7 @@ public:
     virtual ~CMultiPlayDeokisisCheckScene();
     virtual void func_v3();
     virtual void func_v7(s32 a1);
-    virtual void func_v12();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
     virtual void func_v21();
     virtual void func_v22();
@@ -516,9 +516,9 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
     virtual void func_v14();
     s32 func_ov028_020d20b8(struct Unkov028_020d233c *a1, s32 a2);
@@ -532,7 +532,7 @@ class CGameTitleScene : public CDemoScene {
 public:
     CGameTitleScene();
     virtual ~CGameTitleScene();
-    virtual void func_v10();
+    virtual void LoadResource();
     virtual s32 func_v13();
     virtual void func_v14();
 };
@@ -563,8 +563,8 @@ public:
     void func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s32 a4);
     virtual ~CMultiPlayQuestStartScene();
     virtual void func_v3();
-    virtual void func_v9();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
     virtual void func_v15();
     virtual void func_v16();
@@ -920,9 +920,9 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
     virtual void func_v14();
     void func_ov003_020fe888();
@@ -941,9 +941,9 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
 
     /* 10 */ struct Unkov003_02100174Z **mUnk_10;
@@ -962,9 +962,9 @@ public:
     virtual void func_v4();
     virtual void func_v6();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
 
     void func_ov002_020d1cec_inline(s32 a);
@@ -982,10 +982,10 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
+    virtual void InitGraphics();
+    virtual void LoadResource();
     virtual void func_v11();
-    virtual void func_v12();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
     virtual void func_v14();
 
@@ -1001,10 +1001,10 @@ public:
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v9();
-    virtual void func_v10();
+    virtual void InitGraphics();
+    virtual void LoadResource();
     virtual void func_v11();
-    virtual void func_v12();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
     virtual void func_v14();
 };
@@ -1045,9 +1045,9 @@ public:
     virtual void func_v3();
     virtual void func_v5();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
     void func_ov002_02117438(s32 a1, s32 a2, struct Unkov002_02117438V *a3);
     struct Unk02010668 *func_ov002_02117598(s32 a1, s32 a2);
@@ -1084,9 +1084,9 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
 
     /* 10 */ CSkyState *mUnk_10;
@@ -1102,9 +1102,9 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
     s32 func_ov003_02118a6c(CStaffrollContext *a1, s32 a2);
     void func_ov003_02118b80();
@@ -1118,7 +1118,7 @@ public:
     CStartScene();
     virtual ~CStartScene() {}
     virtual s32 func_v2();
-    virtual void func_v10();
+    virtual void LoadResource();
     virtual s32 func_v13();
 
     /* 10 */ s32 mUnk_10;
@@ -1130,8 +1130,8 @@ public:
     virtual ~CCommuAreaChangeScene();
     virtual s32 func_v2();
     virtual void func_v3();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
     s32 func_ov005_020d0f64(s32 a1, s32 a2);
     s32 func_ov005_020d0f78(s32 a1);
@@ -1155,9 +1155,9 @@ public:
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
 
     /* 10 */ s32 mUnk_10;
@@ -1179,9 +1179,9 @@ public:
     virtual void func_v3();
     virtual void func_v5();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
     void func_ov009_020d0c64();
     void func_ov009_020d0ca8(s32 a1);
@@ -1226,9 +1226,9 @@ public:
     virtual void func_v3();
     virtual void func_v5();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
 
     /* 0010 */ s32 mUnk_10;
@@ -1256,9 +1256,9 @@ public:
     virtual void func_v3();
     virtual void func_v5();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
 
     /* 0010 */ s32 mUnk_10;
@@ -1283,9 +1283,9 @@ public:
     virtual ~CMissionScene();
     virtual s32 func_v2();
     virtual void func_v3();
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
 };
 
@@ -1297,9 +1297,9 @@ public:
     virtual void func_v3();
     virtual void func_v5();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
 };
 
@@ -1315,9 +1315,9 @@ public:
     virtual void func_v3();
     virtual void func_v5();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
 
     /* 0010 */ s32 mUnk_10;
@@ -1339,9 +1339,9 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
     s32 func_ov023_020d0434(CWaterContext *a1, s32 a2);
     void func_ov023_020d053c();
@@ -1359,9 +1359,9 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
     s32 func_ov024_020d0d18();
     s32 func_ov024_020d0eb8();
@@ -1386,9 +1386,9 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
     s32 func_ov025_020d03bc(CDoubleScreenContext *a1, s32 a2);
     void func_ov025_020d03f4();
@@ -1426,9 +1426,9 @@ public:
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
 
     /* 10 */ struct Unk0200a910 mUnk_10;
@@ -1441,9 +1441,9 @@ public:
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
 
     /* 10 */ s32 mUnk_10;
@@ -1457,9 +1457,9 @@ public:
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void InitGraphics();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
 
     /* 0010 */ s32 mUnk_10;

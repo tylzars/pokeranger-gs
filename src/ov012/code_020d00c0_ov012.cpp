@@ -39,7 +39,7 @@ CSubMap002Scene::CSubMap002Scene() {
 u8 data_ov012_020d11ac[13] = "InitGraphics";
 CSubMap002Scene::~CSubMap002Scene() {}
 
-void CSubMap002Scene::func_v9() {
+void CSubMap002Scene::InitGraphics() {
     s32 v1;
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;

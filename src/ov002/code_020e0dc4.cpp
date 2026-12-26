@@ -26,7 +26,7 @@ static inline void func_ov002_020e0dc4_inline3(struct UnkStruct_020d3894 *a, s32
     ((UnkStruct_020d3894 *) a)->func_ov002_020d3bb0(v, d);
 }
 
-void CFieldGetoffPokemonState::func_v1(CFieldContext *a, s32 b) {
+void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
     if (mUnk_04 <= 4) {
         func_ov002_020e0dc4_inline3(&a->mUnk_b0, 0, 0, 0x3000);
     }

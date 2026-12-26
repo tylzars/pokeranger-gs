@@ -253,7 +253,7 @@ void CFieldToCaptureState::func_v0(CFieldContext *a1) {
 
 void CFieldToCaptureState::func_v4(CFieldContext *a1) {}
 
-void CFieldToCaptureState::func_v1(CFieldContext *a1, s32 a2) {
+void CFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
     if (a1->mUnk_1f2c < 0) {
         a1->mUnk_1f2c = 0x29;
     }
@@ -272,7 +272,7 @@ void CFieldMapJumpState::func_v0(CFieldContext *a1) {
     mUnk_08 = ((struct Unkov002_020dfaa8Y *) a1)->mUnk_1f1c;
 }
 
-void CFieldMapJumpState::func_v1(CFieldContext *a1, s32 a2) {
+void CFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
     CFieldContext *g = a1;
     UnkStruct_020b61b0 *f = &data_020b61b0;
 

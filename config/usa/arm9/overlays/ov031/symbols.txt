@@ -1,6 +1,6 @@
-_ZN25CSaveBetweenChaptersScene8func_v10Ev kind:function(arm,size=0x294) addr:0x020d00c0
-_ZN25CSaveBetweenChaptersScene7func_v9Ev kind:function(arm,size=0x178) addr:0x020d0354
-_ZN25CSaveBetweenChaptersScene8func_v12Ev kind:function(arm,size=0x20) addr:0x020d04cc
+_ZN25CSaveBetweenChaptersScene12LoadResourceEv kind:function(arm,size=0x294) addr:0x020d00c0
+_ZN25CSaveBetweenChaptersScene12InitGraphicsEv kind:function(arm,size=0x178) addr:0x020d0354
+_ZN25CSaveBetweenChaptersScene15ReleaseResourceEv kind:function(arm,size=0x20) addr:0x020d04cc
 _ZN25CSaveBetweenChaptersScene7func_v2Ev kind:function(arm,size=0x94) addr:0x020d04ec
 _ZN25CSaveBetweenChaptersScene7func_v3Ev kind:function(arm,size=0x14) addr:0x020d0580
 _ZN25CSaveBetweenChaptersScene7func_v7Ei kind:function(arm,size=0x14) addr:0x020d0594

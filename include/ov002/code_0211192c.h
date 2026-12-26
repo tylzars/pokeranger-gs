@@ -53,7 +53,7 @@ public:
     CCommuFieldAreaChangeState();
     ~CCommuFieldAreaChangeState();
     virtual void func_v0(CFieldContext *a1);
-    virtual void func_v1(CFieldContext *a1, s32 a2);
+    virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(CFieldContext *a1);
 
@@ -81,7 +81,7 @@ public:
     void func_ov002_021123dc();
     void func_ov002_021124c8();
     virtual void func_v0(CFieldContext *a1);
-    virtual void func_v1(CFieldContext *a1, s32 a2);
+    virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void func_v2(CFieldContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(CFieldContext *a1);

@@ -294,7 +294,7 @@ CStaffrollScene::CStaffrollScene() {}
 
 CStaffrollScene::~CStaffrollScene() {}
 
-void CStaffrollScene::func_v9() {
+void CStaffrollScene::InitGraphics() {
     func_0206512c();
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
@@ -362,7 +362,7 @@ extern u8 data_ov003_0211dce4[];
 
 inline CSkyContext::~CSkyContext() {}
 
-void CStaffrollScene::func_v10() {
+void CStaffrollScene::LoadResource() {
     CStaffrollContext *v1;
 
     ((CBinaryFileLoadManage *) ((*(Unk020aa2d4_13 **) &data_020aa2d4)))
@@ -381,7 +381,7 @@ void CStaffrollScene::func_ov003_02118914() {
     mUnk_14->mUnk_e44 = 5;
 }
 
-void CStaffrollScene::func_v12() {
+void CStaffrollScene::ReleaseResource() {
     CStaffrollContext *v2;
 
     data_020aa2d4->func_020028bc();
@@ -419,7 +419,7 @@ s32 CStaffrollScene::func_ov003_02118a6c(CStaffrollContext *a1, s32 a2) {
     }
     v3 = mUnk_10;
     if (v3) {
-        v3->func_v1((Unkov003_021062b0X *) a1, 1);
+        v3->Proc((Unkov003_021062b0X *) a1, 1);
     }
     a1->func_v1(1);
     v4 = mUnk_10;

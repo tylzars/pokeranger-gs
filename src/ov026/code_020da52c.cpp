@@ -60,7 +60,7 @@ void CMultiPlayDeokisisCheckScene::func_v22() {
     a0->func_ov026_020daad0(0);
 }
 
-void CMultiPlayDeokisisCheckScene::func_v12() {
+void CMultiPlayDeokisisCheckScene::ReleaseResource() {
     ((UnkStruct_02016094 *) &mUnk_10)->func_02017d5c();
     func_0201da34((s32) &data_020b4da4);
     func_02009094((struct Unk02009064 *) mUnk_2398);

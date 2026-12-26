@@ -74,7 +74,7 @@ static inline void func_ov002_020e18b4_inline9(s32 a, s32 *b, s32 *c) {
 }
 
 // non-matching: regs, order
-void CFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
+void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
     struct Unk020031ac v = *a1->func_v11(-1)->func_v11();
 
     if (mUnk_cc >= 4 && mUnk_cc < 8 && ((UnkStruct_02065970 *) mUnk_17c)->func_02065a80(0xfffff) == 2 &&

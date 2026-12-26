@@ -27,8 +27,8 @@ class CSkyCaptureContext : public CCaptureContext {
 public:
     CSkyCaptureContext() : mUnk_204(0) {}
     virtual ~CSkyCaptureContext();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Init(s32 a1);
+    virtual void Term();
     virtual void func_v5(s32 a1);
     virtual void func_v8();
     virtual void func_v10();

@@ -57,7 +57,7 @@ static inline void Set31_(struct Xy31_ *p, s32 a, s32 b) {
     p->x = a;
     p->y = b;
 }
-void CSaveBetweenChaptersScene::func_v10() {
+void CSaveBetweenChaptersScene::LoadResource() {
     s32 v1;
     struct Unk0205f364 *v2;
     s32 v3;
@@ -115,7 +115,7 @@ void CSaveBetweenChaptersScene::func_v10() {
     }
 }
 
-void CSaveBetweenChaptersScene::func_v9() {
+void CSaveBetweenChaptersScene::InitGraphics() {
     u8 sp20[32];
     Unk02009e6c sp4;
 
@@ -147,7 +147,7 @@ void CSaveBetweenChaptersScene::func_v9() {
     func_02009e60(sp20);
 }
 
-void CSaveBetweenChaptersScene::func_v12() {
+void CSaveBetweenChaptersScene::ReleaseResource() {
     func_0201da34((s32) &data_020b4da4);
     func_02009094(&data_020aa770);
 }

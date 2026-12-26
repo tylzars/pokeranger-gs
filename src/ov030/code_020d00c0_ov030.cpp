@@ -43,7 +43,7 @@ CSignMemoScene::CSignMemoScene() {}
 
 CSignMemoScene::~CSignMemoScene() {}
 
-void CSignMemoScene::func_v9() {
+void CSignMemoScene::InitGraphics() {
     func_0206512c();
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
@@ -76,7 +76,7 @@ void CSignMemoScene::func_v9() {
     data_020b61b0.func_020225a0(1);
 }
 
-void CSignMemoScene::func_v10() {
+void CSignMemoScene::LoadResource() {
     data_020aa2d4->func_02002960(0, (void *) data_ov030_020d5a2c, 0x85, (void *) data_ov030_020d59ac);
     mUnk_14 = (CSignMemoContext *) &data_ov030_020d5e30;
     mUnk_10 = (CSignMemoState *) ((CSignMemoContext *) &data_ov030_020d5e30)->func_v0(1);
@@ -95,7 +95,7 @@ void CSignMemoScene::func_v15() {
     mUnk_14->mUnk_54 = 0;
 }
 
-void CSignMemoScene::func_v12() {
+void CSignMemoScene::ReleaseResource() {
     data_020aa2d4->func_020028bc();
     data_020aa2d4->func_02002960(0, (void *) data_ov030_020d5a2c, 0xba, (void *) data_ov030_020d59bc);
     func_ov030_020d0644((s32) mUnk_14);

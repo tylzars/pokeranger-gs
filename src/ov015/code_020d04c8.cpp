@@ -10,7 +10,7 @@
 #include "main/code_02016094.h"
 #include "main/code_0205b768.h"
 
-void CQuestScene::func_v10() {
+void CQuestScene::LoadResource() {
     UnkStruct_020aa770 *v1 = &data_020aa770;
     v1->func_0200910c(0x1000100);
     v1->func_0200910c(0x1000101);

@@ -46,7 +46,7 @@ static inline struct Unkov003_020d6144Y *func_ov003_02105c30_inline() {
     return 0;
 }
 
-void CSkyCaptureState::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
+void CSkyCaptureState::Proc(struct Unkov003_021062b0X *a1, s32 a2) {
     struct Unkov003_020d2284 *v1;
 
     switch (mUnk_04) {

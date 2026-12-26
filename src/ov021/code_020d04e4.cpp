@@ -14,7 +14,7 @@ static inline u8 func_ov021_020d04e4_inline() {
     return data_020bd32c.func_0205c3a4_inline2();
 }
 
-void CNameEntryUsScene::func_v10() {
+void CNameEntryUsScene::LoadResource() {
     s32 v2[3][60] = {
         {6,  6,  6,  6,  6,  6,  6,  10, 10, 10, 6,  6,  8,  8,  8,  8,  8,  8,  8,  10,
          10, 10, 8,  8,  6,  6,  6,  6,  6,  6,  6,  10, 10, 10, 6,  6,  8,  8,  8,  8,

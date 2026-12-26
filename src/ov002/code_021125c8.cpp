@@ -60,7 +60,7 @@ static inline void func_ov002_02112670_inline2(u8 a) {
     data_020b8a92[a].mUnk_00 &= 0x7f;
 }
 
-void CCommuFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
+void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
     CCommuContext *b = (CCommuContext *) a1;
 
     b->func_v11(-1)->func_v11();

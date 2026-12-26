@@ -356,8 +356,8 @@ public:
     void func_ov027_020df908();
     virtual ~CRangerNetScene();
     virtual void func_v3();
-    virtual void func_v10();
-    virtual void func_v12();
+    virtual void LoadResource();
+    virtual void ReleaseResource();
     virtual s32 func_v13();
     virtual void func_v15();
     virtual void func_v16();

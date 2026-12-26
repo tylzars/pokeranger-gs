@@ -1,9 +1,9 @@
 _ZN13CBrowserSceneC1Ev kind:function(arm,size=0x4c) addr:0x020d00c0
 _ZN13CBrowserSceneD1Ev kind:function(arm,size=0x24) addr:0x020d010c
 _ZN13CBrowserSceneD0Ev kind:function(arm,size=0x2c) addr:0x020d0130
-_ZN13CBrowserScene7func_v9Ev kind:function(arm,size=0x234) addr:0x020d015c
-_ZN13CBrowserScene8func_v10Ev kind:function(arm,size=0xb64) addr:0x020d0390
-_ZN13CBrowserScene8func_v12Ev kind:function(arm,size=0x38) addr:0x020d0ef4
+_ZN13CBrowserScene12InitGraphicsEv kind:function(arm,size=0x234) addr:0x020d015c
+_ZN13CBrowserScene12LoadResourceEv kind:function(arm,size=0xb64) addr:0x020d0390
+_ZN13CBrowserScene15ReleaseResourceEv kind:function(arm,size=0x38) addr:0x020d0ef4
 _ZN13CBrowserScene7func_v2Ev kind:function(arm,size=0x718) addr:0x020d0f2c
 _ZN13CBrowserScene19func_ov008_020d1644Ev kind:function(arm,size=0x8) addr:0x020d1644
 _ZN13CBrowserScene19func_ov008_020d164cEv kind:function(arm,size=0x1cc) addr:0x020d164c

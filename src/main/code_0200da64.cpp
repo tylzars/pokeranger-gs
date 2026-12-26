@@ -186,11 +186,11 @@ void func_0200dec4(void) {
 }
 
 void CScene::func_v11() {
-    func_v10();
+    LoadResource();
     mUnk_08 = 1;
 }
 
-void CScene::func_v10() {}
+void CScene::LoadResource() {}
 
 void CScene::func_v8() {}
 
@@ -198,9 +198,9 @@ void CScene::func_v6() {}
 
 void CScene::func_v4() {}
 
-void CScene::func_v12() {}
+void CScene::ReleaseResource() {}
 
-void CScene::func_v9() {}
+void CScene::InitGraphics() {}
 
 void CScene::func_v7(s32 a1) {}
 
@@ -237,7 +237,7 @@ CScene *func_0200e018(struct Unk0200e018 *a0, s32 a1) {
             a1 = a0->mUnk_04->mUnk_04;
         }
         v1 = ((CScene *) a0->mUnk_04)->func_v13();
-        ((CScene *) a0->mUnk_04)->func_v12();
+        ((CScene *) a0->mUnk_04)->ReleaseResource();
         if (a0->mUnk_04) {
             delete (CScene *) a0->mUnk_04;
             a0->mUnk_04 = 0;
@@ -248,7 +248,7 @@ CScene *func_0200e018(struct Unk0200e018 *a0, s32 a1) {
     }
     if (a0->mUnk_04) {
         v1 = ((CScene *) a0->mUnk_04)->func_v13();
-        ((CScene *) a0->mUnk_04)->func_v12();
+        ((CScene *) a0->mUnk_04)->ReleaseResource();
         if (a0->mUnk_04) {
             delete (CScene *) a0->mUnk_04;
             a0->mUnk_04 = 0;
@@ -273,7 +273,7 @@ CScene *func_0200e018(struct Unk0200e018 *a0, s32 a1) {
     v2 = (*data_020b4d88.mUnk_0c)(a1);
     a0->mUnk_04 = (struct Unkov026_020dc350 *) v2;
     v2->mUnk_04 = v1;
-    ((CScene *) a0->mUnk_04)->func_v9();
+    ((CScene *) a0->mUnk_04)->InitGraphics();
     v2 = (CScene *) a0->mUnk_04;
     v2->mUnk_08 = 0;
     v2->mUnk_0c = 0;

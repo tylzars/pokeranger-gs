@@ -510,7 +510,7 @@ CCommuCaptureScene::CCommuCaptureScene() {
 
 CCommuCaptureScene::~CCommuCaptureScene() {}
 
-void CCommuCaptureScene::func_v9() {
+void CCommuCaptureScene::InitGraphics() {
     func_0206512c();
     data_020aa7a0.func_02009bb0(0);
     data_020aa7a0.func_02009dd0(0xb);
@@ -519,13 +519,13 @@ void CCommuCaptureScene::func_v9() {
     GX_SetVisiblePlane(0x11);
 }
 
-void CCommuCaptureScene::func_v10() {
+void CCommuCaptureScene::LoadResource() {
     mUnk_18 = (Unkov003_020feaf8Z **) data_020b99f4.mUnk_00;
-    CCaptureScene::func_v10();
+    CCaptureScene::LoadResource();
 }
 
-void CCommuCaptureScene::func_v12() {
-    CCaptureScene::func_v12();
+void CCommuCaptureScene::ReleaseResource() {
+    CCaptureScene::ReleaseResource();
 }
 
 void CCommuCaptureScene::func_v14() {

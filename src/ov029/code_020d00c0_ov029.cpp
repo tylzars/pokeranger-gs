@@ -118,7 +118,7 @@ static inline s32 func_ov029_020d00c0_inline4() {
     return v1->mUnk_1af0 ^ v1->mUnk_1dc0;
 }
 
-void CMultiPlayToFieldScene::func_v10() {
+void CMultiPlayToFieldScene::LoadResource() {
     Unk020bd32c *v1 = &data_020bd32c;
     struct Unk020c1c74 *v10 = (struct Unk020c1c74 *) &data_020c1c74;
     BOOL v2 = FALSE;
@@ -243,7 +243,7 @@ void CMultiPlayToFieldScene::func_v10() {
     mUnk_68 = 0;
 }
 
-void CMultiPlayToFieldScene::func_v9() {
+void CMultiPlayToFieldScene::InitGraphics() {
     struct Unk02009e34 sp20;
     Unk02009e6c sp4;
 
@@ -275,7 +275,7 @@ void CMultiPlayToFieldScene::func_v9() {
     func_02009e60((u8 *) &sp20);
 }
 
-void CMultiPlayToFieldScene::func_v12() {
+void CMultiPlayToFieldScene::ReleaseResource() {
     func_0201da34((s32) &data_020b4da4);
     func_02009094(&data_020aa770);
 }

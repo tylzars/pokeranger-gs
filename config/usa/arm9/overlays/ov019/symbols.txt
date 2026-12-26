@@ -1,9 +1,9 @@
 _ZN17CSCustomTutoSceneC1Ev kind:function(arm,size=0x10) addr:0x020d00c0
 _ZN17CSCustomTutoSceneD1Ev kind:function(arm,size=0x4) addr:0x020d00d0
 _ZN17CSCustomTutoSceneD0Ev kind:function(arm,size=0x14) addr:0x020d00d4
-_ZN17CSCustomTutoScene7func_v9Ev kind:function(arm,size=0x4) addr:0x020d00e8
-_ZN17CSCustomTutoScene8func_v10Ev kind:function(arm,size=0x4) addr:0x020d00ec
-_ZN17CSCustomTutoScene8func_v12Ev kind:function(arm,size=0x4) addr:0x020d00f0
+_ZN17CSCustomTutoScene12InitGraphicsEv kind:function(arm,size=0x4) addr:0x020d00e8
+_ZN17CSCustomTutoScene12LoadResourceEv kind:function(arm,size=0x4) addr:0x020d00ec
+_ZN17CSCustomTutoScene15ReleaseResourceEv kind:function(arm,size=0x4) addr:0x020d00f0
 _ZN17CSCustomTutoScene7func_v2Ev kind:function(arm,size=0x8) addr:0x020d00f4
 _ZN17CSCustomTutoScene7func_v3Ev kind:function(arm,size=0x4) addr:0x020d00fc
 _ZN17CSCustomTutoScene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d0100

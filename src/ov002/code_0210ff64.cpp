@@ -558,7 +558,7 @@ extern u8 data_ov002_02125160[];
 extern u8 data_ov002_021251b0[];
 s32 func_02043d20(...);
 
-void CCommuFieldMapJumpState::func_v1(CFieldContext *a1, s32 a2) {
+void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
     UnkStruct_020b61b0 *v0 = &data_020b61b0;
     struct Unkov002_02110c74Y *v1;
     UnkStruct_020422a4 *v2;
@@ -668,7 +668,7 @@ static inline s32 func_ov002_02110fd4_inline(UnkStruct_020422a4 *a, s32 b) {
     return data_020b874c.mUnk_1048[b];
 }
 
-void CCommuFieldClearState::func_v1(CFieldContext *a1, s32 a2) {
+void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
     UnkStruct_020b61b0 *v0 = &data_020b61b0;
     UnkStruct_020422a4 *v1;
     s32 v2;
@@ -766,7 +766,7 @@ void CCommuFieldGameOverState::func_v0(CFieldContext *a1) {
     a1->func_v11(-1)->func_ov002_02100c18();
 }
 
-void CCommuFieldGameOverState::func_v1(CFieldContext *a1, s32 a2) {
+void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {
     UnkStruct_020b61b0 *v0 = &data_020b61b0;
     UnkStruct_020422a4 *v1;
     s32 v3;
@@ -915,7 +915,7 @@ struct Unkov002_02111658G {
     /* 2394 */ s32 mUnk_2394;
 };
 
-void CCommuFieldToCaptureState::func_v1(CFieldContext *a1, s32 a2) {
+void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
     UnkStruct_020b61b0 *v0 = &data_020b61b0;
     UnkStruct_020422a4 *v1;
     s32 v3;

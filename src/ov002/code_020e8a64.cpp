@@ -66,7 +66,7 @@ void CFieldPartyAbsorbState::func_v0(CFieldContext *param_1) {
     a1->mUnk_1f64 = param_1->func_v16() | 0x10;
 }
 
-void CFieldPartyAbsorbState::func_v1(CFieldContext *param_1, s32 a2) {
+void CFieldPartyAbsorbState::Proc(CFieldContext *param_1, s32 a2) {
     CFieldContext *a1 = param_1;
     s32 v1;
     Unkov026_020df464 *v2;
@@ -143,7 +143,7 @@ static inline void AddPos(struct Unk020031ac *r, const struct Unk020031ac &p, co
     r->mUnk_04 = p.mUnk_04 + q.mUnk_04;
 }
 
-void CFieldToGameOverState::func_v1(CFieldContext *a1, s32 a2) {
+void CFieldToGameOverState::Proc(CFieldContext *a1, s32 a2) {
     struct Unkov002_020e8d18Y *p1 = (struct Unkov002_020e8d18Y *) a1;
     struct Unkov002_020e8d18U sp8;
 

@@ -299,7 +299,7 @@ s32 CCaptureIntrusionState::func_ov003_020fd4e0(struct Unkov003_020fd4e0Z *a1) {
 
 CCaptureDataChangeState::CCaptureDataChangeState() {}
 
-void CCaptureDataChangeState::func_v0(CCaptureContext *a1) {
+void CCaptureDataChangeState::Init(CCaptureContext *a1) {
     data_020b61b0.func_02022538(0, 5, 2);
     mUnk_08 = 0;
     mUnk_0a = 0;

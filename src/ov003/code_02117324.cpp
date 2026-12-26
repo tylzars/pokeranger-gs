@@ -344,7 +344,7 @@ CSkyGameScene::CSkyGameScene() {}
 
 CSkyGameScene::~CSkyGameScene() {}
 
-void CSkyGameScene::func_v9() {
+void CSkyGameScene::InitGraphics() {
     func_0206512c();
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
@@ -400,7 +400,7 @@ struct Unkov003_02114138O_2;
 struct Unkov003_02114138H_2;
 
 extern u8 data_ov003_0211dc28[];
-void CSkyGameScene::func_v10() {
+void CSkyGameScene::LoadResource() {
     ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, &data_ov003_0211dc98, 0x8f, data_ov003_0211dc28);
     mUnk_14 = &data_ov003_02123158;
     mUnk_10 = (CSkyState *) mUnk_14->func_v6(5);
@@ -421,7 +421,7 @@ void CSkyGameScene::func_ov003_02117cb4() {
     mUnk_14->mUnk_e44 = 5;
 }
 
-void CSkyGameScene::func_v12() {
+void CSkyGameScene::ReleaseResource() {
     data_020aa2d4->func_020028bc();
     data_020aa2d4->func_02002960(0, (void *) ((u8 *) ((s32) data_ov003_0211dc98)), 0xc6,
                                  (void *) ((u8 *) ((s32) data_ov003_0211dc38)));
@@ -454,7 +454,7 @@ s32 func_ov003_02117db0(CSkyGameScene *a0, CSkyContext *a1) {
     }
     v3 = a0->mUnk_10;
     if (v3) {
-        v3->func_v1((Unkov003_021062b0X *) a1, 1);
+        v3->Proc((Unkov003_021062b0X *) a1, 1);
     }
     a1->func_v1(1);
     v4 = a0->mUnk_10;

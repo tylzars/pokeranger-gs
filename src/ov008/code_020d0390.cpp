@@ -14,7 +14,7 @@
 
 char data_ov008_020d4440[] = "%03d";
 
-void CBrowserScene::func_v10() {
+void CBrowserScene::LoadResource() {
     UnkStruct_020aa770 *v1;
     s32 v2;
     s32 v3;

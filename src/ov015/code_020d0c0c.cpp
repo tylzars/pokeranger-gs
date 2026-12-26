@@ -18,7 +18,7 @@
 
 struct Unk02022610;
 
-void CQuestScene::func_v12() {
+void CQuestScene::ReleaseResource() {
     ((UnkStruct_02016094 *) &mUnk_18)->func_02017d5c();
     func_02009094(&data_020aa770);
 }

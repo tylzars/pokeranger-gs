@@ -28,7 +28,7 @@ CQuestScene::CQuestScene() {
 
 CQuestScene::~CQuestScene() {}
 
-void CQuestScene::func_v9() {
+void CQuestScene::InitGraphics() {
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
 

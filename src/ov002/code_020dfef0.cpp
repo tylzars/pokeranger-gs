@@ -90,7 +90,7 @@ void CFieldRidePokemonState::func_v0(CFieldContext *param_1) {
     data_020bd32c.func_0205c3a4_inline()->mUnk_30 = v5;
 }
 
-void CFieldRidePokemonState::func_v1(CFieldContext *param_1, s32 a2) {
+void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
     s32 v1;
     CFieldPlayer *v2;
     CFieldPlayer *v3;

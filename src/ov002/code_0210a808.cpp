@@ -114,7 +114,7 @@ CCommuField::CCommuField() : mUnk_1c(0) {}
 
 CCommuField::~CCommuField() {}
 
-void CCommuField::func_v9() {
+void CCommuField::InitGraphics() {
     struct Unk02009e34 v0;
     struct Unk02009e6c v1;
     u32 v2;
@@ -153,7 +153,7 @@ void CCommuField::func_v9() {
     func_02009e60((u8 *) &v0);
 }
 
-void CCommuField::func_v12() {
+void CCommuField::ReleaseResource() {
     CFieldState *v1;
     CFieldContext *v2;
 

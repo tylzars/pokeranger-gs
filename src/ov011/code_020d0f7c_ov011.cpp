@@ -15,7 +15,7 @@
 #include "ov011/code_020d0454.h"
 #include "main/code_0203f000.h"
 
-void CSubMap001Scene::func_v12() {
+void CSubMap001Scene::ReleaseResource() {
     ((UnkStruct_02016094 *) &mUnk_14)->func_02017d5c();
     func_02009094(&data_020aa770);
     if (mUnk_2454 == 0) {

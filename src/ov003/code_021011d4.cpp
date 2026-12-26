@@ -35,11 +35,11 @@
 
 const s32 data_ov003_02119788[2] = {0x18dd, 0x252c};
 const s32 data_ov003_02119790[2] = {0x100011b, 0x18d7};
-void CSkyContext::func_v8(s32 a1) {
+void CSkyContext::InitBase(s32 a1) {
     func_02057a94(0);
     data_020bd2c4.func_020567d0();
     mUnk_23b0 = new CSkyCaptureContext();
-    mUnk_23b0->func_v2(a1);
+    mUnk_23b0->Init(a1);
     data_020b6468.func_02022f5c();
     ((CTutorialManage *) &data_020c15a8)->func_02012fe4();
     mUnk_d24.mUnk_00 = (s32) data_ov003_02122cd8;

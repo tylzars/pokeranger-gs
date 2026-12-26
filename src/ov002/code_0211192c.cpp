@@ -75,7 +75,7 @@ void CCommuFieldAreaChangeState::func_v0(CFieldContext *a1) {
 
 void CCommuFieldAreaChangeState::func_v4(CFieldContext *a1) {}
 
-void CCommuFieldAreaChangeState::func_v1(CFieldContext *a1, s32 a2) {
+void CCommuFieldAreaChangeState::Proc(CFieldContext *a1, s32 a2) {
     UnkStruct_020422a4 *v1 = data_020b99f8;
     UnkStruct_020b61b0 *p = &data_020b61b0;
     s32 v3 = v1->vfunc_74();
@@ -139,7 +139,7 @@ struct Unkov002_02111d28_110 {
 
 s32 func_ov002_02111fec(...);
 
-void CCommuFieldTargetClearState::func_v1(CFieldContext *a1, s32 a2) {
+void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     CCommuContext *p1 = (CCommuContext *) a1;
     s32 v1;
     s32 v2;

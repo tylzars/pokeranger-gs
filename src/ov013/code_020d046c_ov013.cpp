@@ -10,7 +10,7 @@
 #include "main/code_02022580.h"
 #include "main/code_0205b768.h"
 
-void CSubMap003Scene::func_v10() {
+void CSubMap003Scene::LoadResource() {
     mUnk_10 = 0;
     mUnk_23b0 = -1;
     mUnk_23b4 = -1;

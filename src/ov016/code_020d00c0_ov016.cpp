@@ -31,7 +31,7 @@ CFieldMenuScene::CFieldMenuScene() {
 
 CFieldMenuScene::~CFieldMenuScene() {}
 
-void CFieldMenuScene::func_v9() {
+void CFieldMenuScene::InitGraphics() {
     u8 b28[32];
     struct Unk02009e6c b0;
 
