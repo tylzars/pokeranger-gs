@@ -407,16 +407,11 @@ struct Unkov003_020d11d4B {
     /* 08 */ u8 mUnk_08;
 };
 
-static inline u8 Unkov003_020d11d4_flags(u32 count, u32 flags) {
-    return count | flags;
-}
-
-// non-matching: size
 void CCaptureCommandManage::func_v2(void *a1, s32 a2) {
     struct Unkov003_020d11d4B *v1 = (Unkov003_020d11d4B *) a1;
     Unkov003_020d11d4D *v2;
-    s32 v3;
     s32 v4;
+    s32 v3;
     Unkov003_020d11d4C *v8;
     BOOL v9;
 
@@ -426,7 +421,8 @@ void CCaptureCommandManage::func_v2(void *a1, s32 a2) {
         if (v4 == 8) {
             v4 = 1;
         }
-        v2->mUnk_0b = (u8) (v2->mUnk_0b & ~7) | v4;
+        v2->mUnk_0b &= ~7;
+        v2->mUnk_0b |= v4;
         v2->mUnk_06 = v1->mUnk_01;
         for (v3 = 0; v3 < 8; v3++) {
             v2->mUnk_0c[v3] = v1->mUnk_04[v3];
@@ -441,7 +437,8 @@ void CCaptureCommandManage::func_v2(void *a1, s32 a2) {
             if (v4 == 8) {
                 v4 = 1;
             }
-            v8->mUnk_02 = (u8) (v8->mUnk_02 & ~7) | v4;
+            v8->mUnk_02 &= ~7;
+            v8->mUnk_02 |= v4;
             v8->mUnk_00 = v1->mUnk_01;
             for (v3 = 0; v3 < 8; v3++) {
                 v8->mUnk_04[v3] = v1->mUnk_04[v3];
@@ -452,7 +449,8 @@ void CCaptureCommandManage::func_v2(void *a1, s32 a2) {
         if (v4 == 4) {
             v4 = 1;
         }
-        v8->mUnk_03 = Unkov003_020d11d4_flags(v4, 0);
+        v8->mUnk_03 = 0;
+        v8->mUnk_03 |= v4;
         if (v1->mUnk_08 == 0) {
             return;
         }
