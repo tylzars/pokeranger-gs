@@ -372,7 +372,7 @@ struct Unkov003_020ed230 {
 };
 
 void func_ov003_020ed230(Unkov003_020ed230 *a0) {
-    struct Unkov002_02117438 *v3;
+    struct Unk0205f25c *v3;
     s32 v1;
     s32 v5;
     s32 v4;
@@ -397,7 +397,7 @@ void func_ov003_020ed230(Unkov003_020ed230 *a0) {
         v2 = &a0->mUnk_190;
         do {
             if (v2) {
-                v3 = (Unkov002_02117438 *) data_020bd37c.func_0205f25c(v2->mUnk_29a);
+                v3 = data_020bd37c.func_0205f25c(v2->mUnk_29a);
                 v4 = v3->mUnk_32;
                 v5 = v3->mUnk_3c;
                 if (!data_ov003_0211e224->func_ov003_020d40cc() && v4 == 0x11) {

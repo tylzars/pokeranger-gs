@@ -843,7 +843,7 @@ void CCommuFieldUpperNormal::func_0204dcd0(s32 a1) {
     s32 v8;
     s32 v9;
     s32 v10;
-    struct Unkov002_02117438 *v11;
+    struct Unk0205f25c *v11;
     s32 v12;
     UnkStruct_0200ab40 *v13;
     s32 v14;
@@ -876,7 +876,7 @@ void CCommuFieldUpperNormal::func_0204dcd0(s32 a1) {
         mUnk_f0[a1] = mUnk_29c->func_02019348(1, (a1 << 2) + 1, v7 + 0xe00, v8, v9, v10, 0x172);
         mUnk_128[a1] = v5;
     }
-    v11 = (struct Unkov002_02117438 *) data_020bd37c.func_0205f25c((u16) v4->mUnk_08);
+    v11 = data_020bd37c.func_0205f25c((u16) v4->mUnk_08);
     if (!v11) {
         return;
     }

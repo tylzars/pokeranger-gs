@@ -42,7 +42,7 @@ struct Unk0205f25c {
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
     /* 3c */ u16 mUnk_3c;
-    /* 3e */ u8 pad_3e[0x1];
+    /* 3e */ u8 mUnk_3e;
     /* 3f */ u8 mUnk_3f;
     /* 40 */ u16 mUnk_40;
     /* 42 */ u16 mUnk_42;

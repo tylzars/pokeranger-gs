@@ -459,7 +459,7 @@ void CSignMemoInputState::func_v13(s32 a1) {
 void CSignMemoInputState::func_v14() {
     CSignMemoContext *v1;
     s32 v2;
-    struct Unkov002_02117438 *v3;
+    struct Unk0205f25c *v3;
     CActor *v4;
     Unk02010668 *v5;
 
@@ -471,7 +471,7 @@ void CSignMemoInputState::func_v14() {
     if (v2 <= 0) {
         return;
     }
-    v3 = (struct Unkov002_02117438 *) data_020bd37c.func_0205f25c(v2);
+    v3 = data_020bd37c.func_0205f25c(v2);
     v4 = mUnk_10.func_02012dd0(2);
     if (!v4) {
         return;

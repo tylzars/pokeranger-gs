@@ -25,7 +25,7 @@ class UnkStruct_020b617c;
 class CPokemonSkill;
 class CTutorialManage;
 struct Unkov002_020ea6c4;
-struct Unkov002_02117438;
+struct Unk0205f25c;
 struct Unkov002_0211e80cB;
 struct Unkov003_020ef41cB;
 struct Unkov003_020efc34B;
@@ -227,7 +227,7 @@ struct Unk020108b8 {
     /* 0824 */ u8 mUnk_824[0xc];
     /* 0830 */ s32 mUnk_830;
     /* 0834 */ u8 pad_834[0x4];
-    /* 0838 */ struct Unkov002_02117438 *mUnk_838;
+    /* 0838 */ struct Unk0205f25c *mUnk_838;
     /* 083c */ s32 mUnk_83c;
     /* 0840 */ s32 mUnk_840;
     /* 0844 */ s32 mUnk_844;

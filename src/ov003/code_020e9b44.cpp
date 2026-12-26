@@ -50,7 +50,7 @@ struct Unkov003_020e9b44Z {
 };
 
 s32 func_ov003_020e9b44(s32 a0, s32 a1) {
-    struct Unkov002_02117438 *v1;
+    struct Unk0205f25c *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -59,7 +59,7 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
     s32 v7;
     s32 v8;
 
-    v1 = (Unkov002_02117438 *) data_020bd37c.func_0205f25c(a0);
+    v1 = data_020bd37c.func_0205f25c(a0);
     v2 = v1->mUnk_32;
     if (!data_ov003_0211e224->func_ov003_020d40cc() && v2 == 0x11) {
         v2 = 3;

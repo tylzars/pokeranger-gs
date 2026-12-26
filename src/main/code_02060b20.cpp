@@ -41,10 +41,10 @@ s32 data_020a8c90[124] = {
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
 void UnkStruct_020601cc::func_02060b20() {
-    struct Unkov002_02117438 *v1;
+    struct Unk0205f25c *v1;
     s32 v2;
 
-    v1 = (struct Unkov002_02117438 *) data_020bd37c.func_0205f25c(mUnk_14);
+    v1 = data_020bd37c.func_0205f25c(mUnk_14);
     mUnk_18 = v1->mUnk_2e;
     v2 = v1->mUnk_40;
     if (v2 == 0xffff) {
