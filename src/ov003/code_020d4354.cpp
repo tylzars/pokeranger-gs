@@ -164,6 +164,6 @@ void func_ov003_020d4774(s32 a0) {
     *(s32 *) data_ov003_0211e514 = 2;
 }
 
-void func_ov003_020d48fc(struct Unk0205b1f8 *a0, s32 a1) {
-    func_ov003_020d4908(a0, a1);
+void Unk0205b1f8::func_ov003_020d48fc(s32 a1) {
+    func_ov003_020d4908(a1);
 }

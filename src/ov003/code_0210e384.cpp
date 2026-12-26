@@ -56,7 +56,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
             data_020b6468.func_020266dc(0xef, -1);
         }
         data_020b617c.func_0202208c(0x1ca);
-        func_ov003_0210dfb8(&mUnk_04->mUnk_b3c);
+        mUnk_04->mUnk_b3c.func_ov003_0210dfb8();
         ((CSkyPlayer *) mUnk_04)->func_ov003_0210caf0();
     }
     if (func_ov003_0210e3a4_inline(b, 4) == TRUE) {
@@ -64,7 +64,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
             b->mUnk_cd0 |= 1;
             mUnk_1c = mUnk_24;
             mUnk_04->mUnk_258 = 6;
-            func_ov003_0210df78(&mUnk_04->mUnk_b3c, 0x10, 5, 0x7fff);
+            mUnk_04->mUnk_b3c.func_ov003_0210df78(0x10, 5, 0x7fff);
             mUnk_14 = 0x5a;
             data_020b617c.func_0202208c(0x1ca);
             data_020b6468.func_020266bc(0xef, -1);
@@ -72,7 +72,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
             mUnk_14--;
             if (mUnk_14 <= 0) {
                 mUnk_14 = 0;
-                func_ov003_0210dfb8(&mUnk_04->mUnk_b3c);
+                mUnk_04->mUnk_b3c.func_ov003_0210dfb8();
             }
         }
     } else if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
@@ -80,7 +80,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
         data_020b6468.func_020266dc(0xef, -1);
         data_020b617c.func_020220ac(0x1ca, 0xa);
         mUnk_1c = mUnk_20;
-        func_ov003_0210dfb8(&mUnk_04->mUnk_b3c);
+        mUnk_04->mUnk_b3c.func_ov003_0210dfb8();
         if (mUnk_04->mUnk_258 == 7) {
             mUnk_04->mUnk_258 = 1;
         }
@@ -242,7 +242,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
         }
         mUnk_1c = mUnk_20;
         mUnk_04->mUnk_25c = 0;
-        func_ov003_0210dfb8(&mUnk_04->mUnk_b3c);
+        mUnk_04->mUnk_b3c.func_ov003_0210dfb8();
         a1->mUnk_222c &= 0x7fffffff;
         if (mUnk_04->mUnk_258 == 7) {
             mUnk_04->mUnk_258 = 1;

@@ -176,6 +176,7 @@ public:
 };
 
 struct Unkov003_02101ba4 {
+    void func_ov003_02101ba4();
     /* 000 */ u8 pad_00[0x2c4];
     /* 2c4 */ s32 mUnk_2c4;
     /* 2c8 */ u8 pad_2c8[0xb84];
@@ -200,8 +201,6 @@ class CSkyMenuState;
 extern class CSkyMenuState data_ov003_021258dc;
 class CSkyCaptureAddBrowserState;
 extern class CSkyCaptureAddBrowserState data_ov003_02126264;
-
-void func_ov003_02101ba4(struct Unkov003_02101ba4 *a0);
 
 CSkyEnemyObject *func_ov003_0210227c(s32 a0);
 s32 func_ov003_021022d4(struct UnkS32x7 *a0);

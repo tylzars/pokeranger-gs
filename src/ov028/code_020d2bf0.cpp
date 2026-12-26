@@ -96,25 +96,25 @@ void CDemoColorFilter::CDraw::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-void func_ov028_020d2e74(Unkov028_020d2e74 *a0, s32 a1, Vec3 *a2) {
-    a0->mUnk_00 = a0->mUnk_00 | 1;
-    MTX_PerspectiveW(0x800, 0xddb, 0x1555, 0x1000, 0x800000, 0x1000, (MtxFx44 *) a0->mUnk_64);
-    a0->mUnk_30.x = 0;
-    a0->mUnk_30.y = 0;
-    a0->mUnk_30.z = 0;
+void Unkov028_020d2e74::func_ov028_020d2e74(s32 a1, Vec3 *a2) {
+    mUnk_00 = mUnk_00 | 1;
+    MTX_PerspectiveW(0x800, 0xddb, 0x1555, 0x1000, 0x800000, 0x1000, (MtxFx44 *) mUnk_64);
+    mUnk_30.x = 0;
+    mUnk_30.y = 0;
+    mUnk_30.z = 0;
     if (a2) {
-        a0->mUnk_104 = a2;
+        mUnk_104 = a2;
     } else {
-        a0->mUnk_104 = &a0->mUnk_30;
+        mUnk_104 = &mUnk_30;
     }
-    a0->mUnk_58 = a1;
-    a0->mUnk_5c = 0;
-    a0->mUnk_60 = 0;
-    a0->mUnk_54 = 0xa646e;
-    a0->func_ov028_020d2fd4();
+    mUnk_58 = a1;
+    mUnk_5c = 0;
+    mUnk_60 = 0;
+    mUnk_54 = 0xa646e;
+    func_ov028_020d2fd4();
 }
 
-void func_ov028_020d2f10(Unkov028_020d2e74 *a0, s32 a1) {
+void Unkov028_020d2e74::func_ov028_020d2f10(s32 a1) {
     u32 v1;
     u32 v2;
     s32 v3;
@@ -123,37 +123,37 @@ void func_ov028_020d2f10(Unkov028_020d2e74 *a0, s32 a1) {
     s32 v6;
     s32 v7;
 
-    if ((a0->mUnk_00 & 1) == 0) {
+    if ((mUnk_00 & 1) == 0) {
         return;
     }
-    if (a0->mUnk_20 != 0) {
-        v1 = a0->mUnk_1c + 1;
-        a0->mUnk_1c = v1;
-        v2 = a0->mUnk_20;
+    if (mUnk_20 != 0) {
+        v1 = mUnk_1c + 1;
+        mUnk_1c = v1;
+        v2 = mUnk_20;
         if (v1 >= v2) {
-            a0->mUnk_20 = 0;
-            a0->mUnk_58 = a0->mUnk_118;
+            mUnk_20 = 0;
+            mUnk_58 = mUnk_118;
         } else {
-            v3 = a0->mUnk_114 * (v2 - v1) + a0->mUnk_118 * v1;
+            v3 = mUnk_114 * (v2 - v1) + mUnk_118 * v1;
             v4 = v3 < 0 ? -((u32) -v3 / v2) : v3 / v2;
-            a0->mUnk_58 = v4;
+            mUnk_58 = v4;
         }
-        v5 = a0->mUnk_60;
+        v5 = mUnk_60;
         if (v5 > 0) {
             v7 = v5 - 0x16c;
-            a0->mUnk_60 = v7;
+            mUnk_60 = v7;
             if (v7 < 0) {
-                a0->mUnk_60 = 0;
+                mUnk_60 = 0;
             }
         } else if (v5 < 0) {
             v6 = v5 + 0x16c;
-            a0->mUnk_60 = v6;
+            mUnk_60 = v6;
             if (v6 > 0) {
-                a0->mUnk_60 = 0;
+                mUnk_60 = 0;
             }
         }
     }
-    a0->func_ov028_020d2fd4();
+    func_ov028_020d2fd4();
 }
 
 static inline s16 func_020d2fd4_sin(u16 angle) {

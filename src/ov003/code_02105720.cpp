@@ -94,16 +94,16 @@ void func_ov003_021057f0(s32 a0, s8 *a1) {
     ((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(((CScriptData *) a0)->func_02021700(), a1);
 }
 
-s32 func_ov003_02105838(Unkov003_02105838 *a0) {
+s32 Unkov003_02105838::func_ov003_02105838() {
     s32 v1;
     s32 v2;
 
-    v1 = a0->mUnk_14 == 5;
+    v1 = mUnk_14 == 5;
     if (v1 == 0) {
         return 0;
     }
-    v2 = a0->mUnk_30.ExecInstructions(0xfffff);
-    a0->mUnk_254 = v2;
+    v2 = mUnk_30.ExecInstructions(0xfffff);
+    mUnk_254 = v2;
     return v2;
 }
 
@@ -115,7 +115,7 @@ void CSkyNormalState::func_v0(CStaffrollContext *param_1) {
     class UnkStruct_020b617c *v1;
 
     ::func_ov003_0210e2d0((Unkov003_0210e2d0Y *) &a0->mUnk_08, (Unkov003_0210e2d0X *) a1);
-    func_ov003_02114a94((Unkov003_02114a88 *) &a1->mUnk_128c);
+    ((Unkov003_02114a88 *) &a1->mUnk_128c)->func_ov003_02114a94();
     data_ov003_02126550.func_ov003_0211671c();
     v1 = &data_020b617c;
     if (a1->mUnk_18.mUnk_2ac > 0 && v1->func_02021c7c(0x1b) == 0) {
@@ -138,7 +138,7 @@ void CSkyNormalState::Proc(class CSkyContext *param_1, s32 a2) {
             a1->mUnk_222c = 0x8000ffff;
             mUnk_04 = 1;
         case 1:
-            if (func_ov003_02105838((Unkov003_02105838 *) &a1->mUnk_1fd0) == 2) {
+            if (((Unkov003_02105838 *) &a1->mUnk_1fd0)->func_ov003_02105838() == 2) {
                 a1->mUnk_e44 = 6;
             }
             break;

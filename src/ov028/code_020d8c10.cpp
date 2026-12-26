@@ -110,7 +110,7 @@ void CDemoWaterState::func_v1(CDemoContext *param_1, s32 a2) {
     v3 = mUnk_04;
     switch (v3) {
         case 0:
-            if (func_ov028_020d795c((Unkov028_020d795c *) &a1->mUnk_1e0) == 2) {
+            if (((Unkov028_020d795c *) &a1->mUnk_1e0)->func_ov028_020d795c() == 2) {
                 a1->mUnk_1c4 = 4;
                 return;
             }

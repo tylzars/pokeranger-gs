@@ -23,6 +23,7 @@
 #include "main/code_02012fe8.h"
 #include "unk_virtuals.h"
 #include "ov003/code_0210cff4.h"
+#include "ov023/code_020d641c_ov023.h"
 
 CWaterNormalState data_ov023_020daf94;
 
@@ -303,7 +304,7 @@ s32 func_ov023_020d1e60(s32 *a0) {
     if (v2 == 0) {
         return -1;
     }
-    return func_ov023_020d45d8(v2, v1);
+    return v2->func_ov023_020d45d8(v1);
 }
 
 s32 func_ov023_020d1e88(s32 a0) {
@@ -420,12 +421,12 @@ s32 func_ov023_020d2098(s32 *a0) {
 }
 
 s32 func_ov023_020d20b0(UnkS32x2 *a0) {
-    func_ov023_020d71d8((Unkov023_020d7144Z *) &data_ov023_020d9470.mUnk_18, a0->mUnk_00, a0->mUnk_04);
+    ((Unkov023_020d7144Z *) &data_ov023_020d9470.mUnk_18)->func_ov023_020d71d8(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
 s32 func_ov023_020d20cc(s32 a0) {
-    func_ov023_020d7254((Unkov023_020d7254 *) &data_ov023_020d9470.mUnk_18);
+    ((Unkov023_020d7254 *) &data_ov023_020d9470.mUnk_18)->func_ov023_020d7254();
     return 0;
 }
 
@@ -440,7 +441,7 @@ s32 func_ov023_020d20fc(void) {
 }
 
 s32 func_ov023_020d2114(void) {
-    func_ov023_020d72f4((Unkov023_020d7254 *) &data_ov023_020d9470.mUnk_18);
+    ((Unkov023_020d7254 *) &data_ov023_020d9470.mUnk_18)->func_ov023_020d72f4();
     return 0;
 }
 
@@ -563,7 +564,7 @@ void CWaterNormalState::func_v1(CWaterContext *a1, s32 a2) {
         return;
     }
     mUnk_04.func_v0((Unkov023_020d7374B *) a1);
-    func_ov023_020d7fc8((Unkov023_020d7fc8 *) &a1->mUnk_1878);
+    ((Unkov023_020d7fc8 *) &a1->mUnk_1878)->func_ov023_020d7fc8();
 }
 
 void CWaterNormalState::func_v4(CWaterContext *a1) {}
@@ -605,7 +606,7 @@ s32 CWaterNormalState::func_ov023_020d2464(Unkov023_020d2464Y *a1) {
     v1 = (a1->mUnk_1854 & 0x10) != 0;
     if (v1 == 1) {
         if (a1->mUnk_744 <= 0) {
-            func_ov023_020d0eec((Unkov023_020d0eecZ *) a1);
+            ((Unkov023_020d0eecZ *) a1)->func_ov023_020d0eec();
             return 1;
         }
         v2 = (Unkov023_020d2464X *) a1->mUnk_1864->func_02012e2c(0x10000000);
@@ -630,7 +631,7 @@ s32 CWaterNormalState::func_ov023_020d2464(Unkov023_020d2464Y *a1) {
         func_ov023_020d25e8();
         if (a1->mUnk_18.func_ov023_020d5a7c((UnkS32x3 *) v2->mUnk_1dc) == 1) {
             ((CWaterEnemyObject *) v2)->func_ov023_020d5a44(2);
-            func_ov023_020d0e9c((Unkov023_020d0e9cZ *) a1);
+            ((Unkov023_020d0e9cZ *) a1)->func_ov023_020d0e9c();
             return 1;
         }
         if (a1->mUnk_744 <= a1->mUnk_748 >> 2) {

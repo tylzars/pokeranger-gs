@@ -18,9 +18,9 @@ struct Unkov026_020e2d6cX {
 };
 
 struct Unkov026_020e2d6cY {
+    void func_ov026_020e2d6c(struct Unkov026_020e2d6cX a1);
     /* 00 */ s32 pad_00[8];
     /* 20 */ struct Unkov026_020e2d6cZ mUnk_20;
 };
 
 void func_ov026_020e2c94(s32 a0);
-void func_ov026_020e2d6c(struct Unkov026_020e2d6cY *a0, struct Unkov026_020e2d6cX a1);

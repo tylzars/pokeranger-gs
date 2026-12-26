@@ -359,9 +359,8 @@ void CCommuPlayerManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
                             if (e != 3) {
                                 CFieldContext *context = data_ov002_021260e0;
                                 data_020b617c.func_0202209c(
-                                    29,
-                                    func_ov002_020d8a9c((struct Unkov002_020d8a9cZ *) context,
-                                                        (struct UnkS32x2 *) d->func_v11(), 48, 96, 0x260));
+                                    29, ((struct Unkov002_020d8a9cZ *) context)
+                                            ->func_ov002_020d8a9c((struct UnkS32x2 *) d->func_v11(), 48, 96, 0x260));
                             }
                             Unk020031ac h;
                             func_ov002_02110668_inline(h, i);
@@ -391,8 +390,8 @@ void CCommuPlayerManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
                             d->func_v10(&h);
                             d->func_02010a04(1, 0);
                             d->func_ov002_021005e0();
-                            func_ov002_0210b774((struct Unkov002_0210b774 *) d,
-                                                func_ov002_02110668_inline6(i) + 0x20000000);
+                            ((struct Unkov002_0210b774 *) d)
+                                ->func_ov002_0210b774(func_ov002_02110668_inline6(i) + 0x20000000);
                             break;
                         }
                     }

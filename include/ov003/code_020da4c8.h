@@ -13,6 +13,7 @@ struct Unkov003_020daff8Z;
 class CCaptureActorDataManage;
 
 struct Unkov003_020daff8W {
+    void func_ov003_020daff8();
     /* 0000 */ struct Unkov003_020daff8Z *mUnk_00;
     /* 0004 */ s32 pad_04[4];
     /* 0014 */ s32 mUnk_14;
@@ -56,4 +57,3 @@ extern CCaptureActorDataManage data_ov003_0211e4dc;
 
 void func_ov003_020daef8(struct Unkov003_020daef8X *a0);
 s32 func_ov003_020dafcc(s32 a0);
-void func_ov003_020daff8(struct Unkov003_020daff8W *a0);

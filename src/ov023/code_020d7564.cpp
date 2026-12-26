@@ -54,9 +54,9 @@ void Unkov023_020d7668::func_ov023_020d75f4(s32 a1) {
     func_ov023_020d75f4_inline(this);
 }
 
-void func_ov023_020d765c(Unkov023_020d765c *a0, Unk0204f230 *a1, s32 a2) {
-    a0->mUnk_10 = a1;
-    a0->mUnk_04 = a2;
+void Unkov023_020d765c::func_ov023_020d765c(Unk0204f230 *a1, s32 a2) {
+    mUnk_10 = a1;
+    mUnk_04 = a2;
 }
 
 void Unkov023_020d7668::func_ov023_020d7668(s32 a1, s32 a2, s32 a3) {
@@ -135,4 +135,3 @@ void Unkov023_020d7668::func_ov023_020d7878(s32 a1, s32 a2) {
 }
 
 void func_ov023_020d7898(u8 *a0) {}
-

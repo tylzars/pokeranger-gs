@@ -200,7 +200,7 @@ void Unkov003_020f7d70::func_ov003_020f7d70() {
     mUnk_34 = 0;
 }
 
-void func_ov003_020f7dc4(Unkov003_020f8084 *a0, s32 a1) {
+void Unkov003_020f8084::func_ov003_020f7dc4(s32 a1) {
     s32 v1;
     CPokemonSkill *v2;
     s32 v3;
@@ -216,20 +216,20 @@ void func_ov003_020f7dc4(Unkov003_020f8084 *a0, s32 a1) {
     sp0.mUnk_08 = 0x180000;
     sp0.mUnk_0c = 0x180000;
     for (v1 = 0; v1 < 6; v1++) {
-        v2 = a0->mUnk_18[v1];
+        v2 = mUnk_18[v1];
         if (v2) {
             v2->func_02053fac();
         }
     }
     v3 = 0;
     do {
-        v5 = a0->mUnk_18[v3];
+        v5 = mUnk_18[v3];
         if (v5) {
             v6 = v5->mUnk_0f;
             if (v6 != 0) {
                 v5->func_v10(a1);
-                a0->mUnk_18[v3]->func_02055e5c(&sp0);
-                v7 = a0->mUnk_18[v3];
+                mUnk_18[v3]->func_02055e5c(&sp0);
+                v7 = mUnk_18[v3];
                 if ((v7->mUnk_19 & 4) != 0) {
                     v8 = data_ov003_0211e224;
                     v8->mUnk_5c = v7->mUnk_71;
@@ -239,22 +239,22 @@ void func_ov003_020f7dc4(Unkov003_020f8084 *a0, s32 a1) {
         }
         v3++;
     } while (v3 < 6);
-    v9 = (CPokemonSkill *) a0->mUnk_30;
+    v9 = (CPokemonSkill *) mUnk_30;
     if (!v9) {
         return;
     }
     if (v9->mUnk_0f == 0) {
-        a0->mUnk_30 = 0;
+        mUnk_30 = 0;
     }
 }
 
-void func_ov003_020f7ebc(Unkov003_020f7ebc *a0) {
+void Unkov003_020f7ebc::func_ov003_020f7ebc() {
     s32 v1;
     struct Unkov003_020f7ebcB *v2;
     s32 v3;
 
     for (v1 = 0; v1 < 6; v1++) {
-        v2 = a0->mUnk_18[v1];
+        v2 = mUnk_18[v1];
         if (v2) {
             v3 = v2->mUnk_0f;
             if (v3 != 0) {
@@ -264,110 +264,110 @@ void func_ov003_020f7ebc(Unkov003_020f7ebc *a0) {
     }
 }
 
-void func_ov003_020f7efc(Unkov003_020f8084 *a0, s32 a1, u16 a2, s32 a3) {
+void Unkov003_020f8084::func_ov003_020f7efc(s32 a1, u16 a2, s32 a3) {
     CPokemonSkill *v1;
     Unk02010668 *v2;
     CPokemonSkill *v4;
     CPokemonSkill *v5;
 
-    v1 = a0->mUnk_18[a1];
+    v1 = mUnk_18[a1];
     if (v1) {
         data_ov003_021222c0.func_ov003_020f8478(v1);
-        a0->mUnk_18[a1] = 0;
+        mUnk_18[a1] = 0;
     }
-    a0->mUnk_18[a1] = data_ov003_021222c0.func_ov003_020f8424();
-    a0->mUnk_00[a1] = a2;
+    mUnk_18[a1] = data_ov003_021222c0.func_ov003_020f8424();
+    mUnk_00[a1] = a2;
     v2 = (Unk02010668 *) (s32) data_ov003_0211e4dc.func_0200e61c(0x18dc, 1, 0x45);
     if (a3 != 0) {
-        a0->mUnk_18[a1]->func_02053038(a2);
-        v4 = a0->mUnk_18[a1];
+        mUnk_18[a1]->func_02053038(a2);
+        v4 = mUnk_18[a1];
         v4->mUnk_17 = v4->mUnk_17 | 0x10;
-        a0->mUnk_18[a1]->func_02053650(v2, 0xb, 0);
+        mUnk_18[a1]->func_02053650(v2, 0xb, 0);
         return;
     }
-    a0->mUnk_18[a1]->func_020530b4(a2);
-    v5 = a0->mUnk_18[a1];
+    mUnk_18[a1]->func_020530b4(a2);
+    v5 = mUnk_18[a1];
     v5->mUnk_17 = v5->mUnk_17 | 0x10;
-    a0->mUnk_18[a1]->func_02053650(v2, 0xb, 0);
+    mUnk_18[a1]->func_02053650(v2, 0xb, 0);
 }
 
-void func_ov003_020f7fe8(struct Unkov003_020f8084 *a0) {
+void Unkov003_020f8084::func_ov003_020f7fe8() {
     s32 v1;
     CPokemonSkill *v2;
 
     for (v1 = 0; v1 < 6; v1++) {
-        v2 = a0->mUnk_18[v1];
+        v2 = mUnk_18[v1];
         if (v2) {
             v2->func_020532f0();
-            data_ov003_021222c0.func_ov003_020f8478(a0->mUnk_18[v1]);
-            a0->mUnk_18[v1] = 0;
+            data_ov003_021222c0.func_ov003_020f8478(mUnk_18[v1]);
+            mUnk_18[v1] = 0;
         }
     }
 }
 
-void func_ov003_020f803c(Unkov003_020f803c *a0, s32 a1, Unkov003_020f803cB *a2, s32 a3, s32 a4) {
+void Unkov003_020f803c::func_ov003_020f803c(s32 a1, Unkov003_020f803cB *a2, s32 a3, s32 a4) {
     struct Unkov003_020f803cC *v1;
     struct Unkov003_020f803cC *v2;
 
-    v1 = a0->mUnk_18[a1];
-    a0->mUnk_30 = v1;
+    v1 = mUnk_18[a1];
+    mUnk_30 = v1;
     if (!v1) {
         return;
     }
     v1->mUnk_11 = a4;
-    a0->mUnk_30->mUnk_14 = a3;
-    v2 = a0->mUnk_30;
+    mUnk_30->mUnk_14 = a3;
+    v2 = mUnk_30;
     v2->mUnk_00->mUnk_08(v2, a2, a2->mUnk_124);
 }
 
-void func_ov003_020f8084(Unkov003_020f8084X *a0, s32 a1, Unkov003_020f8084W *a2, s32 a3, s32 a4) {
+void Unkov003_020f8084X::func_ov003_020f8084(s32 a1, Unkov003_020f8084W *a2, s32 a3, s32 a4) {
     struct Unkov003_020f8084Y *v1;
     struct Unkov003_020f8084Y *v2;
 
-    v1 = a0->mUnk_18[a1];
-    a0->mUnk_30 = v1;
+    v1 = mUnk_18[a1];
+    mUnk_30 = v1;
     if (!v1) {
         return;
     }
     v1->mUnk_11 = a4;
-    a0->mUnk_30->mUnk_14 = a3;
-    v2 = a0->mUnk_30;
+    mUnk_30->mUnk_14 = a3;
+    v2 = mUnk_30;
     v2->mUnk_00->mUnk_0c(v2, a2, a2->mUnk_124);
 }
 
-void func_ov003_020f80cc(Unkov003_020f80cc *a0, s32 a1, CCapturePokemon *a2, void *a3, s32 a4) {
+void Unkov003_020f80cc::func_ov003_020f80cc(s32 a1, CCapturePokemon *a2, void *a3, s32 a4) {
     struct Unkov003_020f80ccB *v1;
     struct Unkov003_020f80ccB *v2;
 
-    v1 = a0->mUnk_18[a1];
-    a0->mUnk_30 = v1;
+    v1 = mUnk_18[a1];
+    mUnk_30 = v1;
     if (!v1) {
         return;
     }
     v1->mUnk_11 = a4;
-    a0->mUnk_30->mUnk_14 = 0;
-    v2 = a0->mUnk_30;
+    mUnk_30->mUnk_14 = 0;
+    v2 = mUnk_30;
     v2->mUnk_00->mUnk_10(v2, a2, a3);
 }
 
-s32 func_ov003_020f8114(Unkov003_020f8084 *a0) {
+s32 Unkov003_020f8084::func_ov003_020f8114() {
     struct Unkov003_020f8084B *v1;
 
-    v1 = a0->mUnk_30;
+    v1 = mUnk_30;
     if (v1) {
         v1->mUnk_00->mUnk_24(v1);
     }
-    a0->mUnk_30 = 0;
+    mUnk_30 = 0;
     return 0;
 }
 
-void func_ov003_020f8140(Unkov003_020f8140 *a0) {
+void Unkov003_020f8140::func_ov003_020f8140() {
     s32 v1;
     struct Unkov003_020f8140B *v2;
     s32 v3;
 
     for (v1 = 0; v1 < 6; v1++) {
-        v2 = a0->mUnk_18[v1];
+        v2 = mUnk_18[v1];
         if (v2) {
             v3 = v2->mUnk_0f;
             if (v3 != 0) {
@@ -375,17 +375,17 @@ void func_ov003_020f8140(Unkov003_020f8140 *a0) {
             }
         }
     }
-    a0->mUnk_30 = 0;
+    mUnk_30 = 0;
 }
 
-void func_ov003_020f8188(Unkov003_020f8188 *a0) {
+void Unkov003_020f8188::func_ov003_020f8188() {
     s32 v1;
     CPokemonSkill *v2;
 
     v1 = 0;
-    a0->mUnk_34 = v1;
+    mUnk_34 = v1;
     do {
-        v2 = a0->mUnk_18[v1];
+        v2 = mUnk_18[v1];
         if (v2 != 0) {
             v2->func_02054640();
         }

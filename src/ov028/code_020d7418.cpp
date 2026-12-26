@@ -126,11 +126,11 @@ void CDemoLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
 
 class ScriptRunner;
 
-void func_ov028_020d76f0(struct Unkov028_020d76f0 *a0, s32 a1, s32 a2, s32 a3) {
+void Unkov028_020d76f0::func_ov028_020d76f0(s32 a1, s32 a2, s32 a3) {
     s32 *v1;
     s32 v2;
 
-    v1 = a0->mUnk_c730[a1];
+    v1 = mUnk_c730[a1];
     if (!v1) {
         return;
     }
@@ -216,16 +216,15 @@ void func_ov028_020d7938(s32 a0, s8 *a1) {
     ((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(((CScriptData *) a0)->func_02021700(), a1);
 }
 
-s32 func_ov028_020d795c(struct Unkov028_020d795c *a0) {
+s32 Unkov028_020d795c::func_ov028_020d795c() {
     s32 v1;
     s32 v2;
 
-    v1 = a0->mUnk_14 == 5;
+    v1 = mUnk_14 == 5;
     if (v1 == 0) {
         return 0;
     }
-    v2 = a0->mUnk_30.ExecInstructions(0xfffff);
-    a0->mUnk_454 = v2;
+    v2 = mUnk_30.ExecInstructions(0xfffff);
+    mUnk_454 = v2;
     return v2;
 }
-

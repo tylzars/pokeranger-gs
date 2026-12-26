@@ -54,4 +54,3 @@ extern class CNCGRFile data_ov003_0211e5bc;
 
 void func_ov003_020e69f0(void);
 void func_ov003_020e6be4(void);
-void func_ov003_020e6c58(struct Unkov003_020e6c58 *a0, s32 a1);

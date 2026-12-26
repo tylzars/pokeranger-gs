@@ -8,21 +8,21 @@ CSignMemoContext data_ov030_020d5e30;
 
 struct Unkov030_020d1564Y *data_ov030_020d5e20;
 
-void func_ov030_020d05e0(struct Unkov030_020d05e0Z *a0) {
-    data_ov030_020d5e20 = (struct Unkov030_020d1564Y *) a0;
-    a0->mUnk_04 = 0x80000;
-    a0->mUnk_08 = 0x60000;
-    a0->mUnk_18.func_0200e4f0(0x10);
-    a0->mUnk_60 = -1;
-    a0->mUnk_58 = 0;
-    a0->mUnk_68 = 3;
-    a0->mUnk_9c = -1;
-    a0->mUnk_94 = 0;
-    a0->mUnk_98 = 0;
-    func_ov030_020d0640(a0);
+void Unkov030_020d05e0Z::func_ov030_020d05e0() {
+    data_ov030_020d5e20 = (struct Unkov030_020d1564Y *) this;
+    mUnk_04 = 0x80000;
+    mUnk_08 = 0x60000;
+    mUnk_18.func_0200e4f0(0x10);
+    mUnk_60 = -1;
+    mUnk_58 = 0;
+    mUnk_68 = 3;
+    mUnk_9c = -1;
+    mUnk_94 = 0;
+    mUnk_98 = 0;
+    func_ov030_020d0640();
 }
 
-void func_ov030_020d0640(struct Unkov030_020d05e0Z *a0) {}
+void Unkov030_020d05e0Z::func_ov030_020d0640() {}
 
 void func_ov030_020d0644(s32 a0) {
     CSignMemoState *v1;
@@ -70,14 +70,14 @@ void CSignMemoContext::func_ov030_020d0700() {
     }
 }
 
-void func_ov030_020d0790(struct Unkov030_020d0790 *a0) {
+void Unkov030_020d0790::func_ov030_020d0790() {
     s32 v1;
 
-    if ((a0->mUnk_58 & 4) == 0) {
+    if ((mUnk_58 & 4) == 0) {
         return;
     }
-    v1 = a0->mUnk_90 ^ 1;
-    a0->mUnk_90 = v1;
+    v1 = mUnk_90 ^ 1;
+    mUnk_90 = v1;
     if (v1 != 0) {
         reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
         GX_ResetBankForSubBG();
@@ -109,23 +109,23 @@ void *CSignMemoContext::func_v0(s32 a1) {
     return 0;
 }
 
-s32 func_ov030_020d08a8(Unkov030_020d05e0 *a0, s32 a1) {
+s32 Unkov030_020d05e0::func_ov030_020d08a8(s32 a1) {
     s32 v2;
     s32 v3;
     s32 v1;
 
-    v1 = a0->mUnk_8c;
+    v1 = mUnk_8c;
     if (v1 < 8) {
         v2 = 1;
         for (v3 = 0; v3 < v1; v3++) {
-            if (a1 == a0->mUnk_6c[v3]) {
+            if (a1 == mUnk_6c[v3]) {
                 v2 = 0;
                 break;
             }
         }
         if (v2 == 1) {
-            a0->mUnk_8c = a0->mUnk_8c + 1;
-            a0->mUnk_6c[v1] = a1;
+            mUnk_8c = mUnk_8c + 1;
+            mUnk_6c[v1] = a1;
         }
         if (data_020aa770.func_0200918c(a1, 0) == 0) {
             data_020aa770.func_0200910c(a1);

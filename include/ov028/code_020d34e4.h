@@ -32,6 +32,7 @@ public:
     void *func_ov028_020d41a8(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_ov028_020d4300(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_ov028_020d42a8();
+    CDemoObject *func_ov028_020d44ec(s32 a1, s32 a2);
 
     /* 14 */ s32 mUnk_14;
 };
@@ -141,6 +142,7 @@ void func_ov028_020d5238(CDemoObject::CDraw *a0, s32 a1, s32 a2, s32 a3, s32 a4)
 void func_ov028_020d5664(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, struct Unk0201071cF *a4, s32 a5);
 
 struct Unkov028_020d4268Y {
+    s32 func_ov028_020d4268();
     /* 0 */ s32 pad_00[1];
     /* 4 */ s32 mUnk_04;
     /* 8 */ struct Unkov028_020d4268Z **mUnk_08;

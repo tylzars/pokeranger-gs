@@ -58,7 +58,7 @@ void CSkyEnemyObjectManage::func_ov003_0210f6e0(Unkov003_02122cd8 *a1) {
     v2 = 0;
     for (; v2 < mUnk_04; v2++) {
         v3 = (CSkyEnemyObject *) func_02012934(0, 1);
-        func_ov003_0210fc8c((Unkov003_02111e08B *) v3, (void *) a1);
+        ((Unkov003_02111e08B *) v3)->func_ov003_0210fc8c((void *) a1);
         v3->mUnk_128 = 1;
         v3->mUnk_130 = 0xb00;
         v3->mUnk_148.mUnk_8a = v1;

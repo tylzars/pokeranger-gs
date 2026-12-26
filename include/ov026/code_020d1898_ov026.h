@@ -20,9 +20,6 @@ struct Unkov026_020d20e0Z {
     /* 21 */ u8 mUnk_21[0x6];
 };
 
-void func_ov026_020d1898(struct Unkov026_020d1cd4Z *a0);
-void func_ov026_020d1cd4(struct Unkov026_020d1cd4Z *a0, s32 a1);
-void func_ov026_020d1ce4(struct Unkov026_020d1cd4Z *a0, s32 a1);
 struct Unkov026_020d1e50Z *func_ov026_020d1d9c(struct Unkov026_020d1e50Z *a0);
 void func_ov026_020d1db8(struct Unkov026_020d1e50Z *a0, s32 a1);
 void func_ov026_020d1de0(struct Unkov026_020d1e50Z *a0, s32 a1);

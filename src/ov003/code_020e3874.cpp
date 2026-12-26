@@ -154,8 +154,8 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
             b[0] = a2->mUnk_00_2[1] << 0xc;
             b[1] = a2->mUnk_00_2[2] << 0xc;
             s32 c = a2->mUnk_00_2[3];
-            func_ov003_020ec630(mUnk_33ac, mUnk_1f);
-            func_ov003_020ec748(mUnk_33ac, (struct Unkov003_020eb7c4 *) b, c);
+            mUnk_33ac->func_ov003_020ec630(mUnk_1f);
+            mUnk_33ac->func_ov003_020ec748((struct Unkov003_020eb7c4 *) b, c);
             if (mUnk_44c8->func_ov003_020d40cc() != 0) {
                 func_ov003_020e0990();
                 if (mUnk_98.mUnk_51 == 1) {

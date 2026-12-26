@@ -118,8 +118,8 @@ s32 CCaptureUpperResultScreen::func_v5() {
                 mUnk_243c = v4;
                 mUnk_2440 = (struct Unkov003_020d8ee0Y *) &mUnk_243c->mUnk_f0;
                 func_ov003_020d7fc0();
-                (&mUnk_08)
-                    ->func_0201620c(1, ((CCaptureContext *) ((*(s32 *) &data_ov003_0211e224)))->func_ov003_020d4088());
+                (&mUnk_08)->func_0201620c(
+                    1, ((CCaptureContext *) ((*(s32 *) &data_ov003_0211e224)))->func_ov003_020d4088());
                 mUnk_08.func_02018354(1, 0x1374, 0x2000, 0x2000, 7, 0, 0);
                 mUnk_239c = 1;
             }
@@ -135,8 +135,7 @@ s32 CCaptureUpperResultScreen::func_v5() {
                 func_ov003_020d7ff0();
                 func_ov003_020d8244();
                 v5 = mUnk_2414 * 0x4;
-                mUnk_2390 = (s32) (&mUnk_08)
-                                ->func_02018cb0(1, v5 + 0xa45, v5 + 0xa46, v5 + 0xa47, v5 + 0xa48, 3, 1);
+                mUnk_2390 = (s32) (&mUnk_08)->func_02018cb0(1, v5 + 0xa45, v5 + 0xa46, v5 + 0xa47, v5 + 0xa48, 3, 1);
                 mUnk_239c = 3;
             }
             return 0;
@@ -292,9 +291,9 @@ void CCaptureUpperResultScreen::func_ov003_020d7ff0() {
             mUnk_08.func_02016dfc(1, v6, 1);
             mUnk_08.func_02016704(1, v6 + 8, v6, 0x1000115, -1, -1);
             mUnk_08.func_02016750(1, v6 + 8,
-                                (void *) (s32) data_020aa770.func_0200918c(0x10000e9, data_ov003_0211ae74[v8]), 2, 1, 5,
-                                0, 0);
-            v9 = func_ov003_020d52a8(v3, v7);
+                                  (void *) (s32) data_020aa770.func_0200918c(0x10000e9, data_ov003_0211ae74[v8]), 2, 1,
+                                  5, 0, 0);
+            v9 = v3->func_ov003_020d52a8(v7);
             v10 = &mUnk_08;
             v11 = v6 + 0x1c;
             if (v9 >= 0xa) {
@@ -405,7 +404,7 @@ void CCaptureUpperResultScreen::func_ov003_020d8628() {
             mUnk_2430 = mUnk_242c;
             func_ov003_020d8f48();
             mUnk_23a4 = mUnk_23a4 | 1;
-            func_ov003_020d41c8((Unkov003_020d41c8Z *) mUnk_2438, 1);
+            ((Unkov003_020d41c8Z *) mUnk_2438)->func_ov003_020d41c8(1);
             mUnk_23ac = 1;
             mUnk_23b0 = 0;
             break;
@@ -655,7 +654,7 @@ void CCaptureUpperResultScreen::func_ov003_020d8cc8() {
                     return;
                 case 2:
                     data_020b617c.func_020220ac(0x156, 0);
-                    func_ov003_020d41c8((Unkov003_020d41c8Z *) mUnk_2438, 2);
+                    ((Unkov003_020d41c8Z *) mUnk_2438)->func_ov003_020d41c8(2);
                     mUnk_23ac = 3;
                     return;
             }
@@ -676,7 +675,7 @@ void CCaptureUpperResultScreen::func_ov003_020d8cc8() {
                 mUnk_23b0 = 1;
                 return;
             }
-            func_ov003_020d41c8((Unkov003_020d41c8Z *) mUnk_2438, 2);
+            ((Unkov003_020d41c8Z *) mUnk_2438)->func_ov003_020d41c8(2);
             mUnk_23ac = 3;
             break;
         case 3:
@@ -844,7 +843,7 @@ void CCaptureUpperResultScreen::func_ov003_020d9620() {
     if (mUnk_23c9 != 0) {
         return;
     }
-    if (func_ov003_020d41dc((Unkov003_020d41c8Z *) mUnk_2438) != 0) {
+    if (((Unkov003_020d41c8Z *) mUnk_2438)->func_ov003_020d41dc() != 0) {
         mUnk_08.func_02016750(0, 5, data_020aa770.func_0200918c(0x10000e9, 0x23), 0x40, 3, 9, 1, 0);
         mUnk_08.func_02016d6c(0, 1, 1);
         return;
@@ -895,12 +894,12 @@ void CCaptureUpperResultScreen::func_ov003_020d9744(s32 a1) {
     if (v3 == 1) {
         data_020b617c.func_020219b4(0x59);
         data_020b617c.func_02021b1c(0x58, 0);
-        func_ov003_020d41c8((Unkov003_020d41c8Z *) mUnk_2438, 0);
+        ((Unkov003_020d41c8Z *) mUnk_2438)->func_ov003_020d41c8(0);
         mUnk_23ac = 2;
         mUnk_23b0 = 1;
         return;
     }
-    func_ov003_020d41c8((Unkov003_020d41c8Z *) mUnk_2438, 2);
+    ((Unkov003_020d41c8Z *) mUnk_2438)->func_ov003_020d41c8(2);
     mUnk_23ac = 3;
     mUnk_23b0 = 0;
 }

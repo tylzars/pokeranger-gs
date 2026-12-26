@@ -124,18 +124,18 @@ void CMultiPlayQuestFailureScene::func_ov026_020dfdc0(s32 a1) {
     }
 }
 
-void func_ov026_020dfdd8(struct Unkov026_020dfdd8 *a0, s32 a1) {
+void Unkov026_020dfdd8::func_ov026_020dfdd8(s32 a1) {
     s32 v1;
     s32 v2;
 
     v1 = 0;
     for (v2 = 0; v2 < 4; v2++) {
         if ((a1 & (1 << v2)) != 0) {
-            a0->mUnk_245c[v1] = v2;
+            mUnk_245c[v1] = v2;
             v1++;
         }
     }
-    a0->mUnk_2458 = v1;
+    mUnk_2458 = v1;
 }
 
 void CMultiPlayQuestFailureScene::func_ov026_020dfe18(struct Unkov026_020d201c a1) {
@@ -293,7 +293,8 @@ void CMultiPlayQuestFailureScene::func_ov026_020e0330() {
         struct Unk02010668 *v3;
         s32 v4;
 
-        v3 = mUnk_24b8.func_0200e724(mUnk_2494.mUnk_00.mUnk_00[mUnk_245c[v1]] == 0 ? 0x6a1 : 0x6ac, 0x40, 0x2c, 0, 0, 0, 0, 0, 0);
+        v3 = mUnk_24b8.func_0200e724(mUnk_2494.mUnk_00.mUnk_00[mUnk_245c[v1]] == 0 ? 0x6a1 : 0x6ac, 0x40, 0x2c, 0, 0, 0,
+                                     0, 0, 0);
         mUnk_24f0[v1] = new CActor();
         mUnk_24f0[v1]->func_02010668(v3, 0);
         mUnk_24f0[v1]->func_v5(0x40, 0);
@@ -457,4 +458,3 @@ void CMultiPlayQuestFailureScene::func_ov026_020e0d40(s32 a1) {
 }
 
 s32 func_ov026_020defc4(...);
-

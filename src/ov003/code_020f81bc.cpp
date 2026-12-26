@@ -92,7 +92,7 @@ void Unkov003_0211e228::func_ov003_020f82d4() {
     v1 = (s32) this;
     v2 = 0;
     do {
-        func_ov003_020f8140((Unkov003_020f8140 *) v1);
+        ((Unkov003_020f8140 *) v1)->func_ov003_020f8140();
         ((Unkov003_020f7d70 *) v1)->func_ov003_020f7d70();
         v2++;
         v1 += 0x38;
@@ -108,7 +108,7 @@ void Unkov003_0211e228::func_ov003_020f82d4() {
 void Unkov003_0211e228::func_ov003_020f833c() {
 
     for (s32 v2 = 0; v2 < 8; v2++) {
-        func_ov003_020f8140((Unkov003_020f8140 *) &mUnk_00[v2]);
+        ((Unkov003_020f8140 *) &mUnk_00[v2])->func_ov003_020f8140();
         mUnk_00[v2].func_ov003_020f7d70();
     }
     mUnk_1c4 = 0;
@@ -116,14 +116,14 @@ void Unkov003_0211e228::func_ov003_020f833c() {
 
 void Unkov003_0211e228::func_ov003_020f8378(s32 a1) {
     for (s32 v2 = 0; v2 < 8; v2++) {
-        func_ov003_020f7dc4((Unkov003_020f8084 *) &mUnk_00[v2], a1);
+        ((Unkov003_020f8084 *) &mUnk_00[v2])->func_ov003_020f7dc4(a1);
     }
 }
 
 void Unkov003_0211e228::func_ov003_020f83a8() {
 
     for (s32 v2 = 0; v2 < 8; v2++) {
-        func_ov003_020f7ebc((Unkov003_020f7ebc *) &mUnk_00[v2]);
+        ((Unkov003_020f7ebc *) &mUnk_00[v2])->func_ov003_020f7ebc();
     }
 }
 
@@ -179,7 +179,7 @@ void Unkov003_0211e228::func_ov003_020f8478(void *a1) {
 void Unkov003_0211e228::func_ov003_020f84e0() {
 
     for (s32 v2 = 0; v2 < 8; v2++) {
-        func_ov003_020f8140((Unkov003_020f8140 *) &mUnk_00[v2]);
+        ((Unkov003_020f8140 *) &mUnk_00[v2])->func_ov003_020f8140();
     }
 }
 
@@ -209,11 +209,11 @@ void func_ov003_020f8508(Unkov003_020f8508_2 *a0, s32 a1, UnkStruct_020edb9cD *a
     if (!v3) {
         return;
     }
-    func_ov003_020f7efc(v3, a1, v2->mUnk_00, 1);
+    v3->func_ov003_020f7efc(a1, v2->mUnk_00, 1);
     a0->mUnk_2c38->mUnk_0c[a1] = v2->mUnk_02;
 }
 
-void func_ov003_020f8588(Unkov003_020f8508 *a0) {
+void Unkov003_020f8508::func_ov003_020f8588() {
     struct Unkov003_0211c0b4 *v1;
     s32 v2;
 
@@ -223,8 +223,8 @@ void func_ov003_020f8588(Unkov003_020f8508 *a0) {
         if (v2 == 0xffff) {
             break;
         }
-        if (v2 == a0->mUnk_1e6) {
-            func_ov003_020f8508((Unkov003_020f8508_2 *) a0, v1->mUnk_02, &v1->mUnk_04);
+        if (v2 == mUnk_1e6) {
+            func_ov003_020f8508((Unkov003_020f8508_2 *) this, v1->mUnk_02, &v1->mUnk_04);
         }
         v1++;
     }

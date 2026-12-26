@@ -253,9 +253,9 @@ void CFieldPartnerPokemonState::func_ov002_020e9fd8(struct UnkS32x4 *a1) {
     }
 }
 
-void func_ov002_020ea140(struct Unkov002_020ea140 *a0) {
-    a0->mUnk_134 = 0;
-    a0->mUnk_144 = 0;
+void Unkov002_020ea140::func_ov002_020ea140() {
+    mUnk_134 = 0;
+    mUnk_144 = 0;
 }
 
 UnkStruct_020ea1a0::UnkStruct_020ea1a0() : mUnk_00(0), mUnk_24(0), mUnk_28(0), mUnk_2c(0), mUnk_9d4(0) {}

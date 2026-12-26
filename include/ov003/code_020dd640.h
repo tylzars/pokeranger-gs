@@ -139,6 +139,11 @@ public:
     void func_ov003_020e2e08(s32 a1);
     void func_ov003_020e2e48(s32 a1);
     void func_ov003_020e2fa4();
+    void func_ov003_020e23b8();
+    s32 func_ov003_020e26e8(s32 a1);
+    void func_ov003_020e2e68();
+    void func_ov003_020e3610(struct Unkov003_020d11d4C *a1);
+    void func_ov003_020e43ec();
 
     /* 0010 */ u16 mUnk_10;
     /* 0012 */ u16 mUnk_12;

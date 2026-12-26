@@ -133,7 +133,7 @@ void CWaterPlayerControl::func_v0(Unkov023_020d7374B *a1) {
         b0.mUnk_00 = mUnk_08;
         b0.mUnk_04 = mUnk_0c;
     }
-    func_ov023_020d69ec(mUnk_04, &b0);
+    mUnk_04->func_ov023_020d69ec(&b0);
 }
 
 s32 CWaterPlayerControl::func_ov023_020d7408() {

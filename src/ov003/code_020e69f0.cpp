@@ -158,22 +158,22 @@ void func_ov003_020e6be4(void) {
     (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_08 = 0;
 }
 
-void func_ov003_020e6c58(struct Unkov003_020e6c58 *a0, s32 a1) {
+void Unkov003_020e6c58::func_ov003_020e6c58(s32 a1) {
     u32 v1;
 
-    a0->mUnk_04 = 0x801;
-    v1 = a0->mUnk_1c + 1;
-    a0->mUnk_1c = v1;
+    mUnk_04 = 0x801;
+    v1 = mUnk_1c + 1;
+    mUnk_1c = v1;
     if (v1 >= 7) {
-        a0->mUnk_1c = 0;
+        mUnk_1c = 0;
     }
-    a0->mUnk_18 = 0x1000;
+    mUnk_18 = 0x1000;
     if (a1 == 1) {
-        a0->mUnk_18 = data_ov003_0211966c[a0->mUnk_1c];
+        mUnk_18 = data_ov003_0211966c[mUnk_1c];
     } else if (a1 >= 2) {
-        a0->mUnk_18 = data_ov003_02119688[a0->mUnk_1c];
+        mUnk_18 = data_ov003_02119688[mUnk_1c];
     }
-    data_020ab4a0.func_0200ce9c((CDrawable *) a0);
+    data_020ab4a0.func_0200ce9c((CDrawable *) this);
 }
 
 s32 CCaptureStylerChargePoint::func_v2(s32 a1, struct UnkS32x2 *a2) {
@@ -334,19 +334,19 @@ void func_ov003_020e6fc4(Unkov003_020e6f5c_14 *a0, s32 a1) {
             v5 = a0->mUnk_08;
             a0->mUnk_1e4.mUnk_0c = a0->mUnk_04;
             a0->mUnk_1e4.mUnk_10 = v5;
-            func_ov003_020e6c58(&a0->mUnk_1e4, v2);
+            a0->mUnk_1e4.func_ov003_020e6c58(v2);
             break;
         case 2:
             v6 = a0->mUnk_08;
             a0->mUnk_1e4.mUnk_0c = a0->mUnk_04;
             a0->mUnk_1e4.mUnk_10 = v6;
-            func_ov003_020e6c58(&a0->mUnk_1e4, v2);
+            a0->mUnk_1e4.func_ov003_020e6c58(v2);
             break;
         case 3:
             v7 = a0->mUnk_08;
             a0->mUnk_1e4.mUnk_0c = a0->mUnk_04;
             a0->mUnk_1e4.mUnk_10 = v7;
-            func_ov003_020e6c58(&a0->mUnk_1e4, v2);
+            a0->mUnk_1e4.func_ov003_020e6c58(v2);
             break;
     }
 }

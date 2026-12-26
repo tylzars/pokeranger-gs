@@ -241,7 +241,7 @@ void UnkStruct_ov027_020e3984::func_ov027_020e3a00(CRangerNetScene *a1, UnkStruc
     func_ov027_020e41d4(a4 + v1, 1);
     func_ov027_020e4220(a4 + v1, 1);
     while (mUnk_24.mUnk_04 != 0) {
-        func_ov027_020e4984(&mUnk_24, 1, Unkov027_020e3a00E());
+        mUnk_24.func_ov027_020e4984(1, Unkov027_020e3a00E());
     }
     mUnk_3c = 9;
     mUnk_40 = 0;
@@ -266,7 +266,7 @@ void UnkStruct_ov027_020e3984::func_ov027_020e3ac0() {
             return;
         }
         Unkov027_020e3ac0 item = func_ov027_020e3ac0_inline(&mUnk_24);
-        func_ov027_020e4984(&mUnk_24, 1, Unkov027_020e3a00E());
+        mUnk_24.func_ov027_020e4984(1, Unkov027_020e3a00E());
         mUnk_3c = item.mUnk_00;
         mUnk_40 = item.mUnk_04;
         mUnk_44 = item.mUnk_08;

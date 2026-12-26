@@ -10,5 +10,3 @@ struct Unkov003_020d6144W {
     /* 00 */ s32 pad_00[15];
     /* 3c */ u16 mUnk_3c;
 };
-
-void func_ov030_020d5294(struct Unkov030_020d5294Y *a0, s32 a1, s32 a2, s32 a3);

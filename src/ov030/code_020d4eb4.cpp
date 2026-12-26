@@ -42,10 +42,10 @@ CSignMemoObject::CSignMemoObject() {
 
 CSignMemoObject::~CSignMemoObject() {}
 
-void func_ov030_020d4fa0(Unkov030_020d4fa0Z *a0) {
-    ((CFieldCaptureLine *) a0)->func_0203eac0();
-    a0->mUnk_c14 = 0x7fff;
-    a0->mUnk_04 = 0x1000;
+void Unkov030_020d4fa0Z::func_ov030_020d4fa0() {
+    ((CFieldCaptureLine *) this)->func_0203eac0();
+    mUnk_c14 = 0x7fff;
+    mUnk_04 = 0x1000;
 }
 
 s32 CSignMemoObject::func_v2(s32 a1, UnkS32x2 *a2) {

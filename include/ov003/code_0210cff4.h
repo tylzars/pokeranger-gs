@@ -24,6 +24,7 @@ struct Unkov003_0210dae4Y;
 struct Unkov003_0210dbccZ;
 
 struct Unkov003_0210d938Y {
+    s32 func_ov003_0210d938(struct Unkov003_0210d938Z *a1, s32 a2);
     /* 000 */ s32 pad_00[122];
     /* 1e8 */ s32 mUnk_1e8;
     /* 1ec */ s32 pad_1ec[52];
@@ -36,6 +37,7 @@ struct Unkov003_0210d938Z {
 };
 
 struct Unkov003_0210d99c {
+    void func_ov003_0210d99c();
     /* 000 */ u8 pad_00[0x1e8];
     /* 1e8 */ s32 mUnk_1e8;
     /* 1ec */ u8 pad_1ec[0x20];
@@ -59,6 +61,7 @@ struct Unkov003_0210d99c {
 };
 
 struct Unkov003_0210daacY {
+    void func_ov003_0210daac();
     /* 000 */ s32 pad_00[122];
     /* 1e8 */ s32 mUnk_1e8;
     /* 1ec */ s32 pad_1ec[27];
@@ -72,15 +75,8 @@ struct Unkov003_0210daacZ {
     /* 1e8 */ s32 mUnk_1e8;
 };
 
-s32 func_ov003_0210d4b4(Unkov003_0210dbccZ *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov003_0210d70c(void *a0, struct Unkov003_02122cd8 *a1, CCaptureActorDataManage *a2);
-s32 func_ov003_0210d938(struct Unkov003_0210d938Y *a0, struct Unkov003_0210d938Z *a1, s32 a2);
 Unkov003_0210d198 *func_ov003_0210d978(Unkov003_0210d198 *a0, CSkyEnemyObject *a1);
-void func_ov003_0210d99c(struct Unkov003_0210d99c *a0);
-void func_ov003_0210daac(struct Unkov003_0210daacY *a0);
-void func_ov003_0210dae4(struct Unkov003_0210dae4Y *a0, s32 a1, s32 a2);
-void func_ov003_0210db94(struct Unkov003_0210dae4Y *a0, s32 a1, s32 a2);
-void func_ov003_0210dbcc(struct Unkov003_0210dbccZ *a0, s32 a1);
 
 struct Unkov003_021044a0B;
 

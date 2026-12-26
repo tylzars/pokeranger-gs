@@ -214,7 +214,7 @@ s32 func_ov003_02103460(Unkov003_02103460 *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov003_0210227c(a0->mUnk_00);
     if (v2) {
-        func_ov003_021119ec((Unkov003_0210a90c *) v2, v1);
+        ((Unkov003_0210a90c *) v2)->func_ov003_021119ec(v1);
     }
     return 0;
 }

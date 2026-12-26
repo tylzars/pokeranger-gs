@@ -61,31 +61,31 @@ struct Unkov003_020ec980B **func_ov003_020ec980(s32 a0, Unkov003_020eb7c4 *a1) {
 
 u8 data_ov003_0211e694;
 
-s32 func_ov003_020eca68(Unkov003_020eb7c4 *a0) {
+s32 Unkov003_020eb7c4::func_ov003_020eca68() {
     class CCaptureCommandManage *a = data_ov003_0211e234;
 
-    if (a0->mUnk_ed9 == 3 && a0->mUnk_ed0 != NULL) {
+    if (mUnk_ed9 == 3 && mUnk_ed0 != NULL) {
         BOOL b = FALSE;
 
-        if (a0->mUnk_ed0->mUnk_22 >= 3 && a0->mUnk_ed0->mUnk_22 < 4) {
+        if (mUnk_ed0->mUnk_22 >= 3 && mUnk_ed0->mUnk_22 < 4) {
             b = TRUE;
         }
-        if (b && a->func_ov003_020d1188(a0->mUnk_eb4->mUnk_158) != 0) {
-            return func_ov003_020eb170(a0->mUnk_ed0);
+        if (b && a->func_ov003_020d1188(mUnk_eb4->mUnk_158) != 0) {
+            return mUnk_ed0->func_ov003_020eb170();
         }
     }
     return 0;
 }
 
-s32 func_ov003_020ecadc(Unkov003_020eb7c4 *a0) {
-    if (a0->mUnk_ed9 == 3 && a0->mUnk_ed0 != NULL) {
+s32 Unkov003_020eb7c4::func_ov003_020ecadc() {
+    if (mUnk_ed9 == 3 && mUnk_ed0 != NULL) {
         BOOL b = FALSE;
 
-        if (a0->mUnk_ed0->mUnk_22 >= 3 && a0->mUnk_ed0->mUnk_22 < 4) {
+        if (mUnk_ed0->mUnk_22 >= 3 && mUnk_ed0->mUnk_22 < 4) {
             b = TRUE;
         }
-        if (b && a0->mUnk_ed0->func_ov003_020eb4f4() != 0) {
-            func_ov003_020ec814(a0);
+        if (b && mUnk_ed0->func_ov003_020eb4f4() != 0) {
+            func_ov003_020ec814();
             return 1;
         }
     }
@@ -303,20 +303,20 @@ Unkov003_020ed1d0::~Unkov003_020ed1d0() {
     func_ov003_020ed1d0();
 }
 
-void func_ov003_020ed18c(Unkov003_020ed18c *a0) {
+void Unkov003_020ed18c::func_ov003_020ed18c() {
     s32 v2;
     struct Unkov003_020ecb40 *v1;
 
-    v1 = a0->mUnk_190;
+    v1 = mUnk_190;
     v2 = 0;
     do {
         v1->func_ov003_020ecb40();
         v2++;
         v1++;
     } while (v2 < 7);
-    a0->mUnk_3a70 = 0;
-    a0->mUnk_3a71 = 0xff;
-    a0->mUnk_04 = 0;
+    mUnk_3a70 = 0;
+    mUnk_3a71 = 0xff;
+    mUnk_04 = 0;
 }
 
 void Unkov003_020ed1d0::func_ov003_020ed1d0() {

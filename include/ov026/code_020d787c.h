@@ -11,11 +11,13 @@ struct Unkov026_020d7d7c;
 struct Unkov026_020d7db0Z;
 
 struct Unkov026_020d7bb8Z {
+    void func_ov026_020d7bb8(s32 a1);
     /* 0 */ s32 pad_00[1];
     /* 4 */ class UnkStruct_02016094 *mUnk_04;
 };
 
 struct Unkov026_020d7d48 {
+    s32 func_ov026_020d7d48(s32 a1);
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ s16 mUnk_04;
     /* 6 */ s16 mUnk_06;
@@ -25,6 +27,7 @@ struct Unkov026_020d7d48 {
 };
 
 struct Unkov026_020d7d7c {
+    s32 func_ov026_020d7d7c(s32 a1);
     /* 00 */ u8 pad_00[0xe];
     /* 0e */ u16 mUnk_0e;
     /* 10 */ u16 mUnk_10;
@@ -40,11 +43,6 @@ struct Unkov026_020d7db0Z {
 };
 
 extern class UnkStruct_ov026_020e6d70 data_ov026_020e6d70;
-
-void func_ov026_020d7b70(struct Unkov026_020d7b70 *a0);
-void func_ov026_020d7bb8(struct Unkov026_020d7bb8Z *a0, s32 a1);
-s32 func_ov026_020d7d48(struct Unkov026_020d7d48 *a0, s32 a1);
-s32 func_ov026_020d7d7c(struct Unkov026_020d7d7c *a0, s32 a1);
 
 class CMultiPlayLevelUpScene;
 

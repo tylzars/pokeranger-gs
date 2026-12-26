@@ -27,8 +27,6 @@ struct Unkov003_020f360cY {
 extern s32 data_ov003_02122160;
 extern struct Unkov003_020f360cY *data_ov003_02122164;
 
-void func_ov003_020d18d8(struct Unkov003_020d18d8 *a0, s32 a1);
-void func_ov003_020d19c8(struct Unkov003_020d18d8 *a0);
 void func_ov003_020d1a68(s32 a0);
 
 struct Unkov003_020d1a14;
@@ -92,6 +90,11 @@ struct Unkov003_020d4d38B {
 };
 
 struct Unk0205b1f8 {
+    void func_ov003_020d48fc(s32 a1);
+    void func_ov003_020d4908(s32 a1);
+    void func_ov003_020d4cd4();
+    void func_ov003_020d4e48(s32 a1);
+    void func_ov003_020d4e5c();
     /* 0000 */ s32 mUnk_00;
     /* 0004 */ s32 mUnk_04;
     /* 0008 */ u8 pad_08[0x8];
@@ -140,6 +143,7 @@ struct Unkov003_02117438B {
 };
 
 struct Unkov003_020e6c58 {
+    void func_ov003_020e6c58(s32 a1);
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x4];
@@ -149,8 +153,6 @@ struct Unkov003_020e6c58 {
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
 };
-
-
 
 struct Unkov003_0211e228 {
     Unkov003_0211e228();
@@ -311,6 +313,7 @@ struct Unkov003_020d32dcZ {
 };
 
 struct Unkov003_020d3394 {
+    void func_ov003_020d3470();
     /* 000 */ u8 pad_00[0x20];
     /* 020 */ s32 mUnk_20;
     /* 024 */ u8 pad_24[0x4];
@@ -326,6 +329,7 @@ struct Unkov003_020d3394 {
 };
 
 struct Unkov003_020d37d0Z {
+    void func_ov003_020d37d0();
     /* 000 */ s32 pad_00[51];
     /* 0cc */ u8 mUnk_cc[0x4];
     /* 0d0 */ s32 mUnk_d0;
@@ -467,9 +471,7 @@ extern CCaptureBG data_020b7b38;
 extern class CCaptureCommandManage data_ov003_0211df3c;
 extern struct Unkov003_0211e228 data_ov003_021222c0;
 
-void func_ov003_020d3470(struct Unkov003_020d3394 *a0);
 void func_ov003_020d3724(void *a0, s32 a1);
-void func_ov003_020d37d0(struct Unkov003_020d37d0Z *a0);
 
 struct Unkov003_020d3254A {
     /* 0 */ u8 mUnk_00;
@@ -521,23 +523,21 @@ public:
 };
 
 struct Unkov003_020d41c8Z {
+    void func_ov003_020d41c8(s32 a1);
+    s32 func_ov003_020d41dc();
     /* 00 */ s32 pad_00[19];
     /* 4c */ u8 mUnk_4c;
     /* 4d */ u8 mUnk_4d;
 };
 
 struct Unkov003_020d42f4Z {
+    void func_ov003_020d42f4();
     /* 00 */ u8 pad_00[0x2d];
     /* 2d */ u8 mUnk_2d;
 };
 
 void func_ov003_020d3fe8(void *a0);
 s32 func_ov003_020d40e0(struct Unkov003_020f93e4Y *a0);
-void func_ov003_020d41c8(struct Unkov003_020d41c8Z *a0, s32 a1);
-s32 func_ov003_020d41dc(struct Unkov003_020d41c8Z *a0);
-void func_ov003_020d4230(class CCaptureContext *a0);
-void func_ov003_020d42f4(struct Unkov003_020d42f4Z *a0);
 void func_ov003_020d43e4(struct UnkS32x2 *a0, s32 a1, s32 a2, s32 a3);
-void func_ov003_020d48fc(struct Unk0205b1f8 *a0, s32 a1);
 void func_ov003_020d3ff8(s32 a0, struct UnkS32x3 *a1, s32 a2);
 void func_ov003_020d4774(s32 a0);

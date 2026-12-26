@@ -5,4 +5,3 @@
 class CSkyUpper;
 struct Unkov003_020d52bc;
 struct Unkov003_020d6144Y;
-void func_ov003_020d4fc0(struct Unkov003_020d52bc *a0);

@@ -1393,9 +1393,9 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                         k = 2;
                     }
                 }
-                func_ov002_020ff26c((struct Unkov002_020ff26c *) p, 0, d->mUnk_4f);
-                func_ov002_020ff26c((struct Unkov002_020ff26c *) p, 1, d->mUnk_1a);
-                func_ov002_020ff26c((struct Unkov002_020ff26c *) p, 2, d->mUnk_1b);
+                ((struct Unkov002_020ff26c *) p)->func_ov002_020ff26c(0, d->mUnk_4f);
+                ((struct Unkov002_020ff26c *) p)->func_ov002_020ff26c(1, d->mUnk_1a);
+                ((struct Unkov002_020ff26c *) p)->func_ov002_020ff26c(2, d->mUnk_1b);
                 p->mUnk_a9c = &mUnk_22bc;
                 func_ov002_020fa070((s32) p, (s32) 0);
                 p->func_v36(k);
@@ -1663,8 +1663,9 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
             mUnk_1f98.func_ov002_02105938(l->mUnk_04);
             for (s32 i = 0; i < l->mUnk_04; i++) {
                 struct Unk020d6408I *e = func_ov002_020d6408_inline4(l, i);
-                func_ov002_02105a28((struct Unkov002_02105a28 *) &mUnk_1f98, e->mUnk_00 << 12, e->mUnk_02 << 12,
-                                    e->mUnk_04 << 12, e->mUnk_06 << 12, i, e->mUnk_08);
+                ((struct Unkov002_02105a28 *) &mUnk_1f98)
+                    ->func_ov002_02105a28(e->mUnk_00 << 12, e->mUnk_02 << 12, e->mUnk_04 << 12, e->mUnk_06 << 12, i,
+                                          e->mUnk_08);
             }
             k = 1;
         }
@@ -1747,7 +1748,7 @@ void CFieldContext::func_v10() {
     data_020b6468.func_02023108();
     mUnk_b0.func_ov002_020d3bc8();
     data_ov002_02126158.mUnk_08.func_ov002_021048f4();
-    func_ov002_020d87d4((Unkov002_020d87d4X *) this);
+    ((Unkov002_020d87d4X *) this)->func_ov002_020d87d4();
     data_020b617c.func_02021f7c();
 }
 
@@ -1980,25 +1981,25 @@ void func_ov002_020d8794(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     p->mUnk_2224[a1].mUnk_02 = a3;
 }
 
-void func_ov002_020d87d4(Unkov002_020d87d4X *a0) {
+void Unkov002_020d87d4X::func_ov002_020d87d4() {
     u32 v1 __attribute__((aligned(4)));
     Unkov002_020d87d4Y *v2;
     struct Unkov002_020d8794 *v3;
 
-    if (a0->mUnk_2264 != 0) {
+    if (mUnk_2264 != 0) {
         return;
     }
     v1 = 0;
-    v2 = &a0->mUnk_2228;
+    v2 = &mUnk_2228;
     do {
         v2->mUnk_00 &= ~1;
         v2++;
-        v3 = (Unkov002_020d8794 *) &a0->mUnk_00[v1];
+        v3 = (Unkov002_020d8794 *) &mUnk_00[v1];
         v3->mUnk_2224[0].mUnk_00 = 0;
         v1++;
         v3->mUnk_2224[0].mUnk_02 = 0;
     } while (v1 < 8);
-    a0->mUnk_2264 = 1;
+    mUnk_2264 = 1;
 }
 
 void func_ov002_020d8830(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
@@ -2011,25 +2012,25 @@ void func_ov002_020d8830(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     p->mUnk_2268[a1].mUnk_02 = a3;
 }
 
-void func_ov002_020d8870(Unkov002_020d8870X *a0) {
+void Unkov002_020d8870X::func_ov002_020d8870() {
     u32 v1 __attribute__((aligned(4)));
     Unkov002_020d8870Y *v2;
     struct Unkov002_020d8794 *v3;
 
-    if (a0->mUnk_22a8 != 0) {
+    if (mUnk_22a8 != 0) {
         return;
     }
     v1 = 0;
-    v2 = &a0->mUnk_226c;
+    v2 = &mUnk_226c;
     do {
         v2->mUnk_00 &= ~1;
         v2++;
-        v3 = (Unkov002_020d8794 *) &a0->mUnk_00[v1];
+        v3 = (Unkov002_020d8794 *) &mUnk_00[v1];
         v3->mUnk_2268[0].mUnk_00 = 0;
         v1++;
         v3->mUnk_2268[0].mUnk_02 = 0;
     } while (v1 < 8);
-    a0->mUnk_22a8 = 1;
+    mUnk_22a8 = 1;
 }
 
 s32 CFieldContext::func_v21(s32 a1) {
@@ -2097,7 +2098,7 @@ s32 CFieldContext::func_v20() {
     return v1;
 }
 
-s32 func_ov002_020d8a9c(struct Unkov002_020d8a9cZ *a0, struct UnkS32x2 *a1, s32 a2, s32 a3, s32 a4) {
+s32 Unkov002_020d8a9cZ::func_ov002_020d8a9c(struct UnkS32x2 *a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -2106,8 +2107,8 @@ s32 func_ov002_020d8a9c(struct Unkov002_020d8a9cZ *a0, struct UnkS32x2 *a1, s32 
     s32 v6;
 
     v1 = a2;
-    v2 = a0->mUnk_124 - a1->mUnk_04;
-    v3 = func_02003228(a0->mUnk_120 - a1->mUnk_00);
+    v2 = mUnk_124 - a1->mUnk_04;
+    v3 = func_02003228(mUnk_120 - a1->mUnk_00);
     v4 = func_02003228(v2);
     if (v3 < a4 << 0xc && v4 < a4 << 0xc) {
         v5 = func_02003108(v3, v4);
@@ -2356,8 +2357,7 @@ s32 CFieldContext::func_ov002_020d94d0() {
                     c = func_ov002_020da130(0);
                     d = func_ov002_020da178() * 4;
                 }
-                mUnk_21e0.func_ov002_020f6258(&mUnk_1e34, a->mUnk_00 + 0x6b7, b,
-                                    12, c, d, 0, 0, 0, 0);
+                mUnk_21e0.func_ov002_020f6258(&mUnk_1e34, a->mUnk_00 + 0x6b7, b, 12, c, d, 0, 0, 0, 0);
                 mUnk_21c8 = 2;
             } else {
                 mUnk_21c8 = 3;
@@ -2406,8 +2406,8 @@ s32 CFieldContext::func_ov002_020d94d0() {
             if (mUnk_21cc < data_020bd32c.func_0205cbb4(mUnk_21d0)) {
                 mUnk_21d8 = func_ov002_020da32c();
                 Unk0205f25c *a = data_020bd37c.func_0205f25c(data_020bd32c.func_0205cc5c(mUnk_21cc, mUnk_21d0));
-                mUnk_21e0.func_ov002_020f6258(&mUnk_1e34, a->mUnk_00 + 0x6b7, 3,
-                                    12, func_ov002_020da130(mUnk_21d8), 0xac00, 0, 0, 0, 0);
+                mUnk_21e0.func_ov002_020f6258(&mUnk_1e34, a->mUnk_00 + 0x6b7, 3, 12, func_ov002_020da130(mUnk_21d8),
+                                              0xac00, 0, 0, 0, 0);
                 mUnk_21c8 = 4;
             } else if (mUnk_21d0 != 0) {
                 mUnk_21c8 = 7;
@@ -2456,13 +2456,12 @@ s32 CFieldContext::func_ov002_020d94d0() {
                 if (b->mUnk_15c[a] != 0x7fff) {
                     Unk0205f30c *c = data_020bd3cc.func_0205f30c(b->mUnk_15c[a]);
                     s32 d = func_ov002_020da150(mUnk_21cc);
-                    mUnk_21e0.func_ov002_020f6258(&mUnk_1e34, c->mUnk_00 + 0x82c,
-                                        3, 12, d, func_ov002_020da180(mUnk_21cc), 0, 0, 0, 0);
+                    mUnk_21e0.func_ov002_020f6258(&mUnk_1e34, c->mUnk_00 + 0x82c, 3, 12, d,
+                                                  func_ov002_020da180(mUnk_21cc), 0, 0, 0, 0);
                 } else {
                     s32 c = (u8) b->mUnk_00_0 == 0 ? 0x6ac : 0x6a1;
                     s32 d = func_ov002_020da150(mUnk_21cc);
-                    mUnk_21e0.func_ov002_020f6258(&mUnk_1e34, c, 3, 12, d,
-                                        func_ov002_020da180(a), 0, 0, 0, 0);
+                    mUnk_21e0.func_ov002_020f6258(&mUnk_1e34, c, 3, 12, d, func_ov002_020da180(a), 0, 0, 0, 0);
                 }
                 mUnk_21c8 = 6;
             } else {

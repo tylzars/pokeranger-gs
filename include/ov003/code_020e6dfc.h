@@ -27,12 +27,14 @@ struct Unkov003_020e7488C {
 void func_ov003_020e6f5c(struct Unkov003_020e6f5c_14 *a0, Unk02010668 *a1);
 
 struct Unkov003_020e78b8Z {
+    void func_ov003_020e78b8();
     /* 00 */ s32 pad_00[9];
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
 };
 
 struct Unkov003_020e78c8Z {
+    void func_ov003_020e78c8();
     /* 00 */ s32 pad_00[10];
     /* 28 */ struct UnkS32x3 *mUnk_28;
 };

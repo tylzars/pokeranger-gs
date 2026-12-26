@@ -8,6 +8,9 @@ struct Unk020a1e78;
 struct Unkov003_02114a88;
 
 struct Unkov003_02114a88 {
+    void func_ov003_02114a88();
+    void func_ov003_02114a94();
+    void func_ov003_02114ab0(s32 a1, CCaptureActorDataManage *a2);
     /* 000 */ struct Unk01ff8050B *mUnk_00;
     /* 004 */ u8 pad_04[0x124];
     /* 128 */ s32 mUnk_128;
@@ -55,7 +58,4 @@ struct Unkov003_02114a88 {
     /* ce0 */ s32 mUnk_ce0;
 };
 
-void func_ov003_02114a88(struct Unkov003_02114a88 *a0);
-void func_ov003_02114a94(struct Unkov003_02114a88 *a0);
 void func_ov003_02114aac(u8 *a0);
-void func_ov003_02114ab0(struct Unkov003_02114a88 *a0, s32 a1, CCaptureActorDataManage *a2);

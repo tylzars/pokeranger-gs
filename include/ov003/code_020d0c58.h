@@ -137,12 +137,16 @@ struct Unkov003_020d1670Z {
 };
 
 struct Unkov003_0211e14c {
+    void func_ov003_020d185c(s32 a1);
+    void func_ov003_020d188c();
     /* 00 */ void *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 };
 
 struct Unkov003_020d18d8 {
+    void func_ov003_020d18d8(s32 a1);
+    void func_ov003_020d19c8();
     /* 00 */ s32 mUnk_00[3];
     /* 0c */ s32 mUnk_0c[3];
 };
@@ -189,6 +193,7 @@ struct Unkov003_020e4d80Z {
 };
 
 struct Unkov003_020f24c0 {
+    s32 func_ov003_020f24c0(s32 a1);
     /* 000 */ u8 pad_00[0x1e4];
     /* 1e4 */ u16 mUnk_1e4;
     /* 1e6 */ u8 pad_1e6[0x4];
@@ -217,5 +222,3 @@ struct UnkS32x2 *func_ov003_020d17c8(s32 a0);
 s32 func_ov003_020d17f8(s32 a0);
 struct Unkov003_020d1110;
 s32 func_ov003_020d1824(s32 a0);
-void func_ov003_020d185c(struct Unkov003_0211e14c *a0, s32 a1);
-void func_ov003_020d188c(struct Unkov003_0211e14c *a0);

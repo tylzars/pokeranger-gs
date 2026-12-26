@@ -345,13 +345,13 @@ void *func_ov023_020d45bc(s32 a0, s32 a1) {
     return 0;
 }
 
-s32 func_ov023_020d45d8(struct Unkov023_020d45d8Y *a0, s32 a1) {
+s32 Unkov023_020d45d8Y::func_ov023_020d45d8(s32 a1) {
     struct Unkov023_020d45d8Z **v1;
     s32 v2;
     struct Unkov023_020d45d8Z *v3;
     s32 v4;
 
-    v1 = a0->mUnk_08;
+    v1 = mUnk_08;
     v2 = 0;
     if (v1) {
         v3 = v1[a1];

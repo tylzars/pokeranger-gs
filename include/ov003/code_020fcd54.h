@@ -31,6 +31,7 @@ public:
 };
 
 struct Unkov003_020fd454 {
+    void func_ov003_020fd454();
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x8];
     /* 0c */ struct CG2DCell *mUnk_0c;
@@ -55,5 +56,4 @@ void func_ov003_020fd260(struct Unkov003_020fd260 *a0, struct Unkov003_020f8eacT
 void func_ov003_020fd2c8(struct Unkov003_020fd260_2 *a0, s32 a1);
 s32 func_ov003_020fd2b4(s32 *a0);
 void func_ov003_020fd36c(struct Unkov003_020fd260_2 *a0);
-void func_ov003_020fd454(struct Unkov003_020fd454 *a0);
 void func_ov003_020fd494(struct Unkov003_020fd260 *a0, s32 a1);

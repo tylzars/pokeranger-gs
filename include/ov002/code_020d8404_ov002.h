@@ -85,6 +85,7 @@ public:
 };
 
 struct Unkov002_020d8a9cZ {
+    s32 func_ov002_020d8a9c(struct UnkS32x2 *a1, s32 a2, s32 a3, s32 a4);
     /* 000 */ s32 pad_00[72];
     /* 120 */ s32 mUnk_120;
     /* 124 */ s32 mUnk_124;
@@ -111,10 +112,7 @@ extern class CFieldPartyAbsorbState data_ov002_02129234;
 extern class CFieldToGameOverState data_ov002_02129244;
 
 void func_ov002_020d8794(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_ov002_020d87d4(Unkov002_020d87d4X *a0);
 void func_ov002_020d8830(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_ov002_020d8870(Unkov002_020d8870X *a0);
-s32 func_ov002_020d8a9c(struct Unkov002_020d8a9cZ *a0, struct UnkS32x2 *a1, s32 a2, s32 a3, s32 a4);
 void func_ov002_020d8b24(s32 a0, s32 a1, s32 a2);
 s32 func_ov002_020d8b50(s32 a0);
 s32 func_ov002_020d8b70(s32 a0);

@@ -11,4 +11,3 @@ class CSkyEnvEffect;
 
 struct Unkov003_0210f5f0;
 struct Unk0201071cF;
-void func_ov003_0210f5f0(struct Unkov003_0210f5f0 *a0, s32 a1, s32 a2, s32 a3, s32 a4, struct Unk0201071cF *a5, s32 a6);

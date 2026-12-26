@@ -20,8 +20,8 @@ void UnkStruct_020f6224::func_ov002_020f6248() {
     mUnk_0c.func_02002150();
 }
 
-s32 UnkStruct_020f6224::func_ov002_020f6258(CActorDataManage *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8,
-                        s32 a9, s32 a10) {
+s32 UnkStruct_020f6224::func_ov002_020f6258(CActorDataManage *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+                                            s32 a8, s32 a9, s32 a10) {
     if (mUnk_00 == 0) {
         data_020aa2d4->func_v0(&mUnk_0c, a2, 0, 1);
         mUnk_40 = a1;
@@ -86,9 +86,8 @@ s32 UnkStruct_020f6224::func_ov002_020f62f8() {
         case 1:
             v2 = mUnk_0c.mUnk_14 == 5;
             if (v2 != 0) {
-                mUnk_24 =
-                    (Unk02010668 *) mUnk_40->func_0200e688(&mUnk_0c, mUnk_04, mUnk_08 | 0x10, mUnk_28, mUnk_2c,
-                                               mUnk_30, mUnk_34, mUnk_38, mUnk_3c);
+                mUnk_24 = (Unk02010668 *) mUnk_40->func_0200e688(&mUnk_0c, mUnk_04, mUnk_08 | 0x10, mUnk_28, mUnk_2c,
+                                                                 mUnk_30, mUnk_34, mUnk_38, mUnk_3c);
                 mUnk_0c.func_02002150();
                 mUnk_00 = 2;
             }
@@ -657,7 +656,8 @@ void CFieldActor::func_ov002_020f7a40(s32 a1, s32 a2) {
         if (mUnk_7c0 == 0) {
             data_020b617c.func_0202208c(v5);
         } else {
-            v9 = func_ov002_020d8a9c((struct Unkov002_020d8a9cZ *) v1, (struct UnkS32x2 *) func_v11(), 0, 0x60, 0x15e);
+            v9 =
+                ((struct Unkov002_020d8a9cZ *) v1)->func_ov002_020d8a9c((struct UnkS32x2 *) func_v11(), 0, 0x60, 0x15e);
             if (v9 > 0) {
                 data_020b617c.func_0202209c(v5, v9);
             }
@@ -771,3 +771,22 @@ void CFieldActor::func_ov002_020f7fdc() {
     }
     mUnk_1d8.func_v0(1);
 }
+
+UnkStruct_020f80d0::UnkStruct_020f80d0() {
+    mUnk_00 = 0;
+}
+
+Unkov002_02129918::Unkov002_02129918() {
+    mUnk_00 = 0;
+}
+
+void Unkov002_020f80bc::func_ov002_020f80bc(struct Unkov002_020f80bcB *a1) {
+    if (a1) {
+        a1->mUnk_00 = mUnk_00;
+        mUnk_00 = a1;
+    }
+}
+
+Unkov002_02129918 data_ov002_02129918;
+UnkStruct_020f80d0 data_ov002_02129914;
+UnkStruct_020f80d0 data_ov002_0212991c;

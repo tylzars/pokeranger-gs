@@ -40,8 +40,8 @@ static inline CCapturePlayer *func_ov003_020d4fc0_inline() {
     return 0;
 }
 
-void func_ov003_020d4fc0(struct Unkov003_020d52bc *param_1) {
-    struct Unkov003_020d4fc0 *a0 = (struct Unkov003_020d4fc0 *) param_1;
+void Unkov003_020d52bc::func_ov003_020d4fc0() {
+    struct Unkov003_020d4fc0 *a0 = (struct Unkov003_020d4fc0 *) this;
     CCaptureContext *g = data_ov003_0211e224;
     CCapturePlayer *p = func_ov003_020d4fc0_inline();
 
@@ -119,7 +119,7 @@ void func_ov003_020d4fc0(struct Unkov003_020d52bc *param_1) {
     }
     for (s32 i = 0; i < 8; i++) {
         if (a0->mUnk_00[i] != 0) {
-            a0->mUnk_20 += func_ov003_020d52a8(a0, i);
+            a0->mUnk_20 += a0->func_ov003_020d52a8(i);
         }
     }
     if (a0->mUnk_20 >= 10) {
@@ -144,14 +144,14 @@ void func_ov003_020d4fc0(struct Unkov003_020d52bc *param_1) {
     }
 }
 
-s32 func_ov003_020d52a8(struct Unkov003_020d4fc0 *a0, s32 a1) {
-    return data_ov003_0211abac[a0->mUnk_00[a1]];
+s32 Unkov003_020d4fc0::func_ov003_020d52a8(s32 a1) {
+    return data_ov003_0211abac[mUnk_00[a1]];
 }
 
-s32 func_ov003_020d52bc(struct Unkov003_020d52bc *a0) {
+s32 Unkov003_020d52bc::func_ov003_020d52bc() {
     s32 v1;
 
-    v1 = a0->mUnk_24;
+    v1 = mUnk_24;
     switch (v1) {
         case 0:
             return 6;

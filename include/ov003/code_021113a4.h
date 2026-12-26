@@ -226,11 +226,6 @@ struct Unkov003_021118c8Z {
     /* 0 */ s32 mUnk_00[3];
 };
 
-void func_ov003_02111550(struct Unkov003_02111550 *a0, struct Vec3 *a1, s32 a2);
-void func_ov003_0211159c(struct Unkov003_0211159cZ *a0, s32 a1, s32 a2);
-void func_ov003_021119ec(struct Unkov003_0210a90c *a0, void *a1);
-void func_ov003_02111a40(struct Unkov003_0210a90c *a0);
-
 struct Unkov003_02100a38;
 struct Unkov003_0211c94c;
 

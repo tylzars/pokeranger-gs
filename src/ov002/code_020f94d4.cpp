@@ -409,29 +409,29 @@ s32 func_ov002_020fa070(s32 a0, s32 a1) {
             ((&((CFieldPokemon *) a0)->mUnk_1d8))->func_0204f508();
             break;
         case 3:
-            func_ov002_020fa0f4((struct Unkov002_020fa0f4Z *) a0, 1);
+            ((struct Unkov002_020fa0f4Z *) a0)->func_ov002_020fa0f4(1);
             break;
         case 2:
-            func_ov002_020fa0f4((struct Unkov002_020fa0f4Z *) a0, 3);
+            ((struct Unkov002_020fa0f4Z *) a0)->func_ov002_020fa0f4(3);
             break;
         case 1:
-            func_ov002_020fa0f4((struct Unkov002_020fa0f4Z *) a0, 2);
+            ((struct Unkov002_020fa0f4Z *) a0)->func_ov002_020fa0f4(2);
             break;
         case 4:
-            func_ov002_020fa0f4((struct Unkov002_020fa0f4Z *) a0, 2);
+            ((struct Unkov002_020fa0f4Z *) a0)->func_ov002_020fa0f4(2);
             break;
         case 5:
-            func_ov002_020fa0f4((struct Unkov002_020fa0f4Z *) a0, 0);
+            ((struct Unkov002_020fa0f4Z *) a0)->func_ov002_020fa0f4(0);
             break;
         case 6:
-            func_ov002_020fa0f4((struct Unkov002_020fa0f4Z *) a0, 0);
+            ((struct Unkov002_020fa0f4Z *) a0)->func_ov002_020fa0f4(0);
             break;
     }
     return 1;
 }
 
-void func_ov002_020fa0f4(struct Unkov002_020fa0f4Z *p0, s32 a1) {
-    CFieldPokemon *a0 = (CFieldPokemon *) p0;
+void Unkov002_020fa0f4Z::func_ov002_020fa0f4(s32 a1) {
+    CFieldPokemon *a0 = (CFieldPokemon *) this;
     if (a1 == a0->mUnk_1d8.mUnk_3b4) {
         return;
     }

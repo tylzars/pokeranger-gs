@@ -52,11 +52,9 @@ void UnkStruct_ov027_020e3984::func_ov027_020e42c0(s32 a1) {
     if (a1 == 0) {
         return;
     }
-    mUnk_04
-        ->func_02016750(0, mUnk_10,
-                        mUnk_08
-                            ->func_0200918c(data_ov027_020ea35c[a1 << 1], data_ov027_020ea35c[(a1 << 1) + 1]),
-                        0, 0, 1, 0, 0);
+    mUnk_04->func_02016750(0, mUnk_10,
+                           mUnk_08->func_0200918c(data_ov027_020ea35c[a1 << 1], data_ov027_020ea35c[(a1 << 1) + 1]), 0,
+                           0, 1, 0, 0);
 }
 
 void UnkStruct_ov027_020e3984::func_ov027_020e4350(s32 a1) {
@@ -170,7 +168,7 @@ void Unkov027_020dfe50::func_ov027_020e44a8(u32 a1) {
     v5.func_ov027_020e5234();
 }
 
-void func_ov027_020e4984(Unkov027_020e4984 *a0, s32 a1, struct Unkov027_020e3a00E a2) {
+void Unkov027_020e4984::func_ov027_020e4984(s32 a1, struct Unkov027_020e3a00E a2) {
     u32 v1;
     u8 *v2;
     s32 v3;
@@ -180,26 +178,26 @@ void func_ov027_020e4984(Unkov027_020e4984 *a0, s32 a1, struct Unkov027_020e3a00
     if (a1 == 0) {
         return;
     }
-    a0->mUnk_04 = a0->mUnk_04 - a1;
-    v1 = a0->mUnk_00 + a1;
-    a0->mUnk_00 = v1;
+    mUnk_04 = mUnk_04 - a1;
+    v1 = mUnk_00 + a1;
+    mUnk_00 = v1;
     if (v1 >= 0x66) {
         v2 = &b0;
         do {
-            operator delete(a0->mUnk_08[a0->mUnk_0c]);
+            operator delete(mUnk_08[mUnk_0c]);
             *v2 = 0;
-            v3 = a0->mUnk_0c + 1;
-            a0->mUnk_0c = v3;
-            if (v3 == a0->mUnk_14) {
-                a0->mUnk_0c = 0;
+            v3 = mUnk_0c + 1;
+            mUnk_0c = v3;
+            if (v3 == mUnk_14) {
+                mUnk_0c = 0;
             }
-            a0->mUnk_10 = a0->mUnk_10 - 1;
-            v4 = a0->mUnk_00 - 0x33;
-            a0->mUnk_00 = v4;
+            mUnk_10 = mUnk_10 - 1;
+            v4 = mUnk_00 - 0x33;
+            mUnk_00 = v4;
         } while (v4 >= 0x66);
     }
-    if (a0->mUnk_04 == 0) {
-        a0->mUnk_00 = 0x19;
+    if (mUnk_04 == 0) {
+        mUnk_00 = 0x19;
     }
 }
 

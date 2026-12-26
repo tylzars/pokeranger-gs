@@ -281,7 +281,7 @@ s32 func_ov028_020d38f4(UnkS32x5 *a0) {
     v2 = a0->mUnk_08;
     v3 = (Unkov028_020d3228 *) func_ov028_020d3228(a0->mUnk_00);
     if (v3) {
-        func_ov028_020d4dec(v3, v1, v2);
+        v3->func_ov028_020d4dec(v1, v2);
     }
     return 0;
 }
@@ -379,7 +379,7 @@ s32 func_ov028_020d3a38(UnkS32x2 *a0) {
 }
 
 void func_ov028_020d3a64(void) {
-    func_ov028_020d4268((Unkov028_020d4268Y *) data_ov028_020dd700->mUnk_1d8);
+    ((Unkov028_020d4268Y *) data_ov028_020dd700->mUnk_1d8)->func_ov028_020d4268();
 }
 
 s32 func_ov028_020d3a80(UnkS32x5 *a0) {
@@ -408,7 +408,7 @@ s32 func_ov028_020d3b04(s32 *a0) {
     CSkyCapturePokemon *v2;
 
     v1 = a0[2];
-    v2 = (CSkyCapturePokemon *) func_ov028_020d44ec(data_ov028_020dd700->mUnk_1d8, a0[0], a0[1]);
+    v2 = (CSkyCapturePokemon *) data_ov028_020dd700->mUnk_1d8->func_ov028_020d44ec(a0[0], a0[1]);
     if (v2 != 0) {
         v2->mUnk_130 = v1;
     }
@@ -655,8 +655,8 @@ void *CDemoObjectManage::func_ov028_020d41a8(s32 a1, s32 a2, s32 a3, s32 a4) {
     return v1;
 }
 
-s32 func_ov028_020d4268(Unkov028_020d4268Y *p0) {
-    CDemoObjectManage *a0 = (CDemoObjectManage *) p0;
+s32 Unkov028_020d4268Y::func_ov028_020d4268() {
+    CDemoObjectManage *a0 = (CDemoObjectManage *) this;
     u32 v2;
 
     v2 = 0;
@@ -711,12 +711,12 @@ void CDemoObjectManage::func_ov028_020d4300(s32 a1, s32 a2, s32 a3, s32 a4) {
     }
 }
 
-CDemoObject *func_ov028_020d44ec(class CDemoObjectManage *a0, s32 a1, s32 a2) {
+CDemoObject *CDemoObjectManage::func_ov028_020d44ec(s32 a1, s32 a2) {
     CDemoObject *v1;
     Unkov028_020d59a0Z *v2;
     s32 v3;
 
-    v1 = (CDemoObject *) a0->func_02012dd0(a1);
+    v1 = (CDemoObject *) func_02012dd0(a1);
     if (v1) {
         v2 = data_ov028_020dd700->mUnk_1b4.func_ov028_020d57d8(a2);
         v1->func_ov028_020d4788();

@@ -49,6 +49,7 @@ public:
 };
 
 struct Unkov002_0210b774 {
+    void func_ov002_0210b774(s32 a1);
     /* 000 */ u8 pad_00[0x7f4];
     /* 7f4 */ s32 mUnk_7f4;
     /* 7f8 */ u8 pad_7f8[0xac];
@@ -56,7 +57,6 @@ struct Unkov002_0210b774 {
 };
 
 void func_ov002_0210b420(struct Unkov002_0210b420 *a0);
-void func_ov002_0210b774(struct Unkov002_0210b774 *a0, s32 a1);
 
 struct Unkov002_0210b5bc {
     /* 000 */ void *mUnk_00;

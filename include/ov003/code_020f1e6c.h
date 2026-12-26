@@ -53,5 +53,3 @@ struct Unkov003_020f2690Y {
     /* 21b */ u8 pad_21b[0x505];
     /* 720 */ UnkStruct_020edb9cB mUnk_720;
 };
-
-s32 func_ov003_020f24c0(struct Unkov003_020f24c0 *a0, s32 a1);

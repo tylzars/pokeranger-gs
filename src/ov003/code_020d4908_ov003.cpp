@@ -26,8 +26,8 @@
 #include "ov003/code_02105c30.h"
 #include "registers.h"
 
-void func_ov003_020d4908(struct Unk0205b1f8 *a0, s32 a1) {
-    struct UnkStruct_020d4908 *p = (struct UnkStruct_020d4908 *) a0;
+void Unk0205b1f8::func_ov003_020d4908(s32 a1) {
+    struct UnkStruct_020d4908 *p = (struct UnkStruct_020d4908 *) this;
 
     for (s32 i = 0; i < 3; i++) {
         p->mUnk_00[i].func_0205b08c(a1);
@@ -98,16 +98,16 @@ void func_ov003_020d4908(struct Unk0205b1f8 *a0, s32 a1) {
     }
 }
 
-void func_ov003_020d4cd4(struct Unk0205b1f8 *a0) {
+void Unk0205b1f8::func_ov003_020d4cd4() {
 
-    if (a0->mUnk_00 <= 1) {
+    if (mUnk_00 <= 1) {
         return;
     }
     for (s32 v2 = 0; v2 < 3; v2++) {
-        ((UnkStruct_0205aec4 *) (((s32) a0 + v2 * 0x5d4)))->func_0205b16c();
+        ((UnkStruct_0205aec4 *) (((s32) this + v2 * 0x5d4)))->func_0205b16c();
     }
-    a0->mUnk_1000.mUnk_17c.func_v3();
-    a0->mUnk_1000.mUnk_350.func_v3();
+    mUnk_1000.mUnk_17c.func_v3();
+    mUnk_1000.mUnk_350.func_v3();
 }
 
 struct Unkov003_020d4d38B_2 {
@@ -162,14 +162,14 @@ struct Unkov003_020d4d38B_2 *func_ov003_020d4d38(struct Unkov003_020d4d38 *a0, s
     return v2;
 }
 
-void func_ov003_020d4e48(struct Unk0205b1f8 *a0, s32 a1) {
-    a0->mUnk_152c = a1;
-    a0->mUnk_1000.mUnk_528 = 1;
+void Unk0205b1f8::func_ov003_020d4e48(s32 a1) {
+    mUnk_152c = a1;
+    mUnk_1000.mUnk_528 = 1;
 }
 
-void func_ov003_020d4e5c(struct Unk0205b1f8 *a0) {
-    a0->mUnk_152c = 0;
-    func_ov003_020d4d38((struct Unkov003_020d4d38 *) a0, 1, 0);
+void Unk0205b1f8::func_ov003_020d4e5c() {
+    mUnk_152c = 0;
+    func_ov003_020d4d38((struct Unkov003_020d4d38 *) this, 1, 0);
 }
 
 void CCaptureParticle::func_v4() {

@@ -14,6 +14,8 @@ struct Unkov003_02122cd8;
 struct Unkov003_02126568;
 
 struct Unkov003_02115828Y {
+    void func_ov003_02115754(s32 a1, s32 a2);
+    void func_ov003_02115828(u32 a1, s32 a2, s32 a3, s32 a4);
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;

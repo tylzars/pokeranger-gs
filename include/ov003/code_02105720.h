@@ -27,6 +27,7 @@ public:
 };
 
 struct Unkov003_02105838 {
+    s32 func_ov003_02105838();
     /* 000 */ u8 mUnk_00[0x14];
     /* 014 */ s32 mUnk_14;
     /* 018 */ u8 pad_18[0x18];
@@ -35,9 +36,7 @@ struct Unkov003_02105838 {
     /* 254 */ s32 mUnk_254;
 };
 
-
 void func_ov003_02105720(u8 *a0);
 void func_ov003_0210576c(u8 *a0, s8 *a1);
 void func_ov003_0210579c(s32 a0, s8 *a1);
 void func_ov003_021057f0(s32 a0, s8 *a1);
-s32 func_ov003_02105838(struct Unkov003_02105838 *a0);

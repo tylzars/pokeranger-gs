@@ -124,7 +124,7 @@ void CFieldNormalState::func_v4(CFieldContext *a1) {
         return;
     }
     if (v2->mUnk_04_0 && v2->mUnk_85c != 0x6b && v2->mUnk_804 != 0) {
-        func_ov002_020ea140((struct Unkov002_020ea140 *) v2->mUnk_804);
+        ((struct Unkov002_020ea140 *) v2->mUnk_804)->func_ov002_020ea140();
     }
 }
 

@@ -42,6 +42,7 @@ public:
 };
 
 struct Unkov028_020d3228 {
+    void func_ov028_020d4dec(s32 a1, s32 a2);
     /* 000 */ struct Unk01ff8050B *mUnk_00;
     /* 004 */ u8 pad_04[0x10];
     /* 014 */ s32 mUnk_14;
@@ -101,8 +102,6 @@ struct Unkov028_020d3228 {
 s32 func_ov028_020d28c0(s32 a0, s32 a1);
 
 void func_ov028_020d2d58(s32 *a0);
-void func_ov028_020d2e74(struct Unkov028_020d2e74 *a0, s32 a1, struct Vec3 *a2);
-void func_ov028_020d2f10(struct Unkov028_020d2e74 *a0, s32 a1);
 void func_ov028_020d31b0(s32 a0);
 void *func_ov028_020d3228(s32 a0);
 s32 func_ov028_020d3280(struct UnkS32x5 *a0);

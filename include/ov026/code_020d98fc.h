@@ -36,6 +36,7 @@ struct Unkov026_020d9c9cY {
 };
 
 struct Unkov026_020da128Z {
+    void func_ov026_020da128();
     /* 0000 */ s32 pad_00[2290];
     /* 23c8 */ s32 mUnk_23c8;
     /* 23cc */ s32 pad_23cc[48];
@@ -56,5 +57,4 @@ public:
 };
 
 s32 func_ov026_020d9bbc(void *a0);
-void func_ov026_020da128(struct Unkov026_020da128Z *a0);
 void func_ov026_020da338(s32 a0, s32 a1);

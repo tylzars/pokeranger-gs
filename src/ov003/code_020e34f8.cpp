@@ -52,7 +52,7 @@ s32 CCapturePlayer::func_ov003_020e34f8() {
     v5->mUnk_02 = (v6 & 0xff) | (mUnk_1c << 3);
     v5->mUnk_01 = v5->mUnk_01 & ~0x20;
     v7 = (s32) mUnk_33ac;
-    if (v7 != 0 && func_ov003_020ec94c((Unkov003_020ec94c *) v7) == 2) {
+    if (v7 != 0 && ((Unkov003_020ec94c *) v7)->func_ov003_020ec94c() == 2) {
         v5->mUnk_01 = v5->mUnk_01 | 0x20;
     }
     v8 = mUnk_1a;
@@ -73,7 +73,7 @@ struct Unkov003_020e3610Z {
     /* 06 */ u8 pad_06[0x2];
 };
 
-void func_ov003_020e3610(CCapturePlayer *a0, Unkov003_020d11d4C *a1) {
+void CCapturePlayer::func_ov003_020e3610(Unkov003_020d11d4C *a1) {
     s32 v1;
     s32 v2;
     struct Unkov003_020eb7c4 *v3;
@@ -96,69 +96,69 @@ void func_ov003_020e3610(CCapturePlayer *a0, Unkov003_020d11d4C *a1) {
 
     if (a1->mUnk_00 != 0) {
         v1 = a1->mUnk_02 & 7;
-        if (a0->mUnk_1b != v1) {
-            a0->mUnk_1b = v1;
-            (a0)->func_ov003_020e3874(a1->mUnk_00, (union Unkov003_020e3874 *) a1->mUnk_04);
+        if (mUnk_1b != v1) {
+            mUnk_1b = v1;
+            (this)->func_ov003_020e3874(a1->mUnk_00, (union Unkov003_020e3874 *) a1->mUnk_04);
         }
     }
-    if (!a0->mUnk_44c8->func_ov003_020d40cc()) {
+    if (!mUnk_44c8->func_ov003_020d40cc()) {
         v2 = a1->mUnk_03 & 3;
         if (v2 == 0) {
-            a0->mUnk_1d = 0;
+            mUnk_1d = 0;
         }
-        if (v2 != a0->mUnk_1d) {
-            v3 = a0->mUnk_33ac;
+        if (v2 != mUnk_1d) {
+            v3 = mUnk_33ac;
             v4 = &sp0;
             v5 = v3->mUnk_ed5;
             v6 = v5 <= 0 ? 0 : v3->mUnk_ec8;
             sp0.mUnk_00 = v6->mUnk_02;
-            v7 = a0->mUnk_33ac;
+            v7 = mUnk_33ac;
             v8 = v7->mUnk_ed5;
             v9 = v8 <= 0 ? 0 : v7->mUnk_ec8;
             sp0.mUnk_02 = v9->mUnk_04;
             v10 = (a1->mUnk_03 & 4) != 0;
             sp0.mUnk_04 = v10;
             sp0.mUnk_05 = 1;
-            (a0)->func_ov003_020e3874(0x8d, (union Unkov003_020e3874 *) v4);
-            a0->mUnk_1d = v2;
+            (this)->func_ov003_020e3874(0x8d, (union Unkov003_020e3874 *) v4);
+            mUnk_1d = v2;
         }
     }
-    if (a0->mUnk_159 != 1) {
-        a0->mUnk_23d = a0->mUnk_23c;
-        a0->mUnk_23c = a1->mUnk_01 & 7;
-        v11 = a0->mUnk_23d;
+    if (mUnk_159 != 1) {
+        mUnk_23d = mUnk_23c;
+        mUnk_23c = a1->mUnk_01 & 7;
+        v11 = mUnk_23d;
         if (v11 == 1) {
-            v12 = a0->mUnk_23c;
+            v12 = mUnk_23c;
             if (v12 == 2) {
-                v13 = a0->mUnk_160;
+                v13 = mUnk_160;
                 if (!v13) {
-                    a0->mUnk_170.mUnk_48 = 1;
-                    a0->mUnk_170.mUnk_4a = 0;
-                    (a0)->func_ov003_020e2e08(0x218);
-                    (a0)->func_ov003_020df904(1);
-                    v14 = &a0->mUnk_3764;
+                    mUnk_170.mUnk_48 = 1;
+                    mUnk_170.mUnk_4a = 0;
+                    (this)->func_ov003_020e2e08(0x218);
+                    (this)->func_ov003_020df904(1);
+                    v14 = &mUnk_3764;
                     v14->func_v5(0x10, 1);
                 }
             }
         }
-        if ((u32) ((a0->mUnk_23d + 0xff) & 0xff) <= 1 && a0->mUnk_23c == 3) {
-            (a0)->func_ov003_020e23f4((s32) a1->mUnk_01 >> 3 & 3);
+        if ((u32) ((mUnk_23d + 0xff) & 0xff) <= 1 && mUnk_23c == 3) {
+            (this)->func_ov003_020e23f4((s32) a1->mUnk_01 >> 3 & 3);
         }
-        if (a0->mUnk_23d == 3 && a0->mUnk_23c != 3) {
-            func_ov003_020e23b8(a0);
+        if (mUnk_23d == 3 && mUnk_23c != 3) {
+            func_ov003_020e23b8();
         }
-        if (a0->mUnk_23d != 0 && a0->mUnk_1c != ((a1->mUnk_02 >> 3) & 7)) {
-            func_ov003_020dfa94(a0);
+        if (mUnk_23d != 0 && mUnk_1c != ((a1->mUnk_02 >> 3) & 7)) {
+            func_ov003_020dfa94(this);
         }
         if ((a1->mUnk_01 & 0x20) != 0) {
-            func_ov003_020ec814(a0->mUnk_33ac);
+            mUnk_33ac->func_ov003_020ec814();
         }
     }
-    if (a0->mUnk_44c8->func_ov003_020d40cc()) {
+    if (mUnk_44c8->func_ov003_020d40cc()) {
         return;
     }
     v15 = (Unkov003_020eb7c4 *) (a1->mUnk_01);
-    if (!(((s32) v15 & 0x80) != 0) || !((v15 = a0->mUnk_33ac))) {
+    if (!(((s32) v15 & 0x80) != 0) || !((v15 = mUnk_33ac))) {
         return;
     }
     v16 = v15->mUnk_ed5;

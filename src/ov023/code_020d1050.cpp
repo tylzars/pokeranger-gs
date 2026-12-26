@@ -58,47 +58,47 @@ CWaterColorFilter::CWaterColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
     mUnk_04 = 0x7fffffff;
 }
 
-void func_ov023_020d1108(Unkov023_020d1108 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    a0->mUnk_24 = 0;
-    a0->mUnk_20 = a3;
-    a0->mUnk_18 = a1 << 0xc;
-    a0->mUnk_1c = a2 << 0xc;
-    a0->mUnk_04 = a4;
-    a0->mUnk_0c = (a0->mUnk_0c | 1) & ~2;
+void Unkov023_020d1108::func_ov023_020d1108(s32 a1, s32 a2, s32 a3, s32 a4) {
+    mUnk_24 = 0;
+    mUnk_20 = a3;
+    mUnk_18 = a1 << 0xc;
+    mUnk_1c = a2 << 0xc;
+    mUnk_04 = a4;
+    mUnk_0c = (mUnk_0c | 1) & ~2;
 }
 
-void func_ov023_020d1140(Unkov023_020d1140 *a0, s32 a1) {
+void Unkov023_020d1140::func_ov023_020d1140(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
 
-    if ((a0->mUnk_0c & 1) == 0) {
+    if ((mUnk_0c & 1) == 0) {
         return;
     }
-    v1 = a0->mUnk_20;
+    v1 = mUnk_20;
     if (v1 != 0) {
-        v2 = a0->mUnk_18;
-        a0->mUnk_14 = v2 + a0->mUnk_24 * (a0->mUnk_1c - v2) / v1;
+        v2 = mUnk_18;
+        mUnk_14 = v2 + mUnk_24 * (mUnk_1c - v2) / v1;
     }
-    v3 = a0->mUnk_24 + a1;
-    a0->mUnk_24 = v3;
-    if (v3 < a0->mUnk_20) {
+    v3 = mUnk_24 + a1;
+    mUnk_24 = v3;
+    if (v3 < mUnk_20) {
         return;
     }
-    a0->mUnk_24 = 0;
-    a0->mUnk_20 = 0;
-    a0->mUnk_14 = a0->mUnk_1c;
-    a0->mUnk_0c = a0->mUnk_0c | 2;
-    if (a0->mUnk_14 <= 0) {
-        a0->mUnk_0c = a0->mUnk_0c & ~1;
+    mUnk_24 = 0;
+    mUnk_20 = 0;
+    mUnk_14 = mUnk_1c;
+    mUnk_0c = mUnk_0c | 2;
+    if (mUnk_14 <= 0) {
+        mUnk_0c = mUnk_0c & ~1;
     }
 }
 
-void func_ov023_020d11d4(Unkov023_020d11d4 *a0) {
-    if ((a0->mUnk_0c & 1) == 0) {
+void Unkov023_020d11d4::func_ov023_020d11d4() {
+    if ((mUnk_0c & 1) == 0) {
         return;
     }
-    data_020ab4a0.func_0200ce9c((CDrawable *) a0);
+    data_020ab4a0.func_0200ce9c((CDrawable *) this);
 }
 
 s32 CWaterColorFilter::func_v2(s32 a1, UnkS32x2 *a2) {
@@ -173,7 +173,7 @@ s32 func_ov023_020d1390(UnkS32x3 *a0) {
     v3 = a0->mUnk_08;
     v4 = &data_ov023_020d9470.mUnk_96c;
     if (v4) {
-        func_ov023_020d1108((Unkov023_020d1108 *) v4, v1, v2, v3, 0x10000);
+        ((Unkov023_020d1108 *) v4)->func_ov023_020d1108(v1, v2, v3, 0x10000);
     }
     return 0;
 }
@@ -209,7 +209,7 @@ s32 func_ov023_020d1438(s32 *a0) {
 }
 
 s32 func_ov023_020d1454(s32 *a0) {
-    func_ov023_020d0fbc((Unkov023_020d0fbc *) ((s32) &data_ov023_020d9470), a0[0] << 0xc, a0[1] << 0xc, a0[2]);
+    ((Unkov023_020d0fbc *) ((s32) &data_ov023_020d9470))->func_ov023_020d0fbc(a0[0] << 0xc, a0[1] << 0xc, a0[2]);
     return 0;
 }
 

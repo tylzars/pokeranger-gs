@@ -27,8 +27,6 @@ struct Unkov003_020f0b38F {
     /* 4 */ u8 pad_04[0x2c];
 };
 
-void func_ov003_020f147c(struct Unkov003_020f147c *a0, s32 a1);
 void func_ov003_020f14dc(s32 a0, CCaptureActorDataManage *a1);
-void func_ov003_020f1d14(struct Unkov003_020f0fa4Z *a0);
 
 struct Unkov003_020feb94B;

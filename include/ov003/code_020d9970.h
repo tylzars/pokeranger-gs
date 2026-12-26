@@ -149,6 +149,7 @@ struct Unkov003_020da348 {
 };
 
 struct Unkov003_020da39c {
+    void func_ov003_020da39c();
     /* 0000 */ u8 mUnk_00;
     /* 0001 */ u8 pad_01[0x17fb];
     /* 17fc */ s32 mUnk_17fc;
@@ -170,7 +171,6 @@ struct Unkov003_020db71cB {
 
 extern struct Unkov003_020dcb38 data_ov003_0211e538;
 
-void func_ov003_020da39c(struct Unkov003_020da39c *a0);
 void func_ov003_020da414(u8 *a0);
 void func_ov003_020da43c(struct Unkov003_020da43c *a0);
 

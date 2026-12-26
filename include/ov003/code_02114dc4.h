@@ -24,8 +24,6 @@ struct Unkov003_02115698 {
 void func_ov003_021156d8(s32 a0);
 void func_ov003_021156e8(struct Unkov003_021156e8 *a0);
 void func_ov003_02115748(void *a0, s32 a1);
-void func_ov003_02115754(struct Unkov003_02115828Y *a0, s32 a1, s32 a2);
 void func_ov003_021157ac(struct UnkS32x4 *a0);
-void func_ov003_02115828(struct Unkov003_02115828Y *a0, u32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov003_02115914(void);
 void func_ov003_02115958(void);

@@ -639,18 +639,18 @@ void CFieldWildPokemon::func_ov002_020ff234(s32 a1) {
     func_ov002_020fb4dc(v1->func_ov002_020ffd3c(v2));
 }
 
-void func_ov002_020ff26c(struct Unkov002_020ff26c *a0, s32 a1, s32 a2) {
+void Unkov002_020ff26c::func_ov002_020ff26c(s32 a1, s32 a2) {
     switch (a1) {
         default:
             if (a1 == 2) {
-                a0->mUnk_a98 = a2;
+                mUnk_a98 = a2;
             }
             break;
         case 0:
-            a0->mUnk_a90 = a2;
+            mUnk_a90 = a2;
             break;
         case 1:
-            a0->mUnk_a94 = a2;
+            mUnk_a94 = a2;
             break;
     }
 }

@@ -60,6 +60,7 @@ public:
 };
 
 struct Unkov030_020d05e0 {
+    s32 func_ov030_020d08a8(s32 a1);
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -213,6 +214,8 @@ struct Unkov030_020d1f18Z {
 };
 
 struct Unkov030_020d4fa0Z {
+    void func_ov030_020d4fa0();
+    void func_ov030_020d51a8();
     /* 000 */ s32 pad_00[1];
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 pad_08[771];
@@ -224,6 +227,7 @@ struct Unkov030_020d5294Z {
 };
 
 struct Unkov030_020d5294Y {
+    void func_ov030_020d5294(s32 a1, s32 a2, s32 a3);
     /* 000 */ s32 pad_00[783];
     /* c3c */ s32 mUnk_c3c;
     /* c40 */ void *mUnk_c40;

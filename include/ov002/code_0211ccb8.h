@@ -42,6 +42,7 @@ struct Unkov002_020d87d4Y {
 };
 
 struct Unkov002_020d87d4X {
+    void func_ov002_020d87d4();
     /* 0000 */ struct Unkov002_020d87d4Z mUnk_00[1093];
     /* 2228 */ struct Unkov002_020d87d4Y mUnk_2228;
     /* 2230 */ s32 pad_2230[13];
@@ -58,6 +59,7 @@ struct Unkov002_020d8870Y {
 };
 
 struct Unkov002_020d8870X {
+    void func_ov002_020d8870();
     /* 0000 */ struct Unkov002_020d8870Z mUnk_00[1101];
     /* 2268 */ s32 pad_2268[1];
     /* 226c */ struct Unkov002_020d8870Y mUnk_226c;
@@ -122,7 +124,6 @@ s32 func_ov002_0211d89c(struct UnkS32x2 *a0);
 s32 func_ov002_0211d8b8(struct UnkS32x2 *a0);
 void func_ov002_0211d8d4(void);
 s32 func_ov002_0211d95c(void);
-
 
 /* script system calls */
 s32 func_ov002_0211cd88(struct UnkS32x2 *a0);

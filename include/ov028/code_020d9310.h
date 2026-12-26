@@ -102,6 +102,7 @@ public:
 };
 
 struct Unkov028_020d795c {
+    s32 func_ov028_020d795c();
     /* 000 */ u8 pad_00[0x14];
     /* 014 */ s32 mUnk_14;
     /* 018 */ u8 pad_18[0x18];

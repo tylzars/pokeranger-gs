@@ -188,6 +188,8 @@ public:
 
 struct Unkov028_020d2e74 {
     void func_ov028_020d2fd4();
+    void func_ov028_020d2e74(s32 a1, struct Vec3 *a2);
+    void func_ov028_020d2f10(s32 a1);
 
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mUnk_04;

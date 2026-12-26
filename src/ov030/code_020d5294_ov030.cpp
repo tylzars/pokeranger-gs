@@ -27,7 +27,7 @@
 #include "ov030/code_020d00c0_ov030.h"
 #include "ov030/code_020d0b7c_ov030.h"
 
-void func_ov030_020d5294(struct Unkov030_020d5294Y *a0, s32 a1, s32 a2, s32 a3) {
+void Unkov030_020d5294Y::func_ov030_020d5294(s32 a1, s32 a2, s32 a3) {
     s32 v1;
     struct Unkov003_020d6144W *v2;
     s32 v3;
@@ -37,19 +37,19 @@ void func_ov030_020d5294(struct Unkov030_020d5294Y *a0, s32 a1, s32 a2, s32 a3) 
         v1 = data_020bd32c.func_0205e3b0();
     }
     v2 = (struct Unkov003_020d6144W *) data_020bd37c.func_0205f25c(v1);
-    a0->mUnk_c3c = a3;
+    mUnk_c3c = a3;
     v3 = (v2->mUnk_3c << 2) + 0xe79;
-    func_0200b0dc(a0->mUnk_d28, v3);
-    func_0200b0dc(a0->mUnk_d0c, v3 + 1);
-    func_0200b0dc(&a0->mUnk_cd4, v3 + 2);
-    func_0200b0dc(a0->mUnk_cf0, v3 + 3);
+    func_0200b0dc(mUnk_d28, v3);
+    func_0200b0dc(mUnk_d0c, v3 + 1);
+    func_0200b0dc(&mUnk_cd4, v3 + 2);
+    func_0200b0dc(mUnk_cf0, v3 + 3);
     DC_StoreAll();
-    ((struct UnkStruct_0200ab40 *) (&a0->mUnk_cd4))->func_0200ac1c(0, 0, a1, 0);
-    func_0200abe0(&a0->mUnk_cd4);
-    a0->mUnk_cbc = a0->mUnk_cc8 = a2;
-    a0->mUnk_c40 = &a0->mUnk_cd4;
-    ((struct CG2DCell *) (&a0->mUnk_c40))->func_0200b874(0);
-    a0->mUnk_cc0 = 3;
+    ((struct UnkStruct_0200ab40 *) (&mUnk_cd4))->func_0200ac1c(0, 0, a1, 0);
+    func_0200abe0(&mUnk_cd4);
+    mUnk_cbc = mUnk_cc8 = a2;
+    mUnk_c40 = &mUnk_cd4;
+    ((struct CG2DCell *) (&mUnk_c40))->func_0200b874(0);
+    mUnk_cc0 = 3;
 }
 
 void CSignMemoWindow::func_ov030_020d5384() {
@@ -67,7 +67,7 @@ void CSignListScene::func_v15() {
     data_020b617c.func_02021c8c();
     data_020b617c.func_02021d6c(0x1fc);
     data_020b617c.func_02021d6c(0x1fb);
-    func_ov030_020d05e0((struct Unkov030_020d05e0Z *) mUnk_14);
+    ((struct Unkov030_020d05e0Z *) mUnk_14)->func_ov030_020d05e0();
     mUnk_14->mUnk_64 = mUnk_04;
     mUnk_10->func_v0((struct Unkov030_020d05e0 *) mUnk_14);
     mUnk_14->mUnk_54 = 0;

@@ -260,7 +260,7 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             s32 v7 = a0->mUnk_18;
             s32 v8 = a0->mUnk_1c;
             if (v1->mUnk_2c38 != 0) {
-                func_ov003_020f7efc(v1->mUnk_2c38, v3, v4, 1);
+                v1->mUnk_2c38->func_ov003_020f7efc(v3, v4, 1);
                 v1->mUnk_2c38->mUnk_0c[v3] = v5;
                 UnkStruct_020edb9cD *v12 = &v1->mUnk_250[v3];
                 v12->mUnk_04 = (u8) v6;

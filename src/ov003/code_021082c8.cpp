@@ -181,8 +181,7 @@ s32 CSkyMenuState::func_ov003_02108580() {
     d = &data_020aa770;
     a = mUnk_10;
     for (s32 i = 0; i < mUnk_0c; i++) {
-        mUnk_b0.func_v3(0, 0, i * 16 + 1, 1,
-                        d->func_0200918c(0x100010a, a[i].mUnk_04), 0);
+        mUnk_b0.func_v3(0, 0, i * 16 + 1, 1, d->func_0200918c(0x100010a, a[i].mUnk_04), 0);
     }
     b = 0x2000;
     c = 0x100;
@@ -264,7 +263,7 @@ void CSkyMenuState::Proc(class CSkyContext *a1, s32 a2) {
             p1->mUnk_e44 = 1;
             break;
         case 4:
-            if (func_ov003_02105838(&p1->mUnk_1fd0) == 2) {
+            if (p1->mUnk_1fd0.func_ov003_02105838() == 2) {
                 p1->mUnk_e44 = 6;
             }
             break;
@@ -562,3 +561,5 @@ void CSkyMenuState::func_ov003_0210945c() {
     }
     DC_FlushRange((const void *) screen, func_0200d540((Unk0200d540 *) &mUnk_300.mUnk_20));
 }
+
+CSkyMenuState::~CSkyMenuState() {}

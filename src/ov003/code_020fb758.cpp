@@ -74,8 +74,7 @@ void CCaptureAddBrowserState::Init(CCaptureContext *p1) {
     mUnk_0c = (Unkov003_020fb8a8C *) &a1->mUnk_8c;
     data_020bd32c.func_0205c4b0(0, mUnk_0c->mUnk_00[0]);
     data_020bd32c.func_0205c4b0(1, -0x100);
-    (((&data_020bd32c)))
-        ->func_0205c4b0(2, (s16) (u16) func_ov003_020d52bc(&a1->mUnk_60));
+    (((&data_020bd32c)))->func_0205c4b0(2, (s16) (u16) a1->mUnk_60.func_ov003_020d52bc());
     a1->mUnk_08->func_ov003_020d5c00(4);
     func_0200b0dc(&mUnk_1c.mUnk_38, 0xa55);
     func_0200b0dc(&mUnk_1c.mUnk_54, 0xa56);
@@ -139,7 +138,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
                 func_02006de4(mUnk_11c, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
                 mUnk_11c->func_v3(0, 0x40, 0, 9, data_020aa770.func_0200918c(0x10000e9, 0x23), 1);
                 func_ov003_020fb8a8_inline(3);
-                func_ov003_020d41c8((Unkov003_020d41c8Z *) a1, 2);
+                ((Unkov003_020d41c8Z *) a1)->func_ov003_020d41c8(2);
             }
             break;
         case 3:
@@ -147,7 +146,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
                 if (mUnk_10 < mUnk_0c->mUnk_20) {
                     data_020bd32c.func_0205c4b0(0, mUnk_0c->mUnk_00[mUnk_10]);
                     data_020bd32c.func_0205c4b0(1, -0x100);
-                    data_020bd32c.func_0205c4b0(2, (s16) (u16) func_ov003_020d52bc(&a1->mUnk_60));
+                    data_020bd32c.func_0205c4b0(2, (s16) (u16) a1->mUnk_60.func_ov003_020d52bc());
                     a1->mUnk_08->func_ov003_020d5c54(4);
                     mUnk_10++;
                     func_ov003_020fb8a8_inline(4);
@@ -169,7 +168,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
                     if (mUnk_10 < mUnk_0c->mUnk_20) {
                         data_020bd32c.func_0205c4b0(0, mUnk_0c->mUnk_00[mUnk_10]);
                         data_020bd32c.func_0205c4b0(1, -0x100);
-                        data_020bd32c.func_0205c4b0(2, (s16) (u16) func_ov003_020d52bc(&a1->mUnk_60));
+                        data_020bd32c.func_0205c4b0(2, (s16) (u16) a1->mUnk_60.func_ov003_020d52bc());
                         a1->mUnk_08->func_ov003_020d5c54(4);
                         mUnk_14 = 0;
                         mUnk_10++;
@@ -199,7 +198,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
             }
             break;
     }
-    mUnk_18 = func_ov003_020d41dc((Unkov003_020d41c8Z *) a1);
+    mUnk_18 = ((Unkov003_020d41c8Z *) a1)->func_ov003_020d41dc();
     if (mUnk_04 >= 3) {
         mUnk_94.func_0200b2c0();
         mUnk_11c->func_v9(0);

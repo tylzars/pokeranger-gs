@@ -69,6 +69,7 @@ struct UnkStruct_020d5304 {
 };
 
 struct Unkov003_020d4fc0 {
+    s32 func_ov003_020d52a8(s32 a1);
     /* 000 */ s32 mUnk_00[8];
     /* 020 */ s32 mUnk_20;
     /* 024 */ s32 mUnk_24;
@@ -78,8 +79,4 @@ struct Unkov003_020d4fc0 {
 
 extern s32 data_ov003_0211abac[];
 
-void func_ov003_020d4908(struct Unk0205b1f8 *a0, s32 a1);
-void func_ov003_020d4cd4(struct Unk0205b1f8 *a0);
 struct Unkov003_020d4d38B_2 *func_ov003_020d4d38(struct Unkov003_020d4d38 *a0, s32 a1, s32 a2);
-void func_ov003_020d4e48(struct Unk0205b1f8 *a0, s32 a1);
-void func_ov003_020d4e5c(struct Unk0205b1f8 *a0);

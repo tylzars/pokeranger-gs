@@ -18,6 +18,7 @@ struct Unkov026_020dc368Z {
 };
 
 struct Unkov026_020dc3b0Z {
+    void func_ov026_020dc3b0(s32 a1);
     /* 0000 */ s32 pad_00[4];
     /* 10 */ class UnkStruct_02016094 mUnk_10;
     /* 2398 */ u8 mUnk_2398[0x30];
@@ -31,4 +32,3 @@ struct Unkov026_020dc3b0Z {
 
 void func_ov026_020dc350(struct Unkov026_020dc350 *a0);
 void func_ov026_020dc368(struct Unkov026_020d20e0Z *a0, struct Unkov026_020dc368Z *a1);
-void func_ov026_020dc3b0(struct Unkov026_020dc3b0Z *a0, s32 a1);

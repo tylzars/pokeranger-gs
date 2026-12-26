@@ -70,16 +70,16 @@ void Unkov023_020d7dfc::func_ov023_020d7f80(s8 *a1) {
     mUnk_30.StartNamedFunction(((CScriptData *) this)->func_02021700(), a1);
 }
 
-s32 func_ov023_020d7fc8(Unkov023_020d7fc8 *a0) {
+s32 Unkov023_020d7fc8::func_ov023_020d7fc8() {
     s32 v1;
     s32 v2;
 
-    v1 = a0->mUnk_14 == 5;
+    v1 = mUnk_14 == 5;
     if (v1 == 0) {
         return 0;
     }
-    v2 = a0->mUnk_30.ExecInstructions(0xfffff);
-    a0->mUnk_254 = v2;
+    v2 = mUnk_30.ExecInstructions(0xfffff);
+    mUnk_254 = v2;
     return v2;
 }
 

@@ -76,6 +76,8 @@ struct Unkov003_02103460 {
 };
 
 struct Unkov003_0210a90c {
+    void func_ov003_021119ec(void *a1);
+    void func_ov003_02111a40();
     /* 000 */ struct Unk01ff8050B *mUnk_00;
     /* 004 */ s32 mUnk_04;
     /* 008 */ u8 pad_08[0x120];

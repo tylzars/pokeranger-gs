@@ -23,18 +23,18 @@ _ZN13CWaterContext7func_v1Ei kind:function(arm,size=0x88) addr:0x020d0dbc
 _Z19func_ov023_020d0e44iPKc kind:function(arm,size=0x30) addr:0x020d0e44
 _Z19func_ov023_020d0e74i kind:function(arm,size=0xc) addr:0x020d0e74
 _Z19func_ov023_020d0e80i kind:function(arm,size=0x1c) addr:0x020d0e80
-_Z19func_ov023_020d0e9cP18Unkov023_020d0e9cZ kind:function(arm,size=0x50) addr:0x020d0e9c
-_Z19func_ov023_020d0eecP18Unkov023_020d0eecZ kind:function(arm,size=0x54) addr:0x020d0eec
+_ZN18Unkov023_020d0e9cZ19func_ov023_020d0e9cEv kind:function(arm,size=0x50) addr:0x020d0e9c
+_ZN18Unkov023_020d0eecZ19func_ov023_020d0eecEv kind:function(arm,size=0x54) addr:0x020d0eec
 _ZN13CWaterContext19func_ov023_020d0f40Ei kind:function(arm,size=0x7c) addr:0x020d0f40
-_Z19func_ov023_020d0fbcP17Unkov023_020d0fbciii kind:function(arm,size=0x3c) addr:0x020d0fbc
-_Z19func_ov023_020d0ff8P17Unkov023_020d0ff8 kind:function(arm,size=0x24) addr:0x020d0ff8
+_ZN17Unkov023_020d0fbc19func_ov023_020d0fbcEiii kind:function(arm,size=0x3c) addr:0x020d0fbc
+_ZN17Unkov023_020d0ff819func_ov023_020d0ff8Ev kind:function(arm,size=0x24) addr:0x020d0ff8
 _ZN12CWaterPlayerD1Ev kind:function(arm,size=0x34) addr:0x020d101c weak
 _ZN17CWaterColorFilterD1Ev kind:function(arm,size=0x4) addr:0x020d1050
 _ZN13CWaterContextD1Ev kind:function(arm,size=0x7c) addr:0x020d1054 weak
 _ZN17CWaterColorFilterC1Ev kind:function(arm,size=0x38) addr:0x020d10d0
-_Z19func_ov023_020d1108P17Unkov023_020d1108iiii kind:function(arm,size=0x38) addr:0x020d1108
-_Z19func_ov023_020d1140P17Unkov023_020d1140i kind:function(arm,size=0x94) addr:0x020d1140
-_Z19func_ov023_020d11d4P17Unkov023_020d11d4 kind:function(arm,size=0x24) addr:0x020d11d4
+_ZN17Unkov023_020d110819func_ov023_020d1108Eiiii kind:function(arm,size=0x38) addr:0x020d1108
+_ZN17Unkov023_020d114019func_ov023_020d1140Ei kind:function(arm,size=0x94) addr:0x020d1140
+_ZN17Unkov023_020d11d419func_ov023_020d11d4Ev kind:function(arm,size=0x24) addr:0x020d11d4
 _ZN17CWaterColorFilter7func_v2EiP8UnkS32x2 kind:function(arm,size=0x3c) addr:0x020d11f8
 _ZN17CWaterColorFilter7func_v3EP17IDrawableListener kind:function(arm,size=0x90) addr:0x020d1234
 _ZN17CWaterColorFilterD0Ev kind:function(arm,size=0x14) addr:0x020d12c4
@@ -196,7 +196,7 @@ _Z19func_ov023_020d449ciiiiiiii kind:function(arm,size=0xd8) addr:0x020d449c
 _Z19func_ov023_020d4574iiiP8UnkS32x2 kind:function(arm,size=0x30) addr:0x020d4574
 _Z19func_ov023_020d45a4iii kind:function(arm,size=0x18) addr:0x020d45a4
 _Z19func_ov023_020d45bcii kind:function(arm,size=0x1c) addr:0x020d45bc
-_Z19func_ov023_020d45d8P18Unkov023_020d45d8Yi kind:function(arm,size=0x58) addr:0x020d45d8
+_ZN18Unkov023_020d45d8Y19func_ov023_020d45d8Ei kind:function(arm,size=0x58) addr:0x020d45d8
 _ZN22CWaterShotObjectManageD0Ev kind:function(arm,size=0x1c) addr:0x020d4630
 _ZN22CWaterShotObjectManageD1Ev kind:function(arm,size=0x14) addr:0x020d464c
 _ZN16CWaterShotObjectC1Ev kind:function(arm,size=0x28) addr:0x020d4660
@@ -247,7 +247,7 @@ _Z19func_ov023_020d63d4iP18Unkov023_020d63d4Yii kind:function(arm,size=0x48) add
 _ZN12CWaterPlayerC1Ev kind:function(arm,size=0x33c) addr:0x020d641c
 _ZN12CWaterPlayer7func_v2Ei kind:function(arm,size=0x238) addr:0x020d6758
 _ZN12CWaterPlayer7func_v3Ev kind:function(arm,size=0x5c) addr:0x020d6990
-_Z19func_ov023_020d69ecP17Unkov023_020d69ecP8UnkS32x2 kind:function(arm,size=0x88) addr:0x020d69ec
+_ZN17Unkov023_020d69ec19func_ov023_020d69ecEP8UnkS32x2 kind:function(arm,size=0x88) addr:0x020d69ec
 _ZN12CWaterPlayer19func_ov023_020d6a74Ev kind:function(arm,size=0x198) addr:0x020d6a74
 _ZN12CWaterPlayer19func_ov023_020d6c0cEv kind:function(arm,size=0xbc) addr:0x020d6c0c
 _ZN12CWaterPlayer19func_ov023_020d6cc8Eii kind:function(arm,size=0x224) addr:0x020d6cc8
@@ -256,10 +256,10 @@ _ZN12CWaterPlayer19func_ov023_020d7030Ev kind:function(arm,size=0x8c) addr:0x020
 _ZN12CWaterPlayer19func_ov023_020d70bcEv kind:function(arm,size=0x88) addr:0x020d70bc
 _ZN12CWaterPlayer19func_ov023_020d7144Ei kind:function(arm,size=0x6c) addr:0x020d7144
 _ZN12CWaterPlayer19func_ov023_020d71b0Ev kind:function(arm,size=0x28) addr:0x020d71b0
-_Z19func_ov023_020d71d8P18Unkov023_020d7144Zii kind:function(arm,size=0x7c) addr:0x020d71d8
-_Z19func_ov023_020d7254P17Unkov023_020d7254 kind:function(arm,size=0x2c) addr:0x020d7254
+_ZN18Unkov023_020d7144Z19func_ov023_020d71d8Eii kind:function(arm,size=0x7c) addr:0x020d71d8
+_ZN17Unkov023_020d725419func_ov023_020d7254Ev kind:function(arm,size=0x2c) addr:0x020d7254
 _Z19func_ov023_020d7280P19Unkov023_020d7280_2 kind:function(arm,size=0x74) addr:0x020d7280
-_Z19func_ov023_020d72f4P17Unkov023_020d7254 kind:function(arm,size=0x1c) addr:0x020d72f4
+_ZN17Unkov023_020d725419func_ov023_020d72f4Ev kind:function(arm,size=0x1c) addr:0x020d72f4
 _ZN12CWaterPlayerD0Ev kind:function(arm,size=0x3c) addr:0x020d7310
 _ZN19CWaterPlayerControl19func_ov023_020d734cEP18Unkov023_020d734cB kind:function(arm,size=0x28) addr:0x020d734c
 _ZN19CWaterPlayerControl7func_v0EP18Unkov023_020d7374B kind:function(arm,size=0x94) addr:0x020d7374
@@ -270,7 +270,7 @@ _ZN11CWaterGaugeD1Ev kind:function(arm,size=0x20) addr:0x020d75a8
 _ZN11CWaterGaugeD0Ev kind:function(arm,size=0x28) addr:0x020d75c8
 _Z19func_ov023_020d75f0v kind:function(arm,size=0x4) addr:0x020d75f0
 _ZN17Unkov023_020d766819func_ov023_020d75f4Ei kind:function(arm,size=0x68) addr:0x020d75f4
-_Z19func_ov023_020d765cP17Unkov023_020d765cP11Unk0204f230i kind:function(arm,size=0xc) addr:0x020d765c
+_ZN17Unkov023_020d765c19func_ov023_020d765cEP11Unk0204f230i kind:function(arm,size=0xc) addr:0x020d765c
 _ZN17Unkov023_020d766819func_ov023_020d7668Eiii kind:function(arm,size=0x7c) addr:0x020d7668
 _Z19func_ov023_020d76e4Pv kind:function(arm,size=0x18) addr:0x020d76e4
 _ZN11CWaterGauge7func_v2EiP8UnkS32x2 kind:function(arm,size=0x40) addr:0x020d76fc
@@ -293,7 +293,7 @@ _ZN17Unkov023_020d7dfc19func_ov023_020d7ec0Ev kind:function(arm,size=0x3c) addr:
 _ZN17Unkov023_020d7dfc19func_ov023_020d7efcEPa kind:function(arm,size=0x30) addr:0x020d7efc
 _ZN17Unkov023_020d7dfc19func_ov023_020d7f2cEPa kind:function(arm,size=0x54) addr:0x020d7f2c
 _ZN17Unkov023_020d7dfc19func_ov023_020d7f80EPa kind:function(arm,size=0x48) addr:0x020d7f80
-_Z19func_ov023_020d7fc8P17Unkov023_020d7fc8 kind:function(arm,size=0x3c) addr:0x020d7fc8
+_ZN17Unkov023_020d7fc819func_ov023_020d7fc8Ev kind:function(arm,size=0x3c) addr:0x020d7fc8
 _ZN17Unkov023_020d8004C1Ev kind:function(arm,size=0x4) addr:0x020d8004
 _ZN17Unkov023_020d8004D1Ev kind:function(arm,size=0x4) addr:0x020d8008
 _ZN17Unkov023_020d800419func_ov023_020d800cEv kind:function(arm,size=0x104) addr:0x020d800c
@@ -331,11 +331,11 @@ __sinit_ov023_020d8af0 kind:function(arm,size=0x5c) addr:0x020d8af0
 .p__sinit_ov023_020d8ac4 kind:data(word) addr:0x020d8b64
 .p__sinit_ov023_020d8af0 kind:data(word) addr:0x020d8b68
 _ZTI11CWaterScene kind:data(any) addr:0x020d8b80 weak
-__FUNCTION__$5551 kind:data(byte[13]) addr:0x020d8b8c local
+__FUNCTION__$5315 kind:data(byte[13]) addr:0x020d8b8c local
 _ZTS11CWaterScene kind:data(byte[14]) addr:0x020d8b9c weak
-__FUNCTION__$5559 kind:data(any) addr:0x020d8bac local
+__FUNCTION__$5323 kind:data(any) addr:0x020d8bac local
 _ZTV11CWaterScene kind:data(any) addr:0x020d8bbc
-@5674 kind:data(byte[15]) addr:0x020d8bfc local
+@5438 kind:data(byte[15]) addr:0x020d8bfc local
 _ZTI13CWaterContext kind:data(any) addr:0x020d8c0c weak
 _ZTV13CWaterContext kind:data(any) addr:0x020d8c14
 _ZTS13CWaterContext kind:data(any) addr:0x020d8c24 weak

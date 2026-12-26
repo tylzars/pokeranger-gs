@@ -168,4 +168,3 @@ void func_ov023_020d449c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
 void func_ov023_020d4574(s32 a0, s32 a1, s32 a2, struct UnkS32x2 *a3);
 void func_ov023_020d45a4(s32 a0, s32 a1, s32 a2);
 void *func_ov023_020d45bc(s32 a0, s32 a1);
-s32 func_ov023_020d45d8(struct Unkov023_020d45d8Y *a0, s32 a1);

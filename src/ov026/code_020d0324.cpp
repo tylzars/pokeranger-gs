@@ -594,28 +594,27 @@ Unkov026_020d1cd4Z::Unkov026_020d1cd4Z() {
 
 Unkov026_020d1cd4Z::~Unkov026_020d1cd4Z() {}
 
-void func_ov026_020d1790(struct Unkov026_020d1cd4Z *a0, void *a1, class UnkStruct_02016094 *a2, s32 a3, s32 a4,
-                         s32 a5) {
-    a0->mUnk_00 = (class CMultiPlayMenuScene *) a1;
-    a0->mUnk_04 = a2;
-    a0->mUnk_08 = a3;
-    a0->mUnk_0c = a4;
-    a0->mUnk_10 = a5;
-    a0->mUnk_14 = (a0->mUnk_04)->func_020174a8(a0->mUnk_08, a0->mUnk_0c);
-    a0->mUnk_18 = (a0->mUnk_04)->func_020174a8(a0->mUnk_08, a0->mUnk_10);
-    (a0->mUnk_04)->func_0201734c(a0->mUnk_08, a0->mUnk_0c, -0x68, a0->mUnk_14);
-    (a0->mUnk_04)->func_0201734c(a0->mUnk_08, a0->mUnk_10, 0x100, a0->mUnk_18);
+void Unkov026_020d1cd4Z::func_ov026_020d1790(void *a1, class UnkStruct_02016094 *a2, s32 a3, s32 a4, s32 a5) {
+    mUnk_00 = (class CMultiPlayMenuScene *) a1;
+    mUnk_04 = a2;
+    mUnk_08 = a3;
+    mUnk_0c = a4;
+    mUnk_10 = a5;
+    mUnk_14 = (mUnk_04)->func_020174a8(mUnk_08, mUnk_0c);
+    mUnk_18 = (mUnk_04)->func_020174a8(mUnk_08, mUnk_10);
+    (mUnk_04)->func_0201734c(mUnk_08, mUnk_0c, -0x68, mUnk_14);
+    (mUnk_04)->func_0201734c(mUnk_08, mUnk_10, 0x100, mUnk_18);
 }
 
-void func_ov026_020d1804(struct Unkov026_020d1cd4Z *a0) {
-    (a0->mUnk_04)->func_02016c84(a0->mUnk_08, a0->mUnk_0c, 1);
-    (a0->mUnk_04)->func_02016c84(a0->mUnk_08, a0->mUnk_10, 3);
-    (a0->mUnk_04)->func_020175b4(a0->mUnk_08, a0->mUnk_0c, 0, a0->mUnk_14, 0xa);
-    (a0->mUnk_04)->func_020175b4(a0->mUnk_08, a0->mUnk_10, 0x98, a0->mUnk_18, 0xa);
-    a0->mUnk_28 = 3;
-    func_ov026_020d1cd4(a0, 1);
+void Unkov026_020d1cd4Z::func_ov026_020d1804() {
+    (mUnk_04)->func_02016c84(mUnk_08, mUnk_0c, 1);
+    (mUnk_04)->func_02016c84(mUnk_08, mUnk_10, 3);
+    (mUnk_04)->func_020175b4(mUnk_08, mUnk_0c, 0, mUnk_14, 0xa);
+    (mUnk_04)->func_020175b4(mUnk_08, mUnk_10, 0x98, mUnk_18, 0xa);
+    mUnk_28 = 3;
+    func_ov026_020d1cd4(1);
 }
 
-s32 func_ov026_020d1884(struct Unkov026_020d1884 *a0) {
-    return a0->mUnk_20 != 0;
+s32 Unkov026_020d1884::func_ov026_020d1884() {
+    return mUnk_20 != 0;
 }

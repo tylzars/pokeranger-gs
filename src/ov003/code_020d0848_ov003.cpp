@@ -282,7 +282,7 @@ void CCaptureCommandManage::func_ov003_020d0fd4() {
         if (v4) {
             v5 = v4->mUnk_159;
             if (v5 != 0) {
-                func_ov003_020e3610(v4, v3);
+                v4->func_ov003_020e3610(v3);
             }
         }
         v2++;
@@ -515,7 +515,7 @@ void CCaptureCommandManage::func_ov003_020d14b4(s32 a1, s32 a2) {
     if (v1 == 0) {
         return;
     }
-    func_ov003_020f24c0((struct Unkov003_020f24c0 *) v1, a2);
+    ((struct Unkov003_020f24c0 *) v1)->func_ov003_020f24c0(a2);
 }
 
 void CCaptureCommandManage::func_ov003_020d14ec(s32 a1) {

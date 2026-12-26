@@ -130,40 +130,40 @@ void CMultiPlayQuestStartScene::ReleaseResource() {
     func_v23();
 }
 
-void func_ov026_020dce70(struct Unkov026_020dce70 *a0, s32 a1) {
-    a0->mUnk_23cc = a1;
+void Unkov026_020dce70::func_ov026_020dce70(s32 a1) {
+    mUnk_23cc = a1;
     if (a1 < 0) {
-        a0->mUnk_23cc = 1;
+        mUnk_23cc = 1;
     }
 }
 
-void func_ov026_020dce88(struct Unkov026_020dce88 *a0, s32 a1) {
+void Unkov026_020dce88::func_ov026_020dce88(s32 a1) {
     s32 v1;
     s32 v2;
 
     v1 = 0;
     for (v2 = 0; v2 < 4; v2++) {
         if ((a1 & (1 << v2)) != 0) {
-            a0->mUnk_23d4[v1] = v2;
+            mUnk_23d4[v1] = v2;
             v1++;
         }
     }
-    a0->mUnk_23d0 = v1;
+    mUnk_23d0 = v1;
 }
 
-void func_ov026_020dcec8(struct Unkov026_020dcec8Y *a0, struct Unkov026_020dcec8X a1) {
-    a0->mUnk_240c = a1.mUnk_00;
+void Unkov026_020dcec8Y::func_ov026_020dcec8(struct Unkov026_020dcec8X a1) {
+    mUnk_240c = a1.mUnk_00;
 }
 
-void func_ov026_020dcee8(struct Unkov026_020dcee8 *a0, s32 a1, s32 a2, s32 a3) {
-    a0->mUnk_2420 = a1;
+void Unkov026_020dcee8::func_ov026_020dcee8(s32 a1, s32 a2, s32 a3) {
+    mUnk_2420 = a1;
     if ((u32) (a1 & 0xff) >= 7) {
-        a0->mUnk_2420 = 0;
+        mUnk_2420 = 0;
     }
-    a0->mUnk_2422 = a2;
-    a0->mUnk_2424 = a3;
-    if (a0->mUnk_2424 == 0) {
-        a0->mUnk_2424 = 1;
+    mUnk_2422 = a2;
+    mUnk_2424 = a3;
+    if (mUnk_2424 == 0) {
+        mUnk_2424 = 1;
     }
 }
 
@@ -229,8 +229,8 @@ void CMultiPlayQuestStartScene::func_v22() {
         v4 = mUnk_23fc;
     }
     for (s32 i = 0; i < mUnk_23d0; i++) {
-        struct Unk02010668 *v5 =
-            mUnk_2440.func_0200e724(mUnk_240c.mUnk_00.mUnk_00[mUnk_23d4[i]] == 0 ? 0x6a1 : 0x6ac, 0x21, 0x2c, 0, 0, 0, 0, 0, 0);
+        struct Unk02010668 *v5 = mUnk_2440.func_0200e724(mUnk_240c.mUnk_00.mUnk_00[mUnk_23d4[i]] == 0 ? 0x6a1 : 0x6ac,
+                                                         0x21, 0x2c, 0, 0, 0, 0, 0, 0);
         mUnk_2478[i] = new CActor();
         mUnk_2478[i]->func_02010668(v5, 0);
         mUnk_2478[i]->func_v5(1, 0);

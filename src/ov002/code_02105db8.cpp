@@ -117,7 +117,8 @@ void CFieldActor::func_ov002_02106004() {
     v2->mUnk_82c = 0x10000;
     v2->mUnk_830 = 0x10000;
     v2->mUnk_838 = 1;
-    func_ov002_020f80bc((struct Unkov002_020f80bc *) &data_ov002_0212991c, (struct Unkov002_020f80bcB *) &v2->mUnk_81c);
+    ((struct Unkov002_020f80bc *) &data_ov002_0212991c)
+        ->func_ov002_020f80bc((struct Unkov002_020f80bcB *) &v2->mUnk_81c);
 }
 
 void CFieldNpc::func_v2(s32 a1) {

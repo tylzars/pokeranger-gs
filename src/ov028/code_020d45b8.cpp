@@ -257,8 +257,8 @@ void CDemoObject::func_ov028_020d4da8(s32 a1, s32 a2) {
     mUnk_1d4 = 8;
 }
 
-void func_ov028_020d4dec(Unkov028_020d3228 *p0, s32 a1, s32 a2) {
-    CDemoObject *a0 = (CDemoObject *) p0;
+void Unkov028_020d3228::func_ov028_020d4dec(s32 a1, s32 a2) {
+    CDemoObject *a0 = (CDemoObject *) this;
     if (a2 == 0) {
         a0->mUnk_1dc = a1;
         return;

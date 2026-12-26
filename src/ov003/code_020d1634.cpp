@@ -137,27 +137,27 @@ s32 func_ov003_020d1824(s32 a0) {
     return 0;
 }
 
-void func_ov003_020d185c(struct Unkov003_0211e14c *a0, s32 a1) {
-    if (a0->mUnk_00 != 0) {
-        func_ov003_020d188c(a0);
+void Unkov003_0211e14c::func_ov003_020d185c(s32 a1) {
+    if (mUnk_00 != 0) {
+        func_ov003_020d188c();
     }
-    a0->mUnk_00 = func_020010ec(a1, 4);
-    a0->mUnk_04 = a1;
+    mUnk_00 = func_020010ec(a1, 4);
+    mUnk_04 = a1;
 }
 
-void func_ov003_020d188c(struct Unkov003_0211e14c *a0) {
+void Unkov003_0211e14c::func_ov003_020d188c() {
     s32 v1;
     void *v2;
 
-    v1 = a0->mUnk_08;
+    v1 = mUnk_08;
     if (v1 != 0) {
         data_020ab014.func_0200c37c(v1);
-        a0->mUnk_08 = 0;
+        mUnk_08 = 0;
     }
-    v2 = a0->mUnk_00;
+    v2 = mUnk_00;
     if (v2 != 0) {
         func_02001124(v2);
-        a0->mUnk_00 = 0;
+        mUnk_00 = 0;
     }
-    a0->mUnk_04 = 0;
+    mUnk_04 = 0;
 }

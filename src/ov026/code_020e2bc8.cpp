@@ -141,8 +141,8 @@ struct UnkS32x2 *CMultiPlaySealInfo::func_ov026_020e2d64() {
     return mUnk_20;
 }
 
-void func_ov026_020e2d6c(Unkov026_020e2d6cY *a0, struct Unkov026_020e2d6cX a1) {
-    a0->mUnk_20 = a1.mUnk_00;
+void Unkov026_020e2d6cY::func_ov026_020e2d6c(struct Unkov026_020e2d6cX a1) {
+    mUnk_20 = a1.mUnk_00;
 }
 
 s32 CMultiPlaySealInfo::func_ov026_020e2da8() {
@@ -275,8 +275,7 @@ void CMultiPlaySealInfo::func_ov026_020e335c() {
 }
 
 void CMultiPlaySealInfo::func_ov026_020e34a8() {
-    mUnk_04->func_02016750(1, 0, ((UnkStruct_020aa770 *) mUnk_08)->func_0200918c(0x10000f6, 6), 0x38, 6,
-                           3, 1, 0);
+    mUnk_04->func_02016750(1, 0, ((UnkStruct_020aa770 *) mUnk_08)->func_0200918c(0x10000f6, 6), 0x38, 6, 3, 1, 0);
 }
 
 void CMultiPlaySealInfo::func_ov026_020e3504() {

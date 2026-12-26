@@ -42,8 +42,8 @@ CSignMemoWindow::CSignMemoWindow() {}
 
 CSignMemoWindow::~CSignMemoWindow() {}
 
-void func_ov030_020d51a8(Unkov030_020d4fa0Z *a0) {
-    func_ov030_020d4fa0(a0);
+void Unkov030_020d4fa0Z::func_ov030_020d51a8() {
+    func_ov030_020d4fa0();
 }
 
 void func_ov030_020d51b4(s32 a0) {

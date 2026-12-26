@@ -23,6 +23,7 @@ struct Unkov027_020e3ac0 {
 };
 
 struct Unkov027_020e4984 {
+    void func_ov027_020e4984(s32 a1, struct Unkov027_020e3a00E a2);
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ struct Unkov027_020e3ac0 **mUnk_08;
@@ -37,4 +38,3 @@ extern u32 data_ov027_020eabdc;
 extern s32 data_ov027_020eadd4;
 
 void func_ov027_020e4408(struct Unkov027_020dfe50 *a0, struct UnkS32x5 *a1, s32 a2);
-void func_ov027_020e4984(struct Unkov027_020e4984 *a0, s32 a1, struct Unkov027_020e3a00E a2);

@@ -82,6 +82,8 @@ public:
 };
 
 struct Unkov003_020d52bc {
+    void func_ov003_020d4fc0();
+    s32 func_ov003_020d52bc();
     /* 00 */ u8 pad_00[0x24];
     /* 24 */ s32 mUnk_24;
 };
@@ -157,6 +159,7 @@ public:
     void func_ov003_020d3fd8(s32 a1);
     s32 func_ov003_020d4110();
     void func_ov003_02117248();
+    void func_ov003_020d4230();
 
     /* 004 */ u32 mUnk_04;
     /* 008 */ class CCaptureUpper *mUnk_08;
@@ -252,7 +255,6 @@ static inline class CCapturePokemonManage *data_ov003_0211e22c_inline(void) {
 }
 
 extern class CCaptureCommandManage *data_ov003_0211e234;
-
 
 extern class CCaptureContext data_ov003_0211e244;
 

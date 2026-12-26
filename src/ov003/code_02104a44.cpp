@@ -486,12 +486,12 @@ s32 func_ov003_021053f8(void) {
 }
 
 s32 func_ov003_02105410(void) {
-    func_ov003_020d4230(data_ov003_0211e224);
+    data_ov003_0211e224->func_ov003_020d4230();
     return 0;
 }
 
 s32 func_ov003_0210542c(void) {
-    func_ov003_020d42f4((Unkov003_020d42f4Z *) data_ov003_0211e224);
+    ((Unkov003_020d42f4Z *) data_ov003_0211e224)->func_ov003_020d42f4();
     return 0;
 }
 

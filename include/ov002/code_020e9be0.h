@@ -19,10 +19,9 @@ struct Unkov002_020ea140;
 struct Unkov002_020ea29cB;
 
 struct Unkov002_020ea140 {
+    void func_ov002_020ea140();
     /* 000 */ u8 pad_00[0x134];
     /* 134 */ s32 mUnk_134;
     /* 138 */ u8 pad_138[0xc];
     /* 144 */ s32 mUnk_144;
 };
-
-void func_ov002_020ea140(struct Unkov002_020ea140 *a0);

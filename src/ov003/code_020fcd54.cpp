@@ -36,6 +36,7 @@
 #include "main/code_02096684.h"
 #include "main/code_0204b960.h"
 #include "ov003/code_021198c8.h"
+#include "ov003/code_020dd640.h"
 
 struct Unkov003_020fd260_2 {
     /* 00 */ s32 mUnk_00;
@@ -179,7 +180,7 @@ void CCaptureIntrusionState::func_v3() {
 
     (*(CCaptureContext **) &data_ov003_0211e224)->mUnk_54->func_ov003_020f91dc();
     for (s32 i = 0; i < mUnk_20; i++) {
-        func_ov003_020fd454((Unkov003_020fd454 *) &mUnk_1c[i]);
+        ((Unkov003_020fd454 *) &mUnk_1c[i])->func_ov003_020fd454();
     }
 }
 
@@ -281,11 +282,11 @@ void func_ov003_020fd36c(Unkov003_020fd260_2 *a0) {
     a0->mUnk_28 = a0->mUnk_28 + 1;
 }
 
-void func_ov003_020fd454(Unkov003_020fd454 *a0) {
-    if (a0->mUnk_00 == 0) {
+void Unkov003_020fd454::func_ov003_020fd454() {
+    if (mUnk_00 == 0) {
         return;
     }
-    a0->mUnk_0c->func_0200b95c(reg_GX_DISPCNT & 0x300010, data_020aa7d4, a0->mUnk_20);
+    mUnk_0c->func_0200b95c(reg_GX_DISPCNT & 0x300010, data_020aa7d4, mUnk_20);
 }
 
 void func_ov003_020fd494(Unkov003_020fd260 *a0, s32 a1) {
@@ -352,7 +353,7 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
                 if (v3 == 0) {
                     a1->func_v4();
                     if (a1->func_ov003_020d40cc() && (*&data_ov003_0211e230)) {
-                        func_ov003_020e2e68((CCapturePlayer *) *(*(Unkov003_020fd550W ***) &data_ov003_0211e230));
+                        ((CCapturePlayer *) *(*(Unkov003_020fd550W ***) &data_ov003_0211e230))->func_ov003_020e2e68();
                         func_ov003_020e4a8c((s32 *) (*(Unkov003_020fd550W ***) &data_ov003_0211e230));
                     }
                     v5 = &data_020b617c;

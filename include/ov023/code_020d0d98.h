@@ -115,6 +115,7 @@ public:
 };
 
 struct Unkov023_020d0e9cZ {
+    void func_ov023_020d0e9c();
     /* 0000 */ s32 pad_00[124];
     /* 01f0 */ s32 mUnk_1f0;
     /* 01f4 */ s32 pad_1f4[1431];
@@ -125,6 +126,7 @@ struct Unkov023_020d0e9cZ {
 };
 
 struct Unkov023_020d0eecZ {
+    void func_ov023_020d0eec();
     /* 0000 */ s32 pad_00[124];
     /* 01f0 */ s32 mUnk_1f0;
     /* 01f4 */ s32 pad_1f4[1431];
@@ -135,6 +137,7 @@ struct Unkov023_020d0eecZ {
 };
 
 struct Unkov023_020d0fbc {
+    void func_ov023_020d0fbc(s32 a1, s32 a2, s32 a3);
     /* 0000 */ u8 pad_00[0x200];
     /* 0200 */ s32 mUnk_200;
     /* 0204 */ s32 mUnk_204;
@@ -146,6 +149,7 @@ struct Unkov023_020d0fbc {
 };
 
 struct Unkov023_020d7fc8 {
+    s32 func_ov023_020d7fc8();
     /* 000 */ u8 pad_00[0x14];
     /* 014 */ s32 mUnk_14;
     /* 018 */ u8 pad_18[0x18];
@@ -155,6 +159,7 @@ struct Unkov023_020d7fc8 {
 };
 
 struct Unkov023_020d0ff8 {
+    void func_ov023_020d0ff8();
     /* 0000 */ u8 pad_00[0x744];
     /* 0744 */ s32 mUnk_744;
     /* 0748 */ u8 pad_748[0x1108];
@@ -166,6 +171,7 @@ struct Unkov023_020d0ff8 {
 };
 
 struct Unkov023_020d1108 {
+    void func_ov023_020d1108(s32 a1, s32 a2, s32 a3, s32 a4);
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x4];
@@ -178,6 +184,7 @@ struct Unkov023_020d1108 {
 };
 
 struct Unkov023_020d1140 {
+    void func_ov023_020d1140(s32 a1);
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u8 pad_10[0x4];
@@ -189,6 +196,7 @@ struct Unkov023_020d1140 {
 };
 
 struct Unkov023_020d11d4 {
+    void func_ov023_020d11d4();
     /* 0 */ u8 pad_00[0xc];
     /* c */ s32 mUnk_0c;
 };
@@ -308,13 +316,6 @@ extern class CWaterGameOverState data_ov023_020db270;
 void func_ov023_020d0e44(s32 a0, const char *a1);
 s8 *func_ov023_020d0e74(s32 a0);
 void func_ov023_020d0e80(s32 a0);
-void func_ov023_020d0e9c(struct Unkov023_020d0e9cZ *a0);
-void func_ov023_020d0eec(struct Unkov023_020d0eecZ *a0);
-void func_ov023_020d0fbc(struct Unkov023_020d0fbc *a0, s32 a1, s32 a2, s32 a3);
-void func_ov023_020d0ff8(struct Unkov023_020d0ff8 *a0);
-void func_ov023_020d1108(struct Unkov023_020d1108 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_ov023_020d1140(struct Unkov023_020d1140 *a0, s32 a1);
-void func_ov023_020d11d4(struct Unkov023_020d11d4 *a0);
 void *func_ov023_020d12d8(s32 a0);
 s32 func_ov023_020d1330(struct UnkS32x3 *a0);
 s32 func_ov023_020d134c(struct UnkS32x3 *a0);

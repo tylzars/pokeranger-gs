@@ -55,6 +55,11 @@ struct Unkov003_020ea56cV {
     s32 func_ov003_020eb4f4();
     void func_ov003_020ea688(s32 a1);
     void func_ov003_020e9e30(class CCapturePlayer *a1, CPokemonSkill *a2);
+    void func_ov003_020ead8c();
+    void func_ov003_020eade0();
+    s32 func_ov003_020eb170();
+    void func_ov003_020eb748();
+    u8 func_ov003_020eb7a8(s32 a1);
 
     /* 000 */ u16 mUnk_00;
     /* 002 */ u16 mUnk_02;

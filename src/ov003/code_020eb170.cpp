@@ -42,12 +42,12 @@ static inline CCaptureActor *func_ov003_020eb170_inline(s32 a0, s32 a1) {
     return ((CCapturePokemonManage *) a0)->func_ov003_020f3408(a1);
 }
 
-s32 func_ov003_020eb170(struct Unkov003_020ea56cV *a0) {
+s32 Unkov003_020ea56cV::func_ov003_020eb170() {
     s32 v5;
     s32 v4;
     CCaptureCommandManage *v1 = data_ov003_0211e234;
     CCapturePokemonManage *v2 = data_ov003_0211e22c;
-    struct Unk02056300 *v3 = (struct Unk02056300 *) a0->mUnk_f4;
+    struct Unk02056300 *v3 = (struct Unk02056300 *) mUnk_f4;
     struct Unk02056c28 *v6;
     s32 v7;
 
@@ -57,7 +57,7 @@ s32 func_ov003_020eb170(struct Unkov003_020ea56cV *a0) {
     if (v3->mUnk_0f != 0) {
         v4 = v3->mUnk_18c;
         for (v5 = 0; v5 < v4; v5++) {
-            v3 = (struct Unk02056300 *) a0->mUnk_f4;
+            v3 = (struct Unk02056300 *) mUnk_f4;
             v6 = v5 < v3->mUnk_18c ? &v3->mUnk_198[v5] : 0;
             s32 v8 = 0;
             if (v6->mUnk_1e6 != 0 && v6->mUnk_1e6 != 4) {
@@ -72,40 +72,40 @@ s32 func_ov003_020eb170(struct Unkov003_020ea56cV *a0) {
                 if (v7 == 0) {
                     continue;
                 }
-                if (a0->mUnk_4f8->mUnk_09 != 0) {
-                    v6->mUnk_270 = a0->mUnk_4f8->mUnk_09 + 1;
+                if (mUnk_4f8->mUnk_09 != 0) {
+                    v6->mUnk_270 = mUnk_4f8->mUnk_09 + 1;
                 } else {
                     ((CActorEffect *) v6)->func_v23(0);
                 }
                 for (s32 v9 = 0; v9 < 8; v9++) {
                     if (((u32) v7 & (1 << v9)) != 0) {
                         if (pos.mUnk_08 <= 0x8000) {
-                            func_ov003_020ec8dc(a0->mUnk_4ec->mUnk_33ac, &pos);
+                            mUnk_4ec->mUnk_33ac->func_ov003_020ec8dc(&pos);
                         } else {
                             CCaptureActor *v10 = func_ov003_020eb170_inline((s32) v2, v9);
                             if (v10 != 0) {
                                 struct Unk020031ac b04 = v10->func_1d4_inline();
-                                func_ov003_020ec8dc(a0->mUnk_4ec->mUnk_33ac, &b04);
+                                mUnk_4ec->mUnk_33ac->func_ov003_020ec8dc(&b04);
                             }
                         }
                     }
                 }
-                if (a0->mUnk_4ec->mUnk_159 == 1) {
+                if (mUnk_4ec->mUnk_159 == 1) {
                     struct Unkov003_020eb170 b74;
                     struct Unkov003_020eb170B *v12;
                     u16 v13;
 
-                    b74.mUnk_00 = a0->mUnk_4ec->mUnk_158;
+                    b74.mUnk_00 = mUnk_4ec->mUnk_158;
                     b74.mUnk_01 = 0x8d;
                     v12 = &b74.mUnk_04;
-                    v13 = a0->mUnk_02;
+                    v13 = mUnk_02;
                     v12->mUnk_05 = v7;
                     v12->mUnk_00 = v13;
-                    v12->mUnk_02 = a0->mUnk_04;
+                    v12->mUnk_02 = mUnk_04;
                     if (data_ov003_0211e224->func_ov003_020d40cc()) {
-                        v12->mUnk_04 = a0->mUnk_15;
+                        v12->mUnk_04 = mUnk_15;
                     } else {
-                        v12->mUnk_04 = (a0->mUnk_4ec->mUnk_1a & 4) != 0;
+                        v12->mUnk_04 = (mUnk_4ec->mUnk_1a & 4) != 0;
                     }
                     v1->func_v2(&b74, 1);
                 }
@@ -119,32 +119,32 @@ s32 func_ov003_020eb170(struct Unkov003_020ea56cV *a0) {
                 if (v7 == 0) {
                     continue;
                 }
-                if (a0->mUnk_4f8->mUnk_09 != 0) {
-                    v6->mUnk_270 = a0->mUnk_4f8->mUnk_09 + 1;
+                if (mUnk_4f8->mUnk_09 != 0) {
+                    v6->mUnk_270 = mUnk_4f8->mUnk_09 + 1;
                 } else {
                     ((CActorEffect *) v6)->func_v23(0);
                 }
                 for (s32 v11 = 0; v11 < 8; v11++) {
                     if (((u32) v7 & (1 << v11)) != 0) {
-                        func_ov003_020ec8dc(a0->mUnk_4ec->mUnk_33ac, b24);
+                        mUnk_4ec->mUnk_33ac->func_ov003_020ec8dc(b24);
                     }
                 }
-                if (a0->mUnk_4ec->mUnk_159 == 1) {
+                if (mUnk_4ec->mUnk_159 == 1) {
                     struct Unkov003_020eb170 b18;
                     struct Unkov003_020eb170B *v12;
                     u16 v13;
 
-                    b18.mUnk_00 = a0->mUnk_4ec->mUnk_158;
+                    b18.mUnk_00 = mUnk_4ec->mUnk_158;
                     b18.mUnk_01 = 0x8d;
                     v12 = &b18.mUnk_04;
-                    v13 = a0->mUnk_02;
+                    v13 = mUnk_02;
                     v12->mUnk_05 = v7;
                     v12->mUnk_00 = v13;
-                    v12->mUnk_02 = a0->mUnk_04;
+                    v12->mUnk_02 = mUnk_04;
                     if (data_ov003_0211e224->func_ov003_020d40cc()) {
-                        v12->mUnk_04 = a0->mUnk_15;
+                        v12->mUnk_04 = mUnk_15;
                     } else {
-                        v12->mUnk_04 = (a0->mUnk_4ec->mUnk_1a & 4) != 0;
+                        v12->mUnk_04 = (mUnk_4ec->mUnk_1a & 4) != 0;
                     }
                     v1->func_v2(&b18, 1);
                 }
@@ -259,23 +259,23 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
     return 0;
 }
 
-void func_ov003_020eb748(struct Unkov003_020ea56cV *a0) {
-    a0->func_ov003_020eaf6c();
-    if (a0->mUnk_23 != 0) {
-        a0->mUnk_f4->func_v9();
+void Unkov003_020ea56cV::func_ov003_020eb748() {
+    func_ov003_020eaf6c();
+    if (mUnk_23 != 0) {
+        mUnk_f4->func_v9();
     }
     if (data_ov003_0211e224->func_ov003_020d40cc() != 0) {
-        a0->func_ov003_020eafa0();
+        func_ov003_020eafa0();
         return;
     }
-    a0->mUnk_26 = 0;
-    a0->mUnk_12 = 1;
+    mUnk_26 = 0;
+    mUnk_12 = 1;
 }
 
-u8 func_ov003_020eb7a8(struct Unkov003_020ea56cV *a0, s32 a1) {
+u8 Unkov003_020ea56cV::func_ov003_020eb7a8(s32 a1) {
     switch (a1) {
         case 0:
-            return a0->mUnk_4f8->mUnk_06;
+            return mUnk_4f8->mUnk_06;
     }
     return 0;
 }

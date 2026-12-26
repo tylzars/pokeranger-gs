@@ -56,6 +56,7 @@ public:
 };
 
 struct Unkov003_02111e08B {
+    void func_ov003_0210fc8c(void *a1);
     /* 000 */ struct Unk01ff8050B *mUnk_00;
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;

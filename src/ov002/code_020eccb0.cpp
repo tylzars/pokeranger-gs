@@ -516,8 +516,8 @@ void CFieldTargetObject::func_ov002_020edf6c(s32 a1, s32 a2, s32 a3, s32 a4, s32
     mUnk_840.mUnk_08 = w;
     mUnk_840.mUnk_0c = h;
     mUnk_854 = a5;
-    func_ov002_020f80bc((struct Unkov002_020f80bc *) &data_ov002_02129918, (struct Unkov002_020f80bcB *) &mUnk_818);
-    func_ov002_020f80bc((struct Unkov002_020f80bc *) &data_ov002_02129914, (struct Unkov002_020f80bcB *) &mUnk_838);
+    ((struct Unkov002_020f80bc *) &data_ov002_02129918)->func_ov002_020f80bc((struct Unkov002_020f80bcB *) &mUnk_818);
+    ((struct Unkov002_020f80bc *) &data_ov002_02129914)->func_ov002_020f80bc((struct Unkov002_020f80bcB *) &mUnk_838);
 }
 
 s32 CFieldTargetObject::func_v36(s32 a1) {
@@ -610,7 +610,7 @@ void CFieldTargetObject::func_ov002_020ee218(s32 a1) {
         return;
     }
     v1 = (struct Unkov002_020d8a9cZ *) data_ov002_021260e0;
-    v2 = func_ov002_020d8a9c(v1, (struct UnkS32x2 *) func_v11(), 0x30, 0x60, 0x260);
+    v2 = v1->func_ov002_020d8a9c((struct UnkS32x2 *) func_v11(), 0x30, 0x60, 0x260);
     if (v2 <= 0) {
         return;
     }
