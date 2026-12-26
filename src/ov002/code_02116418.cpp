@@ -170,7 +170,7 @@ void CReleaseScene::LoadResource() {
         mUnk_44[v1] = 0;
         v1++;
     } while (v1 < 8);
-    func_ov002_021172d0((struct Unkov002_02116704 *) this);
+    func_ov002_021172d0();
     func_ov002_0211734c();
     func_ov002_02117a58();
     if (mUnk_1c > 0) {
@@ -402,49 +402,18 @@ struct Unkov002_02117c34 {
     /* 0c */ u8 pad_0c[0x4];
 };
 
-struct Unkov002_02116704 {
-    /* 0000 */ u8 mUnk_00[0x10];
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ s32 mUnk_18;
-    /* 001c */ s32 mUnk_1c;
-    /* 0020 */ s32 mUnk_20;
-    /* 0024 */ u8 pad_24[0x40];
-    /* 0064 */ u8 mUnk_64[0x2388];
-    /* 23ec */ u8 mUnk_23ec[0x190];
-    /* 257c */ CCaptureActorDataManage mUnk_257c;
-    /* 25b4 */ struct Unk02010668 *mUnk_25b4[8];
-    /* 25d4 */ s32 mUnk_25d4;
-    /* 25d8 */ s32 mUnk_25d8;
-    /* 25dc */ s32 mUnk_25dc;
-    /* 25e0 */ s32 mUnk_25e0;
-    /* 25e4 */ s32 mUnk_25e4;
-    /* 25e8 */ struct Unkov002_021172d0B *mUnk_25e8;
-    /* 25ec */ u8 pad_25ec[0x10];
-    /* 25fc */ struct Unkov002_02117c34 mUnk_25fc[16];
-    /* 26fc */ struct Unkov002_02117a58C **mUnk_26fc;
-    /* 2700 */ u8 pad_2700[0x2c];
-    /* 272c */ struct Unkov002_02117a58D **mUnk_272c;
-};
+void CReleaseScene::func_ov002_021172d0() {
+    CActorManage *v1;
+    CActorManage *v2;
 
-struct Unkov002_021172d0B {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-};
-
-void func_ov002_021172d0(struct Unkov002_02116704 *a0) {
-    struct Unkov002_021172d0B **v1;
-    struct Unkov002_021172d0B **v2;
-
-    v1 = &a0->mUnk_25e8;
-    ((UnkVirtuals *) v1)->func_v4();
-    (&a0->mUnk_257c)->func_0200e588();
-    (&a0->mUnk_257c)->func_0200e4f0(0x20);
-    v2 = &a0->mUnk_25e8;
-    ((UnkVirtuals *) v2)->func_v3(0x20);
-    MI_CpuFill8(a0->mUnk_25b4, 0, 0x34);
-    MI_CpuFill8(&a0->mUnk_25fc[0], 0, 0x1c0);
+    v1 = &mUnk_25e8;
+    v1->func_02012868();
+    mUnk_257c.func_0200e588();
+    mUnk_257c.func_0200e4f0(0x20);
+    v2 = &mUnk_25e8;
+    v2->func_v3(0x20);
+    MI_CpuFill8(mUnk_25b4, 0, 0x34);
+    MI_CpuFill8(&mUnk_25fc[0], 0, 0x1c0);
 }
 
 void CReleaseScene::func_ov002_0211734c() {

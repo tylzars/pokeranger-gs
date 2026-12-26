@@ -1022,6 +1022,7 @@ public:
     void func_ov002_0211734c();
     void func_ov002_021173e8();
     void func_ov002_021175d4();
+    void func_ov002_021172d0();
     s32 func_ov002_02117838();
     s32 func_ov002_0211791c();
     void func_ov002_02117a58();
