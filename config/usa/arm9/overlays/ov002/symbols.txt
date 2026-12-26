@@ -2176,7 +2176,6 @@ data_ov002_02120898 kind:data(any) addr:0x02120898
 _ZTS11CFieldScene kind:data(any) addr:0x021208a8
 data_ov002_021208b8 kind:data(any) addr:0x021208b8
 _ZTV11CFieldScene kind:data(any) addr:0x021208c8
-data_ov002_021208d0 kind:data(any) addr:0x021208d0
 @7515 kind:data(any) addr:0x02120908 local
 data_ov002_02120918 kind:data(any) addr:0x02120918
 data_ov002_02120928 kind:data(any) addr:0x02120928
@@ -2186,18 +2185,15 @@ data_ov002_02120950 kind:data(any) addr:0x02120950
 data_ov002_02120960 kind:data(any) addr:0x02120960
 _ZTI24IFieldTouchInputListener kind:data(any) addr:0x0212096c weak
 _ZTI22CFieldTargetLineHandle kind:data(any) addr:0x02120974 weak
-_ZTS22CFieldTargetLineHandle kind:data(any) addr:0x02120980 weak
-_ZTS24IFieldTouchInputListener kind:data(any) addr:0x0212099c weak
+_ZTS22CFieldTargetLineHandle kind:data(byte[25]) addr:0x02120980 weak
+_ZTS24IFieldTouchInputListener kind:data(byte[27]) addr:0x0212099c weak
 _ZTV22CFieldTargetLineHandle kind:data(any) addr:0x021209b8
-data_ov002_021209c0 kind:data(any) addr:0x021209c0
 _ZTI13CFieldContext kind:data(any) addr:0x021209d8
 _ZTI14CFieldContextP kind:data(any) addr:0x021209e0
 _ZTS13CFieldContext kind:data(any) addr:0x021209ec
 _ZTS14CFieldContextP kind:data(any) addr:0x021209fc
 _ZTV13CFieldContext kind:data(any) addr:0x02120a10
-data_ov002_02120a18 kind:data(any) addr:0x02120a18
 _ZTV14CFieldContextP kind:data(any) addr:0x02120aa8
-data_ov002_02120ab0 kind:data(any) addr:0x02120ab0
 data_ov002_02120b40 kind:data(any) addr:0x02120b40
 _ZTI17CFieldColorFilter kind:data(any) addr:0x02120b4c
 _ZTS17CFieldColorFilter kind:data(any) addr:0x02120b58
@@ -2207,16 +2203,13 @@ data_ov002_02120b8c kind:data(any) addr:0x02120b8c
 data_ov002_02120bdc kind:data(any) addr:0x02120bdc
 _ZTI30CFieldStationedActorDataManage kind:data(any) addr:0x02120c44
 _ZTV30CFieldStationedActorDataManage kind:data(any) addr:0x02120c50
-data_ov002_02120c58 kind:data(any) addr:0x02120c58
 _ZTS30CFieldStationedActorDataManage kind:data(any) addr:0x02120c60
 _ZTI22CFieldEventActorManage kind:data(any) addr:0x02120c84
 _ZTS22CFieldEventActorManage kind:data(any) addr:0x02120c90
 _ZTV22CFieldEventActorManage kind:data(any) addr:0x02120cac
-data_ov002_02120cb4 kind:data(any) addr:0x02120cb4
 _ZTI23CFieldActorEffectManage kind:data(any) addr:0x02120cd8
 _ZTS23CFieldActorEffectManage kind:data(any) addr:0x02120ce4
 _ZTV23CFieldActorEffectManage kind:data(any) addr:0x02120d00
-data_ov002_02120d08 kind:data(any) addr:0x02120d08
 _ZTI16CFieldButtonable kind:data(any) addr:0x02120d30
 _ZTI15CFieldTouchable kind:data(any) addr:0x02120d38
 _ZTI25IFieldButtonInputListener kind:data(any) addr:0x02120d40
@@ -2225,22 +2218,16 @@ _ZTI17CFieldNormalState kind:data(any) addr:0x02120d50
 _ZTI21CFieldNormalStateBase kind:data(any) addr:0x02120d5c
 _ZTS11CFieldState kind:data(any) addr:0x02120d68
 _ZTV16CFieldButtonable kind:data(any) addr:0x02120d78
-data_ov002_02120d80 kind:data(any) addr:0x02120d80
 _ZTV15CFieldTouchable kind:data(any) addr:0x02120d88
-data_ov002_02120d90 kind:data(any) addr:0x02120d90
 _ZTS15CFieldTouchable kind:data(any) addr:0x02120d98
 _ZTS16CFieldButtonable kind:data(any) addr:0x02120dac
 _ZTS17CFieldNormalState kind:data(any) addr:0x02120dc0
 _ZTS21CFieldNormalStateBase kind:data(any) addr:0x02120dd4
 _ZTV25IFieldButtonInputListener kind:data(any) addr:0x02120dec
-data_ov002_02120df4 kind:data(any) addr:0x02120df4
 _ZTS25IFieldButtonInputListener kind:data(any) addr:0x02120e08
 _ZTV24IFieldTouchInputListener kind:data(any) addr:0x02120e24
-data_ov002_02120e2c kind:data(any) addr:0x02120e2c
 _ZTV11CFieldState kind:data(any) addr:0x02120e44
-data_ov002_02120e4c kind:data(any) addr:0x02120e4c
 _ZTV17CFieldNormalState kind:data(any) addr:0x02120e64
-data_ov002_02120e6c kind:data(any) addr:0x02120e6c
 _ZTV21CFieldNormalStateBase kind:data(any) addr:0x02120e84
 data_ov002_02120ea4 kind:data(any) addr:0x02120ea4
 data_ov002_02120eb4 kind:data(any) addr:0x02120eb4
@@ -2249,14 +2236,12 @@ data_ov002_02120ec4 kind:data(any) addr:0x02120ec4
 data_ov002_02120ed0 kind:data(any) addr:0x02120ed0
 data_ov002_02120edc kind:data(any) addr:0x02120edc
 _ZTV25IFieldSystemEventListener kind:data(any) addr:0x02120ee8
-data_ov002_02120ef0 kind:data(any) addr:0x02120ef0
 data_ov002_02120ef4 kind:data(any) addr:0x02120ef4
 data_ov002_02120f04 kind:data(any) addr:0x02120f04
 _ZTS22CFieldTargetClearState kind:data(any) addr:0x02120f18 weak
 _ZTS25IFieldSystemEventListener kind:data(any) addr:0x02120f34 weak
 _ZTI22CFieldTargetClearState kind:data(any) addr:0x02120f50 weak
 _ZTV22CFieldTargetClearState kind:data(any) addr:0x02120f70
-data_ov002_02120f78 kind:data(any) addr:0x02120f78
 data_ov002_02120fa4 kind:data(any) addr:0x02120fa4
 @9317 kind:data(any) addr:0x02120fa8 local
 data_ov002_02120fc0 kind:data(any) addr:0x02120fc0
@@ -2272,7 +2257,6 @@ data_ov002_0212104c kind:data(any) addr:0x0212104c
 _ZTI18CFieldMapJumpState kind:data(any) addr:0x02121054
 _ZTS18CFieldMapJumpState kind:data(any) addr:0x02121060
 _ZTV18CFieldMapJumpState kind:data(any) addr:0x02121078
-data_ov002_02121080 kind:data(any) addr:0x02121080
 data_ov002_02121098 kind:data(any) addr:0x02121098
 _ZTI22CFieldRidePokemonState kind:data(any) addr:0x021210b0 weak
 _ZTS22CFieldRidePokemonState kind:data(byte[25]) addr:0x021210bc weak
@@ -2292,29 +2276,24 @@ _ZTV17CFieldToSignState kind:data(any) addr:0x021211d0
 _ZTI18CFieldToTitleState kind:data(any) addr:0x021211f0
 _ZTS18CFieldToTitleState kind:data(any) addr:0x021211fc
 _ZTV18CFieldToTitleState kind:data(any) addr:0x02121214
-data_ov002_0212121c kind:data(any) addr:0x0212121c
 _ZTI15CFieldMenuState kind:data(any) addr:0x02121234
 _ZTS15CFieldMenuState kind:data(any) addr:0x02121240
 _ZTV15CFieldMenuState kind:data(any) addr:0x02121254
 _ZTI20CFieldToFreeSkyState kind:data(any) addr:0x02121274
 _ZTS20CFieldToFreeSkyState kind:data(any) addr:0x02121280
 _ZTV20CFieldToFreeSkyState kind:data(any) addr:0x02121298
-data_ov002_021212a0 kind:data(any) addr:0x021212a0
 _ZTI21CFieldToEventSkyState kind:data(any) addr:0x021212b8
 _ZTS21CFieldToEventSkyState kind:data(any) addr:0x021212c4
 _ZTV21CFieldToEventSkyState kind:data(any) addr:0x021212dc
-data_ov002_021212e4 kind:data(any) addr:0x021212e4
-__FUNCTION__$5505 kind:data(any) addr:0x021212fc local
+__FUNCTION__$5505 kind:data(byte[5]) addr:0x021212fc local
 _ZTI22CFieldChapterJumpState kind:data(any) addr:0x02121304 weak
-_ZTS22CFieldChapterJumpState kind:data(any) addr:0x02121310 weak
+_ZTS22CFieldChapterJumpState kind:data(byte[25]) addr:0x02121310 weak
 _ZTV22CFieldChapterJumpState kind:data(any) addr:0x0212132c
-data_ov002_02121334 kind:data(any) addr:0x02121334
-@5534 kind:data(any) addr:0x0212134c local
+@5534 kind:data(byte[26]) addr:0x0212134c local
 @5535 kind:data(any) addr:0x02121368 local
 _ZTI18CFieldRestartState kind:data(any) addr:0x02121374
 _ZTS18CFieldRestartState kind:data(any) addr:0x02121380
 _ZTV18CFieldRestartState kind:data(any) addr:0x02121398
-data_ov002_021213a0 kind:data(any) addr:0x021213a0
 _ZTI17CFieldChargeState kind:data(any) addr:0x021213b8
 _ZTS17CFieldChargeState kind:data(any) addr:0x021213c4
 _ZTV17CFieldChargeState kind:data(any) addr:0x021213d8
@@ -2338,7 +2317,6 @@ _ZTV22CFieldPartyAbsorbState kind:data(any) addr:0x02121578
 _ZTI21CFieldToGameOverState kind:data(any) addr:0x02121598
 _ZTS21CFieldToGameOverState kind:data(any) addr:0x021215a4
 _ZTV21CFieldToGameOverState kind:data(any) addr:0x021215bc
-data_ov002_021215c4 kind:data(any) addr:0x021215c4
 data_ov002_021215dc kind:data(any) addr:0x021215dc
 data_ov002_021215ec kind:data(any) addr:0x021215ec
 _ZTI18CFieldPokemonState kind:data(any) addr:0x021215f8
@@ -2346,13 +2324,10 @@ _ZTI23CFieldEnemyPokemonState kind:data(any) addr:0x02121600
 _ZTS18CFieldPokemonState kind:data(any) addr:0x0212160c
 _ZTS23CFieldEnemyPokemonState kind:data(any) addr:0x02121624
 _ZTV23CFieldEnemyPokemonState kind:data(any) addr:0x02121640
-data_ov002_02121648 kind:data(any) addr:0x02121648
 _ZTV18CFieldPokemonState kind:data(any) addr:0x0212166c
-data_ov002_02121674 kind:data(any) addr:0x02121674
 _ZTI20CFieldCompanionState kind:data(any) addr:0x02121698
 _ZTS20CFieldCompanionState kind:data(any) addr:0x021216a4
 _ZTV20CFieldCompanionState kind:data(any) addr:0x021216bc
-data_ov002_021216c4 kind:data(any) addr:0x021216c4
 _ZTI25CFieldPartnerPokemonState kind:data(any) addr:0x021216e8 weak
 _ZTS25CFieldPartnerPokemonState kind:data(any) addr:0x021216f4 weak
 _ZTV25CFieldPartnerPokemonState kind:data(any) addr:0x02121710
@@ -2372,7 +2347,6 @@ _ZTS23IFieldCollisionListener kind:data(any) addr:0x0212181c
 _ZTI11CFieldActor kind:data(any) addr:0x02121838
 _ZTI9CFieldNpc kind:data(any) addr:0x02121858
 _ZTV14CFieldPartyNpc kind:data(any) addr:0x02121878
-data_ov002_02121880 kind:data(any) addr:0x02121880
 data_ov002_021218f0 kind:data(any) addr:0x021218f0
 data_ov002_0212190c kind:data(any) addr:0x0212190c
 _ZTI17CFieldActorManage kind:data(any) addr:0x02121924 weak
@@ -2382,32 +2356,19 @@ _ZTI24CFieldTargetObjectManage kind:data(any) addr:0x02121948 weak
 _ZTI28CFieldTargetObjectDropItem1P kind:data(any) addr:0x02121954 weak
 _ZTI26CFieldTargetObjectDropItem kind:data(any) addr:0x02121960 weak
 _ZTS17CFieldActorManage kind:data(any) addr:0x0212196c weak
-_ZTS18CFieldTargetObject kind:data(any) addr:0x02121980 weak
-_ZTS24CFieldTargetObjectManage kind:data(any) addr:0x02121998 weak
-_ZTS26CFieldTargetObjectDropItem kind:data(any) addr:0x021219b4 weak
-_ZTS28CFieldTargetObjectDropItem5P kind:data(any) addr:0x021219d4 weak
-_ZTS28CFieldTargetObjectDropItem3P kind:data(any) addr:0x021219f4 weak
-_ZTS28CFieldTargetObjectDropItem1P kind:data(any) addr:0x02121a14 weak
+_ZTS18CFieldTargetObject kind:data(byte[21]) addr:0x02121980 weak
+_ZTS24CFieldTargetObjectManage kind:data(byte[27]) addr:0x02121998 weak
+_ZTS26CFieldTargetObjectDropItem kind:data(byte[29]) addr:0x021219b4 weak
+_ZTS28CFieldTargetObjectDropItem5P kind:data(byte[31]) addr:0x021219d4 weak
+_ZTS28CFieldTargetObjectDropItem3P kind:data(byte[31]) addr:0x021219f4 weak
+_ZTS28CFieldTargetObjectDropItem1P kind:data(byte[31]) addr:0x02121a14 weak
 _ZTI18CFieldTargetObject kind:data(any) addr:0x02121a34 weak
 _ZTV24CFieldTargetObjectManage kind:data(any) addr:0x02121a54
-data_ov002_02121a5c kind:data(any) addr:0x02121a5c
 _ZTV28CFieldTargetObjectDropItem5P kind:data(any) addr:0x02121a80 weak
-data_ov002_02121a88 kind:data(any) addr:0x02121a88
-data_ov002_02121af8 kind:data(any) addr:0x02121af8
-data_ov002_02121b68 kind:data(any) addr:0x02121b68
 _ZTV28CFieldTargetObjectDropItem3P kind:data(any) addr:0x02121b80 weak
-data_ov002_02121b88 kind:data(any) addr:0x02121b88
-data_ov002_02121bf8 kind:data(any) addr:0x02121bf8
-data_ov002_02121c68 kind:data(any) addr:0x02121c68
 _ZTV28CFieldTargetObjectDropItem1P kind:data(any) addr:0x02121c80 weak
-data_ov002_02121c88 kind:data(any) addr:0x02121c88
-data_ov002_02121cf8 kind:data(any) addr:0x02121cf8
-data_ov002_02121d68 kind:data(any) addr:0x02121d68
 _ZTV18CFieldTargetObject kind:data(any) addr:0x02121d80
-data_ov002_02121d88 kind:data(any) addr:0x02121d88
-data_ov002_02121df8 kind:data(any) addr:0x02121df8
-data_ov002_02121e68 kind:data(any) addr:0x02121e68
-data_ov002_02121e80 kind:data(any) addr:0x02121e80
+@7752 kind:data(byte[10]) addr:0x02121e80 local
 _ZTI28CFieldTargetObjectSwitchOnce kind:data(any) addr:0x02121e8c
 _ZTS28CFieldTargetObjectSwitchOnce kind:data(byte[31]) addr:0x02121ea4
 _ZTV28CFieldTargetObjectSwitchOnce kind:data(any) addr:0x02121ec4
@@ -2433,16 +2394,13 @@ _ZTS26CFieldTargetObjectFallRock kind:data(any) addr:0x02122614
 _ZTS32CFieldTargetObjectFallRockGround kind:data(any) addr:0x02122634
 _ZTS32CFieldTargetObjectFallRockPlayer kind:data(any) addr:0x02122658
 _ZTV26CFieldTargetObjectFallRock kind:data(any) addr:0x0212267c
-data_ov002_02122684 kind:data(any) addr:0x02122684
 data_ov002_021226f4 kind:data(any) addr:0x021226f4
 data_ov002_02122764 kind:data(any) addr:0x02122764
 _ZTV32CFieldTargetObjectFallRockPlayer kind:data(any) addr:0x0212277c
-data_ov002_02122784 kind:data(any) addr:0x02122784
 data_ov002_021227f4 kind:data(any) addr:0x021227f4
 data_ov002_0212282c kind:data(any) addr:0x0212282c ambiguous
 data_ov002_02122864 kind:data(any) addr:0x02122864
 _ZTV32CFieldTargetObjectFallRockGround kind:data(any) addr:0x0212287c
-data_ov002_02122884 kind:data(any) addr:0x02122884
 data_ov002_021228f4 kind:data(any) addr:0x021228f4
 data_ov002_02122964 kind:data(any) addr:0x02122964
 _ZTI35CFieldTargetObjectStayRockExplosion kind:data(any) addr:0x0212297c
@@ -2452,28 +2410,23 @@ _ZTS26CFieldTargetObjectStayRock kind:data(any) addr:0x021229a0
 _ZTS35CFieldTargetObjectStayRockForAction kind:data(any) addr:0x021229c0
 _ZTS35CFieldTargetObjectStayRockExplosion kind:data(any) addr:0x021229e8
 _ZTV26CFieldTargetObjectStayRock kind:data(any) addr:0x02122a10
-data_ov002_02122a18 kind:data(any) addr:0x02122a18
 data_ov002_02122a88 kind:data(any) addr:0x02122a88
 data_ov002_02122af8 kind:data(any) addr:0x02122af8
 _ZTV35CFieldTargetObjectStayRockExplosion kind:data(any) addr:0x02122b10
-data_ov002_02122b18 kind:data(any) addr:0x02122b18
 data_ov002_02122b88 kind:data(any) addr:0x02122b88
 data_ov002_02122bf8 kind:data(any) addr:0x02122bf8
 _ZTV35CFieldTargetObjectStayRockForAction kind:data(any) addr:0x02122c10
-data_ov002_02122c18 kind:data(any) addr:0x02122c18
 data_ov002_02122c88 kind:data(any) addr:0x02122c88
 data_ov002_02122cf8 kind:data(any) addr:0x02122cf8
 _ZTI30CFieldTargetObjectClumbleFloor kind:data(any) addr:0x02122d10
 _ZTS30CFieldTargetObjectClumbleFloor kind:data(any) addr:0x02122d28
 _ZTV30CFieldTargetObjectClumbleFloor kind:data(any) addr:0x02122d4c
-data_ov002_02122d54 kind:data(any) addr:0x02122d54
 data_ov002_02122dc4 kind:data(any) addr:0x02122dc4
 data_ov002_02122e34 kind:data(any) addr:0x02122e34
 data_ov002_02122e4c kind:data(any) addr:0x02122e4c
 _ZTI28CFieldTargetObjectPokeSwitch kind:data(any) addr:0x02122e60
 _ZTS28CFieldTargetObjectPokeSwitch kind:data(any) addr:0x02122e78
 _ZTV28CFieldTargetObjectPokeSwitch kind:data(any) addr:0x02122e98
-data_ov002_02122ea0 kind:data(any) addr:0x02122ea0
 data_ov002_02122f10 kind:data(any) addr:0x02122f10
 data_ov002_02122f80 kind:data(any) addr:0x02122f80
 _ZTI28CFieldTargetObjectSuikunJump kind:data(any) addr:0x02122f98
@@ -2481,33 +2434,27 @@ _ZTI28CFieldTargetObjectRaikouJump kind:data(any) addr:0x02122fa4
 _ZTS28CFieldTargetObjectSuikunJump kind:data(any) addr:0x02122fb0
 _ZTS28CFieldTargetObjectRaikouJump kind:data(any) addr:0x02122fd0
 _ZTV28CFieldTargetObjectRaikouJump kind:data(any) addr:0x02122ff0
-data_ov002_02122ff8 kind:data(any) addr:0x02122ff8
 data_ov002_02123068 kind:data(any) addr:0x02123068
 data_ov002_021230d8 kind:data(any) addr:0x021230d8
 _ZTV28CFieldTargetObjectSuikunJump kind:data(any) addr:0x021230f0
-data_ov002_021230f8 kind:data(any) addr:0x021230f8
 data_ov002_02123168 kind:data(any) addr:0x02123168
 data_ov002_021231d8 kind:data(any) addr:0x021231d8
 _ZTV26CFieldTargetObjectDropItem kind:data(any) addr:0x021231f0
-data_ov002_021231f8 kind:data(any) addr:0x021231f8
 data_ov002_02123268 kind:data(any) addr:0x02123268
 data_ov002_021232d8 kind:data(any) addr:0x021232d8
 _ZTI31CFieldTargetObjectSplinterFloor kind:data(any) addr:0x021232f0
 _ZTS31CFieldTargetObjectSplinterFloor kind:data(any) addr:0x021232fc
 _ZTV31CFieldTargetObjectSplinterFloor kind:data(any) addr:0x02123320
-data_ov002_02123328 kind:data(any) addr:0x02123328
 data_ov002_02123398 kind:data(any) addr:0x02123398
 data_ov002_02123408 kind:data(any) addr:0x02123408
 _ZTI29CFieldTargetObjectFlyingPlate kind:data(any) addr:0x02123420
 _ZTS29CFieldTargetObjectFlyingPlate kind:data(any) addr:0x0212342c
 _ZTV29CFieldTargetObjectFlyingPlate kind:data(any) addr:0x0212344c
-data_ov002_02123454 kind:data(any) addr:0x02123454
 data_ov002_021234c4 kind:data(any) addr:0x021234c4
 data_ov002_02123534 kind:data(any) addr:0x02123534
 _ZTI27CFieldTargetObjectFallFloor kind:data(any) addr:0x0212354c
 _ZTS27CFieldTargetObjectFallFloor kind:data(any) addr:0x02123558
 _ZTV27CFieldTargetObjectFallFloor kind:data(any) addr:0x02123578
-data_ov002_02123580 kind:data(any) addr:0x02123580
 data_ov002_021235f0 kind:data(any) addr:0x021235f0
 data_ov002_02123660 kind:data(any) addr:0x02123660
 data_ov002_02123678 kind:data(any) addr:0x02123678
@@ -2537,9 +2484,7 @@ _ZTI30CFieldTargetObjectFallVertical kind:data(any) addr:0x02123f08
 _ZTS30CFieldTargetObjectFallVertical kind:data(byte[33]) addr:0x02123f20
 _ZTV30CFieldTargetObjectFallVertical kind:data(any) addr:0x02123f44
 _ZTV23IFieldCollisionListener kind:data(any) addr:0x02124044
-data_ov002_0212404c kind:data(any) addr:0x0212404c
 _ZTV11CFieldActor kind:data(any) addr:0x02124050
-data_ov002_02124058 kind:data(any) addr:0x02124058
 data_ov002_021240c8 kind:data(any) addr:0x021240c8
 _ZTS13CFieldPokemon kind:data(any) addr:0x021240cc weak
 _ZTI13CFieldPokemon kind:data(any) addr:0x021240dc weak
@@ -2548,26 +2493,21 @@ data_ov002_021241c4 kind:data(any) addr:0x021241c4
 _ZTI17CFieldWildPokemon kind:data(any) addr:0x021241cc weak
 _ZTS17CFieldWildPokemon kind:data(any) addr:0x021241d8 weak
 _ZTV17CFieldWildPokemon kind:data(any) addr:0x021241ec
-data_ov002_021241f4 kind:data(any) addr:0x021241f4
-data_ov002_02124264 kind:data(any) addr:0x02124264
-data_ov002_0212429c kind:data(any) addr:0x0212429c
-@7469 kind:data(any) addr:0x021242f8 local
-@7470 kind:data(any) addr:0x02124300 local
-@7471 kind:data(any) addr:0x0212430c local
-@7472 kind:data(any) addr:0x02124318 local
-@7473 kind:data(any) addr:0x02124324 local
-@7474 kind:data(any) addr:0x02124330 local
-@7475 kind:data(any) addr:0x02124338 local
-@7476 kind:data(any) addr:0x02124340 local
-@7486 kind:data(any) addr:0x0212434c local
+@7181 kind:data(any) addr:0x021242f8 local
+@7182 kind:data(byte[10]) addr:0x02124300 local
+@7183 kind:data(byte[10]) addr:0x0212430c local
+@7184 kind:data(byte[10]) addr:0x02124318 local
+@7185 kind:data(byte[9]) addr:0x02124324 local
+@7186 kind:data(any) addr:0x02124330 local
+@7187 kind:data(any) addr:0x02124338 local
+@7188 kind:data(byte[10]) addr:0x02124340 local
+@7198 kind:data(byte[5]) addr:0x0212434c local
 _ZTI25CFieldPokemonScriptManage kind:data(any) addr:0x02124354 weak
 _ZTV25CFieldPokemonScriptManage kind:data(any) addr:0x0212435c
-data_ov002_02124364 kind:data(any) addr:0x02124364
 _ZTS25CFieldPokemonScriptManage kind:data(any) addr:0x0212436c weak
 _ZTI23CFieldWildPokemonManage kind:data(any) addr:0x02124388 weak
 _ZTS23CFieldWildPokemonManage kind:data(any) addr:0x02124394 weak
 _ZTV23CFieldWildPokemonManage kind:data(any) addr:0x021243b0
-data_ov002_021243b8 kind:data(any) addr:0x021243b8
 _ZTS12CFieldPlayer kind:data(byte[15]) addr:0x021243dc weak
 _ZTI12CFieldPlayer kind:data(any) addr:0x021243ec weak
 _ZTV12CFieldPlayer kind:data(any) addr:0x0212440c
@@ -2575,29 +2515,26 @@ data_ov002_021244c8 kind:data(any) addr:0x021244c8
 data_ov002_021244e4 kind:data(any) addr:0x021244e4
 data_ov002_021244fc kind:data(any) addr:0x021244fc
 _ZTV19CFieldPlayerControl kind:data(any) addr:0x0212451c
-data_ov002_02124524 kind:data(any) addr:0x02124524
 data_ov002_02124554 kind:data(any) addr:0x02124554
 _ZTS17CFieldPlayerGauge kind:data(any) addr:0x02124568 weak
 _ZTI17CFieldPlayerGauge kind:data(any) addr:0x0212457c weak
 _ZTV17CFieldPlayerGauge kind:data(any) addr:0x021245a4
-data_ov002_02124614 kind:data(any) addr:0x02124614
-data_ov002_02124620 kind:data(any) addr:0x02124620
-data_ov002_0212462c kind:data(any) addr:0x0212462c
-data_ov002_02124634 kind:data(any) addr:0x02124634
+@6879 kind:data(byte[10]) addr:0x02124614 local
+@6880 kind:data(byte[10]) addr:0x02124620 local
+@6611 kind:data(byte[6]) addr:0x0212462c local
+@6620 kind:data(byte[7]) addr:0x02124634 local
 data_ov002_0212463c kind:data(byte[6]) addr:0x0212463c
 data_ov002_02124644 kind:data(byte[5]) addr:0x02124644
 _ZTI15CFieldNpcManage kind:data(any) addr:0x0212464c weak
 _ZTS15CFieldNpcManage kind:data(byte[18]) addr:0x02124658 weak
 _ZTV15CFieldNpcManage kind:data(any) addr:0x0212466c
 _ZTV9CFieldNpc kind:data(any) addr:0x02124698
-data_ov002_021246a0 kind:data(any) addr:0x021246a0
 data_ov002_02124710 kind:data(any) addr:0x02124710
 data_ov002_0212472c kind:data(any) addr:0x0212472c
 data_ov002_02124744 kind:data(any) addr:0x02124744
 _ZTI11CFieldUpper kind:data(any) addr:0x02124750
 _ZTS11CFieldUpper kind:data(any) addr:0x02124758
 _ZTV11CFieldUpper kind:data(any) addr:0x02124768
-data_ov002_02124770 kind:data(any) addr:0x02124770
 data_ov002_02124798 kind:data(any) addr:0x02124798
 data_ov002_021247b0 kind:data(any) addr:0x021247b0
 data_ov002_021247b4 kind:data(any) addr:0x021247b4
@@ -2611,15 +2548,11 @@ _ZTS16CUpperScreenBase kind:data(any) addr:0x02124a04
 _ZTS17CFieldUpperNormal kind:data(any) addr:0x02124a18
 _ZTS22CUpperScreenBaseReload kind:data(any) addr:0x02124a2c
 _ZTV22CUpperScreenBaseReload kind:data(any) addr:0x02124a48
-data_ov002_02124a50 kind:data(any) addr:0x02124a50
 _ZTV16CUpperScreenBase kind:data(any) addr:0x02124a88
-data_ov002_02124a90 kind:data(any) addr:0x02124a90
 _ZTV17CFieldUpperNormal kind:data(any) addr:0x02124ac8
-data_ov002_02124ad0 kind:data(any) addr:0x02124ad0
 _ZTI17CFieldUpperSingle kind:data(any) addr:0x02124b20
 _ZTS17CFieldUpperSingle kind:data(any) addr:0x02124b2c
 _ZTV17CFieldUpperSingle kind:data(any) addr:0x02124b40
-data_ov002_02124b48 kind:data(any) addr:0x02124b48
 _ZTI18CFieldUpperPokemon kind:data(any) addr:0x02124b80 weak
 _ZTS18CFieldUpperPokemon kind:data(byte[21]) addr:0x02124b8c weak
 _ZTV18CFieldUpperPokemon kind:data(any) addr:0x02124ba4
@@ -2630,11 +2563,10 @@ _ZTI16CFieldUpperLobby kind:data(any) addr:0x02124c44 weak
 _ZTS16CFieldUpperLobby kind:data(byte[19]) addr:0x02124c50 weak
 _ZTV16CFieldUpperLobby kind:data(any) addr:0x02124c64
 _ZTI11CCommuField kind:data(any) addr:0x02124ca4 weak
-_ZTS11CCommuField kind:data(any) addr:0x02124cb0 weak
-__FUNCTION__$6076 kind:data(any) addr:0x02124cc0 local
+_ZTS11CCommuField kind:data(byte[14]) addr:0x02124cb0 weak
+__FUNCTION__$5928 kind:data(any) addr:0x02124cc0 local
 _ZTV11CCommuField kind:data(any) addr:0x02124cd0
-data_ov002_02124cd8 kind:data(any) addr:0x02124cd8
-@6346 kind:data(any) addr:0x02124d14 local
+@6198 kind:data(byte[15]) addr:0x02124d14 local
 _ZTI12CCommuPlayer kind:data(any) addr:0x02124d24
 _ZTS12CCommuPlayer kind:data(byte[15]) addr:0x02124d30
 _ZTV12CCommuPlayer kind:data(any) addr:0x02124d40
@@ -2647,64 +2579,53 @@ _ZTV13CCommuPokemon kind:data(any) addr:0x02124e58
 _ZTI19CCommuPokemonManage kind:data(any) addr:0x02124f64 weak
 _ZTS19CCommuPokemonManage kind:data(any) addr:0x02124f70 weak
 _ZTV19CCommuPokemonManage kind:data(any) addr:0x02124f88
-data_ov002_02124f90 kind:data(any) addr:0x02124f90
 _ZTI13CCommuContext kind:data(any) addr:0x02124fb8 weak
 _ZTS13CCommuContext kind:data(any) addr:0x02124fc4 weak
 _ZTV13CCommuContext kind:data(any) addr:0x02124fd4
-data_ov002_02124fdc kind:data(any) addr:0x02124fdc
-data_ov002_02125088 kind:data(any) addr:0x02125088
-data_ov002_02125094 kind:data(any) addr:0x02125094
+@9785 kind:data(byte[9]) addr:0x02125088 local
+@9786 kind:data(byte[5]) addr:0x02125094 local
 _ZTI18CCommuPlayerManage kind:data(any) addr:0x0212509c weak
 _ZTS18CCommuPlayerManage kind:data(byte[21]) addr:0x021250a8 weak
 _ZTV18CCommuPlayerManage kind:data(any) addr:0x021250c0
 _ZTI19CCommuPlayerControl kind:data(any) addr:0x021250f0
 _ZTS19CCommuPlayerControl kind:data(any) addr:0x021250fc
 _ZTV19CCommuPlayerControl kind:data(any) addr:0x02125114
-data_ov002_0212511c kind:data(any) addr:0x0212511c
 data_ov002_0212514c kind:data(any) addr:0x0212514c
 data_ov002_02125160 kind:data(any) addr:0x02125160
 _ZTI23CCommuFieldMapJumpState kind:data(any) addr:0x02125168
 _ZTS23CCommuFieldMapJumpState kind:data(any) addr:0x02125174
 _ZTV23CCommuFieldMapJumpState kind:data(any) addr:0x02125190
-data_ov002_02125198 kind:data(any) addr:0x02125198
 data_ov002_021251b0 kind:data(any) addr:0x021251b0
 _ZTI21CCommuFieldClearState kind:data(any) addr:0x021251cc
 _ZTS21CCommuFieldClearState kind:data(any) addr:0x021251d8
 _ZTV21CCommuFieldClearState kind:data(any) addr:0x021251f0
-data_ov002_021251f8 kind:data(any) addr:0x021251f8
 _ZTI24CCommuFieldGameOverState kind:data(any) addr:0x02125210
 _ZTS24CCommuFieldGameOverState kind:data(any) addr:0x0212521c
 _ZTV24CCommuFieldGameOverState kind:data(any) addr:0x02125238
-data_ov002_02125240 kind:data(any) addr:0x02125240
 _ZTI25CCommuFieldToCaptureState kind:data(any) addr:0x02125258
 _ZTS25CCommuFieldToCaptureState kind:data(any) addr:0x02125264
 _ZTV25CCommuFieldToCaptureState kind:data(any) addr:0x02125280
-data_ov002_02125288 kind:data(any) addr:0x02125288
 _ZTI26CCommuFieldAreaChangeState kind:data(any) addr:0x021252a0 weak
 _ZTS26CCommuFieldAreaChangeState kind:data(any) addr:0x021252ac weak
 _ZTV26CCommuFieldAreaChangeState kind:data(any) addr:0x021252cc
-data_ov002_021252d4 kind:data(any) addr:0x021252d4
 _ZTI21CCommuWarpPointManage kind:data(any) addr:0x021252ec weak
 _ZTI15CCommuWarpPoint kind:data(any) addr:0x021252f8 weak
 _ZTS15CCommuWarpPoint kind:data(any) addr:0x02125304 weak
 _ZTS21CCommuWarpPointManage kind:data(any) addr:0x02125318 weak
 _ZTV21CCommuWarpPointManage kind:data(any) addr:0x02125330
-data_ov002_02125338 kind:data(any) addr:0x02125338
 _ZTV15CCommuWarpPoint kind:data(any) addr:0x0212535c weak
-data_ov002_02125364 kind:data(any) addr:0x02125364
 data_ov002_021253d4 kind:data(any) addr:0x021253d4
 _ZTS27CCommuFieldTargetClearState kind:data(any) addr:0x021253d8 weak
 _ZTI27CCommuFieldTargetClearState kind:data(any) addr:0x021253f8 weak
 _ZTV27CCommuFieldTargetClearState kind:data(any) addr:0x02125418
-data_ov002_02125420 kind:data(any) addr:0x02125420
 data_ov002_0212544c kind:data(any) addr:0x0212544c
 _ZTI30CCommuFieldPartnerPokemonState kind:data(any) addr:0x02125450
 _ZTS30CCommuFieldPartnerPokemonState kind:data(byte[33]) addr:0x0212545c
 _ZTV30CCommuFieldPartnerPokemonState kind:data(any) addr:0x02125480
 _ZTI30CCommuFieldAuthoringEventState kind:data(any) addr:0x021254ac weak
 _ZTV30CCommuFieldAuthoringEventState kind:data(any) addr:0x021254b8
-_ZTS30CCommuFieldAuthoringEventState kind:data(any) addr:0x021254d8 weak
-@6224 kind:data(any) addr:0x021254fc local
+_ZTS30CCommuFieldAuthoringEventState kind:data(byte[33]) addr:0x021254d8 weak
+@5973 kind:data(byte[11]) addr:0x021254fc local
 _ZTI19CCommuTextPrimitive kind:data(any) addr:0x02125508 weak
 _ZTS19CCommuTextPrimitive kind:data(byte[22]) addr:0x02125514 weak
 _ZTV19CCommuTextPrimitive kind:data(any) addr:0x0212552c
@@ -2723,11 +2644,10 @@ _ZTI22CCommuWaitingRoomState kind:data(any) addr:0x0212577c weak
 _ZTS22CCommuWaitingRoomState kind:data(byte[25]) addr:0x02125788 weak
 _ZTV22CCommuWaitingRoomState kind:data(any) addr:0x021257a4
 _ZTI13CReleaseScene kind:data(any) addr:0x021257c4 weak
-data_ov002_021257d0 kind:data(any) addr:0x021257d0
+__FUNCTION__$6652 kind:data(byte[13]) addr:0x021257d0 local
 _ZTS13CReleaseScene kind:data(any) addr:0x021257e0 weak
 _ZTV13CReleaseScene kind:data(any) addr:0x021257f0
-data_ov002_021257f8 kind:data(any) addr:0x021257f8
-@6619 kind:data(any) addr:0x02125830 local
+@6747 kind:data(byte[17]) addr:0x02125830 local
 data_ov002_02125844 kind:data(any) addr:0x02125844
 data_ov002_02125860 kind:data(any) addr:0x02125860
 data_ov002_02125d00 kind:data(any) addr:0x02125d00

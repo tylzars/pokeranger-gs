@@ -20,7 +20,6 @@ _ZTI18CPlayerStatusScene kind:data(any) addr:0x020d1e80 weak
 __FUNCTION__$5002 kind:data(any) addr:0x020d1e8c local
 _ZTS18CPlayerStatusScene kind:data(any) addr:0x020d1e9c weak
 _ZTV18CPlayerStatusScene kind:data(any) addr:0x020d1eb4
-data_ov017_020d1ebc kind:data(any) addr:0x020d1ebc
 data_ov017_020d1ef4 kind:data(any) addr:0x020d1ef4
 data_ov017_020d2224 kind:data(any) addr:0x020d2224
 @5441 kind:data(any) addr:0x020d2554 local

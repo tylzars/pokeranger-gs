@@ -139,15 +139,12 @@ data_ov025_020d27ac kind:data(any) addr:0x020d27ac
 data_ov025_020d27bc kind:data(any) addr:0x020d27bc
 _ZTS18CDoubleScreenScene kind:data(any) addr:0x020d27cc
 _ZTV18CDoubleScreenScene kind:data(any) addr:0x020d27e4
-data_ov025_020d27ec kind:data(any) addr:0x020d27ec
 data_ov025_020d2824 kind:data(any) addr:0x020d2824
 _ZTI20CDoubleScreenContext kind:data(any) addr:0x020d283c
 _ZTV20CDoubleScreenContext kind:data(any) addr:0x020d2844
-data_ov025_020d284c kind:data(any) addr:0x020d284c
 _ZTS20CDoubleScreenContext kind:data(any) addr:0x020d2850
 _ZTI24CDoubleScreenColorFilter kind:data(any) addr:0x020d2868
 _ZTV24CDoubleScreenColorFilter kind:data(any) addr:0x020d2874
-data_ov025_020d287c kind:data(any) addr:0x020d287c
 _ZTS24CDoubleScreenColorFilter kind:data(any) addr:0x020d288c
 data_ov025_020d28a8 kind:data(any) addr:0x020d28a8
 _ZTI25CDoubleScreenObjectManage kind:data(any) addr:0x020d2980 weak
@@ -155,14 +152,12 @@ _ZTS25CDoubleScreenObjectManage kind:data(any) addr:0x020d298c weak
 _ZTV25CDoubleScreenObjectManage kind:data(any) addr:0x020d29a8
 _ZTI18CDoubleScreenActor kind:data(any) addr:0x020d29d4 weak
 _ZTI19CDoubleScreenObject kind:data(any) addr:0x020d29e0 weak
-_ZTS18CDoubleScreenActor kind:data(any) addr:0x020d29ec weak
-_ZTS19CDoubleScreenObject kind:data(any) addr:0x020d2a04 weak
+_ZTS18CDoubleScreenActor kind:data(byte[21]) addr:0x020d29ec weak
+_ZTS19CDoubleScreenObject kind:data(byte[22]) addr:0x020d2a04 weak
 _ZTV19CDoubleScreenObject kind:data(any) addr:0x020d2a1c
-data_ov025_020d2a24 kind:data(any) addr:0x020d2a24
 _ZTV18CDoubleScreenActor kind:data(any) addr:0x020d2a7c
-data_ov025_020d2a84 kind:data(any) addr:0x020d2a84
-@3992 kind:data(any) addr:0x020d2adc local
-@3993 kind:data(any) addr:0x020d2ae4 local
+@4017 kind:data(byte[5]) addr:0x020d2adc local
+@4018 kind:data(byte[5]) addr:0x020d2ae4 local
 data_ov025_020d2b00 kind:bss addr:0x020d2b00
 @4898 kind:bss addr:0x020d2b04 local
 data_ov025_020d2b10 kind:bss addr:0x020d2b10

@@ -14,8 +14,7 @@ _ZN15CSubMap002Scene19func_ov012_020d0e58Ev kind:function(arm,size=0x22c) addr:0
 @4584 kind:data(any) addr:0x020d10bc local
 data_ov012_020d10f4 kind:data(any) addr:0x020d10f4 local
 _ZTI15CSubMap002Scene kind:data(any) addr:0x020d11a0 weak
-__FUNCTION__$4777 kind:data(any) addr:0x020d11ac local
-_ZTS15CSubMap002Scene kind:data(any) addr:0x020d11bc weak
+__FUNCTION__$4556 kind:data(byte[13]) addr:0x020d11ac local
+_ZTS15CSubMap002Scene kind:data(byte[18]) addr:0x020d11bc weak
 _ZTV15CSubMap002Scene kind:data(any) addr:0x020d11d0
-data_ov012_020d11d8 kind:data(any) addr:0x020d11d8
-@5087 kind:data(any) addr:0x020d1210 local
+@4866 kind:data(byte[19]) addr:0x020d1210 local

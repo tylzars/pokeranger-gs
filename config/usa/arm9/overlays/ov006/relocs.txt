@@ -69,7 +69,7 @@ from:0x020d05b0 kind:load to:0x0201dd18 module:main
 from:0x020d05b4 kind:load to:0x020b4da4 module:main
 from:0x020d05c4 kind:load to:0x0201d6b4 module:main
 from:0x020d05c8 kind:load to:0x020b4da4 module:main
-from:0x020d05e0 kind:load to:0x020a9ff0 module:main
+from:0x020d05e0 kind:load to:0x020a9fe8 add:0x8 module:main
 from:0x020d05e4 kind:load to:0x020d05ec module:overlay(6)
 from:0x020d05e8 kind:load to:0x020a2728 module:main
 from:0x020d060c kind:load to:0x020d05e0 module:overlay(6)

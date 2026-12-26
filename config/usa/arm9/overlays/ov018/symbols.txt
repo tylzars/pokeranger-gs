@@ -40,8 +40,7 @@ _ZN18CStylerCustomScene19func_ov018_020d3ff0Ev kind:function(arm,size=0x1118) ad
 @5110 kind:data(any) addr:0x020d5454 local
 @5117 kind:data(any) addr:0x020d56bc local
 _ZTI18CStylerCustomScene kind:data(any) addr:0x020d5940 weak
-__FUNCTION__$5164 kind:data(any) addr:0x020d594c local
-_ZTS18CStylerCustomScene kind:data(any) addr:0x020d595c weak
+__FUNCTION__$4940 kind:data(byte[13]) addr:0x020d594c local
+_ZTS18CStylerCustomScene kind:data(byte[21]) addr:0x020d595c weak
 _ZTV18CStylerCustomScene kind:data(any) addr:0x020d5974
-data_ov018_020d597c kind:data(any) addr:0x020d597c
-@6585 kind:data(any) addr:0x020d59b4 local
+@6361 kind:data(byte[22]) addr:0x020d59b4 local

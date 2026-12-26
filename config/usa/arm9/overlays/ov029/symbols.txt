@@ -50,4 +50,3 @@ data_ov029_020d1054 kind:data(any) addr:0x020d1054
 data_ov029_020d1064 kind:data(any) addr:0x020d1064
 _ZTS22CMultiPlayToFieldScene kind:data(any) addr:0x020d1074 weak
 _ZTV22CMultiPlayToFieldScene kind:data(any) addr:0x020d1090
-data_ov029_020d1098 kind:data(any) addr:0x020d1098 ambiguous

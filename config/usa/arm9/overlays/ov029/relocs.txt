@@ -159,7 +159,7 @@ from:0x020d0eac kind:load to:0x020d0ae0 module:overlay(29)
 from:0x020d0ebc kind:load to:0x020d1004 module:overlay(29)
 from:0x020d0ec0 kind:load to:0x020d0a90 module:overlay(29)
 from:0x020d0ed0 kind:load to:0x020d1034 module:overlay(29)
-from:0x020d0ed8 kind:load to:0x020a9ff0 module:main
+from:0x020d0ed8 kind:load to:0x020a9fe8 add:0x8 module:main
 from:0x020d0edc kind:load to:0x020d1074 module:overlay(29)
 from:0x020d0ee0 kind:load to:0x020a2728 module:main
 from:0x020d1094 kind:load to:0x020d0ed8 module:overlay(29)

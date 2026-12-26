@@ -13,7 +13,6 @@ data_ov005_020d0fa0 kind:data(any) addr:0x020d0fa0
 _ZTI21CCommuAreaChangeScene kind:data(any) addr:0x020d0fac weak
 _ZTS21CCommuAreaChangeScene kind:data(any) addr:0x020d0fb8 weak
 _ZTV21CCommuAreaChangeScene kind:data(any) addr:0x020d0fd0
-data_ov005_020d0fd8 kind:data(any) addr:0x020d0fd8
 data_ov005_020d1010 kind:data(any) addr:0x020d1010
 data_ov005_020d1040 kind:bss addr:0x020d1040
 data_ov005_020d1098 kind:bss addr:0x020d1098 ambiguous

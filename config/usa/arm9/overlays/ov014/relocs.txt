@@ -2,7 +2,7 @@ from:0x020d00cc kind:load to:0x020d015c add:0x8 module:overlay(14)
 from:0x020d00dc kind:arm_call to:0x0200119c module:main
 from:0x020d00fc kind:arm_call to:0x0200148c module:main
 from:0x020d011c kind:load to:0x020aa0f4 module:main
-from:0x020d0140 kind:load to:0x020a9ff0 module:main
+from:0x020d0140 kind:load to:0x020a9fe8 add:0x8 module:main
 from:0x020d0144 kind:load to:0x020d014c module:overlay(14)
 from:0x020d0148 kind:load to:0x020a2728 module:main
 from:0x020d0160 kind:load to:0x020d0140 module:overlay(14)

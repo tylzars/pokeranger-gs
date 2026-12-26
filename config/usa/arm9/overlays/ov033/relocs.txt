@@ -92,7 +92,7 @@ from:0x020d07ac kind:arm_call to:0x02009e6c module:main
 from:0x020d07c8 kind:arm_call to:0x02009e60 module:main
 from:0x020d07d4 kind:load to:0x020aa7a0 module:main
 from:0x020d07f8 kind:arm_call to:0x0200119c module:main
-from:0x020d0820 kind:load to:0x020a9ff0 module:main
+from:0x020d0820 kind:load to:0x020a9fe8 add:0x8 module:main
 from:0x020d0824 kind:load to:0x020d082c module:overlay(33)
 from:0x020d0828 kind:load to:0x020a2728 module:main
 from:0x020d0840 kind:load to:0x020d0820 module:overlay(33)

@@ -406,15 +406,12 @@ _ZTS10CDemoScene kind:data(any) addr:0x020dcdcc
 data_ov028_020dcddc kind:data(any) addr:0x020dcddc
 data_ov028_020dcdec kind:data(any) addr:0x020dcdec
 _ZTV10CDemoScene kind:data(any) addr:0x020dcdfc
-data_ov028_020dce04 kind:data(any) addr:0x020dce04
 data_ov028_020dce40 kind:data(any) addr:0x020dce40
 _ZTI12CDemoContext kind:data(any) addr:0x020dce50
 _ZTV12CDemoContext kind:data(any) addr:0x020dce58
-data_ov028_020dce60 kind:data(any) addr:0x020dce60
 _ZTS12CDemoContext kind:data(any) addr:0x020dce64
 _ZTIN16CDemoColorFilter5CDrawE kind:data(any) addr:0x020dce74
 _ZTVN16CDemoColorFilter5CDrawE kind:data(any) addr:0x020dce80
-data_ov028_020dce88 kind:data(any) addr:0x020dce88
 data_ov028_020dce98 kind:data(any) addr:0x020dce98
 data_ov028_020dceb4 kind:data(any) addr:0x020dceb4
 _ZTI17CDemoObjectManage kind:data(any) addr:0x020dcfbc weak
@@ -427,33 +424,25 @@ _ZTS10CDemoActor kind:data(any) addr:0x020dd02c
 _ZTS11CDemoObject kind:data(any) addr:0x020dd03c
 _ZTSN11CDemoObject5CDrawE kind:data(any) addr:0x020dd04c
 _ZTVN11CDemoObject5CDrawE kind:data(any) addr:0x020dd064
-data_ov028_020dd06c kind:data(any) addr:0x020dd06c
 _ZTV11CDemoObject kind:data(any) addr:0x020dd07c
-data_ov028_020dd084 kind:data(any) addr:0x020dd084
 _ZTIN10CDemoActor5CDrawE kind:data(any) addr:0x020dd0dc
 _ZTSN10CDemoActor5CDrawE kind:data(any) addr:0x020dd0e8
 _ZTVN10CDemoActor5CDrawE kind:data(any) addr:0x020dd100
-data_ov028_020dd108 kind:data(any) addr:0x020dd108
 _ZTV10CDemoActor kind:data(any) addr:0x020dd118
-data_ov028_020dd120 kind:data(any) addr:0x020dd120
 _ZTI22CDemoTextureDataManage kind:data(any) addr:0x020dd178
 _ZTV22CDemoTextureDataManage kind:data(any) addr:0x020dd180
-data_ov028_020dd188 kind:data(any) addr:0x020dd188
 _ZTS22CDemoTextureDataManage kind:data(any) addr:0x020dd190
 _ZTI28CDemoLargeBmpMapLayerObjects kind:data(any) addr:0x020dd1ac weak
 _ZTI16CDemoLargeBmpMap kind:data(any) addr:0x020dd1b8 weak
 _ZTI26CDemoLargeBmpMapLayerPlane kind:data(any) addr:0x020dd1c4 weak
-_ZTS16CDemoLargeBmpMap kind:data(any) addr:0x020dd1d0 weak
+_ZTS16CDemoLargeBmpMap kind:data(byte[19]) addr:0x020dd1d0 weak
 _ZTV26CDemoLargeBmpMapLayerPlane kind:data(any) addr:0x020dd1e4
-data_ov028_020dd1ec kind:data(any) addr:0x020dd1ec
 _ZTV28CDemoLargeBmpMapLayerObjects kind:data(any) addr:0x020dd1fc
-data_ov028_020dd204 kind:data(any) addr:0x020dd204
 _ZTV16CDemoLargeBmpMap kind:data(any) addr:0x020dd214
-data_ov028_020dd21c kind:data(any) addr:0x020dd21c
-_ZTS26CDemoLargeBmpMapLayerPlane kind:data(any) addr:0x020dd22c weak
-_ZTS28CDemoLargeBmpMapLayerObjects kind:data(any) addr:0x020dd24c weak
-@7281 kind:data(any) addr:0x020dd26c local
-@7351 kind:data(any) addr:0x020dd280 local
+_ZTS26CDemoLargeBmpMapLayerPlane kind:data(byte[29]) addr:0x020dd22c weak
+_ZTS28CDemoLargeBmpMapLayerObjects kind:data(byte[31]) addr:0x020dd24c weak
+@7196 kind:data(byte[17]) addr:0x020dd26c local
+@7266 kind:data(any) addr:0x020dd280 local
 _ZTS9CDemoLine kind:data(byte[11]) addr:0x020dd28c weak
 _ZTI9CDemoLine kind:data(any) addr:0x020dd298 weak
 _ZTV9CDemoLine kind:data(any) addr:0x020dd2a4
@@ -494,21 +483,17 @@ _ZTV15CDemoErrorState kind:data(any) addr:0x020dd530
 _ZTS9CDemoWave kind:data(any) addr:0x020dd550
 _ZTI9CDemoWave kind:data(any) addr:0x020dd55c
 _ZTV9CDemoWave kind:data(any) addr:0x020dd568
-data_ov028_020dd570 kind:data(any) addr:0x020dd570
 _ZTI10CDemoCloud kind:data(any) addr:0x020dd588
 _ZTS10CDemoCloud kind:data(any) addr:0x020dd594
 _ZTV10CDemoCloud kind:data(any) addr:0x020dd5a4
-data_ov028_020dd5ac kind:data(any) addr:0x020dd5ac
 _ZTS8CDemoSky kind:data(any) addr:0x020dd5c4
 _ZTI8CDemoSky kind:data(any) addr:0x020dd5d0
 _ZTV8CDemoSky kind:data(any) addr:0x020dd5dc
-data_ov028_020dd5e4 kind:data(any) addr:0x020dd5e4
 @6681 kind:data(byte[10]) addr:0x020dd63c local
 _ZTI15CGameTitleScene kind:data(any) addr:0x020dd648
 data_ov028_020dd654 kind:data(any) addr:0x020dd654
 _ZTS15CGameTitleScene kind:data(any) addr:0x020dd664
 _ZTV15CGameTitleScene kind:data(any) addr:0x020dd678
-data_ov028_020dd680 kind:data(any) addr:0x020dd680
 data_ov028_020dd6bc kind:data(any) addr:0x020dd6bc
 data_ov028_020dd6d0 kind:data(any) addr:0x020dd6d0
 data_ov028_020dd6dc kind:data(any) addr:0x020dd6dc

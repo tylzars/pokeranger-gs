@@ -335,7 +335,6 @@ data_ov023_020d8b8c kind:data(any) addr:0x020d8b8c
 _ZTS11CWaterScene kind:data(any) addr:0x020d8b9c
 data_ov023_020d8bac kind:data(any) addr:0x020d8bac
 _ZTV11CWaterScene kind:data(any) addr:0x020d8bbc
-data_ov023_020d8bc4 kind:data(any) addr:0x020d8bc4
 data_ov023_020d8bfc kind:data(any) addr:0x020d8bfc
 _ZTI13CWaterContext kind:data(any) addr:0x020d8c0c weak
 _ZTV13CWaterContext kind:data(any) addr:0x020d8c14
@@ -345,36 +344,30 @@ _ZTS13CWaterContext kind:data(any) addr:0x020d8c24 weak
 _ZTI17CWaterColorFilter kind:data(any) addr:0x020d8c48 weak
 _ZTS17CWaterColorFilter kind:data(any) addr:0x020d8c54 weak
 _ZTV17CWaterColorFilter kind:data(any) addr:0x020d8c68
-data_ov023_020d8c70 kind:data(any) addr:0x020d8c70
 data_ov023_020d8c80 kind:data(any) addr:0x020d8c80
 _ZTI11CWaterState kind:data(any) addr:0x020d8e04 weak
 _ZTI17CWaterNormalState kind:data(any) addr:0x020d8e0c weak
 _ZTS11CWaterState kind:data(any) addr:0x020d8e18 weak
 _ZTS17CWaterNormalState kind:data(any) addr:0x020d8e28 weak
 _ZTV17CWaterNormalState kind:data(any) addr:0x020d8e3c
-data_ov023_020d8e44 kind:data(any) addr:0x020d8e44
 @7442 kind:data(any) addr:0x020d8e58 local
 _ZTI16CWaterEventState kind:data(any) addr:0x020d8e60 weak
 _ZTS16CWaterEventState kind:data(any) addr:0x020d8e6c weak
 _ZTV16CWaterEventState kind:data(any) addr:0x020d8e80
-data_ov023_020d8e88 kind:data(any) addr:0x020d8e88
 _ZTI15CWaterInfoState kind:data(any) addr:0x020d8e9c weak
 _ZTS15CWaterInfoState kind:data(any) addr:0x020d8ea8 weak
 _ZTV15CWaterInfoState kind:data(any) addr:0x020d8ebc
-data_ov023_020d8ec4 kind:data(any) addr:0x020d8ec4
 _ZTI19CWaterGameOverState kind:data(any) addr:0x020d8ed8 weak
 _ZTS19CWaterGameOverState kind:data(any) addr:0x020d8ee4 weak
 _ZTV19CWaterGameOverState kind:data(any) addr:0x020d8efc
 _ZTI23CWaterEnemyObjectManage kind:data(any) addr:0x020d8f18 weak
 _ZTS23CWaterEnemyObjectManage kind:data(any) addr:0x020d8f24 weak
 _ZTV23CWaterEnemyObjectManage kind:data(any) addr:0x020d8f40
-data_ov023_020d8f48 kind:data(any) addr:0x020d8f48
 _ZTI11CWaterActor kind:data(any) addr:0x020d8f6c weak
 _ZTI17CWaterEnemyObject kind:data(any) addr:0x020d8f78 weak
 _ZTS11CWaterActor kind:data(any) addr:0x020d8f84 weak
 _ZTS17CWaterEnemyObject kind:data(any) addr:0x020d8f94 weak
 _ZTV17CWaterEnemyObject kind:data(any) addr:0x020d8fa8
-data_ov023_020d8fb0 kind:data(any) addr:0x020d8fb0
 _ZTI22CWaterShotObjectManage kind:data(any) addr:0x020d9008 weak
 _ZTS22CWaterShotObjectManage kind:data(byte[25]) addr:0x020d9014 weak
 _ZTV22CWaterShotObjectManage kind:data(any) addr:0x020d9030 weak
@@ -393,16 +386,13 @@ _ZTS12CWaterPlayer kind:data(byte[15]) addr:0x020d921c weak
 _ZTV12CWaterPlayer kind:data(any) addr:0x020d922c
 _ZTI19CWaterPlayerControl kind:data(any) addr:0x020d928c weak
 _ZTV19CWaterPlayerControl kind:data(any) addr:0x020d9294
-data_ov023_020d929c kind:data(any) addr:0x020d929c
 _ZTS19CWaterPlayerControl kind:data(any) addr:0x020d92a0 weak
 _ZTI11CWaterGauge kind:data(any) addr:0x020d92b8 weak
 _ZTS11CWaterGauge kind:data(any) addr:0x020d92c4 weak
 _ZTV11CWaterGauge kind:data(any) addr:0x020d92d4
-data_ov023_020d92dc kind:data(any) addr:0x020d92dc
 _ZTI21CWaterEnvEffectManage kind:data(any) addr:0x020d92ec weak
 _ZTS21CWaterEnvEffectManage kind:data(any) addr:0x020d92f8 weak
 _ZTV21CWaterEnvEffectManage kind:data(any) addr:0x020d9310
-data_ov023_020d9318 kind:data(any) addr:0x020d9318
 _ZTI15CWaterEnvEffect kind:data(any) addr:0x020d933c
 _ZTS15CWaterEnvEffect kind:data(byte[18]) addr:0x020d9348
 _ZTV15CWaterEnvEffect kind:data(any) addr:0x020d935c
