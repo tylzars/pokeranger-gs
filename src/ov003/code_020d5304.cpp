@@ -60,10 +60,10 @@ void UnkStruct_020d5304::func_ov003_020d5610() {
     Unk02010668 *v1;
     Unk02010668 *v2;
 
-    ((UnkStruct_0205aec4 *) &mUnk_3a8)->func_0205b3b4(3);
+    mUnk_3a8.func_0205b3b4(3);
     mUnk_3a8.func_0205afe4(0x18f9, &data_ov003_0211e4dc, 0x65);
-    ((UnkStruct_0205aec4 *) &mUnk_3a8)->func_0205b4b8(1);
-    ((UnkStruct_0205aec4 *) &mUnk_3a8)->func_0205b294(0x1001);
+    mUnk_3a8.func_0205b4b8(1);
+    mUnk_3a8.func_0205b294(0x1001);
     v1 = data_ov003_0211e4dc.func_0200e61c(0x1000163, 1, 0x45);
     if (v1) {
         mUnk_00.func_02010668(v1, 0);

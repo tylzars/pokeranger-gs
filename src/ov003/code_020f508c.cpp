@@ -1384,7 +1384,7 @@ void CCapturePokemon::func_ov003_020f741c() {
     if (v2 != 0) {
         v2->func_ov003_020f7fe8();
     }
-    data_ov003_0211e4dc.func_0200e920((struct Unk02010668 *) mUnk_1c);
+    data_ov003_0211e4dc.func_0200e920(mUnk_1c);
     func_02010668(0, 0);
     (&data_020ab014)->func_0200c530();
     func_02001034((s32) &data_020aa0c8, (s32) 3);

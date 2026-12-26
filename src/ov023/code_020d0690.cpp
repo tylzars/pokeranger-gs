@@ -53,7 +53,7 @@ void CWaterContext::func_ov023_020d0690() {
     mUnk_1858 = -1;
     mUnk_1874 = -1;
     v4 = 0x6aa;
-    if (((u32) (((struct Unkov023_020d0690T *) data_020bd32c.mUnk_00)->mUnk_00[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f &
+    if (((u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f &
          0xff) != 0) {
         v4 += 0xb;
     }
@@ -70,7 +70,7 @@ void CWaterContext::func_ov023_020d0690() {
     mUnk_1870->func_0205a2a8(mUnk_18.mUnk_72c, 0);
     mUnk_1870->func_0205a4dc(0, -0xa8000);
     func_0205a38c((struct Unk0205a38cZ *) mUnk_1870,
-                  ((struct Unkov023_020d0690T *) data_020bd32c.mUnk_00)->mUnk_3e[data_020bd32c.mUnk_04].mUnk_00);
+                  data_020bd32c.mUnk_00->mUnk_3e[data_020bd32c.mUnk_04].mUnk_00);
     v8 = mUnk_1870;
     v8->mUnk_1618 = 0;
     v8->func_0205a3a4(1);

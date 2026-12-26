@@ -995,7 +995,7 @@ void CFieldContext::func_v9(struct Unk02022d24Y *a1) {
     if (v12) {
         v13 = v12->mUnk_00;
         if (v11 != v13) {
-            mUnk_1dfc.func_0200e920((struct Unk02010668 *) v12);
+            mUnk_1dfc.func_0200e920(v12);
             v12 = 0;
         }
     }

@@ -87,7 +87,7 @@ s32 GetDataPort(void) {
 }
 
 ScanParam *GetScanParameter(void) {
-    return (ScanParam *) (GetWirelessLink()->mScanParam);
+    return GetWirelessLink()->mScanParam;
 }
 
 s32 GetSendBufferSize(void) {

@@ -3117,7 +3117,7 @@ void CCapturePlayer::func_ov003_020e2784() {
 }
 
 s32 Unkov003_020e27c0Z::func_ov003_020e27c0(u16 *a1) {
-    return (u16) (mUnk_0e * (((Unkov003_020e27c0Y *) data_020b7ca4.func_02042074(*a1))->mUnk_04 << 8) >> 0x10);
+    return (u16) (mUnk_0e * ((data_020b7ca4.func_02042074(*a1))->mUnk_04 << 8) >> 0x10);
 }
 
 struct Unkov003_020e27f8E {

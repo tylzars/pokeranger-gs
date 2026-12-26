@@ -762,7 +762,7 @@ void CFieldTargetClearState::func_v0(s32 a1, s32 a2) {
                 ((&mUnk_7a8->mUnk_1d8))->func_0204f3a8(6);
                 mUnk_7a8->func_ov002_020f7764(0x21f, -1);
                 mUnk_7ac->func_ov002_020f7764(0x7fca, -1);
-                mUnk_78[mUnk_74] = (CFieldPokemon *) mUnk_7a8;
+                mUnk_78[mUnk_74] = mUnk_7a8;
                 mUnk_98[mUnk_74] = mUnk_7a8->mUnk_838->mUnk_56;
                 mUnk_74++;
                 mUnk_54 = 1;
@@ -775,7 +775,7 @@ void CFieldTargetClearState::func_v0(s32 a1, s32 a2) {
                     data_020b617c.func_0202208c(0x20);
                 }
             } else if (mUnk_74 == 0) {
-                mUnk_78[mUnk_74] = (CFieldPokemon *) mUnk_7a8;
+                mUnk_78[mUnk_74] = mUnk_7a8;
                 mUnk_98[mUnk_74] = mUnk_7a8->mUnk_838->mUnk_56;
                 mUnk_74++;
                 mUnk_54 = 0;

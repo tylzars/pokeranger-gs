@@ -234,7 +234,7 @@ void Unkov003_020ea56cV::func_ov003_020ea4ec() {
     mUnk_4b4.func_0200ecd8();
     mUnk_d8->func_02002150();
     mUnk_f0 = 0;
-    v1 = (struct Unk02010668 *) mUnk_f8.mUnk_1c;
+    v1 = mUnk_f8.mUnk_1c;
     if (v1 != 0) {
         mUnk_4b4.func_0200e920(v1);
         mUnk_f8.func_02010668(0, 0);

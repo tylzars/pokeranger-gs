@@ -296,7 +296,7 @@ void CFieldTargetObjectManage::func_ov002_020ed57c(struct Unk01ff8050B **a1) {
             }
         }
     }
-    ((CCommuFieldUpper *) v3)->func_0204c234(v1);
+    v3->func_0204c234(v1);
 }
 
 void CFieldTargetObjectManage::func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, UnkStruct_020422a4 *a3) {
@@ -324,7 +324,7 @@ void CFieldTargetObjectManage::func_ov002_020ed750(s32 a1, class CFieldContext *
         for (v1 = 0; v1 < mUnk_04; v1++) {
             v2 = (CFieldTargetObject *) mUnk_08[v1];
             if (v2 && v2->mUnk_04_0 != 0) {
-                v2->func_v50((CFieldContext *) a2, a3->func_02043e98((u16) v2->mUnk_08), (s32) a3);
+                v2->func_v50(a2, a3->func_02043e98((u16) v2->mUnk_08), (s32) a3);
             }
         }
     }

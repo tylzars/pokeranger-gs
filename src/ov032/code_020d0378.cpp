@@ -54,8 +54,8 @@ void CDownloadMissionRestartScene::LoadResource() {
     u32 v1;
 
     mUnk_10 = 0;
-    v1 = (*(struct Unkov032_020d0378W *) &data_020bd32c)
-             .mUnk_00->mUnk_32[(*(struct Unkov032_020d0378W *) &data_020bd32c).mUnk_04]
+    v1 = (*&data_020bd32c)
+             .mUnk_00->mUnk_32[(*&data_020bd32c).mUnk_04]
              .mUnk_00;
     if (v1 >= 0x2d && v1 <= 0x32) {
         mUnk_14 = v1 - 0x2d;

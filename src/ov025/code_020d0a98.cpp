@@ -92,7 +92,7 @@ struct Unk020bd32c_28 {
 };
 
 s32 func_ov025_020d0bd0(void) {
-    return (u32) ((*(Unk020bd32c_28 *) &data_020bd32c).mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f & 0xff;
+    return (u32) ((*&data_020bd32c).mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f & 0xff;
 }
 
 s32 func_ov025_020d0bf4(s32 *a0) {

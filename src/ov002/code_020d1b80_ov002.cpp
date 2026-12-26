@@ -547,7 +547,7 @@ void CFieldScene::func_v3() {
     func_ov002_020d3660();
     data_020b4da4.func_0201dd18();
     v3 = 0;
-    v4 = (*(struct Unk020bd32c_12 *) &data_020bd32c).mUnk_00->mUnk_1a8[data_020bd32c.mUnk_04];
+    v4 = (*&data_020bd32c).mUnk_00->mUnk_1a8[data_020bd32c.mUnk_04];
     v5 = data_020bd32c.func_0205d16c();
     switch (v5) {
         case 1:
