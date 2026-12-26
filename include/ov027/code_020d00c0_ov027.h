@@ -95,5 +95,11 @@ s32 func_ov027_020d05b0(void);
 void func_ov027_020d05d8(struct Unkov027_020d05d8 *a0);
 s32 func_ov027_020d06c0(void);
 s32 func_ov027_020d0818(void);
+#ifdef __cplusplus
+extern "C" {
+#endif
 s32 func_ov027_020d0c74(void);
+#ifdef __cplusplus
+}
+#endif
 s32 func_ov027_020d0d4c(void);

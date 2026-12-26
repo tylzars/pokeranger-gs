@@ -61,7 +61,13 @@ void GetArcFileId(FSFileID *fileIdOut);
 #endif
 
 u32 GetArcFileOffset(u32 a0);
+#ifdef __cplusplus
+extern "C" {
+#endif
 s32 NNS_SndArcReadFile(u32 a0, void *a1, s32 a2, s32 a3);
+#ifdef __cplusplus
+}
+#endif
 
 #include "sound_archive_stream_player.h"
 

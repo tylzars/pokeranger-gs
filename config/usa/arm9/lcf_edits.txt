@@ -1,5 +1,4 @@
 # place / alias / inner edits for the linker script, see tools/lcf_force_active.py.
-alias _Z18NNS_SndArcReadFilejPvii NNS_SndArcReadFile 0
 alias func_02079aec MI_SendGXCommandAsyncFast 0
 alias func_0207b2f4 SND_GetPlayerStatus 0
 alias func_02085004 WM_SetIndCallback 0
@@ -339,8 +338,6 @@ alias _Z19func_ov027_020d07e8v func_ov027_020d07e8 0
 alias _Z19func_ov027_020d08a4iPFizEi func_ov027_020d08a4 0
 alias _Z19func_ov027_020d0c48v func_ov027_020d0c48 0
 alias _Z19func_ov027_020d0c50v func_ov027_020d0c50 0
-alias _Z19func_ov027_020d0c74v func_ov027_020d0c74 0
-alias _Z19func_ov027_020d1484i func_ov027_020d1484 0
 alias _Z19func_ov027_020d2048ii func_ov027_020d2048 0
 alias _Z19func_ov027_020d69e0Pv _ZN24UnkStruct_ov027_020d68c019func_ov027_020d69e0Ev 0
 alias _Z15GetWirelessRolev GetWirelessRole 0
@@ -348,7 +345,6 @@ alias _Z19IsWirelessConnectedv IsWirelessConnected 0
 alias _Z13GetChildTablev GetChildTable 0
 alias _Z11GetTransferv GetTransfer 0
 alias _Z11ReadMacHeadi ReadMacHead 0
-alias _Z29RequestLinkDisconnectChildreni RequestLinkDisconnectChildren 0
 alias _Z19func_ov027_020db65cPvi _ZN15CRangerNetScene19func_ov027_020db65cEi 0
 alias _Z19func_ov027_020e25d4Pv _ZN24UnkStruct_ov027_020e24d419func_ov027_020e25d4Ev 0
 alias _Z19func_ov027_020e28a4Pii _ZN24UnkStruct_ov027_020e263419func_ov027_020e28a4Ei 0
@@ -392,7 +388,6 @@ alias func_01ff8000 _Z13func_01ff8000P11Unk0200ce0ciii 0
 alias func_01ff8050 _Z13func_01ff8050PPPFizE 0
 alias func_01ff806c _ZN17CDLChainProcessor13func_01ff806cEi 0
 alias func_01ff80ec _ZN17CDLChainProcessor13func_01ff80ecEv 0
-alias NitroStartUp _Z12NitroStartUpi 0
 alias OSi_ReferSymbol _Z15OSi_ReferSymbolPKv 0
 alias func_02000d1c _Z13func_02000d1cv 0
 alias func_02000e38 _ZN5CHeap13func_02000e38EPv 0
@@ -406,8 +401,6 @@ alias func_02001034 _Z13func_02001034ii 0
 alias func_02001038 _ZN11Unk020011cc13func_02001038EiPv 0
 alias func_0200104c _ZN11Unk020011cc13func_0200104cEi 0
 alias func_02001068 _ZN11Unk020011cc13func_02001068Ev 0
-alias func_020010ec _Z13func_020010ecii 0
-alias func_02001124 _Z13func_02001124Pv 0
 alias func_0200113c _Z13func_0200113ci 0
 alias func_02001154 _Z13func_02001154v 0
 alias AllocArray _Z10AllocArrayi 0
@@ -5690,10 +5683,7 @@ alias _Z17SetRequestedStatez _Z17SetRequestedStatei 0
 alias _Z15GetBeaconBufferz _Z15GetBeaconBufferv 0
 alias _Z15GetWirelessGgidz _Z15GetWirelessGgidv 0
 alias _Z17GetGameTagMatchIdz _Z17GetGameTagMatchIdv 0
-alias _Z11SplitPeerIdjPiS_ SplitPeerId 0
 alias _Z24InvalidateLinkScanBufferP17Unkov027_020da5a8 InvalidateLinkScanBuffer 0
-alias _Z17NopLinkScanResultv NopLinkScanResult 0
-alias _Z18NopLinkParentEventv NopLinkParentEvent 0
 alias _Z29RequestLinkSetParentParameterz RequestLinkSetParentParameter 0
 alias _Z22RequestLinkStartParentz RequestLinkStartParent 0
 alias _Z18RequestLinkEndScanz RequestLinkEndScan 0
@@ -6989,10 +6979,7 @@ alias func_02067780 _Z13func_02067780PP12IUnk02067768i 0
 alias func_020677d8 _Z13func_020677d8P11Unk020677d8i 0
 alias func_02067818 _Z13func_02067818P11Unk02067818i 0
 alias func_020678a4 _Z13func_020678a4P11Unk02067818i 0
-alias WVR_StartUpAsync _Z16WVR_StartUpAsynciPFivEi 0
-alias WVR_TerminateAsync _Z18WVR_TerminateAsyncPFivEi 0
 alias WvrReceiveCallback _Z18WvrReceiveCallbackii 0
-alias OS_TryLockCartridge _Z19OS_TryLockCartridgei 0
 alias func_ov000_020d00c0 _Z19func_ov000_020d00c0ii 0
 alias func_ov000_020d0160 _Z19func_ov000_020d0160ii 0
 alias func_ov000_020d0200 _Z19func_ov000_020d0200ii 0
@@ -9221,17 +9208,9 @@ alias SetWirelessState _Z16SetWirelessStatei 0
 alias SetRequestedState _Z17SetRequestedStatei 0
 alias GetDataPort _Z11GetDataPortv 0
 alias GetScanParameter _Z16GetScanParameterv 0
-alias GetSendBufferSize _Z17GetSendBufferSizev 0
-alias GetRecvBufferSize _Z17GetRecvBufferSizev 0
-alias GetSendBuffer _Z13GetSendBufferv 0
-alias GetRecvBuffer _Z13GetRecvBufferv 0
-alias GetBeaconBuffer _Z15GetBeaconBufferv 0
 alias GetRoleTableArea _Z16GetRoleTableAreav 0
 alias GetWirelessGgid _Z15GetWirelessGgidv 0
 alias GetGameTagMatchId _Z17GetGameTagMatchIdv 0
-alias GetBeaconGameInfoSize _Z21GetBeaconGameInfoSizev 0
-alias GetBeaconTags _Z13GetBeaconTagsv 0
-alias GetConnectSsid _Z14GetConnectSsidv 0
 alias func_ov027_020de7cc _ZN15CRangerNetScene8func_v23Ev 0
 alias func_ov027_020df480 _ZN15CRangerNetScene19func_ov027_020df480Ev 0
 alias func_ov027_020df854 _ZN15CRangerNetScene8func_v26Ev 0
@@ -10274,8 +10253,6 @@ alias data_ov004_022b002c gDownloadActionList 0
 alias data_ov004_022f2adc gDownloadCountBuffer 0
 alias data_ov004_022b0038 gDownloadActionContents 0
 
-alias _Z19NNS_G2dArrangeOBJ1DP8OamEntryiiiiiii NNS_G2dArrangeOBJ1D 0
-alias _Z24InvalidateLinkScanBufferPv InvalidateLinkScanBuffer 0
 alias data_ov003_0211bcb4 _ZTV21CCapturePokemonManage 8
 alias data_ov003_0211c1f8 _ZTV13CCaptureState 8
 alias data_020a292c _ZTV6CActor 8

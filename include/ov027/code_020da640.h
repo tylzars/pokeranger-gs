@@ -4,4 +4,10 @@
 
 s32 GetWirelessGgid(void);
 s32 GetGameTagMatchId(void);
+#ifdef __cplusplus
+extern "C" {
+#endif
 s32 GetBeaconTags(void);
+#ifdef __cplusplus
+}
+#endif

@@ -243,12 +243,24 @@ extern "C" {
 }
 #endif
 
+#ifdef __cplusplus
+extern "C" {
+#endif
 s32 NitroStartUp(s32 a0);
+#ifdef __cplusplus
+}
+#endif
 const void *OSi_ReferSymbol(const void *a0);
 void func_02000d1c(void);
 CHeap *func_02000d88(CHeap *a0);
 void func_02001034(s32 a0, s32 a1);
+#ifdef __cplusplus
+extern "C" {
+#endif
 void *func_020010ec(s32 a0, s32 a1);
+#ifdef __cplusplus
+}
+#endif
 void func_0200113c(s32 a0);
 s32 func_02001154(void);
 void *operator new(unsigned long a0);
@@ -259,6 +271,12 @@ s32 func_020011cc(s32 a0);
 
 extern u8 data_020bd36c[];
 
+#ifdef __cplusplus
+extern "C" {
+#endif
 void func_02001124(void *a0);
+#ifdef __cplusplus
+}
+#endif
 
 extern CTouchPanelDirect *data_020aa18c;
