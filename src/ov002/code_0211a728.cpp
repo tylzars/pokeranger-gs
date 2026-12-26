@@ -37,8 +37,6 @@
 #include "ov002/code_020eb434.h"
 #include "ov002/code_020e0dc4.h"
 
-u8 data_ov002_02125d00[23] = "BinaryFileLoadManage.h";
-u8 data_ov002_02125d18[4] = {0, 0, 0, 0};
 
 s32 func_ov002_0211a728(s32 *a0) {
     CFieldContext *v2;
@@ -254,8 +252,6 @@ s32 func_ov002_0211ab24(void) {
     return 0;
 }
 
-extern u8 data_ov002_02125d00[];
-extern u8 data_ov002_02125d18[];
 s32 data_ov002_0212cfa0;
 
 static inline BOOL func_ov002_0211ad20_inline(CBinaryFileLoadManage *p) {
@@ -291,7 +287,7 @@ s32 func_ov002_0211ad20(void) {
             !func_ov002_0211ad20_inline(*&data_020aa2d4)) {
             v6 = data_020aa2d4;
             v7 = v6->mUnk_08;
-            (v6)->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_02125d18);
+            (v6)->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
             func_ov002_020da1d0(v1);
             func_ov002_020ea78c(&data_ov002_0212981c, v2->func_v11());
             data_ov002_02129858.func_ov002_020eb454(v2->func_v11());
@@ -301,7 +297,7 @@ s32 func_ov002_0211ad20(void) {
                 v8->func_v10(v9->func_v11());
             }
             (((*&data_020aa2d4)))
-                ->func_02002960(v7, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_02125d18);
+                ->func_02002960(v7, "BinaryFileLoadManage.h", 0x18a, "");
         } else {
             func_ov002_020da258(v1);
             data_ov002_0212cfa0 = 1;

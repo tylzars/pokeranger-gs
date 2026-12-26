@@ -2634,8 +2634,8 @@ _ZTV13CReleaseScene kind:data(any) addr:0x021257f0
 @6727 kind:data(byte[17]) addr:0x02125830 local
 data_ov002_02125844 kind:data(any) addr:0x02125844
 data_ov002_02125860 kind:data(any) addr:0x02125860
-data_ov002_02125d00 kind:data(any) addr:0x02125d00
-data_ov002_02125d18 kind:data(any) addr:0x02125d18
+@5767 kind:data(any) addr:0x02125d00 local
+@5768 kind:data(any) addr:0x02125d18 local
 data_ov002_02125d1c kind:data(any) addr:0x02125d1c
 data_ov002_02125d3c kind:data(any) addr:0x02125d3c
 data_ov002_02125e74 kind:data(any) addr:0x02125e74
