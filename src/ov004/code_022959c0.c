@@ -1,15 +1,11 @@
-#include "ov004/code_02295cb8.h"
+#include "ov004/code_022959c0.h"
 #include "code_0207cc78.h"
 #include "code_0207d760.h"
 #include "code_0207d6e4.h"
-#include "ov004/code_022959c0.h"
 #include "code_02076e84.h"
 #include "code_020792f0.h"
-#include "ov004/code_02295ca0.h"
-#include "ov004/code_0229650c.h"
-#include "ov004/code_0229759c.h"
-#include "ov004/exp_heap.h"
-#include "ov004/wifi_utility_archive.h"
+#include "ov004/code_022963c4.h"
+#include "ov004/code_02297538.h"
 #include "types.h"
 #include "code_02083370.h"
 #include "code_0207c77c.h"
@@ -18,6 +14,14 @@
 #include "code_0207d4d8.h"
 #include "code_02068e10.h"
 #include "code_02076ecc.h"
+#include "code_02083c0c.h"
+#include "ov004/code_02297ef4_ov004.h"
+#include "ov004/code_02297ecc.h"
+#include "ov004/code_0227e120.h"
+#include "ov004/messages.h"
+#include "code_02079fa8.h"
+#include "code_0208e2f0.h"
+#include "string.h"
 
 const char data_ov004_022afef4[4] = "dwc";
 
@@ -83,4 +87,88 @@ FSResult func_ov004_02295bfc(FSFile *a0, FSCommandType a1) {
         default:
             return 8;
     }
+}
+
+void func_ov004_02295ca0(void *arg);
+
+s32 DwcArchiveReadCallback(FSArchive *archive, void *dst, u32 offset, u32 length) {
+    CARDi_ReadRom(0xffffffff, offset + (u32) archive->mBase, dst, length, func_ov004_02295ca0, archive, 1);
+    return ARCHIVE_RESULT_RUNNING_IN_BACKGROUND;
+}
+
+void func_ov004_02295ca0(void *a0) {
+    FS_NotifyArchiveAsyncEnd((FSArchive *) a0, 0);
+}
+
+FSResult func_ov004_02295cb0(FSArchive *a0, const void *a1, u32 a2, u32 a3) {
+    return 1;
+}
+
+void *func_ov004_022975e8(u32 size, s32 alignment);
+OamEntry *GetOamBufferEntry(int screen, int index);
+void func_ov004_02297fa4(ListNode *list, void *node);
+void func_ov004_02297fb4(ListNode *list, void *node);
+PointerStack *CreateFilledPointerStack(s32 count, void *buffer, s32 stride);
+extern OamRanges *gOamRanges;
+void PushPointerStack(PointerStack *stack, void *pointer);
+extern DwcArchive *gDwcArchive;
+void FreeExpHeapBlockAndClearPointer(void *storage);
+void *PopPointerStack(PointerStack *stack);
+void *func_ov004_022975e8(u32 size, s32 alignment);
+
+void *LoadFile(const u8 *path, u32 *outSize, s32 alignment) {
+    FSFile file;
+    void *fileData;
+    u32 size;
+    s32 readAlignment;
+
+    PopPointerStack(gDwcArchive->mStack);
+    FS_InitFile(&file);
+    if (FS_OpenFile(&file, path) == 0) {
+        func_020793c0();
+    }
+    size = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
+    if (outSize != NULL) {
+        *outSize = size;
+    }
+    if (AreStringEndsEqual(path, ".l", 2) != 0) {
+        readAlignment = -4;
+    } else {
+        readAlignment = alignment;
+    }
+    fileData = func_ov004_022975e8(size, readAlignment);
+    func_0207d6e4(&file, fileData, size);
+    FS_CloseFile(&file);
+    if (readAlignment > 0) {
+        return fileData;
+    }
+    size = *(u32 *) fileData >> 8;
+    if (outSize != NULL) {
+        *outSize = size;
+    }
+    {
+        void *uncompressed = func_ov004_022975e8(size, alignment);
+
+        func_02079fa8(fileData, uncompressed);
+        FreeExpHeapBlockAndClearPointer(&fileData);
+        return uncompressed;
+    }
+}
+
+void DeleteLoadedFile(void *block, ...) {
+    FreeExpHeapBlockAndClearPointer(&block);
+    PushPointerStack(gDwcArchive->mStack, block);
+}
+
+BOOL AreStringEndsEqual(const u8 *first, const char *second, s32 endLength) {
+    s32 firstLength = strlen(first);
+    s32 secondLength = strlen(second);
+
+    if (firstLength < endLength || secondLength < endLength) {
+        return 0;
+    }
+    if (memcmp(first + (firstLength - endLength), second + (secondLength - endLength), endLength) == 0) {
+        return 1;
+    }
+    return 0;
 }

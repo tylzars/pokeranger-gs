@@ -1,6 +1,6 @@
-#include "ov004/code_02298390.h"
-#include "ov004/code_022965e4.h"
-#include "ov004/oam_buffers.h"
+#include "ov004/code_02298158.h"
+#include "ov004/code_02296554.h"
+#include "ov004/code_02297ef4_ov004.h"
 
 extern struct ObjCharRanges *gObjCharRanges;
 

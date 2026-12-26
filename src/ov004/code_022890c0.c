@@ -1,57 +1,50 @@
 #include "ov004/code_022890c0.h"
 #include "ov004/code_0227e120.h"
-#include "ov004/code_0227d2d4.h"
+#include "ov004/code_0227d1c8.h"
 #include "ov004/code_0227db34.h"
-#include "ov004/code_0227ddc4.h"
-#include "ov004/code_02281b5c.h"
-#include "ov004/code_02288aa0.h"
-#include "ov004/code_0228f6fc.h"
-#include "ov004/code_0228ca8c.h"
-#include "ov004/code_0229030c.h"
-#include "ov004/code_0229644c.h"
+#include "ov004/selection_objects.h"
+#include "ov004/code_022816a0.h"
+#include "ov004/jb4_error.h"
+#include "ov004/code_0228f544.h"
+#include "ov004/code_0228c6c0.h"
+#include "ov004/ap_store.h"
+#include "ov004/code_022963c4.h"
 #include "ov004/code_022969a4.h"
-#include "ov004/code_0229759c.h"
+#include "ov004/code_02297538.h"
 #include "ov004/code_02298698.h"
 #include "ov004/hl_scr.h"
 #include "types.h"
-#include "ov004/blend_brightness_fade.h"
+#include "ov004/code_02296694.h"
 #include "ov004/code_02297854.h"
 #include "ov004/sound_data.h"
-#include "ov004/code_02295cb8.h"
-#include "ov004/code_0228f480.h"
-#include "ov004/code_0228f5a4.h"
-#include "ov004/code_02296714.h"
+#include "ov004/code_022959c0.h"
+#include "ov004/code_0228ef48.h"
 #include "ov004/code_022971ac.h"
 #include "vram_load_2d_graphics.h"
 #include "code_02075988.h"
 #include "registers.h"
-#include "ov004/code_0227fe90.h"
-#include "ov004/scroll_bar.h"
-#include "ov004/code_0228f8a0.h"
-#include "ov004/code_02296914.h"
-#include "ov004/code_0228b48c.h"
-#include "ov004/code_02291e28.h"
-#include "ov004/code_0228b52c.h"
+#include "ov004/code_0227e2c4.h"
+#include "ov004/code_0228f758.h"
+#include "ov004/code_02291ae4.h"
 #include "code_020724c8.h"
 #include "code_0208e290.h"
 #include "code_022745c8.h"
 #include "ov004/code_0228727c.h"
-#include "ov004/code_02287b10.h"
-#include "ov004/code_0228cb58.h"
-#include "ov004/code_0228d400.h"
+#include "ov004/code_0228cba4.h"
 #include "ov004/code_0228e09c.h"
-#include "ov004/code_02290730.h"
-#include "ov004/code_022980f4.h"
-#include "ov004/exp_heap.h"
+#include "ov004/code_02297ef4_ov004.h"
 #include "ov004/record_saved.h"
 #include "ov004/sub_screen_message.h"
 #include "code_02074f54.h"
 #include "code_02079d64.h"
 #include "code_0208e2dc.h"
-#include "ov004/code_02298390.h"
+#include "ov004/code_02298158.h"
 #include "code_02076f0c.h"
 #include "ov004/task_input.h"
-#include "ov004/code_0228f894.h"
+#include "code_022746e0.h"
+#include "code_0227467c.h"
+#include "ov004/code_022924f4.h"
+#include "ov004/code_0229254c.h"
 
 const s8 data_ov004_022afb8c[8] = {-1, 0x23, 0x27, -1, 0x23, 0x2f, -1, 0};
 
@@ -99,10 +92,8 @@ void func_ov004_022890c0(void) {
             v9->mAttr2 = (v9->mAttr2 & ~0xc00) | 0xc00;
             break;
     }
-    data_ov004_022f1a2c.mUnk_08->mUnk_3c =
-        func_ov004_022988b4(1, func_ov004_0228ae14, NULL, 0x6e);
-    data_ov004_022f1a2c.mUnk_08->mUnk_00 =
-        func_ov004_022988b4(0, func_ov004_0228b374, NULL, 0x78);
+    data_ov004_022f1a2c.mUnk_08->mUnk_3c = func_ov004_022988b4(1, func_ov004_0228ae14, NULL, 0x6e);
+    data_ov004_022f1a2c.mUnk_08->mUnk_00 = func_ov004_022988b4(0, func_ov004_0228b374, NULL, 0x78);
     func_ov004_0228a088();
     func_ov004_0228ae98();
     func_ov004_02281b5c(func_ov004_0228950c);
@@ -462,12 +453,10 @@ void func_ov004_02289acc(void) {
                 break;
             }
             if (v6 < 0x10) {
-                data_ov004_022f1a2c.mUnk_08->mUnk_38 =
-                    func_ov004_022988b4(0, func_ov004_0228aca8, NULL, 0x78);
+                data_ov004_022f1a2c.mUnk_08->mUnk_38 = func_ov004_022988b4(0, func_ov004_0228aca8, NULL, 0x78);
                 break;
             }
-            data_ov004_022f1a2c.mUnk_08->mUnk_38 =
-                func_ov004_022988b4(0, func_ov004_0228ad70, NULL, 0x78);
+            data_ov004_022f1a2c.mUnk_08->mUnk_38 = func_ov004_022988b4(0, func_ov004_0228ad70, NULL, 0x78);
             break;
         case 4:
             if (data_ov004_022f1a2c.mUnk_04 == 0) {
@@ -479,8 +468,7 @@ void func_ov004_02289acc(void) {
                 break;
             }
             StartSoundSeq(0x13);
-            data_ov004_022f1a2c.mUnk_08->mUnk_38 =
-                func_ov004_022988b4(0, func_ov004_0228aca8, NULL, 0x78);
+            data_ov004_022f1a2c.mUnk_08->mUnk_38 = func_ov004_022988b4(0, func_ov004_0228aca8, NULL, 0x78);
             break;
         case 6:
             if (data_ov004_022f1a2c.mUnk_04 == 0x91) {
@@ -492,8 +480,7 @@ void func_ov004_02289acc(void) {
                 break;
             }
             StartSoundSeq(0x13);
-            data_ov004_022f1a2c.mUnk_08->mUnk_38 =
-                func_ov004_022988b4(0, func_ov004_0228ad70, NULL, 0x78);
+            data_ov004_022f1a2c.mUnk_08->mUnk_38 = func_ov004_022988b4(0, func_ov004_0228ad70, NULL, 0x78);
             break;
         case 5:
         case 7:
@@ -835,8 +822,7 @@ const u8 data_ov004_022afade[5][3] = {
     {0, 0x29, 0x2c}, {0x52, 0x53, 0x30}, {0, 0x2a, 0x30}, {0x54, 0x55, 0}, {0, 0x2b, 0}};
 u8 data_ov004_022b22c8[16] = "%3d.%3d.%3d.%3d";
 
-void func_ov004_02296f70(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4,
-                                                        u16 *a5, s32 a6);
+void func_ov004_02296f70(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 *a5, s32 a6);
 void func_ov004_022983fc(u16 *a0, u8 *a1, s32 a2);
 
 extern const u8 data_ov004_022afade[][3];
@@ -906,8 +892,7 @@ void func_ov004_0228a5d0(u8 *a0, s32 a1) {
             sp0[i] = a0[i + 0x10];
         }
     }
-    func_ov004_02296f70(data_ov004_022f1a2c.mUnk_08->mUnk_14, 0x48, y + 0xc, 2, 8, sp0,
-                                                       1);
+    func_ov004_02296f70(data_ov004_022f1a2c.mUnk_08->mUnk_14, 0x48, y + 0xc, 2, 8, sp0, 1);
 }
 
 void func_ov004_0228a724(u8 *a0, s32 a1) {
@@ -916,8 +901,7 @@ void func_ov004_0228a724(u8 *a0, s32 a1) {
 
     func_02076f0c(spc, 0x10, data_ov004_022b22c8, a0[0], a0[1], a0[2], a0[3]);
     func_ov004_022983fc(sp1c, spc, 0x10);
-    func_ov004_02296f70(data_ov004_022f1a2c.mUnk_08->mUnk_14, 0x5f, a1 * 29 + 8, 2, 7,
-                                                       sp1c, 1);
+    func_ov004_02296f70(data_ov004_022f1a2c.mUnk_08->mUnk_14, 0x5f, a1 * 29 + 8, 2, 7, sp1c, 1);
 }
 
 static inline void func_ov004_0228a7bc_inline2(OamEntry *v1, u32 x, u32 y) {
@@ -1276,8 +1260,7 @@ void func_ov004_0228b050(s32 a0) {
                     data_ov004_022f1a2c.mUnk_02--;
                 } else {
                     StartSoundSeq(0x13);
-                    data_ov004_022f1a2c.mUnk_08->mUnk_38 =
-                        func_ov004_022988b4(0, func_ov004_0228aca8, NULL, 0x78);
+                    data_ov004_022f1a2c.mUnk_08->mUnk_38 = func_ov004_022988b4(0, func_ov004_0228aca8, NULL, 0x78);
                     return;
                 }
             } else if (a0 == 3) {
@@ -1285,8 +1268,7 @@ void func_ov004_0228b050(s32 a0) {
                     data_ov004_022f1a2c.mUnk_02++;
                 } else {
                     StartSoundSeq(0x13);
-                    data_ov004_022f1a2c.mUnk_08->mUnk_38 =
-                        func_ov004_022988b4(0, func_ov004_0228ad70, NULL, 0x78);
+                    data_ov004_022f1a2c.mUnk_08->mUnk_38 = func_ov004_022988b4(0, func_ov004_0228ad70, NULL, 0x78);
                     return;
                 }
             } else {
@@ -1352,4 +1334,53 @@ void func_ov004_0228b3c8(void) {
             return;
         }
     }
+}
+
+ApWorkCopy *GetApWorkCopy(void);
+
+BOOL IsJb3ListRecordValid(void) {
+    ApWorkCopy *record;
+    record = GetApWorkCopy();
+    if (record->mEntry.mSsids[0][0] == 0) {
+        return 0;
+    }
+    if (record->mDnsNone == 0) {
+        if (DWC_BACKUPlCheckAddress(record->mEntry.mDns) == 0 &&
+            DWC_BACKUPlCheckAddress(&record->mEntry.mDns[4]) == 0) {
+            return 0;
+        }
+    }
+    if (record->mIpNone == 0) {
+        if (DWC_BACKUPlCheckAddress(record->mEntry.mIp) == 0) {
+            return 0;
+        }
+        if (DWC_BACKUPlCheckAddress(record->mEntry.mGateway) == 0) {
+            return 0;
+        }
+        if (func_ov004_0227467c(record->mEntry.mIp, record->mNetmask) == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+void func_ov004_0228b52c(void) {
+    if (GetMessageBoxResult() != 0) {
+        return;
+    }
+    StartSoundSeq(6);
+    CloseMessageBox();
+    func_ov004_0228f6fc(data_ov004_022f1a2c.mUnk_08->mUnk_0c);
+    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228b56c));
+}
+
+void func_ov004_0228b56c(void) {
+    if (func_ov004_0229254c() != 0) {
+        return;
+    }
+    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_02289594));
+}
+
+void SetJb3ListMode(u8 a0) {
+    data_ov004_022f1a2c.mUnk_01 = a0;
 }

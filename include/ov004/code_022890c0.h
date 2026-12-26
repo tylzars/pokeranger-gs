@@ -182,3 +182,25 @@ void func_ov004_0228b3c8(void);
 #ifdef __cplusplus
 }
 #endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+BOOL IsJb3ListRecordValid(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void func_ov004_0228b52c(void);
+void func_ov004_0228b56c(void);
+void SetJb3ListMode(u8 a0);
+
+#ifdef __cplusplus
+}
+#endif

@@ -1,19 +1,17 @@
 #include "ov004/code_0227e120.h"
-#include "ov004/code_02291e28.h"
+#include "ov004/code_02291ae4.h"
 #include "cache_flush_and_invalidate.h"
 #include "registers.h"
-#include "ov004/code_02291ae4.h"
-#include "ov004/code_02281ccc.h"
-#include "ov004/code_0227d2d4.h"
+#include "ov004/messages.h"
+#include "ov004/code_0227d1c8.h"
 #include "ov004/code_0227db34.h"
 #include "ov004/code_022925c8.h"
 #include "ov004/code_02292864.h"
-#include "ov004/code_02295f0c.h"
-#include "ov004/code_02296148.h"
-#include "ov004/code_0229650c.h"
+#include "ov004/code_02295e38.h"
+#include "ov004/code_022963c4.h"
 #include "ov004/code_022969a4.h"
 #include "ov004/code_022971ac.h"
-#include "ov004/code_0229759c.h"
+#include "ov004/code_02297538.h"
 #include "ov004/code_02298698.h"
 #include "ov004/message_box.h"
 #include "types.h"
@@ -99,8 +97,7 @@ void func_ov004_022921c8(u32 a0, s32 a1, u8 a2, u32 a3, u32 a4) {
     PlaceMessageBox(0xc0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x6000;
     if (a2 != 0) {
-        gMessageBox->mTask =
-            func_ov004_022988b4(1, AdvanceMessageBoxBrightnessDown, NULL, 0x78);
+        gMessageBox->mTask = func_ov004_022988b4(1, AdvanceMessageBoxBrightnessDown, NULL, 0x78);
         return;
     }
     gMessageBox->mTask = func_ov004_022988b4(1, AdvanceMessageBoxSlideIn, NULL, 0x78);

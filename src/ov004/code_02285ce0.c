@@ -1,28 +1,23 @@
-#include "ov004/code_02285c3c.h"
+#include "ov004/code_02285aec.h"
 #include "ov004/code_022971ac.h"
 #include "code_020757a8.h"
 #include "ov004/code_0227e120.h"
-#include "ov004/code_0228f480.h"
-#include "ov004/code_0228f5a4.h"
-#include "ov004/blend_brightness_fade.h"
-#include "ov004/code_0227d2d4.h"
+#include "ov004/code_0228ef48.h"
+#include "ov004/code_0228f544.h"
+#include "ov004/code_02296694.h"
+#include "ov004/code_0227d1c8.h"
 #include "ov004/code_0227db34.h"
-#include "ov004/code_0227ddc4.h"
-#include "ov004/code_0227fe90.h"
-#include "ov004/code_02281b5c.h"
-#include "ov004/code_02285aec.h"
+#include "ov004/selection_objects.h"
+#include "ov004/code_0227e2c4.h"
+#include "ov004/code_022816a0.h"
 #include "ov004/code_0228e75c.h"
-#include "ov004/code_0228f6fc.h"
-#include "ov004/scroll_bar.h"
-#include "ov004/code_0228f8a0.h"
-#include "ov004/code_0228fe50.h"
-#include "ov004/code_02291e28.h"
-#include "ov004/code_02295cb8.h"
-#include "ov004/code_0229644c.h"
-#include "ov004/code_02296714.h"
-#include "ov004/code_02296914.h"
+#include "ov004/code_0228f758.h"
+#include "ov004/code_0228fe1c.h"
+#include "ov004/code_02291ae4.h"
+#include "ov004/code_022959c0.h"
+#include "ov004/code_022963c4.h"
 #include "ov004/code_022969a4.h"
-#include "ov004/code_0229759c.h"
+#include "ov004/code_02297538.h"
 #include "ov004/code_02297854.h"
 #include "ov004/code_02298698.h"
 #include "ov004/hl_scr.h"
@@ -34,15 +29,12 @@
 #include "code_02075988.h"
 #include "ov004/code_0228727c.h"
 #include "ov004/code_0228c6c0.h"
-#include "ov004/code_0228d400.h"
-#include "ov004/code_0228f894.h"
-#include "ov004/code_0229030c.h"
-#include "ov004/code_02290730.h"
+#include "ov004/code_0228cba4.h"
+#include "ov004/ap_store.h"
 #include "ov004/code_022924f4.h"
-#include "ov004/code_022980f4.h"
-#include "ov004/code_02298390.h"
-#include "ov004/exp_heap.h"
-#include "ov004/value_records_next.h"
+#include "ov004/code_02297ef4_ov004.h"
+#include "ov004/code_02298158.h"
+#include "ov004/code_02285ce0.h"
 #include "code_02074f54.h"
 #include "code_02079d64.h"
 
@@ -76,8 +68,7 @@ void func_ov004_02285ce0(void) {
     func_ov004_02285f0c();
     func_ov004_02285fb4();
     data_ov004_022f1a18.mUnk_04->mUnk_0c = func_ov004_02296bfc(0, 0);
-    data_ov004_022f1a18.mUnk_04->mUnk_3c =
-        func_ov004_022988b4(1, func_ov004_02286f0c, NULL, 0x6e);
+    data_ov004_022f1a18.mUnk_04->mUnk_3c = func_ov004_022988b4(1, func_ov004_02286f0c, NULL, 0x6e);
     func_ov004_02286a50();
     func_ov004_02286f68();
     func_ov004_02281b5c(func_ov004_02286128);
@@ -283,12 +274,10 @@ void func_ov004_02286448(void) {
                 return;
             }
             if (v1 < 0xe) {
-                data_ov004_022f1a18.mUnk_04->mUnk_38 =
-                    func_ov004_022988b4(0, func_ov004_02286db8, NULL, 0x78);
+                data_ov004_022f1a18.mUnk_04->mUnk_38 = func_ov004_022988b4(0, func_ov004_02286db8, NULL, 0x78);
                 return;
             }
-            data_ov004_022f1a18.mUnk_04->mUnk_38 =
-                func_ov004_022988b4(0, func_ov004_02286e74, NULL, 0x78);
+            data_ov004_022f1a18.mUnk_04->mUnk_38 = func_ov004_022988b4(0, func_ov004_02286e74, NULL, 0x78);
             return;
         case 4:
             if (data_ov004_022f1a18.mUnk_02 == 0) {
@@ -300,8 +289,7 @@ void func_ov004_02286448(void) {
                 return;
             }
             StartSoundSeq(0x13);
-            data_ov004_022f1a18.mUnk_04->mUnk_38 =
-                func_ov004_022988b4(0, func_ov004_02286db8, NULL, 0x78);
+            data_ov004_022f1a18.mUnk_04->mUnk_38 = func_ov004_022988b4(0, func_ov004_02286db8, NULL, 0x78);
             return;
         case 6:
             if (data_ov004_022f1a18.mUnk_04->mUnk_51 <= 4 ||
@@ -314,8 +302,7 @@ void func_ov004_02286448(void) {
                 return;
             }
             StartSoundSeq(0x13);
-            data_ov004_022f1a18.mUnk_04->mUnk_38 =
-                func_ov004_022988b4(0, func_ov004_02286e74, NULL, 0x78);
+            data_ov004_022f1a18.mUnk_04->mUnk_38 = func_ov004_022988b4(0, func_ov004_02286e74, NULL, 0x78);
             return;
         case 5:
         case 7:
@@ -645,8 +632,7 @@ void func_ov004_02286fb4(s32 a0) {
                     data_ov004_022f1a18.mUnk_00 = 4;
                 } else {
                     StartSoundSeq(0x13);
-                    data_ov004_022f1a18.mUnk_04->mUnk_38 =
-                        func_ov004_022988b4(0, func_ov004_02286db8, NULL, 0x78);
+                    data_ov004_022f1a18.mUnk_04->mUnk_38 = func_ov004_022988b4(0, func_ov004_02286db8, NULL, 0x78);
                     return;
                 }
             } else if (data_ov004_022f1a18.mUnk_04->mUnk_51 > 1) {
@@ -705,8 +691,7 @@ void func_ov004_02287100(void) {
         return;
     }
     StartSoundSeq(0x13);
-    data_ov004_022f1a18.mUnk_04->mUnk_38 =
-        func_ov004_022988b4(0, func_ov004_02286db8, NULL, 0x78);
+    data_ov004_022f1a18.mUnk_04->mUnk_38 = func_ov004_022988b4(0, func_ov004_02286db8, NULL, 0x78);
 }
 
 void func_ov004_02287174(void) {
@@ -722,8 +707,7 @@ void func_ov004_02287174(void) {
         return;
     }
     StartSoundSeq(0x13);
-    data_ov004_022f1a18.mUnk_04->mUnk_38 =
-        func_ov004_022988b4(0, func_ov004_02286e74, NULL, 0x78);
+    data_ov004_022f1a18.mUnk_04->mUnk_38 = func_ov004_022988b4(0, func_ov004_02286e74, NULL, 0x78);
 }
 
 void func_ov004_022871f8(void) {
@@ -741,4 +725,19 @@ void func_ov004_02287228(void) {
     StartSoundSeq(6);
     CloseMessageBox();
     func_ov004_02281b5c(UpdateApListMessageClose);
+}
+
+BOOL func_ov004_0229254c(void);
+void EnableScrollBarInput(void);
+void func_ov004_022861e0(void);
+void func_ov004_0227d53c(void);
+
+void UpdateApListMessageClose(void) {
+    int messageOpen;
+    messageOpen = func_ov004_0229254c();
+    if (messageOpen == 0) {
+        func_ov004_0227d53c();
+        EnableScrollBarInput();
+        func_ov004_02281b5c(func_ov004_022861e0);
+    }
 }

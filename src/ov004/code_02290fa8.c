@@ -1,25 +1,27 @@
 #include "ov004/code_02290e18.h"
 #include "sound_main_init_and_channel_locks.h"
-#include "ov004/code_0229759c.h"
-#include "ov004/code_02295cb8.h"
+#include "ov004/code_02297538.h"
+#include "ov004/code_022959c0.h"
 #include "code_0206c82c.h"
 #include "code_0206f00c.h"
 #include "code_0206cb98.h"
 #include "code_0206ca40.h"
 #include "code_0206ca58.h"
 #include "ov004/code_02298698.h"
-#include "ov004/exp_heap.h"
 #include "ov004/code_02290f9c.h"
-#include "ov004/code_0229650c.h"
-#include "ov004/code_02296148.h"
-#include "ov004/menu_pair_objects.h"
+#include "ov004/code_022963c4.h"
+#include "ov004/code_02295e38.h"
+#include "ov004/code_02290fa8.h"
 #include "ov004/sound_data.h"
 #include "code_0206cc18.h"
 #include "code_0206cd1c.h"
 #include "code_0206cb24.h"
-#include "ov004/code_022963c4.h"
-#include "ov004/code_02291188.h"
 #include "code_0206deb0.h"
+#include "ov004/code_0227e120.h"
+#include "types.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_020757a8.h"
+#include "ov004/code_0227d1c8.h"
 
 const u8 data_ov004_022afdb3[3][5] = {{0x2, 0x1, 0x3, 0x1, 0x3}, {0x5, 0x1, 0x4, 0x1, 0x5}, {0x7, 0x1, 0x7, 0x1, 0x6}};
 
@@ -88,4 +90,246 @@ void func_ov004_022910a4(TaskEntry *task, void *arg) {
                             ((Unkov004_02290fa8Z *) &data_ov004_022afdc2)[v3].mUnk_02);
     }
     func_ov004_02298954(task, func_ov004_02291188);
+}
+
+const u16 data_ov004_022afdc2[5][2] = {{0x20, 0x21}, {0x50, 0x30}, {0x68, 0x21}, {0x98, 0x30}, {0xb0, 0x21}};
+
+void func_ov004_02291188(TaskEntry *a0, void *a1) {
+    s32 v1;
+    s32 b0;
+    s32 v2;
+
+    GetOamRangeEntryPosition(gMenuPairScreenMap.mUnk_04->mUnk_00[1], 0, &v1, &b0);
+    v1 += 8;
+    if (v1 < 0x50 || v1 > 0x100) {
+        for (v2 = 1; v2 < 5; v2++) {
+            func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+        }
+        return;
+    }
+    v1 = 0x50;
+    for (v2 = 1; v2 < 5; v2++) {
+        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+    }
+    func_ov004_02298954(a0, func_ov004_0229126c);
+}
+
+void func_ov004_0229126c(TaskEntry *a0, void *a1) {
+    s32 v1;
+    s32 b0;
+    s32 v2;
+
+    GetOamRangeEntryPosition(gMenuPairScreenMap.mUnk_04->mUnk_00[2], 0, &v1, &b0);
+    v1 += 8;
+    if (v1 < 0x68 || v1 > 0x100) {
+        for (v2 = 2; v2 < 5; v2++) {
+            func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+        }
+        return;
+    }
+    v1 = 0x68;
+    for (v2 = 2; v2 < 5; v2++) {
+        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+    }
+    func_ov004_02298954(a0, func_ov004_02291350);
+}
+
+void func_ov004_02291350(TaskEntry *a0, void *a1) {
+    s32 v1;
+    s32 b0;
+    s32 v2;
+
+    GetOamRangeEntryPosition(gMenuPairScreenMap.mUnk_04->mUnk_00[3], 0, &v1, &b0);
+    v1 += 8;
+    if (v1 < 0x98 || v1 > 0x100) {
+        for (v2 = 3; v2 < 5; v2++) {
+            func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+        }
+        return;
+    }
+    v1 = 0x98;
+    for (v2 = 3; v2 < 5; v2++) {
+        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+    }
+    func_ov004_02298954(a0, func_ov004_02291434);
+}
+
+// non-matching: sched
+void func_ov004_02291434(TaskEntry *a0, void *a1) {
+    s32 v1;
+    s32 b0;
+
+    GetOamRangeEntryPosition(gMenuPairScreenMap.mUnk_04->mUnk_00[4], 0, &v1, &b0);
+    v1 += 8;
+    if (v1 < 0xb0 || v1 > 0x100) {
+        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[4], -1, v1, 0x21);
+        return;
+    }
+    {
+        OamRange *v2 = gMenuPairScreenMap.mUnk_04->mUnk_00[4];
+        v1 = 0xb0;
+        func_ov004_02296274(v2, -1, v1, 0x21);
+    }
+    func_ov004_02298954(a0, func_ov004_022914d4);
+}
+
+void func_ov004_022914d4(TaskEntry *a0, void *a1) {
+    func_ov004_0229895c(0, a0);
+    gMenuPairScreenMap.mUnk_04->mUnk_14 = 0;
+}
+
+void StartMenuPairObjectsSlideOut(void) {
+    gMenuPairScreenMap.mUnk_04->mUnk_18 = 1;
+    gMenuPairScreenMap.mUnk_04->mUnk_14 = func_ov004_022988b4(0, func_ov004_02291624, NULL, 0x78);
+}
+
+void func_ov004_0229153c(s32 a0) {
+    s32 v1;
+
+    for (v1 = 0; v1 < 5; v1 += 2) {
+        func_ov004_0229644c(1, data_ov004_022afda4[a0][v1],
+                            GetOamRangeEntry(gMenuPairScreenMap.mUnk_04->mUnk_00[v1], 0));
+        func_ov004_02296364(gMenuPairScreenMap.mUnk_04->mUnk_00[v1], -1, 0);
+        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v1], -1, data_ov004_022afdc2[v1][0],
+                            data_ov004_022afdc2[v1][1]);
+        func_ov004_022961f4(gMenuPairScreenMap.mUnk_04->mUnk_00[v1], -1, 0, data_ov004_022afdb3[a0][v1]);
+    }
+    LoadMenuPairScreenMap(a0);
+}
+
+BOOL IsMenuPairObjectsSliding(void) {
+    return gMenuPairScreenMap.mUnk_04->mUnk_14 != 0;
+}
+
+// non-matching: sched
+void func_ov004_02291624(TaskEntry *a0, void *a1) {
+    s32 v1;
+    s32 b0;
+
+    GetOamRangeEntryPosition(gMenuPairScreenMap.mUnk_04->mUnk_00[4], 0, &v1, &b0);
+    v1 -= 8;
+    if (v1 > 0x98) {
+        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[4], -1, v1, 0x21);
+        return;
+    }
+    {
+        OamRange *v2 = gMenuPairScreenMap.mUnk_04->mUnk_00[4];
+        v1 = 0x98;
+        func_ov004_02296274(v2, -1, v1, 0x21);
+    }
+    func_ov004_02298954(a0, func_ov004_022916b8);
+}
+
+void func_ov004_022916b8(TaskEntry *a0, void *a1) {
+    s32 v1;
+    s32 b0;
+    s32 v2;
+
+    GetOamRangeEntryPosition(gMenuPairScreenMap.mUnk_04->mUnk_00[3], 0, &v1, &b0);
+    v1 -= 8;
+    if (v1 > 0x68) {
+        for (v2 = 3; v2 < 5; v2++) {
+            func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+        }
+        return;
+    }
+    v1 = 0x68;
+    for (v2 = 3; v2 < 5; v2++) {
+        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+    }
+    func_ov004_02298954(a0, func_ov004_02291794);
+}
+
+void func_ov004_02291794(TaskEntry *a0, void *a1) {
+    s32 v1;
+    s32 b0;
+    s32 v2;
+
+    GetOamRangeEntryPosition(gMenuPairScreenMap.mUnk_04->mUnk_00[2], 0, &v1, &b0);
+    v1 -= 8;
+    if (v1 > 0x50) {
+        for (v2 = 2; v2 < 5; v2++) {
+            func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+        }
+        return;
+    }
+    v1 = 0x50;
+    for (v2 = 2; v2 < 5; v2++) {
+        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+    }
+    func_ov004_02298954(a0, func_ov004_02291870);
+}
+
+void func_ov004_02291870(TaskEntry *a0, void *a1) {
+    s32 v1;
+    s32 b0;
+    s32 v2;
+
+    GetOamRangeEntryPosition(gMenuPairScreenMap.mUnk_04->mUnk_00[1], 0, &v1, &b0);
+    v1 -= 8;
+    if (v1 > 0x20) {
+        for (v2 = 1; v2 < 5; v2++) {
+            func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+        }
+        return;
+    }
+    v1 = 0x20;
+    for (v2 = 1; v2 < 5; v2++) {
+        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v2], -1, v1, data_ov004_022afdc2[v2][1]);
+    }
+    func_ov004_02298954(a0, func_ov004_0229194c);
+}
+
+void func_ov004_0229194c(TaskEntry *a0, void *a1) {
+    s32 b4;
+    s32 b0;
+    s32 v1;
+
+    GetOamRangeEntryPosition(gMenuPairScreenMap.mUnk_04->mUnk_00[0], 0, &b4, &b0);
+    b4 -= 8;
+    for (v1 = 0; v1 < 5; v1++) {
+        func_ov004_02296274(gMenuPairScreenMap.mUnk_04->mUnk_00[v1], -1, b4, data_ov004_022afdc2[v1][1]);
+    }
+    if (b4 > 0x1d6) {
+        return;
+    }
+    if (b4 < 0x100) {
+        return;
+    }
+    func_ov004_0229895c(0, a0);
+    for (v1 = 0; v1 < 5; v1++) {
+        func_ov004_022960bc(gMenuPairScreenMap.mUnk_04->mUnk_00[v1]);
+    }
+    FreeExpHeapBlockAndClearPointer((void **) &gMenuPairScreenMap.mUnk_04);
+}
+
+BOOL IsMenuPairObjectsNotSlidingOut(void) {
+    if (gMenuPairScreenMap.mUnk_04 == 0) {
+        return 1;
+    }
+    return gMenuPairScreenMap.mUnk_04->mUnk_18 == 0;
+}
+
+struct Unkov004_022f1a90 gMenuPairScreenMap;
+
+TaskEntry *func_ov004_022988b4(u32 a0, TaskCallback a1, void *a2, u32 a3);
+void func_ov004_0229895c(u32 a0, TaskEntry *a1);
+
+void DeleteLoadedFile(void *block, ...);
+u8 *BuildFilePathWithLanguage(const char *path);
+char *gMenuPairScreenMapPaths[5] = {
+    "char/jtStep1.nsc.l", "char/jtStep2.nsc.l", "char/jtStep3.nsc.l", "char/jtOption.nsc.l", "char/jtTop.nsc.l",
+};
+void *LoadFile(const u8 *path, u32 *outSize, s32 alignment);
+
+void LoadMenuPairScreenMap(u32 pathIndex) {
+    gMenuPairScreenMap.mUnk_00 = LoadFile(BuildFilePathWithLanguage(gMenuPairScreenMapPaths[pathIndex]), NULL, 4);
+    func_ov004_022988b4(1, AdvanceUploadMenuPairScreenMap, NULL, 0x78);
+}
+
+void AdvanceUploadMenuPairScreenMap(TaskEntry *task, void *arg) {
+    DC_FlushRange(gMenuPairScreenMap.mUnk_00, (0x00000600u));
+    func_020758c8(gMenuPairScreenMap.mUnk_00, 0, (0x00000600u));
+    DeleteLoadedFile(gMenuPairScreenMap.mUnk_00);
+    func_ov004_0229895c(1, task);
 }

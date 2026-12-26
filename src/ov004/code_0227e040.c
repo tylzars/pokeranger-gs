@@ -1,6 +1,6 @@
 #include "ov004/code_0227e040.h"
-#include "ov004/code_0227ddc4.h"
-#include "ov004/exp_heap.h"
+#include "ov004/selection_objects.h"
+#include "ov004/code_02297538.h"
 
 void *gHlScr;
 

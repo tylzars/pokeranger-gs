@@ -25,7 +25,7 @@ u32 LoadFileToVram(const char *path, void *loader);
 }
 #endif
 
-#include "ov004/code_0227d2d4.h"
+#include "ov004/code_0227d1c8.h"
 
 #ifdef __cplusplus
 extern "C" {

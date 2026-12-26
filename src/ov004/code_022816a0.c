@@ -1,14 +1,13 @@
-#include "ov004/code_02281404.h"
-#include "ov004/exp_heap.h"
-#include "ov004/code_0229759c.h"
+#include "ov004/code_0227ff70.h"
+#include "ov004/code_02297538.h"
 #include "mi_memory.h"
 #include "code_02079d64.h"
 #include "code_020790cc.h"
 #include "ov004/code_02278e8c.h"
 #include "code_020792f0.h"
 #include "ov004/code_02276b78.h"
-#include "ov004/code_02281b5c.h"
-#include "ov004/code_022823bc.h"
+#include "ov004/code_022816a0.h"
+#include "ov004/code_02282364.h"
 #include "ov004/code_0229768c.h"
 #include "ov004/code_02298698.h"
 #include "ov004/led_pattern_send.h"
@@ -18,27 +17,25 @@
 #include "code_02072fbc.h"
 #include "code_0207d19c.h"
 #include "code_02080800.h"
-#include "ov004/code_02298444.h"
+#include "ov004/code_022983fc.h"
 #include "ov004/code_022971ac.h"
 #include "ov004/code_022959c0.h"
-#include "ov004/code_022965e4.h"
+#include "ov004/code_02296554.h"
 #include "ov004/code_02274d3c_2.h"
 #include "graphics_hardware_startup.h"
 #include "code_020744a4.h"
-#include "ov004/code_02297fa4.h"
-#include "ov004/code_022980f4.h"
+#include "ov004/code_02297ef4_ov004.h"
 #include "code_0207f908.h"
-#include "ov004/code_02295f0c.h"
-#include "ov004/code_022980a8.h"
-#include "ov004/code_022966dc.h"
-#include "ov004/code_022984f8.h"
-#include "ov004/code_0227fe90.h"
-#include "ov004/code_02290a00.h"
+#include "ov004/code_02295e38.h"
+#include "ov004/code_02296694.h"
+#include "ov004/code_0227e2c4.h"
+#include "ov004/ap_store.h"
 #include "ov004/code_022969a4.h"
 #include "code_0226f19c.h"
 #include "ov004/code_02290e18.h"
 #include "ov004/code_02297854.h"
 #include "registers.h"
+#include "types.h"
 
 typedef struct Unkov004_022f19a4 {
     /* 00 */ u8 mUnk_00;
@@ -230,4 +227,67 @@ void func_ov004_02281b04(void) {
     func_ov004_022987bc();
     ReleaseExpHeap();
     func_ov004_022984f8();
+}
+
+struct Unkov004_022f19ac data_ov004_022f19ac;
+
+void func_ov004_02281b5c(void (*a0)(void)) {
+    data_ov004_022f19ac.mUnk_0c = a0;
+}
+
+void func_ov004_02281b6c(u32 a0, u32 a1) {
+    data_ov004_022f19ac.mUnk_10 = a0;
+    data_ov004_022f19ac.mUnk_14 = a1;
+}
+
+void func_ov004_02281b80(s32 *a0, s32 *a1) {
+    if (a0) {
+        *a0 = data_ov004_022f19ac.mUnk_10;
+    }
+    if (a1) {
+        *a1 = data_ov004_022f19ac.mUnk_14;
+    }
+}
+
+void func_ov004_02281ba8(u32 a0, u32 a1) {
+    data_ov004_022f19ac.mUnk_18 = a0;
+    data_ov004_022f19ac.mUnk_1c = a1;
+}
+
+void func_ov004_02281bbc(s32 *a0, s32 *a1) {
+    if (a0) {
+        *a0 = data_ov004_022f19ac.mUnk_18;
+    }
+    if (a1) {
+        *a1 = data_ov004_022f19ac.mUnk_1c;
+    }
+}
+
+s32 func_ov004_02281be4(void) {
+    return data_ov004_022f19ac.mUnk_00;
+}
+
+u32 func_ov004_02281bf4(void) {
+    return data_ov004_022f19ac.mUnk_08Fields.mUnk_08_0;
+}
+
+s32 func_ov004_02281c0c(s32 a0) {
+    return (a0 & data_ov004_022f19ac.mUnk_08Fields.mUnk_08_4) != 0;
+}
+
+void func_ov004_02281c28(void) {
+    data_ov004_022f19ac.mUnk_01 = 1;
+}
+
+s32 func_ov004_02281c3c(void) {
+    s32 v1;
+
+    v1 = data_ov004_022f19ac.mUnk_00;
+    if (v1 == 6) {
+        return 0x38;
+    }
+    if (v1 == 1 && (data_ov004_022f19ac.mUnk_08Fields.mUnk_08_4 & 2) == 0) {
+        return 0x37;
+    }
+    return (v1 + 0x31) & 0xff;
 }

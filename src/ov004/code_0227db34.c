@@ -1,12 +1,12 @@
 #include "ov004/code_0227db34.h"
-#include "ov004/code_02281b5c.h"
+#include "ov004/code_022816a0.h"
 #include "types.h"
 #include "string.h"
 #include "cache_flush_and_invalidate.h"
-#include "ov004/code_02281ccc.h"
-#include "ov004/code_0227d2d4.h"
+#include "ov004/messages.h"
+#include "ov004/code_0227d1c8.h"
 #include "ov004/code_02290f9c.h"
-#include "ov004/code_02291188.h"
+#include "ov004/code_02290fa8.h"
 #include "ov004/code_022969a4.h"
 
 u8 *BuildFilePathWithLanguage(const char *a0) {

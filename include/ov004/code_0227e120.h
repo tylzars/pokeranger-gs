@@ -131,7 +131,7 @@ void ReleaseLinkLevel(void);
 #endif
 
 #include "ov004/code_022971ac.h"
-#include "ov004/code_0227d2d4.h"
+#include "ov004/code_0227d1c8.h"
 
 struct Unkov004_022af474;
 struct Unkov004_022af54c;

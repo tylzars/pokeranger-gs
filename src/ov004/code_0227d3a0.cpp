@@ -1,22 +1,16 @@
-#include "ov004/code_02281ccc.h"
+#include "ov004/messages.h"
 #include "ov004/code_0227e120.h"
-#include "ov004/code_0227d2d4.h"
+#include "ov004/code_0227d1c8.h"
 #include "registers.h"
 #include "code_020757a8.h"
-#include "ov004/code_0227d1c8.h"
 #include "ov004/code_0227db34.h"
-#include "ov004/code_02295f0c.h"
-#include "ov004/code_02296148.h"
+#include "ov004/code_02295e38.h"
 #include "ov004/code_022963c4.h"
-#include "ov004/code_0229644c.h"
-#include "ov004/code_0229650c.h"
 #include "ov004/code_022969a4.h"
 #include "ov004/code_022971ac.h"
-#include "ov004/code_0229759c.h"
+#include "ov004/code_02297538.h"
 #include "ov004/code_02297854.h"
 #include "ov004/code_02298698.h"
-#include "ov004/exp_heap.h"
-#include "ov004/nce_oam.h"
 #include "types.h"
 #include "code_020724c8.h"
 
@@ -181,8 +175,7 @@ void func_ov004_0227d6bc(TaskEntry *a0, void *a1) {
                     func_ov004_02296274(v7->mUnk_00[v3], -1, data_ov004_022af474[v8].mUnk_00,
                                         data_ov004_022af474[v8].mUnk_02);
                     func_ov004_02296364(data_ov004_022f1948->mUnk_00[v3], -1, 1);
-                    data_ov004_022f1948->mUnk_10 =
-                        func_ov004_022988b4(0, func_ov004_0227d924, NULL, 0x6e);
+                    data_ov004_022f1948->mUnk_10 = func_ov004_022988b4(0, func_ov004_0227d924, NULL, 0x6e);
                     v9 = data_ov004_022f1948;
                     v9->mUnk_16 = v3;
                     return;

@@ -1,21 +1,20 @@
 #include "ov004/code_02283214.h"
 #include "code_020757a8.h"
 #include "code_0207f908.h"
-#include "ov004/blend_brightness_fade.h"
+#include "ov004/code_02296694.h"
 #include "ov004/code_0227db34.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "registers.h"
 #include "ov004/hl_scr.h"
-#include "ov004/code_0227d2d4.h"
-#include "ov004/code_02281b5c.h"
+#include "ov004/code_0227d1c8.h"
+#include "ov004/code_022816a0.h"
 #include "ov004/code_022969a4.h"
 #include "code_020790cc.h"
 #include "code_02076f0c.h"
 #include "ov004/code_022983fc.h"
 #include "code_02274288.h"
-#include "ov004/code_02296714.h"
 #include "ov004/code_022971ac.h"
-#include "ov004/jb5_info.h"
+#include "types.h"
 
 void func_ov004_02283214(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
@@ -105,4 +104,96 @@ void func_ov004_02283500(void) {
     CombineDispcntBits(1, 1);
     CombineDispcntBits(0, 0x15);
     func_ov004_02281b5c(UpdateJb5InfoFadeIn);
+}
+
+u8 IsBlendBrightnessFadeSlotBusy(int screen);
+void func_ov004_0227dc24(u32 variant);
+void func_ov004_02283590(void);
+
+void UpdateJb5InfoFadeIn(void) {
+    int fadeSlotBusy;
+    fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(1);
+    if ((fadeSlotBusy == 0) && (fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(0), fadeSlotBusy == 0)) {
+        func_ov004_0227dc24(2);
+        func_ov004_02281b5c(func_ov004_02283590);
+    }
+}
+
+void func_ov004_02283590(void) {
+    if (func_ov004_0227d4c8() == -2) {
+        return;
+    }
+    func_ov004_0227d53c();
+    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_022835b8));
+}
+
+void func_ov004_022835b8(void) {
+    func_ov004_022835ec(UpdateJb5InfoInput());
+    UpdateJb5InfoResult();
+}
+
+void func_ov004_0227d4dc(s32 result);
+BOOL AreKeysPressed(u32 keys);
+
+s32 UpdateJb5InfoInput(void) {
+    int allKeysPressed;
+    allKeysPressed = AreKeysPressed(2);
+    if (allKeysPressed != 0) {
+        func_ov004_0227d4dc(0);
+    }
+}
+
+s32 func_ov004_022835ec(s32 a0) {
+    return a0;
+}
+
+int func_ov004_0227d4c8(void);
+void StartSoundSeq(u32 index);
+void func_ov004_02283618(void);
+
+void UpdateJb5InfoResult(void) {
+    int buttonResult;
+    buttonResult = func_ov004_0227d4c8();
+    if (buttonResult == 0) {
+        StartSoundSeq(7);
+        func_ov004_02281b5c(func_ov004_02283618);
+    }
+}
+
+void func_ov004_02283618(void) {
+    func_ov004_0227d554();
+    StartBlendBrightnessFadeWait(8);
+    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_02283638));
+}
+
+void func_ov004_02283638(void) {
+    if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
+        return;
+    }
+    func_ov004_0227d498();
+    StartBlendBrightnessFade(3, 1, 1, 8);
+    StartBlendBrightnessFade(3, 0, 0x15, 8);
+    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) UpdateJb5InfoRelease));
+}
+
+void ClearDispcntBits(int screen, u32 bits);
+u8 IsBlendBrightnessFadeSlotBusy(int screen);
+void func_ov004_02281b6c(u32 first, u32 second);
+BOOL func_ov004_0227d510(void);
+BOOL HideSubScreenMessage(void);
+void func_ov004_022836f8(void);
+void func_ov004_02296e60(u32 index);
+
+void UpdateJb5InfoRelease(void) {
+    int queryResult;
+    queryResult = IsBlendBrightnessFadeSlotBusy(1);
+    if (((queryResult == 0) && (queryResult = IsBlendBrightnessFadeSlotBusy(0), queryResult == 0)) &&
+        (queryResult = func_ov004_0227d510(), queryResult != 0)) {
+        func_ov004_02296e60(0);
+        HideSubScreenMessage();
+        ClearDispcntBits(1, 1);
+        ClearDispcntBits(0, 0x15);
+        func_ov004_02281b6c(0, 1);
+        func_ov004_02281b5c(func_ov004_022836f8);
+    }
 }

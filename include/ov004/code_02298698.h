@@ -4,7 +4,7 @@
 #include "types.h"
 #include "ov004/code_0227d1c8.h"
 #include "ov004/messages.h"
-#include "ov004/oam_buffers.h"
+#include "ov004/code_02297ef4_ov004.h"
 
 struct Unkov004_022f1998_4;
 struct Unkov004_022f1b2c;

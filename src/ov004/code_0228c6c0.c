@@ -1,24 +1,27 @@
 #include "ov004/code_0228c6c0.h"
 #include "code_020757a8.h"
-#include "ov004/blend_brightness_fade.h"
+#include "ov004/code_02296694.h"
 #include "ov004/code_0227d1c8.h"
-#include "ov004/code_0227d2d4.h"
 #include "ov004/code_0227db34.h"
-#include "ov004/code_02281b5c.h"
+#include "ov004/code_022816a0.h"
 #include "ov004/code_022971ac.h"
-#include "ov004/ap_scan_screen.h"
-#include "ov004/code_0228c9ec.h"
-#include "ov004/code_0228cb58.h"
-#include "ov004/code_0228fe50.h"
-#include "ov004/code_0228fde0.h"
-#include "ov004/code_02291e28.h"
-#include "ov004/code_02296714.h"
+#include "ov004/code_0228fe1c.h"
+#include "ov004/code_0228f758.h"
+#include "ov004/code_02291ae4.h"
 #include "ov004/hl_scr.h"
 #include "ov004/sound_data.h"
 #include "registers.h"
 #include "types.h"
 #include "vram_load_2d_graphics.h"
 #include "code_02075988.h"
+#include "ov004/code_0228cba4.h"
+#include "ov004/ap_store.h"
+#include "ov004/code_022924f4.h"
+#include "ov004/code_0229254c.h"
+#include "ov004/code_022959c0.h"
+#include "ov004/code_02295e38.h"
+#include "ov004/code_022963c4.h"
+#include "ov004/code_02297538.h"
 
 void func_ov004_0228c6c0(void) {
     gApScanKind.mUnk_02 = 0;
@@ -118,3 +121,103 @@ void func_ov004_0228c8a0(void) {
 }
 
 struct Unkov004_022f1a48 gApScanKind;
+
+void StopSoundSeq(void);
+void func_ov004_0227d4dc(s32 result);
+BOOL AreKeysPressed(u32 keys);
+
+void UpdateApScanInput(void) {
+    int keysPressed;
+    keysPressed = AreKeysPressed(2);
+    if (keysPressed != 0) {
+        StopSoundSeq();
+        func_ov004_0227d4dc(0);
+    }
+}
+
+void func_ov004_0228c9ec(void) {}
+
+void func_ov004_0228c9f0(void) {
+    s32 v1;
+
+    v1 = func_ov004_0227d4c8();
+    if (v1) {
+        return;
+    }
+    StopSoundSeq();
+    StartSoundSeq(7);
+    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228ca1c));
+}
+
+void func_ov004_0228ca1c(void) {
+    func_ov004_0227d554();
+    StartBlendBrightnessFadeWait(8);
+    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228ca3c));
+}
+
+void func_ov004_0228ca3c(void) {
+    if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
+        return;
+    }
+    func_ov004_0227d498();
+    StartBlendBrightnessFade(3, 1, 1, 8);
+    StartBlendBrightnessFade(3, 0, 0x15, 8);
+    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) UpdateApScanRelease));
+}
+
+BOOL func_ov004_0228ff84(void);
+ApWorkCopy *GetApWorkCopy(void);
+void func_ov004_02296e60(u32 index);
+void ReleaseAnimatedIcon(void);
+void ClearDispcntBits(int screen, u32 bits);
+u8 IsBlendBrightnessFadeSlotBusy(int screen);
+void func_ov004_0228d8e4(void);
+void func_ov004_02281b6c(u32 first, u32 second);
+void ReleaseApScan(void);
+BOOL HideSubScreenMessage(void);
+void func_ov004_02285ce0(void);
+void func_ov004_02281ba8(u32 third, u32 fourth);
+BOOL func_ov004_0227d510(void);
+void CopyApEntryToWorkCopy(s32 entryIndex);
+
+void UpdateApScanRelease(void) {
+    int result;
+    result = IsBlendBrightnessFadeSlotBusy(1);
+    if (((result == 0) && (result = IsBlendBrightnessFadeSlotBusy(0), result == 0)) &&
+        (result = func_ov004_0227d510(), result != 0)) {
+        do {
+            result = func_ov004_0228ff84();
+        } while (result == 0);
+        ReleaseAnimatedIcon();
+        func_ov004_02296e60(0);
+        HideSubScreenMessage();
+        ClearDispcntBits(1, 1);
+        ClearDispcntBits(0, 0x15);
+        if (gApScanKind.mUnk_00 != 1) {
+            ReleaseApScan();
+            CopyApEntryToWorkCopy(GetApWorkCopy()->mEntryIndex);
+            func_ov004_02281b6c(2, 1);
+            func_ov004_02281b5c(func_ov004_0228d8e4);
+            return;
+        }
+        func_ov004_02281b6c(0, 1);
+        func_ov004_02281ba8(0, 0);
+        func_ov004_02281b5c(func_ov004_02285ce0);
+    }
+}
+
+void func_ov004_0228cb58(void) {
+    if (GetMessageBoxResult() != 0) {
+        return;
+    }
+    StartSoundSeq(6);
+    CloseMessageBox();
+    func_ov004_02281b5c(func_ov004_0228cb84);
+}
+
+void func_ov004_0228cb84(void) {
+    if (func_ov004_0229254c() != 0) {
+        return;
+    }
+    func_ov004_02281b5c(func_ov004_0228ca1c);
+}

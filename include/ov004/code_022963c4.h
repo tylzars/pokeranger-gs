@@ -24,3 +24,34 @@ void FreeNceFile(u32 slot);
 #ifdef __cplusplus
 }
 #endif
+
+struct Unkov004_0229644cZ;
+
+typedef struct Unkov004_0229644cZ {
+    /* 0 */ u8 pad_00[0x6];
+} Unkov004_0229644cZ;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void func_ov004_0229644c(u32 a0, u32 a1, OamEntry *a2);
+OamEntry *func_ov004_022964e0(s32 a0, s32 a1);
+
+#ifdef __cplusplus
+}
+#endif
+
+#include "ov004/messages.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+OamRange *CreateOamRangeFromNceImage(u32 screen, u32 imageIndex, s32 fromFront);
+PointerStack *CreatePointerStack(u32 count);
+PointerStack *CreateFilledPointerStack(s32 count, void *buffer, s32 stride);
+
+#ifdef __cplusplus
+}
+#endif

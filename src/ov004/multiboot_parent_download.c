@@ -1,5 +1,5 @@
 #include "code_020792f0.h"
-#include "ov004/code_02295208.h"
+#include "ov004/child_wait_session.h"
 #include "ov004/multiboot_parent_download.h"
 #include "types.h"
 #include "code_02087454.h"
