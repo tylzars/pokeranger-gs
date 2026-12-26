@@ -347,15 +347,15 @@ _ZTS17CWaterColorFilter kind:data(any) addr:0x020d8c54 weak
 _ZTV17CWaterColorFilter kind:data(any) addr:0x020d8c68
 data_ov023_020d8c70 kind:data(any) addr:0x020d8c70
 data_ov023_020d8c80 kind:data(any) addr:0x020d8c80
-_ZTI11CWaterState kind:data(any) addr:0x020d8e04
-_ZTI17CWaterNormalState kind:data(any) addr:0x020d8e0c
-_ZTS11CWaterState kind:data(any) addr:0x020d8e18
-_ZTS17CWaterNormalState kind:data(any) addr:0x020d8e28
+_ZTI11CWaterState kind:data(any) addr:0x020d8e04 weak
+_ZTI17CWaterNormalState kind:data(any) addr:0x020d8e0c weak
+_ZTS11CWaterState kind:data(any) addr:0x020d8e18 weak
+_ZTS17CWaterNormalState kind:data(any) addr:0x020d8e28 weak
 _ZTV17CWaterNormalState kind:data(any) addr:0x020d8e3c
 data_ov023_020d8e44 kind:data(any) addr:0x020d8e44
-data_ov023_020d8e58 kind:data(any) addr:0x020d8e58
-_ZTI16CWaterEventState kind:data(any) addr:0x020d8e60
-_ZTS16CWaterEventState kind:data(any) addr:0x020d8e6c
+@7442 kind:data(any) addr:0x020d8e58 local
+_ZTI16CWaterEventState kind:data(any) addr:0x020d8e60 weak
+_ZTS16CWaterEventState kind:data(any) addr:0x020d8e6c weak
 _ZTV16CWaterEventState kind:data(any) addr:0x020d8e80
 data_ov023_020d8e88 kind:data(any) addr:0x020d8e88
 _ZTI15CWaterInfoState kind:data(any) addr:0x020d8e9c weak
@@ -436,7 +436,7 @@ data_ov023_020daf3c kind:bss addr:0x020daf3c
 data_ov023_020daf94 kind:bss addr:0x020daf94
 data_ov023_020dafcc kind:bss addr:0x020dafcc
 @2599 kind:bss addr:0x020dafd0 local
-@2623 kind:bss addr:0x020dafdc local
+@6919 kind:bss addr:0x020dafdc local
 data_ov023_020dafe8 kind:bss addr:0x020dafe8
 @6985 kind:bss addr:0x020db264 local
 data_ov023_020db270 kind:bss addr:0x020db270
