@@ -10,12 +10,14 @@
 #include "types.h"
 #include "ov002/code_020e9be0.h"
 #include "ov002/code_0210b420.h"
+#include "ov002/code_02105590.h"
+#include "ov002/code_0211192c.h"
 
 struct Unk020aa0c8;
 
 extern UnkStruct_020ed510B data_ov002_021298fc;
-extern CFieldActorManage data_ov002_02129960;
+extern CFieldNpcManage data_ov002_02129960;
 extern CCommuPokemonManage data_ov002_0212c590;
-extern CFieldActorManage data_ov002_0212c968;
+extern CCommuWarpPointManage data_ov002_0212c968;
 
 void func_02052d50(void);

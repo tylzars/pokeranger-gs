@@ -180,7 +180,7 @@ s32 func_ov002_020fa14c(...);
 s32 func_ov002_020fa138(...);
 
 void CFieldPokemon::func_v2(s32 a1) {
-    struct UnkStruct_020ea134 *v1 __attribute__((aligned(4)));
+    CFieldCompanionState *v1 __attribute__((aligned(4)));
     struct Unk0205f25c *v2;
     s32 v4;
     struct Unkov002_021260e0_11 *v5;
@@ -233,8 +233,7 @@ void CFieldPokemon::func_v2(s32 a1) {
         Unk020031ac p = *(Unk020031ac *) &v5->mUnk_b0.mUnk_70;
         if (func_02003228(p.mUnk_00 - func_v11()->mUnk_00) < 0xc0000 &&
             func_02003228(p.mUnk_04 - func_v11()->mUnk_04) < 0xa0000) {
-            ::func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0,
-                                  (struct Unkov002_020ec880Z *) &mUnk_824, 1);
+            data_ov002_021298b0.func_ov002_020ec880(&mUnk_824, 1);
         }
     }
     if (mUnk_5e0.mUnk_04_0 == 0) {
@@ -350,7 +349,7 @@ void CFieldPokemon::func_v35(s32 a1) {
 
 s32 CFieldPokemon::func_ov002_020f9f84() {
     CFieldPokemon *a0 = this;
-    struct UnkStruct_020ea134 *v1;
+    CFieldCompanionState *v1;
 
     if (a0->mUnk_85e != 0) {
         a0->mUnk_85e = 0;
@@ -369,7 +368,7 @@ s32 CFieldPokemon::func_ov002_020f9f84() {
 s32 func_ov002_020f9ff8(CFieldPokemon *p0) {
     CFieldPokemon *a0 = p0;
     s32 v1;
-    struct UnkStruct_020ea134 *v2;
+    CFieldCompanionState *v2;
 
     v1 = a0->mUnk_85e;
     if (v1 != 0) {

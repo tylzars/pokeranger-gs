@@ -121,7 +121,6 @@ public:
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
     void func_ov003_0210f1c0();
-    struct Unkov003_020f360cV *func_ov003_020f360c(struct Unkov003_020f360cZ *a1, CCapturePokemonState *a2);
     void func_ov003_0210ef20();
     void func_ov003_0210f150();
     struct Unkov003_0210f230_3 *func_ov003_0210eee4();

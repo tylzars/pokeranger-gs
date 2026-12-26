@@ -188,16 +188,16 @@ void CCommuContext::func_v35(s32 a1) {}
 void CCommuContext::func_ov002_021100d8(s32 a1) {
     UnkStruct_021100d8 *h;
     UnkStruct_020422a4 *b = (UnkStruct_020422a4 *) data_020b99f8;
-    Unk02012f04B *j = (Unk02012f04B *) mUnk_237c;
+    CActorManage *j = mUnk_237c;
     s32 c = b->vfunc_74();
-    Unk02012f04 d;
-    func_02012f04((struct Unk02012f04_2 *) &d, (CActorManage *) j);
+    Unk02012f04_2 d;
+    func_02012f04(&d, j);
     CFieldPlayer *e = func_v11(-1);
     BOOL f = FALSE;
     BOOL g = FALSE;
 
     while (d.func_02012f04_inline()) {
-        h = (UnkStruct_021100d8 *) (void *) func_02012f54((struct Unk02012f04_2 *) &d);
+        h = (UnkStruct_021100d8 *) (void *) func_02012f54(&d);
         switch (h->mUnk_7f0) {
             case 0xfe:
                 if (func_ov002_021100d8_inline5(e, h->func_v11()->mUnk_00, h->func_v11()->mUnk_04, 0x20000, 0x18000)) {

@@ -1,8 +1,8 @@
 #include "ov004/oam_buffers.h"
 #include "ov004/code_02297ecc.h"
-#include "ov004/edit_keyboard_create.h"
+#include "ov004/code_0227e120.h"
 #include "ov004/messages.h"
-#include "ov004/code_0228756c.h"
+#include "ov004/code_0228727c.h"
 #include "ov004/code_022980f4.h"
 #include "types.h"
 

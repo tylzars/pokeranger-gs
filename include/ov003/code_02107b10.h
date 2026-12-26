@@ -8,6 +8,7 @@
 #include "main/code_0200b4c0.h"
 #include "main/code_02010000.h"
 #include "ov003/code_020feb94.h"
+#include "ov003/code_02117fcc.h"
 #include "main/code_0200ab40.h"
 
 class IDrawableListener;
@@ -16,9 +17,9 @@ struct Unk01ff8050B;
 struct Unk020a1e78;
 class CSkyMenuState;
 class CStaffrollContext;
-struct Unkov003_021062b0X;
+class CSkyContext;
 struct Unkov003_02108268;
-struct Unkov003_0210a16c;
+class CSkyEnemyObject;
 struct Unkov003_0211e228;
 struct Unkov003_02122cd8;
 
@@ -27,7 +28,7 @@ public:
     CSkyCaptureAfterState();
     ~CSkyCaptureAfterState();
     virtual void func_v0(CStaffrollContext *a1);
-    virtual void Proc(struct Unkov003_021062b0X *a1, s32 a2);
+    virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v5();
 
@@ -38,9 +39,8 @@ public:
 class CSkyEventFlightState : public CSkyState, public CDrawable {
 public:
     CSkyEventFlightState();
-    void func_ov003_02118014(struct Unkov003_0210a16c *a1, struct Unkov003_02122cd8 *a2);
     virtual void func_v0(CStaffrollContext *a1);
-    virtual void Proc(struct Unkov003_021062b0X *a1, s32 a2);
+    virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v5();
     virtual ~CSkyEventFlightState();
@@ -48,8 +48,7 @@ public:
     virtual void func_v3(IDrawableListener *a1);
 
     /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 (**mUnk_14)(...);
-    /* 18 */ s32 mUnk_18;
+    /* 14 */ CSkyGamePlayerControl mUnk_14;
 };
 
 class CSkyExitState : public CSkyState {
@@ -57,7 +56,7 @@ public:
     CSkyExitState();
     ~CSkyExitState();
     virtual void func_v0(CStaffrollContext *a1);
-    virtual void Proc(struct Unkov003_021062b0X *a1, s32 a2);
+    virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v5();
 
@@ -82,7 +81,7 @@ public:
     ~CSkyMenuState();
     void func_ov003_02108ee0();
     virtual void func_v0(CStaffrollContext *a1);
-    virtual void Proc(struct Unkov003_021062b0X *a1, s32 a2);
+    virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5();

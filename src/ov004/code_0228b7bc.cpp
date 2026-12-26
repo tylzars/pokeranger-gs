@@ -1,6 +1,6 @@
 #include "ov004/code_0228b7bc.h"
 #include "ov004/code_0227d1c8.h"
-#include "ov004/code_0227dbd4.h"
+#include "ov004/code_0227db34.h"
 #include "ov004/code_02281b5c.h"
 #include "ov004/code_0228b818.h"
 #include "ov004/hl_scr.h"

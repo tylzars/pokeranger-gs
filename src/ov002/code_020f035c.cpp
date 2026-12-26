@@ -48,7 +48,7 @@ s32 CFieldTargetObjectMine::func_v30(s32 a1) {
             }
             break;
     }
-    func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0, (struct Unkov002_020ec880Z *) &mUnk_804, 1);
+    data_ov002_021298b0.func_ov002_020ec880(&mUnk_804, 1);
     return v1 != mUnk_858;
 }
 
@@ -102,18 +102,13 @@ void CFieldTargetObjectMine::func_v49(void *a1, s32 a2) {
     func_ov002_020f0680(p1);
 }
 
-struct Unkov002_020f0588Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-};
-
 void CFieldTargetObjectMine::func_ov002_020f0588(CFieldContext *a1) {
     s32 v1;
     struct CFieldActorManage *v2;
     s32 v3;
     s32 v5;
     s32 v6;
-    struct Unkov002_020f0588Z sp0;
+    Unk02012f04_2 sp0;
 
     v1 = func_v52();
     switch (v1) {
@@ -122,13 +117,13 @@ void CFieldTargetObjectMine::func_ov002_020f0588(CFieldContext *a1) {
             if (v2 == 0) {
                 return;
             }
-            func_02012f04((struct Unk02012f04_2 *) &sp0, (CActorManage *) v2);
+            func_02012f04(&sp0, (CActorManage *) v2);
             v3 = sp0.mUnk_04 >= 0;
             if (v3 == 0) {
                 return;
             }
             do {
-                v5 = func_02012f54((struct Unk02012f04_2 *) (&sp0));
+                v5 = func_02012f54(&sp0);
                 if (v5 != 0 && func_ov002_020f07b4(a1, mUnk_7f4.mUnk_00 << 0xc, (CFieldPlayer *) v5) != 0) {
                     func_v33(0x198);
                 }

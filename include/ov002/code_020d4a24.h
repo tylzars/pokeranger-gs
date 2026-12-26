@@ -18,12 +18,9 @@ struct Unkov002_020d4140D;
 struct Unkov002_020dcee0;
 struct Unkov002_020ea54cB;
 struct Unkov002_02126138;
-struct Unkov003_02104b60B;
-struct Unkov003_02104b60C;
 struct Unkov003_02116990B;
 struct Unkov003_021178d4;
 struct Unkov003_02122df4;
-struct Unkov003_0212653c;
 class CDoubleDigitCounter;
 struct CFieldActorManage;
 struct UnkStruct_020eb058;
@@ -68,18 +65,6 @@ struct Unkov002_020ea54cB {
     /* 124 */ u8 pad_124[0x10];
 };
 
-struct Unkov003_02104b60C {
-    /* 000 */ u8 pad_00[0x10];
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ u8 pad_14[0x244];
-    /* 258 */ s32 mUnk_258;
-    /* 25c */ u8 pad_25c[0x8];
-};
-
-struct Unkov003_02104b60B {
-    /* 0 */ struct Unkov003_02104b60C mUnk_00[1];
-};
-
 struct Unkov003_021178d4 {
     /* 000 */ struct Unk01ff8050B *mUnk_00;
     /* 004 */ u8 pad_04[0x1d0];
@@ -100,11 +85,6 @@ struct Unkov003_02122df4 {
     /* 60 */ s32 mUnk_60;
 };
 
-struct Unkov003_0212653c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unkov003_02104b60B *mUnk_04;
-};
-
 struct Unkov026_020d099cA {
     /* 00 */ struct Unkov026_020e6290 *mUnk_00;
     /* 04 */ CDoubleDigitCounter *mUnk_04;
@@ -121,7 +101,7 @@ struct Unkov026_020e6290 {
 };
 
 struct UnkStruct_020eb058 *func_ov002_020d4ccc(void);
-struct UnkStruct_020eb454 *func_ov002_020d4cd8(void);
+class CFieldPartyNpcManage *func_ov002_020d4cd8(void);
 
 void func_0200befc(void *a0);
 void func_ov002_020d4ae8(CFieldContext *a0, struct Unk020d4140B *a1);

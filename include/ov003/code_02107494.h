@@ -11,10 +11,10 @@ struct Unk02009370;
 struct Unk0200e61cY;
 struct Unk020a1e78;
 class CStaffrollContext;
-struct Unkov003_021062b0X;
-struct Unkov003_02106bbc_108;
+class CSkyContext;
 
 struct Unkov003_0211e4dc;
+class CSkyDirectionActor;
 class CSkyObjMessage : public CActor {
 public:
     class CDrawWindow : public CDrawable {
@@ -28,9 +28,15 @@ public:
     };
 
     CSkyObjMessage();
+    void func_ov003_02115bac(s32 a1, s32 a2);
+    void func_ov003_02115c50();
     void func_ov003_02115c60(struct Unk0200e61cY *a1);
-    void func_ov003_02115eac(struct Unkov003_02106bbc_108 *a1, s32 a2, s32 a3);
-    s32 func_ov003_02115ef0(u8 *a1);
+    void func_ov003_02115d3c();
+    void func_ov003_02115d64(const u8 *a1, s32 a2);
+    void func_ov003_02115e28(s32 a1, s32 a2, s32 a3);
+    void func_ov003_02115e80(Unk020031ac *a1);
+    void func_ov003_02115eac(Unk020031ac *a1, s32 a2, s32 a3);
+    s32 func_ov003_02115ef0(const u8 *a1);
     virtual ~CSkyObjMessage();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
@@ -38,7 +44,7 @@ public:
     virtual void func_v7();
 
     /* 1d4 */ COBJText mUnk_1d4;
-    /* 21c */ u8 pad_21c[0x4];
+    /* 21c */ s32 mUnk_21c;
     /* 220 */ s32 mUnk_220;
     /* 224 */ s32 mUnk_224;
     /* 228 */ s32 mUnk_228;
@@ -70,10 +76,15 @@ public:
     CSkyCaptureBeforeState();
     virtual void func_v3();
     virtual void func_v0(CStaffrollContext *a1);
-    virtual void Proc(struct Unkov003_021062b0X *a1, s32 a2);
+    virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void func_v4();
     virtual void func_v5();
     virtual ~CSkyCaptureBeforeState();
+    void func_ov003_021075b4();
+    BOOL func_ov003_02107998();
+    CSkyDirectionActor *func_ov003_02106bbc_inline(u32 a) {
+        return (CSkyDirectionActor *) CActorManage::func_02012dd0(a);
+    }
 
     /* 018 */ s32 mUnk_18;
     /* 01c */ s32 mUnk_1c;
@@ -85,3 +96,5 @@ public:
     /* 278 */ s32 mUnk_278;
     /* 27c */ s32 mUnk_27c;
 };
+
+void func_ov003_02107494(s32 a0, CSkyContext *a1);

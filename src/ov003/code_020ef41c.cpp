@@ -475,7 +475,7 @@ void func_ov003_020ef740(s32 a0, s32 a1) {
     }
     obj->mUnk_36a0.func_v0(a1);
     obj->mUnk_3a78.func_v2(a1);
-    func_ov003_020f4698(&obj->mUnk_720, a1);
+    obj->mUnk_720.func_ov003_020f4698(a1);
     obj->mUnk_3c4c.func_v2(a1);
     obj->mUnk_3e20.func_v2(a1);
     func_ov003_020f8668((Unkov003_020f8668 *) &obj->mUnk_2fe4, a1);
@@ -707,7 +707,7 @@ void CSkyCapturePokemon::func_ov003_020efd88() {
         if ((u32) mUnk_1ea > (u32) func_ov003_020f1e60()) {
             mUnk_1ea = (u32) func_ov003_020f1e60();
         }
-        func_ov003_020f483c(&mUnk_720, mUnk_1ea);
+        mUnk_720.func_ov003_020f483c(mUnk_1ea);
         return;
     }
     mUnk_1e4 = v4 + 1;

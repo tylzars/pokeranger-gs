@@ -28,8 +28,8 @@ struct Unkov003_02115114_2 {
 
 struct Unkov003_021010ac {
     /* 0000 */ u8 pad_00[0xcfc];
-    /* 0cfc */ struct Unkov003_02101ef8 mUnk_cfc;
-    /* 0d0c */ u8 pad_d0c[0x148];
+    /* 0cfc */ CSkyColorFilter mUnk_cfc;
+    /* 0d24 */ u8 pad_d24[0x130];
     /* 0e54 */ struct Unkov003_021010acF **mUnk_e54;
     /* 0e58 */ struct Unkov003_021010acF **mUnk_e58;
     /* 0e5c */ struct Unkov003_021010acF **mUnk_e5c;
@@ -81,41 +81,22 @@ void CSkyContext::func_v7() {
     if (v4) {
         (*v4)->mUnk_20(v4);
     }
-    func_ov003_02101ef8((Unkov003_02101ef8 *) &a0->mUnk_cfc);
+    a0->mUnk_cfc.func_ov003_02101ef8();
 }
-
-struct Unkov003_02101174 {
-    /* 000 */ u8 pad_00[0xdf4];
-    /* df4 */ class CSkyContext *mUnk_df4;
-};
 
 void CSkyContext::func_v3() {
-    struct Unkov003_02101174 *a0 = (Unkov003_02101174 *) this;
-    class CSkyContext **v1;
+    CSkyUpper *v1 = &mUnk_df4;
 
-    v1 = &a0->mUnk_df4;
-    ((UnkVirtuals *) v1)->func_v6();
+    v1->func_v6();
 }
 
-struct Unkov003_02101190 {
-    /* 0000 */ u8 pad_00[0xd24];
-    /* 0d24 */ Unkov003_0210bcb4 mUnk_d24;
-    /* 0df4 */ struct Unkov003_02101190C *mUnk_df4;
-    /* 0df8 */ u8 pad_df8[0x68];
-    /* 0e60 */ u8 mUnk_e60[0x13cc];
-    /* 222c */ s32 mUnk_222c;
-};
-
-struct Unkov003_02101190C;
-
 void CSkyContext::func_v4() {
-    struct Unkov003_02101190 *a0 = (Unkov003_02101190 *) this;
-    struct Unkov003_02101190C **v1;
+    CSkyUpper *v1;
 
-    if ((a0->mUnk_222c & 0x2000) != 0) {
-        func_ov003_021140a8((s32) a0->mUnk_e60);
+    if ((mUnk_222c & 0x2000) != 0) {
+        func_ov003_021140a8((s32) &mUnk_e60);
     }
-    func_ov003_0210bcb4((Unkov003_0210baec *) &a0->mUnk_d24);
-    v1 = &a0->mUnk_df4;
-    ((UnkVirtuals *) v1)->func_v8();
+    mUnk_d24.func_ov003_0210bcb4();
+    v1 = &mUnk_df4;
+    v1->func_v8();
 }

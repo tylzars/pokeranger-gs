@@ -79,11 +79,12 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
     f->func_ov002_020e71a8_inline((h->mUnk_4e << 12) / 64);
     f->mUnk_85c = a2;
 
-    struct UnkStruct_020ea134 *w = f->mUnk_804;
+    CFieldCompanionState *w = f->mUnk_804;
 
-    w->func_ov002_020d8cf8_inline((((u32) h->mUnk_4c >> 1) + 1) << 12, (((u32) h->mUnk_4d >> 1) + 1) << 12);
+    ((CFieldPartnerPokemonState *) w)
+        ->func_ov002_020d8cf8_inline((((u32) h->mUnk_4c >> 1) + 1) << 12, (((u32) h->mUnk_4d >> 1) + 1) << 12);
     w->func_ov002_020d8cf8_inline2(-((((u32) h->mUnk_4c >> 1) + 10) << 12), -((((u32) h->mUnk_4d >> 1) + 5) << 12));
-    w->mUnk_140 = (u32) h->mUnk_19 >> 1 << 12;
+    ((CFieldPartnerPokemonState *) w)->mUnk_140 = (u32) h->mUnk_19 >> 1 << 12;
 }
 
 CFieldWildPokemon *CCommuContext::func_v34() {
@@ -155,8 +156,8 @@ CFieldPartyManage *CCommuContext::func_v39(s32 a1) {
     return &mUnk_50b8[func_ov002_0210f358(a1)];
 }
 
-struct UnkStruct_020ea39c *CCommuContext::func_v13(s32 a1) {
-    return (struct UnkStruct_020ea39c *) &mUnk_2438[func_ov002_0210f358(a1)];
+UnkStruct_020ea1a0 *CCommuContext::func_v13(s32 a1) {
+    return (UnkStruct_020ea1a0 *) &mUnk_2438[func_ov002_0210f358(a1)];
 }
 
 s32 CCommuContext::func_v41(s32 a1) {
@@ -234,7 +235,7 @@ void func_ov002_0210fa18(CCommuContext *a0) {
     s32 v4;
     s32 v5;
     Unk020b8838 *v6;
-    CFieldActorManage *v7;
+    CActorManage *v7;
     s32 v9;
     CActor *v11;
     v1 = data_020b99f8;

@@ -331,11 +331,10 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     box.x = x;
     setArea020f4380(&mUnk_820, &mUnk_834, box, s2->mUnk_0d);
     setArea020f4380(&mUnk_840, &mUnk_854, box, mUnk_920->mUnk_0d);
-    struct Unk020f4380Pos pos = *(struct Unk020f4380Pos *) &data_ov002_021260e0->mUnk_120;
+    struct Unk020f4380Pos pos = *(struct Unk020f4380Pos *) &data_ov002_021260e0->mUnk_b0.mUnk_70;
     if (func_02003228(pos.x - func_v11()->mUnk_00) < 0xc0000) {
         if (func_02003228(pos.y - func_v11()->mUnk_04) < 0xa0000) {
-            func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0,
-                                (struct Unkov002_020ec880Z *) &mUnk_804, 1);
+            data_ov002_021298b0.func_ov002_020ec880(&mUnk_804, 1);
         }
     }
     if (v1 != mUnk_858) {
@@ -360,7 +359,7 @@ s32 CFieldTargetObjectTreasureBox::func_v33(s32 a1) {
     return 1;
 }
 
-s32 CFieldTargetObjectTreasureBox::func_ov002_020f460c(s32 a1) {
+s32 CFieldTargetObjectTreasureBox::func_v62(s32 a1) {
     s32 v1;
 
     v1 = mUnk_858;

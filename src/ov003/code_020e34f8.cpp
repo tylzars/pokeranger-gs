@@ -1,3 +1,4 @@
+#include "ov003/code_020d0c58.h"
 #include "types.h"
 #include "ov003/code_020d00c0_ov003.h"
 #include "unk_virtuals.h"
@@ -36,15 +37,15 @@ struct Unkov003_020e34f8Z {
 };
 
 s32 func_ov003_020e34f8(Unkov003_020e34f8Z *a0) {
-    Unkov003_0211df3c *v1;
+    CCaptureCommandManage *v1;
     s32 v2;
     s32 v4;
-    Unkov003_020e0cdc *v5;
+    Unkov003_020d11d4C *v5;
     s32 v6;
     s32 v7;
     s32 v8;
 
-    v1 = (Unkov003_0211df3c *) (data_ov003_0211e234);
+    v1 = data_ov003_0211e234;
     v2 = (s32) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8);
     if (v2 != 0 || (v2 = a0->mUnk_159) != 1) {
         return v2;
@@ -166,14 +167,6 @@ struct Unkov003_020de9c0_5 {
     /* 44c8 */ struct Unkov003_020de9c0C *mUnk_44c8;
 };
 
-struct Unkov003_020e3610 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 mUnk_04[0x8];
-};
-
 struct Unkov003_020ead48_6 {
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mUnk_04;
@@ -209,7 +202,7 @@ struct Unkov003_020e3610Z {
     /* 06 */ u8 pad_06[0x2];
 };
 
-void func_ov003_020e3610(Unkov003_020de9c0_5 *a0, Unkov003_020e3610 *a1) {
+void func_ov003_020e3610(Unkov003_020de9c0_5 *a0, Unkov003_020d11d4C *a1) {
     s32 v1;
     s32 v2;
     struct Unkov003_020ead48_6 *v3;

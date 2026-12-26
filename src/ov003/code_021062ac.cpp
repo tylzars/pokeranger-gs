@@ -1,3 +1,4 @@
+#include "ov003/code_020f3408.h"
 #include "ov003/code_021062ac.h"
 #include "ov003/code_0211a6a8.h"
 #include "main/code_0202b3ec.h"
@@ -21,9 +22,9 @@
 
 void CSkyCaptureState::func_v5() {}
 
-s32 CSkyCaptureState::func_ov003_021062b0(Unkov003_021062b0X *a1) {
+s32 CSkyCaptureState::func_ov003_021062b0(class CSkyContext *a1) {
     s32 v1 = 1;
-    s32 v3 = ((Unkov003_021062b0V *) func_ov003_020d0b9c())->mUnk_0c;
+    s32 v3 = func_ov003_020d0b9c()->mUnk_0c;
     struct Unkov003_02126550 *const v2 = &data_ov003_02126550;
 
     if (mUnk_10 != 0) {
@@ -101,7 +102,7 @@ s32 func_ov003_020edb9c(...);
 void func_ov003_02106360(Unkov003_02106360Z *a0, Unkov003_02106360Y *a1) {
     s32 v2;
     struct Unkov003_02126550 *v3;
-    s32 v5;
+    CCapturePokemonManage *v5;
     s32 v6;
     struct Unkov003_02106360T *v4;
     struct Unkov003_02106360S *v7;
@@ -126,7 +127,7 @@ void func_ov003_02106360(Unkov003_02106360Z *a0, Unkov003_02106360Y *a1) {
     s32 v26;
     s32 v27;
     s32 v28;
-    u8 sp14[8];
+    Unk02012f04_2 sp14;
     struct Unkov003_02106360_109 sp1c;
 
     a0->mUnk_10 = 0x14;
@@ -143,13 +144,13 @@ void func_ov003_02106360(Unkov003_02106360Z *a0, Unkov003_02106360Y *a1) {
         v4->mUnk_3ffc = 0;
         v4->mUnk_4000 = 0;
     }
-    v5 = (s32) func_ov003_020d0b9c();
-    func_02012f04((Unk02012f04_2 *) sp14, (CActorManage *) v5);
+    v5 = func_ov003_020d0b9c();
+    func_02012f04(&sp14, (CActorManage *) v5);
     v6 = 0;
-    v7 = (Unkov003_02106360S *) func_02012f54((Unk02012f04_2 *) sp14);
+    v7 = (Unkov003_02106360S *) func_02012f54(&sp14);
     while (v7) {
         v6 |= 1 << v7->mUnk_08;
-        v7 = (Unkov003_02106360S *) func_02012f54((Unk02012f04_2 *) sp14);
+        v7 = (Unkov003_02106360S *) func_02012f54(&sp14);
     }
     for (v9 = 0; v9 < 8; v9++) {
         if ((v6 & (1 << v9)) == 0) {
@@ -189,7 +190,7 @@ void func_ov003_02106360(Unkov003_02106360Z *a0, Unkov003_02106360Y *a1) {
     func_ov003_020d6b74((CCaptureUpperNormalScreen *) v28);
 }
 
-void CSkyCaptureState::func_ov003_021065f4(Unkov003_021062b0X *a1) {
+void CSkyCaptureState::func_ov003_021065f4(class CSkyContext *a1) {
     CCapturePlayer *v1;
     CSkyCaptureContext *v2;
     s32 v3;

@@ -19,6 +19,8 @@ void func_ov004_02288b20(void);
 s32 func_ov004_02288f60(s32 a0);
 
 extern s32 data_ov004_022f1a28;
+
+void func_ov004_022890b0(u32 a0);
 void func_ov004_02288ec8(void);
 void func_ov004_02288f04(void);
 void func_ov004_02288f2c(void);

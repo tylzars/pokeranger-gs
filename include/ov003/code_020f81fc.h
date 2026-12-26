@@ -72,6 +72,17 @@ struct Unkov003_020f8eacZ {
 struct Unkov003_020f8eacT {
     Unkov003_020f8eacT();
     ~Unkov003_020f8eacT();
+    void func_ov003_020f8eac();
+    void func_ov003_020f91ac(s32 a1);
+    void func_ov003_020f91dc();
+    void func_ov003_020f91e0();
+    struct Unkov003_020f8eacT *func_ov003_020f9210();
+    void func_ov003_020f9224(s32 a1, s32 a2);
+    void func_ov003_020f9254();
+    s32 func_ov003_020f928c();
+    struct Unk0200b874 *func_ov003_020f9294(s32 a1);
+    void func_ov003_020f92a4(s32 a1, s32 a2);
+    s32 func_ov003_020f9330();
 
     /* 000 */ UnkStruct_0200ab40 mUnk_00;
     /* 078 */ CG2DCell mUnk_78[3];
@@ -117,14 +128,6 @@ struct Unkov003_0211c0b4 {
 
 extern struct Unkov003_0211c0b4 data_ov003_0211c0b4[10];
 
-void func_ov003_020f8228(struct Unkov003_0211e228 *a0, void *a1);
-void func_ov003_020f82d4(struct Unkov003_0211e228 *a0);
-void func_ov003_020f833c(struct Unkov003_0211e228 *a0);
-void func_ov003_020f8378(struct Unkov003_0211e228 *a0, s32 a1);
-void func_ov003_020f83a8(struct Unkov003_0211e228 *a0);
-struct Unkov003_020f7d70 *func_ov003_020f83d0(struct Unkov003_020f7d70 *a0);
-struct Unkov003_020f7efcZ *func_ov003_020f8424(struct Unkov003_0211e228 *a0);
-void func_ov003_020f84e0(struct Unkov003_0211e228 *a0);
 void func_ov003_020f8508(struct Unkov003_020f8508_2 *a0, s32 a1, struct Unkov003_020f8508B *a2);
 void func_ov003_020f8588(struct Unkov003_020f8508 *a0);
 void func_ov003_020f8668(struct Unkov003_020f8668 *a0, s32 a1);

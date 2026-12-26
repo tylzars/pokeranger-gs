@@ -1,3 +1,4 @@
+#include "ov003/code_020f3408.h"
 #include "ov003/code_020e91e8_ov003.h"
 #include "code_02094ec4.h"
 #include "main/code_02000b98.h"
@@ -453,18 +454,18 @@ void CCapturePokeAssistMaelstrom::func_v3() {}
 
 s32 CCapturePokeAssistMaelstrom::func_v7() {
     struct Unkov003_020e99d0Z *v1;
-    void *v2;
-    u8 b0[8];
+    Unk02012f04_2 *v2;
+    Unk02012f04_2 b0;
 
-    func_02012f04((Unk02012f04_2 *) b0, (CActorManage *) data_ov003_0211e22c);
-    v1 = (Unkov003_020e99d0Z *) (void *) func_02012f54((Unk02012f04_2 *) b0);
+    func_02012f04(&b0, (CActorManage *) data_ov003_0211e22c);
+    v1 = (Unkov003_020e99d0Z *) (void *) func_02012f54(&b0);
     if (v1) {
-        v2 = b0;
+        v2 = &b0;
         do {
             if (v1->mUnk_04_0) {
                 v1->mUnk_4000 = v1->mUnk_4000 | 1;
             }
-            v1 = (Unkov003_020e99d0Z *) (void *) func_02012f54((Unk02012f04_2 *) v2);
+            v1 = (Unkov003_020e99d0Z *) (void *) func_02012f54(v2);
         } while (v1);
     }
     return 1;
@@ -490,18 +491,18 @@ struct Unkov003_020e9a88Z {
 
 void CCapturePokeAssistMaelstrom::func_v6() {
     struct Unkov003_020e9a88Z *v1;
-    void *v2;
-    u8 sp0[8];
+    Unk02012f04_2 *v2;
+    Unk02012f04_2 sp0;
 
-    func_02012f04((Unk02012f04_2 *) sp0, (CActorManage *) (*(Unkov003_0211e22c_18 **) &data_ov003_0211e22c));
-    v1 = (Unkov003_020e9a88Z *) func_02012f54((Unk02012f04_2 *) sp0);
+    func_02012f04(&sp0, (CActorManage *) (*(Unkov003_0211e22c_18 **) &data_ov003_0211e22c));
+    v1 = (Unkov003_020e9a88Z *) func_02012f54(&sp0);
     if (v1) {
-        v2 = sp0;
+        v2 = &sp0;
         do {
             if ((u32) (v1->mUnk_04 << 0x1f) >> 0x1f != 0) {
                 v1->mUnk_4000 = v1->mUnk_4000 & ~1;
             }
-            v1 = (Unkov003_020e9a88Z *) func_02012f54((Unk02012f04_2 *) v2);
+            v1 = (Unkov003_020e9a88Z *) func_02012f54(v2);
         } while (v1);
     }
     data_020b6468.func_020266dc(0xf0, -1);

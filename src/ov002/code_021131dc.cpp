@@ -55,11 +55,6 @@
 #include "gx_inlines.h"
 #include "main/code_02062d28.h"
 
-struct Unkov002_021137a4Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 // non-matching: frame, regs, order
 void func_ov002_021131dc(CCommuTextPrimitive *a0, struct Unkov002_021131dc *a1) {
     CTexture *v1;
@@ -230,9 +225,9 @@ void CCommuTextPrimitive::func_ov002_02113778() {
     NNS_GfdRegisterNewVramTransferTask(0, (u16) mUnk_fc->mUnk_0c << 3, &mUnk_904, 0x400);
 }
 
-void func_ov002_021137a4(CCommuTextPrimitive *a0, struct Unkov002_021137a4Z a1) {
-    a0->mUnk_30 = a1.mUnk_00;
-    a0->mUnk_34 = a1.mUnk_04;
+void CCommuTextPrimitive::func_v10(struct Unkov002_02113180Y a1) {
+    mUnk_30 = a1.mUnk_00;
+    mUnk_34 = a1.mUnk_04;
 }
 
 CCommuFieldPlayerGauge::CCommuFieldPlayerGauge() {
@@ -243,8 +238,7 @@ CCommuFieldPlayerGauge::CCommuFieldPlayerGauge() {
 
 void CCommuFieldPlayerGauge::func_v0(s32 a1) {
     CPlayerGauge::func_v0(a1);
-    func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0, (struct Unkov002_020ec880Z *) &mUnk_2dcc,
-                        1);
+    data_ov002_021298b0.func_ov002_020ec880(&mUnk_2dcc, 1);
     func_ov002_020eccf0((struct Unkov002_020eccf0 *) ((s32) data_ov002_021298dc),
                         (struct Unkov002_020eccf0B *) &mUnk_2de0, 1);
 }

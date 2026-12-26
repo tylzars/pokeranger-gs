@@ -255,7 +255,7 @@ s32 func_ov002_0211b88c(void) {
 }
 
 s32 func_ov002_0211b954(s32 *a0) {
-    CFieldToCaptureState *v7;
+    CFieldAuthoringEventState *v7;
     s32 v5;
     s32 v4;
     Unkov026_020df464 *v3;
@@ -293,7 +293,7 @@ s32 func_ov002_0211b954(s32 *a0) {
 
 s32 func_ov002_0211ba40(void) {
     Unk020bd32c *v1 __attribute__((aligned(4)));
-    CFieldToCaptureState *v2;
+    CFieldAuthoringEventState *v2;
     s32 v4;
     s32 v5;
 
@@ -325,7 +325,7 @@ s32 func_ov002_0211bb14(s32 *a0) {
     Unk020bd32c *v1 __attribute__((aligned(4)));
     s32 v4;
     s32 v5;
-    CFieldToCaptureState *v7;
+    CFieldAuthoringEventState *v7;
 
     v1 = &data_020bd32c;
     s32 v2 = *a0;

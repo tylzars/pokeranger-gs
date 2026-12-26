@@ -81,7 +81,7 @@ void CFieldTargetObjectFallVertical::func_v49(void *a0, s32 a2) {
         case 2: {
             mUnk_93c -= mUnk_868 * b << 12;
             func_v9(mUnk_934.mUnk_00, mUnk_934.mUnk_04 - mUnk_93c);
-            Unk020031ac e = data_ov002_021260e0->mUnk_120;
+            Unk020031ac e = data_ov002_021260e0->mUnk_b0.mUnk_70;
             if (func_v11()->mUnk_04 - e.mUnk_04 > 0xa0000) {
                 mUnk_92c = 0;
                 mUnk_830 &= ~2;

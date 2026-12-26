@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ov004/edit_keyboard_create.h"
+#include "ov004/code_0227e120.h"
 #include "types.h"
 
 // One image of an NCE file: the number of its OAM entries and the offset of the entry data; the file starts with one of

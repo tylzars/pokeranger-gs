@@ -3,20 +3,7 @@
 #include "types.h"
 
 struct Unk01ff8050B;
-struct Unk02012f04B;
 struct Unkov002_0211bdb4Z;
-
-struct Unk02012f04B {
-    /* 00 */ struct Unk01ff8050B *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ s32 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-    /* 14 */ u8 pad_14[0x8];
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u8 mUnk_1e;
-    /* 1f */ u8 pad_1f[0x1];
-};
 
 struct Unkov002_0211bdb4Z {
     /* 0 */ s32 mUnk_00;

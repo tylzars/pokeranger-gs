@@ -54,7 +54,7 @@ static inline s32 func_ov003_0210b824_inline(CActor *a0) {
     return a0->mUnk_20.mUnk_2c;
 }
 
-void CActor::func_ov003_0210b824(s32 a1) {
+void CSkyDirectionActor::func_v3() {
     struct Unk0200fe58C *v1;
     s32 v2;
     s32 v5;
@@ -69,6 +69,7 @@ void CActor::func_ov003_0210b824(s32 a1) {
     s32 v14;
     s32 v15;
     s32 spc[4];
+    s32 a1;
 
     if (mUnk_04_0 == 0 || (a1 = mUnk_10) == 0) {
         return;
@@ -108,16 +109,16 @@ void CActor::func_ov003_0210b824(s32 a1) {
     func_0200ce9c((Unk0200ce64 *) &data_020ab4a0, (Unk0200cef8 *) &mUnk_148);
 }
 
-void func_ov003_0210b998(Unkov003_0210b998 *a0, s32 a1, s32 a2) {
+void CSkyDirectionActor::func_ov003_0210b998(s32 a1, s32 a2) {
     if (a2 == 0) {
-        a0->mUnk_160 = a1;
-        a0->mUnk_164 = a1;
+        mUnk_148.mUnk_18 = a1;
+        mUnk_148.mUnk_1c = a1;
         return;
     }
-    a0->mUnk_1d4 = 0;
-    a0->mUnk_1d8 = a2;
-    a0->mUnk_1dc = a0->mUnk_160;
-    a0->mUnk_1e0 = a1;
+    mUnk_1d4 = 0;
+    mUnk_1d8 = a2;
+    mUnk_1dc = mUnk_148.mUnk_18;
+    mUnk_1e0 = a1;
 }
 
 void CSkyDirectionActor::func_ov003_0210b9c4() {
@@ -143,15 +144,15 @@ void CSkyDirectionActor::func_ov003_0210b9c4() {
     mUnk_148.mUnk_1c = v3;
 }
 
-void func_ov003_0210ba24(Unkov003_0210b998 *a0, s32 a1, s32 a2) {
+void CSkyDirectionActor::func_ov003_0210ba24(s32 a1, s32 a2) {
     if (a2 == 0) {
-        a0->mUnk_13c = a1;
+        mUnk_13c = a1;
         return;
     }
-    a0->mUnk_1e4 = 0;
-    a0->mUnk_1e6 = a2;
-    a0->mUnk_1e8 = a0->mUnk_13c;
-    a0->mUnk_1ea = a1;
+    mUnk_1e4 = 0;
+    mUnk_1e6 = a2;
+    mUnk_1e8 = mUnk_13c;
+    mUnk_1ea = a1;
 }
 
 void CSkyDirectionActor::func_ov003_0210ba50() {
@@ -195,7 +196,7 @@ struct Unkov003_0210bd90Y {
 };
 
 // non-matching: sched
-void func_ov003_0210bb3c(Unkov003_0210baec *a0) {
+void Unkov003_0210baec::func_ov003_0210bb3c() {
     s32 v1;
     struct Unkov003_0210bb3cB *v2;
     s32 v3;
@@ -203,43 +204,43 @@ void func_ov003_0210bb3c(Unkov003_0210baec *a0) {
     u32 pl0;
 
     v1 = data_ov003_02123148->mUnk_2334;
-    a0->mUnk_04.mUnk_00 = 1;
-    a0->mUnk_04.func_0200a8b8(&a0->mUnk_04.mUnk_04, v1, 0);
-    a0->mUnk_04.func_0200a8b8(&a0->mUnk_04.mUnk_3c, v1 + 1, 0);
-    a0->mUnk_04.func_0200a8b8(&a0->mUnk_04.mUnk_20, v1 + 2, 0);
+    mUnk_04.mUnk_00 = 1;
+    mUnk_04.func_0200a8b8(&mUnk_04.mUnk_04, v1, 0);
+    mUnk_04.func_0200a8b8(&mUnk_04.mUnk_3c, v1 + 1, 0);
+    mUnk_04.func_0200a8b8(&mUnk_04.mUnk_20, v1 + 2, 0);
     DC_StoreAll();
-    v2 = (struct Unkov003_0210bb3cB *) a0->mUnk_04.mUnk_20.mUnk_18;
+    v2 = (struct Unkov003_0210bb3cB *) mUnk_04.mUnk_20.mUnk_18;
     v3 = v2->mUnk_00;
     v4 = v2->mUnk_02;
     v1 = v2->mUnk_04 != 0;
     *(vu16 *) 0x400000a =
         (*(vu16 *) 0x400000a & 0x43) |
-        (func_ov003_0210bd90((s32) a0, (const Unkov003_0210bd90Y *) data_ov003_02119798, (s32) v3, (s32) v4) << 0xe) |
+        (func_ov003_0210bd90((const Unkov003_0210bd90Y *) data_ov003_02119798, (s32) v3, (s32) v4) << 0xe) |
         (v1 * 0x80) | 0xc10 | 0x1000;
-    a0->mUnk_04.func_0200a910(0, 0, 0);
-    a0->mUnk_04.func_0200a988(0, 0, 0);
-    a0->mUnk_04.func_0200aa00(0, 0, 0);
-    a0->mUnk_04.func_0200a8e0();
-    a0->mUnk_04.func_0200a8f0();
-    func_ov003_021021f4((Unkov003_021021f4 *) &a0->mUnk_5c, func_0200d3f4((Unk0200d3f4 *) &a0->mUnk_04.mUnk_3c), 0);
+    mUnk_04.func_0200a910(0, 0, 0);
+    mUnk_04.func_0200a988(0, 0, 0);
+    mUnk_04.func_0200aa00(0, 0, 0);
+    mUnk_04.func_0200a8e0();
+    mUnk_04.func_0200a8f0();
+    func_ov003_021021f4((Unkov003_021021f4 *) &mUnk_5c, func_0200d3f4((Unk0200d3f4 *) &mUnk_04.mUnk_3c), 0);
     pl0 = GX_GetVisiblePlane();
     GX_SetVisiblePlane(pl0 | 2);
 }
 
-void func_ov003_0210bc7c(Unkov003_0210baec *a0) {
-    func_ov003_0210bc88(a0);
+void Unkov003_0210baec::func_ov003_0210bc7c() {
+    func_ov003_0210bc88();
 }
 
-void func_ov003_0210bc88(Unkov003_0210baec *a0) {
-    a0->mUnk_04.func_0200a900();
+void Unkov003_0210baec::func_ov003_0210bc88() {
+    mUnk_04.func_0200a900();
 }
 
-void func_ov003_0210bc98(Unkov003_0210baec *a0, s32 a1) {
-    func_ov003_02102004((Unkov003_02102004Y *) &a0->mUnk_5c, a1);
-    func_ov003_0210bdd8(a0);
+void Unkov003_0210baec::func_ov003_0210bc98(s32 a1) {
+    func_ov003_02102004((Unkov003_02102004Y *) &mUnk_5c, a1);
+    func_ov003_0210bdd8();
 }
 
-void func_ov003_0210bcb4(Unkov003_0210baec *a0) {
+void Unkov003_0210baec::func_ov003_0210bcb4() {
     Unkov003_021007a8 *v1;
     s32 v2;
     s32 v3;
@@ -250,7 +251,7 @@ void func_ov003_0210bcb4(Unkov003_0210baec *a0) {
     s32 v8;
     s32 v9;
 
-    v1 = a0->mUnk_00;
+    v1 = mUnk_00;
     if (v1) {
         v2 = (u16) v1->mUnk_5c * 0x600;
         v3 = v2 / 0x10000;
@@ -269,10 +270,10 @@ void func_ov003_0210bcb4(Unkov003_0210baec *a0) {
         reg_G2_BG1OFS = (-v8 & 0x1ff) | (0x1ff0000 & (v9 << 0x10));
         return;
     }
-    reg_G2_BG1OFS = a0->mUnk_cc & 0x1ff;
+    reg_G2_BG1OFS = mUnk_cc & 0x1ff;
 }
 
-s32 func_ov003_0210bd90(s32 a0, const Unkov003_0210bd90Y *a1, s32 a2, s32 a3) {
+s32 Unkov003_0210baec::func_ov003_0210bd90(const Unkov003_0210bd90Y *a1, s32 a2, s32 a3) {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -290,36 +291,36 @@ s32 func_ov003_0210bd90(s32 a0, const Unkov003_0210bd90Y *a1, s32 a2, s32 a3) {
     return a1[3].mUnk_04;
 }
 
-void func_ov003_0210bdd8(Unkov003_0210baec *a0) {
+void Unkov003_0210baec::func_ov003_0210bdd8() {
     s32 v1;
     s32 v2;
     s32 v3;
 
-    if (a0->mUnk_c8 == 0) {
+    if (mUnk_c8 == 0) {
         return;
     }
-    v1 = a0->mUnk_c4 + 1;
-    a0->mUnk_c4 = v1;
-    v2 = a0->mUnk_c8;
+    v1 = mUnk_c4 + 1;
+    mUnk_c4 = v1;
+    v2 = mUnk_c8;
     if (v1 >= v2) {
-        a0->mUnk_cc = a0->mUnk_c0;
-        a0->mUnk_c8 = 0;
+        mUnk_cc = mUnk_c0;
+        mUnk_c8 = 0;
         return;
     }
-    v3 = a0->mUnk_bc;
-    a0->mUnk_cc = v3 + v1 * (a0->mUnk_c0 - v3) / v2;
+    v3 = mUnk_bc;
+    mUnk_cc = v3 + v1 * (mUnk_c0 - v3) / v2;
 }
 
-void func_ov003_0210be38(Unkov003_0210baec *a0, s32 a1, s32 a2) {
+void Unkov003_0210baec::func_ov003_0210be38(s32 a1, s32 a2) {
     if (a2 != 0) {
-        a0->mUnk_c4 = 0;
-        a0->mUnk_c8 = a2;
-        a0->mUnk_bc = a0->mUnk_cc;
-        a0->mUnk_c0 = a1;
+        mUnk_c4 = 0;
+        mUnk_c8 = a2;
+        mUnk_bc = mUnk_cc;
+        mUnk_c0 = a1;
         return;
     }
-    a0->mUnk_c8 = 0;
-    a0->mUnk_cc = a0->mUnk_c0;
+    mUnk_c8 = 0;
+    mUnk_cc = mUnk_c0;
 }
 
 typedef s32 (*FN)(...);

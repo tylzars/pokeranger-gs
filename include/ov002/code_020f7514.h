@@ -32,5 +32,3 @@ struct Unkov002_020f7fdcB {
     /* 2 */ s16 mUnk_02;
     /* 4 */ s16 mUnk_04;
 };
-
-void func_ov002_020f7fdc(CFieldActor *a0);

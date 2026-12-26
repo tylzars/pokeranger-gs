@@ -89,7 +89,7 @@ void CSkyContext::InitBase(s32 a1) {
         data_020b6468.func_02026408(5, 0, -1);
         data_020b6468.func_02026428(5, 0, -1);
         func_02026448(&data_020b6468, 5, 0, -1);
-        func_ov003_021161a0(mUnk_2228, 0x40);
+        mUnk_2228->func_ov003_021161a0(0x40);
         func_ov003_021056ac(&mUnk_1fd0, data_020bd508.mUnk_00 + 0x533);
         func_ov003_02105720((u8 *) &mUnk_1fd0);
         if (data_020bd508.mUnk_0c == 1) {
@@ -124,7 +124,7 @@ void CSkyContext::InitBase(s32 a1) {
         data_020b6468.func_02023648(7);
         data_020b6468.func_02023648(0xb);
     }
-    func_ov003_0210bb3c(&mUnk_d24);
+    mUnk_d24.func_ov003_0210bb3c();
     data_020aa2d4->func_02002960(1, "SkyContext.cpp", 0x2a1, __FUNCTION__);
     for (s32 i = 0; i <= 10; i++) {
         func_0200e9cc(v5, i + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);

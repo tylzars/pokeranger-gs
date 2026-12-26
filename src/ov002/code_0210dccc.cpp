@@ -25,6 +25,10 @@ static inline void func_ov002_0210dccc_inline5(CCommuPokemonManage *a, s32 b, Un
     a->func_v9(b, c);
 }
 
+static inline void func_ov002_0210dccc_inlinePlayer(CCommuPlayerManage *a, s32 b, UnkStruct_020422a4 *c) {
+    a->func_v9(b, c);
+}
+
 static inline void func_ov002_0210dccc_inline6(UnkStruct_020596a0B *a, s32 b, u8 c) {
     a->mUnk_51f |= 1 << b;
     a->mUnk_518[b] = c;
@@ -53,9 +57,10 @@ void CCommuContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
     func_ov002_0210fa18();
     s32 *v3 = &data_020b974c.mUnk_178;
     if (*v3 == 0) {
-        UnkStruct_02012f04 v4(&data_ov002_0212c838);
+        Unk02012f04_2 v4;
+        func_02012f04(&v4, &data_ov002_0212c838);
         for (u8 i = 0; i < 4; i++) {
-            CCommuPlayer *p = (CCommuPlayer *) v4.func_02012f54();
+            CCommuPlayer *p = (CCommuPlayer *) func_02012f54(&v4);
             if (p == NULL) {
                 continue;
             }
@@ -109,7 +114,8 @@ void CCommuContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
     CFieldPokemon *p;
     u32 v7 = data_020b874c.mUnk_c4;
     u32 v8 = data_020b874c.mUnk_cc;
-    UnkStruct_02012f04 v9(v6);
+    Unk02012f04_2 v9;
+    func_02012f04(&v9, v6);
     for (j = 0; j < v6->mUnk_0c; j++) {
         p = (CFieldPokemon *) v6->func_02012dd0(j);
         if (p == NULL) {
@@ -132,7 +138,7 @@ void CCommuContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
         data_ov002_021298b0.func_ov002_020ec92c(this);
     }
     if (mUnk_1f24 & 2) {
-        func_ov002_0210dccc_inline5(&data_ov002_0212c838, a, b);
+        func_ov002_0210dccc_inlinePlayer(&data_ov002_0212c838, a, b);
         func_ov002_0210dccc_inline5(&data_ov002_0212c590, a, b);
         if (mUnk_1f44 != NULL) {
             mUnk_1f44->func_v6(a);

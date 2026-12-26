@@ -1,3 +1,4 @@
+#include "ov003/code_020d0c58.h"
 #include "types.h"
 #include "main/code_02023f64.h"
 #include "ov003/code_020d00c0_ov003.h"
@@ -21,7 +22,7 @@ struct Unkov003_020f67e4Z {
 };
 
 void CCapturePokemon::func_ov003_020f67e4(s32 a1, s32 a2, s32 a3) {
-    struct Unkov003_0211df3c *v2;
+    class CCaptureCommandManage *v2;
     struct Unkov003_020f67e4Z sp0;
 
     sp0.mUnk_00 = mUnk_08;
@@ -46,7 +47,7 @@ struct Unkov003_020f6874Z {
 };
 
 void CCapturePokemon::func_ov003_020f6874(s32 a1) {
-    struct Unkov003_0211df3c *v1;
+    class CCaptureCommandManage *v1;
     s32 v2;
     struct Unkov003_020f6874Z sp0;
 
@@ -69,7 +70,7 @@ struct Unkov003_020f68bcZ {
 
 void func_ov003_020f68bc(Unkov003_020f2674 *a0, s32 a1, s32 a2) {
     s32 v1;
-    struct Unkov003_0211df3c *v2;
+    class CCaptureCommandManage *v2;
     struct Unkov003_020f68bcZ sp0;
 
     v1 = a0->mUnk_08;
@@ -82,7 +83,7 @@ void func_ov003_020f68bc(Unkov003_020f2674 *a0, s32 a1, s32 a2) {
 }
 
 void CCapturePokemon::func_ov003_020f690c(s32 a1) {
-    struct Unkov003_0211df3c *v1;
+    class CCaptureCommandManage *v1;
     s32 v2;
     struct Unkov003_020f6874Z sp0;
 
@@ -95,7 +96,7 @@ void CCapturePokemon::func_ov003_020f690c(s32 a1) {
 }
 
 void CCapturePokemon::func_ov003_020f6950(s32 a1) {
-    struct Unkov003_0211df3c *v1;
+    class CCaptureCommandManage *v1;
     s32 v2;
     struct Unkov003_020f6874Z sp0;
 

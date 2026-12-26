@@ -10,7 +10,7 @@ class CCapturePokemonState;
 
 struct Unk020108b8_10;
 struct Unkov003_020f0fa4_7;
-struct Unkov003_020f0fa4;
+class CCapturePokemon;
 struct Unk01ff8050B;
 struct Unk020126e4;
 struct Unk0204f71c;
@@ -74,7 +74,8 @@ struct Unkov003_020f0b38 {
     /* 0713 */ u8 mUnk_713;
     /* 0714 */ u16 mUnk_714;
     /* 0716 */ u8 pad_716[0xa];
-    /* 0720 */ u8 mUnk_720[0x251c];
+    /* 0720 */ struct UnkStruct_020edb9cB mUnk_720;
+    /* 2c38 */ u8 pad_2c38[0x4];
     /* 2c3c */ struct Unk01ff8050B *mUnk_2c3c;
     /* 2c40 */ s32 mUnk_2c40;
     /* 2c44 */ u8 pad_2c44[0x1cc];
@@ -115,7 +116,6 @@ void func_ov003_020f158c(struct Unkov003_020f158cZ *a0, CCapturePokemonState *a1
 void func_ov003_020f1720(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_020f1904(CCapturePokemon *a0, s32 a1);
 void func_ov003_020f1d14(struct Unkov003_020f0fa4Z *a0);
-s32 func_ov003_020f1d94(Unkov003_020f0fa4 *a0, s32 a1, s32 a2, s32 a3);
 
 struct Unkov003_020feb94B;
 

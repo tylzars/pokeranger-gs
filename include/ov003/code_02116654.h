@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov003/code_021159bc.h"
 #include "ov003/code_0211a6a8.h"
 #include "ov002/code_020da1d0.h"
 #include "ov003/code_020d00c0_ov003.h"
@@ -12,9 +13,6 @@ struct Unkov003_020e94d4X;
 struct Unkov003_020e94d4Y;
 struct Unkov003_020e94d4Z;
 struct Unkov003_0210beb8;
-struct Unkov003_02116654;
-struct Unkov003_02116654Z;
-struct Unkov003_021166b8;
 class CSkyCapturePlayer;
 
 struct Unkov003_0211db2cB {
@@ -71,33 +69,8 @@ struct Unkov003_0210beb8 {
     /* a */ s16 mUnk_0a;
 };
 
-struct Unkov003_02116654 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 pad_0c[0x4];
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ u8 pad_1c[0x238];
-    /* 254 */ s32 mUnk_254;
-    /* 258 */ s32 mUnk_258;
-    /* 25c */ s32 mUnk_25c;
-    /* 260 */ s32 mUnk_260;
-};
-
-struct Unkov003_02116654Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
 extern u8 data_ov003_02126308[];
 
-void func_ov003_02116654(struct Unkov003_02116654 *a0, s32 a1, struct Unkov003_02116654Z a2);
-void func_ov003_021166b8(struct Unkov003_021166b8 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_0211671c(struct Unkov003_02126550 *a0);
 void func_ov003_02116a60(CSkyCapturePlayer *a0);
 void func_ov003_02116774(struct Unkov003_02126550 *a0, s32 a1, s32 a2, s32 a3, s32 a4, Unk020031ac a5);

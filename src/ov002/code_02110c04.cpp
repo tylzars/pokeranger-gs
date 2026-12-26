@@ -41,8 +41,8 @@
 
 s32 func_0202208c(...);
 
-void CCommuPlayerControl::func_v9(s32 a1) {
-    CFieldPlayerControl::func_v9(a1);
+s32 CCommuPlayerControl::func_v9(CFieldContext *a1) {
+    return CFieldPlayerControl::func_v9(a1);
 }
 
 u16 CCommuPlayerControl::func_v0(u16 a1) {

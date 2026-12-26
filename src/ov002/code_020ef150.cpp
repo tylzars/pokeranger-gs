@@ -25,7 +25,7 @@ static inline s32 func_ov002_020ef150_dist(CActor *a0, CActor *obj) {
     return func_02003108(d.mUnk_00, d.mUnk_04);
 }
 
-static inline BOOL func_ov002_020ef150_valid(UnkStruct_02012f04 *it) {
+static inline BOOL func_ov002_020ef150_valid(Unk02012f04_2 *it) {
     return it->mUnk_04 >= 0;
 }
 
@@ -37,9 +37,10 @@ void CFieldTargetObjectSwitchOnce::func_ov002_020ef150(struct Unkov002_020ef150B
     }
     BOOL v2 = 0;
     if (ctx->mUnk_1f40 != 0) {
-        UnkStruct_02012f04 sp18(ctx->mUnk_1f40);
+        Unk02012f04_2 sp18;
+        func_02012f04(&sp18, ctx->mUnk_1f40);
         while (func_ov002_020ef150_valid(&sp18)) {
-            CActor *v5 = sp18.func_02012f54();
+            CActor *v5 = (CActor *) func_02012f54(&sp18);
             if (v5 && v5->mUnk_04_0 && func_ov002_020ef150_dist(obj, v5) <= 0xc000) {
                 v2 = 1;
                 break;
@@ -49,7 +50,7 @@ void CFieldTargetObjectSwitchOnce::func_ov002_020ef150(struct Unkov002_020ef150B
         if (func_ov002_020ef150_dist(obj, ctx->func_v11(v2 - 1)) <= 0xc000) {
             v2 = 1;
         } else {
-            CActor *v26 = ctx->func_v13(-1)->mUnk_00[1];
+            CActor *v26 = ctx->func_v13(-1)->mUnk_04[0];
             if (v26 && v26->mUnk_04_0 && func_ov002_020ef150_dist(obj, v26) <= 0xc000) {
                 v2 = 1;
             }

@@ -25,25 +25,25 @@ s32 CFieldPartyNpcManage::func_v8() {
     new CFieldPartyNpc;
 }
 
-void func_ov002_020eb454(struct CFieldActorManage *a0, struct Unk020031ac *a1) {
+void CFieldPartyNpcManage::func_ov002_020eb454(struct Unk020031ac *a1) {
     s32 v1;
     CFieldPartyNpc *v3;
     s32 v4;
-    struct Unkov002_020eab28Y sp0;
+    Unk02012f04_2 sp0;
 
-    func_02012f04((struct Unk02012f04_2 *) &sp0, (CActorManage *) a0);
+    func_02012f04(&sp0, this);
     v1 = sp0.mUnk_04 >= 0;
     if (v1 != 0) {
         do {
-            v3 = (CFieldPartyNpc *) func_02012f54((struct Unk02012f04_2 *) (&sp0));
-            ((CFieldPartyNpc *) a0)->func_ov002_020eb798(v3);
+            v3 = (CFieldPartyNpc *) func_02012f54(&sp0);
+            func_ov002_020eb798(v3);
             v3->func_v10(a1);
             func_02010968((void *) v3, 0x4000);
             v3->mUnk_a20 = v3->mUnk_a20 | 4;
             v4 = sp0.mUnk_04 >= 0;
         } while (v4 != 0);
     }
-    func_ov002_020eb56c(a0, a1);
+    func_ov002_020eb56c(a1);
 }
 
 void CFieldPartyNpcManage::func_v6(s32 a1) {
@@ -58,7 +58,7 @@ void CFieldPartyNpcManage::func_v6(s32 a1) {
     if (v3 == 0) {
         v4 = v2->mUnk_138;
         if (v4 == 0) {
-            func_ov002_020eb56c(this, v2->func_v11());
+            func_ov002_020eb56c(v2->func_v11());
         }
     }
     CActorManage::func_v6(a1);

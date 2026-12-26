@@ -3,7 +3,6 @@
 #include "ov004/code_02281d94_ov004.h"
 #include "code_0208b02c.h"
 #include "types.h"
-#include "ov004/child_wait_session_object.h"
 
 BOOL func_ov004_02294c58(void) {
     ChildWaitSessionView *v1;

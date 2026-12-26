@@ -129,12 +129,13 @@ s32 CCommuWaitingRoomState::func_ov002_0211635c(CCommuContext *a1) {
     CActor *v3;
     Unk020031ac *v4;
     s32 v5;
-    UnkStruct_02012f04 sp4(a1->mUnk_237c);
+    Unk02012f04_2 sp4;
+    func_02012f04(&sp4, a1->mUnk_237c);
 
     v1 = sp4.mUnk_04 >= 0;
     if (v1 != 0) {
         do {
-            v3 = sp4.func_02012f54();
+            v3 = (CActor *) func_02012f54(&sp4);
             if (v3->mUnk_04_0 != 0) {
                 v4 = v3->func_v11();
                 if (func_ov002_02116294(*v4, 0x18000, 0x10000) != 0) {

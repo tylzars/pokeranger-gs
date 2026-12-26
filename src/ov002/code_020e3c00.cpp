@@ -78,8 +78,7 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             }
             a1->mUnk_b0.mUnk_14 = 0;
             a1->mUnk_b0.mUnk_34 = 0;
-            func_ov002_020d3800((struct Unk0200d1d4_26 *) &a1->mUnk_b0,
-                                *(const struct Unk020031ac *) (mUnk_5c->func_v11()), (s32) 30);
+            a1->mUnk_b0.func_ov002_020d3800(*mUnk_5c->func_v11(), (s32) 30);
             mUnk_04 = 5;
             break;
         case 5:
@@ -123,7 +122,7 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_04 = 9;
             break;
         case 9:
-            ((s32(*)(...)) func_ov002_020d3800)(&a1->mUnk_b0, a1->func_v11(-1)->func_v11(), 30);
+            a1->mUnk_b0.func_ov002_020d3800(*a1->func_v11(-1)->func_v11(), 30);
             mUnk_04 = 10;
             break;
         case 10:
@@ -145,7 +144,7 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             }
             mUnk_5c->func_v7();
             mUnk_64->func_v6();
-            mUnk_64->func_v22(a1->mUnk_120);
+            mUnk_64->func_v22(a1->mUnk_b0.mUnk_70);
             mUnk_04 = 12;
             break;
         case 12:

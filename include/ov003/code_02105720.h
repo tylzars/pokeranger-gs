@@ -10,7 +10,7 @@ class CSkyContext;
 struct Unkov003_02105954A;
 struct Unkov003_02105838;
 struct Unkov003_021058a0B;
-struct Unkov003_021062b0X;
+class CSkyContext;
 
 class CSkyNormalState : public CSkyState {
 public:
@@ -18,7 +18,7 @@ public:
     ~CSkyNormalState();
     void func_ov003_0210e2d0(struct Unkov003_021058a0B *a1);
     virtual void func_v0(CStaffrollContext *a1);
-    virtual void Proc(struct Unkov003_021062b0X *a1, s32 a2);
+    virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v5();
 

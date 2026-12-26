@@ -105,7 +105,7 @@ s32 CSkyMenuState::func_ov003_02108580() {
     return 1;
 }
 
-void CSkyMenuState::Proc(Unkov003_021062b0X *a1, s32 a2) {
+void CSkyMenuState::Proc(class CSkyContext *a1, s32 a2) {
     struct Unkov003_0210884cB *p1 = (Unkov003_0210884cB *) a1;
     u8 *a = (u8 *) &data_020b4da4;
     s32 b;
@@ -150,7 +150,7 @@ void CSkyMenuState::Proc(Unkov003_021062b0X *a1, s32 a2) {
         case 5:
             mUnk_978--;
             if (mUnk_978 <= 0) {
-                func_ov003_02101e2c(&p1->mUnk_cfc, 0x18, 0, 10, 0x10000);
+                p1->mUnk_cfc.func_ov003_02101e2c(0x18, 0, 10, 0x10000);
                 data_020b617c.func_0202208c(3);
                 mUnk_968 = 0;
                 mUnk_04 = 6;
@@ -308,19 +308,19 @@ void CSkyMenuState::func_v4() {
     }
 }
 
-static inline struct Unkov003_021166b8 *func_ov003_02108ee0_inline(Unkov003_0211618c *a0, s32 a1) {
-    return a1 < a0->mUnk_00 ? (Unkov003_021166b8 *) a0->mUnk_04 + a1 : NULL;
+static inline Unkov003_0211644c *func_ov003_02108ee0_inline(Unkov003_0211617c *a0, s32 a1) {
+    return a1 < a0->mUnk_00 ? a0->mUnk_04 + a1 : NULL;
 }
 
 // non-matching: regs, sched
 void CSkyMenuState::func_ov003_02108ee0() {
-    struct Unkov003_0211618c *a = data_ov003_02123148->mUnk_2228;
+    Unkov003_0211617c *a = data_ov003_02123148->mUnk_2228;
 
     Unk020bd32c *d = &data_020bd32c;
 
     mUnk_0c = 0;
     for (s32 i = 0; i < a->mUnk_00; i++) {
-        struct Unkov003_021166b8 *e = func_ov003_02108ee0_inline(a, i);
+        Unkov003_0211644c *e = func_ov003_02108ee0_inline(a, i);
 
         if (e->mUnk_25c == 1 && e->mUnk_24 >= 0) {
             struct Unkov003_0210beb8 *c;

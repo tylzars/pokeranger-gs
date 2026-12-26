@@ -156,7 +156,7 @@ struct Unkov002_02112ea8B_2 {
     /* 00 */ u8 pad_00[0x1];
 };
 
-void CCommuTextPrimitive::func_v5() {
+void CCommuTextPrimitive::func_v5(s32 a1) {
     struct Unkov002_02112ea8C *v1;
     s32 v2;
     s32 v3;
@@ -283,7 +283,7 @@ void CCommuTextPrimitive::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-void CCommuTextPrimitive::func_v7(s32 a1) {
+void CCommuTextPrimitive::func_v7(s32 a1, s32 a2) {
     struct Unkov002_02112ea8C *v1;
     s32 v2;
 
@@ -298,12 +298,7 @@ void CCommuTextPrimitive::func_v8(s32 a1, s32 a2) {
     mUnk_28 = a2;
 }
 
-struct Unkov002_02113180Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-void CCommuTextPrimitive::func_ov002_02113180(struct Unkov002_02113180Z a1) {
+void CCommuTextPrimitive::func_v9(struct Unkov002_02113180Y a1) {
     func_v8(a1.mUnk_00 >> 0xc, a1.mUnk_04 >> 0xc);
 }
 

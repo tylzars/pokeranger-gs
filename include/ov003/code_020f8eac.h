@@ -74,18 +74,6 @@ struct Unkov003_020f953cY {
     /* 28 */ u16 mUnk_28;
 };
 
-void func_ov003_020f91dc(s32 a0);
-void func_ov003_020f91e0(struct Unkov003_020f91e0_2 *a0);
-struct Unkov003_020f9210 *func_ov003_020f9210(struct Unkov003_020f9210 *a0);
-void func_ov003_020f8eac(struct Unkov003_020f8eacT_2 *a0);
-void func_ov003_020f91ac(struct Unkov003_020f91ac *a0, s32 a1);
-void func_ov003_020f9224(struct Unkov003_020f9224 *a0, s32 a1, s32 a2);
-void func_ov003_020f9254(struct Unkov003_020f9254 *a0);
-s32 func_ov003_020f928c(struct Unkov003_020f8eacT *a0);
-struct Unk0200b874 *func_ov003_020f9294(struct Unkov003_020f8eacT *a0, s32 a1);
-void func_ov003_020f92a4(struct Unkov003_020f92a4 *a0, s32 a1, s32 a2);
-s32 func_ov003_020f9330(struct Unkov003_020f8eacT *a0);
-
 struct Unkov003_020f93e4Y;
 class CCaptureBeforeState;
 class CCaptureContext;

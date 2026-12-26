@@ -6,7 +6,7 @@
 #include "ov004/code_02291e28.h"
 #include "ov004/code_02296714.h"
 #include "ov004/code_022971ac.h"
-#include "ov004/menu_pair_loading.h"
+#include "ov004/code_0227db34.h"
 #include "registers.h"
 #include "vram_load_2d_graphics.h"
 #include "code_02075988.h"

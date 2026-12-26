@@ -295,7 +295,7 @@ struct Unkov003_02100a38U {
     /* 0e58 */ struct Unkov003_02100a38W **mUnk_e58;
     /* 0e5c */ struct Unkov003_02100a38V **mUnk_e5c;
     /* 0e60 */ s32 pad_e60[1266];
-    /* 2228 */ void *mUnk_2228;
+    /* 2228 */ Unkov003_0211617c *mUnk_2228;
     /* 222c */ s32 mUnk_222c;
     /* 2230 */ s32 pad_2230[17];
     /* 2274 */ s32 mUnk_2274;
@@ -398,7 +398,7 @@ void CSkyContext::func_v5() {
     v4 = (CActorManage *) mUnk_e5c;
     v4->func_02012868();
     func_0200e588((Unk0200e724Z *) &mUnk_e08);
-    func_ov003_0210bc7c(&mUnk_d24);
+    mUnk_d24.func_ov003_0210bc7c();
     v5 = &mUnk_df4;
     v5->func_v9();
     func_ov003_02113f74((s32) &mUnk_e60);
@@ -409,7 +409,7 @@ void CSkyContext::func_v5() {
     func_02056808((s32) &data_020bd2c4);
     func_ov003_02105708((s32) &mUnk_1fd0);
     data_020b6468.func_02023108();
-    func_ov003_0211621c((Unkov003_0211618c *) mUnk_2228);
+    mUnk_2228->func_ov003_0211621c();
     v6 = mUnk_23b0;
     if (v6) {
         v6->Term();
@@ -449,7 +449,7 @@ void CSkyContext::func_v1(s32 a1) {
             func_ov003_02115748(&mUnk_1f70, a1);
         }
         if (mUnk_222c & 0x80000000) {
-            func_ov003_02116228((Unkov003_02116228 *) mUnk_2228, (Unkov003_02100de4_2 *) this);
+            mUnk_2228->func_ov003_02116228((Unkov003_02100de4_2 *) this);
         }
         if (mUnk_222c & 0x40) {
             ((CActorManage *) mUnk_e54)->func_v6(a1);
@@ -457,7 +457,7 @@ void CSkyContext::func_v1(s32 a1) {
         if (mUnk_23b0) {
             mUnk_23b0->func_v5(a1);
         }
-        func_ov003_0210bc98(&mUnk_d24, a1);
+        mUnk_d24.func_ov003_0210bc98(a1);
     }
     func_020232c8(&data_020b6468, a1);
     ((CSkyUpper *) &mUnk_df4)->func_v5();
@@ -470,7 +470,7 @@ void CSkyContext::func_v1(s32 a1) {
     if ((mUnk_222c & 0x100) && (mUnk_e48 & 4)) {
         data_020bd31c->func_v0(a1);
     }
-    func_ov003_02101e64((Unkov003_02101e64 *) &mUnk_cfc, a1);
+    mUnk_cfc.func_ov003_02101e64(a1);
     func_ov003_02101a88();
     if (mUnk_2278 && func_0200937c(mUnk_2278) == 1) {
         mUnk_2278 = 0;

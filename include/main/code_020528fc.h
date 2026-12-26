@@ -92,7 +92,9 @@ class CCaptureStylerLine : public CLineBase, public CDrawable {
 public:
     s32 func_02052954(s32 *a1);
     void func_02052988(struct Unk020139a0B *a1);
+    void func_ov003_020e53e0(struct Unk02010668 *a1);
     s32 func_ov003_020e54e4(s32 a1);
+    s32 func_ov003_020e5c58(struct Vec3 *a1);
     void func_ov003_020e5580(struct Unkov003_020e5580B *a1);
     void func_ov003_020e5758(CCaptureCircle *a1);
     s32 func_ov003_020e5e70(s32 *a1);

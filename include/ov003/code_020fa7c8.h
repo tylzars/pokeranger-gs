@@ -12,12 +12,12 @@ struct Unkov003_020f953cY;
 struct Unk01ff8050B;
 struct Unkov003_020fb218B;
 struct Unkov003_020fb218C;
-struct Unkov003_0211df3c;
+class CCaptureCommandManage;
 
 class CCaptureNormalState : public CCaptureState {
 public:
     CCaptureNormalState();
-    s32 func_ov003_020fa820(CCaptureContext *a1, s32 a2, struct Unkov003_0211df3c *a3, s32 *a4);
+    s32 func_ov003_020fa820(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, s32 *a4);
     virtual void Init(CCaptureContext *a1);
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
     virtual void func_v3();
@@ -29,7 +29,7 @@ public:
 class CCaptureWinState : public CCaptureState {
 public:
     CCaptureWinState();
-    s32 func_ov003_020fac58(struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3, u8 *a4);
+    s32 func_ov003_020fac58(struct Unkov003_020d2284 *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
     virtual void Init(CCaptureContext *a1);
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
     virtual void func_v3();
@@ -40,7 +40,7 @@ public:
 class CCaptureLoseState : public CCaptureState {
 public:
     CCaptureLoseState();
-    s32 func_ov003_020fada0(struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3, u8 *a4);
+    s32 func_ov003_020fada0(struct Unkov003_020d2284 *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
     virtual void Init(CCaptureContext *a1);
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
     virtual void func_v3();
@@ -54,7 +54,7 @@ public:
 class CCaptureRunawayState : public CCaptureState {
 public:
     CCaptureRunawayState();
-    s32 func_ov003_020faee8(struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3, u8 *a4);
+    s32 func_ov003_020faee8(struct Unkov003_020d2284 *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
     virtual void Init(CCaptureContext *a1);
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
     virtual void func_v3();
@@ -66,7 +66,7 @@ public:
 class CCaptureRewardState : public CCaptureState {
 public:
     CCaptureRewardState();
-    s32 func_ov003_020fafd8(struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3, u8 *a4);
+    s32 func_ov003_020fafd8(struct Unkov003_020d2284 *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
     virtual void Init(CCaptureContext *a1);
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
     virtual void func_v3();
@@ -98,5 +98,5 @@ struct Unkov003_020fb218B {
     /* 1 */ u8 mUnk_01;
 };
 
-s32 func_ov003_020fb218(struct Unkov003_020fb218_2 *a0, struct Unkov003_020d2284 *a1, s32 a2,
-                        struct Unkov003_0211df3c *a3, struct Unkov003_020fb218B *a4);
+s32 func_ov003_020fb218(struct Unkov003_020fb218_2 *a0, struct Unkov003_020d2284 *a1, s32 a2, CCaptureCommandManage *a3,
+                        struct Unkov003_020fb218B *a4);

@@ -125,39 +125,26 @@ s32 CFieldAuthoringEventState::func_ov002_020e2eb4() {
 void CFieldAuthoringEventState::func_ov002_020e2ec8(s32 a1, s32 a2, s32 a3) {
     mUnk_48[a1] = a2;
     mUnk_88[a1] = a3;
-    if (((CFieldAuthoringEventState *) this)->func_ov002_020e2eb4() == 0) {
+    if (func_ov002_020e2eb4() == 0) {
         mUnk_cc = 4;
     }
 }
 
-struct Unkov002_020e2ef0Z_2 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x1f];
-};
-
-struct Unkov002_020e2ef0Y_2 {
-    /* 000 */ s32 pad_00[51];
-    /* 0cc */ s32 mUnk_cc;
-    /* 0d0 */ s32 mUnk_d0[2];
-    /* 0d8 */ struct Unkov002_020e2ef0Z_2 mUnk_d8[2];
-    /* 118 */ s32 mUnk_118[1];
-};
-
-void func_ov002_020e2ef0(struct Unkov002_020e2ef0Y_2 *a0, s32 a1, s32 a2, s8 *a3) {
+void CFieldAuthoringEventState::func_ov002_020e2ef0(s32 a1, s32 a2, s8 *a3) {
     s32 v1;
 
     v1 = (u16) a1;
     if (v1 >= 2) {
         return;
     }
-    a0->mUnk_d0[v1] = a2;
-    a0->mUnk_118[v1] = a1;
+    mUnk_d0[v1] = a2;
+    mUnk_118[v1] = a1;
     if (a3 != 0) {
-        func_0208cfc4((char *) &a0->mUnk_d8[v1], (const char *) a3, 0x20);
+        func_0208cfc4((char *) mUnk_d8[v1], (const char *) a3, 0x20);
     } else {
-        a0->mUnk_d8[v1].mUnk_00 = 0;
+        mUnk_d8[v1][0] = 0;
     }
-    if (((CFieldAuthoringEventState *) a0)->func_ov002_020e2eb4() == 0) {
-        a0->mUnk_cc = 4;
+    if (func_ov002_020e2eb4() == 0) {
+        mUnk_cc = 4;
     }
 }

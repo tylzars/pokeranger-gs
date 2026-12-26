@@ -2113,8 +2113,7 @@ CFieldPlayerGauge::CFieldPlayerGauge() {
 
 void CFieldPlayerGauge::func_v0(s32 a1) {
     CPlayerGauge::func_v0(a1);
-    func_ov002_020ec880((struct Unkov002_020ec880Y *) ((s32) &data_ov002_021298b0),
-                        (struct Unkov002_020ec880Z *) ((s32) this + 0x2dcc), 1);
+    data_ov002_021298b0.func_ov002_020ec880(&mUnk_2dcc, 1);
     func_ov002_020eccf0((struct Unkov002_020eccf0 *) ((s32) data_ov002_021298dc),
                         (struct Unkov002_020eccf0B *) ((s32) this + 0x2de0), 1);
 }

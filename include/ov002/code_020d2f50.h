@@ -12,7 +12,6 @@
 #include "ov002/code_020d2f50_types.h"
 #include "ov002/code_020d6408.h"
 
-struct Unk0200d1d4_26;
 struct Unkov002_020d3568;
 struct Unk01ff8050B;
 struct Unk02001fa4;
@@ -73,7 +72,7 @@ struct Unkov003_02112084;
 struct Unkov003_02116990B;
 struct Unkov003_02122df4;
 struct Unkov003_02126334;
-struct Unkov003_0212653c;
+struct Unkov003_0211617c;
 struct Unkov004_0229f5a0B;
 struct Unkov007_020d0a70C;
 struct Unkov023_020d5a7c;
@@ -265,7 +264,7 @@ struct Unk020161dc {
     /* 0278 */ s32 mUnk_278;
     /* 027c */ struct Unk02017d5c mUnk_27c;
     /* 12f0 */ u8 pad_12f0[0x8c];
-    /* 137c */ struct Unkov003_0212653c *mUnk_137c;
+    /* 137c */ struct Unkov003_0211617c *mUnk_137c;
     /* 1380 */ s32 mUnk_1380;
     /* 1384 */ u8 pad_1384[0x20];
     /* 13a4 */ s32 mUnk_13a4;
@@ -655,5 +654,3 @@ extern Unk020c20cc data_ov002_021260c0[8];
 
 void func_ov002_020d3758(void);
 void func_ov002_020d3778(s32 a0, s32 (*a1)(...));
-void func_ov002_020d3800(struct Unk0200d1d4_26 *a0, const struct Unk020031ac &a1, s32 a2);
-void func_ov002_020d3894(struct Unk0200d1d4_26 *a0, s32 a1);

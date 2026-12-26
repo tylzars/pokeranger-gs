@@ -48,7 +48,7 @@ static inline struct Unkov003_020d6144Y *func_ov003_02105c30_inline() {
     return 0;
 }
 
-void CSkyCaptureState::Proc(struct Unkov003_021062b0X *a1, s32 a2) {
+void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
     struct Unkov003_020d2284 *v1;
 
     switch (mUnk_04) {
@@ -63,21 +63,21 @@ void CSkyCaptureState::Proc(struct Unkov003_021062b0X *a1, s32 a2) {
             }
             mUnk_04 = 1;
         case 1:
-            v1 = a1->mUnk_23b0;
+            v1 = (Unkov003_020d2284 *) a1->mUnk_23b0;
             if (func_ov003_020d3a14(v1) != 0 && v1->mUnk_04 < 0x57e40) {
                 v1->mUnk_04++;
             }
             func_ov003_021065f4(a1);
             if (func_ov003_021062b0(a1) == 0) {
                 a1->mUnk_e48 &= ~0x2000;
-                func_ov003_020f84e0(data_ov003_0211e228);
+                data_ov003_0211e228->func_ov003_020f84e0();
                 mUnk_08 = 4;
             } else if (func_ov003_020e4ecc((struct Unkov003_020e4eccZ **) func_ov003_020d0fc4()) != 0) {
                 mUnk_1c = 0;
                 a1->mUnk_23b0->mUnk_10 = 3;
                 mUnk_08 = 5;
             } else {
-                if (((struct Unkov003_020d2284 *) *(s32 *) &a1->mUnk_23b0)->mUnk_14 == 4) {
+                if (((CCaptureContext *) *(s32 *) &a1->mUnk_23b0)->mUnk_14 == 4) {
                     a1->mUnk_23b0->mUnk_10 = 4;
                     mUnk_08 = 6;
                 }
@@ -96,17 +96,17 @@ void CSkyCaptureState::Proc(struct Unkov003_021062b0X *a1, s32 a2) {
         case 3:
             if (data_020b617c.func_02021c7c(0x56) == 0) {
                 ((CCaptureContext *) data_ov003_0211e224.mUnk_00)->func_v4();
-                func_ov003_020f84e0(data_ov003_0211e228);
-                func_ov003_020d4fc0(&a1->mUnk_23b0->mUnk_60);
-                ((CSkyUpper *) a1->mUnk_df4)->func_ov003_02112b74(5);
+                data_ov003_0211e228->func_ov003_020f84e0();
+                func_ov003_020d4fc0(&((Unkov003_020d2284 *) a1->mUnk_23b0)->mUnk_60);
+                a1->mUnk_df4.func_ov003_02112b74(5);
                 a1->mUnk_23b0->mUnk_10 = 9;
                 mUnk_1c = 0;
-                func_ov003_02101e2c((struct Unkov003_02101e2c *) a1->mUnk_cfc, 0, 8, 0x10, 0x2000);
+                a1->mUnk_cfc.func_ov003_02101e2c(0, 8, 0x10, 0x2000);
                 mUnk_04 = 2;
             }
             break;
         case 2:
-            if (a1->mUnk_e04 == 0) {
+            if (a1->mUnk_df4.mUnk_10 == 0) {
                 if (mUnk_1c < 10) {
                     mUnk_1c++;
                 } else {
@@ -160,7 +160,7 @@ void CSkyCaptureState::Proc(struct Unkov003_021062b0X *a1, s32 a2) {
             }
             break;
         case 8:
-            func_ov003_02101e2c((struct Unkov003_02101e2c *) a1->mUnk_cfc, 8, 0, 0x10, 0x2000);
+            a1->mUnk_cfc.func_ov003_02101e2c(8, 0, 0x10, 0x2000);
             a1->mUnk_e44 = 4;
             break;
         case 5:
@@ -176,7 +176,7 @@ void CSkyCaptureState::Proc(struct Unkov003_021062b0X *a1, s32 a2) {
                 s32 v3 = (*(CBinaryFileLoadManage **) &data_020aa2d4)->mUnk_08;
                 ((CBinaryFileLoadManage *) ((*(CBinaryFileLoadManage **) &data_020aa2d4)))
                     ->func_02002960(0, "SkyCaptureState.cpp", 0x13e, __FUNCTION__);
-                CSkyUpper *v9 = (CSkyUpper *) a1->mUnk_df4;
+                CSkyUpper *v9 = &a1->mUnk_df4;
                 if (a1->mUnk_2250 == 0) {
                     ((CSkyUpper *) v9)->func_ov003_02112be4(1);
                 } else if (a1->mUnk_2330 != 0) {
@@ -186,7 +186,7 @@ void CSkyCaptureState::Proc(struct Unkov003_021062b0X *a1, s32 a2) {
                 }
                 ((CBinaryFileLoadManage *) ((*(CBinaryFileLoadManage **) &data_020aa2d4)))
                     ->func_02002960(v3, "SkyCaptureState.cpp", 0x14f, __FUNCTION__);
-                func_ov003_0210576c(a1->mUnk_1fd0, (s8 *) data_ov003_0211ce8c);
+                func_ov003_0210576c((u8 *) &a1->mUnk_1fd0, (s8 *) data_ov003_0211ce8c);
                 a1->mUnk_e44 = 4;
             }
             break;
@@ -201,7 +201,7 @@ void CSkyCaptureState::Proc(struct Unkov003_021062b0X *a1, s32 a2) {
     if (mUnk_08 != 0) {
         mUnk_04 = mUnk_08;
         mUnk_08 = 0;
-        v1 = a1->mUnk_23b0;
+        v1 = (Unkov003_020d2284 *) a1->mUnk_23b0;
         v1->mUnk_388.mUnk_1d4 &= ~8;
         func_ov003_021178d4((struct Unkov003_021178d4 *) &v1->mUnk_388);
         void *v4 = *(void **) func_ov003_020d0fc4();

@@ -21,8 +21,8 @@ static inline BOOL IsActorSlotActive(struct Unkov003_02122cd8 *a) {
     return a->mUnk_20 != 0;
 }
 
-void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
-    UnkStruct_02115eac *p;
+void CSkyCaptureBeforeState::Proc(class CSkyContext *a, s32 b) {
+    CSkyObjMessage *p;
 
     for (u32 i = 0; i < 2; i++) {
         if (mUnk_270[i] != NULL && func_0200937c((struct Unk02009370 *) mUnk_270[i]) == TRUE) {
@@ -64,7 +64,7 @@ void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
             break;
         case 5:
             if (data_020b61b0.func_02022664(0) == 0) {
-                func_ov003_02107494(a);
+                func_ov003_02107494((s32) this, a);
                 a->mUnk_222c = 0x3000c3;
                 func_ov003_0210fb5c((struct Unk020c15a8_4 *) a->mUnk_e58);
                 data_020b6468.func_020266dc(5, -1);
@@ -78,10 +78,10 @@ void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
             break;
         case 7:
             if (data_020b61b0.func_02022664(0) == 0) {
-                UnkStruct_0210cff4 *q = &a->mUnk_18;
+                CSkyPlayer *q = &a->mUnk_18;
 
                 Unk020031acB v(*q->func_v11());
-                Unk020031acB w(q->mUnk_6a0);
+                Unk020031acB w(*(Unk020031ac *) &q->mUnk_6a0);
 
                 q->func_ov003_0210cff4(v, w, 30);
                 func_ov003_021009ec(data_ov003_02122cd8, 0x2aaa, 60);
@@ -123,7 +123,7 @@ void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
             if (mUnk_1c >= 60) {
                 struct Unk020031ac v;
 
-                mUnk_04.func_02012dd0(1)->func_v6();
+                CActorManage::func_02012dd0(1)->func_v6();
                 func_ov003_02106bbc_inline(1)->func_ov003_0210b998(0x1000, 10);
                 p = &mUnk_2c;
                 v.mUnk_04 = p->func_v11()->mUnk_04;
@@ -135,7 +135,7 @@ void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
             break;
         case 10:
             if (!func_ov003_02106bbc_inline(1)->func_ov003_02106bbc_inline()) {
-                mUnk_04.func_02012dd0(0)->func_v6();
+                CActorManage::func_02012dd0(0)->func_v6();
                 func_ov003_02106bbc_inline(0)->func_ov003_0210b998(0x2000, 10);
                 func_ov003_02106bbc_inline(0)->func_ov003_0210ba24(0, 10);
                 mUnk_1c = 0;
@@ -167,16 +167,16 @@ void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
                 k = (struct Unk02010668 *) func_0200e61c((Unkov003_0211e4dc *) &data_ov003_0211e4dc,
                                                          data_ov003_02126550.mUnk_10, 0xffff, 5);
                 for (s32 i = 2; i < 4; i++) {
-                    CActor *q = mUnk_04.func_02012dd0(i);
+                    CActor *q = CActorManage::func_02012dd0(i);
 
                     func_02010668(q, k, 0);
                     q->func_v5(1, 0);
                     q->func_v9(0x80000, 0x40000);
                 }
-                mUnk_04.func_02012dd0(2)->mUnk_148.mUnk_8a = 2;
-                mUnk_04.func_02012dd0(2)->func_v15(0x7fff);
-                mUnk_04.func_02012dd0(2)->func_v6();
-                mUnk_04.func_02012dd0(2)->func_v9(0x80000, 0x120000);
+                CActorManage::func_02012dd0(2)->mUnk_148.mUnk_8a = 2;
+                CActorManage::func_02012dd0(2)->func_v15(0x7fff);
+                CActorManage::func_02012dd0(2)->func_v6();
+                CActorManage::func_02012dd0(2)->func_v9(0x80000, 0x120000);
                 mUnk_1c = 0;
                 mUnk_27c = 0x9000;
                 mUnk_18 = 16;
@@ -191,9 +191,9 @@ void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
                 mUnk_1c = 0;
                 func_ov003_02106bbc_inline(2)->func_ov003_0210b998(0x4000, 30);
                 func_ov003_02106bbc_inline(2)->func_ov003_0210ba24(0, 30);
-                mUnk_04.func_02012dd0(3)->mUnk_13c = 0;
+                CActorManage::func_02012dd0(3)->mUnk_13c = 0;
                 func_ov003_02106bbc_inline(3)->func_ov003_0210ba24(31, 30);
-                mUnk_04.func_02012dd0(3)->func_v6();
+                CActorManage::func_02012dd0(3)->func_v6();
                 mUnk_18 = 17;
             }
             break;
@@ -224,7 +224,7 @@ void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
             }
             break;
     }
-    mUnk_04.CActorManage::func_v6(b);
+    CActorManage::func_v6(b);
     p = &mUnk_2c;
     p->func_v2(b);
 }

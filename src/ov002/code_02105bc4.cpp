@@ -118,7 +118,7 @@ void func_ov002_02105cac(struct CFieldActorManage *a0) {
             }
             if (v5 > 0 && (v6 = (CFieldNpc *) a0->func_02012e2c(v3->mUnk_08))) {
                 v6->mUnk_1d8.func_0204f3a8(v5);
-                func_ov002_020f7fdc(v6);
+                v6->func_ov002_020f7fdc();
             }
         }
         v1++;

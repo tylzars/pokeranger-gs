@@ -13,7 +13,7 @@
 #include "ov004/sound_data.h"
 
 #include "ov004/code_0228e4d8.h"
-#include "ov004/code_022890b0.h"
+#include "ov004/code_022890c0.h"
 #include "ov004/code_02298698.h"
 #include "ov004/code_0228e2dc.h"
 #include "ov004/code_0228e09c.h"

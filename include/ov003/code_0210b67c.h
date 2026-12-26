@@ -16,9 +16,7 @@ class IDrawableListener;
 struct Unkov003_0210bd90Y;
 struct Unk01ff8050B;
 class CSkyDirectionActor;
-struct Unkov003_0210b998;
 struct Unkov003_0210baec;
-struct Unkov003_0210bcb4;
 
 struct Unkov003_0210d198Y;
 struct Unkov003_0210d288B;
@@ -28,8 +26,16 @@ public:
     virtual ~CSkyDirectionActor();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
+    void func_ov003_0210b998(s32 a1, s32 a2);
     void func_ov003_0210b9c4();
+    void func_ov003_0210ba24(s32 a1, s32 a2);
     void func_ov003_0210ba50();
+    BOOL func_ov003_02106bbc_inline() {
+        return mUnk_1d8 != 0;
+    }
+    BOOL func_ov003_02106bbc_inline2() {
+        return mUnk_1e6 != 0;
+    }
 
     /* 1d4 */ s32 mUnk_1d4;
     /* 1d8 */ s32 mUnk_1d8;
@@ -73,24 +79,27 @@ public:
     void func_ov003_0210c2e8(s32 a1);
     void func_ov003_0210c3ec();
     void func_ov003_0210c5ac();
-    void func_ov003_0210c724(s32 a1, s32 a2, s32 a3);
+    void func_ov003_0210c724();
     void func_ov003_0210c91c();
     void func_ov003_0210ccd8();
     void func_ov003_0210ce88();
+    void func_ov003_0210c6e4(s32 a1);
     void func_ov003_0210dc60();
     virtual ~CSkyPlayer();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
-    void func_ov003_0210cff4(Unk020031ac a1, Unk020031ac a2, s32 a3);
+    void func_ov003_0210cff4(Unk020031acB a1, Unk020031acB a2, s32 a3);
     s32 func_ov003_0210d054();
     void func_ov003_0210d198(struct Unkov003_0210d198Y *a1, s32 a2);
     void func_ov003_0210d1f0();
     void func_ov003_0210d288(struct Unkov003_0210d288B *a1, s32 a2, s32 a3);
     void func_ov003_0210d338();
-    void func_ov003_0210d62c(s32 a1, s32 a2, s32 a3);
     void func_ov003_0210d69c();
     void func_ov003_0210c32c();
     void func_ov003_0210c534();
+    BOOL func_ov003_02106bbc_inline() {
+        return mUnk_258 != 3;
+    }
     void func_ov003_0210dd68();
     void func_ov003_0210dea8();
 
@@ -148,33 +157,23 @@ public:
     /* b28 */ s32 mUnk_b28;
     /* b2c */ s32 mUnk_b2c;
     /* b30 */ s32 mUnk_b30;
-    /* b34 */ u8 pad_b34[0x8];
+    /* b34 */ s32 mUnk_b34;
+    /* b38 */ u16 mUnk_b38;
+    /* b3a */ u16 mUnk_b3a;
     /* b3c */ CDrawBlur mUnk_b3c;
-};
-
-struct Unkov003_0210b998 {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ u8 pad_04[0x138];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ u8 pad_140[0x20];
-    /* 160 */ s32 mUnk_160;
-    /* 164 */ s32 mUnk_164;
-    /* 168 */ u8 pad_168[0x6a];
-    /* 1d2 */ u8 mUnk_1d2;
-    /* 1d3 */ u8 pad_1d3[0x1];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ u16 mUnk_1e4;
-    /* 1e6 */ s16 mUnk_1e6;
-    /* 1e8 */ u16 mUnk_1e8;
-    /* 1ea */ u16 mUnk_1ea;
 };
 
 struct Unkov003_0210baec {
     Unkov003_0210baec();
     ~Unkov003_0210baec();
+    void func_ov003_0210bb3c();
+    void func_ov003_0210bc7c();
+    void func_ov003_0210bc88();
+    void func_ov003_0210bc98(s32 a1);
+    void func_ov003_0210bcb4();
+    s32 func_ov003_0210bd90(const struct Unkov003_0210bd90Y *a1, s32 a2, s32 a3);
+    void func_ov003_0210bdd8();
+    void func_ov003_0210be38(s32 a1, s32 a2);
 
     /* 00 */ struct Unkov003_021007a8 *mUnk_00;
     /* 04 */ struct Unk0200a910 mUnk_04;
@@ -187,16 +186,6 @@ struct Unkov003_0210baec {
     /* cc */ s32 mUnk_cc;
 };
 
-void func_ov003_0210b998(struct Unkov003_0210b998 *a0, s32 a1, s32 a2);
-void func_ov003_0210ba24(struct Unkov003_0210b998 *a0, s32 a1, s32 a2);
-void func_ov003_0210bb3c(struct Unkov003_0210baec *a0);
-void func_ov003_0210bc7c(struct Unkov003_0210baec *a0);
-void func_ov003_0210bc88(struct Unkov003_0210baec *a0);
-void func_ov003_0210bc98(struct Unkov003_0210baec *a0, s32 a1);
-void func_ov003_0210bcb4(struct Unkov003_0210baec *a0);
-s32 func_ov003_0210bd90(s32 a0, const struct Unkov003_0210bd90Y *a1, s32 a2, s32 a3);
-void func_ov003_0210bdd8(struct Unkov003_0210baec *a0);
-void func_ov003_0210be38(struct Unkov003_0210baec *a0, s32 a1, s32 a2);
 void func_ov003_0210be70(u8 *a0);
 void func_ov003_0210bea8(s32 a0);
 void *func_ov003_0210beb8(s32 a0, s32 a1);

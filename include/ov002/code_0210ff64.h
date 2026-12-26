@@ -38,7 +38,7 @@ public:
     virtual s32 func_v3(CFieldContext *a1, s32 a2, s32 a3);
     virtual u16 func_v0(u16 a1);
     virtual u16 func_v1(CFieldContext *a1, u16 a2);
-    virtual void func_v9(s32 a1);
+    virtual s32 func_v9(CFieldContext *a1);
 };
 
 struct Unkov002_02106254W {

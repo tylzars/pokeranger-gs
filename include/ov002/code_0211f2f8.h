@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-struct Unkov002_020de514;
 struct Unkov002_0211eda8;
 
 s32 func_ov002_0211f4c8(void);

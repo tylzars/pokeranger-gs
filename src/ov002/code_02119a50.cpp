@@ -1,4 +1,5 @@
 #include "ov002/code_02119a50.h"
+#include "ov002/code_020e18b4.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003060.h"
 #include "main/code_02003ca0.h"
@@ -119,16 +120,16 @@ s32 func_ov002_02119bb0(struct Unkov002_02119bb0Z *a0) {
     s32 v1;
     s32 v2;
     s8 *v3;
-    void *v4;
+    CFieldAuthoringEventState *v4;
 
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_00;
     v3 = a0->mUnk_08;
     v4 = &data_ov002_02128c10;
     if (v1 == -1) {
-        func_ov002_020e2ef0((struct Unkov002_020e2ef0Y_2 *) v4, v2, 0x7fff, v3);
+        v4->func_ov002_020e2ef0(v2, 0x7fff, v3);
     } else {
-        func_ov002_020e2ef0((struct Unkov002_020e2ef0Y_2 *) v4, v2, v1, v3);
+        v4->func_ov002_020e2ef0(v2, v1, v3);
     }
     return 0;
 }
@@ -312,7 +313,7 @@ s32 func_ov002_02119ec0(s32 *a0) {
     v1 = func_ov002_02118414(*a0, 1);
     v2 = data_ov002_021260e0;
     if (v1) {
-        v3 = &v2->mUnk_120;
+        v3 = &v2->mUnk_b0.mUnk_70;
         v1->func_v22(*v3);
     }
     return 0;
@@ -384,7 +385,7 @@ s32 func_ov002_0211a018(struct Unkov002_0211a018 *a0) {
     v3 = &data_ov002_021260e0->mUnk_b0;
     sp0.mUnk_00 = a0->mUnk_00 << 0xc;
     sp0.mUnk_04 = (v2 << 0xc);
-    func_ov002_020d3800((struct Unk0200d1d4_26 *) v3, *(const struct Unk020031ac *) &sp0, (s32) v1);
+    v3->func_ov002_020d3800(sp0, (s32) v1);
     return 0;
 }
 
@@ -426,35 +427,30 @@ s32 func_ov002_0211a0d8(s32 *a0) {
     return 0;
 }
 
-struct Unk0200d1d4_37 {
-    /* 00 */ u8 pad_00[0x70];
-    /* 70 */ Unk020031ac mUnk_70;
-};
-
 s32 func_ov002_0211a114(void) {
-    struct Unk0200d1d4_37 *v1;
+    UnkStruct_020d3894 *v1;
     s32 v2;
 
-    v1 = (Unk0200d1d4_37 *) (&data_ov002_021260e0->mUnk_b0);
+    v1 = &data_ov002_021260e0->mUnk_b0;
     if (v1) {
         Unk020031ac sp0 = v1->mUnk_70;
-        func_ov002_020d3800((struct Unk0200d1d4_26 *) v1, sp0, 0);
+        v1->func_ov002_020d3800(sp0, 0);
     }
     return 0;
 }
 
 s32 func_ov002_0211a158(void) {
-    s32 v1;
+    UnkStruct_020d3894 *v1;
 
-    v1 = (s32) &data_ov002_021260e0->mUnk_b0;
-    return v1 != 0 ? ((struct Unk0200d1d4_37 *) v1)->mUnk_70.mUnk_00 >> 0xc : 0;
+    v1 = &data_ov002_021260e0->mUnk_b0;
+    return v1 != 0 ? v1->mUnk_70.mUnk_00 >> 0xc : 0;
 }
 
 s32 func_ov002_0211a178(void) {
-    s32 v1;
+    UnkStruct_020d3894 *v1;
 
-    v1 = (s32) &data_ov002_021260e0->mUnk_b0;
-    return v1 != 0 ? ((struct Unk0200d1d4_37 *) v1)->mUnk_70.mUnk_04 >> 0xc : 0;
+    v1 = &data_ov002_021260e0->mUnk_b0;
+    return v1 != 0 ? v1->mUnk_70.mUnk_04 >> 0xc : 0;
 }
 
 struct Unkov002_0211a198 {
@@ -484,25 +480,25 @@ s32 func_ov002_0211a198(struct Unkov002_0211a198 *a0) {
     v5 = a0->mUnk_08;
     sp10.mUnk_00 = v1 << 0xc;
     sp10.mUnk_04 = v2 << 0xc;
-    func_ov002_020d3800((struct Unk0200d1d4_26 *) &v4->mUnk_b0, *(const struct Unk020031ac *) &sp10,
-                        (s32) (len(sub(*&sp10, *&v4->mUnk_120)) / v5));
+    v4->mUnk_b0.func_ov002_020d3800(*(const struct Unk020031ac *) &sp10,
+                                    (s32) (len(sub(*&sp10, *&v4->mUnk_b0.mUnk_70)) / v5));
     return 0;
 }
 
 s32 func_ov002_0211a20c(s32 *a0) {
-    func_ov002_020d3be8((struct Unkov002_020d3be8Z *) &data_ov002_021260e0->mUnk_b0, a0[0], (u16) a0[1], a0[2]);
+    data_ov002_021260e0->mUnk_b0.func_ov002_020d3be8(a0[0], (u16) a0[1], a0[2]);
     return 0;
 }
 
 s32 func_ov002_0211a240(s32 *a0) {
-    func_ov002_020d3be8((struct Unkov002_020d3be8Z *) &data_ov002_021260e0->mUnk_b0, a0[0], 0, a0[1]);
+    data_ov002_021260e0->mUnk_b0.func_ov002_020d3be8(a0[0], 0, a0[1]);
     return 0;
 }
 
 s32 func_ov002_0211a268(void) {
     s32 v1;
 
-    v1 = data_ov002_021260e0->mUnk_11c == 0;
+    v1 = data_ov002_021260e0->mUnk_b0.mUnk_6c == 0;
     return v1 == 0;
 }
 
@@ -606,13 +602,13 @@ s32 func_ov002_0211a42c(s32 *a0) {
 
     v1 = data_ov002_021260e0;
     v2 = *a0;
-    v1->mUnk_10c = 1;
-    v1->mUnk_110 = v2;
+    v1->mUnk_b0.mUnk_5c = 1;
+    v1->mUnk_b0.mUnk_60 = v2;
     return 0;
 }
 
 s32 func_ov002_0211a450(void) {
-    data_ov002_021260e0->mUnk_10c = 0;
+    data_ov002_021260e0->mUnk_b0.mUnk_5c = 0;
     return 0;
 }
 

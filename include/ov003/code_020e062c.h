@@ -6,7 +6,7 @@ struct Unkov003_020e0934;
 struct Unkov003_020dd790;
 class CCapturePlayer;
 class CSkyCapturePlayer;
-struct Unkov003_020daa18;
+struct Unkov003_020da348;
 struct Unkov003_020e0978Y;
 struct Unkov003_020e0978Z;
 struct Unkov003_020e0a24Z;
@@ -29,7 +29,7 @@ struct Unkov003_020e0978Z {
 
 struct Unkov003_020e0a24Z {
     /* 0000 */ s32 pad_00[3308];
-    /* 33b0 */ struct Unkov003_020daa18 *mUnk_33b0;
+    /* 33b0 */ struct Unkov003_020da348 *mUnk_33b0;
 };
 
 struct Unkov003_020e0bc0Z {

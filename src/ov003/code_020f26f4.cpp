@@ -9,7 +9,7 @@
 
 char data_ov003_0211bc7c[12] = "proc_Action";
 
-BOOL CCapturePokemon::func_ov003_020f26f4(s32 a1, Unkov003_020f26f4 *a2) {
+BOOL CCapturePokemon::func_v30(s32 a1, Unkov003_020f26f4 *a2) {
     CCaptureContext *v1 = ((CCaptureContext *) data_ov003_0211e224.mUnk_00);
     mUnk_3a78.func_v7();
     switch (a1) {

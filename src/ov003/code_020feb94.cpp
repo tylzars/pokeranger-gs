@@ -1,3 +1,4 @@
+#include "ov003/code_020f3408.h"
 #include "ov003/code_020feb94.h"
 #include "main/code_02047974.h"
 #include "main/code_02000b98.h"
@@ -625,7 +626,7 @@ struct Unkov003_0211e224_26 {
     /* 04 */ Unkov003_0211e228 *mUnk_04;
     /* 08 */ struct Unkov003_0211e22c_16 *mUnk_08;
     /* 0c */ Unkov003_0211e230 *mUnk_0c;
-    /* 10 */ Unkov003_0211df3c *mUnk_10;
+    /* 10 */ CCaptureCommandManage *mUnk_10;
     /* 14 */ u8 pad_14[0xc];
     /* 20 */ struct Unkov003_0211aa30 *mUnk_20;
     /* 24 */ u8 pad_24[0x8];
@@ -672,7 +673,7 @@ struct Unkov003_0211e224_26 {
     /* e8 */ s32 mUnk_e8;
 };
 
-extern Unkov003_0211df3c data_ov003_02122ae0;
+extern CCommuCaptureCommandManage data_ov003_02122ae0;
 
 char data_ov003_0211c784[20] = {'A', 'd', 'd', ' ', 'C', 'h', 'i', 'l', 'd', '!',
                                 '!', ' ', 'n', 'o', ':', '%', 'd', 0xa, 0,   0};
@@ -682,9 +683,9 @@ void CCommuCaptureContext::func_v10() {
     s32 v2;
 
     data_ov003_0211e230 = (Unkov003_0211e230 *) &data_ov003_0211e558;
-    data_ov003_0211e22c = (Unk02012f04B *) &data_ov003_02122174;
-    data_ov003_0211e228 = (Unkov003_0211e228 *) &data_ov003_021222c0;
-    data_ov003_0211e234 = (Unkov003_0211df3c *) &data_ov003_02122ae0;
+    data_ov003_0211e22c = &data_ov003_02122174;
+    data_ov003_0211e228 = &data_ov003_021222c0;
+    data_ov003_0211e234 = &data_ov003_02122ae0;
     for (v2 = 0; v2 < 4; v2++) {
         func_ov003_020e4614((Unkov003_0211e230 *) ((Unkov003_0211e230 *) data_ov003_0211e230), v2,
                             (Unkov003_020dcb58A *) new CCommuCapturePlayer);
@@ -905,7 +906,7 @@ void CCommuCapturePokemonNormalState::func_v1(s32 a1, Unkov003_020f49f0Z **a2) {
     switch (v2) {
         case 5:
             sp0.mUnk_01 = 0;
-            func_ov003_020f49f0(this, a2, (Unkov003_0211df3c *) &data_ov003_02122ae0, (u8 *) &sp0);
+            func_ov003_020f49f0(this, a2, &data_ov003_02122ae0, (u8 *) &sp0);
             break;
         case 10:
             break;

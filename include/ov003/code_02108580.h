@@ -16,7 +16,7 @@ struct Unk0200650cZ {
 
 struct Unkov003_0210884cB {
     /* 0000 */ u8 pad_00[0xcfc];
-    /* 0cfc */ struct Unkov003_02101e2c mUnk_cfc;
+    /* 0cfc */ CSkyColorFilter mUnk_cfc;
     /* 0d24 */ u8 pad_d24[0x120];
     /* 0e44 */ s32 mUnk_e44;
     /* 0e48 */ s32 mUnk_e48;

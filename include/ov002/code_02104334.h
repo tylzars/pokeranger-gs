@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_0210132c;
+class CFieldPlayerControl;
 struct Unk020031ac;
 
 struct Unkov002_02104704 {
@@ -11,4 +11,4 @@ struct Unkov002_02104704 {
     /* 21bc */ s32 mUnk_21bc;
 };
 
-void func_ov002_021048f4(UnkStruct_0210132c *a0);
+void func_ov002_021048f4(CFieldPlayerControl *a0);

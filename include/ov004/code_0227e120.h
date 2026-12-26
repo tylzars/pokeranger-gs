@@ -1,7 +1,86 @@
 #pragma once
 
-#include "ov004/edit_keyboard_create.h"
 #include "types.h"
+
+typedef struct TaskEntry TaskEntry;
+
+// One OAM entry: the attribute 0 and 1 word and the attribute 2 halfword of a sprite.
+typedef struct OamEntry {
+    /* 00 */ u32 mAttr01;
+    /* 04 */ u16 mAttr2;
+    /* 06 */ u16 mUnk_06;
+} OamEntry;
+
+// A run of OamEntry objects (mEntries, mEntryCount), linked into a list by mPrev and mNext.
+typedef struct OamRange {
+    /* 00 */ struct OamRange *mPrev;
+    /* 04 */ struct OamRange *mNext;
+    /* 08 */ OamEntry *mEntries;
+    /* 0c */ u8 mEntryCount;
+} OamRange;
+
+#define EDIT_KEY_MAIN_COUNT 0x2f
+
+// The text entry keyboard: its key objects, cursor, step task, mInput, current page, the pressed, highlighted, previous
+// and cursor keys, mRepeatCalls and the mRemoveCharEnabled and mAddCharEnabled flags.
+typedef struct EditKeyboard {
+    /* 000 */ void *mRowTexts[3][4];
+    /* 030 */ OamEntry *mKeys[EDIT_KEY_MAIN_COUNT];
+    /* 0ec */ OamEntry *mExtraKeys[4];
+    /* 0fc */ OamRange *mRow4Keys[2];
+    /* 104 */ void *mRowTextRanges[4];
+    /* 114 */ OamRange *mCursor;
+    /* 118 */ TaskEntry *mStepTask;
+    /* 11c */ u8 mInput;
+    /* 11d */ u8 mPage;
+    /* 11e */ s8 mPressedKeyIndex;
+    /* 11f */ s8 mHighlightedKeyIndex;
+    /* 120 */ s8 mPreviousKeyIndex;
+    /* 121 */ s8 mCursorKeyIndex;
+    /* 122 */ u8 mRepeatCalls;
+    /* 123 */ u8 mRemoveCharEnabled;
+    /* 124 */ u8 mAddCharEnabled;
+    /* 125 */ u8 mRemoveDisabledSoundPlayed;
+} EditKeyboard;
+
+struct TaskEntry;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef void (*TaskCallback)(struct TaskEntry *task, void *arg);
+
+#ifdef __cplusplus
+}
+#endif
+
+// A scheduled task: its list links, callback and argument, priority and whether the argument is freed with it.
+typedef struct TaskEntry {
+    /* 00 */ struct TaskEntry *mPrev;
+    /* 04 */ struct TaskEntry *mNext;
+    /* 08 */ TaskCallback mCallback;
+    /* 0c */ void *mArg;
+    /* 10 */ u8 mPriority;
+    /* 11 */ u8 mFreesArg;
+    /* 12 */ u8 mUnk_12[2];
+} TaskEntry;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+extern EditKeyboard *gEditKeyboard;
+
+void StartEditKeyboardSlideOut(void);
+u8 GetEditKeyboardInput(void);
+void SetEditKeyboardRemoveCharEnabled(u8 canRemove);
+void SetEditKeyboardAddCharEnabled(u8 canAdd);
+
+#ifdef __cplusplus
+}
+#endif
+
 #include "code_0206abb0.h"
 
 struct Unkov004_0227e2c4;
@@ -46,6 +125,122 @@ extern "C" {
 void func_ov004_0227e120(s32 a0);
 
 void ReleaseLinkLevel(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#include "ov004/code_022971ac.h"
+#include "ov004/code_0227d2d4.h"
+
+struct Unkov004_022af474;
+struct Unkov004_022af54c;
+
+typedef struct Unkov004_022af54c {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ u16 mUnk_02;
+} Unkov004_022af54c;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+extern const u16 data_ov004_022af51c[];
+extern const u16 data_ov004_022af520[];
+extern const struct Unkov004_022af474 data_ov004_022af534[];
+extern const struct Unkov004_022af474 data_ov004_022af53c[];
+extern const struct Unkov004_022af54c data_ov004_022af54c[];
+extern const struct Unkov004_022af474 data_ov004_022af564[];
+extern const Rect data_ov004_022aff10;
+extern s32 data_ov004_022b1b88[];
+
+s32 func_ov004_0227e698(void);
+void func_ov004_0227e6b4(TaskEntry *a0, void *a1);
+void func_ov004_0227e748(TaskEntry *a0, void *a1);
+void func_ov004_0227e7dc(TaskEntry *a0, void *a1);
+void func_ov004_0227e870(TaskEntry *a0, void *a1);
+void func_ov004_0227e904(TaskEntry *a0, void *a1);
+void func_ov004_0227e990(TaskEntry *a0, void *a1);
+void func_ov004_0227e9a8(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+extern char *gEditKeyboardPageInputs[3];
+extern const u8 gEditKeyboardExtraKeyInputs[5];
+extern const u8 gEditKeyboardRow4Inputs[2];
+
+void func_ov004_0227eb90(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#define EDIT_KEYBOARD_PAGE2 2
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void ToggleEditKeyboardPage2(void);
+void ToggleEditKeyboardPage1(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void func_ov004_0227eed8(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+// Keys after the grid: four extra keys, then the two bottom keys.
+enum {
+    EDIT_KEY_PAGE2_TOGGLE = EDIT_KEY_MAIN_COUNT,
+    EDIT_KEY_PAGE1_TOGGLE,
+    EDIT_KEY_SPACE,
+    EDIT_KEY_REMOVE,
+    EDIT_KEY_BOTTOM_LEFT,
+    EDIT_KEY_BOTTOM_RIGHT,
+};
+
+#define EDIT_KEYBOARD_PAGE0 0
+
+#define EDIT_KEYBOARD_PAGE1 1
+
+#define EDIT_KEYBOARD_INPUT_REMOVE_CHAR 0x80
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void ChangeEditKeyboardHighlight(int keyIndex);
+void UpdateEditKeyboardPad(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+typedef struct Unk0227f360 {
+    /* 0 */ u8 mUnk_00[5];
+} Unk0227f360;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void func_ov004_0227f360(u32 a0, s32 a1, u32 a2);
+void func_ov004_0227f5dc(int a0);
 
 #ifdef __cplusplus
 }

@@ -83,7 +83,7 @@ public:
     void func_ov003_020dc808(s32 a1);
     void func_ov003_020dc90c();
 
-    /* 1d4 */ u8 pad_1d4[0x4];
+    /* 1d4 */ s32 mUnk_1d4;
     /* 1d8 */ s32 mUnk_1d8;
     /* 1dc */ s32 mUnk_1dc;
     /* 1e0 */ s32 mUnk_1e0;
@@ -152,6 +152,15 @@ struct Unkov003_020d1d38W {
 struct Unkov003_020da348 {
     Unkov003_020da348();
     ~Unkov003_020da348();
+    void func_ov003_020da4c8(s32 a1);
+    s32 func_ov003_020da83c();
+    void func_ov003_020da888(s32 a1);
+    s32 func_ov003_020da8bc();
+    s32 func_ov003_020daa18();
+    s32 func_ov003_020daa50();
+    void func_ov003_020daae4();
+    void func_ov003_020dab1c();
+    void func_ov003_020dab38();
 
     /* 0000 */ u8 mUnk_00;
     /* 0001 */ u8 pad_01[0x3];

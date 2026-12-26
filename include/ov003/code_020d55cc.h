@@ -9,7 +9,6 @@ struct Unkov003_0211e524;
 struct Unkov003_020d5860;
 struct Unkov003_020d5830_2;
 struct Unkov003_020d56f4X;
-struct Unk02012f04B;
 struct Unk020a1e78;
 class CActor;
 // CUpperScreenBase of the capture overlay; it has its own name because the menu overlay defines the same methods.
@@ -136,7 +135,7 @@ public:
     /* 252c */ s16 mUnk_252c;
     /* 252e */ s16 mUnk_252e;
     /* 2530 */ struct Unkov003_020d2284 *mUnk_2530;
-    /* 2534 */ struct Unk02012f04B *mUnk_2534;
+    /* 2534 */ class CCapturePokemonManage *mUnk_2534;
     /* 2538 */ struct Unkov003_020d6144Y *mUnk_2538;
 };
 

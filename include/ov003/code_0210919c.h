@@ -15,8 +15,7 @@ struct Unkov003_020d2284;
 class CSkyMenuState;
 class CSkyCaptureAddBrowserState;
 class CStaffrollContext;
-struct Unkov003_021062b0X;
-struct Unkov003_02109744V;
+class CSkyContext;
 struct Unkov003_02109744Z;
 
 class CSkyCaptureAddBrowserState : public CSkyState {
@@ -28,11 +27,11 @@ public:
         mUnk_14 = 0;
     }
     virtual void func_v0(CStaffrollContext *a1);
-    virtual void Proc(struct Unkov003_021062b0X *a1, s32 a2);
+    virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5();
-    s32 func_ov003_02109744(struct Unkov003_02109744V *a1, s32 a2, s32 a3, s32 a4);
+    s32 func_ov003_02109744(class CSkyContext *a1, s32 a2, s32 a3, s32 a4);
 
     /* 04 */ void *mUnk_04;
     /* 08 */ struct Unkov003_02109744Z *mUnk_08;
@@ -44,16 +43,6 @@ public:
     /* 18 */ UnkStruct_0200ab40 mUnk_18;
     /* 90 */ CG2DCell *mUnk_90;
     /* 94 */ COBJText *mUnk_94;
-};
-
-struct Unkov003_02109744V {
-    /* 0000 */ s32 pad_00[831];
-    /* 0cfc */ u8 mUnk_cfc[0xf8];
-    /* 0df4 */ CSkyUpper mUnk_df4;
-    /* 0e08 */ s32 pad_e08[15];
-    /* 0e44 */ s32 mUnk_e44;
-    /* 0e48 */ s32 pad_e48[1370];
-    /* 23b0 */ struct Unkov003_020d2284 *mUnk_23b0;
 };
 
 struct Unkov003_02109744Z {

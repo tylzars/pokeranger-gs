@@ -6,7 +6,7 @@ struct Unk0201046cY;
 #include "main/code_0200910c.h"
 #include "main/code_02010000.h"
 
-struct UnkStruct_020ea134;
+class CFieldCompanionState;
 #include "main/code_0200c14c.h"
 
 struct Unk020106e8_2;

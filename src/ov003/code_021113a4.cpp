@@ -94,8 +94,8 @@ void func_ov003_02111408(CSkyEnemyObject *a0, Vec3 *a1, s32 a2) {
     a0->mUnk_1d4 = 0xa;
 }
 
-void func_ov003_02111480(Unkov003_0210a16c *a0, Vec3 *a1, s32 a2, s32 a3) {
-    CSkyEnemyObject *s = (CSkyEnemyObject *) a0;
+void func_ov003_02111480(CSkyEnemyObject *a0, Vec3 *a1, s32 a2, s32 a3) {
+    CSkyEnemyObject *s = a0;
     s32 x = a1->x - s->func_v11()->mUnk_00;
     s32 y = a1->y - s->func_v11()->mUnk_04;
 
@@ -194,7 +194,7 @@ void func_ov003_0211175c(CSkyEnemyObject *a0) {
     v1 = (CSkyContext *) (void *) data_ov003_02123148;
     v2 = v1->mUnk_18.mUnk_2bc;
     if (v2 == a0) {
-        func_ov003_0210d978((Unkov003_0210d198 *) &v1->mUnk_18, (Unkov003_0210a16c *) a0);
+        func_ov003_0210d978((Unkov003_0210d198 *) &v1->mUnk_18, a0);
         a0->mUnk_1e8 = a0->mUnk_1e8 & ~0x200000;
     }
     Vec3 pos = a0->mUnk_1dc;
@@ -337,7 +337,7 @@ void func_ov003_02111ac8(CSkyEnemyObject *a0) {
     a0->mUnk_148.mUnk_1c = v3;
 }
 
-void func_ov003_02111b78(Unkov003_0210a16c *a0, s32 a1, s32 a2) {
+void func_ov003_02111b78(CSkyEnemyObject *a0, s32 a1, s32 a2) {
     if (a1 < 0) {
         a1 = 0;
     } else if (a1 > 0x1f) {
@@ -353,7 +353,7 @@ void func_ov003_02111b78(Unkov003_0210a16c *a0, s32 a1, s32 a2) {
     a0->mUnk_9fe = a1;
 }
 
-void func_ov003_02111bb8(Unkov003_0210a16c *a0) {
+void func_ov003_02111bb8(CSkyEnemyObject *a0) {
     s32 v1;
     s32 v2;
     s16 v3;

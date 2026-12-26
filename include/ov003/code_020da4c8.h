@@ -5,40 +5,13 @@
 #include "ov003/code_020d18d8.h"
 
 struct Unkov003_020daef8X;
-struct Unkov003_020daae4;
-struct Unkov003_020daa50;
-struct Unkov003_020da83c;
 struct Unk02052d68A;
 class CCapturePichuSupport;
-struct Unkov003_020da348;
-struct Unkov003_020da888;
-struct Unkov003_020daa18;
-struct Unkov003_020dab1c;
-struct Unkov003_020dab38;
 struct Unkov003_020daff8W;
 struct Unkov003_020daff8X;
 struct Unkov003_020daff8Y;
 struct Unkov003_020daff8Z;
 struct Unkov003_0211e4dc;
-
-struct Unkov003_020daa18 {
-    /* 0000 */ u8 pad_00[0x17e8];
-    /* 17e8 */ s32 mUnk_17e8;
-    /* 17ec */ u8 pad_17ec[0x10];
-    /* 17fc */ s32 mUnk_17fc;
-};
-
-struct Unkov003_020dab1c {
-    /* 0000 */ u8 mUnk_00;
-    /* 0001 */ u8 pad_01[0x17fb];
-    /* 17fc */ s32 mUnk_17fc;
-};
-
-struct Unkov003_020dab38 {
-    /* 0000 */ u8 pad_00[0x4];
-    /* 0004 */ u8 mUnk_04[0x17f8];
-    /* 17fc */ s32 mUnk_17fc;
-};
 
 struct Unkov003_020daff8W {
     /* 0000 */ struct Unkov003_020daff8Z *mUnk_00;
@@ -82,15 +55,6 @@ struct Unkov003_020daff8Z {
 
 extern CCaptureActorDataManage data_ov003_0211e4dc;
 
-void func_ov003_020da4c8(struct Unkov003_020da348 *a0, s32 a1);
-s32 func_ov003_020da83c(struct Unkov003_020da83c *a0);
-void func_ov003_020da888(struct Unkov003_020da888 *a0, s32 a1);
-s32 func_ov003_020da8bc(Unkov003_020da348 *a0);
-s32 func_ov003_020daa18(struct Unkov003_020daa18 *a0);
-s32 func_ov003_020daa50(struct Unkov003_020daa50 *a0);
-void func_ov003_020daae4(struct Unkov003_020daae4 *a0);
-void func_ov003_020dab1c(struct Unkov003_020dab1c *a0);
-void func_ov003_020dab38(struct Unkov003_020dab38 *a0);
 void func_ov003_020daef8(struct Unkov003_020daef8X *a0);
 s32 func_ov003_020dafcc(s32 a0);
 void func_ov003_020daff8(struct Unkov003_020daff8W *a0);

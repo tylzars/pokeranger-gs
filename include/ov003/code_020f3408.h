@@ -2,26 +2,54 @@
 
 #include "types.h"
 #include "main/code_02012314.h"
+struct Unkov003_020eb170D;
+struct Unkov003_020f3968Z;
+struct Unkov003_020f727cB;
+struct Unkov003_020eb170C;
 
 struct Unkov003_020f360cV;
 struct Unkov003_020f360cZ;
 struct Unk01ff8050B;
-struct Unk02012f04B;
 class CCapturePokemon;
 class CSkyEnvEffectManage;
 struct Unkov003_020d1578B;
 struct Unkov003_020f0b38;
-struct Unkov003_020f0fa4;
-struct Unkov003_020f3464Y;
+class CCapturePokemon;
 struct Unkov003_020f49f0Z;
 
+typedef s32 (*FN)(...);
+struct Unk020b7988;
+
+class CCapturePokemonState;
 class CCapturePokemonManage : public CActorManage {
 public:
     virtual ~CCapturePokemonManage();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
 
-    /* 14 */ u8 pad_14[0xa];
+    CCapturePokemon *func_ov003_020f3408(s32 a1);
+    void func_ov003_020f3464();
+    void func_ov003_020f34cc();
+    void func_ov003_020f35b8(Unkov003_020d1578B *a1, s32 a2);
+    Unkov003_020f0b38 *func_ov003_020f37b8(s32 a1, s32 a2, Unk020b7988 *a3, FN **a4);
+    s32 func_ov003_020f3ac0();
+    s32 func_ov003_020f3b38();
+    s32 func_ov003_020f3bb0();
+    s32 func_ov003_020f3c0c();
+    s32 func_ov003_020f3c80(Unkov003_020eb170C *a1);
+    s32 func_ov003_020f3d04(Unk020031ac *a1, Unkov003_020eb170D *a2, s32 a3);
+    s32 func_ov003_020f3da0(s32 a1);
+    void func_ov003_020f3e28();
+    void func_ov003_020f3e94(s32 a1);
+    s32 func_ov003_020f3ef4();
+    void func_ov003_020f3f4c();
+    s32 func_ov003_020f3fa0();
+    void func_ov003_020f3ff8();
+    void func_ov003_020f404c(s32 a1, Unkov003_020f727cB *a2);
+    struct Unkov003_020f360cV *func_ov003_020f360c(struct Unkov003_020f360cZ *a1, CCapturePokemonState *a2);
+
+    /* 14 */ u8 pad_14[0x8];
+    /* 1c */ u16 mUnk_1c;
     /* 1e */ u8 mUnk_1e;
     /* 1f */ u8 pad_1f[0x1];
 };
@@ -36,14 +64,3 @@ public:
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
 };
-
-struct Unkov003_020f3464Y {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ u8 pad_04[0x216];
-    /* 21a */ u8 mUnk_21a;
-};
-
-struct Unkov003_020f0fa4 *func_ov003_020f3408(void *a0, s32 a1);
-void func_ov003_020f3464(struct Unk02012f04B *a0);
-void func_ov003_020f34cc(struct Unk02012f04B *a0);
-void func_ov003_020f35b8(void *a0, struct Unkov003_020d1578B *a1, s32 a2);

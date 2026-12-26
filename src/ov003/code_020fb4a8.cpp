@@ -191,7 +191,7 @@ static inline BOOL func_ov003_020fb8a8_inline2(Unk0200ac1c *a0) {
     return a0->mUnk_1c.mUnk_14 == 5;
 }
 
-s32 func_ov003_020fb8a8(CCaptureAddBrowserState *a0, Unkov003_020d2284 *a1, s32 a2, Unkov003_0211df3c *a3,
+s32 func_ov003_020fb8a8(CCaptureAddBrowserState *a0, Unkov003_020d2284 *a1, s32 a2, CCaptureCommandManage *a3,
                         Unkov003_020fb8a8B *a4) {
     data_020aa19c.func_02001d9c();
     switch (a0->mUnk_04) {
@@ -362,7 +362,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     data_020bd32c.func_0205c4b0(1, -0x100);
     data_020bd32c.func_0205c4b0(2, 3);
     func_ov003_020d5c00((Unkov003_0211e524 *) a1->mUnk_08, 5);
-    func_ov003_020f833c(data_ov003_0211e228);
+    data_ov003_0211e228->func_ov003_020f833c();
     func_0200e588((Unk0200e724Z *) &data_ov003_0211e46c);
     func_0200e588((Unk0200e724Z *) &data_ov003_0211e4a4);
     v1 = &mUnk_1c;
@@ -394,7 +394,7 @@ void CCaptureCheckReleaseState::func_v1(Unkov003_020d2284 *p1, s32 p2) {
     CActorManage *v1;
     u8 sp4[12];
 
-    func_ov003_020fc174((Unkov003_020fc174B *) a1, a2, (Unkov003_0211df3c *) data_ov003_0211e234, (u8 *) sp4);
+    func_ov003_020fc174((Unkov003_020fc174B *) a1, a2, data_ov003_0211e234, (u8 *) sp4);
     v1 = &mUnk_1c;
     v1->func_v6(a2);
 }

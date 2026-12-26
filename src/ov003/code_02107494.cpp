@@ -1,3 +1,5 @@
+#include "ov003/code_021018e4.h"
+#include "ov003/code_020f3408.h"
 #include "ov003/code_02107494.h"
 #include "ov003/code_0211a6a8.h"
 #include "main/code_02053fac.h"
@@ -21,11 +23,6 @@
 #include "ov003/code_020f4420.h"
 #include "ov003/code_020f37b8.h"
 
-struct Unkov003_02107494Z {
-    /* 000 */ s32 pad_00[918];
-    /* e58 */ s32 mUnk_e58;
-};
-
 struct Unkov003_02107494V;
 
 struct Unkov003_02107494U {
@@ -45,9 +42,9 @@ struct Unkov003_02107494T {
 };
 
 // non-matching: regs
-void func_ov003_02107494(s32 a0, Unkov003_02107494Z *a1) {
+void func_ov003_02107494(s32 a0, CSkyContext *a1) {
     struct Unkov003_02126550 *data = &data_ov003_02126550;
-    void *context = func_ov003_020d0b9c();
+    CCapturePokemonManage *context = func_ov003_020d0b9c();
     s32 num = data->mUnk_14[0].mUnk_00;
 
     for (s32 i = 0; i < num; i++) {
@@ -69,7 +66,7 @@ void func_ov003_02107494(s32 a0, Unkov003_02107494Z *a1) {
     }
 }
 
-void UnkStruct_02107494::func_ov003_021075b4() {
+void CSkyCaptureBeforeState::func_ov003_021075b4() {
     struct Unkov003_02126550 *v1 = &data_ov003_02126550;
     s32 v2;
     UnkStruct_020aa770 *v3;
@@ -138,8 +135,8 @@ void UnkStruct_02107494::func_ov003_021075b4() {
             break;
     }
     mUnk_2c.mUnk_224 |= 7;
-    mUnk_2c.func_ov003_02115d64(b12, 1);
-    func_ov003_02115e28((Unkov003_02115bac *) &mUnk_2c, 0x100000, 0xa8000, 0);
+    mUnk_2c.func_ov003_02115d64((const u8 *) b12, 1);
+    mUnk_2c.func_ov003_02115e28(0x100000, 0xa8000, 0);
     mUnk_2c.func_v6();
 }
 
@@ -147,9 +144,9 @@ void CSkyObjMessage::func_v6() {
     mUnk_224 |= 1;
 }
 
-s32 UnkStruct_02107494::func_ov003_02107998() {
+s32 CSkyCaptureBeforeState::func_ov003_02107998() {
     s32 r = 1;
-    Unk020031ac *src = mUnk_04.CActorManage::func_02012dd0(2)->func_v11();
+    Unk020031ac *src = CActorManage::func_02012dd0(2)->func_v11();
     Unk020031ac p;
     p.mUnk_00 = src->mUnk_00;
     p.mUnk_04 = src->mUnk_04 - mUnk_27c;
@@ -158,14 +155,14 @@ s32 UnkStruct_02107494::func_ov003_02107998() {
         p.mUnk_04 = 0x40000;
         r = 0;
     }
-    mUnk_04.CActorManage::func_02012dd0(2)->func_v9(*(volatile s32 *) &p.mUnk_00, p.mUnk_04);
+    CActorManage::func_02012dd0(2)->func_v9(*(volatile s32 *) &p.mUnk_00, p.mUnk_04);
     return r;
 }
 
 void CSkyCaptureBeforeState::func_v5() {
     data_020aa770.func_020091b0(0x1000000);
     CActorManage::func_02012868();
-    func_ov003_02115c50((s32) &mUnk_2c);
+    mUnk_2c.func_ov003_02115c50();
 }
 
 void CSkyCaptureBeforeState::func_v3() {
@@ -174,7 +171,7 @@ void CSkyCaptureBeforeState::func_v3() {
 }
 
 void CSkyCaptureBeforeState::func_v4() {
-    func_ov003_02115d3c((Unkov003_02115d3c_2 *) &mUnk_2c);
+    mUnk_2c.func_ov003_02115d3c();
 }
 
 CSkyCaptureBeforeState::~CSkyCaptureBeforeState() {}

@@ -147,7 +147,7 @@ s32 CStaffrollScene::func_ov003_02118a6c(CStaffrollContext *a1, s32 a2) {
     }
     v3 = mUnk_10;
     if (v3) {
-        v3->Proc((Unkov003_021062b0X *) a1, 1);
+        v3->Proc((class CSkyContext *) a1, 1);
     }
     a1->func_v1(1);
     v4 = mUnk_10;

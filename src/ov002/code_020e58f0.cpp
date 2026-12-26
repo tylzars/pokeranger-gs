@@ -171,7 +171,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_14->func_v6();
             data_020aa2d4->func_02002960(1, "FieldPokePortState.cpp", 0x112, __FUNCTION__);
             a1->mUnk_1f64 = 0xcb2cf;
-            func_ov002_020d3800((struct Unk0200d1d4_26 *) &a1->mUnk_b0, Unk020031acB(0x19a000, 0x82000), 0x14);
+            a1->mUnk_b0.func_ov002_020d3800(Unk020031acB(0x19a000, 0x82000), 0x14);
             a1->func_v11(-1)->mUnk_b0.func_020139a0(&Unk020031acB(0x140000, 0xaa000), 0x14);
             mUnk_08 = 11;
             return;
@@ -373,7 +373,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             ((s32(*)(...)) func_02012ae0)(&data_ov002_02126138);
             func_0200e978((struct Unk0200e724Z *) &a1->mUnk_1ea4);
             mUnk_6c->func_02010968(0x4000);
-            func_ov002_020d3800((struct Unk0200d1d4_26 *) &a1->mUnk_b0, Unk020031acB(0x118000, 0xaa000), 0x14);
+            a1->mUnk_b0.func_ov002_020d3800(Unk020031acB(0x118000, 0xaa000), 0x14);
             a1->func_v11(-1)->mUnk_b0.func_020139a0(&Unk020031acB(0x118000, 0xaa000), 0x14);
             if (a1->func_v11(-1)->mUnk_828) {
                 for (s32 i = 0; i < mUnk_0c - mUnk_10; i++) {

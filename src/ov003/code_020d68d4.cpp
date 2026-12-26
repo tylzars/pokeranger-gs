@@ -60,14 +60,13 @@ void func_ov003_020d6958(CCaptureUpperNormalScreen *p) {
     s32 v5;
     s32 v6;
     s32 v7;
-    u8 sp0[8];
+    Unk02012f04_2 sp0;
 
     for (v1 = 0; v1 < 4; v1++) {
         a0->mUnk_24d0[v1] = 0;
     }
-    func_02012f04((Unk02012f04_2 *) sp0, (CActorManage *) a0->mUnk_2534);
-    for (v3 = (void *) func_02012f54((Unk02012f04_2 *) sp0); v3 != 0;
-         v3 = (void *) func_02012f54((Unk02012f04_2 *) sp0)) {
+    func_02012f04(&sp0, (CActorManage *) a0->mUnk_2534);
+    for (v3 = (void *) func_02012f54(&sp0); v3 != 0; v3 = (void *) func_02012f54(&sp0)) {
         u16 v4 = ((Unkov003_020d6958V *) v3)->mUnk_1e6;
         v5 = 0;
         for (v6 = 0; v6 < 4; v6++) {
@@ -317,14 +316,14 @@ void CCaptureUpperNormalScreen::func_ov003_020d6fdc() {
     s32 v4;
     s32 v3;
     s32 v2;
-    u8 b0[8];
+    Unk02012f04_2 b0;
 
     for (s32 i = 0; i < 4; i++) {
         mUnk_24d0[i] = 0;
     }
-    func_02012f04((Unk02012f04_2 *) b0, (CActorManage *) mUnk_2534);
-    for (v1 = (Unkov003_020d6fdcU *) (void *) func_02012f54((Unk02012f04_2 *) b0); v1 != 0;
-         v1 = (Unkov003_020d6fdcU *) (void *) func_02012f54((Unk02012f04_2 *) b0)) {
+    func_02012f04(&b0, (CActorManage *) mUnk_2534);
+    for (v1 = (Unkov003_020d6fdcU *) (void *) func_02012f54(&b0); v1 != 0;
+         v1 = (Unkov003_020d6fdcU *) (void *) func_02012f54(&b0)) {
         v2 = v1->mUnk_1e6;
         for (s32 i = 0; i < 4; i++) {
             if (v2 == mUnk_24c0[i]) {

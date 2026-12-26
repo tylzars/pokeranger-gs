@@ -11,6 +11,8 @@ struct Unkov003_0211806cB;
 
 class CSkyGamePlayerControl {
 public:
+    CSkyGamePlayerControl() : mUnk_04(0) {}
+    void func_ov003_02118014(class CSkyPlayer *a1, struct Unkov003_02122cd8 *a2);
     void func_ov003_021180d4(struct Unkov003_0211806cB *a1, s32 a2);
     void func_ov003_021181a0(struct Unkov003_0211806cB *a1, s32 a2);
     s32 func_ov003_02118410();

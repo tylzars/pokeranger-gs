@@ -150,14 +150,14 @@ void CFieldNpc::func_v2(s32 a1) {
     if (v2->mUnk_1f14 != 1) {
         return;
     }
-    Unk020031ac p = v2->mUnk_120;
+    Unk020031ac p = v2->mUnk_b0.mUnk_70;
     if (func_02003228(p.mUnk_00 - func_v11()->mUnk_00) >= 0xc0000) {
         return;
     }
     if (func_02003228(p.mUnk_04 - func_v11()->mUnk_04) >= 0xa0000) {
         return;
     }
-    func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0, (struct Unkov002_020ec880Z *) &mUnk_808, 1);
+    data_ov002_021298b0.func_ov002_020ec880(&mUnk_808, 1);
 }
 
 void func_ov002_02106158(Unk020108b8 *a0, s32 a1, s32 a2, s16 a3, s16 a4) {

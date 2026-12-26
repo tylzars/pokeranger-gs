@@ -120,9 +120,6 @@ CCommuPlayer::CCommuPlayer() {
 }
 
 void CCommuPlayer::func_v2(s32 a1) {
-    struct V2 {
-        s32 x, y;
-    };
     Unk020031ac *v1;
 
     CFieldPlayer::func_ov002_02100188(a1);
@@ -130,8 +127,8 @@ void CCommuPlayer::func_v2(s32 a1) {
         return;
     }
     v1 = func_v11();
-    ((UnkVirtuals *) &mUnk_1248)->func_v9(*(V2 *) &v1->mUnk_00);
-    ((UnkVirtuals *) &mUnk_1248)->func_v5(a1);
+    ((CCommuTextPrimitive *) &mUnk_1248)->func_v9(*(Unkov002_02113180Y *) &v1->mUnk_00);
+    ((CCommuTextPrimitive *) &mUnk_1248)->func_v5(a1);
 }
 
 void CCommuPlayer::func_v3() {
@@ -237,7 +234,7 @@ void func_ov002_0210b994(struct Unkov002_0210b994Z *a0, s32 a1) {
 }
 
 void func_ov002_0210b9d0(CCommuPlayer *a0) {
-    ((UnkVirtuals *) &a0->mUnk_1248)->func_v7(3, 0);
+    ((CCommuTextPrimitive *) &a0->mUnk_1248)->func_v7(3, 0);
 }
 
 void func_ov002_0210b9f4(struct Unkov002_0210b9f4Z *a0) {
@@ -268,7 +265,7 @@ void func_ov002_0210ba14(CCommuPlayer *a0, s32 a1) {
             v1 = 8;
             break;
     }
-    ((UnkVirtuals *) &a0->mUnk_1248)->func_v7(v1, 0);
+    ((CCommuTextPrimitive *) &a0->mUnk_1248)->func_v7(v1, 0);
 }
 
 void CCommuPlayer::func_v35() {

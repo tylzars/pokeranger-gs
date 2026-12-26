@@ -11,7 +11,7 @@ struct Unk02011884;
 struct Unk02011668;
 struct Unk02011480;
 struct Unk0200bb78;
-struct UnkStruct_020ea134;
+class CFieldCompanionState;
 struct Unk0200beb4;
 struct Unk02010b3cC;
 struct Unk02010b3cD;

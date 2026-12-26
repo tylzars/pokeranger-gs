@@ -1,4 +1,5 @@
 #include "ov002/code_020df450.h"
+#include "ov002/code_020ed988.h"
 #include "main/code_020023ac.h"
 #include "main/code_02023f64.h"
 #include "main/code_02022000.h"
@@ -81,8 +82,8 @@ void func_ov002_020df450(s32 a0, s32 a1, s32 a2) {
                     off.mUnk_00 = 0;
                     off.mUnk_04 = 0;
                     if (r->mUnk_01 != 0 && sub->mUnk_f0[a1].mUnk_0c == 0) {
-                        s8 dx = ((CFieldToCaptureState *) a0)->func_ov002_020df634(r->mUnk_01);
-                        s8 dy = ((CFieldToCaptureState *) a0)->func_ov002_020df634(r->mUnk_01);
+                        s8 dx = ((CFieldTargetClearState *) a0)->func_ov002_020df634(r->mUnk_01);
+                        s8 dy = ((CFieldTargetClearState *) a0)->func_ov002_020df634(r->mUnk_01);
                         if (r->mUnk_00 == 3) {
                             dx = 0;
                         } else if (r->mUnk_00 == 2) {
@@ -111,7 +112,7 @@ void func_ov002_020df450(s32 a0, s32 a1, s32 a2) {
     sub->mUnk_f0[a1].mUnk_08 = 0x3c;
 }
 
-s32 CFieldToCaptureState::func_ov002_020df634(s32 a1) {
+s32 CFieldTargetClearState::func_ov002_020df634(s32 a1) {
     return (s8) (MATH_Rand16_i(&data_020c20bc, a1) - a1 / 2);
 }
 

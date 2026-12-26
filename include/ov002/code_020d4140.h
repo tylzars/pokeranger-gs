@@ -7,6 +7,8 @@
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 #include "main/code_020096fc.h"
+#include "ov002/code_020ffa8c.h"
+#include "ov002/code_02105590.h"
 
 void *operator new(unsigned long a);
 
@@ -14,8 +16,8 @@ struct UnkStruct_0200c14c;
 
 extern struct UnkStruct_020dad98 data_ov002_021260f0;
 extern struct UnkStruct_020ed510B data_ov002_021298fc;
-extern struct CFieldActorManage data_ov002_0212992c;
-extern struct CFieldActorManage data_ov002_02129960;
+extern CFieldWildPokemonManage data_ov002_0212992c;
+extern CFieldNpcManage data_ov002_02129960;
 extern struct CFieldUpper data_ov002_02129980;
 
 void func_02052d50();

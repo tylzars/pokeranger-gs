@@ -8,7 +8,6 @@
 #include "main/code_02013b3c.h"
 
 struct Unkov002_020dad98;
-struct Unkov002_020da430V;
 struct Unkov002_021260e0_21;
 struct UnkStruct_020dad98;
 struct Unk01ff8050B;
@@ -125,7 +124,7 @@ public:
     virtual void func_v4(CFieldContext *a1);
     virtual void func_v5(CFieldContext *a1, s32 a2);
 
-    /* 4 */ class UnkStruct_0210132c *mUnk_04;
+    /* 4 */ class CFieldPlayerControl *mUnk_04;
 };
 
 class CFieldNormalState : public CFieldNormalStateBase {

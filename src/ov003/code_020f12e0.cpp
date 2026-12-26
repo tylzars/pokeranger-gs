@@ -1,3 +1,4 @@
+#include "ov003/code_020f3408.h"
 #include "ov003/code_020f12e0.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
@@ -276,7 +277,7 @@ void CCapturePokemon::func_ov003_020f1a0c() {
     struct Unkov003_020d1d38W *v1;
     s32 v2;
     s32 v3;
-    struct Unk02012f04B *v4;
+    CCapturePokemonManage *v4;
     s32 v5;
     s32 v6;
     Unk020b974c *v7;
@@ -389,7 +390,7 @@ void func_ov003_020f1d14(Unkov003_020f0fa4Z *a0) {
     }
 }
 
-s32 func_ov003_020f1d94(Unkov003_020f0fa4 *a0, s32 a1, s32 a2, s32 a3) {
+s32 CCapturePokemon::func_ov003_020f1d94(s32 a1, s32 a2, s32 a3) {
     CCaptureContext *v1;
     u32 v3;
     s32 v4;
@@ -399,24 +400,24 @@ s32 func_ov003_020f1d94(Unkov003_020f0fa4 *a0, s32 a1, s32 a2, s32 a3) {
         return 0;
     }
     if ((Unkov003_0211e230 *) func_ov003_020d40cc(v1)) {
-        if ((a0->mUnk_4c.mUnk_1fc->mUnk_00 & 4) == 0) {
+        if (((s32) mUnk_248->mUnk_00 & 4) == 0) {
             return 0;
         }
-    } else if ((a0->mUnk_4c.mUnk_1fc->mUnk_00 & 4) == 0) {
+    } else if (((s32) mUnk_248->mUnk_00 & 4) == 0) {
         return 0;
     }
-    v3 = a0->mUnk_4c.mUnk_1c4;
+    v3 = mUnk_210;
     if (v3 >= 8) {
         return 0;
     }
-    v4 = a0->mUnk_4c.mUnk_1a0[v3];
+    v4 = mUnk_1ec[v3];
     if (v4 == 0) {
         return 0;
     }
     if (a1 >= v4 && a2 < v4) {
         if (a3 != 0) {
-            a0->mUnk_4c.mUnk_1c4 = v3 + 1;
-            ((CCapturePokemon *) a0)->func_ov003_020f12e0(1, 0);
+            mUnk_210 = v3 + 1;
+            func_ov003_020f12e0(1, 0);
         }
         return 1;
     }

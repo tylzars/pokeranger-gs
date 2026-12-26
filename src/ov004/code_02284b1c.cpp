@@ -1,6 +1,6 @@
 #include "ov004/code_02284b1c.h"
 #include "ov004/blend_brightness_fade.h"
-#include "ov004/code_0227dbd4.h"
+#include "ov004/code_0227db34.h"
 #include "ov004/code_02281b5c.h"
 #include "ov004/code_02284b58.h"
 #include "types.h"

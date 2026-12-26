@@ -1,3 +1,4 @@
+#include "ov003/code_020f3408.h"
 #include "ov003/code_020de234.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003060.h"
@@ -94,7 +95,7 @@ void CCapturePlayer::func_ov003_020de234() {
     if ((*(Unkov003_020de234Y *) &data_020b797c).mUnk_10 == 0xb5) {
         return;
     }
-    if (func_ov003_020f3bb0(data_ov003_0211e22c) != 0) {
+    if (data_ov003_0211e22c->func_ov003_020f3bb0() != 0) {
         if (data_020bd31c->func_0205a7c0(1) == 0) {
             return;
         }
@@ -469,7 +470,7 @@ void func_ov003_020de920(Unkov003_020de158 *a0, s32 a1) {
     }
     if (a0->mUnk_23c == 2 && (v1 = a0->mUnk_44c0->mUnk_20) != 0) {
         func_02052954((Unk02052954B *) &a0->mUnk_170, (Unk02052954_2 *) sp0);
-        func_ov003_020e9164((Unkov003_020e88ec *) v1, a0->mUnk_158, (Unkov003_020de9c0 *) sp0);
+        ((Unkov003_020e461c *) v1)->func_ov003_020e9164(a0->mUnk_158, (Unkov003_020de9c0 *) sp0);
     }
     if (!a0->mUnk_160) {
         return;
@@ -478,7 +479,7 @@ void func_ov003_020de920(Unkov003_020de158 *a0, s32 a1) {
     if (v2 == 0) {
         return;
     }
-    func_ov003_020e8a54((Unkov003_020e884c *) v2, a0->mUnk_158);
+    ((Unkov003_020e461c *) v2)->func_ov003_020e8a54(a0->mUnk_158);
 }
 
 s32 CCapturePlayer::func_ov003_020de9c0(s32 a1, s32 a2, s32 a3) {
@@ -543,7 +544,7 @@ s32 CCapturePlayer::func_ov003_020de9c0(s32 a1, s32 a2, s32 a3) {
                 b8.mUnk_00 = a0->mUnk_134 << 0xc;
                 b8.mUnk_04 = v4;
                 if (a0->mUnk_159 == 1 && a0->mUnk_23c == 2) {
-                    v2 = func_ov003_020e8f80(a0->mUnk_44c0->mUnk_20, a0->mUnk_158, &b8);
+                    v2 = a0->mUnk_44c0->mUnk_20->func_ov003_020e8f80(a0->mUnk_158, &b8);
                     if (v2 != 0xff) {
                         func_ov003_020e23f4((CCapturePlayer *) a0, v2);
                         return 1;

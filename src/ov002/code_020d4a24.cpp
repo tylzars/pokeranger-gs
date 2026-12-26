@@ -56,7 +56,7 @@ void func_ov002_020d4ae8(CFieldContext *self, struct Unk020d4140B *info) {
     func_0200e4f0((struct Unk0200e724Z *) &self->mUnk_1ea4, info->mUnk_00[3]);
     func_0200e4f0((struct Unk0200e724Z *) &self->mUnk_1e6c, info->mUnk_00[4]);
     func_0200e4f0((struct Unk0200e724Z *) &self->mUnk_1edc, info->mUnk_00[11]);
-    func_ov002_020ec7d0((struct Unkov002_020ec7d0 *) &data_ov002_021298b0, info->mUnk_00[6]);
+    data_ov002_021298b0.func_ov002_020ec7d0(info->mUnk_00[6]);
     func_ov002_020ecc58((struct Unkov002_020ecc58 *) data_ov002_021298dc, info->mUnk_00[7]);
     v1 = self->mUnk_1f38;
     v1->func_v3(info->mUnk_00[8]);
@@ -96,8 +96,8 @@ struct UnkStruct_020eb058 *func_ov002_020d4ccc(void) {
     return (struct UnkStruct_020eb058 *) &data_ov002_0212981c;
 }
 
-struct UnkStruct_020eb454 *func_ov002_020d4cd8(void) {
-    return (struct UnkStruct_020eb454 *) &data_ov002_02129858;
+CFieldPartyNpcManage *func_ov002_020d4cd8(void) {
+    return &data_ov002_02129858;
 }
 
 void CFieldContext::func_v3() {

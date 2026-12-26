@@ -26,5 +26,3 @@ struct Unkov003_020f26f4C {
     /* 3f */ u8 pad_3f[0xf];
     /* 4e */ u8 mUnk_4e;
 };
-
-s32 func_ov003_020f3c0c(struct Unk02012f04B *a0);

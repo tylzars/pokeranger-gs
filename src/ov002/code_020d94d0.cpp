@@ -1,12 +1,13 @@
+#include "ov002/code_020d8404_ov002.h"
 #include "ov002/code_020d94d0.h"
 #include "ov002/code_020f6224.h"
 #include "ov002/code_020f99b4.h"
 #include "main/code_0201071c.h"
 #include "main/code_0205ea50.h"
 
-static inline void func_ov002_020d94d0_inline(UnkStruct_020ea134 *a, s32 b, s32 c) {
-    a->mUnk_138.mUnk_00 = b << 12;
-    a->mUnk_138.mUnk_04 = c << 12;
+static inline void func_ov002_020d94d0_inline(CFieldPartnerPokemonState *a, s32 b, s32 c) {
+    a->mUnk_138 = b << 12;
+    a->mUnk_13c = c << 12;
 }
 
 s32 CFieldContext::func_ov002_020d94d0() {
@@ -74,12 +75,12 @@ s32 CFieldContext::func_ov002_020d94d0() {
                 }
                 s32 d = a->mUnk_4c / 2 + 1;
                 s32 e = a->mUnk_4d / 2 + 1;
-                UnkStruct_020ea134 *f = mUnk_12c->mUnk_804;
+                CFieldPartnerPokemonState *f = (CFieldPartnerPokemonState *) mUnk_12c->mUnk_804;
                 func_ov002_020d94d0_inline(f, a->mUnk_4c / 2 + 1, a->mUnk_4d / 2 + 1);
                 s32 g = (a->mUnk_4c / 2 + 10) << 12;
                 s32 h = (a->mUnk_4d / 2 + 5) << 12;
-                f->mUnk_08.mUnk_00 = -g;
-                f->mUnk_08.mUnk_04 = -h;
+                f->mUnk_08 = -g;
+                f->mUnk_0c = -h;
                 f->mUnk_140 = a->mUnk_19 / 2 << 12;
                 mUnk_21c8 = 3;
             }
@@ -178,8 +179,8 @@ s32 CFieldContext::func_ov002_020d94d0() {
             for (u32 a = 0; a < ((struct UnkStruct_020eb058 *) &data_ov002_0212981c)->mUnk_0c; a++) {
                 ((struct UnkStruct_020eb058 *) &data_ov002_0212981c)->func_02012dd0(a)->func_v6();
             }
-            for (u32 a = 0; a < ((struct UnkStruct_020eb454 *) &data_ov002_02129858)->mUnk_0c; a++) {
-                ((struct UnkStruct_020eb454 *) &data_ov002_02129858)->func_02012dd0(a)->func_v6();
+            for (u32 a = 0; a < data_ov002_02129858.mUnk_0c; a++) {
+                data_ov002_02129858.func_02012dd0(a)->func_v6();
             }
             mUnk_21c8 = 0;
             break;

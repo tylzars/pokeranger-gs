@@ -17,9 +17,6 @@ struct Unkov002_020d8870X;
 struct Unkov002_020d8a9cY;
 struct Unkov002_020d8a9cZ;
 struct Unkov002_020db5b4Y;
-struct Unkov002_020ddf20B;
-struct Unkov002_020de3d4B;
-struct Unkov002_020df420B;
 struct Unkov002_020dfaa8Y;
 struct Unkov002_020ee804;
 
@@ -62,33 +59,20 @@ public:
     /* 28 */ s32 mUnk_28;
 };
 
+class CFieldPartyNpc;
+
 class CFieldPartyNpcManage : public CActorManage {
 public:
     CFieldPartyNpcManage() {}
     virtual ~CFieldPartyNpcManage() {}
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
-};
-
-struct Unkov002_020ddf20B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ u8 pad_08[0x20];
-};
-
-struct Unkov002_020df420B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ u8 pad_0c[0x8];
-};
-
-struct Unkov002_02126750 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+    void func_ov002_020eb454(struct Unk020031ac *a1);
+    s32 func_ov002_020eb56c(struct Unk020031ac *a1);
+    void func_ov002_020eb798(CFieldPartyNpc *a1);
+    s32 func_ov002_020eb80c(s32 a1);
+    s32 func_ov002_020eb8e0();
+    s32 func_ov002_020eb958();
 };
 
 class CFieldToCaptureState : public CFieldState {
@@ -97,55 +81,8 @@ public:
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(CFieldContext *a1);
-    void func_ov002_020dd648(s32 a1);
-    void func_ov002_020ddb74();
-    void func_ov002_020de374(s32 a1, s32 a2);
-    s32 func_ov002_020de3d4();
-    s32 func_ov002_020df634(s32 a1);
-    void func_ov002_020e2fbc(u8 *a1);
-    s32 func_ov002_020dd998();
-    s32 func_ov002_020de3a8();
-    void func_ov002_020ddb80(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_ov002_020ddbd0(s32 a1, s32 a2);
-    void func_ov002_020ddf20(s32 a1, s32 a2, s32 a3);
-    void func_ov002_020de38c(s32 a1, s32 a2);
-    void func_ov002_020e2fb0();
-    void func_ov002_020de3e8();
-    s32 func_ov002_020de4b8();
-    void func_ov002_020deab0(s32 a1, s32 a2);
-    s32 func_ov002_020deb68();
 
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ void *mUnk_08;
-    /* 00c */ u8 pad_0c[0x48];
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ u8 pad_58[0x8];
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ u8 pad_64[0x8];
-    /* 06c */ s32 mUnk_6c;
-    /* 070 */ u8 pad_70[0x4];
-    /* 074 */ s32 mUnk_74;
-    /* 078 */ struct Unk01ff8050B **mUnk_78;
-    /* 07c */ u8 pad_7c[0x50];
-    /* 0cc */ s32 mUnk_cc;
-    /* 0d0 */ u8 pad_d0[0x1fc];
-    /* 2cc */ s32 mUnk_2cc;
-    /* 2d0 */ u8 pad_2d0[0xb8];
-    /* 388 */ s32 mUnk_388;
-    /* 38c */ u8 pad_38c[0x2];
-    /* 38e */ u16 mUnk_38e[1];
-    /* 390 */ u8 pad_390[0x10];
-    /* 3a0 */ s32 mUnk_3a0;
-    /* 3a4 */ u8 pad_3a4[0x1c];
-    /* 3c0 */ struct Unkov002_020ddf20B mUnk_3c0[1];
-    /* 3e8 */ u8 pad_3e8[0xc8];
-    /* 4b0 */ struct Unkov002_020df420B mUnk_4b0[4];
-    /* 500 */ u8 mUnk_500;
-    /* 501 */ u8 pad_501[0x63];
-    /* 564 */ struct Unkov002_02126750 mUnk_564;
-    /* 56c */ u8 pad_56c[0x23c];
-    /* 7a8 */ struct Unkov002_020ee804 *mUnk_7a8;
-    /* 7ac */ struct Unkov002_020de3d4B *mUnk_7ac;
+    /* 4 */ s32 mUnk_04;
 };
 
 struct Unkov002_020d85bcZ {
@@ -174,11 +111,11 @@ struct Unkov002_020d8a9cZ {
 };
 
 extern class CFieldNormalState data_ov002_02126158;
-extern CFieldToCaptureState data_ov002_021261ec;
+extern class CFieldTargetClearState data_ov002_021261ec;
 extern struct Unkov002_020dfeec data_ov002_02128afc;
 extern u8 data_ov002_02128b18[];
 extern u8 data_ov002_02128b94[];
-extern CFieldToCaptureState data_ov002_02128c10;
+extern class CFieldAuthoringEventState data_ov002_02128c10;
 extern u8 data_ov002_02128fc0[];
 extern u8 data_ov002_02129018[];
 extern u8 data_ov002_0212901c[];

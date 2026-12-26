@@ -16,7 +16,7 @@ struct Unk02013730;
 struct Unk020a1e78;
 struct Unkov003_02109db8A;
 struct Unkov003_02109db8B;
-struct Unkov003_0210a16c;
+class CSkyEnemyObject;
 struct Unkov003_0210a90c;
 struct Unkov003_0210bee0A;
 struct Unkov003_0210bee0B;
@@ -233,15 +233,15 @@ struct Unkov003_021118c8Z {
 
 void func_ov003_021113a4(CSkyActor *a0);
 void func_ov003_02111408(CSkyEnemyObject *a0, struct Vec3 *a1, s32 a2);
-void func_ov003_02111480(struct Unkov003_0210a16c *a0, struct Vec3 *a1, s32 a2, s32 a3);
+void func_ov003_02111480(CSkyEnemyObject *a0, struct Vec3 *a1, s32 a2, s32 a3);
 void func_ov003_02111550(struct Unkov003_02111550 *a0, struct Vec3 *a1, s32 a2);
 void func_ov003_0211159c(struct Unkov003_0211159cZ *a0, s32 a1, s32 a2);
 void func_ov003_021119ec(struct Unkov003_0210a90c *a0, void *a1);
 void func_ov003_02111a40(struct Unkov003_0210a90c *a0);
 void func_ov003_02111a94(CSkyEnemyObject *a0, s32 a1, s32 a2);
 void func_ov003_02111ac8(CSkyEnemyObject *a0);
-void func_ov003_02111b78(struct Unkov003_0210a16c *a0, s32 a1, s32 a2);
-void func_ov003_02111bb8(struct Unkov003_0210a16c *a0);
+void func_ov003_02111b78(CSkyEnemyObject *a0, s32 a1, s32 a2);
+void func_ov003_02111bb8(CSkyEnemyObject *a0);
 void func_ov003_0211175c(CSkyEnemyObject *a0);
 
 struct Unkov003_02100a38;

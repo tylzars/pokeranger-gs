@@ -26,12 +26,6 @@ struct Unkov002_020ffa38X;
 struct Unkov002_0210c080Z;
 struct Unkov002_0210c0a4Z;
 struct Unkov002_0210c0c0Z;
-struct Unkov002_0210c0dcZ;
-struct Unkov002_0210c150Z;
-struct Unkov002_0210c1c4Z;
-struct Unkov002_0210c1e8Z;
-struct Unkov002_0210c204Z;
-struct Unkov002_0210c220Z;
 struct Unkov002_0210dc74Z;
 struct Unkov002_0210e664Z;
 struct Unkov002_02114490Z;
@@ -99,7 +93,7 @@ public:
     virtual void func_v10();
     virtual CFieldPlayer *func_v11(s32 a1);
     virtual s32 func_v12(s32 a1);
-    virtual struct UnkStruct_020ea39c *func_v13(s32 a1);
+    virtual UnkStruct_020ea1a0 *func_v13(s32 a1);
     virtual void *func_v14(s32 a1);
     virtual void func_v17();
     virtual s32 func_v18();
@@ -128,7 +122,7 @@ public:
     virtual void func_v42(struct Unkov002_02114490Z **a1, s32 a2);
     s32 func_ov002_0210ea5c(s32 a1, struct Unkov002_0210ea5cZ *a2, s32 a3);
 
-    /* 237c */ struct CFieldActorManage *mUnk_237c;
+    /* 237c */ CActorManage *mUnk_237c;
     /* 2380 */ u8 mUnk_2380;
     /* 2381 */ u8 pad_2381[0x3];
     /* 2384 */ s32 mUnk_2384;
@@ -150,13 +144,13 @@ public:
     /* 56a0 */ CScriptData mUnk_56a0;
 };
 
-class UnkStruct_0210c978;
+class CFieldWildPokemon;
 
 class CCommuPokemonManage : public CFieldWildPokemonManage {
 public:
     void func_ov002_0210c334(s32 a1, UnkStruct_020422a4 *a2);
     void func_ov002_0210c444(s32 a1, UnkStruct_020422a4 *a2);
-    void func_ov002_0210c978(s32 a1, UnkStruct_0210c978 *a2, s32 a3);
+    void func_ov002_0210c978(s32 a1, CFieldWildPokemon *a2, s32 a3);
     virtual ~CCommuPokemonManage();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
@@ -196,49 +190,7 @@ struct Unkov002_0210c0c0Z {
     /* 1024 */ u8 mUnk_1024;
 };
 
-struct Unkov002_0210c0dcZ {
-    /* 0000 */ s32 pad_00[753];
-    /* 0bc4 */ u8 mUnk_bc4;
-    /* 0bc5 */ u8 pad_bc5[0x45f];
-    /* 1024 */ u8 mUnk_1024;
-};
-
-struct Unkov002_0210c150Z {
-    /* 0000 */ s32 pad_00[753];
-    /* 0bc4 */ u8 mUnk_bc4;
-    /* 0bc5 */ u8 pad_bc5[0x45f];
-    /* 1024 */ u8 mUnk_1024;
-};
-
-struct Unkov002_0210c1c4Z {
-    /* 0000 */ s32 pad_00[753];
-    /* 0bc4 */ u8 mUnk_bc4;
-    /* 0bc5 */ u8 pad_bc5[0x45f];
-    /* 1024 */ u8 mUnk_1024;
-};
-
-struct Unkov002_0210c1e8Z {
-    /* 0000 */ s32 pad_00[1033];
-    /* 1024 */ u8 mUnk_1024;
-};
-
-struct Unkov002_0210c204Z {
-    /* 0000 */ s32 pad_00[1033];
-    /* 1024 */ u8 mUnk_1024;
-};
-
-struct Unkov002_0210c220Z {
-    /* 0000 */ s32 pad_00[1033];
-    /* 1024 */ u8 mUnk_1024;
-};
-
-extern CCommuPokemonManage data_ov002_0212c838;
-void func_ov002_0210c0dc(struct Unkov002_0210c0dcZ *a0, s32 a1);
-void func_ov002_0210c150(struct Unkov002_0210c150Z *a0, s32 a1);
-void func_ov002_0210c1c4(struct Unkov002_0210c1c4Z *a0, s32 a1);
-void func_ov002_0210c1e8(struct Unkov002_0210c1e8Z *a0, struct Unkov002_020ffa38X *a1);
-void func_ov002_0210c204(struct Unkov002_0210c204Z *a0, s32 a1);
-void func_ov002_0210c220(struct Unkov002_0210c220Z *a0, s32 a1);
+extern CCommuPlayerManage data_ov002_0212c838;
 void func_ov002_0210c23c(void *a0);
 void func_ov002_0210c334(CCommuPokemonManage *a0, s32 a1, s32 a2);
 void func_ov002_0210c444(CCommuPokemonManage *a0, s32 a1, s32 a2);

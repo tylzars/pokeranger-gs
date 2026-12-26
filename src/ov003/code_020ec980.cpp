@@ -1,3 +1,4 @@
+#include "ov003/code_020f3408.h"
 #include "registers.h"
 #include "ov003/code_020ec980.h"
 #include "code_02094ec4.h"
@@ -31,13 +32,12 @@ struct Unkov003_020ec980B **func_ov003_020ec980(s32 a0, Unkov003_020ead48 *a1) {
     struct Unkov003_020ec980B **v3;
     struct Unkov003_020ec980B **v1;
     s32 v2;
-    u8 sp8[8];
+    Unk02012f04_2 sp8;
 
-    func_02012f04((Unk02012f04_2 *) sp8, (CActorManage *) (*(Unkov003_0211e22c_14 **) &data_ov003_0211e22c));
+    func_02012f04(&sp8, (CActorManage *) (*(Unkov003_0211e22c_14 **) &data_ov003_0211e22c));
     v1 = 0;
     v2 = 0x400000;
-    for (v3 = (Unkov003_020ec980B **) func_02012f54((Unk02012f04_2 *) sp8); v3;
-         v3 = (Unkov003_020ec980B **) func_02012f54((Unk02012f04_2 *) sp8)) {
+    for (v3 = (Unkov003_020ec980B **) func_02012f54(&sp8); v3; v3 = (Unkov003_020ec980B **) func_02012f54(&sp8)) {
         Unk020031ac p = *((CActor *) v3)->func_v11();
         if (InArea980(p)) {
             s32 dy = p.mUnk_04 - a1->mUnk_04;
@@ -60,7 +60,7 @@ struct Unkov003_020ec980B **func_ov003_020ec980(s32 a0, Unkov003_020ead48 *a1) {
 u8 data_ov003_0211e694;
 
 s32 func_ov003_020eca68(Unkov003_020ead48 *a0) {
-    struct Unkov003_0211df3c *a = data_ov003_0211e234;
+    class CCaptureCommandManage *a = data_ov003_0211e234;
 
     if (a0->mUnk_ed9 == 3 && a0->mUnk_ed0 != NULL) {
         BOOL b = FALSE;
@@ -68,7 +68,7 @@ s32 func_ov003_020eca68(Unkov003_020ead48 *a0) {
         if (a0->mUnk_ed0->mUnk_22 >= 3 && a0->mUnk_ed0->mUnk_22 < 4) {
             b = TRUE;
         }
-        if (b && func_ov003_020d1188((CCaptureCommandManage *) a, a0->mUnk_eb4->mUnk_158) != 0) {
+        if (b && a->func_ov003_020d1188(a0->mUnk_eb4->mUnk_158) != 0) {
             return func_ov003_020eb170((Unkov003_020ea02c *) a0->mUnk_ed0);
         }
     }

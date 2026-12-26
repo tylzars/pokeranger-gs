@@ -4,8 +4,6 @@
 #include "ov002/code_020f6224_types.h"
 #include "types.h"
 
-struct Unk0200d1d4_26;
-
 struct Unk020031ac;
 class CFieldActor;
 struct UnkStruct_020d3894;

@@ -1,4 +1,5 @@
 #include "ov002/code_020dbcd4.h"
+#include "ov002/code_020ed988.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
 #include "main/code_02004398.h"
@@ -92,11 +93,11 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             }
             break;
         case 3:
-            func_ov002_020dce54(this, 2);
+            func_ov002_020dce54(2);
             mUnk_4c = 4;
             break;
         case 4: {
-            s32 v3 = func_ov002_020dce98(this);
+            s32 v3 = func_ov002_020dce98();
             if (v3 > 0) {
                 if (v3 == 1) {
                     func_ov002_020dc604(mUnk_54);
@@ -107,11 +108,11 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             break;
         }
         case 5:
-            func_ov002_020dce54(this, 3);
+            func_ov002_020dce54(3);
             mUnk_4c = 6;
             break;
         case 6: {
-            s32 v4 = func_ov002_020dce98(this);
+            s32 v4 = func_ov002_020dce98();
             if (v4 > 0) {
                 if (v4 == 1) {
                     mUnk_4c = 13;
@@ -137,7 +138,7 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
                 return;
             }
             func_ov002_020dc53c();
-            func_ov002_020dd0b8(this, a1);
+            func_ov002_020dd0b8(a1);
             data_020b6468.mUnk_4e8.mUnk_2ac = 0;
             func_02012ae0((CActorManage *) &data_020b6468.mUnk_4e8.mUnk_298);
             ((CFieldTargetLineHandle *) &mUnk_7b0)->func_ov002_020d3f64();

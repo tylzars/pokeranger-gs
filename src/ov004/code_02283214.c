@@ -2,7 +2,7 @@
 #include "code_020757a8.h"
 #include "code_0207f908.h"
 #include "ov004/blend_brightness_fade.h"
-#include "ov004/menu_pair_loading.h"
+#include "ov004/code_0227db34.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "registers.h"
 #include "ov004/hl_scr.h"

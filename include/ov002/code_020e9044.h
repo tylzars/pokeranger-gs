@@ -10,7 +10,6 @@ struct Unk01ff8050B;
 struct Unk02021700B;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020e914c;
-struct Unkov002_020ecc30Z;
 struct Unkov002_020f7764Z;
 struct Unkov002_020f9d40C;
 struct Unkov002_020f9ff8;
@@ -51,11 +50,6 @@ struct Unkov002_020e914c {
     /* bc0 */ s32 mUnk_bc0;
     /* bc4 */ u8 pad_bc4[0xd];
     /* bd1 */ s8 mUnk_bd1;
-};
-
-struct Unkov002_020ecc30Z {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 mUnk_14;
 };
 
 struct Unkov002_020f9ff8 {

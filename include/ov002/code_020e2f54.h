@@ -5,11 +5,9 @@
 
 struct Unk02026704Y;
 class CFieldAuthoringEventState;
-class CFieldToCaptureState;
 struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
-struct Unkov002_020e2fb0;
 
 class CFieldToSignState : public CFieldState {
 public:
@@ -81,11 +79,6 @@ public:
     virtual void func_v4(CFieldContext *a1);
 
     /* 4 */ u8 pad_04[0x8];
-};
-
-struct Unkov002_020e2fb0 {
-    /* 00 */ u8 pad_00[0xcc];
-    /* cc */ s32 mUnk_cc;
 };
 
 struct Unkov003_02113da0B_2 {

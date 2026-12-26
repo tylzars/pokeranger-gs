@@ -1,3 +1,4 @@
+#include "ov003/code_020d0c58.h"
 #include "types.h"
 #include "main/code_02010000.h"
 #include "fixed_vector_math.h"
@@ -20,10 +21,10 @@ struct Unkov003_020f50d0Z {
     /* 06 */ u8 pad_06[0x6];
 };
 
-struct Unkov003_0211df3c *data_ov003_0211e234;
+class CCaptureCommandManage *data_ov003_0211e234;
 
 void CCapturePokemon::func_ov003_020f50d0(s32 a1) {
-    struct Unkov003_0211df3c *v1;
+    class CCaptureCommandManage *v1;
     s32 v2;
     struct Unkov003_020f50d0Z sp0;
 
@@ -47,7 +48,7 @@ struct Unkov003_020f5114Y {
 
 void func_ov003_020f5114(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3) {
     s32 v2;
-    struct Unkov003_0211df3c *v3;
+    class CCaptureCommandManage *v3;
     struct Unkov003_020f26f4B *v1;
     s32 v4;
     s32 v5;
@@ -93,7 +94,7 @@ void func_ov003_020f5114(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3) {
 #pragma opt_common_subs off
 void CCapturePokemon::func_ov003_020f5278(s32 a1, s32 a2) {
     struct Unkov003_020f26f4B *v1;
-    struct Unkov003_0211df3c *v3;
+    class CCaptureCommandManage *v3;
     s32 v2;
     s32 v5;
     s32 v6;
@@ -131,7 +132,7 @@ void CCapturePokemon::func_ov003_020f5278(s32 a1, s32 a2) {
 #pragma opt_common_subs reset
 
 void func_ov003_020f53b8(CCapturePokemon *a0, s32 a1, s32 a2) {
-    struct Unkov003_0211df3c *v1;
+    class CCaptureCommandManage *v1;
     struct Unkov003_020f26f4B *v2;
     s32 v3;
     s32 v4;
@@ -157,7 +158,7 @@ void func_ov003_020f53b8(CCapturePokemon *a0, s32 a1, s32 a2) {
 }
 
 void CCapturePokemon::func_ov003_020f54c8(s32 a1, s32 a2) {
-    struct Unkov003_0211df3c *v2 = data_ov003_0211e234;
+    class CCaptureCommandManage *v2 = data_ov003_0211e234;
     struct Unkov003_020f26f4B *v3 = mUnk_248;
     s16 v15;
     Unk020031ac sp0;
@@ -194,7 +195,7 @@ void CCapturePokemon::func_ov003_020f54c8(s32 a1, s32 a2) {
 }
 
 void CCapturePokemon::func_ov003_020f5604(s32 a1, s32 a2, s32 a3) {
-    struct Unkov003_0211df3c *v1;
+    class CCaptureCommandManage *v1;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -237,7 +238,7 @@ struct Unkov003_020f56e8Z {
 
 void func_ov003_020f56e8(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
-    struct Unkov003_0211df3c *v2;
+    class CCaptureCommandManage *v2;
     struct Unkov003_020f56e8Z sp0;
 
     v1 = a0->mUnk_08;
@@ -252,7 +253,7 @@ void func_ov003_020f56e8(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
 }
 
 void func_ov003_020f573c(CCapturePokemon *a0, s32 a1, s32 a2) {
-    struct Unkov003_0211df3c *v3;
+    class CCaptureCommandManage *v3;
     struct Unkov003_020f26f4B *v1;
     s32 v2;
     s32 v4;
@@ -301,7 +302,7 @@ void func_ov003_020f573c(CCapturePokemon *a0, s32 a1, s32 a2) {
 #pragma opt_common_subs off
 void func_ov003_020f58a8(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3) {
     struct Unkov003_020f26f4B *v1;
-    struct Unkov003_0211df3c *v3;
+    class CCaptureCommandManage *v3;
     s32 v2;
     s32 v5;
     s32 v6;
@@ -341,7 +342,7 @@ void func_ov003_020f58a8(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3) {
 #pragma opt_common_subs reset
 
 void func_ov003_020f59f0(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3) {
-    struct Unkov003_0211df3c *v1;
+    class CCaptureCommandManage *v1;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -365,7 +366,7 @@ void func_ov003_020f59f0(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 void func_ov003_020f5b08(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3, s16 a4) {
-    struct Unkov003_0211df3c *v1;
+    class CCaptureCommandManage *v1;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -387,7 +388,7 @@ void func_ov003_020f5b08(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3, s16 a4) {
 }
 
 void func_ov003_020f5c08(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3) {
-    struct Unkov003_0211df3c *v2 = data_ov003_0211e234;
+    class CCaptureCommandManage *v2 = data_ov003_0211e234;
     struct Unkov003_020f26f4B *v3 = a0->mUnk_248;
     s16 v15;
     Unk020031ac sp0;
@@ -425,7 +426,7 @@ void func_ov003_020f5c08(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 void CCapturePokemon::func_ov003_020f5d4c(s32 a1, s32 a2, s32 a3, s16 a4) {
-    struct Unkov003_0211df3c *v1;
+    class CCaptureCommandManage *v1;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -458,7 +459,7 @@ void CCapturePokemon::func_ov003_020f5d4c(s32 a1, s32 a2, s32 a3, s16 a4) {
 }
 
 void CCapturePokemon::func_ov003_020f5e38(s32 a1, s32 a2) {
-    struct Unkov003_0211df3c *v3;
+    class CCaptureCommandManage *v3;
     struct Unkov003_020f26f4B *v1;
     s32 v2;
     s32 v4;
@@ -504,7 +505,7 @@ void CCapturePokemon::func_ov003_020f5e38(s32 a1, s32 a2) {
 }
 
 void func_ov003_020f5fa4(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3) {
-    struct Unkov003_0211df3c *v1;
+    class CCaptureCommandManage *v1;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -528,7 +529,7 @@ void func_ov003_020f5fa4(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 void CCapturePokemon::func_ov003_020f60bc(s32 a1, s32 a2, s32 a3) {
-    struct Unkov003_0211df3c *v2 = data_ov003_0211e234;
+    class CCaptureCommandManage *v2 = data_ov003_0211e234;
     struct Unkov003_020f26f4B *v3 = mUnk_248;
     s16 v15;
     Unk020031ac sp0;
@@ -567,7 +568,7 @@ void CCapturePokemon::func_ov003_020f60bc(s32 a1, s32 a2, s32 a3) {
 
 void CCapturePokemon::func_ov003_020f6200(s32 a1, s32 a2) {
     s32 v1;
-    struct Unkov003_0211df3c *v2;
+    class CCaptureCommandManage *v2;
     struct Unkov003_020f5114Y sp0;
 
     if (mUnk_21b == 2) {
@@ -594,7 +595,7 @@ struct Unkov003_020f6270Z {
 
 void func_ov003_020f6270(CCapturePokemon *a0, s32 a1, s32 a2) {
     s32 v1;
-    struct Unkov003_0211df3c *v2;
+    class CCaptureCommandManage *v2;
     struct Unkov003_020f6270Z sp0;
 
     v1 = a0->mUnk_08;
@@ -617,7 +618,7 @@ struct Unkov003_020f62b8Z {
 void CCapturePokemon::func_ov003_020f62b8() {
     struct Unkov003_020f26f4B *v1;
     s32 v2;
-    struct Unkov003_0211df3c *v3;
+    class CCaptureCommandManage *v3;
     struct Unkov003_020f62b8Z sp0;
 
     v1 = mUnk_248;
@@ -648,7 +649,7 @@ static inline u16 dir020f6304(u16 base) {
     return rand020f6304(0x4000) + base;
 }
 void CCapturePokemon::func_ov003_020f6304(s32 a1, s32 a2) {
-    struct Unkov003_0211df3c *v2;
+    class CCaptureCommandManage *v2;
     UnkStruct_020edb9cD *v1;
     s32 v3;
     u16 v4;
@@ -692,7 +693,7 @@ void CCapturePokemon::func_ov003_020f6498(s32 a1, s32 a2) {
     s32 v2;
     s32 v3;
     u32 v4;
-    struct Unkov003_0211df3c *v5;
+    class CCaptureCommandManage *v5;
     struct Unkov003_020f6304Z sp0;
 
     v1 = mUnk_124;
@@ -720,7 +721,7 @@ struct Unkov003_020f6528W {
 
 void CCapturePokemon::func_ov003_020f6528() {
     UnkStruct_020edb9cD *v1;
-    struct Unkov003_0211df3c *v2;
+    class CCaptureCommandManage *v2;
     struct Unkov003_020f6528W sp0;
 
     v1 = &mUnk_250[mUnk_6e8];
@@ -737,7 +738,7 @@ void CCapturePokemon::func_ov003_020f6528() {
 
 void CCapturePokemon::func_ov003_020f6594(s32 a1, s32 a2) {
     UnkStruct_020edb9cD *v1;
-    struct Unkov003_0211df3c *v2;
+    class CCaptureCommandManage *v2;
     struct Unkov003_020f5114Y sp0;
 
     v1 = &mUnk_250[mUnk_6e8];
@@ -756,7 +757,7 @@ void CCapturePokemon::func_ov003_020f6594(s32 a1, s32 a2) {
 
 void func_ov003_020f660c(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
-    struct Unkov003_0211df3c *v2;
+    class CCaptureCommandManage *v2;
     struct Unkov003_020f26f4B *v3;
     s32 v4;
     s32 v5;
@@ -789,7 +790,7 @@ void func_ov003_020f660c(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 void CCapturePokemon::func_ov003_020f6708(s32 a1, s32 a2) {
-    struct Unkov003_0211df3c *v3 = data_ov003_0211e234;
+    class CCaptureCommandManage *v3 = data_ov003_0211e234;
     struct Unkov003_020f26f4B *v1 = mUnk_248;
     s32 v4;
     s32 v5;

@@ -1,8 +1,8 @@
 #pragma once
 
+#include "ov003/code_020edb9c.h"
 #include "types.h"
 
-struct Unkov003_020f0fa4_8;
 struct Unkov003_020f0fa4Z;
 struct Unkov003_020f24c0;
 struct Unkov003_020f2690X;
@@ -50,13 +50,9 @@ struct Unkov003_020f2690Y {
     /* 004 */ u8 pad_04[0x216];
     /* 21a */ u8 mUnk_21a;
     /* 21b */ u8 pad_21b[0x505];
-    /* 720 */ u8 mUnk_720[0x4];
+    /* 720 */ UnkStruct_020edb9cB mUnk_720;
 };
 
-void func_ov003_020f217c(struct Unkov003_020f0fa4_8 *a0, s32 a1, s32 a2);
-s32 func_ov003_020f2200(struct Unkov003_020f0fa4_8 *a0, s32 a1, s32 a2, s32 a3);
-s32 func_ov003_020f235c(struct Unkov003_020f0fa4_8 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_ov003_020f24c0(struct Unkov003_020f24c0 *a0, s32 a1);
-s32 func_ov003_020f24fc(struct Unkov003_020f0fa4_8 *a0);
 u16 func_ov003_020f2674(struct Unkov003_020f0fa4Z *a0, s32 a1);
 s32 func_ov003_020f2690(struct Unkov003_020f2690Y *a0, s32 a1, s32 a2, struct Unkov003_020f2690X *a3);

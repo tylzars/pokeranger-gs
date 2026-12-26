@@ -72,11 +72,11 @@ void CFieldAuthoringEventState::func_ov002_020e2f54(struct Unk02026704Y *a1, s32
     }
 }
 
-void CFieldToCaptureState::func_ov002_020e2fb0() {
+void CFieldAuthoringEventState::func_ov002_020e2fb0() {
     mUnk_cc = 0xc;
 }
 
-void CFieldToCaptureState::func_ov002_020e2fbc(u8 *a1) {
+void CFieldAuthoringEventState::func_ov002_020e2fbc(u8 *a1) {
     mUnk_cc = 3;
     func_ov002_020d8568((struct Unkov002_020d8568Z *) data_ov002_021260e0, a1, 1, 0);
 }
@@ -483,7 +483,7 @@ void CFieldChargeState::func_v4(CFieldContext *param_1) {
 
     if (mUnk_64 && mUnk_0c != 0) {
         s32 v3 = ((struct Unkov002_020ea54cB_4 *) mUnk_64)->mUnk_1c;
-        func_ov002_020ea54c((s32) a1->func_v13(-1), (s32) mUnk_64);
+        a1->func_v13(-1)->func_ov002_020ea54c((CActor *) mUnk_64);
         func_0205ca38((&data_020bd32c), mUnk_64->mUnk_08);
         CActorManage *manage = &data_ov002_0212981c;
         manage->func_v5((struct Unk01ff8050B **) mUnk_64);

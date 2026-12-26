@@ -39,6 +39,7 @@
 #include "ov003/code_02116e04.h"
 #include "ov003/code_020d18d8.h"
 #include "main/code_0205167c.h"
+#include "ov003/code_02103d64.h"
 
 struct Unkov003_02102428Z {
     /* 00 */ s32 pad_00[3];
@@ -401,16 +402,16 @@ s32 func_ov003_02102b7c(Unkov003_02102e28 *a0) {
     s32 v2;
     s32 v3;
     CSkyContext *v4;
-    struct Unkov003_0210bcb4 *v5;
+    struct Unkov003_0210baec *v5;
     struct Unkov003_0210f194 *v6;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
     v3 = a0->mUnk_08;
     v4 = data_ov003_02123148;
-    v5 = (Unkov003_0210bcb4 *) &v4->mUnk_d24;
+    v5 = (Unkov003_0210baec *) &v4->mUnk_d24;
     if (v5 != 0) {
-        func_ov003_02102180(&v5->mUnk_5c, v1, v2, v3);
+        func_ov003_02102180((Unkov003_02102180 *) &v5->mUnk_5c, v1, v2, v3);
     }
     v6 = v4->mUnk_e54;
     if (v6 != 0) {
@@ -640,7 +641,7 @@ s32 func_ov003_02102f64(Unkov003_02102e28 *a0) {
 
 s32 func_ov003_02102f88(Unkov003_02102e28 *a0) {
     s32 v1;
-    struct Unkov003_0210a16c *v2;
+    CSkyEnemyObject *v2;
     struct Vec3 b0;
 
     v1 = a0->mUnk_0c;
@@ -649,7 +650,7 @@ s32 func_ov003_02102f88(Unkov003_02102e28 *a0) {
         b0.x = a0->mUnk_04 << 0xc;
         b0.y = a0->mUnk_08 << 0xc;
         b0.z = v2->mUnk_1dc.z;
-        func_ov003_02111408((CSkyEnemyObject *) v2, (Vec3 *) &b0, v1);
+        func_ov003_02111408(v2, (Vec3 *) &b0, v1);
     }
     return 0;
 }
@@ -662,11 +663,11 @@ struct Unkov003_02102fe0Z {
 
 s32 func_ov003_02102fe0(Unkov003_021026f8 *a0) {
     s32 v1;
-    Unkov003_0210a16c *v2;
+    CSkyEnemyObject *v2;
     struct Unkov003_02102fe0Z sp0;
 
     v1 = a0->mUnk_10;
-    v2 = (Unkov003_0210a16c *) func_ov003_0210227c(a0->mUnk_00);
+    v2 = func_ov003_0210227c(a0->mUnk_00);
     if (v2) {
         if ((v2->mUnk_1e8 & 1) != 0) {
             sp0.mUnk_00 = (a0->mUnk_04 << 0xc) - 0x80000;
@@ -676,7 +677,7 @@ s32 func_ov003_02102fe0(Unkov003_021026f8 *a0) {
             sp0.mUnk_04 = a0->mUnk_08 << 0xc;
         }
         sp0.mUnk_08 = -(a0->mUnk_0c << 0xc);
-        func_ov003_02111408((CSkyEnemyObject *) v2, (Vec3 *) &sp0, v1);
+        func_ov003_02111408(v2, (Vec3 *) &sp0, v1);
     }
     return 0;
 }
@@ -684,7 +685,7 @@ s32 func_ov003_02102fe0(Unkov003_021026f8 *a0) {
 s32 func_ov003_02103068(Unkov003_02102e28 *a0) {
     s32 v1;
     s32 v2;
-    struct Unkov003_0210a16c *v3;
+    CSkyEnemyObject *v3;
     struct Vec3 b0;
 
     v1 = a0->mUnk_0c << 0xc;

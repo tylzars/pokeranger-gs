@@ -251,7 +251,6 @@ public:
     }
     void func_ov003_020d5604();
     void func_02010980(Unk02010980 *a1);
-    void func_ov003_0210b824(s32 a1);
     void func_ov028_020db290();
     void func_ov003_020f85e4(struct Unkov003_0211e4dc *a1);
 

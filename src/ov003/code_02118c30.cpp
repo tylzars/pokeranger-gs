@@ -64,7 +64,7 @@ void CStaffrollContext::func_v5() {
     v3 = a0->mUnk_e5c;
     (*v3)->mUnk_10(v3);
     func_0200e588((Unk0200e724Z *) a0->mUnk_e08);
-    func_ov003_0210bc7c((Unkov003_0210baec *) a0->mUnk_d24);
+    ((Unkov003_0210baec *) a0->mUnk_d24)->func_ov003_0210bc7c();
     func_ov003_02105708((s32) a0->mUnk_1fd0);
     data_020b6468.func_02023108();
     func_ov003_021193dc((s32) a0->mUnk_23d0);
@@ -94,8 +94,8 @@ void CStaffrollContext::func_v2() {
 
 struct Unkov003_02118e48 {
     /* 0000 */ u8 pad_00[0xcfc];
-    /* 0cfc */ struct Unkov003_02101ef8 mUnk_cfc;
-    /* 0d0c */ u8 pad_d0c[0x148];
+    /* 0cfc */ CSkyColorFilter mUnk_cfc;
+    /* 0d24 */ u8 pad_d24[0x130];
     /* 0e54 */ struct Unkov003_02118e48E **mUnk_e54;
     /* 0e58 */ struct Unkov003_02118e48E **mUnk_e58;
     /* 0e5c */ struct Unkov003_02118e48E **mUnk_e5c;
@@ -126,13 +126,13 @@ void CStaffrollContext::func_v7() {
         v3 = a0->mUnk_e5c;
         (*v3)->mUnk_1c(v3);
     }
-    func_ov003_02101ef8((Unkov003_02101ef8 *) &a0->mUnk_cfc);
+    a0->mUnk_cfc.func_ov003_02101ef8();
 }
 
 void CStaffrollContext::func_v3() {}
 
 void CStaffrollContext::func_v4() {
-    func_ov003_0210bcb4((Unkov003_0210baec *) &mUnk_d24);
+    ((Unkov003_0210baec *) &mUnk_d24)->func_ov003_0210bcb4();
     mUnk_23d0.func_ov003_02119588();
 }
 
@@ -142,7 +142,7 @@ void CStaffrollContext::InitBase(s32 a1) {
     u32 v4;
 
     data_020b6468.func_02022f5c();
-    func_ov003_0210bb3c((Unkov003_0210baec *) &mUnk_d24);
+    ((Unkov003_0210baec *) &mUnk_d24)->func_ov003_0210bb3c();
     v3 = (Unkov003_0211e4dc *) &mUnk_e08;
     func_ov003_0210ec64((Unkov003_0210ec64 *) mUnk_e54, (Unkov003_0211e4dc *) v3);
     func_ov003_0211929c((Unkov003_0211929c *) &mUnk_23d0, (Unk02009370 *) (Unk02009370 *) func_ov003_021019e8(0x25d8));
@@ -249,11 +249,11 @@ void CStaffrollContext::func_v1(s32 a1) {
             ((UnkVirtuals *) mUnk_e54)->func_v6(a1);
         }
         func_020232c8(&data_020b6468, a1);
-        func_ov003_0210bc98((Unkov003_0210baec *) &mUnk_d24, a1);
+        ((Unkov003_0210baec *) &mUnk_d24)->func_ov003_0210bc98(a1);
         func_ov003_021193f4((Unkov003_021193f4_2 *) &mUnk_23d0, a1);
         func_ov003_02100394((Unkov003_02100394_2 *) data_ov003_02122cd8, a1);
     }
-    func_ov003_02101e64((Unkov003_02101e64 *) &mUnk_cfc, a1);
+    mUnk_cfc.func_ov003_02101e64(a1);
     if (mUnk_2278 != 0 && func_0200937c(mUnk_2278) == 1) {
         mUnk_2278 = 0;
     }

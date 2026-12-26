@@ -291,73 +291,73 @@ Unkov002_020ec7a8::Unkov002_020ec7a8() {
 
 Unkov002_020ec7a8::~Unkov002_020ec7a8() {}
 
-void func_ov002_020ec7d0(struct Unkov002_020ec7d0 *a0, s32 a1) {
+void Unkov002_020ec7a8::func_ov002_020ec7d0(s32 a1) {
     void *v1;
 
-    v1 = a0->mUnk_00;
+    v1 = mUnk_00;
     if (v1 != 0) {
         func_020011b4(v1);
-        a0->mUnk_00 = 0;
+        mUnk_00 = 0;
     }
-    a0->mUnk_04 = a1;
+    mUnk_04 = a1;
     if (a1 != 0) {
-        a0->mUnk_00 = func_02001180(a1 << 2);
-        a0->mUnk_08 = 0;
-        a0->mUnk_0c = a1 - 1;
+        mUnk_00 = (CFieldTouchable **) func_02001180(a1 << 2);
+        mUnk_08 = 0;
+        mUnk_0c = a1 - 1;
     }
-    a0->mUnk_10 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_1c = 0;
+    mUnk_10 = 0;
+    mUnk_18 = 0;
+    mUnk_14 = 0;
+    mUnk_1c = 0;
 }
 
-void func_ov002_020ec834(s32 *a0) {
+void Unkov002_020ec7a8::func_ov002_020ec834() {
     void *v1;
 
-    v1 = (void *) (*a0);
+    v1 = mUnk_00;
     if (v1 == 0) {
         return;
     }
     func_020011b4(v1);
-    *a0 = 0;
+    mUnk_00 = 0;
 }
 
-void func_ov002_020ec858(struct Unkov002_020ec858 *a0) {
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = a0->mUnk_04 - 1;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1c = 0;
+void Unkov002_020ec7a8::func_ov002_020ec858() {
+    mUnk_08 = 0;
+    mUnk_0c = mUnk_04 - 1;
+    mUnk_10 = 0;
+    mUnk_14 = 0;
+    mUnk_18 = 0;
+    mUnk_1c = 0;
 }
 
-s32 func_ov002_020ec880(struct Unkov002_020ec880Y *a0, struct Unkov002_020ec880Z *a1, s32 a2) {
+s32 Unkov002_020ec7a8::func_ov002_020ec880(CFieldTouchable *a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unkov002_020ec880Z *v4;
-    struct Unkov002_020ec880Z *v5;
+    CFieldTouchable *v4;
+    CFieldTouchable *v5;
 
     v1 = 0;
     if (a2 != 0) {
-        v2 = a0->mUnk_08;
-        if (v2 <= a0->mUnk_0c) {
-            a0->mUnk_08 = v2 + 1;
+        v2 = mUnk_08;
+        if (v2 <= mUnk_0c) {
+            mUnk_08 = v2 + 1;
             v1 = 1;
-            a0->mUnk_00[v2] = a1;
+            mUnk_00[v2] = a1;
         }
     } else {
-        v3 = a0->mUnk_0c;
-        if (v3 >= a0->mUnk_08) {
-            a0->mUnk_0c = v3 - 1;
+        v3 = mUnk_0c;
+        if (v3 >= mUnk_08) {
+            mUnk_0c = v3 - 1;
             v1 = 1;
-            a0->mUnk_00[v3] = a1;
+            mUnk_00[v3] = a1;
         }
     }
     if (v1 != 0) {
-        v4 = a0->mUnk_10;
+        v4 = mUnk_10;
         v5 = 0;
-        for (; v4; v4 = (struct Unkov002_020ec880Z *) v4->mUnk_08) {
+        for (; v4; v4 = v4->mUnk_08) {
             if (v4->mUnk_0c <= a1->mUnk_0c) {
                 break;
             }
@@ -365,23 +365,13 @@ s32 func_ov002_020ec880(struct Unkov002_020ec880Y *a0, struct Unkov002_020ec880Z
         }
         a1->mUnk_08 = v4;
         if (!v5) {
-            a0->mUnk_10 = a1;
+            mUnk_10 = a1;
         } else {
             v5->mUnk_08 = a1;
         }
     }
     return 0;
 }
-
-struct Unkov002_020ec92cX_2 {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 pad_0c[1];
-    /* 10 */ CFieldTouchable *mUnk_10;
-    /* 14 */ CFieldTouchable *mUnk_14;
-    /* 18 */ CFieldTouchable *mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
 
 struct Unkov002_020ec92cW {
     /* 00 */ s32 pad_00[1];
@@ -401,13 +391,13 @@ struct Unkov002_020ec92cV {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov002_020ec92c(struct Unkov002_020ec92cX_2 *a0, s32 a1) {
+void Unkov002_020ec7a8::func_ov002_020ec92c(CFieldContext *a1) {
     struct Unkov002_020ec92cW *v1 = (struct Unkov002_020ec92cW *) func_02001d9c((s32) &data_020aa19c);
     s32 v3 = 0;
     if (v1->mUnk_0c != 0 || v1->mUnk_0d != 0) {
-        a0->mUnk_1c = 1;
-    } else if (a0->mUnk_1c != 0) {
-        a0->mUnk_1c = v3;
+        mUnk_1c = 1;
+    } else if (mUnk_1c != 0) {
+        mUnk_1c = v3;
         v3 = 1;
     }
     if (v1->mUnk_0c != 0 || v1->mUnk_0d != 0 || v1->mUnk_0e != 0 || v3 != 0) {
@@ -416,23 +406,24 @@ void func_ov002_020ec92c(struct Unkov002_020ec92cX_2 *a0, s32 a1) {
         s32 v9 = v1->mUnk_06 << 0xc;
         spc.mUnk_00 = v1->mUnk_04 << 0xc;
         spc.mUnk_04 = v9;
-        func_0200d114((struct Unk0200d114 *) (a1 + 0xb0), (struct Unk020031ac *) &spc, (struct Unk020031ac *) &sp4);
+        func_0200d114((struct Unk0200d114 *) ((s32) a1 + 0xb0), (struct Unk020031ac *) &spc,
+                      (struct Unk020031ac *) &sp4);
         s32 x = sp4.mUnk_00;
         s32 y = sp4.mUnk_04;
-        if (a0->mUnk_14) {
-            IFieldTouchInputListener *o = (IFieldTouchInputListener *) a0->mUnk_14->mUnk_04;
+        if (mUnk_14) {
+            IFieldTouchInputListener *o = (IFieldTouchInputListener *) mUnk_14->mUnk_04;
             if (o) {
                 if (v1->mUnk_0c != 0) {
-                    o->func_v1((CFieldContext *) a1, x, y);
+                    o->func_v1(a1, x, y);
                 } else if (v1->mUnk_0d != 0) {
-                    o->func_v2((CFieldContext *) a1, x, y);
+                    o->func_v2(a1, x, y);
                 } else if (v1->mUnk_0e != 0 || v3 != 0) {
-                    o->func_v3((CFieldContext *) a1, x, y);
+                    o->func_v3(a1, x, y);
                 }
             }
-            a0->mUnk_18 = a0->mUnk_14;
+            mUnk_18 = mUnk_14;
         } else {
-            CFieldTouchable *v16 = a0->mUnk_10;
+            CFieldTouchable *v16 = mUnk_10;
             CFieldTouchable *v17 = 0;
             while (v16) {
                 IFieldTouchInputListener *o = (IFieldTouchInputListener *) v16->mUnk_04;
@@ -441,16 +432,16 @@ void func_ov002_020ec92c(struct Unkov002_020ec92cX_2 *a0, s32 a1) {
                         s32 r = 0;
                         if (o) {
                             if (v1->mUnk_0c != 0 && !v1->mUnk_16_1) {
-                                r = o->func_v1((CFieldContext *) a1, x, y);
+                                r = o->func_v1(a1, x, y);
                             } else if (v1->mUnk_0d != 0 && (!v1->mUnk_16_1 || v16->mUnk_10 != 0)) {
-                                r = o->func_v2((CFieldContext *) a1, x, y);
+                                r = o->func_v2(a1, x, y);
                                 if (v17 == 0 || r != 0) {
                                     v17 = v16;
                                 }
                             } else if ((v1->mUnk_0e != 0 || v3 != 0) && !v1->mUnk_16_1) {
-                                r = o->func_v3((CFieldContext *) a1, x, y);
-                                if (v16 == a0->mUnk_18) {
-                                    a0->mUnk_18 = 0;
+                                r = o->func_v3(a1, x, y);
+                                if (v16 == mUnk_18) {
+                                    mUnk_18 = 0;
                                 }
                             }
                         }
@@ -459,25 +450,25 @@ void func_ov002_020ec92c(struct Unkov002_020ec92cX_2 *a0, s32 a1) {
                         }
                     }
                 }
-                v16 = (CFieldTouchable *) (v16->mUnk_08);
+                v16 = v16->mUnk_08;
             }
-            if (v17 != a0->mUnk_18) {
-                if (a0->mUnk_18) {
-                    ((IFieldTouchInputListener *) a0->mUnk_18->mUnk_04)->func_v5((CFieldContext *) a1, x, y);
+            if (v17 != mUnk_18) {
+                if (mUnk_18) {
+                    ((IFieldTouchInputListener *) mUnk_18->mUnk_04)->func_v5(a1, x, y);
                 }
-                a0->mUnk_18 = v17;
+                mUnk_18 = v17;
                 if (v17) {
-                    ((IFieldTouchInputListener *) v17->mUnk_04)->func_v4((CFieldContext *) a1, x, y);
+                    ((IFieldTouchInputListener *) v17->mUnk_04)->func_v4(a1, x, y);
                 }
             }
         }
     }
-    a0->mUnk_08 = 0;
-    a0->mUnk_10 = 0;
+    mUnk_08 = 0;
+    mUnk_10 = 0;
 }
 
-void func_ov002_020ecc30(struct Unkov002_020ecc30Z *a0, s32 a1) {
-    a0->mUnk_14 = a1;
+void Unkov002_020ec7a8::func_ov002_020ecc30(CFieldTouchable *a1) {
+    mUnk_14 = a1;
 }
 
 Unkov002_020ecc38::Unkov002_020ecc38() {

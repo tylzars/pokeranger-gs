@@ -9,7 +9,6 @@ struct Unkov003_020e6070;
 
 s32 func_ov003_020e5ff8(CCaptureStylerLine *a0, struct Unkov003_020de9c0 *a1);
 void func_ov003_020e5580(CCaptureStylerLine *a0, CCaptureCircle *a1);
-s32 func_ov003_020e5c58(CCaptureStylerLine *a0, s32 a1);
 s32 func_ov003_020e5cec(CCaptureStylerLine *a0, s32 a1, s32 a2);
 s32 func_ov003_020e5ee8(CCaptureStylerLine *a0, s32 a1, s32 a2);
 void func_ov003_020e5f84(CCaptureStylerLine *a0, s32 a1);

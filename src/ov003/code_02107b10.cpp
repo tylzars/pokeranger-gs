@@ -1,3 +1,4 @@
+#include "ov003/code_020f3408.h"
 #include "ov003/code_02107b10.h"
 #include "ov003/code_02106bbc.h"
 #include "ov003/code_0210046c.h"
@@ -60,7 +61,7 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     func_ov003_02114a94((struct Unkov003_02114a88 *) &param_1->mUnk_128c);
     data_020bd31c->func_0205a6a4(1, 0);
     data_020bd31c->func_0205a6a4(2, 0);
-    func_ov003_020f3e28((struct Unkov003_0211e22c_17 *) *(s32 *) &data_ov003_0211e22c);
+    data_ov003_0211e22c->func_ov003_020f3e28();
     ((CSkyCaptureContext *) param_1->mUnk_23b0)->func_ov003_02117324();
     ((CSkyCaptureContext *) param_1->mUnk_23b0)->func_ov003_021173fc();
     UnkStruct_02113da0 *sub = &param_1->mUnk_e60;
@@ -107,7 +108,7 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     param_1->mUnk_18.mUnk_2b0 = save[0x2e];
     param_1->mUnk_18.mUnk_2ac = save[0x2d];
     func_ov003_0210d978((struct Unkov003_0210d198 *) &param_1->mUnk_18, 0);
-    func_ov003_020f84e0((struct Unkov003_0211e228 *) (s32) func_ov003_02107e10());
+    func_ov003_02107e10()->func_ov003_020f84e0();
     mUnk_04 = 0;
     mUnk_08 = 0;
 }
@@ -116,7 +117,7 @@ struct Unkov003_0211e228 *func_ov003_02107e10(void) {
     return data_ov003_0211e228;
 }
 
-void CSkyCaptureAfterState::Proc(struct Unkov003_021062b0X *param_1, s32 a2) {
+void CSkyCaptureAfterState::Proc(class CSkyContext *param_1, s32 a2) {
     CSkyContext *ctx = (CSkyContext *) param_1;
     s32 v1;
     CPlayerGauge *v2;
@@ -133,22 +134,22 @@ void CSkyCaptureAfterState::Proc(struct Unkov003_021062b0X *param_1, s32 a2) {
             data_020bd31c->func_0205a3a4(2);
             ctx->mUnk_222c = 0xf3;
         case 1: {
-            Unk020031ac pos = *(Unk020031ac *) &ctx->mUnk_18.mUnk_698;
-            Unk020031ac vel = *(Unk020031ac *) &ctx->mUnk_18.mUnk_6a0;
+            Unk020031acB pos(*(Unk020031ac *) &ctx->mUnk_18.mUnk_698);
+            Unk020031acB vel(*(Unk020031ac *) &ctx->mUnk_18.mUnk_6a0);
             CSkyUpper *upper = &ctx->mUnk_df4;
             if (ctx->mUnk_2250 == 0) {
                 pos.mUnk_00 = 0x80000;
                 pos.mUnk_04 = 0x78000;
-                ((CSkyUpper *) upper)->func_ov003_02112b74(1);
+                upper->func_ov003_02112b74(1);
             } else {
-                pos = *(Unk020031ac *) &ctx->mUnk_18.mUnk_698;
+                *(Unk020031ac *) &pos = *(Unk020031ac *) &ctx->mUnk_18.mUnk_698;
                 if (ctx->mUnk_2330 != 0) {
-                    ((CSkyUpper *) upper)->func_ov003_02112b74(3);
+                    upper->func_ov003_02112b74(3);
                 } else {
-                    ((CSkyUpper *) upper)->func_ov003_02112b74(2);
+                    upper->func_ov003_02112b74(2);
                 }
             }
-            ((CSkyPlayer *) &ctx->mUnk_18)->func_ov003_0210cff4(*(Unk020031ac *) &pos, *(Unk020031ac *) &vel, -0x3c);
+            ctx->mUnk_18.func_ov003_0210cff4(pos, vel, -0x3c);
             func_ov003_021009ec((struct Unkov003_02122cd8 *) (s32) ((u8 *) &data_ov003_02122cd8), 0x38e, 0x3c);
             mUnk_04 = 2;
             break;
@@ -176,17 +177,14 @@ CSkyCaptureAfterState::~CSkyCaptureAfterState() {}
 
 extern u8 data_ov003_0211cde4[];
 extern u8 data_ov003_0211cfc8[];
-extern u8 data_ov003_0211dcbc[];
 
-CSkyEventFlightState::CSkyEventFlightState() : mUnk_14((s32(**)(...)) data_ov003_0211dcbc), mUnk_18(0) {}
+CSkyEventFlightState::CSkyEventFlightState() {}
 
 void CSkyEventFlightState::func_v0(CStaffrollContext *a1) {
     CSkyContext *v2 = (CSkyContext *) a1;
     UnkStruct_020b617c *v1;
 
-    ((CSkyEventFlightState *) &mUnk_14)
-        ->func_ov003_02118014((struct Unkov003_0210a16c *) &v2->mUnk_18,
-                              (struct Unkov003_02122cd8 *) &data_ov003_02122cd8);
+    mUnk_14.func_ov003_02118014(&v2->mUnk_18, (struct Unkov003_02122cd8 *) &data_ov003_02122cd8);
     v1 = &data_020b617c;
     if (v2->mUnk_18.mUnk_2ac > 0) {
         if (v2->mUnk_222c == 0xf3) {
@@ -204,12 +202,12 @@ void CSkyEventFlightState::func_v0(CStaffrollContext *a1) {
 
 extern u8 data_ov003_0211d00c[];
 
-void CSkyEventFlightState::Proc(struct Unkov003_021062b0X *a1, s32 a2) {
+void CSkyEventFlightState::Proc(class CSkyContext *a1, s32 a2) {
     struct Unkov003_021080e0Y *p1 = (struct Unkov003_021080e0Y *) a1;
     CSkyEventFlightState *state = (CSkyEventFlightState *) this;
     CSkyContext *ctx = (CSkyContext *) p1;
     s32 v1;
-    s32 (***v2)(...);
+    CSkyGamePlayerControl *v2;
 
     v1 = state->mUnk_10;
     switch (v1) {
@@ -229,7 +227,7 @@ void CSkyEventFlightState::Proc(struct Unkov003_021062b0X *a1, s32 a2) {
         ctx->mUnk_e44 = 6;
     }
     v2 = &state->mUnk_14;
-    ((UnkVirtuals *) v2)->func_v0(p1);
+    v2->func_v0((Unkov003_0211806cB *) p1);
 }
 
 void CSkyEventFlightState::func_v5() {}
@@ -255,7 +253,7 @@ void CSkyExitState::func_v0(CStaffrollContext *a1) {
     a1->mUnk_e48 = a1->mUnk_e48 & ~1;
 }
 
-void CSkyExitState::Proc(struct Unkov003_021062b0X *a1, s32 a2) {
+void CSkyExitState::Proc(class CSkyContext *a1, s32 a2) {
     CSkyContext *ctx = (CSkyContext *) a1;
     s32 v1;
 
@@ -297,7 +295,7 @@ void CSkyMenuState::func_v0(CStaffrollContext *a1) {
     mUnk_974 = (mUnk_0c << 4) + 0x20 >> 1;
     mUnk_358.mUnk_00 = 0x38000;
     mUnk_358.mUnk_04 = 0xf000;
-    func_ov003_02101e2c((struct Unkov003_02101e2c *) &a1->mUnk_cfc, 0, 0x18, 0xc, 0x10000);
+    a1->mUnk_cfc.func_ov003_02101e2c(0, 0x18, 0xc, 0x10000);
     G3X_SetClearColor(0, 1, 0x7fff, 0x3f, 0);
     mUnk_04 = 0;
 }

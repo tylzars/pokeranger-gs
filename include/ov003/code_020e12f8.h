@@ -13,23 +13,6 @@ struct Unkov003_020e16d0V : public Unk020031ac {
     /* 8 */ s32 mUnk_08;
 };
 
-struct Unkov003_020e13e4Z {
-    BOOL func_ov003_020e16d0_inline() {
-        return mUnk_1ea != 0;
-    }
-
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 pad_0c[0x1c8];
-    /* 1d4 */ struct Unkov003_020e16d0V mUnk_1d4;
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ u8 pad_1e4[0x4];
-    /* 1e8 */ u16 mUnk_1e8;
-    /* 1ea */ u16 mUnk_1ea;
-    /* 1ec */ u8 pad_1ec[0x2e];
-    /* 21a */ u8 mUnk_21a;
-};
-
 struct Unkov003_020e16d0W {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;

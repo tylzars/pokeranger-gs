@@ -105,7 +105,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     }
 
     struct Unk0200e61cZ *e = mUnk_5798[a1];
-    CFieldPokemon *f = (CFieldPokemon *) func_v13(a1)->mUnk_00[1];
+    CFieldPokemon *f = (CFieldPokemon *) func_v13(a1)->mUnk_04[0];
 
     f->func_02010668(e, 0);
     f->func_v6();
@@ -123,11 +123,12 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     mUnk_57b4 |= 1 << a1;
     mUnk_57b5 &= ~(1 << a1);
 
-    struct UnkStruct_020ea134 *w = f->mUnk_804;
+    CFieldCompanionState *w = f->mUnk_804;
 
-    w->func_ov002_020d8cf8_inline((((u32) h->mUnk_4c >> 1) + 1) << 12, (((u32) h->mUnk_4d >> 1) + 1) << 12);
+    ((CFieldPartnerPokemonState *) w)
+        ->func_ov002_020d8cf8_inline((((u32) h->mUnk_4c >> 1) + 1) << 12, (((u32) h->mUnk_4d >> 1) + 1) << 12);
     w->func_ov002_020d8cf8_inline2(-((((u32) h->mUnk_4c >> 1) + 10) << 12), -((((u32) h->mUnk_4d >> 1) + 5) << 12));
-    w->mUnk_140 = (u32) h->mUnk_19 >> 1 << 12;
+    ((CFieldPartnerPokemonState *) w)->mUnk_140 = (u32) h->mUnk_19 >> 1 << 12;
     return 1;
 }
 
@@ -218,7 +219,7 @@ s32 func_ov002_02115970(s32 a0) {
 }
 
 CCommuWaitingRoomState::CCommuWaitingRoomState() {
-    mUnk_04 = (class UnkStruct_0210132c *) &mUnk_08;
+    mUnk_04 = &mUnk_08;
     mUnk_88 = 0;
     mUnk_8c = 0;
     mUnk_90 = 0;
@@ -308,7 +309,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(void *a1x, void *a2) {
     a1->mUnk_e4 = 0;
     if (!*v4) {
         if (((CCommuWaitingRoomState *) this)->mUnk_04) {
-            ((CCommuWaitingRoomState *) this)->mUnk_04->func_ov002_02101bac((CFieldContext *) a1);
+            ((CCommuWaitingRoomState *) this)->mUnk_04->func_v9((CFieldContext *) a1);
         }
     } else {
         func_ov002_021005e0(v2);

@@ -541,14 +541,6 @@ s32 func_02012eb4(struct Unk02012eb4 *a0, void *a1) {
     return 0;
 }
 
-struct Unk02012f04_2 {
-    /* 00 */ CActorManage *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
 struct Unk02012f04_2 *func_02012f04(struct Unk02012f04_2 *a0, CActorManage *a1) {
     u32 v3;
 

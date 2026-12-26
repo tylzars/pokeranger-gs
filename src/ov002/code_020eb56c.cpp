@@ -26,8 +26,8 @@ static inline void setOffset020eb56c(CFieldPartyNpc *npc, s32 x, s32 y) {
     npc->mUnk_a14 = x;
     npc->mUnk_a18 = y;
 }
-// non-matching: regs
-s32 func_ov002_020eb56c(CActorManage *a0, Unk020031ac *a1) {
+// non-matching: order
+s32 CFieldPartyNpcManage::func_ov002_020eb56c(Unk020031ac *a1) {
     static Unk020031acB offsets[7] = {
         Unk020031acB(-0x10000, -0x11000), Unk020031acB(0x10000, -0x11000), Unk020031acB(-0x10000, 0x11000),
         Unk020031acB(0, -0x16000),        Unk020031acB(0, 0x16000),        Unk020031acB(-0x14000, 0),
@@ -43,7 +43,7 @@ s32 func_ov002_020eb56c(CActorManage *a0, Unk020031ac *a1) {
     s32 v19;
     s32 v22;
     Unk020031ac sp14;
-    struct Unkov002_020eab28Y spc;
+    Unk02012f04_2 spc;
 
     v10 = 0;
     for (v14 = 0; v14 < 7; v14++) {
@@ -53,13 +53,13 @@ s32 func_ov002_020eb56c(CActorManage *a0, Unk020031ac *a1) {
             v10 = v10 | (1 << v14);
         }
     }
-    func_02012f04((struct Unk02012f04_2 *) &spc, a0);
+    func_02012f04(&spc, this);
     v13 = spc.mUnk_04 >= 0;
     if (v13 == 0) {
         return v13;
     }
     do {
-        v15 = (CFieldPartyNpc *) func_02012f54((struct Unk02012f04_2 *) &spc);
+        v15 = (CFieldPartyNpc *) func_02012f54(&spc);
         v14 = 0;
         v15->mUnk_a14 = v14;
         v15->mUnk_a18 = v14;
@@ -85,7 +85,7 @@ s32 func_ov002_020eb56c(CActorManage *a0, Unk020031ac *a1) {
     return v22;
 }
 
-void CFieldPartyNpc::func_ov002_020eb798(CFieldPartyNpc *a1) {
+void CFieldPartyNpcManage::func_ov002_020eb798(CFieldPartyNpc *a1) {
     CFieldPlayer *v2;
     s32 v3;
 
@@ -100,26 +100,26 @@ void CFieldPartyNpc::func_ov002_020eb798(CFieldPartyNpc *a1) {
     a1->mUnk_a04 = 0;
 }
 
-s32 func_ov002_020eb80c(CFieldPartyNpcManage *a0, s32 a1) {
+s32 CFieldPartyNpcManage::func_ov002_020eb80c(s32 a1) {
     s32 v1;
     CFieldPartyNpc *v3;
     CActor *v4;
     s32 v5;
-    struct Unkov002_020eab28Y sp0;
+    Unk02012f04_2 sp0;
 
-    func_02012f04((struct Unk02012f04_2 *) &sp0, a0);
+    func_02012f04(&sp0, this);
     v1 = sp0.mUnk_04 >= 0;
     if (!v1) {
         return v1;
     }
     do {
-        v3 = (CFieldPartyNpc *) func_02012f54((struct Unk02012f04_2 *) (&sp0));
+        v3 = (CFieldPartyNpc *) func_02012f54(&sp0);
         v3->mUnk_a1c = a1;
         v3->mUnk_a20 = 0;
         if (a1 == 0) {
             v3->func_v6();
             if (!v3->mUnk_a0c) {
-                ((CFieldPartyNpc *) a0)->func_ov002_020eb798(v3);
+                func_ov002_020eb798(v3);
             }
             v4 = v3->mUnk_a0c;
             if (v4) {
@@ -131,16 +131,16 @@ s32 func_ov002_020eb80c(CFieldPartyNpcManage *a0, s32 a1) {
     return v5;
 }
 
-s32 func_ov002_020eb8e0(CActorManage *a0) {
+s32 CFieldPartyNpcManage::func_ov002_020eb8e0() {
     s32 v1;
     s32 v3;
-    struct Unkov002_020eab28Y sp0;
+    Unk02012f04_2 sp0;
 
-    func_02012f04((struct Unk02012f04_2 *) &sp0, a0);
+    func_02012f04(&sp0, this);
     v1 = sp0.mUnk_04 >= 0;
     if (v1 != 0) {
         do {
-            if ((((CFieldPartyNpc *) func_02012f54((struct Unk02012f04_2 *) (&sp0)))->mUnk_a20 & 2) == 0) {
+            if ((((CFieldPartyNpc *) func_02012f54(&sp0))->mUnk_a20 & 2) == 0) {
                 return 1;
             }
             v3 = sp0.mUnk_04 >= 0;
@@ -149,16 +149,16 @@ s32 func_ov002_020eb8e0(CActorManage *a0) {
     return 0;
 }
 
-s32 func_ov002_020eb958(CActorManage *a0) {
+s32 CFieldPartyNpcManage::func_ov002_020eb958() {
     s32 v1;
     s32 v3;
-    struct Unkov002_020eab28Y sp0;
+    Unk02012f04_2 sp0;
 
-    func_02012f04((struct Unk02012f04_2 *) &sp0, a0);
+    func_02012f04(&sp0, this);
     v1 = sp0.mUnk_04 >= 0;
     if (v1 != 0) {
         do {
-            if ((((CFieldPartyNpc *) func_02012f54((struct Unk02012f04_2 *) (&sp0)))->mUnk_a20 & 1) == 0) {
+            if ((((CFieldPartyNpc *) func_02012f54(&sp0))->mUnk_a20 & 1) == 0) {
                 return 1;
             }
             v3 = sp0.mUnk_04 >= 0;
@@ -213,7 +213,7 @@ void CFieldPartyNpc::func_v2(s32 a1) {
     } else {
         if (v1 && v1->mUnk_1f14 != 7) {
             if (mUnk_a0c == 0) {
-                ((CFieldPartyNpc *) &data_ov002_02129858)->func_ov002_020eb798(this);
+                data_ov002_02129858.func_ov002_020eb798(this);
             }
             if (func_ov002_020ec788((struct Unkov002_020ec788Y *) mUnk_904) == 0) {
                 if (func_ov002_020ec5d8((struct Unkov002_020ec5d8Z *) mUnk_904, (struct Unkov002_020ec5a4X *) this,
@@ -266,7 +266,7 @@ void CFieldPartyNpc::func_v2(s32 a1) {
     if (data_ov002_021260e0->mUnk_1f14 != 1) {
         return;
     }
-    func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0, (struct Unkov002_020ec880Z *) &mUnk_808, 1);
+    data_ov002_021298b0.func_ov002_020ec880(&mUnk_808, 1);
 }
 
 void CFieldNpc::func_v7() {

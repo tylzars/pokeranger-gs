@@ -64,7 +64,7 @@ static inline UnkStruct_020fc174 *func_ov003_020fc174_inline() {
     return NULL;
 }
 
-s32 CCaptureCheckReleaseState::func_ov003_020fc174(Unkov003_020fc174B *a1, s32 a2, Unkov003_0211df3c *a3, u8 *a4) {
+s32 CCaptureCheckReleaseState::func_ov003_020fc174(Unkov003_020fc174B *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
     UnkStruct_020fc174 *a;
     BOOL b;
     struct Unkov003_020d1d38T *c;

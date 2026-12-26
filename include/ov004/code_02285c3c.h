@@ -42,7 +42,7 @@ void func_ov004_022867e4(void);
 }
 #endif
 
-#include "ov004/edit_keyboard_create.h"
+#include "ov004/code_0227e120.h"
 
 typedef struct Unkov004_022af984 {
     /* 0 */ u8 mUnk_00;

@@ -126,7 +126,7 @@ void CCommuPokemonManage::func_ov002_0210c5e8(struct Unk020b99f8 *a1, CCommuPoke
     }
 }
 
-void CCommuPokemonManage::func_ov002_0210c978(s32 a1, UnkStruct_0210c978 *a2, s32 a3) {
+void CCommuPokemonManage::func_ov002_0210c978(s32 a1, CFieldWildPokemon *a2, s32 a3) {
     if (a2 == NULL) {
         return;
     }

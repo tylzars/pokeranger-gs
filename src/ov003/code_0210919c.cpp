@@ -1,5 +1,6 @@
 #include "registers.h"
 #include "ov003/code_0210919c.h"
+#include "ov003/code_02116654.h"
 #include "code_02094ec4.h"
 #include "main/code_02000b98.h"
 #include "main/code_02001000.h"
@@ -194,9 +195,10 @@ void CSkyCaptureAddBrowserState::func_v0(CStaffrollContext *p1) {
     a0->mUnk_08 = &a1->mUnk_23b0->mUnk_8c;
     data_020bd32c.func_0205c4b0(0, *a0->mUnk_08);
     data_020bd32c.func_0205c4b0(1, -0x100);
-    data_020bd32c.func_0205c4b0(2, (s16) (u16) func_ov003_020d52bc((Unkov003_020d52bc *) &a1->mUnk_23b0->mUnk_60));
+    data_020bd32c.func_0205c4b0(
+        2, (s16) (u16) func_ov003_020d52bc((Unkov003_020d52bc *) &((Unkov003_020d2284 *) a1->mUnk_23b0)->mUnk_60));
     ((CStaffrollContext *) a1)->func_ov003_021019e8(0x10000e4);
-    ((CSkyUpper *) &a1->mUnk_df4)->func_ov003_02112b74(6);
+    (&a1->mUnk_df4)->func_ov003_02112b74(6);
     func_0200b0dc(a0->mUnk_50, 0xa55);
     func_0200b0dc(a0->mUnk_6c, 0xa56);
     func_0200b0dc(a0->mUnk_18, 0xa57);
@@ -212,10 +214,10 @@ void CSkyCaptureAddBrowserState::func_v0(CStaffrollContext *p1) {
     a0->mUnk_14 = 0;
 }
 
-void CSkyCaptureAddBrowserState::Proc(Unkov003_021062b0X *a1, s32 a2) {
+void CSkyCaptureAddBrowserState::Proc(class CSkyContext *a1, s32 a2) {
     u8 b4[12];
 
-    func_ov003_02109744(((Unkov003_02109744V *) a1), a2, func_ov003_020fe698(), (s32) b4);
+    func_ov003_02109744(a1, a2, func_ov003_020fe698(), (s32) b4);
 }
 
 static inline BOOL func_ov003_02109744_inline(Unk0200ac1c *a0) {
@@ -226,7 +228,7 @@ static inline BOOL func_ov003_02109744_inline2(Unk0200ac1c *a0) {
     return a0->mUnk_1c.mUnk_14 == 5;
 }
 
-s32 func_ov003_02109744(CSkyCaptureAddBrowserState *a0, Unkov003_02109744V *a1, s32 a2, s32 a3, s32 a4) {
+s32 func_ov003_02109744(CSkyCaptureAddBrowserState *a0, CSkyContext *a1, s32 a2, s32 a3, s32 a4) {
     struct Unk02001d9c *a;
     UnkStruct_020aa0f4 *b;
 
@@ -270,8 +272,9 @@ s32 func_ov003_02109744(CSkyCaptureAddBrowserState *a0, Unkov003_02109744V *a1, 
                 if (a0->mUnk_16 < a0->mUnk_08->mUnk_20) {
                     data_020bd32c.func_0205c4b0(0, a0->mUnk_08->mUnk_00[a0->mUnk_16]);
                     data_020bd32c.func_0205c4b0(1, -0x100);
-                    data_020bd32c.func_0205c4b0(2, (s16) (u16) func_ov003_020d52bc(&a1->mUnk_23b0->mUnk_60));
-                    ((CSkyUpper *) &a1->mUnk_df4)->func_ov003_02112b94(6);
+                    data_020bd32c.func_0205c4b0(
+                        2, (s16) (u16) func_ov003_020d52bc(&((Unkov003_020d2284 *) a1->mUnk_23b0)->mUnk_60));
+                    (&a1->mUnk_df4)->func_ov003_02112b94(6);
                     a0->mUnk_16++;
                     a0->func_ov003_02109744_inline(4);
                     data_020b617c.func_0202208c(0x16f);
@@ -293,8 +296,9 @@ s32 func_ov003_02109744(CSkyCaptureAddBrowserState *a0, Unkov003_02109744V *a1, 
                     if (a0->mUnk_16 < a0->mUnk_08->mUnk_20) {
                         data_020bd32c.func_0205c4b0(0, a0->mUnk_08->mUnk_00[a0->mUnk_16]);
                         data_020bd32c.func_0205c4b0(1, -0x100);
-                        data_020bd32c.func_0205c4b0(2, (s16) (u16) func_ov003_020d52bc(&a1->mUnk_23b0->mUnk_60));
-                        ((CSkyUpper *) &a1->mUnk_df4)->func_ov003_02112b94(6);
+                        data_020bd32c.func_0205c4b0(
+                            2, (s16) (u16) func_ov003_020d52bc(&((Unkov003_020d2284 *) a1->mUnk_23b0)->mUnk_60));
+                        (&a1->mUnk_df4)->func_ov003_02112b94(6);
                         a0->mUnk_0c = 0;
                         a0->mUnk_16++;
                         data_020b617c.func_0202208c(0x16f);
@@ -307,7 +311,7 @@ s32 func_ov003_02109744(CSkyCaptureAddBrowserState *a0, Unkov003_02109744V *a1, 
             break;
         case 5:
             data_020b4da4.func_0201cec8();
-            func_ov003_02101e2c((Unkov003_02101e2c *) a1->mUnk_cfc, 8, 0, 0x10, 0x2000);
+            a1->mUnk_cfc.func_ov003_02101e2c(8, 0, 0x10, 0x2000);
             a1->mUnk_e44 = 4;
             break;
     }

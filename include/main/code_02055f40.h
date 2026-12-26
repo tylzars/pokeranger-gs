@@ -116,15 +116,22 @@ public:
     virtual void func_v36(s32 a1);
     virtual s32 func_v38();
     virtual void func_v48(s32 a1);
-    virtual void func_v49(s32 a1, s32 a2);
+    virtual void func_v49(struct Unk020031ac *a1, s32 a2);
     virtual void func_v50(s32 a);
     virtual void func_v51(s32 a);
-    void func_ov002_020ff654(s32 a1);
-    void func_ov002_020ff804(Unkov002_020ffa38X *a1);
-    void func_ov002_020ff84c(Unkov002_020ffa38X *a1);
-    void func_ov002_020ff8d8(Unkov002_020ffa38X *a1);
-    void func_ov002_020ff9a8(s32 a1);
-    void func_ov002_020ffa38(Unkov002_020ffa38X *a1);
+    virtual void func_v52(s32 a1);
+    virtual void func_v53(struct Unk020031ac *a1);
+    virtual void func_v54(s32 a1);
+    virtual void func_v55(struct Unk020031ac *a1);
+    virtual void func_v56(s32 a1);
+    virtual void func_v57(s32 a1);
+    virtual void func_v58(struct Unk020031ac *a1);
+    virtual void func_v59(s32 a1);
+    virtual void func_v60(struct Unk020031ac *a1);
+    virtual void func_v61(s32 a1);
+    virtual void func_v62(s32 a1);
+    virtual void func_v63(struct Unk020031ac *a1);
+    virtual void func_v64(s32 a1);
     s32 func_ov002_020fe7b8();
     void func_ov002_020ff234(s32 a1);
 
@@ -193,7 +200,15 @@ public:
     virtual void func_v35(s32 a1);
     virtual void func_v39();
     virtual void func_v48(s32 a1);
-    virtual void func_v49(s32 a1, s32 a2);
+    virtual void func_v49(struct Unk020031ac *a1, s32 a2);
+    virtual void func_v52(s32 a1);
+    virtual void func_v55(struct Unk020031ac *a1);
+    virtual void func_v56(s32 a1);
+    virtual void func_v58(struct Unk020031ac *a1);
+    virtual void func_v59(s32 a1);
+    virtual void func_v61(s32 a1);
+    virtual void func_v63(struct Unk020031ac *a1);
+    virtual void func_v64(s32 a1);
 
     /* 1024 */ u8 mUnk_1024;
     /* 1025 */ u8 pad_1025[0x1];

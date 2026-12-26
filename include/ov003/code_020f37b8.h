@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "main/code_02012314.h"
+#include "ov003/code_020edb9c.h"
 
-class UnkStruct_ov003_020ee518;
 class UnkStruct_ov003_020ee51c;
 
 struct Unkov003_020f0b38;
@@ -17,7 +17,6 @@ struct Unkov003_020f3968Z;
 typedef s32 (*FN)(...);
 
 struct Unk020031ac;
-struct Unk02012f04B;
 struct Unkov003_020eb170C;
 struct Unkov003_020eb170D;
 struct Unk020291bcB;
@@ -32,19 +31,6 @@ struct Unkov003_020f727cC;
 struct Unkov003_020f72cc;
 struct Unkov003_020f7904Y;
 struct Unkov003_020f7904Z;
-
-class CCapturePokemonHPBar : public CDrawable {
-public:
-    virtual ~CCapturePokemonHPBar() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(IDrawableListener *a1);
-
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
 
 struct Unkov003_020f3bb0Z {
     /* 000 */ s32 pad_00[122];
@@ -106,23 +92,6 @@ struct Unkov003_020f7904Z {
     /* 70 */ s32 (*mUnk_70)(...);
 };
 
-Unkov003_020f0b38 *func_ov003_020f37b8(s32 a0, s32 a1, s32 a2, Unk020b7988 *a3, FN **a4);
-Unkov003_020f0b38 *func_ov003_020f3968(s32 a0, s32 a1, s32 a2, struct Unkov003_020f3968Z *a3, FN **a4, s32 a5);
-s32 func_ov003_020f3ac0(s32 a0);
-s32 func_ov003_020f3b38(void *a0);
-s32 func_ov003_020f3bb0(struct Unk02012f04B *a0);
-s32 func_ov003_020f3c0c(struct Unk02012f04B *a0);
-s32 func_ov003_020f3c80(struct Unk02012f04B *a0, struct Unkov003_020eb170C *a1);
-s32 func_ov003_020f3d04(struct Unk02012f04B *a0, struct Unk020031ac *a1, struct Unkov003_020eb170D *a2, s32 a3);
-s32 func_ov003_020f3da0(struct Unk02012f04B *a0, s32 a1);
-void func_ov003_020f3e28(struct Unkov003_0211e22c_17 *a0);
-void func_ov003_020f3e94(struct Unk02012f04B *a0, s32 a1);
-s32 func_ov003_020f3ef4(struct Unk02012f04B *a0);
-void func_ov003_020f3f4c(s32 a0);
-s32 func_ov003_020f3fa0(struct Unk02012f04B *a0);
-void func_ov003_020f3ff8(struct Unk02012f04B *a0);
-void func_ov003_020f404c(void *a0, s32 a1, struct Unkov003_020f727cB *a2);
-void func_ov003_020f40f4(UnkStruct_ov003_020ee518 *a0, s32 a1, s32 a2, s32 a3, u16 a4);
 void func_ov003_020f4288(UnkStruct_ov003_020ee51c *a0);
 void func_ov003_020f4300(UnkStruct_ov003_020ee51c *a0, s32 a1);
 void func_ov003_020f4354(UnkStruct_ov003_020ee51c *a0);
@@ -134,3 +103,4 @@ struct Unkov003_020f37b8T {
 };
 
 extern struct Unkov003_020f37b8T data_ov003_02122194[1];
+Unkov003_020f0b38 *func_ov003_020f3968(s32 a0, s32 a1, s32 a2, struct Unkov003_020f3968Z *a3, FN **a4, s32 a5);

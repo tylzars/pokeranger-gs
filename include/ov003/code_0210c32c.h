@@ -4,11 +4,10 @@
 
 struct Unk01ff8050B;
 class CSkyPlayer;
-struct Unkov003_0210a16c;
+class CSkyEnemyObject;
 struct Unkov003_0210caf0;
 
 void func_ov003_0210caf0(CSkyPlayer *a0);
-void func_ov003_0210c6e4(struct Unkov003_0210a16c *a0, s32 a1);
 void func_ov003_0210c870(s32 a0, s32 a1);
 s32 func_ov003_0210c9dc(CSkyPlayer *a0);
 s32 func_ov003_0210cbb4(CSkyPlayer *a0);

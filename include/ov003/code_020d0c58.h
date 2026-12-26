@@ -7,25 +7,18 @@
 #include "ov003/code_020edb9c.h"
 
 struct Unkov003_020d11d4B;
-struct Unkov003_0211df3c_4;
 struct Unk01ff8050B;
-struct Unk02012f04;
-struct Unk02012f04B;
 struct Unk0204f2c4;
 class CCaptureContext;
 struct Unkov003_020d0c58;
 struct Unkov003_020d0c58B;
 struct Unkov003_020d0fd4W;
-struct Unkov003_020d0fd4X;
 struct Unkov003_020d0fd4Y;
 struct Unkov003_020d0fd4Z;
 struct Unkov003_020d10e4Y;
 struct Unkov003_020d10e4Z;
 struct Unkov003_020d114cY;
 struct Unkov003_020d114cZ;
-struct Unkov003_020d1168;
-struct Unkov003_020d11d4C;
-struct Unkov003_020d11d4D;
 struct Unkov003_020d1578B;
 struct Unkov003_020d1634;
 struct Unkov003_020d1634Z;
@@ -39,7 +32,7 @@ struct Unkov003_020d6144Y;
 struct Unkov003_020dbd2cE;
 struct Unkov003_020e498cY;
 struct Unkov003_020e4d80Z;
-struct Unkov003_020f0fa4;
+class CCapturePokemon;
 struct Unkov003_020f217c;
 struct Unkov003_020f24c0;
 struct Unkov003_020f2690;
@@ -49,50 +42,39 @@ struct Unkov003_020f7b88;
 struct Unkov003_020f7b88B;
 struct Unkov003_020f7b88C;
 struct Unkov003_020f7efc;
-struct Unkov003_0211df3c;
-
-struct Unkov003_020d11d4C {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x1];
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
-    /* 4 */ u8 pad_04[0x8];
-};
-
-struct Unkov003_020d11d4D {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ u8 mUnk_06;
-    /* 7 */ u8 mUnk_07;
-    /* 8 */ u8 pad_08[0x1];
-    /* 9 */ u8 mUnk_09;
-    /* a */ u8 mUnk_0a;
-    /* b */ u8 mUnk_0b;
-    /* c */ u8 pad_0c[0x8];
-};
 
 class CCaptureCommandManage : public CCaptureCommandManageData {
 public:
     CCaptureCommandManage();
     virtual ~CCaptureCommandManage();
-    virtual void func_v2(struct Unkov003_020d11d4B *a1);
+    virtual void func_v2(void *a1, s32 a2);
     virtual void func_v3(void *a1, s32 a2);
     virtual void func_v4(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5, u8 a6);
     virtual void func_v5(s32 a1, s32 a2, s32 a3, u16 a4);
 
+    void func_ov003_020d0848();
+    void func_ov003_020d0958(CCaptureContext *a1);
+    void func_ov003_020d0990();
+    void func_ov003_020d0bac();
     void func_ov003_020d0c58();
+    void func_ov003_020d0fd4();
+    void func_ov003_020d1038();
+    void func_ov003_020d1098();
+    s32 func_ov003_020d10e4();
+    void func_ov003_020d1110(s32 a1);
+    void func_ov003_020d114c(s32 a1);
+    void func_ov003_020d1168(s32 a1);
+    s32 func_ov003_020d1188(s32 a1);
+    void func_ov003_020d14b4(s32 a1, s32 a2);
+    void func_ov003_020d14ec(s32 a1);
+    void func_ov003_020d15cc(s32 a1, s32 a2, s32 a3, u16 a4, u8 a5, u16 a6);
 
-    /* 004 */ u8 mUnk_04;
-    /* 005 */ u8 mUnk_05;
-    /* 006 */ u8 mUnk_06;
-    /* 007 */ u8 mUnk_07;
-    /* 008 */ struct Unkov003_020d11d4C mUnk_08[4];
-    /* 038 */ struct Unkov003_020d11d4D mUnk_38[8];
-    /* 0d8 */ u8 pad_d8[0x4];
     /* 0dc */ CCaptureContext *mUnk_dc;
     /* 0e0 */ s32 mUnk_e0[8];
-    /* 100 */ u8 mUnk_100[1];
-    /* 101 */ u8 pad_101[0xb];
+    /* 100 */ u8 mUnk_100[8];
+    /* 108 */ u8 pad_108[0x4];
     /* 10c */ CCaptureCommandManageData mUnk_10c;
+    /* 1e8 */ s32 mUnk_1e8;
 };
 
 class CCapturePlayerData {
@@ -147,13 +129,6 @@ struct Unkov003_020d0fd4Z {
     /* 0 */ s32 pad_00[3];
 };
 
-struct Unkov003_020d0fd4X {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ struct Unkov003_020d0fd4Z mUnk_08;
-    /* 14 */ s32 pad_14[50];
-    /* dc */ struct Unkov003_020d0fd4Y *mUnk_dc;
-};
-
 struct Unkov003_020d0fd4Y {
     /* 00 */ s32 pad_00[4];
     /* 10 */ s32 mUnk_10;
@@ -180,14 +155,6 @@ struct Unkov003_020d114cZ {
 struct Unkov003_020d114cY {
     /* 00 */ u8 pad_00[0x3e];
     /* 3e */ struct Unkov003_020d114cZ mUnk_3e[1];
-};
-
-struct Unkov003_020d1168 {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ u8 mUnk_08;
-    /* 9 */ u8 mUnk_09;
-    /* a */ u8 mUnk_0a;
-    /* b */ u8 mUnk_0b;
 };
 
 struct Unkov003_020f2690 {
@@ -365,20 +332,6 @@ struct Unkov003_020f217c {
     /* 3c00 */ struct Unk01ff8050B *mUnk_3c00;
 };
 
-struct Unkov003_020f0fa4 {
-    /* 0000 */ struct Unk01ff8050B *mUnk_00;
-    /* 0004 */ u8 pad_04[0x4];
-    /* 0008 */ s32 mUnk_08;
-    /* 000c */ u8 pad_0c[0x10];
-    /* 001c */ s32 mUnk_1c;
-    /* 0020 */ u8 pad_20[0x2c];
-    /* 004c */ struct Unkov003_020f217c mUnk_4c;
-    /* 3c50 */ u8 pad_3c50[0x1d0];
-    /* 3e20 */ struct Unk01ff8050B *mUnk_3e20;
-    /* 3e24 */ u8 pad_3e24[0x165];
-    /* 3f89 */ u8 mUnk_3f89;
-};
-
 struct Unkov003_020f24c0 {
     /* 000 */ u8 pad_00[0x1e4];
     /* 1e4 */ u16 mUnk_1e4;
@@ -419,21 +372,10 @@ struct Unkov003_020f7b88B {
     /* 0 */ struct Unkov003_020f7b88C mUnk_00[1];
 };
 
-struct Unkov003_020d1188;
-s32 func_ov003_020d1188(CCaptureCommandManage *a0, s32 a1);
-
 extern u8 data_ov003_0211e558[];
-extern struct Unk02012f04B data_ov003_02122174;
+extern class CCapturePokemonManage data_ov003_02122174;
 
 void *func_ov003_020d0fc4(void);
-void func_ov003_020d0fd4(struct Unkov003_020d0fd4X *a0);
-void func_ov003_020d1038(CCaptureCommandManage *a0);
-void func_ov003_020d1098(s32 a0);
-s32 func_ov003_020d10e4(CCaptureCommandManage *a0);
-void func_ov003_020d114c(CCaptureCommandManage *a0, s32 a1);
-struct Unkov003_020d1168 *func_ov003_020d1168(struct Unkov003_020d1168 *a0, s32 a1);
-void func_ov003_020d14b4(CCaptureCommandManage *a0, s32 a1, s32 a2);
-void func_ov003_020d14ec(CCaptureCommandManage *a0, s32 a1);
 struct Unkov003_020d1634 *func_ov003_020d1634(void);
 s32 func_ov003_020d1644(void);
 s32 func_ov003_020d1660(void);
@@ -447,8 +389,6 @@ s32 func_ov003_020d179c(s32 a0);
 struct Unkov003_020d17c8 *func_ov003_020d17c8(s32 a0);
 s32 func_ov003_020d17f8(s32 a0);
 struct Unkov003_020d1110;
-void func_ov003_020d1110(CCaptureCommandManage *a0, s32 a1);
-void func_ov003_020d15cc(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u8 a5, u16 a6);
 s32 func_ov003_020d1824(s32 a0);
 void func_ov003_020d185c(struct Unkov003_020d185cZ *a0, s32 a1);
 void func_ov003_020d188c(struct Unkov003_020d188c *a0);

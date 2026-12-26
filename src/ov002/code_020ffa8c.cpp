@@ -33,12 +33,12 @@
 
 extern "C" s32 func_ov002_020f88ac(...);
 
-void func_ov002_020ffa8c(struct Unkov002_020ffa8cY *a0, s32 a1) {
-    ((CFieldWildPokemon *) a0)->func_v48(9);
-    func_02010968(a0, a1);
-    a0->mUnk_bb4 = a1;
-    a0->mUnk_bac = 0;
-    a0->mUnk_bb0 = 0;
+void CFieldWildPokemon::func_v64(s32 a1) {
+    func_v48(9);
+    ::func_02010968(this, a1);
+    mUnk_bb4 = a1;
+    mUnk_bac = 0;
+    mUnk_bb0 = 0;
 }
 
 CFieldPokemonScriptManage::CFieldPokemonScriptManage() : mUnk_04(0) {}
@@ -233,8 +233,7 @@ void CFieldPlayer::func_v2(s32 a1) {
         }
     }
     if (data_ov002_021260e0->mUnk_1f14 == 1) {
-        ::func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0,
-                              (struct Unkov002_020ec880Z *) &mUnk_808, 1);
+        data_ov002_021298b0.func_ov002_020ec880(&mUnk_808, 1);
     }
     if (mUnk_880 > 0) {
         mUnk_880 -= a1;
@@ -266,13 +265,13 @@ static inline s32 abs0210026c(s32 a) {
 static inline s32 mul0210026c(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
-static inline void func_ov002_0210026c_set(struct Unkov002_0210026cY *a0, s32 a1, s32 a2) {
-    a0->mUnk_b0 = 1;
-    a0->mUnk_c4 = a1;
-    a0->mUnk_c8 = a2;
+static inline void func_ov002_0210026c_set(CFieldPlayer *a0, s32 a1, s32 a2) {
+    a0->mUnk_b0.mUnk_00 = 1;
+    a0->mUnk_b0.mUnk_14 = a1;
+    a0->mUnk_b0.mUnk_18 = a2;
 }
 
-void func_ov002_0210026c(struct Unkov002_0210026cY *a0, s32 a1, struct Unkov002_0210026cX *a2, s32 a3, s32 a4, s32 a5) {
+void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
     Unk020031ac *v2;
     s32 v5;
@@ -285,16 +284,16 @@ void func_ov002_0210026c(struct Unkov002_0210026cY *a0, s32 a1, struct Unkov002_
     s32 angle;
 
     v1 = 0;
-    v2 = ((CActor *) a0)->func_v11();
+    v2 = func_v11();
     delta.mUnk_00 = a2->mUnk_00 - v2->mUnk_00;
     delta.mUnk_04 = a2->mUnk_04 - v2->mUnk_04;
     v5 = FX_Atan2Idx(delta.mUnk_04, delta.mUnk_00);
-    v6 = a0->mUnk_7f8 * a4;
+    v6 = mUnk_7f8 * a4;
     target.mUnk_00 = v2->mUnk_00 + mul0210026c(v6, FX_SinCosTable_[(v5 >> 4 << 1) + 1]);
     target.mUnk_04 = v2->mUnk_04 + mul0210026c(v6, FX_SinCosTable_[v5 >> 4 << 1]);
     v10 = 0;
     if (((UnkStruct_020f80d0 *) ((struct Unkov002_020f83c4D **) (&data_ov002_02129914)))
-            ->func_ov002_020f83c4((struct Unkov002_020f83c4B *) v2, a0->mUnk_828 != 0 ? 0xe000 : 0x7000,
+            ->func_ov002_020f83c4((struct Unkov002_020f83c4B *) v2, mUnk_828 != 0 ? 0xe000 : 0x7000,
                                   (struct Unkov002_020f83c4C *) (&hit)) != 0) {
         delta.mUnk_00 = hit.mUnk_00 - v2->mUnk_00;
         delta.mUnk_04 = hit.mUnk_04 - v2->mUnk_04;
@@ -318,7 +317,7 @@ void func_ov002_0210026c(struct Unkov002_0210026cY *a0, s32 a1, struct Unkov002_
         delta.mUnk_04 = target.mUnk_04 - v2->mUnk_04;
     } else {
         if (a1 != 0) {
-            if (func_ov002_020f88ac(a1, v2, &target, a0->mUnk_828 != 0 ? 0xe000 : 0x7000, 2, &hit, &angle, 0, 2) != 0) {
+            if (func_ov002_020f88ac(a1, v2, &target, mUnk_828 != 0 ? 0xe000 : 0x7000, 2, &hit, &angle, 0, 2) != 0) {
                 target = hit;
                 v1 = 1;
             }
@@ -329,25 +328,25 @@ void func_ov002_0210026c(struct Unkov002_0210026cY *a0, s32 a1, struct Unkov002_
         }
     }
     if (a3 != 0) {
-        ((CActor *) a0)->func_v5(a3, 0);
+        func_v5(a3, 0);
     }
     if (a3 == 2) {
-        a0->mUnk_7f4 = 1;
+        mUnk_7f4 = 1;
     }
     if (abs0210026c(delta.mUnk_00) < 0xcc && abs0210026c(delta.mUnk_04) < 0xcc) {
         if (a5 != 0) {
-            func_02010968(a0, v5);
+            ::func_02010968(this, v5);
         }
-        Unk020031ac *pos = ((CActor *) a0)->func_v11();
-        func_ov002_0210026c_set(a0, pos->mUnk_00, pos->mUnk_04);
+        Unk020031ac *pos = func_v11();
+        func_ov002_0210026c_set(this, pos->mUnk_00, pos->mUnk_04);
         return;
     }
-    if (a0->mUnk_7f4 != 3) {
+    if (mUnk_7f4 != 3) {
         if (a5 != 0) {
-            func_02010968(a0, v5);
+            ::func_02010968(this, v5);
         }
     }
-    func_ov002_0210026c_set(a0, target.mUnk_00, target.mUnk_04);
+    func_ov002_0210026c_set(this, target.mUnk_00, target.mUnk_04);
 }
 
 s32 func_ov002_021005e0(CFieldPlayer *a0) {

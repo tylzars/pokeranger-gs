@@ -27,7 +27,7 @@ public:
     virtual void func_v50(void *a1, s32 a2, s32 a3);
     virtual s32 func_v52();
     virtual s32 func_v53(s32 a1, s32 a2);
-    s32 func_ov002_020f460c(s32 a1);
+    virtual s32 func_v62(s32 a1);
     void func_ov002_020f4670(s32 a1);
 
     /* 924 */ s32 mUnk_924;

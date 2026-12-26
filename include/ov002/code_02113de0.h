@@ -4,6 +4,8 @@
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020d4140.h"
 #include "ov002/code_0210d3ec.h"
+#include "ov002/code_02105590.h"
+#include "ov002/code_0211192c.h"
 
 class CCommuWaitingRoom;
 
@@ -50,8 +52,8 @@ struct Unk02113de0 : Unk02113de0A {
 };
 
 extern struct UnkStruct_020ed510B data_ov002_021298fc;
-extern struct CFieldActorManage data_ov002_02129960;
-extern struct CFieldActorManage data_ov002_0212c968;
+extern CFieldNpcManage data_ov002_02129960;
+extern CCommuWarpPointManage data_ov002_0212c968;
 
 #ifdef __cplusplus
 extern "C" {

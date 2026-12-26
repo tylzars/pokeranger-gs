@@ -1,4 +1,6 @@
+#include "ov003/code_020f3408.h"
 #include "ov003/code_020fcd54.h"
+#include "ov003/code_020f81fc.h"
 #include "code_02094ec4.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -35,11 +37,10 @@
 #include "main/code_0204b960.h"
 
 s32 CCaptureIntrusionState::func_v2() {
-    func_ov003_020f91e0(
-        (Unkov003_020f91e0_2 *) (Unkov003_020f91e0 *) ((CCaptureContext *) data_ov003_0211e224.mUnk_00)->mUnk_54);
+    ((CCaptureContext *) data_ov003_0211e224.mUnk_00)->mUnk_54->func_ov003_020f91e0();
 }
 
-s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, Unkov003_0211df3c *a3, u8 *a4) {
+s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
     s32 i;
     s32 j;
     s32 d;
@@ -53,7 +54,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, Unk
     switch (mUnk_0c) {
         case 0:
             if (mUnk_1c == NULL) {
-                mUnk_20 = func_ov003_020f928c(a);
+                mUnk_20 = a->func_ov003_020f928c();
                 mUnk_1c = (Unkov003_020fd260 *) func_02094f20(mUnk_20, 0x30, 0, (s32(*)(...)) func_ov003_020fd240, 0);
             }
             for (i = 0; i < mUnk_20; i++) {
@@ -64,7 +65,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, Unk
                 b.mUnk_04 = 0x58000;
                 c.mUnk_00 = (i * 40 + 0x58) << 12;
                 c.mUnk_04 = 0x58000;
-                func_ov003_020fd260(&mUnk_1c[i], a, i, func_ov003_020f9294(a, i), b, c);
+                func_ov003_020fd260(&mUnk_1c[i], a, i, a->func_ov003_020f9294(i), b, c);
             }
             mUnk_10 = 0;
             mUnk_14 = 0;
@@ -108,7 +109,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, Unk
             }
             break;
         case 4:
-            d = func_ov003_020f9330(a);
+            d = a->func_ov003_020f9330();
 
             if (d != 0) {
                 for (j = 0; j < 4; j++) {
@@ -161,7 +162,7 @@ s32 func_ov003_020fcc84(...);
 void CCaptureIntrusionState::func_v3() {
     s32 v1;
 
-    func_ov003_020f91dc((s32) (*(CCaptureContext **) &data_ov003_0211e224)->mUnk_54);
+    (*(CCaptureContext **) &data_ov003_0211e224)->mUnk_54->func_ov003_020f91dc();
     for (s32 i = 0; i < mUnk_20; i++) {
         func_ov003_020fd454((Unkov003_020fd454 *) &mUnk_1c[i]);
     }
@@ -260,7 +261,7 @@ void func_ov003_020fd36c(Unkov003_020fd260_2 *a0) {
     if (v1 >= 0xa) {
         a0->mUnk_20 = a0->mUnk_18;
         a0->mUnk_24 = a0->mUnk_1c;
-        func_ov003_020f92a4((Unkov003_020f92a4 *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_2c);
+        ((Unkov003_020f8eacT *) a0->mUnk_04)->func_ov003_020f92a4(a0->mUnk_08, a0->mUnk_2c);
         func_ov003_020fd494((Unkov003_020fd260 *) a0, 2);
         return;
     }
@@ -330,7 +331,7 @@ s32 func_ov003_020fd550(CCaptureDataChangeState *a0, CCaptureContext *a1) {
     struct Unkov003_020fd550X *v2;
     s32 v3;
     void *v5;
-    s32 v7;
+    CCapturePokemonManage *v7;
     struct Unkov003_020fd550X *v8;
     s32 v9;
     struct Unkov003_020fd550W **v10;
@@ -360,11 +361,11 @@ s32 func_ov003_020fd550(CCaptureDataChangeState *a0, CCaptureContext *a1) {
                         ((UnkStruct_020b617c *) v5)->func_02021d6c(0xbc);
                     }
                     ((UnkStruct_020b617c *) v5)->func_02021c40(0x100);
-                    v7 = (*(s32 *) &data_ov003_0211e22c);
-                    if (func_ov003_020f3ef4((Unk02012f04B *) v7) != 0) {
-                        func_ov003_020f3f4c(v7);
-                    } else if (func_ov003_020f3fa0((Unk02012f04B *) v7) != 0) {
-                        func_ov003_020f3ff8((Unk02012f04B *) v7);
+                    v7 = data_ov003_0211e22c;
+                    if (v7->func_ov003_020f3ef4() != 0) {
+                        v7->func_ov003_020f3f4c();
+                    } else if (v7->func_ov003_020f3fa0() != 0) {
+                        v7->func_ov003_020f3ff8();
                     }
                     a0->mUnk_08 = 0;
                     a0->mUnk_0a = 1;

@@ -36,7 +36,7 @@ class CCaptureCheckReleaseState : public CCaptureState {
 public:
     CCaptureCheckReleaseState();
     ~CCaptureCheckReleaseState();
-    s32 func_ov003_020fc174(struct Unkov003_020fc174B *a1, s32 a2, struct Unkov003_0211df3c *a3, u8 *a4);
+    s32 func_ov003_020fc174(struct Unkov003_020fc174B *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
     s32 func_ov003_020fc6b8(struct Unkov003_020fc174B *a1);
     s32 func_ov003_020fc9fc();
     virtual void Init(CCaptureContext *a1);
@@ -64,7 +64,7 @@ public:
     CCaptureIntrusionState();
     struct Unkov003_020fd260 *func_ov003_020fcc84();
     void func_ov003_020fcd44(s32 a1);
-    s32 func_ov003_020fcd54(CCaptureContext *a1, s32 a2, struct Unkov003_0211df3c *a3, u8 *a4);
+    s32 func_ov003_020fcd54(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
     virtual void Init(CCaptureContext *a1);
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
     virtual s32 func_v2();

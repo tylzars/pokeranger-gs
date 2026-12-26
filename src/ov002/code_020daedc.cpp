@@ -294,22 +294,22 @@ void CFieldNormalStateBase::func_v0(CFieldContext *a1) {
     }
     data_020b617c.func_02022028();
     v1->mUnk_2184->func_ov002_02116a40_inline();
-    v1->mUnk_10c = 0;
+    v1->mUnk_b0.mUnk_5c = 0;
 }
 
 void CFieldNormalStateBase::func_v5(CFieldContext *a1, s32 a2) {
-    s32 v1;
+    CFieldPlayerControl *v1;
 
-    v1 = (s32) mUnk_04;
+    v1 = (CFieldPlayerControl *) mUnk_04;
     if (v1 == 0) {
         return;
     }
-    func_ov002_02101680(v1);
-    func_ov002_02101b8c((s32) mUnk_04, (s32) a1);
+    v1->func_ov002_02101680();
+    ((CFieldPlayerControl *) mUnk_04)->func_ov002_02101b8c(a1);
 }
 
 void CFieldNormalStateBase::Proc(CFieldContext *a1, s32 a2) {
-    UnkStruct_0210132c *v1;
+    CFieldPlayerControl *v1;
     CFieldContext *v2;
     CFieldPlayer *v3;
     s32 v4;
@@ -321,7 +321,7 @@ void CFieldNormalStateBase::Proc(CFieldContext *a1, s32 a2) {
 
     v1 = mUnk_04;
     if (v1) {
-        v1->func_ov002_02101bac(a1);
+        v1->func_v9(a1);
     }
     v2 = data_ov002_021260e0;
     v3 = v2->func_v11(-1);
@@ -352,7 +352,7 @@ void CFieldNormalStateBase::func_v4(CFieldContext *a1) {
     if (a1->mUnk_1f18 != 0x11) {
         a1->mUnk_2184->func_ov002_020d4140_inline2();
     }
-    a1->mUnk_10c = 0;
+    a1->mUnk_b0.mUnk_5c = 0;
     a1->func_ov002_020da430();
 }
 
@@ -361,7 +361,7 @@ inline CFieldTouchable::~CFieldTouchable() {}
 inline CFieldButtonable::~CFieldButtonable() {}
 
 CFieldNormalState::CFieldNormalState() {
-    mUnk_04 = (UnkStruct_0210132c *) &mUnk_08;
+    mUnk_04 = &mUnk_08;
 }
 
 void CFieldNormalState::func_v0(CFieldContext *a1) {
@@ -425,7 +425,7 @@ void CFieldNormalState::func_v4(CFieldContext *a1) {
 
     v1 = (p1->mUnk_1f24 & 2) ? 0 : 1;
     if (v1 == 0 && p1->mUnk_1f18 != 0x16) {
-        func_ov002_021048f4((UnkStruct_0210132c *) &mUnk_08);
+        func_ov002_021048f4(&mUnk_08);
     }
     CFieldNormalStateBase::func_v4((CFieldContext *) p1);
     data_020b6468.mUnk_7ec = 0;

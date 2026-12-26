@@ -344,7 +344,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
                 return;
             }
             p->func_0201cec8();
-            mUnk_54->func_v22(a->mUnk_120);
+            mUnk_54->func_v22(a->mUnk_b0.mUnk_70);
             ((CFieldPokemon *) mUnk_58)->func_ov002_020fa110();
             mUnk_04 = 20;
             break;

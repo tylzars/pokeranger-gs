@@ -29,7 +29,10 @@ public:
     virtual void func_v3();
     virtual void func_v4(CFieldContext *a1);
     s32 func_ov002_020e2eb4();
+    void func_ov002_020e2fb0();
+    void func_ov002_020e2fbc(u8 *a1);
     void func_ov002_020e2ec8(s32 a1, s32 a2, s32 a3);
+    void func_ov002_020e2ef0(s32 a1, s32 a2, s8 *a3);
     void func_ov002_020e2f54(struct Unk02026704Y *a1, s32 a2);
 
     /* 004 */ struct UnkStruct_020f6224 mUnk_04;

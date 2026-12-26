@@ -216,47 +216,47 @@ CSkyColorFilter::CSkyColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
     mUnk_04 = -0x80000001;
 }
 
-void func_ov003_02101e2c(Unkov003_02101e2c *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    a0->mUnk_24 = 0;
-    a0->mUnk_20 = a3;
-    a0->mUnk_18 = a1 << 0xc;
-    a0->mUnk_1c = a2 << 0xc;
-    a0->mUnk_04 = a4;
-    a0->mUnk_0c = (a0->mUnk_0c | 1) & ~2;
+void CSkyColorFilter::func_ov003_02101e2c(s32 a1, s32 a2, s32 a3, s32 a4) {
+    mUnk_24 = 0;
+    mUnk_20 = a3;
+    mUnk_18 = a1 << 0xc;
+    mUnk_1c = a2 << 0xc;
+    mUnk_04 = a4;
+    mUnk_0c = (mUnk_0c | 1) & ~2;
 }
 
-void func_ov003_02101e64(Unkov003_02101e64 *a0, s32 a1) {
+void CSkyColorFilter::func_ov003_02101e64(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
 
-    if ((a0->mUnk_0c & 1) == 0) {
+    if ((mUnk_0c & 1) == 0) {
         return;
     }
-    v1 = a0->mUnk_20;
+    v1 = mUnk_20;
     if (v1 != 0) {
-        v2 = a0->mUnk_18;
-        a0->mUnk_14 = v2 + a0->mUnk_24 * (a0->mUnk_1c - v2) / v1;
+        v2 = mUnk_18;
+        mUnk_14 = v2 + mUnk_24 * (mUnk_1c - v2) / v1;
     }
-    v3 = a0->mUnk_24 + a1;
-    a0->mUnk_24 = v3;
-    if (v3 < a0->mUnk_20) {
+    v3 = mUnk_24 + a1;
+    mUnk_24 = v3;
+    if (v3 < mUnk_20) {
         return;
     }
-    a0->mUnk_24 = 0;
-    a0->mUnk_20 = 0;
-    a0->mUnk_14 = a0->mUnk_1c;
-    a0->mUnk_0c = a0->mUnk_0c | 2;
-    if (a0->mUnk_14 <= 0) {
-        a0->mUnk_0c = a0->mUnk_0c & ~1;
+    mUnk_24 = 0;
+    mUnk_20 = 0;
+    mUnk_14 = mUnk_1c;
+    mUnk_0c = mUnk_0c | 2;
+    if (mUnk_14 <= 0) {
+        mUnk_0c = mUnk_0c & ~1;
     }
 }
 
-void func_ov003_02101ef8(Unkov003_02101ef8 *a0) {
-    if ((a0->mUnk_0c & 1) == 0) {
+void CSkyColorFilter::func_ov003_02101ef8() {
+    if ((mUnk_0c & 1) == 0) {
         return;
     }
-    func_0200ce9c(&data_020ab4a0, (Unk0200cef8 *) a0);
+    func_0200ce9c(&data_020ab4a0, (Unk0200cef8 *) this);
 }
 
 s32 CSkyColorFilter::func_v2(s32 a1, Unk020291bcB *a2) {
@@ -406,8 +406,8 @@ void func_ov003_02102248(Unkov003_02102004_4 *a0) {
     NNS_GfdRegisterNewVramTransferTask(1, a0->mUnk_04, v2, 0x20);
 }
 
-struct Unkov003_0210a16c *func_ov003_0210227c(s32 a0) {
-    return (Unkov003_0210a16c *) (Unk02012e2cZ *) ((CActorManage *) data_ov003_02123148->mUnk_e58)
+CSkyEnemyObject *func_ov003_0210227c(s32 a0) {
+    return (CSkyEnemyObject *) (Unk02012e2cZ *) ((CActorManage *) data_ov003_02123148->mUnk_e58)
         ->func_02012e2c(a0 | 0x10000000);
 }
 
@@ -445,22 +445,22 @@ s32 func_ov003_02102334(Unkov003_02102e28 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unkov003_02101e2c *v4;
+    CSkyColorFilter *v4;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
     v3 = a0->mUnk_08;
-    v4 = (Unkov003_02101e2c *) &data_ov003_02123148->mUnk_cfc;
+    v4 = &data_ov003_02123148->mUnk_cfc;
     if (v4 != 0) {
-        func_ov003_02101e2c(v4, v1, v2, v3, 0x10000);
+        v4->func_ov003_02101e2c(v1, v2, v3, 0x10000);
     }
     return 0;
 }
 
 s32 func_ov003_02102370(void) {
-    struct Unkov003_02101ef8 *v1;
+    CSkyColorFilter *v1;
 
-    v1 = (Unkov003_02101ef8 *) &data_ov003_02123148->mUnk_cfc;
+    v1 = &data_ov003_02123148->mUnk_cfc;
     if (v1 != 0) {
         return (v1->mUnk_0c & 2) == 0;
     }

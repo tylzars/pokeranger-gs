@@ -1,3 +1,4 @@
+#include "ov003/code_020f3408.h"
 #include "ov003/code_020fd768.h"
 #include "ov002/code_020d6408.h"
 #include "ov003/code_020d00c0_ov003.h"
@@ -285,7 +286,7 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             break;
         }
         case 40:
-            return func_ov003_020f3c0c(data_ov003_0211e22c);
+            return data_ov003_0211e22c->func_ov003_020f3c0c();
         case 55: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;

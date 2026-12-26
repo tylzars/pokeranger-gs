@@ -274,7 +274,7 @@ void CSkyEnemyObject::func_v2(s32 a1) {
     switch (mUnk_1d4) {
         case 7:
             func_ov003_021113a4(this);
-            func_ov003_021112d4((Unkov003_0210a16c *) this);
+            func_ov003_021112d4(this);
             func_ov003_02111c24();
             mUnk_1d4 = 0;
             break;
@@ -314,17 +314,17 @@ void CSkyEnemyObject::func_v2(s32 a1) {
             func_ov003_021106e4((Unkov003_021106e4Z *) this);
             break;
         case 16:
-            func_ov003_02110a3c((Unkov003_0210a16c *) this);
+            func_ov003_02110a3c(this);
             break;
     }
     if (mUnk_1e8 & 0x1000) {
         return;
     }
     func_ov003_02111ac8(this);
-    func_ov003_02111bb8((Unkov003_0210a16c *) this);
+    func_ov003_02111bb8(this);
     func_ov003_02110f5c((Unkov003_02110f5cY *) this);
     func_ov003_02110ad4((Unkov003_02110ad4Z *) this);
-    func_ov003_02110d1c((Unkov003_0210a16c *) this);
+    func_ov003_02110d1c(this);
     func_ov003_0210a6ac(0, 0);
     CSkyActor::func_v2(a1);
     if (mUnk_1e8 & 1) {
@@ -548,7 +548,7 @@ s32 func_ov003_02110478(Unkov003_0210a16c_4 *a0) {
     if ((v10 <= 0x4000 || v9 <= 0x258000) && v9 <= 0x5dc000) {
         return 0x5dc000;
     }
-    func_ov003_021112d4((Unkov003_0210a16c *) a0);
+    func_ov003_021112d4((CSkyEnemyObject *) a0);
     a0->mUnk_1e8 = a0->mUnk_1e8 | 1;
     set478((s32 *) &a0->mUnk_1dc, a0->mUnk_740);
     if ((*(u32 *) &a0->mUnk_1e8 & 0x800000) == 0) {
@@ -611,7 +611,7 @@ void func_ov003_021105c4(Unkov003_021105c4Z *a0) {
     a0->mUnk_768 = 0;
     a0->mUnk_1e8 &= ~0x30400000;
     a0->mUnk_1e8 &= ~0xc0000;
-    func_ov003_02111b78((Unkov003_0210a16c *) a0, 0, 0x3c);
+    func_ov003_02111b78((CSkyEnemyObject *) a0, 0, 0x3c);
     a0->mUnk_c90 = -1;
     a0->mUnk_c94 = a0->mUnk_1dc;
     a0->mUnk_c98 = a0->mUnk_1e0;

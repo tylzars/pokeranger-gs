@@ -32,32 +32,32 @@
 #include "main/code_02010000.h"
 
 Unkov003_0211e228::~Unkov003_0211e228() {
-    func_ov003_020f82d4(this);
+    func_ov003_020f82d4();
 }
 
-void func_ov003_020f8228(Unkov003_0211e228 *a0, void *a1) {
+void Unkov003_0211e228::func_ov003_020f8228(void *a1) {
     s32 v2;
     s32 v3;
 
-    a0->mUnk_1c8 = 0x18;
-    a0->mUnk_1c0 = (s32) new CCapturePokemonSkill[a0->mUnk_1c8];
-    for (v2 = 0; v2 < a0->mUnk_1c8; v2++) {
-        func_02052e78((Unk02052e78X_2 *) (a0->mUnk_1c0 + v2 * 0x40c), 0x10, (u8 *) a1);
+    mUnk_1c8 = 0x18;
+    mUnk_1c0 = new CCapturePokemonSkill[mUnk_1c8];
+    for (v2 = 0; v2 < mUnk_1c8; v2++) {
+        func_02052e78((Unk02052e78X_2 *) &mUnk_1c0[v2], 0x10, (u8 *) a1);
     }
     v3 = 0;
-    a0->mUnk_1c4 = v3;
+    mUnk_1c4 = v3;
     do {
-        func_ov003_020f7d64(&a0->mUnk_00[v3]);
+        func_ov003_020f7d64(&mUnk_00[v3]);
         v3++;
     } while (v3 < 8);
 }
 
-void func_ov003_020f82d4(Unkov003_0211e228 *a0) {
+void Unkov003_0211e228::func_ov003_020f82d4() {
     s32 v3;
     s32 v2;
     s32 v1;
 
-    v1 = (s32) a0;
+    v1 = (s32) this;
     v2 = 0;
     do {
         func_ov003_020f8140((Unkov003_020f8140 *) v1);
@@ -65,60 +65,60 @@ void func_ov003_020f82d4(Unkov003_0211e228 *a0) {
         v2++;
         v1 += 0x38;
     } while (v2 < 8);
-    v3 = a0->mUnk_1c0;
+    v3 = (s32) mUnk_1c0;
     if (v3 != 0) {
         delete[] (CPokemonSkill *) v3;
-        a0->mUnk_1c0 = 0;
+        mUnk_1c0 = 0;
     }
-    a0->mUnk_1c4 = 0;
+    mUnk_1c4 = 0;
 }
 
-void func_ov003_020f833c(Unkov003_0211e228 *a0) {
+void Unkov003_0211e228::func_ov003_020f833c() {
 
     for (s32 v2 = 0; v2 < 8; v2++) {
-        func_ov003_020f8140((Unkov003_020f8140 *) &a0->mUnk_00[v2]);
-        func_ov003_020f7d70(&a0->mUnk_00[v2]);
+        func_ov003_020f8140((Unkov003_020f8140 *) &mUnk_00[v2]);
+        func_ov003_020f7d70(&mUnk_00[v2]);
     }
-    a0->mUnk_1c4 = 0;
+    mUnk_1c4 = 0;
 }
 
-void func_ov003_020f8378(Unkov003_0211e228 *a0, s32 a1) {
+void Unkov003_0211e228::func_ov003_020f8378(s32 a1) {
     for (s32 v2 = 0; v2 < 8; v2++) {
-        func_ov003_020f7dc4((Unkov003_020f8084 *) &a0->mUnk_00[v2], a1);
+        func_ov003_020f7dc4((Unkov003_020f8084 *) &mUnk_00[v2], a1);
     }
 }
 
-void func_ov003_020f83a8(Unkov003_0211e228 *a0) {
+void Unkov003_0211e228::func_ov003_020f83a8() {
 
     for (s32 v2 = 0; v2 < 8; v2++) {
-        func_ov003_020f7ebc((Unkov003_020f7ebc *) &a0->mUnk_00[v2]);
+        func_ov003_020f7ebc((Unkov003_020f7ebc *) &mUnk_00[v2]);
     }
 }
 
-struct Unkov003_020f7d70 *func_ov003_020f83d0(Unkov003_020f7d70 *a0) {
+struct Unkov003_020f7d70 *Unkov003_0211e228::func_ov003_020f83d0() {
     for (s32 i = 0; i < 8; i++) {
-        if (a0[i].mUnk_34 == 0) {
-            func_ov003_020f7d64(&a0[i]);
-            a0[i].mUnk_34 = 1;
-            return &a0[i];
+        if (mUnk_00[i].mUnk_34 == 0) {
+            func_ov003_020f7d64(&mUnk_00[i]);
+            mUnk_00[i].mUnk_34 = 1;
+            return &mUnk_00[i];
         }
     }
     return NULL;
 }
 
-struct Unkov003_020f7efcZ *func_ov003_020f8424(Unkov003_0211e228 *a0) {
+CCapturePokemonSkill *Unkov003_0211e228::func_ov003_020f8424() {
     s32 v3;
     s32 v2;
     s32 v1;
 
-    v1 = a0->mUnk_1c8;
+    v1 = mUnk_1c8;
     v2 = 0;
     if (v1 > 0) {
-        v3 = a0->mUnk_1c4;
+        v3 = mUnk_1c4;
         do {
             if ((v3 & (1 << v2)) == 0) {
-                a0->mUnk_1c4 = a0->mUnk_1c4 | (1 << v2);
-                return (Unkov003_020f7efcZ *) (v2 * 0x40c + a0->mUnk_1c0);
+                mUnk_1c4 = mUnk_1c4 | (1 << v2);
+                return &mUnk_1c0[v2];
             }
             v2++;
         } while (v2 < v1);
@@ -136,7 +136,7 @@ void Unkov003_0211e228::func_ov003_020f8478(void *a1) {
         return;
     }
     do {
-        if ((s32) a1 == mUnk_1c0 + v1 * 0x40c) {
+        if (a1 == &mUnk_1c0[v1]) {
             ((CPokemonSkill *) a1)->func_02053128();
             mUnk_1c4 = mUnk_1c4 & ~(1 << v1);
         }
@@ -144,10 +144,10 @@ void Unkov003_0211e228::func_ov003_020f8478(void *a1) {
     } while (v1 < mUnk_1c8);
 }
 
-void func_ov003_020f84e0(Unkov003_0211e228 *a0) {
+void Unkov003_0211e228::func_ov003_020f84e0() {
 
     for (s32 v2 = 0; v2 < 8; v2++) {
-        func_ov003_020f8140((Unkov003_020f8140 *) &a0->mUnk_00[v2]);
+        func_ov003_020f8140((Unkov003_020f8140 *) &mUnk_00[v2]);
     }
 }
 

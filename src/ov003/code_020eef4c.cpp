@@ -92,7 +92,7 @@ void CCapturePokemon::func_v26() {
     a0->mUnk_23e = 0;
     a0->mUnk_241 = 0;
     a0->mUnk_244 = 0;
-    a0->mUnk_2c38 = (int) ((Unkov003_020f7d70 *) func_ov003_020f83d0((Unkov003_020f7d70 *) &data_ov003_021222c0));
+    a0->mUnk_2c38 = (int) ((Unkov003_020f7d70 *) data_ov003_021222c0.func_ov003_020f83d0());
     v1 = &a0->mUnk_250;
     v2 = 0;
     do {

@@ -1,3 +1,4 @@
+#include "ov002/code_020d8404_ov002.h"
 #include "ov002/code_020d8cf8.h"
 #include "types.h"
 #include "ov002/code_020f6224.h"
@@ -69,10 +70,11 @@ void CFieldContext::func_ov002_020d8cf8(s32 a, s32 b) {
             p->mUnk_860_3 = 1;
             p->mUnk_824.mUnk_0c = 0x3000;
             func_ov002_020d8cf8_inline2(p, a, c);
-            struct UnkStruct_020ea134 *q = ((CFieldPokemon *) mUnk_12c)->mUnk_804;
-            q->func_ov002_020d8cf8_inline((c->mUnk_4c / 2 + 1) << 12, (c->mUnk_4d / 2 + 1) << 12);
+            CFieldCompanionState *q = ((CFieldPokemon *) mUnk_12c)->mUnk_804;
+            ((CFieldPartnerPokemonState *) q)
+                ->func_ov002_020d8cf8_inline((c->mUnk_4c / 2 + 1) << 12, (c->mUnk_4d / 2 + 1) << 12);
             q->func_ov002_020d8cf8_inline2(-((c->mUnk_4c / 2 + 10) << 12), -((c->mUnk_4d / 2 + 5) << 12));
-            q->mUnk_140 = (c->mUnk_19 / 2) << 12;
+            ((CFieldPartnerPokemonState *) q)->mUnk_140 = (c->mUnk_19 / 2) << 12;
         }
     }
 
@@ -147,5 +149,5 @@ void CFieldContext::func_ov002_020d8cf8(s32 a, s32 b) {
             }
         }
     }
-    ((struct UnkStruct_020eb454 *) &data_ov002_02129858)->func_ov002_020eb454(func_v11(-1)->func_v11());
+    data_ov002_02129858.func_ov002_020eb454(func_v11(-1)->func_v11());
 }

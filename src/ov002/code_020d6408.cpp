@@ -167,7 +167,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
     m = func_0200e724((struct Unk0200e724Z *) &mUnk_22c4, 0x18dc, 1, 5, 0, 0, 0, 0, 0, 0);
     mUnk_b0.mUnk_14 = func_v11(-1);
     mUnk_b0.mUnk_34 = 0;
-    func_ov002_020d3894((struct Unk0200d1d4_26 *) &mUnk_b0, 0);
+    mUnk_b0.func_ov002_020d3894(0);
     ((CPlayerGauge *) mUnk_2184)->func_0205a4dc(mUnk_b0.mUnk_00.mUnk_00 - 0x80000, mUnk_b0.mUnk_00.mUnk_04 - 0x60000);
     if (a->mUnk_74 == 1) {
         data_020b6468.func_02023608(4, 0);

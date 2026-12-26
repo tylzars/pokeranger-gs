@@ -38,7 +38,7 @@ void func_ov002_020d5920(CFieldContext *a0, s32 a1) {
     if ((a0->mUnk_1f24 & 2) != 0) {
         v1 = &a0->mUnk_22fc;
         v1->func_v6(a1);
-        func_ov002_020d3894((struct Unk0200d1d4_26 *) &a0->mUnk_b0, a1);
+        a0->mUnk_b0.func_ov002_020d3894(a1);
         if (a0->mUnk_21c4 != 0) {
             func_020232c8((&data_020b6468), a1);
         }
@@ -82,7 +82,7 @@ void func_ov002_020d5920(CFieldContext *a0, s32 a1) {
             G2x_SetBlendBrightness_((vu16 *) 0x4000050, 1, v9);
             break;
     }
-    a0->mUnk_c50.func_020153b8(a1, a0->mUnk_120.mUnk_00 >> 0xc, a0->mUnk_120.mUnk_04 >> 0xc);
+    a0->mUnk_c50.func_020153b8(a1, a0->mUnk_b0.mUnk_70.mUnk_00 >> 0xc, a0->mUnk_b0.mUnk_70.mUnk_04 >> 0xc);
 }
 
 void CFieldContext::func_v6() {

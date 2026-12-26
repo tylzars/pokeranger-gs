@@ -50,7 +50,7 @@ void CFieldTargetObjectTreasureBox::func_v50(void *a1, s32 a2, s32 a3) {
             if (func_v52() == 2) {
                 return;
             }
-            ((UnkVirtuals *) this)->func_v62(func_ov002_020f5544(this));
+            func_v62(func_ov002_020f5544(this));
             break;
     }
 }
@@ -81,7 +81,7 @@ void func_ov002_020f49a0(struct Unkov002_020f49a0Y *a0, struct Unkov002_020f49a0
             }
             if (v3 != 0 &&
                 v3 == data_020b99f8->func_020443e8(((struct Unkov002_020f49a0W *) data_020b8878)[v2].mUnk_08)) {
-                ((UnkVirtuals *) a0)->func_v62(v2);
+                ((CFieldTargetObjectTreasureBox *) a0)->func_v62(v2);
                 return;
             }
             ((CFieldTargetObjectTreasureBox *) a0)->func_v33(v2);
@@ -265,7 +265,7 @@ s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
         if (func_02003108(l.mUnk_00, l.mUnk_04) <= 0xc000) {
             mUnk_92c = 1;
         } else {
-            CActor *k = b->func_v13(-1)->mUnk_00[1];
+            CActor *k = b->func_v13(-1)->mUnk_04[0];
             if (k != NULL && k->mUnk_04_0) {
                 Unk020031ac m = *k->func_v11();
                 func_ov002_020f4d20_inline(m, *func_v11());

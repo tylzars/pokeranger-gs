@@ -92,5 +92,4 @@ struct Unkov002_020ea140 {
 
 void func_ov002_020e9fd8(struct Unkov002_020e9fd8 *a0, struct Unkov002_020e98a4_2 *a1);
 void func_ov002_020ea140(struct Unkov002_020ea140 *a0);
-void func_ov002_020ea54c(s32 a0, s32 a1);
 s32 func_ov002_020ea78c(CFieldPartyManage *a0, struct Unk020031ac *a1);

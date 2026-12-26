@@ -1,4 +1,5 @@
 #include "ov002/code_0211a728.h"
+#include "ov002/code_020e18b4.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
 #include "main/code_02004398.h"
@@ -228,7 +229,7 @@ s32 func_ov002_0211ab24(void) {
         v2->mUnk_148.func_02011558();
         func_ov002_020da1d0((struct Unkov002_021260e0_21 *) v1);
         func_ov002_020ea78c(&data_ov002_0212981c, v2->func_v11());
-        func_ov002_020eb454((struct CFieldActorManage *) &data_ov002_02129858, v2->func_v11());
+        data_ov002_02129858.func_ov002_020eb454(v2->func_v11());
         v4 = v1->mUnk_12c;
         if (v4) {
             v5 = v1->func_v11(-1);
@@ -292,7 +293,7 @@ s32 func_ov002_0211ad20(void) {
             (v6)->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_02125d18);
             func_ov002_020da1d0((struct Unkov002_021260e0_21 *) v1);
             func_ov002_020ea78c(&data_ov002_0212981c, v2->func_v11());
-            func_ov002_020eb454((struct CFieldActorManage *) &data_ov002_02129858, v2->func_v11());
+            data_ov002_02129858.func_ov002_020eb454(v2->func_v11());
             v8 = v1->mUnk_12c;
             if (v8) {
                 v9 = v1->func_v11(-1);
@@ -334,7 +335,7 @@ s32 func_ov002_0211afcc(void) {
         v2 = data_ov002_021260e0;
         v3 = v2->func_v11(-1);
         func_ov002_020ea78c(&data_ov002_0212981c, v3->func_v11());
-        func_ov002_020eb454((struct CFieldActorManage *) &data_ov002_02129858, v3->func_v11());
+        data_ov002_02129858.func_ov002_020eb454(v3->func_v11());
         v4 = v2->mUnk_12c;
         if (v4) {
             v5 = v2->func_v11(-1);

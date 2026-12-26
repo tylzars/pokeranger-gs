@@ -1,4 +1,7 @@
+#include "ov003/code_020d9970.h"
+#include "ov003/code_020f3408.h"
 #include "ov003/code_020e3874.h"
+#include "ov003/code_020e8508.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02012314.h"
 #include "main/code_02059f14.h"
@@ -39,7 +42,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
             func_ov003_020e22d4();
             func_ov003_020dfa94(this);
             if (a1 == 0x82) {
-                func_ov003_020f404c(data_ov003_0211e22c, c << 0xc, (struct Unkov003_020f727cB *) (d << 0xc));
+                data_ov003_0211e22c->func_ov003_020f404c(c << 0xc, (struct Unkov003_020f727cB *) (d << 0xc));
             }
             func_ov003_020dfb58(b, c << 0xc, d << 0xc);
             if (mUnk_159 == 1) {
@@ -167,8 +170,8 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
             break;
         case 0x8a:
             if (func_ov003_020d40cc(mUnk_44c8) == 0) {
-                struct Unk02012f04B *b = data_ov003_0211e22c;
-                if (func_ov003_020f3b38(b) == 0) {
+                CCapturePokemonManage *b = data_ov003_0211e22c;
+                if (b->func_ov003_020f3b38() == 0) {
                     return 0;
                 }
                 func_ov003_020e4cf4((struct Unkov003_020e4cf4_2 *) mUnk_44c0, a2->mUnk_00_3[3]);
@@ -181,14 +184,14 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
                 if (func_ov003_020d1634() == 0) {
                     return 0;
                 }
-                s32 c[2];
-                struct Unkov003_0211df3c *d = data_ov003_0211e234;
-                func_02012f04((struct Unk02012f04_2 *) c, (CActorManage *) b);
+                Unk02012f04_2 c;
+                class CCaptureCommandManage *d = data_ov003_0211e234;
+                func_02012f04(&c, b);
                 struct Unkov003_020d1670Z *e;
-                while ((e = (struct Unkov003_020d1670Z *) (void *) func_02012f54((struct Unk02012f04_2 *) c)) != 0) {
+                while ((e = (struct Unkov003_020d1670Z *) (void *) func_02012f54(&c)) != 0) {
                     s32 f = e->mUnk_08 & 0xff;
                     if (a2->mUnk_00_3[2] & (1 << f)) {
-                        func_ov003_020d14b4((CCaptureCommandManage *) d, f, mUnk_44c0->mUnk_20->mUnk_08);
+                        d->func_ov003_020d14b4(f, mUnk_44c0->mUnk_20->mUnk_08);
                     }
                 }
             }

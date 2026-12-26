@@ -1,3 +1,4 @@
+#include "ov002/code_020d8404_ov002.h"
 #include "ov002/code_020e0dc4.h"
 #include "types.h"
 #include "ov002/code_020f6224.h"
@@ -93,7 +94,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             a->func_v11(-1)->mUnk_f0.mUnk_04 = 0;
             a->func_v11(-1)->func_02010968(0x4000);
             func_ov002_020ea78c(&data_ov002_0212981c, (struct Unk020031ac *) a->func_v11(-1)->func_v11());
-            func_ov002_020eb454((struct UnkStruct_020eb454 *) &data_ov002_02129858, a->func_v11(-1)->func_v11());
+            data_ov002_02129858.func_ov002_020eb454(a->func_v11(-1)->func_v11());
             CActor *c = a->mUnk_12c;
             if (c != NULL) {
                 c->func_v10(a->func_v11(-1)->func_v11());
@@ -151,7 +152,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             break;
         case 10:
             mUnk_10->func_v5(2, 0);
-            mUnk_10->func_v22(a->mUnk_120);
+            mUnk_10->func_v22(a->mUnk_b0.mUnk_70);
             data_020b617c.func_020220cc(mUnk_58, 0x40);
             mUnk_04 = 11;
             data_020b617c.func_02021c30(60);

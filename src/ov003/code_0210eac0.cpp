@@ -242,7 +242,7 @@ struct Unkov003_02113f94B_2 {
     /* 0038 */ s32 mUnk_38;
     /* 003c */ s32 mUnk_3c;
     /* 0040 */ u8 pad_40[0x8];
-    /* 0048 */ struct Unkov003_0210a16c *mUnk_48;
+    /* 0048 */ CSkyEnemyObject *mUnk_48;
     /* 004c */ u8 pad_4c[0x3d8];
     /* 0424 */ s32 mUnk_424;
     /* 0428 */ s32 mUnk_428;
@@ -258,7 +258,7 @@ struct Unkov003_02113f94B_2 {
     /* 08a0 */ s32 mUnk_8a0;
     /* 08a4 */ s32 mUnk_8a4;
     /* 08a8 */ u8 pad_8a8[0x1c8];
-    /* 0a70 */ struct Unkov003_02101e2c mUnk_a70;
+    /* 0a70 */ CSkyColorFilter mUnk_a70;
     /* 0a98 */ struct Unkov003_02102b7cB mUnk_a98;
     /* 0b54 */ u8 pad_b54[0x28];
     /* 0b7c */ struct Unk0200e470_4 mUnk_b7c;
@@ -301,7 +301,7 @@ struct Unkov003_02100a38_2 {
     /* 0000 */ u8 mUnk_00[0x18];
     /* 0018 */ struct Unkov003_0210d198_2 mUnk_18;
     /* 1f6c */ u8 pad_1f6c[0x2bc];
-    /* 2228 */ struct Unkov003_0212653c *mUnk_2228;
+    /* 2228 */ struct Unkov003_0211617c *mUnk_2228;
     /* 222c */ s32 mUnk_222c;
     /* 2230 */ u8 pad_2230[0x20];
     /* 2250 */ s32 mUnk_2250;

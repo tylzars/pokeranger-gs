@@ -107,11 +107,12 @@ void func_ov002_020efa18(struct Unkov002_020efa18Y *a0, struct Unkov002_020efa18
     v4 = 0;
     if (v1 > 0) {
         do {
-            UnkStruct_02012f04 sp4(v2);
+            Unk02012f04_2 sp4;
+            func_02012f04(&sp4, v2);
             v6 = sp4.mUnk_04 >= 0;
             if (v6 != 0) {
                 do {
-                    v7 = (CFieldTargetObject *) sp4.func_02012f54();
+                    v7 = (CFieldTargetObject *) func_02012f54(&sp4);
                     if (v7 && v7->mUnk_08 == v2->mUnk_14 + (&obj->mUnk_860)[v3]) {
                         if (v7->func_v37() != 0) {
                             v4++;
@@ -208,7 +209,7 @@ CFieldTargetObjectBossZone::CFieldTargetObjectBossZone() {}
 
 void CFieldTargetObjectBossZone::func_v2(s32 a1) {
     func_0201046c(a1);
-    func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0, (struct Unkov002_020ec880Z *) &mUnk_804, 1);
+    data_ov002_021298b0.func_ov002_020ec880(&mUnk_804, 1);
 }
 
 s32 CFieldTargetObjectBossZone::func_v30(s32 a1) {

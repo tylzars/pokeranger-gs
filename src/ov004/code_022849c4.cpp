@@ -1,12 +1,11 @@
 #include "ov004/code_022849c4.h"
 #include "ov004/child_wait_message.h"
 #include "ov004/code_0227d2d4.h"
-#include "ov004/code_0227dbd4.h"
+#include "ov004/code_0227db34.h"
 #include "ov004/code_02281b5c.h"
 #include "code_020757a8.h"
 #include "ov004/code_0228460c.h"
 #include "ov004/code_02284910.h"
-#include "ov004/menu_pair_loading.h"
 #include "registers.h"
 #include "types.h"
 

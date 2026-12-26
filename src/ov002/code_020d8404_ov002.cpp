@@ -510,8 +510,8 @@ void CFieldContext::func_ov002_020d8bd0() {
     func_ov002_020da31c();
 }
 
-struct UnkStruct_020ea39c *CFieldContext::func_v13(s32 a1) {
-    return (struct UnkStruct_020ea39c *) &mUnk_130;
+UnkStruct_020ea1a0 *CFieldContext::func_v13(s32 a1) {
+    return (UnkStruct_020ea1a0 *) &mUnk_130;
 }
 
 void CFieldActor::func_v7() {

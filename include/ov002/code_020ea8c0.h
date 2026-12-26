@@ -9,18 +9,8 @@ struct Unk020031ac;
 struct CFieldActorManage;
 struct Unkov002_020eb1e8Z;
 struct Unkov002_020eb058Z;
-struct Unk02012f04B;
 class CFieldPartyManage;
 struct UnkStruct_020eb058;
-
-struct Unkov002_020eab28Y {
-    BOOL func_ov002_020eab28_inline() {
-        return mUnk_04 >= 0;
-    }
-
-    /* 0 */ struct Unk02012f04B *mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 struct Unkov002_020eab28Z {
     /* 0 */ s32 mUnk_00;

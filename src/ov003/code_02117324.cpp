@@ -1,3 +1,4 @@
+#include "ov003/code_020d0c58.h"
 #include "g3_inlines.h"
 #include "ov003/code_02117324.h"
 #include "main/code_02000b98.h"
@@ -81,8 +82,8 @@ void func_ov003_02117388(CSkyCaptureContext *a0, s32 a1, s32 a2) {
 
 void CSkyCaptureContext::func_ov003_021173fc() {
     func_0200e978((Unk0200e724Z *) &mUnk_564);
-    func_ov003_020f82d4(data_ov003_0211e228);
-    func_ov003_020f8228(data_ov003_0211e228, (void *) &mUnk_564);
+    data_ov003_0211e228->func_ov003_020f82d4();
+    data_ov003_0211e228->func_ov003_020f8228((void *) &mUnk_564);
 }
 
 struct Unkov003_02117438Z {
@@ -137,7 +138,7 @@ void func_ov003_02117438(Unkov003_02117438Y *a0) {
     struct Unkov003_02117438V *v6;
     struct Unkov003_02117438W *v7;
 
-    func_ov003_020d0958((Unkov003_0211df3c *) (*(s32 *) &data_ov003_0211e234), (Unkov003_020d0bac *) a0);
+    data_ov003_0211e234->func_ov003_020d0958((CCaptureContext *) a0);
     v1 = 0;
     a0->mUnk_04 = v1;
     a0->mUnk_10 = v1;
@@ -427,7 +428,7 @@ s32 func_ov003_02117db0(CSkyGameScene *a0, CSkyContext *a1) {
     }
     v3 = a0->mUnk_10;
     if (v3) {
-        v3->Proc((Unkov003_021062b0X *) a1, 1);
+        v3->Proc((class CSkyContext *) a1, 1);
     }
     a1->func_v1(1);
     v4 = a0->mUnk_10;

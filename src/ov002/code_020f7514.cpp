@@ -116,7 +116,7 @@ void CFieldActor::func_ov002_020f7794(s32 a1, s32 a2) {
 
 void CFieldActorManage::func_v3() {
     CFieldContext *v1 = data_ov002_021260e0;
-    Unk020031ac pos = *(Unk020031ac *) &v1->mUnk_120.mUnk_00;
+    Unk020031ac pos = *(Unk020031ac *) &v1->mUnk_b0.mUnk_70.mUnk_00;
     if (mUnk_08 == 0) {
         return;
     }
@@ -406,16 +406,16 @@ void CFieldActor::func_v10(struct Unk020031ac *param_1) {
     mUnk_5e0.func_v10(&pos);
 }
 
-void func_ov002_020f7fdc(CFieldActor *a0) {
+void CFieldActor::func_ov002_020f7fdc() {
     struct Unkov002_020f7fdcB *v1;
 
-    v1 = (struct Unkov002_020f7fdcB *) func_020126e4((struct Unk02012214 *) &a0->mUnk_20, 0);
+    v1 = (struct Unkov002_020f7fdcB *) func_020126e4((struct Unk02012214 *) &mUnk_20, 0);
     if (v1) {
-        a0->mUnk_1d8.func_0204f2c4(v1->mUnk_00 << 4, 0, (v1->mUnk_04 - v1->mUnk_02) << 4);
+        mUnk_1d8.func_0204f2c4(v1->mUnk_00 << 4, 0, (v1->mUnk_04 - v1->mUnk_02) << 4);
     } else {
-        a0->mUnk_1d8.func_0204f2c4(0, 0, 0x20000);
+        mUnk_1d8.func_0204f2c4(0, 0, 0x20000);
     }
-    a0->mUnk_1d8.func_v0(1);
+    mUnk_1d8.func_v0(1);
 }
 
 void func_ov002_020f80a4(s32 *a0) {

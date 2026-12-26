@@ -8,7 +8,7 @@ struct Unkov003_0210e2d0X;
 struct Unkov003_0210e2d0Y;
 class CSkyPlayer;
 struct Unk020291bcB;
-struct Unkov003_0210a16c;
+class CSkyEnemyObject;
 struct Unkov003_0210caf0;
 struct Unkov003_0210dc38Z;
 struct Unkov003_0210dce8;
@@ -65,7 +65,7 @@ struct Unkov003_0210caf0 {
     /* 260 */ u8 pad_260[0x2];
     /* 262 */ s16 mUnk_262;
     /* 264 */ u8 pad_264[0x58];
-    /* 2bc */ struct Unkov003_0210a16c *mUnk_2bc;
+    /* 2bc */ CSkyEnemyObject *mUnk_2bc;
     /* 2c0 */ u8 pad_2c0[0x5d8];
     /* 898 */ s32 mUnk_898;
     /* 89c */ u8 pad_89c[0x2a0];

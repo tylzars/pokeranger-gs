@@ -1,4 +1,5 @@
 #include "ov002/code_020ee594.h"
+#include "ov002/code_020dbab8.h"
 #include "main/code_02000b98.h"
 #include "ov002/code_020d3a54.h"
 #include "ov002/code_020da1d0.h"
@@ -51,7 +52,7 @@ s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
                     ((CFieldUpper *) a1->mUnk_1f48)->func_ov002_021068a8(2, 1, 1, 0);
                     func_ov002_020f7764(0x3f0, 0xb4);
                     data_020b617c.func_0202208c(4);
-                    func_ov002_020ecc30((struct Unkov002_020ecc30Z *) &data_ov002_021298b0, (s32) &mUnk_804);
+                    data_ov002_021298b0.func_ov002_020ecc30(&mUnk_804);
                 }
             } else {
                 struct Unk02021700B *v5 = func_02021700(&data_ov002_021260e0->mUnk_2030);
@@ -93,17 +94,17 @@ void CFieldTargetObject::func_v4(CFieldContext *a1, s32 a2, s32 a3) {
 }
 
 void CFieldTargetObject::func_v5(CFieldContext *a1, s32 a2, s32 a3) {
-    if (data_ov002_021298b0.mUnk_14 != (s32) &mUnk_804) {
+    if (data_ov002_021298b0.mUnk_14 != &mUnk_804) {
         return;
     }
-    func_ov002_020ecc30((struct Unkov002_020ecc30Z *) &data_ov002_021298b0, 0);
+    data_ov002_021298b0.func_ov002_020ecc30(0);
 }
 
 s32 CFieldTargetObject::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
-    if (data_ov002_021298b0.mUnk_14 != (s32) &mUnk_804) {
+    if (data_ov002_021298b0.mUnk_14 != &mUnk_804) {
         return 0;
     }
-    func_ov002_020ecc30((struct Unkov002_020ecc30Z *) &data_ov002_021298b0, 0);
+    data_ov002_021298b0.func_ov002_020ecc30(0);
     return 1;
 }
 

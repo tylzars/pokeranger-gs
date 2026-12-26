@@ -15,7 +15,6 @@
 #include "ov004/code_022963c4.h"
 #include "ov004/code_022971ac.h"
 #include "ov004/code_02298698.h"
-#include "ov004/menu_pair_loading.h"
 #include "ov004/selection_objects.h"
 #include "registers.h"
 #include "types.h"

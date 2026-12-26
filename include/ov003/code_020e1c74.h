@@ -15,7 +15,7 @@ struct Unkov003_020e26e8Z;
 struct Unkov003_020e27c0Y;
 struct Unkov003_020e27c0Z;
 struct Unkov003_020e8a54Z;
-struct Unkov003_020e90e8;
+struct Unkov003_020e461c;
 
 struct Unkov003_020e1c74 {
     /* 0 */ u8 mUnk_00;
@@ -47,7 +47,7 @@ struct Unkov003_020e23b8Y {
 
 struct Unkov003_020e23b8Z {
     /* 00 */ s32 pad_00[8];
-    /* 20 */ struct Unkov003_020e884c *mUnk_20;
+    /* 20 */ struct Unkov003_020e461c *mUnk_20;
 };
 
 struct Unkov003_020e26e8Z {

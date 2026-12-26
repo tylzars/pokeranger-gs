@@ -25,7 +25,7 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
     mUnk_2434 = (UnkStruct_0204c1c8 *) data_020b99f4.mUnk_00;
     mUnk_1f38 = &data_ov002_0212c590;
     mUnk_1f3c = &data_ov002_021298fc;
-    mUnk_1f40 = &data_ov002_0212c838;
+    mUnk_1f40 = (struct CFieldActorManage *) &data_ov002_0212c838;
     mUnk_237c = &data_ov002_0212c968;
     mUnk_1f44 = &data_ov002_02129960;
     if (mUnk_5698 != NULL) {

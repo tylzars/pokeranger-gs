@@ -62,23 +62,22 @@ void CSkyGameScene::func_v7(s32 a1) {
     mUnk_10->func_v4();
 }
 
-void CSkyEventFlightState::func_ov003_02118014(Unkov003_0210a16c *a1, Unkov003_02122cd8 *a2) {
-    CSkyGamePlayerControl *a0 = (CSkyGamePlayerControl *) this;
+void CSkyGamePlayerControl::func_ov003_02118014(CSkyPlayer *a1, Unkov003_02122cd8 *a2) {
     class CSkyPlayer *v1;
 
-    a0->mUnk_04 = (CSkyPlayer *) a1;
-    a0->mUnk_08 = a2;
-    a0->mUnk_1c = 0;
-    a0->mUnk_20 = 0;
-    a0->mUnk_2a = 0;
-    a0->mUnk_2c = 0;
-    a0->mUnk_24 = 0;
-    v1 = a0->mUnk_04;
+    mUnk_04 = a1;
+    mUnk_08 = a2;
+    mUnk_1c = 0;
+    mUnk_20 = 0;
+    mUnk_2a = 0;
+    mUnk_2c = 0;
+    mUnk_24 = 0;
+    v1 = mUnk_04;
     v1->mUnk_1e8 |= 2;
-    a0->mUnk_04->mUnk_258 = 0;
-    a0->mUnk_30 = 0;
-    a0->mUnk_34 = 0x3999;
-    func_ov003_0210c6e4((Unkov003_0210a16c *) a0->mUnk_04, 1);
+    mUnk_04->mUnk_258 = 0;
+    mUnk_30 = 0;
+    mUnk_34 = 0x3999;
+    mUnk_04->func_ov003_0210c6e4(1);
 }
 
 void CSkyGamePlayerControl::func_v0(Unkov003_0211806cB *a1) {

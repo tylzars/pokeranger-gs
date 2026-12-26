@@ -131,7 +131,7 @@ struct Unkov003_0210d288B;
 s32 func_ov003_0210d4b4(Unkov003_0210dbccZ *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov003_0210d70c(void *a0, struct Unkov003_02122cd8 *a1, struct Unkov003_0211e4dc *a2);
 s32 func_ov003_0210d938(struct Unkov003_0210d938Y *a0, struct Unkov003_0210d938Z *a1, s32 a2);
-Unkov003_0210d198 *func_ov003_0210d978(Unkov003_0210d198 *a0, Unkov003_0210a16c *a1);
+Unkov003_0210d198 *func_ov003_0210d978(Unkov003_0210d198 *a0, CSkyEnemyObject *a1);
 void func_ov003_0210d99c(struct Unkov003_0210d99c *a0);
 s32 func_ov003_0210d9d8(struct Unkov003_0210d9d8 *a0, s32 a1);
 void func_ov003_0210daac(struct Unkov003_0210daacY *a0);

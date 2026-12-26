@@ -208,28 +208,28 @@ s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
     return 0;
 }
 
-s32 func_ov003_020e5c58(CCaptureStylerLine *line, s32 a1) {
+s32 CCaptureStylerLine::func_ov003_020e5c58(struct Vec3 *a1) {
     s32 v1;
     s32 v2;
     u32 v4;
     u32 v6;
 
-    v1 = line->CLineBase::mUnk_08;
+    v1 = CLineBase::mUnk_08;
     if (v1 < 2) {
         return 0;
     }
     v2 = 0;
-    while (v2 < line->CLineBase::mUnk_08 - 1) {
-        v4 = v2 + line->mUnk_0c;
-        if (v4 >= line->CLineBase::mUnk_04) {
-            v4 -= line->CLineBase::mUnk_04;
+    while (v2 < CLineBase::mUnk_08 - 1) {
+        v4 = v2 + mUnk_0c;
+        if (v4 >= CLineBase::mUnk_04) {
+            v4 -= CLineBase::mUnk_04;
         }
-        if (func_02003be4((void *) &line->mUnk_20[v4], (struct Unk02003a90_2 *) a1) != 0) {
-            v6 = v2 + line->mUnk_0c;
-            if (v6 >= line->CLineBase::mUnk_04) {
-                v6 -= line->CLineBase::mUnk_04;
+        if (func_02003be4((void *) &mUnk_20[v4], (struct Unk02003a90_2 *) a1) != 0) {
+            v6 = v2 + mUnk_0c;
+            if (v6 >= CLineBase::mUnk_04) {
+                v6 -= CLineBase::mUnk_04;
             }
-            return (s32) &line->mUnk_20[v6];
+            return (s32) &mUnk_20[v6];
             break;
         }
         v2++;

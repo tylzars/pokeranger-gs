@@ -63,7 +63,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
                     (v9 = data_020b874c.mUnk_34[v5].mUnk_00,
                      (v10 = (mUnk_57b5 & (1 << v5)) != 0, !v10 && v9 == 0x12))) {
                     if (v6->mUnk_04_0 == 0) {
-                        v11 = func_v13(v5)->mUnk_00[1];
+                        v11 = func_v13(v5)->mUnk_04[0];
                         v11->func_v10(v6->func_v11());
                     }
                     v6->func_v6();
@@ -77,10 +77,10 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
     }
     func_ov002_021157f8();
     if ((mUnk_1f24 & 1) != 0) {
-        func_ov002_020ec92c((struct Unkov002_020ec92cX_2 *) &data_ov002_021298b0, (s32) this);
+        data_ov002_021298b0.func_ov002_020ec92c(this);
     }
     if ((mUnk_1f24 & 2) != 0) {
-        CCommuPokemonManage *m = &data_ov002_0212c838;
+        CCommuPlayerManage *m = &data_ov002_0212c838;
         m->func_v9(a1, param_2);
         for (v13 = 0; v13 < 4; v13 = (v13 + 1) & 0xff) {
             if (data_ov002_0212c838.func_02012dd0(v13)->mUnk_04_0 != 0) {
@@ -107,7 +107,7 @@ void CCommuWaitingRoomContext::func_v5() {
     u32 v1;
     UnkStruct_0204c1c8 *v3;
 
-    CCommuPokemonManage *m = &data_ov002_0212c838;
+    CCommuPlayerManage *m = &data_ov002_0212c838;
     m->func_v3();
     for (v1 = 0; v1 < 4; v1 = (v1 + 1) & 0xff) {
         if (data_ov002_0212c838.func_02012dd0(v1)->mUnk_04_0 != 0) {
@@ -247,7 +247,7 @@ void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
     UnkStruct_020422a4 *v1;
     s32 v2;
     CFieldPlayer *v3;
-    UnkStruct_020ea39c *v4;
+    UnkStruct_020ea1a0 *v4;
     CFieldPartyManage *v5;
     struct Unkov002_0211518cV *v6;
     s32 v7;
