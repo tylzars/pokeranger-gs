@@ -143,7 +143,7 @@ s32 func_02029298(...);
 s32 func_02033c28(...);
 
 extern const struct Unk0209bdb8 data_0209c0dc;
-extern const u8 data_0209c0f0[];
+extern const struct Unk0209bdb8 data_0209c0f0;
 
 void CEnvEffectPrimTri::func_v9() {
     CEnvEffectBase::func_v9();
@@ -174,7 +174,7 @@ void CEnvEffectPrimTri::func_v8(u32 a1) {
             a0->mUnk_e8 = 2;
             break;
         case 3:
-            ((s32(*)(...)) func_02030d34)(data_0209c0f0, &a0->mUnk_148, a0->mUnk_a8.mUnk_18);
+            func_02030d34(&data_0209c0f0, &a0->mUnk_148, a0->mUnk_a8.mUnk_18);
             a0->mUnk_e8 = 4;
         case 4:
             if (a0->mUnk_148.func_02030e3c(0) == 1) {
@@ -369,7 +369,7 @@ s32 CEnvEffectPrimTri::func_v2(s32 a1, struct UnkS32x2 *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
-const u8 data_0209c0f0[10] = {2, 0, 0, 0, 0, 0x10, 0xf0, 0xff, 0, 0};
+const struct Unk0209bdb8 data_0209c0f0 = {2, {0, 0}, 0x1000, -16, 0};
 const struct Unk0209bdb8 data_0209c0e6 = {1, {0, 0}, 0, 0x400, 0x1000};
 
 typedef s32 (*FN)(...);
