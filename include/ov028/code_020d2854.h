@@ -21,7 +21,7 @@ public:
         CDraw();
         virtual ~CDraw() {}
         virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-        virtual void SubmitDraw(IDrawableListener *a1);
+        virtual void SubmitDraw(IDrawableListener *listener);
 
         /* 0c */ s32 mPolygonId;
         /* 10 */ s32 mAlpha;
@@ -30,8 +30,8 @@ public:
     };
 
     CDemoColorFilter();
-    void StartFade(s32 a1, s32 a2, s32 a3, s32 a4);
-    void UpdateFade(s32 a1);
+    void StartFade(s32 startAlpha, s32 goalAlpha, s32 frameCount, s32 sortKey);
+    void UpdateFade(s32 frames);
 
     /* 00 */ s32 mFlags;
     /* 04 */ s32 mAlpha;

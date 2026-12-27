@@ -307,7 +307,7 @@ void CFieldPartyManage::ArrangeAround(struct Vec2 *center) {
     ActorIterator it;
 
     it.Init(this);
-    while (it.Init_inline()) {
+    while (it.IsValid()) {
         CFieldCompanionState *state = (CFieldCompanionState *) (CFieldPartyManage::Next(&it))->mState;
 
         if (state == NULL) {
@@ -316,7 +316,7 @@ void CFieldPartyManage::ArrangeAround(struct Vec2 *center) {
 
         BOOL isFound = FALSE;
 
-        state->ArrangeAround_inline(0, 0);
+        state->SetLeaderOffset(0, 0);
         if (remaining != 0) {
             for (; (u32) (spotCursor >> 12) < 56; spotCursor += spotStep) {
                 s32 m = spotCursor >> 12;
@@ -329,7 +329,7 @@ void CFieldPartyManage::ArrangeAround(struct Vec2 *center) {
                     s32 y = freeSpot->mY;
                     s32 x = freeSpot->mX;
 
-                    state->ArrangeAround_inline(x, y);
+                    state->SetLeaderOffset(x, y);
                     remaining--;
                     break;
                 }
@@ -345,7 +345,7 @@ void CFieldPartyManage::ArrangeAround(struct Vec2 *center) {
                         s32 y = otherSpot->mY;
                         s32 x = otherSpot->mX;
 
-                        state->ArrangeAround_inline(x, y);
+                        state->SetLeaderOffset(x, y);
                         remaining--;
                         break;
                     }
@@ -360,7 +360,7 @@ void CFieldPartyManage::ArrangeAround(struct Vec2 *center) {
             s32 y = sharedSpot->mY;
             s32 x = sharedSpot->mX;
 
-            state->ArrangeAround_inline(x, y);
+            state->SetLeaderOffset(x, y);
         }
     }
 }

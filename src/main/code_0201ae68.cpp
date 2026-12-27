@@ -72,7 +72,7 @@ void CMenuExtObj::AdvanceMove() {
     mY = moveY >> 0xc;
 }
 
-inline void CG2DCell::func_0201af9c_draw(s32 x, s32 y, struct OamBuffer *anim) {
+inline void CG2DCell::DrawAt(s32 x, s32 y, struct OamBuffer *anim) {
     struct Vec2 pos;
 
     pos.mX = x;
@@ -84,7 +84,7 @@ void CMenuExtObj::Draw() {
     if (mVisible == 0) {
         return;
     }
-    mCell.func_0201af9c_draw(mX * 0x1000, mY * 0x1000, mMenu->mScreen == 0 ? gScreenOamBuffers : &gScreenOamBuffers[1]);
+    mCell.DrawAt(mX * 0x1000, mY * 0x1000, mMenu->mScreen == 0 ? gScreenOamBuffers : &gScreenOamBuffers[1]);
 }
 
 void CMenuExtObj::OnHit(s32 a1, s32 a2) {}
@@ -186,8 +186,8 @@ void BgFileSet::Load(s32 screen, s32 bgNumber, s32 screenFileId, s32 charFileId,
     asyncFiles->LoadFile(&asyncFiles->mPaletteFile, paletteFileId, NULL);
 }
 
-static inline BOOL func_0201b328_done(s32 a0) {
-    return a0 == 5;
+static inline BOOL IsLoadStateLoaded(s32 loadState) {
+    return loadState == 5;
 }
 
 BOOL BgFileSet::AdvanceLoads() {
@@ -203,9 +203,9 @@ BOOL BgFileSet::AdvanceLoads() {
     if (i >= 4) {
         return TRUE;
     }
-    if (func_0201b328_done(mFiles[i].mCharFile.mFileLoadState) &&
-        func_0201b328_done(mFiles[i].mScreenFile.mFileLoadState) &&
-        func_0201b328_done(mFiles[i].mPaletteFile.mFileLoadState)) {
+    if (IsLoadStateLoaded(mFiles[i].mCharFile.mFileLoadState) &&
+        IsLoadStateLoaded(mFiles[i].mScreenFile.mFileLoadState) &&
+        IsLoadStateLoaded(mFiles[i].mPaletteFile.mFileLoadState)) {
         DC_StoreAll();
         mFiles[i].UploadChars(0, 0, 0);
         mFiles[i].UploadScreenMap(0, 0, 0);

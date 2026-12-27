@@ -73,7 +73,7 @@ void CFieldTargetObjectThunderBar::UpdateRotationAndHit(CFieldContext *context, 
     mRotationDegrees = degrees % 0x168;
     barDegrees = mRotationDegrees;
     scaledAngle = barDegrees * 65535;
-    func_02053858_inline2(scaledAngle / 0x168);
+    SetDrawRotation(scaledAngle / 0x168);
     if (CheckPlayerHit(context) == FALSE) {
         return;
     }

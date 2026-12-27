@@ -61,17 +61,17 @@ void TwoButtonPrompt::Update() {
             CPadKey *padKey = gKeyInput.GetPadKey();
             CTouchPanel *touchPanel = gTouchInput.GetTouchPanel();
             if (mTouchedIndex == 3) {
-                if (padKey->func_ov016_020d0b0c_inline(1)) {
+                if (padKey->GetPressedKeys(1)) {
                     Choose(TRUE);
-                } else if (padKey->func_ov016_020d0b0c_inline(2)) {
+                } else if (padKey->GetPressedKeys(2)) {
                     Choose(FALSE);
                 } else if (touchPanel->mPressed != 0) {
                     s32 touchX = touchPanel->mX;
                     s32 touchY = touchPanel->mY;
-                    if (mFirstButtonRect.func_ov016_020d0b0c_inline4(touchX, touchY)) {
+                    if (mFirstButtonRect.ContainsPoint(touchX, touchY)) {
                         mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, 1);
                         mTouchedIndex = 0;
-                    } else if (mSecondButtonRect.func_ov016_020d0b0c_inline4(touchX, touchY)) {
+                    } else if (mSecondButtonRect.ContainsPoint(touchX, touchY)) {
                         mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, 3);
                         mTouchedIndex = 1;
                     }
@@ -79,9 +79,9 @@ void TwoButtonPrompt::Update() {
             } else if (touchPanel->mDown == 0) {
                 s32 touchY = touchPanel->mY;
                 s32 touchX = touchPanel->mX;
-                if (mTouchedIndex == 0 && mFirstButtonRect.func_ov016_020d0b0c_inline4(touchX, touchY)) {
+                if (mTouchedIndex == 0 && mFirstButtonRect.ContainsPoint(touchX, touchY)) {
                     Choose(TRUE);
-                } else if (mTouchedIndex == 1 && mSecondButtonRect.func_ov016_020d0b0c_inline4(touchX, touchY)) {
+                } else if (mTouchedIndex == 1 && mSecondButtonRect.ContainsPoint(touchX, touchY)) {
                     Choose(FALSE);
                 } else {
                     mTouchedIndex = 3;

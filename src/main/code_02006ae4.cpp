@@ -292,7 +292,7 @@ s32 COBJText::func_v9(s32 a1) {
     return 0;
 }
 
-static inline void OamEntry_inline(OamEntry *oam, s32 pa, s32 pb, s32 pc, s32 pd) {
+static inline void SetOamAffine(OamEntry *oam, s32 pa, s32 pb, s32 pc, s32 pd) {
     oam[0].mAffineParam = pa;
     oam[1].mAffineParam = pb;
     oam[2].mAffineParam = pc;
@@ -321,7 +321,7 @@ void COBJText::ArrangeBox(s32 index) {
         scale[1] = 0x800;
         oam = mObjBoxes[index].mScreen == 0 ? 0x7000000 : 0x7000400;
         for (j = 0; j < 2; j++) {
-            OamEntry_inline(&((OamEntry *) oam)[j * 4], scale[j] >> 4, 0, 0, scale[j] >> 4);
+            SetOamAffine(&((OamEntry *) oam)[j * 4], scale[j] >> 4, 0, 0, scale[j] >> 4);
         }
         SetOamAttributes(mObjBoxes[index].mOamEntries, mObjBoxes[index].mOamCount, 0, 0, 0, 0x300,
                          mObjBoxes[index].mPaletteIndex, 1);

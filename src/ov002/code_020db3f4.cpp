@@ -20,7 +20,7 @@ void CFieldNormalStateBase::Enter(CFieldContext *context) {
         control->mNoInputFrames = 0;
     }
     gSoundManager.LoadFifthHeapState();
-    fieldContext->mPlayerGauge->func_ov002_02116a40_inline();
+    fieldContext->mPlayerGauge->ShowIfHidden();
     fieldContext->mCamera.mIsShaking = FALSE;
 }
 
@@ -77,7 +77,7 @@ void CFieldNormalStateBase::Proc(CFieldContext *context, s32 a2) {
 
 void CFieldNormalStateBase::Leave(CFieldContext *context) {
     if (context->mNextStateId != 0x11) {
-        context->mPlayerGauge->func_ov002_020d4140_inline2();
+        context->mPlayerGauge->HideIfNoValueEffect();
     }
     context->mCamera.mIsShaking = FALSE;
     context->ClearActorOutlines();
@@ -156,8 +156,8 @@ void CFieldNormalState::UpdateAfterField(CFieldContext *context, s32 a2) {
                     context->mTargetClearPokemon = context->mTouchedPokemon;
                     context->mNextStateId = 2;
                     context->mNextStateArg = 0;
-                } else if (context->mTouchFlags.mStartsPartyAbsorb &&
-                           gSaveData.GetSaveValue_inline()->mIsPartyHidden == 0 && gFieldPartyManage.mActorCount != 0) {
+                } else if (context->mTouchFlags.mStartsPartyAbsorb && gSaveData.GetBlock()->mIsPartyHidden == 0 &&
+                           gFieldPartyManage.mActorCount != 0) {
                     context->mNextStateId = 0x15;
                     context->mNextStateArg = 0;
                 }

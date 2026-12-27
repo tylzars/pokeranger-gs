@@ -18,7 +18,7 @@ struct Unk020136c4;
 struct Unk020a1e78;
 
 struct Unk020136c4 {
-    BOOL TransferChars(CTextureBase *a1, struct Unk0200beb4 *a2);
+    BOOL TransferChars(CTextureBase *texture, struct Unk0200beb4 *block);
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ u32 mOamCount;
     /* 8 */ u16 *mCharTransfers;

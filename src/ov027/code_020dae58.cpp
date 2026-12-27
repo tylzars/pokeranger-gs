@@ -138,7 +138,7 @@ BOOL CRangerNetScene::HasSlotData(s32 slot) {
 BOOL CRangerNetScene::IsSlotUnlocked(s32 slot) {
     s32 saveByte;
 
-    saveByte = gSaveData.GetSaveValue_inline()->mUnk_18c4;
+    saveByte = gSaveData.GetBlock()->mUnk_18c4;
     if (saveByte == 2) {
         return TRUE;
     }
@@ -1004,7 +1004,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case 145:
         case 146:
         case 147:
-            gSaveData.GetSaveValue_inline()->mChapter = action - 97;
+            gSaveData.GetBlock()->mChapter = action - 97;
             RequestScene(SCENE_ID_DOWNLOAD_MISSION_START);
             return;
         case 148:
@@ -1638,8 +1638,8 @@ void CRangerNetScene::InitBlendClearAndViewport() {
     reg_G3_VIEWPORT = 0xbfff0000;
 }
 
-static inline BOOL func_ov027_020dec64_inline() {
-    return gTouchInput.GetTouchPanel()->mPressed || gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(1);
+static inline BOOL IsTapOrAPressed() {
+    return gTouchInput.GetTouchPanel()->mPressed || gKeyInput.GetPadKey()->GetPressedKeys(1);
 }
 
 void CRangerNetScene::UpdateMenu() {
@@ -1649,8 +1649,8 @@ void CRangerNetScene::UpdateMenu() {
         CircularDeque *blocks = &mActions.mBlocks;
         while (mActions.mSize != 0) {
             head = mActions.mStart;
-            s32 action = blocks->func_ov027_020dec64_inline(head >> 8)[head & 0xff];
-            mActions.PopFront_inline();
+            s32 action = blocks->GetElement(head >> 8)[head & 0xff];
+            mActions.PopFrontOne();
             RunAction(action);
         }
     }
@@ -1664,7 +1664,7 @@ void CRangerNetScene::UpdateMenu() {
         case 2:
             if (mSkipsFirstResetCheck != FALSE) {
                 mSkipsFirstResetCheck = FALSE;
-            } else if (func_ov027_020dec64_inline()) {
+            } else if (IsTapOrAPressed()) {
                 StopSeq(0x19);
                 SetUsesBlackFade(FALSE);
                 RequestReset();
@@ -1753,7 +1753,7 @@ void CRangerNetScene::UpdateMenu() {
             }
             break;
         case 16:
-            if (func_ov027_020dec64_inline()) {
+            if (IsTapOrAPressed()) {
                 RangerNetButton *button = mButtons->GetBottomRowButton();
                 if (button) {
                     button->SetLabel(button->GetAction() - 0x61);
@@ -1792,7 +1792,7 @@ void CRangerNetScene::UpdateMenu() {
             }
             break;
         case 19:
-            if (func_ov027_020dec64_inline()) {
+            if (IsTapOrAPressed()) {
                 RangerNetButton *sendButton = mButtons->GetBottomRowButton();
                 if (sendButton) {
                     sendButton->SetLabel(sendButton->GetAction() - 0x99);
@@ -1813,7 +1813,7 @@ void CRangerNetScene::UpdateMenu() {
             break;
         case 23:
             UpdateSendByKind();
-            if (mMenuManager.GetPressedButtonId(1) != 4 && func_ov027_020dec64_inline()) {
+            if (mMenuManager.GetPressedButtonId(1) != 4 && IsTapOrAPressed()) {
                 RequestAction(mSendKind + 0xc0, FALSE);
             }
             break;
@@ -2004,9 +2004,9 @@ void Deque::PushBack(struct Vec2 *value, struct Unkov027_020df91cC tag) {
     mSize = mSize + 1;
 }
 
-static inline void ReserveBack_inline6(CircularDeque *a, const CircularDeque *b) {
-    a->Insert(a->func_ov027_020dec64_inline3(), ReserveBack_inline4(b->func_ov027_020dec64_inline3()),
-              ReserveBack_inline4(b->func_ov027_020dec64_inline4().Advance_inline5(-1)), DequeTag());
+static inline void PrependAllButLast(CircularDeque *deque, const CircularDeque *source) {
+    deque->Insert(deque->Begin(), MakeMoveIteratorWrapper(source->Begin()),
+                  MakeMoveIteratorWrapper(source->End().GetAdvancedTwin(-1)), DequeTag());
 }
 
 // non-matching: frame, regs, order
@@ -2015,40 +2015,40 @@ void Deque::ReserveBack(u32 a1) {
 
     for (; v1 != 0 && (u32) mStart >= 0x100; --v1, mStart -= 0x100) {
         s32 *v2 = mBlocks.mBuffer[mBlocks.mHead];
-        mBlocks.func_ov027_020dec64_inline13(DequeTag());
-        mBlocks.func_ov027_020dec64_inline12() = v2;
+        mBlocks.DropFront(DequeTag());
+        mBlocks.GetLastElement() = v2;
         mBlocks.PushBack(NULL);
     }
     if (v1 == 0) {
         return;
     }
-    if (v1 * 0x100 > ReserveBack_inline() ||
-        (mBlocks.mCount == 0 ? 0 : (mBlocks.mCount - 1) * 0x100) > ReserveBack_inline() - v1 * 0x100) {
+    if (v1 * 0x100 > GetMaxDequeSize() ||
+        (mBlocks.mCount == 0 ? 0 : (mBlocks.mCount - 1) * 0x100) > GetMaxDequeSize() - v1 * 0x100) {
         AbortWithMessage("deque:: length error");
     }
-    u32 v3 = mBlocks.func_ov027_020dec64_inline5();
+    u32 v3 = mBlocks.GetCapacity();
     if (v1 + mBlocks.mCount <= v3) {
         for (; v1 != 0; --v1) {
-            s32 *v4 = ReserveBack_inline2();
-            mBlocks.func_ov027_020dec64_inline12() = v4;
+            s32 *v4 = NewDequeBlock();
+            mBlocks.GetLastElement() = v4;
             mBlocks.PushBack(NULL);
         }
         return;
     }
     Deque v5;
     CircularDeque &v7 = v5.mBlocks;
-    v7.Reserve(MeasureGrownCapacity_inline(mBlocks.func_ov027_020dec64_inline5() * 2, v1 + mBlocks.mCount + 1));
+    v7.Reserve(MaxValue(mBlocks.GetCapacity() * 2, v1 + mBlocks.mCount + 1));
     v7.PushBack(NULL);
     for (; v1 != 0; --v1) {
-        s32 *v4 = ReserveBack_inline2();
-        v7.func_ov027_020dec64_inline12() = v4;
+        s32 *v4 = NewDequeBlock();
+        v7.GetLastElement() = v4;
         v7.PushBack(NULL);
     }
     if (mBlocks.mCount != 0) {
-        ReserveBack_inline6(&v7, &mBlocks);
+        PrependAllButLast(&v7, &mBlocks);
     }
-    mBlocks.func_ov027_020dec64_inline14(v7);
-    ReserveBack_inline5(&v7);
+    mBlocks.Swap(v7);
+    DropAllElements(&v7);
     v5.Release();
 }
 
@@ -2087,11 +2087,11 @@ void Deque::PopFront(s32 count, DequeTag tag) {
 
 struct Unkov027_020dfef4Tag {};
 
-static inline void func_ov027_020dfef4_inline(struct ActionQueue *v1, Unkov027_020dfef4Tag v2) {
-    v1->mSize = 0;
-    struct CircularDeque *q = &v1->mBlocks;
+static inline void DeleteQueueBlocks(struct ActionQueue *queue, Unkov027_020dfef4Tag tag) {
+    queue->mSize = 0;
+    struct CircularDeque *q = &queue->mBlocks;
     if (q->mCount != 0) {
-        u32 v3 = q->func_ov027_020dec64_inline2();
+        u32 v3 = q->GetEndIndex();
         s32 **v4;
         s32 **v5;
         s32 **p;
@@ -2113,7 +2113,7 @@ static inline void func_ov027_020dfef4_inline(struct ActionQueue *v1, Unkov027_0
 }
 
 ActionQueue::~ActionQueue() {
-    func_ov027_020dfef4_inline(this, Unkov027_020dfef4Tag());
+    DeleteQueueBlocks(this, Unkov027_020dfef4Tag());
     mBlocks.Release();
 }
 
@@ -2123,31 +2123,31 @@ void AbortWithMessage(const char *message) {
 }
 
 void CircularDeque::Reserve(u32 capacity) {
-    if (capacity <= func_ov027_020dec64_inline5()) {
+    if (capacity <= GetCapacity()) {
         return;
     }
-    CircularDequeBuffer buffer(&func_ov027_020dec64_inline18());
+    CircularDequeBuffer buffer(&GetSlotCountRef());
     buffer.AllocateBuffer(capacity, DequeTag());
-    buffer.AppendRange(func_ov027_020dec64_inline3(), func_ov027_020dec64_inline4(), DequeTag());
-    func_ov027_020dec64_inline17(DequeTag());
-    func_ov027_020dec64_inline14(buffer);
+    buffer.AppendRange(Begin(), End(), DequeTag());
+    ClearCount(DequeTag());
+    Swap(buffer);
     buffer.ReleaseTwin();
 }
 
-static inline void PushBack_inline(CircularDeque *a, u32 n, DequeTag b = DequeTag()) {
-    a->AllocateBuffer(n, b);
+static inline void AllocateDequeBuffer(CircularDeque *deque, u32 capacity, DequeTag b = DequeTag()) {
+    deque->AllocateBuffer(capacity, b);
 }
 
-static inline void PushBack_inline2(CircularDeque *a, u32 n) {
-    PushBack_inline(a, n);
+static inline void AllocateDequeBufferWrapper(CircularDeque *deque, u32 capacity) {
+    AllocateDequeBuffer(deque, capacity);
 }
 
-static inline void PushBack_inline3(CircularDeque *a, CircularDequeIterator b, CircularDequeIterator c) {
-    a->PrependRange(b, c, DequeTag());
+static inline void PrependDequeRange(CircularDeque *deque, CircularDequeIterator first, CircularDequeIterator last) {
+    deque->PrependRange(first, last, DequeTag());
 }
 
-static inline void PushBack_inline4(CircularDeque *a) {
-    a->func_ov027_020dec64_inline17(DequeTag());
+static inline void ClearCountWrapperTwin(CircularDeque *deque) {
+    deque->ClearCount(DequeTag());
 }
 
 void CircularDeque::PushBack(s32 *const &value) {
@@ -2159,33 +2159,33 @@ void CircularDeque::PushBack(s32 *const &value) {
         mCount++;
         return;
     }
-    CircularDequeBuffer buffer(&func_ov027_020dec64_inline18());
+    CircularDequeBuffer buffer(&GetSlotCountRef());
     u32 capacity = MeasureGrownCapacity(1);
-    PushBack_inline2(&buffer, capacity);
+    AllocateDequeBufferWrapper(&buffer, capacity);
     buffer.mHead = mCount;
     s32 **newSlot = &buffer.mBuffer[buffer.mHead];
     if (newSlot) {
         *newSlot = value;
     }
     buffer.mCount++;
-    PushBack_inline3(&buffer, func_ov027_020dec64_inline3(), func_ov027_020dec64_inline4());
-    PushBack_inline4(this);
-    func_ov027_020dec64_inline14(buffer);
+    PrependDequeRange(&buffer, Begin(), End());
+    ClearCountWrapperTwin(this);
+    Swap(buffer);
     buffer.ReleaseTwin();
 }
 
 u32 CircularDeque::MeasureGrownCapacity(u32 extra) {
-    u32 maxCount = MeasureGrownCapacity_inline2();
-    u32 capacity = func_ov027_020dec64_inline5();
+    u32 maxCount = GetMaxBlockCount();
+    u32 capacity = GetCapacity();
 
     if (extra > maxCount - capacity) {
         AbortDequeLength();
     }
     if (capacity < maxCount / 3) {
-        return capacity + MeasureGrownCapacity_inline((capacity + 1) * 3 / 5, extra);
+        return capacity + MaxValue((capacity + 1) * 3 / 5, extra);
     }
     if (capacity < maxCount / 3 * 2) {
-        return capacity + MeasureGrownCapacity_inline((capacity + 1) / 2, extra);
+        return capacity + MaxValue((capacity + 1) / 2, extra);
     }
     return maxCount;
 }
@@ -2197,13 +2197,13 @@ void AbortDequeLength(void) {
 
 void CircularDeque::Insert(struct CircularDequeIterator position, struct DequeMoveIterator first,
                            struct DequeMoveIterator last, struct DequeTag tag) {
-    u32 count = Insert_inline2(first, last);
+    u32 count = CountBetweenWrapper(first, last);
 
     if (count == 0) {
         return;
     }
-    u32 offset = Insert_inline3(position.mPtr, mBuffer + mHead, mSlotCount);
-    u32 capacity = func_ov027_020dec64_inline5();
+    u32 offset = WrapDistance(position.mPtr, mBuffer + mHead, mSlotCount);
+    u32 capacity = GetCapacity();
     if (count <= capacity && mCount <= capacity - count) {
         CircularDequeIterator end(mBuffer + mHead, *this);
         u32 tailCount = mCount - offset;
@@ -2213,13 +2213,13 @@ void CircularDeque::Insert(struct CircularDequeIterator position, struct DequeMo
             mHead = end.mPtr - mBuffer;
             mCount += count;
             if (offset != 0) {
-                end = MoveRange(oldEnd, oldEnd.Advance_inline4(offset), end);
+                end = MoveRange(oldEnd, oldEnd.GetAdvanced(offset), end);
             }
         } else {
             mCount += count;
-            end = func_ov027_020dec64_inline4();
+            end = End();
             if (tailCount != 0) {
-                end = MoveRangeBackward(end.Advance_inline4(-(count + tailCount)), end.Advance_inline4(-count), end);
+                end = MoveRangeBackward(end.GetAdvanced(-(count + tailCount)), end.GetAdvanced(-count), end);
             }
             end.Advance(-count);
         }
@@ -2230,16 +2230,16 @@ void CircularDeque::Insert(struct CircularDequeIterator position, struct DequeMo
         buffer.AllocateBuffer(newCapacity, DequeTag(DequeTag()));
         s32 **dest = buffer.mBuffer + offset;
         buffer.mHead = offset;
-        for (; count != 0; --count, ++dest, ++buffer.mCount, first.mBase.Advance_inline()) {
-            s32 *value = CopyRange_inline3(*first.mBase.mPtr);
+        for (; count != 0; --count, ++dest, ++buffer.mCount, first.mBase.Increment()) {
+            s32 *value = MoveValueWrapper(*first.mBase.mPtr);
             if (dest != NULL) {
                 *dest = value;
             }
         }
-        AppendRange_inline(&buffer, position, func_ov027_020dec64_inline4());
-        PrependRange_inline(&buffer, func_ov027_020dec64_inline3(), position);
-        Insert_inline4(this);
-        func_ov027_020dec64_inline14(buffer);
+        AppendRange_inline(&buffer, position, End());
+        PrependRange_inline(&buffer, Begin(), position);
+        ClearCountWrapper(this);
+        Swap(buffer);
         buffer.ReleaseTwin();
     }
 }
@@ -2249,11 +2249,11 @@ struct CircularDequeIterator CopyRange(struct DequeMoveIterator first, struct De
     if (first.mBase.mPtr != last.mBase.mPtr) {
         s32 remaining = last.mBase.DistanceFrom(first.mBase);
         while (TRUE) {
-            s32 chunk = MoveRange_inline(remaining, dest.mBufferEnd - dest.mPtr);
-            DequeMoveIterator next = first.DistanceFrom_inline2(chunk);
-            CopyRange_inline(first, next, dest.mPtr);
+            s32 chunk = MinValue(remaining, dest.mBufferEnd - dest.mPtr);
+            DequeMoveIterator next = first.GetAdvanced(chunk);
+            CopyElements(first, next, dest.mPtr);
             remaining -= chunk;
-            dest.Advance_inline2(chunk);
+            dest.StepForward(chunk);
             if (remaining == 0) {
                 break;
             }
@@ -2266,17 +2266,17 @@ struct CircularDequeIterator CopyRange(struct DequeMoveIterator first, struct De
 struct CircularDequeIterator MoveRangeBackward(struct CircularDequeIterator first, struct CircularDequeIterator last,
                                                struct CircularDequeIterator dest) {
     while (first.mPtr != last.mPtr) {
-        last.Advance_inline3();
-        dest.Advance_inline3();
+        last.Decrement();
+        dest.Decrement();
         s32 room = dest.mPtr - (dest.mPtr < dest.mHeadPtr ? dest.mBuffer : dest.mHeadPtr);
         s32 chunk;
         if ((first.mPtr >= first.mHeadPtr) == (last.mPtr >= last.mHeadPtr)) {
-            chunk = MoveRange_inline(last.mPtr - first.mPtr, room);
+            chunk = MinValue(last.mPtr - first.mPtr, room);
         } else {
-            chunk = MoveRange_inline(last.mPtr - (last.mPtr < last.mHeadPtr ? last.mBuffer : last.mHeadPtr), room);
+            chunk = MinValue(last.mPtr - (last.mPtr < last.mHeadPtr ? last.mBuffer : last.mHeadPtr), room);
         }
         last.mPtr -= chunk;
-        MoveRangeBackward_inline(last.mPtr, last.mPtr + (chunk + 1), dest.mPtr + 1);
+        MoveElementsBackward(last.mPtr, last.mPtr + (chunk + 1), dest.mPtr + 1);
         dest.mPtr -= chunk;
     }
     return dest;
@@ -2288,23 +2288,23 @@ struct CircularDequeIterator MoveRange(struct CircularDequeIterator first, struc
         s32 room = dest.mBufferEnd - dest.mPtr;
         s32 chunk;
         if ((first.mPtr >= first.mHeadPtr) == (last.mPtr >= last.mHeadPtr)) {
-            chunk = MoveRange_inline(last.mPtr - first.mPtr, room);
+            chunk = MinValue(last.mPtr - first.mPtr, room);
         } else {
-            chunk = MoveRange_inline(first.mBufferEnd - first.mPtr, room);
+            chunk = MinValue(first.mBufferEnd - first.mPtr, room);
         }
-        MoveRange_inline3(first.mPtr, first.mPtr + chunk, dest.mPtr);
-        first.Advance_inline2(chunk);
-        dest.Advance_inline2(chunk);
+        MoveElementsWrapper(first.mPtr, first.mPtr + chunk, dest.mPtr);
+        first.StepForward(chunk);
+        dest.StepForward(chunk);
     }
     return dest;
 }
 
 struct Deque *Deque::Release() {
-    PopFront_inline2(DequeTag());
+    ClearSize(DequeTag());
     if (mBlocks.mCount != 0) {
-        CircularDequeIterator end = mBlocks.func_ov027_020dec64_inline4();
-        CircularDequeIterator block = mBlocks.func_ov027_020dec64_inline3();
-        for (; block.mPtr != end.mPtr; block.Advance_inline()) {
+        CircularDequeIterator end = mBlocks.End();
+        CircularDequeIterator block = mBlocks.Begin();
+        for (; block.mPtr != end.mPtr; block.Increment()) {
             if (*block.mPtr != NULL) {
                 operator delete(*block.mPtr);
             }
@@ -2316,7 +2316,7 @@ struct Deque *Deque::Release() {
 
 struct DequeElementRef Deque::GetElementRef(s32 index) {
     index += mStart;
-    CircularDequeIterator found = mBlocks.func_ov027_020dec64_inline3().Advance_inline5((u32) index >> 8);
+    CircularDequeIterator found = mBlocks.Begin().GetAdvancedTwin((u32) index >> 8);
     CircularDequeIterator block = found;
     s32 *data = mBlocks.mCount == 0 ? NULL : *block.mPtr;
     return DequeElementRef(block, data + (index & 0xff));
@@ -2324,8 +2324,8 @@ struct DequeElementRef Deque::GetElementRef(s32 index) {
 
 struct CircularDeque *CircularDeque::ReleaseTwin() {
     if (mBuffer != NULL) {
-        u32 count = func_ov027_020dec64_inline6();
-        func_ov027_020dec64_inline7(count, DequeTag());
+        u32 count = GetCount();
+        DropBack(count, DequeTag());
         operator delete(mBuffer);
     }
     return this;
@@ -2334,10 +2334,10 @@ struct CircularDeque *CircularDeque::ReleaseTwin() {
 void CircularDeque::AllocateBuffer(u32 capacity, struct DequeTag tag) {
     s32 **slots;
 
-    if (capacity > AllocateBuffer_inline()) {
+    if (capacity > GetMaxBlockCountTwin()) {
         AbortDequeLength();
     }
-    slots = AllocateBuffer_inline2(capacity + 1);
+    slots = NewBlockArray(capacity + 1);
     mBuffer = slots;
     mSlotCount = capacity + 1;
 }
@@ -2349,13 +2349,13 @@ void CircularDeque::PrependRange(const struct CircularDequeIterator &first, cons
     s32 **dest = mBuffer + mHead;
 
     if (first.mPtr <= last.mPtr) {
-        MoveRangeBackward_inline(first.mPtr, last.mPtr, dest);
+        MoveElementsBackward(first.mPtr, last.mPtr, dest);
         s32 count = last.mPtr - first.mPtr;
         mCount += count;
         mHead -= count;
     } else {
-        dest = MoveRangeBackward_inline(last.mBuffer, last.mPtr, dest);
-        MoveRangeBackward_inline(first.mPtr, first.mBufferEnd, dest);
+        dest = MoveElementsBackward(last.mBuffer, last.mPtr, dest);
+        MoveElementsBackward(first.mPtr, first.mBufferEnd, dest);
         s32 wrappedCount = (last.mPtr - last.mBuffer) + (first.mBufferEnd - first.mPtr);
         mHead -= wrappedCount;
         mCount += wrappedCount;
@@ -2367,19 +2367,19 @@ void CircularDeque::AppendRange(const struct CircularDequeIterator &first, const
     s32 **dest = mBuffer + (mHead + mCount) % mSlotCount;
 
     if (first.mPtr <= last.mPtr) {
-        MoveRange_inline2(first.mPtr, last.mPtr, dest);
+        MoveElements(first.mPtr, last.mPtr, dest);
         mCount += last.mPtr - first.mPtr;
     } else {
-        dest = MoveRange_inline2(first.mPtr, first.mBufferEnd, dest);
-        MoveRange_inline2(last.mBuffer, last.mPtr, dest);
+        dest = MoveElements(first.mPtr, first.mBufferEnd, dest);
+        MoveElements(last.mBuffer, last.mPtr, dest);
         mCount += (first.mBufferEnd - first.mPtr) + (last.mPtr - last.mBuffer);
     }
 }
 
 struct CircularDeque *CircularDeque::Release() {
     if (mBuffer != NULL) {
-        u32 count = func_ov027_020dec64_inline6();
-        func_ov027_020dec64_inline7(count, DequeTag());
+        u32 count = GetCount();
+        DropBack(count, DequeTag());
         operator delete(mBuffer);
     }
     return this;
@@ -2412,17 +2412,18 @@ s32 CircularDequeIterator::DistanceFrom(const CircularDequeIterator &other) cons
     return distance;
 }
 
-static inline s32 AssignRange_inline(struct CircularDequeConstIterator a, struct CircularDequeConstIterator b) {
-    return b.DistanceFrom(a);
+static inline s32 CountConstBetween(struct CircularDequeConstIterator first, struct CircularDequeConstIterator last) {
+    return last.DistanceFrom(first);
 }
 
-static inline s32 AssignRange_inline2(struct CircularDequeConstIterator a, struct CircularDequeConstIterator b) {
-    return AssignRange_inline(a, b);
+static inline s32 CountConstBetweenWrapper(struct CircularDequeConstIterator first,
+                                           struct CircularDequeConstIterator last) {
+    return CountConstBetween(first, last);
 }
 
 void CircularDeque::AssignRange(struct CircularDequeConstIterator first, const struct CircularDequeConstIterator &last,
                                 struct DequeTag tag) {
-    s32 count = AssignRange_inline2(first, last);
+    s32 count = CountConstBetweenWrapper(first, last);
 
     if (count == 0) {
         return;
@@ -2431,13 +2432,13 @@ void CircularDeque::AssignRange(struct CircularDequeConstIterator first, const s
     AppendConstRange(first, last, DequeTag());
 }
 
-static inline const s32 &AppendConstRange_inline(const s32 &a, const s32 &b) {
-    return a < b ? a : b;
+static inline const s32 &MinValueTwin(const s32 &first, const s32 &second) {
+    return first < second ? first : second;
 }
 
-static inline CircularDequeConstIterator AppendConstRange_inline2(const CircularDequeConstIterator &a, s32 n) {
-    CircularDequeConstIterator t = a;
-    return t.Advance(n);
+static inline CircularDequeConstIterator GetAdvancedCopy(const CircularDequeConstIterator &position, s32 count) {
+    CircularDequeConstIterator t = position;
+    return t.Advance(count);
 }
 
 void CircularDeque::AppendConstRange(const struct CircularDequeConstIterator &sourceFirst,
@@ -2449,22 +2450,22 @@ void CircularDeque::AppendConstRange(const struct CircularDequeConstIterator &so
     s32 **dst = mBuffer + (mHead + mCount) % mSlotCount;
     s32 count = (lastPtr = &sourceLast)->DistanceFrom(sourceFirst);
     s32 first = mBuffer + mSlotCount - dst;
-    first = AppendConstRange_inline(count, first);
+    first = MinValueTwin(count, first);
     mCount += count;
-    CopyConstRange(sourceFirst, AppendConstRange_inline2(sourceFirst, first), dst);
+    CopyConstRange(sourceFirst, GetAdvancedCopy(sourceFirst, first), dst);
     count -= first;
     if (count == 0) {
         return;
     }
-    CopyConstRange(AppendConstRange_inline2(sourceFirst, first), sourceLast, mBuffer);
+    CopyConstRange(GetAdvancedCopy(sourceFirst, first), sourceLast, mBuffer);
 }
 
 // non-matching: frame, regs, sched
 s32 **CopyConstRange(struct CircularDequeConstIterator a0, struct CircularDequeConstIterator a1, s32 **a2) {
     while (a0.mPtr != a1.mPtr) {
         s32 v1 = (a0.mPtr >= a0.mHeadPtr) == (a1.mPtr >= a1.mHeadPtr) ? a1.mPtr - a0.mPtr : a0.mBufferEnd - a0.mPtr;
-        a2 = MoveRange_inline2(a0.mPtr, a0.mPtr + v1, a2);
-        a0.DistanceFrom_inline2(v1);
+        a2 = MoveElements(a0.mPtr, a0.mPtr + v1, a2);
+        a0.StepForward(v1);
     }
     return a2;
 }
@@ -2472,10 +2473,10 @@ s32 **CopyConstRange(struct CircularDequeConstIterator a0, struct CircularDequeC
 void CircularDeque::AllocateBufferTwin(u32 capacity, struct DequeTag tag) {
     s32 **slots;
 
-    if (capacity > MeasureGrownCapacity_inline2()) {
+    if (capacity > GetMaxBlockCount()) {
         AbortDequeLength();
     }
-    slots = AllocateBuffer_inline2(capacity + 1);
+    slots = NewBlockArray(capacity + 1);
     mBuffer = slots;
     mSlotCount = capacity + 1;
 }
@@ -2528,8 +2529,7 @@ void RangerNetBanner::Init(CRangerNetScene *scene, MenuManager *menuManager) {
     gRenderer.SetCamera(&mCamera);
     ClearScreen();
     mActorData.Init(8);
-    scrollData =
-        mActorData.FindOrLoadData(gSaveData.GetSaveValue_inline2() == 0 ? 0x6a1 : 0x6ac, 0x22, 0xc, 0, 0, 0, 0, 0, 0);
+    scrollData = mActorData.FindOrLoadData(gSaveData.GetPlayerSex() == 0 ? 0x6a1 : 0x6ac, 0x22, 0xc, 0, 0, 0, 0, 0, 0);
     mScrollActor = new CActor();
     mScrollActor->SetData(scrollData, NULL);
     for (i = 0; i < 7; i++) {

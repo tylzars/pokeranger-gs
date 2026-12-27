@@ -1980,7 +1980,7 @@ void RangerNetInfoPanel::PrintPlayerName() {
     char text[32];
 
     mMenuManager->PrintLabelText(1, 0, mMessageFiles->GetMessage(0x10000f9, 0x4c), 0x70, 0x64, 3, 1, FALSE);
-    OS_SPrintf(text, "%s %s", mMessageFiles->GetMessage(0x10000f9, 0x3d), gSaveData.GetSaveValue_inline()->mPlayerName);
+    OS_SPrintf(text, "%s %s", mMessageFiles->GetMessage(0x10000f9, 0x3d), gSaveData.GetBlock()->mPlayerName);
     mMenuManager->PrintLabelText(1, 0, text, 8, 0x84, 1, 0, FALSE);
 }
 

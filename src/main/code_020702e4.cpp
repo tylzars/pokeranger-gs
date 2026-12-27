@@ -17,26 +17,26 @@ const s16 sStepSizes[90] = {
     0xe4c,  0xfba,  0x114c, 0x1307, 0x14ee, 0x1706, 0x1954, 0x1bdc, 0x1ea5, 0x21b6, 0x2515, 0x28ca, 0x2cdf,
     0x315b, 0x364b, 0x3bb9, 0x41b2, 0x4844, 0x4f7e, 0x5771, 0x602f, 0x69ce, 0x7462, 0x7fff, 0};
 
-static inline s16 ExecLoadCommand_inline(struct DecoderState *v1, u32 v2) {
+static inline s16 DecodeSample(struct DecoderState *decoder, u32 code) {
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
 
-    v4 = v1->mSample;
-    v5 = v1->mStepIndex;
+    v4 = decoder->mSample;
+    v5 = decoder->mStepIndex;
     v3 = sStepSizes[v5];
     v6 = v3 >> 3;
-    if (v2 & 4) {
+    if (code & 4) {
         v6 += v3;
     }
-    if (v2 & 2) {
+    if (code & 2) {
         v6 += v3 >> 1;
     }
-    if (v2 & 1) {
+    if (code & 1) {
         v6 += v3 >> 2;
     }
-    if (v2 & 8) {
+    if (code & 8) {
         v4 -= v6;
         if (v4 < -0x8000) {
             v4 = -0x8000;
@@ -47,14 +47,14 @@ static inline s16 ExecLoadCommand_inline(struct DecoderState *v1, u32 v2) {
             v4 = 0x7fff;
         }
     }
-    v5 += sStepIndexDeltas[v2];
+    v5 += sStepIndexDeltas[code];
     if (v5 < 0) {
         v5 = 0;
     } else if (v5 > 88) {
         v5 = 88;
     }
-    v1->mSample = v4;
-    v1->mStepIndex = v5;
+    decoder->mSample = v4;
+    decoder->mStepIndex = v5;
     return v4;
 }
 
@@ -178,19 +178,19 @@ void ExecLoadCommand(LoadCommand *command) {
                     }
                     sample = offset;
                     if (offset & 1) {
-                        *outSamples++ = ExecLoadCommand_inline(decoder, (*input >> 4) & 15);
+                        *outSamples++ = DecodeSample(decoder, (*input >> 4) & 15);
                         sample++;
                         input++;
                     }
                     while (sample < (end & ~1)) {
-                        *outSamples++ = ExecLoadCommand_inline(decoder, *input & 15);
+                        *outSamples++ = DecodeSample(decoder, *input & 15);
                         sample++;
-                        *outSamples++ = ExecLoadCommand_inline(decoder, (*input >> 4) & 15);
+                        *outSamples++ = DecodeSample(decoder, (*input >> 4) & 15);
                         sample++;
                         input++;
                     }
                     if (sample < end) {
-                        *outSamples = ExecLoadCommand_inline(decoder, *input & 15);
+                        *outSamples = DecodeSample(decoder, *input & 15);
                     }
                     OS_UnlockMutex(&sDecodeMutex);
                 }

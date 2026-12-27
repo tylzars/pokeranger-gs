@@ -207,53 +207,53 @@ s32 CDemoLine::SetupDraw(s32 depth, struct Vec2 *view) {
     return mPointCount;
 }
 
-static inline void func_ov028_020d7cac_inline2(s16 x, s16 y) {
+static inline void SetVertexXY(s16 x, s16 y) {
     s32 packed = (u16) x | (u16) y << 0x10;
     reg_G3_VTX_XY = packed;
 }
 
-static inline s32 func_ov028_020d7cac_inline4(s32 numerator, s32 denominator) {
+static inline s32 DivFixed(s32 numerator, s32 denominator) {
     return (s32) (((s64) numerator << 0xc) / denominator);
 }
 
-static inline void func_ov028_020d7cac_inline5(u32 plttAddress, int texFormat) {
+static inline void SetTexPlttBase(u32 plttAddress, int texFormat) {
     u32 shift = 4 - (texFormat == 2);
     reg_G3_TEXPLTT_BASE = plttAddress >> shift;
 }
 
-static inline void func_ov028_020d7cac_inline6(s32 x, s32 y) {
+static inline void DrawCircleVertices(s32 x, s32 y) {
     for (s32 i = 0; i <= 0x10; i++) {
         long index = ((u16) ((i << 0x10) / 0x10) >> 4) * 2;
 
         reg_G3_TEXCOORD = 0x200;
         G3_Vtx(x + (FX_SinCosTable_[index] * 4 >> 0xc), y + (FX_SinCosTable_[index + 1] * 4 >> 0xc), 0);
         reg_G3_TEXCOORD = 0x100;
-        func_ov028_020d7cac_inline2(x, y);
+        SetVertexXY(x, y);
     }
     G3_End();
 }
 
 void CDemoLine::SubmitDraw(IDrawableListener *listener) {
     if (mPointCount >= 2) {
-        struct TextureView *texture = func_ov003_020e7934_inline(mActorData, 0);
+        struct TextureView *texture = GetDataCharsTexture(mActorData, 0);
         struct Vec2 *palette = mActorData->mPalette;
 
         reg_G3_TEXIMAGE_PARAM =
             (u16) texture->mVramKey & -0xe0000001 | (texture->mFormat << 0x1a) | 0x230000 | 0x61000000;
-        func_ov028_020d7cac_inline5((u16) palette->mY << 3, palette->mX);
+        SetTexPlttBase((u16) palette->mY << 3, palette->mX);
         reg_G3_POLYGON_ATTR = mAlpha << 0x10 | 0xc0;
         G3_Color(mColor);
         G3_Begin(2);
         {
             s32 x = mPoints[0].mX >> 0xc;
             s32 y = mPoints[0].mY >> 0xc;
-            func_ov028_020d7cac_inline6(x, y);
+            DrawCircleVertices(x, y);
         }
         G3_Begin(2);
         {
             s32 x = (&mPoints[mPointCount])[-1].mX >> 0xc;
             s32 y = (&mPoints[mPointCount])[-1].mY >> 0xc;
-            func_ov028_020d7cac_inline6(x, y);
+            DrawCircleVertices(x, y);
         }
         G3_Begin(3);
 
@@ -275,21 +275,21 @@ void CDemoLine::SubmitDraw(IDrawableListener *listener) {
                 s32 previousSine = FX_SinCosTable_[previousIndex * 2];
                 s32 previousCosine = FX_SinCosTable_[previousIndex * 2 + 1];
                 s32 cross = FX_Mul(previousCosine, sine) - FX_Mul(previousSine, cosine);
-                s32 ratio = func_ov028_020d7cac_inline4(
+                s32 ratio = DivFixed(
                     FX_Mul(leftX - previousLeftX, previousSine) - FX_Mul(leftY - previousLeftY, previousCosine), cross);
 
                 leftX += FX_Mul(ratio, cosine);
                 leftY += FX_Mul(ratio, sine);
-                s64 wideRatio = func_ov028_020d7cac_inline4(FX_Mul(rightX - previousRightX, previousSine) -
-                                                                FX_Mul(rightY - previousRightY, previousCosine),
-                                                            cross);
+                s64 wideRatio = DivFixed(FX_Mul(rightX - previousRightX, previousSine) -
+                                             FX_Mul(rightY - previousRightY, previousCosine),
+                                         cross);
                 rightX += (s32) (((wideRatio << 32 >> 32) * cosine + 0x800) >> 0xc);
                 rightY += FX_Mul(wideRatio, sine);
             }
             reg_G3_TEXCOORD = 0x200;
             G3_Vtx(leftX >> 0xc, leftY >> 0xc, i);
             reg_G3_TEXCOORD = 0;
-            func_ov028_020d7cac_inline2(rightX >> 0xc, rightY >> 0xc);
+            SetVertexXY(rightX >> 0xc, rightY >> 0xc);
             previousLeftX = leftX;
             previousLeftY = leftY;
             previousRightX = rightX;

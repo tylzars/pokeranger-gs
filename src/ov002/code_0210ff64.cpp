@@ -167,7 +167,7 @@ void CCommuContext::UpdateWarpPoints(s32 a1) {
     BOOL f = FALSE;
     BOOL g = FALSE;
 
-    while (d.Init_inline()) {
+    while (d.IsValid()) {
         h = (CCommuWarpPoint *) d.Next();
         switch (h->mTargetArea) {
             case (u8) COMMU_EXIT_START:

@@ -18,11 +18,11 @@ void CDemoActor::StopWithAnim(s32 animId) {
     mState = DEMO_OBJECT_STATE_IDLE;
 }
 
-static inline CActorDLCell *func_ov028_020d54d8_inline2(struct ActorCellBank *bank, s32 index) {
+static inline CActorDLCell *GetBankCell(struct ActorCellBank *bank, s32 index) {
     return bank->mCells[index];
 }
 
-static inline s32 func_ov028_020d54d8_inline(CDemoActor *actor) {
+static inline s32 GetDemoActorAnimHeight(CDemoActor *actor) {
     return actor->mAnimPlayer.mHeight;
 }
 
@@ -53,7 +53,7 @@ void CDemoActor::Draw() {
             return;
         }
         cellIndex = mAnimPlayer.mCellIndex;
-        cell = func_ov028_020d54d8_inline2(cellBank, cellIndex);
+        cell = GetBankCell(cellBank, cellIndex);
         plainCell = cellBank->mPlainCells ? cellBank->mPlainCells[cellIndex] : NULL;
         if (!cell) {
             return;
@@ -61,7 +61,7 @@ void CDemoActor::Draw() {
         position = GetPosition();
         x = position->mX + mAnimPlayer.mOffset.mX >> 0xc;
         y = position->mY + mAnimPlayer.mOffset.mY -
-                (mHeightMotion.mBaseHeight + mHeightMotion.mOffset + func_ov028_020d54d8_inline(this)) >>
+                (mHeightMotion.mBaseHeight + mHeightMotion.mOffset + GetDemoActorAnimHeight(this)) >>
             0xc;
         mDrawImp.UpdateDrawParams(x, y, GetSortKey(), cell, plainCell, mElapsedFrames);
         scale = mDrawImp.mScaleX;

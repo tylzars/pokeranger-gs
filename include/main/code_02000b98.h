@@ -94,11 +94,11 @@ public:
     virtual void Reset();
     virtual s32 ReadKeys();
     s16 *Update();
-    inline u16 func_ov016_020d0b0c_inline(u16 a) {
-        return mPressed & a;
+    inline u16 GetPressedKeys(u16 keys) {
+        return mPressed & keys;
     }
-    inline u16 func_ov016_020d0b0c_inline2(u16 a) {
-        return mRepeat & a;
+    inline u16 GetRepeatedKeys(u16 keys) {
+        return mRepeat & keys;
     }
 
     /* 04 */ u16 mDown;
@@ -186,13 +186,13 @@ public:
     CHeap();
     ~CHeap();
     BOOL Release();
-    virtual s32 Create(u8 *a1, s32 a2);
-    virtual void *Alloc(s32 a1, s32 a2);
-    BOOL Free(void *a1);
-    BOOL Contains(void *a1);
+    virtual s32 Create(u8 *buffer, s32 size);
+    virtual void *Alloc(s32 size, s32 alignment);
+    BOOL Free(void *block);
+    BOOL Contains(void *block);
     s32 func_02000eb0();
     s32 GetFreeSize();
-    s32 SetGroupId(s32 a1);
+    s32 SetGroupId(s32 groupId);
 
     /* 4 */ NNSiFndHeapHead *mHeapHandle;
     /* 8 */ s32 mInitialFreeSize;
@@ -211,8 +211,8 @@ public:
 
 class CHeapP : public CHeap {
 public:
-    virtual s32 Create(u8 *a1, s32 a2);
-    virtual void *Alloc(s32 a1, s32 a2);
+    virtual s32 Create(u8 *buffer, s32 size);
+    virtual void *Alloc(s32 size, s32 alignment);
 };
 
 struct HeapSet {
@@ -220,17 +220,17 @@ struct HeapSet {
         mHeaps[0] = &mFirstHeap;
     }
     ~HeapSet() {}
-    BOOL SetCurrent(s32 a1);
-    BOOL ReleaseHeap(s32 a1);
-    BOOL CreateHeap(s32 a1, s32 a2, s32 a3);
+    BOOL SetCurrent(s32 index);
+    BOOL ReleaseHeap(s32 index);
+    BOOL CreateHeap(s32 index, s32 buffer, s32 size);
     s32 func_02001068();
     void NopHeapSet(s32 a1);
-    s32 GetFreeSize(s32 a1);
-    CHeap *GetHeap(s32 a1);
-    void *Alloc(s32 a1, s32 a2);
-    BOOL Free(void *a1);
-    void SetHeap(s32 a1, class CHeap *a2);
-    void *AllocFromHeap(s32 a1, s32 a2, s32 a3);
+    s32 GetFreeSize(s32 index);
+    CHeap *GetHeap(s32 index);
+    void *Alloc(s32 size, s32 alignment);
+    BOOL Free(void *block);
+    void SetHeap(s32 index, class CHeap *heap);
+    void *AllocFromHeap(s32 index, s32 size, s32 alignment);
 
     /* 00 */ CHeap *mHeaps[4];
     /* 10 */ CHeap mFirstHeap;

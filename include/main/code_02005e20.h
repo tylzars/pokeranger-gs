@@ -24,27 +24,27 @@ public:
     void Update();
     void ClearSeqHeap();
     void ResetHeap();
-    s32 LoadSeqGroup(s32 a1);
-    s32 StartSeq(s32 a1, s32 a2);
-    void StopSeq(s32 a1);
-    void SetSeqTempoRatio(s32 a1);
-    void SetSeqVolume(s32 a1);
-    void MoveSeqVolume(s32 a1, s32 a2);
-    BOOL IsSeqPlaying(s32 a1);
-    s32 LoadGroup(s32 a1);
-    void StartSeqArc(s32 a1);
-    s32 StartSeqArcWithVolume(s32 a1, s32 a2);
-    void StopSeqArc(s32 a1, s32 a2);
-    void SetSeqArcVolume(s32 a1);
-    void StartStream(s32 a1, s32 a2);
-    void StopStream(s32 a1);
+    s32 LoadSeqGroup(s32 group);
+    s32 StartSeq(s32 seqNo, s32 fadeFrames);
+    void StopSeq(s32 fadeFrames);
+    void SetSeqTempoRatio(s32 ratio);
+    void SetSeqVolume(s32 volume);
+    void MoveSeqVolume(s32 volume, s32 frames);
+    BOOL IsSeqPlaying(s32 seqNo);
+    s32 LoadGroup(s32 group);
+    void StartSeqArc(s32 index);
+    s32 StartSeqArcWithVolume(s32 index, s32 volume);
+    void StopSeqArc(s32 index, s32 fadeFrames);
+    void SetSeqArcVolume(s32 volume);
+    void StartStream(s32 streamNo, s32 pan);
+    void StopStream(s32 fadeFrames);
     BOOL IsStreamPlaying();
     s32 SaveHeapState();
-    void LoadHeapState(s32 a1);
+    void LoadHeapState(s32 level);
     void MeasureSeqHeap();
     void MeasureHeap();
-    void StartPitchedSeqArc(s32 a1);
-    void SetPitchedSeqArcPitch(s32 a1);
+    void StartPitchedSeqArc(s32 index);
+    void SetPitchedSeqArcPitch(s32 pitch);
     void StopPitchedSeqArc();
     /* 00 */ void *mHeapMemory;
     /* 04 */ void *mSeqHeapMemory;
@@ -69,10 +69,11 @@ public:
 struct TextPrinter {
     void InsertNpcNameText();
     void BreakColumn();
-    void PrintChar(struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, const s8 *a5, s32 a6, s32 a7);
-    u8 *GetChar(struct Unk0200747cB *a1, const s8 *str, s32 target);
-    void SetInsertId(s32 a1, s32 a2);
-    s32 GetInsertId(s32 a1);
+    void PrintChar(struct Unk0200747cB *textCanvas, s32 left, s32 top, s32 color, const s8 *text, s32 charIndex,
+                   s32 centered);
+    u8 *GetChar(struct Unk0200747cB *textCanvas, const s8 *str, s32 target);
+    void SetInsertId(s32 slot, s32 insertId);
+    s32 GetInsertId(s32 slot);
     /* 00 */ u8 *mText;
     /* 04 */ u8 *mReturnText;
     /* 08 */ BOOL mIsInserting;
@@ -109,10 +110,10 @@ struct TextFont;
 struct Fonts {
     Fonts();
     ~Fonts();
-    void InitFonts(s32 a1);
-    void LoadFont(s32 a1, s32 a2);
-    NNSG2dFont *FindFont(s32 a1);
-    s32 FindFontIndex(s32 a1);
+    void InitFonts(s32 count);
+    void LoadFont(s32 index, s32 fileId);
+    NNSG2dFont *FindFont(s32 fileId);
+    s32 FindFontIndex(s32 fileId);
     /* 0 */ s32 mFontCount;
     /* 4 */ struct TextFont *mFonts;
 };
@@ -120,37 +121,38 @@ struct Fonts {
 class CTextBase {
 public:
     virtual ~CTextBase() {}
-    virtual void InitBoxes(s32 a1) = 0;
-    virtual void PrintText(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6) = 0;
-    virtual void PrintChar(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6, s32 a7) = 0;
-    virtual u8 *GetChar(s32 a1, const void *a2, s32 a3) = 0;
-    virtual s32 GetStringWidth(s32 a1, void *a2) = 0;
-    virtual void ClearBox(s32 a1, s32 a2) = 0;
-    virtual void ClearBoxArea(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) = 0;
+    virtual void InitBoxes(s32 count) = 0;
+    virtual void PrintText(s32 index, s32 left, s32 top, s32 color, const void *text, s32 centered) = 0;
+    virtual void PrintChar(s32 index, s32 left, s32 top, s32 color, const void *text, s32 charIndex, s32 centered) = 0;
+    virtual u8 *GetChar(s32 index, const void *text, s32 charIndex) = 0;
+    virtual s32 GetStringWidth(s32 fontId, void *text) = 0;
+    virtual void ClearBox(s32 index, s32 color) = 0;
+    virtual void ClearBoxArea(s32 index, s32 color, s32 left, s32 top, s32 width, s32 height) = 0;
     virtual s32 func_v9(s32 a1) = 0;
-    virtual void ArrangeBox(s32 a1) = 0;
-    virtual void SetInsertId(s32 a1, s32 a2) = 0;
+    virtual void ArrangeBox(s32 index) = 0;
+    virtual void SetInsertId(s32 slot, s32 insertId) = 0;
 };
 
 class CBGText : public CTextBase {
 public:
     CBGText();
     virtual ~CBGText();
-    virtual void InitBoxes(s32 a1);
-    virtual void PrintText(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6);
-    virtual void PrintChar(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6, s32 a7);
-    virtual u8 *GetChar(s32 a1, const void *a2, s32 a3);
-    virtual s32 GetStringWidth(s32 a1, void *a2);
-    virtual void ClearBox(s32 a1, s32 a2);
-    virtual void ClearBoxArea(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    virtual void InitBoxes(s32 count);
+    virtual void PrintText(s32 index, s32 left, s32 top, s32 color, const void *text, s32 centered);
+    virtual void PrintChar(s32 index, s32 left, s32 top, s32 color, const void *text, s32 charIndex, s32 centered);
+    virtual u8 *GetChar(s32 index, const void *text, s32 charIndex);
+    virtual s32 GetStringWidth(s32 fontId, void *text);
+    virtual void ClearBox(s32 index, s32 color);
+    virtual void ClearBoxArea(s32 index, s32 color, s32 left, s32 top, s32 width, s32 height);
     virtual s32 func_v9(s32 a1);
-    virtual void ArrangeBox(s32 a1);
-    virtual void SetInsertId(s32 a1, s32 a2);
-    virtual void GetInsertId(s32 a1);
-    void SetupBg(s32 a1, s32 a2, s32 a3);
-    void InitBox(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11);
-    void *GetBgCharPtr(s32 a1);
-    u16 *GetBgScrPtr(s32 a1);
+    virtual void ArrangeBox(s32 index);
+    virtual void SetInsertId(s32 slot, s32 insertId);
+    virtual void GetInsertId(s32 slot);
+    void SetupBg(s32 bgNumber, s32 screenBase, s32 charBase);
+    void InitBox(s32 index, s32 width, s32 height, s32 a4, s32 a5, s32 charNo, s32 charSpacing, s32 lineSpacing,
+                 s32 palette, s32 fontId, s32 color);
+    void *GetBgCharPtr(s32 bgNumber);
+    u16 *GetBgScrPtr(s32 bgNumber);
     void Release();
 
     /* 04 */ struct TextBox *mBoxes;

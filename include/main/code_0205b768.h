@@ -43,22 +43,22 @@ struct ActorSaveSlot {
 };
 
 struct SaveBlock {
-    BOOL func_ov002_020d1cec_inline(s32 a) {
-        return (mEnabledNpcBits & (1 << a)) != 0;
+    BOOL IsNpcEnabled(s32 npcIndex) {
+        return (mEnabledNpcBits & (1 << npcIndex)) != 0;
     }
-    BOOL func_ov002_020d1cec_inline2(s32 a) {
-        return (mDisabledWildPokemonBits & (1 << a)) != 0;
+    BOOL IsWildPokemonDisabled(s32 pokemonIndex) {
+        return (mDisabledWildPokemonBits & (1 << pokemonIndex)) != 0;
     }
-    BOOL func_ov002_020d1cec_inline3(s32 a) {
-        return (mUnk_1cec & (1 << a)) != 0;
+    BOOL IsWildPokemonIconCleared(s32 pokemonIndex) {
+        return (mUnk_1cec & (1 << pokemonIndex)) != 0;
     }
-    u8 *GetSaveValue_inline9() {
+    u8 *GetDictionaryReadStates() {
         return mDictionaryReadStates;
     }
-    u8 func_ov002_020d1cec_inline4() {
+    u8 GetGauge() {
         return mGauge ^ mGaugeKey;
     }
-    u8 *func_ov032_020d0d84_inline2() {
+    u8 *GetDrawnLineLengths() {
         return mDrawnLineLengths.mBytes;
     }
 
@@ -179,8 +179,8 @@ extern const s8 gDefaultNameNatsumi[0xc];
 extern const s8 gDefaultNameNatsuya[0xc];
 extern s8 *gDefaultNames[2];
 
-static inline u8 Init_inline(struct SaveBlock *a) {
-    return a->mPlayerSex;
+static inline u8 GetBlockPlayerSex(const struct SaveBlock *saveBlock) {
+    return saveBlock->mPlayerSex;
 }
 
 s32 AllocSaveData(void);

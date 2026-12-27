@@ -177,18 +177,18 @@ void CReleaseScene::LoadResource() {
     }
     mMenuManager.Init(1, 0);
     mPartyList.Init();
-    gauge = gSaveData.GetSaveValue_inline4();
+    gauge = gSaveData.GetGauge();
     gaugeMax = gSaveData.GetGaugeMax();
     CreatePlayerGauge(NULL);
     gPlayerGauge->Init(0, &mActorDataManage, 0);
     gPlayerGauge->StartLoad();
     gPlayerGauge->SetGaugeValue(gauge, FALSE);
-    gPlayerGauge->func_ov002_020d4140_inline(gaugeMax);
+    gPlayerGauge->SetGaugeMax(gaugeMax);
     playerGauge = gPlayerGauge;
     playerGauge->mStateFrames = 0;
     playerGauge->SetState(PLAYER_GAUGE_STATE_SHOWN);
     playerGauge->SetSmall(FALSE);
-    gPlayerGauge->func_ov002_020d4140_inline2();
+    gPlayerGauge->HideIfNoValueEffect();
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
     gScreenFaders.StartFadeIn(0, 0x1e, 1);
@@ -244,7 +244,7 @@ s32 CReleaseScene::Update() {
                     hasRecover = TRUE;
                 }
             }
-            s32 gauge = gSaveData.GetSaveValue_inline4();
+            s32 gauge = gSaveData.GetGauge();
             s32 fullGauge = gSaveData.GetGaugeMax();
             if (hasRecover == TRUE && gauge < fullGauge) {
                 gMessageWindow.StartMessage(0x010000e3, 2, 0, 1, 0, FALSE, 1, FALSE);
@@ -259,8 +259,8 @@ s32 CReleaseScene::Update() {
     if (mState == RELEASE_STATE_RECOVER_CHOICE && !gMessageWindow.IsMessageActive() && !gMessageWindow.UpdateChoice()) {
         if (gMessageWindow.GetChoice() == MESSAGE_CHOICE_LEFT) {
             gMessageWindow.CloseMessageWindow();
-            gPlayerGauge->func_ov002_02116a40_inline();
-            s32 newGauge = gSaveData.GetSaveValue_inline4();
+            gPlayerGauge->ShowIfHidden();
+            s32 newGauge = gSaveData.GetGauge();
             s32 gaugeMax = gSaveData.GetGaugeMax();
             s32 recovery = 0;
             for (s32 i = 0; i < mSlotCount; i++) {
@@ -298,7 +298,7 @@ s32 CReleaseScene::Update() {
             }
         }
         soundManager->StopSeqArc(284, 0);
-        gPlayerGauge->func_ov002_020d4140_inline2();
+        gPlayerGauge->HideIfNoValueEffect();
         mState = RELEASE_STATE_START_LEAVING;
         mLeavingCount = 0;
     }

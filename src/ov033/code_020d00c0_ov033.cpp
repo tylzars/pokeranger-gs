@@ -39,7 +39,7 @@ void CRetryScene::LoadResource() {
     s32 isDownloadMission;
     s32 firstState;
 
-    isDownloadMission = gSaveData.GetSaveValue_inline()->mIsDownloadMission;
+    isDownloadMission = gSaveData.GetBlock()->mIsDownloadMission;
     gSaveData.ResetSaveData();
     gSoundManager.ResetSavedStates();
     gMessageWindow.Init(1, 0, 1);

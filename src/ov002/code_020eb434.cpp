@@ -148,7 +148,7 @@ void CFieldPartyNpcManage::SetFollowTargets(CFieldPartyNpc *npc) {
     npc->mFollowTrail.mLeader = followTarget;
     previousIndex = (u16) npc->mUnk_08 - 1;
     if (previousIndex >= 0) {
-        followTarget = (CFieldPlayer *) FindActor(gSaveData.GetSaveValue_inline()->mPartyNpcObjectIds[previousIndex]);
+        followTarget = (CFieldPlayer *) FindActor(gSaveData.GetBlock()->mPartyNpcObjectIds[previousIndex]);
     }
     npc->mFollowTrail.mFollowedActor = followTarget;
     npc->mFollowTrail.mPointCount = 0;

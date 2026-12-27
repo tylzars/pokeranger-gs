@@ -827,7 +827,7 @@ void CCapturePokemon::StoreSkillNowCommand(s32 slot, s32 skillArg, s32 ignoresSe
     command.mArgs.mBytes[4] = slot;
     command.mCommand = 0x15;
     command.mArgs.mHalves[1] = 5;
-    command.mArgs.mBytes[5] = data_020c20bc_inline(0x100);
+    command.mArgs.mBytes[5] = RandGlobal16(0x100);
     command.mArgs.mBytes[6] = skillArg;
     commandManage = gCaptureCommandManage;
     if ((mStatus & CAPTURE_POKEMON_STATUS_SKILLS_SEALED) != 0 && ignoresSeal == 0) {
@@ -986,7 +986,7 @@ void CCapturePokemon::StartSpecialAction(u8 specialKind) {
             SetAnim(0x40, 1);
             break;
     }
-    mMover.StartMoveByFrames_inline();
+    mMover.HoldPosition();
     RefreshForNewAction(1);
 }
 
@@ -1265,7 +1265,7 @@ void CCapturePokemon::StartDataChange(u16 changeId) {
     SetFacingMode(1, NULL);
     SetAnim(mChangeAnim->mFirstAnim, 1);
     SetFacingAngle(0x6000);
-    mMover.StartMoveByFrames_inline();
+    mMover.HoldPosition();
     RefreshForNewAction(1);
 }
 
@@ -1445,7 +1445,7 @@ void CCapturePokemon::StartBgChange(u16 changeId) {
     self->SetFacingMode(1, NULL);
     self->SetAnim(self->mChangeAnim->mFirstAnim, 1);
     self->SetFacingAngle(0x6000);
-    self->mMover.StartMoveByFrames_inline();
+    self->mMover.HoldPosition();
     self->mIsHittable = FALSE;
     self->RefreshForNewAction(1);
 }

@@ -65,8 +65,8 @@ MessageWindow::MessageWindow() {}
 
 MessageWindow::~MessageWindow() {}
 
-static inline s32 func_0201c65c_area(struct TextBox *p) {
-    return p->mWidth * p->mHeight;
+static inline s32 GetTextBoxArea(struct TextBox *box) {
+    return box->mWidth * box->mHeight;
 }
 
 void MessageWindow::Init(s32 bgNumber, s32 soundSet, s32 setsPriority) {
@@ -78,7 +78,7 @@ void MessageWindow::Init(s32 bgNumber, s32 soundSet, s32 setsPriority) {
     s32 i;
     s32 j;
 
-    isAsync = func_020aa2d4_inline()->mIsAsync;
+    isAsync = GetLoadManage()->mIsAsync;
     gPaletteFiles.UploadRowByFileId(TRUE, 0, 0xe, 0x1000117);
     gPaletteFiles.UploadRowByFileId(TRUE, 0, 0xf, 0x1000116);
     gBinaryFileLoadManage->SetAsync(isAsync, "MessageWindow.cpp", 0x5a, __FUNCTION__);
@@ -94,8 +94,8 @@ void MessageWindow::Init(s32 bgNumber, s32 soundSet, s32 setsPriority) {
         if (maxOamCount < window->mMessageText.mObjBoxes[i].mOamCount) {
             maxOamCount = window->mMessageText.mObjBoxes[i].mOamCount;
         }
-        if (maxArea < func_0201c65c_area(&window->mMessageText.mBoxes[i])) {
-            maxArea = func_0201c65c_area(&window->mMessageText.mBoxes[i]);
+        if (maxArea < GetTextBoxArea(&window->mMessageText.mBoxes[i])) {
+            maxArea = GetTextBoxArea(&window->mMessageText.mBoxes[i]);
         }
         for (j = 0; j < window->mMessageText.mObjBoxes[i].mOamCount; j++) {
             window->mPrinters[i].mOamShapes[j] = window->mMessageText.mObjBoxes[i].mOamEntries[j].mUnk_00_14;
@@ -121,7 +121,7 @@ void MessageWindow::InitGraphics(s32 bgNumber, s32 setsPriority) {
     s32 isAsync;
 
     mBg = bgNumber;
-    isAsync = func_020aa2d4_inline()->mIsAsync;
+    isAsync = GetLoadManage()->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0xa2, __FUNCTION__);
     mBgFiles.mBg = mBg;
     mBgFiles.LoadFile(&mBgFiles.mCharFile, 0x1902, NULL);
@@ -273,18 +273,18 @@ void MessageWindow::CloseMessageWindow() {
     }
 }
 
-inline void SoundManager::func_0201cfa4_se(s32 a1, s32 a2, s32 a3, s32 a4) {
+inline void SoundManager::StartSeqArcByKind(s32 kind, s32 first, s32 second, s32 third) {
     SoundManager *p = this;
 
-    switch (a1) {
+    switch (kind) {
         case 0:
-            p->StartSeqArc(a2);
+            p->StartSeqArc(first);
             break;
         case 1:
-            p->StartSeqArc(a3);
+            p->StartSeqArc(second);
             break;
         case 2:
-            p->StartSeqArc(a4);
+            p->StartSeqArc(third);
             break;
     }
 }
@@ -329,7 +329,7 @@ s32 MessageWindow::UpdateChoice() {
         waitTimer = mChoiceTimer - 1;
         mChoiceTimer = waitTimer;
         if (waitTimer == 0) {
-            gSoundManager.func_0201cfa4_se(mSoundSet, 0x24, 0xf5, 0x14f);
+            gSoundManager.StartSeqArcByKind(mSoundSet, 0x24, 0xf5, 0x14f);
             mButtonCells[0].SetCell(0);
             mButtonCells[1].SetCell(2);
             mChoiceState = CHOICE_STATE_WAIT_INPUT;
@@ -338,7 +338,7 @@ s32 MessageWindow::UpdateChoice() {
         touchedChoice = mTouchedChoice;
         if (touchedChoice == 0 && (u16) (padKey->mPressed & 1) != 0) {
             if (mSoundEnabled == TRUE) {
-                gSoundManager.func_0201cfa4_se(mSoundSet, 5, 0xe3, 0x16f);
+                gSoundManager.StartSeqArcByKind(mSoundSet, 5, 0xe3, 0x16f);
             }
             mChoiceState = CHOICE_STATE_SLIDE_OUT_OTHER;
             mChoice = MESSAGE_CHOICE_LEFT;
@@ -347,7 +347,7 @@ s32 MessageWindow::UpdateChoice() {
             mButtonCells[0].SetCell(1);
         } else if (touchedChoice == 0 && (u16) (padKey->mPressed & 2) != 0) {
             if (mSoundEnabled == TRUE) {
-                gSoundManager.func_0201cfa4_se(mSoundSet, 6, 0xe4, 0x173);
+                gSoundManager.StartSeqArcByKind(mSoundSet, 6, 0xe4, 0x173);
             }
             mChoiceState = CHOICE_STATE_SLIDE_OUT_OTHER;
             mChoice = MESSAGE_CHOICE_RIGHT;
@@ -369,7 +369,7 @@ s32 MessageWindow::UpdateChoice() {
                 if (touchedChoice == MESSAGE_CHOICE_LEFT && touch->mX < 0x68 && (leftReleaseY = touch->mY) >= 0x40 &&
                     leftReleaseY < 0x80) {
                     if (mSoundEnabled == TRUE) {
-                        gSoundManager.func_0201cfa4_se(mSoundSet, 5, 0xe3, 0x16f);
+                        gSoundManager.StartSeqArcByKind(mSoundSet, 5, 0xe3, 0x16f);
                     }
                     mChoiceState = CHOICE_STATE_SLIDE_OUT_OTHER;
                     mChoice = MESSAGE_CHOICE_LEFT;
@@ -379,7 +379,7 @@ s32 MessageWindow::UpdateChoice() {
                 } else if (touchedChoice == MESSAGE_CHOICE_RIGHT && (rightReleaseX = touch->mX) >= 0x98 &&
                            rightReleaseX < 0x100 && (rightReleaseY = touch->mY) >= 0x40 && rightReleaseY < 0x80) {
                     if (mSoundEnabled == TRUE) {
-                        gSoundManager.func_0201cfa4_se(mSoundSet, 6, 0xe4, 0x173);
+                        gSoundManager.StartSeqArcByKind(mSoundSet, 6, 0xe4, 0x173);
                     }
                     mChoiceState = CHOICE_STATE_SLIDE_OUT_OTHER;
                     mChoice = MESSAGE_CHOICE_RIGHT;
@@ -551,7 +551,7 @@ void MessageWindow::WindowInit() {
     struct ObjFiles *buttonFiles;
 
     WindowCharInit();
-    isAsync = func_020aa2d4_inline()->mIsAsync;
+    isAsync = GetLoadManage()->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0x34c, __FUNCTION__);
     LoadBinaryFile(&mObjFiles.mCellFile, 0x1000167);
     LoadBinaryFile(&mObjFiles.mAnimFile, 0x1000168);
@@ -580,7 +580,7 @@ void MessageWindow::WindowInit() {
 void MessageWindow::WindowCharInit() {
     s32 isAsync;
 
-    isAsync = func_020aa2d4_inline()->mIsAsync;
+    isAsync = GetLoadManage()->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0x37a, __FUNCTION__);
     LoadBinaryFile(&mObjFiles.mCharFile, 0x1000165);
     LoadBinaryFile(&mObjFiles.mPaletteFile, 0x1000166);

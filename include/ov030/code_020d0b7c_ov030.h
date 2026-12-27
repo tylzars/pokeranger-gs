@@ -46,9 +46,9 @@ class CSignMemoObject : public CFieldCaptureLine {
 public:
     CSignMemoObject();
     virtual ~CSignMemoObject();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *unused);
     void Reset();
-    void UnpackPoints(u8 *a1, s32 a2);
+    void UnpackPoints(u8 *savedPoints, s32 savedLength);
     void RefreshCenterOffset();
 
     /* c28 */ s32 mScale;
@@ -64,7 +64,7 @@ public:
     virtual ~CSignMemoWindow();
     void ResetWrapper();
     void UnloadIconFiles();
-    void LoadIcon(s32 a1, s32 a2, s32 a3);
+    void LoadIcon(s32 charOffset, s32 paletteNo, s32 signIndex);
     void QueueIconPalette();
 
     /* cc8 */ s32 mIconPaletteNo;
@@ -76,31 +76,31 @@ public:
 
 class CSignMemoState {
 public:
-    virtual void Enter(CSignMemoContext *a1) = 0;
-    virtual void Proc(CSignMemoContext *a1, s32 a2) = 0;
+    virtual void Enter(CSignMemoContext *context) = 0;
+    virtual void Proc(CSignMemoContext *context, s32 elapsed) = 0;
     virtual void UpdateAfterContext(CSignMemoContext *a1, s32 a2) {}
     virtual void Draw() = 0;
     virtual void UpdateAfterVBlank() = 0;
-    virtual void Leave(CSignMemoContext *a1) = 0;
+    virtual void Leave(CSignMemoContext *context) = 0;
 };
 
 class CSignMemoInputState : public CSignMemoState {
 public:
     CSignMemoInputState();
     ~CSignMemoInputState() {}
-    virtual void Enter(CSignMemoContext *a1);
-    virtual void Proc(CSignMemoContext *a1, s32 a2);
+    virtual void Enter(CSignMemoContext *context);
+    virtual void Proc(CSignMemoContext *context, s32 elapsed);
     virtual void Draw();
     virtual void UpdateAfterVBlank();
-    virtual void Leave(CSignMemoContext *a1);
-    virtual void UpdateInputSteps(CSignMemoContext *a1);
-    virtual s32 UpdateSignInput(CSignMemoContext *a1);
-    virtual BOOL IsAcceptedSign(CSignMemoContext *a1);
+    virtual void Leave(CSignMemoContext *context);
+    virtual void UpdateInputSteps(CSignMemoContext *context);
+    virtual s32 UpdateSignInput(CSignMemoContext *context);
+    virtual BOOL IsAcceptedSign(CSignMemoContext *context);
     virtual s32 UpdateBackButton();
-    virtual void InitBgAndActors(CSignMemoContext *a1, s32 a2);
-    virtual void InitLines(CSignMemoContext *a1);
+    virtual void InitBgAndActors(CSignMemoContext *context, s32 actorCount);
+    virtual void InitLines(CSignMemoContext *context);
     virtual void UpdateAlphaPulse();
-    virtual void UpdateLineColor(s32 a1);
+    virtual void UpdateLineColor(s32 mode);
     virtual void ShowPokemonActor();
     virtual void UpdateOffsetActor();
 
@@ -127,10 +127,10 @@ class CSignMemoNewState : public CSignMemoInputState {
 public:
     CSignMemoNewState();
     ~CSignMemoNewState() {}
-    virtual void Enter(CSignMemoContext *a1);
-    virtual void Proc(CSignMemoContext *a1, s32 a2);
+    virtual void Enter(CSignMemoContext *context);
+    virtual void Proc(CSignMemoContext *context, s32 elapsed);
     virtual void Draw();
-    virtual BOOL IsAcceptedSign(CSignMemoContext *a1);
+    virtual BOOL IsAcceptedSign(CSignMemoContext *context);
     virtual void LoadResultScreenMap();
     virtual void PrintResultTexts();
     void SelectNewSlot();
@@ -140,11 +140,11 @@ class CSignMemoOverwriteState : public CSignMemoInputState {
 public:
     CSignMemoOverwriteState();
     ~CSignMemoOverwriteState() {}
-    virtual void Enter(CSignMemoContext *a1);
-    virtual void Proc(CSignMemoContext *a1, s32 a2);
+    virtual void Enter(CSignMemoContext *context);
+    virtual void Proc(CSignMemoContext *context, s32 elapsed);
     virtual void Draw();
-    virtual BOOL IsAcceptedSign(CSignMemoContext *a1);
-    virtual void InitLines(CSignMemoContext *a1);
+    virtual BOOL IsAcceptedSign(CSignMemoContext *context);
+    virtual void InitLines(CSignMemoContext *context);
     virtual void LoadResultScreenMap();
     virtual void PrintResultTexts();
 
@@ -164,24 +164,24 @@ class CSignMemoListState : public CSignMemoState {
 public:
     CSignMemoListState();
     ~CSignMemoListState() {}
-    virtual void Enter(CSignMemoContext *a1);
-    virtual void Proc(CSignMemoContext *a1, s32 a2);
+    virtual void Enter(CSignMemoContext *context);
+    virtual void Proc(CSignMemoContext *context, s32 elapsed);
     virtual void Draw();
     virtual void UpdateAfterVBlank();
-    virtual void Leave(CSignMemoContext *a1);
+    virtual void Leave(CSignMemoContext *context);
     void LoadBackgrounds();
     void InitTexts();
-    void LoadBgFiles(struct BgFiles *a1, s32 a2, s32 a3, s32 a4);
-    void UploadBgFiles(struct BgFiles *a1);
-    void UnloadBgFiles(struct BgFiles *a1);
-    void PrintSelectedTexts(s32 a1);
+    void LoadBgFiles(struct BgFiles *files, s32 charFileId, s32 paletteFileId, s32 screenFileId);
+    void UploadBgFiles(struct BgFiles *files);
+    void UnloadBgFiles(struct BgFiles *files);
+    void PrintSelectedTexts(s32 entryIndex);
     void SetupPreviewLine();
-    void MoveSelection(s32 a1, s32 a2, s32 a3, s32 a4);
+    void MoveSelection(s32 kind, s32 value, s32 cursorFrames, s32 scrollFrames);
     void InitSprites();
-    s32 UpdateInput(CSignMemoContext *a1);
-    void QueueIconPalettes(s32 a1);
-    void QueueScreenRect(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-    void CopyScreenRect(struct BgFiles *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    s32 UpdateInput(CSignMemoContext *context);
+    void QueueIconPalettes(s32 firstIndex);
+    void QueueScreenRect(s32 taskType, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 width, s32 height);
+    void CopyScreenRect(struct BgFiles *files, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 width, s32 height);
 
     /* 00004 */ s32 mState;
     /* 00008 */ s32 mUnused08;

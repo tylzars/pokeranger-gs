@@ -28,6 +28,6 @@ struct PlayerProfile *GetPlayerData(s32 aid);
 #ifdef __cplusplus
 }
 #endif
-u32 GetModeMaxEntry(u16 a0);
+u32 GetModeMaxEntry(u16 mode);
 void TerminateWvrCallback(void);
 void BuildLinkGameInfo(void);

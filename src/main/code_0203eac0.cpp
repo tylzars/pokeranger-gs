@@ -164,23 +164,23 @@ s32 CFieldCaptureLine::SetupDraw(s32 depth, struct Vec2 *position) {
     return segmentCount;
 }
 
-static inline CTextureBase *func_0203ed84_inline(struct ActorData *a0, u32 a1) {
-    if (a0->mChars != 0 && a1 < a0->mCharsCount) {
-        return a0->mChars[a1].mTexture;
+static inline CTextureBase *GetActorCharsTexture(struct ActorData *data, u32 index) {
+    if (data->mChars != 0 && index < data->mCharsCount) {
+        return data->mChars[index].mTexture;
     }
     return 0;
 }
 
-static inline u32 func_0203ed84_inline2(struct TexturePalette *a0) {
-    return (u16) a0->mVramKey << 3;
+static inline u32 GetPlttVramAddress(struct TexturePalette *palette) {
+    return (u16) palette->mVramKey << 3;
 }
 
-static inline void func_0203ed84_inline5(u32 a0, s32 a1) {
-    reg_G3_TEXPLTT_BASE = a0 >> (4 - (a1 == 2));
+static inline void SetTexPlttBase(u32 address, s32 format) {
+    reg_G3_TEXPLTT_BASE = address >> (4 - (format == 2));
 }
 
-static inline void func_0203ed84_inline6(s16 a0, s16 a1) {
-    reg_G3_TEXCOORD = a0 | ((u16) a1 << 0x10);
+static inline void SetTexCoord(s16 s, s16 t) {
+    reg_G3_TEXCOORD = s | ((u16) t << 0x10);
 }
 
 void CFieldCaptureLine::SubmitDraw(IDrawableListener *listener) {
@@ -201,19 +201,19 @@ void CFieldCaptureLine::SubmitDraw(IDrawableListener *listener) {
         }
         normals[mPointCount - 1] = normals[mPointCount - 2];
         data = mData;
-        texture = func_0203ed84_inline(data, 0);
+        texture = GetActorCharsTexture(data, 0);
         struct TexturePalette *palette = data->mPalette.mPalette;
         reg_G3_TEXIMAGE_PARAM =
             ((u16) texture->mVramKey & ~0xe0000000) | (texture->mFormat << 0x1a) | 0x230000 | 0x61000000;
-        func_0203ed84_inline5(func_0203ed84_inline2(palette) + (mPaletteNo << 5), palette->mFormat);
+        SetTexPlttBase(GetPlttVramAddress(palette) + (mPaletteNo << 5), palette->mFormat);
         G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
         G3_Color(mColor);
         G3_Begin(3);
         normalX = normals[0].mX;
         normalY = normals[0].mY;
-        func_0203ed84_inline6(0x20000 >> 8, 0);
+        SetTexCoord(0x20000 >> 8, 0);
         G3_Vtx((mPoints[0].mX + (normalX << 2)) >> 0xc, (mPoints[0].mY - (normalY << 2)) >> 0xc, 0);
-        func_0203ed84_inline6(0, 0);
+        SetTexCoord(0, 0);
         G3_Vtx((mPoints[0].mX - (normalX << 2)) >> 0xc, (mPoints[0].mY + (normalY << 2)) >> 0xc, 0);
         for (i = 0; i < mPointCount - 1; i++) {
             s32 idx = FX_Atan2Idx(normals[i].mY + normals[i + 1].mY, normals[i].mX + normals[i + 1].mX) >> 4;
@@ -222,9 +222,9 @@ void CFieldCaptureLine::SubmitDraw(IDrawableListener *listener) {
             s32 dx = cos * 4;
             s32 dy = sin * 4;
             texT = (i & 0x1f) << 12;
-            func_0203ed84_inline6(0x20000 >> 8, texT >> 8);
+            SetTexCoord(0x20000 >> 8, texT >> 8);
             G3_Vtx((mPoints[i + 1].mX + dx) >> 0xc, (mPoints[i + 1].mY - dy) >> 0xc, i);
-            func_0203ed84_inline6(0, texT >> 8);
+            SetTexCoord(0, texT >> 8);
             G3_Vtx((mPoints[i + 1].mX - dx) >> 0xc, (mPoints[i + 1].mY + dy) >> 0xc, i);
         }
         G3_End();
@@ -262,18 +262,18 @@ void CFieldCaptureLine::StorePoints(s32 slot, s32 overwrite) {
         return;
     }
     if (overwrite == 0) {
-        isFilled = GetSaveValue_inline7()->mDrawnLineLengths.mBytes[slot] != FALSE;
+        isFilled = GetSaveBlock()->mDrawnLineLengths.mBytes[slot] != FALSE;
         if (isFilled == TRUE) {
             return;
         }
     }
     i = 0;
-    GetSaveValue_inline7()->mDrawnLineLengths.mBytes[slot] = count - 1;
+    GetSaveBlock()->mDrawnLineLengths.mBytes[slot] = count - 1;
     if (i >= mPointCount) {
         return;
     }
     for (; i < mPointCount; i++) {
-        GetSaveValue_inline7()->mDrawnLinePoints[slot][i * 2] = mPoints[i].mX >> 0xc;
-        GetSaveValue_inline7()->mDrawnLinePoints[slot][i * 2 + 1] = mPoints[i].mY >> 0xc;
+        GetSaveBlock()->mDrawnLinePoints[slot][i * 2] = mPoints[i].mX >> 0xc;
+        GetSaveBlock()->mDrawnLinePoints[slot][i * 2 + 1] = mPoints[i].mY >> 0xc;
     }
 }

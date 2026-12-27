@@ -53,7 +53,7 @@ public:
     virtual s32 func_v4();
     virtual void Start();
     virtual void Stop();
-    virtual s32 Update(s32 a1);
+    virtual s32 Update(s32 frames);
     virtual void Draw();
     virtual s32 func_v9();
     virtual s32 GetKind() {
@@ -88,19 +88,19 @@ struct CapturePokeAssistManageBase {
 struct CapturePokeAssistManage : public CapturePokeAssistManageBase {
     CapturePokeAssistManage();
     ~CapturePokeAssistManage();
-    void Init(CCapturePlayer *a1);
+    void Init(CCapturePlayer *player);
     void Release();
     s32 GetActiveKind();
     void Draw();
-    CCapturePokeAssistMaelstrom *AddAssist(s32 a1, s32 a2);
-    BOOL StartAssist(s32 a1);
+    CCapturePokeAssistMaelstrom *AddAssist(s32 kind, s32 cost);
+    BOOL StartAssist(s32 index);
     void EndAssist();
     void InitActors();
     void ReleaseActors();
-    void UpdateActors(s32 a1, s32 a2);
+    void UpdateActors(s32 frames, s32 skipActors);
     void NopCapturePokeAssistManage();
     void DrawIcons();
-    s32 Update(s32 a1);
+    s32 Update(s32 frames);
     void SetActiveAssist(s32 i);
 
     /* c38 */ CCapturePokeAssist *mUnusedAssists[7];
@@ -127,7 +127,7 @@ class PokeAssistTable {
 public:
     void Clear();
     void Init();
-    const struct PokeAssistData *GetData(s32 a1);
+    const struct PokeAssistData *GetData(s32 kind);
 
     /* 00 */ const struct PokeAssistData *mData;
 };

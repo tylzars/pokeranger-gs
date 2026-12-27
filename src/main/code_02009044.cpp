@@ -190,15 +190,15 @@ s32 LoadedMessageFile::GetMessageCount() {
     return mData->mMessageCount;
 }
 
-static inline s32 TryFinishLoad_inline(struct LoadedMessageFile *a0) {
-    return a0->mFile.mFileLoadState == 5;
+static inline s32 IsMessageFileLoaded(struct LoadedMessageFile *file) {
+    return file->mFile.mFileLoadState == 5;
 }
 
 BOOL LoadedMessageFile::TryFinishLoad() {
     if (mLoaded == TRUE) {
         return TRUE;
     }
-    if (TryFinishLoad_inline(this)) {
+    if (IsMessageFileLoaded(this)) {
         u32 i;
 
         mData = (struct MessageFileData *) mFile.mData;

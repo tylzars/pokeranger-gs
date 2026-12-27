@@ -149,7 +149,7 @@ s32 StopTutorialTouchMoveSyscall(void) {
     CTutorialObject *object;
 
     object = GetTutorialObject(0);
-    object->mMover.StartMoveByFrames_inline();
+    object->mMover.HoldPosition();
     object->mState = TUTORIAL_OBJECT_STATE_IDLE;
     return 0;
 }
@@ -314,7 +314,7 @@ s32 StopTutorialObjectMoveSyscall(s32 *args) {
 
     object = GetTutorialObject(*args);
     if (object) {
-        object->mMover.StartMoveByFrames_inline();
+        object->mMover.HoldPosition();
         object->mState = TUTORIAL_OBJECT_STATE_IDLE;
     }
     return 0;

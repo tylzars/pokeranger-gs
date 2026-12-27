@@ -103,7 +103,7 @@ void CellAnimPlayer::StartAnim(ActorAnim *anim) {
     Advance(0, TRUE);
 }
 
-static inline s32 Advance_inline(CellAnimPlayer *player) {
+static inline s32 GetCurrentDirectionValue(CellAnimPlayer *player) {
     return player->GetDirectionValue(player->mDirection, (s16 *) player->mCommandPos);
 }
 
@@ -232,39 +232,39 @@ BOOL CellAnimPlayer::Advance(s32 elapsed, s32 isForced) {
                 }
                 break;
             case ANIM_COMMAND_X:
-                mOffset.mX = Advance_inline(this) << 4;
+                mOffset.mX = GetCurrentDirectionValue(this) << 4;
                 mCommandPos += command >> 0xc;
                 break;
             case ANIM_COMMAND_X_VELOCITY:
-                mVelocityX = Advance_inline(this) << 4;
+                mVelocityX = GetCurrentDirectionValue(this) << 4;
                 mCommandPos += command >> 0xc;
                 break;
             case ANIM_COMMAND_X_ACCELERATION:
-                mAccelerationX = Advance_inline(this) << 4;
+                mAccelerationX = GetCurrentDirectionValue(this) << 4;
                 mCommandPos += command >> 0xc;
                 break;
             case ANIM_COMMAND_Y:
-                mOffset.mY = Advance_inline(this) << 4;
+                mOffset.mY = GetCurrentDirectionValue(this) << 4;
                 mCommandPos += command >> 0xc;
                 break;
             case ANIM_COMMAND_Y_VELOCITY:
-                mVelocityY = Advance_inline(this) << 4;
+                mVelocityY = GetCurrentDirectionValue(this) << 4;
                 mCommandPos += command >> 0xc;
                 break;
             case ANIM_COMMAND_Y_ACCELERATION:
-                mAccelerationY = Advance_inline(this) << 4;
+                mAccelerationY = GetCurrentDirectionValue(this) << 4;
                 mCommandPos += command >> 0xc;
                 break;
             case ANIM_COMMAND_HEIGHT:
-                mHeight = Advance_inline(this) << 4;
+                mHeight = GetCurrentDirectionValue(this) << 4;
                 mCommandPos += command >> 0xc;
                 break;
             case ANIM_COMMAND_HEIGHT_VELOCITY:
-                mHeightVelocity = Advance_inline(this) << 4;
+                mHeightVelocity = GetCurrentDirectionValue(this) << 4;
                 mCommandPos += command >> 0xc;
                 break;
             case ANIM_COMMAND_HEIGHT_ACCELERATION:
-                mHeightAcceleration = Advance_inline(this) << 4;
+                mHeightAcceleration = GetCurrentDirectionValue(this) << 4;
                 mCommandPos += command >> 0xc;
                 break;
             case ANIM_COMMAND_ALPHA:
@@ -337,27 +337,27 @@ BOOL CellAnimPlayer::Advance(s32 elapsed, s32 isForced) {
                 mCommandPos += command >> 0xc;
                 break;
             case ANIM_COMMAND_RAW_X_VELOCITY:
-                mVelocityX = Advance_inline(this);
+                mVelocityX = GetCurrentDirectionValue(this);
                 mCommandPos += command >> 0xc;
                 break;
             case ANIM_COMMAND_RAW_X_ACCELERATION:
-                mAccelerationX = Advance_inline(this);
+                mAccelerationX = GetCurrentDirectionValue(this);
                 mCommandPos += command >> 0xc;
                 break;
             case ANIM_COMMAND_RAW_Y_VELOCITY:
-                mVelocityY = Advance_inline(this);
+                mVelocityY = GetCurrentDirectionValue(this);
                 mCommandPos += command >> 0xc;
                 break;
             case ANIM_COMMAND_RAW_Y_ACCELERATION:
-                mAccelerationY = Advance_inline(this);
+                mAccelerationY = GetCurrentDirectionValue(this);
                 mCommandPos += command >> 0xc;
                 break;
             case ANIM_COMMAND_RAW_HEIGHT_VELOCITY:
-                mHeightVelocity = Advance_inline(this);
+                mHeightVelocity = GetCurrentDirectionValue(this);
                 mCommandPos += command >> 0xc;
                 break;
             case ANIM_COMMAND_RAW_HEIGHT_ACCEL:
-                mHeightAcceleration = Advance_inline(this);
+                mHeightAcceleration = GetCurrentDirectionValue(this);
                 mCommandPos += command >> 0xc;
                 break;
             default:

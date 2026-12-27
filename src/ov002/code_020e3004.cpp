@@ -85,7 +85,7 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
     switch (mState) {
         case 0:
             context->GetPlayer(-1)->SetFacingAngle(0x4000);
-            if (!gSaveData.GetSaveValue_inline2()) {
+            if (!gSaveData.GetPlayerSex()) {
                 mActorDataLoader.StartLoad(&context->mStateDataManage, 0x6ab, 0x6001, 5, 0, 0, 0, 0, 0, 0);
             } else {
                 mActorDataLoader.StartLoad(&context->mStateDataManage, 0x6b6, 0x6001, 5, 0, 0, 0, 0, 0, 0);
@@ -112,7 +112,7 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
             context->GetPlayer(-1)->Disable();
             gSoundManager.LoadGroup(0xea);
             gSoundManager.StartSeqArc(0x23);
-            mTimer = !gSaveData.GetSaveValue_inline2() ? 13 : 10;
+            mTimer = !gSaveData.GetPlayerSex() ? 13 : 10;
             mState = 3;
             break;
         }
@@ -125,7 +125,7 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 4;
             break;
         case 4:
-            if (!mActor->mAnimPlayer.UpdateAction_inline()) {
+            if (!mActor->mAnimPlayer.IsAnimEnded()) {
                 break;
             }
             mActor->SetAnim(0x4000, 0);

@@ -212,7 +212,7 @@ public:
     virtual void Draw();
     virtual void UpdateAfterDraw();
     virtual void func_v5();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 unused);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
@@ -227,13 +227,13 @@ class CMultiPlayQuestDictionaryScene : public CMultiPlayScrollMenuScene {
 public:
     CMultiPlayQuestDictionaryScene();
     void InitLists();
-    void PrintListRow(s32 a1, s32 a2);
-    BOOL SetListKind(s32 a1, BOOL a2);
+    void PrintListRow(s32 row, s32 index);
+    BOOL SetListKind(s32 listKind, BOOL resetsList);
     void PrintStateLabels();
     void UpdateScrollList();
     BOOL UpdateKeyInput();
-    BOOL OnButtonPressed(s32 a1);
-    void SetState(s32 a1);
+    BOOL OnButtonPressed(s32 buttonId);
+    void SetState(s32 state);
     void SetPageRange();
     void PrintPage();
     void PrintPageButtonLabels();
@@ -258,7 +258,7 @@ public:
     void CollectListedEntries();
     void LoadPagePicture();
     void AddPictureLabels();
-    void AddPictureLabel(s32 a1, s32 a2, s32 a3, s32 a4, BOOL a5);
+    void AddPictureLabel(s32 a1, s32 a2, s32 text, s32 color, BOOL hasBox);
 
     /* 23c8 */ s32 mState;
     /* 23cc */ s32 mListKind;
@@ -296,12 +296,12 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual void UpdateAfterDraw();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 elapsed);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    virtual s32 UpdateContext(CSignMemoContext *a1, s32 a2);
+    virtual s32 UpdateContext(CSignMemoContext *context, s32 unused);
     virtual void InitContext();
     virtual void DrawSignMemoGraphics();
 
@@ -346,19 +346,19 @@ public:
     void ShowLevels(s32 a1, s32 a2, s32 a3, s32 a4);
     void PrintHeadings();
     BOOL UpdateKeyInput();
-    BOOL OnButtonPressed(s32 a1);
+    BOOL OnButtonPressed(s32 buttonId);
     void LoadSavedPointsAndLevels();
     void RefreshValues();
     void InitRowRects();
     void RefreshRows();
     void PrintGuide();
-    void PrintPromptMessage(s32 a1);
-    BOOL CanRaiseLevel(s32 a1);
-    BOOL CanLowerLevel(s32 a1);
+    void PrintPromptMessage(s32 promptKind);
+    BOOL CanRaiseLevel(s32 row);
+    BOOL CanLowerLevel(s32 row);
     void InitLevelButtonRects();
-    s32 GetFirstCost(s32 a1);
-    s32 GetSecondCost(s32 a1);
-    s32 GetThirdCost(s32 a1);
+    s32 GetFirstCost(s32 level);
+    s32 GetSecondCost(s32 level);
+    s32 GetThirdCost(s32 level);
     void InitBottomButtonRects();
     s32 GetTouchedBottomButton();
     BOOL HasSpentPoints();
@@ -367,26 +367,26 @@ public:
     void PressApply();
     virtual ~CMultiPlayLevelUpScene();
     virtual s32 GetSceneId();
-    virtual void OnPromptEvent(s32 a1);
+    virtual void OnPromptEvent(s32 event);
     virtual void SetVisiblePlanes();
     virtual void LoadMenuResource();
     virtual void ReleaseMenuResource();
     virtual void UpdateMenu();
     void InitTextBoxes();
     s32 GetTouchedRow();
-    BOOL SelectRow(s32 a1, BOOL a2, s32 a3);
+    BOOL SelectRow(s32 row, BOOL playsSound, s32 movesCursor);
     BOOL UpdateRowTouch();
     void ClearSelectedRow();
     void ResetSelection();
     void SavePointsAndLevels();
-    void SetRowButtonsVisible(s32 a1, BOOL a2, BOOL a3);
+    void SetRowButtonsVisible(s32 row, BOOL canRaise, BOOL canLower);
     void RefreshBottomButtons();
-    void SetCursor(s32 a1, BOOL a2);
-    void PressCursorButton(s32 a1);
-    BOOL OnBottomButtonPressed(s32 a1);
+    void SetCursor(s32 cursorIndex, BOOL playsSound);
+    void PressCursorButton(s32 cursorIndex);
+    BOOL OnBottomButtonPressed(s32 button);
     void UpdateButtonAnims();
     s32 GetTouchedHiddenButton();
-    void SetCursorShape(BOOL a1);
+    void SetCursorShape(BOOL isWide);
 
     /* 23c4 */ s32 mPokemonId;
     /* 23c8 */ s32 mPartnerIndex;
@@ -430,7 +430,7 @@ public:
 class CMultiPlayDeokisisCheckScene : public CMultiPlayMenuScene {
 public:
     CMultiPlayDeokisisCheckScene();
-    void SetState(s32 a1);
+    void SetState(s32 state);
     virtual ~CMultiPlayDeokisisCheckScene();
     virtual void Draw();
     virtual void UpdateAfterVBlank(s32 a1);
@@ -453,7 +453,7 @@ public:
     virtual void SetVisiblePlanes();
     virtual void LoadMenuResource();
     virtual void UpdateMenu();
-    BOOL OnButtonPressed(s32 a1);
+    BOOL OnButtonPressed(s32 buttonId);
     BOOL UpdateKeyInput();
 };
 
@@ -470,16 +470,16 @@ public:
     virtual void InitList() = 0;
     virtual void InitButtons() = 0;
     virtual void PrintModeLabels() = 0;
-    virtual void PrintListRow(s32 a1, s32 a2) = 0;
+    virtual void PrintListRow(s32 row, s32 index) = 0;
     virtual void ShowSelectedQuestDetails() = 0;
     virtual BOOL UpdateTouchInput();
     virtual BOOL UpdateKeyInput();
     virtual void SetQuestMessageText() = 0;
     void InitTextBoxes();
-    void ShowQuestDetails(s32 a1);
-    BOOL OnButtonPressed(s32 a1);
-    void QueueQuestKindIcon(s32 a1, s32 a2);
-    void QueueClearedMark(s32 a1, s32 a2);
+    void ShowQuestDetails(s32 questId);
+    BOOL OnButtonPressed(s32 buttonId);
+    void QueueQuestKindIcon(s32 kind, s32 row);
+    void QueueClearedMark(s32 kind, s32 row);
     void DiscardRowsToRedraw();
 
     /* 23c8 */ s32 mSelectedIndex;
@@ -500,14 +500,14 @@ public:
     virtual void InitList();
     virtual void InitButtons();
     virtual void PrintModeLabels();
-    virtual void PrintListRow(s32 a1, s32 a2);
+    virtual void PrintListRow(s32 row, s32 index);
     virtual void ShowSelectedQuestDetails();
     virtual BOOL UpdateTouchInput();
     virtual void SetQuestMessageText();
     void ClearQuestDetails();
-    void SetView(s32 a1);
+    void SetView(s32 viewKind);
     void RefreshHostList();
-    void UpdateHostList(CommuHostList *a1);
+    void UpdateHostList(CommuHostList *hosts);
     CommuHost GetSelectedHost();
 
     /* 2414 */ BOOL mIsRetryWaiting;
@@ -526,13 +526,13 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual void UpdateAfterDraw();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 frames);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
     virtual void func_v14();
-    s32 UpdateContext(CDemoContext *a1, s32 a2);
+    s32 UpdateContext(CDemoContext *context, s32 unused);
     void DrawDemoGraphics();
 
     /* 10 */ CDemoState *mState;
@@ -550,7 +550,7 @@ public:
 
 class CMultiPlayTransmissionMenuScene : public CMultiPlayMenuScene {
 public:
-    CMultiPlayTransmissionMenuScene(s32 a1);
+    CMultiPlayTransmissionMenuScene(s32 disconnectExitKind);
     virtual ~CMultiPlayTransmissionMenuScene();
     virtual s32 Update();
 
@@ -560,12 +560,12 @@ public:
 class CMultiPlayQuestStartScene : public CMultiPlayTransmissionMenuScene {
 public:
     CMultiPlayQuestStartScene();
-    void SetQuestId(s32 a1);
-    void SetMemberMask(s32 a1);
-    void SetPlayerSexes(struct PlayerSexes a1);
-    void SetTarget(s32 a1, s32 a2, s32 a3);
-    void SetState(s32 a1);
-    void BuildTargetText(char *a1, s32 a2, s32 a3, s32 a4);
+    void SetQuestId(s32 questId);
+    void SetMemberMask(s32 memberMask);
+    void SetPlayerSexes(struct PlayerSexes playerSexes);
+    void SetTarget(s32 targetKind, s32 pokemonId, s32 targetCount);
+    void SetState(s32 state);
+    void BuildTargetText(char *text, s32 targetKind, s32 pokemonId, s32 targetCount);
     virtual ~CMultiPlayQuestStartScene();
     virtual void Draw();
     virtual void InitGraphics();
@@ -604,8 +604,8 @@ public:
 class CMultiPlayCaptureInfo {
 public:
     void PressNextButton();
-    void ShowNextButton(BOOL a1, BOOL a2);
-    void Init(MenuManager *a1, s32 a2);
+    void ShowNextButton(BOOL isShown, BOOL hasTrade);
+    void Init(MenuManager *menuManager, s32 hasRankPokemon);
     void InitTextBoxes();
     s32 LoadIconObjects();
     void PrintFixedLabels();
@@ -616,9 +616,9 @@ public:
     virtual ~CMultiPlayCaptureInfo();
     void SetVisiblePlanes();
     void NopCaptureInfo();
-    void SetCatches(struct ResultCatches a1);
-    void SetRankPokemonId(s32 a1);
-    void SetOwnAid(s32 a1);
+    void SetCatches(struct ResultCatches catches);
+    void SetRankPokemonId(s32 pokemonId);
+    void SetOwnAid(s32 aid);
     BOOL HasCatches();
 
     /* 04 */ class MenuManager *mMenuManager;
@@ -640,7 +640,7 @@ public:
 class CMultiPlayQuestExperience {
 public:
     void Release();
-    void ShowNextButton(BOOL a1, BOOL a2);
+    void ShowNextButton(BOOL isShown, BOOL isResultScene);
     BOOL Update();
     void Finish();
     void Reset();
@@ -650,19 +650,19 @@ public:
     void RefreshGauge();
     void RefreshGainedPoints();
     void RefreshStatGains();
-    void AddLevels(s32 a1);
+    void AddLevels(s32 levelCount);
     CMultiPlayQuestExperience();
     virtual ~CMultiPlayQuestExperience();
     void ShowStartValues();
-    void SetGaugeCells(s32 a1);
-    void ShowStatGains(BOOL a1, s32 a2, s32 a3);
-    void ShowGainedPoints(s32 a1);
-    void Init(class CMultiPlayMenuScene *a1, MenuManager *a2, s32 a3);
+    void SetGaugeCells(s32 cellCount);
+    void ShowStatGains(BOOL isShown, s32 gaugeMaxGain, s32 powerGain);
+    void ShowGainedPoints(s32 points);
+    void Init(class CMultiPlayMenuScene *scene, MenuManager *menuManager, s32 screen);
     void SetVisiblePlanes();
     void InitTextBoxes();
     void PrintFixedLabels();
     void CalcResult();
-    void SetGainedPoints(s32 a1);
+    void SetGainedPoints(s32 points);
 
     /* 04 */ class CMultiPlayMenuScene *mScene;
     /* 08 */ class MenuManager *mMenuManager;
@@ -701,9 +701,9 @@ public:
 class CMultiPlayQuestFailureScene : public CMultiPlayMenuScene {
 public:
     CMultiPlayQuestFailureScene();
-    void SetMemberMask(s32 a1);
+    void SetMemberMask(s32 memberMask);
     void LoadMemberScreen();
-    void SetState(s32 a1);
+    void SetState(s32 state);
     virtual ~CMultiPlayQuestFailureScene();
     virtual s32 Update();
     virtual void Draw();
@@ -716,9 +716,9 @@ public:
     virtual void LoadMenuResource();
     virtual void ReleaseMenuResource();
     virtual void UpdateMenu();
-    void SetQuestId(s32 a1);
-    void SetGainedPoints(s32 a1);
-    void SetPlayerSexes(struct PlayerSexes a1);
+    void SetQuestId(s32 questId);
+    void SetGainedPoints(s32 points);
+    void SetPlayerSexes(struct PlayerSexes playerSexes);
 
     /* 23c4 */ MenuManager *mSecondMenuManager;
     /* 23c8 */ CMultiPlayQuestExperience mExperience;
@@ -743,11 +743,11 @@ public:
 class CMultiPlayQuestResultScene : public CMultiPlayMenuScene {
 public:
     CMultiPlayQuestResultScene();
-    void SetMemberMask(s32 a1, s32 a2);
+    void SetMemberMask(s32 memberMask, s32 ownAid);
     void ResetTopStampAnim();
     void LoadFinalPokemonActor();
     void LoadMemberActors();
-    void SetState(s32 a1, s32 a2, s32 a3);
+    void SetState(s32 state, s32 isDelayed, s32 waitFrames);
     void InitStamperAndQuestText();
     void ShowTimeRow();
     void ShowCaptureRow();
@@ -767,14 +767,14 @@ public:
     virtual void LoadMenuResource();
     virtual void ReleaseMenuResource();
     virtual void UpdateMenu();
-    void SetSecondsLeft(s32 a1);
-    void SetCaptureCount(s32 a1);
-    void SetQuestId(s32 a1);
-    void SetQuestState(s32 a1);
-    void SetFinalPokemonId(s32 a1);
-    void SetRankPokemonId(s32 a1);
-    void SetGainedPoints(s32 a1);
-    void SetPlayerSexes(struct PlayerSexes a1);
+    void SetSecondsLeft(s32 secondsLeft);
+    void SetCaptureCount(s32 captureCount);
+    void SetQuestId(s32 questId);
+    void SetQuestState(s32 questState);
+    void SetFinalPokemonId(s32 pokemonId);
+    void SetRankPokemonId(s32 pokemonId);
+    void SetGainedPoints(s32 points);
+    void SetPlayerSexes(struct PlayerSexes playerSexes);
     void LoadActors();
 
     /* 23c4 */ MenuManager *mSecondMenuManager;
@@ -808,20 +808,20 @@ public:
 
 class CMultiPlaySealInfo {
 public:
-    void ShowCatches(s32 a1);
+    void ShowCatches(s32 selectedIndex);
     void HideCatches();
     void InitTextBoxes();
     void LoadIconObjects();
     void PrintFixedLabels();
     void DrawMemberColumns();
-    void DrawCatchBackground(s32 a1, u16 a2, u16 a3);
+    void DrawCatchBackground(s32 aid, u16 tileX, u16 tileY);
     CMultiPlaySealInfo();
     virtual ~CMultiPlaySealInfo();
-    void Init(MenuManager *a1, s32 *a2, s32 a3);
+    void Init(MenuManager *menuManager, s32 *memberAids, s32 memberCount);
     ResultCatch *GetCatches();
     s32 GetLinkLevelButtonId();
     void NopSealInfo();
-    void SetCatches(struct ResultCatches a1);
+    void SetCatches(struct ResultCatches catches);
 
     /* 004 */ MenuManager *mMenuManager;
     /* 008 */ class MessageFiles *mMessages;
@@ -840,15 +840,15 @@ public:
     CMultiPlayTradeScene();
     s32 GetSelectedAid();
     void PrintFixedLabels();
-    BOOL SelectMember(s32 a1, s32 a2);
+    BOOL SelectMember(s32 memberIndex, s32 redrawsSealInfo);
     BOOL UpdateSync();
     void PrintCancelFinishLabel();
     BOOL UpdateKeyInput();
     void RefreshButtonsAndGuide();
-    BOOL OnButtonPressed(s32 a1);
+    BOOL OnButtonPressed(s32 buttonId);
     s32 GetTouchedCatch();
-    void MoveCursor(s32 a1);
-    void SetCursor(s32 a1);
+    void MoveCursor(s32 direction);
+    void SetCursor(s32 cursor);
     void ClearCursor();
     virtual ~CMultiPlayTradeScene();
     virtual s32 Update();
@@ -861,14 +861,14 @@ public:
     virtual void UpdateMenu();
     void InitLockedMarks();
     void RefreshCatchRows();
-    BOOL IsBottomButtonCursor(s32 a1);
+    BOOL IsBottomButtonCursor(s32 cursor);
     BOOL IsCursorVisible();
     void HideCursors();
-    void SetCursorShape(s32 a1);
-    void ToggleCatch(s32 a1);
-    void SetMemberMask(s32 a1, s32 a2);
-    BOOL UpdateCatches(struct ResultCatches a1);
-    void RefreshView(s32 a1);
+    void SetCursorShape(s32 shape);
+    void ToggleCatch(s32 catchIndex);
+    void SetMemberMask(s32 connectedMask, s32 ownAid);
+    BOOL UpdateCatches(struct ResultCatches catches);
+    void RefreshView(s32 redrawsSealInfo);
     void InitTextBoxes();
     void LoadIconObjects();
     void InitMemberButtons();
@@ -876,10 +876,10 @@ public:
     void ShowCatches();
     void RefreshMemberButtons();
     void RefreshLockedMarks();
-    s32 GetNextCursor(s32 a1, u32 a2);
+    s32 GetNextCursor(s32 direction, u32 cursor);
     void SyncCatches();
-    BOOL IsMemberCursor(s32 a1);
-    BOOL IsCatchCursor(s32 a1);
+    BOOL IsMemberCursor(s32 cursor);
+    BOOL IsCatchCursor(s32 cursor);
 
     /* 23c8 */ CMultiPlaySealInfo mSealInfo;
     /* 2480 */ BOOL mNeedsCatchUpdate;
@@ -908,7 +908,7 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual void UpdateAfterDraw();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 unused);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
@@ -926,13 +926,13 @@ class CSkyScene : public CScene {
 public:
     CSkyScene();
     void InitContext();
-    s32 UpdateContext(class CSkyContext *a1, s32 a2);
+    s32 UpdateContext(class CSkyContext *context, s32 unused);
     void DrawSkyGraphics();
     virtual ~CSkyScene();
     virtual s32 Update();
     virtual void Draw();
     virtual void UpdateAfterDraw();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 frames);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
@@ -945,8 +945,8 @@ public:
 class CFieldScene : public CScene {
 public:
     CFieldScene();
-    void InitData(struct MapEnterParams *a1, s32 a2);
-    s32 UpdateContext(CFieldContext *a1, CCommuDataManager *a2);
+    void InitData(struct MapEnterParams *mapParams, s32 initsMessage);
+    s32 UpdateContext(CFieldContext *context, CCommuDataManager *commuData);
     void DrawFieldGraphics();
     virtual ~CFieldScene();
     virtual s32 Update();
@@ -973,7 +973,7 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual void UpdateAfterDraw();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 unused);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual BOOL Load();
@@ -1037,16 +1037,16 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual void func_v5();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 unused);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    void CreatePokemonActor(s32 a1, s32 a2, PokeParam *a3);
-    struct ActorData *FindOrLoadActorData(s32 a1, s32 a2);
-    void CreateUiActor(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 GetSlotX(s32 a1);
-    s32 GetSlotY(s32 a1);
+    void CreatePokemonActor(s32 slot, s32 fileId, PokeParam *param);
+    struct ActorData *FindOrLoadActorData(s32 fileId, s32 kindMask);
+    void CreateUiActor(s32 dataIndex, s32 actorIndex, s32 animIndex, s32 alpha);
+    s32 GetSlotX(s32 slot);
+    s32 GetSlotY(s32 slot);
 
     /* 0010 */ s32 mState;
     /* 0014 */ s32 mLeavingCount;
@@ -1070,13 +1070,13 @@ class CSkyGameScene : public CScene {
 public:
     CSkyGameScene();
     void InitContext();
-    s32 UpdateContext(CSkyContext *a1, s32 a2);
+    s32 UpdateContext(CSkyContext *context, s32 unused);
     void DrawSkyGraphics();
     virtual ~CSkyGameScene();
     virtual s32 Update();
     virtual void Draw();
     virtual void UpdateAfterDraw();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 frames);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
@@ -1094,12 +1094,12 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual void UpdateAfterDraw();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 frames);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    s32 UpdateContext(CStaffrollContext *a1, s32 a2);
+    s32 UpdateContext(CStaffrollContext *context, s32 unused);
     void DrawSkyGraphics();
 
     /* 10 */ CSkyState *mState;
@@ -1136,8 +1136,8 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    s32 PickRankPokemonIdWrapper(s32 a1, s32 a2);
-    s32 PickPokemonIdWrapper(s32 a1);
+    s32 PickRankPokemonIdWrapper(s32 questId, s32 rank);
+    s32 PickPokemonIdWrapper(s32 row);
     s32 FieldInit();
 
     /* 10 */ s32 mState;
@@ -1161,7 +1161,7 @@ public:
     virtual ~CCommuErrorMessageScene();
     virtual s32 Update();
     virtual void Draw();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 unused);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
@@ -1186,19 +1186,19 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual void func_v5();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 unused);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
     void UpdateScrollRows();
-    void BuildList(s32 a1);
-    void ShowListKind(s32 a1);
-    void LoadPicture(s32 a1);
+    void BuildList(s32 listKind);
+    void ShowListKind(s32 listKind);
+    void LoadPicture(s32 fileId);
     void DrawCaptions();
-    void AddCaption(s32 a1, s32 a2, const char *a3, s32 a4, BOOL a5);
-    void DrawRowName(s32 a1, s32 a2);
-    void DrawRowFrame(s32 a1, s32 a2);
+    void AddCaption(s32 a1, s32 a2, const char *text, s32 color, BOOL hasFrame);
+    void DrawRowName(s32 row, s32 listIndex);
+    void DrawRowFrame(s32 row, s32 listIndex);
     void UpdateRowSelect();
     void HideNextPageLabel();
     void ShowPrevPage();
@@ -1233,7 +1233,7 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual void func_v5();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 unused);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
@@ -1264,7 +1264,7 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual void func_v5();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 unused);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
@@ -1355,12 +1355,12 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual void UpdateAfterDraw();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 frames);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    s32 UpdateContext(CWaterContext *a1, s32 a2);
+    s32 UpdateContext(CWaterContext *context, s32 unused);
     void DrawWaterGraphics();
 
     /* 10 */ CWaterState *mState;
@@ -1416,12 +1416,12 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual void UpdateAfterDraw();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 frames);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    s32 UpdateContext(CDoubleScreenContext *a1, s32 a2);
+    s32 UpdateContext(CDoubleScreenContext *context, s32 unused);
     void DrawDoubleScreenGraphics();
 
     /* 10 */ u8 pad_10[0x4];
@@ -1440,7 +1440,7 @@ public:
     virtual void InitList();
     virtual void InitButtons();
     virtual void PrintModeLabels();
-    virtual void PrintListRow(s32 a1, s32 a2);
+    virtual void PrintListRow(s32 row, s32 index);
     virtual void ShowSelectedQuestDetails();
     virtual void SetQuestMessageText();
     void CollectListedQuests();

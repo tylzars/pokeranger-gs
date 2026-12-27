@@ -13,14 +13,14 @@
 #include "sound_archive_stream.h"
 #include "sound_stream_control.h"
 
-static inline void StrmBufferDisposeCallback_inline(void) {
+static inline void LockLoadMutexes(void) {
     OS_LockMutex(&sStrmThread.mLoadMutex);
     if (data_020c5630.mPrepareThread) {
         OS_LockMutex(&data_020c5630.mPrepareThread->mLoadMutex);
     }
 }
 
-static inline void StrmBufferDisposeCallback_inline2(void) {
+static inline void UnlockLoadMutexes(void) {
     OS_UnlockMutex(&sStrmThread.mLoadMutex);
     if (data_020c5630.mPrepareThread) {
         OS_UnlockMutex(&data_020c5630.mPrepareThread->mLoadMutex);
@@ -33,7 +33,7 @@ void StrmBufferDisposeCallback(void *memory, u32 size, void *playerArg, u32 unus
     if (memory != player->mBuffer) {
         return;
     }
-    StrmBufferDisposeCallback_inline();
+    LockLoadMutexes();
     ForceStopStrm_(player);
     player->mBuffer = NULL;
     player->mBufferSize = 0;
@@ -42,7 +42,7 @@ void StrmBufferDisposeCallback(void *memory, u32 size, void *playerArg, u32 unus
         NNS_SndStrmFreeChannel(&player->mStream);
         player->mAllocChannelCount = 0;
     }
-    StrmBufferDisposeCallback_inline2();
+    UnlockLoadMutexes();
 }
 
 void QueueLoadCommand(s32 status, s32 channelCount, void *buffers[], u32 length, u32 format, void *playerArg) {

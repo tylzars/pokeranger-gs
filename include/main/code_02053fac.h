@@ -32,7 +32,7 @@ public:
         mSkyFlags = 0;
     }
     virtual ~CSkyCapturePokemon() {}
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
 
     /* 3ff8 */ s32 mEntryDelay;
     /* 3ffc */ s32 mEnterFrames;

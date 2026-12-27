@@ -85,7 +85,7 @@ BOOL CapturePartyAssist::CheckSkillHits() {
                         } else {
                             CCaptureActor *pokemonPos = CheckSkillHits_inline((s32) pokemonManage, j);
                             if (pokemonPos != NULL) {
-                                struct Vec2 pokemon = pokemonPos->func_1d4_inline();
+                                struct Vec2 pokemon = pokemonPos->GetHitCenter();
                                 mPlayer->mAssistManage->AddHitEffect(&pokemon);
                             }
                         }
@@ -227,7 +227,7 @@ BOOL CapturePartyAssist::CheckHitsTaken() {
                         } else {
                             effect = NULL;
                         }
-                        if (effect->func_02053858_inline() && effect->IsHitActive(0) != FALSE) {
+                        if (effect->IsEffectActive() && effect->IsHitActive(0) != FALSE) {
                             if (effect->mMotionKind != EFFECT_MOTION_RAY) {
                                 CaptureHitCircle pos = *(CaptureHitCircle *) &effect->mHitX;
                                 if (pos.mRadius != 0) {

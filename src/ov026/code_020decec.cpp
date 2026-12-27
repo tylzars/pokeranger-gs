@@ -273,7 +273,7 @@ void CMultiPlayQuestExperience::CalcResult() {
 
     saveData = (&gSaveData);
     levelTable = &gMultiPlayLevelTable;
-    SaveBlock *saveBlock = saveData->GetSaveValue_inline();
+    SaveBlock *saveBlock = saveData->GetBlock();
     points = saveBlock->mMultiPlayLevelPoints ^ saveBlock->mMultiPlayLevelPointsKey;
     level = saveBlock->mMultiPlayLevel ^ saveBlock->mMultiPlayLevelKey;
     needed = levelTable->GetLevelPointsNeeded(level);

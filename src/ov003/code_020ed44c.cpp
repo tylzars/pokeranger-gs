@@ -34,8 +34,8 @@ struct EffectivenessRow gEffectivenessTable[18] = {
     {{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 0, 1}}, {{1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 2, 1, 1, 2, 1, 0, 0, 1}},
     {{1, 0, 0, 0, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 0, 1}}, {{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}}};
 
-static inline BOOL UpdateSetup_inline(struct ObjFiles *a0) {
-    return a0->mPaletteFile.mFileLoadState == 5;
+static inline BOOL IsPaletteFileLoaded(struct ObjFiles *files) {
+    return files->mPaletteFile.mFileLoadState == 5;
 }
 
 static inline void UpdateSetup_inline2(struct ObjFiles *a0) {
@@ -54,7 +54,7 @@ BOOL PartyAssistMenu::UpdateSetup() {
         return TRUE;
     }
     for (s32 i = 0; i < mItemCount; i++) {
-        if (!::UpdateSetup_inline(&UpdateSetup_inline(i)->mAssistKindFiles)) {
+        if (!::IsPaletteFileLoaded(&GetItem(i)->mAssistKindFiles)) {
             return FALSE;
         }
     }
@@ -84,7 +84,7 @@ BOOL PartyAssistMenu::UpdateSetup() {
     mFiles.UnloadPaletteFile();
     mPartnerCell.mFiles = &mFiles;
     for (s32 i = 0; i < mItemCount; i++) {
-        PartyAssistMenuItem *item = UpdateSetup_inline(i);
+        PartyAssistMenuItem *item = GetItem(i);
         s32 charOffset = i * 0xc0;
         UpdateSetup_inline2(&item->mIconFiles);
         item->mIconFiles.UploadChars(0, 0, iconCharOffset + charOffset, 0);

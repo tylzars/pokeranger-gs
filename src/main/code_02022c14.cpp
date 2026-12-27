@@ -680,8 +680,8 @@ s32 EnvEffectManage::AddMapParamPrim(EnvEffectParams *params) {
     return i;
 }
 
-static inline struct EnvEffectParamRecord *AddEmitter_inline(struct EnvEffectParamFile *a, s32 b) {
-    return &a->mRecords[b];
+static inline struct EnvEffectParamRecord *GetFileRecord(struct EnvEffectParamFile *file, s32 index) {
+    return &file->mRecords[index];
 }
 
 s32 EnvEffectManage::AddEmitter(s32 emitterNumber, EnvEffectParams *params) {
@@ -729,7 +729,7 @@ s32 EnvEffectManage::AddEmitter(s32 emitterNumber, EnvEffectParams *params) {
                 emitterSetup.mEffectId = params->mEffectId;
                 emitterSetup.mColor = params->mColor;
                 for (j = 0; j < 3; j++) {
-                    emitterSetup.mParamRecords[j] = AddEmitter_inline(paramRecords, paramIndices[j]);
+                    emitterSetup.mParamRecords[j] = GetFileRecord(paramRecords, paramIndices[j]);
                     emitterSetup.mAnimRecords[j] = &animRecords->mRecords[emitterSetup.mParamRecords[j]->mAnimIndex];
                     emitterSetup.mEmitterRecords[j] = paramIndices;
                     ZeroedEnvParticleSetup block;
@@ -755,17 +755,17 @@ s32 EnvEffectManage::AddEmitter(s32 emitterNumber, EnvEffectParams *params) {
 
 void CEnvEffectEmitterBase::SetupFromParams(EnvEffectParams *a1, struct ZeroedEnvParticleSetup *a2) {}
 
-static inline u16 CreateEffect_inline(u32 a) {
+static inline u16 RandGlobalBelowTwin(u32 max) {
     gRandContext.mValue = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
-    return (gRandContext.mValue >> 16) * a >> 16;
+    return (gRandContext.mValue >> 16) * max >> 16;
 }
 
-static inline void CreateEffect_inline2(struct EnvEffectPoint *a, struct EnvEffectPoint *b) {
+static inline void AddToPoint(struct EnvEffectPoint *point, struct EnvEffectPoint *offset) {
     s32 c[2];
 
-    c[0] = a->mX + ((s32 *) b)[0];
-    c[1] = a->mY + ((s32 *) b)[1];
-    *a = *(struct EnvEffectPoint *) c;
+    c[0] = point->mX + ((s32 *) offset)[0];
+    c[1] = point->mY + ((s32 *) offset)[1];
+    *point = *(struct EnvEffectPoint *) c;
 }
 
 CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *params, s32 partIndex) {
@@ -826,13 +826,13 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
         case 0x91: {
             struct EnvEffectPoint f;
             if (partIndex == 1) {
-                f.mX = (8 - CreateEffect_inline(4)) << 12;
+                f.mX = (8 - RandGlobalBelowTwin(4)) << 12;
                 f.mY = 0x4000;
             } else {
-                f.mX = (8 - CreateEffect_inline(4)) << 12;
+                f.mX = (8 - RandGlobalBelowTwin(4)) << 12;
                 f.mY = -0x1c000;
             }
-            CreateEffect_inline2(&params->mPosition, &f);
+            AddToPoint(&params->mPosition, &f);
             break;
         }
         case 0x8f:
@@ -841,17 +841,17 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
         case 0x90: {
             struct EnvEffectPoint f;
             if (partIndex == 1) {
-                f.mX = (12 - CreateEffect_inline(4)) << 12;
-                f.mY = (CreateEffect_inline(4) + 4) << 12;
+                f.mX = (12 - RandGlobalBelowTwin(4)) << 12;
+                f.mY = (RandGlobalBelowTwin(4) + 4) << 12;
             } else if (partIndex == 2) {
-                f.mX = (-12 - CreateEffect_inline(8)) << 12;
-                f.mY = (-4 - CreateEffect_inline(4)) << 12;
+                f.mX = (-12 - RandGlobalBelowTwin(8)) << 12;
+                f.mY = (-4 - RandGlobalBelowTwin(4)) << 12;
             } else {
                 f.mX = 0;
                 f.mY = 0x8000;
                 gSoundManager.StartSeqArc(0xa4);
             }
-            CreateEffect_inline2(&params->mPosition, &f);
+            AddToPoint(&params->mPosition, &f);
             break;
         }
         case 0x193: {
@@ -2182,8 +2182,8 @@ void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
     SpawnEffect(&sp0);
 }
 
-static inline BOOL SetupEffectTexture_inline(const CBinaryFileLoadManage *d) {
-    return d->mQueueReadIndex != d->mQueueWriteIndex;
+static inline BOOL HasQueuedLoad(const CBinaryFileLoadManage *manage) {
+    return manage->mQueueReadIndex != manage->mQueueWriteIndex;
 }
 
 void EnvEffectManage::SetupEffectTexture(s32 effectId, s32 deferred) {
@@ -2197,7 +2197,7 @@ void EnvEffectManage::SetupEffectTexture(s32 effectId, s32 deferred) {
     CBinaryFileLoadManage *syncManage;
     fileManage = gBinaryFileLoadManage;
     wasAsync = fileManage->mIsAsync;
-    isBusy = SetupEffectTexture_inline(fileManage);
+    isBusy = HasQueuedLoad(fileManage);
     if (wasAsync == 1 && isBusy == 1) {
         return;
     }
@@ -3086,8 +3086,8 @@ struct MapTextureRow gMapTextureRows[48] = {{0xf9, {0x2a, 0, 0, 0, 0, 0, 0, 0}},
                                             {0x164, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}},
                                             {0x150, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}}};
 
-static inline struct EnvEffectModelRow *func_02027504_entry(struct EnvEffectModelFile *t, s32 i) {
-    return &t->mRows[i];
+static inline struct EnvEffectModelRow *GetModelRow(struct EnvEffectModelFile *file, s32 index) {
+    return &file->mRows[index];
 }
 void EnvEffectManage::AddMapPlacements(s32 mapId) {
     s32 i __attribute__((aligned(4)));
@@ -3126,7 +3126,7 @@ void EnvEffectManage::AddMapPlacements(s32 mapId) {
                 mCache.LoadBinaryFile(modelFileId);
                 secondRowIndex = gMapModelPlacements[i].mSecondModelRowIndex;
                 if (secondRowIndex != 0) {
-                    sp0.mGoalFileId = func_02027504_entry(modelFile, secondRowIndex)->mModelIndex + 0x21fd;
+                    sp0.mGoalFileId = GetModelRow(modelFile, secondRowIndex)->mModelIndex + 0x21fd;
                     mCache.LoadBinaryFile(sp0.mGoalFileId);
                     animFileId = gMapModelPlacements[i].mAnimFileNo - 1;
                     animFileId += 0x22fc;
@@ -3199,8 +3199,8 @@ void EnvEffectManage::AddMapPlacements(s32 mapId) {
     }
 }
 
-static inline struct EnvEffectParamRecord *AddEmitPrim_inline(s32 a0, struct EnvEffectParamRecord *a1) {
-    return &a1[a0];
+static inline struct EnvEffectParamRecord *GetParamRecordAt(s32 index, struct EnvEffectParamRecord *records) {
+    return &records[index];
 }
 
 void EnvEffectManage::AddEmitPrim(const struct MapEmitPrimPlacement *placement, struct PointS16 *positions) {
@@ -3233,7 +3233,7 @@ void EnvEffectManage::AddEmitPrim(const struct MapEmitPrimPlacement *placement, 
         setup.mTextures[i] = 0;
         setup.mTexturePalettes[i] = 0;
     }
-    record = AddEmitPrim_inline(placement->mParamIndex, mMapParamTable->mRecords);
+    record = GetParamRecordAt(placement->mParamIndex, mMapParamTable->mRecords);
     animRecords = mMapAnimTable->mRecords;
     setup.mParamRecord = record;
     setup.mAnimRecord = &animRecords[record->mAnimIndex];
@@ -3530,9 +3530,9 @@ const struct MassEmitterRow gMassEmitterRows[20] = {
     {0xa4, 0xc3, 1, 0xb, {0}, 0x2d, 0x800, 0x50, 0x70, 0x20, 0x30, -2048, 0, -1, 0x32, 0xf8},
     {0, 0, 0, 0, {0}, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
 
-static inline u16 AddMassEmitter_inline(u32 a0) {
+static inline u16 RandGlobalBelow(u32 max) {
     gRandContext.mValue = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
-    return (gRandContext.mValue >> 16) * a0 >> 16;
+    return (gRandContext.mValue >> 16) * max >> 16;
 }
 
 s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
@@ -3634,7 +3634,7 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
             b.mRadiusPerCall = 0;
             b.mSpeed = 0x1400;
             b.mLifeFrameCount = 0x10;
-            b.mStartDelay = AddMassEmitter_inline(0x10);
+            b.mStartDelay = RandGlobalBelow(0x10);
             b.mDelayMin = 0x30;
             b.mDelayRange = 0x40;
             break;
@@ -3874,7 +3874,7 @@ void EnvEffectManage::UpdateActorEmitter(s32 recordIndex) {
             }
         }
     }
-    if (p->mAnimPlayer.UpdateAction_inline() == 1) {
+    if (p->mAnimPlayer.IsAnimEnded() == 1) {
         RemoveActorEmitter(q->mActor);
     }
 }

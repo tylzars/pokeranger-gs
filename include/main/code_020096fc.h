@@ -15,8 +15,8 @@ public:
     }
     void Init();
     ~BgControl();
-    void SetBg(s32 a1);
-    s32 SetControl(struct BgControlParams *a1);
+    void SetBg(s32 bgNumber);
+    s32 SetControl(struct BgControlParams *params);
 
     /* 00 */ s32 mBg;
     /* 04 */ s32 mKind;
@@ -50,15 +50,15 @@ struct Unk02009dfc {
 struct OamBuffer {
     OamBuffer();
     ~OamBuffer();
-    void Init(s32 a1);
+    void Init(s32 screen);
     void Reset();
-    void Clear(s32 a1);
-    s32 AddOamCount(s32 a1);
-    s32 AddAffineCount(s32 a1);
+    void Clear(s32 clearReserved);
+    s32 AddOamCount(s32 count);
+    s32 AddAffineCount(s32 count);
     void Upload();
     void StoreCache();
     void ClearReservations();
-    BOOL ReserveEntries(struct UnkU8x4 *a1, s32 a2, s32 a3);
+    BOOL ReserveEntries(struct UnkU8x4 *range, s32 oamCount, s32 affineCount);
 
     /* 000 */ GXOamAttr mOam[0x80];
     /* 400 */ s32 mOamCount;
@@ -72,17 +72,17 @@ struct OamBuffer {
 struct TexturePool {
     TexturePool();
     ~TexturePool();
-    BOOL DeleteTexture(class CTextureBase *a1);
-    CTextureVramBlock *CreateVramBlock(s32 a1, s32 a2, BOOL a3);
+    BOOL DeleteTexture(class CTextureBase *handle);
+    CTextureVramBlock *CreateVramBlock(s32 size, s32 a2, BOOL isAlloc);
     void NopWalkBlocks();
-    void FreeTextureVram(class CTextureBase *a1);
-    void SetupTextureVram(CTextureBase *a1, s32 a2, s32 a3, s32 a4);
-    void InitVramManager(s32 a1);
-    void Init(s32 a1);
+    void FreeTextureVram(class CTextureBase *texture);
+    void SetupTextureVram(CTextureBase *texture, s32 useTransferTask, s32 vramKey, s32 a4);
+    void InitVramManager(s32 banks);
+    void Init(s32 banks);
     void DeleteRampTexture();
     void Release();
-    class CTexture *CreateTexture(NNSG2dCharacterData *a1, s32 a2, s32 a3);
-    class CTexture1D *CreateTexture1D(NNSG2dCharacterData *a1, s32 a2, BOOL a3);
+    class CTexture *CreateTexture(NNSG2dCharacterData *charData, s32 a2, s32 isUpload);
+    class CTexture1D *CreateTexture1D(NNSG2dCharacterData *charData, s32 a2, BOOL isUpload);
     void *AllocSlot(s32 a1, s32 a2, s32 a3);
     /* 0 */ struct TexturePoolBlock *mFirstBlock;
     /* 4 */ struct TexturePoolBlock *mBlocks;
@@ -93,14 +93,14 @@ struct TexturePool {
 struct PalettePool {
     PalettePool();
     ~PalettePool();
-    BOOL DeletePalette(struct TexturePalette *a1);
-    s32 FreePaletteVram(struct TexturePalette *a1);
-    void SetupPaletteVram(struct TexturePalette *a1, s32 a2, s32 a3, s32 a4);
-    void InitVramManager(s32 a1);
-    void Init(s32 a1);
+    BOOL DeletePalette(struct TexturePalette *palette);
+    s32 FreePaletteVram(struct TexturePalette *palette);
+    void SetupPaletteVram(struct TexturePalette *palette, s32 useTransferTask, s32 vramKey, s32 a4);
+    void InitVramManager(s32 banks);
+    void Init(s32 banks);
     void DeleteWhitePalette();
     void Release();
-    struct TexturePalette *CreatePalette(NNSG2dPaletteData *a1, BOOL a2);
+    struct TexturePalette *CreatePalette(NNSG2dPaletteData *plttData, BOOL isUpload);
     /* 0 */ struct PalettePoolBlock *mFirstBlock;
     /* 4 */ struct PalettePoolBlock *mBlocks;
     /* 8 */ u32 mUsedBlockMask;
@@ -112,10 +112,10 @@ public:
     ~DisplaySystem() {}
     void Init();
     s32 ResetDisplay();
-    void ResetDisplayPartial(s32 a1);
+    void ResetDisplayPartial(s32 resetSub);
     void EnableDisplays();
-    void InitTexturePool(s32 a1);
-    void InitPalettePool(s32 a1);
+    void InitTexturePool(s32 banks);
+    void InitPalettePool(s32 banks);
 
     /* 0 */ void *mVramTransferTasks;
 };

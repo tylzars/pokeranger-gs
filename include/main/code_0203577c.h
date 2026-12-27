@@ -13,9 +13,9 @@ class CEnvEffectRuinThunderFilter : public CEnvEffectFilterBase {
 public:
     CEnvEffectRuinThunderFilter();
     virtual ~CEnvEffectRuinThunderFilter();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    virtual void Setup(void *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    virtual void Setup(void *data);
     virtual void Start();
     virtual void Advance();
 
@@ -27,11 +27,11 @@ class CEnvEffectVolcanoFilter : public CEnvEffectFilterBase {
 public:
     CEnvEffectVolcanoFilter();
     virtual ~CEnvEffectVolcanoFilter();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    virtual void Setup(void *a1);
-    virtual void FadeIn(s32 a1);
-    virtual void FadeOut(s32 a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    virtual void Setup(void *data);
+    virtual void FadeIn(s32 frameCount);
+    virtual void FadeOut(s32 frameCount);
     virtual void Advance();
 
     /* 148 */ s32 mScrollDistance;

@@ -185,17 +185,17 @@ class CEnvEffectPrimTri : public CEnvEffectBase {
 public:
     void ResetScrollDelayTimer();
     CEnvEffectPrimTri();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *camera);
+    virtual void SubmitDraw(IDrawableListener *listener);
     virtual void Reset();
-    virtual void Setup(void *a1);
-    virtual void Update(u32 a1);
+    virtual void Setup(void *data);
+    virtual void Update(u32 frameCount);
     virtual void Release();
     virtual void Start();
     virtual void Stop();
-    virtual void FadeIn(s32 a1);
+    virtual void FadeIn(s32 holdFrames);
     virtual void AdvanceTextureScroll();
-    s32 GetTextureSizeShift(s32 a1);
+    s32 GetTextureSizeShift(s32 sizeCode);
 
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mState;
@@ -233,9 +233,9 @@ public:
     void BuildCommandList();
     void AdvanceMorph();
     virtual ~CEnvEffectMorpthPrimTri();
-    virtual void SubmitDraw(IDrawableListener *a1);
-    virtual void Setup(void *a1);
-    virtual void Update(u32 a1);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    virtual void Setup(void *data);
+    virtual void Update(u32 frameCount);
     virtual void Release();
     virtual void Start();
 

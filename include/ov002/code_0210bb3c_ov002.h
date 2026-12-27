@@ -26,9 +26,9 @@ class CCommuFieldState : public CFieldNormalStateBase {
 public:
     CCommuFieldState();
     ~CCommuFieldState() {}
-    virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void UpdateAfterField(CFieldContext *a1, s32 a2);
-    virtual void Leave(CFieldContext *a1);
+    virtual void Proc(CFieldContext *baseContext, s32 frames);
+    virtual void UpdateAfterField(CFieldContext *context, s32 frames);
+    virtual void Leave(CFieldContext *context);
 
     /* 08 */ CCommuPlayerControl mCommuPlayerControl;
 // set, never read
@@ -45,54 +45,54 @@ public:
         mCommuIcon = NULL;
         mWarpPointManage = NULL;
     }
-    CFieldTargetObjectManage *func_v9_inline() {
+    CFieldTargetObjectManage *GetTargetObjectManage() {
         return mTargetObjectManage;
     }
-    s32 GetPlayerAid(s32 a1);
-    void PlaceTreasureBox(s32 a1, BOOL a2);
+    s32 GetPlayerAid(s32 playerIndex);
+    void PlaceTreasureBox(s32 objectIndex, BOOL enablesBox);
     void UpdateQuestProgress();
     void UpdateWarpPoints(s32 a1);
-    BOOL IsEveryPlayerNear(struct Vec2 a1, s32 a2, s32 a3);
-    s32 RequestCaptureStart(u16 a1, u16 a2, BOOL a3);
+    BOOL IsEveryPlayerNear(struct Vec2 center, s32 rangeX, s32 rangeY);
+    s32 RequestCaptureStart(u16 pokemonId, u16 captureTarget, BOOL isFinal);
     virtual ~CCommuContext();
-    virtual void InitField(FieldMapParams *a1);
+    virtual void InitField(FieldMapParams *mapParams);
     virtual void ReleaseField();
-    virtual void UpdateField(s32 a1, CCommuDataManager *a2);
+    virtual void UpdateField(s32 elapsedFrames, CCommuDataManager *commuData);
     virtual void DrawField();
-    virtual void JumpToStartPoint(s32 a1, s32 a2, class CCommuDataManager *a3);
-    virtual void SetupMap(FieldMapParams *a1);
+    virtual void JumpToStartPoint(s32 areaIndex, s32 startPoint, class CCommuDataManager *commuData);
+    virtual void SetupMap(FieldMapParams *mapParams);
     virtual void UnloadMap();
-    virtual CFieldPlayer *GetPlayer(s32 a1);
-    virtual class CActor *GetPlayerActor(s32 a1);
-    virtual FieldCompanionManage *GetCompanions(s32 a1);
-    virtual void *GetState(s32 a1);
+    virtual CFieldPlayer *GetPlayer(s32 playerIndex);
+    virtual class CActor *GetPlayerActor(s32 index);
+    virtual FieldCompanionManage *GetCompanions(s32 playerIndex);
+    virtual void *GetState(s32 stateId);
     virtual void UpdateFieldAfterVBlank();
     virtual s32 GetPacketCounter();
     virtual s32 GetOwnAid();
     virtual s32 GetCaptureBgIndex();
-    virtual s32 GetPlayerGaugeMax(s32 a1);
-    virtual s32 GetGauge(s32 a1);
-    virtual s32 GetSecondGauge(s32 a1);
-    virtual s32 GetPlayerSecondGaugeMax(s32 a1);
-    virtual void SetGaugeMax(s32 a1, s32 a2);
-    virtual void SetGauge(s32 a1, s32 a2);
-    virtual void SetSecondGauge(s32 a1);
+    virtual s32 GetPlayerGaugeMax(s32 playerIndex);
+    virtual s32 GetGauge(s32 playerIndex);
+    virtual s32 GetSecondGauge(s32 playerIndex);
+    virtual s32 GetPlayerSecondGaugeMax(s32 playerIndex);
+    virtual void SetGaugeMax(s32 value, s32 playerIndex);
+    virtual void SetGauge(s32 value, s32 playerIndex);
+    virtual void SetSecondGauge(s32 value);
     virtual void func_v28();
     virtual s32 IsHiddenMineShown();
     virtual FieldMapParams *GetMapParams();
-    virtual class CActor *GetPartnerPokemon(s32 a1);
+    virtual class CActor *GetPartnerPokemon(s32 index);
     virtual s32 GetFramesPerUpdate();
     virtual CFieldWildPokemon *CreateWildPokemon();
-    virtual void ShowNormalUpperScreen(BOOL a1);
-    virtual void SetCaptureBgIndex(s32 a1);
+    virtual void ShowNormalUpperScreen(BOOL isImmediate);
+    virtual void SetCaptureBgIndex(s32 bgIndex);
     virtual s32 GetCaptureSeqKind();
-    virtual void SetCaptureSeqKind(s32 a1);
-    virtual CFieldPartyManage *GetPlayerParty(s32 a1);
-    virtual void InitPlayerPartner(s32 a1, s32 a2);
-    virtual CCommuFieldPartnerPokemonState *GetPartnerState(s32 a1);
-    virtual void WritePlayerState(CCommuDataManager *a1, s32 a2);
-    s32 FillPokemonPlacements(s32 a1, struct Unkov002_0212c268 *a2, class CCommuDataManager *a3);
-    struct ActorData *FindOrLoadPokemonData(s32 a1, s32 a2, s32 a3);
+    virtual void SetCaptureSeqKind(s32 seqKind);
+    virtual CFieldPartyManage *GetPlayerParty(s32 playerIndex);
+    virtual void InitPlayerPartner(s32 playerIndex, s32 pokemonId);
+    virtual CCommuFieldPartnerPokemonState *GetPartnerState(s32 playerIndex);
+    virtual void WritePlayerState(CCommuDataManager *commuData, s32 aid);
+    s32 FillPokemonPlacements(s32 areaIndex, struct Unkov002_0212c268 *placements, class CCommuDataManager *commuData);
+    struct ActorData *FindOrLoadPokemonData(s32 pokemonId, s32 kindMask, s32 loadFlags);
     void CheckStateChange();
 
     /* 237c */ CActorManage *mWarpPointManage;
@@ -124,16 +124,16 @@ class CFieldWildPokemon;
 
 class CCommuPokemonManage : public CFieldWildPokemonManage {
 public:
-    void UpdateLocally(s32 a1, class CCommuDataManager *a2);
-    void UpdateFromCommuStates(s32 a1, class CCommuDataManager *a2);
-    void ReadPokemonRecord(CCommuDataManager *a1, CFieldWildPokemon *a2, s32 a3);
+    void UpdateLocally(s32 elapsedFrames, class CCommuDataManager *commuData);
+    void UpdateFromCommuStates(s32 elapsedFrames, class CCommuDataManager *commuData);
+    void ReadPokemonRecord(CCommuDataManager *commuData, CFieldWildPokemon *pokemon, s32 recordIndex);
     virtual ~CCommuPokemonManage() {}
     virtual void UpdateActors(s32 a1) {}
     virtual CActor *CreateActor();
-    virtual void UpdateCommu(s32 a1, CCommuDataManager *a2);
-    void WritePokemonRecord(CCommuDataManager *a1, CCommuPokemon *a2, s32 a3);
-    void CallActScriptWrapper(s32 a1, class CFieldWildPokemon *a2);
-    void StopPokemon(CFieldWildPokemon *a1);
+    virtual void UpdateCommu(s32 elapsedFrames, CCommuDataManager *commuData);
+    void WritePokemonRecord(CCommuDataManager *commuData, CCommuPokemon *pokemon, s32 recordIndex);
+    void CallActScriptWrapper(s32 elapsedFrames, class CFieldWildPokemon *pokemon);
+    void StopPokemon(CFieldWildPokemon *pokemon);
 };
 
 extern CCommuPlayerManage gCommuPlayerManage;

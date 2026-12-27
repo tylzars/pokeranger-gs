@@ -155,7 +155,7 @@ static inline void SetEffectSpawnPosition(CSkyEnvEffect *effect, struct Vec3 pos
 void CSkyEnvEffectManage::SpawnEffects() {
     CSkyContext *context = gCurrentSkyContext;
     CSkyEnvEffect *effect = FindFreeEffect();
-    s32 randomX = data_020c20bc_inline(0x41) - 0x20;
+    s32 randomX = RandGlobal16(0x41) - 0x20;
     struct Vec3 pos;
     s32 y = mSpawnY;
     s32 z = -mNextSpawnDistance;
@@ -172,7 +172,7 @@ void CSkyEnvEffectManage::SpawnEffects() {
     if (mFlags & SKY_ENV_SECOND_SPAWN) {
         CSkyEnvEffect *secondEffect = FindFreeEffect();
         if (secondEffect) {
-            s32 secondRandomX = data_020c20bc_inline(0x41) - 0x20;
+            s32 secondRandomX = RandGlobal16(0x41) - 0x20;
             s32 secondY = mSecondSpawnY;
             s32 secondZ = -mNextSpawnDistance;
 

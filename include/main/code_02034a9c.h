@@ -29,21 +29,21 @@ class CEnvEffectVolcano : public CEnvEffMassPrimBase {
 public:
     CEnvEffectVolcano();
     virtual ~CEnvEffectVolcano();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
+    virtual void SubmitDraw(IDrawableListener *listener);
     virtual void Reset();
-    virtual void Setup(void *a1);
-    virtual void Update(u32 a1);
+    virtual void Setup(void *data);
+    virtual void Update(u32 frameCount);
     virtual void Release();
     virtual void Start();
     virtual void Stop();
-    virtual void FadeIn(s32 a1);
-    virtual void FadeOut(s32 a1);
-    virtual void InitParticles(s32 a1);
+    virtual void FadeIn(s32 frameCount);
+    virtual void FadeOut(s32 frameCount);
+    virtual void InitParticles(s32 isDelayed);
     virtual void func_v28();
     virtual void Advance();
-    virtual void ResetWithEffectId(s32 a1);
-    void InitParticleFade(struct VolcanoParticle *a1, BOOL a2);
+    virtual void ResetWithEffectId(s32 effectId);
+    void InitParticleFade(struct VolcanoParticle *particle, BOOL isDelayed);
 
 // allocated and freed, never used
     /* 3d0 */ u8 *mUnusedParticleBuffer;

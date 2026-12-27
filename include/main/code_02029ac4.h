@@ -46,19 +46,19 @@ struct FlyBoostTriangle {
 // Thin triangles that move out from the screen center
 class CEnvEffectFlyBoost : public CEnvEffectBase {
 public:
-    void ResetRay(s32 a1);
+    void ResetRay(s32 index);
     CEnvEffectFlyBoost();
     virtual ~CEnvEffectFlyBoost();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *camera);
+    virtual void SubmitDraw(IDrawableListener *listener);
     virtual s32 GetEffectId();
     virtual void Reset();
-    virtual void Update(u32 a1);
+    virtual void Update(u32 elapsed);
     virtual void Release();
     virtual void Start();
     virtual void Stop();
-    virtual void ResetWithEffectId(s32 a1);
-    void BuildTriangle(struct FlyBoostRay *a1, struct FlyBoostTriangle *a2);
+    virtual void ResetWithEffectId(s32 effectId);
+    void BuildTriangle(struct FlyBoostRay *ray, struct FlyBoostTriangle *triangle);
 
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mFlyBoostEffectId;
@@ -91,10 +91,10 @@ union PaletteColor {
 struct PaletteCrossFade {
     PaletteCrossFade();
     ~PaletteCrossFade();
-    void Update(s32 a1);
-    void StartFade(s32 a1, s32 a2, s32 a3);
-    void Init(const u8 *a1, s32 a2);
-    void InitFromTexturePalette(struct TexturePaletteView *a1, s32 a2);
+    void Update(s32 frames);
+    void StartFade(s32 fromIndex, s32 toIndex, s32 frameCount);
+    void Init(const u8 *palettes, s32 index);
+    void InitFromTexturePalette(struct TexturePaletteView *palette, s32 index);
     void Transfer();
 
     /* 00 */ s32 mFlags;
@@ -220,19 +220,19 @@ class CEnvEffectStorm : public CEnvEffectBase {
 public:
     CEnvEffectStorm();
     virtual ~CEnvEffectStorm();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *camera);
+    virtual void SubmitDraw(IDrawableListener *listener);
     virtual void Reset();
-    virtual void Setup(void *a1);
-    virtual void Update(u32 a1);
+    virtual void Setup(void *setupData);
+    virtual void Update(u32 elapsed);
     virtual void Release();
     virtual void Start();
     virtual void Stop();
-    void AdvanceParticle(struct StormParticle *a1);
-    void InitParticle(struct StormParticle *a1);
+    void AdvanceParticle(struct StormParticle *particle);
+    void InitParticle(struct StormParticle *particle);
     void BuildSpiralPoints();
-    void InitAnimParams(s32 a1, struct ScaleAnimState *a2, s32 a3);
-    void NopStormParticle(s32 a1, u8 *a2);
+    void InitAnimParams(s32 rowIndex, struct ScaleAnimState *anim, s32 setsValues);
+    void NopStormParticle(s32 unused, u8 *unused2);
 
     /* 0cc */ u8 pad_cc[0x1c];
 // set, never read
@@ -266,18 +266,18 @@ public:
 // Groups of textured quads that drift, scale and fade out
 class CEnvEffectEncounter : public CEnvEffectBase {
 public:
-    void InitParticle(struct EncounterParticle *a1);
+    void InitParticle(struct EncounterParticle *particle);
     CEnvEffectEncounter();
     virtual ~CEnvEffectEncounter();
     virtual void SubmitDraw(IDrawableListener *a1);
     virtual s32 GetEffectId();
     virtual void Reset();
-    virtual void Setup(void *a1);
-    virtual void Update(u32 a1);
+    virtual void Setup(void *setupData);
+    virtual void Update(u32 elapsed);
     virtual void Release();
-    virtual void SetPosition(struct Vec2 *a1, s32 a2);
-    virtual void SetScale(struct Vec2 *a1, s32 a2);
-    virtual void SetAlpha(s32 a1, s32 a2);
+    virtual void SetPosition(struct Vec2 *position, s32 unused);
+    virtual void SetScale(struct Vec2 *scale, s32 unused);
+    virtual void SetAlpha(s32 alpha, s32 unused);
     virtual void Start();
     virtual void Stop();
 

@@ -7,8 +7,8 @@
 #include "unwind_action_code_read.h"
 #include "code_02093b74.h"
 
-static inline u32 StepUnwindWalk_inline(const u8 *a0) {
-    return a0[0] | (a0[1] << 8) | (a0[2] << 0x10) | (a0[3] << 0x18);
+static inline u32 ReadUnalignedWord(const u8 *bytes) {
+    return bytes[0] | (bytes[1] << 8) | (bytes[2] << 0x10) | (bytes[3] << 0x18);
 }
 
 s32 StepUnwindWalk(UnwindWalk *walk) {
@@ -158,7 +158,7 @@ s32 StepUnwindWalk(UnwindWalk *walk) {
 
                     operand = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(action + 1, &firstValue),
                                                             &secondValue);
-                    word = StepUnwindWalk_inline(operand);
+                    word = ReadUnalignedWord(operand);
                     walk->mInfo.mAction = ReadSignedVariableLengthValue(operand + 4, &thirdValue) + 4;
                     break;
                 }

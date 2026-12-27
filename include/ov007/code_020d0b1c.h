@@ -21,21 +21,21 @@ public:
     CSignScene();
     s32 UpdateButtons();
     void UpdateDrawing();
-    s32 LoadSignPicture(s32 a1);
-    void CreateActors(s32 a1);
+    s32 LoadSignPicture(s32 signIndex);
+    void CreateActors(s32 unused);
     void DrawTimeGauge();
     void LoadModeMenu();
     virtual ~CSignScene();
     virtual s32 Update();
     virtual void Draw();
     virtual void func_v5();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 unused);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    void QueueScreenCopy(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
-    struct ActorData *FindOrLoadActorData(s32 a1, s32 a2);
+    void QueueScreenCopy(s32 screen, s32 bgNumber, s32 srcX, u16 srcY, u16 width, u16 height, u16 destX, u16 destY);
+    struct ActorData *FindOrLoadActorData(s32 fileId, s32 kindMask);
 
     /* 0010 */ SignRecognizer mSignRecognizer;
     /* 3558 */ MenuManager mMenuManager;

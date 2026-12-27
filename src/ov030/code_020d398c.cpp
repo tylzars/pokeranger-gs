@@ -199,7 +199,7 @@ BOOL CSignMemoNewState::IsAcceptedSign(CSignMemoContext *context) {
 
     self->mSignRecognizer->GetScore();
     signIndex = self->mSignIndex;
-    isSaved = gSaveData.GetSaveValue_inline()->mDrawnLineLengths[signIndex] != 0;
+    isSaved = gSaveData.GetBlock()->mDrawnLineLengths[signIndex] != 0;
     if (isSaved == 0 && gSignMemoParamTable.GetPokemonId(signIndex) >= 0) {
         return TRUE;
     }
@@ -246,7 +246,7 @@ void CSignMemoNewState::SelectNewSlot() {
     count = 0;
     context = &gSignMemoContextObject;
     for (i = 0; i < 0x1f; i++) {
-        isSaved = gSaveData.GetSaveValue_inline()->mDrawnLineLengths[i] != 0;
+        isSaved = gSaveData.GetBlock()->mDrawnLineLengths[i] != 0;
         if (isSaved == 1 && gSignMemoParamTable.GetPokemonId(i) >= 0) {
             count++;
         }

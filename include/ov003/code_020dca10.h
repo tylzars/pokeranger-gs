@@ -37,11 +37,11 @@ struct CaptureStylerPoint {
     CaptureStylerPoint() {
         mScale = 0x1000;
     }
-    void SetPaletteNumber(s32 a1);
+    void SetPaletteNumber(s32 paletteNumber);
     void SetPosition(s32 a1, s32 a2);
-    void SetActorData(struct ActorData *a1);
-    void Update(s32 a1);
-    void Draw(s32 a1);
+    void SetActorData(struct ActorData *actorData);
+    void Update(s32 frames);
+    void Draw(s32 level);
 
     /* 000 */ s32 mScale;
     /* 004 */ s32 mX;

@@ -8,22 +8,22 @@
 struct NumberActors {
     NumberActors() {}
     ~NumberActors() {}
-    void Init(s32 a1);
+    void Init(s32 digitCount);
     void Release();
-    BOOL Load(s32 a1, class CActorDataManage *a2, s32 a3);
-    void SetSortKey(s32 a1);
-    void SetDigitCount(s32 a1);
-    void SetAlpha(s32 a1);
-    void SetScale(s32 a1, s32 a2);
-    void SetPolygonId(s32 a1, s32 a2);
-    void SetSolidColor(s32 a1);
-    void SetPaletteNumber(s32 a1);
-    BOOL TryFinishLoad(s32 a1, class CActorDataManage *a2, s32 a3);
-    void Update(s32 a);
+    BOOL Load(s32 fileId, class CActorDataManage *actorDataManage, s32 flags);
+    void SetSortKey(s32 sortKey);
+    void SetDigitCount(s32 count);
+    void SetAlpha(s32 alpha);
+    void SetScale(s32 scaleX, s32 scaleY);
+    void SetPolygonId(s32 polygonId, s32 counts);
+    void SetSolidColor(s32 color);
+    void SetPaletteNumber(s32 paletteNumber);
+    BOOL TryFinishLoad(s32 fileId, class CActorDataManage *actorDataManage, s32 flags);
+    void Update(s32 frames);
     void Draw();
-    void SetPosition(s32 a, s32 b, s32 c);
-    void StartMove(struct Vec2 a, s32 b);
-    void SetNumber(s32 a, BOOL b);
+    void SetPosition(s32 a, s32 b, s32 spacing);
+    void StartMove(struct Vec2 goal, s32 frames);
+    void SetNumber(s32 number, BOOL showsZeros);
 
     /* 00 */ s32 mNumber;
     /* 04 */ s32 mDigitCount;
@@ -62,29 +62,29 @@ struct CPlayerGauge {
     ~CPlayerGauge();
     void Release();
     void ArrangeParts();
-    void UpdateHiding(s32 a);
-    void UpdateShowing(s32 a);
+    void UpdateHiding(s32 frames);
+    void UpdateShowing(s32 frames);
     void UpdateTimeIcon();
-    void Init(s32 a, class CActorDataManage *b, s32 c);
+    void Init(s32 kind, class CActorDataManage *actorDataManage, s32 createsExtras);
     void StartLoad();
     void Draw();
-    void SetGaugeValue(s32 a, s32 b);
-    void SetState(s32 a);
-    void SetGaugeValueWithEffect(s32 a, s32 b);
-    void SetSortKey(s32 a);
-    void SetButtonVariant(u8 a);
-    void SetButtonMask(s32 a);
-    void SetButtonEnabled(s32 a, s32 b);
-    void SetTimeLeft(s32 a);
+    void SetGaugeValue(s32 value, s32 drains);
+    void SetState(s32 state);
+    void SetGaugeValueWithEffect(s32 unused, s32 value);
+    void SetSortKey(s32 sortKey);
+    void SetButtonVariant(u8 variant);
+    void SetButtonMask(s32 mask);
+    void SetButtonEnabled(s32 button, s32 enabled);
+    void SetTimeLeft(s32 frames);
     void StartTimeIcon();
     BOOL IsValueEffectPlaying();
 
-    void func_ov002_020d4140_inline(s32 a) {
-        mGaugeMax = a;
-        mMaxDigits.SetNumber(a, TRUE);
+    void SetGaugeMax(s32 gaugeMax) {
+        mGaugeMax = gaugeMax;
+        mMaxDigits.SetNumber(gaugeMax, TRUE);
     }
 
-    void func_ov002_020d4140_inline2() {
+    void HideIfNoValueEffect() {
         if (!IsValueEffectPlaying()) {
             mStateFrames = 0;
             SetState(PLAYER_GAUGE_STATE_HIDING);
@@ -92,14 +92,14 @@ struct CPlayerGauge {
         }
     }
 
-    void func_ov002_02116a40_inline() {
+    void ShowIfHidden() {
         if (mState == PLAYER_GAUGE_STATE_HIDDEN) {
             mStateFrames = 0;
             SetState(PLAYER_GAUGE_STATE_SHOWING);
         }
     }
 
-    void func_ov002_02101bac_inline() {
+    void SwapToSmall() {
         if (mState == PLAYER_GAUGE_STATE_SHOWN && !IsValueEffectPlaying()) {
             mStateFrames = 0;
             SetState(PLAYER_GAUGE_STATE_HIDING);
@@ -107,26 +107,26 @@ struct CPlayerGauge {
         }
     }
 
-    void func_ov002_02101bac_inline2() {
+    void SwapFromSmall() {
         if (mState == PLAYER_GAUGE_STATE_SMALL) {
             mStateFrames = 0;
             SetState(PLAYER_GAUGE_STATE_SHOWING);
         }
     }
 
-    virtual void UpdateGauge(s32 a);
+    virtual void UpdateGauge(s32 frames);
     void RequestFiles();
     void SetPosition(s32 a1, s32 a2);
-    BOOL IsButtonEnabled(s32 a1);
-    s32 CheckEnabledButtonTouchAt(s32 a1, s32 a2, s32 a3);
-    void PressButton(s32 a1);
-    void SetSmall(BOOL a1);
+    BOOL IsButtonEnabled(s32 button);
+    s32 CheckEnabledButtonTouchAt(s32 a1, s32 a2, s32 press);
+    void PressButton(s32 button);
+    void SetSmall(BOOL isSmall);
     void RequestKind0Files();
     void RequestKind1Files();
     void RequestKind2Files();
     BOOL TryFinishLoad();
-    s32 CheckEnabledButtonTouch(struct Vec2 *a1, s32 a2);
-    s32 CheckButtonTouch(struct Vec2 *a1, s32 a2);
+    s32 CheckEnabledButtonTouch(struct Vec2 *point, s32 press);
+    s32 CheckButtonTouch(struct Vec2 *point, s32 press);
 
     /* 0004 */ class CActorDataManage *mActorDataManage;
     /* 0008 */ struct ActorData *mButtonData[3];

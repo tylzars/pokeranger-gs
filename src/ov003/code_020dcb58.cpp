@@ -419,7 +419,7 @@ void CCapturePlayer::Setup(s32 playerIndex, s32 kind) {
             mGauge->mSecondGaugeMax = GetSecondGaugeMax();
             gaugeMax = GetGaugeMax();
             gauge = mGauge;
-            gauge->func_ov002_020d4140_inline(gaugeMax);
+            gauge->SetGaugeMax(gaugeMax);
             mGauge->SetGaugeValue(GetGaugeValue(), FALSE);
             SetSecondGaugeValue(mGauge, GetSecondGaugeValue());
             if (mContext->IsSinglePlay() == 0) {
@@ -1483,7 +1483,7 @@ void CCapturePlayer::StartGaugeEmpty() {
     mStylerTip.SetData(gCaptureActorDataManage.FindData(0x18fd, 0xf, 0x45), NULL);
     stylerTip = &mStylerTip;
     stylerTip->SetAnim(1, 1);
-    mStylerTip.mMover.StartMoveByFrames_inline();
+    mStylerTip.mMover.HoldPosition();
     tipAlias = &mStylerTip;
     tipAlias->Update(1);
     mIsGaugeEmpty = TRUE;
@@ -1591,7 +1591,7 @@ s32 CCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
     } else {
         s32 partnerIndex = gSaveData.GetMultiPartnerIndex();
         struct Unkov003_020dfe24V &partner =
-            ((struct Unkov003_020dfe24V *) gSaveData.GetSaveValue_inline()->mMultiPartners)[partnerIndex];
+            ((struct Unkov003_020dfe24V *) gSaveData.GetBlock()->mMultiPartners)[partnerIndex];
         u32 firstLevel = partner.mUnk_00_4;
         u32 secondLevel = partner.mUnk_00_8;
         u32 thirdLevel = partner.mUnk_00_12;
@@ -1773,7 +1773,7 @@ s32 CCapturePlayer::CheckAssistButton() {
             StartSeqArcIfOwn(0x172);
             GetPartyMenu(this)->Open();
             gauge = mGauge;
-            gauge->func_ov002_020d4140_inline2();
+            gauge->HideIfNoValueEffect();
             mAssistState = CAPTURE_ASSIST_CHOOSING;
         } else {
             mGauge->PressButton(PLAYER_GAUGE_BUTTON_RIGHT);
@@ -1869,7 +1869,7 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
     struct CapturePartyAssistManage *assistManage;
     PartyAssistMenu *menu;
 
-    pokemonManage = data_ov003_0211e22c_inline();
+    pokemonManage = GetPokemonManageTwin();
     if (UpdatePartyAssist_inline(this)) {
         for (i = 0; i < mPartyCount; i++) {
             rechargeRatio = 0x1000;
@@ -2314,7 +2314,7 @@ s32 CCapturePlayer::HitPokemonInCircle() {
 
     iterator.Init(pokemonManage);
     while ((pokemon = CCapturePokemonManage::Next(&iterator)) != NULL) {
-        if (pokemon->HitPokemonInSharedCircle_inline() && pokemon->mIsHittable != FALSE) {
+        if (pokemon->HasPoints() && pokemon->mIsHittable != FALSE) {
             struct CaptureHitCircle pos = pokemon->mHitCircle;
             struct Vec2 circlePos = pos;
 
@@ -2406,7 +2406,7 @@ s32 CCapturePlayer::HitPokemonInSharedCircle() {
 
     iterator.Init(pokemonManage);
     while ((pokemon = CCapturePokemonManage::Next(&iterator)) != NULL) {
-        if (pokemon->HitPokemonInSharedCircle_inline() && pokemon->mIsHittable != FALSE) {
+        if (pokemon->HasPoints() && pokemon->mIsHittable != FALSE) {
             struct CaptureHitCircle pos = pokemon->mHitCircle;
             struct Vec2 circlePos = pos;
 

@@ -148,8 +148,8 @@ WaterInfoText::WaterInfoText() {}
 
 WaterInfoText::~WaterInfoText() {}
 
-static inline u16 *LoadWaterInfoText_inline(CNSCRFile *a0) {
-    return a0->GetRawData();
+static inline u16 *GetScreenRawData(CNSCRFile *file) {
+    return file->GetRawData();
 }
 
 void LoadWaterInfoText(s32 *messageId) {
@@ -174,7 +174,7 @@ void LoadWaterInfoText(s32 *messageId) {
     bgFiles.LoadFile(&bgFiles.mScreenFile, 0x2510, NULL);
     bgFiles.LoadFile(&bgFiles.mPaletteFile, 0x250f, NULL);
     DC_StoreAll();
-    u16 *screenData = LoadWaterInfoText_inline(&bgFiles.mScreenFile);
+    u16 *screenData = GetScreenRawData(&bgFiles.mScreenFile);
     i = 0;
     do {
         offset = i;

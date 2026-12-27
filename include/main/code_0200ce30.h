@@ -45,7 +45,7 @@ public:
         : mUnk_04(0), mUnk_08(NULL), mEntriesRemaining(0), mUnk_18(0), mSendStartWord(1), mCallback(NULL) {}
     ~CDLChainProcessor();
     virtual void OnDrawDone();
-    void SendCurrentList(s32 a1);
+    void SendCurrentList(s32 async);
     void AdvanceChain();
 
     /* 04 */ s32 mUnk_04;
@@ -66,11 +66,11 @@ public:
     ~CRenderer();
     void Init();
     CRenderer *Reset();
-    void AddDrawable(class CDrawable *a1);
+    void AddDrawable(class CDrawable *drawable);
     void Draw();
     void SetupMatrices();
     void NopRenderer();
-    void SetCamera(struct Camera *a1);
+    void SetCamera(struct Camera *camera);
     void DrawWrapper();
 
     /* 04 */ class CDrawable *mFirstDrawable;

@@ -39,8 +39,8 @@
 #include "unk_plain_types.h"
 #include "main/scene_ids.h"
 
-static inline s32 func_02061940_inline(s32 a) {
-    switch (a) {
+static inline s32 GetMapKindParty(s32 mapKind) {
+    switch (mapKind) {
         case 1:
             return 1;
         case 7:
@@ -52,15 +52,15 @@ static inline s32 func_02061940_inline(s32 a) {
     }
 }
 static inline void Set48(u8 v) {
-    gSaveData.GetSaveValue_inline()->mUnk_48 = v;
+    gSaveData.GetBlock()->mUnk_48 = v;
 }
 static inline void Set3e(u8 v) {
-    gSaveData.GetSaveValue_inline()->mSecondGauge = v;
+    gSaveData.GetBlock()->mSecondGauge = v;
 }
 
-static inline struct CapturePokemonEntry *func_02061940_inline2(struct CaptureData *a0, u32 a1) {
-    struct CapturePokemonEntry *v1 = a0->mPokemon;
-    return &v1[a1];
+static inline struct CapturePokemonEntry *GetCaptureEntry(struct CaptureData *captureData, u32 index) {
+    struct CapturePokemonEntry *v1 = captureData->mPokemon;
+    return &v1[index];
 }
 
 s32 CCaptureToFieldScene::Update() {
@@ -72,23 +72,23 @@ s32 CCaptureToFieldScene::Update() {
         u8 mapKind = captureData->mSetup.mMapKind;
         for (s32 position = 6; position >= 0; position--) {
             if (recordUpdate->mIsPartyRemoved[position] != 0) {
-                RemovePartyPokemonAt(saveData, position, func_02061940_inline(mapKind));
+                RemovePartyPokemonAt(saveData, position, GetMapKindParty(mapKind));
             }
         }
         Set48(outcome->mRecordUpdate.mUnk_0b);
         if (outcome->mResult == 1) {
             for (u32 pokemonIndex = 0; pokemonIndex < captureData->mPokemonCount; pokemonIndex++) {
                 PokeParam *pokemonRow =
-                    gPokeParamTable.GetEntry(func_02061940_inline2(captureData, pokemonIndex)->mPokemonId);
-                s32 objectId = func_02061940_inline2(captureData, pokemonIndex)->mObjectId;
+                    gPokeParamTable.GetEntry(GetCaptureEntry(captureData, pokemonIndex)->mPokemonId);
+                s32 objectId = GetCaptureEntry(captureData, pokemonIndex)->mObjectId;
                 if (objectId != 0) {
-                    gSaveData.GetSaveValue_inline()->mDisabledWildPokemonBits |= 1 << (u16) objectId;
+                    gSaveData.GetBlock()->mDisabledWildPokemonBits |= 1 << (u16) objectId;
                     if (mapKind != 0xff) {
                         BOOL v8 = outcome->mAddsToParty;
                         if (v8 != FALSE) {
-                            saveData->AddPartyPokemon(func_02061940_inline2(captureData, pokemonIndex)->mPokemonId,
-                                                      func_02061940_inline2(captureData, pokemonIndex)->mObjectId,
-                                                      func_02061940_inline(mapKind));
+                            saveData->AddPartyPokemon(GetCaptureEntry(captureData, pokemonIndex)->mPokemonId,
+                                                      GetCaptureEntry(captureData, pokemonIndex)->mObjectId,
+                                                      GetMapKindParty(mapKind));
                         }
                     }
                 }
@@ -106,14 +106,13 @@ s32 CCaptureToFieldScene::Update() {
             saveData->SetUndamaged(0);
             for (u32 pokemonIndex = 0; pokemonIndex < captureData->mPokemonCount; pokemonIndex++) {
                 saveData->SetBrowserState(
-                    (gPokeParamTable.GetEntry(func_02061940_inline2(captureData, pokemonIndex)->mPokemonId))
-                        ->mBrowserNumber,
+                    (gPokeParamTable.GetEntry(GetCaptureEntry(captureData, pokemonIndex)->mPokemonId))->mBrowserNumber,
                     2, FALSE);
             }
         }
         saveData->SetGaugeValue(recordUpdate->mGaugeValue);
         Set3e(recordUpdate->mSecondGaugeValue);
-        return saveData->GetPartyCount(func_02061940_inline(mapKind)) >= 8 ? SCENE_ID_RELEASE : SCENE_ID_FIELD;
+        return saveData->GetPartyCount(GetMapKindParty(mapKind)) >= 8 ? SCENE_ID_RELEASE : SCENE_ID_FIELD;
     }
     return SCENE_ID_FIELD;
 }
@@ -149,7 +148,7 @@ s32 CCaptureToFieldSceneP::Update() {
         }
         saveData->SetGaugeValue(0);
         save = &gSaveData;
-        save->GetSaveValue_inline()->mSecondGauge = 0;
+        save->GetBlock()->mSecondGauge = 0;
     }
     return SCENE_ID_FIELD;
 }

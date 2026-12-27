@@ -42,7 +42,7 @@ void CWaterContext::Init() {
     mNextSceneId = -1;
     mEnableFlags = -1;
     dataId = 0x6aa;
-    if (gSaveData.GetSaveValue_inline2() != 0) {
+    if (gSaveData.GetPlayerSex() != 0) {
         dataId += 0xb;
     }
     mPlayer.SetData(mActorDataManage.FindOrLoadData(dataId, 7, 5, 0, 0, 0, 0, 0, 0), NULL);
@@ -54,10 +54,10 @@ void CWaterContext::Init() {
     mPlayerGauge->StartLoad();
     gauge = mPlayerGauge;
     gaugeMax = mPlayer.mGaugeMax;
-    gauge->func_ov002_020d4140_inline(gaugeMax);
+    gauge->SetGaugeMax(gaugeMax);
     mPlayerGauge->SetGaugeValue(mPlayer.mGaugeValue, FALSE);
     mPlayerGauge->SetPosition(0, -0xa8000);
-    SetSecondGaugeValue(mPlayerGauge, gSaveData.GetSaveValue_inline()->mSecondGauge);
+    SetSecondGaugeValue(mPlayerGauge, gSaveData.GetBlock()->mSecondGauge);
     shownGauge = mPlayerGauge;
     shownGauge->mStateFrames = 0;
     shownGauge->SetState(PLAYER_GAUGE_STATE_SHOWN);

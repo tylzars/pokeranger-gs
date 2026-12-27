@@ -84,13 +84,13 @@
 #define DEMO_TITLE_STATE_FADE_OUT 1
 CDemoTitleState::CDemoTitleState() {}
 
-static inline s32 GetVisiblePlane_inline() {
+static inline s32 GetVisiblePlaneMask() {
     return ((reg_GX_DISPCNT) & 0x1f00) >> 8;
 }
-static inline void SetVisiblePlane_inline(s32 planes) {
+static inline void SetVisiblePlaneMask(s32 planes) {
     (reg_GX_DISPCNT) = ((reg_GX_DISPCNT) & ~0x1f00) | (planes << 8);
 }
-static inline void RunDemoScriptFunction_inline(CDemoContext *context, const char *name) {
+static inline void RunNamedDemoFunction(CDemoContext *context, const char *name) {
     context->mScriptPlayer.RunFunction((s8 *) name);
 }
 void CDemoTitleState::Enter(CDemoContext *contextParam) {
@@ -104,14 +104,14 @@ void CDemoTitleState::Enter(CDemoContext *contextParam) {
     context->mBlinkingMessage.mFlags =
         (context->mBlinkingMessage.mFlags | (DEMO_MESSAGE_SHOWN | 1)) & ~DEMO_MESSAGE_KEEP_PLANES;
     context->mFlags = context->mFlags | DEMO_FLAG_DUAL_CAPTURE;
-    SetVisiblePlane_inline((GetVisiblePlane_inline() | 3) & ~0x18);
+    SetVisiblePlaneMask((GetVisiblePlaneMask() | 3) & ~0x18);
     gScreenFaders.SetMaxBrightness(0);
     gScreenFaders.SetMaxBrightness(1);
     colorFilter = &context->mColorFilter;
     colorFilter->mDraws[1].mColor = colorFilter->mDraws[0].mColor = 0;
     colorFilter->StartFade(0, 0, 0, 0x10000);
     context->mFlags |= (DEMO_FLAG_STREAM | DEMO_FLAG_LOOP_SOUND);
-    RunDemoScriptFunction_inline(context, "init");
+    RunNamedDemoFunction(context, "init");
     context->mScriptPlayer.StartFunction((s8 *) "title_scene");
     mState = DEMO_TITLE_STATE_SCRIPT;
 }

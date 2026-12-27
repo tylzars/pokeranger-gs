@@ -50,11 +50,11 @@ public:
     SkyControls();
     ~SkyControls();
     void UpdateInput();
-    void Update(s32 a1);
+    void Update(s32 frames);
     void Draw();
     void ResetWrapper();
     void Reset();
-    void Load(s32 a1, CActorDataManage *a2);
+    void Load(s32 parts, CActorDataManage *dataManage);
 
     /* 000 */ CActor mDescentButton;
     /* 1d4 */ CActor mDescentButtonShadow;

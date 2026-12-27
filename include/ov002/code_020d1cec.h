@@ -15,7 +15,7 @@
 
 extern "C" char SDK_OVERLAY_OV000_ID[];
 
-void *operator new(unsigned long a);
+void *operator new(unsigned long size);
 extern "C" u32 RunIfRomReadsDiffer(void (*a)(), void (*b)(), s32 c);
 extern "C" u32 RunUnlessListedConsole(void (*a)(), void (*b)(), s32 c);
 extern "C" u32 RunNever(void (*a)(), void (*b)(), s32 c);

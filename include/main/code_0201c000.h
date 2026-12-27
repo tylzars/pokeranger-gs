@@ -26,29 +26,30 @@ public:
     void WindowCharInit();
     void LoadYesNoButton();
     void LoadReleaseButton();
-    void SetName(s32 a1, s32 a2);
-    void StartMessage(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5, BOOL a6, s32 a7, BOOL a8);
+    void SetName(s32 fileId, s32 messageIndex);
+    void StartMessage(u32 fileId, s32 messageIndex, s32 boxIndex, s32 position, s32 unused, BOOL showsWaitIcon,
+                      s32 soundEnabled, BOOL showsIconAtEnd);
     BOOL IsMessageActive();
     void CloseMessageWindow();
     s32 UpdateChoice();
     s32 GetChoice();
     void Update();
-    void SetMessageParam(u32 a1, s32 a2);
+    void SetMessageParam(u32 index, s32 value);
     void ForceCharInterval();
     void UnforceCharInterval();
-    void SetAutoAdvance(s32 a1);
+    void SetAutoAdvance(s32 waitFrames);
     void ClearAutoAdvance();
-    void SetAutoClose(s32 a1);
+    void SetAutoClose(s32 waitFrames);
     void ClearAutoClose();
     s32 GetBannerState();
     void ReleaseBanner();
     void ArrangeText();
-    void InitGraphics(s32 a1, s32 a2);
-    void Init(s32 a1, s32 a2, s32 a3);
+    void InitGraphics(s32 bgNumber, s32 setsPriority);
+    void Init(s32 bgNumber, s32 soundSet, s32 setsPriority);
     void Draw();
     void StartBanner(s32 a1);
     void AdvanceAnimations();
-    void QueueScreenCopy(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
+    void QueueScreenCopy(s32 srcX, s32 srcY, s32 width, u16 height, u16 destX, u16 destY);
     void ReleaseMessageWindow();
     void SetupLayout();
 

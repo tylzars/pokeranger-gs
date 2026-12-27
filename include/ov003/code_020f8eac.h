@@ -15,18 +15,18 @@ struct CaptureCommuNotice;
 class CCaptureBeforeState : public CCaptureState, private CActorManage, private CDrawable {
 public:
     CCaptureBeforeState();
-    virtual void Init(CCaptureContext *a1);
-    virtual void Proc(CCaptureContext *a1, s32 a2);
+    virtual void Init(CCaptureContext *context);
+    virtual void Proc(CCaptureContext *context, s32 frames);
     virtual s32 UpdateAfterVBlank();
     virtual void Draw();
-    virtual void Leave(class CCaptureContext *a1);
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    void PrintCaptureMessage(CCaptureContext *a1);
-    void SetupActors(CCaptureContext *a1);
-    void LoadBackground(CCaptureContext *a1);
-    CActor *SetupActors_inline(u32 a1) {
-        return GetActor(a1);
+    virtual void Leave(class CCaptureContext *context);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *unused);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    void PrintCaptureMessage(CCaptureContext *context);
+    void SetupActors(CCaptureContext *context);
+    void LoadBackground(CCaptureContext *context);
+    CActor *GetStateActor(u32 index) {
+        return GetActor(index);
     }
 
     /* 28 */ CActorDataManage mActorDataManage;

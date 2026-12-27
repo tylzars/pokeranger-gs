@@ -28,25 +28,26 @@ public:
         mButtonable.mListener = this;
     }
     void AddTouchable();
-    void AddButtonable(CFieldContext *a1);
-    void UpdateWalk(BOOL a, CFieldContext *b, Vec2 *c, s32 d, s32 e);
-    void UpdateWalkPausingAnim(BOOL a, CFieldContext *b, Vec2 *c, s32 d, s32 e);
-    void UpdateInertiaWalk(BOOL a, CFieldContext *b, Vec2 *c, s32 d, s32 e, s32 f, s32 g);
-    void UpdateRide0(BOOL a, CFieldContext *b, Vec2 *c, s32 d, s32 e);
-    void UpdateRide1(BOOL a, CFieldContext *b, Vec2 *c, s32 d, s32 e);
-    void UpdateRide2(BOOL a, CFieldContext *b, Vec2 *c, s32 d, s32 e);
+    void AddButtonable(CFieldContext *context);
+    void UpdateWalk(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 speed, s32 unused);
+    void UpdateWalkPausingAnim(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 speed, s32 unused);
+    void UpdateInertiaWalk(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 speed, s32 unused, s32 accel,
+                           s32 friction);
+    void UpdateRide0(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 speed, s32 unused);
+    void UpdateRide1(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 speed, s32 unused);
+    void UpdateRide2(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 speed, s32 unused);
     void MoveByInertia(BOOL a, CFieldContext *b, Vec2 *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
-    void UpdateJump(CFieldContext *a);
-    void UpdateCameraOffset(CFieldContext *a1, struct Vec2 *a2, s32 a3);
-    void UpdateRideAction(class CFieldContext *a1);
-    virtual s32 IsTouchHit(s32 a1, s32 a2);
-    virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 OnTouchHeld(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3);
-    virtual u16 GetWantedKeys(u16 a1);
-    virtual u16 OnKeyHeld(CFieldContext *a1, u16 a2);
-    virtual u16 OnKeyPressed(CFieldContext *a1, u16 a2);
-    virtual s32 UpdateMovement(CFieldContext *a1);
+    void UpdateJump(CFieldContext *context);
+    void UpdateCameraOffset(CFieldContext *context, struct Vec2 *move, s32 cameraSpeed);
+    void UpdateRideAction(class CFieldContext *context);
+    virtual s32 IsTouchHit(s32 touchX, s32 touchY);
+    virtual s32 OnTouchPressed(CFieldContext *context, s32 touchX, s32 touchY);
+    virtual s32 OnTouchHeld(CFieldContext *context, s32 touchX, s32 touchY);
+    virtual s32 OnTouchReleased(CFieldContext *context, s32 touchX, s32 touchY);
+    virtual u16 GetWantedKeys(u16 keys);
+    virtual u16 OnKeyHeld(CFieldContext *context, u16 heldKeys);
+    virtual u16 OnKeyPressed(CFieldContext *context, u16 pressedKeys);
+    virtual s32 UpdateMovement(CFieldContext *context);
     void ResetMovement();
 
     /* 08 */ CFieldPlayer *mPlayer;

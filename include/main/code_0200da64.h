@@ -56,11 +56,11 @@ struct GameSystemFlags {
 class CGameSystem {
 public:
     CGameSystem();
-    void InitSystem(struct GameSystemParams *a1);
+    void InitSystem(struct GameSystemParams *params);
     void SetSceneCreatorAndFirstScene(CScene *(*a1)(s32), s32 a2);
     void SetSceneHeapCallback(s32 (*a1)(s32, void **, void **));
     void Update();
-    void InitRandomAndHeaps(s32 a1, s32 a2, s32 a3);
+    void InitRandomAndHeaps(s32 firstHeapSize, s32 secondHeapSize, s32 checkValue);
     s32 GetSceneId();
     virtual ~CGameSystem();
 
@@ -105,10 +105,10 @@ public:
     CSceneManage();
     virtual ~CSceneManage();
 
-    CScene *ChangeScene(s32 a1);
+    CScene *ChangeScene(s32 sceneId);
     void ReleaseScene();
     BOOL LoadScene();
-    void UpdateAfterVBlank(s32 a1);
+    void UpdateAfterVBlank(s32 unused);
     s32 Update();
     void Draw();
     void UpdateAfterDraw();

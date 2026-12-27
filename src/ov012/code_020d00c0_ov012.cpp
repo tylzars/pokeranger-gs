@@ -58,7 +58,7 @@ CSubMap002Scene::~CSubMap002Scene() {}
 void CSubMap002Scene::InitGraphics() {
     s32 isAsync;
 
-    isAsync = func_020aa2d4_inline()->mIsAsync;
+    isAsync = GetLoadManage()->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "SubMap002Scene.cpp", 0x49, __FUNCTION__);
     gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 0, 0);
@@ -72,7 +72,7 @@ void CSubMap002Scene::InitGraphics() {
     struct BgControlParams bgParams;
 
     bgControl.SetBg(0);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0;
@@ -80,7 +80,7 @@ void CSubMap002Scene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(1);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 1;
@@ -88,7 +88,7 @@ void CSubMap002Scene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(2);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 2;
@@ -96,7 +96,7 @@ void CSubMap002Scene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(3);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 3;
@@ -136,7 +136,7 @@ void CSubMap002Scene::LoadResource() {
     mAreaSevenValue = gSaveData.GetSaveValue(3);
     mAreaEightValue = gSaveData.GetSaveValue(4);
     for (s32 i = 0; i < 35; i++) {
-        mAreaFlags[i] = gSaveData.GetSaveValue_inline()->mAreaFlags[i];
+        mAreaFlags[i] = gSaveData.GetBlock()->mAreaFlags[i];
     }
     s32 animIds[7] = {2, 6, 4, 6, 4, 6, 6};
     for (s32 j = 0; j < 7; j++) {
@@ -155,7 +155,7 @@ void CSubMap002Scene::LoadResource() {
     mMenuManager.InitLabelTextBox(0, 12, 0, 0x1000115, -1, -1);
     mMenuManager.InitLabelTextBox(0, 13, 1, 0x1000115, -1, -1);
     s32 areaButtons[7] = {4, 5, 6, 8, 7, 9, 10};
-    u16 mapId = gSaveData.GetSaveValue_inline()->mMapId;
+    u16 mapId = gSaveData.GetBlock()->mMapId;
     s32 areaNumber = gFieldMapDataManage.GetRow(mapId)->mAreaNumber;
     s32 regionNumber = gFieldMapDataManage.GetRow(mapId)->mRegionNumber;
     if (areaNumber >= 21 && areaNumber <= 27) {
@@ -164,7 +164,7 @@ void CSubMap002Scene::LoadResource() {
         s32 y = mMenuManager.GetComponentY(0, mapButton);
         mMenuManager.SetComponentPosition(0, 14, x, y);
         mMenuManager.SetButtonVisible(0, 14, TRUE);
-        if (gSaveData.GetSaveValue_inline2() == 1) {
+        if (gSaveData.GetPlayerSex() == 1) {
             mMenuManager.SetButtonAnimation(0, 14, 1);
         }
         mMenuManager.PrintLabelText(0, 12, messages->GetMessage(0x100010a, regionNumber), 52, 6, 7, 1, FALSE);

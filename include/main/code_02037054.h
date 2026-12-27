@@ -132,21 +132,21 @@ struct MassEmitterParticle {
 
 class CEnvEffMassEmitter : public CEnvEffMassPrimBase {
 public:
-    void SetupParticles(struct MassEmitterSetup *a1);
-    void SetupPartMaterialAndQuad(s32 a1, struct EnvEffectParamRecord *a2);
+    void SetupParticles(struct MassEmitterSetup *setup);
+    void SetupPartMaterialAndQuad(s32 part, struct EnvEffectParamRecord *record);
     CEnvEffMassEmitter();
     virtual ~CEnvEffMassEmitter();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
     virtual void SubmitDraw(IDrawableListener *a1);
     virtual void Reset();
-    virtual void Setup(void *a1);
-    virtual void Update(u32 a1);
+    virtual void Setup(void *data);
+    virtual void Update(u32 frameCount);
     virtual void Release();
-    virtual void SetPosition(struct Vec2 *a1, s32 a2);
+    virtual void SetPosition(struct Vec2 *position, s32 a2);
     virtual void Start();
     virtual void Stop();
-    virtual void FadeIn(s32 a1);
-    virtual void FadeOut(s32 a1);
+    virtual void FadeIn(s32 frameCount);
+    virtual void FadeOut(s32 frameCount);
     virtual void InitParticles(s32 a1);
     virtual void func_v28();
     virtual void Advance();

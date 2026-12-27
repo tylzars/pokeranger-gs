@@ -243,7 +243,7 @@ static inline void StoreSkyStartParams(u16 scriptIndex, s32 startX, s32 startY, 
         startX = params->mStartX;
         startY = params->mStartY;
     }
-    params->func_ov024_020d077c_inline(scriptIndex, params->mPlayerKind, startX, startY, runsStartFunction);
+    params->SetSkyStart(scriptIndex, params->mPlayerKind, startX, startY, runsStartFunction);
 }
 
 s32 RequestSkySceneSyscall(RequestSkySceneSyscallArgs *args) {

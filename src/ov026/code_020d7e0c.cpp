@@ -112,7 +112,7 @@ void CMultiPlayLevelUpScene::OnPromptEvent(s32 event) {
             }
             gSaveData.SetMultiPartner(self->mPartnerIndex);
             s32 thirdValue = self->mPartnerInfo.GetCurrentThirdValue();
-            gSaveData.GetSaveValue_inline()->mUnk_18c6 = thirdValue;
+            gSaveData.GetBlock()->mUnk_18c6 = thirdValue;
             gRestoresPartnerList = FALSE;
             self->RequestScene(SCENE_ID_FIELD);
             break;
@@ -488,8 +488,7 @@ BOOL CMultiPlayLevelUpScene::OnButtonPressed(s32 buttonId) {
 }
 
 void CMultiPlayLevelUpScene::LoadSavedPointsAndLevels() {
-    mPointsRemaining =
-        gSaveData.GetSaveValue_inline()->mMultiPlayPoints ^ gSaveData.GetSaveValue_inline()->mMultiPlayPointsKey;
+    mPointsRemaining = gSaveData.GetBlock()->mMultiPlayPoints ^ gSaveData.GetBlock()->mMultiPlayPointsKey;
     mFirstLevel = gSaveData.GetMultiPartnerFirstLevel(mPartnerIndex);
     mSecondLevel = gSaveData.GetMultiPartnerSecondLevel(mPartnerIndex);
     mThirdLevel = gSaveData.GetMultiPartnerThirdLevel(mPartnerIndex);
@@ -509,8 +508,7 @@ void CMultiPlayLevelUpScene::RefreshValues() {
     MenuManager *secondMenu;
     MenuManager *thirdMenu;
 
-    savedPoints =
-        gSaveData.GetSaveValue_inline()->mMultiPlayPoints ^ gSaveData.GetSaveValue_inline()->mMultiPlayPointsKey;
+    savedPoints = gSaveData.GetBlock()->mMultiPlayPoints ^ gSaveData.GetBlock()->mMultiPlayPointsKey;
     mPointsCounter->SetValue(savedPoints, 1);
     spentPoints = savedPoints - mPointsRemaining;
     mSpentPointsCounter->SetValue(spentPoints, 1);
@@ -907,8 +905,7 @@ s32 CMultiPlayLevelUpScene::GetTouchedBottomButton() {
 }
 
 BOOL CMultiPlayLevelUpScene::HasSpentPoints() {
-    return mPointsRemaining !=
-           (gSaveData.GetSaveValue_inline()->mMultiPlayPoints ^ gSaveData.GetSaveValue_inline()->mMultiPlayPointsKey);
+    return mPointsRemaining != (gSaveData.GetBlock()->mMultiPlayPoints ^ gSaveData.GetBlock()->mMultiPlayPointsKey);
 }
 
 void CMultiPlayLevelUpScene::RefreshBottomButtons() {

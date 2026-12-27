@@ -262,38 +262,38 @@ s32 CActorEffect::UpdateFade() {
     return alpha;
 }
 
-static inline s32 func_0205103c_inline5(u16 a) {
-    return FX_SinIdx(a);
+static inline s32 GetSinValue(u16 angle) {
+    return FX_SinIdx(angle);
 }
 
-static inline void func_0205103c_inline(CActorEffect *a, u16 b) {
-    a->mDrawImp.mAngle = b;
-    a->mDrawImp.mSin = FX_SinIdx(a->mDrawImp.mAngle);
-    a->mDrawImp.mCos = FX_CosIdx(a->mDrawImp.mAngle);
+static inline void SetEffectRotation(CActorEffect *effect, u16 angle) {
+    effect->mDrawImp.mAngle = angle;
+    effect->mDrawImp.mSin = FX_SinIdx(effect->mDrawImp.mAngle);
+    effect->mDrawImp.mCos = FX_CosIdx(effect->mDrawImp.mAngle);
 }
 
-static inline BOOL func_0205103c_inline2(CActorEffect *a) {
-    return (a->mHeightMotion.mFlags & 0x80000000) != 0;
+static inline BOOL IsHeightMotionActive(CActorEffect *effect) {
+    return (effect->mHeightMotion.mFlags & 0x80000000) != 0;
 }
 
-static inline void func_0205103c_inline3(CActorEffect *a, u16 b, s32 c) {
-    s32 d = FX_CosIdx(b);
-    a->mRayEnd.mX = a->mRayStart.mX + FX_Mul(d, c);
-    d = FX_SinIdx(b);
-    a->mRayEnd.mY = a->mRayStart.mY + FX_Mul(d, c);
+static inline void SetRayEnd(CActorEffect *effect, u16 angle, s32 length) {
+    s32 d = FX_CosIdx(angle);
+    effect->mRayEnd.mX = effect->mRayStart.mX + FX_Mul(d, length);
+    d = FX_SinIdx(angle);
+    effect->mRayEnd.mY = effect->mRayStart.mY + FX_Mul(d, length);
 }
 
-static inline void func_0205103c_inline4(CActorEffect *a, CActorEffect *b, u16 c, s32 d) {
-    s32 e = FX_CosIdx(c);
-    s32 f = func_0205103c_inline5(c);
-    a->SetPositionXY(b->mWaveCenter.mX + FX_Mul(e, d), b->mWaveCenter.mY + FX_Mul(f, d));
+static inline void PlaceAroundWaveCenter(CActorEffect *effect, CActorEffect *center, u16 angle, s32 radius) {
+    s32 e = FX_CosIdx(angle);
+    s32 f = GetSinValue(angle);
+    effect->SetPositionXY(center->mWaveCenter.mX + FX_Mul(e, radius), center->mWaveCenter.mY + FX_Mul(f, radius));
 }
 
 void CActorEffect::UpdateMotion(s32 elapsedFrames) {
     CActorEffect *self = this;
 
     if (self->mIsRotatedToMotion == FALSE && self->mAnglePerCall != 0) {
-        func_0205103c_inline(self, self->mAnglePerCall + self->mDrawImp.mAngle);
+        SetEffectRotation(self, self->mAnglePerCall + self->mDrawImp.mAngle);
     }
     if (self->mUseSpeedChange == TRUE) {
         if (self->mMotionSpeed == self->mSpeedLimit) {
@@ -324,7 +324,7 @@ void CActorEffect::UpdateMotion(s32 elapsedFrames) {
             curve->mAngle += curve->mAnglePerCall;
             self->mMover.StartAngleMove(curve->mAngle, self->mMotionSpeed);
             if (self->mIsRotatedToMotion != FALSE) {
-                func_0205103c_inline(self, curve->mAngle - 0x4000);
+                SetEffectRotation(self, curve->mAngle - 0x4000);
             }
             break;
         }
@@ -348,8 +348,8 @@ void CActorEffect::UpdateMotion(s32 elapsedFrames) {
             trig = FX_SinIdx(wave->mAngle);
             self->mWaveCenter.mY += FX_Mul(trig, self->mMotionSpeed);
             self->mMotionAngle += wave->mWaveAnglePerCall;
-            trig = func_0205103c_inline5(self->mMotionAngle);
-            func_0205103c_inline4(this, self, wave->mAngle + 0x4000, FX_Mul(trig, wave->mAmplitude));
+            trig = GetSinValue(self->mMotionAngle);
+            PlaceAroundWaveCenter(this, self, wave->mAngle + 0x4000, FX_Mul(trig, wave->mAmplitude));
             break;
         }
     }
@@ -359,7 +359,7 @@ void CActorEffect::UpdateMotion(s32 elapsedFrames) {
                 break;
             case EFFECT_MOTION_JUMP: {
                 struct EffectJumpAngleView *jump = &self->mMotionParams.mJumpAngle;
-                if (!func_0205103c_inline2(self)) {
+                if (!IsHeightMotionActive(self)) {
                     self->mMover.StartAngleMove(jump->mAngle, 0);
                 }
                 break;
@@ -373,19 +373,19 @@ void CActorEffect::UpdateMotion(s32 elapsedFrames) {
                 if (self->mDrawImp.mScaleX < ray->mScaleLimit) {
                     self->mMotionAngle += ray->mAnglePerCall;
                     SetFacingAngle(self->mMotionAngle);
-                    func_0205103c_inline(self, self->mMotionAngle);
+                    SetEffectRotation(self, self->mMotionAngle);
                     s32 scaleX = ray->mScalePerCall + self->mDrawImp.mScaleX;
                     if (scaleX >= ray->mScaleLimit) {
                         scaleX = ray->mScaleLimit;
                     }
                     self->mDrawImp.mScaleX = scaleX;
                     self->mDrawImp.mScaleY = 0x1000;
-                    func_0205103c_inline3(self, self->mMotionAngle, scaleX << 7);
+                    SetRayEnd(self, self->mMotionAngle, scaleX << 7);
                 } else if (ray->mAnglePerCall != 0) {
                     self->mMotionAngle += ray->mAnglePerCall;
                     SetFacingAngle(self->mMotionAngle);
-                    func_0205103c_inline(self, self->mMotionAngle);
-                    func_0205103c_inline3(self, self->mMotionAngle, ray->mScaleLimit << 7);
+                    SetEffectRotation(self, self->mMotionAngle);
+                    SetRayEnd(self, self->mMotionAngle, ray->mScaleLimit << 7);
                 }
                 break;
             }
@@ -397,7 +397,7 @@ void CActorEffect::UpdateMotion(s32 elapsedFrames) {
                 struct EffectRayParams *endRay = &self->mMotionParams.mRay;
                 self->mMover.StartAngleMove(endRay->mAngle, endRay->mSpeed);
                 self->mRayStart = *GetPosition();
-                func_0205103c_inline3(self, self->mFacingAngle, self->mDrawImp.mScaleX << 7);
+                SetRayEnd(self, self->mFacingAngle, self->mDrawImp.mScaleX << 7);
                 break;
             }
         }
@@ -498,10 +498,10 @@ void CActorEffect::SetScaleAnimParams(void *params) {
 void SetEffectFacingAngle(CActorEffect *effect, s32 angle) {
     effect->SetFacingAngle(angle);
     if (effect->mIsRotatedToMotion != FALSE && effect->mAnimPlayer.mDirectionKind == 0) {
-        effect->func_02053858_inline2(angle - 0x4000);
+        effect->SetDrawRotation(angle - 0x4000);
         return;
     }
-    effect->func_02053858_inline2(0);
+    effect->SetDrawRotation(0);
 }
 
 s32 CActorEffect::StartEffect(s32 startDuration, s32 mainDuration, s32 endDuration) {
@@ -547,7 +547,7 @@ s32 CActorEffect::StopEffect(s32 endDuration) {
     state = endDuration != 0 ? EFFECT_STATE_END : EFFECT_STATE_DONE;
     mEffectState = state;
     if (mMotionKind == 3) {
-        mMover.StartMoveByFrames_inline();
+        mMover.HoldPosition();
     }
     if (mMotionKind == EFFECT_MOTION_RAY) {
         mFadeScale = 0x1000;
@@ -642,13 +642,13 @@ void CActorEffect::ApplyStateData() {
     }
 }
 
-static inline void StartMotion_inline(CActorEffect *a0, const u16 &a1) {
-    if (a0->mIsRotatedToMotion != FALSE) {
-        a0->mDrawImp.mAngle = a1 - 0x4000;
-        a0->mDrawImp.mSin = FX_SinIdx(a0->mDrawImp.mAngle);
-        a0->mDrawImp.mCos = FX_CosIdx(a0->mDrawImp.mAngle);
+static inline void FaceMotionAngle(CActorEffect *effect, const u16 &angle) {
+    if (effect->mIsRotatedToMotion != FALSE) {
+        effect->mDrawImp.mAngle = angle - 0x4000;
+        effect->mDrawImp.mSin = FX_SinIdx(effect->mDrawImp.mAngle);
+        effect->mDrawImp.mCos = FX_CosIdx(effect->mDrawImp.mAngle);
     } else {
-        a0->SetFacingAngle(a1);
+        effect->SetFacingAngle(angle);
     }
 }
 
@@ -662,7 +662,7 @@ void CActorEffect::StartMotion() {
         case EFFECT_MOTION_ANGLE: {
             EffectAngleParams *angleParams = &mMotionParams.mAngle;
             mMover.StartAngleMove(angleParams->mAngle, angleParams->mSpeed);
-            StartMotion_inline(this, angleParams->mAngle);
+            FaceMotionAngle(this, angleParams->mAngle);
             mMotionSpeed = angleParams->mSpeed;
             break;
         }
@@ -673,14 +673,14 @@ void CActorEffect::StartMotion() {
             goal.mX = goalX;
             goal.mY = goalY;
             StartMoveBySpeed(&goal, goalParams->mSpeed);
-            StartMotion_inline(this, goalParams->mAngle);
+            FaceMotionAngle(this, goalParams->mAngle);
             mMotionSpeed = goalParams->mSpeed;
             break;
         }
         case EFFECT_MOTION_CURVE: {
             EffectCurveParams *curveParams = &mMotionParams.mCurve;
             mMover.StartAngleMove(curveParams->mAngle, curveParams->mSpeed);
-            StartMotion_inline(this, curveParams->mAngle);
+            FaceMotionAngle(this, curveParams->mAngle);
             mMotionSpeed = curveParams->mSpeed;
             break;
         }
@@ -688,7 +688,7 @@ void CActorEffect::StartMotion() {
             EffectJumpParams *jumpParams = &mMotionParams.mJump;
             mMover.StartAngleMove(jumpParams->mAngle, jumpParams->mSpeed);
             mHeightMotion.StartJump(jumpParams->mHeight, jumpParams->mFrameCount, 0);
-            StartMotion_inline(this, jumpParams->mAngle);
+            FaceMotionAngle(this, jumpParams->mAngle);
             mMotionSpeed = jumpParams->mSpeed;
             break;
         }
@@ -715,7 +715,7 @@ void CActorEffect::StartMotion() {
             mDrawImp.mScaleX = 0;
             mDrawImp.mScaleY = 0x1000;
             SetFacingAngle(mMotionAngle);
-            mDrawImp.ClearAfterimages_inline(mMotionAngle);
+            mDrawImp.SetRotationTwin(mMotionAngle);
             mRayStart = *GetPosition();
             mRayEnd = *GetPosition();
             break;

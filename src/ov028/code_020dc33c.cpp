@@ -96,7 +96,7 @@ s32 PrintDemoMenuLines(DemoMenu *menu, CBGText *text, const DemoMenuLine *lines,
     for (s32 lineIndex = 0; lineIndex < lineCount; lineIndex++) {
         messageId = lines[lineIndex].mMessageId;
         if (messageId == -1) {
-            saveValue = GetSaveValue_inline7();
+            saveValue = GetSaveBlock();
             string = saveValue->mPlayerName;
             if (saveValue->mChapter == 2) {
                 switch (gSaveData.GetLanguage()) {

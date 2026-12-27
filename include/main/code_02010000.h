@@ -34,15 +34,15 @@ class CCaptureActorDataManage;
 class HeightMotion {
 public:
     HeightMotion() : mFlags(0), mBaseHeight(0), mOffset(0) {}
-    void StartJump(s32 a1, s32 a2, s32 a3);
-    void StartFall(s32 a1, s32 a2);
-    void StartAccelerated(s32 a1, s32 a2, s32 a3, s32 a4);
-    void StartLinear(s32 a1, s32 a2, s32 a3);
-    void StartEase(s32 a1, s32 a2, s32 a3);
-    void Advance(s32 a1);
+    void StartJump(s32 height, s32 frameCount, s32 endHeight);
+    void StartFall(s32 height, s32 frameCount);
+    void StartAccelerated(s32 startHeight, s32 endHeight, s32 speed, s32 acceleration);
+    void StartLinear(s32 startHeight, s32 endHeight, s32 frameCount);
+    void StartEase(s32 startHeight, s32 endHeight, s32 frameCount);
+    void Advance(s32 elapsed);
     void ReverseJump();
 
-    BOOL func_ov002_020e71a8_inline() {
+    BOOL IsActive() {
         return (mFlags & 0x80000000) != 0;
     }
 
@@ -78,27 +78,28 @@ public:
             ClearAfterimages();
         }
         virtual ~CDrawImp() {}
-        virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+        virtual s32 SetupDraw(s32 depth, struct Vec2 *unused);
         virtual void SubmitDraw(IDrawableListener *a1);
-        void func_ov003_0210a200_inline(u16 a1) {
-            mAngle = a1;
+        void SetRotation(u16 angle) {
+            mAngle = angle;
             mSin = FX_SinCosTable_[(mAngle >> 4) * 2];
             mCos = FX_SinCosTable_[(mAngle >> 4) * 2 + 1];
         }
-        void SetupTexture(u32 a1, class CTextureVramBlock *a2);
+        void SetupTexture(u32 a1, class CTextureVramBlock *vramBlock);
         void ReleaseTexture();
-        s32 TransferCellChars(void *a1, CTextureBase *a2);
-        void StartAfterimages(s32 a1, s32 a2, s32 a3, s32 a4);
-        void StopAfterimages(s32 a1);
+        s32 TransferCellChars(void *cell, CTextureBase *texture);
+        void StartAfterimages(s32 interval, s32 count, s32 color, s32 isFlat);
+        void StopAfterimages(s32 interval);
         void ClearAfterimages();
-        void SetOutline(s32 a1);
+        void SetOutline(s32 color);
         void ClearOutline();
-        void SetSolidColor(s32 a1);
+        void SetSolidColor(s32 color);
         void ClearSolidColor();
-        void UpdateDrawParams(s32 a1, s32 a2, s32 a3, class CActorDLCell *a4, class CActorDLCell *a5, s32 a6);
+        void UpdateDrawParams(s32 a1, s32 a2, s32 sortKey, class CActorDLCell *cell, class CActorDLCell *plainCell,
+                              s32 frames);
 
-        inline void ClearAfterimages_inline(s32 a1) {
-            mAngle = a1;
+        inline void SetRotationTwin(s32 angle) {
+            mAngle = angle;
             mSin = FX_SinCosTable_[(mAngle >> 4) * 2];
             mCos = FX_SinCosTable_[(mAngle >> 4) * 2 + 1];
         }
@@ -137,54 +138,54 @@ public:
           mTransferredCellIndex(-1), mData(0), mFacingMode(0), mFacingAngle(0), mUsesFixedSortKey(0), mSortOffsetY(0),
           mFixedSortKey(0), mAlpha(0x1f), mElapsedFrames(1), mDrawImp(this) {}
     virtual ~CActor();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
     virtual void Reset();
-    virtual void SetAnim(s32 a1, s32 a2);
+    virtual void SetAnim(s32 animId, s32 restart);
     virtual void Enable();
     virtual void Disable();
-    virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 a3);
+    virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 height);
     virtual void SetPositionXY(s32 a1, s32 a2);
-    virtual void SetPosition(Vec2 *a1);
+    virtual void SetPosition(Vec2 *position);
     virtual Vec2 *GetPosition();
-    virtual void StartMoveBySpeed(Vec2 *a1, s32 a2);
+    virtual void StartMoveBySpeed(Vec2 *goal, s32 speed);
     virtual s32 IsMoving();
     virtual s32 IsMoveDone();
-    virtual void SetSolidColor(s32 a1);
+    virtual void SetSolidColor(s32 color);
     virtual void ClearSolidColor();
-    virtual void SetColor(s32 a1);
+    virtual void SetColor(s32 color);
     virtual s32 GetColor();
-    virtual void SaveState(struct ActorSaveState *a1);
-    virtual void RestoreState(struct ActorSaveState *a1);
+    virtual void SaveState(struct ActorSaveState *state);
+    virtual void RestoreState(struct ActorSaveState *state);
     virtual s32 GetSortKey();
-    void SetData(struct ActorData *a1, class CTextureVramBlock *a2);
+    void SetData(struct ActorData *data, class CTextureVramBlock *vramBlock);
     void RestartAnim();
-    void SetFacingAngle(s32 a1);
-    void func_02053858_inline2(u16 a1) {
-        mDrawImp.mAngle = a1;
+    void SetFacingAngle(s32 angle);
+    void SetDrawRotation(u16 angle) {
+        mDrawImp.mAngle = angle;
         mDrawImp.mSin = FX_SinCosTable_[(mDrawImp.mAngle >> 4) * 2];
         mDrawImp.mCos = FX_SinCosTable_[(mDrawImp.mAngle >> 4) * 2 + 1];
     }
-    void func_02053858_inline5(s32 a1, s32 a2) {
-        mMover.mCenterX = a1;
-        mMover.mCenterY = a2;
+    void SetMoveCenter(s32 x, s32 y) {
+        mMover.mCenterX = x;
+        mMover.mCenterY = y;
     }
-    void func_02053858_inline4(s32 a1, s32 a2) {
-        mDrawImp.mScaleX = a1;
-        mDrawImp.mScaleY = a2;
+    void SetDrawScale(s32 scaleX, s32 scaleY) {
+        mDrawImp.mScaleX = scaleX;
+        mDrawImp.mScaleY = scaleY;
     }
-    BOOL HasAnim(u32 a1);
-    void SetFacingMode(s32 a1, CActor *a2);
+    BOOL HasAnim(u32 animId);
+    void SetFacingMode(s32 mode, CActor *target);
 
-    BOOL LoadMemberActors_inline() {
+    BOOL IsAnimPlaying() {
         return mAnimPlayer.mCommandPos != 0;
     }
 
-    void func_ov002_020f63c8_inline(s32 a1, s32 a2) {
-        mDrawImp.mScaleX = a1;
-        mDrawImp.mScaleY = a2;
+    void SetDrawScaleTwin(s32 scaleX, s32 scaleY) {
+        mDrawImp.mScaleX = scaleX;
+        mDrawImp.mScaleY = scaleY;
     }
-    void SetFacingToPoint(Vec2 *a1);
+    void SetFacingToPoint(Vec2 *point);
     void SetupDemoSky();
     s32 FindClearingCommuPlayer();
 
@@ -343,25 +344,25 @@ class CActorEffect : public CActor {
 public:
     void ResetParams();
     void ResetParamsTwin();
-    void UpdateEffect(s32 a1);
+    void UpdateEffect(s32 elapsedFrames);
     s32 UpdateFade();
     void FinishStartState();
-    void UpdateScaleAnim(s32 a1);
+    void UpdateScaleAnim(s32 elapsedFrames);
     void StartMotion();
-    void SetMotionParams(void *a1);
-    void SetSpeedChangeParams(void *a1);
-    void SetScaleAnimParams(void *a1);
+    void SetMotionParams(void *params);
+    void SetSpeedChangeParams(void *params);
+    void SetScaleAnimParams(void *params);
     CActorEffect();
     virtual ~CActorEffect();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 elapsedFrames);
     virtual void Draw();
-    virtual s32 StartEffect(s32 a1, s32 a2, s32 a3);
-    virtual s32 StopEffect(s32 a1);
+    virtual s32 StartEffect(s32 startDuration, s32 mainDuration, s32 endDuration);
+    virtual s32 StopEffect(s32 endDuration);
     virtual void RefreshHitCircle();
-    virtual void UpdateMotion(s32 a1);
+    virtual void UpdateMotion(s32 elapsedFrames);
     virtual void SetupStateAnim();
     virtual void ApplyStateData();
-    BOOL SetStateData(s32 a1, struct ActorData *a2);
+    BOOL SetStateData(s32 stateIndex, struct ActorData *data);
     void StartScaleAnim();
 
     /* 1d4 */ s32 mStartDuration;
@@ -405,18 +406,18 @@ public:
     CActorManage() : mCapacity(0), mActors(0), mActorCount(0), mUnownedMask(0) {}
     virtual ~CActorManage();
     virtual void Setup();
-    virtual void InitActors(s32 a1);
+    virtual void InitActors(s32 capacity);
     virtual void ReleaseActors();
-    virtual void RemoveActor(CActor *a1);
-    virtual void UpdateActors(s32 a1);
+    virtual void RemoveActor(CActor *actor);
+    virtual void UpdateActors(s32 elapsed);
     virtual void Draw();
     virtual CActor *CreateActor();
-    CActor *GetActor(u32 a1);
-    CActor *FindActor(s32 a1);
-    CActor *AddActor(CActor *a1, BOOL a2);
+    CActor *GetActor(u32 slot);
+    CActor *FindActor(s32 actorId);
+    CActor *AddActor(CActor *actor, BOOL isOwned);
 // Same result as GetActor, reached by a loop.
-    CActor *GetActorTwin(s32 a1);
-    s32 FindObjectIdByPokemonId(s32 a1, s32 a2);
+    CActor *GetActorTwin(s32 slot);
+    s32 FindObjectIdByPokemonId(s32 pokemonId, s32 skipCount);
     void RemoveAllActors();
 
     /* 04 */ u32 mCapacity;

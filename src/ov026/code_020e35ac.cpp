@@ -160,7 +160,7 @@ void CMultiPlayTradeScene::SetMainBgControls() {
     struct BgControlParams params;
 
     bgControl.SetBg(0);
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 2;
     params.mScreenBase = 0;
@@ -168,7 +168,7 @@ void CMultiPlayTradeScene::SetMainBgControls() {
     params.mColorMode = 0;
     bgControl.SetControl(&params);
     bgControl.SetBg(1);
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 2;
     params.mScreenBase = 1;
@@ -176,7 +176,7 @@ void CMultiPlayTradeScene::SetMainBgControls() {
     params.mColorMode = 0;
     bgControl.SetControl(&params);
     bgControl.SetBg(2);
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mColorMode = 0;
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 3;
@@ -185,7 +185,7 @@ void CMultiPlayTradeScene::SetMainBgControls() {
     params.mColorMode = 0;
     bgControl.SetControl(&params);
     bgControl.SetBg(3);
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 2;
     params.mScreenBase = 4;
@@ -199,7 +199,7 @@ void CMultiPlayTradeScene::SetSubBgControls() {
     struct BgControlParams params;
 
     bgControl.SetBg(4);
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 2;
     params.mScreenBase = 0;
@@ -207,7 +207,7 @@ void CMultiPlayTradeScene::SetSubBgControls() {
     params.mColorMode = 0;
     bgControl.SetControl(&params);
     bgControl.SetBg(5);
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 2;
     params.mScreenBase = 1;
@@ -215,7 +215,7 @@ void CMultiPlayTradeScene::SetSubBgControls() {
     params.mColorMode = 0;
     bgControl.SetControl(&params);
     bgControl.SetBg(6);
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mColorMode = 0;
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 3;
@@ -224,7 +224,7 @@ void CMultiPlayTradeScene::SetSubBgControls() {
     params.mColorMode = 0;
     bgControl.SetControl(&params);
     bgControl.SetBg(7);
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 2;
     params.mScreenBase = 4;
@@ -807,8 +807,8 @@ void CMultiPlayTradeScene::ToggleCatch(s32 catchIndex) {
     RefreshButtonsAndGuide();
 }
 
-static inline s32 func_ov026_020e54a8_inl(RectS32 *r, s32 x, s32 y) {
-    if (x >= r->mX && x < r->mX + r->mWidth && y >= r->mY && y < r->mY + r->mHeight) {
+static inline s32 RectContainsXYTwin(RectS32 *rect, s32 x, s32 y) {
+    if (x >= rect->mX && x < rect->mX + rect->mWidth && y >= rect->mY && y < rect->mY + rect->mHeight) {
         return 1;
     }
     return 0;
@@ -820,7 +820,7 @@ s32 CMultiPlayTradeScene::GetTouchedCatch() {
         s32 x = panel->mX;
         s32 y = panel->mY;
         for (i = 0; i < mOwnCatches.GetCount(); i++) {
-            if (func_ov026_020e54a8_inl(&mTouchRects[i], x, y)) {
+            if (RectContainsXYTwin(&mTouchRects[i], x, y)) {
                 return i;
             }
         }

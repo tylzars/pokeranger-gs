@@ -44,13 +44,13 @@ struct Unkov004_02281cccB {
 struct BackupSlotBuffer {
     BackupSlotBuffer();
     ~BackupSlotBuffer();
-    s32 UpdateErase(s32 a1);
-    s32 UpdateLoad(s32 a1);
-    s32 UpdateSave(s32 a1);
+    s32 UpdateErase(s32 slot);
+    s32 UpdateLoad(s32 slot);
+    s32 UpdateSave(s32 slot);
     void Release();
     void Init();
-    s32 UpdateHeaderCheck(s32 a1);
-    s32 LoadEncrypted(void **a1);
+    s32 UpdateHeaderCheck(s32 slot);
+    s32 LoadEncrypted(void **data);
     void ResetState();
     /* 0000 */ u32 mBodySize;
     /* 0004 */ struct BackupSlotBody mBody;

@@ -11,12 +11,12 @@ class CFieldPokemonState {
 public:
     CFieldPokemonState() : mStateFlags(0) {}
     virtual void Init();
-    virtual void Update(s32 a1, class CFieldPokemon *a2) = 0;
+    virtual void Update(s32 frameStep, class CFieldPokemon *pokemon) = 0;
     virtual void Release();
-    virtual void OnTouchPress(class CFieldContext *a1, class CFieldPokemon *a2);
-    virtual void OnTouchRelease(class CFieldContext *a1, class CFieldPokemon *a2);
-    virtual void OnTouchLeave(class CFieldContext *a1, class CFieldPokemon *a2);
-    virtual void OnCollision(class CFieldActor *a1, s32 a2);
+    virtual void OnTouchPress(class CFieldContext *context, class CFieldPokemon *pokemon);
+    virtual void OnTouchRelease(class CFieldContext *context, class CFieldPokemon *pokemon);
+    virtual void OnTouchLeave(class CFieldContext *context, class CFieldPokemon *pokemon);
+    virtual void OnCollision(class CFieldActor *actor, s32 a2);
     virtual void func_v7(s32 a1, class CFieldPokemon *a2);
     virtual void Reset();
 
@@ -46,21 +46,21 @@ public:
         mIsAbsorbing = FALSE;
         mFollowFlags = 0;
     }
-    void FollowLeader(class CFieldPokemon *a1, s32 a2);
-    void FollowPokemonAhead(class CFieldPokemon *a1, s32 a2);
-    void SetFollowAnim(class CFieldPokemon *a1, s32 a2);
-    void UpdateFacing(class CFieldPokemon *a1, struct Vec2 *a2, struct Vec2 *a3);
-    void LoadParty_inline2(s32 a, s32 b) {
-        mFollowOffsetX = a;
-        mFollowOffsetY = b;
+    void FollowLeader(class CFieldPokemon *pokemon, s32 frameStep);
+    void FollowPokemonAhead(class CFieldPokemon *pokemon, s32 frameStep);
+    void SetFollowAnim(class CFieldPokemon *pokemon, s32 animKind);
+    void UpdateFacing(class CFieldPokemon *pokemon, struct Vec2 *start, struct Vec2 *destination);
+    void SetFollowOffset(s32 x, s32 y) {
+        mFollowOffsetX = x;
+        mFollowOffsetY = y;
     }
-    void ArrangeAround_inline(s32 a, s32 b) {
-        mFollowTrail.mLeaderOffset.mX = a;
-        mFollowTrail.mLeaderOffset.mY = b;
+    void SetLeaderOffset(s32 x, s32 y) {
+        mFollowTrail.mLeaderOffset.mX = x;
+        mFollowTrail.mLeaderOffset.mY = y;
     }
     virtual void Init();
-    virtual void Update(s32 a1, class CFieldPokemon *a2);
-    virtual void OnTouchPress(class CFieldContext *a1, class CFieldPokemon *a2);
+    virtual void Update(s32 frameStep, class CFieldPokemon *pokemon);
+    virtual void OnTouchPress(class CFieldContext *context, class CFieldPokemon *pokemon);
 
     /* 014 */ CFieldFollowTrail mFollowTrail;
     /* 12c */ BOOL mIsAbsorbing;
@@ -78,16 +78,16 @@ public:
     CFieldPartnerPokemonState()
         : mSpotDistanceX(0xc000), mSpotDistanceY(0xc000), mCollisionRadius(0x7000),
           mAnimState(PARTNER_ANIM_STATE_IDLE) {}
-    void ArrangeAround(struct Vec2 *a1);
+    void ArrangeAround(struct Vec2 *position);
     void ResetAnimState();
-    void LoadParty_inline(s32 a, s32 b) {
-        mSpotDistanceX = a;
-        mSpotDistanceY = b;
+    void SetSpotDistance(s32 x, s32 y) {
+        mSpotDistanceX = x;
+        mSpotDistanceY = y;
     }
-    virtual void Update(s32 a1, class CFieldPokemon *a2);
-    virtual void OnTouchPress(class CFieldContext *a1, class CFieldPokemon *a2);
-    virtual void OnTouchRelease(class CFieldContext *a1, class CFieldPokemon *a2);
-    virtual void OnTouchLeave(class CFieldContext *a1, class CFieldPokemon *a2);
+    virtual void Update(s32 frameStep, class CFieldPokemon *pokemon);
+    virtual void OnTouchPress(class CFieldContext *context, class CFieldPokemon *pokemon);
+    virtual void OnTouchRelease(class CFieldContext *context, class CFieldPokemon *pokemon);
+    virtual void OnTouchLeave(class CFieldContext *context, class CFieldPokemon *pokemon);
 
     /* 134 */ s32 mAnimFrames;
     /* 138 */ s32 mSpotDistanceX;

@@ -77,7 +77,7 @@ struct InetConnect;
 #define RANGER_NET_RESULT_KIND_NONE 5
 class MissionDownload {
 public:
-    MissionDownload(CRangerNetScene *a);
+    MissionDownload(CRangerNetScene *scene);
     ~MissionDownload();
     s32 Update();
     void Init();
@@ -85,8 +85,8 @@ public:
     void RequestCancel();
     void SetInputTimedOut();
     s32 CountMissions();
-    void SelectMission(s32 a);
-    void ListMissionsOnPage(s32 *a, s32 b);
+    void SelectMission(s32 missionIndex);
+    void ListMissionsOnPage(s32 *missions, s32 page);
     s32 UpdateDownload();
     void ClearAttrs();
     void Pause();

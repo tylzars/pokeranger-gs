@@ -84,7 +84,7 @@ s32 SpawnCapturePokemonSyscall(s32 *args) {
     CCapturePokemon *pokemon;
     CCaptureUpperNormalScreen *upperScreen;
 
-    pokemonManage = data_ov003_0211e22c_inline();
+    pokemonManage = GetPokemonManageTwin();
     gCaptureData.AddPokemon((u16) *args, 0, 0, 0);
     CapturePokemonEntry *entries = gCaptureData.mPokemon;
     state = new CCapturePokemonNormalState;

@@ -14,7 +14,7 @@ struct Unk01ff8050B;
 
 class CFieldContextP : public CFieldContext {
 public:
-    virtual void *GetState(s32 a1);
+    virtual void *GetState(s32 stateId);
 };
 
 class CFieldEventActorManage : public CActorManage {
@@ -58,11 +58,11 @@ inline CFieldContext::~CFieldContext() {
 class CFieldNormalStateBase : public CFieldState {
 public:
     CFieldNormalStateBase();
-    virtual void Enter(CFieldContext *a1);
-    virtual void Proc(CFieldContext *a1, s32 a2);
+    virtual void Enter(CFieldContext *context);
+    virtual void Proc(CFieldContext *context, s32 a2);
     virtual void DrawState();
-    virtual void Leave(CFieldContext *a1);
-    virtual void UpdateBeforeProc(CFieldContext *a1, s32 a2);
+    virtual void Leave(CFieldContext *context);
+    virtual void UpdateBeforeProc(CFieldContext *context, s32 a2);
 
     /* 4 */ class CFieldPlayerControl *mPlayerControl;
 };
@@ -70,10 +70,10 @@ public:
 class CFieldNormalState : public CFieldNormalStateBase {
 public:
     CFieldNormalState();
-    virtual void Enter(CFieldContext *a1);
-    virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void UpdateAfterField(CFieldContext *a1, s32 a2);
-    virtual void Leave(CFieldContext *a1);
+    virtual void Enter(CFieldContext *context);
+    virtual void Proc(CFieldContext *context, s32 a2);
+    virtual void UpdateAfterField(CFieldContext *context, s32 a2);
+    virtual void Leave(CFieldContext *context);
 
     /* 8 */ CFieldPlayerControl mOwnPlayerControl;
 };

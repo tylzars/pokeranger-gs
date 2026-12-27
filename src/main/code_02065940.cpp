@@ -238,26 +238,26 @@ s32 ScriptRunner::ExecInstructions(s32 count) {
             }
             case SCRIPT_OP_CALL_LONG: {
                 s32 callOffset = *mCode++;
-                ExecInstructions_inline(mCode);
-                ExecInstructions_inline(mFramePointer);
-                ExecInstructions_inline(mBlock);
+                PushCallStack(mCode);
+                PushCallStack(mFramePointer);
+                PushCallStack(mBlock);
                 mFramePointer = mStackTop;
                 mCode += callOffset;
                 break;
             }
             case SCRIPT_OP_CALL:
-                ExecInstructions_inline(mCode);
-                ExecInstructions_inline(mFramePointer);
-                ExecInstructions_inline(mBlock);
+                PushCallStack(mCode);
+                PushCallStack(mFramePointer);
+                PushCallStack(mBlock);
                 mFramePointer = mStackTop;
                 mCode += instruction.mFields.mOperand;
                 break;
             case SCRIPT_OP_CALL_IMPORT: {
                 struct ScriptImport *import = ResolveImport(instruction.mFields.mOperand);
                 if (import != NULL) {
-                    ExecInstructions_inline(mCode);
-                    ExecInstructions_inline(mFramePointer);
-                    ExecInstructions_inline(mBlock);
+                    PushCallStack(mCode);
+                    PushCallStack(mFramePointer);
+                    PushCallStack(mBlock);
                     mCode = import->mFunction->mCode;
                     mBlock = import->mBlock;
                     mFramePointer = mStackTop;
@@ -307,7 +307,7 @@ s32 ScriptRunner::ExecInstructions(s32 count) {
                 *--mStackTop = instruction.mFields.mOperand;
                 break;
             case SCRIPT_OP_PUSH_WORD:
-                ExecInstructions_inline2(*mCode++);
+                PushStack(*mCode++);
                 break;
             case SCRIPT_OP_PUSH_CODE_ADDRESS:
                 *--mStackTop = (s32) (mCode + (instruction.mWord >> 8));
@@ -522,9 +522,9 @@ s32 ScriptRunner::ExecInstructions(s32 count) {
 }
 
 void ScriptRunner::PushCall(struct ScriptBlock *block, s32 code) {
-    ExecInstructions_inline(mCode);
-    ExecInstructions_inline(mFramePointer);
-    ExecInstructions_inline(mBlock);
+    PushCallStack(mCode);
+    PushCallStack(mFramePointer);
+    PushCallStack(mBlock);
     mWaitTimer = 0;
     mFramePointer = mStackTop;
     mBlock = block;

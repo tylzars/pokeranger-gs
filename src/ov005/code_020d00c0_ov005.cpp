@@ -172,7 +172,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 break;
             }
             v4->Setup(gCommuData.mQuestId,
-                      data_020c20bc_inline((s32) gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mAreaVariantCount),
+                      RandGlobal16((s32) gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mAreaVariantCount),
                       gCommuData.mCustomAreas);
             gCommuAreaPacket.mQuestId = gCommuData.mQuestId;
             gCommuAreaPacket.mStartX = 0;

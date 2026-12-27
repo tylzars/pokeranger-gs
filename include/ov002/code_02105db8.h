@@ -28,11 +28,11 @@ struct FieldUpperUnusedGraphics {
 class CFieldUpperNormal : public CUpperScreenBaseReload {
 public:
     CFieldUpperNormal();
-    void SetMapPosition(s32 a1, s32 a2, s32 a3);
+    void SetMapPosition(s32 a1, s32 a2, s32 scale);
     void LoadIconFiles();
-    void SetupPartyRow(s32 a1, s32 a2, BOOL a3);
+    void SetupPartyRow(s32 row, s32 moveLevel, BOOL hasMarker);
     void QueueScreenCopies();
-    void QueueAreaScreenCopy(s32 a1);
+    void QueueAreaScreenCopy(s32 nameIndex);
     void UpdateQuestMarkers();
     virtual ~CFieldUpperNormal();
     virtual void OnLoaded();
@@ -51,14 +51,14 @@ public:
     virtual void SetupWindows();
     virtual void PlacePlayerIcon();
     virtual void ScrollMap(s32 a1, s32 a2);
-    virtual void LoadMapScreenFile(s32 a1);
+    virtual void LoadMapScreenFile(s32 fileId);
     virtual s32 TryLocateMapScreen();
     BOOL TryFinishIconLoads();
     void LoadPartyIconFiles();
     void ShowAreaNamesAndMarker();
     void PlaceAreaMarker();
     s32 GetMapScale();
-    void SetPlayerIconVisible(BOOL b);
+    void SetPlayerIconVisible(BOOL isVisible);
 
     /* 0008 */ MenuManager mMenuManager;
     /* 2390 */ struct BgFiles mUnusedBgFiles;
@@ -92,9 +92,9 @@ public:
     virtual void DrawScreen();
     virtual void NopScreen();
     virtual void UpdateAfterVBlank();
-    void QueueScreenCopy(s32 a1, s32 a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
+    void QueueScreenCopy(s32 screen, s32 bgNumber, u16 srcX, u16 srcY, u16 width, u16 height, u16 destX, u16 destY);
     void ReadMultiPlayData();
-    s32 GetSecondFramesTwin(struct MultiPartnerParam *a1, s32 a2);
+    s32 GetSecondFramesTwin(struct MultiPartnerParam *partnerParam, s32 level);
 
     /* 0008 */ MenuManager mMenuManager;
     /* 2390 */ struct ScreenCopy mScreenCopy;

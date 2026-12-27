@@ -17,13 +17,13 @@ class CCaptureCommandManage : public CCaptureCommandManageData {
 public:
     CCaptureCommandManage();
     virtual ~CCaptureCommandManage();
-    virtual void StoreCommand(void *a1, s32 a2);
-    virtual void DispatchCommand(void *a1, s32 a2);
-    virtual void StoreLineHit(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5, u8 a6);
-    virtual void StoreSkillHit(s32 a1, s32 a2, s32 a3, u16 a4);
+    virtual void StoreCommand(void *message, s32 a2);
+    virtual void DispatchCommand(void *message, s32 flag);
+    virtual void StoreLineHit(s32 pokemonIndex, s32 hitFlags, s32 power, s32 a4, u8 combo, u8 lineValue);
+    virtual void StoreSkillHit(s32 pokemonIndex, s32 power, s32 status, u16 duration);
 
     void Clear();
-    void Init(CCaptureContext *a1);
+    void Init(CCaptureContext *context);
     void StorePokemonRecords();
     void ProcessFrame();
     void HandleLinePairs();
@@ -31,13 +31,13 @@ public:
     void ApplyPokemonRecords();
     void CopyData();
     BOOL IsHostCapturing();
-    void AdvanceHitSerial(s32 a1);
-    void ClearPokemonRecord(s32 a1);
-    void ClearPlayerRecord(s32 a1);
-    BOOL IsPlayerCommandTaken(s32 a1);
-    void StartDelayedHit(s32 a1, s32 a2);
-    void ApplyDelayedHit(s32 a1);
-    void StoreSupportHit(s32 a1, s32 a2, s32 a3, u16 a4, u8 a5, u16 a6);
+    void AdvanceHitSerial(s32 pokemonIndex);
+    void ClearPokemonRecord(s32 pokemonIndex);
+    void ClearPlayerRecord(s32 playerIndex);
+    BOOL IsPlayerCommandTaken(s32 playerIndex);
+    void StartDelayedHit(s32 pokemonIndex, s32 ratio);
+    void ApplyDelayedHit(s32 pokemonIndex);
+    void StoreSupportHit(s32 target, s32 skillId, s32 hitMask, u16 power, u8 status, u16 duration);
 
     /* 0dc */ CCaptureContext *mContext;
     /* 0e0 */ s32 mPendingDamage[8];
@@ -55,25 +55,25 @@ public:
         return mGaugeValue;
     }
 
-    virtual void SetGaugeValue(s32 a1);
+    virtual void SetGaugeValue(s32 value);
 
     virtual s32 GetGaugeMax() {
         return mGaugeMax;
     }
 
-    virtual void SetGaugeMax(s32 a1);
+    virtual void SetGaugeMax(s32 value);
 
     virtual s32 GetSecondGaugeValue() {
         return mSecondGaugeValue;
     }
 
-    virtual void StoreSecondGaugeValue(s32 a1);
+    virtual void StoreSecondGaugeValue(s32 value);
 
     virtual s32 GetSecondGaugeMax() {
         return mSecondGaugeMax;
     }
 
-    virtual void SetSecondGaugeMax(s32 a1);
+    virtual void SetSecondGaugeMax(s32 value);
 
     /* 4 */ s32 mLevelPoints;
     /* 8 */ u8 mLevel;
@@ -93,7 +93,7 @@ struct CaptureCommand {
 };
 
 struct CaptureLoadBuffer {
-    void Alloc(s32 a1);
+    void Alloc(s32 size);
     void Release();
     /* 00 */ void *mData;
     /* 04 */ s32 mSize;
@@ -101,7 +101,7 @@ struct CaptureLoadBuffer {
 };
 
 struct CaptureSkillVram {
-    void Alloc(s32 a1);
+    void Alloc(s32 layout);
     void Release();
     /* 00 */ class CTextureVramBlock *mBlocks[3];
     /* 0c */ s32 mSizes[3];
@@ -110,7 +110,7 @@ struct CaptureSkillVram {
 struct CaptureBuffers {
     CaptureBuffers();
     ~CaptureBuffers();
-    void Init(s32 a1);
+    void Init(s32 hasExtra);
     void Release();
     void AllocPokemonData();
     void AllocAssistData();

@@ -29,7 +29,7 @@ struct BgControlParams {
     /* 14 */ s32 mExtPlttSlot;
     /* 18 */ s32 mAreaOver;
 
-    void SetControl_inline() {
+    void SetDefaults() {
         mKind = 0;
         mSizeCode = 2;
         mScreenBase = 0;
@@ -43,7 +43,7 @@ struct BgControlParams {
 class CNCGRFile : public CBinaryFile {
 public:
     CNCGRFile();
-    BOOL UnpackObjCharsFile(NNSG2dCharacterData **a1);
+    BOOL UnpackObjCharsFile(NNSG2dCharacterData **outData);
     virtual ~CNCGRFile();
     virtual s32 OnLoad();
     u8 *GetRawData();
@@ -57,7 +57,7 @@ void RelocatePaletteData(NNSG2dPaletteData *plttData);
 class CNCLRFile : public CBinaryFile {
 public:
     CNCLRFile();
-    BOOL UnpackPaletteData(NNSG2dPaletteData **a1);
+    BOOL UnpackPaletteData(NNSG2dPaletteData **outData);
     virtual ~CNCLRFile();
     virtual s32 OnLoad();
     u8 *GetRawData();
@@ -80,13 +80,13 @@ public:
 struct BgFiles {
     BgFiles();
     ~BgFiles();
-    void LoadFile(void *a1, s32 a2, u8 *a3);
+    void LoadFile(void *file, s32 fileId, u8 *buffer);
     void UnloadCharFile();
     void UnloadScreenFile();
     void UnloadPaletteFile();
-    void UploadChars(s32 a1, s32 a2, s32 a3);
-    void UploadScreenMap(s32 a1, s32 a2, s32 a3);
-    void UploadPalette(s32 a1, s32 a2, s32 a3);
+    void UploadChars(s32 srcOffset, s32 destOffset, s32 size);
+    void UploadScreenMap(s32 srcOffset, s32 destOffset, s32 size);
+    void UploadPalette(s32 srcOffset, s32 destOffset, s32 size);
     void Unload();
 
     /* 00 */ s32 mBg;

@@ -29,8 +29,8 @@ struct PokeParam;
 struct TargetObjectParam;
 
 struct ActorCellBank {
-    CActorDLCell *func_ov003_0210a200_inline(s32 a1) {
-        return mPlainCells != 0 ? mPlainCells[a1] : 0;
+    CActorDLCell *GetPlainCell(s32 index) {
+        return mPlainCells != 0 ? mPlainCells[index] : 0;
     }
 
     /* 00 */ s32 mCharsIndex;
@@ -60,9 +60,9 @@ public:
         mCharSize = 0;
     }
     virtual ~CCellData() {}
-    virtual void Draw(class IDrawableListener *a1, s32 a2) = 0;
-    virtual void SetTextureAddress(class CTextureVramBlock *a1) = 0;
-    CCellData *SetCharTransfers(u16 *a1);
+    virtual void Draw(class IDrawableListener *listener, s32 ownAttr) = 0;
+    virtual void SetTextureAddress(class CTextureVramBlock *texture) = 0;
+    CCellData *SetCharTransfers(u16 *transfers);
 
     /* 04 */ u32 mOamCount;
     /* 08 */ u16 *mCharTransfers;
@@ -91,11 +91,11 @@ public:
         return b;
     }
 
-    CActorDLCell(void *a1, s32 a2, u16 a3);
+    CActorDLCell(void *list, s32 listSize, u16 oamCount);
     virtual ~CActorDLCell();
-    virtual void Draw(class IDrawableListener *a1, s32 a2);
-    virtual void SetTextureAddress(class CTextureVramBlock *a1);
-    BOOL func_ov003_0210a200_inline() {
+    virtual void Draw(class IDrawableListener *listener, s32 ownAttr);
+    virtual void SetTextureAddress(class CTextureVramBlock *texture);
+    BOOL HasCharTransfers() {
         return mCharTransfers != 0;
     }
 

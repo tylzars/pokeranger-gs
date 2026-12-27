@@ -227,8 +227,8 @@ void RangerNetButton::Init(CRangerNetScene *scene, MenuManager *menuManager, Mes
     mDelayTimer = 0;
 }
 
-static inline RangerNetCommand &Update_inline(Deque *v1) {
-    return ((RangerNetCommand *) v1->mBlocks.func_ov027_020dec64_inline(v1->mStart / 0x33u))[v1->mStart % 0x33u];
+static inline RangerNetCommand &GetFrontCommand(Deque *deque) {
+    return ((RangerNetCommand *) deque->mBlocks.GetElement(deque->mStart / 0x33u))[deque->mStart % 0x33u];
 }
 
 void RangerNetButton::Update() {
@@ -243,7 +243,7 @@ void RangerNetButton::Update() {
         if (mIsWaiting != FALSE) {
             return;
         }
-        RangerNetCommand item = Update_inline(&mCommands);
+        RangerNetCommand item = GetFrontCommand(&mCommands);
         mCommands.PopFrontCommands(1, Unkov027_020e3a00E());
         mCommand = item.mType;
         mDelayTimer = item.mDelay;

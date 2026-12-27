@@ -252,12 +252,12 @@ s32 CBinaryFile::OnLoad() {
     return 1;
 }
 
-static inline struct AcfArchive *func_02002618_inline0(CBinaryFileLoadManage *a0, s32 a1) {
-    return &a0->mArchives[a1];
+static inline struct AcfArchive *GetArchiveSlot(CBinaryFileLoadManage *manage, s32 index) {
+    return &manage->mArchives[index];
 }
 
-static inline struct LoadRequest *func_02002618_inline1(CBinaryFileLoadManage *a0, s32 a1) {
-    return &a0->mQueue[a1];
+static inline struct LoadRequest *GetLoadRequest(CBinaryFileLoadManage *manage, s32 index) {
+    return &manage->mQueue[index];
 }
 
 s32 CBinaryFileLoadManage::Load(void *object, s32 packedId, void *buffer, s32 flags) {
@@ -276,7 +276,7 @@ s32 CBinaryFileLoadManage::Load(void *object, s32 packedId, void *buffer, s32 fl
     struct AcfEntry entry;
 
     slot = fileId >> 0x18;
-    archive = func_02002618_inline0(this, slot);
+    archive = GetArchiveSlot(this, slot);
     data = buffer;
     isExternal = data != NULL;
     index = fileId & -0xff000001;
@@ -293,7 +293,7 @@ s32 CBinaryFileLoadManage::Load(void *object, s32 packedId, void *buffer, s32 fl
         if (mQueueReadIndex == ((writeIndex + 1) & 0xff)) {
             return 0;
         }
-        request = func_02002618_inline1(this, writeIndex);
+        request = GetLoadRequest(this, writeIndex);
         file->Unload();
         table = (u8 *) archive->mTable;
         if (table != NULL) {

@@ -98,7 +98,7 @@ void Deque::PushBackCommand(const RangerNetCommand &command, Unkov027_020e40a4E 
     mSize = mSize + 1;
 }
 
-static inline u32 ReserveBackCommands_inline() {
+static inline u32 GetMaxCommandDequeSize() {
     s32 v1 = gCommandDequeMaxSizeGuard;
 
     if ((v1 & 1) == 0) {
@@ -108,7 +108,7 @@ static inline u32 ReserveBackCommands_inline() {
     return gCommandDequeMaxSize;
 }
 
-inline s32 *ReserveBackCommands_inline2() {
+inline s32 *NewCommandBlock() {
     s32 *v1 = (s32 *) operator new(0x3fc);
 
     if (!v1) {
@@ -118,9 +118,9 @@ inline s32 *ReserveBackCommands_inline2() {
     return v1;
 }
 
-static inline void ReserveBackCommands_inline6(CircularDeque *a, const CircularDeque *b) {
-    a->InsertTwin(a->func_ov027_020dec64_inline3(), ReserveBack_inline4(b->func_ov027_020dec64_inline3()),
-                  ReserveBack_inline4(b->func_ov027_020dec64_inline4().Advance_inline5(-1)), DequeTag());
+static inline void PrependAllButLastTwin(CircularDeque *deque, const CircularDeque *source) {
+    deque->InsertTwin(deque->Begin(), MakeMoveIteratorWrapper(source->Begin()),
+                      MakeMoveIteratorWrapper(source->End().GetAdvancedTwin(-1)), DequeTag());
 }
 
 // non-matching: frame, regs, order
@@ -129,40 +129,40 @@ void Deque::ReserveBackCommands(u32 a1) {
 
     for (; v1 != 0 && (u32) mStart >= 0x33; --v1, mStart -= 0x33) {
         s32 *v2 = mBlocks.mBuffer[mBlocks.mHead];
-        mBlocks.func_ov027_020dec64_inline13(DequeTag());
-        mBlocks.func_ov027_020dec64_inline12() = v2;
+        mBlocks.DropFront(DequeTag());
+        mBlocks.GetLastElement() = v2;
         mBlocks.PushBack(NULL);
     }
     if (v1 == 0) {
         return;
     }
-    if (v1 * 0x33 > ReserveBackCommands_inline() ||
-        (mBlocks.mCount == 0 ? 0 : (mBlocks.mCount - 1) * 0x33) > ReserveBackCommands_inline() - v1 * 0x33) {
+    if (v1 * 0x33 > GetMaxCommandDequeSize() ||
+        (mBlocks.mCount == 0 ? 0 : (mBlocks.mCount - 1) * 0x33) > GetMaxCommandDequeSize() - v1 * 0x33) {
         AbortWithMessage("deque:: length error");
     }
-    u32 v3 = mBlocks.func_ov027_020dec64_inline5();
+    u32 v3 = mBlocks.GetCapacity();
     if (v1 + mBlocks.mCount <= v3) {
         for (; v1 != 0; --v1) {
-            s32 *v4 = ReserveBackCommands_inline2();
-            mBlocks.func_ov027_020dec64_inline12() = v4;
+            s32 *v4 = NewCommandBlock();
+            mBlocks.GetLastElement() = v4;
             mBlocks.PushBack(NULL);
         }
         return;
     }
     Deque v5;
     CircularDeque &v7 = v5.mBlocks;
-    v7.Reserve(MeasureGrownCapacity_inline(mBlocks.func_ov027_020dec64_inline5() * 2, v1 + mBlocks.mCount + 1));
+    v7.Reserve(MaxValue(mBlocks.GetCapacity() * 2, v1 + mBlocks.mCount + 1));
     v7.PushBack(NULL);
     for (; v1 != 0; --v1) {
-        s32 *v4 = ReserveBackCommands_inline2();
-        v7.func_ov027_020dec64_inline12() = v4;
+        s32 *v4 = NewCommandBlock();
+        v7.GetLastElement() = v4;
         v7.PushBack(NULL);
     }
     if (mBlocks.mCount != 0) {
-        ReserveBackCommands_inline6(&v7, &mBlocks);
+        PrependAllButLastTwin(&v7, &mBlocks);
     }
-    mBlocks.func_ov027_020dec64_inline14(v7);
-    ReserveBack_inline5(&v7);
+    mBlocks.Swap(v7);
+    DropAllElements(&v7);
     v5.ReleaseOtherTwin();
 }
 
@@ -200,11 +200,11 @@ void Deque::PopFrontCommands(s32 count, struct Unkov027_020e3a00E tag) {
 }
 
 struct Deque *Deque::ReleaseTwin() {
-    PopFront_inline2(DequeTag());
+    ClearSize(DequeTag());
     if (mBlocks.mCount != 0) {
-        CircularDequeIterator end = mBlocks.func_ov027_020dec64_inline4();
-        CircularDequeIterator block = mBlocks.func_ov027_020dec64_inline3();
-        for (; block.mPtr != end.mPtr; block.Advance_inline()) {
+        CircularDequeIterator end = mBlocks.End();
+        CircularDequeIterator block = mBlocks.Begin();
+        for (; block.mPtr != end.mPtr; block.Increment()) {
             if (*block.mPtr != NULL) {
                 operator delete(*block.mPtr);
             }

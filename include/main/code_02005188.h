@@ -56,9 +56,9 @@ class CBackup : public CBackupBase {
 public:
     CBackup();
     virtual ~CBackup();
-    virtual s32 Write(s32 a1, u8 *a2, s32 a3, s32 a4);
-    virtual s32 Read(s32 a1, u8 *a2, s32 a3, s32 a4);
-    virtual s32 AdvanceRequest(s32 a1);
+    virtual s32 Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback);
+    virtual s32 Read(s32 backupOffset, u8 *buffer, s32 size, s32 callback);
+    virtual s32 AdvanceRequest(s32 wait);
 
     /* 10 */ BackupCallback mCallback;
     /* 14 */ BOOL mRequestPending;
@@ -69,9 +69,9 @@ public:
     CBackupSync();
     virtual ~CBackupSync();
     virtual s32 Open();
-    virtual s32 Write(s32 a1, u8 *a2, s32 a3, s32 a4);
-    virtual s32 Read(s32 a1, u8 *a2, s32 a3, s32 a4);
-    virtual s32 AdvanceRequest(s32 a1); // advances the pending request
+    virtual s32 Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback);
+    virtual s32 Read(s32 backupOffset, u8 *buffer, s32 size, s32 callback);
+    virtual s32 AdvanceRequest(s32 wait); // advances the pending request
 
     /* 10 */ s32 mSizeRemaining;
     /* 14 */ s32 mBufferAddress;
@@ -80,28 +80,28 @@ public:
 };
 
 struct BackupManager {
-    BackupManager(s32 a1);
+    BackupManager(s32 useAsync);
     ~BackupManager();
-    s32 GetDataSize(s32 a1);
-    s32 ComputeTableOffsetWrapper(s32 a1);
-    s32 ComputeTableOffset(u32 a1);
-    s32 GetCopyOffset(s32 a1);
-    s32 GetTableSize(s32 a1);
-    void SetupTable(s32 a1);
-    BOOL StartSave(u16 a1);
-    void StartFullLoad(u16 a1);
-    BOOL StartLoad(s32 a1);
-    BOOL StartErase(u16 a1);
-    void StartHeaderCheck(u16 a1);
+    s32 GetDataSize(s32 tableIndex);
+    s32 ComputeTableOffsetWrapper(s32 tableIndex);
+    s32 ComputeTableOffset(u32 tableIndex);
+    s32 GetCopyOffset(s32 copyIndex);
+    s32 GetTableSize(s32 tableIndex);
+    void SetupTable(s32 tableIndex);
+    BOOL StartSave(u16 tableIndex);
+    void StartFullLoad(u16 tableIndex);
+    BOOL StartLoad(s32 tableIndex);
+    BOOL StartErase(u16 tableIndex);
+    void StartHeaderCheck(u16 tableIndex);
     s32 Update();
-    s32 UpdateSave(s32 a1);
+    s32 UpdateSave(s32 erase);
     s32 UpdateLoad();
     s32 UpdateErase();
-    void FillBuffer(s32 a1);
+    void FillBuffer(s32 erase);
     void CopyBufferToRegions();
     BOOL IsMagicValid();
     s32 UpdateTwoStageSave();
-    BOOL StartTwoStageSave(s32 a1);
+    BOOL StartTwoStageSave(s32 tableIndex);
     BOOL ContinueTwoStageSave();
 
     /* 00 */ CBackupBase *mCurrentBackup;

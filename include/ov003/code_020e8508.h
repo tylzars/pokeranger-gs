@@ -18,21 +18,21 @@ struct CaptureDeltaManage {
     }
     void ResetWrapper();
     struct CaptureDeltaManage *Reset();
-    void Update(s32 a1);
+    void Update(s32 frames);
     void Draw();
     void NopCaptureDeltaManage();
     void ResetWrapperTwin();
-    s32 LinkPlayers(u32 a1, s32 a2);
-    void UnlinkPlayer(s32 a1);
-    s32 FindChainEnd(s32 a1);
-    s32 GetNextPlayer(s32 a1);
+    s32 LinkPlayers(u32 player, s32 target);
+    void UnlinkPlayer(s32 player);
+    s32 FindChainEnd(s32 player);
+    s32 GetNextPlayer(s32 player);
     void CloseChain();
-    void Form(s32 a1);
-    BOOL ContainsPoint(Vec2 *a1);
-    s32 FindJoinTarget(s32 a1, Vec2 *a2);
-    BOOL CheckLinks(s32 a1);
-    void CheckPrevLink(s32 a1, Vec2 *a2);
-    Vec2 *GetLineStart(u32 a1);
+    void Form(s32 order);
+    BOOL ContainsPoint(Vec2 *point);
+    s32 FindJoinTarget(s32 player, Vec2 *penPos);
+    BOOL CheckLinks(s32 player);
+    void CheckPrevLink(s32 player, Vec2 *point);
+    Vec2 *GetLineStart(u32 player);
 
     /* 00 */ s32 mStatus;
     /* 04 */ s32 mTimer;

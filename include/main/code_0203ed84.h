@@ -36,7 +36,7 @@ struct MapActorPlacement {
 };
 
 struct FieldMapDataRow {
-    s32 func_ov002_020dfacc_inline() {
+    s32 GetParty() {
         switch (mMapKind) {
             case 1:
                 return 1;
@@ -158,7 +158,7 @@ class CMapPlacementDataLayerBase {
 public:
     virtual s32 GetLayerKind() = 0;
     virtual ~CMapPlacementDataLayerBase() {}
-    virtual BOOL LoadData(u8 *a1) = 0;
+    virtual BOOL LoadData(u8 *data) = 0;
     virtual void Release() = 0;
 
     /* 4 */ s32 mEntryCount;
@@ -174,9 +174,9 @@ public:
     virtual ~CMapPlacementDataLayerActor() {
         Release();
     }
-    virtual BOOL LoadData(u8 *a1) = 0;
+    virtual BOOL LoadData(u8 *data) = 0;
     virtual void Release();
-    BOOL LoadEntries(u8 *a1, const struct PlacementColumn *a2, s32 a3);
+    BOOL LoadEntries(u8 *data, const struct PlacementColumn *columns, s32 columnCount);
 
     /* 8 */ struct MapActorPlacement *mEntries;
 };
@@ -187,8 +187,8 @@ public:
         mColor = 0x7fff;
         mDrawSortKey = 0x7fffffff;
     }
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
+    virtual void SubmitDraw(IDrawableListener *listener);
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mStartX;

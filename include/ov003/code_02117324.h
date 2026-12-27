@@ -21,7 +21,7 @@ class CSkyRatiButton : public CActor {
 public:
     CSkyRatiButton();
     virtual ~CSkyRatiButton();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
     void ClearState();
     void NopSkyRatiButton();

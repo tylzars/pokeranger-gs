@@ -151,13 +151,13 @@ void CDemoObject::UpdateArcMove() {
     CDemoObject_SetPosition(this, x, y);
 }
 
-static inline Unk020031acB UpdateMoveBySpeed_inline(const Vec2 &goal, const Vec2 &position) {
+static inline Unk020031acB GetOffsetBetween(const Vec2 &goal, const Vec2 &position) {
     s32 x = goal.mX - position.mX;
     s32 y = goal.mY - position.mY;
     return Unk020031acB(x, y);
 }
 
-static inline s32 UpdateMoveBySpeed_inline2(Vec2 offset) {
+static inline s32 GetOffsetLength(Vec2 offset) {
     return ComputeApproxLength(offset.mX, offset.mY);
 }
 
@@ -165,8 +165,8 @@ static inline s32 UpdateMoveBySpeed_inline2(Vec2 offset) {
 void CDemoObject::UpdateMoveBySpeed() {
     Vec2 pos = *GetPosition();
     Vec2 offset;
-    offset = UpdateMoveBySpeed_inline(*&mMoveGoal, pos);
-    if (UpdateMoveBySpeed_inline2(offset) <= mSpeed) {
+    offset = GetOffsetBetween(*&mMoveGoal, pos);
+    if (GetOffsetLength(offset) <= mSpeed) {
         pos = *&mMoveGoal;
         mState = DEMO_OBJECT_STATE_IDLE;
     } else {

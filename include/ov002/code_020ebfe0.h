@@ -14,11 +14,11 @@ struct FieldButtonManage;
 struct FieldButtonManage {
     FieldButtonManage();
     ~FieldButtonManage();
-    void Init(s32 a1);
+    void Init(s32 capacity);
     void Release();
     void Reset();
-    s32 Add(class CFieldButtonable *a1, BOOL a2);
-    void Update(class CFieldContext *a1);
+    s32 Add(class CFieldButtonable *buttonable, BOOL isFront);
+    void Update(class CFieldContext *context);
 
     /* 00 */ class CFieldButtonable **mButtonables;
     /* 04 */ s32 mCapacity;

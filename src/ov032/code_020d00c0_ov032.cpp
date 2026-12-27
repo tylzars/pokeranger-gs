@@ -43,8 +43,8 @@ static inline void setPosition(Vec2 *pos, s32 x, s32 y) {
 
 void CDownloadMissionStartScene::LoadResource() {
     SaveData *saveData = &gSaveData;
-    mMissionIndex = gSaveData.GetSaveValue_inline()->mChapter - 0x2d;
-    gSaveData.GetSaveValue_inline()->mRideKind = -1;
+    mMissionIndex = gSaveData.GetBlock()->mChapter - 0x2d;
+    gSaveData.GetBlock()->mRideKind = -1;
     for (s32 i = 0; i < 4; i++) {
         saveData->ClearParty(i);
     }
@@ -52,17 +52,17 @@ void CDownloadMissionStartScene::LoadResource() {
         saveData->RemovePartyNpcAt(0);
     }
     saveData->SetGaugeValue(saveData->GetGaugeMax());
-    gSaveData.GetSaveValue_inline()->mNeedsMapReset = 1;
+    gSaveData.GetBlock()->mNeedsMapReset = 1;
     gSaveData.StartPlayTime();
     struct ChapterStartRow *info = gChapterStartTable.GetEntry(mMissionIndex + 0x2d);
     char name[32];
     OS_SPrintf(name, "c%03d_start", info->mStartNo);
     saveData->SetNextScriptFunction(name, 1);
-    gSaveData.GetSaveValue_inline()->mMapId = info->mMapId;
-    setPosition(&gSaveData.GetSaveValue_inline()->mFieldPosition, info->mX << 0xc, info->mY << 0xc);
-    gSaveData.GetSaveValue_inline()->mFacingAngle = 0;
+    gSaveData.GetBlock()->mMapId = info->mMapId;
+    setPosition(&gSaveData.GetBlock()->mFieldPosition, info->mX << 0xc, info->mY << 0xc);
+    gSaveData.GetBlock()->mFacingAngle = 0;
     saveData->SetGaugeValue(0xff);
-    gSaveData.GetSaveValue_inline()->mIsDownloadMission = 1;
+    gSaveData.GetBlock()->mIsDownloadMission = 1;
     gSaveData.SetSaveValue(6, 0);
     gSaveData.SetSaveValue(7, 0);
     gSaveData.SetSaveValue(8, 0);

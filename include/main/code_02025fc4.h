@@ -66,21 +66,21 @@ struct TexAnim {
 class CEnvEfParamPrim : public CEnvEffectBase {
 public:
     CEnvEfParamPrim();
-    void SetupFromParams(EnvEffectParams *a1);
+    void SetupFromParams(EnvEffectParams *params);
     virtual ~CEnvEfParamPrim() {}
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 baseDepth, struct Vec2 *viewPosition);
+    virtual void SubmitDraw(IDrawableListener *listener);
     virtual void Reset();
-    virtual void Setup(void *a1);
-    virtual void Update(u32 a1);
+    virtual void Setup(void *setupData);
+    virtual void Update(u32 elapsed);
     virtual void Release();
-    virtual void SetPosition(struct Vec2 *a1, s32 a2);
-    virtual void SetScale(struct Vec2 *a1, s32 a2);
+    virtual void SetPosition(struct Vec2 *position, s32 depth);
+    virtual void SetScale(struct Vec2 *scale, s32 depth);
     virtual void SetAlpha(s32 a1, s32 a2);
     virtual void SetAngle(s32 a1, s32 a2);
     virtual void Start();
     virtual void Stop();
-    virtual void SetParams(class EnvEffectParams *a1);
+    virtual void SetParams(class EnvEffectParams *params);
 
     /* 0cc */ struct EnvEffectQuad mQuad;
     /* 0e8 */ BOOL mHasEndPosition;

@@ -114,7 +114,7 @@ void CFieldPartyNpc::Update(s32 frames) {
                                                      (playerSpeed + 0x800) * frames, TRUE);
                     Unk020031acB delta = CFieldPartyNpc_func_v2_delta(nextPosition, startPosition);
                     if (delta.mX != 0 || delta.mY != 0) {
-                        mMover.CFieldPartyNpc_func_v2_inline(nextPosition.mX, nextPosition.mY);
+                        mMover.StartInstantMoveToXY(nextPosition.mX, nextPosition.mY);
                     }
                     SetAnim(2, 0);
                 } else {

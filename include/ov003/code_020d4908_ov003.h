@@ -16,8 +16,8 @@ public:
         : mAccelerationX(0), mAccelerationY(0), mVelocityX(0), mVelocityY(0), mScaleX(0x1000), mScaleY(0x1000),
           mColor(0x7fff) {}
     virtual ~CCaptureParticle() {}
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *camera);
+    virtual void SubmitDraw(IDrawableListener *listener);
     virtual void Update(s32 unused);
     virtual void Draw();
 
@@ -37,11 +37,11 @@ struct CaptureComboCounter {
     CaptureComboCounter();
     ~CaptureComboCounter();
     void Init();
-    void UpdateWrapper(s32 a1);
-    void Update(s32 a1);
+    void UpdateWrapper(s32 frames);
+    void Update(s32 frames);
     void Draw();
-    void ShowCount(s32 a1, BOOL a2);
-    void StartHide(s32 a1);
+    void ShowCount(s32 count, BOOL showsZeros);
+    void StartHide(s32 delayFrames);
     void Hide();
 
     /* 0000 */ struct NumberActors mNumbers[3];
@@ -63,9 +63,9 @@ struct BonusPointsDisplay {
     ~BonusPointsDisplay();
     void Reset();
     void Load();
-    void Update(s32 a1);
+    void Update(s32 frames);
     void Draw();
-    void Start(s32 a1);
+    void Start(s32 points);
 
     /* 000 */ CActor mBackActor;
     /* 1d4 */ CActor mSymbolActor;

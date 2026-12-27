@@ -23,16 +23,16 @@ class CSkyDirectionActor : public CActor {
 public:
     CSkyDirectionActor();
     virtual ~CSkyDirectionActor();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
-    void StartScaleChange(s32 a1, s32 a2);
+    void StartScaleChange(s32 scale, s32 frameCount);
     void UpdateScaleChange();
-    void StartAlphaChange(s32 a1, s32 a2);
+    void StartAlphaChange(s32 alpha, s32 frameCount);
     void UpdateAlphaChange();
-    BOOL func_ov003_02106bbc_inline() {
+    BOOL IsScaleChanging() {
         return mScaleFrameCount != 0;
     }
-    BOOL func_ov003_02106bbc_inline2() {
+    BOOL IsAlphaChanging() {
         return mAlphaFrameCount != 0;
     }
 
@@ -122,13 +122,13 @@ public:
             mAfterimageCount = 0;
             MI_CpuFill8(&mAfterimages, 0, 0x180);
         }
-        virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-        virtual void SubmitDraw(IDrawableListener *a1);
+        virtual s32 SetupDraw(s32 depth, struct Vec2 *unused);
+        virtual void SubmitDraw(IDrawableListener *listener);
 
         /* 00c */ CSkyPlayer *mPlayer;
-        void StartAfterimages(s32 a1, s32 a2, s32 a3);
+        void StartAfterimages(s32 interval, s32 count, s32 color);
         void StopAfterimages();
-        void UpdateAfterimages(class CActorDLCell *a1, struct Vec3 *a2);
+        void UpdateAfterimages(class CActorDLCell *cell, struct Vec3 *position);
 
         struct Element {
             /* 00 */ class CActorDLCell *mCell;
@@ -148,50 +148,50 @@ public:
     };
 
     CSkyPlayer();
-    void UpdateByMode(s32 a1);
+    void UpdateByMode(s32 frames);
     void UpdateSkyMode();
     void UpdateRequestedAnimSequence();
     void UpdateAnimSequence();
     void UpdateMapPosition();
     void UpdateHover();
     void UpdateWorldPosition();
-    void StartAnimSequence(s32 a1);
+    void StartAnimSequence(s32 sequence);
     void UpdateRotation();
     virtual ~CSkyPlayer();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
-    void StartFadeMove(Unk020031acB a1, Unk020031acB a2, s32 a3);
+    void StartFadeMove(Unk020031acB endPos, Unk020031acB startPos, s32 frameCount);
     BOOL UpdateFadeMove();
-    void StartMoveWithDepth(struct Vec3 *a1, s32 a2);
+    void StartMoveWithDepth(struct Vec3 *goal, s32 frameCount);
     void UpdateMoveWithDepth();
-    void StartArcMove(struct Vec2 *a1, s32 a2, s32 a3);
+    void StartArcMove(struct Vec2 *goal, s32 arcHeight, s32 frameCount);
     void UpdateArcMove();
-    BOOL TakeDamage(s32 a1, s32 a2, s32 a3, s32 a4);
-    void ShowIcon(s32 a1);
+    BOOL TakeDamage(s32 unused1, s32 unused2, s32 unused3, s32 damage);
+    void ShowIcon(s32 kind);
     void StartHitEffect();
     void DrawWithBlur();
     void UpdateOtherMode();
     void PlayAnimSound();
-    BOOL func_ov003_02106bbc_inline() {
+    BOOL IsFadeInUnfinished() {
         return mMoveState != SKY_PLAYER_MOVE_FADE_DONE;
     }
     void UpdateHitTimer();
     void UpdateBob();
-    BOOL UpdateTurn(s32 a1);
+    BOOL UpdateTurn(s32 maxStep);
     void HideIcon();
     BOOL UpdateFlyForward();
     void StartMoveToTarget();
     BOOL UpdateMoveToTarget();
-    void MoveOnScreen(s32 a1);
-    void SetAnimSequenceEntry(const struct SkyAnimStep *v2);
-    BOOL OfferTarget(class CSkyEnemyObject *a1, s32 a2);
-    CSkyPlayer *ClearTarget(class CSkyEnemyObject *a1);
+    void MoveOnScreen(s32 distance);
+    void SetAnimSequenceEntry(const struct SkyAnimStep *entries);
+    BOOL OfferTarget(class CSkyEnemyObject *enemy, s32 distance);
+    CSkyPlayer *ClearTarget(class CSkyEnemyObject *enemy);
     void StartControl();
     void StopMove();
-    void Turn(s32 a1, s32 a2);
-    void StartFlyForward(s32 a1, s32 a2);
-    void StartRotation(s32 a1, s32 a2);
-    void StartBob(s32 a1, s32 a2);
+    void Turn(s32 angle, s32 frameCount);
+    void StartFlyForward(s32 distance, s32 speed);
+    void StartRotation(s32 angle, s32 frameCount);
+    void StartBob(s32 height, s32 frameCount);
 
     /* 258 */ s32 mMoveState;
     /* 25c */ s32 mSpeed;
@@ -257,11 +257,11 @@ struct SkyBackground {
     void Load();
     void UnloadPaletteFileWrapper();
     void UnloadPaletteFile();
-    void Update(s32 a1);
+    void Update(s32 frames);
     void UpdateAfterVBlank();
-    s32 FindScreenSize(const struct SkyBackgroundScreenSize *a1, s32 a2, s32 a3);
+    s32 FindScreenSize(const struct SkyBackgroundScreenSize *table, s32 width, s32 height);
     void UpdateScroll();
-    void StartScroll(s32 a1, s32 a2);
+    void StartScroll(s32 a1, s32 frameCount);
 
     /* 00 */ struct SkyCamera *mCamera;
     /* 04 */ struct BgFiles mBgFiles;

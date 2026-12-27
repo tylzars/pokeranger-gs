@@ -80,7 +80,7 @@ void CFieldMenuScene::InitGraphics() {
     struct BgControlParams bgParams;
 
     bgControl.SetBg(0);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0;
@@ -88,7 +88,7 @@ void CFieldMenuScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(2);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 3;
     bgParams.mScreenBase = 1;
@@ -96,7 +96,7 @@ void CFieldMenuScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(3);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 3;
@@ -136,8 +136,8 @@ void CFieldMenuScene::LoadResource() {
     self->mChosenItem = -1;
     self->mMenuManager.Init(1, 0);
     self->mMenuManager.StartLoadMenu(0, 0x136e, 0x1900, 0x1000, 0, 3, 0);
-    self->mMenuManager.SetButtonAnimation(0, 1, gSaveData.GetSaveValue_inline2());
-    self->mMenuManager.SetButtonVisible(0, 2, gSaveData.GetSaveValue_inline()->mShowsPartner);
+    self->mMenuManager.SetButtonAnimation(0, 1, gSaveData.GetPlayerSex());
+    self->mMenuManager.SetButtonVisible(0, 2, gSaveData.GetBlock()->mShowsPartner);
     if (self->mCanOpenStylerCustom == 0) {
         self->mMenuManager.SetButtonVisible(0, 4, FALSE);
         self->mMenuManager.QueueScreenCopy(0, 0x12);
@@ -235,19 +235,19 @@ s32 CFieldMenuScene::Update() {
         s32 leftItems[9] = {-1, 0, -1, 2, -1, 4, -1, 6, -1};
         s32 rightItems[9] = {1, -1, 3, -1, 5, -1, 7, -1, -1};
         CPadKey *keys = &gKeyInput.mPad;
-        if (keys->func_ov016_020d0b0c_inline(0x40) || keys->func_ov016_020d0b0c_inline2(0x40)) {
+        if (keys->GetPressedKeys(0x40) || keys->GetRepeatedKeys(0x40)) {
             nextIndex = upItems[mCursorIndex];
             if (nextIndex == 6 && (mPrevCursorIndex == 6 || mPrevCursorIndex == 7)) {
                 nextIndex = mPrevCursorIndex;
             }
-        } else if (keys->func_ov016_020d0b0c_inline(0x80) || keys->func_ov016_020d0b0c_inline2(0x80)) {
+        } else if (keys->GetPressedKeys(0x80) || keys->GetRepeatedKeys(0x80)) {
             nextIndex = downItems[mCursorIndex];
             if (nextIndex == 8 && mCanSuspend == 0) {
                 nextIndex = -1;
             }
-        } else if (keys->func_ov016_020d0b0c_inline(0x20) || keys->func_ov016_020d0b0c_inline2(0x20)) {
+        } else if (keys->GetPressedKeys(0x20) || keys->GetRepeatedKeys(0x20)) {
             nextIndex = leftItems[mCursorIndex];
-        } else if (keys->func_ov016_020d0b0c_inline(0x10) || keys->func_ov016_020d0b0c_inline2(0x10)) {
+        } else if (keys->GetPressedKeys(0x10) || keys->GetRepeatedKeys(0x10)) {
             nextIndex = rightItems[mCursorIndex];
         }
         if (nextIndex >= 0) {
@@ -267,7 +267,7 @@ s32 CFieldMenuScene::Update() {
             s32 x = touch->mX;
             s32 y = touch->mY;
             for (i = 0; i < 9; i++) {
-                if (rects[i].func_ov016_020d0b0c_inline4(x, y)) {
+                if (rects[i].ContainsPoint(x, y)) {
                     mChosenItem = i;
                     mPrevCursorIndex = mCursorIndex;
                     mCursorIndex = i;
@@ -279,9 +279,9 @@ s32 CFieldMenuScene::Update() {
         if (!mMenuManager.GetPressedButtonId(1)) {
             mChosenItem = 9;
         }
-        if (gKeyInput.mPad.func_ov016_020d0b0c_inline(2)) {
+        if (gKeyInput.mPad.GetPressedKeys(2)) {
             mChosenItem = 9;
-        } else if (gKeyInput.mPad.func_ov016_020d0b0c_inline(1)) {
+        } else if (gKeyInput.mPad.GetPressedKeys(1)) {
             mChosenItem = mCursorIndex;
         }
 // items: 0 player status, 1 release, 2 styler custom, 3 sign memo, 4 quest, 5 browser, 6 map, 7 dictionary, 8
@@ -291,9 +291,9 @@ s32 CFieldMenuScene::Update() {
                 mMenuManager.QueueScreenCopy(0, 1);
                 mMenuManager.ClearLabel(0, 11, 0);
                 mMenuManager.PrintLabelText(0, 11, messages->GetMessage(0x010000e5, 1), 43, 2, 1, 1, FALSE);
-                mMenuManager.func_ov016_020d0b0c_inline5(0, 1, 1, 2);
-                mMenuManager.func_ov016_020d0b0c_inline5(0, 2, 1, 2);
-                mMenuManager.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
+                mMenuManager.MoveComponentByTwin(0, 1, 1, 2);
+                mMenuManager.MoveComponentByTwin(0, 2, 1, 2);
+                mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
                 sound->StartSeqArc(0xe6);
                 mNextSceneId = SCENE_ID_PLAYER_STATUS;
                 break;
@@ -301,8 +301,8 @@ s32 CFieldMenuScene::Update() {
                 mMenuManager.QueueScreenCopy(0, 3);
                 mMenuManager.ClearLabel(0, 12, 0);
                 mMenuManager.PrintLabelText(0, 12, messages->GetMessage(0x010000e5, 3), 41, 2, 1, 1, FALSE);
-                mMenuManager.func_ov016_020d0b0c_inline5(0, 3, 1, 2);
-                mMenuManager.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
+                mMenuManager.MoveComponentByTwin(0, 3, 1, 2);
+                mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
                 sound->StartSeqArc(0xe6);
                 mNextSceneId = SCENE_ID_RELEASE;
                 break;
@@ -311,8 +311,8 @@ s32 CFieldMenuScene::Update() {
                     mMenuManager.QueueScreenCopy(0, 5);
                     mMenuManager.ClearLabel(0, 13, 0);
                     mMenuManager.PrintLabelText(0, 13, messages->GetMessage(0x010000e5, 2), 41, 2, 1, 1, FALSE);
-                    mMenuManager.func_ov016_020d0b0c_inline5(0, 4, 1, 2);
-                    mMenuManager.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
+                    mMenuManager.MoveComponentByTwin(0, 4, 1, 2);
+                    mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
                     sound->StartSeqArc(0xe6);
                     gSaveData.SetSaveValue(0x21, 0);
                     mNextSceneId = SCENE_ID_STYLER_CUSTOM;
@@ -325,8 +325,8 @@ s32 CFieldMenuScene::Update() {
                     mMenuManager.QueueScreenCopy(0, 7);
                     mMenuManager.ClearLabel(0, 14, 0);
                     mMenuManager.PrintLabelText(0, 14, messages->GetMessage(0x010000e5, 9), 41, 2, 1, 1, FALSE);
-                    mMenuManager.func_ov016_020d0b0c_inline5(0, 5, 1, 2);
-                    mMenuManager.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
+                    mMenuManager.MoveComponentByTwin(0, 5, 1, 2);
+                    mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
                     sound->StartSeqArc(0xe6);
                     mNextSceneId = SCENE_ID_SIGN_MEMO;
                 } else {
@@ -338,8 +338,8 @@ s32 CFieldMenuScene::Update() {
                     mMenuManager.QueueScreenCopy(0, 9);
                     mMenuManager.ClearLabel(0, 15, 0);
                     mMenuManager.PrintLabelText(0, 15, messages->GetMessage(0x010000e5, 4), 41, 2, 1, 1, FALSE);
-                    mMenuManager.func_ov016_020d0b0c_inline5(0, 6, 1, 2);
-                    mMenuManager.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
+                    mMenuManager.MoveComponentByTwin(0, 6, 1, 2);
+                    mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
                     sound->StartSeqArc(0xe6);
                     mNextSceneId = SCENE_ID_QUEST;
                 } else {
@@ -351,8 +351,8 @@ s32 CFieldMenuScene::Update() {
                     mMenuManager.QueueScreenCopy(0, 11);
                     mMenuManager.ClearLabel(0, 16, 0);
                     mMenuManager.PrintLabelText(0, 16, messages->GetMessage(0x010000e5, 5), 41, 2, 1, 1, FALSE);
-                    mMenuManager.func_ov016_020d0b0c_inline5(0, 7, 1, 2);
-                    mMenuManager.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
+                    mMenuManager.MoveComponentByTwin(0, 7, 1, 2);
+                    mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
                     gSaveData.SetSceneArg(0, 0);
                     sound->StartSeqArc(0xe6);
                     mNextSceneId = SCENE_ID_BROWSER;
@@ -365,8 +365,8 @@ s32 CFieldMenuScene::Update() {
                     mMenuManager.QueueScreenCopy(0, 13);
                     mMenuManager.ClearLabel(0, 17, 0);
                     mMenuManager.PrintLabelText(0, 17, messages->GetMessage(0x010000e5, 6), 41, 2, 1, 1, FALSE);
-                    mMenuManager.func_ov016_020d0b0c_inline5(0, 8, 1, 2);
-                    mMenuManager.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
+                    mMenuManager.MoveComponentByTwin(0, 8, 1, 2);
+                    mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
                     gSaveData.SetSceneArg(0, 0);
                     sound->StartSeqArc(0xe6);
                     mNextSceneId = SCENE_ID_MAP;
@@ -379,8 +379,8 @@ s32 CFieldMenuScene::Update() {
                     mMenuManager.QueueScreenCopy(0, 15);
                     mMenuManager.ClearLabel(0, 18, 0);
                     mMenuManager.PrintLabelText(0, 18, messages->GetMessage(0x010000e5, 7), 41, 2, 1, 1, FALSE);
-                    mMenuManager.func_ov016_020d0b0c_inline5(0, 9, 1, 2);
-                    mMenuManager.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
+                    mMenuManager.MoveComponentByTwin(0, 9, 1, 2);
+                    mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
                     sound->StartSeqArc(0xe6);
                     mNextSceneId = SCENE_ID_DICTIONARY;
                 } else {
@@ -392,7 +392,7 @@ s32 CFieldMenuScene::Update() {
                     mMenuManager.QueueScreenCopy(0, 17);
                     mMenuManager.ClearLabel(0, 19, 0);
                     mMenuManager.PrintLabelText(0, 19, messages->GetMessage(0x010000e5, 8), 41, 7, 1, 1, FALSE);
-                    mMenuManager.func_ov016_020d0b0c_inline3(0, 10, 0, 1);
+                    mMenuManager.MoveComponentBy(0, 10, 0, 1);
                     sound->StartSeqArc(0xe6);
                     mNextSceneId = SCENE_ID_FIELD_MENU_SUSPEND;
                 }

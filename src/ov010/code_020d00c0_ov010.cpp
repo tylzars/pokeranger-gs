@@ -58,7 +58,7 @@ CMapScene::~CMapScene() {}
 void CMapScene::InitGraphics() {
     s32 isAsync;
 
-    isAsync = func_020aa2d4_inline()->mIsAsync;
+    isAsync = GetLoadManage()->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "MapScene.cpp", 0x48, __FUNCTION__);
     gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 0, 0);
@@ -72,7 +72,7 @@ void CMapScene::InitGraphics() {
     struct BgControlParams bgParams;
 
     bgControl.SetBg(0);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0;
@@ -80,7 +80,7 @@ void CMapScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(1);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 1;
@@ -88,7 +88,7 @@ void CMapScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(2);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 3;
     bgParams.mScreenBase = 2;
@@ -96,7 +96,7 @@ void CMapScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(3);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 4;
@@ -115,7 +115,7 @@ void CMapScene::InitGraphics() {
         GX_SetBankForSubOBJ(0x100);
         GXS_SetOBJVRamModeChar(0x10);
         bgControl.SetBg(4);
-        bgParams.SetControl_inline();
+        bgParams.SetDefaults();
         bgParams.mKind = BG_KIND_TEXT;
         bgParams.mSizeCode = 2;
         bgParams.mScreenBase = 0;
@@ -123,7 +123,7 @@ void CMapScene::InitGraphics() {
         bgParams.mColorMode = 0;
         bgControl.SetControl(&bgParams);
         bgControl.SetBg(6);
-        bgParams.SetControl_inline();
+        bgParams.SetDefaults();
         bgParams.mKind = BG_KIND_TEXT;
         bgParams.mSizeCode = 3;
         bgParams.mScreenBase = 1;
@@ -131,7 +131,7 @@ void CMapScene::InitGraphics() {
         bgParams.mColorMode = 0;
         bgControl.SetControl(&bgParams);
         bgControl.SetBg(7);
-        bgParams.SetControl_inline();
+        bgParams.SetDefaults();
         bgParams.mKind = BG_KIND_TEXT;
         bgParams.mSizeCode = 2;
         bgParams.mScreenBase = 3;
@@ -186,7 +186,7 @@ void CMapScene::LoadResource() {
     mAreaSevenValue = gSaveData.GetSaveValue(3);
     mAreaEightValue = gSaveData.GetSaveValue(4);
     for (s32 i = 0; i < 35; i++) {
-        mAreaFlags[i] = gSaveData.GetSaveValue_inline()->mAreaFlags[i];
+        mAreaFlags[i] = gSaveData.GetBlock()->mAreaFlags[i];
     }
     if (mHidesFirstAreas == 1) {
         mMenuManager.QueueScreenCopy(0, 0);
@@ -233,13 +233,13 @@ void CMapScene::LoadResource() {
     mMenuManager.SetButtonVisible(0, 7, FALSE);
     mMenuManager.SetButtonVisible(0, 8, FALSE);
     mMenuManager.SetButtonVisible(0, 9, FALSE);
-    u16 mapId = gSaveData.GetSaveValue_inline()->mMapId;
+    u16 mapId = gSaveData.GetBlock()->mMapId;
     s32 areaNumber = gFieldMapDataManage.GetRow(mapId)->mAreaNumber;
     if (gMapMarkerPositions[areaNumber * 2] != 0) {
         mMenuManager.SetComponentPosition(0, 10, gMapMarkerPositions[areaNumber * 2] - 8,
                                           gMapMarkerPositions[areaNumber * 2 + 1] - 16);
         mMenuManager.SetButtonVisible(0, 10, TRUE);
-        if (gSaveData.GetSaveValue_inline2() == 1) {
+        if (gSaveData.GetPlayerSex() == 1) {
             mMenuManager.SetButtonAnimation(0, 10, 1);
         }
     } else {

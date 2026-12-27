@@ -517,7 +517,7 @@ const struct FlyBoostAngleOffsets gFlyBoostAngleOffsets[12] = {
     {{0, -224, 0xe0}},  {{0, -192, 0xc0}},  {{0, -160, 0xa0}},  {{0, -128, 0x80}},
     {{0, -512, 0x200}}, {{0, -480, 0x1e0}}, {{0, -384, 0x180}}, {{0, -352, 0x160}}};
 
-static inline u32 func_0202a70c_pack_inline(s32 x, s32 y) {
+static inline u32 PackVertexXY(s32 x, s32 y) {
     return ((u16) (s16) x) | ((u32) (y << 16) >> 16 << 16);
 }
 
@@ -535,10 +535,10 @@ void CEnvEffectFlyBoost::SubmitDraw(IDrawableListener *listener) {
             DC_FlushRange(mMaterialList, mMaterialListSize);
             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
             G3_Begin(0);
-            reg_G3_VTX_16 = func_0202a70c_pack_inline(triangle->mVertices[0].mX, triangle->mVertices[0].mY);
+            reg_G3_VTX_16 = PackVertexXY(triangle->mVertices[0].mX, triangle->mVertices[0].mY);
             reg_G3_VTX_16 = 0;
-            reg_G3_VTX_XY = func_0202a70c_pack_inline(triangle->mVertices[1].mX, triangle->mVertices[1].mY);
-            reg_G3_VTX_XY = func_0202a70c_pack_inline(triangle->mVertices[2].mX, triangle->mVertices[2].mY);
+            reg_G3_VTX_XY = PackVertexXY(triangle->mVertices[1].mX, triangle->mVertices[1].mY);
+            reg_G3_VTX_XY = PackVertexXY(triangle->mVertices[2].mX, triangle->mVertices[2].mY);
             G3_End();
         }
     }

@@ -16,16 +16,16 @@ class CCaptureActor : public CActor {
 public:
     CCaptureActor();
     virtual ~CCaptureActor();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
-    virtual BOOL IsHitByCircle(CaptureHitCircle *a1);
-    virtual BOOL IsHitByPoint(class Vec2 *a1);
-    virtual BOOL IsHitBySegment(void *a1, s32 a2);
-    virtual BOOL IntersectSegment(struct Vec2 *a1, struct HitSegment *a2, s32 a3);
+    virtual BOOL IsHitByCircle(CaptureHitCircle *circle);
+    virtual BOOL IsHitByPoint(class Vec2 *point);
+    virtual BOOL IsHitBySegment(void *segment, s32 margin);
+    virtual BOOL IntersectSegment(struct Vec2 *outPoint, struct HitSegment *segment, s32 margin);
 
-    void UpdateHitCircle(s32 a1, s32 a2);
+    void UpdateHitCircle(s32 offsetX, s32 offsetY);
 
-    Vec2 func_1d4_inline() {
+    Vec2 GetHitCenter() {
         struct CaptureHitCircle v1;
         v1 = mHitCircle;
         return v1;

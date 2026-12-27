@@ -35,16 +35,16 @@ public:
     void InitParticles(s32 a1);
     CEnvEffectGimickStorm();
     virtual ~CEnvEffectGimickStorm();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    virtual void SetEffectId(s32 a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *camera);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    virtual void SetEffectId(s32 effectId);
     virtual void Reset();
-    virtual void Setup(void *a1);
-    virtual void Update(u32 a1);
+    virtual void Setup(void *data);
+    virtual void Update(u32 frameCount);
     virtual void Release();
     virtual void Start();
     virtual void Stop();
-    virtual void ResetWithEffectId(s32 a1);
+    virtual void ResetWithEffectId(s32 effectId);
     BOOL AdvanceParticles();
 
     /* 0cc */ struct EnvEffectQuad mQuad;

@@ -8,8 +8,8 @@
 extern "C" {
 #endif
 
-RTCResult RTC_GetDate(RTCDate *a);
-RTCResult RTC_GetTime(RTCTime *a);
+RTCResult RTC_GetDate(RTCDate *date);
+RTCResult RTC_GetTime(RTCTime *time);
 
 #ifdef __cplusplus
 }

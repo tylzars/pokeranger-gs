@@ -65,17 +65,17 @@ void CSaveBetweenChaptersScene::LoadResource() {
     bgFiles.UnloadCharFile();
     bgFiles.UnloadScreenFile();
     bgFiles.UnloadPaletteFile();
-    chapter = gSaveData.GetSaveValue_inline()->mChapter;
+    chapter = gSaveData.GetBlock()->mChapter;
     startRow = gChapterStartTable.GetEntry(chapter);
     gSaveData.ClearChapterValues();
     gSaveData.ResetMapState();
-    gSaveData.GetSaveValue_inline()->mMapId = startRow->mMapId;
-    Set31_(&gSaveData.GetSaveValue_inline()->mFieldPosition, startRow->mX << 0xc, startRow->mY << 0xc);
-    gSaveData.GetSaveValue_inline()->mFacingAngle = 0;
+    gSaveData.GetBlock()->mMapId = startRow->mMapId;
+    Set31_(&gSaveData.GetBlock()->mFieldPosition, startRow->mX << 0xc, startRow->mY << 0xc);
+    gSaveData.GetBlock()->mFacingAngle = 0;
     OS_SPrintf(scriptName, "c%03d_start", startRow->mStartNo);
     gSaveData.SetNextScriptFunction(scriptName, 1);
     saveFlags = 0;
-    gSaveData.GetSaveValue_inline()->mNeedsMapReset = 1;
+    gSaveData.GetBlock()->mNeedsMapReset = 1;
     if (gSaveData.GetSceneArg(saveFlags) == 0) {
         saveFlags |= 0x80;
     }
@@ -111,7 +111,7 @@ void CSaveBetweenChaptersScene::InitGraphics() {
     BgControl bgControl;
     BgControlParams bgParams;
     bgControl.SetBg(4);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 7;

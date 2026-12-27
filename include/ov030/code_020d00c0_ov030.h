@@ -29,13 +29,13 @@ public:
     CSignMemoContext()
         : mState(SIGN_MEMO_STATE_NONE), mNextState(SIGN_MEMO_STATE_NONE), mFlags(3), mUnused5C(0), mNextSceneId(-1),
           mMessageFileCount(0) {}
-    virtual CSignMemoState *GetState(s32 a1);
+    virtual CSignMemoState *GetState(s32 stateId);
     void SetupCaptureOamsOtherTwin();
     void UpdateAfterDraw();
     void Init();
     void NopLoadResources();
     void UpdateAfterVBlank();
-    BOOL LoadMessageFile(s32 a1);
+    BOOL LoadMessageFile(s32 fileId);
 
     /* 04 */ struct Camera mCamera;
     /* 18 */ CActorDataManage mActorDataManage;
@@ -65,10 +65,10 @@ class SignMemoParamTable {
 public:
     SignMemoParamTable();
     ~SignMemoParamTable() {}
-    s32 GetPokemonId(s32 a1);
-    s32 GetMessageIndex(s32 a1);
-    s32 GetBgFileId(s32 a1);
-    s32 GetSignMode(s32 a1);
+    s32 GetPokemonId(s32 signIndex);
+    s32 GetMessageIndex(s32 signIndex);
+    s32 GetBgFileId(s32 signIndex);
+    s32 GetSignMode(s32 signIndex);
     /* 0 */ const struct SignMemoParam *mParams;
 };
 

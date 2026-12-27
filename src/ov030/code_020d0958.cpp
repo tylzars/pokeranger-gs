@@ -48,8 +48,8 @@ SignMemoParamTable::SignMemoParamTable() {
     mParams = gSignMemoParams;
 }
 
-static inline u8 GetPokemonId_inline(void) {
-    return gSaveData.GetSaveValue_inline()->mPlayerSex;
+static inline u8 GetOwnPlayerSex(void) {
+    return gSaveData.GetBlock()->mPlayerSex;
 }
 
 s32 SignMemoParamTable::GetPokemonId(s32 signIndex) {
@@ -59,21 +59,21 @@ s32 SignMemoParamTable::GetPokemonId(s32 signIndex) {
     if (pokemonId != SIGN_MEMO_POKEMON_BY_SEX) {
         return pokemonId;
     }
-    if (GetPokemonId_inline() != 0) {
+    if (GetOwnPlayerSex() != 0) {
         pokemonId = gSignMemoSexParam.mPokemonId;
     }
     return pokemonId;
 }
 
 s32 SignMemoParamTable::GetMessageIndex(s32 signIndex) {
-    if (gSignMemoParams[signIndex].mPokemonId == SIGN_MEMO_POKEMON_BY_SEX && GetPokemonId_inline() != 0) {
+    if (gSignMemoParams[signIndex].mPokemonId == SIGN_MEMO_POKEMON_BY_SEX && GetOwnPlayerSex() != 0) {
         return gSignMemoSexParam.mMessageIndex;
     }
     return gSignMemoParams[signIndex].mMessageIndex;
 }
 
 s32 SignMemoParamTable::GetBgFileId(s32 signIndex) {
-    if (gSignMemoParams[signIndex].mPokemonId == SIGN_MEMO_POKEMON_BY_SEX && GetPokemonId_inline() != 0) {
+    if (gSignMemoParams[signIndex].mPokemonId == SIGN_MEMO_POKEMON_BY_SEX && GetOwnPlayerSex() != 0) {
         return gSignMemoSexParam.mBgFileId;
     }
     return gSignMemoParams[signIndex].mBgFileId;

@@ -196,7 +196,7 @@ void InitPokemonDetailSubScreen(PokemonDetail *a0) {
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
     bgControl.SetBg(4);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0;
@@ -204,7 +204,7 @@ void InitPokemonDetailSubScreen(PokemonDetail *a0) {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(5);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 1;
@@ -212,7 +212,7 @@ void InitPokemonDetailSubScreen(PokemonDetail *a0) {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(6);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 2;
@@ -220,7 +220,7 @@ void InitPokemonDetailSubScreen(PokemonDetail *a0) {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(7);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 3;

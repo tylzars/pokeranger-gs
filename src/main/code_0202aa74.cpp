@@ -127,8 +127,8 @@ void CEnvEffectStorm::AdvanceParticle(struct StormParticle *particle) {
     particle->mAngle = particle->mAngle + particle->mAnglePerCall;
 }
 
-static inline s32 func_0202ac50_size(s32 count) {
-    return ((count * 2 + 3) & ~3) + count * 8 + 0x20;
+static inline s32 MeasureQuadBuffer(s32 quadCount) {
+    return ((quadCount * 2 + 3) & ~3) + quadCount * 8 + 0x20;
 }
 
 void CEnvEffectStorm::Setup(void *setupData) {
@@ -168,7 +168,7 @@ void CEnvEffectStorm::Setup(void *setupData) {
     quad.mTexT = 0;
     quad.mUnused14 = 0;
     quad.mUnused18 = 0;
-    quad.mBufferSize = func_0202ac50_size(count);
+    quad.mBufferSize = MeasureQuadBuffer(count);
     quad.mWidth = mWidth;
     quad.mHeight = mWidth;
     quad.mTextureWidth = mTextureWidth;

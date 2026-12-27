@@ -23,9 +23,9 @@ class CSkyUpperFreeFlight : public CUpperScreenBase {
 public:
     CSkyUpperFreeFlight();
     BOOL AreFilesLoaded();
-    void LoadObjFileSet(s32 a1, s32 a2);
+    void LoadObjFileSet(s32 index, s32 firstFileId);
     void ClearMapRectsBySaveValues();
-    void ClearMapRect(s32 a1, s32 a2, s32 a3, s32 a4);
+    void ClearMapRect(s32 a1, s32 a2, s32 width, s32 height);
     void UploadScreenFiles();
     virtual ~CSkyUpperFreeFlight();
     virtual void OnLoaded();
@@ -37,7 +37,7 @@ public:
     virtual void DrawScreen();
     virtual void NopScreen();
     virtual void UpdateAfterVBlank();
-    void LoadScreenFiles(s32 a1);
+    void LoadScreenFiles(s32 markerFileId);
 
     /* 008 */ struct SkyCamera *mCamera;
     /* 00c */ ObjFiles mObjFiles[3];

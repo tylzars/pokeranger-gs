@@ -55,7 +55,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
         case 0:
             gSoundManager.LoadGroupOnFourthState(0xe7);
             mPokemonFileId = 0x761;
-            kindZeroFileId = gSaveData.GetSaveValue_inline2() != 0 ? 0x6ae : 0x6a3;
+            kindZeroFileId = gSaveData.GetPlayerSex() != 0 ? 0x6ae : 0x6a3;
             mRideFileId = kindZeroFileId;
             mSecondFileId = 0x9de;
             mTimer = 0x12;
@@ -67,7 +67,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
         case 1:
             gSoundManager.LoadGroupOnFourthState(0xe6);
             mPokemonFileId = 0x766;
-            kindOneFileId = gSaveData.GetSaveValue_inline2() != 0 ? 0x6af : 0x6a4;
+            kindOneFileId = gSaveData.GetPlayerSex() != 0 ? 0x6af : 0x6a4;
             mRideFileId = kindOneFileId;
             mSecondFileId = 0x9df;
             mTimer = 6;
@@ -78,7 +78,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
         case 2:
             gSoundManager.LoadGroupOnFourthState(0xe8);
             mPokemonFileId = 0x767;
-            kindTwoFileId = gSaveData.GetSaveValue_inline2() != 0 ? 0x6b0 : 0x6a5;
+            kindTwoFileId = gSaveData.GetPlayerSex() != 0 ? 0x6b0 : 0x6a5;
             mRideFileId = kindTwoFileId;
             mSecondFileId = 0x9e0;
             mTimer = 0xa;
@@ -99,9 +99,9 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
     shadowScale = pokemonParam->mShadowScale << 0xc;
     mShadowScale = shadowScale / 0x40;
     context->GetPlayer(-1)->mRideKind = rideKind;
-    gSaveData.GetSaveValue_inline()->mRideKind = rideKind;
+    gSaveData.GetBlock()->mRideKind = rideKind;
     context->GetPlayer(-1)->mRideScore = rideScore;
-    gSaveData.GetSaveValue_inline()->mRideScore = rideScore;
+    gSaveData.GetBlock()->mRideScore = rideScore;
 }
 
 void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {

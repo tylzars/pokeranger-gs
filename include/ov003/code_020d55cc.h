@@ -56,8 +56,8 @@ class CCaptureUpperNormalScreen : public CUpperScreenBase {
 public:
     BOOL UploadLoadedIconFiles();
     void UpdateRows();
-    void UpdateRow(s32 a1);
-    void RefreshRow(s32 a1);
+    void UpdateRow(s32 row);
+    void RefreshRow(s32 row);
     CCaptureUpperNormalScreen();
     void UpdateNumbers();
     virtual ~CCaptureUpperNormalScreen();
@@ -71,7 +71,7 @@ public:
     virtual void NopScreen();
     virtual void UpdateAfterVBlank();
     void InitTextBoxes();
-    void InitRow(s32 a1);
+    void InitRow(s32 row);
     void CollectPokemonRows();
     void PrintPokemonNames();
     void LoadIconFiles();

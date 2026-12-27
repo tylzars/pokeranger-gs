@@ -161,8 +161,8 @@ s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, struct WaterS
                 shot->mState = WATER_SHOT_STATE_GOAL_MOVE;
                 shot->mMoveFrameCount = request.mMoveFrameCount;
                 scale = params->mScale;
-                shot->func_ov002_020f63c8_inline(scale, scale);
-                shot->func_02053858_inline2(0);
+                shot->SetDrawScaleTwin(scale, scale);
+                shot->SetDrawRotation(0);
                 shot->StartEffect(0, -1, 0);
                 kind = params->mKind;
                 switch (kind) {
@@ -181,7 +181,7 @@ s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, struct WaterS
 // not reached: the laser kind takes the branch above
                     case WATER_SHOT_KIND_LASER:
                         shot->mState = WATER_SHOT_STATE_TIMED;
-                        shot->func_02053858_inline2(0x4000);
+                        shot->SetDrawRotation(0x4000);
                         break;
                 }
                 return (u16) shot->mUnk_08;

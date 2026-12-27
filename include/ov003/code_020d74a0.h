@@ -55,16 +55,16 @@ public:
     void PrintPanelLabels();
     void InitPrompt();
     void UpdateRows();
-    void UpdateRow(s32 a1);
+    void UpdateRow(s32 row);
     void FinishRows();
-    void FinishRow(s32 a1);
+    void FinishRow(s32 row);
     void RefreshLevelValues();
     void SkipBonusRows();
     void InitSlideIn();
     void PrintPowerGain();
     void PrintGaugeMaxGain();
     void SetupBonusRows();
-    void SkipLevelUp(BOOL a1);
+    void SkipLevelUp(BOOL isSilent);
 
     /* 0008 */ MenuManager mMenuManager;
     /* 2390 */ struct ObjFiles *mRankObjFiles;

@@ -44,15 +44,14 @@
 void CDownloadMissionEndScene::LoadResource() {
     SaveData *saveData = &gSaveData;
 
-    mSavedLevelPoints = saveData->GetSaveValue_inline5();
-    mSavedCustomPoints =
-        saveData->GetSaveValue_inline()->mCustomPoints ^ saveData->GetSaveValue_inline()->mCustomPointsKey;
-    mSavedLevel = saveData->GetSaveValue_inline3();
+    mSavedLevelPoints = saveData->GetLevelPoints();
+    mSavedCustomPoints = saveData->GetBlock()->mCustomPoints ^ saveData->GetBlock()->mCustomPointsKey;
+    mSavedLevel = saveData->GetLevel();
     for (s32 i = 0; i < 7; i++) {
-        mSavedUpgradeLevels[i] = gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[i];
+        mSavedUpgradeLevels[i] = gSaveData.GetBlock()->mCustomUpgradeLevels[i];
     }
-    mUnk_22 = gSaveData.GetSaveValue_inline()->mUnk_47;
-    mUnk_23 = gSaveData.GetSaveValue_inline()->mUnk_48;
+    mUnk_22 = gSaveData.GetBlock()->mUnk_47;
+    mUnk_23 = gSaveData.GetBlock()->mUnk_48;
     for (s32 i = 0; i < 500; i++) {
         struct BrowserEntry *entry = saveData->GetBrowserEntry(i);
 
@@ -61,16 +60,16 @@ void CDownloadMissionEndScene::LoadResource() {
     }
     for (s32 i = 0; i < 31; i++) {
         for (s32 j = 0; j < 0x200; j++) {
-            mSavedLinePoints[i][j] = gSaveData.GetSaveValue_inline()->mDrawnLinePoints[i][j];
+            mSavedLinePoints[i][j] = gSaveData.GetBlock()->mDrawnLinePoints[i][j];
         }
-        mSavedLineLengths[i] = gSaveData.GetSaveValue_inline()->mDrawnLineLengths[i];
+        mSavedLineLengths[i] = gSaveData.GetBlock()->mDrawnLineLengths[i];
     }
     saveData->StopPlayTime();
-    mSavedPlayHours = gSaveData.GetSaveValue_inline()->mPlayHours;
-    mSavedPlayClock[0] = gSaveData.GetSaveValue_inline()->mPlayMinutes;
-    mSavedPlayClock[1] = gSaveData.GetSaveValue_inline()->mPlaySeconds;
-    mSavedPlayClock[2] = gSaveData.GetSaveValue_inline()->mIsPlayTimeFull;
-    mMissionIndex = gSaveData.GetSaveValue_inline()->mChapter - 0x2d;
+    mSavedPlayHours = gSaveData.GetBlock()->mPlayHours;
+    mSavedPlayClock[0] = gSaveData.GetBlock()->mPlayMinutes;
+    mSavedPlayClock[1] = gSaveData.GetBlock()->mPlaySeconds;
+    mSavedPlayClock[2] = gSaveData.GetBlock()->mIsPlayTimeFull;
+    mMissionIndex = gSaveData.GetBlock()->mChapter - 0x2d;
     gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x100010e);
     gMessageFiles.FindOrLoad(0x10000eb);
@@ -100,8 +99,8 @@ void CDownloadMissionEndScene::ReleaseResource() {
     gScreenFaders.SetMinBrightness(1);
 }
 
-static inline struct SaveBlock *func_ov032_020d0d84_inline() {
-    return gSaveData.GetSaveValue_inline();
+static inline struct SaveBlock *GetSaveBlockWrapper() {
+    return gSaveData.GetBlock();
 }
 
 s32 CDownloadMissionEndScene::Update() {
@@ -151,22 +150,22 @@ s32 CDownloadMissionEndScene::Update() {
             for (i = 0; i < 7; i++) {
                 saveData->SetCustomUpgradeLevel(i, mSavedUpgradeLevels[i]);
             }
-            func_ov032_020d0d84_inline()->mUnk_47 = mUnk_22;
-            func_ov032_020d0d84_inline()->mUnk_48 = mUnk_23;
+            GetSaveBlockWrapper()->mUnk_47 = mUnk_22;
+            GetSaveBlockWrapper()->mUnk_48 = mUnk_23;
             for (i = 0; i < 0x1f4; i++) {
                 SetCaptureCount(saveData, i, mSavedBrowser[i].mCaptureCount);
                 saveData->SetBrowserState(i, mSavedBrowser[i].mState, FALSE);
             }
             for (s32 line = 0; line < 0x1f; line++) {
                 for (s32 point = 0; point < 0x200; point++) {
-                    func_ov032_020d0d84_inline()->mDrawnLinePoints[line][point] = mSavedLinePoints[line][point];
+                    GetSaveBlockWrapper()->mDrawnLinePoints[line][point] = mSavedLinePoints[line][point];
                 }
-                func_ov032_020d0d84_inline()->func_ov032_020d0d84_inline2()[line] = mSavedLineLengths[line];
+                GetSaveBlockWrapper()->GetDrawnLineLengths()[line] = mSavedLineLengths[line];
             }
-            func_ov032_020d0d84_inline()->mPlayHours = mSavedPlayHours;
-            func_ov032_020d0d84_inline()->mPlayMinutes = mSavedPlayClock[0];
-            func_ov032_020d0d84_inline()->mPlaySeconds = mSavedPlayClock[1];
-            func_ov032_020d0d84_inline()->mIsPlayTimeFull = mSavedPlayClock[2];
+            GetSaveBlockWrapper()->mPlayHours = mSavedPlayHours;
+            GetSaveBlockWrapper()->mPlayMinutes = mSavedPlayClock[0];
+            GetSaveBlockWrapper()->mPlaySeconds = mSavedPlayClock[1];
+            GetSaveBlockWrapper()->mIsPlayTimeFull = mSavedPlayClock[2];
             gRangerNetMissionFlags.SetCompleted(mMissionIndex, TRUE);
             switch (mMissionIndex) {
                 case 0:

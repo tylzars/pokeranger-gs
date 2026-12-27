@@ -148,8 +148,8 @@ static inline CActorDLCell *GetCell(struct ActorCellBank *a, s32 i) {
     return a->mCells[i];
 }
 
-static inline s32 func_0201071c_inline(CActor *a0) {
-    return a0->mAnimPlayer.mHeight;
+static inline s32 GetAnimHeight(CActor *actor) {
+    return actor->mAnimPlayer.mHeight;
 }
 
 void CActor::Draw() {
@@ -186,7 +186,7 @@ void CActor::Draw() {
             position = (GetPosition());
             s32 x = (position->mX + mAnimPlayer.mOffset.mX) >> 0xc;
             s32 y = (position->mY + mAnimPlayer.mOffset.mY -
-                     (mHeightMotion.mBaseHeight + mHeightMotion.mOffset + func_0201071c_inline(this))) >>
+                     (mHeightMotion.mBaseHeight + mHeightMotion.mOffset + GetAnimHeight(this))) >>
                     0xc;
             mDrawImp.UpdateDrawParams(x, y, GetSortKey(), cell, plainCell, mElapsedFrames);
             alpha = mAlpha;
@@ -430,28 +430,28 @@ u8 gAfterimageAlphas8[8] = {0x1c, 0x1a, 0x12, 0x11, 0x0f, 0x0a, 0x06, 0x02};
 u8 *gAfterimageAlphaTables[8] = {gAfterimageAlphas1, gAfterimageAlphas2, gAfterimageAlphas3, gAfterimageAlphas4,
                                  gAfterimageAlphas5, gAfterimageAlphas6, gAfterimageAlphas7, gAfterimageAlphas8};
 
-static inline u32 func_v3_inline5(struct TexturePalette *a) {
-    return (a->mVramKey & 0xffff) << 3;
+static inline u32 GetPlttVramAddress(struct TexturePalette *palette) {
+    return (palette->mVramKey & 0xffff) << 3;
 }
 
-static inline s32 func_v3_inline7(struct TexturePalette *a) {
-    return a->mFormat == 2 ? 1 : 0;
+static inline s32 IsFormatTwoPalette(struct TexturePalette *palette) {
+    return palette->mFormat == 2 ? 1 : 0;
 }
 
-static inline void func_v3_inline(struct TexturePalette *a) {
-    reg_G3_TEXPLTT_BASE = func_v3_inline5(a) >> (4 - func_v3_inline7(a));
+static inline void SetPaletteBase(struct TexturePalette *palette) {
+    reg_G3_TEXPLTT_BASE = GetPlttVramAddress(palette) >> (4 - IsFormatTwoPalette(palette));
 }
 
-static inline void func_v3_inline6(struct TexturePalette *a, s32 b) {
-    reg_G3_TEXPLTT_BASE = (func_v3_inline5(a) + (b << 5)) >> (4 - func_v3_inline7(a));
+static inline void SetPaletteBaseAt(struct TexturePalette *palette, s32 paletteNumber) {
+    reg_G3_TEXPLTT_BASE = (GetPlttVramAddress(palette) + (paletteNumber << 5)) >> (4 - IsFormatTwoPalette(palette));
 }
 
-static inline void func_v3_inline4(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+static inline void SetPolygonAttr(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     reg_G3_POLYGON_ATTR = a | (b << 4) | (c << 6) | f | (d << 24) | (e << 16);
 }
 
-static inline s32 func_v3_inline8(CActorDLCell *a) {
-    return a->mOamCount;
+static inline s32 GetCellOamCount(CActorDLCell *cell) {
+    return cell->mOamCount;
 }
 
 void CActor::CDrawImp::SubmitDraw(IDrawableListener *a1) {
@@ -464,13 +464,13 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *a1) {
     if ((mDrawFlags & 0x10) && mPlainCell != NULL) {
         struct TexturePalette *solidPalette = gWhitePalette;
         if (solidPalette != NULL) {
-            func_v3_inline(solidPalette);
+            SetPaletteBase(solidPalette);
         }
     } else {
         if (mPaletteNumber >= 0) {
             struct TexturePalette *palette = mActor->mData->mPalette.mPalette;
             if (palette != NULL) {
-                func_v3_inline6(palette, mPaletteNumber);
+                SetPaletteBaseAt(palette, mPaletteNumber);
             }
         }
     }
@@ -479,10 +479,10 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *a1) {
     if (hasOwnAttr) {
         G3_RotZ(mSin, mCos);
         G3_Scale(mScaleX, mScaleY, 0x1000);
-        func_v3_inline4(0, 0, 3, mPolygonId, mAlpha, 0);
+        SetPolygonAttr(0, 0, 3, mPolygonId, mAlpha, 0);
         G3_Color(mColor);
     }
-    G3_Translate(0, 0, -(hasTint * func_v3_inline8(mCell)));
+    G3_Translate(0, 0, -(hasTint * GetCellOamCount(mCell)));
     if (((mDrawFlags & 0x10) && mPlainCell != NULL) || (mPaletteNumber >= 0 && !(mActor->mData->mLoadFlags & 0x20))) {
         mPlainCell->Draw(a1, hasOwnAttr);
     } else {
@@ -492,27 +492,27 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *a1) {
     if ((mDrawFlags & 1) && mPlainCell != NULL) {
         struct TexturePalette *outlinePalette = gWhitePalette;
         if (outlinePalette != NULL) {
-            func_v3_inline(outlinePalette);
+            SetPaletteBase(outlinePalette);
         }
         for (i = 0; i < 4; i++) {
             G3_PushMtx();
             switch (i) {
                 case 0:
-                    G3_Translate(-2, 0, -(outlineDepth * func_v3_inline8(mCell)));
+                    G3_Translate(-2, 0, -(outlineDepth * GetCellOamCount(mCell)));
                     break;
                 case 1:
-                    G3_Translate(2, 0, -(outlineDepth * func_v3_inline8(mCell)));
+                    G3_Translate(2, 0, -(outlineDepth * GetCellOamCount(mCell)));
                     break;
                 case 2:
-                    G3_Translate(0, -2, -(outlineDepth * func_v3_inline8(mCell)));
+                    G3_Translate(0, -2, -(outlineDepth * GetCellOamCount(mCell)));
                     break;
                 case 3:
-                    G3_Translate(0, 2, -(outlineDepth * func_v3_inline8(mCell)));
+                    G3_Translate(0, 2, -(outlineDepth * GetCellOamCount(mCell)));
                     break;
             }
             G3_RotZ(mSin, mCos);
             G3_Scale(mScaleX, mScaleY, 0x1000);
-            func_v3_inline4(0, 0, 3, mPolygonId, mAlpha, 0);
+            SetPolygonAttr(0, 0, 3, mPolygonId, mAlpha, 0);
             G3_Color(mOutlineColor);
             mPlainCell->Draw(a1, 1);
             G3_PopMtx(1);
@@ -522,13 +522,13 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *a1) {
         if ((mDrawFlags & 8) && mPlainCell != NULL) {
             struct TexturePalette *flatPalette = gWhitePalette;
             if (flatPalette != NULL) {
-                func_v3_inline(flatPalette);
+                SetPaletteBase(flatPalette);
             }
         } else {
             if (mPaletteNumber >= 0) {
                 struct TexturePalette *trailPalette = mActor->mData->mPalette.mPalette;
                 if (trailPalette != NULL) {
-                    func_v3_inline6(trailPalette, mPaletteNumber);
+                    SetPaletteBaseAt(trailPalette, mPaletteNumber);
                 }
             }
         }
@@ -536,12 +536,12 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *a1) {
             G3_PushMtx();
             struct TexturePalette *whitePalette = gWhitePalette;
             if (whitePalette != NULL) {
-                func_v3_inline(whitePalette);
+                SetPaletteBase(whitePalette);
             }
-            G3_Translate(mAfterimageX[i] - mX, mAfterimageY[i] - mY, -((i + trailDepth) * func_v3_inline8(mCell)));
+            G3_Translate(mAfterimageX[i] - mX, mAfterimageY[i] - mY, -((i + trailDepth) * GetCellOamCount(mCell)));
             G3_RotZ(mSin, mCos);
             G3_Scale(mScaleX, mScaleY, 0x1000);
-            func_v3_inline4(0, 0, 3, mPolygonId, gAfterimageAlphaTables[mAfterimageCount - 1][i], 0);
+            SetPolygonAttr(0, 0, 3, mPolygonId, gAfterimageAlphaTables[mAfterimageCount - 1][i], 0);
             G3_Color(mAfterimageColor);
             if ((mDrawFlags & 8) && mPlainCell != NULL) {
                 mPlainCell->Draw(a1, 1);
@@ -555,11 +555,11 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *a1) {
         G3_PushMtx();
         struct TexturePalette *tintPalette = gWhitePalette;
         if (tintPalette != NULL) {
-            func_v3_inline(tintPalette);
+            SetPaletteBase(tintPalette);
         }
         G3_RotZ(mSin, mCos);
         G3_Scale(mScaleX, mScaleY, 0x1000);
-        func_v3_inline4(0, 0, 3, mPolygonId, mTintAlpha, 0);
+        SetPolygonAttr(0, 0, 3, mPolygonId, mTintAlpha, 0);
         G3_Color(mTintColor);
         mPlainCell->Draw(a1, 1);
         G3_PopMtx(1);

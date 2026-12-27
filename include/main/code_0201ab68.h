@@ -10,7 +10,7 @@ class CMenuExtObj;
 struct ScreenCopy {
     ScreenCopy();
     ~ScreenCopy();
-    void Init(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
+    void Init(s32 screen, s32 bgNumber, s32 srcX, u16 srcY, u16 width, u16 height, u16 destX, u16 destY);
     void Queue();
 
     /* 00 */ s32 mTransferType;

@@ -47,11 +47,11 @@ public:
     void StopEmulation();
     void SaveInputSources();
     void RestoreInputSources();
-    void PlaceActorObject(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void PlaceActorObject(s32 objectId, s32 fileId, s32 a3, s32 a4, s32 sortKey);
     void UpdateFileLoads();
-    LoadedMessageFile *LoadMessageFile(s32 a1);
-    void LoadScript(s32 a1);
-    void SetHeap(s32 a1);
+    LoadedMessageFile *LoadMessageFile(s32 fileId);
+    void LoadScript(s32 fileId);
+    void SetHeap(s32 heapIndex);
     void RestoreHeap();
     void StartTouch();
     void StopTouch();
@@ -62,11 +62,11 @@ public:
     virtual void ReleaseActors();
     virtual void UpdateActors(s32 a1);
     virtual void Draw();
-    s32 StartScriptFunction(const char *a1);
-    void RunScriptFunction(const char *a1);
-    class CTutorialObject *GetObject(s32 a1);
-    void PlaceCellObject(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    struct ObjFiles *FindOrLoadObjFiles(s32 a1);
+    s32 StartScriptFunction(const char *name);
+    void RunScriptFunction(const char *name);
+    class CTutorialObject *GetObject(s32 objectId);
+    void PlaceCellObject(s32 objectId, s32 fileId, s32 a3, s32 a4, s32 priority);
+    struct ObjFiles *FindOrLoadObjFiles(s32 fileId);
 
     /* 014 */ class CTutorialObject *mTouchEmulation;
     /* 018 */ s32 mSavedTouchSourceKind;
@@ -108,15 +108,15 @@ public:
     void UpdateCircleMove();
     void UpdateAlphaFade();
     CTutorialObject();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
-    virtual void SetAnim(s32 a1, s32 a2);
-    void StartArcMove(struct Vec2 *a1, s32 a2, s32 a3);
-    void StartCircleMove(s32 a1, s32 a2, s32 a3, s32 a4);
-    void InitActorData(CActorDataManage *a1, s32 a2, s32 a3, s32 a4);
-    void StartAlphaFade(s32 a1, s32 a2);
-    void SetCellAnim(s32 a1, s32 a2);
-    void SetObjFiles(s32 a1);
+    virtual void SetAnim(s32 animId, s32 a2);
+    void StartArcMove(struct Vec2 *goal, s32 arcHeight, s32 frameCount);
+    void StartCircleMove(s32 radius, s32 startAngle, s32 goalAngle, s32 frameCount);
+    void InitActorData(CActorDataManage *actorDataManage, s32 fileId, s32 kindMask, s32 loadFlags);
+    void StartAlphaFade(s32 alpha, s32 frameCount);
+    void SetCellAnim(s32 animIndex, s32 unusedSpeed);
+    void SetObjFiles(s32 objFilesId);
     void ClearTouch();
 
     /* 25c */ s32 mState;
@@ -147,7 +147,7 @@ public:
 class CTouchEmulation : public CTutorialObject {
 public:
     CTouchEmulation();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
 };
 
 struct Unk01ff8050B;

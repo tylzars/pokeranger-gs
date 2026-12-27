@@ -13,14 +13,14 @@ public:
     CFaderBase();
     virtual ~CFaderBase();
     virtual s32 GetBrightness() = 0;
-    virtual void SetBrightness(s32 a1) = 0;
+    virtual void SetBrightness(s32 brightness) = 0;
     void Reset();
-    void Update(s32 a1);
+    void Update(s32 frames);
     void WriteBrightness();
     void ComputeBrightness();
-    void StartFade(s32 a1, s16 a2, s32 a3);
-    void StartFadeIn(s32 a1, s32 a2);
-    void StartFadeOut(s32 a1, s32 a2);
+    void StartFade(s32 frames, s16 startBrightness, s32 endBrightness);
+    void StartFadeIn(s32 frames, s32 newMode);
+    void StartFadeOut(s32 frames, s32 newMode);
     BOOL IsFadedOut();
 
     /* 04 */ BOOL mIsStarted;
@@ -44,22 +44,22 @@ class CFaderSub : public CFaderBase {
 public:
     virtual ~CFaderSub() {}
     virtual s32 GetBrightness();
-    virtual void SetBrightness(s32 a1);
+    virtual void SetBrightness(s32 brightness);
 };
 
 class ScreenFaders {
 public:
     ScreenFaders();
     ~ScreenFaders();
-    void StartFadeIn(s32 a1, s32 a2, s32 a3);
-    void StartFadeOut(s32 a1, s32 a2, s32 a3);
-    BOOL IsFadedOut(s32 a1);
-    void SetMinBrightness(s32 a1);
-    s32 GetBrightness(s32 a1);
-    void SetMaxBrightness(s32 a1);
-    BOOL IsFading(s32 a1);
+    void StartFadeIn(s32 screen, s32 frames, s32 mode);
+    void StartFadeOut(s32 screen, s32 frames, s32 mode);
+    BOOL IsFadedOut(s32 screen);
+    void SetMinBrightness(s32 screen);
+    s32 GetBrightness(s32 screen);
+    void SetMaxBrightness(s32 screen);
+    BOOL IsFading(s32 screen);
     void Init();
-    void Update(s32 a1);
+    void Update(s32 frames);
     void Release();
     void WriteBrightness();
 

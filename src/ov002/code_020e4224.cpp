@@ -68,7 +68,7 @@ CFieldTeleportState gFieldTeleportState;
 struct TeleportDestination *FindTeleportDestination(s32 areaKey) {
     struct TeleportDestination *destination = NULL;
 
-    if (gSaveData.GetSaveValue_inline()->mChapter >= 0x2a && areaKey == 0x21) {
+    if (gSaveData.GetBlock()->mChapter >= 0x2a && areaKey == 0x21) {
         destination = &gTeleportDestinations[9];
     } else {
         for (u32 i = 0; i < 0xa; i++) {
@@ -150,7 +150,7 @@ void CFieldTeleportState::Leave(CFieldContext *context) {
 }
 
 static inline void SetPartyAbsorbing(s32 isAbsorbing) {
-    if (gSaveData.GetSaveValue_inline()->mShowsPartner) {
+    if (gSaveData.GetBlock()->mShowsPartner) {
         gFieldPartyManage.SetAbsorbing(isAbsorbing, ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON);
     } else {
         gFieldPartyManage.SetAbsorbing(isAbsorbing, ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS);

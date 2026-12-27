@@ -50,7 +50,7 @@ struct ScriptTables {
 struct MultiQuestResult {
     MultiQuestResult();
     ~MultiQuestResult() {}
-    BOOL AddPartnerPokemonId(s32 a1);
+    BOOL AddPartnerPokemonId(s32 pokemonId);
     /* 00 */ s32 mQuestId;
     /* 04 */ s32 mQuestState;
     /* 08 */ s32 mPartnerPokemonIds[9];
@@ -188,26 +188,26 @@ public:
     ScriptRunner() {}
     ~ScriptRunner() {}
     void Reset();
-    void Init(u8 *a1, s32 a2);
-    struct ScriptImport *ResolveImport(s32 a);
-    s32 ExecInstructions(s32 a);
-    BOOL StartNamedFunction(struct ScriptBlock *a1, const void *a2);
-    s32 RunFunction(struct ScriptBlock *a1, s32 a2, s32 a3);
-    s32 RunNamedFunction(struct ScriptBlock *a1, const void *a2, s32 a3);
-    void PushCall(struct ScriptBlock *a1, s32 a2);
-    void PushCallWrapper(struct ScriptBlock *a1, s32 a2);
+    void Init(u8 *stack, s32 stackSize);
+    struct ScriptImport *ResolveImport(s32 importIndex);
+    s32 ExecInstructions(s32 count);
+    BOOL StartNamedFunction(struct ScriptBlock *block, const void *name);
+    s32 RunFunction(struct ScriptBlock *block, s32 code, s32 unused);
+    s32 RunNamedFunction(struct ScriptBlock *block, const void *name, s32 unused);
+    void PushCall(struct ScriptBlock *block, s32 code);
+    void PushCallWrapper(struct ScriptBlock *block, s32 code);
 
-    ActionScriptArgs *Reset_inline() {
+    ActionScriptArgs *ReserveStackPair() {
         mStackTop -= 2;
         return (ActionScriptArgs *) mStackTop;
     }
 
-    inline void ExecInstructions_inline(const void *a) {
-        *mCallStackTop++ = (s32) a;
+    inline void PushCallStack(const void *value) {
+        *mCallStackTop++ = (s32) value;
     }
 
-    inline void ExecInstructions_inline2(s32 a) {
-        *--mStackTop = a;
+    inline void PushStack(s32 value) {
+        *--mStackTop = value;
     }
 
     /* 00 */ s32 *mCode;
@@ -225,66 +225,66 @@ class ScriptRunner;
 struct Unk01ff8050B;
 struct ReportedPrintArgs;
 
-static inline s32 FindFunctionCode_inline(s8 a0) {
-    if (a0 >= '0' && a0 <= '9') {
-        return a0 - '0' + 1;
+static inline s32 GetCharCode(s8 character) {
+    if (character >= '0' && character <= '9') {
+        return character - '0' + 1;
     }
-    if (a0 >= 'A' && a0 <= 'Z') {
-        return a0 - 'A' + 11;
+    if (character >= 'A' && character <= 'Z') {
+        return character - 'A' + 11;
     }
-    if (a0 >= 'a' && a0 <= 'z') {
-        return a0 - 'a' + 11;
+    if (character >= 'a' && character <= 'z') {
+        return character - 'a' + 11;
     }
-    if (a0 == '_') {
+    if (character == '_') {
         return 0x25;
     }
-    if (a0 == '-') {
+    if (character == '-') {
         return 0x26;
     }
-    if (a0 == '/') {
+    if (character == '/') {
         return 0x27;
     }
     return 0;
 }
 
-static inline s32 FindFunctionCode_inline2(const s8 *&a0) {
+static inline s32 TakeCharCode(const s8 *&name) {
     s32 v1;
 
-    v1 = FindFunctionCode_inline(*a0);
+    v1 = GetCharCode(*name);
     if (v1 != 0) {
-        a0++;
+        name++;
     }
     return v1;
 }
 
-static inline s32 FindFunctionCode_inline3(const s8 *&a0) {
+static inline s32 TakeNameWord(const s8 *&name) {
     s32 v1;
 
-    v1 = FindFunctionCode_inline2(a0);
+    v1 = TakeCharCode(name);
     v1 *= 0x28;
-    v1 += FindFunctionCode_inline2(a0);
+    v1 += TakeCharCode(name);
     v1 *= 0x28;
-    v1 += FindFunctionCode_inline2(a0);
+    v1 += TakeCharCode(name);
     v1 *= 0x28;
-    v1 += FindFunctionCode_inline2(a0);
+    v1 += TakeCharCode(name);
     v1 *= 0x28;
-    v1 += FindFunctionCode_inline2(a0);
+    v1 += TakeCharCode(name);
     v1 *= 0x28;
-    v1 += FindFunctionCode_inline2(a0);
+    v1 += TakeCharCode(name);
     return v1;
 }
 
 struct ScriptNameWords {
     ScriptNameWords(const s8 *a1) {
-        FindFunctionCode_inline4(a1);
+        SetFromName(a1);
     }
 
-    void FindFunctionCode_inline4(const s8 *a1) {
+    void SetFromName(const s8 *name) {
         s32 *v1;
 
         v1 = &mFirstWord;
-        *v1++ = FindFunctionCode_inline3(a1);
-        *v1 = FindFunctionCode_inline3(a1);
+        *v1++ = TakeNameWord(name);
+        *v1 = TakeNameWord(name);
     }
 
     /* 0 */ s32 mFirstWord;

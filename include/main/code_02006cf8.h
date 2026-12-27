@@ -11,19 +11,19 @@ class COBJText : public CTextBase {
 public:
     COBJText();
     virtual ~COBJText();
-    virtual void InitBoxes(s32 a1);
-    virtual void PrintText(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6);
-    virtual void PrintChar(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6, s32 a7);
-    virtual u8 *GetChar(s32 a1, const void *a2, s32 a3);
-    virtual s32 GetStringWidth(s32 a1, void *a2);
-    virtual void ClearBox(s32 a1, s32 a2);
-    virtual void ClearBoxArea(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    virtual void InitBoxes(s32 count);
+    virtual void PrintText(s32 index, s32 left, s32 top, s32 color, const void *text, s32 centered);
+    virtual void PrintChar(s32 index, s32 left, s32 top, s32 color, const void *text, s32 charIndex, s32 centered);
+    virtual u8 *GetChar(s32 index, const void *text, s32 charIndex);
+    virtual s32 GetStringWidth(s32 fontId, void *text);
+    virtual void ClearBox(s32 index, s32 color);
+    virtual void ClearBoxArea(s32 index, s32 color, s32 left, s32 top, s32 width, s32 height);
     virtual s32 func_v9(s32 a1);
-    virtual void ArrangeBox(s32 a1);
-    virtual void SetInsertId(s32 a1, s32 a2);
-    virtual void GetInsertId(s32 a1);
-    void SetBoxPosition(s32 a1, s32 a2, s32 a3);
-    void SetBoxDoubleSize(s32 a1, BOOL a2);
+    virtual void ArrangeBox(s32 index);
+    virtual void SetInsertId(s32 slot, s32 insertId);
+    virtual void GetInsertId(s32 slot);
+    void SetBoxPosition(s32 index, s32 a2, s32 a3);
+    void SetBoxDoubleSize(s32 index, BOOL isDoubleSize);
     void Release();
 
     /* 04 */ NNSG2dFont *mFont;

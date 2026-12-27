@@ -371,8 +371,8 @@ void CSkyCaptureState::SpawnNextPokemon(CSkyContext *context) {
     SkyPokemonPosition pos = *(SkyPokemonPosition *) &groupEntry->mCellBankIndex;
     if (pos.x < 0) {
         pos.y >>= 0xc;
-        radius = data_020c20bc_inline(pos.y + 1);
-        angle = (u16) (0x7fff & data_020c20bc_inline(0));
+        radius = RandGlobal16(pos.y + 1);
+        angle = (u16) (0x7fff & RandGlobal16(0));
         sinCosTable = FX_SinCosTable_;
         pos.x = radius * sinCosTable[angle >> 4 << 1] + 0x80000;
         pos.y = radius * sinCosTable[(angle >> 4 << 1) + 1] + 0x60000;
@@ -425,7 +425,7 @@ void CSkyCaptureState::UpdateRatiButton(CSkyContext *context) {
         return;
     }
     mRatiTimer = 0xb4;
-    if (data_020c20bc_inline(mRatiRange) >= mRatiChance) {
+    if (RandGlobal16(mRatiRange) >= mRatiChance) {
         return;
     }
     mRatiRange = mRatiStartRange;

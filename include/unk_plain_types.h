@@ -63,7 +63,7 @@ struct ChapterStartRow {
 
 struct ArcMotion {
 #ifdef __cplusplus
-    s32 Advance(s32 a1);
+    s32 Advance(s32 ignoresDuration);
 #endif
     /* 00 */ s32 mRemainingFrames;
     /* 04 */ s32 mHeight;

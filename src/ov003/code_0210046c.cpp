@@ -440,7 +440,7 @@ void CSkyContext::Update(s32 frames) {
         mLoadingMessageFile = NULL;
     }
     CActorDataManage *dataManage = &mActorDataManage;
-    if (dataManage->TrySetupPlayer_inline()) {
+    if (dataManage->IsBusy()) {
         mActorDataManage.UpdateRequests();
     }
 }
@@ -657,7 +657,7 @@ struct LoadedMessageFile *CStaffrollContext::LoadMessageFile(s32 fileId) {
 }
 
 static inline u16 rand02101a88(s32 a) {
-    return data_020c20bc_inline(a);
+    return RandGlobal16(a);
 }
 void CSkyContext::UpdateShake() {
     if ((mFlags & 0x40) != 0) {

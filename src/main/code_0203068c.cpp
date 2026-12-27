@@ -27,7 +27,7 @@ static inline s32 FX_Div_i(s32 a, s32 b) {
 
 void ScaleAnim::AdvanceRandomly(s32 range) {
     struct ScaleAnim copy = *this;
-    u16 stepCount = data_020c20bc_inline(range);
+    u16 stepCount = RandGlobal16(range);
 
     for (s32 i = 0; i < stepCount; i++) {
         copy.AdvanceUniform(1);

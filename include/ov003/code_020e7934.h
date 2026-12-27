@@ -40,9 +40,9 @@ struct CaptureDeltaFanTable {
 class CCaptureDeltaPolygon : public CDrawable {
 public:
     virtual ~CCaptureDeltaPolygon() {}
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    void Setup(Vec2 *a1, s32 a2);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *view);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    void Setup(Vec2 *corners, s32 count);
     void DrawTriangle();
     void DrawQuad();
     void DrawConcave();
@@ -80,9 +80,9 @@ struct TextureView {
     /* 00c */ s32 mVramKey;
 };
 
-static inline struct TextureView *func_ov003_020e7934_inline(struct ActorDataView *c, u32 i) {
-    if (c->mChars && i < c->mCharsCount) {
-        return c->mChars[i];
+static inline struct TextureView *GetDataCharsTexture(struct ActorDataView *data, u32 index) {
+    if (data->mChars && index < data->mCharsCount) {
+        return data->mChars[index];
     }
     return NULL;
 }

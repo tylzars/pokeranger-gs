@@ -189,9 +189,9 @@ void CFieldContext::InitField(FieldMapParams *params) {
     mChapterMessageBuffer = (struct Unk0200bb78 **) AllocMemory(0x9000, 4);
     mChapterMessageFile = new LoadedMessageFile();
     {
-        s32 e = gSaveData.GetSaveValue_inline()->mChapter;
+        s32 e = gSaveData.GetBlock()->mChapter;
 
-        if (gSaveData.GetSaveValue_inline()->mIsDownloadMission) {
+        if (gSaveData.GetBlock()->mIsDownloadMission) {
             LoadDownloadedChapterFiles(e);
         } else {
             LoadChapterFiles(e);
@@ -212,7 +212,7 @@ void CFieldContext::InitField(FieldMapParams *params) {
     {
         s32 e = GetPlayerGaugeMax(-1);
 
-        mPlayerGauge->func_ov002_020d4140_inline(e);
+        mPlayerGauge->SetGaugeMax(e);
     }
     {
         s32 e = GetGauge(-1);
@@ -221,7 +221,7 @@ void CFieldContext::InitField(FieldMapParams *params) {
     }
     if (mStateId != 1) {
         gauge = mPlayerGauge;
-        gauge->func_ov002_020d4140_inline2();
+        gauge->HideIfNoValueEffect();
     }
     mPlayer = new CFieldPlayer();
     mPlayer->mPlayerVramBlock = GetPlayerVramBlock();
@@ -244,15 +244,15 @@ void CFieldContext::InitField(FieldMapParams *params) {
     effects = &gFieldEventActorManage;
     effects->InitActors(16);
     if (params->mMapKind != 1) {
-        actorData = mPlayerDataManage.FindOrLoadData(gSaveData.GetSaveValue_inline2() ? 0x6ac : 0x6a1, 0x40b9b, 12, 0,
-                                                     0, 0, 0, 0, 0);
+        actorData =
+            mPlayerDataManage.FindOrLoadData(gSaveData.GetPlayerSex() ? 0x6ac : 0x6a1, 0x40b9b, 12, 0, 0, 0, 0, 0, 0);
         mPlayer->EnableFootSteps(0x1cc, 24);
-        mPlayer->func_ov002_020d4140_inline(0, 0);
+        mPlayer->SetFootStepEffectPosition(0, 0);
     } else {
-        actorData = mPlayerDataManage.FindOrLoadData(gSaveData.GetSaveValue_inline2() ? 0x6ad : 0x6a2, 0x40b9b, 12, 0,
-                                                     0, 0, 0, 0, 0);
+        actorData =
+            mPlayerDataManage.FindOrLoadData(gSaveData.GetPlayerSex() ? 0x6ad : 0x6a2, 0x40b9b, 12, 0, 0, 0, 0, 0, 0);
         mPlayer->EnableFootSteps(0x1cc, 64);
-        mPlayer->func_ov002_020d4140_inline(0, -24);
+        mPlayer->SetFootStepEffectPosition(0, -24);
     }
     mPlayer->mPlayerData = actorData;
     if (params->mRideFileId != -1) {
@@ -268,8 +268,8 @@ void CFieldContext::InitField(FieldMapParams *params) {
     {
         u16 f;
 
-        rideKind = gSaveData.GetSaveValue_inline()->mRideKind;
-        f = gSaveData.GetSaveValue_inline()->mRideScore;
+        rideKind = gSaveData.GetBlock()->mRideKind;
+        f = gSaveData.GetBlock()->mRideScore;
 
         if (rideKind >= 0) {
             stepSeqArc = -1;
@@ -296,7 +296,7 @@ void CFieldContext::InitField(FieldMapParams *params) {
             mPlayer->mRideScore = f;
             if (stepSeqArc >= 0 && stepInterval > 0) {
                 mPlayer->EnableFootSteps(stepSeqArc, stepInterval);
-                mPlayer->func_ov002_020d4140_inline(0, 0);
+                mPlayer->SetFootStepEffectPosition(0, 0);
             }
             mPlayerGauge->SetButtonVariant(1);
             mPlayer->mSpeed = 0;
@@ -312,8 +312,7 @@ void CFieldContext::InitField(FieldMapParams *params) {
     mCompanions.Init(mPlayer, NULL);
     mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, TRUE);
     if ((saveData->GetSaveValue(11) || saveData->GetSaveValue(18) || saveData->GetSaveValue(19)) &&
-        !gSaveData.GetSaveValue_inline()->mIsLeftButtonLocked && params->mMapKind == 0 &&
-        !gSaveData.GetSaveValue_inline()->mUnk_00_7) {
+        !gSaveData.GetBlock()->mIsLeftButtonLocked && params->mMapKind == 0 && !gSaveData.GetBlock()->mUnk_00_7) {
         mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
     } else {
         mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
@@ -562,7 +561,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
     mIsRide0JumpPointsClear = FALSE;
     mIsRide2JumpPointsClear = FALSE;
     SaveData *saveData = &gSaveData;
-    saveData->GetSaveValue_inline()->mUnk_00_14 = 0;
+    saveData->GetBlock()->mUnk_00_14 = 0;
     if (mUpdateFlags & 2) {
         if ((GetActiveFlags() & 1) && mPlayer->mEnabled) {
             if (mStateId == 1) {
@@ -572,18 +571,16 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
             }
         }
         if ((GetActiveFlags() & 4) && mPartnerPokemon != NULL && mPartnerPokemon->mEnabled &&
-            !gSaveData.GetSaveValue_inline()->mIsPartnerHidden && isUpdatingCompanions) {
-            mPartnerPokemon->mIsPartnerShown = gSaveData.GetSaveValue_inline()->mShowsPartner;
+            !gSaveData.GetBlock()->mIsPartnerHidden && isUpdatingCompanions) {
+            mPartnerPokemon->mIsPartnerShown = gSaveData.GetBlock()->mShowsPartner;
             mPartnerPokemon->Update(frames);
         }
         if ((GetActiveFlags() & 0x10) && mMapKind != 6 && mMapKind != 5 && mMapKind != 0xb &&
-            !gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed && !gSaveData.GetSaveValue_inline()->mIsPartyHidden &&
-            isUpdatingCompanions) {
+            !gSaveData.GetBlock()->mIsPartyAbsorbed && !gSaveData.GetBlock()->mIsPartyHidden && isUpdatingCompanions) {
             CActorManage *v1 = &gFieldPartyManage;
             v1->UpdateActors(frames);
         }
-        if ((GetActiveFlags() & 0x40000) && !gSaveData.GetSaveValue_inline()->mIsPartyNpcHidden &&
-            isUpdatingCompanions) {
+        if ((GetActiveFlags() & 0x40000) && !gSaveData.GetBlock()->mIsPartyNpcHidden && isUpdatingCompanions) {
             CActorManage *v2 = &gFieldPartyNpcManage;
             v2->UpdateActors(frames);
         }
@@ -612,9 +609,9 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
 
             if (p != NULL) {
                 if (p->mEnabled) {
-                    gSaveData.GetSaveValue_inline()->mEnabledNpcBits |= 1 << i;
+                    gSaveData.GetBlock()->mEnabledNpcBits |= 1 << i;
                 } else {
-                    gSaveData.GetSaveValue_inline()->mEnabledNpcBits &= ~(1 << i);
+                    gSaveData.GetBlock()->mEnabledNpcBits &= ~(1 << i);
                 }
             }
         }
@@ -655,7 +652,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
         gSoundManager.LoadSeqGroup(0x55);
         gSoundManager.StartSeq(0x54, 0);
         SetScriptFunction("sToCapture", FALSE, 0);
-        func_ov002_020dfacc_inline(7, 0);
+        SetNextState(7, 0);
         mEffectManage.mCaptureSceneArg = -1;
         gSaveData.SetSceneArg(0, -1);
         gSaveData.SetSceneArg(1, -1);
@@ -663,11 +660,11 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
         mUpdateFlags &= ~3;
     }
     if (!GetGauge(-1) && mIsGameOver == 0 && mStateId == 1) {
-        func_ov002_020dfacc_inline(0x16, 0);
+        SetNextState(0x16, 0);
         mIsGameOver = TRUE;
     }
     if (mStateId == 1) {
-        gSaveData.GetSaveValue_inline()->mMapFrames += frames;
+        gSaveData.GetBlock()->mMapFrames += frames;
         saveData->AdvanceScriptTimer(frames);
     }
     CActorManage *v3 = &gTutorialManage;
@@ -770,7 +767,7 @@ void CFieldContext::AddFieldDrawables() {
     CFieldActorEffectManage *v9;
 
     if ((GetActiveFlags() & 8) != 0) {
-        SaveBlock *k = gSaveData.GetSaveValue_inline();
+        SaveBlock *k = gSaveData.GetBlock();
         if ((k->mShowsPartner != 0 || mMapKind == 0xa) && (v3 = mPartnerPokemon) && v3->mEnabled != 0 &&
             k->mIsPartnerHidden == 0) {
             v3->Draw();
@@ -778,12 +775,12 @@ void CFieldContext::AddFieldDrawables() {
     }
     v4 = GetActiveFlags();
     if ((v4 & 0x20) != 0 && (v4 = mMapKind) != 6 && v4 != 5 && v4 != 0xb) {
-        SaveBlock *q = gSaveData.GetSaveValue_inline();
+        SaveBlock *q = gSaveData.GetBlock();
         if (q->mIsPartyAbsorbed == 0 && q->mIsPartyHidden == 0) {
             gFieldPartyManage.Draw();
         }
     }
-    if ((GetActiveFlags() & 0x80000) != 0 && gSaveData.GetSaveValue_inline()->mIsPartyNpcHidden == 0) {
+    if ((GetActiveFlags() & 0x80000) != 0 && gSaveData.GetBlock()->mIsPartyNpcHidden == 0) {
         gFieldPartyNpcManage.Draw();
     }
     if ((GetActiveFlags() & 0x800) != 0) {
@@ -951,9 +948,9 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
             mUnk_21b8 = 0;
         }
     }
-    playerFileId = params->mMapKind != 1 ? (gSaveData.GetSaveValue_inline()->mPlayerSex & 0xff) != 0 ? 0x6ac : 0x6a1
-                   : (gSaveData.GetSaveValue_inline()->mPlayerSex & 0xff) != 0 ? 0x6ad
-                                                                               : 0x6a2;
+    playerFileId = params->mMapKind != 1 ? (gSaveData.GetBlock()->mPlayerSex & 0xff) != 0 ? 0x6ac : 0x6a1
+                   : (gSaveData.GetBlock()->mPlayerSex & 0xff) != 0 ? 0x6ad
+                                                                    : 0x6a2;
     playerData = mPlayer->mPlayerData;
     if (playerData) {
         oldFileId = playerData->mFileId;
@@ -1031,9 +1028,9 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
                     v28->SetAnim(0x40000, 0);
                     v29 = mPlayer;
                     v29->mFieldFlags = v29->mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
-                    gSaveData.GetSaveValue_inline()->mIsPartyHidden = TRUE;
-                    gSaveData.GetSaveValue_inline()->mIsPartnerHidden = TRUE;
-                    gSaveData.GetSaveValue_inline()->mIsPartyNpcHidden = TRUE;
+                    gSaveData.GetBlock()->mIsPartyHidden = TRUE;
+                    gSaveData.GetBlock()->mIsPartnerHidden = TRUE;
+                    gSaveData.GetBlock()->mIsPartyNpcHidden = TRUE;
                 }
             }
             break;
@@ -1720,11 +1717,11 @@ void CFieldContext::PrepareMapChange(s32 mapId) {
         for (i = 0; i < saveData->GetPartyCount(party); i++) {
             objectId = saveData->GetPartyObjectId(i, party);
             if (mapId == (0xfff & (objectId >> 0x10))) {
-                gSaveData.GetSaveValue_inline()->mDisabledWildPokemonBits |= 1 << (u16) objectId;
+                gSaveData.GetBlock()->mDisabledWildPokemonBits |= 1 << (u16) objectId;
             }
         }
     }
-    gSaveData.GetSaveValue_inline()->mMapId = mapId;
+    gSaveData.GetBlock()->mMapId = mapId;
 }
 
 typedef s32 (*FN)(...);
@@ -1734,7 +1731,7 @@ void CFieldContext::FinishMapChange() {
     s32 i;
 
     for (i = 0; i < 0x20; i++) {
-        if (gSaveData.GetSaveValue_inline()->func_ov002_020d1cec_inline2(i)) {
+        if (gSaveData.GetBlock()->IsWildPokemonDisabled(i)) {
             wildPokemon = mWildPokemonManage->GetActor(i);
             if (wildPokemon) {
                 wildPokemon->Disable();
@@ -1754,8 +1751,7 @@ void CFieldContext::FinishMapChange() {
     }
     mMapEventScript.RunEnter();
     if ((gSaveData.GetSaveValue(11) || gSaveData.GetSaveValue(18) || gSaveData.GetSaveValue(19)) &&
-        !gSaveData.GetSaveValue_inline()->mIsLeftButtonLocked && mMapKind == 0 &&
-        !gSaveData.GetSaveValue_inline()->mUnk_00_7) {
+        !gSaveData.GetBlock()->mIsLeftButtonLocked && mMapKind == 0 && !gSaveData.GetBlock()->mUnk_00_7) {
         mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
     } else {
         mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
@@ -1788,7 +1784,7 @@ void CFieldContext::JumpToPosition(s32 mapId, s32 x, s32 y, u16 angle, s32 commu
     a0->PrepareMapChange(mapId);
     params = (a0->GetMapParams());
     MIi_CpuClearFast(0, params, 0xac);
-    gFieldMapDataManage.func_ov002_020d1cec_inline(mapId, params);
+    gFieldMapDataManage.ReadMapDataWrapper(mapId, params);
     params->mStartX = x;
     params->mStartY = y;
     objectIdBase = mapId << 0x10;
@@ -1811,7 +1807,7 @@ void CFieldContext::JumpToChapterStart(s32 chapter) {
     LoadChapterFiles(chapter);
     params = (GetMapParams());
     MIi_CpuClearFast(0, params, 0xac);
-    gFieldMapDataManage.func_ov002_020d1cec_inline(chapterRow->mMapId, params);
+    gFieldMapDataManage.ReadMapDataWrapper(chapterRow->mMapId, params);
     params->mStartX = chapterRow->mX;
     params->mStartY = chapterRow->mY;
     params->mFacingAngle = 0x4000;
@@ -1966,11 +1962,11 @@ s32 CFieldContext::GetPlayerGaugeMax(s32 aid) {
 }
 
 s32 CFieldContext::GetGauge(s32 a1) {
-    return (gSaveData.GetSaveValue_inline()->mGauge ^ gSaveData.GetSaveValue_inline()->mGaugeKey) & 0xff;
+    return (gSaveData.GetBlock()->mGauge ^ gSaveData.GetBlock()->mGaugeKey) & 0xff;
 }
 
 s32 CFieldContext::GetSecondGauge(s32 a) {
-    return gSaveData.GetSaveValue_inline()->mSecondGauge;
+    return gSaveData.GetBlock()->mSecondGauge;
 }
 
 s32 CFieldContext::GetPlayerSecondGaugeMax(s32 a) {
@@ -1978,7 +1974,7 @@ s32 CFieldContext::GetPlayerSecondGaugeMax(s32 a) {
 }
 
 void CFieldContext::SetGaugeMax(s32 gaugeMax, s32 a2) {
-    mPlayerGauge->func_ov002_020d4140_inline(gaugeMax);
+    mPlayerGauge->SetGaugeMax(gaugeMax);
 }
 
 void CFieldContext::SetGauge(s32 gauge, s32 a2) {
@@ -1987,13 +1983,13 @@ void CFieldContext::SetGauge(s32 gauge, s32 a2) {
 }
 
 void CFieldContext::SetSecondGauge(s32 secondGauge) {
-    gSaveData.GetSaveValue_inline()->mSecondGauge = secondGauge;
+    gSaveData.GetBlock()->mSecondGauge = secondGauge;
 }
 
 void CFieldContext::func_v28() {}
 
 s32 CFieldContext::GetMapFrames() {
-    return gSaveData.GetSaveValue_inline()->mMapFrames;
+    return gSaveData.GetBlock()->mMapFrames;
 }
 
 s32 CFieldContext::GetCaptureBgIndex() {
@@ -2052,15 +2048,15 @@ s32 CFieldContext::ComputeDistanceVolume(struct Vec2 *position, s32 minVolume, s
 }
 
 void CFieldContext::SetReturnPoint(s32 x, s32 y) {
-    gSaveData.GetSaveValue_inline()->mReturnPoint.Set(x, y);
+    gSaveData.GetBlock()->mReturnPoint.Set(x, y);
 }
 
 s32 CFieldContext::GetReturnPointX() {
-    return (s16) gSaveData.GetSaveValue_inline()->mReturnPoint.x;
+    return (s16) gSaveData.GetBlock()->mReturnPoint.x;
 }
 
 s32 CFieldContext::GetReturnPointY() {
-    return (s16) gSaveData.GetSaveValue_inline()->mReturnPoint.y;
+    return (s16) gSaveData.GetBlock()->mReturnPoint.y;
 }
 
 s32 CFieldContext::GetActiveFlags() {
@@ -2095,16 +2091,16 @@ void CFieldContext::ReleaseParty() {
     ClearPartySlots();
 }
 
-static inline s32 LoadParty_inline(s32 a) {
-    return (a << 12) / 64;
+static inline s32 ToShadowScale(s32 paramScale) {
+    return (paramScale << 12) / 64;
 }
 
-static inline void LoadParty_inline2(CFieldActor *a, s32 b, PokeParam *c) {
-    if (b == 1) {
-        a->mShadow.Disable();
+static inline void SetPartyShadow(CFieldActor *actor, s32 party, PokeParam *pokemonParam) {
+    if (party == 1) {
+        actor->mShadow.Disable();
     } else {
-        a->func_ov002_020e71a8_inline(LoadParty_inline(c->mShadowScale));
-        a->ShowShadow();
+        actor->SetUniformShadowScale(ToShadowScale(pokemonParam->mShadowScale));
+        actor->ShowShadow();
     }
 }
 
@@ -2154,11 +2150,11 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             p->mDrawImp.mPolygonId = 2;
             p->mIsPartner = 1;
             p->mTouchable.mPriority = 0x3000;
-            LoadParty_inline2(p, party, c);
+            SetPartyShadow(p, party, c);
             CFieldCompanionState *q = (CFieldCompanionState *) mPartnerPokemon->mState;
             ((CFieldPartnerPokemonState *) q)
-                ->LoadParty_inline((c->mBodyWidth / 2 + 1) << 12, (c->mBodyHeight / 2 + 1) << 12);
-            q->LoadParty_inline2(-((c->mBodyWidth / 2 + 10) << 12), -((c->mBodyHeight / 2 + 5) << 12));
+                ->SetSpotDistance((c->mBodyWidth / 2 + 1) << 12, (c->mBodyHeight / 2 + 1) << 12);
+            q->SetFollowOffset(-((c->mBodyWidth / 2 + 10) << 12), -((c->mBodyHeight / 2 + 5) << 12));
             ((CFieldPartnerPokemonState *) q)->mCollisionRadius = (c->mCollisionRadius / 2) << 12;
         }
     }
@@ -2191,7 +2187,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             p->mDrawImp.mPolygonId = 4;
             p->mTouchable.mPriority = 0x4000;
             GetCompanions(-1)->AddFollower(p);
-            LoadParty_inline2(p, party, c);
+            SetPartyShadow(p, party, c);
         }
     }
     if (party != 0) {
@@ -2205,18 +2201,18 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
         if (p != NULL) {
             struct ActorData *r;
 
-            if (gSaveData.GetSaveValue_inline()->mPartyNpcIds[i] != 0x7fff) {
-                PartyNpcParam *c = gPartyNpcParamTable.GetEntry(gSaveData.GetSaveValue_inline()->mPartyNpcIds[i]);
+            if (gSaveData.GetBlock()->mPartyNpcIds[i] != 0x7fff) {
+                PartyNpcParam *c = gPartyNpcParamTable.GetEntry(gSaveData.GetBlock()->mPartyNpcIds[i]);
                 r = mPartyDataManage.FindOrLoadData(c->mActorNumber + 0x82c, 3, 12, GetPartyNpcActorBuffer(i),
                                                     GetPartyNpcActorBufferSize(i), 0, 0, 0, 0);
             } else {
-                s32 e = gSaveData.GetSaveValue_inline2() == 0 ? 0x6ac : 0x6a1;
+                s32 e = gSaveData.GetPlayerSex() == 0 ? 0x6ac : 0x6a1;
                 r = mPartyDataManage.FindOrLoadData(e, 3, 12, GetPartyNpcActorBuffer(i), GetPartyNpcActorBufferSize(i),
                                                     0, 0, 0, 0);
             }
             p->SetData(r, GetPartyNpcVramBlock(i));
-            p->mUnk_08 = gSaveData.GetSaveValue_inline()->mPartyNpcObjectIds[i];
-            p->SetTouchFunction(gSaveData.GetSaveValue_inline()->mPartyNpcNames[i]);
+            p->mUnk_08 = gSaveData.GetBlock()->mPartyNpcObjectIds[i];
+            p->SetTouchFunction(gSaveData.GetBlock()->mPartyNpcNames[i]);
             p->Enable();
             p->SetPosition(GetPlayer(-1)->GetPosition());
             p->SetAnim(1, 0);
@@ -2363,7 +2359,7 @@ s32 CFieldContext::UpdatePartyLoad() {
         case 5: {
             s32 a = mPartyLoadIndex;
             if (a < gSaveData.GetPartyNpcCount()) {
-                SaveBlock *b = gSaveData.GetSaveValue_inline();
+                SaveBlock *b = gSaveData.GetBlock();
                 if (b->mPartyNpcIds[a] != 0x7fff) {
                     PartyNpcParam *c = gPartyNpcParamTable.GetEntry(b->mPartyNpcIds[a]);
                     s32 d = GetPartyNpcActorBuffer(mPartyLoadIndex);
@@ -2385,8 +2381,8 @@ s32 CFieldContext::UpdatePartyLoad() {
                 CFieldActor *a = (CFieldActor *) gFieldPartyNpcManage.AddActor(GetPartyNpc(mPartyLoadIndex), FALSE);
                 struct ActorData *b = mPartyLoader.mData;
                 a->SetData(b, GetPartyNpcVramBlock(mPartyLoadIndex));
-                a->mUnk_08 = gSaveData.GetSaveValue_inline()->mPartyNpcObjectIds[mPartyLoadIndex];
-                a->SetTouchFunction(gSaveData.GetSaveValue_inline()->mPartyNpcNames[mPartyLoadIndex]);
+                a->mUnk_08 = gSaveData.GetBlock()->mPartyNpcObjectIds[mPartyLoadIndex];
+                a->SetTouchFunction(gSaveData.GetBlock()->mPartyNpcNames[mPartyLoadIndex]);
                 CFieldPlayer *c = GetPlayer(-1);
                 a->SetPosition(c->GetPosition());
                 a->SetAnim(1, 0);
@@ -2779,11 +2775,11 @@ void CFieldContext::SaveWildPokemonStates() {
     for (i = 0; i < count; i++) {
         wildPokemon = wildPokemons->GetActor(i);
         if (wildPokemon != NULL) {
-            wildPokemon->SaveState(&gSaveData.GetSaveValue_inline()->mWildPokemonStates[i].mState);
+            wildPokemon->SaveState(&gSaveData.GetBlock()->mWildPokemonStates[i].mState);
         }
     }
-    gSaveData.GetSaveValue_inline()->mWildPokemonStateMapId = mMapId;
-    gSaveData.GetSaveValue_inline()->mHasWildPokemonStates = 1;
+    gSaveData.GetBlock()->mWildPokemonStateMapId = mMapId;
+    gSaveData.GetBlock()->mHasWildPokemonStates = 1;
 }
 
 void CFieldContext::RestoreWildPokemonStates() {
@@ -2793,9 +2789,9 @@ void CFieldContext::RestoreWildPokemonStates() {
     CActor *wildPokemon;
 
     CFieldActorManage *wildPokemons = mWildPokemonManage;
-    if (gSaveData.GetSaveValue_inline()->mHasWildPokemonStates != 0) {
+    if (gSaveData.GetBlock()->mHasWildPokemonStates != 0) {
         mapId = mMapId;
-        gSaveData.GetSaveValue_inline()->mWildPokemonStateMapId = mapId;
+        gSaveData.GetBlock()->mWildPokemonStateMapId = mapId;
         if (mapId != 0) {
             count = wildPokemons->mActorCount;
             if (count > 0x16) {
@@ -2804,13 +2800,13 @@ void CFieldContext::RestoreWildPokemonStates() {
             for (i = 0; i < count; i++) {
                 wildPokemon = wildPokemons->GetActor(i);
                 if (wildPokemon != NULL) {
-                    wildPokemon->RestoreState(&gSaveData.GetSaveValue_inline()->mWildPokemonStates[i].mState);
+                    wildPokemon->RestoreState(&gSaveData.GetBlock()->mWildPokemonStates[i].mState);
                 }
             }
         }
     }
-    gSaveData.GetSaveValue_inline()->mWildPokemonStateMapId = -1;
-    gSaveData.GetSaveValue_inline()->mHasWildPokemonStates = 0;
+    gSaveData.GetBlock()->mWildPokemonStateMapId = -1;
+    gSaveData.GetBlock()->mHasWildPokemonStates = 0;
 }
 
 void *CFieldContextP::GetState(s32 stateId) {

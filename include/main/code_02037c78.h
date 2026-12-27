@@ -22,19 +22,20 @@ extern const struct AlphaRampPreset gMassEmitterFadeOutRamp;
 
 // turns `a` by `b` degrees and adds the point of a1: the pair comes in by value (its copy is the dead 8 bytes on the
 // stack)
-static inline void AdvanceOrbitParticle_inline(Vec2 *a0, struct MassEmitterParticle *a1, Vec2 a, s32 b) {
+static inline void SetOrbitPosition(Vec2 *position, struct MassEmitterParticle *particle, Vec2 offset, s32 degrees) {
     struct Vec3 d;
     struct Vec3 c;
     MtxFx43 m;
 
-    d.x = a.mX;
+    d.x = offset.mX;
     d.y = 0;
-    d.z = a.mY;
+    d.z = offset.mY;
     MTX_Identity43_(&m);
-    b <<= 0xc;
-    MTX_RotX43_(&m, FX_SinCosTable_[DEG_TO_ANGLE(b) >> 4 << 1], FX_SinCosTable_[(DEG_TO_ANGLE(b) >> 4 << 1) + 1]);
+    degrees <<= 0xc;
+    MTX_RotX43_(&m, FX_SinCosTable_[DEG_TO_ANGLE(degrees) >> 4 << 1],
+                FX_SinCosTable_[(DEG_TO_ANGLE(degrees) >> 4 << 1) + 1]);
     MTX_MultVec43(&d, &m, &c);
-    s32 y = a1->mPositionY + c.z;
-    a0->mX = a1->mPositionX + c.x;
-    a0->mY = y;
+    s32 y = particle->mPositionY + c.z;
+    position->mX = particle->mPositionX + c.x;
+    position->mY = y;
 }

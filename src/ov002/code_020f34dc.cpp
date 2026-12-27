@@ -119,7 +119,7 @@ BOOL CFieldTargetObjectThrowRock::CheckFlightEnd(CFieldContext *context) {
     s32 diffY = playerPosition->mY - rockPosition->mY;
     reach = radius + player->mCollisionRadius;
     if (ComputeApproxLength(diffX, diffY) <= reach) {
-        mMover.StartMoveByFrames_inline();
+        mMover.HoldPosition();
         if (player->mMoveState != 3) {
             damage = mPlacementValue3;
             if (player->KnockBack(diffX, diffY, 0x14, damage, 0x1e, 0x10) != 0) {

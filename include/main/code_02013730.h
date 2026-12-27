@@ -27,13 +27,13 @@ class Mover {
 public:
     Mover();
     void Reset();
-    void AdvanceMove(s32 a1);
-    void StartMoveByFrames(Vec2 *a1, s32 a2);
-    void StartMoveBySpeed(Vec2 *a1, s32 a2);
-    void StartAngleMove(u16 a1, s32 a2);
-    void StartEllipseMove(Vec2 *a1, s32 a2, s32 a3, u16 a4, s16 a5);
+    void AdvanceMove(s32 elapsed);
+    void StartMoveByFrames(Vec2 *goal, s32 frameCount);
+    void StartMoveBySpeed(Vec2 *goal, s32 speed);
+    void StartAngleMove(u16 angle, s32 speed);
+    void StartEllipseMove(Vec2 *center, s32 radiusX, s32 radiusY, u16 angle, s16 anglePerCall);
 
-    void StartMoveByFrames_inline() {
+    void HoldPosition() {
         mMoveKind = 6;
         mMoveFrames = 0;
         mMoveFrameCount = 0;
@@ -45,7 +45,7 @@ public:
         mGoal.mY = goal->mY;
     }
 
-    void CFieldPartyNpc_func_v2_inline(s32 x, s32 y) {
+    void StartInstantMoveToXY(s32 x, s32 y) {
         mMoveKind = MOVER_KIND_INSTANT;
         mGoal.mX = x;
         mGoal.mY = y;

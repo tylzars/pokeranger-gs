@@ -9,9 +9,9 @@ struct Unk0200bb78;
 struct LoadedMessageFile {
     LoadedMessageFile();
     ~LoadedMessageFile();
-    void Load(s32 a1, struct Unk0200bb78 **a2);
+    void Load(s32 fileId, struct Unk0200bb78 **buffer);
     void Unload();
-    void *GetMessage(u32 a1);
+    void *GetMessage(u32 index);
     s32 GetMessageCount();
     BOOL TryFinishLoad();
     /* 00 */ s32 mFileId;
@@ -29,13 +29,13 @@ public:
     MessageFiles();
     ~MessageFiles();
     void UnloadAll();
-    struct LoadedMessageFile *Find(s32 a1);
-    struct LoadedMessageFile *FindOrLoad(u32 a1);
-    const char *GetMessage(u32 a1, s32 a2);
-    void Unload(u32 a1);
-    s32 GetMessageCount(s32 a1);
-    struct LoadedMessageFile *Add(struct LoadedMessageFile *a1);
-    void Remove(struct LoadedMessageFile *a1);
+    struct LoadedMessageFile *Find(s32 fileId);
+    struct LoadedMessageFile *FindOrLoad(u32 fileId);
+    const char *GetMessage(u32 fileId, s32 index);
+    void Unload(u32 fileId);
+    s32 GetMessageCount(s32 fileId);
+    struct LoadedMessageFile *Add(struct LoadedMessageFile *node);
+    void Remove(struct LoadedMessageFile *node);
     void Init();
 
     /* 00 */ LoadedMessageFile mHead;

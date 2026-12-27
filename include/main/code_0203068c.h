@@ -30,17 +30,17 @@ public:
     CEnvEffectEmitPrim();
     void InitPulseRamp(s32 a1, struct AlphaRamp *a2, s32 a3);
     virtual ~CEnvEffectEmitPrim();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *camera);
+    virtual void SubmitDraw(IDrawableListener *listener);
     virtual void Reset();
-    virtual void Setup(void *a1);
-    virtual void Update(u32 a1);
+    virtual void Setup(void *data);
+    virtual void Update(u32 frameCount);
     virtual void Release();
-    virtual void SetPosition(struct Vec2 *a1, s32 a2);
+    virtual void SetPosition(struct Vec2 *position, s32 unused);
     virtual void Start();
     virtual void Stop();
-    virtual void SetParams(class EnvEffectParams *a1);
-    virtual void SetColor(s32 a1, s32 a2, s32 a3);
+    virtual void SetParams(class EnvEffectParams *params);
+    virtual void SetColor(s32 red, s32 green, s32 blue);
 
     /* 0cc */ struct EnvEffectQuad mQuad;
     /* 0e8 */ s32 mUnk_e8;

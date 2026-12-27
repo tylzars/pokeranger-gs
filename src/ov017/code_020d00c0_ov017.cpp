@@ -52,7 +52,7 @@ CPlayerStatusScene::~CPlayerStatusScene() {}
 void CPlayerStatusScene::InitGraphics() {
     s32 isAsync;
 
-    isAsync = func_020aa2d4_inline()->mIsAsync;
+    isAsync = GetLoadManage()->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "PlayerStatusScene.cpp", 0x40, __FUNCTION__);
     gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 0, 0);
@@ -66,7 +66,7 @@ void CPlayerStatusScene::InitGraphics() {
     struct BgControlParams bgParams;
 
     bgControl.SetBg(0);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0;
@@ -74,7 +74,7 @@ void CPlayerStatusScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(1);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 1;
@@ -82,7 +82,7 @@ void CPlayerStatusScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(2);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 2;
@@ -90,7 +90,7 @@ void CPlayerStatusScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(3);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 3;
@@ -108,7 +108,7 @@ void CPlayerStatusScene::InitGraphics() {
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
     bgControl.SetBg(4);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0;
@@ -116,7 +116,7 @@ void CPlayerStatusScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(5);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 1;
@@ -124,7 +124,7 @@ void CPlayerStatusScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(6);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 2;
@@ -132,7 +132,7 @@ void CPlayerStatusScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(7);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 3;
@@ -161,7 +161,7 @@ void CPlayerStatusScene::LoadResource() {
     messages->FindOrLoad(0x100010c);
     messages->FindOrLoad(0x100010b);
     mState = PLAYER_STATUS_SCENE_STATE_INPUT;
-    s32 chapter = gSaveData.GetSaveValue_inline()->mChapter;
+    s32 chapter = gSaveData.GetBlock()->mChapter;
     s32 textVariant = gSaveData.GetSaveValue(12);
     if (chapter >= 51) {
         chapter = 0;
@@ -184,7 +184,7 @@ void CPlayerStatusScene::LoadResource() {
     mMenuManager.SetButtonPriority(0, 1, 3);
     mMenuManager.SetButtonPriority(0, 0, 3);
     mMenuManager.InitLabelTextBox(0, 2, 0, 0x1000115, -1, -1);
-    if (gSaveData.GetSaveValue_inline2() == 0) {
+    if (gSaveData.GetPlayerSex() == 0) {
         mMenuManager.SetLabelInsertId(0, 2, 0, 16);
         mMenuManager.SetLabelInsertId(0, 2, 1, 0x17d);
     } else {
@@ -204,7 +204,7 @@ void CPlayerStatusScene::LoadResource() {
         mMenuManager.SetButtonVisible(0, 0, FALSE);
     }
     mMenuManager.InitLabelTextBox(0, 5, 0, 0x1000115, -1, -1);
-    if (gSaveData.GetSaveValue_inline2() == 0) {
+    if (gSaveData.GetPlayerSex() == 0) {
         mMenuManager.SetLabelInsertId(0, 5, 0, 16);
         mMenuManager.SetLabelInsertId(0, 5, 1, 0x17d);
     } else {
@@ -214,16 +214,16 @@ void CPlayerStatusScene::LoadResource() {
     mMenuManager.PrintLabelText(0, 5, messages->GetMessage(0x10000e6, GetBodyMessageIndex(mShownChapter, mTextVariant)),
                                 0, 6, 11, 0, FALSE);
     mMenuManager.StartLoadMenu(1, 0x1371, 0xe40, 0x2c00, 0, 1, 0);
-    s32 sex = gSaveData.GetSaveValue_inline2();
-    s32 level = gSaveData.GetSaveValue_inline3();
-    s32 gauge = gSaveData.GetSaveValue_inline4();
+    s32 sex = gSaveData.GetPlayerSex();
+    s32 level = gSaveData.GetLevel();
+    s32 gauge = gSaveData.GetGauge();
     s32 gaugeMax = gSaveData.GetGaugeMax();
     if (gauge > gaugeMax) {
         gauge = gaugeMax;
     }
     s32 power = gSaveData.GetPower();
-    s32 shownCount = gSaveData.GetSaveValue_inline()->mUnk_3f;
-    s32 levelPoints = gSaveData.GetSaveValue_inline5();
+    s32 shownCount = gSaveData.GetBlock()->mUnk_3f;
+    s32 levelPoints = gSaveData.GetLevelPoints();
     s32 pointsNeeded = gSaveData.GetLevelPointsNeeded();
     s32 pointsLeft = gSaveData.GetLevelPointsRemaining();
     if (level >= 99) {
@@ -231,7 +231,7 @@ void CPlayerStatusScene::LoadResource() {
         pointsNeeded = 100;
         pointsLeft = 0;
     }
-    s32 showsPartner = gSaveData.GetSaveValue_inline()->mShowsPartner;
+    s32 showsPartner = gSaveData.GetBlock()->mShowsPartner;
     mMenuManager.QueueScreenCopy(1, sex * 2);
     mMenuManager.QueueScreenCopy(1, sex * 2 + 1);
     mMenuManager.QueueScreenCopy(1, sex + 4);
@@ -332,7 +332,7 @@ void CPlayerStatusScene::LoadResource() {
     mMenuManager.InitLabelTextBox(1, 28, 3, 0x1000115, -1, -1);
     mMenuManager.InitLabelTextBox(1, 29, 4, 0x1000115, -1, -1);
     mMenuManager.InitLabelTextBox(1, 30, 0, 0x1000115, -1, -1);
-    mMenuManager.PrintLabelText(1, 25, gSaveData.GetSaveValue_inline()->mPlayerName, 37, 2, 1, 1, FALSE);
+    mMenuManager.PrintLabelText(1, 25, gSaveData.GetBlock()->mPlayerName, 37, 2, 1, 1, FALSE);
     mMenuManager.PrintLabelText(1, 26, messages->GetMessage(0x10000e6, 1), 2, 3, 3, 0, FALSE);
     mMenuManager.PrintLabelText(1, 27, messages->GetMessage(0x10000e6, 3), 2, 0, 3, 0, FALSE);
     mMenuManager.PrintLabelText(1, 28, messages->GetMessage(0x10000e6, 4), 2, 3, 3, 0, FALSE);

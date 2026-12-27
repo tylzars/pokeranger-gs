@@ -298,7 +298,7 @@ s32 CFieldPlayer::IsTouchHit(s32 touchX, s32 touchY) {
 s32 CFieldPlayer::OnTouchPressed(CFieldContext *context, s32 touchX, s32 touchY) {
     if (context->mStateId == 1 && context->mNextStateId == 0) {
         if (mRideKind < 0) {
-            if (!gSaveData.GetSaveValue_inline()->mIsPartyHidden && context->mMapKind != 6 && context->mMapKind != 5 &&
+            if (!gSaveData.GetBlock()->mIsPartyHidden && context->mMapKind != 6 && context->mMapKind != 5 &&
                 context->mMapKind != 11 && gFieldPartyManage.mActorCount != 0) {
                 switch (mMoveState) {
                     case 0:
@@ -335,7 +335,7 @@ s32 CFieldPlayer::KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, 
     if (mMoveState != 3 && mMoveState != 6 && context->GetGauge(-1) != 0 && !IsTimerRunning(mInvincibleTimer) &&
         (mRideKind != 2 || mIsDashing == FALSE)) {
         if (mRideKind >= 0 && mIsDashing != FALSE) {
-            SaveBlock *saveData = gSaveData.GetSaveValue_inline();
+            SaveBlock *saveData = gSaveData.GetBlock();
             if (!saveData->mIsLeftButtonLocked && context->mMapKind == 0 && !saveData->mUnk_00_7) {
                 context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
             }

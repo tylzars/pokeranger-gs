@@ -79,7 +79,7 @@ CStylerCustomScene::~CStylerCustomScene() {}
 void CStylerCustomScene::InitGraphics() {
     s32 isAsync;
 
-    isAsync = func_020aa2d4_inline()->mIsAsync;
+    isAsync = GetLoadManage()->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "StylerCustomScene.cpp", 0x5a, __FUNCTION__);
     gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 0, 0);
@@ -93,7 +93,7 @@ void CStylerCustomScene::InitGraphics() {
     struct BgControlParams bgParams;
 
     bgControl.SetBg(0);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 6;
@@ -101,7 +101,7 @@ void CStylerCustomScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(1);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0x10;
@@ -109,7 +109,7 @@ void CStylerCustomScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(2);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0x11;
@@ -117,7 +117,7 @@ void CStylerCustomScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(3);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0x12;
@@ -135,7 +135,7 @@ void CStylerCustomScene::InitGraphics() {
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
     bgControl.SetBg(4);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0;
@@ -143,7 +143,7 @@ void CStylerCustomScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(5);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 1;
@@ -151,7 +151,7 @@ void CStylerCustomScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(6);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 2;
@@ -159,7 +159,7 @@ void CStylerCustomScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(7);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 3;
@@ -182,16 +182,16 @@ void CStylerCustomScene::LoadResource() {
     mState = STYLER_CUSTOM_STATE_INPUT;
     mCursorColumn = -1;
     mCursorRow = -1;
-    mPoints = gSaveData.GetSaveValue_inline()->mCustomPoints ^ gSaveData.GetSaveValue_inline()->mCustomPointsKey;
+    mPoints = gSaveData.GetBlock()->mCustomPoints ^ gSaveData.GetBlock()->mCustomPointsKey;
     mSpentPoints = 0;
     mUpgradeSet = gSaveData.GetSaveValue(9);
-    mLevels[0] = gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[0];
-    mLevels[1] = gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[1];
-    mLevels[2] = gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[2];
-    mLevels[3] = gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[3];
-    mLevels[4] = gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[4];
-    mLevels[5] = GetSaveValue_inline7()->mCustomUpgradeLevels.mBytes[5];
-    mLevels[6] = gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[6];
+    mLevels[0] = gSaveData.GetBlock()->mCustomUpgradeLevels[0];
+    mLevels[1] = gSaveData.GetBlock()->mCustomUpgradeLevels[1];
+    mLevels[2] = gSaveData.GetBlock()->mCustomUpgradeLevels[2];
+    mLevels[3] = gSaveData.GetBlock()->mCustomUpgradeLevels[3];
+    mLevels[4] = gSaveData.GetBlock()->mCustomUpgradeLevels[4];
+    mLevels[5] = GetSaveBlock()->mCustomUpgradeLevels.mBytes[5];
+    mLevels[6] = gSaveData.GetBlock()->mCustomUpgradeLevels[6];
     mNewLevels[0] = mLevels[0];
     mNewLevels[1] = mLevels[1];
     mNewLevels[2] = mLevels[2];
@@ -588,8 +588,8 @@ struct UpgradeRowRects {
     struct RectS32 mRects[7];
 };
 
-static inline BOOL UpdateCursorInput_inline(const struct RectS32 *a0, s32 x, s32 y) {
-    if (x >= a0->mX && x < a0->mX + a0->mWidth && y >= a0->mY && y < a0->mY + a0->mHeight) {
+static inline BOOL RectContainsXY(const struct RectS32 *rect, s32 x, s32 y) {
+    if (x >= rect->mX && x < rect->mX + rect->mWidth && y >= rect->mY && y < rect->mY + rect->mHeight) {
         return TRUE;
     }
     return FALSE;
@@ -602,7 +602,7 @@ BOOL CStylerCustomScene::UpdateCursorInput() {
     s32 column = -1;
     s32 row = -1;
 
-    if (keys->func_ov016_020d0b0c_inline(0x40) || keys->func_ov016_020d0b0c_inline2(0x40)) {
+    if (keys->GetPressedKeys(0x40) || keys->GetRepeatedKeys(0x40)) {
         if (mCursorRow > 0) {
             if (mUpgradeSet == 0 && mCursorRow == 7) {
                 column = mCursorColumn;
@@ -615,7 +615,7 @@ BOOL CStylerCustomScene::UpdateCursorInput() {
                 column = 0;
             }
         }
-    } else if (keys->func_ov016_020d0b0c_inline(0x80) || keys->func_ov016_020d0b0c_inline2(0x80)) {
+    } else if (keys->GetPressedKeys(0x80) || keys->GetRepeatedKeys(0x80)) {
         if (mCursorRow < 7) {
             if (mUpgradeSet == 0 && mCursorRow == 2) {
                 column = mCursorColumn;
@@ -633,12 +633,12 @@ BOOL CStylerCustomScene::UpdateCursorInput() {
                 }
             }
         }
-    } else if (keys->func_ov016_020d0b0c_inline(0x20) || keys->func_ov016_020d0b0c_inline2(0x20)) {
+    } else if (keys->GetPressedKeys(0x20) || keys->GetRepeatedKeys(0x20)) {
         if (mCursorColumn == 1) {
             row = mCursorRow;
             column = 0;
         }
-    } else if (keys->func_ov016_020d0b0c_inline(0x10) || keys->func_ov016_020d0b0c_inline2(0x10)) {
+    } else if (keys->GetPressedKeys(0x10) || keys->GetRepeatedKeys(0x10)) {
         if (mCursorColumn == 0) {
             row = mCursorRow;
             column = 1;
@@ -658,7 +658,7 @@ BOOL CStylerCustomScene::UpdateCursorInput() {
         }
 
         for (i = 0; i < rowCount; i++) {
-            if (UpdateCursorInput_inline(&rowRects.mRects[i], x, y)) {
+            if (RectContainsXY(&rowRects.mRects[i], x, y)) {
                 if (i != mCursorRow) {
                     if (mCursorRow == 7) {
                         column = 0;
@@ -818,14 +818,14 @@ void CStylerCustomScene::UpdateConfirm() {
         }
     } else if (mConfirmStep == STYLER_CUSTOM_STEP_INPUT) {
         if (mIsTutorial == FALSE) {
-            if (mTouchedChoice == STYLER_CUSTOM_CHOICE_NONE && keys->func_ov016_020d0b0c_inline(1)) {
+            if (mTouchedChoice == STYLER_CUSTOM_CHOICE_NONE && keys->GetPressedKeys(1)) {
                 mSoundManager->StartSeqArc(0xef);
                 mConfirmStep = STYLER_CUSTOM_STEP_SLIDE_OUT_OTHER;
                 mChoice = STYLER_CUSTOM_CHOICE_APPLY;
                 mConfirmTimer = 5;
                 mDelayTimer = 20;
                 mMenuManager.SetButtonAnimation(0, 0x43, 1);
-            } else if (mTouchedChoice == STYLER_CUSTOM_CHOICE_NONE && keys->func_ov016_020d0b0c_inline(2)) {
+            } else if (mTouchedChoice == STYLER_CUSTOM_CHOICE_NONE && keys->GetPressedKeys(2)) {
                 mSoundManager->StartSeqArc(0xe4);
                 mConfirmStep = STYLER_CUSTOM_STEP_SLIDE_OUT_OTHER;
                 mChoice = STYLER_CUSTOM_CHOICE_CANCEL;
@@ -923,7 +923,7 @@ void CStylerCustomScene::UpdateConfirm() {
                 mMenuManager.ClearLabel(0, 0x50, 0);
                 mMenuManager.PrintLabelText(0, 0x50, mMessageFiles->GetMessage(0x10000e7, 10), 40, 6, 1, 1, FALSE);
                 mMenuManager.QueueScreenCopy(0, 4);
-                mMenuManager.func_ov016_020d0b0c_inline3(0, 15, 0, -1);
+                mMenuManager.MoveComponentBy(0, 15, 0, -1);
                 mMenuManager.ClearLabel(0, 0x52, 0);
                 mMenuManager.PrintLabelText(0, 0x52, mMessageFiles->GetMessage(0x10000e7, 19), 2, 5, 11, 0, FALSE);
                 mState = STYLER_CUSTOM_STATE_INPUT;
@@ -1140,9 +1140,9 @@ void CStylerCustomScene::DrawStatusValues() {
     powerTens = power / 0xa;
     mMenuManager.SetButtonAnimation(1, 4, powerTens % 0xa);
     mMenuManager.SetButtonAnimation(1, 5, power % 0xa);
-    mMenuManager.SetButtonAnimation(1, 7, gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[2]);
+    mMenuManager.SetButtonAnimation(1, 7, gSaveData.GetBlock()->mCustomUpgradeLevels[2]);
     struct FourLevelValues values3 = {0, 20, 40, 50};
-    shownValue3 = values3.mValues[gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[3]];
+    shownValue3 = values3.mValues[gSaveData.GetBlock()->mCustomUpgradeLevels[3]];
     if (shownValue3 < 0xa) {
         mMenuManager.SetButtonVisible(1, 8, FALSE);
     } else {
@@ -1151,14 +1151,14 @@ void CStylerCustomScene::DrawStatusValues() {
     }
     mMenuManager.SetButtonAnimation(1, 9, shownValue3 % 0xa);
     struct ThreeLevelValues values4 = {166, 133, 100};
-    shownValue4 = values4.mValues[gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[4]];
+    shownValue4 = values4.mValues[gSaveData.GetBlock()->mCustomUpgradeLevels[4]];
     mMenuManager.SetButtonAnimation(1, 0xb, shownValue4 / 0x64);
     value4Tens = shownValue4 / 0xa;
     mMenuManager.SetButtonAnimation(1, 0xd, value4Tens % 0xa + 0xe);
     mMenuManager.SetButtonAnimation(1, 0xe, shownValue4 % 0xa + 0xe);
-    mMenuManager.SetButtonAnimation(1, 0xf, gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[5]);
+    mMenuManager.SetButtonAnimation(1, 0xf, gSaveData.GetBlock()->mCustomUpgradeLevels[5]);
     struct ThreeLevelValues values6 = {0, 20, 40};
-    shownValue6 = values6.mValues[gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[6]];
+    shownValue6 = values6.mValues[gSaveData.GetBlock()->mCustomUpgradeLevels[6]];
     if (shownValue6 < 0xa) {
         mMenuManager.SetButtonVisible(1, 0x10, FALSE);
     } else {

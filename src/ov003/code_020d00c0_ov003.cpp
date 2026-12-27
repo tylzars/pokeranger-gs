@@ -69,7 +69,7 @@ void CCaptureScene::InitDisplay() {
     struct BgControlParams bgParams;
 
     bgControl.SetBg(1);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 6;

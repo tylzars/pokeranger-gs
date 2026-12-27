@@ -62,7 +62,7 @@ void CQuestScene::InitGraphics() {
     struct BgControlParams bgParams;
 
     bgControl.SetBg(0);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0;
@@ -70,7 +70,7 @@ void CQuestScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(1);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 1;
@@ -78,7 +78,7 @@ void CQuestScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(2);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 2;
@@ -86,7 +86,7 @@ void CQuestScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(3);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 3;
@@ -104,7 +104,7 @@ void CQuestScene::InitGraphics() {
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
     bgControl.SetBg(4);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0;
@@ -112,7 +112,7 @@ void CQuestScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(5);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 1;
@@ -120,7 +120,7 @@ void CQuestScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(6);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 2;
@@ -128,7 +128,7 @@ void CQuestScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(7);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 3;
@@ -574,8 +574,8 @@ static inline s32 PrintQuestDetails_inline(MenuManager *o, s32 a1, s32 a2, const
     return 0;
 }
 
-static inline s32 PrintQuestDetails_inline2(MenuManager *o, s32 a1, s32 a2, s32 a3) {
-    o->SetButtonVisible(a1, a2, a3);
+static inline s32 SetQuestButtonVisible(MenuManager *menuManager, s32 screen, s32 componentId, s32 isVisible) {
+    menuManager->SetButtonVisible(screen, componentId, isVisible);
     return 0;
 }
 
@@ -604,7 +604,7 @@ void CQuestScene::PrintQuestDetails() {
     v6 = gQuestMarkerPositions;
     v7 = gFieldMapDataManage.GetRow(v2->mMapId)->mAreaNumber << 1;
     mMenuManager.SetComponentPosition(1, 0, v6[v7], v6[v7 + 1] + 0x38);
-    PrintQuestDetails_inline2(&mMenuManager, 1, 0, TRUE);
+    SetQuestButtonVisible(&mMenuManager, 1, 0, TRUE);
     PrintQuestDetails_inline(&mMenuManager, 1, 2, v1->GetMessage(0x1000103, mSelectedQuest + 1), 0x58, 2, 1, 1, 0);
     PrintQuestDetails_inline(&mMenuManager, 1, 3, (v1->GetMessage(0x1000100, mSelectedQuest + 1)), 4, 0, 0xb, 0, 0);
     v8 = mSelectedQuest;

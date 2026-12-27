@@ -5,9 +5,9 @@
 class PartyListBase {
 public:
     s32 NopPartyList();
-    void SetRowVisible(s32 a1, BOOL a2);
-    void SetRowSelected(s32 a1, BOOL a2);
-    void SetMenuManager(class MenuManager *a1);
+    void SetRowVisible(s32 row, BOOL isVisible);
+    void SetRowSelected(s32 row, BOOL isSelected);
+    void SetMenuManager(class MenuManager *menuManager);
     void Init();
 
     /* 000 */ s32 mPokemonCount;
@@ -36,11 +36,11 @@ public:
     ~PokemonDetail();
     void Init();
     void InitContents();
-    void SetPokemonId(s32 a1);
+    void SetPokemonId(s32 pokemonId);
     void ReloadPokemon();
     BOOL AdvanceLoad();
-    void SetBrowserStateButton(s32 a1);
-    s32 LookupShownNumber(s32 a1);
+    void SetBrowserStateButton(s32 browserState);
+    s32 LookupShownNumber(s32 pokemonId);
     void ReadPokemonData();
     void InitTextBoxes();
     void PrintHeadings();
@@ -67,7 +67,7 @@ class SubMapMarkerScreen {
 public:
     SubMapMarkerScreen();
     ~SubMapMarkerScreen();
-    void Init(s32 a1);
+    void Init(s32 buttonId);
 
     /* 00 */ MenuManager *mMenuManager;
     /* 04 */ s32 mHidesFirstAreas;

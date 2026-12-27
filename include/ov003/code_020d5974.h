@@ -21,10 +21,10 @@ class CCaptureUpper {
 public:
     CCaptureUpper();
     void ReleaseScreen();
-    void CreateScreen(s32 a1);
+    void CreateScreen(s32 screenKind);
     void UpdateScreenSwitch();
-    void ChangeScreen(s32 a1);
-    void ForceChangeScreen(s32 a1);
+    void ChangeScreen(s32 screenKind);
+    void ForceChangeScreen(s32 screenKind);
     virtual ~CCaptureUpper();
     virtual void Init();
     virtual s32 Load();

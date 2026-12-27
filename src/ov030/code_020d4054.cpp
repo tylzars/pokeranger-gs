@@ -179,8 +179,8 @@ void CSignMemoOverwriteState::InitLines(CSignMemoContext *context) {
     mOldLine.mPositionX = 0x40000;
     mOldLine.mPositionY = 0x67000;
     signIndex = context->mSignIndex;
-    mOldLine.UnpackPoints(gSaveData.GetSaveValue_inline()->mDrawnLinePoints[signIndex],
-                          gSaveData.GetSaveValue_inline()->mDrawnLineLengths[signIndex]);
+    mOldLine.UnpackPoints(gSaveData.GetBlock()->mDrawnLinePoints[signIndex],
+                          gSaveData.GetBlock()->mDrawnLineLengths[signIndex]);
     mOldLine.RefreshCenterOffset();
     mLine.Reset();
     mLine.SetData(lineData);

@@ -44,7 +44,7 @@ void CBossProduceScene::InitGraphics() {
     struct BgControlParams bgParams;
 
     bgControl.SetBg(1);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0x1c;
@@ -52,7 +52,7 @@ void CBossProduceScene::InitGraphics() {
     bgParams.mColorMode = 1;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(2);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_256X16_PLTT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0x1d;
@@ -60,7 +60,7 @@ void CBossProduceScene::InitGraphics() {
     bgParams.mColorMode = 1;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(3);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_256X16_PLTT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0x1e;
@@ -79,7 +79,7 @@ void CBossProduceScene::InitGraphics() {
     GXS_SetOBJVRamModeChar(0x10);
     bgControl.SetBg(7);
     bgParams.mKind = 0;
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 3;

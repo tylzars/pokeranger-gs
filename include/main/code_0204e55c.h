@@ -16,15 +16,15 @@ class CommuMessageBar {
 public:
     CommuMessageBar();
     ~CommuMessageBar();
-    void Init(class MenuManager *a1, class CCommuDataManager *a2);
+    void Init(class MenuManager *menuManager, class CCommuDataManager *commuDataManager);
     void Update();
     void ArrangeText();
-    void FormatQuestText(char *a1, s32 a2, s32 a3, s32 a4);
+    void FormatQuestText(char *out, s32 targetKind, s32 targetPokemonId, s32 count);
     void UpdateStatusText();
     void UpdateSlideOut();
     void UpdateSlideIn();
-    void RequestMessage(s32 a1);
-    void PrintText(const void *a1);
+    void RequestMessage(s32 messageIndex);
+    void PrintText(const void *text);
 
     /* 00 */ s32 mFlags;
     /* 04 */ class MenuManager *mMenuManager;
@@ -52,9 +52,9 @@ public:
     ~SignSceneData();
     s32 GetSignIndex();
     s32 GetSignScore();
-    struct SignSceneDataBase *SetSignIndex(s32 a1);
-    void SetCaptureBgIndex(s32 a1);
-    void SetSignScore(s32 a1);
+    struct SignSceneDataBase *SetSignIndex(s32 signIndex);
+    void SetCaptureBgIndex(s32 bgIndex);
+    void SetSignScore(s32 score);
     s32 GetCaptureBgIndex();
 };
 
@@ -64,12 +64,11 @@ class CCommuFieldUpperMap : public CFieldUpperMap {
 public:
     CCommuFieldUpperMap();
     virtual ~CCommuFieldUpperMap();
-    virtual void ScrollAndCopyView(s32 a1, s32 a2);
-    virtual void ScrollAndCopyNewTiles(s32 a1, s32 a2);
-    virtual void LoadScreenFile(s32 a1);
+    virtual void ScrollAndCopyView(s32 centerX, s32 centerY);
+    virtual void ScrollAndCopyNewTiles(s32 centerX, s32 centerY);
+    virtual void LoadScreenFile(s32 fileId);
 
     /* 28cc */ struct BgFiles mUnk_28cc;
     /* 2924 */ s32 mUnk_2924;
     /* 2928 */ u8 pad_2928[0x4];
 };
-

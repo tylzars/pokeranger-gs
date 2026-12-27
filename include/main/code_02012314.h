@@ -13,9 +13,9 @@ class CActor;
 class CActorManage;
 // Walks the filled slots of a CActorManage.
 struct ActorIterator {
-    struct ActorIterator *Init(CActorManage *a1);
+    struct ActorIterator *Init(CActorManage *manager);
     CActor *Next();
-    BOOL Init_inline() {
+    BOOL IsValid() {
         return mIndex >= 0;
     }
 

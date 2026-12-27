@@ -42,7 +42,7 @@ void CDownloadMissionRestartScene::LoadResource() {
     u32 chapter;
 
     mState = DOWNLOAD_RESTART_STATE_LOAD;
-    chapter = gSaveData.GetSaveValue_inline()->mChapter;
+    chapter = gSaveData.GetBlock()->mChapter;
     if (chapter >= 0x2d && chapter <= 0x32) {
         mMissionIndex = chapter - 0x2d;
     } else {

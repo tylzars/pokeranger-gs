@@ -47,14 +47,14 @@ void CFieldPartyAbsorbState::Enter(CFieldContext *context) {
     mUnk_04 = 0;
     mStateFrames = 0;
     context->mActiveFlags = 0xcbaff;
-    if (gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed == 0) {
+    if (gSaveData.GetBlock()->mIsPartyAbsorbed == 0) {
         gFieldPartyManage.SetAbsorbing(TRUE, ABSORB_PARTY_POKEMON);
         mIsReleasing = FALSE;
         return;
     }
     gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_POKEMON);
     mIsReleasing = TRUE;
-    gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed = FALSE;
+    gSaveData.GetBlock()->mIsPartyAbsorbed = FALSE;
     context->mActiveFlags = context->GetActiveFlags() & ~0x20;
     context->mActiveFlags = context->GetActiveFlags() | 0x10;
 }
@@ -75,7 +75,7 @@ void CFieldPartyAbsorbState::Proc(CFieldContext *context, s32 frameStep) {
     if (mIsReleasing != FALSE) {
         return;
     }
-    gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed = TRUE;
+    gSaveData.GetBlock()->mIsPartyAbsorbed = TRUE;
 }
 
 void CFieldPartyAbsorbState::DrawState() {}

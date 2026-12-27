@@ -94,7 +94,7 @@ struct DemoTextureData *CDemoTextureDataManage::LoadData(s32 fileId) {
 
     textureData = new DemoTextureData();
     textureData->mFileId = fileId;
-    fileLoadManage = func_020aa2d4_inline();
+    fileLoadManage = GetLoadManage();
     gBinaryFileLoadManage->Load(&textureData->mCharFile, fileId, NULL, 0);
     fileLoadManage->Load(&textureData->mPaletteFile, fileId + 1, NULL, 0);
     DC_StoreAll();

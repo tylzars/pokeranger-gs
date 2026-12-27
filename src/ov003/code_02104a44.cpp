@@ -402,7 +402,7 @@ BOOL IsSkyMessageFileLoadingSyscall(void) {
 }
 
 s32 GetSkyChapterSyscall(void) {
-    return gSaveData.GetSaveValue_inline()->mChapter;
+    return gSaveData.GetBlock()->mChapter;
 }
 
 void GetSkyChapterValueSyscall(s32 *args) {
@@ -433,11 +433,11 @@ s32 SetSkySaveValueSyscall(IndexedValueSyscallArgs *args) {
 }
 
 s32 GetSkySaveArrayByteSyscall(s32 *args) {
-    return gSaveData.GetSaveValue_inline()->mDictionaryReadStates[*args];
+    return gSaveData.GetBlock()->mDictionaryReadStates[*args];
 }
 
 s32 SetSkySaveArrayByteSyscall(IndexedValueSyscallArgs *args) {
-    gSaveData.GetSaveValue_inline()->mDictionaryReadStates[args->mIndex] = args->mValue;
+    gSaveData.GetBlock()->mDictionaryReadStates[args->mIndex] = args->mValue;
     return 0;
 }
 
@@ -470,7 +470,7 @@ s32 EndSkyScriptedModeSyscall(void) {
 }
 
 s32 HideSkyGaugeAndBlockInputSyscall(void) {
-    gPlayerGauge->func_ov002_020d4140_inline2();
+    gPlayerGauge->HideIfNoValueEffect();
     gCurrentCaptureContext->mIsInputBlocked = TRUE;
     return 0;
 }
@@ -559,7 +559,7 @@ SkyScriptPlayer::~SkyScriptPlayer() {
 void SkyScriptPlayer::Load(s32 fileId) {
     CBinaryFileLoadManage *fileLoadManage;
 
-    fileLoadManage = func_020aa2d4_inline();
+    fileLoadManage = GetLoadManage();
     gBinaryFileLoadManage->Load(&mUnk_00, fileId, 0, 0);
     fileLoadManage->Load(&mUnk_18, 0x513, 0, 0);
 }

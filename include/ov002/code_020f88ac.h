@@ -57,11 +57,14 @@ struct FieldCollisionBlock;
 // The collision lines of the map and the circle sweep over them.
 class FieldMapCollision {
 public:
-    FieldMapCollision(struct FieldCollisionData *a1, struct FieldCollisionBlock *a2, struct FieldCollisionBlock *a3);
+    FieldMapCollision(struct FieldCollisionData *data, struct FieldCollisionBlock *obclBlock,
+                      struct FieldCollisionBlock *erclBlock);
     ~FieldMapCollision();
-    BOOL SweepCircle(const Vec2 *a, const Vec2 *b, s32 c, s32 d, Vec2 *e, s32 *f, Vec2 *g, s32 h);
-    BOOL SweepCircleToPoint(struct Vec2 *a1, struct Vec2 *a2, s32 a3, struct Vec2 *a4, s32 *a5, struct Vec2 *a6);
-    s32 GetCellIndex(s32 a1, s32 a2);
+    BOOL SweepCircle(const Vec2 *start, const Vec2 *target, s32 radius, s32 sweepFlags, Vec2 *outPosition,
+                     s32 *outFraction, Vec2 *outNormal, s32 maxSlides);
+    BOOL SweepCircleToPoint(struct Vec2 *point, struct Vec2 *center, s32 radius, struct Vec2 *movement,
+                            s32 *outFraction, struct Vec2 *outNormal);
+    s32 GetCellIndex(s32 cellX, s32 cellY);
 
     /* 00 */ struct FieldCollisionData *mData;
     /* 04 */ struct FieldCollisionBlock *mObclBlock;

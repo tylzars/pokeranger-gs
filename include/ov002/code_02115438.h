@@ -19,19 +19,19 @@ class CFieldContext;
 class CCommuWaitingRoomState : public CCommuFieldState {
 public:
     CCommuWaitingRoomState();
-    virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void UpdateAfterField(CFieldContext *a1, s32 a2);
-    s32 UpdateDisconnect(CFieldContext *a1, CCommuDataManager *a2);
-    BOOL CheckConnectionLost(CCommuDataManager *a1);
-    void StartExit(s32 a1);
-    BOOL IsEveryPlayerNear(Vec2 a1, s32 a2, s32 a3);
-    BOOL IsEveryPlayerAtWarpPoint(class CCommuContext *a1);
-    s32 UpdateStartChoice(CFieldContext *a1, CCommuDataManager *a2);
-    s32 UpdateWaitStart(CFieldContext *a1, CCommuDataManager *a2);
-    s32 UpdateWaitMembers(void *a1, CCommuDataManager *a2);
-    s32 UpdateErrorMessage(CFieldContext *a1);
-    s32 UpdateExitFade(CFieldContext *a1, CCommuDataManager *a2);
-    s32 UpdateWalk(class CCommuWaitingRoomContext *a1, class CCommuDataManager *a2);
+    virtual void Proc(CFieldContext *context, s32 frames);
+    virtual void UpdateAfterField(CFieldContext *context, s32 frames);
+    s32 UpdateDisconnect(CFieldContext *context, CCommuDataManager *dataManager);
+    BOOL CheckConnectionLost(CCommuDataManager *dataManager);
+    void StartExit(s32 sceneId);
+    BOOL IsEveryPlayerNear(Vec2 point, s32 rangeX, s32 rangeY);
+    BOOL IsEveryPlayerAtWarpPoint(class CCommuContext *context);
+    s32 UpdateStartChoice(CFieldContext *context, CCommuDataManager *dataManager);
+    s32 UpdateWaitStart(CFieldContext *context, CCommuDataManager *dataManager);
+    s32 UpdateWaitMembers(void *context, CCommuDataManager *dataManager);
+    s32 UpdateErrorMessage(CFieldContext *context);
+    s32 UpdateExitFade(CFieldContext *context, CCommuDataManager *dataManager);
+    s32 UpdateWalk(class CCommuWaitingRoomContext *context, class CCommuDataManager *dataManager);
 
 // set, never read
     /* 90 */ BOOL mIsExiting;

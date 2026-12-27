@@ -142,7 +142,7 @@ void CEnvEffectSnow::Update(u32 frameCount) {
     }
 }
 
-static inline s32 func_02034a9c_inline() {
+static inline s32 RandGlobal15() {
     return MATH_Rand16_i(&gRandContext, 0) & 0x7fff;
 }
 
@@ -178,14 +178,14 @@ void CEnvEffectSnow::Advance() {
         particle->mScreenY = (particle->mY >> 0xc) - y;
         if (i % 8 == phase) {
             if (particle->mScreenY < -0x20) {
-                particle->mY = y + (func_02034a9c_inline() % 16 + 0xc8) << 0xc;
+                particle->mY = y + (RandGlobal15() % 16 + 0xc8) << 0xc;
             } else if (particle->mScreenY > 0xe0) {
-                particle->mY = y + (-8 - func_02034a9c_inline() % 16) << 0xc;
+                particle->mY = y + (-8 - RandGlobal15() % 16) << 0xc;
             }
             if (particle->mScreenX < -0x20) {
-                particle->mX = x + (func_02034a9c_inline() % 16 + 0x108) << 0xc;
+                particle->mX = x + (RandGlobal15() % 16 + 0x108) << 0xc;
             } else if (particle->mScreenX > 0x120) {
-                particle->mX = x + (-8 - func_02034a9c_inline() % 16) << 0xc;
+                particle->mX = x + (-8 - RandGlobal15() % 16) << 0xc;
             }
         }
     }
@@ -277,14 +277,14 @@ void CEnvEffectSnow::InitParticles(s32 a1) {
         if (mEffectId == 0x13 || mEffectId == 0x19 || mEffectId == 0x1a || mEffectId == 0x1b || mEffectId == 0x1c ||
             mEffectId == 0x14) {
             mMaxAlpha = 0x1f;
-            mParamRecords[data_020c20bc_inline(3)]->InitTexAnim(&particle->mTexAnim);
+            mParamRecords[RandGlobal16(3)]->InitTexAnim(&particle->mTexAnim);
             particle->mSwayIndex = i % 8;
         } else {
             mMaxAlpha = 0x10;
         }
         particle->mAlpha = mMaxAlpha;
         particle->mColor = 0x7fff;
-        particle->mScreenX = i % 16 * 0x12 + ((data_020c20bc_inline(0) & 0x7fff) % 16 - 8);
+        particle->mScreenX = i % 16 * 0x12 + ((RandGlobal16(0) & 0x7fff) % 16 - 8);
         if (mEffectId == 0x13 || mEffectId == 0x19) {
             particle->mScreenY = ((i & 0xfff0) >> 4) * 0x28;
         } else {
@@ -294,17 +294,17 @@ void CEnvEffectSnow::InitParticles(s32 a1) {
         particle->mY = (particle->mScreenY + mViewY) << 0xc;
         s32 speed;
         if (mEffectId == 0x14) {
-            speed = (data_020c20bc_inline(0) & 0x7fff) % 16 * 0x800 + 0x4000;
+            speed = (RandGlobal16(0) & 0x7fff) % 16 * 0x800 + 0x4000;
         } else if (mEffectId == 0x1a) {
-            speed = (data_020c20bc_inline(0) & 0x7fff) % 16 * 0x800 + 0x1c00;
+            speed = (RandGlobal16(0) & 0x7fff) % 16 * 0x800 + 0x1c00;
         } else if (mEffectId == 0x1b) {
-            speed = (data_020c20bc_inline(0) & 0x7fff) % 16 * 0x800 + 0x2800;
+            speed = (RandGlobal16(0) & 0x7fff) % 16 * 0x800 + 0x2800;
         } else if (mEffectId == 0x1c) {
-            speed = (data_020c20bc_inline(0) & 0x7fff) % 16 * 0x800 + 0x3400;
+            speed = (RandGlobal16(0) & 0x7fff) % 16 * 0x800 + 0x3400;
         } else if (mEffectId == 0x13 || mEffectId == 0x19) {
-            speed = (data_020c20bc_inline(0) & 0x7fff) % 16 * 0x100 + 0x400;
+            speed = (RandGlobal16(0) & 0x7fff) % 16 * 0x100 + 0x400;
         } else {
-            speed = (data_020c20bc_inline(0) & 0x7fff) % 7 * 0x40 + 0x10;
+            speed = (RandGlobal16(0) & 0x7fff) % 7 * 0x40 + 0x10;
         }
         s32 angle;
         switch (mEffectId) {
@@ -348,7 +348,7 @@ void CEnvEffectSnow::InitParticles(s32 a1) {
     }
     struct SnowSway *sway = mSways;
     for (s32 i = 0; i < mUnk_3c8.mY; i++, sway++) {
-        sway->mAngle = data_020c20bc_inline(0x40) * 0x3ff;
+        sway->mAngle = RandGlobal16(0x40) * 0x3ff;
         if (mEffectId == 0x14) {
             sway->mAnglePerCall = 0x100;
         } else if (mEffectId == 0x13 || mEffectId == 0x19) {
@@ -358,7 +358,7 @@ void CEnvEffectSnow::InitParticles(s32 a1) {
         }
         sway->mOffsetX = 0;
     }
-    s32 stepCount = data_020c20bc_inline(0x10) + 0x80;
+    s32 stepCount = RandGlobal16(0x10) + 0x80;
     for (s32 i = 0; i < stepCount; i++) {
         Advance();
     }

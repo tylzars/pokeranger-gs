@@ -23,7 +23,7 @@ s32 CCaptureBG::Load(s32 charFileId, s32 paletteFileId) {
     s32 isPaletteDone;
 
     Release();
-    fileManager = func_020aa2d4_inline();
+    fileManager = GetLoadManage();
     gBinaryFileLoadManage->Load(&mCharFile, charFileId, NULL, 0);
     fileManager->Load(&mPaletteFile, paletteFileId, NULL, 0);
     isCharDone = 0;

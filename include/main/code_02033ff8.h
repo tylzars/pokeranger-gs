@@ -17,30 +17,30 @@ class CEnvEffectFilter : public CEnvEffectFilterBase {
 public:
     CEnvEffectFilter();
     virtual ~CEnvEffectFilter();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    virtual void Setup(void *a1);
-    virtual void Update(u32 a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *camera);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    virtual void Setup(void *data);
+    virtual void Update(u32 frameCount);
     virtual void Stop();
-    virtual void FadeIn(s32 a1);
-    virtual void FadeOut(s32 a1);
+    virtual void FadeIn(s32 frameCount);
+    virtual void FadeOut(s32 frameCount);
     virtual void Advance();
 };
 
 class CEnvEffectSpot : public CEnvEffectBase {
 public:
-    void SetRectAndCenterPivot(s32 a1, s32 a2, s32 a3, s32 a4);
+    void SetRectAndCenterPivot(s32 a1, s32 a2, s32 width, s32 height);
     CEnvEffectSpot();
     virtual ~CEnvEffectSpot();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *camera);
+    virtual void SubmitDraw(IDrawableListener *listener);
     virtual s32 GetEffectId();
     virtual void Reset();
-    virtual void Setup(void *a1);
+    virtual void Setup(void *data);
     virtual void Update(u32 a1);
     virtual void Release();
-    virtual void SetPosition(struct Vec2 *a1, s32 a2);
-    virtual void SetScale(struct Vec2 *a1, s32 a2);
+    virtual void SetPosition(struct Vec2 *position, s32 a2);
+    virtual void SetScale(struct Vec2 *scale, s32 a2);
 
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mPulseScaleOffset;
@@ -79,18 +79,18 @@ class CEnvEffectSnow : public CEnvEffMassPrimBase {
 public:
     CEnvEffectSnow();
     virtual ~CEnvEffectSnow();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *camera);
+    virtual void SubmitDraw(IDrawableListener *listener);
     virtual void Reset();
-    virtual void Setup(void *a1);
-    virtual void Update(u32 a1);
+    virtual void Setup(void *data);
+    virtual void Update(u32 frameCount);
     virtual void Release();
-    virtual void FadeIn(s32 a1);
-    virtual void FadeOut(s32 a1);
+    virtual void FadeIn(s32 frameCount);
+    virtual void FadeOut(s32 frameCount);
     virtual void InitParticles(s32 a1);
     virtual void func_v28();
     virtual void Advance();
-    virtual void ResetWithEffectId(s32 a1);
+    virtual void ResetWithEffectId(s32 effectId);
 
     /* 3d0 */ struct SnowSway *mSways;
     /* 3d4 */ struct SnowParticle *mSnowParticles;

@@ -273,7 +273,7 @@ s32 CEnvEffectRoar::InitParticlesAt(s32 x, s32 y, s32 polygonId) {
         outerParticle->mX = x;
         outerParticle->mY = y;
         outerParticle->mLifeTimer = 0x3c;
-        randomDelay = data_020c20bc_inline(15);
+        randomDelay = RandGlobal16(15);
         outerParticle->mDelayTimer = randomDelay;
         outerParticle->mSin = (FX_SinCosTable_[(angle >> 4 << 1)]);
         outerParticle->mCos = (FX_SinCosTable_[(angle >> 4 << 1) + 1]);

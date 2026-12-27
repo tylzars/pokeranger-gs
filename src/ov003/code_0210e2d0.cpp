@@ -36,7 +36,7 @@ void CSkyPlayerControl::Init(CSkyContext *context) {
     control->mBoostBlurTimer = 0;
     control->mSpeed = 0;
     if (control->mPlayer->mIsVariant == FALSE) {
-        if (!(GetSaveValue_inline7()->mRideScore < 0x3e8)) {
+        if (!(GetSaveBlock()->mRideScore < 0x3e8)) {
             control->mNormalSpeedMax = 0x1800;
             boostSpeedMax = 0x2800;
         } else {

@@ -140,7 +140,7 @@ void CEnvEffectGimickStorm::Release() {
 const struct AlphaRampPreset gGimickStormFadeOutRamp = {2, {0, 0}, 0x800, -32, 0};
 const struct AlphaRampPreset gGimickStormFadeInRamp = {1, {0, 0}, 0x200, 0x20, 0x800};
 
-static inline s32 AdvanceParticles_inline(void) {
+static inline s32 RandGlobal15(void) {
     return MATH_Rand16_i(&gRandContext, 0) & 0x7fff;
 }
 
@@ -170,17 +170,17 @@ BOOL CEnvEffectGimickStorm::AdvanceParticles() {
         sprite->mY = (sprite->mPositionY >> 0xc) - viewY;
         if (i % 8 == phase) {
             if (sprite->mY < -0x60) {
-                sprite->mPositionY = viewY + (AdvanceParticles_inline() % 16 + 0xf0) << 0xc;
+                sprite->mPositionY = viewY + (RandGlobal15() % 16 + 0xf0) << 0xc;
                 wrapped = TRUE;
             } else if (sprite->mY > 0x120) {
-                sprite->mPositionY = viewY + (-0x30 - AdvanceParticles_inline() % 16) << 0xc;
+                sprite->mPositionY = viewY + (-0x30 - RandGlobal15() % 16) << 0xc;
                 wrapped = TRUE;
             }
             if (sprite->mX < -0x20) {
-                sprite->mPositionX = viewX + (AdvanceParticles_inline() % 16 + 0x120) << 0xc;
+                sprite->mPositionX = viewX + (RandGlobal15() % 16 + 0x120) << 0xc;
                 wrapped = TRUE;
             } else if (sprite->mX > 0x120) {
-                sprite->mPositionX = viewX + (-0x20 - AdvanceParticles_inline() % 16) << 0xc;
+                sprite->mPositionX = viewX + (-0x20 - RandGlobal15() % 16) << 0xc;
                 wrapped = TRUE;
             }
         }

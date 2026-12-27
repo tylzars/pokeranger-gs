@@ -75,14 +75,14 @@ struct CapturePlayerStats {
 struct CapturePokemonSkillManage {
     CapturePokemonSkillManage();
     ~CapturePokemonSkillManage();
-    void Init(class CActorDataManage *a1);
+    void Init(class CActorDataManage *actorDataManage);
     void Release();
     void ClearSkillSets();
-    void Update(s32 a1);
+    void Update(s32 frames);
     void Draw();
     struct CapturePokemonSkillSet *AllocSkillSet();
     class CCapturePokemonSkill *AllocSkill();
-    void FreeSkill(class CPokemonSkill *a1);
+    void FreeSkill(class CPokemonSkill *skill);
     void StopSkills();
 
     /* 000 */ struct CapturePokemonSkillSet mSkillSets[CAPTURE_SKILL_SET_COUNT];
@@ -93,12 +93,12 @@ struct CapturePokemonSkillManage {
 };
 
 struct CapturePlayerManage {
-    s32 IsPointInDelta(struct Vec2 *a1);
+    s32 IsPointInDelta(struct Vec2 *point);
     CapturePlayerManage();
     ~CapturePlayerManage();
     BOOL IsChargeAllowed();
     BOOL IsLineAllowed();
-    void Update(s32 a1);
+    void Update(s32 frames);
     void Draw();
     void StopPichuSupport();
     void StopPichuSupportTwin();
@@ -106,11 +106,11 @@ struct CapturePlayerManage {
     void ResumePichuSupport();
     void CloseDeltaAndHit();
     BOOL FindLinePairs();
-    void StartDelta(s32 a1);
+    void StartDelta(s32 deltaBits);
     s32 PickDrawingPlayer();
     s32 PickAssistingPlayer();
-    void SetPlayer(s32 a1, CCapturePlayer *a2);
-    void Init(s32 a1, s32 a2, class CCaptureContext *a3);
+    void SetPlayer(s32 index, CCapturePlayer *player);
+    void Init(s32 playerCount, s32 isHost, class CCaptureContext *context);
     void Release();
     void Reset();
     /* 000 */ CCapturePlayer *mPlayers[4];
@@ -149,12 +149,12 @@ struct Vec2;
 #define CAPTURE_LOOP_LINK_SHARED 2
 class CCaptureCircle : public CDrawable {
 public:
-    BOOL ContainsPoint(struct Vec2 *a1);
+    BOOL ContainsPoint(struct Vec2 *point);
     CCaptureCircle();
     virtual ~CCaptureCircle();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    void Alloc(s32 a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *view);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    void Alloc(s32 capacity);
     void Release();
     void ComputeBounds();
     void AddToRenderer();
@@ -179,9 +179,9 @@ class CCaptureDeltaLine : public CDrawable {
 public:
     CCaptureDeltaLine() {}
     virtual ~CCaptureDeltaLine() {}
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    s32 SetEnds(Vec2 *a1, Vec2 *a2);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *view);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    s32 SetEnds(Vec2 *start, Vec2 *end);
     void Clear();
     void FindActorData();
 

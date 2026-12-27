@@ -92,15 +92,15 @@ PalettePoolBlock::PalettePoolBlock() {
     MI_CpuFill8(mUsedMask, 0, 8);
 }
 
-static inline struct TexturePalette *CreatePalette_inline(struct PalettePoolBlock *b) {
+static inline struct TexturePalette *TakeFreePaletteSlot(struct PalettePoolBlock *block) {
     for (s32 i = 0; i < 2; i++) {
-        u32 free = ~b->mUsedMask[i];
+        u32 free = ~block->mUsedMask[i];
         if (free != 0) {
             u32 bit = 1;
-            struct TexturePalette *p = &b->mSlots[i * 32];
+            struct TexturePalette *p = &block->mSlots[i * 32];
             while (free != 0) {
                 if ((free & 1) != 0) {
-                    b->mUsedMask[i] |= bit;
+                    block->mUsedMask[i] |= bit;
                     return p;
                 }
                 free >>= 1;
@@ -111,12 +111,12 @@ static inline struct TexturePalette *CreatePalette_inline(struct PalettePoolBloc
     }
     return NULL;
 }
-static inline struct PalettePoolBlock *CreatePalette_inline2(struct PalettePool *a0) {
+static inline struct PalettePoolBlock *TakeFreePaletteBlock(struct PalettePool *pool) {
     struct PalettePoolBlock *n = NULL;
     for (s32 i = 0; i < 4; i++) {
-        if ((a0->mUsedBlockMask & (1 << i)) == 0) {
-            n = &a0->mBlocks[i];
-            a0->mUsedBlockMask |= 1 << i;
+        if ((pool->mUsedBlockMask & (1 << i)) == 0) {
+            n = &pool->mBlocks[i];
+            pool->mUsedBlockMask |= 1 << i;
             break;
         }
     }
@@ -126,13 +126,13 @@ struct TexturePalette *PalettePool::CreatePalette(NNSG2dPaletteData *plttData, B
     struct TexturePalette *palette = NULL;
     if (plttData != NULL) {
         for (struct PalettePoolBlock *block = mFirstBlock; block != NULL; block = block->mNext) {
-            palette = CreatePalette_inline(block);
+            palette = TakeFreePaletteSlot(block);
             if (palette != NULL) {
                 break;
             }
         }
         if (palette == NULL) {
-            struct PalettePoolBlock *newBlock = CreatePalette_inline2(this);
+            struct PalettePoolBlock *newBlock = TakeFreePaletteBlock(this);
             if (newBlock != NULL) {
                 newBlock->mNext = mFirstBlock;
                 if (mFirstBlock != NULL) {
@@ -141,7 +141,7 @@ struct TexturePalette *PalettePool::CreatePalette(NNSG2dPaletteData *plttData, B
                 mFirstBlock = newBlock;
             }
             if (newBlock != NULL) {
-                palette = CreatePalette_inline(newBlock);
+                palette = TakeFreePaletteSlot(newBlock);
             }
         }
         if (palette != NULL) {
@@ -154,37 +154,37 @@ struct TexturePalette *PalettePool::CreatePalette(NNSG2dPaletteData *plttData, B
     return palette;
 }
 
-static inline s32 DeletePalette_inline(struct PalettePoolBlock *b, struct TexturePalette *p) {
-    if ((u32) p >= (u32) b && p < (b->mSlots + 0x40)) {
-        s32 i = p - b->mSlots;
-        b->mUsedMask[i >> 5] &= ~(1 << (i & 0x1f));
+static inline s32 ClearPaletteSlot(struct PalettePoolBlock *block, struct TexturePalette *palette) {
+    if ((u32) palette >= (u32) block && palette < (block->mSlots + 0x40)) {
+        s32 i = palette - block->mSlots;
+        block->mUsedMask[i >> 5] &= ~(1 << (i & 0x1f));
         return 1;
     }
     return 0;
 }
-static inline s32 DeletePalette_inline2(struct PalettePoolBlock *b) {
+static inline s32 IsPaletteBlockEmpty(struct PalettePoolBlock *block) {
     for (s32 i = 0; i < 2; i++) {
-        if (b->mUsedMask[i] != 0) {
+        if (block->mUsedMask[i] != 0) {
             return 0;
         }
     }
     return 1;
 }
-static inline void DeletePalette_inline3(struct PalettePool *a0, struct PalettePoolBlock *b) {
-    struct PalettePoolBlock *p = b->mPrev;
-    struct PalettePoolBlock *n = b->mNext;
+static inline void RemovePaletteBlock(struct PalettePool *pool, struct PalettePoolBlock *block) {
+    struct PalettePoolBlock *p = block->mPrev;
+    struct PalettePoolBlock *n = block->mNext;
     if (p != NULL) {
         p->mNext = n;
     }
     if (n != NULL) {
         n->mPrev = p;
     }
-    if (b == a0->mFirstBlock) {
-        a0->mFirstBlock = n;
+    if (block == pool->mFirstBlock) {
+        pool->mFirstBlock = n;
     }
     for (s32 i = 0; i < 4; i++) {
-        if (&a0->mBlocks[i] == b) {
-            a0->mUsedBlockMask &= ~(1 << i);
+        if (&pool->mBlocks[i] == block) {
+            pool->mUsedBlockMask &= ~(1 << i);
             break;
         }
     }
@@ -194,10 +194,10 @@ BOOL PalettePool::DeletePalette(struct TexturePalette *palette) {
     FreePaletteVram(palette);
     if (palette != NULL) {
         for (struct PalettePoolBlock *block = mFirstBlock; block != NULL; block = block->mNext) {
-            if (DeletePalette_inline(block, palette)) {
+            if (ClearPaletteSlot(block, palette)) {
                 result = TRUE;
-                if (DeletePalette_inline2(block) && block != NULL) {
-                    DeletePalette_inline3(this, block);
+                if (IsPaletteBlockEmpty(block) && block != NULL) {
+                    RemovePaletteBlock(this, block);
                 }
                 break;
             }

@@ -21,5 +21,5 @@ extern CFieldContext *gFieldContext;
 extern struct FieldCollisionListTwin gTargetAreaCollisions;
 extern FieldCollisionList gNpcCollisions;
 
-void operator delete(void *a) throw();
-s32 RandomBelow(s32 a);
+void operator delete(void *block) throw();
+s32 RandomBelow(s32 bound);

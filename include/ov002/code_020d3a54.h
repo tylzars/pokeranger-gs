@@ -13,7 +13,7 @@ class CFieldContext;
 struct Vec2;
 class IFieldTouchInputListener {
 public:
-    virtual s32 IsTouchHit(s32 a1, s32 a2) = 0;
+    virtual s32 IsTouchHit(s32 touchX, s32 touchY) = 0;
     virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
         return 0;
     }
@@ -69,12 +69,12 @@ public:
 struct FieldTouchManage {
     FieldTouchManage();
     ~FieldTouchManage();
-    void Init(s32 a1);
+    void Init(s32 capacity);
     void Release();
     void Reset();
-    s32 Add(CFieldTouchable *a1, BOOL a2);
-    void Update(CFieldContext *a1);
-    void SetExclusiveTouchable(CFieldTouchable *a1);
+    s32 Add(CFieldTouchable *touchable, BOOL isFront);
+    void Update(CFieldContext *context);
+    void SetExclusiveTouchable(CFieldTouchable *touchable);
 
     /* 00 */ CFieldTouchable **mTouchables;
     /* 04 */ s32 mCapacity;
@@ -102,11 +102,11 @@ public:
     void UpdateActors();
     virtual s32 IsTouchHit(s32 a1, s32 a2);
     virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 OnTouchHeld(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 OnTouchHeld(CFieldContext *context, s32 a2, s32 a3);
+    virtual s32 OnTouchReleased(CFieldContext *context, s32 a2, s32 a3);
     void AddTouchable();
     void ClearActors();
-    void DrawFrom(Vec2 *a1);
+    void DrawFrom(Vec2 *start);
 
     /* 04 */ s32 mStartX;
     /* 08 */ s32 mStartY;

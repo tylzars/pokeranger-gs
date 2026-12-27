@@ -41,7 +41,7 @@ public:
 class CFieldActor : public CActor, public IFieldCollisionListener {
 public:
     CFieldActor();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
     virtual void Reset();
     virtual void Disable() {
@@ -55,9 +55,9 @@ public:
             }
         }
     }
-    virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 a3);
+    virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 height);
     virtual void SetPositionXY(s32 a1, s32 a2);
-    virtual void SetPosition(struct Vec2 *a1);
+    virtual void SetPosition(struct Vec2 *target);
     virtual s32 GetColor() {
         return mBaseColor;
     }
@@ -66,39 +66,39 @@ public:
         SetColor(color);
     }
     virtual void ClearSolidColor();
-    virtual void SetColor(s32 a1);
-    virtual void RestoreState(struct ActorSaveState *a1);
-    virtual s32 StartLeavingView(struct Vec2 a1);
+    virtual void SetColor(s32 color);
+    virtual void RestoreState(struct ActorSaveState *state);
+    virtual s32 StartLeavingView(struct Vec2 viewCenter);
     virtual void OnLeaveJump() {}
     virtual s32 IsFootStepAnim();
     virtual s32 GetFootStepInterval() {
         return (s8) mFootStepInterval;
     }
 
-    void SetTouchFunction(char *a1);
-    void EnableFootSteps(s32 a1, s32 a2);
-    void StartOutlineFlash(s32 a1, s32 a2);
-    void StartAlphaFade(s32 a1, s32 a2);
-    void func_ov002_020d4140_inline(s32 a1, s32 a2) {
-        mFootStepEffectX = a1;
-        mFootStepEffectY = a2;
+    void SetTouchFunction(char *name);
+    void EnableFootSteps(s32 seqArcIndex, s32 interval);
+    void StartOutlineFlash(s32 color, s32 frames);
+    void StartAlphaFade(s32 alpha, s32 frames);
+    void SetFootStepEffectPosition(s32 x, s32 y) {
+        mFootStepEffectX = x;
+        mFootStepEffectY = y;
     }
-    BOOL func_ov002_020e9be0_inline(u32 a1) {
-        return (mFieldFlags & a1) != 0;
+    BOOL HasFieldFlag(u32 flags) {
+        return (mFieldFlags & flags) != 0;
     }
-    void func_ov002_020e71a8_inline(s32 a1) {
-        mShadowScaleX = a1;
-        mShadowScaleY = a1;
+    void SetUniformShadowScale(s32 scale) {
+        mShadowScaleX = scale;
+        mShadowScaleY = scale;
     }
-    s32 func_ov002_020f7514_inline() {
+    s32 GetCurrentAnimHeight() {
         return mAnimPlayer.mHeight;
     }
     void UpdateIcon();
     void ShowShadow();
-    void SetShadowScale(s32 a1, s32 a2);
+    void SetShadowScale(s32 width, s32 height);
     void AddCollisionShape();
     void DisableFootSteps();
-    void PlayFootStep(BOOL a1, BOOL a2);
+    void PlayFootStep(BOOL playsSound, BOOL showsEffect);
 
     /* 1d8 */ CActorIcon mIcon;
     /* 5b0 */ CActorEffect *mEffects[4];
@@ -151,12 +151,12 @@ public:
     class CFieldTargetObject *GetUnk08(s32 i) {
         return (class CFieldTargetObject *) mActors[i];
     }
-    void RestoreStatesAndMarkers(class CCommuDataManager *a1);
-    void UpdateLocally(s32 a1, class CFieldContext *a2, CCommuDataManager *a3);
-    void UpdateFromCommuStates(s32 a1, class CFieldContext *a2, CCommuDataManager *a3);
-    void SetFieldCamera(struct FieldCamera *a1);
-    CFieldTargetObject *CreateTargetObject(s32 a1);
-    CFieldTargetObject *AddTargetObject(s32 a1);
+    void RestoreStatesAndMarkers(class CCommuDataManager *commuData);
+    void UpdateLocally(s32 frames, class CFieldContext *context, CCommuDataManager *commuData);
+    void UpdateFromCommuStates(s32 frames, class CFieldContext *context, CCommuDataManager *commuData);
+    void SetFieldCamera(struct FieldCamera *camera);
+    CFieldTargetObject *CreateTargetObject(s32 kind);
+    CFieldTargetObject *AddTargetObject(s32 kind);
 
     /* 14 */ s32 mFirstObjectId;
 };

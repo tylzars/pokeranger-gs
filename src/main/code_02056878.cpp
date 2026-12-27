@@ -281,7 +281,7 @@ void CActorEffectPokemonSkill::RestoreState(struct ActorSaveState *state) {
         Enable();
         ApplyStateData();
         angle = state->mDrawAngle;
-        func_02053858_inline2(angle);
+        SetDrawRotation(angle);
         CActor::RestoreState(state);
         UpdateFade();
         UpdateHitCircle();

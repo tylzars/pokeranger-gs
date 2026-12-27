@@ -11,11 +11,12 @@ struct Vec2;
 class CFieldFollowTrail {
 public:
     ~CFieldFollowTrail() {}
-    void ComputeNextPosition(struct Vec2 *a1, struct Vec2 *a2, struct Vec2 *a3, s32 a4, s32 a5, BOOL a6);
-    void AddPoint(struct Vec2 *a1);
-    void AdvanceNextPoint(struct Vec2 *a1, struct Vec2 *a2, struct Vec2 *a3);
-    Vec2 *GetActorPosition(CFieldActor *a1);
-    BOOL MoveTowardLeader(CFieldActor *a1, s32 a2);
+    void ComputeNextPosition(struct Vec2 *position, struct Vec2 *followedPosition, struct Vec2 *outPosition, s32 minGap,
+                             s32 maxStep, BOOL keepsGap);
+    void AddPoint(struct Vec2 *point);
+    void AdvanceNextPoint(struct Vec2 *position, struct Vec2 *goalPosition, struct Vec2 *outPoint);
+    Vec2 *GetActorPosition(CFieldActor *actor);
+    BOOL MoveTowardLeader(CFieldActor *follower, s32 speed);
     BOOL IsLeaderMoving();
 
     /* 000 */ Vec2 mPoints[32];

@@ -19,7 +19,7 @@ class CCaptureAddBrowserState : public CCaptureState {
 public:
     CCaptureAddBrowserState();
     ~CCaptureAddBrowserState();
-    void func_ov003_020fb8a8_inline(u8 state) {
+    void SetState(u8 state) {
         mState = state;
         mStateFrames = 0;
     }

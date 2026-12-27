@@ -13,11 +13,12 @@ class CSingleDigitCounter {
 public:
     CSingleDigitCounter();
     virtual ~CSingleDigitCounter();
-    void Init(class MenuManager *a1, s32 a2, s32 a3, s32 a4);
-    void InitWithLimit(class MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    void SetValue(s32 a1);
-    void SetVisible(s32 a1);
-    void ShowAnimation(s32 a1);
+    void Init(class MenuManager *menuManager, s32 screen, s32 buttonId, s32 zeroAnim);
+    void InitWithLimit(class MenuManager *menuManager, s32 screen, s32 buttonId, s32 zeroAnim, s32 limit,
+                       s32 limitAnim);
+    void SetValue(s32 value);
+    void SetVisible(s32 visible);
+    void ShowAnimation(s32 anim);
 
     /* 004 */ class MenuManager *mMenuManager;
     /* 008 */ s32 mScreen;
@@ -30,12 +31,12 @@ public:
 
 class CDoubleDigitCounter {
 public:
-    void SetVisible(s32 a1);
+    void SetVisible(s32 visible);
     CDoubleDigitCounter();
     virtual ~CDoubleDigitCounter();
-    void SetValue(s32 a1, s32 a2);
-    void Init(class MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    void ShowAnimation(s32 a1);
+    void SetValue(s32 value, s32 hideLeadingZero);
+    void Init(class MenuManager *menuManager, s32 screen, s32 tensButtonId, s32 onesButtonId, s32 zeroAnim);
+    void ShowAnimation(s32 anim);
 
     /* 004 */ CSingleDigitCounter *mTensDigit;
     /* 008 */ CSingleDigitCounter *mOnesDigit;
@@ -49,9 +50,10 @@ class CTripleDigitCounter {
 public:
     CTripleDigitCounter();
     virtual ~CTripleDigitCounter();
-    void Init(class MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    void SetValue(s32 a1, s32 a2);
-    void SetVisible(s32 a1);
+    void Init(class MenuManager *menuManager, s32 screen, s32 hundredsButtonId, s32 tensButtonId, s32 onesButtonId,
+              s32 zeroAnim);
+    void SetValue(s32 value, s32 hideLeadingZeros);
+    void SetVisible(s32 visible);
 
     /* 004 */ CSingleDigitCounter *mHundredsDigit;
     /* 008 */ CDoubleDigitCounter *mLowDigits;
@@ -59,12 +61,13 @@ public:
 
 class CQuadrupleDigitCounter {
 public:
-    void SetVisible(s32 a1);
+    void SetVisible(s32 visible);
     CQuadrupleDigitCounter();
     virtual ~CQuadrupleDigitCounter();
-    void SetValue(s32 a1, s32 a2);
-    void Init(class MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-    void ShowAnimation(s32 a1);
+    void SetValue(s32 value, s32 hideLeadingZeros);
+    void Init(class MenuManager *menuManager, s32 screen, s32 thousandsButtonId, s32 hundredsButtonId, s32 tensButtonId,
+              s32 onesButtonId, s32 zeroAnim);
+    void ShowAnimation(s32 anim);
 
     /* 004 */ CDoubleDigitCounter *mHighDigits;
     /* 008 */ CDoubleDigitCounter *mLowDigits;
@@ -74,9 +77,10 @@ class CQuintupleDigitCounter {
 public:
     CQuintupleDigitCounter();
     virtual ~CQuintupleDigitCounter();
-    void Init(class MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
-    void SetValue(s32 a1, s32 a2);
-    void SetVisible(s32 a1);
+    void Init(class MenuManager *menuManager, s32 screen, s32 tenThousandsButtonId, s32 thousandsButtonId,
+              s32 hundredsButtonId, s32 tensButtonId, s32 onesButtonId, s32 zeroAnim);
+    void SetValue(s32 value, s32 hideLeadingZeros);
+    void SetVisible(s32 visible);
 
     /* 004 */ CTripleDigitCounter *mHighDigits;
     /* 008 */ CDoubleDigitCounter *mLowDigits;
@@ -97,7 +101,8 @@ public:
     BOOL IsDone();
     void Reset();
     void Finish();
-    CAnimatedDoubleDigitCounter(MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    CAnimatedDoubleDigitCounter(MenuManager *menuManager, s32 screen, s32 tensButtonId, s32 onesButtonId, s32 zeroAnim,
+                                s32 value, s32 frameCount);
     virtual ~CAnimatedDoubleDigitCounter();
 
     /* 18 */ s32 mValue;
@@ -112,7 +117,8 @@ public:
     BOOL IsDone();
     void Reset();
     void Finish();
-    CAnimatedQuadrupleDigitCounter(MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
+    CAnimatedQuadrupleDigitCounter(MenuManager *menuManager, s32 screen, s32 thousandsButtonId, s32 hundredsButtonId,
+                                   s32 tensButtonId, s32 onesButtonId, s32 zeroAnim, s32 value, s32 frameCount);
     virtual ~CAnimatedQuadrupleDigitCounter();
 
     /* 0c */ s32 mValue;
@@ -123,14 +129,15 @@ public:
 
 class CAnimatedTimeCounter {
 public:
-    CAnimatedTimeCounter(MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10);
+    CAnimatedTimeCounter(MenuManager *menuManager, s32 screen, s32 minuteTensId, s32 minuteOnesId, s32 minuteZeroAnim,
+                         s32 secondTensId, s32 secondOnesId, s32 secondZeroAnim, s32 seconds, s32 frameCount);
     virtual ~CAnimatedTimeCounter();
     void Update();
     BOOL IsDone();
     void Reset();
     void Finish();
-    void SetVisible(s32 a1);
-    void SetTime(s32 a1);
+    void SetVisible(s32 visible);
+    void SetTime(s32 time);
 
     /* 04 */ s32 mSeconds;
     /* 08 */ s32 mFrames;
@@ -147,7 +154,8 @@ public:
     void Reset();
     void Finish();
     virtual ~CButtonStamper();
-    CButtonStamper(MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, BOOL a8);
+    CButtonStamper(MenuManager *menuManager, s32 screen, s32 buttonId, s32 frameCount, s32 startScale, s32 width,
+                   s32 height, BOOL isExtObj);
 
     /* 04 */ class MenuManager *mMenuManager;
     /* 08 */ s32 mScreen;
@@ -179,12 +187,13 @@ public:
 struct TwoButtonPrompt {
     TwoButtonPrompt();
     ~TwoButtonPrompt();
-    void Init(class CMultiPlayMenuScene *a1, class MenuManager *a2, s32 a3, s32 a4, s32 a5);
+    void Init(class CMultiPlayMenuScene *scene, class MenuManager *menuManager, s32 screen, s32 firstButtonId,
+              s32 secondButtonId);
     void Open();
     BOOL IsOpen();
     void Update();
-    void SetState(s32 a1);
-    void Choose(BOOL a1);
+    void SetState(s32 state);
+    void Choose(BOOL isFirst);
 
     /* 00 */ class CMultiPlayMenuScene *mScene;
     /* 04 */ class MenuManager *mMenuManager;

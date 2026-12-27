@@ -61,7 +61,7 @@ void CMultiPlayQuestSelectScene::SetMainBgControls() {
     struct BgControlParams params;
 
     bgControl.SetBg(0);
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 2;
     params.mScreenBase = 0;
@@ -69,7 +69,7 @@ void CMultiPlayQuestSelectScene::SetMainBgControls() {
     params.mColorMode = 0;
     bgControl.SetControl(&params);
     bgControl.SetBg(1);
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 2;
     params.mScreenBase = 1;
@@ -78,7 +78,7 @@ void CMultiPlayQuestSelectScene::SetMainBgControls() {
     bgControl.SetControl(&params);
     bgControl.SetBg(2);
     params.mColorMode = 0;
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 2;
     params.mScreenBase = 2;
@@ -86,7 +86,7 @@ void CMultiPlayQuestSelectScene::SetMainBgControls() {
     params.mColorMode = 0;
     bgControl.SetControl(&params);
     bgControl.SetBg(3);
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 3;
     params.mScreenBase = 3;

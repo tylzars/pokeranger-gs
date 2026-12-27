@@ -46,21 +46,21 @@ struct TexturePalette;
 class CCommuTextPrimitive : public CDrawable {
 public:
     CCommuTextPrimitive();
-    void CreateMaterialCommands(struct EnvEffectMaterial *a1);
-    void BuildMaterialCommands(struct EnvEffectMaterial *a1);
-    void CreateQuadCommands(struct CommuTextQuad *a1);
-    void DrawText(const void *a1);
+    void CreateMaterialCommands(struct EnvEffectMaterial *material);
+    void BuildMaterialCommands(struct EnvEffectMaterial *material);
+    void CreateQuadCommands(struct CommuTextQuad *quad);
+    void DrawText(const void *text);
     void QueueTextureTransfer();
     virtual ~CCommuTextPrimitive();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 matrixIndex, struct Vec2 *camera);
+    virtual void SubmitDraw(IDrawableListener *listener);
     virtual void Init();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frameStep);
     virtual void Release();
-    virtual void QueueCommand(s32 a1, s32 a2);
+    virtual void QueueCommand(s32 command, s32 arg);
     virtual void SetPosition(s32 a1, s32 a2);
-    virtual void SetPositionFx(struct Vec2 a1);
-    virtual void SetScale(struct Vec2 a1);
+    virtual void SetPositionFx(struct Vec2 position);
+    virtual void SetScale(struct Vec2 scale);
     void InitTextCanvas();
     void CreateTexture();
     void AddToRenderer();
@@ -102,10 +102,10 @@ public:
 class CCommuFieldAuthoringEventState : public CFieldState {
 public:
     ~CCommuFieldAuthoringEventState() {}
-    virtual void Enter(CFieldContext *a1);
-    virtual void Proc(CFieldContext *a1, s32 a2);
+    virtual void Enter(CFieldContext *contextArg);
+    virtual void Proc(CFieldContext *context, s32 frameStep);
     virtual void DrawState();
-    virtual void Leave(CFieldContext *a1);
+    virtual void Leave(CFieldContext *context);
 
     /* 04 */ u8 pad_04[0x44];
     /* 48 */ s32 mState;

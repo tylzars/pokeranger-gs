@@ -13,7 +13,7 @@ struct Vec2;
 // The pokemon of a sky capture, by group
 struct SkyCaptureGroupTable {
     void Reset();
-    void AddPokemon(s32 a1, s32 a2, s32 a3, s32 a4, Vec2 a5);
+    void AddPokemon(s32 pokemonId, s32 enemyId, s32 guardState, s32 groupIndex, Vec2 position);
     SkyCaptureGroupTable() {}
 
     /* 000 */ s32 mUnused00;

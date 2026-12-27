@@ -191,7 +191,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
                 mActor->mShadow.Disable();
             } else {
                 SetActorShadowOffset(mActor, mPokemon->mShadowOffset);
-                mActor->func_ov002_020e71a8_inline(mPokemon->mShadowScaleX);
+                mActor->SetUniformShadowScale(mPokemon->mShadowScaleX);
             }
             context->mCamera.mTargetActor = NULL;
             context->mCamera.mMoveFrameCount = 0;
@@ -212,7 +212,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 7;
             break;
         case 7:
-            if (!mActor->mAnimPlayer.UpdateAction_inline()) {
+            if (!mActor->mAnimPlayer.IsAnimEnded()) {
                 if (mActor->mAnimPlayer.mLoops == FALSE) {
                     return;
                 }

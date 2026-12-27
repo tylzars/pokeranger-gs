@@ -23,14 +23,14 @@ struct AnimPoint {
 // Runs the command stream of an actor animation: cell, direction, offset, height, alpha and points.
 struct CellAnimPlayer {
     CellAnimPlayer();
-    void StartAnim(ActorAnim *a1);
-    BOOL Advance(s32 a1, s32 a2);
-    void SetDirection(u32 a1);
-    s32 GetDirectionCell(u32 a1);
-    s32 GetDirectionValue(u32 a1, s16 *a2);
-    AnimPointPosition *GetPoint(s32 a1);
+    void StartAnim(ActorAnim *anim);
+    BOOL Advance(s32 elapsed, s32 isForced);
+    void SetDirection(u32 direction);
+    s32 GetDirectionCell(u32 direction);
+    s32 GetDirectionValue(u32 direction, s16 *values);
+    AnimPointPosition *GetPoint(s32 pointIndex);
 
-    BOOL UpdateAction_inline() {
+    BOOL IsAnimEnded() {
         return mCommandPos == 0;
     }
 

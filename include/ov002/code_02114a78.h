@@ -16,19 +16,19 @@ public:
         mUnk_57a8 = 0;
         mSetUpPlayerMask = 0;
     }
-    BOOL TrySetupPlayer(s32 a1);
+    BOOL TrySetupPlayer(s32 aid);
     void UpdateRoomPlayers();
     s32 CheckPresentPlayers();
     virtual ~CCommuWaitingRoomContext();
-    virtual void InitField(FieldMapParams *a1);
+    virtual void InitField(FieldMapParams *mapParams);
     virtual void ReleaseField();
-    virtual void UpdateField(s32 a1, CCommuDataManager *a2);
+    virtual void UpdateField(s32 frameStep, CCommuDataManager *dataManager);
     virtual void DrawField();
-    virtual void SetupMap(FieldMapParams *a1);
+    virtual void SetupMap(FieldMapParams *paramsArg);
     virtual void UpdateFieldAfterVBlank();
-    virtual void InitPlayerPartner(s32 a1, s32 a2);
-    virtual void WritePlayerState(CCommuDataManager *a1, s32 a2);
-    struct ActorData *LoadPartnerData(s32 a1, s32 a2, BOOL a3);
+    virtual void InitPlayerPartner(s32 aid, s32 pokemonId);
+    virtual void WritePlayerState(CCommuDataManager *dataManager, s32 aid);
+    struct ActorData *LoadPartnerData(s32 aid, s32 pokemonId, BOOL isAsync);
 
     /* 56b8 */ CActorDataManage mPartnerDataManages[4];
     /* 5798 */ struct ActorData *mPartnerData[4];

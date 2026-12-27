@@ -12,11 +12,11 @@ class CEnvEffectSnowFilter : public CEnvEffectFilterBase {
 public:
     CEnvEffectSnowFilter();
     virtual ~CEnvEffectSnowFilter();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    virtual void Setup(void *a1);
-    virtual void FadeIn(s32 a1);
-    virtual void FadeOut(s32 a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    virtual void Setup(void *data);
+    virtual void FadeIn(s32 frameCount);
+    virtual void FadeOut(s32 frameCount);
     virtual void Advance();
 
     /* 148 */ s32 mScrollDistance;
@@ -28,9 +28,9 @@ class CEnvEvRecollection : public CEnvEffectFilterBase {
 public:
     CEnvEvRecollection();
     virtual ~CEnvEvRecollection();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    virtual void Setup(void *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    virtual void Setup(void *data);
     virtual void Stop();
     virtual void Advance();
 
@@ -50,10 +50,10 @@ class CEnvEffectPrimTriSurfaceWater : public CEnvEffectPrimTri {
 public:
     CEnvEffectPrimTriSurfaceWater();
     virtual ~CEnvEffectPrimTriSurfaceWater();
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual void SubmitDraw(IDrawableListener *listener);
     virtual void Reset();
-    virtual void Setup(void *a1);
-    virtual void Update(u32 a1);
+    virtual void Setup(void *data);
+    virtual void Update(u32 frameCount);
     virtual void Release();
     virtual void Start();
 

@@ -23,16 +23,17 @@ struct OamBuffer;
 struct CG2DCell {
     CG2DCell();
     ~CG2DCell();
-    s32 DrawOams(s32 a1, GXOamAttr *a2, s32 a3, s32 a4, struct Vec2 *a5);
-    s32 DrawTransformedOams(s32 a1, struct OamBuffer *a2, s32 a3, s32 a4, struct Vec2 *a5, s32 a6);
+    s32 DrawOams(s32 objCharMode, GXOamAttr *oams, s32 firstOam, s32 oamLimit, struct Vec2 *pos);
+    s32 DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oamIndex, s32 oamLimit, struct Vec2 *position,
+                            s32 affineIndex);
     void ClearDrawResults();
-    BOOL SetCell(s32 a1);
-    BOOL SetAnimation(s32 a1, s32 a2, s32 a3);
+    BOOL SetCell(s32 cellIndex);
+    BOOL SetAnimation(s32 seqIndex, s32 speed, s32 playMode);
     BOOL ClearCell();
-    s32 DrawToOamBuffer(s32 a1, struct OamBuffer *a2, void *a3);
+    s32 DrawToOamBuffer(s32 vramMode, struct OamBuffer *buffer, void *position);
     void ResetDrawParams();
     void AdvanceAnimation();
-    void func_0201af9c_draw(s32 x, s32 y, struct OamBuffer *anim);
+    void DrawAt(s32 x, s32 y, struct OamBuffer *anim);
 
     /* 00 */ struct ObjFiles *mFiles;
     /* 04 */ s32 mSourceKind;
@@ -97,11 +98,13 @@ struct ObjFiles {
     void UnloadPaletteFile();
     void UnloadCellFile();
     void UnloadAnimFile();
-    s32 UploadChars(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 UploadPalette(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 MakeAffineCellOams(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct Vec2 *a5, MtxFx22 *a6, s32 a7, BOOL a8, s32 a9,
-                           s32 a10, s32 a11);
-    s32 MakeCellOams(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct Vec2 *a5, s32 a6, s32 a7, s32 a8);
+    s32 UploadChars(s32 screen, s32 srcOffset, s32 destOffset, s32 size);
+    s32 UploadPalette(s32 screen, s32 srcOffset, s32 destOffset, s32 size);
+    s32 MakeAffineCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 oamLimit, struct Vec2 *pos,
+                           MtxFx22 *cellMtx, s32 affineIndex, BOOL isDoubleSize, s32 paletteNumber, s32 priority,
+                           s32 a11);
+    s32 MakeCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 oamLimit, struct Vec2 *pos, s32 paletteNumber,
+                     s32 priority, s32 a8);
 
     /* 00 */ CNCGRFile mCharFile;
     /* 1c */ CNCLRFile mPaletteFile;

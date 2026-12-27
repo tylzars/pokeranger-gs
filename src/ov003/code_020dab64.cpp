@@ -540,7 +540,7 @@ void CCapturePichuSupport::UpdateFourthAttack() {
 s32 CCapturePichuSupport::CheckSkillHits() {
     CCapturePichuSupport *support = this;
 
-    CCapturePokemonManage *pokemonManage = data_ov003_0211e22c_inline();
+    CCapturePokemonManage *pokemonManage = GetPokemonManageTwin();
     CCaptureCommandManage *commandManage = gCaptureCommandManage;
     for (s32 i = 0; i < 4; i++) {
         if (support->mSkills[i].mIsRunning != FALSE) {

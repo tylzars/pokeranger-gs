@@ -32,7 +32,7 @@ struct Vec2;
 class CDoubleScreenActor : public CActor {
 public:
     CDoubleScreenActor() : mState(DOUBLE_SCREEN_STATE_IDLE), mFlags(0), mSpeed(0) {}
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
 
     /* 1d4 */ s32 mState;
     /* 1d8 */ s32 mFlags;
@@ -56,16 +56,16 @@ public:
     void UpdateScaleChange();
     void UpdateAlphaChange();
     virtual ~CDoubleScreenObject();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
-    virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
+    virtual void StartMoveBySpeed(struct Vec2 *goal, s32 speed);
     void SetupIcon();
-    void StartSway(s32 a1, s32 a2);
-    void StartSpeedChange(s32 a1, s32 a2);
-    void StartScaleChange(s32 a1, s32 a2);
-    void StartAlphaChange(s32 a1, s32 a2);
-    void StartArcMove(Vec2 *a1, s32 a2, s32 a3);
-    void StopWithAnim(s32 a1);
+    void StartSway(s32 anglePerCall, s32 radius);
+    void StartSpeedChange(s32 goalSpeed, s32 frames);
+    void StartScaleChange(s32 goalScale, s32 frames);
+    void StartAlphaChange(s32 goalAlpha, s32 frames);
+    void StartArcMove(Vec2 *goal, s32 arcHeight, s32 frames);
+    void StopWithAnim(s32 animId);
 
     /* 200 */ CActorIcon mIcon;
     /* 5d8 */ s32 mArcHalfLength;
@@ -110,10 +110,10 @@ struct DoubleScreenBackground {
     void NopDoubleScreenBackground();
     void UpdateScroll();
     void UpdateAfterVBlank();
-    void LoadBg(s32 a1, s32 a2, s32 a3);
-    void SetScrollSpeed(s32 a1, s32 a2, s32 a3);
-    void StartScrollSpeedChange(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 FindScreenSize(const struct WaterBackgroundScreenSize *a1, s32 a2, s32 a3);
+    void LoadBg(s32 bgPlane, s32 fileId, s32 screen);
+    void SetScrollSpeed(s32 bgPlane, s32 speedX, s32 speedY);
+    void StartScrollSpeedChange(s32 bgPlane, s32 speedX, s32 speedY, s32 frames);
+    s32 FindScreenSize(const struct WaterBackgroundScreenSize *table, s32 width, s32 height);
 
     /* 00 */ struct BgLayerScroll mLayers[4];
     /* b0 */ s32 mNextCharBase;
@@ -124,7 +124,7 @@ struct DoubleScreenScriptPlayer : public TScriptPlayerData<0x80> {
     ~DoubleScreenScriptPlayer();
     void Unload();
     void Start();
-    void StartFunction(s8 *a1);
+    void StartFunction(s8 *name);
     s32 Update();
     /* 258 */ u8 pad_258[0x10];
 };

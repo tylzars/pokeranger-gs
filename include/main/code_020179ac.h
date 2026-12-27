@@ -35,19 +35,20 @@ struct MenuChunk {
 struct ScrollList {
     ScrollList();
     ~ScrollList();
-    void Reset(s32 a1);
-    void SetButtonAnimations(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void Reset(s32 itemCount);
+    void SetButtonAnimations(s32 upPressedAnim, s32 upAnim, s32 upDisabledAnim, s32 downPressedAnim, s32 downAnim,
+                             s32 downDisabledAnim);
     void Update();
-    void Move(s32 a1, s32 a2, s32 a3);
-    void RequestRowRedraw(s32 a1, s32 a2);
+    void Move(s32 direction, s32 frames, s32 movesCursor);
+    void RequestRowRedraw(s32 rowSlot, s32 item);
     struct Vec2 *GetRowToRedraw();
     s32 GetSelectedIndex();
     s32 TakeCopyIndex();
-    void SetScrollAndRow(s32 a1, s32 a2);
+    void SetScrollAndRow(s32 scroll, s32 row);
     s32 GetScroll();
     s32 GetRow();
-    void Init(class MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11,
-              s32 a12, s32 a13);
+    void Init(class MenuManager *manager, s32 visibleRowCount, s32 itemCount, s32 maxDragRows, s32 a5, s32 a6,
+              s32 width, s32 height, s32 upButtonId, s32 downButtonId, s32 barButtonId, s32 cursorId, s32 listBg);
 
     /* 00 */ class MenuManager *mManager;
     /* 04 */ s32 mScroll;
@@ -95,11 +96,11 @@ struct ScrollList {
 #define LINK_LEVEL_SOURCE_NONE 5
 class CMultiPlayMenuScene : public CScene {
 public:
-    void StopSeq(s32 a);
-    void LoadSoundGroup(s32 a1);
+    void StopSeq(s32 seqIndex);
+    void LoadSoundGroup(s32 groupId);
     void StartFadeIn();
     void StartFadeOut();
-    CMultiPlayMenuScene(BOOL a1);
+    CMultiPlayMenuScene(BOOL usesFade);
     virtual ~CMultiPlayMenuScene();
     virtual s32 Update();
     virtual void Draw();
@@ -108,7 +109,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual void OnPromptEvent(s32 a1);
+    virtual void OnPromptEvent(s32 event);
     virtual void SetGraphicsModes();
     virtual void SetupVram();
     virtual void SetMainBgControls();
@@ -121,16 +122,16 @@ public:
     virtual void UpdateMenu();
     virtual void OnFirstUpdate();
     virtual s32 GetSceneLinkLevel();
-    virtual void RequestScene(s32 a1);
+    virtual void RequestScene(s32 nextSceneId);
     void InitRangerNetLabels();
     void ClearLinkLevelButton();
-    void StartSeqIfStopped(s32 a1, s32 a2);
-    BOOL IsSeqPlaying(s32 a1);
-    void StartSeqArc(s32 a1);
-    void StopSeqArc(s32 a1);
+    void StartSeqIfStopped(s32 groupId, s32 seqIndex);
+    BOOL IsSeqPlaying(s32 seqIndex);
+    void StartSeqArc(s32 seqArcIndex);
+    void StopSeqArc(s32 seqArcIndex);
     BOOL IsFading();
-    void ResetGame(s32 a1);
-    void SetLinkLevelButton(s32 a1, s32 a2, s32 a3);
+    void ResetGame(s32 nextSceneId);
+    void SetLinkLevelButton(s32 screen, s32 buttonId, s32 source);
     BOOL IsSceneChangeRequested();
     BOOL IsResourceLoaded();
 
@@ -150,11 +151,11 @@ public:
 
 class CMultiPlayScrollMenuScene : public CMultiPlayMenuScene {
 public:
-    CMultiPlayScrollMenuScene(s32 a1);
+    CMultiPlayScrollMenuScene(s32 priorityLayout);
     virtual ~CMultiPlayScrollMenuScene();
     virtual void SetBgPriorities();
     virtual void OnFirstUpdate();
-    virtual void RequestScene(s32 a1);
+    virtual void RequestScene(s32 nextSceneId);
 
     /* 23c4 */ s32 mPriorityLayout;
 };
@@ -164,18 +165,18 @@ struct ObjFiles;
 struct CMultiPlayPartnerInfo {
     CMultiPlayPartnerInfo();
     virtual ~CMultiPlayPartnerInfo();
-    void ShowPartners(BOOL a1, s32 a2);
+    void ShowPartners(BOOL showsSelected, s32 pokemonId);
     void HideSelectedImages();
-    void HighlightRow(s32 a1);
-    void DrawLevelGauge(s32 a1, s32 a2, s32 a3);
-    void Init(class MenuManager *a1, s32 a2);
+    void HighlightRow(s32 row);
+    void DrawLevelGauge(s32 row, s32 level, s32 pendingLevel);
+    void Init(class MenuManager *menuManager, s32 isLevelUp);
     void InitTextBoxes();
     void LoadImages();
     s32 GetCurrentThirdValue();
-    s32 GetMessageIndex(s32 a1);
+    s32 GetMessageIndex(s32 pokemonId);
     void PrintHeadings();
     void Release();
-    void ShowLevels(s32 a1, s32 a2, s32 a3, s32 a4);
+    void ShowLevels(s32 pokemonId, s32 firstLevel, s32 secondLevel, s32 thirdLevel);
 
     /* 04 */ class MenuManager *mMenuManager;
     /* 08 */ class MessageFiles *mMessages;
@@ -215,16 +216,16 @@ public:
     void RedrawRows();
     void HideKindCells();
     void ClearCellName();
-    void MoveGroupCursor(s32 a1);
+    void MoveGroupCursor(s32 rectIndex);
     void StorePartnerThirdValue();
     void RefreshSelection();
     void RequestInfoRedraw();
     void RefreshChoiceButtons();
     void ClearView();
-    void SetListShown(BOOL a1);
-    void SetVisibleCellCursor(s32 a1);
-    void SetViewIcon(s32 a1);
-    void PrintViewTitle(s32 a1);
+    void SetListShown(BOOL isShown);
+    void SetVisibleCellCursor(s32 cursorKind);
+    void SetViewIcon(s32 viewKind);
+    void PrintViewTitle(s32 viewKind);
     s32 GetPressedTabView();
     void ShowGroupCells();
     void HideGroupCells();
@@ -233,15 +234,15 @@ public:
     void ShowFieldMoveCells();
     void InitTouchRects();
     s32 GetTouchedRect();
-    BOOL OnButtonPressed(s32 a1);
-    void SelectRect(s32 a1);
-    void BuildList(s32 a1);
-    void DrawRow(s32 a1, s32 a2);
-    BOOL SetView(s32 a1);
-    void DrawView(s32 a1);
-    void SetViewTabs(s32 a1);
-    void MoveKindCursor(s32 a1);
-    s32 DrawLevelMark(u16 a1, u16 a2, BOOL a3, BOOL a4, BOOL a5);
+    BOOL OnButtonPressed(s32 buttonId);
+    void SelectRect(s32 rectIndex);
+    void BuildList(s32 filterValue);
+    void DrawRow(s32 row, s32 listIndex);
+    BOOL SetView(s32 viewKind);
+    void DrawView(s32 viewKind);
+    void SetViewTabs(s32 viewKind);
+    void MoveKindCursor(s32 rectIndex);
+    s32 DrawLevelMark(u16 a1, u16 a2, BOOL hasFirst, BOOL hasSecond, BOOL hasThird);
 
     /* 23c8 */ struct ScreenCopy mScreenCopy;
     /* 23dc */ s32 mSelectedIndex;
@@ -279,23 +280,23 @@ public:
     CQuestScene();
     void RequestListRebuild();
     void RebuildList();
-    void DrawRow(s32 a1, s32 a2);
-    void BuildList(s32 a1);
-    void ShowQuest(s32 a1);
-    void SelectQuest(s32 a1);
+    void DrawRow(s32 row, s32 listIndex);
+    void BuildList(s32 listKind);
+    void ShowQuest(s32 quest);
+    void SelectQuest(s32 quest);
     void ReloadQuest();
     void PrintQuestDetails();
     virtual ~CQuestScene();
     virtual s32 Update();
     virtual void Draw();
     virtual void func_v5();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 unused);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
     void UpdateScrollRows();
-    void ShowListKind(s32 a1);
+    void ShowListKind(s32 listKind);
     void ClearQuestDetails();
     void DrawRegion();
 
@@ -318,7 +319,7 @@ struct BgFileSet {
     BgFileSet();
     ~BgFileSet();
     void Reset();
-    void Load(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void Load(s32 screen, s32 bgNumber, s32 screenFileId, s32 charFileId, s32 paletteFileId);
     BOOL AdvanceLoads();
 
     /* 000 */ struct BgFiles mFiles[4];

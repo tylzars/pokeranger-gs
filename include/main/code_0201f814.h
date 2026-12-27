@@ -79,7 +79,7 @@ class SignRecognizer : public SignRecognizerData {
 public:
     SignRecognizer();
     ~SignRecognizer();
-    void Init(s32 a1, s32 a2);
+    void Init(s32 patternFileId, s32 nameFileId);
     void Release();
     void Start();
     void Stop();
@@ -92,18 +92,18 @@ public:
     s32 GetPatternIndex();
     s32 GetScore();
     s32 GetStatus();
-    void AddPointsToLine(StrokePointList *a1, s32 a2, s32 a3);
-    s32 PickPattern(PrototypeEntryView **a1, s32 *a2);
-    void SetLineData(s32 a1);
-    void ShowStartMarker(BOOL a1);
+    void AddPointsToLine(StrokePointList *points, s32 offsetX, s32 offsetY);
+    s32 PickPattern(PrototypeEntryView **entries, s32 *scores);
+    void SetLineData(s32 index);
+    void ShowStartMarker(BOOL isHeld);
     void InitRecognition();
     void ReleaseRecognition();
-    BOOL SendJob(RecognitionJob *a1);
-    void RecognitionLoop(s32 a1);
+    BOOL SendJob(RecognitionJob *job);
+    void RecognitionLoop(s32 unused);
     void InitMarkers();
-    struct ActorData *LoadMarkerData(s32 a1, s32 a2);
-    s32 LoadPatterns(s32 a1);
-    void LoadPatternNames(s32 a1);
+    struct ActorData *LoadMarkerData(s32 fileId, s32 kindMask);
+    s32 LoadPatterns(s32 fileId);
+    void LoadPatternNames(s32 fileId);
 
     /* 34a4 */ CActorDataManage mActorDataManage;
     /* 34dc */ struct ActorData *mPenMarkerData;

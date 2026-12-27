@@ -11,10 +11,10 @@ struct FieldEnemyStateManage;
 class CFieldPartyAbsorbState : public CFieldState {
 public:
     CFieldPartyAbsorbState();
-    virtual void Enter(CFieldContext *a1);
-    virtual void Proc(CFieldContext *a1, s32 a2);
+    virtual void Enter(CFieldContext *context);
+    virtual void Proc(CFieldContext *context, s32 frameStep);
     virtual void DrawState();
-    virtual void Leave(CFieldContext *a1);
+    virtual void Leave(CFieldContext *context);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ BOOL mIsReleasing;
@@ -24,10 +24,10 @@ public:
 class CFieldToGameOverState : public CFieldState {
 public:
     CFieldToGameOverState();
-    virtual void Enter(CFieldContext *a1);
-    virtual void Proc(CFieldContext *a1, s32 a2);
+    virtual void Enter(CFieldContext *context);
+    virtual void Proc(CFieldContext *context, s32 frameStep);
     virtual void DrawState();
-    virtual void Leave(CFieldContext *a1);
+    virtual void Leave(CFieldContext *context);
 };
 
 // values of CMultiPlayPartnerAddFieldPartyState::mAddResult
@@ -38,10 +38,10 @@ public:
 class CMultiPlayPartnerAddFieldPartyState : public CFieldState {
 public:
     ~CMultiPlayPartnerAddFieldPartyState() {}
-    virtual void Enter(CFieldContext *a1);
-    virtual void Proc(CFieldContext *a1, s32 a2);
+    virtual void Enter(CFieldContext *context);
+    virtual void Proc(CFieldContext *context, s32 frameStep);
     virtual void DrawState();
-    virtual void Leave(CFieldContext *a1);
+    virtual void Leave(CFieldContext *context);
 
     /* 04 */ s32 mState;
     /* 08 */ s32 mWaitFrames;
@@ -62,11 +62,11 @@ class CFieldEnemyPokemonState : public CFieldPokemonState {
 public:
     CFieldEnemyPokemonState();
     virtual void Init();
-    virtual void Update(s32 a1, class CFieldPokemon *a2);
-    virtual void OnTouchPress(class CFieldContext *a1, class CFieldPokemon *a2);
-    virtual void OnTouchRelease(class CFieldContext *a1, class CFieldPokemon *a2);
-    virtual void OnTouchLeave(class CFieldContext *a1, class CFieldPokemon *a2);
-    virtual void func_v7(s32 a1, class CFieldPokemon *a2);
+    virtual void Update(s32 frameStep, class CFieldPokemon *pokemon);
+    virtual void OnTouchPress(class CFieldContext *context, class CFieldPokemon *pokemon);
+    virtual void OnTouchRelease(class CFieldContext *context, class CFieldPokemon *pokemon);
+    virtual void OnTouchLeave(class CFieldContext *context, class CFieldPokemon *pokemon);
+    virtual void func_v7(s32 frameStep, class CFieldPokemon *pokemon);
     virtual void Reset();
 
     /* 014 */ s32 mUnk_14;
@@ -77,7 +77,7 @@ public:
 
 struct FieldEnemyStateManage {
     FieldEnemyStateManage();
-    void AttachState(class CFieldPokemon *a1);
+    void AttachState(class CFieldPokemon *pokemon);
     CFieldEnemyPokemonState *AllocState();
     /* 000 */ s32 mUsedStateMask;
     /* 004 */ CFieldEnemyPokemonState mStates[0x20];

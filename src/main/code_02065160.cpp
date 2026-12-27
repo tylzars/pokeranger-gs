@@ -63,15 +63,15 @@ void InitScriptTables(void) {
     SetSyscallPage(0, gSyscallPage0);
 }
 
-static inline BOOL FindFunctionEntry_inline(const struct ScriptNameWords *a0, const struct ScriptNameWords *a1) {
-    return a0->mFirstWord == a1->mFirstWord && a0->mSecondWord == a1->mSecondWord;
+static inline BOOL IsSameScriptName(const struct ScriptNameWords *first, const struct ScriptNameWords *second) {
+    return first->mFirstWord == second->mFirstWord && first->mSecondWord == second->mSecondWord;
 }
 
 struct ScriptFunction *FindFunctionEntry(struct ScriptBlock *block, struct ScriptNameWords *name) {
     struct ScriptFunction *function;
 
     for (function = block->mFunctions; function < ((struct ScriptFunction **) block)[2]; function++) {
-        if (FindFunctionEntry_inline(name, (struct ScriptNameWords *) function)) {
+        if (IsSameScriptName(name, (struct ScriptNameWords *) function)) {
             return function;
         }
     }

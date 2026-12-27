@@ -519,16 +519,16 @@ s32 SetSceneArgSyscall(struct IndexedValueSyscallArgs *args) {
 }
 
 s32 GetSaveArrayByteSyscall(s32 *args) {
-    return gSaveData.GetSaveValue_inline()->mDictionaryReadStates[*args];
+    return gSaveData.GetBlock()->mDictionaryReadStates[*args];
 }
 
 s32 SetSaveArrayByteSyscall(struct Vec2 *args) {
-    gSaveData.GetSaveValue_inline()->mDictionaryReadStates[args->mX] = args->mY;
+    gSaveData.GetBlock()->mDictionaryReadStates[args->mX] = args->mY;
     return 0;
 }
 
 s32 SetPichuSkillCountSyscall(s32 *args) {
-    gSaveData.GetSaveValue_inline()->mUnk_47 = *args;
+    gSaveData.GetBlock()->mUnk_47 = *args;
     return 0;
 }
 
@@ -1315,7 +1315,7 @@ s32 EnableWildPokemonSyscall(s32 *args) {
     objectId = *args;
     bitIndex = objectId;
     if (((objectId >> 0x1c) & 0xf) == 1 && (actor = FindFieldActor(objectId, 0)) != NULL) {
-        gSaveData.GetSaveValue_inline()->mDisabledWildPokemonBits &= ~(1 << bitIndex);
+        gSaveData.GetBlock()->mDisabledWildPokemonBits &= ~(1 << bitIndex);
         if (actor->mEnabled == 0) {
             actor->Enable();
         }
@@ -1596,7 +1596,7 @@ s32 IsUpperScreenLoadingSyscall(void) {
 }
 
 s32 SetAreaFlagSyscall(s32 *args) {
-    ((struct SaveBlock *) ((s32) GetSaveValue_inline7() + (*args << 2)))->mAreaFlags[0] = 1;
+    ((struct SaveBlock *) ((s32) GetSaveBlock() + (*args << 2)))->mAreaFlags[0] = 1;
     return 0;
 }
 
@@ -1751,7 +1751,7 @@ s32 RequestChapterJumpSyscall(s32 *args) {
     chapter = args[0];
     context = gFieldContext;
     if (context != NULL) {
-        gSaveData.GetSaveValue_inline()->mChapter = chapter;
+        gSaveData.GetBlock()->mChapter = chapter;
         context->mNextStateId = 0x10;
         context->mNextStateArg = 0;
     }
@@ -1769,7 +1769,7 @@ s32 StartChapterSyscall(StartChapterSyscallArgs *args) {
     sceneArg = args->mSceneArg;
     saveData = &gSaveData;
     if (context) {
-        saveData->GetSaveValue_inline()->mChapter = chapter;
+        saveData->GetBlock()->mChapter = chapter;
         saveData->SetSceneArg(0, (s16) sceneArg);
         if (context->mNextSceneId < 0) {
             context->mNextSceneId = SCENE_ID_SAVE_BETWEEN_CHAPTERS;
@@ -1779,7 +1779,7 @@ s32 StartChapterSyscall(StartChapterSyscallArgs *args) {
 }
 
 s32 GetChapterSyscall(void) {
-    return gSaveData.GetSaveValue_inline()->mChapter;
+    return gSaveData.GetBlock()->mChapter;
 }
 
 s32 NopFieldSyscall186(void) {
@@ -1795,7 +1795,7 @@ s32 NopFieldSyscall188(void) {
 }
 
 s32 GetPlayerSexSyscall(void) {
-    return gSaveData.GetSaveValue_inline2();
+    return gSaveData.GetPlayerSex();
 }
 
 s32 NopFieldSyscall190(void) {
@@ -1803,7 +1803,7 @@ s32 NopFieldSyscall190(void) {
 }
 
 s32 GetPlayerLevelSyscall(void) {
-    return gSaveData.GetSaveValue_inline3();
+    return gSaveData.GetLevel();
 }
 
 s32 SetPlayerGaugeSyscall(s32 *args) {
@@ -1849,7 +1849,7 @@ void IsPlayerGaugeEffectPlayingSyscall(void) {
 s32 GetRideKindSyscall(void) {
     s32 rideKind;
 
-    rideKind = gSaveData.GetSaveValue_inline()->mRideKind;
+    rideKind = gSaveData.GetBlock()->mRideKind;
     return rideKind >= 0 ? rideKind + 1 : 0;
 }
 
@@ -1860,10 +1860,10 @@ s32 EndRideSyscall(void) {
     CFieldPokemon *partner;
     CFieldPlayer *playerNow;
 
-    if (gSaveData.GetSaveValue_inline()->mRideKind >= 0) {
+    if (gSaveData.GetBlock()->mRideKind >= 0) {
         context = gFieldContext;
         player = context->GetPlayer(-1);
-        gSaveData.GetSaveValue_inline()->mRideKind = -1;
+        gSaveData.GetBlock()->mRideKind = -1;
         player->mRideKind = -1;
         player->ApplyPlayerData();
         player->SetAnim(1, 1);
@@ -1917,10 +1917,10 @@ s32 EndRideStagedLoadSyscall(void) {
     CFieldPokemon *partner;
     CFieldPlayer *playerNow;
 
-    if (gSaveData.GetSaveValue_inline()->mRideKind >= 0) {
+    if (gSaveData.GetBlock()->mRideKind >= 0) {
         CFieldContext *context = gFieldContext;
         player = context->GetPlayer(-1);
-        gSaveData.GetSaveValue_inline()->mRideKind = -1;
+        gSaveData.GetBlock()->mRideKind = -1;
         player->mRideKind = -1;
         player->ApplyPlayerData();
         player->SetAnim(1, 1);
@@ -1993,12 +1993,12 @@ s32 WaitPartyLoadSyscall(void) {
 }
 
 s32 HidePlayerGaugeSyscall(void) {
-    gFieldContext->mPlayerGauge->func_ov002_020d4140_inline2();
+    gFieldContext->mPlayerGauge->HideIfNoValueEffect();
     return 0;
 }
 
 s32 ShowPlayerGaugeSyscall(void) {
-    gFieldContext->mPlayerGauge->func_ov002_02116a40_inline();
+    gFieldContext->mPlayerGauge->ShowIfHidden();
     return 0;
 }
 
@@ -2023,7 +2023,7 @@ s32 NopFieldSyscall206(void) {
 }
 
 s32 GetCustomPointsSyscall(void) {
-    return gSaveData.GetSaveValue_inline()->mCustomPoints ^ gSaveData.GetSaveValue_inline()->mCustomPointsKey;
+    return gSaveData.GetBlock()->mCustomPoints ^ gSaveData.GetBlock()->mCustomPointsKey;
 }
 
 void AddCustomPointsSyscall(s32 *args) {
@@ -2072,12 +2072,12 @@ s32 GetUpperSwitchStateSyscall(void) {
 }
 
 s32 SetMaxChargeLevelSyscall(s32 *args) {
-    gSaveData.GetSaveValue_inline()->mUnk_3f = *args;
+    gSaveData.GetBlock()->mUnk_3f = *args;
     return 0;
 }
 
 s32 GetMaxChargeLevelSyscall(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_3f;
+    return gSaveData.GetBlock()->mUnk_3f;
 }
 
 s32 StartSignSceneSyscall(char **args) {
@@ -2310,7 +2310,7 @@ s32 ShowPartySyscall(void) {
         playerNow = context->GetPlayer(-1);
         partner->SetPosition(playerNow->GetPosition());
     }
-    gSaveData.GetSaveValue_inline()->mIsPartyHidden = FALSE;
+    gSaveData.GetBlock()->mIsPartyHidden = FALSE;
     gFieldAuthoringEventState.mHiddenFlags = gFieldAuthoringEventState.mHiddenFlags & ~1;
     return 0;
 }
@@ -2324,7 +2324,7 @@ s32 AbsorbPartySyscall(s32 *args) {
 
     saveData = &gSaveData;
     mask = *args;
-    block = saveData->GetSaveValue_inline();
+    block = saveData->GetBlock();
     absorbMask = mask;
     state = &gFieldAuthoringEventState;
     if (block->mIsPartyAbsorbed != 0 || block->mIsPartyHidden != 0 || state->mIsPartyHidden != 0) {
@@ -2356,7 +2356,7 @@ s32 AbsorbWholePartySyscall(void) {
 
     saveData = &gSaveData;
     state = &gFieldAuthoringEventState;
-    SaveBlock *block = saveData->GetSaveValue_inline();
+    SaveBlock *block = saveData->GetBlock();
     mask = ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON;
     if (block->mIsPartyAbsorbed != 0 || block->mIsPartyHidden != 0 || state->mIsPartyHidden != 0) {
         mask &= ~ABSORB_PARTY_POKEMON;
@@ -2383,7 +2383,7 @@ s32 ReleaseAbsorbedPartySyscall(s32 *args) {
 
     saveData = &gSaveData;
     s32 mask = *args;
-    SaveBlock *block = saveData->GetSaveValue_inline();
+    SaveBlock *block = saveData->GetBlock();
     releaseMask = mask;
     state = &gFieldAuthoringEventState;
     if (block->mIsPartyAbsorbed != 0 || (block->mIsPartyHidden == 0 && state->mIsPartyHidden == 0)) {
@@ -2398,15 +2398,15 @@ s32 ReleaseAbsorbedPartySyscall(s32 *args) {
     gFieldPartyManage.SetAbsorbing(FALSE, releaseMask);
     if ((mask & ABSORB_PARTY_POKEMON) != 0) {
         state->mHiddenFlags &= ~1;
-        gSaveData.GetSaveValue_inline()->mIsPartyHidden = FALSE;
+        gSaveData.GetBlock()->mIsPartyHidden = FALSE;
     }
     if ((mask & ABSORB_PARTNER_POKEMON) != 0) {
         state->mHiddenFlags &= ~2;
-        gSaveData.GetSaveValue_inline()->mIsPartnerHidden = FALSE;
+        gSaveData.GetBlock()->mIsPartnerHidden = FALSE;
     }
     if ((mask & ABSORB_PARTY_NPCS) != 0) {
         state->mHiddenFlags &= ~4;
-        gSaveData.GetSaveValue_inline()->mIsPartyNpcHidden = FALSE;
+        gSaveData.GetBlock()->mIsPartyNpcHidden = FALSE;
     }
     return 0;
 }
@@ -2483,7 +2483,7 @@ s32 NopFieldSyscall246(void) {
 }
 
 s32 GetShowsPartnerSyscall(void) {
-    return gSaveData.GetSaveValue_inline()->mShowsPartner;
+    return gSaveData.GetBlock()->mShowsPartner;
 }
 
 s32 GetPartyObjectIdSyscall(struct NthPokemonSyscallArgs *args) {
@@ -2518,7 +2518,7 @@ s32 NopFieldSyscall250(void) {
 
 s32 SetShowsPartnerSyscall(void) {
 
-    gSaveData.GetSaveValue_inline()->mShowsPartner = TRUE;
+    gSaveData.GetBlock()->mShowsPartner = TRUE;
     return 0;
 }
 
@@ -2580,18 +2580,18 @@ s32 ResumePokemonStateSyscall(s32 *args) {
 
 s32 SetShowsPartnerTwinSyscall(void) {
 
-    gSaveData.GetSaveValue_inline()->mShowsPartner = TRUE;
+    gSaveData.GetBlock()->mShowsPartner = TRUE;
     return 0;
 }
 
 s32 ClearShowsPartnerSyscall(void) {
 
-    gSaveData.GetSaveValue_inline()->mShowsPartner = FALSE;
+    gSaveData.GetBlock()->mShowsPartner = FALSE;
     return 0;
 }
 
 s32 GetShowsPartnerTwinSyscall(void) {
-    return gSaveData.GetSaveValue_inline()->mShowsPartner;
+    return gSaveData.GetBlock()->mShowsPartner;
 }
 
 s32 RemovePartyPokemonSyscall(struct NthPokemonSyscallArgs *args) {
@@ -2659,15 +2659,15 @@ s32 RemovePartyObjectSyscall(s32 *args) {
 }
 
 s32 IsPartyAbsorbedSyscall(void) {
-    return gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed;
+    return gSaveData.GetBlock()->mIsPartyAbsorbed;
 }
 
 s32 EndPartyAbsorbSyscall(void) {
-    if (gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed) {
-        if (!gSaveData.GetSaveValue_inline()->mIsPartyHidden) {
+    if (gSaveData.GetBlock()->mIsPartyAbsorbed) {
+        if (!gSaveData.GetBlock()->mIsPartyHidden) {
             gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_POKEMON);
         }
-        gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed = FALSE;
+        gSaveData.GetBlock()->mIsPartyAbsorbed = FALSE;
     }
     return 0;
 }
@@ -2755,7 +2755,7 @@ s32 SpawnEffectGroupSyscall(struct SpawnEffectGroupSyscallArgs *args) {
         gEnvEffectManage.SpawnEffect(&params);
         i++;
     }
-    rightSpread = data_020c20bc_inline(8) + 4;
+    rightSpread = RandGlobal16(8) + 4;
     params.mEffectId = 0x36;
     params.mPosition.mX = posX + 4 + rightSpread << 0xc;
     params.mPosition.mY = posY + 1 << 0xc;
@@ -2765,7 +2765,7 @@ s32 SpawnEffectGroupSyscall(struct SpawnEffectGroupSyscallArgs *args) {
     params.mAngle = 0xce00;
     params.mSpeed = 0x2000;
     gEnvEffectManage.SpawnEffect(&params);
-    s32 leftSpread = data_020c20bc_inline(8) + 4;
+    s32 leftSpread = RandGlobal16(8) + 4;
     params.mEffectId = 0x36;
     params.mPosition.mX = posX - 4 - leftSpread << 0xc;
     params.mPosition.mY = posY + 1 << 0xc;
@@ -3029,7 +3029,7 @@ void _syscall_debug_message_load(s32 *args) {
     s32 wasAsync;
 
     fileId = *args;
-    wasAsync = func_020aa2d4_inline()->mIsAsync;
+    wasAsync = GetLoadManage()->mIsAsync;
     (gBinaryFileLoadManage)->SetAsync(0, "syscallFieldAuthoringEvent.cpp", 0x10f5, __FUNCTION__);
     gMessageFiles.FindOrLoad(fileId);
     (gBinaryFileLoadManage)->SetAsync(wasAsync, "syscallFieldAuthoringEvent.cpp", 0x10f9, __FUNCTION__);

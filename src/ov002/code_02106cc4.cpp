@@ -114,7 +114,7 @@ void CFieldUpperNormal::InitSubScreen() {
     struct BgControlParams params;
 
     bgControl.SetBg(4);
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 2;
     params.mScreenBase = 0xc;
@@ -122,7 +122,7 @@ void CFieldUpperNormal::InitSubScreen() {
     params.mColorMode = 0;
     bgControl.SetControl(&params);
     bgControl.SetBg(5);
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 2;
     params.mScreenBase = 0xd;
@@ -357,7 +357,7 @@ void CFieldUpperNormal::SetPlayerIconVisible(BOOL isVisible) {
 void CFieldUpperNormal::LoadIconFiles() {
     s32 sex;
 
-    sex = gSaveData.GetSaveValue_inline2();
+    sex = gSaveData.GetPlayerSex();
     if (sex) {
         sex = 1;
     }

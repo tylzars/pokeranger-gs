@@ -12,14 +12,14 @@ public:
     CFieldCaptureLine() : mPointCount(0), mLengthLimit(0x400000), mColor(0x3ff) {
         mDrawSortKey = 0x7fffffff;
     }
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
+    virtual void SubmitDraw(IDrawableListener *listener);
     void Clear();
-    void SetData(struct ActorData *a1);
-    BOOL ExtendTo(s32 a1, s32 a2);
-    void StorePoints(s32 a1, s32 a2);
+    void SetData(struct ActorData *data);
+    BOOL ExtendTo(s32 targetX, s32 targetY);
+    void StorePoints(s32 slot, s32 overwrite);
     BOOL AddPoint(s32 a1, s32 a2);
-    BOOL GetLastPoint(struct Vec2 *a1);
+    BOOL GetLastPoint(struct Vec2 *point);
     void Draw();
 
     /* 00c */ Vec2 mPoints[255];

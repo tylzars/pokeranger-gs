@@ -617,13 +617,13 @@ void CFieldWildPokemon::UpdateJumpAttack(s32 elapsedFrames) {
                                     0);
             mMover.StartMoveByFrames(&mTargetPosition, mStepTimer);
         case 2:
-            if (func_ov002_020e9be0_inline(FIELD_ACTOR_BLOCKED)) {
+            if (HasFieldFlag(FIELD_ACTOR_BLOCKED)) {
                 mStepTimer = 10;
                 mHeightMotion.ReverseJump();
                 mActionStep = 6;
-                UpdateJumpAttack_inline(mPokeParam->mMainAnim, 2);
+                SetParamAnim(mPokeParam->mMainAnim, 2);
                 SetFacingMode(0, NULL);
-                mMover.StartMoveByFrames_inline();
+                mMover.HoldPosition();
                 break;
             }
             for (s32 i = 0; i < context->GetPlayerCount(); i++) {
@@ -638,7 +638,7 @@ void CFieldWildPokemon::UpdateJumpAttack(s32 elapsedFrames) {
             if (IsAnimDone() == 0) {
                 break;
             }
-            mMover.StartMoveByFrames_inline();
+            mMover.HoldPosition();
             mActionStep = 3;
             mStepTimer = mPokeParam->mEndFrameCount;
             if (mPokeParam->mSecondBehavior == 5) {
@@ -650,15 +650,15 @@ void CFieldWildPokemon::UpdateJumpAttack(s32 elapsedFrames) {
                 gEnvEffectManage.SpawnEffect(&effectParams);
                 mShadow.Disable();
             }
-            UpdateJumpAttack_inline(mPokeParam->mEndAnim, 2);
+            SetParamAnim(mPokeParam->mEndAnim, 2);
             break;
         case 6:
             mMover.StartAngleMove(mFacingAngle + 0x8000, mPokeParam->mAttackSpeed);
-            if (mHeightMotion.func_ov002_020e71a8_inline()) {
+            if (mHeightMotion.IsActive()) {
                 break;
             }
             SpawnFloorEffect();
-            mMover.StartMoveByFrames_inline();
+            mMover.HoldPosition();
             mActionStep = 3;
             mStepTimer = mPokeParam->mEndFrameCount;
             if (mPokeParam->mSecondBehavior == 5) {
@@ -669,7 +669,7 @@ void CFieldWildPokemon::UpdateJumpAttack(s32 elapsedFrames) {
                 effectParams.mPosition.mY = p->mY;
                 gEnvEffectManage.SpawnEffect(&effectParams);
             }
-            UpdateJumpAttack_inline(mPokeParam->mEndAnim, 1);
+            SetParamAnim(mPokeParam->mEndAnim, 1);
             break;
         case 3:
             if (mStepTimer < 0) {
@@ -1225,7 +1225,7 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
             Vec2 ahead;
             Vec2 *playerPosition;
 
-            distance = gSaveData.GetSaveValue_inline()->mRideKind == -1 ? 0x64000 : 0x96000;
+            distance = gSaveData.GetBlock()->mRideKind == -1 ? 0x64000 : 0x96000;
             angle = player->mFacingAngle;
             func_02070dfc(&rotation, FX_SinIdx(angle), FX_CosIdx(angle));
             ahead.mX = 0;
@@ -1235,7 +1235,7 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
             ahead = AddVec2(*playerPosition, ahead);
             Unk020031acB toPoint = Sub2bd(ahead, *GetPosition());
             SetFacingAngle(FX_Atan2Idx(toPoint.mY, toPoint.mX));
-            mMover.StartMoveByFrames_inline();
+            mMover.HoldPosition();
             mFieldFlags &= ~FIELD_ACTOR_MAP_COLLISION;
             SetFacingMode(0, NULL);
             mActionStep = 1;
@@ -1284,7 +1284,7 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
                 fromCamera.mX <= 0x80000) {
                 break;
             }
-            mMover.StartMoveByFrames_inline();
+            mMover.HoldPosition();
             mActionStep = 3;
             mStepTimer = mPokeParam->mEndFrameCount;
             if (mPokeParam->mEndAnim >= 0) {

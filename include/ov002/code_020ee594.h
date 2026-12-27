@@ -7,12 +7,12 @@ class CFieldTargetObjectSwitchOnce : private CFieldTargetObject {
 public:
     CFieldTargetObjectSwitchOnce();
     virtual ~CFieldTargetObjectSwitchOnce();
-    virtual void Update(s32 a1);
-    virtual s32 UpdateTargetObject(s32 a1);
-    virtual s32 TurnOn(s32 a1);
-    virtual s32 TurnOff(s32 a1);
-    virtual s32 ResetState(s32 a1);
-    virtual void UpdateLocally(class CFieldContext *a1, class CCommuDataManager *a2);
-    virtual void UpdateFromCommuState(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
-    void CheckPressed(class CFieldContext *a1);
+    virtual void Update(s32 frames);
+    virtual s32 UpdateTargetObject(s32 frames);
+    virtual s32 TurnOn(s32 seqArcIndex);
+    virtual s32 TurnOff(s32 seqArcIndex);
+    virtual s32 ResetState(s32 seqArcIndex);
+    virtual void UpdateLocally(class CFieldContext *context, class CCommuDataManager *commuData);
+    virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);
+    void CheckPressed(class CFieldContext *context);
 };

@@ -11,12 +11,12 @@ class CStaffrollScene;
 class CSkyGamePlayerControl {
 public:
     CSkyGamePlayerControl() : mPlayer(NULL) {}
-    void Init(class CSkyPlayer *a1, struct SkyCamera *a2);
-    void UpdateGameControl(CSkyContext *a1, BOOL a2);
-    void UpdateCamera(CSkyContext *a1, BOOL a2);
+    void Init(class CSkyPlayer *player, struct SkyCamera *camera);
+    void UpdateGameControl(CSkyContext *context, BOOL isMoving);
+    void UpdateCamera(CSkyContext *context, BOOL isMoving);
     BOOL CheckTouchMove();
     BOOL CheckKeyMove();
-    virtual void Update(CSkyContext *a1);
+    virtual void Update(CSkyContext *context);
 
     /* 04 */ class CSkyPlayer *mPlayer;
     /* 08 */ struct SkyCamera *mCamera;

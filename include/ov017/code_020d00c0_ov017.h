@@ -18,7 +18,7 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual void func_v5();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 unused);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
@@ -27,9 +27,10 @@ public:
     void ShowPrevChapter();
     void PressNextButton();
     void ShowNextChapter();
-    void QueueScreenCopy(u16 a1, u16 a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
-    s32 GetHeadingMessageIndex(s32 a1, s32 a2);
-    s32 GetBodyMessageIndex(s32 a1, s32 a2);
+    void QueueScreenCopy(u16 screenParam, u16 bgParam, u16 srcXParam, u16 srcY, u16 width, u16 height, u16 destX,
+                         u16 destY);
+    s32 GetHeadingMessageIndex(s32 chapter, s32 textVariant);
+    s32 GetBodyMessageIndex(s32 chapter, s32 textVariant);
 
     /* 0010 */ s32 mState;
     /* 0014 */ MenuManager mMenuManager;

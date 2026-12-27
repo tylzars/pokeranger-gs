@@ -103,7 +103,7 @@ void CSignScene::InitGraphics() {
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
     bgControl.SetBg(4);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0xc;
@@ -111,7 +111,7 @@ void CSignScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(5);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0xd;
@@ -119,7 +119,7 @@ void CSignScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(6);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0xe;
@@ -127,7 +127,7 @@ void CSignScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(7);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0xf;
@@ -384,7 +384,7 @@ s32 CSignScene::Update() {
             };
             s32 streamIndex = mSignIndex;
             if (streamIndex == 3) {
-                streamIndex += gSaveData.GetSaveValue_inline2();
+                streamIndex += gSaveData.GetPlayerSex();
             }
             if (streamIds[streamIndex] > 0) {
                 soundManager->StartStreamTwin(streamIds[streamIndex], 64);
@@ -557,7 +557,7 @@ void CSignScene::UpdateDrawing() {
     }
     mSignIndex = patternIndex;
     mSignScore = score;
-    if (mSignIndex >= 0 && !gSaveData.GetSaveValue_inline6(mSignIndex) && mSignIndex != 4) {
+    if (mSignIndex >= 0 && !gSaveData.HasDrawnLine(mSignIndex) && mSignIndex != 4) {
         recognizer->DiscardStroke();
         mSignIndex = -1;
     }
@@ -613,7 +613,7 @@ s32 CSignScene::LoadSignPicture(s32 signIndex) {
     picture = signIndex;
     mSkipsHoldEffect = FALSE;
     if (picture == 3) {
-        picture += gSaveData.GetSaveValue_inline2();
+        picture += gSaveData.GetPlayerSex();
     } else {
         if (picture == 4) {
             return -1;
@@ -795,7 +795,7 @@ void CSignScene::LoadModeMenu() {
             s32 clearedBits = 1;
             mMenuFileId = 0x1370;
             mMenuManager.StartLoadMenu(1, mMenuFileId, 0, 0x6000, 0, 1, 0);
-            u16 chapter = gSaveData.GetSaveValue_inline()->mChapter;
+            u16 chapter = gSaveData.GetBlock()->mChapter;
             if (chapter == 0x21) {
                 mMenuManager.SetButtonVisible(1, 0, TRUE);
                 mMenuManager.SetButtonVisible(1, 1, TRUE);

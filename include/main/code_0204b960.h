@@ -26,8 +26,8 @@ class CCommuIcon {
 public:
     CCommuIcon();
     ~CCommuIcon();
-    virtual void Update(s32 a1);
-    void Init(class CActorDataManage *a);
+    virtual void Update(s32 elapsedFrames);
+    void Init(class CActorDataManage *manager);
     void SetPosition(s32 a, s32 b);
     void UpdateActorPositions();
     void RestoreShownIcons();
@@ -62,10 +62,10 @@ public:
     void ScrollMapTo(s32 a1, s32 a2);
     void ReloadMapScreen();
     void ClearMarkers();
-    struct CommuMapMarker *GetExitMarker(s32 a1);
-    void SetExitMarkerCount(s32 a1);
-    struct CommuMapMarker *GetObjectMarker(s32 a1);
-    void SetObjectMarkerCount(s32 a1);
+    struct CommuMapMarker *GetExitMarker(s32 index);
+    void SetExitMarkerCount(s32 count);
+    struct CommuMapMarker *GetObjectMarker(s32 index);
+    void SetObjectMarkerCount(s32 count);
     void SetupWindows();
 
     /* 4 */ class CCommuFieldUpperNormal *mNormalScreen;
@@ -84,20 +84,20 @@ public:
     s32 UpdatePlayers();
     void SetupPlayerSlot(s32 a1, s32 a2);
     void UpdatePlayerSlots();
-    void UpdateExitMarkers(CCommuDataManager *a1);
+    void UpdateExitMarkers(CCommuDataManager *manager);
     void UpdateLinkLevelIcon();
     BOOL TryFinishIconLoads();
-    void SetSlotIcons(s32 a1, s32 a2);
+    void SetSlotIcons(s32 slot, s32 aid);
     void LoadTargetPokemonIcon();
     BOOL TryShowTargetIcon();
-    void LoadPlayerIcons(s32 a1);
-    void SetMapPosition(s32 a1, s32 a2, s32 a3);
+    void LoadPlayerIcons(s32 aid);
+    void SetMapPosition(s32 a1, s32 a2, s32 scale);
     void AssignSlotAids();
-    void ShowPlayerLevel(s32 a1, s32 a2, s32 a3);
-    void PlacePlayerValueMarks(s32 a1, s32 a2);
-    void UpdateObjectMarkers(CCommuDataManager *a1);
-    void UpdateSharedCaptureMarks(CCommuDataManager *a1);
-    virtual void UpdatePlayerSlot(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5);
+    void ShowPlayerLevel(s32 aid, s32 componentId, s32 animationBase);
+    void PlacePlayerValueMarks(s32 aid, s32 componentId);
+    void UpdateObjectMarkers(CCommuDataManager *manager);
+    void UpdateSharedCaptureMarks(CCommuDataManager *manager);
+    virtual void UpdatePlayerSlot(s32 slot, s32 aid, s32 area, u16 originX, u16 originY);
     virtual void InitDisplay();
     virtual ~CCommuFieldUpperNormal();
     virtual void InitScreen();
@@ -109,15 +109,16 @@ public:
     virtual void UpdateAfterVBlank();
     virtual void SetupWindows();
     virtual void ScrollMap(s32 a1, s32 a2);
-    virtual void LoadMapScreenFile(s32 a1);
-    void ChangePlayerSlot(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    void LoadMapScreen(s32 a1);
+    virtual void LoadMapScreenFile(s32 fileId);
+    void ChangePlayerSlot(s32 slot, s32 aid, s32 area, s32 originX, s32 originY);
+    void LoadMapScreen(s32 fileId);
     s32 GetMapScale();
     void ClearMarkers();
-    s32 GetSlotAid(s32 a1);
-    void UpdateGauge(s32 a1, s32 a2, s32 a3);
-    void UpdateStateIcon(s32 a1, s32 a2, s32 a3);
-    void UpdatePlayerMapIcon(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, void *a9);
+    s32 GetSlotAid(s32 slot);
+    void UpdateGauge(s32 slot, s32 value, s32 maxValue);
+    void UpdateStateIcon(s32 slot, s32 state, s32 sex);
+    void UpdatePlayerMapIcon(s32 slot, s32 state, s32 aid, s32 a4, s32 a5, s32 originX, s32 originY, s32 area,
+                             void *manager);
 
     /* 004 */ CCommuDataManager *mCommuDataManager;
     /* 008 */ class CMenuButton *mLinkLevelButton;

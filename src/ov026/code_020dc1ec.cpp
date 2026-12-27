@@ -269,8 +269,8 @@ void CMultiPlayQuestSelectMemberScene::SetView(s32 viewKind) {
     }
 }
 
-static inline s32 RefreshHostList_inline(s32 a0) {
-    return a0 <= 0;
+static inline s32 HasNoHosts(s32 hostCount) {
+    return hostCount <= 0;
 }
 
 void CMultiPlayQuestSelectMemberScene::RefreshHostList() {
@@ -286,7 +286,7 @@ void CMultiPlayQuestSelectMemberScene::RefreshHostList() {
     scroll = 0;
     row = scroll;
     hostCount = mHostList.GetCount();
-    if (RefreshHostList_inline(hostCount)) {
+    if (HasNoHosts(hostCount)) {
         SetView(MEMBER_SELECT_VIEW_NO_HOSTS);
         ClearQuestDetails();
     } else {

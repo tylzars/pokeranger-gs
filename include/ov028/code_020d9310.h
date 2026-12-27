@@ -36,7 +36,7 @@ struct DemoMenu {
     DemoMenu();
     ~DemoMenu();
     void Init();
-    void Update(s32 a1);
+    void Update(s32 frames);
     void Draw();
     void UpdateAfterVBlank();
     BOOL UpdateInput();
@@ -44,7 +44,7 @@ struct DemoMenu {
     void LoadSprites();
     void Load();
     void Release();
-    void FormatPlayTime(char *a1);
+    void FormatPlayTime(char *buffer);
     void LoadBg();
     void PrintTexts();
 
@@ -70,12 +70,12 @@ class CDemoMenuState : public CDemoState {
 public:
     CDemoMenuState();
     ~CDemoMenuState();
-    virtual void Enter(CDemoContext *a1);
-    virtual void Proc(CDemoContext *a1, s32 a2);
+    virtual void Enter(CDemoContext *contextParam);
+    virtual void Proc(CDemoContext *context, s32 frames);
     virtual void Draw();
     virtual void UpdateAfterVBlank();
-    virtual void Leave(CDemoContext *a1);
-    void ReleaseResources(CDemoContext *a1);
+    virtual void Leave(CDemoContext *context);
+    void ReleaseResources(CDemoContext *context);
 
     /* 004 */ s32 mState;
     /* 008 */ s32 mStateFrames;
@@ -91,12 +91,12 @@ class CDemoGameTitleState : public CDemoState {
 public:
     CDemoGameTitleState();
     ~CDemoGameTitleState() {}
-    virtual void Enter(CDemoContext *a1);
-    virtual void Proc(CDemoContext *a1, s32 a2);
+    virtual void Enter(CDemoContext *contextParam);
+    virtual void Proc(CDemoContext *context, s32 frames);
     virtual void Draw();
     virtual void UpdateAfterVBlank();
-    virtual void Leave(CDemoContext *a1);
-    void NopReleaseResources(CDemoContext *a1);
+    virtual void Leave(CDemoContext *context);
+    void NopReleaseResources(CDemoContext *context);
 
     /* 4 */ s32 mState;
     /* 8 */ s32 mUnused08;
@@ -118,12 +118,12 @@ class CDemoContinueState : public CDemoState {
 public:
     CDemoContinueState();
     ~CDemoContinueState() {}
-    void ReleaseResources(CDemoContext *a1);
-    virtual void Enter(CDemoContext *a1);
-    virtual void Proc(CDemoContext *a1, s32 a2);
+    void ReleaseResources(CDemoContext *context);
+    virtual void Enter(CDemoContext *contextParam);
+    virtual void Proc(CDemoContext *context, s32 frames);
     virtual void Draw();
     virtual void UpdateAfterVBlank();
-    virtual void Leave(CDemoContext *a1);
+    virtual void Leave(CDemoContext *context);
 
     /* 04 */ s32 mState;
     /* 08 */ s32 mChoiceFlags;

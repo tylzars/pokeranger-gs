@@ -21,13 +21,13 @@
 
 void CircularDeque::InsertTwin(struct CircularDequeIterator position, struct DequeMoveIterator first,
                                struct DequeMoveIterator last, struct DequeTag tag) {
-    u32 count = Insert_inline2(first, last);
+    u32 count = CountBetweenWrapper(first, last);
 
     if (count == 0) {
         return;
     }
-    u32 offset = Insert_inline3(position.mPtr, mBuffer + mHead, mSlotCount);
-    u32 capacity = func_ov027_020dec64_inline5();
+    u32 offset = WrapDistance(position.mPtr, mBuffer + mHead, mSlotCount);
+    u32 capacity = GetCapacity();
     if (count <= capacity && mCount <= capacity - count) {
         CircularDequeIterator end(mBuffer + mHead, *this);
         u32 tailCount = mCount - offset;
@@ -37,13 +37,13 @@ void CircularDeque::InsertTwin(struct CircularDequeIterator position, struct Deq
             mHead = end.mPtr - mBuffer;
             mCount += count;
             if (offset != 0) {
-                end = MoveRange(oldEnd, oldEnd.Advance_inline4(offset), end);
+                end = MoveRange(oldEnd, oldEnd.GetAdvanced(offset), end);
             }
         } else {
             mCount += count;
-            end = func_ov027_020dec64_inline4();
+            end = End();
             if (tailCount != 0) {
-                end = MoveRangeBackward(end.Advance_inline4(-(count + tailCount)), end.Advance_inline4(-count), end);
+                end = MoveRangeBackward(end.GetAdvanced(-(count + tailCount)), end.GetAdvanced(-count), end);
             }
             end.Advance(-count);
         }
@@ -54,16 +54,16 @@ void CircularDeque::InsertTwin(struct CircularDequeIterator position, struct Deq
         buffer.AllocateBuffer(newCapacity, DequeTag(DequeTag()));
         s32 **dest = buffer.mBuffer + offset;
         buffer.mHead = offset;
-        for (; count != 0; --count, ++dest, ++buffer.mCount, first.mBase.Advance_inline()) {
-            s32 *value = CopyRange_inline3(*first.mBase.mPtr);
+        for (; count != 0; --count, ++dest, ++buffer.mCount, first.mBase.Increment()) {
+            s32 *value = MoveValueWrapper(*first.mBase.mPtr);
             if (dest != NULL) {
                 *dest = value;
             }
         }
-        AppendRange_inline(&buffer, position, func_ov027_020dec64_inline4());
-        PrependRange_inline(&buffer, func_ov027_020dec64_inline3(), position);
-        Insert_inline4(this);
-        func_ov027_020dec64_inline14(buffer);
+        AppendRange_inline(&buffer, position, End());
+        PrependRange_inline(&buffer, Begin(), position);
+        ClearCountWrapper(this);
+        Swap(buffer);
         buffer.ReleaseTwin();
     }
 }
@@ -73,11 +73,11 @@ struct CircularDequeIterator CopyRangeTwin(struct DequeMoveIterator first, struc
     if (first.mBase.mPtr != last.mBase.mPtr) {
         s32 remaining = last.mBase.DistanceFrom(first.mBase);
         while (TRUE) {
-            s32 chunk = MoveRange_inline(remaining, dest.mBufferEnd - dest.mPtr);
-            DequeMoveIterator next = first.DistanceFrom_inline2(chunk);
-            CopyRange_inline(first, next, dest.mPtr);
+            s32 chunk = MinValue(remaining, dest.mBufferEnd - dest.mPtr);
+            DequeMoveIterator next = first.GetAdvanced(chunk);
+            CopyElements(first, next, dest.mPtr);
             remaining -= chunk;
-            dest.Advance_inline2(chunk);
+            dest.StepForward(chunk);
             if (remaining == 0) {
                 break;
             }
@@ -88,11 +88,11 @@ struct CircularDequeIterator CopyRangeTwin(struct DequeMoveIterator first, struc
 }
 
 struct Deque *Deque::ReleaseOtherTwin() {
-    PopFront_inline2(DequeTag());
+    ClearSize(DequeTag());
     if (mBlocks.mCount != 0) {
-        CircularDequeIterator end = mBlocks.func_ov027_020dec64_inline4();
-        CircularDequeIterator block = mBlocks.func_ov027_020dec64_inline3();
-        for (; block.mPtr != end.mPtr; block.Advance_inline()) {
+        CircularDequeIterator end = mBlocks.End();
+        CircularDequeIterator block = mBlocks.Begin();
+        for (; block.mPtr != end.mPtr; block.Increment()) {
             if (*block.mPtr != NULL) {
                 operator delete(*block.mPtr);
             }
@@ -104,7 +104,7 @@ struct Deque *Deque::ReleaseOtherTwin() {
 
 struct CommandDequeRef Deque::GetCommandRef(u32 index) {
     index += mStart;
-    CircularDequeIterator found = mBlocks.func_ov027_020dec64_inline3().Advance_inline5(index / 0x33);
+    CircularDequeIterator found = mBlocks.Begin().GetAdvancedTwin(index / 0x33);
     CircularDequeIterator block = found;
     RangerNetCommand *data = mBlocks.mCount == 0 ? NULL : (RangerNetCommand *) *block.mPtr;
     return CommandDequeRef(block, data + index % 0x33);

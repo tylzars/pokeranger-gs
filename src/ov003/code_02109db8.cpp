@@ -71,7 +71,7 @@ void CSkyActor::Draw() {
     }
     s32 cellIndex = mAnimPlayer.mCellIndex;
     class CActorDLCell *cell = cellBank->mCells[cellIndex];
-    CActorDLCell *plainCell = cellBank->func_ov003_0210a200_inline(cellIndex);
+    CActorDLCell *plainCell = cellBank->GetPlainCell(cellIndex);
     if (cell == NULL) {
         return;
     }
@@ -88,9 +88,9 @@ void CSkyActor::Draw() {
         angle -= mCamera->mAngles.z;
     }
     if (mDrawImp.mScaleX < 0) {
-        mDrawImp.func_ov003_0210a200_inline(-angle);
+        mDrawImp.SetRotation(-angle);
     } else {
-        mDrawImp.func_ov003_0210a200_inline(angle);
+        mDrawImp.SetRotation(angle);
     }
     s32 matrix[4];
     s32 offsetX = mDrawOffsetX + mAnimPlayer.mOffset.mX;
@@ -131,8 +131,8 @@ void CSkyActor::Draw() {
         gRenderer.AddDrawable(&mDrawImp);
     }
     if (cellIndex != mTransferredCellIndex) {
-        if (cell->func_ov003_0210a200_inline()) {
-            if (mDrawImp.TransferCellChars(cell, mData->func_ov003_0210a200_inline(cellBank->mCharsIndex))) {
+        if (cell->HasCharTransfers()) {
+            if (mDrawImp.TransferCellChars(cell, mData->GetCharsTexture(cellBank->mCharsIndex))) {
                 mTransferredCellIndex = cellIndex;
             }
         } else {

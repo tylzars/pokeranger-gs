@@ -273,7 +273,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 17;
             return;
         case 17: {
-            if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(2)) {
+            if (gKeyInput.GetPadKey()->GetPressedKeys(2)) {
                 gSoundManager.StartSeqArc(3);
                 mBackButton->SetAnim(2, 0);
                 mState = 27;
@@ -512,8 +512,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             return;
         case 35:
             context->mActiveFlags = 0xffefcfff;
-            if (!gSaveData.GetSaveValue_inline()->mIsPartyHidden &&
-                !gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed) {
+            if (!gSaveData.GetBlock()->mIsPartyHidden && !gSaveData.GetBlock()->mIsPartyAbsorbed) {
                 gFieldPartyManage.SetAbsorbing(FALSE,
                                                ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON);
             }

@@ -105,7 +105,7 @@ void CCapturePichuSupportBigIcon::Update(s32 frames) {
             if (mHeightMotion.mBaseHeight + mHeightMotion.mOffset >= 0x28000) {
                 SetAnim(2, 0);
             }
-            if (!func_ov003_020dc3b0_inline()) {
+            if (!IsBouncing()) {
                 dropPos.mX = GetPosition()->mX;
                 dropPos.mY = 0xb0000;
                 mMover.StartMoveByFrames(&dropPos, 0xa);
@@ -146,7 +146,7 @@ void CCapturePichuSupportBigIcon::Update(s32 frames) {
             }
             break;
         case 5:
-            if (!mHeightMotion.func_ov002_020e71a8_inline()) {
+            if (!mHeightMotion.IsActive()) {
                 SetAnim(4, 0);
                 mFrames = 0;
                 mState = 6;
@@ -160,7 +160,7 @@ void CCapturePichuSupportBigIcon::Update(s32 frames) {
             }
             break;
         case 7:
-            if (mAnimPlayer.UpdateAction_inline() == 1) {
+            if (mAnimPlayer.IsAnimEnded() == 1) {
                 centerPos.mX = 0x80000;
                 centerPos.mY = 0x60000;
                 mMover.StartMoveByFrames(&centerPos, 0x2d);

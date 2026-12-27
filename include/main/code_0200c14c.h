@@ -64,7 +64,7 @@ struct PalettePoolBlock {
 struct TexVramManagerWork {
     void NopTexVramManagerWork();
     void ComputeWorkSize();
-    void InitManager(s32 a1);
+    void InitManager(s32 banks);
     /* 000 */ u8 pad_00[0x200];
     /* 200 */ s32 mWorkSize;
 };
@@ -72,7 +72,7 @@ struct TexVramManagerWork {
 struct PlttVramManagerWork {
     void ComputeWorkSize();
     void NopPlttVramManagerWork();
-    void InitManager(s32 a1);
+    void InitManager(s32 banks);
     /* 000 */ u8 pad_00[0x200];
     /* 200 */ s32 mWorkSize;
 };
@@ -83,8 +83,8 @@ struct Unk02013568Y;
 struct CommandListBuffer : public CommandListWriter {
     void InitWriter();
     void Finish();
-    void Send(s32 a1);
-    void SetTextureAddresses(struct Unk02013568Y *a1, class CCellData *a2, s32 a3);
+    void Send(s32 startWord);
+    void SetTextureAddresses(struct Unk02013568Y *textureBlock, class CCellData *cell, s32 omitsPalette);
     /* 14 */ u32 *mBuffer;
     /* 18 */ s32 mBufferSize;
     /* 1c */ s32 mListSize;

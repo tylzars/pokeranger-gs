@@ -15,15 +15,15 @@ class CLineBase {
 public:
     CLineBase();
     virtual ~CLineBase();
-    virtual void Init(s32 a1);
+    virtual void Init(s32 capacity);
     virtual void Release();
     virtual void AddPoint(s32 a1, s32 a2);
-    virtual void RemovePoints(s32 a1);
+    virtual void RemovePoints(s32 count);
     virtual void Clear();
     virtual s32 GetLength();
-    virtual s32 GetSegmentLength(s32 a1);
-    BOOL GetPoint(Vec2 *a1, s32 a2);
-    void GetLastPoint(Vec2 *a1);
+    virtual s32 GetSegmentLength(s32 position);
+    BOOL GetPoint(Vec2 *out, s32 position);
+    void GetLastPoint(Vec2 *out);
 
     /* 04 */ s32 mCapacity;
     /* 08 */ s32 mPointCount;
@@ -44,11 +44,11 @@ public:
         mMotionKind = EFFECT_MOTION_NONE;
     }
     virtual ~CActorEffectBullet() {}
-    virtual void Update(s32 a1);
+    virtual void Update(s32 elapsedFrames);
     virtual void Draw();
-    virtual s32 StartEffect(s32 a1, s32 a2, s32 a3);
-    virtual s32 StopEffect(s32 a1);
-    virtual void SetMotionParamsTwin(void *a1);
+    virtual s32 StartEffect(s32 startDuration, s32 mainDuration, s32 endDuration);
+    virtual s32 StopEffect(s32 endDuration);
+    virtual void SetMotionParamsTwin(void *params);
 };
 
 class CActorEffectDirect : public CActorEffect {
@@ -57,10 +57,10 @@ public:
         mEffectKind = EFFECT_KIND_DIRECT;
     }
     virtual ~CActorEffectDirect();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 elapsedFrames);
     virtual void Draw();
-    virtual s32 StartEffect(s32 a1, s32 a2, s32 a3);
-    virtual s32 StopEffect(s32 a1);
+    virtual s32 StartEffect(s32 startDuration, s32 mainDuration, s32 endDuration);
+    virtual s32 StopEffect(s32 endDuration);
     virtual void func_v28();
 };
 
@@ -70,10 +70,10 @@ public:
         mEffectKind = EFFECT_KIND_EXPLOSION;
     }
     virtual ~CActorEffectExplosion();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 elapsedFrames);
     virtual void Draw();
-    virtual s32 StartEffect(s32 a1, s32 a2, s32 a3);
-    virtual s32 StopEffect(s32 a1);
+    virtual s32 StartEffect(s32 startDuration, s32 mainDuration, s32 endDuration);
+    virtual s32 StopEffect(s32 endDuration);
     virtual void func_v28();
 };
 
@@ -83,10 +83,10 @@ public:
         mEffectKind = EFFECT_KIND_LUMP;
     }
     virtual ~CActorEffectLump();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 elapsedFrames);
     virtual void Draw();
-    virtual s32 StartEffect(s32 a1, s32 a2, s32 a3);
-    virtual s32 StopEffect(s32 a1);
+    virtual s32 StartEffect(s32 startDuration, s32 mainDuration, s32 endDuration);
+    virtual s32 StopEffect(s32 endDuration);
 };
 
 void StartMotion(s32 a0);

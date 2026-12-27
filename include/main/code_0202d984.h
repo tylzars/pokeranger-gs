@@ -87,20 +87,20 @@ struct ScaleLimits {
 
 class CEnvEffectStormSmoke : public CEnvEffectBase {
 public:
-    void InitPuff(struct SmokePuff *a1);
+    void InitPuff(struct SmokePuff *puff);
     CEnvEffectStormSmoke();
     virtual ~CEnvEffectStormSmoke();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 baseDepth, struct Vec2 *viewPosition);
+    virtual void SubmitDraw(IDrawableListener *listener);
     virtual void Reset();
-    virtual void Setup(void *a1);
-    virtual void Update(u32 a1);
+    virtual void Setup(void *setupData);
+    virtual void Update(u32 elapsed);
     virtual void Release();
     virtual void Start();
     virtual void Stop();
-    void UpdatePuffOrbit(struct SmokePuff *a1);
-    void InitPuffScaleAnim(s32 a1, struct ScaleAnimState *a2, s32 a3);
-    void InitLevelRamp(s32 a1, struct AlphaRamp *a2);
+    void UpdatePuffOrbit(struct SmokePuff *puff);
+    void InitPuffScaleAnim(s32 presetIndex, struct ScaleAnimState *anim, s32 setsScales);
+    void InitLevelRamp(s32 presetIndex, struct AlphaRamp *ramp);
 
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mSetupEffectId;
@@ -171,17 +171,17 @@ struct EnvEmitterSetup {
 
 class CEnvEffectStormEdge : public CEnvEffectBase {
 public:
-    void TransformPoint(s32 a1, s32 a2, s16 *a3, s16 *a4);
+    void TransformPoint(s32 pointX, s32 pointY, s16 *outX, s16 *outY);
     void BuildCommandList();
-    void InitLevelRamp(s32 a1, struct AlphaRamp *a2);
+    void InitLevelRamp(s32 presetIndex, struct AlphaRamp *ramp);
     CEnvEffectStormEdge();
     virtual ~CEnvEffectStormEdge();
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual void SubmitDraw(IDrawableListener *listener);
     virtual void Reset();
-    virtual void Setup(void *a1);
-    virtual void Update(u32 a1);
+    virtual void Setup(void *setupData);
+    virtual void Update(u32 elapsed);
     virtual void Release();
-    s32 AdvanceLevelRampTwin(struct AlphaRamp *a1, BOOL a2);
+    s32 AdvanceLevelRampTwin(struct AlphaRamp *ramp, BOOL allowsZero);
 
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ BOOL mIsFadingOut;

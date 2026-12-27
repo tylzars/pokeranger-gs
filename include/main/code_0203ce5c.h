@@ -13,15 +13,15 @@ public:
     virtual ~CEnvEffectEmitterMap();
     virtual s32 GetEffectId();
     virtual s32 GetInstanceIndex();
-    virtual void Setup(struct EnvEmitterSetup *a1);
+    virtual void Setup(struct EnvEmitterSetup *setup);
     virtual void SetupFromParams(class EnvEffectParams *a1, struct ZeroedEnvParticleSetup *a2);
     virtual void Release();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frameCount);
     virtual void UpdateFrame();
     virtual void func_v9();
     virtual void func_v10();
-    virtual void SetDrawOrder(s32 a1);
-    void SetupFromMapParams(class EnvEffectParams *a1, struct ZeroedEnvParticleSetup *a2);
+    virtual void SetDrawOrder(s32 drawOrder);
+    void SetupFromMapParams(class EnvEffectParams *params, struct ZeroedEnvParticleSetup *files);
 
     /* cc */ s32 mBurstCount;
     /* d0 */ s32 mNextPolygonId;

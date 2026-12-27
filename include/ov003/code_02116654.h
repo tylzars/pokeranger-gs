@@ -16,15 +16,15 @@ class CSkyCaptureContext : public CCaptureContext {
 public:
     CSkyCaptureContext() : mActorDataCount(0) {}
     virtual ~CSkyCaptureContext() {}
-    virtual void Init(struct Unk01ff8050B **a1);
+    virtual void Init(struct Unk01ff8050B **scene);
     virtual void Term();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
     virtual void InitManagers();
     void DeleteActorDataList();
     void ResetPokemonSkills();
     void LoadSkyActorData();
-    void AddToActorDataList(s32 a1, s32 a2);
+    void AddToActorDataList(s32 fileId, s32 loadFlags);
 
     /* 204 */ s32 mActorDataCount;
     /* 208 */ struct ActorDataRow mActorDataList[32];

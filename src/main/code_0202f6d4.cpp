@@ -166,7 +166,7 @@ void CEnvEfParamPrim::Release() {
 
 const struct EnvEffectCorners gNarrowTopCorners[1] = {{0x38, 0, 0, 0, 0, 0, -0x38, 0}};
 
-static inline void func_0202f9c8_inline(CEnvEfParamPrim *prim, s32 sortY, s32 otherKey) {
+static inline void SetPrimSortKey(CEnvEfParamPrim *prim, s32 sortY, s32 otherKey) {
     if (prim->mSortsByY == TRUE) {
         if (prim->mEffectId == 0x2e) {
             sortY += 0x1f;
@@ -292,9 +292,9 @@ void CEnvEfParamPrim::Update(u32 elapsed) {
             mX = mPositionX >> 0xc;
             mY = mPositionY >> 0xc;
             if (mEffectId == 0x2e || mEffectId == 0x2f) {
-                func_0202f9c8_inline(this, mY, mY - 0x18);
+                SetPrimSortKey(this, mY, mY - 0x18);
             } else if (mSortsByY == TRUE) {
-                func_0202f9c8_inline(this, mY, mY);
+                SetPrimSortKey(this, mY, mY);
             }
         }
         if (isShown == 1) {
@@ -413,7 +413,7 @@ void CEnvEfParamPrim::SetupFromParams(EnvEffectParams *params) {
     mUnused11E = params->mUnused0C;
     polygonId = params->mPolygonId;
     if (polygonId == -1) {
-        mMaterial.mPolygonId = data_020c20bc_inline(8) + 40;
+        mMaterial.mPolygonId = RandGlobal16(8) + 40;
     } else {
         mMaterial.mPolygonId = polygonId;
     }

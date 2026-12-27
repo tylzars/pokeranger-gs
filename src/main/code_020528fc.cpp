@@ -585,7 +585,7 @@ BOOL CPokemonSkill::Update(s32 elapsedFrames) {
         mSeqArcTimer--;
     }
     for (s32 i = 0; i < mEffectCount; i++) {
-        BOOL wasLive = mEffects[i].func_02053858_inline();
+        BOOL wasLive = mEffects[i].IsEffectActive();
         if (mStartKind == SKILL_START_TO_POINT) {
             BOOL wasMoving = FALSE;
             if (mEffects[i].IsMoving()) {
@@ -604,10 +604,10 @@ BOOL CPokemonSkill::Update(s32 elapsedFrames) {
                 SetEffectSortOrder(&mEffects[i]);
             }
         }
-        if (wasLive == TRUE && !mEffects[i].func_02053858_inline()) {
+        if (wasLive == TRUE && !mEffects[i].IsEffectActive()) {
             mEventBits |= SKILL_EVENT_ENDED;
         }
-        if (mEffects[i].func_02053858_inline()) {
+        if (mEffects[i].IsEffectActive()) {
             if (mEffects[i].mMotionKind == EFFECT_MOTION_JUMP || mEffects[i].mMotionKind == EFFECT_MOTION_FALL ||
                 mEffects[i].mMotionKind == EFFECT_MOTION_DROP) {
                 if (mSeqArcTimer == 0) {
@@ -616,11 +616,11 @@ BOOL CPokemonSkill::Update(s32 elapsedFrames) {
                             gSoundManager.StartSeqArc(mSkillData->mMainSeqArcIndex);
                             mSeqArcTimer = 10;
                         }
-                        if (mEffects[i].func_02053858_inline3()) {
+                        if (mEffects[i].ShakesOnArrival()) {
                             mEventBits |= SKILL_EVENT_SHAKE;
                         }
                         if (mEffects[i].mMotionKind == EFFECT_MOTION_DROP) {
-                            mEffects[i].func_02053858_inline2(0);
+                            mEffects[i].SetDrawRotation(0);
                         }
                     } else if ((mFlags & SKILL_FLAG_REPEAT_MAIN_SEQ) && mEffects[i].mEffectState == EFFECT_STATE_MAIN) {
                         if (mSkillData->mMainSeqArcIndex) {
@@ -641,9 +641,9 @@ BOOL CPokemonSkill::Update(s32 elapsedFrames) {
                         s32 shadowScale =
                             FX_Mul(FX_Mul(mShadowScalePerPixel * (mEffectData->mShadowRadius << 1), heightRatio),
                                    mEffects[i].mDrawImp.mScaleX);
-                        mShadows[i].func_02053858_inline4(shadowScale, shadowScale);
+                        mShadows[i].SetDrawScale(shadowScale, shadowScale);
                     } else {
-                        mShadows[i].func_02053858_inline4(0, 0);
+                        mShadows[i].SetDrawScale(0, 0);
                     }
                 }
             } else if (mSeqArcTimer == 0 && (mFlags & SKILL_FLAG_REPEAT_START_SEQ) &&
@@ -699,7 +699,7 @@ BOOL CPokemonSkill::Update(s32 elapsedFrames) {
                         break;
                     }
                 }
-                mEffects[i].func_02053858_inline5(followPoint.mX, followPoint.mY);
+                mEffects[i].SetMoveCenter(followPoint.mX, followPoint.mY);
                 mEffects[i].mHeightMotion.mBaseHeight =
                     mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
             }
@@ -1117,7 +1117,7 @@ void CPokemonSkill::LaunchEffect(s32 angle) {
             s32 baseAngle = angles.mAngles[mOwner->mFacingAngle >> 14];
             angle = (u16) (baseAngle + (u16) ((angle << 16) / 0x168));
             effect->SetFacingAngle(mOwner->mFacingAngle);
-            LaunchEffect_inline(mSkillData->mSpeed, angle, mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
+            SetAngleMotion(mSkillData->mSpeed, angle, mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
             break;
         }
         case SKILL_START_TOWARD_POINT: {
@@ -1130,13 +1130,13 @@ void CPokemonSkill::LaunchEffect(s32 angle) {
             }
             angle = targetAngle + (u16) ((angle << 16) / 0x168);
             effect->SetFacingAngle(mOwner->mFacingAngle);
-            LaunchEffect_inline(mSkillData->mSpeed, angle, rotates);
+            SetAngleMotion(mSkillData->mSpeed, angle, rotates);
             break;
         }
         case SKILL_START_AT_ANGLE: {
             angle = (u16) ((u16) mAngle + (u16) ((angle << 16) / 0x168));
             effect->SetFacingAngle(mOwner->mFacingAngle);
-            LaunchEffect_inline(mSkillData->mSpeed, angle, mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
+            SetAngleMotion(mSkillData->mSpeed, angle, mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
             break;
         }
         case SKILL_START_TOWARD_POINT_TWIN: {
@@ -1148,16 +1148,15 @@ void CPokemonSkill::LaunchEffect(s32 angle) {
             }
             targetAngle += (u16) ((angle << 16) / 0x168);
             effect->SetFacingAngle(mOwner->mFacingAngle);
-            LaunchEffect_inline(mSkillData->mSpeed, targetAngle, mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
+            SetAngleMotion(mSkillData->mSpeed, targetAngle, mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
             break;
         }
         case SKILL_START_TO_POINT:
-            LaunchEffect_inline2(mSkillData->mSpeed, point, mTargetPos,
-                                 mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
+            SetGoalMotion(mSkillData->mSpeed, point, mTargetPos, mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
             break;
         case SKILL_START_AT_SCRIPT_ANGLE:
             effect->SetFacingAngle((u16) angle);
-            LaunchEffect_inline(mSkillData->mSpeed, angle, mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
+            SetAngleMotion(mSkillData->mSpeed, angle, mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
             break;
     }
     SetEffectParams(effect);
@@ -1238,10 +1237,10 @@ void CPokemonSkill::LaunchEffectAtTarget(s32 angle) {
 
 #pragma opt_propagation off
 
-inline void CPokemonSkill::func_02054e98_move(s32 a, u16 b) {
+inline void CPokemonSkill::SetAngleMotionUnrotated(s32 speed, u16 angle) {
     mMotionKind = EFFECT_MOTION_ANGLE;
-    mUnk_24 = a;
-    mUnk_28h = b;
+    mUnk_24 = speed;
+    mUnk_28h = angle;
     mIsRotatedToMotion = FALSE;
 }
 void CPokemonSkill::LaunchEffectFromFacing(s32 angleDegrees) {
@@ -1252,7 +1251,7 @@ void CPokemonSkill::LaunchEffectFromFacing(s32 angleDegrees) {
     s32 base = angles.mAngles[dir >> 0xe];
     u16 angle = base + (u16) ((angleDegrees << 0x10) / 0x168);
     actor->SetFacingAngle(dir);
-    func_02054e98_move(mSkillData->mSpeed, angle);
+    SetAngleMotionUnrotated(mSkillData->mSpeed, angle);
     GetLaunchPoint(&pos);
     actor->SetPositionXY(pos.mX, pos.mY);
     SetEffectParams(actor);
@@ -1630,14 +1629,15 @@ void CPokemonSkill::LaunchOrbitEffect(s32 startRadius, s32 radiusLimit, s32 radi
     FinishLaunch(actor, NULL);
 }
 
-inline void CPokemonSkill::func_02055bec_move(s32 a, s32 b, s32 c, u16 d, u16 e, s32 f) {
+inline void CPokemonSkill::SetWaveMotion(s32 speed, s32 amplitude, s32 amplitudePerCall, u16 angle,
+                                         u16 waveAnglePerCall, s32 isRotatedToMotion) {
     mMotionKind = EFFECT_MOTION_WAVE;
-    mUnk_24 = a;
-    mUnk_28 = b;
-    mUnk_2c = c;
-    mUnk_30h[0] = d;
-    mUnk_30h[1] = e;
-    mIsRotatedToMotion = f;
+    mUnk_24 = speed;
+    mUnk_28 = amplitude;
+    mUnk_2c = amplitudePerCall;
+    mUnk_30h[0] = angle;
+    mUnk_30h[1] = waveAnglePerCall;
+    mIsRotatedToMotion = isRotatedToMotion;
 }
 void CPokemonSkill::LaunchWavingEffect(s32 angleDegrees, s32 amplitude, s32 amplitudePerCall, u16 waveAnglePerCall) {
     CActorEffectPokemonSkill *actor = &mEffects[mNextEffectIndex];
@@ -1647,8 +1647,8 @@ void CPokemonSkill::LaunchWavingEffect(s32 angleDegrees, s32 amplitude, s32 ampl
     actor->SetPositionXY(pos.mX, pos.mY);
     u16 base = angles.mAngles[mOwner->mFacingAngle >> 0xe];
     u16 angle = base + (u16) ((angleDegrees << 0x10) / 0x168);
-    func_02055bec_move(mSkillData->mSpeed, amplitude, amplitudePerCall, angle, waveAnglePerCall,
-                       mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
+    SetWaveMotion(mSkillData->mSpeed, amplitude, amplitudePerCall, angle, waveAnglePerCall,
+                  mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
     SetEffectParams(actor);
     struct PokemonSkillData *data = mSkillData;
     actor->StartEffect(data->mStartDuration, data->mMainDuration, data->mEndDuration);
@@ -1701,8 +1701,9 @@ BOOL DoesSkillMoveUser(CPokemonSkill *skill) {
     return FALSE;
 }
 
-static inline BOOL RemoveEffectsOutside_inline(struct RectS32 *a, struct Vec2 *p) {
-    if (p->mX >= a->mX && p->mX < a->mX + a->mWidth && p->mY >= a->mY && p->mY < a->mY + a->mHeight) {
+static inline BOOL RectContainsPoint(struct RectS32 *rect, struct Vec2 *point) {
+    if (point->mX >= rect->mX && point->mX < rect->mX + rect->mWidth && point->mY >= rect->mY &&
+        point->mY < rect->mY + rect->mHeight) {
         return TRUE;
     }
     return FALSE;
@@ -1713,7 +1714,7 @@ void CPokemonSkill::RemoveEffectsOutside(struct RectS32 *rect) {
         CActorEffectPokemonSkill *effect = &mEffects[i];
         if (effect->mEnabled != 0 && effect->mEffectState != EFFECT_STATE_START) {
             struct Vec2 *position = effect->GetPosition();
-            BOOL isInside = RemoveEffectsOutside_inline(rect, position);
+            BOOL isInside = RectContainsPoint(rect, position);
             if (isInside == FALSE) {
                 mEffects[i].StopEffect(0);
                 mEffects[i].Disable();

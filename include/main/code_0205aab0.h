@@ -15,18 +15,18 @@ public:
     CPlayerMapLocation();
     void ResetMapLocation();
     virtual ~CPlayerMapLocation();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    void NopUpdate(s32 a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    void NopUpdate(s32 frames);
     void Draw();
     void BuildMapCommandList();
-    void AddFrame(struct CommandListWriter *a1);
-    void AddAreaBox(struct CommandListWriter *a1, s32 a2);
-    void AddPlayerMarker(struct CommandListWriter *a1, s32 a2);
+    void AddFrame(struct CommandListWriter *writer);
+    void AddAreaBox(struct CommandListWriter *writer, s32 area);
+    void AddPlayerMarker(struct CommandListWriter *writer, s32 player);
     s32 GetLeftX();
-    void func_ov003_020fefb4_inline(s32 a1, u8 a2) {
-        mPlayerMask |= 1 << a1;
-        mPlayerAreas[a1] = a2;
+    void SetPlayerArea(s32 playerIndex, u8 area) {
+        mPlayerMask |= 1 << playerIndex;
+        mPlayerAreas[playerIndex] = area;
     }
 
     /* 00c */ u8 mCommandList[0x500];

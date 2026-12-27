@@ -128,7 +128,7 @@ void StartWaterLaser(CWaterLaser *self, CActor *shooter, struct WaterShotParams 
         angle = 0x4000;
     }
     self->SetData(self->mParams->mActorData, NULL);
-    self->func_02053858_inline2(angle);
+    self->SetDrawRotation(angle);
     self->mUsesFixedSortKey = TRUE;
     self->mFixedSortKey = -0xff;
     self->SetAnim(1, 0);
@@ -137,14 +137,14 @@ void StartWaterLaser(CWaterLaser *self, CActor *shooter, struct WaterShotParams 
     self->mSegmentCount = 0;
     for (u32 i = 0; i < 22; i++) {
         self->mSegments[i].SetData(self->mParams->mActorData, NULL);
-        self->mSegments[i].func_02053858_inline2(angle);
+        self->mSegments[i].SetDrawRotation(angle);
         self->mSegments[i].mUsesFixedSortKey = TRUE;
         self->mSegments[i].mFixedSortKey = -0x100;
         self->mSegments[i].SetAnim(2, 0);
         self->mSegments[i].Disable();
     }
     self->mStartActor.SetData(self->mParams->mActorData, NULL);
-    self->mStartActor.func_02053858_inline2(angle);
+    self->mStartActor.SetDrawRotation(angle);
     self->mStartActor.mUsesFixedSortKey = TRUE;
     self->mStartActor.mFixedSortKey = -0x100;
     self->mStartActor.SetAnim(4, 0);

@@ -59,7 +59,7 @@ void CWaterEnvEffectManage::InitEffects(CActorDataManage *dataManage) {
         mActors[index]->mFixedSortKey = 0x300;
         mActors[index]->SetAnim(1, 0);
         effect = mActors[index];
-        effect->func_02053858_inline2(0xc000);
+        effect->SetDrawRotation(0xc000);
         mActors[index]->mDrawImp.mPolygonId = 2;
         mActors[index]->Disable();
         objectId = index | 0x30000000;

@@ -90,8 +90,8 @@ BOOL CWaterActor::HasLeftArea(s32 margin) {
     return hasLeft;
 }
 
-static inline s32 func_ov023_020d5b84_inline(CWaterActor *a0) {
-    return a0->mAnimPlayer.mHeight;
+static inline s32 GetWaterActorAnimHeight(CWaterActor *actor) {
+    return actor->mAnimPlayer.mHeight;
 }
 
 void CWaterActor::Draw() {
@@ -121,7 +121,7 @@ void CWaterActor::Draw() {
     position = actor->GetPosition();
     x = position->mX + actor->mAnimPlayer.mOffset.mX >> 0xc;
     y = position->mY + actor->mAnimPlayer.mOffset.mY -
-            (actor->mHeightMotion.mBaseHeight + actor->mHeightMotion.mOffset + func_ov023_020d5b84_inline(actor)) >>
+            (actor->mHeightMotion.mBaseHeight + actor->mHeightMotion.mOffset + GetWaterActorAnimHeight(actor)) >>
         0xc;
     UpdateWaterAfterimages(&actor->mDrawBlur, x, y, actor->CActor::GetSortKey(), plainCell);
     gRenderer.AddDrawable(&actor->mDrawBlur);
@@ -185,16 +185,16 @@ s32 CWaterActor::CDrawBlur::SetupDraw(s32 depth, Vec2 *unused) {
     return oamTotal;
 }
 
-static inline u32 func_ov023_020d5d88_inline(struct TexturePalette *a0) {
-    return (a0->mVramKey & 0xffff) << 3;
+static inline u32 GetPlttVramAddress(struct TexturePalette *palette) {
+    return (palette->mVramKey & 0xffff) << 3;
 }
 
-static inline s32 func_ov023_020d5d88_inline2(struct TexturePalette *a0) {
-    return a0->mFormat == 2;
+static inline s32 IsFormatTwoPalette(struct TexturePalette *palette) {
+    return palette->mFormat == 2;
 }
 
-static inline void func_ov023_020d5d88_inline3(struct TexturePalette *a0) {
-    reg_G3_TEXPLTT_BASE = func_ov023_020d5d88_inline(a0) >> (4 - func_ov023_020d5d88_inline2(a0));
+static inline void SetPaletteBase(struct TexturePalette *palette) {
+    reg_G3_TEXPLTT_BASE = GetPlttVramAddress(palette) >> (4 - IsFormatTwoPalette(palette));
 }
 
 void CWaterActor::CDrawBlur::SubmitDraw(IDrawableListener *listener) {
@@ -211,7 +211,7 @@ void CWaterActor::CDrawBlur::SubmitDraw(IDrawableListener *listener) {
             G3_Translate(mAfterimages[i].mX, mAfterimages[i].mY, -i * oamCount);
             palette = gWhitePalette;
             if (palette != NULL) {
-                func_ov023_020d5d88_inline3(palette);
+                SetPaletteBase(palette);
             }
             G3_PolygonAttr(0, 0, 3, i + 4, mAfterimages[i].mAlpha, 0);
             G3_Color(0x774c);

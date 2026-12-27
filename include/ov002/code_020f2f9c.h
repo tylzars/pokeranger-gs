@@ -10,12 +10,12 @@ class CFieldTargetObjectThrowRock : public CFieldTargetObject {
 public:
     CFieldTargetObjectThrowRock();
     virtual ~CFieldTargetObjectThrowRock();
-    virtual void Update(s32 a1);
-    virtual s32 UpdateTargetObject(s32 a1);
-    virtual void SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-    virtual void UpdateLocally(class CFieldContext *a1, class CCommuDataManager *a2);
-    virtual void UpdateFromCommuState(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
-    BOOL CheckFlightEnd(CFieldContext *a1);
+    virtual void Update(s32 frames);
+    virtual s32 UpdateTargetObject(s32 frames);
+    virtual void SetPlacementData(s32 kind, s32 waitFrames, s32 speed, u16 damage, u16 a5, u16 a6);
+    virtual void UpdateLocally(class CFieldContext *context, class CCommuDataManager *commuData);
+    virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);
+    BOOL CheckFlightEnd(CFieldContext *context);
 
     /* 924 */ s32 mWaitFrames;
     /* 928 */ s32 mThrowStep;
@@ -26,13 +26,13 @@ class CFieldTargetObjectMagmaFloor : public CFieldTargetObject {
 public:
     CFieldTargetObjectMagmaFloor();
     virtual ~CFieldTargetObjectMagmaFloor();
-    virtual void Update(s32 a1);
-    virtual s32 UpdateTargetObject(s32 a1);
-    virtual void SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-    virtual void UpdateLocally(class CFieldContext *a1, class CCommuDataManager *a2);
-    virtual void UpdateFromCommuState(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
-    void UpdateState(CFieldContext *a1);
-    BOOL CheckPlayerHit(CFieldContext *a1);
+    virtual void Update(s32 frames);
+    virtual s32 UpdateTargetObject(s32 frames);
+    virtual void SetPlacementData(s32 kind, s32 width, s32 height, u16 damage, u16 a5, u16 a6);
+    virtual void UpdateLocally(class CFieldContext *context, class CCommuDataManager *commuData);
+    virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);
+    void UpdateState(CFieldContext *context);
+    BOOL CheckPlayerHit(CFieldContext *context);
 
     /* 924 */ s32 mUnk_924;
 };
@@ -41,18 +41,18 @@ class CFieldTargetObjectSpout : public CFieldTargetObject {
 public:
     CFieldTargetObjectSpout();
     virtual ~CFieldTargetObjectSpout();
-    virtual void Update(s32 a1);
-    virtual s32 UpdateTargetObject(s32 a1);
-    virtual s32 ResetState(s32 a1);
+    virtual void Update(s32 frames);
+    virtual s32 UpdateTargetObject(s32 frames);
+    virtual s32 ResetState(s32 seqArcIndex);
     virtual void JumpToOn();
-    virtual void SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-    virtual void UpdateLocally(class CFieldContext *a1, class CCommuDataManager *a2);
-    virtual void UpdateFromCommuState(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
-    virtual s32 SetState(s32 a1, s32 a2);
-    void UpdateCycle(CFieldContext *a1);
+    virtual void SetPlacementData(s32 kind, s32 restFrames, s32 spoutFrames, u16 startFrame, u16 variant, u16 degrees);
+    virtual void UpdateLocally(class CFieldContext *context, class CCommuDataManager *commuData);
+    virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);
+    virtual s32 SetState(s32 newState, s32 seqArcIndex);
+    void UpdateCycle(CFieldContext *context);
     s32 GetCycleFrames();
-    BOOL CheckPlayerHit(CFieldContext *a1);
-    void AddEffect(s32 a1);
+    BOOL CheckPlayerHit(CFieldContext *context);
+    void AddEffect(s32 duration);
     void SyncCycle();
 
     /* 924 */ u32 mSpoutFrameCount;

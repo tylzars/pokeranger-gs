@@ -631,7 +631,7 @@ void CLargeBmpMapBase::LoadView(s32 x, s32 y) {
     mPaletteFile.Unload();
 }
 
-static inline s32 func_02014adc_clamp(s32 value, s32 max) {
+static inline s32 ClampToMax(s32 value, s32 max) {
     if (value > max) {
         return max;
     }
@@ -642,8 +642,8 @@ static inline s32 func_02014adc_clamp(s32 value, s32 max) {
 }
 
 void CLargeBmpMapBase::ScrollTo(s32 x, s32 y) {
-    mScrollX = func_02014adc_clamp(x, mHeader->mWidth);
-    mScrollY = func_02014adc_clamp(y, mHeader->mHeight);
+    mScrollX = ClampToMax(x, mHeader->mWidth);
+    mScrollY = ClampToMax(y, mHeader->mHeight);
     s32 i;
     s32 k;
     if (++mScrollFrames & 1) {

@@ -52,7 +52,7 @@ void CFieldTargetObjectSplinterFloor::UpdateCycle(CFieldContext *context) {
     state = mState;
     switch (state) {
         case 0:
-            mapFrames = gSaveData.GetSaveValue_inline()->mMapFrames;
+            mapFrames = gSaveData.GetBlock()->mMapFrames;
             if (mapFrames < mPlacementValue3) {
                 return;
             }
@@ -69,14 +69,14 @@ void CFieldTargetObjectSplinterFloor::UpdateCycle(CFieldContext *context) {
             if (GetCycleFrames() < mCycleFrameCount) {
                 return;
             }
-            mCycleStartFrame = gSaveData.GetSaveValue_inline()->mMapFrames;
+            mCycleStartFrame = gSaveData.GetBlock()->mMapFrames;
             SetState(1, 0x1e0);
             return;
     }
 }
 
 s32 CFieldTargetObjectSplinterFloor::GetCycleFrames() {
-    return gSaveData.GetSaveValue_inline()->mMapFrames - mCycleStartFrame;
+    return gSaveData.GetBlock()->mMapFrames - mCycleStartFrame;
 }
 
 static inline BOOL CheckPlayerHit_inline(CFieldTargetObject *a0, Vec2 *p) {
@@ -131,7 +131,7 @@ void CFieldTargetObjectSplinterFloor::JumpToOn() {
 s32 CFieldTargetObjectSplinterFloor::SyncCycle() {
     u32 startFrame, mapFrames, cycleFrame;
     startFrame = mPlacementValue3;
-    mapFrames = gSaveData.GetSaveValue_inline8()->mMapFrames;
+    mapFrames = gSaveData.GetBlockOffsetFirst()->mMapFrames;
     if (mapFrames > startFrame) {
         cycleFrame = (mapFrames - startFrame) % mCycleFrameCount;
         mCycleStartFrame = mapFrames - cycleFrame;

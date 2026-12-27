@@ -6,8 +6,8 @@
 #include "code_020744a4.h"
 #include "registers.h"
 
-static inline BOOL UpdateKind22_inline(s32 a0) {
-    return a0 == 5;
+static inline BOOL IsLoadStateLoaded(s32 loadState) {
+    return loadState == 5;
 }
 
 void MessageBanner::UpdateKind22() {
@@ -15,16 +15,16 @@ void MessageBanner::UpdateKind22() {
     s32 otherAlpha;
 
     if (mIsLoaded == FALSE) {
-        if (!UpdateKind22_inline(mObjFiles[2].mCharFile.mFileLoadState)) {
+        if (!IsLoadStateLoaded(mObjFiles[2].mCharFile.mFileLoadState)) {
             return;
         }
-        if (!UpdateKind22_inline(mObjFiles[2].mPaletteFile.mFileLoadState)) {
+        if (!IsLoadStateLoaded(mObjFiles[2].mPaletteFile.mFileLoadState)) {
             return;
         }
-        if (!UpdateKind22_inline(mObjFiles[2].mCellFile.mFileLoadState)) {
+        if (!IsLoadStateLoaded(mObjFiles[2].mCellFile.mFileLoadState)) {
             return;
         }
-        if (!UpdateKind22_inline(mObjFiles[2].mAnimFile.mFileLoadState)) {
+        if (!IsLoadStateLoaded(mObjFiles[2].mAnimFile.mFileLoadState)) {
             return;
         }
         SetupKind22();

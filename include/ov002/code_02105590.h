@@ -26,10 +26,10 @@ struct FieldEventRect {
     FieldEventRect();
     ~FieldEventRect();
     void Release();
-    BOOL StartScript(s8 *a1, struct ScriptBlock *a2);
+    BOOL StartScript(s8 *functionName, struct ScriptBlock *block);
     void RunScript();
     void Init();
-    void Setup(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void Setup(s32 left, s32 top, s32 width, s32 height, s32 index, s32 scriptNumber);
 
     /* 00 */ s32 mLeft;
     /* 04 */ s32 mTop;

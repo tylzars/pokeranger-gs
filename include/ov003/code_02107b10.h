@@ -32,10 +32,10 @@ class CSkyCaptureAfterState : public CSkyState {
 public:
     CSkyCaptureAfterState();
     ~CSkyCaptureAfterState() {}
-    virtual void Enter(CStaffrollContext *a1);
-    virtual void Proc(class CSkyContext *a1, s32 a2);
+    virtual void Enter(CStaffrollContext *context);
+    virtual void Proc(class CSkyContext *context, s32 frames);
     virtual void Draw();
-    virtual void Leave(class CSkyContext *a1);
+    virtual void Leave(class CSkyContext *context);
 
     /* 4 */ s32 mState;
     /* 8 */ s32 mUnused08;
@@ -50,13 +50,13 @@ public:
 class CSkyEventFlightState : public CSkyState, public CDrawable {
 public:
     CSkyEventFlightState();
-    virtual void Enter(CStaffrollContext *a1);
-    virtual void Proc(class CSkyContext *a1, s32 a2);
+    virtual void Enter(CStaffrollContext *context);
+    virtual void Proc(class CSkyContext *context, s32 frames);
     virtual void Draw();
-    virtual void Leave(class CSkyContext *a1);
+    virtual void Leave(class CSkyContext *context);
     virtual ~CSkyEventFlightState();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *unused);
+    virtual void SubmitDraw(IDrawableListener *listener);
 
     /* 10 */ s32 mState;
     /* 14 */ CSkyGamePlayerControl mPlayerControl;
@@ -66,10 +66,10 @@ class CSkyExitState : public CSkyState {
 public:
     CSkyExitState();
     ~CSkyExitState() {}
-    virtual void Enter(CStaffrollContext *a1);
-    virtual void Proc(class CSkyContext *a1, s32 a2);
+    virtual void Enter(CStaffrollContext *context);
+    virtual void Proc(class CSkyContext *context, s32 frames);
     virtual void Draw();
-    virtual void Leave(class CSkyContext *a1);
+    virtual void Leave(class CSkyContext *context);
 
     /* 4 */ u8 pad_04[0x4];
 };
@@ -114,17 +114,17 @@ public:
     CSkyMenuState();
     ~CSkyMenuState() {}
     void ListPlaces();
-    virtual void Enter(CStaffrollContext *a1);
-    virtual void Proc(class CSkyContext *a1, s32 a2);
+    virtual void Enter(CStaffrollContext *context);
+    virtual void Proc(class CSkyContext *context, s32 frames);
     virtual void Draw();
     virtual void UpdateAfterVBlank();
-    virtual void Leave(class CSkyContext *a1);
+    virtual void Leave(class CSkyContext *context);
     BOOL TryFinishLoad();
     s32 UpdateInput();
     void StartLoad();
     void BuildScreenMap();
-    BOOL UpdateTopResize(s32 a1, s32 a2, s32 a3);
-    BOOL UpdateCenterResize(s32 a1, s32 a2, s32 a3);
+    BOOL UpdateTopResize(s32 fromHeight, s32 toHeight, s32 frameCount);
+    BOOL UpdateCenterResize(s32 fromHeight, s32 toHeight, s32 frameCount);
 
     /* 004 */ s32 mState;
     /* 008 */ s32 mFlags;

@@ -34,12 +34,12 @@ CWaterEnemyObject::CWaterEnemyObject() : mSwayAngle(0), mSwayAnglePerCall(0), mS
     mIcon.Setup(&gCurrentWaterContext->mActorDataManage, this, 0, 0, 0x20000);
 }
 
-static inline BOOL func_ov023_020d37d4_inline(s32 a0) {
-    return (a0 & WATER_FLAG_CONTROL) != 0;
+static inline BOOL HasControlFlag(s32 flags) {
+    return (flags & WATER_FLAG_CONTROL) != 0;
 }
 
-static inline s32 func_ov023_020d37d4_inline2(s32 a, s32 b) {
-    return a + b;
+static inline s32 AddValues(s32 first, s32 second) {
+    return first + second;
 }
 
 void CWaterEnemyObject::Update(s32 frames) {
@@ -48,7 +48,7 @@ void CWaterEnemyObject::Update(s32 frames) {
     s32 moveKind;
     s32 unused;
 
-    if (func_ov023_020d37d4_inline(gWaterContextObject.mFlags) == TRUE && (mFlags & WATER_ENEMY_SCRIPT_RUNNING) != 0) {
+    if (HasControlFlag(gWaterContextObject.mFlags) == TRUE && (mFlags & WATER_ENEMY_SCRIPT_RUNNING) != 0) {
         mScriptRunner.ExecInstructions(0xfffff);
     }
     switch (mState) {
@@ -84,8 +84,7 @@ void CWaterEnemyObject::Update(s32 frames) {
     icon = &mIcon;
     icon->Update(frames);
     mHitCircle.mX = mHitOffsetX + GetPosition()->mX;
-    mHitCircle.mY =
-        func_ov023_020d37d4_inline2(mHitOffsetY + GetPosition()->mY, mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
+    mHitCircle.mY = AddValues(mHitOffsetY + GetPosition()->mY, mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
     UpdatePlayerHit();
     UpdateScaleChange();
     UpdateAlphaChange();

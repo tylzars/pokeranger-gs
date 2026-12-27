@@ -19,4 +19,4 @@ extern const s8 sStepIndexDeltas[];
 extern const s16 sStepSizes[];
 extern OSMutex sDecodeMutex;
 
-void ExecLoadCommand(LoadCommand *a0);
+void ExecLoadCommand(LoadCommand *command);

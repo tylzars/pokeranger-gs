@@ -126,7 +126,7 @@ void CCommuContext::InitField(FieldMapParams *mapParams) {
     mPlayerGauge->StartLoad();
     mPlayerGauge->SetSortKey(0x1400);
     mPlayerGauge->SetState(PLAYER_GAUGE_STATE_SHOWN);
-    mPlayerGauge->func_ov002_020d4140_inline(GetPlayerGaugeMax(-1));
+    mPlayerGauge->SetGaugeMax(GetPlayerGaugeMax(-1));
     s32 gaugeValue = GetGauge(-1);
     mPlayerGauge->SetGaugeValue(gaugeValue, FALSE);
     if (commuData->CountConnected() > 1) {
@@ -452,7 +452,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
     }
     struct CPlayerGauge *gauge = mPlayerGauge;
     gauge->SetTimeLeft(commuData->GetTimeLeft());
-    mPlayerGauge->func_ov002_020d4140_inline(GetPlayerGaugeMax(-1));
+    mPlayerGauge->SetGaugeMax(GetPlayerGaugeMax(-1));
     gauge = mPlayerGauge;
     gauge->SetGaugeValue(GetGauge(-1), TRUE);
     if (mPrevTimeLeft < commuData->GetTimeLeft()) {
@@ -781,7 +781,7 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
                 warpPoint->Disable();
             }
             warpPoint->SetAnim(4, 0);
-            ((CCommuWarpPoint *) warpPoint)->SetExit_inline(exit->mTargetArea, exit->mEntrance);
+            ((CCommuWarpPoint *) warpPoint)->SetExit(exit->mTargetArea, exit->mEntrance);
             if (mCommuUpper != NULL) {
                 mCommuUpper->GetExitMarker(markerCount)->mX = position->mX;
                 mCommuUpper->GetExitMarker(markerCount)->mY = position->mY;
@@ -794,7 +794,7 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
 
     s32 objectCount;
     s32 nextObjectId;
-    CFieldTargetObjectManage *targetObjects = func_v9_inline();
+    CFieldTargetObjectManage *targetObjects = GetTargetObjectManage();
     struct ActorData *boxData = mMapActorDataManage.FindOrLoadData(0x99d, 0x1fffff, 5, 0, 0, 0, 0, 0, 0);
     objectCount = gCommuData.mAreaObjectCount;
     nextObjectId = params->mFirstObjectId + targetObjects->mActorCount;
@@ -962,15 +962,15 @@ void CCommuContext::InitPlayerPartner(s32 playerIndex, s32 pokemonId) {
     partner->SetTouchRect(param->mBodyX, param->mBodyY, param->mBodyWidth, param->mBodyHeight);
     partner->mPokeParam = param;
     partner->mHeightMotion.mBaseHeight = param->mBaseHeight << 12;
-    partner->func_ov002_020e71a8_inline((param->mShadowScale << 12) / 64);
+    partner->SetUniformShadowScale((param->mShadowScale << 12) / 64);
     partner->mPokemonId = pokemonId;
 
     CFieldCompanionState *state = (CFieldCompanionState *) partner->mState;
 
     ((CFieldPartnerPokemonState *) state)
-        ->LoadParty_inline((((u32) param->mBodyWidth >> 1) + 1) << 12, (((u32) param->mBodyHeight >> 1) + 1) << 12);
-    state->LoadParty_inline2(-((((u32) param->mBodyWidth >> 1) + 10) << 12),
-                             -((((u32) param->mBodyHeight >> 1) + 5) << 12));
+        ->SetSpotDistance((((u32) param->mBodyWidth >> 1) + 1) << 12, (((u32) param->mBodyHeight >> 1) + 1) << 12);
+    state->SetFollowOffset(-((((u32) param->mBodyWidth >> 1) + 10) << 12),
+                           -((((u32) param->mBodyHeight >> 1) + 5) << 12));
     ((CFieldPartnerPokemonState *) state)->mCollisionRadius = (u32) param->mCollisionRadius >> 1 << 12;
 }
 

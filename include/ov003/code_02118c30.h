@@ -10,9 +10,9 @@ struct StaffrollText;
 struct StaffrollText {
     StaffrollText();
     void UpdateAfterVBlank();
-    void Init(struct LoadedMessageFile *a1);
+    void Init(struct LoadedMessageFile *messages);
     void Release();
-    void Update(s32 a1);
+    void Update(s32 frames);
 
     /* 00 */ CBGText mMainText;
     /* 4c */ CBGText mSubText;

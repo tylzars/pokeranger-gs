@@ -99,7 +99,7 @@ void CWaterPlayer::Update(s32 frames) {
     hitEffect = &mHitEffect;
     if (hitEffect->mEnabled) {
         hitEffect->Update(frames);
-        if (hitEffect->mAnimPlayer.UpdateAction_inline() == TRUE) {
+        if (hitEffect->mAnimPlayer.IsAnimEnded() == TRUE) {
             hitEffect->Disable();
         }
     }
@@ -126,14 +126,14 @@ void CWaterPlayer::Draw() {
     mGauge.AddToRendererOtherTwin();
 }
 
-static inline s32 func_ov023_020d69ec_distance(const struct Vec2 *a, const Vec2 *b) {
-    return a->mX - b->mX;
+static inline s32 GetDeltaX(const struct Vec2 *first, const Vec2 *second) {
+    return first->mX - second->mX;
 }
 
-static inline void func_ov023_020d69ec_setPosition(CWaterPlayer *a0, s32 x, s32 y) {
-    a0->mMover.mMoveKind = MOVER_KIND_INSTANT;
-    a0->mMover.mGoal.mX = x;
-    a0->mMover.mGoal.mY = y;
+static inline void StartInstantMoveToXY(CWaterPlayer *player, s32 x, s32 y) {
+    player->mMover.mMoveKind = MOVER_KIND_INSTANT;
+    player->mMover.mGoal.mX = x;
+    player->mMover.mGoal.mY = y;
 }
 
 void CWaterPlayer::MoveTowardX(struct Vec2 *goal) {
@@ -145,7 +145,7 @@ void CWaterPlayer::MoveTowardX(struct Vec2 *goal) {
     s32 speed;
 
     position = GetPosition();
-    distanceX = func_ov023_020d69ec_distance(goal, position);
+    distanceX = GetDeltaX(goal, position);
     if (mFlags & WATER_PLAYER_USE_MOVE_OFFSET) {
         y = mMoveStartY;
         offsetY = mMoveOffsetY;
@@ -159,7 +159,7 @@ void CWaterPlayer::MoveTowardX(struct Vec2 *goal) {
     if ((distanceX < 0 ? -distanceX : distanceX) >= speed / 2) {
         stepX = distanceX <= 0 ? -speed : speed;
     }
-    func_ov023_020d69ec_setPosition(this, position->mX + stepX, y);
+    StartInstantMoveToXY(this, position->mX + stepX, y);
 }
 
 s32 CWaterPlayer::UpdateKnockback() {
@@ -316,7 +316,7 @@ void CWaterPlayer::Init(s32 x, s32 y) {
     SetFacingAngle(0x2000);
     SetPositionXY(x, y);
     mBaseAngle = 0;
-    mGaugeValue = gSaveData.GetSaveValue_inline4() & 0xff;
+    mGaugeValue = gSaveData.GetGauge() & 0xff;
     mGaugeMax = gSaveData.GetGaugeMax();
     mDrawImp.mPolygonId = 1;
     mHitCircle.mRadius = 0x7000;

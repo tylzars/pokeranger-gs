@@ -131,7 +131,7 @@ void CFieldAuthoringEventState::Enter(CFieldContext *context) {
 }
 
 static inline u8 GetSavedPlayerSex(SaveData *saveData) {
-    return saveData->GetSaveValue_inline()->mPlayerSex;
+    return saveData->GetBlock()->mPlayerSex;
 }
 
 static inline s32 HasQueuedLoad(CBinaryFileLoadManage *manage) {
@@ -164,7 +164,7 @@ static inline void SetFileLoadAsync(s32 async) {
 }
 
 static inline void SetHasFullSignScore(SaveData *saveData, u32 hasFullScore) {
-    saveData->GetSaveValue_inline()->mHasFullSignScore = hasFullScore;
+    saveData->GetBlock()->mHasFullSignScore = hasFullScore;
 }
 
 static inline void GetPartyNpcActorFile(s32 npcId, s32 *fileId, s32 *kindMask) {
@@ -217,7 +217,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 a1->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
                 gFieldPartyManage.PlaceAt(a1->GetPlayer(-1)->GetPosition());
                 gFieldPartyNpcManage.PlaceAt(a1->GetPlayer(-1)->GetPosition());
-                gSaveData.GetSaveValue_inline()->mRideKind = -1;
+                gSaveData.GetBlock()->mRideKind = -1;
                 *&a1->GetPlayer(-1)->mRideKind = -1;
             }
             a1->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, 0);
@@ -525,7 +525,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             gScreenFaders.StartFadeIn(0, 0x1e, 1);
             a1->mActiveFlags = 0xc8aff;
             SetUpperPlayerIconVisible(1);
-            if (!gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed) {
+            if (!gSaveData.GetBlock()->mIsPartyAbsorbed) {
                 gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_POKEMON);
             }
             return;
@@ -591,20 +591,19 @@ void CFieldAuthoringEventState::Leave(CFieldContext *contextArg) {
     (context->GetPlayer(-1))->SetFacingMode(0, NULL);
     context->mNpcManage->ShowQuestIcons();
     if ((gSaveData.GetSaveValue(0xb) != 0 || gSaveData.GetSaveValue(0x12) != 0 || gSaveData.GetSaveValue(0x13) != 0) &&
-        !gSaveData.GetSaveValue_inline()->mIsLeftButtonLocked && *&context->mMapKind == 0 &&
-        !gSaveData.GetSaveValue_inline()->mUnk_00_7) {
+        !gSaveData.GetBlock()->mIsLeftButtonLocked && *&context->mMapKind == 0 && !gSaveData.GetBlock()->mUnk_00_7) {
         context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
     } else {
         context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     }
     if (mIsPartyHidden != 0) {
-        gSaveData.GetSaveValue_inline()->mIsPartyHidden = TRUE;
+        gSaveData.GetBlock()->mIsPartyHidden = TRUE;
     }
     if (mIsPartnerHidden != 0) {
-        gSaveData.GetSaveValue_inline()->mIsPartnerHidden = TRUE;
+        gSaveData.GetBlock()->mIsPartnerHidden = TRUE;
     }
     if (mIsPartyNpcHidden != 0) {
-        gSaveData.GetSaveValue_inline()->mIsPartyNpcHidden = TRUE;
+        gSaveData.GetBlock()->mIsPartyNpcHidden = TRUE;
     }
     CFieldUpper *upper = &gFieldUpper;
     upper->EnablePlayerFollow();

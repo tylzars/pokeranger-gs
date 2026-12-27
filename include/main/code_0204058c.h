@@ -26,7 +26,7 @@ public:
     virtual ~CMapPlacementDataLayerEventRect() {
         Release();
     }
-    virtual BOOL LoadData(u8 *a1);
+    virtual BOOL LoadData(u8 *data);
     virtual void Release();
 
     /* 8 */ struct MapEventRectPlacement *mEntries;
@@ -47,12 +47,12 @@ public:
     virtual ~CMapPlacementDataLayerFloorAttribute() {
         Release();
     }
-    virtual BOOL LoadData(u8 *a1);
+    virtual BOOL LoadData(u8 *data);
     virtual void Release();
-    BOOL ComputeTilePosition(struct Vec2 *a1, struct PointS16 *a2);
-    s32 GetTileIndex(struct PointS16 *a1);
-    s32 GetTile(s32 a1);
-    s32 GetTileIndexAtPosition(struct Vec2 *a1);
+    BOOL ComputeTilePosition(struct Vec2 *position, struct PointS16 *tile);
+    s32 GetTileIndex(struct PointS16 *tile);
+    s32 GetTile(s32 index);
+    s32 GetTileIndexAtPosition(struct Vec2 *position);
 
     /* 08 */ s32 mWidth;
     /* 0c */ s32 mHeight;
@@ -63,23 +63,23 @@ public:
 
 class CFieldUpperMap {
 public:
-    void CopyTileRect(s32 a1, s32 a2, s32 a3, s32 a4);
-    void GetTileRect(s32 *a1, s32 *a2, s32 *a3, s32 *a4);
+    void CopyTileRect(s32 tileX, s32 tileY, s32 columns, s32 rows);
+    void GetTileRect(s32 *a1, s32 *a2, s32 *columns, s32 *rows);
     void SetScroll(s32 a1, s32 a2);
-    void SetupView(s32 a1, s32 a2);
+    void SetupView(s32 viewWidth, s32 viewHeight);
     void *GetVramScreenMap();
     CFieldUpperMap();
     virtual ~CFieldUpperMap();
     virtual void Reset();
-    virtual BOOL Load(s32 a1, s32 a2, s32 a3);
+    virtual BOOL Load(s32 screen, s32 bgNo, s32 paletteNo);
     virtual void Release();
-    virtual void InitShownArea(s32 a1, s32 a2, s32 a3, s32 a4);
-    virtual void ScrollAndCopyView(s32 a1, s32 a2);
-    virtual void ScrollAndCopyNewTiles(s32 a1, s32 a2);
-    virtual void LoadScreenFile(s32 a1);
+    virtual void InitShownArea(s32 screenX, s32 screenY, s32 width, s32 height);
+    virtual void ScrollAndCopyView(s32 centerX, s32 centerY);
+    virtual void ScrollAndCopyNewTiles(s32 centerX, s32 centerY);
+    virtual void LoadScreenFile(s32 fileId);
     virtual BOOL TryLocateScreen();
-    u16 *GetBufferEntryPtr(u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    u16 *GetScreenEntryPtr(u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    u16 *GetBufferEntryPtr(u16 *buffer, s32 column, s32 row, s32 columns, s32 rows);
+    u16 *GetScreenEntryPtr(u16 *entries, s32 column, s32 row, s32 columns, s32 rows);
     void SetViewBgOffsetWrapper();
     void SetViewBgOffset();
 

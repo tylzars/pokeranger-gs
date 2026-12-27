@@ -81,7 +81,7 @@ void CFieldGetoffPokemonState::Enter(CFieldContext *context) {
             break;
     }
     mShadowScale = (pokemonParam->mShadowScale << 12) / 64;
-    gSaveData.GetSaveValue_inline()->mRideKind = -1;
+    gSaveData.GetBlock()->mRideKind = -1;
     context->GetPlayer(-1)->mRideKind = -1;
     mExitDirection = 0;
     Vec2 testPosition = *context->GetPlayer(-1)->GetPosition();
@@ -159,7 +159,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mPokemonActor = gFieldEventActorManage.AddActor(NULL, TRUE);
             mPokemonActor->SetPosition(context->GetPlayer(-1)->GetPosition());
             mPokemonActor->SetData(mActorData, NULL);
-            mPokemonActor->func_ov002_020e71a8_inline(mShadowScale);
+            mPokemonActor->SetUniformShadowScale(mShadowScale);
             mPokemonActor->SetAnim(1, 0);
             mPokemonActor->SetFacingAngle(0);
             mPokemonActor->SetFacingMode(1, NULL);
@@ -230,7 +230,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mPokemonActor->SetFacingAngle((u16) ((mExitDirection & 1) != 0 ? 0x6000 : 0x2000));
             mState = 7;
         case 7:
-            if (context->GetPlayer(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
+            if (context->GetPlayer(-1)->mHeightMotion.IsActive()) {
                 return;
             }
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;

@@ -38,7 +38,7 @@ struct ReadFileArgs {
 };
 
 struct UncompStream {
-    void Start(FSFile *a1, s32 a2, struct Unk0200bb78 **a3, s32 a4);
+    void Start(FSFile *file, s32 compression, struct Unk0200bb78 **dest, s32 chunkSize);
     void ReadLz();
     void ReadHuffman();
     void ReadRunLength();
@@ -107,9 +107,9 @@ public:
     CTouchPanel();
     virtual ~CTouchPanel();
     virtual void Update();
-    virtual s32 ReadSample(TPData *a1) = 0;
-    void Reset(s32 a1);
-    void ClearPoints(s32 a1);
+    virtual s32 ReadSample(TPData *sample) = 0;
+    void Reset(s32 ignoreFrames);
+    void ClearPoints(s32 index);
 
     // Two positions, each also read one half at a time.
     union {
@@ -149,7 +149,7 @@ public:
     void StartAutoSampling();
     BOOL StopAutoSampling();
     virtual ~CTouchPanelDirect();
-    virtual s32 ReadSample(TPData *a1);
+    virtual s32 ReadSample(TPData *sample);
 
     /* 44 */ u8 pad_44[0x48];
     /* 8c */ s32 mPointsWritten;
@@ -163,7 +163,7 @@ class CTouchPanelEmulator : public CTouchPanel {
 public:
     CTouchPanelEmulator();
     virtual ~CTouchPanelEmulator();
-    virtual s32 ReadSample(TPData *a1);
+    virtual s32 ReadSample(TPData *sample);
 
     /* 44 */ u16 mSampleY;
     /* 46 */ u16 mSampleTouch;
@@ -200,21 +200,21 @@ public:
     ~CBinaryFileLoadManage();
     void CloseAllArchives();
     void NopOnVBlank();
-    virtual s32 Load(void *a1, s32 a2, void *a3, s32 a4);
+    virtual s32 Load(void *object, s32 packedId, void *buffer, s32 flags);
     virtual s32 func_v1();
     virtual s32 AdvanceQueue();
     void Init();
-    void CloseArchive(s32 a1);
+    void CloseArchive(s32 slot);
     void CancelAllLoads();
-    BOOL SetAsync(s32 a1, const char *file, s32 line, const char *function);
-    BOOL AdvanceRequest(LoadRequest *a1);
+    BOOL SetAsync(s32 async, const char *file, s32 line, const char *function);
+    BOOL AdvanceRequest(LoadRequest *request);
     BOOL StartLoadThread();
-    BOOL CancelRequest(LoadRequest *a1);
-    BOOL OpenArchive(u32 a1, char *a2, s32 a3);
-    void CancelLoad(class CBinaryFile *a1);
-    s32 GetEntrySize(s32 a1);
-    BOOL LoadNow(class CBinaryFile *a1, u32 a2, void *a3, s32 a4);
-    s32 ReadOnThread(FSFile *a1, void *a2, s32 a3);
+    BOOL CancelRequest(LoadRequest *request);
+    BOOL OpenArchive(u32 slot, char *path, s32 loadTable);
+    void CancelLoad(class CBinaryFile *file);
+    s32 GetEntrySize(s32 slot);
+    BOOL LoadNow(class CBinaryFile *file, u32 fileId, void *buffer, s32 flags);
+    s32 ReadOnThread(FSFile *file, void *dest, s32 size);
 
     /* 0004 */ s32 mHasArchive;
     /* 0008 */ s32 mIsAsync;
@@ -237,14 +237,14 @@ public:
 
 class CTouchPanelNone : public CTouchPanel {
 public:
-    virtual s32 ReadSample(TPData *a1);
+    virtual s32 ReadSample(TPData *sample);
 };
 
 struct TouchInput {
     TouchInput();
     ~TouchInput();
     CTouchPanel *GetTouchPanel();
-    void Init(s32 a1);
+    void Init(s32 useAutoSampling);
     void Update();
 
     /* 000 */ CTouchPanelDirect mDirect;
@@ -256,7 +256,7 @@ struct TouchInput {
 extern CIrqControl gIrqControl;
 extern CBinaryFileLoadManage *gBinaryFileLoadManage;
 
-static inline CBinaryFileLoadManage *func_020aa2d4_inline() {
+static inline CBinaryFileLoadManage *GetLoadManage() {
     CBinaryFileLoadManage *const &v1 = gBinaryFileLoadManage;
     return v1;
 }

@@ -13,7 +13,7 @@ struct ScriptFunctionSyscallArgs;
 struct SkyStartParams {
     SkyStartParams() {}
 
-    void func_ov024_020d077c_inline(u16 scriptIndex, u16 playerKind, s32 startX, s32 startY, s32 runsStartFunction) {
+    void SetSkyStart(u16 scriptIndex, u16 playerKind, s32 startX, s32 startY, s32 runsStartFunction) {
         mScriptIndex = scriptIndex;
         mPlayerKind = playerKind;
         mStartX = startX;

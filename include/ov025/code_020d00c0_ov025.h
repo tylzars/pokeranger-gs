@@ -26,12 +26,12 @@ class CDoubleScreenScene;
 #define DOUBLE_SCREEN_FILTER_FADE_DONE 2
 class CDoubleScreenColorFilter : public CDrawable {
 public:
-    void StartFade(s32 a1, s32 a2, s32 a3, s32 a4);
+    void StartFade(s32 startAlpha, s32 goalAlpha, s32 frameCount, s32 sortKey);
     CDoubleScreenColorFilter();
     virtual ~CDoubleScreenColorFilter() {}
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    void UpdateFade(s32 a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *unused);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    void UpdateFade(s32 frames);
     void AddToRenderer();
 
     /* 0c */ s32 mFlags;
@@ -68,7 +68,7 @@ class CDoubleScreenContext {
 public:
     CDoubleScreenContext() : mMessageFileCount(0), mShowsLowerHalf(FALSE) {}
     virtual void UpdateAfterVBlank();
-    void Update(s32 a1);
+    void Update(s32 frames);
     void Draw();
     void Init();
     void LoadResources();

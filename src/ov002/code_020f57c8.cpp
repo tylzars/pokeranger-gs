@@ -146,7 +146,7 @@ void CFieldTargetObjectFallIcicle::SetPlacementData(s32 kind, s32 startFrame, s3
     mShadowScaleX = 0x4cc;
     mShadowScaleY = 0x4cc;
     mIsDropped = FALSE;
-    if (gSaveData.GetSaveValue_inline()->mMapFrames <= (u32) mPlacementValue1) {
+    if (gSaveData.GetBlock()->mMapFrames <= (u32) mPlacementValue1) {
         mWaitFrames = mPlacementValue2;
     } else {
         mWaitFrames = 0;

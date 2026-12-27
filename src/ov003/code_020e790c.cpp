@@ -71,7 +71,7 @@ void CCaptureDeltaLine::SubmitDraw(IDrawableListener *listener) {
         halfWidth = 4;
         paletteIndex = 3;
     }
-    texture = func_ov003_020e7934_inline(mActorData, 0);
+    texture = GetDataCharsTexture(mActorData, 0);
     palette = mActorData->mPalette;
     reg_G3_TEXIMAGE_PARAM = (u16) texture->mVramKey & -0xe0000001 | (texture->mFormat << 0x1a) | 0x1200000 | 0x20000000;
     SetTexPlttBase((u16) palette->mY * 8 + (paletteIndex << 5), palette->mX);

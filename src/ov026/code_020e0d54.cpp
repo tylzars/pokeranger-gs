@@ -211,7 +211,7 @@ void CMultiPlayQuestResultScene::SetSubBgControls() {
     struct BgControlParams params;
 
     bgControl.SetBg(4);
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 2;
     params.mScreenBase = 0;
@@ -219,7 +219,7 @@ void CMultiPlayQuestResultScene::SetSubBgControls() {
     params.mColorMode = 0;
     bgControl.SetControl(&params);
     bgControl.SetBg(5);
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 3;
     params.mScreenBase = 1;
@@ -228,7 +228,7 @@ void CMultiPlayQuestResultScene::SetSubBgControls() {
     bgControl.SetControl(&params);
     bgControl.SetBg(6);
     params.mColorMode = 0;
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 2;
     params.mScreenBase = 3;
@@ -236,7 +236,7 @@ void CMultiPlayQuestResultScene::SetSubBgControls() {
     params.mColorMode = 0;
     bgControl.SetControl(&params);
     bgControl.SetBg(7);
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 2;
     params.mScreenBase = 4;
@@ -386,7 +386,7 @@ void CMultiPlayQuestResultScene::LoadMemberActors() {
         mMemberActors[i]->SetAnim(0x20, 0);
         mMemberActors[i]->SetPositionXY(mMemberPositions[i * 2] << 0xc, mMemberPositions[i * 2 + 1] << 0xc);
         mMemberActors[i]->mDrawImp.mPaletteNumber = mMemberAids[i];
-        while (mMemberActors[i]->LoadMemberActors_inline()) {
+        while (mMemberActors[i]->IsAnimPlaying()) {
             mMemberActors[i]->Update(1);
         }
     }
@@ -457,12 +457,12 @@ void CMultiPlayQuestResultScene::UpdateAfterVBlank(s32 a1) {
     mSecondMenuManager->ArrangeText();
 }
 
-static inline u16 func_ov026_020e1f38_inline(CPadKey *a, u16 b) {
-    return a->mPressed & b;
+static inline u16 GetPressedKeys(CPadKey *padKey, u16 keys) {
+    return padKey->mPressed & keys;
 }
 
-static inline MenuManager *func_ov026_020e1f38_inline2(CMultiPlayQuestResultScene *a) {
-    return &a->mMenuManager;
+static inline MenuManager *GetSceneMenuManager(CMultiPlayQuestResultScene *scene) {
+    return &scene->mMenuManager;
 }
 
 void CMultiPlayQuestResultScene::UpdateMenu() {
@@ -473,7 +473,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
     if (mIsSkippable != FALSE) {
         CPadKey *padKey = gKeyInput.GetPadKey();
         CTouchPanel *panel = gTouchInput.GetTouchPanel();
-        if (func_ov026_020e1f38_inline(padKey, 1) || panel->mPressed != 0) {
+        if (GetPressedKeys(padKey, 1) || panel->mPressed != 0) {
             SetState(QUEST_RESULT_STATE_SKIP, FALSE, 0);
             mIsSkippable = FALSE;
         }
@@ -484,10 +484,10 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             StopSeq(1);
             StartSeqIfStopped(54, 53);
             mIsSkippable = FALSE;
-            func_ov026_020e1f38_inline2(this)->ClearLabel(0, 6, 0);
-            func_ov026_020e1f38_inline2(this)->ClearLabel(0, 7, 0);
-            func_ov026_020e1f38_inline2(this)->ClearLabel(0, 8, 0);
-            func_ov026_020e1f38_inline2(this)->SetButtonVisible(0, 14, FALSE);
+            GetSceneMenuManager(this)->ClearLabel(0, 6, 0);
+            GetSceneMenuManager(this)->ClearLabel(0, 7, 0);
+            GetSceneMenuManager(this)->ClearLabel(0, 8, 0);
+            GetSceneMenuManager(this)->SetButtonVisible(0, 14, FALSE);
             mExperience.Reset();
             mCaptureCounter->Reset();
             mCaptureCounter->SetVisible(FALSE);
@@ -495,16 +495,16 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             mPointsCounter->SetVisible(FALSE);
             mTimeCounter->Reset();
             mTimeCounter->SetVisible(FALSE);
-            func_ov026_020e1f38_inline2(this)->SetButtonPriority(0, 0, 1);
-            func_ov026_020e1f38_inline2(this)->SetButtonVisible(0, 0, FALSE);
+            GetSceneMenuManager(this)->SetButtonPriority(0, 0, 1);
+            GetSceneMenuManager(this)->SetButtonVisible(0, 0, FALSE);
             GX_SetVisiblePlane(0x1d);
             mExperience.ShowNextButton(FALSE, TRUE);
             mStamper->Reset();
             SetState(QUEST_RESULT_STATE_BEGIN, FALSE, 0);
             break;
         case QUEST_RESULT_STATE_SHOW_IMAGE:
-            func_ov026_020e1f38_inline2(this)->SetButtonVisible(0, 0, TRUE);
-            func_ov026_020e1f38_inline2(this)->EnableButtonBlend(0, 0);
+            GetSceneMenuManager(this)->SetButtonVisible(0, 0, TRUE);
+            GetSceneMenuManager(this)->EnableButtonBlend(0, 0);
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 2, 0, 16);
             GX_SetVisiblePlane(0x1f);
             SetState(QUEST_RESULT_STATE_FADE_IMAGE_IN, FALSE, 0);
@@ -521,8 +521,8 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             break;
         case QUEST_RESULT_STATE_FADE_IMAGE_OUT:
             if (mStateFrames >= 30) {
-                func_ov026_020e1f38_inline2(this)->SetButtonVisible(0, 0, FALSE);
-                func_ov026_020e1f38_inline2(this)->DisableButtonBlend(0, 0);
+                GetSceneMenuManager(this)->SetButtonVisible(0, 0, FALSE);
+                GetSceneMenuManager(this)->DisableButtonBlend(0, 0);
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 2, 0, 16);
                 SetState(QUEST_RESULT_STATE_SHOW_TIME, FALSE, 0);
             } else {
@@ -590,14 +590,14 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             break;
         case QUEST_RESULT_STATE_START_STAMP_ANIM:
             StartSeqArc(0x174);
-            func_ov026_020e1f38_inline2(this)->SetButtonAnimation(0, 32, 1);
+            GetSceneMenuManager(this)->SetButtonAnimation(0, 32, 1);
             SetState(QUEST_RESULT_STATE_PLAY_STAMP_ANIM, FALSE, 0);
             break;
         case QUEST_RESULT_STATE_PLAY_STAMP_ANIM:
             if (mStateFrames < 20) {
                 mStateFrames++;
             } else {
-                func_ov026_020e1f38_inline2(this)->SetButtonAnimation(0, 32, 0);
+                GetSceneMenuManager(this)->SetButtonAnimation(0, 32, 0);
                 SetState(QUEST_RESULT_STATE_WAIT_CAPTURES, FALSE, 0);
             }
             break;
@@ -618,7 +618,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             CPadKey *padKey = gKeyInput.GetPadKey();
             if (mExperience.UpdateTouchInput()) {
                 isPressed = TRUE;
-            } else if (func_ov026_020e1f38_inline(padKey, 1)) {
+            } else if (GetPressedKeys(padKey, 1)) {
                 mExperience.PressNextButton();
                 isPressed = TRUE;
             }
@@ -666,7 +666,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             break;
         case QUEST_RESULT_STATE_WAIT_EXIT: {
             BOOL isPressed = FALSE;
-            if (func_ov026_020e1f38_inline(gKeyInput.GetPadKey(), 1)) {
+            if (GetPressedKeys(gKeyInput.GetPadKey(), 1)) {
                 mCaptureInfo.PressNextButton();
                 isPressed = TRUE;
             } else if (mCaptureInfo.UpdateTouchInput()) {

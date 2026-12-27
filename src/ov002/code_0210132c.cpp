@@ -258,8 +258,8 @@ u16 CFieldPlayerControl::OnKeyPressed(CFieldContext *context, u16 pressedKeys) {
                     mPlayer->SetRideActionTimer(-1);
                     return 0x800;
                 }
-            } else if (!gSaveData.GetSaveValue_inline()->mIsPartyHidden && context->mMapKind != 6 &&
-                       context->mMapKind != 5 && context->mMapKind != 11 && gFieldPartyManage.mActorCount != 0) {
+            } else if (!gSaveData.GetBlock()->mIsPartyHidden && context->mMapKind != 6 && context->mMapKind != 5 &&
+                       context->mMapKind != 11 && gFieldPartyManage.mActorCount != 0) {
                 switch (player->mMoveState) {
                     case 0:
                     case 1:
@@ -485,8 +485,8 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
             }
             if (floorLayer != NULL) {
                 s32 tile = floorLayer->GetTile(floorLayer->GetTileIndexAtPosition(mPlayer->GetPosition()));
-                s32 carrySpeed = gSaveData.GetSaveValue_inline()->mFloorCarrySpeed;
-                s32 pushSpeed = gSaveData.GetSaveValue_inline()->mFloorPushSpeed;
+                s32 carrySpeed = gSaveData.GetBlock()->mFloorCarrySpeed;
+                s32 pushSpeed = gSaveData.GetBlock()->mFloorPushSpeed;
                 switch (tile) {
                     case 15:
                         move.mY -= pushSpeed;
@@ -617,7 +617,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                         break;
                 }
             }
-            SaveBlock *saveData = gSaveData.GetSaveValue_inline();
+            SaveBlock *saveData = gSaveData.GetBlock();
             s32 areaPushSpeed = saveData->mPushSpeed;
             if (areaPushSpeed != 0) {
                 s32 angleIndex = saveData->mPushAngle >> 4;
@@ -657,11 +657,11 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
     struct CPlayerGauge *gauge = context->mPlayerGauge;
     if (gauge->mState != PLAYER_GAUGE_STATE_HIDDEN) {
         if (mHasKeyInput != FALSE || mButtonable.mTouchState != 0 || mIsDashRequested != FALSE) {
-            gauge->func_ov002_02101bac_inline();
+            gauge->SwapToSmall();
             mNoInputFrames = 0;
         } else if (gauge->mState == PLAYER_GAUGE_STATE_SMALL && mPlayer->mRideActionState == 0) {
             if (mNoInputFrames++ >= 13) {
-                context->mPlayerGauge->func_ov002_02101bac_inline2();
+                context->mPlayerGauge->SwapFromSmall();
                 mNoInputFrames = 0;
             }
         }
@@ -783,7 +783,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
     if (mIsDashRequested != FALSE && mPlayer->mSpeed >= gPlayerControlParams->mUnk_08 && mPlayer->mMoveState != 0 &&
         (mPlayer->mRideActionState == 0 || mPlayer->mRideActionState == 4)) {
         mPlayer->mRideActionState = 1;
-        if (gSaveData.GetSaveValue_inline()->mUnk_00_7 == 0) {
+        if (gSaveData.GetBlock()->mUnk_00_7 == 0) {
             context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
         }
     }
@@ -848,7 +848,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
                     length = ComputeApproxLength(mVelocity.mX, mVelocity.mY);
                     mPlayer->mActionFrameCount = (UpdateRide0_inline3(length, 0x4800) >> 12) + 1;
                     mPlayer->mHasJumpPoint = TRUE;
-                    gSaveData.GetSaveValue_inline()->mUnk_00_7 = jumpPoint->mUnk_04_1;
+                    gSaveData.GetBlock()->mUnk_00_7 = jumpPoint->mUnk_04_1;
                     if (length > 0x100000) {
                         mDashJumpHeight = 0x30000;
                         seqId = 0xf;
@@ -907,7 +907,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
                 mPlayer->mRideActionState = 0;
                 mPlayer->mIsDashing = FALSE;
                 mPlayer->mDrawImp.StopAfterimages(1);
-                if (gSaveData.GetSaveValue_inline()->mUnk_00_7 == 0) {
+                if (gSaveData.GetBlock()->mUnk_00_7 == 0) {
                     context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
                 }
             }
@@ -1029,7 +1029,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
     if (mIsDashRequested != FALSE && mPlayer->mSpeed >= gPlayerControlParams->mUnk_08 && mPlayer->mMoveState != 0 &&
         (mPlayer->mRideActionState == 0 || mPlayer->mRideActionState == 4)) {
         mPlayer->mRideActionState = 1;
-        if (saveData->GetSaveValue_inline()->mUnk_00_7 == 0) {
+        if (saveData->GetBlock()->mUnk_00_7 == 0) {
             context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
         }
     }
@@ -1093,7 +1093,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
                     length = ComputeApproxLength(mVelocity.mX, mVelocity.mY);
                     mPlayer->mActionFrameCount = (UpdateRide0_inline3(length, 0x4000) >> 12) + 1;
                     mPlayer->mHasJumpPoint = TRUE;
-                    gSaveData.GetSaveValue_inline()->mUnk_00_7 = jumpPoint->mUnk_04_1;
+                    gSaveData.GetBlock()->mUnk_00_7 = jumpPoint->mUnk_04_1;
                     mDashJumpHeight = 0x1c000;
                     mHasLandingPoint = TRUE;
                     mLandingPosition.mX = x;
@@ -1143,7 +1143,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
                 mPlayer->mRideActionState = 0;
                 mPlayer->mIsDashing = FALSE;
                 mPlayer->mDrawImp.StopAfterimages(1);
-                if (saveData->GetSaveValue_inline()->mUnk_00_7 == 0) {
+                if (saveData->GetBlock()->mUnk_00_7 == 0) {
                     context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
                 }
             }
@@ -1401,15 +1401,15 @@ void CFieldPlayerControl::UpdateJump(CFieldContext *context) {
                 return;
             }
             mPlayer->StopMoving();
-            if (gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed) {
+            if (gSaveData.GetBlock()->mIsPartyAbsorbed) {
                 gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON);
             } else {
                 gFieldPartyManage.SetAbsorbing(FALSE,
                                                ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON);
             }
-            gSaveData.GetSaveValue_inline()->mIsPartyHidden = 0;
-            gSaveData.GetSaveValue_inline()->mIsPartnerHidden = 0;
-            gSaveData.GetSaveValue_inline()->mIsPartyNpcHidden = 0;
+            gSaveData.GetBlock()->mIsPartyHidden = 0;
+            gSaveData.GetBlock()->mIsPartnerHidden = 0;
+            gSaveData.GetBlock()->mIsPartyNpcHidden = 0;
             return;
     }
 }
@@ -1421,18 +1421,18 @@ void CFieldPlayerControl::UpdateRideAction(CFieldContext *context) {
         case 5:
             mPlayer->SetFacingAngle((u16) (((mPlayer->mFacingAngle + 0x4000) & 0x8000) ? 0x6000 : 0x2000));
             mPlayer->SetAnim(0x200000, 0);
-            mPlayer->set_870_inline(6);
-            mPlayer->set_878_inline(0x14);
-            mPlayer->set_874_inline(0);
+            mPlayer->SetRideActionState(6);
+            mPlayer->SetActionFrameCount(0x14);
+            mPlayer->SetActionFrames(0);
         case 6:
-            mPlayer->set_874_inline(frames + mPlayer->get_874_inline());
-            if (mPlayer->get_874_inline() < mPlayer->get_878_inline()) {
+            mPlayer->SetActionFrames(frames + mPlayer->GetActionFrames());
+            if (mPlayer->GetActionFrames() < mPlayer->GetActionFrameCount()) {
                 return;
             }
             mPlayer->SetAnim(0x400000, 0);
-            mPlayer->set_870_inline(7);
-            mPlayer->set_878_inline(0x28);
-            mPlayer->set_874_inline(0);
+            mPlayer->SetRideActionState(7);
+            mPlayer->SetActionFrameCount(0x28);
+            mPlayer->SetActionFrames(0);
         case 7:
             if (mPlayer->mAnimPlayer.mNewPointMask & 2) {
                 switch (mPlayer->mRideKind) {
@@ -1463,31 +1463,31 @@ void CFieldPlayerControl::UpdateRideAction(CFieldContext *context) {
                 context->mCamera.mIsShaking = TRUE;
                 context->mCamera.mShakeRange = 2;
                 mPlayer->ClearInvincibility();
-                mPlayer->set_848_inline(-1);
-                mPlayer->set_870_inline(8);
+                mPlayer->SetInvincibleTimer(-1);
+                mPlayer->SetRideActionState(8);
             }
         case 8:
-            mPlayer->set_874_inline(frames + mPlayer->get_874_inline());
-            if (mPlayer->get_874_inline() < mPlayer->get_878_inline()) {
+            mPlayer->SetActionFrames(frames + mPlayer->GetActionFrames());
+            if (mPlayer->GetActionFrames() < mPlayer->GetActionFrameCount()) {
                 return;
             }
-            mPlayer->set_878_inline(0x14);
-            mPlayer->set_874_inline(0);
-            mPlayer->set_870_inline(9);
+            mPlayer->SetActionFrameCount(0x14);
+            mPlayer->SetActionFrames(0);
+            mPlayer->SetRideActionState(9);
         case 9:
-            mPlayer->set_874_inline(frames + mPlayer->get_874_inline());
-            if (mPlayer->get_874_inline() < mPlayer->get_878_inline()) {
+            mPlayer->SetActionFrames(frames + mPlayer->GetActionFrames());
+            if (mPlayer->GetActionFrames() < mPlayer->GetActionFrameCount()) {
                 return;
             }
             context->mCamera.mIsShaking = FALSE;
-            mPlayer->set_848_inline(0);
-            mPlayer->set_870_inline(0xa);
+            mPlayer->SetInvincibleTimer(0);
+            mPlayer->SetRideActionState(0xa);
             mPlayer->StopMoving();
         case 10:
-            mPlayer->set_870_inline(0);
+            mPlayer->SetRideActionState(0);
             return;
         default:
-            mPlayer->set_870_inline(0);
+            mPlayer->SetRideActionState(0);
             break;
     }
 }

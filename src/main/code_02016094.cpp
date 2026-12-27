@@ -1181,46 +1181,46 @@ s32 MenuManager::GetListRow() {
     return scrollList->GetRow();
 }
 
-static inline void Release_inline(struct MenuScreenData *v1) {
+static inline void ReleaseMenuScreen(struct MenuScreenData *screen) {
     u32 v3;
     class CMenu *v4;
     u32 v6;
     u32 v8;
 
-    if (v1->mMenus) {
-        for (v3 = 0; v3 < v1->mMenuCount; v3++) {
-            v4 = v1->mMenus[v3];
+    if (screen->mMenus) {
+        for (v3 = 0; v3 < screen->mMenuCount; v3++) {
+            v4 = screen->mMenus[v3];
             if (v4 != NULL) {
                 delete v4;
-                v1->mMenus[v3] = NULL;
+                screen->mMenus[v3] = NULL;
             }
         }
-        if (v1->mMenus) {
-            delete[] v1->mMenus;
-            v1->mMenus = NULL;
+        if (screen->mMenus) {
+            delete[] screen->mMenus;
+            screen->mMenus = NULL;
         }
     }
-    v1->mCurrentMenu = NULL;
-    v1->mMenuCount = 0;
+    screen->mCurrentMenu = NULL;
+    screen->mMenuCount = 0;
     for (v6 = 0; v6 < 8; v6++) {
-        v1->mMenuObjFiles[v6].Unload();
+        screen->mMenuObjFiles[v6].Unload();
     }
     for (v8 = 0; v8 < 0x18; v8++) {
-        v1->mObjFiles[v8].Unload();
-        v1->mObjFilesCharOffsets[v8] = 0;
-        v1->mObjFilesPaletteOffsets[v8] = 0;
+        screen->mObjFiles[v8].Unload();
+        screen->mObjFilesCharOffsets[v8] = 0;
+        screen->mObjFilesPaletteOffsets[v8] = 0;
     }
-    v1->mNextCharOffset = 0;
-    v1->mObjTextOffset = 0;
-    v1->mBgTextOffset = 0x20;
-    v1->mNextPaletteOffset = 0;
-    if (v1->mObjText) {
-        delete v1->mObjText;
-        v1->mObjText = NULL;
+    screen->mNextCharOffset = 0;
+    screen->mObjTextOffset = 0;
+    screen->mBgTextOffset = 0x20;
+    screen->mNextPaletteOffset = 0;
+    if (screen->mObjText) {
+        delete screen->mObjText;
+        screen->mObjText = NULL;
     }
-    if (v1->mBgText) {
-        delete v1->mBgText;
-        v1->mBgText = NULL;
+    if (screen->mBgText) {
+        delete screen->mBgText;
+        screen->mBgText = NULL;
     }
 }
 
@@ -1229,7 +1229,7 @@ void MenuManager::Release() {
     s32 unused;
 
     for (i = 0; i < 2; i++) {
-        Release_inline((struct MenuScreenData *) (s32) &mScreens[i]);
+        ReleaseMenuScreen((struct MenuScreenData *) (s32) &mScreens[i]);
     }
     MIi_CpuClearFast(0, mComponentFactories, 0x20);
     if (mScrollList != NULL) {
@@ -1684,8 +1684,8 @@ CBGText *MenuManager::AddBgTextBox(s32 screen, s32 boxIndex, struct RectS32 *rec
     return bgText;
 }
 
-static inline BOOL LoadObjFiles_inline(struct ObjFiles *a) {
-    return a->mCellFile.mFileLoadState == 5;
+static inline BOOL IsCellFileLoaded(struct ObjFiles *files) {
+    return files->mCellFile.mFileLoadState == 5;
 }
 
 struct ObjFiles *MenuManager::LoadObjFiles(s32 screen, s32 cellId, s32 animId, s32 charId, s32 paletteId,
@@ -1697,13 +1697,13 @@ struct ObjFiles *MenuManager::LoadObjFiles(s32 screen, s32 cellId, s32 animId, s
 
         if (isShared != 0) {
             for (i = 0, files = menuScreen->mObjFiles; i < 0x18; i++, files++) {
-                if (LoadObjFiles_inline(files) && cellId == files->mCellFile.mFileId) {
+                if (IsCellFileLoaded(files) && cellId == files->mCellFile.mFileId) {
                     return files;
                 }
             }
         }
         for (i = 0, files = menuScreen->mObjFiles; i < 0x18; i++, files++) {
-            if (!LoadObjFiles_inline(files)) {
+            if (!IsCellFileLoaded(files)) {
                 LoadBinaryFile(&files->mCellFile, cellId);
                 LoadBinaryFile(&files->mAnimFile, animId);
                 LoadBinaryFile(files, charId);
@@ -1741,7 +1741,7 @@ struct ObjFiles *MenuManager::LoadObjFiles(s32 screen, s32 cellId, s32 animId, s
 
         if (isShared != 0) {
             for (i = 0, asyncFiles = asyncScreen->mObjFiles; i < 0x18; i++, asyncFiles++) {
-                if (LoadObjFiles_inline(asyncFiles) && cellId == asyncFiles->mCellFile.mFileId) {
+                if (IsCellFileLoaded(asyncFiles) && cellId == asyncFiles->mCellFile.mFileId) {
                     return asyncFiles;
                 }
             }

@@ -66,7 +66,7 @@ void CDictionaryScene::InitGraphics() {
     struct MtxFx22 affine;
 
     bgControl.SetBg(0);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0;
@@ -74,7 +74,7 @@ void CDictionaryScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(1);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 1;
@@ -82,7 +82,7 @@ void CDictionaryScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(2);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 2;
@@ -90,7 +90,7 @@ void CDictionaryScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(3);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 3;
@@ -279,7 +279,7 @@ void CDictionaryScene::DrawRowFrame(s32 row, s32 listIndex) {
 
     entry = mListedEntries[listIndex];
     if (mListedCount > row) {
-        if (gSaveData.GetSaveValue_inline()->mDictionaryReadStates[entry - 1] == 1) {
+        if (gSaveData.GetBlock()->mDictionaryReadStates[entry - 1] == 1) {
             mMenuManager.QueueScreenCopy(0, row + 0x10);
             return;
         }
@@ -316,7 +316,7 @@ void CDictionaryScene::BuildList(s32 listKind) {
     switch (listKind) {
         case 0:
             for (i = 0; i < 0x50; i++) {
-                if (i + 1 <= 0x19 && gSaveData.GetSaveValue_inline()->GetSaveValue_inline9()[i] != 0) {
+                if (i + 1 <= 0x19 && gSaveData.GetBlock()->GetDictionaryReadStates()[i] != 0) {
                     mListedEntries[mListedCount] = i + 1;
                     mListedCount++;
                 }
@@ -324,7 +324,7 @@ void CDictionaryScene::BuildList(s32 listKind) {
             break;
         case 1:
             for (i = 0; i < 0x50; i++) {
-                if (i + 0x1a <= 0x2d && gSaveData.GetSaveValue_inline()->GetSaveValue_inline9()[i + 0x19] != 0) {
+                if (i + 0x1a <= 0x2d && gSaveData.GetBlock()->GetDictionaryReadStates()[i + 0x19] != 0) {
                     mListedEntries[mListedCount] = i + 0x1a;
                     mListedCount++;
                 }
@@ -332,7 +332,7 @@ void CDictionaryScene::BuildList(s32 listKind) {
             break;
         case 2:
             for (i = 0; i < 0x50; i++) {
-                if (i + 0x2e <= 0x3d && gSaveData.GetSaveValue_inline()->GetSaveValue_inline9()[i + 0x2d] != 0) {
+                if (i + 0x2e <= 0x3d && gSaveData.GetBlock()->GetDictionaryReadStates()[i + 0x2d] != 0) {
                     mListedEntries[mListedCount] = i + 0x2e;
                     mListedCount++;
                 }
@@ -431,7 +431,7 @@ s32 CDictionaryScene::UpdateListInput() {
             return -2;
     }
     CPadKey *keys = gKeyInput.GetPadKey();
-    if (keys->func_ov016_020d0b0c_inline(2)) {
+    if (keys->GetPressedKeys(2)) {
         sound->StartSeqArc(0xe7);
         mMenuManager.SetButtonAnimation(0, 0, 1);
         gScreenFaders.StartFadeOut(0, 0x1e, 1);
@@ -440,7 +440,7 @@ s32 CDictionaryScene::UpdateListInput() {
         mMenuManager.SetScrollListEnabled(FALSE);
         return -2;
     }
-    if (keys->func_ov016_020d0b0c_inline(0x200)) {
+    if (keys->GetPressedKeys(0x200)) {
         if (mListKind == 0) {
             mListKind = 2;
         } else {
@@ -451,7 +451,7 @@ s32 CDictionaryScene::UpdateListInput() {
         ShowListKind(mListKind);
         return -2;
     }
-    if (keys->func_ov016_020d0b0c_inline(0x100)) {
+    if (keys->GetPressedKeys(0x100)) {
         if (mListKind == 2) {
             mListKind = 0;
         } else {
@@ -866,7 +866,7 @@ void CDictionaryScene::OpenEntry() {
     mMenuManager.SetScrollListEnabled(FALSE);
     entry = mListedEntries[mMenuManager.GetScrollSelectedIndex()];
     mSelectedEntry = entry;
-    gSaveData.GetSaveValue_inline()->mDictionaryReadStates[mSelectedEntry - 1] = 2;
+    gSaveData.GetBlock()->mDictionaryReadStates[mSelectedEntry - 1] = 2;
     mPageId = gOpenPageRanges[mSelectedEntry << 1];
     mMenuManager.SetButtonVisible(0, 1, FALSE);
     mMenuManager.SetButtonVisible(0, 2, FALSE);

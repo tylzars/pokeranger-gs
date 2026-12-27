@@ -75,7 +75,7 @@ s32 SetDoubleScreenToFieldIndexSyscall(s32 *args) {
 }
 
 s32 GetDoubleScreenPlayerSexSyscall(void) {
-    return gSaveData.GetSaveValue_inline2();
+    return gSaveData.GetPlayerSex();
 }
 
 s32 LoadDoubleScreenActorDataSyscall(s32 *args) {

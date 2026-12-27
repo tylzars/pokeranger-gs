@@ -141,7 +141,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                                            0, 0, 0, 0)) {
                 gSaveData.AddPartyPokemon(mPartnerPokemonId, 0x58010fff, -1);
                 BOOL hasFullScore = gSignSceneData.GetSignScore() == 1000;
-                gSaveData.GetSaveValue_inline()->mHasFullSignScore = hasFullScore;
+                gSaveData.GetBlock()->mHasFullSignScore = hasFullScore;
             }
             mState = 1;
             return;
@@ -166,7 +166,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             partner->SetTouchRect(partnerParam->mBodyX, partnerParam->mBodyY, partnerParam->mBodyWidth,
                                   partnerParam->mBodyHeight);
             context->GetCompanions(-1)->AddFollower(partner);
-            partner->func_ov002_020e71a8_inline(ToShadowScale(partnerParam->mShadowScale));
+            partner->SetUniformShadowScale(ToShadowScale(partnerParam->mShadowScale));
             partner->ShowShadow();
             mState = 2;
             return;
@@ -243,7 +243,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mPartnerActor->SetData(mActorData, NULL);
             mPartnerActor->SetAnim(1, 0);
             mPartnerActor->SetFacingMode(1, NULL);
-            mPartnerActor->func_ov002_020e71a8_inline(ToShadowScale(partnerParam->mShadowScale));
+            mPartnerActor->SetUniformShadowScale(ToShadowScale(partnerParam->mShadowScale));
             mPartnerActor->ShowShadow();
             if (mAddResult == PARTNER_ADD_IN_PARTY) {
                 mPartnerActor->Enable();
@@ -332,7 +332,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mSecondActor->SetData(mSecondActorData, NULL);
             mSecondActor->SetAnim(1, 0);
             mSecondActor->SetFacingMode(1, NULL);
-            mSecondActor->func_ov002_020e71a8_inline(ToShadowScale(secondParam->mShadowScale));
+            mSecondActor->SetUniformShadowScale(ToShadowScale(secondParam->mShadowScale));
             mSecondActor->ShowShadow();
             if (!gEnvEffectManage.IsEffectTextureLoaded(0x7e)) {
                 gEnvEffectManage.SetupEffectTexture(0x7e, 1);
@@ -380,7 +380,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             mState = 8;
         case 8:
-            if (context->GetPlayer(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
+            if (context->GetPlayer(-1)->mHeightMotion.IsActive()) {
                 return;
             }
             context->GetPlayer(-1)->SetAnim(0x200, 0);
@@ -445,7 +445,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mState = 15;
             return;
         case 15:
-            if (context->GetPlayer(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
+            if (context->GetPlayer(-1)->mHeightMotion.IsActive()) {
                 return;
             }
             context->GetPlayer(-1)->SetAnim(0x200, 0);
@@ -529,7 +529,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mState = 24;
             return;
         case 24:
-            if (context->GetPlayer(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
+            if (context->GetPlayer(-1)->mHeightMotion.IsActive()) {
                 return;
             }
             context->GetPlayer(-1)->SetAnim(0x200, 0);
@@ -596,7 +596,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
         case 30:
             context->mNextStateId = 1;
             context->mNextStateArg = 0;
-            if (gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed) {
+            if (gSaveData.GetBlock()->mIsPartyAbsorbed) {
                 gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON);
             } else {
                 gFieldPartyManage.SetAbsorbing(FALSE,

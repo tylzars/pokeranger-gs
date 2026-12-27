@@ -195,9 +195,9 @@ void CPlayerMapLocation::AddAreaBox(struct CommandListWriter *writer, s32 area) 
     AddCommandListRect(writer, (x + 9), y, 1, 7);
 }
 
-static inline void AddPlayerMarker_inline(struct CommandListWriter *a0, s32 x, s32 y, s32 h) {
-    AddCommandListRect(a0, x - 1, y - h, 0xb, h);
-    AddCommandListRect(a0, x - 1, y + 7, 0xb, h);
+static inline void AddMarkerBars(struct CommandListWriter *list, s32 x, s32 y, s32 height) {
+    AddCommandListRect(list, x - 1, y - height, 0xb, height);
+    AddCommandListRect(list, x - 1, y + 7, 0xb, height);
 }
 
 struct MarkerOffset {
@@ -224,9 +224,9 @@ void CPlayerMapLocation::AddPlayerMarker(struct CommandListWriter *writer, s32 p
     AddCommandListRect(writer, x - 1, y, 1, 7);
     AddCommandListRect(writer, x + 9, y, 1, 7);
     if (mAreaCount - 1 == areas[player]) {
-        AddPlayerMarker_inline(writer, x, y, 2);
+        AddMarkerBars(writer, x, y, 2);
     } else {
-        AddPlayerMarker_inline(writer, x, y, 1);
+        AddMarkerBars(writer, x, y, 1);
     }
 }
 

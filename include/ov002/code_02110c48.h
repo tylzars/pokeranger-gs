@@ -6,10 +6,10 @@
 class CCommuFieldMapJumpState : public CFieldMapJumpState {
 public:
     ~CCommuFieldMapJumpState() {}
-    virtual void Enter(CFieldContext *a1);
-    virtual void Proc(CFieldContext *a1, s32 a2);
+    virtual void Enter(CFieldContext *context);
+    virtual void Proc(CFieldContext *context, s32 frameStep);
     virtual void DrawState();
-    virtual void Leave(CFieldContext *a1);
+    virtual void Leave(CFieldContext *context);
     void StartJumpFadeIn();
 
     /* 10 */ s32 mJumpStep;
@@ -18,10 +18,10 @@ public:
 class CCommuFieldClearState : public CFieldMapJumpState {
 public:
     ~CCommuFieldClearState() {}
-    virtual void Enter(CFieldContext *a1);
-    virtual void Proc(CFieldContext *a1, s32 a2);
+    virtual void Enter(CFieldContext *context);
+    virtual void Proc(CFieldContext *context, s32 frameStep);
     virtual void DrawState();
-    virtual void Leave(CFieldContext *a1);
+    virtual void Leave(CFieldContext *context);
 
     /* 10 */ s32 mClearStep;
     /* 14 */ s32 mUnk_14;
@@ -30,10 +30,10 @@ public:
 class CCommuFieldGameOverState : public CFieldMapJumpState {
 public:
     ~CCommuFieldGameOverState() {}
-    virtual void Enter(CFieldContext *a1);
-    virtual void Proc(CFieldContext *a1, s32 a2);
+    virtual void Enter(CFieldContext *context);
+    virtual void Proc(CFieldContext *context, s32 frameStep);
     virtual void DrawState();
-    virtual void Leave(CFieldContext *a1);
+    virtual void Leave(CFieldContext *context);
 
     /* 10 */ s32 mGameOverStep;
     /* 14 */ s32 mWaitFrames;
@@ -42,10 +42,10 @@ public:
 class CCommuFieldToCaptureState : public CFieldMapJumpState {
 public:
     ~CCommuFieldToCaptureState() {}
-    virtual void Enter(CFieldContext *a1);
-    virtual void Proc(CFieldContext *a1, s32 a2);
+    virtual void Enter(CFieldContext *context);
+    virtual void Proc(CFieldContext *context, s32 frameStep);
     virtual void DrawState();
-    virtual void Leave(CFieldContext *a1);
+    virtual void Leave(CFieldContext *context);
     void StartCaptureFadeOut();
 
     /* 10 */ s32 mCaptureStep;

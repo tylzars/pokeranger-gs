@@ -152,7 +152,7 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 a2) {
             if (mSelectedPokemon == NULL) {
                 return;
             }
-            func_ov002_020dbcd4_inline(mSelectedPokemon->GetPosition());
+            ResetLineAt(mSelectedPokemon->GetPosition());
             break;
         case TARGET_CLEAR_STATE_WAIT_RELEASE:
             if (mSelectedPokemon == NULL) {
@@ -251,7 +251,7 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 a2) {
                     if (mIsPokemonTouched != FALSE) {
                         if (IsPokemonGathered(mSelectedPokemon) == FALSE) {
                             context->mEventListener = this;
-                            func_ov002_020dbcd4_inline(mSelectedPokemon->GetPosition());
+                            ResetLineAt(mSelectedPokemon->GetPosition());
                             mSelectedPokemon->StartOutlineFlash(0x7fca, -1);
                             gSoundManager.StartSeqArc(4);
                             mState = TARGET_CLEAR_STATE_WAIT_RELEASE;
@@ -1284,7 +1284,7 @@ void CFieldTargetClearState::UpdateSkillStates() {
                 isStepOver = TRUE;
             }
         } else {
-            if (eventActor->mAnimPlayer.UpdateAction_inline() == 1 && skillState->mHoldTimer == 0) {
+            if (eventActor->mAnimPlayer.IsAnimEnded() == 1 && skillState->mHoldTimer == 0) {
                 isStepOver = TRUE;
             }
             if (skillState->mHoldTimer != 0) {
@@ -1315,8 +1315,8 @@ void CFieldTargetClearState::UpdateSkillStates() {
             skillState->mIsSkillRunning = FALSE;
         } else if (skillState->mArrivalLimit > 1 && skillState->mRetargetFrames % 4 == 3) {
             Vec2 offset __attribute__((aligned(4)));
-            offset.mX = (data_020c20bc_inline(0x14) - 10) << 0xc;
-            offset.mY = (data_020c20bc_inline(0x14) - 10) << 0xc;
+            offset.mX = (RandGlobal16(0x14) - 10) << 0xc;
+            offset.mY = (RandGlobal16(0x14) - 10) << 0xc;
             offset.mX += mWork.mSpots[i].mSkillTargetPos.mX;
             offset.mY += mWork.mSpots[i].mSkillTargetPos.mY;
             mSkills[i].mTargetPos.mX = offset.mX;
@@ -1534,7 +1534,7 @@ void CFieldTargetClearState::FinishTargetClear() {
 void CFieldTargetClearState::UpdateSkills() {
     s32 i;
 
-    if (mSkillActorDataManage.TrySetupPlayer_inline()) {
+    if (mSkillActorDataManage.IsBusy()) {
         mSkillActorDataManage.UpdateRequests();
         return;
     }

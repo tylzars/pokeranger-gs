@@ -45,14 +45,15 @@ CWaterGauge::~CWaterGauge() {
 
 void NopWaterGauge(void) {}
 
-static inline void UpdatePosition_inline(CWaterGauge *a0) {
-    a0->mX = a0->mOffsetX + a0->mOwner->GetPosition()->mX;
-    a0->mY = a0->mOffsetY + a0->mOwner->GetPosition()->mY;
-    a0->mHeight = a0->mOffsetHeight + (a0->mOwner->mHeightMotion.mBaseHeight + a0->mOwner->mHeightMotion.mOffset);
+static inline void FollowOwnerPosition(CWaterGauge *gauge) {
+    gauge->mX = gauge->mOffsetX + gauge->mOwner->GetPosition()->mX;
+    gauge->mY = gauge->mOffsetY + gauge->mOwner->GetPosition()->mY;
+    gauge->mHeight =
+        gauge->mOffsetHeight + (gauge->mOwner->mHeightMotion.mBaseHeight + gauge->mOwner->mHeightMotion.mOffset);
 }
 
 void CWaterGauge::UpdatePosition(s32 unused) {
-    UpdatePosition_inline(this);
+    FollowOwnerPosition(this);
 }
 
 void CWaterGauge::Setup(CActor *actor, s32 sortKey) {
@@ -67,7 +68,7 @@ void CWaterGauge::SetOffset(s32 x, s32 y, s32 height) {
     if (!mOwner) {
         return;
     }
-    UpdatePosition_inline(this);
+    FollowOwnerPosition(this);
 }
 
 void CDrawable::AddToRendererOtherTwin() {

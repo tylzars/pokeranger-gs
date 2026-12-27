@@ -56,14 +56,15 @@ struct Unk0200fbccF {
     /* 10 */ u8 pad_10[0x4];
 };
 
-static inline void CreateG2dCells_inline(struct Unk0200fbccF *f, s32 value, s32 count, s32 addr, BOOL half) {
-    f->mCharsIndex = value;
-    f->mCellCount = count;
-    f->mCells = addr;
-    if (half) {
-        f->mPlainCells = f->mCells + (count << 2);
+static inline void InitG2dCellBank(struct Unk0200fbccF *bank, s32 charsIndex, s32 cellCount, s32 cells,
+                                   BOOL hasPlainCells) {
+    bank->mCharsIndex = charsIndex;
+    bank->mCellCount = cellCount;
+    bank->mCells = cells;
+    if (hasPlainCells) {
+        bank->mPlainCells = bank->mCells + (cellCount << 2);
     } else {
-        f->mPlainCells = 0;
+        bank->mPlainCells = 0;
     }
 }
 
@@ -97,8 +98,8 @@ s32 CreateG2dCells(struct Unk0200fbcc *actorData, struct AcfHeader **archive, st
                 u16 *bank;
                 ((struct ActorData *) actorData)->Uncompress(data, (struct Unk0200bb78 **) cells);
                 UnpackCellBankFile(cells, (NNSG2dCellDataBank **) &bank);
-                CreateG2dCells_inline(&actorData->mCellBanks[n], charsSlots[entries[n].mCharsIndex], *bank, cellArray,
-                                      (loadFlags & 0x40) != 0);
+                InitG2dCellBank(&actorData->mCellBanks[n], charsSlots[entries[n].mCharsIndex], *bank, cellArray,
+                                (loadFlags & 0x40) != 0);
                 if (loadFlags & 0x40) {
                     cellArray += *bank << 2;
                 } else {

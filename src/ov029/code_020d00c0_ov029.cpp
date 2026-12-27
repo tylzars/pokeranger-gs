@@ -100,33 +100,34 @@ struct QuestReturnRow gQuestFailReturns[25] = {
     {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
     {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}};
 
-static inline SaveBlock *func_ov029_020d00c0_inline3() {
-    return gSaveData.GetSaveValue_inline();
+static inline SaveBlock *GetSaveBlockWrapper() {
+    return gSaveData.GetBlock();
 }
 
-static inline void func_ov029_020d00c0_inline5(s32 a0, s32 a1) {
-    SaveBlock *v1 = func_ov029_020d00c0_inline3();
-    v1->mFieldPosition.mX = a0 << 12;
-    v1->mFieldPosition.mY = a1 << 12;
+static inline void SetSavedFieldPositionXY(s32 x, s32 y) {
+    SaveBlock *v1 = GetSaveBlockWrapper();
+    v1->mFieldPosition.mX = x << 12;
+    v1->mFieldPosition.mY = y << 12;
 }
 
-static inline void func_ov029_020d00c0_inline2(SaveData *a0, const struct QuestReturnRow *a1, u32 a2, BOOL *a3) {
-    if (a2 < 25) {
-        const struct QuestReturnRow *v1 = &a1[a2];
+static inline void ApplyQuestReturn(SaveData *saveData, const struct QuestReturnRow *rows, u32 questIndex,
+                                    BOOL *hasNewMap) {
+    if (questIndex < 25) {
+        const struct QuestReturnRow *v1 = &rows[questIndex];
         if (v1->mMapId >= 0 && v1->mScriptName != NULL) {
             if (v1->mMapId >= 0) {
-                *a3 = TRUE;
-                func_ov029_020d00c0_inline3()->mMapId = v1->mMapId;
-                func_ov029_020d00c0_inline5(v1->mX, v1->mY);
-                func_ov029_020d00c0_inline3()->mFacingAngle = 0;
+                *hasNewMap = TRUE;
+                GetSaveBlockWrapper()->mMapId = v1->mMapId;
+                SetSavedFieldPositionXY(v1->mX, v1->mY);
+                GetSaveBlockWrapper()->mFacingAngle = 0;
             }
-            a0->SetNextScriptFunction(v1->mScriptName, 1);
+            saveData->SetNextScriptFunction(v1->mScriptName, 1);
         }
     }
 }
 
-static inline s32 func_ov029_020d00c0_inline4() {
-    SaveBlock *v1 = func_ov029_020d00c0_inline3();
+static inline s32 GetSavedMultiPlayPoints() {
+    SaveBlock *v1 = GetSaveBlockWrapper();
     return v1->mMultiPlayPoints ^ v1->mMultiPlayPointsKey;
 }
 
@@ -135,8 +136,8 @@ void CMultiPlayToFieldScene::LoadResource() {
     struct MultiQuestResult *result = &gMultiQuestResult;
     BOOL returnSet = FALSE;
 
-    func_ov029_020d00c0_inline3()->mNeedsMapReset = 1;
-    func_ov029_020d00c0_inline3()->mUnk_1def = result->mQuestState;
+    GetSaveBlockWrapper()->mNeedsMapReset = 1;
+    GetSaveBlockWrapper()->mUnk_1def = result->mQuestState;
     if (result->mQuestId >= 0) {
         s32 questState = saveData->GetMultiQuestState(result->mQuestId);
         if (result->mQuestId == 24 && result->mIsParent != 0 && questState < 1) {
@@ -151,10 +152,10 @@ void CMultiPlayToFieldScene::LoadResource() {
             }
             saveData->SetMultiPartnerUnlocked(gMultiPartnerTable.FindIndex(result->mPartnerPokemonIds[i]), TRUE);
         }
-        s32 points = func_ov029_020d00c0_inline4();
+        s32 points = GetSavedMultiPlayPoints();
         points += result->mPoints;
         saveData->SetMultiPlayPoints(points);
-        SaveBlock *save = func_ov029_020d00c0_inline3();
+        SaveBlock *save = GetSaveBlockWrapper();
         s32 levelPoints = save->mMultiPlayLevelPoints ^ save->mMultiPlayLevelPointsKey;
         levelPoints += result->mPoints;
         s32 level = save->mMultiPlayLevel ^ save->mMultiPlayLevelKey;
@@ -170,12 +171,12 @@ void CMultiPlayToFieldScene::LoadResource() {
         SetMultiPlayLevelPoints(saveData, levelPoints);
         SetMultiPlayLevel(saveData, level);
         if (result->mQuestState == 2) {
-            func_ov029_020d00c0_inline2(saveData, gQuestFailReturns, result->mQuestId, &returnSet);
+            ApplyQuestReturn(saveData, gQuestFailReturns, result->mQuestId, &returnSet);
         } else if (result->mQuestState >= 3) {
             if (questState >= 1) {
                 if (result->mQuestId == 24) {
                     if (result->mIsParent != 0) {
-                        func_ov029_020d00c0_inline2(saveData, gQuestClearReturns, result->mQuestId, &returnSet);
+                        ApplyQuestReturn(saveData, gQuestClearReturns, result->mQuestId, &returnSet);
                     }
                 } else if (questState <= 2) {
                     for (u32 i = 0; i < 25; i++) {
@@ -192,7 +193,7 @@ void CMultiPlayToFieldScene::LoadResource() {
                             }
                         }
                     }
-                    func_ov029_020d00c0_inline2(saveData, gQuestClearReturns, result->mQuestId, &returnSet);
+                    ApplyQuestReturn(saveData, gQuestClearReturns, result->mQuestId, &returnSet);
                 }
             }
             if (result->mQuestId == 24 && result->mIsParent != 0) {
@@ -215,12 +216,12 @@ void CMultiPlayToFieldScene::LoadResource() {
         }
     }
     if (!returnSet) {
-        func_ov029_020d00c0_inline3()->mMapId = 0x161;
-        func_ov029_020d00c0_inline5(300, 330);
-        func_ov029_020d00c0_inline3()->mFacingAngle = 0xc0;
+        GetSaveBlockWrapper()->mMapId = 0x161;
+        SetSavedFieldPositionXY(300, 330);
+        GetSaveBlockWrapper()->mFacingAngle = 0xc0;
     }
     if (saveData->GetMultiQuestState(23) >= 3) {
-        SaveBlock *mapSave = func_ov029_020d00c0_inline3();
+        SaveBlock *mapSave = GetSaveBlockWrapper();
         if (mapSave->mMapId == 0x161) {
             mapSave->mMapId = 0x165;
         }
@@ -274,7 +275,7 @@ void CMultiPlayToFieldScene::InitGraphics() {
     BgControl bgControl;
     BgControlParams bgParams;
     bgControl.SetBg(4);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 7;

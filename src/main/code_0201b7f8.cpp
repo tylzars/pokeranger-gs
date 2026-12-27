@@ -82,30 +82,30 @@ void ScrollList::Update() {
     if (mManager->IsScreenMoving(0) == 0) {
         pressedId = mManager->GetPressedButtonId(1);
         repeatedId = mManager->GetRepeatedButtonId();
-        if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(0x40)) {
+        if (gKeyInput.GetPadKey()->GetPressedKeys(0x40)) {
             Move(SCROLL_LIST_UP, 8, 1);
-        } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline2(0x40)) {
+        } else if (gKeyInput.GetPadKey()->GetRepeatedKeys(0x40)) {
             Move(SCROLL_LIST_UP, 4, 1);
-        } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(0x80)) {
+        } else if (gKeyInput.GetPadKey()->GetPressedKeys(0x80)) {
             Move(SCROLL_LIST_DOWN, 8, 1);
-        } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline2(0x80)) {
+        } else if (gKeyInput.GetPadKey()->GetRepeatedKeys(0x80)) {
             Move(SCROLL_LIST_DOWN, 4, 1);
-        } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(0x20)) {
+        } else if (gKeyInput.GetPadKey()->GetPressedKeys(0x20)) {
             for (s32 i = 0; i < mVisibleRowCount; i++) {
                 Move(SCROLL_LIST_UP, 1, 0);
                 mManager->AdvanceMoves();
             }
-        } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline2(0x20)) {
+        } else if (gKeyInput.GetPadKey()->GetRepeatedKeys(0x20)) {
             for (s32 i = 0; i < mVisibleRowCount; i++) {
                 Move(SCROLL_LIST_UP, 1, 0);
                 mManager->AdvanceMoves();
             }
-        } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(0x10)) {
+        } else if (gKeyInput.GetPadKey()->GetPressedKeys(0x10)) {
             for (s32 i = 0; i < mVisibleRowCount; i++) {
                 Move(SCROLL_LIST_DOWN, 1, 0);
                 mManager->AdvanceMoves();
             }
-        } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline2(0x10)) {
+        } else if (gKeyInput.GetPadKey()->GetRepeatedKeys(0x10)) {
             for (s32 i = 0; i < mVisibleRowCount; i++) {
                 Move(SCROLL_LIST_DOWN, 1, 0);
                 mManager->AdvanceMoves();

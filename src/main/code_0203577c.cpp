@@ -260,17 +260,17 @@ void CEnvEffectVolcano::InitParticles(s32 isDelayed) {
     {
         for (; index < mParticleCount; index++) {
             particle->mColor = 0x7fff;
-            random = data_020c20bc_inline(0) & 0x7fff;
+            random = RandGlobal16(0) & 0x7fff;
             gridX = index % 0x10 * 0x12;
             particle->mX = gridX + (random % 0x10 - 8);
             particle->mY = (index & 0xfff0) >> 4 << 6;
             particle->mPositionX = particle->mX + mViewX << 0xc;
             particle->mPositionY = particle->mY + mViewY << 0xc;
-            speedRandom = data_020c20bc_inline(0) & 0x7fff;
+            speedRandom = RandGlobal16(0) & 0x7fff;
             particle->mVelocityY = (speedRandom % 7 << 8) + 0xc00;
-            variant = data_020c20bc_inline(3);
+            variant = RandGlobal16(3);
             mParamRecords[variant]->InitTexAnim(&particle->mTexAnim);
-            s32 stepCount = data_020c20bc_inline(0x20);
+            s32 stepCount = RandGlobal16(0x20);
             for (s32 i = 0; i < stepCount; i++) {
                 particle->mTexAnim.Advance();
             }
@@ -286,7 +286,7 @@ void CEnvEffectVolcano::InitParticles(s32 isDelayed) {
     }
     if (isDelayed == FALSE) {
         step = 0;
-        stepTotal = data_020c20bc_inline(0x10) + 0x80;
+        stepTotal = RandGlobal16(0x10) + 0x80;
         if (stepTotal > 0) {
             do {
                 Advance();

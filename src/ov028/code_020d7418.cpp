@@ -39,7 +39,7 @@
 #include "ov028/code_020d6780.h"
 #include "ov028/code_020d9310.h"
 
-static inline void func_ov028_020d7418_inline(struct DemoLargeBmpMapObject *object, s16 left, s16 top) {
+static inline void SetDrawPositions(struct DemoLargeBmpMapObject *object, s16 left, s16 top) {
     if (object) {
         do {
             object->mDrawX = (s16) object->mX - left - 0x20;
@@ -73,7 +73,7 @@ s32 CDemoLargeBmpMapLayerObjects::SetupDraw(s32 depth, struct Vec2 *position) {
     offset.mY = view->mPos.mY - 0x100000;
     s16 x = offset.mX >> 12;
     s16 y = offset.mY >> 12;
-    func_ov028_020d7418_inline(mFirstObject, x, y);
+    SetDrawPositions(mFirstObject, x, y);
     return 1;
 }
 

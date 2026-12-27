@@ -71,7 +71,7 @@ void CEnvEffectEncounter::InitParticle(struct EncounterParticle *particle) {
     particle->mOffsetX = row;
     particle->mOffsetY = row;
     particle->mAlpha = 0x1f;
-    particle->mDelayTimer = (u16) (data_020c20bc_inline(4) << 1);
+    particle->mDelayTimer = (u16) (RandGlobal16(4) << 1);
     effectId = mEncounterEffectId;
     if (effectId == 0xf2 || (u32) (effectId - 0xf5) <= 1) {
         row = 2;
@@ -383,16 +383,16 @@ void CEnvEffectEncounter::SetPosition(struct Vec2 *position, s32 unused) {
                     row->mParticles[j].mX = mX + j * 0x10;
                     offsetX = (mParticleCount * 0x10 + 0xe) / 2;
                     row->mParticles[j].mY = mY - i * 8;
-                    row->mParticles[j].mY = mY - 0x18 - data_020c20bc_inline(8);
+                    row->mParticles[j].mY = mY - 0x18 - RandGlobal16(8);
                 } else if (mEncounterEffectId == 0xf6 || mEncounterEffectId == 0xf7) {
                     row->mParticles[j].mX = mX;
-                    offsetX = mPivotX + (4 - data_020c20bc_inline(8));
-                    row->mParticles[j].mY = mY - 0x18 - data_020c20bc_inline(8);
+                    offsetX = mPivotX + (4 - RandGlobal16(8));
+                    row->mParticles[j].mY = mY - 0x18 - RandGlobal16(8);
                 } else {
                     row->mParticles[j].mX = mX + j * 0xc;
                     s32 rowWidth = mParticleCount * 0xc;
                     offsetX = (rowWidth + mWidth) / 2;
-                    row->mParticles[j].mY = mY + 0x18 - i * 8 - data_020c20bc_inline(0x10);
+                    row->mParticles[j].mY = mY + 0x18 - i * 8 - RandGlobal16(0x10);
                 }
                 if (mEncounterEffectId == 0xf7) {
                     offsetX = 0;

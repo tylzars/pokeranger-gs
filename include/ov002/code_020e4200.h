@@ -10,10 +10,10 @@ class CFieldChargeState : public CFieldState {
 public:
     CFieldChargeState();
     ~CFieldChargeState() {}
-    virtual void Enter(CFieldContext *a1);
-    virtual void Proc(CFieldContext *a1, s32 a2);
+    virtual void Enter(CFieldContext *contextArg);
+    virtual void Proc(CFieldContext *context, s32 frameStep);
     virtual void DrawState();
-    virtual void Leave(CFieldContext *a1);
+    virtual void Leave(CFieldContext *context);
 
     /* 04 */ s32 mState;
     /* 08 */ s32 mFieldMoveLevel;

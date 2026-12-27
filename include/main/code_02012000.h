@@ -13,7 +13,7 @@ public:
     CDrawable() : mDrawSortKey(0), mNext(0) {}
     virtual ~CDrawable() {}
     virtual s32 SetupDraw(s32 a1, struct Vec2 *a2) = 0;
-    virtual void SubmitDraw(IDrawableListener *a1) = 0;
+    virtual void SubmitDraw(IDrawableListener *listener) = 0;
 
     /* 4 */ s32 mDrawSortKey;
     /* 8 */ CDrawable *mNext;

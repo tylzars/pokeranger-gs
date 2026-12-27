@@ -131,7 +131,7 @@ void CEnvEffectRain::Update(u32 elapsed) {
 
 extern const struct AlphaRampPreset gRainSplashFadeOutRamp;
 
-static inline s32 func_0202cf6c_inline() {
+static inline s32 RandGlobal15() {
     return MATH_Rand16_i(&gRandContext, 0) & 0x7fff;
 }
 
@@ -156,21 +156,21 @@ void CEnvEffectRain::Advance() {
         sprite->mY = (sprite->mPositionY >> 12) - viewY;
         if (i % 8 == updatePhase) {
             if (sprite->mY < -32) {
-                sprite->mPositionY = (viewY + (func_0202cf6c_inline() % 16 + 200)) << 12;
+                sprite->mPositionY = (viewY + (RandGlobal15() % 16 + 200)) << 12;
             } else if (sprite->mY > 224) {
-                sprite->mPositionY = (viewY + (-8 - func_0202cf6c_inline() % 16)) << 12;
+                sprite->mPositionY = (viewY + (-8 - RandGlobal15() % 16)) << 12;
             }
             if (sprite->mX < -32) {
-                sprite->mPositionX = (viewX + (func_0202cf6c_inline() % 16 + 264)) << 12;
+                sprite->mPositionX = (viewX + (RandGlobal15() % 16 + 264)) << 12;
             } else if (sprite->mX > 288) {
-                sprite->mPositionX = (viewX + (-8 - func_0202cf6c_inline() % 16)) << 12;
+                sprite->mPositionX = (viewX + (-8 - RandGlobal15() % 16)) << 12;
             }
             if (sprite->mTimer != 0) {
                 sprite->mTimer--;
             } else {
                 AddSplash(sprite->mX, sprite->mY);
-                sprite->mPositionY = (viewY + (-8 - func_0202cf6c_inline() % 16)) << 12;
-                sprite->mTimer = func_0202cf6c_inline() % 4 + 2;
+                sprite->mPositionY = (viewY + (-8 - RandGlobal15() % 16)) << 12;
+                sprite->mTimer = RandGlobal15() % 4 + 2;
             }
         }
     }
@@ -286,20 +286,20 @@ void CEnvEffectRain::InitParticles(s32 a1) {
         s16 tiltCos = FX_SinCosTable_[(0x71c >> 4) * 2 + 1];
         for (; i < mParticleCount; i++, sprite++) {
             s32 speed;
-            sprite->mAlpha = data_020c20bc_inline(4) + 8;
+            sprite->mAlpha = RandGlobal16(4) + 8;
             sprite->mUnused02 = 0x7fff;
-            sprite->mX = (i % 16) * 18 + (func_0202cf6c_inline() % 16 - 8);
+            sprite->mX = (i % 16) * 18 + (RandGlobal15() % 16 - 8);
             sprite->mY = ((i & 0xfff0) >> 4) * 24;
             sprite->mPositionX = (sprite->mX + mViewX) << 12;
             sprite->mPositionY = (sprite->mY + mViewY) << 12;
-            speed = ((func_0202cf6c_inline() % 7) << 11) + 0x3400;
+            speed = ((RandGlobal15() % 7) << 11) + 0x3400;
             sprite->mVelocityX = MUL_FIXED12_ROUNDED(speed, fallCos);
             sprite->mVelocityY = MUL_FIXED12_ROUNDED(speed, fallSin);
             sprite->mScaleX = 0x40;
             sprite->mScaleY = 0x2800;
             sprite->mSin = tiltSin;
             sprite->mCos = tiltCos;
-            sprite->mTimer = func_0202cf6c_inline() % 4 + 2;
+            sprite->mTimer = RandGlobal15() % 4 + 2;
         }
     }
     sprite = mSplashes;
@@ -316,7 +316,7 @@ void CEnvEffectRain::InitParticles(s32 a1) {
         mParamRecords[1]->InitTexAnim(&sprite->mTexAnim);
         InitAlphaRamp(&gRainSplashFadeOutRamp, &sprite->mFade);
     }
-    warmupSteps = data_020c20bc_inline(16) + 0x80;
+    warmupSteps = RandGlobal16(16) + 0x80;
     for (i = 0; i < warmupSteps; i++) {
         Advance();
     }

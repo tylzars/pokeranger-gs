@@ -34,11 +34,11 @@ public:
     void UpdatePageSelect();
     void UpdatePressedButton();
     void DrawPageKeys();
-    s32 GetConvertedChar(s32 a1);
+    s32 GetConvertedChar(s32 convertKey);
     BOOL UpdateKeyInput();
     BOOL UpdateTouchInput();
     void UpdateCursor();
-    void PressButton(s32 a1);
+    void PressButton(s32 buttonId);
     void StoreName();
     void TryOpenConfirm();
     virtual ~CNameEntryScene();
@@ -52,7 +52,7 @@ public:
     virtual void ReleaseResource();
     void RefreshPageButtons();
     void UpdateNameSlots();
-    void SetNameChar(s32 a1, s32 a2, s32 a3);
+    void SetNameChar(s32 position, s32 page, s32 charNumber);
 
     /* 0010 */ s32 mState;
     /* 0014 */ MenuManager mMenuManager;

@@ -34,7 +34,7 @@ class CBinaryFileBase {
 public:
     CBinaryFileBase();
     virtual ~CBinaryFileBase();
-    void *SetData(void *a1, s32 a2, s32 a3);
+    void *SetData(void *data, s32 size, s32 isExternal);
     void Release();
 
     /* 04 */ s32 mDataSize;
@@ -64,7 +64,7 @@ public:
     CCsv2BinData() : mHeader(0) {}
     s32 GetRowCount();
     s32 GetRows();
-    void *GetRow(s32 a1);
+    void *GetRow(s32 index);
     virtual s32 OnLoad();
 
     /* 18 */ struct Csv2BinHeader *mHeader;
@@ -84,17 +84,19 @@ class CActorDataManage {
 public:
     CActorDataManage() : mActorData(0), mDataCount(0), mRequests(0), mState(0), mPendingFreeData(0) {}
     virtual ~CActorDataManage();
-    void Init(s32 a1);
-    BOOL DoesDataMatch(struct ActorData *a1, s32 a2, s32 a3, s32 a4);
-    void DeleteData(struct ActorData *a1);
+    void Init(s32 count);
+    BOOL DoesDataMatch(struct ActorData *data, s32 fileId, s32 kindMask, s32 loadFlags);
+    void DeleteData(struct ActorData *data);
     void DeleteAllData();
     void CancelRequests();
     BOOL UpdateRequests();
     void Release();
-    struct ActorData *CreateData(CBinaryFile *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
-    struct ActorData *FindData(s32 a1, s32 a2, s32 a3);
-    struct ActorData *FindOrLoadData(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
-    BOOL TrySetupPlayer_inline() {
+    struct ActorData *CreateData(CBinaryFile *file, s32 kindMask, s32 loadFlags, s32 buffer, s32 bufferSize,
+                                 s32 charAddress, s32 charArg, s32 paletteAddress, s32 paletteArg);
+    struct ActorData *FindData(s32 fileId, s32 kindMask, s32 loadFlags);
+    struct ActorData *FindOrLoadData(s32 fileId, s32 kindMask, s32 loadFlags, s32 buffer, s32 bufferSize,
+                                     s32 charAddress, s32 charArg, s32 paletteAddress, s32 paletteArg);
+    BOOL IsBusy() {
         return mRequestCount != 0 || mPendingFreeData != 0;
     }
 
@@ -111,7 +113,7 @@ public:
 class CFieldStationedActorDataManage : public CActorDataManage {
 public:
     virtual ~CFieldStationedActorDataManage();
-    void LoadStationedData(s32 a1);
+    void LoadStationedData(s32 tableIndex);
 
     /* 38 */ ActorData *mShadowData;
 };
@@ -139,43 +141,44 @@ public:
     s32 StopMoving();
     void StartKnockBack();
     BOOL StartGameOver();
-    void MoveTowardPoint(struct FieldMapCollision *a1, struct Vec2 *a2, s32 a3, s32 a4, s32 a5);
-    BOOL StartJumpToTile(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
+    void MoveTowardPoint(struct FieldMapCollision *mapData, struct Vec2 *point, s32 animId, s32 frames, s32 setsFacing);
+    BOOL StartJumpToTile(s32 angle, s32 speedX, s32 speedY, s32 gravity, s32 maxFallSpeed, s32 goalDistance,
+                         s32 landingHeight, s32 landingTime, s32 jumpKind);
     void ApplyPlayerData();
     void ApplyRideData();
-    void UpdateActorAndTimers(s32 a1);
+    void UpdateActorAndTimers(s32 frames);
     virtual s32 IsFootStepAnim();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual s32 GetFootStepInterval();
-    virtual s32 IsTouchHit(s32 a1, s32 a2);
-    virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3);
-    virtual void OnTouchExited(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 OnTouchHeld(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 KnockBack(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+    virtual s32 IsTouchHit(s32 touchX, s32 touchY);
+    virtual s32 OnTouchPressed(CFieldContext *context, s32 touchX, s32 touchY);
+    virtual s32 OnTouchReleased(CFieldContext *context, s32 touchX, s32 touchY);
+    virtual void OnTouchExited(CFieldContext *context, s32 touchX, s32 touchY);
+    virtual s32 OnTouchHeld(CFieldContext *context, s32 touchX, s32 touchY);
+    virtual s32 KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, s32 invincibleFrames, s32 animId);
     virtual void ResetMoveState();
     virtual void ClearInvincibility();
     void ResetRideAction();
     BOOL IsRideActionFinishing();
-    void SetRideActionTimer(s32 a1);
-    void StartInstantMove(s32 a1, s32 a2);
+    void SetRideActionTimer(s32 frames);
+    void StartInstantMove(s32 goalX, s32 goalY);
 
-    void set_848_inline(s32 a0) {
-        mInvincibleTimer = a0;
+    void SetInvincibleTimer(s32 frames) {
+        mInvincibleTimer = frames;
     }
-    void set_870_inline(s32 a0) {
-        mRideActionState = a0;
+    void SetRideActionState(s32 state) {
+        mRideActionState = state;
     }
-    void set_874_inline(s32 a0) {
-        mActionFrames = a0;
+    void SetActionFrames(s32 frames) {
+        mActionFrames = frames;
     }
-    void set_878_inline(s32 a0) {
-        mActionFrameCount = a0;
+    void SetActionFrameCount(s32 frameCount) {
+        mActionFrameCount = frameCount;
     }
-    s32 get_874_inline() {
+    s32 GetActionFrames() {
         return mActionFrames;
     }
-    s32 get_878_inline() {
+    s32 GetActionFrameCount() {
         return mActionFrameCount;
     }
 
@@ -220,17 +223,17 @@ public:
 class CFieldNpc : public CFieldActor, public IFieldTouchInputListener {
 public:
     using CFieldActor::SetAnim;
-    void SetTouchRect(s32 a1, s32 a2, s16 a3, s16 a4);
+    void SetTouchRect(s32 offsetX, s32 offsetY, s16 width, s16 height);
     CFieldNpc();
-    s32 RunTouchScript(CFieldContext *a1);
+    s32 RunTouchScript(CFieldContext *context);
     virtual s32 IsTouchHit(s32 a1, s32 a2);
-    virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
-    virtual void Update(s32 a1);
+    virtual s32 OnTouchPressed(CFieldContext *context, s32 a2, s32 a3);
+    virtual void Update(s32 elapsedFrames);
     virtual void Reset();
     virtual void Enable();
     virtual void Disable();
-    virtual s32 OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3);
-    virtual void OnTouchExited(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 OnTouchReleased(CFieldContext *context, s32 a2, s32 a3);
+    virtual void OnTouchExited(CFieldContext *context, s32 a2, s32 a3);
     virtual ~CFieldNpc() {}
 
 // set, never read
@@ -252,9 +255,9 @@ class CFieldPartyNpc : public CFieldNpc {
 public:
     CFieldPartyNpc();
     virtual ~CFieldPartyNpc() {}
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Reset();
-    virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 OnTouchPressed(CFieldContext *context, s32 a2, s32 a3);
 
     /* 8e4 */ char mTouchFunction[0x20];
     /* 904 */ CFieldFollowTrail mFollowTrail;
@@ -269,15 +272,15 @@ public:
     CFieldPlayerGauge();
     virtual void UpdateGauge(s32 a1);
     virtual s32 IsTouchHit(s32 a1, s32 a2);
-    virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3);
-    virtual void OnTouchExited(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 OnTouchHeld(CFieldContext *a1, s32 a2, s32 a3);
-    virtual u16 GetWantedKeys(u16 a1);
-    virtual u16 OnKeyPressed(CFieldContext *a1, u16 a2);
-    virtual u16 OnKeyHeld(CFieldContext *a1, u16 a2);
-    virtual u16 OnKeyReleased(CFieldContext *a1, u16 a2);
-    virtual u16 OnKeyRepeated(CFieldContext *a1, u16 a2);
+    virtual s32 OnTouchPressed(CFieldContext *context, s32 a2, s32 a3);
+    virtual s32 OnTouchReleased(CFieldContext *context, s32 a2, s32 a3);
+    virtual void OnTouchExited(CFieldContext *context, s32 a2, s32 a3);
+    virtual s32 OnTouchHeld(CFieldContext *context, s32 a2, s32 a3);
+    virtual u16 GetWantedKeys(u16 activeKeys);
+    virtual u16 OnKeyPressed(CFieldContext *context, u16 pressedKeys);
+    virtual u16 OnKeyHeld(CFieldContext *context, u16 downKeys);
+    virtual u16 OnKeyReleased(CFieldContext *context, u16 downKeys);
+    virtual u16 OnKeyRepeated(CFieldContext *context, u16 downKeys);
 
     /* 2dcc */ CFieldTouchable mTouchable;
     /* 2de0 */ CFieldButtonable mButtonable;
@@ -290,8 +293,8 @@ struct CFieldPokemonScriptManage {
     virtual ~CFieldPokemonScriptManage();
     void InitSlots();
     BOOL ReleaseSlots();
-    BOOL LoadScript(s32 a1, s32 a2);
-    struct ScriptBlock *GetScriptBlock(s32 a1);
+    BOOL LoadScript(s32 slotIndex, s32 fileId);
+    struct ScriptBlock *GetScriptBlock(s32 scriptNumber);
 
     /* 04 */ struct PokemonScriptSlot *mSlots;
 };
@@ -303,46 +306,47 @@ struct FieldPokemonScriptValues {
 struct Unk0200bb78;
 class CFieldPokemon : public CFieldActor, public IFieldTouchInputListener {
 public:
-    BOOL ShowIconForCode(s32 a1);
-    void ShowIcon(s32 a1);
+    BOOL ShowIconForCode(s32 code);
+    void ShowIcon(s32 iconKind);
     CFieldPokemon();
     virtual ~CFieldPokemon() {}
     void ResetPokemonFields();
     BOOL ClearIconCode();
-    void UpdateShownPosition(s32 a1);
-    void UpdateShownPositionTwin(s32 a1);
-    void UpdateFadeMove(s32 a1);
-    void UpdateStretchMove(s32 a1);
-    void UpdateAnimMove(s32 a1);
-    void UpdateHopMove(s32 a1);
+    void UpdateShownPosition(s32 elapsedFrames);
+    void UpdateShownPositionTwin(s32 elapsedFrames);
+    void UpdateFadeMove(s32 elapsedFrames);
+    void UpdateStretchMove(s32 elapsedFrames);
+    void UpdateAnimMove(s32 elapsedFrames);
+    void UpdateHopMove(s32 elapsedFrames);
     s32 FindPlayerInSight(Vec2 pos, s32 angle, s32 range, u32 spread, Vec2 *center, s32 radius);
-    s32 FindPlayerInSightFromSelf(s32 a1, s32 a2, Vec2 *a3, s32 a4);
-    void FindPlayerInSightFromEffect(s32 a1, s32 a2, struct Vec2 *a3, s32 a4);
-    virtual void Update(s32 a1);
+    s32 FindPlayerInSightFromSelf(s32 range, s32 spread, Vec2 *center, s32 radius);
+    void FindPlayerInSightFromEffect(s32 range, s32 spread, struct Vec2 *center, s32 radius);
+    virtual void Update(s32 elapsedFrames);
     virtual void Reset();
-    virtual void SetAnim(s32 a1, s32 a2);
-    virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 a3);
+    virtual void SetAnim(s32 animId, s32 a2);
+    virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 height);
     virtual void SetPositionXY(s32 a1, s32 a2);
-    virtual void SetPosition(struct Vec2 *a1);
+    virtual void SetPosition(struct Vec2 *position);
     virtual Vec2 *GetPosition();
     virtual s32 IsMoving();
     virtual s32 IsMoveDone();
-    virtual void SaveState(struct ActorSaveState *a1);
-    virtual void RestoreState(struct ActorSaveState *a1);
-    virtual s32 StartLeavingView(struct Vec2 a1);
+    virtual void SaveState(struct ActorSaveState *saveState);
+    virtual void RestoreState(struct ActorSaveState *saveState);
+    virtual s32 StartLeavingView(struct Vec2 position);
     virtual void OnLeaveJump();
     virtual s32 IsTouchHit(s32 a1, s32 a2);
-    virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3);
-    virtual void OnTouchExited(CFieldContext *a1, s32 a2, s32 a3);
-    virtual void OnCollision(CFieldActor *a1, s32 a2);
-    virtual void SetupAtPosition(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct ActorData *a6, s32 a7);
+    virtual s32 OnTouchPressed(CFieldContext *context, s32 a2, s32 a3);
+    virtual s32 OnTouchReleased(CFieldContext *context, s32 a2, s32 a3);
+    virtual void OnTouchExited(CFieldContext *context, s32 a2, s32 a3);
+    virtual void OnCollision(CFieldActor *actor, s32 contactState);
+    virtual void SetupAtPosition(s32 a1, s32 a2, s32 angle, s32 roamX, s32 roamY, struct ActorData *actorData,
+                                 s32 animId);
     virtual void func_v35(s32 a1);
-    virtual void SetBehaviorIndex(s32 a1);
-    virtual void SetRoamCenter(struct Vec2 *a1, s32 a2);
+    virtual void SetBehaviorIndex(s32 behaviorIndex);
+    virtual void SetRoamCenter(struct Vec2 *center, s32 radius);
     virtual s32 IsShown();
     virtual void SpawnFloorEffect();
-    void SetTouchRect(s32 b, s32 c, s32 d, s32 e);
+    void SetTouchRect(s32 centerX, s32 centerY, s32 width, s32 height);
     void StartPokemonStream();
     BOOL ClearIconCodeIfSet();
     void ResetShownPosition();
@@ -400,15 +404,15 @@ public:
     virtual void Init();
     virtual s32 Load();
     virtual void Release();
-    virtual s32 UpdateUpper(s32 a1);
+    virtual s32 UpdateUpper(s32 elapsedFrames);
     virtual void Draw();
     virtual void func_v7();
     virtual void UpdateAfterVBlank();
     virtual void Reset();
     void ReleaseScreen();
-    void CreateScreen(s32 a1);
-    void ChangeScreen(s32 a1, s32 a2, s32 a3, s32 a4);
-    BOOL LoadNextScreen(BOOL a1);
+    void CreateScreen(s32 screenKind);
+    void ChangeScreen(s32 screenKind, s32 isTimed, s32 isForced, s32 isImmediate);
+    BOOL LoadNextScreen(BOOL isBlocking);
 
     /* 04 */ s32 mScreenKind;
     /* 08 */ s32 mNextScreenKind;
@@ -422,11 +426,11 @@ public:
 class CFieldColorFilter : public CDrawable {
 public:
     CFieldColorFilter();
-    void Update(s32 a1);
+    void Update(s32 frames);
     void AddFilterDrawable();
     virtual ~CFieldColorFilter();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
+    virtual void SubmitDraw(IDrawableListener *listener);
 
     /* 0c */ s32 mFilterFlags;
     /* 10 */ u16 mColor;
@@ -465,12 +469,13 @@ class CLargeBmpMapLayerPlane : public CDrawable {
 public:
     CLargeBmpMapLayerPlane();
     virtual ~CLargeBmpMapLayerPlane();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    void InitBuffers(BOOL a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    void InitBuffers(BOOL isTall);
     void ReleaseBuffers();
-    void BuildCommandLists(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    void SetTilePalette(s32 a1, s32 a2, s32 a3);
+    void BuildCommandLists(s32 texAddress, s32 plttAddress, s32 texFormat, s32 polygonId, s32 alpha,
+                           s32 isColor0Transparent);
+    void SetTilePalette(s32 tileIndex, s32 plttAddress, s32 texFormat);
 
     /* 0c */ u8 mSetupList[0x60];
     /* 6c */ void *mTileList;
@@ -497,12 +502,12 @@ class CLargeBmpMapLayerObjects : public CDrawable {
 public:
     CLargeBmpMapLayerObjects();
     virtual ~CLargeBmpMapLayerObjects();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
+    virtual void SubmitDraw(IDrawableListener *listener);
 
-    void SetIsTall(BOOL a1);
+    void SetIsTall(BOOL isTall);
     void NopLargeBmpMapLayerObjects();
-    void AddObject(struct LargeBmpMapObject *a1, s32 a2);
+    void AddObject(struct LargeBmpMapObject *object, s32 layer);
 
     /* 0c */ struct LargeBmpMapObject *mFirstObject;
     /* 10 */ s32 mDepth;
@@ -522,27 +527,27 @@ public:
 struct CLargeBmpMapBase : public CDrawable {
     CLargeBmpMapBase();
     virtual ~CLargeBmpMapBase();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    void LoadMap(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    void LoadFile(char *a1, s32 a2);
-    void LoadMapData(void *a1, s32 a2);
-    void InitMap(struct LargeBmpMapHeader *a1, s32 a2);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *view);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    void LoadMap(s32 letterIndex, s32 mapNumber, s32 subNumber, s32 a4, s32 a5, s32 isTall);
+    void LoadFile(char *name, s32 isTall);
+    void LoadMapData(void *archive, s32 isTall);
+    void InitMap(struct LargeBmpMapHeader *header, s32 isTall);
     void ReleaseData();
     void ReleaseDataWrapper();
-    void SetupLayers(s32 a1, s32 a2);
+    void SetupLayers(s32 polygonId, s32 alpha);
     void ScrollTo(s32 a1, s32 a2);
     void NopLargeBmpMap();
-    void LoadBlock(s32 a1, s32 a2, u8 **a3, BOOL a4);
-    void LoadBlockColumn(s32 a1, s32 a2, BOOL a3);
-    void AddDrawablesAt(struct Vec2 *a1);
-    void AddDrawables(s32 a1, s32 a2, s32 a3);
-    s32 GetEntrySize(s32 a1);
-    BOOL ReadEntry(s32 a1, void *a2);
+    void LoadBlock(s32 column, s32 rowIndex, u8 **buffer, BOOL isDirect);
+    void LoadBlockColumn(s32 column, s32 row, BOOL isDirect);
+    void AddDrawablesAt(struct Vec2 *center);
+    void AddDrawables(s32 a1, s32 a2, s32 unused);
+    s32 GetEntrySize(s32 index);
+    BOOL ReadEntry(s32 index, void *dest);
     void LoadView(s32 a1, s32 a2);
-    void LoadBlockRow(s32 a1, s32 a2, BOOL a3);
-    void ScrollToCenter(s32 a1, s32 a2, s32 a3);
-    void SetSortKeys(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void LoadBlockRow(s32 column, s32 row, BOOL isDirect);
+    void ScrollToCenter(s32 unused, s32 a2, s32 a3);
+    void SetSortKeys(s32 planeSortKey, s32 sortKey0, s32 sortKey1, s32 sortKey2, s32 sortKey3);
 
     /* 000c */ CBinaryFile mPaletteFile;
 // only unloaded, never loaded
@@ -593,12 +598,12 @@ struct CLargeBmpMapBase : public CDrawable {
 struct FieldCamera {
     void Init();
     FieldCamera() : mTargetActor(NULL), mGoalOffsetX(0), mGoalOffsetY(0), mOffset(0, 0), mOffsetSpeed(0x100000) {}
-    void MoveTo(const struct Vec2 &a1, s32 a2);
-    void Update(s32 a1);
-    void SetViewPosition(struct Vec2 a1);
-    void SetGoalOffset(const struct Vec2 &a1, s32 a2);
+    void MoveTo(const struct Vec2 &position, s32 frames);
+    void Update(s32 frames);
+    void SetViewPosition(struct Vec2 position);
+    void SetGoalOffset(const struct Vec2 &offset, s32 speed);
     void ResetOffset();
-    void StartRotation(s32 a1, s32 a2, s32 a3);
+    void StartRotation(s32 isDecreasing, s32 goalAngle, s32 frames);
 
     /* 00 */ Camera mCamera;
     /* 14 */ CActor *mTargetActor;
@@ -626,14 +631,14 @@ struct FieldCamera {
 struct FieldCompanionManage {
     FieldCompanionManage();
     ~FieldCompanionManage();
-    void SetPartner(class CFieldPokemon *a1);
-    void AddFollower(class CFieldPokemon *a1);
-    void RemoveFollower(class CFieldPokemon *a1);
+    void SetPartner(class CFieldPokemon *pokemon);
+    void AddFollower(class CFieldPokemon *pokemon);
+    void RemoveFollower(class CFieldPokemon *pokemon);
     CFieldCompanionState *AllocState();
-    void Init(CFieldPlayer *a1, CFieldCompanionState *a2);
+    void Init(CFieldPlayer *leader, CFieldCompanionState *partnerState);
     void ReleaseStates();
     void ReleaseFollowers();
-    s32 FreeState(CFieldCompanionState *a1);
+    s32 FreeState(CFieldCompanionState *state);
 
     /* 000 */ CActor *mLeader;
     /* 004 */ class CFieldPokemon *mFollowers[8];
@@ -650,11 +655,11 @@ struct FieldCompanionManage {
 struct MapPlacementData {
     MapPlacementData();
     ~MapPlacementData();
-    BOOL Load(s32 a1);
+    BOOL Load(s32 fileId);
     BOOL CreateLayers();
     void Release();
-    class CMapPlacementDataLayerBase *CreateLayer(u8 *a1);
-    void *FindLayer(s32 a1);
+    class CMapPlacementDataLayerBase *CreateLayer(u8 *data);
+    void *FindLayer(s32 kind);
 
     /* 00 */ BOOL mIsCreated;
     /* 04 */ class CMapPlacementDataLayerBase **mLayers;
@@ -665,10 +670,10 @@ struct MapPlacementData {
 struct FieldEventRectManage {
     FieldEventRectManage();
     ~FieldEventRectManage();
-    void CreateRects(s32 a1);
+    void CreateRects(s32 count);
     void ReleaseRects();
-    s32 SetRect(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    BOOL UpdateRects(class CFieldContext *a1, struct Vec2 *a2);
+    s32 SetRect(s32 left, s32 top, s32 width, s32 height, s32 index, s32 scriptNumber);
+    BOOL UpdateRects(class CFieldContext *context, struct Vec2 *point);
 
     /* 0 */ s32 mRectCount;
     /* 4 */ struct FieldEventRect *mRects;
@@ -680,7 +685,7 @@ struct FieldMapScript {
     s32 Unload();
     s32 RunEnter();
     s32 RunReturn();
-    s32 Load(s32 a1);
+    s32 Load(s32 fileId);
     s32 RunProc();
     s32 RunLeave();
 
@@ -694,22 +699,22 @@ public:
     CActorEffectManage();
     virtual ~CActorEffectManage();
     virtual CActor *CreateActor();
-    virtual CActorEffect *AddEffect(s32 a1);
+    virtual CActorEffect *AddEffect(s32 kind);
 };
 
 class CFieldActorEffectManage : public CActorEffectManage {
 public:
     CFieldActorEffectManage();
     virtual ~CFieldActorEffectManage() {}
-    virtual void InitActors(s32 a);
+    virtual void InitActors(s32 capacity);
     virtual void ReleaseActors();
-    virtual void UpdateActors(s32 a);
+    virtual void UpdateActors(s32 frames);
     virtual void Draw();
-    virtual CActorEffect *AddEffect(s32 a);
-    void SetUpdating(CActorEffect *a1, s32 a2);
-    void SetUpdatingOnce(CActorEffect *a1, s32 a2);
-    void SetDrawing(CActorEffect *a1, s32 a2);
-    void SetDrawingOnce(CActorEffect *a1, s32 a2);
+    virtual CActorEffect *AddEffect(s32 kind);
+    void SetUpdating(CActorEffect *effect, s32 enable);
+    void SetUpdatingOnce(CActorEffect *effect, s32 enable);
+    void SetDrawing(CActorEffect *effect, s32 enable);
+    void SetDrawingOnce(CActorEffect *effect, s32 enable);
 
     /* 14 */ s32 *mUpdateBits;
     /* 18 */ s32 *mDrawBits;
@@ -731,7 +736,8 @@ struct ActorDataAsyncLoad {
     }
     void UnloadFile();
     BOOL UpdateLoad();
-    BOOL StartLoad(class CActorDataManage *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10);
+    BOOL StartLoad(class CActorDataManage *dataManage, s32 fileId, s32 kindMask, s32 loadFlags, s32 buffer,
+                   s32 bufferSize, s32 charAddress, s32 charArg, s32 paletteAddress, s32 paletteArg);
 
     /* 00 */ s32 mState;
     /* 04 */ s32 mKindMask;
@@ -788,41 +794,41 @@ struct RideJumpPoint {
 class CFieldContext {
 public:
     CFieldContext();
-    void LoadMapContents(FieldMapParams *a, s32 b, BOOL c);
-    void SetRide0JumpPoint(s32 a1, s32 a2, s32 a3, s32 a4);
+    void LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL isMultiPlay);
+    void SetRide0JumpPoint(s32 direction, s32 a2, s32 a3, s32 flag);
     void ClearRide0JumpPoints();
-    void SetRide2JumpPoint(s32 a1, s32 a2, s32 a3, s32 a4);
+    void SetRide2JumpPoint(s32 direction, s32 a2, s32 a3, s32 flag);
     void ClearRide2JumpPoints();
-    s32 ComputeDistanceVolume(struct Vec2 *a1, s32 a2, s32 a3, s32 a4);
+    s32 ComputeDistanceVolume(struct Vec2 *position, s32 minVolume, s32 innerRange, s32 outerRange);
     inline virtual ~CFieldContext();
-    virtual void InitField(FieldMapParams *a);
+    virtual void InitField(FieldMapParams *params);
     virtual void ReleaseField();
-    virtual void UpdateField(s32 a, CCommuDataManager *b);
+    virtual void UpdateField(s32 frames, CCommuDataManager *commuData);
     virtual void DrawField();
     virtual void UpdateAfterSwap();
-    virtual void JumpToStartPoint(s32 a, s32 b, class CCommuDataManager *c);
-    virtual void JumpToPosition(s32 a, s32 b, s32 c, u16 d, s32 e);
-    virtual void SetupMap(FieldMapParams *a);
+    virtual void JumpToStartPoint(s32 mapId, s32 startPoint, class CCommuDataManager *commuData);
+    virtual void JumpToPosition(s32 mapId, s32 b, s32 c, u16 angle, s32 commuData);
+    virtual void SetupMap(FieldMapParams *params);
     virtual void UnloadMap();
-    virtual CFieldPlayer *GetPlayer(s32 a);
+    virtual CFieldPlayer *GetPlayer(s32 index);
     virtual class CActor *GetPlayerActor(s32 a);
     virtual struct FieldCompanionManage *GetCompanions(s32 a) {
         return &mCompanions;
     }
-    virtual void *GetState(s32 a);
+    virtual void *GetState(s32 stateId);
     virtual CFieldWildPokemon *FindWildPokemonAtPlayer();
     virtual s32 GetActiveFlags();
     virtual void UpdateFieldAfterVBlank();
     virtual s32 GetPacketCounter();
     virtual s32 GetOwnAid();
     virtual s32 GetCaptureBgIndex();
-    virtual s32 GetPlayerGaugeMax(s32 a);
+    virtual s32 GetPlayerGaugeMax(s32 aid);
     virtual s32 GetGauge(s32 a);
     virtual s32 GetSecondGauge(s32 a);
     virtual s32 GetPlayerSecondGaugeMax(s32 a);
-    virtual void SetGaugeMax(s32 a, s32 b);
-    virtual void SetGauge(s32 a, s32 b);
-    virtual void SetSecondGauge(s32 a);
+    virtual void SetGaugeMax(s32 gaugeMax, s32 b);
+    virtual void SetGauge(s32 gauge, s32 b);
+    virtual void SetSecondGauge(s32 secondGauge);
     virtual void func_v28();
     virtual s32 IsHiddenMineShown();
     virtual s32 GetMapFrames();
@@ -830,67 +836,67 @@ public:
     virtual class CActor *GetPartnerPokemon(s32 a);
     virtual s32 GetFramesPerUpdate();
     virtual CFieldWildPokemon *CreateWildPokemon();
-    virtual void ShowNormalUpperScreen(BOOL a);
+    virtual void ShowNormalUpperScreen(BOOL isImmediate);
 
     void ClearPartySlots();
     void SetFieldContext();
     void InitManagers(struct FieldManageCapacities *info);
-    void UpdateFieldVisuals(s32 a1);
-    void LoadDownloadedChapterFiles(s32 a);
-    s32 FreePartySlot(CActor *a1);
+    void UpdateFieldVisuals(s32 frames);
+    void LoadDownloadedChapterFiles(s32 chapter);
+    s32 FreePartySlot(CActor *actor);
     CTextureVramBlock *GetPlayerVramBlock();
     CTextureVramBlock *GetSharedVramBlock();
-    void RestoreTargetObjects(BOOL a);
+    void RestoreTargetObjects(BOOL skipsFlagged);
     void ReleaseManagers();
-    void LoadParty(s32 a, s32 b);
+    void LoadParty(s32 party, s32 partnerId);
     s32 GetPartnerActorBuffer();
-    s32 GetPartyActorBuffer(s32 a);
-    s32 GetPartyNpcActorBuffer(s32 a1);
-    s32 GetPartyNpcActorBufferSize(s32 a);
-    CFieldActor *GetPartyNpc(s32 a);
+    s32 GetPartyActorBuffer(s32 slot);
+    s32 GetPartyNpcActorBuffer(s32 index);
+    s32 GetPartyNpcActorBufferSize(s32 index);
+    CFieldActor *GetPartyNpc(s32 index);
     s32 UpdatePartyLoad();
     CTextureVramBlock *GetPartnerVramBlock();
-    CTextureVramBlock *GetPartyNpcVramBlock(s32 a);
+    CTextureVramBlock *GetPartyNpcVramBlock(s32 index);
     s32 GetPartyActorBufferSize();
-    CFieldPokemon *GetPartyPokemon(s32 a);
+    CFieldPokemon *GetPartyPokemon(s32 slot);
     s32 AllocPartySlot();
-    CTextureVramBlock *GetPartyVramBlock(s32 a);
+    CTextureVramBlock *GetPartyVramBlock(s32 slot);
     void RestoreWildPokemonStates();
 
-    void func_ov002_020dfacc_inline(s32 a, s32 b) {
-        mNextStateId = a;
-        mNextStateArg = b;
+    void SetNextState(s32 stateId, s32 stateArg) {
+        mNextStateId = stateId;
+        mNextStateArg = stateArg;
     }
 
     void SetReturnPoint(s32 a1, s32 a2);
     s32 GetReturnPointX();
     s32 GetReturnPointY();
-    void func_ov002_020f09e0_inline(u16 a, s16 b, s16 c, s16 d, u16 e) {
-        mJumpMapId = a;
-        mJumpStartPoint = b;
-        mJumpX = c;
-        mJumpY = d;
-        mJumpFacingAngle = e;
+    void SetJumpDestination(u16 mapId, s16 startPoint, s16 x, s16 y, u16 facingAngle) {
+        mJumpMapId = mapId;
+        mJumpStartPoint = startPoint;
+        mJumpX = x;
+        mJumpY = y;
+        mJumpFacingAngle = facingAngle;
     }
     void FinishMapChange();
     s32 GetPlayerCount();
     BOOL IsPartyLoading();
-    void RestoreTargetStates(CCommuDataManager *a1);
+    void RestoreTargetStates(CCommuDataManager *commuData);
     void ClearActorOutlines();
-    void JumpToChapterStart(s32 a1);
+    void JumpToChapterStart(s32 chapter);
     void ReleaseParty();
     s32 GetPlayerSpotSize();
     void SaveWildPokemonStates();
-    void UpdateTouchManagers(s32 a1);
-    void PrepareMapChange(s32 a1);
-    void SetContactPokemon(class CFieldPokemon *a1);
+    void UpdateTouchManagers(s32 frames);
+    void PrepareMapChange(s32 mapId);
+    void SetContactPokemon(class CFieldPokemon *pokemon);
     s8 *GetScriptFunction();
     void ClearScriptFunction();
-    void LoadChapterFiles(s32 a);
-    s32 SetScriptFunction(const char *a, BOOL b, s32 c);
+    void LoadChapterFiles(s32 chapter);
+    s32 SetScriptFunction(const char *name, BOOL isScriptArg, s32 scriptValue);
     void UnloadChapterFiles();
     void AddFieldDrawables();
-    BOOL IsOutsidePlayerSpot(struct Vec2 a1);
+    BOOL IsOutsidePlayerSpot(struct Vec2 position);
     void LoadPartyForMapKind();
     void StartPartyLoad();
 
@@ -1006,10 +1012,11 @@ struct Vec2;
 class FieldCollisionList {
 public:
     FieldCollisionList();
-    BOOL CollideCircle(struct Segment *a1, s32 a2, s32 a3, struct Vec2 *a4, struct Vec2 *a5, s32 *a6);
+    BOOL CollideCircle(struct Segment *segment, s32 radius, s32 actorAddress, struct Vec2 *outPosition,
+                       struct Vec2 *outNormal, s32 *outFraction);
     void ClearHitFlags();
-    void AddShape(struct FieldCollisionShape *a1);
-    BOOL PushCircleOut(struct Vec2 *a1, s32 a2, struct Vec2 *a3);
+    void AddShape(struct FieldCollisionShape *shape);
+    BOOL PushCircleOut(struct Vec2 *position, s32 radius, struct Vec2 *outPosition);
 
     /* 0 */ struct FieldCollisionShape *mFirst;
 };

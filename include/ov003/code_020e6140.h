@@ -12,9 +12,9 @@ class CCaptureStylerChargePoint : public CDrawable {
 public:
     CCaptureStylerChargePoint() : mBaseScale(0x1000), mPulseFrame(0) {}
     virtual ~CCaptureStylerChargePoint() {}
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    void DrawPulse(s32 a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *origin);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    void DrawPulse(s32 level);
 
     /* 0c */ s32 mX;
     /* 10 */ s32 mY;
@@ -27,8 +27,8 @@ class CCaptureDeltaChargePoint : public CDrawable {
 public:
     CCaptureDeltaChargePoint() {}
     virtual ~CCaptureDeltaChargePoint() {}
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *origin);
+    virtual void SubmitDraw(IDrawableListener *listener);
     void DrawSpinning();
 
     /* 0c */ s32 mX;

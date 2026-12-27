@@ -134,7 +134,7 @@ s32 CFieldUpperSingle::LoadScreen() {
             if (mMenuManager.AdvanceMenuLoad() != FALSE) {
                 if (mMenuNumber == 6) {
                     mMarkedButtonMask = 0;
-                    chapter = gSaveData.GetSaveValue_inline()->mChapter;
+                    chapter = gSaveData.GetBlock()->mChapter;
                     if (chapter == 0x21) {
                         mMenuManager.SetButtonVisible(1, 0, TRUE);
                         mMenuManager.SetButtonVisible(1, 1, TRUE);

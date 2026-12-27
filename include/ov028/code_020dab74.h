@@ -17,9 +17,9 @@ class CDemoWave : public CDrawable {
 public:
     CDemoWave() : mTextureData(NULL) {}
     virtual ~CDemoWave() {}
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    virtual void Update(s32 a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *view);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    virtual void Update(s32 frames);
     virtual void Draw();
     void Init();
     void Release();
@@ -38,9 +38,9 @@ class CDemoCloud : public CDrawable {
 public:
     CDemoCloud() : mTextureData(NULL) {}
     virtual ~CDemoCloud() {}
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    virtual CDemoCloud *Update(s32 a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *view);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    virtual CDemoCloud *Update(s32 frames);
     virtual void Draw();
     void Init();
     void Release();
@@ -59,7 +59,7 @@ public:
     void Init();
     void NopRelease();
     virtual ~CDemoSky() {}
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
 };
 
@@ -82,11 +82,11 @@ public:
     ~DemoScenery();
     void Setup();
     void Load();
-    s32 Update(s32 a1);
+    s32 Update(s32 frames);
     void Release();
     void Draw();
-    void StartValueChange(struct ValueRamp *a1, s32 a2, s32 a3, s32 a4);
-    s32 UpdateValueChange(struct ValueRamp *a1);
+    void StartValueChange(struct ValueRamp *change, s32 start, s32 goal, s32 frameCount);
+    s32 UpdateValueChange(struct ValueRamp *change);
 
     /* 0000 */ s32 mFlags;
     /* 0004 */ CDemoWave mWave;

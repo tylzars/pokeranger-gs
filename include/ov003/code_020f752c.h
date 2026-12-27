@@ -21,13 +21,13 @@ struct CapturePokemonSkillSet {
     ~CapturePokemonSkillSet();
     void Init();
     void Release();
-    void Update(s32 a1);
+    void Update(s32 frames);
     void Draw();
-    void SetSkill(s32 a1, u16 a2, s32 a3);
+    void SetSkill(s32 slot, u16 skillId, s32 loadFiles);
     void DeleteSkillFiles();
-    void StartSkill(s32 a1, CCapturePokemon *a2, s32 a3, s32 a4);
-    void StartSkillNow(s32 a1, CCapturePokemon *a2, s32 a3, s32 a4);
-    void StartSkillTowardPoint(s32 a1, CCapturePokemon *a2, struct Vec2 *a3, s32 a4);
+    void StartSkill(s32 slot, CCapturePokemon *user, s32 secondScriptArg, s32 scriptArg);
+    void StartSkillNow(s32 slot, CCapturePokemon *user, s32 secondScriptArg, s32 scriptArg);
+    void StartSkillTowardPoint(s32 slot, CCapturePokemon *user, struct Vec2 *point, s32 scriptArg);
     s32 StopCurrentSkill();
     void StopSkills();
     void DetachOwner();

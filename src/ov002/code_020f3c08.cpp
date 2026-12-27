@@ -65,7 +65,7 @@ void CFieldTargetObjectSpout::UpdateCycle(CFieldContext *context) {
     state = mState;
     switch (state) {
         case 0:
-            mapFrames = gSaveData.GetSaveValue_inline()->mMapFrames;
+            mapFrames = gSaveData.GetBlock()->mMapFrames;
             if (mapFrames < mPlacementValue3) {
                 return;
             }
@@ -86,7 +86,7 @@ void CFieldTargetObjectSpout::UpdateCycle(CFieldContext *context) {
             if (GetCycleFrames() < mCycleFrameCount) {
                 return;
             }
-            mCycleStartFrame = gSaveData.GetSaveValue_inline()->mMapFrames;
+            mCycleStartFrame = gSaveData.GetBlock()->mMapFrames;
             AddEffect(mSpoutFrameCount);
             SetState(1, mSeqArcIndex);
             return;
@@ -94,7 +94,7 @@ void CFieldTargetObjectSpout::UpdateCycle(CFieldContext *context) {
 }
 
 s32 CFieldTargetObjectSpout::GetCycleFrames() {
-    return gSaveData.GetSaveValue_inline()->mMapFrames - mCycleStartFrame;
+    return gSaveData.GetBlock()->mMapFrames - mCycleStartFrame;
 }
 
 struct SpoutPoint {
@@ -224,7 +224,7 @@ void CFieldTargetObjectSpout::SyncCycle() {
     u32 spoutFrames;
 
     startFrame = mPlacementValue3;
-    mapFrames = gSaveData.GetSaveValue_inline8()->mMapFrames;
+    mapFrames = gSaveData.GetBlockOffsetFirst()->mMapFrames;
     if (mapFrames > startFrame) {
         cycleFrame = (mapFrames - startFrame) % mCycleFrameCount;
         mCycleStartFrame = mapFrames - cycleFrame;

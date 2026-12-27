@@ -60,7 +60,7 @@ void CFieldTargetObjectElectricFloor::UpdateCycle(CFieldContext *context) {
     state = mState;
     switch (state) {
         case 0:
-            mapFrames = gSaveData.GetSaveValue_inline()->mMapFrames;
+            mapFrames = gSaveData.GetBlock()->mMapFrames;
             if (mapFrames < mPlacementValue3) {
                 return;
             }
@@ -89,7 +89,7 @@ void CFieldTargetObjectElectricFloor::UpdateCycle(CFieldContext *context) {
             if (GetCycleFrames() < mCycleFrameCount) {
                 return;
             }
-            mCycleStartFrame = gSaveData.GetSaveValue_inline()->mMapFrames;
+            mCycleStartFrame = gSaveData.GetBlock()->mMapFrames;
             AddEffect(0x2c, 0x1e);
             SetState(1, -1);
             break;
@@ -97,7 +97,7 @@ void CFieldTargetObjectElectricFloor::UpdateCycle(CFieldContext *context) {
 }
 
 s32 CFieldTargetObjectElectricFloor::GetCycleFrames() {
-    return gSaveData.GetSaveValue_inline()->mMapFrames - mCycleStartFrame;
+    return gSaveData.GetBlock()->mMapFrames - mCycleStartFrame;
 }
 
 struct RRect_150 {
@@ -190,7 +190,7 @@ void CFieldTargetObjectElectricFloor::SyncCycle() {
     u32 hurtEndFrame;
 
     startFrame = mPlacementValue3;
-    mapFrames = gSaveData.GetSaveValue_inline8()->mMapFrames;
+    mapFrames = gSaveData.GetBlockOffsetFirst()->mMapFrames;
     if (mapFrames > startFrame) {
         cycleFrame = (mapFrames - startFrame) % mCycleFrameCount;
         mCycleStartFrame = mapFrames - cycleFrame;

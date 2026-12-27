@@ -169,7 +169,7 @@ void CSkyEnemyObject::Update(s32 frames) {
     CSkyActor::Update(frames);
     if (mFlags & SKY_ACTOR_IN_WORLD) {
         UpdateScreenPosition();
-        func_02053858_inline4(mBaseScale, mBaseScale);
+        SetDrawScale(mBaseScale, mBaseScale);
     }
     mIcon.Update(frames);
     if ((mFlags & SKY_ENEMY_HAS_PLAYER_CHECKS) && (mFlags & SKY_ENEMY_PLAYER_CHECKS_ON)) {

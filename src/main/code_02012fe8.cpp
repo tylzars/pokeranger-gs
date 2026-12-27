@@ -46,45 +46,45 @@ union OamAttrView {
     /* 00 */ u32 c;
 };
 
-static inline u32 func_02013018_shape(const union OamAttrView *oam) {
+static inline u32 GetOamShapeSize(const union OamAttrView *oam) {
     return oam->c & 0xc000c000;
 }
 
-static inline s32 BuildCellCommandList_inline(u32 attributes) {
+static inline s32 GetOamWidth(u32 attributes) {
     s32 shape = (s32) (attributes & 0xc000) >> 14;
     s32 size = (attributes & 0xc0000000) >> 30;
     return data_0209c9d8[shape][size];
 }
 
-static inline s32 BuildCellCommandList_inline2(u32 attributes) {
+static inline s32 GetOamHeight(u32 attributes) {
     s32 shape = (s32) (attributes & 0xc000) >> 14;
     s32 size = (attributes & 0xc0000000) >> 30;
     return data_0209c9c0[shape][size];
 }
 
-static inline u32 BuildCellCommandList_inline3(const union OamAttrView *oam) {
+static inline u32 GetOamX(const union OamAttrView *oam) {
     return (oam->c & 0x1ff0000) >> 16;
 }
 
-static inline u32 BuildCellCommandList_inline4(const union OamAttrView *oam) {
+static inline u32 GetOamY(const union OamAttrView *oam) {
     return oam->c & 0xff;
 }
 
-static inline s16 BuildCellCommandList_inline7(s16 value) {
+static inline s16 SignExtendOamX(s16 value) {
     if (value > 0xff) {
         value |= 0xff00;
     }
     return value;
 }
 
-static inline s16 BuildCellCommandList_inline8(s16 value) {
+static inline s16 SignExtendOamY(s16 value) {
     if (value > 0x7f) {
         value |= 0xff00;
     }
     return value;
 }
 
-static inline s32 BuildCellCommandList_inline5(s32 pixels) {
+static inline s32 GetTexSizeCode(s32 pixels) {
     switch (pixels) {
         case 8:
             return 0;
@@ -98,7 +98,7 @@ static inline s32 BuildCellCommandList_inline5(s32 pixels) {
     return 0;
 }
 
-static inline void BuildCellCommandList_inline6(struct CommandListWriter *list) {
+static inline void PadCommandList(struct CommandListWriter *list) {
     switch ((s32) list->mCurrent & 3) {
         case 0:
             break;
@@ -120,7 +120,7 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
         }
         AddCommandListPolygonAttr(list, 0, 0, 3, 0, 0x1f, 0);
         AddCommandListColor(list, 0x7fff);
-        BuildCellCommandList_inline6(list);
+        PadCommandList(list);
         if (oamStartWord != NULL) {
             *oamStartWord = (list->mCurrent - list->mStart) / 4;
         }
@@ -136,9 +136,9 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
 
             s32 s0 = 0;
             s32 t0 = 0;
-            u32 shape = func_02013018_shape(&oam);
-            s32 w = BuildCellCommandList_inline(shape);
-            s32 h = BuildCellCommandList_inline2(shape);
+            u32 shape = GetOamShapeSize(&oam);
+            s32 w = GetOamWidth(shape);
+            s32 h = GetOamHeight(shape);
             s32 s1 = w << 12;
             s32 t1 = h << 12;
 
@@ -151,10 +151,10 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
                 t1 = -0x1000;
             }
 
-            u32 x0 = BuildCellCommandList_inline3(&oam);
-            u32 y0 = BuildCellCommandList_inline4(&oam);
-            s32 x = BuildCellCommandList_inline7(x0);
-            s32 y = BuildCellCommandList_inline8(y0);
+            u32 x0 = GetOamX(&oam);
+            u32 y0 = GetOamY(&oam);
+            s32 x = SignExtendOamX(x0);
+            s32 y = SignExtendOamY(y0);
 
             if (texture != NULL) {
                 u32 addr;
@@ -172,8 +172,7 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
                     addr = (oam.b.mCharName + (oam.b.mUnk_04_10 << 10)) << 5;
                     addr += (u16) base << 3;
                 }
-                AddCommandListTexImage(list, texture->mFormat, 0, BuildCellCommandList_inline5(w),
-                                       BuildCellCommandList_inline5(h), 0, 0, 1, addr);
+                AddCommandListTexImage(list, texture->mFormat, 0, GetTexSizeCode(w), GetTexSizeCode(h), 0, 0, 1, addr);
                 if (palette != NULL) {
                     AddCommandListTexPalette(list,
                                              (((oam.a.mAttr2 & 0xf000) >> 12) << 5) + ((u16) palette->mVramKey << 3),
@@ -194,7 +193,7 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
             AddCommandListTexCoord(list, s1, t0);
             AddCommandListVertexXy(list, x + w, y);
             AddCommandListEnd(list);
-            BuildCellCommandList_inline6(list);
+            PadCommandList(list);
             px = x + w;
             py = y;
         }

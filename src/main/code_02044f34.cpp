@@ -109,7 +109,7 @@ void CCommuScene::LoadResource() {
     gCommuDataManager->Reset();
     gCommuData.mMoveFrameCount = 1;
     gCommuData.mIsDisconnected = FALSE;
-    SetOwnName(gCommuDataManager, (s8 *) GetSaveValue_inline7()->mPlayerName);
+    SetOwnName(gCommuDataManager, (s8 *) GetSaveBlock()->mPlayerName);
     heap = GetCurrentHeap();
     SetCurrentHeap(1);
     gCommuAreaChoiceTable.Load(0x24e6);
@@ -323,7 +323,7 @@ void CCommuScene::ResetCommuData() {
     gCommuDataManager->Reset();
     gCommuData.mMoveFrameCount = 1;
     gCommuData.mIsDisconnected = FALSE;
-    SetOwnName(gCommuDataManager, (s8 *) GetSaveValue_inline7()->mPlayerName);
+    SetOwnName(gCommuDataManager, (s8 *) GetSaveBlock()->mPlayerName);
 }
 
 s32 CCommuScene::SetSysMode(s32 sysMode) {
@@ -939,7 +939,7 @@ void CCommuScene::SetOwnPlayerRecord() {
     struct CommuPlayer *player = &gCommuData.mPlayers[aid];
     player->mPokemonId = gSaveData.GetMultiPartnerPokemonId();
     s32 index = gSaveData.GetMultiPartnerIndex();
-    SaveBlock *save = gSaveData.GetSaveValue_inline();
+    SaveBlock *save = gSaveData.GetBlock();
     gCommuData.mPlayerPartners[aid].mPartnerState = *(u16 *) &save->mMultiPartners[index];
     gCommuData.mPlayerPartners[aid].mMultiPlayLevel = save->mMultiPlayLevel ^ save->mMultiPlayLevelKey;
     player->mPlayerSex = save->mPlayerSex;

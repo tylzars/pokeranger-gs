@@ -14,5 +14,5 @@ public:
     virtual void UpdateAfterContext(CDemoContext *a1, s32 a2) {}
     virtual void Draw() = 0;
     virtual void UpdateAfterVBlank() {}
-    virtual void Leave(CDemoContext *a1) = 0;
+    virtual void Leave(CDemoContext *context) = 0;
 };

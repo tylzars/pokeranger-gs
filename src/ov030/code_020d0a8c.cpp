@@ -90,28 +90,28 @@ CSignMemoListState::CSignMemoListState() {}
 
 SignMemoListSprite::SignMemoListSprite() {}
 
-static inline u8 *CSignMemoListState_func_v0_inline4(SaveBlock *a, s32 b) {
-    return &a->mDrawnLineLengths[b];
+static inline u8 *GetDrawnLineLengthPointer(SaveBlock *saveBlock, s32 signIndex) {
+    return &saveBlock->mDrawnLineLengths[signIndex];
 }
 
-static inline BOOL CSignMemoListState_func_v0_inline5(SaveData &a, s32 b) {
-    return *CSignMemoListState_func_v0_inline4(a.GetSaveValue_inline(), b) != 0;
+static inline BOOL HasSavedDrawnLine(SaveData &saveData, s32 signIndex) {
+    return *GetDrawnLineLengthPointer(saveData.GetBlock(), signIndex) != 0;
 }
 
-static inline void CSignMemoListState_func_v0_inline(CSignMemoWindow *a, s32 b) {
-    a->mListX = (b & 3) * 0x30000 + 0x18000;
-    a->mListY = (b >> 2) * 0x38000 + 0x28000;
+static inline void SetWindowListPosition(CSignMemoWindow *window, s32 index) {
+    window->mListX = (index & 3) * 0x30000 + 0x18000;
+    window->mListY = (index >> 2) * 0x38000 + 0x28000;
 }
 
-static inline void CSignMemoListState_func_v0_inline3(Mover *a, s32 b, s32 c, s32 d) {
-    a->mMoveKind = b;
-    a->mPosition.mX = c;
-    a->mPosition.mY = d;
-    a->mMoveFrames = 0;
-    a->mMoveFrameCount = 0;
+static inline void SetMoverPosition(Mover *mover, s32 moveKind, s32 x, s32 y) {
+    mover->mMoveKind = moveKind;
+    mover->mPosition.mX = x;
+    mover->mPosition.mY = y;
+    mover->mMoveFrames = 0;
+    mover->mMoveFrameCount = 0;
 }
 
-static inline BOOL CSignMemoListState_func_v0_inline2(CSignMemoContext *context) {
+static inline BOOL CanEditSignMemo(CSignMemoContext *context) {
     return (context->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
 }
 
@@ -136,19 +136,19 @@ void CSignMemoListState::Enter(CSignMemoContext *context) {
     mSelectedColumn = mSelectedIndex & 3;
     mSelectedRow = (mSelectedIndex - (mScroll << 2)) >> 2;
     mTouchedRectIndex = -1;
-    CSignMemoListState_func_v0_inline3(&mScrollMover, MOVER_KIND_NONE, 0, mScroll * -0x38000);
+    SetMoverPosition(&mScrollMover, MOVER_KIND_NONE, 0, mScroll * -0x38000);
     context->mFlags |= SIGN_MEMO_FLAG_DUAL_CAPTURE;
     lineData = context->mActorDataManage.FindOrLoadData(0x1900, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
     mSignCount = 0;
     paletteNo = 3;
     iconCharOffset = 0x2000;
     for (s32 i = 0; i < 31; i++) {
-        if (CSignMemoListState_func_v0_inline5(gSaveData, i) == TRUE && gSignMemoParamTable.GetPokemonId(i) >= 0) {
+        if (HasSavedDrawnLine(gSaveData, i) == TRUE && gSignMemoParamTable.GetPokemonId(i) >= 0) {
             mWindows[mSignCount].ResetWrapper();
             mWindows[mSignCount].SetData(lineData);
             mWindows[mSignCount].mScale = 0x2aa;
-            CSignMemoListState_func_v0_inline(&mWindows[mSignCount], mSignCount);
-            SaveBlock *saveBlock = gSaveData.GetSaveValue_inline();
+            SetWindowListPosition(&mWindows[mSignCount], mSignCount);
+            SaveBlock *saveBlock = gSaveData.GetBlock();
             mWindows[mSignCount].UnpackPoints(saveBlock->mDrawnLinePoints[i], saveBlock->mDrawnLineLengths[i]);
             mWindows[mSignCount].RefreshCenterOffset();
             mWindows[mSignCount].mIconPaletteNo = paletteNo;
@@ -162,7 +162,7 @@ void CSignMemoListState::Enter(CSignMemoContext *context) {
             mSignCount++;
         }
     }
-    if (CSignMemoListState_func_v0_inline2(context) == TRUE) {
+    if (CanEditSignMemo(context) == TRUE) {
         mScrollMax = mSignCount - 4;
     } else {
         mScrollMax = mSignCount - 5;
@@ -179,7 +179,7 @@ void CSignMemoListState::Enter(CSignMemoContext *context) {
     mPreviewLine.Reset();
     mPreviewLine.SetData(lineData);
     mPreviewLine.mScale = 0x1000;
-    if (gSaveData.GetSaveValue_inline()->mDrawnLineLengths[mWindows[mSelectedIndex].mSignIndex] != 0) {
+    if (gSaveData.GetBlock()->mDrawnLineLengths[mWindows[mSelectedIndex].mSignIndex] != 0) {
         SetupPreviewLine();
     }
     PrintSelectedTexts(mSelectedIndex);
@@ -441,19 +441,19 @@ void CSignMemoListState::InitTexts() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0xc | 0x4400;
 }
 
-static inline void InitSprites_inline2(ObjFiles *a0, s32 *a1, s32 *a2, s32 a3) {
-    s32 b = a0->UploadChars(0, 0, *a1, 0);
-    s32 c = a0->UploadPalette(0, 0, *a2, a3);
-    *a1 += b;
-    a0->UnloadCharFile();
-    a0->UnloadPaletteFile();
-    *a2 += c;
+static inline void UploadSpriteFiles(ObjFiles *files, s32 *charOffset, s32 *paletteOffset, s32 paletteArg) {
+    s32 b = files->UploadChars(0, 0, *charOffset, 0);
+    s32 c = files->UploadPalette(0, 0, *paletteOffset, paletteArg);
+    *charOffset += b;
+    files->UnloadCharFile();
+    files->UnloadPaletteFile();
+    *paletteOffset += c;
 }
 
-static inline void InitSprites_inline(SignMemoListSprite *a0, s32 a1, s32 a2) {
-    a0->mMover.mMoveKind = MOVER_KIND_NONE;
-    a0->mMover.mPosition.mX = a1;
-    a0->mMover.mPosition.mY = a2;
+static inline void PlaceSpriteAt(SignMemoListSprite *sprite, s32 x, s32 y) {
+    sprite->mMover.mMoveKind = MOVER_KIND_NONE;
+    sprite->mMover.mPosition.mX = x;
+    sprite->mMover.mPosition.mY = y;
 }
 
 // non-matching: size
@@ -478,27 +478,26 @@ void CSignMemoListState::InitSprites() {
     DC_StoreAll();
     v1 = 0;
     v2 = 0;
-    InitSprites_inline2(&mSpriteFiles[0], &v1, &v2, 0x40);
-    InitSprites_inline2(&mSpriteFiles[1], &v1, &v2, 0x20);
+    UploadSpriteFiles(&mSpriteFiles[0], &v1, &v2, 0x40);
+    UploadSpriteFiles(&mSpriteFiles[1], &v1, &v2, 0x20);
     mSpriteFiles[2].UploadChars(0, 0, v1, 0);
     mSpriteFiles[2].UploadPalette(0, 0, 0x1e0, 0x20);
     mSpriteFiles[2].UnloadCharFile();
     mSpriteFiles[2].UnloadPaletteFile();
     mSprites[0].mCell.mFiles = &mSpriteFiles[0];
-    InitSprites_inline(&mSprites[0], 0xec000, 0x28000);
+    PlaceSpriteAt(&mSprites[0], 0xec000, 0x28000);
     mSprites[0].mMover.mMoveFrames = 0;
     mSprites[0].mMover.mMoveFrameCount = 0;
     mSprites[0].mIsShown = TRUE;
     mSprites[1].mCell.mFiles = &mSpriteFiles[0];
-    InitSprites_inline(&mSprites[1], 0xec000, 0x88000);
+    PlaceSpriteAt(&mSprites[1], 0xec000, 0x88000);
     mSprites[1].mMover.mMoveFrames = 0;
     mSprites[1].mMover.mMoveFrameCount = 0;
     mSprites[1].mIsShown = TRUE;
     if (mScrollMax != 0) {
         mSprites[2].mCell.mFiles = &mSpriteFiles[0];
         mSprites[2].mCell.SetAnimation(6, 0x1000, 0);
-        InitSprites_inline(&mSprites[2], 0xec000,
-                           (s32) (((s64) (mScroll << 0x12) << 0xc) / (mScrollMax << 0xc)) + 0x38000);
+        PlaceSpriteAt(&mSprites[2], 0xec000, (s32) (((s64) (mScroll << 0x12) << 0xc) / (mScrollMax << 0xc)) + 0x38000);
         mSprites[2].mMover.mMoveFrames = 0;
         mSprites[2].mMover.mMoveFrameCount = 0;
         mSprites[2].mIsShown = TRUE;
@@ -510,13 +509,13 @@ void CSignMemoListState::InitSprites() {
     }
     mSprites[3].mCell.mFiles = &mSpriteFiles[1];
     mSprites[3].mCell.SetAnimation(0, 0x1000, 0);
-    InitSprites_inline(&mSprites[3], 0xe6000, 0x2000);
+    PlaceSpriteAt(&mSprites[3], 0xe6000, 0x2000);
     mSprites[3].mMover.mMoveFrames = 0;
     mSprites[3].mMover.mMoveFrameCount = 0;
     mSprites[3].mIsShown = TRUE;
     mSprites[4].mCell.mFiles = &mSpriteFiles[2];
     mSprites[4].mCell.SetAnimation(0, 0x1000, 0);
-    InitSprites_inline(&mSprites[4], mSelectedColumn * 0x30000 + 0x17000, mSelectedRow * 0x38000 + 0x27000);
+    PlaceSpriteAt(&mSprites[4], mSelectedColumn * 0x30000 + 0x17000, mSelectedRow * 0x38000 + 0x27000);
     mSprites[4].mMover.mMoveFrames = 0;
     mSprites[4].mMover.mMoveFrameCount = 0;
     mSprites[4].mIsShown = TRUE;
@@ -598,7 +597,7 @@ void CSignMemoListState::SetupPreviewLine() {
     slot = window->mSignIndex;
     Vec2 pos = *&window->mCenterOffset;
     mPreviewLine.mCenterOffset = pos;
-    LoadMemoImage(&mPreviewLine, gSaveData.GetSaveValue_inline(), slot, pos);
+    LoadMemoImage(&mPreviewLine, gSaveData.GetBlock(), slot, pos);
 }
 
 const struct RectS16 gSignMemoTouchRects[12] = {

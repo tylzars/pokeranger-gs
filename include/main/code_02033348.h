@@ -14,15 +14,15 @@ class CEnvEffectPrimTri;
 class CEnvEffectFilterBase : public CEnvEffectBase {
 public:
     CEnvEffectFilterBase();
-    virtual void SubmitDraw(IDrawableListener *a1);
-    virtual void Update(u32 a1);
-    virtual void FadeIn(s32 a1);
-    virtual void FadeOut(s32 a1);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    virtual void Update(u32 frameCount);
+    virtual void FadeIn(s32 frameCount);
+    virtual void FadeOut(s32 frameCount);
     virtual void Advance();
-    virtual void SetupFilter(struct FilterSetup *a1);
+    virtual void SetupFilter(struct FilterSetup *setup);
     s32 AdvanceFade();
     void ResetFade();
-    void StartFade(s32 a1, s32 a2);
+    void StartFade(s32 isFadeIn, s32 frameCount);
 
     /* 0cc */ struct EnvEffectQuad mQuad;
     /* 0e8 */ s32 mState;

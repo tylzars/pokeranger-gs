@@ -8,8 +8,8 @@ struct TouchRect {
     /* 8 */ s32 mWidth;
     /* c */ s32 mHeight;
 
-    inline BOOL func_ov016_020d0b0c_inline4(s32 a, s32 b) {
-        if (a >= mX && a < mX + mWidth && b >= mY && b < mY + mHeight) {
+    inline BOOL ContainsPoint(s32 x, s32 y) {
+        if (x >= mX && x < mX + mWidth && y >= mY && y < mY + mHeight) {
             return TRUE;
         }
         return FALSE;

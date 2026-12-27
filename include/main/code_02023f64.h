@@ -116,7 +116,7 @@ struct EncounterSetup {
 
 extern struct Random32BitState gRandContext;
 
-static inline u16 data_020c20bc_inline(u16 max) {
+static inline u16 RandGlobal16(u16 max) {
     gRandContext.mValue = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
     if (max == 0) {
         return gRandContext.mValue >> 16;

@@ -147,9 +147,9 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
                 context->JumpToPosition(context->mJumpMapId, context->mJumpX, context->mJumpY,
                                         context->mJumpFacingAngle, 0);
             }
-            if (fromMap->func_ov002_020dfacc_inline() != toMap->func_ov002_020dfacc_inline()) {
-                gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed = FALSE;
-                if (gSaveData.GetSaveValue_inline()->mIsPartyHidden == FALSE) {
+            if (fromMap->GetParty() != toMap->GetParty()) {
+                gSaveData.GetBlock()->mIsPartyAbsorbed = FALSE;
+                if (gSaveData.GetBlock()->mIsPartyHidden == FALSE) {
                     gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_POKEMON);
                 }
             }
@@ -159,15 +159,15 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
 
             gSaveData.GetNextScriptFunction(scriptName);
             if (scriptName[0] != 0) {
-                context->SetScriptFunction(scriptName, gSaveData.GetSaveValue_inline()->mUnk_00_2, 0);
-                context->func_ov002_020dfacc_inline(7, 0);
+                context->SetScriptFunction(scriptName, gSaveData.GetBlock()->mUnk_00_2, 0);
+                context->SetNextState(7, 0);
                 mState = 6;
                 gSaveData.ClearNextScriptFunction();
             } else {
                 context->mUpper->mUsesFade = TRUE;
                 screenFaders->StartFadeIn(0, 16, 1);
                 screenFaders->StartFadeIn(1, 16, 1);
-                context->func_ov002_020dfacc_inline(1, 0);
+                context->SetNextState(1, 0);
             }
             break;
         }
@@ -177,7 +177,7 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
             }
             break;
         case 5:
-            context->func_ov002_020dfacc_inline(1, 0);
+            context->SetNextState(1, 0);
             break;
         case 6:
             break;

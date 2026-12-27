@@ -56,19 +56,19 @@ public:
     void UpdateSingleFlareVisibility();
     CEnvEffectLenzFlare();
     virtual ~CEnvEffectLenzFlare();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *camera);
+    virtual void SubmitDraw(IDrawableListener *listener);
     virtual void Reset();
-    virtual void Setup(void *a1);
-    virtual void Update(u32 a1);
+    virtual void Setup(void *setupData);
+    virtual void Update(u32 elapsed);
     virtual void Release();
-    virtual void SetAngleX(s32 a1);
-    virtual void SetAngleY(s32 a1);
-    virtual void SetAngleZ(s32 a1);
+    virtual void SetAngleX(s32 angle);
+    virtual void SetAngleY(s32 angle);
+    virtual void SetAngleZ(s32 angle);
     virtual void Start();
     virtual void Stop();
-    virtual s32 SetLensFlareKind(s32 a1, s32 a2);
-    virtual void InitParticles(s32 a1);
+    virtual s32 SetLensFlareKind(s32 kind, s32 frames);
+    virtual void InitParticles(s32 unused);
     virtual void func_v28();
     virtual void Advance();
     void UpdateAlphaLimit();
@@ -136,14 +136,14 @@ struct RainSprite {
 
 class CEnvEffectRain : public CEnvEffMassPrimBase {
 public:
-    void AddSplash(s32 a1, s32 a2);
+    void AddSplash(s32 screenX, s32 screenY);
     CEnvEffectRain();
     virtual ~CEnvEffectRain();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 baseDepth, struct Vec2 *viewPosition);
+    virtual void SubmitDraw(IDrawableListener *listener);
     virtual void Reset();
-    virtual void Setup(void *a1);
-    virtual void Update(u32 a1);
+    virtual void Setup(void *setupData);
+    virtual void Update(u32 elapsed);
     virtual void Release();
     virtual void FadeIn(s32 a1);
     virtual void FadeOut(s32 a1);

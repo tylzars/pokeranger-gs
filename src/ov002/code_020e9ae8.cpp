@@ -76,7 +76,7 @@ void CFieldPartnerPokemonState::OnTouchPress(CFieldContext *context, CFieldPokem
     if ((mFollowFlags & COMPANION_FLAG_FOLLOWING) == 0) {
         return;
     }
-    if (pokemon->mPokemonId == 0x6b && gSaveData.GetSaveValue_inline()->mShowsPartner != 0) {
+    if (pokemon->mPokemonId == 0x6b && gSaveData.GetBlock()->mShowsPartner != 0) {
         if (mAnimFrames < 0x1fa) {
             mAnimFrames = 0x1fa;
             pokemon->StartPokemonStream();
@@ -106,7 +106,7 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
         ArrangeAround(mFollowTrail.mLeader->GetPosition());
     }
     CFieldCompanionState::Update(frameStep, pokemon);
-    if (pokemon->func_ov002_020e9be0_inline(FIELD_ACTOR_ANIM_LOCKED)) {
+    if (pokemon->HasFieldFlag(FIELD_ACTOR_ANIM_LOCKED)) {
         return;
     }
     if (mFollowFlags & COMPANION_FLAG_FOLLOWING) {
@@ -116,7 +116,7 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
                     mAnimFrames += frameStep;
                 } else if (pokemon->mAnimId != 0x80000) {
                     pokemon->SetAnim(0x80000, 0);
-                } else if (pokemon->mAnimPlayer.UpdateAction_inline()) {
+                } else if (pokemon->mAnimPlayer.IsAnimEnded()) {
                     pokemon->SetAnim(1, 0);
                     mAnimFrames = 0;
                 }
@@ -140,7 +140,7 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
                 case PARTNER_ANIM_STATE_START:
                     mAnimFrames += frameStep;
                     if (mAnimFrames <= pokemon->mPokeParam->mStartFrameCount ||
-                        !((pokemon->mAnimPlayer.mLoops == FALSE && pokemon->mAnimPlayer.UpdateAction_inline()) ||
+                        !((pokemon->mAnimPlayer.mLoops == FALSE && pokemon->mAnimPlayer.IsAnimEnded()) ||
                           (pokemon->mAnimPlayer.mLoops != FALSE && pokemon->mAnimPlayer.mLooped != FALSE))) {
                         break;
                     }
@@ -155,7 +155,7 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
                 case PARTNER_ANIM_STATE_MAIN:
                     mAnimFrames += frameStep;
                     if (mAnimFrames <= pokemon->mPokeParam->mMainFrameCount ||
-                        !((pokemon->mAnimPlayer.mLoops == FALSE && pokemon->mAnimPlayer.UpdateAction_inline()) ||
+                        !((pokemon->mAnimPlayer.mLoops == FALSE && pokemon->mAnimPlayer.IsAnimEnded()) ||
                           (pokemon->mAnimPlayer.mLoops != FALSE && pokemon->mAnimPlayer.mLooped != FALSE))) {
                         break;
                     }
@@ -169,7 +169,7 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
                 case PARTNER_ANIM_STATE_END:
                     mAnimFrames += frameStep;
                     if (mAnimFrames <= pokemon->mPokeParam->mEndFrameCount ||
-                        !((pokemon->mAnimPlayer.mLoops == FALSE && pokemon->mAnimPlayer.UpdateAction_inline()) ||
+                        !((pokemon->mAnimPlayer.mLoops == FALSE && pokemon->mAnimPlayer.IsAnimEnded()) ||
                           (pokemon->mAnimPlayer.mLoops != FALSE && pokemon->mAnimPlayer.mLooped != FALSE))) {
                         break;
                     }

@@ -164,7 +164,7 @@ void InitSubMapMarkerSubScreen(SubMapMarkerScreen *a0) {
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
     bgControl.SetBg(4);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0;
@@ -172,7 +172,7 @@ void InitSubMapMarkerSubScreen(SubMapMarkerScreen *a0) {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(5);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 1;
@@ -180,7 +180,7 @@ void InitSubMapMarkerSubScreen(SubMapMarkerScreen *a0) {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(6);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 3;
     bgParams.mScreenBase = 2;
@@ -188,7 +188,7 @@ void InitSubMapMarkerSubScreen(SubMapMarkerScreen *a0) {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(7);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 4;
@@ -213,7 +213,7 @@ void SubMapMarkerScreen::Init(s32 buttonId) {
     mAreaSevenValue = gSaveData.GetSaveValue(3);
     mAreaEightValue = gSaveData.GetSaveValue(4);
     for (i = 0; i < 35; i++) {
-        mAreaFlags[i] = GetSaveValue_inline7()->mAreaFlags[i];
+        mAreaFlags[i] = GetSaveBlock()->mAreaFlags[i];
     }
     mMenuManager->StartLoadMenu(1, 0x137a, 0x2220, 0x2c00, 0, 1, 0);
     if (mHidesFirstAreas == 1) {
@@ -260,13 +260,13 @@ void SubMapMarkerScreen::Init(s32 buttonId) {
     mMenuManager->SetButtonVisible(1, 9, FALSE);
     mMenuManager->SetButtonVisible(1, 11, FALSE);
     mMenuManager->SetButtonVisible(1, buttonId, TRUE);
-    mapId = GetSaveValue_inline7()->mMapId;
+    mapId = GetSaveBlock()->mMapId;
     pairIndex = gFieldMapDataManage.GetRow(mapId)->mAreaNumber * 2;
     markerX = gSubMapMarkerPositions[pairIndex];
     if (markerX != 0) {
         mMenuManager->SetComponentPosition(1, 10, markerX - 8, gSubMapMarkerPositions[pairIndex + 1] - 16);
         mMenuManager->SetButtonVisible(1, 10, TRUE);
-        if (Init_inline(GetSaveValue_inline7()) == 1) {
+        if (GetBlockPlayerSex(GetSaveBlock()) == 1) {
             mMenuManager->SetButtonAnimation(1, 10, 1);
         }
     } else {

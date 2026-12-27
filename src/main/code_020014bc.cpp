@@ -43,17 +43,17 @@
 #include "code_0207d4d8.h"
 #include "fs_file_seek.h"
 
-static inline void ClearPoints_inline(PointU16 *d) {
+static inline void ClearU16Pair(PointU16 *pair) {
     PointU16 t __attribute__((aligned(4)));
     PointU16 *p = &t;
     p->mX = 0;
     p->mY = 0;
-    *d = t;
+    *pair = t;
 }
 
 CTouchPanel::CTouchPanel() {
-    ClearPoints_inline(&mPos);
-    ClearPoints_inline(&mLastPos);
+    ClearU16Pair(&mPos);
+    ClearU16Pair(&mLastPos);
     mRepeatDelay = INPUT_REPEAT_DELAY;
     mRepeatInterval = INPUT_REPEAT_INTERVAL;
     ClearPoints(-1);
@@ -63,7 +63,7 @@ CTouchPanel::CTouchPanel() {
         mPointCounts[j] = 0;
         s32 i = 0;
         do {
-            ClearPoints_inline(&mPoints[j][i]);
+            ClearU16Pair(&mPoints[j][i]);
         } while (++i < 4);
     } while (++j < 2);
     mIsIgnoring = 0;
@@ -150,7 +150,7 @@ void CTouchPanel::ClearPoints(s32 index) {
             mPointCounts[index] = 0;
             s32 i = 0;
             do {
-                ClearPoints_inline(&mPoints[index][i]);
+                ClearU16Pair(&mPoints[index][i]);
             } while (++i < 4);
             break;
         default:
@@ -160,7 +160,7 @@ void CTouchPanel::ClearPoints(s32 index) {
                 mPointCounts[j] = 0;
                 s32 i = 0;
                 do {
-                    ClearPoints_inline(&mPoints[j][i]);
+                    ClearU16Pair(&mPoints[j][i]);
                 } while (++i < 4);
             } while (++j < 2);
             break;
@@ -168,8 +168,8 @@ void CTouchPanel::ClearPoints(s32 index) {
 }
 
 void CTouchPanel::Reset(s32 ignoreFrames) {
-    ClearPoints_inline(&mPos);
-    ClearPoints_inline(&mLastPos);
+    ClearU16Pair(&mPos);
+    ClearU16Pair(&mLastPos);
     mPressed = 0;
     mDown = 0;
     mReleased = 0;

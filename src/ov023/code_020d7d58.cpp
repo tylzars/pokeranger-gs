@@ -66,7 +66,7 @@ WaterScriptPlayer::~WaterScriptPlayer() {
 void WaterScriptPlayer::Load(s32 fileId) {
     CBinaryFileLoadManage *fileLoadManage;
 
-    fileLoadManage = func_020aa2d4_inline();
+    fileLoadManage = GetLoadManage();
     gBinaryFileLoadManage->Load(&mUnk_00, fileId, NULL, 0);
     fileLoadManage->Load(&mUnk_18, 0x512, NULL, 0);
     mUnk_30.Init(mUnk_54, 0x80);

@@ -5,7 +5,7 @@
 
 struct Camera {
     Camera();
-    void SetAngle(u16 a1);
+    void SetAngle(u16 angle);
     ~Camera() {}
 
     /* 00 */ struct Vec2 mPos;

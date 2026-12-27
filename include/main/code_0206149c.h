@@ -81,8 +81,8 @@ struct CaptureData {
     CaptureData() {
         InitCaptureData(this);
     }
-    void AddPokemonWrapper(s32 a1, s32 a2);
-    void AddPokemon(s32 a1, s32 a2, s32 a3, u16 a4);
+    void AddPokemonWrapper(s32 pokemonId, s32 value);
+    void AddPokemon(s32 pokemonId, s32 flagIndex, s32 value, u16 extraValue);
 
     /* 000 */ u32 mPokemonCount;
     /* 004 */ s32 mPlayerCount;

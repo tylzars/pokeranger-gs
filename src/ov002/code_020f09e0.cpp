@@ -82,9 +82,8 @@ void CFieldTargetObjectFallRock::UpdateLocally(CFieldContext *context, CCommuDat
         if (fieldContext->GetPlayer(-1)->KnockBack(0, 0, 60, 5, 30, 16) != 0) {
             StartSeqArcByDistance(29);
         }
-        fieldContext->func_ov002_020f09e0_inline(fieldContext->mMapId, -1, fieldContext->GetReturnPointX(),
-                                                 fieldContext->GetReturnPointY(),
-                                                 fieldContext->GetPlayer(-1)->mFacingAngle);
+        fieldContext->SetJumpDestination(fieldContext->mMapId, -1, fieldContext->GetReturnPointX(),
+                                         fieldContext->GetReturnPointY(), fieldContext->GetPlayer(-1)->mFacingAngle);
         fieldContext->mNextStateId = 4;
         fieldContext->mNextStateArg = 30;
     } else if (height < -128) {

@@ -32,14 +32,16 @@ class CSkyShotObjectManage : public CActorManage {
 public:
     CSkyShotObjectManage();
     virtual ~CSkyShotObjectManage() {}
-    virtual void UpdateActors(s32 a1);
+    virtual void UpdateActors(s32 frames);
     virtual CActor *CreateActor();
-    void SetShotParams(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-    void FireRay(s32 a1, struct Vec2 a2, struct Vec2 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    void SetShotParams(s32 shotKind, s32 actorDataId, s32 extraDataId, s32 hitRadius, s32 speed, s32 speedChangePerCall,
+                       s32 damage);
+    void FireRay(s32 rayKind, struct Vec2 start, struct Vec2 goal, s32 duration, s32 damage, s32 drawOrder,
+                 s32 delayFrames);
     s32 InitShots();
-    void SpawnChargeEffect(struct Vec2 a1, s32 a2, s32 a3);
+    void SpawnChargeEffect(struct Vec2 position, s32 frames, s32 drawOrder);
     class CSkyShotObject *FindFreeShot();
-    class CSkyShotObject *FireShot(Vec2 a1, Vec2 a2, s32 a3, s32 a4);
+    class CSkyShotObject *FireShot(Vec2 start, Vec2 goal, s32 viewDepth, s32 shotKind);
 
     /* 014 */ u8 pad_14[0x4];
     /* 018 */ struct SkyShotParams mShotParams[8];
@@ -98,10 +100,10 @@ public:
     virtual void UpdateAfterVBlank();
     virtual void Reset();
     void ReleaseScreen();
-    void CreateScreen(s32 a1);
-    void ChangeScreen(s32 a1);
-    void ForceChangeScreen(s32 a1);
-    void StartScreenWithoutFade(s32 a1);
+    void CreateScreen(s32 screenKind);
+    void ChangeScreen(s32 screenKind);
+    void ForceChangeScreen(s32 screenKind);
+    void StartScreenWithoutFade(s32 screenKind);
 
     /* 04 */ s32 mScreenKind;
     /* 08 */ s32 mNextScreenKind;
@@ -123,7 +125,7 @@ class CSkyShotObject : public CSkyActor {
 public:
     CSkyShotObject();
     virtual ~CSkyShotObject();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
     void UpdateFlight();
     void UpdateRay();

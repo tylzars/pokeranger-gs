@@ -25,7 +25,7 @@ struct SpotOffset {
 class CMapPlacementDataLayerObject : public CMapPlacementDataLayerActor {
 public:
     virtual s32 GetLayerKind();
-    virtual BOOL LoadData(u8 *a1);
+    virtual BOOL LoadData(u8 *data);
 };
 
 class CMapPlacementDataLayerStartPoint : public CMapPlacementDataLayerObject {
@@ -48,13 +48,13 @@ public:
     virtual ~CMapPlacementDataLayerWallAttribute() {
         Release();
     }
-    virtual BOOL LoadData(u8 *a1);
+    virtual BOOL LoadData(u8 *data);
     virtual void Release();
-    BOOL ComputeTilePosition(struct Vec2 *a1, struct PointS16 *a2);
-    s32 GetTileIndex(struct PointS16 *a1);
-    s32 GetTile(s32 a1);
-    s32 GetTileIndexAtPosition(struct Vec2 *a1);
-    BOOL IsSquareBlocked(Vec2 a1, s32 a2, s32 a3);
+    BOOL ComputeTilePosition(struct Vec2 *position, struct PointS16 *tile);
+    s32 GetTileIndex(struct PointS16 *tile);
+    s32 GetTile(s32 index);
+    s32 GetTileIndexAtPosition(struct Vec2 *position);
+    BOOL IsSquareBlocked(Vec2 position, s32 halfSize, s32 mask);
 
     /* 08 */ s32 mWidth;
     /* 0c */ s32 mHeight;
@@ -70,27 +70,27 @@ public:
 class CMapPlacementDataLayerNpc : public CMapPlacementDataLayerActor {
 public:
     virtual s32 GetLayerKind();
-    virtual BOOL LoadData(u8 *a1);
+    virtual BOOL LoadData(u8 *data);
 };
 
 class CMapPlacementDataLayerEnemy : public CMapPlacementDataLayerActor {
 public:
     virtual s32 GetLayerKind();
-    virtual BOOL LoadData(u8 *a1);
+    virtual BOOL LoadData(u8 *data);
 };
 
 class CMapPlacementDataLayerRunawayPoint : public CMapPlacementDataLayerObject {
 public:
     CMapPlacementDataLayerRunawayPoint();
-    void ClearSpotsByIndex(s32 a1);
+    void ClearSpotsByIndex(s32 index);
     virtual s32 GetLayerKind();
     virtual ~CMapPlacementDataLayerRunawayPoint();
-    virtual BOOL LoadData(u8 *a1);
-    s32 FindEntryIndex(s32 a1);
-    s32 AllocSpot(s32 a1);
-    void ClearSpots(s32 a1);
-    void FreeSpot(s32 a1, s32 a2);
-    void FreeSpotByIndex(s32 a1, s32 a2);
+    virtual BOOL LoadData(u8 *data);
+    s32 FindEntryIndex(s32 pointId);
+    s32 AllocSpot(s32 pointId);
+    void ClearSpots(s32 pointId);
+    void FreeSpot(s32 pointId, s32 spot);
+    void FreeSpotByIndex(s32 index, s32 spot);
 
     /* 0c */ struct RunawaySpots *mSpots;
 };

@@ -16,7 +16,7 @@ struct PartyAssistMenuItem {
     PartyAssistMenuItem();
     ~PartyAssistMenuItem();
     void Release();
-    void Update(s32 a1);
+    void Update(s32 frames);
     void Draw();
     void SetPosition(s32 a1, s32 a2);
 
@@ -55,16 +55,16 @@ struct PartyAssistMenu {
     void Init();
     void Release();
     void LoadFiles();
-    void AddItem(s32 a1, BOOL a2);
+    void AddItem(s32 pokemonId, BOOL isPartner);
     BOOL UpdateSetup();
-    void Update(s32 a1);
+    void Update(s32 frames);
     void Draw();
     void Open();
     void Close();
     void CloseIfOpen();
-    s32 GetTouchedItem(s32 a1, s32 a2);
-    PartyAssistMenuItem *UpdateSetup_inline(s32 a1) {
-        return a1 < mItemCount ? &mItems[a1] : NULL;
+    s32 GetTouchedItem(s32 touchX, s32 touchY);
+    PartyAssistMenuItem *GetItem(s32 index) {
+        return index < mItemCount ? &mItems[index] : NULL;
     }
 
     /* 0000 */ u8 pad_00[0x4];

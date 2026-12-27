@@ -22,7 +22,7 @@ struct MessageBanner {
     ~MessageBanner();
     void Update();
     void Draw();
-    void Start(s32 a1);
+    void Start(s32 kind);
     void Release();
     void LoadDefaultKind();
     void LoadKind22();

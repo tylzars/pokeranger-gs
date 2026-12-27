@@ -339,7 +339,7 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
     struct AvalancheParticle *c = mParticles;
     s32 i;
 
-    angle = data_020c20bc_inline(0x10) << 0xd;
+    angle = RandGlobal16(0x10) << 0xd;
     for (i = 0; i < 0x40; i++) {
         b->mAlpha = 0x1f;
         b->mColor = 0x7fff;
@@ -370,22 +370,22 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
             c->mAcceleration.mY = 0x40;
         } else {
             s32 n = i - 8;
-            c->mStartDelayTimer = n / 4 * 0xc + 0x30 + data_020c20bc_inline(0x20);
+            c->mStartDelayTimer = n / 4 * 0xc + 0x30 + RandGlobal16(0x20);
             b->mX = n > 0x10 ? n % 3 * 0x18 + 0x40 : n % 4 * 0x40 - 0x20;
             b->mY = n / 4 * -8 - 0x40;
             c->mFallDistanceLimit = 0x1c0000;
             c->mFallDistance = 0;
             c->mUnk_0c = 0;
-            u16 dir = data_020c20bc_inline(0x20) * 0x40 + 0x3c00;
+            u16 dir = RandGlobal16(0x20) * 0x40 + 0x3c00;
             s64 cos = FX_SinCosTable_[(dir >> 4 << 1) + 1];
             s64 sin = FX_SinCosTable_[dir >> 4 << 1];
             c->mVelocity.mX = MUL_FIXED12_ROUNDED(0x1400, cos);
             c->mVelocity.mY = MUL_FIXED12_ROUNDED(0x1400, sin);
-            s32 speed = MUL_FIXED12_ROUNDED((data_020c20bc_inline(0) & 0x7fff) >> 3, 0x200) + 0x40;
+            s32 speed = MUL_FIXED12_ROUNDED((RandGlobal16(0) & 0x7fff) >> 3, 0x200) + 0x40;
             c->mAcceleration.mX = MUL_FIXED12_ROUNDED(cos, speed);
             c->mAcceleration.mY = MUL_FIXED12_ROUNDED(sin, speed);
         }
-        c->mTrailFrames = data_020c20bc_inline(0x40);
+        c->mTrailFrames = RandGlobal16(0x40);
         b->mPosition.mX = b->mX << 0xc;
         b->mPosition.mY = b->mY << 0xc;
         b++;
@@ -397,7 +397,7 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
 
     struct AvalancheSprite *d = mTrailSprites;
     struct AvalancheTrail *e = mTrails;
-    data_020c20bc_inline(0);
+    RandGlobal16(0);
     for (i = 0; i < 0x40; i++) {
         d->mAlpha = 0x1f;
         d->mColor = 0x7fff;
@@ -412,11 +412,11 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
     }
 }
 
-static inline void AdvanceParticlesAndTrails_inline(struct Vec2 *a, const struct Vec2 &b) {
-    s32 x = a->mX + b.mX;
-    s32 y = a->mY + b.mY;
-    a->mX = x;
-    a->mY = y;
+static inline void AddToVec2(struct Vec2 *vector, const struct Vec2 &offset) {
+    s32 x = vector->mX + offset.mX;
+    s32 y = vector->mY + offset.mY;
+    vector->mX = x;
+    vector->mY = y;
 }
 
 void CEnvEffectAvalanche::AdvanceParticlesAndTrails() {
@@ -435,9 +435,9 @@ void CEnvEffectAvalanche::AdvanceParticlesAndTrails() {
         } else {
             struct Vec2 pos = sprite->mPosition;
             if (particle->mFallDistance < particle->mFallDistanceLimit) {
-                AdvanceParticlesAndTrails_inline(&pos, particle->mVelocity);
+                AddToVec2(&pos, particle->mVelocity);
                 particle->mFallDistance += particle->mVelocity.mY;
-                AdvanceParticlesAndTrails_inline(&particle->mVelocity, particle->mAcceleration);
+                AddToVec2(&particle->mVelocity, particle->mAcceleration);
                 if (particle->mVelocity.mY >= 0x2800) {
                     particle->mVelocity.mY = 0x2800;
                 }
@@ -468,11 +468,11 @@ void CEnvEffectAvalanche::AdvanceParticlesAndTrails() {
             trailSprite->mAlpha = trail->mFade.mAlpha;
         }
         struct Vec2 pos = trailSprite->mPosition;
-        AdvanceParticlesAndTrails_inline(&pos, trail->mVelocity);
+        AddToVec2(&pos, trail->mVelocity);
         trailSprite->mPosition = pos;
         trailSprite->mX = pos.mX >> 0xc;
         trailSprite->mY = pos.mY >> 0xc;
-        AdvanceParticlesAndTrails_inline(&trail->mVelocity, trail->mAcceleration);
+        AddToVec2(&trail->mVelocity, trail->mAcceleration);
         if (trail->mVelocity.mY >= 0x2800) {
             trail->mVelocity.mY = 0x2800;
         }

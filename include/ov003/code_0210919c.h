@@ -32,16 +32,16 @@ class CSkyCaptureAddBrowserState : public CSkyState {
 public:
     CSkyCaptureAddBrowserState();
     ~CSkyCaptureAddBrowserState() {}
-    void ProcMain_inline(u8 a1) {
-        mState = a1;
+    void SetState(u8 state) {
+        mState = state;
         mUnused14 = 0;
     }
-    virtual void Enter(CStaffrollContext *a1);
-    virtual void Proc(class CSkyContext *a1, s32 a2);
+    virtual void Enter(CStaffrollContext *context);
+    virtual void Proc(class CSkyContext *context, s32 frames);
     virtual void Draw();
     virtual void UpdateAfterVBlank();
-    virtual void Leave(class CSkyContext *a1);
-    BOOL ProcMain(CSkyContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
+    virtual void Leave(class CSkyContext *context);
+    BOOL ProcMain(CSkyContext *context, s32 frames, class CCaptureCommandManage *commandManage, u8 *command);
 
     /* 04 */ struct LoadedMessageFile *mMessageFile;
     /* 08 */ struct Unkov003_020fb8a8C *mAddList;

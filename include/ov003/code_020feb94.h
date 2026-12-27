@@ -22,16 +22,16 @@ class CCommuCaptureContext : public CCaptureContext {
 public:
     CCommuCaptureContext() : mCommuIcon(NULL), mTouchData(NULL), mUnused20C(0), mIsCapturing(FALSE), mUnused218(0) {}
     void RestartCapture();
-    void LoadCapture(struct CaptureParentSnapshot *a1, BOOL a2);
+    void LoadCapture(struct CaptureParentSnapshot *info, BOOL isHost);
     void SetupMemberPlayers();
     BOOL UpdateOwnCommand();
-    void AddMember(s32 a1);
+    void AddMember(s32 memberIndex);
     BOOL AddJoinedMembers();
     void AdvanceUnusedState();
     virtual ~CCommuCaptureContext() {}
-    virtual void Init(struct Unk01ff8050B **a1);
+    virtual void Init(struct Unk01ff8050B **scene);
     virtual void Term();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
     virtual void InitManagers();
     virtual void SetupCapture();
@@ -98,20 +98,20 @@ public:
     CCommuCapturePlayer();
     virtual ~CCommuCapturePlayer();
     virtual s32 GetGaugeValue();
-    virtual void SetGaugeValue(s32 a1);
+    virtual void SetGaugeValue(s32 value);
     virtual s32 GetGaugeMax();
-    virtual void SetGaugeMax(s32 a1);
+    virtual void SetGaugeMax(s32 max);
     virtual s32 GetSecondGaugeValue();
-    virtual void StoreSecondGaugeValue(s32 a1);
+    virtual void StoreSecondGaugeValue(s32 value);
     virtual s32 GetSecondGaugeMax();
-    virtual void SetSecondGaugeMax(s32 a1);
-    virtual void OnPokemonCaptured(CCapturePokemon *a1);
+    virtual void SetSecondGaugeMax(s32 max);
+    virtual void OnPokemonCaptured(CCapturePokemon *pokemon);
 };
 
 class CCommuCapturePokemonNormalState : public CCapturePokemonNormalState {
 public:
     CCommuCapturePokemonNormalState();
-    virtual void Update(s32 a1, class CCapturePokemon *a2);
+    virtual void Update(s32 frames, class CCapturePokemon *pokemon);
 };
 
 class CSkyState {
@@ -121,7 +121,7 @@ public:
     virtual void UpdateAfterContext(class CSkyContext *context, s32 frames) {}
     virtual void Draw() = 0;
     virtual void UpdateAfterVBlank() {}
-    virtual void Leave(class CSkyContext *a1) = 0;
+    virtual void Leave(class CSkyContext *context) = 0;
     virtual void UpdateBeforeProc(class CSkyContext *context, s32 frames) {}
 };
 
@@ -140,18 +140,18 @@ struct CommuDataManagerView {
 #define SKY_CAMERA_FOLLOW_ROLL 8
 // The camera of the sky scene: looks at mTarget from mDistance away at the angles mAngles (x pitch, y yaw, z roll)
 struct SkyCamera {
-    void UpdateCameras(s32 a1);
+    void UpdateCameras(s32 frames);
     SkyCamera();
     ~SkyCamera();
-    void Init(s32 a1, struct Vec3 *a2);
-    void Update(s32 a1);
+    void Init(s32 pitch, struct Vec3 *target);
+    void Update(s32 frames);
     void UpdateMatrices();
-    BOOL ProjectToScreen(struct Vec3 *a1, s32 *a2, s32 *a3);
-    void ScreenToWorld(struct Vec2 *a1, s32 a2, struct Vec3 *a3);
-    s32 GetViewDepth(struct Vec3 *a1);
-    s32 GetFlatDepthFromTarget(struct Vec3 *a1);
-    void StartPitchChange(s32 a1, s32 a2);
-    void InitCamera(s32 a1, s32 a2, struct Vec3 *a3);
+    BOOL ProjectToScreen(struct Vec3 *point, s32 *screenX, s32 *screenY);
+    void ScreenToWorld(struct Vec2 *screenPos, s32 depth, struct Vec3 *outPoint);
+    s32 GetViewDepth(struct Vec3 *point);
+    s32 GetFlatDepthFromTarget(struct Vec3 *point);
+    void StartPitchChange(s32 goalPitch, s32 frameCount);
+    void InitCamera(s32 index, s32 pitch, struct Vec3 *target);
 
     /* 000 */ s32 mFlags;
     /* 004 */ struct Camera mUnused04;

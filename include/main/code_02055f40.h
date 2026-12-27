@@ -96,22 +96,22 @@ struct SkillEffectRecord {
 #define POKEMON_SEND_NEW 0x80
 class CFieldWildPokemon : public CFieldPokemon {
 public:
-    void UpdateAnimSequence(s32 a1);
-    void UpdateJumpAttack(s32 a1);
-    void UpdateJumpAttack_inline(s32 a1, s32 a2) {
-        if (a1 >= 0) {
-            SetAnim(8 << a1, 0);
+    void UpdateAnimSequence(s32 elapsedFrames);
+    void UpdateJumpAttack(s32 elapsedFrames);
+    void SetParamAnim(s32 animIndex, s32 fallbackAnimId) {
+        if (animIndex >= 0) {
+            SetAnim(8 << animIndex, 0);
         } else {
-            SetAnim(a2, 0);
+            SetAnim(fallbackAnimId, 0);
         }
     }
-    void UpdateAngleAnim(s32 a1);
-    void UpdateFallAttack(s32 a1);
-    void UpdateFlyByAttack(s32 a1);
-    s32 UpdateRunaway(s32 a);
-    void FleeToRunawaySpot(s32 a1, BOOL a2);
-    BOOL FindFleeTarget(struct Vec2 *a);
-    BOOL TryKnockBackPlayer(s32 a1, s32 a2);
+    void UpdateAngleAnim(s32 elapsedFrames);
+    void UpdateFallAttack(s32 elapsedFrames);
+    void UpdateFlyByAttack(s32 elapsedFrames);
+    s32 UpdateRunaway(s32 elapsedFrames);
+    void FleeToRunawaySpot(s32 areaIndex, BOOL playsStream);
+    BOOL FindFleeTarget(struct Vec2 *outTarget);
+    BOOL TryKnockBackPlayer(s32 playerIndex, s32 damage);
     BOOL IsActionDone();
     BOOL IsDisabledOrInParty();
     void DisableLinkedTarget();
@@ -119,54 +119,54 @@ public:
     class CFieldTargetObject *FindLinkedTarget();
     CFieldWildPokemon();
     virtual ~CFieldWildPokemon();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 elapsedFrames);
     virtual void Draw();
     virtual void Reset();
-    virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
-    virtual void SaveState(struct ActorSaveState *a1);
-    virtual void RestoreState(struct ActorSaveState *a1);
-    virtual void SetBehaviorIndex(s32 a1);
+    virtual void StartMoveBySpeed(struct Vec2 *goal, s32 speed);
+    virtual void SaveState(struct ActorSaveState *actorState);
+    virtual void RestoreState(struct ActorSaveState *actorState);
+    virtual void SetBehaviorIndex(s32 index);
     virtual s32 IsShown();
-    virtual void StartAction(s32 a1);
-    virtual void StartMoveToPointAtSpeed(struct Vec2 *a1, s32 a2);
-    virtual void StartWait(s32 a);
-    virtual void StartWaitFacing(s32 a);
-    virtual void StartJumpToPlayer(s32 a1);
-    virtual void StartJumpToPoint(struct Vec2 *a1);
-    virtual void StartJumpAttackAtPlayer(s32 a1);
-    virtual void StartJumpAttackAtPoint(struct Vec2 *a1);
-    virtual void StartAim(s32 a1);
-    virtual void StartChargeAtPlayer(s32 a1);
-    virtual void StartChargeToPoint(struct Vec2 *a1);
-    virtual void StartAngleAnimAtPlayer(s32 a1);
-    virtual void StartAngleAnimAtPoint(struct Vec2 *a1);
-    virtual void StartAngleAnim(s32 a1);
-    virtual void StartSkillAtPlayer(s32 a1);
-    virtual void StartSkillAtPoint(struct Vec2 *a1);
-    virtual void StartSkillAtAngle(s32 a1);
+    virtual void StartAction(s32 actionState);
+    virtual void StartMoveToPointAtSpeed(struct Vec2 *goal, s32 speed);
+    virtual void StartWait(s32 frameCount);
+    virtual void StartWaitFacing(s32 angle);
+    virtual void StartJumpToPlayer(s32 playerIndex);
+    virtual void StartJumpToPoint(struct Vec2 *goal);
+    virtual void StartJumpAttackAtPlayer(s32 playerIndex);
+    virtual void StartJumpAttackAtPoint(struct Vec2 *goal);
+    virtual void StartAim(s32 playerIndex);
+    virtual void StartChargeAtPlayer(s32 playerIndex);
+    virtual void StartChargeToPoint(struct Vec2 *goal);
+    virtual void StartAngleAnimAtPlayer(s32 playerIndex);
+    virtual void StartAngleAnimAtPoint(struct Vec2 *goal);
+    virtual void StartAngleAnim(s32 angle);
+    virtual void StartSkillAtPlayer(s32 playerIndex);
+    virtual void StartSkillAtPoint(struct Vec2 *goal);
+    virtual void StartSkillAtAngle(s32 angle);
     BOOL IsAnimDone();
-    void StartBehavior(s32 a1);
+    void StartBehavior(s32 behavior);
     void ResetScriptAndParam();
     void ApplyPokeParam();
     void CreateAttachedSkill();
-    BOOL SetActScript(struct ScriptBlock *a1);
-    BOOL SetHideScript(struct ScriptBlock *a1);
-    void UpdateAction(s32 a1);
+    BOOL SetActScript(struct ScriptBlock *script);
+    BOOL SetHideScript(struct ScriptBlock *script);
+    void UpdateAction(s32 elapsedFrames);
     void CheckSkillHitPlayer();
     void CallActScript();
     BOOL CallActScriptInit();
     BOOL CallHideScriptInit();
-    void UpdateJumpToTarget(s32 a1);
-    void UpdateAimAnim(s32 a1);
-    void UpdateChargeAttack(s32 a1);
-    void UpdateSkillAttack(s32 a1);
-    void UpdateShortJump(s32 a1);
-    void SetActKind(s32 a1);
+    void UpdateJumpToTarget(s32 elapsedFrames);
+    void UpdateAimAnim(s32 elapsedFrames);
+    void UpdateChargeAttack(s32 elapsedFrames);
+    void UpdateSkillAttack(s32 elapsedFrames);
+    void UpdateShortJump(s32 elapsedFrames);
+    void SetActKind(s32 actKind);
     BOOL CanContactPlayer();
-    void StartMoveByFrames(Vec2 *a1, s32 a2);
-    void MoveToPoint(struct Vec2 *a1);
+    void StartMoveByFrames(Vec2 *goal, s32 frameCount);
+    void MoveToPoint(struct Vec2 *goal);
     void FreeRunawaySpot();
-    void SetBehavior(s32 a1, s32 a2);
+    void SetBehavior(s32 index, s32 behavior);
 
     /* 0864 */ struct ScriptBlock *mActScript;
     /* 0868 */ struct ScriptBlock *mHideScript;
@@ -223,23 +223,24 @@ class CCommuPokemon : public CFieldWildPokemon {
 public:
     CCommuPokemon() : mUnk_1028(0x14000) {}
     virtual ~CCommuPokemon() {}
-    virtual void Update(s32 a1);
-    virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
-    virtual void StartWait(s32 a1);
-    virtual void StartWaitFacing(s32 a1);
-    virtual void SetupAtPosition(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct ActorData *a6, s32 a7);
-    virtual void func_v35(s32 a1);
+    virtual void Update(s32 elapsedFrames);
+    virtual void StartMoveBySpeed(struct Vec2 *goal, s32 speed);
+    virtual void StartWait(s32 frameCount);
+    virtual void StartWaitFacing(s32 angle);
+    virtual void SetupAtPosition(s32 a1, s32 a2, s32 angle, s32 roamX, s32 roamY, struct ActorData *actorData,
+                                 s32 animId);
+    virtual void func_v35(s32 arg);
     virtual void SpawnFloorEffect() {}
-    virtual void StartAction(s32 a1);
-    virtual void StartMoveToPointAtSpeed(struct Vec2 *a1, s32 a2);
-    virtual void StartJumpToPlayer(s32 a1);
-    virtual void StartJumpAttackAtPoint(struct Vec2 *a1);
-    virtual void StartAim(s32 a1);
-    virtual void StartChargeToPoint(struct Vec2 *a1);
-    virtual void StartAngleAnimAtPlayer(s32 a1);
-    virtual void StartAngleAnim(s32 a1);
-    virtual void StartSkillAtPoint(struct Vec2 *a1);
-    virtual void StartSkillAtAngle(s32 a1);
+    virtual void StartAction(s32 actionState);
+    virtual void StartMoveToPointAtSpeed(struct Vec2 *goal, s32 speed);
+    virtual void StartJumpToPlayer(s32 playerIndex);
+    virtual void StartJumpAttackAtPoint(struct Vec2 *goal);
+    virtual void StartAim(s32 playerIndex);
+    virtual void StartChargeToPoint(struct Vec2 *goal);
+    virtual void StartAngleAnimAtPlayer(s32 playerIndex);
+    virtual void StartAngleAnim(s32 angle);
+    virtual void StartSkillAtPoint(struct Vec2 *goal);
+    virtual void StartSkillAtAngle(s32 angle);
     void StartReceiverStream();
 
 // POKEMON_SEND_* code set by the last Start call that has one, written into the Pokemon record

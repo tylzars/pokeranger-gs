@@ -18,7 +18,7 @@ class CCapturePokemonNormalState : public CCapturePokemonState {
 public:
     CCapturePokemonNormalState();
     virtual void Reset();
-    virtual void Update(s32 a1, class CCapturePokemon *a2);
+    virtual void Update(s32 frames, class CCapturePokemon *pokemon);
 
     /* 0c */ s32 mUnused0C;
     /* 10 */ s32 mUnused10;

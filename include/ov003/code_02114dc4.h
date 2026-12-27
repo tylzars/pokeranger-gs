@@ -11,8 +11,8 @@ struct SkyCaption;
 struct SkyCaption {
     SkyCaption();
     ~SkyCaption();
-    void StartFade(s32 a1, s32 a2);
-    void Print(u32 a1, s32 a2, s32 a3, s32 a4);
+    void StartFade(s32 alpha, s32 frames);
+    void Print(u32 fileId, s32 messageIndex, s32 a3, s32 a4);
 
     /* 00 */ s32 mFadeFrames;
     /* 04 */ s32 mFadeFrameCount;

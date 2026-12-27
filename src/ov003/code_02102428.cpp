@@ -340,7 +340,7 @@ s32 RequestSkyToFieldSceneSyscall(s32 *args) {
 }
 
 s32 GetPlayerSexSyscallTwin(void) {
-    return gSaveData.GetSaveValue_inline()->mPlayerSex & 0xff;
+    return gSaveData.GetBlock()->mPlayerSex & 0xff;
 }
 
 s32 RunSkyScriptFunctionSyscall(s32 *args) {

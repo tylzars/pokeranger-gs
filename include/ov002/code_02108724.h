@@ -38,9 +38,9 @@ public:
     virtual void DrawScreen();
     virtual void NopScreen();
     virtual void UpdateAfterVBlank();
-    void SetMatchMarkerVisible(s32 a1, BOOL a2);
-    void SetPartyMemberMatched(s32 a1, BOOL a2);
-    void SetPartyButtonVisible(s32 a1, BOOL a2);
+    void SetMatchMarkerVisible(s32 index, BOOL isVisible);
+    void SetPartyMemberMatched(s32 index, BOOL isMatched);
+    void SetPartyButtonVisible(s32 index, BOOL isVisible);
 
     /* 0008 */ MenuManager mMenuManager;
     /* 2390 */ s32 mLoadStep;

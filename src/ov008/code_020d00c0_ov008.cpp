@@ -79,7 +79,7 @@ void CBrowserScene::InitGraphics() {
     struct BgControlParams bgParams;
 
     bgControl.SetBg(0);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0;
@@ -87,7 +87,7 @@ void CBrowserScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(1);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 1;
@@ -95,7 +95,7 @@ void CBrowserScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(2);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 2;
@@ -103,7 +103,7 @@ void CBrowserScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(3);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 3;
@@ -677,15 +677,13 @@ BOOL CBrowserScene::MoveCellCursor() {
     CPadKey *padKey = gKeyInput.GetPadKey();
     switch (mViewKind) {
         case BROWSER_VIEW_GROUP:
-            if ((padKey->func_ov016_020d0b0c_inline(0x40) || padKey->func_ov016_020d0b0c_inline2(0x40)) &&
-                mCursorIndex > 4) {
+            if ((padKey->GetPressedKeys(0x40) || padKey->GetRepeatedKeys(0x40)) && mCursorIndex > 4) {
                 soundManager->StartSeqArc(0xf2);
                 mCursorIndex -= 5;
                 mMenuManager.SetComponentPosition(0, 11, groupX[mCursorIndex], groupY[mCursorIndex]);
                 return TRUE;
             }
-            if ((padKey->func_ov016_020d0b0c_inline(0x80) || padKey->func_ov016_020d0b0c_inline2(0x80)) &&
-                mCursorIndex < 5) {
+            if ((padKey->GetPressedKeys(0x80) || padKey->GetRepeatedKeys(0x80)) && mCursorIndex < 5) {
                 soundManager->StartSeqArc(0xf2);
                 mCursorIndex += 5;
                 if (mCursorIndex == 9) {
@@ -694,15 +692,15 @@ BOOL CBrowserScene::MoveCellCursor() {
                 mMenuManager.SetComponentPosition(0, 11, groupX[mCursorIndex], groupY[mCursorIndex]);
                 return TRUE;
             }
-            if ((padKey->func_ov016_020d0b0c_inline(0x10) || padKey->func_ov016_020d0b0c_inline2(0x10)) &&
-                mCursorIndex != 4 && mCursorIndex != 8) {
+            if ((padKey->GetPressedKeys(0x10) || padKey->GetRepeatedKeys(0x10)) && mCursorIndex != 4 &&
+                mCursorIndex != 8) {
                 soundManager->StartSeqArc(0xf2);
                 mCursorIndex += 1;
                 mMenuManager.SetComponentPosition(0, 11, groupX[mCursorIndex], groupY[mCursorIndex]);
                 return TRUE;
             }
-            if ((padKey->func_ov016_020d0b0c_inline(0x20) || padKey->func_ov016_020d0b0c_inline2(0x20)) &&
-                mCursorIndex != 0 && mCursorIndex != 5) {
+            if ((padKey->GetPressedKeys(0x20) || padKey->GetRepeatedKeys(0x20)) && mCursorIndex != 0 &&
+                mCursorIndex != 5) {
                 soundManager->StartSeqArc(0xf2);
                 mCursorIndex -= 1;
                 mMenuManager.SetComponentPosition(0, 11, groupX[mCursorIndex], groupY[mCursorIndex]);
@@ -710,29 +708,27 @@ BOOL CBrowserScene::MoveCellCursor() {
             }
             break;
         case BROWSER_VIEW_ASSIST:
-            if ((padKey->func_ov016_020d0b0c_inline(0x40) || padKey->func_ov016_020d0b0c_inline2(0x40)) &&
-                mCursorIndex > 5) {
+            if ((padKey->GetPressedKeys(0x40) || padKey->GetRepeatedKeys(0x40)) && mCursorIndex > 5) {
                 soundManager->StartSeqArc(0xf2);
                 mCursorIndex -= 6;
                 mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
                 return TRUE;
             }
-            if ((padKey->func_ov016_020d0b0c_inline(0x80) || padKey->func_ov016_020d0b0c_inline2(0x80)) &&
-                mCursorIndex < 12) {
+            if ((padKey->GetPressedKeys(0x80) || padKey->GetRepeatedKeys(0x80)) && mCursorIndex < 12) {
                 soundManager->StartSeqArc(0xf2);
                 mCursorIndex += 6;
                 mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
                 return TRUE;
             }
-            if ((padKey->func_ov016_020d0b0c_inline(0x10) || padKey->func_ov016_020d0b0c_inline2(0x10)) &&
-                mCursorIndex != 5 && mCursorIndex != 11 && mCursorIndex != 17) {
+            if ((padKey->GetPressedKeys(0x10) || padKey->GetRepeatedKeys(0x10)) && mCursorIndex != 5 &&
+                mCursorIndex != 11 && mCursorIndex != 17) {
                 soundManager->StartSeqArc(0xf2);
                 mCursorIndex += 1;
                 mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
                 return TRUE;
             }
-            if ((padKey->func_ov016_020d0b0c_inline(0x20) || padKey->func_ov016_020d0b0c_inline2(0x20)) &&
-                mCursorIndex != 0 && mCursorIndex != 6 && mCursorIndex != 12) {
+            if ((padKey->GetPressedKeys(0x20) || padKey->GetRepeatedKeys(0x20)) && mCursorIndex != 0 &&
+                mCursorIndex != 6 && mCursorIndex != 12) {
                 soundManager->StartSeqArc(0xf2);
                 mCursorIndex -= 1;
                 mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
@@ -740,15 +736,13 @@ BOOL CBrowserScene::MoveCellCursor() {
             }
             break;
         case BROWSER_VIEW_FIELD_MOVE:
-            if ((padKey->func_ov016_020d0b0c_inline(0x40) || padKey->func_ov016_020d0b0c_inline2(0x40)) &&
-                mCursorIndex > 5) {
+            if ((padKey->GetPressedKeys(0x40) || padKey->GetRepeatedKeys(0x40)) && mCursorIndex > 5) {
                 soundManager->StartSeqArc(0xf2);
                 mCursorIndex -= 6;
                 mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
                 return TRUE;
             }
-            if ((padKey->func_ov016_020d0b0c_inline(0x80) || padKey->func_ov016_020d0b0c_inline2(0x80)) &&
-                mCursorIndex < 6) {
+            if ((padKey->GetPressedKeys(0x80) || padKey->GetRepeatedKeys(0x80)) && mCursorIndex < 6) {
                 soundManager->StartSeqArc(0xf2);
                 mCursorIndex += 6;
                 if (mCursorIndex == 11) {
@@ -757,8 +751,8 @@ BOOL CBrowserScene::MoveCellCursor() {
                 mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
                 return TRUE;
             }
-            if ((padKey->func_ov016_020d0b0c_inline(0x10) || padKey->func_ov016_020d0b0c_inline2(0x10)) &&
-                mCursorIndex != 5 && mCursorIndex != 11 && mCursorIndex != 17) {
+            if ((padKey->GetPressedKeys(0x10) || padKey->GetRepeatedKeys(0x10)) && mCursorIndex != 5 &&
+                mCursorIndex != 11 && mCursorIndex != 17) {
                 soundManager->StartSeqArc(0xf2);
                 mCursorIndex += 1;
                 if (mCursorIndex == 11) {
@@ -767,8 +761,8 @@ BOOL CBrowserScene::MoveCellCursor() {
                 mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
                 return TRUE;
             }
-            if ((padKey->func_ov016_020d0b0c_inline(0x20) || padKey->func_ov016_020d0b0c_inline2(0x20)) &&
-                mCursorIndex != 0 && mCursorIndex != 6 && mCursorIndex != 12) {
+            if ((padKey->GetPressedKeys(0x20) || padKey->GetRepeatedKeys(0x20)) && mCursorIndex != 0 &&
+                mCursorIndex != 6 && mCursorIndex != 12) {
                 soundManager->StartSeqArc(0xf2);
                 mCursorIndex -= 1;
                 mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);

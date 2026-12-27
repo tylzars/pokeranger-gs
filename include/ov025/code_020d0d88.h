@@ -18,10 +18,10 @@ class CDoubleScreenObjectManage : public CActorManage {
 public:
     CDoubleScreenObjectManage() : mUpdatingObjectId(-1) {}
     virtual ~CDoubleScreenObjectManage() {}
-    virtual void UpdateActors(s32 a1);
+    virtual void UpdateActors(s32 frames);
     virtual CActor *CreateActor();
     void InitObjects();
-    CDoubleScreenObject *SpawnObject(s32 a1, s32 a2);
+    CDoubleScreenObject *SpawnObject(s32 objectIndex, s32 fileId);
 
     /* 14 */ s32 mUpdatingObjectId;
 };

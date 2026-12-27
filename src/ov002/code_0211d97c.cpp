@@ -117,36 +117,36 @@ ScriptSyscallFunc gWildPokemonSyscalls[90] = {
 };
 
 s32 SetScriptByteSyscall(s32 *args) {
-    gSaveData.GetSaveValue_inline()->mUnk_1dfe = *args;
+    gSaveData.GetBlock()->mUnk_1dfe = *args;
     return 0;
 }
 
 s32 GetOtherScriptByteSyscall(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_1dff;
+    return gSaveData.GetBlock()->mUnk_1dff;
 }
 
 s32 SetOtherScriptByteSyscall(s32 *args) {
-    gSaveData.GetSaveValue_inline()->mUnk_1dff = *args;
+    gSaveData.GetBlock()->mUnk_1dff = *args;
     return 0;
 }
 
 s32 ClearJumpPointNoButtonSyscall(void) {
 
-    gSaveData.GetSaveValue_inline()->mUnk_00_7 = FALSE;
+    gSaveData.GetBlock()->mUnk_00_7 = FALSE;
     return 0;
 }
 
 s32 SetRangerNetSaveByteSyscall(s32 *args) {
-    gSaveData.GetSaveValue_inline()->mUnk_18c4 = *args;
+    gSaveData.GetBlock()->mUnk_18c4 = *args;
     return 0;
 }
 
 s32 GetRangerNetSaveByteSyscall(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_18c4;
+    return gSaveData.GetBlock()->mUnk_18c4;
 }
 
 s32 GetStoredMultiQuestStateSyscall(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_1def;
+    return gSaveData.GetBlock()->mUnk_1def;
 }
 
 s32 GetFieldPlayerCount(void) {
@@ -467,7 +467,7 @@ s32 StartPokemonPlayerAngleAnimSyscall(CFieldWildPokemon **args) {
     CFieldWildPokemon *pokemon;
 
     pokemon = *args;
-    pokemon->mMover.StartMoveByFrames_inline();
+    pokemon->mMover.HoldPosition();
     pokemon->StartAngleAnimAtPlayer(pokemon->mTargetPlayerIndex);
     return 0;
 }
@@ -476,7 +476,7 @@ s32 StartPokemonPlayerSkillSyscall(CFieldWildPokemon **args) {
     CFieldWildPokemon *pokemon;
 
     pokemon = *args;
-    pokemon->mMover.StartMoveByFrames_inline();
+    pokemon->mMover.HoldPosition();
     pokemon->StartSkillAtPlayer(pokemon->mTargetPlayerIndex);
     return 0;
 }
@@ -486,7 +486,7 @@ s32 StartPokemonPointAngleAnimSyscall(struct PokemonPointSyscallArgs *args) {
     Vec2 goal;
 
     pokemon = args->mPokemon;
-    pokemon->mMover.StartMoveByFrames_inline();
+    pokemon->mMover.HoldPosition();
     s32 goalY = args->mY;
     goal.mX = args->mX;
     goal.mY = goalY;
@@ -499,7 +499,7 @@ s32 StartPokemonPointSkillSyscall(struct PokemonPointSyscallArgs *args) {
     Vec2 goal;
 
     pokemon = args->mPokemon;
-    pokemon->mMover.StartMoveByFrames_inline();
+    pokemon->mMover.HoldPosition();
     s32 goalY = args->mY;
     goal.mX = args->mX;
     goal.mY = goalY;
@@ -511,7 +511,7 @@ s32 StartPokemonAngleAnimSyscall(struct PokemonValueSyscallArgs *args) {
     CFieldWildPokemon *pokemon;
 
     pokemon = args->mPokemon;
-    pokemon->mMover.StartMoveByFrames_inline();
+    pokemon->mMover.HoldPosition();
     pokemon->StartAngleAnim((u16) args->mValue);
     return 0;
 }
@@ -520,7 +520,7 @@ s32 StartPokemonAngleSkillSyscall(struct PokemonValueSyscallArgs *args) {
     CFieldWildPokemon *pokemon;
 
     pokemon = args->mPokemon;
-    pokemon->mMover.StartMoveByFrames_inline();
+    pokemon->mMover.HoldPosition();
     pokemon->StartSkillAtAngle((u16) args->mValue);
     return 0;
 }
@@ -529,7 +529,7 @@ s32 StartPokemonFlyBySyscall(CFieldWildPokemon **args) {
     CFieldWildPokemon *pokemon;
 
     pokemon = *args;
-    pokemon->mMover.StartMoveByFrames_inline();
+    pokemon->mMover.HoldPosition();
     pokemon->StartAction(POKEMON_ACTION_FLY_BY);
     return 0;
 }

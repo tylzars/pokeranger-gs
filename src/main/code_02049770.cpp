@@ -526,7 +526,7 @@ BOOL WhStartScan(void) {
     } else {
         gWhScanParam.mChannel = channel;
     }
-    gWhScanParam.mMaxChannelTime = data_020c20bc_inline(0x1e) + 0xf;
+    gWhScanParam.mMaxChannelTime = RandGlobal16(0x1e) + 0xf;
     gWhScanParam.mScanBuf = &gWhBssDesc;
     result = WM_StartScan(WhStartScanCallback, &gWhScanParam);
     if (result == 2) {
@@ -1277,7 +1277,7 @@ BOOL WhConnectAsParentTwin(s32 connectMode, s32 tgid, s32 channel) {
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
     gWhParentParam.mTgid = tgid;
     gWhParentParam.mChannel = channel;
-    gWhParentParam.mBeaconPeriod = data_020c20bc_inline(0x1e) + 0xa;
+    gWhParentParam.mBeaconPeriod = RandGlobal16(0x1e) + 0xa;
     gWhParentParam.mParentMaxSize = 0x1a4;
     gWhParentParam.mChildMaxSize = 0x68;
     gWhParentParam.mMaxEntry = 3;

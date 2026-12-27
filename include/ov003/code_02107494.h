@@ -27,24 +27,24 @@ public:
     class CDrawWindow : public CDrawable {
     public:
         CDrawWindow(CActor *a1) : mActor(a1) {}
-        virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-        virtual void SubmitDraw(IDrawableListener *a1);
+        virtual s32 SetupDraw(s32 depth, struct Vec2 *a2);
+        virtual void SubmitDraw(IDrawableListener *listener);
 
         /* 0c */ CActor *mActor;
     };
 
     CSkyObjMessage();
-    void InitText(s32 a1, s32 a2);
+    void InitText(s32 fontId, s32 clearColor);
     void ReleaseText();
-    void SetupActor(class CActorDataManage *a1);
+    void SetupActor(class CActorDataManage *actorDataManage);
     void ArrangeText();
-    void PrintMessage(const u8 *a1, s32 a2);
-    void SetMessagePosition(s32 a1, s32 a2, BOOL a3);
-    void SetTextBoxPosition(Vec2 *a1);
-    void StartMessageMove(Vec2 *a1, s32 a2, BOOL a3);
-    s32 MeasureText(const u8 *a1);
+    void PrintMessage(const u8 *message, s32 color);
+    void SetMessagePosition(s32 a1, s32 a2, BOOL isCentered);
+    void SetTextBoxPosition(Vec2 *position);
+    void StartMessageMove(Vec2 *position, s32 frameCount, BOOL isCentered);
+    s32 MeasureText(const u8 *message);
     virtual ~CSkyObjMessage();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
     virtual void Enable();
     virtual void Disable();
@@ -64,10 +64,10 @@ public:
     SkyAreaMessage();
     ~SkyAreaMessage();
     void Init();
-    void SetupActor(CActorDataManage *a1);
-    void Update(s32 a1);
+    void SetupActor(CActorDataManage *dataManage);
+    void Update(s32 frames);
     void Draw();
-    void RequestShow(s32 a1, s32 a2);
+    void RequestShow(s32 messageIndex, s32 fieldIndex);
 
     /* 000 */ CActor mUnused00;
     /* 1d4 */ CSkyObjMessage mMessage;
@@ -81,16 +81,16 @@ class CSkyCaptureBeforeState : public CSkyState, private CActorManage {
 public:
     CSkyCaptureBeforeState();
     virtual void Draw();
-    virtual void Enter(CStaffrollContext *a1);
-    virtual void Proc(class CSkyContext *a1, s32 a2);
+    virtual void Enter(CStaffrollContext *context);
+    virtual void Proc(class CSkyContext *context, s32 frames);
     virtual void UpdateAfterVBlank();
-    virtual void Leave(class CSkyContext *a1);
+    virtual void Leave(class CSkyContext *context);
     virtual ~CSkyCaptureBeforeState();
     void ShowCaptureMessage();
     BOOL UpdateRise();
-    void AddFirstGroupPokemon(CSkyContext *a1);
-    CSkyDirectionActor *func_ov003_02106bbc_inline(u32 a) {
-        return (CSkyDirectionActor *) CActorManage::GetActor(a);
+    void AddFirstGroupPokemon(CSkyContext *skyContext);
+    CSkyDirectionActor *GetDirectionActor(u32 index) {
+        return (CSkyDirectionActor *) CActorManage::GetActor(index);
     }
 
     /* 018 */ s32 mState;

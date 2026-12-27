@@ -17,12 +17,12 @@ class CDemoErrorState : public CDemoState {
 public:
     CDemoErrorState();
     ~CDemoErrorState() {}
-    virtual void Enter(CDemoContext *a1);
-    virtual void Proc(CDemoContext *a1, s32 a2);
+    virtual void Enter(CDemoContext *context);
+    virtual void Proc(CDemoContext *contextParam, s32 frames);
     virtual void Draw();
     virtual void UpdateAfterVBlank();
-    virtual void Leave(CDemoContext *a1);
-    void ReleaseResources(CDemoContext *a1);
+    virtual void Leave(CDemoContext *context);
+    void ReleaseResources(CDemoContext *context);
 
     /* 4 */ s32 mState;
     /* 8 */ s32 mFadedInState;

@@ -12,8 +12,8 @@ class PartnerListTable {
 public:
     void NopPartnerListTable();
     void Unload();
-    void Load(s32 a1);
-    struct PartnerListRow *GetEntry(s32 a1);
+    void Load(s32 fileId);
+    struct PartnerListRow *GetEntry(s32 index);
 
     /* 00 */ CCsv2BinData mRows;
 };

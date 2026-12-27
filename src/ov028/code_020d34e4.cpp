@@ -695,14 +695,14 @@ void CDemoObjectManage::SpawnRisingGroup(s32 x, s32 y, s32 sortKey, s32 firstSlo
         CDemoObject *object = SpawnObject(firstSlot + i, 0x24e9, speedY >> 12, 5);
 
         object->mFixedSortKey = sortKey;
-        x += (data_020c20bc_inline(17) - 8) << 12;
-        y += (data_020c20bc_inline(8) + 8) << 12;
+        x += (RandGlobal16(17) - 8) << 12;
+        y += (RandGlobal16(8) + 8) << 12;
         object->SetPositionXY(x, y);
-        object->SetAnim(1 << data_020c20bc_inline(3), 0);
-        u16 degrees = data_020c20bc_inline(5);
-        u16 width = data_020c20bc_inline(9);
+        object->SetAnim(1 << RandGlobal16(3), 0);
+        u16 degrees = RandGlobal16(5);
+        u16 width = RandGlobal16(9);
         object->StartSway((u16) ((degrees << 16) / 360), width << 12);
-        object->mAnimSpeed = data_020c20bc_inline(0x1000) + 0x800;
+        object->mAnimSpeed = RandGlobal16(0x1000) + 0x800;
         object->mSpeed = speedY;
     }
 }

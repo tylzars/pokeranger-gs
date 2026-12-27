@@ -8,10 +8,10 @@ class CCapturePokemonScriptManage {
 public:
     CCapturePokemonScriptManage();
     virtual ~CCapturePokemonScriptManage();
-    struct ScriptBlock *GetScriptBlock(s32 a1);
+    struct ScriptBlock *GetScriptBlock(s32 fileId);
     BOOL Release();
     void Init();
-    BOOL LoadScript(s32 a1, s32 a2);
+    BOOL LoadScript(s32 index, s32 fileId);
     BOOL UnloadScripts();
 
     /* 4 */ struct CapturePokemonScriptSlot *mSlots;

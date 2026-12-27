@@ -86,7 +86,7 @@ void CCommuFieldUpperNormal::InitDisplay() {
     struct BgControlParams sp0;
 
     sp1c.SetBg(4);
-    sp0.SetControl_inline();
+    sp0.SetDefaults();
     sp0.mKind = BG_KIND_TEXT;
     sp0.mSizeCode = 2;
     sp0.mScreenBase = 7;
@@ -94,7 +94,7 @@ void CCommuFieldUpperNormal::InitDisplay() {
     sp0.mColorMode = 0;
     sp1c.SetControl(&sp0);
     sp1c.SetBg(5);
-    sp0.SetControl_inline();
+    sp0.SetDefaults();
     sp0.mKind = BG_KIND_TEXT;
     sp0.mSizeCode = 3;
     sp0.mScreenBase = 12;
@@ -102,7 +102,7 @@ void CCommuFieldUpperNormal::InitDisplay() {
     sp0.mColorMode = 0;
     sp1c.SetControl(&sp0);
     sp1c.SetBg(6);
-    sp0.SetControl_inline();
+    sp0.SetDefaults();
     sp0.mKind = BG_KIND_TEXT;
     sp0.mSizeCode = 2;
     sp0.mScreenBase = 14;
@@ -110,7 +110,7 @@ void CCommuFieldUpperNormal::InitDisplay() {
     sp0.mColorMode = 0;
     sp1c.SetControl(&sp0);
     sp1c.SetBg(7);
-    sp0.SetControl_inline();
+    sp0.SetDefaults();
     sp0.mKind = BG_KIND_TEXT;
     sp0.mSizeCode = 2;
     sp0.mScreenBase = 15;
@@ -136,8 +136,8 @@ void CCommuFieldUpperNormal::SetupWindows() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
 }
 
-static inline BOOL func_0204c5f8_inline3(ObjFiles *a) {
-    return a->mPaletteFile.mFileLoadState == 5;
+static inline BOOL IsPaletteFileLoaded(ObjFiles *files) {
+    return files->mPaletteFile.mFileLoadState == 5;
 }
 
 s32 CCommuFieldUpperNormal::LoadScreen() {
@@ -206,7 +206,7 @@ s32 CCommuFieldUpperNormal::LoadScreen() {
                 break;
             }
             files = mPaletteFiles;
-            if (!func_0204c5f8_inline3(files)) {
+            if (!IsPaletteFileLoaded(files)) {
                 break;
             }
             DC_FlushRange(files->mPaletteFile.GetRawData(), files->mPaletteFile.GetDataSize());
@@ -552,8 +552,8 @@ void CCommuFieldUpperNormal::UpdatePlayerSlot(s32 slot, s32 aid, s32 area, u16 o
     mGaugeEndButtons[slot]->mVisible = FALSE;
 }
 
-static inline u8 UpdatePlayerMapIcon_inline(s32 a0) {
-    return GetPlayerState(a0)->mAreaAndIcons & 0xf;
+static inline u8 GetPlayerArea(s32 playerIndex) {
+    return GetPlayerState(playerIndex)->mAreaAndIcons & 0xf;
 }
 
 void CCommuFieldUpperNormal::UpdatePlayerMapIcon(s32 slot, s32 state, s32 aid, s32 x, s32 y, s32 originX, s32 originY,
@@ -567,7 +567,7 @@ void CCommuFieldUpperNormal::UpdatePlayerMapIcon(s32 slot, s32 state, s32 aid, s
     mapY = 0;
     isShown = FALSE;
     button = mMapButtons[aid];
-    if (area == UpdatePlayerMapIcon_inline(aid)) {
+    if (area == GetPlayerArea(aid)) {
         mapX = gCommuMapCenterX + (x - originX) - 8;
         mapY = gCommuMapCenterY + (y - originY) - 8;
         isShown = TRUE;
@@ -627,22 +627,22 @@ void CCommuFieldUpperNormal::ChangePlayerSlot(s32 slot, s32 aid, s32 area, s32 o
     mShownSlotAids[slot] = aid;
 }
 
-static inline s32 UpdateExitMarkers_inline0(CommuPlayer *a0) {
-    return a0->mSavedY << 0xc;
+static inline s32 GetSavedFixedY(CommuPlayer *player) {
+    return player->mSavedY << 0xc;
 }
 
-static inline s32 UpdateExitMarkers_inline1(CCommuFieldUpperNormal *a0) {
-    return a0->mExitMarkerCount;
+static inline s32 GetExitMarkerCount(CCommuFieldUpperNormal *upper) {
+    return upper->mExitMarkerCount;
 }
 
 void CCommuFieldUpperNormal::UpdateExitMarkers(CCommuDataManager *manager) {
     CommuPlayer *player = &gCommuData.mPlayers[manager->GetAid()];
-    s32 playerY = UpdateExitMarkers_inline0(player);
+    s32 playerY = GetSavedFixedY(player);
     s32 playerX = player->mSavedX << 0xc;
     s32 scale = GetMapScale();
     s32 originX = (playerX >> 0xc) / scale;
     s32 originY = (playerY >> 0xc) / scale;
-    s32 markerCount = UpdateExitMarkers_inline1(this);
+    s32 markerCount = GetExitMarkerCount(this);
     s32 i;
     for (i = 0; i < markerCount; i++) {
         s32 x = gCommuMapCenterX + ((s16) mExitMarkers[i].mX / scale - originX) - 4;
@@ -960,8 +960,8 @@ void CCommuFieldUpperNormal::ClearMarkers() {
     mObjectMarkerCount = 0;
 }
 
-static inline s32 AssignSlotAids_inline(u8 a0, s32 a1) {
-    return (a0 & (1 << a1)) ? 1 : 0;
+static inline s32 IsSlotBitSet(u8 mask, s32 slot) {
+    return (mask & (1 << slot)) ? 1 : 0;
 }
 
 void CCommuFieldUpperNormal::AssignSlotAids() {
@@ -990,7 +990,7 @@ void CCommuFieldUpperNormal::AssignSlotAids() {
             if (manager->IsConnected(i) == 0) {
                 continue;
             }
-            if (AssignSlotAids_inline(mPendingIconMask, i)) {
+            if (IsSlotBitSet(mPendingIconMask, i)) {
                 continue;
             }
             switch (manager->GetPlayerMode(i & 0xff)) {

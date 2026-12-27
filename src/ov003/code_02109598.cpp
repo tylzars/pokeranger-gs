@@ -77,8 +77,8 @@ void CSkyCaptureAddBrowserState::Proc(CSkyContext *context, s32 frames) {
     ProcMain(context, frames, GetCaptureCommandManage(), command);
 }
 
-static inline BOOL ProcMain_inline(ObjFiles *a0) {
-    return a0->mCharFile.mFileLoadState == 5;
+static inline BOOL IsCharFileLoaded(ObjFiles *files) {
+    return files->mCharFile.mFileLoadState == 5;
 }
 
 static inline BOOL ProcMain_inline2(ObjFiles *a0) {
@@ -94,8 +94,8 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
     padKey = &gKeyInput.mPad;
     switch (mState) {
         case SKY_ADD_BROWSER_STATE_LOAD:
-            if (::ProcMain_inline(&mObjFiles) && ProcMain_inline2(&mObjFiles)) {
-                ProcMain_inline(SKY_ADD_BROWSER_STATE_WAIT_UPPER);
+            if (::IsCharFileLoaded(&mObjFiles) && ProcMain_inline2(&mObjFiles)) {
+                SetState(SKY_ADD_BROWSER_STATE_WAIT_UPPER);
             }
         case SKY_ADD_BROWSER_STATE_WAIT_UPPER:
             if (context->mUpper.mSwitchState == SKY_UPPER_SWITCH_NONE) {
@@ -108,7 +108,7 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
                 mCell->SetAnimation(0, 0x1000, 0);
                 mMessageFile = gMessageFiles.FindOrLoad(0x10000e9);
                 gSoundManager.StartSeqArc(0x15a);
-                ProcMain_inline(SKY_ADD_BROWSER_STATE_OPEN_MESSAGE);
+                SetState(SKY_ADD_BROWSER_STATE_OPEN_MESSAGE);
             }
             break;
         case SKY_ADD_BROWSER_STATE_OPEN_MESSAGE:
@@ -119,7 +119,7 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
                 gMessageWindow.StartMessage(0x10000e9, 0x26, 0, 1, 0, FALSE, 1, FALSE);
                 InitObjTextBox(mText, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
                 mText->PrintText(0, 0x40, 0, 9, gMessageFiles.GetMessage(0x10000e9, 0x23), 1);
-                ProcMain_inline(SKY_ADD_BROWSER_STATE_MESSAGE);
+                SetState(SKY_ADD_BROWSER_STATE_MESSAGE);
                 context->mCaptureContext->SetBlinkMode(CAPTURE_BLINK_BLINKING);
             }
             break;
@@ -131,12 +131,12 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
                     gSaveData.SetSceneArg(2, (s16) (u16) context->mCaptureContext->mResultBonus.GetBrowserState());
                     context->mUpper.ForceChangeScreen(SKY_UPPER_SCREEN_CAPTURE_POKEMON);
                     mNextEntryIndex++;
-                    ProcMain_inline(SKY_ADD_BROWSER_STATE_SHOW_ENTRY);
+                    SetState(SKY_ADD_BROWSER_STATE_SHOW_ENTRY);
                     gSoundManager.StartSeqArc(0x16f);
                     mHasPlayedSeq = FALSE;
                 } else {
                     gSoundManager.StartSeqArc(0x16f);
-                    ProcMain_inline(SKY_ADD_BROWSER_STATE_END);
+                    SetState(SKY_ADD_BROWSER_STATE_END);
                 }
             }
             break;
@@ -158,7 +158,7 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
                         gSoundManager.StartSeqArc(0x16f);
                     } else {
                         gSoundManager.StartSeqArc(0x16f);
-                        ProcMain_inline(SKY_ADD_BROWSER_STATE_END);
+                        SetState(SKY_ADD_BROWSER_STATE_END);
                     }
                 }
             }

@@ -23,8 +23,8 @@ struct CPokemonSkillScriptManage {
     void Init();
     BOOL Release();
     BOOL UnloadScripts();
-    struct ScriptBlock *GetScriptBlock(s32 a1);
-    s32 LoadScript(s32 a1, s32 a2);
+    struct ScriptBlock *GetScriptBlock(s32 fileId);
+    s32 LoadScript(s32 index, s32 fileId);
 
     /* 4 */ struct PokemonSkillScriptSlot *mSlots;
 };
@@ -90,31 +90,31 @@ public:
     void DetachOwner();
     CPokemonSkill();
     BOOL AdvanceLoad();
-    void LaunchEffect(s32 a1);
-    void FinishLaunch(class CActorEffectPokemonSkill *a1, struct Vec2 *a2);
-    void LaunchEffectAtAngle(u16 a1);
-    void SetEffectParams(CActorEffectPokemonSkill *a1);
-    void LaunchJumpingEffect(s32 a1);
-    void LaunchEffectAt(struct Vec2 *a1);
-    void LaunchFallingEffect(struct Vec2 *a1, s32 a2, s32 a3);
-    void LaunchDroppingEffect(struct Vec2 *a1, s32 a2, s32 a3, s32 a4);
+    void LaunchEffect(s32 angle);
+    void FinishLaunch(class CActorEffectPokemonSkill *effect, struct Vec2 *position);
+    void LaunchEffectAtAngle(u16 angle);
+    void SetEffectParams(CActorEffectPokemonSkill *effect);
+    void LaunchJumpingEffect(s32 angleDegrees);
+    void LaunchEffectAt(struct Vec2 *point);
+    void LaunchFallingEffect(struct Vec2 *point, s32 height, s32 frames);
+    void LaunchDroppingEffect(struct Vec2 *point, s32 offsetX, s32 height, s32 frames);
 
-    void LaunchEffect_inline(s32 a1, u16 a2, s32 a3) {
+    void SetAngleMotion(s32 speed, u16 angle, s32 isRotatedToMotion) {
         mMotionKind = EFFECT_MOTION_ANGLE;
-        mUnk_24 = a1;
-        mUnk_28h = a2;
-        mIsRotatedToMotion = a3;
+        mUnk_24 = speed;
+        mUnk_28h = angle;
+        mIsRotatedToMotion = isRotatedToMotion;
     }
 
-    void LaunchEffect_inline2(s32 a1, struct Vec2 a2, struct Vec2 a3, s32 a4) {
+    void SetGoalMotion(s32 speed, struct Vec2 start, struct Vec2 goal, s32 isRotatedToMotion) {
         mMotionKind = EFFECT_MOTION_GOAL;
-        mUnk_24 = a1;
-        *(struct Vec2 *) &mUnk_28 = a3;
-        mUnk_30h[0] = FX_Atan2Idx(a3.mY - a2.mY, a3.mX - a2.mX);
-        mIsRotatedToMotion = a4;
+        mUnk_24 = speed;
+        *(struct Vec2 *) &mUnk_28 = goal;
+        mUnk_30h[0] = FX_Atan2Idx(goal.mY - start.mY, goal.mX - start.mX);
+        mIsRotatedToMotion = isRotatedToMotion;
     }
 
-    void LaunchEffect_inline3(struct Vec2 a1, s32 a2, s32 a3, s32 a4) {
+    void SetDropMotion(struct Vec2 a1, s32 a2, s32 a3, s32 a4) {
         mMotionKind = EFFECT_MOTION_DROP;
         mUnk_24 = a1.mX;
         mUnk_28 = a1.mY;
@@ -124,51 +124,56 @@ public:
     }
 
     virtual ~CPokemonSkill();
-    virtual void Start(CActor *a1, s32 a2);
-    virtual void StartNow(CActor *a1, s32 a2);
-    virtual void StartTowardPoint(CActor *a1, struct Vec2 *a2);
-    virtual void StartToPoint(CActor *a1, struct Vec2 *a2);
-    virtual void StartAtAngle(CActor *a1, s32 a2);
-    virtual void StartTowardPointTwin(CActor *a1, struct Vec2 *a2);
-    virtual void StartAtScriptAngle(CActor *a1, s32 a2);
+    virtual void Start(CActor *owner, s32 angle);
+    virtual void StartNow(CActor *owner, s32 angle);
+    virtual void StartTowardPoint(CActor *owner, struct Vec2 *target);
+    virtual void StartToPoint(CActor *owner, struct Vec2 *target);
+    virtual void StartAtAngle(CActor *owner, s32 angle);
+    virtual void StartTowardPointTwin(CActor *owner, struct Vec2 *target);
+    virtual void StartAtScriptAngle(CActor *owner, s32 angle);
     virtual void Stop();
-    virtual BOOL Update(s32 a1);
-    virtual BOOL ExecScript(s32 a1);
+    virtual BOOL Update(s32 elapsedFrames);
+    virtual BOOL ExecScript(s32 elapsedFrames);
     virtual void Draw();
-    virtual void SetEffectSortOrder(class CActorEffectPokemonSkill *a1);
-    virtual struct PokemonSkillData *GetSkillData(s32 a1);
-    void LoadSkill(s32 a1);
-    void SetSkill(s32 a1);
+    virtual void SetEffectSortOrder(class CActorEffectPokemonSkill *effect);
+    virtual struct PokemonSkillData *GetSkillData(s32 skillId);
+    void LoadSkill(s32 skillId);
+    void SetSkill(s32 skillId);
     void ClearSkill();
-    void SetSkillData(struct PokemonSkillData *a1, s32 a2);
-    void CreateShadows(struct ActorData *a1, s32 a2, s32 a3);
-    BOOL HasSkillFiles(s32 a1);
+    void SetSkillData(struct PokemonSkillData *skillData, s32 loadFiles);
+    void CreateShadows(struct ActorData *actorData, s32 polygonId, s32 graphicWidth);
+    BOOL HasSkillFiles(s32 skillId);
     void StartScript();
-    s32 LaunchRayEffectEx(s32 a1, s32 a2, s32 a3, u16 a4);
-    void LaunchWavingEffect(s32 a1, s32 a2, s32 a3, u16 a4);
-    void StartWithOrbitEffect(CActor *a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, u16 a7, u8 a8);
-    void ResetForStart(CActor *a1);
-    void LaunchEffectAtTarget(s32 a1);
-    PokemonSkillEffectData *LaunchRayEffect(s32 a1);
+    s32 LaunchRayEffectEx(s32 angleDegrees, s32 scalePerCall, s32 scaleLimit, u16 anglePerCall);
+    void LaunchWavingEffect(s32 angleDegrees, s32 amplitude, s32 amplitudePerCall, u16 waveAnglePerCall);
+    void StartWithOrbitEffect(CActor *owner, s32 startRadius, s32 radiusLimit, s32 radiusPerCall, s32 radiusYScale,
+                              u16 angle, u16 anglePerCall, u8 secondScriptArg);
+    void ResetForStart(CActor *owner);
+    void LaunchEffectAtTarget(s32 angle);
+    PokemonSkillEffectData *LaunchRayEffect(s32 angleDegrees);
     void Release();
-    void Init(u32 a1, class CActorDataManage *a2);
-    void LoadFilesIntoBlocks(class CTextureVramBlock *a1, class CTextureVramBlock *a2, class CTextureVramBlock *a3);
+    void Init(u32 effectCount, class CActorDataManage *actorDataManage);
+    void LoadFilesIntoBlocks(class CTextureVramBlock *startBlock, class CTextureVramBlock *mainBlock,
+                             class CTextureVramBlock *endBlock);
     void DeleteSkillFiles();
-    void RemoveEffectsOutside(struct RectS32 *a1);
-    void SaveFirstEffect(struct SkillEffectSave *a1);
-    void RestoreFirstEffect(struct SkillEffectSave *a1);
-    void SaveEffects(struct SkillEffectSave *a1);
-    void LaunchEffectFromFacing(s32 a1);
-    void LaunchJumpingEffectEx(s32 a1, s32 a2, s32 a3, s32 a4);
-    PokemonSkillEffectData *LaunchRayEffectAt(s32 a1, s32 a2, u16 a3, s32 a4, s32 a5, u16 a6);
-    void LaunchCurvingEffect(s32 a1, s16 a2);
-    void LaunchOrbitEffect(s32 a1, s32 a2, s32 a3, s32 a4, u16 a5, u16 a6);
-    void RestoreEffects(struct SkillEffectSave *a1);
-    BOOL GetJumpLaunchPoint(Vec2 *a1);
-    BOOL GetLaunchPoint(Vec2 *a1);
+    void RemoveEffectsOutside(struct RectS32 *rect);
+    void SaveFirstEffect(struct SkillEffectSave *out);
+    void RestoreFirstEffect(struct SkillEffectSave *record);
+    void SaveEffects(struct SkillEffectSave *out);
+    void LaunchEffectFromFacing(s32 angleDegrees);
+    void LaunchJumpingEffectEx(s32 angleDegrees, s32 speed, s32 jumpHeight, s32 jumpFrames);
+    PokemonSkillEffectData *LaunchRayEffectAt(s32 a1, s32 a2, u16 angle, s32 scalePerCall, s32 scaleLimit,
+                                              u16 anglePerCall);
+    void LaunchCurvingEffect(s32 angleDegrees, s16 anglePerCall);
+    void LaunchOrbitEffect(s32 startRadius, s32 radiusLimit, s32 radiusPerCall, s32 radiusYScale, u16 angle,
+                           u16 anglePerCall);
+    void RestoreEffects(struct SkillEffectSave *record);
+    BOOL GetJumpLaunchPoint(Vec2 *out);
+    BOOL GetLaunchPoint(Vec2 *out);
     void FinishLaunch(void *a1, void *a2);
-    void func_02054e98_move(s32 a, u16 b);
-    void func_02055bec_move(s32 a, s32 b, s32 c, u16 d, u16 e, s32 f);
+    void SetAngleMotionUnrotated(s32 speed, u16 angle);
+    void SetWaveMotion(s32 speed, s32 amplitude, s32 amplitudePerCall, u16 angle, u16 waveAnglePerCall,
+                       s32 isRotatedToMotion);
 
     /* 004 */ s32 mAngle;
     /* 008 */ s32 mSortOffsetY;
@@ -264,5 +269,5 @@ public:
 class CCapturePokemonSkill : public CPokemonSkill {
 public:
     virtual ~CCapturePokemonSkill();
-    virtual struct PokemonSkillData *GetSkillData(s32 a1);
+    virtual struct PokemonSkillData *GetSkillData(s32 skillId);
 };

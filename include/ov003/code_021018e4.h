@@ -49,10 +49,10 @@ class CSkyColorFilter : public CDrawable {
 public:
     CSkyColorFilter();
     virtual ~CSkyColorFilter() {}
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    void StartFade(s32 a1, s32 a2, s32 a3, s32 a4);
-    void UpdateFade(s32 a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *unused);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    void StartFade(s32 startAlpha, s32 goalAlpha, s32 frameCount, s32 sortKey);
+    void UpdateFade(s32 frames);
     void AddToRenderer();
 
     /* 0c */ s32 mFlags;
@@ -113,22 +113,22 @@ public:
           mMessageFileCount(0), mCaptureContext(NULL) {}
     ~CSkyContext();
     void UpdateShake();
-    virtual void Init(class CScene *a1);
-    virtual void Update(s32 a1);
+    virtual void Init(class CScene *scene);
+    virtual void Update(s32 frames);
     virtual void Draw();
     virtual void UpdateAfterDraw();
     virtual void UpdateAfterVBlank();
     virtual void Term();
-    virtual class CSkyState *GetState(s32 a1);
+    virtual class CSkyState *GetState(s32 stateId);
     virtual void DrawObjects();
-    virtual void InitBase(class CScene *a1);
-    void SetUnusedString(void *a1);
+    virtual void InitBase(class CScene *scene);
+    void SetUnusedString(void *text);
     void ClearUnusedString();
-    void AddActorDataId(s32 a1);
+    void AddActorDataId(s32 dataId);
     void LoadObjFiles();
     void UploadObjFiles();
     void UnloadObjFiles();
-    void DeleteActorData(s32 a1);
+    void DeleteActorData(s32 dataId);
 
     /* 0004 */ struct Camera mCamera;
     /* 0018 */ CSkyPlayer mPlayer;
@@ -183,16 +183,16 @@ public:
 class CStaffrollContext : public CSkyContext {
 public:
     CStaffrollContext() {}
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
     virtual void UpdateAfterDraw();
     virtual void UpdateAfterVBlank();
     virtual void Term();
     virtual void DrawObjects();
-    virtual void InitBase(class CScene *a1);
+    virtual void InitBase(class CScene *scene);
     void ShowControls();
     void HideControls();
-    struct LoadedMessageFile *LoadMessageFile(s32 a1);
+    struct LoadedMessageFile *LoadMessageFile(s32 fileId);
 
     /* 23d0 */ struct StaffrollText mRollText;
 };

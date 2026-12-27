@@ -303,7 +303,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             }
             break;
         case 8:
-            if (!context->mPlayer.func_ov003_02106bbc_inline()) {
+            if (!context->mPlayer.IsFadeInUnfinished()) {
                 if (mHasLongIntro == FALSE) {
                     mState = 9;
                 } else {
@@ -338,7 +338,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                 struct Vec2 leavePos;
 
                 CActorManage::GetActor(1)->Enable();
-                func_ov003_02106bbc_inline(1)->StartScaleChange(0x1000, 10);
+                GetDirectionActor(1)->StartScaleChange(0x1000, 10);
                 message = &mMessage;
                 leavePos.mY = message->GetPosition()->mY;
                 leavePos.mX = -0x80000;
@@ -348,22 +348,22 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             }
             break;
         case 10:
-            if (!func_ov003_02106bbc_inline(1)->func_ov003_02106bbc_inline()) {
+            if (!GetDirectionActor(1)->IsScaleChanging()) {
                 CActorManage::GetActor(0)->Enable();
-                func_ov003_02106bbc_inline(0)->StartScaleChange(0x2000, 10);
-                func_ov003_02106bbc_inline(0)->StartAlphaChange(0, 10);
+                GetDirectionActor(0)->StartScaleChange(0x2000, 10);
+                GetDirectionActor(0)->StartAlphaChange(0, 10);
                 mStateFrames = 0;
                 mState = 11;
             }
             break;
         case 11:
             if (mStateFrames >= 60) {
-                func_ov003_02106bbc_inline(1)->StartAlphaChange(0, 10);
+                GetDirectionActor(1)->StartAlphaChange(0, 10);
                 mState = 12;
             }
             break;
         case 12:
-            if (!func_ov003_02106bbc_inline(1)->func_ov003_02106bbc_inline2() && !IsPitchChanging(gSkyCameras)) {
+            if (!GetDirectionActor(1)->IsAlphaChanging() && !IsPitchChanging(gSkyCameras)) {
                 context->mCaptureContext->StartCaptureSeq(gSkyCaptureGroupTable.mSeqKind);
                 context->mNextState = SKY_STATE_CAPTURE;
             }
@@ -401,10 +401,10 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             if (!UpdateRise()) {
                 gScreenFaders.StartFadeOut(0, 0, 2);
                 mStateFrames = 0;
-                func_ov003_02106bbc_inline(2)->StartScaleChange(0x4000, 30);
-                func_ov003_02106bbc_inline(2)->StartAlphaChange(0, 30);
+                GetDirectionActor(2)->StartScaleChange(0x4000, 30);
+                GetDirectionActor(2)->StartAlphaChange(0, 30);
                 CActorManage::GetActor(3)->mAlpha = 0;
-                func_ov003_02106bbc_inline(3)->StartAlphaChange(31, 30);
+                GetDirectionActor(3)->StartAlphaChange(31, 30);
                 CActorManage::GetActor(3)->Enable();
                 mState = 17;
             }
@@ -413,7 +413,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             if (mStateFrames == 1) {
                 gScreenFaders.StartFadeIn(0, 4, 0);
             }
-            if (!func_ov003_02106bbc_inline(3)->func_ov003_02106bbc_inline2()) {
+            if (!GetDirectionActor(3)->IsAlphaChanging()) {
                 mStateFrames = 0;
                 mState = 18;
             }
@@ -427,13 +427,13 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             }
             if (mStateFrames >= 120) {
                 context->mColorFilter.StartFade(31, 0, 16, 0x10000);
-                func_ov003_02106bbc_inline(3)->StartScaleChange(0x3000, 16);
-                func_ov003_02106bbc_inline(3)->StartAlphaChange(0, 16);
+                GetDirectionActor(3)->StartScaleChange(0x3000, 16);
+                GetDirectionActor(3)->StartAlphaChange(0, 16);
                 mState = 19;
             }
             break;
         case 19:
-            if (!func_ov003_02106bbc_inline(3)->func_ov003_02106bbc_inline()) {
+            if (!GetDirectionActor(3)->IsScaleChanging()) {
                 mState = 9;
             }
             break;

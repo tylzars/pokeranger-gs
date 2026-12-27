@@ -50,11 +50,11 @@ public:
     void StartBounce();
     void UpdateBounce();
     virtual ~CCapturePichuSupportBigIcon();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
     virtual void Disable();
 
-    BOOL func_ov003_020dc3b0_inline() {
+    BOOL IsBouncing() {
         return mBounceGravity != 0;
     }
     BOOL ShouldSink();
@@ -63,8 +63,8 @@ public:
     void StartEnter();
     void StartSink();
     void Reshow();
-    BOOL IsTapped(struct Vec2 *a1);
-    void StartRise(s32 a1);
+    BOOL IsTapped(struct Vec2 *center);
+    void StartRise(s32 targetY);
     void StartLeave();
 
     /* 1d4 */ s32 mUnused1d4;
@@ -83,12 +83,12 @@ class CCapturePichuSupport : public CCaptureActor {
 public:
     CCapturePichuSupport();
     virtual ~CCapturePichuSupport();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
     virtual void Disable();
     void Init();
     void LoadActors();
-    void StartEnter(s32 a1, s32 a2);
+    void StartEnter(s32 a1, s32 unused);
     void UpdateEnter();
     void FinishAttack();
     void RequestLeave();
@@ -127,9 +127,9 @@ struct CapturePichuSupportControl {
     void Release();
     CapturePichuSupportControl();
     ~CapturePichuSupportControl();
-    void Update(s32 a1);
+    void Update(s32 frames);
     s32 Draw();
-    void RequestStart(s32 a1);
+    void RequestStart(s32 value);
     BOOL ShouldStart();
     BOOL IsIconTapped();
     s32 Stop();

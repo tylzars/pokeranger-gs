@@ -36,8 +36,8 @@ public:
     public:
         CDrawPers(CActor *actor) : mActor(actor) {}
         virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-        virtual void SubmitDraw(IDrawableListener *a1);
-        void UpdateDrawParams(s32 a1, s32 a2, s32 a3, s32 a4, class CActorDLCell *a5, s32 a6);
+        virtual void SubmitDraw(IDrawableListener *listener);
+        void UpdateDrawParams(s32 a1, s32 a2, s32 scale, s32 sortKey, class CActorDLCell *cell, s32 unused);
 
         /* 0c */ CActor *mActor;
         /* 10 */ s32 mX;
@@ -47,20 +47,20 @@ public:
     };
 
     CSkyActor();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
-    virtual void SetAnim(s32 a1, s32 a2);
-    s32 GetPerspectiveScale(struct Vec3 *a1);
-    void RequestData(CActorDataManage *a1, s32 a2, s32 a3, s32 a4);
-    s32 GetViewDepth(struct Vec3 *a1);
-    void UpdateHitPosition(s32 a1, s32 a2);
+    virtual void SetAnim(s32 animId, s32 restart);
+    s32 GetPerspectiveScale(struct Vec3 *position);
+    void RequestData(CActorDataManage *actorDataManage, s32 fileId, s32 kindMask, s32 loadFlags);
+    s32 GetViewDepth(struct Vec3 *position);
+    void UpdateHitPosition(s32 offsetX, s32 offsetY);
     void UpdateScreenPosition();
-    BOOL IsHitting(CSkyActor *a1);
-    BOOL UpdateHasLeftScreen(s32 a1);
+    BOOL IsHitting(CSkyActor *other);
+    BOOL UpdateHasLeftScreen(s32 margin);
     void SwitchToScreenPosition();
-    void GetPointOnScreen(struct Vec2 *a1, Vec2 *a2);
+    void GetPointOnScreen(struct Vec2 *offset, Vec2 *screenPos);
     Vec3 MakeWorldPosition(s32 a1, s32 a2, s32 a3);
-    void SetWorldPosition(Vec3 a1);
+    void SetWorldPosition(Vec3 position);
 
     /* 1d4 */ s32 mState;
     /* 1d8 */ struct SkyCamera *mCamera;

@@ -115,15 +115,15 @@ void CEnvEffectEmitter::Update(s32 a1) {
     }
 }
 
-static inline u16 func_0202f304_inline(u16 a0) {
+static inline u16 RandGlobal16Twin(u16 max) {
     u32 v1;
 
     v1 = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
     gRandContext.mValue = v1;
-    if (a0 == 0) {
+    if (max == 0) {
         return v1 >> 0x10;
     }
-    return ((v1 >> 0x10) * a0) >> 0x10;
+    return ((v1 >> 0x10) * max) >> 0x10;
 }
 
 static inline void CopyPt_i(Vec2 *d, const Vec2 *s) {

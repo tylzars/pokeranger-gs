@@ -73,7 +73,7 @@ void CCaptureUpperNormalScreen::InitDisplay() {
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
     bgControl.SetBg(5);
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = 2;
     params.mScreenBase = 6;
@@ -81,7 +81,7 @@ void CCaptureUpperNormalScreen::InitDisplay() {
     params.mColorMode = 0;
     bgControl.SetControl(&params);
     bgControl.SetBg(7);
-    params.SetControl_inline();
+    params.SetDefaults();
     params.mKind = BG_KIND_AFFINE;
     params.mSizeCode = 2;
     params.mScreenBase = 5;

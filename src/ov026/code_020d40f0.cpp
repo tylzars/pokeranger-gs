@@ -1031,5 +1031,5 @@ s32 CMultiPlayPartnerSelectScene::DrawLevelMark(u16 x, u16 y, BOOL hasFirst, BOO
 void CMultiPlayPartnerSelectScene::StorePartnerThirdValue() {
     u16 value = mPartnerInfo.GetCurrentThirdValue();
 
-    gSaveData.GetSaveValue_inline()->mUnk_18c6 = value;
+    gSaveData.GetBlock()->mUnk_18c6 = value;
 }

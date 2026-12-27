@@ -22,15 +22,16 @@ struct ActorPalette {
 
 struct ActorData {
     BOOL IsMemoryOwned();
-    struct ActorAnim *FindAnim(s32 a1);
+    struct ActorAnim *FindAnim(s32 animId);
     struct ActorData *Release();
-    void Uncompress(s32 *a1, struct Unk0200bb78 **a2);
+    void Uncompress(s32 *src, struct Unk0200bb78 **dest);
     void Delete();
-    s32 LoadData(struct AcfHeader **a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10);
-    struct ActorCellBank *GetCellBank(struct ActorAnim *a1);
-    CTextureBase *func_ov003_0210a200_inline(u32 a1) {
-        if (mChars != 0 && a1 < mCharsCount) {
-            return mChars[a1].mTexture;
+    s32 LoadData(struct AcfHeader **archive, s32 fileId, s32 kindMask, s32 loadFlags, s32 cellBuffer, s32 bufferSize,
+                 s32 charAddress, s32 charArg, s32 paletteAddress, s32 paletteArg);
+    struct ActorCellBank *GetCellBank(struct ActorAnim *anim);
+    CTextureBase *GetCharsTexture(u32 index) {
+        if (mChars != 0 && index < mCharsCount) {
+            return mChars[index].mTexture;
         }
         return 0;
     }

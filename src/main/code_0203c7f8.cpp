@@ -58,8 +58,8 @@ CEnvEffectMorpthPrimTri::CEnvEffectMorpthPrimTri() {
     mTextureHeight = 0;
 }
 
-static inline s16 func_0203c828_inline(s32 a0) {
-    return ((a0 * 2 + 3) & ~3) + a0 * 0x20 + 0x20;
+static inline s16 MeasureTriangleBuffer(s32 triangleCount) {
+    return ((triangleCount * 2 + 3) & ~3) + triangleCount * 0x20 + 0x20;
 }
 
 void CEnvEffectMorpthPrimTri::Setup(void *data) {
@@ -79,7 +79,7 @@ void CEnvEffectMorpthPrimTri::Setup(void *data) {
     }
     mFades = setup->mFades;
     s32 triangleCount = setup->mGoalTriangleCount;
-    s16 bufferSize = func_0203c828_inline(triangleCount);
+    s16 bufferSize = MeasureTriangleBuffer(triangleCount);
     s32 width = mMeshWidth;
     s32 height = mMeshHeight;
     s32 sShift = GetTextureSizeShift(mTexture->mWidthCode);
@@ -115,7 +115,7 @@ void CEnvEffectMorpthPrimTri::Setup(void *data) {
     mUpdateCount = 0;
     mIsVisible = FALSE;
     mMorph.mTriangleCount = setup->mGoalTriangleCount;
-    s16 morphBufferSize = func_0203c828_inline(mMorph.mTriangleCount);
+    s16 morphBufferSize = MeasureTriangleBuffer(mMorph.mTriangleCount);
     mMorph.mBufferSize = morphBufferSize;
     mMorph.mWidth = mMeshWidth;
     mMorph.mHeight = mMeshHeight;
@@ -309,9 +309,9 @@ void CEnvEffectMorpthPrimTri::BuildCommandList() {
     mMorph.mCommandListSize = FinishCommandList(&writer);
 }
 
-static inline void AdvanceMorph_inline(struct AlphaRamp *a, s16 b) {
-    a->mLevel = b;
-    a->mAlpha = MUL_FIXED12_ROUNDED(b, 0x1f000) >> 0xc;
+static inline void SetRampLevel(struct AlphaRamp *ramp, s16 level) {
+    ramp->mLevel = level;
+    ramp->mAlpha = MUL_FIXED12_ROUNDED(level, 0x1f000) >> 0xc;
 }
 
 struct MorphTriangleVerticesView {
@@ -345,7 +345,7 @@ void CEnvEffectMorpthPrimTri::AdvanceMorph() {
         case MORPTH_STATE_SHOWN:
             if (morph->mFrame >= morph->mFadeOutFrame) {
                 InitAlphaRampFromAlpha(&gMorpthPrimTriAlphaRamps[1], &mAlphaRamp, mAlpha);
-                AdvanceMorph_inline(&mAlphaRamp, gMorpthPrimTriAlphaRamps[1].mLevel);
+                SetRampLevel(&mAlphaRamp, gMorpthPrimTriAlphaRamps[1].mLevel);
                 morph->mState = MORPTH_STATE_FADING_OUT;
             } else {
                 mAlphaRamp.Advance(FALSE);
@@ -354,7 +354,7 @@ void CEnvEffectMorpthPrimTri::AdvanceMorph() {
         case MORPTH_STATE_FADING_OUT:
             if (morph->mFrame >= mMorph.mEndFrame) {
                 InitAlphaRampFromAlpha(gMorpthPrimTriAlphaRamps, &mAlphaRamp, mAlpha);
-                AdvanceMorph_inline(&mAlphaRamp, gMorpthPrimTriAlphaRamps[0].mLevel);
+                SetRampLevel(&mAlphaRamp, gMorpthPrimTriAlphaRamps[0].mLevel);
                 morph->mStartWeight = 0;
                 morph->mFrame = 0;
                 morph->mState = MORPTH_STATE_FADING_IN;

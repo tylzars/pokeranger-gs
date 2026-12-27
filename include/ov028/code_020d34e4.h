@@ -34,15 +34,15 @@ class CDemoObjectManage : public CActorManage {
 public:
     CDemoObjectManage() : mUpdatingObjectId(-1) {}
     virtual ~CDemoObjectManage() {}
-    virtual void UpdateActors(s32 a1);
+    virtual void UpdateActors(s32 frames);
     virtual void Draw();
     virtual CActor *CreateActor();
     void InitObjects();
     s32 FindFreeIndex();
-    class CDemoObject *SpawnObject(s32 a1, s32 a2, s32 a3, s32 a4);
-    void SpawnRisingGroup(s32 a1, s32 a2, s32 a3, s32 a4);
+    class CDemoObject *SpawnObject(s32 index, s32 fileId, s32 kindMask, s32 loadFlags);
+    void SpawnRisingGroup(s32 a1, s32 a2, s32 sortKey, s32 firstSlot);
     void DisableAllObjects();
-    CDemoObject *SpawnTextureObject(s32 a1, s32 a2);
+    CDemoObject *SpawnTextureObject(s32 index, s32 textureFileId);
 
     /* 14 */ s32 mUpdatingObjectId;
 };
@@ -55,7 +55,7 @@ public:
     public:
         CDraw(CActor *actor) : mActor(actor) {}
         virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-        virtual void SubmitDraw(IDrawableListener *a1);
+        virtual void SubmitDraw(IDrawableListener *listener);
 
         /* 0c */ CActor *mActor;
         /* 10 */ s32 mX;
@@ -65,9 +65,9 @@ public:
     };
 
     CDemoActor() : mState(DEMO_OBJECT_STATE_IDLE), mFlags(0), mSpeed(0), mDraw(this) {}
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
-    void StopWithAnim(s32 a1);
+    void StopWithAnim(s32 animId);
 
     /* 1d4 */ s32 mState;
     /* 1d8 */ s32 mFlags;
@@ -88,7 +88,7 @@ public:
     public:
         CDraw(CActor *actor) : mActor(actor) {}
         virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-        virtual void SubmitDraw(IDrawableListener *a1);
+        virtual void SubmitDraw(IDrawableListener *listener);
 
         /* 0c */ CActor *mActor;
         /* 10 */ s32 mX;
@@ -107,18 +107,18 @@ public:
     void UpdateAlphaChange();
     void UpdateRotation();
     void UpdateCircleMove();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
-    virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
+    virtual void StartMoveBySpeed(struct Vec2 *goal, s32 speed);
     virtual s32 GetSortKey();
-    void StartScaleChange(s32 a1, s32 a2);
-    void StartAlphaChange(s32 a1, s32 a2);
-    void StartRotation(s32 a1, s32 a2);
-    void StartCircleMove(s32 a1, s32 a2, s32 a3, s32 a4);
+    void StartScaleChange(s32 scale, s32 frameCount);
+    void StartAlphaChange(s32 alpha, s32 frameCount);
+    void StartRotation(s32 rotation, s32 frameCount);
+    void StartCircleMove(s32 radius, s32 startAngle, s32 goalAngle, s32 frameCount);
     void ResetParams();
-    void StartArcMove(Vec2 *a1, s32 a2, s32 a3);
-    void StartSway(s32 a1, s32 a2);
-    void StartSpeedChange(s32 a1, s32 a2);
+    void StartArcMove(Vec2 *goal, s32 arcHeight, s32 frameCount);
+    void StartSway(s32 anglePerCall, s32 radius);
+    void StartSpeedChange(s32 speed, s32 frameCount);
 
     /* 220 */ s32 mRadius;
     /* 224 */ s32 mArcHeight;

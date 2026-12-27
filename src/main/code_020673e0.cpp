@@ -116,7 +116,7 @@ s32 RandomFixedSyscall(s32 *args) {
     s64 product;
 
     range = *args;
-    random = (0x7fff & data_020c20bc_inline(0)) >> 3;
+    random = (0x7fff & RandGlobal16(0)) >> 3;
     product = ((s64) random * range + 0x800);
     return product >> 12;
 }

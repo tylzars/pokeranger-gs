@@ -130,7 +130,7 @@ BOOL CFieldTargetObjectFlyingPlate::CheckFlightEnd(CFieldContext *context) {
     diffY = playerPosition->mY - platePosition->mY;
     reach = player->mCollisionRadius + plateWidth / 2;
     if (ComputeApproxLength(diffX, diffY) <= reach) {
-        mMover.StartMoveByFrames_inline();
+        mMover.HoldPosition();
         if (player->mMoveState != 3) {
             damage = mPlacementValue3;
             if (player->KnockBack(diffX, diffY, 0x14, damage, 0x1e, 0x10) != 0) {

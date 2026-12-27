@@ -108,7 +108,7 @@ s32 CMapPlacementDataLayerRunawayPoint::AllocSpot(s32 pointId) {
     if (spots[index].mIsTaken[0] == FALSE) {
         spot = 0;
     } else {
-        spot = data_020c20bc_inline(8);
+        spot = RandGlobal16(8);
         spots = mSpots;
         pointSpots = &mSpots[index];
         for (i = 0; i < 8; i++) {

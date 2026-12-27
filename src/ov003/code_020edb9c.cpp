@@ -162,7 +162,7 @@ void CCapturePokemon::ResetPokemon() {
     if (IsCaptureHost() != FALSE) {
         if (mSetupStep != 0) {
             mScriptRunners[0].Reset();
-            mScriptRunners[0].ExecInstructions_inline2((s32) this);
+            mScriptRunners[0].PushStack((s32) this);
             mScriptRunners[0].StartNamedFunction(mScriptBlock, "proc_AI");
         }
     }
@@ -193,7 +193,7 @@ void CCapturePokemon::ResetAction() {
         isReady = mSetupStep;
         if (isReady != 0) {
             mScriptRunners[0].Reset();
-            mScriptRunners[0].ExecInstructions_inline2((s32) this);
+            mScriptRunners[0].PushStack((s32) this);
             mScriptRunners[0].StartNamedFunction(mScriptBlock, "proc_AI");
         }
     }
@@ -553,7 +553,7 @@ void CCapturePokemon::UpdateAction(s32 frames) {
             u32 animKind = slot->mUnk_08;
             if ((animKind >= 3 && animKind <= 5) || animKind <= 2) {
                 mActionTimer = 2;
-                if (mAnimPlayer.mLooped != FALSE || mAnimPlayer.UpdateAction_inline()) {
+                if (mAnimPlayer.mLooped != FALSE || mAnimPlayer.IsAnimEnded()) {
                     mActionTimer = 0;
                 }
             }
@@ -566,7 +566,7 @@ void CCapturePokemon::UpdateAction(s32 frames) {
             if ((useAnimKind >= 3 && useAnimKind <= 5) || (useAnimKind >= 12 && useAnimKind <= 14)) {
                 mActionTimer = 2;
                 if (mActionStep == 0) {
-                    if (mAnimPlayer.mLooped != FALSE || mAnimPlayer.UpdateAction_inline()) {
+                    if (mAnimPlayer.mLooped != FALSE || mAnimPlayer.IsAnimEnded()) {
                         SetSkillEndAnim(mSkillSlot);
                         mActionStep = 1;
                         CPokemonSkill *endSkill = mSkillSet ? mSkillSet->mCurrentSkill : NULL;
@@ -574,13 +574,13 @@ void CCapturePokemon::UpdateAction(s32 frames) {
                             mSkillSet->StopCurrentSkill();
                         }
                     }
-                } else if (mAnimPlayer.UpdateAction_inline()) {
+                } else if (mAnimPlayer.IsAnimEnded()) {
                     mActionTimer = 0;
                 }
             } else if ((useAnimKind >= 6 && useAnimKind <= 8) || useAnimKind <= 2 ||
                        (useAnimKind >= 9 && useAnimKind <= 11)) {
                 mActionTimer = 2;
-                if (mAnimPlayer.mLooped != FALSE || mAnimPlayer.UpdateAction_inline()) {
+                if (mAnimPlayer.mLooped != FALSE || mAnimPlayer.IsAnimEnded()) {
                     mActionTimer = 0;
                     CPokemonSkill *doneSkill = mSkillSet ? mSkillSet->mCurrentSkill : NULL;
                     if (doneSkill && DoesSkillMoveUser(doneSkill)) {
@@ -590,7 +590,7 @@ void CCapturePokemon::UpdateAction(s32 frames) {
             }
         } else {
             mActionTimer = 2;
-            if (mAnimPlayer.mLooped != FALSE || mAnimPlayer.UpdateAction_inline()) {
+            if (mAnimPlayer.mLooped != FALSE || mAnimPlayer.IsAnimEnded()) {
                 mActionTimer = 0;
             }
         }
@@ -604,7 +604,7 @@ void CCapturePokemon::UpdateAction(s32 frames) {
                         mSoundManager->StartSeqArc(0x124);
                     }
                     if (mActionTimer > 30) {
-                        if (mAnimPlayer.UpdateAction_inline()) {
+                        if (mAnimPlayer.IsAnimEnded()) {
                             SetPositionXY(0x140000, 0);
                             mActionStep = 1;
                             mActionTimer = 30;
@@ -624,7 +624,7 @@ void CCapturePokemon::UpdateAction(s32 frames) {
                     break;
                 case 2:
                     if (mActionTimer < 30) {
-                        if (mAnimPlayer.UpdateAction_inline()) {
+                        if (mAnimPlayer.IsAnimEnded()) {
                             mActionTimer = 0;
                             mIsHittable = TRUE;
                         } else {
@@ -682,7 +682,7 @@ void CCapturePokemon::UpdateAction(s32 frames) {
     }
     if (mAction == 6 && mActionArg-- == 0) {
         if (mActionStep == 0) {
-            mMover.StartMoveByFrames_inline();
+            mMover.HoldPosition();
             mActionArg = mThirdActionArg;
             mActionStep = 1;
         } else {
@@ -784,7 +784,7 @@ BOOL CCapturePokemon::UpdateSetup() {
             pokemon->mScriptBlock = script;
             if (script != NULL) {
                 if (IsCaptureHost()) {
-                    pokemon->mScriptRunners[0].ExecInstructions_inline2((s32) this);
+                    pokemon->mScriptRunners[0].PushStack((s32) this);
                     pokemon->mScriptRunners[0].StartNamedFunction(pokemon->mScriptBlock, "proc_AI");
                 }
                 pokemon->mSetupStep = 1;
@@ -1285,7 +1285,7 @@ void CCapturePokemon::StartCapture() {
     SetAnim(1, 0);
     SetFacingMode(1, NULL);
     mAnimSpeed = 0;
-    mMover.StartMoveByFrames_inline();
+    mMover.HoldPosition();
     SetFacingAngle(mFacingAngle);
     mHeightTimer = 0;
     mHeightStep = 0;
@@ -1325,12 +1325,12 @@ void CCapturePokemon::StartCapture() {
 
 void CCapturePokemon::SpawnCaptureParticles() {
     for (s32 i = 0; i < 8; i++) {
-        s32 y = GetPosition()->mY - (data_020c20bc_inline(0x40) << 0xc);
+        s32 y = GetPosition()->mY - (RandGlobal16(0x40) << 0xc);
         s32 x = GetPosition()->mX;
         mCaptureParticles[i].mX = x;
         mCaptureParticles[i].mY = y;
         mCaptureParticles[i].mDrawSortKey = 0x200;
-        s32 speed = data_020c20bc_inline(3) << 0xc;
+        s32 speed = RandGlobal16(3) << 0xc;
         mCaptureParticles[i].mVelocityX = 0;
         mCaptureParticles[i].mVelocityY = speed;
         mCaptureParticles[i].mAccelerationX = 0;
@@ -1716,7 +1716,7 @@ s32 CCapturePokemon::ExecCommand(s32 command, s32 flag, CaptureCommandArgs *args
 
 static inline void StartActionScript(CCapturePokemon *pokemon) {
     pokemon->mScriptRunners[1].Reset();
-    ActionScriptArgs *actionArgs = pokemon->mScriptRunners[1].Reset_inline();
+    ActionScriptArgs *actionArgs = pokemon->mScriptRunners[1].ReserveStackPair();
     actionArgs->mPokemon = pokemon;
     actionArgs->mAction = pokemon->mAction;
     pokemon->mScriptRunners[1].StartNamedFunction(pokemon->mScriptBlock, "proc_Action");
@@ -1737,7 +1737,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             if (mSpecialKind == 0) {
                 SetAnim(1, 0);
             }
-            mMover.StartMoveByFrames_inline();
+            mMover.HoldPosition();
             RefreshForNewAction(1);
             StartActionScript(this);
             return TRUE;
@@ -1747,7 +1747,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             SetFacingMode(1, NULL);
             SetFacingAngle(args->mHalves[0]);
             SetAnim(1, 0);
-            mMover.StartMoveByFrames_inline();
+            mMover.HoldPosition();
             RefreshForNewAction(1);
             return TRUE;
         case 6: {
@@ -1818,7 +1818,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             }
             SetFacingMode(1, NULL);
             SetFacingAngle(mFacingAngle);
-            mMover.StartMoveByFrames_inline();
+            mMover.HoldPosition();
             RefreshForNewAction(1);
             return TRUE;
         case 12:
@@ -1829,7 +1829,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             StartHeightChange(args->mMove.mHeight << 12, args->mMove.mFrames);
             SetAnim(1, 0);
             SetFacingMode(1, NULL);
-            mMover.StartMoveByFrames_inline();
+            mMover.HoldPosition();
             RefreshForNewAction(1);
             return TRUE;
         case 9: {
@@ -1855,7 +1855,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             SetFacingMode(1, NULL);
             SetAnim(8, 1);
             SetFacingAngle(mFacingAngle);
-            mMover.StartMoveByFrames_inline();
+            mMover.HoldPosition();
             RefreshForNewAction(1);
             StartActionScript(this);
             return TRUE;
@@ -1868,7 +1868,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             SetSkillStartAnim(mActionArg);
             mSecondActionArg = args->mBytes[5];
             mThirdActionArg = args->mBytes[6];
-            mMover.StartMoveByFrames_inline();
+            mMover.HoldPosition();
             ShowSkillMark(mActionArg);
             RefreshForNewAction(1);
             mSoundManager->StartStreamTwin(mPokeParam->mBrowserNumber, 64);
@@ -1879,7 +1879,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             mActionTimer = args->mMove.mFrames;
             SetSkillUseAnim(mActionArg);
             mActionStep = 0;
-            mMover.StartMoveByFrames_inline();
+            mMover.HoldPosition();
             RefreshForNewAction(1);
             UseSkill(mActionArg, mSecondActionArg, mThirdActionArg);
             return TRUE;
@@ -1888,7 +1888,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             Vec2 useGoal;
             useGoal.mX = args->mMove.mX << 12;
             useGoal.mY = args->mMove.mY << 12;
-            mMover.StartMoveByFrames_inline();
+            mMover.HoldPosition();
             mMover.StartMoveByFrames(&useGoal, args->mMove.mFrames);
             mActionTimer = args->mMove.mFrames;
             SetSkillUseAnim(mActionArg);
@@ -1914,7 +1914,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
                 angle = FX_Atan2Idx(diffY, diffX);
             }
             SetFacingAngle(angle);
-            mMover.StartMoveByFrames_inline();
+            mMover.HoldPosition();
             RefreshForNewAction(1);
             UseSkillAt(mActionArg, &aimGoal, mSecondActionArg);
             StartActionScript(this);
@@ -1925,7 +1925,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             Vec2 moveGoal;
             moveGoal.mX = args->mMove.mX << 12;
             moveGoal.mY = args->mMove.mY << 12;
-            mMover.StartMoveByFrames_inline();
+            mMover.HoldPosition();
             Vec2 *current = GetPosition();
             Vec2 offset;
             offset.mX = current->mX - moveGoal.mX;
@@ -1945,14 +1945,14 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             mAction = 1;
             mActionTimer = 3;
             mActionStep = 0;
-            mMover.StartMoveByFrames_inline();
+            mMover.HoldPosition();
             RefreshForNewAction(1);
             UseSkill(-1, 0, 0);
             return TRUE;
         case 21:
             mAction = 1;
             mActionTimer = 3;
-            mMover.StartMoveByFrames_inline();
+            mMover.HoldPosition();
             RefreshForNewAction(1);
             UseSkillNow(args->mBytes[4], args->mBytes[5], args->mBytes[6]);
             mScriptRunners[1].Reset();
@@ -1968,7 +1968,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             mTargetY = args->mMove.mY << 12;
             SetFacingMode(1, NULL);
             SetFacingAngle(mFacingAngle);
-            mMover.StartMoveByFrames_inline();
+            mMover.HoldPosition();
             RefreshForNewAction(1);
             return TRUE;
         case 22:

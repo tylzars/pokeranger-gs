@@ -26,26 +26,26 @@ RangerNetMissionFlags gRangerNetMissionFlags;
 
 char gStationedParamInitName[5] = "Init";
 
-static inline struct RangerNetMissionRecord *IsRangerNetMissionRecordValid_inline(void) {
+static inline struct RangerNetMissionRecord *GetMissionRecord(void) {
     return (struct RangerNetMissionRecord *) &gRangerNetMissionFlags.mBuffer[gRangerNetMissionFlags.mRecordOffset];
 }
 
-static inline void SetHasResult_inline(u16 count) {
+static inline void SetResultCountBits(u16 count) {
     struct RangerNetMissionRecord *record;
 
-    record = IsRangerNetMissionRecordValid_inline();
+    record = GetMissionRecord();
     record->mResultBits = record->mResultBits | count << 7;
 }
 
-static inline void SetResultSent_inline(void) {
+static inline void BumpResultCount(void) {
     struct RangerNetMissionRecord *record;
     s32 v2;
 
-    record = IsRangerNetMissionRecordValid_inline();
+    record = GetMissionRecord();
     v2 = record->mResultBits;
     record->mResultBits = v2 & ~0x180;
     v2 = (((v2 >> 7) & 3) + 1) & 3;
-    SetHasResult_inline(v2);
+    SetResultCountBits(v2);
 }
 
 void AllocRangerNetMissionRecord(void) {
@@ -60,16 +60,16 @@ RangerNetMissionFlags::~RangerNetMissionFlags() {}
 BOOL IsRangerNetMissionRecordValid(void) {
     struct RangerNetMissionRecord *record;
 
-    record = IsRangerNetMissionRecordValid_inline();
+    record = GetMissionRecord();
     return record->mStartMagic == RANGER_NET_RECORD_START_MAGIC && record->mEndMagic == RANGER_NET_RECORD_END_MAGIC;
 }
 
 void RangerNetMissionFlags::Reset() {
     mRecordOffset = ~(RandomBelow(0x20) & 0x1f) & 0x1f;
-    IsRangerNetMissionRecordValid_inline()->mStartMagic = RANGER_NET_RECORD_START_MAGIC;
-    IsRangerNetMissionRecordValid_inline()->mEndMagic = RANGER_NET_RECORD_END_MAGIC;
-    IsRangerNetMissionRecordValid_inline()->mResultBits = 0x180;
-    IsRangerNetMissionRecordValid_inline()->mCompletedBits = 0;
+    GetMissionRecord()->mStartMagic = RANGER_NET_RECORD_START_MAGIC;
+    GetMissionRecord()->mEndMagic = RANGER_NET_RECORD_END_MAGIC;
+    GetMissionRecord()->mResultBits = 0x180;
+    GetMissionRecord()->mCompletedBits = 0;
 }
 
 void RangerNetMissionFlags::SetHasResult(s32 mission, BOOL isSet) {
@@ -87,7 +87,7 @@ void RangerNetMissionFlags::SetHasResult(s32 mission, BOOL isSet) {
                 case 4:
                 case 5:
                 case 6:
-                    groupRecord = IsRangerNetMissionRecordValid_inline();
+                    groupRecord = GetMissionRecord();
                     groupRecord->mResultBits = groupRecord->mResultBits & ~0x78;
                     SetResultSent(3, FALSE);
                     SetResultSent(4, FALSE);
@@ -95,14 +95,14 @@ void RangerNetMissionFlags::SetHasResult(s32 mission, BOOL isSet) {
                     SetResultSent(6, FALSE);
                     break;
             }
-            record = IsRangerNetMissionRecordValid_inline();
+            record = GetMissionRecord();
             record->mResultBits = record->mResultBits | (1 << mission);
         } else {
-            clearRecord = IsRangerNetMissionRecordValid_inline();
+            clearRecord = GetMissionRecord();
             clearRecord->mResultBits = clearRecord->mResultBits & ~(1 << mission);
         }
     }
-    SetResultSent_inline();
+    BumpResultCount();
 }
 
 BOOL RangerNetMissionFlags::HasResult(s32 mission) {
@@ -111,10 +111,10 @@ BOOL RangerNetMissionFlags::HasResult(s32 mission) {
     if (IsRangerNetMissionRecordValid() == 0) {
         Reset();
     }
-    SetResultSent_inline();
+    BumpResultCount();
     if (mission >= 0 && mission < RANGER_NET_MISSION_COUNT) {
         result = 1;
-        if ((IsRangerNetMissionRecordValid_inline()->mResultBits & (result << mission)) == 0) {
+        if ((GetMissionRecord()->mResultBits & (result << mission)) == 0) {
             result = 0;
         }
         return result;
@@ -131,14 +131,14 @@ void RangerNetMissionFlags::SetResultSent(s32 mission, BOOL isSet) {
     }
     if (mission >= 0 && mission < RANGER_NET_MISSION_COUNT) {
         if (isSet != 0) {
-            record = IsRangerNetMissionRecordValid_inline();
+            record = GetMissionRecord();
             record->mResultBits = record->mResultBits | (1 << mission + 9);
         } else {
-            clearRecord = IsRangerNetMissionRecordValid_inline();
+            clearRecord = GetMissionRecord();
             clearRecord->mResultBits = clearRecord->mResultBits & ~(1 << mission + 9);
         }
     }
-    SetResultSent_inline();
+    BumpResultCount();
 }
 
 BOOL RangerNetMissionFlags::IsResultSent(s32 mission) {
@@ -147,10 +147,10 @@ BOOL RangerNetMissionFlags::IsResultSent(s32 mission) {
     if (IsRangerNetMissionRecordValid() == 0) {
         Reset();
     }
-    SetResultSent_inline();
+    BumpResultCount();
     if (mission >= 0 && mission < RANGER_NET_MISSION_COUNT) {
         result = 1;
-        if ((IsRangerNetMissionRecordValid_inline()->mResultBits & (result << mission + 9)) == 0) {
+        if ((GetMissionRecord()->mResultBits & (result << mission + 9)) == 0) {
             result = 0;
         }
         return result;
@@ -164,9 +164,9 @@ void RangerNetMissionFlags::SetCompleted(s32 mission, BOOL isSet) {
     }
     if (mission >= 0 && mission < RANGER_NET_MISSION_COUNT) {
         if (isSet != 0) {
-            IsRangerNetMissionRecordValid_inline()->mCompletedBits |= 1 << mission + 8;
+            GetMissionRecord()->mCompletedBits |= 1 << mission + 8;
         } else {
-            IsRangerNetMissionRecordValid_inline()->mCompletedBits &= ~(1 << mission + 8);
+            GetMissionRecord()->mCompletedBits &= ~(1 << mission + 8);
         }
     }
 }
@@ -179,7 +179,7 @@ BOOL RangerNetMissionFlags::IsCompleted(s32 mission) {
     }
     if (mission >= 0 && mission < RANGER_NET_MISSION_COUNT) {
         result = 1;
-        if ((IsRangerNetMissionRecordValid_inline()->mCompletedBits & (result << mission + 8)) == 0) {
+        if ((GetMissionRecord()->mCompletedBits & (result << mission + 8)) == 0) {
             result = 0;
         }
         return result;

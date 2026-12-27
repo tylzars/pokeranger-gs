@@ -18,9 +18,9 @@ class CCommuFieldPartnerPokemonState : public CFieldPartnerPokemonState {
 public:
     CCommuFieldPartnerPokemonState();
     ~CCommuFieldPartnerPokemonState();
-    virtual void OnTouchPress(class CFieldContext *a1, class CFieldPokemon *a2);
-    virtual void OnTouchRelease(class CFieldContext *a1, class CFieldPokemon *a2);
-    virtual void OnTouchLeave(class CFieldContext *a1, class CFieldPokemon *a2);
+    virtual void OnTouchPress(class CFieldContext *context, class CFieldPokemon *pokemon);
+    virtual void OnTouchRelease(class CFieldContext *context, class CFieldPokemon *pokemon);
+    virtual void OnTouchLeave(class CFieldContext *context, class CFieldPokemon *pokemon);
 
     /* 148 */ BOOL mCanStartTargetClear;
 };
@@ -34,10 +34,10 @@ class CCommuFieldAreaChangeState : public CFieldState {
 public:
     CCommuFieldAreaChangeState();
     ~CCommuFieldAreaChangeState();
-    virtual void Enter(CFieldContext *a1);
-    virtual void Proc(CFieldContext *a1, s32 a2);
+    virtual void Enter(CFieldContext *context);
+    virtual void Proc(CFieldContext *context, s32 frameStep);
     virtual void DrawState();
-    virtual void Leave(CFieldContext *a1);
+    virtual void Leave(CFieldContext *context);
 
     /* 04 */ s32 mState;
     /* 08 */ u8 pad_08[0x10];
@@ -48,7 +48,7 @@ public:
 class CCommuWarpPoint : public CFieldActor {
 public:
     CCommuWarpPoint();
-    void SetExit_inline(s32 area, s32 entrance) {
+    void SetExit(s32 area, s32 entrance) {
         mTargetArea = area;
         mEntrance = entrance;
     }
@@ -76,17 +76,17 @@ public:
     CCommuFieldTargetClearState();
     void ClearSelection();
     void ClearOutlines();
-    BOOL UpdateTargetClear(CCommuContext *a1);
+    BOOL UpdateTargetClear(CCommuContext *context);
     void CheckTouchRelease();
     void ResetWork();
     void CreateLineActors();
     void CancelLine();
-    virtual void Enter(CFieldContext *a1);
-    virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void UpdateAfterField(CFieldContext *a1, s32 a2);
+    virtual void Enter(CFieldContext *context);
+    virtual void Proc(CFieldContext *context, s32 frameStep);
+    virtual void UpdateAfterField(CFieldContext *context, s32 frameStep);
     virtual void DrawState();
-    virtual void Leave(CFieldContext *a1);
-    virtual void OnFieldEvent(s32 a1, void *a2);
+    virtual void Leave(CFieldContext *context);
+    virtual void OnFieldEvent(s32 event, void *source);
     virtual ~CCommuFieldTargetClearState() {}
     void StartTargetClear();
     BOOL IsSelectionAllowed();

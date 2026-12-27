@@ -31,34 +31,34 @@ struct PokemonSkillScriptSlot {
 
 class CCaptureStylerLine : public CLineBase, public CDrawable {
 public:
-    struct LineSegment *FindRayHit(struct Segment *a1, s32 a2);
+    struct LineSegment *FindRayHit(struct Segment *ray, s32 radius);
     BOOL UpdateColorAndLevelFrames();
-    BOOL GetFirstPoint(struct Vec2 *a1);
-    void SetActorData(struct ActorData *a1);
-    BOOL FindSelfCrossing(struct Segment *a1);
-    struct LineSegment *FindSegmentInCircle(struct Vec3 *a1);
+    BOOL GetFirstPoint(struct Vec2 *out);
+    void SetActorData(struct ActorData *actorData);
+    BOOL FindSelfCrossing(struct Segment *segment);
+    struct LineSegment *FindSegmentInCircle(struct Vec3 *circle);
     void CloseLoop(CCaptureCircle *circle);
-    void CloseLinkedLoop(CCaptureCircle *a1);
-    BOOL IsNearLineStart(struct Vec2 *a1);
+    void CloseLinkedLoop(CCaptureCircle *circle);
+    BOOL IsNearLineStart(struct Vec2 *point);
     void DrawNormal();
     void DrawCharged();
     void DrawHighCharged();
-    void SetPaletteNumber(s32 a1);
+    void SetPaletteNumber(s32 paletteNumber);
     CCaptureStylerLine();
     virtual s32 GetLength();
     virtual ~CCaptureStylerLine();
-    virtual void Init(s32 a1);
+    virtual void Init(s32 capacity);
     virtual void Release();
     virtual void AddPoint(s32 a1, s32 a2);
     virtual void Clear();
-    virtual s32 ExtendTo(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4);
+    virtual s32 ExtendTo(s32 a1, s32 a2, CCaptureCircle *circle, s32 *didClose);
     virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
     virtual void SubmitDraw(IDrawableListener *a1);
-    BOOL FindLinkedCrossing(struct Segment *a1, s32 a2);
-    void TakeLoopSegments(struct Segment *a1);
-    BOOL IsStillAtStart(struct Vec2 *a1);
+    BOOL FindLinkedCrossing(struct Segment *segment, s32 otherCount);
+    void TakeLoopSegments(struct Segment *outSegments);
+    BOOL IsStillAtStart(struct Vec2 *point);
     BOOL IsFirstChargeLevel();
-    BOOL IsNearFirstChargeStart(struct Vec2 *a1);
+    BOOL IsNearFirstChargeStart(struct Vec2 *point);
     u32 GetLoopStartIndex();
 
     /* 3c */ u8 pad_3c[0x4];

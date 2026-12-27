@@ -139,15 +139,15 @@ CTextureVramBlock *TexturePool::CreateVramBlock(s32 size, s32 a2, BOOL isAlloc) 
     return result;
 }
 
-static inline void *AllocSlot_inline(struct TexturePoolBlock *b) {
+static inline void *TakeFreeTextureSlot(struct TexturePoolBlock *block) {
     for (s32 i = 0; i < 2; i++) {
-        u32 free = ~b->mUsedMask[i];
+        u32 free = ~block->mUsedMask[i];
         if (free != 0) {
             u32 bit = 1;
-            struct TextureSlot *p = &b->mSlots[i * 32];
+            struct TextureSlot *p = &block->mSlots[i * 32];
             while (free != 0) {
                 if ((free & 1) != 0) {
-                    b->mUsedMask[i] |= bit;
+                    block->mUsedMask[i] |= bit;
                     return p;
                 }
                 free >>= 1;
@@ -158,12 +158,12 @@ static inline void *AllocSlot_inline(struct TexturePoolBlock *b) {
     }
     return NULL;
 }
-static inline struct TexturePoolBlock *AllocSlot_inline2(struct TexturePool *a0) {
+static inline struct TexturePoolBlock *TakeFreeTextureBlock(struct TexturePool *pool) {
     struct TexturePoolBlock *n = NULL;
     for (s32 i = 0; i < 4; i++) {
-        if ((a0->mUsedBlockMask & (1 << i)) == 0) {
-            n = &a0->mBlocks[i];
-            a0->mUsedBlockMask |= 1 << i;
+        if ((pool->mUsedBlockMask & (1 << i)) == 0) {
+            n = &pool->mBlocks[i];
+            pool->mUsedBlockMask |= 1 << i;
             break;
         }
     }
@@ -172,13 +172,13 @@ static inline struct TexturePoolBlock *AllocSlot_inline2(struct TexturePool *a0)
 void *TexturePool::AllocSlot(s32 a1, s32 a2, s32 a3) {
     void *slot = NULL;
     for (struct TexturePoolBlock *block = mFirstBlock; block != NULL; block = block->mNext) {
-        slot = AllocSlot_inline(block);
+        slot = TakeFreeTextureSlot(block);
         if (slot != NULL) {
             break;
         }
     }
     if (slot == NULL) {
-        struct TexturePoolBlock *newBlock = AllocSlot_inline2(this);
+        struct TexturePoolBlock *newBlock = TakeFreeTextureBlock(this);
         if (newBlock != NULL) {
             newBlock->mNext = mFirstBlock;
             if (mFirstBlock != NULL) {
@@ -187,43 +187,43 @@ void *TexturePool::AllocSlot(s32 a1, s32 a2, s32 a3) {
             mFirstBlock = newBlock;
         }
         if (newBlock != NULL) {
-            slot = AllocSlot_inline(newBlock);
+            slot = TakeFreeTextureSlot(newBlock);
         }
     }
     return slot;
 }
 
-static inline s32 DeleteTexture_inline(struct TexturePoolBlock *b, struct TextureSlot *p) {
-    if ((u32) p >= (u32) b && p < (b->mSlots + 0x40)) {
-        s32 i = p - b->mSlots;
-        b->mUsedMask[i >> 5] &= ~(1 << (i & 0x1f));
+static inline s32 ClearTextureSlot(struct TexturePoolBlock *block, struct TextureSlot *slot) {
+    if ((u32) slot >= (u32) block && slot < (block->mSlots + 0x40)) {
+        s32 i = slot - block->mSlots;
+        block->mUsedMask[i >> 5] &= ~(1 << (i & 0x1f));
         return 1;
     }
     return 0;
 }
-static inline s32 DeleteTexture_inline2(struct TexturePoolBlock *b) {
+static inline s32 IsTextureBlockEmpty(struct TexturePoolBlock *block) {
     for (s32 i = 0; i < 2; i++) {
-        if (b->mUsedMask[i] != 0) {
+        if (block->mUsedMask[i] != 0) {
             return 0;
         }
     }
     return 1;
 }
-static inline void DeleteTexture_inline3(struct TexturePool *a0, struct TexturePoolBlock *b) {
-    struct TexturePoolBlock *p = b->mPrev;
-    struct TexturePoolBlock *n = b->mNext;
+static inline void RemoveTextureBlock(struct TexturePool *pool, struct TexturePoolBlock *block) {
+    struct TexturePoolBlock *p = block->mPrev;
+    struct TexturePoolBlock *n = block->mNext;
     if (p != NULL) {
         p->mNext = n;
     }
     if (n != NULL) {
         n->mPrev = p;
     }
-    if (b == a0->mFirstBlock) {
-        a0->mFirstBlock = n;
+    if (block == pool->mFirstBlock) {
+        pool->mFirstBlock = n;
     }
     for (s32 i = 0; i < 4; i++) {
-        if (&a0->mBlocks[i] == b) {
-            a0->mUsedBlockMask &= ~(1 << i);
+        if (&pool->mBlocks[i] == block) {
+            pool->mUsedBlockMask &= ~(1 << i);
             break;
         }
     }
@@ -234,11 +234,11 @@ BOOL TexturePool::DeleteTexture(CTextureBase *handle) {
     FreeTextureVram(texture);
     if (handle != 0) {
         for (struct TexturePoolBlock *block = mFirstBlock; block != NULL; block = block->mNext) {
-            if (DeleteTexture_inline(block, (struct TextureSlot *) handle)) {
+            if (ClearTextureSlot(block, (struct TextureSlot *) handle)) {
                 texture->~CTextureBase();
                 result = TRUE;
-                if (DeleteTexture_inline2(block) && block != NULL) {
-                    DeleteTexture_inline3(this, block);
+                if (IsTextureBlockEmpty(block) && block != NULL) {
+                    RemoveTextureBlock(this, block);
                 }
                 break;
             }

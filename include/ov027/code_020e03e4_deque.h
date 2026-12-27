@@ -11,17 +11,17 @@ inline u32 func_ov027_020e02bc_max() {
     return 0xffffffff;
 }
 
-inline u32 MeasureGrownCapacity_inline2() {
+inline u32 GetMaxBlockCount() {
     static u32 v1 = func_ov027_020e02bc_max() / 4 - 1;
     return v1;
 }
 
-inline u32 ReserveBack_inline() {
+inline u32 GetMaxDequeSize() {
     static u32 v1 = func_ov027_020e02bc_max() - 0x1ff;
     return v1;
 }
 
-inline s32 *ReserveBack_inline2() {
+inline s32 *NewDequeBlock() {
     s32 *v1 = (s32 *) operator new(0x400);
     if (!v1) {
         printf("Memory allocation failure");
@@ -30,13 +30,13 @@ inline s32 *ReserveBack_inline2() {
     return v1;
 }
 
-inline u32 AllocateBuffer_inline() {
+inline u32 GetMaxBlockCountTwin() {
     static u32 v1 = func_ov027_020e02bc_max() / 4 - 1;
     return v1;
 }
 
-inline s32 **AllocateBuffer_inline2(u32 a1) {
-    s32 **v1 = (s32 **) operator new(a1 << 2);
+inline s32 **NewBlockArray(u32 count) {
+    s32 **v1 = (s32 **) operator new(count << 2);
     if (!v1) {
         printf("Memory allocation failure");
         abort();

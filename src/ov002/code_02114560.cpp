@@ -280,7 +280,7 @@ void CCommuWaitingRoomContext::UpdateField(s32 frameStep, CCommuDataManager *dat
     }
     gaugeMax = GetPlayerGaugeMax(-1);
     gauge = mPlayerGauge;
-    gauge->func_ov002_020d4140_inline(gaugeMax);
+    gauge->SetGaugeMax(gaugeMax);
     shownGauge = mPlayerGauge;
     shownGauge->SetGaugeValue(GetGauge(-1), TRUE);
     WritePlayerState(dataManager, selfAid);
@@ -474,7 +474,7 @@ BOOL CCommuWaitingRoomContext::TrySetupPlayer(s32 aid) {
     CCommuDataManager *dataManager;
     CActorDataManage *manage = &mPartnerDataManages[aid];
 
-    if (manage->TrySetupPlayer_inline()) {
+    if (manage->IsBusy()) {
         return FALSE;
     }
     dataManager = gCommuDataManager;
@@ -548,7 +548,7 @@ BOOL CCommuWaitingRoomContext::TrySetupPlayer(s32 aid) {
     follower->SetTouchRect(param->mBodyX, param->mBodyY, param->mBodyWidth, param->mBodyHeight);
     follower->mPokeParam = param;
     follower->mHeightMotion.mBaseHeight = param->mBaseHeight << 12;
-    follower->func_ov002_020e71a8_inline((param->mShadowScale << 12) / 64);
+    follower->SetUniformShadowScale((param->mShadowScale << 12) / 64);
     follower->mPokemonId = pokemonId;
     mSetUpPlayerMask |= 1 << aid;
     mLoadingPlayerMask &= ~(1 << aid);
@@ -556,9 +556,9 @@ BOOL CCommuWaitingRoomContext::TrySetupPlayer(s32 aid) {
     CFieldCompanionState *partnerState = (CFieldCompanionState *) follower->mState;
 
     ((CFieldPartnerPokemonState *) partnerState)
-        ->LoadParty_inline((((u32) param->mBodyWidth >> 1) + 1) << 12, (((u32) param->mBodyHeight >> 1) + 1) << 12);
-    partnerState->LoadParty_inline2(-((((u32) param->mBodyWidth >> 1) + 10) << 12),
-                                    -((((u32) param->mBodyHeight >> 1) + 5) << 12));
+        ->SetSpotDistance((((u32) param->mBodyWidth >> 1) + 1) << 12, (((u32) param->mBodyHeight >> 1) + 1) << 12);
+    partnerState->SetFollowOffset(-((((u32) param->mBodyWidth >> 1) + 10) << 12),
+                                  -((((u32) param->mBodyHeight >> 1) + 5) << 12));
     ((CFieldPartnerPokemonState *) partnerState)->mCollisionRadius = (u32) param->mCollisionRadius >> 1 << 12;
     return TRUE;
 }

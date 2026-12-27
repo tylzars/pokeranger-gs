@@ -224,17 +224,17 @@ BOOL DemoMenu::UpdateInput() {
                 }
             }
         }
-    } else if (pad->func_ov016_020d0b0c_inline(PAD_KEY_A)) {
+    } else if (pad->GetPressedKeys(PAD_KEY_A)) {
         if (lastIndex >= 0) {
             isTaken = TRUE;
         }
-    } else if (pad->func_ov016_020d0b0c_inline(PAD_KEY_DIRECTION_UP)) {
+    } else if (pad->GetPressedKeys(PAD_KEY_DIRECTION_UP)) {
         do {
             if (--mSelectedIndex < 0) {
                 mSelectedIndex = DEMO_MENU_ITEM_RANGER_NET;
             }
         } while (mItems[mSelectedIndex].mIsShown == FALSE);
-    } else if (pad->func_ov016_020d0b0c_inline(PAD_KEY_DIRECTION_DOWN)) {
+    } else if (pad->GetPressedKeys(PAD_KEY_DIRECTION_DOWN)) {
         do {
             if (++mSelectedIndex >= 3) {
                 mSelectedIndex = DEMO_MENU_ITEM_FIELD;
@@ -273,8 +273,8 @@ void DemoMenu::FormatPlayTime(char *buffer) {
     s32 hours;
     s32 minutes;
 
-    hours = gSaveData.GetSaveValue_inline()->mPlayHours;
-    minutes = gSaveData.GetSaveValue_inline()->mPlayMinutes;
+    hours = gSaveData.GetBlock()->mPlayHours;
+    minutes = gSaveData.GetBlock()->mPlayMinutes;
     if (hours > 0x3e7) {
         hours = 0x3e7;
         minutes = 0x3b;
@@ -318,7 +318,7 @@ void DemoMenu::LoadSprites() {
         mObjFiles[1].UnloadCharFile();
         mObjFiles[1].UnloadPaletteFile();
         mSprites[1].mCell.mFiles = &mObjFiles[1];
-        mSprites[1].mCell.SetAnimation(gSaveData.GetSaveValue_inline2(), 0x1000, 0);
+        mSprites[1].mCell.SetAnimation(gSaveData.GetPlayerSex(), 0x1000, 0);
         mSprites[1].mIsShown = TRUE;
         mSprites[1].mX = 0x50000;
         mSprites[1].mY = 0x20000;

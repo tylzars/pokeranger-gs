@@ -14,11 +14,11 @@ class CDemoSkyState : public CDemoState {
 public:
     CDemoSkyState();
     ~CDemoSkyState() {}
-    virtual void Enter(CDemoContext *a1);
-    virtual void Proc(CDemoContext *a1, s32 a2);
+    virtual void Enter(CDemoContext *contextParam);
+    virtual void Proc(CDemoContext *contextParam, s32 frames);
     virtual void Draw();
     virtual void UpdateAfterVBlank();
-    virtual void Leave(CDemoContext *a1);
+    virtual void Leave(CDemoContext *context);
 
     /* 4 */ s32 mState;
 };
@@ -27,12 +27,12 @@ class CDemoTitleState : public CDemoState {
 public:
     CDemoTitleState();
     ~CDemoTitleState() {}
-    virtual void Enter(CDemoContext *a1);
-    virtual void Proc(CDemoContext *a1, s32 a2);
+    virtual void Enter(CDemoContext *contextParam);
+    virtual void Proc(CDemoContext *contextParam, s32 frames);
     virtual void Draw();
     virtual void UpdateAfterVBlank();
-    virtual void Leave(CDemoContext *a1);
-    void ReleaseResources(CDemoContext *a1);
+    virtual void Leave(CDemoContext *context);
+    void ReleaseResources(CDemoContext *context);
 
     /* 4 */ s32 mState;
     /* 8 */ u8 pad_08[0x4];

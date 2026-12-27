@@ -19,14 +19,14 @@ class CCaptureBG : public CDrawable {
 public:
     CCaptureBG() : mTexture(0), mTexturePalette(0), mDepth(0), mLoadState(0), mAlpha(0x1f), mPolygonId(0) {}
     virtual ~CCaptureBG() {}
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    s32 Load(s32 a1, s32 a2);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *params);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    s32 Load(s32 charFileId, s32 paletteFileId);
     void Release();
     void BuildCommandLists();
     void Update();
-    void LoadByIndex(s32 a1);
-    void SetPosition(s32 a1, s32 a2);
+    void LoadByIndex(s32 index);
+    void SetPosition(s32 xPos, s32 yPos);
 
     /* 00c */ CNCGRFile mCharFile;
     /* 028 */ CNCLRFile mPaletteFile;

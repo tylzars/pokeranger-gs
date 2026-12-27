@@ -20,14 +20,14 @@ extern Unk020a1e78 data_ov002_02121764;
 class CFieldPartyManage : public CActorManage {
 public:
     CFieldPartyManage() {}
-    s32 PlaceAt(struct Vec2 *a1);
+    s32 PlaceAt(struct Vec2 *position);
     void UpdateArrangement();
-    void UpdatePartyActorsWrapper(s32 a1);
-    s32 UpdatePartyActors(s32 a1);
-    void ArrangeAround(struct Vec2 *a1);
-    BOOL IsPathBlocked(Vec2 *a1, Vec2 *a2, s32 a3, Vec2 *a4, s32 a5);
-    virtual void RemoveActor(CActor *a1);
-    virtual void UpdateActors(s32 a1);
+    void UpdatePartyActorsWrapper(s32 frameStep);
+    s32 UpdatePartyActors(s32 frameStep);
+    void ArrangeAround(struct Vec2 *center);
+    BOOL IsPathBlocked(Vec2 *start, Vec2 *goal, s32 radius, Vec2 *hitPosition, s32 passCount);
+    virtual void RemoveActor(CActor *actor);
+    virtual void UpdateActors(s32 frameStep);
     virtual CActor *CreateActor();
     static class CFieldPokemon *Next(ActorIterator *it) {
         return (class CFieldPokemon *) it->Next();
@@ -41,7 +41,7 @@ public:
     class CFieldPokemon *FindActor(s32 a1) {
         return (class CFieldPokemon *) CActorManage::FindActor(a1);
     }
-    void SetAbsorbing(s32 a1, s32 a2);
+    void SetAbsorbing(s32 isAbsorbing, s32 absorbMask);
     BOOL IsAbsorbChangePending();
 
     /* 14 */ BOOL mIsArranged;
@@ -57,12 +57,12 @@ class CFieldPartyNpc;
 class CFieldPartyNpcManage : public CActorManage {
 public:
     CFieldPartyNpcManage() {}
-    virtual void UpdateActors(s32 a1);
+    virtual void UpdateActors(s32 frameStep);
     virtual CActor *CreateActor();
-    void PlaceAt(struct Vec2 *a1);
-    s32 ArrangeAround(struct Vec2 *a1);
-    void SetFollowTargets(CFieldPartyNpc *a1);
-    s32 SetAbsorbing(s32 a1);
+    void PlaceAt(struct Vec2 *position);
+    s32 ArrangeAround(struct Vec2 *center);
+    void SetFollowTargets(CFieldPartyNpc *npc);
+    s32 SetAbsorbing(s32 isAbsorbing);
     BOOL IsAbsorbPending();
     BOOL IsReleasePending();
 };
@@ -70,10 +70,10 @@ public:
 class CFieldToCaptureState : public CFieldState {
 public:
     CFieldToCaptureState();
-    virtual void Enter(CFieldContext *a1);
-    virtual void Proc(CFieldContext *a1, s32 a2);
+    virtual void Enter(CFieldContext *contextArg);
+    virtual void Proc(CFieldContext *context, s32 frameStep);
     virtual void DrawState();
-    virtual void Leave(CFieldContext *a1);
+    virtual void Leave(CFieldContext *context);
 
 // set, never read
     /* 4 */ s32 mUnused04;

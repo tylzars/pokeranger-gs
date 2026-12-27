@@ -20,10 +20,10 @@ class CEnvEffectWaterGameFilter : public CEnvEffectFilterBase {
 public:
     CEnvEffectWaterGameFilter();
     virtual ~CEnvEffectWaterGameFilter();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    virtual void Setup(void *a1);
-    virtual void Update(u32 a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    virtual void Setup(void *data);
+    virtual void Update(u32 frameCount);
     virtual void Start();
     virtual void Stop();
     virtual void Advance();
@@ -37,14 +37,14 @@ class CEnvEffectEventSign : public CEnvEffMassPrimBase {
 public:
     CEnvEffectEventSign();
     virtual ~CEnvEffectEventSign();
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *camera);
+    virtual void SubmitDraw(IDrawableListener *listener);
     virtual void Reset();
-    virtual void Setup(void *a1);
-    virtual void Update(u32 a1);
+    virtual void Setup(void *data);
+    virtual void Update(u32 frameCount);
     virtual void Release();
     virtual void Stop();
-    virtual void InitParticles(s32 a1);
+    virtual void InitParticles(s32 unused);
     virtual void func_v28();
     virtual void Advance();
 };

@@ -63,7 +63,7 @@ void CFieldTargetObjectFallFloor::UpdateLocally(CFieldContext *context, CCommuDa
     frames = fieldContext->mFramesPerUpdate;
     switch (state) {
         case 0:
-            if ((u32) gSaveData.GetSaveValue_inline()->mMapFrames <= mPlacementValue1) {
+            if ((u32) gSaveData.GetBlock()->mMapFrames <= mPlacementValue1) {
                 return;
             }
             mCrumbleFrames = 0;

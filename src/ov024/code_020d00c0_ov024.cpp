@@ -291,7 +291,7 @@ s32 CPlayerSelectScene::Update() {
             }
             break;
         case PLAYER_SELECT_STATE_WAIT_ANIM:
-            if (GetActor(mSelectedIndex + 7)->mAnimPlayer.UpdateAction_inline() == TRUE) {
+            if (GetActor(mSelectedIndex + 7)->mAnimPlayer.IsAnimEnded() == TRUE) {
                 gSaveData.SetPlayerSexAndDefaultName((u8) mSelectedIndex);
                 mState = PLAYER_SELECT_STATE_START_FADE_OUT;
             }
@@ -304,8 +304,8 @@ s32 CPlayerSelectScene::Update() {
             break;
         case PLAYER_SELECT_STATE_WAIT_FADE_OUT:
             if (gScreenFaders.IsFading(0) == FALSE) {
-                gSaveData.GetSaveValue_inline()->mChapter = 1;
-                gSkyStartParams.func_ov024_020d077c_inline(0, mSelectedIndex * 2 + 1, 0x80, 0x60, 1);
+                gSaveData.GetBlock()->mChapter = 1;
+                gSkyStartParams.SetSkyStart(0, mSelectedIndex * 2 + 1, 0x80, 0x60, 1);
                 return SCENE_ID_SKY_GAME;
             }
             break;
@@ -333,31 +333,31 @@ void CPlayerSelectScene::UpdateAfterVBlank(s32 a1) {
 
 const struct RectS16 gPlayerSelectTouchRects[2] = {{0x38, 0x18, 0x30, 0x78}, {0x90, 0x18, 0x30, 0x78}};
 
-static inline BOOL UpdateSelectInput_inline(const struct RectS16 *r, s16 x, s16 y) {
-    if (x >= r->mX && x < (s16) (r->mX + r->mWidth)) {
-        if (y >= r->mY && y < (s16) (r->mY + r->mHeight)) {
+static inline BOOL ShortRectContainsXY(const struct RectS16 *rect, s16 x, s16 y) {
+    if (x >= rect->mX && x < (s16) (rect->mX + rect->mWidth)) {
+        if (y >= rect->mY && y < (s16) (rect->mY + rect->mHeight)) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-static inline s32 UpdateSelectInput_inline2(CPlayerSelectScene *a0) {
-    return a0->mSelectedIndex;
+static inline s32 GetSceneSelectedIndex(CPlayerSelectScene *scene) {
+    return scene->mSelectedIndex;
 }
 BOOL CPlayerSelectScene::UpdateSelectInput() {
     u32 i;
     CTouchPanel *touch = gTouchInput.GetTouchPanel();
     SoundManager *sound = &gSoundManager;
     CPadKey *padKey = gKeyInput.GetPadKey();
-    s32 prevSelected = UpdateSelectInput_inline2(this);
+    s32 prevSelected = GetSceneSelectedIndex(this);
     BOOL chosen = FALSE;
 
     if (touch->mPressed != 0) {
         s16 x = touch->mX;
         s16 y = touch->mY;
         for (i = 0; i < 2; i++) {
-            if (UpdateSelectInput_inline(&gPlayerSelectTouchRects[i], x, y) == TRUE) {
+            if (ShortRectContainsXY(&gPlayerSelectTouchRects[i], x, y) == TRUE) {
                 mSelectedIndex = i;
                 chosen = TRUE;
                 break;

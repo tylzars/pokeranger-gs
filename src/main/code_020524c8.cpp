@@ -71,12 +71,12 @@ void CLineBase::Release() {
     mStartIndex = 0;
 }
 
-static inline u32 func_02052688_inline(CLineBase *a0, s32 a1) {
+static inline u32 GetPointSlot(CLineBase *line, s32 index) {
     u32 v1;
 
-    v1 = a1 + a0->mStartIndex;
-    if (v1 >= a0->mCapacity) {
-        v1 -= a0->mCapacity;
+    v1 = index + line->mStartIndex;
+    if (v1 >= line->mCapacity) {
+        v1 -= line->mCapacity;
     }
     return v1;
 }
@@ -116,11 +116,11 @@ void CLineBase::AddPoint(s32 x, s32 y) {
     if (mPointCount == mCapacity) {
         RemovePoints(1);
     }
-    index = func_02052688_inline(this, mPointCount);
+    index = GetPointSlot(this, mPointCount);
     p1 = &mPoints[index];
     p1->mX = x;
     p1->mY = y;
-    mSegmentLengths[func_02052688_inline(this, mPointCount - 1)] = length;
+    mSegmentLengths[GetPointSlot(this, mPointCount - 1)] = length;
     mLength += length;
     total = mTotalLength + length;
     if (total >= 0) {
@@ -130,7 +130,7 @@ void CLineBase::AddPoint(s32 x, s32 y) {
         }
     }
     mPointCount++;
-    index = func_02052688_inline(this, mPointCount - 2);
+    index = GetPointSlot(this, mPointCount - 2);
     segment = &mSegments[index];
     p1 = &mPoints[index];
     segment->mStart.mX = p1->mX;

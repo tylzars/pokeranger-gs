@@ -67,7 +67,7 @@ void CNameEntryUsScene::InitGraphics() {
     struct BgControlParams bgParams;
 
     bgControl.SetBg(0);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0;
@@ -75,7 +75,7 @@ void CNameEntryUsScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(1);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 1;
@@ -83,7 +83,7 @@ void CNameEntryUsScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(2);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 2;
@@ -91,7 +91,7 @@ void CNameEntryUsScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(3);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 3;
@@ -109,7 +109,7 @@ void CNameEntryUsScene::InitGraphics() {
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
     bgControl.SetBg(4);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0;
@@ -117,7 +117,7 @@ void CNameEntryUsScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(5);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 1;
@@ -125,7 +125,7 @@ void CNameEntryUsScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(6);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 2;
@@ -133,7 +133,7 @@ void CNameEntryUsScene::InitGraphics() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(7);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 3;
@@ -149,8 +149,8 @@ void CNameEntryUsScene::InitGraphics() {
     gDisplaySystem.EnableDisplays();
 }
 
-static inline u8 func_ov021_020d04e4_inline() {
-    return gSaveData.GetSaveValue_inline2();
+static inline u8 GetOwnPlayerSex() {
+    return gSaveData.GetPlayerSex();
 }
 
 void CNameEntryUsScene::LoadResource() {
@@ -229,7 +229,7 @@ void CNameEntryUsScene::LoadResource() {
     mMenuManager.InitLabelTextBox(0, 82, 0, 0x1000115, -1, -1);
     mMenuManager.InitLabelTextBox(0, 83, 1, 0x1000115, -1, -1);
     mMenuManager.InitLabelTextBox(0, 84, 2, 0x1000115, -1, -1);
-    if (func_ov021_020d04e4_inline() == 1) {
+    if (GetOwnPlayerSex() == 1) {
         mMenuManager.SetButtonAnimation(0, 0, 1);
     }
     mMenuManager.QueueScreenCopy(0, 0);
@@ -272,15 +272,15 @@ s32 CNameEntryUsScene::Update() {
             TryOpenConfirm();
             return -2;
         }
-        if (padKey->func_ov016_020d0b0c_inline(1)) {
+        if (padKey->GetPressedKeys(1)) {
             if (mCursorIndex == 64) {
                 TryOpenConfirm();
                 return -2;
             }
-        } else if (padKey->func_ov016_020d0b0c_inline(8)) {
+        } else if (padKey->GetPressedKeys(8)) {
             TryOpenConfirm();
             return -2;
-        } else if (padKey->func_ov016_020d0b0c_inline(2)) {
+        } else if (padKey->GetPressedKeys(2)) {
             mMenuManager.SetButtonAnimation(0, 74, 14);
             mPressedButtonId = 74;
             mPressTimer = 4;
@@ -315,24 +315,24 @@ s32 CNameEntryUsScene::Update() {
                     s32 touchX = touch->mX;
                     s32 touchY = touch->mY;
                     for (; i < 2; i++) {
-                        if (choiceRects[i].func_ov016_020d0b0c_inline4(touchX, touchY)) {
+                        if (choiceRects[i].ContainsPoint(touchX, touchY)) {
                             chosen = i;
                             moved = i;
                             mChoiceIndex = i;
                             break;
                         }
                     }
-                } else if (padKey->func_ov016_020d0b0c_inline(1)) {
+                } else if (padKey->GetPressedKeys(1)) {
                     chosen = mChoiceIndex;
-                } else if (padKey->func_ov016_020d0b0c_inline(2)) {
+                } else if (padKey->GetPressedKeys(2)) {
                     chosen = NAME_ENTRY_US_CHOICE_BACK;
                     moved = NAME_ENTRY_US_CHOICE_BACK;
                     mChoiceIndex = NAME_ENTRY_US_CHOICE_BACK;
-                } else if (padKey->func_ov016_020d0b0c_inline(0x20) && mChoiceIndex == NAME_ENTRY_US_CHOICE_BACK) {
+                } else if (padKey->GetPressedKeys(0x20) && mChoiceIndex == NAME_ENTRY_US_CHOICE_BACK) {
                     moved = NAME_ENTRY_US_CHOICE_ACCEPT;
                     mChoiceIndex = NAME_ENTRY_US_CHOICE_ACCEPT;
                     sound->StartSeqArc(0xf2);
-                } else if (padKey->func_ov016_020d0b0c_inline(0x10) && mChoiceIndex == NAME_ENTRY_US_CHOICE_ACCEPT) {
+                } else if (padKey->GetPressedKeys(0x10) && mChoiceIndex == NAME_ENTRY_US_CHOICE_ACCEPT) {
                     moved = NAME_ENTRY_US_CHOICE_BACK;
                     mChoiceIndex = NAME_ENTRY_US_CHOICE_BACK;
                     sound->StartSeqArc(0xf2);
@@ -348,8 +348,8 @@ s32 CNameEntryUsScene::Update() {
                     if (mChoiceIndex == NAME_ENTRY_US_CHOICE_ACCEPT) {
                         sound->StartSeqArc(0xef);
                         mMenuManager.QueueScreenCopy(0, 2);
-                        mMenuManager.func_ov016_020d0b0c_inline3(0, 83, 0, 1);
-                        mMenuManager.func_ov016_020d0b0c_inline3(0, 85, 0, 1);
+                        mMenuManager.MoveComponentBy(0, 83, 0, 1);
+                        mMenuManager.MoveComponentBy(0, 85, 0, 1);
                         mState = NAME_ENTRY_US_STATE_FADE_OUT;
                         sound->StopSeq(30);
                         gScreenFaders.StartFadeOut(0, 30, 1);
@@ -357,8 +357,8 @@ s32 CNameEntryUsScene::Update() {
                     } else {
                         sound->StartSeqArc(0xe4);
                         mMenuManager.QueueScreenCopy(0, 4);
-                        mMenuManager.func_ov016_020d0b0c_inline3(0, 84, 0, 1);
-                        mMenuManager.func_ov016_020d0b0c_inline3(0, 85, 0, 1);
+                        mMenuManager.MoveComponentBy(0, 84, 0, 1);
+                        mMenuManager.MoveComponentBy(0, 85, 0, 1);
                         mConfirmStep = NAME_ENTRY_US_STEP_CLOSE;
                         mConfirmTimer = 10;
                     }
@@ -374,7 +374,7 @@ s32 CNameEntryUsScene::Update() {
                     mMenuManager.ResetComponentPosition(0, 84);
                     mMenuManager.SetButtonVisible(0, 85, FALSE);
                     GX_SetVisiblePlane(0x19);
-                    mMenuManager.func_ov016_020d0b0c_inline3(0, 77, 0, -1);
+                    mMenuManager.MoveComponentBy(0, 77, 0, -1);
                     mMenuManager.SetButtonAnimation(0, 76, 20);
                     mMenuManager.ClearLabel(0, 81, 0);
                     mMenuManager.PrintLabelText(0, 81, messages->GetMessage(0x010000ff, 5), 52, 5, 1, 1, FALSE);
@@ -502,10 +502,10 @@ BOOL CNameEntryUsScene::UpdateKeyInput() {
     s32 prevCursorIndex = mCursorIndex;
     CPadKey *padKey = gKeyInput.GetPadKey();
 
-    if (padKey->func_ov016_020d0b0c_inline(1) && mPressedButtonId == -1) {
+    if (padKey->GetPressedKeys(1) && mPressedButtonId == -1) {
         PressButton(mCursorIndex + 12);
     }
-    if (padKey->func_ov016_020d0b0c_inline(0x40) || padKey->func_ov016_020d0b0c_inline2(0x40)) {
+    if (padKey->GetPressedKeys(0x40) || padKey->GetRepeatedKeys(0x40)) {
         if (mCursorIndex < 60) {
             if (mCursorIndex > 11) {
                 mCursorIndex -= 12;
@@ -520,7 +520,7 @@ BOOL CNameEntryUsScene::UpdateKeyInput() {
                     break;
             }
         }
-    } else if (padKey->func_ov016_020d0b0c_inline(0x80) || padKey->func_ov016_020d0b0c_inline2(0x80)) {
+    } else if (padKey->GetPressedKeys(0x80) || padKey->GetRepeatedKeys(0x80)) {
         if (mCursorIndex < 48) {
             mCursorIndex += 12;
         } else if (mCursorIndex < 60) {
@@ -535,7 +535,7 @@ BOOL CNameEntryUsScene::UpdateKeyInput() {
                     break;
             }
         }
-    } else if (padKey->func_ov016_020d0b0c_inline(0x10) || padKey->func_ov016_020d0b0c_inline2(0x10)) {
+    } else if (padKey->GetPressedKeys(0x10) || padKey->GetRepeatedKeys(0x10)) {
         if (mCursorIndex < 60) {
             if (mCursorIndex % 12 < 11) {
                 mCursorIndex++;
@@ -550,7 +550,7 @@ BOOL CNameEntryUsScene::UpdateKeyInput() {
                 }
             }
         }
-    } else if (padKey->func_ov016_020d0b0c_inline(0x20) || padKey->func_ov016_020d0b0c_inline2(0x20)) {
+    } else if (padKey->GetPressedKeys(0x20) || padKey->GetRepeatedKeys(0x20)) {
         if (mCursorIndex < 60) {
             if (mCursorIndex % 12 > 0) {
                 mCursorIndex--;
@@ -797,7 +797,7 @@ void CNameEntryUsScene::StoreName() {
 
     class MessageFiles *messages = &gMessageFiles;
     if (mNameChars[0].mX == -1) {
-        if ((u8) gSaveData.GetSaveValue_inline()->mPlayerSex == 0) {
+        if ((u8) gSaveData.GetBlock()->mPlayerSex == 0) {
             shortName = gShortDefaultName;
             for (shortIndex = 0; shortIndex < 3; shortIndex++) {
                 SetNameChar(shortIndex, ((s32 *) &shortName)[shortIndex], ((s32 *) &shortName)[shortIndex + 3]);
@@ -834,7 +834,7 @@ void CNameEntryUsScene::StoreName() {
             } while (i < mNameLength);
         }
     }
-    CopyStringUpToSize(gSaveData.GetSaveValue_inline()->mPlayerName, name, 0x1f);
+    CopyStringUpToSize(gSaveData.GetBlock()->mPlayerName, name, 0x1f);
 }
 
 void CNameEntryUsScene::TryOpenConfirm() {
@@ -877,7 +877,7 @@ void CNameEntryUsScene::TryOpenConfirm() {
         mMenuManager.QueueScreenCopy(0, 4);
         saveData = &gSaveData;
         GX_SetVisiblePlane(0x1f);
-        save = saveData->GetSaveValue_inline();
+        save = saveData->GetBlock();
         OS_SPrintf(prompt, "%s%s", save->mPlayerName, messages->GetMessage(0x10000ff, 0xe));
         mMenuManager.PrintLabelText(0, 0x52, prompt, 0x60, 0, 0xb, 1, FALSE);
         mMenuManager.PrintLabelText(0, 0x53, messages->GetMessage(0x10000ff, 0xf), 0x20, 0, 1, 1, FALSE);

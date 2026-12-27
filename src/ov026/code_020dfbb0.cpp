@@ -183,20 +183,20 @@ void CMultiPlayQuestFailureScene::SetVisiblePlanes() {
     GXS_SetVisiblePlane(0x18);
 }
 
-static inline BOOL func_ov026_020dff28_inline(u32 a) {
-    return a <= 3;
+static inline BOOL IsPlayerOutReason(u32 failReason) {
+    return failReason <= 3;
 }
 
-static inline BOOL func_ov026_020dff28_inline2(u32 a) {
-    return a == 4;
+static inline BOOL IsTimeOverReason(u32 failReason) {
+    return failReason == 4;
 }
 
-static inline BOOL func_ov026_020dff28_inline3(u32 a) {
-    return a >= 5 && a <= 8;
+static inline BOOL IsLatePlayerOutReason(u32 failReason) {
+    return failReason >= 5 && failReason <= 8;
 }
 
-static inline BOOL func_ov026_020dff28_inline4(u32 a) {
-    return a == 9;
+static inline BOOL IsLateTimeOverReason(u32 failReason) {
+    return failReason == 9;
 }
 
 void CMultiPlayQuestFailureScene::LoadMenuResource() {
@@ -243,10 +243,10 @@ void CMultiPlayQuestFailureScene::LoadMenuResource() {
             mMenuManager.PrintLabelText(1, 0, line, 0, 0, 1, 0, FALSE);
             mMenuManager.PrintLabelText(1, 1, mMessages->GetMessage(0x10000ef, 2), 0, 0, 1, 0, FALSE);
         }
-        BOOL isPlayerOut = func_ov026_020dff28_inline(failReason);
-        BOOL isTimeOver = func_ov026_020dff28_inline2(failReason);
-        BOOL isPlayerOutLate = func_ov026_020dff28_inline3(failReason);
-        BOOL isTimeOverLate = func_ov026_020dff28_inline4(failReason);
+        BOOL isPlayerOut = IsPlayerOutReason(failReason);
+        BOOL isTimeOver = IsTimeOverReason(failReason);
+        BOOL isPlayerOutLate = IsLatePlayerOutReason(failReason);
+        BOOL isTimeOverLate = IsLateTimeOverReason(failReason);
         s32 messageBase = -1;
         if (isPlayerOut) {
             messageBase = 0x1f;
@@ -352,7 +352,7 @@ void CMultiPlayQuestFailureScene::UpdateMenu() {
         CPadKey *padKey = gKeyInput.GetPadKey();
         CTouchPanel *panel = gTouchInput.GetTouchPanel();
 
-        if (padKey->func_ov016_020d0b0c_inline(1) || panel->mPressed) {
+        if (padKey->GetPressedKeys(1) || panel->mPressed) {
             mExperience.Finish();
             SetState(QUEST_FAILURE_STATE_SHOW_NEXT);
             mIsSkippable = FALSE;
@@ -376,7 +376,7 @@ void CMultiPlayQuestFailureScene::UpdateMenu() {
         case QUEST_FAILURE_STATE_WAIT_NEXT: {
             BOOL isPressed = FALSE;
 
-            if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(1)) {
+            if (gKeyInput.GetPadKey()->GetPressedKeys(1)) {
                 mExperience.PressNextButton();
                 isPressed = TRUE;
             } else if (mExperience.UpdateTouchInput() != FALSE) {
@@ -421,8 +421,7 @@ void CMultiPlayQuestFailureScene::UpdateMenu() {
             SetState(QUEST_FAILURE_STATE_WAIT_BACK);
             break;
         case QUEST_FAILURE_STATE_WAIT_BACK:
-            if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(1) ||
-                mSecondMenuManager->GetPressedButtonId(1) == 0) {
+            if (gKeyInput.GetPadKey()->GetPressedKeys(1) || mSecondMenuManager->GetPressedButtonId(1) == 0) {
                 StartSeqArc(0x16f);
                 mSecondMenuManager->SetButtonAnimation(0, 0, 1);
                 mSecondMenuManager->SetComponentPosition(0, 1, 0x48, 0xaa);

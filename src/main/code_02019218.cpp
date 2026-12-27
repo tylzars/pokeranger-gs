@@ -185,8 +185,8 @@ struct ObjFiles *MenuManager::LoadObjFilesAt(s32 screen, u32 slot, s32 cellId, s
     return files;
 }
 
-static inline BOOL AdvanceSlotObjLoads_inline(s32 a) {
-    return a == 5;
+static inline BOOL IsLoadStateLoaded(s32 loadState) {
+    return loadState == 5;
 }
 
 BOOL MenuManager::AdvanceSlotObjLoads() {
@@ -199,10 +199,10 @@ BOOL MenuManager::AdvanceSlotObjLoads() {
             s32 spec;
             s32 paletteSize;
 
-            if (AdvanceSlotObjLoads_inline(files->mCharFile.mFileLoadState) &&
-                AdvanceSlotObjLoads_inline(files->mPaletteFile.mFileLoadState) &&
-                AdvanceSlotObjLoads_inline(files->mCellFile.mFileLoadState) &&
-                AdvanceSlotObjLoads_inline(files->mAnimFile.mFileLoadState)) {
+            if (IsLoadStateLoaded(files->mCharFile.mFileLoadState) &&
+                IsLoadStateLoaded(files->mPaletteFile.mFileLoadState) &&
+                IsLoadStateLoaded(files->mCellFile.mFileLoadState) &&
+                IsLoadStateLoaded(files->mAnimFile.mFileLoadState)) {
                 mObjSlotStatuses[i] = MENU_OBJ_SLOT_LOADED;
                 if (mObjReloadFlags[i] == 1) {
                     DC_FlushRange(files->mCharFile.GetRawData(), files->mCharFile.GetDataSize());

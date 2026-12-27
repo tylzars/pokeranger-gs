@@ -34,10 +34,10 @@ class CWaterColorFilter : public CDrawable {
 public:
     CWaterColorFilter();
     virtual ~CWaterColorFilter() {}
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
-    void StartFade(s32 a1, s32 a2, s32 a3, s32 a4);
-    void UpdateFade(s32 a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *unused);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    void StartFade(s32 startAlpha, s32 goalAlpha, s32 frameCount, s32 sortKey);
+    void UpdateFade(s32 frames);
     void AddToRenderer();
 
     /* 0c */ s32 mFlags;
@@ -68,7 +68,7 @@ public:
 #define WATER_FLAG_CONTROL 0x10
 class CWaterContext {
 public:
-    void SetEventFunctionName(const char *a1);
+    void SetEventFunctionName(const char *functionName);
     s8 *GetEventFunctionName();
     void ClearEventFunctionName();
     CWaterContext()
@@ -77,17 +77,17 @@ public:
           mEnemyObjectManage(NULL), mShotObjectManage(NULL), mPlayerGauge(NULL), mNearDistance(0x40000),
           mMessageFileCount(0) {}
     virtual void UpdateAfterVBlank();
-    virtual void *GetState(s32 a1);
+    virtual void *GetState(s32 stateId);
     void Init();
     void LoadResources();
     void StartClearEvent();
     void StartGameOverEvent();
-    void SetStartAndSpeedY(s32 a1, s32 a2, s32 a3);
+    void SetStartAndSpeedY(s32 startY, s32 unused, s32 speedY);
     void StoreGaugeValue();
     void Term();
-    void Update(s32 a1, s32 a2);
+    void Update(s32 frames, s32 unused);
     void Draw();
-    BOOL LoadMessageFile(s32 a1);
+    BOOL LoadMessageFile(s32 fileId);
     void UpdateAfterDraw();
 
     /* 0004 */ struct Camera mCamera;

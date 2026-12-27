@@ -169,7 +169,7 @@ void CEnvEffectStormSmoke::Setup(void *setupData) {
         ring->mUpdatedPuffCount = mPuffsPerRing;
         ring->mDelayTimer = i * 4;
         ring->mPuffCount = mPuffsPerRing;
-        startAngle = data_020c20bc_inline(0x10) << 0xc;
+        startAngle = RandGlobal16(0x10) << 0xc;
         for (; j < ring->mPuffCount; j++) {
             InitPuff(&ring->mPuffs[j]);
             if (mSetupEffectId == 0xff) {
@@ -177,12 +177,12 @@ void CEnvEffectStormSmoke::Setup(void *setupData) {
                 ring->mPuffs[j].mAnglePerCall = 0x100;
                 ring->mPuffs[j].mMinRadius = (i * 0xc + 0x10) << 0xc;
                 ring->mPuffs[j].mRadius = ring->mPuffs[j].mMinRadius + 0x60000;
-                ring->mPuffs[j].mDelayTimer = j + data_020c20bc_inline(0xc);
+                ring->mPuffs[j].mDelayTimer = j + RandGlobal16(0xc);
             } else {
-                ring->mPuffs[j].mAngle = startAngle + (data_020c20bc_inline(0x80) << 9);
+                ring->mPuffs[j].mAngle = startAngle + (RandGlobal16(0x80) << 9);
                 ring->mPuffs[j].mRadius = (0x70 - j * 4) << 0xc;
                 ring->mPuffs[j].mAnglePerCall = 0x100;
-                ring->mPuffs[j].mDelayTimer = j * 8 + data_020c20bc_inline(8);
+                ring->mPuffs[j].mDelayTimer = j * 8 + RandGlobal16(8);
                 ring->mPuffs[j].mShrinkFrames = 0;
                 InitLevelRamp(0, &ring->mPuffs[j].mFade);
             }

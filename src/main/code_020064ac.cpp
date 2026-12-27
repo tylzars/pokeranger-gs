@@ -130,21 +130,21 @@ void CBGText::InitBoxes(s32 count) {
     mBoxCount = count;
 }
 
-static inline void InitBox_inline0(struct TextBox *e, s32 x, s32 y) {
-    e->mWidth = x;
-    e->mHeight = y;
+static inline void SetBoxSize(struct TextBox *box, s32 width, s32 height) {
+    box->mWidth = width;
+    box->mHeight = height;
 }
 
-static inline void InitBox_inline1(struct TextBox *e, s32 x, s32 y) {
-    e->mX = x;
-    e->mY = y;
+static inline void SetBoxOrigin(struct TextBox *box, s32 x, s32 y) {
+    box->mX = x;
+    box->mY = y;
 }
 
-static inline void InitBox_inline2(struct TextBox *e, NNSG2dFont *font, s32 a, s32 b) {
-    e->mTextCanvas.mUnk_00 = &e->mCharCanvas;
-    e->mTextCanvas.mUnk_04 = font;
-    e->mTextCanvas.mUnk_08 = a;
-    e->mTextCanvas.mUnk_0c = b;
+static inline void SetTextCanvas(struct TextBox *box, NNSG2dFont *font, s32 first, s32 second) {
+    box->mTextCanvas.mUnk_00 = &box->mCharCanvas;
+    box->mTextCanvas.mUnk_04 = font;
+    box->mTextCanvas.mUnk_08 = first;
+    box->mTextCanvas.mUnk_0c = second;
 }
 
 void CBGText::InitBox(s32 index, s32 width, s32 height, s32 x, s32 y, s32 charNo, s32 charSpacing, s32 lineSpacing,
@@ -159,10 +159,10 @@ void CBGText::InitBox(s32 index, s32 width, s32 height, s32 x, s32 y, s32 charNo
         mBoxes[index].mVertical = TRUE;
     }
     u8 *chars = (u8 *) GetBgCharPtr(mBg);
-    InitBox_inline0(&mBoxes[index], width, height);
-    InitBox_inline1(&mBoxes[index], x, y);
+    SetBoxSize(&mBoxes[index], width, height);
+    SetBoxOrigin(&mBoxes[index], x, y);
     NNS_G2dCharCanvasInitForBG(&mBoxes[index], chars + (charNo << 5), mBoxes[index].mWidth, mBoxes[index].mHeight, 4);
-    InitBox_inline2(&mBoxes[index], fonts->FindFont(fontId), charSpacing, lineSpacing);
+    SetTextCanvas(&mBoxes[index], fonts->FindFont(fontId), charSpacing, lineSpacing);
     struct TextBox *box = &mBoxes[index];
     NNS_G2dMapScrToCharText(GetBgScrPtr(mBg), box->mWidth, box->mHeight, box->mX, box->mY, 0x20, charNo, palette);
     ClearBox(index, color);

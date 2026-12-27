@@ -198,10 +198,10 @@ void CSkyGamePlayerControl::UpdateCamera(CSkyContext *context, BOOL isMoving) {
     if (isMoving != 0) {
         mCameraGoalFrames++;
         if (mCameraGoalFrames > mCameraGoalFrameCount) {
-            mCameraGoalFrameCount = data_020c20bc_inline(0x100);
+            mCameraGoalFrameCount = RandGlobal16(0x100);
             mCameraGoalFrames = 0;
-            mGoalPitch = data_020c20bc_inline(0x2001) - 0xaaa;
-            mGoalYaw += data_020c20bc_inline(0x4001) - 0x2000;
+            mGoalPitch = RandGlobal16(0x2001) - 0xaaa;
+            mGoalYaw += RandGlobal16(0x4001) - 0x2000;
         }
     } else {
         mGoalPitch = 0x38e;

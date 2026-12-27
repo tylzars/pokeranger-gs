@@ -17,10 +17,10 @@ struct WaterBackground;
 class CWaterState {
 public:
     virtual void Enter(CWaterContext *a1) = 0;
-    virtual void Proc(CWaterContext *a1, s32 a2) = 0;
+    virtual void Proc(CWaterContext *context, s32 frames) = 0;
     virtual void UpdateAfterContext(CWaterContext *a1, s32 a2) {}
     virtual void Draw() = 0;
-    virtual void Leave(CWaterContext *a1) = 0;
+    virtual void Leave(CWaterContext *context) = 0;
 };
 
 // CWaterNormalState.mFlags
@@ -29,12 +29,12 @@ public:
 class CWaterNormalState : public CWaterState {
 public:
     CWaterNormalState();
-    BOOL UpdatePlay(CWaterContext *a1);
+    BOOL UpdatePlay(CWaterContext *context);
     void UpdateTempoRatio();
-    virtual void Enter(CWaterContext *a1);
-    virtual void Proc(CWaterContext *a1, s32 a2);
+    virtual void Enter(CWaterContext *context);
+    virtual void Proc(CWaterContext *context, s32 frames);
     virtual void Draw();
-    virtual void Leave(CWaterContext *a1);
+    virtual void Leave(CWaterContext *context);
 
     /* 04 */ CWaterPlayerControl mPlayerControl;
     /* 28 */ s32 mFlags;
@@ -47,8 +47,8 @@ class CWaterEventState : public CWaterState {
 public:
     CWaterEventState();
     ~CWaterEventState() {}
-    virtual void Enter(CWaterContext *a1);
-    virtual void Proc(CWaterContext *a1, s32 a2);
+    virtual void Enter(CWaterContext *context);
+    virtual void Proc(CWaterContext *context, s32 frames);
     virtual void Draw();
     virtual void Leave(CWaterContext *a1);
 };

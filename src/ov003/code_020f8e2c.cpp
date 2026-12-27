@@ -290,7 +290,7 @@ void CCaptureBeforeState::Leave(CCaptureContext *context) {
     struct BgControlParams bgParams;
 
     bgControl.SetBg(1);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 6;
@@ -547,33 +547,33 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
         ((&(CActorManage &) *this))->AddActor(NULL, TRUE);
     }
     stateData = mActorDataManage.FindOrLoadData(0x100011b, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-    SetupActors_inline(0)->SetData(stateData, NULL);
-    SetupActors_inline(0)->SetAnim(1, 0);
-    SetupActors_inline(0)->mUsesFixedSortKey = TRUE;
-    SetupActors_inline(0)->mFixedSortKey = 0x200;
-    SetupActors_inline(0)->SetPositionXY(0x150000, 0x88000);
-    SetupActors_inline(1)->SetData(stateData, NULL);
-    SetupActors_inline(1)->SetAnim(1, 0);
-    SetupActors_inline(1)->mUsesFixedSortKey = TRUE;
-    SetupActors_inline(1)->mFixedSortKey = 0x201;
-    SetupActors_inline(1)->SetPositionXY(0xa8000, 0x88000);
-    SetupActors_inline(1)->SetSolidColor(0x7fff);
+    GetStateActor(0)->SetData(stateData, NULL);
+    GetStateActor(0)->SetAnim(1, 0);
+    GetStateActor(0)->mUsesFixedSortKey = TRUE;
+    GetStateActor(0)->mFixedSortKey = 0x200;
+    GetStateActor(0)->SetPositionXY(0x150000, 0x88000);
+    GetStateActor(1)->SetData(stateData, NULL);
+    GetStateActor(1)->SetAnim(1, 0);
+    GetStateActor(1)->mUsesFixedSortKey = TRUE;
+    GetStateActor(1)->mFixedSortKey = 0x201;
+    GetStateActor(1)->SetPositionXY(0xa8000, 0x88000);
+    GetStateActor(1)->SetSolidColor(0x7fff);
     if (context->IsCaptureOnMapKind1() != 0) {
-        idOrCount = !gSaveData.GetSaveValue_inline2() ? 0x2559 : 0x255a;
+        idOrCount = !gSaveData.GetPlayerSex() ? 0x2559 : 0x255a;
     } else {
-        idOrCount = !gSaveData.GetSaveValue_inline2() ? 0x2557 : 0x2558;
+        idOrCount = !gSaveData.GetPlayerSex() ? 0x2557 : 0x2558;
     }
     stateData = mActorDataManage.FindOrLoadData(idOrCount, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-    SetupActors_inline(2)->SetData(stateData, NULL);
-    SetupActors_inline(2)->SetAnim(1, 0);
-    SetupActors_inline(2)->SetPositionXY(0x120000, 0x90000);
+    GetStateActor(2)->SetData(stateData, NULL);
+    GetStateActor(2)->SetAnim(1, 0);
+    GetStateActor(2)->SetPositionXY(0x120000, 0x90000);
     stateData = mActorDataManage.FindOrLoadData(0x18fb, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-    SetupActors_inline(3)->SetData(stateData, NULL);
-    SetupActors_inline(3)->SetAnim(1, 0);
-    SetupActors_inline2(SetupActors_inline(3), 0x800);
-    SetupActors_inline(3)->SetPositionXY(0x48000, 0x88000);
-    SetupActors_inline(3)->mUsesFixedSortKey = TRUE;
-    SetupActors_inline(3)->mFixedSortKey = 0x200;
+    GetStateActor(3)->SetData(stateData, NULL);
+    GetStateActor(3)->SetAnim(1, 0);
+    SetupActors_inline2(GetStateActor(3), 0x800);
+    GetStateActor(3)->SetPositionXY(0x48000, 0x88000);
+    GetStateActor(3)->mUsesFixedSortKey = TRUE;
+    GetStateActor(3)->mFixedSortKey = 0x200;
     pokemonManage = gCapturePokemonManage;
     idOrCount = pokemonManage->CountPokemonLeft();
     s32 i = 0;
@@ -586,28 +586,27 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
             s32 heightOrScale;
 
             actorData = gCaptureActorDataManage.FindData(param->mActorNumber + 0x6b7, 1, pokemon->mLoadFlags);
-            SetupActors_inline(i + 4)->SetData(actorData, NULL);
-            SetupActors_inline(i + 4)->SetAnim(1, 1);
-            SetupActors_inline(i + 4)->SetPositionXY((0xd0 - i * 24) << 12, (0x54 - i) << 12);
+            GetStateActor(i + 4)->SetData(actorData, NULL);
+            GetStateActor(i + 4)->SetAnim(1, 1);
+            GetStateActor(i + 4)->SetPositionXY((0xd0 - i * 24) << 12, (0x54 - i) << 12);
             heightOrScale = param->mBaseHeight << 12;
-            SetupActors_inline(i + 4)->mHeightMotion.mBaseHeight = heightOrScale;
-            SetupActors_inline(i + 4)->Enable();
+            GetStateActor(i + 4)->mHeightMotion.mBaseHeight = heightOrScale;
+            GetStateActor(i + 4)->Enable();
             if (pokemon->mPokemonId == 0x68) {
-                SetupActors_inline2(SetupActors_inline(i + 4), 0x2000);
+                SetupActors_inline2(GetStateActor(i + 4), 0x2000);
             }
             actorData = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);
-            SetupActors_inline(i + 12)->SetData(actorData, NULL);
-            SetupActors_inline(i + 12)->SetAnim(1, 1);
-            shadow = SetupActors_inline(i + 12);
-            shadow->SetPosition(SetupActors_inline(i + 4)->GetPosition());
+            GetStateActor(i + 12)->SetData(actorData, NULL);
+            GetStateActor(i + 12)->SetAnim(1, 1);
+            shadow = GetStateActor(i + 12);
+            shadow->SetPosition(GetStateActor(i + 4)->GetPosition());
             heightOrScale = (pokeParam->mShadowScale << 12) >> 6;
             heightOrScale = MUL_FIXED12_ROUNDED(
-                heightOrScale,
-                (s32) (((s64) (0x60000 - SetupActors_inline3(SetupActors_inline(i + 4))) << 12) / 0x60000));
-            SetupActors_inline2(SetupActors_inline(i + 12), heightOrScale);
-            SetupActors_inline(i + 12)->mAlpha = 0x10;
-            SetupActors_inline(i + 12)->mSortOffsetY = -0x100;
-            SetupActors_inline(i + 12)->Enable();
+                heightOrScale, (s32) (((s64) (0x60000 - SetupActors_inline3(GetStateActor(i + 4))) << 12) / 0x60000));
+            SetupActors_inline2(GetStateActor(i + 12), heightOrScale);
+            GetStateActor(i + 12)->mAlpha = 0x10;
+            GetStateActor(i + 12)->mSortOffsetY = -0x100;
+            GetStateActor(i + 12)->Enable();
         }
     }
 }

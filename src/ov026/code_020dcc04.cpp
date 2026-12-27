@@ -330,7 +330,7 @@ void CMultiPlayQuestStartScene::UpdateMenu() {
             SetState(QUEST_START_STATE_PLAY_ANIM);
             break;
         case QUEST_START_STATE_PLAY_ANIM:
-            if (mMemberActors[0]->mAnimPlayer.UpdateAction_inline()) {
+            if (mMemberActors[0]->mAnimPlayer.IsAnimEnded()) {
                 SetState(QUEST_START_STATE_WAIT_EXIT);
                 return;
             }

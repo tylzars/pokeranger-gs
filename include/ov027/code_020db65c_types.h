@@ -35,7 +35,7 @@ public:
     RangerNetButton();
     ~RangerNetButton();
     s32 GetAction();
-    void SetLabel(s32 a);
+    void SetLabel(s32 messageIndex);
     void Update();
     BOOL IsWaiting();
     void ClearWaiting();
@@ -44,25 +44,25 @@ public:
     s32 GetPositionIndex();
     BOOL IsNormal();
     BOOL IsSelected();
-    void SetSelected(BOOL a1);
-    void QueueSetContent(s32 a1, s32 a2, s32 a3);
+    void SetSelected(BOOL isSelected);
+    void QueueSetContent(s32 messageIndex, s32 action, s32 marker);
     void QueueWait();
-    void QueueDelay(s32 a1);
-    void QueuePlace(s32 a1);
-    void QueueMove(s32 a1, s32 a2);
+    void QueueDelay(s32 frames);
+    void QueuePlace(s32 position);
+    void QueueMove(s32 position, s32 frames);
     void QueueNormalAnim();
     void QueueAnim2();
     void QueueSelectedAnim();
     void QueueAnim3();
-    void QueueSetAnim(s32 a1);
-    void QueueAction(s32 a1);
+    void QueueSetAnim(s32 anim);
+    void QueueAction(s32 action);
     void Hide();
     void QueueCommand(s32 a1, s32 a2, struct RangerNetCommandArgs a3);
     void RunCommand();
-    void MoveLabel(s32 a1, s32 a2);
-    void MoveButton(s32 a1, s32 a2);
-    void SetMarker(s32 a1);
-    void Init(CRangerNetScene *a1, MenuManager *a2, MessageFiles *a3, s32 a4);
+    void MoveLabel(s32 position, s32 frames);
+    void MoveButton(s32 positionIndex, s32 frames);
+    void SetMarker(s32 marker);
+    void Init(CRangerNetScene *scene, MenuManager *menuManager, MessageFiles *messageFiles, s32 buttonId);
 
     /* 00 */ CRangerNetScene *mScene;
     /* 04 */ class MenuManager *mMenuManager;
@@ -106,14 +106,14 @@ struct LinkTextAndNumber;
 #define RANGER_NET_CONNECT_FAILED 7
 class RangerNetWireless {
 public:
-    void RequestCancel(s32 a);
+    void RequestCancel(s32 action);
     s32 GetMissionIndex();
     void ClearWaiting();
-    void SetState(s32 a);
+    void SetState(s32 state);
     s32 GetPeerIdLow();
     s32 GetPeerIdHigh();
     s32 GetPeerNumber();
-    RangerNetWireless(CRangerNetScene *a1);
+    RangerNetWireless(CRangerNetScene *scene);
     ~RangerNetWireless();
     s32 GetLinkLevel();
     void SetWaiting();
@@ -127,8 +127,8 @@ public:
     void UpdateBroadcastChooseState();
     void UpdateBroadcastReceiveState();
     void UpdateBroadcastSaveState();
-    void AbortBroadcastReceive(BOOL a1);
-    s32 ParseDecimalText(u16 *a1);
+    void AbortBroadcastReceive(BOOL wasReceiving);
+    s32 ParseDecimalText(u16 *text);
 
     /* 000 */ CRangerNetScene *mScene;
     /* 004 */ BOOL mCancelRequested;
@@ -172,7 +172,7 @@ public:
 #define BROADCAST_SEARCH_STATE_DONE 0x1a
 class BroadcastSearch {
 public:
-    BroadcastSearch(CRangerNetScene *a);
+    BroadcastSearch(CRangerNetScene *scene);
     ~BroadcastSearch();
     s32 Update();
 
@@ -218,20 +218,20 @@ struct SendBinSenderWork {
 
 class SendBinSender {
 public:
-    void Start(s32 a);
-    void RequestCancel(s32 a);
+    void Start(s32 sendBinIndex);
+    void RequestCancel(s32 action);
     s32 Update();
-    void StartEndLink(s32 a1);
+    void StartEndLink(s32 action);
     void SetWaiting();
     void ClearWaiting();
     char *GetReceiverName();
     s32 GetReceiverNumber();
-    s32 StartSendBinSession(struct SendBinSenderWork *a1, s32 a2);
-    u8 *LoadSendBin(s32 a1);
-    s32 CountSendBinReceivers(struct SendBinSenderWork *a1);
-    void EncryptSendBinBody(u8 *a1, u8 *a2);
+    s32 StartSendBinSession(struct SendBinSenderWork *work, s32 sendBinIndex);
+    u8 *LoadSendBin(s32 fileId);
+    s32 CountSendBinReceivers(struct SendBinSenderWork *work);
+    void EncryptSendBinBody(u8 *data, u8 *out);
     void DecodeReceiverName();
-    SendBinSender(CRangerNetScene *a1, class MessageFiles *a2);
+    SendBinSender(CRangerNetScene *scene, class MessageFiles *messageFiles);
     ~SendBinSender();
     void InitWork();
 
@@ -273,17 +273,17 @@ public:
     void StartScroll();
     void RequestStop();
     void StopScroll();
-    void StartBannerUp(s32 a);
-    void StartBannerDown(s32 a);
+    void StartBannerUp(s32 kind);
+    void StartBannerDown(s32 kind);
     void ClearBanner();
     void ClearScreen();
     void Draw();
-    void SetFlags(s32 a1);
-    void ClearFlags(s32 a1);
-    BOOL HasFlag(s32 a1);
+    void SetFlags(s32 flags);
+    void ClearFlags(s32 flags);
+    BOOL HasFlag(s32 flags);
     BOOL HasAnyFlag();
     void Release();
-    void Init(CRangerNetScene *a1, class MenuManager *a2);
+    void Init(CRangerNetScene *scene, class MenuManager *menuManager);
 
     /* 00 */ CRangerNetScene *mScene;
     /* 04 */ class MenuManager *mMenuManager;
@@ -306,8 +306,8 @@ public:
     void Update();
     void Start();
     void Stop();
-    void Init(class MenuManager *a1);
-    void SetVisible(s32 a1);
+    void Init(class MenuManager *menuManager);
+    void SetVisible(s32 isVisible);
     void Advance();
     void ApplyAnimation();
 
@@ -327,11 +327,11 @@ public:
     RangerNetPrompt();
     ~RangerNetPrompt();
     void Update();
-    void Show(s32 a, s32 b);
+    void Show(s32 firstAction, s32 secondAction);
     void Hide();
-    void Init(CRangerNetScene *a1, class MenuManager *a2, class MessageFiles *a3);
+    void Init(CRangerNetScene *scene, class MenuManager *menuManager, class MessageFiles *messageFiles);
     BOOL IsShown();
-    BOOL OnButtonPressed(s32 a1);
+    BOOL OnButtonPressed(s32 buttonId);
 
     /* 00 */ s32 mState;
     /* 04 */ s32 mPressFrames;
@@ -350,8 +350,8 @@ class RangerNetPromptCursor {
 public:
     RangerNetPromptCursor();
     ~RangerNetPromptCursor();
-    void Init(class MenuManager *a1);
-    void Show(s32 a1);
+    void Init(class MenuManager *menuManager);
+    void Show(s32 isLeft);
     void Hide();
     void MoveLeft();
     void MoveRight();
@@ -365,9 +365,9 @@ class RangerNetTitle {
 public:
     RangerNetTitle();
     ~RangerNetTitle();
-    void Show(s32 a);
+    void Show(s32 titleIndex);
     void Hide();
-    void Init(class MenuManager *a1, class MessageFiles *a2);
+    void Init(class MenuManager *menuManager, class MessageFiles *messageFiles);
 
     /* 0 */ class MenuManager *mMenuManager;
     /* 4 */ class MessageFiles *mMessageFiles;
@@ -380,19 +380,19 @@ public:
     RangerNetMessageWindow();
     ~RangerNetMessageWindow();
     void Update();
-    void RequestMessage(s32 a);
-    void RequestErrorMessage(s32 a, s32 b);
-    void RequestPeerId(s32 a, s32 b, s32 c, BOOL d);
-    void RequestPeerName(s32 a, char *b, s32 c);
+    void RequestMessage(s32 messageIndex);
+    void RequestErrorMessage(s32 errorCode, s32 errorType);
+    void RequestPeerId(s32 peerNumber, s32 idLow, s32 idHigh, BOOL isConfirming);
+    void RequestPeerName(s32 peerNumber, char *name, s32 footerIndex);
     void Hide();
-    void Init(CRangerNetScene *a1, class MenuManager *a2, class MessageFiles *a3);
-    void SetLayout(s32 a1);
-    void PrintMessage(s32 a1);
-    void PrintErrorMessage(s32 a1, s32 a2);
+    void Init(CRangerNetScene *scene, class MenuManager *menuManager, class MessageFiles *messageFiles);
+    void SetLayout(s32 layout);
+    void PrintMessage(s32 messageIndex);
+    void PrintErrorMessage(s32 messageIndex, s32 errorCode);
     void PrintPeerIdForm();
     void PrintPeerNameForm();
-    s32 PrintPeerHeader(s32 a1, s32 a2);
-    void PrintFooter(s32 a1, BOOL a2);
+    s32 PrintPeerHeader(s32 peerNumber, s32 isIdForm);
+    void PrintFooter(s32 footerIndex, BOOL isIdForm);
 
     /* 00 */ CRangerNetScene *mScene;
     /* 04 */ class MenuManager *mMenuManager;
@@ -422,11 +422,11 @@ public:
     s32 GetPage();
     void Show(BOOL a, BOOL b, s32 c);
     void Hide();
-    void Init(CRangerNetScene *a1, class MenuManager *a2);
+    void Init(CRangerNetScene *scene, class MenuManager *menuManager);
     BOOL IsShown();
     BOOL IsPrevButtonShown();
     BOOL IsNextButtonShown();
-    BOOL OnButtonPressed(s32 a1);
+    BOOL OnButtonPressed(s32 buttonId);
 
     /* 00 */ s32 mState;
     /* 04 */ s32 mPressFrames;
@@ -444,12 +444,12 @@ class RangerNetBackButton {
 public:
     RangerNetBackButton();
     ~RangerNetBackButton();
-    void Show(s32 a, s32 b);
+    void Show(s32 shownButton, s32 action);
     void Hide();
     void SetNormalAnim();
     void SetPressedAnim();
-    void Init(CRangerNetScene *a1, class MenuManager *a2);
-    BOOL OnButtonPressed(s32 a1);
+    void Init(CRangerNetScene *scene, class MenuManager *menuManager);
+    BOOL OnButtonPressed(s32 buttonId);
     BOOL IsShown();
 
     /* 0 */ CRangerNetScene *mScene;
@@ -464,51 +464,51 @@ public:
     ~RangerNetButtonGroup();
     void Update();
     class RangerNetButton *GetBottomRowButton();
-    void SelectByAction(s32 a);
+    void SelectByAction(s32 action);
     void ShowTopMenu();
     void LeaveTopMenuForDownload();
     void ShowDownloadMenu();
     void ReturnToTopMenuFromDownload();
     void LeaveDownloadMenuForMissions();
-    void ShowMissionPage(s32 *a, BOOL b, s32 c);
-    void PickMission(s32 a);
-    void HideMissionPage(s32 a, BOOL b);
-    void SetDownloadMenuContent(s32 a);
+    void ShowMissionPage(s32 *missions, BOOL showsHeading, s32 action);
+    void PickMission(s32 pickedAction);
+    void HideMissionPage(s32 endAction, BOOL hidesHeading);
+    void SetDownloadMenuContent(s32 endAction);
     void LeaveDownloadMenuForBroadcast();
-    void ShowBroadcastMission(s32 a, s32 b);
+    void ShowBroadcastMission(s32 missionIndex, s32 endAction);
     void PickBroadcastMission();
-    void HideBroadcastMission(s32 a);
-    void SetDownloadMenuContentUnmarked(s32 a);
+    void HideBroadcastMission(s32 endAction);
+    void SetDownloadMenuContentUnmarked(s32 endAction);
     void LeaveTopMenuForSlots();
     void ShowSlotMenu();
     void ReturnToTopMenuFromSlots();
     void LeaveSlotMenuForListedSlots();
-    void ShowListedSlotPage(s32 *a, BOOL b);
+    void ShowListedSlotPage(s32 *slots, BOOL isFromMenu);
     void ReturnToSlotMenuFromListed();
-    void HideListedSlotPage(s32 a, BOOL b);
-    void ReturnToListedSlotPage(s32 a, s32 *b);
+    void HideListedSlotPage(s32 pickedAction, BOOL hidesHeading);
+    void ReturnToListedSlotPage(s32 promptAction, s32 *slots);
     void ShowUnlistedSlotPage();
     void ReturnToSlotMenuFromUnlisted();
-    void PickUnlistedSlot(s32 a);
-    void ReturnToUnlistedSlotPage(s32 a);
+    void PickUnlistedSlot(s32 pickedAction);
+    void ReturnToUnlistedSlotPage(s32 promptAction);
     void LeaveTopMenuForResults();
-    void ShowResultPage(s32 *a, BOOL b);
+    void ShowResultPage(s32 *kinds, BOOL isFromMenu);
     void ReturnToTopMenuFromResults();
-    void HideResultPage(s32 a, BOOL b);
-    void ReturnToResultPage(s32 a, s32 *b);
+    void HideResultPage(s32 pickedAction, BOOL hidesHeading);
+    void ReturnToResultPage(s32 promptAction, s32 *kinds);
     void LeaveTopMenuForMainLoop();
     void Hide();
-    void Init(CRangerNetScene *a1, MenuManager *a2, MessageFiles *a3);
-    BOOL OnButtonPressed(s32 a1);
+    void Init(CRangerNetScene *scene, MenuManager *menuManager, MessageFiles *messageFiles);
+    BOOL OnButtonPressed(s32 buttonId);
     s32 GetSelectedButtonId();
     BOOL SelectUp();
     BOOL SelectDown();
     RangerNetButton *GetSelectedButton();
-    RangerNetButton *GetNormalButtonAt(s32 a1);
+    RangerNetButton *GetNormalButtonAt(s32 positionIndex);
     RangerNetButton *GetTopNormalButton();
     RangerNetButton *GetBottomNormalButton();
-    RangerNetButton *GetButtonByAction(s32 a1);
-    RangerNetButton *GetButtonById(s32 a1);
+    RangerNetButton *GetButtonByAction(s32 action);
+    RangerNetButton *GetButtonById(s32 buttonId);
 
     /* 00 */ CRangerNetScene *mScene;
     /* 04 */ class MenuManager *mMenuManager;
@@ -521,11 +521,11 @@ public:
     ~RangerNetConfirmButton();
     BOOL IsShown();
     void Update();
-    void Show(s32 a, s32 b, s32 c);
+    void Show(s32 messageIndex, s32 action, s32 showsExtraButton);
     void Hide();
     RangerNetConfirmButton();
-    void Init(CRangerNetScene *a1, class MenuManager *a2, class MessageFiles *a3);
-    BOOL OnButtonPressed(s32 a1);
+    void Init(CRangerNetScene *scene, class MenuManager *menuManager, class MessageFiles *messageFiles);
+    BOOL OnButtonPressed(s32 buttonId);
 
     /* 00 */ s32 mState;
     /* 04 */ s32 mPressFrames;
@@ -539,17 +539,17 @@ class RangerNetInfoPanel {
 public:
     ~RangerNetInfoPanel();
     void Hide();
-    void ShowSlotInfo(s32 a);
-    void ShowSendGuide(s32 a);
-    void ShowSendingNote(s32 a);
-    void ShowSendConfirmNote(s32 a);
-    void ShowPeerId(s32 a, s32 b, s32 c);
-    void ShowPeerName(s32 a, char *b);
+    void ShowSlotInfo(s32 slot);
+    void ShowSendGuide(s32 guideIndex);
+    void ShowSendingNote(s32 sendKind);
+    void ShowSendConfirmNote(s32 noteIndex);
+    void ShowPeerId(s32 peerNumber, s32 peerIdLow, s32 peerIdHigh);
+    void ShowPeerName(s32 peerNumber, char *name);
     RangerNetInfoPanel();
-    void Init(class MenuManager *a1, class MessageFiles *a2);
-    s32 PrintPeerHeader(s32 a1);
+    void Init(class MenuManager *menuManager, class MessageFiles *messageFiles);
+    s32 PrintPeerHeader(s32 peerNumber);
     void PrintPlayerName();
-    void SetLayout(s32 a1);
+    void SetLayout(s32 layout);
 
     /* 00 */ class MenuManager *mMenuManager;
     /* 04 */ class MessageFiles *mMessageFiles;
@@ -570,25 +570,25 @@ class CRangerNetScene : public CMultiPlayMenuScene {
 public:
     CRangerNetScene();
     void RequestReset();
-    void SetUsesBlackFade(BOOL a1);
-    BOOL IsSlotUnlocked(s32 a);
-    BOOL HasUnsentResult(s32 a);
+    void SetUsesBlackFade(BOOL isBlack);
+    BOOL IsSlotUnlocked(s32 slot);
+    BOOL HasUnsentResult(s32 kind);
     s32 GetResultVariant();
-    void ListSlotsOnPage(s32 *a, s32 b);
+    void ListSlotsOnPage(s32 *slots, s32 page);
     s32 CountListedSlots();
-    void ListResultsOnPage(s32 *a, s32 b);
+    void ListResultsOnPage(s32 *kinds, s32 page);
     s32 CountResultKinds();
-    void RequestAction(s32 a, BOOL b);
-    void StartSeqArcWrapper(s32 a);
-    void StopSeqArcWrapper(s32 a);
-    void SetState(s32 a);
-    void ShowLinkLevelButton(s32 a);
-    void StartIdleTimeout(s32 a, s32 b);
+    void RequestAction(s32 action, BOOL isNow);
+    void StartSeqArcWrapper(s32 seqArcIndex);
+    void StopSeqArcWrapper(s32 seqArcIndex);
+    void SetState(s32 state);
+    void ShowLinkLevelButton(s32 kind);
+    void StartIdleTimeout(s32 limit, s32 action);
     void StopIdleTimeout();
-    void RunAction(s32 a1);
+    void RunAction(s32 action);
     s32 UpdateKeyInput();
-    s32 OnButtonPressed(s32 a1);
-    void StartDelayedAction(s32 a1, s32 a2);
+    s32 OnButtonPressed(s32 buttonId);
+    void StartDelayedAction(s32 frames, s32 action);
     void UpdateSendByKind();
     void UpdateWireless();
     void UpdateSendBinSender();
@@ -607,16 +607,16 @@ public:
     BOOL HasAnySlotData();
     BOOL HasAnyListedSlotData();
     BOOL HasAnyUnlistedSlotData();
-    BOOL HasSlotData(s32 a1);
+    BOOL HasSlotData(s32 slot);
     BOOL AreAllSlotsDone();
     BOOL AreAllListedSlotsDone();
     BOOL AreAllUnlistedSlotsDone();
-    BOOL IsSlotDone(s32 a1);
+    BOOL IsSlotDone(s32 slot);
     BOOL HasAnyResult();
-    BOOL HasResultOfKind(s32 a1);
+    BOOL HasResultOfKind(s32 kind);
     BOOL HasAnyUnsentResult();
     BOOL IsBroadcastFound();
-    void ShowPromptCursor(BOOL a1);
+    void ShowPromptCursor(BOOL isLeft);
     void HidePromptCursor();
     void StartResultSave();
     s32 UpdateResultSave();

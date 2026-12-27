@@ -357,7 +357,7 @@ s32 RequestSceneSyscall(s32 *args) {
 
 s32 RequestEventSkySyscall(struct RequestEventSkySyscallArgs *args) {
     s32 state = args->mState;
-    SaveBlock *saveBlock = gSaveData.GetSaveValue_inline();
+    SaveBlock *saveBlock = gSaveData.GetBlock();
     u8 playerSex = saveBlock->mPlayerSex;
     s32 scriptIndex = args->mScriptIndex;
     s32 playerKind = state + playerSex * 2;
@@ -393,22 +393,22 @@ s32 RequestWaterSceneSyscall(s32 *args) {
 
 s32 SetFrameFlagSyscall(void) {
 
-    gSaveData.GetSaveValue_inline()->mUnk_00_13 = TRUE;
-    gSaveData.GetSaveValue_inline()->mUnk_00_14 = TRUE;
+    gSaveData.GetBlock()->mUnk_00_13 = TRUE;
+    gSaveData.GetBlock()->mUnk_00_14 = TRUE;
     return 0;
 }
 
 // Clears the frame flag unless it was set or reset earlier in the same field update
 s32 ResetFrameFlagSyscall(void) {
-    if (!gSaveData.GetSaveValue_inline()->mUnk_00_14) {
-        gSaveData.GetSaveValue_inline()->mUnk_00_13 = FALSE;
+    if (!gSaveData.GetBlock()->mUnk_00_14) {
+        gSaveData.GetBlock()->mUnk_00_13 = FALSE;
     }
-    gSaveData.GetSaveValue_inline()->mUnk_00_14 = TRUE;
+    gSaveData.GetBlock()->mUnk_00_14 = TRUE;
     return 0;
 }
 
 s32 GetFrameFlagSyscall(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_00_13;
+    return gSaveData.GetBlock()->mUnk_00_13;
 }
 
 s32 ClearScriptTimerSyscall(void) {
@@ -442,24 +442,24 @@ s32 SetPushSyscall(struct SetPushSyscallArgs *args) {
     s32 speed;
 
     speed = args->mSpeed;
-    gSaveData.GetSaveValue_inline()->mPushAngle = args->mAngle;
-    gSaveData.GetSaveValue_inline()->mPushSpeed = speed;
+    gSaveData.GetBlock()->mPushAngle = args->mAngle;
+    gSaveData.GetBlock()->mPushSpeed = speed;
     return 0;
 }
 
 s32 ClearPushSyscall(void) {
-    gSaveData.GetSaveValue_inline()->mPushAngle = 0;
-    gSaveData.GetSaveValue_inline()->mPushSpeed = 0;
+    gSaveData.GetBlock()->mPushAngle = 0;
+    gSaveData.GetBlock()->mPushSpeed = 0;
     return 0;
 }
 
 s32 SetFloorPushSpeedSyscall(s32 *args) {
-    gSaveData.GetSaveValue_inline()->mFloorPushSpeed = *args;
+    gSaveData.GetBlock()->mFloorPushSpeed = *args;
     return 0;
 }
 
 s32 SetFloorCarrySpeedSyscall(s32 *args) {
-    gSaveData.GetSaveValue_inline()->mFloorCarrySpeed = *args;
+    gSaveData.GetBlock()->mFloorCarrySpeed = *args;
     return 0;
 }
 
@@ -471,13 +471,13 @@ static inline s32 twice(u8 v) {
     return v << 1;
 }
 s32 SetSkyPlayerVariantSyscall(s32 *args) {
-    s32 playerSex = gSaveData.GetSaveValue_inline2();
+    s32 playerSex = gSaveData.GetPlayerSex();
     s32 playerKind = (playerSex << 1) + *args;
     s32 scriptIndex = gSkyStartParams.mScriptIndex;
     s32 startX = gSkyStartParams.mStartX;
     s32 startY = gSkyStartParams.mStartY;
     s32 runsStart = gSkyStartParams.mRunsStartFunction;
-    gSkyStartParams.func_ov024_020d077c_inline(scriptIndex, playerKind, startX, startY, runsStart);
+    gSkyStartParams.SetSkyStart(scriptIndex, playerKind, startX, startY, runsStart);
     return 0;
 }
 
@@ -492,7 +492,7 @@ s32 GetTargetObjectCommuStateSyscall(s32 *args) {
 }
 
 s32 GetMapFramesSyscall(void) {
-    return gSaveData.GetSaveValue_inline()->mMapFrames;
+    return gSaveData.GetBlock()->mMapFrames;
 }
 
 s32 StartGimickStormSyscall(s32 *args) {
@@ -541,34 +541,34 @@ s32 ResetTargetObjectStateSyscall(s32 *args) {
 
 s32 LockLeftButtonSyscall(void) {
 
-    gSaveData.GetSaveValue_inline()->mIsLeftButtonLocked = TRUE;
+    gSaveData.GetBlock()->mIsLeftButtonLocked = TRUE;
     return 0;
 }
 
 s32 UnlockLeftButtonSyscall(void) {
 
-    gSaveData.GetSaveValue_inline()->mIsLeftButtonLocked = FALSE;
+    gSaveData.GetBlock()->mIsLeftButtonLocked = FALSE;
     return 0;
 }
 
 s32 IsLeftButtonUnlockedSyscall(void) {
-    return gSaveData.GetSaveValue_inline()->mIsLeftButtonLocked == 0;
+    return gSaveData.GetBlock()->mIsLeftButtonLocked == 0;
 }
 
 s32 SetSaveBit4Syscall(void) {
 
-    gSaveData.GetSaveValue_inline()->mUnk_00_4 = TRUE;
+    gSaveData.GetBlock()->mUnk_00_4 = TRUE;
     return 0;
 }
 
 s32 ClearSaveBit4Syscall(void) {
 
-    gSaveData.GetSaveValue_inline()->mUnk_00_4 = FALSE;
+    gSaveData.GetBlock()->mUnk_00_4 = FALSE;
     return 0;
 }
 
 s32 IsSaveBit4ClearOnMapKind0Syscall(void) {
-    if (gSaveData.GetSaveValue_inline()->mUnk_00_4 == 0 && gFieldContext->mMapKind == 0) {
+    if (gSaveData.GetBlock()->mUnk_00_4 == 0 && gFieldContext->mMapKind == 0) {
         return 1;
     }
     return 0;
@@ -657,26 +657,26 @@ s32 SetSaveTripleSyscall(struct SetSaveTripleSyscallArgs *args) {
 
     second = args->mSecond;
     third = args->mThird;
-    gSaveData.GetSaveValue_inline()->mUnk_1afc = args->mFirst;
-    gSaveData.GetSaveValue_inline()->mUnk_1b00 = second;
-    gSaveData.GetSaveValue_inline()->mUnk_1b02 = third;
+    gSaveData.GetBlock()->mUnk_1afc = args->mFirst;
+    gSaveData.GetBlock()->mUnk_1b00 = second;
+    gSaveData.GetBlock()->mUnk_1b02 = third;
     return 0;
 }
 
 s32 GetSaveTripleFirstSyscall(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_1afc;
+    return gSaveData.GetBlock()->mUnk_1afc;
 }
 
 s32 GetSaveTripleSecondSyscall(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_1b00;
+    return gSaveData.GetBlock()->mUnk_1b00;
 }
 
 s32 GetSaveTripleThirdSyscall(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_1b02;
+    return gSaveData.GetBlock()->mUnk_1b02;
 }
 
 s32 GetSavedMapIdSyscall(void) {
-    return gSaveData.GetSaveValue_inline()->mMapId;
+    return gSaveData.GetBlock()->mMapId;
 }
 
 void GetMultiQuestStateSyscall(s32 *args) {
@@ -735,5 +735,5 @@ s32 RequestSoloQuestSyscall(s32 *args) {
 }
 
 s32 GetScriptByteSyscall(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_1dfe;
+    return gSaveData.GetBlock()->mUnk_1dfe;
 }

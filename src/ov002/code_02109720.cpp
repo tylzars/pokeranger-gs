@@ -88,7 +88,7 @@ void CFieldUpperLobby::InitDisplay() {
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
     bgControl.SetBg(4);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 0;
@@ -96,7 +96,7 @@ void CFieldUpperLobby::InitDisplay() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(5);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 1;
@@ -104,7 +104,7 @@ void CFieldUpperLobby::InitDisplay() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(6);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 2;
@@ -112,7 +112,7 @@ void CFieldUpperLobby::InitDisplay() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     bgControl.SetBg(7);
-    bgParams.SetControl_inline();
+    bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = 2;
     bgParams.mScreenBase = 3;
@@ -132,10 +132,6 @@ void CFieldUpperLobby::InitScreen() {
 }
 
 const struct LevelPointsBarLayout gLevelPointsBarLayout = {0x3c, {1, 0xb}};
-
-static inline u8 GetBlockPlayerSex(const SaveBlock *saveBlock) {
-    return saveBlock->mPlayerSex;
-}
 
 s32 CFieldUpperLobby::LoadScreen() {
     MessageFiles *messages = &gMessageFiles;
@@ -174,7 +170,7 @@ s32 CFieldUpperLobby::LoadScreen() {
             mMenuManager.InitLabelTextBox(1, 0x28, 6, 0x1000115, -1, -1);
             mMenuManager.InitLabelTextBox(1, 0x29, 7, 0x1000115, -1, -1);
             mMenuManager.InitLabelTextBox(1, 0x2a, 8, 0x1000115, -1, -1);
-            mMenuManager.PrintLabelText(1, 0x22, gSaveData.GetSaveValue_inline()->mPlayerName, 0x24, 0, 7, 1, FALSE);
+            mMenuManager.PrintLabelText(1, 0x22, gSaveData.GetBlock()->mPlayerName, 0x24, 0, 7, 1, FALSE);
             mMenuManager.PrintLabelText(1, 0x23, messages->GetMessage(0x10000e4, 10), 2, 1, 1, 0, FALSE);
             mMenuManager.PrintLabelText(1, 0x24, messages->GetMessage(0x10000e4, 11), 2, 1, 1, 0, FALSE);
             mMenuManager.PrintLabelText(1, 0x25, messages->GetMessage(0x10000e4, 12), 2, 0, 3, 0, FALSE);
@@ -183,7 +179,7 @@ s32 CFieldUpperLobby::LoadScreen() {
             mMenuManager.PrintLabelText(1, 0x28, messages->GetMessage(0x10000e4, 14), 0x29, 6, 1, 1, FALSE);
             mMenuManager.PrintLabelText(1, 0x29, messages->GetMessage(0x10000e4, 15), 0x29, 6, 1, 1, FALSE);
             mMenuManager.PrintLabelText(1, 0x2a, messages->GetMessage(0x100010c, mBrowserNumber), 0x21, 3, 1, 1, TRUE);
-            mMenuManager.QueueScreenCopy(1, GetBlockPlayerSex(gSaveData.GetSaveValue_inline()));
+            mMenuManager.QueueScreenCopy(1, GetBlockPlayerSex(gSaveData.GetBlock()));
             mMenuManager.SetButtonAnimation(1, 2, mMultiPlayPoints / 10000 % 10);
             mMenuManager.SetButtonAnimation(1, 3, mMultiPlayPoints / 1000 % 10);
             mMenuManager.SetButtonAnimation(1, 4, mMultiPlayPoints / 100 % 10);
@@ -294,13 +290,11 @@ void CFieldUpperLobby::ReadMultiPlayData() {
     mAssistKind = pokemonRow->mAssistKind;
     mFieldMoveKind = pokemonRow->mFieldMoveKind;
     mBrowserNumber = pokemonRow->mBrowserNumber;
-    mMultiPlayLevel =
-        gSaveData.GetSaveValue_inline()->mMultiPlayLevel ^ gSaveData.GetSaveValue_inline()->mMultiPlayLevelKey;
+    mMultiPlayLevel = gSaveData.GetBlock()->mMultiPlayLevel ^ gSaveData.GetBlock()->mMultiPlayLevelKey;
     mGaugeMax = gMultiPlayLevelTable.GetGaugeMax(mMultiPlayLevel);
     mPower = gMultiPlayLevelTable.GetPower(mMultiPlayLevel);
     mLevelPointsNeeded = gMultiPlayLevelTable.GetLevelPointsNeeded(mMultiPlayLevel);
-    mLevelPoints = gSaveData.GetSaveValue_inline()->mMultiPlayLevelPoints ^
-                   gSaveData.GetSaveValue_inline()->mMultiPlayLevelPointsKey;
+    mLevelPoints = gSaveData.GetBlock()->mMultiPlayLevelPoints ^ gSaveData.GetBlock()->mMultiPlayLevelPointsKey;
     if (mLevelPoints >= mLevelPointsNeeded) {
         mLevelPoints = mLevelPointsNeeded > 0 ? mLevelPointsNeeded - 1 : 0;
     }
@@ -310,15 +304,14 @@ void CFieldUpperLobby::ReadMultiPlayData() {
         mLevelPoints = 100;
         mLevelPointsRemaining = 0;
     }
-    mMultiPlayPoints =
-        gSaveData.GetSaveValue_inline()->mMultiPlayPoints ^ gSaveData.GetSaveValue_inline()->mMultiPlayPointsKey;
+    mMultiPlayPoints = gSaveData.GetBlock()->mMultiPlayPoints ^ gSaveData.GetBlock()->mMultiPlayPointsKey;
     v4 = gSaveData.GetMultiPartnerIndex();
-    partners = gSaveData.GetSaveValue_inline()->mMultiPartners;
+    partners = gSaveData.GetBlock()->mMultiPartners;
     mFirstLevel = partners[v4].mFirstLevel;
     mSecondLevel = partners[v4].mSecondLevel;
     mThirdLevel = partners[v4].mThirdLevel;
     partnerParam = gMultiPartnerTable.GetEntry(FindMultiPartnerIndex(pokemonId));
-    mThirdValue = gSaveData.GetSaveValue_inline()->mUnk_18c6;
+    mThirdValue = gSaveData.GetBlock()->mUnk_18c6;
     mSecondValue = GetSecondFramesTwin(partnerParam, mSecondLevel) * 100 / 60;
     if (mSecondValue > 999) {
         mSecondValue = 999;

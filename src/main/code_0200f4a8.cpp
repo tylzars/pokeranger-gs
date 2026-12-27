@@ -14,14 +14,15 @@
 #include "main/code_0200e724.h"
 #include "main/code_02012fe8.h"
 
-static inline void CreateDLCells_inline(struct ActorCellBank *a0, s32 a1, u32 a2, CActorDLCell **a3, s32 a4) {
-    a0->mCharsIndex = a1;
-    a0->mCellCount = a2;
-    a0->mCells = a3;
-    if (a4 != 0) {
-        a0->mPlainCells = a0->mCells + a2;
+static inline void InitCellBank(struct ActorCellBank *bank, s32 charsIndex, u32 cellCount, CActorDLCell **cells,
+                                s32 hasPlainCells) {
+    bank->mCharsIndex = charsIndex;
+    bank->mCellCount = cellCount;
+    bank->mCells = cells;
+    if (hasPlainCells != 0) {
+        bank->mPlainCells = bank->mCells + cellCount;
     } else {
-        a0->mPlainCells = NULL;
+        bank->mPlainCells = NULL;
     }
 }
 
@@ -55,8 +56,8 @@ CActorDLCell **CreateDLCells(struct ActorData *data, struct AcfHeader **archive,
                 banks[bankCount] = bank;
                 extBlocks[bankCount] = NULL;
                 s32 charsSlot = charsSlots[infos[i].mCharsIndex];
-                CreateDLCells_inline(&data->mCellBanks[bankCount], charsSlot, bank->mNumCells, cellArray,
-                                     (loadFlags & 0x40) == 0);
+                InitCellBank(&data->mCellBanks[bankCount], charsSlot, bank->mNumCells, cellArray,
+                             (loadFlags & 0x40) == 0);
                 if (loadFlags & 0x40) {
                     cellArray += bank->mNumCells;
                 } else {

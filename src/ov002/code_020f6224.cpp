@@ -87,7 +87,7 @@ CFieldActor::CFieldActor() {
         mShadow.Enable();
         mShadow.SetAnim(1, 0);
         mShadow.mSortOffsetY = -0x100;
-        mShadow.func_ov002_020f63c8_inline(mShadowScaleX, mShadowScaleY);
+        mShadow.SetDrawScaleTwin(mShadowScaleX, mShadowScaleY);
         mShadow.mAlpha = 0x10;
         mShadow.mDrawImp.mPolygonId = 1;
     }
@@ -127,7 +127,7 @@ void CFieldActor::Reset() {
         mShadow.Enable();
         mShadow.SetAnim(1, 0);
         mShadow.mSortOffsetY = -0x100;
-        mShadow.func_ov002_020f63c8_inline(mShadowScaleX, mShadowScaleY);
+        mShadow.SetDrawScaleTwin(mShadowScaleX, mShadowScaleY);
         mShadow.mAlpha = 0x10;
         mShadow.mDrawImp.mPolygonId = 1;
     }
@@ -156,7 +156,7 @@ void CFieldActor::ShowShadow() {
         mShadow.SetData(gFieldStationedActorDataManage.mShadowData, NULL);
         mShadow.SetAnim(1, 0);
         mShadow.mSortOffsetY = -0x100;
-        mShadow.func_ov002_020f63c8_inline(mShadowScaleX, mShadowScaleY);
+        mShadow.SetDrawScaleTwin(mShadowScaleX, mShadowScaleY);
         mShadow.mAlpha = 0x10;
         mShadow.mDrawImp.mPolygonId = 1;
     }
@@ -242,7 +242,7 @@ void CFieldActor::Update(s32 frames) {
     }
     CActor::Update(frames);
     mFieldFlags &= ~FIELD_ACTOR_BLOCKED;
-    if (func_ov002_020e9be0_inline(FIELD_ACTOR_MAP_COLLISION) && context->mMapCollision != NULL) {
+    if (HasFieldFlag(FIELD_ACTOR_MAP_COLLISION) && context->mMapCollision != NULL) {
         Vec2 hitPosition;
         if ((context->mMapCollision)
                 ->SweepCircle(&oldPosition, &mMover.mPosition, 0x7000, 0, &hitPosition, NULL, NULL, 1)) {
@@ -250,8 +250,7 @@ void CFieldActor::Update(s32 frames) {
             mFieldFlags |= FIELD_ACTOR_BLOCKED;
         }
     }
-    if (func_ov002_020e9be0_inline(FIELD_ACTOR_AUTO_WALK_ANIM) && context->mStateId == 7 &&
-        !func_ov002_020e9be0_inline(FIELD_ACTOR_ANIM_LOCKED)) {
+    if (HasFieldFlag(FIELD_ACTOR_AUTO_WALK_ANIM) && context->mStateId == 7 && !HasFieldFlag(FIELD_ACTOR_ANIM_LOCKED)) {
         if (IsMoving()) {
             SetAnim(2, 0);
         } else {
@@ -272,7 +271,7 @@ void CFieldActor::Update(s32 frames) {
         func_v2_inline5(&mShadow, position, mShadowOffset);
         mShadow.Update(frames);
     }
-    if (func_ov002_020e9be0_inline(FIELD_ACTOR_FOOTSTEPS) && IsFootStepAnim()) {
+    if (HasFieldFlag(FIELD_ACTOR_FOOTSTEPS) && IsFootStepAnim()) {
         s32 elapsed = mAnimPlayer.mElapsedTime;
         value = (elapsed >> 12) % GetFootStepInterval();
         if (mPrevFootStepFrame != 0 && value == 0) {
@@ -335,8 +334,7 @@ void CFieldActor::Update(s32 frames) {
         mEffects[i]->Update(frames);
     }
     i = 0;
-    if (func_ov002_020e9be0_inline(FIELD_ACTOR_CAN_BE_SHADED) &&
-        !func_v2_inline2(mLeaveState, FIELD_ACTOR_LEAVE_NONE)) {
+    if (HasFieldFlag(FIELD_ACTOR_CAN_BE_SHADED) && !func_v2_inline2(mLeaveState, FIELD_ACTOR_LEAVE_NONE)) {
         shadowLayer = (CMapPlacementDataLayerWallAttribute *) context->mPlacementData.FindLayer(MAP_LAYER_SHADOW);
         if (shadowLayer) {
             value = shadowLayer->GetTile(shadowLayer->GetTileIndexAtPosition(GetPosition()));
@@ -384,7 +382,7 @@ void CFieldActor::Draw() {
         if (show) {
             s32 scaleX;
             s32 scaleY;
-            s32 height = mHeightMotion.mBaseHeight + mHeightMotion.mOffset + func_ov002_020f7514_inline();
+            s32 height = mHeightMotion.mBaseHeight + mHeightMotion.mOffset + GetCurrentAnimHeight();
             if (height > 0x100000 || height < 0) {
                 scaleX = 0;
                 scaleY = 0;

@@ -306,7 +306,7 @@ void CCommuCaptureContext::Update(s32 frames) {
             if (GetCommuDataManagerWrapper(this)->IsConnected(i) != 0) {
                 GetCommuDataManagerWrapper(this);
                 u8 *stateBytes = (u8 *) &gCommuData.mPlayers[i].mPlayerState;
-                mapLocation->func_ov003_020fefb4_inline(i, stateBytes[1] & 0xf);
+                mapLocation->SetPlayerArea(i, stateBytes[1] & 0xf);
             }
         }
         if (mCommuIcon != NULL) {

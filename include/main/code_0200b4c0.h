@@ -29,7 +29,7 @@ struct OamAffineEntry {
 };
 
 struct Unk0200beb4 {
-    void TransferToVram(void *a1, s32 a2, s32 a3);
+    void TransferToVram(void *data, s32 size, s32 offset);
     /* 0 */ u8 pad_00[0xc];
     /* c */ s32 mVramKey;
 };
@@ -46,7 +46,7 @@ class CTextureBase {
 public:
     CTextureBase() : mFormat(0), mUnk_08(1), mVramKey(0), mData(0), mSize(0), mUnk_18(0), mUnk_1a(0), mOwnsVram(0) {}
     virtual ~CTextureBase() {}
-    void SetCharData(NNSG2dCharacterData *a1, s32 a2);
+    void SetCharData(NNSG2dCharacterData *charData, s32 a2);
     virtual void SetupVram(struct TexVramManagerWork *a1, s32 a2, s32 a3, s32 a4) = 0;
     virtual s32 GetSize() {
         return mSize;
@@ -69,7 +69,7 @@ public:
 class CTexture : public CTextureBase {
 public:
     CTexture() : mWidthCode(0), mHeightCode(0) {}
-    virtual void SetupVram(struct TexVramManagerWork *a1, s32 a2, s32 a3, s32 a4);
+    virtual void SetupVram(struct TexVramManagerWork *work, s32 useTransferTask, s32 vramKey, s32 a4);
 
     /* 20 */ s32 mWidthCode;
     /* 24 */ s32 mHeightCode;
@@ -78,15 +78,15 @@ public:
 class CTexture1D : public CTextureBase {
 public:
     virtual ~CTexture1D() {}
-    virtual void SetupVram(struct TexVramManagerWork *a1, s32 a2, s32 a3, s32 a4);
+    virtual void SetupVram(struct TexVramManagerWork *work, s32 useTransferTask, s32 vramKey, s32 a4);
 };
 
 class CTextureVramBlock : public CTextureBase {
 public:
     CTextureVramBlock() : mBlockSize(0) {}
-    void SetSize(s32 a, s32 b);
+    void SetSize(s32 size, s32 b);
     virtual ~CTextureVramBlock() {}
-    virtual void SetupVram(struct TexVramManagerWork *a1, s32 a2, s32 a3, s32 a4);
+    virtual void SetupVram(struct TexVramManagerWork *work, s32 useTransferTask, s32 vramKey, s32 a4);
     virtual s32 GetSize() {
         return mBlockSize;
     }

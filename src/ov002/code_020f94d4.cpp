@@ -361,7 +361,7 @@ BOOL CFieldPokemon::ClearIconCodeIfSet() {
             state->Reset();
         }
         pokemon->SetAnim(1, 0);
-        pokemon->mMover.StartMoveByFrames_inline();
+        pokemon->mMover.HoldPosition();
         return TRUE;
     }
     return FALSE;
@@ -380,7 +380,7 @@ BOOL CFieldPokemon::ClearIconCode() {
             v2->Reset();
         }
         SetAnim(1, 0);
-        mMover.StartMoveByFrames_inline();
+        mMover.HoldPosition();
         return TRUE;
     }
     ShowIconForCode(v1);
@@ -584,7 +584,7 @@ void CFieldPokemon::UpdateAnimMove(s32 elapsedFrames) {
         case 1:
             if (mAnimId != 0x1000000) {
                 mShownMoveState = 2;
-            } else if (mAnimPlayer.UpdateAction_inline()) {
+            } else if (mAnimPlayer.IsAnimEnded()) {
                 mShownMoveState = 2;
             }
             break;
@@ -597,7 +597,7 @@ void CFieldPokemon::UpdateAnimMove(s32 elapsedFrames) {
         case 3:
             if (mAnimId != 0x4000000) {
                 mShownMoveState = 4;
-            } else if (mAnimPlayer.UpdateAction_inline()) {
+            } else if (mAnimPlayer.IsAnimEnded()) {
                 mShownMoveState = 4;
             }
             break;

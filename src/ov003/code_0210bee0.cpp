@@ -87,11 +87,11 @@ CSkyPlayer::CSkyPlayer()
     mDrawImp.mPolygonId = 1;
     mHitRadius = 0x7000;
     mGaugeMax = gSaveData.GetGaugeMax();
-    mGaugeValue = gSaveData.GetSaveValue_inline4();
+    mGaugeValue = gSaveData.GetGauge();
     if (mGaugeValue > mGaugeMax) {
         mGaugeValue = mGaugeMax;
     }
-    mSecondGaugeValue = gSaveData.GetSaveValue_inline()->mSecondGauge;
+    mSecondGaugeValue = gSaveData.GetBlock()->mSecondGauge;
     mSecondGaugeMax = gSaveData.GetSecondGaugeMax();
     mUsesFixedSortKey = 1;
     mFixedSortKey = 0xc00;
@@ -656,7 +656,7 @@ void CSkyPlayer::UpdateWorldPosition() {
     mWorldPosition.x = b.x;
     mWorldPosition.y = b.y;
     mWorldPosition.z = b.z;
-    func_02053858_inline4(mScale, mScale);
+    SetDrawScale(mScale, mScale);
     UpdateHitPosition(0, 0);
 }
 

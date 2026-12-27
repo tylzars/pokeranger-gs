@@ -64,7 +64,7 @@ void CFieldChapterJumpState::Proc(CFieldContext *context, s32 frameStep) {
 
     gBinaryFileLoadManage->CancelAllLoads();
     gBinaryFileLoadManage->SetAsync(FALSE, "FieldChapterJumpState.cpp", 0x21, __FUNCTION__);
-    chapter = gSaveData.GetSaveValue_inline()->mChapter;
+    chapter = gSaveData.GetBlock()->mChapter;
     chapterStart = gChapterStartTable.GetEntry(chapter);
     gSaveData.ClearChapterValues();
     context->JumpToChapterStart(chapter);

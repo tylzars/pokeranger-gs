@@ -32,7 +32,7 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual void func_v5();
-    virtual void UpdateAfterVBlank(s32 a1);
+    virtual void UpdateAfterVBlank(s32 unused);
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
@@ -47,18 +47,18 @@ public:
     void UpdateTutorial();
     void DrawPoints();
     void DrawUpgradeRows();
-    s32 LookupUpgradeCost(s32 a1);
-    s32 LookupNextLevel(s32 a1);
+    s32 LookupUpgradeCost(s32 upgrade);
+    s32 LookupNextLevel(s32 upgrade);
     void RefreshBottomButtons();
     void ApplyUpgrades();
     void DrawStatusValues();
     void DrawStatIncreases();
-    s32 LookupStatIncrease(s32 a1);
+    s32 LookupStatIncrease(s32 upgrade);
     void ClearStatIncreases();
     void RefreshLevelButtons();
     void PressBottomButton();
     void ChangeUpgradeLevel();
-    void SetCursor(s32 a1, s32 a2);
+    void SetCursor(s32 column, s32 row);
 
     /* 0010 */ s32 mState;
     /* 0014 */ s32 mCursorColumn;

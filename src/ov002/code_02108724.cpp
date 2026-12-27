@@ -47,7 +47,7 @@ s32 CFieldUpperSingle::UpdateScreen() {
                 mMenuManager.SetButtonAnimation(1, mNewButtonIndex, 2);
             }
             mMarkedButtonMask = mMarkedButtonMask | (1 << mNewButtonIndex);
-            chapter = gSaveData.GetSaveValue_inline()->mChapter;
+            chapter = gSaveData.GetBlock()->mChapter;
             if (chapter == 0x21) {
                 markedMask = mMarkedButtonMask;
                 if ((markedMask & 0x1f) == 0x1f) {

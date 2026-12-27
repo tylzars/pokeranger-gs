@@ -89,8 +89,8 @@ struct BrowserRow {
 class PokeParamTable {
 public:
     ~PokeParamTable() {}
-    PokeParam *GetEntry(s32 a1);
-    void Load(s32 a1);
+    PokeParam *GetEntry(s32 pokemonId);
+    void Load(s32 fileId);
     void NopPokeParamTable();
 
     /* 00 */ CCsv2BinData mFile;
@@ -99,8 +99,8 @@ public:
 class TargetObjectParamTable {
 public:
     ~TargetObjectParamTable() {}
-    TargetObjectParam *GetEntry(s32 a1);
-    void Load(s32 a1);
+    TargetObjectParam *GetEntry(s32 index);
+    void Load(s32 fileId);
     void NopTargetObjectParamTable();
 
     /* 00 */ CCsv2BinData mFile;
@@ -109,8 +109,8 @@ public:
 class PartyNpcParamTable {
 public:
     ~PartyNpcParamTable() {}
-    PartyNpcParam *GetEntry(s32 a1);
-    void Load(s32 a1);
+    PartyNpcParam *GetEntry(s32 partyNpcId);
+    void Load(s32 fileId);
     void NopPartyNpcParamTable();
 
     /* 00 */ CCsv2BinData mFile;
@@ -120,8 +120,8 @@ class BrowserTable {
 public:
     ~BrowserTable() {}
     void NopBrowserTable();
-    void Load(s32 a1);
-    BrowserRow *GetEntry(s32 a1);
+    void Load(s32 fileId);
+    BrowserRow *GetEntry(s32 index);
     void Unload();
 
     /* 00 */ CCsv2BinData mFile;
@@ -130,17 +130,17 @@ public:
 class BrowserNameOrderTable {
 public:
     ~BrowserNameOrderTable() {}
-    void Load(s32 a1);
+    void Load(s32 fileId);
     void Unload();
-    struct BrowserNameOrderRow *GetEntry(s32 a1);
+    struct BrowserNameOrderRow *GetEntry(s32 index);
 
     /* 00 */ CCsv2BinData mFile;
 };
 
 // One multiplayer partner: Pokemon id, upgrade values per level and level point costs.
 struct MultiPartnerParam {
-    s32 GetThirdValue(s32 a1);
-    s32 GetSecondFrames(s32 a1);
+    s32 GetThirdValue(s32 level);
+    s32 GetSecondFrames(s32 level);
 
     /* 00 */ s32 mPokemonId;
     /* 04 */ s16 mThirdValueLevel1;
@@ -170,9 +170,9 @@ struct MultiPartnerParam {
 class MultiPartnerTable {
 public:
     ~MultiPartnerTable() {}
-    struct MultiPartnerParam *GetEntry(s32 a1);
-    void Load(s32 a1);
-    s32 FindIndex(s32 a1);
+    struct MultiPartnerParam *GetEntry(s32 index);
+    void Load(s32 fileId);
+    s32 FindIndex(s32 pokemonId);
     void NopMultiPartnerTable();
 
     /* 00 */ CCsv2BinData mFile;
@@ -181,7 +181,7 @@ public:
 class PokePortTable {
 public:
     ~PokePortTable() {}
-    struct PokePortRow *GetEntry(u16 a1);
+    struct PokePortRow *GetEntry(u16 pokePortId);
     void Unload();
     void Load();
 
@@ -193,8 +193,8 @@ class ChapterStartTable {
 public:
     ~ChapterStartTable() {}
     void NopChapterStartTable();
-    void Load(s32 a1);
-    struct ChapterStartRow *GetEntry(s32 a1);
+    void Load(s32 fileId);
+    struct ChapterStartRow *GetEntry(s32 index);
 
     /* 00 */ CCsv2BinData mFile;
 };
@@ -203,8 +203,8 @@ class LevelTable {
 public:
     ~LevelTable();
     void Unload();
-    void Load(s32 a1);
-    struct LevelRow *GetEntry(s32 a1);
+    void Load(s32 fileId);
+    struct LevelRow *GetEntry(s32 level);
 
     /* 00 */ CCsv2BinData mFile;
 };
@@ -220,16 +220,16 @@ public:
     ~MultiPlayLevelTable() {}
     void NopMultiPlayLevelTable();
     void Unload();
-    void Load(s32 a1);
-    struct MultiPlayLevelRow *GetEntry(s32 a1);
-    s32 GetGaugeMax(s32 a1);
-    s32 GetLineLength(s32 a1);
-    s32 GetPower(s32 a1);
-    s32 GetDamageCutUpgrade(s32 a1);
-    s32 GetChargeUpgrade(s32 a1);
-    s32 GetPowerBonus(s32 a1);
-    s32 GetLowGaugeUpgrade(s32 a1);
-    s32 GetLevelPointsNeeded(s32 a1);
+    void Load(s32 fileId);
+    struct MultiPlayLevelRow *GetEntry(s32 level);
+    s32 GetGaugeMax(s32 level);
+    s32 GetLineLength(s32 level);
+    s32 GetPower(s32 level);
+    s32 GetDamageCutUpgrade(s32 level);
+    s32 GetChargeUpgrade(s32 level);
+    s32 GetPowerBonus(s32 level);
+    s32 GetLowGaugeUpgrade(s32 level);
+    s32 GetLevelPointsNeeded(s32 level);
 
     /* 00 */ CCsv2BinData mFile;
 };
@@ -240,8 +240,8 @@ public:
     void NopPokemonSkillTable();
     void Unload();
     void Load();
-    struct Unk02042074 *GetEntry(s32 a1);
-    struct Unk02042074 *FindEntry(s32 a1, s32 a2);
+    struct Unk02042074 *GetEntry(s32 index);
+    struct Unk02042074 *FindEntry(s32 group, s32 key);
 
     /* 00 */ CCsv2BinData mFile;
 };
@@ -251,8 +251,8 @@ public:
     ~CommuAreaChoiceTable() {}
     void NopCommuAreaChoiceTable();
     void Unload();
-    void Load(s32 a1);
-    s32 *GetRow(s32 a1);
+    void Load(s32 fileId);
+    s32 *GetRow(s32 row);
     s32 GetRowCount();
 
     /* 00 */ CCsv2BinData mFile;
@@ -284,9 +284,9 @@ class CommuQuestTable {
 public:
     ~CommuQuestTable() {}
     void NopCommuQuestTable();
-    void Load(s32 a1);
-    struct CommuQuest *GetQuest(s32 a1);
-    s32 PickRankPokemonId(s32 a1, s32 a2);
+    void Load(s32 fileId);
+    struct CommuQuest *GetQuest(s32 questId);
+    s32 PickRankPokemonId(s32 questId, s32 timeRank);
 
     /* 00 */ CCsv2BinData mFile;
 };
@@ -294,9 +294,9 @@ public:
 class CommuAreaObjectTable {
 public:
     ~CommuAreaObjectTable() {}
-    void Load(s32 a1);
-    s32 PickPokemonId(s32 a1);
-    struct CommuAreaObjectEntry *GetEntry(s32 a1);
+    void Load(s32 fileId);
+    s32 PickPokemonId(s32 row);
+    struct CommuAreaObjectEntry *GetEntry(s32 row);
 
     /* 00 */ CCsv2BinData mFile;
 };
@@ -312,9 +312,9 @@ public:
     ~CapturePokemonTable();
 
     void Init();
-    void Load(s32 a1);
+    void Load(s32 unused);
     void Unload();
-    struct CapturePokemonParam *GetEntry(s32 a1);
+    struct CapturePokemonParam *GetEntry(s32 pokemonId);
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ CCsv2BinData mFile;
@@ -327,8 +327,8 @@ public:
     ~PokemonSkillDataTables();
     void NopPokemonSkillTables();
     void LoadTables();
-    void *GetSkillData(s32 a1, s32 a2);
-    struct PokemonSkillEffectData *GetEffectData(s32 a1);
+    void *GetSkillData(s32 skillId, s32 isExtraTable);
+    struct PokemonSkillEffectData *GetEffectData(s32 index);
     void LoadCaptureSkillTable();
     void ReleaseExtraSkillTable();
     void LoadTargetClearSkillTable();

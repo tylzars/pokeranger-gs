@@ -381,16 +381,16 @@ BOOL DoRectsOverlap(struct RectS32 *rectA, struct RectS32 *rectB) {
     return FALSE;
 }
 
-static inline s32 CollideCircles_inline(struct Vec2 a0) {
-    return ComputeApproxLength(a0.mX, a0.mY);
+static inline s32 GetOffsetLength(struct Vec2 offset) {
+    return ComputeApproxLength(offset.mX, offset.mY);
 }
 
-static inline s32 func_02003908_len(struct Vec2 v) {
-    return ComputeApproxLength(v.mX, v.mY);
+static inline s32 GetVectorLength(struct Vec2 vector) {
+    return ComputeApproxLength(vector.mX, vector.mY);
 }
 
-static inline s32 func_02003908_div(s32 a, s32 b) {
-    return ((s64) a << 0xc) / b;
+static inline s32 DivFixed(s32 numerator, s32 denominator) {
+    return ((s64) numerator << 0xc) / denominator;
 }
 
 BOOL CollideCircles(struct Circle *circle, struct Circle other, struct Vec2 *outPosition, struct Vec2 *outNormal) {
@@ -400,17 +400,17 @@ BOOL CollideCircles(struct Circle *circle, struct Circle other, struct Vec2 *out
     s32 y = other.mY;
     offset.mY = circle->mY - y;
     offset.mX = circle->mX - other.mX;
-    length = func_02003908_len(offset);
+    length = GetVectorLength(offset);
     reach = circle->mRadius + other.mRadius;
     if (length < reach) {
         if (length != 0) {
             if (outPosition) {
-                outPosition->mX = other.mX + func_02003908_div(FX_Mul(offset.mX, reach), length);
-                outPosition->mY = y + func_02003908_div(FX_Mul(offset.mY, reach), length);
+                outPosition->mX = other.mX + DivFixed(FX_Mul(offset.mX, reach), length);
+                outPosition->mY = y + DivFixed(FX_Mul(offset.mY, reach), length);
             }
             if (outNormal) {
-                outNormal->mX = func_02003908_div(offset.mX, length);
-                outNormal->mY = func_02003908_div(offset.mY, length);
+                outNormal->mX = DivFixed(offset.mX, length);
+                outNormal->mY = DivFixed(offset.mY, length);
             }
         } else {
             if (outPosition) {

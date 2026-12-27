@@ -90,27 +90,27 @@ class CMenu {
 public:
     CMenu();
     ~CMenu();
-    void InitComponents(u32 a1);
+    void InitComponents(u32 count);
     void CreateBgFileSet();
     void Release();
-    void Update(s32 a1);
+    void Update(s32 updateArg);
     void AdvanceMoves();
     void Draw();
     void ArrangeText();
-    void StartLoad(s32 a1);
+    void StartLoad(s32 fileId);
     BOOL AdvanceLoad();
-    void LoadChunk(u32 a1, void *a2);
-    void LoadObjFilesChunk(struct ObjFilesChunk *a1);
+    void LoadChunk(u32 tag, void *data);
+    void LoadObjFilesChunk(struct ObjFilesChunk *chunk);
     BOOL AdvanceObjLoads();
-    void LoadComponentChunk(void *a1);
-    void LoadBgFilesChunk(u16 *a1);
-    void LoadScreenCopyChunk(struct ScreenCopyChunk *a1);
-    BOOL AddComponent(CMenuComponent *a1);
-    CMenuComponent *CreateComponent(s32 a1, s32 a2);
-    CMenuComponent *FindComponent(s32 a1);
-    s32 GetComponentId(u32 a1);
-    class CMenuLabel *FindLabel(s32 a1);
-    void QueueScreenCopy(s32 a1);
+    void LoadComponentChunk(void *data);
+    void LoadBgFilesChunk(u16 *data);
+    void LoadScreenCopyChunk(struct ScreenCopyChunk *chunk);
+    BOOL AddComponent(CMenuComponent *component);
+    CMenuComponent *CreateComponent(s32 componentId, s32 kind);
+    CMenuComponent *FindComponent(s32 componentId);
+    s32 GetComponentId(u32 index);
+    class CMenuLabel *FindLabel(s32 componentId);
+    void QueueScreenCopy(s32 index);
 
     /* 00 */ CBinaryFile mFile;
     /* 18 */ s32 mLoadState;
@@ -138,7 +138,7 @@ public:
     virtual void Draw();
     virtual void NopMenuComponent();
     virtual void ArrangeText();
-    virtual BOOL Contains(struct Vec2 *a1);
+    virtual BOOL Contains(struct Vec2 *point);
     virtual void OnHit(s32 a1, s32 a2) = 0;
 
     /* 04 */ s32 mVisible;
@@ -159,14 +159,14 @@ class CMenuButton : public CMenuComponent {
 public:
     CMenuButton();
     virtual ~CMenuButton();
-    void InitCell(s32 a1, s32 a2);
-    void SetAnimation(s32 a1);
-    void SetTouchableAndDrawLayer(BOOL a1, s32 a2);
-    void SetScale(s32 a1, s32 a2);
+    void InitCell(s32 fileIndex, s32 seqIndex);
+    void SetAnimation(s32 seqIndex);
+    void SetTouchableAndDrawLayer(BOOL isTouchable, s32 drawLayer);
+    void SetScale(s32 scaleX, s32 scaleY);
     void EnableBlend();
     void DisableBlend();
-    void StartMove(s32 a1, s32 a2, s32 a3);
-    virtual void Update(s32 a1);
+    void StartMove(s32 a1, s32 a2, s32 frames);
+    virtual void Update(s32 updateArg);
     virtual void AdvanceMove();
     virtual void Draw();
     virtual void OnHit(s32 a1, s32 a2);
@@ -188,16 +188,16 @@ class CMenuLabel : public CMenuComponent {
 public:
     CMenuLabel();
     virtual ~CMenuLabel();
-    void InitTextBox(s32 a1, s32 a2, s32 a3, s32 a4);
-    void PrintText(const void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    void PrintChar(const void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    u8 *GetChar(const void *a1, s32 a2);
-    void ClearBox(s32 a1);
-    void ClearBoxArea(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    CMenuLabel *SetTextKind(s32 a1);
-    void SetInsertId(s32 a1, s32 a2);
-    void StartMove(class COBJText *a1, s32 a2, s32 a3, s32 a4);
-    virtual void Update(s32 a1);
+    void InitTextBox(s32 boxIndex, s32 fontId, s32 a3, s32 a4);
+    void PrintText(const void *text, s32 left, s32 top, s32 color, s32 centered, s32 isUppercase);
+    void PrintChar(const void *text, s32 left, s32 top, s32 color, s32 charIndex, s32 centered);
+    u8 *GetChar(const void *text, s32 charIndex);
+    void ClearBox(s32 color);
+    void ClearBoxArea(s32 color, s32 left, s32 top, s32 width, s32 height);
+    CMenuLabel *SetTextKind(s32 textKind);
+    void SetInsertId(s32 slot, s32 insertId);
+    void StartMove(class COBJText *objText, s32 a2, s32 a3, s32 frames);
+    virtual void Update(s32 updateArg);
     virtual void AdvanceMove();
     virtual void Draw();
     virtual void ArrangeText();
@@ -223,13 +223,13 @@ class CMenuExtObj : public CMenuComponent {
 public:
     CMenuExtObj();
     virtual ~CMenuExtObj();
-    void SetCellAnimation(struct ObjFiles *a1, s32 a2);
-    void SetDrawLayer(s32 a1);
-    void SetScale(s32 a1, s32 a2);
+    void SetCellAnimation(struct ObjFiles *files, s32 seqIndex);
+    void SetDrawLayer(s32 drawLayer);
+    void SetScale(s32 scaleX, s32 scaleY);
     void EnableBlend();
     void DisableBlend();
-    void StartMove(s32 a1, s32 a2, s32 a3);
-    virtual void Update(s32 a1);
+    void StartMove(s32 a1, s32 a2, s32 frames);
+    virtual void Update(s32 updateArg);
     virtual void AdvanceMove();
     virtual void Draw();
     virtual void OnHit(s32 a1, s32 a2);
@@ -269,8 +269,8 @@ struct ScrollList;
 class COBJText;
 class CBGText;
 struct ObjFiles;
-void *operator new(unsigned long a);
-void operator delete(void *a) throw();
+void *operator new(unsigned long size);
+void operator delete(void *block) throw();
 
 struct BgScroll {
     /* 00 */ BOOL mIsScrolling;
@@ -308,107 +308,115 @@ class MenuManager {
 public:
     MenuManager();
     ~MenuManager();
-    void Init(u32 a1, s32 a2);
-    void InitLabelTextBox(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    void PrintLabelText(s32 a1, s32 a2, const void *a3, s32 a4, s32 a5, s32 a6, s32 a7, BOOL a8);
-    void SetLabelInsertId(s32 a1, s32 a2, s32 a3, s32 a4);
-    void ClearLabel(s32 a1, s32 a2, s32 a3);
-    void QueueScreenCopy(s32 a1, s32 a2);
-    s32 GetPressedButtonId(s32 a1);
-    void SetButtonAnimation(s32 a1, s32 a2, s32 a3);
-    void SetButtonVisible(s32 a1, s32 a2, BOOL a3);
-    void SetButtonPriority(s32 a1, s32 a2, s32 a3);
-    void SetButtonSize(s32 a1, s32 a2, s32 a3, s32 a4);
-    void SetExtObjAnimation(s32 a1, s32 a2, void *a3, s32 a4);
-    void SetExtObjVisible(s32 a1, s32 a2, BOOL a3);
-    void SetComponentPosition(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 GetComponentX(s32 a1, s32 a2);
-    s32 GetComponentY(s32 a1, s32 a2);
-    void ResetComponentPosition(s32 a1, s32 a2);
-    void StartComponentMove(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    BOOL IsScreenMoving(s32 a1);
-    void CreateScrollList(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11,
-                          s32 a12);
-    void ResetScrollList(s32 a1);
-    void SetScrollButtonAnimations(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    void SetScrollListEnabled(BOOL a1);
+    void Init(u32 menuCount, s32 keepsBgRegisters);
+    void InitLabelTextBox(s32 screen, s32 componentId, s32 boxIndex, s32 fontId, s32 a5, s32 a6);
+    void PrintLabelText(s32 screen, s32 componentId, const void *text, s32 left, s32 top, s32 color, s32 centered,
+                        BOOL isUppercase);
+    void SetLabelInsertId(s32 screen, s32 componentId, s32 slot, s32 insertId);
+    void ClearLabel(s32 screen, s32 componentId, s32 color);
+    void QueueScreenCopy(s32 screen, s32 index);
+    s32 GetPressedButtonId(s32 visibleOnly);
+    void SetButtonAnimation(s32 screen, s32 componentId, s32 seqIndex);
+    void SetButtonVisible(s32 screen, s32 componentId, BOOL isVisible);
+    void SetButtonPriority(s32 screen, s32 componentId, s32 priority);
+    void SetButtonSize(s32 screen, s32 componentId, s32 width, s32 height);
+    void SetExtObjAnimation(s32 screen, s32 componentId, void *files, s32 seqIndex);
+    void SetExtObjVisible(s32 screen, s32 componentId, BOOL isVisible);
+    void SetComponentPosition(s32 screen, s32 componentId, s32 a3, s32 a4);
+    s32 GetComponentX(s32 screen, s32 componentId);
+    s32 GetComponentY(s32 screen, s32 componentId);
+    void ResetComponentPosition(s32 screen, s32 componentId);
+    void StartComponentMove(s32 screen, s32 componentId, s32 a3, s32 a4, s32 frames);
+    BOOL IsScreenMoving(s32 screen);
+    void CreateScrollList(s32 visibleRowCount, s32 itemCount, s32 maxDragRows, s32 a4, s32 a5, s32 width, s32 height,
+                          s32 upButtonId, s32 downButtonId, s32 barButtonId, s32 cursorId, s32 listBg);
+    void ResetScrollList(s32 itemCount);
+    void SetScrollButtonAnimations(s32 upPressedAnim, s32 upAnim, s32 upDisabledAnim, s32 downPressedAnim, s32 downAnim,
+                                   s32 downDisabledAnim);
+    void SetScrollListEnabled(BOOL isEnabled);
     s32 GetScrollSelectedIndex();
     s32 TakeScrollCopyIndex();
-    void SetListScrollAndRow(s32 a1, s32 a2);
+    void SetListScrollAndRow(s32 scroll, s32 row);
     s32 GetListScroll();
     s32 GetListRow();
-    void Update(s32 a1);
-    void StartLoadMenu(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    void Update(s32 updateArg);
+    void StartLoadMenu(s32 screen, s32 fileId, s32 objTextOffset, s32 bgTextOffset, s32 scrBase, s32 charBase,
+                       s32 bgNumber);
     BOOL AdvanceMenuLoad();
-    struct ObjFiles *LoadObjFiles(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    struct ObjFiles *LoadObjFiles(s32 screen, s32 cellId, s32 animId, s32 charId, s32 paletteId, s32 paletteSpec,
+                                  s32 isShared);
     BOOL AdvanceObjLoads();
-    void ReloadObjFiles(s32 a1, ObjFiles *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    void ReloadObjFiles(s32 screen, ObjFiles *objFiles, s32 cellId, s32 animId, s32 charId, s32 paletteId,
+                        s32 paletteCount);
 
-    void CreateObjText(s32 a1, s32 a2, s32 a3);
-    void CreateBgText(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    void CreateMenuObjText(s32 a1, s32 a2);
-    void CreateMenuBgText(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    void UploadObjTextPalettes(s32 a1);
+    void CreateObjText(s32 screen, s32 boxCount, s32 charOffset);
+    void CreateBgText(s32 screen, s32 boxCount, s32 charOffset, s32 scrBase, s32 charBase, s32 bgNumber);
+    void CreateMenuObjText(s32 screen, s32 charOffset);
+    void CreateMenuBgText(s32 screen, s32 charOffset, s32 scrBase, s32 charBase, s32 bgNumber);
+    void UploadObjTextPalettes(s32 screen);
     BOOL AdvanceObjTextPalettes();
-    void UploadBgTextPalettes(s32 a1);
+    void UploadBgTextPalettes(s32 screen);
     BOOL AdvanceBgTextPalettes();
-    void PrintLabelChar(s32 a1, s32 a2, const void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
-    u8 *GetLabelChar(s32 a1, s32 a2, const void *a3, s32 a4);
-    void ClearLabelArea(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    void PrintLabelChar(s32 screen, s32 componentId, const void *text, s32 left, s32 top, s32 color, s32 charIndex,
+                        s32 centered);
+    u8 *GetLabelChar(s32 screen, s32 componentId, const void *text, s32 charIndex);
+    void ClearLabelArea(s32 screen, s32 componentId, s32 color, s32 left, s32 top, s32 width, s32 height);
     s32 GetRepeatedButtonId();
-    s32 FindButtonIdAt(class Vec2 *a1, s32 a2);
-    void SetButtonPosition(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 GetButtonX(s32 a1, s32 a2);
-    s32 GetButtonY(s32 a1, s32 a2);
-    void SetButtonsAndExtObjsVisible(s32 a1, BOOL a2);
-    s32 GetButtonAnimation(s32 a1, s32 a2);
-    void SetButtonScale(s32 a1, s32 a2, s32 a3, s32 a4);
-    BOOL IsButtonVisible(s32 a1, s32 a2);
-    void StartButtonMove(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    void SetExtObjScale(s32 a1, s32 a2, s32 a3, s32 a4);
-    void EnableExtObjBlend(s32 a1, s32 a2);
-    void DisableExtObjBlend(s32 a1, s32 a2);
-    void SetExtObjPosition(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 GetExtObjX(s32 a1, s32 a2);
-    s32 GetExtObjY(s32 a1, s32 a2);
-    void StartExtObjMove(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    void SetLabelPosition(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 GetLabelX(s32 a1, s32 a2);
-    s32 GetLabelY(s32 a1, s32 a2);
-    void StartLabelMove(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    void ClearComponentCell(s32 a1, s32 a2);
-    void StartComponentMoveHome(s32 a1, s32 a2, s32 a3);
-    void SetBgScroll(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 GetBgScrollX(s32 a1, s32 a2);
-    s32 GetBgScrollY(s32 a1, s32 a2);
-    void StartBgScroll(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    s32 FindButtonIdAt(class Vec2 *point, s32 visibleOnly);
+    void SetButtonPosition(s32 screen, s32 componentId, s32 a3, s32 a4);
+    s32 GetButtonX(s32 screen, s32 componentId);
+    s32 GetButtonY(s32 screen, s32 componentId);
+    void SetButtonsAndExtObjsVisible(s32 screen, BOOL isVisible);
+    s32 GetButtonAnimation(s32 screen, s32 componentId);
+    void SetButtonScale(s32 screen, s32 componentId, s32 scaleX, s32 scaleY);
+    BOOL IsButtonVisible(s32 screen, s32 componentId);
+    void StartButtonMove(s32 screen, s32 componentId, s32 a3, s32 a4, s32 frames);
+    void SetExtObjScale(s32 screen, s32 componentId, s32 scaleX, s32 scaleY);
+    void EnableExtObjBlend(s32 screen, s32 componentId);
+    void DisableExtObjBlend(s32 screen, s32 componentId);
+    void SetExtObjPosition(s32 screen, s32 componentId, s32 a3, s32 a4);
+    s32 GetExtObjX(s32 screen, s32 componentId);
+    s32 GetExtObjY(s32 screen, s32 componentId);
+    void StartExtObjMove(s32 screen, s32 componentId, s32 a3, s32 a4, s32 frames);
+    void SetLabelPosition(s32 screen, s32 componentId, s32 a3, s32 a4);
+    s32 GetLabelX(s32 screen, s32 componentId);
+    s32 GetLabelY(s32 screen, s32 componentId);
+    void StartLabelMove(s32 screen, s32 componentId, s32 a3, s32 a4, s32 frames);
+    void ClearComponentCell(s32 screen, s32 componentId);
+    void StartComponentMoveHome(s32 screen, s32 componentId, s32 frames);
+    void SetBgScroll(s32 screen, s32 bgNumber, s32 a3, s32 a4);
+    s32 GetBgScrollX(s32 screen, s32 bgNumber);
+    s32 GetBgScrollY(s32 screen, s32 bgNumber);
+    void StartBgScroll(s32 screen, s32 bgNumber, s32 a3, s32 a4, s32 frames, s32 delay);
     BOOL IsScrollListEnabled();
     void ResetPressedId();
     struct Vec2 *GetScrollRowToRedraw();
-    void UpdateMenusAndBgScrolls(s32 a1);
+    void UpdateMenusAndBgScrolls(s32 updateArg);
     void AdvanceMoves();
     void UpdateBgScrolls();
     void AdvanceBgScrolls();
     void Draw();
     void NopMenuManager();
     void ArrangeText();
-    class CMenu *CreateMenu(s32 a1, s32 a2);
-    class CMenuComponent *CreateComponent(s32 a1, s32 a2);
-    struct ObjFiles *LoadMenuObjFiles(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    class CMenu *CreateMenu(s32 screen, s32 index);
+    class CMenuComponent *CreateComponent(s32 componentId, s32 kind);
+    struct ObjFiles *LoadMenuObjFiles(s32 screen, s32 cellId, s32 animId, s32 charId, s32 paletteId, s32 paletteCount);
     BOOL AdvanceMenuObjLoads();
-    class COBJText *AddObjTextBox(s32 a1, s32 a2, struct RectS32 *a3, s32 a4);
-    CBGText *AddBgTextBox(s32 a1, s32 a2, struct RectS32 *a3, s32 a4);
-    struct ObjFiles *LoadObjFilesAt(s32 a1, u32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    class COBJText *AddObjTextBox(s32 screen, s32 boxIndex, struct RectS32 *rect, s32 fontId);
+    CBGText *AddBgTextBox(s32 screen, s32 boxIndex, struct RectS32 *rect, s32 fontId);
+    struct ObjFiles *LoadObjFilesAt(s32 screen, u32 slot, s32 cellId, s32 animId, s32 charId, s32 paletteId,
+                                    s32 paletteSpec);
     BOOL AdvanceSlotObjLoads();
 
-    inline void func_ov016_020d0b0c_inline3(s32 a, s32 b, s32 c, s32 d) {
-        s32 e = GetComponentX(a, b);
-        s32 f = GetComponentY(a, b);
-        f += d;
-        SetComponentPosition(a, b, e + c, f);
+    inline void MoveComponentBy(s32 screen, s32 componentId, s32 offsetX, s32 offsetY) {
+        s32 e = GetComponentX(screen, componentId);
+        s32 f = GetComponentY(screen, componentId);
+        f += offsetY;
+        SetComponentPosition(screen, componentId, e + offsetX, f);
     }
-    inline void func_ov016_020d0b0c_inline5(s32 a, s32 b, s32 c, s32 d) {
-        SetComponentPosition(a, b, GetComponentX(a, b) + c, GetComponentY(a, b) + d);
+    inline void MoveComponentByTwin(s32 screen, s32 componentId, s32 offsetX, s32 offsetY) {
+        SetComponentPosition(screen, componentId, GetComponentX(screen, componentId) + offsetX,
+                             GetComponentY(screen, componentId) + offsetY);
     }
     static void *operator new(unsigned long size) {
         return ::operator new(size);
@@ -416,8 +424,8 @@ public:
     static void operator delete(void *a1) {
         delete a1;
     }
-    void EnableButtonBlend(s32 a1, s32 a2);
-    void DisableButtonBlend(s32 a1, s32 a2);
+    void EnableButtonBlend(s32 screen, s32 componentId);
+    void DisableButtonBlend(s32 screen, s32 componentId);
     void Release();
 
     /* 0000 */ s32 mPressedId;

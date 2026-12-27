@@ -24,10 +24,10 @@ public:
     BOOL UpdateKeyInput();
     BOOL UpdateTouchInput();
     void UpdateCursor();
-    void PressButton(s32 a1);
+    void PressButton(s32 buttonId);
     void RefreshPageButtons();
     void DrawPageKeys();
-    void SetNameChar(s32 a1, s32 a2, s32 a3);
+    void SetNameChar(s32 position, s32 page, s32 charNumber);
     void StoreName();
     void TryOpenConfirm();
     virtual ~CNameEntryUsScene();

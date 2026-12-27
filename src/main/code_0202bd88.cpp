@@ -371,8 +371,8 @@ void CEnvEffectLenzFlare::Update(u32 elapsed) {
     UpdateAlphaLimit();
 }
 
-static inline s32 func_0202c7e4_mul(s32 a0, s32 a1) {
-    return FX_Mul(a0, a1);
+static inline s32 MulFixed(s32 first, s32 second) {
+    return FX_Mul(first, second);
 }
 
 void CEnvEffectLenzFlare::SubmitDraw(IDrawableListener *listener) {
@@ -418,8 +418,8 @@ void CEnvEffectLenzFlare::SubmitDraw(IDrawableListener *listener) {
                     MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
                     BuildQuad(&mQuads[materialIndex], 0);
                     G3_PushMtx();
-                    pivotX = func_0202c7e4_mul(mFixedPivotXs[materialIndex], flare->mScale);
-                    pivotY = func_0202c7e4_mul(mFixedPivotYs[materialIndex], flare->mScale);
+                    pivotX = MulFixed(mFixedPivotXs[materialIndex], flare->mScale);
+                    pivotY = MulFixed(mFixedPivotYs[materialIndex], flare->mScale);
                     G3_Translate(flare->mX, flare->mY, 0);
                     s32 offsetX = pivotX >> 0xc;
                     s32 offsetY = pivotY >> 0xc;

@@ -611,7 +611,7 @@ BOOL CFieldWildPokemon::IsDisabledOrInParty() {
     saveData = (&gSaveData);
     objectId = mUnk_08;
     isDisabled = 1;
-    if ((saveData->GetSaveValue_inline()->mDisabledWildPokemonBits & (1 << (u16) objectId)) == 0) {
+    if ((saveData->GetBlock()->mDisabledWildPokemonBits & (1 << (u16) objectId)) == 0) {
         isDisabled = 0;
     }
     if (isDisabled != 0) {

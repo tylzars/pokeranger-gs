@@ -95,7 +95,7 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
     switch (mState) {
         case 0:
             if (IsCharFileLoaded(&mObjFiles) && IsPaletteFileLoaded(&mObjFiles)) {
-                func_ov003_020fb8a8_inline(1);
+                SetState(1);
             }
         case 1:
             if (context->mUpper->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
@@ -112,7 +112,7 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
                 mCell.SetAnimation(0, 0x1000, 0);
                 mMessageFile = gMessageFiles.FindOrLoad(0x10000e9);
                 gSoundManager.StartSeqArc(0x15a);
-                func_ov003_020fb8a8_inline(2);
+                SetState(2);
             }
             break;
         case 2:
@@ -123,7 +123,7 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
                 gMessageWindow.StartMessage(0x10000e9, 0x26, 0, 1, 0, FALSE, 0, FALSE);
                 InitObjTextBox(mText, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
                 mText->PrintText(0, 0x40, 0, 9, gMessageFiles.GetMessage(0x10000e9, 0x23), 1);
-                func_ov003_020fb8a8_inline(3);
+                SetState(3);
                 context->SetBlinkMode(CAPTURE_BLINK_BLINKING);
             }
             break;
@@ -135,12 +135,12 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
                     gSaveData.SetSceneArg(2, (s16) (u16) context->mResultBonus.GetBrowserState());
                     context->mUpper->ForceChangeScreen(CAPTURE_UPPER_SCREEN_POKEMON);
                     mNextEntryIndex++;
-                    func_ov003_020fb8a8_inline(4);
+                    SetState(4);
                     gSoundManager.StartSeqArc(0x16f);
                     mHasPlayedSeq = FALSE;
                 } else {
                     gSoundManager.StartSeqArc(0x16f);
-                    func_ov003_020fb8a8_inline(5);
+                    SetState(5);
                 }
             }
             break;
@@ -161,7 +161,7 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
                         gSoundManager.StartSeqArc(0x16f);
                     } else {
                         gSoundManager.StartSeqArc(0x16f);
-                        func_ov003_020fb8a8_inline(5);
+                        SetState(5);
                     }
                 }
             }
@@ -173,7 +173,7 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
             } else {
                 gScreenFaders.StartFadeOut(0, 30, 1);
                 gScreenFaders.StartFadeOut(1, 30, 1);
-                func_ov003_020fb8a8_inline(6);
+                SetState(6);
             }
             break;
         case 6:

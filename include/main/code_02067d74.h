@@ -5,8 +5,8 @@
 #ifdef __cplusplus
 class Rc4State {
 public:
-    void Init(const u8 *a1, u32 a2);
-    void Crypt(u8 *a, u32 b, u8 *c);
+    void Init(const u8 *key, u32 keyLength);
+    void Crypt(u8 *source, u32 length, u8 *dest);
 
     /* 000 */ s32 mFirstIndex;
     /* 004 */ s32 mSecondIndex;

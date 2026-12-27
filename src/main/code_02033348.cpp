@@ -36,8 +36,8 @@
 const struct AlphaRampPreset gPrimTriFadeOutRamp = {2, {0, 0}, 0x1000, -0x100, 0};
 const u16 gTextureSizeShifts[7] = {3, 4, 5, 6, 7, 8, 0};
 
-static inline u16 func_02033348_inline(s32 a0) {
-    return DEG_TO_ANGLE(a0 << 0xc);
+static inline u16 DegreesToAngle(s32 degrees) {
+    return DEG_TO_ANGLE(degrees << 0xc);
 }
 
 CEnvEffectPrimTri::CEnvEffectPrimTri() {
@@ -76,7 +76,7 @@ void CEnvEffectPrimTri::Setup(void *data) {
     mScrollDelay = setup->mScrollDelay;
     mTexScaleX = setup->mTexScaleX;
     mTexScaleY = setup->mTexScaleY;
-    mScrollAngle = func_02033348_inline(setup->mScrollDegrees);
+    mScrollAngle = DegreesToAngle(setup->mScrollDegrees);
     mDoubledScrollSpeed = setup->mScrollSpeed << 1;
     mScrollSpeed = FX_Mul(setup->mScrollSpeed, 0x2000);
     mScrollX = 0;

@@ -23,119 +23,119 @@ class SaveData {
 public:
     ~SaveData() {}
     void SetPlayerSexAndDefaultName(s32 a1);
-    s32 GetSaveValue(s32 a1);
-    s32 GetChapterValue(s32 a1);
-    s32 GetSceneArg(s32 a1);
-    void SetSaveValue(s32 a1, s32 a2);
-    void SetSceneArg(s32 a1, s32 a2);
-    s32 GetPartyCount(s32 a1);
-    s32 GetPartyPokemonId(s32 a1, s32 a2);
+    s32 GetSaveValue(s32 index);
+    s32 GetChapterValue(s32 index);
+    s32 GetSceneArg(s32 index);
+    void SetSaveValue(s32 index, s32 value);
+    void SetSceneArg(s32 index, s32 value);
+    s32 GetPartyCount(s32 party);
+    s32 GetPartyPokemonId(s32 index, s32 party);
     s32 GetPartyNpcCount();
     s32 GetGaugeMax();
     s32 GetPower();
     s32 GetLineLength();
     s32 GetLevelPointsNeeded();
     s32 GetLevelPointsRemaining();
-    struct BrowserEntry *GetBrowserEntry(s32 a1);
-    s32 GetMultiPartnerFirstLevel(s32 a1);
-    s32 GetMultiPartnerSecondLevel(s32 a1);
-    s32 GetMultiPartnerThirdLevel(s32 a1);
+    struct BrowserEntry *GetBrowserEntry(s32 numberArg);
+    s32 GetMultiPartnerFirstLevel(s32 partner);
+    s32 GetMultiPartnerSecondLevel(s32 partner);
+    s32 GetMultiPartnerThirdLevel(s32 partner);
     s32 GetMultiPartnerPokemonId();
 
     // the same view with the slot added first, as some readers build the address
-    SaveBlock *GetSaveValue_inline8() {
+    SaveBlock *GetBlockOffsetFirst() {
         return (SaveBlock *) ((mWordOffset << 2) + (s32) mBlock);
     }
-    SaveBlock *GetSaveValue_inline() {
+    SaveBlock *GetBlock() {
         return (SaveBlock *) (mBlock + mWordOffset);
     }
-    u8 GetSaveValue_inline2() {
-        return GetSaveValue_inline()->mPlayerSex;
+    u8 GetPlayerSex() {
+        return GetBlock()->mPlayerSex;
     }
-    u8 GetSaveValue_inline3() {
-        return GetSaveValue_inline()->mLevel ^ GetSaveValue_inline()->mLevelKey;
+    u8 GetLevel() {
+        return GetBlock()->mLevel ^ GetBlock()->mLevelKey;
     }
-    u8 GetSaveValue_inline4() {
-        return GetSaveValue_inline()->mGauge ^ GetSaveValue_inline()->mGaugeKey;
+    u8 GetGauge() {
+        return GetBlock()->mGauge ^ GetBlock()->mGaugeKey;
     }
-    s32 GetSaveValue_inline5() {
-        return GetSaveValue_inline()->mLevelPoints ^ GetSaveValue_inline()->mLevelPointsKey;
+    s32 GetLevelPoints() {
+        return GetBlock()->mLevelPoints ^ GetBlock()->mLevelPointsKey;
     }
-    BOOL GetSaveValue_inline6(s32 a) {
-        return GetSaveValue_inline()->mDrawnLineLengths[a] != 0;
+    BOOL HasDrawnLine(s32 signIndex) {
+        return GetBlock()->mDrawnLineLengths[signIndex] != 0;
     }
-    void GetNextScriptFunction(char *a1);
+    void GetNextScriptFunction(char *name);
     void ClearNextScriptFunction();
     void ResetMapState();
-    s32 AddPartyPokemon(s32 a1, s32 a2, s32 a3);
-    BOOL RemovePartyPokemon(s32 a1);
-    s32 SetGaugeValue(s32 a1);
-    u32 GetPartyObjectId(s32 a1, s32 a2);
-    void SetPartyNpc(s32 a1, s32 a2, s32 a3, s8 *a4);
-    struct Vec2 *GetStoredTargetObjectPosition(s32 a1);
-    void SetBrowserState(s32 a1, s32 a2, BOOL a3);
-    s32 GetPokePortId(s32 a1);
+    s32 AddPartyPokemon(s32 pokemonId, s32 objectId, s32 party);
+    BOOL RemovePartyPokemon(s32 objectId);
+    s32 SetGaugeValue(s32 value);
+    u32 GetPartyObjectId(s32 index, s32 party);
+    void SetPartyNpc(s32 index, s32 npcRow, s32 objectId, s8 *nameBytes);
+    struct Vec2 *GetStoredTargetObjectPosition(s32 index);
+    void SetBrowserState(s32 numberArg, s32 state, BOOL isForced);
+    s32 GetPokePortId(s32 index);
     void ResetSaveData();
     void ClearSaveValues();
     void ClearChapterValues();
     void ClearQuestValues();
-    s32 GetQuestValue(s32 a1, s32 a2);
-    void SetChapterValue(s32 a1, s32 a2);
-    void SetQuestValue(s32 a1, s32 a2, s32 a3);
-    void SetNextScriptFunction(char *a1, s32 a2);
-    void ClearParty(s32 a1);
-    BOOL RemovePartyNpcAt(s32 a1);
+    s32 GetQuestValue(s32 quest, s32 field);
+    void SetChapterValue(s32 index, s32 value);
+    void SetQuestValue(s32 quest, s32 field, s32 value);
+    void SetNextScriptFunction(char *name, s32 flag);
+    void ClearParty(s32 party);
+    BOOL RemovePartyNpcAt(s32 index);
     void ClearScriptTimer();
-    void StartScriptCountdown(s32 a1);
-    void StartScriptCountUp(s32 a1);
-    void AdvanceScriptTimer(s32 a1);
+    void StartScriptCountdown(s32 frames);
+    void StartScriptCountUp(s32 frames);
+    void AdvanceScriptTimer(s32 frames);
     s32 GetScriptTimerStatus();
-    void SetTargetObjectDisabled(s32 a1, s32 a2, BOOL a3);
-    BOOL IsTargetObjectDisabled(s32 a1, s32 a2);
-    s32 SetCustomPoints(s32 a1);
-    void AddCustomPoints(s32 a1);
-    s32 SetMultiPlayPoints(s32 a1);
-    void SetDictionaryQuestState(s32 a1, s32 a2);
-    s32 GetDictionaryQuestState(s32 a1);
-    void SetDictionaryEntryState(s32 a1, s32 a2);
-    s32 GetDictionaryEntryState(s32 a1);
-    s32 SetCustomUpgradeLevel(s32 a1, s32 a2);
+    void SetTargetObjectDisabled(s32 mapId, s32 target, BOOL isDisabled);
+    BOOL IsTargetObjectDisabled(s32 mapId, s32 target);
+    s32 SetCustomPoints(s32 points);
+    void AddCustomPoints(s32 points);
+    s32 SetMultiPlayPoints(s32 points);
+    void SetDictionaryQuestState(s32 quest, s32 state);
+    s32 GetDictionaryQuestState(s32 quest);
+    void SetDictionaryEntryState(s32 entry, s32 state);
+    s32 GetDictionaryEntryState(s32 entry);
+    s32 SetCustomUpgradeLevel(s32 upgrade, s32 level);
     s32 GetSecondGaugeMax();
     s32 GetMapSeqGroup();
     s32 GetMapSeqNumber();
-    s32 AddCaptureCount(u32 a1, s32 a2);
-    s32 GetBrowserState(u32 a1);
-    void SetUndamaged(s32 a1);
-    s32 AddPokePortId(s32 a1);
-    BOOL RemovePokePortId(s32 a1);
+    s32 AddCaptureCount(u32 number, s32 amount);
+    s32 GetBrowserState(u32 number);
+    void SetUndamaged(s32 value);
+    s32 AddPokePortId(s32 pokePortId);
+    BOOL RemovePokePortId(s32 pokePortId);
     s32 GetPokePortIdCount();
     s32 GetAllPokePortIdCount();
-    s32 GetAllPokePortId(s32 a1);
+    s32 GetAllPokePortId(s32 index);
     void ClearPokePortIds();
-    void SetMultiPartnerUnlocked(s32 a1, BOOL a2);
-    BOOL IsMultiPartnerUnlocked(s32 a1);
-    void SetMultiPartnerFirstLevel(s32 a1, s32 a2);
-    void SetMultiPartnerSecondLevel(s32 a1, s32 a2);
-    void SetMultiPartnerThirdLevel(s32 a1, s32 a2);
-    void SetMultiQuestState(s32 a1, s32 a2, BOOL a3);
-    s32 GetMultiQuestState(s32 a1);
-    void SetMultiQuestFlag80(s32 a1, BOOL a2);
-    BOOL HasMultiQuestFlag40(s32 a1);
-    void SetMultiQuestFlag40(s32 a1, BOOL a2);
-    BOOL HasMultiQuestFlag80(s32 a1);
-    void SetMultiPartner(s32 a1);
+    void SetMultiPartnerUnlocked(s32 partner, BOOL isUnlocked);
+    BOOL IsMultiPartnerUnlocked(s32 partner);
+    void SetMultiPartnerFirstLevel(s32 partner, s32 level);
+    void SetMultiPartnerSecondLevel(s32 partner, s32 level);
+    void SetMultiPartnerThirdLevel(s32 partner, s32 level);
+    void SetMultiQuestState(s32 quest, s32 state, BOOL isForced);
+    s32 GetMultiQuestState(s32 quest);
+    void SetMultiQuestFlag80(s32 quest, BOOL isSet);
+    BOOL HasMultiQuestFlag40(s32 quest);
+    void SetMultiQuestFlag40(s32 quest, BOOL isSet);
+    BOOL HasMultiQuestFlag80(s32 quest);
+    void SetMultiPartner(s32 partner);
     s32 GetMultiPartnerIndex();
     BOOL HasHighRideScore();
-    void AddElapsedPlayTime(struct RTCTime *a1, RTCDate *a2);
+    void AddElapsedPlayTime(struct RTCTime *time, RTCDate *date);
     void StartPlayTime();
     void StopPlayTime();
     s32 FindMarkedPartyObject();
     struct BackupSlotBuffer *GetBackupSlotBuffer();
-    void SetLevelPoints(s32 a1);
-    void SetLevel(s32 a1);
+    void SetLevelPoints(s32 points);
+    void SetLevel(s32 level);
     s32 GetLanguage();
-    BOOL IsMapStateStored(s32 a1);
-    s32 GetTargetObjectState(s32 a1, s32 a2);
+    BOOL IsMapStateStored(s32 mapId);
+    s32 GetTargetObjectState(s32 mapId, s32 target);
     void NopSaveData();
 
     /* 00 */ s32 *mBlock;
@@ -163,6 +163,6 @@ public:
 
 extern SaveData gSaveData;
 
-static inline struct SaveBlock *GetSaveValue_inline7(void) {
+static inline struct SaveBlock *GetSaveBlock(void) {
     return (struct SaveBlock *) ((s32) gSaveData.mBlock + (gSaveData.mWordOffset << 2));
 }

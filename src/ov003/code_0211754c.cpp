@@ -206,7 +206,7 @@ BOOL CSkyRatiButton::CheckTouch() {
                 isInside = FALSE;
             }
             if (isInside == TRUE) {
-                if (gSaveData.GetSaveValue_inline2() != 0) {
+                if (gSaveData.GetPlayerSex() != 0) {
                     pokemonId = 0xfb;
                 } else {
                     pokemonId = 0xfd;

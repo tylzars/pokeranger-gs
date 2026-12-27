@@ -21,10 +21,10 @@ class CSkyContext;
 struct SkyAreaTrigger {
     SkyAreaTrigger();
     ~SkyAreaTrigger();
-    s32 Update(class CSkyContext *a1, Vec2 *a2);
-    void SetupRect(s32 a1, RectS32 a2, BOOL a3, s32 a4);
-    void SetupCircle(s32 a1, Vec3 a2, BOOL a3, s32 a4);
-    void SetupMessage(s32 a1, s32 a2, s32 a3);
+    s32 Update(class CSkyContext *context, Vec2 *position);
+    void SetupRect(s32 index, RectS32 rect, BOOL isInverted, s32 functionName);
+    void SetupCircle(s32 index, Vec3 circle, BOOL isInverted, s32 functionName);
+    void SetupMessage(s32 index, s32 placeId, s32 fieldIndex);
 
     /* 000 */ s32 mX;
     /* 004 */ s32 mY;
@@ -51,13 +51,13 @@ struct SkyAreaTrigger {
 struct SkyAreaTriggerList {
     SkyAreaTriggerList();
     ~SkyAreaTriggerList();
-    void Init(s32 a1);
+    void Init(s32 count);
     void Release();
     void ReleaseWrapper();
-    void Update(CSkyContext *a1);
-    s32 AddRect(s32 a1, RectS32 a2, BOOL a3, s32 a4);
-    s32 AddCircle(s32 a1, Vec3 a2, BOOL a3, s32 a4);
-    s32 AddMessage(s32 a1, s32 a2, s32 a3);
+    void Update(CSkyContext *context);
+    s32 AddRect(s32 index, RectS32 rect, BOOL isInverted, s32 functionName);
+    s32 AddCircle(s32 index, Vec3 circle, BOOL isInverted, s32 functionName);
+    s32 AddMessage(s32 index, s32 placeId, s32 fieldIndex);
 
     /* 0 */ s32 mCount;
     /* 4 */ SkyAreaTrigger *mTriggers;

@@ -462,9 +462,9 @@ BOOL MessagePrinter::ReadResetIntervalTag() {
 
 extern const u8 gMessageIconSpaces[];
 
-static inline void InsertIcon_inline(struct Vec2 *pos, s32 i, s32 x, s32 y) {
-    pos[i].mX = x;
-    pos[i].mY = y;
+static inline void SetIconPosition(struct Vec2 *positions, s32 index, s32 x, s32 y) {
+    positions[index].mX = x;
+    positions[index].mY = y;
 }
 
 BOOL MessagePrinter::InsertIcon() {
@@ -482,7 +482,7 @@ BOOL MessagePrinter::InsertIcon() {
     mIsInserting = TRUE;
     for (i = 0; i < 4; i++) {
         if (mIconCells[i].mSourceKind == CELL_SOURCE_NONE) {
-            InsertIcon_inline(mIconPositions, i, (mPenX + 5) << 0xc, (mPenY + mBox->mY) << 0xc);
+            SetIconPosition(mIconPositions, i, (mPenX + 5) << 0xc, (mPenY + mBox->mY) << 0xc);
             mIconCells[i].SetCell(iconNumber + 7);
             break;
         }
@@ -494,7 +494,7 @@ BOOL MessagePrinter::InsertPlayerName() {
     mText++;
     mText++;
     mReturnText = mText;
-    mText = (u8 *) GetSaveValue_inline7()->mPlayerName;
+    mText = (u8 *) GetSaveBlock()->mPlayerName;
     mIsInserting = TRUE;
     return FALSE;
 }

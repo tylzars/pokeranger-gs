@@ -45,12 +45,12 @@ struct BackupScript {
     BOOL Update();
     void Init();
     void Release();
-    s32 StartSaveScript(s32 a1);
-    s32 StartLoadScript(s32 a1);
-    void StartSave(s32 a1);
-    void StartFullLoad(s32 a1);
-    void StartErase(s32 a1);
-    void StartHeaderCheck(s32 a1);
+    s32 StartSaveScript(s32 scriptArg);
+    s32 StartLoadScript(s32 scriptArg);
+    void StartSave(s32 tableIndex);
+    void StartFullLoad(s32 tableIndex);
+    void StartErase(s32 tableIndex);
+    void StartHeaderCheck(s32 tableIndex);
     s32 UpdateBackup();
     void DeleteBackupManager();
     void DisableAsync();
@@ -73,13 +73,13 @@ struct BackupScript {
 struct RangerNetMissionFlags {
     RangerNetMissionFlags();
     ~RangerNetMissionFlags();
-    BOOL IsCompleted(s32 a1);
-    BOOL HasResult(s32 a1);
-    void SetCompleted(s32 a1, BOOL a2);
-    void SetHasResult(s32 a1, BOOL a2);
+    BOOL IsCompleted(s32 mission);
+    BOOL HasResult(s32 mission);
+    void SetCompleted(s32 mission, BOOL isSet);
+    void SetHasResult(s32 mission, BOOL isSet);
     void Reset();
-    void SetResultSent(s32 a1, BOOL a2);
-    BOOL IsResultSent(s32 a1);
+    void SetResultSent(s32 mission, BOOL isSet);
+    BOOL IsResultSent(s32 mission);
     /* 0 */ u32 *mBuffer;
     /* 4 */ s32 mRecordOffset;
 };
@@ -91,9 +91,9 @@ public:
     virtual ~CBackupBase();
     virtual s32 Open();
     virtual s32 Close();
-    virtual s32 Write(s32 a1, u8 *a2, s32 a3, s32 a4) = 0;
-    virtual s32 Read(s32 a1, u8 *a2, s32 a3, s32 a4) = 0;
-    virtual s32 AdvanceRequest(s32 a1) = 0;
+    virtual s32 Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback) = 0;
+    virtual s32 Read(s32 backupOffset, u8 *buffer, s32 size, s32 callback) = 0;
+    virtual s32 AdvanceRequest(s32 wait) = 0;
 
     /* 04 */ BOOL mIsOpen;
     /* 08 */ s32 mLockId;

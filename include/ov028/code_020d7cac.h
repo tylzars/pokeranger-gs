@@ -18,12 +18,12 @@ class CDemoLogoState : public CDemoState {
 public:
     CDemoLogoState();
     ~CDemoLogoState() {}
-    virtual void Enter(CDemoContext *a1);
-    virtual void Proc(CDemoContext *a1, s32 a2);
+    virtual void Enter(CDemoContext *context);
+    virtual void Proc(CDemoContext *contextParam, s32 frames);
     virtual void Draw();
     virtual void UpdateAfterVBlank();
-    virtual void Leave(CDemoContext *a1);
-    void LoadLogoBg(s32 a1, s32 a2, BOOL a3);
+    virtual void Leave(CDemoContext *context);
+    void LoadLogoBg(s32 bgIndex, s32 fileId, BOOL isSub);
 
     /* 4 */ s32 mState;
     /* 8 */ s32 mStateFrames;

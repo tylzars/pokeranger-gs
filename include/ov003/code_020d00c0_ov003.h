@@ -45,11 +45,11 @@ struct CaptureParentSnapshot;
 #define CAPTURE_STATE_INTRUSION 6
 class CCaptureState {
 public:
-    virtual void Init(CCaptureContext *a1) = 0;
-    virtual void Proc(CCaptureContext *a1, s32 a2) = 0;
+    virtual void Init(CCaptureContext *context) = 0;
+    virtual void Proc(CCaptureContext *context, s32 frames) = 0;
     virtual s32 UpdateAfterVBlank() {}
     virtual void Draw() = 0;
-    virtual void Leave(class CCaptureContext *a1) = 0;
+    virtual void Leave(class CCaptureContext *context) = 0;
     virtual s32 func_v5() {
         return 1;
     }
@@ -83,7 +83,7 @@ public:
 struct CaptureResultBonus {
     CaptureResultBonus() : mIsMenuReleaseRequested(FALSE), mImprovedPokemonCount(0) {}
     void ComputeBonus();
-    s32 GetCategoryPoints(s32 a1);
+    s32 GetCategoryPoints(s32 index);
     s32 GetBrowserState();
     /* 000 */ s32 mBonusIds[8];
     /* 020 */ s32 mTotalPoints;
@@ -109,21 +109,21 @@ public:
     void SpawnPokemon();
     void ResetForIntrusion();
     void InitResultBG();
-    void UpdateFrame(s32 a1);
+    void UpdateFrame(s32 frames);
     void CheckPlayStart();
     void FollowHostState();
-    void SendTouchPoint(s32 a1);
-    void UpdateMemberMask(s32 a1);
-    void UpdateShake(s32 a1);
-    void SetMemberKind(s32 a1, s32 a2);
-    void SetupMemberPlayer(s32 a1);
+    void SendTouchPoint(s32 frames);
+    void UpdateMemberMask(s32 frames);
+    void UpdateShake(s32 frames);
+    void SetMemberKind(s32 playerIndex, s32 ownAid);
+    void SetupMemberPlayer(s32 playerIndex);
     BOOL IsSkyCapture();
     BOOL IsSinglePlay();
     virtual ~CCaptureContext() {}
-    virtual void Init(struct Unk01ff8050B **a1);
+    virtual void Init(struct Unk01ff8050B **scene);
     virtual void Term();
     virtual void ResetCapture();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void func_v6();
     virtual void UpdateAfterVBlank();
     virtual void Draw();
@@ -150,28 +150,28 @@ public:
         return 0x80;
     }
 
-    void StartCaptureSeq(s32 a1);
+    void StartCaptureSeq(s32 seqKind);
     BOOL NeedsExtraBuffers();
     void StoreRecordUpdate();
     s32 IsCaptureOnMapKind1();
     BOOL HasCaptureFlag1();
     BOOL IsCaptureOngoing();
-    s32 RequestState(s32 a1);
+    s32 RequestState(s32 state);
     BOOL AreMembersReady();
     BOOL IsCaptureActive();
-    void NopCommuUpdate(s32 a1);
-    void SpawnInfoPokemon(struct CaptureParentPokemon *a1, class CCapturePokemonState *a2);
+    void NopCommuUpdate(s32 frames);
+    void SpawnInfoPokemon(struct CaptureParentPokemon *infoPokemon, class CCapturePokemonState *state);
     BOOL IsTimeCounted();
-    BOOL AddBrowserPokemon(s32 a1);
+    BOOL AddBrowserPokemon(s32 pokemonId);
     BOOL NeedsPartyRelease();
-    BOOL HandleCommand(struct CaptureCommand *a1);
+    BOOL HandleCommand(struct CaptureCommand *command);
     void RequestRunaway(s32 a1);
     BOOL IsAdvanceInputPressed();
     void LoadOwnPlayer();
     void StartScriptedMode();
     void RequestRunawayTwin();
-    void LoadActorDataList(struct ActorDataRow *a1, s32 a2);
-    void SetBlinkMode(s32 a1);
+    void LoadActorDataList(struct ActorDataRow *list, s32 count);
+    void SetBlinkMode(s32 mode);
     BOOL IsBlinkLit();
     void EndScriptedMode();
 
@@ -266,7 +266,7 @@ extern class CCaptureContext *gCaptureContext;
 extern struct CameraHolder gCaptureCamera;
 extern class CCapturePokemonManage *gCapturePokemonManage;
 
-static inline class CCapturePokemonManage *data_ov003_0211e22c_inline(void) {
+static inline class CCapturePokemonManage *GetPokemonManageTwin(void) {
     return gCapturePokemonManage;
 }
 
