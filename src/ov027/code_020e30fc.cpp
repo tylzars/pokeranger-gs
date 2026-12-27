@@ -21,7 +21,7 @@ void UnkStruct_ov027_020e2ba8::func_ov027_020e30fc() {
 
     v1 = func_ov027_020e3254(mUnk_14, 1);
     OS_SPrintf(b20, "%s%04d%s%04d", mUnk_08->func_0200918c(0x10000f9, 0x3b), mUnk_18,
-               (u8 *) "-", mUnk_1c);
+               "-", mUnk_1c);
     mUnk_04->func_02016750(0, 0x16, b20, 2, v1 + 0x10, 0xd, 0, 0);
     if (mUnk_20 != 0) {
         func_ov027_020e3384(5, 1);

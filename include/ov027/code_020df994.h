@@ -287,5 +287,5 @@ static inline s32 **func_ov027_020e0b54_inline(s32 *const *a, s32 *const *b, s32
     return c;
 }
 
-void func_ov027_020dff90(u8 *a0);
+void func_ov027_020dff90(const char *a0);
 void func_ov027_020e03cc(void);

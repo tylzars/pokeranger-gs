@@ -484,7 +484,7 @@ _ZN17Unkov027_020dfe5019func_ov027_020df91cEP11Unk020031ac18Unkov027_020df91cC k
 _ZN17Unkov027_020dfe5019func_ov027_020df994Ej kind:function(arm,size=0x4bc) addr:0x020df994
 _ZN17Unkov027_020dfe5019func_ov027_020dfe50Ei18Unkov027_020dfe50C kind:function(arm,size=0xa4) addr:0x020dfe50
 _ZN17Unkov027_020dfef4D1Ev kind:function(arm,size=0x9c) addr:0x020dfef4
-_Z19func_ov027_020dff90Ph kind:function(arm,size=0x10) addr:0x020dff90
+_Z19func_ov027_020dff90PKc kind:function(arm,size=0x10) addr:0x020dff90
 _ZN17Unkov027_020dec6419func_ov027_020dffa0Ej kind:function(arm,size=0x15c) addr:0x020dffa0
 _ZN17Unkov027_020dec6419func_ov027_020e00fcERKPi kind:function(arm,size=0x1c0) addr:0x020e00fc
 _ZN17Unkov027_020dec6419func_ov027_020e02bcEj kind:function(arm,size=0x110) addr:0x020e02bc

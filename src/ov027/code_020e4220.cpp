@@ -139,7 +139,7 @@ void Unkov027_020dfe50::func_ov027_020e44a8(u32 a1) {
     }
     if (v1 * 0x33 > func_ov027_020e44a8_inline() ||
         (mUnk_08.mUnk_08 == 0 ? 0 : (mUnk_08.mUnk_08 - 1) * 0x33) > func_ov027_020e44a8_inline() - v1 * 0x33) {
-        func_ov027_020dff90((u8 *) "deque:: length error");
+        func_ov027_020dff90("deque:: length error");
     }
     u32 v3 = mUnk_08.func_ov027_020dec64_inline5();
     if (v1 + mUnk_08.mUnk_08 <= v3) {
