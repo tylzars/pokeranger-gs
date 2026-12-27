@@ -62,7 +62,7 @@ void CCommuTextPrimitive::func_ov002_021131dc(struct Unkov002_021131dc *a1) {
     struct Unkov002_02113460Y *v2;
     struct CommandListWriter sp14;
 
-    InitCommandList(&sp14, (void *) mUnk_10, 0x20);
+    InitCommandList(&sp14, mUnk_10, 0x20);
     AddCommandListColor(&sp14, a1->mUnk_20);
     v1 = a1->mUnk_00;
     if (v1) {
@@ -81,7 +81,7 @@ void CCommuTextPrimitive::func_ov002_021131dc(struct Unkov002_021131dc *a1) {
     AddCommandListColor(&sp14, a1->mUnk_20);
     AddCommandListEnd(&sp14);
     mUnk_14 = FinishCommandList(&sp14);
-    DC_FlushRange((const void *) mUnk_10, 0x20);
+    DC_FlushRange(mUnk_10, 0x20);
 }
 
 void CCommuTextPrimitive::func_ov002_02113304(struct Unkov002_02113304 *a1) {
@@ -93,8 +93,8 @@ void CCommuTextPrimitive::func_ov002_02113304(struct Unkov002_02113304 *a1) {
     s32 v7;
     struct CommandListWriter sp0;
 
-    mUnk_18 = (s32) func_020010ec(a1->mUnk_04, 4);
-    InitCommandList(&sp0, (void *) mUnk_18, a1->mUnk_04);
+    mUnk_18 = func_020010ec(a1->mUnk_04, 4);
+    InitCommandList(&sp0, mUnk_18, a1->mUnk_04);
     v2 = a1->mUnk_0a;
     v3 = a1->mUnk_08;
     v4 = v2 << 0xc;

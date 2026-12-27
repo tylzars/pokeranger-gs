@@ -70,9 +70,9 @@ public:
     void func_ov002_02113020();
 
     /* 000c */ s32 mUnk_0c;
-    /* 0010 */ s32 mUnk_10;
+    /* 0010 */ void *mUnk_10;
     /* 0014 */ s32 mUnk_14;
-    /* 0018 */ s32 mUnk_18;
+    /* 0018 */ void *mUnk_18;
     /* 001c */ s32 mUnk_1c;
     /* 0020 */ s32 mUnk_20;
     /* 0024 */ s32 mUnk_24;

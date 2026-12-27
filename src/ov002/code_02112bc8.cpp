@@ -133,12 +133,12 @@ void CCommuTextPrimitive::func_v6() {
         func_02001124(v4);
         mUnk_100 = 0;
     }
-    v5 = (void *) mUnk_10;
+    v5 = mUnk_10;
     if (v5 != 0) {
         func_02001124(v5);
         mUnk_10 = 0;
     }
-    v6 = (void *) mUnk_18;
+    v6 = mUnk_18;
     if (v6 != 0) {
         func_02001124(v6);
         mUnk_18 = 0;
@@ -228,7 +228,7 @@ void CCommuTextPrimitive::func_ov002_02113020() {
 
 void CCommuTextPrimitive::func_v3(IDrawableListener *a1) {
     CCommuTextPrimitive *a0 = this;
-    s32 v1;
+    void *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -238,7 +238,7 @@ void CCommuTextPrimitive::func_v3(IDrawableListener *a1) {
     if (a0->mUnk_0c == 1) {
         v1 = a0->mUnk_10;
         if (v1 != 0) {
-            MI_SendGXCommand(3, (const void *) v1, a0->mUnk_14);
+            MI_SendGXCommand(3, v1, a0->mUnk_14);
         }
         if (a0->mUnk_1c != 0) {
             G3_MtxMode(3);
@@ -249,7 +249,7 @@ void CCommuTextPrimitive::func_v3(IDrawableListener *a1) {
             G3_Translate(a0->mUnk_24, a0->mUnk_28 - 0x26, 0);
             G3_Translate(-v2, -v6, 0);
             G3_Scale(a0->mUnk_30, a0->mUnk_34, 0x1000);
-            MI_SendGXCommand(3, (const void *) a0->mUnk_18, a0->mUnk_1c);
+            MI_SendGXCommand(3, a0->mUnk_18, a0->mUnk_1c);
         }
     }
     if (!a1) {
@@ -278,6 +278,6 @@ void CCommuTextPrimitive::func_v9(struct Unk020031ac a1) {
 }
 
 void CCommuTextPrimitive::func_ov002_021131b0(struct Unkov002_021131dc *a1) {
-    mUnk_10 = (s32) func_020010ec(0x40, 4);
+    mUnk_10 = func_020010ec(0x40, 4);
     func_ov002_021131dc(a1);
 }
