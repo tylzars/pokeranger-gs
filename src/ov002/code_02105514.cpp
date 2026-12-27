@@ -117,11 +117,11 @@ s32 func_ov002_02105590(Unkov002_02105590 *a0, s32 a1, Unk020031ac *a2) {
         switch (v8) {
             case 1:
                 OS_SPrintf(sp0, "Enter%03d", a0->mUnk_48);
-                a0->func_ov002_02105898((s8 *) sp0, (s32) v7);
+                a0->func_ov002_02105898((s8 *) sp0, v7);
                 break;
             case 3:
                 OS_SPrintf(sp0, "Leave%03d", a0->mUnk_48);
-                a0->func_ov002_02105898((s8 *) sp0, (s32) v7);
+                a0->func_ov002_02105898((s8 *) sp0, v7);
                 break;
             case 0:
             case 2:
@@ -190,10 +190,10 @@ void Unkov002_02105590::func_ov002_02105850(s32 a1, s32 a2, s32 a3, s32 a4, s32 
     mUnk_48 = a6;
 }
 
-s32 Unkov002_02105590::func_ov002_02105898(s8 *a1, s32 a2) {
+s32 Unkov002_02105590::func_ov002_02105898(s8 *a1, ScriptBlock *a2) {
     if (a2 != 0) {
         mUnk_1c.func_02065940(mUnk_40, 0x40);
-        if (mUnk_1c.StartNamedFunction((struct ScriptBlock *) a2, a1) == 0) {
+        if (mUnk_1c.StartNamedFunction(a2, a1) == 0) {
             return 0;
         }
         mUnk_18 = 8;
@@ -266,8 +266,8 @@ s32 UnkStruct_02105a74::func_ov002_02105a74(s32 a1) {
     return 1;
 }
 
-s32 func_ov002_02105aac(void*a0) {
-    ((CBinaryFile *) a0)->func_02002150();
+s32 UnkStruct_02105a74::func_ov002_02105aac() {
+    mUnk_00.func_02002150();
     return 1;
 }
 

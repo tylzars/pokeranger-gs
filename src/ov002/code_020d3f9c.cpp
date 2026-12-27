@@ -1688,7 +1688,7 @@ void CFieldContext::func_v10() {
         mUnk_1df4 = 0;
     }
     mUnk_1f4c.func_02002150();
-    ::func_ov002_02105aac(&mUnk_2048);
+    mUnk_2048.func_ov002_02105aac();
     v4 = mUnk_22b4;
     if (v4 != 0xffff) {
         data_020aa770.func_020091b0(v4);

@@ -643,6 +643,7 @@ struct UnkStruct_02105938 {
 struct CPlayerGauge;
 
 struct UnkStruct_02105a74 {
+    s32 func_ov002_02105aac();
     s32 func_ov002_02105abc();
     s32 func_ov002_02105b14();
     s32 func_ov002_02105a74(s32 a1);

@@ -20,7 +20,7 @@ struct Unkov002_02105590 {
     Unkov002_02105590();
     ~Unkov002_02105590();
     void func_ov002_021057e0();
-    s32 func_ov002_02105898(s8 *a1, s32 a2);
+    s32 func_ov002_02105898(s8 *a1, struct ScriptBlock *a2);
     void func_ov002_021058f4();
     void func_ov002_0210575c();
     void func_ov002_02105850(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
@@ -38,4 +38,3 @@ struct Unkov002_02105590 {
     /* 48 */ s32 mUnk_48;
 };
 
-s32 func_ov002_02105aac(void*a0);
