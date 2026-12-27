@@ -67,11 +67,11 @@ BackupSlotBuffer::BackupSlotBuffer() {
 }
 
 BackupSlotBuffer::~BackupSlotBuffer() {
-    struct BackupManager *v1;
+    struct BackupManager *manager;
 
-    v1 = mBackupManager;
-    if (v1 != NULL) {
-        delete v1;
+    manager = mBackupManager;
+    if (manager != NULL) {
+        delete manager;
         mBackupManager = NULL;
     }
 }

@@ -5605,7 +5605,7 @@ data_020a8898 kind:data(byte[5]) addr:0x020a8898
 @4470 kind:data(byte[29]) addr:0x020a88a0 local
 data_020a88c0 kind:data(any) addr:0x020a88c0
 table$4124 kind:data(any) addr:0x020a8c80 local
-sScoreFormat kind:data(byte[5]) addr:0x020a8c88 local
+sNumberFormat kind:data(byte[5]) addr:0x020a8c88 local
 gSubMapMarkerPositions kind:data(any) addr:0x020a8c90
 @5531 kind:data(byte[10]) addr:0x020a8e80 local
 @5501 kind:data(byte[11]) addr:0x020a8e8c local

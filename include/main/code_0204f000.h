@@ -43,7 +43,7 @@ public:
     void UpdateNumberKind300(s32 a1);
 
     /* 004 */ CActor mIcons[2];
-    /* 3ac */ class CActorDataManage *mDataManager;
+    /* 3ac */ class CActorDataManage *mActorDataManage;
     /* 3b0 */ CActor *mOwner;
     /* 3b4 */ s32 mKind;
     /* 3b8 */ s32 mOffsetX;

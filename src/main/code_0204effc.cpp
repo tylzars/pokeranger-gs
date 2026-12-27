@@ -45,7 +45,7 @@ CActorIcon::CActorIcon() {
     for (s32 i = 0; i < 2; i++) {
         mIcons[i].Disable();
     }
-    mDataManager = NULL;
+    mActorDataManage = NULL;
     mKind = -1;
     mOwner = NULL;
     mOffsetX = 0;
@@ -62,14 +62,14 @@ CActorIcon::~CActorIcon() {
     Reset();
 }
 
-void CActorIcon::Setup(CActorDataManage *dataManager, CActor *owner, s32 offsetX, s32 offsetY, s32 offsetHeight) {
+void CActorIcon::Setup(CActorDataManage *actorDataManage, CActor *owner, s32 offsetX, s32 offsetY, s32 offsetHeight) {
     CActor *xActor;
     CActor *yActor;
     CActor *heightActor;
 
     Reset();
     mOwner = owner;
-    mDataManager = dataManager;
+    mActorDataManage = actorDataManage;
     mOffsetX = offsetX;
     mOffsetHeight = offsetHeight;
     mOffsetY = offsetY;
@@ -122,7 +122,7 @@ void CActorIcon::Reset() {
     mHeight = 0;
     mUnk_3d0 = 0;
     mShownFrames = 0;
-    mDataManager = NULL;
+    mActorDataManage = NULL;
 }
 
 void CActorIcon::Show(s32 kind) {
@@ -282,17 +282,17 @@ void CActorIcon::Draw() {
 }
 
 void CActorIcon::SetupKind0(s32 unused) {
-    class CActorDataManage *dataManager;
+    class CActorDataManage *actorDataManage;
     CActor *owner;
     CActor *animIcon;
     CActor *enabledIcon;
     CActor *disabledIcon;
 
-    dataManager = mDataManager;
-    if (dataManager == NULL || !((owner = mOwner))) {
+    actorDataManage = mActorDataManage;
+    if (actorDataManage == NULL || !((owner = mOwner))) {
         return;
     }
-    mIcons[0].SetData(dataManager->FindData(0x2340, -1, 5), NULL);
+    mIcons[0].SetData(actorDataManage->FindData(0x2340, -1, 5), NULL);
     animIcon = &mIcons[0];
     animIcon->func_v5(1, FALSE);
     enabledIcon = &mIcons[0];
@@ -321,17 +321,17 @@ void CActorIcon::UpdateKind0(s32 unused) {
 }
 
 void CActorIcon::SetupKind1(s32 unused) {
-    class CActorDataManage *dataManager;
+    class CActorDataManage *actorDataManage;
     CActor *owner;
     CActor *animIcon;
     CActor *enabledIcon;
     CActor *disabledIcon;
 
-    dataManager = mDataManager;
-    if (dataManager == NULL || !((owner = mOwner))) {
+    actorDataManage = mActorDataManage;
+    if (actorDataManage == NULL || !((owner = mOwner))) {
         return;
     }
-    mIcons[0].SetData(dataManager->FindData(0x2341, -1, 5), NULL);
+    mIcons[0].SetData(actorDataManage->FindData(0x2341, -1, 5), NULL);
     animIcon = &mIcons[0];
     animIcon->func_v5(1, FALSE);
     enabledIcon = &mIcons[0];
@@ -352,7 +352,7 @@ void CActorIcon::UpdateKind1(s32 unused) {
 }
 
 void CActorIcon::SetupKind2(s32 unused) {
-    class CActorDataManage *dataManager;
+    class CActorDataManage *actorDataManage;
     CActor *owner;
     ActorData *data;
     CActor *firstAnimIcon;
@@ -360,11 +360,11 @@ void CActorIcon::SetupKind2(s32 unused) {
     CActor *secondAnimIcon;
     CActor *secondIcon;
 
-    dataManager = mDataManager;
-    if (dataManager == NULL || !((owner = mOwner))) {
+    actorDataManage = mActorDataManage;
+    if (actorDataManage == NULL || !((owner = mOwner))) {
         return;
     }
-    data = dataManager->FindData(0x2342, -1, 5);
+    data = actorDataManage->FindData(0x2342, -1, 5);
     mIcons[0].SetData(data, NULL);
     firstAnimIcon = &mIcons[0];
     firstAnimIcon->func_v5(1, FALSE);
@@ -404,7 +404,7 @@ void CActorIcon::UpdateKind2(s32 unused) {
 }
 
 void CActorIcon::SetupKind3(s32 unused) {
-    class CActorDataManage *dataManager;
+    class CActorDataManage *actorDataManage;
     CActor *owner;
     ActorData *data;
     CActor *firstAnimIcon;
@@ -412,11 +412,11 @@ void CActorIcon::SetupKind3(s32 unused) {
     CActor *secondAnimIcon;
     CActor *secondIcon;
 
-    dataManager = mDataManager;
-    if (dataManager == NULL || !((owner = mOwner))) {
+    actorDataManage = mActorDataManage;
+    if (actorDataManage == NULL || !((owner = mOwner))) {
         return;
     }
-    data = dataManager->FindData(0x2343, -1, 5);
+    data = actorDataManage->FindData(0x2343, -1, 5);
     mIcons[0].SetData(data, NULL);
     firstAnimIcon = &mIcons[0];
     firstAnimIcon->func_v5(1, FALSE);
@@ -461,17 +461,17 @@ void CActorIcon::UpdateKind3(s32 unused) {
 }
 
 void CActorIcon::SetupKind4(s32 unused) {
-    class CActorDataManage *dataManager;
+    class CActorDataManage *actorDataManage;
     CActor *owner;
     CActor *animIcon;
     CActor *enabledIcon;
     CActor *disabledIcon;
 
-    dataManager = mDataManager;
-    if (dataManager == NULL || !((owner = mOwner))) {
+    actorDataManage = mActorDataManage;
+    if (actorDataManage == NULL || !((owner = mOwner))) {
         return;
     }
-    mIcons[0].SetData(dataManager->FindData(0x2344, -1, 5), NULL);
+    mIcons[0].SetData(actorDataManage->FindData(0x2344, -1, 5), NULL);
     animIcon = &mIcons[0];
     animIcon->func_v5(1, FALSE);
     enabledIcon = &mIcons[0];
@@ -503,17 +503,17 @@ void CActorIcon::UpdateKind4(s32 unused) {
 }
 
 void CActorIcon::SetupKind5(s32 unused) {
-    class CActorDataManage *dataManager;
+    class CActorDataManage *actorDataManage;
     CActor *owner;
     CActor *animIcon;
     CActor *enabledIcon;
     CActor *disabledIcon;
 
-    dataManager = mDataManager;
-    if (dataManager == NULL || !((owner = mOwner))) {
+    actorDataManage = mActorDataManage;
+    if (actorDataManage == NULL || !((owner = mOwner))) {
         return;
     }
-    mIcons[0].SetData(dataManager->FindData(0x2345, -1, 5), NULL);
+    mIcons[0].SetData(actorDataManage->FindData(0x2345, -1, 5), NULL);
     animIcon = &mIcons[0];
     animIcon->func_v5(1, FALSE);
     enabledIcon = &mIcons[0];
@@ -545,10 +545,10 @@ void CActorIcon::UpdateKind5(s32 unused) {
 }
 
 void CActorIcon::SetupKind6(s32 unused) {
-    if (mDataManager == NULL || mOwner == NULL) {
+    if (mActorDataManage == NULL || mOwner == NULL) {
         return;
     }
-    mIcons[0].SetData(mDataManager->FindData(0x1000170, -1, 5), NULL);
+    mIcons[0].SetData(mActorDataManage->FindData(0x1000170, -1, 5), NULL);
     mIcons[0].func_v5(1, FALSE);
     mIcons[0].Enable();
     mIcons[1].Disable();
@@ -564,10 +564,10 @@ void CActorIcon::UpdateKind6(s32 unused) {
 }
 
 void CActorIcon::SetupKind7(s32 unused) {
-    if (mDataManager == NULL || mOwner == NULL) {
+    if (mActorDataManage == NULL || mOwner == NULL) {
         return;
     }
-    mIcons[0].SetData(mDataManager->FindData(0x2347, -1, 5), NULL);
+    mIcons[0].SetData(mActorDataManage->FindData(0x2347, -1, 5), NULL);
     mIcons[0].func_v5(1, FALSE);
     mIcons[0].Enable();
     mIcons[1].Disable();
@@ -583,10 +583,10 @@ void CActorIcon::UpdateKind7(s32 unused) {
 }
 
 void CActorIcon::SetupKind8(s32 unused) {
-    if (mDataManager == NULL || mOwner == NULL) {
+    if (mActorDataManage == NULL || mOwner == NULL) {
         return;
     }
-    mIcons[0].SetData(mDataManager->FindData(0x2348, -1, 5), NULL);
+    mIcons[0].SetData(mActorDataManage->FindData(0x2348, -1, 5), NULL);
     mIcons[0].func_v5(1, FALSE);
     mIcons[0].Enable();
     mIcons[1].Disable();
@@ -607,10 +607,10 @@ void CActorIcon::SetupNumberKind100(s32 unused) {
     s32 ones;
     s32 tens;
 
-    if (mDataManager == NULL || mOwner == NULL) {
+    if (mActorDataManage == NULL || mOwner == NULL) {
         return;
     }
-    data = mDataManager->FindData(0x2349, -1, 5);
+    data = mActorDataManage->FindData(0x2349, -1, 5);
     number = mKind - 0x64;
     ones = number % 0xa;
     tens = number / 0xa;
@@ -666,10 +666,10 @@ void CActorIcon::SetupNumberKind200(s32 unused) {
     s32 ones;
     s32 tens;
 
-    if (mDataManager == NULL || mOwner == NULL) {
+    if (mActorDataManage == NULL || mOwner == NULL) {
         return;
     }
-    data = mDataManager->FindData(0x234a, -1, 5);
+    data = mActorDataManage->FindData(0x234a, -1, 5);
     number = mKind - 0xc8;
     ones = number % 0xa;
     tens = number / 0xa;
@@ -725,10 +725,10 @@ void CActorIcon::SetupNumberKind300(s32 unused) {
     s32 ones;
     s32 tens;
 
-    if (mDataManager == NULL || mOwner == NULL) {
+    if (mActorDataManage == NULL || mOwner == NULL) {
         return;
     }
-    data = mDataManager->FindData(0x234b, -1, 5);
+    data = mActorDataManage->FindData(0x234b, -1, 5);
     number = mKind - 0x12c;
     ones = number % 0xa;
     tens = number / 0xa;

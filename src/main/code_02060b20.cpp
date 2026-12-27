@@ -30,7 +30,7 @@
 #include "main/code_0203f3b8.h"
 #include "gx_inlines.h"
 
-static char sScoreFormat[] = "%03d";
+static char sNumberFormat[] = "%03d";
 
 s32 gSubMapMarkerPositions[124] = {
     0,    0,    0,    0,    0,    0,    0,    0,    0x56, 0xb3, 0x53, 0xae, 0x5a, 0xaf, 0x60, 0x9d, 0x57, 0x9d,
@@ -118,7 +118,7 @@ void PokemonDetail::PrintPokemonText() {
         number -= 0x12d;
         mMenuManager->PrintLabelText(1, 7, messages->GetMessage(0x10000e4, 7), 0xe, 0, 7, 0, 0);
     }
-    OS_SPrintf(numberText, sScoreFormat, number);
+    OS_SPrintf(numberText, sNumberFormat, number);
     mMenuManager->PrintLabelText(1, 7, numberText, 0x1b, 0, 7, 0, 0);
     if (mPokemonId >= 0x1f4) {
         mMenuManager->PrintLabelText(1, 0xa, messages->GetMessage(0x100003d, 0x1f1), 4, 1, 0xb, 0, 0);
