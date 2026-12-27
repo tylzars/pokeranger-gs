@@ -159,7 +159,7 @@ void Unkov003_020ecb40::func_ov003_020ecd08() {
     struct Unk020031ac sp8;
     struct Unk020031ac sp0;
 
-    v1 = ((Unk0200b91c *) &data_020aa7d4);
+    v1 = data_020aa7d4;
     v2 = mUnk_294;
     sp10.mUnk_00 = mUnk_290;
     sp10.mUnk_04 = v2;

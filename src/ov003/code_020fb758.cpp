@@ -223,7 +223,7 @@ s32 CCaptureAddBrowserState::func_v2() {
 
 void CCaptureAddBrowserState::func_v3() {
     struct Unkov003_020fb6d0Z sp0;
-    struct Unk020aa7d4 *pD = (Unk020aa7d4 *) &data_020aa7d4;
+    struct Unk0200b91c *pD = data_020aa7d4;
 
     if (mUnk_04 < 3) {
         return;
@@ -233,7 +233,7 @@ void CCaptureAddBrowserState::func_v3() {
     }
     sp0.mUnk_00 = 0x78000;
     sp0.mUnk_04 = 0x10000;
-    mUnk_94.func_0200b95c(GetObjCharVramMode(), (Unk0200b91c *) pD, &sp0);
+    mUnk_94.func_0200b95c(GetObjCharVramMode(), pD, &sp0);
 }
 
 CCaptureAddBrowserState::~CCaptureAddBrowserState() {}

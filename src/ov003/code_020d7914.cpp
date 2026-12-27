@@ -330,20 +330,16 @@ void CCaptureUpperResultScreen::func_ov003_020d8360() {
     mUnk_08.func_02016750(0, 7, data_020aa770.func_0200918c(0x10000e9, 0x20), 2, 1, 3, 0, 0);
 }
 
-struct Unkov003_020d8404X {
-    /* 00 */ s32 mUnk_00[4];
-};
-
 #pragma opt_strength_reduction off
 
 void CCaptureUpperResultScreen::func_ov003_020d8404() {
     mUnk_08.func_02016fb8(1, 0x11, 0);
     s32 v1;
     s32 v4;
-    Unkov003_020d8404X *v2;
+    Unkov003_0211aef0 *v2;
     s32 v3;
     v1 = 0;
-    v2 = ((Unkov003_020d8404X *) &data_ov003_0211aef0);
+    v2 = data_ov003_0211aef0;
     v3 = v1;
     for (; v1 < 8; v1++) {
         for (v4 = 0; v4 < 4; v4++) {
@@ -436,12 +432,9 @@ void CCaptureUpperResultScreen::func_ov003_020d8778() {
     }
 }
 
-struct T0211aef0 {
-    s32 m[4];
-};
 void CCaptureUpperResultScreen::func_ov003_020d87a0(s32 a1) {
     struct Unkov003_020d892cB *e = &mUnk_23ca[a1];
-    s32 *ids = ((T0211aef0 *) &data_ov003_0211aef0)[a1].m;
+    s32 *ids = data_ov003_0211aef0[a1].mUnk_00;
     switch (e->mUnk_00) {
         case 0:
             if (e->mUnk_02-- != 0) {

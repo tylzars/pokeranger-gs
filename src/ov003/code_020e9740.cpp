@@ -84,7 +84,7 @@ static inline s32 func_ov003_020e9924_inline2() {
 }
 
 void Unkov003_020e92ac::func_ov003_020e9924() {
-    Unk0200b91c *ga7d4 = ((Unk0200b91c *) &data_020aa7d4);
+    Unk0200b91c *ga7d4 = data_020aa7d4;
     s32 v2 __attribute__((aligned(4)));
     struct Unkov003_020e97c8 *v3;
     CActorManage *v1;
