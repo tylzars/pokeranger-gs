@@ -292,7 +292,7 @@ void CDictionaryScene::func_ov009_020d0c64() {
     struct Unk020031ac *p;
 
     for (;;) {
-        p = (Unk020031ac *) mUnk_20.func_02017ca0();
+        p = mUnk_20.func_02017ca0();
         if (!p) {
             return;
         }

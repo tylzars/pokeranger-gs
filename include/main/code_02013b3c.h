@@ -442,7 +442,7 @@ public:
     void func_020179ac(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     s32 func_02017c84();
     void func_02017c94();
-    void *func_02017ca0();
+    struct Unk020031ac *func_02017ca0();
     void func_02017f7c(s32 a1);
     void func_02017fe0();
     void func_0201803c();

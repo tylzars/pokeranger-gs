@@ -386,7 +386,7 @@ void CQuestScene::func_ov015_020d1144() {
     s32 v2;
 
     while (TRUE) {
-        v1 = (struct Unk020031ac *) mUnk_18.func_02017ca0();
+        v1 = mUnk_18.func_02017ca0();
         if (v1) {
             func_ov015_020d102c(v1->mUnk_00, v1->mUnk_04);
             v1->mUnk_00 = -1;

@@ -161,7 +161,7 @@ void CMultiPlayQuestSelectScene::func_v24() {
         func_v33();
         mUnk_23cc = 0;
     }
-    while ((p = (struct Unk020031ac *) mUnk_10.func_02017ca0()) != 0) {
+    while ((p = mUnk_10.func_02017ca0()) != 0) {
         func_v32(p->mUnk_00, p->mUnk_04);
         p->mUnk_00 = -1;
         p->mUnk_04 = -1;

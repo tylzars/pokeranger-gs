@@ -641,7 +641,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d5658() {
     if (mUnk_10.func_02017c84() == 0) {
         return;
     }
-    v1 = (struct Unk020031ac *) mUnk_10.func_02017ca0();
+    v1 = mUnk_10.func_02017ca0();
     if (v1 == 0) {
         return;
     }
@@ -649,7 +649,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d5658() {
         func_ov026_020d56ac(v1->mUnk_00, v1->mUnk_04);
         v1->mUnk_00 = -1;
         v1->mUnk_04 = -1;
-        v1 = (struct Unk020031ac *) mUnk_10.func_02017ca0();
+        v1 = mUnk_10.func_02017ca0();
     } while (v1 != 0);
 }
 

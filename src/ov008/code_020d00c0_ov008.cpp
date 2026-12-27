@@ -826,7 +826,7 @@ void CBrowserScene::func_ov008_020d286c() {
 
     v1 = a0 + 0x2c;
     while (TRUE) {
-        v2 = (struct Unk020031ac *) ((UnkStruct_02016094 *) (a0 + 0x2c))->func_02017ca0();
+        v2 = ((UnkStruct_02016094 *) (a0 + 0x2c))->func_02017ca0();
         if (!v2) {
             break;
         }

@@ -412,7 +412,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3334() {
             mUnk_23d0[mUnk_23cc] = 0;
         }
     }
-    v1 = (struct Unk020031ac *) mUnk_10.func_02017ca0();
+    v1 = mUnk_10.func_02017ca0();
     if (!v1) {
         return;
     }
@@ -420,7 +420,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3334() {
         func_ov026_020d2c14(v1->mUnk_00, v1->mUnk_04);
         v1->mUnk_00 = -1;
         v1->mUnk_04 = -1;
-        v1 = (struct Unk020031ac *) mUnk_10.func_02017ca0();
+        v1 = mUnk_10.func_02017ca0();
     } while (v1);
 }
 

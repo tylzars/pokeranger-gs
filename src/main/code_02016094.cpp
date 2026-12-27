@@ -1109,7 +1109,7 @@ void UnkStruct_02016094::func_02017c94() {
     mUnk_00 = -1;
 }
 
-void *UnkStruct_02016094::func_02017ca0() {
+Unk020031ac *UnkStruct_02016094::func_02017ca0() {
     struct Unk0201b7f8Y *v1;
 
     v1 = mUnk_2364;
