@@ -665,7 +665,7 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
         gSaveData.GetSaveValue_inline()->mUnk_1df4 += a;
         g->AdvanceScriptTimer(a);
     }
-    CActorManage *v3 = &data_020c15a8;
+    CActorManage *v3 = &gTutorialManage;
     v3->func_v6(a);
     func_ov002_020d94d0();
 }
@@ -1906,8 +1906,8 @@ void CFieldContext::func_ov002_020d8698(s32 a1) {
 
     mUnk_22b0 = a1;
     v1 = data_020bd3f4.func_0205f364(a1);
-    v2 = gSaveData.func_0205e9f4()->mUnk_00 >> 8;
-    func_02079fa8(gSaveData.func_0205e9f4(), mUnk_2370);
+    v2 = gSaveData.GetBackupSlotBuffer()->mBodySize >> 8;
+    func_02079fa8(gSaveData.GetBackupSlotBuffer(), mUnk_2370);
     mUnk_1fd0.SetData(mUnk_2370, v2, 1);
     mUnk_2378->Load(v1->mUnk_03 + 0x1000003, mUnk_2374);
     gMessageFiles.Add(mUnk_2378);

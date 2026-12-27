@@ -3,7 +3,7 @@ OS_DisableProtectionUnit
 SoftFloatNan
 data_020a9b20
 # Objects no code refers to, between the ranges of two files: here until a file holds them.
-data_020c1534
+gChapterArchive
 data_ov003_0211e04c
 data_ov003_02122484
 data_ov003_02122bf0

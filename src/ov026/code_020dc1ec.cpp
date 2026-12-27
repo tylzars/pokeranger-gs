@@ -110,8 +110,8 @@ void CMultiPlayQuestSelectMemberScene::func_v22() {
 void CMultiPlayQuestSelectMemberScene::func_v24() {
     s32 v1;
 
-    if (func_020624bc(0x32) == 0) {
-        func_02062474(0x33, 0x32);
+    if (IsSeqPlaying(0x32) == 0) {
+        StartSeqIfStopped(0x33, 0x32);
     }
     if (mUnk_2414 != 0) {
         v1 = mUnk_2418;
@@ -140,7 +140,7 @@ void func_ov026_020dc368(Unkov026_020d20e0Z *a0, CMultiPlayQuestSelectMemberScen
 }
 
 void CMultiPlayQuestSelectMemberScene::func_ov026_020dc3b0(struct Unkov026_020d20e0Z *a1) {
-    if (func_02062524() != 0) {
+    if (IsSceneChangeRequested() != 0) {
         return;
     }
     if (func_ov026_020d023c(this) != 0) {
@@ -169,7 +169,7 @@ void CMultiPlayQuestSelectMemberScene::func_v29() {
 void CMultiPlayQuestSelectMemberScene::func_v30() {
     mUnk_10.SetButtonVisible(0, 2, 0);
     mUnk_10.SetButtonVisible(1, 0x16, 1);
-    func_02062400(1, 0x16, 0);
+    SetLinkLevelButton(1, 0x16, 0);
 }
 
 void CMultiPlayQuestSelectMemberScene::func_v31() {}
@@ -181,7 +181,7 @@ void CMultiPlayQuestSelectMemberScene::func_v32(s32 a1, s32 a2) {
     mUnk_10.ClearLabelArea(0, 0xa, 0, 0, a1 << 4, 0xb0, 0x10);
     if (a2 < func_ov026_020d22b8(mUnk_2420)) {
         v1 = func_ov026_020d22f0(mUnk_2420, a2);
-        func_ov026_020dbc54(func_02062760(v1->mUnk_01), a1);
+        func_ov026_020dbc54(GetMultiQuestKind(v1->mUnk_01), a1);
         OS_SPrintf(sp14, "%s", v1->mUnk_02);
         mUnk_10.PrintLabelText(0, 0xa, sp14, 3, (a1 << 4) + 1, 1, 0, 0);
         return;

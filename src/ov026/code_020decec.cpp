@@ -159,7 +159,7 @@ s32 CMultiPlayQuestExperience::func_ov026_020df074() {
     s32 v6;
 
     v1 = 0;
-    if (mUnk_04->func_020624bc(0x58) != 0) {
+    if (mUnk_04->IsSeqPlaying(0x58) != 0) {
         return v1;
     }
     v2 = mUnk_7c;
@@ -169,7 +169,7 @@ s32 CMultiPlayQuestExperience::func_ov026_020df074() {
             v1 = 1;
         } else {
             if (mUnk_80 != 0) {
-                mUnk_04->func_020624f8(0x156);
+                mUnk_04->StartSeqArc(0x156);
                 mUnk_80 = 0;
             }
             v3 = &data_020bd4e8;
@@ -209,7 +209,7 @@ s32 CMultiPlayQuestExperience::func_ov026_020df074() {
 void CMultiPlayQuestExperience::func_ov026_020df208() {
     s32 v1;
 
-    mUnk_04->func_0206250c(0x156);
+    mUnk_04->StopSeqArc(0x156);
     v1 = mUnk_58;
     if (v1 > 0) {
         func_ov026_020dfa80(v1);
@@ -370,7 +370,7 @@ s32 CMultiPlayQuestExperience::func_ov026_020df6a0() {
 }
 
 void CMultiPlayQuestExperience::func_ov026_020df740() {
-    mUnk_04->func_020624f8(0x16f);
+    mUnk_04->StartSeqArc(0x16f);
     mUnk_08->SetButtonAnimation(mUnk_10, 0x28, 1);
     mUnk_08->SetComponentPosition(mUnk_10, 0x29, 0x48, 0xa5);
 }
@@ -453,8 +453,8 @@ void CMultiPlayQuestExperience::func_ov026_020dfa80(s32 a1) {
     mUnk_74 = v1 - data_020bd4e8.func_0205f640(mUnk_3c);
     v2 = data_020bd4e8.func_0205f660(mUnk_60);
     mUnk_78 = v2 - data_020bd4e8.func_0205f660(mUnk_3c);
-    mUnk_04->func_0206250c(0x156);
-    mUnk_04->func_02062474(0x59, 0x58);
+    mUnk_04->StopSeqArc(0x156);
+    mUnk_04->StartSeqIfStopped(0x59, 0x58);
     mUnk_80 = 1;
 }
 

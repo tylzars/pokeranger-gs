@@ -70,7 +70,7 @@ s32 func_ov023_020d13e8(s32 *a0) {
 }
 
 s32 func_ov023_020d1404(s32 *a0) {
-    data_020bd518 = *a0;
+    gSkyToFieldIndex = *a0;
     return 0;
 }
 

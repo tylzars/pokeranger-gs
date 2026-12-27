@@ -30,7 +30,7 @@ public:
     virtual void func_v9();
     virtual void func_v10();
 
-    /* 08 */ UnkStruct_020601cc mUnk_08;
+    /* 08 */ PokemonDetail mUnk_08;
     /* 40 */ MenuManager mUnk_40;
 };
 

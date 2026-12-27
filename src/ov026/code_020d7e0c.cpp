@@ -95,10 +95,10 @@ void CMultiPlayLevelUpScene::func_v14(s32 a1) {
     CMultiPlayLevelUpScene *a0 = this;
     switch (a1) {
         case 0:
-            a0->func_020624f8(0xef);
+            a0->StartSeqArc(0xef);
             break;
         case 1:
-            a0->func_020624f8(6);
+            a0->StartSeqArc(6);
             break;
         case 2:
             if (a0->mUnk_24a0 == 0) {
@@ -150,14 +150,14 @@ void CMultiPlayLevelUpScene::func_v22() {
 
     data_ov026_020e6d70.func_ov026_020da410();
     data_ov026_020e6d70.func_ov026_020da420(0x100011a);
-    a0->func_020624e4(0xe5);
-    a0->func_020624e4(0x1fb);
-    a0->func_02062474(0x31, 0x30);
+    a0->LoadSoundGroup(0xe5);
+    a0->LoadSoundGroup(0x1fb);
+    a0->StartSeqIfStopped(0x31, 0x30);
     a0->mUnk_2398->FindOrLoad(0x10000fe);
     a0->mUnk_10.StartLoadMenu(0, 0x13b0, 0x3350, 0x1000, 0, 1, 0);
     v1 = gSaveData.GetSceneArg(0);
     a0->mUnk_23c4 = v1;
-    a0->mUnk_23c8 = func_02062858(v1);
+    a0->mUnk_23c8 = FindMultiPartnerIndex(v1);
     a0->func_ov026_020d8524();
     (a0)->func_ov026_020d9424();
     a0->func_ov026_020d9ce0();
@@ -384,7 +384,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d8c58(s32 a1) {
     switch (a1) {
         case 6:
             if (func_ov026_020d9dc4() == 0) {
-                func_020624f8(6);
+                StartSeqArc(6);
                 mUnk_10.SetButtonAnimation(0, 6, 1);
                 s32 v2 = mUnk_23c8 == gSaveData.GetMultiPartnerIndex();
                 if (v2 != 0) {
@@ -397,84 +397,84 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d8c58(s32 a1) {
             break;
         case 0:
             if (func_ov026_020d98fc(0)) {
-                func_020624f8(0xe6);
+                StartSeqArc(0xe6);
                 mUnk_248c -= func_ov026_020d9c14(mUnk_2490);
                 mUnk_2490++;
                 func_ov026_020d915c();
                 mUnk_10.SetButtonAnimation(0, 0, 1);
                 mUnk_24a4[0] = 5;
             } else {
-                func_020624f8(0xe1);
+                StartSeqArc(0xe1);
             }
             func_ov026_020da188(0, 0);
             func_ov026_020d9500(0, 0, 0);
             break;
         case 1:
             if (func_ov026_020d99a0(0)) {
-                func_020624f8(0xe7);
+                StartSeqArc(0xe7);
                 mUnk_2490--;
                 mUnk_248c += func_ov026_020d9c14(mUnk_2490);
                 func_ov026_020d915c();
                 mUnk_10.SetButtonAnimation(0, 1, 3);
                 mUnk_24a4[1] = 5;
             } else {
-                func_020624f8(0xe1);
+                StartSeqArc(0xe1);
             }
             func_ov026_020da188(1, 0);
             func_ov026_020d9500(0, 0, 0);
             break;
         case 2:
             if (func_ov026_020d98fc(1)) {
-                func_020624f8(0xe6);
+                StartSeqArc(0xe6);
                 mUnk_248c -= func_ov026_020d9c58(mUnk_2494);
                 mUnk_2494++;
                 func_ov026_020d915c();
                 mUnk_10.SetButtonAnimation(0, 2, 1);
                 mUnk_24a4[2] = 5;
             } else {
-                func_020624f8(0xe1);
+                StartSeqArc(0xe1);
             }
             func_ov026_020da188(2, 0);
             func_ov026_020d9500(1, 0, 0);
             break;
         case 3:
             if (func_ov026_020d99a0(1)) {
-                func_020624f8(0xe7);
+                StartSeqArc(0xe7);
                 mUnk_2494--;
                 mUnk_248c += func_ov026_020d9c58(mUnk_2494);
                 func_ov026_020d915c();
                 mUnk_10.SetButtonAnimation(0, 3, 3);
                 mUnk_24a4[3] = 5;
             } else {
-                func_020624f8(0xe1);
+                StartSeqArc(0xe1);
             }
             func_ov026_020da188(3, 0);
             func_ov026_020d9500(1, 0, 0);
             break;
         case 4:
             if (func_ov026_020d98fc(2)) {
-                func_020624f8(0xe6);
+                StartSeqArc(0xe6);
                 mUnk_248c -= func_ov026_020d9c9c(mUnk_2498);
                 mUnk_2498++;
                 func_ov026_020d915c();
                 mUnk_10.SetButtonAnimation(0, 4, 1);
                 mUnk_24a4[4] = 5;
             } else {
-                func_020624f8(0xe1);
+                StartSeqArc(0xe1);
             }
             func_ov026_020da188(4, 0);
             func_ov026_020d9500(2, 0, 0);
             break;
         case 5:
             if (func_ov026_020d99a0(2)) {
-                func_020624f8(0xe7);
+                StartSeqArc(0xe7);
                 mUnk_2498--;
                 mUnk_248c += func_ov026_020d9c9c(mUnk_2498);
                 func_ov026_020d915c();
                 mUnk_10.SetButtonAnimation(0, 5, 3);
                 mUnk_24a4[5] = 5;
             } else {
-                func_020624f8(0xe1);
+                StartSeqArc(0xe1);
             }
             func_ov026_020da188(5, 0);
             func_ov026_020d9500(2, 0, 0);
@@ -618,7 +618,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d9500(s32 a1, s32 a2, s32 a3) {
     if (a1 != mUnk_2434) {
         mUnk_2434 = a1;
         if (a2 != 0) {
-            func_020624f8(0xf2);
+            StartSeqArc(0xf2);
         }
         if (a3 != 0) {
             func_ov026_020da188(mUnk_2434 << 1, 0);
@@ -811,7 +811,7 @@ s32 func_ov026_020d9bbc(CMultiPlayLevelUpScene *a0) {
     if (v1 == 7) {
         return 0;
     }
-    a0->func_020624f8(0xe1);
+    a0->StartSeqArc(0xe1);
     a0->func_ov026_020da188(v1, 0);
     a0->func_ov026_020d9500(v1 / 2, 0, 0);
     return 1;
@@ -981,7 +981,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020da038(s32 a1) {
 }
 
 void CMultiPlayLevelUpScene::func_ov026_020da0ac() {
-    func_020624f8(0xe2);
+    StartSeqArc(0xe2);
     mUnk_2458 = 1;
     mUnk_2468 = 1;
     func_ov026_020d9e00();
@@ -989,7 +989,7 @@ void CMultiPlayLevelUpScene::func_ov026_020da0ac() {
 }
 
 void CMultiPlayLevelUpScene::func_ov026_020da0e4() {
-    func_020624f8(4);
+    StartSeqArc(4);
     mUnk_245c = 1;
     mUnk_2468 = 1;
     func_ov026_020d9e00();
@@ -1007,7 +1007,7 @@ void CMultiPlayLevelUpScene::func_ov026_020da128() {
 
 void CMultiPlayLevelUpScene::func_ov026_020da188(s32 a1, s32 a2) {
     if (a2 != 0) {
-        func_020624f8(0xf2);
+        StartSeqArc(0xf2);
     }
     mUnk_251c = a1;
     switch (a1) {

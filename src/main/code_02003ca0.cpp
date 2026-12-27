@@ -225,7 +225,7 @@ void *func_020042e8(void) {
 }
 
 void *func_020042f8(void) {
-    return &data_020bd52c;
+    return &gBackupSlotBuffer;
 }
 
 BackupManager::BackupManager(s32 useAsync) {

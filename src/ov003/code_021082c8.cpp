@@ -282,7 +282,7 @@ void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
             if (a->IsMessageActive() == 0 && a->UpdateChoice() == 0) {
                 a->CloseMessageWindow();
                 if (a->GetChoice() == MESSAGE_CHOICE_LEFT) {
-                    data_020bd518 = mUnk_10[mUnk_fc].mUnk_08;
+                    gSkyToFieldIndex = mUnk_10[mUnk_fc].mUnk_08;
                     gSoundManager.StartSeqArc(0x1c8);
                     p1->mUnk_e50 = SCENE_ID_SKY_TO_FIELD;
                     p1->mUnk_1fd0.func_ov003_0210576c("descent");

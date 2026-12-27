@@ -95,7 +95,7 @@ void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
     if ((a1->mUnk_e48 & 0x800) != 0) {
         *(u32 *) &a1->mUnk_e48 &= ~0x400;
         a1->mUnk_e48 &= ~0x800;
-        data_020c15a8.func_02063894("main");
+        gTutorialManage.StartScriptFunction("main");
     }
     func_ov003_020d0b9c();
     a0->mUnk_0c = 1;

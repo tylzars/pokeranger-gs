@@ -177,7 +177,7 @@ s32 func_ov028_020d3354(s32 *a0) {
 
     v1 = *a0;
     data_ov028_020dd700->mUnk_1d4 = SCENE_ID_SKY_TO_FIELD;
-    *&data_020bd518 = v1;
+    *&gSkyToFieldIndex = v1;
     return 0;
 }
 

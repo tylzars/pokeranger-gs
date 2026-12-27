@@ -27,7 +27,7 @@ public:
     /* 0010 */ struct LoadedMessageFile *mUnk_10;
     /* 0014 */ struct LoadedMessageFile *mUnk_14;
     /* 0018 */ struct LoadedMessageFile *mUnk_18;
-    /* 001c */ UnkStruct_020601cc mUnk_1c;
+    /* 001c */ PokemonDetail mUnk_1c;
     /* 0054 */ MenuManager mUnk_54;
     /* 23dc */ u8 pad_23dc[0x4];
     /* 23e0 */ s32 mUnk_23e0;

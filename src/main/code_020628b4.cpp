@@ -62,103 +62,103 @@
 #include "code_02085380.h"
 #include "gx_inlines.h"
 
-Unk020628b4::Unk020628b4() {
-    mUnk_4004 = 0;
+BackupSlotBuffer::BackupSlotBuffer() {
+    mBackupManager = NULL;
 }
 
-Unk020628b4::~Unk020628b4() {
+BackupSlotBuffer::~BackupSlotBuffer() {
     struct BackupManager *v1;
 
-    v1 = mUnk_4004;
-    if (v1 != 0) {
+    v1 = mBackupManager;
+    if (v1 != NULL) {
         delete v1;
-        mUnk_4004 = 0;
+        mBackupManager = NULL;
     }
 }
 
-void Unk020628b4::func_02062904() {
-    struct BackupManager *v1;
-    struct BackupManager *v2;
+void BackupSlotBuffer::Init() {
+    struct BackupManager *oldManager;
+    struct BackupManager *newManager;
 
-    MI_CpuFill8(&data_020bd52c, 0, 0x4000);
-    v1 = mUnk_4004;
-    if (v1) {
-        delete v1;
-        mUnk_4004 = 0;
+    MI_CpuFill8(&gBackupSlotBuffer, 0, 0x4000);
+    oldManager = mBackupManager;
+    if (oldManager) {
+        delete oldManager;
+        mBackupManager = NULL;
     }
-    v2 = new BackupManager(1);
-    mUnk_4004 = v2;
-    func_020629b8();
+    newManager = new BackupManager(1);
+    mBackupManager = newManager;
+    ResetState();
 }
 
-void Unk020628b4::func_0206297c() {
-    struct BackupManager *v1;
+void BackupSlotBuffer::Release() {
+    struct BackupManager *manager;
 
-    v1 = mUnk_4004;
-    if (v1 == 0) {
+    manager = mBackupManager;
+    if (manager == NULL) {
         return;
     }
-    delete v1;
-    mUnk_4004 = 0;
+    delete manager;
+    mBackupManager = NULL;
 }
 
-void Unk020628b4::func_020629b8() {
-    mUnk_4000 = 0;
+void BackupSlotBuffer::ResetState() {
+    mState = 0;
 }
 
-s32 Unk020628b4::func_020629c8(s32 a1) {
-    s32 v1;
-    s32 v2;
+s32 BackupSlotBuffer::UpdateSave(s32 slot) {
+    s32 state;
+    s32 result;
 
-    v1 = mUnk_4000;
-    switch (v1) {
+    state = mState;
+    switch (state) {
         case 0:
-            mUnk_4004->StartSave((a1 + 2));
-            mUnk_4000 = 1;
+            mBackupManager->StartSave((slot + 2));
+            mState = BACKUP_SLOT_STATE_BUSY;
             break;
-        case 1:
-            v2 = mUnk_4004->Update();
-            if (v2 != 0) {
-                if ((v2 & BACKUP_RESULT_ERROR) == 0) {
-                    mUnk_4000 = 2;
-                    return 1;
+        case BACKUP_SLOT_STATE_BUSY:
+            result = mBackupManager->Update();
+            if (result != 0) {
+                if ((result & BACKUP_RESULT_ERROR) == 0) {
+                    mState = BACKUP_SLOT_STATE_SAVED;
+                    return BACKUP_SLOT_RESULT_DONE;
                 }
-                mUnk_4000 = 3;
-                return -1;
+                mState = BACKUP_SLOT_STATE_FAILED;
+                return BACKUP_SLOT_RESULT_ERROR;
             }
             break;
     }
     return 0;
 }
 
-s32 Unk020628b4::func_02062a58(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 BackupSlotBuffer::UpdateLoad(s32 slot) {
+    s32 state;
+    s32 result;
+    s32 error;
 
-    v1 = mUnk_4000;
-    switch (v1) {
+    state = mState;
+    switch (state) {
         case 0:
-            mUnk_4004->StartFullLoad((a1 + 2));
-            mUnk_4000 = 1;
+            mBackupManager->StartFullLoad((slot + 2));
+            mState = BACKUP_SLOT_STATE_BUSY;
             break;
-        case 1:
-            v2 = mUnk_4004->Update();
-            if (v2 != 0) {
-                if ((v2 & BACKUP_RESULT_ERROR) == 0) {
-                    func_020629b8();
-                    return 1;
+        case BACKUP_SLOT_STATE_BUSY:
+            result = mBackupManager->Update();
+            if (result != 0) {
+                if ((result & BACKUP_RESULT_ERROR) == 0) {
+                    ResetState();
+                    return BACKUP_SLOT_RESULT_DONE;
                 }
-                func_020629b8();
-                v3 = v2 & ~BACKUP_RESULT_ERROR;
-                switch (v3) {
+                ResetState();
+                error = result & ~BACKUP_RESULT_ERROR;
+                switch (error) {
                     case 0:
                     case BACKUP_ERROR_OPEN:
                     case BACKUP_ERROR_HEADER_READ_START:
                     case BACKUP_ERROR_HEADER_READ:
-                        return -2;
+                        return BACKUP_SLOT_RESULT_NO_DATA;
                     default:
-                        return -1;
+                        return BACKUP_SLOT_RESULT_ERROR;
                 }
             }
             break;
@@ -166,140 +166,140 @@ s32 Unk020628b4::func_02062a58(s32 a1) {
     return 0;
 }
 
-s32 Unk020628b4::func_02062b04(s32 a1) {
-    s32 v1;
-    s32 v2;
+s32 BackupSlotBuffer::UpdateErase(s32 slot) {
+    s32 state;
+    s32 result;
 
-    v1 = mUnk_4000;
-    switch (v1) {
+    state = mState;
+    switch (state) {
         case 0:
-            mUnk_4004->StartErase((a1 + 2));
-            mUnk_4000 = 1;
+            mBackupManager->StartErase((slot + 2));
+            mState = BACKUP_SLOT_STATE_BUSY;
             break;
-        case 1:
-            v2 = mUnk_4004->Update();
-            if (v2 != 0) {
-                if ((v2 & BACKUP_RESULT_ERROR) == 0) {
-                    func_020629b8();
-                    return 1;
+        case BACKUP_SLOT_STATE_BUSY:
+            result = mBackupManager->Update();
+            if (result != 0) {
+                if ((result & BACKUP_RESULT_ERROR) == 0) {
+                    ResetState();
+                    return BACKUP_SLOT_RESULT_DONE;
                 }
-                func_020629b8();
-                return -1;
+                ResetState();
+                return BACKUP_SLOT_RESULT_ERROR;
             }
             break;
     }
     return 0;
 }
 
-s32 Unk020628b4::func_02062b88(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 BackupSlotBuffer::UpdateHeaderCheck(s32 slot) {
+    s32 state;
+    s32 result;
+    s32 error;
 
-    v1 = mUnk_4000;
-    switch (v1) {
+    state = mState;
+    switch (state) {
         case 0:
-            mUnk_4004->StartHeaderCheck((a1 + 2));
-            mUnk_4000 = 1;
+            mBackupManager->StartHeaderCheck((slot + 2));
+            mState = BACKUP_SLOT_STATE_BUSY;
             break;
-        case 1:
-            v2 = mUnk_4004->Update();
-            if (v2 != 0) {
-                if ((v2 & BACKUP_RESULT_ERROR) == 0) {
-                    func_020629b8();
-                    return 1;
+        case BACKUP_SLOT_STATE_BUSY:
+            result = mBackupManager->Update();
+            if (result != 0) {
+                if ((result & BACKUP_RESULT_ERROR) == 0) {
+                    ResetState();
+                    return BACKUP_SLOT_RESULT_DONE;
                 }
-                func_020629b8();
-                v3 = v2 & ~BACKUP_RESULT_ERROR;
-                switch (v3) {
+                ResetState();
+                error = result & ~BACKUP_RESULT_ERROR;
+                switch (error) {
                     case 0:
                     case BACKUP_ERROR_OPEN:
                     case BACKUP_ERROR_HEADER_READ_START:
                     case BACKUP_ERROR_HEADER_READ:
-                        return -2;
+                        return BACKUP_SLOT_RESULT_NO_DATA;
                     case BACKUP_ERROR_DATA_CHECKSUM:
-                        return -3;
+                        return BACKUP_SLOT_RESULT_BAD_CHECKSUM;
                 }
-                return -1;
+                return BACKUP_SLOT_RESULT_ERROR;
             }
             break;
     }
     return 0;
 }
 
-s32 func_02062c5c(s32 a0, s32 a1, void *a2) {
-    s32 v1;
-    char b172[100];
-    char b72[100];
-    FSFile b0;
+BOOL ReadChapterExFile(s32 buffer, s32 fileIndex, void *archiveData) {
+    s32 readSize;
+    char fileName[100];
+    char filePath[100];
+    FSFile file;
 
-    if (!ArchiveLoadFromMemory((NNSFndArchive *) (a0 + 0x4008), "PRS", a2)) {
-        return 0;
+    if (!ArchiveLoadFromMemory((NNSFndArchive *) (buffer + 0x4008), "PRS", archiveData)) {
+        return FALSE;
     }
-    OS_SPrintf(b172, (char *) "chapterex05%d.fsz", a1 + 1);
-    OS_SPrintf(b72, (char *) "PRS:%s", b172);
-    FS_InitFile(&b0);
-    if (FS_OpenFile(&b0, b72) == 0) {
-        ArchiveUnload((FSArchive *) (a0 + 0x4008));
-        return 0;
+    OS_SPrintf(fileName, (char *) "chapterex05%d.fsz", fileIndex + 1);
+    OS_SPrintf(filePath, (char *) "PRS:%s", fileName);
+    FS_InitFile(&file);
+    if (FS_OpenFile(&file, filePath) == 0) {
+        ArchiveUnload((FSArchive *) (buffer + 0x4008));
+        return FALSE;
     }
-    v1 = FS_ReadFile(&b0, (void *) a0, b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04);
-    ArchiveUnload((FSArchive *) (a0 + 0x4008));
-    return v1 >= 0;
+    readSize = FS_ReadFile(&file, (void *) buffer, file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04);
+    ArchiveUnload((FSArchive *) (buffer + 0x4008));
+    return readSize >= 0;
 }
 
-Unk020628b4 data_020bd52c;
+BackupSlotBuffer gBackupSlotBuffer;
 
-// nothing reads these two
+// Nothing reads the 4; the array holds the PRS archive, reached past the end of the slot buffer
 extern const s32 data_0209c8ec;
 const s32 data_0209c8ec = 4;
-u8 data_020c1534[0x68];
+u8 gChapterArchive[0x68];
 
-struct Unk0209c8f0 {
-    u8 mUnk_00[0x10];
+struct Rc4Key {
+    u8 mBytes[0x10];
 };
 
-s32 Unk020628b4::func_02062d28(void **a1) {
-    if (a1) {
-        *a1 = 0;
+s32 BackupSlotBuffer::LoadEncrypted(void **data) {
+    if (data) {
+        *data = NULL;
     }
-    MI_CpuFill8((&data_020bd52c), 0, 0x4000);
-    func_020629b8();
-    s32 v1;
+    MI_CpuFill8((&gBackupSlotBuffer), 0, 0x4000);
+    ResetState();
+    s32 result;
     do {
-        v1 = func_02062a58(6);
-        if (v1 == -2) {
+        result = UpdateLoad(6);
+        if (result == BACKUP_SLOT_RESULT_NO_DATA) {
             return 1;
         }
-        if (v1 == -1) {
+        if (result == BACKUP_SLOT_RESULT_ERROR) {
             return 2;
         }
-    } while (v1 != 1);
-    struct Unk0209c8f0 key = {0xa0, 0x24, 0x13, 0x96, 0xb1, 0xc9, 0x56, 0x74,
-                              0xa2, 0x9b, 0x6d, 0x3f, 0x43, 0x87, 0x54, 0x20};
-    u8 work[1032];
-    ((Rc4State *) work)->Init((const u8 *) &key, 0x10);
-    ((Rc4State *) work)->Crypt((u8 *) this, 0x4000, (u8 *) this);
-    s32 len = mUnk_00;
-    if (len <= 0 || (u32) len >= 0x3ffc || len % 4 != 0) {
+    } while (result != BACKUP_SLOT_RESULT_DONE);
+    struct Rc4Key key = {0xa0, 0x24, 0x13, 0x96, 0xb1, 0xc9, 0x56, 0x74,
+                         0xa2, 0x9b, 0x6d, 0x3f, 0x43, 0x87, 0x54, 0x20};
+    u8 cipherState[1032];
+    ((Rc4State *) cipherState)->Init((const u8 *) &key, 0x10);
+    ((Rc4State *) cipherState)->Crypt((u8 *) this, 0x4000, (u8 *) this);
+    s32 bodySize = mBodySize;
+    if (bodySize <= 0 || (u32) bodySize >= 0x3ffc || bodySize % 4 != 0) {
         return 3;
     }
-    u8 *body = (u8 *) &mUnk_04;
-    s8 sum[4];
-    MI_CpuFill8(sum, 0, 4);
-    for (s32 i = 0; i < len; i += 4) {
-        u8 *p = body + i;
+    u8 *body = (u8 *) &mBody;
+    s8 checksum[4];
+    MI_CpuFill8(checksum, 0, 4);
+    for (s32 i = 0; i < bodySize; i += 4) {
+        u8 *word = body + i;
         for (s32 j = 0; j < 4; j++) {
-            sum[j] ^= p[j];
+            checksum[j] ^= word[j];
         }
     }
     for (s32 k = 0; k < 4; k++) {
-        if (sum[k] != 0) {
+        if (checksum[k] != 0) {
             return 4;
         }
     }
-    if (a1) {
-        *a1 = &((struct Unk02062d28B *) body)->mUnk_10;
+    if (data) {
+        *data = &((struct BackupSlotBody *) body)->mData;
     }
     return 0;
 }

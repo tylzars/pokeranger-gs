@@ -14,7 +14,7 @@ struct Unkov003_020da348;
 struct Unkov003_020dcb38;
 
 struct Vec2;
-class UnkStruct_ov003_020d9b80 : public UnkStruct_0205f6c8 {
+class UnkStruct_ov003_020d9b80 : public PartyList {
 public:
     /* 148 */ u8 mUnk_148;
     /* 149 */ u8 pad_149[0x3];

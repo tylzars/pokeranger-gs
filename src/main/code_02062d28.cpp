@@ -46,340 +46,340 @@
 #include "main/code_020096fc.h"
 #include "ov003/code_021018e4.h"
 
-CTutorialManage data_020c15a8;
+CTutorialManage gTutorialManage;
 
 CTutorialManage::CTutorialManage()
-    : mUnk_14(0), mUnk_20(0), mUnk_24(-1), mUnk_28(0), mUnk_42c(0), mUnk_430(0), mUnk_454(0), mUnk_458(0),
-      mUnk_698(0x10) {}
+    : mTouchEmulation(0), mFlags(0), mUnk_24(-1), mActorDataManage(NULL), mCharVramOffset(0), mPaletteVramOffset(0),
+      mMessageFileCount(0), mLoadingMessageFile(NULL), mScriptResult(0x10) {}
 
-UnkStruct_02062f84::UnkStruct_02062f84() {}
+TutorialFileSlot::TutorialFileSlot() {}
 
-UnkStruct_02062f84::~UnkStruct_02062f84() {}
+TutorialFileSlot::~TutorialFileSlot() {}
 
 CTutorialManage::~CTutorialManage() {
     ReleaseActors();
 }
 
 void CTutorialManage::Setup() {
-    u32 v1;
-    CActor *v2;
-    CActorDataManage *v3;
+    u32 i;
+    CActor *object;
+    CActorDataManage *dataManager;
 
     SetSyscallPage(0xd, data_020a9498);
-    func_020639b0(1);
-    func_02063264();
+    SetHeap(1);
+    ReleaseTutorial();
     CActorManage::func_v3(8);
-    for (v1 = 0; v1 < mCapacity; v1++) {
-        if (!mActors[v1]) {
-            if (v1 == 0) {
-                v2 = mUnk_14 = new CTouchEmulation;
+    for (i = 0; i < mCapacity; i++) {
+        if (!mActors[i]) {
+            if (i == 0) {
+                object = mTouchEmulation = new CTouchEmulation;
             } else {
-                v2 = new CTutorialObject;
+                object = new CTutorialObject;
             }
-            mActors[v1] = v2;
+            mActors[i] = object;
             mActorCount = mActorCount + 1;
         }
     }
-    v3 = new CActorDataManage;
-    mUnk_28 = v3;
-    v3->Init(8);
-    func_020639d0();
-    mUnk_42c = 0;
-    mUnk_430 = 0;
-    mUnk_20 = 0;
+    dataManager = new CActorDataManage;
+    mActorDataManage = dataManager;
+    dataManager->Init(8);
+    RestoreHeap();
+    mCharVramOffset = 0;
+    mPaletteVramOffset = 0;
+    mFlags = 0;
 }
 
 void CTutorialManage::func_v6(s32 a1) {
-    struct LoadedMessageFile *v1;
+    struct LoadedMessageFile *messageFile;
 
-    func_020631c4();
-    func_02063620();
-    v1 = mUnk_458;
-    if (v1 != 0 && v1->TryFinishLoad() == 1) {
-        mUnk_458 = 0;
+    UpdateScript();
+    UpdateFileLoads();
+    messageFile = mLoadingMessageFile;
+    if (messageFile != NULL && messageFile->TryFinishLoad() == 1) {
+        mLoadingMessageFile = NULL;
     }
     CActorManage::func_v6(a1);
 }
 
-s32 CTutorialManage::func_020631c4() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 CTutorialManage::UpdateScript() {
+    s32 flags;
+    s32 isLoaded;
+    s32 newFlags;
+    s32 result;
 
-    v1 = mUnk_20;
-    if ((v1 & 8) != 0) {
-        v2 = mUnk_45c.mUnk_14 == 5;
-        if (v2 == 0) {
-            return v2;
+    flags = mFlags;
+    if ((flags & TUTORIAL_FLAG_SCRIPT_PENDING) != 0) {
+        isLoaded = mScript.mUnk_14 == 5;
+        if (isLoaded == 0) {
+            return isLoaded;
         }
-        mUnk_474.StartNamedFunction(mUnk_45c.GetScriptBlock(), &mUnk_69c);
-        v3 = mUnk_20 & ~8;
-        mUnk_20 = v3;
-        return v3;
+        mScriptRunner.StartNamedFunction(mScript.GetScriptBlock(), &mFunctionName);
+        newFlags = mFlags & ~TUTORIAL_FLAG_SCRIPT_PENDING;
+        mFlags = newFlags;
+        return newFlags;
     }
-    if ((v1 & 4) == 0) {
-        return v1;
+    if ((flags & TUTORIAL_FLAG_RUNS_SCRIPT) == 0) {
+        return flags;
     }
-    v4 = mUnk_474.ExecInstructions(0xfffff);
-    mUnk_698 = v4;
-    if (v4 == 2) {
-        v4 = mUnk_20 & ~4;
-        mUnk_20 = v4;
+    result = mScriptRunner.ExecInstructions(0xfffff);
+    mScriptResult = result;
+    if (result == 2) {
+        result = mFlags & ~TUTORIAL_FLAG_RUNS_SCRIPT;
+        mFlags = result;
     }
-    return v4;
+    return result;
 }
 
 void CTutorialManage::ReleaseActors() {
-    func_02063264();
+    ReleaseTutorial();
 }
 
-void CTutorialManage::func_02063264() {
+void CTutorialManage::ReleaseTutorial() {
     CTutorialManage *self = this;
-    CTutorialObject *v1;
-    s32 v3;
-    u32 v4;
-    UnkStruct_02062f84 *v5;
+    CTutorialObject *emulation;
+    s32 i;
+    u32 slotIndex;
+    TutorialFileSlot *slot;
 
-    if ((self->mUnk_20 & 1) != 0) {
-        self->func_020633b4();
+    if ((self->mFlags & TUTORIAL_FLAG_EMULATING) != 0) {
+        self->StopEmulation();
     }
-    v1 = self->mUnk_14;
-    if (v1 != 0) {
-        v1->func_02064558();
+    emulation = self->mTouchEmulation;
+    if (emulation != NULL) {
+        emulation->func_02064558();
     }
     CActorManage::ReleaseActors();
-    if (self->mUnk_28 != 0) {
-        delete self->mUnk_28;
-        self->mUnk_28 = 0;
+    if (self->mActorDataManage != NULL) {
+        delete self->mActorDataManage;
+        self->mActorDataManage = NULL;
     }
-    v3 = 0;
-    self->mUnk_28 = 0;
-    self->mUnk_24 = v3 - 1;
-    self->mUnk_14 = 0;
-    if (self->mUnk_454 > 0) {
+    i = 0;
+    self->mActorDataManage = NULL;
+    self->mUnk_24 = i - 1;
+    self->mTouchEmulation = NULL;
+    if (self->mMessageFileCount > 0) {
         do {
-            gMessageFiles.Unload(self->mUnk_434[v3]);
-            v3++;
-        } while (v3 < self->mUnk_454);
+            gMessageFiles.Unload(self->mMessageFileIds[i]);
+            i++;
+        } while (i < self->mMessageFileCount);
     }
-    v4 = 0;
-    self->mUnk_454 = v4;
-    self->mUnk_458 = 0;
-    v5 = self->mUnk_2c;
+    slotIndex = 0;
+    self->mMessageFileCount = slotIndex;
+    self->mLoadingMessageFile = NULL;
+    slot = self->mFileSlots;
     do {
-        v5->mUnk_00.UnloadCellFile();
-        v5->mUnk_00.UnloadAnimFile();
-        self->mUnk_2c[v4].mUnk_78 = -1;
-        self->mUnk_2c[v4].mUnk_7c = 0;
-        v4++;
-        v5++;
-    } while (v4 < 8);
-    self->mUnk_45c.Unload();
+        slot->mFiles.UnloadCellFile();
+        slot->mFiles.UnloadAnimFile();
+        self->mFileSlots[slotIndex].mFileId = -1;
+        self->mFileSlots[slotIndex].mIsLoading = FALSE;
+        slotIndex++;
+        slot++;
+    } while (slotIndex < 8);
+    self->mScript.Unload();
 }
 
 void CTutorialManage::func_v3() {
     CActorManage::func_v3();
 }
 
-void CTutorialManage::func_02063360() {
-    func_020633ec();
+void CTutorialManage::StartEmulation() {
+    SaveInputSources();
     gTouchInput.mSourceKind = TOUCH_SOURCE_EMULATOR;
     gKeyInput.mSourceKind = KEY_SOURCE_NONE;
-    mUnk_14->func_02064558();
-    mUnk_14->Enable();
-    mUnk_20 = mUnk_20 | 1;
+    mTouchEmulation->func_02064558();
+    mTouchEmulation->Enable();
+    mFlags = mFlags | TUTORIAL_FLAG_EMULATING;
 }
 
-void CTutorialManage::func_020633b4() {
-    mUnk_14->func_02064558();
-    mUnk_14->Disable();
-    func_02063410();
-    mUnk_20 = mUnk_20 & ~1;
+void CTutorialManage::StopEmulation() {
+    mTouchEmulation->func_02064558();
+    mTouchEmulation->Disable();
+    RestoreInputSources();
+    mFlags = mFlags & ~TUTORIAL_FLAG_EMULATING;
 }
 
-void CTutorialManage::func_020633ec() {
-    mUnk_18 = gTouchInput.mSourceKind;
-    mUnk_1c = gKeyInput.mSourceKind;
+void CTutorialManage::SaveInputSources() {
+    mSavedTouchSourceKind = gTouchInput.mSourceKind;
+    mSavedKeySourceKind = gKeyInput.mSourceKind;
 }
 
-void CTutorialManage::func_02063410() {
-    gTouchInput.mSourceKind = mUnk_18;
-    gKeyInput.mSourceKind = mUnk_1c;
+void CTutorialManage::RestoreInputSources() {
+    gTouchInput.mSourceKind = mSavedTouchSourceKind;
+    gKeyInput.mSourceKind = mSavedKeySourceKind;
 }
 
-void CTutorialManage::func_02063434(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    CTutorialObject *v1;
+void CTutorialManage::PlaceActorObject(s32 objectId, s32 fileId, s32 x, s32 y, s32 sortKey) {
+    CTutorialObject *object;
 
-    func_020639b0(1);
-    v1 = func_020639a4(a1);
-    v1->func_0206435c(mUnk_28, a2, 0xff, 5);
-    v1->func_v5(1, 0);
-    v1->SetPositionXY(a3, a4);
-    v1->mUsesFixedSortKey = 1;
-    v1->mFixedSortKey = a5;
-    v1->SetFacingMode(0, 0);
-    v1->Enable();
-    func_020639d0();
+    SetHeap(1);
+    object = GetObject(objectId);
+    object->func_0206435c(mActorDataManage, fileId, 0xff, 5);
+    object->func_v5(1, 0);
+    object->SetPositionXY(x, y);
+    object->mUsesFixedSortKey = 1;
+    object->mFixedSortKey = sortKey;
+    object->SetFacingMode(0, NULL);
+    object->Enable();
+    RestoreHeap();
 }
 
-void CTutorialObject::func_v5(s32 a1, s32 a2) {
-    mUnk_264 = a1;
-    CActor::func_v5(a1, a2);
+void CTutorialObject::func_v5(s32 animId, s32 a2) {
+    mRequestedAnimId = animId;
+    CActor::func_v5(animId, a2);
 }
 
-void CTutorialManage::func_020634f4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    CTutorialObject *v1;
+void CTutorialManage::PlaceCellObject(s32 objectId, s32 fileId, s32 x, s32 y, s32 priority) {
+    CTutorialObject *object;
 
-    func_020639b0(1);
-    v1 = func_020639a4(a1);
-    v1->mUnk_260 = v1->mUnk_260 | 4;
-    v1->mPriority = a5;
-    v1->SetPositionXY(a3, a4);
-    v1->func_020643f0(a2);
-    v1->Enable();
-    func_020639d0();
+    SetHeap(1);
+    object = GetObject(objectId);
+    object->mObjectFlags = object->mObjectFlags | TUTORIAL_OBJECT_FLAG_ANIMATE_CELL;
+    object->mPriority = priority;
+    object->SetPositionXY(x, y);
+    object->func_020643f0(fileId);
+    object->Enable();
+    RestoreHeap();
 }
 
-struct ObjFiles *CTutorialManage::func_02063570(s32 a1) {
-    s32 free = -1;
+struct ObjFiles *CTutorialManage::FindOrLoadObjFiles(s32 fileId) {
+    s32 freeIndex = -1;
     for (u32 i = 0; i < 8; i++) {
-        if (free < 0 && mUnk_2c[i].mUnk_78 < 0) {
-            free = i;
+        if (freeIndex < 0 && mFileSlots[i].mFileId < 0) {
+            freeIndex = i;
         }
-        if (a1 == mUnk_2c[i].mUnk_78) {
-            if (mUnk_2c[i].mUnk_7c == 0) {
-                return &mUnk_2c[i].mUnk_00;
+        if (fileId == mFileSlots[i].mFileId) {
+            if (mFileSlots[i].mIsLoading == FALSE) {
+                return &mFileSlots[i].mFiles;
             }
-            return 0;
+            return NULL;
         }
     }
-    if (free >= 0) {
-        struct UnkStruct_02062f84 *e = &mUnk_2c[free];
-        mUnk_2c[free].mUnk_78 = a1;
-        mUnk_2c[free].mUnk_7c = 1;
-        LoadBinaryFile(&e->mUnk_00.mAnimFile, a1);
-        LoadBinaryFile(&e->mUnk_00.mCellFile, a1 + 1);
-        LoadBinaryFile(&e->mUnk_00.mCharFile, a1 + 2);
-        LoadBinaryFile(&e->mUnk_00.mPaletteFile, a1 + 3);
+    if (freeIndex >= 0) {
+        struct TutorialFileSlot *slot = &mFileSlots[freeIndex];
+        mFileSlots[freeIndex].mFileId = fileId;
+        mFileSlots[freeIndex].mIsLoading = TRUE;
+        LoadBinaryFile(&slot->mFiles.mAnimFile, fileId);
+        LoadBinaryFile(&slot->mFiles.mCellFile, fileId + 1);
+        LoadBinaryFile(&slot->mFiles.mCharFile, fileId + 2);
+        LoadBinaryFile(&slot->mFiles.mPaletteFile, fileId + 3);
     }
-    return 0;
+    return NULL;
 }
 
 static inline s32 isBusy(CActorDataManage *v1) {
-    return v1->mRequestCount != 0 || v1->mPendingFreeData != 0;
+    return v1->mRequestCount != 0 || v1->mPendingFreeData != NULL;
 }
 
 static inline s32 isDone(CBinaryFile &a0) {
     return a0.mUnk_14 == 5;
 }
 
-void CTutorialManage::func_02063620() {
-    CTutorialManage *p = this;
-    CActorDataManage *v1 = p->mUnk_28;
-    if (v1 != 0 && isBusy(v1) == 1) {
-        v1->UpdateRequests();
+void CTutorialManage::UpdateFileLoads() {
+    CTutorialManage *self = this;
+    CActorDataManage *dataManager = self->mActorDataManage;
+    if (dataManager != NULL && isBusy(dataManager) == 1) {
+        dataManager->UpdateRequests();
     }
     for (u32 i = 0; i < 8; i++) {
-        if (p->mUnk_2c[i].mUnk_7c == 1 && isDone(p->mUnk_2c[i].mUnk_00.mCharFile) &&
-            isDone(p->mUnk_2c[i].mUnk_00.mPaletteFile) && isDone(p->mUnk_2c[i].mUnk_00.mCellFile) &&
-            isDone(p->mUnk_2c[i].mUnk_00.mAnimFile)) {
-            p->mUnk_42c += p->mUnk_2c[i].mUnk_00.UploadChars(0, 0, p->mUnk_42c, 0);
-            p->mUnk_430 += p->mUnk_2c[i].mUnk_00.UploadPalette(0, 0, p->mUnk_430, 0x20);
-            p->mUnk_2c[i].mUnk_00.UnloadCharFile();
-            p->mUnk_2c[i].mUnk_00.UnloadPaletteFile();
-            p->mUnk_2c[i].mUnk_7c = 0;
+        if (self->mFileSlots[i].mIsLoading == TRUE && isDone(self->mFileSlots[i].mFiles.mCharFile) &&
+            isDone(self->mFileSlots[i].mFiles.mPaletteFile) && isDone(self->mFileSlots[i].mFiles.mCellFile) &&
+            isDone(self->mFileSlots[i].mFiles.mAnimFile)) {
+            self->mCharVramOffset += self->mFileSlots[i].mFiles.UploadChars(0, 0, self->mCharVramOffset, 0);
+            self->mPaletteVramOffset += self->mFileSlots[i].mFiles.UploadPalette(0, 0, self->mPaletteVramOffset, 0x20);
+            self->mFileSlots[i].mFiles.UnloadCharFile();
+            self->mFileSlots[i].mFiles.UnloadPaletteFile();
+            self->mFileSlots[i].mIsLoading = FALSE;
         }
     }
 }
 
-LoadedMessageFile *CTutorialManage::func_02063768(s32 a1) {
-    s32 v1;
-    s32 v2;
-    LoadedMessageFile *v3;
+LoadedMessageFile *CTutorialManage::LoadMessageFile(s32 fileId) {
+    s32 count;
+    s32 i;
+    LoadedMessageFile *messageFile;
 
-    v1 = mUnk_454;
-    if (v1 < 8 && !mUnk_458) {
-        for (v2 = 0; v2 < v1; v2++) {
-            if (a1 == mUnk_434[v2]) {
-                return 0;
+    count = mMessageFileCount;
+    if (count < 8 && !mLoadingMessageFile) {
+        for (i = 0; i < count; i++) {
+            if (fileId == mMessageFileIds[i]) {
+                return NULL;
             }
         }
-        mUnk_454 = mUnk_454 + 1;
-        mUnk_434[v1] = a1;
-        func_020639b0(1);
-        v3 = gMessageFiles.FindOrLoad(a1);
-        func_020639d0();
-        if (v3->TryFinishLoad() == 1) {
-            return v3;
+        mMessageFileCount = mMessageFileCount + 1;
+        mMessageFileIds[count] = fileId;
+        SetHeap(1);
+        messageFile = gMessageFiles.FindOrLoad(fileId);
+        RestoreHeap();
+        if (messageFile->TryFinishLoad() == 1) {
+            return messageFile;
         }
-        mUnk_458 = v3;
+        mLoadingMessageFile = messageFile;
     }
-    return 0;
+    return NULL;
 }
 
-void CTutorialManage::func_02063814(s32 a1) {
-    s32 v1;
+void CTutorialManage::LoadScript(s32 fileId) {
+    s32 isLoaded;
 
-    v1 = mUnk_45c.mUnk_14 == 5;
-    if (v1 != 0 && a1 == mUnk_45c.mUnk_10) {
+    isLoaded = mScript.mUnk_14 == 5;
+    if (isLoaded != 0 && fileId == mScript.mUnk_10) {
         return;
     }
-    func_020639b0(1);
-    gBinaryFileLoadManage->Load(&mUnk_45c, a1, 0, 0);
-    mUnk_20 = mUnk_20 | 8;
-    func_020639d0();
+    SetHeap(1);
+    gBinaryFileLoadManage->Load(&mScript, fileId, NULL, 0);
+    mFlags = mFlags | TUTORIAL_FLAG_SCRIPT_PENDING;
+    RestoreHeap();
 }
 
-s32 CTutorialManage::func_02063894(const char *a1) {
-    s32 v1;
-    s32 v2;
+s32 CTutorialManage::StartScriptFunction(const char *name) {
+    s32 isLoaded;
+    s32 flags;
 
-    MI_CpuFill8(&mUnk_69c, 0, 0x20);
-    MI_CpuCopy8(a1, &mUnk_69c, GetStringLength(a1));
-    mUnk_474.func_02065940(mUnk_498, 0x80);
-    mUnk_474.Reset();
-    v1 = mUnk_45c.mUnk_14 == 5;
-    if (v1 != 0) {
-        mUnk_474.StartNamedFunction((mUnk_45c.GetScriptBlock()), &mUnk_69c);
-        mUnk_20 = mUnk_20 & ~8;
+    MI_CpuFill8(&mFunctionName, 0, 0x20);
+    MI_CpuCopy8(name, &mFunctionName, GetStringLength(name));
+    mScriptRunner.func_02065940(mScriptStack, 0x80);
+    mScriptRunner.Reset();
+    isLoaded = mScript.mUnk_14 == 5;
+    if (isLoaded != 0) {
+        mScriptRunner.StartNamedFunction((mScript.GetScriptBlock()), &mFunctionName);
+        mFlags = mFlags & ~TUTORIAL_FLAG_SCRIPT_PENDING;
     }
-    v2 = mUnk_20 | 4;
-    mUnk_20 = v2;
-    return v2;
+    flags = mFlags | TUTORIAL_FLAG_RUNS_SCRIPT;
+    mFlags = flags;
+    return flags;
 }
 
-void CTutorialManage::func_0206394c(const char *a1) {
-    mUnk_474.func_02065940(mUnk_498, 0x80);
-    mUnk_474.Reset();
-    mUnk_474.RunNamedFunction(mUnk_45c.GetScriptBlock(), a1, 0);
+void CTutorialManage::RunScriptFunction(const char *name) {
+    mScriptRunner.func_02065940(mScriptStack, 0x80);
+    mScriptRunner.Reset();
+    mScriptRunner.RunNamedFunction(mScript.GetScriptBlock(), name, 0);
 }
 
-CTutorialObject *CTutorialManage::func_020639a4(s32 a1) {
-    return (CTutorialObject *) GetActor(a1);
+CTutorialObject *CTutorialManage::GetObject(s32 objectId) {
+    return (CTutorialObject *) GetActor(objectId);
 }
 
-void CTutorialManage::func_020639b0(s32 a1) {
-    mUnk_6bc = gHeaps.mCurrentIndex;
-    gHeaps.SetCurrent(a1);
+void CTutorialManage::SetHeap(s32 heapIndex) {
+    mSavedHeapIndex = gHeaps.mCurrentIndex;
+    gHeaps.SetCurrent(heapIndex);
 }
 
-void CTutorialManage::func_020639d0() {
-    gHeaps.SetCurrent(mUnk_6bc);
+void CTutorialManage::RestoreHeap() {
+    gHeaps.SetCurrent(mSavedHeapIndex);
 }
 
-void CTutorialManage::func_020639e8() {
-    CTutorialObject *v1;
+void CTutorialManage::StartTouch() {
+    CTutorialObject *emulation;
 
-    mUnk_14->func_02064558();
-    v1 = mUnk_14;
-    v1->mUnk_260 = v1->mUnk_260 | 0x80000000;
+    mTouchEmulation->func_02064558();
+    emulation = mTouchEmulation;
+    emulation->mObjectFlags = emulation->mObjectFlags | TUTORIAL_OBJECT_FLAG_TOUCHING;
 }
 
-void CTutorialManage::func_02063a0c() {
-    CTutorialObject *v1;
+void CTutorialManage::StopTouch() {
+    CTutorialObject *emulation;
 
-    mUnk_14->func_02064558();
-    v1 = mUnk_14;
-    v1->mUnk_260 = v1->mUnk_260 & -0x80000001;
+    mTouchEmulation->func_02064558();
+    emulation = mTouchEmulation;
+    emulation->mObjectFlags = emulation->mObjectFlags & ~TUTORIAL_OBJECT_FLAG_TOUCHING;
 }

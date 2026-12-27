@@ -181,7 +181,7 @@ void CMultiPlaySealInfo::func_ov026_020e2db0(s32 a1) {
             s32 v14;
 
             v10 = func_ov026_020d1f3c(&v6, v3);
-            v11 = func_02062858(v10);
+            v11 = FindMultiPartnerIndex(v10);
             v12 = data_020bd37c.func_0205f25c(v10);
             v13 = v12->mUnk_3c << 2;
             mUnk_04->ReloadObjFiles(1, mUnk_70[v4], v13 + 0xe7a, v13 + 0xe79, v13 + 0xe7b, v13 + 0xe7c, 1);

@@ -178,7 +178,7 @@ extern const s8 gDefaultNameNatsumi[0xc];
 extern const s8 gDefaultNameNatsuya[0xc];
 extern s8 *gDefaultNames[2];
 
-static inline u8 func_0206149c_inline(struct Unk020bd320A *a) {
+static inline u8 Init_inline(struct Unk020bd320A *a) {
     return a->mUnk_00_0;
 }
 

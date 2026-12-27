@@ -229,8 +229,8 @@ void CMultiPlayTradeScene::func_v21() {
 }
 
 void CMultiPlayTradeScene::func_v22() {
-    func_020624e4(0xe5);
-    func_02062474(0x33, 0x32);
+    LoadSoundGroup(0xe5);
+    StartSeqIfStopped(0x33, 0x32);
     mUnk_2398->FindOrLoad(0x100010c);
     mUnk_2398->FindOrLoad(0x10000f6);
     mUnk_10.StartLoadMenu(0, 0x1388, 0x3000, 0x1000, 0, 1, 0);
@@ -247,7 +247,7 @@ void CMultiPlayTradeScene::func_v22() {
     func_ov026_020e4198();
     func_ov026_020e4214();
     func_ov026_020e5ae0();
-    func_02062400(1, mUnk_23c8.func_ov026_020e2da8(), 0);
+    SetLinkLevelButton(1, mUnk_23c8.func_ov026_020e2da8(), 0);
     func_ov026_020e4a28(3, 1);
     mUnk_258c = 0;
     mUnk_2500 = 1;
@@ -456,7 +456,7 @@ void CMultiPlayTradeScene::func_ov026_020e4974() {
     v1 = 0;
     if (func_ov026_020d1f34(&mUnk_24b8) > 0) {
         do {
-            v3 = gSaveData.IsMultiPartnerUnlocked(func_02062858(func_ov026_020d1f3c(&mUnk_24b8, v1))) == 0;
+            v3 = gSaveData.IsMultiPartnerUnlocked(FindMultiPartnerIndex(func_ov026_020d1f3c(&mUnk_24b8, v1))) == 0;
             mUnk_10.SetButtonVisible(0, v1 + 0x2c, v3);
             v1++;
         } while (v1 < func_ov026_020d1f34(&mUnk_24b8));
@@ -531,8 +531,8 @@ void CMultiPlayTradeScene::func_v24() {
     if (func_ov026_020e4c9c() != 0) {
         return;
     }
-    if (mUnk_258c != 0 && func_02062524() == 0) {
-        func_020624f8(6);
+    if (mUnk_258c != 0 && IsSceneChangeRequested() == 0) {
+        StartSeqArc(6);
         mUnk_10.SetButtonAnimation(0, 0x28, 1);
         if (func_ov026_020e4a28(3, 0) != 0) {
             mUnk_23c8.func_ov026_020e2db0(mUnk_2504);
@@ -684,19 +684,19 @@ s32 CMultiPlayTradeScene::func_ov026_020e50e0(s32 a1) {
     switch (a1) {
         case 0:
             if (func_ov026_020e4a28(0, 0)) {
-                func_020624f8(4);
+                StartSeqArc(4);
                 mUnk_23c8.func_ov026_020e2db0(mUnk_2504);
             }
             break;
         case 1:
             if (func_ov026_020e4a28(1, 0)) {
-                func_020624f8(4);
+                StartSeqArc(4);
                 mUnk_23c8.func_ov026_020e2db0(mUnk_2504);
             }
             break;
         case 2:
             if (func_ov026_020e4a28(2, 0)) {
-                func_020624f8(4);
+                StartSeqArc(4);
                 mUnk_23c8.func_ov026_020e2db0(mUnk_2504);
             }
             break;
@@ -705,7 +705,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e50e0(s32 a1) {
             s32 v4;
             s32 v5;
 
-            func_020624f8(5);
+            StartSeqArc(5);
             mUnk_2480 = 1;
             func_ov026_020d1e50(&mUnk_24dc);
             v2 = gCommuDataManager;
@@ -753,7 +753,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e50e0(s32 a1) {
             break;
         }
         case 6:
-            func_020624f8(5);
+            StartSeqArc(5);
             mUnk_2588 = 1;
             mUnk_258c = 0;
             mUnk_10.SetButtonAnimation(0, 6, 1);
@@ -762,7 +762,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e50e0(s32 a1) {
             }
             break;
         case 0x28:
-            if (func_02062524() == 0) {
+            if (IsSceneChangeRequested() == 0) {
                 mUnk_2588 = 0;
                 mUnk_258c = 1;
             }
@@ -778,7 +778,7 @@ void CMultiPlayTradeScene::func_ov026_020e5458(s32 a1) {
     if (a1 == -1) {
         return;
     }
-    func_020624f8(4);
+    StartSeqArc(4);
     func_ov026_020d20a4(mUnk_2498, a1);
     func_ov026_020e5660(a1 + 3);
     func_ov026_020e4520();
@@ -1025,7 +1025,7 @@ void CMultiPlayTradeScene::func_ov026_020e5b24() {
     if (func_ov026_020e37c0(list) == 0) {
         return;
     }
-    if (func_02062540() == 0) {
+    if (IsResourceLoaded() == 0) {
         return;
     }
     func_ov026_020e38c4(1);

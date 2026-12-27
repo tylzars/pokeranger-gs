@@ -56,7 +56,7 @@
 #include "main/scene_ids.h"
 
 CFieldMenuSuspendScene::CFieldMenuSuspendScene() {
-    mUnk_2398.func_0205f6d4(&mUnk_10);
+    mUnk_2398.SetMenuManager(&mUnk_10);
 }
 
 CFieldMenuSuspendScene::~CFieldMenuSuspendScene() {}
@@ -69,7 +69,7 @@ void CFieldMenuSuspendScene::InitGraphics() {
     GX_SetBankForOBJ(0x10);
     GX_SetBankForBG(0x20);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
-    func_0205f6dc(&mUnk_2398);
+    InitPartyListSubScreen(&mUnk_2398);
     GX_SetVisiblePlane(0x12);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
@@ -91,7 +91,7 @@ void CFieldMenuSuspendScene::LoadResource() {
     gSoundManager.func_02021c8c();
     gDisplaySystem.EnableDisplays();
     mUnk_10.Init(1, 0);
-    mUnk_2398.func_0205f88c();
+    mUnk_2398.Init();
     gSaveData.AddElapsedPlayTime(NULL, NULL);
     GetBackupScript()->StartSaveScript(0x41);
     ((gBinaryFileLoadManage))->SetAsync(v1, "FieldMenuSuspendScene.cpp", 0x9b, __FUNCTION__);
@@ -105,14 +105,14 @@ void CFieldMenuSuspendScene::ReleaseResource() {
     gMessageWindow.ReleaseMessageWindow();
     gMessageFiles.UnloadAll();
     mUnk_10.Release();
-    func_02060010(&mUnk_2398);
+    ReleasePartyList(&mUnk_2398);
 }
 
 s32 CFieldMenuSuspendScene::func_v2() {
     s32 v1;
 
     mUnk_10.Update(0x1000);
-    mUnk_2398.func_0206003c();
+    mUnk_2398.NopPartyList();
     gMessageWindow.Update();
     v1 = mUnk_24e0;
     if (v1 == 0) {

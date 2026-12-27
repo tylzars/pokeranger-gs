@@ -270,7 +270,7 @@ ScriptBlock *CPokemonSkillScriptManage::GetScriptBlock(s32 fileId) {
 }
 
 void RegisterPokemonSkillSyscalls(void) {
-    SetSyscallPage(9, data_020a8730);
+    SetSyscallPage(9, gPokemonSkillSyscalls);
 }
 
 CPokemonSkill::CPokemonSkill() : mArrivedEffects(NULL), mShadows(NULL) {}

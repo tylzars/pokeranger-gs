@@ -51,7 +51,7 @@ void Unkov026_020d1cd4Z::func_ov026_020d1898() {
             if (mUnk_24 <= 0xf) {
                 mUnk_24++;
             } else {
-                mUnk_00->func_020624f8(0xf5);
+                mUnk_00->StartSeqArc(0xf5);
                 mUnk_04->SetButtonAnimation(mUnk_08, mUnk_0c, 0);
                 mUnk_04->SetButtonAnimation(mUnk_08, mUnk_10, 2);
                 func_ov026_020d1cd4(3);

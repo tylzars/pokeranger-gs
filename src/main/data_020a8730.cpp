@@ -2,7 +2,7 @@
 #include "main/code_0205787c.h"
 #include "main/code_02056bc8.h"
 
-Unk020c20cc data_020a8730[2] = {(Unk020c20cc) RunSkillCommandSyscall, (Unk020c20cc) RunSkillEffectSyscall};
+Unk020c20cc gPokemonSkillSyscalls[2] = {(Unk020c20cc) RunSkillCommandSyscall, (Unk020c20cc) RunSkillEffectSyscall};
 
 Unk020c20cc gBackupSyscalls[31] = {(Unk020c20cc) StartSaveSyscall,
                                    (Unk020c20cc) StartFullLoadSyscall,

@@ -47,9 +47,9 @@ CSubMap001Scene::CSubMap001Scene() {
     gSoundManager.func_02021d7c();
     mUnk_2454 = gSaveData.GetSceneArg(0);
     if (mUnk_2454 == 0) {
-        func_020612e0(&mUnk_2494, &mUnk_14);
+        SetSubMapMarkerMenuManager(&mUnk_2494, &mUnk_14);
     } else {
-        func_020601d4(&mUnk_2534, &mUnk_14);
+        SetPokemonDetailMenuManager(&mUnk_2534, &mUnk_14);
     }
 }
 
@@ -110,9 +110,9 @@ void CSubMap001Scene::InitGraphics() {
     GX_SetVisiblePlane(0x1f);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     if (mUnk_2454 == 0) {
-        func_020612e8(&mUnk_2494);
+        InitSubMapMarkerSubScreen(&mUnk_2494);
     } else {
-        func_020601dc(&mUnk_2534);
+        InitPokemonDetailSubScreen(&mUnk_2534);
     }
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
@@ -183,7 +183,7 @@ void CSubMap001Scene::LoadResource() {
         mUnk_14.SetButtonVisible(0, 0, 0);
     }
     if (mUnk_2454 == 0) {
-        mUnk_2494.func_0206149c(0);
+        mUnk_2494.Init(0);
     } else {
         data_020bd444.func_0205f40c();
         if (gSaveData.GetSaveValue(37) == 1) {
@@ -197,11 +197,11 @@ void CSubMap001Scene::LoadResource() {
         v1->FindOrLoad(0x1000108);
         v1->FindOrLoad(0x1000109);
         v1->FindOrLoad(0x100003d);
-        mUnk_2534.func_0206038c();
+        mUnk_2534.Init();
         s32 v11 = gSaveData.GetSceneArg(5);
-        mUnk_2534.func_02060640();
-        mUnk_2534.func_02060750(v11);
-        mUnk_2534.func_0206084c();
+        mUnk_2534.InitContents();
+        mUnk_2534.SetPokemonId(v11);
+        mUnk_2534.ReloadPokemon();
         s32 v13;
         s32 v14;
         s32 v12 = data_020bd444.mUnk_00.GetRowCount();

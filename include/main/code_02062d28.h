@@ -284,32 +284,36 @@ struct Unk020108b8 {
     /* 3ff4 */ SoundManager *mUnk_3ff4;
 };
 
-struct UnkStruct_02062f84 {
-    UnkStruct_02062f84();
-    ~UnkStruct_02062f84();
+struct TutorialFileSlot {
+    TutorialFileSlot();
+    ~TutorialFileSlot();
 
-    /* 00 */ struct ObjFiles mUnk_00;
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ s32 mUnk_7c;
+    /* 00 */ struct ObjFiles mFiles;
+    /* 78 */ s32 mFileId;
+    /* 7c */ BOOL mIsLoading;
 };
 
+// Bits of CTutorialManage::mFlags
+#define TUTORIAL_FLAG_EMULATING 1
+#define TUTORIAL_FLAG_RUNS_SCRIPT 4
+#define TUTORIAL_FLAG_SCRIPT_PENDING 8
 class CTutorialManage : public CActorManage {
 public:
     CTutorialManage();
-    void func_02063264();
-    s32 func_020631c4();
-    void func_02063360();
-    void func_020633b4();
-    void func_020633ec();
-    void func_02063410();
-    void func_02063434(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    void func_02063620();
-    LoadedMessageFile *func_02063768(s32 a1);
-    void func_02063814(s32 a1);
-    void func_020639b0(s32 a1);
-    void func_020639d0();
-    void func_020639e8();
-    void func_02063a0c();
+    void ReleaseTutorial();
+    s32 UpdateScript();
+    void StartEmulation();
+    void StopEmulation();
+    void SaveInputSources();
+    void RestoreInputSources();
+    void PlaceActorObject(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void UpdateFileLoads();
+    LoadedMessageFile *LoadMessageFile(s32 a1);
+    void LoadScript(s32 a1);
+    void SetHeap(s32 a1);
+    void RestoreHeap();
+    void StartTouch();
+    void StopTouch();
     void func_02064c68();
     void func_02064c80();
     s32 func_ov002_0211d654();
@@ -318,33 +322,46 @@ public:
     virtual void ReleaseActors();
     virtual void func_v6(s32 a1);
     virtual void func_v3();
-    s32 func_02063894(const char *a1);
-    void func_0206394c(const char *a1);
-    class CTutorialObject *func_020639a4(s32 a1);
-    void func_020634f4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    struct ObjFiles *func_02063570(s32 a1);
+    s32 StartScriptFunction(const char *a1);
+    void RunScriptFunction(const char *a1);
+    class CTutorialObject *GetObject(s32 a1);
+    void PlaceCellObject(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    struct ObjFiles *FindOrLoadObjFiles(s32 a1);
 
-    /* 014 */ class CTutorialObject *mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
+    /* 014 */ class CTutorialObject *mTouchEmulation;
+    /* 018 */ s32 mSavedTouchSourceKind;
+    /* 01c */ s32 mSavedKeySourceKind;
+    /* 020 */ s32 mFlags;
     /* 024 */ s32 mUnk_24;
-    /* 028 */ class CActorDataManage *mUnk_28;
-    /* 02c */ struct UnkStruct_02062f84 mUnk_2c[8];
-    /* 42c */ s32 mUnk_42c;
-    /* 430 */ s32 mUnk_430;
-    /* 434 */ s32 mUnk_434[8];
-    /* 454 */ s32 mUnk_454;
-    /* 458 */ struct LoadedMessageFile *mUnk_458;
-    /* 45c */ CScriptData mUnk_45c;
-    /* 474 */ ScriptRunner mUnk_474;
-    /* 498 */ u8 mUnk_498[0x200];
-    /* 698 */ s32 mUnk_698;
-    /* 69c */ s8 mUnk_69c;
+    /* 028 */ class CActorDataManage *mActorDataManage;
+    /* 02c */ struct TutorialFileSlot mFileSlots[8];
+    /* 42c */ s32 mCharVramOffset;
+    /* 430 */ s32 mPaletteVramOffset;
+    /* 434 */ s32 mMessageFileIds[8];
+    /* 454 */ s32 mMessageFileCount;
+    /* 458 */ struct LoadedMessageFile *mLoadingMessageFile;
+    /* 45c */ CScriptData mScript;
+    /* 474 */ ScriptRunner mScriptRunner;
+    /* 498 */ u8 mScriptStack[0x200];
+    /* 698 */ s32 mScriptResult;
+    /* 69c */ s8 mFunctionName;
     /* 69d */ u8 pad_69d[0x1f];
-    /* 6bc */ s32 mUnk_6bc;
+    /* 6bc */ s32 mSavedHeapIndex;
 };
 
+// Bits of CTutorialObject::mObjectFlags
+#define TUTORIAL_OBJECT_FLAG_DRAW_ACTOR 1
+#define TUTORIAL_OBJECT_FLAG_DATA_PENDING 2
+#define TUTORIAL_OBJECT_FLAG_ANIMATE_CELL 4
+#define TUTORIAL_OBJECT_FLAG_FILES_PENDING 8
+#define TUTORIAL_OBJECT_FLAG_SHOW_CELL 0x10
+#define TUTORIAL_OBJECT_FLAG_FILES_READY 0x20
+#define TUTORIAL_OBJECT_FLAG_TOUCHING 0x80000000
+// Values of CTutorialObject::mState
+#define TUTORIAL_OBJECT_STATE_IDLE 1
+#define TUTORIAL_OBJECT_STATE_MOVING 2
+#define TUTORIAL_OBJECT_STATE_ARCING 3
+#define TUTORIAL_OBJECT_STATE_CIRCLING 4
 class CTutorialObject : public CActor, public CG2DCell {
 public:
     void func_02063f00();
@@ -362,29 +379,29 @@ public:
     void func_020643f0(s32 a1);
     void func_02064558();
 
-    /* 25c */ s32 mUnk_25c;
-    /* 260 */ s32 mUnk_260;
-    /* 264 */ s32 mUnk_264;
-    /* 268 */ s32 mUnk_268;
-    /* 26c */ s32 mUnk_26c;
-    /* 270 */ s32 mUnk_270;
-    /* 274 */ s32 mUnk_274;
-    /* 278 */ s32 mUnk_278;
-    /* 27c */ s32 mUnk_27c;
-    /* 280 */ s32 mUnk_280;
-    /* 284 */ s32 mUnk_284;
-    /* 288 */ s32 mUnk_288;
-    /* 28c */ s32 mUnk_28c;
-    /* 290 */ s32 mUnk_290;
-    /* 294 */ s32 mUnk_294;
-    /* 298 */ CActorDataManage *mUnk_298;
-    /* 29c */ s32 mUnk_29c;
-    /* 2a0 */ s32 mUnk_2a0;
-    /* 2a4 */ s32 mUnk_2a4;
-    /* 2a8 */ s32 mUnk_2a8;
-    /* 2ac */ s32 mUnk_2ac;
-    /* 2b0 */ s32 mUnk_2b0;
-    /* 2b4 */ s32 mUnk_2b4;
+    /* 25c */ s32 mState;
+    /* 260 */ s32 mObjectFlags;
+    /* 264 */ s32 mRequestedAnimId;
+    /* 268 */ s32 mCenterX;
+    /* 26c */ s32 mCenterY;
+    /* 270 */ s32 mGoalX;
+    /* 274 */ s32 mGoalY;
+    /* 278 */ s32 mRadius;
+    /* 27c */ s32 mArcHeight;
+    /* 280 */ s32 mMoveFrames;
+    /* 284 */ s32 mMoveFrameCount;
+    /* 288 */ s32 mFadeFrames;
+    /* 28c */ s32 mFadeFrameCount;
+    /* 290 */ s32 mStartAlpha;
+    /* 294 */ s32 mGoalAlpha;
+    /* 298 */ CActorDataManage *mActorDataManage;
+    /* 29c */ s32 mActorDataFileId;
+    /* 2a0 */ s32 mKindMask;
+    /* 2a4 */ s32 mLoadFlags;
+    /* 2a8 */ s32 mAnimIndex;
+    /* 2ac */ s32 mObjFilesId;
+    /* 2b0 */ s32 mStartAngle;
+    /* 2b4 */ s32 mGoalAngle;
 };
 
 class CTouchEmulation : public CTutorialObject {
@@ -421,7 +438,7 @@ struct Unkov003_020f1a0c {
 struct Unk01ff8050B;
 class CTutorialManage;
 
-extern CTutorialManage data_020c15a8;
+extern CTutorialManage gTutorialManage;
 
 CTutorialObject *func_020645c8(s32 a0);
 s32 func_020645e0(void);

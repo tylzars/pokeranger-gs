@@ -101,7 +101,7 @@ void CDemoSignState::func_v0(CDemoContext *param_1) {
     a1->mUnk_16c.mUnk_00 = (a1->mUnk_16c.mUnk_00 | 5) & ~2;
     a1->mUnk_04.mUnk_04.mPos.mX = 0x80000;
     a1->mUnk_04.mUnk_04.mPos.mY = 0x60000;
-    CTutorialManage *p = &data_020c15a8;
+    CTutorialManage *p = &gTutorialManage;
     p->Setup();
     mUnk_0c.func_ov028_020d79e8();
     a1->mUnk_65c = 0;
@@ -133,9 +133,9 @@ void CDemoSignState::func_v1(CDemoContext *param_1, s32 a2) {
     CDemoContext *a1 = param_1;
     s32 v1;
 
-    CTutorialManage *p = &data_020c15a8;
+    CTutorialManage *p = &gTutorialManage;
     p->func_v6(a2);
-    if (((*&data_020c15a8).mUnk_20 & 1) != 0) {
+    if (((*&gTutorialManage).mFlags & TUTORIAL_FLAG_EMULATING) != 0) {
         mUnk_0c.func_ov028_020d7a74(a2);
     }
     v1 = mUnk_04;
@@ -167,13 +167,13 @@ void CDemoSignState::func_v1(CDemoContext *param_1, s32 a2) {
 }
 
 void CDemoSignState::func_v5(CDemoContext *a1) {
-    data_020c15a8.func_02063264();
+    gTutorialManage.ReleaseTutorial();
     a1->mUnk_17c.DeleteAllData();
     a1->mUnk_1d8->func_ov028_020d42a8();
 }
 
 void CDemoSignState::func_v3() {
-    ((CTutorialManage *) &data_020c15a8)->func_v3();
+    ((CTutorialManage *) &gTutorialManage)->func_v3();
     mUnk_0c.func_ov028_020d7c40();
 }
 

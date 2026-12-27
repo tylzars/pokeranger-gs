@@ -351,8 +351,8 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
             func_ov027_020df474(1);
             return;
         case 3:
-            func_02062598(0);
-            func_020624d0(25);
+            SetUsesBlackFade(0);
+            StopSeq(25);
             func_v27(-3);
             return;
         case 4:
@@ -995,7 +995,7 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
             mUnk_23ec->func_ov027_020e381c();
             mUnk_23fc->func_ov027_020e27ac();
             mUnk_244c = a - 136;
-            data_020bd52c.func_020629b8();
+            gBackupSlotBuffer.ResetState();
             func_ov027_020df474(17);
             return;
         case 142:
@@ -1037,7 +1037,7 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 159:
             mUnk_244c = a - 154;
             mUnk_2450 = 180;
-            data_020bd52c.func_020629b8();
+            gBackupSlotBuffer.ResetState();
             func_ov027_020df474(18);
             return;
         case 160:
@@ -1366,7 +1366,7 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
             return;
         case 213:
             func_ov027_020db608(1, 0);
-            func_020624d0(25);
+            StopSeq(25);
             gScreenFaders.StartFadeOut(0, 10, 2);
             gScreenFaders.StartFadeOut(1, 10, 2);
             func_ov027_020df474(7);
@@ -1429,11 +1429,11 @@ void CRangerNetScene::func_ov027_020de13c() {
 }
 
 void CRangerNetScene::func_ov027_020de150(s32 a1) {
-    func_020624f8(a1);
+    StartSeqArc(a1);
 }
 
 void CRangerNetScene::func_ov027_020de15c(s32 a1) {
-    func_0206250c(a1);
+    StopSeqArc(a1);
 }
 
 void CRangerNetScene::func_v15() {
@@ -1459,14 +1459,14 @@ void CRangerNetScene::func_v21() {
 }
 
 void CRangerNetScene::func_v22() {
-    func_02062474(0x33, 0x32);
-    func_020624e4(0x113);
-    func_020624e4(0x114);
-    func_020624e4(0x177);
-    func_020624e4(0x178);
-    func_020624e4(0x17d);
-    func_020624e4(0xe5);
-    func_020624e4(0x1fb);
+    StartSeqIfStopped(0x33, 0x32);
+    LoadSoundGroup(0x113);
+    LoadSoundGroup(0x114);
+    LoadSoundGroup(0x177);
+    LoadSoundGroup(0x178);
+    LoadSoundGroup(0x17d);
+    LoadSoundGroup(0xe5);
+    LoadSoundGroup(0x1fb);
     mUnk_2398->FindOrLoad(0x010000f7);
     mUnk_2398->FindOrLoad(0x010000f8);
     mUnk_2398->FindOrLoad(0x010000f9);
@@ -1516,20 +1516,20 @@ void CRangerNetScene::func_v22() {
     mUnk_2420 = new UnkStruct_ov027_020d68c0(this);
     mUnk_2424 = new UnkStruct_ov027_020d801c(this, mUnk_2398);
     s32 v17 = 0;
-    struct Unk020628b4 *v16 = &data_020bd52c;
-    v16->func_02062904();
+    struct BackupSlotBuffer *v16 = &gBackupSlotBuffer;
+    v16->Init();
     for (u32 v18 = 0; v18 < 7; v18++) {
-        s32 v19 = v16->func_02062b88(v18);
+        s32 v19 = v16->UpdateHeaderCheck(v18);
         while (v19 == 0) {
-            v19 = v16->func_02062b88(v18);
+            v19 = v16->UpdateHeaderCheck(v18);
         }
-        if (v19 == 1) {
+        if (v19 == BACKUP_SLOT_RESULT_DONE) {
             mUnk_242c[v18] = 1;
-        } else if (v19 == -2) {
+        } else if (v19 == BACKUP_SLOT_RESULT_NO_DATA) {
             mUnk_242c[v18] = 2;
             v17 = 1;
             break;
-        } else if (v19 == -3) {
+        } else if (v19 == BACKUP_SLOT_RESULT_BAD_CHECKSUM) {
             mUnk_242c[v18] = 3;
             v17 = 2;
         } else {
@@ -1553,7 +1553,7 @@ void CRangerNetScene::func_v22() {
 void CRangerNetScene::func_v23() {
     struct BackupManager *v1;
 
-    data_020bd52c.func_0206297c();
+    gBackupSlotBuffer.Release();
     v1 = mUnk_23c4;
     if (v1 != 0) {
         delete v1;
@@ -1665,9 +1665,9 @@ void CRangerNetScene::func_v24() {
             if (mUnk_246c != 0) {
                 mUnk_246c = 0;
             } else if (func_ov027_020dec64_inline()) {
-                func_020624d0(0x19);
-                func_02062598(0);
-                func_02062458();
+                StopSeq(0x19);
+                SetUsesBlackFade(0);
+                RequestReset();
                 func_ov027_020df474(1);
             }
             break;
@@ -1689,7 +1689,7 @@ void CRangerNetScene::func_v24() {
         case 6:
             if (mUnk_244c < 7) {
                 if (mUnk_242c[mUnk_244c] == 3) {
-                    if (data_020bd52c.func_02062b04(mUnk_244c)) {
+                    if (gBackupSlotBuffer.UpdateErase(mUnk_244c)) {
                         mUnk_244c++;
                     } else {
                         mUnk_2450--;
@@ -1768,15 +1768,15 @@ void CRangerNetScene::func_v24() {
             }
             break;
         case 17: {
-            s32 e = data_020bd52c.func_02062a58(mUnk_244c);
-            if (e == 1) {
+            s32 e = gBackupSlotBuffer.UpdateLoad(mUnk_244c);
+            if (e == BACKUP_SLOT_RESULT_DONE) {
                 func_ov027_020db608(mUnk_244c + 0x8e, 0);
                 func_ov027_020df474(1);
-            } else if (e == -2) {
+            } else if (e == BACKUP_SLOT_RESULT_NO_DATA) {
                 mUnk_23f4->func_ov027_020e2c8c(0x3d);
                 mUnk_23f8->func_ov027_020e2b78();
                 func_ov027_020df474(0);
-            } else if (e == -1) {
+            } else if (e == BACKUP_SLOT_RESULT_ERROR) {
                 mUnk_23f4->func_ov027_020e2c8c(0x3e);
                 mUnk_23f8->func_ov027_020e2ae8(0);
                 func_ov027_020db608(mUnk_244c + 0x9a, 0);
@@ -1785,7 +1785,7 @@ void CRangerNetScene::func_v24() {
             break;
         }
         case 18:
-            if (data_020bd52c.func_02062b04(mUnk_244c)) {
+            if (gBackupSlotBuffer.UpdateErase(mUnk_244c)) {
                 func_ov027_020df874(mUnk_2450, 0xa0);
             } else {
                 mUnk_2450--;
@@ -1925,22 +1925,22 @@ void CRangerNetScene::func_ov027_020df73c(s32 a1) {
         case 0:
             mUnk_10.SetButtonVisible(0, 0x17, 0);
             mUnk_10.SetButtonVisible(0, 0x18, 0);
-            func_02062414();
+            ClearLinkLevelButton();
             break;
         case 1:
             mUnk_10.SetButtonVisible(0, 0x17, 0);
             mUnk_10.SetButtonVisible(0, 0x18, 1);
-            func_02062400(0, 0x18, 2);
+            SetLinkLevelButton(0, 0x18, 2);
             break;
         case 2:
             mUnk_10.SetButtonVisible(0, 0x17, 1);
             mUnk_10.SetButtonVisible(0, 0x18, 0);
-            func_02062400(0, 0x17, 1);
+            SetLinkLevelButton(0, 0x17, 1);
             break;
         case 3:
             mUnk_10.SetButtonVisible(0, 0x17, 1);
             mUnk_10.SetButtonVisible(0, 0x18, 0);
-            func_02062400(0, 0x17, 3);
+            SetLinkLevelButton(0, 0x17, 3);
             break;
     }
 }

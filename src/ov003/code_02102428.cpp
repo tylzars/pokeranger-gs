@@ -333,7 +333,7 @@ s32 func_ov003_021024f0(s32 *a0) {
     v1 = *a0;
     v2 = (data_ov003_02123148);
     v2->mUnk_e50 = SCENE_ID_SKY_TO_FIELD;
-    data_020bd518 = v1;
+    gSkyToFieldIndex = v1;
     v2->mUnk_e44 = 6;
     return 0;
 }
@@ -769,7 +769,7 @@ s32 func_ov003_02102e28(UnkS32x7 *a0) {
 s32 func_ov003_02102e44(s32 *a0) {
     CSkyContext *v1;
 
-    data_020c15a8.func_02063814(*a0);
+    gTutorialManage.LoadScript(*a0);
     v1 = data_ov003_02123148;
     v1->mUnk_e48 = v1->mUnk_e48 | 0x800;
     return 0;

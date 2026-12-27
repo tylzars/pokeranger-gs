@@ -537,7 +537,7 @@ void CFieldScene::func_v3() {
     s32 v3;
     s32 v4;
     s32 v5;
-    CActorManage *v6 = &data_020c15a8;
+    CActorManage *v6 = &gTutorialManage;
 
     v6->func_v3();
     v1 = mUnk_14;

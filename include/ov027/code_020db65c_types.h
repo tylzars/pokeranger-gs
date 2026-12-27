@@ -464,8 +464,8 @@ public:
 class CRangerNetScene : public CMultiPlayMenuScene {
 public:
     CRangerNetScene();
-    void func_02062458();
-    void func_02062598(s32 a1);
+    void RequestReset();
+    void SetUsesBlackFade(s32 a1);
     s32 func_ov027_020db0c4(s32 a);
     s32 func_ov027_020db370(s32 a);
     s32 func_ov027_020db43c();

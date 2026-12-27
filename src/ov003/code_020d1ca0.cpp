@@ -230,11 +230,11 @@ void CCaptureContext::func_ov003_020d1d38() {
     mUnk_c3 = 0;
     mUnk_c4 = 0;
     mUnk_c5 = 0;
-    ((CTutorialManage *) &data_020c15a8)->Setup();
+    ((CTutorialManage *) &gTutorialManage)->Setup();
     if (v2->mTutorialIndex > 0) {
-        data_020c15a8.func_02063814(v2->mTutorialIndex + 0x5e1);
-        data_020c15a8.func_0206394c("init");
-        data_020c15a8.func_02063894("main");
+        gTutorialManage.LoadScript(v2->mTutorialIndex + 0x5e1);
+        gTutorialManage.RunScriptFunction("init");
+        gTutorialManage.StartScriptFunction("main");
     }
     mUnk_58 = 0;
     mUnk_5c = 0;
@@ -423,7 +423,7 @@ void CCaptureContext::Term() {
     if (func_ov003_020d40cc()) {
         mUnk_08->func_v4();
         mUnk_08 = 0;
-        ((CTutorialManage *) &data_020c15a8)->ReleaseActors();
+        ((CTutorialManage *) &gTutorialManage)->ReleaseActors();
         gMessageWindow.ReleaseMessageWindow();
         data_020bd444.func_0205f410();
     } else {
@@ -510,7 +510,7 @@ static inline CCapturePlayer *func_ov003_020d2a64_inline(Unkov003_020e45d8 *a) {
 #pragma optimize_for_size on
 void CCaptureContext::func_ov003_020d2a64(s32 a1) {
     if (func_ov003_020d40cc()) {
-        ((CTutorialManage *) &data_020c15a8)->func_v6(a1);
+        ((CTutorialManage *) &gTutorialManage)->func_v6(a1);
         gMessageWindow.Update();
         mUnk_08->func_v5();
     } else {
@@ -848,7 +848,7 @@ void CCaptureContext::func_v8() {
     UnkStruct_020d5304 *v4;
 
     if (func_ov003_020d40cc()) {
-        ((CTutorialManage *) &data_020c15a8)->func_v3();
+        ((CTutorialManage *) &gTutorialManage)->func_v3();
         gMessageWindow.Draw();
     }
     v1 = mUnk_20;

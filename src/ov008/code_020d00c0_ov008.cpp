@@ -60,7 +60,7 @@
 
 CBrowserScene::CBrowserScene() {
     gSoundManager.func_02021d7c();
-    func_020601d4(&mUnk_2b98, &mUnk_2c);
+    SetPokemonDetailMenuManager(&mUnk_2b98, &mUnk_2c);
 }
 
 CBrowserScene::~CBrowserScene() {}
@@ -116,7 +116,7 @@ void CBrowserScene::InitGraphics() {
     SetBgPriority(3, 3);
     GX_SetVisiblePlane(0x17);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    func_020601dc(&mUnk_2b98);
+    InitPokemonDetailSubScreen(&mUnk_2b98);
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
 }
@@ -233,10 +233,10 @@ void CBrowserScene::LoadResource() {
     func_ov008_020d3024();
     func_ov008_020d30ac();
     gSaveData.SetSceneArg(1, -1);
-    mUnk_2b98.func_0206038c();
-    mUnk_2b98.func_02060640();
-    mUnk_2b98.func_02060750(mUnk_23b4[0]);
-    mUnk_2b98.func_0206084c();
+    mUnk_2b98.Init();
+    mUnk_2b98.InitContents();
+    mUnk_2b98.SetPokemonId(mUnk_23b4[0]);
+    mUnk_2b98.ReloadPokemon();
     func_ov008_020d3e74();
     mUnk_2c.SetScrollListEnabled(0);
     gScreenFaders.SetMinBrightness(0);
@@ -262,14 +262,14 @@ s32 CBrowserScene::func_v2() {
     if (mUnk_10 == -1) {
         if (gScreenFaders.IsFading(0) != 0) {
             mUnk_2c.Update(0x1000);
-            if (mUnk_2b98.mUnk_34 == 0 && mUnk_1c == 0) {
+            if (mUnk_2b98.mIsReloadPending == FALSE && mUnk_1c == 0) {
                 c = mUnk_23b4[mUnk_2c.GetScrollSelectedIndex()];
-                if (c != mUnk_2b98.mUnk_14) {
-                    mUnk_2b98.func_02060750(c);
+                if (c != mUnk_2b98.mPokemonId) {
+                    mUnk_2b98.SetPokemonId(c);
                     func_ov008_020d3e74();
                 }
-            } else if (mUnk_2b98.mUnk_34 == 1) {
-                mUnk_2b98.func_0206084c();
+            } else if (mUnk_2b98.mIsReloadPending == TRUE) {
+                mUnk_2b98.ReloadPokemon();
             }
             return -2;
         }
@@ -277,14 +277,14 @@ s32 CBrowserScene::func_v2() {
         mUnk_2c.SetScrollListEnabled(1);
     }
     mUnk_2c.Update(0x1000);
-    if (mUnk_2b98.mUnk_34 == 0 && mUnk_1c == 0) {
+    if (mUnk_2b98.mIsReloadPending == FALSE && mUnk_1c == 0) {
         c = mUnk_23b4[mUnk_2c.GetScrollSelectedIndex()];
-        if (c != mUnk_2b98.mUnk_14) {
-            mUnk_2b98.func_02060750(c);
+        if (c != mUnk_2b98.mPokemonId) {
+            mUnk_2b98.SetPokemonId(c);
             func_ov008_020d3e74();
         }
-    } else if (mUnk_2b98.mUnk_34 == 1) {
-        mUnk_2b98.func_0206084c();
+    } else if (mUnk_2b98.mIsReloadPending == TRUE) {
+        mUnk_2b98.ReloadPokemon();
     }
     func_ov008_020d286c();
     if (mUnk_2bd8 == 1) {
@@ -335,7 +335,7 @@ s32 CBrowserScene::func_v2() {
                     mUnk_14 = 1;
                     a->StartSeqArc(0xf1);
                     mUnk_1c = 1;
-                    mUnk_2b98.func_02060750(-1);
+                    mUnk_2b98.SetPokemonId(-1);
                     func_ov008_020d41c8();
                     func_ov008_020d3024();
                     return -2;
@@ -346,7 +346,7 @@ s32 CBrowserScene::func_v2() {
                     mUnk_14 = 2;
                     a->StartSeqArc(0xf1);
                     mUnk_1c = 2;
-                    mUnk_2b98.func_02060750(-1);
+                    mUnk_2b98.SetPokemonId(-1);
                     func_ov008_020d41c8();
                     func_ov008_020d3024();
                     return -2;
@@ -357,7 +357,7 @@ s32 CBrowserScene::func_v2() {
                     mUnk_14 = 3;
                     a->StartSeqArc(0xf1);
                     mUnk_1c = 3;
-                    mUnk_2b98.func_02060750(-1);
+                    mUnk_2b98.SetPokemonId(-1);
                     func_ov008_020d41c8();
                     func_ov008_020d3024();
                     return -2;
@@ -400,7 +400,7 @@ s32 CBrowserScene::func_v2() {
                     func_ov008_020d260c(d, d);
                 }
             } else {
-                mUnk_2b98.func_02060750(-1);
+                mUnk_2b98.SetPokemonId(-1);
                 func_ov008_020d41c8();
             }
             func_ov008_020d3024();
@@ -422,7 +422,7 @@ s32 CBrowserScene::func_v2() {
                     func_ov008_020d260c(d, d);
                 }
             } else {
-                mUnk_2b98.func_02060750(-1);
+                mUnk_2b98.SetPokemonId(-1);
                 func_ov008_020d41c8();
             }
             func_ov008_020d3024();

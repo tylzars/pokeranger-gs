@@ -107,7 +107,7 @@ void CMultiPlayQuestSelectScene::func_v22() {
     gCommuQuestTable.Load(0x24e7);
     gCommuQuestTable.NopCommuQuestTable();
     SetCurrentHeap(v1);
-    func_020624e4(0xe5);
+    LoadSoundGroup(0xe5);
     mUnk_2398->FindOrLoad(0x10000f2);
     mUnk_2398->FindOrLoad(0x10000f3);
     mUnk_2398->FindOrLoad(0x10000f4);
@@ -273,13 +273,13 @@ s32 CMultiPlayQuestSelectScene::func_v35() {
 s32 CMultiPlayQuestSelectScene::func_ov026_020dbbc0(s32 a1) {
     if (a1 != 0) {
         if (a1 == 1) {
-            func_020624f8(5);
+            StartSeqArc(5);
             mUnk_10.SetButtonAnimation(0, 1, 0);
             func_v36();
             func_v27(-4);
         }
     } else {
-        func_020624f8(6);
+        StartSeqArc(6);
         mUnk_10.SetButtonAnimation(0, 0, 1);
         func_v27(-3);
     }

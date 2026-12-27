@@ -68,12 +68,12 @@ CMultiPlayQuestSelectLeaderScene::CMultiPlayQuestSelectLeaderScene() {
 CMultiPlayQuestSelectLeaderScene::~CMultiPlayQuestSelectLeaderScene() {}
 
 void CMultiPlayQuestSelectLeaderScene::func_v22() {
-    data_020bd52c.func_02062904();
+    gBackupSlotBuffer.Init();
     CMultiPlayQuestSelectScene::func_v22();
 }
 
 void CMultiPlayQuestSelectLeaderScene::func_v23() {
-    data_020bd52c.func_0206297c();
+    gBackupSlotBuffer.Release();
     if (mUnk_2414 != 0) {
         delete[] mUnk_2414;
         mUnk_2414 = 0;
@@ -118,7 +118,7 @@ void CMultiPlayQuestSelectLeaderScene::func_v32(s32 a1, s32 a2) {
     mUnk_10.ClearLabelArea(0, 0xa, 0, 0, a1 << 4, 0xb0, 0x10);
     if (a2 < mUnk_241c) {
         v1 = mUnk_2414[a2];
-        v2 = func_02062760(v1);
+        v2 = GetMultiQuestKind(v1);
         func_ov026_020dbc54(v2, a1);
         v3 = gSaveData.GetMultiQuestState(v1) > 2;
         if (v3 != 0) {
@@ -161,7 +161,7 @@ void CMultiPlayQuestSelectLeaderScene::func_ov026_020dc144() {
     do {
         v3 = 0;
         if (v1 == 0x18) {
-            data_020bd52c.func_020629b8();
+            gBackupSlotBuffer.ResetState();
             v3 = *flag == 1;
         } else if (gd32c->GetMultiQuestState(v1) != 0) {
             v3 = 1;

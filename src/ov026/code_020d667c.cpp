@@ -207,7 +207,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
     mUnk_04->ReloadObjFiles(1, mUnk_1c, c * 4 + 0xe4a, c * 4 + 0xe49, c * 4 + 0xe4b, c * 4 + 0xe4c, -2);
     if (a1 != 0) {
         Unk0205f25c *s = q->func_0205f25c(a2);
-        s32 e = func_02062858(a2);
+        s32 e = FindMultiPartnerIndex(a2);
         s32 f = s->mUnk_32;
         s32 g = s->mUnk_30;
         mUnk_04->PrintLabelText(1, 3, mUnk_08->GetMessage(0x0100010c, s->mUnk_2e), 32, 0, 1, 1, 1);
@@ -291,7 +291,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
     s32 v12;
 
     v1 = &gSaveData;
-    v2 = func_02062858(a1);
+    v2 = FindMultiPartnerIndex(a1);
     mUnk_24[0]->func_ov026_020d03c8(a2);
     if (a2 == 5) {
         mUnk_04->SetButtonVisible(1, 0x11, 0);
@@ -366,7 +366,7 @@ s32 CMultiPlayPartnerInfo::func_ov026_020d7c08() {
     s32 v7;
 
     v1 = gSaveData.GetMultiPartnerPokemonId();
-    v2 = func_02062858(v1);
+    v2 = FindMultiPartnerIndex(v1);
     v3 = data_020bd4c0.func_0205f578(v2);
     v4 = gPokemonSkillTable.GetEntry(FindPokemonSkillIndex((u16) v1, 7));
     v5 = v3->func_ov026_020d7d48(gSaveData.GetMultiPartnerThirdLevel(v2)) << 7;

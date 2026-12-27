@@ -194,12 +194,12 @@ void CMultiPlayQuestStartScene::func_v22() {
     gCommuQuestTable.Load(0x24e7);
     gCommuQuestTable.NopCommuQuestTable();
     SetCurrentHeap(v1);
-    func_020624e4(0x111);
-    func_020624e4(0x112);
+    LoadSoundGroup(0x111);
+    LoadSoundGroup(0x112);
     mUnk_2398->FindOrLoad(0x1000112);
     mUnk_2398->FindOrLoad(0x10000f4);
     mUnk_10.StartLoadMenu(0, 0x138c, 0x1500, 0x1800, 0, 1, 0);
-    a = ((func_02062760(mUnk_23cc) << 1) * 4 << 2) + 0x5000000;
+    a = ((GetMultiQuestKind(mUnk_23cc) << 1) * 4 << 2) + 0x5000000;
     MIi_CpuCopy32((void *) a, (void *) HW_BG_PLTT, 0x20);
     mUnk_10.InitLabelTextBox(0, 5, 0, 0x1000115, -1, -1);
     mUnk_10.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
@@ -249,7 +249,7 @@ void CMultiPlayQuestStartScene::func_v22() {
     mUnk_10.StartComponentMove(0, 6, 8, 0xc5, 1);
     func_ov026_020ddc28(0);
     if (mUnk_23d0 > 1) {
-        func_02062400(0, 0xa, 0);
+        SetLinkLevelButton(0, 0xa, 0);
         return;
     }
     mUnk_10.SetButtonVisible(0, 0xa, 0);
@@ -282,7 +282,7 @@ void CMultiPlayQuestStartScene::func_v24() {
     v1 = gCommuDataManager;
     switch (mUnk_23c8) {
         case 0:
-            func_02062474(0x53, 0x52);
+            StartSeqIfStopped(0x53, 0x52);
             v2 = 0;
             if (v1 != NULL) {
                 v2 = v1->GetAid();
@@ -291,10 +291,10 @@ void CMultiPlayQuestStartScene::func_v24() {
                 v2 = 0;
             }
             if (mUnk_240c.mUnk_00.mUnk_00[v2] == 0) {
-                func_020624f8(0x36);
+                StartSeqArc(0x36);
                 func_ov026_020ddc28(1);
             } else {
-                func_020624f8(0x37);
+                StartSeqArc(0x37);
                 func_ov026_020ddc28(2);
             }
             break;
@@ -340,7 +340,7 @@ void CMultiPlayQuestStartScene::func_v24() {
             break;
         case 5:
             if (mUnk_2428->func_ov026_020d1418() != 0) {
-                func_0206250c(0x156);
+                StopSeqArc(0x156);
                 func_ov026_020ddc28(6);
             } else {
                 mUnk_2428->func_ov026_020d133c();

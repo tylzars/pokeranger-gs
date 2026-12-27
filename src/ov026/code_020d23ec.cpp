@@ -121,9 +121,9 @@ void CMultiPlayQuestDictionaryScene::func_v21() {
 void CMultiPlayQuestDictionaryScene::func_v22() {
     COBJText *v1;
 
-    func_020624e4(0xe5);
-    func_020624e4(0x1fb);
-    func_02062474(0x31, 0x30);
+    LoadSoundGroup(0xe5);
+    LoadSoundGroup(0x1fb);
+    StartSeqIfStopped(0x31, 0x30);
     mUnk_23d8 = new s32 *[2];
     mUnk_2398->FindOrLoad(0x10000ec);
     mUnk_2398->FindOrLoad(0x10000ed);
@@ -471,11 +471,11 @@ s32 CMultiPlayQuestDictionaryScene::func_ov026_020d33d4() {
 s32 CMultiPlayQuestDictionaryScene::func_ov026_020d3530(s32 a1) {
     switch (a1) {
         case 4:
-            func_020624f8(0xe6);
+            StartSeqArc(0xe6);
             func_ov026_020d3668(1);
             break;
         case 0:
-            func_020624f8(0xe7);
+            StartSeqArc(0xe7);
             mUnk_10.SetButtonAnimation(0, 0, 1);
             if (mUnk_23c8 == 0) {
                 func_v27(SCENE_ID_FIELD);
@@ -485,13 +485,13 @@ s32 CMultiPlayQuestDictionaryScene::func_ov026_020d3530(s32 a1) {
             break;
         case 0x17:
             if (func_ov026_020d2ddc(0, 1) != 0) {
-                func_020624f8(0xf1);
+                StartSeqArc(0xf1);
                 mUnk_240c = 1;
             }
             break;
         case 0x18:
             if (func_ov026_020d2ddc(1, 1) != 0) {
-                func_020624f8(0xf1);
+                StartSeqArc(0xf1);
                 mUnk_240c = 1;
             }
             break;
@@ -629,7 +629,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3b94() {
     if (func_ov026_020d3b5c() == 0) {
         return;
     }
-    func_020624f8(0xf1);
+    StartSeqArc(0xf1);
     mUnk_10.SetButtonAnimation(0, 0x15, 3);
     mUnk_10.SetComponentPosition(0, 0xe, 0, 0xa7);
     mUnk_2404 = 5;
@@ -641,7 +641,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3c14() {
     if (func_ov026_020d3b78() == 0) {
         return;
     }
-    func_020624f8(0xf1);
+    StartSeqArc(0xf1);
     mUnk_10.SetButtonAnimation(0, 0x16, 1);
     mUnk_10.SetComponentPosition(0, 0xf, 0x98, 0xa7);
     mUnk_2408 = 5;

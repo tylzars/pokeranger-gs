@@ -190,7 +190,7 @@ void CMultiPlayQuestFailureScene::func_v22() {
     CCommuDataManager *v1;
     s32 v2;
 
-    func_020624e4(0xd1);
+    LoadSoundGroup(0xd1);
     mUnk_2398->FindOrLoad(0x10000f6);
     mUnk_2398->FindOrLoad(0x10000ef);
     mUnk_10.StartLoadMenu(1, 0x13ae, 0x3000, 0x4000, 0, 1, 0);
@@ -409,7 +409,7 @@ void CMultiPlayQuestFailureScene::func_v24() {
             break;
         case 9:
             if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(1) || mUnk_23c4->GetPressedButtonId(1) == 0) {
-                func_020624f8(0x16f);
+                StartSeqArc(0x16f);
                 mUnk_23c4->SetButtonAnimation(0, 0, 1);
                 mUnk_23c4->SetComponentPosition(0, 1, 0x48, 0xaa);
                 func_v27(-3);

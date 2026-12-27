@@ -87,9 +87,9 @@ void CMultiPlayPartnerSelectScene::func_v22() {
 
     data_ov026_020e6d70.func_ov026_020da410();
     data_ov026_020e6d70.func_ov026_020da420(0x100011a);
-    func_020624e4(0xe5);
-    func_020624e4(0x1fb);
-    func_02062474(0x31, 0x30);
+    LoadSoundGroup(0xe5);
+    LoadSoundGroup(0x1fb);
+    StartSeqIfStopped(0x31, 0x30);
     v1 = data_ov026_020e6d70.mUnk_00.GetRowCount();
     mUnk_23e4 = v1;
     v2 = v1 * 0x4;
@@ -386,26 +386,26 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d4f2c(s32 a1) {
                 func_ov026_020d5d18();
             }
             if (func_ov026_020d5b9c(0) != 0) {
-                func_020624f8(0xf1);
+                StartSeqArc(0xf1);
             }
             break;
         case 8:
             if (func_ov026_020d5b9c(v1) != 0) {
-                func_020624f8(0xf1);
+                StartSeqArc(0xf1);
             }
             break;
         case 9:
             if (func_ov026_020d5b9c(3) != 0) {
-                func_020624f8(0xf1);
+                StartSeqArc(0xf1);
             }
             break;
         case 0xa:
             if (func_ov026_020d5b9c(2) != 0) {
-                func_020624f8(0xf1);
+                StartSeqArc(0xf1);
             }
             break;
         case 0xd:
-            func_020624f8(0xe6);
+            StartSeqArc(0xe6);
             mUnk_10.SetButtonAnimation(0, 0xd, v1);
             if (mUnk_2400 == 1) {
                 func_ov026_020d54d0(mUnk_25e4 - 2);
@@ -415,7 +415,7 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d4f2c(s32 a1) {
             func_ov026_020d5b9c(4);
             break;
         case 0:
-            func_020624f8(6);
+            StartSeqArc(6);
             mUnk_10.SetButtonAnimation(0, 0, v1);
             func_ov026_020d664c();
             func_v27(v1);
@@ -443,7 +443,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d50d8(s32 a1) {
         if (mUnk_23e8 <= 0) {
             return;
         }
-        func_020624f8(4);
+        StartSeqArc(4);
         mUnk_10.QueueScreenCopy(0, 0x4f);
         mUnk_10.SetComponentPosition(0, 0x10, 0x10, 0xa9);
         gSaveData.SetSceneArg(0, (s16) mUnk_23e0[mUnk_23dc]);
@@ -457,17 +457,17 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d50d8(s32 a1) {
         if (mUnk_23e8 <= 0) {
             return;
         }
-        func_020624f8(5);
+        StartSeqArc(5);
         mUnk_10.QueueScreenCopy(0, 0x52);
         mUnk_10.SetComponentPosition(0, 0x11, 0xa0, 0xa9);
-        gSaveData.SetMultiPartner(func_02062858(mUnk_23e0[mUnk_23dc]));
+        gSaveData.SetMultiPartner(FindMultiPartnerIndex(mUnk_23e0[mUnk_23dc]));
         func_ov026_020d664c();
         func_v27(SCENE_ID_FIELD);
     } else if (a1 >= 2 && a1 <= 0xb) {
         if (a1 > 0xa) {
             return;
         }
-        func_020624f8(0xf2);
+        StartSeqArc(0xf2);
         func_ov026_020d63dc(a1);
     } else if (a1 >= 0xc && a1 <= 0x1d) {
         if (mUnk_2400 == 2) {
@@ -477,7 +477,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d50d8(s32 a1) {
         } else if ((a1 - 0xc) >= 0x11) {
             return;
         }
-        func_020624f8(0xf2);
+        StartSeqArc(0xf2);
         func_ov026_020d645c(a1);
     }
 }
@@ -574,7 +574,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d54d0(s32 a1) {
     for (v4 = 0; v4 < v1->mUnk_23e4; v4++) {
         struct UnkU16x3 *v7 = (struct UnkU16x3 *) data_ov026_020e6d70.func_ov026_020da454(v4);
         v8 = (a1 != -1 && v1->mUnk_2400 == 1) ? v7->mUnk_02 : v7->mUnk_00;
-        v9 = func_02062858(v8);
+        v9 = FindMultiPartnerIndex(v8);
         v10 = data_020bd37c.func_0205f25c(v8);
         v18 = (a1 == -1 || (v1->mUnk_2400 == 1 && a1 == v7->mUnk_04) || (v1->mUnk_2400 == 3 && a1 == v10->mUnk_32) ||
                (v1->mUnk_2400 == 2 && a1 + 1 == v10->mUnk_30))
@@ -634,7 +634,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d56ac(s32 a1, s32 a2) {
     if (a2 < mUnk_23e8) {
         v1 = &gSaveData;
         v2 = mUnk_23e0[a2];
-        v3 = func_02062858(v2);
+        v3 = FindMultiPartnerIndex(v2);
         if (v2 == 0x301) {
             v5 = mUnk_2398->GetMessage(0x10000fe, 0x26);
             v6 = 1;
@@ -679,7 +679,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d597c() {
     s32 v1 = mUnk_2400 == 0 && mUnk_23e8 > 0;
 
     if (v1) {
-        u32 v2 = gSaveData.IsMultiPartnerUnlocked(func_02062858(mUnk_23e0[mUnk_23dc]));
+        u32 v2 = gSaveData.IsMultiPartnerUnlocked(FindMultiPartnerIndex(mUnk_23e0[mUnk_23dc]));
         v1 = v1 && v2 != 0;
     }
     mUnk_2634 = 1;
@@ -699,7 +699,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d5a04() {
         v3 = 0;
     }
     if (v1) {
-        v4 = (MenuManager *) gSaveData.IsMultiPartnerUnlocked(func_02062858(mUnk_23e0[mUnk_23dc]));
+        v4 = (MenuManager *) gSaveData.IsMultiPartnerUnlocked(FindMultiPartnerIndex(mUnk_23e0[mUnk_23dc]));
         if (v3 && v4) {
             v3 = 1;
         } else {

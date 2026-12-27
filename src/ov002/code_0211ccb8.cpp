@@ -584,9 +584,9 @@ s32 func_ov002_0211d654(s32 *a0) {
     s32 v1;
 
     v1 = *a0;
-    CTutorialManage *p = &data_020c15a8;
+    CTutorialManage *p = &gTutorialManage;
     p->Setup();
-    data_020c15a8.func_02063814(v1);
+    gTutorialManage.LoadScript(v1);
     return 0;
 }
 
@@ -598,12 +598,12 @@ s32 func_ov002_0211d684(void) {
 }
 
 s32 func_ov002_0211d6ac(struct Unkov002_0211ccb8 *a0) {
-    data_020c15a8.func_02063894(a0->mUnk_00);
+    gTutorialManage.StartScriptFunction(a0->mUnk_00);
     return 0;
 }
 
 s32 func_ov002_0211d6c8(void) {
-    data_020c15a8.func_02063264();
+    gTutorialManage.ReleaseTutorial();
     return 0;
 }
 

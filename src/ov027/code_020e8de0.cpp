@@ -596,10 +596,10 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             break;
         case 20:
             for (; mUnk_8c8 < 7; mUnk_8c8++) {
-                Unk020628b4 *v0 = &data_020bd52c;
+                BackupSlotBuffer *v0 = &gBackupSlotBuffer;
 
-                if (func_02062c5c((s32) v0, mUnk_8c8, mUnk_8bc)) {
-                    v0->func_020629b8();
+                if (ReadChapterExFile((s32) v0, mUnk_8c8, mUnk_8bc)) {
+                    v0->ResetState();
                     mUnk_8b0 = 21;
                     break;
                 }
@@ -610,10 +610,10 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             }
             break;
         case 21: {
-            s32 v0 = data_020bd52c.func_020629c8(mUnk_8c8);
+            s32 v0 = gBackupSlotBuffer.UpdateSave(mUnk_8c8);
 
             if (v0 != 0) {
-                if (v0 == 1) {
+                if (v0 == BACKUP_SLOT_RESULT_DONE) {
                     mUnk_8c8++;
                     mUnk_8b0 = 20;
                 } else {

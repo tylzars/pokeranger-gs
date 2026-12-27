@@ -119,14 +119,14 @@ public:
     virtual s32 func_v2();
 };
 
-struct Unk0209c53c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ const char *mUnk_0c;
+struct SkyToFieldEntry {
+    /* 0 */ s32 mMapId;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mY;
+    /* c */ const char *mScriptFunction;
 };
 
-extern const struct Unk0209c53c data_0209c53c[59];
-extern s32 data_020a8c90[];
+extern const struct SkyToFieldEntry gSkyToFieldTable[59];
+extern s32 gSubMapMarkerPositions[];
 extern struct CaptureData gCaptureData;
-extern s32 data_020bd518;
+extern s32 gSkyToFieldIndex;

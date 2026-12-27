@@ -68,9 +68,9 @@ void CMultiPlayModeSelectScene::func_v21() {
 
 void CMultiPlayModeSelectScene::func_v22() {
     CMultiPlayModeSelectScene *a0 = this;
-    a0->func_020624e4(0xe5);
-    a0->func_020624e4(0x1fb);
-    a0->func_02062474(0x33, 0x32);
+    a0->LoadSoundGroup(0xe5);
+    a0->LoadSoundGroup(0x1fb);
+    a0->StartSeqIfStopped(0x33, 0x32);
     a0->mUnk_2398->FindOrLoad(0x1000111);
     a0->mUnk_10.StartLoadMenu(0, 0x137f, 0x1500, 0x6000, 0, 1, 0);
     a0->mUnk_10.StartLoadMenu(1, 0x1380, 0x300, 0x8000, 0, 1, 0);
@@ -111,22 +111,22 @@ s32 CMultiPlayModeSelectScene::func_ov026_020dadc0() {
     } else if ((u16) (v2 & 0x40) != 0) {
         if (this->mUnk_10.IsButtonVisible(0, 7) != 0) {
             if (mUnk_10.GetComponentY(0, 7) != 0x27) {
-                func_020624f8(0xf2);
+                StartSeqArc(0xf2);
                 (&mUnk_10)->SetComponentPosition(0, 7, 0x36, 0x27);
             }
         } else {
-            func_020624f8(0xf2);
+            StartSeqArc(0xf2);
             mUnk_10.SetButtonVisible(0, 7, v1);
             mUnk_10.SetComponentPosition(0, 7, 0x36, 0x57);
         }
     } else if ((u16) (v2 & 0x80) != 0) {
         if (this->mUnk_10.IsButtonVisible(0, 7) != 0) {
             if (mUnk_10.GetComponentY(0, 7) != 0x57) {
-                func_020624f8(0xf2);
+                StartSeqArc(0xf2);
                 (&mUnk_10)->SetComponentPosition(0, 7, 0x36, 0x57);
             }
         } else {
-            func_020624f8(0xf2);
+            StartSeqArc(0xf2);
             mUnk_10.SetButtonVisible(0, 7, v1);
             mUnk_10.SetComponentPosition(0, 7, 0x36, 0x27);
         }
@@ -142,21 +142,21 @@ s32 CMultiPlayModeSelectScene::func_ov026_020dafbc(s32 a1) {
     v1 = 1;
     switch (a1) {
         case 1:
-            func_020624f8(5);
+            StartSeqArc(5);
             mUnk_10.SetButtonAnimation(0, 1, 1);
             mUnk_10.SetButtonAnimation(0, 2, 0);
             mUnk_10.SetComponentPosition(0, 7, 0x36, 0x27);
             func_v27(SCENE_ID_MULTI_PLAY_DEOKISIS_CHECK);
             break;
         case 2:
-            func_020624f8(5);
+            StartSeqArc(5);
             mUnk_10.SetButtonAnimation(0, v1, 0);
             mUnk_10.SetButtonAnimation(0, 2, v1);
             mUnk_10.SetComponentPosition(0, 7, 0x36, 0x57);
             func_v27(SCENE_ID_MULTI_PLAY_QUEST_SELECT_MEMBER);
             break;
         case 0:
-            func_020624f8(6);
+            StartSeqArc(6);
             mUnk_10.SetButtonAnimation(0, 0, v1);
             func_v27(v1);
             break;

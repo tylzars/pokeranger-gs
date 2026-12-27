@@ -186,7 +186,7 @@ void CMultiPlayCaptureInfo::func_ov026_020de66c() {
 
     mUnk_04->ClearLabel(1, 3, 0);
     mUnk_04->ClearLabel(1, 0xc, 0);
-    v1 = func_02062858(mUnk_5c.mY);
+    v1 = FindMultiPartnerIndex(mUnk_5c.mY);
     v2 = data_020bd37c.func_0205f25c(mUnk_5c.mY);
     mUnk_04->SetExtObjVisible(1, 0x15, 1);
     mUnk_04->SetExtObjVisible(1, 0x1e, 1);
@@ -232,7 +232,7 @@ void CMultiPlayCaptureInfo::func_ov026_020de84c() {
             mUnk_04->ClearLabel(1, v3 + 0xc, 0);
             if (v6 != v4) {
                 v7 = mUnk_1c.mUnk_00[v5].mY;
-                v8 = func_02062858(v7);
+                v8 = FindMultiPartnerIndex(v7);
                 v9 = data_020bd37c.func_0205f25c(v7);
                 mUnk_04->SetExtObjVisible(1, v3 + 0x15, 1);
                 mUnk_04->SetExtObjVisible(1, v3 + 0x1e, 1);

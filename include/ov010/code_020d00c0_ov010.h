@@ -34,7 +34,7 @@ public:
     /* 2454 */ s32 mUnk_2454;
     /* 2458 */ s32 mUnk_2458;
     /* 245c */ s32 mUnk_245c;
-    /* 2460 */ UnkStruct_020601cc mUnk_2460;
+    /* 2460 */ PokemonDetail mUnk_2460;
 };
 
 extern s32 data_ov010_020d1b08[];

@@ -64,88 +64,92 @@ static inline struct CapturePokemonEntry *func_02061940_inline2(struct CaptureDa
 }
 
 s32 CCaptureToFieldScene::func_v2() {
-    struct CaptureOutcome *w = &gCaptureData.mOutcome;
-    SaveData *d = &gSaveData;
-    struct CaptureData *g = &gCaptureData;
-    struct CaptureRecordUpdate *s = &w->mRecordUpdate;
-    if (w->mResult != 4) {
-        u8 v1 = g->mSetup.mUnk_10;
-        for (s32 v2 = 6; v2 >= 0; v2--) {
-            if (s->mIsPartyRemoved[v2] != 0) {
-                RemovePartyPokemonAt(d, v2, func_02061940_inline(v1));
+    struct CaptureOutcome *outcome = &gCaptureData.mOutcome;
+    SaveData *saveData = &gSaveData;
+    struct CaptureData *captureData = &gCaptureData;
+    struct CaptureRecordUpdate *recordUpdate = &outcome->mRecordUpdate;
+    if (outcome->mResult != 4) {
+        u8 mapKind = captureData->mSetup.mUnk_10;
+        for (s32 position = 6; position >= 0; position--) {
+            if (recordUpdate->mIsPartyRemoved[position] != 0) {
+                RemovePartyPokemonAt(saveData, position, func_02061940_inline(mapKind));
             }
         }
-        Set48(w->mRecordUpdate.mUnk_0b);
-        if (w->mResult == 1) {
-            for (u32 v4 = 0; v4 < g->mPokemonCount; v4++) {
-                Unk0205f25c *v6 = data_020bd37c.func_0205f25c(func_02061940_inline2(g, v4)->mPokemonId);
-                s32 v7 = func_02061940_inline2(g, v4)->mUnk_00;
-                if (v7 != 0) {
-                    gSaveData.GetSaveValue_inline()->mUnk_1ce8 |= 1 << (u16) v7;
-                    if (v1 != 0xff) {
-                        s32 v8 = w->mUnk_04;
+        Set48(outcome->mRecordUpdate.mUnk_0b);
+        if (outcome->mResult == 1) {
+            for (u32 pokemonIndex = 0; pokemonIndex < captureData->mPokemonCount; pokemonIndex++) {
+                Unk0205f25c *pokemonRow =
+                    data_020bd37c.func_0205f25c(func_02061940_inline2(captureData, pokemonIndex)->mPokemonId);
+                s32 objectId = func_02061940_inline2(captureData, pokemonIndex)->mUnk_00;
+                if (objectId != 0) {
+                    gSaveData.GetSaveValue_inline()->mUnk_1ce8 |= 1 << (u16) objectId;
+                    if (mapKind != 0xff) {
+                        s32 v8 = outcome->mUnk_04;
                         if (v8 != 0) {
-                            d->AddPartyPokemon(func_02061940_inline2(g, v4)->mPokemonId,
-                                               func_02061940_inline2(g, v4)->mUnk_00, func_02061940_inline(v1));
+                            saveData->AddPartyPokemon(func_02061940_inline2(captureData, pokemonIndex)->mPokemonId,
+                                                      func_02061940_inline2(captureData, pokemonIndex)->mUnk_00,
+                                                      func_02061940_inline(mapKind));
                         }
                     }
                 }
-                d->AddCaptureCount(v6->mUnk_2e, 1);
-                if (s->mUnk_09 == 6 && d->GetBrowserState(v6->mUnk_2e) != 6) {
-                    d->AddCustomPoints(1);
+                saveData->AddCaptureCount(pokemonRow->mUnk_2e, 1);
+                if (recordUpdate->mUnk_09 == 6 && saveData->GetBrowserState(pokemonRow->mUnk_2e) != 6) {
+                    saveData->AddCustomPoints(1);
                 }
-                d->SetBrowserState(v6->mUnk_2e, s->mUnk_09, 0);
+                saveData->SetBrowserState(pokemonRow->mUnk_2e, recordUpdate->mUnk_09, 0);
             }
-            d->SetLevel(s->mUnk_04);
-            d->SetLevelPoints(s->mUnk_00);
-            d->func_0205db34(s->mUnk_0a);
+            saveData->SetLevel(recordUpdate->mUnk_04);
+            saveData->SetLevelPoints(recordUpdate->mUnk_00);
+            saveData->func_0205db34(recordUpdate->mUnk_0a);
         } else {
-            d->mFlags = (d->mFlags & ~1) | 1;
-            d->func_0205db34(0);
-            for (u32 v10 = 0; v10 < g->mPokemonCount; v10++) {
-                d->SetBrowserState((data_020bd37c.func_0205f25c(func_02061940_inline2(g, v10)->mPokemonId))->mUnk_2e, 2,
-                                   0);
+            saveData->mFlags = (saveData->mFlags & ~1) | 1;
+            saveData->func_0205db34(0);
+            for (u32 pokemonIndex = 0; pokemonIndex < captureData->mPokemonCount; pokemonIndex++) {
+                saveData->SetBrowserState(
+                    (data_020bd37c.func_0205f25c(func_02061940_inline2(captureData, pokemonIndex)->mPokemonId))
+                        ->mUnk_2e,
+                    2, 0);
             }
         }
-        d->SetGaugeValue(s->mUnk_05);
-        Set3e(s->mUnk_07);
-        return d->GetPartyCount(func_02061940_inline(v1)) >= 8 ? SCENE_ID_RELEASE : SCENE_ID_FIELD;
+        saveData->SetGaugeValue(recordUpdate->mUnk_05);
+        Set3e(recordUpdate->mUnk_07);
+        return saveData->GetPartyCount(func_02061940_inline(mapKind)) >= 8 ? SCENE_ID_RELEASE : SCENE_ID_FIELD;
     }
     return SCENE_ID_FIELD;
 }
 
 s32 CCaptureToFieldSceneP::func_v2() {
-    CaptureData *v1;
-    SaveData *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    SaveData *v6;
+    CaptureData *captureData;
+    SaveData *saveData;
+    s32 position;
+    s32 mapKind;
+    s32 party;
+    SaveData *save;
 
-    v1 = &gCaptureData;
-    v2 = &gSaveData;
-    if (v1->mOutcome.mResult != 4) {
-        v4 = v1->mSetup.mUnk_10;
-        for (v3 = 6; v3 >= 0; v3--) {
-            switch (v4) {
+    captureData = &gCaptureData;
+    saveData = &gSaveData;
+    if (captureData->mOutcome.mResult != 4) {
+        mapKind = captureData->mSetup.mUnk_10;
+        for (position = 6; position >= 0; position--) {
+            switch (mapKind) {
                 case 1:
-                    v5 = 1;
+                    party = 1;
                     break;
                 case 7:
-                    v5 = 2;
+                    party = 2;
                     break;
                 case 0xa:
-                    v5 = 3;
+                    party = 3;
                     break;
                 default:
-                    v5 = 0;
+                    party = 0;
                     break;
             }
-            RemovePartyPokemonAt(v2, v3, v5);
+            RemovePartyPokemonAt(saveData, position, party);
         }
-        v2->SetGaugeValue(0);
-        v6 = &gSaveData;
-        v6->mBlock->mUnk_3e[v6->mWordOffset].mUnk_00 = 0;
+        saveData->SetGaugeValue(0);
+        save = &gSaveData;
+        save->mBlock->mUnk_3e[save->mWordOffset].mUnk_00 = 0;
     }
     return SCENE_ID_FIELD;
 }

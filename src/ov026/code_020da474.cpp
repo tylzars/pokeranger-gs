@@ -90,8 +90,8 @@ void CMultiPlayDeokisisCheckScene::func_v22() {
     a0->mUnk_23c8.UnloadCharFile();
     a0->mUnk_23c8.UnloadScreenFile();
     a0->mUnk_23c8.UnloadPaletteFile();
-    data_020bd52c.func_02062904();
-    data_020bd52c.func_020629b8();
+    gBackupSlotBuffer.Init();
+    gBackupSlotBuffer.ResetState();
     gCommuData.mUnk_126a = 0;
     a0->func_ov026_020daad0(0);
 }
@@ -104,7 +104,7 @@ void CMultiPlayDeokisisCheckScene::ReleaseResource() {
 }
 
 void CMultiPlayDeokisisCheckScene::func_v23() {
-    data_020bd52c.func_0206297c();
+    gBackupSlotBuffer.Release();
 }
 
 void CMultiPlayDeokisisCheckScene::func_v24() {
@@ -115,22 +115,22 @@ void CMultiPlayDeokisisCheckScene::func_v24() {
     v3->Update();
     switch (mUnk_23c4) {
         case 0:
-            v1 = data_020bd52c.func_02062b88(6);
+            v1 = gBackupSlotBuffer.UpdateHeaderCheck(6);
             if (v1 == 0) {
                 return;
             }
-            if (v1 == 1) {
+            if (v1 == BACKUP_SLOT_RESULT_DONE) {
                 func_ov026_020daad0(1);
-            } else if (v1 == -2) {
+            } else if (v1 == BACKUP_SLOT_RESULT_NO_DATA) {
                 func_ov026_020daad0(2);
-            } else if (v1 == -3) {
+            } else if (v1 == BACKUP_SLOT_RESULT_BAD_CHECKSUM) {
                 func_ov026_020daad0(1);
             } else {
                 func_ov026_020daad0(9);
             }
             break;
         case 1:
-            switch (data_020bd52c.func_02062d28(&v2)) {
+            switch (gBackupSlotBuffer.LoadEncrypted(&v2)) {
                 case 0:
                     gCommuData.mUnk_126a = 1;
                     MI_CpuCopy8(v2, gCommuData.mUnk_1254, 0x16);
@@ -166,7 +166,7 @@ void CMultiPlayDeokisisCheckScene::func_v24() {
             func_ov026_020daad0(5);
             break;
         case 5:
-            if (data_020bd52c.func_02062b04(6) == 0) {
+            if (gBackupSlotBuffer.UpdateErase(6) == 0) {
                 return;
             }
             func_ov026_020daad0(6);

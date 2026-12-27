@@ -60,14 +60,14 @@
 #include "code_02085380.h"
 #include "gx_inlines.h"
 
-CMultiPlayMenuScene::CMultiPlayMenuScene(s32 a1) {
+CMultiPlayMenuScene::CMultiPlayMenuScene(s32 usesFade) {
     mUnk_23a0 = -1;
     mUnk_23a4 = 0;
     mUnk_23a8 = 0;
     mUnk_23ac = 0;
     mUnk_23b0 = -1;
     mUnk_23b4 = 5;
-    mUnk_23b8 = a1;
+    mUnk_23b8 = usesFade;
     mUnk_23bc = 1;
     mUnk_23c0 = 0;
     mUnk_2398 = &gMessageFiles;
@@ -87,7 +87,7 @@ void CMultiPlayMenuScene::InitGraphics() {
     func_v19();
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
-    func_020625b0();
+    StartFadeIn();
 }
 
 void CMultiPlayMenuScene::LoadResource() {
@@ -122,107 +122,107 @@ void CMultiPlayMenuScene::func_v16() {
 }
 
 void CMultiPlayMenuScene::func_v17() {
-    BgControl b28;
-    struct BgControlParams b0;
+    BgControl bgControl;
+    struct BgControlParams bgParams;
 
-    b28.SetBg(0);
-    b0.SetControl_inline();
-    b0.mKind = BG_KIND_TEXT;
-    b0.mSizeCode = 2;
-    b0.mScreenBase = 0;
-    b0.mCharBase = 3;
-    b0.mColorMode = 0;
-    b0.mColorMode = 0;
-    b28.SetControl(&b0);
-    b28.SetBg(1);
-    b0.SetControl_inline();
-    b0.mKind = BG_KIND_TEXT;
-    b0.mSizeCode = 2;
-    b0.mScreenBase = 1;
-    b0.mCharBase = 1;
-    b0.mColorMode = 0;
-    b28.SetControl(&b0);
-    b28.SetBg(2);
-    b0.SetControl_inline();
-    b0.mKind = BG_KIND_TEXT;
-    b0.mSizeCode = 2;
-    b0.mScreenBase = 2;
-    b0.mCharBase = 1;
-    b0.mColorMode = 0;
-    b28.SetControl(&b0);
-    b28.SetBg(3);
-    b0.SetControl_inline();
-    b0.mKind = BG_KIND_TEXT;
-    b0.mSizeCode = 2;
-    b0.mScreenBase = 3;
-    b0.mCharBase = 1;
-    b0.mColorMode = 0;
-    b28.SetControl(&b0);
+    bgControl.SetBg(0);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0;
+    bgParams.mCharBase = 3;
+    bgParams.mColorMode = 0;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(1);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 1;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(2);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 2;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(3);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 3;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
 }
 
 void CMultiPlayMenuScene::func_v18() {
-    BgControl sp1c;
-    struct BgControlParams sp0;
+    BgControl bgControl;
+    struct BgControlParams bgParams;
 
-    sp1c.SetBg(4);
-    sp0.SetControl_inline();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 0;
-    sp0.mCharBase = 1;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
-    sp1c.SetBg(5);
-    sp0.SetControl_inline();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 1;
-    sp0.mCharBase = 1;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
-    sp1c.SetBg(6);
-    sp0.SetControl_inline();
-    sp0.mColorMode = 0;
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 2;
-    sp0.mCharBase = 1;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
-    sp1c.SetBg(7);
-    sp0.SetControl_inline();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 3;
-    sp0.mCharBase = 1;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
+    bgControl.SetBg(4);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(5);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 1;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(6);
+    bgParams.SetControl_inline();
+    bgParams.mColorMode = 0;
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 2;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(7);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 3;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
 }
 
 s32 CMultiPlayMenuScene::func_v2() {
-    s32 v1;
+    s32 linkLevel;
 
     mUnk_10.Update(0x1000);
-    if (func_020626d0()) {
+    if (IsFading()) {
         return -2;
     }
     if (mUnk_23b0 != -1) {
-        v1 = 0;
+        linkLevel = 0;
         switch (mUnk_23b4) {
             case 0:
-                v1 = GetLinkLevel();
+                linkLevel = GetLinkLevel();
                 break;
             case 1:
-                v1 = WM_GetLinkLevel();
+                linkLevel = WM_GetLinkLevel();
                 break;
             case 2:
-                v1 = 3 - func_ov004_02276194();
+                linkLevel = 3 - func_ov004_02276194();
                 break;
             case 3:
-                v1 = func_v26();
+                linkLevel = func_v26();
                 break;
         }
-        mUnk_10.SetButtonAnimation(mUnk_23ac, mUnk_23b0, v1);
+        mUnk_10.SetButtonAnimation(mUnk_23ac, mUnk_23b0, linkLevel);
     }
     if (mUnk_23a4 == 0) {
         if (mUnk_23c0 == 0) {
@@ -231,14 +231,14 @@ s32 CMultiPlayMenuScene::func_v2() {
         }
         func_v24();
     }
-    if (mUnk_23a0 != -1 && !func_020626d0()) {
+    if (mUnk_23a0 != -1 && !IsFading()) {
         if (mUnk_23a4 != 0) {
             if (mUnk_23a0 != -2) {
                 return mUnk_23a0;
             }
-            func_020626e8(-2);
+            ResetGame(-2);
         } else {
-            func_02062658();
+            StartFadeOut();
         }
     }
     return -2;
@@ -268,13 +268,13 @@ void CMultiPlayMenuScene::func_v23() {}
 
 void CMultiPlayMenuScene::func_v24() {}
 
-void CMultiPlayMenuScene::func_02062400(s32 a1, s32 a2, s32 a3) {
-    mUnk_23ac = a1;
-    mUnk_23b0 = a2;
-    mUnk_23b4 = a3;
+void CMultiPlayMenuScene::SetLinkLevelButton(s32 screen, s32 buttonId, s32 source) {
+    mUnk_23ac = screen;
+    mUnk_23b0 = buttonId;
+    mUnk_23b4 = source;
 }
 
-void CMultiPlayMenuScene::func_02062414() {
+void CMultiPlayMenuScene::ClearLinkLevelButton() {
     mUnk_23ac = 0;
     mUnk_23b0 = -1;
     mUnk_23b4 = 5;
@@ -284,49 +284,49 @@ s32 CMultiPlayMenuScene::func_v26() {
     return 0;
 }
 
-void CMultiPlayMenuScene::func_v27(s32 a1) {
-    func_02062414();
-    mUnk_23a0 = a1;
+void CMultiPlayMenuScene::func_v27(s32 nextSceneId) {
+    ClearLinkLevelButton();
+    mUnk_23a0 = nextSceneId;
 }
 
-void CRangerNetScene::func_02062458() {
-    func_02062414();
+void CRangerNetScene::RequestReset() {
+    ClearLinkLevelButton();
     mUnk_23a0 = -2;
 }
 
-void CMultiPlayMenuScene::func_02062474(s32 a1, s32 a2) {
-    if (func_020624bc(a2) != 0) {
+void CMultiPlayMenuScene::StartSeqIfStopped(s32 groupId, s32 seqIndex) {
+    if (IsSeqPlaying(seqIndex) != 0) {
         return;
     }
-    mUnk_239c->LoadSeqGroupTwin(a1);
-    mUnk_239c->StartSeq(a2, 0);
+    mUnk_239c->LoadSeqGroupTwin(groupId);
+    mUnk_239c->StartSeq(seqIndex, 0);
 }
 
-s32 CMultiPlayMenuScene::func_020624bc(s32 a1) {
-    return mUnk_239c->IsSeqPlaying(a1);
+BOOL CMultiPlayMenuScene::IsSeqPlaying(s32 seqIndex) {
+    return mUnk_239c->IsSeqPlaying(seqIndex);
 }
 
-void CMultiPlayMenuScene::func_020624d0(s32 a1) {
-    mUnk_239c->StopSeq(a1);
+void CMultiPlayMenuScene::StopSeq(s32 seqIndex) {
+    mUnk_239c->StopSeq(seqIndex);
 }
 
-void CMultiPlayMenuScene::func_020624e4(s32 a1) {
-    mUnk_239c->LoadGroup(a1);
+void CMultiPlayMenuScene::LoadSoundGroup(s32 groupId) {
+    mUnk_239c->LoadGroup(groupId);
 }
 
-void CMultiPlayMenuScene::func_020624f8(s32 a1) {
-    mUnk_239c->StartSeqArc(a1);
+void CMultiPlayMenuScene::StartSeqArc(s32 seqArcIndex) {
+    mUnk_239c->StartSeqArc(seqArcIndex);
 }
 
-void CMultiPlayMenuScene::func_0206250c(s32 a1) {
-    mUnk_239c->StopSeqArc(a1, 0);
+void CMultiPlayMenuScene::StopSeqArc(s32 seqArcIndex) {
+    mUnk_239c->StopSeqArc(seqArcIndex, 0);
 }
 
-s32 CMultiPlayMenuScene::func_02062524() {
+BOOL CMultiPlayMenuScene::IsSceneChangeRequested() {
     return mUnk_23a0 != -1;
 }
 
-s32 CMultiPlayMenuScene::func_02062540() {
+BOOL CMultiPlayMenuScene::IsResourceLoaded() {
     return mUnk_23a8;
 }
 
@@ -348,70 +348,70 @@ void CMultiPlayMenuScene::func_v19() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
 }
 
-void CRangerNetScene::func_02062598(s32 a1) {
-    s32 v1;
+void CRangerNetScene::SetUsesBlackFade(s32 isBlack) {
+    s32 fadeType;
 
-    v1 = a1 != 0 ? 1 : 2;
-    mUnk_23bc = v1;
+    fadeType = isBlack != 0 ? 1 : 2;
+    mUnk_23bc = fadeType;
 }
 
-void CMultiPlayMenuScene::func_020625b0() {
-    ScreenFaders *v1;
+void CMultiPlayMenuScene::StartFadeIn() {
+    ScreenFaders *faders;
 
     if (mUnk_23b8 == 0) {
         return;
     }
-    v1 = &gScreenFaders;
+    faders = &gScreenFaders;
     if (mUnk_23bc == 1) {
-        v1->SetMinBrightness(0);
-        v1->SetMinBrightness(1);
-        v1->StartFadeIn(0, 0x1e, 1);
-        v1->StartFadeIn(1, 0x1e, 1);
+        faders->SetMinBrightness(0);
+        faders->SetMinBrightness(1);
+        faders->StartFadeIn(0, 0x1e, 1);
+        faders->StartFadeIn(1, 0x1e, 1);
         return;
     }
-    v1->SetMaxBrightness(0);
-    v1->SetMaxBrightness(1);
-    v1->StartFadeIn(0, 0x1e, 2);
-    v1->StartFadeIn(1, 0x1e, 2);
+    faders->SetMaxBrightness(0);
+    faders->SetMaxBrightness(1);
+    faders->StartFadeIn(0, 0x1e, 2);
+    faders->StartFadeIn(1, 0x1e, 2);
 }
 
-void CMultiPlayMenuScene::func_02062658() {
-    ScreenFaders *v1;
+void CMultiPlayMenuScene::StartFadeOut() {
+    ScreenFaders *faders;
 
     mUnk_23a4 = 1;
     if (mUnk_23b8 == 0) {
         return;
     }
-    v1 = &gScreenFaders;
+    faders = &gScreenFaders;
     if (mUnk_23bc == 1) {
-        v1->StartFadeOut(0, 0x1e, 1);
-        v1->StartFadeOut(1, 0x1e, 1);
+        faders->StartFadeOut(0, 0x1e, 1);
+        faders->StartFadeOut(1, 0x1e, 1);
         return;
     }
-    v1->StartFadeOut(0, 0x1e, 2);
-    v1->StartFadeOut(1, 0x1e, 2);
+    faders->StartFadeOut(0, 0x1e, 2);
+    faders->StartFadeOut(1, 0x1e, 2);
 }
 
-s32 CMultiPlayMenuScene::func_020626d0() {
+BOOL CMultiPlayMenuScene::IsFading() {
     return gScreenFaders.IsFading(0);
 }
 
-void CMultiPlayMenuScene::func_020626e8(s32 a1) {
-    s32 v1;
-    u16 b0;
+void CMultiPlayMenuScene::ResetGame(s32 a1) {
+    s32 color;
+    u16 colorValue;
 
-    v1 = mUnk_23bc == 1 ? 0 : 0xffff;
-    b0 = v1;
-    MIi_CpuCopy16(&b0, (void *) HW_BG_PLTT, 2);
-    MIi_CpuCopy16(&b0, (void *) HW_DB_BG_PLTT, 2);
+    color = mUnk_23bc == 1 ? 0 : 0xffff;
+    colorValue = color;
+    MIi_CpuCopy16(&colorValue, (void *) HW_BG_PLTT, 2);
+    MIi_CpuCopy16(&colorValue, (void *) HW_DB_BG_PLTT, 2);
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     SetPowerManageMode(POWER_MANAGE_SLEEP);
     StopDmaSendPxiThenWaitForReset(0);
 }
 
-s32 func_02062760(s32 a0) {
-    switch (a0) {
+s32 GetMultiQuestKind(s32 questId) {
+    switch (questId) {
         case 0:
         case 1:
         case 2:
@@ -449,24 +449,24 @@ s32 func_02062760(s32 a0) {
     }
 }
 
-s32 func_02062810(s32 a0) {
-    s32 v1;
+s32 LookupMultiPartnerPokemonId(s32 partnerIndex) {
+    s32 rowCount;
 
-    v1 = data_020bd4c0.mUnk_00.GetRowCount();
-    if (a0 >= 0 && a0 < v1) {
-        return (s16) data_020bd4c0.func_0205f578(a0)->mUnk_00;
+    rowCount = data_020bd4c0.mUnk_00.GetRowCount();
+    if (partnerIndex >= 0 && partnerIndex < rowCount) {
+        return (s16) data_020bd4c0.func_0205f578(partnerIndex)->mUnk_00;
     }
     return -1;
 }
 
-s32 func_02062858(s32 a0) {
-    s32 v2;
-    s32 v1;
+s32 FindMultiPartnerIndex(s32 pokemonId) {
+    s32 i;
+    s32 rowCount;
 
-    v1 = data_020bd4c0.mUnk_00.GetRowCount();
-    for (v2 = 0; v2 < v1; v2++) {
-        if (a0 == data_020bd4c0.func_0205f578(v2)->mUnk_00) {
-            return (s16) v2;
+    rowCount = data_020bd4c0.mUnk_00.GetRowCount();
+    for (i = 0; i < rowCount; i++) {
+        if (pokemonId == data_020bd4c0.func_0205f578(i)->mUnk_00) {
+            return (s16) i;
         }
     }
     return -1;

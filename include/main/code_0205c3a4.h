@@ -16,7 +16,7 @@
 #define SCRIPT_TIMER_MODE_DOWN 1
 #define SCRIPT_TIMER_MODE_UP 2
 
-struct Unk020628b4;
+struct BackupSlotBuffer;
 struct Unk020bd320A;
 
 struct Unkov026_020df464;
@@ -131,7 +131,7 @@ public:
     void StartPlayTime();
     void StopPlayTime();
     s32 func_0205e970();
-    struct Unk020628b4 *func_0205e9f4();
+    struct BackupSlotBuffer *GetBackupSlotBuffer();
     void SetLevelPoints(s32 a1);
     void SetLevel(s32 a1);
     s32 GetLanguage();

@@ -2,77 +2,77 @@
 
 #include "types.h"
 
-class UnkStruct_0206003c {
+class PartyListBase {
 public:
-    s32 func_0206003c();
-    void func_02060044(s32 a1, s32 a2);
-    void func_02060148(s32 a1, s32 a2);
-    void func_0205f6d4(class MenuManager *a1);
-    void func_0205f88c();
+    s32 NopPartyList();
+    void SetRowVisible(s32 a1, BOOL a2);
+    void SetRowSelected(s32 a1, BOOL a2);
+    void SetMenuManager(class MenuManager *a1);
+    void Init();
 
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04[8];
-    /* 024 */ s32 mUnk_24[8];
-    /* 044 */ s32 mUnk_44[8];
+    /* 000 */ s32 mPokemonCount;
+    /* 004 */ s32 mBrowserNumbers[8];
+    /* 024 */ s32 mPokemonIds[8];
+    /* 044 */ s32 mIconIndices[8];
     /* 064 */ s32 mUnk_64[8];
-    /* 084 */ s32 mUnk_84[8];
+    /* 084 */ s32 mRowAnims[8];
     /* 0a4 */ s32 mUnk_a4[8];
-    /* 0c4 */ s32 mUnk_c4[8];
-    /* 0e4 */ class MenuManager *mUnk_e4;
-    /* 0e8 */ struct ObjFiles *mUnk_e8[8];
+    /* 0c4 */ BOOL mHasMarker[8];
+    /* 0e4 */ class MenuManager *mMenuManager;
+    /* 0e8 */ struct ObjFiles *mIconFiles[8];
     /* 108 */ struct ObjFiles *mUnk_108[8];
     /* 128 */ struct ObjFiles *mUnk_128[8];
 };
 
-class UnkStruct_0205f6c8 : public UnkStruct_0206003c {
+class PartyList : public PartyListBase {
 public:
-    UnkStruct_0205f6c8();
-    ~UnkStruct_0205f6c8();
+    PartyList();
+    ~PartyList();
 };
 
-class UnkStruct_020601cc {
+class PokemonDetail {
 public:
-    UnkStruct_020601cc();
-    ~UnkStruct_020601cc();
-    void func_0206038c();
-    void func_02060640();
-    void func_02060750(s32 a1);
-    void func_0206084c();
-    s32 func_02060444();
-    void func_02060980(s32 a1);
-    s32 func_02060aa8(s32 a1);
-    void func_02060b20();
-    void func_02060bfc();
-    void func_02060d7c();
-    void func_02060e54();
-    void func_02061200();
+    PokemonDetail();
+    ~PokemonDetail();
+    void Init();
+    void InitContents();
+    void SetPokemonId(s32 a1);
+    void ReloadPokemon();
+    BOOL AdvanceLoad();
+    void SetBrowserStateButton(s32 a1);
+    s32 LookupShownNumber(s32 a1);
+    void ReadPokemonData();
+    void InitTextBoxes();
+    void PrintHeadings();
+    void PrintPokemonText();
+    void RefreshVisibility();
 
-    /* 00 */ class MenuManager *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct ObjFiles *mUnk_08;
+    /* 00 */ class MenuManager *mMenuManager;
+    /* 04 */ s32 mLoadStep;
+    /* 08 */ struct ObjFiles *mImageFiles;
     /* 0c */ struct ObjFiles *mUnk_0c;
     /* 10 */ struct ObjFiles *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 14 */ s32 mPokemonId;
+    /* 18 */ s32 mBrowserNumber;
+    /* 1c */ s32 mImageIndex;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mButtonAnim;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
+    /* 30 */ s32 mBrowserState;
+    /* 34 */ BOOL mIsReloadPending;
 };
 
-class UnkStruct_0206149c {
+class SubMapMarkerScreen {
 public:
-    UnkStruct_0206149c();
-    ~UnkStruct_0206149c();
-    void func_0206149c(s32 a1);
+    SubMapMarkerScreen();
+    ~SubMapMarkerScreen();
+    void Init(s32 a1);
 
-    /* 00 */ MenuManager *mUnk_00;
+    /* 00 */ MenuManager *mMenuManager;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14[35];
+    /* 14 */ s32 mAreaFlags[35];
 };

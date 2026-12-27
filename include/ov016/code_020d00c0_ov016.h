@@ -23,7 +23,7 @@ public:
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ MenuManager mUnk_14;
-    /* 239c */ UnkStruct_0205f6c8 mUnk_239c;
+    /* 239c */ PartyList mUnk_239c;
     /* 24e4 */ s32 mUnk_24e4;
     /* 24e8 */ s32 mUnk_24e8;
     /* 24ec */ s32 mUnk_24ec;

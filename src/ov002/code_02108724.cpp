@@ -92,7 +92,7 @@ void CFieldUpperSingle::func_v10() {
 }
 
 CFieldUpperPokemon::CFieldUpperPokemon() {
-    func_020601d4(&mUnk_08, &mUnk_40);
+    SetPokemonDetailMenuManager(&mUnk_08, &mUnk_40);
 }
 
 CFieldUpperPokemon::~CFieldUpperPokemon() {}
@@ -100,16 +100,16 @@ CFieldUpperPokemon::~CFieldUpperPokemon() {}
 void CFieldUpperPokemon::func_v2() {}
 
 void CFieldUpperPokemon::func_v3() {
-    func_020601dc(&mUnk_08);
+    InitPokemonDetailSubScreen(&mUnk_08);
 }
 
 void CFieldUpperPokemon::func_v4() {
     mUnk_40.Init(1, 0);
-    mUnk_08.func_0206038c();
+    mUnk_08.Init();
 }
 
 s32 CFieldUpperPokemon::func_v5() {
-    mUnk_08.func_02060444();
+    mUnk_08.AdvanceLoad();
 }
 
 void CFieldUpperPokemon::func_v6() {

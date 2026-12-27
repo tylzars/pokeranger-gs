@@ -57,8 +57,8 @@ void CTouchEmulation::func_v2(s32 a1) {
     v1 = (TPData *) &gTouchInput.mEmulator.mSampleX;
     v1->validity = TOUCH_VALIDITY_INVALID;
     v1->touch = 0;
-    v2 = mUnk_260;
-    if ((v2 & 0x80000000) == 0) {
+    v2 = mObjectFlags;
+    if ((v2 & TUTORIAL_OBJECT_FLAG_TOUCHING) == 0) {
         return;
     }
     v1->x = GetPosition()->mX >> 0xc;
@@ -77,7 +77,7 @@ void CTutorialObject::func_02064558() {
     s32 t1 = 0;
     gp->validity = t0;
     gp->touch = t1;
-    mUnk_260 = mUnk_260 & -0x80000001;
+    mObjectFlags = mObjectFlags & ~TUTORIAL_OBJECT_FLAG_TOUCHING;
 }
 
 Unk020c20cc data_020a9498[57] = {(Unk020c20cc) func_020645e0, (Unk020c20cc) func_020645f8, (Unk020c20cc) func_02064610,

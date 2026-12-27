@@ -1063,7 +1063,7 @@ void SaveData::SetMultiPartner(s32 partner) {
     GetSaveValue_inline7()->mUnk_18cf = partner;
     for (i = 0; i < GetPartyCount(0); i++) {
         if (GetPartyObjectId(i, 0) == 0x58010fff) {
-            if (GetPartyPokemonId(i, 0) != func_02062810(partner)) {
+            if (GetPartyPokemonId(i, 0) != LookupMultiPartnerPokemonId(partner)) {
                 RemovePartyPokemon(0x58010fff);
             }
             return;
@@ -1072,7 +1072,7 @@ void SaveData::SetMultiPartner(s32 partner) {
 }
 
 s32 SaveData::GetMultiPartnerPokemonId() {
-    return func_02062810(GetSaveValue_inline7()->mUnk_18cf);
+    return LookupMultiPartnerPokemonId(GetSaveValue_inline7()->mUnk_18cf);
 }
 
 s32 SaveData::GetMultiPartnerIndex() {
@@ -1264,8 +1264,8 @@ s32 SaveData::func_0205e970() {
     return 0;
 }
 
-struct Unk020628b4 *SaveData::func_0205e9f4() {
-    return &data_020bd52c;
+struct BackupSlotBuffer *SaveData::GetBackupSlotBuffer() {
+    return &gBackupSlotBuffer;
 }
 
 void SetMultiPlayLevel(SaveData *save, s32 level) {

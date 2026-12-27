@@ -387,7 +387,7 @@ void CSkyContext::func_v5() {
         gMessageFiles.Unload(mUnk_2254[v8]);
     }
     func_ov003_02101c50();
-    data_020c15a8.func_02063264();
+    gTutorialManage.ReleaseTutorial();
     func_ov003_0210bea8(&data_ov003_02126308);
     data_ov003_02123148 = 0;
 }
@@ -398,7 +398,7 @@ static inline BOOL func_ov003_02100de4_inline(CActorDataManage *a0) {
 
 void CSkyContext::func_v1(s32 a1) {
     if (mUnk_e48 & 1) {
-        ((CTutorialManage *) &data_020c15a8)->func_v6(a1);
+        ((CTutorialManage *) &gTutorialManage)->func_v6(a1);
         data_ov003_02122cd8[0].func_ov003_02100394(a1);
         if (mUnk_222c & 1) {
             mUnk_18.func_v2(a1);
@@ -453,7 +453,7 @@ void CSkyContext::func_v2() {
         gPlayerGauge->Draw();
     }
     gEnvEffectManage.AddDrawables();
-    ((CTutorialManage *) &data_020c15a8)->func_v3();
+    ((CTutorialManage *) &gTutorialManage)->func_v3();
     func_v7();
 }
 
@@ -507,7 +507,7 @@ void CSkyContext::InitBase(CScene *a1) {
     mUnk_23b0 = new CSkyCaptureContext();
     mUnk_23b0->Init((struct Unk01ff8050B **) a1);
     gEnvEffectManage.func_02022f5c();
-    ((CTutorialManage *) &data_020c15a8)->Setup();
+    ((CTutorialManage *) &gTutorialManage)->Setup();
     mUnk_d24.mUnk_00 = data_ov003_02122cd8;
     CActorDataManage *v5 = &mUnk_e08;
     mUnk_e54->func_ov003_0210ec64(v5);

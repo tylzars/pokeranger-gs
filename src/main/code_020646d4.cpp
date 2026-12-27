@@ -64,26 +64,26 @@
 #include "ov002/code_020e2f54.h"
 
 CTutorialObject *func_020645c8(s32 a0) {
-    return data_020c15a8.func_020639a4(a0);
+    return gTutorialManage.GetObject(a0);
 }
 
 s32 func_020645e0(void) {
-    data_020c15a8.func_02063360();
+    gTutorialManage.StartEmulation();
     return 0;
 }
 
 s32 func_020645f8(void) {
-    data_020c15a8.func_020633b4();
+    gTutorialManage.StopEmulation();
     return 0;
 }
 
 s32 func_02064610(void) {
-    data_020c15a8.func_020639e8();
+    gTutorialManage.StartTouch();
     return 0;
 }
 
 s32 func_02064628(void) {
-    data_020c15a8.func_02063a0c();
+    gTutorialManage.StopTouch();
     return 0;
 }
 
@@ -94,7 +94,7 @@ s32 func_02064640(struct Vec2 *a0) {
 
     v1 = a0->mY << 0xc;
     sp0.mX = a0->mX << 0xc;
-    v2 = data_020c15a8.mUnk_14;
+    v2 = gTutorialManage.mTouchEmulation;
     sp0.mY = v1;
     v2->SetPosition(&sp0);
     return 0;
@@ -112,7 +112,7 @@ s32 func_02064684(struct UnkS32x3 *a0) {
     v2 = a0->mUnk_08;
     v3 = func_020645c8(0);
     v3->mMover.StartMoveByFrames((&b0), v2);
-    v3->mUnk_25c = 2;
+    v3->mState = TUTORIAL_OBJECT_STATE_MOVING;
     return 0;
 }
 
@@ -128,7 +128,7 @@ s32 func_020646d4(struct UnkS32x3 *a0) {
     v2 = a0->mUnk_08;
     v3 = func_020645c8(0);
     v3->StartMoveBySpeed(&sp0, v2);
-    v3->mUnk_25c = 2;
+    v3->mState = TUTORIAL_OBJECT_STATE_MOVING;
     return 0;
 }
 
@@ -150,7 +150,7 @@ s32 func_02064774(void) {
 
     v1 = func_020645c8(0);
     v1->mMover.StartMoveByFrames_inline();
-    v1->mUnk_25c = 1;
+    v1->mState = TUTORIAL_OBJECT_STATE_IDLE;
     return 0;
 }
 
@@ -178,7 +178,7 @@ s32 func_020647c0(struct UnkS32x4 *a0) {
 }
 
 s32 func_0206482c(struct UnkS32x5 *a0) {
-    data_020c15a8.func_02063434(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 << 0xc, a0->mUnk_0c << 0xc, a0->mUnk_10);
+    gTutorialManage.PlaceActorObject(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 << 0xc, a0->mUnk_0c << 0xc, a0->mUnk_10);
     return 0;
 }
 
@@ -187,7 +187,7 @@ s32 func_0206486c(s32 *a0) {
 
     v1 = func_020645c8(*a0);
     if (v1) {
-        v1->mUnk_260 = v1->mUnk_260 | 1;
+        v1->mObjectFlags = v1->mObjectFlags | TUTORIAL_OBJECT_FLAG_DRAW_ACTOR;
     }
     return 0;
 }
@@ -197,7 +197,7 @@ s32 func_02064890(s32 *a0) {
 
     v1 = func_020645c8(*a0);
     if (v1) {
-        v1->mUnk_260 = v1->mUnk_260 & ~1;
+        v1->mObjectFlags = v1->mObjectFlags & ~TUTORIAL_OBJECT_FLAG_DRAW_ACTOR;
     }
     return 0;
 }
@@ -260,7 +260,7 @@ s32 func_02064954(struct UnkS32x4 *a0) {
     v4 = func_020645c8(v1);
     if (v4) {
         v4->mMover.StartMoveByFrames((&b0), v3);
-        v4->mUnk_25c = 2;
+        v4->mState = TUTORIAL_OBJECT_STATE_MOVING;
     }
     return 0;
 }
@@ -280,7 +280,7 @@ s32 func_020649ac(struct UnkS32x4 *a0) {
     v4 = func_020645c8(v1);
     if (v4) {
         v4->StartMoveBySpeed(&sp0, v3);
-        v4->mUnk_25c = 2;
+        v4->mState = TUTORIAL_OBJECT_STATE_MOVING;
     }
     return 0;
 }
@@ -315,7 +315,7 @@ s32 func_02064a60(s32 *a0) {
     v1 = func_020645c8(*a0);
     if (v1) {
         v1->mMover.StartMoveByFrames_inline();
-        v1->mUnk_25c = 1;
+        v1->mState = TUTORIAL_OBJECT_STATE_IDLE;
     }
     return 0;
 }
@@ -365,7 +365,7 @@ s32 func_02064af0(struct UnkS32x5 *a0) {
 }
 
 s32 func_02064b6c(struct UnkS32x5 *a0) {
-    data_020c15a8.func_020634f4(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 << 0xc, a0->mUnk_0c << 0xc, a0->mUnk_10);
+    gTutorialManage.PlaceCellObject(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 << 0xc, a0->mUnk_0c << 0xc, a0->mUnk_10);
     return 0;
 }
 
@@ -374,7 +374,7 @@ s32 func_02064bac(s32 *a0) {
 
     v1 = func_020645c8(*a0);
     if (v1) {
-        v1->mUnk_260 = v1->mUnk_260 | 0x10;
+        v1->mObjectFlags = v1->mObjectFlags | TUTORIAL_OBJECT_FLAG_SHOW_CELL;
     }
     return 0;
 }
@@ -384,7 +384,7 @@ s32 func_02064bd0(s32 *a0) {
 
     v1 = func_020645c8(*a0);
     if (v1) {
-        v1->mUnk_260 = v1->mUnk_260 & ~0x10;
+        v1->mObjectFlags = v1->mObjectFlags & ~TUTORIAL_OBJECT_FLAG_SHOW_CELL;
     }
     return 0;
 }
@@ -426,12 +426,12 @@ void func_02064c5c(s32 *a0) {
 }
 
 s32 func_02064c68(s32 *a0) {
-    data_020c15a8.mUnk_42c = *a0;
+    gTutorialManage.mCharVramOffset = *a0;
     return 0;
 }
 
 s32 func_02064c80(s32 *a0) {
-    data_020c15a8.mUnk_430 = *a0;
+    gTutorialManage.mPaletteVramOffset = *a0;
     return 0;
 }
 
@@ -516,12 +516,12 @@ void func_02064e78(void) {
 }
 
 s32 func_02064e8c(s32 *a0) {
-    data_020c15a8.func_02063768(*a0);
+    gTutorialManage.LoadMessageFile(*a0);
     return 0;
 }
 
 s32 func_02064ea8(void) {
-    return data_020c15a8.mUnk_458 != 0;
+    return gTutorialManage.mLoadingMessageFile != 0;
 }
 
 s32 func_02064ec4(struct UnkS32x5 *a0) {

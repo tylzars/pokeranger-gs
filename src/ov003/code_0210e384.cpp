@@ -231,7 +231,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
         if (func_ov003_0210e3a4_inline(b, 0x20000) || b->mUnk_cdc < 0) {
             return;
         }
-        data_020bd518 = b->mUnk_cdc;
+        gSkyToFieldIndex = b->mUnk_cdc;
         gSoundManager.StartSeqArc(0x1c8);
         a1->mUnk_222c &= 0x7fffffff;
         a1->mUnk_e50 = SCENE_ID_SKY_TO_FIELD;

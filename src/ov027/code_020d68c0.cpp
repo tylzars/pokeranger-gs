@@ -822,9 +822,9 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7b78() {
                 break;
             }
             for (; mUnk_15c < 7; mUnk_15c++) {
-                struct Unk020628b4 *list = &data_020bd52c;
-                if (func_02062c5c((s32) list, mUnk_15c, mUnk_1c) != 0) {
-                    list->func_020629b8();
+                struct BackupSlotBuffer *list = &gBackupSlotBuffer;
+                if (ReadChapterExFile((s32) list, mUnk_15c, mUnk_1c) != 0) {
+                    list->ResetState();
                     mUnk_11e = 0x10;
                     break;
                 }
@@ -834,11 +834,11 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7b78() {
             }
             break;
         case 0x10: {
-            s32 result = data_020bd52c.func_020629c8(mUnk_15c);
+            s32 result = gBackupSlotBuffer.UpdateSave(mUnk_15c);
             if (result == 0) {
                 break;
             }
-            if (result != 1) {
+            if (result != BACKUP_SLOT_RESULT_DONE) {
                 mUnk_11e = 0x13;
                 break;
             }

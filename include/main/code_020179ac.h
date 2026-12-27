@@ -222,10 +222,10 @@ struct ScrollList {
 
 class CMultiPlayMenuScene : public CScene {
 public:
-    void func_020624d0(s32 a);
-    void func_020624e4(s32 a1);
-    void func_020625b0();
-    void func_02062658();
+    void StopSeq(s32 a);
+    void LoadSoundGroup(s32 a1);
+    void StartFadeIn();
+    void StartFadeOut();
     CMultiPlayMenuScene(s32 a1);
     virtual ~CMultiPlayMenuScene();
     virtual s32 func_v2();
@@ -250,16 +250,16 @@ public:
     virtual s32 func_v26();
     virtual void func_v27(s32 a1);
     void func_ov027_020deae8();
-    void func_02062414();
-    void func_02062474(s32 a1, s32 a2);
-    s32 func_020624bc(s32 a1);
-    void func_020624f8(s32 a1);
-    void func_0206250c(s32 a1);
-    s32 func_020626d0();
-    void func_020626e8(s32 a1);
-    void func_02062400(s32 a1, s32 a2, s32 a3);
-    s32 func_02062524();
-    s32 func_02062540();
+    void ClearLinkLevelButton();
+    void StartSeqIfStopped(s32 a1, s32 a2);
+    BOOL IsSeqPlaying(s32 a1);
+    void StartSeqArc(s32 a1);
+    void StopSeqArc(s32 a1);
+    BOOL IsFading();
+    void ResetGame(s32 a1);
+    void SetLinkLevelButton(s32 a1, s32 a2, s32 a3);
+    BOOL IsSceneChangeRequested();
+    BOOL IsResourceLoaded();
 
     /* 0010 */ MenuManager mUnk_10;
     /* 2398 */ class MessageFiles *mUnk_2398;

@@ -21,10 +21,10 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 
-UnkStruct_0205f6c8::UnkStruct_0205f6c8() {}
+PartyList::PartyList() {}
 
-UnkStruct_0205f6c8::~UnkStruct_0205f6c8() {}
+PartyList::~PartyList() {}
 
-void UnkStruct_0206003c::func_0205f6d4(MenuManager *a1) {
-    mUnk_e4 = a1;
+void PartyListBase::SetMenuManager(MenuManager *menuManager) {
+    mMenuManager = menuManager;
 }

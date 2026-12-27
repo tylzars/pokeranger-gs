@@ -314,7 +314,7 @@ void CFieldUpperLobby::func_ov002_0210a808() {
     mUnk_23c4 = v5[v4].mUnk_00_4;
     mUnk_23c8 = v5[v4].mUnk_00_8;
     mUnk_23cc = v5[v4].mUnk_00_c;
-    v6 = data_020bd4c0.func_0205f578(func_02062858(v2));
+    v6 = data_020bd4c0.func_0205f578(FindMultiPartnerIndex(v2));
     mUnk_23d0 = gSaveData.GetSaveValue_inline()->mUnk_18c6;
     mUnk_23d4 = func_ov002_0210aa40(v6, mUnk_23c8) * 100 / 60;
     if (mUnk_23d4 > 999) {

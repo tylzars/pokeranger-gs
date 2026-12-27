@@ -203,7 +203,7 @@ public:
     virtual s32 GetSceneId();
 
     /* 0010 */ MenuManager mUnk_10;
-    /* 2398 */ UnkStruct_0205f6c8 mUnk_2398;
+    /* 2398 */ PartyList mUnk_2398;
     /* 24e0 */ s32 mUnk_24e0;
 };
 
@@ -1036,7 +1036,7 @@ public:
     /* 0024 */ s32 mUnk_24[8];
     /* 0044 */ s32 mUnk_44[8];
     /* 0064 */ MenuManager mUnk_64;
-    /* 23ec */ UnkStruct_0205f6c8 mUnk_23ec;
+    /* 23ec */ PartyList mUnk_23ec;
     /* 2534 */ s32 mUnk_2534[8];
     /* 2554 */ s32 mUnk_2554[8];
     /* 2574 */ struct Vec2 mUnk_2574;
@@ -1216,8 +1216,8 @@ public:
     /* 23c8 */ s32 mUnk_23c8[35];
     /* 2454 */ s32 mUnk_2454;
     /* 2458 */ s32 mUnk_2458[7];
-    /* 2474 */ UnkStruct_0206149c mUnk_2474;
-    /* 2514 */ UnkStruct_020601cc mUnk_2514;
+    /* 2474 */ SubMapMarkerScreen mUnk_2474;
+    /* 2514 */ PokemonDetail mUnk_2514;
 };
 
 class CSubMap003Scene : public CScene {
@@ -1246,8 +1246,8 @@ public:
     /* 23c8 */ s32 mUnk_23c8[35];
     /* 2454 */ s32 mUnk_2454;
     /* 2458 */ s32 mUnk_2458[7];
-    /* 2474 */ UnkStruct_0206149c mUnk_2474;
-    /* 2514 */ UnkStruct_020601cc mUnk_2514;
+    /* 2474 */ SubMapMarkerScreen mUnk_2474;
+    /* 2514 */ PokemonDetail mUnk_2514;
 };
 
 class CMissionScene : public CScene {

@@ -62,7 +62,7 @@ CFieldMenuScene::CFieldMenuScene() {
         v1->LoadSeqGroupTwin(0x31);
         v1->StartSeq(0x30, 0);
     }
-    mUnk_239c.func_0205f6d4(&mUnk_14);
+    mUnk_239c.SetMenuManager(&mUnk_14);
 }
 
 CFieldMenuScene::~CFieldMenuScene() {}
@@ -108,7 +108,7 @@ void CFieldMenuScene::InitGraphics() {
     SetBgPriority(2, 2);
     SetBgPriority(3, 3);
     GX_SetVisiblePlane(0x1d);
-    func_0205f6dc(&mUnk_239c);
+    InitPartyListSubScreen(&mUnk_239c);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
@@ -202,7 +202,7 @@ void CFieldMenuScene::LoadResource() {
     a0->mUnk_250c = -1;
     a0->mUnk_2508 = gSaveData.GetSceneArg(0);
     (a0)->func_ov016_020d19e0();
-    a0->mUnk_239c.func_0205f88c();
+    a0->mUnk_239c.Init();
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
     gScreenFaders.StartFadeIn(0, 0x1e, 1);
@@ -211,7 +211,7 @@ void CFieldMenuScene::LoadResource() {
 
 void CFieldMenuScene::ReleaseResource() {
     mUnk_14.Release();
-    func_02060010(&mUnk_239c);
+    ReleasePartyList(&mUnk_239c);
     gMessageFiles.UnloadAll();
 }
 
@@ -225,7 +225,7 @@ s32 CFieldMenuScene::func_v2() {
         return -2;
     }
     mUnk_14.Update(0x1000);
-    mUnk_239c.func_0206003c();
+    mUnk_239c.NopPartyList();
     if (mUnk_10 == 0) {
         s32 a = -1;
         mUnk_2504 = -1;

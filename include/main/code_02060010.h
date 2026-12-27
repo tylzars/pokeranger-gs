@@ -10,10 +10,10 @@ struct Unk0205f25c;
 
 extern class UnkStruct_020bd444 data_020bd444;
 
-void func_02060010(void *a0);
+void ReleasePartyList(void *list);
 void func_020601cc(void *a0);
 void func_020601d0(s32 a0);
-class UnkStruct_020601cc;
-void func_020601d4(UnkStruct_020601cc *a0, MenuManager *a1);
-void func_020601dc(UnkStruct_020601cc *a0);
-void func_0206063c(UnkStruct_020601cc *a0, s32 a1);
+class PokemonDetail;
+void SetPokemonDetailMenuManager(PokemonDetail *detail, MenuManager *menuManager);
+void InitPokemonDetailSubScreen(PokemonDetail *a0);
+void NopPokemonDetail(PokemonDetail *detail, s32 a1);

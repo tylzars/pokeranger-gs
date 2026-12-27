@@ -113,7 +113,7 @@ CReleaseScene::CReleaseScene() {
         v0->LoadSeqGroupTwin(0x31);
         v0->StartSeq(0x30, 0x1e);
     }
-    mUnk_23ec.func_0205f6d4(&mUnk_64);
+    mUnk_23ec.SetMenuManager(&mUnk_64);
 }
 
 CReleaseScene::~CReleaseScene() {}
@@ -138,7 +138,7 @@ void CReleaseScene::InitGraphics() {
     gRenderer.Init();
     gMessageWindow.Init(1, 1, 1);
     gDisplaySystem.EnableDisplays();
-    func_0205f6dc(&mUnk_23ec);
+    InitPartyListSubScreen(&mUnk_23ec);
 }
 
 void CReleaseScene::LoadResource() {
@@ -176,7 +176,7 @@ void CReleaseScene::LoadResource() {
         mUnk_44[v3] = v4;
     }
     mUnk_64.Init(1, 0);
-    mUnk_23ec.func_0205f88c();
+    mUnk_23ec.Init();
     v6 = gSaveData.GetSaveValue_inline4();
     v7 = gSaveData.GetGaugeMax();
     CreatePlayerGauge(NULL);
@@ -201,7 +201,7 @@ void CReleaseScene::ReleaseResource() {
     gCaptureBG.Release();
     gMessageWindow.ReleaseMessageWindow();
     mUnk_64.Release();
-    func_02060010(&mUnk_23ec);
+    ReleasePartyList(&mUnk_23ec);
     gMessageFiles.UnloadAll();
     gPlayerGauge->Release();
     DeletePlayerGauge();
@@ -221,7 +221,7 @@ s32 CReleaseScene::func_v2() {
     }
     gPlayerGauge->func_v0(1);
     mUnk_64.Update(0x1000);
-    mUnk_23ec.func_0206003c();
+    mUnk_23ec.NopPartyList();
     func_ov002_02117d90();
     gMessageWindow.Update();
     mUnk_25e8.func_v6(1);
@@ -330,7 +330,7 @@ s32 CReleaseScene::func_v2() {
                     mUnk_24[i] = -1;
                     mUnk_44[i] = -1;
                     mUnk_25fc[i].mUnk_00->Disable();
-                    mUnk_23ec.func_02060044(i, 0);
+                    mUnk_23ec.SetRowVisible(i, FALSE);
                 }
             }
             func_ov002_021173e8();
@@ -688,9 +688,9 @@ void CReleaseScene::func_ov002_02117d90() {
         if (mUnk_24[v1] >= 0) {
             v4 = v1;
             if (mUnk_24[v1] > 0) {
-                mUnk_23ec.func_02060148(v4, 1);
+                mUnk_23ec.SetRowSelected(v4, TRUE);
             } else {
-                mUnk_23ec.func_02060148(v4, 0);
+                mUnk_23ec.SetRowSelected(v4, FALSE);
             }
         }
         v1++;

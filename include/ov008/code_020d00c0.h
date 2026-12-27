@@ -58,7 +58,7 @@ public:
     /* 2b8c */ s32 mUnk_2b8c;
     /* 2b90 */ s32 mUnk_2b90;
     /* 2b94 */ s32 mUnk_2b94;
-    /* 2b98 */ UnkStruct_020601cc mUnk_2b98;
+    /* 2b98 */ PokemonDetail mUnk_2b98;
     /* 2bd0 */ s32 mUnk_2bd0;
     /* 2bd4 */ s32 mUnk_2bd4;
     /* 2bd8 */ s32 mUnk_2bd8;

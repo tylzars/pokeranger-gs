@@ -32,6 +32,6 @@ public:
     /* 23c8 */ s32 mUnk_23c8[35];
     /* 2454 */ s32 mUnk_2454;
     /* 2458 */ s32 mUnk_2458[15];
-    /* 2494 */ UnkStruct_0206149c mUnk_2494;
-    /* 2534 */ UnkStruct_020601cc mUnk_2534;
+    /* 2494 */ SubMapMarkerScreen mUnk_2494;
+    /* 2534 */ PokemonDetail mUnk_2534;
 };
