@@ -79,61 +79,61 @@
 #include "main/code_0205167c.h"
 #include "geometry_rotation_and_camera_matrices.h"
 
-const s32 data_ov028_020dc940[2] = {0x2576, 0x257b};
-const s32 data_ov028_020dc938[2] = {0x257f, 0x257d};
-const s32 data_ov028_020dc948[10] = {0x10001d9, 0x10001db, 0x10001dd, 0x10001df, 0x10001e1,
-                                     0x10001e3, 0x258b,    0x258d,    0x258f,    0x2591};
+const s32 gDemoSceneryActorDataIds[2] = {0x2576, 0x257b};
+const s32 gDemoSceneryTextureIds[2] = {0x257f, 0x257d};
+const s32 gDemoPreloadTextureIds[10] = {0x10001d9, 0x10001db, 0x10001dd, 0x10001df, 0x10001e1,
+                                        0x10001e3, 0x258b,    0x258d,    0x258f,    0x2591};
 
-UnkStruct_020da2ac::UnkStruct_020da2ac() : mUnk_00(0) {}
+DemoScenery::DemoScenery() : mFlags(0) {}
 
-UnkStruct_020da2ac::~UnkStruct_020da2ac() {}
+DemoScenery::~DemoScenery() {}
 
-void UnkStruct_020da2ac::func_ov028_020da4c4() {
-    s32 v1;
-    s32 v2;
+void DemoScenery::Setup() {
+    BOOL isInitialized;
+    BOOL hasEffect;
 
-    v1 = (mUnk_00 & 2) != 0;
-    if (v1 != 0) {
+    isInitialized = (mFlags & DEMO_SCENERY_INITIALIZED) != 0;
+    if (isInitialized != FALSE) {
         return;
     }
-    mUnk_00 = mUnk_00 | 2;
-    MI_CpuFill8(&mUnk_1be8, 0, 0x10);
-    mUnk_04.func_ov028_020da8f4();
-    mUnk_8f0.func_ov028_020dae4c();
-    mUnk_19c8.func_ov028_020db270();
-    MI_CpuFill8(&mUnk_1bf8, 0, 0x10);
-    v2 = (mUnk_00 & 8) != 0;
-    if (v2 == 1) {
+    mFlags = mFlags | DEMO_SCENERY_INITIALIZED;
+    MI_CpuFill8(&mWaveSpeedChange, 0, 0x10);
+    mWave.Init();
+    mCloud.Init();
+    mSky.Init();
+    MI_CpuFill8(&mEffectAngleChange, 0, 0x10);
+    hasEffect = (mFlags & DEMO_SCENERY_HAS_EFFECT) != 0;
+    if (hasEffect == TRUE) {
         gEnvEffectManage.func_02022f5c();
     }
-    func_ov028_020da564();
+    Load();
 }
 
-void UnkStruct_020da2ac::func_ov028_020da564() {
-    s32 v1;
-    CDemoContext *v3;
-    u32 v4;
-    s32 v5;
-    u32 v6;
-    struct DemoTextureData *v7;
+void DemoScenery::Load() {
+    BOOL isLoaded;
+    CDemoContext *context;
+    u32 textureIndex;
+    BOOL hasEffect;
+    u32 preloadIndex;
+    struct DemoTextureData *textureData;
 
-    v1 = (mUnk_00 & 4) != 0;
-    if (v1 != 0) {
+    isLoaded = (mFlags & DEMO_SCENERY_LOADED) != 0;
+    if (isLoaded != FALSE) {
         return;
     }
-    mUnk_00 = mUnk_00 | 5;
-    v3 = gCurrentDemoContext;
-    for (u32 v2 = 0; v2 < 2; v2++) {
-        v3->mActorDataManage.FindOrLoadData(data_ov028_020dc940[v2], -1, 5, 0, 0, 0, 0, 0, 0);
+    mFlags = mFlags | (DEMO_SCENERY_ACTIVE | DEMO_SCENERY_LOADED);
+    context = gCurrentDemoContext;
+    for (u32 actorDataIndex = 0; actorDataIndex < 2; actorDataIndex++) {
+        context->mActorDataManage.FindOrLoadData(gDemoSceneryActorDataIds[actorDataIndex], -1, 5, 0, 0, 0, 0, 0, 0);
     }
-    mUnk_19c8.func_ov028_020db290();
-    for (v4 = 0; v4 < 2; v4++) {
-        v3->mTextureDataManage.FindOrLoadData(data_ov028_020dc938[v4]);
+    mSky.SetupDemoSky();
+    for (textureIndex = 0; textureIndex < 2; textureIndex++) {
+        context->mTextureDataManage.FindOrLoadData(gDemoSceneryTextureIds[textureIndex]);
     }
-    mUnk_04.mUnk_8dc = v3->mTextureDataManage.FindData(0x257f);
-    mUnk_8f0.mUnk_10d0 = v3->mTextureDataManage.FindData(0x257d);
-    v5 = (mUnk_00 & 8) != 0;
-    if (v5 == 1) {
+    mWave.mTextureData = context->mTextureDataManage.FindData(0x257f);
+    mCloud.mTextureData = context->mTextureDataManage.FindData(0x257d);
+    hasEffect = (mFlags & DEMO_SCENERY_HAS_EFFECT) != 0;
+    if (hasEffect == TRUE) {
         gEnvEffectManage.SetSlotDrawOrder(5, gEnvEffectManage.AddEffect(5), 0);
         gEnvEffectManage.StartEffect(5, -1);
         gEnvEffectManage.StopEffect(0xeb, 0);
@@ -142,105 +142,105 @@ void UnkStruct_020da2ac::func_ov028_020da564() {
         gEnvEffectManage.SetEffectAngleZ(5, 0, -1);
         return;
     }
-    for (v6 = 0; v6 < 0xa; v6++) {
-        v7 = v3->mTextureDataManage.FindOrLoadData(data_ov028_020dc948[v6]);
+    for (preloadIndex = 0; preloadIndex < 0xa; preloadIndex++) {
+        textureData = context->mTextureDataManage.FindOrLoadData(gDemoPreloadTextureIds[preloadIndex]);
     }
 }
 
-s32 UnkStruct_020da2ac::func_ov028_020da71c(s32 a1) {
-    s32 v1;
-    s32 v4;
-    UnkStruct_020da2ac *a0 = this;
+s32 DemoScenery::Update(s32 frames) {
+    BOOL isActive;
+    BOOL hasEffect;
+    DemoScenery *self = this;
 
-    v1 = (mUnk_00 & 1) != 0;
-    if (v1 == 0) {
-        return v1;
+    isActive = (mFlags & DEMO_SCENERY_ACTIVE) != 0;
+    if (isActive == FALSE) {
+        return isActive;
     }
-    mUnk_04.mUnk_8e0 = func_ov028_020da8ac(&a0->mUnk_1be8);
-    (&mUnk_04)->func_v4(a1);
-    (&mUnk_8f0)->func_v4(a1);
-    a0->mUnk_1c08 = func_ov028_020da8ac(&a0->mUnk_1bf8);
-    v4 = (mUnk_00 & 8) != 0;
-    if (v4 != 1) {
-        return v4;
+    mWave.mSpeed = UpdateValueChange(&self->mWaveSpeedChange);
+    (&mWave)->Update(frames);
+    (&mCloud)->Update(frames);
+    self->mEffectAngle = UpdateValueChange(&self->mEffectAngleChange);
+    hasEffect = (mFlags & DEMO_SCENERY_HAS_EFFECT) != 0;
+    if (hasEffect != TRUE) {
+        return hasEffect;
     }
-    gEnvEffectManage.SetEffectAngleY(5, (u16) a0->mUnk_1c08, -1);
-    gEnvEffectManage.Update(a1);
+    gEnvEffectManage.SetEffectAngleY(5, (u16) self->mEffectAngle, -1);
+    gEnvEffectManage.Update(frames);
 }
 
-void UnkStruct_020da2ac::func_ov028_020da7e0() {
-    mUnk_04.func_ov028_020da964();
-    mUnk_8f0.func_ov028_020daed0();
-    mUnk_19c8.func_ov028_020db288();
+void DemoScenery::Release() {
+    mWave.Release();
+    mCloud.Release();
+    mSky.NopRelease();
     gEnvEffectManage.ReleaseAll();
-    mUnk_00 = 0;
+    mFlags = 0;
 }
 
-void UnkStruct_020da2ac::func_ov028_020da81c() {
-    s32 v1;
-    CDemoWave *v2;
-    CDemoCloud *v3;
-    CDemoSky *v4;
-    s32 v5;
+void DemoScenery::Draw() {
+    s32 flags;
+    CDemoWave *wave;
+    CDemoCloud *cloud;
+    CDemoSky *sky;
+    BOOL hasEffect;
 
-    v1 = mUnk_00;
-    if ((v1 & 1) == 0) {
+    flags = mFlags;
+    if ((flags & DEMO_SCENERY_ACTIVE) == 0) {
         return;
     }
-    v2 = &mUnk_04;
-    v2->func_v5();
-    v3 = &mUnk_8f0;
-    v3->func_v5();
-    v4 = &mUnk_19c8;
-    v4->Draw();
-    v5 = (mUnk_00 & 8) != 0;
-    if (v5 != 1) {
+    wave = &mWave;
+    wave->Draw();
+    cloud = &mCloud;
+    cloud->Draw();
+    sky = &mSky;
+    sky->Draw();
+    hasEffect = (mFlags & DEMO_SCENERY_HAS_EFFECT) != 0;
+    if (hasEffect != TRUE) {
         return;
     }
     gEnvEffectManage.AddDrawables();
 }
 
-void UnkStruct_020da2ac::func_ov028_020da88c(UnkS32x4 *a1, s32 a2, s32 a3, s32 a4) {
-    if (a4 != 0) {
-        a1->mUnk_00 = 0;
-        a1->mUnk_04 = a4;
-        a1->mUnk_08 = a2;
+void DemoScenery::StartValueChange(UnkS32x4 *change, s32 start, s32 goal, s32 frameCount) {
+    if (frameCount != 0) {
+        change->mUnk_00 = 0;
+        change->mUnk_04 = frameCount;
+        change->mUnk_08 = start;
     } else {
-        a1->mUnk_04 = 0;
+        change->mUnk_04 = 0;
     }
-    a1->mUnk_0c = a3;
+    change->mUnk_0c = goal;
 }
 
-s32 UnkStruct_020da2ac::func_ov028_020da8ac(UnkS32x4 *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 DemoScenery::UpdateValueChange(UnkS32x4 *change) {
+    s32 elapsed;
+    s32 nextElapsed;
+    s32 start;
 
-    v1 = a1->mUnk_00;
-    if (v1 < a1->mUnk_04) {
-        v2 = v1 + 1;
-        a1->mUnk_00 = v2;
-        v3 = a1->mUnk_08;
-        return v3 + v2 * (a1->mUnk_0c - v3) / a1->mUnk_04;
+    elapsed = change->mUnk_00;
+    if (elapsed < change->mUnk_04) {
+        nextElapsed = elapsed + 1;
+        change->mUnk_00 = nextElapsed;
+        start = change->mUnk_08;
+        return start + nextElapsed * (change->mUnk_0c - start) / change->mUnk_04;
     }
-    a1->mUnk_04 = 0;
-    return a1->mUnk_0c;
+    change->mUnk_04 = 0;
+    return change->mUnk_0c;
 }
 
-void CDemoWave::func_ov028_020da8f4() {
-    u32 v1;
+void CDemoWave::Init() {
+    u32 unusedValue;
 
-    mUnk_8e0 = 0;
-    mUnk_8e4 = 0;
-    mUnk_8e8 = 0;
-    mUnk_0c = &gCurrentDemoContext->mCamera;
-    mUnk_14 = MATH_Rand16_i(&gRandContext, 0);
-    MIi_CpuClear32(0, mUnk_18, 0x8c4);
+    mSpeed = 0;
+    mTexS = 0;
+    mTexT = 0;
+    mCamera = &gCurrentDemoContext->mCamera;
+    mRowWaveAngle = MATH_Rand16_i(&gRandContext, 0);
+    MIi_CpuClear32(0, mHeights, 0x8c4);
     mUnk_04 = 0x10001;
 }
 
-void CDemoWave::func_ov028_020da964() {
-    mUnk_8dc = 0;
+void CDemoWave::Release() {
+    mTextureData = NULL;
 }
 
-UnkStruct_020da2ac data_ov028_020ecde8;
+DemoScenery gDemoScenery;

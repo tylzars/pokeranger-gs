@@ -40,13 +40,13 @@ const struct AlphaRampPreset gRuinThunderFlashRamp = {3, {0, 0}, 0x100, 0x200, 0
 CEnvEffectRuinThunderFilter::CEnvEffectRuinThunderFilter() {}
 
 void CEnvEffectRuinThunderFilter::Setup(void *data) {
-    struct Unk02033dd8B *setup = (struct Unk02033dd8B *) data;
-    mEffectId = setup->mUnk_28;
+    struct FilterSetup *setup = (struct FilterSetup *) data;
+    mEffectId = setup->mEffectId;
     InitAlphaRamp(&gRuinThunderFlashRamp, &mAlphaRamp);
     mMaterial.mAlpha = 1;
     mMaterial.mColor = 0x7fff;
     CEnvEffectFilterBase::SetupFilter(setup);
-    if (setup->mUnk_24 == 5) {
+    if (setup->mState == 5) {
         mState = RUIN_THUNDER_STATE_DARKEN;
     } else {
         mState = RUIN_THUNDER_STATE_SET_DELAY;

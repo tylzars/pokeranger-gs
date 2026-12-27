@@ -30,108 +30,111 @@
 #include "ov028/code_020d34e4.h"
 #include "main/code_02008470.h"
 
-const func_ov028_020dc530_entry data_ov028_020dc998[3] = {{0, 0x42, 4, 1}, {0, 0x66, 6, 1}, {0, 0xaa, 8, 1}};
-const func_ov028_020dc530_entry data_ov028_020dc9b0[6] = {{0, 0xe, 5, 1},  {0x3c, 0x4b, 7, 1}, {0, 0x69, 4, 1},
-                                                          {0, 0x8d, 6, 1}, {0, 0xa9, 8, 1},    {0x80, 0x2d, -1, 0xd}};
+const DemoMenuLine gDemoMenuLines[3] = {{0, 0x42, 4, 1}, {0, 0x66, 6, 1}, {0, 0xaa, 8, 1}};
+const DemoMenuLine gDemoSaveMenuLines[6] = {{0, 0xe, 5, 1},  {0x3c, 0x4b, 7, 1}, {0, 0x69, 4, 1},
+                                            {0, 0x8d, 6, 1}, {0, 0xa9, 8, 1},    {0x80, 0x2d, -1, 0xd}};
 
-void Unkov028_020db9d8::func_ov028_020dc33c() {
-    CBGText *v2 __attribute__((aligned(4)));
-    s32 v5;
-    const UnkS16x4 *v4;
-    s32 v7;
-    const void *v8;
-    char sp20[32];
-    s32 z9;
+void DemoMenu::PrintTexts() {
+    CBGText *text __attribute__((aligned(4)));
+    s32 index;
+    const UnkS16x4 *rect;
+    s32 charOffset;
+    const void *string;
+    char timeString[32];
+    BOOL isShown;
 
     gCurrentDemoContext->LoadMessageFile(0x10000e8);
     gPaletteFiles.UploadRowByFileId(0, 0, 0xe, 0x1000117);
     gPaletteFiles.UploadRowByFileId(0, 1, 0xe, 0x1000117);
     gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
-    v2 = new CBGText();
-    v2->SetupBg(2, 4, 1);
-    v2->InitBoxes(1);
-    struct Unkov028_020db9d8 *o = this;
-    if ((o->mUnk_00 & 4) != 0) {
-        v4 = data_ov028_020dc980;
-        v5 = 0;
+    text = new CBGText();
+    text->SetupBg(2, 4, 1);
+    text->InitBoxes(1);
+    struct DemoMenu *self = this;
+    if ((self->mFlags & DEMO_MENU_FLAG_HAS_SAVE) != 0) {
+        rect = gDemoSaveMenuRects;
+        index = 0;
         do {
-            z9 = 1;
-            o->mUnk_21c[v5].mUnk_00 = z9;
-            o->mUnk_21c[v5].mUnk_04 = v4;
-            v5++;
-            v4++;
-        } while (v5 < 3);
-        v7 = func_ov028_020dc530(this, v2, data_ov028_020dc9b0, 6, 0xe0);
-        func_ov028_020dbf40(sp20);
-        v2->InitBox(0, 9, 3, 0x10, 9, v7, -1, 0, 0xe, 0x1000115, 0);
-        v8 = sp20;
-        v2->PrintText(0, 4, 3, 1, v8, 0);
+            isShown = TRUE;
+            self->mItems[index].mIsShown = isShown;
+            self->mItems[index].mRect = rect;
+            index++;
+            rect++;
+        } while (index < 3);
+        charOffset = PrintDemoMenuLines(this, text, gDemoSaveMenuLines, 6, 0xe0);
+        FormatPlayTime(timeString);
+        text->InitBox(0, 9, 3, 0x10, 9, charOffset, -1, 0, 0xe, 0x1000115, 0);
+        string = timeString;
+        text->PrintText(0, 4, 3, 1, string, 0);
     } else {
-        func_ov028_020dc530(this, v2, data_ov028_020dc998, 3, 0xe0);
+        PrintDemoMenuLines(this, text, gDemoMenuLines, 3, 0xe0);
     }
-    delete v2;
+    delete text;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204 | 0xc000;
 }
 
-s32 func_ov028_020dc530(Unkov028_020db9d8 *a0, CBGText *a1, const func_ov028_020dc530_entry *e, s32 a3, s32 a4) {
-    struct func_ov028_020dc530_names {
-        char m[5][32];
+s32 PrintDemoMenuLines(DemoMenu *menu, CBGText *text, const DemoMenuLine *lines, s32 lineCount, s32 charOffset) {
+    struct DemoPrologueNames {
+        char mNames[5][32];
     };
-    struct func_ov028_020dc530_names names = {0x50, 0x72, 0x6f, 0x6c, 0x6f, 0x67, 0x75, 0x65, 0, 0, 0, 0, 0, 0, 0, 0,
-                                              0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0,
-                                              0x50, 0x72, 0x6f, 0x6c, 0x6f, 0x67, 0x75, 0x65, 0, 0, 0, 0, 0, 0, 0, 0,
-                                              0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0,
-                                              0x50, 0x72, 0x6f, 0x6c, 0x6f, 0x67, 0,    0,    0, 0, 0, 0, 0, 0, 0, 0,
-                                              0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0,
-                                              0x50, 0x72, 0x6f, 0x6c, 0x6f, 0x67, 0x6f, 0,    0, 0, 0, 0, 0, 0, 0, 0,
-                                              0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0,
-                                              0x50, 0x72, 0xc3, 0xb3, 0x6c, 0x6f, 0x67, 0x6f, 0, 0, 0, 0, 0, 0, 0, 0,
-                                              0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0};
-    s32 v9;
-    SaveBlock *v10;
-    const char *v11;
-    s32 v12;
-    s32 v15;
+    struct DemoPrologueNames names = {0x50, 0x72, 0x6f, 0x6c, 0x6f, 0x67, 0x75, 0x65, 0, 0, 0, 0, 0, 0, 0, 0,
+                                      0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0,
+                                      0x50, 0x72, 0x6f, 0x6c, 0x6f, 0x67, 0x75, 0x65, 0, 0, 0, 0, 0, 0, 0, 0,
+                                      0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0,
+                                      0x50, 0x72, 0x6f, 0x6c, 0x6f, 0x67, 0,    0,    0, 0, 0, 0, 0, 0, 0, 0,
+                                      0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0,
+                                      0x50, 0x72, 0x6f, 0x6c, 0x6f, 0x67, 0x6f, 0,    0, 0, 0, 0, 0, 0, 0, 0,
+                                      0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0,
+                                      0x50, 0x72, 0xc3, 0xb3, 0x6c, 0x6f, 0x67, 0x6f, 0, 0, 0, 0, 0, 0, 0, 0,
+                                      0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0};
+    s32 messageId;
+    SaveBlock *saveValue;
+    const char *string;
+    s32 width;
+    s32 height;
 
-    for (s32 v8 = 0; v8 < a3; v8++) {
-        v9 = e[v8].mUnk_04;
-        if (v9 == -1) {
-            v10 = GetSaveValue_inline7();
-            v11 = v10->mPlayerName;
-            if (v10->mChapter == 2) {
+    for (s32 lineIndex = 0; lineIndex < lineCount; lineIndex++) {
+        messageId = lines[lineIndex].mMessageId;
+        if (messageId == -1) {
+            saveValue = GetSaveValue_inline7();
+            string = saveValue->mPlayerName;
+            if (saveValue->mChapter == 2) {
                 switch (gSaveData.GetLanguage()) {
                     case 1:
-                        v11 = names.m[0];
+                        string = names.mNames[0];
                         break;
                     case 2:
-                        v11 = names.m[1];
+                        string = names.mNames[1];
                         break;
                     case 3:
-                        v11 = names.m[2];
+                        string = names.mNames[2];
                         break;
                     case 4:
-                        v11 = names.m[3];
+                        string = names.mNames[3];
                         break;
                     case 5:
-                        v11 = names.m[4];
+                        string = names.mNames[4];
                         break;
                 }
             }
         } else {
-            v11 = gMessageFiles.GetMessage(0x10000e8, v9);
+            string = gMessageFiles.GetMessage(0x10000e8, messageId);
         }
-        v12 = (NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), 0, (const u8 *) v11, 0) + 0xf) / 0x10 << 1;
-        v15 = (e[v8].mUnk_02 & 7) > 4 ? 3 : 2;
-        if (e[v8].mUnk_00 == 0) {
-            (a1)->InitBox(0, v12, v15, 0x10 - (v12 >> 1), e[v8].mUnk_02 >> 3, a4, -1, 0, 0xe, 0x1000115, 0);
-            a1->PrintText(0, v12 << 2, e[v8].mUnk_02 & 7, e[v8].mUnk_06, v11, 1);
+        width = (NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), 0, (const u8 *) string, NULL) + 0xf) / 0x10
+                << 1;
+        height = (lines[lineIndex].mY & 7) > 4 ? 3 : 2;
+        if (lines[lineIndex].mX == 0) {
+            (text)->InitBox(0, width, height, 0x10 - (width >> 1), lines[lineIndex].mY >> 3, charOffset, -1, 0, 0xe,
+                            0x1000115, 0);
+            text->PrintText(0, width << 2, lines[lineIndex].mY & 7, lines[lineIndex].mColor, string, 1);
         } else {
-            (a1)->InitBox(0, v12, v15, e[v8].mUnk_00 >> 3, e[v8].mUnk_02 >> 3, a4, -1, 0, 0xe, 0x1000115, 0);
-            a1->PrintText(0, e[v8].mUnk_00 & 7, e[v8].mUnk_02 & 7, e[v8].mUnk_06, v11, 0);
+            (text)->InitBox(0, width, height, lines[lineIndex].mX >> 3, lines[lineIndex].mY >> 3, charOffset, -1, 0,
+                            0xe, 0x1000115, 0);
+            text->PrintText(0, lines[lineIndex].mX & 7, lines[lineIndex].mY & 7, lines[lineIndex].mColor, string, 0);
         }
-        a4 += v12 + (v12 << 1);
+        charOffset += width + (width << 1);
     }
-    return a4;
+    return charOffset;
 }
 
 CGameTitleScene::CGameTitleScene() {}
@@ -140,10 +143,10 @@ CGameTitleScene::~CGameTitleScene() {}
 
 void CGameTitleScene::LoadResource() {
     gBinaryFileLoadManage->SetAsync(0, "GameTitleScene.cpp", 0x36, __FUNCTION__);
-    CDemoContext *gp;
+    CDemoContext *context;
 
-    gp = mUnk_14 = &gDemoContextObject;
-    mUnk_10 = (CDemoState *) gp->GetState(DEMO_STATE_GAME_TITLE);
+    context = mUnk_14 = &gDemoContextObject;
+    mUnk_10 = (CDemoState *) context->GetState(DEMO_STATE_GAME_TITLE);
     mUnk_14->mState = DEMO_STATE_GAME_TITLE;
     func_v14();
     mUnk_14->mScriptPlayer.Load(0x69f);

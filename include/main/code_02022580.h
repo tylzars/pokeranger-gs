@@ -428,7 +428,7 @@ public:
     s32 AddEmitter(s32 a, EnvEffectParams *b);
     CEnvEffectBase *CreateEffect(s32 a, EnvEffectParams *b, s32 c);
     CEnvEffectBase *CreateEffectInstance(s32 a, s32 b);
-    void FillEffectSetup(s32 a, struct Unk020270cc *b);
+    void FillEffectSetup(s32 a, struct EnvParticleSetup *b);
     s32 AddPresetParamPrim(s32 a, EnvEffectParams *b, s32 c, s32 d);
     CEnvEffectBase *CreateFilter(s32 a);
     void LoadWeatherEffects(s32 a1, s32 a2);

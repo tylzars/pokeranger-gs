@@ -109,7 +109,7 @@ void CEnvEffectEncounter::InitParticle(struct Unk0202b684Z *particle) {
 }
 
 void CEnvEffectEncounter::Setup(void *setupData) {
-    struct Unk0202b244 *setup = (struct Unk0202b244 *) setupData;
+    struct EncounterSetup *setup = (struct EncounterSetup *) setupData;
     s32 width __attribute__((aligned(4)));
     CTexture *texture;
     struct TexturePalette *palette;
@@ -121,22 +121,22 @@ void CEnvEffectEncounter::Setup(void *setupData) {
     struct Vec2 position;
     struct EnvEffectQuad quad;
 
-    mEncounterEffectId = setup->mUnk_28;
-    SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_14, setup->mUnk_18, ENV_PIVOT_CENTER);
-    mX = setup->mUnk_08;
-    mY = setup->mUnk_0c;
-    mWidth = setup->mUnk_14;
-    mHeight = setup->mUnk_18;
+    mEncounterEffectId = setup->mEffectId;
+    SetRectAndPivot(setup->mX, setup->mY, setup->mWidth, setup->mHeight, ENV_PIVOT_CENTER);
+    mX = setup->mX;
+    mY = setup->mY;
+    mWidth = setup->mWidth;
+    mHeight = setup->mHeight;
     width = mWidth;
     mPivotX = width / 2;
     mPivotY = mHeight;
-    texture = setup->mUnk_00;
-    palette = setup->mUnk_04;
+    texture = setup->mTexture;
+    palette = setup->mTexturePalette;
     mTextureWidth = 8 << texture->mWidthCode;
     mTextureHeight = 8 << texture->mHeightCode;
     mMaterial.mTexture = texture;
     mMaterial.mTexturePalette = palette;
-    mMaterial.mPolygonId = setup->mUnk_20 + 0x10;
+    mMaterial.mPolygonId = setup->mPolygonIdOffset + 0x10;
     mMaterial.mRepeatMode = 0;
     mMaterial.mFlipMode = 0;
     mMaterial.mPaletteIndex = 0;

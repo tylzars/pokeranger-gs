@@ -78,19 +78,20 @@
 #include "main/code_02013b3c.h"
 #include "main/code_0205167c.h"
 #include "geometry_rotation_and_camera_matrices.h"
+#include "main/code_02005188.h"
 
 CDemoSignState::CDemoSignState() {}
 
-void CDemoSignState::func_v0(CDemoContext *param_1) {
-    CDemoContext *a1 = param_1;
-    CDemoColorFilter *v1;
-    s32 v2;
+void CDemoSignState::func_v0(CDemoContext *contextParam) {
+    CDemoContext *context = contextParam;
+    CDemoColorFilter *colorFilter;
+    s32 backupError;
 
-    a1->mEnableFlags = DEMO_ENABLE_OBJECTS;
-    v1 = &a1->mColorFilter;
-    v1->mDraws[0].mColor = 0;
-    v1->mDraws[1].mColor = 0;
-    v1->StartFade(0x1f, 0x1f, 0, 0x10000);
+    context->mEnableFlags = DEMO_ENABLE_OBJECTS;
+    colorFilter = &context->mColorFilter;
+    colorFilter->mDraws[0].mColor = 0;
+    colorFilter->mDraws[1].mColor = 0;
+    colorFilter->StartFade(0x1f, 0x1f, 0, 0x10000);
     if (gScreenFaders.GetBrightness(0) != 0) {
         gScreenFaders.StartFadeIn(0, 1, 0);
     }
@@ -98,59 +99,60 @@ void CDemoSignState::func_v0(CDemoContext *param_1) {
         gScreenFaders.StartFadeIn(1, 0x1e, 0);
     }
     mNeedsVramSetup = TRUE;
-    a1->mBlinkingMessage.mUnk_00 = (a1->mBlinkingMessage.mUnk_00 | 5) & ~2;
-    a1->mCamera.mView.mPos.mX = 0x80000;
-    a1->mCamera.mView.mPos.mY = 0x60000;
-    CTutorialManage *p = &gTutorialManage;
-    p->Setup();
+    context->mBlinkingMessage.mFlags =
+        (context->mBlinkingMessage.mFlags | (DEMO_MESSAGE_SHOWN | 1)) & ~DEMO_MESSAGE_KEEP_PLANES;
+    context->mCamera.mView.mPos.mX = 0x80000;
+    context->mCamera.mView.mPos.mY = 0x60000;
+    CTutorialManage *tutorial = &gTutorialManage;
+    tutorial->Setup();
     mLine.Reset();
-    a1->mShowsLowerHalf = FALSE;
-    a1->mFlags = a1->mFlags & ~DEMO_FLAG_DUAL_CAPTURE;
-    a1->mScriptPlayer.StartFunction((s8 *) "sign_scene");
+    context->mShowsLowerHalf = FALSE;
+    context->mFlags = context->mFlags & ~DEMO_FLAG_DUAL_CAPTURE;
+    context->mScriptPlayer.StartFunction((s8 *) "sign_scene");
     mState = DEMO_SIGN_STATE_SCRIPT;
-    if (a1->mSaveState != DEMO_SAVE_SECOND_EMPTY) {
+    if (context->mSaveState != DEMO_SAVE_SECOND_EMPTY) {
         return;
     }
-    a1->StartBackup(0, FALSE, FALSE);
-    v2 = a1->mBackupError;
-    switch (v2) {
-        case 0:
-            a1->mSaveState = DEMO_SAVE_LOADED;
+    context->StartBackup(0, FALSE, FALSE);
+    backupError = context->mBackupError;
+    switch (backupError) {
+        case BACKUP_ERROR_NONE:
+            context->mSaveState = DEMO_SAVE_LOADED;
             break;
-        case 0xa:
-            a1->mSaveState = DEMO_SAVE_EMPTY;
+        case BACKUP_ERROR_NO_SAVE:
+            context->mSaveState = DEMO_SAVE_EMPTY;
             break;
         default:
             gScreenFaders.StartFadeOut(0, 1, 1);
             gScreenFaders.StartFadeOut(1, 1, 1);
-            a1->mSaveState = DEMO_SAVE_ERROR;
+            context->mSaveState = DEMO_SAVE_ERROR;
             mState = DEMO_SIGN_STATE_LOAD_ERROR;
             break;
     }
 }
 
-void CDemoSignState::func_v1(CDemoContext *param_1, s32 a2) {
-    CDemoContext *a1 = param_1;
-    s32 v1;
+void CDemoSignState::func_v1(CDemoContext *contextParam, s32 frames) {
+    CDemoContext *context = contextParam;
+    s32 state;
 
-    CTutorialManage *p = &gTutorialManage;
-    p->UpdateActors(a2);
+    CTutorialManage *tutorial = &gTutorialManage;
+    tutorial->UpdateActors(frames);
     if (((*&gTutorialManage).mFlags & TUTORIAL_FLAG_EMULATING) != 0) {
-        mLine.Update(a2);
+        mLine.Update(frames);
     }
-    v1 = mState;
-    switch (v1) {
+    state = mState;
+    switch (state) {
         default:
-            if (v1 == DEMO_SIGN_STATE_LOAD_ERROR) {
-                a1->mNextState = DEMO_STATE_ERROR;
+            if (state == DEMO_SIGN_STATE_LOAD_ERROR) {
+                context->mNextState = DEMO_STATE_ERROR;
             }
             break;
         case DEMO_SIGN_STATE_SCRIPT:
-            if (a1->mScriptPlayer.Update() == 2) {
-                a1->mNextState = DEMO_STATE_WATER;
+            if (context->mScriptPlayer.Update() == 2) {
+                context->mNextState = DEMO_STATE_WATER;
                 return;
             }
-            if (PlaySoundIfInputPressed(a1, 0x2fff) != TRUE) {
+            if (PlaySoundIfInputPressed(context, 0x2fff) != TRUE) {
                 return;
             }
             gSoundManager.StopSeqArc(0xed, 0);
@@ -159,17 +161,17 @@ void CDemoSignState::func_v1(CDemoContext *param_1, s32 a2) {
             mState = DEMO_SIGN_STATE_FADE_OUT;
             break;
         case DEMO_SIGN_STATE_FADE_OUT:
-            if (gScreenFaders.IsFading(0) == 0) {
-                a1->mNextState = DEMO_STATE_TITLE;
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                context->mNextState = DEMO_STATE_TITLE;
             }
             break;
     }
 }
 
-void CDemoSignState::func_v5(CDemoContext *a1) {
+void CDemoSignState::func_v5(CDemoContext *context) {
     gTutorialManage.ReleaseTutorial();
-    a1->mActorDataManage.DeleteAllData();
-    a1->mObjectManage->DisableAllObjects();
+    context->mActorDataManage.DeleteAllData();
+    context->mObjectManage->DisableAllObjects();
 }
 
 void CDemoSignState::func_v3() {
@@ -198,4 +200,4 @@ void CDemoSignState::func_v4() {
     ((vu16 *) HW_DB_BG_PLTT)[0] = 0;
 }
 
-CDemoSignState data_ov028_020dddec;
+CDemoSignState gDemoSignState;

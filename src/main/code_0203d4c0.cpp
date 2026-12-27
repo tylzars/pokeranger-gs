@@ -54,8 +54,8 @@ void CEnvEffectEmitterMap::SetupFromMapParams(EnvEffectParams *params, struct Un
     v1 = 0;
     mIsDone = v1;
     record = &mOwnEmitterRecord;
-    mParamRecords[0] = files->mUnk_10;
-    mAnimRecords[0] = files->mUnk_14;
+    mParamRecords[0] = files->mParamRecord;
+    mAnimRecords[0] = files->mAnimRecord;
     mUnk_60 = params->mPosition.mX;
     mUnk_64 = params->mPosition.mY;
     mEndPosition.mX = params->mEndPosition.mX;

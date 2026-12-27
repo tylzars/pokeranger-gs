@@ -120,8 +120,8 @@ public:
     /* 004 */ struct DemoCamera mCamera;
     /* 120 */ class CDemoColorFilter mColorFilter;
     /* 168 */ struct DemoBackground mBackground;
-    /* 16c */ struct Unkov028_020db374 mBlinkingMessage;
-    /* 178 */ class UnkStruct_020da2ac *mScenery;
+    /* 16c */ struct DemoBlinkingMessage mBlinkingMessage;
+    /* 178 */ class DemoScenery *mScenery;
     /* 17c */ CActorDataManage mActorDataManage;
     /* 1b4 */ CDemoTextureDataManage mTextureDataManage;
     /* 1c0 */ s32 mState;
@@ -240,16 +240,16 @@ public:
 extern s32 (**data_020b4d90)(s32, void **, void **);
 extern CDemoContext *gCurrentDemoContext;
 extern class CDemoObjectManage gDemoObjectManage;
-extern class CDemoLogoState data_ov028_020dddd4;
-extern class CDemoSignState data_ov028_020dddec;
-extern CDemoWaterState data_ov028_020de848;
-extern class CDemoSkyState data_ov028_020eca6c;
-extern class CDemoTitleState data_ov028_020eca8c;
-extern class CDemoMenuState data_ov028_020ecaa4;
-extern class CDemoGameTitleState data_ov028_020ecd94;
-extern class CDemoContinueState data_ov028_020ecdac;
-extern class CDemoErrorState data_ov028_020ecdcc;
-extern class UnkStruct_020da2ac data_ov028_020ecde8;
+extern class CDemoLogoState gDemoLogoState;
+extern class CDemoSignState gDemoSignState;
+extern CDemoWaterState gDemoWaterState;
+extern class CDemoSkyState gDemoSkyState;
+extern class CDemoTitleState gDemoTitleState;
+extern class CDemoMenuState gDemoMenuState;
+extern class CDemoGameTitleState gDemoGameTitleState;
+extern class CDemoContinueState gDemoContinueState;
+extern class CDemoErrorState gDemoErrorState;
+extern class DemoScenery gDemoScenery;
 
 s32 RunAndInvertTwin(s32 (*func)());
 void ClearSceneHeapCallback(void);

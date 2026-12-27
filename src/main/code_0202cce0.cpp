@@ -65,23 +65,23 @@ void CEnvEffectRain::Reset() {
 }
 
 void CEnvEffectRain::Setup(void *setupData) {
-    struct Unk020270cc *setup = (struct Unk020270cc *) setupData;
+    struct EnvParticleSetup *setup = (struct EnvParticleSetup *) setupData;
     s32 part __attribute__((aligned(4)));
     EnvEffectParamRecord *record;
     s32 pivotMode;
 
-    mParamRecord = setup->mUnk_10;
-    mAnimRecord = setup->mUnk_14;
-    SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10->mWidth, setup->mUnk_10->mHeight, ENV_PIVOT_CENTER);
-    SetTexture(setup->mUnk_00, setup->mUnk_04);
-    InitMaterialAndQuad(setup->mUnk_10);
+    mParamRecord = setup->mParamRecord;
+    mAnimRecord = setup->mAnimRecord;
+    SetRectAndPivot(setup->mX, setup->mY, setup->mParamRecord->mWidth, setup->mParamRecord->mHeight, ENV_PIVOT_CENTER);
+    SetTexture(setup->mTexture, setup->mTexturePalette);
+    InitMaterialAndQuad(setup->mParamRecord);
     for (part = 0; part < 4; part++) {
-        record = setup->mUnk_2c[part];
+        record = setup->mParamRecords[part];
         if (record) {
             mParamRecords[part] = record;
-            mAnimRecords[part] = setup->mUnk_3c[part];
-            mTextures[part] = (setup->mUnk_50[part]);
-            mTexturePalettes[part] = setup->mUnk_60[part];
+            mAnimRecords[part] = setup->mAnimRecords[part];
+            mTextures[part] = (setup->mTextures[part]);
+            mTexturePalettes[part] = setup->mTexturePalettes[part];
             pivotMode = mParamRecords[part]->mPivotMode;
             SetPartSizeAndPivot(part, mParamRecords[part]->mWidth, mParamRecords[part]->mHeight, pivotMode);
             SetPartTexture(part, mTextures[part], mTexturePalettes[part]);

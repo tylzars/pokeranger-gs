@@ -79,85 +79,89 @@
 #include "main/code_0205167c.h"
 #include "geometry_rotation_and_camera_matrices.h"
 
+// states of CDemoTitleState
+#define DEMO_TITLE_STATE_SCRIPT 0
+#define DEMO_TITLE_STATE_FADE_OUT 1
 CDemoTitleState::CDemoTitleState() {}
 
 static inline s32 GetVisiblePlane_inline() {
     return ((reg_GX_DISPCNT) & 0x1f00) >> 8;
 }
-static inline void SetVisiblePlane_inline(s32 p) {
-    (reg_GX_DISPCNT) = ((reg_GX_DISPCNT) & ~0x1f00) | (p << 8);
+static inline void SetVisiblePlane_inline(s32 planes) {
+    (reg_GX_DISPCNT) = ((reg_GX_DISPCNT) & ~0x1f00) | (planes << 8);
 }
-static inline void ChangeSubState_inline(CDemoContext *a0, const char *name) {
-    a0->mScriptPlayer.RunFunction((s8 *) name);
+static inline void RunDemoScriptFunction_inline(CDemoContext *context, const char *name) {
+    context->mScriptPlayer.RunFunction((s8 *) name);
 }
-void CDemoTitleState::func_v0(CDemoContext *param_1) {
-    CDemoContext *a1 = param_1;
-    CDemoColorFilter *v1;
+void CDemoTitleState::func_v0(CDemoContext *contextParam) {
+    CDemoContext *context = contextParam;
+    CDemoColorFilter *colorFilter;
 
-    a1->mEnableFlags = DEMO_ENABLE_ALL;
-    a1->mCamera.mView.mPos.mX = 0x80000;
-    a1->mCamera.mView.mPos.mY = 0x60000;
-    a1->mScenery->func_ov028_020da4c4();
-    a1->mBlinkingMessage.mUnk_00 = (a1->mBlinkingMessage.mUnk_00 | 5) & ~2;
-    a1->mFlags = a1->mFlags | DEMO_FLAG_DUAL_CAPTURE;
+    context->mEnableFlags = DEMO_ENABLE_ALL;
+    context->mCamera.mView.mPos.mX = 0x80000;
+    context->mCamera.mView.mPos.mY = 0x60000;
+    context->mScenery->Setup();
+    context->mBlinkingMessage.mFlags =
+        (context->mBlinkingMessage.mFlags | (DEMO_MESSAGE_SHOWN | 1)) & ~DEMO_MESSAGE_KEEP_PLANES;
+    context->mFlags = context->mFlags | DEMO_FLAG_DUAL_CAPTURE;
     SetVisiblePlane_inline((GetVisiblePlane_inline() | 3) & ~0x18);
     gScreenFaders.SetMaxBrightness(0);
     gScreenFaders.SetMaxBrightness(1);
-    v1 = &a1->mColorFilter;
-    v1->mDraws[1].mColor = v1->mDraws[0].mColor = 0;
-    v1->StartFade(0, 0, 0, 0x10000);
-    a1->mFlags |= (DEMO_FLAG_STREAM | DEMO_FLAG_LOOP_SOUND);
-    ChangeSubState_inline(a1, "init");
-    a1->mScriptPlayer.StartFunction((s8 *) "title_scene");
-    mUnk_04 = 0;
+    colorFilter = &context->mColorFilter;
+    colorFilter->mDraws[1].mColor = colorFilter->mDraws[0].mColor = 0;
+    colorFilter->StartFade(0, 0, 0, 0x10000);
+    context->mFlags |= (DEMO_FLAG_STREAM | DEMO_FLAG_LOOP_SOUND);
+    RunDemoScriptFunction_inline(context, "init");
+    context->mScriptPlayer.StartFunction((s8 *) "title_scene");
+    mUnk_04 = DEMO_TITLE_STATE_SCRIPT;
 }
 
-void CDemoTitleState::func_v1(CDemoContext *param_1, s32 a2) {
-    CDemoContext *a1 = param_1;
-    s32 v1;
+void CDemoTitleState::func_v1(CDemoContext *contextParam, s32 frames) {
+    CDemoContext *context = contextParam;
+    s32 state;
 
-    v1 = mUnk_04;
-    switch (v1) {
-        case 0:
-            if (a1->mScriptPlayer.Update() == 2) {
-                a1->mFlags &= ~DEMO_FLAG_STREAM;
-                a1->mFlags &= ~DEMO_FLAG_LOOP_SOUND;
-                func_ov028_020d91f4(a1);
-                a1->mNextState = DEMO_STATE_SIGN;
+    state = mUnk_04;
+    switch (state) {
+        case DEMO_TITLE_STATE_SCRIPT:
+            if (context->mScriptPlayer.Update() == 2) {
+                context->mFlags &= ~DEMO_FLAG_STREAM;
+                context->mFlags &= ~DEMO_FLAG_LOOP_SOUND;
+                ReleaseResources(context);
+                context->mNextState = DEMO_STATE_SIGN;
                 return;
             }
-            if (PlaySoundIfInputPressed(a1, 9) != TRUE) {
+            if (PlaySoundIfInputPressed(context, 9) != TRUE) {
                 return;
             }
             gScreenFaders.StartFadeOut(0, 8, 1);
             gScreenFaders.StartFadeOut(1, 8, 1);
-            mUnk_04 = 1;
+            mUnk_04 = DEMO_TITLE_STATE_FADE_OUT;
             break;
-        case 1:
-            if (gScreenFaders.IsFading(0) != 0) {
+        case DEMO_TITLE_STATE_FADE_OUT:
+            if (gScreenFaders.IsFading(0) != FALSE) {
                 return;
             }
-            switch (a1->mSaveState) {
+            switch (context->mSaveState) {
                 case DEMO_SAVE_SECOND_LOADED:
-                    a1->mNextState = DEMO_STATE_CONTINUE;
+                    context->mNextState = DEMO_STATE_CONTINUE;
                     return;
             }
-            a1->mNextState = DEMO_STATE_MENU;
+            context->mNextState = DEMO_STATE_MENU;
             break;
     }
 }
 
-void CDemoTitleState::func_v5(CDemoContext *a1) {}
+void CDemoTitleState::func_v5(CDemoContext *context) {}
 
 void CDemoTitleState::func_v3() {}
 
 void CDemoTitleState::func_v4() {}
 
-void CDemoTitleState::func_ov028_020d91f4(CDemoContext *a1) {
-    a1->mActorDataManage.DeleteAllData();
-    a1->mTextureDataManage.DeleteAllData();
-    a1->mObjectManage->DisableAllObjects();
-    a1->mScenery->func_ov028_020da7e0();
+void CDemoTitleState::ReleaseResources(CDemoContext *context) {
+    context->mActorDataManage.DeleteAllData();
+    context->mTextureDataManage.DeleteAllData();
+    context->mObjectManage->DisableAllObjects();
+    context->mScenery->Release();
 }
 
-CDemoTitleState data_ov028_020eca8c;
+CDemoTitleState gDemoTitleState;

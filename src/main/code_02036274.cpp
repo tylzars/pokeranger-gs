@@ -39,23 +39,23 @@ typedef s32 (*FN)(...);
 CEnvEffectVolcanoFilter::CEnvEffectVolcanoFilter() {}
 
 void CEnvEffectVolcanoFilter::Setup(void *data) {
-    struct Unk02033dd8B *setup = (struct Unk02033dd8B *) data;
+    struct FilterSetup *setup = (struct FilterSetup *) data;
     s32 alpha;
 
-    mState = setup->mUnk_24;
-    mEffectId = setup->mUnk_28;
-    mScaleX = setup->mUnk_2c;
-    mScaleY = setup->mUnk_30;
-    mMaterial.mColor = setup->mUnk_34;
-    alpha = setup->mUnk_20;
+    mState = setup->mState;
+    mEffectId = setup->mEffectId;
+    mScaleX = setup->mScaleX;
+    mScaleY = setup->mScaleY;
+    mMaterial.mColor = setup->mColor;
+    alpha = setup->mAlpha;
     mMaxAlpha = mMaterial.mAlpha = alpha;
     CEnvEffectFilterBase::SetupFilter(setup);
     mMaterial.mRepeatMode = 3;
     mMaterial.mFlipMode = 0;
     BuildMaterial(&mMaterial);
     mScrollDistance = 0;
-    mScaleX = setup->mUnk_2c;
-    mScaleY = setup->mUnk_30;
+    mScaleX = setup->mScaleX;
+    mScaleY = setup->mScaleY;
     this->CEnvEffectBase::SetVisible(TRUE, -1);
 }
 

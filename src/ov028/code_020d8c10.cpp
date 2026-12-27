@@ -81,20 +81,20 @@
 
 CDemoWaterState::CDemoWaterState() {}
 
-void CDemoWaterState::func_v0(CDemoContext *param_1) {
-    CDemoContext *a1 = param_1;
-    u32 pl0;
+void CDemoWaterState::func_v0(CDemoContext *contextParam) {
+    CDemoContext *context = contextParam;
+    u32 visiblePlanes;
 
     mMap.mUnk_04 = 0x80000000;
-    a1->mCamera.mView.mPos.mX = 0x100000;
-    a1->mCamera.mView.mPos.mY = 0x270000;
+    context->mCamera.mView.mPos.mX = 0x100000;
+    context->mCamera.mView.mPos.mY = 0x270000;
     mMap.LoadMap(0, 1, 0, 0x100, 0x2f0);
     mMap.SetSortKeys(0x8000000a, 0x8000001e, 0x8000001f, 0x801, 0x80000000);
-    a1->mFlags = a1->mFlags | DEMO_FLAG_DUAL_CAPTURE;
-    pl0 = GX_GetVisiblePlane();
-    GX_SetVisiblePlane(pl0 | 2);
-    a1->mFlags = a1->mFlags | DEMO_FLAG_KEEP_STREAM;
-    a1->mScriptPlayer.StartFunction((s8 *) "water_scene");
+    context->mFlags = context->mFlags | DEMO_FLAG_DUAL_CAPTURE;
+    visiblePlanes = GX_GetVisiblePlane();
+    GX_SetVisiblePlane(visiblePlanes | 2);
+    context->mFlags = context->mFlags | DEMO_FLAG_KEEP_STREAM;
+    context->mScriptPlayer.StartFunction((s8 *) "water_scene");
     mState = DEMO_WATER_STATE_SCRIPT;
 }
 
@@ -123,21 +123,21 @@ void CDemoWaterState::func_v1(CDemoContext *param_1, s32 a2) {
             mState = DEMO_WATER_STATE_FADE_OUT;
             break;
         case DEMO_WATER_STATE_FADE_OUT:
-            if (gScreenFaders.IsFading(0) == 0) {
+            if (gScreenFaders.IsFading(0) == FALSE) {
                 a1->mNextState = DEMO_STATE_TITLE;
             }
             break;
     }
 }
 
-void CDemoWaterState::func_v5(CDemoContext *a1) {
+void CDemoWaterState::func_v5(CDemoContext *context) {
     mMap.ReleaseDataWrapper();
-    a1->mActorDataManage.DeleteAllData();
-    a1->mObjectManage->DisableAllObjects();
+    context->mActorDataManage.DeleteAllData();
+    context->mObjectManage->DisableAllObjects();
 }
 
 void CDemoWaterState::func_v3() {
     mMap.AddDrawablesAt(&gCurrentDemoContext->mCamera.mView.mPos);
 }
 
-CDemoWaterState data_ov028_020de848;
+CDemoWaterState gDemoWaterState;

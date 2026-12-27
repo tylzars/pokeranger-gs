@@ -1344,7 +1344,7 @@ _ZN15EnvEffectManage16GetTextureFileIdEP20EnvEffectParamRecord kind:function(arm
 _ZN15EnvEffectManage13CreatePrimTriEP11Unk02026a44 kind:function(arm,size=0x268) addr:0x02026a44
 _ZN15EnvEffectManage10AddWeatherEiii kind:function(arm,size=0x234) addr:0x02026cac
 _ZN15EnvEffectManage18SetupEffectTextureEii kind:function(arm,size=0x1ec) addr:0x02026ee0
-_ZN15EnvEffectManage15FillEffectSetupEiP11Unk020270cc kind:function(arm,size=0x240) addr:0x020270cc
+_ZN15EnvEffectManage15FillEffectSetupEiP16EnvParticleSetup kind:function(arm,size=0x240) addr:0x020270cc
 _ZN15EnvEffectManage18AddPresetParamPrimEiP15EnvEffectParamsii kind:function(arm,size=0x1f8) addr:0x0202730c
 _ZN15EnvEffectManage16AddMapPlacementsEi kind:function(arm,size=0x344) addr:0x02027504
 _ZN15EnvEffectManage11AddEmitPrimEPK20MapEmitPrimPlacementP8UnkS16x2 kind:function(arm,size=0x1f0) addr:0x02027848
@@ -1655,7 +1655,7 @@ _ZN20CEnvEffectFilterBase7func_v3EP17IDrawableListener kind:function(arm,size=0x
 _ZN20CEnvEffectFilterBase6UpdateEj kind:function(arm,size=0x40) addr:0x02033d94
 .L_02033dd0 kind:label(arm) addr:0x02033dd0
 _ZN20CEnvEffectFilterBase7AdvanceEv kind:function(arm,size=0x4) addr:0x02033dd4
-_ZN20CEnvEffectFilterBase11SetupFilterEP12Unk02033dd8B kind:function(arm,size=0xd8) addr:0x02033dd8
+_ZN20CEnvEffectFilterBase11SetupFilterEP11FilterSetup kind:function(arm,size=0xd8) addr:0x02033dd8
 _ZN20CEnvEffectFilterBase9StartFadeEii kind:function(arm,size=0x110) addr:0x02033eb0
 _ZN20CEnvEffectFilterBase6FadeInEi kind:function(arm,size=0x1c) addr:0x02033fc0
 _ZN20CEnvEffectFilterBase7FadeOutEi kind:function(arm,size=0x1c) addr:0x02033fdc

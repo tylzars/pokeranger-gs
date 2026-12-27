@@ -56,12 +56,12 @@ const struct AlphaRampPreset gWaterGameFadeInRamp = {1, {0, 0}, 0, 0x100, 0x4d0}
 CEnvEffectWaterGameFilter::CEnvEffectWaterGameFilter() {}
 
 void CEnvEffectWaterGameFilter::Setup(void *data) {
-    struct Unk02033dd8B *setup = (struct Unk02033dd8B *) data;
-    mEffectId = setup->mUnk_28;
-    mScaleX = setup->mUnk_2c;
-    mScaleY = setup->mUnk_30;
-    mMaterial.mColor = setup->mUnk_34;
-    mMaterial.mAlpha = setup->mUnk_20;
+    struct FilterSetup *setup = (struct FilterSetup *) data;
+    mEffectId = setup->mEffectId;
+    mScaleX = setup->mScaleX;
+    mScaleY = setup->mScaleY;
+    mMaterial.mColor = setup->mColor;
+    mMaterial.mAlpha = setup->mAlpha;
     CEnvEffectFilterBase::SetupFilter(setup);
     mMaterial.mRepeatMode = 3;
     mMaterial.mFlipMode = 0;
@@ -72,8 +72,8 @@ void CEnvEffectWaterGameFilter::Setup(void *data) {
     SetAlphaRampLevel(1, &mFade);
     mUpdateFrames = 0;
     mScrollY = 0;
-    mScaleX = setup->mUnk_2c;
-    mScaleY = setup->mUnk_30;
+    mScaleX = setup->mScaleX;
+    mScaleY = setup->mScaleY;
 }
 
 void CEnvEffectWaterGameFilter::Update(u32 frameCount) {

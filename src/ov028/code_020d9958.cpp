@@ -79,110 +79,113 @@
 #include "main/code_0205167c.h"
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/scene_ids.h"
+#include "main/code_02005188.h"
 
 CDemoContinueState::CDemoContinueState() {}
 
-void CDemoContinueState::func_v0(CDemoContext *param_1) {
-    CDemoContext *a1 = param_1;
-    CDemoColorFilter *v1;
+void CDemoContinueState::func_v0(CDemoContext *contextParam) {
+    CDemoContext *context = contextParam;
+    CDemoColorFilter *colorFilter;
 
     GX_ResetBankForTex();
     GX_SetBankForTex(1);
     GX_ResetBankForOBJ();
     GX_SetBankForOBJ(2);
-    v1 = &a1->mColorFilter;
-    v1->mDraws[1].mColor = v1->mDraws[0].mColor = 0;
-    v1->StartFade(0, 0, 0, 0x10000);
+    colorFilter = &context->mColorFilter;
+    colorFilter->mDraws[1].mColor = colorFilter->mDraws[0].mColor = 0;
+    colorFilter->StartFade(0, 0, 0, 0x10000);
     gMessageWindow.Init(3, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
-    a1->mBlinkingMessage.mUnk_00 = (a1->mBlinkingMessage.mUnk_00 | 2) & ~5;
-    a1->mFlags = a1->mFlags | (DEMO_FLAG_STREAM | DEMO_FLAG_LOOP_SOUND);
+    context->mBlinkingMessage.mFlags =
+        (context->mBlinkingMessage.mFlags | DEMO_MESSAGE_KEEP_PLANES) & ~(DEMO_MESSAGE_SHOWN | 1);
+    context->mFlags = context->mFlags | (DEMO_FLAG_STREAM | DEMO_FLAG_LOOP_SOUND);
     gScreenFaders.StartFadeIn(0, 8, 0);
     gScreenFaders.StartFadeIn(1, 8, 0);
-    mUnk_08 = 0;
-    mUnk_0c = 0;
-    mUnk_10 = 1;
-    mUnk_04 = 0;
+    mChoiceFlags = 0;
+    mStateFrames = 0;
+    mShowsMessageWindow = TRUE;
+    mState = DEMO_CONTINUE_STATE_FADE_IN;
 }
 
-void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
-    s32 v1 __attribute__((aligned(4)));
-    class MessageWindow *v2;
-    s32 v3;
+void CDemoContinueState::func_v1(CDemoContext *context, s32 frames) {
+    s32 state __attribute__((aligned(4)));
+    class MessageWindow *messageWindow;
+    BOOL isBackupPending;
 
-    v1 = mUnk_04;
-    v2 = &gMessageWindow;
-    switch (v1) {
-        case 0:
-            if (gScreenFaders.IsFading(0) == 0) {
-                v2->StartMessage(0x10000e8, 0xb, 0, 1, 0, 1, 1, 0);
-                mUnk_04 = 1;
+    state = mState;
+    messageWindow = &gMessageWindow;
+    switch (state) {
+        case DEMO_CONTINUE_STATE_FADE_IN:
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                messageWindow->StartMessage(0x10000e8, 0xb, 0, 1, 0, 1, 1, 0);
+                mState = DEMO_CONTINUE_STATE_QUESTION;
             }
             break;
-        case 1:
-            if (v2->IsMessageActive() == 0) {
-                mUnk_04 = 2;
+        case DEMO_CONTINUE_STATE_QUESTION:
+            if (messageWindow->IsMessageActive() == FALSE) {
+                mState = DEMO_CONTINUE_STATE_RESTART_CHOICE;
             }
             break;
-        case 2:
-            if (v2->UpdateChoice() == 0) {
-                if (v2->GetChoice() == MESSAGE_CHOICE_LEFT) {
-                    mUnk_08 = mUnk_08 | 3;
-                    v2->StartMessage(0x10000e8, 0x13, 0, 1, 0, 1, 1, 0);
-                    mUnk_04 = 9;
+        case DEMO_CONTINUE_STATE_RESTART_CHOICE:
+            if (messageWindow->UpdateChoice() == 0) {
+                if (messageWindow->GetChoice() == MESSAGE_CHOICE_LEFT) {
+                    mChoiceFlags = mChoiceFlags | (DEMO_CONTINUE_CHOICE_DISCARD_SAVE | DEMO_CONTINUE_CHOICE_RESTART);
+                    messageWindow->StartMessage(0x10000e8, 0x13, 0, 1, 0, 1, 1, 0);
+                    mState = DEMO_CONTINUE_STATE_ANSWER_MESSAGE;
                 } else {
-                    v2->StartMessage(0x10000e8, 0xc, 0, 1, 0, 1, 1, 0);
-                    mUnk_04 = 3;
+                    messageWindow->StartMessage(0x10000e8, 0xc, 0, 1, 0, 1, 1, 0);
+                    mState = DEMO_CONTINUE_STATE_DISCARD_CHOICE;
                 }
             }
             break;
-        case 9:
-            if (v2->IsMessageActive() == 0) {
-                mUnk_04 = 7;
+        case DEMO_CONTINUE_STATE_ANSWER_MESSAGE:
+            if (messageWindow->IsMessageActive() == FALSE) {
+                mState = DEMO_CONTINUE_STATE_FADE_OUT;
             }
             break;
-        case 3:
-            if (v2->IsMessageActive() == 0 && v2->UpdateChoice() == 0) {
-                if (v2->GetChoice() == MESSAGE_CHOICE_LEFT) {
-                    mUnk_08 = mUnk_08 | 1;
-                    param_1->mSaveState = DEMO_SAVE_SECOND_EMPTY;
-                    mUnk_04 = 7;
+        case DEMO_CONTINUE_STATE_DISCARD_CHOICE:
+            if (messageWindow->IsMessageActive() == FALSE && messageWindow->UpdateChoice() == 0) {
+                if (messageWindow->GetChoice() == MESSAGE_CHOICE_LEFT) {
+                    mChoiceFlags = mChoiceFlags | DEMO_CONTINUE_CHOICE_DISCARD_SAVE;
+                    context->mSaveState = DEMO_SAVE_SECOND_EMPTY;
+                    mState = DEMO_CONTINUE_STATE_FADE_OUT;
                 } else {
-                    v2->StartMessage(0x10000e8, 0xb, 0, 1, 0, 1, 1, 0);
-                    mUnk_04 = 1;
+                    messageWindow->StartMessage(0x10000e8, 0xb, 0, 1, 0, 1, 1, 0);
+                    mState = DEMO_CONTINUE_STATE_QUESTION;
                 }
             }
             break;
-        case 7:
-            param_1->mFlags = param_1->mFlags & ~DEMO_FLAG_STREAM & ~DEMO_FLAG_LOOP_SOUND;
+        case DEMO_CONTINUE_STATE_FADE_OUT:
+            context->mFlags = context->mFlags & ~DEMO_FLAG_STREAM & ~DEMO_FLAG_LOOP_SOUND;
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
-            mUnk_04 = 8;
+            mState = DEMO_CONTINUE_STATE_RELEASE;
             break;
-        case 8:
-            if (gScreenFaders.IsFading(0) == 0) {
-                if ((mUnk_08 & 1) != 0) {
-                    param_1->StartBackup(1, TRUE, TRUE);
+        case DEMO_CONTINUE_STATE_RELEASE:
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                if ((mChoiceFlags & DEMO_CONTINUE_CHOICE_DISCARD_SAVE) != 0) {
+                    context->StartBackup(1, TRUE, TRUE);
                 }
-                param_1->mBlinkingMessage.mUnk_00 = param_1->mBlinkingMessage.mUnk_00 & ~3 & ~4;
+                context->mBlinkingMessage.mFlags =
+                    context->mBlinkingMessage.mFlags & ~(DEMO_MESSAGE_KEEP_PLANES | 1) & ~DEMO_MESSAGE_SHOWN;
                 GX_SetVisiblePlane(0);
-                func_ov028_020d9e38(param_1);
-                mUnk_0c = 0;
-                mUnk_04 = 6;
+                ReleaseResources(context);
+                mStateFrames = 0;
+                mState = DEMO_CONTINUE_STATE_WAIT_BACKUP;
             }
             break;
-        case 6:
-            mUnk_0c = mUnk_0c + 1;
-            v3 = (param_1->mFlags & DEMO_FLAG_BACKUP_PENDING) != 0;
-            if (v3 == 0 && mUnk_0c > 1) {
-                if ((mUnk_08 & 2) != 0) {
-                    if (param_1->mBackupError != 0) {
-                        param_1->mNextState = DEMO_STATE_ERROR;
-                    } else if (param_1->mNextSceneId < 0) {
-                        param_1->mNextSceneId = SCENE_ID_DOWNLOAD_MISSION_RESTART;
+        case DEMO_CONTINUE_STATE_WAIT_BACKUP:
+            mStateFrames = mStateFrames + 1;
+            isBackupPending = (context->mFlags & DEMO_FLAG_BACKUP_PENDING) != 0;
+            if (isBackupPending == FALSE && mStateFrames > 1) {
+                if ((mChoiceFlags & DEMO_CONTINUE_CHOICE_RESTART) != 0) {
+                    if (context->mBackupError != BACKUP_ERROR_NONE) {
+                        context->mNextState = DEMO_STATE_ERROR;
+                    } else if (context->mNextSceneId < 0) {
+                        context->mNextSceneId = SCENE_ID_DOWNLOAD_MISSION_RESTART;
                     }
                 } else {
-                    param_1->mNextState = DEMO_STATE_SIGN;
+                    context->mNextState = DEMO_STATE_SIGN;
                 }
             }
             break;
@@ -190,43 +193,43 @@ void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
     gMessageWindow.Update();
 }
 
-void CDemoContinueState::func_v5(CDemoContext *a1) {
-    func_ov028_020d9e38(a1);
+void CDemoContinueState::func_v5(CDemoContext *context) {
+    ReleaseResources(context);
 }
 
 void CDemoContinueState::func_v3() {
-    if (mUnk_10 == 0) {
+    if (mShowsMessageWindow == FALSE) {
         return;
     }
     gMessageWindow.Draw();
 }
 
 void CDemoContinueState::func_v4() {
-    u32 v1;
-    u32 v2;
+    u32 lowerPlanes;
+    u32 upperPlanes;
 
-    if (mUnk_10 == 0) {
+    if (mShowsMessageWindow == FALSE) {
         return;
     }
     gMessageWindow.ArrangeText();
     reg_G2_BG2OFS = 0x100;
     reg_G2_BG3OFS = 0;
     if (gCurrentDemoContext->mShowsLowerHalf != FALSE) {
-        v1 = GX_GetVisiblePlane();
-        GX_SetVisiblePlane(v1 & ~0x18 | 4);
+        lowerPlanes = GX_GetVisiblePlane();
+        GX_SetVisiblePlane(lowerPlanes & ~0x18 | 4);
         return;
     }
-    v2 = GX_GetVisiblePlane();
-    GX_SetVisiblePlane(v2 & ~4 | 0x18);
+    upperPlanes = GX_GetVisiblePlane();
+    GX_SetVisiblePlane(upperPlanes & ~4 | 0x18);
 }
 
-void CDemoContinueState::func_ov028_020d9e38(CDemoContext *a1) {
-    a1->mActorDataManage.DeleteAllData();
-    a1->mTextureDataManage.DeleteAllData();
-    a1->mObjectManage->DisableAllObjects();
-    a1->mScenery->func_ov028_020da7e0();
+void CDemoContinueState::ReleaseResources(CDemoContext *context) {
+    context->mActorDataManage.DeleteAllData();
+    context->mTextureDataManage.DeleteAllData();
+    context->mObjectManage->DisableAllObjects();
+    context->mScenery->Release();
     gMessageWindow.ReleaseMessageWindow();
-    mUnk_10 = 0;
+    mShowsMessageWindow = FALSE;
 }
 
-CDemoContinueState data_ov028_020ecdac;
+CDemoContinueState gDemoContinueState;

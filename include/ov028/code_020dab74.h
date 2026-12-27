@@ -15,86 +15,94 @@ struct DemoTextureData;
 
 class CDemoWave : public CDrawable {
 public:
-    CDemoWave() : mUnk_8dc(0) {}
+    CDemoWave() : mTextureData(NULL) {}
     virtual ~CDemoWave() {}
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v4(s32 a1);
-    virtual void func_v5();
-    void func_ov028_020da8f4();
-    void func_ov028_020da964();
+    virtual void Update(s32 a1);
+    virtual void Draw();
+    void Init();
+    void Release();
 
-    /* 00c */ struct DemoCamera *mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18[0x11][0x21];
-    /* 8dc */ struct DemoTextureData *mUnk_8dc;
-    /* 8e0 */ s32 mUnk_8e0;
-    /* 8e4 */ s32 mUnk_8e4;
-    /* 8e8 */ s32 mUnk_8e8;
+    /* 00c */ struct DemoCamera *mCamera;
+    /* 010 */ s32 mColumnWaveAngle;
+    /* 014 */ s32 mRowWaveAngle;
+    /* 018 */ s32 mHeights[0x11][0x21];
+    /* 8dc */ struct DemoTextureData *mTextureData;
+    /* 8e0 */ s32 mSpeed;
+    /* 8e4 */ s32 mTexS;
+    /* 8e8 */ s32 mTexT;
 };
 
 class CDemoCloud : public CDrawable {
 public:
-    CDemoCloud() : mUnk_10d0(0) {}
+    CDemoCloud() : mTextureData(NULL) {}
     virtual ~CDemoCloud() {}
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual CDemoCloud *func_v4(s32 a1);
-    virtual void func_v5();
-    void func_ov028_020dae4c();
-    void func_ov028_020daed0();
+    virtual CDemoCloud *Update(s32 a1);
+    virtual void Draw();
+    void Init();
+    void Release();
 
     /* 000c */ u8 pad_0c[0x4];
-    /* 0010 */ s32 mUnk_10[17][21];
-    /* 05a4 */ s32 mUnk_5a4[17][21];
-    /* 0b38 */ s32 mUnk_b38[17][21];
+    /* 0010 */ s32 mAngles[17][21];
+    /* 05a4 */ s32 mVertexX[17][21];
+    /* 0b38 */ s32 mVertexY[17][21];
     /* 10cc */ u8 pad_10cc[0x4];
-    /* 10d0 */ struct DemoTextureData *mUnk_10d0;
-    /* 10d4 */ s32 mUnk_10d4;
+    /* 10d0 */ struct DemoTextureData *mTextureData;
+    /* 10d4 */ s32 mTexS;
 };
 
 class CDemoSky : public CDemoActor {
 public:
-    void func_ov028_020db270();
-    void func_ov028_020db288();
+    void Init();
+    void NopRelease();
     virtual ~CDemoSky() {}
     virtual void Update(s32 a1);
     virtual void Draw();
 };
 
-class UnkStruct_020da2ac {
+// mFlags of DemoScenery
+#define DEMO_SCENERY_ACTIVE 1
+#define DEMO_SCENERY_INITIALIZED 2
+#define DEMO_SCENERY_LOADED 4
+#define DEMO_SCENERY_HAS_EFFECT 8
+class DemoScenery {
 public:
-    UnkStruct_020da2ac();
-    ~UnkStruct_020da2ac();
-    void func_ov028_020da4c4();
-    void func_ov028_020da564();
-    s32 func_ov028_020da71c(s32 a1);
-    void func_ov028_020da7e0();
-    void func_ov028_020da81c();
-    void func_ov028_020da88c(struct UnkS32x4 *a1, s32 a2, s32 a3, s32 a4);
-    s32 func_ov028_020da8ac(struct UnkS32x4 *a1);
+    DemoScenery();
+    ~DemoScenery();
+    void Setup();
+    void Load();
+    s32 Update(s32 a1);
+    void Release();
+    void Draw();
+    void StartValueChange(struct UnkS32x4 *a1, s32 a2, s32 a3, s32 a4);
+    s32 UpdateValueChange(struct UnkS32x4 *a1);
 
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ CDemoWave mUnk_04;
-    /* 08f0 */ CDemoCloud mUnk_8f0;
-    /* 19c8 */ CDemoSky mUnk_19c8;
-    /* 1be8 */ struct UnkS32x4 mUnk_1be8;
-    /* 1bf8 */ struct UnkS32x4 mUnk_1bf8;
-    /* 1c08 */ s32 mUnk_1c08;
+    /* 0000 */ s32 mFlags;
+    /* 0004 */ CDemoWave mWave;
+    /* 08f0 */ CDemoCloud mCloud;
+    /* 19c8 */ CDemoSky mSky;
+    /* 1be8 */ struct UnkS32x4 mWaveSpeedChange;
+    /* 1bf8 */ struct UnkS32x4 mEffectAngleChange;
+    /* 1c08 */ s32 mEffectAngle;
 };
 
-struct Unkov028_020db374 {
-    Unkov028_020db374();
-    ~Unkov028_020db374();
-    s32 func_ov028_020db7a4();
+// mFlags of DemoBlinkingMessage
+#define DEMO_MESSAGE_KEEP_PLANES 2
+#define DEMO_MESSAGE_SHOWN 4
+struct DemoBlinkingMessage {
+    DemoBlinkingMessage();
+    ~DemoBlinkingMessage();
+    s32 UpdateAfterVBlank();
 
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 0 */ s32 mFlags;
+    /* 4 */ s32 mBlinkFrames;
+    /* 8 */ s32 mScrollX;
 };
 
-void func_ov028_020db37c(struct Unkov028_020db374 *a0);
-void func_ov028_020db38c(Unkov028_020db374 *a0);
-void func_ov028_020db740(Unkov028_020db374 *a0);
-void func_ov028_020db744(struct UnkS32x3 *a0, s32 a1);
+void InitDemoBlinkingMessage(struct DemoBlinkingMessage *message);
+void LoadDemoBlinkingMessage(DemoBlinkingMessage *message);
+void NopReleaseDemoBlinkingMessage(DemoBlinkingMessage *message);
+void UpdateDemoBlinkingMessage(DemoBlinkingMessage *message, s32 frames);

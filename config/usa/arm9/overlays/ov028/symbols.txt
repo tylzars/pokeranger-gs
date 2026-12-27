@@ -246,7 +246,7 @@ _ZN14CDemoLogoState7func_v1EP12CDemoContexti kind:function(arm,size=0x2c0) addr:
 _ZN14CDemoLogoState7func_v5EP12CDemoContext kind:function(arm,size=0x4) addr:0x020d878c
 _ZN14CDemoLogoState7func_v3Ev kind:function(arm,size=0x4) addr:0x020d8790
 _ZN14CDemoLogoState7func_v4Ev kind:function(arm,size=0x4) addr:0x020d8794
-_ZN14CDemoLogoState19func_ov028_020d8798Eiii kind:function(arm,size=0xc8) addr:0x020d8798
+_ZN14CDemoLogoState10LoadLogoBgEiii kind:function(arm,size=0xc8) addr:0x020d8798
 _ZN14CDemoLogoStateD1Ev kind:function(arm,size=0x4) addr:0x020d8860 weak
 _ZN14CDemoSignStateC1Ev kind:function(arm,size=0x24) addr:0x020d8864
 _ZN14CDemoSignState7func_v0EP12CDemoContext kind:function(arm,size=0x184) addr:0x020d8888
@@ -274,7 +274,7 @@ _ZN15CDemoTitleState7func_v1EP12CDemoContexti kind:function(arm,size=0xe0) addr:
 _ZN15CDemoTitleState7func_v5EP12CDemoContext kind:function(arm,size=0x4) addr:0x020d91e8
 _ZN15CDemoTitleState7func_v3Ev kind:function(arm,size=0x4) addr:0x020d91ec
 _ZN15CDemoTitleState7func_v4Ev kind:function(arm,size=0x4) addr:0x020d91f0
-_ZN15CDemoTitleState19func_ov028_020d91f4EP12CDemoContext kind:function(arm,size=0x2c) addr:0x020d91f4
+_ZN15CDemoTitleState16ReleaseResourcesEP12CDemoContext kind:function(arm,size=0x2c) addr:0x020d91f4
 _ZN15CDemoTitleStateD1Ev kind:function(arm,size=0x4) addr:0x020d9220 weak
 _ZN14CDemoMenuStateC1Ev kind:function(arm,size=0x24) addr:0x020d9224
 _ZN14CDemoMenuState7func_v0EP12CDemoContext kind:function(arm,size=0xc8) addr:0x020d9248
@@ -282,7 +282,7 @@ _ZN14CDemoMenuState7func_v1EP12CDemoContexti kind:function(arm,size=0x45c) addr:
 _ZN14CDemoMenuState7func_v5EP12CDemoContext kind:function(arm,size=0xc) addr:0x020d976c
 _ZN14CDemoMenuState7func_v3Ev kind:function(arm,size=0x2c) addr:0x020d9778
 _ZN14CDemoMenuState7func_v4Ev kind:function(arm,size=0x2c) addr:0x020d97a4
-_ZN14CDemoMenuState19func_ov028_020d97d0EP12CDemoContext kind:function(arm,size=0x44) addr:0x020d97d0
+_ZN14CDemoMenuState16ReleaseResourcesEP12CDemoContext kind:function(arm,size=0x44) addr:0x020d97d0
 _ZN14CDemoMenuStateD1Ev kind:function(arm,size=0x18) addr:0x020d9814
 _ZN19CDemoGameTitleStateC1Ev kind:function(arm,size=0x10) addr:0x020d982c
 _ZN19CDemoGameTitleState7func_v0EP12CDemoContext kind:function(arm,size=0xac) addr:0x020d983c
@@ -290,7 +290,7 @@ _ZN19CDemoGameTitleState7func_v1EP12CDemoContexti kind:function(arm,size=0x5c) a
 _ZN19CDemoGameTitleState7func_v5EP12CDemoContext kind:function(arm,size=0x4) addr:0x020d9944
 _ZN19CDemoGameTitleState7func_v3Ev kind:function(arm,size=0x4) addr:0x020d9948
 _ZN19CDemoGameTitleState7func_v4Ev kind:function(arm,size=0x4) addr:0x020d994c
-_ZN19CDemoGameTitleState19func_ov028_020d9950EP12CDemoContext kind:function(arm,size=0x4) addr:0x020d9950
+_ZN19CDemoGameTitleState19NopReleaseResourcesEP12CDemoContext kind:function(arm,size=0x4) addr:0x020d9950
 _ZN19CDemoGameTitleStateD1Ev kind:function(arm,size=0x4) addr:0x020d9954 weak
 _ZN18CDemoContinueStateC1Ev kind:function(arm,size=0x10) addr:0x020d9958
 _ZN18CDemoContinueState7func_v0EP12CDemoContext kind:function(arm,size=0xe4) addr:0x020d9968
@@ -298,7 +298,7 @@ _ZN18CDemoContinueState7func_v1EP12CDemoContexti kind:function(arm,size=0x320) a
 _ZN18CDemoContinueState7func_v5EP12CDemoContext kind:function(arm,size=0xc) addr:0x020d9d6c
 _ZN18CDemoContinueState7func_v3Ev kind:function(arm,size=0x20) addr:0x020d9d78
 _ZN18CDemoContinueState7func_v4Ev kind:function(arm,size=0xa0) addr:0x020d9d98
-_ZN18CDemoContinueState19func_ov028_020d9e38EP12CDemoContext kind:function(arm,size=0x44) addr:0x020d9e38
+_ZN18CDemoContinueState16ReleaseResourcesEP12CDemoContext kind:function(arm,size=0x44) addr:0x020d9e38
 _ZN18CDemoContinueStateD1Ev kind:function(arm,size=0x4) addr:0x020d9e7c weak
 _ZN15CDemoErrorStateC1Ev kind:function(arm,size=0x10) addr:0x020d9e80
 _ZN15CDemoErrorState7func_v0EP12CDemoContext kind:function(arm,size=0x2a0) addr:0x020d9e90
@@ -306,76 +306,76 @@ _ZN15CDemoErrorState7func_v1EP12CDemoContexti kind:function(arm,size=0xf0) addr:
 _ZN15CDemoErrorState7func_v5EP12CDemoContext kind:function(arm,size=0xc) addr:0x020da220
 _ZN15CDemoErrorState7func_v3Ev kind:function(arm,size=0x14) addr:0x020da22c
 _ZN15CDemoErrorState7func_v4Ev kind:function(arm,size=0x14) addr:0x020da240
-_ZN15CDemoErrorState19func_ov028_020da254EP12CDemoContext kind:function(arm,size=0x38) addr:0x020da254
+_ZN15CDemoErrorState16ReleaseResourcesEP12CDemoContext kind:function(arm,size=0x38) addr:0x020da254
 _ZN15CDemoErrorStateD1Ev kind:function(arm,size=0x4) addr:0x020da28c weak
 _ZN9CDemoWaveD1Ev kind:function(arm,size=0x4) addr:0x020da290 weak
 _ZN10CDemoCloudD1Ev kind:function(arm,size=0x4) addr:0x020da294 weak
 _ZN8CDemoSkyD1Ev kind:function(arm,size=0x14) addr:0x020da298 weak
-_ZN18UnkStruct_020da2acC1Ev kind:function(arm,size=0x1fc) addr:0x020da2ac
-_ZN18UnkStruct_020da2acD1Ev kind:function(arm,size=0x1c) addr:0x020da4a8
-_ZN18UnkStruct_020da2ac19func_ov028_020da4c4Ev kind:function(arm,size=0xa0) addr:0x020da4c4
-_ZN18UnkStruct_020da2ac19func_ov028_020da564Ev kind:function(arm,size=0x1b8) addr:0x020da564
-_ZN18UnkStruct_020da2ac19func_ov028_020da71cEi kind:function(arm,size=0xc4) addr:0x020da71c
-_ZN18UnkStruct_020da2ac19func_ov028_020da7e0Ev kind:function(arm,size=0x3c) addr:0x020da7e0
-_ZN18UnkStruct_020da2ac19func_ov028_020da81cEv kind:function(arm,size=0x70) addr:0x020da81c
-_ZN18UnkStruct_020da2ac19func_ov028_020da88cEP8UnkS32x4iii kind:function(arm,size=0x20) addr:0x020da88c
-_ZN18UnkStruct_020da2ac19func_ov028_020da8acEP8UnkS32x4 kind:function(arm,size=0x48) addr:0x020da8ac
-_ZN9CDemoWave19func_ov028_020da8f4Ev kind:function(arm,size=0x70) addr:0x020da8f4
-_ZN9CDemoWave19func_ov028_020da964Ev kind:function(arm,size=0xc) addr:0x020da964
-_ZN9CDemoWave7func_v4Ei kind:function(arm,size=0x204) addr:0x020da970
-_ZN9CDemoWave7func_v5Ev kind:function(arm,size=0x30) addr:0x020dab74
+_ZN11DemoSceneryC1Ev kind:function(arm,size=0x1fc) addr:0x020da2ac
+_ZN11DemoSceneryD1Ev kind:function(arm,size=0x1c) addr:0x020da4a8
+_ZN11DemoScenery5SetupEv kind:function(arm,size=0xa0) addr:0x020da4c4
+_ZN11DemoScenery4LoadEv kind:function(arm,size=0x1b8) addr:0x020da564
+_ZN11DemoScenery6UpdateEi kind:function(arm,size=0xc4) addr:0x020da71c
+_ZN11DemoScenery7ReleaseEv kind:function(arm,size=0x3c) addr:0x020da7e0
+_ZN11DemoScenery4DrawEv kind:function(arm,size=0x70) addr:0x020da81c
+_ZN11DemoScenery16StartValueChangeEP8UnkS32x4iii kind:function(arm,size=0x20) addr:0x020da88c
+_ZN11DemoScenery17UpdateValueChangeEP8UnkS32x4 kind:function(arm,size=0x48) addr:0x020da8ac
+_ZN9CDemoWave4InitEv kind:function(arm,size=0x70) addr:0x020da8f4
+_ZN9CDemoWave7ReleaseEv kind:function(arm,size=0xc) addr:0x020da964
+_ZN9CDemoWave6UpdateEi kind:function(arm,size=0x204) addr:0x020da970
+_ZN9CDemoWave4DrawEv kind:function(arm,size=0x30) addr:0x020dab74
 _ZN9CDemoWave7func_v2EiP4Vec2 kind:function(arm,size=0x34) addr:0x020daba4
 _ZN9CDemoWave7func_v3EP17IDrawableListener kind:function(arm,size=0x260) addr:0x020dabd8
 _ZN9CDemoWaveD0Ev kind:function(arm,size=0x14) addr:0x020dae38 weak
-_ZN10CDemoCloud19func_ov028_020dae4cEv kind:function(arm,size=0x84) addr:0x020dae4c
-_ZN10CDemoCloud19func_ov028_020daed0Ev kind:function(arm,size=0x10) addr:0x020daed0
-_ZN10CDemoCloud7func_v4Ei kind:function(arm,size=0xc4) addr:0x020daee0
-_ZN10CDemoCloud7func_v5Ev kind:function(arm,size=0x30) addr:0x020dafa4
+_ZN10CDemoCloud4InitEv kind:function(arm,size=0x84) addr:0x020dae4c
+_ZN10CDemoCloud7ReleaseEv kind:function(arm,size=0x10) addr:0x020daed0
+_ZN10CDemoCloud6UpdateEi kind:function(arm,size=0xc4) addr:0x020daee0
+_ZN10CDemoCloud4DrawEv kind:function(arm,size=0x30) addr:0x020dafa4
 _ZN10CDemoCloud7func_v2EiP4Vec2 kind:function(arm,size=0x48) addr:0x020dafd4
 _ZN10CDemoCloud7func_v3EP17IDrawableListener kind:function(arm,size=0x240) addr:0x020db01c
 _ZN10CDemoCloudD0Ev kind:function(arm,size=0x14) addr:0x020db25c weak
-_ZN8CDemoSky19func_ov028_020db270Ev kind:function(arm,size=0x18) addr:0x020db270
-_ZN8CDemoSky19func_ov028_020db288Ev kind:function(arm,size=0x4) addr:0x020db288
+_ZN8CDemoSky4InitEv kind:function(arm,size=0x18) addr:0x020db270
+_ZN8CDemoSky10NopReleaseEv kind:function(arm,size=0x4) addr:0x020db288
 _ZN8CDemoSky6UpdateEi kind:function(arm,size=0x4) addr:0x020db28c
-_ZN6CActor19func_ov028_020db290Ev kind:function(arm,size=0xa4) addr:0x020db290
+_ZN6CActor12SetupDemoSkyEv kind:function(arm,size=0xa4) addr:0x020db290
 _ZN8CDemoSky4DrawEv kind:function(arm,size=0x24) addr:0x020db334
 _ZN8CDemoSkyD0Ev kind:function(arm,size=0x1c) addr:0x020db358 weak
-_ZN17Unkov028_020db374C1Ev kind:function(arm,size=0x4) addr:0x020db374
-_ZN17Unkov028_020db374D1Ev kind:function(arm,size=0x4) addr:0x020db378
-_Z19func_ov028_020db37cP17Unkov028_020db374 kind:function(arm,size=0x10) addr:0x020db37c
-_Z19func_ov028_020db38cP17Unkov028_020db374 kind:function(arm,size=0x3b4) addr:0x020db38c
-_Z19func_ov028_020db740P17Unkov028_020db374 kind:function(arm,size=0x4) addr:0x020db740
-_Z19func_ov028_020db744P8UnkS32x3i kind:function(arm,size=0x60) addr:0x020db744
-_ZN17Unkov028_020db37419func_ov028_020db7a4Ev kind:function(arm,size=0x14c) addr:0x020db7a4
-_ZN17Unkov028_020db9d8C1Ev kind:function(arm,size=0x70) addr:0x020db8f0
-_ZN17Unkov028_020db960C1Ev kind:function(arm,size=0x18) addr:0x020db960
-_ZN17Unkov028_020db960D1Ev kind:function(arm,size=0x18) addr:0x020db978
-_ZN17Unkov028_020db9d8D1Ev kind:function(arm,size=0x48) addr:0x020db990
-_ZN17Unkov028_020db9d819func_ov028_020db9d8Ev kind:function(arm,size=0xc) addr:0x020db9d8
-_ZN17Unkov028_020db9d819func_ov028_020db9e4Ev kind:function(arm,size=0x80) addr:0x020db9e4
-_ZN17Unkov028_020db9d819func_ov028_020dba64Ev kind:function(arm,size=0x44) addr:0x020dba64
-_ZN17Unkov028_020db9d819func_ov028_020dbaa8Ei kind:function(arm,size=0x48) addr:0x020dbaa8
-_ZN17Unkov028_020db9d819func_ov028_020dbaf0Ev kind:function(arm,size=0x8c) addr:0x020dbaf0
-_ZN17Unkov028_020db9d819func_ov028_020dbb7cEv kind:function(arm,size=0x100) addr:0x020dbb7c
-_ZN17Unkov028_020db9d819func_ov028_020dbc7cEv kind:function(arm,size=0x274) addr:0x020dbc7c
-_ZN17Unkov028_020db9d819func_ov028_020dbef0Ev kind:function(arm,size=0x50) addr:0x020dbef0
-_ZN17Unkov028_020db9d819func_ov028_020dbf40EPc kind:function(arm,size=0x7c) addr:0x020dbf40
-_ZN17Unkov028_020db9d819func_ov028_020dbfbcEv kind:function(arm,size=0x234) addr:0x020dbfbc
-_ZN17Unkov028_020db9d819func_ov028_020dc1f0Ev kind:function(arm,size=0x14c) addr:0x020dc1f0
-_ZN17Unkov028_020db9d819func_ov028_020dc33cEv kind:function(arm,size=0x1f4) addr:0x020dc33c
-_Z19func_ov028_020dc530P17Unkov028_020db9d8P7CBGTextPK25func_ov028_020dc530_entryii kind:function(arm,size=0x274) addr:0x020dc530
+_ZN19DemoBlinkingMessageC1Ev kind:function(arm,size=0x4) addr:0x020db374
+_ZN19DemoBlinkingMessageD1Ev kind:function(arm,size=0x4) addr:0x020db378
+_Z23InitDemoBlinkingMessageP19DemoBlinkingMessage kind:function(arm,size=0x10) addr:0x020db37c
+_Z23LoadDemoBlinkingMessageP19DemoBlinkingMessage kind:function(arm,size=0x3b4) addr:0x020db38c
+_Z29NopReleaseDemoBlinkingMessageP19DemoBlinkingMessage kind:function(arm,size=0x4) addr:0x020db740
+_Z25UpdateDemoBlinkingMessageP19DemoBlinkingMessagei kind:function(arm,size=0x60) addr:0x020db744
+_ZN19DemoBlinkingMessage17UpdateAfterVBlankEv kind:function(arm,size=0x14c) addr:0x020db7a4
+_ZN8DemoMenuC1Ev kind:function(arm,size=0x70) addr:0x020db8f0
+_ZN14DemoMenuSpriteC1Ev kind:function(arm,size=0x18) addr:0x020db960
+_ZN14DemoMenuSpriteD1Ev kind:function(arm,size=0x18) addr:0x020db978
+_ZN8DemoMenuD1Ev kind:function(arm,size=0x48) addr:0x020db990
+_ZN8DemoMenu4InitEv kind:function(arm,size=0xc) addr:0x020db9d8
+_ZN8DemoMenu4LoadEv kind:function(arm,size=0x80) addr:0x020db9e4
+_ZN8DemoMenu7ReleaseEv kind:function(arm,size=0x44) addr:0x020dba64
+_ZN8DemoMenu6UpdateEi kind:function(arm,size=0x48) addr:0x020dbaa8
+_ZN8DemoMenu4DrawEv kind:function(arm,size=0x8c) addr:0x020dbaf0
+_ZN8DemoMenu17UpdateAfterVBlankEv kind:function(arm,size=0x100) addr:0x020dbb7c
+_ZN8DemoMenu11UpdateInputEv kind:function(arm,size=0x274) addr:0x020dbc7c
+_ZN8DemoMenu10MoveCursorEv kind:function(arm,size=0x50) addr:0x020dbef0
+_ZN8DemoMenu14FormatPlayTimeEPc kind:function(arm,size=0x7c) addr:0x020dbf40
+_ZN8DemoMenu11LoadSpritesEv kind:function(arm,size=0x234) addr:0x020dbfbc
+_ZN8DemoMenu6LoadBgEv kind:function(arm,size=0x14c) addr:0x020dc1f0
+_ZN8DemoMenu10PrintTextsEv kind:function(arm,size=0x1f4) addr:0x020dc33c
+_Z18PrintDemoMenuLinesP8DemoMenuP7CBGTextPK12DemoMenuLineii kind:function(arm,size=0x274) addr:0x020dc530
 _ZN15CGameTitleSceneC1Ev kind:function(arm,size=0x20) addr:0x020dc7a4
 _ZN15CGameTitleSceneD1Ev kind:function(arm,size=0x14) addr:0x020dc7c4
 _ZN15CGameTitleSceneD0Ev kind:function(arm,size=0x1c) addr:0x020dc7d8
 _ZN15CGameTitleScene12LoadResourceEv kind:function(arm,size=0xf0) addr:0x020dc7f4
 _ZN15CGameTitleScene8func_v14Ev kind:function(arm,size=0x54) addr:0x020dc8e4
-data_ov028_020dc938 kind:data(any) addr:0x020dc938 local
-data_ov028_020dc940 kind:data(any) addr:0x020dc940 local
-data_ov028_020dc948 kind:data(any) addr:0x020dc948 local
-data_ov028_020dc970 kind:data(any) addr:0x020dc970
-data_ov028_020dc980 kind:data(any) addr:0x020dc980
-data_ov028_020dc998 kind:data(any) addr:0x020dc998 local
-data_ov028_020dc9b0 kind:data(any) addr:0x020dc9b0 local
+gDemoSceneryTextureIds kind:data(any) addr:0x020dc938 local
+gDemoSceneryActorDataIds kind:data(any) addr:0x020dc940 local
+gDemoPreloadTextureIds kind:data(any) addr:0x020dc948 local
+gDemoMenuRects kind:data(any) addr:0x020dc970
+gDemoSaveMenuRects kind:data(any) addr:0x020dc980
+gDemoMenuLines kind:data(any) addr:0x020dc998 local
+gDemoSaveMenuLines kind:data(any) addr:0x020dc9b0 local
 @7034 kind:data(any) addr:0x020dc9e0 local
 __sinit_code_020d22f0.cpp kind:function(arm,size=0xf4) addr:0x020dca80 local
 __sinit_code_020d34e4.cpp kind:function(arm,size=0x60) addr:0x020dcb74 local
@@ -454,7 +454,7 @@ _ZTV14CDemoLogoState kind:data(any) addr:0x020dd2f4
 _ZTI14CDemoSignState kind:data(any) addr:0x020dd314 weak
 _ZTS14CDemoSignState kind:data(byte[17]) addr:0x020dd320 weak
 _ZTV14CDemoSignState kind:data(any) addr:0x020dd334
-@7467 kind:data(byte[11]) addr:0x020dd354 local
+@7505 kind:data(byte[11]) addr:0x020dd354 local
 _ZTI15CDemoWaterState kind:data(any) addr:0x020dd360 weak
 _ZTS15CDemoWaterState kind:data(byte[18]) addr:0x020dd36c weak
 _ZTV15CDemoWaterState kind:data(any) addr:0x020dd380
@@ -502,23 +502,23 @@ gCurrentDemoContext kind:bss addr:0x020dd700
 gDemoContextObject kind:bss(size=0x694) addr:0x020dd710
 @7623 kind:bss addr:0x020ddda4 local
 gDemoObjectManage kind:bss(size=0x18) addr:0x020dddb0
-@7461 kind:bss addr:0x020dddc8 local
-data_ov028_020dddd4 kind:bss(size=0xc) addr:0x020dddd4
-@7430 kind:bss addr:0x020ddde0 local
-data_ov028_020dddec kind:bss(size=0xa50) addr:0x020dddec
+@7499 kind:bss addr:0x020dddc8 local
+gDemoLogoState kind:bss(size=0xc) addr:0x020dddd4
+@7468 kind:bss addr:0x020ddde0 local
+gDemoSignState kind:bss(size=0xa50) addr:0x020dddec
 @7407 kind:bss addr:0x020de83c local
-data_ov028_020de848 kind:bss(size=0xe224) addr:0x020de848
-data_ov028_020eca6c kind:bss addr:0x020eca6c
+gDemoWaterState kind:bss(size=0xe224) addr:0x020de848
+gDemoSkyState kind:bss addr:0x020eca6c
 @7412 kind:bss(size=0xc) addr:0x020eca74 local
 @7429 kind:bss addr:0x020eca80 local
-data_ov028_020eca8c kind:bss(size=0xc) addr:0x020eca8c
+gDemoTitleState kind:bss(size=0xc) addr:0x020eca8c
 @7470 kind:bss addr:0x020eca98 local
-data_ov028_020ecaa4 kind:bss(size=0x2e4) addr:0x020ecaa4
+gDemoMenuState kind:bss(size=0x2e4) addr:0x020ecaa4
 @7414 kind:bss addr:0x020ecd88 local
-data_ov028_020ecd94 kind:bss(size=0xc) addr:0x020ecd94
-@7456 kind:bss addr:0x020ecda0 local
-data_ov028_020ecdac kind:bss(size=0x14) addr:0x020ecdac
-@7452 kind:bss addr:0x020ecdc0 local
-data_ov028_020ecdcc kind:bss(size=0x10) addr:0x020ecdcc
+gDemoGameTitleState kind:bss(size=0xc) addr:0x020ecd94
+@7494 kind:bss addr:0x020ecda0 local
+gDemoContinueState kind:bss(size=0x14) addr:0x020ecdac
+@7490 kind:bss addr:0x020ecdc0 local
+gDemoErrorState kind:bss(size=0x10) addr:0x020ecdcc
 @7478 kind:bss addr:0x020ecddc local
-data_ov028_020ecde8 kind:bss(size=0x1c0c) addr:0x020ecde8
+gDemoScenery kind:bss(size=0x1c0c) addr:0x020ecde8

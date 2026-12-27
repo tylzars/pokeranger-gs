@@ -78,126 +78,128 @@
 #include "main/code_02013b3c.h"
 #include "main/code_0205167c.h"
 #include "geometry_rotation_and_camera_matrices.h"
+#include "main/code_02005188.h"
 
 CDemoErrorState::CDemoErrorState() {}
 
-void CDemoErrorState::func_v0(CDemoContext *param_1) {
-    MessageWindow *p;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CDemoErrorState::func_v0(CDemoContext *context) {
+    MessageWindow *messageWindow;
+    s32 messageIndex;
+    s32 messageFileId;
+    s32 nextState;
 
-    param_1->mActorDataManage.DeleteAllData();
-    param_1->mTextureDataManage.DeleteAllData();
-    param_1->mObjectManage->DisableAllObjects();
-    param_1->mScenery->func_ov028_020da7e0();
-    param_1->mBlinkingMessage.mUnk_00 &= ~3;
-    param_1->mBlinkingMessage.mUnk_00 &= ~4;
+    context->mActorDataManage.DeleteAllData();
+    context->mTextureDataManage.DeleteAllData();
+    context->mObjectManage->DisableAllObjects();
+    context->mScenery->Release();
+    context->mBlinkingMessage.mFlags &= ~(DEMO_MESSAGE_KEEP_PLANES | 1);
+    context->mBlinkingMessage.mFlags &= ~DEMO_MESSAGE_SHOWN;
     GX_ResetBankForTex();
     GX_SetBankForTex(1);
     GX_ResetBankForOBJ();
     GX_SetBankForOBJ(2);
-    param_1->mShowsLowerHalf = FALSE;
-    param_1->mFlags = param_1->mFlags & ~DEMO_FLAG_DUAL_CAPTURE;
-    param_1->LoadMessageFile(0x100010e);
-    param_1->LoadMessageFile(0x10000e8);
+    context->mShowsLowerHalf = FALSE;
+    context->mFlags = context->mFlags & ~DEMO_FLAG_DUAL_CAPTURE;
+    context->LoadMessageFile(0x100010e);
+    context->LoadMessageFile(0x10000e8);
     gMessageWindow.Init(3, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
-    s32 v1 = 0;
-    *(vu16 *) HW_BG_PLTT = v1;
-    *(vu16 *) HW_DB_BG_PLTT = v1;
+    s32 hasFailed = 0;
+    *(vu16 *) HW_BG_PLTT = hasFailed;
+    *(vu16 *) HW_DB_BG_PLTT = hasFailed;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     GX_SetVisiblePlane(0x18);
     GXS_SetVisiblePlane(0);
-    p = &gMessageWindow;
-    if (param_1->mIsErase == TRUE) {
-        v1 = 1;
-    } else if (param_1->mIsReadError == TRUE) {
-        v1 = 1;
-    } else if (param_1->mSaveState == DEMO_SAVE_SECOND_ERROR) {
-        param_1->StartBackup(1, TRUE, v1);
-        if (param_1->mBackupError != 0) {
-            v1 = 1;
+    messageWindow = &gMessageWindow;
+    if (context->mIsErase == TRUE) {
+        hasFailed = 1;
+    } else if (context->mIsReadError == TRUE) {
+        hasFailed = 1;
+    } else if (context->mSaveState == DEMO_SAVE_SECOND_ERROR) {
+        context->StartBackup(1, TRUE, hasFailed);
+        if (context->mBackupError != BACKUP_ERROR_NONE) {
+            hasFailed = 1;
         } else {
-            param_1->mSaveState = DEMO_SAVE_SECOND_EMPTY;
-            v2 = 0xe;
+            context->mSaveState = DEMO_SAVE_SECOND_EMPTY;
+            messageIndex = 0xe;
         }
     } else {
-        param_1->StartBackup(v1, TRUE, v1);
-        if (param_1->mBackupError != 0) {
-            v1 = 1;
+        context->StartBackup(hasFailed, TRUE, hasFailed);
+        if (context->mBackupError != BACKUP_ERROR_NONE) {
+            hasFailed = 1;
         } else {
-            param_1->StartBackup(0, FALSE, FALSE);
-            if (param_1->mBackupError != 0) {
-                if (param_1->mIsReadError == TRUE) {
-                    v1 = 1;
+            context->StartBackup(0, FALSE, FALSE);
+            if (context->mBackupError != BACKUP_ERROR_NONE) {
+                if (context->mIsReadError == TRUE) {
+                    hasFailed = 1;
                 } else {
-                    param_1->StartBackup(0, TRUE, FALSE);
-                    if (param_1->mBackupError != 0) {
-                        v1 = 1;
+                    context->StartBackup(0, TRUE, FALSE);
+                    if (context->mBackupError != BACKUP_ERROR_NONE) {
+                        hasFailed = 1;
                     } else {
-                        param_1->mSaveState = v1;
-                        v2 = 0x10;
+                        context->mSaveState = hasFailed;
+                        messageIndex = 0x10;
                     }
                 }
             } else {
-                param_1->mSaveState = DEMO_SAVE_LOADED;
-                v2 = 0xf;
+                context->mSaveState = DEMO_SAVE_LOADED;
+                messageIndex = 0xf;
             }
         }
     }
-    if (v1 == 1) {
-        if (param_1->mIsErase == TRUE) {
-            v3 = 0x100010e;
-            v2 = 0x39;
+    if (hasFailed == 1) {
+        if (context->mIsErase == TRUE) {
+            messageFileId = 0x100010e;
+            messageIndex = 0x39;
         } else {
-            v3 = 0x10000e8;
-            v2 = 0xd;
+            messageFileId = 0x10000e8;
+            messageIndex = 0xd;
         }
-        v4 = 2;
+        nextState = DEMO_ERROR_STATE_STOPPED;
     } else {
-        v3 = 0x10000e8;
-        v4 = 3;
+        messageFileId = 0x10000e8;
+        nextState = DEMO_ERROR_STATE_WAIT_INPUT;
     }
-    mUnk_08 = v4;
-    p->StartMessage(v3, v2, 0, 1, 0, 1, 1, 0);
+    mFadedInState = nextState;
+    messageWindow->StartMessage(messageFileId, messageIndex, 0, 1, 0, 1, 1, 0);
     gScreenFaders.StartFadeIn(0, 8, 0);
     gScreenFaders.StartFadeIn(1, 8, 0);
-    mUnk_04 = 0;
+    mState = DEMO_ERROR_STATE_FADE_IN;
 }
 
-void CDemoErrorState::func_v1(CDemoContext *param_1, s32 a2) {
-    CDemoContext *a1 = param_1;
-    s32 v1;
-    s32 v2;
+void CDemoErrorState::func_v1(CDemoContext *contextParam, s32 frames) {
+    CDemoContext *context = contextParam;
+    s32 state;
+    BOOL isBackupPending;
 
-    v1 = mUnk_04;
-    switch (v1) {
-        case 0:
-            if (gScreenFaders.IsFading(0) == 0) {
-                mUnk_04 = mUnk_08;
+    state = mState;
+    switch (state) {
+        case DEMO_ERROR_STATE_FADE_IN:
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                mState = mFadedInState;
             }
             break;
-        case 3:
-            v2 = (a1->mFlags & DEMO_FLAG_BACKUP_PENDING) != 0;
-            if (v2 == 0 && gMessageWindow.IsMessageActive() == 0 && PlaySoundIfInputPressed(a1, 9) == TRUE) {
+        case DEMO_ERROR_STATE_WAIT_INPUT:
+            isBackupPending = (context->mFlags & DEMO_FLAG_BACKUP_PENDING) != 0;
+            if (isBackupPending == FALSE && gMessageWindow.IsMessageActive() == FALSE &&
+                PlaySoundIfInputPressed(context, 9) == TRUE) {
                 gScreenFaders.StartFadeOut(0, 8, 1);
                 gScreenFaders.StartFadeOut(1, 8, 1);
-                mUnk_04 = 4;
+                mState = DEMO_ERROR_STATE_FADE_OUT;
             }
             break;
-        case 4:
-            if (gScreenFaders.IsFading(0) == 0) {
-                a1->mBackground.LoadBg();
-                a1->mNextState = DEMO_STATE_SIGN;
+        case DEMO_ERROR_STATE_FADE_OUT:
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                context->mBackground.LoadBg();
+                context->mNextState = DEMO_STATE_SIGN;
             }
             break;
     }
     gMessageWindow.Update();
 }
 
-void CDemoErrorState::func_v5(CDemoContext *a1) {
-    func_ov028_020da254(a1);
+void CDemoErrorState::func_v5(CDemoContext *context) {
+    ReleaseResources(context);
 }
 
 void CDemoErrorState::func_v3() {
@@ -208,12 +210,12 @@ void CDemoErrorState::func_v4() {
     gMessageWindow.ArrangeText();
 }
 
-void CDemoErrorState::func_ov028_020da254(CDemoContext *a1) {
-    a1->mActorDataManage.DeleteAllData();
-    a1->mTextureDataManage.DeleteAllData();
-    a1->mObjectManage->DisableAllObjects();
-    a1->mScenery->func_ov028_020da7e0();
+void CDemoErrorState::ReleaseResources(CDemoContext *context) {
+    context->mActorDataManage.DeleteAllData();
+    context->mTextureDataManage.DeleteAllData();
+    context->mObjectManage->DisableAllObjects();
+    context->mScenery->Release();
     gMessageWindow.ReleaseMessageWindow();
 }
 
-CDemoErrorState data_ov028_020ecdcc;
+CDemoErrorState gDemoErrorState;

@@ -55,30 +55,30 @@ void CEnvEffectRoar::Reset() {
 }
 
 void CEnvEffectRoar::Setup(void *data) {
-    struct Unk020270cc *setup = (struct Unk020270cc *) data;
+    struct EnvParticleSetup *setup = (struct EnvParticleSetup *) data;
     s32 i __attribute__((aligned(4)));
     EnvEffectParamRecord *record;
     s32 pivotMode;
 
-    mParamRecord = setup->mUnk_10;
-    mAnimRecord = setup->mUnk_14;
-    SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10->mWidth, setup->mUnk_10->mHeight, ENV_PIVOT_CENTER);
-    SetTexture(setup->mUnk_00, setup->mUnk_04);
-    InitMaterialAndQuad(setup->mUnk_10);
+    mParamRecord = setup->mParamRecord;
+    mAnimRecord = setup->mAnimRecord;
+    SetRectAndPivot(setup->mX, setup->mY, setup->mParamRecord->mWidth, setup->mParamRecord->mHeight, ENV_PIVOT_CENTER);
+    SetTexture(setup->mTexture, setup->mTexturePalette);
+    InitMaterialAndQuad(setup->mParamRecord);
     for (i = 0; i < 4; i++) {
-        record = setup->mUnk_2c[i];
+        record = setup->mParamRecords[i];
         if (record) {
             mParamRecords[i] = record;
-            mAnimRecords[i] = setup->mUnk_3c[i];
-            mTextures[i] = (setup->mUnk_50[i]);
-            mTexturePalettes[i] = setup->mUnk_60[i];
+            mAnimRecords[i] = setup->mAnimRecords[i];
+            mTextures[i] = (setup->mTextures[i]);
+            mTexturePalettes[i] = setup->mTexturePalettes[i];
             pivotMode = mParamRecords[i]->mPivotMode;
             SetPartSizeAndPivot(i, mParamRecords[i]->mWidth, mParamRecords[i]->mHeight, pivotMode);
             SetPartTexture(i, mTextures[i], mTexturePalettes[i]);
             InitPartMaterialAndQuad(i, mParamRecords[i]);
         }
     }
-    InitParticlesAt(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_82);
+    InitParticlesAt(setup->mX, setup->mY, setup->mPolygonId);
     CEnvEffectBase::SetVisible(TRUE, -1);
     mTimer = 0x40;
 }

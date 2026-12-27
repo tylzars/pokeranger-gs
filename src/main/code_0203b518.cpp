@@ -79,19 +79,19 @@ s32 gEmitPrimRepeatModes[7] = {0, 1, 1, 2, 2, 3, 3};
 s32 gEmitPrimFlipModes[7] = {0, 0, 3, 0, 3, 0, 3};
 
 void CEnvEffectEmitPrim::Setup(void *data) {
-    struct Unk020270cc *setup = (struct Unk020270cc *) data;
+    struct EnvParticleSetup *setup = (struct EnvParticleSetup *) data;
     struct EnvEffectParamRecord *record __attribute__((aligned(4)));
 
-    record = setup->mUnk_10;
-    SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10->mWidth, record->mHeight, record->mPivotMode);
+    record = setup->mParamRecord;
+    SetRectAndPivot(setup->mX, setup->mY, setup->mParamRecord->mWidth, record->mHeight, record->mPivotMode);
     mParamRecord = record;
     mTimer = record->mDuration;
-    mAnimRecord = setup->mUnk_14;
-    mFadeOutAnimRecord = setup->mUnk_3c[1];
-    mExtraAnimRecords[3] = setup->mUnk_3c[3];
-    if (setup->mUnk_00) {
-        mTexture = setup->mUnk_00;
-        mTexturePalette = setup->mUnk_04;
+    mAnimRecord = setup->mAnimRecord;
+    mFadeOutAnimRecord = setup->mAnimRecords[1];
+    mExtraAnimRecords[3] = setup->mAnimRecords[3];
+    if (setup->mTexture) {
+        mTexture = setup->mTexture;
+        mTexturePalette = setup->mTexturePalette;
         mTextureWidth = 8 << mTexture->mWidthCode;
         mTextureHeight = 8 << mTexture->mHeightCode;
     } else {
@@ -103,7 +103,7 @@ void CEnvEffectEmitPrim::Setup(void *data) {
     mMaterial.mRepeatMode = gEmitPrimRepeatModes[mParamRecord->mUnk_18];
     mMaterial.mFlipMode = gEmitPrimFlipModes[mParamRecord->mUnk_18];
     mMaterial.mPaletteIndex = 0;
-    mMaterial.mAlpha = setup->mUnk_10->mAlpha;
+    mMaterial.mAlpha = setup->mParamRecord->mAlpha;
     mMaterial.mPolygonFlags = 0;
     mMaterial.mColor = 0x7fff;
     if (mMaterialList == NULL) {
@@ -116,8 +116,8 @@ void CEnvEffectEmitPrim::Setup(void *data) {
     mQuad.mBufferSize = 0x38;
     mQuad.mUnk_14 = 0;
     mQuad.mUnk_18 = 0;
-    mQuad.mTexS = setup->mUnk_10->mTexS;
-    mQuad.mTexT = setup->mUnk_10->mTexT;
+    mQuad.mTexS = setup->mParamRecord->mTexS;
+    mQuad.mTexT = setup->mParamRecord->mTexT;
     mQuad.mWidth = mWidth;
     mQuad.mHeight = mHeight;
     mQuad.mTextureWidth = mTextureWidth;
@@ -132,7 +132,7 @@ void CEnvEffectEmitPrim::Setup(void *data) {
     BuildQuad(&mQuad, 0);
     mAnimRecord->InitScaleAnim(&mScaleAnim);
     mParamRecord->InitFade(&mFade, TRUE);
-    if ((u16) setup->mUnk_80 == 0xff) {
+    if ((u16) setup->mDrawOrder == 0xff) {
         mSortsByY = TRUE;
     }
     if (mParamRecord->mUnk_20 != 0) {

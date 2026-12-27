@@ -63,35 +63,35 @@ void CEnvEffectGimickStorm::Reset() {
 }
 
 void CEnvEffectGimickStorm::Setup(void *data) {
-    struct Unk020270cc *setup = (struct Unk020270cc *) data;
+    struct EnvParticleSetup *setup = (struct EnvParticleSetup *) data;
     s32 i __attribute__((aligned(4)));
     struct EnvEffectParamRecord *record;
     CTexture *texture;
     struct EnvEffectParamRecord *materialRecord;
 
-    SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10->mWidth, setup->mUnk_10->mHeight, ENV_PIVOT_CENTER);
+    SetRectAndPivot(setup->mX, setup->mY, setup->mParamRecord->mWidth, setup->mParamRecord->mHeight, ENV_PIVOT_CENTER);
     i = 0;
     mUnk_fc = setup->mUnk_28;
     while (i < 4) {
-        mParamRecords[i] = setup->mUnk_2c[i];
-        mAnimRecords[i] = setup->mUnk_3c[i];
+        mParamRecords[i] = setup->mParamRecords[i];
+        mAnimRecords[i] = setup->mAnimRecords[i];
         i++;
     }
-    record = setup->mUnk_10;
+    record = setup->mParamRecord;
     mParamRecord = record;
     mTimer = record->mDuration;
-    mAnimRecord = setup->mUnk_14;
-    texture = setup->mUnk_00;
+    mAnimRecord = setup->mAnimRecord;
+    texture = setup->mTexture;
     if (texture) {
         mTexture = texture;
-        mTexturePalette = setup->mUnk_04;
+        mTexturePalette = setup->mTexturePalette;
         mTextureWidth = 8 << mTexture->mWidthCode;
         mTextureHeight = 8 << mTexture->mHeightCode;
     } else {
         mTextureHeight = 0x10;
         mTextureWidth = 0x10;
     }
-    materialRecord = setup->mUnk_10;
+    materialRecord = setup->mParamRecord;
     mMaterial.mTexture = mTexture;
     mMaterial.mTexturePalette = mTexturePalette;
     mMaterial.mPolygonId = 0x10;

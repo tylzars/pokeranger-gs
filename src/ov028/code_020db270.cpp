@@ -80,17 +80,17 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/code_02010668.h"
 
-void CDemoSky::func_ov028_020db270() {
-    mUsesFixedSortKey = 1;
+void CDemoSky::Init() {
+    mUsesFixedSortKey = TRUE;
     mFixedSortKey = -0x1000;
 }
 
-void CDemoSky::func_ov028_020db288() {}
+void CDemoSky::NopRelease() {}
 
-void CDemoSky::Update(s32 a1) {}
+void CDemoSky::Update(s32 frames) {}
 
-void CActor::func_ov028_020db290() {
-    SetData(gCurrentDemoContext->mActorDataManage.FindOrLoadData(0x257c, -1, 5, 0, 0, 0, 0, 0, 0), 0);
+void CActor::SetupDemoSky() {
+    SetData(gCurrentDemoContext->mActorDataManage.FindOrLoadData(0x257c, -1, 5, 0, 0, 0, 0, 0, 0), NULL);
     Enable();
     SetAnim(1, 0);
     SetPositionXY(0x80000, 0x60000);

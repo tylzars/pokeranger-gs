@@ -87,22 +87,22 @@ static inline void SetUnkF0_02034400(CEnvEffectSpot *spot, s32 x) {
 
 #pragma opt_propagation off
 void CEnvEffectSpot::Setup(void *data) {
-    struct Unk02034400 *setup = (struct Unk02034400 *) data;
+    struct SpotSetup *setup = (struct SpotSetup *) data;
     s32 v1;
     CTexture *texture;
     struct TexturePalette *texturePalette;
     struct EnvEffectQuad quad;
     s32 n;
 
-    SetRectAndCenterPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10, setup->mUnk_14);
+    SetRectAndCenterPivot(setup->mX, setup->mY, setup->mWidth, setup->mHeight);
     SetUnkF0_02034400(this, setup->mUnk_18);
     n = 8;
-    texture = setup->mUnk_00;
-    texturePalette = setup->mUnk_04;
+    texture = setup->mTexture;
+    texturePalette = setup->mTexturePalette;
     mUnk_f8[1] = texture;
     mUnk_100[1] = texturePalette;
-    mUnk_f8[0] = setup->mUnk_24;
-    mUnk_100[0] = setup->mUnk_28;
+    mUnk_f8[0] = setup->mPulseTexture;
+    mUnk_100[0] = setup->mPulseTexturePalette;
     mTextureWidth = n << texture->mWidthCode;
     mTextureHeight = n << texture->mHeightCode;
     mUnk_ec = 0x1000;
@@ -114,7 +114,7 @@ void CEnvEffectSpot::Setup(void *data) {
     mMaterial.mRepeatMode = 0;
     mMaterial.mFlipMode = 0;
     mMaterial.mPaletteIndex = 0;
-    mMaterial.mAlpha = setup->mUnk_20;
+    mMaterial.mAlpha = setup->mAlpha;
     mMaterial.mPolygonFlags = 0x800;
     mMaterial.mColor = 0x7ed6;
     InitMaterial(&mMaterial);

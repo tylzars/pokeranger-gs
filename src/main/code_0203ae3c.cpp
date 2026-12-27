@@ -57,25 +57,25 @@ void CEnvEffectPokemonTeleport::Reset() {
 }
 
 void CEnvEffectPokemonTeleport::Setup(void *data) {
-    struct Unk020270cc *setup = (struct Unk020270cc *) data;
+    struct EnvParticleSetup *setup = (struct EnvParticleSetup *) data;
     s32 i __attribute__((aligned(4)));
 
     mUnk_100 = setup->mUnk_28;
     i = 0;
     while (i < 4) {
-        mParamRecords[i] = setup->mUnk_2c[i];
-        mAnimRecords[i] = setup->mUnk_3c[i];
+        mParamRecords[i] = setup->mParamRecords[i];
+        mAnimRecords[i] = setup->mAnimRecords[i];
         i++;
     }
-    SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10->mWidth, setup->mUnk_10->mHeight, ENV_PIVOT_CENTER);
-    mParamRecord = setup->mUnk_10;
-    mAnimRecord = setup->mUnk_14;
+    SetRectAndPivot(setup->mX, setup->mY, setup->mParamRecord->mWidth, setup->mParamRecord->mHeight, ENV_PIVOT_CENTER);
+    mParamRecord = setup->mParamRecord;
+    mAnimRecord = setup->mAnimRecord;
     mTimer = mParamRecord->mDuration;
-    mX = setup->mUnk_08;
-    mY = setup->mUnk_0c;
-    SetEffectId(setup->mUnk_74);
-    SetTexture(setup->mUnk_00, setup->mUnk_04);
-    InitMaterialAndQuad(setup->mUnk_10);
+    mX = setup->mX;
+    mY = setup->mY;
+    SetEffectId(setup->mEffectId);
+    SetTexture(setup->mTexture, setup->mTexturePalette);
+    InitMaterialAndQuad(setup->mParamRecord);
     mAnimRecords[0]->InitScaleAnim(&mScaleAnim);
     mParamRecords[0]->InitFade(&mAlphaRamp, TRUE);
     mState = TELEPORT_STATE_START;

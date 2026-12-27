@@ -30,334 +30,334 @@
 #include "registers.h"
 #include "ov026/code_020d787c.h"
 
-const struct UnkS16x4 data_ov028_020dc970[2] = {
+const struct UnkS16x4 gDemoMenuRects[2] = {
     {48, 56, 160, 32},
     {48, 88, 160, 40},
 };
 
-const struct UnkS16x4 data_ov028_020dc980[3] = {
+const struct UnkS16x4 gDemoSaveMenuRects[3] = {
     {48, 8, 160, 88},
     {48, 96, 160, 32},
     {48, 128, 160, 40},
 };
 
-s32 Unkov028_020db374::func_ov028_020db7a4() {
-    s32 v1;
-    CDemoContext *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    u32 pl0;
-    u32 pl1;
-    u32 pl2;
+s32 DemoBlinkingMessage::UpdateAfterVBlank() {
+    s32 flags;
+    CDemoContext *context;
+    BOOL isShown;
+    BOOL isDualCapture;
+    s32 mainControl;
+    s32 mainScroll;
+    s32 subScroll;
+    BOOL keepsPlanes;
+    s32 subControl;
+    u32 mainPlanes;
+    u32 subPlanes;
+    u32 planes;
 
-    v1 = mUnk_00;
-    v2 = (gCurrentDemoContext);
-    v3 = (mUnk_00 & 4) != 0;
-    if (v3 != 0) {
-        v4 = (v2->mFlags & DEMO_FLAG_DUAL_CAPTURE) != 0;
-        if (v4 == 1) {
-            if (v2->mShowsLowerHalf != FALSE) {
-                pl0 = (reg_GX_DISPCNT & 0x1f00) >> 8;
-                v5 = (reg_GX_DISPCNT & ~0x1f00) | (pl0 & ~4) << 8;
-                reg_GX_DISPCNT = v5;
-                return v5;
+    flags = mFlags;
+    context = (gCurrentDemoContext);
+    isShown = (mFlags & DEMO_MESSAGE_SHOWN) != 0;
+    if (isShown != FALSE) {
+        isDualCapture = (context->mFlags & DEMO_FLAG_DUAL_CAPTURE) != 0;
+        if (isDualCapture == TRUE) {
+            if (context->mShowsLowerHalf != FALSE) {
+                mainPlanes = (reg_GX_DISPCNT & 0x1f00) >> 8;
+                mainControl = (reg_GX_DISPCNT & ~0x1f00) | (mainPlanes & ~4) << 8;
+                reg_GX_DISPCNT = mainControl;
+                return mainControl;
             }
-            pl0 = (reg_GX_DISPCNT & 0x1f00) >> 8;
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl0 | 4) << 8;
-            v6 = mUnk_08 & 0x1ff;
-            reg_G2_BG2OFS = v6;
-            return v6;
+            mainPlanes = (reg_GX_DISPCNT & 0x1f00) >> 8;
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (mainPlanes | 4) << 8;
+            mainScroll = mScrollX & 0x1ff;
+            reg_G2_BG2OFS = mainScroll;
+            return mainScroll;
         }
-        pl1 = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
-        reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (pl1 | 1) << 8;
-        v7 = mUnk_08 & 0x1ff;
-        reg_G2S_DB_BG0OFS = v7;
-        return v7;
+        subPlanes = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
+        reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (subPlanes | 1) << 8;
+        subScroll = mScrollX & 0x1ff;
+        reg_G2S_DB_BG0OFS = subScroll;
+        return subScroll;
     }
-    v8 = (v1 & 2) != 0;
-    if (v8 != 0) {
-        return v8;
+    keepsPlanes = (flags & DEMO_MESSAGE_KEEP_PLANES) != 0;
+    if (keepsPlanes != FALSE) {
+        return keepsPlanes;
     }
-    pl2 = (reg_GX_DISPCNT & 0x1f00) >> 8;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl2 & ~4) << 8;
-    pl2 = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
-    v9 = (reg_GXS_DB_DISPCNT & ~0x1f00) | (pl2 & ~1) << 8;
-    reg_GXS_DB_DISPCNT = v9;
-    return v9;
+    planes = (reg_GX_DISPCNT & 0x1f00) >> 8;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (planes & ~4) << 8;
+    planes = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
+    subControl = (reg_GXS_DB_DISPCNT & ~0x1f00) | (planes & ~1) << 8;
+    reg_GXS_DB_DISPCNT = subControl;
+    return subControl;
 }
 
-Unkov028_020db9d8::Unkov028_020db9d8() : mUnk_00(0) {}
+DemoMenu::DemoMenu() : mFlags(0) {}
 
-Unkov028_020db960::Unkov028_020db960() {}
+DemoMenuSprite::DemoMenuSprite() {}
 
-Unkov028_020db960::~Unkov028_020db960() {}
+DemoMenuSprite::~DemoMenuSprite() {}
 
-Unkov028_020db9d8::~Unkov028_020db9d8() {}
+DemoMenu::~DemoMenu() {}
 
-void Unkov028_020db9d8::func_ov028_020db9d8() {
-    mUnk_28c = -1;
+void DemoMenu::Init() {
+    mSelectedIndex = -1;
 }
 
-void Unkov028_020db9d8::func_ov028_020db9e4() {
+void DemoMenu::Load() {
     gCurrentDemoContext->LoadMessageFile(0x10000e8);
     if (gCurrentDemoContext->mSaveState == DEMO_SAVE_LOADED) {
-        mUnk_00 = mUnk_00 | 4;
+        mFlags = mFlags | DEMO_MENU_FLAG_HAS_SAVE;
     }
-    func_ov028_020dbfbc();
-    func_ov028_020dc1f0();
-    func_ov028_020dc33c();
+    LoadSprites();
+    LoadBg();
+    PrintTexts();
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1a, 6);
 }
 
-void Unkov028_020db9d8::func_ov028_020dba64() {
-    u32 v2;
-    ObjFiles *v1;
+void DemoMenu::Release() {
+    u32 index;
+    ObjFiles *objFiles;
 
-    v1 = mUnk_04;
-    v2 = 0;
+    objFiles = mObjFiles;
+    index = 0;
     do {
-        v1->UnloadCellFile();
-        v1->UnloadAnimFile();
-        v2++;
-        v1++;
-    } while (v2 < 2);
-    mUnk_234.UnloadScreenFile();
-    mUnk_00 = 0;
+        objFiles->UnloadCellFile();
+        objFiles->UnloadAnimFile();
+        index++;
+        objFiles++;
+    } while (index < 2);
+    mBgFiles.UnloadScreenFile();
+    mFlags = 0;
 }
 
-void Unkov028_020db9d8::func_ov028_020dbaa8(s32 a1) {
-    if ((mUnk_00 & 1) == 0) {
+void DemoMenu::Update(s32 frames) {
+    if ((mFlags & DEMO_MENU_FLAG_ACTIVE) == 0) {
         return;
     }
-    for (u32 v3 = 0; v3 < 2; v3++) {
-        if (mUnk_f4[v3].mUnk_00 == 1) {
-            mUnk_f4[v3].mUnk_04.AdvanceAnimation();
+    for (u32 index = 0; index < 2; index++) {
+        if (mSprites[index].mIsShown == TRUE) {
+            mSprites[index].mCell.AdvanceAnimation();
         }
     }
 }
 
-void Unkov028_020db9d8::func_ov028_020dbaf0() {
-    if ((mUnk_00 & 1) == 0) {
+void DemoMenu::Draw() {
+    if ((mFlags & DEMO_MENU_FLAG_ACTIVE) == 0) {
         return;
     }
-    struct OamBuffer *tex = gScreenOamBuffers;
+    struct OamBuffer *oamBuffer = gScreenOamBuffers;
     if (gCurrentDemoContext->mShowsLowerHalf != FALSE) {
         return;
     }
     for (u32 i = 0; i < 2; i++) {
-        if (mUnk_f4[i].mUnk_00 == 1) {
-            DrawOamsToOamBuffer(&mUnk_f4[i].mUnk_04, reg_GX_DISPCNT & 0x300010, tex, &mUnk_f4[i].mUnk_8c);
+        if (mSprites[i].mIsShown == TRUE) {
+            DrawOamsToOamBuffer(&mSprites[i].mCell, reg_GX_DISPCNT & 0x300010, oamBuffer, &mSprites[i].mX);
         }
     }
 }
 
-void Unkov028_020db9d8::func_ov028_020dbb7c() {
-    CDemoContext *v1;
-    u32 pl0;
-    u32 pl1;
-    u32 pl2;
-    u32 pl3;
+void DemoMenu::UpdateAfterVBlank() {
+    CDemoContext *context;
+    u32 upperPlanes;
+    u32 lowerPlanes;
+    u32 idleLowerPlanes;
+    u32 idleUpperPlanes;
 
-    v1 = (gCurrentDemoContext);
-    if ((mUnk_00 & 1) != 0) {
-        if (v1->mShowsLowerHalf == FALSE) {
-            pl0 = (reg_GX_DISPCNT & 0x1f00) >> 8;
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl0 | 0x18) << 8;
+    context = (gCurrentDemoContext);
+    if ((mFlags & DEMO_MENU_FLAG_ACTIVE) != 0) {
+        if (context->mShowsLowerHalf == FALSE) {
+            upperPlanes = (reg_GX_DISPCNT & 0x1f00) >> 8;
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (upperPlanes | 0x18) << 8;
             reg_G2_BG2OFS = 0x1000000;
             reg_G2_BG3OFS = 0x100;
             return;
         }
-        pl1 = (reg_GX_DISPCNT & 0x1f00) >> 8;
-        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl1 & ~0x18) << 8;
+        lowerPlanes = (reg_GX_DISPCNT & 0x1f00) >> 8;
+        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (lowerPlanes & ~0x18) << 8;
         reg_G2_BG2OFS = 0x100;
         return;
     }
     reg_G2_BG2OFS = 0x100;
     reg_G2_BG3OFS = 0;
-    if (v1->mShowsLowerHalf != FALSE) {
-        pl2 = (reg_GX_DISPCNT & 0x1f00) >> 8;
-        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl2 & ~0x18 | 4) << 8;
+    if (context->mShowsLowerHalf != FALSE) {
+        idleLowerPlanes = (reg_GX_DISPCNT & 0x1f00) >> 8;
+        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (idleLowerPlanes & ~0x18 | 4) << 8;
         return;
     }
-    pl3 = (reg_GX_DISPCNT & 0x1f00) >> 8;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl3 & ~4 | 0x18) << 8;
+    idleUpperPlanes = (reg_GX_DISPCNT & 0x1f00) >> 8;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (idleUpperPlanes & ~4 | 0x18) << 8;
 }
 
-static inline BOOL IsInDemoMenuRect(const UnkS16x4 *a0, s16 a1, s16 a2) {
-    if (a1 >= a0->mUnk_00 && a1 < (s16) (a0->mUnk_00 + a0->mUnk_04) && a2 >= a0->mUnk_02 &&
-        a2 < (s16) (a0->mUnk_02 + a0->mUnk_06)) {
+static inline BOOL IsInDemoMenuRect(const UnkS16x4 *rect, s16 x, s16 y) {
+    if (x >= rect->mUnk_00 && x < (s16) (rect->mUnk_00 + rect->mUnk_04) && y >= rect->mUnk_02 &&
+        y < (s16) (rect->mUnk_02 + rect->mUnk_06)) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline s32 GetDemoMenuSelectedIndex(Unkov028_020db9d8 *a0) {
-    return a0->mUnk_28c;
+static inline s32 GetDemoMenuSelectedIndex(DemoMenu *menu) {
+    return menu->mSelectedIndex;
 }
 
-static inline s32 GetDemoMenuRectX(const UnkS16x4 *a0) {
-    return a0->mUnk_00;
+static inline s32 GetDemoMenuRectX(const UnkS16x4 *rect) {
+    return rect->mUnk_00;
 }
 
-s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
-    CTouchPanel *t = gTouchInput.GetTouchPanel();
-    s32 v1 = GetDemoMenuSelectedIndex(this);
-    SoundManager *v3 = &gSoundManager;
-    CPadKey *v4 = &gKeyInput.mPad;
-    s32 v2 = 0;
+BOOL DemoMenu::UpdateInput() {
+    CTouchPanel *panel = gTouchInput.GetTouchPanel();
+    s32 lastIndex = GetDemoMenuSelectedIndex(this);
+    SoundManager *sound = &gSoundManager;
+    CPadKey *pad = &gKeyInput.mPad;
+    BOOL isTaken = FALSE;
 
-    if (t->mPressed) {
+    if (panel->mPressed) {
         s32 i;
-        s16 x = t->mX;
-        s16 y = t->mY;
+        s16 x = panel->mX;
+        s16 y = panel->mY;
 
         for (i = 0; i < 3; i++) {
-            if (mUnk_21c[i].mUnk_00 == 1) {
-                if (IsInDemoMenuRect(mUnk_21c[i].mUnk_04, x, y) == TRUE) {
-                    mUnk_28c = i;
-                    v2 = 1;
+            if (mItems[i].mIsShown == TRUE) {
+                if (IsInDemoMenuRect(mItems[i].mRect, x, y) == TRUE) {
+                    mSelectedIndex = i;
+                    isTaken = TRUE;
                     break;
                 }
             }
         }
-    } else if (v4->func_ov016_020d0b0c_inline(1)) {
-        if (v1 >= 0) {
-            v2 = 1;
+    } else if (pad->func_ov016_020d0b0c_inline(PAD_KEY_A)) {
+        if (lastIndex >= 0) {
+            isTaken = TRUE;
         }
-    } else if (v4->func_ov016_020d0b0c_inline(0x40)) {
+    } else if (pad->func_ov016_020d0b0c_inline(PAD_KEY_DIRECTION_UP)) {
         do {
-            if (--mUnk_28c < 0) {
-                mUnk_28c = 2;
+            if (--mSelectedIndex < 0) {
+                mSelectedIndex = DEMO_MENU_ITEM_RANGER_NET;
             }
-        } while (mUnk_21c[mUnk_28c].mUnk_00 == 0);
-    } else if (v4->func_ov016_020d0b0c_inline(0x80)) {
+        } while (mItems[mSelectedIndex].mIsShown == FALSE);
+    } else if (pad->func_ov016_020d0b0c_inline(PAD_KEY_DIRECTION_DOWN)) {
         do {
-            if (++mUnk_28c >= 3) {
-                mUnk_28c = 0;
+            if (++mSelectedIndex >= 3) {
+                mSelectedIndex = DEMO_MENU_ITEM_FIELD;
             }
-        } while (mUnk_21c[mUnk_28c].mUnk_00 == 0);
+        } while (mItems[mSelectedIndex].mIsShown == FALSE);
     }
-    if (v1 != mUnk_28c) {
-        v3->StartSeqArc(0xf2);
-        func_ov028_020dbef0();
+    if (lastIndex != mSelectedIndex) {
+        sound->StartSeqArc(0xf2);
+        MoveCursor();
     }
-    if (v2 == 1) {
-        v3->StartSeqArc(0xe3);
-        u16 *p = mUnk_234.mScreenFile.GetRawData();
-        const struct UnkS16x4 *r = mUnk_21c[mUnk_28c].mUnk_04;
-        p += (GetDemoMenuRectX(r) >> 3) + r->mUnk_02 * 4;
-        for (s32 i = 0; i < mUnk_21c[mUnk_28c].mUnk_04->mUnk_06 >> 3; i++) {
-            for (s32 j = 0; j < mUnk_21c[mUnk_28c].mUnk_04->mUnk_04 >> 3; j++) {
-                p[j] = (p[j] & 0xfff) + 0xb000;
+    if (isTaken == TRUE) {
+        sound->StartSeqArc(0xe3);
+        u16 *screenData = mBgFiles.mScreenFile.GetRawData();
+        const struct UnkS16x4 *rect = mItems[mSelectedIndex].mRect;
+        screenData += (GetDemoMenuRectX(rect) >> 3) + rect->mUnk_02 * 4;
+        for (s32 i = 0; i < mItems[mSelectedIndex].mRect->mUnk_06 >> 3; i++) {
+            for (s32 j = 0; j < mItems[mSelectedIndex].mRect->mUnk_04 >> 3; j++) {
+                screenData[j] = (screenData[j] & 0xfff) + 0xb000;
             }
-            p += 0x20;
+            screenData += 0x20;
         }
-        s32 n = mUnk_234.mScreenFile.GetDataSize();
-        DC_FlushRange(mUnk_234.mScreenFile.GetRawData(), n);
-        NNS_GfdRegisterNewVramTransferTask(0xb, 0x800, mUnk_234.mScreenFile.GetRawData(), 0x600);
+        s32 size = mBgFiles.mScreenFile.GetDataSize();
+        DC_FlushRange(mBgFiles.mScreenFile.GetRawData(), size);
+        NNS_GfdRegisterNewVramTransferTask(0xb, 0x800, mBgFiles.mScreenFile.GetRawData(), 0x600);
     }
-    return v2;
+    return isTaken;
 }
 
-void Unkov028_020db9d8::func_ov028_020dbef0() {
-    mUnk_f4[0].mUnk_8c = mUnk_21c[mUnk_28c].mUnk_04->mUnk_00 << 0xc;
-    mUnk_f4[0].mUnk_90 = mUnk_21c[mUnk_28c].mUnk_04->mUnk_02 << 0xc;
-    mUnk_f4[0].mUnk_04.SetAnimation(mUnk_28c, 0x1000, 0);
+void DemoMenu::MoveCursor() {
+    mSprites[0].mX = mItems[mSelectedIndex].mRect->mUnk_00 << 0xc;
+    mSprites[0].mY = mItems[mSelectedIndex].mRect->mUnk_02 << 0xc;
+    mSprites[0].mCell.SetAnimation(mSelectedIndex, 0x1000, 0);
 }
 
-void Unkov028_020db9d8::func_ov028_020dbf40(char *a1) {
-    s32 v1;
-    s32 v2;
+void DemoMenu::FormatPlayTime(char *buffer) {
+    s32 hours;
+    s32 minutes;
 
-    v1 = gSaveData.GetSaveValue_inline()->mPlayHours;
-    v2 = gSaveData.GetSaveValue_inline()->mPlayMinutes;
-    if (v1 > 0x3e7) {
-        v1 = 0x3e7;
-        v2 = 0x3b;
+    hours = gSaveData.GetSaveValue_inline()->mPlayHours;
+    minutes = gSaveData.GetSaveValue_inline()->mPlayMinutes;
+    if (hours > 0x3e7) {
+        hours = 0x3e7;
+        minutes = 0x3b;
     }
-    OS_SPrintf(a1, "%3d%s%02d", v1, gMessageFiles.GetMessage(0x10000e8, 0xa), v2);
+    OS_SPrintf(buffer, "%3d%s%02d", hours, gMessageFiles.GetMessage(0x10000e8, 0xa), minutes);
 }
 
-void Unkov028_020db9d8::func_ov028_020dbfbc() {
+void DemoMenu::LoadSprites() {
     s32 charOfs;
     s32 palOfs;
     s32 i;
 
-    LoadBinaryFile(&mUnk_04[0].mCellFile, 0x2578);
-    LoadBinaryFile(&mUnk_04[0].mAnimFile, 0x2577);
-    LoadBinaryFile(&mUnk_04[0], 0x2579);
-    LoadBinaryFile(&mUnk_04[0].mPaletteFile, 0x257a);
+    LoadBinaryFile(&mObjFiles[0].mCellFile, 0x2578);
+    LoadBinaryFile(&mObjFiles[0].mAnimFile, 0x2577);
+    LoadBinaryFile(&mObjFiles[0], 0x2579);
+    LoadBinaryFile(&mObjFiles[0].mPaletteFile, 0x257a);
     DC_StoreAll();
     charOfs = 0x1800;
     palOfs = 0x60;
-    charOfs += mUnk_04[0].UploadChars(0, 0, charOfs, 0);
-    palOfs += mUnk_04[0].UploadPalette(0, 0, palOfs, 0x20);
-    mUnk_04[0].UnloadCharFile();
-    mUnk_04[0].UnloadPaletteFile();
-    mUnk_f4[0].mUnk_04.mFiles = &mUnk_04[0];
-    mUnk_f4[0].mUnk_04.SetAnimation(0, 0x1000, 0);
-    mUnk_f4[0].mUnk_00 = 1;
-    mUnk_f4[0].mUnk_8c = 0x130000;
-    mUnk_f4[0].mUnk_90 = 0;
-    if (mUnk_00 & 4) {
+    charOfs += mObjFiles[0].UploadChars(0, 0, charOfs, 0);
+    palOfs += mObjFiles[0].UploadPalette(0, 0, palOfs, 0x20);
+    mObjFiles[0].UnloadCharFile();
+    mObjFiles[0].UnloadPaletteFile();
+    mSprites[0].mCell.mFiles = &mObjFiles[0];
+    mSprites[0].mCell.SetAnimation(0, 0x1000, 0);
+    mSprites[0].mIsShown = TRUE;
+    mSprites[0].mX = 0x130000;
+    mSprites[0].mY = 0;
+    if (mFlags & DEMO_MENU_FLAG_HAS_SAVE) {
         for (i = 0; i < 3; i++) {
-            mUnk_21c[i].mUnk_00 = 1;
-            mUnk_21c[i].mUnk_04 = &data_ov028_020dc980[i];
+            mItems[i].mIsShown = TRUE;
+            mItems[i].mRect = &gDemoSaveMenuRects[i];
         }
-        LoadBinaryFile(&mUnk_04[1].mCellFile, 0x9fd);
-        LoadBinaryFile(&mUnk_04[1].mAnimFile, 0x9fe);
-        LoadBinaryFile(&mUnk_04[1], 0x9ff);
-        LoadBinaryFile(&mUnk_04[1].mPaletteFile, 0xa00);
+        LoadBinaryFile(&mObjFiles[1].mCellFile, 0x9fd);
+        LoadBinaryFile(&mObjFiles[1].mAnimFile, 0x9fe);
+        LoadBinaryFile(&mObjFiles[1], 0x9ff);
+        LoadBinaryFile(&mObjFiles[1].mPaletteFile, 0xa00);
         DC_StoreAll();
-        mUnk_04[1].UploadChars(0, 0, charOfs, 0x3c0);
-        mUnk_04[1].UploadPalette(0, 0, palOfs, 0x140);
-        mUnk_04[1].UnloadCharFile();
-        mUnk_04[1].UnloadPaletteFile();
-        mUnk_f4[1].mUnk_04.mFiles = &mUnk_04[1];
-        mUnk_f4[1].mUnk_04.SetAnimation(gSaveData.GetSaveValue_inline2(), 0x1000, 0);
-        mUnk_f4[1].mUnk_00 = 1;
-        mUnk_f4[1].mUnk_8c = 0x50000;
-        mUnk_f4[1].mUnk_90 = 0x20000;
-        mUnk_28c = 0;
+        mObjFiles[1].UploadChars(0, 0, charOfs, 0x3c0);
+        mObjFiles[1].UploadPalette(0, 0, palOfs, 0x140);
+        mObjFiles[1].UnloadCharFile();
+        mObjFiles[1].UnloadPaletteFile();
+        mSprites[1].mCell.mFiles = &mObjFiles[1];
+        mSprites[1].mCell.SetAnimation(gSaveData.GetSaveValue_inline2(), 0x1000, 0);
+        mSprites[1].mIsShown = TRUE;
+        mSprites[1].mX = 0x50000;
+        mSprites[1].mY = 0x20000;
+        mSelectedIndex = DEMO_MENU_ITEM_FIELD;
     } else {
-        mUnk_21c[0].mUnk_00 = 0;
+        mItems[0].mIsShown = FALSE;
         for (i = 1; i < 3; i++) {
-            mUnk_21c[i].mUnk_00 = 1;
-            mUnk_21c[i].mUnk_04 = (UnkS16x4 *) &data_ov028_020dc970[i - 1];
+            mItems[i].mIsShown = TRUE;
+            mItems[i].mRect = (UnkS16x4 *) &gDemoMenuRects[i - 1];
         }
-        mUnk_28c = 1;
+        mSelectedIndex = DEMO_MENU_ITEM_PLAYER_SELECT;
     }
-    func_ov028_020dbef0();
+    MoveCursor();
 }
 
-void Unkov028_020db9d8::func_ov028_020dc1f0() {
-    u8 *v1;
-    u16 *v2;
-    s32 v3;
+void DemoMenu::LoadBg() {
+    u8 *paletteData;
+    u16 *screenData;
+    s32 index;
 
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x208 | 0x4400;
-    mUnk_234.mBg = 3;
-    mUnk_234.LoadFile(&mUnk_234.mCharFile, 0x2572, 0);
-    mUnk_234.LoadFile(&mUnk_234.mPaletteFile, 0x2573, 0);
-    mUnk_234.LoadFile(&mUnk_234.mScreenFile, (mUnk_00 & 4) != 0 ? 0x2574 : 0x2575, 0);
+    mBgFiles.mBg = 3;
+    mBgFiles.LoadFile(&mBgFiles.mCharFile, 0x2572, NULL);
+    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, 0x2573, NULL);
+    mBgFiles.LoadFile(&mBgFiles.mScreenFile, (mFlags & DEMO_MENU_FLAG_HAS_SAVE) != 0 ? 0x2574 : 0x2575, NULL);
     DC_StoreAll();
-    v1 = mUnk_234.mPaletteFile.GetRawData();
-    MIi_CpuCopy16(v1 + 0x60, v1 + 0x20, 0x20);
-    v2 = mUnk_234.mScreenFile.GetRawData();
-    for (v3 = 0; v3 < 0x300; v3++) {
-        if (v2[v3] != 0) {
-            v2[v3] = (v2[v3] & 0xfff) + 0xa020;
+    paletteData = mBgFiles.mPaletteFile.GetRawData();
+    MIi_CpuCopy16(paletteData + 0x60, paletteData + 0x20, 0x20);
+    screenData = mBgFiles.mScreenFile.GetRawData();
+    for (index = 0; index < 0x300; index++) {
+        if (screenData[index] != 0) {
+            screenData[index] = (screenData[index] & 0xfff) + 0xa020;
         }
     }
-    DC_FlushRange(v2, mUnk_234.mScreenFile.GetDataSize());
-    mUnk_234.UploadChars(0, 0x400, 0);
-    mUnk_234.UploadScreenMap(0, 0x800, 0);
-    mUnk_234.UploadPalette(0, 0x140, 0x40);
-    mUnk_234.UnloadCharFile();
-    mUnk_234.UnloadPaletteFile();
+    DC_FlushRange(screenData, mBgFiles.mScreenFile.GetDataSize());
+    mBgFiles.UploadChars(0, 0x400, 0);
+    mBgFiles.UploadScreenMap(0, 0x800, 0);
+    mBgFiles.UploadPalette(0, 0x140, 0x40);
+    mBgFiles.UnloadCharFile();
+    mBgFiles.UnloadPaletteFile();
 }

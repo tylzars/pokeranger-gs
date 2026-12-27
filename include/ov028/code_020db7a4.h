@@ -3,15 +3,15 @@
 #include "unk_plain_types.h"
 #include "types.h"
 
-struct Unkov028_020db374;
-struct Unkov028_020db960;
-struct Unkov028_020db9d8;
-struct Unkov028_020dbef0B;
+struct DemoBlinkingMessage;
+struct DemoMenuSprite;
+struct DemoMenu;
+struct DemoMenuItem;
 
-struct Unkov028_020dbef0B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ const struct UnkS16x4 *mUnk_04;
+struct DemoMenuItem {
+    /* 0 */ BOOL mIsShown;
+    /* 4 */ const struct UnkS16x4 *mRect;
 };
 
-extern const struct UnkS16x4 data_ov028_020dc970[];
-extern const struct UnkS16x4 data_ov028_020dc980[];
+extern const struct UnkS16x4 gDemoMenuRects[];
+extern const struct UnkS16x4 gDemoSaveMenuRects[];

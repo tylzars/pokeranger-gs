@@ -61,8 +61,8 @@ void CEnvEffectEmitter::SetupFromParams(EnvEffectParams *a1, Unk020268d4 *a2) {
     mIsActive = TRUE;
     mIsDone = FALSE;
     mEffectId = a1->mEffectId;
-    mParamRecords[0] = a2->mUnk_10;
-    mAnimRecords[0] = a2->mUnk_14;
+    mParamRecords[0] = a2->mParamRecord;
+    mAnimRecords[0] = a2->mAnimRecord;
     mUnk_60 = a1->mPosition.mX;
     mUnk_64 = a1->mPosition.mY;
     mEndPosition.mX = a1->mEndPosition.mX;

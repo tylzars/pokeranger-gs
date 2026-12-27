@@ -24,22 +24,22 @@ struct AlphaRamp;
 struct TexAnim;
 struct ArcMotion;
 
-struct Unk020268d4 : public Unk020270cc {
+struct Unk020268d4 : public EnvParticleSetup {
     Unk020268d4() {
         s32 i;
-        mUnk_00 = 0;
-        mUnk_04 = 0;
-        mUnk_10 = 0;
-        mUnk_14 = 0;
-        mUnk_84 = 0;
+        mTexture = 0;
+        mTexturePalette = 0;
+        mParamRecord = 0;
+        mAnimRecord = 0;
+        mActor = 0;
         mUnk_28 = 0;
         for (i = 0; i < 4; i++) {
-            mUnk_2c[i] = 0;
-            mUnk_3c[i] = 0;
-            mUnk_50[i] = 0;
-            mUnk_60[i] = 0;
+            mParamRecords[i] = 0;
+            mAnimRecords[i] = 0;
+            mTextures[i] = 0;
+            mTexturePalettes[i] = 0;
         }
-        mUnk_88 = 0x7fff;
+        mColor = 0x7fff;
     }
 };
 

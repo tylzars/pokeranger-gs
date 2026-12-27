@@ -438,12 +438,12 @@ s32 MoveDemoObjectInCircleSyscall(s32 *args) {
 }
 
 s32 StartDemoLineScaleChangeSyscall(s32 *args) {
-    data_ov028_020dddec.mLine.StartScaleChange(args[0], args[1]);
+    gDemoSignState.mLine.StartScaleChange(args[0], args[1]);
     return 0;
 }
 
 s32 StartDemoLineAlphaChangeSyscall(s32 *args) {
-    data_ov028_020dddec.mLine.StartAlphaChange((s16) args[0], (s16) args[1]);
+    gDemoSignState.mLine.StartAlphaChange((s16) args[0], (s16) args[1]);
     return 0;
 }
 
@@ -467,18 +467,18 @@ s32 SetDemoCameraPositionSyscall(Vec2 *args) {
 }
 
 s32 StartDemoWaveSpeedChangeSyscall(s32 *args) {
-    UnkStruct_020da2ac *scenery;
+    DemoScenery *scenery;
 
     scenery = gCurrentDemoContext->mScenery;
-    scenery->func_ov028_020da88c(&scenery->mUnk_1be8, scenery->mUnk_04.mUnk_8e0, args[0], args[1]);
+    scenery->StartValueChange(&scenery->mWaveSpeedChange, scenery->mWave.mSpeed, args[0], args[1]);
     return 0;
 }
 
 s32 StartDemoEffectAngleChangeSyscall(s32 *args) {
-    UnkStruct_020da2ac *scenery;
+    DemoScenery *scenery;
 
     scenery = gCurrentDemoContext->mScenery;
-    scenery->func_ov028_020da88c(&scenery->mUnk_1bf8, scenery->mUnk_1c08, args[0], args[1]);
+    scenery->StartValueChange(&scenery->mEffectAngleChange, scenery->mEffectAngle, args[0], args[1]);
     return 0;
 }
 

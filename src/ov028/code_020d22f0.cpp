@@ -28,7 +28,7 @@ void RestoreSceneHeapCallback(s32 unused, s32 (*callback)(s32, void **, void **)
 
 void CDemoContext::Init() {
     mObjectManage = &gDemoObjectManage;
-    mScenery = &data_ov028_020ecde8;
+    mScenery = &gDemoScenery;
     gCurrentDemoContext = this;
     ClearUnusedString();
     mActorDataManage.Init(0x20);
@@ -44,8 +44,8 @@ void CDemoContext::Init() {
 void CDemoContext::LoadResources() {
     mObjectManage->InitObjects();
     mCamera.Init(0x111, NULL);
-    func_ov028_020db37c(&mBlinkingMessage);
-    func_ov028_020db38c(&mBlinkingMessage);
+    InitDemoBlinkingMessage(&mBlinkingMessage);
+    LoadDemoBlinkingMessage(&mBlinkingMessage);
     mBackground.NopLoad();
     LoadMessageFile(0x10000e8);
 }
@@ -66,8 +66,8 @@ void CDemoContext::Term() {
     mTextureDataManage.Release();
     mScriptPlayer.Unload();
     mBackground.Release();
-    func_ov028_020db740(&mBlinkingMessage);
-    mScenery->func_ov028_020da7e0();
+    NopReleaseDemoBlinkingMessage(&mBlinkingMessage);
+    mScenery->Release();
     i = 0;
     gCurrentDemoContext = (CDemoContext *) i;
     if (mMessageFileCount > 0) {
@@ -85,7 +85,7 @@ void CDemoContext::Update(s32 frames, s32 unused) {
         mObjectManage->UpdateActors(frames);
     }
     if ((mEnableFlags & DEMO_ENABLE_SCENERY_UPDATE) != 0) {
-        mScenery->func_ov028_020da71c(frames);
+        mScenery->Update(frames);
     }
     if ((mEnableFlags & DEMO_ENABLE_BG_UPDATE) != 0) {
         mBackground.NopUpdate();
@@ -93,7 +93,7 @@ void CDemoContext::Update(s32 frames, s32 unused) {
     UpdateBackup();
     mColorFilter.UpdateFade(frames);
     mCamera.Update(frames);
-    func_ov028_020db744((struct UnkS32x3 *) &mBlinkingMessage, frames);
+    UpdateDemoBlinkingMessage(&mBlinkingMessage, frames);
     UpdateLoopSounds();
 }
 
@@ -105,7 +105,7 @@ void CDemoContext::Draw() {
         manager->Draw();
     }
     if ((mEnableFlags & DEMO_ENABLE_SCENERY_DRAW) != 0) {
-        mScenery->func_ov028_020da81c();
+        mScenery->Draw();
     }
     AddColorFilterToRenderer(&mColorFilter);
 }
@@ -142,7 +142,7 @@ void CDemoContext::UpdateAfterVBlank() {
     if ((mEnableFlags & DEMO_ENABLE_BG_VBLANK) != 0) {
         mBackground.UpdateAfterVBlank();
     }
-    mBlinkingMessage.func_ov028_020db7a4();
+    mBlinkingMessage.UpdateAfterVBlank();
     if ((mFlags & DEMO_FLAG_DUAL_CAPTURE) == 0) {
         return;
     }
@@ -168,23 +168,23 @@ void CDemoContext::UpdateAfterVBlank() {
 CDemoState *CDemoContext::GetState(s32 stateId) {
     switch (stateId) {
         case DEMO_STATE_LOGO:
-            return &data_ov028_020dddd4;
+            return &gDemoLogoState;
         case DEMO_STATE_SIGN:
-            return &data_ov028_020dddec;
+            return &gDemoSignState;
         case DEMO_STATE_WATER:
-            return &data_ov028_020de848;
+            return &gDemoWaterState;
         case DEMO_STATE_SKY:
-            return &data_ov028_020eca6c;
+            return &gDemoSkyState;
         case DEMO_STATE_TITLE:
-            return &data_ov028_020eca8c;
+            return &gDemoTitleState;
         case DEMO_STATE_MENU:
-            return &data_ov028_020ecaa4;
+            return &gDemoMenuState;
         case DEMO_STATE_GAME_TITLE:
-            return &data_ov028_020ecd94;
+            return &gDemoGameTitleState;
         case DEMO_STATE_CONTINUE:
-            return &data_ov028_020ecdac;
+            return &gDemoContinueState;
         case DEMO_STATE_ERROR:
-            return &data_ov028_020ecdcc;
+            return &gDemoErrorState;
     }
     return NULL;
 }

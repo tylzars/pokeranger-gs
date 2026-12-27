@@ -77,12 +77,12 @@ void CEnvEffectFilterBase::Update(u32 frameCount) {
 
 void CEnvEffectFilterBase::Advance() {}
 
-void CEnvEffectFilterBase::SetupFilter(struct Unk02033dd8B *setup) {
+void CEnvEffectFilterBase::SetupFilter(struct FilterSetup *setup) {
     s32 height __attribute__((aligned(4)));
 
-    height = setup->mUnk_14;
-    SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10, height, ENV_PIVOT_CENTER);
-    SetTexture(setup->mUnk_00, setup->mUnk_04);
+    height = setup->mHeight;
+    SetRectAndPivot(setup->mX, setup->mY, setup->mWidth, height, ENV_PIVOT_CENTER);
+    SetTexture(setup->mTexture, setup->mTexturePalette);
     mMaterial.mTexture = (mTexture);
     mMaterial.mTexturePalette = (mTexturePalette);
     mMaterial.mPolygonId = 0x3f;

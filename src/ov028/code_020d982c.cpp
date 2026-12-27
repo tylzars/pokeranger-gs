@@ -82,54 +82,54 @@
 
 CDemoGameTitleState::CDemoGameTitleState() {}
 
-void CDemoGameTitleState::func_v0(CDemoContext *param_1) {
-    CDemoContext *a1 = param_1;
-    UnkStruct_020da2ac *v1;
+void CDemoGameTitleState::func_v0(CDemoContext *contextParam) {
+    CDemoContext *context = contextParam;
+    DemoScenery *scenery;
 
-    a1->mEnableFlags = DEMO_ENABLE_ALL;
-    a1->mCamera.mView.mPos.mX = 0x80000;
-    a1->mCamera.mView.mPos.mY = 0x60000;
-    a1->mBackground.LoadBg();
-    v1 = a1->mScenery;
-    v1->mUnk_00 = v1->mUnk_00 | 8;
-    a1->mScenery->func_ov028_020da4c4();
-    a1->mFlags = a1->mFlags | DEMO_FLAG_DUAL_CAPTURE;
+    context->mEnableFlags = DEMO_ENABLE_ALL;
+    context->mCamera.mView.mPos.mX = 0x80000;
+    context->mCamera.mView.mPos.mY = 0x60000;
+    context->mBackground.LoadBg();
+    scenery = context->mScenery;
+    scenery->mFlags = scenery->mFlags | DEMO_SCENERY_HAS_EFFECT;
+    context->mScenery->Setup();
+    context->mFlags = context->mFlags | DEMO_FLAG_DUAL_CAPTURE;
     GX_SetVisiblePlane(0x3);
     GXS_SetVisiblePlane(0);
     gSoundManager.LoadSeqGroupTwin(0x32);
     gSoundManager.StartSeq(0x31, 0);
-    a1->mFlags = a1->mFlags | DEMO_FLAG_LOOP_SOUND;
-    mUnk_04 = 0;
+    context->mFlags = context->mFlags | DEMO_FLAG_LOOP_SOUND;
+    mState = DEMO_GAME_TITLE_STATE_SCRIPT;
 }
 
-void CDemoGameTitleState::func_v1(CDemoContext *a1, s32 a2) {
-    s32 v2;
-    s32 v1;
+void CDemoGameTitleState::func_v1(CDemoContext *context, s32 frames) {
+    s32 nextSceneId;
+    s32 exitSceneId;
 
-    if (mUnk_04 != 0) {
+    if (mState != DEMO_GAME_TITLE_STATE_SCRIPT) {
         return;
     }
-    if (a1->mScriptPlayer.Update() != 2) {
+    if (context->mScriptPlayer.Update() != 2) {
         return;
     }
-    a1->mFlags = a1->mFlags & ~DEMO_FLAG_LOOP_SOUND;
-    func_ov028_020d9950(a1);
-    v1 = a1->mExitSceneId;
-    v2 = a1->mNextSceneId;
-    if (v1 < 0) {
-        v1 = SCENE_ID_DEMO;
+    context->mFlags = context->mFlags & ~DEMO_FLAG_LOOP_SOUND;
+    NopReleaseResources(context);
+    exitSceneId = context->mExitSceneId;
+    nextSceneId = context->mNextSceneId;
+    if (exitSceneId < 0) {
+        exitSceneId = SCENE_ID_DEMO;
     }
-    if (v2 < 0) {
-        a1->mNextSceneId = v1;
+    if (nextSceneId < 0) {
+        context->mNextSceneId = exitSceneId;
     }
 }
 
-void CDemoGameTitleState::func_v5(CDemoContext *a1) {}
+void CDemoGameTitleState::func_v5(CDemoContext *context) {}
 
 void CDemoGameTitleState::func_v3() {}
 
 void CDemoGameTitleState::func_v4() {}
 
-void CDemoGameTitleState::func_ov028_020d9950(CDemoContext *a1) {}
+void CDemoGameTitleState::NopReleaseResources(CDemoContext *context) {}
 
-CDemoGameTitleState data_ov028_020ecd94;
+CDemoGameTitleState gDemoGameTitleState;

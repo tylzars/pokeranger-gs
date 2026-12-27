@@ -572,16 +572,16 @@ s32 EnvEffectManage::AddParamPrim(EnvEffectParams *params, s32 returnsIndex) {
     s32 *ids;
     s32 i;
 
-    block.mUnk_84 = (class CActor *) params->mActor;
-    block.mUnk_10 = &mParamTable->mRecords[paramIndex];
-    block.mUnk_14 = &mAnimTable->mRecords[block.mUnk_10->mAnimIndex];
-    block.mUnk_3c[0] = &mAnimTable->mRecords[block.mUnk_10->mAnimIndex];
-    block.mUnk_3c[1] = &mAnimTable->mRecords[block.mUnk_10->mFadeOutAnimIndex];
-    block.mUnk_3c[3] = &mAnimTable->mRecords[33];
+    block.mActor = (class CActor *) params->mActor;
+    block.mParamRecord = &mParamTable->mRecords[paramIndex];
+    block.mAnimRecord = &mAnimTable->mRecords[block.mParamRecord->mAnimIndex];
+    block.mAnimRecords[0] = &mAnimTable->mRecords[block.mParamRecord->mAnimIndex];
+    block.mAnimRecords[1] = &mAnimTable->mRecords[block.mParamRecord->mFadeOutAnimIndex];
+    block.mAnimRecords[3] = &mAnimTable->mRecords[33];
     if (params->mColor != 0x7fff) {
-        block.mUnk_88 = params->mColor;
+        block.mColor = params->mColor;
     } else {
-        block.mUnk_88 = block.mUnk_10->mRed | (block.mUnk_10->mGreen << 5) | (block.mUnk_10->mBlue << 10);
+        block.mColor = block.mParamRecord->mRed | (block.mParamRecord->mGreen << 5) | (block.mParamRecord->mBlue << 10);
     }
     SetupEffectFiles(&block, 0, 0);
     ids = mParamPrimIds;
@@ -649,10 +649,10 @@ s32 EnvEffectManage::AddMapParamPrim(EnvEffectParams *params) {
     s32 *ids;
     s32 i;
 
-    block.mUnk_10 = &mMapParamTable->mRecords[paramIndex];
-    block.mUnk_14 = &mMapAnimTable->mRecords[block.mUnk_10->mAnimIndex];
-    block.mUnk_3c[0] = &mMapAnimTable->mRecords[block.mUnk_10->mAnimIndex];
-    block.mUnk_3c[1] = &mMapAnimTable->mRecords[block.mUnk_10->mFadeOutAnimIndex];
+    block.mParamRecord = &mMapParamTable->mRecords[paramIndex];
+    block.mAnimRecord = &mMapAnimTable->mRecords[block.mParamRecord->mAnimIndex];
+    block.mAnimRecords[0] = &mMapAnimTable->mRecords[block.mParamRecord->mAnimIndex];
+    block.mAnimRecords[1] = &mMapAnimTable->mRecords[block.mParamRecord->mFadeOutAnimIndex];
     SetupEffectFiles(&block, 0, 0);
     ids = mParamPrimIds;
     for (i = 0; i < 84; i++) {
@@ -700,8 +700,8 @@ s32 EnvEffectManage::AddEmitter(s32 emitterNumber, EnvEffectParams *params) {
             emitterNumber == 0x59) {
             u16 id = params->mParamIndex;
             Unk020268d4 block;
-            block.mUnk_10 = &mParamTable->mRecords[id];
-            block.mUnk_14 = &mAnimTable->mRecords[block.mUnk_10->mAnimIndex];
+            block.mParamRecord = &mParamTable->mRecords[id];
+            block.mAnimRecord = &mAnimTable->mRecords[block.mParamRecord->mAnimIndex];
             SetupEffectFiles(&block, 1, 0);
             mEmitters[slot]->SetupFromParams(params, &block);
             mEmitterIds[slot] = emitterNumber;
@@ -728,8 +728,8 @@ s32 EnvEffectManage::AddEmitter(s32 emitterNumber, EnvEffectParams *params) {
                     emitterSetup.mAnimRecords[j] = &animRecords->mRecords[emitterSetup.mParamRecords[j]->mAnimIndex];
                     emitterSetup.mEmitterRecords[j] = paramIndices;
                     Unk020268d4 block;
-                    block.mUnk_10 = emitterSetup.mParamRecords[j];
-                    block.mUnk_14 = emitterSetup.mAnimRecords[j];
+                    block.mParamRecord = emitterSetup.mParamRecords[j];
+                    block.mAnimRecord = emitterSetup.mAnimRecords[j];
                     SetupEffectFiles(&block, 1, 0);
                     emitterSetup.mRecordCount++;
                 }
@@ -860,10 +860,10 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             break;
         }
         case 0xe: {
-            struct Unk020270cc f;
+            struct EnvParticleSetup f;
             FillEffectSetup(effectId, &f);
-            f.mUnk_08 = params->mPosition.mX >> 12;
-            f.mUnk_0c = params->mPosition.mY >> 12;
+            f.mX = params->mPosition.mX >> 12;
+            f.mY = params->mPosition.mY >> 12;
             effect = new CEnvEffectRoar();
             effect->Reset();
             effect->Setup(&f);
@@ -881,15 +881,15 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
         case 0x7e:
         case 0x7f:
         case 0x80: {
-            struct Unk020270cc f;
+            struct EnvParticleSetup f;
             FillEffectSetup(effectId, &f);
-            f.mUnk_08 = params->mPosition.mX >> 12;
-            f.mUnk_0c = params->mPosition.mY >> 12;
+            f.mX = params->mPosition.mX >> 12;
+            f.mY = params->mPosition.mY >> 12;
             effect = new CEnvEffectPokemonTeleport();
             effect->Reset();
             effect->mInstanceIndex = params->mInstanceIndex;
             effect->Setup(&f);
-            effect->mUnk_04 = f.mUnk_80;
+            effect->mUnk_04 = f.mDrawOrder;
             effect->SetEffectId(effectId);
             break;
         }
@@ -917,18 +917,18 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             break;
         case 0xf3:
         case 0xf5: {
-            struct Unk0202b244 f;
-            f.mUnk_28 = effectId;
-            f.mUnk_08 = params->mPosition.mX >> 12;
-            f.mUnk_0c = params->mPosition.mY >> 12;
-            f.mUnk_20 = 0x20;
-            f.mUnk_1c = 0;
-            f.mUnk_24 = 0x1f;
-            f.mUnk_14 = 0x20;
-            f.mUnk_18 = 0x40;
-            f.mUnk_00 = mCache.GetTexture(0x2019);
-            f.mUnk_04 = mCache.GetPalette(0x201a);
-            f.mUnk_20 = -1;
+            struct EncounterSetup f;
+            f.mEffectId = effectId;
+            f.mX = params->mPosition.mX >> 12;
+            f.mY = params->mPosition.mY >> 12;
+            f.mPolygonIdOffset = 0x20;
+            f.mUnused1C = 0;
+            f.mUnused24 = 0x1f;
+            f.mWidth = 0x20;
+            f.mHeight = 0x40;
+            f.mTexture = mCache.GetTexture(0x2019);
+            f.mTexturePalette = mCache.GetPalette(0x201a);
+            f.mPolygonIdOffset = -1;
             effect = new CEnvEffectEncounter();
             effect->Reset();
             effect->Setup(&f);
@@ -937,18 +937,18 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
         }
         case 0xf6:
         case 0xf7: {
-            struct Unk0202b244 f;
-            f.mUnk_28 = effectId;
-            f.mUnk_08 = params->mPosition.mX >> 12;
-            f.mUnk_0c = params->mPosition.mY >> 12;
-            f.mUnk_20 = 0x20;
-            f.mUnk_1c = 0;
-            f.mUnk_24 = 0x1f;
-            f.mUnk_14 = 0x60;
-            f.mUnk_18 = 0x20;
-            f.mUnk_00 = mCache.GetTexture(0x2059);
-            f.mUnk_04 = mCache.GetPalette(0x205a);
-            f.mUnk_20 = -1;
+            struct EncounterSetup f;
+            f.mEffectId = effectId;
+            f.mX = params->mPosition.mX >> 12;
+            f.mY = params->mPosition.mY >> 12;
+            f.mPolygonIdOffset = 0x20;
+            f.mUnused1C = 0;
+            f.mUnused24 = 0x1f;
+            f.mWidth = 0x60;
+            f.mHeight = 0x20;
+            f.mTexture = mCache.GetTexture(0x2059);
+            f.mTexturePalette = mCache.GetPalette(0x205a);
+            f.mPolygonIdOffset = -1;
             effect = new CEnvEffectEncounter();
             effect->Reset();
             effect->Setup(&f);
@@ -991,7 +991,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
         case 0x1a:
         case 0x1b:
         case 0x1c: {
-            struct Unk020270cc f;
+            struct EnvParticleSetup f;
             FillEffectSetup(effectId, &f);
             effect = new CEnvEffectSnow();
             effect->Reset();
@@ -1001,7 +1001,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             break;
         }
         case 0x18: {
-            struct Unk020270cc f;
+            struct EnvParticleSetup f;
             FillEffectSetup(effectId, &f);
             effect = new CEnvEffectVolcano();
             effect->Reset();
@@ -1012,7 +1012,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
         }
         case 0x15:
         case 0x17: {
-            struct Unk020270cc f;
+            struct EnvParticleSetup f;
             FillEffectSetup(effectId, &f);
             f.mUnk_4e = params->mUnk_12;
             effect = new CEnvEffectVolcano();
@@ -1023,7 +1023,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             break;
         }
         case 0x12: {
-            struct Unk020270cc f;
+            struct EnvParticleSetup f;
             FillEffectSetup(effectId, &f);
             effect = new CEnvEffectRain();
             effect->Reset();
@@ -1032,7 +1032,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             break;
         }
         case 0x16: {
-            struct Unk020270cc f;
+            struct EnvParticleSetup f;
             FillEffectSetup(effectId, &f);
             CEnvEffectSnow *g = new CEnvEffectSnow();
             g->Reset();
@@ -1121,15 +1121,15 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
 
     switch (effectId) {
         case 0xe8: {
-            Unk02034400 v5;
-            v5.mUnk_00 = mCache.GetTexture(0x1fca);
-            v5.mUnk_04 = mCache.GetPalette(0x1fcb);
-            v5.mUnk_24 = mCache.GetTexture(0x1fd0);
-            v5.mUnk_28 = mCache.GetPalette(0x1fd1);
-            v5.mUnk_08 = v5.mUnk_0c = -64;
-            v5.mUnk_20 = 1;
-            v5.mUnk_18 = v5.mUnk_1c = 0;
-            v5.mUnk_10 = v5.mUnk_14 = 64;
+            SpotSetup v5;
+            v5.mTexture = mCache.GetTexture(0x1fca);
+            v5.mTexturePalette = mCache.GetPalette(0x1fcb);
+            v5.mPulseTexture = mCache.GetTexture(0x1fd0);
+            v5.mPulseTexturePalette = mCache.GetPalette(0x1fd1);
+            v5.mX = v5.mY = -64;
+            v5.mAlpha = 1;
+            v5.mUnk_18 = v5.mUnused1C = 0;
+            v5.mWidth = v5.mHeight = 64;
             effect = new CEnvEffectSpot();
             effect->Reset();
             effect->Setup(&v5);
@@ -1137,18 +1137,18 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             break;
         }
         case 0xf2: {
-            Unk0202b244 v5;
-            v5.mUnk_28 = effectId;
-            v5.mUnk_08 = 128;
-            v5.mUnk_0c = 128;
-            v5.mUnk_20 = 32;
-            v5.mUnk_1c = 0;
-            v5.mUnk_24 = 31;
-            v5.mUnk_14 = 32;
-            v5.mUnk_18 = 64;
-            v5.mUnk_00 = mCache.GetTexture(0x2019);
-            v5.mUnk_04 = mCache.GetPalette(0x201a);
-            v5.mUnk_20 = -1;
+            EncounterSetup v5;
+            v5.mEffectId = effectId;
+            v5.mX = 128;
+            v5.mY = 128;
+            v5.mPolygonIdOffset = 32;
+            v5.mUnused1C = 0;
+            v5.mUnused24 = 31;
+            v5.mWidth = 32;
+            v5.mHeight = 64;
+            v5.mTexture = mCache.GetTexture(0x2019);
+            v5.mTexturePalette = mCache.GetPalette(0x201a);
+            v5.mPolygonIdOffset = -1;
             effect = new CEnvEffectEncounter();
             effect->Reset();
             effect->Setup(&v5);
@@ -1157,18 +1157,18 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
         }
         case 0xf3:
         case 0xf4: {
-            Unk0202b244 v5;
-            v5.mUnk_28 = effectId;
-            v5.mUnk_08 = 128;
-            v5.mUnk_0c = 128;
-            v5.mUnk_20 = 32;
-            v5.mUnk_1c = 0;
-            v5.mUnk_24 = 31;
-            v5.mUnk_14 = 32;
-            v5.mUnk_18 = 64;
-            v5.mUnk_00 = mCache.GetTexture(0x2019);
-            v5.mUnk_04 = mCache.GetPalette(0x201a);
-            v5.mUnk_20 = -1;
+            EncounterSetup v5;
+            v5.mEffectId = effectId;
+            v5.mX = 128;
+            v5.mY = 128;
+            v5.mPolygonIdOffset = 32;
+            v5.mUnused1C = 0;
+            v5.mUnused24 = 31;
+            v5.mWidth = 32;
+            v5.mHeight = 64;
+            v5.mTexture = mCache.GetTexture(0x2019);
+            v5.mTexturePalette = mCache.GetPalette(0x201a);
+            v5.mPolygonIdOffset = -1;
             effect = new CEnvEffectEncounter();
             effect->Reset();
             effect->Setup(&v5);
@@ -1177,18 +1177,18 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
         }
         case 0xf6:
         case 0xf7: {
-            Unk0202b244 v5;
-            v5.mUnk_28 = effectId;
-            v5.mUnk_08 = 128;
-            v5.mUnk_0c = 128;
-            v5.mUnk_20 = 32;
-            v5.mUnk_1c = 0;
-            v5.mUnk_24 = 31;
-            v5.mUnk_14 = 96;
-            v5.mUnk_18 = 32;
-            v5.mUnk_00 = mCache.GetTexture(0x2059);
-            v5.mUnk_04 = mCache.GetPalette(0x205a);
-            v5.mUnk_20 = -1;
+            EncounterSetup v5;
+            v5.mEffectId = effectId;
+            v5.mX = 128;
+            v5.mY = 128;
+            v5.mPolygonIdOffset = 32;
+            v5.mUnused1C = 0;
+            v5.mUnused24 = 31;
+            v5.mWidth = 96;
+            v5.mHeight = 32;
+            v5.mTexture = mCache.GetTexture(0x2059);
+            v5.mTexturePalette = mCache.GetPalette(0x205a);
+            v5.mPolygonIdOffset = -1;
             effect = new CEnvEffectEncounter();
             effect->Reset();
             effect->Setup(&v5);
@@ -1256,13 +1256,13 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
         }
         case 0xea:
         case 0xeb: {
-            Unk020270cc v5;
+            EnvParticleSetup v5;
             FillEffectSetup(effectId, &v5);
-            v5.mUnk_74 = effectId;
+            v5.mEffectId = effectId;
             effect = new CEnvEffectLenzFlare();
             effect->Reset();
             effect->Setup(&v5);
-            effect->mUnk_04 = v5.mUnk_80;
+            effect->mUnk_04 = v5.mDrawOrder;
             break;
         }
         case 0xf8:
@@ -1283,7 +1283,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
     }
     switch (effectId) {
         case 55: {
-            Unk020270cc v5;
+            EnvParticleSetup v5;
             FillEffectSetup(effectId, &v5);
             effect = new CEnvEffectGimickStorm();
             effect->Reset();
@@ -1380,12 +1380,12 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
         case 116:
         case 119:
         case 122: {
-            Unk020270cc v5;
+            EnvParticleSetup v5;
             FillEffectSetup(effectId, &v5);
             effect = new CEnvEffectEventSign();
             effect->Reset();
             effect->Setup(&v5);
-            effect->mUnk_04 = v5.mUnk_80;
+            effect->mUnk_04 = v5.mDrawOrder;
             effect->SetEffectId(effectId);
             break;
         }
@@ -1980,7 +1980,7 @@ s32 EnvEffectManage::SetupEffectFiles(struct Unk020268d4 *block, s32 loads, s32 
     s32 v4;
     struct EnvEffectParamRecord *record;
 
-    fileId = GetTextureFileId(block->mUnk_10);
+    fileId = GetTextureFileId(block->mParamRecord);
     if (fileId != 0) {
         if (loads == 1) {
             if (deferred == 0) {
@@ -1991,16 +1991,16 @@ s32 EnvEffectManage::SetupEffectFiles(struct Unk020268d4 *block, s32 loads, s32 
                 mCache.LoadPaletteAsync(fileId + 1);
             }
         }
-        block->mUnk_00 = mCache.GetTexture(fileId);
-        block->mUnk_04 = mCache.GetPalette(fileId + 1);
+        block->mTexture = mCache.GetTexture(fileId);
+        block->mTexturePalette = mCache.GetPalette(fileId + 1);
     } else {
-        block->mUnk_00 = 0;
-        block->mUnk_04 = 0;
+        block->mTexture = 0;
+        block->mTexturePalette = 0;
     }
     for (v4 = 0; v4 < 4; v4++) {
-        block->mUnk_50[v4] = 0;
-        block->mUnk_60[v4] = 0;
-        record = block->mUnk_2c[v4];
+        block->mTextures[v4] = 0;
+        block->mTexturePalettes[v4] = 0;
+        record = block->mParamRecords[v4];
         if (record != 0 && (fileId = GetTextureFileId(record)) != 0) {
             if (deferred == 0) {
                 mCache.LoadTexture(fileId);
@@ -2009,8 +2009,8 @@ s32 EnvEffectManage::SetupEffectFiles(struct Unk020268d4 *block, s32 loads, s32 
                 mCache.LoadTextureAsync(fileId);
                 mCache.LoadPaletteAsync(fileId + 1);
             }
-            block->mUnk_50[v4] = mCache.GetTexture(fileId);
-            block->mUnk_60[v4] = mCache.GetPalette(fileId + 1);
+            block->mTextures[v4] = mCache.GetTexture(fileId);
+            block->mTexturePalettes[v4] = mCache.GetPalette(fileId + 1);
         }
     }
     return fileId;
@@ -2202,11 +2202,11 @@ void EnvEffectManage::SetupEffectTexture(s32 effectId, s32 deferred) {
         if (row->mUnk_00 == effectId) {
             Unk020268d4 block;
             u16 j;
-            block.mUnk_10 = &mParamTable->mRecords[row->mUnk_04];
-            block.mUnk_14 = &mAnimTable->mRecords[block.mUnk_10->mAnimIndex];
+            block.mParamRecord = &mParamTable->mRecords[row->mUnk_04];
+            block.mAnimRecord = &mAnimTable->mRecords[block.mParamRecord->mAnimIndex];
             for (j = 0; j < (u32) row->mUnk_06; j++) {
-                block.mUnk_2c[j] = &mParamTable->mRecords[row->mUnk_04 + j];
-                block.mUnk_3c[j] = &mAnimTable->mRecords[block.mUnk_10->mAnimIndex];
+                block.mParamRecords[j] = &mParamTable->mRecords[row->mUnk_04 + j];
+                block.mAnimRecords[j] = &mAnimTable->mRecords[block.mParamRecord->mAnimIndex];
             }
             if (deferred == 1) {
                 SetupEffectFiles(&block, 1, 1);
@@ -2219,7 +2219,7 @@ void EnvEffectManage::SetupEffectTexture(s32 effectId, s32 deferred) {
     restoreManage->SetAsync(wasAsync, "EnvEffectManage.cpp", 0xf3b, __FUNCTION__);
 }
 
-void EnvEffectManage::FillEffectSetup(s32 effectId, struct Unk020270cc *out) {
+void EnvEffectManage::FillEffectSetup(s32 effectId, struct EnvParticleSetup *out) {
     const struct Unk0209745cA *row __attribute__((aligned(4)));
     s32 i;
     row = gEffectTextureRows;
@@ -2228,14 +2228,14 @@ void EnvEffectManage::FillEffectSetup(s32 effectId, struct Unk020270cc *out) {
     for (i = 0; i < 0x81; row++, i++) {
         if (row->mUnk_00 == effectId) {
             u16 j;
-            block.mUnk_80 = row->mUnk_08;
-            block.mUnk_10 = &mParamTable->mRecords[row->mUnk_04];
-            block.mUnk_14 = &mAnimTable->mRecords[block.mUnk_10->mAnimIndex];
-            block.mUnk_82 = row->mUnk_07;
-            block.mUnk_80 = row->mUnk_08;
+            block.mDrawOrder = row->mUnk_08;
+            block.mParamRecord = &mParamTable->mRecords[row->mUnk_04];
+            block.mAnimRecord = &mAnimTable->mRecords[block.mParamRecord->mAnimIndex];
+            block.mPolygonId = row->mUnk_07;
+            block.mDrawOrder = row->mUnk_08;
             for (j = 0; j < (u32) row->mUnk_06; j++) {
-                block.mUnk_2c[j] = &mParamTable->mRecords[row->mUnk_04 + j];
-                block.mUnk_3c[j] = &mAnimTable->mRecords[block.mUnk_2c[j]->mAnimIndex];
+                block.mParamRecords[j] = &mParamTable->mRecords[row->mUnk_04 + j];
+                block.mAnimRecords[j] = &mAnimTable->mRecords[block.mParamRecords[j]->mAnimIndex];
             }
             SetupEffectFiles(&block, 1, 0);
             break;
@@ -3215,34 +3215,34 @@ void EnvEffectManage::AddEmitPrim(const struct MapEmitPrimPlacement *placement, 
     if (slot < 0) {
         return;
     }
-    Unk020270cc setup;
+    EnvParticleSetup setup;
 
-    setup.mUnk_00 = 0;
-    setup.mUnk_04 = 0;
-    setup.mUnk_10 = 0;
-    setup.mUnk_14 = 0;
+    setup.mTexture = 0;
+    setup.mTexturePalette = 0;
+    setup.mParamRecord = 0;
+    setup.mAnimRecord = 0;
     setup.mUnk_28 = 0;
     for (i = 0; i < 4; i++) {
-        setup.mUnk_2c[i] = 0;
-        setup.mUnk_3c[i] = 0;
-        setup.mUnk_50[i] = 0;
-        setup.mUnk_60[i] = 0;
+        setup.mParamRecords[i] = 0;
+        setup.mAnimRecords[i] = 0;
+        setup.mTextures[i] = 0;
+        setup.mTexturePalettes[i] = 0;
     }
     record = AddEmitPrim_inline(placement->mParamIndex, mMapParamTable->mRecords);
     animRecords = mMapAnimTable->mRecords;
-    setup.mUnk_10 = record;
-    setup.mUnk_14 = &animRecords[record->mAnimIndex];
-    setup.mUnk_3c[0] = &animRecords[record->mAnimIndex];
-    setup.mUnk_3c[1] = &animRecords[record->mFadeOutAnimIndex];
+    setup.mParamRecord = record;
+    setup.mAnimRecord = &animRecords[record->mAnimIndex];
+    setup.mAnimRecords[0] = &animRecords[record->mAnimIndex];
+    setup.mAnimRecords[1] = &animRecords[record->mFadeOutAnimIndex];
     if (placement->mDrawOrderOffset == 0xff) {
-        setup.mUnk_80 = 0xff;
+        setup.mDrawOrder = 0xff;
     }
-    textureFileId = GetTextureFileId(setup.mUnk_10);
+    textureFileId = GetTextureFileId(setup.mParamRecord);
     if (textureFileId != 0) {
         mCache.LoadTexture(textureFileId);
         mCache.LoadPalette(textureFileId + 1);
-        setup.mUnk_00 = mCache.GetTexture(textureFileId);
-        setup.mUnk_04 = mCache.GetPalette(textureFileId + 1);
+        setup.mTexture = mCache.GetTexture(textureFileId);
+        setup.mTexturePalette = mCache.GetPalette(textureFileId + 1);
     }
     emitPrim = new CEnvEffectEmitPrim;
     if (!emitPrim) {
@@ -3288,8 +3288,8 @@ void EnvEffectManage::AddMapEmitter(const struct MapEmitterPlacement *placement,
 
     Unk020268d4 block;
 
-    block.mUnk_10 = &mMapParamTable->mRecords[paramIndex];
-    block.mUnk_14 = &mMapAnimTable->mRecords[((u8 *) block.mUnk_10)[0x11]];
+    block.mParamRecord = &mMapParamTable->mRecords[paramIndex];
+    block.mAnimRecord = &mMapAnimTable->mRecords[((u8 *) block.mParamRecord)[0x11]];
     SetupEffectFiles(&block, 1, 0);
 
     EnvEffectParams v6;
@@ -3303,7 +3303,7 @@ void EnvEffectManage::AddMapEmitter(const struct MapEmitterPlacement *placement,
     v6.mPosition.mY = v7.mY;
     v6.mAngle = 0;
     if (!placement->mDuration) {
-        v6.mDuration = block.mUnk_10->mDuration;
+        v6.mDuration = block.mParamRecord->mDuration;
     } else {
         v6.mDuration = placement->mDuration;
     }
@@ -3387,33 +3387,33 @@ extern const struct FilterRow gFilterRows[11];
 
 CEnvEffectBase *EnvEffectManage::CreateFilter(s32 effectId) {
     const struct FilterRow *row = gFilterRows;
-    struct Unk02033dd8B sp0;
+    struct FilterSetup sp0;
 
     MIi_CpuClear16(0, &sp0, 0x40);
     if (effectId == 0x21) {
-        sp0.mUnk_14 = 0x200;
-        sp0.mUnk_10 = 0x200;
-        sp0.mUnk_0c = -0x80;
-        sp0.mUnk_08 = -0x80;
+        sp0.mHeight = 0x200;
+        sp0.mWidth = 0x200;
+        sp0.mY = -0x80;
+        sp0.mX = -0x80;
     } else {
-        sp0.mUnk_14 = 0x100;
-        sp0.mUnk_10 = 0x100;
+        sp0.mHeight = 0x100;
+        sp0.mWidth = 0x100;
     }
     for (s32 i = 0; i < 11; i++, row++) {
         if (row->mEffectId == effectId) {
             break;
         }
     }
-    sp0.mUnk_00 = mCache.GetTexture(row->mTextureFileId);
-    sp0.mUnk_04 = mCache.GetPalette(row->mTextureFileId + 1);
-    sp0.mUnk_38 = mCache.GetTexture(row->mSecondTextureFileId);
-    sp0.mUnk_3c = mCache.GetPalette(row->mSecondTextureFileId + 1);
-    sp0.mUnk_20 = row->mAlpha;
-    sp0.mUnk_2c = row->mUnk_0c;
-    sp0.mUnk_30 = row->mUnk_10;
-    sp0.mUnk_34 = row->mColor;
-    sp0.mUnk_24 = row->mKind;
-    sp0.mUnk_28 = effectId;
+    sp0.mTexture = mCache.GetTexture(row->mTextureFileId);
+    sp0.mTexturePalette = mCache.GetPalette(row->mTextureFileId + 1);
+    sp0.mSecondTexture = mCache.GetTexture(row->mSecondTextureFileId);
+    sp0.mSecondTexturePalette = mCache.GetPalette(row->mSecondTextureFileId + 1);
+    sp0.mAlpha = row->mAlpha;
+    sp0.mScaleX = row->mUnk_0c;
+    sp0.mScaleY = row->mUnk_10;
+    sp0.mColor = row->mColor;
+    sp0.mState = row->mKind;
+    sp0.mEffectId = effectId;
     CEnvEffectBase *v12;
     if ((u32) (effectId - 0x106) <= 1) {
         v12 = new CEnvEffectSnowFilter;
@@ -3438,26 +3438,26 @@ CEnvEffectBase *EnvEffectManage::CreateFilter(s32 effectId) {
 void CEnvEffectBase::Setup(void *a1) {}
 
 void EnvEffectManage::InitPools() {
-    Unk020270cc setup;
+    EnvParticleSetup setup;
     s32 i __attribute__((aligned(4)));
     s32 j;
     s32 k;
-    setup.mUnk_00 = 0;
-    setup.mUnk_04 = 0;
-    setup.mUnk_10 = 0;
-    setup.mUnk_14 = 0;
-    setup.mUnk_84 = 0;
+    setup.mTexture = 0;
+    setup.mTexturePalette = 0;
+    setup.mParamRecord = 0;
+    setup.mAnimRecord = 0;
+    setup.mActor = 0;
     setup.mUnk_28 = 0;
     for (i = 0; i < 4; i++) {
-        setup.mUnk_2c[i] = 0;
-        setup.mUnk_3c[i] = 0;
-        setup.mUnk_50[i] = 0;
-        setup.mUnk_60[i] = 0;
+        setup.mParamRecords[i] = 0;
+        setup.mAnimRecords[i] = 0;
+        setup.mTextures[i] = 0;
+        setup.mTexturePalettes[i] = 0;
     }
-    setup.mUnk_88 = 0x7fff;
-    setup.mUnk_10 = mParamTable->mRecords;
-    setup.mUnk_14 = &mAnimTable->mRecords[setup.mUnk_10->mAnimIndex];
-    setup.mUnk_3c[0] = &mAnimTable->mRecords[setup.mUnk_10->mAnimIndex];
+    setup.mColor = 0x7fff;
+    setup.mParamRecord = mParamTable->mRecords;
+    setup.mAnimRecord = &mAnimTable->mRecords[setup.mParamRecord->mAnimIndex];
+    setup.mAnimRecords[0] = &mAnimTable->mRecords[setup.mParamRecord->mAnimIndex];
     for (j = 0; j < 0x54; j++) {
         if (mParamPrims[j] == 0) {
             CEnvEfParamPrim *paramPrim = new CEnvEfParamPrim;
@@ -3981,8 +3981,8 @@ s32 EnvEffectManage::LoadEffectTextureAsync(s32 effectId) {
     for (i = 0; i < 0x81; e++, i++) {
         if (e->mUnk_00 == effectId) {
             Unk020268d4 f;
-            f.mUnk_10 = &mParamTable->mRecords[e->mUnk_04];
-            f.mUnk_14 = &mAnimTable->mRecords[f.mUnk_10->mAnimIndex];
+            f.mParamRecord = &mParamTable->mRecords[e->mUnk_04];
+            f.mAnimRecord = &mAnimTable->mRecords[f.mParamRecord->mAnimIndex];
             r = SetupEffectFiles(&f, 1, 1);
             break;
         }

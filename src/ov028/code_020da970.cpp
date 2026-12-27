@@ -79,80 +79,80 @@
 #include "main/code_0205167c.h"
 #include "geometry_rotation_and_camera_matrices.h"
 
-void CDemoWave::func_v4(s32 a1) {
-    mUnk_14 -= FX_Mul(mUnk_8e0, 0x88);
-    mUnk_14 = (u16) (mUnk_14 - 0x88);
-    mUnk_10 -= FX_Mul(mUnk_8e0, 0x5b);
-    mUnk_10 = (u16) (mUnk_10 + 0x5b);
-    mUnk_8e8 -= mUnk_8e0;
-    s32 c = FX_SinCosTable_[((u16) (mUnk_14 - 0x2000) >> 4) * 2 + 1] >> 2;
-    if (c < 0) {
-        mUnk_8e8 += c;
+void CDemoWave::Update(s32 frames) {
+    mRowWaveAngle -= FX_Mul(mSpeed, 0x88);
+    mRowWaveAngle = (u16) (mRowWaveAngle - 0x88);
+    mColumnWaveAngle -= FX_Mul(mSpeed, 0x5b);
+    mColumnWaveAngle = (u16) (mColumnWaveAngle + 0x5b);
+    mTexT -= mSpeed;
+    s32 cosine = FX_SinCosTable_[((u16) (mRowWaveAngle - 0x2000) >> 4) * 2 + 1] >> 2;
+    if (cosine < 0) {
+        mTexT += cosine;
     }
-    mUnk_8e4 -= 0x400;
+    mTexS -= 0x400;
     for (s32 i = 0; i <= 0x10; i++) {
-        s32 d = (i << 0x14) / 0x168;
-        s32 r = FX_Mul(FX_SinCosTable_[((u16) (mUnk_14 + d) >> 4) * 2], (i * 0x1c000) / 0x10) >> 0xc;
-        if (r < 0) {
-            r = 0;
+        s32 rowPhase = (i << 0x14) / 0x168;
+        s32 swell = FX_Mul(FX_SinCosTable_[((u16) (mRowWaveAngle + rowPhase) >> 4) * 2], (i * 0x1c000) / 0x10) >> 0xc;
+        if (swell < 0) {
+            swell = 0;
         }
-        s32 ang = (u16) (mUnk_10 + d);
+        s32 angle = (u16) (mColumnWaveAngle + rowPhase);
         for (s32 j = 0; j <= 0x20; j++) {
-            mUnk_18[i][j] = r + (FX_Mul(FX_SinCosTable_[((u16) ang >> 4) * 2], 0x3000) >> 0xc);
-            ang += 0x16c1;
+            mHeights[i][j] = swell + (FX_Mul(FX_SinCosTable_[((u16) angle >> 4) * 2], 0x3000) >> 0xc);
+            angle += 0x16c1;
         }
     }
-    mUnk_8e4 %= 0x80000;
-    mUnk_8e8 %= 0x80000;
+    mTexS %= 0x80000;
+    mTexT %= 0x80000;
 }
 
-void CDemoWave::func_v5() {
+void CDemoWave::Draw() {
     if (gCurrentDemoContext->mShowsLowerHalf != FALSE) {
         return;
     }
     gRenderer.AddDrawable(this);
 }
 
-s32 CDemoWave::func_v2(s32 a1, Vec2 *a2) {
-    LoadCameraMatrices(mUnk_0c);
+s32 CDemoWave::func_v2(s32 depth, Vec2 *view) {
+    LoadCameraMatrices(mCamera);
     G3_Translate(-0x100, -0x38, -0x80);
     return 1;
 }
 
-static inline void func_ov028_020dabd8_st(s32 s, s32 t) {
-    reg_G3_TEXCOORD = (u16) (s16) (s >> 8) | ((u16) (s16) (t >> 8) << 16);
+static inline void SetDemoWaveTexCoord(s32 texS, s32 texT) {
+    reg_G3_TEXCOORD = (u16) (s16) (texS >> 8) | ((u16) (s16) (texT >> 8) << 16);
 }
 
-void CDemoWave::func_v3(IDrawableListener *a1) {
-    struct DemoTextureData *v1 = mUnk_8dc;
-    if (!v1) {
+void CDemoWave::func_v3(IDrawableListener *listener) {
+    struct DemoTextureData *textureData = mTextureData;
+    if (!textureData) {
         return;
     }
-    struct TexturePalette *v2 = v1->mTexturePalette;
-    reg_G3_TEXPLTT_BASE = ((u32) (v2->mVramKey << 0x10) >> 0xd) >> 4 - (v2->mFormat == 2);
-    CTexture *v4 = mUnk_8dc->mTexture;
-    reg_G3_TEXIMAGE_PARAM = (u16) v4->mVramKey & -0xe0000001 | (v4->mFormat << 0x1a) | 0x40000000 |
-                            (v4->mWidthCode << 0x14) | (v4->mHeightCode << 0x17) | 0x30000;
+    struct TexturePalette *palette = textureData->mTexturePalette;
+    reg_G3_TEXPLTT_BASE = ((u32) (palette->mVramKey << 0x10) >> 0xd) >> 4 - (palette->mFormat == 2);
+    CTexture *texture = mTextureData->mTexture;
+    reg_G3_TEXIMAGE_PARAM = (u16) texture->mVramKey & -0xe0000001 | (texture->mFormat << 0x1a) | 0x40000000 |
+                            (texture->mWidthCode << 0x14) | (texture->mHeightCode << 0x17) | 0x30000;
     G3_PolygonAttr(0, 0, 3, 2, 0x1f, 0);
     G3_Color(0x7fff);
-    s32 s, t, x, z, i, j;
+    s32 texS, texT, x, z, i, j;
     z = 0;
-    t = mUnk_8e8;
-    for (i = 0; i < 16; i++, z += 16, t += 0x10000) {
-        s = mUnk_8e4;
+    texT = mTexT;
+    for (i = 0; i < 16; i++, z += 16, texT += 0x10000) {
+        texS = mTexS;
         x = 0;
         G3_Begin(2);
         for (j = 0; j <= 32; j++) {
-            func_ov028_020dabd8_st(s, t);
-            G3_Vtx(x, mUnk_18[i][j], z);
-            func_ov028_020dabd8_st(s, t + 0x10000);
-            G3_Vtx(x, mUnk_18[i + 1][j], z + 16);
+            SetDemoWaveTexCoord(texS, texT);
+            G3_Vtx(x, mHeights[i][j], z);
+            SetDemoWaveTexCoord(texS, texT + 0x10000);
+            G3_Vtx(x, mHeights[i + 1][j], z + 16);
             x += 16;
-            s += 0x10000;
+            texS += 0x10000;
         }
         G3_End();
     }
-    if (a1) {
-        a1->OnDrawDone();
+    if (listener) {
+        listener->OnDrawDone();
     }
 }

@@ -45,19 +45,19 @@ extern const struct AlphaRampPreset gRecollectionAlphaRamps[2];
 extern const struct ScaleAnimPreset gRecollectionScaleAnims[2];
 
 void CEnvEvRecollection::Setup(void *data) {
-    struct Unk02033dd8B *setup = (struct Unk02033dd8B *) data;
+    struct FilterSetup *setup = (struct FilterSetup *) data;
     s32 i __attribute__((aligned(4)));
 
-    mState = setup->mUnk_24;
-    mEffectId = setup->mUnk_28;
-    mScaleX = setup->mUnk_2c;
-    mScaleY = setup->mUnk_30;
-    mTextures[0] = setup->mUnk_00;
-    mTexturePalettes[0] = setup->mUnk_04;
-    mTextures[1] = setup->mUnk_38;
-    mTexturePalettes[1] = setup->mUnk_3c;
-    mMaterial.mColor = setup->mUnk_34;
-    mMaterial.mAlpha = setup->mUnk_20;
+    mState = setup->mState;
+    mEffectId = setup->mEffectId;
+    mScaleX = setup->mScaleX;
+    mScaleY = setup->mScaleY;
+    mTextures[0] = setup->mTexture;
+    mTexturePalettes[0] = setup->mTexturePalette;
+    mTextures[1] = setup->mSecondTexture;
+    mTexturePalettes[1] = setup->mSecondTexturePalette;
+    mMaterial.mColor = setup->mColor;
+    mMaterial.mAlpha = setup->mAlpha;
     CEnvEffectFilterBase::SetupFilter(setup);
     mMaterial.mTexture = mTextures[1];
     mMaterial.mTexturePalette = mTexturePalettes[1];
@@ -66,8 +66,8 @@ void CEnvEvRecollection::Setup(void *data) {
     BuildMaterial(&mMaterial);
     i = 0;
     mUnk_148 = i;
-    mScaleX = setup->mUnk_2c;
-    mScaleY = setup->mUnk_30;
+    mScaleX = setup->mScaleX;
+    mScaleY = setup->mScaleY;
     while (i < 2) {
         InitAlphaRamp(&gRecollectionAlphaRamps[i], &mAlphaRamps[i]);
         InitScaleAnimFromPreset(&gRecollectionScaleAnims[i], &mScaleAnims[i]);

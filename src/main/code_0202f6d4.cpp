@@ -94,24 +94,24 @@ void CEnvEfParamPrim::Reset() {
 }
 
 void CEnvEfParamPrim::Setup(void *setupData) {
-    struct Unk020270cc *setup = (struct Unk020270cc *) setupData;
+    struct EnvParticleSetup *setup = (struct EnvParticleSetup *) setupData;
     EnvEffectParamRecord *record __attribute__((aligned(4)));
     CTexture *texture;
     struct EnvEffectMaterial *material;
     EnvEffectQuad *quad;
 
-    record = setup->mUnk_10;
-    SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10->mWidth, record->mHeight, record->mPivotMode);
+    record = setup->mParamRecord;
+    SetRectAndPivot(setup->mX, setup->mY, setup->mParamRecord->mWidth, record->mHeight, record->mPivotMode);
     mParamRecord = record;
     mTimer = record->mDuration;
-    mActor = setup->mUnk_84;
-    mAnimRecord = setup->mUnk_14;
-    mFadeOutAnimRecord = setup->mUnk_3c[1];
-    mExtraAnimRecords[3] = setup->mUnk_3c[3];
-    texture = setup->mUnk_00;
+    mActor = setup->mActor;
+    mAnimRecord = setup->mAnimRecord;
+    mFadeOutAnimRecord = setup->mAnimRecords[1];
+    mExtraAnimRecords[3] = setup->mAnimRecords[3];
+    texture = setup->mTexture;
     if (texture) {
         mTexture = texture;
-        mTexturePalette = setup->mUnk_04;
+        mTexturePalette = setup->mTexturePalette;
         mTextureWidth = 8 << mTexture->mWidthCode;
         mTextureHeight = 8 << mTexture->mHeightCode;
     } else {
@@ -124,10 +124,10 @@ void CEnvEfParamPrim::Setup(void *setupData) {
     mMaterial.mRepeatMode = 0;
     mMaterial.mFlipMode = 0;
     mMaterial.mPaletteIndex = 0;
-    mMaterial.mAlpha = setup->mUnk_10->mAlpha;
+    mMaterial.mAlpha = setup->mParamRecord->mAlpha;
     mMaterial.mPolygonFlags = 0;
     material = &mMaterial;
-    mMaterial.mColor = setup->mUnk_88;
+    mMaterial.mColor = setup->mColor;
     if (mMaterialList == NULL) {
         InitMaterial(material);
     } else {
@@ -139,8 +139,8 @@ void CEnvEfParamPrim::Setup(void *setupData) {
     mQuad.mUnk_14 = 0;
     mQuad.mUnk_18 = 0;
     quad = &mQuad;
-    mQuad.mTexS = setup->mUnk_10->mTexS;
-    mQuad.mTexT = setup->mUnk_10->mTexT;
+    mQuad.mTexS = setup->mParamRecord->mTexS;
+    mQuad.mTexT = setup->mParamRecord->mTexT;
     mQuad.mWidth = mWidth;
     mQuad.mHeight = mHeight;
     mQuad.mTextureWidth = mTextureWidth;

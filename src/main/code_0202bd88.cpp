@@ -134,7 +134,7 @@ void CEnvEffectLenzFlare::InitParticles(s32 unused) {
 }
 
 void CEnvEffectLenzFlare::Setup(void *setupData) {
-    struct Unk020270cc *setup = (struct Unk020270cc *) setupData;
+    struct EnvParticleSetup *setup = (struct EnvParticleSetup *) setupData;
     s32 i;
     struct EnvEffectParamRecord *record __attribute__((aligned(4)));
 
@@ -146,7 +146,7 @@ void CEnvEffectLenzFlare::Setup(void *setupData) {
     mUnk_408 = 0;
     mUnk_404 = 0;
     mUnk_4c8 = (struct LenzFlareWork *) AllocMemory(0x6c8, 4);
-    if (setup->mUnk_74 == 0xea) {
+    if (setup->mEffectId == 0xea) {
         mUnk_3c8.mY = 1;
         mUnk_3f4 = 1;
         mUnk_438 = 0x33;
@@ -162,18 +162,18 @@ void CEnvEffectLenzFlare::Setup(void *setupData) {
     SetEffectId(0xeb);
     mUnk_440 = 0xe66;
     mUnk_444 = 0xe66;
-    mParamRecord = setup->mUnk_10;
-    mAnimRecord = setup->mUnk_14;
-    SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10->mWidth, setup->mUnk_10->mHeight, ENV_PIVOT_CENTER);
-    SetTexture(setup->mUnk_00, setup->mUnk_04);
-    InitMaterialAndQuad(setup->mUnk_10);
+    mParamRecord = setup->mParamRecord;
+    mAnimRecord = setup->mAnimRecord;
+    SetRectAndPivot(setup->mX, setup->mY, setup->mParamRecord->mWidth, setup->mParamRecord->mHeight, ENV_PIVOT_CENTER);
+    SetTexture(setup->mTexture, setup->mTexturePalette);
+    InitMaterialAndQuad(setup->mParamRecord);
     for (i = 0; i < 4; i++) {
-        record = setup->mUnk_2c[i];
+        record = setup->mParamRecords[i];
         if (record != NULL) {
             mParamRecords[i] = record;
-            mAnimRecords[i] = setup->mUnk_3c[i];
-            mTextures[i] = setup->mUnk_50[i];
-            mTexturePalettes[i] = setup->mUnk_60[i];
+            mAnimRecords[i] = setup->mAnimRecords[i];
+            mTextures[i] = setup->mTextures[i];
+            mTexturePalettes[i] = setup->mTexturePalettes[i];
             SetPartSizeAndPivot(i, mParamRecords[i]->mWidth, mParamRecords[i]->mHeight, mParamRecords[i]->mPivotMode);
             SetPartTexture(i, mTextures[i], mTexturePalettes[i]);
             InitPartMaterialAndQuad(i, mParamRecords[i]);

@@ -43,11 +43,11 @@ typedef s32 (*FN)(...);
 CEnvEffectFilter::CEnvEffectFilter() {}
 
 void CEnvEffectFilter::Setup(void *data) {
-    struct Unk02033dd8B *setup = (struct Unk02033dd8B *) data;
+    struct FilterSetup *setup = (struct FilterSetup *) data;
     s32 state;
 
-    mState = setup->mUnk_24;
-    mEffectId = setup->mUnk_28;
+    mState = setup->mState;
+    mEffectId = setup->mEffectId;
     state = mState;
     if (state == 1) {
         InitAlphaRamp(&gFilterFadeInRamp, &mAlphaRamp);
@@ -59,11 +59,11 @@ void CEnvEffectFilter::Setup(void *data) {
         mMaterial.mAlpha = 1;
     } else if (state == 4) {
         mMaterial.mColor = 0x211f;
-        mMaterial.mAlpha = setup->mUnk_20;
+        mMaterial.mAlpha = setup->mAlpha;
     } else if (state == 7) {
         InitAlphaRamp(&gFilterSlowFadeInRamp, &mAlphaRamp);
-        mMaterial.mColor = setup->mUnk_34;
-        mMaterial.mAlpha = setup->mUnk_20;
+        mMaterial.mColor = setup->mColor;
+        mMaterial.mAlpha = setup->mAlpha;
     } else {
         mMaterial.mColor = 0x7fff;
         mMaterial.mAlpha = 0x1e;

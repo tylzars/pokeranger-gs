@@ -181,7 +181,7 @@ public:
         mDrawImp.mScaleY = a2;
     }
     void SetFacingToPoint(Vec2 *a1);
-    void func_ov028_020db290();
+    void SetupDemoSky();
     s32 FindClearingCommuPlayer();
 
     /* 004 */ u32 mEnabled : 1;

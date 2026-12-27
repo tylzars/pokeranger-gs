@@ -82,179 +82,180 @@
 
 CDemoMenuState::CDemoMenuState() {}
 
-void CDemoMenuState::func_v0(CDemoContext *param_1) {
-    CDemoContext *a1 = param_1;
-    CDemoColorFilter *v1;
+void CDemoMenuState::func_v0(CDemoContext *contextParam) {
+    CDemoContext *context = contextParam;
+    CDemoColorFilter *colorFilter;
 
     GX_ResetBankForTex();
     GX_SetBankForTex(1);
     GX_ResetBankForOBJ();
     GX_SetBankForOBJ(2);
-    v1 = &a1->mColorFilter;
-    v1->mDraws[1].mColor = v1->mDraws[0].mColor = 0;
-    v1->StartFade(0, 0, 0, 0x10000);
-    mUnk_0c.func_ov028_020db9d8();
-    mUnk_0c.func_ov028_020db9e4();
-    mUnk_0c.mUnk_00 = mUnk_0c.mUnk_00 | 1;
-    a1->mBlinkingMessage.mUnk_00 = (a1->mBlinkingMessage.mUnk_00 | 2) & ~5;
+    colorFilter = &context->mColorFilter;
+    colorFilter->mDraws[1].mColor = colorFilter->mDraws[0].mColor = 0;
+    colorFilter->StartFade(0, 0, 0, 0x10000);
+    mUnk_0c.Init();
+    mUnk_0c.Load();
+    mUnk_0c.mFlags = mUnk_0c.mFlags | DEMO_MENU_FLAG_ACTIVE;
+    context->mBlinkingMessage.mFlags =
+        (context->mBlinkingMessage.mFlags | DEMO_MESSAGE_KEEP_PLANES) & ~(DEMO_MESSAGE_SHOWN | 1);
     gScreenFaders.StartFadeIn(0, 8, 0);
     gScreenFaders.StartFadeIn(1, 8, 0);
-    a1->mFlags = a1->mFlags | (DEMO_FLAG_STREAM | DEMO_FLAG_LOOP_SOUND);
-    mUnk_08 = 0;
-    mUnk_2dc = 0;
-    mUnk_2e0 = 0;
-    mUnk_04 = 1;
+    context->mFlags = context->mFlags | (DEMO_FLAG_STREAM | DEMO_FLAG_LOOP_SOUND);
+    mStateFrames = 0;
+    mShowsMessageWindow = FALSE;
+    mIsItemDecided = FALSE;
+    mState = DEMO_MENU_STATE_FADE_IN;
 }
 
-void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
-    switch (mUnk_04) {
-        case 1:
-            if (gScreenFaders.IsFading(0) == 0) {
-                a1->mNoInputFrames = 0;
-                mUnk_04 = 2;
+void CDemoMenuState::func_v1(CDemoContext *context, s32 frames) {
+    switch (mState) {
+        case DEMO_MENU_STATE_FADE_IN:
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                context->mNoInputFrames = 0;
+                mState = DEMO_MENU_STATE_INPUT;
             }
             break;
-        case 2:
-            if (a1->UpdateNoInputFrames() == TRUE) {
-                mUnk_04 = 9;
-            } else if (mUnk_0c.func_ov028_020dbc7c() == 1) {
-                mUnk_08 = 0;
-                if (a1->mSaveState == DEMO_SAVE_LOADED && mUnk_0c.mUnk_28c == 1) {
-                    mUnk_04 = 5;
+        case DEMO_MENU_STATE_INPUT:
+            if (context->UpdateNoInputFrames() == TRUE) {
+                mState = DEMO_MENU_STATE_FADE_OUT;
+            } else if (mUnk_0c.UpdateInput() == TRUE) {
+                mStateFrames = 0;
+                if (context->mSaveState == DEMO_SAVE_LOADED && mUnk_0c.mSelectedIndex == DEMO_MENU_ITEM_PLAYER_SELECT) {
+                    mState = DEMO_MENU_STATE_CONFIRM_DELAY;
                 } else {
-                    mUnk_2e0 = 1;
-                    mUnk_04 = 9;
+                    mIsItemDecided = TRUE;
+                    mState = DEMO_MENU_STATE_FADE_OUT;
                 }
             }
             break;
-        case 5:
-            if (++mUnk_08 >= 10) {
+        case DEMO_MENU_STATE_CONFIRM_DELAY:
+            if (++mStateFrames >= 10) {
                 gScreenFaders.StartFadeOut(0, 8, 1);
                 gScreenFaders.StartFadeOut(1, 8, 1);
-                mUnk_04 = 6;
+                mState = DEMO_MENU_STATE_CONFIRM_OPEN;
             }
             break;
-        case 6:
-            if (gScreenFaders.IsFading(0) == 0) {
-                mUnk_0c.func_ov028_020dba64();
+        case DEMO_MENU_STATE_CONFIRM_OPEN:
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                mUnk_0c.Release();
                 gMessageWindow.Init(3, 0, 1);
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
                 gMessageWindow.StartMessage(0x10000e8, 0x14, 0, 1, 0, 1, 1, 0);
-                mUnk_2dc = 1;
+                mShowsMessageWindow = TRUE;
                 gScreenFaders.StartFadeIn(0, 8, 0);
                 gScreenFaders.StartFadeIn(1, 8, 0);
-                mUnk_04 = 7;
+                mState = DEMO_MENU_STATE_CONFIRM_CHOICE;
             }
             break;
-        case 7:
-            if (gScreenFaders.IsFading(0) == 0) {
-                MessageWindow *v1 = &gMessageWindow;
-                if (v1->IsMessageActive() == 0 && v1->UpdateChoice() == 0) {
-                    if (v1->GetChoice() == MESSAGE_CHOICE_LEFT) {
-                        mUnk_2e0 = 1;
-                        mUnk_04 = 9;
+        case DEMO_MENU_STATE_CONFIRM_CHOICE:
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                MessageWindow *messageWindow = &gMessageWindow;
+                if (messageWindow->IsMessageActive() == FALSE && messageWindow->UpdateChoice() == 0) {
+                    if (messageWindow->GetChoice() == MESSAGE_CHOICE_LEFT) {
+                        mIsItemDecided = TRUE;
+                        mState = DEMO_MENU_STATE_FADE_OUT;
                     } else {
                         gScreenFaders.StartFadeOut(0, 8, 1);
                         gScreenFaders.StartFadeOut(1, 8, 1);
-                        mUnk_04 = 8;
+                        mState = DEMO_MENU_STATE_CONFIRM_CANCEL;
                     }
                 }
             }
             break;
-        case 8:
-            if (gScreenFaders.IsFading(0) == 0) {
+        case DEMO_MENU_STATE_CONFIRM_CANCEL:
+            if (gScreenFaders.IsFading(0) == FALSE) {
                 gMessageWindow.ReleaseMessageWindow();
-                mUnk_2dc = 0;
-                mUnk_0c.func_ov028_020db9e4();
-                mUnk_0c.mUnk_00 |= 1;
-                mUnk_0c.mUnk_28c = 1;
-                mUnk_0c.func_ov028_020dbef0();
+                mShowsMessageWindow = FALSE;
+                mUnk_0c.Load();
+                mUnk_0c.mFlags |= DEMO_MENU_FLAG_ACTIVE;
+                mUnk_0c.mSelectedIndex = DEMO_MENU_ITEM_PLAYER_SELECT;
+                mUnk_0c.MoveCursor();
                 gScreenFaders.StartFadeIn(0, 8, 0);
                 gScreenFaders.StartFadeIn(1, 8, 0);
-                mUnk_04 = 1;
+                mState = DEMO_MENU_STATE_FADE_IN;
             }
             break;
-        case 9:
-            a1->mFlags &= ~DEMO_FLAG_STREAM;
-            a1->mFlags &= ~DEMO_FLAG_LOOP_SOUND;
+        case DEMO_MENU_STATE_FADE_OUT:
+            context->mFlags &= ~DEMO_FLAG_STREAM;
+            context->mFlags &= ~DEMO_FLAG_LOOP_SOUND;
             gScreenFaders.StartFadeOut(0, 30, 1);
             gScreenFaders.StartFadeOut(1, 30, 1);
-            mUnk_04 = 0;
+            mState = DEMO_MENU_STATE_EXIT;
             break;
-        case 0:
-            if (gScreenFaders.IsFading(0) == 0) {
-                if (mUnk_2e0 == 1) {
-                    switch (mUnk_0c.mUnk_28c) {
-                        case 0:
-                            if (a1->mNextSceneId < 0) {
-                                a1->mNextSceneId = SCENE_ID_FIELD;
+        case DEMO_MENU_STATE_EXIT:
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                if (mIsItemDecided == TRUE) {
+                    switch (mUnk_0c.mSelectedIndex) {
+                        case DEMO_MENU_ITEM_FIELD:
+                            if (context->mNextSceneId < 0) {
+                                context->mNextSceneId = SCENE_ID_FIELD;
                             }
                             gSaveData.NopSaveData();
                             break;
-                        case 1:
+                        case DEMO_MENU_ITEM_PLAYER_SELECT:
                             gSaveData.ResetSaveData();
                             gSoundManager.ResetSavedStates();
-                            if (a1->mNextSceneId < 0) {
-                                a1->mNextSceneId = SCENE_ID_PLAYER_SELECT;
+                            if (context->mNextSceneId < 0) {
+                                context->mNextSceneId = SCENE_ID_PLAYER_SELECT;
                             }
                             gSaveData.NopSaveData();
                             break;
-                        case 2:
-                            if (a1->mNextSceneId < 0) {
-                                a1->mNextSceneId = SCENE_ID_RANGER_NET;
+                        case DEMO_MENU_ITEM_RANGER_NET:
+                            if (context->mNextSceneId < 0) {
+                                context->mNextSceneId = SCENE_ID_RANGER_NET;
                             }
                             break;
                     }
                 } else {
-                    a1->mBlinkingMessage.mUnk_00 &= ~3;
-                    a1->mBlinkingMessage.mUnk_00 &= ~4;
+                    context->mBlinkingMessage.mFlags &= ~(DEMO_MESSAGE_KEEP_PLANES | 1);
+                    context->mBlinkingMessage.mFlags &= ~DEMO_MESSAGE_SHOWN;
                     GX_SetVisiblePlane(0);
-                    mUnk_2dc = 0;
-                    func_ov028_020d97d0(a1);
-                    mUnk_08 = 0;
-                    mUnk_04 = 3;
+                    mShowsMessageWindow = FALSE;
+                    ReleaseResources(context);
+                    mStateFrames = 0;
+                    mState = DEMO_MENU_STATE_RELEASE;
                 }
             }
             break;
-        case 3:
-            if (++mUnk_08 > 1) {
-                a1->mNextState = DEMO_STATE_SIGN;
+        case DEMO_MENU_STATE_RELEASE:
+            if (++mStateFrames > 1) {
+                context->mNextState = DEMO_STATE_SIGN;
             }
             break;
     }
-    if (mUnk_2dc != 0) {
+    if (mShowsMessageWindow != FALSE) {
         gMessageWindow.Update();
     }
-    mUnk_0c.func_ov028_020dbaa8(a2);
+    mUnk_0c.Update(frames);
 }
 
-void CDemoMenuState::func_v5(CDemoContext *a1) {
-    func_ov028_020d97d0(a1);
+void CDemoMenuState::func_v5(CDemoContext *context) {
+    ReleaseResources(context);
 }
 
 void CDemoMenuState::func_v3() {
-    if (mUnk_2dc != 0) {
+    if (mShowsMessageWindow != FALSE) {
         gMessageWindow.Draw();
     }
-    mUnk_0c.func_ov028_020dbaf0();
+    mUnk_0c.Draw();
 }
 
 void CDemoMenuState::func_v4() {
-    if (mUnk_2dc != 0) {
+    if (mShowsMessageWindow != FALSE) {
         gMessageWindow.ArrangeText();
     }
-    mUnk_0c.func_ov028_020dbb7c();
+    mUnk_0c.UpdateAfterVBlank();
 }
 
-void CDemoMenuState::func_ov028_020d97d0(CDemoContext *a1) {
-    a1->mActorDataManage.DeleteAllData();
-    a1->mTextureDataManage.DeleteAllData();
-    a1->mObjectManage->DisableAllObjects();
-    a1->mScenery->func_ov028_020da7e0();
-    mUnk_0c.func_ov028_020dba64();
+void CDemoMenuState::ReleaseResources(CDemoContext *context) {
+    context->mActorDataManage.DeleteAllData();
+    context->mTextureDataManage.DeleteAllData();
+    context->mObjectManage->DisableAllObjects();
+    context->mScenery->Release();
+    mUnk_0c.Release();
     gMessageWindow.ReleaseMessageWindow();
 }
 
 CDemoMenuState::~CDemoMenuState() {}
 
-CDemoMenuState data_ov028_020ecaa4;
+CDemoMenuState gDemoMenuState;

@@ -8,7 +8,7 @@
 
 class IDrawableListener;
 struct AlphaRamp;
-struct Unk02033dd8B;
+struct FilterSetup;
 class CEnvEffectPrimTri;
 
 class CEnvEffectFilterBase : public CEnvEffectBase {
@@ -19,7 +19,7 @@ public:
     virtual void FadeIn(s32 a1);
     virtual void FadeOut(s32 a1);
     virtual void Advance();
-    virtual void SetupFilter(struct Unk02033dd8B *a1);
+    virtual void SetupFilter(struct FilterSetup *a1);
     s32 AdvanceFade();
     void ResetFade();
     void StartFade(s32 a1, s32 a2);

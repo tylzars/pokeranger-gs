@@ -34,108 +34,108 @@ class CActor;
 
 // The parameter block of CEnvEffectBase::Setup differs from effect to effect. This one is what the particle effects
 // read.
-struct Unk020270cc {
-    /* 00 */ CTexture *mUnk_00;
-    /* 04 */ struct TexturePalette *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ struct EnvEffectParamRecord *mUnk_10;
-    /* 14 */ struct EnvEffectAnimRecord *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
+struct EnvParticleSetup {
+    /* 00 */ CTexture *mTexture;
+    /* 04 */ struct TexturePalette *mTexturePalette;
+    /* 08 */ s32 mX;
+    /* 0c */ s32 mY;
+    /* 10 */ struct EnvEffectParamRecord *mParamRecord;
+    /* 14 */ struct EnvEffectAnimRecord *mAnimRecord;
+    /* 18 */ s32 mUnused18;
+    /* 1c */ s32 mUnused1C;
+    /* 20 */ s32 mUnused20;
+    /* 24 */ u16 mUnused24;
+    /* 26 */ u16 mUnused26;
     /* 28 */ s32 mUnk_28;
-    /* 2c */ struct EnvEffectParamRecord *mUnk_2c[4];
-    /* 3c */ struct EnvEffectAnimRecord *mUnk_3c[4];
-    /* 4c */ u16 mUnk_4c;
+    /* 2c */ struct EnvEffectParamRecord *mParamRecords[4];
+    /* 3c */ struct EnvEffectAnimRecord *mAnimRecords[4];
+    /* 4c */ u16 mUnused4C;
     /* 4e */ u16 mUnk_4e;
-    /* 50 */ CTexture *mUnk_50[4];
-    /* 60 */ struct TexturePalette *mUnk_60[4];
-    /* 70 */ u16 mUnk_70;
-    /* 72 */ u16 mUnk_72;
-    /* 74 */ s32 mUnk_74 __attribute__((aligned(4)));
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ s16 mUnk_80;
-    /* 82 */ u16 mUnk_82;
-    /* 84 */ class CActor *mUnk_84;
-    /* 88 */ u16 mUnk_88;
+    /* 50 */ CTexture *mTextures[4];
+    /* 60 */ struct TexturePalette *mTexturePalettes[4];
+    /* 70 */ u16 mUnused70;
+    /* 72 */ u16 mUnused72;
+    /* 74 */ s32 mEffectId __attribute__((aligned(4)));
+    /* 78 */ s32 mUnused78;
+    /* 7c */ s32 mUnused7C;
+    /* 80 */ s16 mDrawOrder;
+    /* 82 */ u16 mPolygonId;
+    /* 84 */ class CActor *mActor;
+    /* 88 */ u16 mColor;
 };
 
 // The block of CEnvEffectSpot.
-struct Unk02034400 {
-    /* 00 */ CTexture *mUnk_00;
-    /* 04 */ struct TexturePalette *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+struct SpotSetup {
+    /* 00 */ CTexture *mTexture;
+    /* 04 */ struct TexturePalette *mTexturePalette;
+    /* 08 */ s32 mX;
+    /* 0c */ s32 mY;
+    /* 10 */ s32 mWidth;
+    /* 14 */ s32 mHeight;
     /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ CTexture *mUnk_24;
-    /* 28 */ struct TexturePalette *mUnk_28;
+    /* 1c */ s32 mUnused1C;
+    /* 20 */ s32 mAlpha;
+    /* 24 */ CTexture *mPulseTexture;
+    /* 28 */ struct TexturePalette *mPulseTexturePalette;
 };
 
 // The block of the screen filter effects.
-struct Unk02033dd8B {
-    /* 00 */ CTexture *mUnk_00;
-    /* 04 */ struct TexturePalette *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+struct FilterSetup {
+    /* 00 */ CTexture *mTexture;
+    /* 04 */ struct TexturePalette *mTexturePalette;
+    /* 08 */ s32 mX;
+    /* 0c */ s32 mY;
+    /* 10 */ s32 mWidth;
+    /* 14 */ s32 mHeight;
     /* 18 */ u8 pad_18[0x8];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ CTexture *mUnk_38;
-    /* 3c */ struct TexturePalette *mUnk_3c;
+    /* 20 */ s32 mAlpha;
+    /* 24 */ s32 mState;
+    /* 28 */ s32 mEffectId;
+    /* 2c */ s32 mScaleX;
+    /* 30 */ s32 mScaleY;
+    /* 34 */ s32 mColor;
+    /* 38 */ CTexture *mSecondTexture;
+    /* 3c */ struct TexturePalette *mSecondTexturePalette;
 };
 
 // The block of CEnvEffectEncounter.
-struct Unk0202b244 {
-    /* 00 */ CTexture *mUnk_00;
-    /* 04 */ struct TexturePalette *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+struct EncounterSetup {
+    /* 00 */ CTexture *mTexture;
+    /* 04 */ struct TexturePalette *mTexturePalette;
+    /* 08 */ s32 mX;
+    /* 0c */ s32 mY;
+    /* 10 */ s32 mUnused10;
+    /* 14 */ s32 mWidth;
+    /* 18 */ s32 mHeight;
+    /* 1c */ s32 mUnused1C;
+    /* 20 */ s32 mPolygonIdOffset;
+    /* 24 */ s32 mUnused24;
+    /* 28 */ s32 mEffectId;
     /* 2c */ u8 pad_2c[8];
 };
 
 extern struct Random32BitState gRandContext;
 
-static inline u16 data_020c20bc_inline(u16 a0) {
+static inline u16 data_020c20bc_inline(u16 max) {
     gRandContext.mValue = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
-    if (a0 == 0) {
+    if (max == 0) {
         return gRandContext.mValue >> 16;
     }
-    return (gRandContext.mValue >> 16) * a0 >> 16;
+    return (gRandContext.mValue >> 16) * max >> 16;
 }
 
 // MATH_Rand16: the context comes in as a pointer (one ldm of the three words)
-static inline u16 MATH_Rand16_i(struct Random32BitState *c, u16 max) {
-    c->mValue = c->mMultiplier * c->mValue + c->mIncrement;
+static inline u16 MATH_Rand16_i(struct Random32BitState *context, u16 max) {
+    context->mValue = context->mMultiplier * context->mValue + context->mIncrement;
     if (max == 0) {
-        return (u16) (c->mValue >> 16);
+        return (u16) (context->mValue >> 16);
     } else {
-        return (u16) (((c->mValue >> 16) * max) >> 16);
+        return (u16) (((context->mValue >> 16) * max) >> 16);
     }
 }
 
 // the same with an s32 maximum, narrowed once more (lsl #16, lsrs #16), and an s32 result (a cast to u16 shows as a
 // shift pair, a comparison is signed)
-static inline s32 MATH_Rand16_i2(struct Random32BitState *c, s32 max) {
-    return MATH_Rand16_i(c, max);
+static inline s32 MATH_Rand16_i2(struct Random32BitState *context, s32 max) {
+    return MATH_Rand16_i(context, max);
 }

@@ -78,161 +78,162 @@
 #include "main/code_02013b3c.h"
 #include "main/code_0205167c.h"
 #include "geometry_rotation_and_camera_matrices.h"
+#include "main/code_02005188.h"
 
 CDemoLogoState::CDemoLogoState() {}
 
-void CDemoLogoState::func_v0(CDemoContext *param_1) {
-    s32 v1;
+void CDemoLogoState::func_v0(CDemoContext *context) {
+    s32 fadeMode;
 
-    func_ov028_020d8798(1, 0x2566, 0);
-    func_ov028_020d8798(1, 0x2563, 1);
+    LoadLogoBg(1, 0x2566, 0);
+    LoadLogoBg(1, 0x2563, 1);
     *(vu16 *) HW_BG_PLTT = 0x7fff;
-    param_1->mShowsLowerHalf = FALSE;
-    param_1->mFlags = param_1->mFlags & ~DEMO_FLAG_DUAL_CAPTURE;
+    context->mShowsLowerHalf = FALSE;
+    context->mFlags = context->mFlags & ~DEMO_FLAG_DUAL_CAPTURE;
     GXS_SetVisiblePlane(0x2);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     GX_SetVisiblePlane(0x3);
-    param_1->StartBackup(1, FALSE, TRUE);
-    v1 = GetMasterBrightnessValue(&reg_GX_MASTER_BRIGHT) > 0 ? 2 : 1;
-    gScreenFaders.StartFadeIn(0, 0x1e, v1);
-    gScreenFaders.StartFadeIn(1, 0x1e, v1);
-    mUnk_04 = 1;
+    context->StartBackup(1, FALSE, TRUE);
+    fadeMode = GetMasterBrightnessValue(&reg_GX_MASTER_BRIGHT) > 0 ? 2 : 1;
+    gScreenFaders.StartFadeIn(0, 0x1e, fadeMode);
+    gScreenFaders.StartFadeIn(1, 0x1e, fadeMode);
+    mState = DEMO_LOGO_STATE_FADE_IN;
 }
 
-void CDemoLogoState::func_v1(CDemoContext *param_1, s32 a2) {
-    CDemoContext *a1 = param_1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    CTouchPanel *gp;
+void CDemoLogoState::func_v1(CDemoContext *contextParam, s32 frames) {
+    CDemoContext *context = contextParam;
+    BOOL isSkipped;
+    s32 state;
+    s32 waitFrames;
+    s32 secondWaitFrames;
+    s32 brightness;
+    s32 fadeFrames;
+    BOOL isBackupPending;
+    s32 backupError;
+    CTouchPanel *panel;
 
-    u32 v1 = mUnk_04;
-    if (v1 < 6) {
-        gp = &gTouchInput.mDirect;
-        v2 = 0;
+    u32 enterState = mState;
+    if (enterState < DEMO_LOGO_STATE_START_EXIT) {
+        panel = &gTouchInput.mDirect;
+        isSkipped = FALSE;
         if ((u16) (gKeyInput.mPad.mPressed & 0x2fff) != 0) {
-            v2 = 1;
-        } else if (gp->mPressed != 0) {
-            v2 = 1;
+            isSkipped = TRUE;
+        } else if (panel->mPressed != 0) {
+            isSkipped = TRUE;
         }
-        if (v1 == 1 || (v1 == 2 && mUnk_08 < 0xa)) {
-            v2 = 0;
+        if (enterState == DEMO_LOGO_STATE_FADE_IN || (enterState == DEMO_LOGO_STATE_WAIT && mStateFrames < 0xa)) {
+            isSkipped = FALSE;
         }
-        if (v2 == 1) {
-            mUnk_04 = 6;
+        if (isSkipped == TRUE) {
+            mState = DEMO_LOGO_STATE_START_EXIT;
         }
     }
-    v3 = mUnk_04;
-    switch (v3) {
+    state = mState;
+    switch (state) {
         case 0:
             break;
-        case 1:
-            if (gScreenFaders.IsFading(0) != 0) {
+        case DEMO_LOGO_STATE_FADE_IN:
+            if (gScreenFaders.IsFading(0) != FALSE) {
                 return;
             }
-            mUnk_08 = 0;
-            mUnk_04 = 2;
+            mStateFrames = 0;
+            mState = DEMO_LOGO_STATE_WAIT;
             break;
-        case 2:
-            v4 = mUnk_08 + 1;
-            mUnk_08 = v4;
-            if (v4 < 0x78) {
+        case DEMO_LOGO_STATE_WAIT:
+            waitFrames = mStateFrames + 1;
+            mStateFrames = waitFrames;
+            if (waitFrames < 0x78) {
                 return;
             }
             gScreenFaders.StartFadeOut(0, 0x1e, 2);
             gScreenFaders.StartFadeOut(1, 0x1e, 2);
-            mUnk_04 = 3;
+            mState = DEMO_LOGO_STATE_FADE_OUT;
             break;
-        case 3:
-            if (gScreenFaders.IsFading(0) != 0) {
+        case DEMO_LOGO_STATE_FADE_OUT:
+            if (gScreenFaders.IsFading(0) != FALSE) {
                 return;
             }
             gScreenFaders.StartFadeIn(0, 0x1e, 0);
             gScreenFaders.StartFadeIn(1, 0x1e, 0);
-            func_ov028_020d8798(1, 0x2569, 1);
+            LoadLogoBg(1, 0x2569, 1);
             GX_SetVisiblePlane(0);
-            mUnk_08 = 0;
-            mUnk_04 = 4;
+            mStateFrames = 0;
+            mState = DEMO_LOGO_STATE_SECOND_FADE_IN;
             break;
-        case 4:
-            if (gScreenFaders.IsFading(0) != 0) {
+        case DEMO_LOGO_STATE_SECOND_FADE_IN:
+            if (gScreenFaders.IsFading(0) != FALSE) {
                 return;
             }
-            mUnk_08 = 0;
-            mUnk_04 = 5;
+            mStateFrames = 0;
+            mState = DEMO_LOGO_STATE_SECOND_WAIT;
             break;
-        case 5:
-            v5 = mUnk_08 + 1;
-            mUnk_08 = v5;
-            if (v5 >= 0x78) {
-                mUnk_04 = 6;
+        case DEMO_LOGO_STATE_SECOND_WAIT:
+            secondWaitFrames = mStateFrames + 1;
+            mStateFrames = secondWaitFrames;
+            if (secondWaitFrames >= 0x78) {
+                mState = DEMO_LOGO_STATE_START_EXIT;
             }
             break;
-        case 6:
-            v6 = GetMasterBrightnessValue(&reg_GX_MASTER_BRIGHT);
-            if (v6 < 0) {
-                v6 = -v6;
+        case DEMO_LOGO_STATE_START_EXIT:
+            brightness = GetMasterBrightnessValue(&reg_GX_MASTER_BRIGHT);
+            if (brightness < 0) {
+                brightness = -brightness;
             }
-            v7 = 0x10 - v6 << 1;
-            gScreenFaders.StartFadeOut(0, v7, 1);
-            gScreenFaders.StartFadeOut(1, v7, 1);
-            mUnk_04 = 7;
+            fadeFrames = 0x10 - brightness << 1;
+            gScreenFaders.StartFadeOut(0, fadeFrames, 1);
+            gScreenFaders.StartFadeOut(1, fadeFrames, 1);
+            mState = DEMO_LOGO_STATE_EXIT;
             break;
-        case 7:
-            v8 = (a1->mFlags & DEMO_FLAG_BACKUP_PENDING) != 0;
-            if (v8 != 0) {
+        case DEMO_LOGO_STATE_EXIT:
+            isBackupPending = (context->mFlags & DEMO_FLAG_BACKUP_PENDING) != 0;
+            if (isBackupPending != FALSE) {
                 return;
             }
-            if (gScreenFaders.IsFading(0) != 0) {
+            if (gScreenFaders.IsFading(0) != FALSE) {
                 return;
             }
-            v9 = a1->mBackupError;
-            switch (v9) {
-                case 0:
-                    a1->mSaveState = DEMO_SAVE_SECOND_LOADED;
+            backupError = context->mBackupError;
+            switch (backupError) {
+                case BACKUP_ERROR_NONE:
+                    context->mSaveState = DEMO_SAVE_SECOND_LOADED;
                     break;
-                case 0xa:
-                    a1->mSaveState = DEMO_SAVE_SECOND_EMPTY;
+                case BACKUP_ERROR_NO_SAVE:
+                    context->mSaveState = DEMO_SAVE_SECOND_EMPTY;
                     break;
                 default:
-                    a1->mSaveState = DEMO_SAVE_SECOND_ERROR;
+                    context->mSaveState = DEMO_SAVE_SECOND_ERROR;
                     break;
             }
-            if (a1->mSaveState == DEMO_SAVE_SECOND_ERROR) {
-                a1->mNextState = DEMO_STATE_ERROR;
+            if (context->mSaveState == DEMO_SAVE_SECOND_ERROR) {
+                context->mNextState = DEMO_STATE_ERROR;
                 return;
             }
-            a1->mBackground.LoadBg();
-            a1->mNextState = DEMO_STATE_SIGN;
+            context->mBackground.LoadBg();
+            context->mNextState = DEMO_STATE_SIGN;
             break;
     }
 }
 
-void CDemoLogoState::func_v5(CDemoContext *a1) {}
+void CDemoLogoState::func_v5(CDemoContext *context) {}
 
 void CDemoLogoState::func_v3() {}
 
 void CDemoLogoState::func_v4() {}
 
-void CDemoLogoState::func_ov028_020d8798(s32 a1, s32 a2, s32 a3) {
-    struct BgFiles b0;
+void CDemoLogoState::LoadLogoBg(s32 bgIndex, s32 fileId, s32 isSub) {
+    struct BgFiles bgFiles;
 
-    b0.mBg = a1 | (a3 << 2);
-    b0.LoadFile(&b0.mCharFile, a2, 0);
-    b0.LoadFile(&b0.mPaletteFile, a2 + 1, 0);
-    b0.LoadFile(&b0.mScreenFile, a2 + 2, 0);
+    bgFiles.mBg = bgIndex | (isSub << 2);
+    bgFiles.LoadFile(&bgFiles.mCharFile, fileId, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, fileId + 1, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, fileId + 2, NULL);
     DC_StoreAll();
-    b0.UploadChars(0, 0, 0);
-    b0.UploadScreenMap(0, 0, 0);
-    b0.UploadPalette(0, 0, 0);
-    b0.UnloadCharFile();
-    b0.UnloadScreenFile();
-    b0.UnloadPaletteFile();
+    bgFiles.UploadChars(0, 0, 0);
+    bgFiles.UploadScreenMap(0, 0, 0);
+    bgFiles.UploadPalette(0, 0, 0);
+    bgFiles.UnloadCharFile();
+    bgFiles.UnloadScreenFile();
+    bgFiles.UnloadPaletteFile();
 }
 
-CDemoLogoState data_ov028_020dddd4;
+CDemoLogoState gDemoLogoState;

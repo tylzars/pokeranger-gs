@@ -8,6 +8,11 @@
 class CDemoContext;
 class CDemoErrorState;
 
+// mState of CDemoErrorState
+#define DEMO_ERROR_STATE_FADE_IN 0
+#define DEMO_ERROR_STATE_STOPPED 2
+#define DEMO_ERROR_STATE_WAIT_INPUT 3
+#define DEMO_ERROR_STATE_FADE_OUT 4
 class CDemoErrorState : public CDemoState {
 public:
     CDemoErrorState();
@@ -17,9 +22,9 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5(CDemoContext *a1);
-    void func_ov028_020da254(CDemoContext *a1);
+    void ReleaseResources(CDemoContext *a1);
 
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+    /* 4 */ s32 mState;
+    /* 8 */ s32 mFadedInState;
+    /* c */ s32 mUnused0C;
 };

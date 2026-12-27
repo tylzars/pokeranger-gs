@@ -13,42 +13,59 @@
 class CDemoContext;
 struct BgFiles;
 class CDemoGameTitleState;
-struct Unkov028_020db9d8;
+struct DemoMenu;
 
-struct Unkov028_020db960 {
-    Unkov028_020db960();
-    ~Unkov028_020db960();
+struct DemoMenuSprite {
+    DemoMenuSprite();
+    ~DemoMenuSprite();
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct CG2DCell mUnk_04;
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
+    /* 00 */ BOOL mIsShown;
+    /* 04 */ struct CG2DCell mCell;
+    /* 8c */ s32 mX;
+    /* 90 */ s32 mY;
 };
 
-struct Unkov028_020db9d8 {
-    Unkov028_020db9d8();
-    ~Unkov028_020db9d8();
-    void func_ov028_020db9d8();
-    void func_ov028_020dbaa8(s32 a1);
-    void func_ov028_020dbaf0();
-    void func_ov028_020dbb7c();
-    s32 func_ov028_020dbc7c();
-    void func_ov028_020dbef0();
-    void func_ov028_020dbfbc();
-    void func_ov028_020db9e4();
-    void func_ov028_020dba64();
-    void func_ov028_020dbf40(char *a1);
-    void func_ov028_020dc1f0();
-    void func_ov028_020dc33c();
+// mFlags of DemoMenu
+#define DEMO_MENU_FLAG_ACTIVE 1
+#define DEMO_MENU_FLAG_HAS_SAVE 4
+// mSelectedIndex of DemoMenu
+#define DEMO_MENU_ITEM_FIELD 0
+#define DEMO_MENU_ITEM_PLAYER_SELECT 1
+#define DEMO_MENU_ITEM_RANGER_NET 2
+struct DemoMenu {
+    DemoMenu();
+    ~DemoMenu();
+    void Init();
+    void Update(s32 a1);
+    void Draw();
+    void UpdateAfterVBlank();
+    BOOL UpdateInput();
+    void MoveCursor();
+    void LoadSprites();
+    void Load();
+    void Release();
+    void FormatPlayTime(char *a1);
+    void LoadBg();
+    void PrintTexts();
 
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ ObjFiles mUnk_04[2];
-    /* 0f4 */ struct Unkov028_020db960 mUnk_f4[2];
-    /* 21c */ struct Unkov028_020dbef0B mUnk_21c[3];
-    /* 234 */ struct BgFiles mUnk_234;
-    /* 28c */ s32 mUnk_28c;
+    /* 000 */ s32 mFlags;
+    /* 004 */ ObjFiles mObjFiles[2];
+    /* 0f4 */ struct DemoMenuSprite mSprites[2];
+    /* 21c */ struct DemoMenuItem mItems[3];
+    /* 234 */ struct BgFiles mBgFiles;
+    /* 28c */ s32 mSelectedIndex;
 };
 
+// mState of CDemoMenuState
+#define DEMO_MENU_STATE_EXIT 0
+#define DEMO_MENU_STATE_FADE_IN 1
+#define DEMO_MENU_STATE_INPUT 2
+#define DEMO_MENU_STATE_RELEASE 3
+#define DEMO_MENU_STATE_CONFIRM_DELAY 5
+#define DEMO_MENU_STATE_CONFIRM_OPEN 6
+#define DEMO_MENU_STATE_CONFIRM_CHOICE 7
+#define DEMO_MENU_STATE_CONFIRM_CANCEL 8
+#define DEMO_MENU_STATE_FADE_OUT 9
 class CDemoMenuState : public CDemoState {
 public:
     CDemoMenuState();
@@ -58,16 +75,18 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5(CDemoContext *a1);
-    void func_ov028_020d97d0(CDemoContext *a1);
+    void ReleaseResources(CDemoContext *a1);
 
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ struct Unkov028_020db9d8 mUnk_0c;
+    /* 004 */ s32 mState;
+    /* 008 */ s32 mStateFrames;
+    /* 00c */ struct DemoMenu mUnk_0c;
     /* 29c */ u8 pad_29c[0x40];
-    /* 2dc */ s32 mUnk_2dc;
-    /* 2e0 */ s32 mUnk_2e0;
+    /* 2dc */ BOOL mShowsMessageWindow;
+    /* 2e0 */ BOOL mIsItemDecided;
 };
 
+// mState of CDemoGameTitleState
+#define DEMO_GAME_TITLE_STATE_SCRIPT 0
 class CDemoGameTitleState : public CDemoState {
 public:
     CDemoGameTitleState();
@@ -77,25 +96,37 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5(CDemoContext *a1);
-    void func_ov028_020d9950(CDemoContext *a1);
+    void NopReleaseResources(CDemoContext *a1);
 
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 4 */ s32 mState;
+    /* 8 */ s32 mUnused08;
 };
 
+// mState of CDemoContinueState
+#define DEMO_CONTINUE_STATE_FADE_IN 0
+#define DEMO_CONTINUE_STATE_QUESTION 1
+#define DEMO_CONTINUE_STATE_RESTART_CHOICE 2
+#define DEMO_CONTINUE_STATE_DISCARD_CHOICE 3
+#define DEMO_CONTINUE_STATE_WAIT_BACKUP 6
+#define DEMO_CONTINUE_STATE_FADE_OUT 7
+#define DEMO_CONTINUE_STATE_RELEASE 8
+#define DEMO_CONTINUE_STATE_ANSWER_MESSAGE 9
+// mChoiceFlags of CDemoContinueState
+#define DEMO_CONTINUE_CHOICE_DISCARD_SAVE 1
+#define DEMO_CONTINUE_CHOICE_RESTART 2
 class CDemoContinueState : public CDemoState {
 public:
     CDemoContinueState();
     ~CDemoContinueState() {}
-    void func_ov028_020d9e38(CDemoContext *a1);
+    void ReleaseResources(CDemoContext *a1);
     virtual void func_v0(CDemoContext *a1);
     virtual void func_v1(CDemoContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5(CDemoContext *a1);
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 04 */ s32 mState;
+    /* 08 */ s32 mChoiceFlags;
+    /* 0c */ s32 mStateFrames;
+    /* 10 */ BOOL mShowsMessageWindow;
 };

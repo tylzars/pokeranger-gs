@@ -79,66 +79,70 @@
 #include "main/code_0205167c.h"
 #include "geometry_rotation_and_camera_matrices.h"
 
+// states of CDemoSkyState
+#define DEMO_SKY_STATE_SCRIPT 0
+#define DEMO_SKY_STATE_START_FADE_OUT 1
+#define DEMO_SKY_STATE_FADE_OUT 2
 CDemoSkyState::CDemoSkyState() {}
 
-void CDemoSkyState::func_v0(CDemoContext *param_1) {
-    CDemoContext *a1 = param_1;
-    UnkStruct_020da2ac *v1;
-    u32 pl0;
+void CDemoSkyState::func_v0(CDemoContext *contextParam) {
+    CDemoContext *context = contextParam;
+    DemoScenery *scenery;
+    u32 visiblePlanes;
 
-    a1->mEnableFlags = DEMO_ENABLE_ALL;
-    a1->mCamera.mView.mPos.mX = 0x80000;
-    a1->mCamera.mView.mPos.mY = 0x60000;
-    a1->mBackground.NopLoad();
-    v1 = a1->mScenery;
-    v1->mUnk_00 = v1->mUnk_00 | 8;
-    a1->mScenery->func_ov028_020da4c4();
-    a1->mFlags = a1->mFlags | DEMO_FLAG_DUAL_CAPTURE;
-    pl0 = GX_GetVisiblePlane();
-    GX_SetVisiblePlane(pl0 | 2);
-    a1->mFlags = a1->mFlags | DEMO_FLAG_LOOP_SOUND;
-    a1->mScriptPlayer.StartFunction((s8 *) "sky_scene");
-    mUnk_04 = 0;
+    context->mEnableFlags = DEMO_ENABLE_ALL;
+    context->mCamera.mView.mPos.mX = 0x80000;
+    context->mCamera.mView.mPos.mY = 0x60000;
+    context->mBackground.NopLoad();
+    scenery = context->mScenery;
+    scenery->mFlags = scenery->mFlags | DEMO_SCENERY_HAS_EFFECT;
+    context->mScenery->Setup();
+    context->mFlags = context->mFlags | DEMO_FLAG_DUAL_CAPTURE;
+    visiblePlanes = GX_GetVisiblePlane();
+    GX_SetVisiblePlane(visiblePlanes | 2);
+    context->mFlags = context->mFlags | DEMO_FLAG_LOOP_SOUND;
+    context->mScriptPlayer.StartFunction((s8 *) "sky_scene");
+    mUnk_04 = DEMO_SKY_STATE_SCRIPT;
 }
 
-void CDemoSkyState::func_v1(CDemoContext *param_1, s32 a2) {
-    CDemoContext *a1 = param_1;
-    s32 v1;
+void CDemoSkyState::func_v1(CDemoContext *contextParam, s32 frames) {
+    CDemoContext *context = contextParam;
+    s32 state;
 
-    v1 = mUnk_04;
-    switch (v1) {
-        case 0:
-            if (a1->mScriptPlayer.Update() == 2) {
-                mUnk_04 = 1;
+    state = mUnk_04;
+    switch (state) {
+        case DEMO_SKY_STATE_SCRIPT:
+            if (context->mScriptPlayer.Update() == 2) {
+                mUnk_04 = DEMO_SKY_STATE_START_FADE_OUT;
                 return;
             }
-            if (PlaySoundIfInputPressed(a1, 0x2fff) == TRUE) {
-                mUnk_04 = 1;
+            if (PlaySoundIfInputPressed(context, 0x2fff) == TRUE) {
+                mUnk_04 = DEMO_SKY_STATE_START_FADE_OUT;
             }
             break;
-        case 1:
-            a1->mFlags = a1->mFlags & ~DEMO_FLAG_KEEP_STREAM;
+        case DEMO_SKY_STATE_START_FADE_OUT:
+            context->mFlags = context->mFlags & ~DEMO_FLAG_KEEP_STREAM;
             gScreenFaders.StartFadeOut(0, 4, 2);
             gScreenFaders.StartFadeOut(1, 4, 2);
-            mUnk_04 = 2;
+            mUnk_04 = DEMO_SKY_STATE_FADE_OUT;
             break;
-        case 2:
-            if (gScreenFaders.IsFading(0) == 0) {
-                a1->mNextState = DEMO_STATE_TITLE;
+        case DEMO_SKY_STATE_FADE_OUT:
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                context->mNextState = DEMO_STATE_TITLE;
             }
             break;
     }
 }
 
-void CDemoSkyState::func_v5(CDemoContext *a1) {
-    a1->mActorDataManage.DeleteAllData();
-    a1->mTextureDataManage.DeleteAllData();
-    a1->mObjectManage->DisableAllObjects();
-    a1->mScenery->func_ov028_020da7e0();
+void CDemoSkyState::func_v5(CDemoContext *context) {
+    context->mActorDataManage.DeleteAllData();
+    context->mTextureDataManage.DeleteAllData();
+    context->mObjectManage->DisableAllObjects();
+    context->mScenery->Release();
 }
 
 void CDemoSkyState::func_v3() {}
 
 void CDemoSkyState::func_v4() {}
 
-CDemoSkyState data_ov028_020eca6c;
+CDemoSkyState gDemoSkyState;
