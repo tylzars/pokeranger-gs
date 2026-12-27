@@ -1,7 +1,5 @@
 #include "code_02081170.h"
 
-s32 RTCi_ConvertTimeToSecond(const RTCTime *a0);
-
 s64 RTC_ConvertDateTimeToSecond(const RTCDate *date, const RTCTime *time) {
     s32 day;
     s32 sec;

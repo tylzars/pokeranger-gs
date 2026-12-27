@@ -7,7 +7,6 @@
 #include "wifi_stack_bridge.h"
 
 s32 CPS_CalmDown(void);
-s32 SOCL_Close(SOCLSocket *a0);
 extern SOCLSocket *SOCLiUDPSendSocket;
 
 s32 SOCL_CalmDown(void) {

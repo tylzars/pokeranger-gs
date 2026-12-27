@@ -92,8 +92,6 @@ char *FormatLongLong(long long val, char *end, FmtSpec spec) {
     return p;
 }
 
-char *FormatInt(int val, char *end, FmtSpec spec);
-
 char *FormatHexFloat(double x, char *end, FmtSpec spec) {
     char *p = end;
     DecForm f;
@@ -478,11 +476,6 @@ char *FormatFloat(double x, char *end, FmtSpec spec) {
     }
     return p;
 }
-
-u32 FwriteBody(const char *data, u32 itemSize, u32 itemCount, FILE *stream);
-size_t strlen(const char *string);
-char *FormatInt(int val, char *end, FmtSpec spec);
-char *strchr(const char *s, int c);
 
 /* format engine: hands each piece of output to cb(arg, text, length) and returns the total length, -1 on failure */
 size_t FormatOutput(void *(*cb)(void *, const char *, size_t), void *arg, const char *fmt, char *ap) {

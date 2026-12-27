@@ -1,8 +1,6 @@
 #include "code_02076c40.h"
 
-OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts_IrqAndFiq(OSIntrMode state);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 OSIntrMode OS_DisableInterrupts_IrqAndFiq(void);
 
 s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s32 disableFiq) {

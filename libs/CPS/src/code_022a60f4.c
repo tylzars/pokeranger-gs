@@ -2,8 +2,6 @@
 #include "code_02079d64.h"
 #include "code_022a60e4.h"
 
-s32 FindOfferedValueInList(u8 *a0, s32 a1, s32 a2);
-
 void ParseOfferMessageWithThreeByteValues(HttpsState *httpsState, u8 *message) {
     s32 valueListLength;
     u16 offeredValue;

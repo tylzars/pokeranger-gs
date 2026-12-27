@@ -1,13 +1,7 @@
 #include "code_0208c93c.h"
 
 CTRDGGlobal gCtrdgGlobal;
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-void OS_ExitThread(void);
-OSIntrMode OS_DisableInterrupts(void);
 asm void MI_CpuFill8(void *dest, u8 data, u32 size);
-void OS_SleepThread(OSThreadQueue *queue);
-void OS_WakeupThreadDirect(OSThread *thread);
-void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
 u8 gCtrdgThreadStack[0x400];
 
 void CTRDGi_InitTaskThread(CTRDGTaskWork *p) {

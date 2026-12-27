@@ -5,7 +5,6 @@
 #include "code_022a0034.h"
 #include "code_0226c980.h"
 
-u8 DWCi_AC_MakeSearchList(u32 type);
 void *DWCi_AC_GetMemPtr(u32 name);
 
 u8 DWCi_AC_Start(void) {
@@ -33,15 +32,7 @@ u8 DWCi_AC_Start(void) {
     return AC_PHASE_STARTING_UP;
 }
 
-void MakeSOCConfig(const ACHOLD *hold, ACWORK *work, SOCConfig *config);
 void *DWCi_AC_GetMemPtr(u32 name);
-s32 ConnectTestRetry(void);
-s32 ConnectTestEnd(const ACWORK *work);
-u32 GetIPAddress(ACWORK *work);
-u32 ConnectTestCreate(void);
-void DWC_Netcheck_Destroy(void);
-void DWC_Netcheck_Abort(void);
-u32 ConnectTestProcess(ACWORK *work);
 
 u32 DWCi_AC_ConnectTest(void) {
     u32 phase;

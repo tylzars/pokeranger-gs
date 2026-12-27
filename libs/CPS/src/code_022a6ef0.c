@@ -8,13 +8,6 @@
 #include "processor_interrupt_flags_and_halt.h"
 
 u8 gRandomByteState[SHA1_DIGEST_SIZE];
-void ParseOfferMessageWithThreeByteValues(struct HttpsState *a0, u8 *a1);
-void rcv_client_key_exchange(struct HttpsState *a0, u8 *a1);
-void CheckMessageDigestsAndSetState(struct HttpsState *a0, u8 *a1);
-void ParseOfferMessage(struct HttpsState *a0, u8 *a1);
-void ParseAndCheckItemListMessage(HttpsState *a0, u8 *a1);
-void ParseAnswerMessage(HttpsState *a0, u8 *a1);
-s32 XorReceivedRecordWithKeyStreamAndCheckDigest(struct HttpsState *a0, u8 *a1);
 
 void UpdateMessageHashes(HttpsState *httpsState, u8 *bytes, s32 byteCount) {
     CPSi_sha1_calc(&httpsState->mMessageHash20, bytes, byteCount);

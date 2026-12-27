@@ -65,9 +65,6 @@ void WaitPowerLockWithIrqOffOrIrqMode(void) {
 
 PMWork gPowerCommand;
 
-void WaitByLoop(u32 count);
-void PXI_Init(void);
-
 // Callback of the blocking commands: stores the result through arg.
 void PMi_DummyCallback(u32 result, u32 *p) {
     if (p != NULL) {
@@ -222,8 +219,6 @@ int SendPmCommand(u32 command, u32 data, u16 *resultPtr) {
     return b4;
 }
 
-int SendPmCommandAsync(u32 cmd, u32 data, u16 *res, void (*cb)(u32, u32 *), u32 *arg);
-
 // status 1, 2, 3 sends utility command 1, 3, 2; any other value returns 0xffff.
 int PMi_SetLEDAsync(u32 status, void (*cb)(u32, u32 *), u32 *arg) {
     u32 utilityCommand;
@@ -256,8 +251,6 @@ int PMi_SetLED(u32 status) {
     gPowerLockWaitFunc[0]();
     return replyCode;
 }
-
-int SendPmCommandAsync(u32 cmd, u32 data, u16 *res, void (*cb)(u32, u32 *), u32 *arg);
 
 // Switches the light of screen 0, 1, or 2 for both; sw is 1 for on and 0 for off; sends utility command 6/7, 4/5 or
 // 8/9. Returns 0xffff for any other pair.
@@ -374,7 +367,6 @@ void PMi_SendPxiData(u32 data) {
 }
 
 int PMi_SetLED(u32 status);
-int PMi_SetLEDAsync(u32 status, void (*cb)(u32, u32 *), u32 *arg);
 
 // Runs the pre-sleep callbacks, switches both backlights and the screens off, asks the other processor to sleep (wake
 // triggers trigger, key data logic | keyPattern), halts, then restores the screens and runs the post-sleep callbacks.

@@ -3,11 +3,7 @@
 #include "code_02085048.h"
 #include "code_020858dc.h"
 
-s32 ResetBeaconRadio(void);
 extern struct BeaconDownloadControl gBeaconDownloadControl;
-void SetBeaconState(s32 a0);
-s32 StartBeaconSearch(void);
-void SetBeaconError(s32 a0);
 
 void ReceiveBeaconInitReply(struct WirelessMessage *message) {
     s32 result;

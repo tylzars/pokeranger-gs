@@ -1,8 +1,6 @@
 #include "code_02076cc4.h"
 
-OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts_IrqAndFiq(OSIntrMode state);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 OSIntrMode OS_DisableInterrupts_IrqAndFiq(void);
 u32 MI_SwapWord(u32 setData, volatile u32 *destp);
 

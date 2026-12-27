@@ -186,9 +186,7 @@ s32 DWCi_Auth_Start(s32 getWiFiInfoFromFlash) {
     return 0;
 }
 
-BOOL DWCi_AUTH_RemakeWiFiID(DWCWiFiInfo *a0);
 s32 DWCi_Auth_Start(s32 getWiFiInfoFromFlash);
-void ReleaseHttp(struct Http *a0);
 
 void DWCi_Auth_Thread(void *authAddress) {
     s32 n = 0;

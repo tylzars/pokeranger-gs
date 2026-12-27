@@ -12,8 +12,6 @@
 const u8 gEditAddrKeyboardDigitInputs[] = "7894561230";
 EditAddrKeyboard *gEditAddrKeyboard;
 
-void SetEditAddrKeyboardRowY(int row, u32 yPos);
-
 void AdvanceEditAddrKeyboardSlideOutRow4(TaskEntry *task, void *arg) {
     s32 xPos;
     s32 yPos;

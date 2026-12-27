@@ -3,9 +3,6 @@
 #include "code_02075988.h"
 #include "code_02075da8.h"
 
-void MI_WaitDma(u32 dmaNo);
-void MI_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, MIDmaCallback callback, void *arg);
-
 void GXS_BeginLoadBGExtPltt(void) {
     gSubBgExtPaletteLoadBankMask.mSubBgExtPaletteLoadBankMask = GX_ResetBankForSubBGExtPltt();
 }

@@ -1,14 +1,6 @@
 #include "code_020d4a3c.h"
 #include "code_020d2f00.h"
 
-s32 AddQueueCommand(struct SendQueue *a0, s32 a1, u8 *a2, s32 a3, s32 a4, s32 a5);
-s32 GetOwnAid(void);
-void SetTransferError(void);
-s32 IsAlone(void);
-s32 IsAidConnected(s32 a0);
-s32 GetSessionMode(void);
-s32 GetRelayState(void);
-
 s32 QueueCommand(s32 command, u8 *data, s32 size) {
     if (IsAidConnected(GetOwnAid()) == 0 && IsAlone() == 0) {
         return 0;

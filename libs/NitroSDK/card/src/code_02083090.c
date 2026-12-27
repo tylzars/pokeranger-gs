@@ -1,9 +1,6 @@
 #include "code_02083090.h"
 #include "code_02083370.h"
 
-BOOL OS_SetThreadPriority(OSThread *thread, u32 prio);
-void OS_WakeupThreadDirect(OSThread *thread);
-
 // Makes the worker thread run the task: sets its priority, CARDiCommon.mCurTh and CARDiCommon.mTaskFunc, sets the task
 // bit of CARDiCommon.mFlag and wakes the thread.
 void CARDi_SetTask(void (*task)(CARDiCommon *)) {

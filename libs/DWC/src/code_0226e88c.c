@@ -2,15 +2,7 @@
 #include "code_02078944.h"
 #include "code_0226c9c0.h"
 
-u32 DWC_Netcheck_GetReturnCode(void);
-u8 DWCi_ConvConnectAPType(u8 apType);
-u32 DWC_Netcheck_GetError(void);
-void DWC_Netcheck_Destroy(void);
 void *DWCi_AC_GetMemPtr(u32 name);
-void DWCi_AC_SetError(u32 error);
-u32 DWC_Netcheck_Create(DWCNetcheckParam *param);
-u32 SOC_GetHostID(void);
-void CheckSetDNS(ACWORK *a0);
 
 u32 GetIPAddress(ACWORK *work) {
     if (SOC_GetHostID() != 0) {

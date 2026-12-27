@@ -5,10 +5,8 @@
 #include "code_0207a7c0.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-void FillStrmBuffer(NNSSndStrm *stream, s32 status);
 extern NNSFndList sStrmList;
 extern NNSSndStrmChannel sStrmChannel[16];
-s32 NNS_SndAllocAlarm(void);
 
 // Sets up the channels, alarm and buffers of a stream and fills the first blocks.
 BOOL SetupStrm(NNSSndStrm *stream, u32 format, void *buffer, u32 bufferSize, s32 timer, s32 interval,

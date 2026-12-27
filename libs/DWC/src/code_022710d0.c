@@ -17,9 +17,6 @@
 #include "code_02273d24.h"
 #include "code_02271be0.h"
 
-char *strstr(const char *a0, const char *a1);
-void *memmove(void *dst, const void *src, u32 count);
-void SetAuthorityTable(CPSCaInfo **a0, s32 a1);
 void CPS_SetSsl(s32 a0);
 extern struct CPSCaInfo gGlobalSignRootCaInfo;
 extern struct CPSCaInfo gBaltimoreRootCaInfo;
@@ -389,8 +386,6 @@ s32 DWC_Http_Add_PostBase64Item(struct Http *http, char *name, const void *data,
     return 0;
 }
 
-s32 GrowHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer, s32 addedSize);
-
 s32 DWC_Http_Add_Body(struct Http *http, char *body) {
     s32 bodyLength;
     struct HttpBuffer *sendBuffer;
@@ -421,14 +416,7 @@ u32 DWCi_Http_CPSCallback(u32 flags, struct HttpsState *httpsState, s32 itemInde
     return flags;
 }
 
-void DWCi_Netcheck_Thread(void *a0);
-void DWC_Auth_Abort(void);
-void DWC_Auth_Destroy(void);
-
 s32 DWC_Auth_Base64Decode(const s8 *a0, u32 a1, char *a2, u32 a3);
-s32 strcmp(const char *a0, const char *a1);
-int strncmp(const char *left, const char *right, u32 count);
-char *strstr(const char *a0, const char *a1);
 
 u32 InitHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer, s32 size) {
     void *(*alloc)(char *, s32) = http->mHttpParam.mAlloc;

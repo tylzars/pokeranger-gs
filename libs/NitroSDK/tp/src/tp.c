@@ -1,12 +1,6 @@
 #include "tp.h"
 
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 TPWork gTouchPanelState;
-int TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16 dx1, u16 dy1, u16 rawX2, u16 rawY2,
-                          u16 dx2, u16 dy2);
-void PXI_Init(void);
-void OS_Terminate(void);
 
 // Handles a word from the other processor: stores automatic samples, finishes requests and reports errors.
 void TPi_TpCallback(int tag, u32 data, BOOL err) {

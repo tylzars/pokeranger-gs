@@ -6,11 +6,9 @@
 #include "os_reset.h"
 #include "code_0207699c.h"
 #include "code_020793dc.h"
+#include "code_020792f0.h"
 
-void DC_InvalidateRange(void *addr, u32 size);
-void DC_FlushAll(void);
 void MIi_CpuCopy32(const void *src, void *dest, u32 size);
-void WaitByLoop(u32 count);
 
 static CTRDGWork sCtrdgWork;
 struct CartridgeHeaderCopy gCartridgeHeaderCopy __attribute__((aligned(32)));
@@ -90,8 +88,6 @@ void CTRDGi_InitModuleInfo(void) {
     OS_SetIrqMask(savedIrqMask);
 }
 
-void OS_Terminate(void);
-
 void CTRDGi_CallbackForInitModuleInfo(int tag, u32 data, BOOL err) {
     if ((data & 0x3f) == 1) {
         gCartridgeWork.flag = 1;
@@ -99,8 +95,6 @@ void CTRDGi_CallbackForInitModuleInfo(int tag, u32 data, BOOL err) {
     }
     OS_Terminate();
 }
-
-void OS_Terminate(void);
 
 void CTRDGi_PulledOutCallback(int tag, u32 data, BOOL err) {
     if ((data & 0x3f) == 0x11) {

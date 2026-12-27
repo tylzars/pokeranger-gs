@@ -2,8 +2,7 @@
 #include "code_020792f0.h"
 #include "main/code_020674b8.h"
 #include "main/code_02067948.h"
-
-void StartWvrCallback(s32 a0, s32 a1);
+#include "code_020d1530.h"
 
 void StartWvr(void) {
     gLinkState.mWvrState = 1;

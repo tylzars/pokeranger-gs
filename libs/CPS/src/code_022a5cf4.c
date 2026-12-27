@@ -32,9 +32,7 @@ s32 CompareTextWithWildcard(s8 *text, s8 *pattern) {
     }
 }
 
-s32 ComputeParsedItemCheckFlags(struct HttpsState *a0);
 s32 CheckTransformedBytesHoldPaddedDigest(struct HttpsState *a0, struct CPSCaInfo *a1);
-RTCResult RTC_GetDate(RTCDate *date);
 s32 CompareTextWithWildcard(s8 *a0, s8 *a1);
 
 void ParseAndCheckItemListMessage(HttpsState *httpsState, u8 *cursor) {

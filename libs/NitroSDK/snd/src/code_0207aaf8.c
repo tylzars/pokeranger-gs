@@ -92,11 +92,6 @@ const SNDCommand *SND_RecvCommandReply(u32 flags) {
     OS_RestoreInterrupts(enabled);
     return chain;
 }
-u32 OS_IsRunOnEmulator(void);
-int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
-void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback);
-BOOL PXI_IsCallbackReady(int fifotag, int proc);
-void DC_FlushRange(const void *addr, u32 size);
 
 // Returns a record from the free list. When there is none and flags bit 0 is set, it flushes or collects replies until
 // one is free; without the bit it returns 0.

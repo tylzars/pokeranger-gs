@@ -2,11 +2,8 @@
 #include "code_020858dc.h"
 #include "code_02087184.h"
 #include "code_020d56fc.h"
-
-void WhEndCallback(struct WirelessMessage *a0);
-s32 WhEndChildMp(void);
-s32 WhEndParentMp(void);
-s32 WhStartShutDown(void);
+#include "code_020d5d4c.h"
+#include "ov027/code_020d57fc.h"
 
 void WhShutDownOrFail(void) {
     if (gWirelessHelperGlobals.mWork->mSysState == 2) {

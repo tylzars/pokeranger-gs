@@ -1,9 +1,5 @@
 #include "code_02085794.h"
 
-int WMi_SendCommand(u32 id, u16 paramNum, ...);
-void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
-int WMi_CheckStateEx(int paramNum, ...);
-
 // Disables the wireless hardware (command 4). Needs state 1.
 s32 WM_Disable(WirelessMessageCallback callback) {
     s32 result;

@@ -1,7 +1,5 @@
 #include "code_0206aa7c.h"
 
-NNSG2dCellTransferState *NNSi_G2dGetCellTransferState(u32 handle);
-
 void NNS_G2dSetCellTransferStateRequested(u32 handle, u32 srcOffset, u32 szByte) {
     NNSG2dCellTransferState *state;
 

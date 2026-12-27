@@ -4,7 +4,6 @@
 
 OSMessageQueue SOCLiCommandPacketQueue;
 void *SOCLiCommandPackets;
-void SOCLi_FreeCommandPacket(SOCLiCommandPacket *packet);
 
 s32 SOCLi_StartupCommandPacketQueue(s32 count) {
     s32 queueBytes;

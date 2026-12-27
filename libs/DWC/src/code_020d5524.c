@@ -2,10 +2,6 @@
 #include "code_020d4d08.h"
 #include "code_020d5334.h"
 
-s32 GetOwnAid(void);
-s32 IsAidConnected(s32 a0);
-void FreeMemory(void *a0);
-
 void ReleaseSyncWork(void) {
     if (gSyncWork != 0) {
         FreeMemory(gSyncWork);

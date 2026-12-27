@@ -104,8 +104,6 @@ s32 NNS_G2dArrangeOBJ1D(struct OamEntry *oam, s32 areaWidth, s32 areaHeight, s32
     return objCount;
 }
 
-s32 NNS_G2dCharCanvasDrawChar(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, s32 a5);
-
 void NNSi_G2dTextCanvasDrawString(TextCanvas *txn, s32 drawX, s32 drawY, s32 color, u8 *str, u8 **pPos,
                                   TextDirection direction) {
     s32 hSpace;

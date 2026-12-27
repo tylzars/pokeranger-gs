@@ -1,12 +1,10 @@
 #include "code_020d2a3c.h"
 #include "code_020d4d08.h"
 #include "code_020d2934.h"
-
-s32 GetOwnAid(void);
-void ReleaseInactiveSession(void);
-void ReleaseTransfer(void);
-s32 UpdateLinkShutDown(void);
-void SetSessionUpdateFunc(void (*a0)(void), s32 a1);
+#include "code_020d4d18.h"
+#include "ov027/code_020d26dc.h"
+#include "code_020d37dc.h"
+#include "code_020d17f0.h"
 
 void UpdateSessionShutDown(void) {
     struct SessionControlWork *work;

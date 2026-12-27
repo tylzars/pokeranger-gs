@@ -1,13 +1,5 @@
 #include "code_020d1f44.h"
 
-void FreeMemory(void *a0);
-s32 QueueParentCommand(s32 a0, u8 *a1, s32 a2);
-s32 IsLinkActive(void);
-void CreateShareWork(s32 a0);
-struct PlayerProfile *GetPlayerData(s32 a0);
-s32 IsAidConnected(s32 a0);
-s32 GetOwnAid(void);
-
 void SetShareUpdateFunc(void (*updateFunc)(void), s32 value) {
     gShareWork->mUpdateFunc = updateFunc;
     gShareWork->mUnused20 = value;

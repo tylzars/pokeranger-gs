@@ -1,9 +1,6 @@
 #include "code_020766f0.h"
 
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 extern OSThreadQueue OSi_IrqThreadQueue;
-void OS_SleepThread(OSThreadQueue *queue);
 
 // Optionally clears the bits irqFlags of the IRQ check flag, then sleeps the thread until one of them is set.
 void OS_WaitIrq(BOOL clear, OSIrqMask irqFlags) {

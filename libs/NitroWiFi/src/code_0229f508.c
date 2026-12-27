@@ -5,12 +5,7 @@
 #include "code_0229fc28.h"
 #include "code_0229fca0.h"
 
-void SOCLi_FreeCommandPipe(SOCLiSocketCommandPipe *a0);
 void CPS_TcpClose(void);
-void CPS_TcpShutdown(void);
-s32 SOCLi_SendCommandPacket(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *packet);
-void CPS_SocRelease(void);
-void CPS_SocUnRegister(void);
 
 s32 SOCLi_CloseCallBack(SOCLiCommandPacket *command) {
     SOCLSocket *sockObj = command->mSocket;

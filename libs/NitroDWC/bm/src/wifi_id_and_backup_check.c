@@ -2,8 +2,6 @@
 #include "wifi_settings_nvram_backup.h"
 #include "code_02274288.h"
 
-BOOL DWCi_BM_SetWiFiInfo(const DWCWiFiInfo *info, u8 *work);
-
 BOOL DWCi_AUTH_UpDateWiFiID(DWCWiFiInfo *info, u8 *work) {
     DWCWiFiInfo stored;
     DWCi_BM_GetWiFiInfo(&stored);

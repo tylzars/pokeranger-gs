@@ -3,8 +3,6 @@
 #include "code_0226ccd0.h"
 #include "mi_memory.h"
 
-int strncmp(const char *left, const char *right, u32 count);
-
 s32 FindApTypeBySsid(WMBssDesc *bssdesc, ACWORK *work) {
     s32 listIndex;
     s32 typeOrCount;

@@ -23,7 +23,6 @@
 #include "code_02078b38.h"
 
 s32 OS_SaveContext(OSThread *context);
-u32 OS_GetProcMode(void);
 void OS_LoadContext(OSThread *context);
 
 // Adds 1 to the thread id counter and returns the new value.
@@ -159,9 +158,7 @@ void OSi_RemoveThreadFromList(OSThread *thread) {
 }
 
 s32 OS_SaveContext(OSThread *context);
-u32 OS_GetProcMode(void);
 void OS_LoadContext(OSThread *context);
-OSThread *OS_SelectThread(void);
 
 void OSi_RescheduleThread(void) {
     OSThreadInfo *system;
@@ -242,10 +239,8 @@ s32 OS_IsThreadAvailable(void) {
     return OSi_IsThreadInitialized;
 }
 
-void OS_Terminate(void);
 void OS_LoadContext(OSThread *context);
 asm void MIi_CpuClear32(u32 data, void *dest, u32 size);
-void OS_SetThreadDestructor(OSThread *thread, void (*destructor)(void *));
 
 void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio) {
     OSIntrMode enabled = OS_DisableInterrupts();
@@ -279,21 +274,8 @@ void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *st
     OS_RestoreInterrupts(enabled);
 }
 
-void OS_Terminate(void);
-u32 OS_EnableScheduler(void);
-u32 OS_DisableScheduler(void);
-void OSi_UnlockAllMutex(OSThread *thread);
-void OS_WakeupThread(OSThreadQueue *queue);
-void OSi_RemoveThreadFromList(OSThread *thread);
-OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *queue, OSThread *thread);
-void OS_RescheduleThread(void);
-OSIntrMode OS_DisableInterrupts(void);
 void OS_LoadContext(OSThread *context);
-u32 OSi_GetUnusedThreadId(void);
 asm void MIi_CpuClear32(u32 data, void *dest, u32 size);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-void OSi_InsertThreadToList(OSThread *thread);
-void OS_SetThreadDestructor(OSThread *thread, void (*destructor)(void *));
 
 void OS_ExitThread(void) {
     OS_DisableInterrupts();
@@ -361,9 +343,6 @@ void OS_DestroyThread(OSThread *thread) {
     OS_RescheduleThread();
 }
 
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-
 void KillThreadWithPriority(OSThread *thread, void *arg, u32 priority);
 
 void KillThread(OSThread *thread, s32 arg) {
@@ -402,9 +381,6 @@ void OSi_CancelThreadAlarmForSleep(OSThread *thread) {
     }
     OS_CancelAlarm(alarm);
 }
-
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 
 void OS_JoinThread(OSThread *thread) {
     OSIntrMode enabled = OS_DisableInterrupts();
@@ -520,11 +496,6 @@ void OS_SetThreadStackWarningOffset(OSThread *thread, s32 offset) {
     }
 }
 
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-OSIntrMode OS_DisableInterrupts(void);
-void OSi_InsertThreadToList(OSThread *thread);
-void OSi_RescheduleThread(void);
-
 // Gives thread the priority prio and relists it. Returns 0 for the idle thread and for a thread that is not listed.
 BOOL OS_SetThreadPriority(OSThread *thread, u32 prio) {
     OSThread *current = gThreadSystem.ti.mListHead;
@@ -581,9 +552,6 @@ void OSi_SleepAlarmCallback(OSThread **arg) {
     OS_WakeupThreadDirect(thread);
 }
 
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-
 OSSwitchThreadCallback OS_SetSwitchThreadCallback(OSSwitchThreadCallback callback) {
     OSIntrMode enabled = OS_DisableInterrupts();
     OSSwitchThreadCallback old = gThreadSystem.ti.mSwitchCallback;
@@ -598,9 +566,6 @@ void OSi_IdleThreadProc(void *arg) {
         OS_Halt();
     }
 }
-
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 
 // Raises the scheduler disable count and returns its previous value.
 u32 OS_DisableScheduler(void) {

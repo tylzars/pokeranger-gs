@@ -1,10 +1,6 @@
 #include "code_020d61e4.h"
 #include "code_020d56fc.h"
 
-void *AllocMemory(s32 a0, s32 a1);
-
-s32 WhStartInitialize(void);
-
 s32 WhDecideChannel(void) {
     WhSetSysState(1);
     gWirelessHelperGlobals.mWork->mDecidedChannel =

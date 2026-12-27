@@ -3,9 +3,6 @@
 
 struct BeaconDownloadControl gBeaconDownloadControl;
 
-void SetBeaconState(s32 a0);
-s32 StartBeaconScan(void);
-
 s32 StartBeaconSearch(void) {
     if (gBeaconDownloadControl.mBeaconDownload->mState == 4) {
         OS_Terminate();

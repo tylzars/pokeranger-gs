@@ -1,12 +1,5 @@
 #include "code_02069274.h"
 
-NNSGfdVramTransferTask *NNSi_GfdGetEndVramTransferTaskQueue(NNSGfdVramTransferTaskQueue *queue);
-s32 IsVramTransferTaskQueueFull_(NNSGfdVramTransferTaskQueue *queue);
-s32 NNSi_GfdPushVramTransferTaskQueue(NNSGfdVramTransferTaskQueue *queue);
-s32 NNSi_GfdPopVramTransferTaskQueue(NNSGfdVramTransferTaskQueue *queue);
-NNSGfdVramTransferTask *NNSi_GfdGetFrontVramTransferTaskQueue(NNSGfdVramTransferTaskQueue *queue);
-void DoTransfer_(NNSGfdVramTransferTask *task);
-
 void NNS_GfdDoVramTransfer(void) {
     NNSGfdVramTransferTaskQueue *queue;
     NNSGfdVramTransferTask *task;

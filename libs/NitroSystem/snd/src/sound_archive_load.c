@@ -6,8 +6,7 @@
 #include "code_0206deb0.h"
 #include "code_02079c48.h"
 #include "code_0206df8c.h"
-
-void InfoDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
+#include "code_0206df9c.h"
 
 s32 NNS_SndArcSetup(NNSSndArc *arc, NNSSndHeap *heap, s32 symbolLoadFlag) {
     s32 bytesRead;

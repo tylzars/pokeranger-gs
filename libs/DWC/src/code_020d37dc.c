@@ -2,27 +2,8 @@
 #include "code_020d4848.h"
 #include "code_020d665c.h"
 #include "code_020d2f00.h"
-
-s32 IsKeySendEnabled(void);
-s32 WhGetAidBits(void);
-s32 GetOwnAid(void);
-s32 IsAidConnected(s32 a0);
-s32 IsAlone(void);
-s32 WhGetSysState(void);
-u32 GetModeMaxEntry(u16 a0);
-s32 GetChildDataSize(u16 a0);
-s32 GetSessionMode(void);
-void UpdateShare(void);
-void ReadParentRecvRing(void);
-void UpdateLinkIfCreated(u16 a0);
-void SendPendingSync(void);
-void ReadRecvRings(void);
-s32 GetLinkChildAidBits(void);
-s32 IsLinkWorkEndRequested(void);
-void FreeMemory(void *a0);
-void ReleaseSyncWork(void);
-s32 EndLink(void);
-void ReleasePlayerTable(void);
+#include "ov027/code_020d0d58.h"
+#include "code_020d5344.h"
 
 s32 GetRelayState(void) {
     s32 relayState;

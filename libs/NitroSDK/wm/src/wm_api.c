@@ -1,9 +1,6 @@
 #include "wm_api.h"
 #include "code_02084568.h"
 
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-
 u16 WM_GetAID(void) {
     u32 e = OS_DisableInterrupts();
     WMArm9Buf *w = wmInitialized.work;

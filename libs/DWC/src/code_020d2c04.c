@@ -2,16 +2,12 @@
 
 struct SessionOpenData;
 #include "code_020d2934.h"
-
-void RequestRelayEnable(void);
-s32 StartLinkAndTransfer(s32 a0, s32 a1, s32 a2, s32 a3);
-void CreateLinkWork(struct SessionOpenData *a0);
-void SetSessionUpdateFunc(void (*a0)(void), s32 a1);
-void CreatePlayerTable(void);
-s32 IsLinkActive(void);
-void ReleaseInactiveSession(void);
-s32 GetOwnAid(void);
-s32 IsAidConnected(s32 a0);
+#include "ov027/code_020d325c.h"
+#include "code_020d2f00.h"
+#include "code_020d1530.h"
+#include "ov027/code_020d0d58.h"
+#include "code_020d4d18.h"
+#include "ov027/code_020d26dc.h"
 
 void WaitSessionConnection(void) {
     if (IsAidConnected(GetOwnAid()) != 0) {

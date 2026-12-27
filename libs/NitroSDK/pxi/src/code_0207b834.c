@@ -1,13 +1,7 @@
 #include "code_0207b834.h"
 
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-OSIntrMode OS_DisableInterrupts(void);
-void OS_WakeupThread(OSThreadQueue *queue);
 PXIFifoCallback pxiCallback[PXI_TAG_COUNT];
-OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
 vu16 pxiInitialized;
-void OS_SetIrqFunction(OSIrqMask intrBit, void (*function)(void));
-OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
 
 void PxiFifoSetup(void) {
     OSIntrMode e = OS_DisableInterrupts();

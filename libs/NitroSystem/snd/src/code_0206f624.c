@@ -183,12 +183,6 @@ void FreePlayer(NNSSndStrmPlayer *player) {
     player->mPlayFlag = 0;
 }
 
-BOOL AllocStrmChannels(NNSSndStrm *stream, s32 count, u8 *channels);
-void NNSi_SndFaderSet(NNSSndFader *fade, s32 target, s32 steps);
-void NNSi_SndFaderInit(NNSSndFader *fader);
-BOOL SetupStrm(NNSSndStrm *stream, u32 format, void *buffer, u32 bufferSize, s32 timer, s32 interval,
-               NNSSndStrmCallback callback, void *callbackArg);
-
 BOOL PrepareStrmEx(NNSSndStrmPlayer **handle, StrmInfo *info, s32 playerNo, s32 priority, s32 strmNo, u32 offsetMs,
                    void (*callback)(...), s32 callbackArg, s32 (*nextCallback)(s32 a, void *b, void *c, s32 d),
                    s32 nextArg) {

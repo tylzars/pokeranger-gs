@@ -13,9 +13,6 @@
 #include "mi_memory.h"
 #include "code_02084f80.h"
 
-void WaitByLoop(u32 count);
-u32 PM_ForceToPowerOff(void);
-
 s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
     s32 result;
 

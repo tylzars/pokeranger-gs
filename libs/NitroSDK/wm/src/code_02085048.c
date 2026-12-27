@@ -1,16 +1,12 @@
 #include "code_02085048.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_020846d0.h"
+#include "code_020790cc.h"
+#include "processor_interrupt_flags_and_halt.h"
+#include "wm_api.h"
 
-void DC_InvalidateRange(void *addr, u32 size);
-WMArm9Buf *GetSystemWork(void);
-int WMi_CheckStateEx(int paramNum, ...);
 asm void MIi_CpuCopyFast(const void *src, void *dest, u32 size);
-s32 WMi_CheckInitialized(void);
-void OS_GetMacAddress(void *macAddress);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-OSIntrMode OS_DisableInterrupts(void);
 asm void MI_CpuFill8(void *dest, u8 data, u32 size);
-u16 WM_GetAID(void);
-u16 WM_GetConnectedAIDs(void);
 
 s32 WM_SetIndCallback(WirelessMessageCallback callback) {
     u32 e;

@@ -1,8 +1,6 @@
 #include "code_020d215c.h"
 #include "code_02079d64.h"
 
-s32 GetCommandSize(s32 a0);
-
 struct SendItem *FindFreeQueueItem(struct SendQueue *queue) {
     s32 i;
     struct SendItem *item;
@@ -76,8 +74,7 @@ s32 WriteCommandHeader(struct SendItem *item, struct PacketCursor *writer) {
     return 0;
 }
 
-s32 WriteQueueItem(struct SendItem *item, struct PacketCursor *writer, struct RingBuffer *ring,
-                        s32 allowSplit) {
+s32 WriteQueueItem(struct SendItem *item, struct PacketCursor *writer, struct RingBuffer *ring, s32 allowSplit) {
     s32 headerSize;
     s32 i;
 

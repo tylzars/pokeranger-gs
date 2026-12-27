@@ -3,21 +3,6 @@
 
 CardPullout gCardPullout;
 
-void OS_Terminate(void);
-void CARD_TerminateForPulledOut(void);
-void PXI_Init(void);
-void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback);
-void DC_FlushRange(const void *addr, u32 size);
-void OS_SpinWait(u32 n);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-OSIntrMode OS_DisableInterrupts(void);
-int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
-BOOL PXI_IsCallbackReady(int fifotag, int proc);
-void OS_SleepThread(OSThreadQueue *queue);
-void DC_InvalidateRange(void *addr, u32 size);
-void DC_WaitWriteBufferEmpty(void);
-void OS_WakeupThreadDirect(OSThread *thread);
-
 // Tag 11 callback: when a reply arrives with err not 0, clears the request bit of CARDiCommon.mFlag and wakes
 // CARDiCommon.mCurTh.
 void CARDi_OnFifoRecv(int tag, u32 data, BOOL err) {

@@ -1,11 +1,5 @@
 #include "code_0226e498.h"
 
-s8 DWCi_AC_GetStealthChannel(s32 index);
-u8 DWCi_AC_MakeSearchList(u32 type);
-void DWCi_AC_SetError(u32 error);
-s32 WCM_EndSearchAsync(void);
-void DWCi_AC_SearchReStart(u32 phase);
-
 u32 NextSearchCheck(ACWORK *work, u32 phase) {
     switch (phase) {
         case AC_PHASE_SEARCH_AROUND:

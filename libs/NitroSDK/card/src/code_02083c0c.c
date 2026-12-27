@@ -5,28 +5,11 @@
 #include "code_020830cc.h"
 
 u8 gRomBaseOffset[0x20];
-void MI_StopDma(u32 dmaNo);
-void CARDi_SetTask(void (*task)(CARDiCommon *));
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-OSIntrMode OS_DisableInterrupts(void);
-void OS_SleepThread(OSThreadQueue *queue);
 CARDRomStat gRomReadState __attribute__((aligned(32)));
-void OS_WakeupThreadDirect(OSThread *thread);
-void CARDi_CheckPulledOutCore(u32 id);
-void OS_WakeupThread(OSThreadQueue *queue);
 CARDRomHeader *gCardRomHeader = (CARDRomHeader *) 0x027ffe00;
-OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
-void OS_SetIrqFunction(OSIrqMask intrBit, void (*function)(void));
-void DC_StoreRange(const void *addr, u32 size);
-OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
 void IC_InvalidateRange(void *address, u32 size);
-void DC_InvalidateRange(void *addr, u32 size);
-void DC_WaitWriteBufferEmpty(void);
 void IC_InvalidateAll(void);
-void DC_FlushAll(void);
 asm u32 OS_GetDTCMAddress(void);
-OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
-void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
 
 int CARDi_ReadFromCache(CARDRomStat *romStat) {

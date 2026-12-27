@@ -1,9 +1,6 @@
 #include "code_0206ffa0.h"
 #include "code_0206df8c.h"
 
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-
 void FreeCommandBuffer(LoadCommand *command) {
     u32 enabled;
 

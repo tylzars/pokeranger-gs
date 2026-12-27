@@ -1,9 +1,5 @@
 #include "code_0207d4d8.h"
 
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-OSIntrMode OS_DisableInterrupts(void);
-void OS_SleepThread(OSThreadQueue *queue);
-
 BOOL FS_OpenFileFast(FSFile *file, FSFileID fileID) {
     FSArchive *arc = fileID.mArc;
     if (arc == NULL) {

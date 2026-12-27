@@ -5,9 +5,6 @@
 #include "code_02079c48.h"
 #include "ov004/code_0226c000.h"
 
-u32 DWCi_AC_CloseNetwork(u8 *phase);
-void DWCi_AC_SetPhase(u8 phase);
-
 BOOL DWC_AC_Destroy(void) {
     u8 phase;
 

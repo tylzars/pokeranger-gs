@@ -1,9 +1,7 @@
 #include "code_020d05fc.h"
 #include "code_020792f0.h"
 
-void SetBeaconState(s32 a0);
 extern struct BeaconDownloadControl gBeaconDownloadControl;
-s32 InitBeaconRadio(void);
 
 void ReceiveBeaconEndReply(struct WirelessMessage *message) {
     if (message->mResultCode != 0) {

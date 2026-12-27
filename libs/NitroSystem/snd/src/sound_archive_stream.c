@@ -1,9 +1,5 @@
 #include "sound_archive_stream.h"
 
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-void FreeCommandBuffer(LoadCommand *command);
-
 void RemoveCommandByPlayer(NNSFndList *commandList, NNSSndStrmPlayer *player) {
     u32 enabled;
     LoadCommand *request;

@@ -2,9 +2,6 @@
 #include "code_02078944.h"
 #include "code_022a9fb4.h"
 
-s32 GetAuthMode(ACWORK *a0);
-s32 GetPowerMode(ACWORK *a0);
-
 u32 ConnectAP(ACWORK *work) {
     s32 connPhase;
     WMBssDesc *bssDesc;

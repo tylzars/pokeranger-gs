@@ -13,8 +13,6 @@ void CreateShareCommandTable(s32 context) {
     CreateCommandTable(gShareCommands, 2, context);
 }
 
-void *AllocMemory(s32 a0, s32 a1);
-
 void CreatePlayerTable(void) {
     s32 i;
 

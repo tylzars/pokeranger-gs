@@ -3,15 +3,6 @@
 #include "code_02079d64.h"
 #include "code_02085d68.h"
 
-s32 CountConnectedAids(void);
-s32 IsAlone(void);
-s32 IsAidConnected(s32 a0);
-void InitPlayerData(struct PlayerProfile *a0);
-s32 GetOwnAid(void);
-void SetLinkMacAddress(void *a0, s32 a1);
-s32 QueueCommandCopy(s32 a0, u8 *a1, s32 a2);
-void FreeMemory(void *a0);
-
 void ReleasePlayerTable(void) {
     s32 i;
 
@@ -91,8 +82,7 @@ void ResetDisconnectedPlayerSlots(void) {
 
     if (gPlayerTable != 0 && CountConnectedAids() != 0) {
         for (i = 0; i < 8; i++) {
-            if (IsAidConnected(i) == 0 && (i != 0 || IsAlone() == 0) &&
-                gPlayerTable->mPlayerState[i] != 0) {
+            if (IsAidConnected(i) == 0 && (i != 0 || IsAlone() == 0) && gPlayerTable->mPlayerState[i] != 0) {
                 ResetPlayerSlot(i);
             }
         }

@@ -4,7 +4,6 @@
 OSMutex sSndMutex;
 
 BOOL sSndInitialized;
-void OS_InitMutex(OSMutex *mutex);
 
 // Sets the pitch of the tracks in trackBitMask (a 2-byte value at offset 0xc).
 void SND_SetTrackPitch(int playerNo, u32 trackBitMask, int pitch) {

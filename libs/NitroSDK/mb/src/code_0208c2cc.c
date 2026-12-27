@@ -15,10 +15,6 @@ void CTRDGi_InitCommon(void) {
 }
 
 void OS_UnLockCartridge(u16 lockID);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-OSIntrMode OS_DisableInterrupts(void);
-void WaitByLoop(u32 count);
-u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
 
 int CTRDG_IsOptionCartridge(void) {
     if (CTRDG_IsExisting() != 0) {
@@ -104,9 +100,6 @@ void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info) {
     OS_RestoreInterrupts(info->mCycle2);
 }
 
-int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
-void WaitByLoop(u32 count);
-
 // Sends data on FIFO tag 13, waiting and trying again until the send is accepted.
 void CTRDGi_SendtoPxi(u32 data) {
     while (PXI_SendWordByFifo(0xd, data, 0) != 0) {
@@ -114,8 +107,6 @@ void CTRDGi_SendtoPxi(u32 data) {
     }
 }
 
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 void OS_SetDPermissionsForProtectionRegion(u32 clear, u32 set);
 
 void CTRDG_Enable(u32 v) {

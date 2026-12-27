@@ -1,9 +1,9 @@
 #include "code_0229e1f4.h"
+#include "code_0229ddb4.h"
+#include "code_0229e3a4.h"
+#include "code_0229dc6c.h"
+#include "code_0229fcb8.h"
 
-s32 SOCLi_ExecCommandPacketInRecvPipe(SOCLSocket *socket, SOCLiCommandPacket *packet);
-s32 SOCLi_BindCallBack(SOCLiCommandPacket *packet);
-SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
-BOOL SOCL_SocketIsInvalid(SOCLSocket *socket);
 u32 SOCLiResultCodeInConnecting = -26;
 
 s32 SOCL_Bind(SOCLSocket *socket, u16 ownPort) {

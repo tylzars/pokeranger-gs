@@ -1,16 +1,5 @@
 #include "code_02084568.h"
 
-s32 InitWirelessCore(WMArm9Buf *a0, u16 a1, u32 a2);
-
-int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
-void WaitByLoop(u32 count);
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-void OS_SpinWait(u32 n);
-void MI_StopDma(u32 dmaNo);
-void OS_Terminate(void);
-u32 PM_ForceToPowerOff(void);
-
 void CARD_TerminateForPulledOut(void) {
     int doit = 1;
     MI_StopDma(0);

@@ -1,13 +1,6 @@
 #include "code_022a9be0.h"
 #include "code_02079d64.h"
 
-void CPSi_big_sqr(u16 *a0, const u16 *a1, s32 a2);
-s32 CPSi_big_compare(const u16 *first, const u16 *second, s32 digitCount);
-void CPSi_big_add(u16 *sum, const u16 *first, const u16 *second, s32 digitCount);
-void *memmove(void *dst, const void *src, u32 count);
-void CPSi_big_sub(u16 *difference, const u16 *minuend, const u16 *subtrahend, s32 digitCount);
-void CPSi_big_mult(u16 *a0, const u16 *a1, const u16 *a2, s32 a3);
-
 void CPSi_big_montmult(u16 *accumulator, u16 *savedCopy, u16 *multiplier, s32 digitCount, s32 modulusDigits,
                        u16 *modulus, u16 *modulusPrime, u16 *reduceFactor, u16 *reduceProduct) {
     s32 byteCount;

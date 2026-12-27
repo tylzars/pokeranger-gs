@@ -1,8 +1,7 @@
 #include "code_020d64b4.h"
 #include "code_02085048.h"
 #include "code_020d56fc.h"
-
-void WhPortCallback(struct WirelessMessage *a0);
+#include "code_020d5d4c.h"
 
 s32 WhConnectAsParent(s32 mode, s32 tgid, s32 channel, u32 maxEntry, u16 beaconPeriod, s32 entryFlag) {
     gWirelessHelperGlobals.mWork->mReceiveBufferSize = 0x1c0;

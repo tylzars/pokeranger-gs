@@ -1,9 +1,5 @@
 #include "code_02078b38.h"
 
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-void OS_Terminate(void);
-
 // Clears the handler and the tag of the alarm.
 void OS_CreateAlarm(OSAlarm *alarm) {
     alarm->handler = NULL;

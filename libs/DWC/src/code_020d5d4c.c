@@ -6,13 +6,13 @@
 #include "main/code_02067948.h"
 #include "code_020d56fc.h"
 
-s32 MeasureNextChannel(s32 a0);
 s32 WhSendData(void *data, u16 size, s32 port, void *sendCallback) {
     struct WirelessHelperWork *work;
 
     work = gWirelessHelperGlobals.mWork;
     DC_FlushRange(work->mSendBuffer, work->mSendBufferSize);
-    return WM_SetMPDataToPortEx((WirelessMessageCallback) WhSendDataCallback, sendCallback, data, size, 0xffff, port, 2) == 2;
+    return WM_SetMPDataToPortEx((WirelessMessageCallback) WhSendDataCallback, sendCallback, data, size, 0xffff, port,
+                                2) == 2;
 }
 
 void WhSendDataCallback(struct PortSendCallbackMessage *message) {

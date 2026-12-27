@@ -1,9 +1,5 @@
 #include "code_0207b7b0.h"
 
-void SNDi_UnlockMutex(void);
-void SNDi_LockMutex(void);
-void DC_StoreRange(const void *addr, u32 size);
-
 // Returns the number of wave data entries of waveArc.
 u32 SND_GetWaveDataCount(SNDWaveArc *waveArc) {
     return waveArc->mWaveCount;

@@ -1,7 +1,5 @@
 #include "code_022a01b4.h"
 
-s32 SOCL_InetAtoH(const char *hostname);
-
 BOOL SOC_InetAtoN(const char *addressString, u32 *addressOut) {
     u32 hostAddress = SOCL_InetAtoH(addressString);
     if (hostAddress == 0) {

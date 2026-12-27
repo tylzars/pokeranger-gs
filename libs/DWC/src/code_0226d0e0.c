@@ -3,8 +3,6 @@
 #include "code_0226c980.h"
 
 u32 FillApWepKey(struct ACWORK *object, u32 type, WCMWepDesc *out);
-u8 GetConnectType(ACWORK *work);
-u32 ConnectAP(ACWORK *work);
 void *DWCi_AC_GetMemPtr(u32 name);
 void DWCi_AC_GetBeacon(WMBssDesc *bssdesc);
 

@@ -1,13 +1,6 @@
 #include "code_020d17f0.h"
 #include "code_020d1600.h"
 
-void WhFinalize(void);
-s32 WhIsBusy(void);
-s32 WhIsIdle(void);
-s32 WhIsScanning(void);
-s32 WhIsError(void);
-s32 WhEndScan(void);
-
 s32 UpdateLinkShutDown(void) {
     if (gLinkState.mWork == 0) {
         return 1;

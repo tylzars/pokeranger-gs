@@ -1,14 +1,11 @@
 #include "code_020d2f00.h"
 #include "code_02079d64.h"
-
-s32 GetOwnAid(void);
-void UpdateRelayRequest(void);
-s32 StartLinkConnection(s32 a0, s32 a1, s32 a2);
-s32 CreateTransferWork(s32 a0, s32 a1);
-s32 GetSessionMode(void);
-s32 IsAlone(void);
-s32 IsAidConnected(s32 a0);
-u32 GetModeMaxEntry(u16 a0);
+#include "code_020d4d18.h"
+#include "code_020d166c.h"
+#include "ov027/code_020d26dc.h"
+#include "code_020d2c04.h"
+#include "code_020d5344.h"
+#include "ov027/code_020d0d58.h"
 
 void InitTransferBuffers(void) {
     s32 i;
@@ -22,26 +19,25 @@ void InitTransferBuffers(void) {
     MI_CpuFill8(gTransferState.mWork->mRecvRingData, 0, gTransferState.mWork->mRingSize * n);
     for (i = 0; i < n; i++) {
         InitRingBuffer(&gTransferState.mWork->mRecvRing[i],
-                            gTransferState.mWork->mRecvRingData + i * gTransferState.mWork->mRingSize,
-                            gTransferState.mWork->mRingSize);
+                       gTransferState.mWork->mRecvRingData + i * gTransferState.mWork->mRingSize,
+                       gTransferState.mWork->mRingSize);
     }
     MI_CpuFill8(gTransferState.mWork->mRelayRingData, 0, gTransferState.mWork->mRingSize * n);
     for (i = 0; i < n; i++) {
         InitRingBuffer(&gTransferState.mWork->mRelayRing[i],
-                            gTransferState.mWork->mRelayRingData + i * gTransferState.mWork->mRingSize,
-                            gTransferState.mWork->mRingSize);
+                       gTransferState.mWork->mRelayRingData + i * gTransferState.mWork->mRingSize,
+                       gTransferState.mWork->mRingSize);
     }
-    MI_CpuFill8(gTransferState.mWork->mParentSendRingData, 0,
-                sizeof(gTransferState.mWork->mParentSendRingData));
+    MI_CpuFill8(gTransferState.mWork->mParentSendRingData, 0, sizeof(gTransferState.mWork->mParentSendRingData));
     InitRingBuffer(&gTransferState.mWork->mParentSendRing, gTransferState.mWork->mParentSendRingData,
-                        sizeof(gTransferState.mWork->mParentSendRingData));
+                   sizeof(gTransferState.mWork->mParentSendRingData));
     for (i = 0; i < 192; i++) {
         gTransferState.mWork->mParentSendBuf[0][i] = 0xee;
         gTransferState.mWork->mParentSendBuf[1][i] = 0xee;
     }
     MI_CpuFill8(gTransferState.mWork->mSendRingData, 0, sizeof(gTransferState.mWork->mSendRingData));
     InitRingBuffer(&gTransferState.mWork->mSendRing, gTransferState.mWork->mSendRingData,
-                        sizeof(gTransferState.mWork->mSendRingData));
+                   sizeof(gTransferState.mWork->mSendRingData));
     gTransferState.mWork->mSendBuf[0][0] = 0xff;
     gTransferState.mWork->mSendBuf[1][0] = 0xff;
     for (i = 1; i < 38; i++) {
@@ -50,7 +46,7 @@ void InitTransferBuffers(void) {
     }
     MI_CpuFill8(gTransferState.mWork->mParentRecvRingData, 0, gTransferState.mWork->mRingSize << 1);
     InitRingBuffer(&gTransferState.mWork->mParentRecvRing, gTransferState.mWork->mParentRecvRingData,
-                        gTransferState.mWork->mRingSize << 1);
+                   gTransferState.mWork->mRingSize << 1);
     gTransferState.mWork->mSendSplit = 0;
     gTransferState.mWork->mParentSendSplit = 0;
     for (i = 0; i < 8; i++) {
@@ -89,26 +85,25 @@ void ResetTransferBuffers(void) {
     MI_CpuFill8(gTransferState.mWork->mRecvRingData, 0, gTransferState.mWork->mRingSize * n);
     for (i = 0; i < n; i++) {
         InitRingBuffer(&gTransferState.mWork->mRecvRing[i],
-                            gTransferState.mWork->mRecvRingData + i * gTransferState.mWork->mRingSize,
-                            gTransferState.mWork->mRingSize);
+                       gTransferState.mWork->mRecvRingData + i * gTransferState.mWork->mRingSize,
+                       gTransferState.mWork->mRingSize);
     }
     MI_CpuFill8(gTransferState.mWork->mRelayRingData, 0, gTransferState.mWork->mRingSize * n);
     for (i = 0; i < n; i++) {
         InitRingBuffer(&gTransferState.mWork->mRelayRing[i],
-                            gTransferState.mWork->mRelayRingData + i * gTransferState.mWork->mRingSize,
-                            gTransferState.mWork->mRingSize);
+                       gTransferState.mWork->mRelayRingData + i * gTransferState.mWork->mRingSize,
+                       gTransferState.mWork->mRingSize);
     }
-    MI_CpuFill8(gTransferState.mWork->mParentSendRingData, 0,
-                sizeof(gTransferState.mWork->mParentSendRingData));
+    MI_CpuFill8(gTransferState.mWork->mParentSendRingData, 0, sizeof(gTransferState.mWork->mParentSendRingData));
     InitRingBuffer(&gTransferState.mWork->mParentSendRing, gTransferState.mWork->mParentSendRingData,
-                        sizeof(gTransferState.mWork->mParentSendRingData));
+                   sizeof(gTransferState.mWork->mParentSendRingData));
     for (i = 0; i < 192; i++) {
         gTransferState.mWork->mParentSendBuf[0][i] = 0xee;
         gTransferState.mWork->mParentSendBuf[1][i] = 0xee;
     }
     MI_CpuFill8(gTransferState.mWork->mSendRingData, 0, sizeof(gTransferState.mWork->mSendRingData));
     InitRingBuffer(&gTransferState.mWork->mSendRing, gTransferState.mWork->mSendRingData,
-                        sizeof(gTransferState.mWork->mSendRingData));
+                   sizeof(gTransferState.mWork->mSendRingData));
     gTransferState.mWork->mSendBuf[0][0] = 0xff;
     gTransferState.mWork->mSendBuf[1][0] = 0xff;
     for (i = 1; i < 38; i++) {
@@ -117,7 +112,7 @@ void ResetTransferBuffers(void) {
     }
     MI_CpuFill8(gTransferState.mWork->mParentRecvRingData, 0, gTransferState.mWork->mRingSize << 1);
     InitRingBuffer(&gTransferState.mWork->mParentRecvRing, gTransferState.mWork->mParentRecvRingData,
-                        gTransferState.mWork->mRingSize << 1);
+                   gTransferState.mWork->mRingSize << 1);
     gTransferState.mWork->mSendSplit = 0;
     gTransferState.mWork->mParentSendSplit = 0;
     for (i = 0; i < 8; i++) {

@@ -7,8 +7,7 @@
 #include "code_020d5344.h"
 #include "code_020d5d4c.h"
 #include "code_020d4848.h"
-
-u32 GetModeMaxEntry(u16 a0);
+#include "ov027/code_020d0d58.h"
 
 #pragma push
 #pragma opt_propagation off

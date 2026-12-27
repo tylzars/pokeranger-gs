@@ -3,10 +3,6 @@
 #include "code_0208e2f0.h"
 #include "code_020d56fc.h"
 
-s32 WhStartParentMp(void);
-s32 WhCountAids(void);
-s32 GetSessionMode(void);
-
 void WhStartParentCallbackTwin(struct WirelessMessage *message) {
     s32 resultCode;
     u16 aidBit;

@@ -9,10 +9,7 @@
 #include "code_020d5344.h"
 #include "code_020d5524.h"
 #include "code_020d56fc.h"
-
-s32 GetZeroCommandSize(void);
-s32 GetOneByteCommandSize(void);
-s32 GetTwoByteCommandSize(void);
+#include "ov027/code_020d0d58.h"
 
 const struct CommandHandler gSystemCommands[21] = {{0, GetZeroCommandSize, 0},
                                                    {0, GetZeroCommandSize, 0},

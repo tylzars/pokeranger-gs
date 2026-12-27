@@ -1,6 +1,5 @@
 #include "os_irqtable.h"
 
-OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
 OSIrqCallbackInfo OSi_IrqCallbackInfo[8];
 u16 OSi_IrqCallbackInfoIndex[8] = {8, 9, 10, 11, 3, 4, 5, 6};
 

@@ -39,8 +39,6 @@ WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *header, u32 aid) {
     return 0;
 }
 
-void OS_GetMacAddress(void *macAddress);
-
 u16 WM_GetAllowedChannel(void) {
     if (WMi_CheckInitialized() != 0) {
         return 0x8000;

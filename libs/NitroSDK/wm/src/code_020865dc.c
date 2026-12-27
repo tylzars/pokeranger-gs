@@ -6,9 +6,7 @@
 #include "wm_api.h"
 #include "mi_memory.h"
 #include "processor_interrupt_flags_and_halt.h"
-
-int WM_SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *sendData, u16 size, u16 x, u16 port,
-                         u16 prio);
+#include "code_02086264.h"
 
 // Starts sharing dataLength bytes per station on port between the stations in aidBitmap, using dsInfo as the work area.
 // The parent sends the first data sets itself; a child waits for them.
@@ -97,9 +95,6 @@ int WM_EndDataSharing(WMDataSharing *dsInfo) {
     dsInfo->mStatus = 0;
     return 0;
 }
-
-int WM_SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *sendData, u16 size, u16 x, u16 port,
-                         u16 prio);
 
 // Takes the next complete data set of all stations into receiveData and sends sendData for the next round. Returns 0
 // when a data set was delivered, 5 when there is none yet and 1 after a send failure.
@@ -241,9 +236,6 @@ void WmDataSharingSetDataCallback(PortSendCallbackMessage *callback) {
     share->mStatus = 5;
 }
 
-u16 WM_GetAID(void);
-void WmDataSharingSendDataSet(WMDataSharing *dsInfo, int delayed);
-
 // Port callback of a parent: sends the next data set when a link comes up (7), a child's data arrived (0x15) or a
 // link is lost (9).
 void WmDataSharingReceiveCallback_Parent(WMInd *m) {
@@ -368,9 +360,6 @@ void WmDataSharingReceiveData(WMDataSharing *dsInfo, u32 aid, const void *data) 
     OS_RestoreInterrupts(enabled);
 }
 
-int WM_SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *sendData, u16 size, u16 x, u16 port,
-                         u16 prio);
-
 // When the current data set is complete, makes the next one current and sends the finished one to the other stations.
 void WmDataSharingSendDataSet(WMDataSharing *dsInfo, int delayed) {
     u32 enabled = OS_DisableInterrupts();
@@ -411,8 +400,6 @@ void WmDataSharingSendDataSet(WMDataSharing *dsInfo, int delayed) {
         OS_RestoreInterrupts(enabled);
     }
 }
-
-u8 *WmGetSharedDataAddress(WMDataSharing *dsInfo, u32 aidBitmap, u8 *receiveBuf, u32 aid);
 
 // Returns the data of station aid in receiveData, or NULL when the station has no data in it.
 u8 *WM_GetSharedDataAddress(WMDataSharing *dsInfo, WMDataSet *receiveData, u32 aid) {

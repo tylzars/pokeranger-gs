@@ -20,7 +20,6 @@
 extern struct SvcLocWork *gSvcLocWork;
 
 s32 ParseSvcLocResponse(void);
-s32 strcmp(const char *a0, const char *a1);
 extern struct DWCHttpParam gAuthHttpParam;
 static s64 gServerOffset = 0;
 static s64 gLocalSecond = 0;
@@ -44,8 +43,8 @@ s32 ParseServerDate(char *dateText) {
     char **t;
     s32 i;
 
-    if (strlen(dateText) != strlen("Fri, 03 Mar 2006 01:28:13 GMT") || dateText[7] != ' ' || dateText[11] != ' ' || dateText[16] != ' ' ||
-        dateText[19] != ':' || dateText[22] != ':' || dateText[25] != ' ') {
+    if (strlen(dateText) != strlen("Fri, 03 Mar 2006 01:28:13 GMT") || dateText[7] != ' ' || dateText[11] != ' ' ||
+        dateText[16] != ' ' || dateText[19] != ':' || dateText[22] != ':' || dateText[25] != ' ') {
         goto fail;
     }
     if (GetDateAndTime(&date, &time) != 0) {

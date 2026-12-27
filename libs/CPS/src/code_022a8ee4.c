@@ -2,7 +2,6 @@
 #include "code_02079d64.h"
 #include "ov004/code_022a885c.h"
 
-void char_from_long(u8 *bytes, u32 *words, u32 byteCount);
 u8 gSha1PaddingBytes[0x40] = {0x80};
 
 void CPSi_sha1_init(Hash20Context *context) {

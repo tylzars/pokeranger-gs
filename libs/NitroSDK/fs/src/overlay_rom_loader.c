@@ -1,7 +1,6 @@
 #include "overlay_rom_loader.h"
 
 extern FSArchive fsi_arc_rom;
-void DC_InvalidateRange(void *addr, u32 size);
 asm void MI_CpuFill8(void *dest, u8 data, u32 size);
 void IC_InvalidateRange(void *address, u32 size);
 

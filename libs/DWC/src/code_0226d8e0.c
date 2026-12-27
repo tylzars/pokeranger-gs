@@ -58,9 +58,7 @@ s32 GetNotFoundInet(ACHOLD *hold) {
 
 u8 MakeAroundList(ACWORK *a0);
 u8 MakeStealthList(ACWORK *a0);
-u8 GetFirstSearchIndex(ACWORK *a0);
 void *DWCi_AC_GetMemPtr(u32 name);
-u8 MarkSkipSearchEntries(ACWORK *a0);
 
 u8 DWCi_AC_MakeSearchList(u32 type) {
     ACWORK *work;

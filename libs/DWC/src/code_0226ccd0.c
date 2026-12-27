@@ -1,9 +1,6 @@
 #include "code_0226ccd0.h"
 
-int strncmp(const char *left, const char *right, u32 count);
-BOOL DWCi_AC_CheckNintendoUsbAP(const u8 *ssid);
 void *DWCi_AC_GetMemPtr(u32 name);
-BOOL DWCi_AC_CheckNintendoShopAP(const u8 *ssid);
 
 s32 DWCi_AC_CheckNintendoSSID(WMBssDesc *bssdesc) {
     ACWORK *work;

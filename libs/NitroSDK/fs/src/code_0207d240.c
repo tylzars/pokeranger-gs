@@ -1,12 +1,7 @@
 #include "code_0207d19c.h"
 
-BOOL FS_WaitAsync(FSFile *file);
 extern FileCommandData current_dir_pos;
 int is_init;
-void FSi_InitRom(u32 dmaNo);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-OSIntrMode OS_DisableInterrupts(void);
-void OS_WakeupThread(OSThreadQueue *queue);
 
 // Initializes the file system once.
 void FS_Init(u32 dmaNo) {

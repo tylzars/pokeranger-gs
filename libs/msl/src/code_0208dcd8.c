@@ -10,8 +10,6 @@
 #include "print_memory_multibyte_write.h"
 #include "locale_data.h"
 
-void ConvertNewlinesNop(u8 *buffer, u32 *length);
-
 u32 fwrite(const void *source, u32 size, u32 count, FILE *file) {
     s32 slot;
     OSMutex *lock;
@@ -45,8 +43,6 @@ u32 fwrite(const void *source, u32 size, u32 count, FILE *file) {
     }
     return result;
 }
-
-int fwide(FILE *a0, int a1);
 
 u32 FwriteBody(const char *source, u32 size, u32 count, FILE *file) {
     u8 *sourceCursor;
@@ -174,8 +170,6 @@ int fflush(FILE *stream) {
     stream->mBufferRemaining = 0;
     return 0;
 }
-
-char *strncpy(char *dst, const char *src, size_t count);
 
 int mbtowc(wchar_t *dst, const char *src, size_t n) {
     if (src == 0) {

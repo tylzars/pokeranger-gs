@@ -4,23 +4,8 @@
 ArenaState sArenaState;
 
 asm void OS_SetProtectionRegion1(u32 param);
-void OS_SetArenaLo(OSArenaId id, void *newLo);
-void OS_SetArenaHi(OSArenaId id, void *newHi);
-u32 OS_GetConsoleType(void);
 asm void OS_SetProtectionRegion2(u32 param);
-void OS_InitLock(void);
-void OS_InitVAlarm(void);
 void OS_InitThread(void);
-void CARD_Init(void);
-void PM_Init(void);
-void OS_InitIrqTable(void);
-void OSi_InitVramExclusive(void);
-void OS_InitReset(void);
-void OS_InitException(void);
-void PXI_Init(void);
-void OS_SetIrqStackChecker(void);
-void MI_Init(void);
-void CTRDG_Init(void);
 
 // Waits for the display's vertical counter to read 0, with the interrupt master enable (IME) cleared meanwhile and
 // restored afterwards; the base address is written to IME, which clears its enable bit.

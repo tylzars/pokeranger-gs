@@ -1,9 +1,6 @@
 #include "code_0206e820.h"
 #include "code_0206ec74.h"
 
-void SND_AssignWaveArc(SNDBankData *bank, s32 index, SNDWaveArc *waveArc);
-BOOL LoadSingleWaves(SNDWaveArc *waveArc, SNDBankData *bank, s32 waveArcNo, u32 fileId, NNSSndHeap *heap);
-
 NNSSndArcLoadResult NNSi_SndArcLoadGroup(s32 groupNo, NNSSndHeap *heap) {
     NNSSndArcGroupInfo *info;
     u32 itemIndex;

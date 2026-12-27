@@ -2,7 +2,6 @@
 #include "code_02081158.h"
 
 extern u32 gPowerLockWaitFunc[13];
-int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
 
 BOOL SendReadDateTimeCommand(void) {
     return RtcSendPxiCommand(0x10);

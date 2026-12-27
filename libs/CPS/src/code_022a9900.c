@@ -1,11 +1,6 @@
 #include "code_022a9900.h"
 #include "code_02079d64.h"
 
-void CPSi_big_sqr(u16 *a0, const u16 *a1, s32 a2);
-void CPSi_big_div(u16 *quotient, u16 *dividend, u16 *divisor, u16 *remainder, s32 digitCount, u16 *work);
-void CPSi_big_mult(u16 *a0, const u16 *a1, const u16 *a2, s32 a3);
-s32 count_digits(const u16 *digits, s32 digitCount);
-
 void CPSi_big_power(u16 *result, u16 *base, u16 *exponent, s32 digitCount, u16 *modulus) {
     u16 *scratch;
     u16 *divisionWork;

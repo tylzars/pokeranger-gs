@@ -2,13 +2,7 @@
 #include "code_0207d490.h"
 #include "code_0207c77c.h"
 
-BOOL FS_WaitAsync(FSFile *file);
 extern FileCommandData current_dir_pos;
-
-void FSi_InitRom(u32 dmaNo);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-OSIntrMode OS_DisableInterrupts(void);
-void OS_WakeupThread(OSThreadQueue *queue);
 
 BOOL FS_ConvertPathToFileID(FSFileID *fileID, const char *path) {
     FSFile file;

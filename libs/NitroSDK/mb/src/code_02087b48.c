@@ -135,7 +135,6 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
 u32 gNextSendBlockSetMask;
 
 extern u32 gNextSendBlockSetMask;
-WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *header, u32 aid);
 
 void MBi_CommParentRecvData(void *header) {
     u16 i;

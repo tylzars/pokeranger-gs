@@ -1,8 +1,6 @@
 #include "code_0207de7c.h"
 
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 extern MWiDestructorChain *gGlobalDestructorChain;
-OSIntrMode OS_DisableInterrupts(void);
 
 // Runs and removes the end handlers whose function or object lies inside the overlay.
 void FS_EndOverlay(FSOverlayInfo *info) {

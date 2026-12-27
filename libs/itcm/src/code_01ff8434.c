@@ -1,8 +1,6 @@
 #include "code_01ff8434.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-void DC_StoreAll(void);
-void DC_WaitWriteBufferEmpty(void);
 void IC_InvalidateAll(void);
 void InvalidateEntireDataCache(void);
 

@@ -3,9 +3,6 @@
 
 extern struct MB_CommPWork *mbc;
 
-u32 IsChildAidValid(u32 a);
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
 
 void MB_CommSetParentStateCallback(MBParentStateCallback parentStateCallback) {

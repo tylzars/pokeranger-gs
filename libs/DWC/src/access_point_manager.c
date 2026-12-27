@@ -1,17 +1,14 @@
 #include "access_point_manager.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_0226c980.h"
+#include "code_0226d804.h"
+#include "access_point_search.h"
+#include "code_0226d0e0.h"
+#include "code_0226ddf8.h"
+#include "access_point_state.h"
 
-u32 DWCi_AC_GetResult(void);
-u8 DWCi_AC_Error(void);
 s32 CheckDuplicate(void);
-u32 DWCi_AC_ConnectTest(void);
-u32 DWCi_AC_ConnectAP(void);
-u32 DWCi_AC_SearchAP(void);
-void DWCi_AC_SetPhase(u8 phase);
 void FreeDisused(void);
-u32 DWCi_AC_ConnectRetryAP(void);
-u8 DWCi_AC_Start(void);
 
 s32 DWC_AC_Process(void) {
     u8 phase;

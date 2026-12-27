@@ -1,8 +1,5 @@
 #include "code_02068690.h"
 
-void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBlockHead *freeBlock, void *mblock,
-                                  u32 size, u16 direction);
-
 // Takes size bytes from the start of a free block, aligned to alignment, and returns them or NULL. In the first-fit
 // allocation mode the first block that fits is used, otherwise the smallest one.
 void *AllocFromHead(NNSiFndHeapHead *heap, u32 size, int alignment) {

@@ -3,8 +3,6 @@
 #include "code_0229f3d4.h"
 #include "code_0229fcb8.h"
 
-SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
-
 s32 SOCL_Shutdown(SOCLSocket *socketHandle) {
     SOCLSocket *exeSocket;
     volatile SOCLSocket *volatileSocket = socketHandle;

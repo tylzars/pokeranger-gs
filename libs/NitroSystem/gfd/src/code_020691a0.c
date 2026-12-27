@@ -1,9 +1,5 @@
 #include "code_020691a0.h"
 
-s32 IsVramTransferTaskQueueEmpty_(NNSGfdVramTransferTaskQueue *queue);
-u16 GetNextIndex_(NNSGfdVramTransferTaskQueue *queue, u32 index);
-s32 IsVramTransferTaskQueueFull_(NNSGfdVramTransferTaskQueue *queue);
-
 void ResetTaskQueue_(NNSGfdVramTransferTaskQueue *queue) {
     u32 zero;
     zero = 0u;

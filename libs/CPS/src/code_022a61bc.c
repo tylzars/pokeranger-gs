@@ -17,8 +17,6 @@
 #include "code_022a679c.h"
 #include "code_0208e2f0.h"
 
-s32 FindOfferedValueInList(u8 *a0, s32 a1, s32 a2);
-
 void ParseOfferMessage(HttpsState *httpsState, u8 *message) {
     u8 idLength;
     u16 offeredValue;

@@ -1,8 +1,5 @@
 #include "code_0207d82c.h"
 
-void CARD_LockRom(u16 lockId);
-void CARD_UnlockRom(u16 lockId);
-
 // ROM archive callback: locks and unlocks the card.
 FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command) {
     switch (command) {

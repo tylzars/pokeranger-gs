@@ -2,10 +2,7 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_022a6ef0.h"
 
-void CPSi_sha1_result(Hash20Context *context, u8 *digest);
-void CPSi_sha1_calc(void *rawContext, const u8 *input, u32 inputLength);
 extern u8 gRandomByteState[SHA1_DIGEST_SIZE];
-void CPSi_sha1_init(Hash20Context *context);
 
 void MixBytesIntoRandomState(void *bytes, u32 byteCount) {
     Hash20Context hashState;

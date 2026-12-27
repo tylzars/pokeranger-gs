@@ -13,9 +13,6 @@
 #include "code_02076f40.h"
 #include "code_0229f740.h"
 
-s32 OS_TryLockMutex(OSMutex *a0);
-BOOL SOCL_SocketIsInvalid(SOCLSocket *socket);
-
 s32 SOCL_WriteTo(u32 socketHandle, void *buffer, u32 length, u16 remotePort, u32 peerAddr, u32 flags) {
     volatile SOCLSocket *volatileSocket;
     SOCLSocket *sockObj = (SOCLSocket *) socketHandle;
@@ -136,7 +133,6 @@ s32 SOCLi_GetWriteBufferFreeSize(SOCLSocket *socket) {
 
 s32 SOCLi_WriteCallBack(SOCLiCommandPacket *packet);
 s32 CPS_SocGetEport(void);
-SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
 
 s32 SOCLi_ExecWriteCommand(SOCLSocket *socket, u8 *buffer, s32 length, s32 ringIn, u16 remotePort, u32 remoteIp,
                            s32 isBlocking) {

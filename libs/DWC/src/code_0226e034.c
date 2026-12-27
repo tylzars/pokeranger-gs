@@ -4,7 +4,6 @@
 void *DWCi_AC_GetMemPtr(u32 name);
 extern const u8 WCM_Bssid_Any[];
 extern const u8 WCM_Essid_Any[];
-void ScanStart(const u8 *bssid, const u8 *essid, s32 channel, u32 mode);
 
 void DWCi_AC_SearchReStart(u32 phase) {
     ACWORK *work;

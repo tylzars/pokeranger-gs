@@ -4,19 +4,6 @@
 #include "code_020d5334.h"
 #include "code_020d2f00.h"
 
-s32 IsAlone(void);
-s32 WhGetAid(void);
-s32 GetSessionMode(void);
-s32 QueueParentCommandCopy(s32 a0, u8 *a1, s32 a2);
-s32 GetRelayState(void);
-s32 IsLinkWorkCreated(void);
-s32 WhGetAidBits(void);
-s32 WhGetSysState(void);
-u32 GetModeMaxEntry(u16 a0);
-s32 HasCommandBuffer(s32 a0);
-s32 GetCommandSize(s32 a0);
-void RunCommandHandler(s32 a0, s32 a1, s32 a2, void *a3);
-
 void FinishRecvCommand(s32 aid, s32 command, s32 size, void *data, struct RecvCommand *recvCommand) {
     RunCommandHandler(aid, command, size, data);
     recvCommand->mCommand = 0xee;

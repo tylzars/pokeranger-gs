@@ -2,11 +2,11 @@
 #include "big_integer_power_and_rc4.h"
 #include "code_02079d64.h"
 #include "code_022a8ee4.h"
+#include "code_0208e290.h"
+#include "code_022a95a0.h"
 
 u64 GetTwoDigitTrialDivisor(u16 *a0);
-void *memmove(void *dst, const void *src, u32 count);
 u64 GetFourDigitTrialDividend(u16 *a0);
-u64 GetOneDigitTrialDivisor(u16 *a0);
 u64 GetThreeDigitTrialDivisor(u16 *a0);
 
 void CPSi_big_div(u16 *quotient, u16 *dividend, u16 *divisor, u16 *remainder, s32 digitCount, u16 *work) {

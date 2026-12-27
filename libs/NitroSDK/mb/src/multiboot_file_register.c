@@ -1,7 +1,5 @@
 #include "multiboot_file_register.h"
 
-void OS_Terminate(void);
-
 void MBi_SetSegmentInfo(SegmentBuffer *source, const u32 *kindWord, MbSegmentInfo *range, u32 *nextAddress) {
     u32 outOfBounds;
     u32 useNextAddress;

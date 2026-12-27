@@ -13,11 +13,11 @@
 #include "code_0206cd1c.h"
 #include "code_0207a7c0.h"
 #include "code_0206cd3c.h"
+#include "code_0206e444.h"
+#include "code_0206e5a0.h"
+#include "code_0206d368.h"
 
-NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size);
 extern NNSSndPlayer sPlayer[32];
-void *NNS_SndHeapAlloc(NNSSndHeap *heap, s32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
-void PlayerHeapDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 
 // Sets NNSSndPlayer.mPlayableSeqCount.
 void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount) {

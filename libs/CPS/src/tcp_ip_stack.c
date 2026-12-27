@@ -991,7 +991,6 @@ void dispatch_icmp(IpHeader *ipHeader, IcmpHeader *icmp, s32 length) {
     }
 }
 
-u32 get_targetip(u32 a0);
 void send_arprequest(u32 address);
 u8 *inq_arpcache(u32 address);
 
@@ -1201,8 +1200,6 @@ void dt_syn(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length) {
     }
 }
 
-void OS_YieldThread(void);
-
 void dt_synack(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length) {
     CPSSoc *socket;
 
@@ -1374,8 +1371,6 @@ void dt_fin(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length) {
             return;
     }
 }
-
-void OS_YieldThread(void);
 
 void dt_rst(const IpHeader *ipHeader, const TcpHeader *tcpHeader) {
     CPSSoc *socket;
@@ -1792,8 +1787,6 @@ s32 CPSi_TcpConnectRaw(CPSSoc *socket) {
     return 1;
 }
 
-s32 CPSi_SslConnect(CPSSoc *a0);
-
 s32 CPS_TcpConnect(void) {
     CPSSoc *socket;
 
@@ -1807,8 +1800,6 @@ s32 CPS_TcpConnect(void) {
     return 1;
 }
 
-void OS_YieldThread(void);
-
 void CPSi_TcpShutdownRaw(CPSSoc *socket) {
     OS_YieldThread();
     if (socket->mState == SOCKET_STATE_SYN_RECEIVED || socket->mState == SOCKET_STATE_ESTABLISHED) {
@@ -1820,8 +1811,6 @@ void CPSi_TcpShutdownRaw(CPSSoc *socket) {
         tcp_send_ack(socket, 26);
     }
 }
-
-void CPSi_SslShutdown(CPSSoc *a0);
 
 void CPS_TcpShutdown(void) {
     CPSSoc *socket;
@@ -1855,9 +1844,6 @@ void CPS_TcpClose(void) {
     }
     socket->mState = 0;
 }
-
-void *memmove(void *dst, const void *src, u32 count);
-void OS_YieldThread(void);
 
 u8 *udp_read_raw(u32 *length, CPSSoc *socket) {
     u32 received;
@@ -2066,8 +2052,6 @@ s32 CPSi_TcpWrite2Raw(const u8 *buffer, u32 length, const u8 *secondBuffer, s32 
     return bytesWritten;
 }
 
-s32 ReadHttpsRecordIfBufferedAndGetUnreadByteCount(CPSSoc *a0);
-void *memmove(void *dst, const void *src, u32 count);
 s32 CPSi_TcpWrite2Raw(const u8 *buffer, u32 length, const u8 *secondBuffer, s32 secondLength, CPSSoc *socket);
 s32 SendHttpsBytesInChunks(const u8 *a0, u32 a1, const u8 *a2, u32 a3, CPSSoc *a4);
 

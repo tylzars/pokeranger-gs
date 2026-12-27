@@ -1,12 +1,5 @@
 #include "code_020858dc.h"
 
-int WMi_SendCommand(u32 id, u16 paramNum, ...);
-void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
-WMArm9Buf *GetSystemWork(void);
-int WMi_CheckStateEx(int paramNum, ...);
-void DC_StoreRange(const void *addr, u32 size);
-int WMi_CheckIdle(void);
-
 // Resets the wireless state back to idle (command 1). Needs state 2 or later.
 int WM_Reset(WirelessMessageCallback callback) {
     int result = WMi_CheckIdle();

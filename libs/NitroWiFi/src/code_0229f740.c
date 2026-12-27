@@ -6,11 +6,8 @@
 #include "tcp_ip_stack.h"
 
 extern struct SOCLSocket *SOCLiUDPSendSocket;
-s32 SOCL_Close(SOCLSocket *a0);
 extern u32 SOCLiRequestedIP;
 void CPS_Cleanup(void);
-s32 SOCL_CalmDown(void);
-void SOCLi_CleanupSocket(SOCLSocket *a0);
 
 void SOCLi_TrashSocket(void) {
     u32 interruptState = OS_DisableInterrupts();

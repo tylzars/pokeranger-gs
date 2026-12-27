@@ -50,7 +50,6 @@ u32 FSi_LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArch
     return 1;
 }
 
-s32 FSi_GetOverlayBinarySize(FSOverlayInfo *a0);
 extern FSArchive fsi_arc_rom;
 
 u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {
@@ -106,7 +105,6 @@ u32 FS_LoadOverlayImage(FSOverlayInfo *info) {
     return 1;
 }
 
-s32 FSi_GetOverlayBinarySize(FSOverlayInfo *a0);
 extern OverlayDigest gOverlayDigestsEnd[];
 extern OverlayDigest gOverlayDigests[];
 void MIi_UncompressBackward(void *bottom);

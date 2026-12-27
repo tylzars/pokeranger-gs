@@ -1,10 +1,6 @@
 #include "code_020d1004.h"
 #include "code_020d5334.h"
 
-s32 GetOwnAid(void);
-s32 QueueParentCommandCopy(s32 a0, u8 *a1, s32 a2);
-s32 IsAidConnected(s32 a0);
-
 void ReceiveCommandTableClearRequest(s32 aid) {
     s32 i;
 

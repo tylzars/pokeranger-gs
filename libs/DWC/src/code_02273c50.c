@@ -21,7 +21,6 @@
 struct SvcLocWork *gSvcLocWork;
 
 s32 ParseSvcLocResponse(void);
-s32 strcmp(const char *a0, const char *a1);
 extern struct DWCHttpParam gAuthHttpParam;
 
 s32 UpdateSvcLoc(void) {

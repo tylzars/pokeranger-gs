@@ -3,9 +3,6 @@
 #include "code_0229fcb8.h"
 #include "code_0229dd2c.h"
 
-s32 SOCLi_SendCommandPacket(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *packet);
-SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
-
 s32 SOCL_Close(SOCLSocket *socketHandle) {
     s32 isCreated;
     s32 isTcp;

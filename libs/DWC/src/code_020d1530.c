@@ -3,11 +3,6 @@
 #include "code_02079d64.h"
 #include "code_020d1600.h"
 
-void *AllocMemory(s32 a0, s32 a1);
-
-s32 WhGetWorkSize(void);
-void InitLinkWireless(void);
-
 void CreateLinkWork(struct SessionOpenData *openData) {
     if (gLinkState.mWork != 0) {
         return;

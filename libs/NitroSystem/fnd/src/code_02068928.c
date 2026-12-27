@@ -1,9 +1,5 @@
 #include "code_02068928.h"
 
-BOOL RecycleRegion(NNSiFndExpMBlockList *expHeap, NNSiMemRegion *region);
-void *AllocFromHead(NNSiFndHeapHead *heap, u32 size, int alignment);
-void *AllocFromTail(NNSiFndHeapHead *heap, u32 size, int alignment);
-
 // Allocates size bytes, rounded up to a multiple of 4 and at least 4, from the front of the heap, or from the back when
 // alignment is negative.
 void *NNS_FndAllocFromExpHeapEx(NNSFndHeapHandle heap, u32 size, int alignment) {

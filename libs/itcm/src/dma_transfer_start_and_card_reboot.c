@@ -2,7 +2,6 @@
 
 #include "os_reset.h"
 void OSi_DoBoot(void);
-void ReadHeaderAndTwoRegionsFromCard(void);
 
 void WaitForResetThenReadCardAndBoot(void) {
     while (sResetState.mIsResetOccurred == 0) {

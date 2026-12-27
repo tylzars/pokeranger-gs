@@ -1,10 +1,6 @@
 #include "code_0207a20c.h"
 #include "types.h"
 
-void MIi_DmaSetParams(u32 n, u32 src, u32 dst, u32 cnt);
-void MIi_CheckAnotherAutoDMA(u32 dmaNo, u32 dmaType);
-void MIi_CheckDma0SourceAddress(u32 dmaNo, u32 src, u32 size, u32 dir);
-
 // Starts a 32-bit card DMA transfer of size bytes from src to dest on channel dmaNo; the source address stays fixed.
 void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size) {
     vu32 *dmaCntp;

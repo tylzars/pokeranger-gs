@@ -5,11 +5,6 @@
 #include "code_022aac50.h"
 #include "code_022ac32c.h"
 
-void WcmAppendApList(WCMApList *aplist);
-WCMApList *WcmGetOldestApList(void);
-WCMApList *WcmSearchApList(const u8 *bssid);
-WCMApList *WcmSearchIndexedApList(u32 index);
-
 void WCM_ClearApList(void) {
     u32 savedInterrupts;
     WCMWork *work;

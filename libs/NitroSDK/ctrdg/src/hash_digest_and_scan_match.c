@@ -1,8 +1,6 @@
 #include "hash_digest_and_scan_match.h"
 #include "code_02079d64.h"
 
-void DC_StoreRange(const void *addr, u32 size);
-
 s32 IsScanGameInfoMatch(WMBssDesc *a) {
     volatile u16 t[4];
     if (a == 0) {

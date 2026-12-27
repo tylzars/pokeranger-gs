@@ -1,14 +1,7 @@
 #include "code_02085d68.h"
 
-void DC_InvalidateRange(void *addr, u32 size);
-void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
-WMArm9Buf *GetSystemWork(void);
-int WMi_CheckStateEx(int paramNum, ...);
-int WMi_SendCommand(u32 id, u16 paramNum, ...);
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
-int WMi_SendCommandDirect(void *src, u32 len);
 asm void MI_CpuFill8(void *dest, u8 data, u32 size);
-void DC_StoreRange(const void *addr, u32 size);
 
 // Ends the scan (command 11). Needs state 5.
 s32 WM_EndScan(WirelessMessageCallback callback) {

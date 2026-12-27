@@ -20,10 +20,8 @@
 #include "code_020da510.h"
 
 struct LinkBssDesc;
-struct LinkBssDesc *GetBeaconBuffer(void);
 
 void _Z13NopLinkPacketP10LinkPacket();
-s32 ScramblePacketWords(u32 a0, u32 a1, s32 *a2);
 
 void BuildPacket(struct LinkPacket *packet, void *data, s32 size, s32 status, s32 packetType) {
     struct LinkHeaderPair *tags;

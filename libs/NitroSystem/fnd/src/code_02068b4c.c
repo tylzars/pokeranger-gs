@@ -1,9 +1,6 @@
 #include "code_02068b4c.h"
 #include "frame_heap_alloc_and_archive_files.h"
 
-void FreeTail(NNSiFndHeapHead *heap);
-void FreeHead(NNSiFndHeapHead *heap);
-
 // Allocates size bytes, rounded up to a multiple of 4 and at least 4, from the front of the heap, or from the back when
 // alignment is negative.
 void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, int alignment) {

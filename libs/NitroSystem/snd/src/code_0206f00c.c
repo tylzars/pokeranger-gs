@@ -1,22 +1,6 @@
 #include "code_0206f00c.h"
 #include "code_0206cccc.h"
-
-void NNS_SndPlayerSetSeqArcNo(NNSSndHandle *handle, s32 archive, s32 index);
-void NNS_SndPlayerSetInitialVolume(NNSSndHandle *handle, s32 volume);
-void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *seq);
-NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle *handle, s32 index, s32 priority);
-void NNS_SndPlayerSetSeqNo(NNSSndHandle *a0, s32 a1);
-NNSSndSeqArcSeqInfo *NNSi_SndSeqArcGetSeqInfo(NNSSndSeqArc *archive, s32 entry);
-NNSSndArc *NNS_SndArcGetCurrent(void);
-void SND_GetFirstInstDataPos(SNDInstPos *pos);
-u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos);
-u32 SND_GetWaveDataCount(SNDWaveArc *waveArc);
-void *SND_GetWaveDataAddress(SNDWaveArc *waveArc, u32 index);
-void DC_StoreRange(const void *addr, u32 size);
-void *NNS_SndHeapAlloc(NNSSndHeap *heap, s32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
-void SND_SetWaveDataAddress(SNDWaveArc *waveArc, u32 index, void *address);
-void SND_InvalidateWaveData(const void *start, const void *end);
-void SND_DestroyWaveArc(SNDWaveArc *waveArc);
+#include "code_0207b7b0.h"
 
 void WaveArcTableDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     DisposeCallback(mem, data1, data2);

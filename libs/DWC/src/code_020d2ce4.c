@@ -14,8 +14,6 @@ s32 LoopForever(s32 unused) {
     }
 }
 
-void *AllocMemory(s32 a0, s32 a1);
-
 s32 CreateTransferWork(s32 allocate, s32 bufferSize) {
     s32 isReused;
     s32 playerCount;

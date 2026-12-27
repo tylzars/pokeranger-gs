@@ -2,14 +2,6 @@
 #include "mi_dma.h"
 #include "code_020797b0.h"
 
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-OSIntrMode OS_DisableInterrupts(void);
-void MIi_DmaSetParams(u32 n, u32 src, u32 dst, u32 cnt);
-void OSi_EnterDmaCallback(int dmaNo, void (*callback)(void *), void *arg);
-void MIi_DmaSetParams_noInt(u32 n, u32 src, u32 dst, u32 cnt);
-void MIi_DmaSetParams_wait(u32 n, u32 src, u32 dst, u32 cnt);
-void MIi_DmaSetParams_wait_noInt(u32 n, u32 src, u32 dst, u32 cnt);
-
 // Writes bank to the WRAM bank control byte at 0x4000247.
 void MI_SetWramBank(u32 bank) {
     reg_GX_VRAMCNT_WRAM = bank;
@@ -141,8 +133,6 @@ void MI_StopAllDma(void) {
     MI_StopDma(2);
     MI_StopDma(3);
 }
-
-void OS_Terminate(void);
 
 void MIi_CheckAnotherAutoDMA(u32 dmaNo, u32 dmaType) {
     int channel;

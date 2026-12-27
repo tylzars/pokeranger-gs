@@ -1,10 +1,5 @@
 #include "code_02085380.h"
 
-void OS_GetMacAddress(void *macAddress);
-void DC_InvalidateRange(void *addr, u32 size);
-s32 WMi_CheckInitialized(void);
-WMArm9Buf *GetSystemWork(void);
-
 // Returns the signal strength of the link, 0 when there is no link.
 u32 WM_GetLinkLevel(void) {
     WMArm9Buf *work = GetSystemWork();

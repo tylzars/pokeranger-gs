@@ -1,7 +1,5 @@
 #include "multiboot_communication.h"
 
-u16 WM_GetAllowedChannel(void);
-
 // Moves the scan to the next allowed channel; returns 0 when no channel is allowed.
 u32 changeScanChannel(ScanParam *scanParams) {
     u16 candidate;

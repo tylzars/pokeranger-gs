@@ -4,12 +4,7 @@
 
 struct AlarmState sAlarmQueue;
 
-OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
-void OSi_EnterTimerCallback(int timerNo, void (*callback)(void *), void *arg);
 asm void AlarmTimerEntry(void *arg);
-OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 
 void OSi_SetTimer(OSAlarm *alarm) {
     OSTick tick = OS_GetTick();

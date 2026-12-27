@@ -2,8 +2,6 @@
 #include "code_02079d64.h"
 #include "code_022a8ee4.h"
 
-void CPSi_big_add_part(u16 *a0, u32 a1, s32 a2, s32 a3);
-
 void CPSi_big_sqr(u16 *result, const u16 *value, s32 digitCount) {
     s32 i;
     s32 j;

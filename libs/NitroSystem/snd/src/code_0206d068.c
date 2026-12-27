@@ -2,17 +2,7 @@
 #include "code_0206cb98.h"
 
 extern NNSFndList sFreeList;
-void ShutdownPlayer(NNSSndSeqPlayer *seq);
-void SND_StopSeq(int playerNo);
-void SND_SetPlayerVolume(int playerNo, int volume);
-void NNSi_SndFaderInit(NNSSndFader *fader);
-void NNSi_SndFaderSet(NNSSndFader *fade, s32 target, s32 steps);
-s32 NNS_SndHeapClear(NNSSndHeap *a0);
 extern NNSSndPlayer sPlayer[32];
-void SetPlayerPriority(NNSSndSeqPlayer *seq, u32 priority);
-void SND_PrepareSeq(int playerNo, const void *base, u32 offset, const void *bank);
-void SND_SetTrackAllocatableChannel(int playerNo, u32 trackBitMask, u32 chBitMask);
-u32 SND_GetCurrentCommandTag(void);
 
 // Prepares the sequence at offset of data on the sequence player, restricts its tracks to the channels
 // of the player when it has any, and marks it as playing.

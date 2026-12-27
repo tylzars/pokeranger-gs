@@ -1,8 +1,6 @@
 #include "model_texture_bind.h"
 
-OSIntrMode OS_DisableInterrupts(void);
 u32 OsCountZeroBits(u32 bitmap);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 extern u16 OSi_vramLockId[9];
 extern u32 gVramLockedBanks;
 

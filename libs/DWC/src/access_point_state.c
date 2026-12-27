@@ -1,6 +1,5 @@
 #include "access_point_state.h"
 
-u8 DWCi_ConvConnectAPType(u8 apType);
 void *DWCi_AC_GetMemPtr(u32 name);
 
 void DWCi_AC_SetPhase(u8 phase) {

@@ -1,11 +1,10 @@
 #include "sound_stream_channels_and_buffers.h"
 #include "code_020680f0.h"
 #include "code_0206c928.h"
+#include "code_0206d878.h"
 
 s32 sStrmListInitialized;
 NNSFndList sStrmList;
-void StopStrmForSleep(NNSSndStrm *stream);
-void RestartStrmAfterSleep(NNSSndStrm *stream);
 
 void InitStrm(NNSSndStrm *stream) {
     if (sStrmListInitialized == 0) {

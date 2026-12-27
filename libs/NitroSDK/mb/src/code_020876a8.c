@@ -5,13 +5,11 @@
 #include "code_02088818.h"
 #include "code_02089728.h"
 #include "code_020892e8.h"
+#include "multiboot_cache_and_task_info.h"
+#include "code_020885f0.h"
+#include "code_02089e44.h"
+#include "multiboot_parent_state_machine_2.h"
 
-void MBi_ClearParentPieceBuffer(s32 child);
-s32 MBi_CommParentSendData(void);
-s32 MBi_GetGgid(void);
-u16 MBi_GetTgid(void);
-void MBi_CommParentRecvData(void *header);
-u8 MBi_GetAttribute(void);
 void MB_SendGameInfoBeacon(u32 ggid, u16 tgid, u8 attr);
 
 void MBi_CommParentCallback(s32 eventCode, struct WirelessMessage *eventData) {

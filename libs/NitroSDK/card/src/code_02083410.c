@@ -8,11 +8,6 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_02083370.h"
 
-void DC_WaitWriteBufferEmpty(void);
-void OS_WakeupThread(OSThreadQueue *queue);
-void OS_WakeupThreadDirect(OSThread *thread);
-
-
 void CARDi_IdentifyBackupCore(s32 id) {
     CardCommandArg *commandArg = gAccessState.mCmd;
     u32 size;

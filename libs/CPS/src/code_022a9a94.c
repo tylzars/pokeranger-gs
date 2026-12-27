@@ -2,9 +2,6 @@
 #include "code_02079d64.h"
 #include "code_022a8ee4.h"
 
-void CPSi_big_div(u16 *quotient, u16 *dividend, u16 *divisor, u16 *remainder, s32 digitCount, u16 *work);
-void CPSi_big_mult(u16 *a0, const u16 *a1, const u16 *a2, s32 a3);
-
 void CPSi_big_modinv(u16 *inverse, u16 *value, u16 *modulus, s32 digitCount, u16 *work) {
     u16 *b0;
     u16 *b1;

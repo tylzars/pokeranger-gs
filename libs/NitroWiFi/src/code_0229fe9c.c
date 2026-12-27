@@ -1,7 +1,5 @@
 #include "code_0229fe9c.h"
 
-s32 SOCL_WriteTo(u32 a0, void *a1, u32 a2, u16 a3, u32 a4, u32 a5);
-
 s32 SOC_SendTo(s32 sockObj, void *buffer, s32 length, s32 flags, void *sockTo) {
     SOCSockAddrIn *addr = sockTo;
     u16 remotePort;

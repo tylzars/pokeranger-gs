@@ -22,8 +22,6 @@
 
 extern u8 gNvramStatusBuffer[32];
 
-void WaitByLoop(u32 count);
-
 u8 gNvramStatusBuffer[32] __attribute__((aligned(32)));
 
 static inline BOOL SendNvramReadCommand(u32 address, u32 size, u8 *buffer) {
@@ -166,8 +164,6 @@ BOOL NVRAMm_ExecuteCommand(u32 nv_state, u32 addr, u16 size, u8 *srcp) {
 }
 
 #pragma pop
-
-void WaitByLoop(u32 count);
 
 BOOL readNvram(u32 address, u32 size, void *buf) {
     u32 tag; // also holds the command state after the wait

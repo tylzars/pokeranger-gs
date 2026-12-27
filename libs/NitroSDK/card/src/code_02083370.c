@@ -26,8 +26,6 @@ void CARD_LockBackup(s32 lockId) {
     CARDi_LockResource(lockId, 2);
 }
 
-int CARD_WaitBackupAsync(void);
-void CARDi_UnlockResource(u32 id, u32 target);
 int CARD_TryWaitBackupAsync(void);
 
 // Unlocks resource 2 for the lock id.

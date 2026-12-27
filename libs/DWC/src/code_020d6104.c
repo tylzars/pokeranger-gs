@@ -1,8 +1,6 @@
 #include "code_020d6104.h"
 #include "code_020d56fc.h"
 
-s32 MeasureNextChannel(s32 a0);
-
 void MeasureChannelCallback(struct WirelessMessage *message) {
     u16 channel;
     u16 ratio;

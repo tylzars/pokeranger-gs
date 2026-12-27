@@ -1,10 +1,7 @@
 #include "code_02078ce0.h"
 #include "code_02078b38.h"
 
-OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
 struct VAlarmState sVAlarmState;
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 
 // Unlinks an armed alarm from sAlarmQueue and clears its handler and period.
 void OS_CancelAlarm(OSAlarm *alarm) {

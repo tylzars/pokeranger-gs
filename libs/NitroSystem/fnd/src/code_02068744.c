@@ -1,8 +1,5 @@
 #include "code_02068744.h"
 
-void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBlockHead *freeBlock, void *mblock,
-                                  u32 size, u16 direction);
-
 void *AllocFromTail(NNSiFndHeapHead *heap, u32 size, int alignment) {
     int blockSize;
     u32 mask;

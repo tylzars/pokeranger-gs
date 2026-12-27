@@ -1,8 +1,5 @@
 #include "code_0208bb18.h"
 
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-OSIntrMode OS_DisableInterrupts(void);
-void OS_Terminate(void);
 asm void MI_CpuFill8(void *dest, u8 data, u32 size);
 
 void MBi_InitCache(void *a) {

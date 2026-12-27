@@ -1,11 +1,8 @@
 #include "code_0226e114.h"
 #include "code_02078944.h"
 
-u8 DWCi_AC_MakeSearchList(u32 type);
 extern const u8 WCM_Bssid_Any[];
-u32 NextSearchCheck(ACWORK *work, u32 phase);
 extern const u8 WCM_Essid_Any[];
-void ScanStart(const u8 *bssid, const u8 *essid, s32 channel, u32 mode);
 
 u32 SearchStart(ACWORK *work) {
     work->mTimeOut = OS_GetTick();

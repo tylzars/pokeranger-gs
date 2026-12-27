@@ -1,9 +1,5 @@
 #include "code_02089514.h"
 
-void DC_FlushRange(const void *addr, u32 size);
-int MBi_SendMP(void *data, u32 size, u32 childMask);
-void DC_WaitWriteBufferEmpty(void);
-
 int MBi_BlockHeaderEnd(int size, u32 childMask, void *data) {
     DC_FlushRange(data, (size + 0x1fU & 0xffffffe0));
     DC_WaitWriteBufferEmpty();

@@ -1,10 +1,7 @@
 #include "code_0206ef2c.h"
-
-void SND_InvalidateSeqData(const void *start, const void *end);
-OSIntrMode OS_DisableInterrupts(void);
-void NNS_SndArcSetFileAddress(u32 fileId, void *address);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-void *NNS_SndArcGetFileAddress(u32 fileId);
+#include "code_0207a7c0.h"
+#include "processor_interrupt_flags_and_halt.h"
+#include "code_0206df9c.h"
 
 // Clears the file address when mem is still the loaded copy.
 void DisposeCallback(void *mem, NNSSndArc *arc, u32 fileId) {

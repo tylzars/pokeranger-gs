@@ -2,8 +2,6 @@
 #include "code_02079d64.h"
 #include "code_0207e01c.h"
 
-void DGT_Hash1GetDigest_R(void *digest, DGTHash1Context *ctx);
-
 void MakeShopWepKey(const u8 *decoded, u8 *wepKey) {
     DGTHash1Context context;
     u8 digest[20];

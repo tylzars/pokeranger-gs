@@ -6,8 +6,6 @@
 #include "multiboot_cache_and_task_info.h"
 #include "code_02079d64.h"
 
-s32 MBi_IsTaskAvailable(void);
-
 void MBi_SetTask(WorkerTask *task, void *run, void *done, s32 priority) {
     WorkerQueue *workerQueue;
     u32 taskPriority;
@@ -77,8 +75,6 @@ void MBi_SetTask(WorkerTask *task, void *run, void *done, s32 priority) {
     }
     OS_RestoreInterrupts(savedInterrupts);
 }
-
-s32 MBi_IsTaskAvailable(void);
 
 void MBi_EndTaskThread(void (*done)(void)) {
     s32 savedInterrupts;

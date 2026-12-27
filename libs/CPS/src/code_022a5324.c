@@ -14,8 +14,6 @@
 #include "code_022a8624.h"
 #include "code_022a8ee4.h"
 
-s32 strcmp(const char *a0, const char *a1);
-
 struct SslSettings gSslSettings = {{4, 5}, 0xffffffff};
 
 s32 GetSslLowThreadPriority(void) {

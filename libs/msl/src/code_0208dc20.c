@@ -3,10 +3,6 @@
 #include "code_02077ebc.h"
 #include "code_02076f40.h"
 
-u32 FwriteBody(const char *data, u32 itemSize, u32 itemCount, FILE *stream);
-
-void ConvertNewlinesNop(u8 *buffer, u32 *length);
-
 void FileResetBuffer(FILE *stream) {
     stream->mBufferNext = stream->mBuffer;
     stream->mBufferRemaining = stream->mBufferSize;

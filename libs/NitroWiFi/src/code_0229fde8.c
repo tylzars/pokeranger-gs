@@ -1,7 +1,5 @@
 #include "code_0229fde8.h"
 
-s32 SOCL_ReadFrom(SOCLSocket *a0, void *a1, unsigned int a2, u16 *a3, u32 *a4, unsigned int a5);
-
 s32 SOC_RecvFrom(s32 sockObj, void *buffer, s32 length, s32 flags, void *sockFrom) {
     SOCSockAddrIn *addr;
     u16 remotePort;

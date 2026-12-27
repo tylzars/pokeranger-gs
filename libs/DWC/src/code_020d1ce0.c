@@ -3,9 +3,6 @@
 #include "code_020d1a78.h"
 #include "code_020d1600.h"
 
-s32 WhGetAidBits(void);
-s32 WhGetSysState(void);
-
 void UpdateLinkIfCreated(u16 connectedBitmap) {
     if (gLinkState.mWork == 0) {
         return;

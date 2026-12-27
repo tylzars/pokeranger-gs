@@ -2,12 +2,6 @@
 
 struct OSResetState sResetState;
 
-void OS_Terminate(void);
-void PXI_Init(void);
-void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback);
-BOOL PXI_IsCallbackReady(int fifotag, int proc);
-void WaitByLoop(u32 count);
-
 void OS_WaitVBlankIntr(void) {
     WaitByLoop(1);
     OS_WaitIrq(1, 1);

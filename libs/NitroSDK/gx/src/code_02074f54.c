@@ -1,9 +1,7 @@
 #include "code_02074f54.h"
 #include "code_02075988.h"
 
-void MI_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size);
 asm void MIi_CpuClear32(u32 data, void *dest, u32 size);
-void MI_DmaFill32Async(u32 dmaNo, void *dest, u32 data, u32 size, void (*callback)(void *), void *arg);
 void GXi_NopClearFifo128_(volatile void *fifo);
 
 // Resets the geometry engine and its registers to the start state: clears the FIFO and the matrix stacks, sets the

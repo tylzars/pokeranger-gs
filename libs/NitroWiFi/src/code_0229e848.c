@@ -10,10 +10,6 @@
 #include "code_020776b4.h"
 #include "code_0229fcb8.h"
 
-void CPS_SocConsume(u32 length);
-s32 SOCLi_CopyCPSBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4);
-const u8 *CPS_SocRead(s32 *a0);
-
 s32 SOCLi_ReadCallBack(SOCLiCommandPacket *packet) {
     SOCLiCommandRead *command = (SOCLiCommandRead *) packet;
     SOCLSocket *sockObj = command->mSocket;
@@ -70,8 +66,6 @@ s32 SOCLi_ReadCallBack(SOCLiCommandPacket *packet) {
     return result;
 }
 
-SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
-
 s32 SOCLi_ConsumeBuffer(SOCLSocket *socket) {
     SOCLiSocketRecvCommandPipe *inPipe;
     s32 consumedMin;
@@ -94,8 +88,6 @@ s32 SOCLi_ConsumeBuffer(SOCLSocket *socket) {
 void SOCLi_ConsumeCallBack(SOCLiCommandPacket *command) {
     SOCLi_ConsumeCPSBuffer(command->mSocket);
 }
-
-void CPS_SocConsume(u32 length);
 
 s32 SOCLi_ConsumeCPSBuffer(SOCLSocket *socket) {
     SOCLiSocketRecvCommandPipe *inPipe;

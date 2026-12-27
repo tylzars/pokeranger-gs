@@ -3,9 +3,6 @@
 #include "code_02078944.h"
 #include "code_02078b38.h"
 
-void OS_SetIrqFunction(OSIrqMask intrBit, void (*function)(void));
-OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
-
 static u16 gTickInitialized;
 static int OSi_NeedResetTimer;
 volatile OSTick gTickOverflowCount;
@@ -31,12 +28,7 @@ u32 OS_IsTickAvailable(void) {
     return gTickInitialized;
 }
 
-OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
-void OSi_EnterTimerCallback(int timerNo, void (*callback)(void *), void *arg);
 asm void AlarmTimerEntry(void *arg);
-OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 
 void OSi_CountUpTick(void) {
     gTickOverflowCount++;

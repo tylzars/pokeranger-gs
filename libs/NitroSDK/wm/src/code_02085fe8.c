@@ -1,14 +1,7 @@
 #include "code_02085fe8.h"
 
-int WMi_SendCommandDirect(void *src, u32 len);
 asm void MIi_CpuClear32(u32 data, void *dest, u32 size);
-int WM_GetMPSendBufferSize(void);
 asm void MIi_CpuCopy32(const void *src, void *dest, u32 size);
-int WMi_CheckStateEx(int paramNum, ...);
-void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
-WMArm9Buf *GetSystemWork(void);
-void DC_InvalidateRange(void *addr, u32 size);
-int WM_GetMPReceiveBufferSize(void);
 
 int WMi_StartMP(WirelessMessageCallback cb, u32 a, int b, u32 c, u16 e, void *f) {
     WMArm9Buf *w = GetSystemWork();

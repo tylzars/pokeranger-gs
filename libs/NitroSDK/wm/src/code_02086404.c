@@ -33,8 +33,6 @@ s32 WM_StartDCF(WirelessMessageCallback callback, void *recvBuf, u32 recvBufSize
 }
 
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
-WMArm9Buf *GetSystemWork(void);
-void DC_StoreRange(const void *addr, u32 size);
 
 s32 WM_SetDCFData(WirelessMessageCallback callback, const void *destAdr, void *sendData, u16 sendDataSize) {
     WMArm9Buf *work;
@@ -63,12 +61,6 @@ s32 WM_SetDCFData(WirelessMessageCallback callback, const void *destAdr, void *s
     }
     return sendResult;
 }
-
-int WMi_SendCommand(u32 id, u16 paramNum, ...);
-void DC_InvalidateRange(void *addr, u32 size);
-void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
-WMArm9Buf *GetSystemWork(void);
-int WMi_CheckStateEx(int paramNum, ...);
 
 s32 WM_EndDCF(WirelessMessageCallback callback) {
     WMArm9Buf *work;

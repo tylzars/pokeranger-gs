@@ -1,8 +1,6 @@
 #include "code_02085554.h"
 
 u32 tgid_bak = 0x10000;
-RTCResult RTC_GetTime(RTCTime *a0);
-void RTC_Init(void);
 
 WMOtherElements WM_GetOtherElements(const WMBssDesc *bssDesc) {
     WMOtherElements elements;

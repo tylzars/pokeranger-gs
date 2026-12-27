@@ -1,9 +1,5 @@
 #include "sound_bank_wave_archive.h"
 
-void DC_StoreRange(const void *addr, u32 size);
-void SNDi_UnlockMutex(void);
-void SNDi_LockMutex(void);
-
 void SND_AssignWaveArc(SNDBankData *bank, s32 index, SNDWaveArc *waveArc) {
     SNDWaveArc *oldArc;
     SNDWaveArcLink *cur;

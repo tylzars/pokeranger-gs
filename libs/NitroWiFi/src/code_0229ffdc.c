@@ -1,7 +1,6 @@
 #include "code_0229ffdc.h"
 
 struct SocketLibraryWork gSocketLibraryWork;
-s32 SOCL_Startup(SOCLConfig *a0);
 
 void *AllocFunc_SOCL(u32 size) {
     s32 totalSize;

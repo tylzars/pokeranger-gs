@@ -474,8 +474,6 @@ s32 GX_ResetBankForSubOBJExtPltt(void) {
     return resetBankForX_(&gVramBankMasks.mSubObjExtPltt);
 }
 
-void OSi_UnlockVram(u32 bank, u16 lockId);
-
 u32 disableBankForX_(u16 *group) {
     u32 mask;
 

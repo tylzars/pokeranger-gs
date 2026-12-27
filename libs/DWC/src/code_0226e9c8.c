@@ -6,8 +6,6 @@
 #include "address_convert.h"
 #include "code_0226eb0c.h"
 
-s32 SOCL_CalmDown(void);
-
 s32 ConnectTestRetry(void) {
     s32 result;
 

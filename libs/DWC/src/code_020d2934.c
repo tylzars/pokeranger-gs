@@ -1,11 +1,6 @@
 #include "code_020d2934.h"
-
-void UpdateSessionShutDown(void);
-s32 IsLinkActive(void);
-void CreateSessionWork(s32 a0);
-void UpdateSessionStart(void);
-void FreeMemory(void *a0);
-void ReleaseCommandTable(void);
+#include "code_020d2a3c.h"
+#include "code_020d2c04.h"
 
 void ReleaseSessionWork(void) {
     if (gSessionWork != 0) {

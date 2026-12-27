@@ -88,8 +88,6 @@ FILE gStdioFiles[3] = {
      0},
 };
 
-int fflush(FILE *stream);
-
 int FflushAll(void) {
     int result;
     int index;

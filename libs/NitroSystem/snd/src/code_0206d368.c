@@ -1,9 +1,6 @@
 #include "code_0206d368.h"
 #include "code_0206cb98.h"
 
-void InsertPrioList(NNSSndSeqPlayer *seq);
-void InsertPlayerList(NNSSndPlayer *player, NNSSndSeqPlayer *seq);
-void NNS_SndHeapDestroy(NNSSndHeap *heap);
 extern NNSSndPlayer sPlayer[32];
 
 void PlayerHeapDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {

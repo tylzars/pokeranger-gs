@@ -3,7 +3,6 @@
 #include "code_0226d8e0.h"
 
 void *DWCi_AC_GetMemPtr(u32 name);
-u32 DWCi_AC_CloseNetwork(u8 *phase);
 
 u8 DWCi_AC_Error(void) {
     ACHOLD *hold;

@@ -1,13 +1,6 @@
 #include "code_0206d7c4.h"
 
 extern NNSFndList sStrmList;
-void NNS_SndFreeAlarm(s32 alarm);
-u32 SND_GetCurrentCommandTag(void);
-BOOL SND_FlushCommand(u32 flags);
-void PM_DeletePreSleepCallback(PMSleepCallbackInfo *info);
-void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
-void PM_DeletePostSleepCallback(PMSleepCallbackInfo *info);
-void SND_WaitForCommandProc(u32 tag);
 
 // Stops the timers and the sleep callbacks of a started stream, waits for the sound commands, and shuts it down.
 void ForceStopStrm(NNSSndStrm *stream) {

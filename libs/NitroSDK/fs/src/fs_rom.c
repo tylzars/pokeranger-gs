@@ -1,9 +1,5 @@
 #include "fs_rom.h"
 
-void CARDi_ReadRom(u32 dma, u32 src, void *dst, u32 len, void (*cb)(void *), void *callbackArg, int isAsync);
-BOOL CARD_IsPulledOut(void);
-void FS_NotifyArchiveAsyncEnd(FSArchive *p_arc, FSResult result);
-
 // Ends the asynchronous ROM read of an archive.
 void FSi_OnRomReadDone(void *p_arc) {
     FS_NotifyArchiveAsyncEnd(p_arc, CARD_IsPulledOut() ? FS_RESULT_ERROR : ARCHIVE_RESULT_SUCCESS);

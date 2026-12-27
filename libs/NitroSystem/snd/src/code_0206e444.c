@@ -1,10 +1,5 @@
 #include "code_0206e444.h"
 
-s32 NNS_SndHeapClear(NNSSndHeap *a0);
-void NNS_FndDestroyFrmHeap(NNSFndHeapHandle a0);
-NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag);
-BOOL InitHeap(NNSSndHeap *heap, void *handle);
-
 void FatDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     NNSSndArc *arc = data1;
 

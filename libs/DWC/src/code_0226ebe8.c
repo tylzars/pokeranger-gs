@@ -6,7 +6,6 @@
 
 char gShopSsidPrefix[] = "NDWCSHAP";
 void DecodeSsid(const u8 *ssid, u8 *decoded);
-void MakeShopWepKey(const u8 *decoded, u8 *wepKey);
 
 BOOL DWCi_AC_CheckNintendoShopAP(const u8 *ssid) {
     int compare;

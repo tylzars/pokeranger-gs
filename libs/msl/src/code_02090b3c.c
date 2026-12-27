@@ -4,6 +4,7 @@
 #include "code_0208e438.h"
 #include "code_022705fc.h"
 #include "errno.h"
+#include "code_020906a0.h"
 
 char *strstr(const char *haystack, const char *needle) {
     const u8 *cursor;
@@ -174,7 +175,6 @@ u32 ScanInt32(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSourc
     return result;
 }
 
-int ScanStringSourceOp(void *context, int character, int operation);
 u32 ScanInt32(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSource *source, int *usedCount,
               int *negative, int *overflow);
 
@@ -390,8 +390,6 @@ void DigitsFromU64(DecDigits *out, u64 value) {
     }
     out->exp = out->len - 1;
 }
-
-void RoundUpDigits(DecDigits *a0, int a1);
 
 // Multiplies two digit strings and keeps up to 32 digits, rounded to nearest even.
 void MultiplyDigits(DecDigits *res, const DecDigits *a, const DecDigits *b) {

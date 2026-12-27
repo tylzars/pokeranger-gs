@@ -1,6 +1,5 @@
 #include "code_0207e01c.h"
 
-void ProcessBlock(DGTHash1Context *ctx);
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
 
 void DGT_Hash1Reset(DGTHash1Context *ctx) {

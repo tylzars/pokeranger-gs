@@ -1,14 +1,11 @@
 #include "code_020d166c.h"
 #include "code_02085048.h"
 #include "code_020d1600.h"
-
-s32 TryStartChannelMeasure(void);
-void ReceiveChildPortData(s32 a0, u8 *a1, s32 a2);
-void WhClearBeaconSentCount(void);
-s32 WhGetSysState(void);
-void WhSetReceiveFunc(void (*a0)(s32 a0, u8 *a1, s32 a2), s32 a1);
-void WhSetGgid(s32 a0);
-s32 WhAllocWorkAndInitialize(void);
+#include "code_020d5d4c.h"
+#include "code_020d37dc.h"
+#include "code_020d6668.h"
+#include "code_020d64b4.h"
+#include "code_020d61e4.h"
 
 void LinkWmIndicationCallback(struct WirelessMessage *message) {
     if (message->mState == 0x10 && gLinkState.mWork != 0) {

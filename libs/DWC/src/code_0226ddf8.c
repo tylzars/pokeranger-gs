@@ -4,13 +4,7 @@
 #include "code_0226c980.h"
 
 void *DWCi_AC_GetMemPtr(u32 name);
-u32 SearchEndCheck(ACWORK *work, u32 phase);
-u32 SearchAround(ACWORK *work);
-u32 SearchStart(ACWORK *work);
 u32 SearchStealth(ACWORK *work);
-u32 SearchDifferChannel(ACWORK *work);
-void DWCi_AC_SetError(u32 error);
-void DWCi_AC_SearchReStart(u32 phase);
 
 u32 DWCi_AC_ConnectRetryAP(void) {
     ACWORK *work;

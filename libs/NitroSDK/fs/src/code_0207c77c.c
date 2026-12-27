@@ -14,8 +14,6 @@
 FSArchive *arc_list;
 FileCommandData current_dir_pos;
 
-FSResult FSi_TranslateCommand(FSFile *file, FSCommandType command);
-
 // Cancels flagged commands, then starts the first queued command and returns it; returns 0 when a suspend is requested
 // or done, or when the command's own thread waits for it (that thread is woken instead). With nothing to run it stops
 // the archive's run and completes a requested suspend.
@@ -258,10 +256,6 @@ void FS_ReleaseArchiveName(FSArchive *archive) {
     OS_RestoreInterrupts(savedInterrupts);
 }
 
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-OSIntrMode OS_DisableInterrupts(void);
-void FSi_ReleaseCommand(FSFile *file, FSResult result);
-
 BOOL FS_LoadArchive(FSArchive *archive, u8 *base, u32 fat, u32 fat_size, u32 fnt, u32 fnt_size,
                     FS_ARCHIVE_READ_FUNC read_func, FS_ARCHIVE_WRITE_FUNC write_func) {
     archive->mBase = base;
@@ -403,12 +397,6 @@ u32 FS_ResumeArchive(FSArchive *archive) {
     }
     return result;
 }
-
-void FSi_InitRom(u32 dmaNo);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-OSIntrMode OS_DisableInterrupts(void);
-void FSi_ReleaseCommand(FSFile *file, FSResult result);
-void OS_WakeupThread(OSThreadQueue *queue);
 
 void FS_SetArchiveProc(FSArchive *archive, FS_ARCHIVE_PROC_FUNC proc, u32 flags) {
     if (flags == 0) {

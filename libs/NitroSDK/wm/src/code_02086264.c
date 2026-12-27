@@ -3,10 +3,8 @@
 #include "code_020846d0.h"
 #include "code_020781a8.h"
 
-void DC_InvalidateRange(void *addr, u32 size);
-void DC_StoreRange(const void *addr, u32 size);
-
-int WM_SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *sendData, u16 size, u16 destBitmap, u16 port, u16 prio) {
+int WM_SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *sendData, u16 size, u16 destBitmap,
+                         u16 port, u16 prio) {
     u16 ok = 1;
     WMStatus *st = GetSystemWork()->st;
     int r = WMi_CheckStateEx(2, 9, 10);

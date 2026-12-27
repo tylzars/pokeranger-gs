@@ -19,13 +19,6 @@
 
 WCMWork *gWcmWork;
 
-void WcmSetPhase(u32 phase);
-WMStatus *WMi_GetStatusAddress(void);
-void WcmConfigure(WCMConfig *config, void (*notify)(WCMNotice *));
-s32 WM_Enable(WirelessMessageCallback callback);
-void WcmInitOption(void);
-u32 OS_IsAlarmAvailable(void);
-
 s32 WCM_Init(WCMWork *buf, u32 len) {
     u32 savedInterrupts;
 

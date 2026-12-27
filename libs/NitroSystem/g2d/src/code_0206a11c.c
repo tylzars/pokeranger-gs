@@ -2,8 +2,6 @@
 #include "code_02068b4c.h"
 #include "sprite_animation_control.h"
 
-s32 NNS_G2dResetAnimCtrlState(struct NNSG2dAnimController *a0);
-
 void RelocateOffsetTable(struct ExtendedCellAttrBank *table) {
     u16 i;
 

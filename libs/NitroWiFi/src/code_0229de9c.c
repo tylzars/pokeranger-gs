@@ -1,14 +1,9 @@
 #include "code_0229de9c.h"
 #include "code_0229ddd4.h"
-
-void CPS_SocDup(OSThread *thread);
-void CPS_SocDatagramMode(void);
-void CPS_SocRegister(void *socket);
-s32 SOCLi_UdpRecvCallback(void *data, u32 length, SOCLSocket *socket);
-void CPS_SocUse(void);
-void CPS_SetUdpCallback(ConnectionReceiveFn callback);
-SOCLSocket *SOCLi_StartupSocket(SOCLSocketParam *param);
-SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
+#include "tcp_ip_stack.h"
+#include "code_0229ea30.h"
+#include "code_0229df4c.h"
+#include "code_0229dc6c.h"
 
 s32 SOCL_CreateSocket(SOCLSocketParam *param) {
     SOCLSocket *sockObj;

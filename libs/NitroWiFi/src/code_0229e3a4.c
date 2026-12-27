@@ -10,8 +10,6 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "socket_runtime.h"
 
-u32 OS_GetProcMode(void);
-
 s32 SOCLi_BindCallBack(SOCLiCommandPacket *packet) {
     SOCLSocket *sockObj;
     SOCLiSocketRecvCommandPipe *inPipe;
@@ -93,8 +91,6 @@ s32 SOCL_ReadFrom(SOCLSocket *socketHandle, void *buffer, unsigned int length, u
     OS_UnlockMutex(&inPipe->mCommandPipe.mInUse);
     return result;
 }
-
-s32 SOCLi_ConsumeBuffer(SOCLSocket *socket);
 
 s32 SOCLi_ReadAndConsumeBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 *remotePort, u32 *remoteIp,
                                s32 isBlocking, s32 flags) {

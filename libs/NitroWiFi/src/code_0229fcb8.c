@@ -2,8 +2,6 @@
 #include "code_0229f740.h"
 #include "code_0229de9c.h"
 
-s32 SOCL_Connect(SOCLSocket *socket, u16 remotePort, u32 peerAddr);
-s32 SOCL_Bind(SOCLSocket *socket, u16 ownPort);
 SOCLSocket *SOCLiSocketList;
 SOCLSocket *SOCLiSocketListTrash;
 SOCLSocketParam gUdpSendSocketParam = {2, 0, 0, 0, 0x5ea, 0, 0, 0x6eb, 0, {0, 0, 0}, {0x800, 0xd, 0x20}};
@@ -13,7 +11,6 @@ SOCLSocketParam SOCLSocketParamTCP = {
 SOCLSocketParam SOCLSocketParamUDP = {
     SOCKET_MODE_DATAGRAM_RECEIVE, 1, 0x5c0, 1, 0, 0, 0, 0, 0x800, {0x800, 0xc, 0x20}, {0, 0, 0},
 };
-SOCLSocket **SOCLi_SocketGetNextPtr(SOCLSocket **head, SOCLSocket *node);
 
 BOOL SOCL_SocketIsInvalid(SOCLSocket *socket) {
     if ((s32) socket <= 0 || SOCLi_SocketGetNextPtr(&SOCLiSocketList, socket) == NULL) {

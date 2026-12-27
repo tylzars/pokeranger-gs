@@ -8,8 +8,6 @@
 #include "code_02274288.h"
 #include "ov004/code_022752ec_ov004.h"
 
-RTCResult RTC_GetDate(RTCDate *date);
-
 BOOL DWCi_AUTH_RemakeWiFiID(DWCWiFiInfo *info) {
     u8 vendor;
     u32 macLow;

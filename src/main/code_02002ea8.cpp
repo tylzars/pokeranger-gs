@@ -2,8 +2,6 @@
 #include "main/code_020023ac.h"
 #include "code_0207a20c.h"
 
-struct UncompReadBuffer gUncompReadBuffer __attribute__((aligned(32)));
-
 void UncompStream::Start(FSFile *file, s32 compression, void *dest, s32 chunkSize) {
     s32 type;
 

@@ -3,12 +3,9 @@
 #include "code_0207a7c0.h"
 #include "sound_main_init_and_channel_locks.h"
 #include "code_0206ca24.h"
+#include "code_0206c91c.h"
 
-void EndSleep(void);
-void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);
-void NNSi_SndCaptureInit(void);
 struct SndSystemWork gSndSystemWork __attribute__((aligned(32)));
-void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);
 
 void NNS_SndInit(void) {
     if (gSndSystemWork.mInitialized != 0) {
