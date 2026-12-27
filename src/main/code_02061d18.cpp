@@ -454,7 +454,7 @@ s32 func_02062810(s32 a0) {
 
     v1 = data_020bd4c0.mUnk_00.func_0202272c();
     if (a0 >= 0 && a0 < v1) {
-        return (s16) * (s32 *) data_020bd4c0.func_0205f578(a0);
+        return (s16) data_020bd4c0.func_0205f578(a0)->mUnk_00;
     }
     return -1;
 }
