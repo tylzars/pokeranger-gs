@@ -10,7 +10,7 @@ class IDrawableListener;
 struct Unk01ff8050B;
 class CActorDLCell;
 struct Unkov003_02103460;
-class CCaptureActorDataManage;
+class CActorDataManage;
 
 class CSkyActor : public CActor {
 public:
@@ -33,7 +33,7 @@ public:
     virtual void func_v3();
     virtual void func_v5(s32 a1, s32 a2);
     s32 func_ov003_0210a634(struct Vec3 *a1);
-    void func_ov003_0210a90c(CCaptureActorDataManage *a1, s32 a2, s32 a3, s32 a4);
+    void func_ov003_0210a90c(CActorDataManage *a1, s32 a2, s32 a3, s32 a4);
     s32 func_ov003_0210a67c(struct Vec3 *a1);
     void func_ov003_0210a6ac(s32 a1, s32 a2);
     void func_ov003_0210a704();
@@ -62,7 +62,7 @@ public:
     /* 218 */ s32 mUnk_218;
     /* 21c */ s32 mUnk_21c;
     /* 220 */ s32 mUnk_220;
-    /* 224 */ CCaptureActorDataManage *mUnk_224;
+    /* 224 */ CActorDataManage *mUnk_224;
     /* 228 */ s32 mUnk_228;
     /* 22c */ s32 mUnk_22c;
     /* 230 */ s32 mUnk_230;

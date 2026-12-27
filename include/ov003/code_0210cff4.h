@@ -10,8 +10,8 @@ class CSkyPlayer;
 struct Unk020031ac;
 
 struct Unkov003_02122cd8;
-class CCaptureActorDataManage;
+class CActorDataManage;
 
-void func_ov003_0210d70c(class CSkyPlayer *a0, struct Unkov003_02122cd8 *a1, CCaptureActorDataManage *a2);
+void func_ov003_0210d70c(class CSkyPlayer *a0, struct Unkov003_02122cd8 *a1, CActorDataManage *a2);
 
 struct Unkov003_021044a0B;

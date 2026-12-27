@@ -939,7 +939,7 @@ static inline CActor *GetIconActor(CActorIcon *icon, s32 i) {
     return i < 2 ? &icon->mUnk_04[i] : 0;
 }
 
-void func_ov003_0210d70c(CSkyPlayer *actor, Unkov003_02122cd8 *a1, CCaptureActorDataManage *a2) {
+void func_ov003_0210d70c(CSkyPlayer *actor, Unkov003_02122cd8 *a1, CActorDataManage *a2) {
     s32 v3;
     CSkyContext *v2;
 

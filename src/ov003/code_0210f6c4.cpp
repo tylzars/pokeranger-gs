@@ -119,7 +119,7 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
     v1 = (CSkyEnemyObject *) func_02012dd0(a1);
     if (v1) {
         v2 = (*(Unkov003_02123148_3 *) &data_ov003_02123148).mUnk_00;
-        v1->func_ov003_0210a90c((CCaptureActorDataManage *) &v2->mUnk_18.mUnk_274.mUnk_b7c, a2, a7, 5);
+        v1->func_ov003_0210a90c(&v2->mUnk_18.mUnk_274.mUnk_b7c, a2, a7, 5);
         v1->mUnk_1e8 = 0;
         v1->mUnk_1e8 = v1->mUnk_1e8 | 0x88 | 0x2000000;
         v1->func_v5(1, 0);

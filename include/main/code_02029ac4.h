@@ -107,7 +107,7 @@ public:
     CSkyEnvEffectManage()
         : mUnk_14(0xa), mUnk_18(0), mUnk_1c(0x200000), mUnk_20(0), mUnk_24(0x80000), mUnk_30(-0x80000), mUnk_34(0),
           mUnk_40(0) {}
-    void func_ov003_0210ec64(class CCaptureActorDataManage *a1);
+    void func_ov003_0210ec64(class CActorDataManage *a1);
     void func_ov003_0210ee24();
     void func_ov003_0210ee84();
     virtual ~CSkyEnvEffectManage() {}

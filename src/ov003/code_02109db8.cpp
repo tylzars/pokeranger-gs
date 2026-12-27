@@ -44,7 +44,7 @@ CSkyActor::CSkyActor()
     mUnk_1f0 = 0;
 }
 
-static inline s32 func_ov003_0210a16c_inline(CCaptureActorDataManage *a0) {
+static inline s32 func_ov003_0210a16c_inline(CActorDataManage *a0) {
     return a0->mUnk_14 != 0 || a0->mUnk_34 != 0;
 }
 
@@ -220,7 +220,7 @@ void CSkyActor::func_ov003_0210a74c(Unk020031ac *a1, Unk020031ac *a2) {
     a2->mUnk_04 = a2->mUnk_04 + ((s32) (((s64) v11 * v6 + 0x800) >> 12) + (s32) (((s64) v12 * v7 + 0x800) >> 12));
 }
 
-void CSkyActor::func_ov003_0210a90c(CCaptureActorDataManage *a1, s32 a2, s32 a3, s32 a4) {
+void CSkyActor::func_ov003_0210a90c(CActorDataManage *a1, s32 a2, s32 a3, s32 a4) {
     mUnk_224 = a1;
     mUnk_218 = a2;
     mUnk_21c = a3;

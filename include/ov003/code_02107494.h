@@ -14,7 +14,7 @@ struct Unk020a1e78;
 class CStaffrollContext;
 class CSkyContext;
 
-class CCaptureActorDataManage;
+class CActorDataManage;
 class CSkyDirectionActor;
 class CSkyObjMessage : public CActor {
 public:
@@ -58,7 +58,7 @@ public:
     UnkStruct_02113da0();
     ~UnkStruct_02113da0();
     void func_ov003_02113f38();
-    void func_ov003_02113f84(CCaptureActorDataManage *a1);
+    void func_ov003_02113f84(CActorDataManage *a1);
     void func_ov003_02113f94(s32 a1);
     void func_ov003_02114090();
     void func_ov003_021140b8(s32 a1, s32 a2);

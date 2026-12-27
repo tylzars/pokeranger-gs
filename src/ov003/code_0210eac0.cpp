@@ -34,7 +34,7 @@ CActor *CSkyEnvEffectManage::func_v8() {
     return new CSkyEnvEffect;
 }
 
-void CSkyEnvEffectManage::func_ov003_0210ec64(CCaptureActorDataManage *a1) {
+void CSkyEnvEffectManage::func_ov003_0210ec64(CActorDataManage *a1) {
     struct Unk02010668 *v1;
     u32 v2;
     CSkyEnvEffect *v3;

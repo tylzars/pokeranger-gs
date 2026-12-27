@@ -1,5 +1,7 @@
 #pragma once
 
+#include "ov002/code_020d6408_types.h"
+
 #include "unk_plain_types.h"
 #include "ov003/code_0210eac0.h"
 
@@ -22,23 +24,6 @@ struct Unk02001fa4_5 {
     /* 64 */ s32 mUnk_64;
     /* 68 */ s32 mUnk_68;
     /* 6c */ u8 pad_6c[0x74];
-};
-
-struct Unk0200e470_4 {
-    /* 000 */ struct Unk020a1e78 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ struct Unk02001fa4_5 mUnk_1c;
-    /* 0fc */ u8 pad_fc[0x40];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ u8 pad_140[0x94];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ u8 pad_1d8[0x10];
-    /* 1e8 */ s32 mUnk_1e8;
 };
 
 struct Unkov003_02113f94B_2 {
@@ -72,8 +57,8 @@ struct Unkov003_02113f94B_2 {
     /* 0a70 */ CSkyColorFilter mUnk_a70;
     /* 0a98 */ struct Unkov003_02102b7cB mUnk_a98;
     /* 0b54 */ u8 pad_b54[0x28];
-    /* 0b7c */ struct Unk0200e470_4 mUnk_b7c;
-    /* 0d68 */ u8 pad_d68[0x28c];
+    /* 0b7c */ CActorDataManage mUnk_b7c;
+    /* 0bb4 */ u8 pad_bb4[0x440];
     /* 0ff4 */ s32 mUnk_ff4;
     /* 0ff8 */ u8 pad_ff8[0xcd8];
     /* 1cd0 */ s32 mUnk_1cd0;

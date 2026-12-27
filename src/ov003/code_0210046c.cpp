@@ -389,7 +389,7 @@ void CSkyContext::func_v5() {
     (*(Unkov003_02123148 *) &data_ov003_02123148).mUnk_00 = 0;
 }
 
-static inline BOOL func_ov003_02100de4_inline(CCaptureActorDataManage *a0) {
+static inline BOOL func_ov003_02100de4_inline(CActorDataManage *a0) {
     return a0->mUnk_14 || a0->mUnk_34;
 }
 
@@ -506,7 +506,7 @@ void CSkyContext::InitBase(s32 a1) {
     data_020b6468.func_02022f5c();
     ((CTutorialManage *) &data_020c15a8)->func_02012fe4();
     mUnk_d24.mUnk_00 = data_ov003_02122cd8;
-    CCaptureActorDataManage *v5 = (CCaptureActorDataManage *) &mUnk_e08;
+    CActorDataManage *v5 = &mUnk_e08;
     mUnk_e54->func_ov003_0210ec64(v5);
     data_020bd31c->func_02058300(1, (class CFieldStationedActorDataManage *) &mUnk_e08, 0);
     data_020bd31c->func_020586c8();
@@ -533,12 +533,12 @@ void CSkyContext::InitBase(s32 a1) {
         v5->func_0200e724(data_ov003_02119788[i], -1, 5, 0, 0, 0, 0, 0, 0);
     }
     if (mUnk_2250 == 0) {
-        func_ov003_0210d70c(&mUnk_18, &data_ov003_02122cd8[0], (CCaptureActorDataManage *) &mUnk_e08);
+        func_ov003_0210d70c(&mUnk_18, &data_ov003_02122cd8[0], &mUnk_e08);
         mUnk_e58->func_ov003_0210f6e0(&data_ov003_02122cd8[0]);
         mUnk_e60.func_ov003_02113f38();
-        mUnk_e60.func_ov003_02113f84((CCaptureActorDataManage *) &mUnk_e08);
+        mUnk_e60.func_ov003_02113f84(&mUnk_e08);
         mUnk_128c.func_ov003_02114a88();
-        mUnk_128c.func_ov003_02114ab0(0x1f, (CCaptureActorDataManage *) &mUnk_e08);
+        mUnk_128c.func_ov003_02114ab0(0x1f, &mUnk_e08);
         data_020b6468.func_02023648(5);
         data_020b6468.func_020266bc(5, -1);
         data_020b6468.func_02026408(5, 0, -1);
@@ -556,7 +556,7 @@ void CSkyContext::InitBase(s32 a1) {
         mUnk_df4.func_ov003_02112be4(1);
     } else {
         data_ov003_02122cd8->func_ov003_02100378(2, 0, 0);
-        func_ov003_0210d70c(&mUnk_18, &data_ov003_02122cd8[2], (CCaptureActorDataManage *) &mUnk_e08);
+        func_ov003_0210d70c(&mUnk_18, &data_ov003_02122cd8[2], &mUnk_e08);
         data_ov003_02122cd8->func_ov003_02100378(3, 0, 0);
         struct Unkov003_02122cd8 *v2 = &data_ov003_02122cd8[3];
         v2->mUnk_00 |= 0xa;

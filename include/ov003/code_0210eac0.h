@@ -6,7 +6,7 @@
 
 class CSkyEnvEffectManage;
 
-class CCaptureActorDataManage;
+class CActorDataManage;
 
 #include "main/code_0200fbcc.h"
 #include "main/code_02011414.h"

@@ -43,7 +43,7 @@ void UnkStruct_ov003_02114138::func_ov003_02114a94() {
 
 void func_ov003_02114aac(UnkStruct_ov003_02114138 *a0) {}
 
-void UnkStruct_ov003_02114138::func_ov003_02114ab0(s32 a1, CCaptureActorDataManage *a2) {
+void UnkStruct_ov003_02114138::func_ov003_02114ab0(s32 a1, CActorDataManage *a2) {
     s32 v1;
     Unk02010668 *v2;
     Unk02010668 *v3;

@@ -24,7 +24,7 @@ CSkyShadow::~CSkyShadow() {}
 
 void CSkyShadow::func_ov003_0210b448(CSkyActor *a1, struct Unkov003_02122cd8 *a2) {
     mUnk_258 = a1;
-    func_ov003_0210a90c((CCaptureActorDataManage *) &data_ov003_02123148->mUnk_e08, 0x18dd, -1, 5);
+    func_ov003_0210a90c(&data_ov003_02123148->mUnk_e08, 0x18dd, -1, 5);
     func_v5(1, 0);
     mUnk_13c = 0x10;
     mUnk_148.mUnk_8a = 6;

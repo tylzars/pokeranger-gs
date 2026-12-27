@@ -49,7 +49,7 @@ void CStaffrollContext::func_v5() {
     data_ov003_02123148 = 0;
 }
 
-static inline s32 func_ov003_02118cf8_inline(CCaptureActorDataManage *a0) {
+static inline s32 func_ov003_02118cf8_inline(CActorDataManage *a0) {
     return a0->mUnk_14 != 0 || a0->mUnk_34 != 0;
 }
 
@@ -73,7 +73,7 @@ void CStaffrollContext::func_v1(s32 a1) {
     if (mUnk_2278 != 0 && mUnk_2278->func_0200937c() == 1) {
         mUnk_2278 = 0;
     }
-    CCaptureActorDataManage *v1 = (CCaptureActorDataManage *) &mUnk_e08;
+    CActorDataManage *v1 = &mUnk_e08;
     if (func_ov003_02118cf8_inline(v1)) {
         mUnk_e08.func_0200eb58();
     }
@@ -109,12 +109,12 @@ extern u8 data_ov003_0211dd6c[];
 
 void CStaffrollContext::InitBase(s32 a1) {
     s32 v1;
-    CCaptureActorDataManage *v3;
+    CActorDataManage *v3;
     u32 v4;
 
     data_020b6468.func_02022f5c();
     mUnk_d24.func_ov003_0210bb3c();
-    v3 = (CCaptureActorDataManage *) &mUnk_e08;
+    v3 = &mUnk_e08;
     mUnk_e54->func_ov003_0210ec64(v3);
     mUnk_23d0.func_ov003_0211929c((Unk02009064 *) func_ov003_021019e8(0x25d8));
     data_ov003_02122cd8->func_ov003_02100378(3, 0, 0);
