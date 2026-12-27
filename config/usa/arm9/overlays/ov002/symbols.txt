@@ -256,7 +256,7 @@ _ZN22CFieldTargetClearState19func_ov002_020df450EiP11Unk020031ac kind:function(a
 _ZN22CFieldTargetClearState19func_ov002_020df634Ei kind:function(arm,size=0x4c) addr:0x020df634
 _ZN22CFieldTargetClearStateD0Ev kind:function(arm,size=0x5c) addr:0x020df680 weak
 _ZN22CFieldTargetClearStateD1Ev kind:function(arm,size=0x54) addr:0x020df6dc weak
-_ZThn4_N22CFieldTargetClearState7func_v0Eii kind:function(arm,size=0x10) addr:0x020df730 weak
+_ZThn4_N22CFieldTargetClearState7func_v0EiPv kind:function(arm,size=0x10) addr:0x020df730 weak
 _ZN20CFieldToCaptureStateC2Ev kind:function(arm,size=0x10) addr:0x020df740
 _ZN20CFieldToCaptureStateC1Ev kind:function(arm,size=0x10) addr:0x020df750
 _ZN20CFieldToCaptureState7func_v0EP13CFieldContext kind:function(arm,size=0x30c) addr:0x020df760
@@ -1394,7 +1394,7 @@ _ZN27CCommuFieldTargetClearState19func_ov002_021124b0Ev kind:function(arm,size=0
 _ZN27CCommuFieldTargetClearState19func_ov002_021124c8Ev kind:function(arm,size=0x68) addr:0x021124c8
 _ZN27CCommuFieldTargetClearStateD0Ev kind:function(arm,size=0x14) addr:0x02112530 weak
 _ZN27CCommuFieldTargetClearStateD1Ev kind:function(arm,size=0x4) addr:0x02112544 weak
-_ZThn4_N27CCommuFieldTargetClearState7func_v0Eii kind:function(arm,size=0x10) addr:0x02112548 weak
+_ZThn4_N27CCommuFieldTargetClearState7func_v0EiPv kind:function(arm,size=0x10) addr:0x02112548 weak
 _ZN30CCommuFieldPartnerPokemonState7func_v3EP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x68) addr:0x02112558
 _ZN30CCommuFieldPartnerPokemonState7func_v4EP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x4) addr:0x021125c0
 _ZN30CCommuFieldPartnerPokemonState7func_v5EP13CFieldContextP13CFieldPokemon kind:function(arm,size=0x4) addr:0x021125c4
