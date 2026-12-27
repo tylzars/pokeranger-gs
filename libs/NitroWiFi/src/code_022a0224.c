@@ -116,20 +116,11 @@ struct Unkov004_022a0394B {
     /* 73 */ u8 mFlagMode;
 };
 
-struct Unk020cfca8_5 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk020c6594 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ struct Unk020cfca8_5 *mUnk_10;
-    /* 14 */ struct Unk020cfca8_5 *mUnk_14;
-};
-
 struct Unkov004_022a0394C {
     /* 00 */ u8 pad_00[0xc4];
     /* c4 */ struct Unkov004_022a0394D *mUnk_c4;
     /* c8 */ u8 pad_c8[0x18];
-    /* e0 */ struct Unk020cfca8_5 mUnk_e0;
+    /* e0 */ OSMutex mUnk_e0;
 };
 
 struct Unkov004_022a0394D {
@@ -148,7 +139,7 @@ s32 RunSetSocketSslCommand(struct Unkov004_022a0394 *packet) {
     v1 = packet->mSocket;
     v2 = v1->mReceiveBlock;
     v3 = v2->mUnk_c4;
-    OS_LockMutex((OSMutex *) &v2->mUnk_e0);
+    OS_LockMutex(&v2->mUnk_e0);
     v4 = packet->mHttpsState;
     if (v4 != 0) {
         v3->mHttpsState = v4;
@@ -159,6 +150,6 @@ s32 RunSetSocketSslCommand(struct Unkov004_022a0394 *packet) {
         CPS_SetSsl(0);
         v3->mHttpsState = 0;
     }
-    OS_UnlockMutex((OSMutex *) &v2->mUnk_e0);
+    OS_UnlockMutex(&v2->mUnk_e0);
     return 0;
 }
