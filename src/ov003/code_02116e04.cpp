@@ -281,64 +281,20 @@ void CSkyCaptureContext::func_ov003_021173fc() {
     data_ov003_0211e228->func_ov003_020f8228(&mUnk_564);
 }
 
-struct Unkov003_02117438Z {
-    /* 00 */ u16 mUnk_00[16];
-    /* 20 */ u8 mUnk_20;
-};
-
-struct Unkov003_02117438Y {
-    /* 000 */ s32 pad_00[1];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 pad_08[2];
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 pad_18[29];
-    /* 08c */ struct Unkov003_02117438Z mUnk_8c;
-    /* 0ae */ u8 pad_ae[0x2da];
-    /* 388 */ u8 mUnk_388[0x4];
-};
-
-struct Unkov003_02117438X;
-
-struct Unkov003_02117438W {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov003_02117438V {
-    /* 00 */ struct Unkov003_02117438W mUnk_00[8];
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ u16 mUnk_4c;
-    /* 4e */ u8 mUnk_4e;
-    /* 4f */ u8 mUnk_4f;
-    /* 50 */ u8 mUnk_50;
-    /* 51 */ u8 mUnk_51;
-    /* 52 */ u8 mUnk_52;
-};
-
-struct Unkov003_02117438U {
-    /* 00 */ struct Unkov003_02117438X *mUnk_00;
-    /* 04 */ s32 pad_04[37];
-    /* 98 */ struct Unkov003_02117438V mUnk_98;
-    /* ec */ s32 mUnk_ec;
-};
-
-void func_ov003_02117438(Unkov003_02117438Y *a0) {
+void func_ov003_02117438(CSkyCaptureContext *a0) {
     s32 v1 __attribute__((aligned(4)));
     u16 *v3;
     s32 v4;
-    struct Unkov003_02117438U *v5;
-    struct Unkov003_02117438V *v6;
-    struct Unkov003_02117438W *v7;
+    CCapturePlayer *v5;
+    struct Unkov003_02117438B *v6;
+    Unk020031ac *v7;
 
-    data_ov003_0211e234->func_ov003_020d0958((CCaptureContext *) a0);
+    data_ov003_0211e234->func_ov003_020d0958(a0);
     v1 = 0;
     a0->mUnk_04 = v1;
     a0->mUnk_10 = v1;
     a0->mUnk_14 = v1;
-    struct Unkov003_02117438Z *v2 = &a0->mUnk_8c;
+    struct Unkov003_020fb8a8C *v2 = &a0->mUnk_8c;
     do {
         v2->mUnk_00[v1] = 0xffff;
         v3 = &v2->mUnk_00[v1];
@@ -347,7 +303,7 @@ void func_ov003_02117438(Unkov003_02117438Y *a0) {
     } while (v1 < 8);
     v4 = 0;
     v2->mUnk_20 = v4;
-    v5 = *(*(Unkov003_02117438U ***) &data_ov003_0211e230);
+    v5 = *(CCapturePlayer **) data_ov003_0211e230;
     v6 = &v5->mUnk_98;
     v6->mUnk_48 = v4;
     v6->mUnk_4e = v4;
@@ -366,6 +322,6 @@ void func_ov003_02117438(Unkov003_02117438Y *a0) {
     } while (v4 < 8);
     ((UnkVirtuals *) v5)->func_v12(0, 1);
     v5->mUnk_ec = 0;
-    ((CSkyRatiButton *) a0->mUnk_388)->func_ov003_021176e4();
-    ((CSkyRatiButton *) a0->mUnk_388)->func_ov003_021176f8();
+    a0->mUnk_388.func_ov003_021176e4();
+    a0->mUnk_388.func_ov003_021176f8();
 }

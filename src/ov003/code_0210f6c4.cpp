@@ -203,45 +203,6 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
     return v1;
 }
 
-struct Unk020c15a8_4 {
-    /* 000 */ CPlayerMapLocation *mUnk_00;
-    /* 004 */ u32 mUnk_04;
-    /* 008 */ CSkyEnemyObject **mUnk_08;
-    /* 00c */ u32 mUnk_0c;
-    /* 010 */ s32 *mUnk_10;
-    /* 014 */ struct Unk0200e470_6 *mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 pad_24[0x4];
-    /* 028 */ struct Unk0200e470_6 *mUnk_28;
-    /* 02c */ s32 mUnk_2c;
-    /* 030 */ u8 mUnk_30[0xc];
-    /* 03c */ u8 mUnk_3c[0x10];
-    /* 04c */ s32 mUnk_4c;
-    /* 050 */ s32 mUnk_50;
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ s32 mUnk_58;
-    /* 05c */ s32 mUnk_5c;
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ s32 mUnk_64;
-    /* 068 */ s32 mUnk_68;
-    /* 06c */ u8 pad_6c[0x3c0];
-    /* 42c */ s32 mUnk_42c;
-    /* 430 */ s32 mUnk_430;
-    /* 434 */ s32 mUnk_434[8];
-    /* 454 */ s32 mUnk_454;
-    /* 458 */ s32 mUnk_458;
-    /* 45c */ u8 mUnk_45c[0x10];
-    /* 46c */ s32 mUnk_46c;
-    /* 470 */ s32 mUnk_470;
-    /* 474 */ u8 mUnk_474[0x24];
-    /* 498 */ u8 mUnk_498[0x204];
-    /* 69c */ s8 mUnk_69c;
-    /* 69d */ u8 pad_69d[0x1f];
-    /* 6bc */ s32 mUnk_6bc;
-};
-
 struct Unk02001fa4_7 {
     /* 00 */ struct Unk020a1e78 *mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -252,7 +213,7 @@ struct Unk02001fa4_7 {
     /* 18 */ struct Unkov028_020dd188 *mUnk_18;
     /* 1c */ u8 mUnk_1c[0x14];
     /* 30 */ struct Unkov003_02126334 *mUnk_30;
-    /* 34 */ struct Unk020c15a8_4 *mUnk_34;
+    /* 34 */ class CSkyEnemyObjectManage *mUnk_34;
     /* 38 */ struct Unkov003_02126420 *mUnk_38;
     /* 3c */ s32 mUnk_3c;
     /* 40 */ u8 pad_40[0x1c];
@@ -280,7 +241,7 @@ struct Unk0200e470_6 {
     /* 1e8 */ s32 mUnk_1e8;
 };
 
-void func_ov003_0210fb5c(Unk020c15a8_4 *a0) {
+void func_ov003_0210fb5c(CSkyEnemyObjectManage *a0) {
     u32 v1 __attribute__((aligned(4)));
     CSkyEnemyObject *v2;
 
@@ -289,7 +250,7 @@ void func_ov003_0210fb5c(Unk020c15a8_4 *a0) {
         return;
     }
     do {
-        v2 = a0->mUnk_08[v1];
+        v2 = (CSkyEnemyObject *) a0->mUnk_08[v1];
         if ((*(u32 *) &v2->mUnk_1e8 & 0x8000000) != 0) {
             v2->mUnk_1e8 = (v2->mUnk_1e8 | 1 | 0x42000000) & 0xc79fffff;
             v2->mUnk_1d4 = 0xd;

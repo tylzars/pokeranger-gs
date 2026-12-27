@@ -222,7 +222,7 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     }
     mUnk_2c.func_ov003_02115c60(o);
     mUnk_2c.func_ov003_02115bac(0x1000115, 0);
-    func_ov003_02117438((struct Unkov003_02117438Y *) a->mUnk_23b0);
+    func_ov003_02117438((CSkyCaptureContext *) a->mUnk_23b0);
     data_020b617c.func_020219b4(0x55);
     data_020b617c.func_02021b1c(0x54, 0);
     mUnk_20 = SYSTEM_WORK_PTR->mVblankCount;
@@ -280,7 +280,7 @@ void CSkyCaptureBeforeState::Proc(class CSkyContext *a, s32 b) {
             if (data_020b61b0.func_02022664(0) == 0) {
                 func_ov003_02107494(a);
                 a->mUnk_222c = 0x3000c3;
-                func_ov003_0210fb5c((struct Unk020c15a8_4 *) a->mUnk_e58);
+                func_ov003_0210fb5c(a->mUnk_e58);
                 data_020b6468.func_020266dc(5, -1);
                 mUnk_1c = 0;
                 mUnk_18 = 6;

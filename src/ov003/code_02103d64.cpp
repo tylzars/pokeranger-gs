@@ -26,15 +26,7 @@
 #include "ov003/code_0210f230.h"
 #include "code_02076ecc.h"
 #include "ov002/code_0211ccb8.h"
-
-struct Unkov003_02103d64Y {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-};
+#include "main/code_0205f000.h"
 
 extern u8 data_ov003_0211cd8c[];
 
@@ -45,7 +37,7 @@ s32 func_ov003_02103d64(UnkS32x3 *a0) {
     u16 v1;
     CSkyEnemyObjectManage *v3;
     s32 v4;
-    struct Unkov003_02103d64Y *v5;
+    struct Unk0205f518 *v5;
     CSkyEnemyObject *v6;
     u8 sp10[12];
 
@@ -53,7 +45,7 @@ s32 func_ov003_02103d64(UnkS32x3 *a0) {
     v2 = a0->mUnk_00;
     v4 = a0->mUnk_08 << 0xc;
     v3 = data_ov003_02123148->mUnk_e58;
-    v5 = (Unkov003_02103d64Y *) data_020bd494.func_0205f518(v1);
+    v5 = data_020bd494.func_0205f518(v1);
     v6 = v3->func_ov003_0210f810(v2, v5->mUnk_00 + 0x6b7, v5->mUnk_08 << 0xc, v4, v5->mUnk_0a << 0xc, 5, -1);
     v6->mUnk_9c6 = v5->mUnk_04;
     v6->mUnk_9c4 = v1;

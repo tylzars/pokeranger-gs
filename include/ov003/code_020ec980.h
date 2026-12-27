@@ -5,7 +5,6 @@
 #include "main/code_0200ab40.h"
 #include "main/code_0200fbcc.h"
 
-struct Unkov003_020ec980B;
 struct Unkov003_020eb7c4;
 struct Unkov003_020ecb40;
 struct Unkov003_020ed1d0;
@@ -69,4 +68,4 @@ struct Unkov003_020ed1d0 {
     /* 3a74 */ COBJText mUnk_3a74;
 };
 
-struct Unkov003_020ec980B **func_ov003_020ec980(Unkov003_020eb7c4 *a0, Unkov003_020eb7c4 *a1);
+class CActor *func_ov003_020ec980(Unkov003_020eb7c4 *a0, Unkov003_020eb7c4 *a1);
