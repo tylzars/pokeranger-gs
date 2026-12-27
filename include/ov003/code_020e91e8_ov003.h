@@ -22,6 +22,7 @@ public:
         } while (i < 0x10);
     }
     virtual ~CCapturePokeAssist() {}
+    void func_ov003_020e9238();
     virtual void func_v2() = 0;
     virtual void func_v3() = 0;
     virtual s32 func_v4() = 0;
@@ -121,5 +122,4 @@ extern const s32 data_ov003_021196f4[7][4];
 void func_ov003_020e9210(void **a0);
 void func_ov003_020e921c(void **a0);
 s32 func_ov003_020e922c(s32 *a0, s32 a1);
-void func_ov003_020e9238(struct Unkov003_020e9238 *a0);
 s32 func_ov003_020e9b44(s32 a0, s32 a1);

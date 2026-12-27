@@ -63,15 +63,7 @@ s32 func_ov003_020e922c(s32 *a0, s32 a1) {
     return *a0 + (a1 << 4);
 }
 
-struct Unkov003_020e9238 {
-    /* 00 */ struct Unkov003_020e9238B *mUnk_00;
-    /* 04 */ u8 pad_04[0x50];
-    /* 54 */ s32 mUnk_54;
-};
-
-struct Unkov003_020e9238B;
-
-void func_ov003_020e9238(Unkov003_020e9238 *a0) {
-    a0->mUnk_54 = func_ov003_020e922c((s32 *) &data_ov003_0211e658, ((CCapturePokeAssist *) a0)->func_v10());
+void CCapturePokeAssist::func_ov003_020e9238() {
+    mUnk_54 = (struct Unkov003_020e9580D *) func_ov003_020e922c((s32 *) &data_ov003_0211e658, func_v10());
 }
 

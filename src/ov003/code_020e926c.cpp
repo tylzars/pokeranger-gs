@@ -44,14 +44,6 @@
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"
 
-struct Unkov003_020e9238 {
-    /* 00 */ struct Unkov003_020e9238B *mUnk_00;
-    /* 04 */ u8 pad_04[0x50];
-    /* 54 */ s32 mUnk_54;
-};
-
-struct Unkov003_020e9238B;
-
 Unkov003_020e92ac::Unkov003_020e92ac() {
 
     for (s32 v1 = 0; v1 < 7; v1++) {
@@ -165,7 +157,7 @@ CCapturePokeAssistMaelstrom *Unkov003_020e92ac::func_ov003_020e94d4(s32 a1, s32 
     }
     v1->mUnk_10 = (s32) mUnk_c68;
     v1->mUnk_04 = a2;
-    func_ov003_020e9238((Unkov003_020e9238 *) v1);
+    v1->func_ov003_020e9238();
     v5 = mUnk_c58;
     mUnk_c58 = v5 + 1;
     mUnk_c1c[v5] = v1;

@@ -358,10 +358,7 @@ s32 func_ov003_020ff4a0(s32 a0) {
     return v1->mUnk_02;
 }
 
-struct Unkov003_020ff4b8V {
-    /* 00 */ u8 pad_00[0x5];
-    /* 05 */ u8 mUnk_05;
-};
+s32 func_0205a868(...);
 
 s32 CCommuCaptureContext::func_ov003_020ff4b8() {
     CCommuDataManager *v1;
@@ -377,7 +374,7 @@ s32 CCommuCaptureContext::func_ov003_020ff4b8() {
     s32 v11;
     s32 v12;
     s32 v13;
-    struct Unkov003_020ff4b8V *v14;
+    struct Unkov003_0211de30 *v14;
     s32 v15;
     s32 v16;
     s32 v17;
@@ -443,11 +440,10 @@ s32 CCommuCaptureContext::func_ov003_020ff4b8() {
                 case 8: {
                     v13 = func_v21();
                     MIi_CpuCopyFast(&data_020b874c.mUnk_d98[v11], func_v20(), v13);
-                    v14 = (Unkov003_020ff4b8V *) func_v20();
+                    v14 = func_v20();
                     v15 = 0;
                     for (v16 = 0; v16 < 4; v16++) {
-                        v17 = v14->mUnk_05;
-                        v14++;
+                        v17 = v14->mUnk_04[v16].mUnk_01;
                         if (v17 != 0) {
                             v15 |= (u8) (1 << v16);
                         }
