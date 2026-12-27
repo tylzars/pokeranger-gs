@@ -67,8 +67,8 @@ void CCaptureRewardState::Proc(CCaptureContext *context, s32 frames) {
     ProcMain(context, frames, gCaptureCommandManage, command);
 }
 
-s32 CCaptureRewardState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
-                                  u8 *command) {
+BOOL CCaptureRewardState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
+                                   u8 *command) {
     s32 state;
 
     state = mRewardState;

@@ -70,8 +70,8 @@ void CCaptureRunawayState::Proc(CCaptureContext *context, s32 frames) {
     ProcMain(context, frames, gCaptureCommandManage, &command);
 }
 
-s32 CCaptureRunawayState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
-                                   CaptureCommand *command) {
+BOOL CCaptureRunawayState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
+                                    CaptureCommand *command) {
     s32 runawayFrames;
 
     runawayFrames = mRunawayFrames + 1;

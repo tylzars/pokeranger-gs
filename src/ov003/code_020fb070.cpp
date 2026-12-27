@@ -122,8 +122,8 @@ void CCaptureResultState::Proc(CCaptureContext *context, s32 frames) {
     ProcMain(context, frames, gCaptureCommandManage, (CaptureResultCommand *) command);
 }
 
-s32 CCaptureResultState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
-                                  CaptureResultCommand *command) {
+BOOL CCaptureResultState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
+                                   CaptureResultCommand *command) {
     s32 state;
     u32 waitFrames;
     CCapturePlayer *player;

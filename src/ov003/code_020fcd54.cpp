@@ -40,8 +40,8 @@
 #include "gx_inlines.h"
 #include "fx_mtx44.h"
 
-s32 CCaptureIntrusionState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
-                                     u8 *command) {
+BOOL CCaptureIntrusionState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
+                                      u8 *command) {
     s32 i;
     s32 j;
     s32 newPlayerMask;
@@ -192,7 +192,7 @@ void InitCaptureIntrusionIcon(CaptureIntrusionIcon *icon, CaptureCommuNotice *no
     SetCaptureIntrusionIconState(icon, CAPTURE_INTRUSION_ICON_HIDDEN);
 }
 
-s32 IsCaptureIntrusionIconFree(s32 *state) {
+BOOL IsCaptureIntrusionIconFree(s32 *state) {
     return *state == CAPTURE_INTRUSION_ICON_HIDDEN;
 }
 
@@ -278,7 +278,7 @@ void SetCaptureIntrusionIconState(CaptureIntrusionIcon *icon, s32 state) {
     icon->mState = state;
 }
 
-s32 CCaptureIntrusionState::IsIntrusionFinished(CCaptureContext *context) {
+BOOL CCaptureIntrusionState::IsIntrusionFinished(CCaptureContext *context) {
     if (IsCaptureHost() != FALSE) {
         return context->AreMembersReady();
     }
@@ -288,7 +288,7 @@ s32 CCaptureIntrusionState::IsIntrusionFinished(CCaptureContext *context) {
     return context->mHostStateArg == 0;
 }
 
-s32 CCaptureIntrusionState::HasHostFinished(CCaptureContext *context) {
+BOOL CCaptureIntrusionState::HasHostFinished(CCaptureContext *context) {
     if (context->mHostState != CAPTURE_STATE_INTRUSION) {
         return TRUE;
     }
@@ -307,7 +307,7 @@ void CCaptureDataChangeState::Proc(CCaptureContext *context, s32 frames) {
     ProcMain(context);
 }
 
-s32 CCaptureDataChangeState::ProcMain(CCaptureContext *context) {
+BOOL CCaptureDataChangeState::ProcMain(CCaptureContext *context) {
     s32 state;
     CBinaryFileLoadManage *loadManage;
     BOOL isLoading;

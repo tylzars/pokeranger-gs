@@ -30,8 +30,8 @@ public:
     virtual s32 UpdateAfterVBlank();
     virtual void Draw();
     virtual void Leave(class CCaptureContext *context);
-    s32 ProcMain(CCaptureContext *context, s32 frames, class CCaptureCommandManage *commandManage,
-                 struct CaptureBrowserCommand *command);
+    BOOL ProcMain(CCaptureContext *context, s32 frames, class CCaptureCommandManage *commandManage,
+                  struct CaptureBrowserCommand *command);
 
     /* 008 */ struct LoadedMessageFile *mMessageFile;
     /* 00c */ struct Unkov003_020fb8a8C *mAddList;

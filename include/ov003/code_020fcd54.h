@@ -19,7 +19,7 @@ public:
     virtual void Proc(CCaptureContext *context, s32 frames);
     virtual void Draw();
     virtual void Leave(class CCaptureContext *context);
-    s32 ProcMain(CCaptureContext *context);
+    BOOL ProcMain(CCaptureContext *context);
 
     /* 08 */ u16 mChangeFrames;
     /* 0a */ u8 mChangeState;
@@ -28,6 +28,6 @@ public:
 void InitCaptureIntrusionIcon(struct CaptureIntrusionIcon *icon, struct CaptureCommuNotice *notice, s32 index,
                               struct CG2DCell *cell, Vec2 start, Vec2 target);
 void StartCaptureIntrusionIcon(CaptureIntrusionIcon *icon, s32 aid);
-s32 IsCaptureIntrusionIconFree(s32 *state);
+BOOL IsCaptureIntrusionIconFree(s32 *state);
 void UpdateCaptureIntrusionIcon(CaptureIntrusionIcon *icon);
 void SetCaptureIntrusionIconState(struct CaptureIntrusionIcon *icon, s32 state);

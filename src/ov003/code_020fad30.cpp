@@ -71,8 +71,8 @@ void CCaptureLoseState::Proc(CCaptureContext *context, s32 frames) {
     ProcMain(context, frames, gCaptureCommandManage, &command);
 }
 
-s32 CCaptureLoseState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
-                                CaptureCommand *command) {
+BOOL CCaptureLoseState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
+                                 CaptureCommand *command) {
     s32 state;
     s32 waitFrames;
     s32 fadeFrames;

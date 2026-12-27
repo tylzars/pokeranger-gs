@@ -14,7 +14,7 @@ class CCaptureCommandManage;
 class CCaptureNormalState : public CCaptureState {
 public:
     CCaptureNormalState();
-    s32 ProcMain(CCaptureContext *context, s32 frames, class CCaptureCommandManage *commandManage, s32 *command);
+    BOOL ProcMain(CCaptureContext *context, s32 frames, class CCaptureCommandManage *commandManage, s32 *command);
     virtual void Init(CCaptureContext *context);
     virtual void Proc(CCaptureContext *context, s32 frames);
     virtual void Draw();
@@ -26,7 +26,7 @@ public:
 class CCaptureWinState : public CCaptureState {
 public:
     CCaptureWinState();
-    s32 ProcMain(CCaptureContext *context, s32 frames, class CCaptureCommandManage *commandManage, u8 *command);
+    BOOL ProcMain(CCaptureContext *context, s32 frames, class CCaptureCommandManage *commandManage, u8 *command);
     virtual void Init(CCaptureContext *context);
     virtual void Proc(CCaptureContext *context, s32 frames);
     virtual void Draw();
@@ -38,7 +38,7 @@ struct CaptureCommand;
 class CCaptureLoseState : public CCaptureState {
 public:
     CCaptureLoseState();
-    s32 ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage, CaptureCommand *command);
+    BOOL ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage, CaptureCommand *command);
     virtual void Init(CCaptureContext *context);
     virtual void Proc(CCaptureContext *context, s32 frames);
     virtual void Draw();
@@ -52,7 +52,7 @@ public:
 class CCaptureRunawayState : public CCaptureState {
 public:
     CCaptureRunawayState();
-    s32 ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage, CaptureCommand *command);
+    BOOL ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage, CaptureCommand *command);
     virtual void Init(CCaptureContext *context);
     virtual void Proc(CCaptureContext *context, s32 frames);
     virtual void Draw();
@@ -64,7 +64,7 @@ public:
 class CCaptureRewardState : public CCaptureState {
 public:
     CCaptureRewardState();
-    s32 ProcMain(CCaptureContext *context, s32 frames, class CCaptureCommandManage *commandManage, u8 *command);
+    BOOL ProcMain(CCaptureContext *context, s32 frames, class CCaptureCommandManage *commandManage, u8 *command);
     virtual void Init(CCaptureContext *context);
     virtual void Proc(CCaptureContext *context, s32 frames);
     virtual void Draw();
@@ -84,8 +84,8 @@ public:
     virtual s32 UpdateAfterVBlank();
     virtual void Draw();
     virtual void Leave(class CCaptureContext *context);
-    s32 ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
-                 struct CaptureResultCommand *command);
+    BOOL ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
+                  struct CaptureResultCommand *command);
 
     /* 008 */ class CCapturePlayer *mPlayer;
     /* 00c */ BOOL mIsBlinkLit;

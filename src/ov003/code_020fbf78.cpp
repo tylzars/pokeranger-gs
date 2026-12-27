@@ -137,8 +137,8 @@ static inline CCapturePlayer *func_ov003_020fc174_inline() {
     return NULL;
 }
 
-s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
-                                        u8 *command) {
+BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
+                                         u8 *command) {
     CCapturePlayer *player;
     BOOL canRecover;
     struct CaptureOutcome *outcome;
@@ -251,7 +251,7 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, CC
     return FALSE;
 }
 
-s32 CCaptureCheckReleaseState::UpdateRecovery(CCaptureContext *context) {
+BOOL CCaptureCheckReleaseState::UpdateRecovery(CCaptureContext *context) {
     s32 newValue;
     s32 i;
     CCapturePlayer *player;
@@ -346,7 +346,7 @@ s32 CCaptureCheckReleaseState::UpdateRecovery(CCaptureContext *context) {
     return FALSE;
 }
 
-s32 CCaptureCheckReleaseState::UpdatePokemonMoveOff() {
+BOOL CCaptureCheckReleaseState::UpdatePokemonMoveOff() {
     s32 step;
     CActor *startActor;
     CActor *yActor;

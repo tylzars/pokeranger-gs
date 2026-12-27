@@ -106,8 +106,8 @@ void CCaptureNormalState::Proc(CCaptureContext *context, s32 frames) {
     ProcMain(context, frames, gCaptureCommandManage, command);
 }
 
-s32 CCaptureNormalState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
-                                  s32 *command) {
+BOOL CCaptureNormalState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
+                                   s32 *command) {
     CCapturePokemonManage *pokemonManage = gCapturePokemonManage;
     struct CapturePlayerManage *playerManage = gCapturePlayerManage;
     ActorIterator iterator;

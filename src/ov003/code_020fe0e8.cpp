@@ -116,14 +116,14 @@ s32 AllowScriptedChargeSyscall(void) {
     return 0;
 }
 
-s32 IsCaptureNotStartedSyscall(void) {
+BOOL IsCaptureNotStartedSyscall(void) {
     BOOL isStarted;
 
     isStarted = gCurrentCaptureContext->mProgress >= 3;
     return isStarted == FALSE;
 }
 
-s32 IsCaptureNotEndedSyscall(void) {
+BOOL IsCaptureNotEndedSyscall(void) {
     BOOL isEnded;
 
     isEnded = gCurrentCaptureContext->mProgress >= 4;
@@ -180,7 +180,7 @@ s32 SetScriptedRecoverySyscall(s32 *args) {
     return 0;
 }
 
-s32 IsStylerLineDrawnSyscall(void) {
+BOOL IsStylerLineDrawnSyscall(void) {
     CCapturePlayer *player;
     s32 i;
     CapturePlayerManage *playerManage;

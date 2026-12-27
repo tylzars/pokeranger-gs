@@ -74,8 +74,8 @@ void CCaptureWinState::Proc(CCaptureContext *context, s32 frames) {
     ProcMain(context, frames, gCaptureCommandManage, command);
 }
 
-s32 CCaptureWinState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
-                               u8 *command) {
+BOOL CCaptureWinState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
+                                u8 *command) {
     s32 unused;
     BonusPointsDisplay *bonusDisplay;
 

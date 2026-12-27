@@ -89,8 +89,8 @@ static inline BOOL func_ov003_020fb8a8_inline2(ObjFiles *a0) {
     return a0->mPaletteFile.mFileLoadState == 5;
 }
 
-s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
-                                      CaptureBrowserCommand *command) {
+BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
+                                       CaptureBrowserCommand *command) {
     gTouchInput.GetTouchPanel();
     switch (mState) {
         case 0:

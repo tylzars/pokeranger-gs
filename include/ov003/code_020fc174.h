@@ -16,9 +16,9 @@ class CCaptureCheckReleaseState : public CCaptureState {
 public:
     CCaptureCheckReleaseState();
     ~CCaptureCheckReleaseState() {}
-    s32 ProcMain(CCaptureContext *context, s32 frames, class CCaptureCommandManage *commandManage, u8 *command);
-    s32 UpdateRecovery(CCaptureContext *context);
-    s32 UpdatePokemonMoveOff();
+    BOOL ProcMain(CCaptureContext *context, s32 frames, class CCaptureCommandManage *commandManage, u8 *command);
+    BOOL UpdateRecovery(CCaptureContext *context);
+    BOOL UpdatePokemonMoveOff();
     virtual void Init(CCaptureContext *context);
     virtual void Proc(CCaptureContext *context, s32 frames);
     virtual void Draw();
@@ -44,14 +44,14 @@ public:
     CCaptureIntrusionState();
     struct CaptureIntrusionIcon *FindFreeIcon();
     void SetIntrusionState(s32 state);
-    s32 ProcMain(CCaptureContext *context, s32 frames, class CCaptureCommandManage *commandManage, u8 *command);
+    BOOL ProcMain(CCaptureContext *context, s32 frames, class CCaptureCommandManage *commandManage, u8 *command);
     virtual void Init(CCaptureContext *context);
     virtual void Proc(CCaptureContext *context, s32 frames);
     virtual s32 UpdateAfterVBlank();
     virtual void Draw();
     virtual void Leave(class CCaptureContext *context);
-    s32 IsIntrusionFinished(class CCaptureContext *context);
-    s32 HasHostFinished(class CCaptureContext *context);
+    BOOL IsIntrusionFinished(class CCaptureContext *context);
+    BOOL HasHostFinished(class CCaptureContext *context);
 
     /* 08 */ u32 mIntrusionFrames;
     /* 0c */ s32 mIntrusionState;
