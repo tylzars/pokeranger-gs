@@ -323,7 +323,7 @@ public:
     void func_ov026_020d5314();
     virtual ~CMultiPlayPartnerSelectScene();
     virtual s32 func_v2();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v21();
     virtual void func_v22();
     virtual void func_v23();
@@ -403,7 +403,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     void func_ov015_020d1144();
     void func_ov015_020d145c(s32 a1);
     void func_ov015_020d16e4();

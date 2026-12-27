@@ -620,7 +620,7 @@ void CFieldScene::func_v6() {
 }
 
 void func_ov002_020d3758(void) {
-    SetSceneCreator(gGameSystem.mSceneManage, (CScene * (*) (s32)) func_0203e6e4);
+    SetSceneCreator(gGameSystem.mSceneManage, (CScene * (*) (s32)) CreateSceneWithCaptureToFieldP);
 }
 
 void func_ov002_020d3778(s32 a0, CScene *(*a1)(s32)) {

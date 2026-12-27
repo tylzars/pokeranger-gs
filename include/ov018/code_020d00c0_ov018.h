@@ -19,7 +19,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     void func_ov018_020d1420();
     s32 func_ov018_020d1be0();
     s32 func_ov018_020d1e54();

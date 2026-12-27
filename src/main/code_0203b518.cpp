@@ -41,57 +41,57 @@ CEnvEffectEmitPrim::CEnvEffectEmitPrim() {
 }
 
 void CEnvEffectEmitPrim::Reset() {
-    CEnvEffectEmitPrim *a0 = this;
+    CEnvEffectEmitPrim *self = this;
     s32 v1;
 
     v1 = 0;
-    a0->mUnk_04 = v1;
-    a0->mUnk_08 = 0;
-    a0->mDepthCount = 1;
-    a0->mQuadListIndex = v1;
-    a0->mVisible = v1;
-    a0->mCounter = v1;
-    a0->mTextureWidth = v1;
-    a0->mTextureHeight = v1;
-    a0->mUnk_e8 = v1;
-    a0->mIsRotated = v1;
-    a0->mHasEndPosition = v1;
-    a0->mIsStopped = TRUE;
-    a0->mVelocityY = v1;
-    a0->mVelocityX = v1;
-    a0->mState = v1;
-    a0->mShownFrames = v1;
-    a0->mStartDelayTimer = v1;
-    a0->mViewX = -0x100;
-    a0->mViewY = -0x100;
-    a0->mEndY = v1;
-    a0->mEndX = v1;
-    a0->mSortsByY = v1;
+    self->mUnk_04 = v1;
+    self->mUnk_08 = 0;
+    self->mDepthCount = 1;
+    self->mQuadListIndex = v1;
+    self->mVisible = v1;
+    self->mCounter = v1;
+    self->mTextureWidth = v1;
+    self->mTextureHeight = v1;
+    self->mUnk_e8 = v1;
+    self->mIsRotated = v1;
+    self->mHasEndPosition = v1;
+    self->mIsStopped = TRUE;
+    self->mVelocityY = v1;
+    self->mVelocityX = v1;
+    self->mState = v1;
+    self->mShownFrames = v1;
+    self->mStartDelayTimer = v1;
+    self->mViewX = -0x100;
+    self->mViewY = -0x100;
+    self->mEndY = v1;
+    self->mEndX = v1;
+    self->mSortsByY = v1;
     for (; v1 < 4; v1++) {
-        a0->mExtraAnimRecords[v1] = 0;
+        self->mExtraAnimRecords[v1] = NULL;
     }
-    a0->mFadeOutAnimRecord = 0;
+    self->mFadeOutAnimRecord = NULL;
     SetRectAndPivot(0x40, 0x40, 0x80, 0x80, ENV_PIVOT_CENTER);
 }
 
-s32 data_020a44ec[7] = {0, 1, 1, 2, 2, 3, 3};
+s32 gEmitPrimRepeatModes[7] = {0, 1, 1, 2, 2, 3, 3};
 
-s32 data_020a4508[7] = {0, 0, 3, 0, 3, 0, 3};
+s32 gEmitPrimFlipModes[7] = {0, 0, 3, 0, 3, 0, 3};
 
-void CEnvEffectEmitPrim::Setup(void *a1) {
-    struct Unk020270cc *b1 = (struct Unk020270cc *) a1;
-    struct EnvEffectParamRecord *v1 __attribute__((aligned(4)));
+void CEnvEffectEmitPrim::Setup(void *data) {
+    struct Unk020270cc *setup = (struct Unk020270cc *) data;
+    struct EnvEffectParamRecord *record __attribute__((aligned(4)));
 
-    v1 = b1->mUnk_10;
-    SetRectAndPivot(b1->mUnk_08, b1->mUnk_0c, b1->mUnk_10->mWidth, v1->mHeight, v1->mPivotMode);
-    mParamRecord = v1;
-    mTimer = v1->mDuration;
-    mAnimRecord = b1->mUnk_14;
-    mFadeOutAnimRecord = b1->mUnk_3c[1];
-    mExtraAnimRecords[3] = b1->mUnk_3c[3];
-    if (b1->mUnk_00) {
-        mTexture = b1->mUnk_00;
-        mTexturePalette = b1->mUnk_04;
+    record = setup->mUnk_10;
+    SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10->mWidth, record->mHeight, record->mPivotMode);
+    mParamRecord = record;
+    mTimer = record->mDuration;
+    mAnimRecord = setup->mUnk_14;
+    mFadeOutAnimRecord = setup->mUnk_3c[1];
+    mExtraAnimRecords[3] = setup->mUnk_3c[3];
+    if (setup->mUnk_00) {
+        mTexture = setup->mUnk_00;
+        mTexturePalette = setup->mUnk_04;
         mTextureWidth = 8 << mTexture->mWidthCode;
         mTextureHeight = 8 << mTexture->mHeightCode;
     } else {
@@ -100,13 +100,13 @@ void CEnvEffectEmitPrim::Setup(void *a1) {
     mMaterial.mTexture = mTexture;
     mMaterial.mTexturePalette = mTexturePalette;
     mMaterial.mPolygonId = 0;
-    mMaterial.mRepeatMode = data_020a44ec[mParamRecord->mUnk_18];
-    mMaterial.mFlipMode = data_020a4508[mParamRecord->mUnk_18];
+    mMaterial.mRepeatMode = gEmitPrimRepeatModes[mParamRecord->mUnk_18];
+    mMaterial.mFlipMode = gEmitPrimFlipModes[mParamRecord->mUnk_18];
     mMaterial.mPaletteIndex = 0;
-    mMaterial.mAlpha = b1->mUnk_10->mAlpha;
+    mMaterial.mAlpha = setup->mUnk_10->mAlpha;
     mMaterial.mPolygonFlags = 0;
     mMaterial.mColor = 0x7fff;
-    if (mMaterialList == 0) {
+    if (mMaterialList == NULL) {
         InitMaterial(&mMaterial);
     } else {
         BuildMaterial(&mMaterial);
@@ -116,13 +116,13 @@ void CEnvEffectEmitPrim::Setup(void *a1) {
     mQuad.mBufferSize = 0x38;
     mQuad.mUnk_14 = 0;
     mQuad.mUnk_18 = 0;
-    mQuad.mTexS = b1->mUnk_10->mTexS;
-    mQuad.mTexT = b1->mUnk_10->mTexT;
+    mQuad.mTexS = setup->mUnk_10->mTexS;
+    mQuad.mTexT = setup->mUnk_10->mTexT;
     mQuad.mWidth = mWidth;
     mQuad.mHeight = mHeight;
     mQuad.mTextureWidth = mTextureWidth;
     mQuad.mTextureHeight = mTextureHeight;
-    if (mQuadLists[0] == 0) {
+    if (mQuadLists[0] == NULL) {
         InitQuad(&mQuad, 0);
     } else {
         BuildQuad(&mQuad, 0);
@@ -131,8 +131,8 @@ void CEnvEffectEmitPrim::Setup(void *a1) {
     AdvanceTexAnimRandomly(&mTexAnim, 0x20);
     BuildQuad(&mQuad, 0);
     mAnimRecord->InitScaleAnim(&mScaleAnim);
-    mParamRecord->InitFade(&mFade, 1);
-    if ((u16) b1->mUnk_80 == 0xff) {
+    mParamRecord->InitFade(&mFade, TRUE);
+    if ((u16) setup->mUnk_80 == 0xff) {
         mSortsByY = TRUE;
     }
     if (mParamRecord->mUnk_20 != 0) {
@@ -144,7 +144,7 @@ void CEnvEffectEmitPrim::Setup(void *a1) {
         mDepthCount = 0x10;
     }
     if (mParamRecord->mUnk_26 != 0) {
-        // r0 is mUnk_26: InitPulseRamp is a free function (index, value, ...) under a member name
+        // InitPulseRamp is called with the value mUnk_26 in place of an object
         ((CEnvEffectEmitPrim *) mParamRecord->mUnk_26)->InitPulseRamp(mParamRecord->mFadeOutAlpha, &mFade, 0);
         if (mParamRecord->mUnk_27 != 0) {
             mSortsByY = TRUE;
@@ -160,22 +160,22 @@ void CEnvEffectEmitPrim::Release() {
     mTextureHeight = 0;
 }
 
-void CEnvEffectEmitPrim::Update(u32 a1) {
-    s32 b1 = a1;
-    s32 flag __attribute__((aligned(4)));
-    s32 v1;
-    s32 v5;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    Vec3 spc;
-    Vec3 sp0;
+void CEnvEffectEmitPrim::Update(u32 frameCount) {
+    s32 count = frameCount;
+    BOOL flag __attribute__((aligned(4)));
+    s32 i;
+    BOOL hitLimit;
+    s32 duration;
+    s32 stepDistance;
+    BOOL sortsByY;
+    s32 sortY;
+    Vec3 point;
+    Vec3 otherPoint;
 
-    flag = 1;
-    v1 = 0;
-    for (;; v1++) {
-        if (b1 == v1) {
+    flag = TRUE;
+    i = 0;
+    for (;; i++) {
+        if (count == i) {
             return;
         }
         if (mStartDelayTimer != 0) {
@@ -188,19 +188,19 @@ void CEnvEffectEmitPrim::Update(u32 a1) {
                 mIsDone = TRUE;
                 break;
             case ENV_PRIM_RUNNING:
-                v5 = mScaleAnim.AdvanceUniform(flag);
-                mFade.Advance(0);
-                if (mEffectId == 0x28 && v5 == 1) {
+                hitLimit = mScaleAnim.AdvanceUniform(flag);
+                mFade.Advance(FALSE);
+                if (mEffectId == 0x28 && hitLimit == TRUE) {
                     if (mAnimRecord != mExtraAnimRecords[3]) {
                         mAnimRecord = mExtraAnimRecords[3];
                         mAnimRecord->InitScaleAnim(&mScaleAnim);
                     }
                 }
-                v7 = mTimer;
-                if (v7 != 0 && mShownFrames >= v7) {
+                duration = mTimer;
+                if (duration != 0 && mShownFrames >= duration) {
                     mShownFrames = 0;
                     mState = ENV_PRIM_FADE_OUT;
-                    mParamRecord->InitFade(&mFade, 0);
+                    mParamRecord->InitFade(&mFade, FALSE);
                     if (mParamRecord->mFadeOutAnimIndex != 0) {
                         mFadeOutAnimRecord->InitScaleAnim(&mScaleAnim);
                     }
@@ -210,28 +210,28 @@ void CEnvEffectEmitPrim::Update(u32 a1) {
                 break;
             case ENV_PRIM_FADE_OUT:
                 mScaleAnim.AdvanceUniform(flag);
-                if (mFade.Advance(0) == 1) {
+                if (mFade.Advance(FALSE) == TRUE) {
                     mState = ENV_PRIM_DONE;
                     mIsDone = TRUE;
                 }
                 break;
         }
-        if (flag == 1) {
+        if (flag == TRUE) {
             mPositionX = mPositionX + mVelocityX;
             mPositionY = mPositionY + mVelocityY;
             if (mHasEndPosition == TRUE) {
-                spc.x = mVelocityX;
-                spc.y = mVelocityY;
-                spc.z = 0;
-                sp0.z = 0;
-                sp0.y = 0;
-                sp0.x = 0;
-                v8 = VEC_Distance(&spc, &sp0);
-                spc.x = mEndX;
-                spc.y = mEndY;
-                sp0.x = mPositionX;
-                sp0.y = mPositionY;
-                if (VEC_Distance(&spc, &sp0) <= v8) {
+                point.x = mVelocityX;
+                point.y = mVelocityY;
+                point.z = 0;
+                otherPoint.z = 0;
+                otherPoint.y = 0;
+                otherPoint.x = 0;
+                stepDistance = VEC_Distance(&point, &otherPoint);
+                point.x = mEndX;
+                point.y = mEndY;
+                otherPoint.x = mPositionX;
+                otherPoint.y = mPositionY;
+                if (VEC_Distance(&point, &otherPoint) <= stepDistance) {
                     mVelocityY = 0;
                     mVelocityX = 0;
                     mHasEndPosition = FALSE;
@@ -241,25 +241,25 @@ void CEnvEffectEmitPrim::Update(u32 a1) {
             }
             mX = mPositionX >> 0xc;
             mY = mPositionY >> 0xc;
-            v9 = mSortsByY;
-            if (v9 == 1) {
-                v10 = mY;
-                if (v9 == 1) {
+            sortsByY = mSortsByY;
+            if (sortsByY == TRUE) {
+                sortY = mY;
+                if (sortsByY == TRUE) {
                     if (mEffectId == 0x2e) {
-                        v10 += 0x1f;
+                        sortY += 0x1f;
                     }
                     if (mEffectId == 0x2f) {
-                        v10 += 0x1d;
+                        sortY += 0x1d;
                     }
-                    mUnk_04 = v10;
+                    mUnk_04 = sortY;
                 } else {
-                    mUnk_04 = v10;
+                    mUnk_04 = sortY;
                 }
             }
         }
         mRollAngle += mRollPerFrame;
         mRotationZ = mRollAngle;
-        if (flag == 1) {
+        if (flag == TRUE) {
             mMaterial.mAlpha = mFade.mAlpha;
             BuildMaterial(&mMaterial);
             mTexAnim.Advance();
@@ -273,60 +273,60 @@ void CEnvEffectEmitPrim::Update(u32 a1) {
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectEmitPrim::func_v3(IDrawableListener *a1) {
-    CEnvEffectEmitPrim *a0 = this;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
+void CEnvEffectEmitPrim::func_v3(IDrawableListener *listener) {
+    CEnvEffectEmitPrim *self = this;
+    s32 pivotX;
+    s32 pivotY;
+    s32 xAngleIndex;
+    s32 yAngleIndex;
+    s32 zAngleIndex;
 
-    if (a0->mQuadListSizes[0] != 0 && a0->mVisible == 1) {
-        MI_SendGXCommand(3, a0->mMaterialList, a0->mMaterialListSize);
+    if (self->mQuadListSizes[0] != 0 && self->mVisible == TRUE) {
+        MI_SendGXCommand(3, self->mMaterialList, self->mMaterialListSize);
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 0x10;
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
-        v7 = FX_Mul(a0->mPivotX * 0x1000, a0->mScaleAnim.mValues.mScaleX) >> 12;
-        v8 = FX_Mul(a0->mPivotY * 0x1000, a0->mScaleAnim.mValues.mScaleY) >> 12;
-        G3_Translate(a0->mX, a0->mY, 0);
-        if (a0->mIsRotated == TRUE) {
-            v9 = a0->mRotationX >> 4 << 1;
-            MultRotationX(FX_SinCosTable_[v9], FX_SinCosTable_[v9 + 1]);
-            v10 = a0->mRotationY >> 4 << 1;
-            MultRotationY(FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
-            v11 = a0->mRotationZ >> 4 << 1;
-            G3_RotZ(FX_SinCosTable_[v11], FX_SinCosTable_[v11 + 1]);
+        pivotX = FX_Mul(self->mPivotX * 0x1000, self->mScaleAnim.mValues.mScaleX) >> 12;
+        pivotY = FX_Mul(self->mPivotY * 0x1000, self->mScaleAnim.mValues.mScaleY) >> 12;
+        G3_Translate(self->mX, self->mY, 0);
+        if (self->mIsRotated == TRUE) {
+            xAngleIndex = self->mRotationX >> 4 << 1;
+            MultRotationX(FX_SinCosTable_[xAngleIndex], FX_SinCosTable_[xAngleIndex + 1]);
+            yAngleIndex = self->mRotationY >> 4 << 1;
+            MultRotationY(FX_SinCosTable_[yAngleIndex], FX_SinCosTable_[yAngleIndex + 1]);
+            zAngleIndex = self->mRotationZ >> 4 << 1;
+            G3_RotZ(FX_SinCosTable_[zAngleIndex], FX_SinCosTable_[zAngleIndex + 1]);
         }
-        G3_Translate(-v7, -v8, 0);
-        G3_Scale(a0->mScaleAnim.mValues.mScaleX, a0->mScaleAnim.mValues.mScaleY, 0x1000);
-        MI_SendGXCommand(3, a0->mQuadLists[0], a0->mQuadListSizes[0]);
+        G3_Translate(-pivotX, -pivotY, 0);
+        G3_Scale(self->mScaleAnim.mValues.mScaleX, self->mScaleAnim.mValues.mScaleY, 0x1000);
+        MI_SendGXCommand(3, self->mQuadLists[0], self->mQuadListSizes[0]);
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
         reg_G3X_DISP3DCNT = reg_G3X_DISP3DCNT & 0xcfef;
     }
-    if (!a1) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
-void CEnvEffectEmitPrim::SetPosition(struct Vec2 *a1, s32 a2) {
-    mPositionX = a1->mX;
-    mPositionY = a1->mY;
-    mX = a1->mX >> 0xc;
-    mY = a1->mY >> 0xc;
+void CEnvEffectEmitPrim::SetPosition(struct Vec2 *position, s32 unused) {
+    mPositionX = position->mX;
+    mPositionY = position->mY;
+    mX = position->mX >> 0xc;
+    mY = position->mY >> 0xc;
 }
 
-s32 CEnvEffectEmitPrim::func_v2(s32 a1, struct Vec2 *a2) {
-    Vec2 *p2 = a2;
-    Vec2 rp = *p2;
-    mViewX = rp.mX >> 0xc;
-    mViewY = rp.mY >> 0xc;
+s32 CEnvEffectEmitPrim::func_v2(s32 depth, struct Vec2 *camera) {
+    Vec2 *cameraPos = camera;
+    Vec2 cameraCopy = *cameraPos;
+    mViewX = cameraCopy.mX >> 0xc;
+    mViewY = cameraCopy.mY >> 0xc;
     mViewX = mViewX - 0x80;
     mViewY = mViewY - 0x60;
-    CEnvEffectBase::func_v2(a1, p2);
+    CEnvEffectBase::func_v2(depth, cameraPos);
 }
 
 void CEnvEffectEmitPrim::Start() {
@@ -347,41 +347,41 @@ void CEnvEffectEmitPrim::Stop() {
     }
 }
 
-void CEnvEffectEmitPrim::SetParams(EnvEffectParams *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void CEnvEffectEmitPrim::SetParams(EnvEffectParams *params) {
+    s32 x;
+    s32 y;
+    s32 height;
+    s32 fixedHeight;
+    s32 fixedOwnHeight;
+    s32 scaleY;
 
-    if (a1->mAngle != 0xffff) {
+    if (params->mAngle != 0xffff) {
         mIsRotated = TRUE;
-        mRotationZ = a1->mAngle;
+        mRotationZ = params->mAngle;
     }
-    v1 = a1->mPosition.mUnk_00;
-    if (v1 != 0xffff) {
-        mPositionX = v1;
-        mX = v1 >> 0xc;
+    x = params->mPosition.mUnk_00;
+    if (x != 0xffff) {
+        mPositionX = x;
+        mX = x >> 0xc;
     }
-    v2 = a1->mPosition.mUnk_04;
-    if (v2 != 0xffff) {
-        mPositionY = v2;
-        mY = v2 >> 0xc;
+    y = params->mPosition.mUnk_04;
+    if (y != 0xffff) {
+        mPositionY = y;
+        mY = y >> 0xc;
     }
-    v3 = a1->mHeight;
-    if (v3 == 0xffff) {
+    height = params->mHeight;
+    if (height == 0xffff) {
         return;
     }
-    v4 = v3 << 0xc;
-    v5 = mHeight << 0xc;
-    v6 = (((s64) v4 << 0xc) / v5);
-    mScaleAnim.mValues.mScaleY = v6;
-    mScaleAnim.mMaxScaleY = v6;
+    fixedHeight = height << 0xc;
+    fixedOwnHeight = mHeight << 0xc;
+    scaleY = (((s64) fixedHeight << 0xc) / fixedOwnHeight);
+    mScaleAnim.mValues.mScaleY = scaleY;
+    mScaleAnim.mMaxScaleY = scaleY;
 }
 
-void CEnvEffectEmitPrim::SetColor(s32 a1, s32 a2, s32 a3) {
-    CEnvEffectBase::SetColor(a1, a2, a3);
+void CEnvEffectEmitPrim::SetColor(s32 red, s32 green, s32 blue) {
+    CEnvEffectBase::SetColor(red, green, blue);
 }
 
 CEnvEffectEmitPrim::~CEnvEffectEmitPrim() {}

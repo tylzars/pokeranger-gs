@@ -44,6 +44,9 @@
 #include "main/code_02023108.h"
 #include "registers.h"
 #include "main/code_0203a9c8.h"
+// CEnvEffectEventSign.mState
+#define EVENT_SIGN_STATE_START 0
+#define EVENT_SIGN_STATE_SHOWN 1
 
 CEnvEffectEventSign::CEnvEffectEventSign() {}
 
@@ -55,8 +58,8 @@ void CEnvEffectEventSign::Reset() {
     mInstanceIndex = v1;
     mUnk_100 = v1;
     do {
-        mParamRecords[v1] = 0;
-        mAnimRecords[v1] = 0;
+        mParamRecords[v1] = NULL;
+        mAnimRecords[v1] = NULL;
         v1++;
     } while (v1 < 4);
     mParticleCount = 1;
@@ -65,38 +68,38 @@ void CEnvEffectEventSign::Reset() {
     mParticleSprites = (struct Unk0203ad40B *) (AllocMemory(mParticleCount * 0x60, 4));
 }
 
-void CEnvEffectEventSign::Setup(void *a1) {
-    struct Unk020270cc *p1 = (struct Unk020270cc *) a1;
-    s32 v1 __attribute__((aligned(4)));
+void CEnvEffectEventSign::Setup(void *data) {
+    struct Unk020270cc *setup = (struct Unk020270cc *) data;
+    s32 i __attribute__((aligned(4)));
 
-    mUnk_100 = p1->mUnk_28;
-    v1 = 0;
-    while (v1 < 4) {
-        mParamRecords[v1] = p1->mUnk_2c[v1];
-        mAnimRecords[v1] = p1->mUnk_3c[v1];
-        v1++;
+    mUnk_100 = setup->mUnk_28;
+    i = 0;
+    while (i < 4) {
+        mParamRecords[i] = setup->mUnk_2c[i];
+        mAnimRecords[i] = setup->mUnk_3c[i];
+        i++;
     }
-    SetRectAndPivot(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, ENV_PIVOT_CENTER);
-    mParamRecord = p1->mUnk_10;
-    mAnimRecord = p1->mUnk_14;
+    SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10->mWidth, setup->mUnk_10->mHeight, ENV_PIVOT_CENTER);
+    mParamRecord = setup->mUnk_10;
+    mAnimRecord = setup->mUnk_14;
     mTimer = mParamRecord->mDuration;
-    SetEffectId(p1->mUnk_74);
-    SetTexture(p1->mUnk_00, p1->mUnk_04);
-    InitMaterialAndQuad(p1->mUnk_10);
+    SetEffectId(setup->mUnk_74);
+    SetTexture(setup->mUnk_00, setup->mUnk_04);
+    InitMaterialAndQuad(setup->mUnk_10);
     mAnimRecord->InitScaleAnim(&mScaleAnim);
-    mParamRecord->InitFade(&mAlphaRamp, 1);
-    mState = 0;
+    mParamRecord->InitFade(&mAlphaRamp, TRUE);
+    mState = EVENT_SIGN_STATE_START;
     mUpdateFrames = 0;
     SetFollowsCamera(TRUE);
     mMaterial.mPolygonId = 0x30;
     InitParticles(0);
 }
 
-void CEnvEffectEventSign::Update(u32 a1) {
-    s32 v1;
+void CEnvEffectEventSign::Update(u32 frameCount) {
+    s32 i;
 
-    for (v1 = 0;; v1++) {
-        if (v1 == a1) {
+    for (i = 0;; i++) {
+        if (i == frameCount) {
             return;
         }
         Advance();
@@ -104,150 +107,150 @@ void CEnvEffectEventSign::Update(u32 a1) {
 }
 
 void CEnvEffectEventSign::Advance() {
-    struct Unk0203ad40B *v2;
-    s32 v1 __attribute__((aligned(4)));
-    s32 v3;
-    s32 v4;
+    struct Unk0203ad40B *sprite;
+    s32 i __attribute__((aligned(4)));
+    s32 state;
+    s32 onceY;
     s32 v5;
-    s32 v7;
-    s32 v8;
-    s32 v12;
-    s32 v13;
-    s32 v14;
+    s32 onceEffectId;
+    s32 onceX;
+    s32 repeatEffectId;
+    s32 repeatX;
+    s32 repeatY;
 
-    CEnvEffectBase::SetVisible(1, -1);
-    v1 = 0;
-    v2 = mParticleSprites;
-    while (v1 < mParticleCount) {
-        v2->mUnk_54.Advance(0);
-        v1++;
-        v2->mUnk_00 = v2->mUnk_54.mAlpha;
-        v2++;
+    CEnvEffectBase::SetVisible(TRUE, -1);
+    i = 0;
+    sprite = mParticleSprites;
+    while (i < mParticleCount) {
+        sprite->mUnk_54.Advance(FALSE);
+        i++;
+        sprite->mUnk_00 = sprite->mUnk_54.mAlpha;
+        sprite++;
     }
-    v3 = mState;
-    if (v3 == 0) {
+    state = mState;
+    if (state == EVENT_SIGN_STATE_START) {
         gEnvEffectManage.AddEffect(0x7d);
-        mState = 1;
+        mState = EVENT_SIGN_STATE_SHOWN;
         mUpdateFrames = 0;
-    } else if (v3 == 1) {
-        mAlphaRamp.Advance(0);
+    } else if (state == EVENT_SIGN_STATE_SHOWN) {
+        mAlphaRamp.Advance(FALSE);
         mMaterial.mAlpha = mAlphaRamp.mAlpha;
         BuildMaterial(&mMaterial);
         if (mUpdateFrames == 2) {
-            EnvEffectParams sp8c;
-            Unk020031acB sp8(*&mUnk_3c8);
-            sp8.mX = sp8.mX;
-            sp8.mY = sp8.mY;
-            v7 = GetEffectId() + 2;
-            v8 = sp8.mX;
-            v4 = sp8.mY;
-            sp8c.mPosition.mUnk_00 = v8;
-            sp8c.mPosition.mUnk_04 = v4;
-            sp8c.mEffectId = v7;
-            sp8c.mSortsByY = 0;
-            sp8c.mDrawOrder = mUnk_04 + 0x40;
-            sp8c.mPolygonId = 0x3c;
-            gEnvEffectManage.SpawnEffect(&sp8c);
+            EnvEffectParams onceParams;
+            Unk020031acB oncePosition(*&mUnk_3c8);
+            oncePosition.mX = oncePosition.mX;
+            oncePosition.mY = oncePosition.mY;
+            onceEffectId = GetEffectId() + 2;
+            onceX = oncePosition.mX;
+            onceY = oncePosition.mY;
+            onceParams.mPosition.mUnk_00 = onceX;
+            onceParams.mPosition.mUnk_04 = onceY;
+            onceParams.mEffectId = onceEffectId;
+            onceParams.mSortsByY = FALSE;
+            onceParams.mDrawOrder = mUnk_04 + 0x40;
+            onceParams.mPolygonId = 0x3c;
+            gEnvEffectManage.SpawnEffect(&onceParams);
         }
         if (mUpdateFrames % 0x30 == 0) {
-            EnvEffectParams sp10;
-            Unk020031acB sp0(*&mUnk_3c8);
-            v12 = GetEffectId() + 1;
-            v13 = sp0.mX;
-            v14 = sp0.mY;
-            sp10.mSortsByY = 0;
-            sp10.mEffectId = v12;
-            sp10.mPosition.mUnk_00 = v13;
-            sp10.mPosition.mUnk_04 = v14;
-            sp10.mDrawOrder = mUnk_04 + 0x80;
-            gEnvEffectManage.SpawnEffect(&sp10);
+            EnvEffectParams repeatParams;
+            Unk020031acB repeatPosition(*&mUnk_3c8);
+            repeatEffectId = GetEffectId() + 1;
+            repeatX = repeatPosition.mX;
+            repeatY = repeatPosition.mY;
+            repeatParams.mSortsByY = FALSE;
+            repeatParams.mEffectId = repeatEffectId;
+            repeatParams.mPosition.mUnk_00 = repeatX;
+            repeatParams.mPosition.mUnk_04 = repeatY;
+            repeatParams.mDrawOrder = mUnk_04 + 0x80;
+            gEnvEffectManage.SpawnEffect(&repeatParams);
         }
     }
     mUpdateFrames = mUpdateFrames + 1;
 }
 
-void CEnvEffectEventSign::func_v3(IDrawableListener *a1) {
-    IDrawableListener *v1 __attribute__((aligned(4)));
-    Unk0203ad40B *v3;
-    s32 v2;
-    u32 v4;
-    u32 v5;
-    s32 v6;
-    s32 v7;
-    IDrawableListener *v8;
+void CEnvEffectEventSign::func_v3(IDrawableListener *listener) {
+    IDrawableListener *keptListener __attribute__((aligned(4)));
+    Unk0203ad40B *sprite;
+    s32 i;
+    u32 spriteAlpha;
+    u32 alphaLimit;
+    s32 translateY;
+    s32 scaleY;
+    IDrawableListener *doneListener;
 
-    v1 = a1;
-    if (mQuadListSizes[0] != 0 && mVisible == 1) {
-        v2 = 0;
+    keptListener = listener;
+    if (mQuadListSizes[0] != 0 && mVisible == TRUE) {
+        i = 0;
         G3_MtxMode(3);
-        reg_G3_MTX_IDENTITY = v2;
+        reg_G3_MTX_IDENTITY = i;
         G3_MtxMode(1);
-        v3 = mParticleSprites;
-        while (v2 < mParticleCount) {
+        sprite = mParticleSprites;
+        while (i < mParticleCount) {
             G3_PushMtx();
-            v4 = v3->mUnk_00;
-            v5 = mAlpha;
-            if (v4 > v5) {
-                mMaterial.mAlpha = v5;
+            spriteAlpha = sprite->mUnk_00;
+            alphaLimit = mAlpha;
+            if (spriteAlpha > alphaLimit) {
+                mMaterial.mAlpha = alphaLimit;
             } else {
-                mMaterial.mAlpha = v4;
+                mMaterial.mAlpha = spriteAlpha;
             }
             BuildMaterial(&mMaterial);
             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
-            mQuad.mTexS = v3->mUnk_4c;
-            mQuad.mTexT = v3->mUnk_4e;
+            mQuad.mTexS = sprite->mUnk_4c;
+            mQuad.mTexT = sprite->mUnk_4e;
             BuildQuad(&mQuad, 0);
-            v6 = v3->mUnk_08;
-            G3_Translate(v3->mUnk_04, v6, 0);
-            v7 = mScaleAnim.mValues.mScaleY;
-            G3_Scale(mScaleAnim.mValues.mScaleX, v7, 0x1000);
+            translateY = sprite->mUnk_08;
+            G3_Translate(sprite->mUnk_04, translateY, 0);
+            scaleY = mScaleAnim.mValues.mScaleY;
+            G3_Scale(mScaleAnim.mValues.mScaleX, scaleY, 0x1000);
             MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             G3_PopMtx(1);
-            v3++;
-            v2++;
+            sprite++;
+            i++;
         }
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
     }
-    v8 = v1;
-    if (!v8) {
+    doneListener = keptListener;
+    if (!doneListener) {
         return;
     }
-    v8->OnDrawDone();
+    doneListener->OnDrawDone();
 }
 
 void CEnvEffectEventSign::Stop() {
     gEnvEffectManage.StopEffect(0x7d, -1);
     gEnvEffectManage.StopEffect(GetEffectId() + 1, -1);
     gEnvEffectManage.StopEffect(GetEffectId() + 2, -1);
-    this->CEnvEffectBase::SetVisible(0, -1);
-    mIsDone = 1;
+    this->CEnvEffectBase::SetVisible(FALSE, -1);
+    mIsDone = TRUE;
 }
 
-void CEnvEffectEventSign::InitParticles(s32 a1) {
-    struct Unk0203ad40B *v1;
-    s32 v2;
-    s32 v3;
+void CEnvEffectEventSign::InitParticles(s32 unused) {
+    struct Unk0203ad40B *sprite;
+    s32 width;
+    s32 height;
 
-    v1 = mParticleSprites;
-    v1->mUnk_54.mUnk_00 = mAlphaRamp.mUnk_00;
-    v1->mUnk_54.mMode = mAlphaRamp.mMode;
-    v1->mUnk_54.mUnk_02 = mAlphaRamp.mUnk_02;
-    v1->mUnk_54.mAlpha = mAlphaRamp.mAlpha;
-    v1->mUnk_54.mGoalLevel = mAlphaRamp.mGoalLevel;
-    v1->mUnk_54.mLevel = mAlphaRamp.mLevel;
-    v1->mUnk_54.mLevelPerFrame = mAlphaRamp.mLevelPerFrame;
-    v2 = mWidth;
-    v1->mUnk_04 = 0x80 - v2 / 2;
-    v3 = mHeight;
-    v1->mUnk_08 = 0x60 - v3 / 2;
+    sprite = mParticleSprites;
+    sprite->mUnk_54.mUnk_00 = mAlphaRamp.mUnk_00;
+    sprite->mUnk_54.mMode = mAlphaRamp.mMode;
+    sprite->mUnk_54.mUnk_02 = mAlphaRamp.mUnk_02;
+    sprite->mUnk_54.mAlpha = mAlphaRamp.mAlpha;
+    sprite->mUnk_54.mGoalLevel = mAlphaRamp.mGoalLevel;
+    sprite->mUnk_54.mLevel = mAlphaRamp.mLevel;
+    sprite->mUnk_54.mLevelPerFrame = mAlphaRamp.mLevelPerFrame;
+    width = mWidth;
+    sprite->mUnk_04 = 0x80 - width / 2;
+    height = mHeight;
+    sprite->mUnk_08 = 0x60 - height / 2;
 }
 
-s32 CEnvEffectEventSign::func_v2(s32 a1, struct Vec2 *a2) {
-    mUnk_3c8.mX = a2->mX;
-    mUnk_3c8.mY = a2->mY;
-    CEnvEffectBase::func_v2(a1, a2);
+s32 CEnvEffectEventSign::func_v2(s32 depth, struct Vec2 *camera) {
+    mUnk_3c8.mX = camera->mX;
+    mUnk_3c8.mY = camera->mY;
+    CEnvEffectBase::func_v2(depth, camera);
 }
 
 void CEnvEffectEventSign::func_v28() {}
@@ -257,15 +260,15 @@ void CEnvEffectEventSign::Release() {
     void *v2;
 
     CEnvEffectBase::Release();
-    if (mParticles != 0) {
+    if (mParticles != NULL) {
         delete mParticles;
-        mParticles = 0;
+        mParticles = NULL;
     }
-    if (mParticleSprites == 0) {
+    if (mParticleSprites == NULL) {
         return;
     }
     delete mParticleSprites;
-    mParticleSprites = 0;
+    mParticleSprites = NULL;
 }
 
 CEnvEffectEventSign::~CEnvEffectEventSign() {}

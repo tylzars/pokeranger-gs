@@ -28,7 +28,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     void func_ov007_020d238c(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
     struct ActorData *func_ov007_020d1d9c(s32 a1, s32 a2);
 

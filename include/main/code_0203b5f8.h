@@ -10,7 +10,7 @@ class IDrawableListener;
 
 class CEnvEffectRoar : public CEnvEffMassPrimBase {
 public:
-    s32 func_0203c61c(s32 a1, s32 a2, s32 a3);
+    s32 InitParticlesAt(s32 x, s32 y, s32 polygonId);
     CEnvEffectRoar();
     virtual ~CEnvEffectRoar();
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);

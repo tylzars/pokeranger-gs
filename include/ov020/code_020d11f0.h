@@ -34,7 +34,7 @@ public:
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v5();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v7(s32 a1);
     virtual void InitGraphics();
     virtual void LoadResource();

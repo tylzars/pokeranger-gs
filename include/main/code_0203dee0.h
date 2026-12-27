@@ -4,4 +4,4 @@
 
 class CScene;
 
-CScene *func_0203dee0(s32 a0);
+CScene *CreateScene(s32 sceneId);

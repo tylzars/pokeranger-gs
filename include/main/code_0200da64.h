@@ -94,7 +94,7 @@ public:
     }
 
     virtual void ReleaseResource() {}
-    virtual s32 func_v13() = 0;
+    virtual s32 GetSceneId() = 0;
 
     /* 4 */ s32 mPrevSceneId;
     /* 8 */ BOOL mIsLoaded;

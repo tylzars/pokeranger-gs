@@ -309,7 +309,7 @@ s32 CGameSystem::GetSceneId() {
     if (!scene) {
         return -1;
     }
-    return scene->func_v13();
+    return scene->GetSceneId();
 }
 
 void WorkerVramTransferLoop(void) {

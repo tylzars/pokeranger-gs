@@ -9,33 +9,33 @@
 
 struct ScaleAnim;
 struct AlphaRamp;
-struct Unk0203c61c;
+struct RoarParticle;
 struct AlphaRampPreset;
 struct ScaleAnimPreset;
 class CEnvEffectMorpthPrimTri;
 
-struct Unk0203c61c {
+struct RoarParticle {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
+    /* 04 */ u16 mDelayTimer;
+    /* 06 */ u16 mLifeTimer;
+    /* 08 */ u16 mPolygonId;
     /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 0c */ s32 mX;
+    /* 10 */ s32 mY;
     /* 14 */ u8 pad_14[0x8];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 1c */ s32 mSin;
+    /* 20 */ s32 mCos;
+    /* 24 */ s32 mVelocityX;
+    /* 28 */ s32 mVelocityY;
+    /* 2c */ s32 mOffsetX;
+    /* 30 */ s32 mOffsetY;
     /* 34 */ u8 pad_34[0x10];
-    /* 44 */ struct AlphaRamp mUnk_44;
-    /* 50 */ struct ScaleAnim mUnk_50;
+    /* 44 */ struct AlphaRamp mFade;
+    /* 50 */ struct ScaleAnim mScaleAnim;
 };
 
-extern const struct AlphaRampPreset data_0209c2de;
-extern const struct AlphaRampPreset data_0209c2e8;
-extern const struct ScaleAnimPreset data_0209c2f4;
-extern const struct ScaleAnimPreset data_0209c31c;
-extern const struct AlphaRampPreset data_0209c344[];
+extern const struct AlphaRampPreset gRoarCenterAlphaRamp;
+extern const struct AlphaRampPreset gRoarOutwardAlphaRamp;
+extern const struct ScaleAnimPreset gRoarCenterScaleAnim;
+extern const struct ScaleAnimPreset gRoarOutwardScaleAnim;
+extern const struct AlphaRampPreset gMorpthPrimTriAlphaRamps[];

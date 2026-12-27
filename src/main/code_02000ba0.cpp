@@ -67,8 +67,8 @@ int main(void) {
     InitGameSystemParams();
     gGameSystemSetup.mGameSystem->InitSystem(&gGameSystemSetup.mParams);
     SetCurrentHeap(0);
-    gGameSystemSetup.mGameSystem->SetSceneCreatorAndFirstScene(func_0203dee0, 0);
-    gGameSystemSetup.mGameSystem->SetSceneHeapCallback(func_0203d9bc);
+    gGameSystemSetup.mGameSystem->SetSceneCreatorAndFirstScene(CreateScene, 0);
+    gGameSystemSetup.mGameSystem->SetSceneHeapCallback(LoadSceneOverlayAndGetHeapRange);
     func_0205f0d0(data_020bd36c);
     SetCurrentHeap(2);
     data_020bd32c.func_0205bd10();

@@ -8,188 +8,188 @@
 #include "ov016/code_020d00c0_ov016.h"
 #include "ov020/code_020d11f0.h"
 
-CScene *func_0203dee0(s32 a0) {
-    CScene *a = NULL;
+CScene *CreateScene(s32 sceneId) {
+    CScene *scene = NULL;
 
-    switch (a0) {
+    switch (sceneId) {
         case 0:
-            a = new CStartScene();
+            scene = new CStartScene();
             break;
         case 1:
-            a = new CFieldScene();
+            scene = new CFieldScene();
             break;
         case 2:
-            a = new CCaptureScene();
+            scene = new CCaptureScene();
             break;
         case 3: {
-            s32 b = GetCurrentHeap();
+            s32 previousHeap = GetCurrentHeap();
             SetCurrentHeap(1);
-            a = new CCommuWirelessScene();
-            SetCurrentHeap(b);
+            scene = new CCommuWirelessScene();
+            SetCurrentHeap(previousHeap);
             break;
         }
         case 4:
-            a = new CCommuCaptureScene();
+            scene = new CCommuCaptureScene();
             break;
         case 5:
-            a = new CCommuField();
+            scene = new CCommuField();
             break;
         case 6:
-            a = new CCommuAreaChangeScene();
+            scene = new CCommuAreaChangeScene();
             break;
         case 7:
-            a = new CSignScene();
+            scene = new CSignScene();
             break;
         case 8:
-            a = new CBrowserScene();
+            scene = new CBrowserScene();
             break;
         case 9:
-            a = new CDictionaryScene();
+            scene = new CDictionaryScene();
             break;
         case 0xa:
-            a = new CMapScene();
+            scene = new CMapScene();
             break;
         case 0xb:
-            a = new CSubMap001Scene();
+            scene = new CSubMap001Scene();
             break;
         case 0xc:
-            a = new CSubMap002Scene();
+            scene = new CSubMap002Scene();
             break;
         case 0xd:
-            a = new CSubMap003Scene();
+            scene = new CSubMap003Scene();
             break;
         case 0xe:
-            a = new CMissionScene();
+            scene = new CMissionScene();
             break;
         case 0xf:
-            a = new CQuestScene();
+            scene = new CQuestScene();
             break;
         case 0x10:
-            a = new CPlayerStatusScene();
+            scene = new CPlayerStatusScene();
             break;
         case 0x11:
-            a = new CStylerCustomScene();
+            scene = new CStylerCustomScene();
             break;
         case 0x12:
-            a = new CSCustomTutoScene();
+            scene = new CSCustomTutoScene();
             break;
         case 0x13:
-            a = new CReleaseScene();
+            scene = new CReleaseScene();
             break;
         case 0x14:
-            a = new CFieldMenuScene();
+            scene = new CFieldMenuScene();
             break;
         case 0x15:
-            a = new CFieldMenuSuspendScene();
+            scene = new CFieldMenuSuspendScene();
             break;
         case 0x16:
-            a = new CWaterScene();
+            scene = new CWaterScene();
             break;
         case 0x17:
-            a = new CSkyScene();
+            scene = new CSkyScene();
             break;
         case 0x18:
-            a = new CSkyGameScene();
+            scene = new CSkyGameScene();
             break;
         case 0x19:
-            a = new CDoubleScreenScene();
+            scene = new CDoubleScreenScene();
             break;
         case 0x1a:
-            a = new CSkyToFieldScene();
+            scene = new CSkyToFieldScene();
             break;
         case 0x1b:
-            a = new CCaptureToFieldScene();
+            scene = new CCaptureToFieldScene();
             break;
         case 0x1c:
-            a = new CPlayerSelectScene();
+            scene = new CPlayerSelectScene();
             break;
         case 0x1d:
-            a = new CNameEntryScene();
+            scene = new CNameEntryScene();
             break;
         case 0x1e:
-            a = new CNameEntryUsScene();
+            scene = new CNameEntryUsScene();
             break;
         case 0x1f:
-            a = new CStaffrollScene();
+            scene = new CStaffrollScene();
             break;
         case 0x20:
-            a = new CMultiPlayDeokisisCheckScene();
+            scene = new CMultiPlayDeokisisCheckScene();
             break;
         case 0x21:
-            a = new CMultiPlayModeSelectScene();
+            scene = new CMultiPlayModeSelectScene();
             break;
         case 0x22:
-            a = new CMultiPlayQuestSelectLeaderScene();
+            scene = new CMultiPlayQuestSelectLeaderScene();
             break;
         case 0x23:
-            a = new CMultiPlayQuestSelectMemberScene();
+            scene = new CMultiPlayQuestSelectMemberScene();
             break;
         case 0x24:
-            a = new CMultiPlayPartnerSelectScene();
+            scene = new CMultiPlayPartnerSelectScene();
             break;
         case 0x25:
-            a = new CDemoScene();
+            scene = new CDemoScene();
             break;
         case 0x26:
-            a = new CMultiPlayLevelUpScene();
+            scene = new CMultiPlayLevelUpScene();
             break;
         case 0x27:
-            a = new CMultiPlayQuestResultScene();
+            scene = new CMultiPlayQuestResultScene();
             break;
         case 0x28:
-            a = new CMultiPlayTradeScene();
+            scene = new CMultiPlayTradeScene();
             break;
         case 0x29:
-            a = new CBossProduceScene();
+            scene = new CBossProduceScene();
             break;
         case 0x2a:
-            a = new CMultiPlayQuestDictionaryScene();
+            scene = new CMultiPlayQuestDictionaryScene();
             break;
         case 0x2b:
-            a = new CRangerNetScene();
+            scene = new CRangerNetScene();
             break;
         case 0x2c:
-            a = new CGameTitleScene();
+            scene = new CGameTitleScene();
             break;
         case 0x2d:
-            a = new CCommuWaitingRoom();
+            scene = new CCommuWaitingRoom();
             break;
         case 0x2e:
-            a = new CMultiPlayQuestStartScene();
+            scene = new CMultiPlayQuestStartScene();
             break;
         case 0x2f:
-            a = new CMultiPlayQuestFailureScene();
+            scene = new CMultiPlayQuestFailureScene();
             break;
         case 0x30:
-            a = new CMultiPlayToFieldScene();
+            scene = new CMultiPlayToFieldScene();
             break;
         case 0x31:
-            a = new CSignMemoScene();
+            scene = new CSignMemoScene();
             break;
         case 0x32:
-            a = new CSignListScene();
+            scene = new CSignListScene();
             break;
         case 0x33:
-            a = new CSaveBetweenChaptersScene();
+            scene = new CSaveBetweenChaptersScene();
             break;
         case 0x34:
-            a = new CSignRegisterScene();
+            scene = new CSignRegisterScene();
             break;
         case 0x35:
-            a = new CDownloadMissionStartScene();
+            scene = new CDownloadMissionStartScene();
             break;
         case 0x36:
-            a = new CDownloadMissionRestartScene();
+            scene = new CDownloadMissionRestartScene();
             break;
         case 0x37:
-            a = new CDownloadMissionEndScene();
+            scene = new CDownloadMissionEndScene();
             break;
         case 0x38:
-            a = new CCommuErrorMessageScene();
+            scene = new CCommuErrorMessageScene();
             break;
         case 0x39:
-            a = new CRetryScene();
+            scene = new CRetryScene();
             break;
     }
-    return a;
+    return scene;
 }

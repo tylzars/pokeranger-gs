@@ -261,7 +261,7 @@ s32 CCommuScene::UpdateSceneChange() {
             goto done;
         }
         currentScene = mSceneManage.mScene;
-        currentSceneId = currentScene->func_v13();
+        currentSceneId = currentScene->GetSceneId();
         switch (currentSceneId) {
             case 0x27:
             case 0x28:
@@ -415,7 +415,7 @@ void CCommuScene::UpdateQuestDisconnect(s32 unused) {
     if (gCommuData.mQuestState == 2) {
         scene = mSceneManage.mScene;
         if (scene) {
-            sceneId = scene->func_v13();
+            sceneId = scene->GetSceneId();
             if (sceneId == 4) {
                 requestedScene = mNextSceneId;
                 if (requestedScene == -2) {

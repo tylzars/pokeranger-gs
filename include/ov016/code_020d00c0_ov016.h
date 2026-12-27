@@ -12,7 +12,7 @@ public:
     CFieldMenuScene();
     virtual ~CFieldMenuScene();
     virtual s32 func_v2();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();

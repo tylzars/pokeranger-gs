@@ -52,5 +52,5 @@ public:
     virtual void Advance();
 };
 
-extern const struct AlphaRampPreset data_0209c274;
-extern const struct AlphaRampPreset data_0209c27e;
+extern const struct AlphaRampPreset gTeleportSecondAlphaRamp;
+extern const struct AlphaRampPreset gTeleportFirstAlphaRamp;

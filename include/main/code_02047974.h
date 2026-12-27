@@ -38,7 +38,7 @@ class CCommuWirelessScene : public CCommuScene {
 public:
     CCommuWirelessScene();
     virtual ~CCommuWirelessScene();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void BuildSendPacket();
 
     /* 8ac */ u8 mSendPokemonGroupIndex;

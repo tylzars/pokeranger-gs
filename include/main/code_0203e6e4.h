@@ -107,14 +107,14 @@ class CSkyToFieldScene : public CScene {
 public:
     virtual ~CSkyToFieldScene() {}
     virtual s32 func_v2();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 };
 
 class CCaptureToFieldScene : public CScene {
 public:
     virtual ~CCaptureToFieldScene() {}
     virtual s32 func_v2();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 };
 
 class CCaptureScene : public CScene {
@@ -131,7 +131,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v14();
     void func_ov003_020d01a4();
     void LoadResourceBase();
@@ -149,7 +149,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
@@ -165,7 +165,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
@@ -181,7 +181,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
@@ -200,7 +200,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 
     /* 0010 */ MenuManager mUnk_10;
     /* 2398 */ UnkStruct_0205f6c8 mUnk_2398;
@@ -225,7 +225,7 @@ public:
     virtual ~CMultiPlayQuestDictionaryScene();
     virtual s32 func_v2();
     virtual void func_v3();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v15();
     virtual void func_v16();
     virtual void func_v18();
@@ -283,7 +283,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual s32 func_v14(CSignMemoContext *a1, s32 a2);
     virtual void func_v15();
     virtual void func_v16();
@@ -296,7 +296,7 @@ class CSignListScene : public CSignMemoScene {
 public:
     CSignListScene();
     virtual ~CSignListScene();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v15();
 };
 
@@ -305,7 +305,7 @@ public:
     CSignRegisterScene();
     virtual ~CSignRegisterScene();
     virtual void LoadResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v15();
 };
 
@@ -335,7 +335,7 @@ public:
     void func_ov026_020da0ac();
     void func_ov026_020da0e4();
     virtual ~CMultiPlayLevelUpScene();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v14(s32 a1);
     virtual void func_v21();
     virtual void func_v22();
@@ -392,7 +392,7 @@ public:
     virtual void func_v3();
     virtual void func_v7(s32 a1);
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v21();
     virtual void func_v22();
     virtual void func_v23();
@@ -406,7 +406,7 @@ class CMultiPlayModeSelectScene : public CMultiPlayMenuScene {
 public:
     CMultiPlayModeSelectScene();
     virtual ~CMultiPlayModeSelectScene();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v21();
     virtual void func_v22();
     virtual void func_v24();
@@ -456,7 +456,7 @@ class CMultiPlayQuestSelectMemberScene : public CMultiPlayQuestSelectScene {
 public:
     CMultiPlayQuestSelectMemberScene();
     virtual ~CMultiPlayQuestSelectMemberScene();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v21();
     virtual void func_v22();
     virtual void func_v24();
@@ -492,7 +492,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v14();
     s32 func_ov028_020d20b8(CDemoContext *a1, s32 a2);
     void func_ov028_020d21cc();
@@ -506,7 +506,7 @@ public:
     CGameTitleScene();
     virtual ~CGameTitleScene();
     virtual void LoadResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v14();
 };
 
@@ -542,7 +542,7 @@ public:
     virtual void func_v3();
     virtual void InitGraphics();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v15();
     virtual void func_v16();
     virtual void func_v21();
@@ -684,7 +684,7 @@ public:
     virtual void func_v3();
     virtual void func_v5();
     virtual void func_v7(s32 a1);
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v15();
     virtual void func_v16();
     virtual void func_v21();
@@ -749,7 +749,7 @@ public:
     virtual void func_v3();
     virtual void func_v5();
     virtual void func_v7(s32 a1);
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v15();
     virtual void func_v16();
     virtual void func_v18();
@@ -843,7 +843,7 @@ public:
     void func_ov026_020e5ae0();
     virtual ~CMultiPlayTradeScene();
     virtual s32 func_v2();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v17();
     virtual void func_v18();
     virtual void func_v21();
@@ -903,7 +903,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v14();
     void func_ov003_020fe888();
 
@@ -927,7 +927,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 
     /* 10 */ class CSkyState *mUnk_10;
     /* 14 */ class CSkyContext *mUnk_14;
@@ -948,7 +948,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 
     void func_ov002_020d1cec_inline(s32 a);
 
@@ -969,7 +969,7 @@ public:
     virtual void LoadResource();
     virtual BOOL func_v11();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v14();
 
     /* 1c */ CFieldPlayer *mUnk_1c;
@@ -988,7 +988,7 @@ public:
     virtual void LoadResource();
     virtual BOOL func_v11();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v14();
 };
 
@@ -1021,7 +1021,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     void func_ov002_02117438(s32 a1, s32 a2, Unk0205f25c *a3);
     struct ActorData *func_ov002_02117598(s32 a1, s32 a2);
     void func_ov002_02117c34(s32 a1, s32 a2, s32 a3, s32 a4);
@@ -1060,7 +1060,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 
     /* 10 */ CSkyState *mUnk_10;
     /* 14 */ CSkyContext *mUnk_14;
@@ -1078,7 +1078,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     s32 func_ov003_02118a6c(CStaffrollContext *a1, s32 a2);
     void func_ov003_02118b80();
 
@@ -1092,7 +1092,7 @@ public:
     virtual ~CStartScene();
     virtual s32 func_v2();
     virtual void LoadResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 
     /* 10 */ s32 mUnk_10;
 };
@@ -1105,7 +1105,7 @@ public:
     virtual void func_v3();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     s32 func_ov005_020d0f64(s32 a1, s32 a2);
     s32 func_ov005_020d0f78(s32 a1);
     s32 FieldInit();
@@ -1130,7 +1130,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 
     /* 10 */ s32 mUnk_10;
     /* 14 */ struct BgFiles mUnk_14;
@@ -1155,7 +1155,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     void func_ov009_020d0c64();
     void func_ov009_020d0ca8(s32 a1);
     void func_ov009_020d0e58(s32 a1);
@@ -1202,7 +1202,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ MenuManager mUnk_14;
@@ -1232,7 +1232,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ MenuManager mUnk_14;
@@ -1259,7 +1259,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 };
 
 class CSCustomTutoScene : public CScene {
@@ -1273,7 +1273,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 };
 
 class CBossProduceScene : public CScene {
@@ -1287,7 +1287,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ s32 mUnk_14;
@@ -1311,7 +1311,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     s32 func_ov023_020d0434(CWaterContext *a1, s32 a2);
     void func_ov023_020d053c();
 
@@ -1331,7 +1331,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     s32 func_ov024_020d0d18();
     s32 func_ov024_020d0eb8();
     void func_ov024_020d05a4();
@@ -1359,7 +1359,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     s32 func_ov025_020d03bc(CDoubleScreenContext *a1, s32 a2);
     void func_ov025_020d03f4();
 
@@ -1372,7 +1372,7 @@ class CMultiPlayQuestSelectLeaderScene : public CMultiPlayQuestSelectScene {
 public:
     CMultiPlayQuestSelectLeaderScene();
     virtual ~CMultiPlayQuestSelectLeaderScene();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v22();
     virtual void func_v23();
     virtual s32 func_v28();
@@ -1399,7 +1399,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 
     /* 10 */ struct BgFiles mUnk_10;
     /* 68 */ s32 mUnk_68;
@@ -1414,7 +1414,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
@@ -1430,7 +1430,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ s32 mUnk_14;
@@ -1452,6 +1452,6 @@ public:
 
 extern class CRenderer gRenderer;
 
-void func_0203e6e4(s32 a0);
-s32 func_0203e714(s32 a0, void **a1, void **a2, s32 a3);
+void CreateSceneWithCaptureToFieldP(s32 sceneId);
+s32 LoadOverlayAndGetHeapRange(s32 overlayId, void **heapStart, void **heapEnd, BOOL loadsWifiOverlay);
 class CFieldCaptureLine;

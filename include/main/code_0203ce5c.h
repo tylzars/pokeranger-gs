@@ -21,7 +21,7 @@ public:
     virtual void func_v9();
     virtual void func_v10();
     virtual void SetDrawOrder(s32 a1);
-    void func_0203d578(class EnvEffectParams *a1, struct Unk020268d4 *a2);
+    void SetupFromMapParams(class EnvEffectParams *a1, struct Unk020268d4 *a2);
 
     /* cc */ s32 mUnk_cc;
     /* d0 */ s32 mUnk_d0;
@@ -33,4 +33,4 @@ public:
     /* e2 */ u8 pad_e2[0x2];
 };
 
-extern const struct AlphaRampPreset data_0209c344[];
+extern const struct AlphaRampPreset gMorpthPrimTriAlphaRamps[];

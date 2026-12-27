@@ -1865,7 +1865,7 @@ _ZN14CEnvEffectRoar6UpdateEj kind:function(arm,size=0x34) addr:0x0203c1f0
 .L_0203c220 kind:label(arm) addr:0x0203c220
 _ZN14CEnvEffectRoar7AdvanceEv kind:function(arm,size=0xd8) addr:0x0203c224
 _ZN14CEnvEffectRoar7func_v3EP17IDrawableListener kind:function(arm,size=0x320) addr:0x0203c2fc
-_ZN14CEnvEffectRoar13func_0203c61cEiii kind:function(arm,size=0x198) addr:0x0203c61c
+_ZN14CEnvEffectRoar15InitParticlesAtEiii kind:function(arm,size=0x198) addr:0x0203c61c
 _ZN14CEnvEffectRoar13InitParticlesEi kind:function(arm,size=0x4) addr:0x0203c7b4
 _ZN14CEnvEffectRoar8func_v28Ev kind:function(arm,size=0x4) addr:0x0203c7b8
 _ZN14CEnvEffectRoar7func_v2EiP4Vec2 kind:function(arm,size=0xc) addr:0x0203c7bc
@@ -1877,8 +1877,8 @@ _ZN23CEnvEffectMorpthPrimTri7ReleaseEv kind:function(arm,size=0x8c) addr:0x0203c
 _ZN23CEnvEffectMorpthPrimTri6UpdateEj kind:function(arm,size=0xc4) addr:0x0203ce5c
 _ZN23CEnvEffectMorpthPrimTri5StartEv kind:function(arm,size=0x4) addr:0x0203cf20
 _ZN23CEnvEffectMorpthPrimTri7func_v3EP17IDrawableListener kind:function(arm,size=0x10c) addr:0x0203cf24
-_ZN23CEnvEffectMorpthPrimTri13func_0203d030Ev kind:function(arm,size=0xf8) addr:0x0203d030
-_ZN23CEnvEffectMorpthPrimTri13func_0203d128Ev kind:function(arm,size=0x368) addr:0x0203d128
+_ZN23CEnvEffectMorpthPrimTri16BuildCommandListEv kind:function(arm,size=0xf8) addr:0x0203d030
+_ZN23CEnvEffectMorpthPrimTri12AdvanceMorphEv kind:function(arm,size=0x368) addr:0x0203d128
 _ZN23CEnvEffectMorpthPrimTriD1Ev kind:function(arm,size=0x14) addr:0x0203d490
 _ZN23CEnvEffectMorpthPrimTriD0Ev kind:function(arm,size=0x1c) addr:0x0203d4a4
 _ZN20CEnvEffectEmitterMapC1Ev kind:function(arm,size=0x20) addr:0x0203d4c0
@@ -1886,7 +1886,7 @@ _ZN20CEnvEffectEmitterMapD1Ev kind:function(arm,size=0x30) addr:0x0203d4e0
 _ZN20CEnvEffectEmitterMapD0Ev kind:function(arm,size=0x38) addr:0x0203d510
 _ZN20CEnvEffectEmitterMap5SetupEP15EnvEmitterSetup kind:function(arm,size=0x2c) addr:0x0203d548
 _ZN20CEnvEffectEmitterMap15SetupFromParamsEP15EnvEffectParamsP11Unk020268d4 kind:function(arm,size=0x4) addr:0x0203d574
-_ZN20CEnvEffectEmitterMap13func_0203d578EP15EnvEffectParamsP11Unk020268d4 kind:function(arm,size=0x184) addr:0x0203d578
+_ZN20CEnvEffectEmitterMap18SetupFromMapParamsEP15EnvEffectParamsP11Unk020268d4 kind:function(arm,size=0x184) addr:0x0203d578
 _ZN20CEnvEffectEmitterMap7ReleaseEv kind:function(arm,size=0x4) addr:0x0203d6fc
 _ZN20CEnvEffectEmitterMap6UpdateEi kind:function(arm,size=0x2c) addr:0x0203d700
 .L_0203d728 kind:label(arm) addr:0x0203d728
@@ -1896,68 +1896,68 @@ _ZN20CEnvEffectEmitterMap8func_v10Ev kind:function(arm,size=0x4) addr:0x0203d9a4
 _ZN20CEnvEffectEmitterMap7func_v9Ev kind:function(arm,size=0x4) addr:0x0203d9a8
 _ZN20CEnvEffectEmitterMap16GetInstanceIndexEv kind:function(arm,size=0x8) addr:0x0203d9ac
 _ZN20CEnvEffectEmitterMap11GetEffectIdEv kind:function(arm,size=0x8) addr:0x0203d9b4
-_Z13func_0203d9bciPPvS0_ kind:function(arm,size=0x524) addr:0x0203d9bc
-_Z13func_0203dee0i kind:function(arm,size=0x804) addr:0x0203dee0
-_Z13func_0203e6e4i kind:function(arm,size=0x30) addr:0x0203e6e4
-_Z13func_0203e714iPPvS0_i kind:function(arm,size=0x1dc) addr:0x0203e714
-_ZN11CStartScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e8f0
-_ZN11CFieldScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e8f8
-_ZN13CCaptureScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e900
-_ZN19CCommuWirelessScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e908
-_ZN18CCommuCaptureScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e910
-_ZN11CCommuField8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e918
-_ZN21CCommuAreaChangeScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e920
-_ZN10CSignScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e928
-_ZN13CBrowserScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e930
-_ZN16CDictionaryScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e938
-_ZN9CMapScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e940
-_ZN15CSubMap001Scene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e948
-_ZN15CSubMap002Scene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e950
-_ZN15CSubMap003Scene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e958
-_ZN13CMissionScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e960
-_ZN11CQuestScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e968
-_ZN18CPlayerStatusScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e970
-_ZN18CStylerCustomScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e978
-_ZN17CSCustomTutoScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e980
-_ZN13CReleaseScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e988
-_ZN15CFieldMenuScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e990
-_ZN22CFieldMenuSuspendScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e998
-_ZN11CWaterScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e9a0
-_ZN9CSkyScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e9a8
-_ZN13CSkyGameScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e9b0
-_ZN18CDoubleScreenScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e9b8
-_ZN16CSkyToFieldScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e9c0
-_ZN20CCaptureToFieldScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e9c8
-_ZN18CPlayerSelectScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e9d0
-_ZN15CNameEntryScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e9d8
-_ZN17CNameEntryUsScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e9e0
-_ZN15CStaffrollScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e9e8
-_ZN28CMultiPlayDeokisisCheckScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e9f0
-_ZN25CMultiPlayModeSelectScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203e9f8
-_ZN32CMultiPlayQuestSelectLeaderScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea00
-_ZN32CMultiPlayQuestSelectMemberScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea08
-_ZN28CMultiPlayPartnerSelectScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea10
-_ZN10CDemoScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea18
-_ZN22CMultiPlayLevelUpScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea20
-_ZN26CMultiPlayQuestResultScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea28
-_ZN20CMultiPlayTradeScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea30
-_ZN17CBossProduceScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea38
-_ZN30CMultiPlayQuestDictionaryScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea40
-_ZN15CRangerNetScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea48
-_ZN15CGameTitleScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea50
-_ZN17CCommuWaitingRoom8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea58
-_ZN25CMultiPlayQuestStartScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea60
-_ZN27CMultiPlayQuestFailureScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea68
-_ZN22CMultiPlayToFieldScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea70
-_ZN14CSignMemoScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea78
-_ZN14CSignListScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea80
-_ZN25CSaveBetweenChaptersScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea88
-_ZN18CSignRegisterScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea90
-_ZN26CDownloadMissionStartScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203ea98
-_ZN28CDownloadMissionRestartScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203eaa0
-_ZN24CDownloadMissionEndScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203eaa8
-_ZN23CCommuErrorMessageScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203eab0
-_ZN11CRetryScene8func_v13Ev kind:function(arm,size=0x8) addr:0x0203eab8
+_Z31LoadSceneOverlayAndGetHeapRangeiPPvS0_ kind:function(arm,size=0x524) addr:0x0203d9bc
+_Z11CreateScenei kind:function(arm,size=0x804) addr:0x0203dee0
+_Z30CreateSceneWithCaptureToFieldPi kind:function(arm,size=0x30) addr:0x0203e6e4
+_Z26LoadOverlayAndGetHeapRangeiPPvS0_i kind:function(arm,size=0x1dc) addr:0x0203e714
+_ZN11CStartScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e8f0
+_ZN11CFieldScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e8f8
+_ZN13CCaptureScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e900
+_ZN19CCommuWirelessScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e908
+_ZN18CCommuCaptureScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e910
+_ZN11CCommuField10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e918
+_ZN21CCommuAreaChangeScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e920
+_ZN10CSignScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e928
+_ZN13CBrowserScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e930
+_ZN16CDictionaryScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e938
+_ZN9CMapScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e940
+_ZN15CSubMap001Scene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e948
+_ZN15CSubMap002Scene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e950
+_ZN15CSubMap003Scene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e958
+_ZN13CMissionScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e960
+_ZN11CQuestScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e968
+_ZN18CPlayerStatusScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e970
+_ZN18CStylerCustomScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e978
+_ZN17CSCustomTutoScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e980
+_ZN13CReleaseScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e988
+_ZN15CFieldMenuScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e990
+_ZN22CFieldMenuSuspendScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e998
+_ZN11CWaterScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e9a0
+_ZN9CSkyScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e9a8
+_ZN13CSkyGameScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e9b0
+_ZN18CDoubleScreenScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e9b8
+_ZN16CSkyToFieldScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e9c0
+_ZN20CCaptureToFieldScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e9c8
+_ZN18CPlayerSelectScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e9d0
+_ZN15CNameEntryScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e9d8
+_ZN17CNameEntryUsScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e9e0
+_ZN15CStaffrollScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e9e8
+_ZN28CMultiPlayDeokisisCheckScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e9f0
+_ZN25CMultiPlayModeSelectScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203e9f8
+_ZN32CMultiPlayQuestSelectLeaderScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea00
+_ZN32CMultiPlayQuestSelectMemberScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea08
+_ZN28CMultiPlayPartnerSelectScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea10
+_ZN10CDemoScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea18
+_ZN22CMultiPlayLevelUpScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea20
+_ZN26CMultiPlayQuestResultScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea28
+_ZN20CMultiPlayTradeScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea30
+_ZN17CBossProduceScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea38
+_ZN30CMultiPlayQuestDictionaryScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea40
+_ZN15CRangerNetScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea48
+_ZN15CGameTitleScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea50
+_ZN17CCommuWaitingRoom10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea58
+_ZN25CMultiPlayQuestStartScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea60
+_ZN27CMultiPlayQuestFailureScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea68
+_ZN22CMultiPlayToFieldScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea70
+_ZN14CSignMemoScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea78
+_ZN14CSignListScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea80
+_ZN25CSaveBetweenChaptersScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea88
+_ZN18CSignRegisterScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea90
+_ZN26CDownloadMissionStartScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203ea98
+_ZN28CDownloadMissionRestartScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203eaa0
+_ZN24CDownloadMissionEndScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203eaa8
+_ZN23CCommuErrorMessageScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203eab0
+_ZN11CRetryScene10GetSceneIdEv kind:function(arm,size=0x8) addr:0x0203eab8
 _ZN17CFieldCaptureLine5ClearEv kind:function(arm,size=0x14) addr:0x0203eac0
 _ZN17CFieldCaptureLine7SetDataEP9ActorData kind:function(arm,size=0x8) addr:0x0203ead4
 _ZN17CFieldCaptureLine8AddPointEii kind:function(arm,size=0xc0) addr:0x0203eadc
@@ -4876,15 +4876,15 @@ gMassEmitterScaleAnimState10 kind:data(any) addr:0x0209c210
 gMassEmitterScaleAnimState17 kind:data(any) addr:0x0209c238
 gWaterGameFadeInRamp kind:data(byte[10]) addr:0x0209c260
 gWaterGameFadeOutRamp kind:data(byte[10]) addr:0x0209c26a
-data_0209c274 kind:data(byte[10]) addr:0x0209c274
-data_0209c27e kind:data(byte[10]) addr:0x0209c27e
-data_0209c288 kind:data(any) addr:0x0209c288 local
+gTeleportSecondAlphaRamp kind:data(byte[10]) addr:0x0209c274
+gTeleportFirstAlphaRamp kind:data(byte[10]) addr:0x0209c27e
+gTeleportScaleAnims kind:data(any) addr:0x0209c288 local
 @4307 kind:data(byte[6]) addr:0x0209c2d8 local
-data_0209c2de kind:data(byte[10]) addr:0x0209c2de
-data_0209c2e8 kind:data(byte[10]) addr:0x0209c2e8
-data_0209c2f4 kind:data(any) addr:0x0209c2f4
-data_0209c31c kind:data(any) addr:0x0209c31c
-data_0209c344 kind:data(any) addr:0x0209c344
+gRoarCenterAlphaRamp kind:data(byte[10]) addr:0x0209c2de
+gRoarOutwardAlphaRamp kind:data(byte[10]) addr:0x0209c2e8
+gRoarCenterScaleAnim kind:data(any) addr:0x0209c2f4
+gRoarOutwardScaleAnim kind:data(any) addr:0x0209c31c
+gMorpthPrimTriAlphaRamps kind:data(any) addr:0x0209c344
 gNpcEntryColumns kind:data(any) addr:0x0209c358
 gEnemyEntryColumns kind:data(any) addr:0x0209c370
 gObjectEntryColumns kind:data(byte[22]) addr:0x0209c38c
@@ -5294,8 +5294,8 @@ _ZTS25CEnvEffectPokemonTeleport kind:data(any) addr:0x020a442c weak
 _ZTV25CEnvEffectPokemonTeleport kind:data(any) addr:0x020a4448
 _ZTI18CEnvEffectEmitPrim kind:data(any) addr:0x020a44c8 weak
 _ZTS18CEnvEffectEmitPrim kind:data(byte[21]) addr:0x020a44d4 weak
-data_020a44ec kind:data(any) addr:0x020a44ec
-data_020a4508 kind:data(any) addr:0x020a4508
+gEmitPrimRepeatModes kind:data(any) addr:0x020a44ec
+gEmitPrimFlipModes kind:data(any) addr:0x020a4508
 _ZTV18CEnvEffectEmitPrim kind:data(any) addr:0x020a4524
 _ZTI14CEnvEffectRoar kind:data(any) addr:0x020a4598 weak
 _ZTS14CEnvEffectRoar kind:data(byte[17]) addr:0x020a45a4 weak
@@ -5306,7 +5306,7 @@ _ZTV23CEnvEffectMorpthPrimTri kind:data(any) addr:0x020a4660
 _ZTI20CEnvEffectEmitterMap kind:data(any) addr:0x020a46d8 weak
 _ZTS20CEnvEffectEmitterMap kind:data(byte[23]) addr:0x020a46e4 weak
 _ZTV20CEnvEffectEmitterMap kind:data(any) addr:0x020a46fc
-data_020a4750 kind:data(any) addr:0x020a4750
+gLoadedOverlayId kind:data(any) addr:0x020a4750
 _ZTI17CFieldCaptureLine kind:data(any) addr:0x020a4754 weak
 _ZTS17CFieldCaptureLine kind:data(any) addr:0x020a4760 weak
 _ZTV17CFieldCaptureLine kind:data(any) addr:0x020a4774
@@ -5855,7 +5855,7 @@ gBackupScript kind:bss(size=0x254) addr:0x020b6208
 @6205 kind:bss addr:0x020b645c local
 gEnvEffectManage kind:bss(size=0x8a4) addr:0x020b6468
 gEnvAnimStepCount kind:bss(size=0x4) addr:0x020b6d0c
-data_020b6d10 kind:bss(size=0x4) addr:0x020b6d10
+gIsWifiOverlayLoaded kind:bss(size=0x4) addr:0x020b6d10
 @5839 kind:bss addr:0x020b6d14 local
 gFieldCaptureLine kind:bss(size=0xc28) addr:0x020b6d20
 @5085 kind:bss addr:0x020b7948 local

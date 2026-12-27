@@ -491,7 +491,7 @@ public:
     virtual void func_v3();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
     virtual void func_v15();
     virtual void func_v16();
     virtual void func_v21();

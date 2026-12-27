@@ -14,7 +14,7 @@ public:
     virtual void InitGraphics() {}
     virtual void LoadResource() {}
     virtual void ReleaseResource() {}
-    virtual s32 func_v13() {
+    virtual s32 GetSceneId() {
         return 0;
     }
 };

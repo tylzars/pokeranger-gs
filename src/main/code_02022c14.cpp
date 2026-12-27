@@ -3324,7 +3324,7 @@ void EnvEffectManage::AddMapEmitter(const struct MapEmitterPlacement *placement,
     v6.mEmitSpeed = placement->mUnk_1c;
     emitter = new CEnvEffectEmitterMap;
     emitter->Setup(&emitterSetup);
-    emitter->func_0203d578(&v6, &block);
+    emitter->SetupFromMapParams(&v6, &block);
     if (placement->mUnk_20 != 0xa5) {
         emitter->SetEffectId(placement->mUnk_20);
     }

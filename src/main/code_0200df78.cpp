@@ -65,7 +65,7 @@ CScene *CSceneManage::ChangeScene(s32 sceneId) {
         if (sceneId == -3) {
             sceneId = mScene->mPrevSceneId;
         }
-        prevSceneId = mScene->func_v13();
+        prevSceneId = mScene->GetSceneId();
         mScene->ReleaseResource();
         if (mScene) {
             delete mScene;
@@ -76,7 +76,7 @@ CScene *CSceneManage::ChangeScene(s32 sceneId) {
         }
     }
     if (mScene) {
-        prevSceneId = mScene->func_v13();
+        prevSceneId = mScene->GetSceneId();
         mScene->ReleaseResource();
         if (mScene) {
             delete mScene;
@@ -113,7 +113,7 @@ void CSceneManage::ReleaseScene() {
     if (!mScene) {
         return;
     }
-    mScene->func_v13();
+    mScene->GetSceneId();
     mScene->ReleaseResource();
     if (!mScene) {
         return;

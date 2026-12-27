@@ -31,8 +31,8 @@ CEnvEffectEmitterMap::~CEnvEffectEmitterMap() {
     Release();
 }
 
-void CEnvEffectEmitterMap::Setup(struct EnvEmitterSetup *a1) {
-    CEnvEffectEmitterBase::Setup(a1);
+void CEnvEffectEmitterMap::Setup(struct EnvEmitterSetup *setup) {
+    CEnvEffectEmitterBase::Setup(setup);
     mUnk_cc = 0;
     mUnk_d0 = 0x2f;
     mUnk_dc = 0;
@@ -42,67 +42,67 @@ void CEnvEffectEmitterMap::Setup(struct EnvEmitterSetup *a1) {
 
 void CEnvEffectEmitterMap::SetupFromParams(EnvEffectParams *a1, struct Unk020268d4 *a2) {}
 
-void CEnvEffectEmitterMap::func_0203d578(EnvEffectParams *a1, struct Unk020268d4 *a2) {
+void CEnvEffectEmitterMap::SetupFromMapParams(EnvEffectParams *params, struct Unk020268d4 *files) {
     s32 v1 __attribute__((aligned(4)));
-    struct EnvEmitterRecord *v2;
-    s32 v4;
-    s32 v5;
+    struct EnvEmitterRecord *record;
+    s32 spread;
+    s32 halfSpread;
 
     Release();
-    mHasDuration = 1;
-    mIsActive = 1;
+    mHasDuration = TRUE;
+    mIsActive = TRUE;
     v1 = 0;
     mIsDone = v1;
-    v2 = &mOwnEmitterRecord;
-    mParamRecords[0] = a2->mUnk_10;
-    mAnimRecords[0] = a2->mUnk_14;
-    mUnk_60 = a1->mPosition.mUnk_00;
-    mUnk_64 = a1->mPosition.mUnk_04;
-    mEndPosition.mX = a1->mEndPosition.mUnk_00;
-    mEndPosition.mY = a1->mEndPosition.mUnk_04;
+    record = &mOwnEmitterRecord;
+    mParamRecords[0] = files->mUnk_10;
+    mAnimRecords[0] = files->mUnk_14;
+    mUnk_60 = params->mPosition.mUnk_00;
+    mUnk_64 = params->mPosition.mUnk_04;
+    mEndPosition.mX = params->mEndPosition.mUnk_00;
+    mEndPosition.mY = params->mEndPosition.mUnk_04;
     mRecordCount = 1;
-    mTimer = a1->mDuration;
-    mScaleX = a1->mScaleX;
-    mScaleY = a1->mScaleY;
-    mSortsByY = a1->mSortsByY;
-    mDrawOrder = a1->mDrawOrder;
+    mTimer = params->mDuration;
+    mScaleX = params->mScaleX;
+    mScaleY = params->mScaleY;
+    mSortsByY = params->mSortsByY;
+    mDrawOrder = params->mDrawOrder;
     mPositionX = mUnk_60;
     mPositionY = mUnk_64;
-    mAngle = a1->mAngle;
+    mAngle = params->mAngle;
     mTimer = v1;
     mHasDuration = v1;
-    mEmitterRecords[0] = v2;
-    v2->mSpeed = a1->mEmitSpeed;
+    mEmitterRecords[0] = record;
+    record->mSpeed = params->mEmitSpeed;
     while (v1 < 3) {
-        ((u16 *) v2)[v1++] = a1->mParamIndex;
+        ((u16 *) record)[v1++] = params->mParamIndex;
     }
-    v2->mPrimsPerBurst = 1;
-    v2->mSpreadX = a1->mSpreadX;
-    v2->mSpreadY = a1->mSpreadY;
-    mSpeed = v2->mSpeed;
-    v2->mDuration = a1->mDuration;
-    mUnk_de = a1->mInterval;
-    mUnk_e0 = a1->mIntervalSpread;
-    v4 = mUnk_e0;
+    record->mPrimsPerBurst = 1;
+    record->mSpreadX = params->mSpreadX;
+    record->mSpreadY = params->mSpreadY;
+    mSpeed = record->mSpeed;
+    record->mDuration = params->mDuration;
+    mUnk_de = params->mInterval;
+    mUnk_e0 = params->mIntervalSpread;
+    spread = mUnk_e0;
     mUnk_dc = mUnk_de;
-    v5 = v4 / 2;
-    if (v5 != 0) {
-        mUnk_dc -= MATH_Rand16_i(&gRandContext, v5);
+    halfSpread = spread / 2;
+    if (halfSpread != 0) {
+        mUnk_dc -= MATH_Rand16_i(&gRandContext, halfSpread);
     }
     mUnk_b8 = 0;
     mElapsedFrames = 0;
     mUnk_cc = 1;
-    mUnk_d4 = 0;
+    mUnk_d4 = FALSE;
     mUnk_d8 = 0;
 }
 
 void CEnvEffectEmitterMap::Release() {}
 
-void CEnvEffectEmitterMap::Update(s32 a1) {
-    s32 v1;
+void CEnvEffectEmitterMap::Update(s32 frameCount) {
+    s32 i;
 
-    for (v1 = 0;; v1++) {
-        if (v1 == a1) {
+    for (i = 0;; i++) {
+        if (i == frameCount) {
             return;
         }
         CEnvEffectEmitterMap::UpdateFrame();
@@ -115,81 +115,81 @@ static inline void CopyPt_i(Vec2 *d, const Vec2 *s) {
 }
 
 void CEnvEffectEmitterMap::UpdateFrame() {
-    struct EnvEmitterRecord *v1;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+    struct EnvEmitterRecord *record;
+    s32 count;
+    s32 halfSpreadX;
+    s32 halfSpreadY;
     s32 i;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
+    s32 offsetX;
+    s32 offsetY;
+    s32 halfInterval;
+    s32 nextPolygonId;
 
-    if (mIsActive == 1) {
-        v1 = mEmitterRecords[0];
-        if (v1 && mElapsedFrames % mUnk_dc == 0) {
-            EnvEffectParams v2 __attribute__((aligned(4)));
+    if (mIsActive == TRUE) {
+        record = mEmitterRecords[0];
+        if (record && mElapsedFrames % mUnk_dc == 0) {
+            EnvEffectParams params __attribute__((aligned(4)));
 
-            if (mUnk_d4 == 1) {
-                v2.mSortsByY = 0;
-                v2.mDrawOrder = mUnk_d8;
+            if (mUnk_d4 == TRUE) {
+                params.mSortsByY = FALSE;
+                params.mDrawOrder = mUnk_d8;
             } else {
-                v2.mSortsByY = mSortsByY;
-                v2.mDrawOrder = mDrawOrder;
+                params.mSortsByY = mSortsByY;
+                params.mDrawOrder = mDrawOrder;
             }
-            v2.mAngle = mAngle;
-            v2.mUnk_0c = mAngle;
-            v2.mSpeed = mSpeed;
-            v2.mParamIndex = v1->mParamIndices[mUnk_cc % 3];
+            params.mAngle = mAngle;
+            params.mUnk_0c = mAngle;
+            params.mSpeed = mSpeed;
+            params.mParamIndex = record->mParamIndices[mUnk_cc % 3];
             mUnk_cc++;
-            v3 = v1->mPrimsPerBurst;
-            if (!v3) {
-                v3 = 1;
+            count = record->mPrimsPerBurst;
+            if (!count) {
+                count = 1;
             }
-            if (v3 > 4) {
-                v3 = 4;
+            if (count > 4) {
+                count = 4;
             }
-            v4 = v1->mSpreadX / 2;
-            v5 = v1->mSpreadY / 2;
-            for (i = 0; i < v3; i++) {
-                v6 = 0;
-                v7 = 0;
-                if (v4) {
-                    v6 = (MATH_Rand16_i(&gRandContext, v1->mSpreadX) - v4) << 12;
+            halfSpreadX = record->mSpreadX / 2;
+            halfSpreadY = record->mSpreadY / 2;
+            for (i = 0; i < count; i++) {
+                offsetX = 0;
+                offsetY = 0;
+                if (halfSpreadX) {
+                    offsetX = (MATH_Rand16_i(&gRandContext, record->mSpreadX) - halfSpreadX) << 12;
                 }
-                if (v5) {
-                    v7 = (MATH_Rand16_i(&gRandContext, v1->mSpreadY) - v5) << 12;
+                if (halfSpreadY) {
+                    offsetY = (MATH_Rand16_i(&gRandContext, record->mSpreadY) - halfSpreadY) << 12;
                 }
-                v2.mPosition.mUnk_00 = mPositionX + v6;
-                v2.mPosition.mUnk_04 = mPositionY + v7;
+                params.mPosition.mUnk_00 = mPositionX + offsetX;
+                params.mPosition.mUnk_04 = mPositionY + offsetY;
                 if (mEndPosition.mX == 0xffff) {
-                    v2.mDuration = v1->mDuration;
+                    params.mDuration = record->mDuration;
                 } else {
-                    CopyPt_i((Vec2 *) &v2.mEndPosition, &mEndPosition);
-                    v2.mTravelFrames = v2.mDuration = v1->mDuration;
+                    CopyPt_i((Vec2 *) &params.mEndPosition, &mEndPosition);
+                    params.mTravelFrames = params.mDuration = record->mDuration;
                 }
-                v2.mPolygonId = mUnk_d0;
-                v9 = mUnk_d0 + 1;
-                if (v9 > 0x3e) {
+                params.mPolygonId = mUnk_d0;
+                nextPolygonId = mUnk_d0 + 1;
+                if (nextPolygonId > 0x3e) {
                     mUnk_d0 = 0x2f;
                 } else {
-                    mUnk_d0 = v9;
+                    mUnk_d0 = nextPolygonId;
                 }
-                gEnvEffectManage.AddMapParamPrim(&v2);
+                gEnvEffectManage.AddMapParamPrim(&params);
             }
-            v8 = mUnk_e0 / 2;
+            halfInterval = mUnk_e0 / 2;
             mUnk_dc = mUnk_de;
-            if (v8 != 0) {
-                mUnk_dc -= MATH_Rand16_i(&gRandContext, v8);
+            if (halfInterval != 0) {
+                mUnk_dc -= MATH_Rand16_i(&gRandContext, halfInterval);
             }
         }
     }
     CEnvEffectEmitterBase::UpdateFrame();
 }
 
-void CEnvEffectEmitterMap::SetDrawOrder(s32 a1) {
-    mUnk_d4 = 1;
-    mUnk_d8 = a1;
+void CEnvEffectEmitterMap::SetDrawOrder(s32 drawOrder) {
+    mUnk_d4 = TRUE;
+    mUnk_d8 = drawOrder;
 }
 
 void CEnvEffectEmitterMap::func_v10() {}

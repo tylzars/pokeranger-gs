@@ -19,7 +19,7 @@ public:
     virtual void InitGraphics();
     virtual void LoadResource();
     virtual void ReleaseResource();
-    virtual s32 func_v13();
+    virtual s32 GetSceneId();
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ MenuManager mUnk_14;

@@ -229,8 +229,8 @@ public:
 class CEnvEffectMorpthPrimTri : public CEnvEffectPrimTri {
 public:
     CEnvEffectMorpthPrimTri();
-    void func_0203d030();
-    void func_0203d128();
+    void BuildCommandList();
+    void AdvanceMorph();
     virtual ~CEnvEffectMorpthPrimTri();
     virtual void func_v3(IDrawableListener *a1);
     virtual void Setup(void *a1);

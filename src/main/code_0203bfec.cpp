@@ -42,8 +42,8 @@ typedef s32 (*FN)(...);
 typedef s32 (*FN)(...);
 
 CEnvEffectRoar::CEnvEffectRoar() {
-    mUnk_3c8.mX = 0;
-    mUnk_3c8.mY = 0;
+    mUnk_3c8.mX = NULL;
+    mUnk_3c8.mY = NULL;
 }
 
 void CEnvEffectRoar::Reset() {
@@ -54,178 +54,178 @@ void CEnvEffectRoar::Reset() {
     *(void **) &mUnk_3c8.mY = AllocMemory(0x480, 4);
 }
 
-void CEnvEffectRoar::Setup(void *a1) {
-    struct Unk020270cc *p1 = (struct Unk020270cc *) a1;
-    s32 v1 __attribute__((aligned(4)));
-    EnvEffectParamRecord *v2;
-    s32 v3;
+void CEnvEffectRoar::Setup(void *data) {
+    struct Unk020270cc *setup = (struct Unk020270cc *) data;
+    s32 i __attribute__((aligned(4)));
+    EnvEffectParamRecord *record;
+    s32 pivotMode;
 
-    mParamRecord = p1->mUnk_10;
-    mAnimRecord = p1->mUnk_14;
-    SetRectAndPivot(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, ENV_PIVOT_CENTER);
-    SetTexture(p1->mUnk_00, p1->mUnk_04);
-    InitMaterialAndQuad(p1->mUnk_10);
-    for (v1 = 0; v1 < 4; v1++) {
-        v2 = p1->mUnk_2c[v1];
-        if (v2) {
-            mParamRecords[v1] = v2;
-            mAnimRecords[v1] = p1->mUnk_3c[v1];
-            mTextures[v1] = (p1->mUnk_50[v1]);
-            mTexturePalettes[v1] = p1->mUnk_60[v1];
-            v3 = mParamRecords[v1]->mPivotMode;
-            SetPartSizeAndPivot(v1, mParamRecords[v1]->mWidth, mParamRecords[v1]->mHeight, v3);
-            SetPartTexture(v1, mTextures[v1], mTexturePalettes[v1]);
-            InitPartMaterialAndQuad(v1, mParamRecords[v1]);
+    mParamRecord = setup->mUnk_10;
+    mAnimRecord = setup->mUnk_14;
+    SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10->mWidth, setup->mUnk_10->mHeight, ENV_PIVOT_CENTER);
+    SetTexture(setup->mUnk_00, setup->mUnk_04);
+    InitMaterialAndQuad(setup->mUnk_10);
+    for (i = 0; i < 4; i++) {
+        record = setup->mUnk_2c[i];
+        if (record) {
+            mParamRecords[i] = record;
+            mAnimRecords[i] = setup->mUnk_3c[i];
+            mTextures[i] = (setup->mUnk_50[i]);
+            mTexturePalettes[i] = setup->mUnk_60[i];
+            pivotMode = mParamRecords[i]->mPivotMode;
+            SetPartSizeAndPivot(i, mParamRecords[i]->mWidth, mParamRecords[i]->mHeight, pivotMode);
+            SetPartTexture(i, mTextures[i], mTexturePalettes[i]);
+            InitPartMaterialAndQuad(i, mParamRecords[i]);
         }
     }
-    func_0203c61c(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_82);
-    CEnvEffectBase::SetVisible(1, -1);
+    InitParticlesAt(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_82);
+    CEnvEffectBase::SetVisible(TRUE, -1);
     mTimer = 0x40;
 }
 
 void CEnvEffectRoar::Release() {
     CEnvEffectBase::Release();
-    if (mParticles != 0) {
+    if (mParticles != NULL) {
         delete mParticles;
-        mParticles = 0;
+        mParticles = NULL;
     }
-    if (mParticleSprites != 0) {
+    if (mParticleSprites != NULL) {
         delete mParticleSprites;
-        mParticleSprites = 0;
+        mParticleSprites = NULL;
     }
-    if (mUnk_3c8.mX != 0) {
-        delete (struct Unk0203c61c *) mUnk_3c8.mX;
-        mUnk_3c8.mX = 0;
+    if (mUnk_3c8.mX != NULL) {
+        delete (struct RoarParticle *) mUnk_3c8.mX;
+        mUnk_3c8.mX = NULL;
     }
-    if (mUnk_3c8.mY == 0) {
+    if (mUnk_3c8.mY == NULL) {
         return;
     }
-    delete (struct Unk0203c61c *) mUnk_3c8.mY;
-    mUnk_3c8.mY = 0;
+    delete (struct RoarParticle *) mUnk_3c8.mY;
+    mUnk_3c8.mY = NULL;
 }
 
-void CEnvEffectRoar::Update(u32 a1) {
-    s32 v1;
+void CEnvEffectRoar::Update(u32 frameCount) {
+    s32 i;
 
-    v1 = 0;
+    i = 0;
     for (;;) {
-        if (v1 == a1) {
+        if (i == frameCount) {
             break;
         }
         Advance();
-        v1++;
+        i++;
     }
 }
 
-const struct AlphaRampPreset data_0209c2e8 = {1, {0, 0}, 4, 0x100, 0x1000};
-const struct AlphaRampPreset data_0209c2de = {1, {0, 0}, 4, 0x100, 0x1000};
-const struct ScaleAnimPreset data_0209c2f4 = {0x1000, 0x1000, 0, 0x666, 0x18000, 0x1000, 0x18000, 0x1000, 0, 0};
-const struct ScaleAnimPreset data_0209c31c = {0x1000, 0x1000, 0, 0xa3, 0x2666, 0x1000, 0x2666, 0x1000, 0, 0};
+const struct AlphaRampPreset gRoarOutwardAlphaRamp = {1, {0, 0}, 4, 0x100, 0x1000};
+const struct AlphaRampPreset gRoarCenterAlphaRamp = {1, {0, 0}, 4, 0x100, 0x1000};
+const struct ScaleAnimPreset gRoarCenterScaleAnim = {0x1000, 0x1000, 0, 0x666, 0x18000, 0x1000, 0x18000, 0x1000, 0, 0};
+const struct ScaleAnimPreset gRoarOutwardScaleAnim = {0x1000, 0x1000, 0, 0xa3, 0x2666, 0x1000, 0x2666, 0x1000, 0, 0};
 
 void CEnvEffectRoar::Advance() {
-    struct Unk0203c61c *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    struct Unk0203c61c *v6;
-    s32 v7;
-    s32 v8;
+    struct RoarParticle *particle;
+    s32 i;
+    s32 delay;
+    s32 lifeFrames;
+    s32 j;
+    struct RoarParticle *outerParticle;
+    s32 outerDelay;
+    s32 outerLife;
 
     if (mTimer != 0) {
-        v1 = *(struct Unk0203c61c **) &mUnk_3c8.mX;
-        v2 = 0;
+        particle = *(struct RoarParticle **) &mUnk_3c8.mX;
+        i = 0;
         do {
-            v3 = v1->mUnk_04;
-            if (v3 != 0) {
-                v1->mUnk_04 = v3 - 1;
+            delay = particle->mDelayTimer;
+            if (delay != 0) {
+                particle->mDelayTimer = delay - 1;
             } else {
-                v1->mUnk_44.Advance(0);
-                v1->mUnk_50.AdvanceBoth();
-                v4 = v1->mUnk_06;
-                if (v4 != 0) {
-                    v1->mUnk_06 = v4 - 1;
+                particle->mFade.Advance(FALSE);
+                particle->mScaleAnim.AdvanceBoth();
+                lifeFrames = particle->mLifeTimer;
+                if (lifeFrames != 0) {
+                    particle->mLifeTimer = lifeFrames - 1;
                 }
             }
-            v2++;
-            v1++;
-        } while (v2 < 3);
-        v5 = 0;
-        v6 = *(struct Unk0203c61c **) &mUnk_3c8.mY;
+            i++;
+            particle++;
+        } while (i < 3);
+        j = 0;
+        outerParticle = *(struct RoarParticle **) &mUnk_3c8.mY;
         do {
-            v7 = v6->mUnk_04;
-            if (v7 != 0) {
-                v6->mUnk_04 = v7 - 1;
+            outerDelay = outerParticle->mDelayTimer;
+            if (outerDelay != 0) {
+                outerParticle->mDelayTimer = outerDelay - 1;
             } else {
-                v6->mUnk_44.Advance(0);
-                v6->mUnk_50.AdvanceBoth();
-                v8 = v6->mUnk_06;
-                if (v8 != 0) {
-                    v6->mUnk_06 = v8 - 1;
+                outerParticle->mFade.Advance(FALSE);
+                outerParticle->mScaleAnim.AdvanceBoth();
+                outerLife = outerParticle->mLifeTimer;
+                if (outerLife != 0) {
+                    outerParticle->mLifeTimer = outerLife - 1;
                 }
             }
-            v5++;
-            v6++;
-        } while (v5 < 8);
+            j++;
+            outerParticle++;
+        } while (j < 8);
         mTimer = mTimer - 1;
         return;
     }
-    mIsDone = 1;
+    mIsDone = TRUE;
 }
 
-void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
-    IDrawableListener *v3 __attribute__((aligned(4)));
-    struct Unk0203c61c *v1;
-    s32 v2;
+void CEnvEffectRoar::func_v3(IDrawableListener *listener) {
+    IDrawableListener *keptListener __attribute__((aligned(4)));
+    struct RoarParticle *particle;
+    s32 i;
 
-    v3 = a1;
-    if (mQuadListSizes[0] != 0 && mVisible == 1) {
+    keptListener = listener;
+    if (mQuadListSizes[0] != 0 && mVisible == TRUE) {
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
-        v1 = (struct Unk0203c61c *) mUnk_3c8.mX;
-        for (v2 = 0; v2 < 3; v1++, v2++) {
+        particle = (struct RoarParticle *) mUnk_3c8.mX;
+        for (i = 0; i < 3; particle++, i++) {
             G3_PushMtx();
-            if (v1->mUnk_04 == 0 && v1->mUnk_06 != 0) {
-                mMaterials[0].mAlpha = v1->mUnk_44.mAlpha;
-                mMaterials[0].mPolygonId = v1->mUnk_08;
+            if (particle->mDelayTimer == 0 && particle->mLifeTimer != 0) {
+                mMaterials[0].mAlpha = particle->mFade.mAlpha;
+                mMaterials[0].mPolygonId = particle->mPolygonId;
                 BuildMaterial(&mMaterials[0]);
                 MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
                 BuildQuad(&mQuads[0], 0);
-                G3_Translate(v1->mUnk_0c, v1->mUnk_10, 0);
+                G3_Translate(particle->mX, particle->mY, 0);
                 {
-                    s32 p0 = mFixedPivotXs[0];
-                    s32 q = mFixedPivotYs[0];
-                    mPivotXs[0] = MUL_FIXED12_ROUNDED(p0, v1->mUnk_50.mValues.mScaleX) >> 0xc;
-                    mPivotYs[0] = MUL_FIXED12_ROUNDED(q, v1->mUnk_50.mValues.mScaleY) >> 0xc;
+                    s32 pivotX = mFixedPivotXs[0];
+                    s32 pivotY = mFixedPivotYs[0];
+                    mPivotXs[0] = MUL_FIXED12_ROUNDED(pivotX, particle->mScaleAnim.mValues.mScaleX) >> 0xc;
+                    mPivotYs[0] = MUL_FIXED12_ROUNDED(pivotY, particle->mScaleAnim.mValues.mScaleY) >> 0xc;
                 }
                 G3_Translate(-mPivotXs[0], -mPivotYs[0], 0);
-                G3_Scale(v1->mUnk_50.mValues.mScaleX, v1->mUnk_50.mValues.mScaleY, 0x1000);
+                G3_Scale(particle->mScaleAnim.mValues.mScaleX, particle->mScaleAnim.mValues.mScaleY, 0x1000);
                 MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             }
             G3_PopMtx(1);
         }
-        v1 = (struct Unk0203c61c *) mUnk_3c8.mY;
-        for (v2 = 0; v2 < 8; v1++, v2++) {
+        particle = (struct RoarParticle *) mUnk_3c8.mY;
+        for (i = 0; i < 8; particle++, i++) {
             G3_PushMtx();
-            if (v1->mUnk_04 == 0 && v1->mUnk_06 != 0) {
-                mMaterials[1].mAlpha = v1->mUnk_44.mAlpha;
-                mMaterials[1].mPolygonId = v1->mUnk_08;
+            if (particle->mDelayTimer == 0 && particle->mLifeTimer != 0) {
+                mMaterials[1].mAlpha = particle->mFade.mAlpha;
+                mMaterials[1].mPolygonId = particle->mPolygonId;
                 BuildMaterial(&mMaterials[1]);
                 MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
                 BuildQuad(&mQuads[1], 1);
-                v1->mUnk_2c += v1->mUnk_24;
-                v1->mUnk_30 += v1->mUnk_28;
-                G3_Translate(v1->mUnk_0c + (v1->mUnk_2c >> 0xc), v1->mUnk_10 + (v1->mUnk_30 >> 0xc), 0);
+                particle->mOffsetX += particle->mVelocityX;
+                particle->mOffsetY += particle->mVelocityY;
+                G3_Translate(particle->mX + (particle->mOffsetX >> 0xc), particle->mY + (particle->mOffsetY >> 0xc), 0);
                 {
-                    s32 p1 = mFixedPivotXs[1];
-                    s32 q = mFixedPivotYs[1];
-                    mPivotXs[1] = MUL_FIXED12_ROUNDED(p1, v1->mUnk_50.mValues.mScaleX) >> 0xc;
-                    mPivotYs[1] = MUL_FIXED12_ROUNDED(q, v1->mUnk_50.mValues.mScaleY) >> 0xc;
+                    s32 outerPivotX = mFixedPivotXs[1];
+                    s32 outerPivotY = mFixedPivotYs[1];
+                    mPivotXs[1] = MUL_FIXED12_ROUNDED(outerPivotX, particle->mScaleAnim.mValues.mScaleX) >> 0xc;
+                    mPivotYs[1] = MUL_FIXED12_ROUNDED(outerPivotY, particle->mScaleAnim.mValues.mScaleY) >> 0xc;
                 }
                 G3_Translate(-mPivotXs[1], -mPivotYs[1], 0);
-                G3_RotZ(v1->mUnk_1c, v1->mUnk_20);
-                G3_Scale(v1->mUnk_50.mValues.mScaleX, v1->mUnk_50.mValues.mScaleY, 0x1000);
+                G3_RotZ(particle->mSin, particle->mCos);
+                G3_Scale(particle->mScaleAnim.mValues.mScaleX, particle->mScaleAnim.mValues.mScaleY, 0x1000);
                 MI_SendGXCommand(3, mQuadLists[1], mQuadListSizes[1]);
             }
             G3_PopMtx(1);
@@ -234,69 +234,69 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
         G3_Identity();
         G3_MtxMode(1);
     }
-    if (v3) {
-        v3->OnDrawDone();
+    if (keptListener) {
+        keptListener->OnDrawDone();
     }
 }
 
-s32 CEnvEffectRoar::func_0203c61c(s32 a1, s32 a2, s32 a3) {
-    CEnvEffectRoar *v2;
-    u16 *v3;
-    struct Unk0203c61c *v1;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v8;
-    s32 v10;
-    u32 v14;
-    u16 b4[3] = {0, 0x000a, 0x000f};
+s32 CEnvEffectRoar::InitParticlesAt(s32 x, s32 y, s32 polygonId) {
+    CEnvEffectRoar *self;
+    u16 *delays;
+    struct RoarParticle *particle;
+    s32 i;
+    s32 delay;
+    s32 angle;
+    s32 j;
+    s32 randomDelay;
+    u32 shiftedAngle;
+    u16 delayTable[3] = {0, 0x000a, 0x000f};
 
-    v1 = *(struct Unk0203c61c **) &mUnk_3c8.mX;
-    v2 = this;
-    v3 = b4;
-    v4 = 0;
+    particle = *(struct RoarParticle **) &mUnk_3c8.mX;
+    self = this;
+    delays = delayTable;
+    i = 0;
     do {
-        v1->mUnk_0c = a1;
-        v1->mUnk_10 = a2;
-        v5 = v3[v4];
-        v1->mUnk_06 = 0x3c;
-        v1->mUnk_04 = v5;
-        v1->mUnk_08 = a3 + v4 % 8;
-        InitAlphaRamp(&data_0209c2de, &v1->mUnk_44);
-        InitScaleAnimFromPreset(&data_0209c2f4, &v1->mUnk_50);
-        v4++;
-        v1++;
-    } while (v4 < 3);
-    v6 = 0;
-    struct Unk0203c61c *v7 = *(struct Unk0203c61c **) &v2->mUnk_3c8.mY;
-    for (v8 = 0; v8 < 8; v8++) {
-        v7->mUnk_0c = a1;
-        v7->mUnk_10 = a2;
-        v7->mUnk_06 = 0x3c;
-        v10 = data_020c20bc_inline(15);
-        v7->mUnk_04 = v10;
-        v7->mUnk_1c = (FX_SinCosTable_[(v6 >> 4 << 1)]);
-        v7->mUnk_20 = (FX_SinCosTable_[(v6 >> 4 << 1) + 1]);
-        v7->mUnk_24 = -((FX_SinCosTable_[(v6 >> 4 << 1)]) << 3);
-        v7->mUnk_28 = (FX_SinCosTable_[(v6 >> 4 << 1) + 1]) << 3;
-        v7->mUnk_2c = 0;
-        v7->mUnk_30 = 0;
-        v7->mUnk_08 = a3 + v8 % 8;
-        InitAlphaRamp(&data_0209c2e8, &v7->mUnk_44);
-        InitScaleAnimFromPreset(&data_0209c31c, &v7->mUnk_50);
-        v14 = v6 + 0x2000 << 0x10;
-        v6 = v14 >> 0x10;
-        v7++;
+        particle->mX = x;
+        particle->mY = y;
+        delay = delays[i];
+        particle->mLifeTimer = 0x3c;
+        particle->mDelayTimer = delay;
+        particle->mPolygonId = polygonId + i % 8;
+        InitAlphaRamp(&gRoarCenterAlphaRamp, &particle->mFade);
+        InitScaleAnimFromPreset(&gRoarCenterScaleAnim, &particle->mScaleAnim);
+        i++;
+        particle++;
+    } while (i < 3);
+    angle = 0;
+    struct RoarParticle *outerParticle = *(struct RoarParticle **) &self->mUnk_3c8.mY;
+    for (j = 0; j < 8; j++) {
+        outerParticle->mX = x;
+        outerParticle->mY = y;
+        outerParticle->mLifeTimer = 0x3c;
+        randomDelay = data_020c20bc_inline(15);
+        outerParticle->mDelayTimer = randomDelay;
+        outerParticle->mSin = (FX_SinCosTable_[(angle >> 4 << 1)]);
+        outerParticle->mCos = (FX_SinCosTable_[(angle >> 4 << 1) + 1]);
+        outerParticle->mVelocityX = -((FX_SinCosTable_[(angle >> 4 << 1)]) << 3);
+        outerParticle->mVelocityY = (FX_SinCosTable_[(angle >> 4 << 1) + 1]) << 3;
+        outerParticle->mOffsetX = 0;
+        outerParticle->mOffsetY = 0;
+        outerParticle->mPolygonId = polygonId + j % 8;
+        InitAlphaRamp(&gRoarOutwardAlphaRamp, &outerParticle->mFade);
+        InitScaleAnimFromPreset(&gRoarOutwardScaleAnim, &outerParticle->mScaleAnim);
+        shiftedAngle = angle + 0x2000 << 0x10;
+        angle = shiftedAngle >> 0x10;
+        outerParticle++;
     }
-    return v14;
+    return shiftedAngle;
 }
 
-void CEnvEffectRoar::InitParticles(s32 a1) {}
+void CEnvEffectRoar::InitParticles(s32 unused) {}
 
 void CEnvEffectRoar::func_v28() {}
 
-s32 CEnvEffectRoar::func_v2(s32 a1, struct Vec2 *a2) {
-    CEnvEffectBase::func_v2(a1, a2);
+s32 CEnvEffectRoar::func_v2(s32 depth, struct Vec2 *camera) {
+    CEnvEffectBase::func_v2(depth, camera);
 }
 
 CEnvEffectRoar::~CEnvEffectRoar() {}
