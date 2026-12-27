@@ -68,36 +68,36 @@ extern class FieldEnemyStateManage gFieldEnemyStateManage;
 
 CFieldWildPokemon::CFieldWildPokemon() {
     Reset();
-    mUnk_c04 = NULL;
+    mAttachedSkill = NULL;
 }
 
 CFieldWildPokemon::~CFieldWildPokemon() {
-    if (mUnk_c04) {
-        delete mUnk_c04;
-        mUnk_c04 = NULL;
+    if (mAttachedSkill) {
+        delete mAttachedSkill;
+        mAttachedSkill = NULL;
     }
 }
 
 void CFieldWildPokemon::ResetScriptAndParam() {
-    mUnk_864 = NULL;
-    mUnk_868 = NULL;
-    mUnk_86c.Init(mUnk_890, 0x80);
-    mUnk_bd2 = -1;
+    mActScript = NULL;
+    mHideScript = NULL;
+    mScriptRunner.Init(mScriptStack, 0x80);
+    mRunawayPointIndex = -1;
     mPokeParam = gPokeParamTable.GetEntry(mPokemonId);
-    mUnk_1020 = 0;
+    mIsStreamStarted = FALSE;
 }
 
 void CFieldWildPokemon::Reset() {
     mUnk_bbc = 0;
     mUnk_7fc = 0xc000;
     mUnk_800 = 0x90000;
-    mUnk_bc5 = 7;
-    mUnk_bc8 = 0;
+    mActionStep = 7;
+    mStepTimer = 0;
     mPokeParam = NULL;
-    mUnk_c00 = 1;
+    mIsContactEnabled = 1;
     mUnk_7dc = mUnk_7dc | 2;
-    mUnk_bd3 = -1;
-    mUnk_a9c = NULL;
+    mRunawaySpotIndex = -1;
+    mScriptManage = NULL;
 }
 
 void CFieldWildPokemon::ApplyPokeParam() {
@@ -118,17 +118,17 @@ void CFieldWildPokemon::CreateAttachedSkill() {
     if (mPokeParam->mFieldActorKind != 1) {
         return;
     }
-    oldSkill = mUnk_c04;
+    oldSkill = mAttachedSkill;
     context = gFieldContext;
     if (oldSkill) {
         delete oldSkill;
-        mUnk_c04 = NULL;
+        mAttachedSkill = NULL;
     }
-    mUnk_c04 = new CPokemonSkill;
-    mUnk_c04->Init(8, &context->mSkillDataManage);
-    mUnk_c04->LoadSkill(0x5c);
-    mUnk_c04->StartNow(this, 0);
-    mUnk_c04->mSortOffsetY = -0x12c;
+    mAttachedSkill = new CPokemonSkill;
+    mAttachedSkill->Init(8, &context->mSkillDataManage);
+    mAttachedSkill->LoadSkill(0x5c);
+    mAttachedSkill->StartNow(this, 0);
+    mAttachedSkill->mSortOffsetY = -0x12c;
 }
 
 BOOL CFieldWildPokemon::SetActScript(struct ScriptBlock *script) {
@@ -137,7 +137,7 @@ BOOL CFieldWildPokemon::SetActScript(struct ScriptBlock *script) {
     if (script == NULL) {
         wasSet = FALSE;
     } else {
-        mUnk_864 = script;
+        mActScript = script;
         wasSet = TRUE;
     }
     return wasSet;
@@ -149,7 +149,7 @@ BOOL CFieldWildPokemon::SetHideScript(struct ScriptBlock *script) {
     if (script == NULL) {
         wasSet = FALSE;
     } else {
-        mUnk_868 = script;
+        mHideScript = script;
         wasSet = TRUE;
     }
     return wasSet;
@@ -164,7 +164,7 @@ void CFieldWildPokemon::Update(s32 elapsedFrames) {
 
 void CFieldWildPokemon::Draw() {
     if (mPokeParam->mFieldActorKind == 1) {
-        mUnk_c04->Draw();
+        mAttachedSkill->Draw();
     }
     if (IsShown() == 0) {
         return;
@@ -173,7 +173,7 @@ void CFieldWildPokemon::Draw() {
 }
 
 s32 CFieldWildPokemon::IsShown() {
-    return mUnk_bd1;
+    return mIsShown;
 }
 
 void CFieldWildPokemon::UpdateAction(s32 elapsedFrames) {
@@ -193,72 +193,72 @@ void CFieldWildPokemon::UpdateAction(s32 elapsedFrames) {
             return;
         }
     }
-    afterTimer = mUnk_bcc;
+    afterTimer = mAfterTimer;
     if (afterTimer > 0) {
-        mUnk_bcc = afterTimer - 1;
+        mAfterTimer = afterTimer - 1;
     }
     actionState = mActionState;
     switch (actionState) {
-        case 2:
-        case 4:
+        case POKEMON_ACTION_MOVE:
+        case POKEMON_ACTION_SPEED_MOVE:
             keepsAnimMoving = (mUnk_7dc & 4) != 0;
             if (keepsAnimMoving == 0) {
                 SetAnim(2, 0);
             }
             break;
-        case 1:
+        case POKEMON_ACTION_WAIT:
             keepsAnimStanding = (mUnk_7dc & 4) != 0;
             if (keepsAnimStanding == 0) {
                 SetAnim(1, 0);
             }
             break;
-        case 3:
+        case POKEMON_ACTION_STOP:
             keepsAnimOther = (mUnk_7dc & 4) != 0;
             if (keepsAnimOther == 0) {
                 SetAnim(1, 0);
             }
             break;
-        case 0x11:
+        case POKEMON_ACTION_JUMP:
             UpdateJumpToTarget(elapsedFrames);
             break;
-        case 0xa:
+        case POKEMON_ACTION_JUMP_ATTACK:
             UpdateJumpAttack(elapsedFrames);
             break;
-        case 5:
+        case POKEMON_ACTION_ANIM_SEQUENCE:
             UpdateAnimSequence(elapsedFrames);
             break;
-        case 0xf:
+        case POKEMON_ACTION_AIM:
             UpdateAimAnim(elapsedFrames);
             break;
-        case 6:
+        case POKEMON_ACTION_CHARGE:
             UpdateChargeAttack(elapsedFrames);
             break;
-        case 7:
-        case 8:
-        case 0x12:
+        case POKEMON_ACTION_RUNAWAY:
+        case POKEMON_ACTION_FLEE_WATCH:
+        case POKEMON_ACTION_WANDER:
             UpdateRunaway(elapsedFrames);
             break;
-        case 0x10:
+        case POKEMON_ACTION_ANGLE_ANIM:
             UpdateAngleAnim(elapsedFrames);
             break;
-        case 9:
+        case POKEMON_ACTION_SKILL:
             UpdateSkillAttack(elapsedFrames);
             break;
-        case 0xb:
+        case POKEMON_ACTION_SHORT_JUMP:
             UpdateShortJump(elapsedFrames);
             break;
-        case 0xc:
+        case POKEMON_ACTION_FALL:
             UpdateFallAttack(elapsedFrames);
             break;
-        case 0xd:
+        case POKEMON_ACTION_FLY_BY:
             UpdateFlyByAttack(elapsedFrames);
             break;
     }
     CFieldPokemon::Update(elapsedFrames);
     if (mPokeParam->mFieldActorKind == 1) {
-        mUnk_c04->Update(elapsedFrames);
+        mAttachedSkill->Update(elapsedFrames);
     }
-    actionSkill = &mUnk_c08;
+    actionSkill = &mSkill;
     actionSkill->Update(elapsedFrames);
     if ((context->GetActiveFlags() & 0x100000) != 0) {
         return;
@@ -283,9 +283,9 @@ void CFieldWildPokemon::CheckSkillHitPlayer() {
     playerCircle.mUnk_00 = playerPoint->mX;
     playerCircle.mUnk_04 = playerPoint->mY;
     playerCircle.mUnk_08 = player->mCollisionRadius;
-    effect = FindHitSkillEffect(&mUnk_c08, &playerCircle);
+    effect = FindHitSkillEffect(&mSkill, &playerCircle);
     if (!effect) {
-        skill = mUnk_c04;
+        skill = mAttachedSkill;
         if (skill != NULL) {
             effect = FindHitSkillEffect(skill, &playerCircle);
         }
@@ -309,61 +309,61 @@ void CFieldWildPokemon::CallActScript() {
     struct ScriptBlock *script;
     char *functionName;
 
-    if (mUnk_864 == NULL) {
+    if (mActScript == NULL) {
         return;
     }
-    if (mUnk_86c.ExecInstructions(0xfffff) != 2) {
+    if (mScriptRunner.ExecInstructions(0xfffff) != 2) {
         return;
     }
-    act = mUnk_ba8;
-    script = mUnk_864;
+    act = mActKind;
+    script = mActScript;
     switch (act) {
-        case 0:
+        case POKEMON_ACT_NONE:
         default:
             functionName = "actNone";
             break;
-        case 1:
+        case POKEMON_ACT_NORMAL:
             functionName = "actNormal";
             break;
-        case 2:
+        case POKEMON_ACT_ATTACK:
             functionName = "actAttack";
             break;
-        case 3:
+        case POKEMON_ACT_ESCAPE:
             functionName = "actEscape";
             break;
-        case 4:
+        case POKEMON_ACT_CHASE:
             functionName = "actChase";
             break;
-        case 5:
+        case POKEMON_ACT_FEAR:
             functionName = "actFear";
             break;
-        case 6:
-            script = mUnk_868;
+        case POKEMON_ACT_HIDE:
+            script = mHideScript;
             functionName = "actHide";
             break;
-        case 7:
-            script = mUnk_868;
+        case POKEMON_ACT_APPEAR:
+            script = mHideScript;
             functionName = "actAppear";
             break;
     }
-    *--mUnk_86c.mStackTop = (s32) this;
-    mUnk_86c.StartNamedFunction(script, functionName);
-    mUnk_86c.ExecInstructions(0xfffff);
+    *--mScriptRunner.mStackTop = (s32) this;
+    mScriptRunner.StartNamedFunction(script, functionName);
+    mScriptRunner.ExecInstructions(0xfffff);
 }
 
 BOOL CFieldWildPokemon::CallActScriptInit() {
     struct ScriptBlock *script;
 
-    if (mUnk_864 == NULL) {
+    if (mActScript == NULL) {
         return FALSE;
     }
-    if (mUnk_86c.ExecInstructions(0xfffff) == 2) {
-        script = mUnk_864;
-        *--mUnk_86c.mStackTop = (s32) this;
-        if (mUnk_86c.StartNamedFunction(script, "init") == 0) {
+    if (mScriptRunner.ExecInstructions(0xfffff) == 2) {
+        script = mActScript;
+        *--mScriptRunner.mStackTop = (s32) this;
+        if (mScriptRunner.StartNamedFunction(script, "init") == 0) {
             return FALSE;
         }
-        mUnk_86c.ExecInstructions(0xfffff);
+        mScriptRunner.ExecInstructions(0xfffff);
         return TRUE;
     }
     return FALSE;
@@ -372,16 +372,16 @@ BOOL CFieldWildPokemon::CallActScriptInit() {
 BOOL CFieldWildPokemon::CallHideScriptInit() {
     struct ScriptBlock *script;
 
-    if (mUnk_868 == NULL) {
+    if (mHideScript == NULL) {
         return FALSE;
     }
-    if (mUnk_86c.ExecInstructions(0xfffff) == 2) {
-        script = mUnk_868;
-        *--mUnk_86c.mStackTop = (s32) this;
-        if (mUnk_86c.StartNamedFunction(script, "init") == 0) {
+    if (mScriptRunner.ExecInstructions(0xfffff) == 2) {
+        script = mHideScript;
+        *--mScriptRunner.mStackTop = (s32) this;
+        if (mScriptRunner.StartNamedFunction(script, "init") == 0) {
             return FALSE;
         }
-        mUnk_86c.ExecInstructions(0xfffff);
+        mScriptRunner.ExecInstructions(0xfffff);
         return TRUE;
     }
     return FALSE;
@@ -406,15 +406,15 @@ void CFieldWildPokemon::UpdateAnimSequence(s32 elapsedFrames) {
 
     context = gFieldContext;
     context->GetPlayer(-1);
-    timer = mUnk_bc8;
+    timer = mStepTimer;
     if (timer > 0) {
         timeLeft = timer - elapsedFrames;
-        mUnk_bc8 = timeLeft;
+        mStepTimer = timeLeft;
         if (timeLeft <= 0) {
-            mUnk_bc8 = 0;
+            mStepTimer = 0;
         }
     }
-    actionStep = mUnk_bc5;
+    actionStep = mActionStep;
     switch (actionStep) {
         case 4:
             break;
@@ -432,28 +432,28 @@ void CFieldWildPokemon::UpdateAnimSequence(s32 elapsedFrames) {
             startAnim = startParam->mStartAnim;
             if (startAnim >= 0) {
                 SetAnim(8 << startAnim, 0);
-                mUnk_bc5 = 1;
-                mUnk_bc8 = mPokeParam->mStartFrameCount;
+                mActionStep = 1;
+                mStepTimer = mPokeParam->mStartFrameCount;
                 return;
             }
             mainAnim = startParam->mMainAnim;
             if (mainAnim >= 0) {
                 SetAnim(8 << mainAnim, 0);
-                mUnk_bc5 = 2;
-                mUnk_bc8 = mPokeParam->mMainFrameCount;
+                mActionStep = 2;
+                mStepTimer = mPokeParam->mMainFrameCount;
                 return;
             }
             endAnim = startParam->mEndAnim;
             if (endAnim < 0) {
-                mUnk_bc5 = 7;
+                mActionStep = 7;
                 return;
             }
             SetAnim(8 << endAnim, 0);
-            mUnk_bc5 = 3;
-            mUnk_bc8 = mPokeParam->mEndFrameCount;
+            mActionStep = 3;
+            mStepTimer = mPokeParam->mEndFrameCount;
             break;
         case 1:
-            startTimer = mUnk_bc8;
+            startTimer = mStepTimer;
             if (startTimer < 0) {
                 return;
             }
@@ -467,22 +467,22 @@ void CFieldWildPokemon::UpdateAnimSequence(s32 elapsedFrames) {
             nextMainAnim = mainParam->mMainAnim;
             if (nextMainAnim >= 0) {
                 SetAnim(8 << nextMainAnim, 0);
-                mUnk_bc5 = 2;
-                mUnk_bc8 = mPokeParam->mMainFrameCount;
+                mActionStep = 2;
+                mStepTimer = mPokeParam->mMainFrameCount;
                 return;
             }
             nextEndAnim = mainParam->mEndAnim;
             if (nextEndAnim < 0) {
-                mUnk_bc5 = 7;
+                mActionStep = 7;
                 return;
             }
             SetAnim(8 << nextEndAnim, 0);
-            mUnk_bc5 = 3;
-            mUnk_bc8 = mPokeParam->mEndFrameCount;
+            mActionStep = 3;
+            mStepTimer = mPokeParam->mEndFrameCount;
             break;
         case 2:
             TryKnockBackPlayer(0, 1);
-            mainTimer = mUnk_bc8;
+            mainTimer = mStepTimer;
             if (mainTimer < 0) {
                 return;
             }
@@ -494,15 +494,15 @@ void CFieldWildPokemon::UpdateAnimSequence(s32 elapsedFrames) {
             }
             lastAnim = mPokeParam->mEndAnim;
             if (lastAnim < 0) {
-                mUnk_bc5 = 7;
+                mActionStep = 7;
                 return;
             }
             SetAnim(8 << lastAnim, 0);
-            mUnk_bc5 = 3;
-            mUnk_bc8 = mPokeParam->mEndFrameCount;
+            mActionStep = 3;
+            mStepTimer = mPokeParam->mEndFrameCount;
             break;
         case 3:
-            endTimer = mUnk_bc8;
+            endTimer = mStepTimer;
             if (endTimer < 0) {
                 return;
             }
@@ -510,7 +510,7 @@ void CFieldWildPokemon::UpdateAnimSequence(s32 elapsedFrames) {
                 return;
             }
             if (IsAnimDone() != 0) {
-                mUnk_bc5 = 7;
+                mActionStep = 7;
             }
             break;
     }
@@ -524,20 +524,20 @@ static inline Unk020031acB Sub2bd(const Vec2 &a, const Vec2 &b) {
 
 void CFieldWildPokemon::UpdateJumpToTarget(s32 elapsedFrames) {
     CFieldContext *context = gFieldContext;
-    CFieldPlayer *player = context->GetPlayer(mUnk_bc4);
-    if (mUnk_bc8 > 0) {
-        mUnk_bc8 -= elapsedFrames;
-        if (mUnk_bc8 <= 0) {
-            mUnk_bc8 = 0;
+    CFieldPlayer *player = context->GetPlayer(mTargetPlayerIndex);
+    if (mStepTimer > 0) {
+        mStepTimer -= elapsedFrames;
+        if (mStepTimer <= 0) {
+            mStepTimer = 0;
         }
     }
-    switch (mUnk_bc5) {
+    switch (mActionStep) {
         case 0: {
             mMover.mMoveKind = 6;
             mMover.mMoveFrames = 0;
             mMover.mMoveFrameCount = 0;
-            mUnk_bc5 = 1;
-            mUnk_bc8 = mPokeParam->mStartFrameCount;
+            mActionStep = 1;
+            mStepTimer = mPokeParam->mStartFrameCount;
             if (mPokeParam->mSecondBehavior == 5) {
                 EnvEffectParams effectParams __attribute__((aligned(4)));
                 effectParams.mEffectId = 0xf;
@@ -554,9 +554,9 @@ void CFieldWildPokemon::UpdateJumpToTarget(s32 elapsedFrames) {
                 SetAnim(2, 0);
             }
             Vec2 toTarget;
-            if (mUnk_bc4 < 0) {
+            if (mTargetPlayerIndex < 0) {
                 Vec2 *me = GetPosition();
-                Vec2 *from = &mUnk_bac;
+                Vec2 *from = &mTargetPosition;
                 toTarget = Sub2bd(*from, *me);
             } else {
                 Vec2 *me = GetPosition();
@@ -569,22 +569,22 @@ void CFieldWildPokemon::UpdateJumpToTarget(s32 elapsedFrames) {
             break;
         }
         case 1: {
-            if (mUnk_bc8 < 0 || mUnk_bc8 != 0 || IsAnimDone() == 0) {
+            if (mStepTimer < 0 || mStepTimer != 0 || IsAnimDone() == 0) {
                 return;
             }
             Vec2 to;
-            if (mUnk_bc4 < 0) {
-                Vec2 *p = &mUnk_bac;
+            if (mTargetPlayerIndex < 0) {
+                Vec2 *p = &mTargetPosition;
                 to = *p;
             } else {
                 Vec2 *p = player->GetPosition();
                 to.mX = p->mX;
                 to.mY = p->mY;
             }
-            mUnk_bc8 = mPokeParam->mMainFrameCount;
-            mUnk_bc5 = 7;
-            mHeightMotion.StartJump(FX_Mul(mUnk_bc8 / 2 * (mUnk_bc8 / 2) << 0xc, 0x199), mUnk_bc8, 0);
-            mMover.StartMoveByFrames(&to, mUnk_bc8);
+            mStepTimer = mPokeParam->mMainFrameCount;
+            mActionStep = 7;
+            mHeightMotion.StartJump(FX_Mul(mStepTimer / 2 * (mStepTimer / 2) << 0xc, 0x199), mStepTimer, 0);
+            mMover.StartMoveByFrames(&to, mStepTimer);
             s32 k = mPokeParam->mMainAnim;
             if (k >= 0) {
                 SetAnim(8 << k, 0);
@@ -601,24 +601,25 @@ void CFieldWildPokemon::UpdateJumpToTarget(s32 elapsedFrames) {
 void CFieldWildPokemon::UpdateJumpAttack(s32 elapsedFrames) {
     CFieldContext *context = gFieldContext;
 
-    context->GetPlayer(mUnk_bc4);
-    if (mUnk_bc8 > 0) {
-        mUnk_bc8 -= elapsedFrames;
-        if (mUnk_bc8 <= 0) {
-            mUnk_bc8 = 0;
+    context->GetPlayer(mTargetPlayerIndex);
+    if (mStepTimer > 0) {
+        mStepTimer -= elapsedFrames;
+        if (mStepTimer <= 0) {
+            mStepTimer = 0;
         }
     }
-    switch (mUnk_bc5) {
+    switch (mActionStep) {
         case 0:
-            mUnk_bc8 = mPokeParam->mMainFrameCount;
-            mUnk_bc5 = 2;
-            mHeightMotion.StartJump(FX_Mul(mUnk_bc8 / 2 * (mUnk_bc8 / 2) << 0xc, mPokeParam->mGravity), mUnk_bc8, 0);
-            mMover.StartMoveByFrames(&mUnk_bac, mUnk_bc8);
+            mStepTimer = mPokeParam->mMainFrameCount;
+            mActionStep = 2;
+            mHeightMotion.StartJump(FX_Mul(mStepTimer / 2 * (mStepTimer / 2) << 0xc, mPokeParam->mGravity), mStepTimer,
+                                    0);
+            mMover.StartMoveByFrames(&mTargetPosition, mStepTimer);
         case 2:
             if (func_ov002_020e9be0_inline(0x10)) {
-                mUnk_bc8 = 10;
+                mStepTimer = 10;
                 mHeightMotion.ReverseJump();
-                mUnk_bc5 = 6;
+                mActionStep = 6;
                 UpdateJumpAttack_inline(mPokeParam->mMainAnim, 2);
                 SetFacingMode(0, NULL);
                 mMover.StartMoveByFrames_inline();
@@ -627,18 +628,18 @@ void CFieldWildPokemon::UpdateJumpAttack(s32 elapsedFrames) {
             for (s32 i = 0; i < context->GetPlayerCount(); i++) {
                 TryKnockBackPlayer(i, mPokeParam->mAttackDamage);
             }
-            if (mUnk_bc8 < 0) {
+            if (mStepTimer < 0) {
                 break;
             }
-            if (mUnk_bc8 != 0) {
+            if (mStepTimer != 0) {
                 break;
             }
             if (IsAnimDone() == 0) {
                 break;
             }
             mMover.StartMoveByFrames_inline();
-            mUnk_bc5 = 3;
-            mUnk_bc8 = mPokeParam->mEndFrameCount;
+            mActionStep = 3;
+            mStepTimer = mPokeParam->mEndFrameCount;
             if (mPokeParam->mSecondBehavior == 5) {
                 EnvEffectParams effectParams;
                 effectParams.mEffectId = 0xf;
@@ -657,8 +658,8 @@ void CFieldWildPokemon::UpdateJumpAttack(s32 elapsedFrames) {
             }
             SpawnFloorEffect();
             mMover.StartMoveByFrames_inline();
-            mUnk_bc5 = 3;
-            mUnk_bc8 = mPokeParam->mEndFrameCount;
+            mActionStep = 3;
+            mStepTimer = mPokeParam->mEndFrameCount;
             if (mPokeParam->mSecondBehavior == 5) {
                 EnvEffectParams effectParams __attribute__((aligned(4)));
                 effectParams.mEffectId = 0xf;
@@ -670,24 +671,24 @@ void CFieldWildPokemon::UpdateJumpAttack(s32 elapsedFrames) {
             UpdateJumpAttack_inline(mPokeParam->mEndAnim, 1);
             break;
         case 3:
-            if (mUnk_bc8 < 0) {
+            if (mStepTimer < 0) {
                 break;
             }
-            if (mUnk_bc8 != 0) {
+            if (mStepTimer != 0) {
                 break;
             }
             if (IsAnimDone() == 0) {
                 break;
             }
-            mUnk_bc8 = mPokeParam->mAfterFrameCount;
-            mUnk_bc5 = 4;
+            mStepTimer = mPokeParam->mAfterFrameCount;
+            mActionStep = 4;
             break;
         case 4:
-            if (mUnk_bc8 < 0) {
+            if (mStepTimer < 0) {
                 break;
             }
-            if (mUnk_bc8 == 0) {
-                mUnk_bc5 = 7;
+            if (mStepTimer == 0) {
+                mActionStep = 7;
             }
             break;
         case 1:
@@ -711,20 +712,20 @@ void CFieldWildPokemon::UpdateAimAnim(s32 elapsedFrames) {
     s32 mainAnim;
 
     context = gFieldContext;
-    player = context->GetPlayer(mUnk_bc4);
-    timer = mUnk_bc8;
+    player = context->GetPlayer(mTargetPlayerIndex);
+    timer = mStepTimer;
     if (timer > 0) {
         timeLeft = timer - elapsedFrames;
-        mUnk_bc8 = timeLeft;
+        mStepTimer = timeLeft;
         if (timeLeft <= 0) {
-            mUnk_bc8 = 0;
+            mStepTimer = 0;
         }
     }
-    actionStep = mUnk_bc5;
+    actionStep = mActionStep;
     switch (actionStep) {
         case 0:
-            mUnk_bc5 = 1;
-            mUnk_bc8 = mPokeParam->mStartFrameCount;
+            mActionStep = 1;
+            mStepTimer = mPokeParam->mStartFrameCount;
             startAnim = mPokeParam->mStartAnim;
             if (startAnim >= 0) {
                 SetAnim(8 << startAnim, 0);
@@ -744,14 +745,14 @@ void CFieldWildPokemon::UpdateAimAnim(s32 elapsedFrames) {
             aimPlayerPosition = player->GetPosition();
             SetFacingAngle(
                 FX_Atan2Idx(aimPlayerPosition->mY - aimPosition->mY, aimPlayerPosition->mX - aimPosition->mX));
-            if (mUnk_bc8 > 0) {
+            if (mStepTimer > 0) {
                 return;
             }
             if (IsAnimDone() == 0) {
                 return;
             }
-            mUnk_bc8 = mPokeParam->mMainFrameCount;
-            mUnk_bc5 = 7;
+            mStepTimer = mPokeParam->mMainFrameCount;
+            mActionStep = 7;
             mainAnim = mPokeParam->mMainAnim;
             if (mainAnim >= 0) {
                 SetAnim(8 << mainAnim, 0);
@@ -777,29 +778,29 @@ void CFieldWildPokemon::UpdateChargeAttack(s32 elapsedFrames) {
     s32 endAnim;
 
     context = gFieldContext;
-    context->GetPlayer(mUnk_bc4);
-    timer = mUnk_bc8;
+    context->GetPlayer(mTargetPlayerIndex);
+    timer = mStepTimer;
     if (timer > 0) {
         timeLeft = timer - elapsedFrames;
-        mUnk_bc8 = timeLeft;
+        mStepTimer = timeLeft;
         if (timeLeft <= 0) {
-            mUnk_bc8 = 0;
+            mStepTimer = 0;
         }
     }
-    switch (mUnk_bc5) {
+    switch (mActionStep) {
         case 0:
-            mUnk_bc8 = mPokeParam->mMainFrameCount;
-            mUnk_bc5 = 2;
-            StartMoveBySpeed(&mUnk_bac, mPokeParam->mAttackSpeed);
+            mStepTimer = mPokeParam->mMainFrameCount;
+            mActionStep = 2;
+            StartMoveBySpeed(&mTargetPosition, mPokeParam->mAttackSpeed);
         case 2:
             BOOL isBlocked = (mUnk_7dc & 0x10) != 0;
             if (isBlocked) {
                 s32 jumpFrames = 0xa;
-                mUnk_bc8 = jumpFrames;
+                mStepTimer = jumpFrames;
                 s32 halfSquared = jumpFrames / 2;
                 halfSquared = halfSquared * halfSquared;
                 mHeightMotion.StartJump(MUL_FIXED12_ROUNDED(halfSquared << 0xc, mPokeParam->mGravity), jumpFrames, 0);
-                mUnk_bc5 = 6;
+                mActionStep = 6;
                 mainAnim = mPokeParam->mMainAnim;
                 if (mainAnim >= 0) {
                     SetAnim(8 << mainAnim, 0);
@@ -815,14 +816,14 @@ void CFieldWildPokemon::UpdateChargeAttack(s32 elapsedFrames) {
             for (playerIndex = 0; playerIndex < context->GetPlayerCount(); playerIndex++) {
                 TryKnockBackPlayer(playerIndex, mPokeParam->mAttackDamage);
             }
-            if ((mPokeParam->mAttackSpeed == 0 ? mUnk_bc8 <= 0 : IsMoving() == 0) == 0) {
+            if ((mPokeParam->mAttackSpeed == 0 ? mStepTimer <= 0 : IsMoving() == 0) == 0) {
                 return;
             }
             mMover.mMoveKind = 6;
             mMover.mMoveFrames = 0;
             mMover.mMoveFrameCount = 0;
-            mUnk_bc5 = 3;
-            mUnk_bc8 = mPokeParam->mEndFrameCount;
+            mActionStep = 3;
+            mStepTimer = mPokeParam->mEndFrameCount;
             endAnim = mPokeParam->mEndAnim;
             if (endAnim >= 0) {
                 SetAnim(8 << endAnim, 0);
@@ -837,8 +838,8 @@ void CFieldWildPokemon::UpdateChargeAttack(s32 elapsedFrames) {
                 mMover.mMoveKind = 6;
                 mMover.mMoveFrames = 0;
                 mMover.mMoveFrameCount = 0;
-                mUnk_bc5 = 3;
-                mUnk_bc8 = mPokeParam->mEndFrameCount;
+                mActionStep = 3;
+                mStepTimer = mPokeParam->mEndFrameCount;
                 knockEndAnim = mPokeParam->mEndAnim;
                 if (knockEndAnim >= 0) {
                     SetAnim(8 << knockEndAnim, 0);
@@ -847,7 +848,7 @@ void CFieldWildPokemon::UpdateChargeAttack(s32 elapsedFrames) {
                 }
             }
         case 3:
-            endTimer = mUnk_bc8;
+            endTimer = mStepTimer;
             if (endTimer < 0) {
                 return;
             }
@@ -857,17 +858,17 @@ void CFieldWildPokemon::UpdateChargeAttack(s32 elapsedFrames) {
             if (IsAnimDone() == 0) {
                 return;
             }
-            mUnk_bc8 = mPokeParam->mAfterFrameCount;
-            mUnk_bc5 = 4;
+            mStepTimer = mPokeParam->mAfterFrameCount;
+            mActionStep = 4;
             SetAnim(1, 0);
             return;
         case 4:
-            afterTimer = mUnk_bc8;
+            afterTimer = mStepTimer;
             if (afterTimer < 0) {
                 return;
             }
             if (afterTimer == 0) {
-                mUnk_bc5 = 7;
+                mActionStep = 7;
             }
             return;
         case 1:
@@ -889,15 +890,15 @@ void CFieldWildPokemon::UpdateAngleAnim(s32 elapsedFrames) {
     PokeParam *mainParam;
     s32 lastAnim;
 
-    timer = mUnk_bc8;
+    timer = mStepTimer;
     if (timer > 0) {
         timeLeft = timer - elapsedFrames;
-        mUnk_bc8 = timeLeft;
+        mStepTimer = timeLeft;
         if (timeLeft <= 0) {
-            mUnk_bc8 = 0;
+            mStepTimer = 0;
         }
     }
-    actionStep = mUnk_bc5;
+    actionStep = mActionStep;
     switch (actionStep) {
         case 0:
             mMover.mMoveKind = 6;
@@ -907,25 +908,25 @@ void CFieldWildPokemon::UpdateAngleAnim(s32 elapsedFrames) {
             startAnim = startParam->mStartAnim;
             if (startAnim >= 0) {
                 SetAnim(8 << startAnim, 0);
-                mUnk_bc5 = 1;
-                mUnk_bc8 = mPokeParam->mStartFrameCount;
+                mActionStep = 1;
+                mStepTimer = mPokeParam->mStartFrameCount;
             } else if (startParam->mMainAnim >= 0) {
                 SetAnim(8 << startAnim, 0);
-                mUnk_bc5 = 1;
-                mUnk_bc8 = mPokeParam->mStartFrameCount;
+                mActionStep = 1;
+                mStepTimer = mPokeParam->mStartFrameCount;
             } else {
                 endAnim = startParam->mEndAnim;
                 if (endAnim < 0) {
-                    mUnk_bc5 = 7;
+                    mActionStep = 7;
                 } else {
                     SetAnim(8 << endAnim, 0);
-                    mUnk_bc5 = 7;
+                    mActionStep = 7;
                 }
             }
-            SetFacingAngle(mUnk_bb4);
+            SetFacingAngle(mTargetAngle);
             break;
         case 1:
-            startTimer = mUnk_bc8;
+            startTimer = mStepTimer;
             if (startTimer < 0) {
                 return;
             }
@@ -937,16 +938,16 @@ void CFieldWildPokemon::UpdateAngleAnim(s32 elapsedFrames) {
             }
             mainParam = mPokeParam;
             if (mainParam->mMainAnim >= 0) {
-                mUnk_bc5 = 7;
+                mActionStep = 7;
                 return;
             }
             lastAnim = mainParam->mEndAnim;
             if (lastAnim < 0) {
-                mUnk_bc5 = 7;
+                mActionStep = 7;
                 return;
             }
             SetAnim(8 << lastAnim, 0);
-            mUnk_bc5 = 7;
+            mActionStep = 7;
             break;
         case 7:
             break;
@@ -967,36 +968,36 @@ void CFieldWildPokemon::UpdateSkillAttack(s32 elapsedFrames) {
     Vec2 target;
 
     context = gFieldContext;
-    context->GetPlayer(mUnk_bc4);
-    timer = mUnk_bc8;
+    context->GetPlayer(mTargetPlayerIndex);
+    timer = mStepTimer;
     if (timer > 0) {
         timeLeft = timer - elapsedFrames;
-        mUnk_bc8 = timeLeft;
+        mStepTimer = timeLeft;
         if (timeLeft <= 0) {
-            mUnk_bc8 = 0;
+            mStepTimer = 0;
         }
     }
-    switch (mUnk_bc5) {
+    switch (mActionStep) {
         case 0:
             SetAnim(8 << mPokeParam->mMainAnim, 0);
-            targetX = mUnk_bac.mX;
-            targetY = mUnk_bac.mY;
+            targetX = mTargetPosition.mX;
+            targetY = mTargetPosition.mY;
             target.mX = targetX;
             target.mY = targetY;
             if (targetX == targetY && targetX == 0) {
-                SetFacingAngle(mUnk_bb4);
-                CPokemonSkill *angleSkill = &mUnk_c08;
+                SetFacingAngle(mTargetAngle);
+                CPokemonSkill *angleSkill = &mSkill;
                 angleSkill->StartAtAngle(this, mFacingAngle);
             } else {
                 position = GetPosition();
                 SetFacingAngle(FX_Atan2Idx(target.mY - position->mY, target.mX - position->mX));
-                CPokemonSkill *pointSkill = &mUnk_c08;
+                CPokemonSkill *pointSkill = &mSkill;
                 pointSkill->StartTowardPointTwin(this, &target);
             }
-            mUnk_bc5 = 2;
-            mUnk_bc8 = mPokeParam->mMainFrameCount;
+            mActionStep = 2;
+            mStepTimer = mPokeParam->mMainFrameCount;
         case 2:
-            mainTimer = mUnk_bc8;
+            mainTimer = mStepTimer;
             if (mainTimer < 0) {
                 return;
             }
@@ -1006,8 +1007,8 @@ void CFieldWildPokemon::UpdateSkillAttack(s32 elapsedFrames) {
             if (IsAnimDone() == 0) {
                 return;
             }
-            mUnk_bc5 = 3;
-            mUnk_bc8 = mPokeParam->mEndFrameCount;
+            mActionStep = 3;
+            mStepTimer = mPokeParam->mEndFrameCount;
             endAnim = mPokeParam->mEndAnim;
             if (endAnim >= 0) {
                 SetAnim(8 << endAnim, 0);
@@ -1016,7 +1017,7 @@ void CFieldWildPokemon::UpdateSkillAttack(s32 elapsedFrames) {
             SetAnim(1, 0);
             break;
         case 3:
-            endTimer = mUnk_bc8;
+            endTimer = mStepTimer;
             if (endTimer < 0) {
                 return;
             }
@@ -1026,16 +1027,16 @@ void CFieldWildPokemon::UpdateSkillAttack(s32 elapsedFrames) {
             if (IsAnimDone() == 0) {
                 return;
             }
-            mUnk_bc8 = mPokeParam->mAfterFrameCount;
-            mUnk_bc5 = 4;
+            mStepTimer = mPokeParam->mAfterFrameCount;
+            mActionStep = 4;
             return;
         case 4:
-            afterTimer = mUnk_bc8;
+            afterTimer = mStepTimer;
             if (afterTimer < 0) {
                 return;
             }
             if (afterTimer == 0) {
-                mUnk_bc5 = 7;
+                mActionStep = 7;
             }
             return;
         case 1:
@@ -1060,26 +1061,26 @@ void CFieldWildPokemon::UpdateShortJump(s32 elapsedFrames) {
     s32 endTimer;
     Vec2 target;
 
-    timer = mUnk_bc8;
+    timer = mStepTimer;
     if (timer > 0) {
         timeLeft = timer - elapsedFrames;
-        mUnk_bc8 = timeLeft;
+        mStepTimer = timeLeft;
         if (timeLeft <= 0) {
-            mUnk_bc8 = 0;
+            mStepTimer = 0;
         }
     }
-    actionStep = mUnk_bc5;
+    actionStep = mActionStep;
     switch (actionStep) {
         case 0:
             mMover.mMoveKind = 6;
             mMover.mMoveFrames = 0;
             mMover.mMoveFrameCount = 0;
-            mUnk_bc5 = 1;
-            mUnk_bc8 = 0;
+            mActionStep = 1;
+            mStepTimer = 0;
             SetAnim(2, 0);
             break;
         case 1:
-            startTimer = mUnk_bc8;
+            startTimer = mStepTimer;
             if (startTimer < 0) {
                 return;
             }
@@ -1090,16 +1091,16 @@ void CFieldWildPokemon::UpdateShortJump(s32 elapsedFrames) {
                 return;
             }
             SetFacingMode(1, NULL);
-            mUnk_bc8 = 0x1e;
-            mUnk_bc5 = 2;
-            jumpFrames = mUnk_bc8;
+            mStepTimer = 0x1e;
+            mActionStep = 2;
+            jumpFrames = mStepTimer;
             halfFrames = jumpFrames / 2;
             halfSquared = halfFrames * halfFrames * 0x1000;
             mHeightMotion.StartJump(FX_Mul(halfSquared, 0x199), jumpFrames, 0);
-            targetX = mUnk_bac.mX;
-            target.mY = mUnk_bac.mY;
+            targetX = mTargetPosition.mX;
+            target.mY = mTargetPosition.mY;
             target.mX = targetX;
-            mMover.StartMoveByFrames(&target, mUnk_bc8);
+            mMover.StartMoveByFrames(&target, mStepTimer);
             break;
         case 2:
             isInAir = (mHeightMotion.mFlags & 0x80000000) != 0;
@@ -1110,11 +1111,11 @@ void CFieldWildPokemon::UpdateShortJump(s32 elapsedFrames) {
             mMover.mMoveKind = 6;
             mMover.mMoveFrames = 0;
             mMover.mMoveFrameCount = 0;
-            mUnk_bc5 = 3;
-            mUnk_bc8 = mPokeParam->mEndFrameCount;
+            mActionStep = 3;
+            mStepTimer = mPokeParam->mEndFrameCount;
             break;
         case 3:
-            endTimer = mUnk_bc8;
+            endTimer = mStepTimer;
             if (endTimer < 0) {
                 return;
             }
@@ -1122,7 +1123,7 @@ void CFieldWildPokemon::UpdateShortJump(s32 elapsedFrames) {
                 return;
             }
             if (IsAnimDone() != 0) {
-                mUnk_bc5 = 7;
+                mActionStep = 7;
             }
             break;
         case 4:
@@ -1135,28 +1136,28 @@ void CFieldWildPokemon::UpdateShortJump(s32 elapsedFrames) {
 }
 
 void CFieldWildPokemon::UpdateFallAttack(s32 elapsedFrames) {
-    if (mUnk_bc8 > 0) {
-        mUnk_bc8 -= elapsedFrames;
-        if (mUnk_bc8 <= 0) {
-            mUnk_bc8 = 0;
+    if (mStepTimer > 0) {
+        mStepTimer -= elapsedFrames;
+        if (mStepTimer <= 0) {
+            mStepTimer = 0;
         }
     }
-    switch (mUnk_bc5) {
+    switch (mActionStep) {
         case 0:
             mMover.mMoveKind = 6;
             mMover.mMoveFrames = 0;
             mMover.mMoveFrameCount = 0;
-            mUnk_bc5 = 1;
-            mUnk_bc8 = 0;
+            mActionStep = 1;
+            mStepTimer = 0;
             SetAnim(2, 0);
             SetFacingMode(1, NULL);
             gSoundManager.StartSeqArc(7);
         case 1:
-            if (mUnk_bc8 < 0) {
+            if (mStepTimer < 0) {
                 return;
             }
-            if (mUnk_bc8 == 0) {
-                mUnk_bc5 = 2;
+            if (mStepTimer == 0) {
+                mActionStep = 2;
             }
             break;
         case 2:
@@ -1169,15 +1170,15 @@ void CFieldWildPokemon::UpdateFallAttack(s32 elapsedFrames) {
             mMover.mMoveKind = 6;
             mMover.mMoveFrames = 0;
             mMover.mMoveFrameCount = 0;
-            mUnk_bc5 = 7;
-            mUnk_bc8 = 0;
+            mActionStep = 7;
+            mStepTimer = 0;
             break;
         case 3:
-            if (mUnk_bc8 < 0) {
+            if (mStepTimer < 0) {
                 return;
             }
-            if (mUnk_bc8 == 0) {
-                mUnk_bc5 = 7;
+            if (mStepTimer == 0) {
+                mActionStep = 7;
             }
             break;
         case 4:
@@ -1209,13 +1210,13 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
     s32 height;
 
     player = gFieldContext->GetPlayer(-1);
-    if (mUnk_bc8 > 0) {
-        mUnk_bc8 -= elapsedFrames;
-        if (mUnk_bc8 <= 0) {
-            mUnk_bc8 = 0;
+    if (mStepTimer > 0) {
+        mStepTimer -= elapsedFrames;
+        if (mStepTimer <= 0) {
+            mStepTimer = 0;
         }
     }
-    switch (mUnk_bc5) {
+    switch (mActionStep) {
         case 0: {
             s32 distance;
             u16 angle;
@@ -1236,8 +1237,8 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
             mMover.StartMoveByFrames_inline();
             mUnk_7dc &= ~2;
             SetFacingMode(0, NULL);
-            mUnk_bc5 = 1;
-            mUnk_bc8 = mPokeParam->mStartFrameCount;
+            mActionStep = 1;
+            mStepTimer = mPokeParam->mStartFrameCount;
             {
                 EnvEffectParams effectParams __attribute__((aligned(4)));
 
@@ -1253,15 +1254,15 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
             break;
         }
         case 1:
-            if (mUnk_bc8 < 0) {
+            if (mStepTimer < 0) {
                 break;
             }
-            if (mUnk_bc8 > 0) {
+            if (mStepTimer > 0) {
                 mHeightMotion.mBaseHeight = mHeightMotion.mBaseHeight + mHeightMotion.mOffset + 0x2000;
-            } else if (mUnk_bc8 == 0) {
-                mUnk_bc8 = mPokeParam->mMainFrameCount;
-                mUnk_bc5 = 2;
-                mUnk_c08.Start(this, mFacingAngle);
+            } else if (mStepTimer == 0) {
+                mStepTimer = mPokeParam->mMainFrameCount;
+                mActionStep = 2;
+                mSkill.Start(this, mFacingAngle);
                 if (mPokeParam->mMainAnim >= 0) {
                     SetAnim(8 << mPokeParam->mMainAnim, 0);
                 } else {
@@ -1283,8 +1284,8 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
                 break;
             }
             mMover.StartMoveByFrames_inline();
-            mUnk_bc5 = 3;
-            mUnk_bc8 = mPokeParam->mEndFrameCount;
+            mActionStep = 3;
+            mStepTimer = mPokeParam->mEndFrameCount;
             if (mPokeParam->mEndAnim >= 0) {
                 SetAnim(8 << mPokeParam->mEndAnim, 0);
             } else {
@@ -1293,11 +1294,11 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
             break;
         }
         case 3:
-            if (mUnk_bc8 < 0) {
+            if (mStepTimer < 0) {
                 break;
             }
-            if (mUnk_bc8 == 0) {
-                mUnk_bc5 = 7;
+            if (mStepTimer == 0) {
+                mActionStep = 7;
                 Disable();
             }
             break;
@@ -1337,15 +1338,15 @@ static inline void UpdateRunaway_inline6(struct Vec2 *a, s32 b, s32 c) {
 s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
     CFieldContext *context = gFieldContext;
 
-    switch (mUnk_bd0) {
-        case 0:
+    switch (mRunawayState) {
+        case POKEMON_RUNAWAY_DONE:
             break;
-        case 1: {
+        case POKEMON_RUNAWAY_VIA_POINTS: {
             s32 sightRange = mPokeParam->mSightRange << 12;
             s32 playerIndex = FindPlayerInSightFromSelf(sightRange, 0, GetPosition(), sightRange);
             if (playerIndex != -1) {
                 CActor *k = (context->GetPlayer(playerIndex));
-                mUnk_bc4 = playerIndex;
+                mTargetPlayerIndex = playerIndex;
                 struct Vec2 *position = GetPosition();
                 struct Vec2 *playerPosition = k->GetPosition();
                 s32 stepX = playerPosition->mX - position->mX;
@@ -1354,13 +1355,13 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                     if (data_ov002_021241c4[0] != 0) {
                         UpdateRunaway_inline3(this, 6);
                     }
-                    func_v51(FX_Atan2Idx(stepY, stepX));
-                    mUnk_1020 = 0;
+                    StartWaitFacing(FX_Atan2Idx(stepY, stepX));
+                    mIsStreamStarted = FALSE;
                     break;
                 }
                 CMapPlacementDataLayerActor *pointLayer =
                     (CMapPlacementDataLayerActor *) context->mPlacementData.FindLayer(MAP_LAYER_RUNAWAY_POINT);
-                s32 pointIndex = mUnk_bd2;
+                s32 pointIndex = mRunawayPointIndex;
                 if (pointLayer != NULL && pointLayer->mEntryCount > 0) {
                     if (pointIndex < 0) {
                         if (pointLayer->mEntryCount >= 2) {
@@ -1444,19 +1445,19 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                             }
                         }
                     }
-                    if (mUnk_bd2 != pointIndex) {
+                    if (mRunawayPointIndex != pointIndex) {
                         FleeToRunawaySpot(pointIndex, 1);
                     }
                 }
             } else {
-                func_v50(0);
+                StartWait(0);
             }
             break;
         }
-        case 6: {
+        case POKEMON_RUNAWAY_WANDER: {
             CMapPlacementDataLayerActor *wanderLayer =
                 (CMapPlacementDataLayerActor *) context->mPlacementData.FindLayer(MAP_LAYER_RUNAWAY_POINT);
-            s32 wanderIndex = mUnk_bd2;
+            s32 wanderIndex = mRunawayPointIndex;
             if (wanderLayer != NULL && wanderLayer->mEntryCount > 0) {
                 if (wanderIndex < 0) {
                     if (wanderLayer->mEntryCount >= 2) {
@@ -1507,33 +1508,33 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                     u16 randomLink = MATH_Rand16_i(&gRandContext, wanderCount);
                     wanderIndex = wanderLinks[randomLink];
                 }
-                if (mUnk_bd2 != wanderIndex) {
+                if (mRunawayPointIndex != wanderIndex) {
                     FleeToRunawaySpot(wanderIndex, 0);
                 }
             }
             break;
         }
-        case 3:
+        case POKEMON_RUNAWAY_FACE:
             if (!IsMoving()) {
-                if (mUnk_bc4 >= 0) {
-                    CActor *facedPlayer = (context->GetPlayer(mUnk_bc4));
+                if (mTargetPlayerIndex >= 0) {
+                    CActor *facedPlayer = (context->GetPlayer(mTargetPlayerIndex));
                     if (facedPlayer->mEnabled) {
                         Vec2 *ownPosition = GetPosition();
-                        func_v51(UpdateRunaway_inline5(ownPosition, facedPlayer->GetPosition()));
+                        StartWaitFacing(UpdateRunaway_inline5(ownPosition, facedPlayer->GetPosition()));
                     }
                 }
-                mUnk_bd0 = 0;
+                mRunawayState = POKEMON_RUNAWAY_DONE;
             }
             break;
-        case 4: {
-            struct Vec2 *watchedPosition = (context->GetPlayer(mUnk_bc4))->GetPosition();
+        case POKEMON_RUNAWAY_WATCH: {
+            struct Vec2 *watchedPosition = (context->GetPlayer(mTargetPlayerIndex))->GetPosition();
             s32 watchedStepX = watchedPosition->mX - mMover.mPosition.mX;
             s32 watchedStepY = watchedPosition->mY - mMover.mPosition.mY;
             s32 watchedGap = ComputeApproxLength(watchedStepX, watchedStepY);
             if (watchedGap < mPokeParam->mSightRange << 12) {
                 if (watchedGap < mPokeParam->mNearRange << 12) {
-                    mUnk_bd4 = 0;
-                    mUnk_bd0 = 5;
+                    mFleeFrames = 0;
+                    mRunawayState = POKEMON_RUNAWAY_FLEE;
                 } else {
                     UpdateRunaway_inline3(this, 6);
                     SetFacingAngle(FX_Atan2Idx(watchedStepY, watchedStepX));
@@ -1542,20 +1543,20 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                     }
                 }
             } else {
-                mUnk_bd0 = 0;
+                mRunawayState = POKEMON_RUNAWAY_DONE;
             }
             break;
         }
-        case 5: {
+        case POKEMON_RUNAWAY_FLEE: {
             s32 fleeStepX;
             s32 fleeStepY;
-            s32 fleePlayerIndex = mUnk_bc4;
+            s32 fleePlayerIndex = mTargetPlayerIndex;
             struct Vec2 *fleeFrom = (context->GetPlayer(fleePlayerIndex))->GetPosition();
             fleeStepX = fleeFrom->mX - mMover.mPosition.mX;
             fleeStepY = fleeFrom->mY - mMover.mPosition.mY;
             ComputeApproxLength(fleeStepX, fleeStepY);
             struct Vec2 fleePoint;
-            if (mUnk_bd4 < 120 && FindFleeTarget(&fleePoint)) {
+            if (mFleeFrames < 120 && FindFleeTarget(&fleePoint)) {
                 s32 roamRange = mPokeParam->mRoamRadius << 12;
                 Vec2 *roamCenter = &mRoamCenter;
                 if (ComputeApproxLength(fleePoint.mX - roamCenter->mX, fleePoint.mY - roamCenter->mY) <= roamRange) {
@@ -1563,7 +1564,7 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                         SetAnim(2, 0);
                     }
                     StartMoveBySpeed(&fleePoint, mPokeParam->mFleeSpeed);
-                    mUnk_bd4 += elapsedFrames;
+                    mFleeFrames += elapsedFrames;
                     break;
                 }
             }
@@ -1574,7 +1575,7 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                     SetAnim(1, 0);
                 }
             }
-            mUnk_bd0 = 0;
+            mRunawayState = POKEMON_RUNAWAY_DONE;
             break;
         }
     }

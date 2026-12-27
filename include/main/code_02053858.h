@@ -6,7 +6,7 @@
 
 struct ActorSaveState;
 struct PokemonSkillEffectData;
-struct Unk02056f20B;
+struct SkillEffectRecord;
 // CActorEffectPokemonSkill.mFlags
 #define SKILL_EFFECT_FLAG_SKIPS_STATE_SCALE 1
 #define SKILL_EFFECT_FLAG_CAN_HIT 2
@@ -37,8 +37,8 @@ public:
     void UpdateHitCircle();
     BOOL IsHitActive(s32 a1);
     s32 GetMainHitRadius();
-    void SaveRecord(struct Unk02056f20B *a1);
-    void RestoreRecord(Unk02056f20B *a1);
+    void SaveRecord(struct SkillEffectRecord *a1);
+    void RestoreRecord(SkillEffectRecord *a1);
 
     /* 26c */ struct PokemonSkillEffectData *mEffectData;
     /* 270 */ u8 mHitTimer;

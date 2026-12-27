@@ -866,7 +866,7 @@ public:
     void FinishMapChange();
     s32 GetPlayerCount();
     BOOL IsPartyLoading();
-    void func_ov002_0210dc4c(CCommuDataManager *a1);
+    void RestoreTargetStates(CCommuDataManager *a1);
     void ClearActorOutlines();
     void JumpToChapterStart(s32 a1);
     void ReleaseParty();

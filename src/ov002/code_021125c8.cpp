@@ -123,7 +123,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             b->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
             data_ov002_0212cc64[0] = 0;
             data_ov002_0212cc64[1] = 0;
-            struct ScriptBlock *e = b->mUnk_56a0.GetScriptBlock();
+            struct ScriptBlock *e = b->mQuestScript.GetScriptBlock();
             if ((e == NULL || !mUnk_58.StartNamedFunction(e, b->GetScriptFunction())) &&
                 gScreenFaders.GetBrightness(0)) {
                 gScreenFaders.StartFadeIn(0, 16, 1);

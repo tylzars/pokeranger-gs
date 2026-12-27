@@ -17,7 +17,7 @@ struct ActorSaveState;
 struct Vec2;
 class CActorEffectPokemonSkill;
 struct Unk02056f20;
-struct Unk02056f20B;
+struct SkillEffectRecord;
 struct Unk020b7c7c;
 struct Unkov002_020fe7dcC;
 struct Unkov002_020fe91cU;
@@ -41,20 +41,74 @@ struct Unk02056f20 {
     /* 271 */ u8 mUnk_271;
 };
 
-struct Unk02056f20B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-    /* 12 */ u8 mUnk_12;
-    /* 13 */ u8 mUnk_13;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+struct SkillEffectRecord {
+    /* 00 */ s32 mStartDuration;
+    /* 04 */ s32 mMainDuration;
+    /* 08 */ s32 mEndDuration;
+    /* 0c */ s32 mStateFrames;
+    /* 10 */ u8 mEffectState;
+    /* 11 */ u8 mEnteredState;
+    /* 12 */ u8 mFlags;
+    /* 13 */ u8 mIsEnabled;
+    /* 14 */ s32 mX;
+    /* 18 */ s32 mY;
+    /* 1c */ s32 mElapsedTime;
 };
 
+// CFieldWildPokemon.mActionState, set by StartAction
+#define POKEMON_ACTION_NONE 0
+#define POKEMON_ACTION_WAIT 1
+#define POKEMON_ACTION_MOVE 2
+#define POKEMON_ACTION_STOP 3
+#define POKEMON_ACTION_SPEED_MOVE 4
+#define POKEMON_ACTION_ANIM_SEQUENCE 5
+#define POKEMON_ACTION_CHARGE 6
+#define POKEMON_ACTION_RUNAWAY 7
+#define POKEMON_ACTION_FLEE_WATCH 8
+#define POKEMON_ACTION_SKILL 9
+#define POKEMON_ACTION_JUMP_ATTACK 0xa
+#define POKEMON_ACTION_SHORT_JUMP 0xb
+#define POKEMON_ACTION_FALL 0xc
+#define POKEMON_ACTION_FLY_BY 0xd
+#define POKEMON_ACTION_AIM 0xf
+#define POKEMON_ACTION_ANGLE_ANIM 0x10
+#define POKEMON_ACTION_JUMP 0x11
+#define POKEMON_ACTION_WANDER 0x12
+// CFieldWildPokemon.mActKind, the script function CallActScript runs
+#define POKEMON_ACT_NONE 0
+#define POKEMON_ACT_NORMAL 1
+#define POKEMON_ACT_ATTACK 2
+#define POKEMON_ACT_ESCAPE 3
+#define POKEMON_ACT_CHASE 4
+#define POKEMON_ACT_FEAR 5
+#define POKEMON_ACT_HIDE 6
+#define POKEMON_ACT_APPEAR 7
+// CFieldWildPokemon.mRunawayState, read by UpdateRunaway
+#define POKEMON_RUNAWAY_DONE 0
+#define POKEMON_RUNAWAY_VIA_POINTS 1
+#define POKEMON_RUNAWAY_FACE 3
+#define POKEMON_RUNAWAY_WATCH 4
+#define POKEMON_RUNAWAY_FLEE 5
+#define POKEMON_RUNAWAY_WANDER 6
+// CCommuPokemon.mSendAction: an action code, with POKEMON_SEND_NEW until it has been sent
+#define POKEMON_SEND_NONE 0
+#define POKEMON_SEND_WAIT 1
+#define POKEMON_SEND_TIMED_MOVE 2
+#define POKEMON_SEND_STOP 3
+#define POKEMON_SEND_MOVE_TO_POINT 4
+#define POKEMON_SEND_CHARGE 6
+#define POKEMON_SEND_RUNAWAY 7
+#define POKEMON_SEND_FLEE_WATCH 8
+#define POKEMON_SEND_SKILL_AT_POINT 9
+#define POKEMON_SEND_SKILL_AT_ANGLE 0xa
+#define POKEMON_SEND_JUMP_ATTACK 0xb
+#define POKEMON_SEND_AIM 0xf
+#define POKEMON_SEND_ANGLE_ANIM_AT_PLAYER 0x10
+#define POKEMON_SEND_JUMP_TO_PLAYER 0x11
+#define POKEMON_SEND_ANGLE_ANIM 0x12
+#define POKEMON_SEND_FACE 0x13
+#define POKEMON_SEND_MASK 0x7f
+#define POKEMON_SEND_NEW 0x80
 class CFieldWildPokemon : public CFieldPokemon {
 public:
     void RestoreFirstEffect(struct Unkov002_020fe91cU *a1);
@@ -89,23 +143,23 @@ public:
     virtual void RestoreState(struct ActorSaveState *a1);
     virtual void SetBehaviorIndex(s32 a1);
     virtual s32 IsShown();
-    virtual void func_v48(s32 a1);
-    virtual void func_v49(struct Vec2 *a1, s32 a2);
-    virtual void func_v50(s32 a);
-    virtual void func_v51(s32 a);
-    virtual void func_v52(s32 a1);
-    virtual void func_v53(struct Vec2 *a1);
-    virtual void func_v54(s32 a1);
-    virtual void func_v55(struct Vec2 *a1);
-    virtual void func_v56(s32 a1);
-    virtual void func_v57(s32 a1);
-    virtual void func_v58(struct Vec2 *a1);
-    virtual void func_v59(s32 a1);
-    virtual void func_v60(struct Vec2 *a1);
-    virtual void func_v61(s32 a1);
-    virtual void func_v62(s32 a1);
-    virtual void func_v63(struct Vec2 *a1);
-    virtual void func_v64(s32 a1);
+    virtual void StartAction(s32 a1);
+    virtual void StartMoveToPointAtSpeed(struct Vec2 *a1, s32 a2);
+    virtual void StartWait(s32 a);
+    virtual void StartWaitFacing(s32 a);
+    virtual void StartJumpToPlayer(s32 a1);
+    virtual void StartJumpToPoint(struct Vec2 *a1);
+    virtual void StartJumpAttackAtPlayer(s32 a1);
+    virtual void StartJumpAttackAtPoint(struct Vec2 *a1);
+    virtual void StartAim(s32 a1);
+    virtual void StartChargeAtPlayer(s32 a1);
+    virtual void StartChargeToPoint(struct Vec2 *a1);
+    virtual void StartAngleAnimAtPlayer(s32 a1);
+    virtual void StartAngleAnimAtPoint(struct Vec2 *a1);
+    virtual void StartAngleAnim(s32 a1);
+    virtual void StartSkillAtPlayer(s32 a1);
+    virtual void StartSkillAtPoint(struct Vec2 *a1);
+    virtual void StartSkillAtAngle(s32 a1);
     BOOL IsAnimDone();
     void StartBehavior(s32 a1);
     void ResetScriptAndParam();
@@ -130,10 +184,10 @@ public:
     void FreeRunawaySpot();
     void SetBehavior(s32 a1, s32 a2);
 
-    /* 0864 */ struct ScriptBlock *mUnk_864;
-    /* 0868 */ struct ScriptBlock *mUnk_868;
-    /* 086c */ class ScriptRunner mUnk_86c;
-    /* 0890 */ u8 mUnk_890[0x80];
+    /* 0864 */ struct ScriptBlock *mActScript;
+    /* 0868 */ struct ScriptBlock *mHideScript;
+    /* 086c */ class ScriptRunner mScriptRunner;
+    /* 0890 */ u8 mScriptStack[0x80];
     /* 0910 */ u8 pad_910[0x10];
     /* 0920 */ struct TargetObjectParam *mUnk_920;
     /* 0924 */ u8 pad_924[0x4];
@@ -141,42 +195,44 @@ public:
     /* 092c */ u8 pad_92c[0x54];
     /* 0980 */ u8 mUnk_980;
     /* 0981 */ u8 pad_981[0x10f];
-    /* 0a90 */ s32 mUnk_a90;
-    /* 0a94 */ s32 mUnk_a94;
-    /* 0a98 */ s32 mUnk_a98;
-    /* 0a9c */ struct CFieldPokemonScriptManage *mUnk_a9c;
-    /* 0aa0 */ struct UnkU8x2 mUnk_aa0[0x82];
-    /* 0ba4 */ s32 mUnk_ba4;
-    /* 0ba8 */ s32 mUnk_ba8;
-    /* 0bac */ struct Vec2 mUnk_bac;
-    /* 0bb4 */ u16 mUnk_bb4;
-    /* 0bb6 */ u16 mUnk_bb6;
-    /* 0bb8 */ u16 mUnk_bb8;
+    /* 0a90 */ s32 mFirstBehavior;
+    /* 0a94 */ s32 mSecondBehavior;
+    /* 0a98 */ s32 mThirdBehavior;
+    /* 0a9c */ struct CFieldPokemonScriptManage *mScriptManage;
+    /* 0aa0 */ struct UnkU8x2 mSkillEffects[0x82];
+    /* 0ba4 */ s32 mStartActKind;
+    /* 0ba8 */ s32 mActKind;
+    /* 0bac */ struct Vec2 mTargetPosition;
+    /* 0bb4 */ u16 mTargetAngle;
+    /* 0bb6 */ u16 mMoveAngle;
+    /* 0bb8 */ u16 mLastMoveSpeed;
     /* 0bba */ u8 pad_bba[0x2];
     /* 0bbc */ s32 mUnk_bbc;
-    /* 0bc0 */ s32 mUnk_bc0;
-    /* 0bc4 */ s8 mUnk_bc4;
-    /* 0bc5 */ u8 mUnk_bc5;
+    /* 0bc0 */ s32 mBehavior;
+// player the actions go for; negative: the jump goes to mTargetPosition
+    /* 0bc4 */ s8 mTargetPlayerIndex;
+// step of the running action; 7 or more when done
+    /* 0bc5 */ u8 mActionStep;
     /* 0bc6 */ u8 pad_bc6[0x2];
-    /* 0bc8 */ s32 mUnk_bc8;
-    /* 0bcc */ s32 mUnk_bcc;
-    /* 0bd0 */ u8 mUnk_bd0;
-    /* 0bd1 */ s8 mUnk_bd1;
-    /* 0bd2 */ s8 mUnk_bd2;
-    /* 0bd3 */ s8 mUnk_bd3;
-    /* 0bd4 */ s16 mUnk_bd4;
+    /* 0bc8 */ s32 mStepTimer;
+    /* 0bcc */ s32 mAfterTimer;
+    /* 0bd0 */ u8 mRunawayState;
+    /* 0bd1 */ s8 mIsShown;
+    /* 0bd2 */ s8 mRunawayPointIndex;
+    /* 0bd3 */ s8 mRunawaySpotIndex;
+    /* 0bd4 */ s16 mFleeFrames;
     /* 0bd6 */ u8 pad_bd6[0x2];
-    /* 0bd8 */ struct Unkov002_020fe7dcC mUnk_bd8;
-    /* 0c00 */ s8 mUnk_c00;
+    /* 0bd8 */ struct Unkov002_020fe7dcC mScriptValues;
+    /* 0c00 */ s8 mIsContactEnabled;
     /* 0c01 */ u8 pad_c01[0x3];
-    /* 0c04 */ CPokemonSkill *mUnk_c04;
-    /* 0c08 */ CPokemonSkill mUnk_c08;
-    /* 1014 */ u16 mUnk_1014;
-    /* 1016 */ u16 mUnk_1016;
-    /* 1018 */ u16 mUnk_1018;
-    /* 101a */ u16 mUnk_101a;
-    /* 101c */ u16 mUnk_101c;
-    /* 1020 */ s32 mUnk_1020;
+    /* 0c04 */ CPokemonSkill *mAttachedSkill;
+    /* 0c08 */ CPokemonSkill mSkill;
+    /* 1014 */ u16 mFirstPlacementValue;
+    /* 1016 */ u16 mSecondPlacementValue;
+    /* 1018 */ u16 mThirdPlacementValue;
+    /* 101a */ u16 mFourthPlacementValue;
+    /* 101c */ u16 mFifthPlacementValue;
+    /* 1020 */ BOOL mIsStreamStarted;
 };
 
 class CCommuPokemon : public CFieldWildPokemon {
@@ -185,26 +241,27 @@ public:
     virtual ~CCommuPokemon() {}
     virtual void Update(s32 a1);
     virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
-    virtual void func_v50(s32 a1);
-    virtual void func_v51(s32 a1);
+    virtual void StartWait(s32 a1);
+    virtual void StartWaitFacing(s32 a1);
     virtual void SetupAtPosition(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct ActorData *a6, s32 a7);
     virtual void func_v35(s32 a1);
     virtual void SpawnFloorEffect() {}
-    virtual void func_v48(s32 a1);
-    virtual void func_v49(struct Vec2 *a1, s32 a2);
-    virtual void func_v52(s32 a1);
-    virtual void func_v55(struct Vec2 *a1);
-    virtual void func_v56(s32 a1);
-    virtual void func_v58(struct Vec2 *a1);
-    virtual void func_v59(s32 a1);
-    virtual void func_v61(s32 a1);
-    virtual void func_v63(struct Vec2 *a1);
-    virtual void func_v64(s32 a1);
-    void func_ov002_0210c23c();
+    virtual void StartAction(s32 a1);
+    virtual void StartMoveToPointAtSpeed(struct Vec2 *a1, s32 a2);
+    virtual void StartJumpToPlayer(s32 a1);
+    virtual void StartJumpAttackAtPoint(struct Vec2 *a1);
+    virtual void StartAim(s32 a1);
+    virtual void StartChargeToPoint(struct Vec2 *a1);
+    virtual void StartAngleAnimAtPlayer(s32 a1);
+    virtual void StartAngleAnim(s32 a1);
+    virtual void StartSkillAtPoint(struct Vec2 *a1);
+    virtual void StartSkillAtAngle(s32 a1);
+    void StartReceiverStream();
 
-    /* 1024 */ u8 mUnk_1024;
+// POKEMON_SEND_* code set by the last Start call that has one, written into the Pokemon record
+    /* 1024 */ u8 mSendAction;
     /* 1025 */ u8 pad_1025[0x1];
-    /* 1026 */ u16 mUnk_1026;
+    /* 1026 */ u16 mSendFrameCount;
     /* 1028 */ s32 mUnk_1028;
 };
 

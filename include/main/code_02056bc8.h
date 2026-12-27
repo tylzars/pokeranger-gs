@@ -9,7 +9,7 @@ class CActorEffectPokemonSkill;
 struct Unk01ff8050B;
 struct ScriptBlock;
 class CActorEffectPokemonSkill;
-struct Unk02056f20B;
+struct SkillEffectRecord;
 struct SkillCommand;
 class CActor;
 struct SkillEffectCommand;

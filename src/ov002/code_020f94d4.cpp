@@ -147,8 +147,9 @@ static inline struct UnkS32x4 func_ov002_020f97d4_inline() {
 }
 
 CFieldPokemon::CFieldPokemon()
-    : mState(NULL), mActionState(1), mMoveCommand(1), mMoveSpeed(0x1ccc), mTouchRect(func_ov002_020f97d4_inline()),
-      mPokemonId(0), mBehaviorIndex(0), mIsStateSuspended(0), mIsPartyMember(0), mIsPartnerShown(1) {
+    : mState(NULL), mActionState(POKEMON_ACTION_WAIT), mMoveCommand(1), mMoveSpeed(0x1ccc),
+      mTouchRect(func_ov002_020f97d4_inline()), mPokemonId(0), mBehaviorIndex(0), mIsStateSuspended(0),
+      mIsPartyMember(0), mIsPartnerShown(1) {
     mTouchable.mUnk_04 = this;
     mTouchable.mUnk_0c = 0x2000;
     mUnk_7dc |= 0x80;
@@ -170,7 +171,7 @@ void CFieldPokemon::ResetPokemonFields() {
     mTouchRect.mUnk_08 = clearedRect.mUnk_08;
     mTouchRect.mUnk_0c = clearedRect.mUnk_0c;
     mPokemonId = 0;
-    mActionState = 1;
+    mActionState = POKEMON_ACTION_WAIT;
     mMoveCommand = 1;
     mIsStateSuspended = 0;
     mBehaviorIndex = 0;

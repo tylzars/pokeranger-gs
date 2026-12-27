@@ -31,11 +31,11 @@
 #include "ov003/code_021018e4.h"
 
 void CFieldWildPokemon::FreeRunawaySpot() {
-    if (mUnk_bd3 < 0) {
+    if (mRunawaySpotIndex < 0) {
         return;
     }
     CMapPlacementDataLayerRunawayPoint *runaway =
         (CMapPlacementDataLayerRunawayPoint *) gFieldContext->mPlacementData.FindLayer(MAP_LAYER_RUNAWAY_POINT);
-    runaway->FreeSpot(mUnk_bd2, mUnk_bd3);
-    mUnk_bd3 = -1;
+    runaway->FreeSpot(mRunawayPointIndex, mRunawaySpotIndex);
+    mRunawaySpotIndex = -1;
 }

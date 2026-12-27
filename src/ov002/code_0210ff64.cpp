@@ -40,88 +40,88 @@
 #include "main/code_02041f08.h"
 #include "ov002/code_020ffa8c.h"
 
-s32 CCommuContext::func_ov002_0210ff64(u16 a1, u16 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+s32 CCommuContext::RequestCaptureStart(u16 pokemonId, u16 captureTarget, s32 isFinal) {
+    s32 isInvincible;
+    s32 isSignaled;
+    s32 bgIndex;
+    s32 seqKind;
+    s32 questValue;
 
-    v1 = this->GetPlayer(-1)->mInvincibleTimer != 0;
-    if (v1 != 0) {
-        return v1;
+    isInvincible = this->GetPlayer(-1)->mInvincibleTimer != 0;
+    if (isInvincible != 0) {
+        return isInvincible;
     }
-    v2 = (gCommuData.mSharedMasks.mSignalBits & 4) != 0;
-    if (v2 != 0) {
-        return v2;
+    isSignaled = (gCommuData.mSharedMasks.mSignalBits & 4) != 0;
+    if (isSignaled != 0) {
+        return isSignaled;
     }
-    mUnk_238c = a1;
-    mUnk_2390 = a2;
-    mUnk_2394 = a3;
+    mCapturePokemonId = pokemonId;
+    mCaptureTarget = captureTarget;
+    mIsFinalCapture = isFinal;
     mNextStateId = 3;
     mNextStateArg = 0;
-    v3 = gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mUnk_68;
-    v4 = 0;
-    if (a3 != 0) {
-        switch (v3) {
+    bgIndex = gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mUnk_68;
+    seqKind = 0;
+    if (isFinal != 0) {
+        switch (bgIndex) {
             case 3:
-                v3 = 0x3a;
+                bgIndex = 0x3a;
                 break;
             case 0x53:
-                v3 = 0x54;
+                bgIndex = 0x54;
                 break;
             case 0x35:
-                v3 = 0x3b;
+                bgIndex = 0x3b;
                 break;
             case 0x36:
-                v3 = 0x3c;
+                bgIndex = 0x3c;
                 break;
             case 0x37:
-                v3 = 0x3d;
+                bgIndex = 0x3d;
                 break;
             case 0x38:
-                v3 = 0x3e;
+                bgIndex = 0x3e;
                 break;
             case 0x39:
-                v3 = 0x40;
+                bgIndex = 0x40;
                 break;
         }
-        v5 = gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mUnk_69;
-        switch (v5) {
+        questValue = gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mUnk_69;
+        switch (questValue) {
             default:
-                if (v5 == 2) {
-                    v4 = 0xa;
+                if (questValue == 2) {
+                    seqKind = 0xa;
                 }
                 break;
             case 0:
-                v4 = 8;
+                seqKind = 8;
                 break;
             case 1:
-                v4 = 9;
+                seqKind = 9;
                 break;
         }
     }
-    func_v36(v3);
-    return ((UnkVirtuals *) this)->func_v38(v4);
+    SetCaptureBgIndex(bgIndex);
+    return ((UnkVirtuals *) this)->func_v38(seqKind);
 }
 
-static inline BOOL func_ov002_021100d8_inline(const UnkS32x4 &a, const Vec2 &b) {
+static inline BOOL UpdateWarpPoints_inline(const UnkS32x4 &a, const Vec2 &b) {
     if (b.mX >= a.mUnk_00 && b.mX < a.mUnk_00 + a.mUnk_08 && b.mY >= a.mUnk_04 && b.mY < a.mUnk_04 + a.mUnk_0c) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_ov002_021100d8_inline5(CActor *a, s32 x, s32 y, s32 w, s32 h) {
+static inline BOOL UpdateWarpPoints_inline5(CActor *a, s32 x, s32 y, s32 w, s32 h) {
     UnkS32x4 b;
     b.mUnk_00 = x - w / 2;
     b.mUnk_04 = y - h / 2;
     b.mUnk_08 = w;
     b.mUnk_0c = h;
-    return func_ov002_021100d8_inline(b, *a->GetPosition());
+    return UpdateWarpPoints_inline(b, *a->GetPosition());
 }
 
-static inline BOOL func_ov002_021100d8_inline2(s32 a) {
+static inline BOOL UpdateWarpPoints_inline2(s32 a) {
     u8 b = gCommuData.mPlayers[a].mPlayerState.mGauge[1];
     u8 c = gCommuData.mPlayers[a].mPlayerState.mGauge[0];
     if (c >= b) {
@@ -136,7 +136,7 @@ static inline BOOL func_ov002_021100d8_inline2(s32 a) {
     return TRUE;
 }
 
-static inline s32 func_ov002_021100d8_inline6(s32 a) {
+static inline s32 UpdateWarpPoints_inline6(s32 a) {
     s32 b = 0x30000;
     if (a == 2) {
         b = 0x30000;
@@ -144,21 +144,21 @@ static inline s32 func_ov002_021100d8_inline6(s32 a) {
     return b;
 }
 
-static inline BOOL func_ov002_021100d8_inline3(s32 a, u64 b) {
+static inline BOOL UpdateWarpPoints_inline3(s32 a, u64 b) {
     return (GetPlayerStatus(a)->mFlags & b) != 0;
 }
 
-static inline BOOL func_ov002_021100d8_inline4(s32 a) {
+static inline BOOL UpdateWarpPoints_inline4(s32 a) {
     return a == 0;
 }
 
-void CCommuContext::ShowNormalUpperScreen(s32 a1) {}
+void CCommuContext::ShowNormalUpperScreen(s32 isImmediate) {}
 
 // non-matching: regs, order
-void CCommuContext::func_ov002_021100d8(s32 a1) {
+void CCommuContext::UpdateWarpPoints(s32 a1) {
     UnkStruct_021100d8 *h;
     CCommuDataManager *b = (CCommuDataManager *) gCommuDataManager;
-    CActorManage *j = mUnk_237c;
+    CActorManage *j = mWarpPointManage;
     s32 c = b->GetAid();
     ActorIterator d;
     d.Init(j);
@@ -169,33 +169,33 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
     while (d.Init_inline()) {
         h = (UnkStruct_021100d8 *) d.Next();
         switch (h->mUnk_7f0) {
-            case 0xfe:
-                if (func_ov002_021100d8_inline5(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x18000)) {
+            case (u8) COMMU_EXIT_START:
+                if (UpdateWarpPoints_inline5(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x18000)) {
                     g = TRUE;
-                    s32 i = mUnk_23a8 + a1;
+                    s32 i = mHealFrames + a1;
                     if (i >= 60) {
-                        if (func_ov002_021100d8_inline2(b->GetAid())) {
+                        if (UpdateWarpPoints_inline2(b->GetAid())) {
                             gSoundManager.StartSeqArc(0x1f7);
                         }
                         i = 0;
                     }
-                    mUnk_23a8 = i;
+                    mHealFrames = i;
                 }
                 break;
-            case 0xfd:
+            case (u8) COMMU_EXIT_GOAL:
                 if (c == 0) {
-                    s32 k = func_ov002_021100d8_inline6(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mUnk_69);
-                    if (func_ov002_0211050c(*h->GetPosition(), 0xa8000, k)) {
+                    s32 k = UpdateWarpPoints_inline6(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mUnk_69);
+                    if (IsEveryPlayerNear(*h->GetPosition(), 0xa8000, k)) {
                         gCommuData.mIsTimerRunning = 0;
                         GetPlayerStatus(c)->mFlags |= 1ULL << 49;
                     }
                 }
                 break;
-            case 0xfc:
-                if (func_ov002_021100d8_inline3(c, 1ULL << 48)) {
-                    if (func_ov002_021100d8_inline5(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x20000)) {
+            case (u8) COMMU_EXIT_LOCKED:
+                if (UpdateWarpPoints_inline3(c, 1ULL << 48)) {
+                    if (UpdateWarpPoints_inline5(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x20000)) {
                         g = TRUE;
-                        if (func_ov002_021100d8_inline4(mUnk_23a0)) {
+                        if (UpdateWarpPoints_inline4(mIsExitBlocked)) {
                             b->RequestAreaChange(h->mUnk_7f1, 0);
                             f = TRUE;
                         }
@@ -203,9 +203,9 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                 }
                 break;
             default:
-                if (func_ov002_021100d8_inline5(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x18000)) {
+                if (UpdateWarpPoints_inline5(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x18000)) {
                     g = TRUE;
-                    if (func_ov002_021100d8_inline4(mUnk_23a0)) {
+                    if (UpdateWarpPoints_inline4(mIsExitBlocked)) {
                         b->RequestAreaChange(h->mUnk_7f0, h->mUnk_7f1);
                         f = TRUE;
                     }
@@ -219,47 +219,48 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
     if (g) {
         return;
     }
-    mUnk_23a0 = 0;
-    mUnk_23a8 = 0;
+    mIsExitBlocked = FALSE;
+    mHealFrames = 0;
 }
 
-s32 CCommuContext::func_ov002_0211050c(struct Vec2 a1, s32 a2, s32 a3) {
-    s32 v4;
-    s32 v5;
-    s32 v8;
-    s32 v7;
-    s32 v9;
-    u32 v10;
-    s32 v11;
+BOOL CCommuContext::IsEveryPlayerNear(struct Vec2 center, s32 rangeX, s32 rangeY) {
+    s32 centerY;
+    s32 aid;
+    s32 area;
+    s32 playerIndex;
+    s32 centerX;
+    u32 i;
+    s32 offsetY;
 
-    CCommuDataManager *v2 = gCommuDataManager;
-    v4 = a1.mY;
-    v5 = v2->GetAid();
-    v8 = GetPlayerState(v5)->mAreaAndIcons & 0xf;
-    for (v7 = 0; v7 < 4; v7++) {
-        if (v7 != v5 && v2->IsConnected(v7) != 0 &&
-            (v2->GetPlayerMode(v7 & 0xff) == 2 || v8 != (GetPlayerState(v7)->mAreaAndIcons & 0xf))) {
+    CCommuDataManager *commuData = gCommuDataManager;
+    centerY = center.mY;
+    aid = commuData->GetAid();
+    area = GetPlayerState(aid)->mAreaAndIcons & 0xf;
+    for (playerIndex = 0; playerIndex < 4; playerIndex++) {
+        if (playerIndex != aid && commuData->IsConnected(playerIndex) != 0 &&
+            (commuData->GetPlayerMode(playerIndex & 0xff) == 2 ||
+             area != (GetPlayerState(playerIndex)->mAreaAndIcons & 0xf))) {
             break;
         }
     }
-    if (v7 < 4) {
-        return 0;
+    if (playerIndex < 4) {
+        return FALSE;
     }
-    v9 = a1.mX;
-    for (v10 = 0; v10 < 4; v10 = (v10 + 1) & 0xff) {
-        if (v2->IsConnected(v10) != 0) {
-            v11 = (gCommuData.mPlayers[v10].mPlayerState.mPosition[1] * 0x1000) - v4;
-            if (AbsValue((gCommuData.mPlayers[v10].mPlayerState.mPosition[0] * 0x1000) - v9) > a2 ||
-                AbsValue(v11) > a3) {
-                return 0;
+    centerX = center.mX;
+    for (i = 0; i < 4; i = (i + 1) & 0xff) {
+        if (commuData->IsConnected(i) != 0) {
+            offsetY = (gCommuData.mPlayers[i].mPlayerState.mPosition[1] * 0x1000) - centerY;
+            if (AbsValue((gCommuData.mPlayers[i].mPlayerState.mPosition[0] * 0x1000) - centerX) > rangeX ||
+                AbsValue(offsetY) > rangeY) {
+                return FALSE;
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 Unk0203f4a8 *CCommuContext::GetMapParams() {
-    return (Unk0203f4a8 *) mUnk_23b0;
+    return (Unk0203f4a8 *) mMapParams;
 }
 
 static inline BOOL func_ov002_02110668_inline2() {
@@ -296,110 +297,110 @@ static inline s32 func_ov002_02110668_inline8(const CommuPlayerState *a) {
     return a->mState & 0x7f;
 }
 
-void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
-    long b = a2->GetAid();
-    BOOL c = gCommuData.mQuestState == 0;
+void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commuData) {
+    long aid = commuData->GetAid();
+    BOOL isQuestRunning = gCommuData.mQuestState == 0;
 
     for (u32 i = 0; i < 4; i++) {
-        CCommuPlayer *d = (CCommuPlayer *) GetActor(i);
-        if (d != NULL && d->mEnabled) {
+        CCommuPlayer *player = (CCommuPlayer *) GetActor(i);
+        if (player != NULL && player->mEnabled) {
             if (!func_ov002_02110668_inline2() || func_ov002_02110668_inline3()) {
-                if (i != b) {
-                    if (func_ov002_02110668_inline4() && c) {
-                        d->ShowText();
+                if (i != aid) {
+                    if (func_ov002_02110668_inline4() && isQuestRunning) {
+                        player->ShowText();
                     } else {
-                        d->HideText();
+                        player->HideText();
                     }
                 }
-                if (i != b && gCommuData.mPlayers[(int) i].mIsReceived != 0) {
-                    s32 e = d->mMoveState;
+                if (i != aid && gCommuData.mPlayers[(int) i].mIsReceived != 0) {
+                    s32 moveState = player->mMoveState;
                     switch (func_ov002_02110668_inline8(func_ov002_02110668_inline7(i))) {
                         case 1: {
-                            d->ResetColorAndTimers();
-                            Vec2 h;
-                            func_ov002_02110668_inline(h, i);
-                            d->SetFacingMode(1, 0);
-                            d->mMover.StartMoveByFrames(&h, (s16) gCommuData.mMoveFrameCount);
-                            d->SetAnim(2, 0);
+                            player->ResetColorAndTimers();
+                            Vec2 walkGoal;
+                            func_ov002_02110668_inline(walkGoal, i);
+                            player->SetFacingMode(1, NULL);
+                            player->mMover.StartMoveByFrames(&walkGoal, (s16) gCommuData.mMoveFrameCount);
+                            player->SetAnim(2, 0);
                             break;
                         }
                         case 10: {
-                            Vec2 h;
-                            func_ov002_02110668_inline(h, i);
-                            d->SetFacingMode(1, 0);
-                            d->mMover.StartMoveByFrames(&h, (s16) gCommuData.mMoveFrameCount);
-                            d->SetAnim(2, 0);
+                            Vec2 moveGoal;
+                            func_ov002_02110668_inline(moveGoal, i);
+                            player->SetFacingMode(1, NULL);
+                            player->mMover.StartMoveByFrames(&moveGoal, (s16) gCommuData.mMoveFrameCount);
+                            player->SetAnim(2, 0);
                             break;
                         }
                         case 0: {
-                            d->ResetColorAndTimers();
-                            Vec2 h;
-                            func_ov002_02110668_inline(h, i);
-                            d->SetFacingMode(0, 0);
-                            d->mUnk_894 = h;
-                            d->SetPosition(&h);
-                            d->SetFacingAngle(func_ov002_02110668_inline6(i));
-                            d->StopMoving();
+                            player->ResetColorAndTimers();
+                            Vec2 position;
+                            func_ov002_02110668_inline(position, i);
+                            player->SetFacingMode(0, NULL);
+                            player->mUnk_894 = position;
+                            player->SetPosition(&position);
+                            player->SetFacingAngle(func_ov002_02110668_inline6(i));
+                            player->StopMoving();
                             break;
                         }
                         case 4: {
-                            d->ResetColorAndTimers();
-                            Vec2 h;
-                            func_ov002_02110668_inline(h, i);
-                            d->SetFacingMode(0, 0);
-                            d->mUnk_894 = h;
-                            d->SetPosition(&h);
-                            d->SetFacingAngle(func_ov002_02110668_inline6(i));
-                            d->SetCapturing();
+                            player->ResetColorAndTimers();
+                            Vec2 capturePosition;
+                            func_ov002_02110668_inline(capturePosition, i);
+                            player->SetFacingMode(0, NULL);
+                            player->mUnk_894 = capturePosition;
+                            player->SetPosition(&capturePosition);
+                            player->SetFacingAngle(func_ov002_02110668_inline6(i));
+                            player->SetCapturing();
                             break;
                         }
                         case 3: {
-                            if (e != 3) {
+                            if (moveState != 3) {
                                 CFieldContext *context = gFieldContext;
                                 gSoundManager.StartSeqArcWithVolume(
-                                    29, context->ComputeDistanceVolume(d->GetPosition(), 48, 96, 0x260));
+                                    29, context->ComputeDistanceVolume(player->GetPosition(), 48, 96, 0x260));
                             }
-                            Vec2 h;
-                            func_ov002_02110668_inline(h, i);
-                            d->SetFacingMode(0, 0);
-                            d->mMover.StartMoveByFrames(&h, (s16) gCommuData.mMoveFrameCount);
-                            d->SetFacingAngle(func_ov002_02110668_inline6(i));
-                            d->mMoveStateTimer = 10;
-                            d->StartKnockBack();
+                            Vec2 knockGoal;
+                            func_ov002_02110668_inline(knockGoal, i);
+                            player->SetFacingMode(0, NULL);
+                            player->mMover.StartMoveByFrames(&knockGoal, (s16) gCommuData.mMoveFrameCount);
+                            player->SetFacingAngle(func_ov002_02110668_inline6(i));
+                            player->mMoveStateTimer = 10;
+                            player->StartKnockBack();
                             break;
                         }
                         case 5: {
-                            d->ResetColorAndTimers();
-                            Vec2 h;
-                            func_ov002_02110668_inline(h, i);
-                            d->SetFacingMode(0, 0);
-                            d->mUnk_894 = h;
-                            d->SetPosition(&h);
-                            d->SetAnim(64, 0);
-                            d->SetFacingAngle(func_ov002_02110668_inline6(i));
+                            player->ResetColorAndTimers();
+                            Vec2 gameOverPosition;
+                            func_ov002_02110668_inline(gameOverPosition, i);
+                            player->SetFacingMode(0, NULL);
+                            player->mUnk_894 = gameOverPosition;
+                            player->SetPosition(&gameOverPosition);
+                            player->SetAnim(64, 0);
+                            player->SetFacingAngle(func_ov002_02110668_inline6(i));
                             break;
                         }
                         case 9: {
-                            d->ResetColorAndTimers();
-                            Vec2 h;
-                            func_ov002_02110668_inline(h, i);
-                            d->mUnk_894 = h;
-                            d->SetPosition(&h);
-                            d->SetFacingMode(1, 0);
-                            d->StopMoving();
-                            (d)->SetClearingObject(func_ov002_02110668_inline6(i) + 0x20000000);
+                            player->ResetColorAndTimers();
+                            Vec2 clearingPosition;
+                            func_ov002_02110668_inline(clearingPosition, i);
+                            player->mUnk_894 = clearingPosition;
+                            player->SetPosition(&clearingPosition);
+                            player->SetFacingMode(1, NULL);
+                            player->StopMoving();
+                            (player)->SetClearingObject(func_ov002_02110668_inline6(i) + 0x20000000);
                             break;
                         }
                     }
-                    d->Update(a1);
-                    func_ov002_02110668_inline5(d->mUnk_89c, d->GetPosition()->mX, d->GetPosition()->mY);
-                    d->mUnk_8a8 = d->mFacingAngle;
+                    player->Update(elapsedFrames);
+                    func_ov002_02110668_inline5(player->mUnk_89c, player->GetPosition()->mX, player->GetPosition()->mY);
+                    player->mUnk_8a8 = player->mFacingAngle;
                     continue;
                 }
             } else {
-                d->HideText();
+                player->HideText();
             }
-            d->Update(a1);
+            player->Update(elapsedFrames);
         }
     }
 }
@@ -408,6 +409,6 @@ CActor *CCommuPlayerManage::func_v8() {
     return new CCommuPlayer();
 }
 
-void CCommuPlayerManage::func_v6(s32 a1) {}
+void CCommuPlayerManage::func_v6(s32 elapsedFrames) {}
 
-CCommuPlayerManage data_ov002_0212c838;
+CCommuPlayerManage gCommuPlayerManage;

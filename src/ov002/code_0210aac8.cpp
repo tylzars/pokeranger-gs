@@ -218,7 +218,7 @@ void CCommuField::LoadResource() {
         gCommuFieldPokemonPlacementsGuard |= 1;
     }
     initData.mUnk_44 = ((CCommuContext *) gFieldContext)
-                           ->func_ov002_0210ea5c(initData.mUnk_54, gCommuFieldPokemonPlacements, mCommuDataManager);
+                           ->FillPokemonPlacements(initData.mUnk_54, gCommuFieldPokemonPlacements, mCommuDataManager);
     initData.mUnk_40 = gCommuFieldPokemonPlacements;
     initData.mUnk_48 = area->mFirstActorIndex + 0x20000000;
     InitData(&initData, 1);

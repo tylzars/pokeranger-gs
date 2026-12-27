@@ -1363,16 +1363,16 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                 p->SetBehavior(0, d->mFirstBehavior);
                 p->SetBehavior(1, d->mSecondBehavior);
                 p->SetBehavior(2, d->mThirdBehavior);
-                p->mUnk_a9c = &mPokemonScriptManage;
+                p->mScriptManage = &mPokemonScriptManage;
                 p->ShowIconForCode(0);
                 p->SetBehaviorIndex(k);
-                p->mUnk_c08.Init(1, &mSkillDataManage);
-                p->mUnk_c08.mFlags |= SKILL_FLAG_SORT_LOWER;
-                p->mUnk_1014 = e->mUnk_0e;
-                p->mUnk_1016 = e->mUnk_10;
-                p->mUnk_1018 = e->mUnk_12;
-                p->mUnk_101a = e->mUnk_14;
-                p->mUnk_101c = e->mUnk_16;
+                p->mSkill.Init(1, &mSkillDataManage);
+                p->mSkill.mFlags |= SKILL_FLAG_SORT_LOWER;
+                p->mFirstPlacementValue = e->mUnk_0e;
+                p->mSecondPlacementValue = e->mUnk_10;
+                p->mThirdPlacementValue = e->mUnk_12;
+                p->mFourthPlacementValue = e->mUnk_14;
+                p->mFifthPlacementValue = e->mUnk_16;
                 if (d->mFieldActorKind == 5) {
                     loadFlags |= 0x7000000;
                 }
@@ -1387,12 +1387,12 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                         loadFlags |= 8 << d->mEndAnim;
                     }
                 }
-                switch (p->mUnk_bc0) {
+                switch (p->mBehavior) {
                     case 3:
                     case 9:
                     case 16:
-                        p->mUnk_c08.LoadSkill(d->mSkillId);
-                        p->mUnk_c08.CreateShadows(shadowData, 1, 0);
+                        p->mSkill.LoadSkill(d->mSkillId);
+                        p->mSkill.CreateShadows(shadowData, 1, 0);
                     case 1:
                     case 2:
                     case 5:
@@ -1411,7 +1411,7 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                         s32 f = 0x18e6;
                         CActorEffect *t;
 
-                        if (p->mUnk_bc0 == 7) {
+                        if (p->mBehavior == 7) {
                             f++;
                         }
                         t = mEffectManage.AddEffect(EFFECT_KIND_BASE);
@@ -1422,7 +1422,7 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                         mEffectManage.SetUpdating(t, 0);
                         mEffectManage.SetDrawing(t, 0);
                         p->mUnk_5b0[0] = t;
-                        if (p->mUnk_bc0 == 6) {
+                        if (p->mBehavior == 6) {
                             p->mUnk_7bc = 0xe000;
                             p->mUnk_5c0[0] = 1;
                             t->mFixedSortKey = 0x802;
@@ -1478,17 +1478,17 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                 p->CreateAttachedSkill();
                 p->ApplyPokeParam();
                 p->CallActScriptInit();
-                p->mUnk_ba4 = p->mUnk_ba8;
+                p->mStartActKind = p->mActKind;
                 x = gPokemonScriptNumbers[e->mUnk_05];
                 if (x < 0) {
-                    p->SetHideScript(p->mUnk_864);
-                    p->mUnk_bd1 = 1;
+                    p->SetHideScript(p->mActScript);
+                    p->mIsShown = 1;
                 } else if (isMultiPlay != 0) {
-                    p->SetHideScript(p->mUnk_864);
-                    p->mUnk_bd1 = 0;
+                    p->SetHideScript(p->mActScript);
+                    p->mIsShown = 0;
                 } else {
                     p->SetHideScript(mPokemonScriptManage.GetScriptBlock(x));
-                    p->mUnk_bd1 = 0;
+                    p->mIsShown = 0;
                     p->CallHideScriptInit();
                 }
                 if (mHasPlayerSpot == 1) {

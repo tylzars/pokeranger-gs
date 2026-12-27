@@ -198,7 +198,7 @@ void CFieldTargetObjectTreasureBox::StartTreasureEffect(s32 playerIndex) {
     if (effectKind < 0) {
         effectKind = 0;
     }
-    manage = ((CCommuContext *) context)->mUnk_5698;
+    manage = ((CCommuContext *) context)->mTreasureEffectManage;
     effect = manage->GetActor(commuData->GetAid());
     effect->SetPosition(GetPosition());
     effect->TurnOn(effectKind);
@@ -627,8 +627,8 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
         case 2:
         case 3:
             player->mUnk_1d8.Show(contents * 30 + 300);
-            if (context->mUnk_2434 != NULL) {
-                context->mUnk_2434->mNormalScreen->mMessageBar->RequestMessage(15);
+            if (context->mCommuUpper != NULL) {
+                context->mCommuUpper->mNormalScreen->mMessageBar->RequestMessage(15);
             }
             StartSeqArcByDistance(0x1f2);
             return;
@@ -645,8 +645,8 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
                     gCommuData.mPlayers[aid].mPlayerState.mGauge[0] = amount + UpdateContents_inline1(aid);
                 }
             }
-            if (context->mUnk_2434 != NULL) {
-                context->mUnk_2434->mNormalScreen->mMessageBar->RequestMessage(16);
+            if (context->mCommuUpper != NULL) {
+                context->mCommuUpper->mNormalScreen->mMessageBar->RequestMessage(16);
             }
             StartSeqArcByDistance(0x1f2);
             return;

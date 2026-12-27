@@ -80,13 +80,13 @@
 #include "main/scene_ids.h"
 
 CCommuContext::~CCommuContext() {
-    if (mUnk_5698) {
-        delete mUnk_5698;
-        mUnk_5698 = 0;
+    if (mTreasureEffectManage) {
+        delete mTreasureEffectManage;
+        mTreasureEffectManage = NULL;
     }
-    if (mUnk_569c) {
-        delete mUnk_569c;
-        mUnk_569c = 0;
+    if (mCommuIcon) {
+        delete mCommuIcon;
+        mCommuIcon = NULL;
     }
 }
 
@@ -98,27 +98,27 @@ static inline u8 func_ov002_0210d3ec_inline(u8 a) {
     return gCommuData.mPlayers[a].mPlayerSex;
 }
 
-void CCommuContext::InitField(Unk0203f4a8 *a) {
+void CCommuContext::InitField(Unk0203f4a8 *mapParams) {
     gHeaps.SetCurrent(2);
-    CCommuDataManager *b = gCommuDataManager;
+    CCommuDataManager *commuData = gCommuDataManager;
     mPlayer = NULL;
     mUpper = NULL;
-    mUnk_2434 = gCommuFieldUpper;
-    mWildPokemonManage = &data_ov002_0212c590;
+    mCommuUpper = gCommuFieldUpper;
+    mWildPokemonManage = &gCommuPokemonManage;
     mTargetObjectManage = &gFieldTargetObjectManage;
-    mCommuPlayerManage = &data_ov002_0212c838;
-    mUnk_237c = &data_ov002_0212c968;
+    mCommuPlayerManage = &gCommuPlayerManage;
+    mWarpPointManage = &data_ov002_0212c968;
     mNpcManage = &gFieldNpcManage;
-    if (mUnk_5698 != NULL) {
-        delete mUnk_5698;
-        mUnk_5698 = NULL;
+    if (mTreasureEffectManage != NULL) {
+        delete mTreasureEffectManage;
+        mTreasureEffectManage = NULL;
     }
-    mUnk_5698 = new CFieldTargetObjectManage;
-    if (mUnk_5698 != NULL) {
-        mUnk_5698->func_v3(4);
+    mTreasureEffectManage = new CFieldTargetObjectManage;
+    if (mTreasureEffectManage != NULL) {
+        mTreasureEffectManage->func_v3(4);
     }
-    mUnk_569c = new CCommuIcon;
-    struct FieldManageCapacities v1 = {4, 4, 0, 0, 64, 64, 34, 2, 32, 32, 5, 32};
+    mCommuIcon = new CCommuIcon;
+    struct FieldManageCapacities capacities = {4, 4, 0, 0, 64, 64, 34, 2, 32, 32, 5, 32};
     gFieldStationedActorDataManage.LoadStationedData(1);
     mPlayerGauge = new CCommuFieldPlayerGauge;
     mPlayerGauge->Init(2, &gFieldStationedActorDataManage, 1);
@@ -126,9 +126,9 @@ void CCommuContext::InitField(Unk0203f4a8 *a) {
     mPlayerGauge->SetSortKey(0x1400);
     mPlayerGauge->SetState(PLAYER_GAUGE_STATE_SHOWN);
     mPlayerGauge->func_ov002_020d4140_inline(GetPlayerGaugeMax(-1));
-    s32 v2 = GetGauge(-1);
-    mPlayerGauge->SetGaugeValue(v2, FALSE);
-    if (b->CountConnected() > 1) {
+    s32 gaugeValue = GetGauge(-1);
+    mPlayerGauge->SetGaugeValue(gaugeValue, FALSE);
+    if (commuData->CountConnected() > 1) {
         mPlayerGauge->SetButtonMask(PLAYER_GAUGE_SHOW_RIGHT);
         if (func_ov002_0210d3ec_inline2(&gCommuData.mUnk_1199)) {
             mPlayerGauge->SetButtonVariant(0);
@@ -138,122 +138,122 @@ void CCommuContext::InitField(Unk0203f4a8 *a) {
     } else {
         mPlayerGauge->SetButtonMask(0);
     }
-    CPlayerMapLocation *v3 = mPlayerGauge->mMapLocation;
-    v3->mVisible = FALSE;
-    v3->mAreaCount = b->mAreaMap.mAreaCount;
-    v3->mOwnAid = b->GetAid();
-    v3->mLockedExitArea = b->mAreaMap.mLockedExitArea;
-    mMapId = a->mUnk_54;
-    mMapScreenFileId = a->mUnk_50;
-    InitManagers(&v1);
-    data_ov002_0212c838.func_v3(4);
-    mUnk_237c->func_v3(9);
-    s32 v4 = a->mUnk_80;
-    struct CActorDataManage *v5 = &mPlayerDataManage;
-    struct ActorData *v6 = v5->FindOrLoadData(0x99e, 0xfe0, 5, 0, 0, 0, 0, 0, 0);
-    struct ActorData *v7 = v5->FindOrLoadData(0x6a1, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
-    struct ActorData *v8 = v5->FindOrLoadData(0x6ac, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
-    struct CActorDataManage *v9 = &mMapActorDataManage;
-    *v5 = *v9;
-    s32 *v10 = &gCommuData.mQuestState;
-    u8 *v11 = &gCommuData.mStartMemberMask;
+    CPlayerMapLocation *mapLocation = mPlayerGauge->mMapLocation;
+    mapLocation->mVisible = FALSE;
+    mapLocation->mAreaCount = commuData->mAreaMap.mAreaCount;
+    mapLocation->mOwnAid = commuData->GetAid();
+    mapLocation->mLockedExitArea = commuData->mAreaMap.mLockedExitArea;
+    mMapId = mapParams->mUnk_54;
+    mMapScreenFileId = mapParams->mUnk_50;
+    InitManagers(&capacities);
+    gCommuPlayerManage.func_v3(4);
+    mWarpPointManage->func_v3(9);
+    s32 ownIndex = mapParams->mUnk_80;
+    struct CActorDataManage *playerDataManage = &mPlayerDataManage;
+    struct ActorData *treasureEffectData = playerDataManage->FindOrLoadData(0x99e, 0xfe0, 5, 0, 0, 0, 0, 0, 0);
+    struct ActorData *firstSexData = playerDataManage->FindOrLoadData(0x6a1, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
+    struct ActorData *otherSexData = playerDataManage->FindOrLoadData(0x6ac, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
+    struct CActorDataManage *mapDataManage = &mMapActorDataManage;
+    *playerDataManage = *mapDataManage;
+    s32 *questState = &gCommuData.mQuestState;
+    u8 *startMemberMask = &gCommuData.mStartMemberMask;
     s8 *v12 = &gCommuData.mUnk_1199;
     for (s32 i = 0; i < 4; i++) {
-        func_v39(i)->func_v3(1);
-        CCommuPlayer *p = (CCommuPlayer *) data_ov002_0212c838.AddActor(NULL, 1);
-        p->mAid = i;
-        p->SetPlayerName(i);
-        if (mUnk_5698 != NULL) {
-            CFieldTargetObject *o = mUnk_5698->AddTargetObject(27);
-            o->SetData(v6, 0);
-            o->Disable();
-            o->SetFacingAngle(0);
+        GetPlayerParty(i)->func_v3(1);
+        CCommuPlayer *commuPlayer = (CCommuPlayer *) gCommuPlayerManage.AddActor(NULL, 1);
+        commuPlayer->mAid = i;
+        commuPlayer->SetPlayerName(i);
+        if (mTreasureEffectManage != NULL) {
+            CFieldTargetObject *treasureEffect = mTreasureEffectManage->AddTargetObject(27);
+            treasureEffect->SetData(treasureEffectData, NULL);
+            treasureEffect->Disable();
+            treasureEffect->SetFacingAngle(0);
         }
-        if (!b->IsConnected(i) && (*v10 != 2 || !(*v11 & (1 << i)))) {
-            p->Disable();
-            p->HideText();
+        if (!commuData->IsConnected(i) && (*questState != 2 || !(*startMemberMask & (1 << i)))) {
+            commuPlayer->Disable();
+            commuPlayer->HideText();
             continue;
         }
-        p->SetPosition(&a->mUnk_00_a[i].mUnk_08);
-        p->mUnk_894 = a->mUnk_00_a[i].mUnk_08;
-        p->SetFacingAngle(gCommuData.mPlayers[i].mPlayerState.mAngle);
+        commuPlayer->SetPosition(&mapParams->mUnk_00_a[i].mUnk_08);
+        commuPlayer->mUnk_894 = mapParams->mUnk_00_a[i].mUnk_08;
+        commuPlayer->SetFacingAngle(gCommuData.mPlayers[i].mPlayerState.mAngle);
         gCommuData.mPlayers[i].mShownArea = 0xff;
         if (func_ov002_0210d3ec_inline(i) == 0) {
-            p->SetData(v7, 0);
+            commuPlayer->SetData(firstSexData, NULL);
         } else {
-            p->SetData(v8, 0);
+            commuPlayer->SetData(otherSexData, NULL);
         }
-        if (a->mUnk_00_a[i].mUnk_00 != 0) {
-            p->Enable();
-            p->mMaxSpeed = 0x1800;
+        if (mapParams->mUnk_00_a[i].mUnk_00 != 0) {
+            commuPlayer->Enable();
+            commuPlayer->mMaxSpeed = 0x1800;
             if (func_ov002_0210d3ec_inline2(v12)) {
-                p->ShowText();
+                commuPlayer->ShowText();
             } else {
-                p->HideText();
+                commuPlayer->HideText();
             }
         } else {
-            p->Disable();
-            p->HideText();
+            commuPlayer->Disable();
+            commuPlayer->HideText();
         }
-        p->StopMoving();
-        s32 y = p->GetPosition()->mY;
-        s32 x = p->GetPosition()->mX;
-        p->mUnk_89c.mX = x;
-        p->mUnk_89c.mY = y;
-        p->mUnk_8a8 = p->mFacingAngle;
-        p->mDrawImp.mPaletteNumber = i;
-        if (v4 == i) {
-            mPlayer = p;
-            p->mFieldCamera = &mCamera;
-            if (gCommuField != NULL && *v10 == 0 && gCommuField->mPrevSceneId == SCENE_ID_COMMU_CAPTURE) {
-                p->mInvincibleTimer = 120;
+        commuPlayer->StopMoving();
+        s32 y = commuPlayer->GetPosition()->mY;
+        s32 x = commuPlayer->GetPosition()->mX;
+        commuPlayer->mUnk_89c.mX = x;
+        commuPlayer->mUnk_89c.mY = y;
+        commuPlayer->mUnk_8a8 = commuPlayer->mFacingAngle;
+        commuPlayer->mDrawImp.mPaletteNumber = i;
+        if (ownIndex == i) {
+            mPlayer = commuPlayer;
+            commuPlayer->mFieldCamera = &mCamera;
+            if (gCommuField != NULL && *questState == 0 && gCommuField->mPrevSceneId == SCENE_ID_COMMU_CAPTURE) {
+                commuPlayer->mInvincibleTimer = 120;
             }
         } else {
-            p->PrintPlayerName();
+            commuPlayer->PrintPlayerName();
         }
-        func_v40(i, gCommuData.mPlayers[i].mPokemonId);
+        InitPlayerPartner(i, gCommuData.mPlayers[i].mPokemonId);
     }
     mUnk_2380 = 0;
-    mUnk_2384 = 0;
-    mUnk_2388 = 0;
-    if (mUnk_2434 != NULL) {
-        s32 v13 = gHeaps.mCurrentIndex;
+    mIsFinalRequested = FALSE;
+    mFieldFrames = 0;
+    if (mCommuUpper != NULL) {
+        s32 heapIndex = gHeaps.mCurrentIndex;
         gHeaps.SetCurrent(1);
-        CFieldActor *p = GetPlayer(-1);
-        mUnk_2434->ReloadMapScreen();
-        mUnk_2434->SetupWindows();
-        mUnk_2434->ScrollMapTo(p->GetPosition()->mX >> 12, p->GetPosition()->mY >> 12);
-        gHeaps.SetCurrent(v13);
+        CFieldActor *ownPlayer = GetPlayer(-1);
+        mCommuUpper->ReloadMapScreen();
+        mCommuUpper->SetupWindows();
+        mCommuUpper->ScrollMapTo(ownPlayer->GetPosition()->mX >> 12, ownPlayer->GetPosition()->mY >> 12);
+        gHeaps.SetCurrent(heapIndex);
     }
     RegisterPokemonSkillSyscalls();
-    gBinaryFileLoadManage->Load(&mUnk_56a0, gCommuData.mQuestId + 0x464, 0, 0);
-    mUnk_569c->Init(&gFieldStationedActorDataManage);
-    mUnk_569c->CreateActors();
-    mUnk_569c->RestoreShownIcons();
+    gBinaryFileLoadManage->Load(&mQuestScript, gCommuData.mQuestId + 0x464, NULL, 0);
+    mCommuIcon->Init(&gFieldStationedActorDataManage);
+    mCommuIcon->CreateActors();
+    mCommuIcon->RestoreShownIcons();
     mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     gHeaps.GetHeap(2)->SetGroupId(0);
     mPlayerGauge->mShowsTime = TRUE;
-    mUnk_23a0 = 1;
-    mUnk_23a8 = 0;
-    mUnk_23ac = b->GetTimeLeft();
+    mIsExitBlocked = TRUE;
+    mHealFrames = 0;
+    mPrevTimeLeft = commuData->GetTimeLeft();
 }
 
-void CFieldContext::func_ov002_0210dc4c(CCommuDataManager *a1) {
-    mTargetObjectManage->RestoreStatesAndMarkers(a1);
+void CFieldContext::RestoreTargetStates(CCommuDataManager *commuData) {
+    mTargetObjectManage->RestoreStatesAndMarkers(commuData);
     mTargetObjectManage->SetFieldCamera(&mCamera);
 }
 
 void CCommuContext::ReleaseField() {
-    CActorManage *v1;
+    CActorManage *warpPointManage;
 
-    data_ov002_0212c838.ReleaseActors();
-    mUnk_56a0.Unload();
-    v1 = mUnk_237c;
-    if (v1) {
-        v1->ReleaseActors();
+    gCommuPlayerManage.ReleaseActors();
+    mQuestScript.Unload();
+    warpPointManage = mWarpPointManage;
+    if (warpPointManage) {
+        warpPointManage->ReleaseActors();
     }
     ReleaseManagers();
-    mPlayer = 0;
+    mPlayer = NULL;
 }
 
 static inline u8 func_ov002_0210dccc_inline(struct CommuPlayerState *a) {
@@ -273,11 +273,11 @@ static inline BOOL func_ov002_0210dccc_inline4() {
 }
 
 static inline void func_ov002_0210dccc_inline5(CCommuPokemonManage *a, s32 b, CCommuDataManager *c) {
-    a->func_v9(b, c);
+    a->UpdateCommu(b, c);
 }
 
 static inline void func_ov002_0210dccc_inlinePlayer(CCommuPlayerManage *a, s32 b, CCommuDataManager *c) {
-    a->func_v9(b, c);
+    a->UpdateCommu(b, c);
 }
 
 static inline void func_ov002_0210dccc_inline6(CPlayerMapLocation *a, s32 b, u8 c) {
@@ -293,391 +293,394 @@ static inline BOOL func_ov002_0210dccc_inline8(s32 b) {
     return ((1 << b) & gCommuData.mSharedMasks.mCaughtBits) != 0;
 }
 
-void CCommuContext::UpdateField(s32 a, CCommuDataManager *b) {
-    mContactPokemon = 0;
-    s32 v1 = b->GetAid();
-    s32 v2 = 1;
-    switch (b->GetPlayerCommandGroup((u8) v1)) {
+void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData) {
+    mContactPokemon = NULL;
+    s32 aid = commuData->GetAid();
+    s32 updatesLocally = 1;
+    switch (commuData->GetPlayerCommandGroup((u8) aid)) {
         case 1:
-            v2 = 1;
+            updatesLocally = 1;
             break;
         case 2:
-            v2 = 0;
+            updatesLocally = 0;
             break;
     }
-    func_ov002_0210fa18();
-    s32 *v3 = &gCommuData.mQuestState;
-    if (*v3 == 0) {
-        ActorIterator v4;
-        v4.Init(&data_ov002_0212c838);
+    UpdateQuestProgress();
+    s32 *questState = &gCommuData.mQuestState;
+    if (*questState == 0) {
+        ActorIterator playerIterator;
+        playerIterator.Init(&gCommuPlayerManage);
         for (u8 i = 0; i < 4; i++) {
-            CCommuPlayer *p = (CCommuPlayer *) v4.Next();
-            if (p == NULL) {
+            CCommuPlayer *commuPlayer = (CCommuPlayer *) playerIterator.Next();
+            if (commuPlayer == NULL) {
                 continue;
             }
-            struct CommuPlayerState *q = &gCommuData.mPlayers[i].mPlayerState;
-            p->mMapId = q->mAreaAndIcons & 0xf;
-            if (i == v1) {
+            struct CommuPlayerState *playerState = &gCommuData.mPlayers[i].mPlayerState;
+            commuPlayer->mMapId = playerState->mAreaAndIcons & 0xf;
+            if (i == aid) {
                 continue;
             }
-            if (b->IsConnected(i)) {
-                if (b->GetPlayerMode(i) == 2) {
-                    q->mState = (q->mState & 0x80) | 4;
+            if (commuData->IsConnected(i)) {
+                if (commuData->GetPlayerMode(i) == 2) {
+                    playerState->mState = (playerState->mState & 0x80) | 4;
                 }
-                if ((q->mAreaAndIcons & 0xf) == mMapId) {
-                    BOOL v5 = p->mEnabled;
-                    p->Enable();
-                    if ((q->mState & 0x7f) == 4) {
-                        if (mUnk_2388 > 60) {
-                            p->SetCapturing();
-                            p->SetPositionXY(gCommuData.mPlayers[i].mPlayerState.mPosition[0] << 12,
-                                             gCommuData.mPlayers[i].mPlayerState.mPosition[1] << 12);
-                            p->SetFacingAngle(gCommuData.mPlayers[i].mPlayerState.mAngle);
-                            p->SetCapturingAndShowIcon();
+                if ((playerState->mAreaAndIcons & 0xf) == mMapId) {
+                    BOOL wasEnabled = commuPlayer->mEnabled;
+                    commuPlayer->Enable();
+                    if ((playerState->mState & 0x7f) == 4) {
+                        if (mFieldFrames > 60) {
+                            commuPlayer->SetCapturing();
+                            commuPlayer->SetPositionXY(gCommuData.mPlayers[i].mPlayerState.mPosition[0] << 12,
+                                                       gCommuData.mPlayers[i].mPlayerState.mPosition[1] << 12);
+                            commuPlayer->SetFacingAngle(gCommuData.mPlayers[i].mPlayerState.mAngle);
+                            commuPlayer->SetCapturingAndShowIcon();
                         }
-                    } else if (p->mMoveState != 3 && p->mMoveState != 5 && p->mUnk_1d8.mKind == 4) {
-                        p->HideCapturingIcon();
+                    } else if (commuPlayer->mMoveState != 3 && commuPlayer->mMoveState != 5 &&
+                               commuPlayer->mUnk_1d8.mKind == 4) {
+                        commuPlayer->HideCapturingIcon();
                     }
-                    if (!v5 || func_ov002_0210dccc_inline2(i, q)) {
-                        p->StopMoving();
-                        p->SetPositionXY(gCommuData.mPlayers[i].mPlayerState.mPosition[0] << 12,
-                                         gCommuData.mPlayers[i].mPlayerState.mPosition[1] << 12);
-                        p->SetFacingAngle(gCommuData.mPlayers[i].mPlayerState.mAngle);
-                        func_v39(i)->PlaceAt(GetPlayer(i)->GetPosition());
+                    if (!wasEnabled || func_ov002_0210dccc_inline2(i, playerState)) {
+                        commuPlayer->StopMoving();
+                        commuPlayer->SetPositionXY(gCommuData.mPlayers[i].mPlayerState.mPosition[0] << 12,
+                                                   gCommuData.mPlayers[i].mPlayerState.mPosition[1] << 12);
+                        commuPlayer->SetFacingAngle(gCommuData.mPlayers[i].mPlayerState.mAngle);
+                        GetPlayerParty(i)->PlaceAt(GetPlayer(i)->GetPosition());
                     }
                     continue;
                 }
             }
-            if (*v3 == 0) {
-                p->Disable();
+            if (*questState == 0) {
+                commuPlayer->Disable();
             }
         }
-        CCommuPlayer *o = (CCommuPlayer *) data_ov002_0212c838.GetActor(v1);
+        CCommuPlayer *ownPlayer = (CCommuPlayer *) gCommuPlayerManage.GetActor(aid);
         if (func_ov002_0210dccc_inline4()) {
-            o->mMaxSpeed = 0x1e66;
+            ownPlayer->mMaxSpeed = 0x1e66;
         }
-        if (mUnk_2388 < 120) {
-            mUnk_2388++;
+        if (mFieldFrames < 120) {
+            mFieldFrames++;
         }
     }
-    CCommuPokemonManage *v6 = &data_ov002_0212c590;
+    CCommuPokemonManage *pokemonManage = &gCommuPokemonManage;
     u32 j;
-    CFieldPokemon *p;
-    u32 v7 = gCommuData.mSharedMasks.mShownBits;
-    u32 v8 = gCommuData.mSharedMasks.mCaughtBits;
-    ActorIterator v9;
-    v9.Init(v6);
-    for (j = 0; j < v6->mActorCount; j++) {
-        p = v6->GetActor(j);
-        if (p == NULL) {
+    CFieldPokemon *pokemon;
+    u32 shownBits = gCommuData.mSharedMasks.mShownBits;
+    u32 caughtBits = gCommuData.mSharedMasks.mCaughtBits;
+    ActorIterator pokemonIterator;
+    pokemonIterator.Init(pokemonManage);
+    for (j = 0; j < pokemonManage->mActorCount; j++) {
+        pokemon = pokemonManage->GetActor(j);
+        if (pokemon == NULL) {
             continue;
         }
-        u16 k = p->mUnk_08;
-        if (func_ov002_0210dccc_inline3(v7, k) && !func_ov002_0210dccc_inline3(v8, k)) {
-            if (!p->mEnabled) {
-                p->mAlpha = 0;
-                p->StartAlphaFade(31, 30);
+        u16 pokemonIndex = pokemon->mUnk_08;
+        if (func_ov002_0210dccc_inline3(shownBits, pokemonIndex) &&
+            !func_ov002_0210dccc_inline3(caughtBits, pokemonIndex)) {
+            if (!pokemon->mEnabled) {
+                pokemon->mAlpha = 0;
+                pokemon->StartAlphaFade(31, 30);
             }
-            p->Enable();
-            ((CFieldWildPokemon *) p)->mUnk_bd1 = 1;
+            pokemon->Enable();
+            ((CFieldWildPokemon *) pokemon)->mIsShown = 1;
         } else {
-            p->Disable();
-            ((CFieldWildPokemon *) p)->mUnk_bd1 = 0;
+            pokemon->Disable();
+            ((CFieldWildPokemon *) pokemon)->mIsShown = 0;
         }
     }
     if (mUpdateFlags & 1) {
         gFieldTouchManage.Update(this);
     }
     if (mUpdateFlags & 2) {
-        func_ov002_0210dccc_inlinePlayer(&data_ov002_0212c838, a, b);
-        func_ov002_0210dccc_inline5(&data_ov002_0212c590, a, b);
+        func_ov002_0210dccc_inlinePlayer(&gCommuPlayerManage, elapsedFrames, commuData);
+        func_ov002_0210dccc_inline5(&gCommuPokemonManage, elapsedFrames, commuData);
         if (mNpcManage != NULL) {
-            mNpcManage->func_v6(a);
+            mNpcManage->func_v6(elapsedFrames);
         }
         for (u8 i = 0; i < 4; i++) {
-            CFieldActor *p = GetPlayer(i);
-            if (p != NULL && p->mEnabled) {
-                func_v39(i)->UpdatePartyActorsWrapper(a);
+            CFieldActor *fieldPlayer = GetPlayer(i);
+            if (fieldPlayer != NULL && fieldPlayer->mEnabled) {
+                GetPlayerParty(i)->UpdatePartyActorsWrapper(elapsedFrames);
             }
         }
         {
             s32 i = 0;
             if (gCommuData.mAreaObjectCount > 0) {
-                struct CommuPlayerState *q = &gCommuData.mPlayers[v1].mPlayerState;
+                struct CommuPlayerState *ownState = &gCommuData.mPlayers[aid].mPlayerState;
                 for (; i < gCommuData.mAreaObjectCount; i++) {
-                    if (gCommuData.mAreaObjects[i].mArea == func_ov002_0210dccc_inline(q)) {
+                    if (gCommuData.mAreaObjects[i].mArea == func_ov002_0210dccc_inline(ownState)) {
                         if (!func_ov002_0210dccc_inline8(gCommuData.mAreaObjects[i].mPokemonIndex)) {
                             mTargetObjectManage->GetActor(gCommuData.mAreaObjects[i].mActorIndex)->Disable();
-                        } else if (b->GetActorState(gCommuData.mAreaObjects[i].mUnk_03) != 2) {
-                            func_ov002_0210f8fc(i, 1);
+                        } else if (commuData->GetActorState(gCommuData.mAreaObjects[i].mUnk_03) != 2) {
+                            PlaceTreasureBox(i, 1);
                         }
                     }
                 }
             }
         }
         u32 i = 0;
-        if (v2) {
-            mTargetObjectManage->UpdateLocally(a, this, b);
+        if (updatesLocally) {
+            mTargetObjectManage->UpdateLocally(elapsedFrames, this, commuData);
             for (; i < mTargetObjectManage->mActorCount; i++) {
-                CFieldTargetObject *p = mTargetObjectManage->GetActor(i);
-                if (p->mKind == 26) {
-                    ((CFieldTargetObjectTreasureBox *) p)->UpdateContents();
+                CFieldTargetObject *targetObject = mTargetObjectManage->GetActor(i);
+                if (targetObject->mKind == 26) {
+                    ((CFieldTargetObjectTreasureBox *) targetObject)->UpdateContents();
                 }
-                u16 k = p->mUnk_08;
-                b->SetActorState(k, (u8) p->GetCommuState());
+                u16 actorId = targetObject->mUnk_08;
+                commuData->SetActorState(actorId, (u8) targetObject->GetCommuState());
             }
         } else {
-            mTargetObjectManage->UpdateFromCommuStates(a, this, b);
+            mTargetObjectManage->UpdateFromCommuStates(elapsedFrames, this, commuData);
             for (; i < mTargetObjectManage->mActorCount; i++) {
-                CFieldTargetObject *p = mTargetObjectManage->GetActor(i);
-                if (p->mKind == 26) {
-                    ((CFieldTargetObjectTreasureBox *) p)->UpdateContents();
+                CFieldTargetObject *receivedObject = mTargetObjectManage->GetActor(i);
+                if (receivedObject->mKind == 26) {
+                    ((CFieldTargetObjectTreasureBox *) receivedObject)->UpdateContents();
                 }
             }
         }
-        if (mUnk_5698 != NULL) {
-            mUnk_5698->func_v6(a);
+        if (mTreasureEffectManage != NULL) {
+            mTreasureEffectManage->func_v6(elapsedFrames);
         }
-        mUnk_237c->func_v6(a);
-        if (mUnk_2434 != NULL) {
-            mUnk_2434->Update();
+        mWarpPointManage->func_v6(elapsedFrames);
+        if (mCommuUpper != NULL) {
+            mCommuUpper->Update();
         }
-        UpdateFieldVisuals(a);
-        if (mUnk_569c != NULL) {
-            mUnk_569c->SetPosition(mCamera.mCamera.mPos.mX - 0x80000, mCamera.mCamera.mPos.mY - 0x60000);
-            mUnk_569c->Update(a);
+        UpdateFieldVisuals(elapsedFrames);
+        if (mCommuIcon != NULL) {
+            mCommuIcon->SetPosition(mCamera.mCamera.mPos.mX - 0x80000, mCamera.mCamera.mPos.mY - 0x60000);
+            mCommuIcon->Update(elapsedFrames);
         }
     }
-    struct CPlayerGauge *v11 = mPlayerGauge;
-    v11->SetTimeLeft(b->GetTimeLeft());
+    struct CPlayerGauge *gauge = mPlayerGauge;
+    gauge->SetTimeLeft(commuData->GetTimeLeft());
     mPlayerGauge->func_ov002_020d4140_inline(GetPlayerGaugeMax(-1));
-    v11 = mPlayerGauge;
-    v11->SetGaugeValue(GetGauge(-1), TRUE);
-    if (mUnk_23ac < b->GetTimeLeft()) {
+    gauge = mPlayerGauge;
+    gauge->SetGaugeValue(GetGauge(-1), TRUE);
+    if (mPrevTimeLeft < commuData->GetTimeLeft()) {
         mPlayerGauge->StartTimeIcon();
     }
-    mUnk_23ac = b->GetTimeLeft();
-    s32 k;
-    CPlayerMapLocation *v10 = mPlayerGauge->mMapLocation;
+    mPrevTimeLeft = commuData->GetTimeLeft();
+    s32 playerIndex;
+    CPlayerMapLocation *mapLocation = mPlayerGauge->mMapLocation;
     if (!func_ov002_0210dccc_inline7((u64) 1 << 49)) {
-        v10->mVisible = TRUE;
-        for (k = 0; k < 4; k++) {
-            struct CommuPlayerState *q = &gCommuData.mPlayers[k].mPlayerState;
-            if (b->IsConnected(k)) {
-                func_ov002_0210dccc_inline6(v10, k, func_ov002_0210dccc_inline(q));
+        mapLocation->mVisible = TRUE;
+        for (playerIndex = 0; playerIndex < 4; playerIndex++) {
+            struct CommuPlayerState *mapPlayerState = &gCommuData.mPlayers[playerIndex].mPlayerState;
+            if (commuData->IsConnected(playerIndex)) {
+                func_ov002_0210dccc_inline6(mapLocation, playerIndex, func_ov002_0210dccc_inline(mapPlayerState));
             }
         }
     } else {
-        v10->mVisible = FALSE;
+        mapLocation->mVisible = FALSE;
     }
-    func_v42(b, v1);
-    b->ClearReceivedFlags();
+    WritePlayerState(commuData, aid);
+    commuData->ClearReceivedFlags();
 }
 
 // Nothing reads this.
 s32 data_ov002_0212c5a4;
 
-s32 data_ov002_0212c5a8;
+s32 gCommuJumpPokemonPlacementsGuard;
 extern class CCommuFieldMapJumpState data_ov002_0212c858;
 
 void CCommuContext::DrawField() {
-    u32 v1;
-    CFieldPlayer *v2;
-    CFieldPartyManage *v3;
-    CCommuFieldUpper *v4;
-    CCommuIcon *v5;
-    CFieldTargetObjectManage *v6;
-    CActorManage *v7;
+    u32 i;
+    CFieldPlayer *player;
+    CFieldPartyManage *party;
+    CCommuFieldUpper *commuUpper;
+    CCommuIcon *commuIcon;
+    CFieldTargetObjectManage *treasureEffectManage;
+    CActorManage *warpPointManage;
 
-    data_ov002_0212c838.func_v3();
-    for (v1 = 0; v1 < 4; v1 = (v1 + 1) & 0xff) {
-        v2 = GetPlayer(v1);
-        if (v2 && v2->mEnabled != 0) {
-            v3 = func_v39(v1);
-            v3->func_v3();
+    gCommuPlayerManage.func_v3();
+    for (i = 0; i < 4; i = (i + 1) & 0xff) {
+        player = GetPlayer(i);
+        if (player && player->mEnabled != 0) {
+            party = GetPlayerParty(i);
+            party->func_v3();
         }
     }
     AddFieldDrawables();
-    v4 = mUnk_2434;
-    if (v4) {
-        v4->Draw();
+    commuUpper = mCommuUpper;
+    if (commuUpper) {
+        commuUpper->Draw();
     }
-    v5 = mUnk_569c;
-    if (v5) {
-        DrawCommuIcons(v5);
+    commuIcon = mCommuIcon;
+    if (commuIcon) {
+        DrawCommuIcons(commuIcon);
     }
-    v6 = mUnk_5698;
-    v6->func_v3();
-    v7 = mUnk_237c;
-    v7->func_v3();
+    treasureEffectManage = mTreasureEffectManage;
+    treasureEffectManage->func_v3();
+    warpPointManage = mWarpPointManage;
+    warpPointManage->func_v3();
 }
 
 void CCommuContext::UpdateFieldBeforeVBlank() {
-    CCommuFieldUpper *v1;
+    CCommuFieldUpper *commuUpper;
 
-    v1 = mUnk_2434;
-    if (!v1) {
+    commuUpper = mCommuUpper;
+    if (!commuUpper) {
         return;
     }
-    v1->UpdateBeforeVBlank();
+    commuUpper->UpdateBeforeVBlank();
 }
 
-void CCommuContext::func_v42(CCommuDataManager *a1, s32 a2) {
-    CFieldPlayer *v1;
-    struct CommuPlayerState *v2;
-    s32 v3;
-    s32 v4;
+void CCommuContext::WritePlayerState(CCommuDataManager *commuData, s32 aid) {
+    CFieldPlayer *player;
+    struct CommuPlayerState *playerState;
+    s32 state;
+    s32 moveState;
 
-    v1 = GetPlayer(-1);
-    v2 = GetPlayerState(a2);
-    v3 = v2->mState & 0x80;
-    v3 |= v1->mMoveState & 0xff;
-    v2->mState = v3;
-    v4 = v2->mState & 0x7f;
-    switch (v4) {
+    player = GetPlayer(-1);
+    playerState = GetPlayerState(aid);
+    state = playerState->mState & 0x80;
+    state |= player->mMoveState & 0xff;
+    playerState->mState = state;
+    moveState = playerState->mState & 0x7f;
+    switch (moveState) {
         case 9:
-            v2->mPosition[0] = v1->GetPosition()->mX >> 0xc;
-            v2->mPosition[1] = v1->GetPosition()->mY >> 0xc;
-            v2->mAngle = ((CCommuPlayer *) v1)->mClearingObjectId;
+            playerState->mPosition[0] = player->GetPosition()->mX >> 0xc;
+            playerState->mPosition[1] = player->GetPosition()->mY >> 0xc;
+            playerState->mAngle = ((CCommuPlayer *) player)->mClearingObjectId;
             break;
         case 3:
-            v2->mAngle = v1->mFacingAngle;
-            v2->mPosition[0] = v1->mMover.mGoal.mX >> 0xc;
-            v2->mPosition[1] = v1->mMover.mGoal.mY >> 0xc;
+            playerState->mAngle = player->mFacingAngle;
+            playerState->mPosition[0] = player->mMover.mGoal.mX >> 0xc;
+            playerState->mPosition[1] = player->mMover.mGoal.mY >> 0xc;
             break;
         case 1:
-            v2->mAngle = v1->mFacingAngle;
-            v2->mPosition[0] = v1->mMover.mGoal.mX >> 0xc;
-            v2->mPosition[1] = v1->mMover.mGoal.mY >> 0xc;
+            playerState->mAngle = player->mFacingAngle;
+            playerState->mPosition[0] = player->mMover.mGoal.mX >> 0xc;
+            playerState->mPosition[1] = player->mMover.mGoal.mY >> 0xc;
             break;
         case 0xa:
-            v2->mAngle = v1->mFacingAngle;
-            v2->mPosition[0] = v1->GetPosition()->mX >> 0xc;
-            v2->mPosition[1] = v1->GetPosition()->mY >> 0xc;
+            playerState->mAngle = player->mFacingAngle;
+            playerState->mPosition[0] = player->GetPosition()->mX >> 0xc;
+            playerState->mPosition[1] = player->GetPosition()->mY >> 0xc;
             break;
         case 0:
         case 4:
         case 5:
-            v2->mAngle = v1->mFacingAngle;
-            v2->mPosition[0] = v1->GetPosition()->mX >> 0xc;
-            v2->mPosition[1] = v1->GetPosition()->mY >> 0xc;
+            playerState->mAngle = player->mFacingAngle;
+            playerState->mPosition[0] = player->GetPosition()->mX >> 0xc;
+            playerState->mPosition[1] = player->GetPosition()->mY >> 0xc;
             break;
         case 2:
         case 6:
         case 7:
         case 8:
         default:
-            v2->mAngle = v1->mFacingAngle;
-            GetPlayerState(a2)->mPosition[0] = v1->mMover.mGoal.mX >> 0xc;
-            GetPlayerState(a2)->mPosition[1] = v1->mMover.mGoal.mY >> 0xc;
+            playerState->mAngle = player->mFacingAngle;
+            GetPlayerState(aid)->mPosition[0] = player->mMover.mGoal.mX >> 0xc;
+            GetPlayerState(aid)->mPosition[1] = player->mMover.mGoal.mY >> 0xc;
             break;
     }
     for (u8 i = 0; i < 4; i++) {
         gCommuData.mPlayers[i].mShownArea = GetPlayerState(i)->mAreaAndIcons & 0xf;
     }
-    a1->SavePlayerPosition(a2);
+    commuData->SavePlayerPosition(aid);
 }
 
-extern s32 data_ov002_0212c5a8;
-struct Unkov002_0212c268 data_ov002_0212c5ac[32];
+extern s32 gCommuJumpPokemonPlacementsGuard;
+struct Unkov002_0212c268 gCommuJumpPokemonPlacements[32];
 
-void CCommuContext::JumpToStartPoint(s32 a1, s32 a2, CCommuDataManager *a3) {
-    CFieldPlayer *v7;
-    CFieldPartyManage *v6;
-    s32 v5;
+void CCommuContext::JumpToStartPoint(s32 areaIndex, s32 startPoint, CCommuDataManager *commuData) {
+    CFieldPlayer *player;
+    CFieldPartyManage *party;
+    s32 playerIndex;
     s32 v4;
     s32 v3;
     s32 v2;
-    CommuArea *v1;
-    Unk02113de0 sp0;
+    CommuArea *area;
+    Unk02113de0 mapParams;
 
     gFieldTouchManage.Reset();
     gFieldButtonManage.Reset();
     UnloadMap();
-    MIi_CpuClearFast(0, &sp0, sizeof(sp0));
-    sp0.mUnk_7c = a3;
-    sp0.mUnk_80 = a3->GetAid();
-    v1 = a3->mAreaMap.GetArea(a1);
-    sp0.mUnk_54 = a1;
-    sp0.mUnk_56 = 1;
-    sp0.mUnk_57 = v1->mMapNumber;
-    sp0.mUnk_58 = v1->mMapSubNumber;
-    sp0.mUnk_60 = v1->mUnk_08;
-    sp0.mUnk_62 = v1->mPlacementFileNumber;
-    sp0.mUnk_64 = 0xffff;
-    sp0.mUnk_66 = 0xffff;
-    sp0.mUnk_68 = 0xffff;
-    sp0.mUnk_6a = 0xffff;
-    sp0.mUnk_59 = a2;
-    sp0.mUnk_50 = v1->mScreenFileId;
-    sp0.mUnk_72 = 0;
-    sp0.mUnk_74 = 0;
-    sp0.mUnk_5a = 0;
-    sp0.mUnk_5c = 0;
-    sp0.mUnk_4c = 0x30000000;
-    sp0.mUnk_6c = 0xffff;
-    sp0.mUnk_6e = 0xffff;
-    sp0.mUnk_70 = 0xffff;
-    if ((data_ov002_0212c5a8 & 1) == 0) {
-        data_ov002_0212c5a8 |= 1;
+    MIi_CpuClearFast(0, &mapParams, sizeof(mapParams));
+    mapParams.mUnk_7c = commuData;
+    mapParams.mUnk_80 = commuData->GetAid();
+    area = commuData->mAreaMap.GetArea(areaIndex);
+    mapParams.mUnk_54 = areaIndex;
+    mapParams.mUnk_56 = 1;
+    mapParams.mUnk_57 = area->mMapNumber;
+    mapParams.mUnk_58 = area->mMapSubNumber;
+    mapParams.mUnk_60 = area->mUnk_08;
+    mapParams.mUnk_62 = area->mPlacementFileNumber;
+    mapParams.mUnk_64 = 0xffff;
+    mapParams.mUnk_66 = 0xffff;
+    mapParams.mUnk_68 = 0xffff;
+    mapParams.mUnk_6a = 0xffff;
+    mapParams.mUnk_59 = startPoint;
+    mapParams.mUnk_50 = area->mScreenFileId;
+    mapParams.mUnk_72 = 0;
+    mapParams.mUnk_74 = 0;
+    mapParams.mUnk_5a = 0;
+    mapParams.mUnk_5c = 0;
+    mapParams.mUnk_4c = 0x30000000;
+    mapParams.mUnk_6c = 0xffff;
+    mapParams.mUnk_6e = 0xffff;
+    mapParams.mUnk_70 = 0xffff;
+    if ((gCommuJumpPokemonPlacementsGuard & 1) == 0) {
+        gCommuJumpPokemonPlacementsGuard |= 1;
     }
-    sp0.mUnk_44 = func_ov002_0210ea5c(sp0.mUnk_54, data_ov002_0212c5ac, a3);
-    sp0.mUnk_40 = data_ov002_0212c5ac;
-    sp0.mUnk_48 = v1->mFirstActorIndex + 0x20000000;
-    SetupMap((Unk0203f4a8 *) &sp0);
-    for (v5 = 0; v5 < 4; v5++) {
-        if (a3->IsConnected(v5) != 0) {
-            v6 = func_v39(v5);
-            v7 = GetPlayer(v5);
-            v6->PlaceAt(v7->GetPosition());
+    mapParams.mUnk_44 = FillPokemonPlacements(mapParams.mUnk_54, gCommuJumpPokemonPlacements, commuData);
+    mapParams.mUnk_40 = gCommuJumpPokemonPlacements;
+    mapParams.mUnk_48 = area->mFirstActorIndex + 0x20000000;
+    SetupMap((Unk0203f4a8 *) &mapParams);
+    for (playerIndex = 0; playerIndex < 4; playerIndex++) {
+        if (commuData->IsConnected(playerIndex) != 0) {
+            party = GetPlayerParty(playerIndex);
+            player = GetPlayer(playerIndex);
+            party->PlaceAt(player->GetPosition());
         }
     }
 }
 
-static inline struct CommuAreaPokemon *func_ov002_0210ea5c_inline(s32 a, s32 b) {
+static inline struct CommuAreaPokemon *FillPokemonPlacements_inline(s32 a, s32 b) {
     struct CommuAreaPokemon *v1 = gCommuData.mAreaPokemonGroups[a].mPokemon;
 
     return &v1[b];
 }
 
-static inline s32 *func_ov002_0210ea5c_inline2(s32 a, s32 b) {
+static inline s32 *FillPokemonPlacements_inline2(s32 a, s32 b) {
     s32 *v1 = gCommuData.mAreaPokemonGroups[a].mPokemonIds;
 
     return &v1[b];
 }
 
-s32 CCommuContext::func_ov002_0210ea5c(s32 a1, struct Unkov002_0212c268 *a2, CCommuDataManager *a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    struct CommuAreaPokemon *v5;
+s32 CCommuContext::FillPokemonPlacements(s32 areaIndex, struct Unkov002_0212c268 *placements,
+                                         CCommuDataManager *commuData) {
+    s32 count;
+    s32 recordIndex;
+    s32 slot;
+    s32 groupIndex;
+    struct CommuAreaPokemon *record;
 
-    v1 = 0;
-    for (v2 = 0; v2 < gCommuData.mAreaPokemonCount; v2++) {
-        v3 = v2 % 3;
-        v4 = v2 / 3;
-        v5 = func_ov002_0210ea5c_inline(v4, v3);
-        if (v5->mArea == a1) {
-            u16 v6 = v5->mX & 0x3fff;
-            u16 v7 = v5->mY & 0x3fff;
+    count = 0;
+    for (recordIndex = 0; recordIndex < gCommuData.mAreaPokemonCount; recordIndex++) {
+        slot = recordIndex % 3;
+        groupIndex = recordIndex / 3;
+        record = FillPokemonPlacements_inline(groupIndex, slot);
+        if (record->mArea == areaIndex) {
+            u16 x = record->mX & 0x3fff;
+            u16 y = record->mY & 0x3fff;
 
-            a2->mUnk_00 = v2 | 0x20000000;
-            a2->mUnk_04 = *func_ov002_0210ea5c_inline2(v4, v3);
-            a2->mUnk_08 = v6 << 12;
-            a2->mUnk_0c = v7 << 12;
-            a2->mUnk_10 = v5->mUnk_0c;
-            a2->mUnk_12 = 1;
-            a2->mUnk_13 = 0;
-            a2++;
-            v1++;
+            placements->mUnk_00 = recordIndex | 0x20000000;
+            placements->mUnk_04 = *FillPokemonPlacements_inline2(groupIndex, slot);
+            placements->mUnk_08 = x << 12;
+            placements->mUnk_0c = y << 12;
+            placements->mUnk_10 = record->mUnk_0c;
+            placements->mUnk_12 = 1;
+            placements->mUnk_13 = 0;
+            placements++;
+            count++;
         }
     }
-    return v1;
+    return count;
 }
 
-void *CCommuContext::GetState(s32 a1) {
-    switch (a1) {
+void *CCommuContext::GetState(s32 stateId) {
+    switch (stateId) {
         case 1:
             return &gCommuFieldState;
         case 4:
@@ -697,7 +700,7 @@ void *CCommuContext::GetState(s32 a1) {
         case 0x1a:
             return &data_ov002_0212cf00;
         default:
-            return 0;
+            return NULL;
     }
 }
 
@@ -707,157 +710,160 @@ static inline BOOL func_ov002_0210ec20_inline3(u32 a, u16 b) {
     return (a & (1 << b)) != 0;
 }
 
-void CCommuContext::SetupMap(Unk0203f4a8 *a1) {
-    Unk0203f4a8 *a = a1;
+void CCommuContext::SetupMap(Unk0203f4a8 *mapParams) {
+    Unk0203f4a8 *params = mapParams;
 
-    gEnvEffectManage.LoadMapEffects(a1);
-    mMapId = a->mUnk_54;
-    mMapScreenFileId = a->mUnk_50;
-    LoadMapContents(a, 0x1fffe0, 1);
+    gEnvEffectManage.LoadMapEffects(mapParams);
+    mMapId = params->mUnk_54;
+    mMapScreenFileId = params->mUnk_50;
+    LoadMapContents(params, 0x1fffe0, 1);
 
-    CCommuDataManager *g = a->mUnk_7c;
-    g->mAreaMap.GetArea(a->mUnk_54);
-    void *l = mPlacementData.FindLayer(MAP_LAYER_START_POINT);
-    u8 k = mMapId;
-    struct CommuPlayerState *q = &gCommuData.mPlayers[g->GetAid()].mPlayerState;
-    q->mAreaAndIcons = (q->mAreaAndIcons & 0xf0) | (k & 0xf);
+    CCommuDataManager *commuData = params->mUnk_7c;
+    commuData->mAreaMap.GetArea(params->mUnk_54);
+    void *startLayer = mPlacementData.FindLayer(MAP_LAYER_START_POINT);
+    u8 mapId = mMapId;
+    struct CommuPlayerState *playerState = &gCommuData.mPlayers[commuData->GetAid()].mPlayerState;
+    playerState->mAreaAndIcons = (playerState->mAreaAndIcons & 0xf0) | (mapId & 0xf);
 
-    if (l != NULL) {
-        struct ActorData *r1 = gFieldStationedActorDataManage.FindData(0x8a4, -1, 5);
-        struct ActorData *r2 = gFieldStationedActorDataManage.FindData(0x8a5, -1, 5);
-        struct ActorData *r3 = gFieldStationedActorDataManage.FindData(0x8a6, -1, 5);
+    if (startLayer != NULL) {
+        struct ActorData *exitData = gFieldStationedActorDataManage.FindData(0x8a4, -1, 5);
+        struct ActorData *startData = gFieldStationedActorDataManage.FindData(0x8a5, -1, 5);
+        struct ActorData *lockedOrGoalData = gFieldStationedActorDataManage.FindData(0x8a6, -1, 5);
 
-        if (mUnk_2434 != NULL) {
-            mUnk_2434->ClearMarkers();
+        if (mCommuUpper != NULL) {
+            mCommuUpper->ClearMarkers();
         }
-        s32 n = 0;
+        s32 markerCount = 0;
         for (s32 i = 0; i < 9; i++) {
-            struct UnkS16x2 *t = &(g->mAreaMap.GetExits(mMapId, -1))[i];
-            struct ActorData *r;
+            struct UnkS16x2 *exit = &(commuData->mAreaMap.GetExits(mMapId, -1))[i];
+            struct ActorData *markerData;
             s32 type;
 
-            switch (t->mUnk_00) {
+            switch (exit->mUnk_00) {
                 case COMMU_EXIT_NONE:
                     continue;
                 case COMMU_EXIT_START:
-                    r = r2;
+                    markerData = startData;
                     type = 2;
                     break;
                 case COMMU_EXIT_LOCKED:
-                    r = r3;
+                    markerData = lockedOrGoalData;
                     type = 1;
                     break;
                 case COMMU_EXIT_GOAL:
-                    r = r3;
+                    markerData = lockedOrGoalData;
                     type = 3;
                     break;
                 default:
-                    if (a->mUnk_54 == g->mAreaMap.mGoalArea) {
-                        r = r3;
+                    if (params->mUnk_54 == commuData->mAreaMap.mGoalArea) {
+                        markerData = lockedOrGoalData;
                         type = 1;
                     } else {
-                        r = r1;
+                        markerData = exitData;
                         type = 0;
                     }
                     break;
             }
-            if (r == NULL) {
+            if (markerData == NULL) {
                 continue;
             }
-            struct UnkS16x2 *u = (struct UnkS16x2 *) FindPlacementEntry((CMapPlacementDataLayerActor *) l, i);
-            if (u == NULL) {
+            struct UnkS16x2 *position =
+                (struct UnkS16x2 *) FindPlacementEntry((CMapPlacementDataLayerActor *) startLayer, i);
+            if (position == NULL) {
                 continue;
             }
-            CActor *p = mUnk_237c->AddActor(NULL, 1);
-            ((UnkStruct_021100d8 *) p)->mUnk_7f4 = type;
-            p->SetPositionXY(u->mUnk_00 << 12, u->mUnk_02 << 12);
-            p->SetData(r, 0);
+            CActor *warpPoint = mWarpPointManage->AddActor(NULL, 1);
+            ((UnkStruct_021100d8 *) warpPoint)->mUnk_7f4 = type;
+            warpPoint->SetPositionXY(position->mUnk_00 << 12, position->mUnk_02 << 12);
+            warpPoint->SetData(markerData, NULL);
             if (type != 3) {
-                p->Enable();
+                warpPoint->Enable();
             } else {
-                p->Disable();
+                warpPoint->Disable();
             }
-            p->SetAnim(4, 0);
-            ((UnkStruct_021100d8 *) p)->func_ov002_0210ec20_inline(t->mUnk_00, t->mUnk_02);
-            if (mUnk_2434 != NULL) {
-                mUnk_2434->GetExitMarker(n)->mX = u->mUnk_00;
-                mUnk_2434->GetExitMarker(n)->mY = u->mUnk_02;
-                mUnk_2434->GetExitMarker(n)->mKind = type;
-                n++;
-                mUnk_2434->SetExitMarkerCount(n);
+            warpPoint->SetAnim(4, 0);
+            ((UnkStruct_021100d8 *) warpPoint)->func_ov002_0210ec20_inline(exit->mUnk_00, exit->mUnk_02);
+            if (mCommuUpper != NULL) {
+                mCommuUpper->GetExitMarker(markerCount)->mX = position->mUnk_00;
+                mCommuUpper->GetExitMarker(markerCount)->mY = position->mUnk_02;
+                mCommuUpper->GetExitMarker(markerCount)->mKind = type;
+                markerCount++;
+                mCommuUpper->SetExitMarkerCount(markerCount);
             }
         }
     }
 
-    s32 m;
-    s32 x;
-    CFieldTargetObjectManage *o = func_v9_inline();
-    struct ActorData *r = mMapActorDataManage.FindOrLoadData(0x99d, 0x1fffff, 5, 0, 0, 0, 0, 0, 0);
-    m = gCommuData.mAreaObjectCount;
-    x = a->mUnk_48 + o->mActorCount;
-    TargetObjectParam *d = gTargetObjectParamTable.GetEntry(0x10c);
+    s32 objectCount;
+    s32 nextObjectId;
+    CFieldTargetObjectManage *targetObjects = func_v9_inline();
+    struct ActorData *boxData = mMapActorDataManage.FindOrLoadData(0x99d, 0x1fffff, 5, 0, 0, 0, 0, 0, 0);
+    objectCount = gCommuData.mAreaObjectCount;
+    nextObjectId = params->mUnk_48 + targetObjects->mActorCount;
+    TargetObjectParam *boxParam = gTargetObjectParamTable.GetEntry(0x10c);
 
-    for (s32 i = 0; i < m; i++) {
-        if (a->mUnk_54 == gCommuData.mAreaObjects[i].mArea) {
-            CFieldTargetObject *p = o->AddTargetObject(26);
-            p->mUnk_08 = x;
-            x++;
-            p->SetData(r, 0);
-            p->SetPositionXY(0, 0);
-            p->Enable();
-            p->SetAnim(1, 0);
-            p->SetFacingAngle(0);
-            p->mDrawImp.mPolygonId = 7;
-            p->SetTouchRect(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
-            p->SetShadowScale(d->mShadowScaleX, d->mShadowScaleY);
-            s32 y1 = d->mShadowY << 12;
-            s32 x1 = d->mShadowX << 12;
-            p->mUnk_7cc.mX = x1;
-            p->mUnk_7cc.mY = y1;
-            p->mParamFlags = 0;
-            p->mParamFlags |= d->mFlags;
-            p->mParam = d;
-            p->InitAreaCollision(d->mAreaX, d->mAreaY, d->mAreaWidth, d->mAreaHeight, d->mIsEllipse);
-            p->mParamIndex = 0x10c;
-            p->SetFacingAngle(0);
-            p->SetPlacementData(26, 0, 0, 0, 0, 7);
-            ((CFieldTargetObjectTreasureBox *) p)->mPokemonId = gCommuData.mAreaObjects[i].mUnk_04;
+    for (s32 i = 0; i < objectCount; i++) {
+        if (params->mUnk_54 == gCommuData.mAreaObjects[i].mArea) {
+            CFieldTargetObject *box = targetObjects->AddTargetObject(26);
+            box->mUnk_08 = nextObjectId;
+            nextObjectId++;
+            box->SetData(boxData, NULL);
+            box->SetPositionXY(0, 0);
+            box->Enable();
+            box->SetAnim(1, 0);
+            box->SetFacingAngle(0);
+            box->mDrawImp.mPolygonId = 7;
+            box->SetTouchRect(boxParam->mBodyX, boxParam->mBodyY, boxParam->mBodyWidth, boxParam->mBodyHeight);
+            box->SetShadowScale(boxParam->mShadowScaleX, boxParam->mShadowScaleY);
+            s32 shadowY = boxParam->mShadowY << 12;
+            s32 shadowX = boxParam->mShadowX << 12;
+            box->mUnk_7cc.mX = shadowX;
+            box->mUnk_7cc.mY = shadowY;
+            box->mParamFlags = 0;
+            box->mParamFlags |= boxParam->mFlags;
+            box->mParam = boxParam;
+            box->InitAreaCollision(boxParam->mAreaX, boxParam->mAreaY, boxParam->mAreaWidth, boxParam->mAreaHeight,
+                                   boxParam->mIsEllipse);
+            box->mParamIndex = 0x10c;
+            box->SetFacingAngle(0);
+            box->SetPlacementData(26, 0, 0, 0, 0, 7);
+            ((CFieldTargetObjectTreasureBox *) box)->mPokemonId = gCommuData.mAreaObjects[i].mUnk_04;
         }
     }
-    func_ov002_0210dc4c(g);
+    RestoreTargetStates(commuData);
 
-    CCommuPokemonManage *v6 = &data_ov002_0212c590;
+    CCommuPokemonManage *pokemonManage = &gCommuPokemonManage;
     u32 j;
-    CFieldWildPokemon *p;
-    u32 v7 = gCommuData.mSharedMasks.mShownBits;
-    u32 v8 = gCommuData.mSharedMasks.mCaughtBits;
-    for (j = 0; j < v6->mActorCount; j++) {
-        p = (CFieldWildPokemon *) v6->CActorManage::GetActor(j);
-        if (p == NULL) {
+    CFieldWildPokemon *pokemon;
+    u32 shownBits = gCommuData.mSharedMasks.mShownBits;
+    u32 caughtBits = gCommuData.mSharedMasks.mCaughtBits;
+    for (j = 0; j < pokemonManage->mActorCount; j++) {
+        pokemon = (CFieldWildPokemon *) pokemonManage->CActorManage::GetActor(j);
+        if (pokemon == NULL) {
             continue;
         }
-        u16 k = p->mUnk_08;
-        if (func_ov002_0210ec20_inline3(v7, k) && !func_ov002_0210ec20_inline3(v8, k)) {
-            p->Enable();
-            p->mUnk_bd1 = 1;
+        u16 pokemonIndex = pokemon->mUnk_08;
+        if (func_ov002_0210ec20_inline3(shownBits, pokemonIndex) &&
+            !func_ov002_0210ec20_inline3(caughtBits, pokemonIndex)) {
+            pokemon->Enable();
+            pokemon->mIsShown = 1;
         } else {
-            p->Disable();
-            p->mUnk_bd1 = 0;
+            pokemon->Disable();
+            pokemon->mIsShown = 0;
         }
     }
     gSoundManager.LoadGroupTwin(0x1b5);
     gSoundManager.LoadGroupTwin(0x1cd);
     gSoundManager.func_02021ce4();
-    mUnk_23a0 = 1;
+    mIsExitBlocked = TRUE;
 }
 
 void CCommuContext::UnloadMap() {
-    mUnk_237c->RemoveAllActors();
+    mWarpPointManage->RemoveAllActors();
     CFieldContext::UnloadMap();
 }
 
 s32 CCommuContext::GetPacketCounter() {
-    return gCommuDataManager == 0 ? 0 : gCommuData.mHeaders[0].mPacketCounter;
+    return gCommuDataManager == NULL ? 0 : gCommuData.mHeaders[0].mPacketCounter;
 }
 
 s32 CCommuContext::GetOwnAid() {
@@ -867,236 +873,237 @@ s32 CCommuContext::GetOwnAid() {
     return gCommuDataManager->GetAid();
 }
 
-s32 CCommuContext::GetPlayerGaugeMax(s32 a1) {
-    return GetPlayerGauge(func_ov002_0210f358(a1))[1];
+s32 CCommuContext::GetPlayerGaugeMax(s32 playerIndex) {
+    return GetPlayerGauge(GetPlayerAid(playerIndex))[1];
 }
 
-s32 CCommuContext::GetGauge(s32 a1) {
-    return gCommuData.mPlayers[func_ov002_0210f358(a1)].mPlayerState.mGauge[0];
+s32 CCommuContext::GetGauge(s32 playerIndex) {
+    return gCommuData.mPlayers[GetPlayerAid(playerIndex)].mPlayerState.mGauge[0];
 }
 
-s32 CCommuContext::GetSecondGauge(s32 a1) {
+s32 CCommuContext::GetSecondGauge(s32 playerIndex) {
     return 0;
 }
 
-s32 CCommuContext::GetPlayerSecondGaugeMax(s32 a1) {
+s32 CCommuContext::GetPlayerSecondGaugeMax(s32 playerIndex) {
     return 0;
 }
 
-void CCommuContext::SetGaugeMax(s32 a1, s32 a2) {
-    GetPlayerGauge(func_ov002_0210f358(a2))[1] = a1;
+void CCommuContext::SetGaugeMax(s32 value, s32 playerIndex) {
+    GetPlayerGauge(GetPlayerAid(playerIndex))[1] = value;
 }
 
-void CCommuContext::SetGauge(s32 a1, s32 a2) {
-    gCommuData.mPlayers[func_ov002_0210f358(a2)].mPlayerState.mGauge[0] = a1;
+void CCommuContext::SetGauge(s32 value, s32 playerIndex) {
+    gCommuData.mPlayers[GetPlayerAid(playerIndex)].mPlayerState.mGauge[0] = value;
 }
 
-void CCommuContext::SetSecondGauge(s32 a1) {}
+void CCommuContext::SetSecondGauge(s32 value) {}
 
 void CCommuContext::func_v28() {}
 
-s32 CCommuContext::func_ov002_0210f358(s32 a1) {
-    if (a1 < 0) {
-        a1 = GetOwnAid();
+s32 CCommuContext::GetPlayerAid(s32 playerIndex) {
+    if (playerIndex < 0) {
+        playerIndex = GetOwnAid();
     }
-    return a1;
+    return playerIndex;
 }
 
 s32 CCommuContext::IsHiddenMineShown() {
-    struct CommuPlayer *v0 = &gCommuData.mPlayers[GetOwnAid()];
+    struct CommuPlayer *player = &gCommuData.mPlayers[GetOwnAid()];
 
-    return v0->mPokemonId == 0xd5;
+    return player->mPokemonId == 0xd5;
 }
 
 s32 CCommuContext::GetCaptureBgIndex() {
-    return mUnk_239c;
+    return mCaptureBgIndex;
 }
 
-s32 CCommuContext::func_v37() {
-    return mUnk_239e;
+s32 CCommuContext::GetCaptureSeqKind() {
+    return mCaptureSeqKind;
 }
 
-void CCommuContext::func_v40(s32 a1, s32 a2) {
-    CCommuDataManager *v1 = gCommuDataManager;
+void CCommuContext::InitPlayerPartner(s32 playerIndex, s32 pokemonId) {
+    CCommuDataManager *commuData = gCommuDataManager;
 
-    if (v1 == NULL) {
+    if (commuData == NULL) {
         return;
     }
-    PokeParamTable *g = &gPokeParamTable;
-    CFieldPlayer *q = GetPlayer(a1);
-    BOOL t = a1 == v1->GetAid();
-    func_v41(a1)->mUnk_148 = t;
-    (GetCompanions(a1))->Init(q, func_v41(a1));
+    PokeParamTable *paramTable = &gPokeParamTable;
+    CFieldPlayer *player = GetPlayer(playerIndex);
+    BOOL isOwn = playerIndex == commuData->GetAid();
+    GetPartnerState(playerIndex)->mUnk_148 = isOwn;
+    (GetCompanions(playerIndex))->Init(player, GetPartnerState(playerIndex));
 
-    CFieldActorManage *o = (CFieldActorManage *) func_v39(a1);
-    s32 b = 3;
-    s32 c = 5;
-    if (a1 == GetOwnAid()) {
-        b |= 0x18;
-        c = 12;
+    CFieldActorManage *party = (CFieldActorManage *) GetPlayerParty(playerIndex);
+    s32 kindMask = 3;
+    s32 loadFlags = 5;
+    if (playerIndex == GetOwnAid()) {
+        kindMask |= 0x18;
+        loadFlags = 12;
     }
-    if (a2 < 0) {
+    if (pokemonId < 0) {
         return;
     }
-    CFieldPokemon *f = (CFieldPokemon *) o->AddActor(NULL, 1);
-    if (f != NULL) {
-        GetCompanions(a1)->AddFollower(f);
-        GetCompanions(a1)->SetPartner(f);
-        f->mIsPartyMember = 1;
+    CFieldPokemon *partner = (CFieldPokemon *) party->AddActor(NULL, 1);
+    if (partner != NULL) {
+        GetCompanions(playerIndex)->AddFollower(partner);
+        GetCompanions(playerIndex)->SetPartner(partner);
+        partner->mIsPartyMember = 1;
     }
-    if (f == NULL) {
+    if (partner == NULL) {
         return;
     }
-    f->SetData(func_ov002_0210f864(a2, b, c), 0);
-    f->Enable();
-    f->SetPosition(q->GetPosition());
-    f->SetAnim(1, 0);
-    f->SetFacingMode(1, 0);
+    partner->SetData(FindOrLoadPokemonData(pokemonId, kindMask, loadFlags), NULL);
+    partner->Enable();
+    partner->SetPosition(player->GetPosition());
+    partner->SetAnim(1, 0);
+    partner->SetFacingMode(1, NULL);
 
-    struct PokeParam *h = g->GetEntry(a2);
+    struct PokeParam *param = paramTable->GetEntry(pokemonId);
 
-    f->SetTouchRect(h->mBodyX, h->mBodyY, h->mBodyWidth, h->mBodyHeight);
-    f->mPokeParam = h;
-    f->mHeightMotion.mBaseHeight = h->mBaseHeight << 12;
-    f->func_ov002_020e71a8_inline((h->mShadowScale << 12) / 64);
-    f->mPokemonId = a2;
+    partner->SetTouchRect(param->mBodyX, param->mBodyY, param->mBodyWidth, param->mBodyHeight);
+    partner->mPokeParam = param;
+    partner->mHeightMotion.mBaseHeight = param->mBaseHeight << 12;
+    partner->func_ov002_020e71a8_inline((param->mShadowScale << 12) / 64);
+    partner->mPokemonId = pokemonId;
 
-    CFieldCompanionState *w = (CFieldCompanionState *) f->mState;
+    CFieldCompanionState *state = (CFieldCompanionState *) partner->mState;
 
-    ((CFieldPartnerPokemonState *) w)
-        ->LoadParty_inline((((u32) h->mBodyWidth >> 1) + 1) << 12, (((u32) h->mBodyHeight >> 1) + 1) << 12);
-    w->LoadParty_inline2(-((((u32) h->mBodyWidth >> 1) + 10) << 12), -((((u32) h->mBodyHeight >> 1) + 5) << 12));
-    ((CFieldPartnerPokemonState *) w)->mCollisionRadius = (u32) h->mCollisionRadius >> 1 << 12;
+    ((CFieldPartnerPokemonState *) state)
+        ->LoadParty_inline((((u32) param->mBodyWidth >> 1) + 1) << 12, (((u32) param->mBodyHeight >> 1) + 1) << 12);
+    state->LoadParty_inline2(-((((u32) param->mBodyWidth >> 1) + 10) << 12),
+                             -((((u32) param->mBodyHeight >> 1) + 5) << 12));
+    ((CFieldPartnerPokemonState *) state)->mCollisionRadius = (u32) param->mCollisionRadius >> 1 << 12;
 }
 
 CFieldWildPokemon *CCommuContext::CreateWildPokemon() {
     return new CCommuPokemon();
 }
 
-CFieldPlayer *CCommuContext::GetPlayer(s32 a1) {
-    data_ov002_0212c838.GetActor(func_ov002_0210f358(a1));
+CFieldPlayer *CCommuContext::GetPlayer(s32 playerIndex) {
+    gCommuPlayerManage.GetActor(GetPlayerAid(playerIndex));
 }
 
-CActor *CCommuContext::GetPlayerActor(s32 a1) {
-    s32 v3;
-    CActorManage *v1;
-    s32 v2;
-    CActor *v5;
-    u32 v4;
+CActor *CCommuContext::GetPlayerActor(s32 index) {
+    s32 found;
+    CActorManage *players;
+    s32 wanted;
+    CActor *actor;
+    u32 i;
 
-    v1 = &data_ov002_0212c838;
-    v2 = a1;
-    v3 = 0;
-    if (v2 < 0) {
-        v2 = 0;
+    players = &gCommuPlayerManage;
+    wanted = index;
+    found = 0;
+    if (wanted < 0) {
+        wanted = 0;
     }
-    for (v4 = 0; v4 < v1->mActorCount; v4++) {
-        v5 = v1->GetActor(v4);
-        if (v5 && v5->mEnabled != 0) {
-            if (v3 == v2) {
-                return v5;
+    for (i = 0; i < players->mActorCount; i++) {
+        actor = players->GetActor(i);
+        if (actor && actor->mEnabled != 0) {
+            if (found == wanted) {
+                return actor;
             }
-            v3++;
+            found++;
         }
     }
-    return 0;
+    return NULL;
 }
 
-CActor *CCommuContext::GetPartnerPokemon(s32 a1) {
-    s32 v3;
-    CActor *v5;
-    s32 v1;
+CActor *CCommuContext::GetPartnerPokemon(s32 index) {
+    s32 found;
+    CActor *partner;
+    s32 wanted;
     u32 v4;
-    CActorManage *v2;
-    u32 v6;
-    CActor *v7;
+    CActorManage *players;
+    u32 i;
+    CActor *actor;
 
-    v1 = a1;
+    wanted = index;
     if (!gCommuDataManager) {
-        return 0;
+        return NULL;
     }
-    v2 = &data_ov002_0212c838;
-    if (v1 < 0) {
-        v1 = 0;
+    players = &gCommuPlayerManage;
+    if (wanted < 0) {
+        wanted = 0;
     }
-    v3 = 0;
-    v5 = 0;
-    for (v6 = 0; v6 < v2->mActorCount; v6++) {
-        v7 = v2->GetActor(v6);
-        if (v7 && v7->mEnabled != 0) {
-            if (v3 == v1) {
-                v5 = func_v39(v6)->GetActor(0);
+    found = 0;
+    partner = NULL;
+    for (i = 0; i < players->mActorCount; i++) {
+        actor = players->GetActor(i);
+        if (actor && actor->mEnabled != 0) {
+            if (found == wanted) {
+                partner = GetPlayerParty(i)->GetActor(0);
                 break;
             }
-            v3++;
+            found++;
         }
     }
-    return v5;
+    return partner;
 }
 
-CFieldPartyManage *CCommuContext::func_v39(s32 a1) {
-    return &mUnk_50b8[func_ov002_0210f358(a1)];
+CFieldPartyManage *CCommuContext::GetPlayerParty(s32 playerIndex) {
+    return &mPlayerParties[GetPlayerAid(playerIndex)];
 }
 
-FieldCompanionManage *CCommuContext::GetCompanions(s32 a1) {
-    return &mUnk_2438[func_ov002_0210f358(a1)];
+FieldCompanionManage *CCommuContext::GetCompanions(s32 playerIndex) {
+    return &mPlayerCompanions[GetPlayerAid(playerIndex)];
 }
 
-CCommuFieldPartnerPokemonState *CCommuContext::func_v41(s32 a1) {
-    return &mUnk_5168[func_ov002_0210f358(a1)];
+CCommuFieldPartnerPokemonState *CCommuContext::GetPartnerState(s32 playerIndex) {
+    return &mPartnerStates[GetPlayerAid(playerIndex)];
 }
 
-struct ActorData *CCommuContext::func_ov002_0210f864(s32 a1, s32 a2, s32 a3) {
-    return mPartyDataManage.FindOrLoadData(gPokeParamTable.GetEntry(a1)->mActorNumber + 0x6b7, a2, a3, 0, 0, 0, 0, 0,
-                                           0);
+struct ActorData *CCommuContext::FindOrLoadPokemonData(s32 pokemonId, s32 kindMask, s32 loadFlags) {
+    return mPartyDataManage.FindOrLoadData(gPokeParamTable.GetEntry(pokemonId)->mActorNumber + 0x6b7, kindMask,
+                                           loadFlags, 0, 0, 0, 0, 0, 0);
 }
 
 s32 CCommuContext::GetFramesPerUpdate() {
-    s32 v1;
-    u16 v2;
+    s32 frames;
+    u16 shortFrames;
 
-    v1 = mFramesPerUpdate;
-    v2 = v1;
-    if (mWildPokemonManage == 0) {
-        return v2;
+    frames = mFramesPerUpdate;
+    shortFrames = frames;
+    if (mWildPokemonManage == NULL) {
+        return shortFrames;
     }
-    return (u16) (v1 * 0xa);
+    return (u16) (frames * 0xa);
 }
 
 #include "unk_virtuals.h"
 
-static inline struct CommuAreaPokemon *func_ov002_0210f8fc_inline2(s32 a, s32 b) {
+static inline struct CommuAreaPokemon *PlaceTreasureBox_inline2(s32 a, s32 b) {
     struct CommuAreaPokemon *v1 = gCommuData.mAreaPokemonGroups[a].mPokemon;
 
     return &v1[b];
 }
 
-static inline BOOL func_ov002_0210f8fc_inline(u32 n) {
+static inline BOOL PlaceTreasureBox_inline(u32 n) {
     u64 v1 = (u64) 1 << n;
     if (v1 & gCommuData.mTakenBoxes) {
         return TRUE;
     }
     return FALSE;
 }
-void CCommuContext::func_ov002_0210f8fc(s32 a1, s32 a2) {
-    CActor *v1;
-    s32 v2;
-    s32 v3;
-    struct CommuAreaObject *e = &gCommuData.mAreaObjects[a1];
-    v1 = mTargetObjectManage->GetActor(e->mActorIndex);
-    v2 = e->mPokemonIndex;
-    v3 = v1->mUnk_08 & 0xff;
-    u32 v4 = v2 / 3;
-    v1->SetPositionXY((u16) (func_ov002_0210f8fc_inline2(v2 / 3, v2 % 3)->mX & 0x3fff) << 12,
-                      (u16) (func_ov002_0210f8fc_inline2(v4, v2 % 3)->mY & 0x3fff) << 12);
-    if (!func_ov002_0210f8fc_inline(v3)) {
-        if (a2 == 0) {
+void CCommuContext::PlaceTreasureBox(s32 objectIndex, s32 enablesBox) {
+    CActor *box;
+    s32 recordIndex;
+    s32 actorId;
+    struct CommuAreaObject *areaObject = &gCommuData.mAreaObjects[objectIndex];
+    box = mTargetObjectManage->GetActor(areaObject->mActorIndex);
+    recordIndex = areaObject->mPokemonIndex;
+    actorId = box->mUnk_08 & 0xff;
+    u32 groupIndex = recordIndex / 3;
+    box->SetPositionXY((u16) (PlaceTreasureBox_inline2(recordIndex / 3, recordIndex % 3)->mX & 0x3fff) << 12,
+                       (u16) (PlaceTreasureBox_inline2(groupIndex, recordIndex % 3)->mY & 0x3fff) << 12);
+    if (!PlaceTreasureBox_inline(actorId)) {
+        if (enablesBox == 0) {
             return;
         }
-        v1->Enable();
+        box->Enable();
         return;
     }
-    v1->Disable();
+    box->Disable();
 }
 
 static inline BOOL Has64_(u64 *p, u64 m) {
@@ -1105,62 +1112,62 @@ static inline BOOL Has64_(u64 *p, u64 m) {
 template <class T> static inline T *At_(T *p, s32 i) {
     return &p[i];
 }
-void CCommuContext::func_ov002_0210fa18() {
-    struct CommuQuest *v2;
-    s32 v3;
-    CCommuDataManager *v1;
-    s32 v4;
-    s32 v5;
-    CommuPlayerStatus *v6;
-    CActorManage *v7;
-    s32 v9;
-    CActor *v11;
-    v1 = gCommuDataManager;
-    v2 = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
-    v3 = CountAndFindNewCatch(v1, v2->mTargetPokemonId);
-    v4 = gCommuData.mQuestCatchCount;
+void CCommuContext::UpdateQuestProgress() {
+    struct CommuQuest *quest;
+    s32 newIndex;
+    CCommuDataManager *commuData;
+    s32 catchCount;
+    s32 aid;
+    CommuPlayerStatus *status;
+    CActorManage *warpPointManage;
+    s32 targetCount;
+    CActor *exit;
+    commuData = gCommuDataManager;
+    quest = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
+    newIndex = CountAndFindNewCatch(commuData, quest->mTargetPokemonId);
+    catchCount = gCommuData.mQuestCatchCount;
     if (gScreenFaders.IsFading(0) == 0) {
         if (gCommuData.mIsTimerStarted == 0) {
             gCommuData.mIsTimerStarted = 1;
             gCommuData.mIsTimerRunning = 1;
         }
-        if (v1->ClaimQuestCountMet() != 0) {
+        if (commuData->ClaimQuestCountMet() != 0) {
             gSoundManager.StartSeqArc(0x1f8);
-            if (v3 >= 0) {
-                v1->SetQuestMark(v3);
+            if (newIndex >= 0) {
+                commuData->SetQuestMark(newIndex);
             }
-        } else if (v3 >= 0) {
-            v1->SetQuestMark(v3);
+        } else if (newIndex >= 0) {
+            commuData->SetQuestMark(newIndex);
             gSoundManager.StartSeqArc(0x1f3);
         }
     }
-    v5 = v1->GetAid();
-    if (v1->mAreaMap.mLockedExitArea != (GetPlayerState(v5)->mAreaAndIcons & 0xf)) {
+    aid = commuData->GetAid();
+    if (commuData->mAreaMap.mLockedExitArea != (GetPlayerState(aid)->mAreaAndIcons & 0xf)) {
         return;
     }
-    v6 = &gCommuData.mPlayerStatuses[v5];
-    v7 = mUnk_237c;
-    if (!Has64_(&v6->mFlags, 1ULL << 48)) {
-        v9 = v2->mTargetCount;
-        if (v4 >= v9) {
-            *&v6->mFlags |= 1ULL << 48;
+    status = &gCommuData.mPlayerStatuses[aid];
+    warpPointManage = mWarpPointManage;
+    if (!Has64_(&status->mFlags, 1ULL << 48)) {
+        targetCount = quest->mTargetCount;
+        if (catchCount >= targetCount) {
+            *&status->mFlags |= 1ULL << 48;
         }
     }
-    v11 = v7->GetActor(v1->mAreaMap.mLockedExitIndex);
-    if (Has64_(&v6->mFlags, 1ULL << 48)) {
-        v11->Enable();
-        v11->SetAnim(4, 0);
+    exit = warpPointManage->GetActor(commuData->mAreaMap.mLockedExitIndex);
+    if (Has64_(&status->mFlags, 1ULL << 48)) {
+        exit->Enable();
+        exit->SetAnim(4, 0);
     } else {
-        v11->Enable();
-        v11->SetAnim(1, 0);
+        exit->Enable();
+        exit->SetAnim(1, 0);
     }
 }
 
-static inline BOOL func_ov002_0210fc08_inline(s32 a, s32 b) {
+static inline BOOL CheckStateChange_inline(s32 a, s32 b) {
     return (a & b) != 0;
 }
 
-static inline BOOL func_ov002_0210fc08_inline2(u64 a, u64 b) {
+static inline BOOL CheckStateChange_inline2(u64 a, u64 b) {
     if (a & b) {
         return TRUE;
     }
@@ -1168,50 +1175,50 @@ static inline BOOL func_ov002_0210fc08_inline2(u64 a, u64 b) {
 }
 
 #pragma opt_propagation off
-void CCommuContext::func_ov002_0210fc08() {
-    struct CommuPlayer *v6;
-    s32 v2;
-    CCommuDataManager *v1;
-    s32 v3;
+void CCommuContext::CheckStateChange() {
+    struct CommuPlayer *player;
+    s32 aid;
+    CCommuDataManager *commuData;
+    s32 arg;
     struct CommuPlayerCommand *v5;
-    BOOL v7;
+    BOOL isFinalSignaled;
 
-    v1 = gCommuDataManager;
-    v2 = v1->GetAid();
-    v1->GetPlayerCommandGroup(v2);
-    if (v1->GetPlayerMode(v2) == 2) {
+    commuData = gCommuDataManager;
+    aid = commuData->GetAid();
+    commuData->GetPlayerCommandGroup(aid);
+    if (commuData->GetPlayerMode(aid) == 2) {
         if (gCommuData.mQuestState == 2) {
-            SetLocalCommand(v2, 0, 0);
+            SetLocalCommand(aid, 0, 0);
         } else if (mNextSceneId < 0) {
             mNextSceneId = SCENE_ID_COMMU_CAPTURE;
         }
         return;
     }
-    if (gCommuData.mPlayerCommands[v2].mCommand == 0xf) {
-        struct CommuPlayerCommand *e = gCommuData.mPlayerCommands;
-        v3 = e[v2].mArg;
-        mJumpMapId = (v3 >> 8) & 0xff;
-        mJumpStartPoint = v3 & 0xff;
+    if (gCommuData.mPlayerCommands[aid].mCommand == 0xf) {
+        struct CommuPlayerCommand *commands = gCommuData.mPlayerCommands;
+        arg = commands[aid].mArg;
+        mJumpMapId = (arg >> 8) & 0xff;
+        mJumpStartPoint = arg & 0xff;
         mJumpX = 0;
         mJumpY = 0;
         mNextStateId = 4;
         mNextStateArg = 0;
-        mUnk_23a0 = 1;
+        mIsExitBlocked = TRUE;
         gSoundManager.StartSeqArc(0x1ea);
         GetPlayer(-1)->StopMoving();
         return;
     }
-    if (v1->CheckGameOver()) {
-        if (!func_ov002_0210fc08_inline(gCommuData.mSharedMasks.mSignalBits, 4)) {
+    if (commuData->CheckGameOver()) {
+        if (!CheckStateChange_inline(gCommuData.mSharedMasks.mSignalBits, 4)) {
             return;
         }
-        if (func_ov002_0210fc08_inline(gCommuData.mSharedMasks.mSignalBits, 2)) {
+        if (CheckStateChange_inline(gCommuData.mSharedMasks.mSignalBits, 2)) {
             return;
         }
         if (GetPlayer(-1)->mMoveState != 5) {
             GetPlayer(-1)->StartGameOver();
         }
-        if (v2 == 0) {
+        if (aid == 0) {
             gCommuData.mClearTimeLeft = 0;
         }
         gCommuData.mClearTimeLeft = -2;
@@ -1219,32 +1226,32 @@ void CCommuContext::func_ov002_0210fc08() {
         mNextStateArg = 0;
         return;
     }
-    v7 = func_ov002_0210fc08_inline(gCommuData.mSharedMasks.mSignalBits, 1);
-    if (v7) {
-        v6 = &gCommuData.mPlayers[v2];
-        if (!(v6->mUnk_210 & 1)) {
-            v6->mUnk_210 |= 1;
-            func_ov002_0210ff64(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mFinalPokemonId, 0, 1);
-            mUnk_2384 = 1;
+    isFinalSignaled = CheckStateChange_inline(gCommuData.mSharedMasks.mSignalBits, 1);
+    if (isFinalSignaled) {
+        player = &gCommuData.mPlayers[aid];
+        if (!(player->mUnk_210 & 1)) {
+            player->mUnk_210 |= 1;
+            RequestCaptureStart(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mFinalPokemonId, 0, TRUE);
+            mIsFinalRequested = TRUE;
             return;
         }
-        if (!func_ov002_0210fc08_inline(gCommuData.mSharedMasks.mSignalBits, 4) && mUnk_2384 == 0 &&
-            !func_ov002_0210fc08_inline(gCommuData.mSharedMasks.mSignalBits, 8)) {
+        if (!CheckStateChange_inline(gCommuData.mSharedMasks.mSignalBits, 4) && mIsFinalRequested == FALSE &&
+            !CheckStateChange_inline(gCommuData.mSharedMasks.mSignalBits, 8)) {
             SetScriptFunction("endquest", 1, 0);
             mNextStateId = 0x19;
             mNextStateArg = 0;
-            gCommuData.mClearTimeLeft = v1->GetTimeLeft();
+            gCommuData.mClearTimeLeft = commuData->GetTimeLeft();
             return;
         }
     }
-    if (!v7) {
-        CFieldWildPokemon *v4 = FindWildPokemonAtPlayer();
+    if (!isFinalSignaled) {
+        CFieldWildPokemon *pokemon = FindWildPokemonAtPlayer();
 
-        if (v4 != 0) {
-            func_ov002_0210ff64(v4->mPokemonId, v4->mUnk_08, 0);
+        if (pokemon != NULL) {
+            RequestCaptureStart(pokemon->mPokemonId, pokemon->mUnk_08, FALSE);
         }
     }
-    if (func_ov002_0210fc08_inline2(gCommuData.mPlayerStatuses[0].mFlags, 0x2000000000000)) {
+    if (CheckStateChange_inline2(gCommuData.mPlayerStatuses[0].mFlags, 0x2000000000000)) {
         gCommuData.mQuestState = 1;
         SetScriptFunction("main", 1, 0);
         mNextStateId = 0x19;

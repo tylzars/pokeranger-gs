@@ -32,137 +32,138 @@
 #include "ov002/code_0210d3ec.h"
 #include "main/code_02062d28.h"
 
-void CCommuPokemon::Update(s32 a1) {
-    s32 v1;
-    u32 v2;
-    s32 v3;
-    s32 v4;
+void CCommuPokemon::Update(s32 elapsedFrames) {
+    s32 groupIndex;
+    u32 objectId;
+    s32 recordIndex;
+    s32 nextGroupIndex;
 
-    v1 = gCommuData.mSendPokemonGroupIndex;
+    groupIndex = gCommuData.mSendPokemonGroupIndex;
     if (mEnabled == 0) {
         return;
     }
-    v2 = mUnk_08;
-    v3 = (u16) v2;
-    if (v1 * 3 <= v3) {
-        v4 = v1 + 1;
-        if (v3 < v4 * 3) {
-            CFieldWildPokemon::Update(a1);
+    objectId = mUnk_08;
+    recordIndex = (u16) objectId;
+    if (groupIndex * 3 <= recordIndex) {
+        nextGroupIndex = groupIndex + 1;
+        if (recordIndex < nextGroupIndex * 3) {
+            CFieldWildPokemon::Update(elapsedFrames);
             return;
         }
     }
-    CFieldPokemon::Update(a1);
+    CFieldPokemon::Update(elapsedFrames);
 }
 
-void CCommuPokemon::func_v35(s32 a1) {
-    CCommuDataManager *v1;
-    s32 v2;
+void CCommuPokemon::func_v35(s32 arg) {
+    CCommuDataManager *commuData;
+    s32 aid;
 
-    v1 = gCommuDataManager;
-    if (!v1) {
+    commuData = gCommuDataManager;
+    if (!commuData) {
         return;
     }
-    v2 = v1->GetAid();
-    gCommuData.mPlayerStatuses[v2].mKindAndTime &= -0xff000001;
-    gCommuData.mPlayerStatuses[v2].mKindAndTime |= 0x2000000;
-    struct CommuPlayerStatus *v3 = &gCommuData.mPlayerStatuses[v2];
-    v3->mArg = a1;
+    aid = commuData->GetAid();
+    gCommuData.mPlayerStatuses[aid].mKindAndTime &= -0xff000001;
+    gCommuData.mPlayerStatuses[aid].mKindAndTime |= 0x2000000;
+    struct CommuPlayerStatus *status = &gCommuData.mPlayerStatuses[aid];
+    status->mArg = arg;
 }
 
-void CCommuPokemon::SetupAtPosition(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct ActorData *a6, s32 a7) {
-    Vec2 sp0;
+void CCommuPokemon::SetupAtPosition(s32 x, s32 y, s32 angle, s32 roamX, s32 roamY, struct ActorData *actorData,
+                                    s32 animId) {
+    Vec2 roamCenter;
 
-    SetPositionXY(a1, a2);
-    mUnk_bac.mX = a1;
-    mUnk_bac.mY = a2;
-    (this)->SetData(a6, 0);
+    SetPositionXY(x, y);
+    mTargetPosition.mX = x;
+    mTargetPosition.mY = y;
+    (this)->SetData(actorData, NULL);
     Enable();
-    SetAnim(a7, 0);
-    (this)->SetFacingAngle(a3);
-    mUnk_bb6 = mFacingAngle;
-    sp0.mX = a4;
-    sp0.mY = a5;
-    SetRoamCenter(&sp0, 0x10000);
+    SetAnim(animId, 0);
+    (this)->SetFacingAngle(angle);
+    mMoveAngle = mFacingAngle;
+    roamCenter.mX = roamX;
+    roamCenter.mY = roamY;
+    SetRoamCenter(&roamCenter, 0x10000);
 }
 
-void CCommuPokemon::func_v48(s32 a1) {
-    (this)->CFieldWildPokemon::func_v48(a1);
+void CCommuPokemon::StartAction(s32 actionState) {
+    (this)->CFieldWildPokemon::StartAction(actionState);
 }
 
-void CCommuPokemon::StartMoveBySpeed(struct Vec2 *a1, s32 a2) {
-    CFieldWildPokemon::StartMoveBySpeed(a1, a2);
-    mUnk_bb8 = a2;
-    SetFacingMode(1, 0);
+void CCommuPokemon::StartMoveBySpeed(struct Vec2 *goal, s32 speed) {
+    CFieldWildPokemon::StartMoveBySpeed(goal, speed);
+    mLastMoveSpeed = speed;
+    SetFacingMode(1, NULL);
 }
 
-void CCommuPokemon::func_v50(s32 a1) {
-    this->CFieldWildPokemon::func_v50(a1);
-    mUnk_1024 = 0x81;
-    mUnk_1026 = a1;
+void CCommuPokemon::StartWait(s32 frameCount) {
+    this->CFieldWildPokemon::StartWait(frameCount);
+    mSendAction = (POKEMON_SEND_NEW | POKEMON_SEND_WAIT);
+    mSendFrameCount = frameCount;
 }
 
-void CCommuPokemon::func_v51(s32 a1) {
-    this->CFieldWildPokemon::func_v51(a1);
-    mUnk_1024 = 0x93;
+void CCommuPokemon::StartWaitFacing(s32 angle) {
+    this->CFieldWildPokemon::StartWaitFacing(angle);
+    mSendAction = (POKEMON_SEND_NEW | POKEMON_SEND_FACE);
 }
 
-void CCommuPokemon::func_v49(Vec2 *a1, s32 a2) {
-    (this)->CFieldWildPokemon::func_v49(a1, a2);
-    mUnk_1024 = 0x84;
+void CCommuPokemon::StartMoveToPointAtSpeed(Vec2 *goal, s32 speed) {
+    (this)->CFieldWildPokemon::StartMoveToPointAtSpeed(goal, speed);
+    mSendAction = (POKEMON_SEND_NEW | POKEMON_SEND_MOVE_TO_POINT);
 }
 
-void CCommuPokemon::func_v56(s32 a1) {
-    CFieldWildPokemon::func_v56(a1);
-    mUnk_bc4 = a1;
-    mUnk_1024 = 0x8f;
-    func_ov002_0210c23c();
+void CCommuPokemon::StartAim(s32 playerIndex) {
+    CFieldWildPokemon::StartAim(playerIndex);
+    mTargetPlayerIndex = playerIndex;
+    mSendAction = (POKEMON_SEND_NEW | POKEMON_SEND_AIM);
+    StartReceiverStream();
 }
 
-void CCommuPokemon::func_v58(Vec2 *a1) {
+void CCommuPokemon::StartChargeToPoint(Vec2 *goal) {
     SetAnim(8 << mPokeParam->mMainAnim, 0);
-    CFieldWildPokemon::func_v58(a1);
-    mUnk_1024 = 0x86;
+    CFieldWildPokemon::StartChargeToPoint(goal);
+    mSendAction = (POKEMON_SEND_NEW | POKEMON_SEND_CHARGE);
 }
 
-void CCommuPokemon::func_v52(s32 a1) {
-    CFieldWildPokemon::func_v52(a1);
-    mUnk_bc4 = a1;
-    mUnk_1024 = 0x91;
-    func_ov002_0210c23c();
+void CCommuPokemon::StartJumpToPlayer(s32 playerIndex) {
+    CFieldWildPokemon::StartJumpToPlayer(playerIndex);
+    mTargetPlayerIndex = playerIndex;
+    mSendAction = (POKEMON_SEND_NEW | POKEMON_SEND_JUMP_TO_PLAYER);
+    StartReceiverStream();
 }
 
-void CCommuPokemon::func_v55(Vec2 *a1) {
+void CCommuPokemon::StartJumpAttackAtPoint(Vec2 *goal) {
     SetAnim(8 << mPokeParam->mMainAnim, 0);
-    CFieldWildPokemon::func_v55(a1);
-    mUnk_1024 = 0x8b;
+    CFieldWildPokemon::StartJumpAttackAtPoint(goal);
+    mSendAction = (POKEMON_SEND_NEW | POKEMON_SEND_JUMP_ATTACK);
 }
 
-void CCommuPokemon::func_v59(s32 a1) {
-    CFieldWildPokemon::func_v59(a1);
-    mUnk_bc4 = a1;
-    mUnk_1024 = 0x90;
+void CCommuPokemon::StartAngleAnimAtPlayer(s32 playerIndex) {
+    CFieldWildPokemon::StartAngleAnimAtPlayer(playerIndex);
+    mTargetPlayerIndex = playerIndex;
+    mSendAction = (POKEMON_SEND_NEW | POKEMON_SEND_ANGLE_ANIM_AT_PLAYER);
 }
 
-void CCommuPokemon::func_v63(Vec2 *a1) {
-    CFieldWildPokemon::func_v63(a1);
-    mUnk_1024 = 0x89;
+void CCommuPokemon::StartSkillAtPoint(Vec2 *goal) {
+    CFieldWildPokemon::StartSkillAtPoint(goal);
+    mSendAction = (POKEMON_SEND_NEW | POKEMON_SEND_SKILL_AT_POINT);
 }
 
-void CCommuPokemon::func_v61(s32 a1) {
-    CFieldWildPokemon::func_v61(a1);
-    mUnk_1024 = 0x92;
+void CCommuPokemon::StartAngleAnim(s32 angle) {
+    CFieldWildPokemon::StartAngleAnim(angle);
+    mSendAction = (POKEMON_SEND_NEW | POKEMON_SEND_ANGLE_ANIM);
 }
 
-void CCommuPokemon::func_v64(s32 a1) {
-    CFieldWildPokemon::func_v64(a1);
-    mUnk_1024 = 0x8a;
+void CCommuPokemon::StartSkillAtAngle(s32 angle) {
+    CFieldWildPokemon::StartSkillAtAngle(angle);
+    mSendAction = (POKEMON_SEND_NEW | POKEMON_SEND_SKILL_AT_ANGLE);
 }
 
-void CCommuPokemon::func_ov002_0210c23c() {
-    CCommuDataManager *v1;
+void CCommuPokemon::StartReceiverStream() {
+    CCommuDataManager *commuData;
 
-    v1 = gCommuDataManager;
-    if (v1->GetPlayerCommandGroup(v1->GetAid()) != 2) {
+    commuData = gCommuDataManager;
+    if (commuData->GetPlayerCommandGroup(commuData->GetAid()) != 2) {
         return;
     }
     this->StartPokemonStream();

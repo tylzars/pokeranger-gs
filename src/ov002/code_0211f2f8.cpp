@@ -241,10 +241,10 @@ s32 func_ov002_0211f6c4(void) {
     }
     v2 = gFieldContext->mWildPokemonManage->GetActor(v1->mUnk_85c);
     v2->SetPosition(v1->GetPosition());
-    v2->func_v48(0);
+    v2->StartAction(POKEMON_ACTION_NONE);
     v2->SetAnim(0x4000000, 0);
     v2->Enable();
-    v2->mUnk_bd1 = 1;
+    v2->mIsShown = 1;
     v2->mUnk_7dc = v2->mUnk_7dc | 0x40;
     v2->SetFacingAngle(0);
     return 0;
@@ -264,7 +264,7 @@ s32 func_ov002_0211f788(void) {
     if (v3 == 0) {
         return 1;
     }
-    v2->SetActKind(1);
+    v2->SetActKind(POKEMON_ACT_NORMAL);
     return 0;
 }
 

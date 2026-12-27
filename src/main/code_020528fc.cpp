@@ -1907,14 +1907,14 @@ void CPokemonSkill::RestoreFirstEffect(UnkU8x2 *record) {
 }
 
 struct SkillEffectRecords {
-    /* 000 */ struct Unk02056f20B mEffectRecords[8];
+    /* 000 */ struct SkillEffectRecord mEffectRecords[8];
     /* 100 */ u8 mNextEffectIndex;
 };
 
 void CPokemonSkill::SaveEffects(struct UnkU8x2 *out) {
     s32 i;
     struct SkillEffectRecords *records;
-    struct Unk02056f20B *record;
+    struct SkillEffectRecord *record;
     CActorEffectPokemonSkill *effect;
 
     i = 0;
@@ -1934,7 +1934,7 @@ void CPokemonSkill::SaveEffects(struct UnkU8x2 *out) {
 
 void CPokemonSkill::RestoreEffects(UnkU8x2 *record) {
     struct SkillEffectRecords *records;
-    struct Unk02056f20B *entry;
+    struct SkillEffectRecord *entry;
     s32 i;
     CActorEffectPokemonSkill *effect;
 

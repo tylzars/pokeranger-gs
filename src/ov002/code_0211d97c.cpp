@@ -146,14 +146,14 @@ s32 func_ov002_0211db38(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    return v1 ? v1->mUnk_ba8 : 0;
+    return v1 ? v1->mActKind : 0;
 }
 
 s32 func_ov002_0211db4c(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    return v1 ? v1->mUnk_ba4 : 0;
+    return v1 ? v1->mStartActKind : 0;
 }
 
 s32 func_ov002_0211db60(struct Unkov002_0211db60Z *a0) {
@@ -169,7 +169,7 @@ s32 func_ov002_0211db90(struct Unkov002_0211de58 *a0) {
     CFieldWildPokemon *v1;
 
     v1 = a0->mUnk_00;
-    v1->func_v50(a0->mUnk_04);
+    v1->StartWait(a0->mUnk_04);
     return 0;
 }
 
@@ -196,7 +196,7 @@ s32 func_ov002_0211dc1c(struct Unkov002_0211dbb0 *a0) {
 
     v1 = a0->mUnk_00;
     func_ov002_0211dbb0(a0);
-    v1->func_v48(0xb);
+    v1->StartAction(POKEMON_ACTION_SHORT_JUMP);
     return 0;
 }
 
@@ -216,7 +216,7 @@ s32 func_ov002_0211dc44(struct Unkov002_0211dc44 *a0) {
     v3 = (v2 << 0xc) - (v1->mHeightMotion.mBaseHeight + v1->mHeightMotion.mOffset);
     v4 = v1->mPokeParam->mGravity;
     v1->mHeightMotion.StartFall(v2 << 0xc, FX_Sqrt((((s64) v3 << 0xc) / v4)) >> 0xc);
-    v1->func_v48(0xc);
+    v1->StartAction(POKEMON_ACTION_FALL);
     return 0;
 }
 
@@ -249,7 +249,7 @@ s32 func_ov002_0211dd18(struct Unkov002_0211dbb0 *a0) {
     sp0.mY = tV4;
     if (v1) {
         v1->SetFacingMode(1, 0);
-        v1->func_v49(&sp0, v2);
+        v1->StartMoveToPointAtSpeed(&sp0, v2);
     }
     return 0;
 }
@@ -259,7 +259,7 @@ s32 func_ov002_0211dd74(CFieldWildPokemon **a0) {
 
     v1 = *a0;
     if (v1) {
-        v1->func_v50(0);
+        v1->StartWait(0);
     }
     return 0;
 }
@@ -269,7 +269,7 @@ s32 func_ov002_0211dd9c(struct Unkov002_0211de58 *a0) {
 
     v1 = a0->mUnk_00;
     if (v1) {
-        v1->func_v51((u16) a0->mUnk_04);
+        v1->StartWaitFacing((u16) a0->mUnk_04);
     }
     return 0;
 }
@@ -295,7 +295,7 @@ s32 func_ov002_0211ddd0(struct Unkov002_0211ddd0 *a0) {
     if (v3 && v3->mEnabled != 0) {
         v4 = v1->GetPosition();
         v5 = v3->GetPosition();
-        v1->func_v51(FX_Atan2Idx(v5->mY - v4->mY, v5->mX - v4->mX));
+        v1->StartWaitFacing(FX_Atan2Idx(v5->mY - v4->mY, v5->mX - v4->mX));
     }
     return 0;
 }
@@ -315,7 +315,7 @@ s32 func_ov002_0211de84(CFieldWildPokemon **a0, s32 a1) {
 
     CFieldWildPokemon *v1 = *a0;
     if (MATH_Rand16_i(&gRandContext, 2) == 1) {
-        v1->func_v50(func_ov002_0211dab4(a0, a1));
+        v1->StartWait(func_ov002_0211dab4(a0, a1));
         return 0;
     }
     s32 v5 = v1->mPokeParam->mRoamRadius;
@@ -326,9 +326,9 @@ s32 func_ov002_0211de84(CFieldWildPokemon **a0, s32 a1) {
     }
     v14 = v1->GetPosition();
     v15 = FX_Atan2Idx(sp0.mY - v14->mY, sp0.mX - v14->mX);
-    v1->mUnk_bb6 = v15;
+    v1->mMoveAngle = v15;
     v1->SetFacingAngle(v15);
-    v1->func_v49(&sp0, v1->mPokeParam->mMoveSpeed);
+    v1->StartMoveToPointAtSpeed(&sp0, v1->mPokeParam->mMoveSpeed);
     return 0;
 }
 
@@ -336,7 +336,7 @@ s32 func_ov002_0211dfe0(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    v1->func_v48(5);
+    v1->StartAction(POKEMON_ACTION_ANIM_SEQUENCE);
     return 0;
 }
 
@@ -344,7 +344,7 @@ s32 func_ov002_0211e000(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    v1->func_v56(v1->mUnk_bc4);
+    v1->StartAim(v1->mTargetPlayerIndex);
     return 0;
 }
 
@@ -352,7 +352,7 @@ s32 func_ov002_0211e024(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    v1->func_v57(v1->mUnk_bc4);
+    v1->StartChargeAtPlayer(v1->mTargetPlayerIndex);
     return 0;
 }
 
@@ -360,7 +360,7 @@ s32 func_ov002_0211e048(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    v1->func_v52(v1->mUnk_bc4);
+    v1->StartJumpToPlayer(v1->mTargetPlayerIndex);
     return 0;
 }
 
@@ -368,7 +368,7 @@ s32 func_ov002_0211e06c(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    v1->func_v54(v1->mUnk_bc4);
+    v1->StartJumpAttackAtPlayer(v1->mTargetPlayerIndex);
     return 0;
 }
 
@@ -377,11 +377,11 @@ s32 func_ov002_0211e090(struct Unkov002_0211dcb4 *a0) {
     Vec2 sp0;
 
     v1 = a0->mUnk_00;
-    v1->mUnk_bc4 = -1;
+    v1->mTargetPlayerIndex = -1;
     s32 tV4 = a0->mUnk_08;
     sp0.mX = a0->mUnk_04;
     sp0.mY = tV4;
-    v1->func_v53(&sp0);
+    v1->StartJumpToPoint(&sp0);
     return 0;
 }
 
@@ -390,11 +390,11 @@ s32 func_ov002_0211e0d0(struct Unkov002_0211dcb4 *a0) {
     s32 v2;
 
     v1 = a0->mUnk_00;
-    v1->mUnk_bc4 = -1;
+    v1->mTargetPlayerIndex = -1;
     v2 = a0->mUnk_08;
-    v1->mUnk_bac.mX = a0->mUnk_04;
-    v1->mUnk_bac.mY = v2;
-    v1->func_v48(0xa);
+    v1->mTargetPosition.mX = a0->mUnk_04;
+    v1->mTargetPosition.mY = v2;
+    v1->StartAction(POKEMON_ACTION_JUMP_ATTACK);
     return 0;
 }
 
@@ -402,7 +402,7 @@ s32 func_ov002_0211e108(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    v1->func_v48(7);
+    v1->StartAction(POKEMON_ACTION_RUNAWAY);
     return 0;
 }
 
@@ -410,7 +410,7 @@ s32 func_ov002_0211e128(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    v1->func_v48(8);
+    v1->StartAction(POKEMON_ACTION_FLEE_WATCH);
     return 0;
 }
 
@@ -418,7 +418,7 @@ s32 func_ov002_0211e148(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    v1->func_v48(0x12);
+    v1->StartAction(POKEMON_ACTION_WANDER);
     return 0;
 }
 
@@ -427,7 +427,7 @@ s32 func_ov002_0211e168(CFieldWildPokemon **a0) {
 
     v1 = *a0;
     v1->mMover.StartMoveByFrames_inline();
-    v1->func_v59(v1->mUnk_bc4);
+    v1->StartAngleAnimAtPlayer(v1->mTargetPlayerIndex);
     return 0;
 }
 
@@ -436,7 +436,7 @@ s32 func_ov002_0211e1a0(CFieldWildPokemon **a0) {
 
     v1 = *a0;
     v1->mMover.StartMoveByFrames_inline();
-    v1->func_v62(v1->mUnk_bc4);
+    v1->StartSkillAtPlayer(v1->mTargetPlayerIndex);
     return 0;
 }
 
@@ -449,7 +449,7 @@ s32 func_ov002_0211e1d8(struct Unkov002_0211dcb4 *a0) {
     s32 tV6 = a0->mUnk_08;
     sp0.mX = a0->mUnk_04;
     sp0.mY = tV6;
-    v1->func_v60(&sp0);
+    v1->StartAngleAnimAtPoint(&sp0);
     return 0;
 }
 
@@ -462,7 +462,7 @@ s32 func_ov002_0211e224(struct Unkov002_0211dcb4 *a0) {
     s32 tV6 = a0->mUnk_08;
     sp0.mX = a0->mUnk_04;
     sp0.mY = tV6;
-    v1->func_v63(&sp0);
+    v1->StartSkillAtPoint(&sp0);
     return 0;
 }
 
@@ -471,7 +471,7 @@ s32 func_ov002_0211e270(struct Unkov002_0211de58 *a0) {
 
     v1 = a0->mUnk_00;
     v1->mMover.StartMoveByFrames_inline();
-    v1->func_v61((u16) a0->mUnk_04);
+    v1->StartAngleAnim((u16) a0->mUnk_04);
     return 0;
 }
 
@@ -480,7 +480,7 @@ s32 func_ov002_0211e2b0(struct Unkov002_0211de58 *a0) {
 
     v1 = a0->mUnk_00;
     v1->mMover.StartMoveByFrames_inline();
-    v1->func_v64((u16) a0->mUnk_04);
+    v1->StartSkillAtAngle((u16) a0->mUnk_04);
     return 0;
 }
 
@@ -489,7 +489,7 @@ s32 func_ov002_0211e2f0(CFieldWildPokemon **a0) {
 
     v1 = *a0;
     v1->mMover.StartMoveByFrames_inline();
-    v1->func_v48(0xd);
+    v1->StartAction(POKEMON_ACTION_FLY_BY);
     return 0;
 }
 
@@ -646,5 +646,5 @@ s32 func_ov002_0211e608(struct Unkov002_0211e608Y *a0) {
 }
 
 s32 func_ov002_0211e618(CFieldWildPokemon **a0) {
-    return (*a0)->mUnk_bc4;
+    return (*a0)->mTargetPlayerIndex;
 }

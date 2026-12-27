@@ -31,7 +31,7 @@ public:
     virtual void UpdateAfterField(CFieldContext *a1, s32 a2);
     virtual void Leave(CFieldContext *a1);
 
-    /* 08 */ CCommuPlayerControl mUnk_08;
+    /* 08 */ CCommuPlayerControl mCommuPlayerControl;
     /* 88 */ u8 mUnk_88;
     /* 8c */ s32 mUnk_8c;
 };
@@ -39,20 +39,20 @@ public:
 class CCommuContext : public CFieldContext {
 public:
     CCommuContext() {
-        mUnk_5698 = NULL;
-        mUnk_2434 = NULL;
-        mUnk_569c = NULL;
-        mUnk_237c = NULL;
+        mTreasureEffectManage = NULL;
+        mCommuUpper = NULL;
+        mCommuIcon = NULL;
+        mWarpPointManage = NULL;
     }
     CFieldTargetObjectManage *func_v9_inline() {
         return mTargetObjectManage;
     }
-    s32 func_ov002_0210f358(s32 a1);
-    void func_ov002_0210f8fc(s32 a1, s32 a2);
-    void func_ov002_0210fa18();
-    void func_ov002_021100d8(s32 a1);
-    s32 func_ov002_0211050c(struct Vec2 a1, s32 a2, s32 a3);
-    s32 func_ov002_0210ff64(u16 a1, u16 a2, s32 a3);
+    s32 GetPlayerAid(s32 a1);
+    void PlaceTreasureBox(s32 a1, s32 a2);
+    void UpdateQuestProgress();
+    void UpdateWarpPoints(s32 a1);
+    BOOL IsEveryPlayerNear(struct Vec2 a1, s32 a2, s32 a3);
+    s32 RequestCaptureStart(u16 a1, u16 a2, s32 a3);
     virtual ~CCommuContext();
     virtual void InitField(Unk0203f4a8 *a1);
     virtual void ReleaseField();
@@ -83,56 +83,56 @@ public:
     virtual s32 GetFramesPerUpdate();
     virtual CFieldWildPokemon *CreateWildPokemon();
     virtual void ShowNormalUpperScreen(s32 a1);
-    virtual void func_v36(s32 a1);
-    virtual s32 func_v37();
-    virtual void func_v38(s32 a1);
-    virtual CFieldPartyManage *func_v39(s32 a1);
-    virtual void func_v40(s32 a1, s32 a2);
-    virtual CCommuFieldPartnerPokemonState *func_v41(s32 a1);
-    virtual void func_v42(CCommuDataManager *a1, s32 a2);
-    s32 func_ov002_0210ea5c(s32 a1, struct Unkov002_0212c268 *a2, class CCommuDataManager *a3);
-    struct ActorData *func_ov002_0210f864(s32 a1, s32 a2, s32 a3);
-    void func_ov002_0210fc08();
+    virtual void SetCaptureBgIndex(s32 a1);
+    virtual s32 GetCaptureSeqKind();
+    virtual void SetCaptureSeqKind(s32 a1);
+    virtual CFieldPartyManage *GetPlayerParty(s32 a1);
+    virtual void InitPlayerPartner(s32 a1, s32 a2);
+    virtual CCommuFieldPartnerPokemonState *GetPartnerState(s32 a1);
+    virtual void WritePlayerState(CCommuDataManager *a1, s32 a2);
+    s32 FillPokemonPlacements(s32 a1, struct Unkov002_0212c268 *a2, class CCommuDataManager *a3);
+    struct ActorData *FindOrLoadPokemonData(s32 a1, s32 a2, s32 a3);
+    void CheckStateChange();
 
-    /* 237c */ CActorManage *mUnk_237c;
+    /* 237c */ CActorManage *mWarpPointManage;
     /* 2380 */ u8 mUnk_2380;
     /* 2381 */ u8 pad_2381[0x3];
-    /* 2384 */ s32 mUnk_2384;
-    /* 2388 */ s32 mUnk_2388;
-    /* 238c */ s32 mUnk_238c;
-    /* 2390 */ s32 mUnk_2390;
-    /* 2394 */ s32 mUnk_2394;
+    /* 2384 */ BOOL mIsFinalRequested;
+    /* 2388 */ s32 mFieldFrames;
+    /* 238c */ s32 mCapturePokemonId;
+    /* 2390 */ s32 mCaptureTarget;
+    /* 2394 */ BOOL mIsFinalCapture;
     /* 2398 */ u8 pad_2398[0x4];
-    /* 239c */ u16 mUnk_239c;
-    /* 239e */ u16 mUnk_239e;
-    /* 23a0 */ s32 mUnk_23a0;
+    /* 239c */ u16 mCaptureBgIndex;
+    /* 239e */ u16 mCaptureSeqKind;
+    /* 23a0 */ BOOL mIsExitBlocked;
     /* 23a4 */ u8 pad_23a4[0x4];
-    /* 23a8 */ s32 mUnk_23a8;
-    /* 23ac */ s32 mUnk_23ac;
-    /* 23b0 */ u8 mUnk_23b0[0x84];
-    /* 2434 */ CCommuFieldUpper *mUnk_2434;
-    /* 2438 */ struct FieldCompanionManage mUnk_2438[4];
-    /* 50b8 */ CFieldPartyManage mUnk_50b8[4];
-    /* 5168 */ CCommuFieldPartnerPokemonState mUnk_5168[4];
-    /* 5698 */ CFieldTargetObjectManage *mUnk_5698;
-    /* 569c */ CCommuIcon *mUnk_569c;
-    /* 56a0 */ CScriptData mUnk_56a0;
+    /* 23a8 */ s32 mHealFrames;
+    /* 23ac */ s32 mPrevTimeLeft;
+    /* 23b0 */ u8 mMapParams[0x84];
+    /* 2434 */ CCommuFieldUpper *mCommuUpper;
+    /* 2438 */ struct FieldCompanionManage mPlayerCompanions[4];
+    /* 50b8 */ CFieldPartyManage mPlayerParties[4];
+    /* 5168 */ CCommuFieldPartnerPokemonState mPartnerStates[4];
+    /* 5698 */ CFieldTargetObjectManage *mTreasureEffectManage;
+    /* 569c */ CCommuIcon *mCommuIcon;
+    /* 56a0 */ CScriptData mQuestScript;
 };
 
 class CFieldWildPokemon;
 
 class CCommuPokemonManage : public CFieldWildPokemonManage {
 public:
-    void func_ov002_0210c334(s32 a1, class CCommuDataManager *a2);
-    void func_ov002_0210c444(s32 a1, class CCommuDataManager *a2);
-    void func_ov002_0210c978(CCommuDataManager *a1, CFieldWildPokemon *a2, s32 a3);
+    void UpdateLocally(s32 a1, class CCommuDataManager *a2);
+    void UpdateFromCommuStates(s32 a1, class CCommuDataManager *a2);
+    void ReadPokemonRecord(CCommuDataManager *a1, CFieldWildPokemon *a2, s32 a3);
     virtual ~CCommuPokemonManage() {}
     virtual void func_v6(s32 a1) {}
     virtual CActor *func_v8();
-    virtual void func_v9(s32 a1, CCommuDataManager *a2);
-    void func_ov002_0210c5e8(CCommuDataManager *a1, CCommuPokemon *a2, s32 a3);
-    void func_ov002_0210cd4c(s32 a1, class CFieldWildPokemon *a2);
-    void func_ov002_0210c520(CFieldWildPokemon *a1);
+    virtual void UpdateCommu(s32 a1, CCommuDataManager *a2);
+    void WritePokemonRecord(CCommuDataManager *a1, CCommuPokemon *a2, s32 a3);
+    void CallActScriptWrapper(s32 a1, class CFieldWildPokemon *a2);
+    void StopPokemon(CFieldWildPokemon *a1);
 };
 
-extern CCommuPlayerManage data_ov002_0212c838;
+extern CCommuPlayerManage gCommuPlayerManage;

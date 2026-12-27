@@ -45,326 +45,326 @@
 #include "main/code_0203f3b8.h"
 #include "main/code_02012fe8.h"
 
-void CCommuPokemonManage::func_v9(s32 a1, CCommuDataManager *a2) {
-    s32 v1;
+void CCommuPokemonManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commuData) {
+    s32 commandGroup;
 
-    v1 = a2->GetCommandGroup(gCommuData.mPlayerCommands[a2->GetAid()].mCommand);
-    switch (v1) {
+    commandGroup = commuData->GetCommandGroup(gCommuData.mPlayerCommands[commuData->GetAid()].mCommand);
+    switch (commandGroup) {
         case 1:
-            func_ov002_0210c334(a1, a2);
+            UpdateLocally(elapsedFrames, commuData);
             break;
         case 2:
-            func_ov002_0210c444(a1, a2);
+            UpdateFromCommuStates(elapsedFrames, commuData);
             break;
     }
-    a2->ClearGroupReceivedFlags();
+    commuData->ClearGroupReceivedFlags();
 }
 
-void CCommuPokemonManage::func_ov002_0210c334(s32 a1, CCommuDataManager *a2) {
-    s32 v1;
-    u32 v2;
-    s32 v4;
-    CCommuPokemon *v6;
-    s32 v8;
-    s32 v9;
-    ActorIterator sp0;
+void CCommuPokemonManage::UpdateLocally(s32 elapsedFrames, CCommuDataManager *commuData) {
+    s32 groupIndex;
+    u32 i;
+    s32 nextGroupIndex;
+    CCommuPokemon *pokemon;
+    s32 recordIndex;
+    s32 isStopped;
+    ActorIterator iterator;
 
-    v1 = gCommuData.mSendPokemonGroupIndex;
-    sp0.Init(&data_ov002_0212c590);
-    v2 = 0;
-    if (v2 >= mActorCount) {
+    groupIndex = gCommuData.mSendPokemonGroupIndex;
+    iterator.Init(&gCommuPokemonManage);
+    i = 0;
+    if (i >= mActorCount) {
         return;
     }
-    s32 v3 = v1 * 3;
-    v4 = v1 + 1;
-    s32 v5 = v4 * 3;
+    s32 firstIndex = groupIndex * 3;
+    nextGroupIndex = groupIndex + 1;
+    s32 endIndex = nextGroupIndex * 3;
     do {
-        v6 = (CCommuPokemon *) sp0.Next();
-        if (v6 && v6->mEnabled != 0) {
-            v8 = (u16) v6->mUnk_08;
-            if (v3 <= v8 && v8 < v5) {
-                v9 = 1;
-                v9 = (gCommuData.mSharedMasks.mUnk_04 & (v9 << v8)) == 0 ? 0 : v9;
-                if (v9 != 0) {
-                    func_ov002_0210c520(v6);
+        pokemon = (CCommuPokemon *) iterator.Next();
+        if (pokemon && pokemon->mEnabled != 0) {
+            recordIndex = (u16) pokemon->mUnk_08;
+            if (firstIndex <= recordIndex && recordIndex < endIndex) {
+                isStopped = 1;
+                isStopped = (gCommuData.mSharedMasks.mUnk_04 & (isStopped << recordIndex)) == 0 ? 0 : isStopped;
+                if (isStopped != 0) {
+                    StopPokemon(pokemon);
                 } else if (gCommuData.mUnk_04 != 0) {
-                    func_ov002_0210cd4c(a1, v6);
+                    CallActScriptWrapper(elapsedFrames, pokemon);
                 }
-                func_ov002_0210c5e8(a2, v6, v8);
+                WritePokemonRecord(commuData, pokemon, recordIndex);
             }
-            v6->UpdateAction(a1);
+            pokemon->UpdateAction(elapsedFrames);
         }
-        v2++;
-    } while (v2 < mActorCount);
+        i++;
+    } while (i < mActorCount);
 }
 
-void CCommuPokemonManage::func_ov002_0210c444(s32 a1, CCommuDataManager *a2) {
-    u32 v1;
-    CFieldWildPokemon *v2;
-    u16 v3;
-    s32 v4;
-    ActorIterator sp0;
+void CCommuPokemonManage::UpdateFromCommuStates(s32 elapsedFrames, CCommuDataManager *commuData) {
+    u32 i;
+    CFieldWildPokemon *pokemon;
+    u16 recordIndex;
+    s32 isStopped;
+    ActorIterator iterator;
 
-    sp0.Init(&data_ov002_0212c590);
-    v1 = 0;
-    for (; v1 < mActorCount; v1++) {
-        v2 = CFieldWildPokemonManage::Next(&sp0);
-        if (v2) {
-            v3 = v2->mUnk_08;
-            if (gCommuData.mAreaPokemonGroups[v3 / 3].mIsReceived != 0) {
-                func_ov002_0210c978(a2, v2, v3);
-                v4 = (gCommuData.mSharedMasks.mUnk_04 & (1 << v3)) != 0;
-                if (v4 != 0) {
-                    func_ov002_0210c520(v2);
+    iterator.Init(&gCommuPokemonManage);
+    i = 0;
+    for (; i < mActorCount; i++) {
+        pokemon = CFieldWildPokemonManage::Next(&iterator);
+        if (pokemon) {
+            recordIndex = pokemon->mUnk_08;
+            if (gCommuData.mAreaPokemonGroups[recordIndex / 3].mIsReceived != 0) {
+                ReadPokemonRecord(commuData, pokemon, recordIndex);
+                isStopped = (gCommuData.mSharedMasks.mUnk_04 & (1 << recordIndex)) != 0;
+                if (isStopped != 0) {
+                    StopPokemon(pokemon);
                 }
             }
-            v2->UpdateAction(a1);
+            pokemon->UpdateAction(elapsedFrames);
         }
     }
 }
 
-void CCommuPokemonManage::func_ov002_0210c520(CFieldWildPokemon *a1) {
-    if (a1 == 0 || a1->mUnk_1d8.mKind == 4) {
+void CCommuPokemonManage::StopPokemon(CFieldWildPokemon *pokemon) {
+    if (pokemon == NULL || pokemon->mUnk_1d8.mKind == 4) {
         return;
     }
-    a1->func_v50(0);
-    a1->StartMoveByFrames(a1->GetPosition(), 1);
-    a1->func_v48(3);
-    a1->mMoveCommand = 3;
-    a1->mUnk_1d8.Show(4);
+    pokemon->StartWait(0);
+    pokemon->StartMoveByFrames(pokemon->GetPosition(), 1);
+    pokemon->StartAction(POKEMON_ACTION_STOP);
+    pokemon->mMoveCommand = 3;
+    pokemon->mUnk_1d8.Show(4);
 }
 
 CActor *CCommuPokemonManage::func_v8() {
     return new CCommuPokemon();
 }
 
-static inline struct CommuAreaPokemon *func_ov002_0210c5e8_inline(s32 a) {
+static inline struct CommuAreaPokemon *WritePokemonRecord_inline(s32 a) {
     struct CommuAreaPokemon *v1 = gCommuData.mAreaPokemonGroups[a / 3].mPokemon;
 
     return &v1[a % 3];
 }
 
-void CCommuPokemonManage::func_ov002_0210c5e8(CCommuDataManager *a1, CCommuPokemon *a2, s32 a3) {
-    u16 v2;
-    u8 v3;
+void CCommuPokemonManage::WritePokemonRecord(CCommuDataManager *commuData, CCommuPokemon *pokemon, s32 recordIndex) {
+    u16 coordinate;
+    u8 action;
 
-    func_ov002_0210c5e8_inline(a3)->mUnk_02 = a2->mUnk_ba8;
-    func_ov002_0210c5e8_inline(a3)->mUnk_00 = a2->mMoveCommand;
-    v2 = a2->GetPosition()->mX >> 0xc;
-    func_ov002_0210c5e8_inline(a3)->mX &= 0xc000;
-    func_ov002_0210c5e8_inline(a3)->mX |= (u16) (v2 & 0x3fff);
-    v2 = a2->GetPosition()->mY >> 0xc;
-    func_ov002_0210c5e8_inline(a3)->mY &= 0xc000;
-    func_ov002_0210c5e8_inline(a3)->mY |= (u16) (v2 & 0x3fff);
-    v3 = a2->mUnk_1024;
-    func_ov002_0210c5e8_inline(a3)->mUnk_03 = v3;
-    v3 &= 0x7f;
-    a2->mUnk_1024 = v3;
-    switch (v3) {
-        case 0:
-        case 3:
+    WritePokemonRecord_inline(recordIndex)->mUnk_02 = pokemon->mActKind;
+    WritePokemonRecord_inline(recordIndex)->mUnk_00 = pokemon->mMoveCommand;
+    coordinate = pokemon->GetPosition()->mX >> 0xc;
+    WritePokemonRecord_inline(recordIndex)->mX &= 0xc000;
+    WritePokemonRecord_inline(recordIndex)->mX |= (u16) (coordinate & 0x3fff);
+    coordinate = pokemon->GetPosition()->mY >> 0xc;
+    WritePokemonRecord_inline(recordIndex)->mY &= 0xc000;
+    WritePokemonRecord_inline(recordIndex)->mY |= (u16) (coordinate & 0x3fff);
+    action = pokemon->mSendAction;
+    WritePokemonRecord_inline(recordIndex)->mUnk_03 = action;
+    action &= POKEMON_SEND_MASK;
+    pokemon->mSendAction = action;
+    switch (action) {
+        case POKEMON_SEND_NONE:
+        case POKEMON_SEND_STOP:
         case 5:
-        case 7:
+        case POKEMON_SEND_RUNAWAY:
         case 0xc:
         case 0xd:
         case 0xe:
             break;
-        case 1:
-            func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_1026;
+        case POKEMON_SEND_WAIT:
+            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mSendFrameCount;
             break;
-        case 2:
-            func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bb6;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mX >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mY >> 0xc;
+        case POKEMON_SEND_TIMED_MOVE:
+            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mMoveAngle;
+            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->mTargetPosition.mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->mTargetPosition.mY >> 0xc;
             break;
-        case 4:
-            func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bb8;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mX >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mY >> 0xc;
+        case POKEMON_SEND_MOVE_TO_POINT:
+            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mLastMoveSpeed;
+            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->mTargetPosition.mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->mTargetPosition.mY >> 0xc;
             break;
-        case 0xf:
-            func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bc4;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->GetPosition()->mX >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->GetPosition()->mY >> 0xc;
+        case POKEMON_SEND_AIM:
+            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mTargetPlayerIndex;
+            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->GetPosition()->mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->GetPosition()->mY >> 0xc;
             break;
-        case 6:
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mX >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mY >> 0xc;
+        case POKEMON_SEND_CHARGE:
+            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->mTargetPosition.mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->mTargetPosition.mY >> 0xc;
             break;
-        case 8:
-            func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bc4;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->GetPosition()->mX >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->GetPosition()->mY >> 0xc;
+        case POKEMON_SEND_FLEE_WATCH:
+            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mTargetPlayerIndex;
+            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->GetPosition()->mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->GetPosition()->mY >> 0xc;
             break;
-        case 0x10:
-            func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bc4;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->GetPosition()->mX >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->GetPosition()->mY >> 0xc;
+        case POKEMON_SEND_ANGLE_ANIM_AT_PLAYER:
+            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mTargetPlayerIndex;
+            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->GetPosition()->mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->GetPosition()->mY >> 0xc;
             break;
-        case 9:
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mX >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mY >> 0xc;
+        case POKEMON_SEND_SKILL_AT_POINT:
+            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->mTargetPosition.mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->mTargetPosition.mY >> 0xc;
             break;
-        case 0x12:
-            func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bb4;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->GetPosition()->mX >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->GetPosition()->mY >> 0xc;
+        case POKEMON_SEND_ANGLE_ANIM:
+            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mTargetAngle;
+            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->GetPosition()->mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->GetPosition()->mY >> 0xc;
             break;
-        case 0xa:
-            func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bb4;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mX >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mY >> 0xc;
+        case POKEMON_SEND_SKILL_AT_ANGLE:
+            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mTargetAngle;
+            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->mTargetPosition.mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->mTargetPosition.mY >> 0xc;
             break;
-        case 0x11:
-            func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bc4;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->GetPosition()->mX >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->GetPosition()->mY >> 0xc;
+        case POKEMON_SEND_JUMP_TO_PLAYER:
+            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mTargetPlayerIndex;
+            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->GetPosition()->mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->GetPosition()->mY >> 0xc;
             break;
-        case 0xb:
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mX >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mY >> 0xc;
+        case POKEMON_SEND_JUMP_ATTACK:
+            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->mTargetPosition.mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->mTargetPosition.mY >> 0xc;
             break;
-        case 0x13:
-            func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mFacingAngle;
+        case POKEMON_SEND_FACE:
+            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mFacingAngle;
             break;
     }
 }
 
-void CCommuPokemonManage::func_ov002_0210c978(CCommuDataManager *a1, CFieldWildPokemon *a2, s32 a3) {
-    if (a2 == NULL) {
+void CCommuPokemonManage::ReadPokemonRecord(CCommuDataManager *commuData, CFieldWildPokemon *pokemon, s32 recordIndex) {
+    if (pokemon == NULL) {
         return;
     }
 
-    enum Unkov002_0210c978E k = (enum Unkov002_0210c978E)(a3 % 3);
-    struct CommuAreaPokemon *q = &gCommuData.mAreaPokemonGroups[a3 / 3].mPokemon[k];
+    enum Unkov002_0210c978E slot = (enum Unkov002_0210c978E)(recordIndex % 3);
+    struct CommuAreaPokemon *record = &gCommuData.mAreaPokemonGroups[recordIndex / 3].mPokemon[slot];
 
-    a2->SetActKind(q->mUnk_02);
+    pokemon->SetActKind(record->mUnk_02);
 
-    s32 b = q->mUnk_03;
+    s32 action = record->mUnk_03;
 
-    a2->mUnk_bd2 = -1;
-    switch (b & 0x7f) {
-        case 1:
-            a2->func_v50(q->mUnk_0c);
+    pokemon->mRunawayPointIndex = -1;
+    switch (action & POKEMON_SEND_MASK) {
+        case POKEMON_SEND_WAIT:
+            pokemon->StartWait(record->mUnk_0c);
             break;
-        case 2: {
-            struct Vec2 v;
+        case POKEMON_SEND_TIMED_MOVE: {
+            struct Vec2 timedGoal;
 
-            a2->SetAnim(2, 0);
-            a2->SetFacingAngle(q->mUnk_0c);
+            pokemon->SetAnim(2, 0);
+            pokemon->SetFacingAngle(record->mUnk_0c);
 
-            s32 y = q->mUnk_0a << 12;
+            s32 timedGoalY = record->mUnk_0a << 12;
 
-            v.mX = q->mUnk_08 << 12;
-            v.mY = y;
-            a2->mMover.StartMoveByFrames(&v, 180);
-            a2->mMoveCommand = 2;
-            a2->func_v48(2);
+            timedGoal.mX = record->mUnk_08 << 12;
+            timedGoal.mY = timedGoalY;
+            pokemon->mMover.StartMoveByFrames(&timedGoal, 180);
+            pokemon->mMoveCommand = 2;
+            pokemon->StartAction(POKEMON_ACTION_MOVE);
             break;
         }
-        case 3:
-            a2->func_v50(0);
-            a2->MoveToPoint(a2->GetPosition());
-            if (a2->mUnk_1d8.mKind != 4) {
-                a2->mUnk_1d8.Show(4);
+        case POKEMON_SEND_STOP:
+            pokemon->StartWait(0);
+            pokemon->MoveToPoint(pokemon->GetPosition());
+            if (pokemon->mUnk_1d8.mKind != 4) {
+                pokemon->mUnk_1d8.Show(4);
             }
             break;
-        case 4: {
-            struct Vec2 v;
-            s32 y = q->mUnk_0a << 12;
+        case POKEMON_SEND_MOVE_TO_POINT: {
+            struct Vec2 moveGoal;
+            s32 moveGoalY = record->mUnk_0a << 12;
 
-            v.mX = q->mUnk_08 << 12;
-            v.mY = y;
-            a2->func_v49(&v, q->mUnk_0c);
+            moveGoal.mX = record->mUnk_08 << 12;
+            moveGoal.mY = moveGoalY;
+            pokemon->StartMoveToPointAtSpeed(&moveGoal, record->mUnk_0c);
             break;
         }
-        case 15:
-            if (!(b & 0x80)) {
+        case POKEMON_SEND_AIM:
+            if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
-            a2->func_v56(q->mUnk_0c);
+            pokemon->StartAim(record->mUnk_0c);
             break;
-        case 6: {
-            if (!(b & 0x80)) {
+        case POKEMON_SEND_CHARGE: {
+            if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
-            struct Vec2 v;
-            s32 y = q->mUnk_0a << 12;
+            struct Vec2 chargeGoal;
+            s32 chargeGoalY = record->mUnk_0a << 12;
 
-            v.mX = q->mUnk_08 << 12;
-            v.mY = y;
-            a2->func_v58(&v);
+            chargeGoal.mX = record->mUnk_08 << 12;
+            chargeGoal.mY = chargeGoalY;
+            pokemon->StartChargeToPoint(&chargeGoal);
             break;
         }
-        case 17:
-            if (!(b & 0x80)) {
+        case POKEMON_SEND_JUMP_TO_PLAYER:
+            if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
-            a2->func_v52(q->mUnk_0c);
+            pokemon->StartJumpToPlayer(record->mUnk_0c);
             break;
-        case 11: {
-            if (!(b & 0x80)) {
+        case POKEMON_SEND_JUMP_ATTACK: {
+            if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
-            struct Vec2 v;
-            s32 y = q->mUnk_0a << 12;
+            struct Vec2 jumpGoal;
+            s32 jumpGoalY = record->mUnk_0a << 12;
 
-            v.mX = q->mUnk_08 << 12;
-            v.mY = y;
-            a2->func_v55(&v);
+            jumpGoal.mX = record->mUnk_08 << 12;
+            jumpGoal.mY = jumpGoalY;
+            pokemon->StartJumpAttackAtPoint(&jumpGoal);
             break;
         }
-        case 16:
-            if (!(b & 0x80)) {
+        case POKEMON_SEND_ANGLE_ANIM_AT_PLAYER:
+            if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
-            a2->func_v59(q->mUnk_0c);
+            pokemon->StartAngleAnimAtPlayer(record->mUnk_0c);
             break;
-        case 9: {
-            if (!(b & 0x80)) {
+        case POKEMON_SEND_SKILL_AT_POINT: {
+            if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
-            struct Vec2 v;
-            s32 y = q->mUnk_0a << 12;
+            struct Vec2 skillGoal;
+            s32 skillGoalY = record->mUnk_0a << 12;
 
-            v.mX = q->mUnk_08 << 12;
-            v.mY = y;
-            a2->func_v63(&v);
+            skillGoal.mX = record->mUnk_08 << 12;
+            skillGoal.mY = skillGoalY;
+            pokemon->StartSkillAtPoint(&skillGoal);
             break;
         }
-        case 18:
-            if (!(b & 0x80)) {
+        case POKEMON_SEND_ANGLE_ANIM:
+            if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
-            a2->func_v61(q->mUnk_0c);
+            pokemon->StartAngleAnim(record->mUnk_0c);
             break;
-        case 10:
-            if (!(b & 0x80)) {
+        case POKEMON_SEND_SKILL_AT_ANGLE:
+            if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
-            a2->func_v64(q->mUnk_0c);
+            pokemon->StartSkillAtAngle(record->mUnk_0c);
             break;
-        case 19:
-            if (!(b & 0x80)) {
+        case POKEMON_SEND_FACE:
+            if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
-            a2->func_v51(q->mUnk_0c);
+            pokemon->StartWaitFacing(record->mUnk_0c);
             break;
-        case 7:
-            a2->func_v48(7);
+        case POKEMON_SEND_RUNAWAY:
+            pokemon->StartAction(POKEMON_ACTION_RUNAWAY);
             break;
-        case 8:
-            if (!(b & 0x80)) {
+        case POKEMON_SEND_FLEE_WATCH:
+            if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
-            a2->func_v48(8);
-            a2->mUnk_bc4 = q->mUnk_0c;
+            pokemon->StartAction(POKEMON_ACTION_FLEE_WATCH);
+            pokemon->mTargetPlayerIndex = record->mUnk_0c;
             break;
     }
 }
 
-void CCommuPokemonManage::func_ov002_0210cd4c(s32 a1, CFieldWildPokemon *a2) {
-    a2->CallActScript();
+void CCommuPokemonManage::CallActScriptWrapper(s32 elapsedFrames, CFieldWildPokemon *pokemon) {
+    pokemon->CallActScript();
 }
 
-CCommuPokemonManage data_ov002_0212c590;
+CCommuPokemonManage gCommuPokemonManage;

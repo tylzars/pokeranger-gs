@@ -26,7 +26,7 @@ public:
     virtual ~CCommuPlayerManage() {}
     virtual void func_v6(s32 a1);
     virtual CActor *func_v8();
-    virtual void func_v9(s32 a1, CCommuDataManager *a2);
+    virtual void UpdateCommu(s32 a1, CCommuDataManager *a2);
 };
 
 class CCommuPlayerControl : public CFieldPlayerControl {

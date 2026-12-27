@@ -140,12 +140,12 @@ s32 func_ov002_0211e798(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    v1->mUnk_bcc = v1->mPokeParam->mAfterFrameCount;
+    v1->mAfterTimer = v1->mPokeParam->mAfterFrameCount;
     return 0;
 }
 
 s32 func_ov002_0211e7b0(CFieldWildPokemon **a0) {
-    return (*a0)->mUnk_bcc;
+    return (*a0)->mAfterTimer;
 }
 
 s32 func_ov002_0211e7bc(CFieldPokemon **a0) {
@@ -153,15 +153,15 @@ s32 func_ov002_0211e7bc(CFieldPokemon **a0) {
 }
 
 s32 func_ov002_0211e7d4(CFieldWildPokemon **a0) {
-    return (*a0)->mUnk_bc0;
+    return (*a0)->mBehavior;
 }
 
 s32 func_ov002_0211e7e0(struct Unkov002_0211e7e0Y *a0) {
-    return a0->mUnk_00->mUnk_bd8.mUnk_00[a0->mUnk_04];
+    return a0->mUnk_00->mScriptValues.mUnk_00[a0->mUnk_04];
 }
 
 s32 func_ov002_0211e7f4(struct Unkov002_0211e7f4Y *a0) {
-    a0->mUnk_00->mUnk_bd8.mUnk_00[a0->mUnk_04] = a0->mUnk_08;
+    a0->mUnk_00->mScriptValues.mUnk_00[a0->mUnk_04] = a0->mUnk_08;
     return 0;
 }
 
@@ -180,15 +180,15 @@ s32 func_ov002_0211e80c(struct Unkov002_0211e80c *a0) {
     v1->SetAnim(2, 0);
     v1->SetFacingMode(1, 0);
     v1->StartMoveBySpeed(pos, v3);
-    v1->mUnk_bac.mX = pos->mX;
-    v1->mUnk_bac.mY = pos->mY;
+    v1->mTargetPosition.mX = pos->mX;
+    v1->mTargetPosition.mY = pos->mY;
     v1->mMoveCommand = 2;
-    v1->func_v48(2);
+    v1->StartAction(POKEMON_ACTION_MOVE);
     return 0;
 }
 
 s32 func_ov002_0211e888(struct Unkov002_0211e888Y *a0) {
-    return (&a0->mUnk_00->mUnk_1014)[a0->mUnk_04];
+    return (&a0->mUnk_00->mFirstPlacementValue)[a0->mUnk_04];
 }
 
 s32 func_ov002_0211e8a0(s32 *a0) {
@@ -201,7 +201,7 @@ s32 func_ov002_0211e8a0(s32 *a0) {
 }
 
 s32 func_ov002_0211e8e8(struct Unkov002_0211e8e8Y *a0) {
-    a0->mUnk_00->mUnk_c00 = a0->mUnk_04;
+    a0->mUnk_00->mIsContactEnabled = a0->mUnk_04;
     return 0;
 }
 
@@ -211,7 +211,7 @@ s32 func_ov002_0211e8f8(CActor **a0) {
 }
 
 s32 func_ov002_0211e914(struct Unkov002_0211e914Y *a0) {
-    a0->mUnk_00->mUnk_bd1 = a0->mUnk_04;
+    a0->mUnk_00->mIsShown = a0->mUnk_04;
     return 0;
 }
 
@@ -272,7 +272,7 @@ s32 func_ov002_0211ea04(struct Unkov002_0211e80c *a0) {
     v1->mMover.mMoveKind = 6;
     v1->mMover.mMoveFrames = 0;
     v1->mMover.mMoveFrameCount = 0;
-    v1->func_v48(0);
+    v1->StartAction(POKEMON_ACTION_NONE);
     v1->SetAnim(a0->mUnk_04, 0);
     return 0;
 }
@@ -282,7 +282,7 @@ s32 func_ov002_0211ea54(CActor **a0) {
 }
 
 s32 func_ov002_0211ea6c(struct Unkov002_0211e80c *a0) {
-    a0->mUnk_00->func_v48(a0->mUnk_04);
+    a0->mUnk_00->StartAction(a0->mUnk_04);
     return 0;
 }
 
@@ -313,7 +313,7 @@ s32 func_ov002_0211eaec(struct Unkov002_0211eaecY *a0) {
 
     v1 = a0->mUnk_00;
     v1->FreeRunawaySpot();
-    v1->mUnk_bd2 = a0->mUnk_04;
+    v1->mRunawayPointIndex = a0->mUnk_04;
     return 0;
 }
 

@@ -150,7 +150,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     if (v12->mAreaMap.mGoalArea != (GetPlayerState(v13)->mAreaAndIcons & 0xf)) {
         return;
     }
-    p1->func_ov002_021100d8(a2);
+    p1->UpdateWarpPoints(a2);
 }
 
 void CCommuFieldTargetClearState::DrawState() {
@@ -167,7 +167,7 @@ void CCommuFieldTargetClearState::DrawState() {
 }
 
 void CCommuFieldTargetClearState::UpdateAfterField(CFieldContext *a1, s32 a2) {
-    ((CCommuContext *) a1)->func_ov002_0210fc08();
+    ((CCommuContext *) a1)->CheckStateChange();
 }
 
 void CCommuFieldTargetClearState::Leave(CFieldContext *a1) {

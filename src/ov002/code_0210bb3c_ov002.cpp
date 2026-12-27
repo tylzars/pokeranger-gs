@@ -32,7 +32,7 @@
 #include "main/code_02062d28.h"
 
 CCommuFieldState::CCommuFieldState() {
-    mPlayerControl = &mUnk_08;
+    mPlayerControl = &mCommuPlayerControl;
     mUnk_88 = 0;
     mUnk_8c = 0;
 }
@@ -56,7 +56,7 @@ void CCommuFieldState::Proc(CFieldContext *baseContext, s32 frames) {
     }
     context->mCamera.mTargetActor = context->GetPlayer(-1);
     context->mCamera.mMoveFrameCount = 0;
-    context->func_ov002_021100d8(frames);
+    context->UpdateWarpPoints(frames);
     CPlayerGauge *gauge = context->mPlayerGauge;
     s32 gaugeState = gauge->mState;
     if (gaugeState == PLAYER_GAUGE_STATE_SHOWN) {
@@ -70,15 +70,15 @@ void CCommuFieldState::Proc(CFieldContext *baseContext, s32 frames) {
 }
 
 void CCommuFieldState::UpdateAfterField(CFieldContext *context, s32 frames) {
-    ((CCommuContext *) context)->func_ov002_0210fc08();
+    ((CCommuContext *) context)->CheckStateChange();
 }
 
-void CCommuContext::func_v36(s32 bgIndex) {
-    mUnk_239c = bgIndex;
+void CCommuContext::SetCaptureBgIndex(s32 bgIndex) {
+    mCaptureBgIndex = bgIndex;
 }
 
-void CCommuContext::func_v38(s32 seqKind) {
-    mUnk_239e = seqKind;
+void CCommuContext::SetCaptureSeqKind(s32 seqKind) {
+    mCaptureSeqKind = seqKind;
 }
 
 void CCommuFieldState::Leave(CFieldContext *context) {

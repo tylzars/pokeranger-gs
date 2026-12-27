@@ -25,8 +25,8 @@ public:
     virtual void DrawField();
     virtual void SetupMap(Unk0203f4a8 *a1);
     virtual void UpdateFieldBeforeVBlank();
-    virtual void func_v40(s32 a1, s32 a2);
-    virtual void func_v42(CCommuDataManager *a1, s32 a2);
+    virtual void InitPlayerPartner(s32 a1, s32 a2);
+    virtual void WritePlayerState(CCommuDataManager *a1, s32 a2);
     struct ActorData *func_ov002_02115308(s32 a1, s32 a2, s32 a3);
 
     /* 56b8 */ CActorDataManage mUnk_56b8[4];

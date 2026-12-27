@@ -12,7 +12,7 @@ typedef s32 (*FN)(...);
 typedef s32 (*FN)(...);
 
 CCommuWaitingRoomState::CCommuWaitingRoomState() {
-    mPlayerControl = &mUnk_08;
+    mPlayerControl = &mCommuPlayerControl;
     mUnk_88 = 0;
     mUnk_8c = 0;
     mUnk_90 = 0;
@@ -296,7 +296,7 @@ s32 CCommuWaitingRoomState::func_ov002_0211635c(CCommuContext *a1) {
     Vec2 *v4;
     s32 v5;
     ActorIterator sp4;
-    sp4.Init(a1->mUnk_237c);
+    sp4.Init(a1->mWarpPointManage);
 
     v1 = sp4.mIndex >= 0;
     if (v1 != 0) {

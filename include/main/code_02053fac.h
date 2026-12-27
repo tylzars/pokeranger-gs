@@ -19,7 +19,7 @@ class SoundManager;
 class CPokemonSkill;
 class CSkyCapturePokemon;
 
-struct Unk02056f20B;
+struct SkillEffectRecord;
 
 class CSkyCapturePokemon : public CCapturePokemon {
 public:

@@ -57,7 +57,7 @@ void CFieldWildPokemonManage::func_v3() {
     for (; slot < mCapacity; slot++) {
         pokemon = (CFieldWildPokemon *) mActors[slot];
         if (pokemon && pokemon->mEnabled != 0) {
-            pokemon->mUnk_c08.Draw();
+            pokemon->mSkill.Draw();
         }
     }
 }

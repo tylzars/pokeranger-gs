@@ -82,8 +82,8 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
     a1->GetPlayer(-1);
     v1 = gCommuDataManager;
     v5 = v1->GetAid();
-    v3 = ((CCommuContext *) a1)->mUnk_2390;
-    v4 = ((CCommuContext *) a1)->mUnk_238c;
+    v3 = ((CCommuContext *) a1)->mCaptureTarget;
+    v4 = ((CCommuContext *) a1)->mCapturePokemonId;
     switch (mUnk_10) {
         case 0:
             struct CommuPlayerStatus *q = &gCommuData.mPlayerStatuses[v5];
@@ -103,7 +103,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
                 InitCaptureData(d);
                 gCaptureData.AddPokemon((u16) v4, 0, 0, 0);
                 struct CaptureSetup *f = &gCaptureData.mSetup;
-                if (((CCommuContext *) a1)->mUnk_2394 != 0) {
+                if (((CCommuContext *) a1)->mIsFinalCapture != FALSE) {
                     f->mFlags |= 1;
                 }
                 s32 x = 0;
@@ -127,7 +127,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
                 e->mSecondGaugeMax = a1->GetPlayerSecondGaugeMax(-1);
                 struct CaptureSetup *g = &d->mSetup;
                 g->mUnk_02 = a1->GetCaptureBgIndex();
-                g->mSeqKind = ((CCommuContext *) a1)->func_v37();
+                g->mSeqKind = ((CCommuContext *) a1)->GetCaptureSeqKind();
                 ((CCommuPlayer *) a1->GetPlayer(-1))->SetCapturing();
                 break;
             }

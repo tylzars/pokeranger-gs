@@ -139,17 +139,17 @@ void CCommuWaitingRoomContext::InitField(Unk0203f4a8 *a1) {
     struct CommuPlayer *v8;
 
     mPlayer = 0;
-    mUnk_2434 = gCommuFieldUpper;
-    mWildPokemonManage = &data_ov002_0212c590;
+    mCommuUpper = gCommuFieldUpper;
+    mWildPokemonManage = &gCommuPokemonManage;
     mTargetObjectManage = &gFieldTargetObjectManage;
-    mCommuPlayerManage = &data_ov002_0212c838;
-    mUnk_237c = &data_ov002_0212c968;
+    mCommuPlayerManage = &gCommuPlayerManage;
+    mWarpPointManage = &data_ov002_0212c968;
     mNpcManage = &gFieldNpcManage;
-    if (mUnk_5698 != 0) {
-        delete mUnk_5698;
-        mUnk_5698 = 0;
+    if (mTreasureEffectManage != 0) {
+        delete mTreasureEffectManage;
+        mTreasureEffectManage = 0;
     }
-    mUnk_5698 = 0;
+    mTreasureEffectManage = 0;
     struct FieldManageCapacities b18 = {4, 4, 0, 0, 0, 0, 8, 2, 2, 8, 4, 0};
     gFieldStationedActorDataManage.LoadStationedData(1);
     mPlayerGauge = new CCommuFieldPlayerGauge();
@@ -161,12 +161,12 @@ void CCommuWaitingRoomContext::InitField(Unk0203f4a8 *a1) {
     mMapScreenFileId = a1->mUnk_50;
     InitManagers(&b18);
     gHeaps.GetHeap(2)->SetGroupId(1);
-    data_ov002_0212c838.func_v3(4);
-    mUnk_237c->func_v3(1);
+    gCommuPlayerManage.func_v3(4);
+    mWarpPointManage->func_v3(1);
     v6 = &mPlayerDataManage;
     mUnk_57ac = v6->FindOrLoadData(0x6a1, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
     mUnk_57b0 = v6->FindOrLoadData(0x6ac, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
-    v1 = (CSkyEnvEffectManage *) &data_ov002_0212c838;
+    v1 = (CSkyEnvEffectManage *) &gCommuPlayerManage;
     v2 = gCommuDataManager->GetAid();
     for (v3 = 0; v3 < 4; v3++) {
         mUnk_56b8[v3].Init(1);
@@ -183,14 +183,14 @@ void CCommuWaitingRoomContext::InitField(Unk0203f4a8 *a1) {
     mUnk_57b5 = 0;
     mUnk_57b4 = 0;
     mUnk_57b4 |= 1 << v2;
-    func_v40(v2, v8->mPokemonId);
+    InitPlayerPartner(v2, v8->mPokemonId);
     func_ov002_02115438(v2);
-    if (mUnk_2434 != 0) {
+    if (mCommuUpper != 0) {
         v4 = gHeaps.mCurrentIndex;
         gHeaps.SetCurrent(1);
         v5 = GetPlayer(-1);
-        mUnk_2434->ReloadMapScreen();
-        mUnk_2434->ScrollMapTo(v5->GetPosition()->mX >> 0xc, v5->GetPosition()->mY >> 0xc);
+        mCommuUpper->ReloadMapScreen();
+        mCommuUpper->ScrollMapTo(v5->GetPosition()->mX >> 0xc, v5->GetPosition()->mY >> 0xc);
         gHeaps.SetCurrent(v4);
     }
     mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
@@ -206,8 +206,8 @@ void CCommuWaitingRoomContext::InitField(Unk0203f4a8 *a1) {
 typedef s32 (*FN)(...);
 
 void CCommuWaitingRoomContext::ReleaseField() {
-    data_ov002_0212c838.ReleaseActors();
-    mUnk_237c->ReleaseActors();
+    gCommuPlayerManage.ReleaseActors();
+    mWarpPointManage->ReleaseActors();
     ReleaseManagers();
     mPlayer = 0;
 }
@@ -236,7 +236,7 @@ void CCommuWaitingRoomContext::UpdateField(s32 a1, CCommuDataManager *param_2) {
         v4 = param_2->IsDisconnected();
     }
     for (v5 = 0; v5 < 4; v5 = (v5 + 1) & 0xff) {
-        v6 = (CCommuPlayer *) data_ov002_0212c838.GetActor(v5);
+        v6 = (CCommuPlayer *) gCommuPlayerManage.GetActor(v5);
         if (v6) {
             v7 = v3;
             v6->mMapId = GetPlayerState(v5)->mAreaAndIcons & 0xf;
@@ -263,15 +263,15 @@ void CCommuWaitingRoomContext::UpdateField(s32 a1, CCommuDataManager *param_2) {
         gFieldTouchManage.Update(this);
     }
     if ((mUpdateFlags & 2) != 0) {
-        CCommuPlayerManage *m = &data_ov002_0212c838;
-        m->func_v9(a1, param_2);
+        CCommuPlayerManage *m = &gCommuPlayerManage;
+        m->UpdateCommu(a1, param_2);
         for (v13 = 0; v13 < 4; v13 = (v13 + 1) & 0xff) {
-            if (data_ov002_0212c838.GetActor(v13)->mEnabled != 0) {
-                (func_v39(v13))->UpdatePartyActorsWrapper(a1);
+            if (gCommuPlayerManage.GetActor(v13)->mEnabled != 0) {
+                (GetPlayerParty(v13))->UpdatePartyActorsWrapper(a1);
             }
         }
-        mUnk_237c->func_v6(a1);
-        v15 = mUnk_2434;
+        mWarpPointManage->func_v6(a1);
+        v15 = mCommuUpper;
         if (v15) {
             v15->Update();
         }
@@ -282,7 +282,7 @@ void CCommuWaitingRoomContext::UpdateField(s32 a1, CCommuDataManager *param_2) {
     v16->func_ov002_020d4140_inline(v17);
     v18 = mPlayerGauge;
     v18->SetGaugeValue(GetGauge(-1), TRUE);
-    func_v42(param_2, v3);
+    WritePlayerState(param_2, v3);
     param_2->ClearReceivedFlags();
 }
 
@@ -290,19 +290,19 @@ void CCommuWaitingRoomContext::DrawField() {
     u32 v1;
     CCommuFieldUpper *v3;
 
-    CCommuPlayerManage *m = &data_ov002_0212c838;
+    CCommuPlayerManage *m = &gCommuPlayerManage;
     m->func_v3();
     for (v1 = 0; v1 < 4; v1 = (v1 + 1) & 0xff) {
-        if (data_ov002_0212c838.GetActor(v1)->mEnabled != 0) {
-            func_v39(v1)->func_v3();
+        if (gCommuPlayerManage.GetActor(v1)->mEnabled != 0) {
+            GetPlayerParty(v1)->func_v3();
         }
     }
     AddFieldDrawables();
-    v3 = mUnk_2434;
+    v3 = mCommuUpper;
     if (v3) {
         v3->Draw();
     }
-    mUnk_237c->func_v3();
+    mWarpPointManage->func_v3();
 }
 
 void CCommuWaitingRoomContext::UpdateFieldBeforeVBlank() {
@@ -316,14 +316,14 @@ void CCommuWaitingRoomContext::UpdateFieldBeforeVBlank() {
         v2++;
         v1++;
     } while (v2 < 4);
-    CCommuFieldUpper *v3 = mUnk_2434;
+    CCommuFieldUpper *v3 = mCommuUpper;
     if (!v3) {
         return;
     }
     v3->UpdateBeforeVBlank();
 }
 
-void CCommuWaitingRoomContext::func_v42(CCommuDataManager *a1, s32 a2) {
+void CCommuWaitingRoomContext::WritePlayerState(CCommuDataManager *a1, s32 a2) {
     CFieldPlayer *v1 = GetPlayer(-1);
     struct CommuPlayerState *v2 = &gCommuData.mPlayers[a2].mPlayerState;
     u8 v4;
@@ -377,12 +377,12 @@ void CCommuWaitingRoomContext::SetupMap(Unk0203f4a8 *param_1) {
     v4->mAreaAndIcons = (v4->mAreaAndIcons & 0xf0) | (y & 0xf);
     if (v2 != 0) {
         v5 = gFieldStationedActorDataManage.FindData(0x8a5, -1, 5);
-        v6 = mUnk_2434;
+        v6 = mCommuUpper;
         if (v6 != 0) {
             v6->ClearMarkers();
         }
         if (v5 != 0 && (v7 = (struct UnkS16x2 *) FindPlacementEntry((CMapPlacementDataLayerActor *) v2, 0))) {
-            v8 = (UnkStruct_021100d8 *) mUnk_237c->AddActor(0, 1);
+            v8 = (UnkStruct_021100d8 *) mWarpPointManage->AddActor(0, 1);
             v8->mUnk_7f4 = 2;
             v8->SetPositionXY(v7->mUnk_00 << 0xc, v7->mUnk_02 << 0xc);
             v8->SetData(v5, 0);
@@ -390,12 +390,12 @@ void CCommuWaitingRoomContext::SetupMap(Unk0203f4a8 *param_1) {
             v8->SetAnim(4, 0);
             v8->mUnk_7f0 = 0;
             v8->mUnk_7f1 = 0;
-            v9 = mUnk_2434;
+            v9 = mCommuUpper;
             if (v9 != 0) {
                 v9->GetExitMarker(0)->mX = v7->mUnk_00;
-                mUnk_2434->GetExitMarker(0)->mY = v7->mUnk_02;
-                mUnk_2434->GetExitMarker(0)->mKind = 2;
-                mUnk_2434->SetExitMarkerCount(1);
+                mCommuUpper->GetExitMarker(0)->mY = v7->mUnk_02;
+                mCommuUpper->GetExitMarker(0)->mKind = 2;
+                mCommuUpper->SetExitMarkerCount(1);
             }
         }
     }
@@ -404,7 +404,7 @@ void CCommuWaitingRoomContext::SetupMap(Unk0203f4a8 *param_1) {
     gSoundManager.func_02021ce4();
 }
 
-void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
+void CCommuWaitingRoomContext::InitPlayerPartner(s32 a1, s32 a2) {
     CCommuDataManager *v1;
     s32 v2;
     CFieldPlayer *v3;
@@ -419,11 +419,11 @@ void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
     }
     v2 = v1->GetAid();
     v3 = GetPlayer(a1);
-    func_v41(a1)->mUnk_148 = 0;
+    GetPartnerState(a1)->mUnk_148 = 0;
     ((GetCompanions(a1)))->ReleaseStates();
     v4 = GetCompanions(a1);
-    v4->Init(v3, func_v41(a1));
-    v5 = func_v39(a1);
+    v4->Init(v3, GetPartnerState(a1));
+    v5 = GetPlayerParty(a1);
     v5->func_v3(1);
     if (a2 < 0) {
         return;
@@ -497,7 +497,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     }
     mUnk_5798[a1] = r;
 
-    CCommuPlayer *q = (CCommuPlayer *) data_ov002_0212c838.GetActor(a1);
+    CCommuPlayer *q = (CCommuPlayer *) gCommuPlayerManage.GetActor(a1);
     struct Vec2 v;
 
     struct CommuPlayerState *t = &gCommuData.mPlayers[a1].mPlayerState;
@@ -584,7 +584,7 @@ void CCommuWaitingRoomContext::func_ov002_021157f8() {
             if (v5 != v2 && !func_ov002_021157f8_inline(this, v5)) {
                 if ((s32) v4 & (1 << v5)) {
                     if (v1->GetPlayerMode((u8) v5) == 4 && gCommuData.mPlayers[v5].mIsReceived) {
-                        func_v40(v5, gCommuData.mPlayers[v5].mPokemonId);
+                        InitPlayerPartner(v5, gCommuData.mPlayers[v5].mPokemonId);
                     }
                 } else if (!((s32) v3 & (1 << v5))) {
                     mUnk_57b4 = mUnk_57b4 & ~(1 << v5);

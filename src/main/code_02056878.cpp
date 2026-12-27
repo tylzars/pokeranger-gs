@@ -290,42 +290,42 @@ void CActorEffectPokemonSkill::RestoreState(struct ActorSaveState *state) {
     Disable();
 }
 
-void CActorEffectPokemonSkill::SaveRecord(struct Unk02056f20B *record) {
+void CActorEffectPokemonSkill::SaveRecord(struct SkillEffectRecord *record) {
     struct Vec2 *position;
     s32 enabled;
 
-    record->mUnk_00 = mStartDuration;
-    record->mUnk_04 = mMainDuration;
-    record->mUnk_08 = mEndDuration;
-    record->mUnk_0c = mStateFrames;
-    record->mUnk_10 = mEffectState;
-    record->mUnk_11 = mEnteredState;
+    record->mStartDuration = mStartDuration;
+    record->mMainDuration = mMainDuration;
+    record->mEndDuration = mEndDuration;
+    record->mStateFrames = mStateFrames;
+    record->mEffectState = mEffectState;
+    record->mEnteredState = mEnteredState;
     position = (GetPosition());
-    record->mUnk_14 = position->mX;
-    record->mUnk_18 = position->mY;
-    record->mUnk_12 = mFlags;
+    record->mX = position->mX;
+    record->mY = position->mY;
+    record->mFlags = mFlags;
     enabled = mEnabled != 0;
-    record->mUnk_13 = enabled;
-    record->mUnk_1c = mAnimPlayer.mElapsedTime;
+    record->mIsEnabled = enabled;
+    record->mElapsedTime = mAnimPlayer.mElapsedTime;
 }
 
-void CActorEffectPokemonSkill::RestoreRecord(Unk02056f20B *record) {
+void CActorEffectPokemonSkill::RestoreRecord(SkillEffectRecord *record) {
     s32 time;
 
-    mStartDuration = record->mUnk_00;
-    mMainDuration = record->mUnk_04;
-    mEndDuration = record->mUnk_08;
-    mStateFrames = record->mUnk_0c;
-    mEffectState = record->mUnk_10;
-    mEnteredState = record->mUnk_11;
-    SetPositionXY(record->mUnk_14, record->mUnk_18);
-    mFlags = record->mUnk_12;
-    if (record->mUnk_13 != 0) {
+    mStartDuration = record->mStartDuration;
+    mMainDuration = record->mMainDuration;
+    mEndDuration = record->mEndDuration;
+    mStateFrames = record->mStateFrames;
+    mEffectState = record->mEffectState;
+    mEnteredState = record->mEnteredState;
+    SetPositionXY(record->mX, record->mY);
+    mFlags = record->mFlags;
+    if (record->mIsEnabled != 0) {
         Enable();
         ApplyStateData();
         StartScaleAnim();
         SetAnim(1, 0);
-        time = record->mUnk_1c;
+        time = record->mElapsedTime;
         while (time > 0) {
             if (time >= 0x1000) {
                 mAnimPlayer.Advance(0x1000, 1);

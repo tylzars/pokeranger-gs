@@ -25,9 +25,9 @@ void CFieldWildPokemon::FleeToRunawaySpot(s32 areaIndex, s32 playsStream) {
         runaway->ClearSpots(areaIndex);
         spot = runaway->AllocSpot(areaIndex);
     }
-    mUnk_bd2 = areaIndex;
-    mUnk_bd3 = spot;
-    GetRunawaySpotPosition(runaway, mUnk_bd2, spot, &spotX, &spotY);
+    mRunawayPointIndex = areaIndex;
+    mRunawaySpotIndex = spot;
+    GetRunawaySpotPosition(runaway, mRunawayPointIndex, spot, &spotX, &spotY);
     goalY = spotY * 0x1000;
     goal.mX = spotX * 0x1000;
     goal.mY = goalY;
@@ -36,13 +36,13 @@ void CFieldWildPokemon::FleeToRunawaySpot(s32 areaIndex, s32 playsStream) {
     if (isAnimLocked == 0) {
         SetAnim(2, 0);
     }
-    func_v49(&goal, mPokeParam->mFleeSpeed);
+    StartMoveToPointAtSpeed(&goal, mPokeParam->mFleeSpeed);
     if (playsStream == 0) {
         return;
     }
-    if (mUnk_1020 != 0) {
+    if (mIsStreamStarted != FALSE) {
         return;
     }
-    mUnk_1020 = 1;
+    mIsStreamStarted = TRUE;
     StartPokemonStream();
 }
