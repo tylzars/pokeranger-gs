@@ -8,11 +8,6 @@
 #include "main/code_0205b768.h"
 
 struct Unk020628b4;
-struct Unk02061940 {
-    /* 0 */ u32 mUnk_00_0 : 1;
-    /* 0 */ u32 mUnk_00_1 : 31;
-};
-
 struct Unk020bd32cB {
     /* 0 */ char mUnk_00[0x20];
 };

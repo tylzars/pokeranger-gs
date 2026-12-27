@@ -29,17 +29,3 @@ struct Unkov002_020dfeec {
     /* 0 */ CFieldMapJumpState mUnk_00;
 };
 
-struct Unkov002_020dfaccA {
-    u8 func_ov002_020e3114_inline() {
-        return mUnk_00_0;
-    }
-
-    /* 0 */ u32 mUnk_00_0 : 1;
-    /* 0 */ u32 mUnk_00_1 : 1;
-    /* 0 */ u32 mUnk_00_2 : 1;
-    /* 0 */ u32 mUnk_00_3 : 5;
-    /* 0 */ u32 mUnk_00_8 : 1;
-    /* 0 */ u32 mUnk_00_9 : 1;
-    /* 0 */ u32 mUnk_00_10 : 22;
-};
-

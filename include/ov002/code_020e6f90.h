@@ -7,12 +7,5 @@
 #include "ov002/code_020e58f0.h"
 
 struct Unk02012934;
-struct Unk02012e2cZ;
 class CFieldPartyNpc;
 
-struct Unk02012e2cZ {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 mUnk_08;
-    /* c */ u8 pad_0c[0x10];
-    /* 1c */ struct Unk02010668 *mUnk_1c;
-};

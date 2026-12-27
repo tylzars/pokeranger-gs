@@ -22,7 +22,6 @@ struct Unk02012f04_2 {
 };
 struct Unk01ff8050B;
 struct Unk02012764Z;
-struct Unk02012e2cZ;
 class CFieldPartyNpc;
 class CSkyEnvEffectManage;
 
