@@ -909,16 +909,17 @@ void CSkyPlayer::func_v3() {
 
 void CSkyPlayer::func_ov003_0210d69c() {
     s32 v1;
+    Unk02010668 *v5;
     struct Unk0200da64C *v2;
     Unk0200fe58C *v3;
     CActorDLCell *v4;
 
     CSkyActor::func_v3();
     v1 = mUnk_1e8;
-    if (!((v1 & 0x10) != 0) || !(!(!(!((v1 = (s32) mUnk_1c) == 0 || (v2 = mUnk_10) == 0))))) {
+    if (!((v1 & 0x10) != 0) || !(!(!(!((v5 = mUnk_1c) == 0 || (v2 = mUnk_10) == 0))))) {
         return;
     }
-    v3 = ((Unk02010668 *) v1)->func_0200fe58(v2);
+    v3 = v5->func_0200fe58(v2);
     if (!v3) {
         return;
     }

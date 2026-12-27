@@ -155,8 +155,7 @@ void CCapturePlayer::func_ov003_020e3610(Unkov003_020d11d4C *a1) {
     if (mUnk_44c8->func_ov003_020d40cc()) {
         return;
     }
-    v15 = (Unkov003_020eb7c4 *) (a1->mUnk_01);
-    if (!(((s32) v15 & 0x80) != 0) || !((v15 = mUnk_33ac))) {
+    if (!((a1->mUnk_01 & 0x80) != 0) || !((v15 = mUnk_33ac))) {
         return;
     }
     v16 = v15->mUnk_ed5;

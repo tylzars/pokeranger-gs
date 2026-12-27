@@ -109,7 +109,7 @@ public:
     /* 23a4 */ u8 pad_23a4[0x4];
     /* 23a8 */ s32 mUnk_23a8;
     /* 23ac */ s32 mUnk_23ac;
-    /* 23b0 */ u8 pad_23b0[0x84];
+    /* 23b0 */ u8 mUnk_23b0[0x84];
     /* 2434 */ CCommuFieldUpper *mUnk_2434;
     /* 2438 */ struct UnkStruct_020ea1a0 mUnk_2438[4];
     /* 50b8 */ CFieldPartyManage mUnk_50b8[4];

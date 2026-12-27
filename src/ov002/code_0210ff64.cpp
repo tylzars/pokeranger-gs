@@ -260,7 +260,7 @@ s32 CCommuContext::func_ov002_0211050c(struct Unk020031ac a1, s32 a2, s32 a3) {
 }
 
 Unk0203f4a8 *CCommuContext::func_v31() {
-    return (Unk0203f4a8 *) (((s32) this) + 0x23b0);
+    return (Unk0203f4a8 *) mUnk_23b0;
 }
 
 static inline BOOL func_ov002_02110668_inline2() {
