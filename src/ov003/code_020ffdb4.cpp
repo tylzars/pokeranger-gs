@@ -168,7 +168,7 @@ s32 CSkyScene::UpdateContext(CSkyContext *context, s32 unused) {
     context->Update(1);
     afterState = mUnk_10;
     if (afterState) {
-        afterState->func_v2(context, 1);
+        afterState->UpdateAfterContext(context, 1);
     }
     s32 stateId = context->mNextState;
     if (stateId != SKY_STATE_NONE) {

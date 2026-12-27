@@ -118,7 +118,7 @@ class CSkyState {
 public:
     virtual void Enter(CStaffrollContext *context) = 0;
     virtual void Proc(class CSkyContext *context, s32 frames) = 0;
-    virtual void func_v2(class CSkyContext *context, s32 frames) {}
+    virtual void UpdateAfterContext(class CSkyContext *context, s32 frames) {}
     virtual void Draw() = 0;
     virtual void UpdateAfterVBlank() {}
     virtual void Leave(class CSkyContext *a1) = 0;

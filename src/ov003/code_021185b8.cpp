@@ -151,7 +151,7 @@ s32 CStaffrollScene::func_ov003_02118a6c(CStaffrollContext *a1, s32 a2) {
     a1->Update(1);
     v4 = mUnk_10;
     if (v4) {
-        v4->func_v2(a1, 1);
+        v4->UpdateAfterContext(a1, 1);
     }
     s32 v5 = a1->mNextState;
     if (v5 != SKY_STATE_NONE) {
