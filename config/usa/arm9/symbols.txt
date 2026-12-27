@@ -5831,8 +5831,8 @@ data_020aa750 kind:bss addr:0x020aa750
 data_020aa770 kind:bss(size=0x30) addr:0x020aa770
 data_020aa7a0 kind:bss addr:0x020aa7a0
 @2462 kind:bss(size=0xc) addr:0x020aa7a4 local
-data_020aa7b0 kind:bss addr:0x020aa7b0
-data_020aa7bc kind:bss addr:0x020aa7bc
+data_020aa7b0 kind:bss(size=0x9) addr:0x020aa7b0
+@2462 kind:bss(size=0xc) addr:0x020aa7bc local
 @5538 kind:bss addr:0x020aa7c8 local
 data_020aa7d4 kind:bss(size=0x830) addr:0x020aa7d4
 data_020ab004 kind:bss addr:0x020ab004
