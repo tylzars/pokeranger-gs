@@ -188,7 +188,7 @@ void Unkov028_020db9d8::func_ov028_020dbb7c() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl3 & ~4 | 0x18) << 8;
 }
 
-static inline BOOL func_ov028_020dbc7c_inline(const UnkS16x4 *a0, s16 a1, s16 a2) {
+static inline BOOL IsInDemoMenuRect(const UnkS16x4 *a0, s16 a1, s16 a2) {
     if (a1 >= a0->mUnk_00 && a1 < (s16) (a0->mUnk_00 + a0->mUnk_04) && a2 >= a0->mUnk_02 &&
         a2 < (s16) (a0->mUnk_02 + a0->mUnk_06)) {
         return TRUE;
@@ -196,17 +196,17 @@ static inline BOOL func_ov028_020dbc7c_inline(const UnkS16x4 *a0, s16 a1, s16 a2
     return FALSE;
 }
 
-static inline s32 func_ov028_020dbc7c_inline2(Unkov028_020db9d8 *a0) {
+static inline s32 GetDemoMenuSelectedIndex(Unkov028_020db9d8 *a0) {
     return a0->mUnk_28c;
 }
 
-static inline s32 func_ov028_020dbc7c_inline3(const UnkS16x4 *a0) {
+static inline s32 GetDemoMenuRectX(const UnkS16x4 *a0) {
     return a0->mUnk_00;
 }
 
 s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
     CTouchPanel *t = gTouchInput.GetTouchPanel();
-    s32 v1 = func_ov028_020dbc7c_inline2(this);
+    s32 v1 = GetDemoMenuSelectedIndex(this);
     SoundManager *v3 = &gSoundManager;
     CPadKey *v4 = &gKeyInput.mPad;
     s32 v2 = 0;
@@ -218,7 +218,7 @@ s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
 
         for (i = 0; i < 3; i++) {
             if (mUnk_21c[i].mUnk_00 == 1) {
-                if (func_ov028_020dbc7c_inline(mUnk_21c[i].mUnk_04, x, y) == TRUE) {
+                if (IsInDemoMenuRect(mUnk_21c[i].mUnk_04, x, y) == TRUE) {
                     mUnk_28c = i;
                     v2 = 1;
                     break;
@@ -250,7 +250,7 @@ s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
         v3->StartSeqArc(0xe3);
         u16 *p = mUnk_234.mScreenFile.GetRawData();
         const struct UnkS16x4 *r = mUnk_21c[mUnk_28c].mUnk_04;
-        p += (func_ov028_020dbc7c_inline3(r) >> 3) + r->mUnk_02 * 4;
+        p += (GetDemoMenuRectX(r) >> 3) + r->mUnk_02 * 4;
         for (s32 i = 0; i < mUnk_21c[mUnk_28c].mUnk_04->mUnk_06 >> 3; i++) {
             for (s32 j = 0; j < mUnk_21c[mUnk_28c].mUnk_04->mUnk_04 >> 3; j++) {
                 p[j] = (p[j] & 0xfff) + 0xb000;
