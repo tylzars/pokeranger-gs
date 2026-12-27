@@ -58,11 +58,11 @@ struct Unkov028_020dd714 {
     /* 058 */ s32 mUnk_58;
     /* 05c */ s32 mUnk_5c;
     /* 060 */ s32 mUnk_60;
-    /* 064 */ u8 mUnk_64[0x40];
-    /* 0a4 */ struct UnkS32x12 mUnk_a4;
-    /* 0d4 */ u8 mUnk_d4[0x30];
+    /* 064 */ MtxFx44 mUnk_64;
+    /* 0a4 */ MtxFx43 mUnk_a4;
+    /* 0d4 */ MtxFx43 mUnk_d4;
     /* 104 */ struct Vec3 *mUnk_104;
-    /* 108 */ u8 mUnk_108[0xc];
+    /* 108 */ Vec3 mUnk_108;
     /* 114 */ s32 mUnk_114;
     /* 118 */ s32 mUnk_118;
 };

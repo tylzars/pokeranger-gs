@@ -12,7 +12,7 @@
 
 void Unkov028_020dd714::func_ov028_020d2e74(s32 a1, Vec3 *a2) {
     mUnk_00 = mUnk_00 | 1;
-    MTX_PerspectiveW(0x800, 0xddb, 0x1555, 0x1000, 0x800000, 0x1000, (MtxFx44 *) mUnk_64);
+    MTX_PerspectiveW(0x800, 0xddb, 0x1555, 0x1000, 0x800000, 0x1000, &mUnk_64);
     mUnk_30.x = 0;
     mUnk_30.y = 0;
     mUnk_30.z = 0;
@@ -88,10 +88,10 @@ void Unkov028_020dd714::func_ov028_020d2fd4() {
     mUnk_3c.x = FX_Mul(sinRoll, cosTurn);
     mUnk_3c.y = cosRoll;
     mUnk_3c.z = -FX_Mul(sinRoll, sinTurn);
-    func_0207182c(&mUnk_24, &mUnk_3c, mUnk_104, (MtxFx43 *) &mUnk_a4);
-    func_0207112c((const MtxFx43 *) &mUnk_a4, (MtxFx43 *) mUnk_d4);
+    func_0207182c(&mUnk_24, &mUnk_3c, mUnk_104, &mUnk_a4);
+    func_0207112c(&mUnk_a4, &mUnk_d4);
     VEC_Subtract(mUnk_104, &mUnk_24, &mUnk_48);
-    VEC_Normalize(&mUnk_48, (Vec3 *) mUnk_108);
+    VEC_Normalize(&mUnk_48, &mUnk_108);
 }
 
 void func_ov028_020d31b0(s32 a0) {
