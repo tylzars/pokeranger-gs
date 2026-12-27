@@ -381,7 +381,7 @@ void CSkyPlayer::func_ov003_0210c5ac() {
 }
 
 void CSkyPlayer::func_ov003_0210c6e4(s32 a1) {
-    s32 *t = (s32 *) (mUnk_890 == 1 ? data_ov003_0211d350 : data_ov003_0211d324);
+    const UnkU8x2 **t = mUnk_890 == 1 ? data_ov003_0211d350 : data_ov003_0211d324;
     mUnk_8a0 = a1;
     mUnk_8a8 = 0;
     mUnk_8a4 = -1;
@@ -409,7 +409,7 @@ void CSkyPlayer::func_ov003_0210c724() {
         } else {
             mUnk_8a8 = v2;
         }
-        func_ov003_0210c870((s32) v1);
+        func_ov003_0210c870(v1);
         return;
     }
     v3 = mUnk_8a4;
@@ -438,27 +438,20 @@ void CSkyPlayer::func_ov003_0210c724() {
             }
         } while (v5 < v7);
     }
-    func_ov003_0210c870((s32) v4);
+    func_ov003_0210c870(v4);
 }
 
-struct Unkov003_0210c870B {
-    /* 0 */ u8 mUnk_00_0 : 5;
-    /* 0 */ u8 mUnk_00_5 : 3;
-    /* 1 */ u8 mUnk_01_0 : 3;
-};
-
-void CSkyPlayer::func_ov003_0210c870(s32 a1) {
+void CSkyPlayer::func_ov003_0210c870(const UnkU8x2 *v2) {
     CSkyPlayer *v1 = this;
-    struct Unkov003_0210c870B *v2 = (Unkov003_0210c870B *) a1;
 
-    if (v1->mUnk_8a8 < v2[0].mUnk_00_0) {
+    if (v1->mUnk_8a8 < (s32) ((u32) (v2[0].mUnk_00 << 0x1b) >> 0x1b)) {
         v1->mUnk_1e8 &= ~0x1000000;
     } else {
-        v1->mUnk_8a8 = v2[0].mUnk_00_0 - 1;
+        v1->mUnk_8a8 = ((u32) (v2[0].mUnk_00 << 0x1b) >> 0x1b) - 1;
         v1->mUnk_1e8 |= 0x1000000;
     }
-    v1->func_v5(1 << v2[v1->mUnk_8a8 + 1].mUnk_00_0, 0);
-    if ((v2[v1->mUnk_8a8 + 1].mUnk_01_0 & 2) != 0) {
+    v1->func_v5(1 << ((u32) (v2[v1->mUnk_8a8 + 1].mUnk_00 << 0x1b) >> 0x1b), 0);
+    if (((u32) (v2[v1->mUnk_8a8 + 1].mUnk_01 << 0x1d) >> 0x1d & 2) != 0) {
         v1->func_02010968(0);
     } else {
         v1->func_02010968(0x8000);
