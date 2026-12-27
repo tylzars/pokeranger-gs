@@ -51,7 +51,7 @@ void CFieldPartyNpcManage::PlaceAt(struct Vec2 *position) {
             SetFollowTargets(npc);
             npc->SetPosition(position);
             npc->SetFacingAngle(0x4000);
-            npc->mUnk_a20 = npc->mUnk_a20 | 4;
+            npc->mFollowFlags = npc->mFollowFlags | 4;
             hasNext = iterator.mIndex >= 0;
         } while (hasNext != 0);
     }
@@ -168,8 +168,8 @@ s32 CFieldPartyNpcManage::SetAbsorbing(s32 isAbsorbing) {
     }
     do {
         npc = (CFieldPartyNpc *) iterator.Next();
-        npc->mUnk_a1c = isAbsorbing;
-        npc->mUnk_a20 = 0;
+        npc->mIsAbsorbing = isAbsorbing;
+        npc->mFollowFlags = 0;
         if (isAbsorbing == 0) {
             npc->Enable();
             if (!npc->mFollowTrail.mLeader) {
@@ -194,7 +194,7 @@ BOOL CFieldPartyNpcManage::IsAbsorbPending() {
     hasMember = iterator.mIndex >= 0;
     if (hasMember != 0) {
         do {
-            if ((((CFieldPartyNpc *) iterator.Next())->mUnk_a20 & 2) == 0) {
+            if ((((CFieldPartyNpc *) iterator.Next())->mFollowFlags & 2) == 0) {
                 return TRUE;
             }
             hasNext = iterator.mIndex >= 0;
@@ -212,7 +212,7 @@ BOOL CFieldPartyNpcManage::IsReleasePending() {
     hasMember = iterator.mIndex >= 0;
     if (hasMember != 0) {
         do {
-            if ((((CFieldPartyNpc *) iterator.Next())->mUnk_a20 & 1) == 0) {
+            if ((((CFieldPartyNpc *) iterator.Next())->mFollowFlags & 1) == 0) {
                 return TRUE;
             }
             hasNext = iterator.mIndex >= 0;

@@ -52,7 +52,7 @@ void CCommuFieldAuthoringEventState::Enter(CFieldContext *contextArg) {
     CFieldContext *context = contextArg;
     struct CommuPlayerState *state;
 
-    mUsesFade = context->mUnk_21ac;
+    mUsesFade = context->mScriptUsesFade;
     mState = 1;
     context->mActiveFlags = 0xcb2cf;
     mScriptRunner.Init(mScriptStack, 0x80);

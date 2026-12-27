@@ -233,7 +233,7 @@ public:
     /* 0054 */ BOOL mNeedsSeveralPokemon;
     /* 0058 */ BOOL mIsOthersSwitchPending;
     /* 005c */ BOOL mIsPokemonTouched;
-    /* 0060 */ s32 mUnk_60;
+    /* 0060 */ BOOL mJumpsTargetToOn;
     /* 0064 */ BOOL mUsesGroupEffectFade;
     /* 0068 */ BOOL mUsesSingleScreenFade;
     /* 006c */ BOOL mUsesShadow;

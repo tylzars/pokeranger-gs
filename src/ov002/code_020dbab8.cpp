@@ -88,7 +88,7 @@
 CFieldTargetClearState gFieldTargetClearState;
 
 CFieldTargetClearState::CFieldTargetClearState()
-    : mNeedsSeveralPokemon(FALSE), mIsOthersSwitchPending(FALSE), mIsPokemonTouched(FALSE), mUnk_60(0),
+    : mNeedsSeveralPokemon(FALSE), mIsOthersSwitchPending(FALSE), mIsPokemonTouched(FALSE), mJumpsTargetToOn(FALSE),
       mPokemonCount(0), mEventActorCount(0), mFadeLevel(0), mClearStep(0), mIsFadedOut(TRUE), mSelectedPokemon(NULL),
       mTargetObject(NULL) {}
 
@@ -1022,7 +1022,7 @@ void CFieldTargetClearState::ResetWork() {
     mIsFadedOut = FALSE;
     mUsesGroupEffectFade = FALSE;
     mUsesSingleScreenFade = FALSE;
-    mUnk_60 = 0;
+    mJumpsTargetToOn = FALSE;
     mUsesShadow = TRUE;
     hitShake = &mWork.mEffects.mShakes[2];
     hitShake->mAmplitude = 1;
@@ -1516,7 +1516,7 @@ void CFieldTargetClearState::FinishTargetClear() {
     }
     mSkillActorDataManage.Release();
     mActorDataLoader.UnloadFile();
-    if (mUnk_60 == 1) {
+    if (mJumpsTargetToOn == TRUE) {
         mTargetObject->JumpToOn();
     } else {
         mTargetObject->ResetState(-1);

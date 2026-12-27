@@ -23,344 +23,344 @@
 #include "unk_virtuals.h"
 #include "main/code_02010000.h"
 
-ScriptSyscallFunc data_ov002_021260c0[8] = {
-    (ScriptSyscallFunc) func_ov002_0211f8b4,
-    (ScriptSyscallFunc) func_ov002_0211f90c,
-    (ScriptSyscallFunc) func_ov002_0211f93c,
-    (ScriptSyscallFunc) func_ov002_0211f994,
+ScriptSyscallFunc gCommuSyscalls[8] = {
+    (ScriptSyscallFunc) SendFieldSignalSyscall,
+    (ScriptSyscallFunc) GetStartMemberCountSyscall,
+    (ScriptSyscallFunc) GetOwnStartMemberIndexSyscall,
+    (ScriptSyscallFunc) StopPlayerAndSetFacingSyscall,
     NULL,
     NULL,
     NULL,
     NULL,
 };
 
-s32 func_ov002_0211f2f8(struct UnkS32x3 *a0) {
-    s32 v1;
-    s32 v2;
-    FieldCamera *v3;
-    Vec2 sp0;
+s32 MoveCameraTwinSyscall(struct UnkS32x3 *args) {
+    s32 frames;
+    s32 pointY;
+    FieldCamera *camera;
+    Vec2 target;
 
-    v1 = a0->mUnk_08;
-    v2 = a0->mUnk_04;
-    v3 = &gFieldContext->mCamera;
-    sp0.mX = a0->mUnk_00 << 0xc;
-    sp0.mY = (v2 << 0xc);
-    v3->MoveTo(sp0, v1);
+    frames = args->mUnk_08;
+    pointY = args->mUnk_04;
+    camera = &gFieldContext->mCamera;
+    target.mX = args->mUnk_00 << 0xc;
+    target.mY = (pointY << 0xc);
+    camera->MoveTo(target, frames);
     return 0;
 }
 
-s32 func_ov002_0211f340(struct UnkS32x3 *a0) {
-    s32 v1 = a0->mUnk_00;
-    s32 v2 = a0->mUnk_04;
-    s32 v3 = a0->mUnk_08;
-    CActor *v4 = GetTargetClearObject();
-    Vec2 pos = *(v4->GetPosition());
-    Vec2 out;
+s32 MoveCameraToTargetSyscall(struct UnkS32x3 *args) {
+    s32 offsetX = args->mUnk_00;
+    s32 offsetY = args->mUnk_04;
+    s32 frames = args->mUnk_08;
+    CActor *target = GetTargetClearObject();
+    Vec2 targetPosition = *(target->GetPosition());
+    Vec2 position;
 
-    out.mX = pos.mX + (v1 << 0xc);
-    out.mY = pos.mY + (v2 << 0xc);
-    gFieldContext->mCamera.MoveTo(*&out, v3);
+    position.mX = targetPosition.mX + (offsetX << 0xc);
+    position.mY = targetPosition.mY + (offsetY << 0xc);
+    gFieldContext->mCamera.MoveTo(*&position, frames);
     return 0;
 }
 
-s32 func_ov002_0211f3a4(void) {
-    s32 v1;
-    FieldCamera *v2;
-    s32 v3;
+s32 IsCameraMovingTwinSyscall(void) {
+    BOOL isMoving;
+    FieldCamera *camera;
+    BOOL isStill;
 
-    v1 = 1;
-    v2 = &gFieldContext->mCamera;
-    if (!v2) {
-        return v1;
+    isMoving = TRUE;
+    camera = &gFieldContext->mCamera;
+    if (!camera) {
+        return isMoving;
     }
-    v3 = v2->mMoveFrameCount == 0;
-    if (v3 == 1) {
-        v1 = 0;
+    isStill = camera->mMoveFrameCount == 0;
+    if (isStill == TRUE) {
+        isMoving = FALSE;
     }
-    return v1;
+    return isMoving;
 }
 
-s32 func_ov002_0211f3d8(void) {
-    FieldCamera *v1;
-    CActor *v2;
-    s32 v3;
-    s32 v4;
-    Vec2 sp0;
+s32 MoveCameraToPlayerSyscall(void) {
+    FieldCamera *camera;
+    CActor *player;
+    s32 x;
+    s32 y;
+    Vec2 position;
 
-    v1 = &gFieldContext->mCamera;
-    if (v1) {
-        v2 = FindTargetClearScriptActor(-1);
-        if (v2) {
-            v3 = v2->GetPosition()->mX >> 0xc;
-            v4 = v2->GetPosition()->mY >> 0xc;
-            sp0.mX = v3 << 0xc;
-            sp0.mY = (v4 << 0xc);
-            v1->MoveTo(sp0, 0x1e);
+    camera = &gFieldContext->mCamera;
+    if (camera) {
+        player = FindTargetClearScriptActor(-1);
+        if (player) {
+            x = player->GetPosition()->mX >> 0xc;
+            y = player->GetPosition()->mY >> 0xc;
+            position.mX = x << 0xc;
+            position.mY = (y << 0xc);
+            camera->MoveTo(position, 0x1e);
         }
     }
     return 0;
 }
 
-s32 func_ov002_0211f45c(struct UnkS32x4 *a0) {
-    s32 v1 = a0->mUnk_04;
-    s32 v2 = a0->mUnk_08;
-    s32 v3 = a0->mUnk_0c;
-    CActor *v4 = GetTargetClearPokemon(a0->mUnk_00);
-    Vec2 v5 = *(v4->GetPosition());
-    Vec2 v6;
+s32 MoveCameraToClearPokemonSyscall(struct UnkS32x4 *args) {
+    s32 offsetX = args->mUnk_04;
+    s32 offsetY = args->mUnk_08;
+    s32 frames = args->mUnk_0c;
+    CActor *pokemon = GetTargetClearPokemon(args->mUnk_00);
+    Vec2 pokemonPosition = *(pokemon->GetPosition());
+    Vec2 position;
 
-    v6.mX = v5.mX + (v1 << 0xc);
-    v6.mY = v5.mY + (v2 << 0xc);
-    gFieldContext->mCamera.MoveTo(*&v6, v3);
+    position.mX = pokemonPosition.mX + (offsetX << 0xc);
+    position.mY = pokemonPosition.mY + (offsetY << 0xc);
+    gFieldContext->mCamera.MoveTo(*&position, frames);
     return 0;
 }
 
-s32 func_ov002_0211f4c8(void) {
+s32 StartClearPokemonStreamsSyscall(void) {
     gFieldTargetClearState.QueuePokemonStreams();
     gFieldTargetClearState.PlayNextStream();
     return 0;
 }
 
-s32 func_ov002_0211f4e8(void) {
-    s32 v1;
+s32 UpdateClearPokemonStreamsSyscall(void) {
+    BOOL isPlaying;
 
-    v1 = 1;
-    if (gFieldTargetClearState.PlayNextStream() == 1) {
-        v1 = 0;
+    isPlaying = TRUE;
+    if (gFieldTargetClearState.PlayNextStream() == TRUE) {
+        isPlaying = FALSE;
     }
-    return v1;
+    return isPlaying;
 }
 
-s32 func_ov002_0211f50c(struct UnkS32x3 *a0) {
-    gFieldTargetClearState.SetPokemonAnim(a0->mUnk_00, a0->mUnk_04);
+s32 SetClearPokemonAnimSyscall(struct UnkS32x3 *args) {
+    gFieldTargetClearState.SetPokemonAnim(args->mUnk_00, args->mUnk_04);
     return 0;
 }
 
-s32 func_ov002_0211f528(s32 *a0) {
-    s32 v1;
-    CActor *v2;
+s32 SetTargetAnimSyscall(s32 *args) {
+    s32 animId;
+    CActor *target;
 
-    v1 = *a0;
-    v2 = GetTargetClearObject();
-    if (v2) {
-        v2->SetAnim(v1, 0);
+    animId = *args;
+    target = GetTargetClearObject();
+    if (target) {
+        target->SetAnim(animId, FALSE);
     }
     return 0;
 }
 
-s32 func_ov002_0211f558(void) {
-    s32 v1;
-    CActor *v2;
-    s32 v3;
+s32 IsTargetAnimPlayingSyscall(void) {
+    BOOL isPlaying;
+    CActor *target;
+    BOOL isEnded;
 
-    v1 = 0;
-    v2 = GetTargetClearObject();
-    if (v2) {
-        v3 = v2->mAnimPlayer.mCommandPos == 0;
-        if (v3 == 0) {
-            v1 = 1;
+    isPlaying = FALSE;
+    target = GetTargetClearObject();
+    if (target) {
+        isEnded = target->mAnimPlayer.mCommandPos == 0;
+        if (isEnded == FALSE) {
+            isPlaying = TRUE;
         }
     }
-    return v1;
+    return isPlaying;
 }
 
-s32 func_ov002_0211f58c(s32 *a0) {
-    __typeof__(gFieldTargetClearState) *gp;
+s32 RequestTargetJumpToOnSyscall(s32 *args) {
+    __typeof__(gFieldTargetClearState) *clearState;
 
-    gp = &gFieldTargetClearState;
-    if (*a0 == 0) {
-        gp->mUnk_60 = 1;
+    clearState = &gFieldTargetClearState;
+    if (*args == 0) {
+        clearState->mJumpsTargetToOn = TRUE;
     }
     return 0;
 }
 
-s32 func_ov002_0211f5ac(s32 *a0) {
-    gFieldTargetClearState.SetPokemonAnim(*a0, 8);
+s32 StartClearPokemonSkillSyscall(s32 *args) {
+    gFieldTargetClearState.SetPokemonAnim(*args, 8);
     return 0;
 }
 
-s32 func_ov002_0211f5cc(void) {
-    s32 r;
-    s32 v1;
-    CFieldTargetClearState *d;
+s32 UpdateClearSkillSettleSyscall(void) {
+    BOOL isSettling;
+    s32 settledCount;
+    CFieldTargetClearState *clearState;
     s32 i;
-    v1 = 0;
-    r = 1;
-    d = &gFieldTargetClearState;
+    settledCount = 0;
+    isSettling = TRUE;
+    clearState = &gFieldTargetClearState;
     for (i = 0; i < 7; i++) {
-        if (d->UpdateSkillSettle(i) == 1) {
-            v1++;
+        if (clearState->UpdateSkillSettle(i) == TRUE) {
+            settledCount++;
         }
     }
-    if (v1 == 7) {
-        r = 0;
+    if (settledCount == 7) {
+        isSettling = FALSE;
     }
-    return r;
+    return isSettling;
 }
 
-s32 func_ov002_0211f614(s32 a0, s32 a1, s32 a2) {
-    gFieldTargetClearState.StartPokemonExit(a1, a2);
+s32 StartClearPokemonExitSyscall(s32 args, s32 argCount, s32 extra) {
+    gFieldTargetClearState.StartPokemonExit(argCount, extra);
     return 0;
 }
 
-s32 func_ov002_0211f62c(void) {
-    return gFieldTargetClearState.UpdatePokemonExit() != 1;
+s32 UpdateClearPokemonExitSyscall(void) {
+    return gFieldTargetClearState.UpdatePokemonExit() != TRUE;
 }
 
-s32 func_ov002_0211f64c(s32 *a0) {
-    gFieldTargetClearState.StartClearFade(*a0);
+s32 StartClearFadeSyscall(s32 *args) {
+    gFieldTargetClearState.StartClearFade(*args);
     return 0;
 }
 
-s32 func_ov002_0211f668(void) {
-    CFieldTargetClearState *v1;
-    CFieldTargetObject *v2;
-    CFieldTargetObject *v3;
-    CFieldTargetObject *v4;
+s32 DisableTargetSyscall(void) {
+    CFieldTargetClearState *clearState;
+    CFieldTargetObject *shapeTarget;
+    CFieldTargetObject *flagTarget;
+    CFieldTargetObject *disableTarget;
 
-    v1 = &gFieldTargetClearState;
-    v2 = v1->mTargetObject;
-    if (v2->mEnabled != 0) {
-        v2->mBlockShape.mUnk_18 = v2->mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
+    clearState = &gFieldTargetClearState;
+    shapeTarget = clearState->mTargetObject;
+    if (shapeTarget->mEnabled != FALSE) {
+        shapeTarget->mBlockShape.mUnk_18 = shapeTarget->mBlockShape.mUnk_18 & ~FIELD_SHAPE_ENABLED;
     }
-    v2->mIsBlockShapeEnabled = 0;
-    v3 = v1->mTargetObject;
-    v3->mUnk_7dc = v3->mUnk_7dc & ~2;
-    v4 = v1->mTargetObject;
-    v4->Disable();
+    shapeTarget->mIsBlockShapeEnabled = FALSE;
+    flagTarget = clearState->mTargetObject;
+    flagTarget->mUnk_7dc = flagTarget->mUnk_7dc & ~2;
+    disableTarget = clearState->mTargetObject;
+    disableTarget->Disable();
     return 0;
 }
 
-s32 func_ov002_0211f6c4(void) {
-    CFieldTargetObject *v1;
-    CFieldWildPokemon *v2;
+s32 ShowLinkedPokemonSyscall(void) {
+    CFieldTargetObject *target;
+    CFieldWildPokemon *pokemon;
 
-    v1 = gFieldTargetClearState.mTargetObject;
-    if (!v1) {
+    target = gFieldTargetClearState.mTargetObject;
+    if (!target) {
         return 0;
     }
-    v2 = gFieldContext->mWildPokemonManage->GetActor(v1->mUnk_85c);
-    v2->SetPosition(v1->GetPosition());
-    v2->StartAction(POKEMON_ACTION_NONE);
-    v2->SetAnim(0x4000000, 0);
-    v2->Enable();
-    v2->mIsShown = 1;
-    v2->mUnk_7dc = v2->mUnk_7dc | 0x40;
-    v2->SetFacingAngle(0);
+    pokemon = gFieldContext->mWildPokemonManage->GetActor(target->mUnk_85c);
+    pokemon->SetPosition(target->GetPosition());
+    pokemon->StartAction(POKEMON_ACTION_NONE);
+    pokemon->SetAnim(0x4000000, FALSE);
+    pokemon->Enable();
+    pokemon->mIsShown = TRUE;
+    pokemon->mUnk_7dc = pokemon->mUnk_7dc | 0x40;
+    pokemon->SetFacingAngle(0);
     return 0;
 }
 
-s32 func_ov002_0211f788(void) {
-    CFieldTargetObject *v1;
-    CFieldWildPokemon *v2;
-    s32 v3;
+s32 UpdateLinkedPokemonAnimSyscall(void) {
+    CFieldTargetObject *target;
+    CFieldWildPokemon *pokemon;
+    BOOL isEnded;
 
-    v1 = gFieldTargetClearState.mTargetObject;
-    if (!v1) {
+    target = gFieldTargetClearState.mTargetObject;
+    if (!target) {
         return 0;
     }
-    v2 = gFieldContext->mWildPokemonManage->GetActor(v1->mUnk_85c);
-    v3 = v2->mAnimPlayer.mCommandPos == 0;
-    if (v3 == 0) {
+    pokemon = gFieldContext->mWildPokemonManage->GetActor(target->mUnk_85c);
+    isEnded = pokemon->mAnimPlayer.mCommandPos == 0;
+    if (isEnded == FALSE) {
         return 1;
     }
-    v2->SetActKind(POKEMON_ACT_NORMAL);
+    pokemon->SetActKind(POKEMON_ACT_NORMAL);
     return 0;
 }
 
-s32 func_ov002_0211f7ec(s32 *a0) {
-    CFieldTargetObject *v1;
+s32 SetLinkedPokemonSortOffsetSyscall(s32 *args) {
+    CFieldTargetObject *target;
 
-    v1 = gFieldTargetClearState.mTargetObject;
-    if (v1 == 0) {
+    target = gFieldTargetClearState.mTargetObject;
+    if (target == NULL) {
         return 0;
     }
-    (gFieldContext->mWildPokemonManage->GetActor(v1->mUnk_85c))->mSortOffsetY = *a0;
+    (gFieldContext->mWildPokemonManage->GetActor(target->mUnk_85c))->mSortOffsetY = *args;
     return 0;
 }
 
-s32 func_ov002_0211f838(void) {
+s32 DisableClearShadowSyscall(void) {
     gFieldTargetClearState.DisableShadow();
     return 0;
 }
 
-s32 func_ov002_0211f850(s32 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 IsActorMissingOrDisabledSyscall(s32 *args) {
+    s32 objectId;
+    BOOL isGone;
+    BOOL isDisabled;
 
-    v1 = *a0;
-    v2 = 0;
-    if (FindTargetClearScriptActor(v1)) {
-        v3 = 1;
-        if ((gSaveData.mBlock->mUnk_1ce8[gSaveData.mWordOffset] & (1 << (u16) v1)) == 0) {
-            v3 = 0;
+    objectId = *args;
+    isGone = FALSE;
+    if (FindTargetClearScriptActor(objectId)) {
+        isDisabled = TRUE;
+        if ((gSaveData.mBlock->mUnk_1ce8[gSaveData.mWordOffset] & (1 << (u16) objectId)) == 0) {
+            isDisabled = FALSE;
         }
-        if (v3 != 0) {
-            v2 = 1;
+        if (isDisabled != FALSE) {
+            isGone = TRUE;
         }
     } else {
-        v2 = 1;
+        isGone = TRUE;
     }
-    return v2;
+    return isGone;
 }
 
-s32 func_ov002_0211f8b4(s32 *a0) {
-    CCommuDataManager *v1;
-    s32 v2;
+s32 SendFieldSignalSyscall(s32 *args) {
+    CCommuDataManager *commuData;
+    s32 aid;
 
-    v1 = gCommuDataManager;
-    v2 = v1->GetAid();
-    if (v1 && v1->GetPlayerCommandGroup(v2 & 0xff) == 1) {
-        v1->SendFieldSignal(*a0);
+    commuData = gCommuDataManager;
+    aid = commuData->GetAid();
+    if (commuData && commuData->GetPlayerCommandGroup(aid & 0xff) == 1) {
+        commuData->SendFieldSignal(*args);
     }
     return 0;
 }
 
-s32 func_ov002_0211f90c(void) {
-    s32 v1;
+s32 GetStartMemberCountSyscall(void) {
+    s32 count;
 
-    v1 = 0;
-    for (s32 v3 = 0; v3 < 4; v3++) {
-        if ((gCommuData.mStartMemberMask & (1 << v3)) != 0) {
-            v1++;
+    count = 0;
+    for (s32 i = 0; i < 4; i++) {
+        if ((gCommuData.mStartMemberMask & (1 << i)) != 0) {
+            count++;
         }
     }
-    return v1;
+    return count;
 }
 
-s32 func_ov002_0211f93c(void) {
-    s32 v5;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    CCommuDataManager *v1;
+s32 GetOwnStartMemberIndexSyscall(void) {
+    s32 aid;
+    s32 ownAid;
+    s32 ownIndex;
+    s32 memberMask;
+    CCommuDataManager *commuData;
 
-    v1 = gCommuDataManager;
-    v2 = v1->GetAid();
-    v3 = 0;
-    v4 = gCommuData.mStartMemberMask;
-    v5 = 0;
+    commuData = gCommuDataManager;
+    ownAid = commuData->GetAid();
+    ownIndex = 0;
+    memberMask = gCommuData.mStartMemberMask;
+    aid = 0;
     do {
-        if (v5 != v2) {
-            if ((v4 & (1 << v5)) != 0) {
-                v3++;
+        if (aid != ownAid) {
+            if ((memberMask & (1 << aid)) != 0) {
+                ownIndex++;
             }
-            v5++;
+            aid++;
         } else {
             break;
         }
-    } while (v5 < 4);
-    return v3;
+    } while (aid < 4);
+    return ownIndex;
 }
 
-s32 func_ov002_0211f994(s32 *a0) {
-    CFieldPlayer *v2;
+s32 StopPlayerAndSetFacingSyscall(s32 *args) {
+    CFieldPlayer *player;
 
-    v2 = gFieldContext->GetPlayer(-1);
-    if (v2 != 0) {
-        v2->StopMoving();
-        v2->SetFacingAngle((u16) *a0);
+    player = gFieldContext->GetPlayer(-1);
+    if (player != NULL) {
+        player->StopMoving();
+        player->SetFacingAngle((u16) *args);
     }
     return 0;
 }

@@ -257,8 +257,8 @@ public:
 
     /* 8e4 */ char mTouchFunction[0x20];
     /* 904 */ CFieldFollowTrail mFollowTrail;
-    /* a1c */ s32 mUnk_a1c;
-    /* a20 */ s32 mUnk_a20;
+    /* a1c */ BOOL mIsAbsorbing;
+    /* a20 */ s32 mFollowFlags;
     /* a24 */ s32 mUnk_a24;
 };
 
@@ -934,7 +934,7 @@ public:
     /* 2184 */ struct CPlayerGauge *mPlayerGauge;
     /* 2188 */ s32 mChapterMessageFileId;
     /* 218c */ s8 mScriptFunction[0x20];
-    /* 21ac */ s32 mUnk_21ac;
+    /* 21ac */ BOOL mScriptUsesFade;
     /* 21b0 */ s32 mUnk_21b0;
     /* 21b4 */ s32 mScriptArg;
     /* 21b8 */ s32 mUnk_21b8;

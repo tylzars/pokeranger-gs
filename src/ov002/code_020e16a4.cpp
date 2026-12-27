@@ -86,7 +86,7 @@ void CFieldAuthoringEventState::Enter(CFieldContext *context) {
         mPartyPokemonIds[i] = -1;
         mPartyObjectIds[i] = -1;
     }
-    mUsesFade = context->mUnk_21ac;
+    mUsesFade = context->mScriptUsesFade;
     Vec2 cameraOffset = context->mCamera.mOffset;
     BOOL isFadedOut = gScreenFaders.IsFadedOut(0);
     if (isFadedOut == TRUE || mUsesFade == FALSE) {

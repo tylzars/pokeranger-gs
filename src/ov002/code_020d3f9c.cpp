@@ -1880,7 +1880,7 @@ void *CFieldContext::GetState(s32 stateId) {
 s32 CFieldContext::SetScriptFunction(const char *name, BOOL isScriptArg, s32 scriptValue) {
     ClearScriptFunction();
     MI_CpuCopy8(name, mScriptFunction, GetStringLength(name));
-    mUnk_21ac = isScriptArg;
+    mScriptUsesFade = isScriptArg;
     mUnk_21b0 = scriptValue;
     return 1;
 }
@@ -1891,7 +1891,7 @@ s8 *CFieldContext::GetScriptFunction() {
 
 void CFieldContext::ClearScriptFunction() {
     MI_CpuFill8(mScriptFunction, 0, 0x20);
-    mUnk_21ac = 1;
+    mScriptUsesFade = TRUE;
 }
 
 typedef s32 (*FN)(...);

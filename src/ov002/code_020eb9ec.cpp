@@ -39,8 +39,8 @@ CFieldPartyNpc::CFieldPartyNpc() {
     mFollowTrail.mFollowedActor = NULL;
     mFollowTrail.mLeaderOffset.mX = 0;
     mFollowTrail.mLeaderOffset.mY = 0;
-    mUnk_a1c = 0;
-    mUnk_a20 = 0;
+    mIsAbsorbing = FALSE;
+    mFollowFlags = 0;
     mUnk_a24 = 0;
 }
 
@@ -62,10 +62,10 @@ void CFieldPartyNpc::Update(s32 frames) {
     s32 playerSpeed;
 
     context = gFieldContext;
-    mUnk_a20 = mUnk_a20 & ~3;
+    mFollowFlags = mFollowFlags & ~3;
     isStanding = FALSE;
-    if (mUnk_a1c == 1) {
-        mUnk_a20 = mUnk_a20 & ~4;
+    if (mIsAbsorbing == TRUE) {
+        mFollowFlags = mFollowFlags & ~4;
         position = GetPosition();
         leaderPosition = mFollowTrail.GetActorPosition(mFollowTrail.mLeader);
         reach = frames + (frames << 1);
@@ -73,7 +73,7 @@ void CFieldPartyNpc::Update(s32 frames) {
         if (AbsValue(position->mX - leaderPosition->mX) < (u32) (reach << 0xc) &&
             AbsValue(distanceY) < (u32) (reach << 0xc)) {
             Disable();
-            mUnk_a20 = mUnk_a20 | 2;
+            mFollowFlags = mFollowFlags | 2;
         } else {
             StartMoveBySpeed(leaderPosition, 0x3000);
         }
@@ -85,10 +85,10 @@ void CFieldPartyNpc::Update(s32 frames) {
             if (mFollowTrail.IsLeaderMoving() == 0) {
                 if (mFollowTrail.MoveTowardLeader(this, 0x1ccc) == TRUE) {
                     isStanding = TRUE;
-                    flags = mUnk_a20 | 1;
-                    mUnk_a20 = flags;
+                    flags = mFollowFlags | 1;
+                    mFollowFlags = flags;
                     if ((flags & 4) != 0) {
-                        mUnk_a20 = mUnk_a20 & ~4;
+                        mFollowFlags = mFollowFlags & ~4;
                         player = context->GetPlayer(isStanding - 2);
                         if (player) {
                             SetFacingAngle(player->mFacingAngle);
@@ -98,7 +98,7 @@ void CFieldPartyNpc::Update(s32 frames) {
                     SetAnim(2, 0);
                 }
             } else {
-                mUnk_a20 = mUnk_a20 & ~4;
+                mFollowFlags = mFollowFlags & ~4;
                 Unk020031acB startPosition = *GetPosition();
                 Vec2 nextPosition;
                 followedPosition = mFollowTrail.GetActorPosition(mFollowTrail.mFollowedActor);
@@ -149,7 +149,7 @@ void CFieldNpc::Disable() {
 }
 
 s32 CFieldPartyNpc::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
-    if (mUnk_a1c == 1) {
+    if (mIsAbsorbing == TRUE) {
         return 1;
     }
     if (context->mStateId == 1 && context->mNextStateId == 0) {
@@ -171,6 +171,6 @@ void CFieldActor::SetTouchFunction(char *name) {
 
 void CFieldPartyNpc::Reset() {
     CFieldNpc::Reset();
-    mUnk_a1c = 0;
-    mUnk_a20 = 0;
+    mIsAbsorbing = FALSE;
+    mFollowFlags = 0;
 }

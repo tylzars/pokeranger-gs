@@ -368,7 +368,7 @@ void CFieldScene::InitData(Unk02113de0 *mapParams, s32 initsMessage) {
     SetSyscallPage(4, gSyscallPage4);
     SetSyscallPage(6, gWildPokemonSyscalls);
     SetSyscallPage(0xa, gTargetClearSyscalls);
-    SetSyscallPage(0x10, data_ov002_021260c0);
+    SetSyscallPage(0x10, gCommuSyscalls);
     if (initsMessage != 0) {
         gMessageWindow.Init(1, 0, 1);
     }

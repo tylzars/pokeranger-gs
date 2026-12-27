@@ -4,33 +4,33 @@
 #include "types.h"
 #include "main/code_020646d4.h"
 
-s32 func_ov002_0211f4c8(void);
-s32 func_ov002_0211f4e8(void);
-s32 func_ov002_0211f50c(struct UnkS32x3 *a0);
-s32 func_ov002_0211f5ac(s32 *a0);
-s32 func_ov002_0211f614(s32 a0, s32 a1, s32 a2);
-s32 func_ov002_0211f62c(void);
-s32 func_ov002_0211f64c(s32 *a0);
-s32 func_ov002_0211f668(void);
-s32 func_ov002_0211f7ec(s32 *a0);
-s32 func_ov002_0211f838(void);
-s32 func_ov002_0211f994(s32 *a0);
+s32 StartClearPokemonStreamsSyscall(void);
+s32 UpdateClearPokemonStreamsSyscall(void);
+s32 SetClearPokemonAnimSyscall(struct UnkS32x3 *args);
+s32 StartClearPokemonSkillSyscall(s32 *args);
+s32 StartClearPokemonExitSyscall(s32 args, s32 argCount, s32 extra);
+s32 UpdateClearPokemonExitSyscall(void);
+s32 StartClearFadeSyscall(s32 *args);
+s32 DisableTargetSyscall(void);
+s32 SetLinkedPokemonSortOffsetSyscall(s32 *args);
+s32 DisableClearShadowSyscall(void);
+s32 StopPlayerAndSetFacingSyscall(s32 *args);
 
 /* script system calls */
-s32 func_ov002_0211f2f8(struct UnkS32x3 *a0);
-s32 func_ov002_0211f340(struct UnkS32x3 *a0);
-s32 func_ov002_0211f3a4(void);
-s32 func_ov002_0211f3d8(void);
-s32 func_ov002_0211f45c(struct UnkS32x4 *a0);
-s32 func_ov002_0211f528(s32 *a0);
-s32 func_ov002_0211f558(void);
-s32 func_ov002_0211f58c(s32 *a0);
-s32 func_ov002_0211f5cc(void);
-s32 func_ov002_0211f6c4(void);
-s32 func_ov002_0211f788(void);
-s32 func_ov002_0211f850(s32 *a0);
-s32 func_ov002_0211f8b4(s32 *a0);
-s32 func_ov002_0211f90c(void);
-s32 func_ov002_0211f93c(void);
+s32 MoveCameraTwinSyscall(struct UnkS32x3 *args);
+s32 MoveCameraToTargetSyscall(struct UnkS32x3 *args);
+s32 IsCameraMovingTwinSyscall(void);
+s32 MoveCameraToPlayerSyscall(void);
+s32 MoveCameraToClearPokemonSyscall(struct UnkS32x4 *args);
+s32 SetTargetAnimSyscall(s32 *args);
+s32 IsTargetAnimPlayingSyscall(void);
+s32 RequestTargetJumpToOnSyscall(s32 *args);
+s32 UpdateClearSkillSettleSyscall(void);
+s32 ShowLinkedPokemonSyscall(void);
+s32 UpdateLinkedPokemonAnimSyscall(void);
+s32 IsActorMissingOrDisabledSyscall(s32 *args);
+s32 SendFieldSignalSyscall(s32 *args);
+s32 GetStartMemberCountSyscall(void);
+s32 GetOwnStartMemberIndexSyscall(void);
 
-extern ScriptSyscallFunc data_ov002_021260c0[8];
+extern ScriptSyscallFunc gCommuSyscalls[8];
