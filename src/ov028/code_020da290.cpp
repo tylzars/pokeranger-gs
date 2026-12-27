@@ -233,7 +233,7 @@ void CDemoWave::func_ov028_020da8f4() {
     mUnk_8e0 = 0;
     mUnk_8e4 = 0;
     mUnk_8e8 = 0;
-    mUnk_0c = (s32) data_ov028_020dd700 + 4;
+    mUnk_0c = &data_ov028_020dd700->mUnk_04;
     mUnk_14 = MATH_Rand16_i(&gRandContext, 0);
     MIi_CpuClear32(0, mUnk_18, 0x8c4);
     mUnk_04 = 0x10001;

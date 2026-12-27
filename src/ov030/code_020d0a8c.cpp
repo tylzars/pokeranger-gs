@@ -911,13 +911,11 @@ void CSignMemoListState::func_ov030_020d2ad0(s32 a1, s32 a2, s32 a3, s32 a4, s32
     } while (v3 < a7);
 }
 
-s32 CSignMemoListState::func_ov030_020d2b4c(struct Unk0200a910 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+void CSignMemoListState::func_ov030_020d2b4c(struct Unk0200a910 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     u16 *base = a1->mUnk_20.func_0200d52c();
     u16 *s = base + (a2 + (a3 << 5));
     u16 *d = base + ((a5 << 5) + a4);
-    s32 v1 = (s32) base;
     for (s32 i = 0; i < a7; i++) {
-        v1 = ((s32(*)(...)) MIi_CpuCopy16)(s + i * 0x20, d + i * 0x20, a6 << 1);
+        MIi_CpuCopy16(s + i * 0x20, d + i * 0x20, a6 << 1);
     }
-    return v1;
 }

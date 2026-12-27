@@ -24,7 +24,7 @@ public:
     void func_ov028_020da8f4();
     void func_ov028_020da964();
 
-    /* 00c */ s32 mUnk_0c;
+    /* 00c */ struct Unkov028_020dd714 *mUnk_0c;
     /* 010 */ s32 mUnk_10;
     /* 014 */ s32 mUnk_14;
     /* 018 */ s32 mUnk_18[0x11][0x21];

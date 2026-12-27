@@ -94,12 +94,12 @@ void Unkov028_020dd714::func_ov028_020d2fd4() {
     VEC_Normalize(&mUnk_48, &mUnk_108);
 }
 
-void func_ov028_020d31b0(s32 a0) {
+void func_ov028_020d31b0(Unkov028_020dd714 *a0) {
     G3_MtxMode(0);
-    G3_LoadMtx44((void *) (a0 + 0x64));
+    G3_LoadMtx44(&a0->mUnk_64);
     reg_G3_MTX_STORE = 0;
     G3_MtxMode(2);
-    G3_LoadMtx43((void *) (a0 + 0xa4));
+    G3_LoadMtx43(&a0->mUnk_a4);
     reg_G3_MTX_STORE = 0;
     G3_MtxMode(1);
     G3_Scale(0x1000000, 0x1000000, 0x1000000);
