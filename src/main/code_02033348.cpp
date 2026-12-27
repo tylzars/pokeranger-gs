@@ -126,11 +126,11 @@ void CEnvEffectPrimTri::func_v7(void *p) {
     AddCommandListBegin(&b0, 0);
     for (i = 0; i < v4; i++) {
         AddCommandListTexCoord(&b0, v7->mUnk_0c << v2, v7->mUnk_0e << v3);
-        AddCommandListVertex(&b0, (s16) (v7->mUnk_00 + v5 / 2), (s16) (v7->mUnk_02 + v6 / 2), 0);
+        AddCommandListVertex(&b0, (s16) (v7->mUnk_00 + v5 / 2), v7->mUnk_02 + v6 / 2, 0);
         AddCommandListTexCoord(&b0, v7->mUnk_10 << v2, v7->mUnk_12 << v3);
-        AddCommandListVertexXy(&b0, (s16) (v7->mUnk_04 + v5 / 2), (s16) (v7->mUnk_06 + v6 / 2));
+        AddCommandListVertexXy(&b0, v7->mUnk_04 + v5 / 2, v7->mUnk_06 + v6 / 2);
         AddCommandListTexCoord(&b0, v7->mUnk_14 << v2, v7->mUnk_16 << v3);
-        AddCommandListVertexXy(&b0, (s16) (v7->mUnk_08 + v5 / 2), (s16) (v7->mUnk_0a + v6 / 2));
+        AddCommandListVertexXy(&b0, v7->mUnk_08 + v5 / 2, v7->mUnk_0a + v6 / 2);
         v7++;
     }
     AddCommandListEnd(&b0);

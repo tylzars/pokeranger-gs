@@ -244,14 +244,13 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
             (void) v2->func_02055370(a0->mUnk_08);
             break;
         case 0x28:
-            (void) v2->func_020555d0(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, (u16) a0->mUnk_14);
+            (void) v2->func_020555d0(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14);
             break;
         case 0x29:
-            (void) v2->func_02055830(a0->mUnk_08, a0->mUnk_0c, (u16) a0->mUnk_10, a0->mUnk_14, a0->mUnk_18,
-                                     (u16) a0->mUnk_1c);
+            (void) v2->func_02055830(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14, a0->mUnk_18, a0->mUnk_1c);
             break;
         case 0xf:
-            v2->func_020559c0(a0->mUnk_08, (s16) a0->mUnk_0c);
+            v2->func_020559c0(a0->mUnk_08, a0->mUnk_0c);
             break;
         case 0xe:
             b20.mUnk_00 = a0->mUnk_08;
@@ -264,10 +263,10 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
             v2->func_020552ac(&b12, a0->mUnk_10, a0->mUnk_14, a0->mUnk_18);
             break;
         case 0x10:
-            v2->func_02055b04(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14, (u16) a0->mUnk_18, (u16) a0->mUnk_1c);
+            v2->func_02055b04(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14, a0->mUnk_18, a0->mUnk_1c);
             break;
         case 0x27:
-            v2->func_02055bec(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, (u16) a0->mUnk_14);
+            v2->func_02055bec(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14);
             break;
         case 0x21:
             v3 = a0->mUnk_08;

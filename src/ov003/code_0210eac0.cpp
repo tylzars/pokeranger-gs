@@ -134,7 +134,7 @@ CSkyEnvEffect *CSkyEnvEffectManage::func_ov003_0210eee4() {
     u32 v2;
 
     for (v2 = 0; v2 < mUnk_04; v2++) {
-        if (((CSkyEnvEffect **) mUnk_08)[v2]->mUnk_04_0 == 0) {
+        if (mUnk_08[v2]->mUnk_04_0 == 0) {
             return (((CSkyEnvEffect **) mUnk_08)[v2]);
         }
     }

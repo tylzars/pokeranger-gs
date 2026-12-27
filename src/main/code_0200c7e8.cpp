@@ -84,7 +84,7 @@ void Unk020ab234::func_0200c8b0(s32 a1) {
     sp4.mFmt = 3;
     sp4.mRawData = data_020a2568;
     sp4.mSzByte = 0x20;
-    data_020ab224 = func_0200c9e4(&sp4, (s32) 1);
+    data_020ab224 = func_0200c9e4(&sp4, 1);
 }
 
 Unk0200c988B::Unk0200c988B() {
@@ -156,7 +156,7 @@ struct Unkov002_02113460Y *Unk020ab234::func_0200c9e4(NNSG2dPaletteData *a1, s32
 }
 
 static inline s32 func_0200cbb0_inline(struct Unk0200c988B *b, struct Unkov002_02113460Y *p) {
-    if ((u32) p >= (u32) b && (u32) p < (u32) (b->mUnk_00 + 0x40)) {
+    if ((u32) p >= (u32) b && p < (b->mUnk_00 + 0x40)) {
         s32 i = p - b->mUnk_00;
         b->mUnk_608[i >> 5] &= ~(1 << (i & 0x1f));
         return 1;

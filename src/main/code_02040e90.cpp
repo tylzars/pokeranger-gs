@@ -113,7 +113,7 @@ s32 CFieldUpperMap::func_v9() {
     if (v1 == 0) {
         return 0;
     }
-    mUnk_5c = (u16 *) mUnk_04.mUnk_20.func_0200d52c();
+    mUnk_5c = mUnk_04.mUnk_20.func_0200d52c();
     mUnk_98 = 0;
     return 1;
 }

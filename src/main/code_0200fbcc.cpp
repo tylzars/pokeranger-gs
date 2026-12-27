@@ -336,7 +336,7 @@ void func_0201029c(s32 *a0) {
 }
 
 void func_020102c8(struct Unk0200f478 *a0, NNSG2dPaletteData *a1) {
-    a0->mUnk_00 = data_020ab234.func_0200c9e4(a1, (s32) 0);
+    a0->mUnk_00 = data_020ab234.func_0200c9e4(a1, 0);
 }
 
 void Unk0200f478::func_020102e8() {

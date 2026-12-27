@@ -507,13 +507,13 @@ void CEnvEffectStormSmoke::func_0202e69c(s32 a1, struct Unk0202ed8c *a2) {
     s32 v3;
     s32 v4;
 
-    v1 = *(u16 *) ((u8 *) data_0209bf7c + a1 * 0xa);
+    v1 = *(u16 *) (data_0209bf7c + a1 * 0xa);
     a2->mUnk_00 = a1;
-    v2 = *(s16 *) ((u8 *) data_0209bf80 + a1 * 0xa);
+    v2 = *(s16 *) (data_0209bf80 + a1 * 0xa);
     a2->mUnk_01 = v1;
-    v3 = *(s16 *) ((u8 *) data_0209bf82 + a1 * 0xa);
+    v3 = *(s16 *) (data_0209bf82 + a1 * 0xa);
     a2->mUnk_08 = v2;
-    v4 = *(s16 *) ((u8 *) data_0209bf84 + a1 * 0xa);
+    v4 = *(s16 *) (data_0209bf84 + a1 * 0xa);
     a2->mUnk_0a = v3;
     a2->mUnk_06 = v4;
 }

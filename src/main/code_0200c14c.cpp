@@ -118,7 +118,7 @@ s32 Unk020ab014::func_0200c1f8(s32 a1, s32 a2, s32 a3) {
 }
 
 static inline s32 func_0200c37c_inline(struct Unk0200c638 *b, struct Unk0200c1f8I *p) {
-    if ((u32) p >= (u32) b && (u32) p < (u32) (b->mUnk_00 + 0x40)) {
+    if ((u32) p >= (u32) b && p < (b->mUnk_00 + 0x40)) {
         s32 i = p - b->mUnk_00;
         b->mUnk_a08[i >> 5] &= ~(1 << (i & 0x1f));
         return 1;

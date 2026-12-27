@@ -134,7 +134,7 @@ void Unkov003_02122cd8::func_ov003_02100508(s32 a1) {
             mUnk_58.x = mUnk_118;
         } else {
             v3 = mUnk_114 * (v2 - v1) + mUnk_118 * v1;
-            v4 = v3 < 0 ? -((u32) -v3 / v2) : v3 / v2;
+            v4 = v3 < 0 ? -(-v3 / v2) : v3 / v2;
             mUnk_58.x = v4;
         }
         v5 = mUnk_58.z;
@@ -204,7 +204,7 @@ s32 Unkov003_02122cd8::func_ov003_021007a8(Vec3 *a1, s32 *a2, s32 *a3) {
     struct UnkS32x3 sp0;
     s32 q5;
 
-    MTX_MultVec43((const Vec3 *) a1, &mUnk_a4, (Vec3 *) &sp0);
+    MTX_MultVec43(a1, &mUnk_a4, (Vec3 *) &sp0);
     v1 = sp0.mUnk_04;
     v2 = mUnk_64._[7];
     v3 = sp0.mUnk_00;
@@ -228,7 +228,7 @@ s32 Unkov003_02122cd8::func_ov003_021007a8(Vec3 *a1, s32 *a2, s32 *a3) {
     v17 = q5 + mUnk_64._[13];
     v18 = FX_GetDivResultFx64c();
     v19 = v18 * v14 + 0x80000000;
-    q5 = (s32) (v19 >> 32);
+    q5 = v19 >> 32;
     v20 = q5 + 0x1000 >> 1;
     *a2 = (v20 << 8) - v20 + 0x800 >> 0xc;
     v21 = (v18 * v17 + 0x80000000);
@@ -247,7 +247,7 @@ void Unkov003_02122cd8::func_ov003_021008d8(UnkS32x6 *a1, s32 a2, Vec3 *a3) {
     b24.z = 0xfff59b92;
     MTX_MultVec43(&b24, &mUnk_d4, &b12);
     VEC_Subtract(&b12, &mUnk_24, &b0);
-    VEC_MultAdd((s32) ((((s64) a2 << 0xc) / 0xa646e)), &b0, &mUnk_24, a3);
+    VEC_MultAdd((((s64) a2 << 0xc) / 0xa646e), &b0, &mUnk_24, a3);
 }
 
 s32 Unkov003_02122cd8::func_ov003_02100968(Vec3 *a1) {
@@ -337,7 +337,7 @@ void CSkyContext::func_v0(s32 a1) {
         mUnk_2310[v4].mUnk_04 = 0;
         v4++;
     } while (v4 < 4);
-    data_ov003_02122cd8[0].func_ov003_02100378(0, 0x38e, (void *) &mUnk_18.mUnk_280);
+    data_ov003_02122cd8[0].func_ov003_02100378(0, 0x38e, &mUnk_18.mUnk_280);
     data_ov003_02122cd8[0].func_ov003_02100378(1, 0, 0);
     data_ov003_02122cd8[1].mUnk_00 = data_ov003_02122cd8[1].mUnk_00 | 0xa;
     this->InitBase(a1);

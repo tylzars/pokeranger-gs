@@ -1104,7 +1104,7 @@ s32 Unk020bd32c::func_0205e3d8() {
 s32 Unk020bd32c::func_0205e3f8() {
     s32 v1;
 
-    v1 = (s8) func_0205c3a4_inline7()->mUnk_2e;
+    v1 = func_0205c3a4_inline7()->mUnk_2e;
     if (v1 < 0) {
         return 0;
     }

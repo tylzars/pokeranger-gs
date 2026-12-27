@@ -650,7 +650,7 @@ void CCaptureStylerLine::func_v4(s32 a1, s32 a2) {
     if (v3 >= v4) {
         v3 -= v4;
     }
-    v6 = (Unk020524c8C *) CLineBase::mUnk_20;
+    v6 = CLineBase::mUnk_20;
     *(s32 *) ((u8 *) v6 + (v3 << 4)) = *(s32 *) ((u8 *) v5 + (v3 << 3));
     v7 = &(v6)[v3];
     *(s32 *) ((u8 *) v7 + 4) = *(s32 *) ((u8 *) v5 + (v3 << 3) + 4);
@@ -831,8 +831,8 @@ s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
     v2 = ABS(a2 - b1.mUnk_04);
     if (MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2) >= 0x40000) {
         v3 = func_02003108(v1, v2);
-        v1 = (s32) (((s64) (a1 - b1.mUnk_00) << 12) / v3);
-        v2 = (s32) (((s64) (a2 - b1.mUnk_04) << 12) / v3);
+        v1 = ((s64) (a1 - b1.mUnk_00) << 12) / v3;
+        v2 = ((s64) (a2 - b1.mUnk_04) << 12) / v3;
         v6 = (s32) (((s64) v3 << 12) / 0x8000) >> 12;
         s32 i = 0;
         if (i < v6) {
@@ -871,7 +871,7 @@ s32 CCaptureStylerLine::func_ov003_020e5c58(struct Vec3 *a1) {
         if (v4 >= CLineBase::mUnk_04) {
             v4 -= CLineBase::mUnk_04;
         }
-        if (func_02003be4((void *) &mUnk_20[v4], (struct UnkS32x3 *) a1) != 0) {
+        if (func_02003be4(&mUnk_20[v4], (struct UnkS32x3 *) a1) != 0) {
             v6 = v2 + mUnk_0c;
             if (v6 >= CLineBase::mUnk_04) {
                 v6 -= CLineBase::mUnk_04;
@@ -911,7 +911,7 @@ s32 CCaptureStylerLine::func_ov003_020e5cec(struct Unkov003_020e5758B *a1, s32 a
         sp10.x = *(s32 *) &v6[v5];
         sp10.y = *((s32 *) &v6[v5] + 1);
         v5 = func_ov003_020e5cec_inline(this, v1);
-        if (func_ov003_020e5194(*a1, mUnk_20[v5]) != 0 && func_02003be4((void *) a1, (struct UnkS32x3 *) &sp10) != 0) {
+        if (func_ov003_020e5194(*a1, mUnk_20[v5]) != 0 && func_02003be4(a1, (struct UnkS32x3 *) &sp10) != 0) {
             v5 = func_ov003_020e5cec_inline(this, v1);
             return (s32) &mUnk_20[v5];
         }
@@ -996,12 +996,12 @@ void CCaptureStylerLine::func_ov003_020e5f84(s32 a1) {
     v1 = mUnk_44;
     v2 = mUnk_0c;
     v3 = CLineBase::mUnk_04;
-    if ((u32) (v2 + v1) <= v3) {
-        MIi_CpuCopyFast((const void *) &mUnk_20[v2], (void *) a1, v1 << 4);
+    if ((v2 + v1) <= v3) {
+        MIi_CpuCopyFast(&mUnk_20[v2], (void *) a1, v1 << 4);
     } else {
         v5 = v3 - v2;
-        MIi_CpuCopyFast((const void *) &mUnk_20[v2], (void *) a1, v5 << 4);
-        MIi_CpuCopyFast((const void *) mUnk_20, (void *) (a1 + (v5 << 4)), v1 - v5 << 4);
+        MIi_CpuCopyFast(&mUnk_20[v2], (void *) a1, v5 << 4);
+        MIi_CpuCopyFast(mUnk_20, (void *) (a1 + (v5 << 4)), v1 - v5 << 4);
     }
     func_v5(mUnk_44);
 }
@@ -1272,7 +1272,7 @@ void CCaptureStylerLine::func_ov003_020e6550() {
     G3_Color(((const u16 *) data_ov003_02119654)[col]);
     G3_Vtx((q->x0 + (hx << 1)) >> 12, (q->y0 - (hy << 1)) >> 12, 0);
     G3_VtxXY((q->x0 - (hx << 1)) >> 12, (q->y0 + (hy << 1)) >> 12);
-    for (i = 0; i < (u32) (p->mUnk_08 - 1); i++) {
+    for (i = 0; i < (p->mUnk_08 - 1); i++) {
         col = (col + 1) & 0xff;
         if (col >= 0xc) {
             col = 0;
@@ -1318,7 +1318,7 @@ void CCaptureStylerLine::func_ov003_020e6774() {
     G3_Color(((const u16 *) data_ov003_02119654)[col]);
     G3_Vtx((q->x0 + (hx << 2)) >> 12, (q->y0 - (hy << 2)) >> 12, 0);
     G3_VtxXY((q->x0 - (hx << 2)) >> 12, (q->y0 + (hy << 2)) >> 12);
-    for (i = 0; i < (u32) (p->mUnk_08 - 1); i++) {
+    for (i = 0; i < (p->mUnk_08 - 1); i++) {
         col = (col + 1) & 0xff;
         if (col >= 0xc) {
             col = 0;

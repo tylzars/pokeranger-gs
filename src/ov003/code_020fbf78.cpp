@@ -188,7 +188,7 @@ s32 CCaptureCheckReleaseState::ProcMain(Unkov003_020fc174B *a1, s32 a2, CCapture
                     }
                 }
                 data_020b4da4.func_0201cec8();
-                if (b && (u32) a->func_v2() < (u32) a->func_v4()) {
+                if (b && a->func_v2() < (u32) a->func_v4()) {
                     func_0200e9cc(&data_ov003_0211e4dc, 0x1940, 1, 0x45, 0, 0, 0, 0, 0, 0);
                     mUnk_10 = 0;
                     mUnk_16 = 4;

@@ -192,9 +192,9 @@ void CCapturePlayer::func_ov003_020e2fa4() {
     mUnk_124 = 0;
     v7 = mUnk_120;
     v8 = mUnk_114 * 0x1000;
-    mUnk_11c = (s32) ((((s64) v7 * 0x1000) / (s64) v8));
+    mUnk_11c = (((s64) v7 * 0x1000) / v8);
     v9 = mUnk_114 * 0x1000;
-    mUnk_128 = (s32) ((((s64) v9 << 0xc) / 0x20000));
+    mUnk_128 = (((s64) v9 << 0xc) / 0x20000);
     v11 = mUnk_114 - mUnk_04;
     v12 = mUnk_ec >= v11 ? mUnk_ec - v11 : -1;
     mUnk_12c = v12;
@@ -220,8 +220,8 @@ void CCapturePlayer::func_ov003_020e3164() {
         v3 = func_v4();
         v2 = mUnk_44bc;
         v2->mUnk_1638 = v3;
-        v2->mUnk_1c44.func_0205b2d0(v3, (s32) 1);
-        func_ov003_020df8bc((s32) (func_v4()));
+        v2->mUnk_1c44.func_0205b2d0(v3, 1);
+        func_ov003_020df8bc(func_v4());
     }
     mUnk_10e = (mUnk_f8 != 0) & 0xff;
     mUnk_110 = mUnk_fc;
@@ -231,7 +231,7 @@ void CCapturePlayer::func_ov003_020e3164() {
     v5 = mUnk_100 << 0xc;
     mUnk_120 = v5;
     v6 = mUnk_114 << 0xc;
-    mUnk_11c = (s32) ((((s64) v5 << 0xc) / (s64) v6));
+    mUnk_11c = (((s64) v5 << 0xc) / v6);
     if (mUnk_08 == 0x63) {
         mUnk_11c = 0x1000;
     }
@@ -286,7 +286,7 @@ s32 CCapturePlayer::func_ov003_020e3298() {
             v12 = mUnk_44bc;
             v12->mUnk_1638 = v11;
             v12->mUnk_1c44.func_0205b2d0(v11, v2);
-            func_ov003_020df8bc((s32) (func_v4()));
+            func_ov003_020df8bc(func_v4());
             mUnk_10e = mUnk_10e + 1;
             mUnk_114 = v10->mUnk_00;
             mUnk_118 = mUnk_118 + (u16) (v10->mUnk_06 - v3->mUnk_06);
@@ -297,10 +297,10 @@ s32 CCapturePlayer::func_ov003_020e3298() {
             v15 = v13 > v14 ? v13 - v14 : -1;
             mUnk_12c = v15;
             v16 = mUnk_114 << 0xc;
-            mUnk_128 = (s32) ((((s64) v16 << 0xc) / 0x20000));
+            mUnk_128 = (((s64) v16 << 0xc) / 0x20000);
             mUnk_11c = 0x1000;
         } else {
-            mUnk_11c = (s32) ((((s64) v7 << 0xc) / (s64) v8));
+            mUnk_11c = (((s64) v7 << 0xc) / v8);
         }
     } else {
         mUnk_120 = mUnk_120 + mUnk_128;
@@ -313,7 +313,7 @@ s32 CCapturePlayer::func_ov003_020e3298() {
         }
         v19 = mUnk_120;
         v20 = mUnk_114 << 0xc;
-        mUnk_11c = (s32) ((((s64) v19 << 0xc) / (s64) v20));
+        mUnk_11c = (((s64) v19 << 0xc) / v20);
     }
     if (mUnk_ec == 0) {
         mUnk_110 = mUnk_fc;

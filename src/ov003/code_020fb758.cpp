@@ -233,7 +233,7 @@ void CCaptureAddBrowserState::func_v3() {
     }
     sp0.mUnk_00 = 0x78000;
     sp0.mUnk_04 = 0x10000;
-    mUnk_94.func_0200b95c(GetObjCharVramMode(), (Unk0200b91c *) pD, (void *) &sp0);
+    mUnk_94.func_0200b95c(GetObjCharVramMode(), (Unk0200b91c *) pD, &sp0);
 }
 
 CCaptureAddBrowserState::~CCaptureAddBrowserState() {}

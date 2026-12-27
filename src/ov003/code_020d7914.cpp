@@ -286,8 +286,8 @@ void CCaptureUpperResultScreen::func_ov003_020d7ff0() {
         if (v8 != 0) {
             mUnk_08.func_02016dfc(1, v6, 1);
             mUnk_08.func_02016704(1, v6 + 8, v6, 0x1000115, -1, -1);
-            mUnk_08.func_02016750(1, v6 + 8, (void *) data_020aa770.func_0200918c(0x10000e9, data_ov003_0211ae74[v8]),
-                                  2, 1, 5, 0, 0);
+            mUnk_08.func_02016750(1, v6 + 8, data_020aa770.func_0200918c(0x10000e9, data_ov003_0211ae74[v8]), 2, 1, 5,
+                                  0, 0);
             v9 = v3->func_ov003_020d52a8(v7);
             v10 = &mUnk_08;
             v11 = v6 + 0x1c;

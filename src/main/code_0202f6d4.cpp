@@ -425,9 +425,9 @@ void CEnvEfParamPrim::func_020300d0(UnkStruct_02023088 *a1) {
     CEnvEffectBase::func_v18(1, -1);
     if (a1->mUnk_3c.mUnk_00 != 0xffff) {
         v3 = a1->mUnk_10 << 12;
-        mUnk_144 = (s32) (((s64) (a1->mUnk_3c.mUnk_00 - mUnk_14c) << 12) / (s64) v3);
+        mUnk_144 = ((s64) (a1->mUnk_3c.mUnk_00 - mUnk_14c) << 12) / v3;
         mUnk_ec = a1->mUnk_3c.mUnk_00;
-        mUnk_148 = (s32) (((s64) (a1->mUnk_3c.mUnk_04 - mUnk_150) << 12) / (s64) v3);
+        mUnk_148 = ((s64) (a1->mUnk_3c.mUnk_04 - mUnk_150) << 12) / v3;
         mUnk_f0 = a1->mUnk_3c.mUnk_04;
         mUnk_e8 = 1;
     }
@@ -551,7 +551,7 @@ void CEnvEfParamPrim::func_v21(UnkStruct_02023088 *a1) {
     }
     v4 = v3 << 0xc;
     v5 = mUnk_94 << 0xc;
-    v6 = (s32) ((((s64) v4 << 0xc) / (s64) v5));
+    v6 = (((s64) v4 << 0xc) / v5);
     mUnk_184.mUnk_00.mUnk_10 = v6;
     mUnk_184.mUnk_28 = v6;
 }

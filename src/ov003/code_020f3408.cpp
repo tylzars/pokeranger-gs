@@ -164,7 +164,7 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct Unkov003_020f
     v3 = data_020b7c78.func_02041f5c(a1->mUnk_04);
     v1 = 0;
     for (v4 = 0; v4 < data_ov003_02122160; v4++) {
-        if ((u32) (data_ov003_02122164[v4].mUnk_04_0) == 0) {
+        if ((data_ov003_02122164[v4].mUnk_04_0) == 0) {
             v1 = &data_ov003_02122164[v4];
             break;
         }
@@ -217,7 +217,7 @@ static inline CCapturePokemon *func_ov003_020f37b8_inline() {
     CCapturePokemon *found = 0;
 
     for (s32 i = 0; i < data_ov003_02122160; i++) {
-        if ((u32) (data_ov003_02122164[i].mUnk_04_0) == 0) {
+        if ((data_ov003_02122164[i].mUnk_04_0) == 0) {
             found = &data_ov003_02122164[i];
             break;
         }

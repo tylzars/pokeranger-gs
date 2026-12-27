@@ -557,11 +557,11 @@ s32 func_ov003_02105588(UnkS32x3 *a0) {
     sp0.mUnk_00 = t0;
     sp0.mUnk_04 = t1;
     if (sp0.mUnk_00 != 0) {
-        sp0.mUnk_00 = (s32) ((((s64) sp0.mUnk_00 * 0x1000) / 0x64000));
+        sp0.mUnk_00 = (((s64) sp0.mUnk_00 * 0x1000) / 0x64000);
     }
     v3 = sp0.mUnk_04;
     if (v3 != 0) {
-        sp0.mUnk_04 = (s32) ((((s64) v3 * 0x1000) / 0x64000));
+        sp0.mUnk_04 = (((s64) v3 * 0x1000) / 0x64000);
     }
     data_020b6468.func_02025ef8(v1, &sp0, 0);
     return 0;

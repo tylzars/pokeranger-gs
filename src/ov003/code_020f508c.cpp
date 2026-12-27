@@ -265,7 +265,7 @@ void CCapturePokemon::func_ov003_020f54c8(s32 a1, s32 a2) {
         v13 = -v13;
     }
     sp0.mUnk_04 = v13;
-    v15 = (s32) (((s64) FX_Sqrt(sp0.func_020031ac()) << 0xc) / (s64) v11) >> 0xc;
+    v15 = (s32) (((s64) FX_Sqrt(sp0.func_020031ac()) << 0xc) / v11) >> 0xc;
     if (v15 == 0) {
         v15 = 1;
     }
@@ -301,7 +301,7 @@ void CCapturePokemon::func_ov003_020f5604(s32 a1, s32 a2, s32 a3) {
     }
     sp0.mUnk_04 = v6;
     v7 = FX_Sqrt(sp0.func_020031ac());
-    sp8.mUnk_0a = (s32) ((((s64) v7 * 0x1000) / (s64) v4)) >> 0xc;
+    sp8.mUnk_0a = (s32) ((((s64) v7 * 0x1000) / v4)) >> 0xc;
     v1->func_v2(&sp8, 1);
 }
 
@@ -493,7 +493,7 @@ void CCapturePokemon::func_ov003_020f5c08(s32 a1, s32 a2, s16 a3) {
         v13 = -v13;
     }
     sp0.mUnk_04 = v13;
-    v15 = (s32) (((s64) FX_Sqrt(sp0.func_020031ac()) << 0xc) / (s64) v11) >> 0xc;
+    v15 = (s32) (((s64) FX_Sqrt(sp0.func_020031ac()) << 0xc) / v11) >> 0xc;
     if (v15 == 0) {
         v15 = 1;
     }
@@ -530,7 +530,7 @@ void CCapturePokemon::func_ov003_020f5d4c(s32 a1, s32 a2, s32 a3, s16 a4) {
     }
     sp0.mUnk_04 = v6;
     v7 = FX_Sqrt(sp0.func_020031ac());
-    sp8.mUnk_0a = (s32) ((((s64) v7 * 0x1000) / (s64) v4)) >> 0xc;
+    sp8.mUnk_0a = (s32) ((((s64) v7 * 0x1000) / v4)) >> 0xc;
     sp8.mUnk_08 = a4;
     v1->func_v2(&sp8, 1);
 }
@@ -634,7 +634,7 @@ void CCapturePokemon::func_ov003_020f60bc(s32 a1, s32 a2, s32 a3) {
         v13 = -v13;
     }
     sp0.mUnk_04 = v13;
-    v15 = (s32) (((s64) FX_Sqrt(sp0.func_020031ac()) << 0xc) / (s64) v11) >> 0xc;
+    v15 = (s32) (((s64) FX_Sqrt(sp0.func_020031ac()) << 0xc) / v11) >> 0xc;
     if (v15 == 0) {
         v15 = 1;
     }
@@ -785,7 +785,7 @@ void CCapturePokemon::func_ov003_020f6498(s32 a1, s32 a2) {
     sp0.mUnk_0a = a2;
     gRandContext.mValue = v4;
     v5 = data_ov003_0211e234;
-    sp0.mUnk_09 = (u16) ((v4 >> 0x10) * 0x100 >> 0x10);
+    sp0.mUnk_09 = (v4 >> 0x10) * 0x100 >> 0x10;
     v5->func_v2(&sp0, 1);
 }
 
@@ -882,7 +882,7 @@ void CCapturePokemon::func_ov003_020f6708(s32 a1, s32 a2) {
     sp0.mUnk_00 = a1;
     sp0.mUnk_04 = a2;
     v5 = FX_Sqrt(sp0.func_020031ac());
-    sp8.mUnk_0a = (s32) ((((s64) v5 << 0xc) / (s64) v4)) >> 0xc;
+    sp8.mUnk_0a = (s32) ((((s64) v5 << 0xc) / v4)) >> 0xc;
     if ((mUnk_213 & 8) != 0) {
         sp8.mUnk_01 = 0x10;
     }
@@ -908,7 +908,7 @@ void CCapturePokemon::func_ov003_020f67e4(s32 a1, s32 a2, s32 a3) {
     sp0.mUnk_08 = a1;
     sp0.mUnk_01 = 0x15;
     sp0.mUnk_06 = 5;
-    sp0.mUnk_09 = (u16) (data_020c20bc_inline(0x100));
+    sp0.mUnk_09 = data_020c20bc_inline(0x100);
     sp0.mUnk_0a = a2;
     v2 = data_ov003_0211e234;
     if ((mUnk_213 & 8) != 0 && a3 == 0) {
@@ -1148,7 +1148,7 @@ void CCapturePokemon::func_ov003_020f6d54(s32 a1) {
                         }
                     }
                     v4 = mUnk_6e8;
-                    mUnk_21b = (unsigned char) (v4);
+                    mUnk_21b = v4;
                     v8 = mUnk_2c38 ? mUnk_2c38->mUnk_18[3] : 0;
                     v8->mUnk_18 = 1;
                     (mUnk_2c38 ? mUnk_2c38->mUnk_18[3] : 0)->func_02055d44(this, 0, 0, 0x800, 0x1000, 0, 0, 0);
@@ -1181,7 +1181,7 @@ void CCapturePokemon::func_ov003_020f6d54(s32 a1) {
                     return;
                 }
             }
-            mUnk_21b = (unsigned char) (mUnk_6e8);
+            mUnk_21b = mUnk_6e8;
             func_v5(0x400, 1);
             func_v9(0x80000, 0x100000);
             mUnk_700 = 1;
@@ -1219,7 +1219,7 @@ void CCapturePokemon::func_ov003_020f6d54(s32 a1) {
                             return;
                         }
                     }
-                    mUnk_21b = (unsigned char) (mUnk_6e8);
+                    mUnk_21b = mUnk_6e8;
                     mUnk_700 = 2;
                     mUnk_6e4 = 0xa;
                     return;
@@ -1388,7 +1388,7 @@ void CCapturePokemon::func_ov003_020f741c() {
     data_ov003_0211e4dc.func_0200e920(mUnk_1c);
     func_02010668(0, 0);
     data_020ab014.func_0200c530();
-    func_02001034((s32) &data_020aa0c8, (s32) 3);
+    func_02001034((s32) &data_020aa0c8, 3);
     v3 = mUnk_250;
     v4 = 0;
     do {

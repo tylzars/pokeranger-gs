@@ -94,7 +94,7 @@ void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
     a1->mUnk_23b0->mUnk_4e = 1;
     if ((a1->mUnk_e48 & 0x800) != 0) {
         *(u32 *) &a1->mUnk_e48 &= ~0x400;
-        *(u32 *) &a1->mUnk_e48 &= ~0x800;
+        a1->mUnk_e48 &= ~0x800;
         data_020c15a8.func_02063894((u8 *) "main");
     }
     func_ov003_020d0b9c();
@@ -262,8 +262,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
                 } else {
                     v9->func_ov003_02112be4(2);
                 }
-                (*(CBinaryFileLoadManage **) &data_020aa2d4)
-                    ->func_02002960(v3, "SkyCaptureState.cpp", 0x14f, __FUNCTION__);
+                (data_020aa2d4)->func_02002960(v3, "SkyCaptureState.cpp", 0x14f, __FUNCTION__);
                 a1->mUnk_1fd0.func_ov003_0210576c((s8 *) "gameover");
                 a1->mUnk_e44 = 4;
             }

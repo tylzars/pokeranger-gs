@@ -33,7 +33,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
     switch (a1) {
         case 0x81:
         case 0x82: {
-            s8 b = (s8) a2->mUnk_00.mUnk_00;
+            s8 b = a2->mUnk_00.mUnk_00;
             s32 c = a2->mUnk_00.mUnk_02;
             s32 d = a2->mUnk_00.mUnk_04;
             if (mUnk_160 != 0) {

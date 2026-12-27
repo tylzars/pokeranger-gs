@@ -462,19 +462,19 @@ void CEnvEffMassPrimBase::func_020330b8(s32 a1, s32 a2) {
 
     if (a2 > 1) {
         v1 = a2 << 0xc;
-        sp0.mUnk_06 = (s32) ((0x1000000 / (s64) v1));
+        sp0.mUnk_06 = (0x1000000 / (s64) v1);
         if (a1 == 1) {
             sp0.mUnk_00 = 1;
             v2 = 0;
             sp0.mUnk_08 = mUnk_9c;
             v3 = mUnk_9c << 0xc;
-            v4 = (s32) ((((s64) v2 << 32 | (u32) 0x1f000000) / (s64) v3));
+            v4 = ((v2 << 32 | 0x1f000000) / (s64) v3);
         } else {
             sp0.mUnk_00 = 2;
             sp0.mUnk_08 = 0;
             sp0.mUnk_06 = -sp0.mUnk_06;
             v6 = mUnk_9c << 0xc;
-            v2 = (s32) ((0x1f000000 / (s64) v6));
+            v2 = (0x1f000000 / (s64) v6);
             v4 = 0;
         }
         sp0.mUnk_08 = v4;

@@ -133,7 +133,7 @@ void CEnvEffectStormEdge::func_0202ea08() {
     AddCommandListTexImage(&sp18, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 3, 0, 1, (u16) v2->mUnk_0c << 3);
     AddCommandListBegin(&sp18, 3);
     AddCommandListTexCoord(&sp18, 0, 0);
-    v3 = (s32) ((((s64) (mUnk_84 << 0xc) << 0xc) / (s64) (mUnk_f4 / 2)));
+    v3 = (((s64) (mUnk_84 << 0xc) << 0xc) / (mUnk_f4 / 2));
     v4 = mUnk_f0;
     func_0202e8fc(mUnk_f0->mUnk_00, v4->mUnk_02, (u16 *) &sp16, (u16 *) &sp14);
     AddCommandListVertex(&sp18, sp16, sp14, 0);
@@ -223,13 +223,13 @@ void CEnvEffectStormEdge::func_0202ed8c(s32 a1, struct Unk0202ed8c *a2) {
     s32 v3;
     s32 v4;
 
-    v1 = *(u16 *) ((u8 *) data_0209bff8 + a1 * 0xa);
+    v1 = *(u16 *) (data_0209bff8 + a1 * 0xa);
     a2->mUnk_00 = a1;
-    v2 = *(s16 *) ((u8 *) data_0209bffc + a1 * 0xa);
+    v2 = *(s16 *) (data_0209bffc + a1 * 0xa);
     a2->mUnk_01 = v1;
-    v3 = *(s16 *) ((u8 *) data_0209bffe + a1 * 0xa);
+    v3 = *(s16 *) (data_0209bffe + a1 * 0xa);
     a2->mUnk_08 = v2;
-    v4 = *(s16 *) ((u8 *) data_0209c000 + a1 * 0xa);
+    v4 = *(s16 *) (data_0209c000 + a1 * 0xa);
     a2->mUnk_0a = v3;
     a2->mUnk_06 = v4;
 }
