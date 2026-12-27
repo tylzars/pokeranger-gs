@@ -20,30 +20,32 @@
 #include "ov002/code_020f22d8.h"
 
 void CFieldTargetObjectRaikouJump::func_v3() {
-    CFieldContext *v1;
+    CFieldContext *context;
 
-    v1 = gFieldContext;
-    if (v1->GetPlayer(-1)->mRideKind == 0 && v1->mStateId == 1) {
+    context = gFieldContext;
+    if (context->GetPlayer(-1)->mRideKind == 0 && context->mStateId == 1) {
         CFieldTargetObject::func_v3();
     }
 }
 
-void CFieldTargetObjectRaikouJump::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
+void CFieldTargetObjectRaikouJump::SetPlacementData(s32 kind, s32 value1, s32 value2, u16 value3, u16 value4,
+                                                    u16 value5) {
+    CFieldTargetObject::SetPlacementData(kind, value1, value2, value3, value4, value5);
     mAlpha = 0x16;
 }
 
 void CFieldTargetObjectSuikunJump::func_v3() {
-    CFieldContext *v1;
+    CFieldContext *context;
 
-    v1 = gFieldContext;
-    if (v1->GetPlayer(-1)->mRideKind == 2 && v1->mStateId == 1) {
+    context = gFieldContext;
+    if (context->GetPlayer(-1)->mRideKind == 2 && context->mStateId == 1) {
         CFieldTargetObject::func_v3();
     }
 }
 
-void CFieldTargetObjectSuikunJump::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
+void CFieldTargetObjectSuikunJump::SetPlacementData(s32 kind, s32 value1, s32 value2, u16 value3, u16 value4,
+                                                    u16 value5) {
+    CFieldTargetObject::SetPlacementData(kind, value1, value2, value3, value4, value5);
     mAlpha = 0x16;
 }
 

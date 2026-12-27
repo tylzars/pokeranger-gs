@@ -28,11 +28,11 @@
 
 CFieldTargetObjectFallFloor::CFieldTargetObjectFallFloor() : mUnk_924(0) {}
 
-s32 CFieldTargetObjectFallFloor::func_v30(s32 a1) {
-    CFieldTargetObject::func_v30(a1);
+s32 CFieldTargetObjectFallFloor::UpdateTargetObject(s32 a1) {
+    CFieldTargetObject::UpdateTargetObject(a1);
 }
 
-void CFieldTargetObjectFallFloor::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObjectFallFloor::UpdateFromCommuState(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
 
 struct RPoint_175 {
     s32 x, y;
@@ -48,7 +48,7 @@ struct RRect_175 {
     }
 };
 
-void CFieldTargetObjectFallFloor::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
+void CFieldTargetObjectFallFloor::UpdateLocally(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     s32 v1;
     s32 v2;
@@ -58,7 +58,7 @@ void CFieldTargetObjectFallFloor::func_v49(CFieldContext *a1, CCommuDataManager 
     s32 v10;
     CFieldPlayer *v11;
 
-    v1 = mUnk_858;
+    v1 = mState;
     v2 = p1->mFramesPerUpdate;
     switch (v1) {
         case 0:
@@ -66,7 +66,7 @@ void CFieldTargetObjectFallFloor::func_v49(CFieldContext *a1, CCommuDataManager 
                 return;
             }
             mUnk_924 = 0;
-            func_v33(-1);
+            TurnOn(-1);
             break;
         case 2:
             v3 = mUnk_924 + v2;
@@ -74,14 +74,14 @@ void CFieldTargetObjectFallFloor::func_v49(CFieldContext *a1, CCommuDataManager 
             if (v3 <= 0x3c) {
                 return;
             }
-            func_v34(-1);
+            TurnOff(-1);
             if (mEnabled != 0) {
-                mUnk_838.mUnk_18 = mUnk_838.mUnk_18 | 2;
+                mBlockShape.mUnk_18 = mBlockShape.mUnk_18 | 2;
             }
-            mUnk_874_1 = 1;
+            mIsBlockShapeEnabled = 1;
             v4 = p1->GetPlayer(-1);
             v5 = v4->GetPosition();
-            v10 = ((RRect_175 *) &mUnk_838.mUnk_08)->has((RPoint_175 *) v5);
+            v10 = ((RRect_175 *) &mBlockShape.mUnk_08)->has((RPoint_175 *) v5);
             if (v10 == 0) {
                 return;
             }
@@ -93,15 +93,15 @@ void CFieldTargetObjectFallFloor::func_v49(CFieldContext *a1, CCommuDataManager 
             break;
         case 4:
             if (mEnabled != 0) {
-                mUnk_838.mUnk_18 = mUnk_838.mUnk_18 | 2;
+                mBlockShape.mUnk_18 = mBlockShape.mUnk_18 | 2;
             }
-            mUnk_874_1 = 1;
+            mIsBlockShapeEnabled = 1;
             break;
     }
 }
 
-void CFieldTargetObjectFallFloor::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
+void CFieldTargetObjectFallFloor::SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+    CFieldTargetObject::SetPlacementData(a1, a2, a3, a4, a5, a6);
 }
 
 CFieldTargetObjectFallFloor::~CFieldTargetObjectFallFloor() {}

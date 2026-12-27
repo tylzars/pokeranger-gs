@@ -77,7 +77,7 @@ CFieldActor::CFieldActor() {
     mUnk_7b6 = 0;
     mUnk_7b8 = 0x18;
     mUnk_7ba = 0;
-    mUnk_7c0 = 0;
+    mFieldCamera = 0;
     mUnk_7c4 = 0x4cc;
     mUnk_7c8 = 0x4cc;
     mUnk_7cc.mX = 0;
@@ -116,7 +116,7 @@ void CFieldActor::func_v4() {
     mUnk_7b6 = 0;
     mUnk_7b8 = 0x18;
     mUnk_7ba = 0;
-    mUnk_7c0 = 0;
+    mFieldCamera = 0;
     mUnk_7c4 = 0x4cc;
     mUnk_7c8 = 0x4cc;
     mUnk_7cc.mX = 0;
@@ -617,7 +617,7 @@ void CFieldActor::func_ov002_020f7a40(s32 a1, s32 a2) {
         v5 = v8;
     }
     if (v5 >= 0 && a1 != 0) {
-        if (mUnk_7c0 == 0) {
+        if (mFieldCamera == 0) {
             gSoundManager.StartSeqArc(v5);
         } else {
             v9 = v1->ComputeDistanceVolume(GetPosition(), 0, 0x60, 0x15e);

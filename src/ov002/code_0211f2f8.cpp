@@ -221,9 +221,9 @@ s32 func_ov002_0211f668(void) {
     v1 = &gFieldTargetClearState;
     v2 = v1->mTargetObject;
     if (v2->mEnabled != 0) {
-        v2->mUnk_838.mUnk_18 = v2->mUnk_838.mUnk_18 & ~2;
+        v2->mBlockShape.mUnk_18 = v2->mBlockShape.mUnk_18 & ~2;
     }
-    v2->mUnk_874_1 = 0;
+    v2->mIsBlockShapeEnabled = 0;
     v3 = v1->mTargetObject;
     v3->mUnk_7dc = v3->mUnk_7dc & ~2;
     v4 = v1->mTargetObject;

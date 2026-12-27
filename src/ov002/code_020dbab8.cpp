@@ -117,7 +117,7 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 a2) {
         } else {
             if (mIsTargetInfoRequested == TRUE) {
                 if (mTargetObject != NULL && mIsTargetInfoShown == FALSE) {
-                    gSaveData.SetSceneArg(0, (s16) mTargetObject->mUnk_870);
+                    gSaveData.SetSceneArg(0, (s16) mTargetObject->mParamIndex);
                     context->mUpper->mUsesFade = TRUE;
                     context->mUpper->ChangeScreen(2, 0, 1, 0);
                     mIsTargetInfoShown = TRUE;
@@ -424,7 +424,7 @@ BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
     switch (mClearStep) {
         case TARGET_CLEAR_STEP_INIT:
             mWork.mSavedSortOffsetY = mTargetObject->mSortOffsetY;
-            mScriptNumber = mTargetObject->mUnk_920->mUnk_16;
+            mScriptNumber = mTargetObject->mParam->mUnk_16;
             LoadClearScript(mScriptNumber);
             if (UpdateSingleClear_inline(mPokemon[0]) == 1) {
                 mPokemon[0]->mUnk_860_0 = 1;
@@ -444,7 +444,7 @@ BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
         case TARGET_CLEAR_STEP_LOAD_TEXTURES:
             row = mTextureRowIndex;
             loader = gBinaryFileLoadManage;
-            moveKind = mTargetObject->mUnk_920->mFieldMoveKind;
+            moveKind = mTargetObject->mParam->mFieldMoveKind;
             for (; row < 10; row++) {
                 if (moveKind == gFieldMoveKindTextures[row].mUnk_00) {
                     textureFile = gFieldMoveKindTextures[row].mUnk_02;
@@ -543,7 +543,7 @@ BOOL CFieldTargetClearState::UpdateGroupClear(CFieldContext *context) {
             mClearStep = TARGET_CLEAR_STEP_GROUP_WAIT_FILE;
             mWork.mSavedSortOffsetY = mTargetObject->mSortOffsetY;
             InitSpots();
-            mScriptNumber = mTargetObject->mUnk_920->mUnk_16;
+            mScriptNumber = mTargetObject->mParam->mUnk_16;
             LoadClearScript(mScriptNumber);
             for (i = 0; i < mPokemonCount; i++) {
                 if (UpdateSingleClear_inline(mPokemon[i]) == 1) {
@@ -568,7 +568,7 @@ BOOL CFieldTargetClearState::UpdateGroupClear(CFieldContext *context) {
         case TARGET_CLEAR_STEP_GROUP_LOAD_TEXTURES:
             row = mTextureRowIndex;
             loader = gBinaryFileLoadManage;
-            moveKind = mTargetObject->mUnk_920->mFieldMoveKind;
+            moveKind = mTargetObject->mParam->mFieldMoveKind;
             for (; row < 10; row++) {
                 if (moveKind == gFieldMoveKindTextures[row].mUnk_00) {
                     textureFile = gFieldMoveKindTextures[row].mUnk_02;
@@ -739,7 +739,7 @@ void CFieldTargetClearState::func_v0(s32 event, void *source) {
                 return;
             }
             pokemonRow = mSelectedPokemon->mPokeParam;
-            targetRow = ((CFieldTargetObject *) source)->mUnk_920;
+            targetRow = ((CFieldTargetObject *) source)->mParam;
             if (pokemonRow->mFieldMoveKind != targetRow->mFieldMoveKind) {
                 return;
             }
@@ -750,7 +750,7 @@ void CFieldTargetClearState::func_v0(s32 event, void *source) {
             mIsPartyButtonPending = TRUE;
             mIsTargetInfoRequested = TRUE;
             isGathered = FALSE;
-            if (mTargetObject->mUnk_920->mPokemonCount > 1) {
+            if (mTargetObject->mParam->mPokemonCount > 1) {
                 mSelectedPokemon->mUnk_1d8.Show(6);
                 mSelectedPokemon->func_ov002_020f7764(0x21f, -1);
                 mTargetObject->func_ov002_020f7764(0x7fca, -1);
@@ -759,7 +759,7 @@ void CFieldTargetClearState::func_v0(s32 event, void *source) {
                 mPokemonCount++;
                 mNeedsSeveralPokemon = TRUE;
                 mIsPokemonTouched = FALSE;
-                if (mPokemonCount >= mTargetObject->mUnk_920->mPokemonCount) {
+                if (mPokemonCount >= mTargetObject->mParam->mPokemonCount) {
                     isGathered = TRUE;
                 } else {
                     mSelectedPokemon = NULL;
@@ -1373,7 +1373,7 @@ s32 CFieldTargetClearState::GetTargetNameNumber() {
     target = mTargetObject;
     result = 0;
     if (target) {
-        result = gTargetObjectParamTable.GetEntry(target->mUnk_870)->mNameNumber;
+        result = gTargetObjectParamTable.GetEntry(target->mParamIndex)->mNameNumber;
     }
     return result;
 }
@@ -1517,11 +1517,11 @@ void CFieldTargetClearState::FinishTargetClear() {
     mSkillActorDataManage.Release();
     mActorDataLoader.func_ov002_020f6248();
     if (mUnk_60 == 1) {
-        mTargetObject->func_v39();
+        mTargetObject->JumpToOn();
     } else {
-        mTargetObject->func_v35(-1);
+        mTargetObject->ResetState(-1);
     }
-    moveKind = mTargetObject->mUnk_920->mFieldMoveKind;
+    moveKind = mTargetObject->mParam->mFieldMoveKind;
     for (row = 0; row < 0xa; row++) {
         if (moveKind == gFieldMoveKindTextures[row].mUnk_00) {
             textureFile = gFieldMoveKindTextures[row].mUnk_02;
@@ -2041,7 +2041,7 @@ void CFieldTargetClearState::AddSkillArrival(s32 index, struct Vec2 *position) {
     TargetClearWork *work = &mWork;
 
     if (work->mSkillStates[index].mArrivalCount < work->mSkillStates[index].mArrivalLimit) {
-        u8 moveKind = mTargetObject->mUnk_920->mFieldMoveKind;
+        u8 moveKind = mTargetObject->mParam->mFieldMoveKind;
         s32 i;
         for (i = 0; i < 6; i++) {
             if (moveKind == gFieldMoveKindEffects[i].mFieldMoveKind) {

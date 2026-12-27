@@ -26,16 +26,16 @@
 CFieldTargetObjectThrowRock::CFieldTargetObjectThrowRock() : mUnk_924(0), mUnk_928(0) {}
 
 void CFieldTargetObjectThrowRock::func_v2(s32 a1) {
-    func_v30(a1);
+    UpdateTargetObject(a1);
 }
 
-s32 CFieldTargetObjectThrowRock::func_v30(s32 a1) {
+s32 CFieldTargetObjectThrowRock::UpdateTargetObject(s32 a1) {
     return 0;
 }
 
-void CFieldTargetObjectThrowRock::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObjectThrowRock::UpdateFromCommuState(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
 
-void CFieldTargetObjectThrowRock::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
+void CFieldTargetObjectThrowRock::UpdateLocally(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     s32 v1;
     s32 v2;
@@ -45,7 +45,7 @@ void CFieldTargetObjectThrowRock::func_v49(CFieldContext *a1, CCommuDataManager 
     Vec2 *v6;
     s32 v7;
 
-    v1 = mUnk_858;
+    v1 = mState;
     v2 = p1->mFramesPerUpdate;
     switch (v1) {
         case 0:
@@ -66,7 +66,7 @@ void CFieldTargetObjectThrowRock::func_v49(CFieldContext *a1, CCommuDataManager 
                     if (func_ov002_020f3690(p1) == 1) {
                         mUnk_928 = 0;
                         mUnk_924 = 0;
-                        func_v53(1, 0x1c3);
+                        SetState(1, 0x1c3);
                     }
                     break;
             }
@@ -74,7 +74,7 @@ void CFieldTargetObjectThrowRock::func_v49(CFieldContext *a1, CCommuDataManager 
         case 1:
             v7 = mAnimPlayer.mCommandPos == 0;
             if (v7 != 0) {
-                func_v53(0, -1);
+                SetState(0, -1);
                 SetPosition(&mUnk_92c);
             }
             break;
@@ -98,7 +98,7 @@ s32 CFieldTargetObjectThrowRock::func_ov002_020f3690(CFieldContext *a1) {
     Vec2 sp14;
 
     v1 = a1->mUnk_1df4;
-    v2 = mUnk_818.mUnk_08.mUnk_08;
+    v2 = mAreaShape.mUnk_08.mUnk_08;
     v3 = v2 / 2;
     if (v1 != 0) {
         v4 = GetPosition();
@@ -129,10 +129,10 @@ s32 CFieldTargetObjectThrowRock::func_ov002_020f3690(CFieldContext *a1) {
     return ComputeApproxLength(v12->mX - mUnk_92c.mX, v12->mY - mUnk_92c.mY) > 0x200000;
 }
 
-void CFieldTargetObjectThrowRock::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+void CFieldTargetObjectThrowRock::SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
     Vec2 *v1;
 
-    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
+    CFieldTargetObject::SetPlacementData(a1, a2, a3, a4, a5, a6);
     v1 = GetPosition();
     mUnk_92c.mX = v1->mX;
     mUnk_92c.mY = v1->mY;

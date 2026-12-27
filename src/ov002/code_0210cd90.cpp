@@ -204,7 +204,7 @@ void CCommuContext::InitField(Unk0203f4a8 *a) {
         p->mDrawImp.mPaletteNumber = i;
         if (v4 == i) {
             mPlayer = p;
-            p->mUnk_7c0 = &mCamera;
+            p->mFieldCamera = &mCamera;
             if (gCommuField != NULL && *v10 == 0 && gCommuField->mPrevSceneId == SCENE_ID_COMMU_CAPTURE) {
                 p->mUnk_848 = 120;
             }
@@ -420,17 +420,17 @@ void CCommuContext::UpdateField(s32 a, CCommuDataManager *b) {
             mTargetObjectManage->UpdateLocally(a, this, b);
             for (; i < mTargetObjectManage->mActorCount; i++) {
                 CFieldTargetObject *p = mTargetObjectManage->GetActor(i);
-                if (p->mUnk_876 == 26) {
+                if (p->mKind == 26) {
                     ((UnkStruct_020f51d0 *) p)->func_ov002_020f51d0();
                 }
                 u16 k = p->mUnk_08;
-                b->SetActorState(k, (u8) p->func_v52());
+                b->SetActorState(k, (u8) p->GetCommuState());
             }
         } else {
             mTargetObjectManage->UpdateFromCommuStates(a, this, b);
             for (; i < mTargetObjectManage->mActorCount; i++) {
                 CFieldTargetObject *p = mTargetObjectManage->GetActor(i);
-                if (p->mUnk_876 == 26) {
+                if (p->mKind == 26) {
                     ((UnkStruct_020f51d0 *) p)->func_ov002_020f51d0();
                 }
             }
@@ -808,19 +808,19 @@ void CCommuContext::SetupMap(Unk0203f4a8 *a1) {
             p->func_v5(1, 0);
             p->SetFacingAngle(0);
             p->mDrawImp.mPolygonId = 7;
-            p->func_v32(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
+            p->SetTouchRect(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
             p->func_ov002_020f7794(d->mShadowScaleX, d->mShadowScaleY);
             s32 y1 = d->mShadowY << 12;
             s32 x1 = d->mShadowX << 12;
             p->mUnk_7cc.mX = x1;
             p->mUnk_7cc.mY = y1;
-            p->mUnk_875 = 0;
-            p->mUnk_875 |= d->mFlags;
-            p->mUnk_920 = d;
+            p->mParamFlags = 0;
+            p->mParamFlags |= d->mFlags;
+            p->mParam = d;
             p->InitAreaCollision(d->mAreaX, d->mAreaY, d->mAreaWidth, d->mAreaHeight, d->mIsEllipse);
-            p->mUnk_870 = 0x10c;
+            p->mParamIndex = 0x10c;
             p->SetFacingAngle(0);
-            p->func_v48(26, 0, 0, 0, 0, 7);
+            p->SetPlacementData(26, 0, 0, 0, 0, 7);
             ((UnkStruct_020f51d0 *) p)->mUnk_928 = gCommuData.mAreaObjects[i].mUnk_04;
         }
     }

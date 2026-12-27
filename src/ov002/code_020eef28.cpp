@@ -64,71 +64,72 @@ CFieldTargetObjectSwitchOnce::CFieldTargetObjectSwitchOnce() {}
 
 void CFieldTargetObjectSwitchOnce::func_v2(s32 frames) {
     CActor::func_v2(frames);
-    func_v30(frames);
+    UpdateTargetObject(frames);
 }
 
-s32 CFieldTargetObjectSwitchOnce::func_v30(s32 frames) {
-    if (this->CFieldTargetObject::func_v30(frames) != 0) {
+s32 CFieldTargetObjectSwitchOnce::UpdateTargetObject(s32 frames) {
+    if (this->CFieldTargetObject::UpdateTargetObject(frames) != 0) {
         if (mEnabled) {
-            mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
+            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
         }
-        mUnk_874_0 = FALSE;
+        mIsAreaShapeEnabled = FALSE;
         return 1;
     }
     return 0;
 }
 
-s32 CFieldTargetObjectSwitchOnce::func_v33(s32 seqArcIndex) {
-    if (this->CFieldTargetObject::func_v33(0x1e8) != 0) {
+s32 CFieldTargetObjectSwitchOnce::TurnOn(s32 seqArcIndex) {
+    if (this->CFieldTargetObject::TurnOn(0x1e8) != 0) {
         if (mEnabled) {
-            mUnk_818.mUnk_18 = mUnk_818.mUnk_18 | 2;
+            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 | 2;
         }
-        mUnk_874_0 = TRUE;
+        mIsAreaShapeEnabled = TRUE;
         return 1;
     }
     return 0;
 }
 
-s32 CFieldTargetObjectSwitchOnce::func_v34(s32 seqArcIndex) {
-    if (this->CFieldTargetObject::func_v34(-1) != 0) {
+s32 CFieldTargetObjectSwitchOnce::TurnOff(s32 seqArcIndex) {
+    if (this->CFieldTargetObject::TurnOff(-1) != 0) {
         if (mEnabled) {
-            mUnk_818.mUnk_18 = mUnk_818.mUnk_18 | 2;
+            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 | 2;
         }
-        mUnk_874_0 = TRUE;
+        mIsAreaShapeEnabled = TRUE;
         return 1;
     }
     return 0;
 }
 
-s32 CFieldTargetObjectSwitchOnce::func_v35(s32 seqArcIndex) {
-    if (this->CFieldTargetObject::func_v35(-1) != 0) {
+s32 CFieldTargetObjectSwitchOnce::ResetState(s32 seqArcIndex) {
+    if (this->CFieldTargetObject::ResetState(-1) != 0) {
         if (mEnabled) {
-            mUnk_818.mUnk_18 = mUnk_818.mUnk_18 | 2;
+            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 | 2;
         }
-        mUnk_874_0 = TRUE;
+        mIsAreaShapeEnabled = TRUE;
         return 1;
     }
     return 0;
 }
 
-void CFieldTargetObjectSwitchOnce::func_v50(CFieldContext *context, s32 commuState, CCommuDataManager *commuData) {
-    if (commuState == func_v52()) {
+void CFieldTargetObjectSwitchOnce::UpdateFromCommuState(CFieldContext *context, s32 commuState,
+                                                        CCommuDataManager *commuData) {
+    if (commuState == GetCommuState()) {
         return;
     }
     switch (commuState) {
         case 0:
-            func_v35(-1);
+            ResetState(-1);
             break;
         case 1:
-            func_v33(-1);
+            TurnOn(-1);
             break;
         case 2:
-            func_v34(-1);
+            TurnOff(-1);
             break;
     }
 }
 
-void CFieldTargetObjectSwitchOnce::func_v49(CFieldContext *context, CCommuDataManager *commuData) {
+void CFieldTargetObjectSwitchOnce::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
     CheckPressed(context);
 }
 
@@ -146,7 +147,7 @@ static inline BOOL func_ov002_020ef150_valid(ActorIterator *it) {
 
 void CFieldTargetObjectSwitchOnce::CheckPressed(CFieldContext *context) {
     CFieldTargetObject *obj = this;
-    if (obj->func_v37() != 0) {
+    if (obj->IsOn() != 0) {
         return;
     }
     BOOL isPressed = FALSE;
@@ -173,7 +174,7 @@ void CFieldTargetObjectSwitchOnce::CheckPressed(CFieldContext *context) {
     if (isPressed == FALSE) {
         return;
     }
-    obj->func_v33(-1);
+    obj->TurnOn(-1);
 }
 
 CFieldTargetObjectSwitchOnce::~CFieldTargetObjectSwitchOnce() {}

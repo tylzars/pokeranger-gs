@@ -22,65 +22,66 @@
 #include "main/code_02055f40.h"
 
 CFieldTargetObjectPokeSwitch::CFieldTargetObjectPokeSwitch() {
-    mUnk_858 = -1;
+    mState = -1;
 }
 
-void CFieldTargetObjectPokeSwitch::func_v2(s32 a1) {
-    CActor::func_v2(a1);
-    func_v30(a1);
+void CFieldTargetObjectPokeSwitch::func_v2(s32 frames) {
+    CActor::func_v2(frames);
+    UpdateTargetObject(frames);
 }
 
-s32 CFieldTargetObjectPokeSwitch::func_v30(s32 a1) {
-    func_ov002_020f1cb8();
-    if (CFieldTargetObject::func_v30(a1) != 0) {
+s32 CFieldTargetObjectPokeSwitch::UpdateTargetObject(s32 frames) {
+    ShowLinkedPokemon();
+    if (CFieldTargetObject::UpdateTargetObject(frames) != 0) {
         StartSeqArcByDistance(0);
         if (mEnabled) {
-            mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
+            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
         }
-        mUnk_874_0 = 0;
+        mIsAreaShapeEnabled = FALSE;
         return 1;
     }
     return 0;
 }
 
-s32 CFieldTargetObjectPokeSwitch::func_v33(s32 a1) {
-    return this->CFieldTargetObject::func_v33(0x1e8) != 0;
+s32 CFieldTargetObjectPokeSwitch::TurnOn(s32 seqArcIndex) {
+    return this->CFieldTargetObject::TurnOn(0x1e8) != 0;
 }
 
-s32 CFieldTargetObjectPokeSwitch::func_v34(s32 a1) {
-    return this->CFieldTargetObject::func_v34(-1) != 0;
+s32 CFieldTargetObjectPokeSwitch::TurnOff(s32 seqArcIndex) {
+    return this->CFieldTargetObject::TurnOff(-1) != 0;
 }
 
-s32 CFieldTargetObjectPokeSwitch::func_v35(s32 a1) {
-    if (CFieldTargetObject::func_v35(-1) != 0) {
+s32 CFieldTargetObjectPokeSwitch::ResetState(s32 seqArcIndex) {
+    if (CFieldTargetObject::ResetState(-1) != 0) {
         if (mEnabled) {
-            mUnk_818.mUnk_18 = mUnk_818.mUnk_18 | 2;
+            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 | 2;
         }
-        mUnk_874_0 = 1;
+        mIsAreaShapeEnabled = TRUE;
         return 1;
     }
     return 0;
 }
 
-void CFieldTargetObjectPokeSwitch::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {
-    if (a2 == func_v52()) {
+void CFieldTargetObjectPokeSwitch::UpdateFromCommuState(CFieldContext *context, s32 commuState,
+                                                        CCommuDataManager *commuData) {
+    if (commuState == GetCommuState()) {
         return;
     }
-    switch (a2) {
+    switch (commuState) {
         case 0:
-            func_v35(-1);
+            ResetState(-1);
             break;
         case 1:
-            func_v33(-1);
+            TurnOn(-1);
             break;
         case 2:
-            func_v34(-1);
+            TurnOff(-1);
             break;
     }
 }
 
-void CFieldTargetObjectPokeSwitch::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
-    func_ov002_020f1a90(a1);
+void CFieldTargetObjectPokeSwitch::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
+    TurnOnIfActorNear(context);
 }
 
 static inline s32 has020f1a(ActorIterator *p) {
@@ -91,88 +92,88 @@ static inline void sub020f1a(Vec2 &p, CActor *a) {
     p.mX -= q->mX;
     p.mY -= q->mY;
 }
-void CFieldTargetObject::func_ov002_020f1a90(CFieldContext *a1) {
-    if (func_v37() != 0) {
+void CFieldTargetObject::TurnOnIfActorNear(CFieldContext *context) {
+    if (IsOn() != 0) {
         return;
     }
-    CActorManage *v1 = a1->mCommuPlayerManage;
-    s32 found = 0;
-    if (v1 != 0) {
-        ActorIterator sp18;
-        sp18.Init(v1);
-        while (has020f1a(&sp18)) {
-            CActor *v5 = sp18.Next();
-            if (v5 && v5->mEnabled != 0) {
-                Vec2 p = *v5->GetPosition();
-                sub020f1a(p, this);
-                if (ComputeApproxLength(p.mX, p.mY) <= 0xc000) {
-                    found = 1;
+    CActorManage *manage = context->mCommuPlayerManage;
+    BOOL found = FALSE;
+    if (manage != NULL) {
+        ActorIterator iterator;
+        iterator.Init(manage);
+        while (has020f1a(&iterator)) {
+            CActor *actor = iterator.Next();
+            if (actor && actor->mEnabled != 0) {
+                Vec2 offset = *actor->GetPosition();
+                sub020f1a(offset, this);
+                if (ComputeApproxLength(offset.mX, offset.mY) <= 0xc000) {
+                    found = TRUE;
                     break;
                 }
             }
         }
     } else {
-        Vec2 p = *a1->GetPlayer(-1)->GetPosition();
-        sub020f1a(p, this);
-        if (ComputeApproxLength(p.mX, p.mY) <= 0xc000) {
-            found = 1;
+        Vec2 playerOffset = *context->GetPlayer(-1)->GetPosition();
+        sub020f1a(playerOffset, this);
+        if (ComputeApproxLength(playerOffset.mX, playerOffset.mY) <= 0xc000) {
+            found = TRUE;
         } else {
-            CActor *v5 = a1->GetCompanions(-1)->mFollowers[0];
-            if (v5 && v5->mEnabled != 0) {
-                Vec2 p2 = *v5->GetPosition();
-                sub020f1a(p2, this);
-                if (ComputeApproxLength(p2.mX, p2.mY) <= 0xc000) {
-                    found = 1;
+            CActor *follower = context->GetCompanions(-1)->mFollowers[0];
+            if (follower && follower->mEnabled != 0) {
+                Vec2 followerOffset = *follower->GetPosition();
+                sub020f1a(followerOffset, this);
+                if (ComputeApproxLength(followerOffset.mX, followerOffset.mY) <= 0xc000) {
+                    found = TRUE;
                 }
             }
         }
     }
-    if (found != 0) {
-        func_v33(-1);
+    if (found != FALSE) {
+        TurnOn(-1);
     }
 }
 
-static inline s32 func_ov002_020f1cb8_inline(s32 a, u16 b) {
+static inline s32 ShowLinkedPokemon_inline(s32 a, u16 b) {
     return (a & (1 << b)) != 0;
 }
 
-static inline void func_ov002_020f1cb8_inline2(struct CommuPlayerStatus *a, s32 b) {
+static inline void ShowLinkedPokemon_inline2(struct CommuPlayerStatus *a, s32 b) {
     a->mKindAndTime = (a->mKindAndTime & 0xffffff) | 0x2000000;
     a->mArg |= 1 << b;
 }
 
-void CFieldTargetObjectPokeSwitch::func_ov002_020f1cb8() {
-    if (func_v37() == 0) {
+void CFieldTargetObjectPokeSwitch::ShowLinkedPokemon() {
+    if (IsOn() == 0) {
         return;
     }
-    CFieldWildPokemonManage *v2 = gFieldContext->mWildPokemonManage;
-    CCommuDataManager *v1 = gCommuDataManager;
-    if ((u8) (gCommuData.mPlayerStatuses[v1->GetAid()].mKindAndTime >> 24) > 1) {
+    CFieldWildPokemonManage *wildManage = gFieldContext->mWildPokemonManage;
+    CCommuDataManager *commuData = gCommuDataManager;
+    if ((u8) (gCommuData.mPlayerStatuses[commuData->GetAid()].mKindAndTime >> 24) > 1) {
         return;
     }
     for (s32 i = 0; i < 5; i++) {
         if ((&mUnk_85c)[i] != 0xffff) {
-            CFieldWildPokemon *v3 = v2->GetActor((&mUnk_85c)[i]);
-            if (!func_ov002_020f1cb8_inline(gCommuData.mSharedMasks.mCaughtBits, v3->mUnk_08) &&
-                !func_ov002_020f1cb8_inline(gCommuData.mSharedMasks.mShownBits, v3->mUnk_08)) {
-                s32 v4 = v3->mUnk_08;
-                v4 = (u16) v4;
-                u32 v5 = v4;
-                func_ov002_020f1cb8_inline2(&gCommuData.mPlayerStatuses[v1->GetAid()], v5);
-                v3->func_ov002_020fe6f0(v3->mUnk_ba4);
+            CFieldWildPokemon *pokemon = wildManage->GetActor((&mUnk_85c)[i]);
+            if (!ShowLinkedPokemon_inline(gCommuData.mSharedMasks.mCaughtBits, pokemon->mUnk_08) &&
+                !ShowLinkedPokemon_inline(gCommuData.mSharedMasks.mShownBits, pokemon->mUnk_08)) {
+                s32 objectId = pokemon->mUnk_08;
+                objectId = (u16) objectId;
+                u32 bitIndex = objectId;
+                ShowLinkedPokemon_inline2(&gCommuData.mPlayerStatuses[commuData->GetAid()], bitIndex);
+                pokemon->func_ov002_020fe6f0(pokemon->mUnk_ba4);
             }
         }
     }
 }
 
-s32 CFieldTargetObjectPokeSwitch::func_v53(s32 a1, s32 a2) {
-    s32 v1;
+s32 CFieldTargetObjectPokeSwitch::SetState(s32 newState, s32 seqArcIndex) {
+    s32 changed;
 
-    v1 = CFieldTargetObject::func_v53(a1, a2);
-    if (v1 != 0 && (a1 == 2 || a1 == 4 || a1 == 6)) {
-        func_ov002_020f1cb8();
+    changed = CFieldTargetObject::SetState(newState, seqArcIndex);
+    if (changed != 0 && (newState == 2 || newState == 4 || newState == 6)) {
+        ShowLinkedPokemon();
     }
-    return v1;
+    return changed;
 }
 
 CFieldTargetObjectPokeSwitch::~CFieldTargetObjectPokeSwitch() {}

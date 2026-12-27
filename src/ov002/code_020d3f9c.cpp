@@ -599,7 +599,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
             CFieldTargetObject *p = mTargetObjectManage->GetActor(i);
 
             if (p != NULL) {
-                SetTargetObjectState(saveData, mMapId, i, p->func_v52());
+                SetTargetObjectState(saveData, mMapId, i, p->GetCommuState());
                 saveData->SetTargetObjectDisabled(mMapId, i, !p->mEnabled);
             }
         }
@@ -1279,20 +1279,20 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                 p->func_v5(1, 0);
                 p->SetFacingAngle(0);
                 p->mDrawImp.mPolygonId = 7;
-                p->func_v32(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
+                p->SetTouchRect(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
                 p->func_ov002_020f7794(d->mShadowScaleX, d->mShadowScaleY);
                 y1 = d->mShadowY << 12;
                 x1 = d->mShadowX << 12;
                 p->mUnk_7cc.mX = x1;
                 p->mUnk_7cc.mY = y1;
-                p->mUnk_875 = 0;
-                p->mUnk_875 |= d->mFlags;
+                p->mParamFlags = 0;
+                p->mParamFlags |= d->mFlags;
                 p->InitAreaCollision(d->mAreaX, d->mAreaY, d->mAreaWidth, d->mAreaHeight, d->mIsEllipse);
-                p->mUnk_870 = e->mUnk_06;
-                p->func_v48(d->mKind, e->mUnk_0e, e->mUnk_10, e->mUnk_12, e->mUnk_14, e->mUnk_16);
-                p->mUnk_920 = d;
+                p->mParamIndex = e->mUnk_06;
+                p->SetPlacementData(d->mKind, e->mUnk_0e, e->mUnk_10, e->mUnk_12, e->mUnk_14, e->mUnk_16);
+                p->mParam = d;
                 p->mUnk_08 = params->mUnk_48 + i;
-                p->mUnk_878 = e->mUnk_0a;
+                p->mTouchScriptNumber = e->mUnk_0a;
                 if (params->mUnk_72 == 1) {
                     p->mUnk_5e0.Disable();
                 }
@@ -1651,10 +1651,10 @@ void CFieldTargetObject::Enable() {
     s32 v4;
 
     mEnabled = 1;
-    v2 = mUnk_874_0 ? mUnk_818.mUnk_18 | 2 : mUnk_818.mUnk_18 & ~2;
-    mUnk_818.mUnk_18 = v2;
-    v4 = mUnk_874_1 ? mUnk_838.mUnk_18 | 2 : mUnk_838.mUnk_18 & ~2;
-    mUnk_838.mUnk_18 = v4;
+    v2 = mIsAreaShapeEnabled ? mAreaShape.mUnk_18 | 2 : mAreaShape.mUnk_18 & ~2;
+    mAreaShape.mUnk_18 = v2;
+    v4 = mIsBlockShapeEnabled ? mBlockShape.mUnk_18 | 2 : mBlockShape.mUnk_18 & ~2;
+    mBlockShape.mUnk_18 = v4;
 }
 
 void CFieldNpc::Enable() {
@@ -2465,18 +2465,18 @@ void CFieldContext::RestoreTargetObjects(BOOL skipsFlagged) {
     i = 0;
     for (; i < targetObjects->mActorCount; i++) {
         targetObject = targetObjects->GetActor(i);
-        if (targetObject && (skipsFlagged == 0 || (targetObject->mUnk_920->mFlags & 0x20) == 0)) {
+        if (targetObject && (skipsFlagged == 0 || (targetObject->mParam->mFlags & 0x20) == 0)) {
             state = saveData->GetTargetObjectState(mMapId, i);
             switch (state) {
                 case 0:
                 default:
-                    targetObject->func_v35(-1);
+                    targetObject->ResetState(-1);
                     break;
                 case 1:
-                    targetObject->func_v39();
+                    targetObject->JumpToOn();
                     break;
                 case 2:
-                    targetObject->func_v40();
+                    targetObject->JumpToOff();
                     break;
             }
             if (saveData->IsTargetObjectDisabled(mMapId, i) != 0) {
@@ -2499,8 +2499,8 @@ void CFieldTargetObject::Disable() {
             v2->StopEffect(0);
         }
     }
-    mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
-    mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
+    mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
+    mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~2;
 }
 
 s32 CFieldContext::GetPlayerCount() {

@@ -19,48 +19,48 @@
 #include "ov002/code_020f09e0.h"
 #include "ov002/code_020f22d8.h"
 
-inline s32 CFieldTargetObject::func_ov002_020f162c_in(Vec2 *p) {
-    s32 x0 = mUnk_838.mUnk_08.mUnk_00;
-    s32 x = p->mX;
-    if (x >= x0 && x < x0 + mUnk_838.mUnk_08.mUnk_08) {
-        s32 y0 = mUnk_838.mUnk_08.mUnk_04;
-        s32 y = p->mY;
-        if (y >= y0 && y < y0 + mUnk_838.mUnk_08.mUnk_0c) {
-            return 1;
+inline BOOL CFieldTargetObject::IsInArea(Vec2 *point) {
+    s32 left = mBlockShape.mUnk_08.mUnk_00;
+    s32 pointX = point->mX;
+    if (pointX >= left && pointX < left + mBlockShape.mUnk_08.mUnk_08) {
+        s32 top = mBlockShape.mUnk_08.mUnk_04;
+        s32 pointY = point->mY;
+        if (pointY >= top && pointY < top + mBlockShape.mUnk_08.mUnk_0c) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void CFieldTargetObjectClumbleFloor::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
-    CFieldContext *p1 = a1;
-    s32 v2;
-    CFieldPlayer *v3;
-    Vec2 *v4;
-    s32 v5;
-    s32 v6;
+void CFieldTargetObjectClumbleFloor::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
+    CFieldContext *fieldContext = context;
+    s32 frames;
+    CFieldPlayer *player;
+    Vec2 *playerPosition;
+    s32 areaLeft;
+    s32 playerX;
     s32 v7;
     s32 v8;
-    s32 v9;
+    BOOL isInArea;
     s32 v10;
-    u32 v11;
-    u32 v12;
+    u32 standFrames;
+    u32 collapseFrames;
 
-    v2 = p1->mFramesPerUpdate;
-    v3 = p1->GetPlayer(-1);
-    if (v3->mRideKind != 0 || v3->mUnk_840 == 0) {
-        v4 = v3->GetPosition();
-        v5 = mUnk_838.mUnk_08.mUnk_00;
-        v6 = v4->mX;
-        v9 = func_ov002_020f162c_in(v4);
-        if (v9 != 0) {
-            if (func_v38() == 0) {
-                if (func_v33(-1) != 0) {
-                    mUnk_924 = 0;
+    frames = fieldContext->mFramesPerUpdate;
+    player = fieldContext->GetPlayer(-1);
+    if (player->mRideKind != 0 || player->mUnk_840 == 0) {
+        playerPosition = player->GetPosition();
+        areaLeft = mBlockShape.mUnk_08.mUnk_00;
+        playerX = playerPosition->mX;
+        isInArea = IsInArea(playerPosition);
+        if (isInArea != FALSE) {
+            if (HasTurnedOn() == 0) {
+                if (TurnOn(-1) != 0) {
+                    mStandFrames = 0;
                 }
                 return;
             }
-            switch (mUnk_858) {
+            switch (mState) {
                 case 2:
                     break;
                 case 4:
@@ -68,18 +68,18 @@ void CFieldTargetObjectClumbleFloor::func_v49(CFieldContext *a1, CCommuDataManag
                 default:
                     return;
             }
-            v11 = mUnk_924 + v2;
-            mUnk_924 = v11;
-            v12 = mUnk_85c;
-            if (v11 > v12) {
-                func_v34(-1);
-                p1->SetScriptFunction("sFallCrumbledFloor", 0, 0);
-                p1->mNextStateId = 7;
-                p1->mNextStateArg = 0;
+            standFrames = mStandFrames + frames;
+            mStandFrames = standFrames;
+            collapseFrames = mUnk_85c;
+            if (standFrames > collapseFrames) {
+                TurnOff(-1);
+                fieldContext->SetScriptFunction("sFallCrumbledFloor", FALSE, 0);
+                fieldContext->mNextStateId = 7;
+                fieldContext->mNextStateArg = 0;
                 mAnimSpeed = 0x1000;
                 return;
             }
-            if (v11 > (v12 - 0x3c)) {
+            if (standFrames > (collapseFrames - 0x3c)) {
                 mAnimSpeed = 0x1000;
                 return;
             }
@@ -87,40 +87,41 @@ void CFieldTargetObjectClumbleFloor::func_v49(CFieldContext *a1, CCommuDataManag
             return;
         }
     }
-    mUnk_924 = 0;
-    if (mUnk_858 == 2) {
+    mStandFrames = 0;
+    if (mState == 2) {
         mAnimSpeed = 0;
     } else {
         mAnimSpeed = 0x1000;
     }
 }
 
-void CFieldTargetObjectClumbleFloor::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    if (a2 == 0xffff) {
-        a2 = 0x78;
+void CFieldTargetObjectClumbleFloor::SetPlacementData(s32 kind, s32 collapseFrames, s32 value2, u16 value3, u16 value4,
+                                                      u16 value5) {
+    if (collapseFrames == 0xffff) {
+        collapseFrames = 0x78;
     }
-    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
+    CFieldTargetObject::SetPlacementData(kind, collapseFrames, value2, value3, value4, value5);
 }
 
-s32 CFieldTargetObjectClumbleFloor::func_v53(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    __typeof__(gSoundManager) *gp;
+s32 CFieldTargetObjectClumbleFloor::SetState(s32 newState, s32 seqArcIndex) {
+    s32 changed;
+    s32 state;
+    __typeof__(gSoundManager) *sound;
 
-    v1 = CFieldTargetObject::func_v53(a1, a2);
-    gp = &gSoundManager;
-    if (v1 != 0) {
-        v2 = mUnk_858;
-        switch (v2) {
+    changed = CFieldTargetObject::SetState(newState, seqArcIndex);
+    sound = &gSoundManager;
+    if (changed != 0) {
+        state = mState;
+        switch (state) {
             case 1:
-                gp->StartStream(0x1f5, 0x40);
+                sound->StartStream(0x1f5, 0x40);
                 break;
             case 3:
-                gp->StartStream(0x1f6, 0x40);
+                sound->StartStream(0x1f6, 0x40);
                 break;
         }
     }
-    return v1;
+    return changed;
 }
 
 CFieldTargetObjectClumbleFloor::~CFieldTargetObjectClumbleFloor() {}

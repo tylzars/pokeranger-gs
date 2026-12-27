@@ -28,119 +28,123 @@
 
 CFieldTargetObjectSplinterFloor::CFieldTargetObjectSplinterFloor() {}
 
-void CFieldTargetObjectSplinterFloor::func_v2(s32 a1) {
-    CActor::func_v2(a1);
-    func_v30(a1);
+void CFieldTargetObjectSplinterFloor::func_v2(s32 frames) {
+    CActor::func_v2(frames);
+    UpdateTargetObject(frames);
 }
 
-s32 CFieldTargetObjectSplinterFloor::func_v30(s32 a1) {
+s32 CFieldTargetObjectSplinterFloor::UpdateTargetObject(s32 frames) {
     return 0;
 }
 
-void CFieldTargetObjectSplinterFloor::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObjectSplinterFloor::UpdateFromCommuState(CFieldContext *context, s32 commuState,
+                                                           CCommuDataManager *commuData) {}
 
-void CFieldTargetObjectSplinterFloor::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
-    CFieldContext *p1 = a1;
-    func_ov002_020f246c(p1);
+void CFieldTargetObjectSplinterFloor::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
+    CFieldContext *fieldContext = context;
+    UpdateCycle(fieldContext);
 }
 
-void CFieldTargetObjectSplinterFloor::func_ov002_020f246c(CFieldContext *a1) {
-    s32 v1;
-    u32 v2;
+void CFieldTargetObjectSplinterFloor::UpdateCycle(CFieldContext *context) {
+    s32 state;
+    u32 mapFrames;
 
-    v1 = mUnk_858;
-    switch (v1) {
+    state = mState;
+    switch (state) {
         case 0:
-            v2 = gSaveData.GetSaveValue_inline()->mMapFrames;
-            if (v2 < mUnk_864) {
+            mapFrames = gSaveData.GetSaveValue_inline()->mMapFrames;
+            if (mapFrames < mUnk_864) {
                 return;
             }
-            mUnk_924 = v2;
-            func_v53(1, 0x1e0);
+            mCycleStartFrame = mapFrames;
+            SetState(1, 0x1e0);
         case 1:
-            if (func_ov002_020f255c() < mUnk_928) {
-                func_ov002_020f2584(a1);
+            if (GetCycleFrames() < mHurtFrameCount) {
+                CheckPlayerHit(context);
                 return;
             }
-            func_v53(2, 0x1e0);
+            SetState(2, 0x1e0);
             return;
         case 2:
-            if (func_ov002_020f255c() < mUnk_92c) {
+            if (GetCycleFrames() < mCycleFrameCount) {
                 return;
             }
-            mUnk_924 = gSaveData.GetSaveValue_inline()->mMapFrames;
-            func_v53(1, 0x1e0);
+            mCycleStartFrame = gSaveData.GetSaveValue_inline()->mMapFrames;
+            SetState(1, 0x1e0);
             return;
     }
 }
 
-s32 CFieldTargetObjectSplinterFloor::func_ov002_020f255c() {
-    return gSaveData.GetSaveValue_inline()->mMapFrames - mUnk_924;
+s32 CFieldTargetObjectSplinterFloor::GetCycleFrames() {
+    return gSaveData.GetSaveValue_inline()->mMapFrames - mCycleStartFrame;
 }
 
-static inline BOOL func_ov002_020f2584_inline(CFieldTargetObject *a0, Vec2 *p) {
-    if (p->mX >= a0->mUnk_818.mUnk_08.mUnk_00 && p->mX < a0->mUnk_818.mUnk_08.mUnk_00 + a0->mUnk_818.mUnk_08.mUnk_08 &&
-        p->mY >= a0->mUnk_818.mUnk_08.mUnk_04 && p->mY < a0->mUnk_818.mUnk_08.mUnk_04 + a0->mUnk_818.mUnk_08.mUnk_0c) {
+static inline BOOL CheckPlayerHit_inline(CFieldTargetObject *a0, Vec2 *p) {
+    if (p->mX >= a0->mAreaShape.mUnk_08.mUnk_00 &&
+        p->mX < a0->mAreaShape.mUnk_08.mUnk_00 + a0->mAreaShape.mUnk_08.mUnk_08 &&
+        p->mY >= a0->mAreaShape.mUnk_08.mUnk_04 &&
+        p->mY < a0->mAreaShape.mUnk_08.mUnk_04 + a0->mAreaShape.mUnk_08.mUnk_0c) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 CFieldTargetObjectSplinterFloor::func_ov002_020f2584(CFieldContext *a1) {
-    CFieldPlayer *v1;
-    Vec2 *v2;
-    Vec2 *v14;
+BOOL CFieldTargetObjectSplinterFloor::CheckPlayerHit(CFieldContext *context) {
+    CFieldPlayer *player;
+    Vec2 *playerPosition;
+    Vec2 *position;
 
-    v1 = a1->GetPlayer(-1);
-    if (v1->mUnk_7f4 == 3) {
-        return 0;
+    player = context->GetPlayer(-1);
+    if (player->mUnk_7f4 == 3) {
+        return FALSE;
     }
-    v2 = v1->GetPosition();
-    if (func_ov002_020f2584_inline(this, v2)) {
-        Vec2 d = *v1->GetPosition();
-        v14 = GetPosition();
-        d.mX -= v14->mX;
-        d.mY -= v14->mY;
-        if (d.mX == 0 && d.mY == 0) {
-            d.mX = -0x1000;
+    playerPosition = player->GetPosition();
+    if (CheckPlayerHit_inline(this, playerPosition)) {
+        Vec2 offset = *player->GetPosition();
+        position = GetPosition();
+        offset.mX -= position->mX;
+        offset.mY -= position->mY;
+        if (offset.mX == 0 && offset.mY == 0) {
+            offset.mX = -0x1000;
         }
-        if (v1->func_v34(d.mX, d.mY, 0x14, 8, 0x1e, 0x10) != 0) {
+        if (player->func_v34(offset.mX, offset.mY, 0x14, 8, 0x1e, 0x10) != 0) {
             StartSeqArcByDistance(0x1d);
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void CFieldTargetObjectSplinterFloor::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
-    mUnk_928 = mUnk_860;
-    mUnk_92c = mUnk_85c + mUnk_860;
+void CFieldTargetObjectSplinterFloor::SetPlacementData(s32 kind, s32 restFrames, s32 hurtFrames, u16 startFrame,
+                                                       u16 value4, u16 value5) {
+    CFieldTargetObject::SetPlacementData(kind, restFrames, hurtFrames, startFrame, value4, value5);
+    mHurtFrameCount = mUnk_860;
+    mCycleFrameCount = mUnk_85c + mUnk_860;
 }
 
-s32 CFieldTargetObjectSplinterFloor::func_v35(s32 a1) {
-    func_ov002_020f2734();
+s32 CFieldTargetObjectSplinterFloor::ResetState(s32 seqArcIndex) {
+    SyncCycle();
 }
 
-void CFieldTargetObjectSplinterFloor::func_v39() {
-    func_ov002_020f2734();
+void CFieldTargetObjectSplinterFloor::JumpToOn() {
+    SyncCycle();
 }
 
-s32 CFieldTargetObjectSplinterFloor::func_ov002_020f2734() {
-    u32 v1, v2, v3;
-    v1 = mUnk_864;
-    v2 = gSaveData.GetSaveValue_inline8()->mMapFrames;
-    if (v2 > v1) {
-        v3 = (v2 - v1) % mUnk_92c;
-        mUnk_924 = v2 - v3;
-        if (v3 < mUnk_928) {
-            return func_v53(1, -1);
+s32 CFieldTargetObjectSplinterFloor::SyncCycle() {
+    u32 startFrame, mapFrames, cycleFrame;
+    startFrame = mUnk_864;
+    mapFrames = gSaveData.GetSaveValue_inline8()->mMapFrames;
+    if (mapFrames > startFrame) {
+        cycleFrame = (mapFrames - startFrame) % mCycleFrameCount;
+        mCycleStartFrame = mapFrames - cycleFrame;
+        if (cycleFrame < mHurtFrameCount) {
+            return SetState(1, -1);
         }
-        func_v53(2, -1);
+        SetState(2, -1);
         func_v5(1, 0);
         return 0;
     }
-    return func_v53(0, -1);
+    return SetState(0, -1);
 }
 
 CFieldTargetObjectSplinterFloor::~CFieldTargetObjectSplinterFloor() {}

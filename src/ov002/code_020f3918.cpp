@@ -28,22 +28,22 @@ CFieldTargetObjectMagmaFloor::CFieldTargetObjectMagmaFloor() : mUnk_924(0) {}
 
 void CFieldTargetObjectMagmaFloor::func_v2(s32 a1) {
     CActor::func_v2(a1);
-    func_v30(a1);
+    UpdateTargetObject(a1);
 }
 
-s32 CFieldTargetObjectMagmaFloor::func_v30(s32 a1) {
+s32 CFieldTargetObjectMagmaFloor::UpdateTargetObject(s32 a1) {
     return 0;
 }
 
-void CFieldTargetObjectMagmaFloor::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObjectMagmaFloor::UpdateFromCommuState(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
 
-void CFieldTargetObjectMagmaFloor::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
+void CFieldTargetObjectMagmaFloor::UpdateLocally(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     func_ov002_020f3998(p1);
 }
 
 void CFieldTargetObjectMagmaFloor::func_ov002_020f3998(CFieldContext *a1) {
-    if (mUnk_858 != 0) {
+    if (mState != 0) {
         return;
     }
     func_ov002_020f39b0(a1);
@@ -68,7 +68,7 @@ s32 CFieldTargetObjectMagmaFloor::func_ov002_020f39b0(CFieldContext *a1) {
         return 0;
     }
     v2 = v1->GetPosition();
-    if (in39b0(v2, (struct RectS32 *) &mUnk_818.mUnk_08)) {
+    if (in39b0(v2, (struct RectS32 *) &mAreaShape.mUnk_08)) {
         Vec2 pos = *v1->GetPosition();
         Vec2 *own = GetPosition();
         pos.mX -= own->mX;
@@ -84,28 +84,28 @@ s32 CFieldTargetObjectMagmaFloor::func_ov002_020f39b0(CFieldContext *a1) {
     return 0;
 }
 
-void CFieldTargetObjectMagmaFloor::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+void CFieldTargetObjectMagmaFloor::SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
-    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
+    CFieldTargetObject::SetPlacementData(a1, a2, a3, a4, a5, a6);
     v3 = a2 << 0xc;
     v1 = a3 << 0xc;
-    v2 = mUnk_838.mUnk_08.mUnk_08;
-    v4 = mUnk_838.mUnk_08.mUnk_0c;
-    v5 = mUnk_838.mUnk_08.mUnk_04 + v4 / 2;
-    mUnk_838.mUnk_08.mUnk_00 = mUnk_838.mUnk_08.mUnk_00 + v2 / 2 - v3 / 2;
-    mUnk_838.mUnk_08.mUnk_04 = v5 - v1 / 2;
-    mUnk_838.mUnk_08.mUnk_08 = v3;
-    mUnk_838.mUnk_08.mUnk_0c = v1;
-    mUnk_838.mUnk_1c = 0;
+    v2 = mBlockShape.mUnk_08.mUnk_08;
+    v4 = mBlockShape.mUnk_08.mUnk_0c;
+    v5 = mBlockShape.mUnk_08.mUnk_04 + v4 / 2;
+    mBlockShape.mUnk_08.mUnk_00 = mBlockShape.mUnk_08.mUnk_00 + v2 / 2 - v3 / 2;
+    mBlockShape.mUnk_08.mUnk_04 = v5 - v1 / 2;
+    mBlockShape.mUnk_08.mUnk_08 = v3;
+    mBlockShape.mUnk_08.mUnk_0c = v1;
+    mBlockShape.mUnk_1c = 0;
     if (mEnabled != 0) {
-        mUnk_838.mUnk_18 = mUnk_838.mUnk_18 | 2;
+        mBlockShape.mUnk_18 = mBlockShape.mUnk_18 | 2;
     }
-    mUnk_874_1 = 1;
+    mIsBlockShapeEnabled = 1;
 }
 
 CFieldTargetObjectMagmaFloor::~CFieldTargetObjectMagmaFloor() {}

@@ -465,7 +465,7 @@ s32 func_ov002_0211d3ac(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    return v1->func_v52();
+    return v1->GetCommuState();
 }
 
 s32 func_ov002_0211d3dc(void) {
@@ -493,7 +493,7 @@ s32 func_ov002_0211d454(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    return v1->func_v33(-1);
+    return v1->TurnOn(-1);
 }
 
 s32 func_ov002_0211d488(s32 *a0) {
@@ -503,7 +503,7 @@ s32 func_ov002_0211d488(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    return v1->func_v34(-1);
+    return v1->TurnOff(-1);
 }
 
 s32 func_ov002_0211d4bc(s32 *a0) {
@@ -513,7 +513,7 @@ s32 func_ov002_0211d4bc(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    return v1->func_v35(-1);
+    return v1->ResetState(-1);
 }
 
 s32 func_ov002_0211d4f0(void) {

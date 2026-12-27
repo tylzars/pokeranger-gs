@@ -56,16 +56,16 @@
 
 CFieldTargetObjectTreasureBox::CFieldTargetObjectTreasureBox() {
     if (mEnabled) {
-        mUnk_818.mUnk_18 &= ~2;
+        mAreaShape.mUnk_18 &= ~2;
     }
-    mUnk_874_0 = 0;
+    mIsAreaShapeEnabled = 0;
     mUnk_924 = 1;
     mUnk_928 = -1;
-    mUnk_858 = -1;
+    mState = -1;
     mUnk_92c = 0;
 }
 
-void CFieldTargetObjectTreasureBox::func_v29(s32 a1) {
+void CFieldTargetObjectTreasureBox::JumpToCommuState(s32 a1) {
     s32 v1;
 
     switch (a1) {
@@ -83,47 +83,47 @@ void CFieldTargetObjectTreasureBox::func_v29(s32 a1) {
             v1 = 6;
             break;
     }
-    func_v53(v1, -1);
+    SetState(v1, -1);
 }
 
 void CFieldTargetObjectTreasureBox::func_v2(s32 a1) {
     CActor::func_v2(a1);
-    func_v30(a1);
+    UpdateTargetObject(a1);
 }
 
 static inline void setArea020f4380(struct UnkS32x4 *area, s32 *depth, const struct RectS32 &box, s32 d) {
     *(struct RectS32 *) area = box;
     *depth = d;
 }
-s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
+s32 CFieldTargetObjectTreasureBox::UpdateTargetObject(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = mUnk_858;
+    v1 = mState;
     switch (v1) {
         case 1:
             v2 = mAnimPlayer.mCommandPos == 0;
             if (v2 != 0) {
-                func_v53(2, -1);
+                SetState(2, -1);
             }
             break;
         case 3:
             v3 = mAnimPlayer.mCommandPos == 0;
             if (v3 != 0) {
-                func_v53(4, -1);
+                SetState(4, -1);
             }
             break;
         case 5:
             v4 = mAnimPlayer.mCommandPos == 0;
             if (v4 != 0) {
-                func_v53(6, -1);
+                SetState(6, -1);
             }
             break;
     }
     struct RectS32 box;
-    struct TargetObjectParam *size = mUnk_920;
+    struct TargetObjectParam *size = mParam;
     s32 w;
     s32 h;
     s32 y;
@@ -132,36 +132,36 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     h = size->mAreaHeight << 0xc;
     w = size->mAreaWidth << 0xc;
     y = GetPosition()->mY + (size->mAreaY << 0xc) - (size->mAreaHeight << 0xc) / 2;
-    s2 = mUnk_920;
+    s2 = mParam;
     x = GetPosition()->mX + (s2->mAreaX << 0xc) - (s2->mAreaWidth << 0xc) / 2;
     box.x = x;
     box.y = y;
     box.w = w;
     box.h = h;
-    setArea020f4380(&mUnk_818.mUnk_08, &mUnk_818.mUnk_1c, box, s2->mIsEllipse);
-    setArea020f4380(&mUnk_838.mUnk_08, &mUnk_838.mUnk_1c, box, mUnk_920->mIsEllipse);
+    setArea020f4380(&mAreaShape.mUnk_08, &mAreaShape.mUnk_1c, box, s2->mIsEllipse);
+    setArea020f4380(&mBlockShape.mUnk_08, &mBlockShape.mUnk_1c, box, mParam->mIsEllipse);
     struct Vec2 pos = gFieldContext->mCamera.mCenter;
     if (AbsValue(pos.mX - GetPosition()->mX) < 0xc0000) {
         if (AbsValue(pos.mY - GetPosition()->mY) < 0xa0000) {
-            gFieldTouchManage.Add(&mUnk_804, TRUE);
+            gFieldTouchManage.Add(&mTouchable, TRUE);
         }
     }
-    if (v1 != mUnk_858) {
+    if (v1 != mState) {
         if (mEnabled != 0) {
-            mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
+            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
         }
-        mUnk_874_0 = 0;
+        mIsAreaShapeEnabled = 0;
         if (mEnabled != 0) {
-            mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
+            mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~2;
         }
-        mUnk_874_1 = 0;
+        mIsBlockShapeEnabled = 0;
         return 1;
     }
     return 0;
 }
 
-s32 CFieldTargetObjectTreasureBox::func_v33(s32 a1) {
-    if (CFieldTargetObject::func_v33(-1) == 0) {
+s32 CFieldTargetObjectTreasureBox::TurnOn(s32 a1) {
+    if (CFieldTargetObject::TurnOn(-1) == 0) {
         return 0;
     }
     func_ov002_020f4670(a1);
@@ -171,7 +171,7 @@ s32 CFieldTargetObjectTreasureBox::func_v33(s32 a1) {
 s32 CFieldTargetObjectTreasureBox::func_v62(s32 a1) {
     s32 v1;
 
-    v1 = mUnk_858;
+    v1 = mState;
     switch (v1) {
         case 3:
         case 4:
@@ -180,7 +180,7 @@ s32 CFieldTargetObjectTreasureBox::func_v62(s32 a1) {
             return 0;
     }
     func_ov002_020f4670(a1);
-    func_v53(5, -1);
+    SetState(5, -1);
     return 1;
 }
 
@@ -202,18 +202,18 @@ void CFieldTargetObjectTreasureBox::func_ov002_020f4670(s32 a1) {
     v5 = ((CCommuContext *) v2)->mUnk_5698;
     v7 = v5->GetActor(v1->GetAid());
     v7->SetPosition(GetPosition());
-    v7->func_v33(v3);
+    v7->TurnOn(v3);
     if (mEnabled != 0) {
-        mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
+        mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
     }
-    mUnk_874_0 = 0;
+    mIsAreaShapeEnabled = 0;
     if (mEnabled != 0) {
-        mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
+        mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~2;
     }
-    mUnk_874_1 = 0;
+    mIsBlockShapeEnabled = 0;
 }
 
-s32 CFieldTargetObjectTreasureBox::func_v36(s32 a1) {
+s32 CFieldTargetObjectTreasureBox::IsOnState(s32 a1) {
     switch (a1) {
         case 2:
         case 4:
@@ -223,10 +223,10 @@ s32 CFieldTargetObjectTreasureBox::func_v36(s32 a1) {
     return 0;
 }
 
-s32 CFieldTargetObjectTreasureBox::func_v38() {
+s32 CFieldTargetObjectTreasureBox::HasTurnedOn() {
     s32 v1;
 
-    v1 = mUnk_858;
+    v1 = mState;
     switch (v1) {
         case 1:
         case 2:
@@ -239,61 +239,61 @@ s32 CFieldTargetObjectTreasureBox::func_v38() {
     return 0;
 }
 
-s32 CFieldTargetObjectTreasureBox::func_v34(s32 a1) {
-    if (CFieldTargetObject::func_v34(-1) != 0) {
+s32 CFieldTargetObjectTreasureBox::TurnOff(s32 a1) {
+    if (CFieldTargetObject::TurnOff(-1) != 0) {
         if (mEnabled != 0) {
-            mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
+            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
         }
-        mUnk_874_0 = 0;
+        mIsAreaShapeEnabled = 0;
         if (mEnabled != 0) {
-            mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
+            mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~2;
         }
-        mUnk_874_1 = 0;
+        mIsBlockShapeEnabled = 0;
         return 1;
     }
     return 0;
 }
 
-s32 CFieldTargetObjectTreasureBox::func_v35(s32 a1) {
-    if (CFieldTargetObject::func_v35(-1) != 0) {
+s32 CFieldTargetObjectTreasureBox::ResetState(s32 a1) {
+    if (CFieldTargetObject::ResetState(-1) != 0) {
         if (mEnabled != 0) {
-            mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
+            mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
         }
-        mUnk_874_0 = 0;
+        mIsAreaShapeEnabled = 0;
         if (mEnabled != 0) {
-            mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
+            mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~2;
         }
-        mUnk_874_1 = 0;
+        mIsBlockShapeEnabled = 0;
         return 1;
     }
     return 0;
 }
 
-void CFieldTargetObjectTreasureBox::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {
+void CFieldTargetObjectTreasureBox::UpdateFromCommuState(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {
     s32 v1;
 
-    v1 = mUnk_858;
+    v1 = mState;
     if (v1 == 2 || v1 == 6) {
         func_ov002_020f4d20();
     }
-    if (a2 == func_v52()) {
+    if (a2 == GetCommuState()) {
         return;
     }
     switch (a2) {
         case 0:
-            func_v35(-1);
+            ResetState(-1);
             break;
         case 1:
-            if (func_v52() == 2) {
+            if (GetCommuState() == 2) {
                 return;
             }
-            func_v33(func_ov002_020f5544());
+            TurnOn(func_ov002_020f5544());
             break;
         case 2:
-            func_v34(-1);
+            TurnOff(-1);
             break;
         case 3:
-            if (func_v52() == 2) {
+            if (GetCommuState() == 2) {
                 return;
             }
             func_v62(func_ov002_020f5544());
@@ -301,7 +301,7 @@ void CFieldTargetObjectTreasureBox::func_v50(CFieldContext *a1, s32 a2, CCommuDa
     }
 }
 
-void CFieldTargetObjectTreasureBox::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
+void CFieldTargetObjectTreasureBox::UpdateLocally(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     (this)->func_ov002_020f49a0(p1);
 }
@@ -311,7 +311,7 @@ void CFieldTargetObjectTreasureBox::func_ov002_020f49a0(CFieldContext *a1) {
     s32 v2;
     s32 v3;
 
-    v1 = mUnk_858;
+    v1 = mState;
     switch (v1) {
         case 0:
             if (a1->mCommuPlayerManage == 0) {
@@ -329,7 +329,7 @@ void CFieldTargetObjectTreasureBox::func_ov002_020f49a0(CFieldContext *a1) {
                 func_v62(v2);
                 return;
             }
-            func_v33(v2);
+            TurnOn(v2);
             break;
         case 2:
         case 6:
@@ -338,7 +338,7 @@ void CFieldTargetObjectTreasureBox::func_ov002_020f49a0(CFieldContext *a1) {
     }
 }
 
-s32 CFieldTargetObjectTreasureBox::func_v53(s32 a1, s32 a2) {
+s32 CFieldTargetObjectTreasureBox::SetState(s32 a1, s32 a2) {
     s32 v1;
     s32 v4;
     u32 v5;
@@ -348,7 +348,7 @@ s32 CFieldTargetObjectTreasureBox::func_v53(s32 a1, s32 a2) {
     s32 v9;
     s32 v10;
 
-    if (mUnk_858 != a1) {
+    if (mState != a1) {
         SetFacingAngle(0);
         switch (a1) {
             case 0:
@@ -410,7 +410,7 @@ s32 CFieldTargetObjectTreasureBox::func_v53(s32 a1, s32 a2) {
                 }
                 if (v10 == 0) {
                     mUnk_924 = 1;
-                    func_v34(-1);
+                    TurnOff(-1);
                 } else {
                     func_v5(v10, 0);
                     if (a1 != 2 && a1 == 6) {
@@ -428,17 +428,17 @@ s32 CFieldTargetObjectTreasureBox::func_v53(s32 a1, s32 a2) {
                 Disable();
                 break;
         }
-        mUnk_858 = a1;
+        mState = a1;
         (this)->StartSeqArcByDistance(a2);
         return 1;
     }
     return 0;
 }
 
-s32 CFieldTargetObjectTreasureBox::func_v52() {
+s32 CFieldTargetObjectTreasureBox::GetCommuState() {
     s32 v1;
 
-    v1 = mUnk_858;
+    v1 = mState;
     switch (v1) {
         case 0:
             return 0;
@@ -603,9 +603,9 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
     CCommuDataManager *b;
     a = mUnk_08 & 0xff;
     b = gCommuDataManager;
-    if (mUnk_858 == 2 || mUnk_858 == 6) {
+    if (mState == 2 || mState == 6) {
         if (func_ov002_020f51d0_inline(gCommuData.mTakenBoxes, (u64) 1 << a)) {
-            func_v34(-1);
+            TurnOff(-1);
         }
     }
     if (!(((s64) 1 << a) & gCommuData.mWonBoxes)) {
@@ -680,7 +680,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
             ((CCommuPlayer *) d)->func_ov002_0210ba14(j);
             s32 k = 1 << (e - 10);
             gCommuData.mIconBits |= (u8) k;
-            if (func_v52() == 3) {
+            if (GetCommuState() == 3) {
                 s32 l = b->GetAid();
                 struct CommuPlayerState *m = &gCommuData.mPlayers[l].mPlayerState;
                 u8 n = m->mAreaAndIcons & 0xf;

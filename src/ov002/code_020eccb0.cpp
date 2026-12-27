@@ -279,15 +279,15 @@ void CFieldTargetObjectManage::RestoreStatesAndMarkers(CCommuDataManager *commuD
         object = (CFieldTargetObject *) mActors[i];
         if (object && object->mEnabled != 0) {
             objectId = object->mUnk_08;
-            object->func_v29(commuData->GetActorState(objectId));
-            kind = object->mUnk_876;
+            object->JumpToCommuState(commuData->GetActorState(objectId));
+            kind = object->mKind;
             if (kind == 3 || kind == 0x20) {
                 markerForX = upper->GetObjectMarker(markerCount);
                 markerForX->mX = object->GetPosition()->mX >> 0xc;
                 markerForY = upper->GetObjectMarker(markerCount);
                 markerForY->mY = object->GetPosition()->mY >> 0xc;
                 markerIndex = markerCount;
-                if (object->mUnk_876 == 0x20) {
+                if (object->mKind == 0x20) {
                     upper->GetObjectMarker(markerIndex)->mKind = COMMU_MARKER_ALWAYS_SHOWN;
                 } else {
                     upper->GetObjectMarker(markerIndex)->mKind = objectId;
@@ -307,14 +307,14 @@ void CFieldTargetObjectManage::UpdateLocally(s32 frames, CFieldContext *context,
         for (i = 0; i < mCapacity; i++) {
             object = GetUnk08(i);
             if (object && object->mEnabled != 0) {
-                object->func_v49(context, commuData);
+                object->UpdateLocally(context, commuData);
             }
         }
     }
     func_v6(frames);
 }
 
-void CFieldTargetObject::func_v49(CFieldContext *context, CCommuDataManager *commuData) {}
+void CFieldTargetObject::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {}
 
 void CFieldTargetObjectManage::UpdateFromCommuStates(s32 frames, CFieldContext *context, CCommuDataManager *commuData) {
     u32 i;
@@ -324,14 +324,14 @@ void CFieldTargetObjectManage::UpdateFromCommuStates(s32 frames, CFieldContext *
         for (i = 0; i < mCapacity; i++) {
             object = GetUnk08(i);
             if (object && object->mEnabled != 0) {
-                object->func_v50(context, commuData->GetActorState((u16) object->mUnk_08), commuData);
+                object->UpdateFromCommuState(context, commuData->GetActorState((u16) object->mUnk_08), commuData);
             }
         }
     }
     func_v6(frames);
 }
 
-void CFieldTargetObject::func_v50(CFieldContext *context, s32 commuState, CCommuDataManager *commuData) {}
+void CFieldTargetObject::UpdateFromCommuState(CFieldContext *context, s32 commuState, CCommuDataManager *commuData) {}
 
 void CFieldTargetObjectManage::SetFieldCamera(struct FieldCamera *camera) {
     u32 i;
@@ -345,7 +345,7 @@ void CFieldTargetObjectManage::SetFieldCamera(struct FieldCamera *camera) {
         object = GetUnk08(i);
         i++;
         if (object) {
-            object->mUnk_7c0 = camera;
+            object->mFieldCamera = camera;
         }
     }
 }

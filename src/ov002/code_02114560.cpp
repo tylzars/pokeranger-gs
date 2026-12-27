@@ -527,7 +527,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     q->func_ov002_0210b9f4();
     if (a1 == g->GetAid()) {
         mPlayer = q;
-        q->mUnk_7c0 = &mCamera;
+        q->mFieldCamera = &mCamera;
     } else {
         q->func_ov002_0210b994(a1);
         q->func_ov002_0210b9d0();

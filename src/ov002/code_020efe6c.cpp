@@ -23,147 +23,149 @@
 
 CFieldTargetObjectThunderBar::CFieldTargetObjectThunderBar() {}
 
-void CFieldTargetObjectThunderBar::func_v2(s32 a1) {
-    CActor::func_v2(a1);
-    func_v30(a1);
+void CFieldTargetObjectThunderBar::func_v2(s32 frames) {
+    CActor::func_v2(frames);
+    UpdateTargetObject(frames);
 }
 
-s32 CFieldTargetObjectThunderBar::func_v30(s32 a1) {
+s32 CFieldTargetObjectThunderBar::UpdateTargetObject(s32 frames) {
     return 0;
 }
 
-s32 CFieldTargetObjectThunderBar::func_v33(s32 a1) {
+s32 CFieldTargetObjectThunderBar::TurnOn(s32 seqArcIndex) {
     return 0;
 }
 
-s32 CFieldTargetObjectThunderBar::func_v34(s32 a1) {
+s32 CFieldTargetObjectThunderBar::TurnOff(s32 seqArcIndex) {
     return 0;
 }
 
-s32 CFieldTargetObjectThunderBar::func_v35(s32 a1) {
+s32 CFieldTargetObjectThunderBar::ResetState(s32 seqArcIndex) {
     return 0;
 }
 
-void CFieldTargetObjectThunderBar::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {
-    func_ov002_020eff08(a1, a3);
+void CFieldTargetObjectThunderBar::UpdateFromCommuState(CFieldContext *context, s32 commuState,
+                                                        CCommuDataManager *commuData) {
+    UpdateRotationAndHit(context, commuData);
 }
 
-void CFieldTargetObjectThunderBar::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
-    func_ov002_020eff08(a1, a2);
+void CFieldTargetObjectThunderBar::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
+    UpdateRotationAndHit(context, commuData);
 }
 
-void CFieldTargetObjectThunderBar::func_ov002_020eff08(CFieldContext *a1, class CCommuDataManager *a2) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void CFieldTargetObjectThunderBar::UpdateRotationAndHit(CFieldContext *context, class CCommuDataManager *commuData) {
+    s32 degrees;
+    s32 packetCounter;
+    s32 cycleFrame;
+    s32 barDegrees;
+    s32 scaledAngle;
 
-    s32 v1 = a1->mFramesPerUpdate;
-    v2 = 0;
-    if (a2 != 0) {
-        v3 = a1->GetPacketCounter();
-        if (a1->GetOwnAid() != 0) {
-            v3 += v1 * 0x2;
+    s32 frames = context->mFramesPerUpdate;
+    degrees = 0;
+    if (commuData != NULL) {
+        packetCounter = context->GetPacketCounter();
+        if (context->GetOwnAid() != 0) {
+            packetCounter += frames * 0x2;
         }
-        v4 = v3 % 0x78;
-        v2 = v4 * 3;
+        cycleFrame = packetCounter % 0x78;
+        degrees = cycleFrame * 3;
     }
-    mUnk_924 = v2 % 0x168;
-    v5 = mUnk_924;
-    v6 = v5 * 65535;
-    func_02053858_inline2(v6 / 0x168);
-    if (func_ov002_020f0024(a1) == 0) {
+    mRotationDegrees = degrees % 0x168;
+    barDegrees = mRotationDegrees;
+    scaledAngle = barDegrees * 65535;
+    func_02053858_inline2(scaledAngle / 0x168);
+    if (CheckPlayerHit(context) == FALSE) {
         return;
     }
     StartSeqArcByDistance(0);
 }
 
-s32 CFieldTargetObjectThunderBar::func_ov002_020f0024(CFieldContext *a1) {
-    CFieldPlayer *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    Vec2 *v5;
-    Vec2 *v6;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    struct UnkS32x3 *v14;
-    s32 v15;
-    struct UnkS32x3 *v16;
-    s32 v17;
-    MtxFx33 sp30;
+BOOL CFieldTargetObjectThunderBar::CheckPlayerHit(CFieldContext *context) {
+    CFieldPlayer *player;
+    s32 barLength;
+    s32 reverseDegrees;
+    s32 barRadius;
+    Vec2 *position;
+    Vec2 *playerPosition;
+    s32 diffX;
+    s32 diffY;
+    s32 alongDistance;
+    BOOL isNegativeSide;
+    s32 acrossDistance;
+    s32 absAcross;
+    struct UnkS32x3 *endOffset;
+    s32 sideY;
+    struct UnkS32x3 *startOffset;
+    s32 sinCosIndex;
+    MtxFx33 rotation;
 
-    v1 = a1->GetPlayer(-1);
-    if (v1->mUnk_7f4 == 3) {
-        return 0;
+    player = context->GetPlayer(-1);
+    if (player->mUnk_7f4 == 3) {
+        return FALSE;
     }
-    v2 = mUnk_7f4.mUnk_00 - GetPosition()->mX;
-    v4 = mUnk_7f4.mUnk_04 - GetPosition()->mY;
-    v3 = (0x168 - mUnk_924) % 0x168;
-    u16 angle = v3 * 0xffff / 0x168;
-    v5 = GetPosition();
-    v6 = v1->GetPosition();
-    v8 = v6->mX - v5->mX;
-    v9 = v6->mY - v5->mY;
-    struct UnkS32x3 sp24 = {0, 0, 0};
-    sp24.mUnk_00 = v8;
-    sp24.mUnk_04 = v9;
-    struct UnkS32x3 sp18;
-    struct UnkS32x3 spc;
-    MTX_RotZ33_(&sp30, FX_SinIdx(angle), FX_CosIdx(angle));
-    MTX_MultVec33((const Vec3 *) &sp24, &sp30, (Vec3 *) &sp18);
-    v10 = sp18.mUnk_00;
-    v11 = 0;
-    if (v10 < -v4 || v10 > v2 + v4) {
-        return 0;
+    barLength = mTouchRect.mUnk_00 - GetPosition()->mX;
+    barRadius = mTouchRect.mUnk_04 - GetPosition()->mY;
+    reverseDegrees = (0x168 - mRotationDegrees) % 0x168;
+    u16 angle = reverseDegrees * 0xffff / 0x168;
+    position = GetPosition();
+    playerPosition = player->GetPosition();
+    diffX = playerPosition->mX - position->mX;
+    diffY = playerPosition->mY - position->mY;
+    struct UnkS32x3 offset = {0, 0, 0};
+    offset.mUnk_00 = diffX;
+    offset.mUnk_04 = diffY;
+    struct UnkS32x3 rotated;
+    struct UnkS32x3 normal;
+    MTX_RotZ33_(&rotation, FX_SinIdx(angle), FX_CosIdx(angle));
+    MTX_MultVec33((const Vec3 *) &offset, &rotation, (Vec3 *) &rotated);
+    alongDistance = rotated.mUnk_00;
+    isNegativeSide = FALSE;
+    if (alongDistance < -barRadius || alongDistance > barLength + barRadius) {
+        return FALSE;
     }
-    v12 = sp18.mUnk_04;
-    v13 = v12;
-    if (v12 < 0) {
-        v13 = -v12;
-        v11 = 1;
+    acrossDistance = rotated.mUnk_04;
+    absAcross = acrossDistance;
+    if (acrossDistance < 0) {
+        absAcross = -acrossDistance;
+        isNegativeSide = TRUE;
     }
-    if (v13 > v4 + v1->mUnk_800) {
-        return 0;
+    if (absAcross > barRadius + player->mUnk_800) {
+        return FALSE;
     }
-    if (v10 < 0) {
-        v16 = &spc;
-        spc.mUnk_00 = v10;
-        spc.mUnk_04 = v12;
-        spc.mUnk_08 = 0;
-        VEC_Normalize((const Vec3 *) v16, (Vec3 *) v16);
-    } else if (v10 > v2) {
-        v14 = &spc;
-        spc.mUnk_00 = v10 - v2;
-        spc.mUnk_04 = v12;
-        spc.mUnk_08 = 0;
-        VEC_Normalize((const Vec3 *) v14, (Vec3 *) v14);
+    if (alongDistance < 0) {
+        startOffset = &normal;
+        normal.mUnk_00 = alongDistance;
+        normal.mUnk_04 = acrossDistance;
+        normal.mUnk_08 = 0;
+        VEC_Normalize((const Vec3 *) startOffset, (Vec3 *) startOffset);
+    } else if (alongDistance > barLength) {
+        endOffset = &normal;
+        normal.mUnk_00 = alongDistance - barLength;
+        normal.mUnk_04 = acrossDistance;
+        normal.mUnk_08 = 0;
+        VEC_Normalize((const Vec3 *) endOffset, (Vec3 *) endOffset);
     } else {
-        v15 = 0x1000;
-        if (v11 != 0) {
-            v15 -= 0x2000;
+        sideY = 0x1000;
+        if (isNegativeSide != FALSE) {
+            sideY -= 0x2000;
         }
-        spc.mUnk_00 = 0;
-        spc.mUnk_04 = v15;
-        spc.mUnk_08 = 0;
+        normal.mUnk_00 = 0;
+        normal.mUnk_04 = sideY;
+        normal.mUnk_08 = 0;
     }
-    v17 = mDrawImp.mAngle >> 4 << 1;
-    MTX_RotZ33_(&sp30, FX_SinCosTable_[v17], FX_SinCosTable_[v17 + 1]);
-    MTX_MultVec33((const Vec3 *) &spc, &sp30, (Vec3 *) &sp18);
-    if (v1->func_v34(sp18.mUnk_00, sp18.mUnk_04, 0x14, 3, 0x1e, 0x10) != 0) {
+    sinCosIndex = mDrawImp.mAngle >> 4 << 1;
+    MTX_RotZ33_(&rotation, FX_SinCosTable_[sinCosIndex], FX_SinCosTable_[sinCosIndex + 1]);
+    MTX_MultVec33((const Vec3 *) &normal, &rotation, (Vec3 *) &rotated);
+    if (player->func_v34(rotated.mUnk_00, rotated.mUnk_04, 0x14, 3, 0x1e, 0x10) != 0) {
         StartSeqArcByDistance(0x1d);
     }
-    return 1;
+    return TRUE;
 }
 
-void CFieldTargetObjectThunderBar::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
-    mUnk_924 = 0;
+void CFieldTargetObjectThunderBar::SetPlacementData(s32 kind, s32 value1, s32 value2, u16 value3, u16 value4,
+                                                    u16 value5) {
+    CFieldTargetObject::SetPlacementData(kind, value1, value2, value3, value4, value5);
+    mRotationDegrees = 0;
 }
 
 CFieldTargetObjectThunderBar::~CFieldTargetObjectThunderBar() {}

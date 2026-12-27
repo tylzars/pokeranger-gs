@@ -48,83 +48,85 @@ static inline void sub020f1a(Vec2 &p, CActor *a) {
     p.mY -= q->mY;
 }
 
-void CFieldTargetObjectDropItem::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
-    CFieldContext *p1 = a1;
-    if (func_v37() != 0) {
+void CFieldTargetObjectDropItem::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
+    CFieldContext *fieldContext = context;
+    if (IsOn() != 0) {
         return;
     }
-    CActorManage *v1 = p1->mCommuPlayerManage;
-    s32 found = 0;
-    if (v1 != 0) {
-        ActorIterator sp18;
-        sp18.Init(v1);
-        while (has020f1a(&sp18)) {
-            CActor *v5 = sp18.Next();
-            if (v5 && v5->mEnabled != 0) {
-                Vec2 p = *v5->GetPosition();
-                sub020f1a(p, this);
-                if (ComputeApproxLength(p.mX, p.mY) <= 0xc000) {
-                    found = 1;
+    CActorManage *manage = fieldContext->mCommuPlayerManage;
+    BOOL found = FALSE;
+    if (manage != NULL) {
+        ActorIterator iterator;
+        iterator.Init(manage);
+        while (has020f1a(&iterator)) {
+            CActor *actor = iterator.Next();
+            if (actor && actor->mEnabled != 0) {
+                Vec2 offset = *actor->GetPosition();
+                sub020f1a(offset, this);
+                if (ComputeApproxLength(offset.mX, offset.mY) <= 0xc000) {
+                    found = TRUE;
                     break;
                 }
             }
         }
     } else {
-        Vec2 p = *p1->GetPlayer(-1)->GetPosition();
-        sub020f1a(p, this);
-        if (ComputeApproxLength(p.mX, p.mY) <= 0xc000) {
-            found = 1;
+        Vec2 playerOffset = *fieldContext->GetPlayer(-1)->GetPosition();
+        sub020f1a(playerOffset, this);
+        if (ComputeApproxLength(playerOffset.mX, playerOffset.mY) <= 0xc000) {
+            found = TRUE;
         } else {
-            CActor *v5 = p1->GetCompanions(-1)->mFollowers[0];
-            if (v5 && v5->mEnabled != 0) {
-                Vec2 p2 = *v5->GetPosition();
-                sub020f1a(p2, this);
-                if (ComputeApproxLength(p2.mX, p2.mY) <= 0xc000) {
-                    found = 1;
+            CActor *follower = fieldContext->GetCompanions(-1)->mFollowers[0];
+            if (follower && follower->mEnabled != 0) {
+                Vec2 followerOffset = *follower->GetPosition();
+                sub020f1a(followerOffset, this);
+                if (ComputeApproxLength(followerOffset.mX, followerOffset.mY) <= 0xc000) {
+                    found = TRUE;
                 }
             }
         }
     }
-    if (found != 0) {
-        func_v33(-1);
+    if (found != FALSE) {
+        TurnOn(-1);
     }
 }
 
-void CFieldTargetObjectDropItem::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {
-    if (a2 == func_v52()) {
+void CFieldTargetObjectDropItem::UpdateFromCommuState(CFieldContext *context, s32 commuState,
+                                                      CCommuDataManager *commuData) {
+    if (commuState == GetCommuState()) {
         return;
     }
-    switch (a2) {
+    switch (commuState) {
         case 0:
-            func_v35(-1);
+            ResetState(-1);
             break;
         case 1:
-            func_v33(-1);
+            TurnOn(-1);
             break;
         case 2:
-            func_v34(-1);
+            TurnOff(-1);
             break;
     }
 }
 
-s32 CFieldTargetObjectDropItem::func_v33(s32 a1) {
-    s32 v1;
-    CFieldContext *v2;
-    Vec2 *v3;
-    CFieldContext *v4;
-    CFieldPlayer *v5;
-    Vec2 *v6;
-    CCommuDataManager *v7;
+s32 CFieldTargetObjectDropItem::TurnOn(s32 seqArcIndex) {
+    s32 changed;
+    CFieldContext *context;
+    Vec2 *position;
+    CFieldContext *fieldContext;
+    CFieldPlayer *player;
+    Vec2 *playerPosition;
+    CCommuDataManager *commuData;
 
-    v1 = CFieldTargetObject::func_v33(0);
-    if (v1 != 0 && gGameSystem.GetSceneId() == SCENE_ID_COMMU_WIRELESS && (v2 = gFieldContext)) {
-        v3 = GetPosition();
-        v4 = v2;
-        v5 = v4->GetPlayer(-1);
-        v6 = v5->GetPosition();
-        if (ComputeApproxLength(v6->mX - v3->mX, v6->mY - v3->mY) < 0xc000 && (v7 = gCommuDataManager) != 0) {
-            func_02044134(v7, mUnk_924, -1);
+    changed = CFieldTargetObject::TurnOn(0);
+    if (changed != 0 && gGameSystem.GetSceneId() == SCENE_ID_COMMU_WIRELESS && (context = gFieldContext)) {
+        position = GetPosition();
+        fieldContext = context;
+        player = fieldContext->GetPlayer(-1);
+        playerPosition = player->GetPosition();
+        if (ComputeApproxLength(playerPosition->mX - position->mX, playerPosition->mY - position->mY) < 0xc000 &&
+            (commuData = gCommuDataManager) != NULL) {
+            func_02044134(commuData, mUnk_924, -1);
         }
     }
-    return v1;
+    return changed;
 }

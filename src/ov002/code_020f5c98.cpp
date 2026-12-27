@@ -21,32 +21,32 @@
 
 CFieldTargetObjectFallVertical::CFieldTargetObjectFallVertical() : mUnk_924(0), mUnk_928(0) {}
 
-s32 CFieldTargetObjectFallVertical::func_v30(s32 a1) {
+s32 CFieldTargetObjectFallVertical::UpdateTargetObject(s32 a1) {
     s32 v1;
 
-    v1 = this->CFieldTargetObject::func_v30(a1);
+    v1 = this->CFieldTargetObject::UpdateTargetObject(a1);
     if (v1 == 0) {
         return v1;
     }
-    if (mUnk_858 == 2) {
+    if (mState == 2) {
         mUnk_92c = 0;
     }
     return v1;
 }
 
-void CFieldTargetObjectFallVertical::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObjectFallVertical::UpdateFromCommuState(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
 
 static inline BOOL func_ov002_020f5d08_inline(s32 a) {
     return (a & 2) != 0;
 }
 
-void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, CCommuDataManager *a2) {
+void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *a0, CCommuDataManager *a2) {
     CFieldContext *a1 = a0;
     s32 b = a1->mFramesPerUpdate;
     if (mUnk_928 > 0) {
         mUnk_928--;
     }
-    switch (mUnk_858) {
+    switch (mState) {
         case 0: {
             if (mUnk_928 > 0) {
                 return;
@@ -58,7 +58,7 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, CCommuDataManag
             mUnk_924 = mUnk_85c;
             mUnk_928 = mUnk_860;
             mUnk_93c = mUnk_864 << 12;
-            func_v53(4, -1);
+            SetState(4, -1);
             break;
         }
         case 4: {
@@ -68,12 +68,12 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, CCommuDataManag
             }
             mUnk_92c = 1;
             SetPositionXY(mUnk_934.mX, mUnk_934.mY - mUnk_93c);
-            func_v53(2, -1);
-            UnkS32x4 d = mUnk_818.mUnk_08;
+            SetState(2, -1);
+            UnkS32x4 d = mAreaShape.mUnk_08;
             if (d.mUnk_08 == 0) {
                 return;
             }
-            mUnk_818.mUnk_18 |= 2;
+            mAreaShape.mUnk_18 |= 2;
             StartSeqArcByDistance(0xa1);
             break;
         }
@@ -83,11 +83,11 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, CCommuDataManag
             Vec2 e = gFieldContext->mCamera.mCenter;
             if (GetPosition()->mY - e.mY > 0xa0000) {
                 mUnk_92c = 0;
-                mUnk_818.mUnk_18 &= ~2;
-                func_v53(0, -1);
+                mAreaShape.mUnk_18 &= ~2;
+                SetState(0, -1);
                 return;
             }
-            if (!func_ov002_020f5d08_inline(mUnk_818.mUnk_18)) {
+            if (!func_ov002_020f5d08_inline(mAreaShape.mUnk_18)) {
                 return;
             }
             CFieldPlayer *f = a1->GetPlayer(-1);
@@ -99,11 +99,11 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, CCommuDataManag
             g.mX -= h->mX;
             g.mY -= h->mY;
             s32 i = ComputeApproxLength(g.mX, g.mY);
-            UnkS32x4 j = mUnk_818.mUnk_08;
+            UnkS32x4 j = mAreaShape.mUnk_08;
             if (i > j.mUnk_08 >> 1) {
                 return;
             }
-            mUnk_818.mUnk_18 &= ~2;
+            mAreaShape.mUnk_18 &= ~2;
             if (a1->GetPlayer(-1)->func_v34(0, 0x1000, 0x14, 2, 0x1e, 0x10) == 0) {
                 return;
             }
@@ -113,7 +113,7 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, CCommuDataManag
     }
 }
 
-void CFieldTargetObjectFallVertical::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+void CFieldTargetObjectFallVertical::SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
     Vec2 *v3;
     CActor *v4;
 
@@ -132,17 +132,17 @@ void CFieldTargetObjectFallVertical::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u1
     if (a6 == 0xffff) {
         a6 = 0x40;
     }
-    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
+    CFieldTargetObject::SetPlacementData(a1, a2, a3, a4, a5, a6);
     v3 = (GetPosition());
     mUnk_934.mX = v3->mX;
     v4 = &mUnk_5e0;
     mUnk_934.mY = v3->mY;
     v4->Disable();
     if (mEnabled != 0) {
-        mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
+        mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~2;
     }
-    mUnk_874_1 = 0;
-    mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
+    mIsBlockShapeEnabled = 0;
+    mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
     mUnk_924 = 0;
     mUnk_928 = 0;
     mUnk_92c = 0;
@@ -155,17 +155,17 @@ void CFieldTargetObjectFallVertical::func_v3() {
     CFieldTargetObject::func_v3();
 }
 
-void CFieldTargetObjectFallVertical::func_v39() {
-    func_v53(0, -1);
+void CFieldTargetObjectFallVertical::JumpToOn() {
+    SetState(0, -1);
 }
 
-void CFieldTargetObjectFallVertical::func_v40() {
-    func_v53(0, -1);
+void CFieldTargetObjectFallVertical::JumpToOff() {
+    SetState(0, -1);
 }
 
-s32 CFieldTargetObjectFallVertical::func_v53(s32 a1, s32 a2) {
-    if (mUnk_858 != a1) {
-        mUnk_858 = a1;
+s32 CFieldTargetObjectFallVertical::SetState(s32 a1, s32 a2) {
+    if (mState != a1) {
+        mState = a1;
     }
     return 0;
 }

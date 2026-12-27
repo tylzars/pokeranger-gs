@@ -28,59 +28,61 @@
 
 CFieldTargetObjectFlyingPlate::CFieldTargetObjectFlyingPlate() {}
 
-void CFieldTargetObjectFlyingPlate::func_v2(s32 a1) {
-    func_v30(a1);
+void CFieldTargetObjectFlyingPlate::func_v2(s32 frames) {
+    UpdateTargetObject(frames);
 }
 
-s32 CFieldTargetObjectFlyingPlate::func_v30(s32 a1) {
+s32 CFieldTargetObjectFlyingPlate::UpdateTargetObject(s32 frames) {
     return 0;
 }
 
-void CFieldTargetObjectFlyingPlate::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObjectFlyingPlate::UpdateFromCommuState(CFieldContext *context, s32 commuState,
+                                                         CCommuDataManager *commuData) {}
 
-void CFieldTargetObjectFlyingPlate::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
-    CFieldContext *p1 = a1;
-    func_ov002_020f28bc(p1);
-    CFieldActor::func_v2(p1->mFramesPerUpdate);
+void CFieldTargetObjectFlyingPlate::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
+    CFieldContext *fieldContext = context;
+    UpdateState(fieldContext);
+    CFieldActor::func_v2(fieldContext->mFramesPerUpdate);
 }
 
-void CFieldTargetObjectFlyingPlate::func_ov002_020f28bc(CFieldContext *a1) {
-    s32 v1;
-    s32 v2;
-    CFieldPlayer *v3;
-    Vec2 *v4;
-    s32 v5;
+void CFieldTargetObjectFlyingPlate::UpdateState(CFieldContext *context) {
+    s32 state;
+    s32 isAnimDone;
+    CFieldPlayer *player;
+    Vec2 *playerPosition;
+    s32 isEndAnimDone;
 
-    v1 = mUnk_858;
-    switch (v1) {
+    state = mState;
+    switch (state) {
         case 0:
-            if (func_ov002_020f2a0c(a1) != 1) {
+            if (IsPlayerInRange(context) != TRUE) {
                 return;
             }
-            func_v53(1, 0x1e3);
+            SetState(1, 0x1e3);
             break;
         case 1:
-            v2 = !mAnimPlayer.mCommandPos;
-            if (v2 == 0) {
+            isAnimDone = !mAnimPlayer.mCommandPos;
+            if (isAnimDone == 0) {
                 return;
             }
-            v3 = a1->GetPlayer(-1);
-            v4 = v3->GetPosition();
-            mMover.StartAngleMove(FX_Atan2Idx(v4->mY - mUnk_92c, v4->mX - mUnk_928), mUnk_860 << 0xc);
-            func_v53(2, -1);
+            player = context->GetPlayer(-1);
+            playerPosition = player->GetPosition();
+            mMover.StartAngleMove(FX_Atan2Idx(playerPosition->mY - mStartY, playerPosition->mX - mStartX),
+                                  mUnk_860 << 0xc);
+            SetState(2, -1);
             break;
         case 2:
-            if (func_ov002_020f2a98(a1) != 1) {
+            if (CheckFlightEnd(context) != TRUE) {
                 return;
             }
-            func_v53(3, 0x1e4);
+            SetState(3, 0x1e4);
             break;
         case 3:
-            v5 = !mAnimPlayer.mCommandPos;
-            if (v5 == 0) {
+            isEndAnimDone = !mAnimPlayer.mCommandPos;
+            if (isEndAnimDone == 0) {
                 return;
             }
-            func_v53(4, -1);
+            SetState(4, -1);
             Disable();
             break;
         case 4:
@@ -89,70 +91,71 @@ void CFieldTargetObjectFlyingPlate::func_ov002_020f28bc(CFieldContext *a1) {
     }
 }
 
-s32 CFieldTargetObjectFlyingPlate::func_ov002_020f2a0c(CFieldContext *a1) {
-    CFieldPlayer *v1;
-    Vec2 *v2;
-    Vec2 *v5;
+BOOL CFieldTargetObjectFlyingPlate::IsPlayerInRange(CFieldContext *context) {
+    CFieldPlayer *player;
+    Vec2 *playerPosition;
+    Vec2 *position;
 
-    v1 = a1->GetPlayer(-1);
-    v2 = v1->GetPosition();
-    Vec2 w = *v2;
-    v5 = GetPosition();
-    w.mX -= v5->mX;
-    w.mY -= v5->mY;
-    return ComputeApproxLength(w.mX, w.mY) <= mUnk_85c << 0xc;
+    player = context->GetPlayer(-1);
+    playerPosition = player->GetPosition();
+    Vec2 offset = *playerPosition;
+    position = GetPosition();
+    offset.mX -= position->mX;
+    offset.mY -= position->mY;
+    return ComputeApproxLength(offset.mX, offset.mY) <= mUnk_85c << 0xc;
 }
 
-s32 CFieldTargetObjectFlyingPlate::func_ov002_020f2a98(CFieldContext *a1) {
-    Vec2 *v1;
-    CFieldPlayer *v2;
-    Vec2 *v3;
-    Vec2 *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
+BOOL CFieldTargetObjectFlyingPlate::CheckFlightEnd(CFieldContext *context) {
+    Vec2 *position;
+    CFieldPlayer *player;
+    Vec2 *platePosition;
+    Vec2 *playerPosition;
+    s32 plateWidth;
+    s32 diffX;
+    s32 diffY;
+    s32 reach;
+    s32 damage;
 
-    v1 = GetPosition();
-    s32 y = mUnk_92c;
-    y -= v1->mY;
-    if (ComputeApproxLength(mUnk_928 - v1->mX, y) > mUnk_85c << 0xc) {
-        return 1;
+    position = GetPosition();
+    s32 startDiffY = mStartY;
+    startDiffY -= position->mY;
+    if (ComputeApproxLength(mStartX - position->mX, startDiffY) > mUnk_85c << 0xc) {
+        return TRUE;
     }
-    v2 = a1->GetPlayer(-1);
-    v3 = GetPosition();
-    v4 = v2->GetPosition();
-    v5 = mUnk_818.mUnk_08.mUnk_08;
-    v6 = v4->mX - v3->mX;
-    v7 = v4->mY - v3->mY;
-    v8 = v2->mUnk_800 + v5 / 2;
-    if (ComputeApproxLength(v6, v7) <= v8) {
+    player = context->GetPlayer(-1);
+    platePosition = GetPosition();
+    playerPosition = player->GetPosition();
+    plateWidth = mAreaShape.mUnk_08.mUnk_08;
+    diffX = playerPosition->mX - platePosition->mX;
+    diffY = playerPosition->mY - platePosition->mY;
+    reach = player->mUnk_800 + plateWidth / 2;
+    if (ComputeApproxLength(diffX, diffY) <= reach) {
         mMover.StartMoveByFrames_inline();
-        if (v2->mUnk_7f4 != 3) {
-            v9 = mUnk_864;
-            if (v2->func_v34(v6, v7, 0x14, v9, 0x1e, 0x10) != 0) {
+        if (player->mUnk_7f4 != 3) {
+            damage = mUnk_864;
+            if (player->func_v34(diffX, diffY, 0x14, damage, 0x1e, 0x10) != 0) {
                 StartSeqArcByDistance(0x1d);
             }
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void CFieldTargetObjectFlyingPlate::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    Vec2 *v1;
+void CFieldTargetObjectFlyingPlate::SetPlacementData(s32 kind, s32 range, s32 speed, u16 damage, u16 value4,
+                                                     u16 value5) {
+    Vec2 *position;
 
-    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
-    v1 = GetPosition();
-    mUnk_928 = v1->mX;
-    mUnk_92c = v1->mY;
+    CFieldTargetObject::SetPlacementData(kind, range, speed, damage, value4, value5);
+    position = GetPosition();
+    mStartX = position->mX;
+    mStartY = position->mY;
     mUnk_7c4 = 0x333;
     mUnk_7c8 = 0x333;
 }
 
-void CFieldTargetObjectFlyingPlate::func_v39() {
-    func_v35(-1);
+void CFieldTargetObjectFlyingPlate::JumpToOn() {
+    ResetState(-1);
 }
 
 CFieldTargetObjectFlyingPlate::~CFieldTargetObjectFlyingPlate() {}

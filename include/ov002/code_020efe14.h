@@ -10,17 +10,17 @@ public:
     CFieldTargetObjectThunderBar();
     virtual ~CFieldTargetObjectThunderBar();
     virtual void func_v2(s32 a1);
-    virtual s32 func_v30(s32 a1);
-    virtual s32 func_v33(s32 a1);
-    virtual s32 func_v34(s32 a1);
-    virtual s32 func_v35(s32 a1);
-    virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-    virtual void func_v49(class CFieldContext *a1, class CCommuDataManager *a2);
-    virtual void func_v50(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
-    void func_ov002_020eff08(CFieldContext *a1, class CCommuDataManager *a2);
-    s32 func_ov002_020f0024(CFieldContext *a1);
+    virtual s32 UpdateTargetObject(s32 a1);
+    virtual s32 TurnOn(s32 a1);
+    virtual s32 TurnOff(s32 a1);
+    virtual s32 ResetState(s32 a1);
+    virtual void SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
+    virtual void UpdateLocally(class CFieldContext *a1, class CCommuDataManager *a2);
+    virtual void UpdateFromCommuState(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
+    void UpdateRotationAndHit(CFieldContext *a1, class CCommuDataManager *a2);
+    BOOL CheckPlayerHit(CFieldContext *a1);
 
-    /* 924 */ u16 mUnk_924;
+    /* 924 */ u16 mRotationDegrees;
 };
 
 class CFieldTargetObjectMine : private CFieldTargetObject {
@@ -29,21 +29,21 @@ public:
     virtual ~CFieldTargetObjectMine();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
-    virtual s32 func_v30(s32 a1);
-    virtual void func_v31(s32 a1, s32 a2, s32 a3);
-    virtual void func_v32(s32 a1, s32 a2, s32 a3, s32 a4);
-    virtual s32 func_v33(s32 a1);
-    virtual s32 func_v34(s32 a1);
-    virtual s32 func_v35(s32 a1);
-    virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-    virtual void func_v49(class CFieldContext *a1, class CCommuDataManager *a2);
-    virtual void func_v50(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
-    void func_ov002_020f0588(CFieldContext *a1);
-    void func_ov002_020f0680(CFieldContext *a1);
-    s32 func_ov002_020f07b4(CFieldContext *a1, s32 a2, CFieldPlayer *a3);
+    virtual s32 UpdateTargetObject(s32 a1);
+    virtual void SetTouchSquare(s32 a1, s32 a2, s32 a3);
+    virtual void SetTouchRect(s32 a1, s32 a2, s32 a3, s32 a4);
+    virtual s32 TurnOn(s32 a1);
+    virtual s32 TurnOff(s32 a1);
+    virtual s32 ResetState(s32 a1);
+    virtual void SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
+    virtual void UpdateLocally(class CFieldContext *a1, class CCommuDataManager *a2);
+    virtual void UpdateFromCommuState(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
+    void TurnOnIfPlayerNear(CFieldContext *a1);
+    void UpdateShownAndHit(CFieldContext *a1);
+    BOOL IsPlayerInRange(CFieldContext *a1, s32 a2, CFieldPlayer *a3);
 
     /* 924 */ u16 mUnk_924;
-    /* 928 */ s32 mUnk_928;
+    /* 928 */ BOOL mIsShown;
 };
 
 class CFieldContext;

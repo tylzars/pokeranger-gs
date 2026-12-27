@@ -264,7 +264,7 @@ s32 CCommuFieldTargetClearState::func_ov002_021120fc(CCommuContext *a1) {
         case 2:
             ((CCommuPlayer *) a1->GetPlayer(v2 - 1))->func_ov002_0210b774(mUnk_0c->mUnk_08);
             v11 = mUnk_0c;
-            if (v11->func_v37() != 0 || mUnk_0c->mEnabled == 0) {
+            if (v11->IsOn() != 0 || mUnk_0c->mEnabled == 0) {
                 mUnk_2cc = 5;
                 v12 = mUnk_08;
                 v12->mUnk_860_0 = 0;

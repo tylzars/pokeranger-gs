@@ -22,53 +22,53 @@ CFieldTargetObjectDoorCoupledWithSwitch::CFieldTargetObjectDoorCoupledWithSwitch
 void CFieldTargetObjectDoorCoupledWithSwitch::func_v2(s32 frames) {
     CFieldTargetObject *obj = this;
     obj->CFieldActor::func_v2(frames);
-    obj->func_v30(frames);
+    obj->UpdateTargetObject(frames);
 }
 
-s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v30(s32 frames) {
+s32 CFieldTargetObjectDoorCoupledWithSwitch::UpdateTargetObject(s32 frames) {
     CFieldTargetObject *obj = this;
-    if (obj->CFieldTargetObject::func_v30(frames) != 0) {
+    if (obj->CFieldTargetObject::UpdateTargetObject(frames) != 0) {
         if (obj->mEnabled != 0) {
-            obj->mUnk_838.mUnk_18 = obj->mUnk_838.mUnk_18 & ~2;
+            obj->mBlockShape.mUnk_18 = obj->mBlockShape.mUnk_18 & ~2;
         }
-        obj->mUnk_874_1 = FALSE;
+        obj->mIsBlockShapeEnabled = FALSE;
         return 1;
     }
     return 0;
 }
 
-s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v33(s32 seqArcIndex) {
-    return this->CFieldTargetObject::func_v33(0x1e9) != 0;
+s32 CFieldTargetObjectDoorCoupledWithSwitch::TurnOn(s32 seqArcIndex) {
+    return this->CFieldTargetObject::TurnOn(0x1e9) != 0;
 }
 
-s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v34(s32 seqArcIndex) {
-    return this->CFieldTargetObject::func_v34(-1) != 0;
+s32 CFieldTargetObjectDoorCoupledWithSwitch::TurnOff(s32 seqArcIndex) {
+    return this->CFieldTargetObject::TurnOff(-1) != 0;
 }
 
-s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v35(s32 seqArcIndex) {
-    return this->CFieldTargetObject::func_v35(-1) != 0;
+s32 CFieldTargetObjectDoorCoupledWithSwitch::ResetState(s32 seqArcIndex) {
+    return this->CFieldTargetObject::ResetState(-1) != 0;
 }
 
-void CFieldTargetObjectDoorCoupledWithSwitch::func_v50(CFieldContext *context, s32 commuState,
-                                                       CCommuDataManager *commuData) {
+void CFieldTargetObjectDoorCoupledWithSwitch::UpdateFromCommuState(CFieldContext *context, s32 commuState,
+                                                                   CCommuDataManager *commuData) {
     CFieldTargetObject *obj = this;
-    if (commuState == obj->func_v52()) {
+    if (commuState == obj->GetCommuState()) {
         return;
     }
     switch (commuState) {
         case 0:
-            obj->func_v35(-1);
+            obj->ResetState(-1);
             break;
         case 1:
-            obj->func_v33(-1);
+            obj->TurnOn(-1);
             break;
         case 2:
-            obj->func_v34(-1);
+            obj->TurnOff(-1);
             break;
     }
 }
 
-void CFieldTargetObjectDoorCoupledWithSwitch::func_v49(CFieldContext *context, CCommuDataManager *commuData) {
+void CFieldTargetObjectDoorCoupledWithSwitch::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
     CheckCoupledSwitches(context);
 }
 
@@ -90,7 +90,7 @@ void CFieldTargetObjectDoorCoupledWithSwitch::CheckCoupledSwitches(CFieldContext
     s32 j;
     CFieldTargetObject *linkedSwitch;
 
-    if (obj->func_v37() != 0) {
+    if (obj->IsOn() != 0) {
         return;
     }
     linkCount = obj->mUnk_85c;
@@ -114,7 +114,7 @@ void CFieldTargetObjectDoorCoupledWithSwitch::CheckCoupledSwitches(CFieldContext
                     if (object) {
                         s32 objectId = object->mUnk_08;
                         if (objectId == id020efa18(obj, i) + base020efa18(manage)) {
-                            if (object->func_v37() != 0) {
+                            if (object->IsOn() != 0) {
                                 onCount++;
                                 break;
                             }
@@ -130,7 +130,7 @@ void CFieldTargetObjectDoorCoupledWithSwitch::CheckCoupledSwitches(CFieldContext
     if (onCount != linkCount) {
         return;
     }
-    obj->func_v33(-1);
+    obj->TurnOn(-1);
     j = 0;
     if (linkCount <= 0) {
         return;
@@ -138,27 +138,27 @@ void CFieldTargetObjectDoorCoupledWithSwitch::CheckCoupledSwitches(CFieldContext
     do {
         linkedSwitch = manage->FindActor(id020efa18(obj, j) + base020efa18(manage));
         if (linkedSwitch) {
-            linkedSwitch->func_v34(-1);
+            linkedSwitch->TurnOff(-1);
         }
         j++;
     } while (j < linkCount);
 }
 
-void CFieldTargetObjectDoorCoupledWithSwitch::func_v48(s32 kind, s32 value1, s32 value2, u16 value3, u16 value4,
-                                                       u16 value5) {
+void CFieldTargetObjectDoorCoupledWithSwitch::SetPlacementData(s32 kind, s32 value1, s32 value2, u16 value3, u16 value4,
+                                                               u16 value5) {
     CFieldTargetObject *obj = this;
     CActor *shadow;
     CActor *otherShadow;
 
-    obj->CFieldTargetObject::func_v48(kind, value1, value2, value3, value4, value5);
+    obj->CFieldTargetObject::SetPlacementData(kind, value1, value2, value3, value4, value5);
     if (obj->mEnabled != 0) {
-        obj->mUnk_838.mUnk_18 = obj->mUnk_838.mUnk_18 | 2;
+        obj->mBlockShape.mUnk_18 = obj->mBlockShape.mUnk_18 | 2;
     }
-    obj->mUnk_874_1 = TRUE;
+    obj->mIsBlockShapeEnabled = TRUE;
     if (obj->mEnabled != 0) {
-        obj->mUnk_818.mUnk_18 = obj->mUnk_818.mUnk_18 & ~2;
+        obj->mAreaShape.mUnk_18 = obj->mAreaShape.mUnk_18 & ~2;
     }
-    obj->mUnk_874_0 = FALSE;
+    obj->mIsAreaShapeEnabled = FALSE;
     if (kind != 0x21) {
         obj->mSortOffsetY = -0x200;
         shadow = &obj->mUnk_5e0;
@@ -169,30 +169,30 @@ void CFieldTargetObjectDoorCoupledWithSwitch::func_v48(s32 kind, s32 value1, s32
     otherShadow->Disable();
 }
 
-s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v53(s32 newState, s32 seqArcIndex) {
+s32 CFieldTargetObjectDoorCoupledWithSwitch::SetState(s32 newState, s32 seqArcIndex) {
     s32 state;
     CActor *shadow;
     CActor *enabledShadow;
     CActor *disabledShadow;
 
-    if (CFieldTargetObject::func_v53(newState, seqArcIndex) != 0) {
-        state = mUnk_858;
+    if (CFieldTargetObject::SetState(newState, seqArcIndex) != 0) {
+        state = mState;
         if (state == 2 || state == 4) {
             if (mEnabled != 0) {
-                mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
+                mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~2;
             }
-            mUnk_874_1 = FALSE;
-            if (mUnk_876 == 0x21) {
+            mIsBlockShapeEnabled = FALSE;
+            if (mKind == 0x21) {
                 mSortOffsetY = -0x200;
                 shadow = &mUnk_5e0;
                 shadow->Disable();
             }
         } else {
             if (mEnabled != 0) {
-                mUnk_838.mUnk_18 = mUnk_838.mUnk_18 | 2;
+                mBlockShape.mUnk_18 = mBlockShape.mUnk_18 | 2;
             }
-            mUnk_874_1 = TRUE;
-            if (mUnk_876 == 0x21) {
+            mIsBlockShapeEnabled = TRUE;
+            if (mKind == 0x21) {
                 mSortOffsetY = 0;
                 enabledShadow = &mUnk_5e0;
                 enabledShadow->Enable();

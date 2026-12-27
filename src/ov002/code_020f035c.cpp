@@ -23,183 +23,186 @@
 
 CFieldTargetObjectMine::CFieldTargetObjectMine() {}
 
-void CFieldTargetObjectMine::func_v2(s32 a1) {
-    CActor::func_v2(a1);
-    func_v30(a1);
+void CFieldTargetObjectMine::func_v2(s32 frames) {
+    CActor::func_v2(frames);
+    UpdateTargetObject(frames);
 }
 
-s32 CFieldTargetObjectMine::func_v30(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 CFieldTargetObjectMine::UpdateTargetObject(s32 frames) {
+    s32 oldState;
+    BOOL isAnimDone;
+    BOOL isEndAnimDone;
 
-    v1 = mUnk_858;
-    switch (v1) {
+    oldState = mState;
+    switch (oldState) {
         case 1:
-            v2 = mAnimPlayer.mCommandPos == 0;
-            if (v2 != 0) {
-                func_v34(0);
+            isAnimDone = mAnimPlayer.mCommandPos == NULL;
+            if (isAnimDone != FALSE) {
+                TurnOff(0);
             }
             break;
         case 3:
-            v3 = mAnimPlayer.mCommandPos == 0;
-            if (v3 != 0) {
+            isEndAnimDone = mAnimPlayer.mCommandPos == NULL;
+            if (isEndAnimDone != FALSE) {
                 func_v5(0x10, 0);
-                mUnk_858 = 4;
+                mState = 4;
             }
             break;
     }
-    gFieldTouchManage.Add(&mUnk_804, TRUE);
-    return v1 != mUnk_858;
+    gFieldTouchManage.Add(&mTouchable, TRUE);
+    return oldState != mState;
 }
 
-void CFieldTargetObjectMine::func_v31(s32 a1, s32 a2, s32 a3) {
-    mUnk_7f4.mUnk_00 = a1;
-    mUnk_7f4.mUnk_04 = a2;
-    mUnk_7f4.mUnk_08 = a3;
-    mUnk_7f4.mUnk_0c = a3;
+void CFieldTargetObjectMine::SetTouchSquare(s32 x, s32 y, s32 radius) {
+    mTouchRect.mUnk_00 = x;
+    mTouchRect.mUnk_04 = y;
+    mTouchRect.mUnk_08 = radius;
+    mTouchRect.mUnk_0c = radius;
 }
 
-void CFieldTargetObjectMine::func_v32(s32 a1, s32 a2, s32 a3, s32 a4) {
-    mUnk_7f4.mUnk_00 = a1;
-    mUnk_7f4.mUnk_04 = a2;
-    mUnk_7f4.mUnk_08 = a3;
-    mUnk_7f4.mUnk_0c = a4;
+void CFieldTargetObjectMine::SetTouchRect(s32 x, s32 y, s32 width, s32 height) {
+    mTouchRect.mUnk_00 = x;
+    mTouchRect.mUnk_04 = y;
+    mTouchRect.mUnk_08 = width;
+    mTouchRect.mUnk_0c = height;
 }
 
-s32 CFieldTargetObjectMine::func_v33(s32 a1) {
-    return CFieldTargetObject::func_v33(a1) != 0;
+s32 CFieldTargetObjectMine::TurnOn(s32 seqArcIndex) {
+    return CFieldTargetObject::TurnOn(seqArcIndex) != 0;
 }
 
-s32 CFieldTargetObjectMine::func_v34(s32 a1) {
-    return CFieldTargetObject::func_v34(a1) != 0;
+s32 CFieldTargetObjectMine::TurnOff(s32 seqArcIndex) {
+    return CFieldTargetObject::TurnOff(seqArcIndex) != 0;
 }
 
-s32 CFieldTargetObjectMine::func_v35(s32 a1) {
+s32 CFieldTargetObjectMine::ResetState(s32 seqArcIndex) {
     return 0;
 }
 
-void CFieldTargetObjectMine::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {
-    CFieldContext *p1 = a1;
-    if (a2 != func_v52()) {
-        switch (a2) {
+void CFieldTargetObjectMine::UpdateFromCommuState(CFieldContext *context, s32 commuState,
+                                                  CCommuDataManager *commuData) {
+    CFieldContext *fieldContext = context;
+    if (commuState != GetCommuState()) {
+        switch (commuState) {
             case 0:
-                func_v35(-1);
+                ResetState(-1);
                 break;
             case 1:
-                func_v33(0x198);
+                TurnOn(0x198);
                 break;
             case 2:
-                func_v34(0);
+                TurnOff(0);
                 break;
         }
     }
-    func_ov002_020f0680(p1);
+    UpdateShownAndHit(fieldContext);
 }
 
-void CFieldTargetObjectMine::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
-    CFieldContext *p1 = a1;
-    func_ov002_020f0588(p1);
-    func_ov002_020f0680(p1);
+void CFieldTargetObjectMine::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
+    CFieldContext *fieldContext = context;
+    TurnOnIfPlayerNear(fieldContext);
+    UpdateShownAndHit(fieldContext);
 }
 
-void CFieldTargetObjectMine::func_ov002_020f0588(CFieldContext *a1) {
-    s32 v1;
-    CActorManage *v2;
-    s32 v3;
-    CActor *v5;
-    s32 v6;
-    ActorIterator sp0;
+void CFieldTargetObjectMine::TurnOnIfPlayerNear(CFieldContext *context) {
+    s32 commuState;
+    CActorManage *manage;
+    BOOL hasActor;
+    CActor *actor;
+    BOOL hasMore;
+    ActorIterator iterator;
 
-    v1 = func_v52();
-    switch (v1) {
+    commuState = GetCommuState();
+    switch (commuState) {
         case 0:
-            v2 = a1->mCommuPlayerManage;
-            if (v2 == 0) {
+            manage = context->mCommuPlayerManage;
+            if (manage == NULL) {
                 return;
             }
-            sp0.Init(v2);
-            v3 = sp0.mIndex >= 0;
-            if (v3 == 0) {
+            iterator.Init(manage);
+            hasActor = iterator.mIndex >= 0;
+            if (hasActor == FALSE) {
                 return;
             }
             do {
-                v5 = sp0.Next();
-                if (v5 != 0 && func_ov002_020f07b4(a1, mUnk_7f4.mUnk_00 << 0xc, (CFieldPlayer *) v5) != 0) {
-                    func_v33(0x198);
+                actor = iterator.Next();
+                if (actor != NULL &&
+                    IsPlayerInRange(context, mTouchRect.mUnk_00 << 0xc, (CFieldPlayer *) actor) != FALSE) {
+                    TurnOn(0x198);
                 }
-                v6 = sp0.mIndex >= 0;
-            } while (v6 != 0);
+                hasMore = iterator.mIndex >= 0;
+            } while (hasMore != FALSE);
             break;
         case 2:
-            func_v34(0);
+            TurnOff(0);
             break;
     }
 }
 
-void CFieldTargetObjectMine::func_ov002_020f0680(CFieldContext *a1) {
-    s32 v1;
-    CFieldPlayer *v2;
-    Vec2 *v3;
-    Vec2 *v4;
-    Vec2 spc;
+void CFieldTargetObjectMine::UpdateShownAndHit(CFieldContext *context) {
+    BOOL isShown;
+    CFieldPlayer *player;
+    Vec2 *position;
+    Vec2 *playerPosition;
+    Vec2 offset;
 
-    if (a1->IsHiddenMineShown() != 0) {
-        mUnk_928 = 1;
+    if (context->IsHiddenMineShown() != 0) {
+        mIsShown = TRUE;
     } else {
-        v1 = mUnk_858 != 0;
-        mUnk_928 = v1;
+        isShown = mState != 0;
+        mIsShown = isShown;
     }
-    if (mUnk_858 != 3) {
+    if (mState != 3) {
         return;
     }
-    if (func_ov002_020f07b4(a1, (v2 = a1->GetPlayer(-1))->mUnk_800 + (mUnk_7f4.mUnk_08 << 0xc), v2) == 0) {
+    if (IsPlayerInRange(context, (player = context->GetPlayer(-1))->mUnk_800 + (mTouchRect.mUnk_08 << 0xc), player) ==
+        FALSE) {
         return;
     }
-    v3 = GetPosition();
-    v4 = v2->GetPosition();
-    spc.mX = v4->mX - v3->mX;
-    spc.mY = v4->mY - v3->mY;
-    NormalizeVector(&spc);
-    if (v2->func_v34(spc.mX, spc.mY, 0x14, 5, 0x1e, 0x10) == 0) {
+    position = GetPosition();
+    playerPosition = player->GetPosition();
+    offset.mX = playerPosition->mX - position->mX;
+    offset.mY = playerPosition->mY - position->mY;
+    NormalizeVector(&offset);
+    if (player->func_v34(offset.mX, offset.mY, 0x14, 5, 0x1e, 0x10) == 0) {
         return;
     }
     StartSeqArcByDistance(0x1d);
 }
 
-s32 CFieldTargetObjectMine::func_ov002_020f07b4(CFieldContext *a1, s32 a2, CFieldPlayer *a3) {
-    Vec2 *v1;
-    Vec2 *v2;
-    s32 v3;
-    s32 v4;
-    Vec2 sp0;
+BOOL CFieldTargetObjectMine::IsPlayerInRange(CFieldContext *context, s32 range, CFieldPlayer *player) {
+    Vec2 *position;
+    Vec2 *playerPosition;
+    s32 diffX;
+    BOOL isInRange;
+    Vec2 offset;
 
-    if (a3->mUnk_7f4 == 3) {
-        return 0;
+    if (player->mUnk_7f4 == 3) {
+        return FALSE;
     }
-    if (a3->mEnabled == 0) {
-        return 0;
+    if (player->mEnabled == 0) {
+        return FALSE;
     }
-    v1 = GetPosition();
-    v2 = a3->GetPosition();
-    v3 = v2->mX - v1->mX;
-    sp0.mX = v3;
-    sp0.mY = v2->mY - v1->mY;
-    if (AbsValue(v3) > a2 || AbsValue(sp0.mY) > a2) {
-        return 0;
+    position = GetPosition();
+    playerPosition = player->GetPosition();
+    diffX = playerPosition->mX - position->mX;
+    offset.mX = diffX;
+    offset.mY = playerPosition->mY - position->mY;
+    if (AbsValue(diffX) > range || AbsValue(offset.mY) > range) {
+        return FALSE;
     }
-    v4 = 0;
-    v4 = sp0.LengthSquared() <= FX_Mul(a2, a2) ? 1 : v4;
-    return v4;
+    isInRange = FALSE;
+    isInRange = offset.LengthSquared() <= FX_Mul(range, range) ? TRUE : isInRange;
+    return isInRange;
 }
 
-void CFieldTargetObjectMine::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
+void CFieldTargetObjectMine::SetPlacementData(s32 kind, s32 value1, s32 value2, u16 value3, u16 value4, u16 value5) {
+    CFieldTargetObject::SetPlacementData(kind, value1, value2, value3, value4, value5);
     mUnk_924 = 0;
 }
 
 void CFieldTargetObjectMine::func_v3() {
-    if (mUnk_928 == 0) {
+    if (mIsShown == FALSE) {
         return;
     }
     CFieldTargetObject::func_v3();
@@ -209,17 +212,18 @@ CFieldTargetObjectMine::~CFieldTargetObjectMine() {}
 
 CFieldTargetObjectFallRock::CFieldTargetObjectFallRock() : mUnk_924(0) {}
 
-s32 CFieldTargetObjectFallRock::func_v30(s32 a1) {
-    s32 v1;
+s32 CFieldTargetObjectFallRock::UpdateTargetObject(s32 frames) {
+    s32 changed;
 
-    v1 = CFieldTargetObject::func_v30(a1);
-    if (v1 == 0) {
-        return v1;
+    changed = CFieldTargetObject::UpdateTargetObject(frames);
+    if (changed == 0) {
+        return changed;
     }
-    if (mUnk_858 == 2) {
-        mUnk_928 = 0;
+    if (mState == 2) {
+        mIsDropped = FALSE;
     }
-    return v1;
+    return changed;
 }
 
-void CFieldTargetObjectFallRock::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObjectFallRock::UpdateFromCommuState(CFieldContext *context, s32 commuState,
+                                                      CCommuDataManager *commuData) {}

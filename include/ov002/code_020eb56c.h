@@ -96,7 +96,7 @@ public:
     /* 7bc */ u16 mUnk_7bc;
     /* 7be */ u8 mUnk_7be;
     /* 7bf */ u8 mUnk_7bf;
-    /* 7c0 */ struct FieldCamera *mUnk_7c0;
+    /* 7c0 */ struct FieldCamera *mFieldCamera;
     /* 7c4 */ s32 mUnk_7c4;
     /* 7c8 */ s32 mUnk_7c8;
     /* 7cc */ struct Vec2 mUnk_7cc;

@@ -27,29 +27,30 @@
 
 CFieldTargetObjectBossZone::CFieldTargetObjectBossZone() {}
 
-void CFieldTargetObjectBossZone::func_v2(s32 a1) {
-    CActor::func_v2(a1);
-    gFieldTouchManage.Add(&mUnk_804, TRUE);
+void CFieldTargetObjectBossZone::func_v2(s32 frames) {
+    CActor::func_v2(frames);
+    gFieldTouchManage.Add(&mTouchable, TRUE);
 }
 
-s32 CFieldTargetObjectBossZone::func_v30(s32 a1) {
+s32 CFieldTargetObjectBossZone::UpdateTargetObject(s32 frames) {
     return 0;
 }
 
-s32 CFieldTargetObjectBossZone::func_v33(s32 a1) {
+s32 CFieldTargetObjectBossZone::TurnOn(s32 seqArcIndex) {
     return 0;
 }
 
-s32 CFieldTargetObjectBossZone::func_v34(s32 a1) {
+s32 CFieldTargetObjectBossZone::TurnOff(s32 seqArcIndex) {
     return 0;
 }
 
-s32 CFieldTargetObjectBossZone::func_v35(s32 a1) {
+s32 CFieldTargetObjectBossZone::ResetState(s32 seqArcIndex) {
     return 0;
 }
 
-void CFieldTargetObjectBossZone::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObjectBossZone::UpdateFromCommuState(CFieldContext *context, s32 commuState,
+                                                      CCommuDataManager *commuData) {}
 
-void CFieldTargetObjectBossZone::func_v49(CFieldContext *a1, CCommuDataManager *a2) {}
+void CFieldTargetObjectBossZone::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {}
 
 CFieldTargetObjectBossZone::~CFieldTargetObjectBossZone() {}

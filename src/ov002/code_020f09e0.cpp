@@ -11,154 +11,158 @@
 #include "main/code_02000b98.h"
 #include "main/code_02062d28.h"
 
-void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
-    CFieldContext *g = a1;
-    BOOL n;
-    struct Vec2 *p;
-    s32 t;
-    SoundManager *s;
-    s32 d;
-    struct Vec2 *q;
-    d = g->mFramesPerUpdate;
-    t = g->GetMapFrames();
-    s = &gSoundManager;
-    p = g->GetPlayer(-1)->GetPosition();
-    q = GetPosition();
-    s32 k = ComputeApproxLength(q->mX - p->mX, q->mY - p->mY);
-    n = FALSE;
-    if (k < 0x100000) {
-        n = TRUE;
+void CFieldTargetObjectFallRock::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
+    CFieldContext *fieldContext = context;
+    BOOL isNear;
+    struct Vec2 *playerPosition;
+    s32 mapFrames;
+    SoundManager *sound;
+    s32 frames;
+    struct Vec2 *position;
+    frames = fieldContext->mFramesPerUpdate;
+    mapFrames = fieldContext->GetMapFrames();
+    sound = &gSoundManager;
+    playerPosition = fieldContext->GetPlayer(-1)->GetPosition();
+    position = GetPosition();
+    s32 distance = ComputeApproxLength(position->mX - playerPosition->mX, position->mY - playerPosition->mY);
+    isNear = FALSE;
+    if (distance < 0x100000) {
+        isNear = TRUE;
     }
-    if (mUnk_928 == 0 && (t - mUnk_85c) % mUnk_860 == 0) {
-        mUnk_928 = 1;
+    if (mIsDropped == FALSE && (mapFrames - mUnk_85c) % mUnk_860 == 0) {
+        mIsDropped = TRUE;
         mHeightMotion.mBaseHeight = mUnk_864 << 12;
-        func_v35(-1);
-        if (mUnk_930 != 0) {
-            SetPosition(g->GetPlayer(-1)->GetPosition());
+        ResetState(-1);
+        if (mDropsOnPlayer != FALSE) {
+            SetPosition(fieldContext->GetPlayer(-1)->GetPosition());
         }
-        if (n) {
-            s->StartSeqArc(0x1c2);
+        if (isNear) {
+            sound->StartSeqArc(0x1c2);
         }
     }
-    if (mUnk_928 == 0) {
+    if (mIsDropped == FALSE) {
         return;
     }
-    if (func_v38() != 0) {
+    if (HasTurnedOn() != 0) {
         return;
     }
 
-    s32 h = ((mHeightMotion.mBaseHeight + mHeightMotion.mOffset) >> 12) - mUnk_868 * d;
+    s32 height = ((mHeightMotion.mBaseHeight + mHeightMotion.mOffset) >> 12) - mUnk_868 * frames;
 
-    if (mUnk_92c != 0 && h <= 0) {
+    if (mStopsAtGround != FALSE && height <= 0) {
         mHeightMotion.mBaseHeight = 0;
-        func_v33(-1);
+        TurnOn(-1);
         return;
     }
-    mHeightMotion.mBaseHeight = h << 12;
-    if (h > -24 && h < 48) {
-        CFieldPlayer *e = g->GetPlayer(-1);
+    mHeightMotion.mBaseHeight = height << 12;
+    if (height > -24 && height < 48) {
+        CFieldPlayer *player = fieldContext->GetPlayer(-1);
 
-        if (e->mRideKind == 1 && e->mUnk_840 != 0) {
+        if (player->mRideKind == 1 && player->mUnk_840 != 0) {
             return;
         }
 
-        struct Vec2 v = *g->GetPlayer(-1)->GetPosition();
-        struct Vec2 *r = GetPosition();
+        struct Vec2 offset = *fieldContext->GetPlayer(-1)->GetPosition();
+        struct Vec2 *rockPosition = GetPosition();
 
-        v.mX -= r->mX;
-        v.mY -= r->mY;
-        if (ComputeApproxLength(v.mX, v.mY) > 0x18000) {
+        offset.mX -= rockPosition->mX;
+        offset.mY -= rockPosition->mY;
+        if (ComputeApproxLength(offset.mX, offset.mY) > 0x18000) {
             return;
         }
-        if (func_v33(-1) == 0) {
+        if (TurnOn(-1) == 0) {
             return;
         }
-        if (mUnk_92c != 0) {
-            if (g->GetPlayer(-1)->func_v34(v.mX, v.mY, 20, 5, 30, 16) != 0) {
+        if (mStopsAtGround != FALSE) {
+            if (fieldContext->GetPlayer(-1)->func_v34(offset.mX, offset.mY, 20, 5, 30, 16) != 0) {
                 StartSeqArcByDistance(29);
             }
             return;
         }
-        if (g->GetPlayer(-1)->func_v34(0, 0, 60, 5, 30, 16) != 0) {
+        if (fieldContext->GetPlayer(-1)->func_v34(0, 0, 60, 5, 30, 16) != 0) {
             StartSeqArcByDistance(29);
         }
-        g->func_ov002_020f09e0_inline(g->mMapId, -1, g->GetReturnPointX(), g->GetReturnPointY(),
-                                      g->GetPlayer(-1)->mFacingAngle);
-        g->mNextStateId = 4;
-        g->mNextStateArg = 30;
-    } else if (h < -128) {
-        mUnk_928 = 0;
+        fieldContext->func_ov002_020f09e0_inline(fieldContext->mMapId, -1, fieldContext->GetReturnPointX(),
+                                                 fieldContext->GetReturnPointY(),
+                                                 fieldContext->GetPlayer(-1)->mFacingAngle);
+        fieldContext->mNextStateId = 4;
+        fieldContext->mNextStateArg = 30;
+    } else if (height < -128) {
+        mIsDropped = FALSE;
     }
 }
 
-void CFieldTargetObjectFallRock::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    s32 v1;
-    u16 v2;
+void CFieldTargetObjectFallRock::SetPlacementData(s32 kind, s32 startFrame, s32 intervalFrames, u16 dropHeight,
+                                                  u16 fallSpeed, u16 value5) {
+    s32 givenHeight;
+    u16 height;
 
-    if (a2 == 0xffff) {
-        a2 = 0;
+    if (startFrame == 0xffff) {
+        startFrame = 0;
     }
-    v1 = a4;
-    if (a3 == 0xffff) {
-        a3 = 0x100;
+    givenHeight = dropHeight;
+    if (intervalFrames == 0xffff) {
+        intervalFrames = 0x100;
     }
-    if (v1 == 0xffff) {
-        a4 = 0x180;
+    if (givenHeight == 0xffff) {
+        dropHeight = 0x180;
     }
-    v2 = a4;
-    if (a5 == 0xffff) {
-        a5 = 4;
+    height = dropHeight;
+    if (fallSpeed == 0xffff) {
+        fallSpeed = 4;
     }
-    CFieldTargetObject::func_v48(a1, a2, a3, v2, a5, a6);
-    mUnk_92c = 0;
-    mUnk_928 = 0;
-    mUnk_930 = 0;
+    CFieldTargetObject::SetPlacementData(kind, startFrame, intervalFrames, height, fallSpeed, value5);
+    mStopsAtGround = FALSE;
+    mIsDropped = FALSE;
+    mDropsOnPlayer = FALSE;
 }
 
 void CFieldTargetObjectFallRock::func_v3() {
-    if (mUnk_928 == 0) {
+    if (mIsDropped == FALSE) {
         return;
     }
     CFieldTargetObject::func_v3();
 }
 
-void CFieldTargetObjectFallRockGround::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    this->CFieldTargetObjectFallRock::func_v48(a1, a2, a3, a4, a5, a6);
-    mUnk_92c = 1;
+void CFieldTargetObjectFallRockGround::SetPlacementData(s32 kind, s32 value1, s32 value2, u16 value3, u16 value4,
+                                                        u16 value5) {
+    this->CFieldTargetObjectFallRock::SetPlacementData(kind, value1, value2, value3, value4, value5);
+    mStopsAtGround = TRUE;
 }
 
-s32 CFieldTargetObjectFallRock::func_v53(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    CActor *v3;
-    CActor *v4;
+s32 CFieldTargetObjectFallRock::SetState(s32 newState, s32 seqArcIndex) {
+    s32 changed;
+    s32 state;
+    CActor *enabledSubActor;
+    CActor *disabledSubActor;
 
-    v1 = CFieldTargetObject::func_v53(a1, a2);
-    if (v1 != 0) {
-        v2 = mUnk_858;
-        switch (v2) {
+    changed = CFieldTargetObject::SetState(newState, seqArcIndex);
+    if (changed != 0) {
+        state = mState;
+        switch (state) {
             case 0:
-                if ((mUnk_875 & 8) == 0) {
-                    v3 = &mUnk_5e0;
-                    v3->Enable();
+                if ((mParamFlags & 8) == 0) {
+                    enabledSubActor = &mUnk_5e0;
+                    enabledSubActor->Enable();
                 }
                 break;
             case 1:
             case 2:
-                if ((mUnk_875 & 8) == 0) {
-                    v4 = &mUnk_5e0;
-                    v4->Disable();
+                if ((mParamFlags & 8) == 0) {
+                    disabledSubActor = &mUnk_5e0;
+                    disabledSubActor->Disable();
                 }
                 break;
             case 4:
                 break;
         }
     }
-    return v1;
+    return changed;
 }
 
-void CFieldTargetObjectFallRockPlayer::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    this->CFieldTargetObjectFallRock::func_v48(a1, a2, a3, a4, a5, a6);
-    mUnk_92c = 1;
-    mUnk_930 = 1;
+void CFieldTargetObjectFallRockPlayer::SetPlacementData(s32 kind, s32 value1, s32 value2, u16 value3, u16 value4,
+                                                        u16 value5) {
+    this->CFieldTargetObjectFallRock::SetPlacementData(kind, value1, value2, value3, value4, value5);
+    mStopsAtGround = TRUE;
+    mDropsOnPlayer = TRUE;
 }

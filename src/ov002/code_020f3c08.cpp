@@ -41,16 +41,16 @@ CFieldTargetObjectSpout::CFieldTargetObjectSpout() {}
 
 void CFieldTargetObjectSpout::func_v2(s32 a1) {
     CActor::func_v2(a1);
-    func_v30(a1);
+    UpdateTargetObject(a1);
 }
 
-s32 CFieldTargetObjectSpout::func_v30(s32 a1) {
+s32 CFieldTargetObjectSpout::UpdateTargetObject(s32 a1) {
     return 0;
 }
 
-void CFieldTargetObjectSpout::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObjectSpout::UpdateFromCommuState(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
 
-void CFieldTargetObjectSpout::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
+void CFieldTargetObjectSpout::UpdateLocally(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     func_ov002_020f3c80(p1);
 }
@@ -62,7 +62,7 @@ void CFieldTargetObjectSpout::func_ov002_020f3c80(CFieldContext *a1) {
     s32 v1;
     u32 v2;
 
-    v1 = mUnk_858;
+    v1 = mState;
     switch (v1) {
         case 0:
             v2 = gSaveData.GetSaveValue_inline()->mMapFrames;
@@ -71,7 +71,7 @@ void CFieldTargetObjectSpout::func_ov002_020f3c80(CFieldContext *a1) {
             }
             mUnk_944 = v2;
             func_ov002_020f40bc(mUnk_924);
-            func_v53(1, mUnk_930);
+            SetState(1, mUnk_930);
         case 1:
             if (func_ov002_020f3d9c() < mUnk_924) {
                 if (func_ov002_020f3d9c() <= mUnk_948) {
@@ -80,7 +80,7 @@ void CFieldTargetObjectSpout::func_ov002_020f3c80(CFieldContext *a1) {
                 func_ov002_020f3dc4(a1);
                 return;
             }
-            func_v53(2, -1);
+            SetState(2, -1);
             return;
         case 2:
             if (func_ov002_020f3d9c() < mUnk_928) {
@@ -88,7 +88,7 @@ void CFieldTargetObjectSpout::func_ov002_020f3c80(CFieldContext *a1) {
             }
             mUnk_944 = gSaveData.GetSaveValue_inline()->mMapFrames;
             func_ov002_020f40bc(mUnk_924);
-            func_v53(1, mUnk_930);
+            SetState(1, mUnk_930);
             return;
     }
 }
@@ -134,7 +134,7 @@ s32 CFieldTargetObjectSpout::func_ov002_020f3dc4(CFieldContext *a1) {
     Unkov002_020f3dc4Pt q;
     q.x = v6->mX + (FX_Mul(mUnk_934, v4) + FX_Mul(mUnk_93c, v5));
     q.y = v6->mY + (FX_Mul(mUnk_938, v4) + FX_Mul(mUnk_940, v5));
-    s32 v13 = func_ov002_020f3dc4_inline(&mUnk_818.mUnk_08.mUnk_00, q);
+    s32 v13 = func_ov002_020f3dc4_inline(&mAreaShape.mUnk_08.mUnk_00, q);
     if (v13 != 0) {
         v14 = GetPosition();
         v15 = v1->GetPosition();
@@ -152,12 +152,12 @@ s32 CFieldTargetObjectSpout::func_ov002_020f3dc4(CFieldContext *a1) {
     return 0;
 }
 
-void CFieldTargetObjectSpout::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+void CFieldTargetObjectSpout::SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
     s32 v1;
     u32 v2;
     s32 v3;
 
-    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
+    CFieldTargetObject::SetPlacementData(a1, a2, a3, a4, a5, a6);
     mUnk_944 = 0;
     mUnk_924 = mUnk_860;
     mUnk_928 = mUnk_85c + mUnk_860;
@@ -170,9 +170,9 @@ void CFieldTargetObjectSpout::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u
     mUnk_94c = data_ov002_0211fae2[mUnk_868];
 }
 
-s32 CFieldTargetObjectSpout::func_v53(s32 a1, s32 a2) {
-    if (mUnk_858 != a1) {
-        mUnk_858 = a1;
+s32 CFieldTargetObjectSpout::SetState(s32 a1, s32 a2) {
+    if (mState != a1) {
+        mState = a1;
         StartSeqArcByDistance(a2);
     }
     return 0;
@@ -208,11 +208,11 @@ void CFieldTargetObjectSpout::func_ov002_020f40bc(s32 a1) {
     gEnvEffectManage.AddEmitterForEffect(&sp0);
 }
 
-s32 CFieldTargetObjectSpout::func_v35(s32 a1) {
+s32 CFieldTargetObjectSpout::ResetState(s32 a1) {
     func_ov002_020f4190();
 }
 
-void CFieldTargetObjectSpout::func_v39() {
+void CFieldTargetObjectSpout::JumpToOn() {
     func_ov002_020f4190();
 }
 
@@ -230,13 +230,13 @@ void CFieldTargetObjectSpout::func_ov002_020f4190() {
         v4 = mUnk_924;
         if (v3 < v4) {
             func_ov002_020f40bc(v4 - v3);
-            func_v53(1, -1);
+            SetState(1, -1);
             return;
         }
-        func_v53(2, -1);
+        SetState(2, -1);
         return;
     }
-    func_v53(0, -1);
+    SetState(0, -1);
 }
 
 CFieldTargetObjectSpout::~CFieldTargetObjectSpout() {}

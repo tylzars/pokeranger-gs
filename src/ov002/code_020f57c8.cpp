@@ -21,20 +21,20 @@
 
 CFieldTargetObjectFallIcicle::CFieldTargetObjectFallIcicle() : mUnk_924(0) {}
 
-s32 CFieldTargetObjectFallIcicle::func_v30(s32 a1) {
+s32 CFieldTargetObjectFallIcicle::UpdateTargetObject(s32 a1) {
     s32 v1;
 
-    v1 = this->CFieldTargetObject::func_v30(a1);
+    v1 = this->CFieldTargetObject::UpdateTargetObject(a1);
     if (v1 == 0) {
         return v1;
     }
-    if (mUnk_858 == 2) {
+    if (mState == 2) {
         mUnk_928 = 0;
     }
     return v1;
 }
 
-void CFieldTargetObjectFallIcicle::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObjectFallIcicle::UpdateFromCommuState(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
 
 static inline void sub020f5834(Vec2 &p, CActor *a) {
     Vec2 *q = a->GetPosition();
@@ -46,7 +46,7 @@ static inline s32 func_ov002_020f5834_inline(CFieldContext *c) {
     return c->mFramesPerUpdate;
 }
 
-void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
+void CFieldTargetObjectFallIcicle::UpdateLocally(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     CFieldPlayer *v20;
     s32 v19;
@@ -82,7 +82,7 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager
                     mUnk_924 = 0;
                     mUnk_928 = 1;
                     mHeightMotion.mBaseHeight = mUnk_864 << 0xc;
-                    func_v35(-1);
+                    ResetState(-1);
                     pD->StartSeqArc(0x1c2);
                 }
             }
@@ -91,13 +91,13 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager
     if (mUnk_928 == 0) {
         return;
     }
-    if (func_v38() != 0) {
+    if (HasTurnedOn() != 0) {
         return;
     }
     v8 = (mHeightMotion.mBaseHeight + mHeightMotion.mOffset >> 0xc) - mUnk_868 * v2;
     if (v8 <= 0) {
         mHeightMotion.mBaseHeight = 0;
-        func_v33(0x1e5);
+        TurnOn(0x1e5);
         return;
     }
     mHeightMotion.mBaseHeight = v8 << 0xc;
@@ -111,7 +111,7 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager
     Vec2 p = *p1->GetPlayer(-1)->GetPosition();
     sub020f5834(p, this);
     v19 = ComputeApproxLength(p.mX, p.mY);
-    struct UnkS32x4 r = mUnk_818.mUnk_08;
+    struct UnkS32x4 r = mAreaShape.mUnk_08;
     if (v19 > r.mUnk_08 >> 1) {
         return;
     }
@@ -122,7 +122,7 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager
     StartSeqArcByDistance(0x1d);
 }
 
-void CFieldTargetObjectFallIcicle::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+void CFieldTargetObjectFallIcicle::SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
 
     if (a2 == 0xffff) {
         a2 = 0;
@@ -139,7 +139,7 @@ void CFieldTargetObjectFallIcicle::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 
     if (a6 == 0xffff) {
         a6 = 0x40;
     }
-    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
+    CFieldTargetObject::SetPlacementData(a1, a2, a3, a4, a5, a6);
     mUnk_7c4 = 0x4cc;
     mUnk_7c8 = 0x4cc;
     mUnk_928 = 0;
@@ -157,25 +157,25 @@ void CFieldTargetObjectFallIcicle::func_v3() {
     CFieldTargetObject::func_v3();
 }
 
-s32 CFieldTargetObjectFallIcicle::func_v53(s32 a1, s32 a2) {
+s32 CFieldTargetObjectFallIcicle::SetState(s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     CActor *v3;
     CActor *v4;
 
-    v1 = CFieldTargetObject::func_v53(a1, a2);
+    v1 = CFieldTargetObject::SetState(a1, a2);
     if (v1 != 0) {
-        v2 = mUnk_858;
+        v2 = mState;
         switch (v2) {
             case 0:
-                if ((mUnk_875 & 8) == 0) {
+                if ((mParamFlags & 8) == 0) {
                     v3 = &mUnk_5e0;
                     v3->Enable();
                 }
                 break;
             case 1:
             case 2:
-                if ((mUnk_875 & 8) == 0) {
+                if ((mParamFlags & 8) == 0) {
                     v4 = &mUnk_5e0;
                     v4->Disable();
                 }

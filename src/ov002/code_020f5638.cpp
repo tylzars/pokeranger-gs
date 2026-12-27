@@ -34,13 +34,13 @@ void CFieldTargetObjectTreasureEffect::func_v2(s32 a1) {
     Disable();
 }
 
-s32 CFieldTargetObjectTreasureEffect::func_v30(s32 a1) {
+s32 CFieldTargetObjectTreasureEffect::UpdateTargetObject(s32 a1) {
     return 0;
 }
 
 extern s32 data_ov002_02123c90[];
 
-s32 CFieldTargetObjectTreasureEffect::func_v33(s32 a1) {
+s32 CFieldTargetObjectTreasureEffect::TurnOn(s32 a1) {
     CFieldContext *v1;
     s32 v2;
 
@@ -55,19 +55,19 @@ s32 CFieldTargetObjectTreasureEffect::func_v33(s32 a1) {
     return 0;
 }
 
-s32 CFieldTargetObjectTreasureEffect::func_v34(s32 a1) {
+s32 CFieldTargetObjectTreasureEffect::TurnOff(s32 a1) {
     return 0;
 }
 
-s32 CFieldTargetObjectTreasureEffect::func_v35(s32 a1) {
+s32 CFieldTargetObjectTreasureEffect::ResetState(s32 a1) {
     return 0;
 }
 
-void CFieldTargetObjectTreasureEffect::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObjectTreasureEffect::UpdateFromCommuState(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
 
-void CFieldTargetObjectTreasureEffect::func_v49(CFieldContext *a1, CCommuDataManager *a2) {}
+void CFieldTargetObjectTreasureEffect::UpdateLocally(CFieldContext *a1, CCommuDataManager *a2) {}
 
-s32 CFieldTargetObjectTreasureEffect::func_v53(s32 a1, s32 a2) {
+s32 CFieldTargetObjectTreasureEffect::SetState(s32 a1, s32 a2) {
     return 0;
 }
 

@@ -39,16 +39,16 @@ CFieldTargetObjectElectricFloor::CFieldTargetObjectElectricFloor() {}
 
 void CFieldTargetObjectElectricFloor::func_v2(s32 a1) {
     CActor::func_v2(a1);
-    func_v30(a1);
+    UpdateTargetObject(a1);
 }
 
-s32 CFieldTargetObjectElectricFloor::func_v30(s32 a1) {
+s32 CFieldTargetObjectElectricFloor::UpdateTargetObject(s32 a1) {
     return 0;
 }
 
-void CFieldTargetObjectElectricFloor::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObjectElectricFloor::UpdateFromCommuState(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
 
-void CFieldTargetObjectElectricFloor::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
+void CFieldTargetObjectElectricFloor::UpdateLocally(CFieldContext *a1, CCommuDataManager *a2) {
     func_ov002_020f2fdc(a1);
 }
 
@@ -56,7 +56,7 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f2fdc(CFieldContext *a1) {
     s32 v1;
     u32 v2;
 
-    v1 = mUnk_858;
+    v1 = mState;
     switch (v1) {
         case 0:
             v2 = gSaveData.GetSaveValue_inline()->mMapFrames;
@@ -65,14 +65,14 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f2fdc(CFieldContext *a1) {
             }
             mUnk_924 = v2;
             func_ov002_020f331c(0x2c, 0x1e);
-            func_v53(1, -1);
+            SetState(1, -1);
             break;
         case 1:
             if ((u32) func_ov002_020f3160() < 0x1e) {
                 return;
             }
             func_ov002_020f331c(0x2d, mUnk_860);
-            func_v53(2, -1);
+            SetState(2, -1);
             break;
         case 2:
             if (func_ov002_020f3160() < mUnk_928) {
@@ -82,7 +82,7 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f2fdc(CFieldContext *a1) {
             if (mUnk_930 == 1) {
                 gSoundManager.StopSeqArc(0x1df, 0);
             }
-            func_v53(3, -1);
+            SetState(3, -1);
             break;
         case 3:
             if (func_ov002_020f3160() < mUnk_92c) {
@@ -90,7 +90,7 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f2fdc(CFieldContext *a1) {
             }
             mUnk_924 = gSaveData.GetSaveValue_inline()->mMapFrames;
             func_ov002_020f331c(0x2c, 0x1e);
-            func_v53(1, -1);
+            SetState(1, -1);
             break;
     }
 }
@@ -121,7 +121,7 @@ s32 CFieldTargetObjectElectricFloor::func_ov002_020f3188(CFieldContext *a1, s32 
         return 0;
     }
     v3 = v2->GetPosition();
-    v8 = ((RRect_150 *) &mUnk_818.mUnk_08)->has(v3);
+    v8 = ((RRect_150 *) &mAreaShape.mUnk_08)->has(v3);
     if (v8 != 0 && a1->mStateId == 1) {
         if (v1 < 0x1e) {
             v1 = 0x1e;
@@ -137,19 +137,19 @@ s32 CFieldTargetObjectElectricFloor::func_ov002_020f3188(CFieldContext *a1, s32 
     return 0;
 }
 
-void CFieldTargetObjectElectricFloor::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+void CFieldTargetObjectElectricFloor::SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
     s32 v1;
 
-    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
+    CFieldTargetObject::SetPlacementData(a1, a2, a3, a4, a5, a6);
     v1 = mUnk_860 + 0x1e;
     mUnk_928 = v1;
     mUnk_92c = v1 + mUnk_85c;
     mUnk_930 = 0;
 }
 
-s32 CFieldTargetObjectElectricFloor::func_v53(s32 a1, s32 a2) {
-    if (mUnk_858 != a1) {
-        mUnk_858 = a1;
+s32 CFieldTargetObjectElectricFloor::SetState(s32 a1, s32 a2) {
+    if (mState != a1) {
+        mState = a1;
     }
     return 0;
 }
@@ -169,15 +169,15 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f331c(s32 a1, s32 a2) {
     gEnvEffectManage.AddEmitterForEffect(&sp0);
 }
 
-s32 CFieldTargetObjectElectricFloor::func_v35(s32 a1) {
+s32 CFieldTargetObjectElectricFloor::ResetState(s32 a1) {
     func_ov002_020f33a4();
 }
 
-void CFieldTargetObjectElectricFloor::func_v39() {
+void CFieldTargetObjectElectricFloor::JumpToOn() {
     func_ov002_020f33a4();
 }
 
-void CFieldTargetObjectElectricFloor::func_v40() {
+void CFieldTargetObjectElectricFloor::JumpToOff() {
     func_ov002_020f33a4();
 }
 
@@ -194,19 +194,19 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f33a4() {
         mUnk_924 = v2 - v3;
         if (v3 < 0x1e) {
             func_ov002_020f331c(0x2c, 0x1e - v3);
-            func_v53(1, -1);
+            SetState(1, -1);
             return;
         }
         v4 = mUnk_928;
         if (v3 < v4) {
             func_ov002_020f331c(0x2d, v4 - v3);
-            func_v53(2, -1);
+            SetState(2, -1);
             return;
         }
-        func_v53(3, -1);
+        SetState(3, -1);
         return;
     }
-    func_v53(0, -1);
+    SetState(0, -1);
 }
 
 CFieldTargetObjectElectricFloor::~CFieldTargetObjectElectricFloor() {}
