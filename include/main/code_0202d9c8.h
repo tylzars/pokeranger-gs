@@ -9,5 +9,4 @@
 
 struct SmokeSortEntry;
 class CEnvEffectBase;
-struct LevelRamp;
 s32 CompareSmokeSortEntries(struct SmokeSortEntry **entryA, struct SmokeSortEntry **entryB);

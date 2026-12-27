@@ -234,7 +234,7 @@ void CEnvEffectEventSign::InitParticles(s32 unused) {
     s32 height;
 
     sprite = mParticleSprites;
-    sprite->mUnk_54.mUnk_00 = mAlphaRamp.mUnk_00;
+    sprite->mUnk_54.mPresetIndex = mAlphaRamp.mPresetIndex;
     sprite->mUnk_54.mMode = mAlphaRamp.mMode;
     sprite->mUnk_54.mUnk_02 = mAlphaRamp.mUnk_02;
     sprite->mUnk_54.mAlpha = mAlphaRamp.mAlpha;

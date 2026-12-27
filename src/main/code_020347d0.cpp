@@ -41,7 +41,7 @@ typedef s32 (*FN)(...);
 typedef s32 (*FN)(...);
 
 CEnvEffectSnow::CEnvEffectSnow() {
-    mUnk_3d0 = NULL;
+    mSways = NULL;
     mUnk_3d4 = NULL;
     mIsPlaced = FALSE;
     mIsFadedIn = TRUE;
@@ -65,7 +65,7 @@ void CEnvEffectSnow::Reset() {
     }
     mUnk_3c8.mY = 8;
     mDepthCount = mParticleCount = 0x90;
-    mUnk_3d0 = (struct Unk02034e8cB *) AllocMemory(mUnk_3c8.mY * 0x8, 4);
+    mSways = (struct SnowSway *) AllocMemory(mUnk_3c8.mY * 0x8, 4);
     mUnk_3d4 = (struct Unk02034e8c *) AllocMemory(mParticleCount * 0x38, 4);
 }
 
@@ -118,9 +118,9 @@ void CEnvEffectSnow::Release() {
         delete mParticleSprites;
         mParticleSprites = NULL;
     }
-    if (mUnk_3d0 != NULL) {
-        delete mUnk_3d0;
-        mUnk_3d0 = NULL;
+    if (mSways != NULL) {
+        delete mSways;
+        mSways = NULL;
     }
     if (mUnk_3d4 != NULL) {
         delete mUnk_3d4;
@@ -147,18 +147,18 @@ static inline s32 func_02034a9c_inline() {
 }
 
 void CEnvEffectSnow::Advance() {
-    struct Unk02034e8cB *sway = mUnk_3d0;
+    struct SnowSway *sway = mSways;
     for (s32 k = 0; k < mUnk_3c8.mY; k++, sway++) {
-        sway->mUnk_00 = sway->mUnk_00 + sway->mUnk_02;
+        sway->mAngle = sway->mAngle + sway->mAnglePerCall;
         s32 effectId = mEffectId;
         if (!(effectId != 0x14 && (u32) (effectId - 0x1a) > 2)) {
-            sway->mUnk_04 = FX_SinCosTable_[(sway->mUnk_00 >> 4) * 2];
+            sway->mOffsetX = FX_SinCosTable_[(sway->mAngle >> 4) * 2];
         } else if (effectId == 0x13) {
-            sway->mUnk_04 = (((s64) FX_SinCosTable_[(sway->mUnk_00 >> 4) * 2] << 0xc) / (k + 2 << 0xc));
+            sway->mOffsetX = (((s64) FX_SinCosTable_[(sway->mAngle >> 4) * 2] << 0xc) / (k + 2 << 0xc));
         }
     }
     s32 phase;
-    struct Unk02034e8cB *sways;
+    struct SnowSway *sways;
     struct Unk02034e8c *particle;
     s32 i;
     s32 x;
@@ -166,14 +166,14 @@ void CEnvEffectSnow::Advance() {
     phase = mWrapCheckFrames % 8;
     x = mViewX;
     y = mViewY;
-    sways = mUnk_3d0;
+    sways = mSways;
     particle = mUnk_3d4;
     for (i = 0; i < mParticleCount; i++, particle++) {
         s32 nextX = particle->mUnk_18 + particle->mUnk_20;
         s32 nextY = particle->mUnk_1c + particle->mUnk_24;
         particle->mUnk_18 = nextX;
         particle->mUnk_1c = nextY;
-        particle->mUnk_18 += sways[particle->mUnk_00].mUnk_04;
+        particle->mUnk_18 += sways[particle->mUnk_00].mOffsetX;
         particle->mUnk_08 = (particle->mUnk_18 >> 0xc) - x;
         particle->mUnk_0c = (particle->mUnk_1c >> 0xc) - y;
         if (i % 8 == phase) {
@@ -346,17 +346,17 @@ void CEnvEffectSnow::InitParticles(s32 a1) {
         particle->mUnk_10 = FX_SinCosTable_[(angle >> 4) * 2];
         particle->mUnk_14 = FX_SinCosTable_[(angle >> 4) * 2 + 1];
     }
-    struct Unk02034e8cB *sway = mUnk_3d0;
+    struct SnowSway *sway = mSways;
     for (s32 i = 0; i < mUnk_3c8.mY; i++, sway++) {
-        sway->mUnk_00 = data_020c20bc_inline(0x40) * 0x3ff;
+        sway->mAngle = data_020c20bc_inline(0x40) * 0x3ff;
         if (mEffectId == 0x14) {
-            sway->mUnk_02 = 0x100;
+            sway->mAnglePerCall = 0x100;
         } else if (mEffectId == 0x13 || mEffectId == 0x19) {
-            sway->mUnk_02 = 0x200;
+            sway->mAnglePerCall = 0x200;
         } else {
-            sway->mUnk_02 = 0;
+            sway->mAnglePerCall = 0;
         }
-        sway->mUnk_04 = 0;
+        sway->mOffsetX = 0;
     }
     s32 stepCount = data_020c20bc_inline(0x10) + 0x80;
     for (s32 i = 0; i < stepCount; i++) {

@@ -6,7 +6,7 @@ _ZN21CCommuAreaChangeScene15ReleaseResourceEv kind:function(arm,size=0x4) addr:0
 _ZN21CCommuAreaChangeScene7func_v2Ev kind:function(arm,size=0xc) addr:0x020d0144
 _ZN21CCommuAreaChangeScene7func_v3Ev kind:function(arm,size=0x4) addr:0x020d0150
 _ZN21CCommuAreaChangeScene9FieldInitEv kind:function(arm,size=0xdf8) addr:0x020d0154
-_Z19func_ov005_020d0f4cP14CommuPickEntryP18CommuPickEntryTwin kind:function(arm,size=0x18) addr:0x020d0f4c
+_Z19func_ov005_020d0f4cP14CommuPickEntryS0_ kind:function(arm,size=0x18) addr:0x020d0f4c
 _ZN21CCommuAreaChangeScene19func_ov005_020d0f64Eii kind:function(arm,size=0x14) addr:0x020d0f64
 _ZN21CCommuAreaChangeScene19func_ov005_020d0f78Ei kind:function(arm,size=0x14) addr:0x020d0f78
 __FUNCTION__$5718 kind:data(byte[10]) addr:0x020d0fa0 local

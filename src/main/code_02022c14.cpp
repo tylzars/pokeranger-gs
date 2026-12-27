@@ -84,10 +84,16 @@
 #include "code_02074ddc.h"
 #include "cache_flush_and_invalidate.h"
 
-const struct Unk02034e8cB gMapEffectCounts[11] = {{0x48, 1, 0x37},    {0xde, 1, 0x32},    {0xe4, 1, 0x32},
-                                                  {0x122, 1, 0x1d},   {0x123, 1, 0x1d},   {0x75, 0x18, 0x2f},
-                                                  {0x75, 0x18, 0x2e}, {0x76, 0x18, 0x2f}, {0x76, 0x18, 0x2e},
-                                                  {0x78, 0x18, 0x2f}, {0x78, 0x18, 0x2e}};
+struct MapEffectCount {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ u16 mCount;
+    /* 4 */ s32 mEffectId;
+};
+
+const struct MapEffectCount gMapEffectCounts[11] = {{0x48, 1, 0x37},    {0xde, 1, 0x32},    {0xe4, 1, 0x32},
+                                                    {0x122, 1, 0x1d},   {0x123, 1, 0x1d},   {0x75, 0x18, 0x2f},
+                                                    {0x75, 0x18, 0x2e}, {0x76, 0x18, 0x2f}, {0x76, 0x18, 0x2e},
+                                                    {0x78, 0x18, 0x2f}, {0x78, 0x18, 0x2e}};
 
 EnvEffectManage::EnvEffectManage() {
     s32 i __attribute__((aligned(4)));
@@ -135,7 +141,7 @@ EnvEffectManage::~EnvEffectManage() {
     ReleaseAll();
 }
 
-extern const struct Unk02034e8cB gMapEffectCounts[11];
+extern const struct MapEffectCount gMapEffectCounts[11];
 
 void EnvEffectManage::LoadMapEffects(Unk0203f4a8 *mapData) {
     s32 createActors;
@@ -164,10 +170,10 @@ void EnvEffectManage::LoadMapEffects(Unk0203f4a8 *mapData) {
     LoadMapTextures(mapData->mUnk_54);
     for (i = 0; i < 0xb; i++) {
         if (mapData->mUnk_54 == gMapEffectCounts[i].mUnk_00) {
-            effectCount = gMapEffectCounts[i].mUnk_02;
+            effectCount = gMapEffectCounts[i].mCount;
             index = 0;
             if (index < effectCount) {
-                effectId = gMapEffectCounts[i].mUnk_04;
+                effectId = gMapEffectCounts[i].mEffectId;
                 do {
                     AddEffectInstance(effectId, index);
                     index++;

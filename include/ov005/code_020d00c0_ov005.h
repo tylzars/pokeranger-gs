@@ -6,16 +6,11 @@
 
 class CCommuAreaChangeScene;
 struct CommuPickEntry;
-struct CommuPickEntryTwin;
 
 struct CommuPickEntry {
-    /* 0 */ u8 pad_00[0x4];
+    /* 0 */ s32 mPokemonIndex;
     /* 4 */ s32 mSortKey;
-};
-
-struct CommuPickEntryTwin {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mSortKey;
+    /* 8 */ s32 mUnk_08;
 };
 
 struct CommuAreaPacket {

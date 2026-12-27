@@ -34,12 +34,6 @@ struct ScaleAnimState {
     /* 1c */ s32 mSpeed;
 };
 
-struct Unk02034e8cB {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unk02042074 {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;

@@ -238,7 +238,7 @@ void CEnvEffectPokemonTeleport::InitParticles(s32 unused) {
     particle = mParticles;
     sprite = mParticleSprites;
     while (i < 2) {
-        sprite->mUnk_54.mUnk_00 = mAlphaRamp.mUnk_00;
+        sprite->mUnk_54.mPresetIndex = mAlphaRamp.mPresetIndex;
         sprite->mUnk_54.mMode = mAlphaRamp.mMode;
         sprite->mUnk_54.mUnk_02 = mAlphaRamp.mUnk_02;
         sprite->mUnk_54.mAlpha = mAlphaRamp.mAlpha;

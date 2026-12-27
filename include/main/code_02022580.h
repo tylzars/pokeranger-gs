@@ -269,7 +269,7 @@ struct ScaleAnim {
 #define ALPHA_RAMP_PULSE_FALLING 6
 struct AlphaRamp {
     s32 Advance(s32 a1);
-    /* 0 */ u8 mUnk_00;
+    /* 0 */ u8 mPresetIndex;
     /* 1 */ u8 mMode;
     /* 2 */ u16 mUnk_02;
     /* 4 */ u16 mAlpha;
@@ -278,7 +278,6 @@ struct AlphaRamp {
     /* a */ s16 mLevelPerFrame;
 };
 
-struct LevelRamp;
 // SetRectAndPivot pivotMode: the pivot height
 #define ENV_PIVOT_CENTER 0
 #define ENV_PIVOT_BOTTOM 1
@@ -323,7 +322,7 @@ public:
     void BuildMaterial(struct EnvEffectMaterial *a1);
     void InitQuad(struct EnvEffectQuad *a1, s32 a2);
     s32 AdvanceScaleAnim(struct ScaleAnimState *a1);
-    s32 AdvanceLevelRamp(struct LevelRamp *a1, s32 a2);
+    s32 AdvanceLevelRamp(struct AlphaRamp *a1, s32 a2);
 
     /* 0c */ BOOL mIsDone;
     /* 10 */ BOOL mVisible;

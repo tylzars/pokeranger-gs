@@ -68,6 +68,12 @@ struct Unk02034e8c {
     /* 28 */ struct TexAnim mUnk_28;
 };
 
+struct SnowSway {
+    /* 0 */ u16 mAngle;
+    /* 2 */ u16 mAnglePerCall;
+    /* 4 */ s32 mOffsetX;
+};
+
 class CEnvEffectSnow : public CEnvEffMassPrimBase {
 public:
     CEnvEffectSnow();
@@ -85,6 +91,6 @@ public:
     virtual void Advance();
     virtual void ResetWithEffectId(s32 a1);
 
-    /* 3d0 */ struct Unk02034e8cB *mUnk_3d0;
+    /* 3d0 */ struct SnowSway *mSways;
     /* 3d4 */ struct Unk02034e8c *mUnk_3d4;
 };

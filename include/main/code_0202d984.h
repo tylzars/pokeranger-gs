@@ -13,25 +13,6 @@ struct SmokeRing;
 struct SmokeSortEntry;
 struct ScaleLimits;
 
-struct LevelRamp;
-struct LevelRamp {
-    /* 0 */ u8 mPresetIndex;
-    /* 1 */ u8 mMode;
-    /* 2 */ u8 pad_02[0x4];
-    /* 6 */ s16 mGoalLevel;
-    /* 8 */ s16 mLevel;
-    /* a */ s16 mLevelPerFrame;
-};
-
-// One row for each kind, with the values that LevelRamp is filled with.
-struct LevelRampPreset {
-    /* 0 */ u16 mMode;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mLevel;
-    /* 6 */ s16 mLevelPerFrame;
-    /* 8 */ s16 mGoalLevel;
-};
-
 struct StormSmokeScalePreset {
     /* 0 */ u8 mStepKind;
     /* 1 */ u8 mCountLimit;
@@ -69,7 +50,7 @@ struct SmokePuff {
     /* 3c */ s32 mUnk_3c;
     /* 40 */ struct ScaleAnimState mScaleAnim;
     /* 60 */ u8 pad_60[0x20];
-    /* 80 */ struct LevelRamp mFade;
+    /* 80 */ struct AlphaRamp mFade;
 };
 
 struct SmokeSortEntry {
@@ -111,7 +92,7 @@ public:
     virtual void Stop();
     void UpdatePuffOrbit(struct SmokePuff *a1);
     void InitPuffScaleAnim(s32 a1, struct ScaleAnimState *a2, s32 a3);
-    void InitLevelRamp(s32 a1, struct LevelRamp *a2);
+    void InitLevelRamp(s32 a1, struct AlphaRamp *a2);
 
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mSetupEffectId;
@@ -140,7 +121,6 @@ class CEnvEffectEmitter;
 
 class EnvEffectParams;
 
-struct LevelRamp;
 struct EnvEmitterSetup;
 struct Unk020268d4;
 struct EnvEmitterRecord;
@@ -172,7 +152,7 @@ class CEnvEffectStormEdge : public CEnvEffectBase {
 public:
     void TransformPoint(s32 a1, s32 a2, s16 *a3, s16 *a4);
     void BuildCommandList();
-    void InitLevelRamp(s32 a1, struct LevelRamp *a2);
+    void InitLevelRamp(s32 a1, struct AlphaRamp *a2);
     CEnvEffectStormEdge();
     virtual ~CEnvEffectStormEdge();
     virtual void func_v3(IDrawableListener *a1);
@@ -180,7 +160,7 @@ public:
     virtual void Setup(void *a1);
     virtual void Update(u32 a1);
     virtual void Release();
-    s32 AdvanceLevelRampTwin(struct LevelRamp *a1, s32 a2);
+    s32 AdvanceLevelRampTwin(struct AlphaRamp *a1, s32 a2);
 
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ BOOL mIsFadingOut;
@@ -191,7 +171,7 @@ public:
     /* 0fc */ s32 mPolygonId;
     /* 100 */ s32 mPolygonAlpha;
     /* 104 */ s32 mScale;
-    /* 108 */ struct LevelRamp mFade;
+    /* 108 */ struct AlphaRamp mFade;
 };
 
 class CEnvEffectEmitter : public CEnvEffectEmitterBase {

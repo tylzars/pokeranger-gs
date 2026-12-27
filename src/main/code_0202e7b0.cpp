@@ -36,7 +36,7 @@
 
 typedef s32 (*FN)(...);
 
-const struct LevelRampPreset gStormEdgeRampPresets[2] = {{1, 0, 0, 0x80, 0x1000}, {2, 0, 0x1000, -0x40, 0}};
+const struct AlphaRampPreset gStormEdgeRampPresets[2] = {{1, {0, 0}, 0, 0x80, 0x1000}, {2, {0, 0}, 0x1000, -0x40, 0}};
 
 CEnvEffectStormEdge::CEnvEffectStormEdge() {
     mCounter = 0;
@@ -210,7 +210,7 @@ void CEnvEffectStormEdge::func_v3(IDrawableListener *listener) {
     listener->OnDrawDone();
 }
 
-void CEnvEffectStormEdge::InitLevelRamp(s32 presetIndex, struct LevelRamp *ramp) {
+void CEnvEffectStormEdge::InitLevelRamp(s32 presetIndex, struct AlphaRamp *ramp) {
     s32 mode;
     s32 level;
     s32 levelPerFrame;
@@ -227,7 +227,7 @@ void CEnvEffectStormEdge::InitLevelRamp(s32 presetIndex, struct LevelRamp *ramp)
     ramp->mGoalLevel = goalLevel;
 }
 
-s32 CEnvEffectStormEdge::AdvanceLevelRampTwin(struct LevelRamp *ramp, s32 allowsZero) {
+s32 CEnvEffectStormEdge::AdvanceLevelRampTwin(struct AlphaRamp *ramp, s32 allowsZero) {
     s32 reachedGoal;
     s32 step;
     s32 mode;

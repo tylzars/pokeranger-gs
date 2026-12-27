@@ -36,7 +36,7 @@
 #include "main/code_0200d218.h"
 
 const struct StormSmokeScalePreset gStormSmokeScalePresets[2] = {{0, 0x50, 0, 0}, {0, 0x28, 1, 1}};
-const struct LevelRampPreset gStormSmokeRampPresets[2] = {{1, 0, 0, 0x80, 0xaaa}, {2, 0, 0xaaa, -0x200, 0}};
+const struct AlphaRampPreset gStormSmokeRampPresets[2] = {{1, {0, 0}, 0, 0x80, 0xaaa}, {2, {0, 0}, 0xaaa, -0x200, 0}};
 const struct UnkS32x4 gStormSmokeScaleDeltas[2] = {{-0xc, -0xc, -0xc, -5}, {-0x1b, -0x1b, -0x1b, -5}};
 const struct ScaleLimits gStormSmokeScaleLimits[2] = {{0x200, 0x200, 0x200, 0x399}, {0x866, 0x866, 0x866, 0x399}};
 const struct StormSmokeScaleStart gStormSmokeScaleStarts[2] = {{0xa00, 0xa00, 0xa00, 0x1b, 0},
@@ -462,7 +462,7 @@ s32 CEnvEffectBase::AdvanceScaleAnim(struct ScaleAnimState *anim) {
     return reachedLimit;
 }
 
-void CEnvEffectStormSmoke::InitLevelRamp(s32 presetIndex, struct LevelRamp *ramp) {
+void CEnvEffectStormSmoke::InitLevelRamp(s32 presetIndex, struct AlphaRamp *ramp) {
     s32 mode;
     s32 level;
     s32 levelPerFrame;
@@ -479,7 +479,7 @@ void CEnvEffectStormSmoke::InitLevelRamp(s32 presetIndex, struct LevelRamp *ramp
     ramp->mGoalLevel = goalLevel;
 }
 
-s32 CEnvEffectBase::AdvanceLevelRamp(struct LevelRamp *ramp, s32 allowsZero) {
+s32 CEnvEffectBase::AdvanceLevelRamp(struct AlphaRamp *ramp, s32 allowsZero) {
     s32 reachedGoal;
     s32 step;
     s32 mode;
