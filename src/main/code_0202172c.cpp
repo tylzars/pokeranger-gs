@@ -87,12 +87,12 @@ void SoundManager::Init() {
         mSoundSystem->ResetHeap();
     }
     mBaseHeapState = -1;
-    mUnk_08 = -1;
-    mUnk_0c = -1;
-    mUnk_10 = -1;
-    mUnk_14 = -1;
-    mUnk_18 = -1;
-    mUnk_1c = -1;
+    mSecondHeapState = -1;
+    mThirdHeapState = -1;
+    mFourthHeapState = -1;
+    mFifthHeapState = -1;
+    mSixthHeapState = -1;
+    mSeventhHeapState = -1;
     gSaveData.SetSaveValue(6, 0);
     gSaveData.SetSaveValue(7, 0);
     gSaveData.SetSaveValue(8, 0);
@@ -102,12 +102,12 @@ void SoundManager::Init() {
 
 void SoundManager::ResetSavedStates() {
     mBaseHeapState = -1;
-    mUnk_08 = -1;
-    mUnk_0c = -1;
-    mUnk_10 = -1;
-    mUnk_14 = -1;
-    mUnk_18 = -1;
-    mUnk_1c = -1;
+    mSecondHeapState = -1;
+    mThirdHeapState = -1;
+    mFourthHeapState = -1;
+    mFifthHeapState = -1;
+    mSixthHeapState = -1;
+    mSeventhHeapState = -1;
     mSavedSeqGroup = -1;
     mSavedSeqNumber = -1;
 }
@@ -280,12 +280,12 @@ BOOL SoundManager::IsSeqPlaying(s32 seqNumber) {
 
 void SoundManager::func_02021c8c() {
     mBaseHeapState = -1;
-    mUnk_08 = -1;
-    mUnk_0c = -1;
-    mUnk_10 = -1;
-    mUnk_14 = -1;
-    mUnk_18 = -1;
-    mUnk_1c = -1;
+    mSecondHeapState = -1;
+    mThirdHeapState = -1;
+    mFourthHeapState = -1;
+    mFifthHeapState = -1;
+    mSixthHeapState = -1;
+    mSeventhHeapState = -1;
     mSoundSystem->ResetHeap();
     mSoundSystem->LoadGroup(0xe5);
     SaveBaseHeapState();
@@ -329,12 +329,12 @@ void SoundManager::LoadGroup(s32 group) {
 
 void SoundManager::func_02021d7c() {
     mBaseHeapState = -1;
-    mUnk_08 = -1;
-    mUnk_0c = -1;
-    mUnk_10 = -1;
-    mUnk_14 = -1;
-    mUnk_18 = -1;
-    mUnk_1c = -1;
+    mSecondHeapState = -1;
+    mThirdHeapState = -1;
+    mFourthHeapState = -1;
+    mFifthHeapState = -1;
+    mSixthHeapState = -1;
+    mSeventhHeapState = -1;
     mSoundSystem->ResetHeap();
     mSoundSystem->LoadGroup(0x1fb);
     SaveBaseHeapState();
@@ -342,12 +342,12 @@ void SoundManager::func_02021d7c() {
 
 void SoundManager::func_02021dc8() {
     mBaseHeapState = -1;
-    mUnk_08 = -1;
-    mUnk_0c = -1;
-    mUnk_10 = -1;
-    mUnk_14 = -1;
-    mUnk_18 = -1;
-    mUnk_1c = -1;
+    mSecondHeapState = -1;
+    mThirdHeapState = -1;
+    mFourthHeapState = -1;
+    mFifthHeapState = -1;
+    mSixthHeapState = -1;
+    mSeventhHeapState = -1;
     mSoundSystem->ResetHeap();
     mSoundSystem->LoadGroup(0xd0);
     func_02021f2c();
@@ -359,12 +359,12 @@ void SoundManager::func_02021e10() {
 
 void SoundManager::func_02021e1c() {
     mBaseHeapState = -1;
-    mUnk_08 = -1;
-    mUnk_0c = -1;
-    mUnk_10 = -1;
-    mUnk_14 = -1;
-    mUnk_18 = -1;
-    mUnk_1c = -1;
+    mSecondHeapState = -1;
+    mThirdHeapState = -1;
+    mFourthHeapState = -1;
+    mFifthHeapState = -1;
+    mSixthHeapState = -1;
+    mSeventhHeapState = -1;
     mSoundSystem->ResetHeap();
     mSoundSystem->LoadGroup(0xd1);
     func_02021f2c();
@@ -378,45 +378,45 @@ void SoundManager::SaveBaseHeapState() {
 }
 
 void SoundManager::func_02021e8c() {
-    if (mUnk_08 != -1) {
+    if (mSecondHeapState != -1) {
         return;
     }
-    mUnk_08 = mSoundSystem->SaveHeapState();
+    mSecondHeapState = mSoundSystem->SaveHeapState();
 }
 
 void SoundManager::func_02021eb4() {
-    if (mUnk_0c != -1) {
+    if (mThirdHeapState != -1) {
         return;
     }
-    mUnk_0c = mSoundSystem->SaveHeapState();
+    mThirdHeapState = mSoundSystem->SaveHeapState();
 }
 
 void SoundManager::func_02021edc() {
-    if (mUnk_10 != -1) {
+    if (mFourthHeapState != -1) {
         return;
     }
-    mUnk_10 = mSoundSystem->SaveHeapState();
+    mFourthHeapState = mSoundSystem->SaveHeapState();
 }
 
 void SoundManager::func_02021f04() {
-    if (mUnk_14 != -1) {
+    if (mFifthHeapState != -1) {
         return;
     }
-    mUnk_14 = mSoundSystem->SaveHeapState();
+    mFifthHeapState = mSoundSystem->SaveHeapState();
 }
 
 void SoundManager::func_02021f2c() {
-    if (mUnk_18 != -1) {
+    if (mSixthHeapState != -1) {
         return;
     }
-    mUnk_18 = mSoundSystem->SaveHeapState();
+    mSixthHeapState = mSoundSystem->SaveHeapState();
 }
 
 void SoundManager::func_02021f54() {
-    if (mUnk_1c != -1) {
+    if (mSeventhHeapState != -1) {
         return;
     }
-    mUnk_1c = mSoundSystem->SaveHeapState();
+    mSeventhHeapState = mSoundSystem->SaveHeapState();
 }
 
 void SoundManager::LoadBaseHeapState() {
@@ -427,64 +427,64 @@ void SoundManager::LoadBaseHeapState() {
         return;
     }
     mSoundSystem->LoadHeapState(level);
-    mUnk_08 = -1;
-    mUnk_0c = -1;
-    mUnk_10 = -1;
-    mUnk_14 = -1;
-    mUnk_18 = -1;
-    mUnk_1c = -1;
+    mSecondHeapState = -1;
+    mThirdHeapState = -1;
+    mFourthHeapState = -1;
+    mFifthHeapState = -1;
+    mSixthHeapState = -1;
+    mSeventhHeapState = -1;
 }
 
 void SoundManager::func_02021fbc() {
     s32 level;
 
-    level = mUnk_0c;
+    level = mThirdHeapState;
     if (level == -1) {
         return;
     }
     mSoundSystem->LoadHeapState(level);
-    mUnk_10 = -1;
-    mUnk_14 = -1;
-    mUnk_18 = -1;
-    mUnk_1c = -1;
+    mFourthHeapState = -1;
+    mFifthHeapState = -1;
+    mSixthHeapState = -1;
+    mSeventhHeapState = -1;
 }
 
 void SoundManager::func_02021ff4() {
     s32 level;
 
-    level = mUnk_10;
+    level = mFourthHeapState;
     if (level == -1) {
         return;
     }
     mSoundSystem->LoadHeapState(level);
-    mUnk_14 = -1;
-    mUnk_18 = -1;
-    mUnk_1c = -1;
+    mFifthHeapState = -1;
+    mSixthHeapState = -1;
+    mSeventhHeapState = -1;
 }
 
 void SoundManager::func_02022028() {
     s32 level;
 
-    level = mUnk_14;
+    level = mFifthHeapState;
     if (level == -1) {
         return;
     }
     mSoundSystem->LoadHeapState(level);
-    mUnk_18 = -1;
-    mUnk_1c = -1;
+    mSixthHeapState = -1;
+    mSeventhHeapState = -1;
 }
 
 void SoundManager::func_02022058() {
     s32 level;
 
-    level = mUnk_1c;
+    level = mSeventhHeapState;
     if (level == -1) {
         return;
     }
     mSoundSystem->LoadHeapState(level);
-    mUnk_08 = -1;
-    mUnk_0c = -1;
-    mUnk_10 = -1;
+    mSecondHeapState = -1;
+    mThirdHeapState = -1;
+    mFourthHeapState = -1;
 }
 
 void SoundManager::StartSeqArc(s32 index) {
@@ -521,12 +521,12 @@ BOOL SoundManager::IsStreamPlaying() {
 
 void SoundManager::ResetHeap() {
     mBaseHeapState = -1;
-    mUnk_08 = -1;
-    mUnk_0c = -1;
-    mUnk_10 = -1;
-    mUnk_14 = -1;
-    mUnk_18 = -1;
-    mUnk_1c = -1;
+    mSecondHeapState = -1;
+    mThirdHeapState = -1;
+    mFourthHeapState = -1;
+    mFifthHeapState = -1;
+    mSixthHeapState = -1;
+    mSeventhHeapState = -1;
     mSoundSystem->ResetHeap();
 }
 

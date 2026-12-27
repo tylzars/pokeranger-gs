@@ -64,13 +64,13 @@ void CEnvEffectStormEdge::Setup(void *setupData) {
     mCounter = 0;
     mTextureWidth = 8 << texture->mWidthCode;
     mTextureHeight = 8 << texture->mHeightCode;
-    depthCount = setup->mUnk_0c;
-    mPoints = (UnkS16x2 *) (setup->mUnk_08);
-    pointCount = setup->mUnk_0c;
+    depthCount = setup->mPointCount;
+    mPoints = (UnkS16x2 *) (setup->mPoints);
+    pointCount = setup->mPointCount;
     mPointCount = pointCount;
     mCommandListSize = ((pointCount << 1) + 3 & ~3) + (pointCount << 3) + 0x40;
     mQuadLists[0] = (AllocMemory(mCommandListSize, 4));
-    mPolygonId = setup->mUnk_18;
+    mPolygonId = setup->mPolygonId;
     mPolygonAlpha = 1;
     mDepthCount = depthCount;
     BuildCommandList();

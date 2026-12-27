@@ -79,12 +79,12 @@ public:
 
     /* 00 */ struct SoundSystem *mSoundSystem;
     /* 04 */ s32 mBaseHeapState;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 08 */ s32 mSecondHeapState;
+    /* 0c */ s32 mThirdHeapState;
+    /* 10 */ s32 mFourthHeapState;
+    /* 14 */ s32 mFifthHeapState;
+    /* 18 */ s32 mSixthHeapState;
+    /* 1c */ s32 mSeventhHeapState;
     /* 20 */ s32 mSavedSeqGroup;
     /* 24 */ s32 mSavedSeqNumber;
 };

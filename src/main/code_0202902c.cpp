@@ -97,7 +97,7 @@ CEnvEffectBase::CEnvEffectBase() {
     }
     mMaterialList = NULL;
     mMaterialListSize = 0;
-    mUnk_54 = 1;
+    mUnused54 = 1;
     mDepthCount = 1;
     mEffectId = 0x109;
     mMaxAlpha = mAlpha = 0x1f;

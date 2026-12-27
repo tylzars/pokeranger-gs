@@ -12,21 +12,21 @@ class CSkyActor;
 
 struct MassEmitterRow {
     /* 00 */ u16 mEffectId;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 mUnk_06;
+    /* 02 */ u16 mFirstParamIndex;
+    /* 04 */ u16 mParamCount;
+    /* 06 */ u8 mKind;
     /* 07 */ u8 pad_07[0x1];
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
+    /* 08 */ s16 mTiltDegrees;
+    /* 0a */ s16 mAnglePerCall;
+    /* 0c */ s16 mRadius;
+    /* 0e */ s16 mMaxRadius;
+    /* 10 */ u8 mPartParticleCount;
+    /* 11 */ u8 mPartCapacity;
+    /* 12 */ s16 mAnglePerParticle;
+    /* 14 */ s16 mStartAngle;
+    /* 16 */ s16 mEndAngle;
+    /* 18 */ u16 mPolygonId;
+    /* 1a */ u16 mDrawOrder;
 };
 
 extern const struct MassEmitterRow gMassEmitterRows[20];

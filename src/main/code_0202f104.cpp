@@ -152,7 +152,7 @@ void CEnvEffectEmitter::UpdateFrame() {
                 v2.mDrawOrder = mDrawOrder;
             }
             v2.mAngle = mAngle;
-            v2.mUnk_0c = mAngle;
+            v2.mUnused0C = mAngle;
             v2.mSpeed = mSpeed;
             if (v1->mPattern == ENV_EMIT_SPIRAL) {
                 EmitRing(mEmitterRecords[0], &v2);
@@ -235,7 +235,7 @@ void CEnvEffectEmitter::EmitRing(EnvEmitterRecord *a1, EnvEffectParams *a2) {
         gEnvEffectManage.AddParamPrim(a2, 0);
         v3++;
         v4 = a2->mAngle + v2;
-        a2->mAngle = a2->mUnk_0c = v4;
+        a2->mAngle = a2->mUnused0C = v4;
     }
 }
 

@@ -167,7 +167,7 @@ void CFieldTargetObjectElectricFloor::AddEffect(s32 effectId, s32 duration) {
     params.mEffectId = effectId;
     params.mDuration = duration;
     params.mPosition.mY = y;
-    params.mUnk_68 = mPlacementValue4;
+    params.mUnused68 = mPlacementValue4;
     gEnvEffectManage.AddEmitterForEffect(&params);
 }
 

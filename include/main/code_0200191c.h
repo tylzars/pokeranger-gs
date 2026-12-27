@@ -61,7 +61,7 @@ struct UncompStream {
 struct AcfArchive {
     /* 00 */ FSFileID mArchiveFileId;
     /* 08 */ FSFile mFsFile;
-    /* 50 */ u8 mUnk_50[0x4];
+    /* 50 */ u8 mHeaderStart[0x4];
     /* 54 */ s32 mTableOffset;
     /* 58 */ s32 mDataOffset;
     /* 5c */ u32 mFileCount;
@@ -147,7 +147,8 @@ public:
 
     /* 44 */ u8 pad_44[0x48];
     /* 8c */ s32 mPointsWritten;
-    /* 90 */ u16 mUnk_90;
+// set, never read
+    /* 90 */ u16 mUnused90;
     /* 92 */ u8 mIsAutoSampling;
     /* 93 */ u8 pad_93[0x1];
 };

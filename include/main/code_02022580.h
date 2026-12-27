@@ -95,14 +95,14 @@ struct EnvEffectParamRecord {
     /* 15 */ u8 mGreen;
     /* 16 */ u8 mBlue;
     /* 17 */ u8 mFadeOutAnimIndex;
-    /* 18 */ u8 mUnk_18;
+    /* 18 */ u8 mWrapKind;
     /* 19 */ u8 pad_19[0x5];
-    /* 1e */ s16 mUnk_1e;
-    /* 20 */ s16 mUnk_20;
-    /* 22 */ s16 mUnk_22;
-    /* 24 */ s16 mUnk_24;
-    /* 26 */ u8 mUnk_26;
-    /* 27 */ u8 mUnk_27;
+    /* 1e */ s16 mRollDegrees;
+    /* 20 */ s16 mRollPerFrame;
+    /* 22 */ s16 mRotationYDegrees;
+    /* 24 */ s16 mRotationXDegrees;
+    /* 26 */ u8 mPulseKind;
+    /* 27 */ u8 mSortsByY;
 };
 
 struct EnvEffectModelRow {
@@ -112,8 +112,8 @@ struct EnvEffectModelRow {
     /* 0f */ u8 mDrawOrderBase;
     /* 10 */ u8 mDrawOrderOffset;
     /* 11 */ u8 pad_11[0x7];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 18 */ s32 mWidth;
+    /* 1c */ s32 mHeight;
 };
 
 // The key and value of one pool slot; each pool gives the value its own type.
@@ -156,7 +156,7 @@ struct EnvEffectAnimFile {
 struct EnvEffectModelFile {
     /* 00 */ u16 mRowCount;
     /* 02 */ u8 pad_02[0x6];
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ s32 mEntryCount;
     /* 0c */ u8 pad_0c[0x4];
     /* 10 */ struct EnvEffectModelRow mRows[1];
 };
@@ -173,13 +173,15 @@ public:
     /* 00 */ u16 mParamIndex;
     /* 02 */ u16 mEffectId;
     /* 04 */ u16 mDuration;
-    /* 06 */ u16 mUnk_06;
+// set, never read
+    /* 06 */ u16 mUnused06;
     /* 08 */ u16 mHeight;
     /* 0a */ u16 mAngle;
-    /* 0c */ u16 mUnk_0c;
+// never used: only copied into CEnvEfParamPrim::mUnused11E
+    /* 0c */ u16 mUnused0C;
     /* 0e */ u16 mStartDelay;
     /* 10 */ u16 mTravelFrames;
-    /* 12 */ u16 mUnk_12;
+    /* 12 */ u16 mWeather;
     /* 14 */ u16 mUnk_14;
     /* 18 */ s32 mSpeed;
     /* 1c */ s32 mScaleX;
@@ -198,13 +200,17 @@ public:
     /* 60 */ s32 mFlipFlags;
     /* 64 */ u16 mInterval;
     /* 66 */ u16 mIntervalSpread;
-    /* 68 */ u16 mUnk_68;
-    /* 6a */ u16 mUnk_6a;
+// set, never read
+    /* 68 */ u16 mUnused68;
+// set, never read
+    /* 6a */ u16 mUnused6A;
     /* 6c */ u16 mInstanceIndex;
     /* 6e */ u16 mSpreadX;
     /* 70 */ u16 mSpreadY;
-    /* 72 */ u16 mUnk_72;
-    /* 74 */ u16 mUnk_74;
+// set, never read
+    /* 72 */ u16 mUnused72;
+// set, never read
+    /* 74 */ u16 mUnused74;
     /* 76 */ u16 mColor;
     /* 78 */ class CSkyActor *mActor;
 };
@@ -229,8 +235,10 @@ struct EnvEffectMaterial {
 };
 
 struct EnvEffectQuad {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+// set, never read
+    /* 00 */ u16 mUnused00;
+// set, never read
+    /* 02 */ u16 mUnused02;
     /* 04 */ s16 mBufferSize;
     /* 06 */ s16 mFlipFlags;
     /* 08 */ s16 mTexT;
@@ -239,8 +247,10 @@ struct EnvEffectQuad {
     /* 0e */ s16 mHeight;
     /* 10 */ u16 mTextureWidth;
     /* 12 */ u16 mTextureHeight;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+// set, never read
+    /* 14 */ s32 mUnused14;
+// set, never read
+    /* 18 */ s32 mUnused18;
 };
 
 struct ScaleAnim {
@@ -271,7 +281,8 @@ struct AlphaRamp {
     s32 Advance(s32 a1);
     /* 0 */ u8 mPresetIndex;
     /* 1 */ u8 mMode;
-    /* 2 */ u16 mUnk_02;
+// never used: only zeroed and copied from one ramp to another
+    /* 2 */ u16 mUnused02;
     /* 4 */ u16 mAlpha;
     /* 6 */ s16 mGoalLevel;
     /* 8 */ s16 mLevel;
@@ -334,7 +345,8 @@ public:
     /* 28 */ void *mQuadLists[5];
     /* 3c */ s32 mQuadListSizes[5];
     /* 50 */ s32 mQuadListIndex;
-    /* 54 */ s32 mUnk_54;
+// set, never read
+    /* 54 */ s32 mUnused54;
     /* 58 */ s32 mDepthCount;
     /* 5c */ u8 pad_5c[0x14];
     /* 70 */ s32 mCounter;
@@ -407,9 +419,11 @@ public:
 
 struct ActorEmitter {
     /* 00 */ BOOL mIsActive;
-    /* 04 */ s32 mUnk_04;
+// set, never read
+    /* 04 */ s32 mUnused04;
     /* 08 */ u16 mAngle;
-    /* 0a */ u16 mUnk_0a;
+// set, never read
+    /* 0a */ u16 mUnused0A;
     /* 0c */ s32 mSpeed;
     /* 10 */ CActor *mActor;
 };
@@ -501,32 +515,45 @@ public:
     /* 100 */ class CEnvEfParamPrim *mParamPrims[84];
     /* 250 */ s32 mParamPrimIds[84];
     /* 3a0 */ class CEnvEffectEmitterBase *mMapEmitters[20];
-    /* 3f0 */ s32 mUnk_3f0;
+// set, never read
+    /* 3f0 */ s32 mAddedMapEmitterCount;
     /* 3f4 */ class CEnvEffectEmitterBase *mEmitters[20];
     /* 444 */ s32 mEmitterIds[20];
-    /* 494 */ s32 mUnk_494;
+// set, never read
+    /* 494 */ s32 mUnused494;
     /* 498 */ struct ActorEmitter mActorEmitters[4];
     /* 4e8 */ EnvEffectCache mCache;
-    /* 7e8 */ class CEnvEffectBase *mUnk_7e8;
+// the effect of id 0xf1, also moved by SetEffectPosition; always NULL, CreateEffectInstance makes none for 0xf1
+    /* 7e8 */ class CEnvEffectBase *mFollowerEffect;
     /* 7ec */ u8 mEmitsParticles;
-    /* 7ed */ u8 mUnk_7ed;
+// only ever 1: at 0, emitter 0x10c and prim 0x10b would keep updating while mEmitsParticles is FALSE
+    /* 7ed */ u8 mCanStopParticles;
     /* 7ee */ u8 mIsFadeOutRequested;
     /* 7ef */ u8 mIsFadeInRequested;
-    /* 7f0 */ CCapturePokemon *mUnk_7f0;
-    /* 7f4 */ s32 mUnk_7f4;
+// set, never read
+    /* 7f0 */ CCapturePokemon *mFadeRequestValue;
+// set, never read
+    /* 7f4 */ s32 mLensFlareKind;
     /* 7f8 */ EnvEffectParamsBase mSpawnParams;
     /* 874 */ struct EnvEffectParamFile *mParamTable;
     /* 878 */ struct EnvEffectParamFile *mMapParamTable;
     /* 87c */ struct EnvEffectAnimFile *mAnimTable;
     /* 880 */ struct EnvEffectAnimFile *mMapAnimTable;
     /* 884 */ struct EnvEffectParamFile *mEmitterTable;
-    /* 888 */ s32 mUnk_888;
-    /* 88c */ s32 mUnk_88c;
-    /* 890 */ s32 mUnk_890;
-    /* 894 */ s32 mUnk_894;
-    /* 898 */ s32 mUnk_898;
-    /* 89c */ s32 mUnk_89c;
-    /* 8a0 */ s32 mUnk_8a0;
+// set, never read
+    /* 888 */ s32 mUnused888;
+// set, never read
+    /* 88c */ s32 mUnused88C;
+// set, never read
+    /* 890 */ s32 mUnused890;
+// set, never read
+    /* 894 */ s32 mUnused894;
+// set, never read
+    /* 898 */ s32 mUnused898;
+// set, never read
+    /* 89c */ s32 mUnused89C;
+// set, never read
+    /* 8a0 */ s32 mUnused8A0;
 };
 
 class CEnvEffMassPrimBase : public CEnvEffectBase {

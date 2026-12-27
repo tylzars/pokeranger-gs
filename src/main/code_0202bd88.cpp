@@ -87,17 +87,17 @@ void CEnvEffectLenzFlare::InitParticles(s32 unused) {
     s32 offsetX;
 
     i = 0;
-    mWork->mUnk_00 = i;
-    mWork->mUnk_02 = 0xb;
-    mWork->mUnk_04 = 0xb;
+    mWork->mUnused00 = i;
+    mWork->mUnused02 = 0xb;
+    mWork->mUnused04 = 0xb;
     mWork->mAlphaLimit = 0x1f;
-    mWork->mUnk_6c4 = 0x1000;
+    mWork->mUnused6C4 = 0x1000;
     mLineRoll = 0xaab;
     mLineYaw = i;
     if (mFlareCount > 0) {
         do {
             flare = &mWork->mSprites[i];
-            flare->mUnk_38 = 0;
+            flare->mUnused38 = 0;
             flare->mAlpha = 0x1f;
             if (mUnk_3c8.mY == 1) {
                 flare->mColor = 0x7fff;
@@ -197,7 +197,7 @@ void CEnvEffectLenzFlare::Release() {
     mWork = NULL;
 }
 
-const struct Unk0202c210Z gLenzFlareNegZAxis = {{0, 0, -4096}};
+const struct LenzFlareAxis gLenzFlareNegZAxis = {{0, 0, -4096}};
 
 void CEnvEffectLenzFlare::Update(u32 elapsed) {
     s32 rollIndex;
@@ -229,8 +229,8 @@ void CEnvEffectLenzFlare::Update(u32 elapsed) {
     Vec3 point;
     Vec3 flarePoint;
     MtxFx43 rollMatrix;
-    struct Unk0202c210Z axis;
-    struct Unk0202c210Z negZAxis;
+    struct LenzFlareAxis axis;
+    struct LenzFlareAxis negZAxis;
 
     if (mEnabled == FALSE) {
         return;

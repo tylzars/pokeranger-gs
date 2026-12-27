@@ -240,7 +240,7 @@ s32 ScaleAnim::AdvanceAccelerated() {
 void SetAlphaRampLevel(s32 level, struct AlphaRamp *ramp) {
     ramp->mMode = ALPHA_RAMP_HOLD;
     ramp->mLevel = level;
-    ramp->mUnk_02 = 0;
+    ramp->mUnused02 = 0;
     ramp->mLevelPerFrame = 0;
     ramp->mGoalLevel = (u16) level;
     ramp->mAlpha = FX_Mul(level, 0x1f000) >> 12;
@@ -270,7 +270,7 @@ void EnvEffectParamRecord::InitFade(struct AlphaRamp *a1, s32 a2) {
     } else {
         a1->mMode = v3[v2].mMode;
     }
-    a1->mUnk_02 = 0;
+    a1->mUnused02 = 0;
     a1->mLevel = v5;
     a1->mLevelPerFrame = v3[v2].mLevelPerFrame;
     a1->mGoalLevel = v3[v2].mGoalLevel;
@@ -294,7 +294,7 @@ void CEnvEffectEmitPrim::InitPulseRamp(s32 a1, struct AlphaRamp *a2, s32 a3) {
     s32 v4 = (((s64) v1 << 0xc) / 0x1f000);
     v2 = a1;
     a2->mMode = ALPHA_RAMP_PULSE_START_RISING;
-    a2->mUnk_02 = 0;
+    a2->mUnused02 = 0;
     a2->mLevel = 0x10;
     v3 = (((s64) (v2 << 0xc) << 0xc) / 0x1f000);
     a2->mLevelPerFrame = (((s64) v3 << 0xc) / (gPulseRampFrames[(s32) this] << 0xc));
@@ -343,7 +343,7 @@ void InitAlphaRamp(const struct AlphaRampPreset *preset, struct AlphaRamp *ramp)
     ramp->mLevel = preset->mLevel;
     ramp->mLevelPerFrame = preset->mLevelPerFrame;
     ramp->mGoalLevel = preset->mGoalLevel;
-    ramp->mUnk_02 = 0;
+    ramp->mUnused02 = 0;
     level = ramp->mLevel;
     ramp->mAlpha = FX_Mul(level, 0x1f000) >> 0xc;
     alpha = ramp->mAlpha;

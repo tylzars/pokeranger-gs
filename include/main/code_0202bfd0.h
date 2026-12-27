@@ -4,12 +4,12 @@
 #include "main/code_02025fc4.h"
 
 struct LenzFlareWork;
-struct Unk0202c210Z;
+struct LenzFlareAxis;
 struct AlphaRampPreset;
 class CEnvEffectLenzFlare;
 
-struct Unk0202c210Z {
-    /* 0 */ s32 mUnk_00[3];
+struct LenzFlareAxis {
+    /* 0 */ s32 mComponents[3];
 };
 
 struct LenzFlareSprite {
@@ -23,7 +23,8 @@ struct LenzFlareSprite {
     /* 2c */ s32 mX;
     /* 30 */ s32 mY;
     /* 34 */ s32 mScale;
-    /* 38 */ s32 mUnk_38;
+// set, never read
+    /* 38 */ s32 mUnused38;
     /* 3c */ s32 mBaseScale;
     /* 40 */ u8 pad_40[0x8];
     /* 48 */ s32 mBaseDistance;
@@ -33,16 +34,20 @@ struct LenzFlareSprite {
 };
 
 struct LenzFlareWork {
-    /* 000 */ u16 mUnk_00;
-    /* 002 */ u16 mUnk_02;
-    /* 004 */ u16 mUnk_04;
+// set, never read
+    /* 000 */ u16 mUnused00;
+// set, never read
+    /* 002 */ u16 mUnused02;
+// set, never read
+    /* 004 */ u16 mUnused04;
     /* 006 */ u8 pad_06[0x2];
     /* 008 */ struct LenzFlareSprite mSprites[11];
     /* 6bc */ u8 pad_6bc[0x2];
     /* 6be */ u16 mDimLevel;
     /* 6c0 */ u16 mHiddenFrames;
     /* 6c2 */ u16 mAlphaLimit;
-    /* 6c4 */ u16 mUnk_6c4;
+// set, never read
+    /* 6c4 */ u16 mUnused6C4;
 };
 
 struct AlphaRampPreset {
@@ -58,6 +63,6 @@ extern "C" void MTX_Identity44_(void *a0);
 extern "C" s32 MTX_RotX43_(void *a0, s32 a1, s32 a2);
 extern "C" s32 MTX_RotY43_(void *a0, s32 a1, s32 a2);
 extern "C" s32 MTX_RotZ43_(void *a0, s32 a1, s32 a2);
-extern const struct Unk0202c210Z gLenzFlareNegZAxis;
+extern const struct LenzFlareAxis gLenzFlareNegZAxis;
 
 extern const u16 gLenzFlareKindColors[6][3];

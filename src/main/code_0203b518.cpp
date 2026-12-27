@@ -100,8 +100,8 @@ void CEnvEffectEmitPrim::Setup(void *data) {
     mMaterial.mTexture = mTexture;
     mMaterial.mTexturePalette = mTexturePalette;
     mMaterial.mPolygonId = 0;
-    mMaterial.mRepeatMode = gEmitPrimRepeatModes[mParamRecord->mUnk_18];
-    mMaterial.mFlipMode = gEmitPrimFlipModes[mParamRecord->mUnk_18];
+    mMaterial.mRepeatMode = gEmitPrimRepeatModes[mParamRecord->mWrapKind];
+    mMaterial.mFlipMode = gEmitPrimFlipModes[mParamRecord->mWrapKind];
     mMaterial.mPaletteIndex = 0;
     mMaterial.mAlpha = setup->mParamRecord->mAlpha;
     mMaterial.mPolygonFlags = 0;
@@ -111,11 +111,11 @@ void CEnvEffectEmitPrim::Setup(void *data) {
     } else {
         BuildMaterial(&mMaterial);
     }
-    mQuad.mUnk_00 = 0;
-    mQuad.mUnk_02 = 0;
+    mQuad.mUnused00 = 0;
+    mQuad.mUnused02 = 0;
     mQuad.mBufferSize = 0x38;
-    mQuad.mUnk_14 = 0;
-    mQuad.mUnk_18 = 0;
+    mQuad.mUnused14 = 0;
+    mQuad.mUnused18 = 0;
     mQuad.mTexS = setup->mParamRecord->mTexS;
     mQuad.mTexT = setup->mParamRecord->mTexT;
     mQuad.mWidth = mWidth;
@@ -135,18 +135,18 @@ void CEnvEffectEmitPrim::Setup(void *data) {
     if ((u16) setup->mDrawOrder == 0xff) {
         mSortsByY = TRUE;
     }
-    if (mParamRecord->mUnk_20 != 0) {
+    if (mParamRecord->mRollPerFrame != 0) {
         mIsRotated = TRUE;
-        mRollAngle = DEG_TO_ANGLE(mParamRecord->mUnk_1e << 0xc);
-        mRollPerFrame = DEG_TO_ANGLE((s32) (((s64) (mParamRecord->mUnk_20 << 0xc) << 0xc) / 0x10000));
-        mRotationY = DEG_TO_ANGLE(mParamRecord->mUnk_22 << 0xc);
-        mRotationX = DEG_TO_ANGLE(mParamRecord->mUnk_24 << 0xc);
+        mRollAngle = DEG_TO_ANGLE(mParamRecord->mRollDegrees << 0xc);
+        mRollPerFrame = DEG_TO_ANGLE((s32) (((s64) (mParamRecord->mRollPerFrame << 0xc) << 0xc) / 0x10000));
+        mRotationY = DEG_TO_ANGLE(mParamRecord->mRotationYDegrees << 0xc);
+        mRotationX = DEG_TO_ANGLE(mParamRecord->mRotationXDegrees << 0xc);
         mDepthCount = 0x10;
     }
-    if (mParamRecord->mUnk_26 != 0) {
+    if (mParamRecord->mPulseKind != 0) {
         // InitPulseRamp is called with the value mUnk_26 in place of an object
-        ((CEnvEffectEmitPrim *) mParamRecord->mUnk_26)->InitPulseRamp(mParamRecord->mFadeOutAlpha, &mFade, 0);
-        if (mParamRecord->mUnk_27 != 0) {
+        ((CEnvEffectEmitPrim *) mParamRecord->mPulseKind)->InitPulseRamp(mParamRecord->mFadeOutAlpha, &mFade, 0);
+        if (mParamRecord->mSortsByY != 0) {
             mSortsByY = TRUE;
         }
     }

@@ -102,13 +102,13 @@ EnvEffectManage::EnvEffectManage() {
     s32 recordIndex;
 
     i = 0;
-    mUnk_89c = i;
-    mUnk_8a0 = i;
-    mUnk_890 = i;
-    mUnk_894 = i;
-    mUnk_888 = i;
-    mUnk_88c = i;
-    mUnk_898 = i;
+    mUnused89C = i;
+    mUnused8A0 = i;
+    mUnused890 = i;
+    mUnused894 = i;
+    mUnused888 = i;
+    mUnused88C = i;
+    mUnused898 = i;
     while (i < 0x20) {
         mEffects[i] = 0;
         mEffectIds[i] = 0;
@@ -124,17 +124,17 @@ EnvEffectManage::EnvEffectManage() {
         mParamPrimIds[k] = 0;
     }
     recordIndex = 0;
-    mUnk_494 = recordIndex;
+    mUnused494 = recordIndex;
     while (recordIndex < 4) {
         mActorEmitters[recordIndex].mIsActive = FALSE;
         mActorEmitters[recordIndex].mActor = NULL;
         recordIndex++;
     }
-    mUnk_7e8 = NULL;
+    mFollowerEffect = NULL;
     mIsFadeOutRequested = FALSE;
     mIsFadeInRequested = FALSE;
     mEmitsParticles = TRUE;
-    mUnk_7ed = 1;
+    mCanStopParticles = 1;
 }
 
 EnvEffectManage::~EnvEffectManage() {
@@ -222,10 +222,10 @@ void EnvEffectParamsBase::Init() {
     mSortsByY = TRUE;
     mDrawOrder = 0;
     mAngle = 0xffff;
-    mUnk_0c = 0xffff;
+    mUnused0C = 0xffff;
     mDuration = 0xffff;
     mStartDelay = 0xffff;
-    mUnk_06 = 0xffff;
+    mUnused06 = 0xffff;
     mHeight = 0xffff;
     mScaleY = 0;
     mScaleX = 0;
@@ -316,7 +316,7 @@ void EnvEffectManage::ReleaseAll() {
     self->mIsFadeOutRequested = FALSE;
     self->mIsFadeInRequested = FALSE;
     self->mEmitsParticles = TRUE;
-    self->mUnk_7ed = 1;
+    self->mCanStopParticles = 1;
 }
 
 void EnvEffectManage::Update(s32 elapsed) {
@@ -354,7 +354,7 @@ void EnvEffectManage::Update(s32 elapsed) {
         }
         slot++;
     }
-    if (self->mUnk_7ed == 0) {
+    if (self->mCanStopParticles == 0) {
         particleElapsed = elapsed;
     } else if (self->mEmitsParticles == FALSE) {
         particleElapsed = 0;
@@ -402,7 +402,7 @@ void EnvEffectManage::Update(s32 elapsed) {
     }
     self->mIsFadeOutRequested = FALSE;
     self->mIsFadeInRequested = FALSE;
-    self->mUnk_7f4 = 0;
+    self->mLensFlareKind = 0;
 }
 
 void CEnvEffectBase::Update(u32 a1) {}
@@ -956,7 +956,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             break;
         }
         case 0x8d:
-            params->mUnk_6a = 0x10;
+            params->mUnused6A = 0x10;
             params->mDuration = 1;
             params->mColor = 0x229b;
             params->mEffectId = 0x94;
@@ -966,7 +966,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
         case 0x93:
         case 0x94:
             params->mDuration = 1;
-            params->mUnk_6a = 0x10;
+            params->mUnused6A = 0x10;
             AddEmitterForEffect(params);
             break;
         case 0x108:
@@ -1014,7 +1014,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
         case 0x17: {
             struct EnvParticleSetup f;
             FillEffectSetup(effectId, &f);
-            f.mUnk_4e = params->mUnk_12;
+            f.mUnk_4e = params->mWeather;
             effect = new CEnvEffectVolcano();
             effect->Reset();
             effect->Setup(&f);
@@ -1095,7 +1095,7 @@ s32 EnvEffectManage::AddEffectInstance(s32 effectId, s32 instanceIndex) {
                     v6->SetVisible(FALSE, -1);
                 }
                 v1 = v2;
-                mUnk_7e8 = effectId == 0xf1 ? mEffects[v2] : 0;
+                mFollowerEffect = effectId == 0xf1 ? mEffects[v2] : 0;
             }
             break;
         }
@@ -1203,15 +1203,15 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
         }
         case 0xf0: {
             StormSetup v5;
-            v5.mUnk_2c = mCache.GetTexture(0x2039);
-            v5.mUnk_30 = mCache.GetPalette(0x203a);
-            v5.mUnk_34 = mCache.GetTexture(0x2035);
-            v5.mUnk_38 = mCache.GetPalette(0x2036);
+            v5.mTexture = mCache.GetTexture(0x2039);
+            v5.mTexturePalette = mCache.GetPalette(0x203a);
+            v5.mSecondTexture = mCache.GetTexture(0x2035);
+            v5.mSecondTexturePalette = mCache.GetPalette(0x2036);
             v5.mX = 128;
             v5.mY = 96;
-            v5.mUnk_20 = 15;
-            v5.mUnk_1c = 0;
-            v5.mUnk_24 = 31;
+            v5.mPolygonIdOffset = 15;
+            v5.mUnused1C = 0;
+            v5.mUnused24 = 31;
             v5.mWidth = 32;
             v5.mHeight = 32;
             effect = new CEnvEffectStorm();
@@ -1227,11 +1227,11 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             v5.mTexturePalette = mCache.GetPalette(0x1fdf);
             v5.mX = 128;
             v5.mY = 96;
-            v5.mUnk_24 = 15;
+            v5.mUnused24 = 15;
             v5.mWidth = 32;
             v5.mHeight = 32;
-            v5.mUnk_20 = 0;
-            v5.mUnk_28 = 31;
+            v5.mUnused20 = 0;
+            v5.mUnused28 = 31;
             v5.mEffectId = effectId;
             effect = new CEnvEffectStormSmoke();
             effect->Reset();
@@ -1243,10 +1243,10 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             StormEdgeSetup v5;
             v5.mTexture = mCache.GetTexture(0x2035);
             v5.mTexturePalette = mCache.GetPalette(0x2036);
-            v5.mUnk_18 = 32;
-            v5.mUnk_1c = 20;
-            v5.mUnk_08 = mCache.GetFileData(0x211d);
-            v5.mUnk_0c = 48;
+            v5.mPolygonId = 32;
+            v5.mUnused1C = 20;
+            v5.mPoints = mCache.GetFileData(0x211d);
+            v5.mPointCount = 48;
             effect = new CEnvEffectStormEdge();
             effect->Reset();
             effect->Setup(&v5);
@@ -1485,8 +1485,8 @@ s32 EnvEffectManage::LoadEffectFiles(s32 effectId) {
 }
 
 void EnvEffectManage::SetEffectPosition(s32 effectId, void *position, s32 instanceIndex) {
-    if (mUnk_7e8) {
-        mUnk_7e8->SetPosition((struct Vec2 *) position, 0);
+    if (mFollowerEffect) {
+        mFollowerEffect->SetPosition((struct Vec2 *) position, 0);
     }
     for (s32 i = 0; i < 0x20; i++) {
         if (mEffects[i]) {
@@ -2059,7 +2059,7 @@ CEnvEffectPrimTri *EnvEffectManage::CreatePrimTri(struct PrimTriDescription *des
     setup.mFrameCount = description->mModelRow->mFrameCount;
     setup.mFrameDelay = description->mModelRow->mFrameDelay;
     setup.mScrollDelay = description->mScrollDelay;
-    setup.mTriangleCount = modelData->mUnk_08;
+    setup.mTriangleCount = modelData->mEntryCount;
     if (description->mKind == 0) {
         effect = new CEnvEffectPrimTri;
         v4 = effect;
@@ -2072,20 +2072,20 @@ CEnvEffectPrimTri *EnvEffectManage::CreatePrimTri(struct PrimTriDescription *des
         v9->Reset();
         v10 = mCache.GetFileData(description->mGoalFileId);
         setup.mGoalFile = (struct MorphModelFile *) v10;
-        setup.mGoalTriangleCount = v10->mUnk_08;
+        setup.mGoalTriangleCount = v10->mEntryCount;
         setup.mEndFrame = description->mEndFrame;
         setup.mFadeOutFrame = description->mFadeOutFrame;
         setup.mUnk_64 = description->mUnk_34;
         v11 = mCache.GetFileData(description->mWeightFileId);
         setup.mWeightFile = (u8 *) v11;
-        setup.mWeightCount = v11->mUnk_08;
+        setup.mWeightCount = v11->mEntryCount;
         v12 = description->mScrollFileId;
         if (v12 == 0) {
             setup.mHasScrollTable = FALSE;
         } else {
             v13 = mCache.GetFileData(v12);
             setup.mScrollFile = (u8 *) v13;
-            setup.mScrollCount = v13->mUnk_08;
+            setup.mScrollCount = v13->mEntryCount;
             setup.mHasScrollTable = TRUE;
         }
         if (description->mKind == 3) {
@@ -2154,7 +2154,7 @@ void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
                 AddEffectInstance(0x105, -1);
             }
             sp0.mEffectId = 0x15;
-            sp0.mUnk_12 = weather;
+            sp0.mWeather = weather;
             break;
         case 0xd:
             mCache.LoadTexture(0x2115);
@@ -3144,8 +3144,8 @@ void EnvEffectManage::AddMapPlacements(s32 mapId) {
                 mCache.LoadTexture(textureFileId);
                 mCache.LoadPalette(textureFileId + 1);
                 modelData = mCache.GetFileData(sp0.mModelFileId);
-                sp0.mWidth = modelData->mRows[0].mUnk_18;
-                sp0.mHeight = modelData->mRows[0].mUnk_1c;
+                sp0.mWidth = modelData->mRows[0].mWidth;
+                sp0.mHeight = modelData->mRows[0].mHeight;
                 slot = FindFreeSlot();
                 if (slot >= 0) {
                     baseOrder = gModelDrawOrderBases[modelRow->mDrawOrderBase];
@@ -3156,9 +3156,9 @@ void EnvEffectManage::AddMapPlacements(s32 mapId) {
                     placement = &gMapModelPlacements[i];
                     sp0.mKind = placement->mKind;
                     sp0.mEffectId = placement->mEffectId;
-                    sp0.mScrollDelay = placement->mUnk_0c;
+                    sp0.mScrollDelay = placement->mScrollDelay;
                     sp0.mModelRow = (struct PrimTriRowView *) modelRow;
-                    *(UnkU16x3 *) &sp0.mEndFrame = *(UnkU16x3 *) &placement->mUnk_10;
+                    *(UnkU16x3 *) &sp0.mEndFrame = *(UnkU16x3 *) &placement->mEndFrame;
                     mEffects[slot] = CreatePrimTri(&sp0);
                     mEffectIds[slot] = sp0.mEffectId;
                 }
@@ -3313,10 +3313,10 @@ void EnvEffectManage::AddMapEmitter(const struct MapEmitterPlacement *placement,
         v6.mInterval = placement->mInterval;
     }
     v6.mIntervalSpread = placement->mIntervalSpread & 0xff;
-    v6.mSpreadX = placement->mUnk_10;
-    v6.mSpreadY = placement->mUnk_11;
-    v6.mUnk_72 = 0;
-    v6.mUnk_74 = 0;
+    v6.mSpreadX = placement->mSpreadX;
+    v6.mSpreadY = placement->mSpreadY;
+    v6.mUnused72 = 0;
+    v6.mUnused74 = 0;
     v6.mSpeed = 0;
     v6.mParamIndex = paramIndex;
     v8 = placement->mDrawOrderOffset;
@@ -3327,15 +3327,15 @@ void EnvEffectManage::AddMapEmitter(const struct MapEmitterPlacement *placement,
         v6.mDrawOrder += v8;
     }
     v6.mAngle = DEG_TO_ANGLE(placement->mAngleDegrees << 12);
-    v6.mEmitSpeed = placement->mUnk_1c;
+    v6.mEmitSpeed = placement->mEmitSpeed;
     emitter = new CEnvEffectEmitterMap;
     emitter->Setup(&emitterSetup);
     emitter->SetupFromMapParams(&v6, &block);
-    if (placement->mUnk_20 != 0xa5) {
-        emitter->SetEffectId(placement->mUnk_20);
+    if (placement->mEffectId != 0xa5) {
+        emitter->SetEffectId(placement->mEffectId);
     }
     mMapEmitters[slot] = emitter;
-    mUnk_3f0++;
+    mAddedMapEmitterCount++;
 }
 
 void CEnvEffectEmitterBase::SetEffectId(s32 a1) {
@@ -3552,8 +3552,8 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
     s32 g;
     const struct MassEmitterRow *c = FillMassEmitterParams(effectId, &b);
     if (c != NULL) {
-        f = c->mUnk_02;
-        g = c->mUnk_04;
+        f = c->mFirstParamIndex;
+        g = c->mParamCount;
     }
     switch (effectId) {
         case 0x3d:
@@ -3692,7 +3692,7 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
     CEnvEffMassEmitter *d = new CEnvEffMassEmitter();
     d->Reset();
     d->Setup(&b);
-    d->mDrawSortKey = c != NULL          ? c->mUnk_1a
+    d->mDrawSortKey = c != NULL          ? c->mDrawOrder
                       : effectId == 0x41 ? 0x100
                       : effectId == 0x42 ? 0x8c
                       : effectId == 0x45 ? 0x100
@@ -3722,17 +3722,17 @@ const struct MassEmitterRow *EnvEffectManage::FillMassEmitterParams(s32 effectId
     if (!found) {
         return found;
     }
-    block->mKind = found->mUnk_06;
-    block->mTiltDegrees = found->mUnk_08;
-    block->mAnglePerCall = found->mUnk_0a;
-    block->mRadius = found->mUnk_0c;
-    block->mMaxRadius = found->mUnk_0e;
-    block->mPartParticleCount = found->mUnk_10;
-    block->mPartCapacity = found->mUnk_11;
-    block->mAnglePerParticle = found->mUnk_12;
-    block->mStartAngle = found->mUnk_14;
-    block->mEndAngle = found->mUnk_16;
-    block->mPolygonId = found->mUnk_18;
+    block->mKind = found->mKind;
+    block->mTiltDegrees = found->mTiltDegrees;
+    block->mAnglePerCall = found->mAnglePerCall;
+    block->mRadius = found->mRadius;
+    block->mMaxRadius = found->mMaxRadius;
+    block->mPartParticleCount = found->mPartParticleCount;
+    block->mPartCapacity = found->mPartCapacity;
+    block->mAnglePerParticle = found->mAnglePerParticle;
+    block->mStartAngle = found->mStartAngle;
+    block->mEndAngle = found->mEndAngle;
+    block->mPolygonId = found->mPolygonId;
     return found;
 }
 
@@ -3799,9 +3799,9 @@ void EnvEffectManage::AddActorEmitter(CActor *actor, s32 a2, u16 angle, u16 a4, 
     while (i < 4) {
         if (record->mIsActive == 0) {
             record->mSpeed = (((s64) (speedPercent << 0xc) << 0xc) / 0x64000);
-            record->mUnk_0a = a4;
+            record->mUnused0A = a4;
             record->mAngle = angle;
-            record->mUnk_04 = a2;
+            record->mUnused04 = a2;
             record->mActor = actor;
             record->mIsActive = TRUE;
         }
@@ -3887,7 +3887,7 @@ void EnvEffectManage::SetLensFlareKind(s32 kind, s32 value) {
         }
         i++;
     }
-    mUnk_7f4 = kind;
+    mLensFlareKind = kind;
 }
 
 s32 CEnvEffectBase::SetLensFlareKind(s32 a1, s32 a2) {}

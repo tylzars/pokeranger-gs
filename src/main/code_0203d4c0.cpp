@@ -138,7 +138,7 @@ void CEnvEffectEmitterMap::UpdateFrame() {
                 params.mDrawOrder = mDrawOrder;
             }
             params.mAngle = mAngle;
-            params.mUnk_0c = mAngle;
+            params.mUnused0C = mAngle;
             params.mSpeed = mSpeed;
             params.mParamIndex = record->mParamIndices[mBurstCount % 3];
             mBurstCount++;

@@ -44,12 +44,12 @@ const struct StormSmokeScaleStart gStormSmokeScaleStarts[2] = {{0xa00, 0xa00, 0x
 
 // non-matching: sched
 CEnvEffectStormSmoke::CEnvEffectStormSmoke() {
-    mUnk_1dc = mUnk_1e4 = mUnk_1f0 = 0;
-    mUnk_1ec = 0;
+    mUnused1DC = mUnused1E4 = mUnused1F0 = 0;
+    mUnused1EC = 0;
     mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
-    mUnk_ec = 0;
+    mUnusedEC = 0;
     mY = 0;
     mX = 0;
 }
@@ -63,7 +63,7 @@ void CEnvEffectStormSmoke::Reset() {
     mTextureWidth = i;
     mTextureHeight = i;
     mSortEntryCount = i;
-    mUnk_fc = i;
+    mUnusedFC = i;
     do {
         mSortEntries[i] = NULL;
         i++;
@@ -74,14 +74,14 @@ void CEnvEffectStormSmoke::InitPuff(struct SmokePuff *puff) {
     s32 presetIndex;
 
     presetIndex = 0;
-    puff->mUnk_0a = presetIndex;
-    puff->mUnk_28 = 1;
+    puff->mUnused0A = presetIndex;
+    puff->mUnused28 = 1;
     puff->mOffsetX = presetIndex;
     puff->mOffsetY = presetIndex;
     puff->mAlpha = 0x1f;
-    puff->mUnk_38 = 0x20;
-    puff->mUnk_3c = 0x80;
-    puff->mUnk_34 = presetIndex;
+    puff->mAccelerationYStep = 0x20;
+    puff->mAccelerationY = 0x80;
+    puff->mVelocityY = presetIndex;
     puff->mShrinkInterval = presetIndex;
     if (mSetupEffectId == 0xff) {
         presetIndex = 1;
@@ -122,7 +122,7 @@ void CEnvEffectStormSmoke::Setup(void *setupData) {
     struct EnvEffectQuad quad __attribute__((aligned(4)));
 
     SetRectAndPivot(setup->mX, setup->mY, setup->mWidth, setup->mHeight, ENV_PIVOT_CENTER);
-    mUnk_fc = setup->mUnk_20 == 0 ? 0 : 1;
+    mUnusedFC = setup->mUnused20 == 0 ? FALSE : TRUE;
     mSetupEffectId = setup->mEffectId;
     CTexture *texture = setup->mTexture;
     struct TexturePalette *palette = setup->mTexturePalette;
@@ -142,12 +142,12 @@ void CEnvEffectStormSmoke::Setup(void *setupData) {
     mMaterial.mPolygonFlags = 0;
     mMaterial.mColor = 0x7fff;
     InitMaterial(&mMaterial);
-    quad.mUnk_02 = 2;
-    quad.mUnk_00 = 0;
+    quad.mUnused02 = 2;
+    quad.mUnused00 = 0;
     quad.mTexS = 0;
     quad.mTexT = 0;
-    quad.mUnk_14 = 0;
-    quad.mUnk_18 = 0;
+    quad.mUnused14 = 0;
+    quad.mUnused18 = 0;
     quad.mBufferSize = ((eight * 2 + 3) & ~3) + eight * 8 + 0x20;
     quad.mWidth = mWidth;
     quad.mHeight = mWidth;
@@ -165,9 +165,9 @@ void CEnvEffectStormSmoke::Setup(void *setupData) {
     ring = mRings;
     for (i = 0; i < mRingCount; i++) {
         j = 0;
-        ring->mUnk_00 = j;
+        ring->mUnused00 = j;
         ring->mUpdatedPuffCount = mPuffsPerRing;
-        ring->mUnk_02 = i * 4;
+        ring->mDelayTimer = i * 4;
         ring->mPuffCount = mPuffsPerRing;
         startAngle = data_020c20bc_inline(0x10) << 0xc;
         for (; j < ring->mPuffCount; j++) {
@@ -342,7 +342,7 @@ void CEnvEffectStormSmoke::SubmitDraw(IDrawableListener *listener) {
 void CEnvEffectStormSmoke::Start() {}
 
 void CEnvEffectStormSmoke::Stop() {
-    mUnk_104 = 2;
+    mUnused104 = 2;
     mTimer = 0x3c;
 }
 

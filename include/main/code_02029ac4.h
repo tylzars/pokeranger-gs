@@ -22,21 +22,25 @@ class CCapturePokemon;
 class CCapturePokemonState;
 struct FlyBoostRay {
     /* 00 */ u8 mFrameIndex;
-    /* 01 */ u8 mUnk_01;
+// set, never read
+    /* 01 */ u8 mUnused01;
     /* 02 */ u16 mDelayTimer;
     /* 04 */ u16 mRadius;
     /* 06 */ u16 mAngle;
     /* 08 */ u16 mLength;
     /* 0a */ u16 mAlpha;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
+    /* 0c */ u16 mUnused0C;
+// never used: only copied into FlyBoostTriangle::mColor
+    /* 0e */ u16 mColor;
 };
 
 struct FlyBoostTriangle {
     /* 00 */ struct UnkS16x2 mVertices[3];
-    /* 0c */ u16 mUnk_0c;
+// set, never read
+    /* 0c */ u16 mUnused0C;
     /* 0e */ u16 mAlpha;
-    /* 10 */ u16 mUnk_10;
+// set, never read
+    /* 10 */ u16 mColor;
 };
 
 // Thin triangles that move out from the screen center
@@ -60,8 +64,10 @@ public:
     /* 0e8 */ s32 mFlyBoostEffectId;
     /* 0ec */ s32 mRayCount;
     /* 0f0 */ s32 mTriangleCount;
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ s32 mUnk_f8;
+// set, never read
+    /* 0f4 */ s32 mUnusedF4;
+// set, never read
+    /* 0f8 */ s32 mUnusedF8;
     /* 0fc */ u8 pad_fc[0x2];
     /* 0fe */ u16 mStartRadius;
     /* 100 */ s32 mAnglePerRay;
@@ -168,30 +174,41 @@ struct FlyBoostAngleOffsets {
 
 struct StormParticle {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
+// set, never read
+    /* 04 */ s32 mUnused04;
+// set, never read
+    /* 08 */ u16 mUnused08;
     /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ s32 mUnk_0c;
+// set, never read
+    /* 0c */ s32 mAlpha;
     /* 10 */ u8 pad_10[0x4];
     /* 14 */ u16 mAngle;
     /* 16 */ u16 mAnglePerCall;
     /* 18 */ s32 mRadius;
     /* 1c */ s32 mX;
     /* 20 */ s32 mY;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ struct ScaleAnimState mUnk_3c;
+// set, never read
+    /* 24 */ s32 mUnused24;
+// set, never read
+    /* 28 */ s32 mOffsetX;
+// set, never read
+    /* 2c */ s32 mOffsetY;
+// set, never read
+    /* 30 */ s32 mVelocityY;
+// set, never read
+    /* 34 */ s32 mAccelerationYStep;
+// set, never read
+    /* 38 */ s32 mAccelerationY;
+    /* 3c */ struct ScaleAnimState mScaleAnim;
     /* 5c */ u8 pad_5c[0x20];
-    /* 7c */ u8 mUnk_7c[0xc];
+    /* 7c */ u8 mFade[0xc];
 };
 
 struct StormParticleGroup {
-    /* 000 */ u16 mUnk_00;
-    /* 002 */ u16 mUnk_02;
+// set, never read
+    /* 000 */ u16 mUnused00;
+// set, never read
+    /* 002 */ u16 mDelayTimer;
     /* 004 */ u8 pad_04[0x2];
     /* 006 */ u16 mParticleCount;
     /* 008 */ struct StormParticle mParticles[8];
@@ -218,21 +235,30 @@ public:
     void NopStormParticle(s32 a1, u8 *a2);
 
     /* 0cc */ u8 pad_cc[0x1c];
-    /* 0e8 */ s32 mUnk_e8;
+// set, never read
+    /* 0e8 */ s32 mUnusedE8;
     /* 0ec */ u8 pad_ec[0xc];
-    /* 0f8 */ s32 mUnk_f8;
+// set, never read
+    /* 0f8 */ BOOL mUnusedF8;
     /* 0fc */ BOOL mIsTimerStarted;
-    /* 100 */ s32 mUnk_100;
+// set, never read
+    /* 100 */ s32 mUnused100;
     /* 104 */ u8 pad_104[0x4];
     /* 108 */ s32 mGroupCount;
     /* 10c */ s32 mParticleCount;
     /* 110 */ struct StormParticleGroup *mGroups;
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ s32 mUnk_118[0x40];
-    /* 218 */ s64 mUnk_218;
-    /* 220 */ s64 mUnk_220;
-    /* 228 */ s32 mUnk_228;
-    /* 22c */ s64 mUnk_22c;
+// set, never read
+    /* 114 */ s32 mSortEntryCount;
+// set, never read
+    /* 118 */ s32 mSortEntries[0x40];
+// set, never read
+    /* 218 */ s64 mUnused218;
+// set, never read
+    /* 220 */ s64 mUnused220;
+// set, never read
+    /* 228 */ s32 mUnused228;
+// set, never read
+    /* 22c */ s64 mUnused22C;
     /* 234 */ struct UnkS16x2 mSpiralPoints[48];
     /* 2f4 */ u8 pad_2f4[0x50];
 };

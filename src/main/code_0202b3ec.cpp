@@ -144,12 +144,12 @@ void CEnvEffectEncounter::Setup(void *setupData) {
     mMaterial.mPolygonFlags = 0;
     mMaterial.mColor = 0x7fff;
     InitMaterial(&mMaterial);
-    quad.mUnk_02 = 2;
-    quad.mUnk_00 = 0;
+    quad.mUnused02 = 2;
+    quad.mUnused00 = 0;
     quad.mTexS = 0;
     quad.mTexT = 0;
-    quad.mUnk_14 = 0;
-    quad.mUnk_18 = 0;
+    quad.mUnused14 = 0;
+    quad.mUnused18 = 0;
     quad.mBufferSize = 0x70;
     quad.mWidth = mWidth;
     quad.mHeight = mHeight;

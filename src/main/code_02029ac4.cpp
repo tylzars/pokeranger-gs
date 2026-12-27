@@ -419,8 +419,8 @@ void CEnvEffectFlyBoost::Reset() {
 
     CEnvEffectBase::Reset();
     mInstanceIndex = 0;
-    mUnk_f4 = 0x100;
-    mUnk_f8 = 0xc0;
+    mUnusedF4 = 0x100;
+    mUnusedF8 = 0xc0;
     mStartRadius = 0x46;
     mRayCount = 0x30;
     mDepthCount = mRayCount;
@@ -429,7 +429,7 @@ void CEnvEffectFlyBoost::Reset() {
     mAnglePerRay = 0xffff / mRayCount;
     for (i = 0; i < mRayCount; i++) {
         mRays[i].mFrameIndex = 0;
-        mRays[i].mUnk_01 = 0;
+        mRays[i].mUnused01 = 0;
         mRays[i].mAlpha = gFlyBoostAlphas[i % 4];
         mRays[i].mLength = 0x80;
         mRays[i].mRadius = mStartRadius;
@@ -441,7 +441,7 @@ void CEnvEffectFlyBoost::Reset() {
         ray = &rays[j];
         ResetRay(j);
         ray->mDelayTimer = delay % 0xc;
-        ray->mUnk_0c = 0x10;
+        ray->mUnused0C = 0x10;
         rays[j].mFrameIndex = 8;
         delay++;
         j++;
@@ -568,8 +568,8 @@ void CEnvEffectFlyBoost::BuildTriangle(struct FlyBoostRay *ray, struct FlyBoostT
         sine = FX_SinCosTable_[sinIndex];
         radiusY = radius - 0x18 << 0xc;
         triangle->mVertices[i].mUnk_02 = (FX_Mul(sine, radiusY) >> 0xc) + 0x60;
-        triangle->mUnk_10 = ray->mUnk_0e;
-        triangle->mUnk_0c = ray->mUnk_0c;
+        triangle->mColor = ray->mColor;
+        triangle->mUnused0C = ray->mUnused0C;
         triangle->mAlpha = ray->mAlpha;
         if (i == 0) {
             radius += ray->mLength;
@@ -613,7 +613,7 @@ void CEnvEffectFlyBoost::ResetRay(s32 index) {
     ray->mAngle = mAnglePerRay * index;
     ray->mAngle = ray->mAngle + MATH_Rand16_i2(&gRandContext, mAnglePerRay);
     ray->mAngle = ray->mAngle;
-    ray->mUnk_0e = 0x7fff;
+    ray->mColor = 0x7fff;
 }
 
 s32 CEnvEffectFlyBoost::SetupDraw(s32 depth, struct Vec2 *camera) {

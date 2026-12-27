@@ -2802,7 +2802,7 @@ s32 RequestEffectFadeSyscall(struct EffectFadeSyscallArgs *args) {
     } else {
         effectManage->mIsFadeInRequested = TRUE;
     }
-    effectManage->mUnk_7f0 = value;
+    effectManage->mFadeRequestValue = value;
     return 0;
 }
 

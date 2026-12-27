@@ -31,15 +31,15 @@ struct MapEmitterPlacement {
     /* 0a */ u16 mUnk_0a;
     /* 0c */ u16 mInterval;
     /* 0e */ u16 mIntervalSpread;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
+    /* 10 */ u8 mSpreadX;
+    /* 11 */ u8 mSpreadY;
     /* 12 */ u16 mUnk_12;
     /* 14 */ u16 mUnk_14;
     /* 16 */ u16 mUnk_16;
     /* 18 */ u16 mAngleDegrees;
     /* 1a */ u16 mUnk_1a;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
+    /* 1c */ s32 mEmitSpeed;
+    /* 20 */ u16 mEffectId;
 };
 
 struct MapEmitPrimPlacement {
@@ -59,12 +59,12 @@ struct MapModelPlacement {
     /* 08 */ u16 mUnk_08;
     /* 0a */ u8 mEffectId;
     /* 0b */ u8 mKind;
-    /* 0c */ u16 mUnk_0c;
+    /* 0c */ u16 mScrollDelay;
     /* 0e */ u8 mAnimFileNo;
     /* 0f */ u8 mSecondAnimFileNo;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
+    /* 10 */ u16 mEndFrame;
+    /* 12 */ u16 mFadeOutFrame;
+    /* 14 */ u16 mUnused14;
 };
 
 extern const struct MapEmitPrimPlacement gMapEmitPrimPlacements[0xf6];

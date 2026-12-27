@@ -185,7 +185,7 @@ void CTouchPanel::Reset(s32 ignoreFrames) {
 CTouchPanelDirect::CTouchPanelDirect() {
     gTouchPanelDirect = this;
     mIsAutoSampling = 0;
-    mUnk_90 = 0;
+    mUnused90 = 0;
     mPointsWritten = 0;
 }
 

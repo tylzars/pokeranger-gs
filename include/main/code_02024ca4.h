@@ -13,12 +13,13 @@ struct Vec2;
 struct StormEdgeSetup {
     /* 00 */ CTexture *mTexture;
     /* 04 */ struct TexturePalette *mTexturePalette;
-    /* 08 */ struct EnvEffectModelFile *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 08 */ struct EnvEffectModelFile *mPoints;
+    /* 0c */ s32 mPointCount;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 18 */ s32 mPolygonId;
+// set, never read
+    /* 1c */ s32 mUnused1C;
     /* 20 */ u8 pad_20[0x50];
 };
 
@@ -46,14 +47,17 @@ struct StormSetup {
     /* 10 */ u8 pad_10[0x4];
     /* 14 */ s32 mWidth;
     /* 18 */ s32 mHeight;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 1c */ s32 mUnused1C;
+    /* 20 */ s32 mPolygonIdOffset;
+// set, never read
+    /* 24 */ s32 mUnused24;
     /* 28 */ u8 pad_28[0x4];
-    /* 2c */ CTexture *mUnk_2c;
-    /* 30 */ struct TexturePalette *mUnk_30;
-    /* 34 */ CTexture *mUnk_34;
-    /* 38 */ struct TexturePalette *mUnk_38;
+    /* 2c */ CTexture *mTexture;
+    /* 30 */ struct TexturePalette *mTexturePalette;
+// set, never read
+    /* 34 */ CTexture *mSecondTexture;
+// set, never read
+    /* 38 */ struct TexturePalette *mSecondTexturePalette;
 };
 
 // The block of CEnvEffectStormSmoke.
@@ -66,8 +70,10 @@ struct StormSmokeSetup {
     /* 14 */ s32 mWidth;
     /* 18 */ s32 mHeight;
     /* 1c */ s32 mEffectId;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 20 */ s32 mUnused20;
+// set, never read
+    /* 24 */ s32 mUnused24;
+// set, never read
+    /* 28 */ s32 mUnused28;
     /* 2c */ u8 pad_2c[0x4];
 };

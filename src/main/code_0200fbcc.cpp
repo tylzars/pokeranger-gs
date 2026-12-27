@@ -321,7 +321,7 @@ s32 MeasureActorData(struct AcfHeader **archive, s32 charsCount, s32 cellBankCou
 }
 
 void *FindAcfFileData(struct AcfHeader **archive, u32 fileIndex) {
-    if (fileIndex >= (*archive)->mUnk_0c) {
+    if (fileIndex >= (*archive)->mFileCount) {
         return NULL;
     }
     return GetAcfFileData(archive, fileIndex);

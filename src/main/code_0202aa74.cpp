@@ -65,12 +65,12 @@ const struct StormAnimValues gStormAnimValues[1] = {{0xe00, 0xe00, 0xe00, 0x33, 
 
 // non-matching: sched
 CEnvEffectStorm::CEnvEffectStorm() {
-    mUnk_218 = mUnk_220 = mUnk_22c = 0;
-    mUnk_228 = 0;
+    mUnused218 = mUnused220 = mUnused22C = 0;
+    mUnused228 = 0;
     mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
-    mUnk_e8 = 0;
+    mUnusedE8 = 0;
     mY = 0;
     mX = 0;
 }
@@ -83,26 +83,26 @@ void CEnvEffectStorm::Reset() {
     mCounter = i;
     mTextureWidth = i;
     mTextureHeight = i;
-    mUnk_114 = i;
-    mUnk_f8 = i;
+    mSortEntryCount = i;
+    mUnusedF8 = i;
     do {
-        mUnk_118[i] = 0;
+        mSortEntries[i] = 0;
         i++;
     } while (i < 0x40);
 }
 
 void CEnvEffectStorm::InitParticle(struct StormParticle *particle) {
-    particle->mUnk_08 = 0;
-    particle->mUnk_24 = 1;
-    particle->mUnk_28 = 0;
-    particle->mUnk_2c = 0;
-    particle->mUnk_0c = 0x1f;
-    particle->mUnk_34 = 0x20;
-    particle->mUnk_38 = 0x80;
-    particle->mUnk_30 = 0;
-    particle->mUnk_04 = 0;
-    InitAnimParams(0, &particle->mUnk_3c, TRUE);
-    NopStormParticle(0, particle->mUnk_7c);
+    particle->mUnused08 = 0;
+    particle->mUnused24 = 1;
+    particle->mOffsetX = 0;
+    particle->mOffsetY = 0;
+    particle->mAlpha = 0x1f;
+    particle->mAccelerationYStep = 0x20;
+    particle->mAccelerationY = 0x80;
+    particle->mVelocityY = 0;
+    particle->mUnused04 = 0;
+    InitAnimParams(0, &particle->mScaleAnim, TRUE);
+    NopStormParticle(0, particle->mFade);
 }
 
 void CEnvEffectStorm::AdvanceParticle(struct StormParticle *particle) {
@@ -143,10 +143,10 @@ void CEnvEffectStorm::Setup(void *setupData) {
 
     height = setup->mHeight;
     SetRectAndPivot(setup->mX, setup->mY, setup->mWidth, height, ENV_PIVOT_CENTER);
-    mUnk_f8 = setup->mUnk_1c == 0 ? 0 : 1;
+    mUnusedF8 = setup->mUnused1C == 0 ? FALSE : TRUE;
     s32 count __attribute__((aligned(4))) = 8;
-    texture = setup->mUnk_2c;
-    palette = setup->mUnk_30;
+    texture = setup->mTexture;
+    palette = setup->mTexturePalette;
     mTexture = texture;
     mTexturePalette = palette;
     mTextureWidth = count << texture->mWidthCode;
@@ -154,7 +154,7 @@ void CEnvEffectStorm::Setup(void *setupData) {
     mDepthCount = 2;
     mMaterial.mTexture = mTexture;
     mMaterial.mTexturePalette = mTexturePalette;
-    mMaterial.mPolygonId = setup->mUnk_20 + 0x10;
+    mMaterial.mPolygonId = setup->mPolygonIdOffset + 0x10;
     mMaterial.mRepeatMode = 0;
     mMaterial.mFlipMode = 0;
     mMaterial.mPaletteIndex = 0;
@@ -162,12 +162,12 @@ void CEnvEffectStorm::Setup(void *setupData) {
     mMaterial.mPolygonFlags = 0;
     mMaterial.mColor = 0x7fff;
     InitMaterial(&mMaterial);
-    quad.mUnk_02 = 2;
-    quad.mUnk_00 = 0;
+    quad.mUnused02 = 2;
+    quad.mUnused00 = 0;
     quad.mTexS = 0;
     quad.mTexT = 0;
-    quad.mUnk_14 = 0;
-    quad.mUnk_18 = 0;
+    quad.mUnused14 = 0;
+    quad.mUnused18 = 0;
     quad.mBufferSize = func_0202ac50_size(count);
     quad.mWidth = mWidth;
     quad.mHeight = mWidth;
@@ -179,9 +179,9 @@ void CEnvEffectStorm::Setup(void *setupData) {
     mGroups = (struct StormParticleGroup *) AllocMemory(mGroupCount * 0x4c8, 4);
     group = mGroups;
     for (groupIndex = 0; groupIndex < mGroupCount; groupIndex++) {
-        group->mUnk_00 = 0;
+        group->mUnused00 = 0;
         group->mParticleCount = mParticleCount;
-        group->mUnk_02 = groupIndex << 2;
+        group->mDelayTimer = groupIndex << 2;
         for (particleIndex = 0; particleIndex < mParticleCount; particleIndex++) {
             InitParticle(&group->mParticles[particleIndex]);
             group->mParticles[particleIndex].mAngle = 0xffff / mParticleCount * particleIndex + (groupIndex % 2 << 0xa);
@@ -253,7 +253,7 @@ void CEnvEffectStorm::SubmitDraw(IDrawableListener *listener) {
 void CEnvEffectStorm::Start() {}
 
 void CEnvEffectStorm::Stop() {
-    mUnk_100 = 2;
+    mUnused100 = 2;
     mTimer = 0x3c;
 }
 

@@ -133,7 +133,7 @@ BOOL CBinaryFileLoadManage::OpenArchive(u32 slot, char *path, s32 loadTable) {
     }
     FS_InitFile(&archive->mFsFile);
     FS_OpenFileFast(&archive->mFsFile, archive->mArchiveFileId);
-    FS_ReadFile(&archive->mFsFile, archive->mUnk_50, 0x20);
+    FS_ReadFile(&archive->mFsFile, archive->mHeaderStart, 0x20);
     if (loadTable != 0) {
         tableSize = archive->mFileCount * GetEntrySize(slot);
         archive->mTable = AllocMemory(tableSize, 4);

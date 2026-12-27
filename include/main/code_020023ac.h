@@ -30,7 +30,7 @@ struct AcfHeader {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mTableOffset;
     /* 08 */ s32 mDataOffset;
-    /* 0c */ u32 mUnk_0c;
+    /* 0c */ u32 mFileCount;
     /* 10 */ s32 mFlags;
 };
 

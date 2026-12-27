@@ -83,7 +83,7 @@ s32 BackupScript::StartSaveScript(s32 scriptArg) {
     if (isLoaded == 0) {
         return 0;
     }
-    mUnk_250 = 0;
+    mLastResult = BACKUP_SCRIPT_RESULT_NONE;
     mScriptArg = scriptArg;
     mRunner.Reset();
     isStarted = mRunner.StartNamedFunction(mScriptBlock, gSaveFunctionName);
@@ -103,7 +103,7 @@ s32 BackupScript::StartLoadScript(s32 scriptArg) {
     if (isLoaded == 0) {
         return 0;
     }
-    mUnk_250 = 0;
+    mLastResult = BACKUP_SCRIPT_RESULT_NONE;
     mScriptArg = scriptArg;
     mRunner.Reset();
     isStarted = mRunner.StartNamedFunction(mScriptBlock, gLoadFunctionName);
@@ -182,9 +182,9 @@ s32 BackupScript::UpdateBackup() {
         result = manager->Update();
         if (result != 0) {
             if ((result & BACKUP_RESULT_ERROR) != 0) {
-                mUnk_250 = 2;
+                mLastResult = BACKUP_SCRIPT_RESULT_ERROR;
             } else {
-                mUnk_250 = 1;
+                mLastResult = BACKUP_SCRIPT_RESULT_DONE;
             }
             SetPowerManageMode(POWER_MANAGE_SLEEP);
         }

@@ -240,7 +240,7 @@ void CEnvEffectPokemonTeleport::InitParticles(s32 unused) {
     while (i < 2) {
         sprite->mFade.mPresetIndex = mAlphaRamp.mPresetIndex;
         sprite->mFade.mMode = mAlphaRamp.mMode;
-        sprite->mFade.mUnk_02 = mAlphaRamp.mUnk_02;
+        sprite->mFade.mUnused02 = mAlphaRamp.mUnused02;
         sprite->mFade.mAlpha = mAlphaRamp.mAlpha;
         sprite->mFade.mGoalLevel = mAlphaRamp.mGoalLevel;
         sprite->mFade.mLevel = mAlphaRamp.mLevel;

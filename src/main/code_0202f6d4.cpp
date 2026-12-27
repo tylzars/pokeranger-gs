@@ -133,11 +133,11 @@ void CEnvEfParamPrim::Setup(void *setupData) {
     } else {
         BuildMaterial(material);
     }
-    mQuad.mUnk_00 = 0;
-    mQuad.mUnk_02 = 0;
+    mQuad.mUnused00 = 0;
+    mQuad.mUnused02 = 0;
     mQuad.mBufferSize = 0x38;
-    mQuad.mUnk_14 = 0;
-    mQuad.mUnk_18 = 0;
+    mQuad.mUnused14 = 0;
+    mQuad.mUnused18 = 0;
     quad = &mQuad;
     mQuad.mTexS = setup->mParamRecord->mTexS;
     mQuad.mTexT = setup->mParamRecord->mTexT;
@@ -410,7 +410,7 @@ void CEnvEfParamPrim::SetupFromParams(EnvEffectParams *params) {
             break;
     }
     mVelocityAngle = params->mAngle;
-    mUnused11E = params->mUnk_0c;
+    mUnused11E = params->mUnused0C;
     polygonId = params->mPolygonId;
     if (polygonId == -1) {
         mMaterial.mPolygonId = data_020c20bc_inline(8) + 40;

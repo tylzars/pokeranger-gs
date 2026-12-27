@@ -608,11 +608,11 @@ void CEnvEffMassEmitter::SetupPartMaterialAndQuad(s32 part, struct EnvEffectPara
         mMaterial = mMaterials[index];
         InitMaterial(&mMaterial);
     }
-    mQuads[index].mUnk_00 = 0;
-    mQuads[index].mUnk_02 = 0;
+    mQuads[index].mUnused00 = 0;
+    mQuads[index].mUnused02 = 0;
     mQuads[index].mBufferSize = 0x38;
-    mQuads[index].mUnk_14 = 0;
-    mQuads[index].mUnk_18 = 0;
+    mQuads[index].mUnused14 = 0;
+    mQuads[index].mUnused18 = 0;
     mQuads[index].mTexS = record->mTexS;
     mQuads[index].mTexT = record->mTexT;
     mQuads[index].mWidth = mWidths[index];

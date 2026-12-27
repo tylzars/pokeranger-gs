@@ -332,7 +332,7 @@ void CCaptureContext::LoadGraphics() {
     } else {
         gEnvEffectManage.LoadWeatherEffects(4, 0x100);
         gEnvEffectManage.mIsFadeOutRequested = 1;
-        gEnvEffectManage.mUnk_7f0 = NULL;
+        gEnvEffectManage.mFadeRequestValue = NULL;
     }
     gEnvEffectManage.AddEffect(0xa4);
     gEnvEffectManage.StopEffect(0xa4, -1);

@@ -92,13 +92,13 @@ void CEnvEffectFilterBase::SetupFilter(struct FilterSetup *setup) {
     mMaterial.mAlpha = mMaterial.mAlpha;
     mMaterial.mPolygonFlags = 0;
     InitMaterial(&mMaterial);
-    mQuad.mUnk_00 = 0;
-    mQuad.mUnk_02 = 2;
+    mQuad.mUnused00 = 0;
+    mQuad.mUnused02 = 2;
     mQuad.mBufferSize = 0x70;
     mQuad.mTexS = 0;
     mQuad.mTexT = 0;
-    mQuad.mUnk_14 = 0;
-    mQuad.mUnk_18 = 0;
+    mQuad.mUnused14 = 0;
+    mQuad.mUnused18 = 0;
     mQuad.mWidth = mWidth;
     mQuad.mHeight = mWidth;
     mQuad.mTextureWidth = mTextureWidth;

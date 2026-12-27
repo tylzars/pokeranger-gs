@@ -36,6 +36,9 @@ struct RangerNetMissionRecord {
     /* 6 */ u16 mEndMagic;
 };
 
+#define BACKUP_SCRIPT_RESULT_NONE 0
+#define BACKUP_SCRIPT_RESULT_DONE 1
+#define BACKUP_SCRIPT_RESULT_ERROR 2
 struct BackupScript {
     BackupScript();
     ~BackupScript();
@@ -63,7 +66,8 @@ struct BackupScript {
     /* 230 */ CScriptData mScriptFile;
     /* 248 */ s32 mScriptArg;
     /* 24c */ BOOL mUseAsync;
-    /* 250 */ s32 mUnk_250;
+// set, never read
+    /* 250 */ s32 mLastResult;
 };
 
 struct RangerNetMissionFlags {

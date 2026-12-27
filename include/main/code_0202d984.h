@@ -33,7 +33,8 @@ struct SmokePuff {
     /* 04 */ u16 mDelayTimer;
     /* 06 */ u16 mShrinkInterval;
     /* 08 */ u16 mShrinkFrames;
-    /* 0a */ u16 mUnk_0a;
+// set, never read
+    /* 0a */ u16 mUnused0A;
     /* 0c */ s32 mAlpha;
     /* 10 */ u8 pad_10[0x4];
     /* 14 */ u16 mAngle;
@@ -42,12 +43,16 @@ struct SmokePuff {
     /* 1c */ s32 mMinRadius;
     /* 20 */ s32 mX;
     /* 24 */ s32 mY;
-    /* 28 */ s32 mUnk_28;
+// set, never read
+    /* 28 */ s32 mUnused28;
     /* 2c */ s32 mOffsetX;
     /* 30 */ s32 mOffsetY;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+// set, never read
+    /* 34 */ s32 mVelocityY;
+// set, never read
+    /* 38 */ s32 mAccelerationYStep;
+// set, never read
+    /* 3c */ s32 mAccelerationY;
     /* 40 */ struct ScaleAnimState mScaleAnim;
     /* 60 */ u8 pad_60[0x20];
     /* 80 */ struct AlphaRamp mFade;
@@ -60,8 +65,10 @@ struct SmokeSortEntry {
 };
 
 struct SmokeRing {
-    /* 000 */ u16 mUnk_00;
-    /* 002 */ u16 mUnk_02;
+// set, never read
+    /* 000 */ u16 mUnused00;
+// set, never read
+    /* 002 */ u16 mDelayTimer;
     /* 004 */ u8 pad_04[0x2];
     /* 006 */ u16 mPuffCount;
     /* 008 */ u16 mUpdatedPuffCount;
@@ -73,7 +80,8 @@ struct SmokeRing {
 struct ScaleLimits {
     /* 0 */ s32 mLimitX;
     /* 4 */ s32 mLimitY;
-    /* 8 */ s32 mUnk_08;
+// set, never read
+    /* 8 */ s32 mLimitZ;
     /* c */ s32 mSpeedLimit;
 };
 
@@ -96,21 +104,28 @@ public:
 
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mSetupEffectId;
-    /* 0ec */ s32 mUnk_ec;
+// set, never read
+    /* 0ec */ s32 mUnusedEC;
     /* 0f0 */ u8 pad_f0[0xc];
-    /* 0fc */ s32 mUnk_fc;
+// set, never read
+    /* 0fc */ BOOL mUnusedFC;
     /* 100 */ BOOL mIsStarted;
-    /* 104 */ s32 mUnk_104;
+// set, never read
+    /* 104 */ s32 mUnused104;
     /* 108 */ u8 pad_108[0x4];
     /* 10c */ s32 mRingCount;
     /* 110 */ s32 mPuffsPerRing;
     /* 114 */ struct SmokeRing *mRings;
     /* 118 */ s32 mSortEntryCount;
     /* 11c */ struct SmokeSortEntry *mSortEntries[48];
-    /* 1dc */ s64 mUnk_1dc;
-    /* 1e4 */ s64 mUnk_1e4;
-    /* 1ec */ s32 mUnk_1ec;
-    /* 1f0 */ s64 mUnk_1f0;
+// set, never read
+    /* 1dc */ s64 mUnused1DC;
+// set, never read
+    /* 1e4 */ s64 mUnused1E4;
+// set, never read
+    /* 1ec */ s32 mUnused1EC;
+// set, never read
+    /* 1f0 */ s64 mUnused1F0;
     /* 1f8 */ u8 pad_1f8[0x50];
 };
 
