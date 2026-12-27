@@ -410,7 +410,7 @@ data_ov023_020dafcc kind:bss addr:0x020dafcc
 data_ov023_020dafe8 kind:bss(size=0x27c) addr:0x020dafe8
 @7589 kind:bss addr:0x020db264 local
 data_ov023_020db270 kind:bss(size=0x58) addr:0x020db270
-@7829 kind:bss addr:0x020db2c8 local
+@7830 kind:bss addr:0x020db2c8 local
 data_ov023_020db2d4 kind:bss(size=0x18) addr:0x020db2d4
 @4087 kind:bss addr:0x020db2ec local
 data_ov023_020db2f8 kind:bss(size=0x17c) addr:0x020db2f8

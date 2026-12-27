@@ -500,25 +500,25 @@ _ZTV15CGameTitleScene kind:data(any) addr:0x020dd678
 data_ov028_020dd700 kind:bss addr:0x020dd700
 @6965 kind:bss addr:0x020dd704 local
 data_ov028_020dd710 kind:bss(size=0x694) addr:0x020dd710
-@7589 kind:bss addr:0x020ddda4 local
+@7590 kind:bss addr:0x020ddda4 local
 data_ov028_020dddb0 kind:bss(size=0x18) addr:0x020dddb0
-@7435 kind:bss addr:0x020dddc8 local
+@7432 kind:bss addr:0x020dddc8 local
 data_ov028_020dddd4 kind:bss(size=0xc) addr:0x020dddd4
-@7404 kind:bss addr:0x020ddde0 local
+@7401 kind:bss addr:0x020ddde0 local
 data_ov028_020dddec kind:bss(size=0xa50) addr:0x020dddec
-@7381 kind:bss addr:0x020de83c local
+@7378 kind:bss addr:0x020de83c local
 data_ov028_020de848 kind:bss(size=0xe224) addr:0x020de848
 data_ov028_020eca6c kind:bss addr:0x020eca6c
-@7386 kind:bss(size=0xc) addr:0x020eca74 local
-@7403 kind:bss addr:0x020eca80 local
+@7383 kind:bss(size=0xc) addr:0x020eca74 local
+@7400 kind:bss addr:0x020eca80 local
 data_ov028_020eca8c kind:bss(size=0xc) addr:0x020eca8c
-@7444 kind:bss addr:0x020eca98 local
+@7441 kind:bss addr:0x020eca98 local
 data_ov028_020ecaa4 kind:bss(size=0x2e4) addr:0x020ecaa4
-@7388 kind:bss addr:0x020ecd88 local
+@7385 kind:bss addr:0x020ecd88 local
 data_ov028_020ecd94 kind:bss(size=0xc) addr:0x020ecd94
-@7430 kind:bss addr:0x020ecda0 local
+@7427 kind:bss addr:0x020ecda0 local
 data_ov028_020ecdac kind:bss(size=0x14) addr:0x020ecdac
-@7426 kind:bss addr:0x020ecdc0 local
+@7423 kind:bss addr:0x020ecdc0 local
 data_ov028_020ecdcc kind:bss(size=0x10) addr:0x020ecdcc
-@7452 kind:bss addr:0x020ecddc local
+@7449 kind:bss addr:0x020ecddc local
 data_ov028_020ecde8 kind:bss(size=0x1c0c) addr:0x020ecde8

@@ -68,7 +68,7 @@ void func_0200c710(struct Unkov002_02113460Y *a0, NNSG2dPaletteData *a1) {
     a0->mUnk_12 = 0;
 }
 
-void func_0200c738(struct Unkov002_02113460Y *a0, u8 *a1, s32 a2, s32 a3, s32 a4) {
+void func_0200c738(struct Unkov002_02113460Y *a0, void *a1, s32 a2, s32 a3, s32 a4) {
     if (a0->mUnk_04 != 0) {
         return;
     }
