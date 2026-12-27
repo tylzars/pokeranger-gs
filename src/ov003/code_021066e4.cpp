@@ -133,7 +133,7 @@ static inline void func_ov003_02106744_inline(struct CaptureSetup *p) {
     p->mMessageIndex = 1;
 }
 #pragma opt_loop_invariants off
-static inline ActorAnim *GetGroupEntry(Unkov003_02126550 *table, s32 groupIndex, s32 entryIndex) {
+static inline ActorAnim *GetTableGroupEntry(Unkov003_02126550 *table, s32 groupIndex, s32 entryIndex) {
     ActorAnim *entries = table->mUnk_14[groupIndex].mUnk_08;
     return &entries[entryIndex];
 }
@@ -186,7 +186,8 @@ void CSkyCaptureBeforeState::Enter(CStaffrollContext *context) {
     for (s32 k = 0; k < 10; k++) {
         for (s32 entryIndex = 0; entryIndex < table->mUnk_14[k].mUnk_00; entryIndex++) {
             skyContext->mCaptureContext->func_ov003_02117388(
-                (gCapturePokemonTable.GetEntry(GetGroupEntry(table, k, entryIndex)->mDirectionKind))->mActorNumber +
+                (gCapturePokemonTable.GetEntry(GetTableGroupEntry(table, k, entryIndex)->mDirectionKind))
+                        ->mActorNumber +
                     0x6b7,
                 0x4c);
         }

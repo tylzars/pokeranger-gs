@@ -63,7 +63,7 @@ struct CapturePlayerRecord {
     /* 1 */ u8 mDeltaStateBits;
     /* 2 */ u8 mSerialBits;
     /* 3 */ u8 mAssistSerialBits;
-    /* 4 */ u8 mArgs[0x8];
+    /* 4 */ union CaptureCommandArgs mArgs;
 };
 
 struct CapturePokemonRecord {
@@ -76,7 +76,7 @@ struct CapturePokemonRecord {
     /* 09 */ u8 mComboCount;
     /* 0a */ u8 mUnk_0a;
     /* 0b */ u8 mSerialBits;
-    /* 0c */ union Unkov003_020f26f4 mArgs;
+    /* 0c */ union CaptureCommandArgs mArgs;
 };
 
 class CCaptureCommandManageData {

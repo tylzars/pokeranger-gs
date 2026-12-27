@@ -470,8 +470,8 @@ _ZN14CCapturePlayer14SkipPointCountEv kind:function(arm,size=0x134) addr:0x020e3
 _ZN14CCapturePlayer16UpdatePointCountEv kind:function(arm,size=0x260) addr:0x020e3298
 _ZN14CCapturePlayer17WritePlayerRecordEv kind:function(arm,size=0x118) addr:0x020e34f8
 _ZN14CCapturePlayer16ReadPlayerRecordEP19CapturePlayerRecord kind:function(arm,size=0x264) addr:0x020e3610
-_ZN14CCapturePlayer11ExecCommandEiP24CapturePlayerCommandArgs kind:function(arm,size=0x740) addr:0x020e3874
-_ZN14CCapturePlayer17ExecCircleCommandEP24CapturePlayerCommandArgs kind:function(arm,size=0x188) addr:0x020e3fb4
+_ZN14CCapturePlayer11ExecCommandEiP18CaptureCommandArgs kind:function(arm,size=0x740) addr:0x020e3874
+_ZN14CCapturePlayer17ExecCircleCommandEP18CaptureCommandArgs kind:function(arm,size=0x188) addr:0x020e3fb4
 _ZN14CCapturePlayer17ExecAssistCommandEP18Unkov003_020eb170B kind:function(arm,size=0x200) addr:0x020e413c
 _ZN14CCapturePlayer23ExecPichuSupportCommandEP17Unkov003_020e433c kind:function(arm,size=0xb0) addr:0x020e433c
 _ZN14CCapturePlayer23UpdateAndDrawChargeAnimEv kind:function(arm,size=0x1ec) addr:0x020e43ec
@@ -776,8 +776,8 @@ _ZN15CCapturePokemon15TakeSkillDamageEiii kind:function(arm,size=0x164) addr:0x0
 _ZN15CCapturePokemon15StartDelayedHitEi kind:function(arm,size=0x3c) addr:0x020f24c0
 _ZN15CCapturePokemon15ApplyDelayedHitEv kind:function(arm,size=0x178) addr:0x020f24fc
 _ZN15CCapturePokemon14GetScriptValueEi kind:function(arm,size=0x1c) addr:0x020f2674
-_ZN15CCapturePokemon11ExecCommandEiiP17Unkov003_020f26f4 kind:function(arm,size=0x64) addr:0x020f2690
-_ZN15CCapturePokemon11StartActionEiP17Unkov003_020f26f4 kind:function(arm,size=0xd14) addr:0x020f26f4
+_ZN15CCapturePokemon11ExecCommandEiiP18CaptureCommandArgs kind:function(arm,size=0x64) addr:0x020f2690
+_ZN15CCapturePokemon11StartActionEiP18CaptureCommandArgs kind:function(arm,size=0xd14) addr:0x020f26f4
 _ZN21CCapturePokemonManage11FindPokemonEi kind:function(arm,size=0x5c) addr:0x020f3408
 _ZN21CCapturePokemonManage15ResetAllPokemonEv kind:function(arm,size=0x68) addr:0x020f3464
 _ZN21CCapturePokemonManage19ResetPokemonActionsEv kind:function(arm,size=0x60) addr:0x020f34cc
@@ -2211,17 +2211,17 @@ gCapturePokemonScriptFileIds kind:data(any) addr:0x0211be40
 gCapturePokemonExtraSkills kind:data(any) addr:0x0211c0b4
 _ZTV13CCaptureActor kind:data(any) addr:0x0211c140
 gCommuNoticeNameFormat kind:data(byte[5]) addr:0x0211c1b0
-__FUNCTION__$7586 kind:data(byte[5]) addr:0x0211c1b8 local
+__FUNCTION__$7587 kind:data(byte[5]) addr:0x0211c1b8 local
 _ZTI13CCaptureState kind:data(any) addr:0x0211c1c0 weak
 _ZTS13CCaptureState kind:data(any) addr:0x0211c1c8 weak
 _ZTS19CCaptureBeforeState kind:data(byte[22]) addr:0x0211c1d8 weak
 _ZTV13CCaptureState kind:data(any) addr:0x0211c1f0 weak
 _ZTI19CCaptureBeforeState kind:data(any) addr:0x0211c210 weak
 _ZTV19CCaptureBeforeState kind:data(any) addr:0x0211c238
-@8038 kind:data(byte[23]) addr:0x0211c2ac local
-@8154 kind:data(byte[11]) addr:0x0211c2c4 local
-@8155 kind:data(byte[2]) addr:0x0211c2d0 local
-@8156 kind:data(byte[3]) addr:0x0211c2d4 local
+@8039 kind:data(byte[23]) addr:0x0211c2ac local
+@8155 kind:data(byte[11]) addr:0x0211c2c4 local
+@8156 kind:data(byte[2]) addr:0x0211c2d0 local
+@8157 kind:data(byte[3]) addr:0x0211c2d4 local
 _ZTI19CCaptureNormalState kind:data(any) addr:0x0211c2d8 weak
 _ZTS19CCaptureNormalState kind:data(byte[22]) addr:0x0211c2e4 weak
 _ZTV19CCaptureNormalState kind:data(any) addr:0x0211c2fc
@@ -2484,7 +2484,7 @@ gCapturePokemonManageObject kind:bss addr:0x02122174
 gCapturePokemonPositions kind:bss(size=0x120) addr:0x02122194
 @6774 kind:bss addr:0x021222b4 local
 gCapturePokemonSkillManageObject kind:bss(size=0x1cc) addr:0x021222c0
-@7470 kind:bss addr:0x0212248c local
+@7471 kind:bss addr:0x0212248c local
 gCaptureBeforeState kind:bss(size=0x74) addr:0x02122498
 gCaptureNormalState kind:bss(size=0xc) addr:0x0212250c
 gCaptureWinState kind:bss(size=0xc) addr:0x02122518

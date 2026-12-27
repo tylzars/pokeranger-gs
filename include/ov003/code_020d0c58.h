@@ -13,7 +13,7 @@ class CCaptureContext;
 struct CaptureCommand;
 struct Unkov003_020d1634;
 class CCapturePokemon;
-union Unkov003_020f26f4;
+union CaptureCommandArgs;
 
 class CCaptureCommandManage : public CCaptureCommandManageData {
 public:
@@ -91,7 +91,7 @@ struct CaptureCommand {
     /* 0 */ u8 mTarget;
     /* 1 */ u8 mCommand;
     /* 2 */ u8 pad_02[0x2];
-    /* 4 */ union Unkov003_020f26f4 mArgs;
+    /* 4 */ union CaptureCommandArgs mArgs;
 };
 
 struct Unkov003_020d1634 {

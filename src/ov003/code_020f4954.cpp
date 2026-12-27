@@ -83,7 +83,7 @@ void CCapturePokemon::ApplyRecord(CapturePokemonRecord *record) {
     s32 status;
     s32 statusByte;
     s32 takenRatio;
-    Unkov003_020f26f4 args;
+    CaptureCommandArgs args;
 
     if (record->mCommand != 0) {
         commandSerial = record->mSerialBits & 7;
@@ -101,16 +101,16 @@ void CCapturePokemon::ApplyRecord(CapturePokemonRecord *record) {
         hitFlags = record->mHitFlags;
         if ((hitFlags & 0x13) != 0) {
             hitCommand = (hitFlags & 1) != 0 ? 1 : 2;
-            args.mUnk_00_2[0] = record->mDamage;
-            args.mUnk_00_3[2] = record->mStatusBits & 0x3f;
-            args.mUnk_00_3[3] = 0;
+            args.mHalves[0] = record->mDamage;
+            args.mBytes[2] = record->mStatusBits & 0x3f;
+            args.mBytes[3] = 0;
             if (gCurrentCaptureContext->IsSinglePlay()) {
-                args.mUnk_00_3[4] = record->mUnk_0a;
+                args.mBytes[4] = record->mUnk_0a;
             } else {
-                args.mUnk_00_3[4] = 0;
+                args.mBytes[4] = 0;
             }
             if ((record->mHitFlags & 1) != 0) {
-                args.mUnk_00_3[3] = record->mComboCount;
+                args.mBytes[3] = record->mComboCount;
             }
             ExecCommand(hitCommand, 1, &args);
         }

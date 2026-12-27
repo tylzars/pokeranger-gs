@@ -308,9 +308,9 @@ s32 CSkyCapturePlayer::CheckAssistButton() {
         v2->mUnk_388.func_ov003_021178d4();
         v3 = mPlayerIndex;
         sp0.mCommand = 0x85;
-        sp0.mArgs.mUnk_00_3[0] = 0;
-        sp0.mArgs.mUnk_00_3[1] = 0;
-        sp0.mArgs.mUnk_00_3[2] = 0;
+        sp0.mArgs.mBytes[0] = 0;
+        sp0.mArgs.mBytes[1] = 0;
+        sp0.mArgs.mBytes[2] = 0;
         sp0.mTarget = v3;
         v1->StoreCommand(&sp0, 1);
         return 1;

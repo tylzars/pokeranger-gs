@@ -261,13 +261,19 @@ struct Unkov003_020fb8a8C {
     /* 20 */ u8 mUnk_20;
 };
 
-union Unkov003_020f26f4 {
+// The arguments of a capture command, seen as the command reads them
+union CaptureCommandArgs {
     struct {
-        /* 0 */ s16 mUnk_00;
-        /* 2 */ s16 mUnk_02;
-        /* 4 */ s16 mUnk_04;
-        /* 6 */ s16 mUnk_06;
-    } mUnk_00;
-    /* 0 */ u16 mUnk_00_2[4];
-    /* 0 */ u8 mUnk_00_3[8];
+        /* 0 */ s16 mX;
+        /* 2 */ s16 mY;
+        /* 4 */ s16 mHeight;
+        /* 6 */ s16 mFrames;
+    } mMove;
+    struct {
+        /* 0 */ u16 mDamage;
+        /* 2 */ s16 mX;
+        /* 4 */ s16 mY;
+    } mHit;
+    /* 0 */ u16 mHalves[4];
+    /* 0 */ u8 mBytes[8];
 };

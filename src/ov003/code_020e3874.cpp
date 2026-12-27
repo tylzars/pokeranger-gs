@@ -26,7 +26,7 @@ static inline CCapturePlayer *ExecCommand_inline(struct CapturePlayerManage *a0,
     return NULL;
 }
 
-BOOL CCapturePlayer::ExecCommand(s32 command, union CapturePlayerCommandArgs *args) {
+BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
     if (mContext->mIsInputEnabled == FALSE && (command == 0x89 || command == 0x8a || command == 0x8d)) {
         return FALSE;
     }

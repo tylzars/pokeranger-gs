@@ -1095,10 +1095,10 @@ s32 CCapturePlayer::UpdateAssistPlacement(s32 frames) {
         command.mTarget = mPlayerIndex;
         command.mCommand = 0x86;
         commandManage = gCaptureCommandManage;
-        command.mArgs.mUnk_00_2[0] = mPartyIndex;
-        command.mArgs.mUnk_00_2[1] = mAssistManage->mPlaceX >> 0xc;
-        command.mArgs.mUnk_00_2[2] = mAssistManage->mPlaceY >> 0xc;
-        command.mArgs.mUnk_00_2[3] = mAssistManage->mPlaceAngle;
+        command.mArgs.mHalves[0] = mPartyIndex;
+        command.mArgs.mHalves[1] = mAssistManage->mPlaceX >> 0xc;
+        command.mArgs.mHalves[2] = mAssistManage->mPlaceY >> 0xc;
+        command.mArgs.mHalves[3] = mAssistManage->mPlaceAngle;
         commandManage->StoreCommand(&command, 1);
         mAssistState = CAPTURE_ASSIST_NONE;
         StartSeqArcIfOwn(0x16c);
@@ -1780,9 +1780,9 @@ s32 CCapturePlayer::CheckAssistButton() {
             StartSeqArcIfOwn(0x172);
             command.mTarget = mPlayerIndex;
             command.mCommand = 0x86;
-            command.mArgs.mUnk_00_3[0] = 0;
-            command.mArgs.mUnk_00_3[1] = 0;
-            command.mArgs.mUnk_00_3[2] = 0;
+            command.mArgs.mBytes[0] = 0;
+            command.mArgs.mBytes[1] = 0;
+            command.mArgs.mBytes[2] = 0;
             commandManage->StoreCommand(&command, 1);
         }
         return 1;
@@ -1811,8 +1811,8 @@ s32 CCapturePlayer::UpdateSkyPokeAssist(s32 frames) {
         if (pokemonManage->HasPokemonLeft() == FALSE) {
             playerIndex = mPlayerIndex;
             command.mCommand = 0x85;
-            command.mArgs.mUnk_00_3[0] = 0xff;
-            command.mArgs.mUnk_00_3[2] = 0;
+            command.mArgs.mBytes[0] = 0xff;
+            command.mArgs.mBytes[2] = 0;
             command.mTarget = playerIndex;
             commandManage->StoreCommand(&command, 1);
             return 1;
@@ -1820,8 +1820,8 @@ s32 CCapturePlayer::UpdateSkyPokeAssist(s32 frames) {
         if (mPokeAssist.Update(frames) == 0) {
             playerIndex2 = mPlayerIndex;
             command.mCommand = 0x85;
-            command.mArgs.mUnk_00_3[0] = 0xff;
-            command.mArgs.mUnk_00_3[2] = 0;
+            command.mArgs.mBytes[0] = 0xff;
+            command.mArgs.mBytes[2] = 0;
             command.mTarget = playerIndex2;
             commandManage->StoreCommand(&command, 1);
             return 1;
@@ -2345,12 +2345,12 @@ s32 CCapturePlayer::HitPokemonInCircle() {
     if (mKind == 1) {
         if (commandManage->IsPlayerCommandTaken(mPlayerIndex) != 0) {
             command.mTarget = mPlayerIndex;
-            command.mArgs.mUnk_00_3[2] = hitBits;
+            command.mArgs.mBytes[2] = hitBits;
             command.mCommand = 0x89;
-            command.mArgs.mUnk_00_3[1] = (mBoostBits & 1) != 0;
-            command.mArgs.mUnk_00_3[0] = mCircle.mLinkKind;
+            command.mArgs.mBytes[1] = (mBoostBits & 1) != 0;
+            command.mArgs.mBytes[0] = mCircle.mLinkKind;
             if (!mContext->IsSinglePlay() && (u8) (mCircle.mLinkKind + 0xff) <= 1 && mLinkedPlayer != NULL) {
-                command.mArgs.mUnk_00_3[0] |= 1 << (mLinkedPlayer->mPlayerIndex + 4);
+                command.mArgs.mBytes[0] |= 1 << (mLinkedPlayer->mPlayerIndex + 4);
             }
             commandManage->StoreCommand(&command, 1);
         }
@@ -2439,10 +2439,10 @@ s32 CCapturePlayer::HitPokemonInSharedCircle() {
     }
     if (self->mKind == 1) {
         command.mTarget = senderIndex;
-        command.mArgs.mUnk_00_3[2] = hitBits;
+        command.mArgs.mBytes[2] = hitBits;
         command.mCommand = 0x89;
-        command.mArgs.mUnk_00_3[1] = (self->mBoostBits & 1) != 0;
-        command.mArgs.mUnk_00_3[0] = self->mCircle.mLinkKind | 1 << (otherIndex + 4);
+        command.mArgs.mBytes[1] = (self->mBoostBits & 1) != 0;
+        command.mArgs.mBytes[0] = self->mCircle.mLinkKind | 1 << (otherIndex + 4);
         commandManage->StoreCommand(&command, 1);
         if (hitBits != 0) {
             if (self->mStats.mShortestLoopFrames == 0 || self->mStats.mShortestLoopFrames > self->mLoopFrames) {
@@ -2472,10 +2472,10 @@ s32 CCapturePlayer::HitPokemonInSharedCircle() {
         return hitCount;
     } else {
         command.mTarget = senderIndex;
-        command.mArgs.mUnk_00_3[2] = hitBits;
+        command.mArgs.mBytes[2] = hitBits;
         command.mCommand = 0x89;
-        command.mArgs.mUnk_00_3[1] = (self->mBoostBits & 1) != 0;
-        command.mArgs.mUnk_00_3[0] = self->mCircle.mLinkKind | 1 << (otherIndex + 4);
+        command.mArgs.mBytes[1] = (self->mBoostBits & 1) != 0;
+        command.mArgs.mBytes[0] = self->mCircle.mLinkKind | 1 << (otherIndex + 4);
         commandManage->StoreCommand(&command, 1);
         if (hitBits != 0) {
             if (isAllImmune) {
@@ -2567,9 +2567,9 @@ s32 CCapturePlayer::CheckBodyHit() {
                     hitY = pos.mY >> 0xc;
                     command.mTarget = playerIndex;
                     command.mCommand = 0x83;
-                    command.mArgs.mUnk_00_2[0] = 0;
-                    command.mArgs.mUnk_00_2[1] = pos.mX >> 0xc;
-                    command.mArgs.mUnk_00_2[2] = hitY;
+                    command.mArgs.mHalves[0] = 0;
+                    command.mArgs.mHalves[1] = pos.mX >> 0xc;
+                    command.mArgs.mHalves[2] = hitY;
                     commandManage->StoreCommand(&command, 1);
                     isHit = 1;
                     break;
@@ -2619,16 +2619,16 @@ s32 CCapturePlayer::CheckSkillHit() {
             value = ReduceDamage((s16) pokemon->mSkillSet->mSkillDamage[2], cutLevel);
             command.mTarget = mPlayerIndex;
             command.mCommand = 0x82;
-            command.mArgs.mUnk_00_2[0] = value;
-            command.mArgs.mUnk_00_2[1] = mTouchPos.mX;
-            command.mArgs.mUnk_00_2[2] = mTouchPos.mY;
+            command.mArgs.mHalves[0] = value;
+            command.mArgs.mHalves[1] = mTouchPos.mX;
+            command.mArgs.mHalves[2] = mTouchPos.mY;
             commandManage->StoreCommand(&command, 1);
             return 1;
         }
         for (skillSlot = 0; skillSlot < 6; skillSlot++) {
             skill = pokemon->mSkillSet ? pokemon->mSkillSet->mSlotSkills[skillSlot] : NULL;
             if (skill != NULL && skill->mIsRunning != FALSE) {
-                command.mArgs.mUnk_00_2[0] = ReduceDamage((s16) pokemon->mSkillSet->mSkillDamage[skillSlot], cutLevel);
+                command.mArgs.mHalves[0] = ReduceDamage((s16) pokemon->mSkillSet->mSkillDamage[skillSlot], cutLevel);
                 effectCount = skill->mEffectCount;
                 for (effectIndex = 0; effectIndex < effectCount; effectIndex++) {
                     effect = effectIndex < skill->mEffectCount ? &skill->mEffects[effectIndex] : NULL;
@@ -2652,8 +2652,8 @@ s32 CCapturePlayer::CheckSkillHit() {
                                         (mLinkedPlayer == NULL && mStylerLine.FindSegmentInCircle(circlePtr) != NULL)) {
                                         command.mTarget = mPlayerIndex;
                                         command.mCommand = 0x81;
-                                        command.mArgs.mUnk_00_2[1] = circle.x >> 0xc;
-                                        command.mArgs.mUnk_00_2[2] = circle.y >> 0xc;
+                                        command.mArgs.mHalves[1] = circle.x >> 0xc;
+                                        command.mArgs.mHalves[2] = circle.y >> 0xc;
                                         commandManage->StoreCommand(&command, 1);
                                         isHit = 1;
                                         break;
@@ -2662,8 +2662,8 @@ s32 CCapturePlayer::CheckSkillHit() {
                                     if (IsPenInCircle(circlePtr) != FALSE) {
                                         command.mTarget = mPlayerIndex;
                                         command.mCommand = 0x81;
-                                        command.mArgs.mUnk_00_2[1] = mTouchPos.mX;
-                                        command.mArgs.mUnk_00_2[2] = mTouchPos.mY;
+                                        command.mArgs.mHalves[1] = mTouchPos.mX;
+                                        command.mArgs.mHalves[2] = mTouchPos.mY;
                                         commandManage->StoreCommand(&command, 1);
                                         isHit = 1;
                                         break;
@@ -2673,8 +2673,8 @@ s32 CCapturePlayer::CheckSkillHit() {
                                         if (hitSegment != NULL) {
                                             command.mTarget = mPlayerIndex;
                                             command.mCommand = 0x81;
-                                            command.mArgs.mUnk_00_2[1] = hitSegment->mStart.mX >> 0xc;
-                                            command.mArgs.mUnk_00_2[2] = hitSegment->mStart.mY >> 0xc;
+                                            command.mArgs.mHalves[1] = hitSegment->mStart.mX >> 0xc;
+                                            command.mArgs.mHalves[2] = hitSegment->mStart.mY >> 0xc;
                                             commandManage->StoreCommand(&command, 1);
                                             isHit = 1;
                                             break;
@@ -2695,8 +2695,8 @@ s32 CCapturePlayer::CheckSkillHit() {
                             if (IsPenNearSegment(rayPtr, value) != 0) {
                                 command.mTarget = mPlayerIndex;
                                 command.mCommand = 0x81;
-                                command.mArgs.mUnk_00_2[1] = mTouchPos.mX;
-                                command.mArgs.mUnk_00_2[2] = mTouchPos.mY;
+                                command.mArgs.mHalves[1] = mTouchPos.mX;
+                                command.mArgs.mHalves[2] = mTouchPos.mY;
                                 commandManage->StoreCommand(&command, 1);
                                 isHit = 1;
                                 break;
@@ -2706,8 +2706,8 @@ s32 CCapturePlayer::CheckSkillHit() {
                                 if (hitSegment != NULL) {
                                     command.mTarget = mPlayerIndex;
                                     command.mCommand = 0x81;
-                                    command.mArgs.mUnk_00_2[1] = hitSegment->mStart.mX >> 0xc;
-                                    command.mArgs.mUnk_00_2[2] = hitSegment->mStart.mY >> 0xc;
+                                    command.mArgs.mHalves[1] = hitSegment->mStart.mX >> 0xc;
+                                    command.mArgs.mHalves[2] = hitSegment->mStart.mY >> 0xc;
                                     commandManage->StoreCommand(&command, 1);
                                     isHit = 1;
                                     break;
@@ -2934,11 +2934,11 @@ s32 CCapturePlayer::HitPokemonInDelta() {
     }
     playerIndex = mPlayerIndex;
     command.mTarget = playerIndex;
-    command.mArgs.mUnk_00_3[2] = hitBits;
+    command.mArgs.mBytes[2] = hitBits;
     command.mCommand = 0x8a;
-    command.mArgs.mUnk_00_3[0] = 3;
+    command.mArgs.mBytes[0] = 3;
     sendManage = commandManage;
-    command.mArgs.mUnk_00_3[3] = mPlayerManage->mDeltaManage->mPlayerOrder;
+    command.mArgs.mBytes[3] = mPlayerManage->mDeltaManage->mPlayerOrder;
     sendManage->StoreCommand(&command, 1);
     return hitCount;
 }

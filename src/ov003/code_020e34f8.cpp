@@ -68,7 +68,7 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
     s32 commandSerial;
     s32 assistSerial;
     struct CapturePartyAssistManage *assistManage;
-    union CapturePlayerCommandArgs *args;
+    union CaptureCommandArgs *args;
     s32 assistCount;
     CapturePartyAssist *firstAssist;
     struct CapturePartyAssistManage *assistManage2;
@@ -83,13 +83,13 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
     s32 assistCount3;
     CapturePartyAssist *checkedAssist;
     CapturePartyAssist *firstAssist3;
-    union CapturePlayerCommandArgs argData;
+    union CaptureCommandArgs argData;
 
     if (record->mCommand != 0) {
         commandSerial = record->mSerialBits & 7;
         if (mCommandSerial != commandSerial) {
             mCommandSerial = commandSerial;
-            ExecCommand(record->mCommand, (union CapturePlayerCommandArgs *) record->mArgs);
+            ExecCommand(record->mCommand, &record->mArgs);
         }
     }
     if (!mContext->IsSinglePlay()) {

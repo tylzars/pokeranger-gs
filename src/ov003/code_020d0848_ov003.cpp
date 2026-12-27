@@ -212,7 +212,7 @@ static inline void HandleLinePairs_inline4(CCaptureCommandManage *a, s32 e, s32 
             struct CaptureCommand v;
             v.mCommand = 0x84;
             v.mTarget = i;
-            v.mArgs.mUnk_00_3[0] = j;
+            v.mArgs.mBytes[0] = j;
             a->DispatchCommand(&v, 1);
         } else if (e == i) {
             if (k == g->mLineSerial && g->mStylerLine.CLineBase::mUnk_08 != 0) {
@@ -389,7 +389,7 @@ void CCaptureCommandManage::StoreCommand(void *message, s32 a2) {
         pokemonRecord->mSerialBits |= serial;
         pokemonRecord->mCommand = command->mCommand;
         for (i = 0; i < 8; i++) {
-            pokemonRecord->mArgs.mUnk_00_3[i] = command->mArgs.mUnk_00_3[i];
+            pokemonRecord->mArgs.mBytes[i] = command->mArgs.mBytes[i];
         }
         return;
     }
@@ -405,7 +405,7 @@ void CCaptureCommandManage::StoreCommand(void *message, s32 a2) {
             playerRecord->mSerialBits |= serial;
             playerRecord->mCommand = command->mCommand;
             for (i = 0; i < 8; i++) {
-                playerRecord->mArgs[i] = command->mArgs.mUnk_00_3[i];
+                playerRecord->mArgs.mBytes[i] = command->mArgs.mBytes[i];
             }
             return;
         }
@@ -415,7 +415,7 @@ void CCaptureCommandManage::StoreCommand(void *message, s32 a2) {
         }
         playerRecord->mAssistSerialBits = 0;
         playerRecord->mAssistSerialBits |= serial;
-        if (command->mArgs.mUnk_00_3[4] == 0) {
+        if (command->mArgs.mBytes[4] == 0) {
             return;
         }
         playerRecord->mAssistSerialBits |= 4;
@@ -561,12 +561,12 @@ void CCaptureCommandManage::StoreSupportHit(s32 target, s32 skillId, s32 hitMask
     struct CaptureCommand command;
 
     command.mCommand = 0x8e;
-    union Unkov003_020f26f4 *args = &command.mArgs;
+    union CaptureCommandArgs *args = &command.mArgs;
     command.mTarget = target;
-    args->mUnk_00_2[0] = skillId;
-    args->mUnk_00_2[1] = power;
-    args->mUnk_00_3[7] = status;
-    args->mUnk_00_2[2] = duration;
-    args->mUnk_00_3[6] = hitMask;
+    args->mHalves[0] = skillId;
+    args->mHalves[1] = power;
+    args->mBytes[7] = status;
+    args->mHalves[2] = duration;
+    args->mBytes[6] = hitMask;
     StoreCommand(&command, 1);
 }

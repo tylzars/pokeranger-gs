@@ -1698,11 +1698,11 @@ u16 CCapturePokemon::GetScriptValue(s32 valueIndex) {
     return 0;
 }
 
-s32 CCapturePokemon::ExecCommand(s32 command, s32 flag, Unkov003_020f26f4 *args) {
+s32 CCapturePokemon::ExecCommand(s32 command, s32 flag, CaptureCommandArgs *args) {
     switch (command) {
         case 1:
         case 2:
-            mHPDisplay.AddDamageNumber(args->mUnk_00_2[0], args->mUnk_00_3[3]);
+            mHPDisplay.AddDamageNumber(args->mHalves[0], args->mBytes[3]);
             break;
         case 3:
             break;
@@ -1722,16 +1722,16 @@ static inline void func_ov003_020f26f4_inline(CCapturePokemon *a0) {
     a0->mScriptRunners[1].StartNamedFunction(a0->mScriptBlock, "proc_Action");
 }
 
-BOOL CCapturePokemon::StartAction(s32 command, Unkov003_020f26f4 *args) {
+BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
     CCaptureContext *context = gCurrentCaptureContext;
     mSkillMarkActor.Disable();
     switch (command) {
         case 3:
-            SetFacingAngle(args->mUnk_00_2[2]);
+            SetFacingAngle(args->mHalves[2]);
             return TRUE;
         case 4:
             mAction = 1;
-            mActionTimer = args->mUnk_00.mUnk_06;
+            mActionTimer = args->mMove.mFrames;
             SetFacingMode(1, NULL);
             SetFacingAngle(mFacingAngle);
             if (mSpecialKind == 0) {
@@ -1745,22 +1745,22 @@ BOOL CCapturePokemon::StartAction(s32 command, Unkov003_020f26f4 *args) {
             mAction = 2;
             mActionTimer = 3;
             SetFacingMode(1, NULL);
-            SetFacingAngle(args->mUnk_00_2[0]);
+            SetFacingAngle(args->mHalves[0]);
             SetAnim(1, 0);
             mMover.StartMoveByFrames_inline();
             RefreshForNewAction(1);
             return TRUE;
         case 6: {
             mAction = 3;
-            mActionTimer = args->mUnk_00.mUnk_06;
+            mActionTimer = args->mMove.mFrames;
             SetFacingMode(1, NULL);
             if (mSpecialKind == 0) {
                 SetAnim(2, 0);
             }
             Vec2 goal;
-            goal.mX = args->mUnk_00.mUnk_00 << 12;
-            goal.mY = args->mUnk_00.mUnk_02 << 12;
-            s32 moveFrames = args->mUnk_00.mUnk_06;
+            goal.mX = args->mMove.mX << 12;
+            goal.mY = args->mMove.mY << 12;
+            s32 moveFrames = args->mMove.mFrames;
             if (moveFrames == 0) {
                 moveFrames = 1;
             }
@@ -1771,35 +1771,35 @@ BOOL CCapturePokemon::StartAction(s32 command, Unkov003_020f26f4 *args) {
         }
         case 7: {
             mAction = 3;
-            mActionTimer = args->mUnk_00.mUnk_06;
+            mActionTimer = args->mMove.mFrames;
             SetFacingMode(1, NULL);
             if (mSpecialKind == 0) {
                 SetAnim(2, 0);
             }
             Vec2 riseGoal;
-            riseGoal.mX = args->mUnk_00.mUnk_00 << 12;
-            riseGoal.mY = args->mUnk_00.mUnk_02 << 12;
-            s32 riseFrames = args->mUnk_00.mUnk_06;
+            riseGoal.mX = args->mMove.mX << 12;
+            riseGoal.mY = args->mMove.mY << 12;
+            s32 riseFrames = args->mMove.mFrames;
             if (riseFrames == 0) {
                 riseFrames = 1;
             }
             mMover.StartMoveByFrames(&riseGoal, riseFrames);
-            StartHeightChange(args->mUnk_00.mUnk_04 << 12, riseFrames);
+            StartHeightChange(args->mMove.mHeight << 12, riseFrames);
             RefreshForNewAction(1);
             func_ov003_020f26f4_inline(this);
             return TRUE;
         }
         case 10: {
             mAction = 3;
-            mActionTimer = args->mUnk_00.mUnk_06;
+            mActionTimer = args->mMove.mFrames;
             SetFacingMode(1, NULL);
             SetAnim(2, 0);
             Vec2 jumpGoal;
-            jumpGoal.mX = args->mUnk_00.mUnk_00 << 12;
-            jumpGoal.mY = args->mUnk_00.mUnk_02 << 12;
-            s32 jumpFrames = args->mUnk_00.mUnk_06;
+            jumpGoal.mX = args->mMove.mX << 12;
+            jumpGoal.mY = args->mMove.mY << 12;
+            s32 jumpFrames = args->mMove.mFrames;
             mMover.StartMoveByFrames(&jumpGoal, jumpFrames);
-            mHeightMotion.StartJump(args->mUnk_00.mUnk_04 << 12, jumpFrames, 0);
+            mHeightMotion.StartJump(args->mMove.mHeight << 12, jumpFrames, 0);
             mSoundManager->StartSeqArc(0x114);
             RefreshForNewAction(1);
             func_ov003_020f26f4_inline(this);
@@ -1809,8 +1809,8 @@ BOOL CCapturePokemon::StartAction(s32 command, Unkov003_020f26f4 *args) {
             mAction = 8;
             mActionStep = 0;
             mActionTimer = 60;
-            mTargetX = args->mUnk_00.mUnk_00 << 12;
-            mTargetY = args->mUnk_00.mUnk_02 << 12;
+            mTargetX = args->mMove.mX << 12;
+            mTargetY = args->mMove.mY << 12;
             if (HasAnim(0x1000000)) {
                 SetAnim(0x1000000, 0);
             } else {
@@ -1824,9 +1824,9 @@ BOOL CCapturePokemon::StartAction(s32 command, Unkov003_020f26f4 *args) {
         case 12:
             mAction = 1;
             mActionStep = 0;
-            mActionTimer = args->mUnk_00.mUnk_06;
-            mTargetX = args->mUnk_00.mUnk_00 << 12;
-            StartHeightChange(args->mUnk_00.mUnk_04 << 12, args->mUnk_00.mUnk_06);
+            mActionTimer = args->mMove.mFrames;
+            mTargetX = args->mMove.mX << 12;
+            StartHeightChange(args->mMove.mHeight << 12, args->mMove.mFrames);
             SetAnim(1, 0);
             SetFacingMode(1, NULL);
             mMover.StartMoveByFrames_inline();
@@ -1834,15 +1834,15 @@ BOOL CCapturePokemon::StartAction(s32 command, Unkov003_020f26f4 *args) {
             return TRUE;
         case 9: {
             mAction = 6;
-            mActionTimer = args->mUnk_00_2[0];
-            mActionArg = args->mUnk_00_2[2] / 2;
-            mSecondActionArg = args->mUnk_00_2[2];
-            mThirdActionArg = args->mUnk_00_2[3];
+            mActionTimer = args->mHalves[0];
+            mActionArg = args->mHalves[2] / 2;
+            mSecondActionArg = args->mHalves[2];
+            mThirdActionArg = args->mHalves[3];
             s32 moveSpeed = mCaptureParam->mSpeed;
             mActionSpeed = moveSpeed >> ((mStatus & CAPTURE_POKEMON_STATUS_SLOWED) ? 1 : 0);
             mActionStep = 0;
             SetFacingMode(1, NULL);
-            SetFacingAngle(args->mUnk_00_2[1]);
+            SetFacingAngle(args->mHalves[1]);
             SetAnim(2, 0);
             mMover.StartAngleMove(mFacingAngle, mActionSpeed);
             RefreshForNewAction(1);
@@ -1851,7 +1851,7 @@ BOOL CCapturePokemon::StartAction(s32 command, Unkov003_020f26f4 *args) {
         }
         case 13:
             mAction = 9;
-            mActionTimer = args->mUnk_00.mUnk_06;
+            mActionTimer = args->mMove.mFrames;
             SetFacingMode(1, NULL);
             SetAnim(8, 1);
             SetFacingAngle(mFacingAngle);
@@ -1861,13 +1861,13 @@ BOOL CCapturePokemon::StartAction(s32 command, Unkov003_020f26f4 *args) {
             return TRUE;
         case 14:
             mAction = 10;
-            mActionArg = args->mUnk_00_3[4];
-            mActionTimer = args->mUnk_00_2[1];
-            SetFacingAngle(args->mUnk_00_2[0]);
+            mActionArg = args->mBytes[4];
+            mActionTimer = args->mHalves[1];
+            SetFacingAngle(args->mHalves[0]);
             mSkillSlot = mActionArg;
             SetSkillStartAnim(mActionArg);
-            mSecondActionArg = args->mUnk_00_3[5];
-            mThirdActionArg = args->mUnk_00_3[6];
+            mSecondActionArg = args->mBytes[5];
+            mThirdActionArg = args->mBytes[6];
             mMover.StartMoveByFrames_inline();
             ShowSkillMark(mActionArg);
             RefreshForNewAction(1);
@@ -1876,7 +1876,7 @@ BOOL CCapturePokemon::StartAction(s32 command, Unkov003_020f26f4 *args) {
             return TRUE;
         case 17:
             mAction = 11;
-            mActionTimer = args->mUnk_00.mUnk_06;
+            mActionTimer = args->mMove.mFrames;
             SetSkillUseAnim(mActionArg);
             mActionStep = 0;
             mMover.StartMoveByFrames_inline();
@@ -1886,11 +1886,11 @@ BOOL CCapturePokemon::StartAction(s32 command, Unkov003_020f26f4 *args) {
         case 18: {
             mAction = 11;
             Vec2 useGoal;
-            useGoal.mX = args->mUnk_00.mUnk_00 << 12;
-            useGoal.mY = args->mUnk_00.mUnk_02 << 12;
+            useGoal.mX = args->mMove.mX << 12;
+            useGoal.mY = args->mMove.mY << 12;
             mMover.StartMoveByFrames_inline();
-            mMover.StartMoveByFrames(&useGoal, args->mUnk_00.mUnk_06);
-            mActionTimer = args->mUnk_00.mUnk_06;
+            mMover.StartMoveByFrames(&useGoal, args->mMove.mFrames);
+            mActionTimer = args->mMove.mFrames;
             SetSkillUseAnim(mActionArg);
             mActionStep = 0;
             SetFacingAngle(mFacingAngle);
@@ -1900,12 +1900,12 @@ BOOL CCapturePokemon::StartAction(s32 command, Unkov003_020f26f4 *args) {
         }
         case 20: {
             mAction = 11;
-            mActionTimer = args->mUnk_00.mUnk_06;
+            mActionTimer = args->mMove.mFrames;
             SetSkillUseAnim(mActionArg);
             mActionStep = 0;
             Vec2 aimGoal;
-            aimGoal.mX = args->mUnk_00.mUnk_00 << 12;
-            aimGoal.mY = args->mUnk_00.mUnk_02 << 12;
+            aimGoal.mX = args->mMove.mX << 12;
+            aimGoal.mY = args->mMove.mY << 12;
             Vec2 *position = GetPosition();
             s32 diffX = aimGoal.mX - position->mX;
             s32 diffY = aimGoal.mY - position->mY;
@@ -1923,17 +1923,17 @@ BOOL CCapturePokemon::StartAction(s32 command, Unkov003_020f26f4 *args) {
         case 19: {
             mAction = 11;
             Vec2 moveGoal;
-            moveGoal.mX = args->mUnk_00.mUnk_00 << 12;
-            moveGoal.mY = args->mUnk_00.mUnk_02 << 12;
+            moveGoal.mX = args->mMove.mX << 12;
+            moveGoal.mY = args->mMove.mY << 12;
             mMover.StartMoveByFrames_inline();
             Vec2 *current = GetPosition();
             Vec2 offset;
             offset.mX = current->mX - moveGoal.mX;
             offset.mY = current->mY - moveGoal.mY;
             if (offset.LengthSquared() >= 0x1000) {
-                mMover.StartMoveByFrames(&moveGoal, args->mUnk_00.mUnk_06);
+                mMover.StartMoveByFrames(&moveGoal, args->mMove.mFrames);
             }
-            mActionTimer = args->mUnk_00.mUnk_06;
+            mActionTimer = args->mMove.mFrames;
             SetAnim(16, 1);
             SetFacingMode(0, NULL);
             RefreshForNewAction(1);
@@ -1954,18 +1954,18 @@ BOOL CCapturePokemon::StartAction(s32 command, Unkov003_020f26f4 *args) {
             mActionTimer = 3;
             mMover.StartMoveByFrames_inline();
             RefreshForNewAction(1);
-            UseSkillNow(args->mUnk_00_3[4], args->mUnk_00_3[5], args->mUnk_00_3[6]);
+            UseSkillNow(args->mBytes[4], args->mBytes[5], args->mBytes[6]);
             mScriptRunners[1].Reset();
             return TRUE;
         case 25:
-            StartSpecialAction(args->mUnk_00_2[0]);
+            StartSpecialAction(args->mHalves[0]);
             return TRUE;
         case 26:
             mAction = 16;
             mActionStep = 0;
             mActionTimer = 40;
-            mTargetX = args->mUnk_00.mUnk_00 << 12;
-            mTargetY = args->mUnk_00.mUnk_02 << 12;
+            mTargetX = args->mMove.mX << 12;
+            mTargetY = args->mMove.mY << 12;
             SetFacingMode(1, NULL);
             SetFacingAngle(mFacingAngle);
             mMover.StartMoveByFrames_inline();
@@ -1975,13 +1975,13 @@ BOOL CCapturePokemon::StartAction(s32 command, Unkov003_020f26f4 *args) {
             if (context->IsSkyCapture() || !context->IsSinglePlay()) {
                 return FALSE;
             }
-            StartDataChange(args->mUnk_00_2[0]);
+            StartDataChange(args->mHalves[0]);
             return TRUE;
         case 24:
             if (context->IsSkyCapture() || !context->IsSinglePlay()) {
                 return FALSE;
             }
-            StartBgChange(args->mUnk_00_2[0]);
+            StartBgChange(args->mHalves[0]);
             return TRUE;
     }
     return FALSE;

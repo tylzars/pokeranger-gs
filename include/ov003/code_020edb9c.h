@@ -27,7 +27,7 @@ struct CaptureChangeAnim {
     /* 08 */ s32 mSecondAnim;
 };
 
-union Unkov003_020f26f4;
+union CaptureCommandArgs;
 struct CapturePokemonParam;
 struct CapturePokemonSkillSet;
 
@@ -188,7 +188,7 @@ public:
     virtual void ReleasePokemon();
     virtual void ResetPokemon();
     virtual void RunScripts(s32 unused);
-    virtual BOOL StartAction(s32 a1, Unkov003_020f26f4 *a2);
+    virtual BOOL StartAction(s32 a1, CaptureCommandArgs *a2);
     void UpdateParts(s32 a1);
     void RequestPokemonActorData(s32 a1);
     void ApplyCaptureParam(struct CapturePokemonParam *a1);
@@ -286,7 +286,7 @@ public:
     void SetCaptureParam(struct CapturePokemonParam *a1);
     void LoadBufferedResources();
     void ApplyRecord(CapturePokemonRecord *a1);
-    s32 ExecCommand(s32 a1, s32 a2, union Unkov003_020f26f4 *a3);
+    s32 ExecCommand(s32 a1, s32 a2, union CaptureCommandArgs *a3);
 
     /* 01e4 */ u16 mRecoveryDelayFrames;
     /* 01e6 */ u16 mPokemonId;
@@ -354,7 +354,7 @@ public:
     /* 0711 */ u8 mRecordComboCount;
     /* 0712 */ u8 mRecordValue;
     /* 0713 */ u8 mRecordSerialBits;
-    /* 0714 */ union Unkov003_020f26f4 mRecordArgs;
+    /* 0714 */ union CaptureCommandArgs mRecordArgs;
     /* 071c */ class CCapturePokemonState *mPokemonState;
     /* 0720 */ CapturePokemonHPDisplay mHPDisplay;
     /* 2c38 */ CapturePokemonSkillSet *mSkillSet;

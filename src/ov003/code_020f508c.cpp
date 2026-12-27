@@ -82,7 +82,7 @@ void CCapturePokemon::StoreWaitCommand(s32 frames) {
 
     commandManage = gCaptureCommandManage;
     target = mUnk_08;
-    command.mArgs.mUnk_00_2[3] = frames;
+    command.mArgs.mHalves[3] = frames;
     command.mTarget = target;
     command.mCommand = 4;
     commandManage->StoreCommand(&command, 1);
@@ -95,7 +95,7 @@ void CCapturePokemon::StoreFaceCommand(s32 angle) {
 
     commandManage = gCaptureCommandManage;
     target = mUnk_08;
-    command.mArgs.mUnk_00_2[0] = angle;
+    command.mArgs.mHalves[0] = angle;
     command.mTarget = target;
     command.mCommand = 5;
     commandManage->StoreCommand(&command, 1);
@@ -139,9 +139,9 @@ void CCapturePokemon::StoreRandomMoveCommand(s32 frames) {
         } while (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed, mStatus & 0x80) == FALSE);
     }
     goalY = goal.mY;
-    command.mArgs.mUnk_00_2[0] = goal.mX;
-    command.mArgs.mUnk_00_2[1] = goalY;
-    command.mArgs.mUnk_00_2[3] = moveFrames;
+    command.mArgs.mHalves[0] = goal.mX;
+    command.mArgs.mHalves[1] = goalY;
+    command.mArgs.mHalves[3] = moveFrames;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -178,9 +178,9 @@ void CCapturePokemon::StoreRandomMoveAtSpeedCommand(s32 speed, s32 frames) {
         } while (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed, mStatus & 0x80) == FALSE);
     }
     goalY = goal.mY;
-    command.mArgs.mUnk_00_2[0] = goal.mX;
-    command.mArgs.mUnk_00_2[1] = goalY;
-    command.mArgs.mUnk_00_2[3] = moveFrames;
+    command.mArgs.mHalves[0] = goal.mX;
+    command.mArgs.mHalves[1] = goalY;
+    command.mArgs.mHalves[3] = moveFrames;
     commandManage->StoreCommand(&command, 1);
 }
 #pragma opt_common_subs reset
@@ -205,9 +205,9 @@ void CCapturePokemon::StoreAngleMoveCommand(s32 frames, u16 angle) {
     cos = FX_SinCosTable_[angleIndex + 1];
     x = MUL_FIXED12_ROUNDED(cos, moveSpeed * frames) + GetPosition()->mX >> 0xc;
     y = MUL_FIXED12_ROUNDED(FX_SinCosTable_[angleIndex], moveSpeed * frames) + GetPosition()->mY >> 0xc;
-    command.mArgs.mUnk_00_2[0] = x;
-    command.mArgs.mUnk_00_2[3] = frames;
-    command.mArgs.mUnk_00_2[1] = y;
+    command.mArgs.mHalves[0] = x;
+    command.mArgs.mHalves[3] = frames;
+    command.mArgs.mHalves[1] = y;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -227,8 +227,8 @@ void CCapturePokemon::StorePointMoveCommand(s32 x, s32 y) {
     s32 isSlowed = (mStatus & CAPTURE_POKEMON_STATUS_SLOWED) != 0;
     command.mTarget = mUnk_08;
     command.mCommand = 6;
-    command.mArgs.mUnk_00_2[0] = x >> 0xc;
-    command.mArgs.mUnk_00_2[1] = y >> 0xc;
+    command.mArgs.mHalves[0] = x >> 0xc;
+    command.mArgs.mHalves[1] = y >> 0xc;
     s32 moveSpeed = speed >> isSlowed;
     s32 diffX = GetPosition()->mX - x;
     if (diffX < 0) {
@@ -244,7 +244,7 @@ void CCapturePokemon::StorePointMoveCommand(s32 x, s32 y) {
     if (frames == 0) {
         frames = 1;
     }
-    command.mArgs.mUnk_00_2[3] = frames;
+    command.mArgs.mHalves[3] = frames;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -260,8 +260,8 @@ void CCapturePokemon::StorePointMoveAtSpeedCommand(s32 x, s32 y, s32 speed) {
 
     command.mTarget = mUnk_08;
     command.mCommand = 6;
-    command.mArgs.mUnk_00_2[0] = x >> 0xc;
-    command.mArgs.mUnk_00_2[1] = y >> 0xc;
+    command.mArgs.mHalves[0] = x >> 0xc;
+    command.mArgs.mHalves[1] = y >> 0xc;
     commandManage = gCaptureCommandManage;
     isSlowed = (mStatus & CAPTURE_POKEMON_STATUS_SLOWED) != 0;
     moveSpeed = speed >> isSlowed;
@@ -276,7 +276,7 @@ void CCapturePokemon::StorePointMoveAtSpeedCommand(s32 x, s32 y, s32 speed) {
     }
     distance.mY = diffY;
     length = FX_Sqrt(distance.LengthSquared());
-    command.mArgs.mUnk_00_2[3] = (s32) ((((s64) length * 0x1000) / moveSpeed)) >> 0xc;
+    command.mArgs.mHalves[3] = (s32) ((((s64) length * 0x1000) / moveSpeed)) >> 0xc;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -286,13 +286,13 @@ void CCapturePokemon::StoreStopAndGoCommand(s32 duration, u16 angle, s32 moveFra
     struct CaptureCommand command;
 
     target = mUnk_08;
-    command.mArgs.mUnk_00_2[0] = duration;
-    command.mArgs.mUnk_00_2[1] = angle;
+    command.mArgs.mHalves[0] = duration;
+    command.mArgs.mHalves[1] = angle;
     commandManage = gCaptureCommandManage;
     command.mTarget = target;
     command.mCommand = 9;
-    command.mArgs.mUnk_00_2[3] = stopFrames;
-    command.mArgs.mUnk_00_2[2] = moveFrames;
+    command.mArgs.mHalves[3] = stopFrames;
+    command.mArgs.mHalves[2] = moveFrames;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -335,10 +335,10 @@ void CCapturePokemon::StoreRandomHeightMoveCommand(s32 frames, s16 height) {
         } while (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed, mStatus & 0x80) == FALSE);
     }
     goalY = goal.mY;
-    command.mArgs.mUnk_00_2[0] = goal.mX;
-    command.mArgs.mUnk_00_2[1] = goalY;
-    command.mArgs.mUnk_00_2[3] = moveFrames;
-    command.mArgs.mUnk_00_2[2] = height;
+    command.mArgs.mHalves[0] = goal.mX;
+    command.mArgs.mHalves[1] = goalY;
+    command.mArgs.mHalves[3] = moveFrames;
+    command.mArgs.mHalves[2] = height;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -375,10 +375,10 @@ void CCapturePokemon::StoreRandomHeightMoveAtSpeedCommand(s32 speed, s32 frames,
         } while (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed, mStatus & 0x80) == FALSE);
     }
     goalY = goal.mY;
-    command.mArgs.mUnk_00_2[0] = goal.mX;
-    command.mArgs.mUnk_00_2[1] = goalY;
-    command.mArgs.mUnk_00_2[3] = moveFrames;
-    command.mArgs.mUnk_00_2[2] = height;
+    command.mArgs.mHalves[0] = goal.mX;
+    command.mArgs.mHalves[1] = goalY;
+    command.mArgs.mHalves[3] = moveFrames;
+    command.mArgs.mHalves[2] = height;
     commandManage->StoreCommand(&command, 1);
 }
 #pragma opt_common_subs reset
@@ -400,10 +400,10 @@ void CCapturePokemon::StoreAngleHeightMoveCommand(s32 frames, u16 angle, s16 hei
     cos = FX_SinCosTable_[angleIndex + 1];
     x = MUL_FIXED12_ROUNDED(cos, moveSpeed * frames) + GetPosition()->mX >> 0xc;
     y = MUL_FIXED12_ROUNDED(FX_SinCosTable_[angleIndex], moveSpeed * frames) + GetPosition()->mY >> 0xc;
-    command.mArgs.mUnk_00_2[0] = x;
-    command.mArgs.mUnk_00_2[3] = frames;
-    command.mArgs.mUnk_00_2[1] = y;
-    command.mArgs.mUnk_00_2[2] = height;
+    command.mArgs.mHalves[0] = x;
+    command.mArgs.mHalves[3] = frames;
+    command.mArgs.mHalves[1] = y;
+    command.mArgs.mHalves[2] = height;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -422,10 +422,10 @@ void CCapturePokemon::StoreAngleHeightMoveAtSpeedCommand(s32 frames, u16 angle, 
     cos = FX_SinCosTable_[angleIndex + 1];
     x = MUL_FIXED12_ROUNDED(cos, moveSpeed * frames) + GetPosition()->mX >> 0xc;
     y = MUL_FIXED12_ROUNDED(FX_SinCosTable_[angleIndex], moveSpeed * frames) + GetPosition()->mY >> 0xc;
-    command.mArgs.mUnk_00_2[0] = x;
-    command.mArgs.mUnk_00_2[3] = frames;
-    command.mArgs.mUnk_00_2[1] = y;
-    command.mArgs.mUnk_00_2[2] = height;
+    command.mArgs.mHalves[0] = x;
+    command.mArgs.mHalves[3] = frames;
+    command.mArgs.mHalves[1] = y;
+    command.mArgs.mHalves[2] = height;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -445,8 +445,8 @@ void CCapturePokemon::StorePointHeightMoveCommand(s32 x, s32 y, s16 height) {
     s32 isSlowed = (mStatus & CAPTURE_POKEMON_STATUS_SLOWED) != 0;
     command.mTarget = mUnk_08;
     command.mCommand = 7;
-    command.mArgs.mUnk_00_2[0] = x >> 0xc;
-    command.mArgs.mUnk_00_2[1] = y >> 0xc;
+    command.mArgs.mHalves[0] = x >> 0xc;
+    command.mArgs.mHalves[1] = y >> 0xc;
     s32 moveSpeed = speed >> isSlowed;
     s32 diffX = GetPosition()->mX - x;
     if (diffX < 0) {
@@ -462,8 +462,8 @@ void CCapturePokemon::StorePointHeightMoveCommand(s32 x, s32 y, s16 height) {
     if (frames == 0) {
         frames = 1;
     }
-    command.mArgs.mUnk_00_2[3] = frames;
-    command.mArgs.mUnk_00_2[2] = height;
+    command.mArgs.mHalves[3] = frames;
+    command.mArgs.mHalves[2] = height;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -479,8 +479,8 @@ void CCapturePokemon::StorePointHeightMoveAtSpeedCommand(s32 x, s32 y, s32 speed
 
     command.mTarget = mUnk_08;
     command.mCommand = 7;
-    command.mArgs.mUnk_00_2[0] = x >> 0xc;
-    command.mArgs.mUnk_00_2[1] = y >> 0xc;
+    command.mArgs.mHalves[0] = x >> 0xc;
+    command.mArgs.mHalves[1] = y >> 0xc;
     commandManage = gCaptureCommandManage;
     isSlowed = (mStatus & CAPTURE_POKEMON_STATUS_SLOWED) != 0;
     moveSpeed = speed >> isSlowed;
@@ -495,8 +495,8 @@ void CCapturePokemon::StorePointHeightMoveAtSpeedCommand(s32 x, s32 y, s32 speed
     }
     distance.mY = diffY;
     length = FX_Sqrt(distance.LengthSquared());
-    command.mArgs.mUnk_00_2[3] = (s32) ((((s64) length * 0x1000) / moveSpeed)) >> 0xc;
-    command.mArgs.mUnk_00_2[2] = height;
+    command.mArgs.mHalves[3] = (s32) ((((s64) length * 0x1000) / moveSpeed)) >> 0xc;
+    command.mArgs.mHalves[2] = height;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -539,10 +539,10 @@ void CCapturePokemon::StoreRandomJumpCommand(s32 frames, s32 height) {
         } while (goal.PickMoveTarget(GetPosition(), param, moveFrames, moveSpeed, mStatus & 0x80) == FALSE);
     }
     goalY = goal.mY;
-    command.mArgs.mUnk_00_2[0] = goal.mX;
-    command.mArgs.mUnk_00_2[1] = goalY;
-    command.mArgs.mUnk_00_2[3] = moveFrames;
-    command.mArgs.mUnk_00_2[2] = height;
+    command.mArgs.mHalves[0] = goal.mX;
+    command.mArgs.mHalves[1] = goalY;
+    command.mArgs.mHalves[3] = moveFrames;
+    command.mArgs.mHalves[2] = height;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -563,10 +563,10 @@ void CCapturePokemon::StoreAngleJumpCommand(s32 frames, u16 angle, s32 height) {
     cos = FX_SinCosTable_[angleIndex + 1];
     x = MUL_FIXED12_ROUNDED(cos, moveSpeed * frames) + GetPosition()->mX >> 0xc;
     y = MUL_FIXED12_ROUNDED(FX_SinCosTable_[angleIndex], moveSpeed * frames) + GetPosition()->mY >> 0xc;
-    command.mArgs.mUnk_00_2[0] = x;
-    command.mArgs.mUnk_00_2[3] = frames;
-    command.mArgs.mUnk_00_2[1] = y;
-    command.mArgs.mUnk_00_2[2] = height;
+    command.mArgs.mHalves[0] = x;
+    command.mArgs.mHalves[3] = frames;
+    command.mArgs.mHalves[1] = y;
+    command.mArgs.mHalves[2] = height;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -586,8 +586,8 @@ void CCapturePokemon::StorePointJumpCommand(s32 x, s32 y, s32 height) {
     s32 isSlowed = (mStatus & CAPTURE_POKEMON_STATUS_SLOWED) != 0;
     command.mTarget = mUnk_08;
     command.mCommand = 0xa;
-    command.mArgs.mUnk_00_2[0] = x >> 0xc;
-    command.mArgs.mUnk_00_2[1] = y >> 0xc;
+    command.mArgs.mHalves[0] = x >> 0xc;
+    command.mArgs.mHalves[1] = y >> 0xc;
     s32 moveSpeed = speed >> isSlowed;
     s32 diffX = GetPosition()->mX - x;
     if (diffX < 0) {
@@ -603,8 +603,8 @@ void CCapturePokemon::StorePointJumpCommand(s32 x, s32 y, s32 height) {
     if (frames == 0) {
         frames = 1;
     }
-    command.mArgs.mUnk_00_2[3] = frames;
-    command.mArgs.mUnk_00_2[2] = height;
+    command.mArgs.mHalves[3] = frames;
+    command.mArgs.mHalves[2] = height;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -621,9 +621,9 @@ void CCapturePokemon::StoreWarpCommand(s32 x, s32 y) {
     commandManage = gCaptureCommandManage;
     command.mTarget = target;
     command.mCommand = 0xb;
-    command.mArgs.mUnk_00_2[0] = x >> 0xc;
-    command.mArgs.mUnk_00_2[1] = y >> 0xc;
-    command.mArgs.mUnk_00_2[3] = 0x1e;
+    command.mArgs.mHalves[0] = x >> 0xc;
+    command.mArgs.mHalves[1] = y >> 0xc;
+    command.mArgs.mHalves[3] = 0x1e;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -633,8 +633,8 @@ void CCapturePokemon::StoreHeightChangeCommand(s16 height, s32 frames) {
     struct CaptureCommand command;
 
     target = mUnk_08;
-    command.mArgs.mUnk_00_2[3] = frames;
-    command.mArgs.mUnk_00_2[2] = height;
+    command.mArgs.mHalves[3] = frames;
+    command.mArgs.mHalves[2] = height;
     commandManage = gCaptureCommandManage;
     command.mTarget = target;
     command.mCommand = 0xc;
@@ -652,7 +652,7 @@ void CCapturePokemon::StoreSkillPoseCommand() {
     command.mCommand = 0xd;
     command.mTarget = target;
     commandManage = gCaptureCommandManage;
-    command.mArgs.mUnk_00_2[1] = param->mSkillStartFrameCount[0];
+    command.mArgs.mHalves[1] = param->mSkillStartFrameCount[0];
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -694,11 +694,11 @@ void CCapturePokemon::StoreSkillStartCommand(s32 slot, s32 skillArg) {
     }
     command.mTarget = mUnk_08;
     command.mCommand = 0xe;
-    command.mArgs.mUnk_00_3[4] = slot;
-    command.mArgs.mUnk_00_2[1] = skillSlot->mUnk_04;
-    command.mArgs.mUnk_00_2[0] = angle;
-    command.mArgs.mUnk_00_3[5] = MATH_Rand16_i(&gRandContext, 0x100);
-    command.mArgs.mUnk_00_3[6] = skillArg;
+    command.mArgs.mBytes[4] = slot;
+    command.mArgs.mHalves[1] = skillSlot->mUnk_04;
+    command.mArgs.mHalves[0] = angle;
+    command.mArgs.mBytes[5] = MATH_Rand16_i(&gRandContext, 0x100);
+    command.mArgs.mBytes[6] = skillArg;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -712,17 +712,17 @@ void CCapturePokemon::StoreSkillStartFacingCommand(s32 slot, s32 skillArg) {
 
     angle = mFacingAngle;
     target = mUnk_08;
-    command.mArgs.mUnk_00_3[4] = slot;
+    command.mArgs.mBytes[4] = slot;
     command.mCommand = 0xe;
     command.mTarget = target;
     randomValue = gRandContext.mValue;
-    command.mArgs.mUnk_00_2[1] = mSkillSlots[slot].mUnk_04;
-    command.mArgs.mUnk_00_2[0] = angle;
+    command.mArgs.mHalves[1] = mSkillSlots[slot].mUnk_04;
+    command.mArgs.mHalves[0] = angle;
     nextValue = gRandContext.mMultiplier * randomValue + gRandContext.mIncrement;
-    command.mArgs.mUnk_00_3[6] = skillArg;
+    command.mArgs.mBytes[6] = skillArg;
     gRandContext.mValue = nextValue;
     commandManage = gCaptureCommandManage;
-    command.mArgs.mUnk_00_3[5] = (nextValue >> 0x10) * 0x100 >> 0x10;
+    command.mArgs.mBytes[5] = (nextValue >> 0x10) * 0x100 >> 0x10;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -734,7 +734,7 @@ void CCapturePokemon::StoreSkillUseCommand() {
     skillSlot = &mSkillSlots[mActionArg];
     command.mTarget = mUnk_08;
     commandManage = gCaptureCommandManage;
-    command.mArgs.mUnk_00_2[3] = skillSlot->mUnk_06;
+    command.mArgs.mHalves[3] = skillSlot->mUnk_06;
     if ((mStatus & CAPTURE_POKEMON_STATUS_SKILLS_SEALED) != 0) {
         command.mCommand = 0x10;
     } else {
@@ -750,9 +750,9 @@ void CCapturePokemon::StoreSkillAtCommand(s32 x, s32 y) {
 
     skillSlot = &mSkillSlots[mActionArg];
     command.mTarget = mUnk_08;
-    command.mArgs.mUnk_00_2[3] = skillSlot->mUnk_06;
-    command.mArgs.mUnk_00_2[0] = x >> 0xc;
-    command.mArgs.mUnk_00_2[1] = y >> 0xc;
+    command.mArgs.mHalves[3] = skillSlot->mUnk_06;
+    command.mArgs.mHalves[0] = x >> 0xc;
+    command.mArgs.mHalves[1] = y >> 0xc;
     commandManage = gCaptureCommandManage;
     if ((mStatus & CAPTURE_POKEMON_STATUS_SKILLS_SEALED) != 0) {
         command.mCommand = 0x10;
@@ -786,9 +786,9 @@ void CCapturePokemon::StoreSkillAngleMoveCommand(s32 frames, u16 angle, s32 spee
     x = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(angleIndex << 1) + 1], speed * moveFrames) + GetPosition()->mX >> 0xc;
     s32 sin = FX_SinCosTable_[angleIndex * 0x2];
     y = MUL_FIXED12_ROUNDED(sin, speed * moveFrames) + GetPosition()->mY >> 0xc;
-    command.mArgs.mUnk_00_2[0] = x;
-    command.mArgs.mUnk_00_2[3] = moveFrames;
-    command.mArgs.mUnk_00_2[1] = y;
+    command.mArgs.mHalves[0] = x;
+    command.mArgs.mHalves[3] = moveFrames;
+    command.mArgs.mHalves[1] = y;
     commandPtr = &command;
     if ((mStatus & CAPTURE_POKEMON_STATUS_SKILLS_SEALED) != 0) {
         command.mCommand = 0x10;
@@ -806,13 +806,13 @@ void CCapturePokemon::StoreSkillOffsetMoveCommand(s32 offsetX, s32 offsetY) {
 
     command.mTarget = mUnk_08;
     command.mCommand = 0x13;
-    command.mArgs.mUnk_00_2[0] = offsetX + GetPosition()->mX >> 0xc;
-    command.mArgs.mUnk_00_2[1] = offsetY + GetPosition()->mY >> 0xc;
+    command.mArgs.mHalves[0] = offsetX + GetPosition()->mX >> 0xc;
+    command.mArgs.mHalves[1] = offsetY + GetPosition()->mY >> 0xc;
     speed = param->mSpeed;
     offset.mX = offsetX;
     offset.mY = offsetY;
     length = FX_Sqrt(offset.LengthSquared());
-    command.mArgs.mUnk_00_2[3] = (s32) ((((s64) length << 0xc) / speed)) >> 0xc;
+    command.mArgs.mHalves[3] = (s32) ((((s64) length << 0xc) / speed)) >> 0xc;
     if ((mStatus & CAPTURE_POKEMON_STATUS_SKILLS_SEALED) != 0) {
         command.mCommand = 0x10;
     }
@@ -824,11 +824,11 @@ void CCapturePokemon::StoreSkillNowCommand(s32 slot, s32 skillArg, s32 ignoresSe
     struct CaptureCommand command;
 
     command.mTarget = mUnk_08;
-    command.mArgs.mUnk_00_3[4] = slot;
+    command.mArgs.mBytes[4] = slot;
     command.mCommand = 0x15;
-    command.mArgs.mUnk_00_2[1] = 5;
-    command.mArgs.mUnk_00_3[5] = data_020c20bc_inline(0x100);
-    command.mArgs.mUnk_00_3[6] = skillArg;
+    command.mArgs.mHalves[1] = 5;
+    command.mArgs.mBytes[5] = data_020c20bc_inline(0x100);
+    command.mArgs.mBytes[6] = skillArg;
     commandManage = gCaptureCommandManage;
     if ((mStatus & CAPTURE_POKEMON_STATUS_SKILLS_SEALED) != 0 && ignoresSeal == 0) {
         command.mCommand = 0x10;
@@ -845,7 +845,7 @@ void CCapturePokemon::StoreSpecialActionCommand(s32 specialKind) {
     target = mUnk_08;
     command.mTarget = target;
     command.mCommand = 0x19;
-    command.mArgs.mUnk_00_2[0] = specialKind & 0xff;
+    command.mArgs.mHalves[0] = specialKind & 0xff;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -858,8 +858,8 @@ void CCapturePokemon::StoreSpecialWarpCommand(s32 x, s32 y) {
     command.mCommand = 0x1a;
     commandManage = gCaptureCommandManage;
     command.mTarget = target;
-    command.mArgs.mUnk_00_2[0] = x >> 0xc;
-    command.mArgs.mUnk_00_2[1] = y >> 0xc;
+    command.mArgs.mHalves[0] = x >> 0xc;
+    command.mArgs.mHalves[1] = y >> 0xc;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -870,7 +870,7 @@ void CCapturePokemon::StoreDataChangeCommand(s32 changeId) {
 
     commandManage = gCaptureCommandManage;
     target = mUnk_08;
-    command.mArgs.mUnk_00_2[0] = changeId;
+    command.mArgs.mHalves[0] = changeId;
     command.mTarget = target;
     command.mCommand = 0x16;
     commandManage->StoreCommand(&command, 1);
@@ -883,7 +883,7 @@ void CCapturePokemon::StoreBgChangeCommand(s32 bgIndex) {
 
     commandManage = gCaptureCommandManage;
     target = mUnk_08;
-    command.mArgs.mUnk_00_2[0] = bgIndex;
+    command.mArgs.mHalves[0] = bgIndex;
     command.mTarget = target;
     command.mCommand = 0x18;
     commandManage->StoreCommand(&command, 1);
