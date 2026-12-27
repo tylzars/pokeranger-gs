@@ -6,7 +6,7 @@
 
 struct Unk02001fa4;
 class CCaptureUpperResultScreen;
-struct Unkov003_020d8ee0Y;
+struct CaptureLevelUpValues;
 class CCapturePlayer;
 
 // CaptureResultRow.mState
@@ -104,6 +104,6 @@ public:
     /* 2434 */ BOOL mHasLeveledUp;
     /* 2438 */ class CCaptureContext *mContext;
     /* 243c */ class CCapturePlayer *mPlayer;
-    /* 2440 */ struct Unkov003_020d8ee0Y *mLevelUp;
+    /* 2440 */ struct CaptureLevelUpValues *mLevelUp;
     /* 2444 */ BgFiles mBgFiles;
 };

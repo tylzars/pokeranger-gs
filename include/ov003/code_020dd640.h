@@ -57,6 +57,9 @@ struct CapturePlayerEntry;
 #define CAPTURE_STROKE_DRAWING 2
 #define CAPTURE_STROKE_ENDED 3
 #define CAPTURE_STROKE_NONE 0
+#define CAPTURE_POINT_COUNT_RUNNING 0
+#define CAPTURE_POINT_COUNT_LEVEL_UP 1
+#define CAPTURE_POINT_COUNT_DONE 2
 class CCapturePlayer : public CCapturePlayerData {
 public:
     s32 ComputePartyAssistDamage(struct Unkov003_020eb170B *a1);

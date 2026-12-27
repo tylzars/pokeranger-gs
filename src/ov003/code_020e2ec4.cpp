@@ -98,57 +98,57 @@ typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);
 
-void CCapturePlayer::OnPokemonCaptured(CCapturePokemon *a1) {
-    u32 v1;
-    s32 v3;
-    s32 v6;
-    s32 v7;
-    s32 t5;
+void CCapturePlayer::OnPokemonCaptured(CCapturePokemon *pokemon) {
+    u32 chargeLevel;
+    s32 browserNumber;
+    s32 recovery;
+    s32 newGaugeValue;
+    s32 gaugeValue;
 
-    AddEarnedPoints(a1->mUnk_248->mUnk_34);
-    v1 = a1->mUnk_23e;
-    if (mStats.mUnk_4f < v1) {
-        mStats.mUnk_4f = v1;
+    AddEarnedPoints(pokemon->mUnk_248->mUnk_34);
+    chargeLevel = pokemon->mUnk_23e;
+    if (mStats.mUnk_4f < chargeLevel) {
+        mStats.mUnk_4f = chargeLevel;
     }
-    v3 = a1->mUnk_24c->mBrowserNumber;
-    for (s32 v2 = 0; v2 < 8; v2++) {
-        if (v3 == mStats.mUnk_00[v2].mX) {
-            mStats.mUnk_00[v2].mY++;
+    browserNumber = pokemon->mUnk_24c->mBrowserNumber;
+    for (s32 i = 0; i < 8; i++) {
+        if (browserNumber == mStats.mUnk_00[i].mX) {
+            mStats.mUnk_00[i].mY++;
             break;
         }
-        if (mStats.mUnk_00[v2].mX == 0) {
-            mStats.mUnk_00[v2].mX = v3;
-            mStats.mUnk_00[v2].mY = 1;
+        if (mStats.mUnk_00[i].mX == 0) {
+            mStats.mUnk_00[i].mX = browserNumber;
+            mStats.mUnk_00[i].mY = 1;
             break;
         }
     }
-    v6 = mCaptureRecovery;
-    t5 = func_v2();
-    v7 = t5 + v6;
-    if (v7 > func_v4()) {
-        v7 = func_v4();
+    recovery = mCaptureRecovery;
+    gaugeValue = func_v2();
+    newGaugeValue = gaugeValue + recovery;
+    if (newGaugeValue > func_v4()) {
+        newGaugeValue = func_v4();
     }
-    SetGaugeValueAndShow(v7 & 0xff);
+    SetGaugeValueAndShow(newGaugeValue & 0xff);
 }
 
-void CCapturePlayer::AddEarnedPoints(s32 a1) {
-    mEarnedPoints += a1;
+void CCapturePlayer::AddEarnedPoints(s32 points) {
+    mEarnedPoints += points;
 }
 
 void CCapturePlayer::InitResultValues() {
-    s32 v2;
-    struct LevelRow *v3;
-    struct LevelRow *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    u32 v11;
-    s32 v12;
+    s32 points;
+    struct LevelRow *startRow;
+    struct LevelRow *newRow;
+    s32 pointsNeeded;
+    BOOL isLevelUp;
+    s32 pointsFx;
+    s32 neededFx;
+    s32 fullBarFx;
+    u32 pointsLeft;
+    s32 overflow;
 
-    s32 v1 = mUnk_08;
-    if (v1 == 0x63) {
+    s32 level = mUnk_08;
+    if (level == 0x63) {
         mNewLevel = 0x63;
         mNewLevelPoints = 0;
         mNewPointsNeeded = 1;
@@ -158,69 +158,70 @@ void CCapturePlayer::InitResultValues() {
         mPointsBarRate = 0x1000;
         return;
     }
-    v2 = mEarnedPoints + mUnk_04;
-    v3 = gLevelTable.GetEntry(v1);
-    mGaugeMaxBonus = func_v4() - v3->mGaugeMax;
-    v4 = gLevelTable.GetEntry(v1);
-    v5 = v4->mPointsNeeded;
-    v6 = 0;
-    while (v2 >= v5) {
-        v6 = 1;
-        v1 = (v1 + 1) & 0xff;
-        v2 -= v5;
-        v4++;
-        if (v1 == 0x63) {
-            v5 = 1;
-            v2 = 0;
+    points = mEarnedPoints + mUnk_04;
+    startRow = gLevelTable.GetEntry(level);
+    mGaugeMaxBonus = func_v4() - startRow->mGaugeMax;
+    newRow = gLevelTable.GetEntry(level);
+    pointsNeeded = newRow->mPointsNeeded;
+    isLevelUp = FALSE;
+    while (points >= pointsNeeded) {
+        isLevelUp = TRUE;
+        level = (level + 1) & 0xff;
+        points -= pointsNeeded;
+        newRow++;
+        if (level == 0x63) {
+            pointsNeeded = 1;
+            points = 0;
             break;
         }
-        v5 = v4->mPointsNeeded;
+        pointsNeeded = newRow->mPointsNeeded;
     }
     mResultPoints = mEarnedPoints;
-    mNewLevel = v1;
-    mNewLevelPoints = v2;
-    mNewPointsNeeded = v5;
-    mPowerGain = v4->mUnk_06 - v3->mUnk_06;
-    mGaugeMaxGain = v4->mGaugeMax - v3->mGaugeMax;
-    mIsLevelUp = v6;
+    mNewLevel = level;
+    mNewLevelPoints = points;
+    mNewPointsNeeded = pointsNeeded;
+    mPowerGain = newRow->mUnk_06 - startRow->mUnk_06;
+    mGaugeMaxGain = newRow->mGaugeMax - startRow->mGaugeMax;
+    mIsLevelUp = isLevelUp;
     mShownLevelUps = 0;
     mShownPoints = 0;
-    mShownPointsNeeded = v3->mPointsNeeded;
+    mShownPointsNeeded = startRow->mPointsNeeded;
     mShownPowerGain = 0;
     mShownGaugeMaxGain = 0;
     mBarPointsFx = mUnk_04 * 0x1000;
     mCountedPointsFx = 0;
-    v7 = mBarPointsFx;
-    v8 = mShownPointsNeeded * 0x1000;
-    mPointsBarRate = (((s64) v7 * 0x1000) / v8);
-    v9 = mShownPointsNeeded * 0x1000;
-    mPointsPerFrameFx = (((s64) v9 << 0xc) / 0x20000);
-    v11 = mShownPointsNeeded - mUnk_04;
-    v12 = mEarnedPoints >= v11 ? mEarnedPoints - v11 : -1;
-    mOverflowPoints = v12;
+    pointsFx = mBarPointsFx;
+    neededFx = mShownPointsNeeded * 0x1000;
+    mPointsBarRate = (((s64) pointsFx * 0x1000) / neededFx);
+    fullBarFx = mShownPointsNeeded * 0x1000;
+// a full level of points takes 32 calls of UpdatePointCount
+    mPointsPerFrameFx = (((s64) fullBarFx << 0xc) / 0x20000);
+    pointsLeft = mShownPointsNeeded - mUnk_04;
+    overflow = mEarnedPoints >= pointsLeft ? mEarnedPoints - pointsLeft : -1;
+    mOverflowPoints = overflow;
     mUnk_04 = mNewLevelPoints;
     mIsSkipRequested = FALSE;
     mIsResultDone = FALSE;
 }
 
 void CCapturePlayer::SkipPointCount() {
-    struct LevelRow *v1;
-    CPlayerGauge *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+    struct LevelRow *row;
+    CPlayerGauge *gauge;
+    s32 gaugeMax;
+    s32 unused;
+    s32 pointsFx;
+    s32 neededFx;
 
     gLevelTable.GetEntry(mUnk_08);
     mUnk_08 = mNewLevel;
     mUnk_04 = mNewLevelPoints;
-    v1 = gLevelTable.GetEntry(mUnk_08);
+    row = gLevelTable.GetEntry(mUnk_08);
     if (mIsLevelUp != FALSE) {
-        func_v5((v1->mGaugeMax + mGaugeMaxBonus) & 0xff);
-        v3 = func_v4();
-        v2 = mGauge;
-        v2->mGaugeMax = v3;
-        v2->mMaxDigits.SetNumber(v3, TRUE);
+        func_v5((row->mGaugeMax + mGaugeMaxBonus) & 0xff);
+        gaugeMax = func_v4();
+        gauge = mGauge;
+        gauge->mGaugeMax = gaugeMax;
+        gauge->mMaxDigits.SetNumber(gaugeMax, TRUE);
         SetGaugeValueAndShow(func_v4());
     }
     mShownLevelUps = (mIsLevelUp != FALSE) & 0xff;
@@ -228,97 +229,98 @@ void CCapturePlayer::SkipPointCount() {
     mShownPointsNeeded = mNewPointsNeeded;
     mShownPowerGain = mPowerGain;
     mShownGaugeMaxGain = mGaugeMaxGain;
-    v5 = mNewLevelPoints << 0xc;
-    mBarPointsFx = v5;
-    v6 = mShownPointsNeeded << 0xc;
-    mPointsBarRate = (((s64) v5 << 0xc) / v6);
+    pointsFx = mNewLevelPoints << 0xc;
+    mBarPointsFx = pointsFx;
+    neededFx = mShownPointsNeeded << 0xc;
+    mPointsBarRate = (((s64) pointsFx << 0xc) / neededFx);
     if (mUnk_08 == 0x63) {
         mPointsBarRate = 0x1000;
     }
 }
 
 s32 CCapturePlayer::UpdatePointCount() {
-    s32 v1;
-    s32 v2;
-    struct LevelRow *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    struct LevelRow *v10;
-    s32 v11;
-    CPlayerGauge *v12;
-    u32 v13;
-    u32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
+    s32 level;
+    BOOL hasLeveledUp;
+    struct LevelRow *row;
+    s32 unusedFirst;
+    s32 unusedSecond;
+    s32 pointsNeeded;
+    s32 pointsFx;
+    s32 neededFx;
+    s32 nextLevel;
+    struct LevelRow *nextRow;
+    s32 gaugeMax;
+    CPlayerGauge *gauge;
+    u32 overflow;
+    u32 newNeeded;
+    s32 newOverflow;
+    s32 fullBarFx;
+    s32 finalPoints;
+    s32 finalFx;
+    s32 barPointsFx;
+    s32 shownNeededFx;
 
-    v1 = mUnk_08;
-    if (v1 == 0x63) {
-        return 2;
+    level = mUnk_08;
+    if (level == 0x63) {
+        return CAPTURE_POINT_COUNT_DONE;
     }
     if (mEarnedPoints == 0) {
-        return 2;
+        return CAPTURE_POINT_COUNT_DONE;
     }
-    v2 = 0;
-    v3 = gLevelTable.GetEntry(v1);
+    hasLeveledUp = FALSE;
+    row = gLevelTable.GetEntry(level);
     if (mOverflowPoints >= 0) {
         mBarPointsFx = mBarPointsFx + mPointsPerFrameFx;
         mCountedPointsFx = mCountedPointsFx + mPointsPerFrameFx;
-        v6 = mShownPointsNeeded;
-        v7 = mBarPointsFx;
-        v8 = v6 * 0x1000;
-        if (v7 >= v6 << 0xc) {
+        pointsNeeded = mShownPointsNeeded;
+        pointsFx = mBarPointsFx;
+        neededFx = pointsNeeded * 0x1000;
+        if (pointsFx >= pointsNeeded << 0xc) {
             mBarPointsFx = 0;
             mCountedPointsFx = 0;
-            v2 = 1;
-            v9 = mUnk_08 + 1;
-            mUnk_08 = v9;
-            v10 = gLevelTable.GetEntry(v9 & 0xff);
-            func_v5((v10->mGaugeMax + mGaugeMaxBonus) & 0xff);
-            v11 = func_v4();
-            v12 = mGauge;
-            v12->mGaugeMax = v11;
-            v12->mMaxDigits.SetNumber(v11, v2);
+            hasLeveledUp = TRUE;
+            nextLevel = mUnk_08 + 1;
+            mUnk_08 = nextLevel;
+            nextRow = gLevelTable.GetEntry(nextLevel & 0xff);
+            func_v5((nextRow->mGaugeMax + mGaugeMaxBonus) & 0xff);
+            gaugeMax = func_v4();
+            gauge = mGauge;
+            gauge->mGaugeMax = gaugeMax;
+            gauge->mMaxDigits.SetNumber(gaugeMax, hasLeveledUp);
             SetGaugeValueAndShow(func_v4());
             mShownLevelUps = mShownLevelUps + 1;
-            mShownPointsNeeded = v10->mPointsNeeded;
-            mShownPowerGain = mShownPowerGain + (u16) (v10->mUnk_06 - v3->mUnk_06);
-            mShownGaugeMaxGain = mShownGaugeMaxGain + (u16) (v10->mGaugeMax - v3->mGaugeMax);
-            v13 = mOverflowPoints;
-            mEarnedPoints = v13;
-            v14 = mShownPointsNeeded;
-            v15 = v13 > v14 ? v13 - v14 : -1;
-            mOverflowPoints = v15;
-            v16 = mShownPointsNeeded << 0xc;
-            mPointsPerFrameFx = (((s64) v16 << 0xc) / 0x20000);
+            mShownPointsNeeded = nextRow->mPointsNeeded;
+            mShownPowerGain = mShownPowerGain + (u16) (nextRow->mUnk_06 - row->mUnk_06);
+            mShownGaugeMaxGain = mShownGaugeMaxGain + (u16) (nextRow->mGaugeMax - row->mGaugeMax);
+            overflow = mOverflowPoints;
+            mEarnedPoints = overflow;
+            newNeeded = mShownPointsNeeded;
+            newOverflow = overflow > newNeeded ? overflow - newNeeded : -1;
+            mOverflowPoints = newOverflow;
+            fullBarFx = mShownPointsNeeded << 0xc;
+            mPointsPerFrameFx = (((s64) fullBarFx << 0xc) / 0x20000);
             mPointsBarRate = 0x1000;
         } else {
-            mPointsBarRate = (((s64) v7 << 0xc) / v8);
+            mPointsBarRate = (((s64) pointsFx << 0xc) / neededFx);
         }
     } else {
         mBarPointsFx = mBarPointsFx + mPointsPerFrameFx;
         mCountedPointsFx = mCountedPointsFx + mPointsPerFrameFx;
-        v17 = mNewLevelPoints;
-        v18 = v17 << 0xc;
-        if (mBarPointsFx >= v17 << 0xc) {
-            mBarPointsFx = v18;
-            mEarnedPoints = v2;
+        finalPoints = mNewLevelPoints;
+        finalFx = finalPoints << 0xc;
+        if (mBarPointsFx >= finalPoints << 0xc) {
+            mBarPointsFx = finalFx;
+            mEarnedPoints = hasLeveledUp;
         }
-        v19 = mBarPointsFx;
-        v20 = mShownPointsNeeded << 0xc;
-        mPointsBarRate = (((s64) v19 << 0xc) / v20);
+        barPointsFx = mBarPointsFx;
+        shownNeededFx = mShownPointsNeeded << 0xc;
+        mPointsBarRate = (((s64) barPointsFx << 0xc) / shownNeededFx);
     }
     if (mEarnedPoints == 0) {
         mShownPoints = mResultPoints;
     } else {
         mShownPoints = mResultPoints - mEarnedPoints + (mCountedPointsFx >> 0xc);
     }
-    return v2 != 0;
+// true is CAPTURE_POINT_COUNT_LEVEL_UP, false CAPTURE_POINT_COUNT_RUNNING
+    return hasLeveledUp != FALSE;
 }

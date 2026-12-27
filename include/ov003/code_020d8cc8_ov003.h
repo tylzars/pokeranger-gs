@@ -6,7 +6,7 @@
 struct LoadedMessageFile;
 class CCaptureUpperResultScreen;
 class CCaptureUpperPokemonScreen;
-struct Unkov003_020d8ee0Y;
+struct CaptureLevelUpValues;
 
 class CCaptureUpperPokemonScreen : public CUpperScreenBase {
 public:
@@ -22,23 +22,23 @@ public:
     virtual void func_v9();
     virtual void UpdateBeforeVBlank();
 
-    /* 0008 */ struct LoadedMessageFile *mUnk_08;
-    /* 000c */ struct LoadedMessageFile *mUnk_0c;
-    /* 0010 */ struct LoadedMessageFile *mUnk_10;
-    /* 0014 */ struct LoadedMessageFile *mUnk_14;
-    /* 0018 */ struct LoadedMessageFile *mUnk_18;
-    /* 001c */ PokemonDetail mUnk_1c;
-    /* 0054 */ MenuManager mUnk_54;
+    /* 0008 */ struct LoadedMessageFile *mNameMessages;
+    /* 000c */ struct LoadedMessageFile *mAssistKindMessages;
+    /* 0010 */ struct LoadedMessageFile *mFieldMoveMessages;
+    /* 0014 */ struct LoadedMessageFile *mAssistRateMessages;
+    /* 0018 */ struct LoadedMessageFile *mDescriptionMessages;
+    /* 001c */ PokemonDetail mPokemonDetail;
+    /* 0054 */ MenuManager mMenuManager;
     /* 23dc */ u8 pad_23dc[0x4];
-    /* 23e0 */ s32 mUnk_23e0;
+    /* 23e0 */ BOOL mIsDetailInited;
 };
 
-struct Unkov003_020d8ee0Y {
+struct CaptureLevelUpValues {
     /* 00 */ u8 pad_00[0x1e];
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u16 mUnk_28;
-    /* 2a */ u16 mUnk_2a;
-    /* 2c */ s32 mUnk_2c;
+    /* 1e */ u16 mShownLevelUps;
+    /* 20 */ s32 mShownPoints;
+    /* 24 */ s32 mShownPointsNeeded;
+    /* 28 */ u16 mShownPowerGain;
+    /* 2a */ u16 mShownGaugeMaxGain;
+    /* 2c */ s32 mPointsBarRate;
 };

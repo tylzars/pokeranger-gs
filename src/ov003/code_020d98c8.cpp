@@ -45,7 +45,7 @@
 #pragma opt_strength_reduction off
 
 CCaptureUpperPokemonScreen::CCaptureUpperPokemonScreen() {
-    mUnk_23e0 = 0;
+    mIsDetailInited = FALSE;
 }
 
 CCaptureUpperPokemonScreen::~CCaptureUpperPokemonScreen() {}
@@ -53,5 +53,5 @@ CCaptureUpperPokemonScreen::~CCaptureUpperPokemonScreen() {}
 void CCaptureUpperPokemonScreen::OnLoaded() {}
 
 void CCaptureUpperPokemonScreen::InitDisplay() {
-    InitPokemonDetailSubScreen(&mUnk_1c);
+    InitPokemonDetailSubScreen(&mPokemonDetail);
 }

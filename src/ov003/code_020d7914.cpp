@@ -113,7 +113,7 @@ s32 CCaptureUpperResultScreen::LoadScreen() {
                     break;
                 }
                 mPlayer = player;
-                mLevelUp = (struct Unkov003_020d8ee0Y *) &mPlayer->mIsSkipRequested;
+                mLevelUp = (struct CaptureLevelUpValues *) &mPlayer->mIsSkipRequested;
                 InitValues();
                 mMenuManager.Init(1, data_ov003_0211e224->func_ov003_020d4088());
                 mMenuManager.StartLoadMenu(1, 0x1374, 0x2000, 0x2000, 7, 0, 0);
@@ -633,19 +633,19 @@ void CCaptureUpperResultScreen::UpdateLevelUp() {
             levelResult = mPlayer->UpdatePointCount();
             RefreshLevelValues();
             RefreshLevelDisplay();
-            if (levelResult == 0) {
+            if (levelResult == CAPTURE_POINT_COUNT_RUNNING) {
                 return;
             }
             switch (levelResult) {
                 default:
                     return;
-                case 1:
+                case CAPTURE_POINT_COUNT_LEVEL_UP:
                     mStepTimer = 0x3c;
                     gSoundManager.StopSeqArc(0x156, 0);
                     gSoundManager.LoadSeqGroup(0x59);
                     gSoundManager.StartSeq(0x58, 0);
                     return;
-                case 2:
+                case CAPTURE_POINT_COUNT_DONE:
                     gSoundManager.StopSeqArc(0x156, 0);
                     mContext->func_ov003_020d41c8(2);
                     mStep = 3;
@@ -679,14 +679,14 @@ void CCaptureUpperResultScreen::UpdateLevelUp() {
 
 void CCaptureUpperResultScreen::RefreshLevelValues() {
     mLevel = mPlayer->mUnk_08;
-    if (mLevelUp->mUnk_1e != 0) {
+    if (mLevelUp->mShownLevelUps != 0) {
         mHasLeveledUp = TRUE;
     }
-    mGainedPoints = mLevelUp->mUnk_20;
-    mPointsNeeded = mLevelUp->mUnk_24;
-    mPowerGain = mLevelUp->mUnk_28;
-    mGaugeMaxGain = mLevelUp->mUnk_2a;
-    mPointsBarRate = mLevelUp->mUnk_2c;
+    mGainedPoints = mLevelUp->mShownPoints;
+    mPointsNeeded = mLevelUp->mShownPointsNeeded;
+    mPowerGain = mLevelUp->mShownPowerGain;
+    mGaugeMaxGain = mLevelUp->mShownGaugeMaxGain;
+    mPointsBarRate = mLevelUp->mPointsBarRate;
 }
 
 void CCaptureUpperResultScreen::RefreshLevelDisplay() {

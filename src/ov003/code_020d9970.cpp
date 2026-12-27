@@ -33,28 +33,28 @@
 #include "main/code_02012214.h"
 
 void CCaptureUpperPokemonScreen::InitScreen() {
-    mUnk_08 = gMessageFiles.FindOrLoad(0x100010c);
-    mUnk_0c = gMessageFiles.FindOrLoad(0x1000106);
-    mUnk_10 = gMessageFiles.FindOrLoad(0x1000108);
-    mUnk_14 = gMessageFiles.FindOrLoad(0x1000109);
-    mUnk_18 = gMessageFiles.FindOrLoad(0x100003d);
-    mUnk_54.Init(1, data_ov003_0211e224->func_ov003_020d4088());
-    mUnk_23e0 = 0;
+    mNameMessages = gMessageFiles.FindOrLoad(0x100010c);
+    mAssistKindMessages = gMessageFiles.FindOrLoad(0x1000106);
+    mFieldMoveMessages = gMessageFiles.FindOrLoad(0x1000108);
+    mAssistRateMessages = gMessageFiles.FindOrLoad(0x1000109);
+    mDescriptionMessages = gMessageFiles.FindOrLoad(0x100003d);
+    mMenuManager.Init(1, data_ov003_0211e224->func_ov003_020d4088());
+    mIsDetailInited = FALSE;
 }
 
 s32 CCaptureUpperPokemonScreen::LoadScreen() {
     CCaptureUpperPokemonScreen *self = this;
-    if (self->mUnk_23e0 == 0) {
-        if (self->mUnk_08->TryFinishLoad() != 0 && self->mUnk_0c->TryFinishLoad() != 0 &&
-            self->mUnk_10->TryFinishLoad() != 0 && self->mUnk_14->TryFinishLoad() != 0 &&
-            self->mUnk_18->TryFinishLoad() != 0) {
-            SetPokemonDetailMenuManager(&self->mUnk_1c, &self->mUnk_54);
-            self->mUnk_1c.Init();
-            self->mUnk_23e0 = 1;
+    if (self->mIsDetailInited == FALSE) {
+        if (self->mNameMessages->TryFinishLoad() != 0 && self->mAssistKindMessages->TryFinishLoad() != 0 &&
+            self->mFieldMoveMessages->TryFinishLoad() != 0 && self->mAssistRateMessages->TryFinishLoad() != 0 &&
+            self->mDescriptionMessages->TryFinishLoad() != 0) {
+            SetPokemonDetailMenuManager(&self->mPokemonDetail, &self->mMenuManager);
+            self->mPokemonDetail.Init();
+            self->mIsDetailInited = TRUE;
         }
         return 0;
     }
-    return self->mUnk_1c.AdvanceLoad();
+    return self->mPokemonDetail.AdvanceLoad();
 }
 
 void CCaptureUpperPokemonScreen::ReleaseScreen() {
@@ -67,28 +67,28 @@ void CCaptureUpperPokemonScreen::ReleaseScreen() {
     gMessageFiles.Unload(0x100003d);
     index = 0;
     do {
-        (&mUnk_08)[index] = NULL;
+        (&mNameMessages)[index] = NULL;
         index++;
     } while (index < 5);
-    NopPokemonDetail(&mUnk_1c, 0);
-    mUnk_54.Release();
+    NopPokemonDetail(&mPokemonDetail, 0);
+    mMenuManager.Release();
 }
 
 s32 CCaptureUpperPokemonScreen::UpdateScreen() {
-    mUnk_54.Update(0x1000);
+    mMenuManager.Update(0x1000);
     return -2;
 }
 
 void CCaptureUpperPokemonScreen::DrawScreen() {
-    mUnk_54.Draw();
+    mMenuManager.Draw();
 }
 
 void CCaptureUpperPokemonScreen::func_v9() {
-    mUnk_54.NopMenuManager();
+    mMenuManager.NopMenuManager();
 }
 
 void CCaptureUpperPokemonScreen::UpdateBeforeVBlank() {
-    mUnk_54.ArrangeText();
+    mMenuManager.ArrangeText();
 }
 
 void CapturePartyList::InitFromCapture() {
