@@ -23,628 +23,679 @@
 #include "main/code_0205c000.h"
 #include "ov002/code_0211e628.h"
 
-ScriptSyscallFunc data_ov002_02125e74[90] = {
-    (ScriptSyscallFunc) func_ov002_0211db14, (ScriptSyscallFunc) func_ov002_0211db38,
-    (ScriptSyscallFunc) func_ov002_0211db4c, (ScriptSyscallFunc) func_ov002_0211db90,
-    (ScriptSyscallFunc) func_ov002_0211dbb0, (ScriptSyscallFunc) func_ov002_0211dcb4,
-    (ScriptSyscallFunc) func_ov002_0211dd18, (ScriptSyscallFunc) func_ov002_0211dc1c,
-    (ScriptSyscallFunc) func_ov002_0211dc44, (ScriptSyscallFunc) func_ov002_0211dd74,
-    (ScriptSyscallFunc) func_ov002_0211dd9c, (ScriptSyscallFunc) func_ov002_0211ddd0,
-    (ScriptSyscallFunc) func_ov002_0211de58, (ScriptSyscallFunc) func_ov002_0211de74,
-    (ScriptSyscallFunc) func_ov002_0211de84, (ScriptSyscallFunc) func_ov002_0211dfe0,
-    (ScriptSyscallFunc) func_ov002_0211e000, (ScriptSyscallFunc) func_ov002_0211e024,
-    (ScriptSyscallFunc) func_ov002_0211e048, (ScriptSyscallFunc) func_ov002_0211e06c,
-    (ScriptSyscallFunc) func_ov002_0211e090, (ScriptSyscallFunc) func_ov002_0211e0d0,
-    (ScriptSyscallFunc) func_ov002_0211e108, (ScriptSyscallFunc) func_ov002_0211e128,
-    (ScriptSyscallFunc) func_ov002_0211e148, (ScriptSyscallFunc) func_ov002_0211e168,
-    (ScriptSyscallFunc) func_ov002_0211e1a0, (ScriptSyscallFunc) func_ov002_0211e1d8,
-    (ScriptSyscallFunc) func_ov002_0211e224, (ScriptSyscallFunc) func_ov002_0211e270,
-    (ScriptSyscallFunc) func_ov002_0211e2b0, (ScriptSyscallFunc) func_ov002_0211e2f0,
-    (ScriptSyscallFunc) func_ov002_0211e324, (ScriptSyscallFunc) func_ov002_0211e350,
-    (ScriptSyscallFunc) func_ov002_0211e384, (ScriptSyscallFunc) func_ov002_0211e3cc,
-    (ScriptSyscallFunc) func_ov002_0211e414, (ScriptSyscallFunc) func_ov002_0211e448,
-    (ScriptSyscallFunc) func_ov002_0211e47c, (ScriptSyscallFunc) func_ov002_0211e4b0,
-    (ScriptSyscallFunc) func_ov002_0211e4c4, (ScriptSyscallFunc) func_ov002_0211e4e8,
-    (ScriptSyscallFunc) func_ov002_0211e540, (ScriptSyscallFunc) func_ov002_0211e590,
-    (ScriptSyscallFunc) func_ov002_0211e5b0, (ScriptSyscallFunc) func_ov002_0211e5d0,
-    (ScriptSyscallFunc) func_ov002_0211e5ec, (ScriptSyscallFunc) func_ov002_0211e608,
-    (ScriptSyscallFunc) func_ov002_0211e618, (ScriptSyscallFunc) func_ov002_0211e628,
-    (ScriptSyscallFunc) func_ov002_0211e680, (ScriptSyscallFunc) func_ov002_0211e698,
-    (ScriptSyscallFunc) func_ov002_0211e6a8, (ScriptSyscallFunc) func_ov002_0211e6b8,
-    (ScriptSyscallFunc) func_ov002_0211e70c, (ScriptSyscallFunc) func_ov002_0211e778,
-    (ScriptSyscallFunc) func_ov002_0211e788, (ScriptSyscallFunc) func_ov002_0211e798,
-    (ScriptSyscallFunc) func_ov002_0211e7b0, (ScriptSyscallFunc) func_ov002_0211e7bc,
-    (ScriptSyscallFunc) func_ov002_0211e7d4, (ScriptSyscallFunc) func_ov002_0211db60,
-    (ScriptSyscallFunc) func_ov002_0211db80, (ScriptSyscallFunc) func_ov002_0211e7e0,
-    (ScriptSyscallFunc) func_ov002_0211e7f4, (ScriptSyscallFunc) func_ov002_0211e80c,
-    (ScriptSyscallFunc) func_ov002_0211e8e8, (ScriptSyscallFunc) func_ov002_0211e8a0,
-    (ScriptSyscallFunc) func_ov002_0211e888, (ScriptSyscallFunc) func_ov002_0211e8f8,
-    (ScriptSyscallFunc) func_ov002_0211e914, (ScriptSyscallFunc) func_ov002_0211e924,
-    (ScriptSyscallFunc) func_ov002_0211e948, (ScriptSyscallFunc) func_ov002_0211e958,
-    (ScriptSyscallFunc) func_ov002_0211e96c, (ScriptSyscallFunc) func_ov002_0211dab4,
-    (ScriptSyscallFunc) func_ov002_0211e9a4, (ScriptSyscallFunc) func_ov002_0211e9b8,
-    (ScriptSyscallFunc) func_ov002_0211e9c8, (ScriptSyscallFunc) func_ov002_0211ea04,
-    (ScriptSyscallFunc) func_ov002_0211ea54, (ScriptSyscallFunc) func_ov002_0211ea6c,
-    (ScriptSyscallFunc) func_ov002_0211ea8c, (ScriptSyscallFunc) func_ov002_0211eaa0,
-    (ScriptSyscallFunc) func_ov002_0211eab4, (ScriptSyscallFunc) func_ov002_0211ead4,
-    (ScriptSyscallFunc) func_ov002_0211eaec, (ScriptSyscallFunc) func_ov002_0211eb20,
-    (ScriptSyscallFunc) func_ov002_0211eb3c, (ScriptSyscallFunc) func_ov002_0211eb10,
+ScriptSyscallFunc gWildPokemonSyscalls[90] = {
+    (ScriptSyscallFunc) SetPokemonActKindSyscall,
+    (ScriptSyscallFunc) GetPokemonActKindSyscall,
+    (ScriptSyscallFunc) GetPokemonStartActKindSyscall,
+    (ScriptSyscallFunc) StartPokemonWaitSyscall,
+    (ScriptSyscallFunc) MovePokemonSyscall,
+    (ScriptSyscallFunc) MovePokemonToPointSyscall,
+    (ScriptSyscallFunc) MovePokemonBySpeedSyscall,
+    (ScriptSyscallFunc) ShortJumpPokemonSyscall,
+    (ScriptSyscallFunc) DropPokemonToHeightSyscall,
+    (ScriptSyscallFunc) StopPokemonSyscall,
+    (ScriptSyscallFunc) StartPokemonWaitFacingSyscall,
+    (ScriptSyscallFunc) FacePokemonToPlayerSyscall,
+    (ScriptSyscallFunc) ShowPokemonIconSyscall,
+    (ScriptSyscallFunc) IsPokemonActionDoneSyscall,
+    (ScriptSyscallFunc) RoamOrWaitPokemonSyscall,
+    (ScriptSyscallFunc) StartPokemonAnimSequenceSyscall,
+    (ScriptSyscallFunc) StartPokemonAimSyscall,
+    (ScriptSyscallFunc) StartPokemonChargeSyscall,
+    (ScriptSyscallFunc) JumpPokemonToPlayerSyscall,
+    (ScriptSyscallFunc) StartPokemonJumpAttackSyscall,
+    (ScriptSyscallFunc) JumpPokemonToPointSyscall,
+    (ScriptSyscallFunc) StartPokemonPointJumpAttackSyscall,
+    (ScriptSyscallFunc) StartPokemonRunawaySyscall,
+    (ScriptSyscallFunc) StartPokemonFleeWatchSyscall,
+    (ScriptSyscallFunc) StartPokemonWanderSyscall,
+    (ScriptSyscallFunc) StartPokemonPlayerAngleAnimSyscall,
+    (ScriptSyscallFunc) StartPokemonPlayerSkillSyscall,
+    (ScriptSyscallFunc) StartPokemonPointAngleAnimSyscall,
+    (ScriptSyscallFunc) StartPokemonPointSkillSyscall,
+    (ScriptSyscallFunc) StartPokemonAngleAnimSyscall,
+    (ScriptSyscallFunc) StartPokemonAngleSkillSyscall,
+    (ScriptSyscallFunc) StartPokemonFlyBySyscall,
+    (ScriptSyscallFunc) GetPokemonDistanceToPointSyscall,
+    (ScriptSyscallFunc) FindPlayerInSightSyscall,
+    (ScriptSyscallFunc) FindPlayerInSightAroundSelfSyscall,
+    (ScriptSyscallFunc) FindPlayerInSightFromEffectSyscall,
+    (ScriptSyscallFunc) FindPlayerInNearSightSyscall,
+    (ScriptSyscallFunc) FindPlayerInOtherSightSyscall,
+    (ScriptSyscallFunc) FindNearestPlayerSyscall,
+    (ScriptSyscallFunc) HasHighRideScoreSyscall,
+    (ScriptSyscallFunc) SetPokemonAnimSyscall,
+    (ScriptSyscallFunc) GetPokemonDistanceToPlayerSyscall,
+    (ScriptSyscallFunc) GetPokemonAngleToPlayerSyscall,
+    (ScriptSyscallFunc) GetPlayerXByIndexSyscall,
+    (ScriptSyscallFunc) GetPlayerYByIndexSyscall,
+    (ScriptSyscallFunc) GetPokemonXSyscall,
+    (ScriptSyscallFunc) GetPokemonYSyscall,
+    (ScriptSyscallFunc) SetPokemonTargetPlayerSyscall,
+    (ScriptSyscallFunc) GetPokemonTargetPlayerSyscall,
+    (ScriptSyscallFunc) func_ov002_0211e628,
+    (ScriptSyscallFunc) func_ov002_0211e680,
+    (ScriptSyscallFunc) func_ov002_0211e698,
+    (ScriptSyscallFunc) func_ov002_0211e6a8,
+    (ScriptSyscallFunc) func_ov002_0211e6b8,
+    (ScriptSyscallFunc) func_ov002_0211e70c,
+    (ScriptSyscallFunc) func_ov002_0211e778,
+    (ScriptSyscallFunc) func_ov002_0211e788,
+    (ScriptSyscallFunc) func_ov002_0211e798,
+    (ScriptSyscallFunc) func_ov002_0211e7b0,
+    (ScriptSyscallFunc) func_ov002_0211e7bc,
+    (ScriptSyscallFunc) func_ov002_0211e7d4,
+    (ScriptSyscallFunc) SetPokemonFacingAngleSyscall,
+    (ScriptSyscallFunc) GetPokemonFacingAngleSyscall,
+    (ScriptSyscallFunc) func_ov002_0211e7e0,
+    (ScriptSyscallFunc) func_ov002_0211e7f4,
+    (ScriptSyscallFunc) func_ov002_0211e80c,
+    (ScriptSyscallFunc) func_ov002_0211e8e8,
+    (ScriptSyscallFunc) func_ov002_0211e8a0,
+    (ScriptSyscallFunc) func_ov002_0211e888,
+    (ScriptSyscallFunc) func_ov002_0211e8f8,
+    (ScriptSyscallFunc) func_ov002_0211e914,
+    (ScriptSyscallFunc) func_ov002_0211e924,
+    (ScriptSyscallFunc) func_ov002_0211e948,
+    (ScriptSyscallFunc) func_ov002_0211e958,
+    (ScriptSyscallFunc) func_ov002_0211e96c,
+    (ScriptSyscallFunc) GetPokemonWaitFramesSyscall,
+    (ScriptSyscallFunc) func_ov002_0211e9a4,
+    (ScriptSyscallFunc) func_ov002_0211e9b8,
+    (ScriptSyscallFunc) func_ov002_0211e9c8,
+    (ScriptSyscallFunc) func_ov002_0211ea04,
+    (ScriptSyscallFunc) func_ov002_0211ea54,
+    (ScriptSyscallFunc) func_ov002_0211ea6c,
+    (ScriptSyscallFunc) func_ov002_0211ea8c,
+    (ScriptSyscallFunc) func_ov002_0211eaa0,
+    (ScriptSyscallFunc) func_ov002_0211eab4,
+    (ScriptSyscallFunc) func_ov002_0211ead4,
+    (ScriptSyscallFunc) func_ov002_0211eaec,
+    (ScriptSyscallFunc) func_ov002_0211eb20,
+    (ScriptSyscallFunc) func_ov002_0211eb3c,
+    (ScriptSyscallFunc) func_ov002_0211eb10,
 };
 
-s32 func_ov002_0211d97c(s32 *a0) {
-    gSaveData.GetSaveValue_inline()->mUnk_1dfe = *a0;
+s32 SetScriptByteSyscall(s32 *args) {
+    gSaveData.GetSaveValue_inline()->mUnk_1dfe = *args;
     return 0;
 }
 
-s32 func_ov002_0211d9a4(void) {
+s32 GetOtherScriptByteSyscall(void) {
     return gSaveData.GetSaveValue_inline()->mUnk_1dff;
 }
 
-s32 func_ov002_0211d9c4(s32 *a0) {
-    gSaveData.GetSaveValue_inline()->mUnk_1dff = *a0;
+s32 SetOtherScriptByteSyscall(s32 *args) {
+    gSaveData.GetSaveValue_inline()->mUnk_1dff = *args;
     return 0;
 }
 
-s32 func_ov002_0211d9ec(void) {
-    struct Unkov026_020df464 *v1;
-    s32 v2;
+s32 ClearJumpPointNoButtonSyscall(void) {
+    struct Unkov026_020df464 *block;
+    s32 wordOffset;
 
-    v1 = gSaveData.mBlock;
-    v2 = gSaveData.mWordOffset;
-    v1->mUnk_00[v2] = v1->mUnk_00[v2] & ~0x80;
+    block = gSaveData.mBlock;
+    wordOffset = gSaveData.mWordOffset;
+    block->mUnk_00[wordOffset] = block->mUnk_00[wordOffset] & ~0x80;
     return 0;
 }
 
-s32 func_ov002_0211da10(s32 *a0) {
-    gSaveData.GetSaveValue_inline()->mUnk_18c4 = *a0;
+s32 SetRangerNetSaveByteSyscall(s32 *args) {
+    gSaveData.GetSaveValue_inline()->mUnk_18c4 = *args;
     return 0;
 }
 
-s32 func_ov002_0211da38(void) {
+s32 GetRangerNetSaveByteSyscall(void) {
     return gSaveData.mBlock->mUnk_18c4[gSaveData.mWordOffset].mUnk_00;
 }
 
-s32 func_ov002_0211da58(void) {
+s32 GetStoredMultiQuestStateSyscall(void) {
     return gSaveData.mBlock->mUnk_1def[gSaveData.mWordOffset].mUnk_00;
 }
 
-s32 func_ov002_0211da78(void) {
+s32 GetFieldPlayerCount(void) {
     return gFieldContext->GetPlayerCount();
 }
 
-CFieldPlayer *func_ov002_0211da90(s32 a0) {
-    return gFieldContext->GetPlayer(a0);
+CFieldPlayer *GetFieldPlayer(s32 playerIndex) {
+    return gFieldContext->GetPlayer(playerIndex);
 }
 
-s32 func_ov002_0211dab4(CFieldWildPokemon **a0, s32 a1) {
-    PokeParam *v1;
-    s32 v3;
-    s32 v2;
+s32 GetPokemonWaitFramesSyscall(CFieldWildPokemon **args, s32 argCount) {
+    PokeParam *param;
+    s32 waitFrames;
+    s32 randomFrames;
 
-    v1 = (*a0)->mPokeParam;
-    v2 = v1->mWaitRandomFrameCount;
-    v3 = v1->mWaitFrameCount;
-    if (v2 != 0) {
-        v2 = MATH_Rand16_i(&gRandContext, v2);
+    param = (*args)->mPokeParam;
+    randomFrames = param->mWaitRandomFrameCount;
+    waitFrames = param->mWaitFrameCount;
+    if (randomFrames != 0) {
+        randomFrames = MATH_Rand16_i(&gRandContext, randomFrames);
     }
-    return v3 + v2;
+    return waitFrames + randomFrames;
 }
 
-s32 func_ov002_0211db14(struct Unkov002_0211db14Z *a0) {
-    CFieldWildPokemon *v1;
-    s32 v2;
+s32 SetPokemonActKindSyscall(struct PokemonActKindSyscallArgs *args) {
+    CFieldWildPokemon *pokemon;
+    s32 actKind;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    if (v1 != 0) {
-        v1->SetActKind(v2);
-    }
-    return 0;
-}
-
-s32 func_ov002_0211db38(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
-
-    v1 = *a0;
-    return v1 ? v1->mActKind : 0;
-}
-
-s32 func_ov002_0211db4c(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
-
-    v1 = *a0;
-    return v1 ? v1->mStartActKind : 0;
-}
-
-s32 func_ov002_0211db60(struct Unkov002_0211db60Z *a0) {
-    a0->mUnk_00->SetFacingAngle((u16) a0->mUnk_04);
-    return 0;
-}
-
-s32 func_ov002_0211db80(CFieldWildPokemon **a0) {
-    return (*a0)->mFacingAngle;
-}
-
-s32 func_ov002_0211db90(struct Unkov002_0211de58 *a0) {
-    CFieldWildPokemon *v1;
-
-    v1 = a0->mUnk_00;
-    v1->StartWait(a0->mUnk_04);
-    return 0;
-}
-
-s32 func_ov002_0211dbb0(struct Unkov002_0211dbb0 *a0) {
-    CFieldWildPokemon *v1;
-    s32 v2;
-    Vec2 sp0;
-
-    v1 = a0->mUnk_00;
-    s32 tV4 = a0->mUnk_08;
-    v2 = a0->mUnk_0c;
-    sp0.mX = a0->mUnk_04;
-    sp0.mY = tV4;
-    if (v1) {
-        v1->SetFacingMode(1, 0);
-        v1->SetAnim(2, 0);
-        v1->StartMoveByFrames(&sp0, v2);
+    pokemon = args->mPokemon;
+    actKind = args->mNewActKind;
+    if (pokemon != NULL) {
+        pokemon->SetActKind(actKind);
     }
     return 0;
 }
 
-s32 func_ov002_0211dc1c(struct Unkov002_0211dbb0 *a0) {
-    CFieldWildPokemon *v1;
+s32 GetPokemonActKindSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = a0->mUnk_00;
-    func_ov002_0211dbb0(a0);
-    v1->StartAction(POKEMON_ACTION_SHORT_JUMP);
+    pokemon = *args;
+    return pokemon ? pokemon->mActKind : 0;
+}
+
+s32 GetPokemonStartActKindSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
+
+    pokemon = *args;
+    return pokemon ? pokemon->mStartActKind : 0;
+}
+
+s32 SetPokemonFacingAngleSyscall(struct PokemonAngleSyscallArgs *args) {
+    args->mPokemon->SetFacingAngle((u16) args->mAngle);
     return 0;
 }
 
-struct Unkov002_0211dc44 {
-    /* 00 */ CFieldWildPokemon *mUnk_00;
-    /* 04 */ s32 mUnk_04;
+s32 GetPokemonFacingAngleSyscall(CFieldWildPokemon **args) {
+    return (*args)->mFacingAngle;
+}
+
+s32 StartPokemonWaitSyscall(struct PokemonValueSyscallArgs *args) {
+    CFieldWildPokemon *pokemon;
+
+    pokemon = args->mPokemon;
+    pokemon->StartWait(args->mValue);
+    return 0;
+}
+
+s32 MovePokemonSyscall(struct PokemonMoveSyscallArgs *args) {
+    CFieldWildPokemon *pokemon;
+    s32 frameCount;
+    Vec2 goal;
+
+    pokemon = args->mPokemon;
+    s32 goalY = args->mY;
+    frameCount = args->mFramesOrSpeed;
+    goal.mX = args->mX;
+    goal.mY = goalY;
+    if (pokemon) {
+        pokemon->SetFacingMode(1, NULL);
+        pokemon->SetAnim(2, FALSE);
+        pokemon->StartMoveByFrames(&goal, frameCount);
+    }
+    return 0;
+}
+
+s32 ShortJumpPokemonSyscall(struct PokemonMoveSyscallArgs *args) {
+    CFieldWildPokemon *pokemon;
+
+    pokemon = args->mPokemon;
+    MovePokemonSyscall(args);
+    pokemon->StartAction(POKEMON_ACTION_SHORT_JUMP);
+    return 0;
+}
+
+struct PokemonDropSyscallArgs {
+    /* 00 */ CFieldWildPokemon *mPokemon;
+    /* 04 */ s32 mHeight;
 };
 
-s32 func_ov002_0211dc44(struct Unkov002_0211dc44 *a0) {
-    CFieldWildPokemon *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 DropPokemonToHeightSyscall(struct PokemonDropSyscallArgs *args) {
+    CFieldWildPokemon *pokemon;
+    s32 height;
+    s32 heightChange;
+    s32 gravity;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    v3 = (v2 << 0xc) - (v1->mHeightMotion.mBaseHeight + v1->mHeightMotion.mOffset);
-    v4 = v1->mPokeParam->mGravity;
-    v1->mHeightMotion.StartFall(v2 << 0xc, FX_Sqrt((((s64) v3 << 0xc) / v4)) >> 0xc);
-    v1->StartAction(POKEMON_ACTION_FALL);
+    pokemon = args->mPokemon;
+    height = args->mHeight;
+    heightChange = (height << 0xc) - (pokemon->mHeightMotion.mBaseHeight + pokemon->mHeightMotion.mOffset);
+    gravity = pokemon->mPokeParam->mGravity;
+    pokemon->mHeightMotion.StartFall(height << 0xc, FX_Sqrt((((s64) heightChange << 0xc) / gravity)) >> 0xc);
+    pokemon->StartAction(POKEMON_ACTION_FALL);
     return 0;
 }
 
-s32 func_ov002_0211dcb4(struct Unkov002_0211dcb4 *a0) {
-    CFieldWildPokemon *v1;
-    s32 v2;
-    Vec2 sp0;
+s32 MovePokemonToPointSyscall(struct PokemonPointSyscallArgs *args) {
+    CFieldWildPokemon *pokemon;
+    s32 goalY;
+    Vec2 goal;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_08;
-    sp0.mX = a0->mUnk_04;
-    sp0.mY = v2;
-    if (v1) {
-        v1->SetFacingMode(1, 0);
-        v1->SetAnim(2, 0);
-        v1->MoveToPoint(&sp0);
+    pokemon = args->mPokemon;
+    goalY = args->mY;
+    goal.mX = args->mX;
+    goal.mY = goalY;
+    if (pokemon) {
+        pokemon->SetFacingMode(1, NULL);
+        pokemon->SetAnim(2, FALSE);
+        pokemon->MoveToPoint(&goal);
     }
     return 0;
 }
 
-s32 func_ov002_0211dd18(struct Unkov002_0211dbb0 *a0) {
-    CFieldWildPokemon *v1;
-    s32 v2;
-    Vec2 sp0;
+s32 MovePokemonBySpeedSyscall(struct PokemonMoveSyscallArgs *args) {
+    CFieldWildPokemon *pokemon;
+    s32 speed;
+    Vec2 goal;
 
-    v1 = a0->mUnk_00;
-    s32 tV4 = a0->mUnk_08;
-    v2 = a0->mUnk_0c;
-    sp0.mX = a0->mUnk_04;
-    sp0.mY = tV4;
-    if (v1) {
-        v1->SetFacingMode(1, 0);
-        v1->StartMoveToPointAtSpeed(&sp0, v2);
+    pokemon = args->mPokemon;
+    s32 goalY = args->mY;
+    speed = args->mFramesOrSpeed;
+    goal.mX = args->mX;
+    goal.mY = goalY;
+    if (pokemon) {
+        pokemon->SetFacingMode(1, NULL);
+        pokemon->StartMoveToPointAtSpeed(&goal, speed);
     }
     return 0;
 }
 
-s32 func_ov002_0211dd74(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
+s32 StopPokemonSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = *a0;
-    if (v1) {
-        v1->StartWait(0);
+    pokemon = *args;
+    if (pokemon) {
+        pokemon->StartWait(0);
     }
     return 0;
 }
 
-s32 func_ov002_0211dd9c(struct Unkov002_0211de58 *a0) {
-    CFieldWildPokemon *v1;
+s32 StartPokemonWaitFacingSyscall(struct PokemonValueSyscallArgs *args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = a0->mUnk_00;
-    if (v1) {
-        v1->StartWaitFacing((u16) a0->mUnk_04);
+    pokemon = args->mPokemon;
+    if (pokemon) {
+        pokemon->StartWaitFacing((u16) args->mValue);
     }
     return 0;
 }
 
-struct Unkov002_0211ddd0 {
-    /* 00 */ CFieldWildPokemon *mUnk_00;
-    /* 04 */ s32 mUnk_04;
+struct PokemonFaceSyscallArgs {
+    /* 00 */ CFieldWildPokemon *mPokemon;
+    /* 04 */ s32 mPlayerIndex;
 };
 
-s32 func_ov002_0211ddd0(struct Unkov002_0211ddd0 *a0) {
-    CFieldWildPokemon *v1;
-    s32 v2;
-    CActor *v3;
-    Vec2 *v4;
-    Vec2 *v5;
+s32 FacePokemonToPlayerSyscall(struct PokemonFaceSyscallArgs *args) {
+    CFieldWildPokemon *pokemon;
+    s32 playerIndex;
+    CActor *player;
+    Vec2 *position;
+    Vec2 *playerPosition;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    if (v2 < 0) {
+    pokemon = args->mPokemon;
+    playerIndex = args->mPlayerIndex;
+    if (playerIndex < 0) {
         return 0;
     }
-    v3 = func_ov002_0211da90(v2);
-    if (v3 && v3->mEnabled != 0) {
-        v4 = v1->GetPosition();
-        v5 = v3->GetPosition();
-        v1->StartWaitFacing(FX_Atan2Idx(v5->mY - v4->mY, v5->mX - v4->mX));
+    player = GetFieldPlayer(playerIndex);
+    if (player && player->mEnabled != FALSE) {
+        position = pokemon->GetPosition();
+        playerPosition = player->GetPosition();
+        pokemon->StartWaitFacing(FX_Atan2Idx(playerPosition->mY - position->mY, playerPosition->mX - position->mX));
     }
     return 0;
 }
 
-s32 func_ov002_0211de58(struct Unkov002_0211de58 *a0) {
-    a0->mUnk_00->ShowIconForCode(a0->mUnk_04 & 0xff);
+s32 ShowPokemonIconSyscall(struct PokemonValueSyscallArgs *args) {
+    args->mPokemon->ShowIconForCode(args->mValue & 0xff);
     return 0;
 }
 
-void func_ov002_0211de74(CFieldWildPokemon **a0) {
-    (*a0)->IsActionDone();
+void IsPokemonActionDoneSyscall(CFieldWildPokemon **args) {
+    (*args)->IsActionDone();
 }
 
-s32 func_ov002_0211de84(CFieldWildPokemon **a0, s32 a1) {
-    Vec2 *v14;
-    u16 v15;
+s32 RoamOrWaitPokemonSyscall(CFieldWildPokemon **args, s32 argCount) {
+    Vec2 *position;
+    u16 angle;
 
-    CFieldWildPokemon *v1 = *a0;
+    CFieldWildPokemon *pokemon = *args;
     if (MATH_Rand16_i(&gRandContext, 2) == 1) {
-        v1->StartWait(func_ov002_0211dab4(a0, a1));
+        pokemon->StartWait(GetPokemonWaitFramesSyscall(args, argCount));
         return 0;
     }
-    s32 v5 = v1->mPokeParam->mRoamRadius;
-    Unk020031acB sp0(v1->mRoamCenter);
-    if (v5 != 0) {
-        sp0.mX += (MATH_Rand16_i(&gRandContext, v5 << 1) - v5) << 0xc;
-        sp0.mY += (MATH_Rand16_i(&gRandContext, v5 << 1) - v5) << 0xc;
+    s32 radius = pokemon->mPokeParam->mRoamRadius;
+    Unk020031acB goal(pokemon->mRoamCenter);
+    if (radius != 0) {
+        goal.mX += (MATH_Rand16_i(&gRandContext, radius << 1) - radius) << 0xc;
+        goal.mY += (MATH_Rand16_i(&gRandContext, radius << 1) - radius) << 0xc;
     }
-    v14 = v1->GetPosition();
-    v15 = FX_Atan2Idx(sp0.mY - v14->mY, sp0.mX - v14->mX);
-    v1->mMoveAngle = v15;
-    v1->SetFacingAngle(v15);
-    v1->StartMoveToPointAtSpeed(&sp0, v1->mPokeParam->mMoveSpeed);
+    position = pokemon->GetPosition();
+    angle = FX_Atan2Idx(goal.mY - position->mY, goal.mX - position->mX);
+    pokemon->mMoveAngle = angle;
+    pokemon->SetFacingAngle(angle);
+    pokemon->StartMoveToPointAtSpeed(&goal, pokemon->mPokeParam->mMoveSpeed);
     return 0;
 }
 
-s32 func_ov002_0211dfe0(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
+s32 StartPokemonAnimSequenceSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = *a0;
-    v1->StartAction(POKEMON_ACTION_ANIM_SEQUENCE);
+    pokemon = *args;
+    pokemon->StartAction(POKEMON_ACTION_ANIM_SEQUENCE);
     return 0;
 }
 
-s32 func_ov002_0211e000(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
+s32 StartPokemonAimSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = *a0;
-    v1->StartAim(v1->mTargetPlayerIndex);
+    pokemon = *args;
+    pokemon->StartAim(pokemon->mTargetPlayerIndex);
     return 0;
 }
 
-s32 func_ov002_0211e024(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
+s32 StartPokemonChargeSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = *a0;
-    v1->StartChargeAtPlayer(v1->mTargetPlayerIndex);
+    pokemon = *args;
+    pokemon->StartChargeAtPlayer(pokemon->mTargetPlayerIndex);
     return 0;
 }
 
-s32 func_ov002_0211e048(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
+s32 JumpPokemonToPlayerSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = *a0;
-    v1->StartJumpToPlayer(v1->mTargetPlayerIndex);
+    pokemon = *args;
+    pokemon->StartJumpToPlayer(pokemon->mTargetPlayerIndex);
     return 0;
 }
 
-s32 func_ov002_0211e06c(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
+s32 StartPokemonJumpAttackSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = *a0;
-    v1->StartJumpAttackAtPlayer(v1->mTargetPlayerIndex);
+    pokemon = *args;
+    pokemon->StartJumpAttackAtPlayer(pokemon->mTargetPlayerIndex);
     return 0;
 }
 
-s32 func_ov002_0211e090(struct Unkov002_0211dcb4 *a0) {
-    CFieldWildPokemon *v1;
-    Vec2 sp0;
+s32 JumpPokemonToPointSyscall(struct PokemonPointSyscallArgs *args) {
+    CFieldWildPokemon *pokemon;
+    Vec2 goal;
 
-    v1 = a0->mUnk_00;
-    v1->mTargetPlayerIndex = -1;
-    s32 tV4 = a0->mUnk_08;
-    sp0.mX = a0->mUnk_04;
-    sp0.mY = tV4;
-    v1->StartJumpToPoint(&sp0);
+    pokemon = args->mPokemon;
+    pokemon->mTargetPlayerIndex = -1;
+    s32 goalY = args->mY;
+    goal.mX = args->mX;
+    goal.mY = goalY;
+    pokemon->StartJumpToPoint(&goal);
     return 0;
 }
 
-s32 func_ov002_0211e0d0(struct Unkov002_0211dcb4 *a0) {
-    CFieldWildPokemon *v1;
-    s32 v2;
+s32 StartPokemonPointJumpAttackSyscall(struct PokemonPointSyscallArgs *args) {
+    CFieldWildPokemon *pokemon;
+    s32 targetY;
 
-    v1 = a0->mUnk_00;
-    v1->mTargetPlayerIndex = -1;
-    v2 = a0->mUnk_08;
-    v1->mTargetPosition.mX = a0->mUnk_04;
-    v1->mTargetPosition.mY = v2;
-    v1->StartAction(POKEMON_ACTION_JUMP_ATTACK);
+    pokemon = args->mPokemon;
+    pokemon->mTargetPlayerIndex = -1;
+    targetY = args->mY;
+    pokemon->mTargetPosition.mX = args->mX;
+    pokemon->mTargetPosition.mY = targetY;
+    pokemon->StartAction(POKEMON_ACTION_JUMP_ATTACK);
     return 0;
 }
 
-s32 func_ov002_0211e108(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
+s32 StartPokemonRunawaySyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = *a0;
-    v1->StartAction(POKEMON_ACTION_RUNAWAY);
+    pokemon = *args;
+    pokemon->StartAction(POKEMON_ACTION_RUNAWAY);
     return 0;
 }
 
-s32 func_ov002_0211e128(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
+s32 StartPokemonFleeWatchSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = *a0;
-    v1->StartAction(POKEMON_ACTION_FLEE_WATCH);
+    pokemon = *args;
+    pokemon->StartAction(POKEMON_ACTION_FLEE_WATCH);
     return 0;
 }
 
-s32 func_ov002_0211e148(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
+s32 StartPokemonWanderSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = *a0;
-    v1->StartAction(POKEMON_ACTION_WANDER);
+    pokemon = *args;
+    pokemon->StartAction(POKEMON_ACTION_WANDER);
     return 0;
 }
 
-s32 func_ov002_0211e168(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
+s32 StartPokemonPlayerAngleAnimSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = *a0;
-    v1->mMover.StartMoveByFrames_inline();
-    v1->StartAngleAnimAtPlayer(v1->mTargetPlayerIndex);
+    pokemon = *args;
+    pokemon->mMover.StartMoveByFrames_inline();
+    pokemon->StartAngleAnimAtPlayer(pokemon->mTargetPlayerIndex);
     return 0;
 }
 
-s32 func_ov002_0211e1a0(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
+s32 StartPokemonPlayerSkillSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = *a0;
-    v1->mMover.StartMoveByFrames_inline();
-    v1->StartSkillAtPlayer(v1->mTargetPlayerIndex);
+    pokemon = *args;
+    pokemon->mMover.StartMoveByFrames_inline();
+    pokemon->StartSkillAtPlayer(pokemon->mTargetPlayerIndex);
     return 0;
 }
 
-s32 func_ov002_0211e1d8(struct Unkov002_0211dcb4 *a0) {
-    CFieldWildPokemon *v1;
-    Vec2 sp0;
+s32 StartPokemonPointAngleAnimSyscall(struct PokemonPointSyscallArgs *args) {
+    CFieldWildPokemon *pokemon;
+    Vec2 goal;
 
-    v1 = a0->mUnk_00;
-    v1->mMover.StartMoveByFrames_inline();
-    s32 tV6 = a0->mUnk_08;
-    sp0.mX = a0->mUnk_04;
-    sp0.mY = tV6;
-    v1->StartAngleAnimAtPoint(&sp0);
+    pokemon = args->mPokemon;
+    pokemon->mMover.StartMoveByFrames_inline();
+    s32 goalY = args->mY;
+    goal.mX = args->mX;
+    goal.mY = goalY;
+    pokemon->StartAngleAnimAtPoint(&goal);
     return 0;
 }
 
-s32 func_ov002_0211e224(struct Unkov002_0211dcb4 *a0) {
-    CFieldWildPokemon *v1;
-    Vec2 sp0;
+s32 StartPokemonPointSkillSyscall(struct PokemonPointSyscallArgs *args) {
+    CFieldWildPokemon *pokemon;
+    Vec2 goal;
 
-    v1 = a0->mUnk_00;
-    v1->mMover.StartMoveByFrames_inline();
-    s32 tV6 = a0->mUnk_08;
-    sp0.mX = a0->mUnk_04;
-    sp0.mY = tV6;
-    v1->StartSkillAtPoint(&sp0);
+    pokemon = args->mPokemon;
+    pokemon->mMover.StartMoveByFrames_inline();
+    s32 goalY = args->mY;
+    goal.mX = args->mX;
+    goal.mY = goalY;
+    pokemon->StartSkillAtPoint(&goal);
     return 0;
 }
 
-s32 func_ov002_0211e270(struct Unkov002_0211de58 *a0) {
-    CFieldWildPokemon *v1;
+s32 StartPokemonAngleAnimSyscall(struct PokemonValueSyscallArgs *args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = a0->mUnk_00;
-    v1->mMover.StartMoveByFrames_inline();
-    v1->StartAngleAnim((u16) a0->mUnk_04);
+    pokemon = args->mPokemon;
+    pokemon->mMover.StartMoveByFrames_inline();
+    pokemon->StartAngleAnim((u16) args->mValue);
     return 0;
 }
 
-s32 func_ov002_0211e2b0(struct Unkov002_0211de58 *a0) {
-    CFieldWildPokemon *v1;
+s32 StartPokemonAngleSkillSyscall(struct PokemonValueSyscallArgs *args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = a0->mUnk_00;
-    v1->mMover.StartMoveByFrames_inline();
-    v1->StartSkillAtAngle((u16) a0->mUnk_04);
+    pokemon = args->mPokemon;
+    pokemon->mMover.StartMoveByFrames_inline();
+    pokemon->StartSkillAtAngle((u16) args->mValue);
     return 0;
 }
 
-s32 func_ov002_0211e2f0(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
+s32 StartPokemonFlyBySyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = *a0;
-    v1->mMover.StartMoveByFrames_inline();
-    v1->StartAction(POKEMON_ACTION_FLY_BY);
+    pokemon = *args;
+    pokemon->mMover.StartMoveByFrames_inline();
+    pokemon->StartAction(POKEMON_ACTION_FLY_BY);
     return 0;
 }
 
-void func_ov002_0211e324(struct Unkov002_0211dcb4 *a0) {
-    Vec2 *v4;
-    s32 v2;
-    CFieldWildPokemon *v1;
+void GetPokemonDistanceToPointSyscall(struct PokemonPointSyscallArgs *args) {
+    Vec2 *position;
+    s32 x;
+    CFieldWildPokemon *pokemon;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    s32 v3 = a0->mUnk_08;
-    v4 = v1->GetPosition();
-    ComputeApproxLength(v4->mX - v2, v4->mY - v3);
+    pokemon = args->mPokemon;
+    x = args->mX;
+    s32 y = args->mY;
+    position = pokemon->GetPosition();
+    ComputeApproxLength(position->mX - x, position->mY - y);
 }
 
-void func_ov002_0211e350(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
-    PokeParam *v2;
+void FindPlayerInSightSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
+    PokeParam *param;
 
-    v1 = *a0;
-    v2 = v1->mPokeParam;
-    v1->FindPlayerInSightFromSelf(v2->mSightRange << 0xc, v2->mSightAngle, &v1->mRoamCenter, v2->mTargetRadius << 0xc);
+    pokemon = *args;
+    param = pokemon->mPokeParam;
+    pokemon->FindPlayerInSightFromSelf(param->mSightRange << 0xc, param->mSightAngle, &pokemon->mRoamCenter,
+                                       param->mTargetRadius << 0xc);
 }
 
-void func_ov002_0211e384(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
-    s32 v3;
-    s32 v4;
+void FindPlayerInSightAroundSelfSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
+    s32 sightAngle;
+    s32 sightRange;
 
-    v1 = *a0;
-    PokeParam *v2 = v1->mPokeParam;
-    v3 = v2->mSightAngle;
-    v4 = v2->mSightRange;
-    v1->FindPlayerInSightFromSelf(v4 << 0xc, v3, v1->GetPosition(), v2->mTargetRadius << 0xc);
+    pokemon = *args;
+    PokeParam *param = pokemon->mPokeParam;
+    sightAngle = param->mSightAngle;
+    sightRange = param->mSightRange;
+    pokemon->FindPlayerInSightFromSelf(sightRange << 0xc, sightAngle, pokemon->GetPosition(),
+                                       param->mTargetRadius << 0xc);
 }
 
-void func_ov002_0211e3cc(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
-    s32 v3;
-    s32 v4;
+void FindPlayerInSightFromEffectSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
+    s32 sightAngle;
+    s32 sightRange;
 
-    v1 = *a0;
-    v3 = v1->mPokeParam->mSightAngle;
-    v4 = v1->mPokeParam->mSightRange;
-    v1->FindPlayerInSightFromEffect(v4 << 0xc, v3, v1->GetPosition(), v1->mPokeParam->mTargetRadius << 0xc);
+    pokemon = *args;
+    sightAngle = pokemon->mPokeParam->mSightAngle;
+    sightRange = pokemon->mPokeParam->mSightRange;
+    pokemon->FindPlayerInSightFromEffect(sightRange << 0xc, sightAngle, pokemon->GetPosition(),
+                                         pokemon->mPokeParam->mTargetRadius << 0xc);
 }
 
-void func_ov002_0211e414(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
-    PokeParam *v2;
+void FindPlayerInNearSightSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
+    PokeParam *param;
 
-    v1 = *a0;
-    v2 = v1->mPokeParam;
-    v1->FindPlayerInSightFromSelf(v2->mNearRange << 0xc, v2->mNearAngle, &v1->mRoamCenter, v2->mTargetRadius << 0xc);
+    pokemon = *args;
+    param = pokemon->mPokeParam;
+    pokemon->FindPlayerInSightFromSelf(param->mNearRange << 0xc, param->mNearAngle, &pokemon->mRoamCenter,
+                                       param->mTargetRadius << 0xc);
 }
 
-void func_ov002_0211e448(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
-    PokeParam *v2;
+void FindPlayerInOtherSightSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
+    PokeParam *param;
 
-    v1 = *a0;
-    v2 = v1->mPokeParam;
-    v1->FindPlayerInSightFromSelf(v2->mUnk_20 << 0xc, v2->mNearAngle, &v1->mRoamCenter, v2->mTargetRadius << 0xc);
+    pokemon = *args;
+    param = pokemon->mPokeParam;
+    pokemon->FindPlayerInSightFromSelf(param->mUnk_20 << 0xc, param->mNearAngle, &pokemon->mRoamCenter,
+                                       param->mTargetRadius << 0xc);
 }
 
-void func_ov002_0211e47c(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
-    PokeParam *v2;
+void FindNearestPlayerSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
+    PokeParam *param;
 
-    v1 = *a0;
-    v2 = v1->mPokeParam;
-    v1->FindPlayerInSightFromSelf(v2->mSightRange << 0xc, 0, &v1->mRoamCenter, v2->mTargetRadius << 0xc);
+    pokemon = *args;
+    param = pokemon->mPokeParam;
+    pokemon->FindPlayerInSightFromSelf(param->mSightRange << 0xc, 0, &pokemon->mRoamCenter,
+                                       param->mTargetRadius << 0xc);
 }
 
-void func_ov002_0211e4b0(void) {
+void HasHighRideScoreSyscall(void) {
     gSaveData.func_0205e3f8();
 }
 
-s32 func_ov002_0211e4c4(struct Unkov002_0211de58 *a0) {
-    CFieldWildPokemon *v1;
+s32 SetPokemonAnimSyscall(struct PokemonValueSyscallArgs *args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = a0->mUnk_00;
-    v1->SetAnim(a0->mUnk_04, 0);
+    pokemon = args->mPokemon;
+    pokemon->SetAnim(args->mValue, FALSE);
     return 0;
 }
 
-struct Unkov002_0211e4e8 {
-    /* 00 */ CFieldWildPokemon *mUnk_00;
-    /* 04 */ s32 mUnk_04;
+struct PokemonDistanceSyscallArgs {
+    /* 00 */ CFieldWildPokemon *mPokemon;
+    /* 04 */ s32 mPlayerIndex;
 };
 
-void func_ov002_0211e4e8(struct Unkov002_0211e4e8 *a0) {
-    CFieldWildPokemon *v1;
-    CActor *v2;
-    Vec2 *v3;
-    Vec2 *v4;
+void GetPokemonDistanceToPlayerSyscall(struct PokemonDistanceSyscallArgs *args) {
+    CFieldWildPokemon *pokemon;
+    CActor *player;
+    Vec2 *position;
+    Vec2 *playerPosition;
 
-    v1 = a0->mUnk_00;
-    v2 = func_ov002_0211da90(a0->mUnk_04);
-    v3 = v1->GetPosition();
-    v4 = v2->GetPosition();
-    ComputeApproxLength(v4->mX - v3->mX, v4->mY - v3->mY);
+    pokemon = args->mPokemon;
+    player = GetFieldPlayer(args->mPlayerIndex);
+    position = pokemon->GetPosition();
+    playerPosition = player->GetPosition();
+    ComputeApproxLength(playerPosition->mX - position->mX, playerPosition->mY - position->mY);
 }
 
-struct Unkov002_0211e540 {
-    /* 00 */ CFieldWildPokemon *mUnk_00;
-    /* 04 */ s32 mUnk_04;
+struct PokemonDirectionSyscallArgs {
+    /* 00 */ CFieldWildPokemon *mPokemon;
+    /* 04 */ s32 mPlayerIndex;
 };
 
-void func_ov002_0211e540(struct Unkov002_0211e540 *a0) {
-    CFieldWildPokemon *v1;
-    CActor *v2;
-    Vec2 *v3;
-    Vec2 *v4;
+void GetPokemonAngleToPlayerSyscall(struct PokemonDirectionSyscallArgs *args) {
+    CFieldWildPokemon *pokemon;
+    CActor *player;
+    Vec2 *position;
+    Vec2 *playerPosition;
 
-    v1 = a0->mUnk_00;
-    v2 = func_ov002_0211da90(a0->mUnk_04);
-    v3 = v1->GetPosition();
-    v4 = v2->GetPosition();
-    FX_Atan2Idx(v4->mY - v3->mY, v4->mX - v3->mX);
+    pokemon = args->mPokemon;
+    player = GetFieldPlayer(args->mPlayerIndex);
+    position = pokemon->GetPosition();
+    playerPosition = player->GetPosition();
+    FX_Atan2Idx(playerPosition->mY - position->mY, playerPosition->mX - position->mX);
 }
 
-s32 func_ov002_0211e590(s32 *a0) {
-    CActor *v1;
+s32 GetPlayerXByIndexSyscall(s32 *args) {
+    CActor *player;
 
-    v1 = func_ov002_0211da90(*a0);
-    return v1->GetPosition()->mX;
+    player = GetFieldPlayer(*args);
+    return player->GetPosition()->mX;
 }
 
-s32 func_ov002_0211e5b0(s32 *a0) {
-    CActor *v1;
+s32 GetPlayerYByIndexSyscall(s32 *args) {
+    CActor *player;
 
-    v1 = func_ov002_0211da90(*a0);
-    return v1->GetPosition()->mY;
+    player = GetFieldPlayer(*args);
+    return player->GetPosition()->mY;
 }
 
-s32 func_ov002_0211e5d0(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
+s32 GetPokemonXSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = *a0;
-    return v1->GetPosition()->mX;
+    pokemon = *args;
+    return pokemon->GetPosition()->mX;
 }
 
-s32 func_ov002_0211e5ec(CFieldWildPokemon **a0) {
-    CFieldWildPokemon *v1;
+s32 GetPokemonYSyscall(CFieldWildPokemon **args) {
+    CFieldWildPokemon *pokemon;
 
-    v1 = *a0;
-    return v1->GetPosition()->mY;
+    pokemon = *args;
+    return pokemon->GetPosition()->mY;
 }
 
-s32 func_ov002_0211e608(struct Unkov002_0211e608Y *a0) {
-    a0->mUnk_00->mUnk_bc4 = a0->mUnk_04;
+s32 SetPokemonTargetPlayerSyscall(struct PokemonTargetSyscallArgs *args) {
+    args->mPokemon->mUnk_bc4 = args->mPlayerIndex;
     return 0;
 }
 
-s32 func_ov002_0211e618(CFieldWildPokemon **a0) {
-    return (*a0)->mTargetPlayerIndex;
+s32 GetPokemonTargetPlayerSyscall(CFieldWildPokemon **args) {
+    return (*args)->mTargetPlayerIndex;
 }

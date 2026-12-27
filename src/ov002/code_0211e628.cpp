@@ -76,7 +76,7 @@ s32 func_ov002_0211e628(s32 *a0) {
         return v1->mMapId;
     }
     v3 = *a0;
-    if (v3 >= func_ov002_0211da78()) {
+    if (v3 >= GetFieldPlayerCount()) {
         return -1;
     }
     if (v3 < 0) {
@@ -104,7 +104,7 @@ struct Unkov002_0211e6b8 {
 
 s32 func_ov002_0211e6b8(struct Unkov002_0211e6b8 *a0) {
     CFieldPokemon *v1 = a0->mUnk_00;
-    CActor *target = func_ov002_0211da90(a0->mUnk_04);
+    CActor *target = GetFieldPlayer(a0->mUnk_04);
     Vec2 *pos = &v1->mRoamCenter;
     Vec2 *to = target->GetPosition();
     s32 dist = ComputeApproxLength(to->mX - pos->mX, to->mY - pos->mY);
@@ -120,7 +120,7 @@ s32 func_ov002_0211e70c(struct Unkov002_0211e6b8 *a0) {
     s32 v6;
 
     v1 = a0->mUnk_00;
-    v2 = func_ov002_0211da90(a0->mUnk_04);
+    v2 = GetFieldPlayer(a0->mUnk_04);
     v3 = v1->GetPosition();
     v4 = v2->GetPosition();
     v5 = ComputeApproxLength(v4->mX - v3->mX, v4->mY - v3->mY);
@@ -251,7 +251,7 @@ s32 func_ov002_0211e96c(s32 *a0) {
 }
 
 void func_ov002_0211e9a4(s32 *a0) {
-    func_ov002_0211da90(*a0)->IsRideActionFinishing();
+    GetFieldPlayer(*a0)->IsRideActionFinishing();
 }
 
 s32 func_ov002_0211e9b8(CFieldPokemon **a0) {

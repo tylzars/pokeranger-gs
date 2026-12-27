@@ -112,13 +112,13 @@ ScriptSyscallFunc gSyscallPage4[78] = {
     (ScriptSyscallFunc) StopUpperReturnTimerSyscall,
     (ScriptSyscallFunc) RequestSoloQuestSyscall,
     (ScriptSyscallFunc) GetScriptByteSyscall,
-    (ScriptSyscallFunc) func_ov002_0211d97c,
-    (ScriptSyscallFunc) func_ov002_0211d9a4,
-    (ScriptSyscallFunc) func_ov002_0211d9c4,
-    (ScriptSyscallFunc) func_ov002_0211d9ec,
-    (ScriptSyscallFunc) func_ov002_0211da10,
-    (ScriptSyscallFunc) func_ov002_0211da38,
-    (ScriptSyscallFunc) func_ov002_0211da58,
+    (ScriptSyscallFunc) SetScriptByteSyscall,
+    (ScriptSyscallFunc) GetOtherScriptByteSyscall,
+    (ScriptSyscallFunc) SetOtherScriptByteSyscall,
+    (ScriptSyscallFunc) ClearJumpPointNoButtonSyscall,
+    (ScriptSyscallFunc) SetRangerNetSaveByteSyscall,
+    (ScriptSyscallFunc) GetRangerNetSaveByteSyscall,
+    (ScriptSyscallFunc) GetStoredMultiQuestStateSyscall,
 };
 
 s32 RunScriptFunctionWithArgSyscall(struct ScriptFunctionSyscallArgs *args) {
