@@ -2414,7 +2414,7 @@ s32 func_ov002_0211bfe4(struct Unk020031ac *a0) {
     s32 v3;
     s32 v4;
     CFieldPokemon *v5;
-    CFieldContext **v6;
+    CFieldContext *v6;
     struct Unk02010668 *v7;
     s32 v8;
 
@@ -2424,9 +2424,9 @@ s32 func_ov002_0211bfe4(struct Unk020031ac *a0) {
     if (v1->mUnk_0c != 0) {
         v4 = v1->func_ov002_020ea8c0(v2, v3);
         if (v4 != -1 && (v5 = v1->func_02012e2c(v4))) {
-            v6 = (*(CFieldContext ***) &data_ov002_021260e0);
+            v6 = data_ov002_021260e0;
             v7 = v5->mUnk_1c;
-            ((CFieldContext *) v6)->func_v13(-1)->func_ov002_020ea54c(v5);
+            v6->func_v13(-1)->func_ov002_020ea54c(v5);
             data_020bd32c.func_0205ca38(v4);
             v1->func_v5(v5);
             data_ov002_021260e0->mUnk_1e34.func_0200e920(v7);
@@ -2449,7 +2449,7 @@ s32 func_ov002_0211bfe4(struct Unk020031ac *a0) {
 s32 func_ov002_0211c11c(s32 *a0) {
     CFieldPartyManage *v2;
     CFieldPokemon *v3;
-    CFieldContext **v4;
+    CFieldContext *v4;
     struct Unk02010668 *v5;
 
     s32 v1 = *a0;
@@ -2458,7 +2458,7 @@ s32 func_ov002_0211c11c(s32 *a0) {
         if (v2->mUnk_0c != 0) {
             v3 = v2->func_02012e2c(v1);
             if (v3) {
-                v4 = (*(CFieldContext ***) &data_ov002_021260e0);
+                v4 = data_ov002_021260e0;
                 v5 = v3->mUnk_1c;
                 ((CFieldContext *) v4)->func_v13(-1)->func_ov002_020ea54c(v3);
                 data_020bd32c.func_0205ca38(v1);

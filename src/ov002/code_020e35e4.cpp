@@ -66,8 +66,7 @@ void CFieldMenuState::func_v0(CFieldContext *param_1) {
 }
 
 void CFieldMenuState::func_v4(CFieldContext *param_1) {
-    CFieldContext **a1 = (CFieldContext **) param_1;
-    data_020bd2ac.func_0204efdc(((CFieldContext *) a1)->func_v20());
+    data_020bd2ac.func_0204efdc(param_1->func_v20());
 }
 
 void CFieldMenuState::Proc(CFieldContext *param_1, s32 a2) {

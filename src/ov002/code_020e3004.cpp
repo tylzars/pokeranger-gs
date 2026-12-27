@@ -58,7 +58,7 @@ CFieldToSignState::CFieldToSignState() {}
 
 void CFieldToSignState::func_v0(CFieldContext *param_1) {
     CFieldUpper *v1;
-    CFieldPlayer **v2;
+    CFieldPlayer *v2;
 
     mUnk_04 = 0;
     mUnk_08 = 0;
@@ -71,13 +71,12 @@ void CFieldToSignState::func_v0(CFieldContext *param_1) {
     v1 = param_1->mUnk_1f48;
     v1->mUnk_1c = 0;
     v1->mUnk_14 = 0;
-    v2 = (CFieldPlayer **) (param_1->func_v11(-1));
-    ((CFieldPlayer *) v2)->func_v35();
+    v2 = (CFieldPlayer *) (param_1->func_v11(-1));
+    v2->func_v35();
 }
 
 void CFieldToSignState::func_v4(CFieldContext *param_1) {
-    CFieldContext **a1 = (CFieldContext **) param_1;
-    data_020bd2ac.func_0204efdc(((CFieldContext *) a1)->func_v20());
+    data_020bd2ac.func_0204efdc(param_1->func_v20());
 }
 
 void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {

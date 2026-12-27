@@ -179,7 +179,7 @@ void CFieldCompanionState::func_ov002_020e946c(CFieldPokemon *a1, s32 a2) {
 void CFieldCompanionState::func_ov002_020e96cc(CFieldPokemon *a1, s32 a2) {
     s32 v2;
     Unk020031ac *v3;
-    CFieldContext **v4;
+    CFieldContext *v4;
     s32 v5;
     Unk020031ac *v6;
     s32 v7;
@@ -197,8 +197,8 @@ void CFieldCompanionState::func_ov002_020e96cc(CFieldPokemon *a1, s32 a2) {
         }
     }
     if (v2 > 0x1c000) {
-        v4 = (*(CFieldContext ***) &data_ov002_021260e0);
-        v5 = ((CFieldContext *) v4)->func_v11(-1)->mUnk_7f8;
+        v4 = data_ov002_021260e0;
+        v5 = v4->func_v11(-1)->mUnk_7f8;
         v6 = &spc;
         if (v5 == 0) {
             v5 = 0x1ccc;
