@@ -195,11 +195,11 @@ void Unkov003_02119264::func_ov003_021193f4(s32 a1) {
     s32 v6;
     s32 v7;
     s32 v8;
-    s32 v9;
+    const void *v9;
     s32 v10;
     s32 v11;
     CBGText *v12;
-    s32 v13;
+    const void *v13;
     CBGText *v14;
 
     v2 = mUnk_a0 >> 0xc;
@@ -223,8 +223,8 @@ void Unkov003_02119264::func_ov003_021193f4(s32 a1) {
         if (v7 >= mUnk_a4) {
             return;
         }
-        v9 = (s32) mUnk_98->func_02009354(v7);
-        mUnk_00.func_v3(0, 0x80, v8, 1, (const void *) v9, 1);
+        v9 = mUnk_98->func_02009354(v7);
+        mUnk_00.func_v3(0, 0x80, v8, 1, v9, 1);
         return;
     }
     if (v4 >> 3 == v2 >> 3) {
@@ -240,9 +240,9 @@ void Unkov003_02119264::func_ov003_021193f4(s32 a1) {
     if (v10 >= mUnk_a4) {
         return;
     }
-    v13 = (s32) mUnk_98->func_02009354(v10);
+    v13 = mUnk_98->func_02009354(v10);
     v14 = &mUnk_4c;
-    v14->func_v3(0, 0x80, v11, 1, (const void *) v13, 1);
+    v14->func_v3(0, 0x80, v11, 1, v13, 1);
 }
 
 void Unkov003_02119264::func_ov003_02119588() {

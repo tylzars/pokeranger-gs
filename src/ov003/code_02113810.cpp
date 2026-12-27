@@ -90,20 +90,11 @@ s32 CSkyUpperEventFlight::func_v5() {
 }
 
 s32 CSkyUpperEventFlight::func_v7() {
-    s32 v1;
-    s32 v3;
-
-    v1 = (s32) this;
-    s32 v2 = v1 + 0x178;
-    v3 = 0;
-    do {
-        if (((CSkyUpperEventFlight *) v1)->mUnk_174[0].mUnk_00 == 1) {
-            ((CG2DCell *) v2)->func_0200b2c0();
+    for (s32 v3 = 0; v3 < 7; v3++) {
+        if (mUnk_174[v3].mUnk_00 == 1) {
+            mUnk_174[v3].mUnk_04.func_0200b2c0();
         }
-        v3++;
-        v1 += 0x94;
-        v2 += 0x94;
-    } while (v3 < 7);
+    }
     return 0;
 }
 

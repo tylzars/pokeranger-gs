@@ -312,11 +312,11 @@ s32 func_ov003_02105070(UnkS32x7 *a0) {
 }
 
 s32 func_ov003_021050b0(UnkS32x7 *a0) {
-    s32 v1;
+    CSkyEnemyObject *v1;
 
-    v1 = (s32) func_ov003_0210227c(a0->mUnk_00);
+    v1 = func_ov003_0210227c(a0->mUnk_00);
     if (v1 != 0) {
-        ((CActor::CDrawImp *) (v1 + 0x148))->func_02011544(0x3f9);
+        v1->mUnk_148.func_02011544(0x3f9);
     }
     data_020b4da4.func_0201cccc(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, 1, 0, 1, 1, 0);
     return 0;
@@ -332,11 +332,11 @@ s32 func_ov003_02105124(void) {
 }
 
 s32 func_ov003_0210513c(s32 *a0) {
-    s32 v1;
+    CSkyEnemyObject *v1;
 
-    v1 = (s32) func_ov003_0210227c(*a0);
+    v1 = func_ov003_0210227c(*a0);
     if (v1 != 0) {
-        ((CActor::CDrawImp *) (v1 + 0x148))->func_02011558();
+        v1->mUnk_148.func_02011558();
     }
     data_020b4da4.func_0201cec8();
     return 0;

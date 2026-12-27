@@ -76,16 +76,10 @@ void CSkyUpperFreeFlight::func_v3() {
 }
 
 void CSkyUpperFreeFlight::func_v4() {
-    s32 a0 = (s32) this;
-    s32 v1;
-
-    v1 = 0;
-    ((CSkyUpperFreeFlight *) a0)->mUnk_630 = v1;
-    do {
-        v1++;
-        ((CSkyUpperFreeFlight *) a0)->mUnk_174[0].mUnk_00 = 0;
-        a0 += 0x94;
-    } while (v1 < 7);
+    mUnk_630 = 0;
+    for (s32 v1 = 0; v1 < 7; v1++) {
+        mUnk_174[v1].mUnk_00 = 0;
+    }
 }
 
 s32 CSkyUpperFreeFlight::func_v5() {
@@ -101,8 +95,8 @@ s32 CSkyUpperFreeFlight::func_v5() {
                 func_ov003_02113688();
                 func_ov003_02113810();
                 mUnk_174[0].mUnk_00 = 1;
-                s32 v2 = (s32) &mUnk_0c[0];
-                mUnk_174[0].mUnk_04.mUnk_00 = (struct UnkStruct_0200ab40 *) v2;
+                UnkStruct_0200ab40 *v2 = &mUnk_0c[0];
+                mUnk_174[0].mUnk_04.mUnk_00 = v2;
                 mUnk_174[0].mUnk_04.func_0200b888(1, 0x1000, 0);
                 mUnk_174[1].mUnk_00 = 1;
                 mUnk_174[1].mUnk_04.mUnk_00 = &mUnk_0c[0];
