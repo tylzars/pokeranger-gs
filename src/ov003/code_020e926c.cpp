@@ -186,7 +186,7 @@ s32 Unkov003_020e92ac::func_ov003_020e9580(s32 a1) {
     if (o->mUnk_159 == 1) {
         s32 n = mUnk_c54->mUnk_04;
         mUnk_c68->func_v7((u8) (s8) (o->func_v6() - n));
-        struct Unk0205a38cZ *g = (Unk0205a38cZ *) data_020bd31c;
+        CPlayerGauge *g = data_020bd31c;
         func_0205a38c(g, mUnk_c68->func_v6());
     }
     mUnk_c5c = d->mUnk_0c * 0x3c;

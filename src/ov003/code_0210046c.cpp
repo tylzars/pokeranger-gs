@@ -520,7 +520,7 @@ void CSkyContext::InitBase(s32 a1) {
     data_020bd31c->func_0205a2a8(mUnk_18.mUnk_2ac, 0);
     struct Unk020bd31c *v6 = (struct Unk020bd31c *) data_020bd31c;
     v6->mUnk_1650 = mUnk_18.mUnk_2b8;
-    func_0205a38c((struct Unk0205a38cZ *) data_020bd31c, mUnk_18.mUnk_2b4);
+    func_0205a38c(data_020bd31c, mUnk_18.mUnk_2b4);
     struct Unk020bd31c *v3 = (struct Unk020bd31c *) data_020bd31c;
     v3->mUnk_1000.mUnk_618 = 0;
     ((CPlayerGauge *) v3)->func_0205a3a4(1);

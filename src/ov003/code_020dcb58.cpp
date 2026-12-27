@@ -420,7 +420,7 @@ void CCapturePlayer::func_v12(s32 a1, s32 a2) {
             v2 = mUnk_44bc;
             v2->func_ov002_020d4140_inline(v3);
             mUnk_44bc->func_0205a2a8(func_v2(), 0);
-            func_0205a38c((Unk0205a38cZ *) mUnk_44bc, func_v6());
+            func_0205a38c(mUnk_44bc, func_v6());
             if (mUnk_44c8->func_ov003_020d40cc() == 0) {
                 if (!func_ov003_020ddbf0_inline(func_ov003_020e0518(this))) {
                     if (func_ov003_020ddbf0_inline2(this)) {
