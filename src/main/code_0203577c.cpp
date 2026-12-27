@@ -32,7 +32,7 @@
 extern const struct AlphaRampPreset gVolcanoFadeOutRamp;
 
 CEnvEffectVolcano::CEnvEffectVolcano() {
-    mUnk_3d0 = NULL;
+    mUnusedParticleBuffer = NULL;
     mVolcanoParticles = NULL;
     mIsPlaced = FALSE;
     mIsFadedIn = TRUE;
@@ -58,7 +58,7 @@ void CEnvEffectVolcano::Reset() {
     mParticleCount = 0x20;
     mUnk_3c8.mY = 0x20;
     mDepthCount = mParticleCount;
-    mUnk_3d0 = (u8 *) AllocMemory(mParticleCount * 0xc, 4);
+    mUnusedParticleBuffer = (u8 *) AllocMemory(mParticleCount * 0xc, 4);
     mVolcanoParticles = (struct VolcanoParticle *) AllocMemory(mParticleCount * 0x3c, 4);
 }
 
@@ -104,9 +104,9 @@ void CEnvEffectVolcano::Release() {
         delete mParticleSprites;
         mParticleSprites = NULL;
     }
-    if (mUnk_3d0 != NULL) {
-        delete mUnk_3d0;
-        mUnk_3d0 = NULL;
+    if (mUnusedParticleBuffer != NULL) {
+        delete mUnusedParticleBuffer;
+        mUnusedParticleBuffer = NULL;
     }
     if (mVolcanoParticles != NULL) {
         delete mVolcanoParticles;
@@ -259,7 +259,7 @@ void CEnvEffectVolcano::InitParticles(s32 isDelayed) {
     index = 0;
     {
         for (; index < mParticleCount; index++) {
-            particle->mUnk_02 = 0x7fff;
+            particle->mColor = 0x7fff;
             random = data_020c20bc_inline(0) & 0x7fff;
             gridX = index % 0x10 * 0x12;
             particle->mX = gridX + (random % 0x10 - 8);

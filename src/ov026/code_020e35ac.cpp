@@ -293,7 +293,7 @@ void CMultiPlayTradeScene::LoadIconObjects() {
         mIconFiles[i] = mMenuManager.LoadObjFiles(0, j + 0xe7a, j + 0xe79, j + 0xe7b, j + 0xe7c, 1, 1);
         mMenuManager.SetExtObjAnimation(0, i + 7, mIconFiles[i], 0);
         mMenuManager.SetExtObjVisible(0, i + 7, FALSE);
-        mMenuManager.func_0201704c(0, i + 7);
+        mMenuManager.EnableExtObjBlend(0, i + 7);
         j += 4;
     }
     for (k = 0, assistOffset = 0; k < 8; k++) {
@@ -301,7 +301,7 @@ void CMultiPlayTradeScene::LoadIconObjects() {
                                                         assistOffset + 0xe03, assistOffset + 0xe04, k == 0 ? 2 : -2, 1);
         mMenuManager.SetExtObjAnimation(0, k + 0xf, mAssistIconFiles[k], 0);
         mMenuManager.SetExtObjVisible(0, k + 0xf, FALSE);
-        mMenuManager.func_0201704c(0, k + 0xf);
+        mMenuManager.EnableExtObjBlend(0, k + 0xf);
         assistOffset += 4;
     }
 }
@@ -344,7 +344,7 @@ void CMultiPlayTradeScene::InitLockedMarks() {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        mMenuManager.func_02016e8c(0, i + 0x2c);
+        mMenuManager.EnableButtonBlend(0, i + 0x2c);
     }
 }
 

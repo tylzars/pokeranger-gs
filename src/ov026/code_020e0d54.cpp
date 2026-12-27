@@ -504,7 +504,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             break;
         case QUEST_RESULT_STATE_SHOW_IMAGE:
             func_ov026_020e1f38_inline2(this)->SetButtonVisible(0, 0, TRUE);
-            func_ov026_020e1f38_inline2(this)->func_02016e8c(0, 0);
+            func_ov026_020e1f38_inline2(this)->EnableButtonBlend(0, 0);
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 2, 0, 16);
             GX_SetVisiblePlane(0x1f);
             SetState(QUEST_RESULT_STATE_FADE_IMAGE_IN, FALSE, 0);
@@ -522,7 +522,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
         case QUEST_RESULT_STATE_FADE_IMAGE_OUT:
             if (mStateFrames >= 30) {
                 func_ov026_020e1f38_inline2(this)->SetButtonVisible(0, 0, FALSE);
-                func_ov026_020e1f38_inline2(this)->func_02016ed0(0, 0);
+                func_ov026_020e1f38_inline2(this)->DisableButtonBlend(0, 0);
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 2, 0, 16);
                 SetState(QUEST_RESULT_STATE_SHOW_TIME, FALSE, 0);
             } else {

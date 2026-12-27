@@ -62,7 +62,7 @@ public:
 // 0 top of the screen, 1 bottom
     /* 03b4 */ s32 mPosition;
 // written by StartMessage, never read
-    /* 03b8 */ s32 mUnk_3b8;
+    /* 03b8 */ s32 mUnusedStartArg;
     /* 03bc */ BOOL mShowsWaitIcon;
     /* 03c0 */ BOOL mSoundEnabled;
     /* 03c4 */ BOOL mHasName;
@@ -92,7 +92,7 @@ public:
     /* 08b0 */ s32 mChoice;
     /* 08b4 */ s32 mTouchedChoice;
     /* 08b8 */ s32 mChoiceTimer;
-    /* 08bc */ struct MessageBanner mUnk_8bc;
+    /* 08bc */ struct MessageBanner mBanner;
     /* 13b0 */ BOOL mSkipsWaitAnim;
 };
 

@@ -77,7 +77,7 @@ void CEnvEffectPrimTri::Setup(void *data) {
     mTexScaleX = setup->mTexScaleX;
     mTexScaleY = setup->mTexScaleY;
     mScrollAngle = func_02033348_inline(setup->mScrollDegrees);
-    mUnk_116 = setup->mScrollSpeed << 1;
+    mDoubledScrollSpeed = setup->mScrollSpeed << 1;
     mScrollSpeed = FX_Mul(setup->mScrollSpeed, 0x2000);
     mScrollX = 0;
     mScrollY = 0;

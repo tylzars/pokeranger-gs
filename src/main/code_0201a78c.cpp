@@ -97,12 +97,12 @@ void CMenuButton::SetScale(s32 scaleX, s32 scaleY) {
     mCell.mScaleY = scaleY;
 }
 
-void CMenuButton::func_0201a9a8() {
-    mCell.mUnk_84 = 1;
+void CMenuButton::EnableBlend() {
+    mCell.mIsBlended = TRUE;
 }
 
-void CMenuButton::func_0201a9b4() {
-    mCell.mUnk_84 = 0;
+void CMenuButton::DisableBlend() {
+    mCell.mIsBlended = FALSE;
 }
 
 void CMenuButton::StartMove(s32 x, s32 y, s32 frames) {

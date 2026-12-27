@@ -129,9 +129,9 @@ void CSubMap001Scene::LoadResource() {
     mMenuManager.Init(1, 0);
     mMenuManager.StartLoadMenu(0, 0x137b, 0x2220, 0x4000, 0, 1, 0);
     mHidesFirstAreas = gSaveData.GetSaveValue(1);
-    mUnk_23bc = gSaveData.GetSaveValue(2);
-    mUnk_23c0 = gSaveData.GetSaveValue(3);
-    mUnk_23c4 = gSaveData.GetSaveValue(4);
+    mAreaFiveValue = gSaveData.GetSaveValue(2);
+    mAreaSevenValue = gSaveData.GetSaveValue(3);
+    mAreaEightValue = gSaveData.GetSaveValue(4);
     for (s32 i = 0; i < 35; i++) {
         mAreaFlags[i] = gSaveData.GetSaveValue_inline()->mAreaFlags[i];
     }

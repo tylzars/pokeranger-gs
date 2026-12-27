@@ -54,8 +54,8 @@ struct Unk0205ba6cY {
 
 struct ChapterStartRow {
     /* 0 */ u16 mMapId;
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
+    /* 2 */ u8 mScriptNumber;
+    /* 3 */ u8 mMessageFileNumber;
     /* 4 */ s16 mX;
     /* 6 */ s16 mY;
     /* 8 */ u8 mStartNo;

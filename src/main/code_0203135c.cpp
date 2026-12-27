@@ -342,7 +342,7 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
     angle = data_020c20bc_inline(0x10) << 0xd;
     for (i = 0; i < 0x40; i++) {
         b->mAlpha = 0x1f;
-        b->mUnk_0a = 0x7fff;
+        b->mColor = 0x7fff;
         b->mScaleX = 0x1000;
         b->mScaleY = 0x1000;
         c->mVelocity.mX = gZeroVector.mX;
@@ -400,7 +400,7 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
     data_020c20bc_inline(0);
     for (i = 0; i < 0x40; i++) {
         d->mAlpha = 0x1f;
-        d->mUnk_0a = 0x7fff;
+        d->mColor = 0x7fff;
         d->mScaleX = 0x1000;
         d->mScaleY = 0x1000;
         d->mPresent = FALSE;

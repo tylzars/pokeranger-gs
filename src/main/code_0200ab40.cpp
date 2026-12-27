@@ -326,7 +326,7 @@ CG2DCell::CG2DCell() {
     mAngle = 0;
     mPaletteNumber = -1;
     mPriority = -1;
-    mUnk_84 = 0;
+    mIsBlended = FALSE;
 }
 
 CG2DCell::~CG2DCell() {}
@@ -390,7 +390,7 @@ s32 CG2DCell::DrawOams(s32 objCharMode, GXOamAttr *oams, s32 firstOam, s32 oamLi
         }
         oam = &oams[firstOam];
         made = mFiles->MakeCellOams(objCharMode, cellIndex, oam, oamLimit - firstOam, &drawPos, mPaletteNumber,
-                                    mPriority, mUnk_84);
+                                    mPriority, mIsBlended);
         mDrawnAffineCount = 0;
         mDrawnOamCount = made;
         tileCount = 0;

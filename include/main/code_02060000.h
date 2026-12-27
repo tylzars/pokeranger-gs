@@ -70,9 +70,9 @@ public:
     void Init(s32 a1);
 
     /* 00 */ MenuManager *mMenuManager;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 04 */ s32 mHidesFirstAreas;
+    /* 08 */ s32 mAreaFiveValue;
+    /* 0c */ s32 mAreaSevenValue;
+    /* 10 */ s32 mAreaEightValue;
     /* 14 */ s32 mAreaFlags[35];
 };

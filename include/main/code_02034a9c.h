@@ -11,7 +11,8 @@ class IDrawableListener;
 
 struct VolcanoParticle {
     /* 00 */ u16 mAlpha;
-    /* 02 */ u16 mUnk_02;
+// set, never read
+    /* 02 */ u16 mColor;
     /* 04 */ u16 mFadeDelayTimer;
     /* 06 */ u8 pad_06[0x2];
     /* 08 */ s32 mX;
@@ -44,6 +45,7 @@ public:
     virtual void ResetWithEffectId(s32 a1);
     void InitParticleFade(struct VolcanoParticle *a1, BOOL a2);
 
-    /* 3d0 */ u8 *mUnk_3d0;
+// allocated and freed, never used
+    /* 3d0 */ u8 *mUnusedParticleBuffer;
     /* 3d4 */ struct VolcanoParticle *mVolcanoParticles;
 };

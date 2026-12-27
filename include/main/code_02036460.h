@@ -34,6 +34,7 @@ public:
     virtual void Stop();
     virtual void Advance();
 
+// set, never read
     /* 148 */ s32 mUnk_148;
     /* 14c */ s32 mScaleAnimFrames[2];
     /* 154 */ s32 mAlphaRampFrames[2];

@@ -295,7 +295,7 @@ void CEnvEffectGimickStorm::InitParticles(s32 a1) {
     particle = mParticles;
     while (i < mParticleCount) {
         sprite->mAlpha = 0x10;
-        sprite->mUnk_02 = 0x7fff;
+        sprite->mColor = 0x7fff;
         sprite->mX = i % 0xa * 0x24 + ((randomX = 0x7fff & MATH_Rand16_i(&gRandContext, 0)) % 0x10 - 8);
         sprite->mY = ((i & 0xfff0) >> 4) * 0xc - 0x100;
         sprite->mPositionX = sprite->mX + mViewX << 0xc;

@@ -182,9 +182,9 @@ void CMapScene::LoadResource() {
     mMenuManager.SetButtonPriority(0, 10, 2);
     mMenuManager.SetButtonPriority(0, 14, 2);
     mHidesFirstAreas = gSaveData.GetSaveValue(1);
-    mUnk_23bc = gSaveData.GetSaveValue(2);
-    mUnk_23c0 = gSaveData.GetSaveValue(3);
-    mUnk_23c4 = gSaveData.GetSaveValue(4);
+    mAreaFiveValue = gSaveData.GetSaveValue(2);
+    mAreaSevenValue = gSaveData.GetSaveValue(3);
+    mAreaEightValue = gSaveData.GetSaveValue(4);
     for (s32 i = 0; i < 35; i++) {
         mAreaFlags[i] = gSaveData.GetSaveValue_inline()->mAreaFlags[i];
     }
@@ -208,16 +208,16 @@ void CMapScene::LoadResource() {
     if (mAreaFlags[30] == 0) {
         mMenuManager.QueueScreenCopy(0, 6);
     }
-    if (mUnk_23bc == 1) {
+    if (mAreaFiveValue == 1) {
         mMenuManager.QueueScreenCopy(0, 7);
     }
     if (mAreaFlags[32] == 0) {
         mMenuManager.QueueScreenCopy(0, 8);
     }
-    if (mUnk_23c0 != 0) {
+    if (mAreaSevenValue != 0) {
         mMenuManager.QueueScreenCopy(0, 9);
     }
-    if (mUnk_23c4 != 0) {
+    if (mAreaEightValue != 0) {
         mMenuManager.QueueScreenCopy(0, 10);
     }
     if (mShowsPokemonDetail != FALSE) {
@@ -492,7 +492,7 @@ BOOL CMapScene::UpdateAreaButtons() {
             }
             break;
         case 5:
-            if (mAreaFlags[31] == 1 && mSelectedIndex != 5 && mUnk_23bc == 1) {
+            if (mAreaFlags[31] == 1 && mSelectedIndex != 5 && mAreaFiveValue == 1) {
                 mPressedIndex = 5;
                 sound->StartSeqArc(242);
                 mapId = 166;
@@ -508,7 +508,7 @@ BOOL CMapScene::UpdateAreaButtons() {
             }
             break;
         case 7:
-            if (mAreaFlags[33] == 1 && mSelectedIndex != 7 && mUnk_23c0 == 1) {
+            if (mAreaFlags[33] == 1 && mSelectedIndex != 7 && mAreaSevenValue == 1) {
                 mPressedIndex = 7;
                 sound->StartSeqArc(242);
                 mapId = 299;
@@ -516,7 +516,7 @@ BOOL CMapScene::UpdateAreaButtons() {
             }
             break;
         case 8:
-            if (mAreaFlags[34] == 1 && mSelectedIndex != 8 && mUnk_23c4 == 1) {
+            if (mAreaFlags[34] == 1 && mSelectedIndex != 8 && mAreaEightValue == 1) {
                 mPressedIndex = 8;
                 sound->StartSeqArc(242);
                 mapId = 301;

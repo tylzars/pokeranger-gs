@@ -160,7 +160,7 @@ void DoubleScreenBackground::LoadBg(s32 bgPlane, s32 fileId, s32 screen) {
     DC_StoreAll();
     screenData = bgFiles.mScreenFile.mScreenData;
     idOrColorMode = !screenData->mColorMode ? 0 : 1;
-    screenSize = FindScreenSize(gDoubleScreenBackgroundScreenSizes, screenData->mUnk_00, screenData->mUnk_02);
+    screenSize = FindScreenSize(gDoubleScreenBackgroundScreenSizes, screenData->mWidth, screenData->mHeight);
     switch (bgPlane) {
         case 1:
             reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | (screenSize << 0xe) | (idOrColorMode << 7) | 0x200 |
@@ -177,7 +177,7 @@ void DoubleScreenBackground::LoadBg(s32 bgPlane, s32 fileId, s32 screen) {
         case DOUBLE_SCREEN_BG3_SQUARE:
             reg_G2_BG3CNT =
                 (reg_G2_BG3CNT & 0x43) |
-                (FindScreenSize(gDoubleScreenBackgroundSquareSizes, screenData->mUnk_00, screenData->mUnk_02) << 0xe) |
+                (FindScreenSize(gDoubleScreenBackgroundSquareSizes, screenData->mWidth, screenData->mHeight) << 0xe) |
                 0x600 | (mNextCharBase << 2);
             break;
     }

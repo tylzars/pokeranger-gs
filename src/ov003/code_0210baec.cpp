@@ -105,10 +105,10 @@ void SkyBackground::Load() {
     mBgFiles.LoadFile(&mBgFiles.mScreenFile, fileId + 2, NULL);
     DC_StoreAll();
     screenData = mBgFiles.mScreenFile.mScreenData;
-    width = screenData->mUnk_00;
+    width = screenData->mWidth;
     Unkov003_0210bb3cE colorMode = (screenData->mColorMode == 0) ? Unkov003_0210bb3cE_0 : Unkov003_0210bb3cE_1;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) |
-                    (FindScreenSize(gSkyBackgroundScreenSizes, width, screenData->mUnk_02) << 0xe) |
+                    (FindScreenSize(gSkyBackgroundScreenSizes, width, screenData->mHeight) << 0xe) |
                     (colorMode * 0x80) | 0xc10 | 0x1000;
     mBgFiles.UploadChars(0, 0, 0);
     mBgFiles.UploadScreenMap(0, 0, 0);

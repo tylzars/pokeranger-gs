@@ -29,7 +29,7 @@ struct TargetObjectParam {
     /* 13 */ u8 mFieldMoveKind;
     /* 14 */ u8 mFieldMoveLevel;
     /* 15 */ u8 mPokemonCount;
-    /* 16 */ u8 mUnk_16;
+    /* 16 */ u8 mClearScriptNumber;
     /* 17 */ s8 mShadowX;
     /* 18 */ s8 mShadowY;
     /* 19 */ u8 mShadowScaleX;

@@ -33,9 +33,9 @@ struct Unk020677d8B {
 };
 
 struct Unk020677d8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct IUnk02067768 *mUnk_04;
-    /* 08 */ struct Unk020677d8B mUnk_08;
+    /* 00 */ s32 mFirstArg;
+    /* 04 */ struct IUnk02067768 *mObject;
+    /* 08 */ struct Unk020677d8B mOtherArgs;
 };
 
 extern char gPtrSectionName[];

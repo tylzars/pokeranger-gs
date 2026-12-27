@@ -274,7 +274,7 @@ void func_020677c0(IUnk02067768 **args) {
 }
 
 void func_020677d8(struct Unk020677d8 *args, s32 argCount) {
-    args->mUnk_04->func_v4(args->mUnk_00, &args->mUnk_08, argCount - 2);
+    args->mObject->func_v4(args->mFirstArg, &args->mOtherArgs, argCount - 2);
 }
 
 void func_02067800(IUnk02067768 **args) {

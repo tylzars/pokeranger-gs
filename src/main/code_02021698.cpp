@@ -48,7 +48,7 @@ ScriptBlock *CScriptData::GetScriptBlock() {
     ScriptBlock *block;
 
     block = (ScriptBlock *) mData;
-    if (block && block->mUnk_00 < block) {
+    if (block && block->mHeaderEnd < block) {
         ((s32(*)(...)) RelocateScriptBlock)(block);
     }
     return block;

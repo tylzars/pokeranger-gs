@@ -1893,10 +1893,10 @@ void CFieldContext::LoadChapterFiles(s32 chapter) {
     mChapter = chapter;
     loadManage = gBinaryFileLoadManage;
     chapterRow = gChapterStartTable.GetEntry(chapter);
-    loadManage->Load(&mChapterScript, chapterRow->mUnk_02 + 0x47d, mChapterScriptBuffer, 0);
-    mChapterMessageFile->Load(chapterRow->mUnk_03 + 0x1000003, mChapterMessageBuffer);
+    loadManage->Load(&mChapterScript, chapterRow->mScriptNumber + 0x47d, mChapterScriptBuffer, 0);
+    mChapterMessageFile->Load(chapterRow->mMessageFileNumber + 0x1000003, mChapterMessageBuffer);
     gMessageFiles.Add(mChapterMessageFile);
-    mChapterMessageFileId = chapterRow->mUnk_03 + 0x1000003;
+    mChapterMessageFileId = chapterRow->mMessageFileNumber + 0x1000003;
 }
 
 void CFieldContext::LoadDownloadedChapterFiles(s32 chapter) {
@@ -1908,9 +1908,9 @@ void CFieldContext::LoadDownloadedChapterFiles(s32 chapter) {
     scriptSize = gSaveData.GetBackupSlotBuffer()->mBodySize >> 8;
     func_02079fa8(gSaveData.GetBackupSlotBuffer(), mChapterScriptBuffer);
     mChapterScript.SetData(mChapterScriptBuffer, scriptSize, 1);
-    mChapterMessageFile->Load(chapterRow->mUnk_03 + 0x1000003, mChapterMessageBuffer);
+    mChapterMessageFile->Load(chapterRow->mMessageFileNumber + 0x1000003, mChapterMessageBuffer);
     gMessageFiles.Add(mChapterMessageFile);
-    mChapterMessageFileId = chapterRow->mUnk_03 + 0x1000003;
+    mChapterMessageFileId = chapterRow->mMessageFileNumber + 0x1000003;
 }
 
 void CFieldContext::UnloadChapterFiles() {

@@ -22,7 +22,7 @@ struct CommuCaptureCommand {
 
 struct CaptureTouchData {
     /* 0 */ u8 pad_00[2];
-    /* 2 */ u8 mUnk_02;
+    /* 2 */ u8 mPlayerState;
     /* 3 */ u8 mPointCount;
     /* 4 */ u8 mPoints[1];
 };

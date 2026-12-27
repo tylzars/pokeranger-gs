@@ -26,9 +26,10 @@ public:
     /* 23b0 */ s32 mSelectedIndex;
     /* 23b4 */ s32 mPressedIndex;
     /* 23b8 */ s32 mHidesFirstAreas;
-    /* 23bc */ s32 mUnk_23bc;
-    /* 23c0 */ s32 mUnk_23c0;
-    /* 23c4 */ s32 mUnk_23c4;
+// mAreaFiveValue, mAreaSevenValue and mAreaEightValue: set, never read
+    /* 23bc */ s32 mAreaFiveValue;
+    /* 23c0 */ s32 mAreaSevenValue;
+    /* 23c4 */ s32 mAreaEightValue;
     /* 23c8 */ s32 mAreaFlags[35];
     /* 2454 */ s32 mShowsPokemonDetail;
     /* 2458 */ s32 mAreaAnimIds[15];

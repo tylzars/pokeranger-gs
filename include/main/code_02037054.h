@@ -106,7 +106,8 @@ struct MassEmitterParticle {
     /* 46 */ u16 mAngle;
     /* 48 */ u16 mEndAngle;
     /* 4a */ s16 mStartAngle;
-    /* 4c */ u16 mUnk_4c;
+// set, never read
+    /* 4c */ u16 mAnglePerParticle;
     /* 4e */ s16 mStartRadius;
     /* 50 */ s16 mBaseRadius;
     /* 52 */ s16 mMaxRadius;
@@ -118,8 +119,9 @@ struct MassEmitterParticle {
     /* 66 */ u16 mPointIndex;
     /* 68 */ u16 mTimer;
     /* 6a */ u16 mLifeFrameCount;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
+    /* 6c */ BOOL mKeepsScaleAnim;
+// set, never read
+    /* 70 */ BOOL mHasStarted;
     /* 74 */ s16 mAimOffsetY;
     /* 76 */ u16 mRadialDelayRange;
     /* 78 */ s16 mAreaOffsetX;

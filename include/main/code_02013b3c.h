@@ -163,8 +163,8 @@ public:
     void SetAnimation(s32 a1);
     void SetTouchableAndDrawLayer(BOOL a1, s32 a2);
     void SetScale(s32 a1, s32 a2);
-    void func_0201a9a8();
-    void func_0201a9b4();
+    void EnableBlend();
+    void DisableBlend();
     void StartMove(s32 a1, s32 a2, s32 a3);
     virtual void Update(s32 a1);
     virtual void AdvanceMove();
@@ -226,8 +226,8 @@ public:
     void SetCellAnimation(struct ObjFiles *a1, s32 a2);
     void SetDrawLayer(s32 a1);
     void SetScale(s32 a1, s32 a2);
-    void func_0201b048();
-    void func_0201b054();
+    void EnableBlend();
+    void DisableBlend();
     void StartMove(s32 a1, s32 a2, s32 a3);
     virtual void Update(s32 a1);
     virtual void AdvanceMove();
@@ -366,8 +366,8 @@ public:
     BOOL IsButtonVisible(s32 a1, s32 a2);
     void StartButtonMove(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     void SetExtObjScale(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_0201704c(s32 a1, s32 a2);
-    void func_02017090(s32 a1, s32 a2);
+    void EnableExtObjBlend(s32 a1, s32 a2);
+    void DisableExtObjBlend(s32 a1, s32 a2);
     void SetExtObjPosition(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 GetExtObjX(s32 a1, s32 a2);
     s32 GetExtObjY(s32 a1, s32 a2);
@@ -416,8 +416,8 @@ public:
     static void operator delete(void *a1) {
         delete a1;
     }
-    void func_02016e8c(s32 a1, s32 a2);
-    void func_02016ed0(s32 a1, s32 a2);
+    void EnableButtonBlend(s32 a1, s32 a2);
+    void DisableButtonBlend(s32 a1, s32 a2);
     void Release();
 
     /* 0000 */ s32 mPressedId;

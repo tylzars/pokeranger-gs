@@ -28,9 +28,9 @@ public:
     /* 23b4 */ s32 mPressedIndex;
     /* 23b8 */ s32 mHidesFirstAreas;
 // save values 2, 3 and 4
-    /* 23bc */ s32 mUnk_23bc;
-    /* 23c0 */ s32 mUnk_23c0;
-    /* 23c4 */ s32 mUnk_23c4;
+    /* 23bc */ s32 mAreaFiveValue;
+    /* 23c0 */ s32 mAreaSevenValue;
+    /* 23c4 */ s32 mAreaEightValue;
     /* 23c8 */ s32 mAreaFlags[35];
     /* 2454 */ s32 mNextSceneId;
     /* 2458 */ BOOL mShowsPokemonDetail;

@@ -56,7 +56,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
             gSoundManager.func_02021d3c(0xe7);
             mPokemonFileId = 0x761;
             kindZeroFileId = gSaveData.GetSaveValue_inline2() != 0 ? 0x6ae : 0x6a3;
-            mUnk_5c = kindZeroFileId;
+            mRideFileId = kindZeroFileId;
             mSecondFileId = 0x9de;
             mTimer = 0x12;
             mStreamIndex = 0xf3;
@@ -68,7 +68,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
             gSoundManager.func_02021d3c(0xe6);
             mPokemonFileId = 0x766;
             kindOneFileId = gSaveData.GetSaveValue_inline2() != 0 ? 0x6af : 0x6a4;
-            mUnk_5c = kindOneFileId;
+            mRideFileId = kindOneFileId;
             mSecondFileId = 0x9df;
             mTimer = 6;
             mStreamIndex = 0xf4;
@@ -79,7 +79,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
             gSoundManager.func_02021d3c(0xe8);
             mPokemonFileId = 0x767;
             kindTwoFileId = gSaveData.GetSaveValue_inline2() != 0 ? 0x6b0 : 0x6a5;
-            mUnk_5c = kindTwoFileId;
+            mRideFileId = kindTwoFileId;
             mSecondFileId = 0x9e0;
             mTimer = 0xa;
             mStreamIndex = 0xf5;
@@ -88,7 +88,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
             break;
         case 3:
             mPokemonFileId = 0x7a9;
-            mUnk_5c = 0x7a9;
+            mRideFileId = 0x7a9;
             mSecondFileId = 0x9de;
             mTimer = 0x12;
             mStreamIndex = 0x17d;

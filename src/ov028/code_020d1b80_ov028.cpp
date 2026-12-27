@@ -77,14 +77,14 @@ void CDemoScene::LoadResource() {
     inverted = ~(s32) ClearSceneHeapCallback;
     creator += (RunNever((void (*)()) RunAndInvertTwin, ClearSceneHeapCallback, 0) == inverted) << 7;
     gBinaryFileLoadManage->SetAsync(0, "DemoScene.cpp", 0xc5, __FUNCTION__);
-    mUnk_14 = &gDemoContextObject;
-    mUnk_10 = (CDemoState *) mUnk_14->GetState(DEMO_STATE_LOGO);
-    mUnk_14->mState = DEMO_STATE_LOGO;
+    mContext = &gDemoContextObject;
+    mState = (CDemoState *) mContext->GetState(DEMO_STATE_LOGO);
+    mContext->mState = DEMO_STATE_LOGO;
     func_v14();
     creator *= RunUnlessListedConsole((void (*)()) RunAndInvertTwin, (void (*)()) RestoreSceneHeapCallback, 0) ==
                ~(s32) RestoreSceneHeapCallback;
-    mUnk_14->mScriptPlayer.Load(0x69f);
-    mUnk_14->mScriptPlayer.Init();
+    mContext->mScriptPlayer.Load(0x69f);
+    mContext->mScriptPlayer.Init();
     creator += ((s32) RunIfRomReadsDiffer((void (*)()) RunAndInvertTwin, ClearSceneHeapCallback, 0) == inverted) << 7;
     FS_UnloadOverlay(0, overlayId);
     SetSceneCreator(gGameSystem.mSceneManage, (CScene * (*) (s32)) creator);
@@ -99,22 +99,22 @@ void CDemoScene::func_v14() {
     gSoundManager.LoadGroup(0xfb);
     gSoundManager.LoadGroup(0x1fc);
     gSoundManager.StopSeq(0);
-    mUnk_14->Init();
-    mUnk_10->Enter(mUnk_14);
-    mUnk_14->mNextState = DEMO_STATE_NONE;
+    mContext->Init();
+    mState->Enter(mContext);
+    mContext->mNextState = DEMO_STATE_NONE;
 }
 
 void CDemoScene::ReleaseResource() {
     gBinaryFileLoadManage->CancelAllLoads();
     gBinaryFileLoadManage->SetAsync(0, "DemoScene.cpp", 0x10e, __FUNCTION__);
-    mUnk_14->Term();
-    mUnk_14 = NULL;
+    mContext->Term();
+    mContext = NULL;
     NopRandom();
     gSoundManager.StopSeq(0x14);
 }
 
 s32 CDemoScene::Update() {
-    UpdateContext(mUnk_14, 0);
+    UpdateContext(mContext, 0);
 }
 
 s32 CDemoScene::UpdateContext(CDemoContext *context, s32 unused) {
@@ -126,27 +126,27 @@ s32 CDemoScene::UpdateContext(CDemoContext *context, s32 unused) {
     CDemoState *enterState;
     s32 sceneId;
 
-    state = mUnk_10;
+    state = mState;
     nextSceneId = -2;
     if (state) {
         state->Proc(context, 1);
     }
     context->Update(1, 0);
-    afterState = mUnk_10;
+    afterState = mState;
     if (afterState) {
         afterState->UpdateAfterContext(context, 1);
     }
     s32 nextStateId = context->mNextState;
     if (nextStateId != DEMO_STATE_NONE) {
         newState = (CDemoState *) context->GetState(nextStateId);
-        oldState = mUnk_10;
+        oldState = mState;
         if (newState != oldState) {
             if (oldState) {
                 oldState->Leave(context);
             }
-            mUnk_10 = newState;
+            mState = newState;
             context->mState = nextStateId;
-            enterState = mUnk_10;
+            enterState = mState;
             if (enterState) {
                 enterState->Enter(context);
             }
@@ -173,19 +173,19 @@ static inline BOOL IsDemoDualScreenCapture(CDemoContext *context) {
 }
 void CDemoScene::DrawDemoGraphics() {
     CRenderer *renderer = &gRenderer;
-    CDemoContext *context = mUnk_14;
+    CDemoContext *context = mContext;
     G3X_Reset();
     renderer->Reset();
     renderer->SetCamera(&context->mCamera.mView);
     Vec2 saved = *&context->mCamera.mView.mPos;
     Vec2 pos = saved;
-    if (IsDemoDualScreenCapture(mUnk_14) == TRUE && mUnk_14->mShowsLowerHalf == FALSE) {
+    if (IsDemoDualScreenCapture(mContext) == TRUE && mContext->mShowsLowerHalf == FALSE) {
         pos.mY += 0xc0000;
     }
     *&context->mCamera.mView.mPos = pos;
     renderer->SetupMatrices();
     context->Draw();
-    CDemoState *state = mUnk_10;
+    CDemoState *state = mState;
     if (state) {
         state->Draw();
     }
@@ -195,18 +195,18 @@ void CDemoScene::DrawDemoGraphics() {
 }
 
 void CDemoScene::UpdateAfterDraw() {
-    mUnk_14->UpdateAfterDraw();
+    mContext->UpdateAfterDraw();
 }
 
 void CDemoScene::UpdateAfterVBlank(s32 frames) {
     CDemoState *state;
     CDemoContext *context;
 
-    state = mUnk_10;
+    state = mState;
     if (state) {
         state->UpdateAfterVBlank();
     }
-    context = mUnk_14;
+    context = mContext;
     if (context == NULL) {
         return;
     }

@@ -83,7 +83,7 @@ s32 CG2DCell::DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oa
         if (isAffine != 0) {
             oam = &buffer->mOam[oamIndex];
             oamCount = mFiles->MakeAffineCellOams(vramMode, cellIndex, oam, oamLimit - oamIndex, &pos, &cellMtx,
-                                                  affineIndex, isDoubleSize, mPaletteNumber, mPriority, mUnk_84);
+                                                  affineIndex, isDoubleSize, mPaletteNumber, mPriority, mIsBlended);
             affine = &((struct OamAffineEntry *) buffer)[affineIndex];
             affine->mElement0 = affineMtx._[0] >> 4;
             affine->mElement1 = affineMtx._[1] >> 4;
@@ -92,7 +92,7 @@ s32 CG2DCell::DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oa
         } else {
             oam = &buffer->mOam[oamIndex];
             oamCount = mFiles->MakeCellOams(vramMode, cellIndex, oam, oamLimit - oamIndex, &pos, mPaletteNumber,
-                                            mPriority, mUnk_84);
+                                            mPriority, mIsBlended);
         }
         mDrawnAffineCount = isAffine != 0;
         mDrawnOamCount = oamCount;

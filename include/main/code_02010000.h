@@ -13,8 +13,12 @@ class CTextureBase;
 
 struct Unk01ff8050B;
 struct ActorSaveState;
-struct Unk02056c88Y {
-    /* 0 */ s32 mUnk_00[3];
+// ScaleAnimValues.mValues
+#define EFFECT_SCALE_VALUE_START 0
+#define EFFECT_SCALE_VALUE_END 1
+#define EFFECT_SCALE_VALUE_STEP 2
+struct ScaleAnimValues {
+    /* 0 */ s32 mValues[3];
 };
 
 class CActor;
@@ -390,7 +394,7 @@ public:
     /* 248 */ s32 mSpeedLimit;
     /* 24c */ u8 mUseSpeedChange;
     /* 24d */ u8 pad_24d[0x3];
-    /* 250 */ Unk02056c88Y mScaleAnimValues;
+    /* 250 */ ScaleAnimValues mScaleAnimValues;
     /* 25c */ u8 mScaleAnimKind;
     /* 25d */ u8 pad_25d[0x3];
     /* 260 */ struct ActorData *mStateData[3];

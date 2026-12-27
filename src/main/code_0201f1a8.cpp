@@ -145,7 +145,7 @@ void MessageBanner::UpdateKind22() {
             mState = 5;
             mStateFrames = 0;
             mCells[0].ClearCell();
-            mCells[0].mUnk_84 = 0;
+            mCells[0].mIsBlended = FALSE;
             break;
         case 5:
             mStateFrames++;
@@ -154,15 +154,15 @@ void MessageBanner::UpdateKind22() {
             }
             mState = 6;
             mStateFrames = 0;
-            mCells[1].mUnk_84 = 1;
-            mCells[4].mUnk_84 = 1;
-            mCells[5].mUnk_84 = 1;
-            mCells[6].mUnk_84 = 1;
-            mCells[7].mUnk_84 = 1;
-            mCells[8].mUnk_84 = 1;
-            mCells[9].mUnk_84 = 1;
-            mCells[10].mUnk_84 = 1;
-            mCells[11].mUnk_84 = 1;
+            mCells[1].mIsBlended = TRUE;
+            mCells[4].mIsBlended = TRUE;
+            mCells[5].mIsBlended = TRUE;
+            mCells[6].mIsBlended = TRUE;
+            mCells[7].mIsBlended = TRUE;
+            mCells[8].mIsBlended = TRUE;
+            mCells[9].mIsBlended = TRUE;
+            mCells[10].mIsBlended = TRUE;
+            mCells[11].mIsBlended = TRUE;
             break;
         case 6:
             mStateFrames++;
@@ -191,15 +191,15 @@ void MessageBanner::UpdateKind22() {
             mCells[9].ClearCell();
             mCells[10].ClearCell();
             mCells[11].ClearCell();
-            mCells[1].mUnk_84 = 0;
-            mCells[4].mUnk_84 = 0;
-            mCells[5].mUnk_84 = 0;
-            mCells[6].mUnk_84 = 0;
-            mCells[7].mUnk_84 = 0;
-            mCells[8].mUnk_84 = 0;
-            mCells[9].mUnk_84 = 0;
-            mCells[10].mUnk_84 = 0;
-            mCells[11].mUnk_84 = 0;
+            mCells[1].mIsBlended = FALSE;
+            mCells[4].mIsBlended = FALSE;
+            mCells[5].mIsBlended = FALSE;
+            mCells[6].mIsBlended = FALSE;
+            mCells[7].mIsBlended = FALSE;
+            mCells[8].mIsBlended = FALSE;
+            mCells[9].mIsBlended = FALSE;
+            mCells[10].mIsBlended = FALSE;
+            mCells[11].mIsBlended = FALSE;
             mCells[0].mScaleX = 0x1000;
             mCells[0].mScaleY = 0x1000;
             mCells[1].mScaleX = 0x1000;

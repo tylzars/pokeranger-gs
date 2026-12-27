@@ -50,7 +50,7 @@ void CWaterScene::InitGraphics() {
 
 void CWaterScene::LoadResource() {
     gBinaryFileLoadManage->SetAsync(0, "WaterScene.cpp", 0x90, __FUNCTION__);
-    mUnk_14 = &gWaterContextObject;
+    mContext = &gWaterContextObject;
     InitContext();
     gScreenFaders.StartFadeIn(0, 0x1e, 0);
     gScreenFaders.StartFadeIn(1, 0x1e, 0);
@@ -61,25 +61,25 @@ void CWaterScene::InitContext() {
     gSoundManager.func_02021c8c();
     gSoundManager.LoadGroup(0xb0);
     gSoundManager.StopSeq(0);
-    mUnk_14->Init();
-    mUnk_14->LoadResources();
-    mUnk_10 = (CWaterState *) mUnk_14->GetState(WATER_STATE_INFO);
-    mUnk_14->mState = WATER_STATE_INFO;
-    mUnk_10->Enter(mUnk_14);
-    mUnk_14->mNextState = WATER_STATE_NONE;
+    mContext->Init();
+    mContext->LoadResources();
+    mState = (CWaterState *) mContext->GetState(WATER_STATE_INFO);
+    mContext->mState = WATER_STATE_INFO;
+    mState->Enter(mContext);
+    mContext->mNextState = WATER_STATE_NONE;
 }
 
 void CWaterScene::ReleaseResource() {
     gBinaryFileLoadManage->CancelAllLoads();
     gBinaryFileLoadManage->SetAsync(0, "WaterScene.cpp", 0xcc, __FUNCTION__);
-    mUnk_14->Term();
-    mUnk_14 = NULL;
+    mContext->Term();
+    mContext = NULL;
     NopRandom();
     gSoundManager.StopSeq(0x14);
 }
 
 s32 CWaterScene::Update() {
-    UpdateContext(mUnk_14, 0);
+    UpdateContext(mContext, 0);
 }
 
 s32 CWaterScene::UpdateContext(CWaterContext *context, s32 unused) {
@@ -92,27 +92,27 @@ s32 CWaterScene::UpdateContext(CWaterContext *context, s32 unused) {
     CWaterState *newState;
     s32 sceneId;
 
-    procState = mUnk_10;
+    procState = mState;
     nextSceneId = -2;
     if (procState) {
         procState->Proc(context, 1);
     }
     context->Update(1, unused);
-    afterState = mUnk_10;
+    afterState = mState;
     if (afterState) {
         afterState->UpdateAfterContext(context, 1);
     }
     stateId = context->mNextState;
     if (stateId != WATER_STATE_NONE) {
         nextState = (CWaterState *) context->GetState(stateId);
-        oldState = mUnk_10;
+        oldState = mState;
         if (nextState != oldState) {
             if (oldState) {
                 oldState->Leave(context);
             }
-            mUnk_10 = nextState;
+            mState = nextState;
             context->mState = stateId;
-            newState = mUnk_10;
+            newState = mState;
             if (newState) {
                 newState->Enter(context);
             }
@@ -141,12 +141,12 @@ void CWaterScene::DrawWaterGraphics() {
     u8 offsetMtx[64];
 
     renderer = &gRenderer;
-    context = mUnk_14;
+    context = mContext;
     G3X_Reset();
     renderer->Reset();
     renderer->SetCamera(&context->mCamera);
     context->Draw();
-    state = mUnk_10;
+    state = mState;
     if (state) {
         state->Draw();
     }
@@ -166,11 +166,11 @@ void CWaterScene::DrawWaterGraphics() {
 }
 
 void CWaterScene::UpdateAfterDraw() {
-    mUnk_14->UpdateAfterDraw();
+    mContext->UpdateAfterDraw();
 }
 
 void CWaterScene::UpdateAfterVBlank(s32 frames) {
-    CWaterContext *context = mUnk_14;
+    CWaterContext *context = mContext;
     if (!context) {
         return;
     }

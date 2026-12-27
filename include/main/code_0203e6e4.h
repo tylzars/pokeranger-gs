@@ -130,7 +130,7 @@ public:
     void LoadResourceBase();
 
     /* 10 */ u8 pad_10[0x4];
-    /* 14 */ class CCaptureState *mUnk_14;
+    /* 14 */ class CCaptureState *mState;
 };
 
 // CRetryScene.mState
@@ -535,8 +535,8 @@ public:
     s32 UpdateContext(CDemoContext *a1, s32 a2);
     void DrawDemoGraphics();
 
-    /* 10 */ CDemoState *mUnk_10;
-    /* 14 */ CDemoContext *mUnk_14;
+    /* 10 */ CDemoState *mState;
+    /* 14 */ CDemoContext *mContext;
 };
 
 class CGameTitleScene : public CDemoScene {
@@ -916,7 +916,7 @@ public:
     virtual void SetContext();
     void SendOwnRecords();
 
-    /* 18 */ class CCommuFieldUpper *mUnk_18;
+    /* 18 */ class CCommuFieldUpper *mFieldUpper;
     void ReceiveHostAndPlayerStates();
     void ReceiveRecordsAsHost();
     void ReceiveRecordsAsMember();
@@ -938,8 +938,8 @@ public:
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
 
-    /* 10 */ class CSkyState *mUnk_10;
-    /* 14 */ class CSkyContext *mUnk_14;
+    /* 10 */ class CSkyState *mState;
+    /* 14 */ class CSkyContext *mContext;
 };
 
 class CFieldScene : public CScene {
@@ -1082,8 +1082,8 @@ public:
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
 
-    /* 10 */ CSkyState *mUnk_10;
-    /* 14 */ CSkyContext *mUnk_14;
+    /* 10 */ CSkyState *mState;
+    /* 14 */ CSkyContext *mContext;
 };
 
 class CStaffrollScene : public CScene {
@@ -1102,8 +1102,8 @@ public:
     s32 UpdateContext(CStaffrollContext *a1, s32 a2);
     void DrawSkyGraphics();
 
-    /* 10 */ CSkyState *mUnk_10;
-    /* 14 */ CStaffrollContext *mUnk_14;
+    /* 10 */ CSkyState *mState;
+    /* 14 */ CStaffrollContext *mContext;
 };
 
 class CStartScene : public CScene {
@@ -1245,9 +1245,10 @@ public:
     /* 23b0 */ s32 mSelectedIndex;
     /* 23b4 */ s32 mPressedIndex;
     /* 23b8 */ s32 mHidesFirstAreas;
-    /* 23bc */ s32 mUnk_23bc;
-    /* 23c0 */ s32 mUnk_23c0;
-    /* 23c4 */ s32 mUnk_23c4;
+// mAreaFiveValue, mAreaSevenValue and mAreaEightValue: set, never read
+    /* 23bc */ s32 mAreaFiveValue;
+    /* 23c0 */ s32 mAreaSevenValue;
+    /* 23c4 */ s32 mAreaEightValue;
     /* 23c8 */ s32 mAreaFlags[35];
     /* 2454 */ s32 mShowsPokemonDetail;
     /* 2458 */ s32 mAreaAnimIds[7];
@@ -1275,9 +1276,10 @@ public:
     /* 23b0 */ s32 mSelectedIndex;
     /* 23b4 */ s32 mPressedIndex;
     /* 23b8 */ s32 mHidesFirstAreas;
-    /* 23bc */ s32 mUnk_23bc;
-    /* 23c0 */ s32 mUnk_23c0;
-    /* 23c4 */ s32 mUnk_23c4;
+// mAreaFiveValue, mAreaSevenValue and mAreaEightValue: set, never read
+    /* 23bc */ s32 mAreaFiveValue;
+    /* 23c0 */ s32 mAreaSevenValue;
+    /* 23c4 */ s32 mAreaEightValue;
     /* 23c8 */ s32 mAreaFlags[35];
     /* 2454 */ s32 mShowsPokemonDetail;
     /* 2458 */ s32 mAreaAnimIds[7];
@@ -1361,8 +1363,8 @@ public:
     s32 UpdateContext(CWaterContext *a1, s32 a2);
     void DrawWaterGraphics();
 
-    /* 10 */ CWaterState *mUnk_10;
-    /* 14 */ CWaterContext *mUnk_14;
+    /* 10 */ CWaterState *mState;
+    /* 14 */ CWaterContext *mContext;
 };
 
 // CPlayerSelectScene.mState

@@ -292,9 +292,9 @@ struct ActorData *RequestActorData(void *managePtr, s32 fileId, s32 kindMask, s3
     request->mBuffer = buffer;
     request->mBufferSize = bufferSize;
     request->mCharVramAddress = charAddress;
-    request->mUnk_1c = charArg;
+    request->mCharArg = charArg;
     request->mPaletteVramAddress = paletteAddress;
-    request->mUnk_24 = paletteArg;
+    request->mPaletteArg = paletteArg;
     if (manage->mRequestCount == 0) {
         manage->mState = 0;
     }
@@ -331,8 +331,8 @@ BOOL CActorDataManage::UpdateRequests() {
             isLoaded = mFile.mFileLoadState == 5;
             if (isLoaded != 0) {
                 mPendingFreeData = CreateData(&mFile, request->mKindMask, request->mLoadFlags | 0x10, request->mBuffer,
-                                              request->mBufferSize, request->mCharVramAddress, request->mUnk_1c,
-                                              request->mPaletteVramAddress, request->mUnk_24);
+                                              request->mBufferSize, request->mCharVramAddress, request->mCharArg,
+                                              request->mPaletteVramAddress, request->mPaletteArg);
                 mFile.Unload();
                 mState = 2;
                 nextIndex = mRequestIndex + 1;

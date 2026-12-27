@@ -210,7 +210,8 @@ public:
     /* 10c */ s32 mMaxScrollY;
     /* 110 */ s32 mMinScrollY;
     /* 114 */ u16 mScrollAngle;
-    /* 116 */ u16 mUnk_116;
+// set, never read
+    /* 116 */ u16 mDoubledScrollSpeed;
     /* 118 */ s32 mScrollSpeed;
     /* 11c */ u16 mUnk_11c;
     /* 11e */ u8 pad_11e[0x2];

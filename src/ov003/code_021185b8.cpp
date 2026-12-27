@@ -96,17 +96,17 @@ void CStaffrollScene::LoadResource() {
 
     gBinaryFileLoadManage->SetAsync(FALSE, "StaffrollScene.cpp", 0x94, __FUNCTION__);
     context = new CStaffrollContext;
-    mUnk_14 = context;
-    mUnk_10 = context->GetState(SKY_STATE_EVENT_FLIGHT);
-    mUnk_14->mState = SKY_STATE_EVENT_FLIGHT;
+    mContext = context;
+    mState = context->GetState(SKY_STATE_EVENT_FLIGHT);
+    mContext->mState = SKY_STATE_EVENT_FLIGHT;
     InitContext();
 }
 
 void CStaffrollScene::InitContext() {
-    mUnk_14->mMode = SKY_MODE_STAFFROLL;
-    mUnk_14->Init(this);
-    mUnk_10->Enter(mUnk_14);
-    mUnk_14->mNextState = SKY_STATE_EVENT_FLIGHT;
+    mContext->mMode = SKY_MODE_STAFFROLL;
+    mContext->Init(this);
+    mState->Enter(mContext);
+    mContext->mNextState = SKY_STATE_EVENT_FLIGHT;
 }
 
 void CStaffrollScene::ReleaseResource() {
@@ -114,19 +114,19 @@ void CStaffrollScene::ReleaseResource() {
 
     gBinaryFileLoadManage->CancelAllLoads();
     gBinaryFileLoadManage->SetAsync(FALSE, "StaffrollScene.cpp", 0xc0, __FUNCTION__);
-    mUnk_14->Term();
-    context = mUnk_14;
+    mContext->Term();
+    context = mContext;
     if (context != NULL) {
         delete context;
-        mUnk_14 = NULL;
+        mContext = NULL;
     }
-    mUnk_14 = NULL;
+    mContext = NULL;
     NopRandom();
     gSoundManager.StopSeq(0x14);
 }
 
 s32 CStaffrollScene::Update() {
-    UpdateContext(mUnk_14, 0);
+    UpdateContext(mContext, 0);
 }
 
 s32 CStaffrollScene::UpdateContext(CStaffrollContext *context, s32 unused) {
@@ -139,31 +139,31 @@ s32 CStaffrollScene::UpdateContext(CStaffrollContext *context, s32 unused) {
     CSkyState *newState;
     s32 sceneId;
 
-    actState = mUnk_10;
+    actState = mState;
     nextSceneId = -2;
     if (actState) {
         actState->UpdateBeforeProc(context, 1);
     }
-    procState = mUnk_10;
+    procState = mState;
     if (procState) {
         procState->Proc(context, 1);
     }
     context->Update(1);
-    afterState = mUnk_10;
+    afterState = mState;
     if (afterState) {
         afterState->UpdateAfterContext(context, 1);
     }
     s32 stateId = context->mNextState;
     if (stateId != SKY_STATE_NONE) {
         nextState = context->GetState(stateId);
-        oldState = mUnk_10;
+        oldState = mState;
         if (nextState != oldState) {
             if (oldState) {
                 oldState->Leave(context);
             }
-            mUnk_10 = nextState;
+            mState = nextState;
             context->mState = stateId;
-            newState = mUnk_10;
+            newState = mState;
             if (newState) {
                 newState->Enter(context);
             }
@@ -188,9 +188,9 @@ void CStaffrollScene::DrawSkyGraphics() {
     renderer = &gRenderer;
     G3X_Reset();
     renderer->Reset();
-    renderer->SetCamera(&mUnk_14->mCamera);
-    mUnk_14->Draw();
-    state = mUnk_10;
+    renderer->SetCamera(&mContext->mCamera);
+    mContext->Draw();
+    state = mState;
     if (state) {
         state->Draw();
     }
@@ -200,12 +200,12 @@ void CStaffrollScene::DrawSkyGraphics() {
 }
 
 void CStaffrollScene::UpdateAfterDraw() {
-    mUnk_14->UpdateAfterDraw();
+    mContext->UpdateAfterDraw();
 }
 
 void CStaffrollScene::UpdateAfterVBlank(s32 frames) {
-    if (!mUnk_14) {
+    if (!mContext) {
         return;
     }
-    mUnk_14->UpdateAfterVBlank();
+    mContext->UpdateAfterVBlank();
 }

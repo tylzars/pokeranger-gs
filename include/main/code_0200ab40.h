@@ -62,7 +62,7 @@ struct CG2DCell {
     /* 7a */ u8 pad_7a[0x2];
     /* 7c */ s32 mPaletteNumber;
     /* 80 */ s32 mPriority;
-    /* 84 */ s32 mUnk_84;
+    /* 84 */ BOOL mIsBlended;
 };
 
 struct Unk0200b300D {

@@ -55,7 +55,8 @@ public:
 struct SnowParticle {
     /* 00 */ u16 mSwayIndex;
     /* 02 */ u16 mAlpha;
-    /* 04 */ u16 mUnk_04;
+// set, never read
+    /* 04 */ u16 mColor;
     /* 06 */ u8 pad_06[0x2];
     /* 08 */ s32 mScreenX;
     /* 0c */ s32 mScreenY;

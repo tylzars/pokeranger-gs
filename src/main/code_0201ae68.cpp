@@ -103,12 +103,12 @@ void CMenuExtObj::SetScale(s32 scaleX, s32 scaleY) {
     mCell.mScaleY = scaleY;
 }
 
-void CMenuExtObj::func_0201b048() {
-    mCell.mUnk_84 = 1;
+void CMenuExtObj::EnableBlend() {
+    mCell.mIsBlended = TRUE;
 }
 
-void CMenuExtObj::func_0201b054() {
-    mCell.mUnk_84 = 0;
+void CMenuExtObj::DisableBlend() {
+    mCell.mIsBlended = FALSE;
 }
 
 void CMenuExtObj::StartMove(s32 x, s32 y, s32 frames) {

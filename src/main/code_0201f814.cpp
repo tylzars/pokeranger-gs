@@ -133,7 +133,7 @@ void MessageBanner::UpdateKind25() {
 }
 
 void WorkerRecognitionLoop(struct SignThreadArg *arg) {
-    arg->mRecognizer->RecognitionLoop(arg->mUnk_04);
+    arg->mRecognizer->RecognitionLoop(arg->mUnusedArg);
 }
 
 SignRecognizer::SignRecognizer() {}
@@ -155,7 +155,7 @@ void SignRecognizer::Init(s32 patternFileId, s32 nameFileId) {
     }
     mShowsInputStrokes = FALSE;
     gSignThreadArg.mRecognizer = this;
-    gSignThreadArg.mUnk_04 = 0;
+    gSignThreadArg.mUnusedArg = 0;
     InitRecognition();
     for (s32 i = 0; i < mPrototypes.mEntryCount; i++) {
         mPrototypes.mEntries[i].mUnk_0c = i;

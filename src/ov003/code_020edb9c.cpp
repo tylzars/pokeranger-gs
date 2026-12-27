@@ -1716,9 +1716,9 @@ s32 CCapturePokemon::ExecCommand(s32 command, s32 flag, CaptureCommandArgs *args
 
 static inline void StartActionScript(CCapturePokemon *pokemon) {
     pokemon->mScriptRunners[1].Reset();
-    Unk02065970B *actionArgs = pokemon->mScriptRunners[1].Reset_inline();
-    actionArgs->mUnk_00 = pokemon;
-    actionArgs->mUnk_04 = pokemon->mAction;
+    ActionScriptArgs *actionArgs = pokemon->mScriptRunners[1].Reset_inline();
+    actionArgs->mPokemon = pokemon;
+    actionArgs->mAction = pokemon->mAction;
     pokemon->mScriptRunners[1].StartNamedFunction(pokemon->mScriptBlock, "proc_Action");
 }
 

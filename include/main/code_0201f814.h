@@ -124,7 +124,7 @@ public:
 
 struct SignThreadArg {
     /* 0 */ class SignRecognizer *mRecognizer;
-    /* 4 */ s32 mUnk_04;
+    /* 4 */ s32 mUnusedArg;
 };
 extern struct SignThreadArg gSignThreadArg;
 

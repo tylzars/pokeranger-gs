@@ -161,17 +161,17 @@ void CMultiPlayPartnerInfo::InitTextBoxes() {
 void CMultiPlayPartnerInfo::LoadImages() {
     mCurrentImageFiles = mMenuManager->LoadObjFiles(1, 0x143a, 0x1439, 0x143b, 0x143c, 1, 0);
     mMenuManager->SetExtObjAnimation(1, 0xb, mCurrentImageFiles, 0);
-    mMenuManager->func_0201704c(1, 0xb);
+    mMenuManager->EnableExtObjBlend(1, 0xb);
     mSelectedImageFiles = mMenuManager->LoadObjFiles(1, 0x143a, 0x1439, 0x143b, 0x143c, 1, 0);
     mMenuManager->SetExtObjAnimation(1, 0xc, mSelectedImageFiles, 0);
     mCurrentAssistFiles = mMenuManager->LoadObjFiles(1, 0xe02, 0xe01, 0xe03, 0xe04, 2, 1);
     mMenuManager->SetExtObjAnimation(1, 0xd, mCurrentAssistFiles, 0);
-    mMenuManager->func_0201704c(1, 0xd);
+    mMenuManager->EnableExtObjBlend(1, 0xd);
     mSelectedAssistFiles = mMenuManager->LoadObjFiles(1, 0xe06, 0xe05, 0xe07, 0xe08, -2, 1);
     mMenuManager->SetExtObjAnimation(1, 0xe, mSelectedAssistFiles, 0);
     mCurrentFieldMoveFiles = mMenuManager->LoadObjFiles(1, 0xe4a, 0xe49, 0xe4b, 0xe4c, 2, 1);
     mMenuManager->SetExtObjAnimation(1, 0xf, mCurrentFieldMoveFiles, 0);
-    mMenuManager->func_0201704c(1, 0xf);
+    mMenuManager->EnableExtObjBlend(1, 0xf);
     mSelectedFieldMoveFiles = mMenuManager->LoadObjFiles(1, 0xe4e, 0xe4d, 0xe4f, 0xe50, -2, 1);
     mMenuManager->SetExtObjAnimation(1, 0x10, mSelectedFieldMoveFiles, 0);
 }

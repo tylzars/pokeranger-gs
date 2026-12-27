@@ -120,27 +120,27 @@ void CCaptureScene::LoadResourceBase() {
     context = gCaptureContext;
     if (context->mIsCommu == FALSE) {
         if ((context->mScriptedMode & 1) == 0) {
-            mUnk_14 = &gCaptureBeforeState;
-            mUnk_14->Init(gCaptureContext);
+            mState = &gCaptureBeforeState;
+            mState->Init(gCaptureContext);
             beforeContext = gCaptureContext;
             beforeContext->mPrevState = beforeContext->mState;
             beforeContext->mState = CAPTURE_STATE_BEFORE;
         } else {
-            mUnk_14 = &gCaptureNormalState;
-            mUnk_14->Init(gCaptureContext);
+            mState = &gCaptureNormalState;
+            mState->Init(gCaptureContext);
             scriptedContext = gCaptureContext;
             scriptedContext->mPrevState = scriptedContext->mState;
             scriptedContext->mState = CAPTURE_STATE_NORMAL;
         }
     } else if (context->HasCaptureFlag1() == 0) {
-        mUnk_14 = &gCaptureNormalState;
-        mUnk_14->Init(gCaptureContext);
+        mState = &gCaptureNormalState;
+        mState->Init(gCaptureContext);
         commuContext = gCaptureContext;
         commuContext->mPrevState = commuContext->mState;
         commuContext->mState = CAPTURE_STATE_NORMAL;
     } else {
-        mUnk_14 = &gCaptureNormalState;
-        mUnk_14->Init(gCaptureContext);
+        mState = &gCaptureNormalState;
+        mState->Init(gCaptureContext);
         joinedContext = gCaptureContext;
         joinedContext->mPrevState = joinedContext->mState;
         joinedContext->mState = CAPTURE_STATE_NORMAL;
@@ -178,7 +178,7 @@ s32 CCaptureScene::UpdateCapture() {
     CCaptureContext *context;
     s32 nextSceneId;
 
-    state = mUnk_14;
+    state = mState;
     result = -2;
     if (state) {
         state->Proc(gCaptureContext, 1);
@@ -251,16 +251,16 @@ void CCaptureScene::ChangeState() {
             }
         } break;
     }
-    curState = mUnk_14;
+    curState = mState;
     if (nextState != curState) {
         if (curState) {
             curState->Leave(gCaptureContext);
         }
-        mUnk_14 = nextState;
+        mState = nextState;
         changedContext = gCaptureContext;
         changedContext->mPrevState = changedContext->mState;
         changedContext->mState = stateId;
-        newState = mUnk_14;
+        newState = mState;
         if (newState) {
             newState->Init(gCaptureContext);
         }
@@ -277,8 +277,8 @@ void CCaptureScene::Draw() {
     renderer->SetCamera(&gCaptureCamera.mCamera);
     renderer->SetupMatrices();
     gCaptureContext->Draw();
-    if (mUnk_14) {
-        mUnk_14->Draw();
+    if (mState) {
+        mState->Draw();
     }
     renderer->DrawWrapper();
     renderer->NopRenderer();
@@ -296,7 +296,7 @@ void CCaptureScene::func_v5() {
 void CCaptureScene::UpdateAfterVBlank(s32 a1) {
     CCaptureState *state;
 
-    state = mUnk_14;
+    state = mState;
     if (state != NULL) {
         state->UpdateAfterVBlank();
     }

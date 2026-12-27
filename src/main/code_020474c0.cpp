@@ -274,7 +274,7 @@ void CCommuWirelessScene::BuildSendPacket() {
                 struct CommuCaptureHeader *captureHeader = &gCommuData.mCapturePlayers[aid].mPayload.mHeader;
                 packet->mCapture.mHeader = *captureHeader;
                 packet->mCapture.mMemberData.mPointCount = GetCaptureTouchData()->mPointCount;
-                packet->mCapture.mMemberData.mPlayerState = GetCaptureTouchData()->mUnk_02;
+                packet->mCapture.mMemberData.mPlayerState = GetCaptureTouchData()->mPlayerState;
                 mSendPokemonGroupIndex = 0;
                 gCommuData.mSendPokemonGroupIndex = 0;
                 for (s32 i = 0; i < packet->mCapture.mMemberData.mPointCount * 2; i++) {

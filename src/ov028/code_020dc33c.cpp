@@ -145,14 +145,14 @@ void CGameTitleScene::LoadResource() {
     gBinaryFileLoadManage->SetAsync(0, "GameTitleScene.cpp", 0x36, __FUNCTION__);
     CDemoContext *context;
 
-    context = mUnk_14 = &gDemoContextObject;
-    mUnk_10 = (CDemoState *) context->GetState(DEMO_STATE_GAME_TITLE);
-    mUnk_14->mState = DEMO_STATE_GAME_TITLE;
+    context = mContext = &gDemoContextObject;
+    mState = (CDemoState *) context->GetState(DEMO_STATE_GAME_TITLE);
+    mContext->mState = DEMO_STATE_GAME_TITLE;
     func_v14();
-    mUnk_14->mScriptPlayer.Load(0x69f);
-    mUnk_14->mScriptPlayer.Init();
-    mUnk_14->mScriptPlayer.RunFunction((s8 *) "title_init");
-    mUnk_14->mScriptPlayer.StartFunction((s8 *) "title_main");
+    mContext->mScriptPlayer.Load(0x69f);
+    mContext->mScriptPlayer.Init();
+    mContext->mScriptPlayer.RunFunction((s8 *) "title_init");
+    mContext->mScriptPlayer.StartFunction((s8 *) "title_main");
     gScreenFaders.StartFadeIn(0, 0x1e, 1);
     gScreenFaders.StartFadeIn(1, 0x1e, 1);
 }
@@ -160,7 +160,7 @@ void CGameTitleScene::LoadResource() {
 void CGameTitleScene::func_v14() {
     SetSyscallPage(0xe, gDemoSyscalls);
     gSoundManager.LoadGroup(0xfb);
-    mUnk_14->Init();
-    mUnk_10->Enter(mUnk_14);
-    mUnk_14->mNextState = DEMO_STATE_NONE;
+    mContext->Init();
+    mState->Enter(mContext);
+    mContext->mNextState = DEMO_STATE_NONE;
 }

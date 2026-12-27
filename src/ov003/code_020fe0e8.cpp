@@ -241,7 +241,7 @@ s32 UnblockCaptureInputSyscall(void) {
 }
 
 CCommuCaptureScene::CCommuCaptureScene() {
-    mUnk_18 = NULL;
+    mFieldUpper = NULL;
 }
 
 CCommuCaptureScene::~CCommuCaptureScene() {}
@@ -256,7 +256,7 @@ void CCommuCaptureScene::InitGraphics() {
 }
 
 void CCommuCaptureScene::LoadResource() {
-    mUnk_18 = gCommuFieldUpper;
+    mFieldUpper = gCommuFieldUpper;
     CCaptureScene::LoadResource();
 }
 
@@ -431,8 +431,8 @@ s32 CCommuCaptureScene::Update() {
         ((s32(*)(s32))(s32) SetRequestArg)(area);
         sceneId = -2;
     }
-    if (mUnk_18) {
-        mUnk_18->Update();
+    if (mFieldUpper) {
+        mFieldUpper->Update();
     }
     return sceneId;
 }
@@ -441,10 +441,10 @@ s32 CCommuCaptureScene::Update() {
 void CCommuCaptureScene::Draw() {
     CCaptureScene::Draw();
     GetCommuDataManagerTwin();
-    if (!mUnk_18) {
+    if (!mFieldUpper) {
         return;
     }
-    mUnk_18->Draw();
+    mFieldUpper->Draw();
 }
 
 void CCommuCaptureScene::UpdateAfterDraw() {
@@ -455,13 +455,13 @@ void CCommuCaptureScene::UpdateAfterVBlank(s32 unused) {
     class CCaptureState *state;
     class CCaptureContext *context;
 
-    state = mUnk_14;
+    state = mState;
     if (state != NULL) {
         state->UpdateAfterVBlank();
     }
     context = gCaptureContext;
     context->UpdateAfterVBlank();
-    CCommuFieldUpper *fieldUpper = mUnk_18;
+    CCommuFieldUpper *fieldUpper = mFieldUpper;
     if (fieldUpper == NULL) {
         return;
     }

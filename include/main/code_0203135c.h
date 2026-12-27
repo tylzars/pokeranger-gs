@@ -36,7 +36,8 @@ struct AvalancheSprite {
     /* 00 */ BOOL mPresent;
     /* 04 */ s32 mPolygonId;
     /* 08 */ u16 mAlpha;
-    /* 0a */ u16 mUnk_0a;
+// set, never read
+    /* 0a */ u16 mColor;
     /* 0c */ s32 mX;
     /* 10 */ s32 mY;
     /* 14 */ s32 mScaleX;

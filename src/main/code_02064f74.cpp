@@ -83,7 +83,7 @@ void PrintString(char *string) {
         NopPrintOutput(string);
     }
     if ((flags & PRINT_OUTPUT_CALLBACK) != 0 && gPrintOutputState.mCallback != NULL) {
-        gPrintOutputState.mCallback(string, gPrintOutputState.mUnk_0c, gPrintOutputState.mUnk_08);
+        gPrintOutputState.mCallback(string, gPrintOutputState.mCallbackArg, gPrintOutputState.mSecondCallbackArg);
     }
 }
 

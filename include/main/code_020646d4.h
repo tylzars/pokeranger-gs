@@ -18,8 +18,8 @@ struct ScriptTables;
 struct PrintOutputState {
     /* 00 */ u8 *mBufferPos;
     /* 04 */ FILE *mFile;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 08 */ s32 mSecondCallbackArg;
+    /* 0c */ s32 mCallbackArg;
     /* 10 */ s32 (*mCallback)(...);
 };
 
@@ -166,9 +166,9 @@ s32 SetTutorialCharVramOffsetSyscall(s32 *args);
 s32 SetTutorialPaletteVramOffsetSyscall(s32 *args);
 s32 IsTutorialMessageFileLoadingSyscall(void);
 
-struct Unk02065970B {
-    /* 0 */ void *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct ActionScriptArgs {
+    /* 0 */ void *mPokemon;
+    /* 4 */ s32 mAction;
 };
 
 struct Unk020659f4A {
@@ -197,9 +197,9 @@ public:
     void PushCall(struct ScriptBlock *a1, s32 a2);
     void PushCallWrapper(struct ScriptBlock *a1, s32 a2);
 
-    Unk02065970B *Reset_inline() {
+    ActionScriptArgs *Reset_inline() {
         mStackTop -= 2;
-        return (Unk02065970B *) mStackTop;
+        return (ActionScriptArgs *) mStackTop;
     }
 
     inline void ExecInstructions_inline(const void *a) {

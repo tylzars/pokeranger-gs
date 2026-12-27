@@ -537,7 +537,7 @@ void MenuManager::SetButtonSize(s32 screen, s32 componentId, s32 width, s32 heig
     }
 }
 
-void MenuManager::func_02016e8c(s32 screen, s32 componentId) {
+void MenuManager::EnableButtonBlend(s32 screen, s32 componentId) {
     CMenu *menu;
     CMenuButton *button;
 
@@ -552,10 +552,10 @@ void MenuManager::func_02016e8c(s32 screen, s32 componentId) {
     if (button->mKind != MENU_KIND_BUTTON) {
         return;
     }
-    button->func_0201a9a8();
+    button->EnableBlend();
 }
 
-void MenuManager::func_02016ed0(s32 screen, s32 componentId) {
+void MenuManager::DisableButtonBlend(s32 screen, s32 componentId) {
     CMenu *menu;
     CMenuButton *button;
 
@@ -570,7 +570,7 @@ void MenuManager::func_02016ed0(s32 screen, s32 componentId) {
     if (button->mKind != MENU_KIND_BUTTON) {
         return;
     }
-    button->func_0201a9b4();
+    button->DisableBlend();
 }
 
 void MenuManager::StartButtonMove(s32 screen, s32 componentId, s32 x, s32 y, s32 frames) {
@@ -644,7 +644,7 @@ void MenuManager::SetExtObjScale(s32 screen, s32 componentId, s32 scaleX, s32 sc
     extObj->SetScale(scaleX, scaleY);
 }
 
-void MenuManager::func_0201704c(s32 screen, s32 componentId) {
+void MenuManager::EnableExtObjBlend(s32 screen, s32 componentId) {
     CMenu *menu;
     CMenuExtObj *extObj;
 
@@ -659,10 +659,10 @@ void MenuManager::func_0201704c(s32 screen, s32 componentId) {
     if (extObj->mKind != MENU_KIND_EXT_OBJ) {
         return;
     }
-    extObj->func_0201b048();
+    extObj->EnableBlend();
 }
 
-void MenuManager::func_02017090(s32 screen, s32 componentId) {
+void MenuManager::DisableExtObjBlend(s32 screen, s32 componentId) {
     CMenu *menu;
     CMenuExtObj *extObj;
 
@@ -677,7 +677,7 @@ void MenuManager::func_02017090(s32 screen, s32 componentId) {
     if (extObj->mKind != MENU_KIND_EXT_OBJ) {
         return;
     }
-    extObj->func_0201b054();
+    extObj->DisableBlend();
 }
 
 void MenuManager::SetExtObjPosition(s32 screen, s32 componentId, s32 x, s32 y) {

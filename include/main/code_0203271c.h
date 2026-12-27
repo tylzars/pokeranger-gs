@@ -25,7 +25,8 @@ struct GimickStormParticle {
 
 struct GimickStormSprite {
     /* 00 */ u16 mAlpha;
-    /* 02 */ u16 mUnk_02;
+// set, never read
+    /* 02 */ u16 mColor;
     /* 04 */ s32 mX;
     /* 08 */ s32 mY;
     /* 0c */ s32 mScaleX;

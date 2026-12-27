@@ -336,16 +336,8 @@ alias func_0200bf50 _ZN11TexturePoolD1Ev 0
 alias func_0200d078 _ZN9CRendererD1Ev 0
 alias func_0200d07c _ZN12CameraHolderD1Ev 0
 alias func_020161dc _ZN11MenuManagerD1Ev 0
-alias func_02016e8c _ZN11MenuManager13func_02016e8cEii 0
-alias func_02016ed0 _ZN11MenuManager13func_02016ed0Eii 0
-alias func_0201704c _ZN11MenuManager13func_0201704cEii 0
-alias func_02017090 _ZN11MenuManager13func_02017090Eii 0
 alias func_02019b54 _ZN5CMenuC1Ev 0
 alias func_02019b88 _ZN5CMenuD1Ev 0
-alias func_0201a9a8 _ZN11CMenuButton13func_0201a9a8Ev 0
-alias func_0201a9b4 _ZN11CMenuButton13func_0201a9b4Ev 0
-alias func_0201b048 _ZN11CMenuExtObj13func_0201b048Ev 0
-alias func_0201b054 _ZN11CMenuExtObj13func_0201b054Ev 0
 alias func_0201b0f0 _ZN9BgFileSetC1Ev 0
 alias func_0201b130 _ZN9BgFileSetD1Ev 0
 alias func_0201b440 _ZN10ScreenCopyC1Ev 0

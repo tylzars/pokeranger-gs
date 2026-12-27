@@ -41,9 +41,9 @@ struct ActorDataRequest {
     /* 10 */ s32 mBuffer;
     /* 14 */ s32 mBufferSize;
     /* 18 */ s32 mCharVramAddress;
-    /* 1c */ s32 mUnk_1c;
+    /* 1c */ s32 mCharArg;
     /* 20 */ s32 mPaletteVramAddress;
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mPaletteArg;
 };
 
 struct AcfHeader;

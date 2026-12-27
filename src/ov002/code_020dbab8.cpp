@@ -425,7 +425,7 @@ BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
     switch (mClearStep) {
         case TARGET_CLEAR_STEP_INIT:
             mWork.mSavedSortOffsetY = mTargetObject->mSortOffsetY;
-            mScriptNumber = mTargetObject->mParam->mUnk_16;
+            mScriptNumber = mTargetObject->mParam->mClearScriptNumber;
             LoadClearScript(mScriptNumber);
             if (UpdateSingleClear_inline(mPokemon[0]) == 1) {
                 mPokemon[0]->mIsStateSuspended = 1;
@@ -544,7 +544,7 @@ BOOL CFieldTargetClearState::UpdateGroupClear(CFieldContext *context) {
             mClearStep = TARGET_CLEAR_STEP_GROUP_WAIT_FILE;
             mWork.mSavedSortOffsetY = mTargetObject->mSortOffsetY;
             InitSpots();
-            mScriptNumber = mTargetObject->mParam->mUnk_16;
+            mScriptNumber = mTargetObject->mParam->mClearScriptNumber;
             LoadClearScript(mScriptNumber);
             for (i = 0; i < mPokemonCount; i++) {
                 if (UpdateSingleClear_inline(mPokemon[i]) == 1) {

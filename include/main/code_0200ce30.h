@@ -53,6 +53,7 @@ public:
     /* 0c */ u8 pad_0c[0x4];
     /* 10 */ s32 mEntriesRemaining;
     /* 14 */ struct DLChainEntry *mCurrentEntry;
+// set, never read
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mSendStartWord;
     /* 20 */ struct DLChainCallback *mCallback;

@@ -110,7 +110,7 @@ void MessageWindow::Init(s32 bgNumber, s32 soundSet, s32 setsPriority) {
                    0x1000115, 0, 0);
     window->mIsOpen = FALSE;
     window->WindowInit();
-    NopMessageBanner(&window->mUnk_8bc);
+    NopMessageBanner(&window->mBanner);
     if (bgNumber < 0) {
         return;
     }
@@ -199,7 +199,7 @@ void MessageWindow::StartMessage(u32 fileId, s32 messageIndex, s32 boxIndex, s32
     window->mIsOpen = TRUE;
     window->mBoxIndex = boxIndex;
     window->mPosition = position;
-    window->mUnk_3b8 = unused;
+    window->mUnusedStartArg = unused;
     window->mShowsWaitIcon = showsWaitIcon;
     window->mSoundEnabled = soundEnabled;
     window->mShowsIconAtEnd = showsIconAtEnd;
@@ -459,8 +459,8 @@ void MessageWindow::Update() {
     s32 soundSet;
     SoundManager *sound;
 
-    if (window->mUnk_8bc.mStatus != BANNER_STATUS_NONE) {
-        window->mUnk_8bc.Update();
+    if (window->mBanner.mStatus != BANNER_STATUS_NONE) {
+        window->mBanner.Update();
         return;
     }
     if (window->mIsOpen == FALSE) {
@@ -595,7 +595,7 @@ void MessageWindow::WindowCharInit() {
 void MessageWindow::ReleaseMessageWindow() {
     mObjFiles.UnloadCellFile();
     mObjFiles.UnloadAnimFile();
-    mUnk_8bc.Release();
+    mBanner.Release();
     mMessageText.Release();
     mNameText.Release();
     gMessageFiles.Unload(0x100010b);
@@ -675,8 +675,8 @@ void MessageWindow::Draw() {
     s32 i;
     s32 state;
 
-    if (mUnk_8bc.mStatus != BANNER_STATUS_NONE) {
-        mUnk_8bc.Draw();
+    if (mBanner.mStatus != BANNER_STATUS_NONE) {
+        mBanner.Draw();
         return;
     }
     if (mIsOpen == FALSE) {
@@ -754,20 +754,20 @@ void MessageWindow::func_0201df40(s32 a1) {
     s32 isBusy;
 
     isOpen = mIsOpen;
-    if (isOpen != 0 || (isBusy = mUnk_8bc.mStatus) != BANNER_STATUS_NONE) {
+    if (isOpen != 0 || (isBusy = mBanner.mStatus) != BANNER_STATUS_NONE) {
         return;
     }
-    mUnk_8bc.Start(a1);
+    mBanner.Start(a1);
 }
 
 s32 MessageWindow::func_0201df68() {
-    return mUnk_8bc.mState;
+    return mBanner.mState;
 }
 
 void MessageWindow::func_0201df70() {
     s32 bgNumber;
 
-    mUnk_8bc.Release();
+    mBanner.Release();
     bgNumber = mBg;
     switch (bgNumber) {
         case 0:

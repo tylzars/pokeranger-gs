@@ -283,7 +283,7 @@ void CEnvEffectSnow::InitParticles(s32 a1) {
             mMaxAlpha = 0x10;
         }
         particle->mAlpha = mMaxAlpha;
-        particle->mUnk_04 = 0x7fff;
+        particle->mColor = 0x7fff;
         particle->mScreenX = i % 16 * 0x12 + ((data_020c20bc_inline(0) & 0x7fff) % 16 - 8);
         if (mEffectId == 0x13 || mEffectId == 0x19) {
             particle->mScreenY = ((i & 0xfff0) >> 4) * 0x28;

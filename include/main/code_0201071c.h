@@ -76,7 +76,7 @@ struct ActorSaveState {
     /* e0 */ s32 mSpeedLimit;
     /* e4 */ u8 mUseSpeedChange;
     /* e5 */ u8 pad_e5[0x3];
-    /* e8 */ struct Unk02056c88Y mScaleAnimValues;
+    /* e8 */ struct ScaleAnimValues mScaleAnimValues;
     /* f4 */ u8 mScaleAnimKind;
     /* f5 */ u8 pad_f5[0x3];
     /* f8 */ u8 mEffectFlags;

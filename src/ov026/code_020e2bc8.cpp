@@ -190,13 +190,13 @@ void CMultiPlaySealInfo::ShowCatches(s32 selectedIndex) {
                                            gSaveData.IsMultiPartnerUnlocked(partnerIndex) == FALSE);
             mMenuManager->SetComponentPosition(1, iconIndex + 0x14, x + 0x10, y + 4);
             if (column == selectedIndex) {
-                mMenuManager->func_02017090(1, iconIndex + 4);
-                mMenuManager->func_02017090(1, iconIndex + 0xc);
-                mMenuManager->func_02016ed0(1, iconIndex + 0x14);
+                mMenuManager->DisableExtObjBlend(1, iconIndex + 4);
+                mMenuManager->DisableExtObjBlend(1, iconIndex + 0xc);
+                mMenuManager->DisableButtonBlend(1, iconIndex + 0x14);
             } else {
-                mMenuManager->func_0201704c(1, iconIndex + 4);
-                mMenuManager->func_0201704c(1, iconIndex + 0xc);
-                mMenuManager->func_02016e8c(1, iconIndex + 0x14);
+                mMenuManager->EnableExtObjBlend(1, iconIndex + 4);
+                mMenuManager->EnableExtObjBlend(1, iconIndex + 0xc);
+                mMenuManager->EnableButtonBlend(1, iconIndex + 0x14);
             }
             DrawCatchBackground(aid, x / 8, y / 8);
             iconIndex++;

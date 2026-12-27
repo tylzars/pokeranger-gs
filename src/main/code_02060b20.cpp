@@ -208,15 +208,15 @@ void SubMapMarkerScreen::Init(s32 buttonId) {
     s32 pairIndex;
     s32 markerX;
 
-    mUnk_04 = gSaveData.GetSaveValue(1);
-    mUnk_08 = gSaveData.GetSaveValue(2);
-    mUnk_0c = gSaveData.GetSaveValue(3);
-    mUnk_10 = gSaveData.GetSaveValue(4);
+    mHidesFirstAreas = gSaveData.GetSaveValue(1);
+    mAreaFiveValue = gSaveData.GetSaveValue(2);
+    mAreaSevenValue = gSaveData.GetSaveValue(3);
+    mAreaEightValue = gSaveData.GetSaveValue(4);
     for (i = 0; i < 35; i++) {
         mAreaFlags[i] = GetSaveValue_inline7()->mAreaFlags[i];
     }
     mMenuManager->StartLoadMenu(1, 0x137a, 0x2220, 0x2c00, 0, 1, 0);
-    if (mUnk_04 == 1) {
+    if (mHidesFirstAreas == 1) {
         mMenuManager->QueueScreenCopy(1, 0);
         mMenuManager->SetButtonAnimation(1, 0, 12);
     }
@@ -236,16 +236,16 @@ void SubMapMarkerScreen::Init(s32 buttonId) {
     if (mAreaFlags[30] == 0) {
         mMenuManager->QueueScreenCopy(1, 6);
     }
-    if (mUnk_08 == 1) {
+    if (mAreaFiveValue == 1) {
         mMenuManager->QueueScreenCopy(1, 7);
     }
     if (mAreaFlags[32] == 0) {
         mMenuManager->QueueScreenCopy(1, 8);
     }
-    if (mUnk_0c != 0) {
+    if (mAreaSevenValue != 0) {
         mMenuManager->QueueScreenCopy(1, 9);
     }
-    if (mUnk_10 != 0) {
+    if (mAreaEightValue != 0) {
         mMenuManager->QueueScreenCopy(1, 10);
     }
     mMenuManager->SetButtonVisible(1, 0, FALSE);

@@ -149,9 +149,9 @@ void CSkyGameScene::InitGraphics() {
 
 void CSkyGameScene::LoadResource() {
     gBinaryFileLoadManage->SetAsync(FALSE, "SkyGameScene.cpp", 0x8f, __FUNCTION__);
-    mUnk_14 = &gSkyContextObject;
-    mUnk_10 = mUnk_14->GetState(SKY_STATE_EVENT_FLIGHT);
-    mUnk_14->mState = SKY_STATE_EVENT_FLIGHT;
+    mContext = &gSkyContextObject;
+    mState = mContext->GetState(SKY_STATE_EVENT_FLIGHT);
+    mContext->mState = SKY_STATE_EVENT_FLIGHT;
     gMessageWindow.Init(2, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 5, 0xb, 0x1d, 2);
     InitContext();
@@ -162,17 +162,17 @@ void CSkyGameScene::LoadResource() {
 }
 
 void CSkyGameScene::InitContext() {
-    mUnk_14->mMode = SKY_MODE_GAME;
-    mUnk_14->Init(this);
-    mUnk_10->Enter((CStaffrollContext *) mUnk_14);
-    mUnk_14->mNextState = SKY_STATE_EVENT_FLIGHT;
+    mContext->mMode = SKY_MODE_GAME;
+    mContext->Init(this);
+    mState->Enter((CStaffrollContext *) mContext);
+    mContext->mNextState = SKY_STATE_EVENT_FLIGHT;
 }
 
 void CSkyGameScene::ReleaseResource() {
     gBinaryFileLoadManage->CancelAllLoads();
     gBinaryFileLoadManage->SetAsync(FALSE, "SkyGameScene.cpp", 0xc6, __FUNCTION__);
-    mUnk_14->Term();
-    mUnk_14 = NULL;
+    mContext->Term();
+    mContext = NULL;
     NopRandom();
     gSoundManager.StopSeq(0x14);
     gMessageWindow.ReleaseMessageWindow();
@@ -180,7 +180,7 @@ void CSkyGameScene::ReleaseResource() {
 
 s32 CSkyGameScene::Update() {
     gMessageWindow.Update();
-    UpdateContext(mUnk_14, 0);
+    UpdateContext(mContext, 0);
 }
 
 s32 CSkyGameScene::UpdateContext(CSkyContext *context, s32 unused) {
@@ -193,31 +193,31 @@ s32 CSkyGameScene::UpdateContext(CSkyContext *context, s32 unused) {
     CSkyState *newState;
     s32 sceneId;
 
-    actState = mUnk_10;
+    actState = mState;
     nextSceneId = -2;
     if (actState) {
         actState->UpdateBeforeProc(context, 1);
     }
-    procState = mUnk_10;
+    procState = mState;
     if (procState) {
         procState->Proc(context, 1);
     }
     context->Update(1);
-    afterState = mUnk_10;
+    afterState = mState;
     if (afterState) {
         afterState->UpdateAfterContext(context, 1);
     }
     s32 stateId = context->mNextState;
     if (stateId != SKY_STATE_NONE) {
         nextState = context->GetState(stateId);
-        oldState = mUnk_10;
+        oldState = mState;
         if (nextState != oldState) {
             if (oldState) {
                 oldState->Leave(context);
             }
-            mUnk_10 = nextState;
+            mState = nextState;
             context->mState = stateId;
-            newState = mUnk_10;
+            newState = mState;
             if (newState) {
                 newState->Enter((CStaffrollContext *) context);
             }
@@ -244,12 +244,12 @@ void CSkyGameScene::DrawSkyGraphics() {
     s32 left;
 
     renderer = &gRenderer;
-    context = mUnk_14;
+    context = mContext;
     G3X_Reset();
     renderer->Reset();
     renderer->SetCamera(&context->mCamera);
     context->Draw();
-    state = mUnk_10;
+    state = mState;
     if (state) {
         state->Draw();
     }
@@ -264,18 +264,18 @@ void CSkyGameScene::DrawSkyGraphics() {
 }
 
 void CSkyGameScene::UpdateAfterDraw() {
-    mUnk_14->UpdateAfterDraw();
+    mContext->UpdateAfterDraw();
 }
 
 void CSkyGameScene::UpdateAfterVBlank(s32 frames) {
     gMessageWindow.ArrangeText();
-    if (mUnk_14 != NULL) {
-        mUnk_14->UpdateAfterVBlank();
+    if (mContext != NULL) {
+        mContext->UpdateAfterVBlank();
     }
-    if (mUnk_10 == NULL) {
+    if (mState == NULL) {
         return;
     }
-    mUnk_10->UpdateAfterVBlank();
+    mState->UpdateAfterVBlank();
 }
 
 inline CSkyContext::~CSkyContext() {}

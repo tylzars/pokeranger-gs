@@ -422,9 +422,9 @@ void CActorEffect::UpdateScaleAnim(s32 elapsedFrames) {
         case EFFECT_SCALE_ANIM_PING_PONG:
             scale = mAnimScale;
             if (mIsScaleShrinking == FALSE) {
-                grown = scale + mScaleAnimValues.mUnk_00[2];
+                grown = scale + mScaleAnimValues.mValues[EFFECT_SCALE_VALUE_STEP];
                 mAnimScale = grown;
-                upper = mScaleAnimValues.mUnk_00[1];
+                upper = mScaleAnimValues.mValues[EFFECT_SCALE_VALUE_END];
                 if (grown < upper) {
                     return;
                 }
@@ -432,9 +432,9 @@ void CActorEffect::UpdateScaleAnim(s32 elapsedFrames) {
                 mIsScaleShrinking = TRUE;
                 return;
             }
-            shrunk = scale - mScaleAnimValues.mUnk_00[2];
+            shrunk = scale - mScaleAnimValues.mValues[EFFECT_SCALE_VALUE_STEP];
             mAnimScale = shrunk;
-            lower = mScaleAnimValues.mUnk_00[0];
+            lower = mScaleAnimValues.mValues[EFFECT_SCALE_VALUE_START];
             if (shrunk > lower) {
                 return;
             }
@@ -442,11 +442,11 @@ void CActorEffect::UpdateScaleAnim(s32 elapsedFrames) {
             mIsScaleShrinking = FALSE;
             break;
         case EFFECT_SCALE_ANIM_ONCE:
-            change = mScaleAnimValues.mUnk_00[2];
+            change = mScaleAnimValues.mValues[EFFECT_SCALE_VALUE_STEP];
             if (change > 0) {
                 raised = mAnimScale + change;
                 mAnimScale = raised;
-                raisedLimit = mScaleAnimValues.mUnk_00[1];
+                raisedLimit = mScaleAnimValues.mValues[EFFECT_SCALE_VALUE_END];
                 if (raised < raisedLimit) {
                     return;
                 }
@@ -457,7 +457,7 @@ void CActorEffect::UpdateScaleAnim(s32 elapsedFrames) {
             if (change < 0) {
                 lowered = mAnimScale + change;
                 mAnimScale = lowered;
-                loweredLimit = mScaleAnimValues.mUnk_00[1];
+                loweredLimit = mScaleAnimValues.mValues[EFFECT_SCALE_VALUE_END];
                 if (lowered > loweredLimit) {
                     return;
                 }
@@ -465,7 +465,7 @@ void CActorEffect::UpdateScaleAnim(s32 elapsedFrames) {
                 mScaleAnimKind = EFFECT_SCALE_ANIM_NONE;
                 return;
             }
-            mAnimScale = mScaleAnimValues.mUnk_00[1];
+            mAnimScale = mScaleAnimValues.mValues[EFFECT_SCALE_VALUE_END];
             mScaleAnimKind = EFFECT_SCALE_ANIM_NONE;
             break;
     }
@@ -744,11 +744,11 @@ void CActorEffect::StartScaleAnim() {
     kind = mScaleAnimKind;
     if (kind != EFFECT_SCALE_ANIM_PING_PONG) {
         if (kind == EFFECT_SCALE_ANIM_ONCE) {
-            mAnimScale = mScaleAnimValues.mUnk_00[0];
+            mAnimScale = mScaleAnimValues.mValues[EFFECT_SCALE_VALUE_START];
         }
         return;
     }
-    mAnimScale = mScaleAnimValues.mUnk_00[0];
+    mAnimScale = mScaleAnimValues.mValues[EFFECT_SCALE_VALUE_START];
     mIsScaleShrinking = FALSE;
 }
 
