@@ -59,7 +59,6 @@ s32 CCaptureUpperPokemonScreen::func_v5() {
 
 void CCaptureUpperPokemonScreen::func_v6() {
     s32 v1 __attribute__((aligned(4)));
-    s32 v2;
 
     data_020aa770.func_020091b0(0x100010c);
     data_020aa770.func_020091b0(0x1000106);
@@ -68,12 +67,11 @@ void CCaptureUpperPokemonScreen::func_v6() {
     data_020aa770.func_020091b0(0x100003d);
     v1 = 0;
     do {
-        v2 = (s32) this + (v1 << 2);
+        (&mUnk_08)[v1] = 0;
         v1++;
-        *(s32 *) ((u8 *) v2 + 8) = 0;
     } while (v1 < 5);
     func_0206063c((s32) this + 0x1c, 0);
-    ((UnkStruct_02016094 *) (((s32) this + 0x54)))->func_02017d5c();
+    mUnk_54.func_02017d5c();
 }
 
 s32 CCaptureUpperPokemonScreen::func_v7() {

@@ -18,7 +18,7 @@ public:
     virtual ~CCaptureActor();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
-    virtual s32 func_v22(void *a1);
+    virtual s32 func_v22(Unkov003_020e16d0V *a1);
     virtual s32 func_v23(class Unk020031ac *a1);
     virtual s32 func_v24(void *a1, s32 a2);
     virtual s32 func_v25(struct Unk020031ac *a1, struct Unkov003_020eb170D *a2, s32 a3);
