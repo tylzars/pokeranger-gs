@@ -79,7 +79,7 @@ extern CCommuCaptureCommandManage data_ov003_02122ae0;
 
 CCommuCapturePokemonNormalState::CCommuCapturePokemonNormalState() {}
 
-void CCommuCapturePokemonNormalState::Update(s32 a1, CapturePokemonVtable **a2) {
+void CCommuCapturePokemonNormalState::Update(s32 a1, CCapturePokemon *a2) {
     CCommuDataManager *v1;
     s32 v2;
     struct CaptureCommand sp0;

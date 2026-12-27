@@ -455,7 +455,7 @@ void CSkyCaptureBeforeState::func_ov003_02107494(CSkyContext *a1) {
 
     for (s32 i = 0; i < num; i++) {
         struct ActorAnim *entry = &data->mUnk_14[0].mUnk_08[i];
-        struct CapturePokemonSpawnEntry sp8;
+        struct CapturePokemonEntry sp8;
         sp8.mPokemonId = entry->mDirectionKind;
         sp8.mGuardState = entry->mLoops;
         sp8.mUnused08 = 0;

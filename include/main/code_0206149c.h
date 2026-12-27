@@ -30,8 +30,8 @@ struct Unk0201620cY {
 struct CapturePokemonEntry {
     /* 0 */ s32 mUnk_00;
     /* 4 */ u16 mPokemonId;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
+    /* 6 */ u16 mGuardState;
+    /* 8 */ u16 mUnused08;
     /* a */ u8 pad_0a[0x2];
 };
 

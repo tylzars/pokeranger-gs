@@ -231,7 +231,7 @@ CCapturePokemon *CCapturePokemonManage::AddEntryPokemon(s32 index, s32 count, Ca
     pokemon->mUnk_08 = index;
     pokemon->LoadPokemon(entry->mPokemonId);
     param = pokemon->mCaptureParam;
-    pokemon->SetGuardState(entry->mUnk_06, 1);
+    pokemon->SetGuardState(entry->mGuardState, 1);
     pokemon->LoadScript();
     state->Reset();
     pokemon->SetPokemonState(state);
@@ -254,7 +254,7 @@ CCapturePokemon *CCapturePokemonManage::AddEntryPokemon(s32 index, s32 count, Ca
     return pokemon;
 }
 
-CCapturePokemon *CCapturePokemonManage::AddPokemonActor(s32 index, s32 count, CapturePokemonSpawnEntry *entry,
+CCapturePokemon *CCapturePokemonManage::AddPokemonActor(s32 index, s32 count, CapturePokemonEntry *entry,
                                                         CCapturePokemonState *state, CActor *actor) {
     CCapturePokemon *pokemon;
     CapturePokemonParam *param;

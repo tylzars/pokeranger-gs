@@ -217,15 +217,9 @@ void CCapturePokemon::Update(s32 frames) {
     UpdatePokemon(frames);
 }
 
-struct Unkov003_020ef63cD {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 (*mUnk_04)(...);
-};
-
 void CCapturePokemon::UpdatePokemon(u32 frames) {
     CapturePokemonParam *captureParam;
     u32 timer;
-    struct Unkov003_020ef63cD **stateObject;
 
     if (mCaptureStatus == 1) {
         UpdateCaptured(frames);
@@ -247,8 +241,7 @@ void CCapturePokemon::UpdatePokemon(u32 frames) {
                     mActionTimer = timer - frames;
                 }
                 UpdateAction(frames);
-                stateObject = (Unkov003_020ef63cD **) mPokemonState;
-                (*stateObject)->mUnk_04(stateObject, frames, this);
+                mPokemonState->Update(frames, this);
             }
         }
         if (IsCaptureHost()) {
@@ -734,7 +727,7 @@ void CCapturePokemon::UpdateDelayedHit(s32 frames) {
     }
 }
 
-void CCapturePokemon::RunScripts() {
+void CCapturePokemon::RunScripts(s32 unused) {
     if (mScriptBlock == NULL) {
         return;
     }

@@ -355,7 +355,7 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
     s32 v27;
     class CCaptureUpperNormalScreen *v28;
     ActorIterator sp14;
-    struct CapturePokemonSpawnEntry sp1c;
+    struct CapturePokemonEntry sp1c;
 
     mUnk_10 = 0x14;
     v1 = func_ov003_02106360_entry(mUnk_0c, mUnk_14);

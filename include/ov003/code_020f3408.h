@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02012314.h"
+#include "main/code_0206149c.h"
 struct HitSegment;
 struct Unkov003_020e16d0V;
 
@@ -13,25 +14,14 @@ class CSkyEnvEffectManage;
 struct CaptureCommand;
 class CCapturePokemon;
 class CCapturePokemon;
-struct CapturePokemonVtable;
-
-struct CapturePokemonEntry;
 
 class CCapturePokemonState;
-struct CapturePokemonSpawnEntry {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mPokemonId;
-    /* 06 */ u16 mGuardState;
-    /* 08 */ u16 mUnused08;
-    /* 0a */ u8 pad_0a[0x2];
-};
-
 class CCapturePokemonManage : public CActorManage {
 public:
     CCapturePokemonManage() : mUnused14(0), mUnused18(0) {}
     virtual ~CCapturePokemonManage() {}
     virtual void UpdateActors(s32 a1);
-    class CCapturePokemon *AddPokemonActor(s32 a1, s32 a2, struct CapturePokemonSpawnEntry *a3,
+    class CCapturePokemon *AddPokemonActor(s32 a1, s32 a2, struct CapturePokemonEntry *a3,
                                            class CCapturePokemonState *a4, CActor *a5);
     virtual CActor *CreateActor();
     static CCapturePokemon *Next(ActorIterator *it) {
@@ -77,7 +67,7 @@ class CCapturePokemonState {
 public:
     CCapturePokemonState() : mUnused04(0), mUnused08(0) {}
     virtual void Reset() {}
-    virtual void Update(s32 a1, struct CapturePokemonVtable **a2) = 0;
+    virtual void Update(s32 a1, class CCapturePokemon *a2) = 0;
     virtual void func_v2();
 
     /* 4 */ s32 mUnused04;

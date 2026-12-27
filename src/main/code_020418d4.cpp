@@ -52,8 +52,8 @@ void CaptureData::AddPokemon(s32 pokemonId, s32 flagIndex, s32 value, u16 extraV
     entries[index].mUnk_00 = flagIndex;
     entry = &entries[index];
     entry->mPokemonId = pokemonId;
-    entry->mUnk_06 = value;
-    entry->mUnk_08 = extraValue;
+    entry->mGuardState = value;
+    entry->mUnused08 = extraValue;
 }
 
 void CaptureData::AddPokemonWrapper(s32 pokemonId, s32 value) {

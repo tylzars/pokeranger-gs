@@ -9,7 +9,7 @@ class CaptureDamageNumber;
 class CCapturePokemon;
 class IDrawableListener;
 
-struct CapturePokemonSpawnEntry;
+struct CapturePokemonEntry;
 
 typedef s32 (*FN)(...);
 

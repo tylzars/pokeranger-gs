@@ -12,7 +12,7 @@ Mover;
 struct Unk020a1e78;
 struct Unk02057ec8D;
 struct Unk02057ec8E;
-struct CapturePokemonVtable;
+class CCapturePokemon;
 class CCaptureCommandManage;
 struct Unkov003_020f7ae0;
 
@@ -20,7 +20,7 @@ class CCapturePokemonNormalState : public CCapturePokemonState {
 public:
     CCapturePokemonNormalState();
     virtual void Reset();
-    virtual void Update(s32 a1, struct CapturePokemonVtable **a2);
+    virtual void Update(s32 a1, class CCapturePokemon *a2);
 
     /* 0c */ s32 mUnused0C;
     /* 10 */ s32 mUnused10;
@@ -30,11 +30,6 @@ public:
     /* 20 */ u8 pad_20[0x1c];
 };
 
-struct CapturePokemonVtable {
-    /* 00 */ s32 pad_00[29];
-    /* 74 */ s32 (*mRunScripts)(...);
-};
-
-BOOL RunCapturePokemonScripts(void *state, struct CapturePokemonVtable **pokemon, CCaptureCommandManage *commandManage,
+BOOL RunCapturePokemonScripts(void *state, class CCapturePokemon *pokemon, CCaptureCommandManage *commandManage,
                               u8 *buffer);
 s32 GetScreenCorner(struct Vec2 *position);

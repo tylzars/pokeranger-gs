@@ -187,7 +187,7 @@ public:
     virtual void InitPokemon();
     virtual void ReleasePokemon();
     virtual void ResetPokemon();
-    virtual void RunScripts();
+    virtual void RunScripts(s32 unused);
     virtual BOOL StartAction(s32 a1, Unkov003_020f26f4 *a2);
     void UpdateParts(s32 a1);
     void RequestPokemonActorData(s32 a1);
@@ -355,7 +355,7 @@ public:
     /* 0712 */ u8 mRecordValue;
     /* 0713 */ u8 mRecordSerialBits;
     /* 0714 */ union Unkov003_020f26f4 mRecordArgs;
-    /* 071c */ void *mPokemonState;
+    /* 071c */ class CCapturePokemonState *mPokemonState;
     /* 0720 */ CapturePokemonHPDisplay mHPDisplay;
     /* 2c38 */ Unkov003_020f7d70 *mSkillSet;
     /* 2c3c */ CActor mUnusedActor;

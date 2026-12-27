@@ -61,15 +61,14 @@ void CCapturePokemonNormalState::Reset() {
     mUnused10 = 0;
 }
 
-void CCapturePokemonNormalState::Update(s32 frames, CapturePokemonVtable **pokemon) {
+void CCapturePokemonNormalState::Update(s32 frames, CCapturePokemon *pokemon) {
     u8 buffer[12];
 
     RunCapturePokemonScripts(this, pokemon, gCaptureCommandManage, buffer);
 }
 
-BOOL RunCapturePokemonScripts(void *state, CapturePokemonVtable **pokemon, CCaptureCommandManage *commandManage,
-                              u8 *buffer) {
-    (*pokemon)->mRunScripts(pokemon, 1);
+BOOL RunCapturePokemonScripts(void *state, CCapturePokemon *pokemon, CCaptureCommandManage *commandManage, u8 *buffer) {
+    pokemon->RunScripts(1);
     return TRUE;
 }
 
