@@ -13,4 +13,4 @@ extern class CCommuFieldToCaptureState gCommuFieldToCaptureState;
 extern class CCommuFieldAreaChangeState gCommuFieldAreaChangeState;
 extern class CCommuFieldTargetClearState gCommuFieldTargetClearState;
 extern class CCommuFieldAuthoringEventState gCommuFieldAuthoringEventState;
-extern class CCommuWaitingRoomState data_ov002_0212cf00;
+extern class CCommuWaitingRoomState gCommuWaitingRoomState;

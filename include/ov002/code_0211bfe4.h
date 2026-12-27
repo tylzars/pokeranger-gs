@@ -7,52 +7,52 @@
 
 class CCapturePokemon;
 
-struct Unkov002_02119068;
-struct Unkov002_02119644;
+struct EffectFadeSyscallArgs;
+struct FieldSyscallArgs;
 
-struct Unkov002_02119068 {
-    /* 0 */ s32 mUnk_00;
+struct EffectFadeSyscallArgs {
+    /* 0 */ s32 mIsFadeIn;
     /* 4 */ CCapturePokemon *mUnk_04;
 };
 
-s32 func_ov002_0211bfe4(struct Vec2 *a0);
-s32 func_ov002_0211c11c(s32 *a0);
-s32 func_ov002_0211c20c(void);
-s32 func_ov002_0211c270(void);
-s32 func_ov002_0211c290(void);
-s32 func_ov002_0211c2b0(struct Unkov002_02119644 *a0);
-s32 func_ov002_0211c31c(struct Unkov002_02119644 *a0);
-s32 func_ov002_0211c58c(void);
-s32 func_ov002_0211c5cc(struct Unkov002_02119644 *a0);
-s32 func_ov002_0211c600(struct Unkov002_02119068 *a0);
-s32 func_ov002_0211c628(s32 *a0);
-s32 func_ov002_0211c648(struct Unkov002_02119644 *a0);
-s32 func_ov002_0211c694(struct Unkov002_02119644 *a0);
-s32 func_ov002_0211c6cc(s32 *a0);
-s32 func_ov002_0211c7d4(void);
-s32 func_ov002_0211c7ec(struct Unkov002_02119644 *a0);
-s32 func_ov002_0211c904(struct Unkov002_02119644 *a0);
-s32 func_ov002_0211c920(struct Unkov002_02119644 *a0);
-s32 func_ov002_0211c9c8(struct Unkov002_02119644 *a0);
-s32 func_ov002_0211c9f8(struct Unkov002_02119644 *a0);
-s32 func_ov002_0211ca14(struct Unkov002_02119644 *a0);
-s32 func_ov002_0211caa0(struct Unkov002_02119644 *a0);
-s32 func_ov002_0211cad8(s32 *a0);
-s32 func_ov002_0211caf8(s32 *a0);
-void func_ov002_0211cb58(void);
-s32 func_ov002_0211cb6c(struct Unkov002_02119644 *a0);
-s32 func_ov002_0211cc0c(s32 *a0);
-s32 func_ov002_0211cc28(char **a0);
-s32 func_ov002_0211cc70(char **a0);
+s32 RemovePartyPokemonSyscall(struct Vec2 *args);
+s32 RemovePartyObjectSyscall(s32 *args);
+s32 EndPartyAbsorbSyscall(void);
+s32 StartAvalancheSyscall(void);
+s32 StopAvalancheSyscall(void);
+s32 SetEffectPairParamsSyscall(struct FieldSyscallArgs *args);
+s32 SwitchEffectPairSyscall(struct FieldSyscallArgs *args);
+s32 StartEffectGroupSyscall(void);
+s32 AddEffectAtSyscall(struct FieldSyscallArgs *args);
+s32 RequestEffectFadeSyscall(struct EffectFadeSyscallArgs *args);
+s32 StopEffectSyscall(s32 *args);
+s32 SetEffectPositionSyscall(struct FieldSyscallArgs *args);
+s32 SwitchEffectSyscall(struct FieldSyscallArgs *args);
+s32 SetupEffectTextureSyscall(s32 *args);
+s32 ResetEffectSpawnParamsSyscall(void);
+s32 SetEffectSpawnScaleSyscall(struct FieldSyscallArgs *args);
+s32 SpawnEffectWithParamsSyscall(struct FieldSyscallArgs *args);
+s32 SetEffectSpawnTimingSyscall(struct FieldSyscallArgs *args);
+s32 AddEffectInstanceAtSyscall(struct FieldSyscallArgs *args);
+s32 StopEffectInstanceSyscall(struct FieldSyscallArgs *args);
+s32 SetEffectDrawOrderSyscall(struct FieldSyscallArgs *args);
+s32 SetEffectColorSyscall(struct FieldSyscallArgs *args);
+s32 SetupEffectTextureDeferredSyscall(s32 *args);
+s32 LoadEffectTextureSyscall(s32 *args);
+void GetPokePortIdCountSyscall(void);
+s32 RequestPartyPokemonSyscall(struct FieldSyscallArgs *args);
+s32 UnloadMessageFileSyscall(s32 *args);
+s32 RunScriptFunctionSyscall(char **args);
+s32 RunScriptFunctionNoFadeSyscall(char **args);
 
 /* script system calls */
-s32 func_ov002_0211c1ec(void);
-s32 func_ov002_0211c37c(struct UnkS32x3 *a0);
-s32 func_ov002_0211c6ec(s32 *a0);
-s32 func_ov002_0211c754(struct UnkS32x7 *a0);
-s32 func_ov002_0211c808(s32 *a0);
-s32 func_ov002_0211c870(struct UnkS32x5 *a0);
-s32 func_ov002_0211c93c(struct UnkS32x5 *a0);
-s32 func_ov002_0211c998(s32 *a0);
-s32 func_ov002_0211ca34(struct UnkS32x4 *a0);
-void _syscall_debug_message_load(s32 *a0);
+s32 IsPartyAbsorbedSyscall(void);
+s32 SpawnEffectGroupSyscall(struct UnkS32x3 *args);
+s32 SpawnEffectBetweenSyscall(s32 *args);
+s32 SpawnEffectFromActorSyscall(struct UnkS32x7 *args);
+s32 SetEffectSpawnPointsSyscall(s32 *args);
+s32 SetSpawnPointsFromEventActorSyscall(struct UnkS32x5 *args);
+s32 AddActorEmitterSyscall(struct UnkS32x5 *args);
+s32 RemoveActorEmitterSyscall(s32 *args);
+s32 SpawnAngledEffectSyscall(struct UnkS32x4 *args);
+void _syscall_debug_message_load(s32 *args);

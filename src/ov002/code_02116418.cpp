@@ -105,15 +105,15 @@
 typedef s32 (*FN)(...);
 
 CReleaseScene::CReleaseScene() {
-    SoundManager *v0 = &gSoundManager;
+    SoundManager *soundManager = &gSoundManager;
 
-    v0->func_02021d7c();
-    v0->LoadGroup(0x87);
-    if (!v0->IsSeqPlaying(0x30)) {
-        v0->LoadSeqGroupTwin(0x31);
-        v0->StartSeq(0x30, 0x1e);
+    soundManager->func_02021d7c();
+    soundManager->LoadGroup(0x87);
+    if (!soundManager->IsSeqPlaying(0x30)) {
+        soundManager->LoadSeqGroupTwin(0x31);
+        soundManager->StartSeq(0x30, 0x1e);
     }
-    mUnk_23ec.SetMenuManager(&mUnk_64);
+    mPartyList.SetMenuManager(&mMenuManager);
 }
 
 CReleaseScene::~CReleaseScene() {}
@@ -138,14 +138,14 @@ void CReleaseScene::InitGraphics() {
     gRenderer.Init();
     gMessageWindow.Init(1, 1, 1);
     gDisplaySystem.EnableDisplays();
-    InitPartyListSubScreen(&mUnk_23ec);
+    InitPartyListSubScreen(&mPartyList);
 }
 
 void CReleaseScene::LoadResource() {
-    s32 v4;
-    s32 v6;
-    s32 v7;
-    CPlayerGauge *v9;
+    s32 pokemonId;
+    s32 gauge;
+    s32 gaugeMax;
+    CPlayerGauge *playerGauge;
 
     gCaptureBG.Load(0x1a04, 0x1a05);
     gCaptureBG.LoadByIndex(gSignSceneData.GetCaptureBgIndex());
@@ -153,41 +153,41 @@ void CReleaseScene::LoadResource() {
     if (gCaptureBG.mLoadState == 3) {
         gCaptureBG.BuildCommandLists();
     }
-    mUnk_1c = 0;
-    mUnk_20 = 0;
-    mUnk_18 = 0;
-    mUnk_10 = 0;
-    mUnk_14 = 0;
+    mPartyCount = 0;
+    mSelectedCount = 0;
+    mSlotCount = 0;
+    mState = RELEASE_STATE_SELECT;
+    mLeavingCount = 0;
     gMessageFiles.FindOrLoad(0x10000e3);
-    for (s32 v1 = 0; v1 < 8; v1++) {
-        mUnk_24[v1] = 0;
-        mUnk_44[v1] = 0;
+    for (s32 slot = 0; slot < 8; slot++) {
+        mSelectedObjectIds[slot] = 0;
+        mPokemonIds[slot] = 0;
     }
-    func_ov002_021172d0();
-    func_ov002_0211734c();
-    func_ov002_02117a58();
-    if (mUnk_1c > 0) {
+    ResetActors();
+    CreatePokemonActors();
+    CreateUiActors();
+    if (mPartyCount > 0) {
         gMessageWindow.StartMessage(0x10000e3, 1, 0, 1, 0, 0, 1, 0);
     } else {
         gMessageWindow.StartMessage(0x10000e3, 3, 0, 1, 0, 0, 1, 0);
     }
-    for (s32 v3 = 0; v3 < 8; v3++) {
-        v4 = gSaveData.GetPartyPokemonId(v3, -1);
-        mUnk_44[v3] = v4;
+    for (s32 partySlot = 0; partySlot < 8; partySlot++) {
+        pokemonId = gSaveData.GetPartyPokemonId(partySlot, -1);
+        mPokemonIds[partySlot] = pokemonId;
     }
-    mUnk_64.Init(1, 0);
-    mUnk_23ec.Init();
-    v6 = gSaveData.GetSaveValue_inline4();
-    v7 = gSaveData.GetGaugeMax();
+    mMenuManager.Init(1, 0);
+    mPartyList.Init();
+    gauge = gSaveData.GetSaveValue_inline4();
+    gaugeMax = gSaveData.GetGaugeMax();
     CreatePlayerGauge(NULL);
-    gPlayerGauge->Init(0, &mUnk_257c, 0);
+    gPlayerGauge->Init(0, &mActorDataManage, 0);
     gPlayerGauge->StartLoad();
-    gPlayerGauge->SetGaugeValue(v6, FALSE);
-    gPlayerGauge->func_ov002_020d4140_inline(v7);
-    v9 = gPlayerGauge;
-    v9->mStateFrames = 0;
-    v9->SetState(PLAYER_GAUGE_STATE_SHOWN);
-    v9->SetSmall(FALSE);
+    gPlayerGauge->SetGaugeValue(gauge, FALSE);
+    gPlayerGauge->func_ov002_020d4140_inline(gaugeMax);
+    playerGauge = gPlayerGauge;
+    playerGauge->mStateFrames = 0;
+    playerGauge->SetState(PLAYER_GAUGE_STATE_SHOWN);
+    playerGauge->SetSmall(FALSE);
     gPlayerGauge->func_ov002_020d4140_inline2();
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
@@ -196,12 +196,12 @@ void CReleaseScene::LoadResource() {
 }
 
 void CReleaseScene::ReleaseResource() {
-    mUnk_25e8.ReleaseActors();
-    mUnk_257c.Release();
+    mActorManage.ReleaseActors();
+    mActorDataManage.Release();
     gCaptureBG.Release();
     gMessageWindow.ReleaseMessageWindow();
-    mUnk_64.Release();
-    ReleasePartyList(&mUnk_23ec);
+    mMenuManager.Release();
+    ReleasePartyList(&mPartyList);
     gMessageFiles.UnloadAll();
     gPlayerGauge->Release();
     DeletePlayerGauge();
@@ -210,146 +210,148 @@ void CReleaseScene::ReleaseResource() {
 s32 CReleaseScene::func_v2() {
     gKeyInput.GetPadKey();
     gTouchInput.GetTouchPanel();
-    SoundManager *t = &gSoundManager;
+    SoundManager *soundManager = &gSoundManager;
 
-    if (mUnk_10 == 0 && gScreenFaders.IsFading(0)) {
+    if (mState == RELEASE_STATE_SELECT && gScreenFaders.IsFading(0)) {
         gPlayerGauge->UpdateGauge(1);
-        mUnk_64.Update(0x1000);
+        mMenuManager.Update(0x1000);
         gMessageWindow.Update();
-        mUnk_25e8.func_v6(1);
+        mActorManage.func_v6(1);
         return -2;
     }
     gPlayerGauge->UpdateGauge(1);
-    mUnk_64.Update(0x1000);
-    mUnk_23ec.NopPartyList();
-    func_ov002_02117d90();
+    mMenuManager.Update(0x1000);
+    mPartyList.NopPartyList();
+    UpdateRowSelection();
     gMessageWindow.Update();
-    mUnk_25e8.func_v6(1);
-    if (mUnk_10 == 0) {
-        if (func_ov002_0211791c()) {
-            if (mUnk_18 == 8) {
-                t->StopSeq(30);
+    mActorManage.func_v6(1);
+    if (mState == RELEASE_STATE_SELECT) {
+        if (IsBackPressed()) {
+            if (mSlotCount == 8) {
+                soundManager->StopSeq(30);
             }
             gScreenFaders.StartFadeOut(0, 30, 1);
             gScreenFaders.StartFadeOut(1, 30, 1);
-            mUnk_10 = 5;
+            mState = RELEASE_STATE_FADE_OUT;
             return -2;
         }
-        if (func_ov002_02117838()) {
-            mUnk_25fc[16].mUnk_00->Disable();
-            s32 a = 0;
-            for (s32 i = 0; i < mUnk_18; i++) {
-                if (mUnk_24[i] > 0 && gPokeParamTable.GetEntry(mUnk_44[i])->mAssistKind == POKE_ASSIST_RECOVER) {
-                    a = 1;
+        if (IsReleaseButtonPressed()) {
+            mActors[16].mSlotActor->Disable();
+            BOOL hasRecover = FALSE;
+            for (s32 i = 0; i < mSlotCount; i++) {
+                if (mSelectedObjectIds[i] > 0 &&
+                    gPokeParamTable.GetEntry(mPokemonIds[i])->mAssistKind == POKE_ASSIST_RECOVER) {
+                    hasRecover = TRUE;
                 }
             }
-            s32 b = gSaveData.GetSaveValue_inline4();
-            s32 c = gSaveData.GetGaugeMax();
-            if (a == 1 && b < c) {
+            s32 gauge = gSaveData.GetSaveValue_inline4();
+            s32 fullGauge = gSaveData.GetGaugeMax();
+            if (hasRecover == TRUE && gauge < fullGauge) {
                 gMessageWindow.StartMessage(0x010000e3, 2, 0, 1, 0, 0, 1, 0);
-                mUnk_10 = 2;
+                mState = RELEASE_STATE_RECOVER_CHOICE;
             } else {
-                mUnk_10 = 3;
+                mState = RELEASE_STATE_START_LEAVING;
             }
         } else {
-            func_ov002_021175d4();
+            UpdatePokemonTouch();
         }
     }
-    if (mUnk_10 == 2 && !gMessageWindow.IsMessageActive() && !gMessageWindow.UpdateChoice()) {
+    if (mState == RELEASE_STATE_RECOVER_CHOICE && !gMessageWindow.IsMessageActive() && !gMessageWindow.UpdateChoice()) {
         if (gMessageWindow.GetChoice() == MESSAGE_CHOICE_LEFT) {
             gMessageWindow.CloseMessageWindow();
             gPlayerGauge->func_ov002_02116a40_inline();
-            s32 a = gSaveData.GetSaveValue_inline4();
-            s32 b = gSaveData.GetGaugeMax();
-            s32 c = 0;
-            for (s32 i = 0; i < mUnk_18; i++) {
-                if (mUnk_24[i] > 0) {
-                    PokeParam *p = gPokeParamTable.GetEntry(mUnk_44[i]);
-                    if (p->mAssistKind == POKE_ASSIST_RECOVER) {
-                        c += GetGaugeRecovery(p->mFieldMoveLevel);
-                        mUnk_25fc[i].mUnk_00->SetAnim(16, 0);
-                        mUnk_25fc[i + 20].mUnk_00->Enable();
-                        t->StartSeqArc(284);
+            s32 newGauge = gSaveData.GetSaveValue_inline4();
+            s32 gaugeMax = gSaveData.GetGaugeMax();
+            s32 recovery = 0;
+            for (s32 i = 0; i < mSlotCount; i++) {
+                if (mSelectedObjectIds[i] > 0) {
+                    PokeParam *param = gPokeParamTable.GetEntry(mPokemonIds[i]);
+                    if (param->mAssistKind == POKE_ASSIST_RECOVER) {
+                        recovery += GetGaugeRecovery(param->mFieldMoveLevel);
+                        mActors[i].mSlotActor->SetAnim(16, 0);
+                        mActors[i + 20].mSlotActor->Enable();
+                        soundManager->StartSeqArc(284);
                     }
                 }
             }
-            a += c;
-            if (a > b) {
-                a = b;
+            newGauge += recovery;
+            if (newGauge > gaugeMax) {
+                newGauge = gaugeMax;
             }
-            gSaveData.SetGaugeValue(a);
-            gPlayerGauge->SetGaugeValueWithEffect(0, a);
+            gSaveData.SetGaugeValue(newGauge);
+            gPlayerGauge->SetGaugeValueWithEffect(0, newGauge);
             for (s32 i = 8; i < 16; i++) {
-                mUnk_25fc[i].mUnk_00->Disable();
+                mActors[i].mSlotActor->Disable();
             }
-            mUnk_10 = 6;
+            mState = RELEASE_STATE_RECOVER_EFFECT;
         } else {
-            mUnk_10 = 3;
-            mUnk_14 = 0;
+            mState = RELEASE_STATE_START_LEAVING;
+            mLeavingCount = 0;
         }
     }
-    if (mUnk_10 == 6 && !gPlayerGauge->IsValueEffectPlaying()) {
-        for (s32 i = 0; i < mUnk_18; i++) {
-            if (mUnk_24[i] > 0 && gPokeParamTable.GetEntry(mUnk_44[i])->mAssistKind == POKE_ASSIST_RECOVER) {
-                mUnk_25fc[i].mUnk_00->SetAnim(1, 0);
-                mUnk_25fc[i + 20].mUnk_00->Disable();
+    if (mState == RELEASE_STATE_RECOVER_EFFECT && !gPlayerGauge->IsValueEffectPlaying()) {
+        for (s32 i = 0; i < mSlotCount; i++) {
+            if (mSelectedObjectIds[i] > 0 &&
+                gPokeParamTable.GetEntry(mPokemonIds[i])->mAssistKind == POKE_ASSIST_RECOVER) {
+                mActors[i].mSlotActor->SetAnim(1, 0);
+                mActors[i + 20].mSlotActor->Disable();
             }
         }
-        t->StopSeqArc(284, 0);
+        soundManager->StopSeqArc(284, 0);
         gPlayerGauge->func_ov002_020d4140_inline2();
-        mUnk_10 = 3;
-        mUnk_14 = 0;
+        mState = RELEASE_STATE_START_LEAVING;
+        mLeavingCount = 0;
     }
-    if (mUnk_10 == 3) {
-        func_ov002_02118040();
+    if (mState == RELEASE_STATE_START_LEAVING) {
+        StartLeaving();
         for (s32 i = 8; i < 16; i++) {
-            mUnk_25fc[i].mUnk_00->Disable();
+            mActors[i].mSlotActor->Disable();
         }
-        mUnk_25fc[16].mUnk_00->Disable();
-        mUnk_10 = 4;
-        if (mUnk_20 > 1) {
+        mActors[16].mSlotActor->Disable();
+        mState = RELEASE_STATE_LEAVING;
+        if (mSelectedCount > 1) {
             gMessageWindow.StartMessage(0x010000e3, 5, 0, 1, 0, 0, 1, 0);
         } else {
-            u16 a = 0;
-            for (s32 i = 0; i < mUnk_18; i++) {
-                if (mUnk_24[i] > 0) {
-                    a = gPokeParamTable.GetEntry(mUnk_44[i])->mBrowserNumber;
+            u16 browserNumber = 0;
+            for (s32 i = 0; i < mSlotCount; i++) {
+                if (mSelectedObjectIds[i] > 0) {
+                    browserNumber = gPokeParamTable.GetEntry(mPokemonIds[i])->mBrowserNumber;
                     break;
                 }
             }
-            gMessageWindow.SetMessageParam(0, a);
+            gMessageWindow.SetMessageParam(0, browserNumber);
             gMessageWindow.StartMessage(0x010000e3, 4, 0, 1, 0, 0, 1, 0);
         }
     }
-    if (mUnk_10 == 4) {
-        func_ov002_021180a8();
-        if (mUnk_14 == 0) {
-            for (s32 i = 0; i < mUnk_18; i++) {
-                if (mUnk_24[i] > 0) {
-                    gSaveData.RemovePartyPokemon(mUnk_24[i]);
-                    mUnk_24[i] = -1;
-                    mUnk_44[i] = -1;
-                    mUnk_25fc[i].mUnk_00->Disable();
-                    mUnk_23ec.SetRowVisible(i, FALSE);
+    if (mState == RELEASE_STATE_LEAVING) {
+        UpdateLeaving();
+        if (mLeavingCount == 0) {
+            for (s32 i = 0; i < mSlotCount; i++) {
+                if (mSelectedObjectIds[i] > 0) {
+                    gSaveData.RemovePartyPokemon(mSelectedObjectIds[i]);
+                    mSelectedObjectIds[i] = -1;
+                    mPokemonIds[i] = -1;
+                    mActors[i].mSlotActor->Disable();
+                    mPartyList.SetRowVisible(i, FALSE);
                 }
             }
-            func_ov002_021173e8();
-            mUnk_20 = 0;
-            s32 a = mUnk_1c;
-            mUnk_25fc[17].mUnk_04 = a;
-            mUnk_25fc[17].mUnk_00->SetAnim(1 << a, 0);
-            mUnk_10 = 0;
-            if (mUnk_18 == 8) {
-                t->StopSeq(30);
+            CountPartyPokemon();
+            mSelectedCount = 0;
+            s32 partyCount = mPartyCount;
+            mActors[17].mAnimIndex = partyCount;
+            mActors[17].mSlotActor->SetAnim(1 << partyCount, 0);
+            mState = RELEASE_STATE_SELECT;
+            if (mSlotCount == 8) {
+                soundManager->StopSeq(30);
             }
             gScreenFaders.StartFadeOut(0, 30, 1);
             gScreenFaders.StartFadeOut(1, 30, 1);
-            mUnk_10 = 5;
+            mState = RELEASE_STATE_FADE_OUT;
             return -2;
         }
     }
-    if (mUnk_10 == 5 && !gScreenFaders.IsFading(0)) {
-        if (mUnk_18 == 8) {
+    if (mState == RELEASE_STATE_FADE_OUT && !gScreenFaders.IsFading(0)) {
+        if (mSlotCount == 8) {
             return SCENE_ID_FIELD;
         }
         gSaveData.SetSceneArg(0, 1);
@@ -359,16 +361,16 @@ s32 CReleaseScene::func_v2() {
 }
 
 void CReleaseScene::func_v3() {
-    CActorManage *v1;
+    CActorManage *actorManage;
 
-    mUnk_64.Draw();
+    mMenuManager.Draw();
     gMessageWindow.Draw();
     gRenderer.Reset();
     G3X_Reset();
     gRenderer.SetupMatrices();
     G3_PushMtx();
-    v1 = &mUnk_25e8;
-    v1->func_v3();
+    actorManage = &mActorManage;
+    actorManage->func_v3();
     gPlayerGauge->Draw();
     gCaptureBG.Update();
     gRenderer.DrawWrapper();
@@ -378,445 +380,445 @@ void CReleaseScene::func_v3() {
 }
 
 void CReleaseScene::func_v5() {
-    mUnk_64.NopMenuManager();
+    mMenuManager.NopMenuManager();
 }
 
-void CReleaseScene::func_v7(s32 a1) {
-    mUnk_64.ArrangeText();
+void CReleaseScene::func_v7(s32 unused) {
+    mMenuManager.ArrangeText();
     gMessageWindow.ArrangeText();
 }
 
-void CReleaseScene::func_ov002_021172d0() {
-    CActorManage *v1;
-    CActorManage *v2;
+void CReleaseScene::ResetActors() {
+    CActorManage *actorManage;
+    CActorManage *actorManageAgain;
 
-    v1 = &mUnk_25e8;
-    v1->ReleaseActors();
-    mUnk_257c.Release();
-    mUnk_257c.Init(0x20);
-    v2 = &mUnk_25e8;
-    v2->func_v3(0x20);
-    MI_CpuFill8(mUnk_25b4, 0, 0x34);
-    MI_CpuFill8(&mUnk_25fc[0], 0, 0x1c0);
+    actorManage = &mActorManage;
+    actorManage->ReleaseActors();
+    mActorDataManage.Release();
+    mActorDataManage.Init(0x20);
+    actorManageAgain = &mActorManage;
+    actorManageAgain->func_v3(0x20);
+    MI_CpuFill8(mActorData, 0, 0x34);
+    MI_CpuFill8(&mActors[0], 0, 0x1c0);
 }
 
-void CReleaseScene::func_ov002_0211734c() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    PokeParam *v4;
+void CReleaseScene::CreatePokemonActors() {
+    s32 count;
+    s32 slot;
+    s32 pokemonId;
+    PokeParam *param;
 
-    func_ov002_021173e8();
-    v1 = mUnk_1c;
-    v2 = 0;
-    mUnk_18 = v1;
-    if (v1 <= 0) {
+    CountPartyPokemon();
+    count = mPartyCount;
+    slot = 0;
+    mSlotCount = count;
+    if (count <= 0) {
         return;
     }
     do {
-        v3 = gSaveData.GetPartyPokemonId(v2, -1);
-        gSaveData.GetPartyObjectId(v2, -1);
-        if (v3 < 0) {
+        pokemonId = gSaveData.GetPartyPokemonId(slot, -1);
+        gSaveData.GetPartyObjectId(slot, -1);
+        if (pokemonId < 0) {
             return;
         }
-        v4 = gPokeParamTable.GetEntry(v3);
-        func_ov002_02117438(v2, v4->mActorNumber + 0x6b7, v4);
-        v2++;
-    } while (v2 < mUnk_18);
+        param = gPokeParamTable.GetEntry(pokemonId);
+        CreatePokemonActor(slot, param->mActorNumber + 0x6b7, param);
+        slot++;
+    } while (slot < mSlotCount);
 }
 
-void CReleaseScene::func_ov002_021173e8() {
-    s32 v1;
+void CReleaseScene::CountPartyPokemon() {
+    s32 slot;
 
-    v1 = 0;
-    mUnk_1c = v1;
+    slot = 0;
+    mPartyCount = slot;
     do {
-        if (gSaveData.GetPartyPokemonId(v1, -1) < 0) {
+        if (gSaveData.GetPartyPokemonId(slot, -1) < 0) {
             return;
         }
-        v1++;
-        mUnk_1c = mUnk_1c + 1;
-    } while (v1 < 8);
+        slot++;
+        mPartyCount = mPartyCount + 1;
+    } while (slot < 8);
 }
 
-void CReleaseScene::func_ov002_02117438(s32 a1, s32 a2, PokeParam *a3) {
-    CActor *v2;
-    s32 v3;
-    CActor *v4;
+void CReleaseScene::CreatePokemonActor(s32 slot, s32 fileId, PokeParam *param) {
+    CActor *actor;
+    s32 slotX;
+    CActor *shownActor;
 
-    if (a3->mAssistKind == POKE_ASSIST_RECOVER) {
-        mUnk_25b4[a1] = func_ov002_02117598(a2, 0x13);
+    if (param->mAssistKind == POKE_ASSIST_RECOVER) {
+        mActorData[slot] = FindOrLoadActorData(fileId, 0x13);
     } else {
-        mUnk_25b4[a1] = func_ov002_02117598(a2, 3);
+        mActorData[slot] = FindOrLoadActorData(fileId, 3);
     }
-    mUnk_25fc[a1].mUnk_0c = 0x6000;
-    v2 = mUnk_25e8.AddActor(0, 1);
-    if (v2) {
-        v2->SetData(mUnk_25b4[a1], 0);
-        v3 = func_ov002_02117e00(a1);
-        v2->SetPositionXY(v3 - a3->mBodyX << 0xc, func_ov002_02117f20(a1) - a3->mBodyY << 0xc);
-        v2->mAnimSpeed = 0x1000;
-        v2->Enable();
-        v2->SetFacingAngle(mUnk_25fc[a1].mUnk_0c);
-        v2->mUsesFixedSortKey = 1;
-        v2->mFixedSortKey = 0x4000;
+    mActors[slot].mSlotAngle = 0x6000;
+    actor = mActorManage.AddActor(NULL, 1);
+    if (actor) {
+        actor->SetData(mActorData[slot], NULL);
+        slotX = GetSlotX(slot);
+        actor->SetPositionXY(slotX - param->mBodyX << 0xc, GetSlotY(slot) - param->mBodyY << 0xc);
+        actor->mAnimSpeed = 0x1000;
+        actor->Enable();
+        actor->SetFacingAngle(mActors[slot].mSlotAngle);
+        actor->mUsesFixedSortKey = TRUE;
+        actor->mFixedSortKey = 0x4000;
     }
-    mUnk_25fc[a1].mUnk_00 = v2;
-    mUnk_25fc[a1].mUnk_04 = 0;
-    mUnk_25fc[a1].mUnk_08 = 0xa;
-    mUnk_25fc[a1].mUnk_0e = a3->mBrowserNumber;
-    v4 = mUnk_25fc[a1].mUnk_00;
-    v4->SetAnim(1 << mUnk_25fc[a1].mUnk_04, 0);
-    mUnk_25fc[a1].mUnk_00->mAnimSpeed = 0x1000;
+    mActors[slot].mSlotActor = actor;
+    mActors[slot].mAnimIndex = 0;
+    mActors[slot].mUnk_08 = 0xa;
+    mActors[slot].mBrowserNumber = param->mBrowserNumber;
+    shownActor = mActors[slot].mSlotActor;
+    shownActor->SetAnim(1 << mActors[slot].mAnimIndex, 0);
+    mActors[slot].mSlotActor->mAnimSpeed = 0x1000;
 }
 
-struct ActorData *CReleaseScene::func_ov002_02117598(s32 a1, s32 a2) {
-    return mUnk_257c.FindOrLoadData(a1, a2, 5, 0, 0, 0, 0, 0, 0);
+struct ActorData *CReleaseScene::FindOrLoadActorData(s32 fileId, s32 kindMask) {
+    return mActorDataManage.FindOrLoadData(fileId, kindMask, 5, 0, 0, 0, 0, 0, 0);
 }
 
-static inline void func_ov002_021175d4_inline(CReleaseScene *a0, s32 a1) {
-    a0->mUnk_25fc[17].mUnk_04 = a1;
-    a0->mUnk_25fc[17].mUnk_00->SetAnim(1 << a0->mUnk_25fc[17].mUnk_04, 0);
+static inline void UpdatePokemonTouch_inline(CReleaseScene *a0, s32 a1) {
+    a0->mActors[17].mAnimIndex = a1;
+    a0->mActors[17].mSlotActor->SetAnim(1 << a0->mActors[17].mAnimIndex, 0);
 }
 
-static inline void func_ov002_02117838_inline(CReleaseScene *a0, s32 a1) {
-    a0->mUnk_25fc[16].mUnk_04 = a1;
-    a0->mUnk_25fc[16].mUnk_00->SetAnim(1 << a0->mUnk_25fc[16].mUnk_04, 0);
+static inline void IsReleaseButtonPressed_inline(CReleaseScene *a0, s32 a1) {
+    a0->mActors[16].mAnimIndex = a1;
+    a0->mActors[16].mSlotActor->SetAnim(1 << a0->mActors[16].mAnimIndex, 0);
 }
 
-static inline void func_ov002_0211791c_inline(CReleaseScene *a0, s32 a1) {
-    a0->mUnk_25fc[19].mUnk_04 = a1;
-    a0->mUnk_25fc[19].mUnk_00->SetAnim(1 << a0->mUnk_25fc[19].mUnk_04, 0);
+static inline void IsBackPressed_inline(CReleaseScene *a0, s32 a1) {
+    a0->mActors[19].mAnimIndex = a1;
+    a0->mActors[19].mSlotActor->SetAnim(1 << a0->mActors[19].mAnimIndex, 0);
 }
 
-void CReleaseScene::func_ov002_021175d4() {
-    CTouchPanel *v1;
-    s32 v2;
-    s32 v4;
-    s32 v3;
-    s32 v5;
+void CReleaseScene::UpdatePokemonTouch() {
+    CTouchPanel *touch;
+    s32 touchX;
+    s32 touchY;
+    s32 slot;
+    s32 partyIndex;
 
-    if (mUnk_1c == 0) {
+    if (mPartyCount == 0) {
         return;
     }
-    SoundManager *b1 = &gSoundManager;
-    v1 = gTouchInput.GetTouchPanel();
-    if (v1->mPressed == 0) {
+    SoundManager *soundManager = &gSoundManager;
+    touch = gTouchInput.GetTouchPanel();
+    if (touch->mPressed == 0) {
         return;
     }
-    v2 = v1->mX;
-    v4 = v1->mY;
-    for (v3 = 0, v5 = 0; v3 < mUnk_18; v3++) {
-        s32 v6 = func_ov002_02117e00(v3) - 0x20;
-        s32 v7 = func_ov002_02117f20(v3) - 0x20;
-        s32 v8 = v6 + 0x40;
-        s32 v9 = v7 + 0x40;
+    touchX = touch->mX;
+    touchY = touch->mY;
+    for (slot = 0, partyIndex = 0; slot < mSlotCount; slot++) {
+        s32 left = GetSlotX(slot) - 0x20;
+        s32 top = GetSlotY(slot) - 0x20;
+        s32 right = left + 0x40;
+        s32 bottom = top + 0x40;
 
-        if (v2 > v6 && v2 < v8 && v4 > v7 && v4 < v9) {
+        if (touchX > left && touchX < right && touchY > top && touchY < bottom) {
             gMessageWindow.CloseMessageWindow();
-            if (mUnk_24[v3] == 0) {
-                mUnk_20++;
-                func_ov002_021175d4_inline(this, mUnk_1c - mUnk_20);
-                b1->StartSeqArc(0xde);
-                mUnk_24[v3] = gSaveData.GetPartyObjectId(v5, -1);
-                mUnk_25fc[v3 + 8].mUnk_00->Enable();
-                mUnk_25fc[16].mUnk_00->Enable();
-                func_ov002_02117838_inline(this, 0);
+            if (mSelectedObjectIds[slot] == 0) {
+                mSelectedCount++;
+                UpdatePokemonTouch_inline(this, mPartyCount - mSelectedCount);
+                soundManager->StartSeqArc(0xde);
+                mSelectedObjectIds[slot] = gSaveData.GetPartyObjectId(partyIndex, -1);
+                mActors[slot + 8].mSlotActor->Enable();
+                mActors[16].mSlotActor->Enable();
+                IsReleaseButtonPressed_inline(this, 0);
                 return;
             }
-            if (mUnk_24[v3] > 0) {
-                s32 v10;
-                s32 v11;
+            if (mSelectedObjectIds[slot] > 0) {
+                s32 markedCount;
+                s32 other;
 
-                mUnk_20--;
-                func_ov002_021175d4_inline(this, mUnk_1c - mUnk_20);
-                b1->StartSeqArc(0xe2);
-                mUnk_24[v3] = 0;
-                mUnk_25fc[v3 + 8].mUnk_00->Disable();
-                v10 = 0;
-                for (v11 = 0; v11 < mUnk_18; v11++) {
-                    if (mUnk_24[v11] > 0) {
-                        v10++;
+                mSelectedCount--;
+                UpdatePokemonTouch_inline(this, mPartyCount - mSelectedCount);
+                soundManager->StartSeqArc(0xe2);
+                mSelectedObjectIds[slot] = 0;
+                mActors[slot + 8].mSlotActor->Disable();
+                markedCount = 0;
+                for (other = 0; other < mSlotCount; other++) {
+                    if (mSelectedObjectIds[other] > 0) {
+                        markedCount++;
                     }
                 }
-                if (v10 == 0) {
-                    func_ov002_02117838_inline(this, 1);
+                if (markedCount == 0) {
+                    IsReleaseButtonPressed_inline(this, 1);
                 }
                 return;
             }
         }
-        if (mUnk_24[v3] >= 0) {
-            v5++;
+        if (mSelectedObjectIds[slot] >= 0) {
+            partyIndex++;
         }
     }
 }
 
-s32 CReleaseScene::func_ov002_02117838() {
-    Vec2 b0 = {0x48, 0xa0};
-    CTouchPanel *v7;
-    SoundManager *b1 = &gSoundManager;
+BOOL CReleaseScene::IsReleaseButtonPressed() {
+    Vec2 origin = {0x48, 0xa0};
+    CTouchPanel *touch;
+    SoundManager *soundManager = &gSoundManager;
 
-    if (mUnk_25fc[16].mUnk_04 == 1 || mUnk_20 == 0) {
-        return 0;
+    if (mActors[16].mAnimIndex == 1 || mSelectedCount == 0) {
+        return FALSE;
     }
-    v7 = gTouchInput.GetTouchPanel();
-    if (v7->mPressed != 0) {
-        s32 v8 = v7->mX;
-        s32 v9 = b0.mX;
-        s32 v10 = b0.mY;
-        s32 v11 = v9 + 0x70;
-        s32 v12 = v10 + 0x18;
-        s32 v13 = v7->mY;
+    touch = gTouchInput.GetTouchPanel();
+    if (touch->mPressed != 0) {
+        s32 touchX = touch->mX;
+        s32 left = origin.mX;
+        s32 top = origin.mY;
+        s32 right = left + 0x70;
+        s32 bottom = top + 0x18;
+        s32 touchY = touch->mY;
 
-        if (v8 > v9 && v8 < v11 && v13 > v10 && v13 < v12) {
-            b1->StartSeqArc(0xe3);
-            func_ov002_02117838_inline(this, 1);
-            return 1;
+        if (touchX > left && touchX < right && touchY > top && touchY < bottom) {
+            soundManager->StartSeqArc(0xe3);
+            IsReleaseButtonPressed_inline(this, 1);
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CReleaseScene::func_ov002_0211791c() {
-    Vec2 b0 = {0xe1, -2};
-    CTouchPanel *v3;
-    SoundManager *b1 = &gSoundManager;
+BOOL CReleaseScene::IsBackPressed() {
+    Vec2 origin = {0xe1, -2};
+    CTouchPanel *touch;
+    SoundManager *soundManager = &gSoundManager;
 
-    if (mUnk_25fc[19].mUnk_00->mEnabled == 0) {
-        return 0;
+    if (mActors[19].mSlotActor->mEnabled == 0) {
+        return FALSE;
     }
-    v3 = gTouchInput.GetTouchPanel();
-    if (v3->mPressed != 0) {
-        s32 v4 = v3->mX;
-        s32 v5 = b0.mX;
-        s32 v6 = b0.mY;
-        s32 v7 = v5 + 0x20;
-        s32 v8 = v6 + 0x20;
-        s32 v9 = v3->mY;
+    touch = gTouchInput.GetTouchPanel();
+    if (touch->mPressed != 0) {
+        s32 touchX = touch->mX;
+        s32 left = origin.mX;
+        s32 top = origin.mY;
+        s32 right = left + 0x20;
+        s32 bottom = top + 0x20;
+        s32 touchY = touch->mY;
 
-        if (v4 > v5 && v4 < v7 && v9 > v6 && v9 < v8) {
-            b1->StartSeqArc(0xe7);
-            func_ov002_0211791c_inline(this, 1);
-            return 1;
+        if (touchX > left && touchX < right && touchY > top && touchY < bottom) {
+            soundManager->StartSeqArc(0xe7);
+            IsBackPressed_inline(this, 1);
+            return TRUE;
         }
     }
     if ((u16) (gKeyInput.GetPadKey()->mPressed & 2) == 0) {
-        return 0;
+        return FALSE;
     }
-    b1->StartSeqArc(0xe7);
-    func_ov002_0211791c_inline(this, 1);
-    return 1;
+    soundManager->StartSeqArc(0xe7);
+    IsBackPressed_inline(this, 1);
+    return TRUE;
 }
 
-void CReleaseScene::func_ov002_02117a58() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CReleaseScene::CreateUiActors() {
+    s32 slot;
+    s32 markIndex;
+    s32 effectSlot;
+    s32 effectIndex;
 
-    mUnk_25b4[8] = func_ov002_02117598(0x18fa, 0xffff);
-    for (v1 = 0; v1 < 8; v1++) {
-        func_ov002_02117c34(8, v1 + 8, 0, 0xc);
+    mActorData[8] = FindOrLoadActorData(0x18fa, 0xffff);
+    for (slot = 0; slot < 8; slot++) {
+        CreateUiActor(8, slot + 8, 0, 0xc);
     }
-    for (v2 = 8; v2 < 0x10; v2++) {
-        mUnk_25fc[v2].mUnk_00->Disable();
+    for (markIndex = 8; markIndex < 0x10; markIndex++) {
+        mActors[markIndex].mSlotActor->Disable();
     }
-    mUnk_25b4[9] = func_ov002_02117598(0x100016e, 0xffff);
-    func_ov002_02117c34(9, 0x10, 0, 0x1f);
-    mUnk_25fc[16].mUnk_00->Disable();
-    mUnk_25b4[10] = func_ov002_02117598(0x18f7, 0xffff);
-    func_ov002_02117c34(0xa, 0x11, mUnk_1c, 0x1f);
-    mUnk_25b4[11] = func_ov002_02117598(0x18ef, 0xffff);
-    func_ov002_02117c34(0xb, 0x13, 0, 0x1f);
-    if (mUnk_1c == 8) {
-        mUnk_25fc[19].mUnk_00->Disable();
+    mActorData[9] = FindOrLoadActorData(0x100016e, 0xffff);
+    CreateUiActor(9, 0x10, 0, 0x1f);
+    mActors[16].mSlotActor->Disable();
+    mActorData[10] = FindOrLoadActorData(0x18f7, 0xffff);
+    CreateUiActor(0xa, 0x11, mPartyCount, 0x1f);
+    mActorData[11] = FindOrLoadActorData(0x18ef, 0xffff);
+    CreateUiActor(0xb, 0x13, 0, 0x1f);
+    if (mPartyCount == 8) {
+        mActors[19].mSlotActor->Disable();
     }
-    mUnk_25b4[12] = func_ov002_02117598(0x1940, 0xffff);
-    for (v3 = 0; v3 < 8; v3++) {
-        func_ov002_02117c34(0xc, v3 + 0x14, 0, 0x1f);
+    mActorData[12] = FindOrLoadActorData(0x1940, 0xffff);
+    for (effectSlot = 0; effectSlot < 8; effectSlot++) {
+        CreateUiActor(0xc, effectSlot + 0x14, 0, 0x1f);
     }
-    for (v4 = 0x14; v4 < 0x1c; v4++) {
-        mUnk_25fc[v4].mUnk_00->Disable();
+    for (effectIndex = 0x14; effectIndex < 0x1c; effectIndex++) {
+        mActors[effectIndex].mSlotActor->Disable();
     }
 }
 
 typedef s32 (*FN)(...);
 
-struct Unk02117c34T {
-    Vec2 mUnk_00[12];
+struct ReleaseUiPositions {
+    Vec2 mPositions[12];
 };
 
-void CReleaseScene::func_ov002_02117c34(s32 a1, s32 a2, s32 a3, s32 a4) {
-    Unk02117c34T t = {32,  60,  96,  60,  160, 60,  224, 60, 32, 121, 96,  121,
-                      160, 121, 224, 121, 72,  160, 16,  4,  34, 4,   230, 2};
-    s32 i;
-    CActor *p;
+void CReleaseScene::CreateUiActor(s32 dataIndex, s32 actorIndex, s32 animIndex, s32 alpha) {
+    ReleaseUiPositions positions = {32,  60,  96,  60,  160, 60,  224, 60, 32, 121, 96,  121,
+                                    160, 121, 224, 121, 72,  160, 16,  4,  34, 4,   230, 2};
+    s32 slot;
+    CActor *actor;
 
-    i = a2 - 8;
-    if (a2 >= 0x14) {
-        i = a2 - 0x14;
+    slot = actorIndex - 8;
+    if (actorIndex >= 0x14) {
+        slot = actorIndex - 0x14;
     }
-    p = mUnk_25e8.AddActor(0, 1);
-    if (p != 0) {
-        p->SetData(mUnk_25b4[a1], 0);
-        if (i > 7) {
-            p->SetPositionXY(t.mUnk_00[i].mX << 0xc, t.mUnk_00[i].mY << 0xc);
+    actor = mActorManage.AddActor(NULL, 1);
+    if (actor != NULL) {
+        actor->SetData(mActorData[dataIndex], NULL);
+        if (slot > 7) {
+            actor->SetPositionXY(positions.mPositions[slot].mX << 0xc, positions.mPositions[slot].mY << 0xc);
         } else {
-            p->SetPositionXY(func_ov002_02117e00(i) << 0xc, func_ov002_02117f20(i) << 0xc);
+            actor->SetPositionXY(GetSlotX(slot) << 0xc, GetSlotY(slot) << 0xc);
         }
-        p->Enable();
-        p->mUsesFixedSortKey = 1;
-        p->mFixedSortKey = 0x3000;
-        p->mAlpha = a4;
+        actor->Enable();
+        actor->mUsesFixedSortKey = TRUE;
+        actor->mFixedSortKey = 0x3000;
+        actor->mAlpha = alpha;
     }
-    mUnk_25fc[a2].mUnk_00 = p;
-    mUnk_25fc[a2].mUnk_04 = a3;
-    mUnk_25fc[a2].mUnk_08 = 0xa;
-    mUnk_25fc[a2].mUnk_00->SetAnim(1 << mUnk_25fc[a2].mUnk_04, 0);
-    mUnk_25fc[a2].mUnk_00->mAnimSpeed = 0x1000;
+    mActors[actorIndex].mSlotActor = actor;
+    mActors[actorIndex].mAnimIndex = animIndex;
+    mActors[actorIndex].mUnk_08 = 0xa;
+    mActors[actorIndex].mSlotActor->SetAnim(1 << mActors[actorIndex].mAnimIndex, 0);
+    mActors[actorIndex].mSlotActor->mAnimSpeed = 0x1000;
 }
 
-void CReleaseScene::func_ov002_02117d90() {
-    s32 v1;
-    s32 v4;
+void CReleaseScene::UpdateRowSelection() {
+    s32 slot;
+    s32 row;
 
-    v1 = 0;
-    if (mUnk_18 <= 0) {
+    slot = 0;
+    if (mSlotCount <= 0) {
         return;
     }
     do {
-        if (mUnk_24[v1] >= 0) {
-            v4 = v1;
-            if (mUnk_24[v1] > 0) {
-                mUnk_23ec.SetRowSelected(v4, TRUE);
+        if (mSelectedObjectIds[slot] >= 0) {
+            row = slot;
+            if (mSelectedObjectIds[slot] > 0) {
+                mPartyList.SetRowSelected(row, TRUE);
             } else {
-                mUnk_23ec.SetRowSelected(v4, FALSE);
+                mPartyList.SetRowSelected(row, FALSE);
             }
         }
-        v1++;
-    } while (v1 < mUnk_18);
+        slot++;
+    } while (slot < mSlotCount);
 }
 
-s32 CReleaseScene::func_ov002_02117e00(s32 a1) {
-    if (mUnk_18 == 0) {
+s32 CReleaseScene::GetSlotX(s32 slot) {
+    if (mSlotCount == 0) {
         return 0;
     }
 
-    s32 v1[1] = {128};
-    s32 v2[2] = {80, 176};
-    s32 v3[3] = {48, 128, 208};
-    s32 v4[4] = {64, 160, 96, 192};
-    s32 v5[5] = {88, 168, 48, 128, 208};
-    s32 v6[6] = {40, 112, 184, 72, 144, 216};
-    s32 v7[7] = {64, 128, 192, 32, 96, 160, 224};
-    s32 v8[8] = {32, 96, 160, 224, 32, 96, 160, 224};
-    s32 *t[8] = {v1, v2, v3, v4, v5, v6, v7, v8};
+    s32 xFor1[1] = {128};
+    s32 xFor2[2] = {80, 176};
+    s32 xFor3[3] = {48, 128, 208};
+    s32 xFor4[4] = {64, 160, 96, 192};
+    s32 xFor5[5] = {88, 168, 48, 128, 208};
+    s32 xFor6[6] = {40, 112, 184, 72, 144, 216};
+    s32 xFor7[7] = {64, 128, 192, 32, 96, 160, 224};
+    s32 xFor8[8] = {32, 96, 160, 224, 32, 96, 160, 224};
+    s32 *xTable[8] = {xFor1, xFor2, xFor3, xFor4, xFor5, xFor6, xFor7, xFor8};
 
-    return t[mUnk_18 - 1][a1];
+    return xTable[mSlotCount - 1][slot];
 }
 
-s32 CReleaseScene::func_ov002_02117f20(s32 a1) {
-    if (mUnk_18 == 0) {
+s32 CReleaseScene::GetSlotY(s32 slot) {
+    if (mSlotCount == 0) {
         return 0;
     }
 
-    s32 v1[1] = {90};
-    s32 v2[2] = {90, 90};
-    s32 v3[3] = {90, 90, 90};
-    s32 v4[4] = {60, 60, 121, 121};
-    s32 v5[5] = {60, 60, 121, 121, 121};
-    s32 v6[6] = {60, 60, 60, 121, 121, 121};
-    s32 v7[7] = {60, 60, 60, 121, 121, 121, 121};
-    s32 v8[8] = {60, 60, 60, 60, 121, 121, 121, 121};
-    s32 *t[8] = {v1, v2, v3, v4, v5, v6, v7, v8};
+    s32 yFor1[1] = {90};
+    s32 yFor2[2] = {90, 90};
+    s32 yFor3[3] = {90, 90, 90};
+    s32 yFor4[4] = {60, 60, 121, 121};
+    s32 yFor5[5] = {60, 60, 121, 121, 121};
+    s32 yFor6[6] = {60, 60, 60, 121, 121, 121};
+    s32 yFor7[7] = {60, 60, 60, 121, 121, 121, 121};
+    s32 yFor8[8] = {60, 60, 60, 60, 121, 121, 121, 121};
+    s32 *yTable[8] = {yFor1, yFor2, yFor3, yFor4, yFor5, yFor6, yFor7, yFor8};
 
-    return t[mUnk_18 - 1][a1];
+    return yTable[mSlotCount - 1][slot];
 }
 
-void CReleaseScene::func_ov002_02118040() {
-    s32 v2;
-    s32 v1;
+void CReleaseScene::StartLeaving() {
+    s32 delay;
+    s32 slot;
 
-    mUnk_14 = 0;
-    v2 = 1;
-    for (v1 = 0; v1 < mUnk_18; v1++) {
-        if (mUnk_24[v1] > 0) {
-            mUnk_2534[v1] = 1;
-            mUnk_2554[v1] = v2;
-            v2 += 0x1e;
-            mUnk_14++;
+    mLeavingCount = 0;
+    delay = 1;
+    for (slot = 0; slot < mSlotCount; slot++) {
+        if (mSelectedObjectIds[slot] > 0) {
+            mLeaveSteps[slot] = RELEASE_LEAVE_STEP_RUN;
+            mLeaveTimers[slot] = delay;
+            delay += 0x1e;
+            mLeavingCount++;
         } else {
-            mUnk_2534[v1] = 0;
+            mLeaveSteps[slot] = RELEASE_LEAVE_STEP_NONE;
         }
     }
 }
 
-static inline void func_ov002_021180a8_inline(HeightMotion *a0) {
+static inline void UpdateLeaving_inline(HeightMotion *a0) {
     a0->mOffset = 0;
     a0->mFlags &= ~0x80000000;
 }
 
-void CReleaseScene::func_ov002_021180a8() {
+void CReleaseScene::UpdateLeaving() {
     s32 i;
-    struct Vec2 pos = *(struct Vec2 *) gRenderer.mCamera;
+    struct Vec2 cameraPos = *(struct Vec2 *) gRenderer.mCamera;
 
-    mUnk_2574 = pos;
-    for (i = 0; i < mUnk_18; i++) {
-        if (mUnk_24[i] <= 0) {
+    mLeaveOrigin = cameraPos;
+    for (i = 0; i < mSlotCount; i++) {
+        if (mSelectedObjectIds[i] <= 0) {
             continue;
         }
-        if (mUnk_2554[i] != 0) {
-            if (--mUnk_2554[i] == 0) {
-                s32 d = mUnk_25fc[i].mUnk_00->GetPosition()->mX - pos.mX;
-                s32 r;
+        if (mLeaveTimers[i] != 0) {
+            if (--mLeaveTimers[i] == 0) {
+                s32 diffX = mActors[i].mSlotActor->GetPosition()->mX - cameraPos.mX;
+                s32 side;
 
-                if (AbsValue(d) < 0x1000) {
-                    r = RandomBelow(2);
+                if (AbsValue(diffX) < 0x1000) {
+                    side = RandomBelow(2);
                 } else {
-                    r = d > 0 ? 0 : 1;
+                    side = diffX > 0 ? 0 : 1;
                 }
-                if (r == 0) {
-                    struct Vec2 t;
+                if (side == 0) {
+                    struct Vec2 leftTarget;
 
-                    t.mY = mUnk_25fc[i].mUnk_00->GetPosition()->mY;
-                    t.mX = pos.mX - 0xc0000;
-                    mUnk_25fc[i].mUnk_00->StartMoveBySpeed(&t, 0x3000);
-                    (mUnk_25fc[i].mUnk_00)->SetFacingAngle(0x6000);
-                    mUnk_25fc[i].mUnk_00->SetAnim(2, 0);
+                    leftTarget.mY = mActors[i].mSlotActor->GetPosition()->mY;
+                    leftTarget.mX = cameraPos.mX - 0xc0000;
+                    mActors[i].mSlotActor->StartMoveBySpeed(&leftTarget, 0x3000);
+                    (mActors[i].mSlotActor)->SetFacingAngle(0x6000);
+                    mActors[i].mSlotActor->SetAnim(2, 0);
                 } else {
-                    struct Vec2 t;
+                    struct Vec2 rightTarget;
 
-                    t.mY = mUnk_25fc[i].mUnk_00->GetPosition()->mY;
-                    t.mX = pos.mX + 0xc0000;
-                    mUnk_25fc[i].mUnk_00->StartMoveBySpeed(&t, 0x3000);
-                    (mUnk_25fc[i].mUnk_00)->SetFacingAngle(0x2000);
-                    mUnk_25fc[i].mUnk_00->SetAnim(2, 0);
+                    rightTarget.mY = mActors[i].mSlotActor->GetPosition()->mY;
+                    rightTarget.mX = cameraPos.mX + 0xc0000;
+                    mActors[i].mSlotActor->StartMoveBySpeed(&rightTarget, 0x3000);
+                    (mActors[i].mSlotActor)->SetFacingAngle(0x2000);
+                    mActors[i].mSlotActor->SetAnim(2, 0);
                 }
-                mUnk_25fc[i].mUnk_00->mDrawImp.StartAfterimages(3, 8, 0x7fff, 0);
-                mUnk_25fc[i].mUnk_00->mUsesFixedSortKey = 1;
-                mUnk_25fc[i].mUnk_00->mFixedSortKey = i + 1 + 0x4000;
-                gSoundManager.StartStreamTwin(mUnk_25fc[i].mUnk_0e, 0x40);
+                mActors[i].mSlotActor->mDrawImp.StartAfterimages(3, 8, 0x7fff, 0);
+                mActors[i].mSlotActor->mUsesFixedSortKey = TRUE;
+                mActors[i].mSlotActor->mFixedSortKey = i + 1 + 0x4000;
+                gSoundManager.StartStreamTwin(mActors[i].mBrowserNumber, 0x40);
             }
         } else {
-            switch (mUnk_2534[i]) {
-                case 1: {
-                    if ((mUnk_25fc[i].mUnk_00->mMoveDirection.mX > 0 &&
-                         mUnk_25fc[i].mUnk_00->GetPosition()->mX - mUnk_2574.mX >= 0x60000) ||
-                        (mUnk_25fc[i].mUnk_00->mMoveDirection.mX < 0 &&
-                         mUnk_2574.mX - mUnk_25fc[i].mUnk_00->GetPosition()->mX >= 0x60000)) {
-                        mUnk_25fc[i].mUnk_00->mHeightMotion.StartJump(0x40000, 0x20, 0x40000);
-                        mUnk_2534[i] = 2;
+            switch (mLeaveSteps[i]) {
+                case RELEASE_LEAVE_STEP_RUN: {
+                    if ((mActors[i].mSlotActor->mMoveDirection.mX > 0 &&
+                         mActors[i].mSlotActor->GetPosition()->mX - mLeaveOrigin.mX >= 0x60000) ||
+                        (mActors[i].mSlotActor->mMoveDirection.mX < 0 &&
+                         mLeaveOrigin.mX - mActors[i].mSlotActor->GetPosition()->mX >= 0x60000)) {
+                        mActors[i].mSlotActor->mHeightMotion.StartJump(0x40000, 0x20, 0x40000);
+                        mLeaveSteps[i] = RELEASE_LEAVE_STEP_JUMP;
                     }
                     break;
                 }
-                case 2:
-                    if (mUnk_25fc[i].mUnk_00->IsMoving() == 0) {
-                        mUnk_25fc[i].mUnk_00->mDrawImp.StopAfterimages(1);
-                        func_ov002_021180a8_inline(&mUnk_25fc[i].mUnk_00->mHeightMotion);
-                        mUnk_25fc[i].mUnk_00->mFixedSortKey = 0;
-                        mUnk_25fc[i].mUnk_00->mUsesFixedSortKey = 0;
-                        mUnk_2534[i] = 0;
-                        mUnk_14--;
+                case RELEASE_LEAVE_STEP_JUMP:
+                    if (mActors[i].mSlotActor->IsMoving() == 0) {
+                        mActors[i].mSlotActor->mDrawImp.StopAfterimages(1);
+                        UpdateLeaving_inline(&mActors[i].mSlotActor->mHeightMotion);
+                        mActors[i].mSlotActor->mFixedSortKey = 0;
+                        mActors[i].mSlotActor->mUsesFixedSortKey = FALSE;
+                        mLeaveSteps[i] = RELEASE_LEAVE_STEP_NONE;
+                        mLeavingCount--;
                     }
                     break;
             }
@@ -824,400 +826,400 @@ void CReleaseScene::func_ov002_021180a8() {
     }
 }
 
-CActor *func_ov002_021183fc(u32 a0) {
-    return gFieldEventActorManage.GetActor(a0);
+CActor *GetEventActor(u32 index) {
+    return gFieldEventActorManage.GetActor(index);
 }
 
-CFieldActor *func_ov002_02118414(u32 a0, s32 a1) {
-    CFieldContext *p = gFieldContext;
-    CActor *v = 0;
+CFieldActor *FindFieldActor(u32 objectId, s32 includesParty) {
+    CFieldContext *context = gFieldContext;
+    CActor *actor = NULL;
 
-    switch (a0) {
+    switch (objectId) {
         case -1:
-            v = p->GetPlayer(-1);
+            actor = context->GetPlayer(-1);
             break;
         case -3:
-            v = p->GetPlayerActor(0);
+            actor = context->GetPlayerActor(0);
             break;
         case -4:
-            v = p->GetPlayerActor(1);
+            actor = context->GetPlayerActor(1);
             break;
         case -5:
-            v = p->GetPlayerActor(2);
+            actor = context->GetPlayerActor(2);
             break;
         case -6:
-            v = p->GetPlayerActor(3);
+            actor = context->GetPlayerActor(3);
             break;
         case -2:
-            v = p->mPartnerPokemon;
+            actor = context->mPartnerPokemon;
             break;
         case -7:
-            v = p->GetPartnerPokemon(0);
+            actor = context->GetPartnerPokemon(0);
             break;
         case -8:
-            v = p->GetPartnerPokemon(1);
+            actor = context->GetPartnerPokemon(1);
             break;
         case -9:
-            v = p->GetPartnerPokemon(2);
+            actor = context->GetPartnerPokemon(2);
             break;
         case -10:
-            v = p->GetPartnerPokemon(3);
+            actor = context->GetPartnerPokemon(3);
             break;
         default:
-            switch ((a0 >> 0x1c) & 0xf) {
+            switch ((objectId >> 0x1c) & 0xf) {
                 case 1:
-                    if (a1 != 0) {
-                        v = gFieldPartyManage.FindActor(a0);
+                    if (includesParty != 0) {
+                        actor = gFieldPartyManage.FindActor(objectId);
                     }
-                    if (!v && p->mWildPokemonManage != 0) {
-                        v = p->mWildPokemonManage->FindActor(a0);
+                    if (!actor && context->mWildPokemonManage != NULL) {
+                        actor = context->mWildPokemonManage->FindActor(objectId);
                     }
                     break;
                 case 2:
-                    if (p->mTargetObjectManage != 0) {
-                        v = p->mTargetObjectManage->FindActor(a0);
+                    if (context->mTargetObjectManage != NULL) {
+                        actor = context->mTargetObjectManage->FindActor(objectId);
                     }
                     break;
                 case 3:
-                    if (p->mNpcManage != 0) {
-                        v = p->mNpcManage->FindActor(a0);
+                    if (context->mNpcManage != NULL) {
+                        actor = context->mNpcManage->FindActor(objectId);
                     }
                     break;
                 case 6:
-                    v = gFieldPartyNpcManage.FindActor(a0);
+                    actor = gFieldPartyNpcManage.FindActor(objectId);
                     break;
                 case 5:
-                    v = gFieldPartyManage.FindActor(a0);
-                    if (!v) {
-                        v = gFieldPartyManage.FindActor(a0);
+                    actor = gFieldPartyManage.FindActor(objectId);
+                    if (!actor) {
+                        actor = gFieldPartyManage.FindActor(objectId);
                     }
                     break;
                 default:
-                    v = gFieldEventActorManage.FindActor((u16) a0 | 0x40000000);
+                    actor = gFieldEventActorManage.FindActor((u16) objectId | 0x40000000);
                     break;
             }
             break;
     }
-    return (CFieldActor *) v;
+    return (CFieldActor *) actor;
 }
 
-s32 func_ov002_02118680(struct Unkov002_02119644 *a0) {
-    gFieldAuthoringEventState.RequestEventActor(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+s32 RequestEventActorSyscall(struct FieldSyscallArgs *args) {
+    gFieldAuthoringEventState.RequestEventActor(args->mArg0, args->mArg1, args->mArg2);
     return 0;
 }
 
-s32 func_ov002_0211869c(void) {
+s32 IsEventActorLoadedSyscall(void) {
     return gFieldAuthoringEventState.IsLoadPending() == 0;
 }
 
-s32 func_ov002_021186bc(s32 *a0) {
-    CActor *v1;
+s32 EnableEventActorSyscall(s32 *args) {
+    CActor *actor;
 
-    v1 = func_ov002_021183fc((*a0));
-    if (v1) {
-        v1->Enable();
+    actor = GetEventActor((*args));
+    if (actor) {
+        actor->Enable();
     }
     return 0;
 }
 
-s32 func_ov002_021186e4(s32 *a0) {
-    CActor *v1;
+s32 DisableEventActorSyscall(s32 *args) {
+    CActor *actor;
 
-    v1 = func_ov002_021183fc((*a0));
-    if (v1) {
-        v1->Disable();
+    actor = GetEventActor((*args));
+    if (actor) {
+        actor->Disable();
     }
     return 0;
 }
 
-s32 func_ov002_0211870c(struct UnkS32x3 *a0) {
-    s32 v1;
-    s32 v2;
-    CActor *v3;
+s32 SetEventActorPositionSyscall(struct UnkS32x3 *args) {
+    s32 posX;
+    s32 posY;
+    CActor *actor;
 
-    v1 = a0->mUnk_04 << 0xc;
-    v2 = a0->mUnk_08 << 0xc;
-    v3 = func_ov002_021183fc(a0->mUnk_00);
-    if (v3) {
-        v3->SetPositionXY(v1, v2);
+    posX = args->mUnk_04 << 0xc;
+    posY = args->mUnk_08 << 0xc;
+    actor = GetEventActor(args->mUnk_00);
+    if (actor) {
+        actor->SetPositionXY(posX, posY);
     }
     return 0;
 }
 
-s32 func_ov002_0211874c(struct Unkov002_02119644 *a0) {
-    s32 v2;
-    s32 v3;
-    CActor *v4;
-    s32 v1;
-    Vec2 b0;
+s32 MoveEventActorSyscall(struct FieldSyscallArgs *args) {
+    s32 posX;
+    s32 posY;
+    CActor *actor;
+    s32 frames;
+    Vec2 target;
 
-    v1 = a0->mUnk_0c;
-    v2 = a0->mUnk_04 << 0xc;
-    v3 = a0->mUnk_08 << 0xc;
-    v4 = func_ov002_021183fc(a0->mUnk_00);
-    if (v4) {
-        b0.mX = v2;
-        b0.mY = v3;
-        v4->mMover.StartMoveByFrames(&b0, v1);
+    frames = args->mArg3;
+    posX = args->mArg1 << 0xc;
+    posY = args->mArg2 << 0xc;
+    actor = GetEventActor(args->mArg0);
+    if (actor) {
+        target.mX = posX;
+        target.mY = posY;
+        actor->mMover.StartMoveByFrames(&target, frames);
     }
     return 0;
 }
 
-s32 func_ov002_0211879c(struct Vec2 *a0) {
-    s32 v1;
-    CActor *v2;
+s32 SetEventActorAnimSyscall(struct Vec2 *args) {
+    s32 animId;
+    CActor *actor;
 
-    v1 = a0->mY;
-    v2 = func_ov002_021183fc(a0->mX);
-    if (v2) {
-        v2->SetAnim(v1, 1);
+    animId = args->mY;
+    actor = GetEventActor(args->mX);
+    if (actor) {
+        actor->SetAnim(animId, 1);
     }
     return 0;
 }
 
-s32 func_ov002_021187d0(s32 *a0) {
-    CActor *v1;
+s32 GetEventActorXSyscall(s32 *args) {
+    CActor *actor;
 
-    v1 = func_ov002_021183fc((*a0));
-    if (!v1) {
+    actor = GetEventActor((*args));
+    if (!actor) {
         return 0;
     }
-    return v1->GetPosition()->mX >> 0xc;
+    return actor->GetPosition()->mX >> 0xc;
 }
 
-s32 func_ov002_02118800(s32 *a0) {
-    CActor *v1;
+s32 GetEventActorYSyscall(s32 *args) {
+    CActor *actor;
 
-    v1 = func_ov002_021183fc((*a0));
-    if (!v1) {
+    actor = GetEventActor((*args));
+    if (!actor) {
         return 0;
     }
-    return v1->GetPosition()->mY >> 0xc;
+    return actor->GetPosition()->mY >> 0xc;
 }
 
-s32 func_ov002_02118830(struct Vec2 *a0) {
-    CFieldContext *v1;
-    s32 v2;
-    s32 v3;
-    CFieldPlayer *v4;
+s32 SetPlayerPositionSyscall(struct Vec2 *args) {
+    CFieldContext *context;
+    s32 posX;
+    s32 posY;
+    CFieldPlayer *player;
 
-    v1 = gFieldContext;
-    v2 = a0->mX << 0xc;
-    v3 = a0->mY << 0xc;
-    v4 = v1->GetPlayer(-1);
-    v4->SetPositionXY(v2, v3);
+    context = gFieldContext;
+    posX = args->mX << 0xc;
+    posY = args->mY << 0xc;
+    player = context->GetPlayer(-1);
+    player->SetPositionXY(posX, posY);
     return 0;
 }
 
-s32 func_ov002_0211887c(struct UnkS32x3 *a0) {
-    CFieldContext *v1;
-    s32 v3;
-    s32 v4;
-    Mover *v5;
-    Vec2 sp0;
+s32 MovePlayerSyscall(struct UnkS32x3 *args) {
+    CFieldContext *context;
+    s32 posX;
+    s32 posY;
+    Mover *mover;
+    Vec2 target;
 
-    v1 = gFieldContext;
-    s32 v2 = a0->mUnk_08;
-    v3 = a0->mUnk_00 << 0xc;
-    v4 = a0->mUnk_04 << 0xc;
-    v5 = &v1->GetPlayer(-1)->mMover;
-    sp0.mX = v3;
-    sp0.mY = v4;
-    v5->StartMoveByFrames(&sp0, v2);
+    context = gFieldContext;
+    s32 frames = args->mUnk_08;
+    posX = args->mUnk_00 << 0xc;
+    posY = args->mUnk_04 << 0xc;
+    mover = &context->GetPlayer(-1)->mMover;
+    target.mX = posX;
+    target.mY = posY;
+    mover->StartMoveByFrames(&target, frames);
     return 0;
 }
 
-s32 func_ov002_021188d4(s32 *a0) {
-    CFieldContext *v1;
-    s32 v2;
-    CFieldPlayer *v3;
+s32 SetPlayerAnimSyscall(s32 *args) {
+    CFieldContext *context;
+    s32 animId;
+    CFieldPlayer *player;
 
-    v1 = gFieldContext;
-    v2 = *a0;
-    v3 = v1->GetPlayer(-1);
-    v3->SetAnim(v2, 1);
+    context = gFieldContext;
+    animId = *args;
+    player = context->GetPlayer(-1);
+    player->SetAnim(animId, 1);
     return 0;
 }
 
-s32 func_ov002_02118914(void) {
-    CFieldContext *v1;
-    CFieldPlayer *v2;
+s32 GetPlayerXSyscall(void) {
+    CFieldContext *context;
+    CFieldPlayer *player;
 
-    v1 = gFieldContext;
-    v2 = v1->GetPlayer(-1);
-    return v2->GetPosition()->mX >> 0xc;
+    context = gFieldContext;
+    player = context->GetPlayer(-1);
+    return player->GetPosition()->mX >> 0xc;
 }
 
-s32 func_ov002_0211894c(void) {
-    CFieldContext *v1;
-    CFieldPlayer *v2;
+s32 GetPlayerYSyscall(void) {
+    CFieldContext *context;
+    CFieldPlayer *player;
 
-    v1 = gFieldContext;
-    v2 = v1->GetPlayer(-1);
-    return v2->GetPosition()->mY >> 0xc;
+    context = gFieldContext;
+    player = context->GetPlayer(-1);
+    return player->GetPosition()->mY >> 0xc;
 }
 
-s32 func_ov002_02118984(void) {
+s32 RestoreMapSeqGroupSyscall(void) {
     gSoundManager.RestoreMapSeqGroup();
     return 0;
 }
 
-s32 func_ov002_0211899c(s32 *a0) {
-    gSoundManager.StartMapSeq(a0[0]);
+s32 StartMapSeqSyscall(s32 *args) {
+    gSoundManager.StartMapSeq(args[0]);
     return 0;
 }
 
-s32 func_ov002_021189b8(void) {
+s32 StoreSeqSyscall(void) {
     gSoundManager.StoreSeq();
     return 0;
 }
 
-s32 func_ov002_021189d0(void) {
+s32 ClearStoredSeqSyscall(void) {
     gSoundManager.ClearStoredSeq();
     return 0;
 }
 
-s32 func_ov002_021189e8(s32 *a0) {
-    gSoundManager.LoadSeqGroupTwin(a0[0]);
+s32 LoadSeqGroupTwinSyscall(s32 *args) {
+    gSoundManager.LoadSeqGroupTwin(args[0]);
     return 0;
 }
 
-s32 func_ov002_02118a04(s32 *a0) {
-    gSoundManager.StartSeq(a0[0], a0[1]);
+s32 StartSeqTwinSyscall(s32 *args) {
+    gSoundManager.StartSeq(args[0], args[1]);
     return 0;
 }
 
-s32 func_ov002_02118a20(s32 *a0) {
-    gSoundManager.StopSeq(a0[0]);
+s32 StopSeqTwinSyscall(s32 *args) {
+    gSoundManager.StopSeq(args[0]);
     return 0;
 }
 
-void func_ov002_02118a3c(s32 *a0) {
-    gSoundManager.IsSeqPlaying(a0[0]);
+void IsSeqPlayingSyscall(s32 *args) {
+    gSoundManager.IsSeqPlaying(args[0]);
 }
 
-s32 func_ov002_02118a54(s32 *a0) {
-    gSoundManager.SetSeqTempoRatio(a0[0]);
+s32 SetSeqTempoRatioSyscall(s32 *args) {
+    gSoundManager.SetSeqTempoRatio(args[0]);
     return 0;
 }
 
-s32 func_ov002_02118a70(s32 *a0) {
-    gSoundManager.SetSeqVolume(a0[0]);
+s32 SetSeqVolumeSyscall(s32 *args) {
+    gSoundManager.SetSeqVolume(args[0]);
     return 0;
 }
 
-s32 func_ov002_02118a8c(s32 *a0) {
-    gSoundManager.LoadGroup(a0[0]);
+s32 LoadSoundGroupSyscall(s32 *args) {
+    gSoundManager.LoadGroup(args[0]);
     return 0;
 }
 
-s32 func_ov002_02118aa8(s32 *a0) {
-    gSoundManager.StartSeqArc(a0[0]);
+s32 StartSeqArcSyscall(s32 *args) {
+    gSoundManager.StartSeqArc(args[0]);
     return 0;
 }
 
-s32 func_ov002_02118ac4(s32 *a0) {
-    gSoundManager.StartSeqArcWithVolume(a0[0], a0[1]);
+s32 StartSeqArcWithVolumeSyscall(s32 *args) {
+    gSoundManager.StartSeqArcWithVolume(args[0], args[1]);
     return 0;
 }
 
-s32 func_ov002_02118ae0(s32 *a0) {
-    gSoundManager.StopSeqArc(a0[0], a0[1]);
+s32 StopSeqArcSyscall(s32 *args) {
+    gSoundManager.StopSeqArc(args[0], args[1]);
     return 0;
 }
 
-s32 func_ov002_02118afc(s32 *a0) {
-    gSoundManager.StartStreamTwin(a0[0], a0[1]);
+s32 StartStreamTwinSyscall(s32 *args) {
+    gSoundManager.StartStreamTwin(args[0], args[1]);
     return 0;
 }
 
-s32 func_ov002_02118b18(s32 *a0) {
-    gSoundManager.StartStream(a0[0], a0[1]);
+s32 StartStreamSyscall(s32 *args) {
+    gSoundManager.StartStream(args[0], args[1]);
     return 0;
 }
 
-s32 func_ov002_02118b34(s32 *a0) {
-    gSoundManager.StopStream(a0[0]);
+s32 StopStreamSyscall(s32 *args) {
+    gSoundManager.StopStream(args[0]);
     return 0;
 }
 
-s32 func_ov002_02118b50(s32 *a0) {
-    gSoundManager.func_02021d0c(a0[0]);
+s32 func_ov002_02118b50(s32 *args) {
+    gSoundManager.func_02021d0c(args[0]);
     return 0;
 }
 
-s32 func_ov002_02118b6c(s32 *a0) {
-    gSoundManager.StartSeqArc(a0[0]);
+s32 StartSeqArcTwinSyscall(s32 *args) {
+    gSoundManager.StartSeqArc(args[0]);
     return 0;
 }
 
-s32 func_ov002_02118b88(s32 *a0) {
-    gSoundManager.StopSeqArc(a0[0], a0[1]);
+s32 StopSeqArcTwinSyscall(s32 *args) {
+    gSoundManager.StopSeqArc(args[0], args[1]);
     return 0;
 }
 
-s32 func_ov002_02118ba4(void) {
+s32 SaveSeqSyscall(void) {
     gSoundManager.SaveSeq();
     return 0;
 }
 
-s32 func_ov002_02118bbc(s32 *a0) {
+s32 StartSavedSeqSyscall(s32 *args) {
     gSoundManager.LoadSavedSeqGroup();
-    gSoundManager.StartSavedSeq(*a0);
+    gSoundManager.StartSavedSeq(*args);
     return 0;
 }
 
-s32 func_ov002_02118be4(void) {
+s32 NopFieldSyscall36(void) {
     return 0;
 }
 
-s32 func_ov002_02118bec(void) {
+s32 NopFieldSyscall37(void) {
     return 0;
 }
 
-s32 func_ov002_02118bf4(void) {
+s32 LoadStoredSeqGroupSyscall(void) {
     gSoundManager.LoadStoredSeqGroup();
     return 0;
 }
 
-s32 func_ov002_02118c0c(s32 *a0) {
-    gSoundManager.StartStoredSeq(a0[0]);
+s32 StartStoredSeqSyscall(s32 *args) {
+    gSoundManager.StartStoredSeq(args[0]);
     return 0;
 }
 
-void func_ov002_02118c28(void) {
+void HasStoredSeqSyscall(void) {
     gSoundManager.HasStoredSeq();
 }
 
-s32 func_ov002_02118c3c(s32 *a0) {
+s32 RestartFieldSeqSyscall(s32 *args) {
     if (gSoundManager.func_02021c0c() == 1) {
         gSoundManager.func_02021bd0(0);
     } else if (gSoundManager.HasStoredSeq() == 1) {
         gSoundManager.LoadStoredSeqGroup();
-        gSoundManager.StartStoredSeq(*a0);
+        gSoundManager.StartStoredSeq(*args);
     } else {
         gSoundManager.RestoreMapSeqGroup();
-        gSoundManager.StartMapSeq(*a0);
+        gSoundManager.StartMapSeq(*args);
     }
     return 0;
 }
 
-s32 func_ov002_02118cac(struct Vec2 *a0) {
-    gMessageWindow.SetName(a0->mX, a0->mY);
+s32 SetMessageNameTwinSyscall(struct Vec2 *args) {
+    gMessageWindow.SetName(args->mX, args->mY);
     return 0;
 }
 
-s32 func_ov002_02118cc8(struct Unkov002_02119644 *a0) {
-    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 0);
+s32 StartFieldBottomMessageSyscall(struct FieldSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mArg0, args->mArg1, args->mArg2, 1, 0, 1, 1, 0);
     return 0;
 }
 
-s32 func_ov002_02118d04(struct Unkov002_02119644 *a0) {
-    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 1, 1, 1, 0);
+s32 StartFieldBottomTwinSyscall(struct FieldSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mArg0, args->mArg1, args->mArg2, 1, 1, 1, 1, 0);
     return 0;
 }
 
-s32 func_ov002_02118d44(struct Unkov002_02119644 *a0) {
-    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 2, 1, 1, 0);
+s32 StartFieldBottomOtherTwinSyscall(struct FieldSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mArg0, args->mArg1, args->mArg2, 1, 2, 1, 1, 0);
     return 0;
 }

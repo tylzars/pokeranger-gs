@@ -3,49 +3,49 @@
 #include "unk_plain_types.h"
 #include "types.h"
 
-struct Unkov002_0211b700;
+struct SignRegisterSyscallArgs;
 
 struct Unk01ff8050B;
 
-void func_ov002_0211b408(void);
-s32 func_ov002_0211b574(char **a0);
-s32 func_ov002_0211b670(void);
-s32 func_ov002_0211b7f0(s32 *a0);
-void func_ov002_0211bb00(void);
-s32 func_ov002_0211bc44(void);
-s32 func_ov002_0211bc4c(void);
-s32 func_ov002_0211bc54(void);
-s32 func_ov002_0211bc5c(void);
-void func_ov002_0211bc64(void);
-s32 func_ov002_0211bd8c(void);
-s32 func_ov002_0211bdb4(struct Vec2 *a0);
-s32 func_ov002_0211be38(void);
-s32 func_ov002_0211be40(void);
+void GetSignScoreSyscall(void);
+s32 RequestScriptFunctionSyscall(char **args);
+s32 NopFieldSyscall228(void);
+s32 ShowPokemonUpperScreenSyscall(s32 *args);
+void IsAbsorbChangePendingSyscall(void);
+s32 NopFieldSyscall239(void);
+s32 NopFieldSyscall240(void);
+s32 NopFieldSyscall241(void);
+s32 NopFieldSyscall242(void);
+void GetPartyCountSyscall(void);
+s32 NopFieldSyscall246(void);
+s32 GetPartyObjectIdSyscall(struct Vec2 *args);
+s32 NopFieldSyscall249(void);
+s32 NopFieldSyscall250(void);
 s32 func_ov002_0211be48(void);
-s32 func_ov002_0211be6c(void);
-s32 func_ov002_0211be74(void);
-s32 func_ov002_0211be7c(s32 *a0);
-s32 func_ov002_0211bf00(s32 *a0);
+s32 NopFieldSyscall252(void);
+s32 NopFieldSyscall253(void);
+s32 SuspendPokemonStateSyscall(s32 *args);
+s32 ResumePokemonStateSyscall(s32 *args);
 s32 func_ov002_0211bf7c(void);
 s32 func_ov002_0211bfa0(void);
 
 /* script system calls */
-s32 func_ov002_0211b41c(void);
-s32 func_ov002_0211b464(void);
-s32 func_ov002_0211b4ac(s32 *a0);
-s32 func_ov002_0211b4e4(char **a0);
-s32 func_ov002_0211b534(char **a0);
-s32 func_ov002_0211b590(void);
-s32 func_ov002_0211b618(void);
-s32 func_ov002_0211b678(void);
-s32 func_ov002_0211b700(struct Unkov002_0211b700 *a0);
-s32 func_ov002_0211b778(struct Unkov002_0211b700 *a0);
-s32 func_ov002_0211b850(void);
-s32 func_ov002_0211b88c(void);
-s32 func_ov002_0211b954(s32 *a0);
-s32 func_ov002_0211ba40(void);
-s32 func_ov002_0211bb14(s32 *a0);
-s32 func_ov002_0211bc7c(s32 *a0);
-s32 func_ov002_0211bce4(s32 *a0);
-s32 func_ov002_0211bd94(void);
-s32 func_ov002_0211bfc4(void);
+s32 ShowPlayerIconSyscall(void);
+s32 HidePlayerIconSyscall(void);
+s32 RequestDoubleScreenSceneSyscall(s32 *args);
+s32 RequestStylerCustomSceneSyscall(char **args);
+s32 RequestNameEntrySceneSyscall(char **args);
+s32 CheckBrowserCapturedTotalSyscall(void);
+s32 CheckQuestValueTotalSyscall(void);
+s32 CheckBrowserState6TotalSyscall(void);
+s32 StartSignRegisterSyscall(struct SignRegisterSyscallArgs *args);
+s32 StartSignRegisterNoFadeSyscall(struct SignRegisterSyscallArgs *args);
+s32 HidePartySyscall(void);
+s32 ShowPartySyscall(void);
+s32 AbsorbPartySyscall(s32 *args);
+s32 AbsorbWholePartySyscall(void);
+s32 ReleaseAbsorbedPartySyscall(s32 *args);
+s32 CountPartyPokemonByIdSyscall(s32 *args);
+s32 HasPartyObjectSyscall(s32 *args);
+s32 GetShowsPartnerSyscall(void);
+s32 GetShowsPartnerTwinSyscall(void);

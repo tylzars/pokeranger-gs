@@ -699,7 +699,7 @@ void *CCommuContext::GetState(s32 stateId) {
         case 0x19:
             return &gCommuFieldAuthoringEventState;
         case 0x1a:
-            return &data_ov002_0212cf00;
+            return &gCommuWaitingRoomState;
         default:
             return NULL;
     }

@@ -59,7 +59,7 @@ class CFieldPlayer;
 class CMultiPlayCaptureInfo;
 class CMultiPlayQuestExperience;
 class CActor;
-struct Unkov002_02117a58Y;
+struct ReleaseSceneActor;
 class CSkyState;
 class CSkyContext;
 class CStaffrollContext;
@@ -992,27 +992,38 @@ public:
     virtual void func_v14();
 };
 
-struct Unkov002_02117a58Y {
-    /* 0 */ CActor *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct ReleaseSceneActor {
+    /* 0 */ CActor *mSlotActor;
+    /* 4 */ s32 mAnimIndex;
     /* 8 */ s32 mUnk_08;
-    /* c */ u16 mUnk_0c;
-    /* e */ u16 mUnk_0e;
+    /* c */ u16 mSlotAngle;
+    /* e */ u16 mBrowserNumber;
 };
 
+// CReleaseScene.mState
+#define RELEASE_STATE_SELECT 0
+#define RELEASE_STATE_RECOVER_CHOICE 2
+#define RELEASE_STATE_START_LEAVING 3
+#define RELEASE_STATE_LEAVING 4
+#define RELEASE_STATE_FADE_OUT 5
+#define RELEASE_STATE_RECOVER_EFFECT 6
+// CReleaseScene.mLeaveSteps
+#define RELEASE_LEAVE_STEP_NONE 0
+#define RELEASE_LEAVE_STEP_RUN 1
+#define RELEASE_LEAVE_STEP_JUMP 2
 class CReleaseScene : public CScene {
 public:
     CReleaseScene();
-    void func_ov002_0211734c();
-    void func_ov002_021173e8();
-    void func_ov002_021175d4();
-    void func_ov002_021172d0();
-    s32 func_ov002_02117838();
-    s32 func_ov002_0211791c();
-    void func_ov002_02117a58();
-    void func_ov002_02117d90();
-    void func_ov002_02118040();
-    void func_ov002_021180a8();
+    void CreatePokemonActors();
+    void CountPartyPokemon();
+    void UpdatePokemonTouch();
+    void ResetActors();
+    BOOL IsReleaseButtonPressed();
+    BOOL IsBackPressed();
+    void CreateUiActors();
+    void UpdateRowSelection();
+    void StartLeaving();
+    void UpdateLeaving();
     virtual ~CReleaseScene();
     virtual s32 func_v2();
     virtual void func_v3();
@@ -1022,28 +1033,28 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    void func_ov002_02117438(s32 a1, s32 a2, PokeParam *a3);
-    struct ActorData *func_ov002_02117598(s32 a1, s32 a2);
-    void func_ov002_02117c34(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 func_ov002_02117e00(s32 a1);
-    s32 func_ov002_02117f20(s32 a1);
+    void CreatePokemonActor(s32 a1, s32 a2, PokeParam *a3);
+    struct ActorData *FindOrLoadActorData(s32 a1, s32 a2);
+    void CreateUiActor(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 GetSlotX(s32 a1);
+    s32 GetSlotY(s32 a1);
 
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ s32 mUnk_18;
-    /* 001c */ s32 mUnk_1c;
-    /* 0020 */ s32 mUnk_20;
-    /* 0024 */ s32 mUnk_24[8];
-    /* 0044 */ s32 mUnk_44[8];
-    /* 0064 */ MenuManager mUnk_64;
-    /* 23ec */ PartyList mUnk_23ec;
-    /* 2534 */ s32 mUnk_2534[8];
-    /* 2554 */ s32 mUnk_2554[8];
-    /* 2574 */ struct Vec2 mUnk_2574;
-    /* 257c */ CActorDataManage mUnk_257c;
-    /* 25b4 */ struct ActorData *mUnk_25b4[13];
-    /* 25e8 */ CActorManage mUnk_25e8;
-    /* 25fc */ struct Unkov002_02117a58Y mUnk_25fc[28];
+    /* 0010 */ s32 mState;
+    /* 0014 */ s32 mLeavingCount;
+    /* 0018 */ s32 mSlotCount;
+    /* 001c */ s32 mPartyCount;
+    /* 0020 */ s32 mSelectedCount;
+    /* 0024 */ s32 mSelectedObjectIds[8];
+    /* 0044 */ s32 mPokemonIds[8];
+    /* 0064 */ MenuManager mMenuManager;
+    /* 23ec */ PartyList mPartyList;
+    /* 2534 */ s32 mLeaveSteps[8];
+    /* 2554 */ s32 mLeaveTimers[8];
+    /* 2574 */ struct Vec2 mLeaveOrigin;
+    /* 257c */ CActorDataManage mActorDataManage;
+    /* 25b4 */ struct ActorData *mActorData[13];
+    /* 25e8 */ CActorManage mActorManage;
+    /* 25fc */ struct ReleaseSceneActor mActors[28];
 };
 
 class CSkyGameScene : public CScene {

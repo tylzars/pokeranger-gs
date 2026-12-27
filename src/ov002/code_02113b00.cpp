@@ -151,7 +151,7 @@ void CCommuWaitingRoom::LoadResource() {
     mCommuDataManager = gCommuDataManager;
     gCommuData.mUnk_1199 = 1;
     mUnk_14 = gFieldContext;
-    mUnk_10 = (CFieldState *) &data_ov002_0212cf00;
+    mUnk_10 = (CFieldState *) &gCommuWaitingRoomState;
     mUnk_14->mStateId = 26;
     Unk02113de0 sceneData;
     MIi_CpuClearFast(0, &sceneData, sizeof(sceneData));
