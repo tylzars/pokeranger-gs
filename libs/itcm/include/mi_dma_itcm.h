@@ -2,9 +2,9 @@
 
 #include "types.h"
 #include "code_0206ef2c.h"
+#include "registers.h"
 
 // Registers this module reads and writes.
-#define reg_MI_DMA0SAD (*(vu32 *) 0x040000b0)
 
 #define DMA_BASE 0x040000b0
 

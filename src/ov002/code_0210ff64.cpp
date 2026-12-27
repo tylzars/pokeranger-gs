@@ -158,7 +158,7 @@ void CCommuContext::ShowNormalUpperScreen(BOOL isImmediate) {}
 // non-matching: regs, order
 void CCommuContext::UpdateWarpPoints(s32 frameStep) {
     CCommuWarpPoint *warpPoint;
-    CCommuDataManager *commuDataManager = (CCommuDataManager *) gCommuDataManager;
+    CCommuDataManager *commuDataManager = gCommuDataManager;
     CActorManage *warpPointManage = mWarpPointManage;
     s32 aid = commuDataManager->GetAid();
     ActorIterator iterator;

@@ -84,7 +84,7 @@ void CDoubleScreenContext::Term() {
     mScriptPlayer.Unload();
     mBackground.Release();
     i = 0;
-    (*(s32 *) &gCurrentDoubleScreenContext) = i;
+    gCurrentDoubleScreenContext = NULL;
     if (mMessageFileCount > 0) {
         do {
             gMessageFiles.Unload(mMessageFileIds[i]);

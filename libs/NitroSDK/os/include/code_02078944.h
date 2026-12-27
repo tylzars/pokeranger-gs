@@ -13,10 +13,6 @@
 #define MEM_REGION_SHARED 5
 #define MEM_REGION_WRAM 6
 
-#define reg_OS_TM1CNT_L (*(vu16 *) 0x04000104)
-
-#define reg_OS_TM1CNT_H (*(vu16 *) 0x04000106)
-
 typedef struct OSAlarm OSAlarm;
 
 struct OSAlarm {

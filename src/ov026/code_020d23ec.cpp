@@ -572,11 +572,11 @@ void CMultiPlayQuestDictionaryScene::SetPageRange() {
     s32 openedId = mOpenedId;
 
     if (mListKind == DICTIONARY_LIST_ENTRY) {
-        s32 *pages = (s32 *) gDictionaryEntryPages;
+        const s32 *pages = gDictionaryEntryPages;
         mFirstPageIndex = pages[openedId * 2];
         mLastPageIndex = pages[openedId * 2 + 1];
     } else {
-        s32 *pages = (s32 *) gDictionaryQuestPages;
+        const s32 *pages = gDictionaryQuestPages;
         mFirstPageIndex = pages[openedId * 2];
         mLastPageIndex = pages[openedId * 2 + 1];
     }

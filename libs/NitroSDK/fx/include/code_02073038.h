@@ -38,8 +38,6 @@ s32 GX_HBlankIntr(s32 enable);
 
 #define GX_DISPCNT_KEEP_MASK 0xfff0fff0 // everything except the display mode and BG mode
 
-#define reg_GX_DISPSTAT (*(vu16 *) 0x04000004)
-
 #define GX_DISPSTAT_VBLANK_IRQ 0x0008
 
 #ifdef __cplusplus

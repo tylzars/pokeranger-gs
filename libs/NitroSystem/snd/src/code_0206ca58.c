@@ -95,9 +95,9 @@ s32 CountSeqPlayersBySeqNo(s32 seqNo) {
             break;
         default:
             do {
-                seqType = *(u16 *) ((u8 *) player + 0x34);
+                seqType = ((NNSSndSeqPlayer *) player)->mSeqType;
                 if (seqType == 1) {
-                    playerSeqNo = *(u16 *) ((u8 *) player + 0x38);
+                    playerSeqNo = ((NNSSndSeqPlayer *) player)->mSeqNo;
                     if (playerSeqNo == seqNo) {
                         count++;
                     }

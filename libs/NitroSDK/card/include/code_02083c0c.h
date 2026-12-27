@@ -7,6 +7,7 @@
 #include "code_020781a8.h"
 #include "code_02068e10.h"
 #include "code_0206ef2c.h"
+#include "registers.h"
 
 #define CARD_ROMCNT_DATA_READY 0x800000
 
@@ -19,8 +20,6 @@
 #define ACCESS_FLAG_STOP_REQUESTED 0x40
 
 #define CARD_IRQ_MASK 0x80000
-
-#define reg_MI_MCCNT1 (*(vu32 *) 0x040001a4)
 
 #define CARD_ROMCNT_BUSY 0x80000000
 

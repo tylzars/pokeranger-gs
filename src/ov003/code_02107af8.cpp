@@ -152,7 +152,7 @@ void CSkyCaptureAfterState::Proc(CSkyContext *context, s32 frames) {
                 pos.mY = 0x78000;
                 upper->ChangeScreen(SKY_UPPER_SCREEN_FREE_FLIGHT);
             } else {
-                *(Vec2 *) &pos = ctx->mPlayer.mFadeInEndPos;
+                pos = ctx->mPlayer.mFadeInEndPos;
                 if (ctx->mMapFileId != 0) {
                     upper->ChangeScreen(SKY_UPPER_SCREEN_FREE_MAP);
                 } else {

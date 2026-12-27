@@ -12,7 +12,7 @@ void G3i_OrthoW_(fx32 top, fx32 bottom, fx32 left, fx32 right, fx32 nearPlane, f
     }
     MTX_OrthoW(top, bottom, left, right, nearPlane, farPlane, scaleW, mtx);
     if (draw) {
-        reg_G3X_MTX_MODE = G3X_MTXMODE_PROJECTION;
+        reg_G3_MTX_MODE = G3X_MTXMODE_PROJECTION;
         G3_LoadMtx44(mtx);
     }
 }

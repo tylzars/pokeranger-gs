@@ -9,17 +9,17 @@ void GXi_NopClearFifo128_(volatile void *fifo);
 // clear color, depth, fog and BG0 registers, clears the tables and sets the default polygon attributes.
 void G3X_Init(void) {
     G3X_ClearFifo();
-    reg_G3X_END_VTXS = 0;
+    reg_G3_END_VTXS = 0;
     while (reg_G3X_GXSTAT & G3X_GXSTAT_BUSY) {
     }
-    reg_GX_DISP3DCNT = 0;
+    reg_G3X_DISP3DCNT = 0;
     reg_G3X_GXSTAT = 0;
     reg_G2_BG0OFS = 0;
-    reg_GX_DISP3DCNT |= 0x2000;
-    reg_GX_DISP3DCNT |= 0x1000;
-    reg_GX_DISP3DCNT &= ~0x3002;
-    reg_GX_DISP3DCNT = (u16) ((reg_GX_DISP3DCNT & ~0x3000) | 0x10);
-    reg_GX_DISP3DCNT &= 0xcffb;
+    reg_G3X_DISP3DCNT |= 0x2000;
+    reg_G3X_DISP3DCNT |= 0x1000;
+    reg_G3X_DISP3DCNT &= ~0x3002;
+    reg_G3X_DISP3DCNT = (u16) ((reg_G3X_DISP3DCNT & ~0x3000) | 0x10);
+    reg_G3X_DISP3DCNT &= 0xcffb;
     reg_G3X_GXSTAT |= G3X_GXSTAT_ERROR_CLEAR;
     reg_G3X_GXSTAT = (reg_G3X_GXSTAT & ~0xc0000000) | 0x80000000;
     G3X_InitMtxStack();
@@ -41,8 +41,8 @@ void G3X_Reset(void) {
     while (reg_G3X_GXSTAT & G3X_GXSTAT_BUSY) {
     }
     reg_G3X_GXSTAT |= G3X_GXSTAT_ERROR_CLEAR;
-    reg_GX_DISP3DCNT |= 0x2000;
-    reg_GX_DISP3DCNT |= 0x1000;
+    reg_G3X_DISP3DCNT |= 0x2000;
+    reg_G3X_DISP3DCNT |= 0x1000;
     G3X_ResetMtxStack();
     reg_G3_POLYGON_ATTR = 0x1f0080;
     reg_G3_TEXIMAGE_PARAM = 0;
@@ -66,16 +66,16 @@ void G3X_InitMtxStack(void) {
     }
     while (G3X_GetMtxStackLevelPJ(&pj) != 0) {
     }
-    reg_G3X_MTX_MODE = 3;
-    reg_G3X_MTX_IDENTITY = 0;
-    reg_G3X_MTX_MODE = 0;
+    reg_G3_MTX_MODE = 3;
+    reg_G3_MTX_IDENTITY = 0;
+    reg_G3_MTX_MODE = 0;
     if (pj != 0) {
-        reg_G3X_MTX_POP = pj;
+        reg_G3_MTX_POP = pj;
     }
-    reg_G3X_MTX_IDENTITY = 0;
-    reg_G3X_MTX_MODE = 2;
-    reg_G3X_MTX_POP = positionLevel;
-    reg_G3X_MTX_IDENTITY = 0;
+    reg_G3_MTX_IDENTITY = 0;
+    reg_G3_MTX_MODE = 2;
+    reg_G3_MTX_POP = positionLevel;
+    reg_G3_MTX_IDENTITY = 0;
 }
 
 // As G3X_InitMtxStack, except that the projection matrix does not get the identity matrix.
@@ -87,15 +87,15 @@ void G3X_ResetMtxStack(void) {
     }
     while (G3X_GetMtxStackLevelPJ(&pj) != 0) {
     }
-    reg_G3X_MTX_MODE = 3;
-    reg_G3X_MTX_IDENTITY = 0;
-    reg_G3X_MTX_MODE = 0;
+    reg_G3_MTX_MODE = 3;
+    reg_G3_MTX_IDENTITY = 0;
+    reg_G3_MTX_MODE = 0;
     if (pj != 0) {
-        reg_G3X_MTX_POP = pj;
+        reg_G3_MTX_POP = pj;
     }
-    reg_G3X_MTX_MODE = 2;
-    reg_G3X_MTX_POP = positionLevel;
-    reg_G3X_MTX_IDENTITY = 0;
+    reg_G3_MTX_MODE = 2;
+    reg_G3_MTX_POP = positionLevel;
+    reg_G3_MTX_IDENTITY = 0;
 }
 
 void G3X_SetClearColor(int rgb, int alpha, int depth, int polygonID, BOOL fog) {

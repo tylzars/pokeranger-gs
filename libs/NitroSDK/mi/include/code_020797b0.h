@@ -2,8 +2,7 @@
 
 #include "types.h"
 #include "code_020793dc.h"
-
-#define reg_MI_DMA0CNT (*(vu32 *) 0x040000b8)
+#include "registers.h"
 
 #ifdef __cplusplus
 extern "C" {

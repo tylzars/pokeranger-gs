@@ -6,6 +6,7 @@
 #include "os_reset.h"
 #include "code_02068e10.h"
 #include "code_0206ef2c.h"
+#include "registers.h"
 
 #define TEST_BIT(v, n) (((1 << (n)) & (v)) != 0)
 
@@ -23,13 +24,6 @@
     (FILE_STAT_BUSY | FS_FILE_CANCEL_REQUESTED | FILE_STAT_SYNC | FILE_STAT_ASYNC | FILE_STAT_STARTED)
 
 // Registers this module reads and writes.
-#define reg_PXI_SUBPINTF (*(vu16 *) 0x04000180)
-
-#define reg_PXI_SUBP_FIFO_CNT (*(vu16 *) 0x04000184)
-
-#define reg_PXI_SEND_FIFO (*(vu32 *) 0x04000188)
-
-#define reg_PXI_RECV_FIFO (*(vu32 *) 0x04100000)
 
 #define IPCFIFOCNT_SEND_FULL 0x0002
 

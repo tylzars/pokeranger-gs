@@ -6,8 +6,6 @@
 
 typedef u64 OSTick;
 
-#define reg_OS_TM0CNT_H (*(vu16 *) 0x04000102)
-
 #ifdef __cplusplus
 extern "C" {
 #endif

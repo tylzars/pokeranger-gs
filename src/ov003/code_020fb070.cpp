@@ -147,10 +147,10 @@ BOOL CCaptureResultState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
                             gSoundManager.StartSeqArc(SE_CAP_YES_01);
                             context->mResultBonus.mIsMenuReleaseRequested = TRUE;
                             gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
-                            LoadBinaryFile((u8 *) &mObjFiles + 0x38, 0xa55);
-                            LoadBinaryFile((u8 *) &mObjFiles + 0x54, 0xa56);
-                            LoadBinaryFile(&mObjFiles, 0xa57);
-                            LoadBinaryFile((u8 *) &mObjFiles + 0x1c, 0xa58);
+                            LoadBinaryFile(&mObjFiles.mCellFile, 0xa55);
+                            LoadBinaryFile(&mObjFiles.mAnimFile, 0xa56);
+                            LoadBinaryFile(&mObjFiles.mCharFile, 0xa57);
+                            LoadBinaryFile(&mObjFiles.mPaletteFile, 0xa58);
                             mCell.ResetDrawParams();
                             mState = 1;
                             mStateFrames = 0;

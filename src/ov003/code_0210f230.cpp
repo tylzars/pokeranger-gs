@@ -46,7 +46,7 @@ static inline void SetEffectWorldPosition(CSkyEnvEffect *effect, struct Vec3 pos
 void CSkyEnvEffect::UpdatePositionAndAlpha() {
     s32 depth;
     CSkyContext *context = gCurrentSkyContext;
-    struct Vec3 pos __attribute__((aligned(4))) = *(Vec3 *) &mWorldPosition;
+    struct Vec3 pos __attribute__((aligned(4))) = mWorldPosition;
     u16 turnAngle = context->mEnvEffectManage->mAngle;
 
     if (turnAngle != 0) {

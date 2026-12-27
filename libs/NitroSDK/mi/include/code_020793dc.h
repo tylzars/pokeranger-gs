@@ -3,13 +3,12 @@
 #include "types.h"
 #include "code_02075ff8.h"
 #include "code_0206ef2c.h"
+#include "registers.h"
 
 #define MI_DMA_IF_ENABLE 0x40000000
 
 // Control word of the 1-unit transfer written to DMA 0 after a stop.
 #define MI_DMA0_DUMMY_CNT 0x81400001
-
-#define reg_GX_VRAMCNT_WRAM (*(vu8 *) 0x04000247)
 
 #define MI_DMA_BASE 0x4000000
 

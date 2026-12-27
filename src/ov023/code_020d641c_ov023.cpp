@@ -93,7 +93,7 @@ void CWaterPlayer::Update(s32 frames) {
     icon = &mIcon;
     icon->Update(frames);
     if (mFlags & WATER_PLAYER_ICON_REQUESTED) {
-        *&mFlags = (*(volatile u32 *) &mFlags & ~WATER_PLAYER_ICON_REQUESTED) | WATER_PLAYER_ICON_SHOWN;
+        mFlags = (*(volatile u32 *) &mFlags & ~WATER_PLAYER_ICON_REQUESTED) | WATER_PLAYER_ICON_SHOWN;
     }
     hitEffect = &mHitEffect;
     if (hitEffect->mEnabled) {

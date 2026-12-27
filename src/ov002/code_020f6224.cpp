@@ -436,7 +436,7 @@ void CFieldActor::SetShadowScale(s32 width, s32 height) {
 
 void CFieldActorManage::Draw() {
     CFieldContext *context = gFieldContext;
-    Vec2 pos = *(Vec2 *) &context->mCamera.mCenter.mX;
+    Vec2 pos = context->mCamera.mCenter;
     if (mActors == NULL) {
         return;
     }
