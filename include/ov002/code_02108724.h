@@ -5,16 +5,7 @@
 #include "main/code_02060000.h"
 #include "ov002/code_02105db8.h"
 
-struct Unk02016538;
 struct ObjFiles;
-struct Unk02062474;
-struct Unk020bd31c;
-struct Unkov004_022b32c4;
-struct Unkov027_020e24ec;
-struct Unkov027_020e2664;
-struct Unkov027_020e348c;
-struct Unkov027_020e8294;
-struct Unkov027_020e8de0;
 
 class CFieldUpperPokemon : public CUpperScreenBase {
 public:
@@ -67,60 +58,4 @@ public:
     /* 2474 */ s32 mTargetFieldMoveKind;
     /* 2478 */ s32 mTargetFieldMoveLevel;
     /* 247c */ s32 mTargetPokemonCount;
-};
-
-struct Unkov027_020e24ec {
-    /* 000 */ struct Unk02016538 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-};
-
-struct Unkov027_020e2664 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk02062474 *mUnk_08;
-    /* 0c */ struct Unk02016538 *mUnk_0c;
-    /* 10 */ struct Unk020bd31c *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unkov027_020e348c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk02062474 *mUnk_08;
-    /* 0c */ struct Unk02016538 *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
-
-struct Unkov027_020e8294 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk02062474 *mUnk_08;
-    /* 0c */ struct Unk02016538 *mUnk_0c;
-    /* 10 */ struct Unk020bd31c *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
-
-struct Unkov027_020e8de0 {
-    /* 000 */ u16 mUnk_00;
-    /* 002 */ u8 pad_02[0x84a];
-    /* 84c */ s32 mUnk_84c[25];
-    /* 8b0 */ u16 mUnk_8b0;
-    /* 8b2 */ u8 pad_8b2[0x2];
-    /* 8b4 */ s32 mUnk_8b4;
-    /* 8b8 */ u8 pad_8b8[0x4];
-    /* 8bc */ s32 mUnk_8bc;
-    /* 8c0 */ s32 mUnk_8c0;
-    /* 8c4 */ u8 pad_8c4[0x10];
-    /* 8d4 */ s32 mUnk_8d4;
-    /* 8d8 */ s32 mUnk_8d8;
-    /* 8dc */ s32 mUnk_8dc;
-    /* 8e0 */ s32 mUnk_8e0;
-    /* 8e4 */ s32 mUnk_8e4;
-    /* 8e8 */ s32 mUnk_8e8;
-    /* 8ec */ struct Unkov004_022b32c4 *mUnk_8ec;
-    /* 8f0 */ struct Unk02062474 *mUnk_8f0;
-    /* 8f4 */ s32 mUnk_8f4;
 };

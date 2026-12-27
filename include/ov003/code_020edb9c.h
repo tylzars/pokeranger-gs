@@ -119,8 +119,6 @@ struct CapturedEffect {
     /* 535 */ u8 pad_535[0x3];
 };
 
-struct Unk020108b8;
-
 /* the data record of a pokemon */
 struct CapturePokemonParam {
     /* 00 */ s32 mFlagBits;

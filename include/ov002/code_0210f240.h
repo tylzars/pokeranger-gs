@@ -5,4 +5,3 @@
 #include "ov002/code_020dbab8.h"
 
 class CFieldUpper;
-struct Unkov002_02126138;

@@ -5,7 +5,6 @@
 
 class CFieldWildPokemon;
 
-struct Unk020108b8;
 struct PokemonActKindSyscallArgs;
 struct PokemonAngleSyscallArgs;
 struct PokemonValueSyscallArgs;

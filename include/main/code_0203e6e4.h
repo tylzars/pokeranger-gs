@@ -40,12 +40,8 @@ struct CG2DCell;
 class CRenderer;
 struct Camera;
 struct ActorData;
-struct Unk0201620cY;
-struct Unk02016538;
 struct ObjFiles;
-struct Unk02046dac;
 struct CommuChunkTransfer;
-struct Unk02062474;
 struct Unk020a1e78;
 class CActor;
 class CCommuDataManager;
@@ -68,16 +64,12 @@ class CWaterContext;
 class CWaterState;
 class CSingleDigitCounter;
 class CDoubleDigitCounter;
-struct Unkov026_020d099cA;
 struct TwoButtonPrompt;
 struct PlayerSexes;
 class CDemoState;
 class CSignMemoInputState;
 
 class CDoubleScreenContext;
-struct Unk02046dac {
-    /* 0 */ s32 mUnk_00[4];
-};
 // States of CommuChunkTransfer::mState
 #define CHUNK_TRANSFER_WAIT 0
 #define CHUNK_TRANSFER_SEND 2

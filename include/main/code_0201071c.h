@@ -6,7 +6,6 @@
 
 #include "main/code_0200fbcc.h"
 
-struct Unk020108b8;
 struct ActorSaveState;
 struct Unk02010a20V;
 struct Unk02010a20W;

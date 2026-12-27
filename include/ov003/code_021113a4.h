@@ -10,9 +10,7 @@ class CSkyActor;
 class CSkyEnemyObject;
 class CSkyEnvEffectManage;
 struct Unk020a1e78;
-struct Unk02057ec8E;
 class CSkyEnemyObject;
-struct Unk02057ec8D;
 struct Unkov003_021118c8Z;
 struct Vec3;
 
@@ -51,9 +49,6 @@ public:
 struct Unkov003_021118c8Z {
     /* 0 */ s32 mUnk_00[3];
 };
-
-struct Unkov003_02100a38;
-struct Unkov003_0211c94c;
 
 #include "ov003/code_020d55cc.h"
 #include "ov003/code_0210aa8c.h"

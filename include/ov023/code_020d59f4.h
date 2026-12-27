@@ -2,8 +2,6 @@
 
 #include "types.h"
 
-struct Unk020108b8;
-
 class CWaterActor;
 
 class CWaterEnemyObject;

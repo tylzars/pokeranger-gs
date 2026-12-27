@@ -10,7 +10,6 @@
 #include "ov003/code_020edb9c.h"
 
 struct Unk01ff8050B;
-struct Unk0200e61cY;
 struct ActorSaveState;
 struct ScriptBlock;
 class CActorEffectPokemonSkill;

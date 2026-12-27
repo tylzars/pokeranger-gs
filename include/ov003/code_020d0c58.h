@@ -8,10 +8,8 @@
 #include "ov003/code_020edb9c.h"
 
 struct Unk01ff8050B;
-struct Unk0204f2c4;
 class CCaptureContext;
 struct CaptureCommand;
-struct Unkov003_020d1634;
 class CCapturePokemon;
 union CaptureCommandArgs;
 
@@ -92,12 +90,6 @@ struct CaptureCommand {
     /* 1 */ u8 mCommand;
     /* 2 */ u8 pad_02[0x2];
     /* 4 */ union CaptureCommandArgs mArgs;
-};
-
-struct Unkov003_020d1634 {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01[0x15];
-    /* 16 */ u16 mUnk_16;
 };
 
 struct CaptureLoadBuffer {

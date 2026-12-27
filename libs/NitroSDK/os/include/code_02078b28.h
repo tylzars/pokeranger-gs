@@ -4,7 +4,6 @@
 #include "code_02078ce0.h"
 #include "code_02078b38.h"
 
-struct Unk02078a5c;
 struct VAlarmState;
 #ifdef __cplusplus
 extern "C" {

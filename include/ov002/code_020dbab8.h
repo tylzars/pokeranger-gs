@@ -12,7 +12,6 @@
 #include "ov002/code_020d9e58.h"
 #include "main/code_020646d4.h"
 
-struct Unk02001fa4;
 struct Unk020a1e78;
 class CFieldTargetObject;
 class CPokemonSkill;

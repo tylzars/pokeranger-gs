@@ -6,25 +6,6 @@
 
 struct Unk01ff8050B;
 struct ActorData;
-struct Unk02016538;
-struct Unk02062474;
 class CMultiPlayQuestSelectMemberScene;
 class CMultiPlayQuestExperience;
 class CDoubleDigitCounter;
-struct Unkov026_020d099cA;
-
-struct Unk02062474 {
-    /* 0000 */ struct Unk01ff8050B *mUnk_00;
-    /* 0004 */ u8 pad_04[0xc];
-    /* 0010 */ struct Unk02016538 mUnk_10;
-    /* 253c */ CMultiPlayQuestExperience mUnk_253c;
-    /* 25c0 */ s32 mUnk_25c0;
-    /* 25c4 */ s32 mUnk_25c4;
-    /* 25c8 */ CDoubleDigitCounter *mUnk_25c8;
-    /* 25cc */ struct Unkov026_020d099cA *mUnk_25cc;
-    /* 25d0 */ struct ActorData *mUnk_25d0;
-    /* 25d4 */ s32 mUnk_25d4;
-    /* 25d8 */ s32 mUnk_25d8;
-    /* 25dc */ s32 mUnk_25dc;
-    /* 25e0 */ u8 mUnk_25e0;
-};

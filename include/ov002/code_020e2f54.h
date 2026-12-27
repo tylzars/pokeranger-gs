@@ -77,17 +77,4 @@ public:
     /* 4 */ u8 pad_04[0x8];
 };
 
-struct Unkov003_02113da0_2 : public Unk02057ec8D {
-    /* 1d4 */ u8 mUnk_1d4[0x94];
-    /* 268 */ s32 mUnk_268;
-    /* 26c */ s32 mUnk_26c;
-    /* 270 */ u8 pad_270[0x4];
-    /* 274 */ s32 mUnk_274[8];
-    /* 294 */ s32 mUnk_294;
-    /* 298 */ u8 pad_298[0x188];
-    /* 420 */ s32 mUnk_420;
-    /* 424 */ s32 mUnk_424;
-    /* 428 */ s32 mUnk_428;
-};
-
 void func_ov002_020e38b0(void);

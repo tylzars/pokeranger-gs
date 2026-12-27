@@ -5,5 +5,4 @@
 
 struct Unk01ff8050B;
 struct LoadedMessageFile;
-struct Unk020161dc;
 class CRangerNetScene;

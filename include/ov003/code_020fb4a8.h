@@ -8,9 +8,7 @@
 #include "main/code_0200b4c0.h"
 #include "ov003/code_020d00c0_ov003.h"
 #include "main/code_0200910c.h"
-struct Unk02057ec8D;
 
-struct Unk02057ec8E;
 class CCaptureResultState;
 class CCaptureAddBrowserState;
 class CCaptureContext;
@@ -42,24 +40,4 @@ public:
     /* 01c */ ObjFiles mObjFiles;
     /* 094 */ CG2DCell mCell;
     /* 11c */ COBJText *mText;
-};
-
-struct Unk02013730_21 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
 };

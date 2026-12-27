@@ -4,7 +4,6 @@
 #include "types.h"
 #include "ov003/code_020d55cc.h"
 
-struct Unk02001fa4;
 class CCaptureUpperResultScreen;
 struct CaptureLevelUpValues;
 class CCapturePlayer;

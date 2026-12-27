@@ -11,9 +11,7 @@
 class CCommuContext;
 
 struct Unk01ff8050B;
-struct Unk020114d4;
 struct CommuChunkTransfer;
-struct Unk0204f2c4;
 class CCommuWarpPoint;
 
 class CCommuFieldPartnerPokemonState : public CFieldPartnerPokemonState {

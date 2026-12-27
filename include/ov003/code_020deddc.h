@@ -6,5 +6,3 @@
 
 class CCapturePlayer;
 class CSkyCapturePlayer;
-
-struct Unk020b617c;

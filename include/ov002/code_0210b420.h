@@ -6,7 +6,6 @@
 #include "ov002/code_021006d4.h"
 
 struct Vec2;
-struct Unk020bd31c;
 
 struct UnkStruct_0210b5bcB {
     /* 000 */ CFieldCompanionState mUnk_00;

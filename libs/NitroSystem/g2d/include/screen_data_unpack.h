@@ -18,8 +18,6 @@ typedef struct NNSG2dBinaryBlockHeader {
     /* 04 */ u32 mSize;
 } NNSG2dBinaryBlockHeader;
 
-struct Unk0200bb78Y;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -11,63 +11,11 @@ class CFieldContext;
 
 struct FieldManageCapacities;
 struct Unk01ff8050B;
-struct Unk02001fa4;
 struct Unk0200bb78;
 struct Unk020a1e78;
-struct Unkov002_020d4140D;
-struct Unkov002_020dcee0;
-struct Unkov002_020ea54cB;
-struct Unkov002_02126138;
 struct SkyCamera;
 class CDoubleDigitCounter;
 struct CFieldActorManage;
-struct Unkov026_020d099cA;
-struct Unkov026_020e6290;
-
-struct Unk02001fa4 {
-    /* 00 */ struct Unk020a1e78 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Unkov002_02126138 mUnk_1c;
-};
-
-struct Unkov002_020d4140D {
-    /* 0 */ struct Unk0200bb78 mUnk_00[1];
-};
-
-struct Unkov002_020dcee0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4f];
-    /* 53 */ u8 mUnk_53;
-};
-
-struct Unkov002_020ea54cB {
-    /* 000 */ u8 mUnk_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x110];
-    /* 120 */ s32 mUnk_120;
-    /* 124 */ u8 pad_124[0x10];
-};
-
-struct Unkov026_020d099cA {
-    /* 00 */ struct Unkov026_020e6290 *mUnk_00;
-    /* 04 */ CDoubleDigitCounter *mUnk_04;
-    /* 08 */ CDoubleDigitCounter *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unkov026_020e6290 {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 (*mUnk_04)(...);
-};
 
 class CFieldPartyManage *GetPartyManage(void);
 class CFieldPartyNpcManage *GetPartyNpcManage(void);

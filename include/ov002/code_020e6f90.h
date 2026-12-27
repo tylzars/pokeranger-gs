@@ -6,5 +6,4 @@
 #include "ov002/code_020d7cb4.h"
 #include "ov002/code_020e58f0.h"
 
-struct Unk02012934;
 class CFieldPartyNpc;

@@ -5,7 +5,6 @@
 #include "main/code_02055f40.h"
 
 class CCommuPokemon;
-struct Unk020bd31c;
 class CCommuDataManager;
 class CFieldWildPokemon;
 class CCommuPokemonManage;

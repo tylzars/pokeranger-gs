@@ -12,11 +12,7 @@ struct Unk01ff8050B;
 struct ReadFileArgs;
 struct AcfArchive;
 struct Unk0200bb78;
-struct Unk0207bb44;
-struct Unk0207d1bc;
-struct Unk0207d590;
 struct Unk020a2310;
-struct Unk020b7c7c;
 class CBinaryFileLoadManage;
 class CBinaryFile;
 
@@ -39,22 +35,6 @@ struct ReadFileArgs {
     /* 4 */ void *mDest;
     /* 8 */ s32 mSize;
     /* c */ s32 mReadResult;
-};
-
-struct Unk0207d590 {
-    /* 00 */ struct Unk0207bb44 *mUnk_00;
-    /* 04 */ struct Unk0207d590 *mUnk_04;
-    /* 08 */ struct Unk0207d1bc *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 mUnk_18[0xc];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
 };
 
 struct UncompStream {
@@ -102,33 +82,6 @@ struct Unk0200bb78 {
     /* 1a */ u16 mUnk_1a;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-};
-
-struct Unk0207bb44 {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ struct Unk0207d590 *mUnk_04;
-};
-
-struct Unk0207d1bc {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ u8 mUnk_0c[0x8];
-    /* 14 */ u8 mUnk_14[0x8];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x4];
-    /* 24 */ struct Unk0207d590 *mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ u8 pad_4c[0x4];
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 (*mUnk_54)(...);
-    /* 58 */ s32 mUnk_58;
 };
 
 struct Unk020a2310 {

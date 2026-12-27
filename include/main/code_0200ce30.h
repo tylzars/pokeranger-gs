@@ -19,13 +19,6 @@ class CNCLRFile;
 class CNCERFile;
 class CNSCRFile;
 class CNANRFile;
-struct Unkov003_020e7e10Z;
-
-struct Unkov003_020e7e10Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 mUnk_04;
-    /* 5 */ u8 pad_05[0x3];
-};
 
 struct DrawableView {
     /* 0 */ struct Unk01ff8050B *mFuncs;

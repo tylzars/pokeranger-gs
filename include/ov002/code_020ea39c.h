@@ -6,4 +6,3 @@
 class CActor;
 class CFieldActor;
 class CFieldPokemon;
-struct Unkov002_020ea6c4;

@@ -3,7 +3,6 @@
 #include "types.h"
 
 struct ScriptBlock;
-struct Unk020bd31c;
 class CFieldWildPokemon;
 
 #include "main/code_02003060.h"

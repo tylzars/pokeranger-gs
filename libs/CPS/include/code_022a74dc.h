@@ -4,8 +4,6 @@
 
 struct CPSSoc;
 
-struct Unkov004_022a74dc;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

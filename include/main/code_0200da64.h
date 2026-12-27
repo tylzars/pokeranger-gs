@@ -19,7 +19,6 @@ struct Unk01ff8050B;
 struct SceneCallbacks;
 class CScene;
 struct GameSystemParams;
-struct Unk0200e61cY;
 class CActorDataManage;
 struct ActorDataRequest;
 struct ActorData;

@@ -22,7 +22,6 @@
 class IDrawableListener;
 struct Unk01ff8050B;
 class CDemoScene;
-struct Unkov002_02126138;
 class CDemoColorFilter;
 struct DemoLargeBmpMapHeader;
 struct DemoLargeBmpMapBuffer;

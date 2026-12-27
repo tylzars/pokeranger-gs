@@ -11,7 +11,6 @@
 class MenuManager;
 struct Unk01ff8050B;
 struct LoadedMessageFile;
-struct Unk0201620cY;
 struct PaletteFiles;
 
 extern struct PaletteFiles gPaletteFiles;

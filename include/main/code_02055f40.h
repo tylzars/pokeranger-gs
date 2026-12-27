@@ -16,30 +16,11 @@ struct Unk01ff8050B;
 struct ActorSaveState;
 struct Vec2;
 class CActorEffectPokemonSkill;
-struct Unk02056f20;
 struct SkillEffectRecord;
-struct Unk020b7c7c;
 struct Unkov002_020fe7dcC;
 struct Unkov002_020fe91cU;
 struct ActorData;
 struct CFieldPokemonScriptManage;
-
-struct Unk02056f20 {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0xa0];
-    /* 0a8 */ s32 mUnk_a8;
-    /* 0ac */ u8 pad_ac[0x128];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ u8 pad_1e4[0x2];
-    /* 1e6 */ u8 mUnk_1e6;
-    /* 1e7 */ u8 mUnk_1e7;
-    /* 1e8 */ u8 pad_1e8[0x89];
-    /* 271 */ u8 mUnk_271;
-};
 
 struct SkillEffectRecord {
     /* 00 */ s32 mStartDuration;

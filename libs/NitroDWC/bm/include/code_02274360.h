@@ -17,8 +17,6 @@ BOOL WriteNvramEntriesWithCrc16(struct NvramPages *pages);
 }
 #endif
 
-struct Unkov011_02169d6c;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

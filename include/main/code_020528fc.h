@@ -12,7 +12,6 @@ struct ScriptBlock;
 
 class IDrawableListener;
 class CLineBase;
-struct Unk02053168D;
 struct Segment;
 class CCaptureCircle;
 struct Unk01ff8050B;

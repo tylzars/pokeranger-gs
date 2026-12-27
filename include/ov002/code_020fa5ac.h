@@ -5,8 +5,6 @@
 #include "main/code_0200910c.h"
 #include "main/code_02055f40.h"
 
-struct Unk020108b8;
-
 class CFieldPokemon;
 
 struct Unk01ff8050B;

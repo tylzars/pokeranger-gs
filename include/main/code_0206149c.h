@@ -3,29 +3,9 @@
 #include "types.h"
 #include "main/code_0203e6e4.h"
 
-struct Unk0201620cY;
-struct Unk0201620cZ;
 struct CapturePokemonEntry;
 struct CaptureData;
 struct CaptureOutcome;
-
-struct Unk0201620cZ {
-    /* 000 */ s32 pad_00[1014];
-    /* fd8 */ s32 mUnk_fd8;
-    /* fdc */ s32 *mUnk_fdc;
-    /* fe0 */ s32 pad_fe0[37];
-};
-
-struct Unk0201620cY {
-    /* 0000 */ s32 pad_00[157];
-    /* 0274 */ s32 mUnk_274;
-    /* 0278 */ s32 mUnk_278;
-    /* 027c */ struct Unk0201620cZ mUnk_27c;
-    /* 12f0 */ s32 pad_12f0[1055];
-    /* 236c */ s32 (*mUnk_236c)(...);
-    /* 2370 */ s32 (*mUnk_2370)(...);
-    /* 2374 */ s32 (*mUnk_2374)(...);
-};
 
 struct CapturePokemonEntry {
     /* 0 */ s32 mUnk_00;

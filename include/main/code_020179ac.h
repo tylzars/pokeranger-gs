@@ -13,150 +13,15 @@
 #include "main/code_0201ab68.h"
 
 struct Unk01ff8050B;
-struct Unk02016538;
-struct Unk02016e8c;
 struct MenuChunk;
 struct ScreenCopy;
-struct Unk0201b7f8;
 struct ScrollList;
 struct Unk020a1e78;
 class SoundManager;
-struct Unk020bd31c;
 class CSingleDigitCounter;
 class CDoubleDigitCounter;
 class CTripleDigitCounter;
 struct CMultiPlayPartnerInfo;
-struct Unkov026_020de274;
-struct Unk02057ec8E;
-struct Unkov026_020e1f38;
-struct Unkov027_020dec64C;
-struct Unkov027_020e24ec;
-struct Unkov027_020e2664;
-struct Unkov027_020e348c;
-struct Unkov027_020e8294;
-struct Unkov027_020e8de0;
-
-struct Unk02016e8c {
-    /* 0 */ class CMenu *mUnk_00;
-    /* 4 */ u8 pad_04[0x1070];
-};
-
-struct Unkov027_020dec64C {
-    /* 0000 */ u8 pad_00[0xe9c];
-    /* 0e9c */ struct Unk02016e8c mUnk_e9c[1];
-    /* 1f10 */ class CMenu *mUnk_1f10;
-    /* 1f14 */ u8 pad_1f14[0x90];
-    /* 1fa4 */ struct Unk0201b7f8 *mUnk_1fa4;
-    /* 1fa8 */ u8 pad_1fa8[0x20];
-    /* 1fc8 */ struct Unk020bd31c *mUnk_1fc8;
-    /* 1fcc */ SoundManager *mUnk_1fcc;
-    /* 1fd0 */ s32 mUnk_1fd0;
-    /* 1fd4 */ u8 pad_1fd4[0x18];
-    /* 1fec */ s32 mUnk_1fec;
-    /* 1ff0 */ u8 pad_1ff0[0x4];
-    /* 1ff4 */ s32 mUnk_1ff4;
-    /* 1ff8 */ s32 mUnk_1ff8;
-    /* 1ffc */ s32 mUnk_1ffc;
-    /* 2000 */ struct Deque mUnk_2000;
-};
-
-struct Unkov026_020de274 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk02016538 *mUnk_04;
-    /* 08 */ struct Unk020bd31c *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Vec2 mUnk_1c[8];
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68[6];
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ u8 pad_84[0x8];
-    /* 8c */ s32 mUnk_8c[9];
-    /* b0 */ s32 mUnk_b0;
-    /* b4 */ s32 mUnk_b4;
-};
-
-struct Unkov026_020e1f38 {
-    /* 0000 */ u8 pad_00[0x3c];
-    /* 003c */ Mover mUnk_3c;
-    /* 007c */ s32 mUnk_7c;
-    /* 0080 */ s32 mUnk_80;
-    /* 0084 */ s32 mUnk_84;
-    /* 0088 */ u8 pad_88[0x24];
-    /* 00ac */ s32 mUnk_ac;
-    /* 00b0 */ u16 mUnk_b0;
-    /* 00b2 */ u8 pad_b2[0x2];
-    /* 00b4 */ s32 mUnk_b4;
-    /* 00b8 */ s32 mUnk_b8;
-    /* 00bc */ s32 mUnk_bc;
-    /* 00c0 */ u8 pad_c0[0x8];
-    /* 00c8 */ s32 mUnk_c8;
-    /* 00cc */ u8 pad_cc[0x4];
-    /* 00d0 */ s32 mUnk_d0;
-    /* 00d4 */ struct Unk02057ec8E mUnk_d4;
-    /* 0160 */ u8 pad_160[0x78];
-    /* 01d8 */ s32 mUnk_1d8;
-    /* 01dc */ s32 mUnk_1dc;
-    /* 01e0 */ s32 mUnk_1e0;
-    /* 01e4 */ u8 pad_1e4[0x4];
-    /* 01e8 */ s32 mUnk_1e8;
-    /* 01ec */ s32 mUnk_1ec;
-    /* 01f0 */ s32 mUnk_1f0;
-    /* 01f4 */ s32 mUnk_1f4;
-    /* 01f8 */ s32 mUnk_1f8;
-    /* 01fc */ s32 mUnk_1fc;
-    /* 0200 */ s32 mUnk_200;
-    /* 0204 */ u8 pad_204[0x148];
-    /* 034c */ struct Unkov027_020dec64C mUnk_34c;
-    /* 2364 */ struct Unkov027_020e24ec *mUnk_2364;
-    /* 2368 */ s32 mUnk_2368;
-    /* 236c */ s32 mUnk_236c;
-    /* 2370 */ s32 mUnk_2370;
-    /* 2374 */ s32 mUnk_2374;
-    /* 2378 */ struct Unkov027_020e2664 *mUnk_2378;
-    /* 237c */ struct Unkov027_020e348c *mUnk_237c;
-    /* 2380 */ s32 mUnk_2380;
-    /* 2384 */ struct Unkov027_020e24ec *mUnk_2384;
-    /* 2388 */ struct Unkov027_020e8294 *mUnk_2388;
-    /* 238c */ s32 mUnk_238c;
-    /* 2390 */ s32 mUnk_2390;
-    /* 2394 */ s32 mUnk_2394;
-    /* 2398 */ struct Unkov027_020e8de0 *mUnk_2398;
-    /* 239c */ s32 mUnk_239c;
-    /* 23a0 */ s32 mUnk_23a0;
-    /* 23a4 */ s32 mUnk_23a4;
-    /* 23a8 */ struct Unk01ff8050B **mUnk_23a8[7];
-    /* 23c4 */ s32 mUnk_23c4;
-    /* 23c8 */ s32 mUnk_23c8;
-    /* 23cc */ s32 mUnk_23cc;
-    /* 23d0 */ s32 mUnk_23d0;
-    /* 23d4 */ s32 mUnk_23d4;
-    /* 23d8 */ s32 mUnk_23d8;
-    /* 23dc */ s32 mUnk_23dc;
-    /* 23e0 */ s32 mUnk_23e0;
-    /* 23e4 */ s32 mUnk_23e4;
-    /* 23e8 */ s32 mUnk_23e8;
-    /* 23ec */ s32 mUnk_23ec;
-    /* 23f0 */ u8 pad_23f0[0x10];
-    /* 2400 */ struct Unkov026_020de274 mUnk_2400;
-};
-
-struct Unk02016538 {
-    /* 00 */ struct Unk020a1e78 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 mUnk_20[0x54];
-    /* 74 */ struct Unkov026_020e1f38 mUnk_74;
-};
 
 struct MenuChunk {
     /* 0 */ s32 mTag;

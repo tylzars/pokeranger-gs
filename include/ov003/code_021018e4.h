@@ -27,7 +27,6 @@
 
 class IDrawableListener;
 struct TexturePaletteView;
-struct Unk020b617c_52;
 struct Unk01ff8050B;
 struct LoadedMessageFile;
 struct LoadedMessageFile;

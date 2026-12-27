@@ -13,5 +13,3 @@ struct SkyCamera;
 class CActorDataManage;
 
 void InitSkyPlayer(CSkyPlayer *a0, SkyCamera *camera, CActorDataManage *actorDataManage);
-
-struct Unkov003_021044a0B;

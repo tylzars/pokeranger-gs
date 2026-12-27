@@ -7,7 +7,6 @@
 #include "ov002/code_020e8ff8.h"
 
 struct FieldEnemyStateManage;
-struct Unk020bd31c;
 
 class CFieldPartyAbsorbState : public CFieldState {
 public:

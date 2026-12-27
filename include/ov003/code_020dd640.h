@@ -16,7 +16,6 @@ struct ActorData;
 struct NumberActors;
 struct CaptureComboCounter;
 struct Unk020a1e78;
-struct Unk020bd31c;
 class CCapturePlayer;
 class CCaptureStylerLine;
 class CCaptureCircle;
@@ -285,5 +284,3 @@ struct PokeAssistData {
     /* 0 */ s32 pad_00[3];
     /* c */ u8 mDurationSeconds;
 };
-
-struct Unk020b617c;

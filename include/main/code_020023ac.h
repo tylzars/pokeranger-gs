@@ -13,7 +13,6 @@ struct Unk0200bb78;
 struct Unk0201406c;
 struct Unk0207a2f0;
 struct Unk0207a2f0B;
-struct Unk0207d590;
 struct UncompReadBuffer;
 class CBinaryFileLoadManage;
 

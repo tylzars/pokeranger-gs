@@ -10,7 +10,6 @@
 class CCaptureScene;
 
 struct Unk01ff8050B;
-struct Unk020b7c7c;
 class CActor;
 class CCaptureContext;
 class CCaptureCommandManage;

@@ -3,9 +3,6 @@
 #include "types.h"
 #include "code_0206af0c.h"
 
-struct Unk0206bab4X;
-struct Unk0206bab4Z;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

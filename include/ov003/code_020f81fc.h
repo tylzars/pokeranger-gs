@@ -14,7 +14,6 @@ class CCaptureActorDataManage;
 struct CapturedEffect;
 struct CPokemonSkillScriptManage;
 struct CapturePokemonSkillSet;
-struct Unkov003_020f8770;
 struct CaptureCommuNotice;
 struct CapturePokemonExtraSkill;
 struct CapturePokemonSkillManage;

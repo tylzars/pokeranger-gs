@@ -22,7 +22,6 @@ class CFieldWildPokemon;
 
 class CCommuDataManager;
 class CCommuPokemon;
-struct Unk020bd31c;
 class CCommuFieldState : public CFieldNormalStateBase {
 public:
     CCommuFieldState();

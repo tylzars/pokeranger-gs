@@ -11,8 +11,6 @@ class CActor;
 struct WaterShotRequest;
 struct ActorData;
 struct Unk020a1e78;
-struct Unk02057ec8D;
-struct Unk02057ec8E;
 
 // WaterShotParams.mKind
 #define WATER_SHOT_KIND_STRAIGHT 0

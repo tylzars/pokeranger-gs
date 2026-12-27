@@ -27,17 +27,10 @@ class CFieldContext;
 
 struct Unk01ff8050B;
 struct AcfHeader;
-struct Unk02057ec8D;
 class COBJText;
 class CTextBase;
 struct LargeBmpMapObject;
 struct Unk020a1e78;
-struct Unkov003_021159bcA;
-struct Unk02057ec8E;
-struct Unkov009_020d2ae8;
-struct Unkov009_020d2ae8B;
-struct Unkov009_020d2ae8C;
-struct Unkov009_020d2ae8D;
 
 class CMenuComponent;
 
@@ -251,31 +244,6 @@ public:
     /* d4 */ s32 mMoveYPerFrame;
     /* d8 */ s32 mMoveTimer;
     /* dc */ s32 mMoveDelayTimer;
-};
-
-struct Unkov003_021159bcA : public Unk02057ec8D {
-    /* 1d4 */ struct Unk02057ec8D mUnk_1d4;
-};
-
-struct Unkov009_020d2ae8C {
-    /* 00 */ u8 pad_00[0x30];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 pad_38[0x4];
-};
-
-struct Unkov009_020d2ae8 {
-    /* 0 */ struct Unkov009_020d2ae8C mUnk_00[1];
-};
-
-struct Unkov009_020d2ae8D {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x1c];
-};
-
-struct Unkov009_020d2ae8B {
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ struct Unkov009_020d2ae8D mUnk_0c[1];
 };
 
 #ifdef __cplusplus

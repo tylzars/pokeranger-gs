@@ -81,8 +81,6 @@ int WMi_CheckStateEx(int paramNum, ...);
 #include "code_02085048.h"
 #include "code_02085794.h"
 
-struct Unk02084bb8D;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
