@@ -399,7 +399,7 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
             }
             break;
     }
-    CActorManage::func_v6(a2);
+    CActorManage::UpdateActors(a2);
 }
 
 void CCaptureBeforeState::func_v3() {
@@ -536,7 +536,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
     s32 d;
 
     mUnk_28.Init(8);
-    CActorManage::func_v3(20);
+    CActorManage::InitActors(20);
     for (s32 i = 0; i < 20; i++) {
         ((&(CActorManage &) *this))->AddActor(NULL, 1);
     }

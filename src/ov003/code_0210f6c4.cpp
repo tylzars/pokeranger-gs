@@ -42,7 +42,7 @@
 #include "fx_mtx44.h"
 #include "ov003/code_0210eac0_types.h"
 
-CActor *CSkyEnemyObjectManage::func_v8() {
+CActor *CSkyEnemyObjectManage::CreateActor() {
     return new CSkyEnemyObject;
 }
 
@@ -72,7 +72,7 @@ void CSkyEnemyObjectManage::func_ov003_0210f6e0(Unkov003_02122cd8 *a1) {
     }
 }
 
-void CSkyEnemyObjectManage::func_v6(s32 a1) {
+void CSkyEnemyObjectManage::UpdateActors(s32 a1) {
     u32 v1;
     CActor *v2;
     CActor *v3;

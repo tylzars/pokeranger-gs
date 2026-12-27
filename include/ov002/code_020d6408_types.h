@@ -685,7 +685,7 @@ class CActorEffectManage : public CActorManage {
 public:
     CActorEffectManage();
     virtual ~CActorEffectManage();
-    virtual CActor *func_v8();
+    virtual CActor *CreateActor();
     virtual CActorEffect *AddEffect(s32 a1);
 };
 
@@ -693,9 +693,9 @@ class CFieldActorEffectManage : public CActorEffectManage {
 public:
     CFieldActorEffectManage();
     virtual ~CFieldActorEffectManage() {}
-    virtual void func_v3(s32 a);
+    virtual void InitActors(s32 a);
     virtual void ReleaseActors();
-    virtual void func_v6(s32 a);
+    virtual void UpdateActors(s32 a);
     virtual void func_v3();
     virtual CActorEffect *AddEffect(s32 a);
     void SetUpdating(CActorEffect *a1, s32 a2);

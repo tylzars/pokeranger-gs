@@ -694,7 +694,7 @@ CActorManage::~CActorManage() {
     ReleaseActors();
 }
 
-void CActorManage::func_v3(s32 capacity) {
+void CActorManage::InitActors(s32 capacity) {
     s32 wordCount;
     s32 i;
 
@@ -757,7 +757,7 @@ CActor *CActorManage::AddActor(CActor *actor, s32 isOwned) {
     for (u32 i = 0; i < capacity; i++) {
         if (!actors[i]) {
             if (!actor) {
-                mActors[i] = func_v8();
+                mActors[i] = CreateActor();
             } else {
                 actors[i] = actor;
                 actor->Reset();
@@ -775,7 +775,7 @@ CActor *CActorManage::AddActor(CActor *actor, s32 isOwned) {
     return result;
 }
 
-void CActorManage::func_v5(CActor *actor) {
+void CActorManage::RemoveActor(CActor *actor) {
     s32 word;
     s32 i;
     CActor *current;
@@ -825,11 +825,11 @@ void CActorManage::RemoveAllActors() {
     mActorCount = 0;
 }
 
-CActor *CActorManage::func_v8() {
+CActor *CActorManage::CreateActor() {
     return new CActor;
 }
 
-void CActorManage::func_v6(s32 elapsed) {
+void CActorManage::UpdateActors(s32 elapsed) {
     u32 i;
     CActor *actor;
 

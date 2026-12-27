@@ -166,7 +166,7 @@ void FieldButtonManage::Update(CFieldContext *context) {
     manage->mListHead = NULL;
 }
 
-CActor *CFieldTargetObjectManage::func_v8() {
+CActor *CFieldTargetObjectManage::CreateActor() {
     return new CFieldTargetObject();
 }
 
@@ -311,7 +311,7 @@ void CFieldTargetObjectManage::UpdateLocally(s32 frames, CFieldContext *context,
             }
         }
     }
-    func_v6(frames);
+    UpdateActors(frames);
 }
 
 void CFieldTargetObject::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {}
@@ -328,7 +328,7 @@ void CFieldTargetObjectManage::UpdateFromCommuStates(s32 frames, CFieldContext *
             }
         }
     }
-    func_v6(frames);
+    UpdateActors(frames);
 }
 
 void CFieldTargetObject::UpdateFromCommuState(CFieldContext *context, s32 commuState, CCommuDataManager *commuData) {}

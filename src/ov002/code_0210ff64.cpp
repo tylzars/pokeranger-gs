@@ -406,10 +406,10 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
     }
 }
 
-CActor *CCommuPlayerManage::func_v8() {
+CActor *CCommuPlayerManage::CreateActor() {
     return new CCommuPlayer();
 }
 
-void CCommuPlayerManage::func_v6(s32 elapsedFrames) {}
+void CCommuPlayerManage::UpdateActors(s32 elapsedFrames) {}
 
 CCommuPlayerManage gCommuPlayerManage;

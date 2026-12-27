@@ -115,8 +115,8 @@ public:
     void func_ov003_0210ee24();
     void func_ov003_0210ee84();
     virtual ~CSkyEnvEffectManage() {}
-    virtual void func_v6(s32 a1);
-    virtual CActor *func_v8();
+    virtual void UpdateActors(s32 a1);
+    virtual CActor *CreateActor();
     void func_ov003_0210f1c0();
     void func_ov003_0210ef20();
     void func_ov003_0210f150();

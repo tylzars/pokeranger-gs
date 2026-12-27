@@ -20,7 +20,7 @@ public:
 class CFieldEventActorManage : public CActorManage {
 public:
     virtual ~CFieldEventActorManage() {}
-    virtual CActor *func_v8();
+    virtual CActor *CreateActor();
     class CFieldActor *AddActor(CActor *actor, s32 isOwned) {
         return (class CFieldActor *) CActorManage::AddActor(actor, isOwned);
     }

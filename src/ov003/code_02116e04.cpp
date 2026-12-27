@@ -107,7 +107,7 @@ void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
     data_ov003_0211e234->func_ov003_020d0958(this);
     mUnk_564.Init(0x10);
     data_ov003_0211e228->func_ov003_020f8228(&mUnk_564);
-    data_ov003_0211e22c->func_v3(8);
+    data_ov003_0211e22c->InitActors(8);
     data_ov003_0211e230->func_ov003_020e461c(1, 1, this);
     gCapturePokemonTable.Init();
     gCapturePokemonTable.Load(1);
@@ -154,7 +154,7 @@ void CSkyCaptureContext::func_v5(s32 a1) {
     }
     if ((v2 & 0x100000) != 0) {
         v4 = data_ov003_0211e22c;
-        v4->func_v6(a1);
+        v4->UpdateActors(a1);
         data_ov003_0211e228->func_ov003_020f8378(a1);
     }
     v5 = &mUnk_388;

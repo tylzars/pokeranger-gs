@@ -254,8 +254,8 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 0x10;
             break;
         case 0x10:
-            gFieldEventActorManage.func_v5(mActors[0]);
-            gFieldEventActorManage.func_v5(mActors[1]);
+            gFieldEventActorManage.RemoveActor(mActors[0]);
+            gFieldEventActorManage.RemoveActor(mActors[1]);
             context->mStateDataManage.DeleteAllData();
             mState = 0x11;
             break;

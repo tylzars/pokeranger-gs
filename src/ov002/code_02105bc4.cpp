@@ -48,7 +48,7 @@ s32 FieldMapScript::RunProc() {
     return mRunner.RunNamedFunction((mScript.GetScriptBlock()), gProcFunctionName, 0);
 }
 
-CActor *CFieldNpcManage::func_v8() {
+CActor *CFieldNpcManage::CreateActor() {
     new CFieldNpc();
 }
 

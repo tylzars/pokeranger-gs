@@ -24,7 +24,7 @@ CActorEffectManage::CActorEffectManage() {}
 
 CActorEffectManage::~CActorEffectManage() {}
 
-CActor *CActorEffectManage::func_v8() {
+CActor *CActorEffectManage::CreateActor() {
     return new CActorEffect;
 }
 

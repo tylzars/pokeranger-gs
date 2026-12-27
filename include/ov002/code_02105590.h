@@ -13,7 +13,7 @@ struct FieldEventRect;
 class CFieldNpcManage : public CFieldActorManage {
 public:
     virtual ~CFieldNpcManage() {}
-    virtual CActor *func_v8();
+    virtual CActor *CreateActor();
 };
 
 // FieldEventRect.mState

@@ -288,7 +288,7 @@ s32 CSignScene::func_v2() {
         }
         mUnk_5a38->mAlpha = a;
     }
-    mUnk_5a24.func_v6(1);
+    mUnk_5a24.UpdateActors(1);
     if (mUnk_5900 == 0) {
         if (mUnk_591c == 5) {
             if (mUnk_5904 > 0) {
@@ -679,7 +679,7 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
     mUnk_59e0.Release();
     mUnk_59e0.Init(0x20);
     v2 = &mUnk_5a24;
-    v2->func_v3(0x20);
+    v2->InitActors(0x20);
     MI_CpuFill8(&mUnk_5a18, 0, 0xc);
     MI_CpuFill8(&mUnk_5a38, 0, 0x18);
     mUnk_5a18 = func_ov007_020d1d9c(sp0.mUnk_00.mUnk_00[0], -1);

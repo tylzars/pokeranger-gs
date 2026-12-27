@@ -27,9 +27,9 @@ public:
     s32 UpdatePartyActors(s32 a1);
     void ArrangeAround(struct Vec2 *a1);
     BOOL IsPathBlocked(Vec2 *a1, Vec2 *a2, s32 a3, Vec2 *a4, s32 a5);
-    virtual void func_v5(CActor *a1);
-    virtual void func_v6(s32 a1);
-    virtual CActor *func_v8();
+    virtual void RemoveActor(CActor *a1);
+    virtual void UpdateActors(s32 a1);
+    virtual CActor *CreateActor();
     static class CFieldPokemon *Next(ActorIterator *it) {
         return (class CFieldPokemon *) it->Next();
     }
@@ -58,8 +58,8 @@ class CFieldPartyNpc;
 class CFieldPartyNpcManage : public CActorManage {
 public:
     CFieldPartyNpcManage() {}
-    virtual void func_v6(s32 a1);
-    virtual CActor *func_v8();
+    virtual void UpdateActors(s32 a1);
+    virtual CActor *CreateActor();
     void PlaceAt(struct Vec2 *a1);
     s32 ArrangeAround(struct Vec2 *a1);
     void SetFollowTargets(CFieldPartyNpc *a1);

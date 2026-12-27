@@ -25,8 +25,8 @@ class CSkyShotObjectManage : public CActorManage {
 public:
     CSkyShotObjectManage();
     virtual ~CSkyShotObjectManage() {}
-    virtual void func_v6(s32 a1);
-    virtual CActor *func_v8();
+    virtual void UpdateActors(s32 a1);
+    virtual CActor *CreateActor();
     void func_ov003_02112084(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
     void func_ov003_02112160(s32 a1, struct Vec2 a2, struct Vec2 a3, s32 a4, s32 a5, s32 a6, s32 a7);
     s32 func_ov003_02111d68();

@@ -60,8 +60,8 @@ class CSkyEnemyObjectManage : public CActorManage {
 public:
     CSkyEnemyObjectManage() : mUnk_14(-1) {}
     virtual ~CSkyEnemyObjectManage() {}
-    virtual void func_v6(s32 a1);
-    virtual CActor *func_v8();
+    virtual void UpdateActors(s32 a1);
+    virtual CActor *CreateActor();
     void func_ov003_0210f6e0(struct Unkov003_02122cd8 *a1);
     class CSkyEnemyObject *func_ov003_0210f810(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 

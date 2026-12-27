@@ -216,7 +216,7 @@ s32 CReleaseScene::func_v2() {
         gPlayerGauge->UpdateGauge(1);
         mMenuManager.Update(0x1000);
         gMessageWindow.Update();
-        mActorManage.func_v6(1);
+        mActorManage.UpdateActors(1);
         return -2;
     }
     gPlayerGauge->UpdateGauge(1);
@@ -224,7 +224,7 @@ s32 CReleaseScene::func_v2() {
     mPartyList.NopPartyList();
     UpdateRowSelection();
     gMessageWindow.Update();
-    mActorManage.func_v6(1);
+    mActorManage.UpdateActors(1);
     if (mState == RELEASE_STATE_SELECT) {
         if (IsBackPressed()) {
             if (mSlotCount == 8) {
@@ -397,7 +397,7 @@ void CReleaseScene::ResetActors() {
     mActorDataManage.Release();
     mActorDataManage.Init(0x20);
     actorManageAgain = &mActorManage;
-    actorManageAgain->func_v3(0x20);
+    actorManageAgain->InitActors(0x20);
     MI_CpuFill8(mActorData, 0, 0x34);
     MI_CpuFill8(&mActors[0], 0, 0x1c0);
 }

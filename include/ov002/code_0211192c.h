@@ -111,5 +111,5 @@ public:
 class CCommuWarpPointManage : public CActorManage {
 public:
     virtual ~CCommuWarpPointManage() {}
-    virtual CActor *func_v8();
+    virtual CActor *CreateActor();
 };

@@ -910,7 +910,7 @@ void CFieldTargetClearState::RemoveGatheredPokemon(CFieldContext *context) {
             context->GetCompanions(-1)->RemoveFollower(pokemon);
             gSaveData.RemovePartyPokemon(mPokemon[i]->mUnk_08);
             CActorManage *manager = &gFieldPartyManage;
-            manager->func_v5(mPokemon[i]);
+            manager->RemoveActor(mPokemon[i]);
             context->mPartyDataManage.DeleteData(data);
         }
         i++;

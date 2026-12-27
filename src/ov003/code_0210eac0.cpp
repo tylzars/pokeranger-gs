@@ -30,7 +30,7 @@
 
 CSkyEnvEffectManage data_ov003_02126334;
 
-CActor *CSkyEnvEffectManage::func_v8() {
+CActor *CSkyEnvEffectManage::CreateActor() {
     return new CSkyEnvEffect;
 }
 
@@ -69,7 +69,7 @@ void CSkyEnvEffectManage::func_ov003_0210ec64(CActorDataManage *a1) {
     }
 }
 
-void CSkyEnvEffectManage::func_v6(s32 a1) {
+void CSkyEnvEffectManage::UpdateActors(s32 a1) {
     s32 v1;
     s32 v2;
 
@@ -85,7 +85,7 @@ void CSkyEnvEffectManage::func_v6(s32 a1) {
             mNextSpawnDistance = v2;
         } while (v2 < 0x200000);
     }
-    CActorManage::func_v6(a1);
+    CActorManage::UpdateActors(a1);
     mAngle = 0;
     mPaletteFade.func_ov003_02102004(a1);
 }

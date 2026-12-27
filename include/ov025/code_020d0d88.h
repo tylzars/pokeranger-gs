@@ -17,8 +17,8 @@ class CDoubleScreenObjectManage : public CActorManage {
 public:
     CDoubleScreenObjectManage() : mUnk_14(-1) {}
     virtual ~CDoubleScreenObjectManage() {}
-    virtual void func_v6(s32 a1);
-    virtual CActor *func_v8();
+    virtual void UpdateActors(s32 a1);
+    virtual CActor *CreateActor();
     void func_ov025_020d1404();
     CDoubleScreenObject *func_ov025_020d1520(s32 a1, s32 a2);
 

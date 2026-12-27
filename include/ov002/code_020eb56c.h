@@ -121,7 +121,7 @@ struct CFieldActorManage : public CActorManage {
 class CFieldTargetObjectManage : public CFieldActorManage {
 public:
     virtual ~CFieldTargetObjectManage() {}
-    virtual CActor *func_v8();
+    virtual CActor *CreateActor();
     class CFieldTargetObject *GetActor(u32 a1) {
         return (class CFieldTargetObject *) CActorManage::GetActor(a1);
     }

@@ -136,7 +136,7 @@ void CFieldTeleportState::Leave(CFieldContext *context) {
         context->GetCompanions(-1)->RemoveFollower(mPokemon);
         gSaveData.RemovePartyPokemon(mPokemon->mUnk_08);
         CActorManage *manage = &gFieldPartyManage;
-        manage->func_v5(mPokemon);
+        manage->RemoveActor(mPokemon);
         context->mPartyDataManage.DeleteData(actorData);
     }
     mPokemon = NULL;

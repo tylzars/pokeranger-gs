@@ -68,7 +68,7 @@ void CTutorialManage::Setup() {
     SetSyscallPage(0xd, gTutorialSyscalls);
     SetHeap(1);
     ReleaseTutorial();
-    CActorManage::func_v3(8);
+    CActorManage::InitActors(8);
     for (i = 0; i < mCapacity; i++) {
         if (!mActors[i]) {
             if (i == 0) {
@@ -89,7 +89,7 @@ void CTutorialManage::Setup() {
     mFlags = 0;
 }
 
-void CTutorialManage::func_v6(s32 a1) {
+void CTutorialManage::UpdateActors(s32 a1) {
     struct LoadedMessageFile *messageFile;
 
     UpdateScript();
@@ -98,7 +98,7 @@ void CTutorialManage::func_v6(s32 a1) {
     if (messageFile != NULL && messageFile->TryFinishLoad() == 1) {
         mLoadingMessageFile = NULL;
     }
-    CActorManage::func_v6(a1);
+    CActorManage::UpdateActors(a1);
 }
 
 s32 CTutorialManage::UpdateScript() {

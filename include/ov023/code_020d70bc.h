@@ -58,8 +58,8 @@ class CWaterEnvEffectManage : public CActorManage {
 public:
     CWaterEnvEffectManage() : mUnk_14(0) {}
     virtual ~CWaterEnvEffectManage() {}
-    virtual void func_v6(s32 a1);
-    virtual CActor *func_v8();
+    virtual void UpdateActors(s32 a1);
+    virtual CActor *CreateActor();
     void func_ov023_020d7a78(CActorDataManage *a1);
 
     /* 14 */ s32 mUnk_14;

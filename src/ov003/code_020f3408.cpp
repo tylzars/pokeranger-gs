@@ -101,13 +101,13 @@ void CCapturePokemonManage::func_ov003_020f34cc() {
     func_ov003_020f3e94(0);
 }
 
-void CCapturePokemonManage::func_v6(s32 a1) {
+void CCapturePokemonManage::UpdateActors(s32 a1) {
     ActorIterator *v2;
     class CCapturePokemon *v3;
     ActorIterator sp0;
 
     mUnk_1e = 0;
-    CActorManage::func_v6(a1);
+    CActorManage::UpdateActors(a1);
     sp0.Init(this);
     class CCapturePokemon *v1 = CCapturePokemonManage::Next(&sp0);
     if (!v1) {
@@ -119,7 +119,7 @@ void CCapturePokemonManage::func_v6(s32 a1) {
             v1->func_ov003_020f1d14();
             v3 = v1;
             v3->func_v27();
-            func_v5(v1);
+            RemoveActor(v1);
         }
         v1 = CCapturePokemonManage::Next(v2);
     } while (v1);
@@ -137,7 +137,7 @@ void CCapturePokemonManage::func_ov003_020f35b8(Unkov003_020d1578B *a1, s32 a2) 
     v2->func_ov003_020f2690(v1, a2, &a1->mUnk_04);
 }
 
-CActor *CCapturePokemonManage::func_v8() {
+CActor *CCapturePokemonManage::CreateActor() {
     return new CCapturePokemon;
 }
 
@@ -467,7 +467,7 @@ void CCapturePokemonManage::func_ov003_020f3e28() {
     do {
         v3 = v1;
         v3->func_v27();
-        func_v5(v1);
+        RemoveActor(v1);
         v1 = CCapturePokemonManage::Next(v2);
     } while (v1);
 }

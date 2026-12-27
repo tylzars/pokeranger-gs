@@ -67,7 +67,7 @@ void SignRecognizer::Update() {
     s32 prevPointCount;
     s32 angle;
 
-    mActorManage.func_v6(1);
+    mActorManage.UpdateActors(1);
     if (mStatus == SIGN_STATUS_STOPPED) {
         return;
     }
@@ -591,7 +591,7 @@ void SignRecognizer::InitMarkers() {
     mActorManage.ReleaseActors();
     mActorDataManage.Release();
     mActorDataManage.Init(0x20);
-    mActorManage.func_v3(0x20);
+    mActorManage.InitActors(0x20);
     MI_CpuFill8(&mPenMarkerData, 0, 0xc);
     MI_CpuFill8(&mPenMarker, 0, 0x30);
     mPenMarkerData = LoadMarkerData(0x18fc, 0xf);

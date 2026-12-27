@@ -142,7 +142,7 @@ void CPlayerSelectScene::func_ov024_020d05a4() {
     CActor *v9;
 
     mUnk_24.Init(8);
-    CActorManage::func_v3(9);
+    CActorManage::InitActors(9);
     v1 = 0;
     v2 = data_ov024_020d1118;
     for (; v1 < 9; v1++) {
@@ -310,7 +310,7 @@ s32 CPlayerSelectScene::func_v2() {
             }
             break;
     }
-    CActorManage::func_v6(1);
+    CActorManage::UpdateActors(1);
     gMessageWindow.Update();
     return -2;
 }

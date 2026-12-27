@@ -143,7 +143,7 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     a->mUnk_222c &= ~0x80000000;
     mUnk_1c = 0;
     a->mUnk_e54->mSpeed = 0x1000;
-    CActorManage::func_v3(4);
+    CActorManage::InitActors(4);
     CActorDataManage *o = &a->mUnk_e08;
     ActorData *b = o->FindData(0x100011b, -1, 5);
     for (s32 i = 0; i < 4; i++) {
@@ -437,7 +437,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
             }
             break;
     }
-    CActorManage::func_v6(b);
+    CActorManage::UpdateActors(b);
     p = &mUnk_2c;
     p->Update(b);
 }

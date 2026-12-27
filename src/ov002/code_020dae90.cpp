@@ -139,6 +139,6 @@ typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);
 
-CActor *CFieldEventActorManage::func_v8() {
+CActor *CFieldEventActorManage::CreateActor() {
     return new CFieldActor();
 }

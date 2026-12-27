@@ -19,10 +19,10 @@ class CDemoObjectManage : public CActorManage {
 public:
     CDemoObjectManage() : mUnk_14(-1) {}
     virtual ~CDemoObjectManage() {}
-    virtual void func_v6(s32 a1);
+    virtual void UpdateActors(s32 a1);
     virtual void func_v3();
     using CActorManage::func_v3;
-    virtual CActor *func_v8();
+    virtual CActor *CreateActor();
     void func_ov028_020d3e2c();
     s32 func_ov028_020d4268();
     class CDemoObject *func_ov028_020d41a8(s32 a1, s32 a2, s32 a3, s32 a4);

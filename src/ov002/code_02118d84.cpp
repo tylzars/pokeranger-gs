@@ -1120,7 +1120,7 @@ s32 RemovePartyNpcSyscall(s32 *args) {
     actor = npcManage->FindActor(objectId);
     if (actor) {
         data = actor->mData;
-        npcManage->func_v5(actor);
+        npcManage->RemoveActor(actor);
         if (data && IsActorDataUsed(npcManage, data) == FALSE && (context = gFieldContext)) {
             context->mPartyDataManage.DeleteData(data);
         }
@@ -2634,7 +2634,7 @@ s32 RemovePartyPokemonSyscall(struct Vec2 *args) {
             data = pokemon->mData;
             context->GetCompanions(-1)->RemoveFollower(pokemon);
             gSaveData.RemovePartyPokemon(objectId);
-            partyManage->func_v5(pokemon);
+            partyManage->RemoveActor(pokemon);
             gFieldContext->mPartyDataManage.DeleteData(data);
             return 1;
         }
@@ -2668,7 +2668,7 @@ s32 RemovePartyObjectSyscall(s32 *args) {
                 data = pokemon->mData;
                 context->GetCompanions(-1)->RemoveFollower(pokemon);
                 gSaveData.RemovePartyPokemon(objectId);
-                partyManage->func_v5(pokemon);
+                partyManage->RemoveActor(pokemon);
                 gFieldContext->mPartyDataManage.DeleteData(data);
                 return 1;
             }

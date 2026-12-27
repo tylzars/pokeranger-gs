@@ -541,7 +541,7 @@ s32 func_ov028_020d3df4(s32 *a0) {
     return 0;
 }
 
-CActor *CDemoObjectManage::func_v8() {
+CActor *CDemoObjectManage::CreateActor() {
     return new CDemoObject;
 }
 
@@ -572,7 +572,7 @@ void CDemoObjectManage::func_ov028_020d3e2c() {
     } while (v3 < v5);
 }
 
-void CDemoObjectManage::func_v6(s32 a1) {
+void CDemoObjectManage::UpdateActors(s32 a1) {
     if (mActors) {
         for (u32 v2 = 0; v2 < 0x20; v2++) {
             CActor *v3 = (mActors)[v2];

@@ -46,7 +46,7 @@
 #include "fx_sincos.h"
 #include "main/code_02010668.h"
 
-CActor *CWaterEnemyObjectManage::func_v8() {
+CActor *CWaterEnemyObjectManage::CreateActor() {
     return new CWaterEnemyObject;
 }
 
@@ -73,7 +73,7 @@ void CWaterEnemyObjectManage::func_ov023_020d33a0() {
     }
 }
 
-void CWaterEnemyObjectManage::func_v6(s32 a1) {
+void CWaterEnemyObjectManage::UpdateActors(s32 a1) {
     u32 v1;
     CActor *v2;
     CActor *v3;

@@ -162,8 +162,8 @@ void CCommuWaitingRoomContext::InitField(Unk0203f4a8 *mapParams) {
     mMapScreenFileId = mapParams->mUnk_50;
     InitManagers(&capacities);
     gHeaps.GetHeap(2)->SetGroupId(1);
-    gCommuPlayerManage.func_v3(4);
-    mWarpPointManage->func_v3(1);
+    gCommuPlayerManage.InitActors(4);
+    mWarpPointManage->InitActors(1);
     playerDataManage = &mPlayerDataManage;
     mSexZeroActorData = playerDataManage->FindOrLoadData(0x6a1, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
     mSexOneActorData = playerDataManage->FindOrLoadData(0x6ac, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
@@ -271,7 +271,7 @@ void CCommuWaitingRoomContext::UpdateField(s32 frameStep, CCommuDataManager *dat
                 (GetPlayerParty(i))->UpdatePartyActorsWrapper(frameStep);
             }
         }
-        mWarpPointManage->func_v6(frameStep);
+        mWarpPointManage->UpdateActors(frameStep);
         upper = mCommuUpper;
         if (upper) {
             upper->Update();
@@ -426,7 +426,7 @@ void CCommuWaitingRoomContext::InitPlayerPartner(s32 aid, s32 pokemonId) {
     companions = GetCompanions(aid);
     companions->Init(player, GetPartnerState(aid));
     party = GetPlayerParty(aid);
-    party->func_v3(1);
+    party->InitActors(1);
     if (pokemonId < 0) {
         return;
     }

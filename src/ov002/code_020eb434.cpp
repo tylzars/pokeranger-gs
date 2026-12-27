@@ -33,7 +33,7 @@
 #include "ov002/code_020ebfe0.h"
 #include "ov002/code_020d6408_types.h"
 
-CActor *CFieldPartyNpcManage::func_v8() {
+CActor *CFieldPartyNpcManage::CreateActor() {
     new CFieldPartyNpc;
 }
 
@@ -58,7 +58,7 @@ void CFieldPartyNpcManage::PlaceAt(struct Vec2 *position) {
     ArrangeAround(position);
 }
 
-void CFieldPartyNpcManage::func_v6(s32 frameStep) {
+void CFieldPartyNpcManage::UpdateActors(s32 frameStep) {
     CFieldContext *context;
     CFieldPlayer *player;
     s32 directionX;
@@ -73,7 +73,7 @@ void CFieldPartyNpcManage::func_v6(s32 frameStep) {
             ArrangeAround(player->GetPosition());
         }
     }
-    CActorManage::func_v6(frameStep);
+    CActorManage::UpdateActors(frameStep);
 }
 
 CFieldPartyNpcManage gFieldPartyNpcManage;

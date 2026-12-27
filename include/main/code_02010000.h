@@ -401,12 +401,12 @@ public:
     CActorManage() : mCapacity(0), mActors(0), mActorCount(0), mUnownedMask(0) {}
     virtual ~CActorManage();
     virtual void Setup();
-    virtual void func_v3(s32 a1);
+    virtual void InitActors(s32 a1);
     virtual void ReleaseActors();
-    virtual void func_v5(CActor *a1);
-    virtual void func_v6(s32 a1);
+    virtual void RemoveActor(CActor *a1);
+    virtual void UpdateActors(s32 a1);
     virtual void func_v3();
-    virtual CActor *func_v8();
+    virtual CActor *CreateActor();
     CActor *GetActor(u32 a1);
     CActor *FindActor(s32 a1);
     CActor *AddActor(CActor *a1, s32 a2);

@@ -134,7 +134,7 @@ void CCommuPokemonManage::StopPokemon(CFieldWildPokemon *pokemon) {
     pokemon->mUnk_1d8.Show(4);
 }
 
-CActor *CCommuPokemonManage::func_v8() {
+CActor *CCommuPokemonManage::CreateActor() {
     return new CCommuPokemon();
 }
 

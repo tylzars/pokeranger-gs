@@ -47,7 +47,7 @@
 #include "main/code_02012fcc.h"
 #include "main/code_02062d28.h"
 
-CActor *CCommuWarpPointManage::func_v8() {
+CActor *CCommuWarpPointManage::CreateActor() {
     return new CCommuWarpPoint;
 }
 

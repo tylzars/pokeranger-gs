@@ -123,7 +123,7 @@ static inline BOOL func_ov002_020e0dc4_inline(CFieldActor *a) {
 }
 
 static inline void func_ov002_020e0dc4_inline2(CActorManage *a, CFieldActor *b) {
-    a->func_v5(b);
+    a->RemoveActor(b);
 }
 
 static inline void func_ov002_020e0dc4_inline3(struct FieldCamera *a, s32 b, s32 c, s32 d) {

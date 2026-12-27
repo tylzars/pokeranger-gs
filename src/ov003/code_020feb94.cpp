@@ -138,7 +138,7 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
     data_ov003_0211e4a4.Init(0x40);
     data_ov003_0211e46c.Init(0x80);
     v9 = data_ov003_0211e22c;
-    v9->func_v3(1);
+    v9->InitActors(1);
     switch (v5) {
         case 6:
             func_v11();

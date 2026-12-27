@@ -140,7 +140,7 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
             if (gScreenFaders.IsFading(0) != 0) {
                 break;
             }
-            gFieldEventActorManage.func_v5(mActor);
+            gFieldEventActorManage.RemoveActor(mActor);
             context->mStateDataManage.DeleteAllData();
             if (context->mNextSceneId < 0) {
                 context->mNextSceneId = SCENE_ID_SIGN;

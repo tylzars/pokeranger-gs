@@ -355,7 +355,7 @@ void EnvEffectCache::Setup(s32 initActors, s32 createActors) {
         return;
     }
     actorManage = &mActorManage;
-    actorManage->func_v3(0x14);
+    actorManage->InitActors(0x14);
     mActorDataManage.Init(4);
     if (createActors != TRUE) {
         return;

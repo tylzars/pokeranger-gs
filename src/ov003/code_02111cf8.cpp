@@ -67,7 +67,7 @@ CSkyShotObjectManage::CSkyShotObjectManage() {
     mUnk_118 = 0;
 }
 
-CActor *CSkyShotObjectManage::func_v8() {
+CActor *CSkyShotObjectManage::CreateActor() {
     return new CSkyShotObject;
 }
 
@@ -102,8 +102,8 @@ s32 CSkyShotObjectManage::func_ov003_02111d68() {
     return v5;
 }
 
-void CSkyShotObjectManage::func_v6(s32 a1) {
-    CActorManage::func_v6(a1);
+void CSkyShotObjectManage::UpdateActors(s32 a1) {
+    CActorManage::UpdateActors(a1);
 }
 
 CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e08() {

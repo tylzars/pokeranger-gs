@@ -76,7 +76,7 @@
 #include "main/code_02040e90.h"
 #include "main/code_02040710.h"
 
-CActor *CFieldPartyManage::func_v8() {
+CActor *CFieldPartyManage::CreateActor() {
     mIsPlaced = FALSE;
     mIsArranged = FALSE;
     return new CFieldPokemon;
@@ -153,7 +153,7 @@ s32 CActorManage::FindObjectIdByPokemonId(s32 pokemonId, s32 skipCount) {
     return objectId;
 }
 
-void CFieldPartyManage::func_v6(s32 frameStep) {
+void CFieldPartyManage::UpdateActors(s32 frameStep) {
     UpdateArrangement();
     UpdatePartyActors(frameStep);
 }
@@ -534,9 +534,9 @@ BOOL CFieldPartyManage::IsAbsorbChangePending() {
     return FALSE;
 }
 
-void CFieldPartyManage::func_v5(CActor *actor) {
+void CFieldPartyManage::RemoveActor(CActor *actor) {
     gFieldContext->FreePartySlot(actor);
-    CActorManage::func_v5(actor);
+    CActorManage::RemoveActor(actor);
 }
 
 const struct Vec2 gPartySpotSteps[7] = {{0x0, 0x1000}, {0x2000, 0x4000}, {0x0, 0x2aaa}, {0x0, 0x2000},

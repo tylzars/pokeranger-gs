@@ -11,8 +11,8 @@ class CCommuDataManager;
 class CCommuPlayerManage : public CActorManage {
 public:
     virtual ~CCommuPlayerManage() {}
-    virtual void func_v6(s32 a1);
-    virtual CActor *func_v8();
+    virtual void UpdateActors(s32 a1);
+    virtual CActor *CreateActor();
     virtual void UpdateCommu(s32 a1, CCommuDataManager *a2);
 };
 

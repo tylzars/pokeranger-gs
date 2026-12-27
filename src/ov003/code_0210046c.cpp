@@ -313,11 +313,11 @@ void CSkyContext::func_v0(CScene *a1) {
     (*&data_ov003_02123148) = this;
     mUnk_e08.Init(0x80);
     v1 = mUnk_e54;
-    v1->func_v3(0x80);
+    v1->InitActors(0x80);
     v2 = mUnk_e58;
-    v2->func_v3(0x20);
+    v2->InitActors(0x20);
     v3 = mUnk_e5c;
-    v3->func_v3(0x20);
+    v3->InitActors(0x20);
     mUnk_e48 = 0x4bd;
     mUnk_cfc.mUnk_04 = -1;
     mUnk_e4c = -1;
@@ -398,16 +398,16 @@ static inline BOOL func_ov003_02100de4_inline(CActorDataManage *a0) {
 
 void CSkyContext::func_v1(s32 a1) {
     if (mUnk_e48 & 1) {
-        ((CTutorialManage *) &gTutorialManage)->func_v6(a1);
+        ((CTutorialManage *) &gTutorialManage)->UpdateActors(a1);
         data_ov003_02122cd8[0].func_ov003_02100394(a1);
         if (mUnk_222c & 1) {
             mUnk_18.Update(a1);
         }
         if (mUnk_222c & 0x10) {
-            mUnk_e58->func_v6(a1);
+            mUnk_e58->UpdateActors(a1);
         }
         if (mUnk_222c & 4) {
-            mUnk_e5c->func_v6(a1);
+            mUnk_e5c->UpdateActors(a1);
         }
         if (mUnk_222c & 0x10000) {
             func_ov003_02115748(&mUnk_1f70, a1);
@@ -416,7 +416,7 @@ void CSkyContext::func_v1(s32 a1) {
             mUnk_2228->func_ov003_02116228(this);
         }
         if (mUnk_222c & 0x40) {
-            mUnk_e54->func_v6(a1);
+            mUnk_e54->UpdateActors(a1);
         }
         if (mUnk_23b0) {
             mUnk_23b0->func_v5(a1);

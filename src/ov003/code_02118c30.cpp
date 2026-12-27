@@ -56,13 +56,13 @@ static inline s32 func_ov003_02118cf8_inline(CActorDataManage *a0) {
 void CStaffrollContext::func_v1(s32 a1) {
     if (mUnk_e48 & 1) {
         if (mUnk_222c & 0x10) {
-            mUnk_e58->func_v6(a1);
+            mUnk_e58->UpdateActors(a1);
         }
         if (mUnk_222c & 4) {
-            mUnk_e5c->func_v6(a1);
+            mUnk_e5c->UpdateActors(a1);
         }
         if (mUnk_222c & 0x40) {
-            mUnk_e54->func_v6(a1);
+            mUnk_e54->UpdateActors(a1);
         }
         gEnvEffectManage.Update(a1);
         mUnk_d24.func_ov003_0210bc98(a1);

@@ -125,7 +125,7 @@ void CSignMemoInputState::func_v1(CSignMemoContext *a1, s32 a2) {
     gMessageWindow.Update();
     a0->func_v12();
     v1 = &a0->mUnk_10;
-    v1->func_v6(a2);
+    v1->UpdateActors(a2);
     a0->func_v6(a1);
 }
 
@@ -322,7 +322,7 @@ void CSignMemoInputState::func_v10(CSignMemoContext *a1, s32 a2) {
         gCaptureBG.BuildCommandLists();
     }
     v1 = &mUnk_10;
-    v1->func_v3(a2);
+    v1->InitActors(a2);
     for (v2 = 0; v2 < a2; v2++) {
         mUnk_10.AddActor(0, 1);
     }

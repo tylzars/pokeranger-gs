@@ -93,7 +93,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     data_ov003_0211e46c.Release();
     data_ov003_0211e4a4.Release();
     v1 = &mUnk_1c;
-    v1->func_v3(2);
+    v1->InitActors(2);
     mUnk_30 = mUnk_1c.AddActor(0, 1);
     mUnk_38 = gCapturePokemonTable.GetEntry((u16) mUnk_14);
     mUnk_3c = gPokeParamTable.GetEntry((u16) mUnk_14);
@@ -121,7 +121,7 @@ void CCaptureCheckReleaseState::func_v1(CCaptureContext *p1, s32 p2) {
 
     ProcMain(p1, p2, data_ov003_0211e234, sp4);
     v1 = &mUnk_1c;
-    v1->func_v6(p2);
+    v1->UpdateActors(p2);
 }
 
 CCaptureCheckReleaseState data_ov003_021227ac;

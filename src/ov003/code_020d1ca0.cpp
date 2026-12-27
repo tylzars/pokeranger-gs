@@ -185,14 +185,14 @@ void CCaptureContext::func_ov003_020d1d38() {
             }
             data_ov003_02122164 = new CCapturePokemon[v5];
             data_ov003_02122160 = v5;
-            data_ov003_0211e22c->func_v3(v5);
+            data_ov003_0211e22c->InitActors(v5);
         } else {
-            data_ov003_0211e22c->func_v3(8);
+            data_ov003_0211e22c->InitActors(8);
         }
     } else {
         data_ov003_02122164 = new CCapturePokemon[1];
         data_ov003_02122160 = 1;
-        data_ov003_0211e22c->func_v3(1);
+        data_ov003_0211e22c->InitActors(1);
     }
     gScreenOamBuffers->Reset();
     gScreenOamBuffers[1].Reset();
@@ -510,7 +510,7 @@ static inline CCapturePlayer *func_ov003_020d2a64_inline(Unkov003_020e45d8 *a) {
 #pragma optimize_for_size on
 void CCaptureContext::func_ov003_020d2a64(s32 a1) {
     if (func_ov003_020d40cc()) {
-        ((CTutorialManage *) &gTutorialManage)->func_v6(a1);
+        ((CTutorialManage *) &gTutorialManage)->UpdateActors(a1);
         gMessageWindow.Update();
         mUnk_08->func_v5();
     } else {
@@ -519,7 +519,7 @@ void CCaptureContext::func_ov003_020d2a64(s32 a1) {
     if (mUnk_20 == 0 && mUnk_48 == 0) {
         if ((mUnk_28 & 2) && (mUnk_28 & 4)) {
             data_ov003_0211e230->func_ov003_020e4864(a1);
-            data_ov003_0211e22c->func_v6(a1);
+            data_ov003_0211e22c->UpdateActors(a1);
             data_ov003_0211e228->func_ov003_020f8378(a1);
             gPlayerGauge->UpdateGauge(a1);
             mUnk_1c++;
@@ -1419,7 +1419,7 @@ void CCaptureContext::func_ov003_020d4230() {
     data_ov003_02122160 = 0;
     data_ov003_02122164 = new CCapturePokemon[3];
     data_ov003_02122160 = 3;
-    data_ov003_0211e22c->func_v3(3);
+    data_ov003_0211e22c->InitActors(3);
 }
 
 void CCaptureContext::func_ov003_020d42f4() {

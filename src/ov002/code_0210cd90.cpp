@@ -116,7 +116,7 @@ void CCommuContext::InitField(Unk0203f4a8 *mapParams) {
     }
     mTreasureEffectManage = new CFieldTargetObjectManage;
     if (mTreasureEffectManage != NULL) {
-        mTreasureEffectManage->func_v3(4);
+        mTreasureEffectManage->InitActors(4);
     }
     mCommuIcon = new CCommuIcon;
     struct FieldManageCapacities capacities = {4, 4, 0, 0, 64, 64, 34, 2, 32, 32, 5, 32};
@@ -147,8 +147,8 @@ void CCommuContext::InitField(Unk0203f4a8 *mapParams) {
     mMapId = mapParams->mUnk_54;
     mMapScreenFileId = mapParams->mUnk_50;
     InitManagers(&capacities);
-    gCommuPlayerManage.func_v3(4);
-    mWarpPointManage->func_v3(9);
+    gCommuPlayerManage.InitActors(4);
+    mWarpPointManage->InitActors(9);
     s32 ownIndex = mapParams->mUnk_80;
     struct CActorDataManage *playerDataManage = &mPlayerDataManage;
     struct ActorData *treasureEffectData = playerDataManage->FindOrLoadData(0x99e, 0xfe0, 5, 0, 0, 0, 0, 0, 0);
@@ -160,7 +160,7 @@ void CCommuContext::InitField(Unk0203f4a8 *mapParams) {
     u8 *startMemberMask = &gCommuData.mStartMemberMask;
     s8 *v12 = &gCommuData.mUnk_1199;
     for (s32 i = 0; i < 4; i++) {
-        GetPlayerParty(i)->func_v3(1);
+        GetPlayerParty(i)->InitActors(1);
         CCommuPlayer *commuPlayer = (CCommuPlayer *) gCommuPlayerManage.AddActor(NULL, 1);
         commuPlayer->mAid = i;
         commuPlayer->SetPlayerName(i);
@@ -395,7 +395,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
         func_ov002_0210dccc_inlinePlayer(&gCommuPlayerManage, elapsedFrames, commuData);
         func_ov002_0210dccc_inline5(&gCommuPokemonManage, elapsedFrames, commuData);
         if (mNpcManage != NULL) {
-            mNpcManage->func_v6(elapsedFrames);
+            mNpcManage->UpdateActors(elapsedFrames);
         }
         for (u8 i = 0; i < 4; i++) {
             CFieldActor *fieldPlayer = GetPlayer(i);
@@ -439,9 +439,9 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
             }
         }
         if (mTreasureEffectManage != NULL) {
-            mTreasureEffectManage->func_v6(elapsedFrames);
+            mTreasureEffectManage->UpdateActors(elapsedFrames);
         }
-        mWarpPointManage->func_v6(elapsedFrames);
+        mWarpPointManage->UpdateActors(elapsedFrames);
         if (mCommuUpper != NULL) {
             mCommuUpper->Update();
         }

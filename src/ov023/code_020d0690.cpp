@@ -32,11 +32,11 @@ void CWaterContext::func_ov023_020d0690() {
     data_ov023_020d9460 = this;
     mUnk_1814.Init(0x40);
     v1 = mUnk_1864;
-    v1->func_v3(0x10);
+    v1->InitActors(0x10);
     v2 = mUnk_1868;
-    v2->func_v3(0x10);
+    v2->InitActors(0x10);
     v3 = mUnk_186c;
-    v3->func_v3(0x40);
+    v3->InitActors(0x40);
     mUnk_1854 = 7;
     mUnk_96c.mUnk_04 = -1;
     mUnk_1858 = -1;
@@ -145,13 +145,13 @@ void CWaterContext::func_ov023_020d0b34(s32 a1, s32 a2) {
             mUnk_1870->UpdateGauge(a1);
         }
         if (mUnk_1874 & 0x10) {
-            mUnk_1864->func_v6(a1);
+            mUnk_1864->UpdateActors(a1);
         }
         if (mUnk_1874 & 4) {
-            mUnk_1868->func_v6(a1);
+            mUnk_1868->UpdateActors(a1);
         }
         if (mUnk_1874 & 0x40) {
-            mUnk_186c->func_v6(a1);
+            mUnk_186c->UpdateActors(a1);
         }
         if (mUnk_1874 & 0x2000) {
             CActor *v1638 = &mUnk_1638;

@@ -58,7 +58,7 @@ void CDoubleScreenContext::func_ov025_020d0588() {
     (*&data_ov025_020d2b00) = this;
     mUnk_f4.Init(0x40);
     v1 = mUnk_12c.mUnk_1c;
-    v1->func_v3(0x80);
+    v1->InitActors(0x80);
     mUnk_40.func_ov025_020d1ff0();
     mUnk_18.mUnk_04 = -1;
     mUnk_12c.mUnk_0c = -1;
@@ -113,7 +113,7 @@ void CDoubleScreenContext::func_ov025_020d0728(s32 a1) {
         }
     }
     v3 = mUnk_12c.mUnk_1c;
-    v3->func_v6(a1);
+    v3->UpdateActors(a1);
     mUnk_40.func_ov025_020d2060();
     mUnk_18.func_ov025_020d0900(a1);
 }

@@ -127,8 +127,8 @@ public:
     void UpdateFromCommuStates(s32 a1, class CCommuDataManager *a2);
     void ReadPokemonRecord(CCommuDataManager *a1, CFieldWildPokemon *a2, s32 a3);
     virtual ~CCommuPokemonManage() {}
-    virtual void func_v6(s32 a1) {}
-    virtual CActor *func_v8();
+    virtual void UpdateActors(s32 a1) {}
+    virtual CActor *CreateActor();
     virtual void UpdateCommu(s32 a1, CCommuDataManager *a2);
     void WritePokemonRecord(CCommuDataManager *a1, CCommuPokemon *a2, s32 a3);
     void CallActScriptWrapper(s32 a1, class CFieldWildPokemon *a2);

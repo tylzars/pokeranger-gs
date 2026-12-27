@@ -38,7 +38,7 @@
 
 CWaterEnvEffectManage data_ov023_020db480;
 
-CActor *CWaterEnvEffectManage::func_v8() {
+CActor *CWaterEnvEffectManage::CreateActor() {
     return new CWaterEnvEffect;
 }
 
@@ -67,7 +67,7 @@ void CWaterEnvEffectManage::func_ov023_020d7a78(CActorDataManage *a1) {
     }
 }
 
-void CWaterEnvEffectManage::func_v6(s32 a1) {
+void CWaterEnvEffectManage::UpdateActors(s32 a1) {
     if (--mUnk_14 <= 0) {
         CWaterEnvEffect *v2 = 0;
         mUnk_14 = MATH_Rand16_i(&gRandContext, 8);
@@ -87,5 +87,5 @@ void CWaterEnvEffectManage::func_v6(s32 a1) {
             v2->mUnk_1dc.mUnk_08 = 0x4000;
         }
     }
-    CActorManage::func_v6(a1);
+    CActorManage::UpdateActors(a1);
 }

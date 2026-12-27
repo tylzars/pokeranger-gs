@@ -27,7 +27,7 @@ void CDemoContext::func_ov028_020d233c() {
     func_ov028_020d2838();
     mUnk_17c.Init(0x20);
     mUnk_1b4.func_ov028_020d576c(0x10);
-    mUnk_1d8->func_v3(0x44);
+    mUnk_1d8->InitActors(0x44);
     mUnk_1d0 = -1;
     mUnk_1c8 = 0;
     mUnk_668 = 0;
@@ -76,7 +76,7 @@ void CDemoContext::func_ov028_020d2410() {
 
 void CDemoContext::func_ov028_020d24f0(s32 a1, s32 a2) {
     if ((mUnk_1dc & 1) != 0) {
-        mUnk_1d8->func_v6(a1);
+        mUnk_1d8->UpdateActors(a1);
     }
     if ((mUnk_1dc & 4) != 0) {
         mUnk_178->func_ov028_020da71c(a1);

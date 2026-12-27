@@ -459,7 +459,7 @@ s32 func_ov025_020d13cc(UnkS32x5 *a0) {
     return 0;
 }
 
-CActor *CDoubleScreenObjectManage::func_v8() {
+CActor *CDoubleScreenObjectManage::CreateActor() {
     return new CDoubleScreenObject;
 }
 
@@ -489,7 +489,7 @@ void CDoubleScreenObjectManage::func_ov025_020d1404() {
     }
 }
 
-void CDoubleScreenObjectManage::func_v6(s32 a1) {
+void CDoubleScreenObjectManage::UpdateActors(s32 a1) {
     u32 v1;
     CActor *v2;
     CActor *v3;

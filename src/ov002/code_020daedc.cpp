@@ -7,7 +7,7 @@ CFieldActorEffectManage::CFieldActorEffectManage() {
     mDrawOnceBits = NULL;
 }
 
-void CFieldActorEffectManage::func_v3(s32 capacity) {
+void CFieldActorEffectManage::InitActors(s32 capacity) {
     void *updateBits;
     void *onceUpdateBits;
     void *drawBits;
@@ -34,7 +34,7 @@ void CFieldActorEffectManage::func_v3(s32 capacity) {
         FreeMemory(onceDrawBits);
         mDrawOnceBits = NULL;
     }
-    CActorManage::func_v3(capacity);
+    CActorManage::InitActors(capacity);
     wordCount = (u32) (capacity + 0x1f) >> 5;
     mUpdateBits = (s32 *) AllocMemory(wordCount, 4);
     mUpdateOnceBits = (s32 *) AllocMemory(wordCount, 4);
@@ -72,7 +72,7 @@ void CFieldActorEffectManage::ReleaseActors() {
     mDrawOnceBits = NULL;
 }
 
-void CFieldActorEffectManage::func_v6(s32 frames) {
+void CFieldActorEffectManage::UpdateActors(s32 frames) {
     u32 capacity;
     s32 index;
     CActor *actor;

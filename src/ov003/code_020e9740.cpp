@@ -37,7 +37,7 @@ void Unkov003_020e92ac::func_ov003_020e9860() {
 
     func_ov003_020e9890();
     v1 = &mUnk_f4;
-    v1->func_v3(0x10);
+    v1->InitActors(0x10);
     mUnk_108 = 0;
     mUnk_f0 = 0;
 }
@@ -64,7 +64,7 @@ void Unkov003_020e92ac::func_ov003_020e98b8(s32 a1, s32 a2) {
         return;
     }
     v1 = &mUnk_f4;
-    v1->func_v6(a1);
+    v1->UpdateActors(a1);
     v2 = 0;
     if (mUnk_108 <= 0) {
         return;

@@ -134,7 +134,7 @@ void CDemoSignState::func_v1(CDemoContext *param_1, s32 a2) {
     s32 v1;
 
     CTutorialManage *p = &gTutorialManage;
-    p->func_v6(a2);
+    p->UpdateActors(a2);
     if (((*&gTutorialManage).mFlags & TUTORIAL_FLAG_EMULATING) != 0) {
         mUnk_0c.func_ov028_020d7a74(a2);
     }

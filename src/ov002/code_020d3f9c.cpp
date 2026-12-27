@@ -242,7 +242,7 @@ void CFieldContext::InitField(Unk0203f4a8 *params) {
         InitManagers(&e);
     }
     effects = &gFieldEventActorManage;
-    effects->func_v3(16);
+    effects->InitActors(16);
     if (params->mUnk_72 != 1) {
         actorData = mPlayerDataManage.FindOrLoadData(gSaveData.GetSaveValue_inline2() ? 0x6ac : 0x6a1, 0x40b9b, 12, 0,
                                                      0, 0, 0, 0, 0);
@@ -347,15 +347,15 @@ void CFieldContext::InitManagers(struct FieldManageCapacities *info) {
     gFieldTouchManage.Init(info->mCapacities[6]);
     gFieldButtonManage.Init(info->mCapacities[7]);
     wildPokemons = mWildPokemonManage;
-    wildPokemons->func_v3(info->mCapacities[8]);
+    wildPokemons->InitActors(info->mCapacities[8]);
     targetObjects = mTargetObjectManage;
-    targetObjects->func_v3(info->mCapacities[9]);
+    targetObjects->InitActors(info->mCapacities[9]);
     npcs = mNpcManage;
     if (npcs) {
-        npcs->func_v3(info->mCapacities[10]);
+        npcs->InitActors(info->mCapacities[10]);
     }
-    gFieldPartyManage.func_v3(info->mCapacities[1]);
-    gFieldPartyNpcManage.func_v3(info->mCapacities[2]);
+    gFieldPartyManage.InitActors(info->mCapacities[1]);
+    gFieldPartyNpcManage.InitActors(info->mCapacities[2]);
     mMap.mUnk_04 = 0x80000000;
     mUpdateFlags = -1;
     mContactPokemon = NULL;
@@ -368,7 +368,7 @@ void CFieldContext::InitManagers(struct FieldManageCapacities *info) {
     mHasPlayerSpot = 0;
     mEffectDataManage.Init(0x20);
     effectManage = &mEffectManage;
-    effectManage->func_v3(0x20);
+    effectManage->InitActors(0x20);
     mPokemonScriptManage.InitSlots();
     scriptNo = 0x411;
     scriptSlotBase = -scriptNo;
@@ -580,20 +580,20 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
             !gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed && !gSaveData.GetSaveValue_inline()->mIsPartyHidden &&
             isUpdatingCompanions) {
             CActorManage *v1 = &gFieldPartyManage;
-            v1->func_v6(frames);
+            v1->UpdateActors(frames);
         }
         if ((GetActiveFlags() & 0x40000) && !gSaveData.GetSaveValue_inline()->mIsPartyNpcHidden &&
             isUpdatingCompanions) {
             CActorManage *v2 = &gFieldPartyNpcManage;
-            v2->func_v6(frames);
+            v2->UpdateActors(frames);
         }
         if (GetActiveFlags() & 0x400) {
-            mWildPokemonManage->func_v6(frames);
+            mWildPokemonManage->UpdateActors(frames);
         }
         if (GetActiveFlags() & 0x100) {
             mTargetObjectManage->UpdateLocally(frames, this, NULL);
         } else {
-            mTargetObjectManage->func_v6(frames);
+            mTargetObjectManage->UpdateActors(frames);
         }
         for (i = 0; i < mTargetObjectManage->mActorCount; i++) {
             CFieldTargetObject *p = mTargetObjectManage->GetActor(i);
@@ -605,7 +605,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
         }
         SetMapStateStored(saveData, mMapId);
         if (mNpcManage != NULL && (GetActiveFlags() & 0x40)) {
-            mNpcManage->func_v6(frames);
+            mNpcManage->UpdateActors(frames);
         }
         for (i = 0; i < mNpcManage->mActorCount; i++) {
             CActor *p = mNpcManage->GetActor(i);
@@ -619,7 +619,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
             }
         }
         if (GetActiveFlags() & 0x1000) {
-            gFieldEventActorManage.func_v6(frames);
+            gFieldEventActorManage.UpdateActors(frames);
         }
         if (GetActiveFlags() & 0x4000) {
             mEventRectManage.UpdateRects(this, GetPlayer(-1)->GetPosition());
@@ -671,7 +671,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
         saveData->AdvanceScriptTimer(frames);
     }
     CActorManage *v3 = &gTutorialManage;
-    v3->func_v6(frames);
+    v3->UpdateActors(frames);
     UpdatePartyLoad();
 }
 
@@ -688,7 +688,7 @@ void CFieldContext::UpdateFieldVisuals(s32 frames) {
 
     if ((mUpdateFlags & 2) != 0) {
         effectManage = &mEffectManage;
-        effectManage->func_v6(frames);
+        effectManage->UpdateActors(frames);
         mCamera.Update(frames);
         if (mUpdatesEnvEffects != 0) {
             gEnvEffectManage.Update(frames);
