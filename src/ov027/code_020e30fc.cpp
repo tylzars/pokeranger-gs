@@ -17,10 +17,10 @@
 
 void UnkStruct_ov027_020e2ba8::func_ov027_020e30fc() {
     s32 v1;
-    u8 b20[100];
+    char b20[100];
 
     v1 = func_ov027_020e3254(mUnk_14, 1);
-    OS_SPrintf((char *) b20, (const char *) "%s%04d%s%04d", mUnk_08->func_0200918c(0x10000f9, 0x3b), mUnk_18,
+    OS_SPrintf(b20, "%s%04d%s%04d", mUnk_08->func_0200918c(0x10000f9, 0x3b), mUnk_18,
                (u8 *) "-", mUnk_1c);
     mUnk_04->func_02016750(0, 0x16, b20, 2, v1 + 0x10, 0xd, 0, 0);
     if (mUnk_20 != 0) {
@@ -32,10 +32,10 @@ void UnkStruct_ov027_020e2ba8::func_ov027_020e30fc() {
 
 void UnkStruct_ov027_020e2ba8::func_ov027_020e31c0() {
     s32 v1;
-    u8 b20[100];
+    char b20[100];
 
     v1 = func_ov027_020e3254(mUnk_14, 0);
-    OS_SPrintf((char *) b20, (const char *) "%s %s", mUnk_08->func_0200918c(0x10000f9, 0x3d), mUnk_24);
+    OS_SPrintf(b20, "%s %s", mUnk_08->func_0200918c(0x10000f9, 0x3d), mUnk_24);
     mUnk_04->func_02016750(0, 0x16, b20, 0x14, v1 + 0x10, 0xd, 0, 0);
     func_ov027_020e3384(mUnk_28, 0);
 }
@@ -44,7 +44,7 @@ s32 UnkStruct_ov027_020e2ba8::func_ov027_020e3254(s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     UnkStruct_020aa770 *v3;
-    u8 b20[52];
+    char b20[52];
 
     mUnk_04->func_02016878(0, 0x16, 0);
     v1 = a2 != 0 ? 2 : 0x14;
@@ -55,7 +55,7 @@ s32 UnkStruct_ov027_020e2ba8::func_ov027_020e3254(s32 a1, s32 a2) {
     }
     mUnk_04->func_02016750(0, 0x16, v3->func_0200918c(0x10000f9, 0x39), v1 + v2, 5, 3, 1, 0);
     mUnk_04->func_02016750(0, 0x16, mUnk_08->func_0200918c(0x10000f9, 0x3a), v1, 0x15, 0xd, 0, 0);
-    OS_SPrintf((char *) b20, (const char *) "%s %05d", mUnk_08->func_0200918c(0x10000f9, 0x3c), a1);
+    OS_SPrintf(b20, "%s %05d", mUnk_08->func_0200918c(0x10000f9, 0x3c), a1);
     mUnk_04->func_02016750(0, 0x16, b20, v1, 0x25, 0xd, 0, 0);
     return 0x25;
 }

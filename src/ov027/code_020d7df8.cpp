@@ -381,7 +381,7 @@ struct Unkov027_020d876cZ {
 
 s32 UnkStruct_ov027_020d801c::func_ov027_020d876c(s32 a1) {
     s32 a0 = (s32) this;
-    s32 v7;
+    u8 *v7;
     Rc4State sp2c;
 
     MI_CpuFill8((void *) (a0 + 4), 0, 0x3a8);
@@ -390,8 +390,8 @@ s32 UnkStruct_ov027_020d801c::func_ov027_020d876c(s32 a1) {
     memcpy((void *) (a0 + 4), sp14.mUnk_0c, 0x3a8);
     struct Unkov027_020d876cZ sp4 = {0x24, 5, 0x79, 0x11, 3, 0x85, 0x29, 6, 0x63, 0x10, 0x10, 0x75, 2, 8, 0x34, 0xab};
     sp2c.Init((const u8 *) &sp4, 0x10);
-    v7 = a0 + 4;
-    sp2c.Crypt((u8 *) v7, 0x3a8, (u8 *) v7);
+    v7 = (u8 *) a0 + 4;
+    sp2c.Crypt(v7, 0x3a8, v7);
     return a0 + 4;
 }
 
@@ -420,7 +420,7 @@ void UnkStruct_ov027_020d801c::func_ov027_020d8860(u8 *ba1, u8 *ba2) {
     s32 v3;
     s32 v4;
     s32 v6;
-    s32 v7;
+    void *v7;
     struct Unkov027_020d8860Z sp0;
 
     v1 = (s32) func_020010ec(0x200, 4);
@@ -440,13 +440,13 @@ void UnkStruct_ov027_020d801c::func_ov027_020d8860(u8 *ba1, u8 *ba2) {
         ((u16 *) &sp0)[v6] = v3 ^ ((u16 *) &sp0)[v6];
         v3 = ((u16 *) &sp0)[v6];
     } while (v4 < 4);
-    v7 = (s32) func_020010ec(0x104, 4);
+    v7 = func_020010ec(0x104, 4);
     InitRc4ByteState((Rc4ByteState *) v7, (u8 *) &sp0, 8);
-    CryptRc4Bytes((void *) v7, (void *) (a1 + 0x50), 0x358, (void *) a2);
+    CryptRc4Bytes(v7, (void *) (a1 + 0x50), 0x358, (void *) a2);
     if (v7 == 0) {
         return;
     }
-    func_02001124((void *) v7);
+    func_02001124(v7);
 }
 
 void UnkStruct_ov027_020d801c::func_ov027_020d8940() {

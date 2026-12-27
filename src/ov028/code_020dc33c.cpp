@@ -40,8 +40,8 @@ void Unkov028_020db9d8::func_ov028_020dc33c() {
     s32 v5;
     s32 v4;
     s32 v7;
-    s32 v8;
-    u8 sp20[32];
+    const void *v8;
+    char sp20[32];
     s32 z9;
 
     data_ov028_020dd700->func_ov028_020d2854(0x10000e8);
@@ -63,10 +63,10 @@ void Unkov028_020db9d8::func_ov028_020dc33c() {
             v4 += 8;
         } while (v5 < 3);
         v7 = func_ov028_020dc530((s32) this, v2, (s32) data_ov028_020dc9b0, 6, 0xe0);
-        func_ov028_020dbf40((char *) sp20);
+        func_ov028_020dbf40(sp20);
         v2->func_02006818(0, 9, 3, 0x10, 9, v7, -1, 0, 0xe, 0x1000115, 0);
-        v8 = (s32) sp20;
-        v2->func_v3(0, 4, 3, 1, (const void *) v8, 0);
+        v8 = sp20;
+        v2->func_v3(0, 4, 3, 1, v8, 0);
     } else {
         func_ov028_020dc530((s32) this, v2, (s32) data_ov028_020dc998, 3, 0xe0);
     }

@@ -667,7 +667,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d56ac(s32 a1, s32 a2) {
     s32 v12;
     s32 v16;
     s32 v17;
-    u8 sp14[24];
+    char sp14[24];
 
     mUnk_10.func_020168ac(0, 5, 0, 0, a1 << 4, 0x40, 0x10);
     mUnk_10.func_020168ac(0, 6, 0, 0, a1 << 4, 0x40, 0x10);
@@ -682,7 +682,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d56ac(s32 a1, s32 a2) {
             v5 = (s32) mUnk_2398->func_0200918c(0x10000fe, 7);
             v6 = v3 + 1;
         }
-        OS_SPrintf((char *) sp14, "%s%03d", v5, v6);
+        OS_SPrintf(sp14, "%s%03d", v5, v6);
         v7 = (a1 << 4) + 1;
         mUnk_10.func_02016750(0, 5, sp14, 5, v7, 1, 0, 0);
         if (v1->func_0205dff8(v3) != 0) {

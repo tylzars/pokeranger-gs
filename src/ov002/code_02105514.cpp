@@ -78,7 +78,7 @@ s32 func_ov002_02105590(Unkov002_02105590 *a0, s32 a1, Unk020031ac *a2) {
     s32 v11;
     s32 v12;
     s32 v13;
-    u8 sp0[12];
+    char sp0[12];
 
     if (a2) {
         v5 = Contains(a0, a2);
@@ -116,11 +116,11 @@ s32 func_ov002_02105590(Unkov002_02105590 *a0, s32 a1, Unk020031ac *a2) {
         v8 = a0->mUnk_14;
         switch (v8) {
             case 1:
-                OS_SPrintf((char *) sp0, "Enter%03d", a0->mUnk_48);
+                OS_SPrintf(sp0, "Enter%03d", a0->mUnk_48);
                 a0->func_ov002_02105898((s8 *) sp0, (s32) v7);
                 break;
             case 3:
-                OS_SPrintf((char *) sp0, "Leave%03d", a0->mUnk_48);
+                OS_SPrintf(sp0, "Leave%03d", a0->mUnk_48);
                 a0->func_ov002_02105898((s8 *) sp0, (s32) v7);
                 break;
             case 0:

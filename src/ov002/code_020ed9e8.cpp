@@ -447,7 +447,7 @@ s32 CFieldTargetObject::func_ov002_020ee93c(CFieldContext *a1) {
     s32 v1;
     s32 v2;
     ScriptBlock *v3;
-    u8 sp4[32];
+    char sp4[32];
 
     v1 = a1->mUnk_1f14;
     if (v1 == 1) {
@@ -470,7 +470,7 @@ s32 CFieldTargetObject::func_ov002_020ee93c(CFieldContext *a1) {
                     if (v3 != 0) {
                         mUnk_87c.mStackTop = (mUnk_87c.mStackTop - 1);
                         *mUnk_87c.mStackTop = mUnk_08;
-                        OS_SPrintf((char *) sp4, "Touch%03d", mUnk_878);
+                        OS_SPrintf(sp4, "Touch%03d", mUnk_878);
                         mUnk_87c.RunNamedFunction(v3, sp4, 1);
                     }
                 }

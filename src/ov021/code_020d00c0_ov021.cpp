@@ -785,7 +785,7 @@ void CNameEntryUsScene::func_ov021_020d1f2c() {
     s32 v9;
     struct Unkov021_020d1f2cZ x;
     struct Unkov021_020d1f2cY y;
-    u8 sp4[32];
+    char sp4[32];
 
     class UnkStruct_020aa770 *m = &data_020aa770;
     if (mUnk_23b0[0].mUnk_00 == -1) {
@@ -827,7 +827,7 @@ void CNameEntryUsScene::func_ov021_020d1f2c() {
             } while (i < mUnk_23a0);
         }
     }
-    CopyStringUpToSize((char *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4), (const char *) sp4,
+    CopyStringUpToSize((char *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4), sp4,
                        0x1f);
 }
 
@@ -840,7 +840,7 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
     s32 v6;
     struct Unk020031ac *v7;
     s32 v8;
-    u8 sp14[52];
+    char sp14[52];
 
     v1 = 0;
     v2 = &data_020b617c;
@@ -872,7 +872,7 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
         v7 = ((struct Unk020031ac *) &data_020bd32c);
         GX_SetVisiblePlane(0x1f);
         v8 = (((struct Unk020031ac *) &data_020bd32c))->mUnk_00 + (v7->mUnk_04 * 0x4);
-        OS_SPrintf((char *) sp14, (const char *) "%s%s", v8 + 4, v3->func_0200918c(0x10000ff, 0xe));
+        OS_SPrintf(sp14, "%s%s", v8 + 4, v3->func_0200918c(0x10000ff, 0xe));
         mUnk_14.func_02016750(0, 0x52, sp14, 0x60, 0, 0xb, 1, 0);
         mUnk_14.func_02016750(0, 0x53, v3->func_0200918c(0x10000ff, 0xf), 0x20, 0, 1, 1, 0);
         mUnk_14.func_02016750(0, 0x54, v3->func_0200918c(0x10000ff, 0x10), 0x20, 0, 1, 1, 0);

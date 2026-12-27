@@ -202,9 +202,9 @@ void CSignMemoOverwriteState::func_v16() {
 void CSignMemoOverwriteState::func_v17() {
     UnkStruct_020aa770 *v1;
     CBGText *v3;
-    s32 v5;
-    s32 v7;
-    s32 v9;
+    const void *v5;
+    const void *v7;
+    const void *v9;
 
     v1 = &data_020aa770;
     data_020aa714.func_02008e30(0, 0, 0xe, 0x1000117);
@@ -213,13 +213,13 @@ void CSignMemoOverwriteState::func_v17() {
     v3->func_02006544(2, 6, 3);
     v3->func_v2(1);
     v3->func_02006818(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, 0x1000115, 0);
-    v5 = (s32) v1->func_0200918c(0x1000104, data_ov030_020d5ed0.func_ov030_020d09ac((*&data_ov030_020d5e30).mUnk_9c));
-    v3->func_v3(0, 0x80, 0, 1, (const void *) v5, 1);
+    v5 = v1->func_0200918c(0x1000104, data_ov030_020d5ed0.func_ov030_020d09ac((*&data_ov030_020d5e30).mUnk_9c));
+    v3->func_v3(0, 0x80, 0, 1, v5, 1);
     v3->func_02006818(0, 0x10, 2, 0x10, 5, 0x41, -1, 0, 0xe, 0x1000115, 0);
-    v7 = (s32) v1->func_0200918c(0x1000104, 0x27);
-    v3->func_v3(0, 0x40, 2, 1, (const void *) v7, 1);
+    v7 = v1->func_0200918c(0x1000104, 0x27);
+    v3->func_v3(0, 0x40, 2, 1, v7, 1);
     v3->func_02006818(0, 0x10, 2, 0, 5, 0x61, -1, 0, 0xe, 0x1000115, 0);
-    v9 = (s32) v1->func_0200918c(0x1000104, 0x2a);
-    v3->func_v3(0, 0x40, 2, 1, (const void *) v9, 1);
+    v9 = v1->func_0200918c(0x1000104, 0x2a);
+    v3->func_v3(0, 0x40, 2, 1, v9, 1);
     delete v3;
 }

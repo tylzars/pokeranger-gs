@@ -418,7 +418,7 @@ void CSignMemoListState::func_ov030_020d1840(Unk0200a910 *a1) {
 void CSignMemoListState::func_ov030_020d1864() {
     CBGText *v1;
     CBGText *v2;
-    s32 v3;
+    const void *v3;
     CBGText *v4;
 
     data_ov030_020d5e20->func_ov030_020d08a8(0x1000104);
@@ -433,9 +433,9 @@ void CSignMemoListState::func_ov030_020d1864() {
     v2->func_v2(3);
     mUnk_1ad0c.func_02006818(0, 0xa, 3, 0xb, 0x14, 1, -1, 0, 0xe, 0x1000115, 0);
     mUnk_1ad0c.func_02006818(1, 0xd, 3, 1, 1, 0x1f, -1, 0, 0xe, 0x1000115, 0);
-    v3 = (s32) data_020aa770.func_0200918c(0x1000104, 0x25);
+    v3 = data_020aa770.func_0200918c(0x1000104, 0x25);
     v4 = &mUnk_1ad0c;
-    v4->func_v3(1, 0x33, 7, 3, (const void *) v3, 1);
+    v4->func_v3(1, 0x33, 7, 3, v3, 1);
     mUnk_1ad0c.func_02006818(2, 0xb, 3, 0xf, 2, 0x46, -1, 0, 0xe, 0x1000115, 0);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0xc | 0x4400;
 }

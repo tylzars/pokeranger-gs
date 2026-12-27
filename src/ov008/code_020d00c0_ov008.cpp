@@ -787,7 +787,7 @@ s32 CBrowserScene::func_ov008_020d260c(s32 a1, s32 a2) {
     s32 v1;
     s32 v5;
     s32 v6;
-    u8 v3[4];
+    char v3[4];
 
     v1 = mUnk_23b4[a2];
     v2 = &data_020aa770;
@@ -807,7 +807,7 @@ s32 CBrowserScene::func_ov008_020d260c(s32 a1, s32 a2) {
         v6 = (a1 << 4) + 1;
         mUnk_2c.func_02016750(0, 0x1d, v2->func_0200918c(0x10000e4, 7), 6, v6, 1, 0, 0);
     }
-    OS_SPrintf((char *) v3, "%03d", v5);
+    OS_SPrintf(v3, "%03d", v5);
     mUnk_2c.func_02016750(0, 0x1d, v3, 0x13, v6, 1, 0, 0);
     v7 = data_020bd37c.func_0205f25c(v1);
     s32 v8 = data_020bd32c.func_0205d9b8(v7->mUnk_2e)->mUnk_00;
@@ -837,7 +837,7 @@ void CBrowserScene::func_ov008_020d286c() {
 }
 
 void CBrowserScene::func_ov008_020d28a4(s32 a1) {
-    u8 b20[4];
+    char b20[4];
 
     mUnk_2b88 = 0;
     mUnk_2b90 = 0;
@@ -868,7 +868,7 @@ void CBrowserScene::func_ov008_020d28a4(s32 a1) {
     } else {
         mUnk_2c.func_02016750(0, 0xe, m->func_0200918c(0x1000105, 8), 0x28, 2, 5, 1, 0);
     }
-    OS_SPrintf((char *) b20, "%03d", mUnk_2b8c);
+    OS_SPrintf(b20, "%03d", mUnk_2b8c);
     mUnk_2c.func_02016750(0, 0xf, b20, 0x10, 2, 5, 1, 0);
     mUnk_2b90 = mUnk_23b4[0];
 }
@@ -1323,11 +1323,11 @@ s32 CBrowserScene::func_ov008_020d3f9c() {
 }
 
 void CBrowserScene::func_ov008_020d41c8() {
-    u8 b20[4];
+    char b20[4];
 
     mUnk_2c.func_02016878(0, 0xe, 0);
     mUnk_2c.func_02016878(0, 0xf, 0);
     mUnk_2c.func_02016750(0, 0xe, data_020aa770.func_0200918c(0x1000105, 6), 0x28, 2, 5, 1, 0);
-    OS_SPrintf((char *) b20, "%03d", mUnk_2b94);
+    OS_SPrintf(b20, "%03d", mUnk_2b94);
     mUnk_2c.func_02016750(0, 0xf, b20, 0x10, 2, 5, 1, 0);
 }

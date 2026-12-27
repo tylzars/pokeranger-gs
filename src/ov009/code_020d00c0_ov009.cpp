@@ -657,7 +657,7 @@ void CDictionaryScene::func_ov009_020d1a44() {
     s32 v5;
     s32 v6;
     s32 v8;
-    u8 sp14[4];
+    char sp14[4];
 
     v1 = &data_020aa770;
     mUnk_20.func_02016c84(0, 8, 0);
@@ -678,9 +678,9 @@ void CDictionaryScene::func_ov009_020d1a44() {
     if ((v4[v3 + 1]) != 0) {
         v6 = (v4[v3 + 1]) - v5 + 1;
     }
-    OS_SPrintf((char *) sp14, "%d", v7);
+    OS_SPrintf(sp14, "%d", v7);
     mUnk_20.func_02016750(0, 0x11, sp14, 6, 4, 1, 0, 0);
-    OS_SPrintf((char *) sp14, "%d", v6);
+    OS_SPrintf(sp14, "%d", v6);
     mUnk_20.func_02016750(0, 0x11, sp14, 0x13, 4, 1, 0, 0);
     mUnk_20.func_02016878(0, 0x12, 0);
     mUnk_20.func_02016750(0, 0x12, v1->func_0200918c(0x10000de, mUnk_2534), 0, 0, 0xb, 0, 0);
@@ -761,7 +761,7 @@ void CDictionaryScene::func_ov009_020d1dbc() {
     s32 v5;
     s32 v6;
     s32 v7;
-    u8 sp14[4];
+    char sp14[4];
 
     v1 = &data_020aa770;
     mUnk_20.func_02016c84(0, 9, 2);
@@ -785,9 +785,9 @@ void CDictionaryScene::func_ov009_020d1dbc() {
     if (v5 != 0) {
         v7 = v5 - v6 + 1;
     }
-    OS_SPrintf((char *) sp14, "%d", v9);
+    OS_SPrintf(sp14, "%d", v9);
     mUnk_20.func_02016750(0, 0x11, sp14, 6, 4, 1, 0, 0);
-    OS_SPrintf((char *) sp14, "%d", v7);
+    OS_SPrintf(sp14, "%d", v7);
     mUnk_20.func_02016750(0, 0x11, sp14, 0x13, 4, 1, 0, 0);
     mUnk_20.func_02016878(0, 0x12, 0);
     mUnk_20.func_02016750(0, 0x12, v1->func_0200918c(0x10000de, mUnk_2534), 0, 0, 0xb, 0, 0);
@@ -943,7 +943,7 @@ void CDictionaryScene::func_ov009_020d26d0() {
     s32 v3;
     s32 v4;
     s32 v5;
-    u8 sp14[4];
+    char sp14[4];
 
     v1 = &data_020aa770;
     mUnk_23e8 = mUnk_20.func_02017988(0, 0);
@@ -964,9 +964,9 @@ void CDictionaryScene::func_ov009_020d26d0() {
     if (v4 != 0) {
         v5 = v4 - data_ov009_020d3b80[v3] + 1;
     }
-    OS_SPrintf((char *) sp14, "%d", 1);
+    OS_SPrintf(sp14, "%d", 1);
     mUnk_20.func_02016750(0, 0x11, sp14, 6, 4, 1, 0, 0);
-    OS_SPrintf((char *) sp14, "%d", v5);
+    OS_SPrintf(sp14, "%d", v5);
     mUnk_20.func_02016750(0, 0x11, sp14, 0x13, 4, 1, 0, 0);
     MIi_CpuClearFast(0, G2_GetBG0ScrPtr(), 0x800);
     mUnk_20.func_02016704(0, 0x12, 1, 0x1000115, -1, -1);

@@ -248,11 +248,11 @@ void CDemoLargeBmpMap::func_ov028_020d6184(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     s32 v3;
     s32 v4;
     s32 v5;
-    u8 sp4[32];
+    char sp4[32];
 
     long v1 = a4;
     v2 = a5;
-    OS_SPrintf((char *) sp4, (const char *) "%c%03d_%02d", a1 + 0x6d, a2, a3);
+    OS_SPrintf(sp4, "%c%03d_%02d", a1 + 0x6d, a2, a3);
     func_ov028_020d5d20(sp4);
     mUnk_e1f8 = NNS_GfdDefaultFuncAllocTexVram(mUnk_e1e8, 0, 0);
     v3 = NNS_GfdDefaultFuncAllocPlttVram(mUnk_e1ec, 0, 0);

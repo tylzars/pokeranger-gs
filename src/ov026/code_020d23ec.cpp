@@ -577,7 +577,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d38f4() {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
-    u8 v5[24];
+    char v5[24];
     s32 v4;
 
     mUnk_10.func_02016878(0, 0x10, 0);
@@ -596,7 +596,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d38f4() {
     v2 = mUnk_2400 - v1;
     v3 = mUnk_23fc - v1 + 1;
     v4 = v2 + 1;
-    OS_SPrintf((char *) v5, "%d%s%d", v4, mUnk_2398->func_0200918c(0x10000ed, 4), v3);
+    OS_SPrintf(v5, "%d%s%d", v4, mUnk_2398->func_0200918c(0x10000ed, 4), v3);
     mUnk_10.func_02016878(0, 0x11, 0);
     mUnk_10.func_02016750(0, 0x11, v5, 0x10, 0, 1, 1, 0);
     func_ov026_020d3d3c();

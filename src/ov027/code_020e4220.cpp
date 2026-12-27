@@ -111,7 +111,7 @@ inline s32 *func_ov027_020e44a8_inline2() {
     s32 *v1 = (s32 *) operator new(0x3fc);
 
     if (!v1) {
-        printf((const char *) "Memory allocation failure");
+        printf("Memory allocation failure");
         abort();
     }
     return v1;

@@ -60,7 +60,7 @@ void CFieldChapterJumpState::func_v0(CFieldContext *a1) {}
 void CFieldChapterJumpState::Proc(CFieldContext *a1, s32 a2) {
     s32 v1;
     Unk0205f364 *v2;
-    u8 sp4[32];
+    char sp4[32];
 
     data_020aa2d4->func_020028bc();
     data_020aa2d4->func_02002960(0, "FieldChapterJumpState.cpp", 0x21, __FUNCTION__);
@@ -69,8 +69,8 @@ void CFieldChapterJumpState::Proc(CFieldContext *a1, s32 a2) {
     data_020bd32c.func_0205c310();
     a1->func_ov002_020d832c(v1);
     data_020aa2d4->func_02002960(1, "FieldChapterJumpState.cpp", 0x2e, __FUNCTION__);
-    OS_SPrintf((char *) sp4, "c%03d_start", v2->mUnk_08);
-    a1->func_ov002_020d8568((char *) sp4, 1, 0);
+    OS_SPrintf(sp4, "c%03d_start", v2->mUnk_08);
+    a1->func_ov002_020d8568(sp4, 1, 0);
     a1->mUnk_1f18 = 7;
     a1->mUnk_1f1c = 0;
 }

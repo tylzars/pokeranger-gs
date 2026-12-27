@@ -1939,10 +1939,10 @@ void UnkStruct_ov027_020e84e0::func_ov027_020e8844(s32 a1) {
 
 void UnkStruct_ov027_020e84e0::func_ov027_020e8958(s32 a1, s32 a2, s32 a3) {
     s32 v1;
-    u8 b20[100];
+    char b20[100];
 
     v1 = func_ov027_020e8a70(a1);
-    OS_SPrintf((char *) b20, (const char *) "%s %04d%s%04d", mUnk_04->func_0200918c(0x10000f9, 0x3b), a2, "-", a3);
+    OS_SPrintf(b20, "%s %04d%s%04d", mUnk_04->func_0200918c(0x10000f9, 0x3b), a2, "-", a3);
     mUnk_00->func_02016750(1, 0, b20, 8, v1 + 0x10, 1, 0, 0);
     func_ov027_020e8b88();
 }
@@ -1950,31 +1950,31 @@ void UnkStruct_ov027_020e84e0::func_ov027_020e8958(s32 a1, s32 a2, s32 a3) {
 void UnkStruct_ov027_020e84e0::func_ov027_020e89ec(s32 a1, char *ba2) {
     s32 a2 = (s32) ba2;
     s32 v1;
-    u8 b20[100];
+    char b20[100];
 
     v1 = func_ov027_020e8a70(a1);
-    OS_SPrintf((char *) b20, (const char *) "%s %s", mUnk_04->func_0200918c(0x10000f9, 0x3d), a2);
+    OS_SPrintf(b20, "%s %s", mUnk_04->func_0200918c(0x10000f9, 0x3d), a2);
     mUnk_00->func_02016750(1, 0, b20, 8, v1 + 0x10, 1, 0, 0);
     func_ov027_020e8b88();
 }
 
 s32 UnkStruct_ov027_020e84e0::func_ov027_020e8a70(s32 a1) {
-    u8 b20[52];
+    char b20[52];
 
     func_ov027_020e8c50(2);
     mUnk_00->func_02016878(1, 0, 0);
     mUnk_00->func_02016750(1, 0, mUnk_04->func_0200918c(0x10000f9, 0x39), 0x70, 4, 3, 1, 0);
     mUnk_00->func_02016750(1, 0, mUnk_04->func_0200918c(0x10000f9, 0x3a), 8, 0x24, 1, 0, 0);
-    OS_SPrintf((char *) b20, (const char *) "%s %05d", mUnk_04->func_0200918c(0x10000f9, 0x3c), a1);
+    OS_SPrintf(b20, "%s %05d", mUnk_04->func_0200918c(0x10000f9, 0x3c), a1);
     mUnk_00->func_02016750(1, 0, b20, 8, 0x34, 1, 0, 0);
     return 0x34;
 }
 
 void UnkStruct_ov027_020e84e0::func_ov027_020e8b88() {
-    u8 sp14[32];
+    char sp14[32];
 
     mUnk_00->func_02016750(1, 0, mUnk_04->func_0200918c(0x10000f9, 0x4c), 0x70, 0x64, 3, 1, 0);
-    OS_SPrintf((char *) sp14, (const char *) "%s %s", mUnk_04->func_0200918c(0x10000f9, 0x3d),
+    OS_SPrintf(sp14, "%s %s", mUnk_04->func_0200918c(0x10000f9, 0x3d),
                data_020bd32c.func_0205c3a4_inline()->mUnk_04);
     mUnk_00->func_02016750(1, 0, sp14, 8, 0x84, 1, 0, 0);
 }

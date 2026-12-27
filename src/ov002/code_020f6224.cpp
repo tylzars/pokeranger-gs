@@ -258,7 +258,7 @@ void CFieldActor::func_v2(s32 a1) {
     if (func_v2_inline2(*(s32 *) ((u8 *) this + 0x58c), -1)) {
         v7 = mUnk_20.func_020126e4(0);
         if (v7) {
-            mUnk_1d8.func_0204f2c4(((s16 *) v7)[0] << 4, 0, (((s16 *) v7)[2] - ((s16 *) v7)[1]) << 4);
+            mUnk_1d8.func_0204f2c4(v7->mUnk_00 << 4, 0, (v7->mUnk_04 - v7->mUnk_02) << 4);
         } else {
             mUnk_1d8.func_0204f2c4(0, 0, 0x20000);
         }
@@ -306,8 +306,8 @@ void CFieldActor::func_v2(s32 a1) {
         if (mUnk_5c0[i] >= 0) {
             v7 = mUnk_20.func_020126e4(mUnk_5c0[i]);
             if (v7) {
-                v5.mUnk_00 += ((s16 *) v7)[0] << 4;
-                v5.mUnk_04 += ((s16 *) v7)[1] << 4;
+                v5.mUnk_00 += v7->mUnk_00 << 4;
+                v5.mUnk_04 += v7->mUnk_02 << 4;
             }
         }
         mUnk_5b0[i]->func_v10(&v5);

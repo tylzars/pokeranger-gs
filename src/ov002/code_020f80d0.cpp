@@ -36,7 +36,7 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
                                             struct UnkS32x4 *a5, s32 *a6) {
     struct Unkov002_020f83c4D *v1;
     s32 v2;
-    s32 v3;
+    CFieldActor *v3;
     struct Vec3 *v5;
     s32 v6;
     s32 v7;
@@ -55,7 +55,7 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
     struct Vec3 b24;
 
     v2 = a2;
-    v3 = a3;
+    v3 = (CFieldActor *) a3;
     for (v1 = mUnk_00; v1; v1 = v1->mUnk_00) {
         s32 on = (v1->mUnk_18 & 2) != 0;
         if (on != 0) {
@@ -124,7 +124,7 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
                     v18 = n != 0;
                     v1->mUnk_18 = v1->mUnk_18 | 1;
                     if (v16 && v3 != 0) {
-                        v16->func_v0((CFieldActor *) v3, v18);
+                        v16->func_v0(v3, v18);
                     }
                     v1->mUnk_18 = v1->mUnk_18 | 4;
                     return 1;
@@ -133,7 +133,7 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
                 if (lit != 0) {
                     v15 = v1->mUnk_04;
                     if (v15 && v3 != 0) {
-                        v15->func_v0((CFieldActor *) v3, 2);
+                        v15->func_v0(v3, 2);
                     }
                     v1->mUnk_18 = v1->mUnk_18 & ~1;
                 }
