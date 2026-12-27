@@ -58,8 +58,8 @@ void CEnvEffectGimickStorm::Reset() {
     } while (i < 4);
     mParticleCount = 0xa;
     mDepthCount = 0xa;
-    mParticles = (struct Unk02032b74 *) AllocMemory(mParticleCount * 0x54, 4);
-    mParticleSprites = (struct Unk02032b74B *) AllocMemory(mParticleCount * 0x24, 4);
+    mParticles = (struct GimickStormParticle *) AllocMemory(mParticleCount * 0x54, 4);
+    mParticleSprites = (struct GimickStormSprite *) AllocMemory(mParticleCount * 0x24, 4);
 }
 
 void CEnvEffectGimickStorm::Setup(void *data) {
@@ -150,11 +150,11 @@ BOOL CEnvEffectGimickStorm::AdvanceParticles() {
     s32 phase = mWrapCheckFrames % 8;
     s32 viewX = mViewX;
     s32 viewY = mViewY;
-    struct Unk02032b74B *sprite = mParticleSprites;
-    struct Unk02032b74 *particle = mParticles;
+    struct GimickStormSprite *sprite = mParticleSprites;
+    struct GimickStormParticle *particle = mParticles;
 
     for (s32 i = 0; i < mParticleCount; i++) {
-        if (particle->mUnk_00 == FALSE) {
+        if (particle->mPresent == FALSE) {
             sprite++;
             goneCount++;
             particle++;
@@ -162,41 +162,41 @@ BOOL CEnvEffectGimickStorm::AdvanceParticles() {
         }
         BOOL wrapped = FALSE;
         Unk020031ac position __attribute__((aligned(4)));
-        position.mUnk_00 = sprite->mUnk_14 + sprite->mUnk_1c;
-        position.mUnk_04 = sprite->mUnk_18 + sprite->mUnk_20;
-        sprite->mUnk_14 = position.mUnk_00;
-        sprite->mUnk_18 = position.mUnk_04;
-        sprite->mUnk_04 = (sprite->mUnk_14 >> 0xc) - viewX;
-        sprite->mUnk_08 = (sprite->mUnk_18 >> 0xc) - viewY;
+        position.mUnk_00 = sprite->mPositionX + sprite->mVelocityX;
+        position.mUnk_04 = sprite->mPositionY + sprite->mVelocityY;
+        sprite->mPositionX = position.mUnk_00;
+        sprite->mPositionY = position.mUnk_04;
+        sprite->mX = (sprite->mPositionX >> 0xc) - viewX;
+        sprite->mY = (sprite->mPositionY >> 0xc) - viewY;
         if (i % 8 == phase) {
-            if (sprite->mUnk_08 < -0x60) {
-                sprite->mUnk_18 = viewY + (AdvanceParticles_inline() % 16 + 0xf0) << 0xc;
+            if (sprite->mY < -0x60) {
+                sprite->mPositionY = viewY + (AdvanceParticles_inline() % 16 + 0xf0) << 0xc;
                 wrapped = TRUE;
-            } else if (sprite->mUnk_08 > 0x120) {
-                sprite->mUnk_18 = viewY + (-0x30 - AdvanceParticles_inline() % 16) << 0xc;
+            } else if (sprite->mY > 0x120) {
+                sprite->mPositionY = viewY + (-0x30 - AdvanceParticles_inline() % 16) << 0xc;
                 wrapped = TRUE;
             }
-            if (sprite->mUnk_04 < -0x20) {
-                sprite->mUnk_14 = viewX + (AdvanceParticles_inline() % 16 + 0x120) << 0xc;
+            if (sprite->mX < -0x20) {
+                sprite->mPositionX = viewX + (AdvanceParticles_inline() % 16 + 0x120) << 0xc;
                 wrapped = TRUE;
-            } else if (sprite->mUnk_04 > 0x120) {
-                sprite->mUnk_14 = viewX + (-0x20 - AdvanceParticles_inline() % 16) << 0xc;
+            } else if (sprite->mX > 0x120) {
+                sprite->mPositionX = viewX + (-0x20 - AdvanceParticles_inline() % 16) << 0xc;
                 wrapped = TRUE;
             }
         }
         if (wrapped == TRUE) {
             if (mEnabled == FALSE) {
-                particle->mUnk_00 = FALSE;
+                particle->mPresent = FALSE;
             }
-            func_02030dc8(&gGimickStormFadeInRamp, &particle->mUnk_08);
-            mAnimRecord->func_020305c4(&particle->mUnk_14);
+            func_02030dc8(&gGimickStormFadeInRamp, &particle->mFade);
+            mAnimRecord->func_020305c4(&particle->mScaleAnim);
         } else {
-            particle->mUnk_08.func_02030e3c(0);
-            particle->mUnk_14.func_020307c4(1);
+            particle->mFade.func_02030e3c(0);
+            particle->mScaleAnim.func_020307c4(1);
         }
-        sprite->mUnk_00 = particle->mUnk_08.mAlpha;
-        sprite->mUnk_0c = particle->mUnk_14.mUnk_00.mUnk_0c;
-        sprite->mUnk_10 = particle->mUnk_14.mUnk_00.mUnk_10;
+        sprite->mAlpha = particle->mFade.mAlpha;
+        sprite->mScaleX = particle->mScaleAnim.mUnk_00.mUnk_0c;
+        sprite->mScaleY = particle->mScaleAnim.mUnk_00.mUnk_10;
         particle++;
         sprite++;
     }
@@ -236,7 +236,7 @@ typedef s32 (*FN)(...);
 
 void CEnvEffectGimickStorm::func_v3(IDrawableListener *listener) {
     IDrawableListener *keptListener __attribute__((aligned(4)));
-    struct Unk02032b74B *sprite;
+    struct GimickStormSprite *sprite;
     s32 i;
     u32 spriteAlpha;
     u32 alphaLimit;
@@ -253,7 +253,7 @@ void CEnvEffectGimickStorm::func_v3(IDrawableListener *listener) {
         sprite = mParticleSprites;
         while (i < mParticleCount) {
             G3_PushMtx();
-            spriteAlpha = sprite->mUnk_00;
+            spriteAlpha = sprite->mAlpha;
             alphaLimit = mAlpha;
             if (spriteAlpha > alphaLimit) {
                 mMaterial.mAlpha = alphaLimit;
@@ -262,10 +262,10 @@ void CEnvEffectGimickStorm::func_v3(IDrawableListener *listener) {
             }
             BuildMaterial(&mMaterial);
             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
-            translateY = sprite->mUnk_08;
-            G3_Translate(sprite->mUnk_04, translateY, 0);
-            scaleY = sprite->mUnk_10;
-            G3_Scale(sprite->mUnk_0c, scaleY, 0x1000);
+            translateY = sprite->mY;
+            G3_Translate(sprite->mX, translateY, 0);
+            scaleY = sprite->mScaleY;
+            G3_Scale(sprite->mScaleX, scaleY, 0x1000);
             MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             G3_PopMtx(1);
             sprite++;
@@ -283,8 +283,8 @@ void CEnvEffectGimickStorm::func_v3(IDrawableListener *listener) {
 }
 
 void CEnvEffectGimickStorm::InitParticles(s32 a1) {
-    struct Unk02032b74B *sprite;
-    struct Unk02032b74 *particle;
+    struct GimickStormSprite *sprite;
+    struct GimickStormParticle *particle;
     u32 v4;
     s32 randomX;
     u32 v6;
@@ -294,19 +294,19 @@ void CEnvEffectGimickStorm::InitParticles(s32 a1) {
     sprite = mParticleSprites;
     particle = mParticles;
     while (i < mParticleCount) {
-        sprite->mUnk_00 = 0x10;
+        sprite->mAlpha = 0x10;
         sprite->mUnk_02 = 0x7fff;
-        sprite->mUnk_04 = i % 0xa * 0x24 + ((randomX = 0x7fff & MATH_Rand16_i(&gRandContext, 0)) % 0x10 - 8);
-        sprite->mUnk_08 = ((i & 0xfff0) >> 4) * 0xc - 0x100;
-        sprite->mUnk_14 = sprite->mUnk_04 + mViewX << 0xc;
-        sprite->mUnk_18 = sprite->mUnk_08 + mViewY << 0xc;
-        sprite->mUnk_1c = 0;
+        sprite->mX = i % 0xa * 0x24 + ((randomX = 0x7fff & MATH_Rand16_i(&gRandContext, 0)) % 0x10 - 8);
+        sprite->mY = ((i & 0xfff0) >> 4) * 0xc - 0x100;
+        sprite->mPositionX = sprite->mX + mViewX << 0xc;
+        sprite->mPositionY = sprite->mY + mViewY << 0xc;
+        sprite->mVelocityX = 0;
         randomSpeed = 0x7fff & MATH_Rand16_i(&gRandContext, 0);
-        sprite->mUnk_20 = (randomSpeed % 8 << 0xa) + 0x4000;
+        sprite->mVelocityY = (randomSpeed % 8 << 0xa) + 0x4000;
         sprite++;
-        func_02030dc8(&gGimickStormFadeInRamp, &particle->mUnk_08);
-        mAnimRecord->func_020305c4(&particle->mUnk_14);
-        particle->mUnk_00 = TRUE;
+        func_02030dc8(&gGimickStormFadeInRamp, &particle->mFade);
+        mAnimRecord->func_020305c4(&particle->mScaleAnim);
+        particle->mPresent = TRUE;
         particle++;
         i++;
     }

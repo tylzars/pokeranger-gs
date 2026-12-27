@@ -10,87 +10,98 @@
 #include "code_0207178c.h"
 #include "matrix_4x3_basic_2.h"
 
-struct Unk02037244X;
+struct MassEmitterSprite;
 struct Unk020305c4;
 struct Unk020305c4B;
 struct EnvEffectParamRecord;
 struct AlphaRamp;
-struct Unk020382f0;
-struct Unk020382f0B;
-struct Unk02037244X;
+struct MassEmitterView;
+struct MassEmitterParticleView;
+struct MassEmitterSprite;
 struct Unk0209bdb8;
 
-struct Unk020382f0 {
+// The emitter as the particle state functions read it.
+struct MassEmitterView {
     /* 000 */ s32 pad_00[3];
-    /* 00c */ s32 mUnk_0c;
+    /* 00c */ BOOL mIsDone;
     /* 010 */ u8 pad_10[0x8e];
-    /* 09e */ u16 mUnk_9e;
+    /* 09e */ u16 mAlpha;
     /* 0a0 */ s32 pad_a0[21];
-    /* 0f4 */ s32 mUnk_f4;
+    /* 0f4 */ s32 mUpdateFrames;
     /* 0f8 */ s32 pad_f8[3];
-    /* 104 */ struct EnvEffectParamRecord *mUnk_104[4];
-    /* 114 */ struct Unk020305c4 *mUnk_114[2];
+    /* 104 */ struct EnvEffectParamRecord *mParamRecords[4];
+    /* 114 */ struct Unk020305c4 *mAnimRecords[2];
     /* 11c */ s32 pad_11c[194];
-    /* 424 */ struct UnkS16x2 *mUnk_424;
+    /* 424 */ struct UnkS16x2 *mPoints;
 };
 
-struct Unk020382f0B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ struct Unk020031ac mUnk_10;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ struct Unk020031ac mUnk_20;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
+// MassEmitterParticle with its offset and drift offset as vectors.
+struct MassEmitterParticleView {
+    /* 00 */ s32 mPositionX;
+    /* 04 */ s32 mPositionY;
+    /* 08 */ s32 mStartPositionX;
+    /* 0c */ s32 mStartPositionY;
+    /* 10 */ struct Unk020031ac mOffset;
+    /* 18 */ s32 mVelocityX;
+    /* 1c */ s32 mVelocityY;
+    /* 20 */ struct Unk020031ac mDriftOffset;
+    /* 28 */ s32 mDriftVelocityX;
+    /* 2c */ s32 mDriftVelocityY;
     /* 30 */ s32 pad_30[2];
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u16 mUnk_3a;
-    /* 3c */ u16 mUnk_3c;
+    /* 38 */ u16 mDriftAngle;
+    /* 3a */ u16 mIsFading;
+    /* 3c */ u16 mTiltDegrees;
     /* 3e */ u8 pad_3e[0x2];
-    /* 40 */ u8 mUnk_40;
+// mDelayTimer: counted down before a restart or a spawn; states 0 and 9 keep 0xff in it, state 17 counts it up
+    /* 40 */ u8 mDelayTimer;
     /* 41 */ u8 pad_41[0x1];
-    /* 42 */ u8 mUnk_42;
-    /* 43 */ u8 mUnk_43;
-    /* 44 */ u16 mUnk_44;
-    /* 46 */ u16 mUnk_46;
-    /* 48 */ u16 mUnk_48;
-    /* 4a */ s16 mUnk_4a;
+    /* 42 */ u8 mDelayMin;
+    /* 43 */ u8 mDelayRange;
+// mSpinAngle: the sprite's own angle in states 1 and 12, an interval in states 10 and 17, else a lap count of 0 to
+// 2
+    /* 44 */ u16 mSpinAngle;
+    /* 46 */ u16 mAngle;
+    /* 48 */ u16 mEndAngle;
+    /* 4a */ s16 mStartAngle;
     /* 4c */ u8 pad_4c[0x2];
-    /* 4e */ s16 mUnk_4e;
-    /* 50 */ s16 mUnk_50;
-    /* 52 */ s16 mUnk_52;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
+    /* 4e */ s16 mStartRadius;
+    /* 50 */ s16 mBaseRadius;
+    /* 52 */ s16 mMaxRadius;
+    /* 54 */ s32 mRadius;
+    /* 58 */ s32 mRadiusPerCall;
     /* 5c */ s32 pad_5c[1];
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s16 mUnk_64;
-    /* 66 */ u16 mUnk_66;
-    /* 68 */ u16 mUnk_68;
-    /* 6a */ u16 mUnk_6a;
+    /* 60 */ s32 mSpeed;
+    /* 64 */ s16 mAnglePerCall;
+    /* 66 */ u16 mPointIndex;
+    /* 68 */ u16 mTimer;
+    /* 6a */ u16 mLifeFrameCount;
     /* 6c */ s32 mUnk_6c;
     /* 70 */ s32 mUnk_70;
-    /* 74 */ s16 mUnk_74;
-    /* 76 */ u16 mUnk_76;
-    /* 78 */ s16 mUnk_78;
-    /* 7a */ s16 mUnk_7a;
-    /* 7c */ s16 mUnk_7c;
-    /* 7e */ s16 mUnk_7e;
+    /* 74 */ s16 mAimOffsetY;
+    /* 76 */ u16 mRadialDelayRange;
+    /* 78 */ s16 mAreaOffsetX;
+    /* 7a */ s16 mAreaOffsetY;
+    /* 7c */ s16 mAreaWidth;
+    /* 7e */ s16 mAreaHeight;
 };
 
-extern const struct Unk0209bdb8 data_0209c206;
+extern const struct Unk0209bdb8 gMassEmitterFadeOutRamp;
 
-void func_02037c78(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02037244X *a2);
-s32 func_02037f34(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02037244X *a2);
-void func_0203812c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02037244X *a2);
-void func_020382f0(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02037244X *a2);
-void func_02038614(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02037244X *a2);
+void AdvanceOrbitParticle(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
+                          struct MassEmitterSprite *sprite);
+s32 AdvanceFastOrbitParticle(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
+                             struct MassEmitterSprite *sprite);
+void AdvanceGrowingOrbitState10(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
+                                struct MassEmitterSprite *sprite);
+void AdvanceSpinningParticle(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
+                             struct MassEmitterSprite *sprite);
+void AdvanceAreaParticle(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
+                         struct MassEmitterSprite *sprite);
 
 // turns `a` by `b` degrees and adds the point of a1: the pair comes in by value (its copy is the dead 8 bytes on the
 // stack)
-static inline void func_02037c78_inline(Unk020031ac *a0, struct Unk020382f0B *a1, Unk020031ac a, s32 b) {
+static inline void AdvanceOrbitParticle_inline(Unk020031ac *a0, struct MassEmitterParticleView *a1, Unk020031ac a,
+                                               s32 b) {
     struct Vec3 d;
     struct Vec3 c;
     MtxFx43 m;
@@ -102,7 +113,7 @@ static inline void func_02037c78_inline(Unk020031ac *a0, struct Unk020382f0B *a1
     b <<= 0xc;
     MTX_RotX43_(&m, FX_SinCosTable_[DEG_TO_ANGLE(b) >> 4 << 1], FX_SinCosTable_[(DEG_TO_ANGLE(b) >> 4 << 1) + 1]);
     MTX_MultVec43(&d, &m, &c);
-    s32 y = a1->mUnk_04 + c.z;
-    a0->mUnk_00 = a1->mUnk_00 + c.x;
+    s32 y = a1->mPositionY + c.z;
+    a0->mUnk_00 = a1->mPositionX + c.x;
     a0->mUnk_04 = y;
 }

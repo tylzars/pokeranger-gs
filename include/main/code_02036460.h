@@ -19,9 +19,9 @@ public:
     virtual void FadeOut(s32 a1);
     virtual void Advance();
 
-    /* 148 */ s32 mUnk_148;
-    /* 14c */ s32 mUnk_14c;
-    /* 150 */ s32 mUnk_150;
+    /* 148 */ s32 mScrollDistance;
+    /* 14c */ s32 mScaleX;
+    /* 150 */ s32 mScaleY;
 };
 
 class CEnvEvRecollection : public CEnvEffectFilterBase {
@@ -35,14 +35,14 @@ public:
     virtual void Advance();
 
     /* 148 */ s32 mUnk_148;
-    /* 14c */ s32 mUnk_14c[2];
-    /* 154 */ s32 mUnk_154[2];
-    /* 15c */ s32 mUnk_15c;
-    /* 160 */ s32 mUnk_160;
-    /* 164 */ CTexture *mUnk_164[2];
-    /* 16c */ struct TexturePalette *mUnk_16c[2];
-    /* 174 */ struct AlphaRamp mUnk_174[2];
-    /* 18c */ struct Unk020305c4B mUnk_18c[2];
+    /* 14c */ s32 mScaleAnimFrames[2];
+    /* 154 */ s32 mAlphaRampFrames[2];
+    /* 15c */ s32 mScaleX;
+    /* 160 */ s32 mScaleY;
+    /* 164 */ CTexture *mTextures[2];
+    /* 16c */ struct TexturePalette *mTexturePalettes[2];
+    /* 174 */ struct AlphaRamp mAlphaRamps[2];
+    /* 18c */ struct Unk020305c4B mScaleAnims[2];
 };
 
 class CEnvEffectPrimTriSurfaceWater : public CEnvEffectPrimTri {
@@ -57,5 +57,5 @@ public:
     virtual void Start();
 
     /* 154 */ s32 mUnk_154;
-    /* 158 */ struct AlphaRamp mUnk_158;
+    /* 158 */ struct AlphaRamp mFlashRamp;
 };

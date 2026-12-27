@@ -33,47 +33,48 @@
 #include "main/code_0202bfd0.h"
 #include "fx_mtx44.h"
 
-const struct Unk0209bdb8 data_0209c150[2] = {{4, {0, 0}, 0x1000, -64, 0}, {3, {0, 0}, 0, 0x40, 0x1000}};
+const struct Unk0209bdb8 gRecollectionAlphaRamps[2] = {{4, {0, 0}, 0x1000, -64, 0}, {3, {0, 0}, 0, 0x40, 0x1000}};
 
-const struct Unk0209bdd8 data_0209c164[2] = {{0x1400, 0x1400, 0xc, 0xc, 0x1400, 0x1000, 0x1400, 0x1000, 0, 0},
-                                             {0x1000, 0x1000, 0xc, 0xc, 0x1400, 0x1000, 0x1400, 0x1000, 0, 0}};
+const struct Unk0209bdd8 gRecollectionScaleAnims[2] = {
+    {0x1400, 0x1400, 0xc, 0xc, 0x1400, 0x1000, 0x1400, 0x1000, 0, 0},
+    {0x1000, 0x1000, 0xc, 0xc, 0x1400, 0x1000, 0x1400, 0x1000, 0, 0}};
 
 CEnvEvRecollection::CEnvEvRecollection() {}
 
-extern const struct Unk0209bdb8 data_0209c150[2];
-extern const struct Unk0209bdd8 data_0209c164[2];
+extern const struct Unk0209bdb8 gRecollectionAlphaRamps[2];
+extern const struct Unk0209bdd8 gRecollectionScaleAnims[2];
 
-void CEnvEvRecollection::Setup(void *a1) {
-    struct Unk02033dd8B *b1 = (struct Unk02033dd8B *) a1;
-    s32 v1 __attribute__((aligned(4)));
+void CEnvEvRecollection::Setup(void *data) {
+    struct Unk02033dd8B *setup = (struct Unk02033dd8B *) data;
+    s32 i __attribute__((aligned(4)));
 
-    mState = b1->mUnk_24;
-    mEffectId = b1->mUnk_28;
-    mUnk_15c = b1->mUnk_2c;
-    mUnk_160 = b1->mUnk_30;
-    mUnk_164[0] = b1->mUnk_00;
-    mUnk_16c[0] = b1->mUnk_04;
-    mUnk_164[1] = b1->mUnk_38;
-    mUnk_16c[1] = b1->mUnk_3c;
-    mMaterial.mColor = b1->mUnk_34;
-    mMaterial.mAlpha = b1->mUnk_20;
-    CEnvEffectFilterBase::SetupFilter(b1);
-    mMaterial.mTexture = mUnk_164[1];
-    mMaterial.mTexturePalette = mUnk_16c[1];
+    mState = setup->mUnk_24;
+    mEffectId = setup->mUnk_28;
+    mScaleX = setup->mUnk_2c;
+    mScaleY = setup->mUnk_30;
+    mTextures[0] = setup->mUnk_00;
+    mTexturePalettes[0] = setup->mUnk_04;
+    mTextures[1] = setup->mUnk_38;
+    mTexturePalettes[1] = setup->mUnk_3c;
+    mMaterial.mColor = setup->mUnk_34;
+    mMaterial.mAlpha = setup->mUnk_20;
+    CEnvEffectFilterBase::SetupFilter(setup);
+    mMaterial.mTexture = mTextures[1];
+    mMaterial.mTexturePalette = mTexturePalettes[1];
     mMaterial.mRepeatMode = 3;
     mMaterial.mFlipMode = 3;
     BuildMaterial(&mMaterial);
-    v1 = 0;
-    mUnk_148 = v1;
-    mUnk_15c = b1->mUnk_2c;
-    mUnk_160 = b1->mUnk_30;
-    while (v1 < 2) {
-        func_02030dc8(&data_0209c150[v1], &mUnk_174[v1]);
-        func_02030620(&data_0209c164[v1], &mUnk_18c[v1]);
-        mUnk_18c[v1].mUnk_00.mUnk_00 = 1;
-        mUnk_154[v1] = 0;
-        mUnk_14c[v1] = 0;
-        v1++;
+    i = 0;
+    mUnk_148 = i;
+    mScaleX = setup->mUnk_2c;
+    mScaleY = setup->mUnk_30;
+    while (i < 2) {
+        func_02030dc8(&gRecollectionAlphaRamps[i], &mAlphaRamps[i]);
+        func_02030620(&gRecollectionScaleAnims[i], &mScaleAnims[i]);
+        mScaleAnims[i].mUnk_00.mUnk_00 = 1;
+        mAlphaRampFrames[i] = 0;
+        mScaleAnimFrames[i] = 0;
+        i++;
     }
 }
 
@@ -81,15 +82,15 @@ void CEnvEvRecollection::Advance() {
     s32 i __attribute__((aligned(4))) = 0;
 
     while (i < 2) {
-        if (mUnk_174[i].func_02030e3c(0) == 1) {
-            mUnk_154[i] = 0;
+        if (mAlphaRamps[i].func_02030e3c(0) == 1) {
+            mAlphaRampFrames[i] = 0;
         } else {
-            mUnk_154[i]++;
+            mAlphaRampFrames[i]++;
         }
-        if (mUnk_18c[i].func_020307c4(1) == 1) {
-            mUnk_14c[i] = 0;
+        if (mScaleAnims[i].func_020307c4(1) == 1) {
+            mScaleAnimFrames[i] = 0;
         } else {
-            mUnk_14c[i]++;
+            mScaleAnimFrames[i]++;
         }
         mMaterial.mAlpha = 0x1f;
         i++;
@@ -97,54 +98,54 @@ void CEnvEvRecollection::Advance() {
     mUnk_148 += 0x10;
 }
 
-void CEnvEvRecollection::func_v3(IDrawableListener *a1) {
-    s32 v1;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void CEnvEvRecollection::func_v3(IDrawableListener *listener) {
+    s32 i;
+    s32 scaleY;
+    s32 scaledHalfWidth;
+    s32 scaledHalfHeight;
+    s32 layerScaleY;
 
-    v1 = 0;
-    while (v1 < 2) {
+    i = 0;
+    while (i < 2) {
         G3_PushMtx();
         MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
-        mMaterial.mTexture = mUnk_164[v1];
-        mMaterial.mTexturePalette = mUnk_16c[v1];
-        mMaterial.mPolygonId = v1 + 0x32;
-        mMaterial.mAlpha = mUnk_174[v1].mAlpha;
+        mMaterial.mTexture = mTextures[i];
+        mMaterial.mTexturePalette = mTexturePalettes[i];
+        mMaterial.mPolygonId = i + 0x32;
+        mMaterial.mAlpha = mAlphaRamps[i].mAlpha;
         BuildMaterial(&mMaterial);
         G3_MtxMode(3);
         G3_Identity();
-        v3 = mUnk_160;
-        G3_Scale(mUnk_15c, v3, 0);
+        scaleY = mScaleY;
+        G3_Scale(mScaleX, scaleY, 0);
         G3_MtxMode(1);
-        s32 w __attribute__((aligned(4))) = 0x80000;
-        s32 h = 0x60000;
-        v4 = FX_Mul(w, mUnk_18c[v1].mUnk_00.mUnk_0c);
-        s32 dx = -(v4 >> 0xc);
-        v5 = FX_Mul(h, mUnk_18c[v1].mUnk_00.mUnk_10);
-        s32 dy = -(v5 >> 0xc);
+        s32 halfWidth __attribute__((aligned(4))) = 0x80000;
+        s32 halfHeight = 0x60000;
+        scaledHalfWidth = FX_Mul(halfWidth, mScaleAnims[i].mUnk_00.mUnk_0c);
+        s32 dx = -(scaledHalfWidth >> 0xc);
+        scaledHalfHeight = FX_Mul(halfHeight, mScaleAnims[i].mUnk_00.mUnk_10);
+        s32 dy = -(scaledHalfHeight >> 0xc);
         G3_Translate(0x80, 0x60, 0);
         G3_Translate(dx, dy, 0);
-        v6 = mUnk_18c[v1].mUnk_00.mUnk_10;
-        G3_Scale(mUnk_18c[v1].mUnk_00.mUnk_0c, v6, 0x1000);
+        layerScaleY = mScaleAnims[i].mUnk_00.mUnk_10;
+        G3_Scale(mScaleAnims[i].mUnk_00.mUnk_0c, layerScaleY, 0x1000);
         MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
         G3_PopMtx(1);
-        v1++;
+        i++;
     }
     G3_MtxMode(3);
     G3_Identity();
     G3_MtxMode(1);
-    if (!a1) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
 void CEnvEvRecollection::Stop() {}
 
-s32 CEnvEvRecollection::func_v2(s32 a1, struct Unk020031ac *a2) {
-    CEnvEffectBase::func_v2(a1, a2);
+s32 CEnvEvRecollection::func_v2(s32 depth, struct Unk020031ac *position) {
+    CEnvEffectBase::func_v2(depth, position);
 }
 
 CEnvEvRecollection::~CEnvEvRecollection() {}

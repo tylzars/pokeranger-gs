@@ -4,7 +4,7 @@
 
 struct Unk020031ac;
 
-struct Unk020374e8B;
+struct MassEmitterSetup;
 class EnvEffectManage;
 struct EnvEffectModelFile;
 struct MassEmitterRow;

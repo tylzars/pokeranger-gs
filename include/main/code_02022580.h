@@ -64,7 +64,7 @@ struct Vec3;
 class CEnvEffectPrimTri;
 struct Unk02026a44;
 struct MassEmitterRow;
-struct Unk020374e8B;
+struct MassEmitterSetup;
 struct AlphaRamp;
 struct Unk02030fe4;
 struct EnvEffectParamRecord {
@@ -429,7 +429,7 @@ public:
     CEnvEffectPrimTri *CreatePrimTri(struct Unk02026a44 *a1);
     void SetupEffectTexture(s32 a1, s32 a2);
     s32 AddMassEmitter(s32 a1, s32 a2, s32 a3);
-    const struct MassEmitterRow *FillMassEmitterParams(s32 a1, struct Unk020374e8B *a2);
+    const struct MassEmitterRow *FillMassEmitterParams(s32 a1, struct MassEmitterSetup *a2);
     void SpawnWithParams(s32 a1, s32 a2);
     void func_020288e4(u32 a1, s32 a2);
     void SetLensFlareKind(s32 a1, s32 a2);

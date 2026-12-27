@@ -8,32 +8,32 @@ struct EnvEffectParamRecord;
 class CEnvEffMassPrimBase;
 struct Unk020305c4B;
 struct AlphaRamp;
-struct Unk02032b74;
-struct Unk02032b74B;
+struct GimickStormParticle;
+struct GimickStormSprite;
 struct Unk0209bdb8;
 class CEnvEffMassPrimBase;
 class CEnvEffectRain;
 class CEnvEffectGimickStorm;
 class CEnvEffectPrimTri;
 
-struct Unk02032b74 {
-    /* 00 */ s32 mUnk_00;
+struct GimickStormParticle {
+    /* 00 */ BOOL mPresent;
     /* 04 */ u8 pad_04[0x4];
-    /* 08 */ struct AlphaRamp mUnk_08;
-    /* 14 */ struct Unk020305c4B mUnk_14;
+    /* 08 */ struct AlphaRamp mFade;
+    /* 14 */ struct Unk020305c4B mScaleAnim;
 };
 
-struct Unk02032b74B {
-    /* 00 */ u16 mUnk_00;
+struct GimickStormSprite {
+    /* 00 */ u16 mAlpha;
     /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 04 */ s32 mX;
+    /* 08 */ s32 mY;
+    /* 0c */ s32 mScaleX;
+    /* 10 */ s32 mScaleY;
+    /* 14 */ s32 mPositionX;
+    /* 18 */ s32 mPositionY;
+    /* 1c */ s32 mVelocityX;
+    /* 20 */ s32 mVelocityY;
 };
 
 extern const struct Unk0209bdb8 gGimickStormFadeInRamp;

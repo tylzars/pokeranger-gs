@@ -13,8 +13,8 @@ struct Unk020305c4B;
 struct EnvEffectParamRecord;
 struct AlphaRamp;
 struct AvalancheParticle;
-struct Unk02032b74;
-struct Unk02032b74B;
+struct GimickStormParticle;
+struct GimickStormSprite;
 struct ZeroVector;
 
 struct ZeroVector {
@@ -66,8 +66,8 @@ public:
     /* 188 */ u8 pad_188[0x8];
     /* 190 */ s32 mViewX;
     /* 194 */ s32 mViewY;
-    /* 198 */ struct Unk02032b74 *mParticles;
-    /* 19c */ struct Unk02032b74B *mParticleSprites;
+    /* 198 */ struct GimickStormParticle *mParticles;
+    /* 19c */ struct GimickStormSprite *mParticleSprites;
 };
 
 extern const struct ZeroVector gZeroVector;

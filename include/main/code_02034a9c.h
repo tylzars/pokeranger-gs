@@ -9,19 +9,19 @@
 
 class IDrawableListener;
 
-struct Unk02035dcc_2 {
-    /* 00 */ u16 mUnk_00;
+struct VolcanoParticle {
+    /* 00 */ u16 mAlpha;
     /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
+    /* 04 */ u16 mFadeDelayTimer;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ struct Unk02030fe4 mUnk_20;
-    /* 30 */ struct AlphaRamp mUnk_30;
+    /* 08 */ s32 mX;
+    /* 0c */ s32 mY;
+    /* 10 */ s32 mPositionX;
+    /* 14 */ s32 mPositionY;
+    /* 18 */ s32 mVelocityX;
+    /* 1c */ s32 mVelocityY;
+    /* 20 */ struct Unk02030fe4 mTexAnim;
+    /* 30 */ struct AlphaRamp mFade;
 };
 
 class CEnvEffectVolcano : public CEnvEffMassPrimBase {
@@ -41,9 +41,9 @@ public:
     virtual void InitParticles(s32 a1);
     virtual void func_v28();
     virtual void Advance();
-    virtual void func_v30(s32 a1);
-    void func_02035dcc(struct Unk02035dcc_2 *a1, s32 a2);
+    virtual void ResetWithEffectId(s32 a1);
+    void InitParticleFade(struct VolcanoParticle *a1, s32 a2);
 
     /* 3d0 */ u8 *mUnk_3d0;
-    /* 3d4 */ struct Unk02035dcc_2 *mUnk_3d4;
+    /* 3d4 */ struct VolcanoParticle *mVolcanoParticles;
 };

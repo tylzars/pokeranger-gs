@@ -38,82 +38,82 @@ typedef s32 (*FN)(...);
 
 CEnvEffectVolcanoFilter::CEnvEffectVolcanoFilter() {}
 
-void CEnvEffectVolcanoFilter::Setup(void *p) {
-    struct Unk02033dd8B *a1 = (struct Unk02033dd8B *) p;
-    s32 v1;
+void CEnvEffectVolcanoFilter::Setup(void *data) {
+    struct Unk02033dd8B *setup = (struct Unk02033dd8B *) data;
+    s32 alpha;
 
-    mState = a1->mUnk_24;
-    mEffectId = a1->mUnk_28;
-    mUnk_14c = a1->mUnk_2c;
-    mUnk_150 = a1->mUnk_30;
-    mMaterial.mColor = a1->mUnk_34;
-    v1 = a1->mUnk_20;
-    mMaxAlpha = mMaterial.mAlpha = v1;
-    CEnvEffectFilterBase::SetupFilter(a1);
+    mState = setup->mUnk_24;
+    mEffectId = setup->mUnk_28;
+    mScaleX = setup->mUnk_2c;
+    mScaleY = setup->mUnk_30;
+    mMaterial.mColor = setup->mUnk_34;
+    alpha = setup->mUnk_20;
+    mMaxAlpha = mMaterial.mAlpha = alpha;
+    CEnvEffectFilterBase::SetupFilter(setup);
     mMaterial.mRepeatMode = 3;
     mMaterial.mFlipMode = 0;
     BuildMaterial(&mMaterial);
-    mUnk_148 = 0;
-    mUnk_14c = a1->mUnk_2c;
-    mUnk_150 = a1->mUnk_30;
-    this->CEnvEffectBase::SetVisible(1, -1);
+    mScrollDistance = 0;
+    mScaleX = setup->mUnk_2c;
+    mScaleY = setup->mUnk_30;
+    this->CEnvEffectBase::SetVisible(TRUE, -1);
 }
 
 void CEnvEffectVolcanoFilter::Advance() {
-    mUnk_148 = mUnk_148 + 0x10;
+    mScrollDistance = mScrollDistance + 0x10;
 }
 
-void CEnvEffectVolcanoFilter::func_v3(IDrawableListener *a1) {
-    CEnvEffectVolcanoFilter *a0 = this;
-    u32 v1;
-    u32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5 __attribute__((aligned(4)));
-    s32 t0;
-    s32 t1;
+void CEnvEffectVolcanoFilter::func_v3(IDrawableListener *listener) {
+    CEnvEffectVolcanoFilter *self = this;
+    u32 alpha;
+    u32 maxAlpha;
+    s32 scaleY;
+    s32 distance;
+    s32 scroll __attribute__((aligned(4)));
+    s32 offsetX;
+    s32 offsetY;
 
-    if (a0->mQuadListSizes[0] != 0 && a0->mVisible == 1) {
-        v1 = a0->mAlpha;
-        v2 = a0->mMaxAlpha;
-        if (v1 > v2) {
-            a0->mMaterial.mAlpha = v2;
+    if (self->mQuadListSizes[0] != 0 && self->mVisible == TRUE) {
+        alpha = self->mAlpha;
+        maxAlpha = self->mMaxAlpha;
+        if (alpha > maxAlpha) {
+            self->mMaterial.mAlpha = maxAlpha;
         } else {
-            a0->mMaterial.mAlpha = v1;
+            self->mMaterial.mAlpha = alpha;
         }
-        a0->BuildMaterial(&a0->mMaterial);
-        MI_SendGXCommand(3, a0->mMaterialList, a0->mMaterialListSize);
+        self->BuildMaterial(&self->mMaterial);
+        MI_SendGXCommand(3, self->mMaterialList, self->mMaterialListSize);
         G3_MtxMode(3);
         G3_Identity();
-        v3 = a0->mUnk_150;
-        G3_Scale(a0->mUnk_14c, v3, 0);
-        v4 = a0->mUnk_148;
-        v5 = v4 / 2;
-        t1 = -(v5 % 0x800) * 0x1000;
-        t0 = (v5 % 0x800) * 0x1000;
-        G3_Translate(t0, t1, 0);
+        scaleY = self->mScaleY;
+        G3_Scale(self->mScaleX, scaleY, 0);
+        distance = self->mScrollDistance;
+        scroll = distance / 2;
+        offsetY = -(scroll % 0x800) * 0x1000;
+        offsetX = (scroll % 0x800) * 0x1000;
+        G3_Translate(offsetX, offsetY, 0);
         G3_MtxMode(1);
-        MI_SendGXCommand(3, a0->mQuadLists[0], a0->mQuadListSizes[0]);
+        MI_SendGXCommand(3, self->mQuadLists[0], self->mQuadListSizes[0]);
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
     }
-    if (!a1) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
-void CEnvEffectVolcanoFilter::FadeOut(s32 a1) {
-    StartFade(0, a1);
+void CEnvEffectVolcanoFilter::FadeOut(s32 frameCount) {
+    StartFade(FALSE, frameCount);
 }
 
-void CEnvEffectVolcanoFilter::FadeIn(s32 a1) {
-    StartFade(1, a1);
+void CEnvEffectVolcanoFilter::FadeIn(s32 frameCount) {
+    StartFade(TRUE, frameCount);
 }
 
-s32 CEnvEffectVolcanoFilter::func_v2(s32 a1, struct Unk020031ac *a2) {
-    CEnvEffectBase::func_v2(a1, a2);
+s32 CEnvEffectVolcanoFilter::func_v2(s32 depth, struct Unk020031ac *position) {
+    CEnvEffectBase::func_v2(depth, position);
 }
 
 CEnvEffectVolcanoFilter::~CEnvEffectVolcanoFilter() {}

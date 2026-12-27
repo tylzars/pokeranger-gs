@@ -3525,187 +3525,187 @@ static inline u16 AddMassEmitter_inline(u32 a0) {
 }
 
 s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
-    struct Unk020374e8B b __attribute__((aligned(4)));
+    struct MassEmitterSetup b __attribute__((aligned(4)));
 
     s32 e = FindFreeSlot();
     if (e < 0) {
         return -1;
     }
     for (s32 i = 0; i < 4; i++) {
-        b.mUnk_1c[i] = 0;
-        b.mUnk_2c[i] = 0;
-        b.mUnk_40[i] = 0;
-        b.mUnk_50[i] = 0;
+        b.mParamRecords[i] = NULL;
+        b.mAnimRecords[i] = NULL;
+        b.mTextures[i] = NULL;
+        b.mTexturePalettes[i] = NULL;
     }
-    b.mUnk_88 = 0x30;
+    b.mPolygonId = 0x30;
     b.mUnk_bc = 0;
-    b.mUnk_00 = screenX;
-    b.mUnk_04 = screenY;
-    b.mUnk_60 = 0x3c;
+    b.mX = screenX;
+    b.mY = screenY;
+    b.mTiltDegrees = 0x3c;
     s32 f;
     s32 g;
     const struct MassEmitterRow *c = FillMassEmitterParams(effectId, &b);
-    if (c != 0) {
+    if (c != NULL) {
         f = c->mUnk_02;
         g = c->mUnk_04;
     }
     switch (effectId) {
         case 0x3d:
-            b.mUnk_6b = 0x10;
-            b.mUnk_90 = 0x800;
-            b.mUnk_84 = 0xc000;
-            b.mUnk_8c = 0x2800;
-            b.mUnk_86 = 0x18;
-            b.mUnk_8a = 8;
-            b.mUnk_8b = 0x34;
+            b.mStartDelay = 0x10;
+            b.mRadiusPerCall = 0x800;
+            b.mVelocityAngle = 0xc000;
+            b.mSpeed = 0x2800;
+            b.mLifeFrameCount = 0x18;
+            b.mDelayMin = 8;
+            b.mDelayRange = 0x34;
             break;
         case 0x41:
             f = 0x50;
             g = 4;
-            b.mUnk_68 = 0xc;
-            b.mUnk_69 = 0x10;
-            b.mUnk_6a = 4;
-            b.mUnk_a0 = -8;
-            b.mUnk_a2 = 0;
-            b.mUnk_a4 = 0x68;
-            b.mUnk_a6 = 0x3c;
-            b.mUnk_00 = 0xe8;
-            b.mUnk_04 = 0xa0;
-            b.mUnk_8a = 0x1c;
-            b.mUnk_8b = 0x28;
+            b.mPartParticleCount = 0xc;
+            b.mPartCapacity = 0x10;
+            b.mKind = 4;
+            b.mAreaOffsetX = -8;
+            b.mAreaOffsetY = 0;
+            b.mAreaWidth = 0x68;
+            b.mAreaHeight = 0x3c;
+            b.mX = 0xe8;
+            b.mY = 0xa0;
+            b.mDelayMin = 0x1c;
+            b.mDelayRange = 0x28;
             break;
         case 0x42:
             f = 0x50;
             g = 4;
-            b.mUnk_68 = 0xc;
-            b.mUnk_69 = 0x10;
-            b.mUnk_6a = 4;
-            b.mUnk_a0 = -4;
-            b.mUnk_a2 = 0;
-            b.mUnk_a4 = 0x58;
-            b.mUnk_a6 = 0x38;
-            b.mUnk_00 = 0xe4;
-            b.mUnk_04 = 0x80;
-            b.mUnk_7a = 0;
-            b.mUnk_8a = 0x20;
-            b.mUnk_8b = 0x28;
+            b.mPartParticleCount = 0xc;
+            b.mPartCapacity = 0x10;
+            b.mKind = 4;
+            b.mAreaOffsetX = -4;
+            b.mAreaOffsetY = 0;
+            b.mAreaWidth = 0x58;
+            b.mAreaHeight = 0x38;
+            b.mX = 0xe4;
+            b.mY = 0x80;
+            b.mEndAngle = 0;
+            b.mDelayMin = 0x20;
+            b.mDelayRange = 0x28;
             break;
         case 0x45:
-            b.mUnk_60 = 0x3c;
-            b.mUnk_00 = 0xec;
-            b.mUnk_04 = 0xb0;
+            b.mTiltDegrees = 0x3c;
+            b.mX = 0xec;
+            b.mY = 0xb0;
             f = 0x40;
             g = 3;
-            b.mUnk_b8 = mCache.GetFileData(0x2123);
-            b.mUnk_6a = 5;
-            b.mUnk_68 = 0x18;
-            b.mUnk_69 = 0x1c;
+            b.mPointFile = mCache.GetFileData(0x2123);
+            b.mKind = 5;
+            b.mPartParticleCount = 0x18;
+            b.mPartCapacity = 0x1c;
             break;
         case 0x46:
-            b.mUnk_60 = 0x3c;
-            b.mUnk_00 = 0xf8;
-            b.mUnk_04 = 0x8c;
+            b.mTiltDegrees = 0x3c;
+            b.mX = 0xf8;
+            b.mY = 0x8c;
             f = 0x40;
             g = 3;
-            b.mUnk_b8 = mCache.GetFileData(0x2124);
-            b.mUnk_6a = 5;
-            b.mUnk_68 = 0x14;
-            b.mUnk_69 = 0x16;
+            b.mPointFile = mCache.GetFileData(0x2124);
+            b.mKind = 5;
+            b.mPartParticleCount = 0x14;
+            b.mPartCapacity = 0x16;
             break;
         case 0x81:
-            b.mUnk_90 = 0;
-            b.mUnk_86 = 0x30;
-            b.mUnk_6b = 0x10;
-            b.mUnk_8a = 4;
-            b.mUnk_8b = 0x20;
+            b.mRadiusPerCall = 0;
+            b.mLifeFrameCount = 0x30;
+            b.mStartDelay = 0x10;
+            b.mDelayMin = 4;
+            b.mDelayRange = 0x20;
             break;
         case 0x82:
-            b.mUnk_90 = 0;
-            b.mUnk_8c = 0x1400;
-            b.mUnk_86 = 0x10;
-            b.mUnk_6b = AddMassEmitter_inline(0x10);
-            b.mUnk_8a = 0x30;
-            b.mUnk_8b = 0x40;
+            b.mRadiusPerCall = 0;
+            b.mSpeed = 0x1400;
+            b.mLifeFrameCount = 0x10;
+            b.mStartDelay = AddMassEmitter_inline(0x10);
+            b.mDelayMin = 0x30;
+            b.mDelayRange = 0x40;
             break;
         case 0xa4:
-            b.mUnk_90 = 0;
-            b.mUnk_86 = 0x10;
-            b.mUnk_6b = 0x10;
-            b.mUnk_8a = 4;
-            b.mUnk_8b = 0x20;
+            b.mRadiusPerCall = 0;
+            b.mLifeFrameCount = 0x10;
+            b.mStartDelay = 0x10;
+            b.mDelayMin = 4;
+            b.mDelayRange = 0x20;
             break;
         case 0xa2:
         case 0xa3:
-            b.mUnk_90 = 0;
-            b.mUnk_86 = 8;
-            b.mUnk_6b = 8;
-            b.mUnk_8a = 4;
-            b.mUnk_8b = 0xc;
+            b.mRadiusPerCall = 0;
+            b.mLifeFrameCount = 8;
+            b.mStartDelay = 8;
+            b.mDelayMin = 4;
+            b.mDelayRange = 0xc;
             break;
         case 0x4b:
             f = 0xe7;
             g = 4;
-            b.mUnk_68 = 6;
-            b.mUnk_69 = 8;
-            b.mUnk_6a = 4;
-            b.mUnk_a0 = 0;
-            b.mUnk_a2 = -0x10;
-            b.mUnk_a4 = 0x64;
-            b.mUnk_a6 = 0x2c;
-            b.mUnk_00 = 0xe0;
-            b.mUnk_04 = 0x88;
-            b.mUnk_7a = 0x1c00;
-            b.mUnk_8a = 0x30;
-            b.mUnk_8b = 0x40;
+            b.mPartParticleCount = 6;
+            b.mPartCapacity = 8;
+            b.mKind = 4;
+            b.mAreaOffsetX = 0;
+            b.mAreaOffsetY = -0x10;
+            b.mAreaWidth = 0x64;
+            b.mAreaHeight = 0x2c;
+            b.mX = 0xe0;
+            b.mY = 0x88;
+            b.mEndAngle = 0x1c00;
+            b.mDelayMin = 0x30;
+            b.mDelayRange = 0x40;
             break;
         case 0x4e:
-            b.mUnk_8a = 0x10;
-            b.mUnk_8b = 0x20;
+            b.mDelayMin = 0x10;
+            b.mDelayRange = 0x20;
             break;
         case 0x4f:
-            b.mUnk_8a = 0xc;
-            b.mUnk_8b = 0x18;
+            b.mDelayMin = 0xc;
+            b.mDelayRange = 0x18;
             break;
     }
     for (s32 i = 0; i < g; i++) {
-        b.mUnk_1c[i] = &mParamTable->mRecords[f + i];
-        b.mUnk_2c[i] = &mAnimTable->mRecords[b.mUnk_1c[i]->mAnimIndex];
+        b.mParamRecords[i] = &mParamTable->mRecords[f + i];
+        b.mAnimRecords[i] = &mAnimTable->mRecords[b.mParamRecords[i]->mAnimIndex];
     }
     for (s32 i = 0; i < g; i++) {
-        b.mUnk_40[i] = 0;
-        b.mUnk_50[i] = 0;
-        if (b.mUnk_1c[i] != 0) {
-            s32 h = GetTextureFileId(b.mUnk_1c[i]);
+        b.mTextures[i] = NULL;
+        b.mTexturePalettes[i] = NULL;
+        if (b.mParamRecords[i] != NULL) {
+            s32 h = GetTextureFileId(b.mParamRecords[i]);
             if (h != 0) {
-                b.mUnk_40[i] = mCache.GetTexture(h);
-                b.mUnk_50[i] = mCache.GetPalette(h + 1);
+                b.mTextures[i] = mCache.GetTexture(h);
+                b.mTexturePalettes[i] = mCache.GetPalette(h + 1);
             }
         }
     }
-    b.mUnk_64 = effectId;
+    b.mEffectId = effectId;
     CEnvEffMassEmitter *d = new CEnvEffMassEmitter();
     d->Reset();
     d->Setup(&b);
-    d->mUnk_04 = c != 0             ? c->mUnk_1a
+    d->mUnk_04 = c != NULL          ? c->mUnk_1a
                  : effectId == 0x41 ? 0x100
                  : effectId == 0x42 ? 0x8c
                  : effectId == 0x45 ? 0x100
                  : effectId == 0x46 ? 0x8c
                                     : 0x800;
     mEffects[e] = d;
-    if (d != 0) {
+    if (d != NULL) {
         mEffectIds[e] = effectId;
     }
     return e;
 }
 
-const struct MassEmitterRow *EnvEffectManage::FillMassEmitterParams(s32 effectId, struct Unk020374e8B *block) {
+const struct MassEmitterRow *EnvEffectManage::FillMassEmitterParams(s32 effectId, struct MassEmitterSetup *block) {
     const struct MassEmitterRow *row;
     const struct MassEmitterRow *found;
     s32 rowId;
 
     row = gMassEmitterRows;
-    found = 0;
+    found = NULL;
     for (rowId = 0x4a; rowId != 0; rowId = row->mEffectId) {
         if (rowId == effectId) {
             found = row;
@@ -3716,17 +3716,17 @@ const struct MassEmitterRow *EnvEffectManage::FillMassEmitterParams(s32 effectId
     if (!found) {
         return found;
     }
-    block->mUnk_6a = found->mUnk_06;
-    block->mUnk_60 = found->mUnk_08;
-    block->mUnk_70 = found->mUnk_0a;
-    block->mUnk_6c = found->mUnk_0c;
-    block->mUnk_6e = found->mUnk_0e;
-    block->mUnk_68 = found->mUnk_10;
-    block->mUnk_69 = found->mUnk_11;
-    block->mUnk_74 = found->mUnk_12;
-    block->mUnk_78 = found->mUnk_14;
-    block->mUnk_7a = found->mUnk_16;
-    block->mUnk_88 = found->mUnk_18;
+    block->mKind = found->mUnk_06;
+    block->mTiltDegrees = found->mUnk_08;
+    block->mAnglePerCall = found->mUnk_0a;
+    block->mRadius = found->mUnk_0c;
+    block->mMaxRadius = found->mUnk_0e;
+    block->mPartParticleCount = found->mUnk_10;
+    block->mPartCapacity = found->mUnk_11;
+    block->mAnglePerParticle = found->mUnk_12;
+    block->mStartAngle = found->mUnk_14;
+    block->mEndAngle = found->mUnk_16;
+    block->mPolygonId = found->mUnk_18;
     return found;
 }
 

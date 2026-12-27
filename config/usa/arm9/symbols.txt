@@ -1356,7 +1356,7 @@ _ZN14CEnvEffectBase5SetupEPv kind:function(arm,size=0x4) addr:0x02027f94
 _ZN15EnvEffectManage9InitPoolsEv kind:function(arm,size=0x198) addr:0x02027f98
 _ZN15EnvEffectManage12FindFreeSlotEv kind:function(arm,size=0x2c) addr:0x02028130
 _ZN15EnvEffectManage14AddMassEmitterEiii kind:function(arm,size=0x5a4) addr:0x0202815c
-_ZN15EnvEffectManage21FillMassEmitterParamsEiP12Unk020374e8B kind:function(arm,size=0x8c) addr:0x02028700
+_ZN15EnvEffectManage21FillMassEmitterParamsEiP16MassEmitterSetup kind:function(arm,size=0x8c) addr:0x02028700
 _ZN15EnvEffectManage16ResetSpawnParamsEv kind:function(arm,size=0x14) addr:0x0202878c
 _ZN15EnvEffectManage13SetSpawnScaleEii kind:function(arm,size=0x54) addr:0x020287a0
 _ZN15EnvEffectManage14SetSpawnPointsE11Unk020031acS0_ kind:function(arm,size=0x2c) addr:0x020287f4
@@ -1705,7 +1705,7 @@ _ZN14CEnvEffectSnow8func_v28Ev kind:function(arm,size=0x4) addr:0x020354d8
 _ZN14CEnvEffectSnowD1Ev kind:function(arm,size=0x14) addr:0x020354dc
 _ZN14CEnvEffectSnowD0Ev kind:function(arm,size=0x1c) addr:0x020354f0
 _ZN17CEnvEffectVolcanoC1Ev kind:function(arm,size=0x38) addr:0x0203550c
-_ZN17CEnvEffectVolcano8func_v30Ei kind:function(arm,size=0x18) addr:0x02035544
+_ZN17CEnvEffectVolcano17ResetWithEffectIdEi kind:function(arm,size=0x18) addr:0x02035544
 _ZN17CEnvEffectVolcano5ResetEv kind:function(arm,size=0x7c) addr:0x0203555c
 _ZN17CEnvEffectVolcano5SetupEPv kind:function(arm,size=0x12c) addr:0x020355d8
 _ZN17CEnvEffectVolcano7ReleaseEv kind:function(arm,size=0x78) addr:0x02035704
@@ -1716,7 +1716,7 @@ _ZN17CEnvEffectVolcano7func_v3EP17IDrawableListener kind:function(arm,size=0x140
 _ZN17CEnvEffectVolcano5StartEv kind:function(arm,size=0x4) addr:0x02035b64
 _ZN17CEnvEffectVolcano4StopEv kind:function(arm,size=0x10) addr:0x02035b68
 _ZN17CEnvEffectVolcano13InitParticlesEi kind:function(arm,size=0x254) addr:0x02035b78
-_ZN17CEnvEffectVolcano13func_02035dccEP13Unk02035dcc_2i kind:function(arm,size=0xdc) addr:0x02035dcc
+_ZN17CEnvEffectVolcano16InitParticleFadeEP15VolcanoParticlei kind:function(arm,size=0xdc) addr:0x02035dcc
 _ZN17CEnvEffectVolcano7func_v2EiP11Unk020031ac kind:function(arm,size=0xcc) addr:0x02035ea8
 _ZN17CEnvEffectVolcano8func_v28Ev kind:function(arm,size=0x4) addr:0x02035f74
 _ZN17CEnvEffectVolcano7FadeOutEi kind:function(arm,size=0x14) addr:0x02035f78
@@ -1770,7 +1770,7 @@ _ZN18CEnvEffMassEmitterC1Ev kind:function(arm,size=0x20) addr:0x02036bb8
 _ZN18CEnvEffMassEmitterD1Ev kind:function(arm,size=0x30) addr:0x02036bd8
 _ZN18CEnvEffMassEmitterD0Ev kind:function(arm,size=0x38) addr:0x02036c08
 _ZN18CEnvEffMassEmitter5ResetEv kind:function(arm,size=0x40) addr:0x02036c40
-_ZN18CEnvEffMassEmitter13func_02036c80Ev kind:function(arm,size=0x7c) addr:0x02036c80
+_ZN18CEnvEffMassEmitter19InitParticleBuffersEv kind:function(arm,size=0x7c) addr:0x02036c80
 _ZN18CEnvEffMassEmitter5SetupEPv kind:function(arm,size=0x140) addr:0x02036cfc
 _ZN18CEnvEffMassEmitter7ReleaseEv kind:function(arm,size=0x6c) addr:0x02036e3c
 _ZN18CEnvEffMassEmitter6UpdateEj kind:function(arm,size=0x40) addr:0x02036ea8
@@ -1779,27 +1779,27 @@ _ZN18CEnvEffMassEmitter7AdvanceEv kind:function(arm,size=0x16c) addr:0x02036ee8
 _ZN18CEnvEffMassEmitter7func_v3EP17IDrawableListener kind:function(arm,size=0x1b8) addr:0x02037054
 _ZN18CEnvEffMassEmitter5StartEv kind:function(arm,size=0x38) addr:0x0203720c
 _ZN18CEnvEffMassEmitter4StopEv kind:function(arm,size=0x2a4) addr:0x02037244
-_ZN18CEnvEffMassEmitter13func_020374e8EP12Unk020374e8B kind:function(arm,size=0x4f8) addr:0x020374e8
+_ZN18CEnvEffMassEmitter14SetupParticlesEP16MassEmitterSetup kind:function(arm,size=0x4f8) addr:0x020374e8
 _ZN18CEnvEffMassEmitter13InitParticlesEi kind:function(arm,size=0x14c) addr:0x020379e0
 _ZN18CEnvEffMassEmitter7func_v2EiP11Unk020031ac kind:function(arm,size=0xc) addr:0x02037b2c
-_ZN18CEnvEffMassEmitter13func_02037b38EiP20EnvEffectParamRecord kind:function(arm,size=0x140) addr:0x02037b38
-_Z13func_02037c78P11Unk020382f0P12Unk020382f0BP12Unk02037244X kind:function(arm,size=0x2bc) addr:0x02037c78
-_Z13func_02037f34P11Unk020382f0P12Unk020382f0BP12Unk02037244X kind:function(arm,size=0x1f8) addr:0x02037f34
-_Z13func_0203812cP11Unk020382f0P12Unk020382f0BP12Unk02037244X kind:function(arm,size=0x1c4) addr:0x0203812c
-_Z13func_020382f0P11Unk020382f0P12Unk020382f0BP12Unk02037244X kind:function(arm,size=0x324) addr:0x020382f0
-_Z13func_02038614P11Unk020382f0P12Unk020382f0BP12Unk02037244X kind:function(arm,size=0x28c) addr:0x02038614
-_Z13func_020388a0P11Unk020382f0P12Unk020382f0BP12Unk02037244X kind:function(arm,size=0xc0) addr:0x020388a0
-_Z13func_02038960P11Unk020382f0P12Unk020382f0BP12Unk02037244X kind:function(arm,size=0xac) addr:0x02038960
-_Z13func_02038a0cP11Unk020382f0P12Unk020382f0BP12Unk02037244X kind:function(arm,size=0x1c0) addr:0x02038a0c
-_Z13func_02038bccP11Unk020382f0P12Unk020382f0BP12Unk02037244X kind:function(arm,size=0x390) addr:0x02038bcc
-_Z13func_02038f5cP11Unk020382f0P12Unk020382f0BP12Unk02037244X kind:function(arm,size=0x388) addr:0x02038f5c
-_Z13func_020392e4P11Unk020382f0P12Unk020382f0BP12Unk02037244X kind:function(arm,size=0x388) addr:0x020392e4
-_Z13func_0203966cP11Unk020382f0P12Unk020382f0BP12Unk02037244X kind:function(arm,size=0x250) addr:0x0203966c
+_ZN18CEnvEffMassEmitter24SetupPartMaterialAndQuadEiP20EnvEffectParamRecord kind:function(arm,size=0x140) addr:0x02037b38
+_Z20AdvanceOrbitParticleP15MassEmitterViewP23MassEmitterParticleViewP17MassEmitterSprite kind:function(arm,size=0x2bc) addr:0x02037c78
+_Z24AdvanceFastOrbitParticleP15MassEmitterViewP23MassEmitterParticleViewP17MassEmitterSprite kind:function(arm,size=0x1f8) addr:0x02037f34
+_Z26AdvanceGrowingOrbitState10P15MassEmitterViewP23MassEmitterParticleViewP17MassEmitterSprite kind:function(arm,size=0x1c4) addr:0x0203812c
+_Z23AdvanceSpinningParticleP15MassEmitterViewP23MassEmitterParticleViewP17MassEmitterSprite kind:function(arm,size=0x324) addr:0x020382f0
+_Z19AdvanceAreaParticleP15MassEmitterViewP23MassEmitterParticleViewP17MassEmitterSprite kind:function(arm,size=0x28c) addr:0x02038614
+_Z20PlaceParticleAtPointP15MassEmitterViewP23MassEmitterParticleViewP17MassEmitterSprite kind:function(arm,size=0xc0) addr:0x020388a0
+_Z19ShowParticleAtPointP15MassEmitterViewP23MassEmitterParticleViewP17MassEmitterSprite kind:function(arm,size=0xac) addr:0x02038960
+_Z22AdvanceFallingParticleP15MassEmitterViewP23MassEmitterParticleViewP17MassEmitterSprite kind:function(arm,size=0x1c0) addr:0x02038a0c
+_Z21AdvanceConvergeState4P15MassEmitterViewP23MassEmitterParticleViewP17MassEmitterSprite kind:function(arm,size=0x390) addr:0x02038bcc
+_Z22AdvanceConvergeState13P15MassEmitterViewP23MassEmitterParticleViewP17MassEmitterSprite kind:function(arm,size=0x388) addr:0x02038f5c
+_Z22AdvanceConvergeState14P15MassEmitterViewP23MassEmitterParticleViewP17MassEmitterSprite kind:function(arm,size=0x388) addr:0x020392e4
+_Z20AdvanceBurstParticleP15MassEmitterViewP23MassEmitterParticleViewP17MassEmitterSprite kind:function(arm,size=0x250) addr:0x0203966c
 _ZN18CEnvEffMassEmitter11SetPositionEP11Unk020031aci kind:function(arm,size=0x68) addr:0x020398bc
-_Z13func_02039924P11Unk020382f0P12Unk020382f0BP12Unk02037244X kind:function(arm,size=0x348) addr:0x02039924
-_Z13func_02039c6cP11Unk020382f0P12Unk020382f0BP12Unk02037244X kind:function(arm,size=0x1f4) addr:0x02039c6c
-_Z13func_02039e60P11Unk020382f0P12Unk020382f0BP12Unk02037244X kind:function(arm,size=0x2ec) addr:0x02039e60
-_Z13func_0203a14cP11Unk020382f0P12Unk020382f0BP12Unk02037244X kind:function(arm,size=0x380) addr:0x0203a14c
+_Z28AdvanceFlashingOrbitParticleP15MassEmitterViewP23MassEmitterParticleViewP17MassEmitterSprite kind:function(arm,size=0x348) addr:0x02039924
+_Z26AdvanceGrowingOrbitState17P15MassEmitterViewP23MassEmitterParticleViewP17MassEmitterSprite kind:function(arm,size=0x1f4) addr:0x02039c6c
+_Z20AdvanceRadialState16P15MassEmitterViewP23MassEmitterParticleViewP17MassEmitterSprite kind:function(arm,size=0x2ec) addr:0x02039e60
+_Z20AdvanceRadialState18P15MassEmitterViewP23MassEmitterParticleViewP17MassEmitterSprite kind:function(arm,size=0x380) addr:0x0203a14c
 _ZN18CEnvEffMassEmitter7FadeOutEi kind:function(arm,size=0x4) addr:0x0203a4cc
 _ZN18CEnvEffMassEmitter6FadeInEi kind:function(arm,size=0x4) addr:0x0203a4d0
 _ZN18CEnvEffMassEmitter8func_v28Ev kind:function(arm,size=0x4) addr:0x0203a4d4
@@ -4858,24 +4858,24 @@ gFilterPulseRamp kind:data(byte[10]) addr:0x0209c108 local
 gFilterFadeInRamp kind:data(byte[10]) addr:0x0209c112 local
 gFilterStopRamp kind:data(byte[10]) addr:0x0209c11c local
 gFilterSlowFadeInRamp kind:data(byte[10]) addr:0x0209c126 local
-data_0209c130 kind:data(byte[10]) addr:0x0209c130
-data_0209c13c kind:data(byte[10]) addr:0x0209c13c local
-data_0209c146 kind:data(byte[10]) addr:0x0209c146 local
-data_0209c150 kind:data(any) addr:0x0209c150 local
-data_0209c164 kind:data(any) addr:0x0209c164 local
-data_0209c1b4 kind:data(any) addr:0x0209c1b4 local
-data_0209c1c0 kind:data(byte[10]) addr:0x0209c1c0
-data_0209c1ca kind:data(byte[10]) addr:0x0209c1ca
-data_0209c1d4 kind:data(byte[10]) addr:0x0209c1d4 local
-data_0209c1de kind:data(byte[10]) addr:0x0209c1de
-data_0209c1e8 kind:data(byte[10]) addr:0x0209c1e8 local
-data_0209c1f2 kind:data(byte[10]) addr:0x0209c1f2
-data_0209c1fc kind:data(byte[10]) addr:0x0209c1fc
-data_0209c206 kind:data(byte[10]) addr:0x0209c206
-data_0209c210 kind:data(any) addr:0x0209c210
-data_0209c238 kind:data(any) addr:0x0209c238
-data_0209c260 kind:data(byte[10]) addr:0x0209c260
-data_0209c26a kind:data(byte[10]) addr:0x0209c26a
+gVolcanoFadeOutRamp kind:data(byte[10]) addr:0x0209c130
+gRuinThunderFlashRamp kind:data(byte[10]) addr:0x0209c13c local
+gRuinThunderStartFlashRamp kind:data(byte[10]) addr:0x0209c146 local
+gRecollectionAlphaRamps kind:data(any) addr:0x0209c150 local
+gRecollectionScaleAnims kind:data(any) addr:0x0209c164 local
+gSurfaceWaterFlashRamp kind:data(any) addr:0x0209c1b4 local
+gMassEmitterFallFadeRamp kind:data(byte[10]) addr:0x0209c1c0
+gMassEmitterFastestFadeRamp kind:data(byte[10]) addr:0x0209c1ca
+gMassEmitterBrightenRamp kind:data(byte[10]) addr:0x0209c1d4 local
+gMassEmitterFastFadeRamp kind:data(byte[10]) addr:0x0209c1de
+gMassEmitterDimRamp kind:data(byte[10]) addr:0x0209c1e8 local
+gMassEmitterFadeInRamp kind:data(byte[10]) addr:0x0209c1f2
+gMassEmitterStopFadeRamp kind:data(byte[10]) addr:0x0209c1fc
+gMassEmitterFadeOutRamp kind:data(byte[10]) addr:0x0209c206
+gMassEmitterScaleAnimState10 kind:data(any) addr:0x0209c210
+gMassEmitterScaleAnimState17 kind:data(any) addr:0x0209c238
+gWaterGameFadeInRamp kind:data(byte[10]) addr:0x0209c260
+gWaterGameFadeOutRamp kind:data(byte[10]) addr:0x0209c26a
 data_0209c274 kind:data(byte[10]) addr:0x0209c274
 data_0209c27e kind:data(byte[10]) addr:0x0209c27e
 data_0209c288 kind:data(any) addr:0x0209c288 local
@@ -5282,7 +5282,7 @@ _ZTV29CEnvEffectPrimTriSurfaceWater kind:data(any) addr:0x020a411c
 _ZTI18CEnvEffMassEmitter kind:data(any) addr:0x020a4194 weak
 _ZTS18CEnvEffMassEmitter kind:data(byte[21]) addr:0x020a41a0 weak
 _ZTV18CEnvEffMassEmitter kind:data(any) addr:0x020a41b8
-data_020a4238 kind:data(any) addr:0x020a4238
+gMassEmitterStateFuncs kind:data(any) addr:0x020a4238
 _ZTI25CEnvEffectWaterGameFilter kind:data(any) addr:0x020a42d8 weak
 _ZTS25CEnvEffectWaterGameFilter kind:data(any) addr:0x020a42e4 weak
 _ZTV25CEnvEffectWaterGameFilter kind:data(any) addr:0x020a4300
