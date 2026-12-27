@@ -24,7 +24,7 @@ struct CPokemonSkillScriptManage;
 
 struct Unk02052b14 {
     Unk02052b14();
-    ~Unk02052b14() {}
+    ~Unk02052b14();
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ CScriptData mUnk_04;

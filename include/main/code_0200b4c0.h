@@ -82,7 +82,7 @@ public:
 class CTexture : public CTextureBase {
 public:
     CTexture() : mUnk_20(0), mUnk_24(0) {}
-    virtual ~CTexture() {}
+    virtual ~CTexture();
     virtual void func_v2(struct Unk0200c6a8 *a1, s32 a2, s32 a3, s32 a4);
 
     /* 20 */ s32 mUnk_20;

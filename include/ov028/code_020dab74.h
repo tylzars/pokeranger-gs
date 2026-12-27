@@ -66,7 +66,7 @@ public:
 class UnkStruct_020da2ac {
 public:
     UnkStruct_020da2ac();
-    ~UnkStruct_020da2ac() {}
+    ~UnkStruct_020da2ac();
     void func_ov028_020da4c4();
     void func_ov028_020da564();
     s32 func_ov028_020da71c(s32 a1);

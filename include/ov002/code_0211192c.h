@@ -23,7 +23,7 @@ struct Unkov002_020ee594;
 class CCommuFieldPartnerPokemonState : public CFieldPartnerPokemonState {
 public:
     CCommuFieldPartnerPokemonState();
-    ~CCommuFieldPartnerPokemonState() {}
+    ~CCommuFieldPartnerPokemonState();
     virtual void func_v3(class CFieldContext *a1, class CFieldPokemon *a2);
     virtual void func_v4(class CFieldContext *a1, class CFieldPokemon *a2);
     virtual void func_v5(class CFieldContext *a1, class CFieldPokemon *a2);

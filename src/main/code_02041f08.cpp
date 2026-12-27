@@ -23,6 +23,8 @@ struct Unkov003_020f26f4B *UnkStruct_020b7c78::func_02041f5c(s32 a1) {
     return (struct Unkov003_020f26f4B *) mUnk_04.func_02022754(a1);
 }
 
+UnkStruct_020b7c78::~UnkStruct_020b7c78() {}
+
 s32 func_02041f84(s32 a0, s32 a1) {
     struct Unk0205f25c *v1;
     s32 v2;

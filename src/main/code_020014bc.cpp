@@ -321,6 +321,8 @@ s32 CTouchPanelNone::func_v3(TPData *a1) {
 
 UnkStruct_02001c9c::UnkStruct_02001c9c() : mUnk_124(0) {}
 
+UnkStruct_02001c9c::~UnkStruct_02001c9c() {}
+
 void UnkStruct_02001c9c::func_02001d10(s32 a1) {
     TPCalibrateParam b0;
 

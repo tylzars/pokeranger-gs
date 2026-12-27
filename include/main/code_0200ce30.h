@@ -64,7 +64,7 @@ struct Unk0200d01cB {
 
 struct Unk0200d07c {
     Unk0200d07c() {}
-    ~Unk0200d07c() {}
+    ~Unk0200d07c();
 
     /* 00 */ Unk0200d080 mUnk_00;
 };

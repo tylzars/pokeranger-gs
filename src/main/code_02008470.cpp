@@ -367,6 +367,8 @@ void LoadFontFile(struct Unk02008cdcZ *a0, s32 a1) {
 
 Unk020aa714::Unk020aa714() : mUnk_38(0) {}
 
+Unk020aa714::~Unk020aa714() {}
+
 void Unk020aa714::func_02008dd8(s32 a1, s32 a2) {
     s32 v1;
 

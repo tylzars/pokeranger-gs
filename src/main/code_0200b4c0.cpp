@@ -439,6 +439,8 @@ void Unk0200beb4::func_0200beb4(void *a1, s32 a2, s32 a3) {
     NNS_GfdRegisterNewVramTransferTask(0, a3 + ((u16) mUnk_0c << 3), a1, a2);
 }
 
+CTexture::~CTexture() {}
+
 Unk020ab014::Unk020ab014() {
     mUnk_00 = 0;
     mUnk_04 = 0;

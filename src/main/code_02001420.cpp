@@ -47,6 +47,8 @@ UnkStruct_020aa0f4::UnkStruct_020aa0f4() {
     mUnk_94 = 0;
 }
 
+UnkStruct_020aa0f4::~UnkStruct_020aa0f4() {}
+
 void UnkStruct_020aa0f4::func_02001474() {
     mUnk_00.func_02001294();
     mUnk_30.func_02001294();

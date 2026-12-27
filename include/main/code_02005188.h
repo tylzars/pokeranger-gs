@@ -86,7 +86,7 @@ struct UnkStruct_02004304 {
 class CPowerManage {
 public:
     CPowerManage() : mUnk_04(0), mUnk_08(0), mUnk_0c(NULL) {}
-    ~CPowerManage() {}
+    ~CPowerManage();
     virtual void func_v0();
     virtual void func_v1();
 

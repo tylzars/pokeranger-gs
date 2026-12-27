@@ -199,7 +199,7 @@ public:
 
 class UnkStruct_020bd41c {
 public:
-    ~UnkStruct_020bd41c() {}
+    ~UnkStruct_020bd41c();
     void func_0205f384();
     void func_0205f390(s32 a1);
     struct Unkov003_020e2fa4X *func_0205f3c4(s32 a1);
@@ -301,7 +301,7 @@ struct Unkov003_020f26f4B;
 
 class UnkStruct_020b7c78 {
 public:
-    ~UnkStruct_020b7c78() {}
+    ~UnkStruct_020b7c78();
 
     void func_02041f08();
     void func_02041f14(s32 a1);
@@ -316,7 +316,7 @@ extern UnkStruct_020b7c78 data_020b7c78;
 
 class UnkStruct_020bd2c4 {
 public:
-    ~UnkStruct_020bd2c4() {}
+    ~UnkStruct_020bd2c4();
     void func_02056734();
     void func_02056738();
     void *func_020567a0(s32 a1, s32 a2);

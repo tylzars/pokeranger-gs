@@ -31,7 +31,7 @@ struct Unk02008cdcZ {
 
 struct Unk020aa714 {
     Unk020aa714();
-    ~Unk020aa714() {}
+    ~Unk020aa714();
     void func_02008dd8(s32 a1, s32 a2);
     s32 func_02008e9c();
     void func_02008e30(s32 a1, s32 a2, s32 a3, s32 a4);

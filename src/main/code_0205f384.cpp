@@ -58,6 +58,8 @@ struct Unkov003_020e2fa4X *UnkStruct_020bd41c::func_0205f3c4(s32 a1) {
     return (struct Unkov003_020e2fa4X *) mUnk_00.func_02022754(a1);
 }
 
+UnkStruct_020bd41c::~UnkStruct_020bd41c() {}
+
 struct UnkS32x4 *func_0205f3e4(u32 a0) {
     return a0 < 0x3c ? &data_020a88c0[a0] : 0;
 }

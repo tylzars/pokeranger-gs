@@ -236,6 +236,8 @@ Unkov002_020ec7a8::Unkov002_020ec7a8() {
     mUnk_1c = 0;
 }
 
+Unkov002_020ec7a8::~Unkov002_020ec7a8() {}
+
 void Unkov002_020ec7a8::func_ov002_020ec7d0(s32 a1) {
     if (mUnk_00 != 0) {
         delete[] mUnk_00;

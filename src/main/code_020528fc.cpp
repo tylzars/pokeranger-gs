@@ -163,6 +163,8 @@ void CPokemonSkillScriptManage::func_02052a7c() {
     v2->mUnk_00 = 0;
 }
 
+Unk02052b14::~Unk02052b14() {}
+
 Unk02052b14::Unk02052b14() {}
 
 s32 CPokemonSkillScriptManage::func_02052b14() {
@@ -2014,6 +2016,8 @@ void UnkStruct_020bd2c4::func_02056808() {
 void UnkStruct_020bd2c4::func_02056818() {
     data_020aa2d4->func_v0(&mUnk_1c, 0x19f5, 0, 0);
 }
+
+UnkStruct_020bd2c4::~UnkStruct_020bd2c4() {}
 
 void UnkStruct_02053858::func_02056878(struct Unk02055da8C *a1) {
     mUnk_26c = a1;

@@ -86,6 +86,8 @@ const s32 data_ov028_020dc948[10] = {0x10001d9, 0x10001db, 0x10001dd, 0x10001df,
 
 UnkStruct_020da2ac::UnkStruct_020da2ac() : mUnk_00(0) {}
 
+UnkStruct_020da2ac::~UnkStruct_020da2ac() {}
+
 void UnkStruct_020da2ac::func_ov028_020da4c4() {
     s32 v1;
     s32 v2;

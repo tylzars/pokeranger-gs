@@ -54,6 +54,8 @@ CTutorialManage::CTutorialManage()
 
 UnkStruct_02062f84::UnkStruct_02062f84() {}
 
+UnkStruct_02062f84::~UnkStruct_02062f84() {}
+
 CTutorialManage::~CTutorialManage() {
     func_02012868();
 }

@@ -71,7 +71,7 @@ struct Unk020b6208 {
 
 struct Unk020bd358 {
     Unk020bd358();
-    ~Unk020bd358() {}
+    ~Unk020bd358();
     s32 func_0205f06c(s32 a1);
     s32 func_0205edb0(s32 a1);
     void func_0205efd8(s32 a1, s32 a2);

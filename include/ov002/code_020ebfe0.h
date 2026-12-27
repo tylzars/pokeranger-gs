@@ -12,8 +12,8 @@ struct Unkov002_020ecc38;
 
 struct Unkov002_020ecc38 {
     Unkov002_020ecc38();
-    ~Unkov002_020ecc38() {}
-        void func_ov002_020ecc58(s32 a1);
+    ~Unkov002_020ecc38();
+    void func_ov002_020ecc58(s32 a1);
     void func_ov002_020eccb0();
     void func_ov002_020eccd4();
     s32 func_ov002_020eccf0(class CFieldButtonable *a1, s32 a2);
@@ -25,5 +25,3 @@ struct Unkov002_020ecc38 {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ class CFieldButtonable *mUnk_10;
 };
-
-

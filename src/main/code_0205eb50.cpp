@@ -55,6 +55,8 @@ void func_0205eb50(void) {
 
 Unk020bd358::Unk020bd358() {}
 
+Unk020bd358::~Unk020bd358() {}
+
 s32 func_0205eb90(void) {
     struct Unk0205ec58 *v1;
 

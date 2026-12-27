@@ -286,7 +286,7 @@ struct Unk020108b8 {
 
 struct UnkStruct_02062f84 {
     UnkStruct_02062f84();
-    ~UnkStruct_02062f84() {}
+    ~UnkStruct_02062f84();
 
     /* 00 */ struct UnkStruct_0200ab40 mUnk_00;
     /* 78 */ s32 mUnk_78;
