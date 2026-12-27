@@ -233,11 +233,6 @@ struct UnkU8x4 {
     /* 3 */ u8 mUnk_03;
 };
 
-struct Unkov002_020d8b24 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
-
 struct Unkov002_0212c268 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
