@@ -202,20 +202,20 @@ void CActorEffectPokemonSkill::func_v27() {
     }
 }
 
-s32 func_02056c28(struct Unk02056c28 *a0, s32 a1) {
-    if ((a0->mUnk_271 & 2) == 0 || a0->mUnk_270 != 0) {
+s32 CActorEffectPokemonSkill::func_02056c28(s32 a1) {
+    if ((mUnk_271 & 2) == 0 || mUnk_270 != 0) {
         return 0;
     }
-    if (a0->mUnk_220 == 0) {
+    if (mUnk_220 == 0) {
         return 0;
     }
-    return (u32) (a0->mUnk_1e6 - 1) <= 1;
+    return (u32) (mUnk_1e6 - 1) <= 1;
 }
 
-s32 func_02056c70(struct Unk02056c28 *a0) {
-    struct Unk02056c70 *v1;
+s32 CActorEffectPokemonSkill::func_02056c70() {
+    struct Unk02055da8C *v1;
 
-    v1 = a0->mUnk_26c;
+    v1 = mUnk_26c;
     return v1 ? v1->mUnk_15 << 0xc : 0;
 }
 

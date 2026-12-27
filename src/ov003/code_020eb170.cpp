@@ -48,8 +48,8 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
     s32 v4;
     CCaptureCommandManage *v1 = data_ov003_0211e234;
     CCapturePokemonManage *v2 = data_ov003_0211e22c;
-    struct Unk02056300 *v3 = (struct Unk02056300 *) mUnk_f4;
-    struct Unk02056c28 *v6;
+    CPokemonSkill *v3 = (CPokemonSkill *) mUnk_f4;
+    CActorEffectPokemonSkill *v6;
     s32 v7;
 
     if (v3 == 0) {
@@ -58,13 +58,13 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
     if (v3->mUnk_0f != 0) {
         v4 = v3->mUnk_18c;
         for (v5 = 0; v5 < v4; v5++) {
-            v3 = (struct Unk02056300 *) mUnk_f4;
+            v3 = (CPokemonSkill *) mUnk_f4;
             v6 = v5 < v3->mUnk_18c ? &v3->mUnk_198[v5] : 0;
             s32 v8 = 0;
             if (v6->mUnk_1e6 != 0 && v6->mUnk_1e6 != 4) {
                 v8 = 1;
             }
-            if (v8 == 0 || func_02056c28(v6, 0) == 0) {
+            if (v8 == 0 || v6->func_02056c28(0) == 0) {
                 continue;
             }
             if (v6->mUnk_242 != 7) {
@@ -115,8 +115,8 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                 struct Unkov003_020eb170D b64;
                 struct Unk020031ac b24[8];
 
-                b64 = *&v6->mUnk_208;
-                v7 = v2->func_ov003_020f3d04(b24, &b64, func_02056c70(v6));
+                b64 = *(struct Unkov003_020eb170D *) &v6->mUnk_208;
+                v7 = v2->func_ov003_020f3d04(b24, &b64, v6->func_02056c70());
                 if (v7 == 0) {
                     continue;
                 }
@@ -227,7 +227,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
                         } else {
                             v11 = 0;
                         }
-                        if (v11->func_02053858_inline() && func_02056c28((struct Unk02056c28 *) v11, 0) != 0) {
+                        if (v11->func_02053858_inline() && v11->func_02056c28(0) != 0) {
                             if (v11->mUnk_242 != 7) {
                                 Unkov003_020e16d0V pos = *(Unkov003_020e16d0V *) &v11->mUnk_218;
                                 if (pos.mUnk_08 != 0) {
@@ -241,7 +241,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
                                 Quad_b4f4 sp1c;
                                 struct UnkS32x3 sp10;
                                 *&sp1c = *(struct Quad_b4f4 *) &v11->mUnk_208;
-                                v20 = func_02056c70((struct Unk02056c28 *) v11);
+                                v20 = v11->func_02056c70();
                                 set_xy_b4f4(&sp10, mUnk_f8.mUnk_1d4.mUnk_00, mUnk_f8.mUnk_1d4.mUnk_04);
                                 sp10.mUnk_08 = mUnk_f8.mUnk_1d4.mUnk_08 + v20;
                                 if (func_02003be4(&sp1c, &sp10) != 0) {

@@ -557,13 +557,13 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
             s32 j;
             s32 n = self->mUnk_3d0[i].mUnk_18c;
             for (j = 0; j < n; j++) {
-                Unk02056c28 *v9 = j < self->mUnk_3d0[i].mUnk_18c ? &((Unk02056c28 *) self->mUnk_3d0[i].mUnk_198)[j] : 0;
+                CActorEffectPokemonSkill *v9 = j < self->mUnk_3d0[i].mUnk_18c ? &self->mUnk_3d0[i].mUnk_198[j] : 0;
                 s32 v8 = 0;
                 s32 v10 = v9->mUnk_1e6;
                 if (v10 != 0 && v10 != 4) {
                     v8 = 1;
                 }
-                if (v8 != 0 && func_02056c28(v9, 0) != 0 && v9->mUnk_270 == 0) {
+                if (v8 != 0 && v9->func_02056c28(0) != 0 && v9->mUnk_270 == 0) {
                     struct UnkS32x3 sp18;
                     s32 y = v9->mUnk_21c;
                     s32 x = v9->mUnk_218;
@@ -572,7 +572,7 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
                     sp18.mUnk_08 = v9->mUnk_220;
                     if (i == 3) {
                         sp18.mUnk_04 -= 0x56000;
-                        sp18.mUnk_04 += (s32) ((((s64) v9->mUnk_160 * 0x50000) + 0x800) >> 12);
+                        sp18.mUnk_04 += (s32) ((((s64) v9->mUnk_148.mUnk_18 * 0x50000) + 0x800) >> 12);
                     }
                     s32 hit = v2->func_ov003_020f3c80((Unkov003_020e16d0V *) &sp18);
                     if (hit != 0) {
@@ -623,7 +623,7 @@ void CCapturePichuSupport::func_ov003_020dbfcc() {
                 if (v9 != 0 && v9 != 4) {
                     v7 = 1;
                 }
-                if (v7 != 0 && func_02056c28((Unk02056c28 *) v8, 0) != 0) {
+                if (v7 != 0 && v8->func_02056c28(0) != 0) {
                     v8->func_v23(0);
                 }
             }

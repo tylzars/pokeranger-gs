@@ -1,3 +1,4 @@
+#include "main/code_02053858.h"
 #include "main/code_02013730.h"
 #include "unk_plain_types.h"
 #include "ov002/code_020f94d4.h"
@@ -269,7 +270,7 @@ void CFieldWildPokemon::func_ov002_020fb808() {
     CFieldContext *v1;
     CFieldPlayer *v2;
     Unk020031ac *v3;
-    Unk02056c28 *v4;
+    CActorEffectPokemonSkill *v4;
     CPokemonSkill *v5;
     Unk020031ac *v6;
     Unk020031ac *v7;
@@ -282,17 +283,17 @@ void CFieldWildPokemon::func_ov002_020fb808() {
     sp14.mUnk_00 = v3->mUnk_00;
     sp14.mUnk_04 = v3->mUnk_04;
     sp14.mUnk_08 = v2->mUnk_800;
-    v4 = func_02056300((struct Unk02056300 *) &mUnk_c08, &sp14);
+    v4 = func_02056300(&mUnk_c08, &sp14);
     if (!v4) {
         v5 = mUnk_c04;
         if (v5 != 0) {
-            v4 = func_02056300((struct Unk02056300 *) v5, &sp14);
+            v4 = func_02056300(v5, &sp14);
         }
     }
     if (!v4) {
         return;
     }
-    v6 = (Unk020031ac *) ((UnkVirtuals *) v4)->func_v11();
+    v6 = v4->func_v11();
     v7 = v2->func_v11();
     spc.mUnk_00 = v7->mUnk_00 - v6->mUnk_00;
     spc.mUnk_04 = v7->mUnk_04 - v6->mUnk_04;

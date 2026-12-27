@@ -1809,10 +1809,10 @@ struct Unk02056300C {
     /* 8 */ s32 mUnk_08;
 };
 
-Unk02056c28 *func_02056300(struct Unk02056300 *a0, struct UnkS32x3 *a1) {
+CActorEffectPokemonSkill *func_02056300(CPokemonSkill *a0, struct UnkS32x3 *a1) {
     s32 v2;
     s32 v1;
-    Unk02056c28 *v3;
+    CActorEffectPokemonSkill *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -1833,7 +1833,7 @@ Unk02056c28 *func_02056300(struct Unk02056300 *a0, struct UnkS32x3 *a1) {
                 v4 = 1;
             }
             if (v4 != 0) {
-                v6 = func_02056c28(v3, 0);
+                v6 = v3->func_02056c28(0);
                 if (v6 != 0) {
                     v7 = v3->mUnk_242;
                     if (v7 != 7) {

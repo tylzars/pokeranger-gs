@@ -2610,12 +2610,12 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
     s32 v3;
     CCaptureCommandManage *v4;
     CCapturePokemon *v5;
-    struct Unk02056300 *v6;
+    CPokemonSkill *v6;
     Unkov003_020e5758B *v7;
     struct Vec3 *v8;
     s32 v9;
     s32 v10;
-    struct Unk02056c28 *v11;
+    CActorEffectPokemonSkill *v11;
     struct Unk020031ac *v12;
     s32 v13;
     s32 v14;
@@ -2649,7 +2649,7 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
             return 1;
         }
         for (v3 = 0; v3 < 6; v3++) {
-            v6 = v5->mUnk_2c38 ? (Unk02056300 *) v5->mUnk_2c38->mUnk_18[v3] : 0;
+            v6 = v5->mUnk_2c38 ? (CPokemonSkill *) v5->mUnk_2c38->mUnk_18[v3] : 0;
             if (v6 != 0 && v6->mUnk_0f != 0) {
                 b38.mUnk_04 = func_ov003_020e29a8((s16) v5->mUnk_2c38->mUnk_0c[v3], v2);
                 v10 = v6->mUnk_18c;
@@ -2659,7 +2659,7 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
                     if (v11->mUnk_1e6 != 0 && v11->mUnk_1e6 != 4) {
                         v13 = 1;
                     }
-                    if (v13 != 0 && func_02056c28(v11, 0) != 0) {
+                    if (v13 != 0 && v11->func_02056c28(0) != 0) {
                         v7 = &b1c;
                         v8 = &b2c;
                         if (v11->mUnk_242 != 7) {
@@ -2706,15 +2706,15 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
                                 }
                             }
                         } else {
-                            v14 = v11->mUnk_208.mUnk_00.mUnk_00;
-                            v15 = v11->mUnk_208.mUnk_00.mUnk_04;
+                            v14 = v11->mUnk_208.mUnk_00;
+                            v15 = v11->mUnk_208.mUnk_04;
                             b1c.mUnk_00.mUnk_00 = v14;
                             b1c.mUnk_00.mUnk_04 = v15;
-                            v14 = v11->mUnk_208.mUnk_08.mUnk_00;
-                            v15 = v11->mUnk_208.mUnk_08.mUnk_04;
+                            v14 = v11->mUnk_210.mUnk_00;
+                            v15 = v11->mUnk_210.mUnk_04;
                             b1c.mUnk_08.mUnk_00 = v14;
                             b1c.mUnk_08.mUnk_04 = v15;
-                            v14 = func_02056c70(v11);
+                            v14 = v11->func_02056c70();
                             if (func_ov003_020e1af8(v7, v14) != 0) {
                                 b38.mUnk_00 = mUnk_158;
                                 b38.mUnk_01 = 0x81;

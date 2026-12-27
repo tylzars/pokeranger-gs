@@ -8,7 +8,7 @@
 class CActorEffectPokemonSkill;
 struct Unk01ff8050B;
 struct ScriptBlock;
-struct Unk02056c28;
+class CActorEffectPokemonSkill;
 struct Unk02056f20B;
 struct Unk020570ecV;
 class CActor;
@@ -42,8 +42,6 @@ struct Unk02057784 {
     /* 8 */ s32 mUnk_08;
 };
 
-s32 func_02056c28(struct Unk02056c28 *a0, s32 a1);
-s32 func_02056c70(struct Unk02056c28 *a0);
 s32 func_020570ec(struct Unk020570ecV *a0);
 s32 func_02057630(struct Unk02057630 *a0);
 void func_02057684(s32 *a0);

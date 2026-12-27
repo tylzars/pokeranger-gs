@@ -11,7 +11,7 @@
 #include "main/code_020646d4.h"
 
 class CCaptureActorDataManage;
-struct Unk02056300;
+class CPokemonSkill;
 struct Unk01ff8050B;
 struct Unk02010a20T;
 struct Unk020031ac;
@@ -208,6 +208,6 @@ public:
     /* 1028 */ s32 mUnk_1028;
 };
 
-Unk02056c28 *func_02056300(struct Unk02056300 *a0, struct UnkS32x3 *a1);
+CActorEffectPokemonSkill *func_02056300(CPokemonSkill *a0, struct UnkS32x3 *a1);
 void func_020565c4(s32 a0, CCaptureActorDataManage *a1);
 void **func_02056704(void **a0);

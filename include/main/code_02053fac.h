@@ -14,7 +14,7 @@ struct Unk0200e61cY;
 struct Unk02010a20T;
 struct ScriptBlock;
 struct Unk02054708;
-struct Unk02056c28;
+class CActorEffectPokemonSkill;
 class ScriptRunner;
 class UnkStruct_020b617c;
 class CPokemonSkill;
