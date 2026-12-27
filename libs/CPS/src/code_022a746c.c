@@ -3,8 +3,6 @@
 #include "code_022a6ef0.h"
 #include "code_022a8ee4.h"
 
-extern u8 gRandomByteState[SHA1_DIGEST_SIZE];
-
 void MixBytesIntoRandomState(void *bytes, u32 byteCount) {
     Hash20Context hashState;
     u32 savedInterrupts;

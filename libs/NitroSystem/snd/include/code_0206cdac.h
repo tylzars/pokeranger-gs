@@ -16,6 +16,9 @@ typedef enum NNSSndSeqPlayerStatus {
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern NNSFndList sFreeList;
+extern NNSSndSeqPlayer sSeqPlayer[16];
+extern NNSSndPlayer sPlayer[32];
 
 void NNSi_SndPlayerInit(void);
 

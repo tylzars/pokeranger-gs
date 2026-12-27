@@ -50,3 +50,4 @@ struct CapturePokemonExtraSkill {
 };
 
 extern struct CapturePokemonExtraSkill gCapturePokemonExtraSkills[10];
+extern class CCaptureBeforeState gCaptureBeforeState;

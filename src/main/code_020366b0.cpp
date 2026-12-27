@@ -40,9 +40,6 @@ const struct ScaleAnimPreset gRecollectionScaleAnims[2] = {
 
 CEnvEvRecollection::CEnvEvRecollection() {}
 
-extern const struct AlphaRampPreset gRecollectionAlphaRamps[2];
-extern const struct ScaleAnimPreset gRecollectionScaleAnims[2];
-
 void CEnvEvRecollection::Setup(void *data) {
     struct FilterSetup *setup = (struct FilterSetup *) data;
     s32 i __attribute__((aligned(4)));

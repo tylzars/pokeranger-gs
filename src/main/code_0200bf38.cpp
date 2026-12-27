@@ -277,8 +277,6 @@ void TexturePool::NopWalkBlocks() {
     } while (block != NULL);
 }
 
-extern u8 gRampTexels[];
-
 void TexturePool::Init(s32 banks) {
     s32 prevHeap;
     NNSG2dCharacterData charData;

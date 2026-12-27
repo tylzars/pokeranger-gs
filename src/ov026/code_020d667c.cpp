@@ -442,7 +442,3 @@ s32 CMultiPlayPartnerInfo::GetMessageIndex(s32 pokemonId) {
     }
     return 0xff;
 }
-
-extern BOOL gRestoresPartnerList;
-
-extern BOOL gRestoresPartnerList;

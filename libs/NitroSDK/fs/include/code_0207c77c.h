@@ -47,6 +47,9 @@ BOOL FS_RegisterArchiveName(FSArchive *archive, const char *name, u32 nameLen);
 
 extern FSArchive *arc_list;
 extern FileCommandData current_dir_pos;
+u32 FS_LoadArchiveTables(FSArchive *archive, void *mem, u32 maxSize);
+void FS_ReleaseArchiveName(FSArchive *archive);
+s32 FS_UnloadArchiveTables(FSArchive *archive);
 
 #ifdef __cplusplus
 }

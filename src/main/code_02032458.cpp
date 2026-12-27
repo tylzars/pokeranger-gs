@@ -333,8 +333,6 @@ s32 CEnvEffectGimickStorm::SetupDraw(s32 depth, struct Vec2 *camera) {
     return mDepthCount;
 }
 
-extern const struct AlphaRampPreset gGimickStormFadeOutRamp;
-
 void CEnvEffectGimickStorm::Start() {
     if (mState == GIMICK_STORM_STATE_IDLE) {
         InitParticles(0);

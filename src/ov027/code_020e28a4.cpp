@@ -343,8 +343,6 @@ void RangerNetMessageWindow::Hide() {
     mMenuManager->ClearLabel(0, 0x16, 0);
 }
 
-extern const s32 gRangerNetWindowCopyStarts[];
-
 void RangerNetMessageWindow::SetLayout(s32 layout) {
     s32 firstCopy;
 
@@ -354,9 +352,6 @@ void RangerNetMessageWindow::SetLayout(s32 layout) {
         mMenuManager->QueueScreenCopy(0, firstCopy + i);
     }
 }
-
-extern const s32 gRangerNetWindowTextPositions[];
-extern const s32 gRangerNetWindowMessages[];
 
 void RangerNetMessageWindow::PrintMessage(s32 messageIndex) {
     s32 positionIndex;

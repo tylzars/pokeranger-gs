@@ -7,3 +7,5 @@
 
 struct FieldMapScript;
 struct CFieldActorManage;
+
+extern u8 gProcFunctionName[];

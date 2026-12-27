@@ -75,8 +75,6 @@ CCapturePichuSupport::CCapturePichuSupport() {}
 
 CCapturePichuSupport::~CCapturePichuSupport() {}
 
-extern u16 gPichuSupportSkillIds[];
-
 void CCapturePichuSupport::Init() {
     struct PokeParam *pokeParam;
     struct PokeParam *param;

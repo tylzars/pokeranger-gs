@@ -128,8 +128,6 @@ void CEnvEffectRain::Update(u32 elapsed) {
     }
 }
 
-extern const struct AlphaRampPreset gRainSplashFadeOutRamp;
-
 static inline s32 RandGlobal15() {
     return RandFromContext16(&gRandContext, 0) & 0x7fff;
 }
@@ -360,8 +358,6 @@ s32 CEnvEffectRain::SetupDraw(s32 baseDepth, struct Vec2 *viewPosition) {
     }
     return mDepthCount;
 }
-
-extern const struct AlphaRampPreset gRainSplashFadeOutRamp;
 
 void CEnvEffectRain::AddSplash(s32 screenX, s32 screenY) {
     s32 i;

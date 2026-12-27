@@ -39,3 +39,5 @@ struct PaletteFiles {
 };
 
 void LoadFontFile(struct TextFont *entry, s32 fileId);
+
+extern char gNumberFormat[];

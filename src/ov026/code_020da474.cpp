@@ -53,10 +53,6 @@
 #include "main/code_020218b4.h"
 #include "main/scene_ids.h"
 
-extern BOOL gRestoresPartnerList;
-
-extern BOOL gRestoresPartnerList;
-
 CMultiPlayDeokisisCheckScene::CMultiPlayDeokisisCheckScene() : CMultiPlayMenuScene(FALSE), mState(0xc) {}
 
 CMultiPlayDeokisisCheckScene::~CMultiPlayDeokisisCheckScene() {}

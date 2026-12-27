@@ -7,9 +7,7 @@
 #include "code_0207a6f4.h"
 #include "code_0207a7c0.h"
 #include "code_0207aaf8.h"
-
-extern NNSFndList sFreeList;
-extern NNSSndPlayer sPlayer[32];
+#include "code_0206cdac.h"
 
 // Prepares the sequence at offset of data on the sequence player, restricts its tracks to the channels
 // of the player when it has any, and marks it as playing.

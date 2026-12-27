@@ -56,3 +56,4 @@ public:
 
 extern const struct AlphaRampPreset gTeleportSecondAlphaRamp;
 extern const struct AlphaRampPreset gTeleportFirstAlphaRamp;
+extern const struct ScaleAnimPreset gTeleportScaleAnims[2];

@@ -1,6 +1,5 @@
 #include "code_02094e54.h"
-
-extern MWiDestructorChain *gGlobalDestructorChain;
+#include "global_object_destructor_registration.h"
 
 void __call_static_initializers(void) {
     void (**initializer)(void);

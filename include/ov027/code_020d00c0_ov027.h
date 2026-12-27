@@ -6,6 +6,7 @@
 #include "code_020d05fc.h"
 #include "code_020d070c.h"
 #include "code_020d0848.h"
+#include "code_020d0d4c.h"
 
 extern u8 gParentGgidMismatchFormat[];
 extern struct BeaconDownloadControl gBeaconDownloadControl;
@@ -23,4 +24,3 @@ s32 IsBeaconRadioInitialized(void);
 #ifdef __cplusplus
 }
 #endif
-s32 GetBeaconGgid(void);

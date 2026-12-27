@@ -145,3 +145,5 @@ s32 GetDoubleScreenObjectXSyscall(s32 *args);
 s32 GetDoubleScreenObjectYSyscall(s32 *args);
 s32 SetDoubleScreenObjectAnimSyscall(struct DoubleScreenAnimSyscallArgs *args);
 BOOL IsDoubleScreenAnimUnfinishedSyscall(s32 *args);
+
+extern CDoubleScreenObjectManage gDoubleScreenObjectManage;

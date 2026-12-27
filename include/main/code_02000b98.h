@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/alloc_memory.h"
 #include "code_020680f0.h"
 #include "code_020d0ddc.h"
 #include "code_02079c48.h"
@@ -130,13 +131,6 @@ const void *OSi_ReferSymbol(const void *symbol);
 }
 #endif
 void InitGameSystemParams(void);
-#ifdef __cplusplus
-extern "C" {
-#endif
-void *AllocMemory(s32 size, s32 alignment);
-#ifdef __cplusplus
-}
-#endif
 void SetCurrentHeap(s32 index);
 s32 GetCurrentHeap(void);
 void *operator new(unsigned long size);
@@ -155,3 +149,4 @@ void FreeMemory(void *block);
 #endif
 
 extern CTouchPanelDirect *gTouchPanelDirect;
+extern const s32 gRangerNetButtonPositions[];

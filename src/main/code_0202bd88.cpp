@@ -548,11 +548,7 @@ void CEnvEffectLenzFlare::Advance() {}
 
 CEnvEffectLenzFlare::~CEnvEffectLenzFlare() {}
 
-extern const struct AlphaRampPreset gRainSplashFadeOutRamp;
-
 typedef s32 (*FN)(...);
-
-extern const struct AlphaRampPreset gRainSplashFadeOutRamp;
 
 typedef s32 (*FN)(...);
 

@@ -5,6 +5,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern const s16 gAtanTable[];
 
 u64 SinePolynomial(u64 x);
 u64 CosinePolynomial(u64 x);

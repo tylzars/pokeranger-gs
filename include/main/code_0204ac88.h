@@ -7,6 +7,7 @@
 #include "code_02085554.h"
 #include "code_020865dc.h"
 #include "main/code_020422a4.h"
+#include "cache_flush_and_invalidate.h"
 
 class CommuAreaMap;
 struct CommuArea;
@@ -64,14 +65,6 @@ extern struct CommuAreaFiles gCommuAreaFiles[];
 extern WMDataSet gWhDataSharingRecv;
 extern u8 gWhWmSystemBuffer[];
 extern class CommuAreaChoiceTable gCommuAreaChoiceTable;
-#ifdef __cplusplus
-extern "C" {
-#endif
-void DC_WaitWriteBufferEmpty(void);
-#ifdef __cplusplus
-}
-#endif
-
 s32 WhPickChannel(u16 channelMask);
 BOOL WhInitialize(void);
 void WhClearSettings(void);

@@ -4,9 +4,11 @@
 #include "types.h"
 #include "code_0226ddf8.h"
 #include "code_0226e680.h"
+#include "code_022aad80.h"
 
 u32 SearchDifferChannel(ACWORK *work) {
-    if ((OS_GetTick() - work->mTimeOut) * 64 / 0x82ea >= 0x96 || work->mFindList[work->mSearchListNo].mSkipSearch == 1) {
+    if ((OS_GetTick() - work->mTimeOut) * 64 / 0x82ea >= 0x96 ||
+        work->mFindList[work->mSearchListNo].mSkipSearch == 1) {
         work->mFindList[work->mSearchListNo].mSkipSearch = 1;
         for (; work->mSearchListNo < work->mFindListNum; work->mSearchListNo++) {
             if (!work->mFindList[work->mSearchListNo].mSkipSearch) {
@@ -23,8 +25,6 @@ u32 SearchDifferChannel(ACWORK *work) {
     }
     return AC_PHASE_SEARCH_DIFFER_CHANNEL;
 }
-
-extern const u8 WCM_Bssid_Any[];
 
 u32 SearchStealth(ACWORK *work) {
     if ((OS_GetTick() - work->mTimeOut) * 64 / 0x82ea >= 0x96 ||

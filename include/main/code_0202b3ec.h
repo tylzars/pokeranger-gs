@@ -160,3 +160,7 @@ public:
     /* 3e2 */ u16 mUnused3E2;
     /* 3e4 */ struct RainSprite *mSplashes;
 };
+
+extern const struct AlphaRampPreset gEncounterAlphaRamps[3];
+extern const struct ScaleAnimPreset gEncounterScaleAnims[3];
+extern const struct AlphaRampPreset gRainSplashFadeOutRamp;

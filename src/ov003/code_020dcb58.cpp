@@ -3019,8 +3019,6 @@ BOOL CCapturePlayer::HasGauge() {
     return FALSE;
 }
 
-extern s32 gComboDamageRates[];
-
 s32 CCapturePlayer::ComputeCircleDamage(CCapturePokemon *pokemon, s32 hitKind, s32 otherIndex) {
     s32 damage;
     CCaptureContext *context;

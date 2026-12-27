@@ -66,9 +66,6 @@ void CreateSceneWithCaptureToFieldP(s32 sceneId) {
     CreateScene(sceneId);
 }
 
-extern s32 gLoadedOverlayId;
-extern BOOL gIsWifiOverlayLoaded;
-
 extern "C" char SDK_OVERLAY_OV004_ID[];
 
 extern "C" char SDK_OVERLAY_OV004_ID[];

@@ -8,6 +8,7 @@
 #include "main/code_0202271c.h"
 #include "main/code_02025fc4.h"
 #include "code_020697b0.h"
+#include "cache_flush_and_invalidate.h"
 
 class IDrawableListener;
 class EnvEffectCache;
@@ -147,14 +148,6 @@ public:
     /* b8 */ s32 mGoalOffsetY;
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-void DC_FlushAll(void);
-#ifdef __cplusplus
-}
-#endif
-
 struct FlyBoostTriangle;
 struct EnvEffectMaterial;
 class CTexture;
@@ -287,3 +280,11 @@ public:
     /* 100 */ s32 mScaleY;
     /* 104 */ struct EncounterParticleGroup *mGroups;
 };
+
+extern const u16 gFlyBoostAlphas[4];
+extern const s32 gFlyBoostRadiusIncrements[];
+extern const struct FlyBoostAngleOffsets gFlyBoostAngleOffsets[12];
+extern const struct StormSmokeScalePreset gStormAnimRows[1];
+extern const struct StormSmokeScaleStart gStormAnimValues[1];
+extern const struct ScaleLimits gStormScaleLimits[1];
+extern const struct ScaleStepDeltas gStormScaleDeltas[1];

@@ -3,6 +3,7 @@
 #include "wifi_settings_nvram_backup.h"
 #include "types.h"
 #include "ov004/ap_scan_screen.h"
+#include "code_0227470c.h"
 
 struct NvramPages;
 
@@ -19,9 +20,6 @@ extern const u8 DWCi_SETTING_NONE[];
 
 u16 Callback_NVRAM(u32 tag, u32 data, u32 err);
 
-u8 *DWCi_BACKUPlConvWifiInfo(const DWCWiFiInfo *info);
-u8 *GetPackedWiFiInfo(void);
-s32 DWC_BM_Init(void *work);
 BOOL checkAp(ApPage *apPage);
 s32 InitNvramEntries(ApPage *pages);
 void initPage(ApPage *pages, s32 page);

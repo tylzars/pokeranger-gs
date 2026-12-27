@@ -37,8 +37,6 @@ s32 CFieldTargetObjectTreasureEffect::UpdateTargetObject(s32 frames) {
     return 0;
 }
 
-extern s32 gTreasureEffectSeqArcs[];
-
 s32 CFieldTargetObjectTreasureEffect::TurnOn(s32 kind) {
     CFieldContext *context;
     s32 volume;

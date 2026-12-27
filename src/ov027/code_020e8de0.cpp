@@ -289,8 +289,6 @@ void MissionDownload::SelectMission(s32 missionIndex) {
     mMissionIndex = missionIndex;
 }
 
-extern s32 gMissionDownloadResult;
-
 void MissionDownload::ListMissionsOnPage(s32 *missions, s32 page) {
     s32 firstIndex;
     s32 skipped;

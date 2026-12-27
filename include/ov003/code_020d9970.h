@@ -150,3 +150,5 @@ struct CapturePichuSupportControl {
 extern struct CapturePichuSupportSettings gPichuSupportSettings;
 
 void LoadPichuSupport(struct CapturePichuSupportControl *control);
+
+extern u16 gPichuSupportSkillIds[];

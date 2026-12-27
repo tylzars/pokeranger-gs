@@ -6,3 +6,5 @@
 #include "ov002/code_020d6408.h"
 
 struct FieldMapScript;
+
+extern u8 gLeaveFunctionName[];

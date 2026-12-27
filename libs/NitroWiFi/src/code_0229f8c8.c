@@ -6,9 +6,9 @@
 #include "tcp_ip_stack.h"
 #include "wifi_stack_bridge.h"
 #include "code_0229f438.h"
+#include "ov004/code_0229d8f4.h"
 
 s32 CPS_CalmDown(void);
-extern SOCLSocket *SOCLiUDPSendSocket;
 
 s32 SOCL_CalmDown(void) {
     s32 result;

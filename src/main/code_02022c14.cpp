@@ -140,8 +140,6 @@ EnvEffectManage::~EnvEffectManage() {
     ReleaseAll();
 }
 
-extern const struct MapEffectCount gMapEffectCounts[11];
-
 void EnvEffectManage::LoadMapEffects(FieldMapParams *mapData) {
     s32 createActors;
     s32 i;
@@ -519,7 +517,6 @@ struct EffectPartCount {
     /* 06 */ u8 pad_06[0x2];
 };
 
-extern const struct EffectPartCount gEffectPartCounts[4];
 const struct EffectPartCount gEffectPartCounts[4] = {{0x192, 2}, {0x196, 6}, {0x90, 3}, {0x91, 2}};
 
 s32 EnvEffectManage::SpawnEffectParts(EnvEffectParams *params) {
@@ -2021,8 +2018,6 @@ s32 EnvEffectManage::SetupEffectFiles(struct ZeroedEnvParticleSetup *block, s32 
     return fileId;
 }
 
-extern const u16 gTextureGroupFileIds[];
-
 s32 EnvEffectManage::GetTextureFileId(struct EnvEffectParamRecord *record) {
     s32 ks;
 
@@ -2361,8 +2356,6 @@ const struct ParamPrimPreset gParamPrimPresets[130] = {
     {0x79, 0xfc, 60, 0, 0xa00}, {0x7c, 0xff, 60, 0, 0xa00}, {0x90, 0x2b, 58, 2, 0x0},    {0x90, 0x2b, 59, 4, 0x0},
     {0x91, 0x2, 60, 6, 0x0},    {0x91, 0x2, 60, 8, 0x0},
 };
-
-extern const s32 gModelDrawOrderBases[];
 
 const struct MapEmitPrimPlacement gMapEmitPrimPlacements[0xf6] = {
     {0xb, 0xb, 1, 3, 0, 0},        {0xb, 0xb, 2, 3, 0, 0},        {0x23, 0xb, 1, 4, 0, 0},
@@ -3389,8 +3382,6 @@ struct FilterRow {
     /* 0c */ s32 mScaleX;
     /* 10 */ s32 mScaleY;
 };
-
-extern const struct FilterRow gFilterRows[11];
 
 CEnvEffectBase *EnvEffectManage::CreateFilter(s32 effectId) {
     const struct FilterRow *row = gFilterRows;

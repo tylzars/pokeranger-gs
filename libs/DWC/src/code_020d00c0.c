@@ -1,6 +1,5 @@
 #include "code_020d00c0.h"
-
-extern struct BeaconDownloadControl gBeaconDownloadControl;
+#include "ov027/code_020d00c0_ov027.h"
 
 void SetBeaconState(s32 state) {
     if (gBeaconDownloadControl.mLog != NULL) {

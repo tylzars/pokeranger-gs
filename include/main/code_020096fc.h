@@ -153,3 +153,6 @@ void UploadSubBg2Scr(const void *src, u32 offset, u32 size);
 void UploadMainBg3Scr(const void *src, u32 offset, u32 size);
 void UploadMainBg2Scr(const void *src, u32 offset, u32 size);
 void UploadBgExtPltt(s32 screen, void *src, s32 offset, s32 size);
+
+extern u8 gRampTexels[];
+extern u8 gWhitePaletteColors[];

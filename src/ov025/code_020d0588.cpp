@@ -48,8 +48,6 @@ class CDoubleScreenContext *gCurrentDoubleScreenContext;
 
 CDoubleScreenContext gDoubleScreenContextObject;
 
-extern CDoubleScreenObjectManage gDoubleScreenObjectManage;
-
 void CDoubleScreenContext::Init() {
     CDoubleScreenObjectManage *objectManage;
 

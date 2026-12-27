@@ -149,8 +149,6 @@ s32 BackupManager::UpdateTwoStageSave() {
     return result;
 }
 
-extern s32 gBackupPageSize;
-
 BOOL BackupManager::StartTwoStageSave(s32 tableIndex) {
     SetupTable(tableIndex);
     switch (mState) {

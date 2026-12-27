@@ -18,10 +18,7 @@
 #include "code_02273d24.h"
 #include "code_02090988.h"
 
-extern struct SvcLocWork *gSvcLocWork;
-
 s32 ParseSvcLocResponse(void);
-extern struct DWCHttpParam gAuthHttpParam;
 static s64 gServerOffset = 0;
 static s64 gLocalSecond = 0;
 static BOOL gHasServerTime = FALSE;

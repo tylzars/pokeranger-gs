@@ -16,8 +16,6 @@
 
 struct OamEntry;
 
-extern const u8 gObjSizes[4][4][2];
-
 s32 NNS_G2dArrangeOBJ1D(struct OamEntry *oam, s32 areaWidth, s32 areaHeight, s32 originX, s32 originY, s32 color,
                         s32 charName, s32 vramMode) {
     OamEntry *obj;

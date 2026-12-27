@@ -79,8 +79,6 @@ s32 CalcUsbApLinkLevel(s32 rssi) {
 }
 
 typedef s32 (*FN)();
-extern const u8 gUsbApKeyBytes[];
-extern u8 gUsbApScanWork[];
 s32 _Z16InitRc4ByteStateP12Rc4ByteStatePhj();
 
 static inline BOOL IsTgidRecorded(WMBssDesc *entry) {

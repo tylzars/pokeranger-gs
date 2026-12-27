@@ -12,6 +12,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern struct UsbApSearchGlobals gUsbApSearchGlobals;
+extern u8 gUsbApScanWork[];
+extern const u8 gUsbApKeyBytes[];
 
 s32 DecodeBase64(const u8 *encoded, u8 *decoded, s32 encodedLength, u32 capacity);
 

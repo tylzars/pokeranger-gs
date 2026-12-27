@@ -97,7 +97,6 @@ void CEnvEffectPokemonTeleport::Update(u32 frameCount) {
     }
 }
 
-extern const struct ScaleAnimPreset gTeleportScaleAnims[2];
 const struct AlphaRampPreset gTeleportSecondAlphaRamp = {0, {0, 0}, 0x800, 0, 0};
 
 void CEnvEffectPokemonTeleport::Advance() {

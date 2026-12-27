@@ -20,3 +20,5 @@ BOOL IsOwnLineCharging(CCapturePlayer **players);
 s32 GetSideOfSegment(struct Segment segment, struct Vec2 point);
 BOOL DoSegmentBoundsOverlap(struct Segment first, struct Segment second);
 BOOL DoSegmentsIntersect(struct Segment first, struct Segment second);
+
+extern const u16 gStylerLineColors[];

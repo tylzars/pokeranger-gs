@@ -144,3 +144,8 @@ s32 GetErrorMessageIndex(s32 errorCode, BOOL isReverseLookup);
 
 /* per row: first and last error code, then the message index */
 extern const s32 gRangerNetErrorCodeRanges[147];
+extern const s32 gRangerNetConfirmMessages[];
+extern const s32 gRangerNetSlotSubtitleMessages[];
+extern const s32 gRangerNetSlotTitleMessages[];
+extern const s32 gRangerNetSlotTextMessages[];
+extern const s32 gRangerNetSlotObjFileIds[];

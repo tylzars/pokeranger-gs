@@ -11,6 +11,7 @@
 #include "sound_fader.h"
 #include "code_0206cfc4.h"
 #include "code_0206d05c.h"
+#include "code_0206cdac.h"
 
 void NNSi_SndPlayerMain(void) {
     u32 status;
@@ -55,8 +56,6 @@ void NNSi_SndPlayerMain(void) {
         }
     }
 }
-
-extern NNSSndPlayer sPlayer[32];
 
 NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle *handle, s32 index, s32 priority) {
     NNSSndPlayer *playerSlot;

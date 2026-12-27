@@ -19,6 +19,7 @@
 #include "code_0229ffdc.h"
 #include "code_022a0034.h"
 #include "code_022a0224.h"
+#include "ov004/code_020808dc.h"
 
 #pragma thumb on
 

@@ -6,9 +6,6 @@
 #include "ov027/code_020da458.h"
 #include "ov027/code_020d8ad8.h"
 
-extern u8 gLinkParentParameter[];
-extern struct WirelessLink gWirelessLink;
-
 u8 gLinkParentParameter[64] = {0, 0, 0,    0, 0, 0, 0, 0, 0x31, 1, 0x40, 0, 0, 0, 1, 0, 9, 0, 0, 0, 0, 0,
                                0, 0, 0xc8, 0, 0, 0, 0, 0, 0,    0, 0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                0, 0, 0,    0, 0, 0, 0, 0, 0x40, 0, 0x40, 0, 0, 0, 0, 0, 0, 0, 0, 0};

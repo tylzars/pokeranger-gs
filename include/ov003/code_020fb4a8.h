@@ -41,3 +41,5 @@ public:
     /* 094 */ CG2DCell mCell;
     /* 11c */ COBJText *mText;
 };
+
+extern CCaptureAddBrowserState gCaptureAddBrowserState;

@@ -21,8 +21,6 @@
 #include "code_0227443c.h"
 #include "code_02076b18.h"
 
-extern u8 gNvramStatusBuffer[32];
-
 u8 gNvramStatusBuffer[32] __attribute__((aligned(32)));
 
 static inline BOOL SendNvramReadCommand(u32 address, u32 size, u8 *buffer) {

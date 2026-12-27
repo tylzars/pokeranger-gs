@@ -7,6 +7,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern u8 gRandomByteState[SHA1_DIGEST_SIZE];
 
 extern u8 gRandomByteStateMixed;
 

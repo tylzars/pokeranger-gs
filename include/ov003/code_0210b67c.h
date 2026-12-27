@@ -275,3 +275,5 @@ struct SkyBackground {
 void LoadSkyPlaceTable(struct SkyPlaceTable *table);
 void UnloadSkyPlaceTable(struct SkyPlaceTable *table);
 struct SkyPlaceRow *GetSkyPlaceRow(struct SkyPlaceTable *table, s32 placeId);
+
+extern const s32 gSkyPlayerActorDataIds[];

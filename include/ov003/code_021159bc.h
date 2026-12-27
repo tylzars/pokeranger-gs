@@ -64,3 +64,4 @@ struct SkyAreaTriggerList {
 };
 
 extern const s16 gSkyMessageEndHalfHeights[];
+extern SkyAreaTriggerList gSkyAreaTriggerList;

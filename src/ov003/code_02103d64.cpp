@@ -28,8 +28,6 @@
 #include "ov002/code_0211ccb8.h"
 #include "main/code_0205f000.h"
 
-extern char gSkyEnemyFunctionNameFormat[];
-
 char gSkyEnemyFunctionNameFormat[10] = "enemy%03d";
 
 s32 AddSkyPokePortEnemySyscall(AddSkyPokePortEnemySyscallArgs *args) {

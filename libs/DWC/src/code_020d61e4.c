@@ -1,7 +1,7 @@
 #include "code_020d61e4.h"
 #include "code_020d56fc.h"
 #include "ov027/code_020d57fc.h"
-void *AllocMemory(s32 size, s32 alignment);
+#include "main/alloc_memory.h"
 
 s32 WhDecideChannel(void) {
     WhSetSysState(1);

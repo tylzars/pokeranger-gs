@@ -83,11 +83,6 @@ u8 DWCi_AC_MakeSearchList(u32 type) {
     return work->mSearchListNum;
 }
 
-extern const u8 gWayportSsid[];
-extern const u8 gFreespotSsid[];
-extern const u8 gNintendoWfcSsid[];
-extern u8 gNintendoUsbApSsid[];
-
 const u8 gWayportSsid[8] = {0x57, 0x61, 0x79, 0x70, 0x6f, 0x72, 0x74, 0x32};
 const u8 gFreespotSsid[8] = {0x46, 0x52, 0x45, 0x45, 0x53, 0x50, 0x4f, 0x54};
 const u8 gNintendoWfcSsid[12] = "NINTENDOWFC";

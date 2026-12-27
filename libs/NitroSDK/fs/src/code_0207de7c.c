@@ -1,7 +1,6 @@
 #include "code_0207de7c.h"
 #include "processor_interrupt_flags_and_halt.h"
-
-extern MWiDestructorChain *gGlobalDestructorChain;
+#include "global_object_destructor_registration.h"
 
 // Runs and removes the end handlers whose function or object lies inside the overlay.
 void FS_EndOverlay(FSOverlayInfo *info) {

@@ -92,3 +92,5 @@ void WriteEditAddrGroupPadding(void);
 BOOL IsEditAddrTextValid(void);
 void UpdateEditAddrInvalidMessageResult(void);
 void UpdateEditAddrInvalidMessageClose(void);
+
+extern const u16 gEditAddrCharSize[2];

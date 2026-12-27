@@ -63,3 +63,5 @@ public:
 
     /* 14 */ s32 mUpdatingEnemyId;
 };
+
+extern CWaterEnemyObjectManage gWaterEnemyObjectManage;

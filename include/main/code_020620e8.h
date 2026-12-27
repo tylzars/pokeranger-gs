@@ -61,3 +61,5 @@ s32 GetMultiQuestKind(s32 questId);
 s32 LookupMultiPartnerPokemonId(s32 partnerIndex);
 s32 FindMultiPartnerIndex(s32 pokemonId);
 BOOL ReadChapterExFile(s32 buffer, s32 fileIndex, void *archiveData);
+
+extern const s32 gUnusedBackupWord;

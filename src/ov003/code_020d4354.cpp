@@ -109,8 +109,6 @@ CaptureComboCounter::CaptureComboCounter() {}
 
 CaptureComboCounter::~CaptureComboCounter() {}
 
-extern s32 gUnusedComboCounterValue;
-
 void CaptureComboCounter::Init() {
     CActorDataManage *dataManage = &gCaptureActorDataManage;
     s32 index __attribute__((aligned(4)));

@@ -52,6 +52,7 @@ extern const struct SOCLConfig *SOCLiConfigPtr;
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern OSMessageQueue SOCLiCommandPacketQueue;
 
 s32 SOCLi_StartupCommandPacketQueue(s32 count);
 s32 SOCLi_CleanupCommandPacketQueue(void);

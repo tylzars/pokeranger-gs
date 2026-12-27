@@ -259,8 +259,6 @@ s32 MB_RegisterFile(MBGameRegistry *registry, SegmentBuffer *source) {
     return 1;
 }
 
-extern const u32 MBi_defaultLoadSegList[];
-
 void MBi_MakeDownloadFileInfo(MBDownloadFileInfo *record, SegmentBuffer *source) {
     const u32 *t;
     u32 limit;

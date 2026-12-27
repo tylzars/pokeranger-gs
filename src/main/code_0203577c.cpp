@@ -28,8 +28,6 @@
 #include "main/code_0202f9c8.h"
 #include "main/code_0202bfd0.h"
 
-extern const struct AlphaRampPreset gVolcanoFadeOutRamp;
-
 CEnvEffectVolcano::CEnvEffectVolcano() {
     mUnusedParticleBuffer = NULL;
     mVolcanoParticles = NULL;

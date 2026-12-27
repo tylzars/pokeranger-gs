@@ -5,8 +5,6 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_02077a90.h"
 
-extern vu64 gTickOverflowCount;
-
 void OS_GetLowEntropyData(void *buffer) {
     u16 vcount;
     OSSystemWork *work;

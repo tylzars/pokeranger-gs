@@ -43,8 +43,6 @@
 #include "main/code_02023108.h"
 #include "registers.h"
 
-extern const struct AlphaRampPreset gWaterGameFadeInRamp;
-extern const struct AlphaRampPreset gWaterGameFadeOutRamp;
 const struct AlphaRampPreset gWaterGameFadeOutRamp = {2, {0, 0}, 0x4d0, -64, 0};
 const struct AlphaRampPreset gWaterGameFadeInRamp = {1, {0, 0}, 0, 0x100, 0x4d0};
 

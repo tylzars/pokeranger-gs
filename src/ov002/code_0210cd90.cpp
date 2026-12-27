@@ -479,7 +479,6 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
 s32 gUnusedCommuJumpWord;
 
 s32 gCommuJumpPokemonPlacementsGuard;
-extern class CCommuFieldMapJumpState gCommuFieldMapJumpState;
 
 void CCommuContext::DrawField() {
     u32 i;
@@ -579,7 +578,6 @@ void CCommuContext::WritePlayerState(CCommuDataManager *commuData, s32 aid) {
     commuData->SavePlayerPosition(aid);
 }
 
-extern s32 gCommuJumpPokemonPlacementsGuard;
 struct FieldPokemonPlacement gCommuJumpPokemonPlacements[32];
 
 void CCommuContext::JumpToStartPoint(s32 areaIndex, s32 startPoint, CCommuDataManager *commuData) {

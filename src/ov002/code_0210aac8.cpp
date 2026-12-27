@@ -164,7 +164,6 @@ void CCommuField::ReleaseResource() {
     gGameSystem.mFlags.mUpdatesInput = TRUE;
 }
 
-extern s32 gCommuFieldPokemonPlacementsGuard;
 struct FieldPokemonPlacement gCommuFieldPokemonPlacements[32];
 
 // Bit 0 is set on the first load; nothing else reads it.

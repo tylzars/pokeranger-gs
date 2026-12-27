@@ -37,3 +37,5 @@ extern "C" void InvalidateLinkScanBuffer(void *scanBuffer);
 extern "C" void NopLinkScanResult(void);
 extern "C" void NopLinkParentEvent(void);
 extern "C" s32 RequestLinkDisconnectChildren(s32 aidBitmap);
+extern u8 gLinkParentParameter[];
+extern struct WirelessLink gWirelessLink;

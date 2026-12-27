@@ -36,6 +36,7 @@
 #include "ov003/code_020fb4a8.h"
 #include "ov003/code_020fc174.h"
 #include "ov003/code_020fcd54.h"
+#include "ov003/code_020f81fc.h"
 
 class CCaptureContext *gCaptureContext;
 CameraHolder gCaptureCamera;
@@ -92,18 +93,6 @@ void CCaptureScene::LoadResource() {
     SetContext();
     LoadResourceBase();
 }
-
-extern CCaptureBeforeState gCaptureBeforeState;
-extern CCaptureNormalState gCaptureNormalState;
-extern CCaptureWinState gCaptureWinState;
-extern CCaptureLoseState gCaptureLoseState;
-extern CCaptureRunawayState gCaptureRunawayState;
-extern CCaptureRewardState gCaptureRewardState;
-extern CCaptureResultState gCaptureResultState;
-extern CCaptureAddBrowserState gCaptureAddBrowserState;
-extern CCaptureCheckReleaseState gCaptureCheckReleaseState;
-extern CCaptureIntrusionState gCaptureIntrusionState;
-extern CCaptureDataChangeState gCaptureDataChangeState;
 
 void CCaptureScene::LoadResourceBase() {
     CCaptureContext *initContext;

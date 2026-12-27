@@ -24,8 +24,6 @@ s32 gCommandDequeMaxSizeGuard;
 u32 gCommandDequeMaxSize = 0;
 #pragma explicit_zero_data reset
 
-extern const s32 gRangerNetButtonPositions[];
-
 const s32 gRangerNetButtonMessages[66] = {
     0x10000f9, 0, 0x10000f9, 0,    0x10000f9, 2,    0x10000f9, 3,    0x10000f9, 4,    0x10000f9, 5,    0x10000f9, 6,
     0x10000f9, 7, 0x10000f9, 0x24, 0x10000f9, 0x25, 0x10000f9, 0x28, 0x10000f9, 0x29, 0x10000f9, 0x2a, 0x10000f9, 0x4d,

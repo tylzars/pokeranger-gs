@@ -34,8 +34,6 @@
 
 u8 gProcFunctionName[5] = "Proc";
 
-extern u8 gProcFunctionName[];
-
 s32 FieldMapScript::RunProc() {
     BOOL isLoaded;
 

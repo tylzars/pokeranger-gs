@@ -7,7 +7,6 @@
 #include "code_0207b834.h"
 #include "code_02084568.h"
 #include "processor_interrupt_flags_and_halt.h"
-void DC_WaitWriteBufferEmpty(void);
 
 CardPullout gCardPullout;
 

@@ -33,8 +33,6 @@
 
 u8 gLeaveFunctionName[6] = "Leave";
 
-extern u8 gLeaveFunctionName[];
-
 s32 FieldMapScript::RunLeave() {
     BOOL isLoaded;
 

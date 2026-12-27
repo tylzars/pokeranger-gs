@@ -84,3 +84,5 @@ struct FieldEnemyStateManage {
 };
 
 void ReleaseEnemyStates(struct FieldEnemyStateManage *manage);
+
+extern class FieldEnemyStateManage gFieldEnemyStateManage;

@@ -84,3 +84,6 @@ struct CaptureIntrusionIcon {
     /* 28 */ s32 mSlideFrames;
     /* 2c */ s32 mAid;
 };
+
+extern CCaptureCheckReleaseState gCaptureCheckReleaseState;
+extern CCaptureIntrusionState gCaptureIntrusionState;

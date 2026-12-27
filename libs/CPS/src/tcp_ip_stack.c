@@ -452,8 +452,6 @@ void throw_packet(void) {
     OS_RestoreInterrupts(interruptState);
 }
 
-extern u8 gMacBroadcast[];
-
 u8 *inq_arpcache(u32 address) {
     u32 interruptState;
     u32 index;

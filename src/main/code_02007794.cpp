@@ -460,8 +460,6 @@ BOOL MessagePrinter::ReadResetIntervalTag() {
     return TRUE;
 }
 
-extern const u8 gMessageIconSpaces[];
-
 static inline void SetIconPosition(struct Vec2 *positions, s32 index, s32 x, s32 y) {
     positions[index].mX = x;
     positions[index].mY = y;

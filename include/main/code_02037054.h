@@ -192,3 +192,5 @@ extern const struct AlphaRampPreset gMassEmitterFallFadeRamp;
 extern const struct AlphaRampPreset gMassEmitterStopFadeRamp;
 extern const struct ScaleAnimPreset gMassEmitterScaleAnimState10;
 extern const struct ScaleAnimPreset gMassEmitterScaleAnimState17;
+extern const struct AlphaRampPreset gMassEmitterBrightenRamp;
+extern const struct AlphaRampPreset gMassEmitterDimRamp;

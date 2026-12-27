@@ -69,7 +69,6 @@ typedef struct {
     /* 3a */ vu16 busy;
 } TPWork;
 
-
 static inline BOOL TpSendFifo(u32 data) {
     return PXI_SendWordByFifo(TP_PXI_TAG, data, 0) >= 0;
 }
@@ -77,6 +76,7 @@ static inline BOOL TpSendFifo(u32 data) {
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern TPWork gTouchPanelState;
 
 void TPi_TpCallback(int tag, u32 data, BOOL err);
 void TP_Init(void);

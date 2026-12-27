@@ -369,3 +369,6 @@ public:
     /* 3e20 */ CActor mGuardEffectActor;
     /* 3ff4 */ SoundManager *mSoundManager;
 };
+
+extern struct CaptureHPBarSize gCaptureHPBarSizes[5];
+extern u16 gCaptureGuardBarColors[];

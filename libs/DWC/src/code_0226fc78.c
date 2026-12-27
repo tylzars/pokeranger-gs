@@ -32,12 +32,8 @@
 #include "code_022756e0.h"
 
 typedef s32 (*FN)();
-extern const u8 gUsbApKeyBytes[];
-extern u8 gUsbApScanWork[];
 s32 _Z16InitRc4ByteStateP12Rc4ByteStatePhj();
 
-
-extern struct UsbApSearchGlobals gUsbApSearchGlobals;
 
 void DWC_Auth_SetCustomNas(char *nasAddress) {
     gAuthHttpParam.mUrl = nasAddress;

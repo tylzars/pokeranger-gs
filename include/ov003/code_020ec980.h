@@ -81,3 +81,5 @@ struct PartyAssistMenu {
 };
 
 class CActor *FindNearestPokemonActor(CapturePartyAssistManage *unused, CapturePartyAssistManage *origin);
+
+extern u8 gPartyAssistItemCount;

@@ -52,8 +52,6 @@ void CEnvEffectRuinThunderFilter::Setup(void *data) {
     }
 }
 
-extern const struct AlphaRampPreset gRuinThunderStartFlashRamp;
-
 void CEnvEffectRuinThunderFilter::Advance() {
     CEnvEffectRuinThunderFilter *self = this;
     s32 state;

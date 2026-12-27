@@ -1533,3 +1533,11 @@ extern class CRenderer gRenderer;
 void CreateSceneWithCaptureToFieldP(s32 sceneId);
 s32 LoadOverlayAndGetHeapRange(s32 overlayId, void **heapStart, void **heapEnd, BOOL loadsWifiOverlay);
 class CFieldCaptureLine;
+
+extern s32 gLoadedOverlayId;
+extern BOOL gIsWifiOverlayLoaded;
+extern s32 gCommuFieldPokemonPlacementsGuard;
+extern const s32 gDictionaryEntryPages[44];
+extern const s32 gDictionaryQuestPages[50];
+extern const s32 gDictionaryPagePictures[125];
+extern s32 gLevelUpRowMessageIds[];

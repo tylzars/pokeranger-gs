@@ -1668,8 +1668,6 @@ void CFieldNpc::Enable() {
     mEnabled = 1;
 }
 
-extern class FieldEnemyStateManage gFieldEnemyStateManage;
-
 void CFieldContext::UnloadMap() {
     CFieldActorManage *npcs;
     FieldMapCollision *mapCollision;
@@ -1813,8 +1811,6 @@ void CFieldContext::JumpToPosition(s32 mapId, s32 x, s32 y, u16 angle, s32 commu
     fieldContext->SetupMap(params);
     fieldContext->FinishMapChange();
 }
-
-extern class ChapterStartTable gChapterStartTable;
 
 void CFieldContext::JumpToChapterStart(s32 chapter) {
     struct ChapterStartRow *chapterRow;

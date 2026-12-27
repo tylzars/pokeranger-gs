@@ -15,6 +15,7 @@ struct MBCommRequestData {
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern u32 gNextSendBlockSetMask;
 
 void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child);
 

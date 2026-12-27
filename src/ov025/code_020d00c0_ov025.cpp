@@ -44,8 +44,6 @@
 #include "main/code_0206149c.h"
 #include "gx_inlines.h"
 
-extern CDoubleScreenContext gDoubleScreenContextObject;
-
 CDoubleScreenScene::CDoubleScreenScene() {}
 
 CDoubleScreenScene::~CDoubleScreenScene() {}

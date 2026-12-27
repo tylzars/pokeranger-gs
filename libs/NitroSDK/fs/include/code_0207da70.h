@@ -7,6 +7,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern const u8 fsi_def_digest_key[0x40];
 
 u32 FSi_LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive *archive, u8 *base0, u32 size0,
                             u8 *base1, u32 size1);

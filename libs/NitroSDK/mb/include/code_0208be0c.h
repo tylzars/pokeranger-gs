@@ -8,6 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern struct PieceState gPieceState;
 
 void MBi_SetTask(WorkerTask *task, void *run, void *done, s32 priority);
 

@@ -24,6 +24,7 @@ typedef struct {
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern FSArchive fsi_arc_rom;
 
 void FSi_InitRom(u32 dmaNo);
 

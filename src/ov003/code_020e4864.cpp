@@ -1165,8 +1165,6 @@ void CCaptureStylerLine::DrawNormal() {
     G3_End();
 }
 
-extern const u16 gStylerLineColors[];
-
 void CCaptureStylerLine::DrawCharged() {
     u32 colorIndex = mColorIndex;
     u32 i;

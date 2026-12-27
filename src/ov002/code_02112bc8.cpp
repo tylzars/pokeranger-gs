@@ -64,8 +64,6 @@ CCommuTextPrimitive::~CCommuTextPrimitive() {
     Release();
 }
 
-extern const u8 gCommuPlayerTextMessageNumbers[5];
-
 void CCommuTextPrimitive::Init() {
     s32 messageNumber __attribute__((aligned(4)));
     u32 random;

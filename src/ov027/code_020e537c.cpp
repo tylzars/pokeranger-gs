@@ -1773,8 +1773,6 @@ void RangerNetConfirmButton::Init(CRangerNetScene *scene, MenuManager *menuManag
     Hide();
 }
 
-extern const s32 gRangerNetConfirmMessages[];
-
 void RangerNetConfirmButton::Show(s32 messageIndex, s32 action, s32 showsExtraButton) {
     mMenuManager->SetButtonVisible(0, 0x23, TRUE);
     mMenuManager->SetButtonAnimation(0, 0x23, 0xa);
@@ -1867,11 +1865,6 @@ void RangerNetInfoPanel::Init(MenuManager *menuManager, MessageFiles *messageFil
 void RangerNetInfoPanel::Hide() {
     SetLayout(RANGER_NET_INFO_HIDDEN);
 }
-
-extern const s32 gRangerNetSlotSubtitleMessages[];
-extern const s32 gRangerNetSlotTitleMessages[];
-extern const s32 gRangerNetSlotTextMessages[];
-extern const s32 gRangerNetSlotObjFileIds[];
 
 void RangerNetInfoPanel::ShowSlotInfo(s32 slot) {
     s32 entryIndex;

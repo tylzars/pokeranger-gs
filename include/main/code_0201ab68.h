@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "cache_flush_and_invalidate.h"
 
 class MenuManager;
 struct ScrollList;
@@ -22,11 +23,3 @@ struct ScreenCopy {
     /* 10 */ u16 mDestX;
     /* 12 */ u16 mDestY;
 };
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-void DC_StoreAll(void);
-#ifdef __cplusplus
-}
-#endif

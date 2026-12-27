@@ -52,10 +52,6 @@
 #include "main/code_020218b4.h"
 #include "main/scene_ids.h"
 
-extern BOOL gRestoresPartnerList;
-
-extern BOOL gRestoresPartnerList;
-
 CMultiPlayModeSelectScene::CMultiPlayModeSelectScene() : CMultiPlayMenuScene(TRUE) {}
 
 CMultiPlayModeSelectScene::~CMultiPlayModeSelectScene() {}

@@ -240,8 +240,6 @@ void CCaptureUpperResultScreen::InitValues() {
     mRank = mContext->mResultBonus.mRank;
 }
 
-extern s32 gResultBonusMessages[];
-
 // Message of each result bonus, by bonus id.
 s32 gResultBonusMessages[31] = {0,    1,    2,    3,    4,    5,    5,    7,    8,    9,    0xa,
                                 0xb,  0xc,  0xd,  0xe,  0xf,  0x10, 0x11, 0x12, 0x13, 0x14, 0x15,

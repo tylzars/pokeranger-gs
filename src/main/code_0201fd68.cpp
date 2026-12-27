@@ -647,9 +647,6 @@ SignRecognizerData::~SignRecognizerData() {
     }
 }
 
-extern char gLoadPatternsString[];
-extern char gPatternsFileName[];
-
 s32 SignRecognizer::LoadPatterns(s32 fileId) {
     CBinaryFileLoadManage *loadManage;
     s32 i;
@@ -696,8 +693,6 @@ s32 SignRecognizer::LoadPatterns(s32 fileId) {
     mPrototypes.mNormalizeSize = 0x40;
     return 0x40;
 }
-
-extern char gLoadPatNameString[];
 
 void SignRecognizer::LoadPatternNames(s32 fileId) {
     s8 *names;

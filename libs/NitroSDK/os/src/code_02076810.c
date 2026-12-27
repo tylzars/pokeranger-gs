@@ -1,6 +1,6 @@
 #include "code_02076810.h"
+#include "os_irqtable.h"
 
-extern OSIrqCallbackInfo OSi_IrqCallbackInfo[8];
 extern OSThreadQueue OSi_IrqThreadQueue;
 
 void OSi_IrqDma2(void) {

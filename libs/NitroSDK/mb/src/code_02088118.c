@@ -17,6 +17,7 @@
 #include "code_020792f0.h"
 #include "code_0208bb94.h"
 #include "code_0208be0c.h"
+#include "code_02087b48.h"
 
 u8 prev_fid = 0xff;
 
@@ -98,8 +99,6 @@ void MBi_ReloadCache(DataRangeLoadJob *job) {
     range->mSrc = 0;
     range->mState = 2;
 }
-
-extern u32 gNextSendBlockSetMask;
 
 s32 MBi_CommParentSendBlock(void) {
     ParentMessage m;

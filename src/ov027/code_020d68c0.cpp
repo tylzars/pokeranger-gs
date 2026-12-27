@@ -586,10 +586,8 @@ s32 RangerNetWireless::GetPeerNumber() {
 }
 
 // nothing reads it
-extern const s32 gUnusedRangerNetWord;
 const s32 gUnusedRangerNetWord = 1;
 
-extern const struct LinkParams gRangerNetLinkParams;
 const struct LinkParams gRangerNetLinkParams = {{0x16, 1, 0, 0x15}, NULL, NULL};
 
 void RangerNetWireless::InitLink() {

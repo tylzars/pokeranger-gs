@@ -2029,7 +2029,6 @@ struct FieldMoveKindEffect {
     u16 mFieldMoveKind;
     u16 mEffectId;
 };
-extern const struct FieldMoveKindEffect gFieldMoveKindEffects[];
 
 const struct FieldMoveKindEffect gFieldMoveKindEffects[6] = {{2, 0xd4}, {4, 0xd3}, {6, 0xcf},
                                                              {5, 0xd0}, {3, 0xd1}, {7, 0xce}};

@@ -97,8 +97,6 @@ void CCapturePokemonHPBar::SubmitDraw(IDrawableListener *listener) {
     }
 }
 
-extern struct CaptureHPBarSize gCaptureHPBarSizes[5];
-
 struct CaptureHPBarSize *GetCaptureHPBarSize(s32 barKind) {
     return &gCaptureHPBarSizes[barKind];
 }
@@ -271,8 +269,6 @@ void CapturePokemonHPDisplay::Draw() {
         mDamageNumbers[i].Draw();
     }
 }
-
-extern u16 gCaptureGuardBarColors[];
 
 void CapturePokemonHPDisplay::DrawBar() {
     s32 ratio;

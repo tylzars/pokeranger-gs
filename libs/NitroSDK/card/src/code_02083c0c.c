@@ -14,9 +14,6 @@
 #include "os_interrupt.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-void DC_FlushAll(void);
-void DC_WaitWriteBufferEmpty(void);
-
 u8 gRomBaseOffset[0x20];
 CARDRomStat gRomReadState __attribute__((aligned(32)));
 CARDRomHeader *gCardRomHeader = (CARDRomHeader *) 0x027ffe00;

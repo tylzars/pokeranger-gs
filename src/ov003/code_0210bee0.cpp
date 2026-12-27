@@ -929,8 +929,6 @@ void CSkyPlayer::DrawWithBlur() {
     gRenderer.AddDrawable(&mDrawBlur);
 }
 
-extern const s32 gSkyPlayerActorDataIds[];
-
 static inline CActor *GetIconActor(CActorIcon *icon, s32 i) {
     return i < 2 ? &icon->mIcons[i] : NULL;
 }

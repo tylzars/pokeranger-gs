@@ -38,12 +38,8 @@
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
-extern const struct StormSmokeScalePreset gStormAnimRows[1];
-extern const struct StormSmokeScaleStart gStormAnimValues[1];
 const struct StormSmokeScalePreset gStormAnimRows[1] = {{2, 0x18, 0, 0}};
-extern const struct ScaleLimits gStormScaleLimits[1];
 const struct ScaleLimits gStormScaleLimits[1] = {{0x1000, 0x1000, 0x1000, 0x399}};
-extern const struct ScaleStepDeltas gStormScaleDeltas[1];
 const struct ScaleStepDeltas gStormScaleDeltas[1] = {{-0x33, 0x100, 0, 0}};
 const struct StormSmokeScaleStart gStormAnimValues[1] = {{0xe00, 0xe00, 0xe00, 0x33, 5}};
 

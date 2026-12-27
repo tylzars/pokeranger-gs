@@ -3,8 +3,6 @@
 #include "code_020887fc.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-extern struct MB_CommPWork *mbc;
-
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
 
 void MB_CommSetParentStateCallback(MBParentStateCallback parentStateCallback) {

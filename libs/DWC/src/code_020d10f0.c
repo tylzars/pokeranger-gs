@@ -5,7 +5,7 @@
 #include "code_020d11a0.h"
 #include "code_020d0d4c.h"
 #include "code_020d1f44.h"
-void *AllocMemory(s32 size, s32 alignment);
+#include "main/alloc_memory.h"
 
 const struct CommandHandler gShareCommands[2] = {{ReceiveShareData, GetShareBufferSize, GetShareBuffer},
                                                  {ReceiveShareReply, GetZeroCommandSize, 0}};

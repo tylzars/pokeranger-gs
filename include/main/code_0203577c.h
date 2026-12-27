@@ -38,3 +38,6 @@ public:
     /* 14c */ s32 mScaleX;
     /* 150 */ s32 mScaleY;
 };
+
+extern const struct AlphaRampPreset gVolcanoFadeOutRamp;
+extern const struct AlphaRampPreset gRuinThunderStartFlashRamp;

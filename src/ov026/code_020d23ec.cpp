@@ -361,17 +361,14 @@ s32 CMultiPlayQuestDictionaryScene::Update() {
     CMultiPlayMenuScene::Update();
 }
 
-extern const s32 gDictionaryEntryPages[44];
 const s32 gDictionaryEntryPages[44] = {104, 106, 107, 108, 109, 109, 123, 124, 77,  80,  82, 83, 113, 113, 81,
                                        81,  99,  99,  100, 103, 95,  95,  84,  85,  86,  90, 91, 91,  117, 117,
                                        110, 110, 118, 122, 93,  94,  114, 115, 111, 112, 97, 98, 0,   0};
 
-extern const s32 gDictionaryQuestPages[50];
 const s32 gDictionaryQuestPages[50] = {0,  0,  1,  3,  4,  5,  6,  7,  8,  9,  10, 11, 13, 15, 17, 18, 19,
                                        20, 22, 23, 25, 28, 30, 31, 33, 35, 36, 37, 38, 40, 43, 44, 46, 48,
                                        49, 50, 52, 56, 58, 59, 60, 61, 62, 63, 64, 68, 69, 72, 74, 75};
 
-extern const s32 gDictionaryPagePictures[125];
 const s32 gDictionaryPagePictures[125] = {
     5152,     5152,     5152,     5152,     5152,     5152,     5152,     5152,     5152,     5152, 5152,     5152,
     5152,     5152,     5152,     5152,     5152,     5152,     5152,     5152,     5152,     5152, 5152,     5152,

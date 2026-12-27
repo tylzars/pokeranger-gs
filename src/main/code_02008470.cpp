@@ -80,8 +80,6 @@ BOOL MessagePrinter::InsertTagX() {
     return FALSE;
 }
 
-extern char gNumberFormat[];
-
 BOOL MessagePrinter::InsertNumber() {
     s32 number;
 

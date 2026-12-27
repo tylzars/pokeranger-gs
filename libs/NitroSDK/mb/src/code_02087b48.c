@@ -6,8 +6,6 @@
 #include "multiboot_parent_state_machine_2.h"
 #include "code_0208529c.h"
 
-extern u32 gNextSendBlockSetMask;
-
 void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
     struct ChildMessage m;
     s32 s;
@@ -134,8 +132,6 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
 }
 
 u32 gNextSendBlockSetMask;
-
-extern u32 gNextSendBlockSetMask;
 
 void MBi_CommParentRecvData(void *header) {
     u16 i;

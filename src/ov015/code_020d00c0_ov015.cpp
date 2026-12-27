@@ -566,8 +566,6 @@ void CQuestScene::ClearQuestDetails() {
     mMenuManager.QueueScreenCopy(1, 0x10);
 }
 
-extern s32 gQuestMarkerPositions[];
-
 static inline s32 PrintLabelTextWrapper(MenuManager *menuManager, s32 screen, s32 componentId, const void *text,
                                         s32 left, s32 top, s32 color, s32 centered, s32 isUppercase) {
     menuManager->PrintLabelText(screen, componentId, text, left, top, color, centered, isUppercase);

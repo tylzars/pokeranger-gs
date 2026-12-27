@@ -87,3 +87,5 @@ public:
 // Object id (low half) of the enemy being updated, -1 outside UpdateActors
     /* 14 */ s32 mUpdatingEnemyId;
 };
+
+extern CSkyEnvEffectManage gSkyEnvEffectManage;

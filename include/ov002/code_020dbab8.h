@@ -271,3 +271,5 @@ public:
     /* 085c */ CCapturePokemonSkill mSkills[8];
     /* 28bc */ CActorDataManage mSkillActorDataManage;
 };
+
+extern const struct FieldMoveKindEffect gFieldMoveKindEffects[];

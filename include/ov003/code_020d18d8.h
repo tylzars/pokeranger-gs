@@ -217,3 +217,5 @@ public:
 };
 
 void SetVec2At(struct Vec2 *points, s32 x, s32 y, s32 index);
+
+extern s32 gUnusedComboCounterValue;

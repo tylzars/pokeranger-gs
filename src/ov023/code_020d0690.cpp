@@ -7,13 +7,10 @@
 #include "code_0208d024.h"
 #include "ov002/code_020e6f90.h"
 #include "main/code_02010668.h"
+#include "ov023/code_020d70bc.h"
 
 CWaterContext *gCurrentWaterContext;
 const u8 gWaterInfoMessageIds[12] = {7, 7, 8, 8, 8, 7, 8, 7, 9, 0, 0, 0};
-
-extern CWaterEnemyObjectManage gWaterEnemyObjectManage;
-extern CWaterShotObjectManage gWaterShotObjectManage;
-extern CWaterEnvEffectManage gWaterEnvEffectManage;
 
 void CWaterContext::Init() {
     CActorManage *enemies;

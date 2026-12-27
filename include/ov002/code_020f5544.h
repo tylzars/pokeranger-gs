@@ -54,3 +54,5 @@ public:
     /* 934 */ struct Vec2 mStartPosition;
     /* 93c */ s32 mDropHeight;
 };
+
+extern s32 gTreasureEffectSeqArcs[];

@@ -33,6 +33,7 @@ struct OSAlarm {
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern vu64 gTickOverflowCount;
 
 void OSi_CountUpTick(void);
 OSTick OS_GetTick(void);

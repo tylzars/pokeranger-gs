@@ -779,8 +779,6 @@ struct LongDefaultName {
     /* 00 */ s32 mValues[12];
 };
 
-extern const struct ShortDefaultName gShortDefaultName;
-extern const struct LongDefaultName gLongDefaultName;
 const struct ShortDefaultName gShortDefaultName = {0, 1, 1, 2, 5, 19};
 const struct LongDefaultName gLongDefaultName = {0, 1, 1, 1, 1, 1, 29, 31, 18, 18, 5, 28};
 

@@ -90,8 +90,6 @@ CCaptureNormalState::CCaptureNormalState() {}
 
 CCaptureNormalState gCaptureNormalState;
 
-extern CCapturePokemonManage *gCapturePokemonManage;
-
 void CCaptureNormalState::Init(CCaptureContext *context) {
     if (context->IsSinglePlay() != FALSE) {
         gPartyAssistMenu.LoadFiles();

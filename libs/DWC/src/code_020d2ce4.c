@@ -8,7 +8,7 @@
 #include "code_020d2f00.h"
 #include "code_020d5344.h"
 #include "code_020d261c.h"
-void *AllocMemory(s32 size, s32 alignment);
+#include "main/alloc_memory.h"
 
 s32 LoopForever(s32 unused) {
     while (TRUE) {

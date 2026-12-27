@@ -21,8 +21,6 @@ void GXS_EndLoadOBJExtPltt(void) {
 
 struct TexLoadState gTexLoadState[1];
 
-extern const u16 gTextureBlockTable[16][3];
-
 s32 GX_BeginLoadTex(void) {
     s32 bankMask;
     s32 firstBase;
@@ -101,8 +99,6 @@ void GX_EndLoadTex(void) {
     gTexLoadState->mTextureLoadFirstBase = 0;
     gTexLoadState->mTextureLoadBankMask = 0;
 }
-
-extern const u16 gTexturePaletteBaseTable[];
 
 const u16 gTexturePaletteBaseTable[8] = {0, 0x6880, 0x6890, 0x6880, 0x6894, 0, 0x6890, 0x6880};
 

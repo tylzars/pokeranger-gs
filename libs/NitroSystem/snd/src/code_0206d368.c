@@ -2,8 +2,7 @@
 #include "code_0206cb98.h"
 #include "code_0206d068.h"
 #include "code_0206e444.h"
-
-extern NNSSndPlayer sPlayer[32];
+#include "code_0206cdac.h"
 
 void PlayerHeapDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     NNSSndPlayerHeap *a = mem;

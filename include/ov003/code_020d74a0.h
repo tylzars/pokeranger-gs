@@ -107,3 +107,5 @@ public:
     /* 2440 */ struct CaptureLevelUpValues *mLevelUp;
     /* 2444 */ BgFiles mBgFiles;
 };
+
+extern s32 gResultBonusMessages[];

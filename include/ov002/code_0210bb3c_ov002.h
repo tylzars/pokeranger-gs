@@ -137,3 +137,4 @@ public:
 };
 
 extern CCommuPlayerManage gCommuPlayerManage;
+extern s32 gCommuJumpPokemonPlacementsGuard;

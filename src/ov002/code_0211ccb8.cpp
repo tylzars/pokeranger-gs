@@ -38,6 +38,7 @@
 #include "ov002/code_0211bfe4.h"
 #include "ov002/code_0211d97c.h"
 #include "main/scene_ids.h"
+#include "main/code_02044f34.h"
 
 ScriptSyscallFunc gSyscallPage4[78] = {
     (ScriptSyscallFunc) RunScriptFunctionSyscall,
@@ -715,8 +716,6 @@ s32 StopUpperReturnTimerSyscall(void) {
     gFieldUpper.mReturnFrames = 0;
     return 0;
 }
-
-extern s32 gSoloQuestId;
 
 s32 RequestSoloQuestSyscall(s32 *args) {
     s32 questId;

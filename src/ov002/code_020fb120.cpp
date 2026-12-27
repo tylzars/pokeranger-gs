@@ -61,10 +61,7 @@
 #include "code_02070df0.h"
 #include "ov002/code_020d9e58.h"
 #include "code_02070dfc.h"
-
-extern class FieldEnemyStateManage gFieldEnemyStateManage;
-
-extern class FieldEnemyStateManage gFieldEnemyStateManage;
+#include "ov002/code_020e8a64.h"
 
 CFieldWildPokemon::CFieldWildPokemon() {
     Reset();

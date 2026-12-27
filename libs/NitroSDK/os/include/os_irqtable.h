@@ -17,6 +17,7 @@ typedef struct OSIrqCallbackInfo {
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern OSIrqCallbackInfo OSi_IrqCallbackInfo[8];
 
 void OSi_IrqCallback(int index);
 

@@ -7,9 +7,8 @@
 #include "code_0229f438.h"
 #include "code_0229f508.h"
 #include "code_0229f8c8.h"
+#include "ov004/code_0229d8f4.h"
 
-extern struct SOCLSocket *SOCLiUDPSendSocket;
-extern u32 SOCLiRequestedIP;
 void CPS_Cleanup(void);
 
 void SOCLi_TrashSocket(void) {

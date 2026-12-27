@@ -57,3 +57,5 @@ extern class CNCGRFile gChargePointNcgr;
 
 void LoadChargePointGraphics(void);
 void ReleaseChargePointGraphics(void);
+
+extern u8 gChargePointCommandList[];

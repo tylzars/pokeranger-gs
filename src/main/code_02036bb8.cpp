@@ -1179,9 +1179,6 @@ void CEnvEffMassEmitter::AdvanceConvergeState13(struct MassEmitterParticle *part
     sprite->mScaleAnim.AdvanceUniform(1);
 }
 
-extern const struct AlphaRampPreset gMassEmitterBrightenRamp;
-extern const struct AlphaRampPreset gMassEmitterDimRamp;
-
 void CEnvEffMassEmitter::AdvanceConvergeState14(struct MassEmitterParticle *particle,
                                                 struct MassEmitterSprite *sprite) {
     s32 delay;

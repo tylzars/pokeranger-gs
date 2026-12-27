@@ -6,6 +6,7 @@
 #include "code_02077ebc.h"
 #include "code_0207d19c.h"
 #include "sound_stream_channels_and_buffers.h"
+#include "code_0206f520.h"
 
 struct StreamWork gStreamWork;
 
@@ -14,9 +15,6 @@ OSMutex sDecodeMutex;
 NNSFndList sFreeCommandList;
 
 NNSSndStrmPlayer sStrmPlayer[4];
-
-extern LoadCommand sCommandPool[8];
-extern u8 sDecodeBufferStorage[];
 
 #pragma optimization_level 2
 

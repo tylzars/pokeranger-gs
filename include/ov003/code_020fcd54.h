@@ -30,3 +30,5 @@ void StartCaptureIntrusionIcon(CaptureIntrusionIcon *icon, s32 aid);
 BOOL IsCaptureIntrusionIconFree(s32 *state);
 void UpdateCaptureIntrusionIcon(CaptureIntrusionIcon *icon);
 void SetCaptureIntrusionIconState(struct CaptureIntrusionIcon *icon, s32 state);
+
+extern CCaptureDataChangeState gCaptureDataChangeState;

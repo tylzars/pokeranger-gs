@@ -95,7 +95,6 @@ BOOL PrepareStrmEx(NNSSndStrmPlayer **handle, StrmInfo *info, s32 playerNo, s32 
                    void (*callback)(...), s32 callbackArg, s32 (*nextCallback)(s32 a, void *b, void *c, s32 d),
                    s32 nextArg);
 void StopStrmPlayer(NNSSndStrmPlayer *player, s32 fadeSteps);
-void ForceStopStrm_(NNSSndStrmPlayer *player);
 void ShutdownPlayer_(NNSSndStrmPlayer *player);
 BOOL AllocStrmPlayerChannels(NNSSndStrmPlayer *player, s32 channelCount, u8 *channels);
 

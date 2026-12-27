@@ -11,6 +11,7 @@ typedef struct SegmentRange {
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern const u32 MBi_defaultLoadSegList[];
 
 extern const SegmentRange mbi_seg_header_default[3];
 extern const SegmentRange *mbi_seg_header;

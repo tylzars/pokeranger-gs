@@ -257,8 +257,6 @@ s32 SOCLi_WriteCallBack(SOCLiCommandPacket *packet) {
     return written;
 }
 
-extern CPSConfig SOCLiCPSConfig;
-
 s32 RoundSendSizeToMss(s32 capacity) {
     CPSSoc *soc = OSi_ThreadInfo.mCurrentThread->mSpecific[0];
     u32 interruptState;

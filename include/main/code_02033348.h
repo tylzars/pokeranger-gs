@@ -33,3 +33,6 @@ public:
 };
 
 extern const u16 gTextureSizeShifts[];
+extern const struct AlphaRampPreset gPrimTriFadeOutRamp;
+extern const struct AlphaRampPreset gPrimTriStopRamp;
+extern const struct AlphaRampPreset gPrimTriFadeInRamp;

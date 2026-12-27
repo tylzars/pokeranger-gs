@@ -12,7 +12,7 @@
 #include "code_022ab20c.h"
 #include "code_020d0ddc.h"
 #include "ov004/application.h"
-void *AllocMemory(s32 size, s32 alignment);
+#include "main/alloc_memory.h"
 
 struct AutoConnectMemoryBlocks gAutoConnectMemoryBlocks;
 

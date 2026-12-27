@@ -106,3 +106,5 @@ public:
 extern class CWaterContext *gCurrentWaterContext;
 
 s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, Vec2 offset, Vec2 goal, s32 frames, s32 paramsIndex);
+
+extern CWaterShotObjectManage gWaterShotObjectManage;

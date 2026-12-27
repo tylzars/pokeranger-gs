@@ -1,7 +1,5 @@
 #include "exception_context_display.h"
 
-extern u8 OSi_ExContext[0x80];
-
 // clang-format off
 // Stores exinfo and the registers saved at the address in ip into the exception context OSi_ExContext (0x80 bytes),
 // and the banked sp, lr and spsr of the mode in the saved status word.

@@ -9,8 +9,6 @@
 extern "C" {
 #endif
 
-void FS_ReleaseArchiveName(FSArchive *archive);
-
 #ifdef __cplusplus
 }
 #endif

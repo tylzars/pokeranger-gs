@@ -92,3 +92,10 @@ public:
     /* 088 */ CG2DCell mCell;
     /* 110 */ class COBJText *mText;
 };
+
+extern CCaptureNormalState gCaptureNormalState;
+extern CCaptureWinState gCaptureWinState;
+extern CCaptureLoseState gCaptureLoseState;
+extern CCaptureRunawayState gCaptureRunawayState;
+extern CCaptureRewardState gCaptureRewardState;
+extern CCaptureResultState gCaptureResultState;

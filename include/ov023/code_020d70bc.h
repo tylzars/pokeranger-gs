@@ -134,3 +134,5 @@ public:
 };
 
 void NopWaterGauge(void);
+
+extern CWaterEnvEffectManage gWaterEnvEffectManage;

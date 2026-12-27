@@ -385,8 +385,6 @@ void CMultiPlayQuestStartScene::UpdateMenu() {
     }
 }
 
-extern s32 gTargetIconXByKind[];
-
 void CMultiPlayQuestStartScene::Draw() {
     CMultiPlayQuestStartScene *self = this;
     class CRenderer *renderer;

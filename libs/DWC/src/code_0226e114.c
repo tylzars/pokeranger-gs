@@ -3,9 +3,7 @@
 #include "code_0226d9f0.h"
 #include "code_0226e498.h"
 #include "code_0226e680.h"
-
-extern const u8 WCM_Bssid_Any[];
-extern const u8 WCM_Essid_Any[];
+#include "code_022aad80.h"
 
 u32 SearchStart(ACWORK *work) {
     work->mTimeOut = OS_GetTick();

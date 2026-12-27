@@ -88,8 +88,6 @@ CMultiPlayLevelUpScene::CMultiPlayLevelUpScene() : CMultiPlayMenuScene(TRUE), mP
 
 CMultiPlayLevelUpScene::~CMultiPlayLevelUpScene() {}
 
-extern BOOL gRestoresPartnerList;
-
 void CMultiPlayLevelUpScene::OnPromptEvent(s32 event) {
     CMultiPlayLevelUpScene *self = this;
     switch (event) {
@@ -131,8 +129,6 @@ void CMultiPlayLevelUpScene::OnPromptEvent(s32 event) {
 void CMultiPlayLevelUpScene::SetVisiblePlanes() {
     GX_SetVisiblePlane(0x18);
 }
-
-extern BOOL gRestoresPartnerList;
 
 void CMultiPlayLevelUpScene::LoadMenuResource() {
     CMultiPlayLevelUpScene *self = this;
@@ -630,8 +626,6 @@ BOOL CMultiPlayLevelUpScene::SelectRow(s32 row, BOOL playsSound, s32 movesCursor
     }
     return FALSE;
 }
-
-extern s32 gLevelUpRowMessageIds[];
 
 void CMultiPlayLevelUpScene::RefreshRows() {
     s32 i;

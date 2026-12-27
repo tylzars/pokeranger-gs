@@ -34,7 +34,6 @@
 #include "main/code_02003ca0.h"
 #include "main/scene_ids.h"
 
-extern class ChapterStartTable gChapterStartTable;
 static inline void SetVec2Values(struct Vec2 *vector, s32 x, s32 y) {
     vector->mX = x;
     vector->mY = y;

@@ -283,3 +283,5 @@ struct PokeAssistData {
     /* 0 */ s32 pad_00[3];
     /* c */ u8 mDurationSeconds;
 };
+
+extern s32 gComboDamageRates[];

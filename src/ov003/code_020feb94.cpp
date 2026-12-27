@@ -74,14 +74,11 @@
 #include "gx_inlines.h"
 #include "ov002/code_020e2f54.h"
 #include "ov003/code_021198c8.h"
+#include "main/code_02048510.h"
 
 CCommuCaptureContext gCommuCaptureContextObject;
 
-extern u8 gCaptureTouchData[];
-
 extern CCommuCaptureCommandManage gCommuCaptureCommandManageObject;
-
-extern struct CaptureParentInfo gCaptureParentInfo;
 
 void CCommuCaptureContext::Init(CScene *scene) {
     CCommuDataManager *commuData;

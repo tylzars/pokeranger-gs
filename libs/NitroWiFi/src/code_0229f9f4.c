@@ -6,9 +6,7 @@
 #include "code_0229ec88.h"
 #include "code_0229fbac.h"
 #include "code_0229fcb8.h"
-
-extern u32 SOCLiRequestedIP;
-extern u32 SOCLiDhcpState;
+#include "code_0229f740.h"
 
 s32 SOCL_InetAtoH(const char *hostname) {
     u32 interruptState = OS_DisableInterrupts();

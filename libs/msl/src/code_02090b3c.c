@@ -36,7 +36,6 @@ char *strstr(const char *haystack, const char *needle) {
     return 0;
 }
 
-extern const u8 gUpperCaseMap[];
 const u16 gCharTypeMap[128] = {
     4,     4,     4,     4,     4,     4,     4,     4,     4,     0x106, 0x104, 0x104, 0x104, 0x104, 4,     4,
     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,

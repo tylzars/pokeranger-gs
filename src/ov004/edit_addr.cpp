@@ -30,7 +30,6 @@
 #include "code_0208e2f0.h"
 #include "code_02090ba8.h"
 
-extern const u16 gEditAddrCharSize[2];
 u8 gEditAddrZeroGroupText[4] = "  0";
 
 void CreateEditAddr(void) {

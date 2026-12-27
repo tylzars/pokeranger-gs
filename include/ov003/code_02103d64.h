@@ -307,3 +307,5 @@ s32 SetSkyPlayerFadeInStartSyscall(Vec2 *args);
 s32 ShowSkyPlayerShadowSyscall(void);
 s32 HideSkyPlayerShadowSyscall(void);
 s32 StopSkyPlayerBobSyscall(void);
+
+extern char gSkyEnemyFunctionNameFormat[];

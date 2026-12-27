@@ -2,8 +2,6 @@
 #include "code_0207d490.h"
 #include "code_0207c77c.h"
 
-extern FileCommandData current_dir_pos;
-
 BOOL FS_ConvertPathToFileID(FSFileID *fileID, const char *path) {
     FSFile file;
 

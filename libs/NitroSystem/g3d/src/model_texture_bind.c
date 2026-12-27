@@ -1,9 +1,8 @@
 #include "model_texture_bind.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "vram_lock_init_and_release.h"
 
 u32 OsCountZeroBits(u32 bitmap);
-extern u16 OSi_vramLockId[9];
-extern u32 gVramLockedBanks;
 
 // Under OS_DisableInterrupts: returns 0 and changes nothing when a bank of bank is already locked with an id other
 // than lockId. Otherwise locks every bank of bank & 0x1ff with lockId and returns 1.

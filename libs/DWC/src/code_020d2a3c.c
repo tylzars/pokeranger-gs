@@ -19,8 +19,6 @@ void UpdateSessionShutDown(void) {
     }
 }
 
-extern u8 gJoinRequestText[];
-
 void ReceiveJoinRequest(s32 aid, s32 size, u8 *data) {
     if (GetOwnAid() != 0) {
         return;

@@ -138,9 +138,6 @@ void CEnvEffectPrimTri::Setup(void *data) {
     mState = 0;
 }
 
-extern const struct AlphaRampPreset gPrimTriFadeOutRamp;
-extern const struct AlphaRampPreset gPrimTriStopRamp;
-
 void CEnvEffectPrimTri::Release() {
     CEnvEffectBase::Release();
     mCounter = 0;
@@ -347,8 +344,6 @@ void CEnvEffectPrimTri::ResetScrollDelayTimer() {
 s32 CEnvEffectPrimTri::GetTextureSizeShift(s32 sizeCode) {
     return gTextureSizeShifts[sizeCode];
 }
-
-extern const struct AlphaRampPreset gPrimTriFadeInRamp;
 
 void CEnvEffectPrimTri::FadeIn(s32 holdFrames) {
     CEnvEffectPrimTri *self = this;

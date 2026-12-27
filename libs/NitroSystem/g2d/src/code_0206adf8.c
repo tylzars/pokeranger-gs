@@ -7,6 +7,7 @@
 #include "code_0206c660.h"
 #include "code_02079c48.h"
 #include "code_0206abf8.h"
+#include "code_0206bab4.h"
 
 const u8 gObjSizes[4][4][2] = {{{0, 0}, {1, 0}, {2, 0}, {2, 0}},
                                {{0, 1}, {1, 1}, {2, 1}, {2, 1}},
@@ -681,11 +682,6 @@ s32 NNS_G2dCharCanvasDrawChar(NNSG2dCharCanvas *pCanvas, NNSG2dFont *pFont, s32 
     pCanvas->mVtable->mPDrawGlyph(pCanvas, pFont, drawX, drawY, color, &glyphInfo);
     return glyphInfo.mPWidths->mCharWidth;
 }
-
-extern const struct CharCanvasVtable gBgCharCanvasVtable;
-extern const struct CharCanvasVtable gObj1DCharCanvasVtable;
-
-extern const u8 gObjSizes[4][4][2];
 
 const struct CharCanvasVtable gBgCharCanvasVtable = {DrawGlyphLine, ClearContinuous, ClearAreaLine};
 

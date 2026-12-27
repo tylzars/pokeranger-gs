@@ -58,8 +58,6 @@ void PalettePool::Release() {
     gWhitePalette = NULL;
 }
 
-extern u8 gWhitePaletteColors[];
-
 void PalettePool::Init(s32 banks) {
     s32 prevHeap;
     NNSG2dPaletteData plttData;

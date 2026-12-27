@@ -1,13 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "code_0207f3d4.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-void TP_RequestAutoSamplingStartAsync(u16 vcount, u16 frequence, void *samplingBufs, u16 bufSize);
-void TP_RequestAutoSamplingStopAsync(void);
 
 #ifdef __cplusplus
 }

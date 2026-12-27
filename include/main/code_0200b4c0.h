@@ -7,6 +7,7 @@
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
 #include "code_020697b0.h"
+#include "cache_flush_and_invalidate.h"
 
 struct OamAffineEntry;
 struct OamBuffer;
@@ -83,14 +84,6 @@ public:
 
 extern struct OamBuffer gScreenOamBuffers[2];
 extern CTexture *gRampTexture;
-#ifdef __cplusplus
-extern "C" {
-#endif
-void DC_StoreRange(const void *, u32);
-#ifdef __cplusplus
-}
-#endif
-
 s32 DrawOamsToOamBuffer(void *cell, s32 vramMode, struct OamBuffer *buffer, void *position);
 void SetTextureCharData(CTexture *texture, NNSG2dCharacterData *charData, s32 unused);
 void SetTexture1DCharData(CTextureBase *texture, NNSG2dCharacterData *charData, s32 unused);

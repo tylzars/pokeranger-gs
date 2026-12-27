@@ -17,8 +17,7 @@
 #include "code_0206e5a0.h"
 #include "code_0206d368.h"
 #include "sound_command_requests.h"
-
-extern NNSSndPlayer sPlayer[32];
+#include "code_0206cdac.h"
 
 // Sets NNSSndPlayer.mPlayableSeqCount.
 void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount) {
@@ -53,8 +52,6 @@ BOOL NNS_SndPlayerCreateHeap(int index, NNSSndHeap *heap, u32 size) {
 void NNS_SndPlayerStopSeq(NNSSndSeqPlayer **handle, u32 fadeSteps) {
     NNSi_SndPlayerStopSeq(*handle, fadeSteps);
 }
-
-extern NNSSndSeqPlayer sSeqPlayer[16];
 
 void StopSeqPlayersBySeqNoAndArc(s32 seqArcNo, s32 index, u32 fadeSteps) {
     s32 i;

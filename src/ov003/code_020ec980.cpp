@@ -106,8 +106,6 @@ void PartyAssistMenuItem::Release() {
     mGaugeCell.mFiles = NULL;
 }
 
-extern u8 gPartyAssistItemCount;
-
 void PartyAssistMenuItem::Update(s32 frames) {
     s32 gaugeAnim;
     s32 slideTimer;

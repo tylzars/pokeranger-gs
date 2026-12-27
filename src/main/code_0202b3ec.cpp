@@ -43,10 +43,8 @@
 #include "code_02074ddc.h"
 #include "code_02074cc8.h"
 
-extern const struct AlphaRampPreset gEncounterAlphaRamps[3];
 const struct AlphaRampPreset gEncounterAlphaRamps[3] = {
     {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}};
-extern const struct ScaleAnimPreset gEncounterScaleAnims[3];
 const struct ScaleAnimPreset gEncounterScaleAnims[3] = {{0x33, 0x33, 0x33, 0xa, 0x1200, 0, 0x1600, 0, 0x33, 0xa},
                                                         {0x33, 0x33, 0x33, 0xa, 0x1200, 0, 0x1600, 0, 0x33, 0xa},
                                                         {0x33, 0x33, 0x14, 0xcc, 0x1200, 0, 0x1400, 0, 0x14, 0xcc}};
@@ -434,11 +432,7 @@ s32 CEnvEffectEncounter::GetEffectId() {
 
 CEnvEffectEncounter::~CEnvEffectEncounter() {}
 
-extern const struct AlphaRampPreset gRainSplashFadeOutRamp;
-
 typedef s32 (*FN)(...);
-
-extern const struct AlphaRampPreset gRainSplashFadeOutRamp;
 
 typedef s32 (*FN)(...);
 

@@ -9,3 +9,5 @@
 class CSkyShotObject;
 struct Vec2;
 class CSkyShotObjectManage;
+
+extern CSkyShotObjectManage gSkyShotObjectManage;

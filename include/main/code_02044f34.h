@@ -83,3 +83,5 @@ public:
     /* 8a4 */ s32 mLinkWaitFrames;
     /* 8a8 */ u8 pad_8a8[0x4];
 };
+
+extern s32 gSoloQuestId;

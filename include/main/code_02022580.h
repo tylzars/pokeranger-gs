@@ -633,3 +633,10 @@ extern EnvEffectManage gEnvEffectManage;
 
 void EnableScreenFaders(void);
 void DisableScreenFaders(void);
+
+extern const struct MapEffectCount gMapEffectCounts[11];
+extern const struct EffectPartCount gEffectPartCounts[4];
+extern const u16 gTextureGroupFileIds[];
+extern const s32 gModelDrawOrderBases[];
+extern const struct FilterRow gFilterRows[11];
+extern const struct AlphaRampPreset gGimickStormFadeOutRamp;

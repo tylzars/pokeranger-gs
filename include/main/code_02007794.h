@@ -107,3 +107,5 @@ struct NNSG2dCharCanvas;
 
 void PrintVerticalText(struct TextPrinter *printer, struct TextCanvas *textCanvas, s32 height, s32 left, s32 top,
                        s32 color, u8 *text, s32 centered);
+
+extern const u8 gMessageIconSpaces[];

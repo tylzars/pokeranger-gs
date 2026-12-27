@@ -66,7 +66,6 @@ void CDemoScene::InitGraphics() {
     gScreenFaders.SetMinBrightness(1);
 }
 
-extern "C" char SDK_OVERLAY_OV000_ID[];
 void CDemoScene::LoadResource() {
     s32 creator;
 

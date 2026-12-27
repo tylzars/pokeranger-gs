@@ -38,7 +38,6 @@
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
-extern const u16 gFlyBoostAlphas[4];
 const u16 gFlyBoostAlphas[4] = {1, 4, 8, 0xc};
 const s32 gFlyBoostRadiusIncrements[16] = {0, 6, 5, 4, 3, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0};
 
@@ -407,8 +406,6 @@ void CEnvEffectFlyBoost::ResetWithEffectId(s32 effectId) {
     Reset();
 }
 
-extern const u16 gFlyBoostAlphas[];
-
 void CEnvEffectFlyBoost::Reset() {
     s32 i __attribute__((aligned(4)));
     struct FlyBoostRay *rays;
@@ -473,8 +470,6 @@ void CEnvEffectFlyBoost::Release() {
     mCounter = 0;
 }
 
-extern const s32 gFlyBoostRadiusIncrements[];
-
 void CEnvEffectFlyBoost::Update(u32 elapsed) {
     struct FlyBoostRay *ray;
     s32 delay;
@@ -510,7 +505,6 @@ void CEnvEffectFlyBoost::Update(u32 elapsed) {
     mCounter = mCounter + 1;
 }
 
-extern const struct FlyBoostAngleOffsets gFlyBoostAngleOffsets[12];
 const struct FlyBoostAngleOffsets gFlyBoostAngleOffsets[12] = {
     {{0, -288, 0x120}}, {{0, -256, 0x100}}, {{0, -224, 0xe0}},  {{0, -192, 0xc0}},
     {{0, -224, 0xe0}},  {{0, -192, 0xc0}},  {{0, -160, 0xa0}},  {{0, -128, 0x80}},
@@ -547,8 +541,6 @@ void CEnvEffectFlyBoost::SubmitDraw(IDrawableListener *listener) {
     }
     doneListener->OnDrawDone();
 }
-
-extern const struct FlyBoostAngleOffsets gFlyBoostAngleOffsets[12];
 
 void CEnvEffectFlyBoost::BuildTriangle(struct FlyBoostRay *ray, struct FlyBoostTriangle *triangle) {
     s32 radius;

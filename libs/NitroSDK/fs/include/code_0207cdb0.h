@@ -23,8 +23,6 @@ u32 FS_UnloadArchive(FSArchive *archive);
 extern "C" {
 #endif
 
-u32 FS_LoadArchiveTables(FSArchive *archive, void *mem, u32 maxSize);
-s32 FS_UnloadArchiveTables(FSArchive *archive);
 u32 FS_SuspendArchive(FSArchive *archive);
 
 #ifdef __cplusplus

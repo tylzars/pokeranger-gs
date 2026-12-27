@@ -60,3 +60,8 @@ public:
     /* 154 */ s32 mUnused154;
     /* 158 */ struct AlphaRamp mFlashRamp;
 };
+
+extern const struct AlphaRampPreset gRecollectionAlphaRamps[2];
+extern const struct ScaleAnimPreset gRecollectionScaleAnims[2];
+extern const struct AlphaRampPreset gWaterGameFadeInRamp;
+extern const struct AlphaRampPreset gWaterGameFadeOutRamp;

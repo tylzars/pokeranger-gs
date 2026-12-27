@@ -2,8 +2,7 @@
 #include "code_02079c48.h"
 #include "code_020d00c0.h"
 #include "code_020d070c.h"
-
-extern struct BeaconDownloadControl gBeaconDownloadControl;
+#include "ov027/code_020d00c0_ov027.h"
 
 void ReceiveBeaconResetReply(struct WirelessMessage *message) {
     if (message->mResultCode != 0) {

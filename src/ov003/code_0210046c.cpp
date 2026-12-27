@@ -290,11 +290,6 @@ void SkyCamera::StartPitchChange(s32 goalPitch, s32 frameCount) {
     }
 }
 
-extern CSkyEnvEffectManage gSkyEnvEffectManage;
-extern CSkyEnemyObjectManage gSkyEnemyObjectManage;
-extern CSkyShotObjectManage gSkyShotObjectManage;
-extern SkyAreaTriggerList gSkyAreaTriggerList;
-
 void CSkyContext::Init(CScene *scene) {
     CSkyEnvEffectManage *envEffects __attribute__((aligned(4)));
     CSkyEnemyObjectManage *enemies;

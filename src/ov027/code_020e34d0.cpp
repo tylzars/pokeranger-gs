@@ -492,8 +492,6 @@ void RangerNetButton::RunCommand() {
     }
 }
 
-extern const s32 gRangerNetButtonPositions[];
-
 void RangerNetButton::MoveLabel(s32 position, s32 frames) {
     s32 top;
 

@@ -72,7 +72,6 @@
 
 u8 gSaveFunctionName[9] = "savemain";
 u8 gLoadFunctionName[9] = "loadmain";
-extern u8 gSaveFunctionName[];
 
 s32 BackupScript::StartSaveScript(s32 scriptArg) {
     BOOL isLoaded;
@@ -91,8 +90,6 @@ s32 BackupScript::StartSaveScript(s32 scriptArg) {
     }
     return isStarted;
 }
-
-extern u8 gLoadFunctionName[];
 
 s32 BackupScript::StartLoadScript(s32 scriptArg) {
     BOOL isLoaded;

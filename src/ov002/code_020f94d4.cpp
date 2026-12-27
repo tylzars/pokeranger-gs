@@ -43,6 +43,7 @@
 #include "main/code_02040710.h"
 #include "ov002/code_020f7514.h"
 #include "ov002/code_0211e628.h"
+#include "ov002/code_020e8a64.h"
 
 BOOL FieldMapCollision::SweepCircleToPoint(struct Vec2 *point, struct Vec2 *center, s32 radius, struct Vec2 *movement,
                                            s32 *outFraction, struct Vec2 *outNormal) {
@@ -314,10 +315,6 @@ void CFieldPokemon::OnCollision(CFieldActor *actor, s32 contactState) {
         mState->OnCollision(actor, contactState);
     }
 }
-
-extern class FieldEnemyStateManage gFieldEnemyStateManage;
-
-extern class FieldEnemyStateManage gFieldEnemyStateManage;
 
 void CFieldPokemon::SetupAtPosition(s32 x, s32 y, s32 angle, s32 roamX, s32 roamY, struct ActorData *actorData,
                                     s32 animId) {

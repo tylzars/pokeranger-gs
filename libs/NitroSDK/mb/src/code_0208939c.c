@@ -1,6 +1,5 @@
 #include "code_0208939c.h"
-
-extern const u32 MBi_defaultLoadSegList[];
+#include "code_020888b0.h"
 
 s32 MBi_IsAbleToRecv(s32 rangeIndex, u32 address, u32 size) {
     switch (MBi_defaultLoadSegList[rangeIndex]) {

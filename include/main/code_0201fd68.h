@@ -29,3 +29,7 @@ struct RecognitionJob {
     /* 1018 */ StrokePointList mInputStroke;
     /* 1024 */ StrokePoint mInputPoints[0x28];
 };
+
+extern char gLoadPatternsString[];
+extern char gPatternsFileName[];
+extern char gLoadPatNameString[];

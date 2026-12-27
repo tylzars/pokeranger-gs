@@ -114,8 +114,6 @@ void SendOfferRecord(CPSSoc *connection) {
     CPSiFree(message);
 }
 
-extern const u8 gNoCertificateAlert[];
-
 void send_client_key_exchange(CPSSoc *connection) {
     HttpsState *httpsState = connection->mHttpsState;
     u16 *result;

@@ -9,6 +9,7 @@ struct ArpPacket;
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern u8 gMacBroadcast[];
 
 extern OSThread gTcpipThread;
 

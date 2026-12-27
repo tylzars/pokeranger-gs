@@ -9,8 +9,8 @@
 #include "code_0227443c.h"
 #include "code_02274480.h"
 #include "code_022744ac.h"
-
-extern u8 gPackedWiFiInfo[14];
+#include "code_022745c8.h"
+#include "ov004/code_02274d3c.h"
 
 BOOL DWCi_BM_SetWiFiInfo(const DWCWiFiInfo *info, u8 *work) {
     s32 i;

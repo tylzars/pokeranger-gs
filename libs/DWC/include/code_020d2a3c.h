@@ -19,6 +19,7 @@ static inline s32 IsSameSixBytes(u8 *first, u8 *second) {
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern u8 gJoinRequestText[];
 
 void UpdateSessionShutDown(void);
 void ReceiveJoinRequest(s32 aid, s32 size, u8 *data);
