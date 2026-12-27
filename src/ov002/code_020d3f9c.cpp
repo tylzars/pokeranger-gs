@@ -621,7 +621,7 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
             data_ov002_02126138.func_v6(a);
         }
         if (func_v16() & 0x4000) {
-            mUnk_1f98.func_ov002_021059b4((s32) this, func_v11(-1)->func_v11());
+            mUnk_1f98.func_ov002_021059b4(this, func_v11(-1)->func_v11());
         }
         if (func_v16() & 0x10000) {
             mUnk_2048.func_ov002_02105bc4();
@@ -2061,11 +2061,11 @@ void func_ov002_020d8b24(s32 a0, s32 a1, s32 a2) {
     data_020bd32c.func_0205c3a4_inline()->mUnk_1df8.Set(a1, a2);
 }
 
-s32 func_ov002_020d8b50(s32 a0) {
+s32 CFieldContext::func_ov002_020d8b50() {
     return (s16) data_020bd32c.func_0205c3a4_inline()->mUnk_1df8.x;
 }
 
-s32 func_ov002_020d8b70(s32 a0) {
+s32 CFieldContext::func_ov002_020d8b70() {
     return (s16) data_020bd32c.func_0205c3a4_inline()->mUnk_1df8.y;
 }
 

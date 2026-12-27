@@ -563,9 +563,6 @@ static inline BOOL same020fa5ac(const Unk020031ac &a, const Unk020031ac &b) {
 static inline void dist020fa5ac(const Unk020031ac &a, const Unk020031ac &b) {
     ComputeApproxLength(a.mUnk_00 - b.mUnk_00, a.mUnk_04 - b.mUnk_04);
 }
-static inline BOOL done020fa5ac(s32 a) {
-    return a == 0;
-}
 void CFieldPokemon::func_ov002_020fa5ac(s32 a1) {
     CFieldContext *v1 = data_ov002_021260e0;
     Unk020031ac cur = *&mUnk_83c;
@@ -587,7 +584,7 @@ void CFieldPokemon::func_ov002_020fa5ac(s32 a1) {
         case 1:
             if (mUnk_0c != 0x1000000) {
                 mUnk_844 = 2;
-            } else if (done020fa5ac((s32) mUnk_20.mUnk_04)) {
+            } else if (mUnk_20.func_ov003_020efebc_inline()) {
                 mUnk_844 = 2;
             }
             break;
@@ -600,7 +597,7 @@ void CFieldPokemon::func_ov002_020fa5ac(s32 a1) {
         case 3:
             if (mUnk_0c != 0x4000000) {
                 mUnk_844 = 4;
-            } else if (done020fa5ac((s32) mUnk_20.mUnk_04)) {
+            } else if (mUnk_20.func_ov003_020efebc_inline()) {
                 mUnk_844 = 4;
             }
             break;

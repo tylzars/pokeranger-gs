@@ -577,7 +577,7 @@ void CCommuWaitingRoomContext::func_ov002_021157f8() {
     if (!v2 && data_020b7cc8_inline()) {
         v1->func_v21(1);
     }
-    v3 = ::func_ov002_02115970((s32) this);
+    v3 = func_ov002_02115970();
     if (v3 != mUnk_57b4) {
         v4 = (u8) (v3 & (u8) ~mUnk_57b4);
         for (v5 = 0; v5 < 4; v5++) {
@@ -603,14 +603,7 @@ void CCommuWaitingRoomContext::func_ov002_021157f8() {
 
 typedef s32 (*FN)(...);
 
-struct O02115970 {
-    u8 pad_0000[0x57b4];
-    u8 mUnk_57b4;
-    u8 pad_57b5[0x17];
-    u8 mUnk_57cc[4][6];
-};
-s32 func_ov002_02115970(s32 a0) {
-    O02115970 *o = (O02115970 *) a0;
+s32 CCommuWaitingRoomContext::func_ov002_02115970() {
     CCommuDataManager *v1 = data_020b99f8;
     s32 v2 = v1->func_v17();
     s32 v5 = v1->func_v29();
@@ -622,12 +615,12 @@ s32 func_ov002_02115970(s32 a0) {
             if (v5 != v6) {
                 s32 v9;
                 for (v9 = 0; v9 < 6; v9++) {
-                    if (o->mUnk_57cc[v6][v9] != ((u8 *) func_0204b42c(v6))[v9]) {
+                    if (mUnk_57cc[v6][v9] != ((u8 *) func_0204b42c(v6))[v9]) {
                         break;
                     }
                 }
                 if (v9 < 6) {
-                    o->mUnk_57b4 = o->mUnk_57b4 & ~(1 << v6);
+                    mUnk_57b4 = mUnk_57b4 & ~(1 << v6);
                 }
             }
         }

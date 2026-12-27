@@ -283,4 +283,3 @@ public:
 };
 
 void func_ov003_020d43e4(struct Unk020031ac *a0, s32 a1, s32 a2, s32 a3);
-void func_ov003_020d3ff8(s32 a0, struct UnkS32x3 *a1, s32 a2);

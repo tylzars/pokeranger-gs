@@ -212,7 +212,7 @@ void CSkyShotObjectManage::func_ov003_02112084(s32 a1, s32 a2, s32 a3, s32 a4, s
     v3->mUnk_1c = a7;
 }
 
-void func_ov003_021120fc(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3) {
+void CSkyShotObjectManage::func_ov003_021120fc(struct Unk020031ac a1, s32 a2, s32 a3) {
     UnkStruct_02023088 sp0;
 
     sp0.mUnk_02 = 0x23;

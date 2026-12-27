@@ -156,6 +156,7 @@ public:
     void func_ov003_02117248();
     void func_ov003_020d4230();
     void func_ov003_020d3fe8();
+    void func_ov003_020d3ff8(struct UnkS32x3 *a1, s32 a2);
     void func_ov003_020d41c8(s32 a1);
     s32 func_ov003_020d41dc();
     void func_ov003_020d42f4();

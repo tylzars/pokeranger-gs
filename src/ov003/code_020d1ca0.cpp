@@ -345,14 +345,14 @@ void CCaptureContext::func_ov003_020d2320() {
         func_0200e9cc(v2, 0x2342, -1, 5, 0, 0, 0, 0, 0, 0);
         func_0200e9cc(v2, 0x2343, -1, 5, 0, 0, 0, 0, 0, 0);
     }
-    func_ov003_020d3ff8((s32) this, data_ov003_0211a914, 0x17);
+    func_ov003_020d3ff8(data_ov003_0211a914, 0x17);
     if (func_ov003_020d40cc() != 0) {
-        func_ov003_020d3ff8((s32) this, data_ov003_0211a89c, 4);
+        func_ov003_020d3ff8(data_ov003_0211a89c, 4);
         func_0200e9cc(&data_ov003_0211e46c, 0x2538, 1, 0x45, 0, 0, 0, 0, 0, 0);
         (&mUnk_cc)->func_020419e8(0x1aac, 0x1aad);
         return;
     }
-    func_ov003_020d3ff8((s32) this, data_ov003_0211a8cc, 6);
+    func_ov003_020d3ff8(data_ov003_0211a8cc, 6);
     if (mUnk_b0 != 0) {
         mUnk_b0->func_ov003_020d5610();
     }
@@ -1312,7 +1312,7 @@ void CCaptureContext::func_ov003_020d3fe8() {
     func_ov003_020d3d80(4);
 }
 
-void func_ov003_020d3ff8(s32 a0, struct UnkS32x3 *a1, s32 a2) {
+void CCaptureContext::func_ov003_020d3ff8(struct UnkS32x3 *a1, s32 a2) {
     CActorDataManage *ge4dc = &data_ov003_0211e4dc;
     struct UnkS32x3 *v1;
     s32 v2;

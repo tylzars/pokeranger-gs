@@ -258,7 +258,7 @@ s32 func_ov003_021041f8(UnkS32x4 *a0) {
     if (v3) {
         v2 = v3->func_v21() + 1;
     }
-    func_ov003_021120fc((s32) data_ov003_02123148->mUnk_e5c, sp4, v1, v2);
+    data_ov003_02123148->mUnk_e5c->func_ov003_021120fc(sp4, v1, v2);
     return 0;
 }
 
@@ -300,7 +300,7 @@ s32 func_ov003_02104340(UnkS32x9 *a0) {
     s32 v2;
     u16 v6;
     s32 v7;
-    s32 v10;
+    CSkyShotObjectManage *v10;
     CSkyEnemyObject *v8;
     struct Unk020031ac sp20;
     struct Unk020031ac sp18;
@@ -318,9 +318,9 @@ s32 func_ov003_02104340(UnkS32x9 *a0) {
     if (v8) {
         v7 = v8->func_v21() + 1;
     }
-    v10 = (s32) data_ov003_02123148->mUnk_e5c;
-    func_ov003_021120fc(v10, sp20, v6, v7);
-    ((CSkyShotObjectManage *) v10)->func_ov003_02112160(v1, sp20, sp18, v5, v2, v7, v6);
+    v10 = data_ov003_02123148->mUnk_e5c;
+    v10->func_ov003_021120fc(sp20, v6, v7);
+    v10->func_ov003_02112160(v1, sp20, sp18, v5, v2, v7, v6);
     return 0;
 }
 

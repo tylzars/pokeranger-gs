@@ -156,8 +156,8 @@ s32 func_ov002_0211ce44(void) {
     CFieldContext *v1 = data_ov002_021260e0;
     if (v1) {
         v2 = v1->func_v11(-1)->mUnk_124;
-        v3 = func_ov002_020d8b70((s32) v1);
-        v4 = func_ov002_020d8b50((s32) v1);
+        v3 = v1->func_ov002_020d8b70();
+        v4 = v1->func_ov002_020d8b50();
         v1->mUnk_1f68 = v1->mUnk_1f30;
         v1->mUnk_1f6a = -1;
         v1->mUnk_1f6c = v4;

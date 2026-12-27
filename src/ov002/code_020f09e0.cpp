@@ -82,7 +82,7 @@ void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, s32 a2) {
         if (g->func_v11(-1)->func_v34(0, 0, 60, 5, 30, 16) != 0) {
             func_ov002_020ee218(29);
         }
-        g->func_ov002_020f09e0_inline(g->mUnk_1f30, -1, func_ov002_020d8b50((s32) g), func_ov002_020d8b70((s32) g),
+        g->func_ov002_020f09e0_inline(g->mUnk_1f30, -1, g->func_ov002_020d8b50(), g->func_ov002_020d8b70(),
                                       g->func_v11(-1)->mUnk_124);
         g->mUnk_1f18 = 4;
         g->mUnk_1f1c = 30;

@@ -306,6 +306,7 @@ public:
     void func_ov002_020fa338(s32 a1);
     void func_ov002_020fa5ac(s32 a1);
     void func_ov002_020fa76c(s32 a1);
+    s32 func_ov002_020feddc(Unk020031ac pos, s32 angle, s32 range, u32 spread, Unk020031ac *center, s32 radius);
     s32 func_ov002_020ff014(s32 a1, s32 a2, Unk020031ac *a3, s32 a4);
     void func_ov002_020ff078(s32 a1, s32 a2, struct Unk020031ac *a3, s32 a4);
     virtual void func_v2(s32 a1);
@@ -634,7 +635,7 @@ struct UnkStruct_02105938 {
     void func_ov002_02105938(s32 a1);
     void func_ov002_02105978();
     s32 func_ov002_02105a28(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    s32 func_ov002_021059b4(s32 a1, struct Unk020031ac *a2);
+    s32 func_ov002_021059b4(class CFieldContext *a1, struct Unk020031ac *a2);
 
     /* 0 */ s32 mUnk_00;
     /* 4 */ struct Unkov002_02105590 *mUnk_04;
@@ -828,6 +829,8 @@ public:
         mUnk_1f1c = b;
     }
 
+    s32 func_ov002_020d8b50();
+    s32 func_ov002_020d8b70();
     void func_ov002_020f09e0_inline(u16 a, s16 b, s16 c, s16 d, u16 e) {
         mUnk_1f68 = a;
         mUnk_1f6a = b;
