@@ -116,8 +116,8 @@ void CCapturePokemon::func_v26() {
         v1++;
     } while (v2 < 6);
     mUnk_294 = 0;
-    mUnk_298[0].func_02065940((u8 *) mUnk_2e0, 0x80);
-    mUnk_298[1].func_02065940((u8 *) mUnk_4e0, 0x80);
+    mUnk_298[0].func_02065940(mUnk_2e0, 0x80);
+    mUnk_298[1].func_02065940(mUnk_4e0, 0x80);
     mUnk_28c.func_ov003_020f7a48();
     mUnk_23f = 0;
     mUnk_240 = 0;
@@ -284,12 +284,12 @@ void CCapturePokemon::func_ov003_020ef740(s32 a1) {
     }
     Unkov003_020e16d0V w = func_ov003_020ef740_pos(obj);
     func_ov003_020ef740_put(&obj->mUnk_3e20, func_ov003_020ef740_xy(w));
-    s16 *v8 = (s16 *) obj->mUnk_20.func_020126e4(0);
+    UnkS16x3 *v8 = obj->mUnk_20.func_020126e4(0);
     if (v8 != 0) {
         fx32 scale = obj->mUnk_228;
-        fx32 x = v8[0] << 4;
-        fx32 z = v8[2] << 4;
-        fx32 y = v8[1] << 4;
+        fx32 x = v8->mUnk_00 << 4;
+        fx32 z = v8->mUnk_04 << 4;
+        fx32 y = v8->mUnk_02 << 4;
         x = FX_Mul(x, scale);
         y = FX_Mul(y, scale);
         z = FX_Mul(z, scale);
