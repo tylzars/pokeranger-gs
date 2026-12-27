@@ -11,7 +11,7 @@
 class IDrawableListener;
 struct Unk0202b684Y;
 struct Unk0202b684Z;
-struct Unk0202cadcB;
+struct LenzFlareWork;
 struct Vec3;
 
 struct Unk0202b684Z {
@@ -36,7 +36,7 @@ struct Unk0202b684Z {
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 pad_50[14];
-    /* 88 */ struct Unk020305c4B mUnk_88;
+    /* 88 */ struct ScaleAnim mUnk_88;
     /* c8 */ struct AlphaRamp mUnk_c8;
 };
 
@@ -53,7 +53,7 @@ public:
     void UpdateSingleFlareVisibility();
     CEnvEffectLenzFlare();
     virtual ~CEnvEffectLenzFlare();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void Reset();
     virtual void Setup(void *a1);
@@ -106,37 +106,37 @@ public:
     /* 45c */ MtxFx43 mUnk_45c;
     /* 48c */ Vec3 mUnk_48c;
     /* 498 */ MtxFx43 mUnk_498;
-    /* 4c8 */ struct Unk0202cadcB *mUnk_4c8;
+    /* 4c8 */ struct LenzFlareWork *mUnk_4c8;
     /* 4cc */ u8 pad_4cc[0xc];
     /* 4d8 */ s32 mUnk_4d8;
     /* 4dc */ u8 pad_4dc[0x4];
 };
 
-struct Unk0202b3ecA {
-    /* 00 */ u16 mUnk_00;
+struct RainSprite {
+    /* 00 */ u16 mAlpha;
     /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
+    /* 04 */ u16 mTimer;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ struct Unk02030fe4 mUnk_30;
-    /* 40 */ struct AlphaRamp mUnk_40;
+    /* 08 */ s32 mX;
+    /* 0c */ s32 mY;
+    /* 10 */ s32 mScaleX;
+    /* 14 */ s32 mScaleY;
+    /* 18 */ s32 mSin;
+    /* 1c */ s32 mCos;
+    /* 20 */ s32 mPositionX;
+    /* 24 */ s32 mPositionY;
+    /* 28 */ s32 mVelocityX;
+    /* 2c */ s32 mVelocityY;
+    /* 30 */ struct TexAnim mTexAnim;
+    /* 40 */ struct AlphaRamp mFade;
 };
 
 class CEnvEffectRain : public CEnvEffMassPrimBase {
 public:
-    void func_0202d8d0(s32 a1, s32 a2);
+    void AddSplash(s32 a1, s32 a2);
     CEnvEffectRain();
     virtual ~CEnvEffectRain();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void Reset();
     virtual void Setup(void *a1);
@@ -149,9 +149,9 @@ public:
     virtual void Advance();
 
     /* 3d0 */ u8 pad_3d0[0x8];
-    /* 3d8 */ s32 mUnk_3d8;
-    /* 3dc */ struct Unk0202b3ecA *mUnk_3dc;
+    /* 3d8 */ s32 mSplashCount;
+    /* 3dc */ struct RainSprite *mDrops;
     /* 3e0 */ u16 mUnk_3e0;
     /* 3e2 */ u16 mUnk_3e2;
-    /* 3e4 */ struct Unk0202b3ecA *mUnk_3e4;
+    /* 3e4 */ struct RainSprite *mSplashes;
 };

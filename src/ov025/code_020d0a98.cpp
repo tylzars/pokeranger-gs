@@ -114,12 +114,12 @@ s32 func_ov025_020d0c84(UnkS32x5 *a0) {
     s32 v2;
     s32 v3;
     CDoubleScreenObject *v4;
-    Unk020031ac b0;
+    Vec2 b0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;
-    b0.mUnk_00 = a0->mUnk_04 << 0xc;
-    b0.mUnk_04 = v2;
+    b0.mX = a0->mUnk_04 << 0xc;
+    b0.mY = v2;
     v3 = a0->mUnk_0c;
     v4 = func_ov025_020d0a98(v1);
     if (v4) {
@@ -134,12 +134,12 @@ s32 func_ov025_020d0cdc(UnkS32x4 *a0) {
     s32 v2;
     s32 v3;
     CDoubleScreenObject *v4;
-    struct Unk020031ac sp0;
+    struct Vec2 sp0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;
-    sp0.mUnk_00 = a0->mUnk_04 << 0xc;
-    sp0.mUnk_04 = v2;
+    sp0.mX = a0->mUnk_04 << 0xc;
+    sp0.mY = v2;
     v3 = a0->mUnk_0c;
     v4 = func_ov025_020d0a98(v1);
     if (v4) {
@@ -153,7 +153,7 @@ s32 func_ov025_020d0d30(UnkS32x5 *a0) {
     s32 v2;
     s32 v4;
     CDoubleScreenObject *v5;
-    Unk020031ac sp0;
+    Vec2 sp0;
     s32 t0;
     s32 t1;
 
@@ -161,8 +161,8 @@ s32 func_ov025_020d0d30(UnkS32x5 *a0) {
     v1 = a0->mUnk_00;
     t0 = a0->mUnk_08 << 0xc;
     t1 = v2;
-    sp0.mUnk_00 = t1;
-    sp0.mUnk_04 = t0;
+    sp0.mX = t1;
+    sp0.mY = t0;
     s32 v3 = a0->mUnk_10;
     v4 = a0->mUnk_0c << 0xc;
     v5 = (func_ov025_020d0a98(v1));

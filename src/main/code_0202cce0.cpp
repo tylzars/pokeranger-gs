@@ -36,100 +36,100 @@
 #include "code_02074ddc.h"
 #include "code_02074cc8.h"
 
-const struct Unk0209bdb8 data_0209bf68 = {2, {0, 0}, 0x800, -256, 0};
+const struct AlphaRampPreset gRainSplashFadeOutRamp = {2, {0, 0}, 0x800, -256, 0};
 
 CEnvEffectRain::CEnvEffectRain() {
-    mUnk_3dc = 0;
-    mUnk_3e4 = 0;
+    mDrops = NULL;
+    mSplashes = NULL;
 }
 
 void CEnvEffectRain::Reset() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 part __attribute__((aligned(4)));
 
     CEnvEffectBase::Reset();
-    v1 = 0;
-    mIsPlaced = v1;
-    mInstanceIndex = v1;
+    part = 0;
+    mIsPlaced = part;
+    mInstanceIndex = part;
     do {
-        mParamRecords[v1] = 0;
-        mAnimRecords[v1] = 0;
-        v1++;
-    } while (v1 < 4);
+        mParamRecords[part] = NULL;
+        mAnimRecords[part] = NULL;
+        part++;
+    } while (part < 4);
     mUnk_3e0 = 0;
     mUnk_3e2 = 0;
     mParticleCount = 0x30;
-    mUnk_3d8 = 0x10;
+    mSplashCount = 0x10;
     mDepthCount = mParticleCount;
-    mUnk_3dc = (struct Unk0202b3ecA *) AllocMemory(mParticleCount * 0x4c, 4);
-    mUnk_3e4 = (struct Unk0202b3ecA *) AllocMemory(mUnk_3d8 * 0x4c, 4);
+    mDrops = (struct RainSprite *) AllocMemory(mParticleCount * 0x4c, 4);
+    mSplashes = (struct RainSprite *) AllocMemory(mSplashCount * 0x4c, 4);
 }
 
-void CEnvEffectRain::Setup(void *a1) {
-    struct Unk020270cc *p1 = (struct Unk020270cc *) a1;
-    s32 v1 __attribute__((aligned(4)));
-    EnvEffectParamRecord *v2;
-    s32 v3;
+void CEnvEffectRain::Setup(void *setupData) {
+    struct Unk020270cc *setup = (struct Unk020270cc *) setupData;
+    s32 part __attribute__((aligned(4)));
+    EnvEffectParamRecord *record;
+    s32 pivotMode;
 
-    mParamRecord = p1->mUnk_10;
-    mAnimRecord = p1->mUnk_14;
-    SetRectAndPivot(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, ENV_PIVOT_CENTER);
-    SetTexture(p1->mUnk_00, p1->mUnk_04);
-    InitMaterialAndQuad(p1->mUnk_10);
-    for (v1 = 0; v1 < 4; v1++) {
-        v2 = p1->mUnk_2c[v1];
-        if (v2) {
-            mParamRecords[v1] = v2;
-            mAnimRecords[v1] = p1->mUnk_3c[v1];
-            mTextures[v1] = (p1->mUnk_50[v1]);
-            mTexturePalettes[v1] = p1->mUnk_60[v1];
-            v3 = mParamRecords[v1]->mUnk_12;
-            SetPartSizeAndPivot(v1, mParamRecords[v1]->mWidth, mParamRecords[v1]->mHeight, v3);
-            SetPartTexture(v1, mTextures[v1], mTexturePalettes[v1]);
-            InitPartMaterialAndQuad(v1, mParamRecords[v1]);
+    mParamRecord = setup->mUnk_10;
+    mAnimRecord = setup->mUnk_14;
+    SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10->mWidth, setup->mUnk_10->mHeight, ENV_PIVOT_CENTER);
+    SetTexture(setup->mUnk_00, setup->mUnk_04);
+    InitMaterialAndQuad(setup->mUnk_10);
+    for (part = 0; part < 4; part++) {
+        record = setup->mUnk_2c[part];
+        if (record) {
+            mParamRecords[part] = record;
+            mAnimRecords[part] = setup->mUnk_3c[part];
+            mTextures[part] = (setup->mUnk_50[part]);
+            mTexturePalettes[part] = setup->mUnk_60[part];
+            pivotMode = mParamRecords[part]->mPivotMode;
+            SetPartSizeAndPivot(part, mParamRecords[part]->mWidth, mParamRecords[part]->mHeight, pivotMode);
+            SetPartTexture(part, mTextures[part], mTexturePalettes[part]);
+            InitPartMaterialAndQuad(part, mParamRecords[part]);
         }
     }
     mWrapCheckFrames = 1;
     mState = 0;
     mUpdateFrames = 0;
     ResetFade();
-    CEnvEffectBase::SetVisible(0, -1);
+    CEnvEffectBase::SetVisible(FALSE, -1);
 }
 
 void CEnvEffectRain::Release() {
     CEnvEffectBase::Release();
-    if (mParticles != 0) {
+    if (mParticles != NULL) {
         delete mParticles;
-        mParticles = 0;
+        mParticles = NULL;
     }
-    if (mParticleSprites != 0) {
+    if (mParticleSprites != NULL) {
         delete mParticleSprites;
-        mParticleSprites = 0;
+        mParticleSprites = NULL;
     }
-    if (mUnk_3dc != 0) {
-        delete mUnk_3dc;
-        mUnk_3dc = 0;
+    if (mDrops != NULL) {
+        delete mDrops;
+        mDrops = NULL;
     }
-    if (mUnk_3e4 != 0) {
-        delete mUnk_3e4;
-        mUnk_3e4 = 0;
+    if (mSplashes != NULL) {
+        delete mSplashes;
+        mSplashes = NULL;
     }
     mCounter = 0;
 }
 
-void CEnvEffectRain::Update(u32 a1) {
-    s32 v1;
+void CEnvEffectRain::Update(u32 elapsed) {
+    s32 step;
 
-    v1 = 0;
+    step = 0;
     for (;;) {
-        if (v1 == a1) {
+        if (step == elapsed) {
             break;
         }
         Advance();
-        v1++;
+        step++;
     }
 }
 
-extern const struct Unk0209bdb8 data_0209bf68;
+extern const struct AlphaRampPreset gRainSplashFadeOutRamp;
 
 static inline s32 func_0202cf6c_inline() {
     return MATH_Rand16_i(&gRandContext, 0) & 0x7fff;
@@ -138,52 +138,52 @@ static inline s32 func_0202cf6c_inline() {
 typedef s32 (*FN)(...);
 
 void CEnvEffectRain::Advance() {
-    s32 f = mWrapCheckFrames % 8;
-    struct Unk0202b3ecA *p;
+    s32 updatePhase = mWrapCheckFrames % 8;
+    struct RainSprite *sprite;
     s32 i;
-    s32 x;
-    s32 y;
+    s32 viewX;
+    s32 viewY;
 
-    x = mViewX;
-    y = mViewY;
-    p = mUnk_3dc;
-    for (i = 0; i < mParticleCount; i++, p++) {
-        s32 a = p->mUnk_20 + p->mUnk_28;
-        s32 b = p->mUnk_24 + p->mUnk_2c;
-        p->mUnk_20 = a;
-        p->mUnk_24 = b;
-        p->mUnk_08 = (p->mUnk_20 >> 12) - x;
-        p->mUnk_0c = (p->mUnk_24 >> 12) - y;
-        if (i % 8 == f) {
-            if (p->mUnk_0c < -32) {
-                p->mUnk_24 = (y + (func_0202cf6c_inline() % 16 + 200)) << 12;
-            } else if (p->mUnk_0c > 224) {
-                p->mUnk_24 = (y + (-8 - func_0202cf6c_inline() % 16)) << 12;
+    viewX = mViewX;
+    viewY = mViewY;
+    sprite = mDrops;
+    for (i = 0; i < mParticleCount; i++, sprite++) {
+        s32 nextX = sprite->mPositionX + sprite->mVelocityX;
+        s32 nextY = sprite->mPositionY + sprite->mVelocityY;
+        sprite->mPositionX = nextX;
+        sprite->mPositionY = nextY;
+        sprite->mX = (sprite->mPositionX >> 12) - viewX;
+        sprite->mY = (sprite->mPositionY >> 12) - viewY;
+        if (i % 8 == updatePhase) {
+            if (sprite->mY < -32) {
+                sprite->mPositionY = (viewY + (func_0202cf6c_inline() % 16 + 200)) << 12;
+            } else if (sprite->mY > 224) {
+                sprite->mPositionY = (viewY + (-8 - func_0202cf6c_inline() % 16)) << 12;
             }
-            if (p->mUnk_08 < -32) {
-                p->mUnk_20 = (x + (func_0202cf6c_inline() % 16 + 264)) << 12;
-            } else if (p->mUnk_08 > 288) {
-                p->mUnk_20 = (x + (-8 - func_0202cf6c_inline() % 16)) << 12;
+            if (sprite->mX < -32) {
+                sprite->mPositionX = (viewX + (func_0202cf6c_inline() % 16 + 264)) << 12;
+            } else if (sprite->mX > 288) {
+                sprite->mPositionX = (viewX + (-8 - func_0202cf6c_inline() % 16)) << 12;
             }
-            if (p->mUnk_04 != 0) {
-                p->mUnk_04--;
+            if (sprite->mTimer != 0) {
+                sprite->mTimer--;
             } else {
-                func_0202d8d0(p->mUnk_08, p->mUnk_0c);
-                p->mUnk_24 = (y + (-8 - func_0202cf6c_inline() % 16)) << 12;
-                p->mUnk_04 = func_0202cf6c_inline() % 4 + 2;
+                AddSplash(sprite->mX, sprite->mY);
+                sprite->mPositionY = (viewY + (-8 - func_0202cf6c_inline() % 16)) << 12;
+                sprite->mTimer = func_0202cf6c_inline() % 4 + 2;
             }
         }
     }
-    p = mUnk_3e4;
-    for (i = 0; i < mUnk_3d8; i++, p++) {
-        if (p->mUnk_04 != 0) {
-            p->mUnk_08 = (p->mUnk_20 >> 12) - x;
-            p->mUnk_0c = (p->mUnk_24 >> 12) - y;
-            if (p->mUnk_30.func_02031148() == 1) {
-                if (p->mUnk_40.func_02030e3c(0) == 1) {
-                    p->mUnk_04 = 0;
+    sprite = mSplashes;
+    for (i = 0; i < mSplashCount; i++, sprite++) {
+        if (sprite->mTimer != 0) {
+            sprite->mX = (sprite->mPositionX >> 12) - viewX;
+            sprite->mY = (sprite->mPositionY >> 12) - viewY;
+            if (sprite->mTexAnim.Advance() == 1) {
+                if (sprite->mFade.Advance(0) == 1) {
+                    sprite->mTimer = 0;
                 } else {
-                    p->mUnk_00 = p->mUnk_40.mAlpha;
+                    sprite->mAlpha = sprite->mFade.mAlpha;
                 }
             }
         }
@@ -193,165 +193,165 @@ void CEnvEffectRain::Advance() {
     mUpdateFrames++;
 }
 
-void CEnvEffectRain::func_v3(IDrawableListener *a1) {
-    IDrawableListener *v1 __attribute__((aligned(4)));
-    Unk0202b3ecA *v2;
-    u32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    Unk0202b3ecA *v8;
-    s32 v9;
-    u32 v10;
-    u32 v11;
-    s32 v12;
-    s32 v13;
-    IDrawableListener *v14;
+void CEnvEffectRain::func_v3(IDrawableListener *listener) {
+    IDrawableListener *savedListener __attribute__((aligned(4)));
+    RainSprite *drop;
+    u32 dropAlpha;
+    s32 i;
+    s32 dropY;
+    s32 dropScaleY;
+    RainSprite *splash;
+    s32 j;
+    u32 splashAlpha;
+    u32 alphaLimit;
+    s32 splashY;
+    s32 splashScaleY;
+    IDrawableListener *doneListener;
 
-    v1 = a1;
+    savedListener = listener;
     if (mQuadListSizes[0] != 0 && mVisible == 1) {
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
-        v2 = mUnk_3dc;
-        v4 = v2->mUnk_00;
-        if (v4 > mAlpha) {
+        drop = mDrops;
+        dropAlpha = drop->mAlpha;
+        if (dropAlpha > mAlpha) {
             mMaterial.mAlpha = mAlpha;
         } else {
-            mMaterial.mAlpha = v4;
+            mMaterial.mAlpha = dropAlpha;
         }
         BuildMaterial(&mMaterial);
-        mMaterial.mAlpha = v2->mUnk_00;
+        mMaterial.mAlpha = drop->mAlpha;
         BuildMaterial(&mMaterial);
         MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
-        for (v5 = 0; v5 < mParticleCount; v5++) {
+        for (i = 0; i < mParticleCount; i++) {
             G3_PushMtx();
-            v6 = v2->mUnk_0c;
-            G3_Translate(v2->mUnk_08, v6, 0);
-            G3_RotZ(v2->mUnk_18, v2->mUnk_1c);
-            v7 = v2->mUnk_14;
-            G3_Scale(v2->mUnk_10, v7, 0x1000);
+            dropY = drop->mY;
+            G3_Translate(drop->mX, dropY, 0);
+            G3_RotZ(drop->mSin, drop->mCos);
+            dropScaleY = drop->mScaleY;
+            G3_Scale(drop->mScaleX, dropScaleY, 0x1000);
             MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             G3_PopMtx(1);
-            v2++;
+            drop++;
         }
-        v8 = mUnk_3e4;
-        for (v9 = 0; v9 < mUnk_3d8; v9++) {
+        splash = mSplashes;
+        for (j = 0; j < mSplashCount; j++) {
             G3_PushMtx();
-            if (v8->mUnk_04 != 0) {
-                v10 = v8->mUnk_00;
-                v11 = mAlpha;
-                if (v10 > v11) {
-                    mMaterials[1].mAlpha = v11;
+            if (splash->mTimer != 0) {
+                splashAlpha = splash->mAlpha;
+                alphaLimit = mAlpha;
+                if (splashAlpha > alphaLimit) {
+                    mMaterials[1].mAlpha = alphaLimit;
                 } else {
-                    mMaterials[1].mAlpha = v10;
+                    mMaterials[1].mAlpha = splashAlpha;
                 }
                 BuildMaterial(&mMaterials[1]);
                 MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
-                mQuads[1].mTexS = v8->mUnk_30.mUnk_08;
-                mQuads[1].mTexT = v8->mUnk_30.mUnk_0a;
+                mQuads[1].mTexS = splash->mTexAnim.mTexS;
+                mQuads[1].mTexT = splash->mTexAnim.mTexT;
                 BuildQuad(&mQuads[1], 1);
-                v12 = v8->mUnk_0c;
-                G3_Translate(v8->mUnk_08, v12, 0);
-                v13 = v8->mUnk_14;
-                G3_Scale(v8->mUnk_10, v13, 0x1000);
+                splashY = splash->mY;
+                G3_Translate(splash->mX, splashY, 0);
+                splashScaleY = splash->mScaleY;
+                G3_Scale(splash->mScaleX, splashScaleY, 0x1000);
                 MI_SendGXCommand(3, mQuadLists[1], mQuadListSizes[1]);
             }
             G3_PopMtx(1);
-            v8++;
+            splash++;
         }
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
     }
-    v14 = v1;
-    if (!v14) {
+    doneListener = savedListener;
+    if (!doneListener) {
         return;
     }
-    v14->OnDrawDone();
+    doneListener->OnDrawDone();
 }
 
 void CEnvEffectRain::InitParticles(s32 a1) {
-    struct Unk0202b3ecA *p;
+    struct RainSprite *sprite;
     s32 i;
     s32 j;
-    s32 n;
+    s32 warmupSteps;
 
-    p = mUnk_3dc;
+    sprite = mDrops;
     i = 0;
     if (i < mParticleCount) {
-        s16 c0 = FX_SinCosTable_[(0x471c >> 4) * 2 + 1];
-        s16 s0 = FX_SinCosTable_[(0x471c >> 4) * 2];
-        s16 s1 = FX_SinCosTable_[(0x71c >> 4) * 2];
-        s16 c1 = FX_SinCosTable_[(0x71c >> 4) * 2 + 1];
-        for (; i < mParticleCount; i++, p++) {
-            s32 r;
-            p->mUnk_00 = data_020c20bc_inline(4) + 8;
-            p->mUnk_02 = 0x7fff;
-            p->mUnk_08 = (i % 16) * 18 + (func_0202cf6c_inline() % 16 - 8);
-            p->mUnk_0c = ((i & 0xfff0) >> 4) * 24;
-            p->mUnk_20 = (p->mUnk_08 + mViewX) << 12;
-            p->mUnk_24 = (p->mUnk_0c + mViewY) << 12;
-            r = ((func_0202cf6c_inline() % 7) << 11) + 0x3400;
-            p->mUnk_28 = MUL_FIXED12_ROUNDED(r, c0);
-            p->mUnk_2c = MUL_FIXED12_ROUNDED(r, s0);
-            p->mUnk_10 = 0x40;
-            p->mUnk_14 = 0x2800;
-            p->mUnk_18 = s1;
-            p->mUnk_1c = c1;
-            p->mUnk_04 = func_0202cf6c_inline() % 4 + 2;
+        s16 fallCos = FX_SinCosTable_[(0x471c >> 4) * 2 + 1];
+        s16 fallSin = FX_SinCosTable_[(0x471c >> 4) * 2];
+        s16 tiltSin = FX_SinCosTable_[(0x71c >> 4) * 2];
+        s16 tiltCos = FX_SinCosTable_[(0x71c >> 4) * 2 + 1];
+        for (; i < mParticleCount; i++, sprite++) {
+            s32 speed;
+            sprite->mAlpha = data_020c20bc_inline(4) + 8;
+            sprite->mUnk_02 = 0x7fff;
+            sprite->mX = (i % 16) * 18 + (func_0202cf6c_inline() % 16 - 8);
+            sprite->mY = ((i & 0xfff0) >> 4) * 24;
+            sprite->mPositionX = (sprite->mX + mViewX) << 12;
+            sprite->mPositionY = (sprite->mY + mViewY) << 12;
+            speed = ((func_0202cf6c_inline() % 7) << 11) + 0x3400;
+            sprite->mVelocityX = MUL_FIXED12_ROUNDED(speed, fallCos);
+            sprite->mVelocityY = MUL_FIXED12_ROUNDED(speed, fallSin);
+            sprite->mScaleX = 0x40;
+            sprite->mScaleY = 0x2800;
+            sprite->mSin = tiltSin;
+            sprite->mCos = tiltCos;
+            sprite->mTimer = func_0202cf6c_inline() % 4 + 2;
         }
     }
-    p = mUnk_3e4;
-    for (j = 0; j < mUnk_3d8; p++, j++) {
-        p->mUnk_04 = 0;
-        p->mUnk_00 = 31;
-        p->mUnk_02 = 0x7fff;
-        p->mUnk_08 = j * 8 + 32;
-        p->mUnk_0c = 128;
-        p->mUnk_20 = (p->mUnk_08 + mViewX) << 12;
-        p->mUnk_24 = (p->mUnk_0c + mViewY) << 12;
-        p->mUnk_28 = p->mUnk_2c = 0;
-        p->mUnk_10 = p->mUnk_14 = 0x1000;
-        mParamRecords[1]->func_02030fe4(&p->mUnk_30);
-        func_02030dc8(&data_0209bf68, &p->mUnk_40);
+    sprite = mSplashes;
+    for (j = 0; j < mSplashCount; sprite++, j++) {
+        sprite->mTimer = 0;
+        sprite->mAlpha = 31;
+        sprite->mUnk_02 = 0x7fff;
+        sprite->mX = j * 8 + 32;
+        sprite->mY = 128;
+        sprite->mPositionX = (sprite->mX + mViewX) << 12;
+        sprite->mPositionY = (sprite->mY + mViewY) << 12;
+        sprite->mVelocityX = sprite->mVelocityY = 0;
+        sprite->mScaleX = sprite->mScaleY = 0x1000;
+        mParamRecords[1]->InitTexAnim(&sprite->mTexAnim);
+        InitAlphaRamp(&gRainSplashFadeOutRamp, &sprite->mFade);
     }
-    n = data_020c20bc_inline(16) + 0x80;
-    for (i = 0; i < n; i++) {
+    warmupSteps = data_020c20bc_inline(16) + 0x80;
+    for (i = 0; i < warmupSteps; i++) {
         Advance();
     }
-    mIsPlaced = 1;
+    mIsPlaced = TRUE;
 }
 
 void CEnvEffectRain::func_v28() {
-    u32 v1;
-    s32 v2;
+    u32 seed;
+    s32 randomBits;
 
     mQuad.mTexT = 0;
-    v1 = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
-    v2 = 0x7fff & (u16) (v1 >> 0x10);
-    gRandContext.mValue = v1;
-    mQuad.mTexS = mWidth * (v2 % 2);
+    seed = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
+    randomBits = 0x7fff & (u16) (seed >> 0x10);
+    gRandContext.mValue = seed;
+    mQuad.mTexS = mWidth * (randomBits % 2);
     BuildQuad(&mQuad, 0);
 }
 
-s32 CEnvEffectRain::func_v2(s32 a1, struct Unk020031ac *a2) {
-    struct Unk02023f64 v __attribute__((aligned(4)));
-    struct Unk02023f64 *a = (struct Unk02023f64 *) a2;
-    s32 x;
-    s32 y;
+s32 CEnvEffectRain::func_v2(s32 baseDepth, struct Vec2 *viewPosition) {
+    struct Unk02023f64 point __attribute__((aligned(4)));
+    struct Unk02023f64 *position = (struct Unk02023f64 *) viewPosition;
+    s32 viewX;
+    s32 viewY;
 
     G3_RestoreMtx(0);
-    v.mUnk_00 = a->mUnk_00 >> 12;
-    v.mUnk_04 = a->mUnk_04 >> 12;
-    x = v.mUnk_00 - 128;
-    mViewX = x;
-    y = v.mUnk_04 - 96;
-    mViewY = y;
-    G3_Translate(x, y, a1 + mDepthCount);
-    v.mUnk_00 = x;
-    v.mUnk_04 = y;
-    if (mIsPlaced == 0) {
+    point.mUnk_00 = position->mUnk_00 >> 12;
+    point.mUnk_04 = position->mUnk_04 >> 12;
+    viewX = point.mUnk_00 - 128;
+    mViewX = viewX;
+    viewY = point.mUnk_04 - 96;
+    mViewY = viewY;
+    G3_Translate(viewX, viewY, baseDepth + mDepthCount);
+    point.mUnk_00 = viewX;
+    point.mUnk_04 = viewY;
+    if (mIsPlaced == FALSE) {
         if (mUpdateFrames <= 2) {
             mUpdateFrames++;
         } else {
@@ -362,34 +362,34 @@ s32 CEnvEffectRain::func_v2(s32 a1, struct Unk020031ac *a2) {
     return mDepthCount;
 }
 
-extern const struct Unk0209bdb8 data_0209bf68;
+extern const struct AlphaRampPreset gRainSplashFadeOutRamp;
 
-void CEnvEffectRain::func_0202d8d0(s32 a1, s32 a2) {
-    s32 v3;
-    struct Unk0202b3ecA *v2;
-    s32 v1;
+void CEnvEffectRain::AddSplash(s32 screenX, s32 screenY) {
+    s32 i;
+    struct RainSprite *splash;
+    s32 splashCount;
 
-    v1 = mUnk_3d8;
-    v2 = mUnk_3e4;
-    v3 = 0;
-    if (v1 <= 0) {
+    splashCount = mSplashCount;
+    splash = mSplashes;
+    i = 0;
+    if (splashCount <= 0) {
         return;
     }
     do {
-        if (v2->mUnk_04 == 0) {
-            v2->mUnk_20 = a1 + mViewX << 0xc;
-            v2->mUnk_24 = a2 + mViewY << 0xc;
-            v2->mUnk_08 = v2->mUnk_20 >> 0xc;
-            v2->mUnk_0c = v2->mUnk_24 >> 0xc;
-            mParamRecords[1]->func_02030fe4(&v2->mUnk_30);
-            func_02030dc8(&data_0209bf68, &v2->mUnk_40);
-            v2->mUnk_00 = 0xf;
-            v2->mUnk_04 = 1;
+        if (splash->mTimer == 0) {
+            splash->mPositionX = screenX + mViewX << 0xc;
+            splash->mPositionY = screenY + mViewY << 0xc;
+            splash->mX = splash->mPositionX >> 0xc;
+            splash->mY = splash->mPositionY >> 0xc;
+            mParamRecords[1]->InitTexAnim(&splash->mTexAnim);
+            InitAlphaRamp(&gRainSplashFadeOutRamp, &splash->mFade);
+            splash->mAlpha = 0xf;
+            splash->mTimer = 1;
             return;
         }
-        v3++;
-        v2++;
-    } while (v3 < v1);
+        i++;
+        splash++;
+    } while (i < splashCount);
 }
 
 void CEnvEffectRain::FadeOut(s32 a1) {

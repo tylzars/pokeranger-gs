@@ -48,12 +48,12 @@ s32 func_ov023_020d1a80(s32 *a0) {
     return 0;
 }
 
-s32 func_ov023_020d1aa8(Unk020031ac *a0) {
+s32 func_ov023_020d1aa8(Vec2 *a0) {
     u16 v1;
     CWaterEnemyObject *v2;
 
-    v1 = a0->mUnk_04;
-    v2 = func_ov023_020d12d8(a0->mUnk_00);
+    v1 = a0->mY;
+    v2 = func_ov023_020d12d8(a0->mX);
     if (v2 != 0) {
         v2->SetFacingAngle(v1);
     }
@@ -142,12 +142,12 @@ s32 func_ov023_020d1bb8(UnkS32x4 *a0) {
     return 0;
 }
 
-s32 func_ov023_020d1bfc(Unk020031ac *a0) {
+s32 func_ov023_020d1bfc(Vec2 *a0) {
     s32 v1;
     CWaterEnemyObject *v2;
 
-    v1 = a0->mUnk_04;
-    v2 = func_ov023_020d12d8(a0->mUnk_00);
+    v1 = a0->mY;
+    v2 = func_ov023_020d12d8(a0->mX);
     if (v2) {
         v2->mUsesFixedSortKey = 1;
         v2->mFixedSortKey = v1;
@@ -155,12 +155,12 @@ s32 func_ov023_020d1bfc(Unk020031ac *a0) {
     return 0;
 }
 
-s32 func_ov023_020d1c24(Unk020031ac *a0) {
+s32 func_ov023_020d1c24(Vec2 *a0) {
     u16 v1;
     CWaterEnemyObject *v2;
 
-    v1 = a0->mUnk_04;
-    v2 = func_ov023_020d12d8(a0->mUnk_00);
+    v1 = a0->mY;
+    v2 = func_ov023_020d12d8(a0->mX);
     if (v2) {
         v2->SetSolidColor(v1);
     }
@@ -177,12 +177,12 @@ s32 func_ov023_020d1c5c(s32 *a0) {
     return 0;
 }
 
-s32 func_ov023_020d1c84(Unk020031ac *a0) {
+s32 func_ov023_020d1c84(Vec2 *a0) {
     s32 v1;
     CWaterEnemyObject *v2;
 
-    v1 = a0->mUnk_04;
-    v2 = func_ov023_020d12d8(a0->mUnk_00);
+    v1 = a0->mY;
+    v2 = func_ov023_020d12d8(a0->mX);
     if (v2) {
         v2->mAnimSpeed = v1;
     }
@@ -210,8 +210,8 @@ struct Unkov023_020d1d98 {
 };
 
 s32 func_ov023_020d1cc8(UnkS32x5 *a0) {
-    Unk020031ac v1;
-    Unk020031ac v2;
+    Vec2 v1;
+    Vec2 v2;
     s32 v3;
     s32 v7;
     CActor *v4;
@@ -219,21 +219,21 @@ s32 func_ov023_020d1cc8(UnkS32x5 *a0) {
     struct UnkS16x3 *v6;
 
     v5 = data_ov023_020d9470.mUnk_1868;
-    v1.mUnk_00 = a0->mUnk_04 << 0xc;
-    v1.mUnk_04 = a0->mUnk_08 << 0xc;
+    v1.mX = a0->mUnk_04 << 0xc;
+    v1.mY = a0->mUnk_08 << 0xc;
     v3 = a0->mUnk_0c;
     v7 = a0->mUnk_10;
     v4 = func_ov023_020d12d8(a0->mUnk_00);
     if (v4 != NULL && v5 != NULL) {
         v4->GetPosition();
         v6 = v4->mAnimPlayer.GetPoint(1);
-        v2.mUnk_00 = 0;
-        v2.mUnk_04 = 0;
+        v2.mX = 0;
+        v2.mY = 0;
         if (v6 != NULL) {
-            v2.mUnk_00 = v6->mUnk_00 << 4;
-            v2.mUnk_04 = v6->mUnk_02 << 4;
+            v2.mX = v6->mUnk_00 << 4;
+            v2.mY = v6->mUnk_02 << 4;
         }
-        v1.mUnk_04 += v2.mUnk_04;
+        v1.mY += v2.mY;
         return ((s32(*)(...)) func_ov023_020d41e0)(v5, v4, v2, v1, v3, v7);
     }
     return -1;
@@ -267,12 +267,12 @@ s32 func_ov023_020d1df0(UnkS32x4 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unk020031ac b0;
+    struct Vec2 b0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
-    b0.mUnk_00 = a0->mUnk_08 << 0xc;
-    b0.mUnk_04 = a0->mUnk_0c;
+    b0.mX = a0->mUnk_08 << 0xc;
+    b0.mY = a0->mUnk_0c;
     CWaterShotObjectManage *v5 = data_ov023_020d9470.mUnk_1868;
     if (v5 != 0) {
         v5->func_ov023_020d4574(v1, v2, (&b0));
@@ -280,13 +280,13 @@ s32 func_ov023_020d1df0(UnkS32x4 *a0) {
     return 0;
 }
 
-s32 func_ov023_020d1e34(Unk020031ac *a0) {
+s32 func_ov023_020d1e34(Vec2 *a0) {
     s32 v1;
     CWaterShotObjectManage *v2;
     s32 v3;
 
-    v1 = a0->mUnk_00;
-    v3 = a0->mUnk_04 << 0xc;
+    v1 = a0->mX;
+    v3 = a0->mY << 0xc;
     v2 = data_ov023_020d9470.mUnk_1868;
     if (v2) {
         v2->func_ov023_020d45a4(v1, v3);
@@ -361,12 +361,12 @@ s32 func_ov023_020d1f38(UnkS32x3 *a0) {
     CWaterPlayer *v1;
     s32 v2;
     s32 v3;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     v1 = &data_ov023_020d9470.mUnk_18;
     v2 = a0->mUnk_04 << 0xc;
-    sp0.mUnk_00 = a0->mUnk_00 << 0xc;
-    sp0.mUnk_04 = v2;
+    sp0.mX = a0->mUnk_00 << 0xc;
+    sp0.mY = v2;
     v3 = a0->mUnk_08;
     if (v1) {
         v1->mMover.StartMoveByFrames(&sp0, v3);
@@ -379,12 +379,12 @@ s32 func_ov023_020d1f38(UnkS32x3 *a0) {
 
 s32 func_ov023_020d1fa8(void) {
     CWaterPlayer *v1 = &data_ov023_020d9470.mUnk_18;
-    return v1->GetPosition()->mUnk_00 >> 0xc;
+    return v1->GetPosition()->mX >> 0xc;
 }
 
 s32 func_ov023_020d1fcc(void) {
     CWaterPlayer *v1 = &data_ov023_020d9470.mUnk_18;
-    return v1->GetPosition()->mUnk_04 >> 0xc;
+    return v1->GetPosition()->mY >> 0xc;
 }
 
 s32 func_ov023_020d1ff0(void) {
@@ -419,8 +419,8 @@ s32 func_ov023_020d2098(s32 *a0) {
     return 0;
 }
 
-s32 func_ov023_020d20b0(Unk020031ac *a0) {
-    data_ov023_020d9470.mUnk_18.func_ov023_020d71d8(a0->mUnk_00, a0->mUnk_04);
+s32 func_ov023_020d20b0(Vec2 *a0) {
+    data_ov023_020d9470.mUnk_18.func_ov023_020d71d8(a0->mX, a0->mY);
     return 0;
 }
 

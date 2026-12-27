@@ -63,9 +63,9 @@ void CEnvEffectSnow::Reset() {
         mParamRecords[i] = NULL;
         mAnimRecords[i] = NULL;
     }
-    mUnk_3c8.mUnk_04 = 8;
+    mUnk_3c8.mY = 8;
     mDepthCount = mParticleCount = 0x90;
-    mUnk_3d0 = (struct Unk02034e8cB *) AllocMemory(mUnk_3c8.mUnk_04 * 0x8, 4);
+    mUnk_3d0 = (struct Unk02034e8cB *) AllocMemory(mUnk_3c8.mY * 0x8, 4);
     mUnk_3d4 = (struct Unk02034e8c *) AllocMemory(mParticleCount * 0x38, 4);
 }
 
@@ -84,23 +84,23 @@ void CEnvEffectSnow::Setup(void *data) {
     SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10->mWidth, setup->mUnk_10->mHeight, ENV_PIVOT_CENTER);
     mParamRecord = setup->mUnk_10;
     mAnimRecord = setup->mUnk_14;
-    mTimer = mParamRecord->mUnk_06;
+    mTimer = mParamRecord->mDuration;
     SetTexture(setup->mUnk_00, setup->mUnk_04);
     InitMaterialAndQuad(setup->mUnk_10);
     InitParticles(0);
     mIsPlaced = FALSE;
     mWrapCheckFrames = 1;
-    mAnimRecord->func_020305c4(&mScaleAnim);
+    mAnimRecord->InitScaleAnim(&mScaleAnim);
     effectId = mEffectId;
     if (effectId == 0x14) {
-        mScaleAnim.mUnk_00.mUnk_0c = 0x1400;
-        mScaleAnim.mUnk_00.mUnk_10 = 0x2000;
+        mScaleAnim.mValues.mScaleX = 0x1400;
+        mScaleAnim.mValues.mScaleY = 0x2000;
     } else if (effectId == 0x1b) {
-        mScaleAnim.mUnk_00.mUnk_0c = 0x1000;
-        mScaleAnim.mUnk_00.mUnk_10 = 0x1400;
+        mScaleAnim.mValues.mScaleX = 0x1000;
+        mScaleAnim.mValues.mScaleY = 0x1400;
     } else if (effectId == 0x1c) {
-        mScaleAnim.mUnk_00.mUnk_0c = 0x1400;
-        mScaleAnim.mUnk_00.mUnk_10 = 0x1800;
+        mScaleAnim.mValues.mScaleX = 0x1400;
+        mScaleAnim.mValues.mScaleY = 0x1800;
     }
     mState = 0;
     mUpdateFrames = 0;
@@ -148,7 +148,7 @@ static inline s32 func_02034a9c_inline() {
 
 void CEnvEffectSnow::Advance() {
     struct Unk02034e8cB *sway = mUnk_3d0;
-    for (s32 k = 0; k < mUnk_3c8.mUnk_04; k++, sway++) {
+    for (s32 k = 0; k < mUnk_3c8.mY; k++, sway++) {
         sway->mUnk_00 = sway->mUnk_00 + sway->mUnk_02;
         s32 effectId = mEffectId;
         if (!(effectId != 0x14 && (u32) (effectId - 0x1a) > 2)) {
@@ -213,8 +213,8 @@ void CEnvEffectSnow::func_v3(IDrawableListener *listener) {
         particle = mUnk_3d4;
         while (i < mParticleCount) {
             G3_PushMtx();
-            mQuad.mTexS = particle->mUnk_28.mUnk_08;
-            mQuad.mTexT = particle->mUnk_28.mUnk_0a;
+            mQuad.mTexS = particle->mUnk_28.mTexS;
+            mQuad.mTexT = particle->mUnk_28.mTexT;
             BuildQuad(&mQuad, 0);
             particleAlpha = particle->mUnk_02;
             alphaLimit = mAlpha;
@@ -228,8 +228,8 @@ void CEnvEffectSnow::func_v3(IDrawableListener *listener) {
             translateY = particle->mUnk_0c;
             G3_Translate(particle->mUnk_08, translateY, 0);
             G3_RotZ(particle->mUnk_10, particle->mUnk_14);
-            scaleY = mScaleAnim.mUnk_00.mUnk_10;
-            G3_Scale(mScaleAnim.mUnk_00.mUnk_0c, scaleY, 0x1000);
+            scaleY = mScaleAnim.mValues.mScaleY;
+            G3_Scale(mScaleAnim.mValues.mScaleX, scaleY, 0x1000);
             MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             G3_PopMtx(1);
             particle++;
@@ -277,7 +277,7 @@ void CEnvEffectSnow::InitParticles(s32 a1) {
         if (mEffectId == 0x13 || mEffectId == 0x19 || mEffectId == 0x1a || mEffectId == 0x1b || mEffectId == 0x1c ||
             mEffectId == 0x14) {
             mMaxAlpha = 0x1f;
-            mParamRecords[data_020c20bc_inline(3)]->func_02030fe4(&particle->mUnk_28);
+            mParamRecords[data_020c20bc_inline(3)]->InitTexAnim(&particle->mUnk_28);
             particle->mUnk_00 = i % 8;
         } else {
             mMaxAlpha = 0x10;
@@ -347,7 +347,7 @@ void CEnvEffectSnow::InitParticles(s32 a1) {
         particle->mUnk_14 = FX_SinCosTable_[(angle >> 4) * 2 + 1];
     }
     struct Unk02034e8cB *sway = mUnk_3d0;
-    for (s32 i = 0; i < mUnk_3c8.mUnk_04; i++, sway++) {
+    for (s32 i = 0; i < mUnk_3c8.mY; i++, sway++) {
         sway->mUnk_00 = data_020c20bc_inline(0x40) * 0x3ff;
         if (mEffectId == 0x14) {
             sway->mUnk_02 = 0x100;
@@ -365,23 +365,23 @@ void CEnvEffectSnow::InitParticles(s32 a1) {
     mIsPlaced = TRUE;
 }
 
-s32 CEnvEffectSnow::func_v2(s32 depth, struct Unk020031ac *camera) {
+s32 CEnvEffectSnow::func_v2(s32 depth, struct Vec2 *camera) {
     G3_RestoreMtx(0);
-    volatile Unk020031ac origin;
-    s32 px = camera->mUnk_00 >> 12;
-    s32 py = camera->mUnk_04 >> 12;
+    volatile Vec2 origin;
+    s32 px = camera->mX >> 12;
+    s32 py = camera->mY >> 12;
     s32 x = px - 128;
     s32 y = py - 96;
     mViewX = x;
     mViewY = y;
     s32 z = depth + mDepthCount;
-    origin.mUnk_00 = px;
+    origin.mX = px;
     reg_G3_MTX_TRANS = x;
-    origin.mUnk_04 = py;
+    origin.mY = py;
     reg_G3_MTX_TRANS = y;
     reg_G3_MTX_TRANS = z;
-    origin.mUnk_00 = x;
-    origin.mUnk_04 = y;
+    origin.mX = x;
+    origin.mY = y;
     if (mIsPlaced == FALSE) {
         if (mUpdateFrames <= 2) {
             mUpdateFrames++;

@@ -52,19 +52,19 @@ Unkov002_02105590::~Unkov002_02105590() {
     func_ov002_021057e0();
 }
 
-static inline s32 Contains(Unkov002_02105590 *a0, Unk020031ac *a2) {
+static inline s32 Contains(Unkov002_02105590 *a0, Vec2 *a2) {
     s32 x0 = a0->mUnk_00;
-    s32 x = a2->mUnk_00;
+    s32 x = a2->mX;
     if (x >= x0 && x < x0 + a0->mUnk_08) {
         s32 y0 = a0->mUnk_04;
-        s32 y = a2->mUnk_04;
+        s32 y = a2->mY;
         if (y >= y0 && y < y0 + a0->mUnk_0c) {
             return 1;
         }
     }
     return 0;
 }
-s32 func_ov002_02105590(Unkov002_02105590 *a0, CFieldContext *a1, Unk020031ac *a2) {
+s32 func_ov002_02105590(Unkov002_02105590 *a0, CFieldContext *a1, Vec2 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -233,7 +233,7 @@ void UnkStruct_02105938::func_ov002_02105978() {
     mUnk_00 = 0;
 }
 
-s32 UnkStruct_02105938::func_ov002_021059b4(CFieldContext *a1, Unk020031ac *a2) {
+s32 UnkStruct_02105938::func_ov002_021059b4(CFieldContext *a1, Vec2 *a2) {
     s32 v1;
     s32 v2;
     Unkov002_02105590 *v3;

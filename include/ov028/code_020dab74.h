@@ -17,7 +17,7 @@ class CDemoWave : public CDrawable {
 public:
     CDemoWave() : mUnk_8dc(0) {}
     virtual ~CDemoWave() {}
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v4(s32 a1);
     virtual void func_v5();
@@ -38,7 +38,7 @@ class CDemoCloud : public CDrawable {
 public:
     CDemoCloud() : mUnk_10d0(0) {}
     virtual ~CDemoCloud() {}
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual CDemoCloud *func_v4(s32 a1);
     virtual void func_v5();

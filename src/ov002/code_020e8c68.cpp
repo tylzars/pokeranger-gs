@@ -60,20 +60,20 @@ void CFieldToGameOverState::func_v0(CFieldContext *a1) {
 
 void CFieldToGameOverState::func_v4(CFieldContext *a1) {}
 
-static inline void AddPos(struct Unk020031ac *r, const struct Unk020031ac &p, const struct Unk020031ac &q) {
-    r->mUnk_00 = p.mUnk_00 + q.mUnk_00;
-    r->mUnk_04 = p.mUnk_04 + q.mUnk_04;
+static inline void AddPos(struct Vec2 *r, const struct Vec2 &p, const struct Vec2 &q) {
+    r->mX = p.mX + q.mX;
+    r->mY = p.mY + q.mY;
 }
 
 void CFieldToGameOverState::Proc(CFieldContext *a1, s32 a2) {
-    Unk020031ac sp8;
+    Vec2 sp8;
 
     if (a1->func_v11(-1)->mUnk_7f4 == 3) {
         CFieldPlayer *v1 = (a1->func_v11(-1));
-        const Unk020031ac &off = *(const Unk020031ac *) &v1->mUnk_834.mUnk_00;
-        Unk020031ac *v2 = (v1->GetPosition());
+        const Vec2 &off = *(const Vec2 *) &v1->mUnk_834.mX;
+        Vec2 *v2 = (v1->GetPosition());
         AddPos(&sp8, *v2, off);
-        if (v1->mUnk_834.mUnk_00 != 0 || v1->mUnk_834.mUnk_04 != 0) {
+        if (v1->mUnk_834.mX != 0 || v1->mUnk_834.mY != 0) {
             v1->mUnk_7f8 = 0xe00;
         }
         if (v1->HasAnim(v1->mUnk_84c) != 0) {

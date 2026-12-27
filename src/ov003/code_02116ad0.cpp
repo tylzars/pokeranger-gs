@@ -90,10 +90,10 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
         }
         if (mUnk_3ffc == 0) {
             v4 = gEnvEffectManage.AddEffect(0xf2);
-            Unk020031ac *pos = GetPosition();
-            Unk020031ac from = *pos;
-            from.mUnk_00 -= 0x100000;
-            from.mUnk_04 += 0x18000;
+            Vec2 *pos = GetPosition();
+            Vec2 from = *pos;
+            from.mX -= 0x100000;
+            from.mY += 0x18000;
             gEnvEffectManage.SetSlotPosition(0xf2, v4, &from);
             gEnvEffectManage.SetSlotDrawOrder(0xf2, v4, 0x800);
         }
@@ -102,12 +102,12 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
         if (v7 == 0xf) {
             gSoundManager.StartSeqArc(0x167);
         } else if (v7 == 0x1e) {
-            Unk020031ac *pos = GetPosition();
-            s32 py = pos->mUnk_04;
-            s32 px = pos->mUnk_00;
-            Unk020031ac to;
-            to.mUnk_00 = px - 0x100000;
-            to.mUnk_04 = py;
+            Vec2 *pos = GetPosition();
+            s32 py = pos->mY;
+            s32 px = pos->mX;
+            Vec2 to;
+            to.mX = px - 0x100000;
+            to.mY = py;
             SetPosition(&to);
             mHeightMotion.StartJump(0x8000, 0x1e, 0);
         } else if (v7 >= 0x3c) {
@@ -125,31 +125,31 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
     if (mUnk_21a != 0) {
         return;
     }
-    Unk020031ac *pos = GetPosition();
-    s32 v11 = pos->mUnk_00;
-    s32 v12 = pos->mUnk_04;
-    Unk020031ac to;
-    to.mUnk_00 = v11;
-    to.mUnk_04 = v12;
-    Unk020031ac delta;
-    delta.mUnk_00 = 0x80000 - v11;
-    delta.mUnk_04 = 0x60000 - v12;
+    Vec2 *pos = GetPosition();
+    s32 v11 = pos->mX;
+    s32 v12 = pos->mY;
+    Vec2 to;
+    to.mX = v11;
+    to.mY = v12;
+    Vec2 delta;
+    delta.mX = 0x80000 - v11;
+    delta.mY = 0x60000 - v12;
     if (delta.LengthSquared() <= 0x1000) {
-        to.mUnk_00 = 0x80000;
-        to.mUnk_04 = 0x60000;
+        to.mX = 0x80000;
+        to.mY = 0x60000;
     } else {
-        s32 idx = FX_Atan2Idx(delta.mUnk_04, delta.mUnk_00) >> 4 << 1;
-        s32 x = to.mUnk_00 + (s32) ((((s64) FX_SinCosTable_[idx + 1] << 12) + 0x800) >> 12);
-        s32 y = to.mUnk_04 + (s32) ((((s64) FX_SinCosTable_[idx] << 12) + 0x800) >> 12);
-        to.mUnk_00 = x;
-        to.mUnk_04 = y;
+        s32 idx = FX_Atan2Idx(delta.mY, delta.mX) >> 4 << 1;
+        s32 x = to.mX + (s32) ((((s64) FX_SinCosTable_[idx + 1] << 12) + 0x800) >> 12);
+        s32 y = to.mY + (s32) ((((s64) FX_SinCosTable_[idx] << 12) + 0x800) >> 12);
+        to.mX = x;
+        to.mY = y;
     }
     if (IsMoveDone() == 0) {
-        s32 y = to.mUnk_04;
-        s32 x = to.mUnk_00;
+        s32 y = to.mY;
+        s32 x = to.mX;
         mMover.mMoveKind = MOVER_KIND_INSTANT;
-        mMover.mGoal.mUnk_00 = x;
-        mMover.mGoal.mUnk_04 = y;
+        mMover.mGoal.mX = x;
+        mMover.mGoal.mY = y;
     } else {
         SetPosition(&to);
     }

@@ -56,15 +56,15 @@ void CMultiPlayScrollMenuScene::func_v27(s32 a1) {
 }
 
 void CMultiPlayQuestSelectScene::func_ov026_020d0204() {
-    struct Unk020031ac *v1;
+    struct Vec2 *v1;
 
     v1 = mUnk_10.GetScrollRowToRedraw();
     if (!v1) {
         return;
     }
     do {
-        v1->mUnk_00 = -1;
-        v1->mUnk_04 = -1;
+        v1->mX = -1;
+        v1->mY = -1;
         v1 = mUnk_10.GetScrollRowToRedraw();
     } while (v1);
 }

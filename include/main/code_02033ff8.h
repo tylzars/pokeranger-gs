@@ -17,7 +17,7 @@ class CEnvEffectFilter : public CEnvEffectFilterBase {
 public:
     CEnvEffectFilter();
     virtual ~CEnvEffectFilter();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void Setup(void *a1);
     virtual void Update(u32 a1);
@@ -32,15 +32,15 @@ public:
     void SetRectAndCenterPivot(s32 a1, s32 a2, s32 a3, s32 a4);
     CEnvEffectSpot();
     virtual ~CEnvEffectSpot();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual s32 GetEffectId();
     virtual void Reset();
     virtual void Setup(void *a1);
     virtual void Update(u32 a1);
     virtual void Release();
-    virtual void SetPosition(struct Unk020031ac *a1, s32 a2);
-    virtual void SetScale(struct Unk020031ac *a1, s32 a2);
+    virtual void SetPosition(struct Vec2 *a1, s32 a2);
+    virtual void SetScale(struct Vec2 *a1, s32 a2);
 
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mUnk_e8;
@@ -65,14 +65,14 @@ struct Unk02034e8c {
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
-    /* 28 */ struct Unk02030fe4 mUnk_28;
+    /* 28 */ struct TexAnim mUnk_28;
 };
 
 class CEnvEffectSnow : public CEnvEffMassPrimBase {
 public:
     CEnvEffectSnow();
     virtual ~CEnvEffectSnow();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void Reset();
     virtual void Setup(void *a1);

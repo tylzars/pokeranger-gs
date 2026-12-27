@@ -84,8 +84,8 @@ CFieldNpc::CFieldNpc() {
     mUnk_7fe = -0x1e;
     mUnk_800 = 0x1c;
     mUnk_802 = 0x28;
-    mUnk_7f4.mUnk_00 = 0;
-    mUnk_7f4.mUnk_04 = 0;
+    mUnk_7f4.mX = 0;
+    mUnk_7f4.mY = 0;
     mUnk_804 = 0x8000;
     mUnk_808.mUnk_04 = this;
     mUnk_808.mUnk_0c = 0x6000;
@@ -99,8 +99,8 @@ void CFieldNpc::func_v4() {
     mUnk_7fe = -0x1e;
     mUnk_800 = 0x1c;
     mUnk_802 = 0x28;
-    mUnk_7f4.mUnk_00 = 0;
-    mUnk_7f4.mUnk_04 = 0;
+    mUnk_7f4.mX = 0;
+    mUnk_7f4.mY = 0;
     mUnk_804 = 0x8000;
     mUnk_808.mUnk_0c = 0x6000;
     mUnk_7dc |= 0x80;
@@ -125,8 +125,8 @@ void CFieldNpc::func_v2(s32 a1) {
     CFieldContext *v2;
 
     CFieldActor::func_v2(a1);
-    v1 = GetPosition()->mUnk_04;
-    mUnk_81c.mUnk_08.mUnk_00 = GetPosition()->mUnk_00 - 0x8000;
+    v1 = GetPosition()->mY;
+    mUnk_81c.mUnk_08.mUnk_00 = GetPosition()->mX - 0x8000;
     mUnk_81c.mUnk_08.mUnk_04 = v1 - 0x8000;
     mUnk_81c.mUnk_08.mUnk_08 = 0x10000;
     mUnk_81c.mUnk_08.mUnk_0c = 0x10000;
@@ -135,11 +135,11 @@ void CFieldNpc::func_v2(s32 a1) {
     if (v2->mUnk_1f14 != 1) {
         return;
     }
-    Unk020031ac p = v2->mUnk_b0.mUnk_70;
-    if (AbsValue(p.mUnk_00 - GetPosition()->mUnk_00) >= 0xc0000) {
+    Vec2 p = v2->mUnk_b0.mUnk_70;
+    if (AbsValue(p.mX - GetPosition()->mX) >= 0xc0000) {
         return;
     }
-    if (AbsValue(p.mUnk_04 - GetPosition()->mUnk_04) >= 0xa0000) {
+    if (AbsValue(p.mY - GetPosition()->mY) >= 0xa0000) {
         return;
     }
     data_ov002_021298b0.func_ov002_020ec880(&mUnk_808, 1);
@@ -160,8 +160,8 @@ void CFieldNpc::func_ov002_02106158(s32 a1, s32 a2, s16 a3, s16 a4) {
     mUnk_804 = 0;
 }
 
-static inline BOOL func_ov002_021061a4_inline(s32 a, s32 b, s32 c, s32 d, const struct Unk020031ac &e) {
-    if (e.mUnk_00 >= a && e.mUnk_00 < a + c && e.mUnk_04 >= b && e.mUnk_04 < b + d) {
+static inline BOOL func_ov002_021061a4_inline(s32 a, s32 b, s32 c, s32 d, const struct Vec2 &e) {
+    if (e.mX >= a && e.mX < a + c && e.mY >= b && e.mY < b + d) {
         return TRUE;
     }
     return FALSE;
@@ -174,8 +174,8 @@ s32 CFieldNpc::func_v0(s32 a1, s32 a2) {
     s32 v4;
 
     GetPosition();
-    v1 = GetPosition()->mUnk_00 + (mUnk_7fc << 0xc);
-    v2 = GetPosition()->mUnk_04 + (mUnk_7fe << 0xc);
+    v1 = GetPosition()->mX + (mUnk_7fc << 0xc);
+    v2 = GetPosition()->mY + (mUnk_7fe << 0xc);
     v3 = mUnk_800 << 0xc;
     v4 = mUnk_802 << 0xc;
     return func_ov002_021061a4_inline(v1, v2, v3, v4, Unk020031acB(a1, a2));
@@ -185,13 +185,13 @@ s32 CFieldNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0) {
         if ((a1->func_v11(-1)->mUnk_7f4 == 0 || a1->func_v11(-1)->mUnk_7f4 == 1 || a1->func_v11(-1)->mUnk_7f4 == 2) &&
             (a1->func_v11(-1)->mUnk_83c < 0 || a1->func_v11(-1)->mUnk_870 == 0)) {
-            struct Unk020031ac v1;
+            struct Vec2 v1;
             struct UnkS32x4 v3;
             struct UnkS32x4 v2;
 
             WorldToScreen(&a1->mUnk_b0.mUnk_00.mPos, GetPosition(), &v1);
-            v3.mUnk_00 = v1.mUnk_00 + (mUnk_7fc << 0xc);
-            v3.mUnk_04 = v1.mUnk_04 + (mUnk_7fe << 0xc);
+            v3.mUnk_00 = v1.mX + (mUnk_7fc << 0xc);
+            v3.mUnk_04 = v1.mY + (mUnk_7fe << 0xc);
             v3.mUnk_08 = mUnk_800 << 0xc;
             v3.mUnk_0c = mUnk_802 << 0xc;
             v2.mUnk_00 = 0x10000;

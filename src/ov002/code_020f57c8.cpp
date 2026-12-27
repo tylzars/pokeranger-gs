@@ -36,10 +36,10 @@ s32 CFieldTargetObjectFallIcicle::func_v30(s32 a1) {
 
 void CFieldTargetObjectFallIcicle::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
 
-static inline void sub020f5834(Unk020031ac &p, CActor *a) {
-    Unk020031ac *q = a->GetPosition();
-    p.mUnk_00 -= q->mUnk_00;
-    p.mUnk_04 -= q->mUnk_04;
+static inline void sub020f5834(Vec2 &p, CActor *a) {
+    Vec2 *q = a->GetPosition();
+    p.mX -= q->mX;
+    p.mY -= q->mY;
 }
 
 static inline s32 func_ov002_020f5834_inline(CFieldContext *c) {
@@ -52,16 +52,16 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager
     s32 v19;
     s32 v18;
     s32 v17;
-    Unk020031ac *v16;
+    Vec2 *v16;
     s32 v15;
     s32 v13;
     s32 v12;
-    Unk020031ac *v11;
+    Vec2 *v11;
     CFieldPlayer *v9;
     s32 v8;
-    Unk020031ac *v7;
+    Vec2 *v7;
     CFieldPlayer *v6;
-    Unk020031ac *v5;
+    Vec2 *v5;
     u32 v4;
     u32 v3;
     s32 v2;
@@ -78,7 +78,7 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager
                 v5 = GetPosition();
                 v6 = p1->func_v11(-1);
                 v7 = v6->GetPosition();
-                if (ComputeApproxLength(v7->mUnk_00 - v5->mUnk_00, v7->mUnk_04 - v5->mUnk_04) <= mUnk_86c << 0xc) {
+                if (ComputeApproxLength(v7->mX - v5->mX, v7->mY - v5->mY) <= mUnk_86c << 0xc) {
                     mUnk_924 = 0;
                     mUnk_928 = 1;
                     mHeightMotion.mBaseHeight = mUnk_864 << 0xc;
@@ -108,15 +108,15 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager
     if (v9->mUnk_83c == 1 && v9->mUnk_840 != 0) {
         return;
     }
-    Unk020031ac p = *p1->func_v11(-1)->GetPosition();
+    Vec2 p = *p1->func_v11(-1)->GetPosition();
     sub020f5834(p, this);
-    v19 = ComputeApproxLength(p.mUnk_00, p.mUnk_04);
+    v19 = ComputeApproxLength(p.mX, p.mY);
     struct UnkS32x4 r = mUnk_818.mUnk_08;
     if (v19 > r.mUnk_08 >> 1) {
         return;
     }
     v20 = p1->func_v11(-1);
-    if (v20->func_v34(p.mUnk_00, p.mUnk_04, 0x14, 5, 0x1e, 0x10) == 0) {
+    if (v20->func_v34(p.mX, p.mY, 0x14, 5, 0x1e, 0x10) == 0) {
         return;
     }
     func_ov002_020ee218(0x1d);

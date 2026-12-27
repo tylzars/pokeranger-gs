@@ -92,17 +92,17 @@ CFieldUpperNormal::~CFieldUpperNormal() {
 }
 
 void CFieldUpperNormal::func_v2() {
-    Unk020031ac *v3;
+    Vec2 *v3;
 
     v3 = data_ov002_021260e0->func_v11(-1)->GetPosition();
-    func_v17(v3->mUnk_00 >> 0xf, v3->mUnk_04 >> 0xf);
+    func_v17(v3->mX >> 0xf, v3->mY >> 0xf);
 }
 
 void CFieldUpperNormal::func_v3() {
     func_v14();
 }
 
-struct Unk020031ac data_ov002_021247b4 = {0x42, 0xad};
+struct Vec2 data_ov002_021247b4 = {0x42, 0xad};
 
 void CFieldUpperNormal::func_v14() {
     GXS_SetGraphicsMode(0);
@@ -286,14 +286,14 @@ void CFieldUpperNormal::func_ov002_021075b0(s32 a1, s32 a2, s32 a3) {
 
 s32 CFieldUpperNormal::func_v7() {
     CFieldContext *v1;
-    Unk020031ac *v3;
+    Vec2 *v3;
     s32 v4;
 
     v1 = data_ov002_021260e0;
     if (mUnk_2404 != 0) {
         v3 = v1->func_v11(-1)->GetPosition();
         v4 = func_ov002_02108184();
-        func_ov002_021075b0((v3->mUnk_00 >> 0xc) / v4, (v3->mUnk_04 >> 0xc) / v4, v4);
+        func_ov002_021075b0((v3->mX >> 0xc) / v4, (v3->mY >> 0xc) / v4, v4);
     }
     mUnk_08.Update(0x1000);
     func_ov002_02107f5c();
@@ -344,8 +344,8 @@ void CFieldUpperNormal::func_v16() {
     s32 v1;
     s32 v2;
 
-    v1 = data_ov002_021247b4.mUnk_04;
-    v2 = data_ov002_021247b4.mUnk_00;
+    v1 = data_ov002_021247b4.mY;
+    v2 = data_ov002_021247b4.mX;
     mUnk_08.SetButtonVisible(1, 0xa, 1);
     mUnk_08.SetComponentPosition(1, 0xa, v1, v2);
 }
@@ -626,8 +626,8 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
                     continue;
             }
             v15 = (CMenuButton *) v2->FindComponent(sp10[v10]);
-            s32 x = v12->GetPosition()->mUnk_00;
-            s32 y = v12->GetPosition()->mUnk_04;
+            s32 x = v12->GetPosition()->mX;
+            s32 y = v12->GetPosition()->mY;
             v17 = (x >> 0xc) / v7 + 8 - mUnk_23ec;
             v17 += v3->mX;
             v18 = (y >> 0xc) / v7 + 8 - mUnk_23f0;

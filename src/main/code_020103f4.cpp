@@ -57,17 +57,17 @@ void CActor::func_v2(s32 frames) {
     s32 animSpeed;
     s32 framesFx;
 
-    struct Unk020031ac oldPosition = mMover.mPosition;
+    struct Vec2 oldPosition = mMover.mPosition;
     if (mMover.mMoveKind != MOVER_KIND_NONE) {
         mMover.AdvanceMove(frames);
     }
-    deltaX = mMover.mPosition.mUnk_00 - oldPosition.mUnk_00;
-    deltaY = mMover.mPosition.mUnk_04 - oldPosition.mUnk_04;
+    deltaX = mMover.mPosition.mX - oldPosition.mX;
+    deltaY = mMover.mPosition.mY - oldPosition.mY;
     if (deltaX != 0 || deltaY != 0) {
         angle = FX_Atan2Idx(deltaY, deltaX);
-        mMoveDirection.mUnk_00 = FX_SinCosTable_[(angle >> 4 << 1) + 1];
+        mMoveDirection.mX = FX_SinCosTable_[(angle >> 4 << 1) + 1];
         sin = FX_SinCosTable_[angle >> 4 << 1];
-        mMoveDirection.mUnk_04 = sin;
+        mMoveDirection.mY = sin;
         if (mFacingMode == 1) {
             facing = mFacingAngle;
             if (angle != facing) {
@@ -91,7 +91,7 @@ void CActor::func_v2(s32 frames) {
             }
         }
     } else {
-        mMoveDirection.mUnk_00 = mMoveDirection.mUnk_04 = 0;
+        mMoveDirection.mX = mMoveDirection.mY = 0;
     }
     if (mFacingMode == 2 && (target = mFacingTarget)) {
         SetFacingToPoint(target->GetPosition());
@@ -105,7 +105,7 @@ void CActor::func_v2(s32 frames) {
     mElapsedFrames = frames;
 }
 
-Unk020031ac *CActor::GetPosition() {
+Vec2 *CActor::GetPosition() {
     return &mMover.mPosition;
 }
 
@@ -137,7 +137,7 @@ s32 CActor::GetSortKey() {
     if (mUsesFixedSortKey != 0) {
         return mFixedSortKey;
     }
-    return mSortOffsetY + (GetPosition()->mUnk_04 >> 0xc);
+    return mSortOffsetY + (GetPosition()->mY >> 0xc);
 }
 
 static inline CActorDLCell *GetFrame(struct ActorCellBank *a, s32 i) {
@@ -154,7 +154,7 @@ static inline s32 func_0201071c_inline(CActor *a0) {
 
 void CActor::func_v3() {
     struct ActorCellBank *bank;
-    Unk020031ac *position;
+    Vec2 *position;
     s32 cellIndex;
     CActorDLCell *cell;
     ActorData *data;
@@ -184,8 +184,8 @@ void CActor::func_v3() {
                 return;
             }
             position = (GetPosition());
-            s32 x = (position->mUnk_00 + mAnimPlayer.mOffset.mUnk_00) >> 0xc;
-            s32 y = (position->mUnk_04 + mAnimPlayer.mOffset.mUnk_04 -
+            s32 x = (position->mX + mAnimPlayer.mOffset.mX) >> 0xc;
+            s32 y = (position->mY + mAnimPlayer.mOffset.mY -
                      (mHeightMotion.mBaseHeight + mHeightMotion.mOffset + func_0201071c_inline(this))) >>
                     0xc;
             mDrawImp.UpdateDrawParams(x, y, GetSortKey(), cell, plainCell, mElapsedFrames);
@@ -260,15 +260,15 @@ void CActor::SetFacingAngle(s32 angle) {
     mAnimPlayer.SetDirection(angle);
 }
 
-void CActor::SetFacingToPoint(Unk020031ac *point) {
-    Unk020031ac *position;
+void CActor::SetFacingToPoint(Vec2 *point) {
+    Vec2 *position;
     s32 deltaX;
     s32 deltaY;
     s32 angle;
 
     position = GetPosition();
-    deltaX = point->mUnk_00 - position->mUnk_00;
-    deltaY = point->mUnk_04 - position->mUnk_04;
+    deltaX = point->mX - position->mX;
+    deltaY = point->mY - position->mY;
     if (deltaX == 0 && deltaY == 0) {
         return;
     }
@@ -380,7 +380,7 @@ void CActor::Disable() {
     mEnabled = 0;
 }
 
-s32 CActor::CDrawImp::func_v2(s32 depth, struct Unk020031ac *unused) {
+s32 CActor::CDrawImp::func_v2(s32 depth, struct Vec2 *unused) {
     s32 flags;
     s32 oamCount;
     s32 depthCount;
@@ -760,14 +760,14 @@ s32 CActor::IsMoving() {
     return moving;
 }
 
-void CActor::StartMoveBySpeed(struct Unk020031ac *goal, s32 speed) {
+void CActor::StartMoveBySpeed(struct Vec2 *goal, s32 speed) {
     mMover.StartMoveBySpeed(goal, speed);
 }
 
 void CActor::SetPositionAndHeight(s32 x, s32 y, s32 height) {
     mMover.mMoveKind = MOVER_KIND_NONE;
-    mMover.mPosition.mUnk_00 = x;
-    mMover.mPosition.mUnk_04 = y;
+    mMover.mPosition.mX = x;
+    mMover.mPosition.mY = y;
     mMover.mMoveFrames = 0;
     mMover.mMoveFrameCount = 0;
     mHeightMotion.mBaseHeight = height;
@@ -775,22 +775,22 @@ void CActor::SetPositionAndHeight(s32 x, s32 y, s32 height) {
 
 void CActor::SetPositionXY(s32 x, s32 y) {
     mMover.mMoveKind = MOVER_KIND_NONE;
-    mMover.mPosition.mUnk_00 = x;
-    mMover.mPosition.mUnk_04 = y;
+    mMover.mPosition.mX = x;
+    mMover.mPosition.mY = y;
     mMover.mMoveFrames = 0;
     mMover.mMoveFrameCount = 0;
 }
 
-void CActor::SetPosition(Unk020031ac *position) {
+void CActor::SetPosition(Vec2 *position) {
     CActor *a0 = this;
     s32 x;
     s32 y;
 
-    y = position->mUnk_04;
-    x = position->mUnk_00;
+    y = position->mY;
+    x = position->mX;
     a0->mMover.mMoveKind = MOVER_KIND_NONE;
-    a0->mMover.mPosition.mUnk_00 = x;
-    a0->mMover.mPosition.mUnk_04 = y;
+    a0->mMover.mPosition.mX = x;
+    a0->mMover.mPosition.mY = y;
     a0->mMover.mMoveFrames = 0;
     a0->mMover.mMoveFrameCount = 0;
 }

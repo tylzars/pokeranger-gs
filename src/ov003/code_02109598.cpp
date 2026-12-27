@@ -209,14 +209,14 @@ void CSkyCaptureAddBrowserState::func_v4() {
 
 void CSkyCaptureAddBrowserState::func_v3() {
     COBJText *v1;
-    struct Unk020031ac sp0;
+    struct Vec2 sp0;
     OamBuffer *pD = gScreenOamBuffers;
 
     if (mUnk_10 == 0) {
         return;
     }
-    sp0.mUnk_00 = 0x78000;
-    sp0.mUnk_04 = 0x10000;
+    sp0.mX = 0x78000;
+    sp0.mY = 0x10000;
     mUnk_90->DrawToOamBuffer(reg_GX_DISPCNT & 0x300010, pD, &sp0);
     v1 = mUnk_94;
     v1->ArrangeBox(0);

@@ -11,7 +11,7 @@ struct SpotOffset;
 struct RunawaySpots;
 class CMapPlacementDataLayerRunawayPoint;
 
-struct Unk020031ac;
+struct Vec2;
 struct RunawaySpots {
     /* 00 */ BOOL mIsTaken[9];
 };
@@ -50,11 +50,11 @@ public:
     }
     virtual BOOL LoadData(u8 *a1);
     virtual void Release();
-    BOOL ComputeTilePosition(struct Unk020031ac *a1, struct UnkS16x2 *a2);
+    BOOL ComputeTilePosition(struct Vec2 *a1, struct UnkS16x2 *a2);
     s32 GetTileIndex(struct UnkS16x2 *a1);
     s32 GetTile(s32 a1);
-    s32 GetTileIndexAtPosition(struct Unk020031ac *a1);
-    BOOL IsSquareBlocked(Unk020031ac a1, s32 a2, s32 a3);
+    s32 GetTileIndexAtPosition(struct Vec2 *a1);
+    BOOL IsSquareBlocked(Vec2 a1, s32 a2, s32 a3);
 
     /* 08 */ s32 mWidth;
     /* 0c */ s32 mHeight;

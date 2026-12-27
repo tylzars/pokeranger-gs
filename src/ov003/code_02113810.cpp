@@ -72,13 +72,13 @@ s32 CSkyUpperEventFlight::func_v5() {
             mUnk_174[0].mUnk_00 = 1;
             setup02113940(&mUnk_174[0].mUnk_04, &mUnk_0c[0]);
             CSkyContext *data = data_ov003_02123148;
-            Unk020031ac pos = data->mUnk_2308;
+            Vec2 pos = data->mUnk_2308;
             mUnk_174[0].mUnk_8c = pos;
             for (s32 i = 0; i < 4; i++) {
                 setup02113940(&mUnk_174[i + 3].mUnk_04, &mUnk_0c[2]);
-                Unk020031ac next = data->mUnk_2310[i];
+                Vec2 next = data->mUnk_2310[i];
                 mUnk_174[i + 3].mUnk_8c = next;
-                if (mUnk_174[i + 3].mUnk_8c.mUnk_00 > 0) {
+                if (mUnk_174[i + 3].mUnk_8c.mX > 0) {
                     mUnk_174[i + 3].mUnk_00 = 1;
                 }
             }

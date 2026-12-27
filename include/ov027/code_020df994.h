@@ -239,7 +239,7 @@ struct Unkov027_020dfe50 {
     void func_ov027_020e4984(s32 a1, struct Unkov027_020e3a00E a2);
     struct Unkov027_020dfe50 *func_ov027_020e4a28();
     struct Unkov027_020dfe50 *func_ov027_020e5234();
-    void func_ov027_020df91c(struct Unk020031ac *a1, struct Unkov027_020df91cC a2);
+    void func_ov027_020df91c(struct Vec2 *a1, struct Unkov027_020df91cC a2);
 
     void func_ov027_020dfe50_inline() {
         func_ov027_020dfe50(1, Unkov027_020dfe50C());

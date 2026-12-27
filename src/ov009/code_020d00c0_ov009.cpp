@@ -285,17 +285,17 @@ void CDictionaryScene::func_ov009_020d0bdc(s32 a1, s32 a2) {
 }
 
 void CDictionaryScene::func_ov009_020d0c64() {
-    struct Unk020031ac *p;
+    struct Vec2 *p;
 
     for (;;) {
         p = mUnk_20.GetScrollRowToRedraw();
         if (!p) {
             return;
         }
-        func_ov009_020d0b1c(p->mUnk_00, p->mUnk_04);
-        func_ov009_020d0bdc(p->mUnk_00, p->mUnk_04);
-        p->mUnk_00 = -1;
-        p->mUnk_04 = -1;
+        func_ov009_020d0b1c(p->mX, p->mY);
+        func_ov009_020d0bdc(p->mX, p->mY);
+        p->mX = -1;
+        p->mY = -1;
     }
 }
 

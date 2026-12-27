@@ -3,54 +3,54 @@
 #include "types.h"
 #include "main/code_02025fc4.h"
 
-struct Unk0202cadcB;
+struct LenzFlareWork;
 struct Unk0202c210Z;
-struct Unk0209bdb8;
+struct AlphaRampPreset;
 class CEnvEffectLenzFlare;
 
 struct Unk0202c210Z {
     /* 0 */ s32 mUnk_00[3];
 };
 
-struct Unk0202cadcE {
-    /* 00 */ Vec3 mUnk_00;
+struct LenzFlareSprite {
+    /* 00 */ Vec3 mPosition;
     /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
+    /* 18 */ u16 mAlpha;
+    /* 1a */ u16 mColor;
     /* 1c */ u8 pad_1c[0x8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
+    /* 24 */ s32 mMaterialIndex;
+    /* 28 */ s32 mPolygonId;
+    /* 2c */ s32 mX;
+    /* 30 */ s32 mY;
+    /* 34 */ s32 mScale;
     /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+    /* 3c */ s32 mBaseScale;
     /* 40 */ u8 pad_40[0x8];
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ struct Unk020305c4B mUnk_50;
-    /* 90 */ struct AlphaRamp mUnk_90;
+    /* 48 */ s32 mBaseDistance;
+    /* 4c */ s32 mDistance;
+    /* 50 */ struct ScaleAnim mScaleAnim;
+    /* 90 */ struct AlphaRamp mFade;
 };
 
-struct Unk0202cadcB {
+struct LenzFlareWork {
     /* 000 */ u16 mUnk_00;
     /* 002 */ u16 mUnk_02;
     /* 004 */ u16 mUnk_04;
     /* 006 */ u8 pad_06[0x2];
-    /* 008 */ struct Unk0202cadcE mUnk_08[11];
+    /* 008 */ struct LenzFlareSprite mSprites[11];
     /* 6bc */ u8 pad_6bc[0x2];
-    /* 6be */ u16 mUnk_6be;
-    /* 6c0 */ u16 mUnk_6c0;
-    /* 6c2 */ u16 mUnk_6c2;
+    /* 6be */ u16 mDimLevel;
+    /* 6c0 */ u16 mHiddenFrames;
+    /* 6c2 */ u16 mAlphaLimit;
     /* 6c4 */ u16 mUnk_6c4;
 };
 
-struct Unk0209bdb8 {
-    /* 0 */ u16 mUnk_00;
+struct AlphaRampPreset {
+    /* 0 */ u16 mMode;
     /* 2 */ u8 pad_02[0x2];
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
+    /* 4 */ s16 mLevel;
+    /* 6 */ s16 mLevelPerFrame;
+    /* 8 */ s16 mGoalLevel;
 };
 
 extern "C" s32 MTX_Identity43_(void *a0, ...);

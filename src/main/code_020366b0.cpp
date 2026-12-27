@@ -33,16 +33,16 @@
 #include "main/code_0202bfd0.h"
 #include "fx_mtx44.h"
 
-const struct Unk0209bdb8 gRecollectionAlphaRamps[2] = {{4, {0, 0}, 0x1000, -64, 0}, {3, {0, 0}, 0, 0x40, 0x1000}};
+const struct AlphaRampPreset gRecollectionAlphaRamps[2] = {{4, {0, 0}, 0x1000, -64, 0}, {3, {0, 0}, 0, 0x40, 0x1000}};
 
-const struct Unk0209bdd8 gRecollectionScaleAnims[2] = {
+const struct ScaleAnimPreset gRecollectionScaleAnims[2] = {
     {0x1400, 0x1400, 0xc, 0xc, 0x1400, 0x1000, 0x1400, 0x1000, 0, 0},
     {0x1000, 0x1000, 0xc, 0xc, 0x1400, 0x1000, 0x1400, 0x1000, 0, 0}};
 
 CEnvEvRecollection::CEnvEvRecollection() {}
 
-extern const struct Unk0209bdb8 gRecollectionAlphaRamps[2];
-extern const struct Unk0209bdd8 gRecollectionScaleAnims[2];
+extern const struct AlphaRampPreset gRecollectionAlphaRamps[2];
+extern const struct ScaleAnimPreset gRecollectionScaleAnims[2];
 
 void CEnvEvRecollection::Setup(void *data) {
     struct Unk02033dd8B *setup = (struct Unk02033dd8B *) data;
@@ -69,9 +69,9 @@ void CEnvEvRecollection::Setup(void *data) {
     mScaleX = setup->mUnk_2c;
     mScaleY = setup->mUnk_30;
     while (i < 2) {
-        func_02030dc8(&gRecollectionAlphaRamps[i], &mAlphaRamps[i]);
-        func_02030620(&gRecollectionScaleAnims[i], &mScaleAnims[i]);
-        mScaleAnims[i].mUnk_00.mUnk_00 = 1;
+        InitAlphaRamp(&gRecollectionAlphaRamps[i], &mAlphaRamps[i]);
+        InitScaleAnimFromPreset(&gRecollectionScaleAnims[i], &mScaleAnims[i]);
+        mScaleAnims[i].mValues.mIsPingPong = 1;
         mAlphaRampFrames[i] = 0;
         mScaleAnimFrames[i] = 0;
         i++;
@@ -82,12 +82,12 @@ void CEnvEvRecollection::Advance() {
     s32 i __attribute__((aligned(4))) = 0;
 
     while (i < 2) {
-        if (mAlphaRamps[i].func_02030e3c(0) == 1) {
+        if (mAlphaRamps[i].Advance(0) == 1) {
             mAlphaRampFrames[i] = 0;
         } else {
             mAlphaRampFrames[i]++;
         }
-        if (mScaleAnims[i].func_020307c4(1) == 1) {
+        if (mScaleAnims[i].AdvanceUniform(1) == 1) {
             mScaleAnimFrames[i] = 0;
         } else {
             mScaleAnimFrames[i]++;
@@ -121,14 +121,14 @@ void CEnvEvRecollection::func_v3(IDrawableListener *listener) {
         G3_MtxMode(1);
         s32 halfWidth __attribute__((aligned(4))) = 0x80000;
         s32 halfHeight = 0x60000;
-        scaledHalfWidth = FX_Mul(halfWidth, mScaleAnims[i].mUnk_00.mUnk_0c);
+        scaledHalfWidth = FX_Mul(halfWidth, mScaleAnims[i].mValues.mScaleX);
         s32 dx = -(scaledHalfWidth >> 0xc);
-        scaledHalfHeight = FX_Mul(halfHeight, mScaleAnims[i].mUnk_00.mUnk_10);
+        scaledHalfHeight = FX_Mul(halfHeight, mScaleAnims[i].mValues.mScaleY);
         s32 dy = -(scaledHalfHeight >> 0xc);
         G3_Translate(0x80, 0x60, 0);
         G3_Translate(dx, dy, 0);
-        layerScaleY = mScaleAnims[i].mUnk_00.mUnk_10;
-        G3_Scale(mScaleAnims[i].mUnk_00.mUnk_0c, layerScaleY, 0x1000);
+        layerScaleY = mScaleAnims[i].mValues.mScaleY;
+        G3_Scale(mScaleAnims[i].mValues.mScaleX, layerScaleY, 0x1000);
         MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
         G3_PopMtx(1);
         i++;
@@ -144,7 +144,7 @@ void CEnvEvRecollection::func_v3(IDrawableListener *listener) {
 
 void CEnvEvRecollection::Stop() {}
 
-s32 CEnvEvRecollection::func_v2(s32 depth, struct Unk020031ac *position) {
+s32 CEnvEvRecollection::func_v2(s32 depth, struct Vec2 *position) {
     CEnvEffectBase::func_v2(depth, position);
 }
 

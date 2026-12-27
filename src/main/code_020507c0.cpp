@@ -193,9 +193,9 @@ void CActorEffect::func_02050c00(s32 a1) {
     }
     if ((u32) ((mUnk_1e6 + 0xff) & 0xff) <= 2) {
         CActor::func_v2(a1);
-        mUnk_218 = GetPosition()->mUnk_00;
+        mUnk_218 = GetPosition()->mX;
         v12 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
-        mUnk_21c = GetPosition()->mUnk_04 - v12;
+        mUnk_21c = GetPosition()->mY - v12;
     }
     func_02050f2c();
     func_v25(a1);
@@ -278,15 +278,15 @@ static inline BOOL func_0205103c_inline2(CActorEffect *a) {
 
 static inline void func_0205103c_inline3(CActorEffect *a, u16 b, s32 c) {
     s32 d = FX_CosIdx(b);
-    a->mUnk_210.mUnk_00 = a->mUnk_208.mUnk_00 + FX_Mul(d, c);
+    a->mUnk_210.mX = a->mUnk_208.mX + FX_Mul(d, c);
     d = FX_SinIdx(b);
-    a->mUnk_210.mUnk_04 = a->mUnk_208.mUnk_04 + FX_Mul(d, c);
+    a->mUnk_210.mY = a->mUnk_208.mY + FX_Mul(d, c);
 }
 
 static inline void func_0205103c_inline4(CActorEffect *a, CActorEffect *b, u16 c, s32 d) {
     s32 e = FX_CosIdx(c);
     s32 f = func_0205103c_inline5(c);
-    a->SetPositionXY(b->mUnk_200.mUnk_00 + FX_Mul(e, d), b->mUnk_200.mUnk_04 + FX_Mul(f, d));
+    a->SetPositionXY(b->mUnk_200.mX + FX_Mul(e, d), b->mUnk_200.mY + FX_Mul(f, d));
 }
 
 void CActorEffect::func_v25(s32 a1) {
@@ -344,9 +344,9 @@ void CActorEffect::func_v25(s32 a1) {
             struct Unk0205103cF *b = &a->mUnk_224.mUnk_00_11;
             b->mUnk_04 += b->mUnk_08;
             s32 c = FX_CosIdx(b->mUnk_0c);
-            a->mUnk_200.mUnk_00 += FX_Mul(c, a->mUnk_1f0);
+            a->mUnk_200.mX += FX_Mul(c, a->mUnk_1f0);
             c = FX_SinIdx(b->mUnk_0c);
-            a->mUnk_200.mUnk_04 += FX_Mul(c, a->mUnk_1f0);
+            a->mUnk_200.mY += FX_Mul(c, a->mUnk_1f0);
             a->mUnk_1ea += b->mUnk_0e;
             c = func_0205103c_inline5(a->mUnk_1ea);
             func_0205103c_inline4(this, a, b->mUnk_0c + 0x4000, FX_Mul(c, b->mUnk_04));
@@ -653,9 +653,9 @@ static inline void func_02051c24_inline(CActorEffect *a0, const u16 &a1) {
 }
 
 void CActorEffect::func_02051c24() {
-    Unk020031ac b24;
-    Unk020031ac b16;
-    Unk020031ac b8;
+    Vec2 b24;
+    Vec2 b16;
+    Vec2 b8;
 
     mUnk_1f0 = 0;
     switch (mUnk_242) {
@@ -668,10 +668,10 @@ void CActorEffect::func_02051c24() {
         }
         case 2: {
             UnkStruct_020507c0C *v1 = &mUnk_224.mUnk_00_2;
-            s32 v2 = v1->mUnk_04.mUnk_00;
-            s32 v3 = v1->mUnk_04.mUnk_04;
-            b24.mUnk_00 = v2;
-            b24.mUnk_04 = v3;
+            s32 v2 = v1->mUnk_04.mX;
+            s32 v3 = v1->mUnk_04.mY;
+            b24.mX = v2;
+            b24.mY = v3;
             StartMoveBySpeed(&b24, v1->mUnk_00);
             func_02051c24_inline(this, v1->mUnk_0c);
             mUnk_1f0 = v1->mUnk_00;
@@ -704,8 +704,8 @@ void CActorEffect::func_02051c24() {
             SetPositionXY(v1->mUnk_00 - v1->mUnk_08, v1->mUnk_04);
             u16 v2 = v1->mUnk_10;
             s32 v3 = v1->mUnk_04;
-            b8.mUnk_00 = v1->mUnk_00;
-            b8.mUnk_04 = v3;
+            b8.mX = v1->mUnk_00;
+            b8.mY = v3;
             mMover.StartMoveByFrames(&b8, v2);
             mHeightMotion.StartFall(v1->mUnk_0c, v1->mUnk_10);
             break;
@@ -723,14 +723,14 @@ void CActorEffect::func_02051c24() {
             UnkStruct_020507c0G *v1 = &mUnk_224.mUnk_00_6;
             mUnk_1fc = v1->mUnk_08;
             s32 v2 = v1->mUnk_04;
-            b16.mUnk_00 = v1->mUnk_00;
-            b16.mUnk_04 = v2;
+            b16.mX = v1->mUnk_00;
+            b16.mY = v2;
             mMover.StartEllipseMove(&b16, mUnk_1fc, FX_Mul(mUnk_1fc, v1->mUnk_14), v1->mUnk_18, v1->mUnk_1a);
             break;
         }
         case 10:
-            mUnk_200.mUnk_00 = GetPosition()->mUnk_00;
-            mUnk_200.mUnk_04 = GetPosition()->mUnk_04;
+            mUnk_200.mX = GetPosition()->mX;
+            mUnk_200.mY = GetPosition()->mY;
             mUnk_1f0 = mUnk_224.mUnk_00;
             break;
     }
@@ -754,7 +754,7 @@ void CActorEffect::func_0205209c() {
 void CActorEffect::func_v24() {
     s32 v1;
 
-    mUnk_218 = GetPosition()->mUnk_00;
+    mUnk_218 = GetPosition()->mX;
     v1 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
-    mUnk_21c = GetPosition()->mUnk_04 - v1;
+    mUnk_21c = GetPosition()->mY - v1;
 }

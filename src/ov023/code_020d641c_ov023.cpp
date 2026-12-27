@@ -86,9 +86,9 @@ void CWaterPlayer::func_v2(s32 a1) {
     }
     func_ov023_020d6c0c();
     CWaterActor::func_v2(a1);
-    mUnk_1dc.mUnk_00 = mUnk_1e8 + GetPosition()->mUnk_00;
+    mUnk_1dc.mUnk_00 = mUnk_1e8 + GetPosition()->mX;
     v4 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
-    s32 ty = mUnk_1ec + GetPosition()->mUnk_04;
+    s32 ty = mUnk_1ec + GetPosition()->mY;
     mUnk_1dc.mUnk_04 = ty + v4;
     func_ov023_020d7030();
     v1 = &mUnk_340;
@@ -107,7 +107,7 @@ void CWaterPlayer::func_v2(s32 a1) {
         mUnk_918.func_ov023_020d75f4(1);
     }
     if (mUnk_1d8 & 0x400000) {
-        Unk020031ac v3 = *GetPosition();
+        Vec2 v3 = *GetPosition();
         gEnvEffectManage.SetSlotPosition(0x1e, mUnk_950, &v3);
     }
 }
@@ -126,18 +126,18 @@ void CWaterPlayer::func_v3() {
     mUnk_918.func_ov023_020d76e4();
 }
 
-static inline s32 func_ov023_020d69ec_distance(const struct Unk020031ac *a, const Unk020031ac *b) {
-    return a->mUnk_00 - b->mUnk_00;
+static inline s32 func_ov023_020d69ec_distance(const struct Vec2 *a, const Vec2 *b) {
+    return a->mX - b->mX;
 }
 
 static inline void func_ov023_020d69ec_setPosition(CWaterPlayer *a0, s32 x, s32 y) {
     a0->mMover.mMoveKind = MOVER_KIND_INSTANT;
-    a0->mMover.mGoal.mUnk_00 = x;
-    a0->mMover.mGoal.mUnk_04 = y;
+    a0->mMover.mGoal.mX = x;
+    a0->mMover.mGoal.mY = y;
 }
 
-void CWaterPlayer::func_ov023_020d69ec(struct Unk020031ac *a1) {
-    Unk020031ac *v1;
+void CWaterPlayer::func_ov023_020d69ec(struct Vec2 *a1) {
+    Vec2 *v1;
     s32 v3;
     s32 v4;
     s32 v6;
@@ -150,7 +150,7 @@ void CWaterPlayer::func_ov023_020d69ec(struct Unk020031ac *a1) {
         v3 = mUnk_738;
         v4 = mUnk_718;
     } else {
-        v3 = v1->mUnk_04;
+        v3 = v1->mY;
         v4 = mUnk_720;
     }
     v3 += v4;
@@ -159,7 +159,7 @@ void CWaterPlayer::func_ov023_020d69ec(struct Unk020031ac *a1) {
     if ((v2 < 0 ? -v2 : v2) >= v7 / 2) {
         v6 = v2 <= 0 ? -v7 : v7;
     }
-    func_ov023_020d69ec_setPosition(this, v1->mUnk_00 + v6, v3);
+    func_ov023_020d69ec_setPosition(this, v1->mX + v6, v3);
 }
 
 s32 CWaterPlayer::func_ov023_020d6a74() {
@@ -207,10 +207,10 @@ s32 CWaterPlayer::func_ov023_020d6a74() {
         }
         mUnk_718 = 0;
         v7 = mUnk_738;
-        v8 = GetPosition()->mUnk_00;
+        v8 = GetPosition()->mX;
         mMover.mMoveKind = MOVER_KIND_INSTANT;
-        mMover.mGoal.mUnk_00 = v8;
-        mMover.mGoal.mUnk_04 = v7;
+        mMover.mGoal.mX = v8;
+        mMover.mGoal.mY = v7;
     } else {
         v9 = v2 << 0xe;
         v10 = FX_CosIdx((u16) (v9 / 0x14));
@@ -218,27 +218,27 @@ s32 CWaterPlayer::func_ov023_020d6a74() {
         v12 = (s64) v10 * v11;
         mUnk_718 = (v12 + 0x800) >> 12;
         v14 = mUnk_738 + (mUnk_718);
-        v15 = GetPosition()->mUnk_00;
+        v15 = GetPosition()->mX;
         mMover.mMoveKind = MOVER_KIND_INSTANT;
-        mMover.mGoal.mUnk_00 = v15;
-        mMover.mGoal.mUnk_04 = v14;
+        mMover.mGoal.mX = v15;
+        mMover.mGoal.mY = v14;
     }
     return v1;
 }
 
 void CWaterPlayer::func_ov023_020d6c0c() {
-    Unk020031ac v1 = *GetPosition();
-    Unk020031ac v2 = mMover.mGoal;
+    Vec2 v1 = *GetPosition();
+    Vec2 v2 = mMover.mGoal;
     if (data_ov023_020d9470.mUnk_1860 != 0) {
-        if (v2.mUnk_00 > v1.mUnk_00) {
+        if (v2.mX > v1.mX) {
             SetFacingAngle(0xe000);
-        } else if (v2.mUnk_00 < v1.mUnk_00) {
+        } else if (v2.mX < v1.mX) {
             SetFacingAngle(0xa000);
         }
     } else {
-        if (v2.mUnk_00 > v1.mUnk_00) {
+        if (v2.mX > v1.mX) {
             SetFacingAngle(0x2000);
-        } else if (v2.mUnk_00 < v1.mUnk_00) {
+        } else if (v2.mX < v1.mX) {
             SetFacingAngle(0x6000);
         }
     }
@@ -264,7 +264,7 @@ s32 CWaterPlayer::func_ov023_020d6cc8(s32 a1, s32 a2) {
             mUnk_33c = 2;
             mUnk_724 = 0x14;
             mUnk_718 = 0;
-            mUnk_738 = GetPosition()->mUnk_04;
+            mUnk_738 = GetPosition()->mY;
             mUnk_1d8 |= 0x11800000;
             mUnk_914 = 0x46;
             func_ov023_020d70bc();
@@ -423,7 +423,7 @@ void CWaterPlayer::func_ov023_020d7254() {
 
 void CWaterPlayer::func_ov023_020d7280() {
     CWaterGauge *v1;
-    struct Unk020031ac *v2 __attribute__((aligned(4)));
+    struct Vec2 *v2 __attribute__((aligned(4)));
 
     v1 = &mUnk_918;
     v1->mUnk_0c |= 1;
@@ -431,8 +431,8 @@ void CWaterPlayer::func_ov023_020d7280() {
     EnvEffectParams sp0;
     sp0.mEffectId = 0x1e;
     v2 = (GetPosition());
-    sp0.mPosition.mUnk_00 = v2->mUnk_00;
-    sp0.mPosition.mUnk_04 = v2->mUnk_04;
+    sp0.mPosition.mUnk_00 = v2->mX;
+    sp0.mPosition.mUnk_04 = v2->mY;
     mUnk_950 = gEnvEffectManage.SpawnEffect(&sp0);
 }
 

@@ -11,16 +11,16 @@ class CFieldPlayerControl : public IFieldTouchInputListener, IFieldButtonInputLi
 public:
     CFieldPlayerControl() : mUnk_08(0) {
         mUnk_40 = 0;
-        mUnk_4c.mUnk_00 = 0;
-        mUnk_4c.mUnk_04 = 0;
+        mUnk_4c.mX = 0;
+        mUnk_4c.mY = 0;
         mUnk_5c = 0;
         mUnk_60 = 0;
         mUnk_64 = 0;
         mUnk_68 = 0;
         mUnk_70 = 0;
         mUnk_74 = 0;
-        mUnk_78.mUnk_00 = 0;
-        mUnk_78.mUnk_04 = 0;
+        mUnk_78.mX = 0;
+        mUnk_78.mY = 0;
         mUnk_10.mUnk_0c = 0x80000000;
         mUnk_10.mUnk_04 = this;
         mUnk_10.mUnk_10 = 1;
@@ -29,15 +29,15 @@ public:
     }
     void func_ov002_02101680();
     void func_ov002_02101b8c(CFieldContext *a1);
-    void func_ov002_02102c8c(BOOL a, CFieldContext *b, Unk020031ac *c, s32 d, s32 e);
-    void func_ov002_02102d74(BOOL a, CFieldContext *b, Unk020031ac *c, s32 d, s32 e);
-    void func_ov002_02102e44(BOOL a, CFieldContext *b, Unk020031ac *c, s32 d, s32 e, s32 f, s32 g);
-    void func_ov002_02102f0c(BOOL a, CFieldContext *b, Unk020031ac *c, s32 d, s32 e);
-    void func_ov002_021036ac(BOOL a, CFieldContext *b, Unk020031ac *c, s32 d, s32 e);
-    void func_ov002_02103b98(BOOL a, CFieldContext *b, Unk020031ac *c, s32 d, s32 e);
-    void func_ov002_02104334(BOOL a, CFieldContext *b, Unk020031ac *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
+    void func_ov002_02102c8c(BOOL a, CFieldContext *b, Vec2 *c, s32 d, s32 e);
+    void func_ov002_02102d74(BOOL a, CFieldContext *b, Vec2 *c, s32 d, s32 e);
+    void func_ov002_02102e44(BOOL a, CFieldContext *b, Vec2 *c, s32 d, s32 e, s32 f, s32 g);
+    void func_ov002_02102f0c(BOOL a, CFieldContext *b, Vec2 *c, s32 d, s32 e);
+    void func_ov002_021036ac(BOOL a, CFieldContext *b, Vec2 *c, s32 d, s32 e);
+    void func_ov002_02103b98(BOOL a, CFieldContext *b, Vec2 *c, s32 d, s32 e);
+    void func_ov002_02104334(BOOL a, CFieldContext *b, Vec2 *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
     void func_ov002_0210496c(CFieldContext *a);
-    void func_ov002_02104704(CFieldContext *a1, struct Unk020031ac *a2, s32 a3);
+    void func_ov002_02104704(CFieldContext *a1, struct Vec2 *a2, s32 a3);
     void func_ov002_02104cdc(class CFieldContext *a1);
     virtual s32 func_v0(s32 a1, s32 a2);
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
@@ -53,11 +53,11 @@ public:
     /* 0c */ struct UnkStruct_020d3894 *mUnk_0c;
     /* 10 */ CFieldTouchable mUnk_10;
     /* 24 */ CFieldButtonable mUnk_24;
-    /* 38 */ Unk020031ac mUnk_38;
+    /* 38 */ Vec2 mUnk_38;
     /* 40 */ s32 mUnk_40;
-    /* 44 */ Unk020031ac mUnk_44;
-    /* 4c */ struct Unk020031ac mUnk_4c;
-    /* 54 */ struct Unk020031ac mUnk_54;
+    /* 44 */ Vec2 mUnk_44;
+    /* 4c */ struct Vec2 mUnk_4c;
+    /* 54 */ struct Vec2 mUnk_54;
     /* 5c */ s32 mUnk_5c;
     /* 60 */ s32 mUnk_60;
     /* 64 */ s32 mUnk_64;
@@ -65,7 +65,7 @@ public:
     /* 6c */ s32 mUnk_6c;
     /* 70 */ s32 mUnk_70;
     /* 74 */ s32 mUnk_74;
-    /* 78 */ Unk020031ac mUnk_78;
+    /* 78 */ Vec2 mUnk_78;
 };
 
 extern struct UnkS32x7 data_ov002_021244c8[];

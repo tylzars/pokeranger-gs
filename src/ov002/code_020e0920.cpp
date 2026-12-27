@@ -42,7 +42,7 @@
 #include "ov002/code_02105bc4.h"
 #include "ov002/code_02105b6c.h"
 
-static inline BOOL func_ov002_020e0920_inline(CFieldContext *a0, Unk020031ac *a1) {
+static inline BOOL func_ov002_020e0920_inline(CFieldContext *a0, Vec2 *a1) {
     CFieldPlayer *v1 = a0->func_v11(-1);
     UnkStruct_020f8854 *v2 = a0->mUnk_1df4;
     return v2->func_ov002_020f88ac(a0->func_v11(-1)->GetPosition(), a1, v1->mUnk_800, 6, NULL, NULL, NULL, 1);
@@ -83,21 +83,21 @@ void CFieldGetoffPokemonState::func_v0(CFieldContext *a1) {
     data_020bd32c.func_0205c3a4_inline()->mUnk_2e = -1;
     a1->func_v11(-1)->mUnk_83c = -1;
     mUnk_64 = 0;
-    Unk020031ac b20 = *a1->func_v11(-1)->GetPosition();
-    b20.mUnk_00 += 0xa000;
-    b20.mUnk_04 -= 0xa000;
+    Vec2 b20 = *a1->func_v11(-1)->GetPosition();
+    b20.mX += 0xa000;
+    b20.mY -= 0xa000;
     if (func_ov002_020e0920_inline(a1, &b20)) {
         b20 = *a1->func_v11(-1)->GetPosition();
-        b20.mUnk_00 -= 0xa000;
-        b20.mUnk_04 -= 0xa000;
+        b20.mX -= 0xa000;
+        b20.mY -= 0xa000;
         if (func_ov002_020e0920_inline(a1, &b20)) {
             b20 = *a1->func_v11(-1)->GetPosition();
-            b20.mUnk_00 += 0xc000;
-            b20.mUnk_04 += 0x10000;
+            b20.mX += 0xc000;
+            b20.mY += 0x10000;
             if (func_ov002_020e0920_inline(a1, &b20)) {
                 b20 = *a1->func_v11(-1)->GetPosition();
-                b20.mUnk_00 -= 0xc000;
-                b20.mUnk_04 += 0x10000;
+                b20.mX -= 0xc000;
+                b20.mY += 0x10000;
                 if (func_ov002_020e0920_inline(a1, &b20)) {
                     mUnk_64 = 0;
                 } else {
@@ -126,10 +126,10 @@ static inline void func_ov002_020e0dc4_inline2(CActorManage *a, CFieldActor *b) 
 }
 
 static inline void func_ov002_020e0dc4_inline3(struct UnkStruct_020d3894 *a, s32 b, s32 c, s32 d) {
-    struct Unk020031ac v;
+    struct Vec2 v;
 
-    v.mUnk_00 = b;
-    v.mUnk_04 = c;
+    v.mX = b;
+    v.mY = c;
     a->func_ov002_020d3bb0(v, d);
 }
 
@@ -164,30 +164,30 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             mUnk_04 = 4;
             break;
         case 4:
-            if (a->mUnk_b0.mUnk_40.mUnk_00 == 0 && a->mUnk_b0.mUnk_40.mUnk_04 == 0) {
+            if (a->mUnk_b0.mUnk_40.mX == 0 && a->mUnk_b0.mUnk_40.mY == 0) {
                 mUnk_04 = 5;
             }
             break;
         case 5: {
             mUnk_10->Enable();
-            struct Unk020031ac w = *mUnk_10->GetPosition();
+            struct Vec2 w = *mUnk_10->GetPosition();
             switch (mUnk_64) {
                 case 0:
                 default:
-                    w.mUnk_00 += 0xa000;
-                    w.mUnk_04 -= 0xa000;
+                    w.mX += 0xa000;
+                    w.mY -= 0xa000;
                     break;
                 case 1:
-                    w.mUnk_00 -= 0xa000;
-                    w.mUnk_04 -= 0xa000;
+                    w.mX -= 0xa000;
+                    w.mY -= 0xa000;
                     break;
                 case 2:
-                    w.mUnk_00 += 0xc000;
-                    w.mUnk_04 += 0x10000;
+                    w.mX += 0xc000;
+                    w.mY += 0x10000;
                     break;
                 case 3:
-                    w.mUnk_00 -= 0xc000;
-                    w.mUnk_04 += 0x10000;
+                    w.mX -= 0xc000;
+                    w.mY += 0x10000;
                     break;
             }
             mUnk_10->StartMoveBySpeed(&w, 0x2000);

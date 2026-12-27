@@ -63,14 +63,14 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     s32 v1;
     s32 v2;
     CFieldPokemon *v3;
-    Unk020031ac *v4;
+    Vec2 *v4;
     CActor *v5;
     CActor *v6;
     s32 v7;
     CActor *v8;
     CActor *v9;
     CFieldPokemon *v10;
-    Unk020031ac *v11;
+    Vec2 *v11;
     CCommuDataManager *v12;
     s32 v13;
 
@@ -95,28 +95,28 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             v3 = mUnk_08;
             if (v3) {
                 v4 = v3->GetPosition();
-                mUnk_10.mUnk_0c = v4->mUnk_00;
-                mUnk_10.mUnk_10 = v4->mUnk_04;
-                mUnk_10.mUnk_04 = v4->mUnk_00;
-                mUnk_10.mUnk_08 = v4->mUnk_04;
+                mUnk_10.mUnk_0c = v4->mX;
+                mUnk_10.mUnk_10 = v4->mY;
+                mUnk_10.mUnk_04 = v4->mX;
+                mUnk_10.mUnk_08 = v4->mY;
                 mUnk_10.mUnk_04 = mUnk_10.mUnk_04 + 0x1000;
-                mUnk_10.mUnk_70.mStartX = v4->mUnk_00;
-                mUnk_10.mUnk_70.mStartY = v4->mUnk_04;
-                mUnk_10.mUnk_70.mEndX = v4->mUnk_00;
-                mUnk_10.mUnk_70.mEndY = v4->mUnk_04;
+                mUnk_10.mUnk_70.mStartX = v4->mX;
+                mUnk_10.mUnk_70.mStartY = v4->mY;
+                mUnk_10.mUnk_70.mEndX = v4->mX;
+                mUnk_10.mUnk_70.mEndY = v4->mY;
                 mUnk_10.mUnk_70.mUnk_0c = 1;
                 v5 = mUnk_10.mUnk_28;
                 if (v5) {
                     v5->Enable();
                     v6 = mUnk_10.mUnk_28;
-                    v6->SetPositionXY(v4->mUnk_00, v4->mUnk_04);
+                    v6->SetPositionXY(v4->mX, v4->mY);
                 }
                 for (v7 = 0; v7 < 0x11; v7++) {
                     v8 = mUnk_10.mUnk_2c[v7];
                     if (v8) {
                         v8->Enable();
                         v9 = mUnk_10.mUnk_2c[v7];
-                        v9->SetPositionXY(v4->mUnk_00, v4->mUnk_04);
+                        v9->SetPositionXY(v4->mX, v4->mY);
                     }
                 }
             }
@@ -125,8 +125,8 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             v10 = mUnk_08;
             if (v10) {
                 v11 = v10->GetPosition();
-                mUnk_10.mUnk_04 = v11->mUnk_00;
-                mUnk_10.mUnk_08 = v11->mUnk_04;
+                mUnk_10.mUnk_04 = v11->mX;
+                mUnk_10.mUnk_08 = v11->mY;
             }
             func_ov002_0211234c();
             break;
@@ -229,9 +229,9 @@ s32 CCommuFieldTargetClearState::func_ov002_021120fc(CCommuContext *a1) {
     CFieldPokemon *v3;
     s32 v4;
     CFieldPokemon *v5;
-    Unk020031ac *v6;
+    Vec2 *v6;
     CActor *v7;
-    Unk020031ac *v8;
+    Vec2 *v8;
     CFieldPokemon *v9;
     s32 v10;
     CFieldTargetObject *v11;
@@ -251,10 +251,10 @@ s32 CCommuFieldTargetClearState::func_ov002_021120fc(CCommuContext *a1) {
             v6 = v5->GetPosition();
             v7 = mUnk_0c;
             v8 = v7->GetPosition();
-            s32 y1 = v8->mUnk_04;
-            s32 x1 = v8->mUnk_00;
-            s32 dy = y1 - v6->mUnk_04;
-            s32 dx = x1 - v6->mUnk_00;
+            s32 y1 = v8->mY;
+            s32 x1 = v8->mX;
+            s32 dy = y1 - v6->mY;
+            s32 dx = x1 - v6->mX;
             v10 = FX_Atan2Idx(dy, dx);
             mUnk_08->func_v5(0x10, 0);
             mUnk_08->SetFacingAngle(v10);

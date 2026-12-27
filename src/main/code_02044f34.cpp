@@ -1001,7 +1001,7 @@ void CCommuScene::SetupQuestFailureScene(CMultiPlayQuestFailureScene *scene) {
     scene->func_ov026_020dfe38(gCommuData.mBonusPoints);
 }
 
-struct ResultCatch : public Unk020031ac {
+struct ResultCatch : public Vec2 {
     ResultCatch() {
         func_ov026_020d1f9c(this);
     }
@@ -1078,24 +1078,24 @@ void CCommuScene::SetupQuestResultScene(CMultiPlayQuestResultScene *scene) {
         }
         s32 aid = manager->GetAid();
         for (k = 0; k < gCommuData.mPlayerPokemon[aid].mCount; k++) {
-            catches.mEntries[count].mUnk_00 = aid;
-            catches.mEntries[count].mUnk_04 = gCommuData.mOwnPokemonIds[k];
+            catches.mEntries[count].mX = aid;
+            catches.mEntries[count].mY = gCommuData.mOwnPokemonIds[k];
             count++;
         }
     } else {
         for (i = 0; i < 4; i++) {
             ((s32 *) &playerSexes)[i] = GetPlayerSex(&gCommuData, i);
             for (k = 0; k < gCommuData.mPlayerPokemon[i].mCount; k++) {
-                catches.mEntries[count].mUnk_00 = i;
-                catches.mEntries[count].mUnk_04 = gCommuData.mPlayerPokemon[i].mPokemonIds[k];
+                catches.mEntries[count].mX = i;
+                catches.mEntries[count].mY = gCommuData.mPlayerPokemon[i].mPokemonIds[k];
                 count++;
             }
         }
     }
     scene->func_ov026_020e0f8c(playerSexes);
     for (; count < 8; count++) {
-        catches.mEntries[count].mUnk_00 = -1;
-        catches.mEntries[count].mUnk_04 = 0;
+        catches.mEntries[count].mX = -1;
+        catches.mEntries[count].mY = 0;
     }
     func_ov026_020e1048(scene, *(struct Unkov026_020de35cX *) &catches);
 }

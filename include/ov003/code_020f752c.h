@@ -23,7 +23,7 @@ struct Unkov003_020f7d70 {
     void func_ov003_020f7fe8();
     void func_ov003_020f803c(s32 a1, CCapturePokemon *a2, s32 a3, s32 a4);
     void func_ov003_020f8084(s32 a1, CCapturePokemon *a2, s32 a3, s32 a4);
-    void func_ov003_020f80cc(s32 a1, CCapturePokemon *a2, struct Unk020031ac *a3, s32 a4);
+    void func_ov003_020f80cc(s32 a1, CCapturePokemon *a2, struct Vec2 *a3, s32 a4);
     s32 func_ov003_020f8114();
     void func_ov003_020f8140();
     void func_ov003_020f8188();

@@ -216,8 +216,8 @@ void CMultiPlayQuestStartScene::func_v22() {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    mUnk_242c.mPos.mUnk_00 = 0;
-    mUnk_242c.mPos.mUnk_04 = 0;
+    mUnk_242c.mPos.mX = 0;
+    mUnk_242c.mPos.mY = 0;
     gRenderer.SetCamera(&mUnk_242c);
     mUnk_2440.Init(4);
     s32 *v4 = mUnk_23e4;

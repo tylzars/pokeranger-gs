@@ -64,7 +64,7 @@ public:
     s32 func_0205d3ac(s32 a1);
     u32 func_0205ccf0(s32 a1, s32 a2);
     void func_0205cd84(s32 a1, s32 a2, s32 a3, s8 *a4);
-    struct Unk020031ac *func_0205cffc(s32 a1);
+    struct Vec2 *func_0205cffc(s32 a1);
     void func_0205daf4(s32 a1, s32 a2, s32 a3);
     s32 func_0205dd58(s32 a1);
     void func_0205bd10();

@@ -328,8 +328,8 @@ void CMultiPlayQuestResultScene::func_ov026_020e1730() {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    mUnk_2470.mPos.mUnk_00 = 0;
-    mUnk_2470.mPos.mUnk_04 = 0;
+    mUnk_2470.mPos.mX = 0;
+    mUnk_2470.mPos.mY = 0;
     gRenderer.SetCamera(&mUnk_2470);
     mUnk_23f4.Init(4);
     func_ov026_020e17d4();

@@ -19,7 +19,7 @@ public:
 
     /* 924 */ s32 mUnk_924;
     /* 928 */ s32 mUnk_928;
-    /* 92c */ struct Unk020031ac mUnk_92c;
+    /* 92c */ struct Vec2 mUnk_92c;
 };
 
 class CFieldTargetObjectMagmaFloor : public CFieldTargetObject {

@@ -79,7 +79,7 @@ public:
     /* 0538 */ s32 mWaitIconX;
     /* 053c */ s32 mWaitIconY;
     /* 0540 */ struct CG2DCell mIconCells[4];
-    /* 0760 */ struct Unk020031ac mIconPositions[4];
+    /* 0760 */ struct Vec2 mIconPositions[4];
     /* 0780 */ struct CG2DCell mButtonCells[2];
     /* 0890 */ s32 mLeftButtonX;
     /* 0894 */ s32 mLeftButtonY;

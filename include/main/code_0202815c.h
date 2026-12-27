@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020031ac;
+struct Vec2;
 
 struct MassEmitterSetup;
 class EnvEffectManage;

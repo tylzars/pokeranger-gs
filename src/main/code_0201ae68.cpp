@@ -73,10 +73,10 @@ void CMenuExtObj::AdvanceMove() {
 }
 
 inline void CG2DCell::func_0201af9c_draw(s32 x, s32 y, struct OamBuffer *anim) {
-    struct Unk020031ac pos;
+    struct Vec2 pos;
 
-    pos.mUnk_00 = x;
-    pos.mUnk_04 = y;
+    pos.mX = x;
+    pos.mY = y;
     DrawToOamBuffer(GX_GetOBJVRamModeChar(), anim, &pos);
 }
 
@@ -356,8 +356,8 @@ void ScrollList::Init(MenuManager *manager, s32 visibleRowCount, s32 itemCount, 
     }
     for (s32 i = 0; i < 0x10; i++) {
         none = -1;
-        mRowsToRedraw[i].mUnk_00 = none;
-        mRowsToRedraw[i].mUnk_04 = none;
+        mRowsToRedraw[i].mX = none;
+        mRowsToRedraw[i].mY = none;
     }
     scrollY = -y;
     mManager->SetBgScroll(0, 0, 0, scrollY);

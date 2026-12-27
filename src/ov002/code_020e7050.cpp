@@ -74,7 +74,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v0(CFieldContext *param_1) {
     s32 v3;
     CFieldPlayer *v4;
     CFieldPlayer *v5;
-    Unk020031ac *v6;
+    Vec2 *v6;
 
     func_ov002_020f6224(&mUnk_0c);
     v1 = &data_020bd32c;
@@ -107,8 +107,8 @@ void CMultiPlayPartnerAddFieldPartyState::func_v0(CFieldContext *param_1) {
     mUnk_71 = 0;
     v5 = param_1->func_v11(-1);
     v6 = v5->GetPosition();
-    mUnk_68.mUnk_00 = v6->mUnk_00;
-    mUnk_68.mUnk_04 = v6->mUnk_04;
+    mUnk_68.mX = v6->mX;
+    mUnk_68.mY = v6->mY;
     mUnk_72 = 0;
 }
 
@@ -122,7 +122,7 @@ static inline BOOL func_ov002_020e71a8_inline() {
            gEnvEffectManage.mCache.FinishPaletteLoad(a + 1) == TRUE;
 }
 
-static inline BOOL func_ov002_020e71a8_inline3(CFieldContext *a, CFieldPlayer *b, struct Unk020031ac *c) {
+static inline BOOL func_ov002_020e71a8_inline3(CFieldContext *a, CFieldPlayer *b, struct Vec2 *c) {
     UnkStruct_020f8854 *d = a->mUnk_1df4;
     return d->func_ov002_020f88ac(a->func_v11(-1)->GetPosition(), c, b->mUnk_800, 6, NULL, NULL, NULL, 1);
 }
@@ -156,7 +156,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             f->mUnk_85c = mUnk_50;
             f->SetData(e, a->func_ov002_020da3fc(mUnk_64));
             f->Enable();
-            f->SetPositionXY(a->func_v11(-1)->GetPosition()->mUnk_00, a->func_v11(-1)->GetPosition()->mUnk_04);
+            f->SetPositionXY(a->func_v11(-1)->GetPosition()->mX, a->func_v11(-1)->GetPosition()->mY);
             f->mHeightMotion.mBaseHeight = c->mUnk_53 << 12;
             f->func_v5(1, 0);
             f->SetFacingMode(1, 0);
@@ -174,24 +174,24 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1ea4, c->mUnk_00 + 0x6b7, 1, 5, 0, 0, 0, 0, 0, 0)) {
                 mUnk_04 = 3;
             }
-            struct Unk020031ac e = *a->func_v11(-1)->GetPosition();
-            e.mUnk_00 += 0x10000;
-            e.mUnk_04 += 0x10000;
+            struct Vec2 e = *a->func_v11(-1)->GetPosition();
+            e.mX += 0x10000;
+            e.mY += 0x10000;
             mUnk_71 = 0;
             if (!func_ov002_020e71a8_inline3(a, a->func_v11(-1), &e)) {
                 return;
             }
             e = *a->func_v11(-1)->GetPosition();
-            e.mUnk_00 -= 0x10000;
-            e.mUnk_04 += 0x10000;
+            e.mX -= 0x10000;
+            e.mY += 0x10000;
             if (func_ov002_020e71a8_inline3(a, a->func_v11(-1), &e)) {
                 e = *a->func_v11(-1)->GetPosition();
-                e.mUnk_00 += 0x10000;
-                e.mUnk_04 -= 0x10000;
+                e.mX += 0x10000;
+                e.mY -= 0x10000;
                 if (func_ov002_020e71a8_inline3(a, a->func_v11(-1), &e)) {
                     e = *a->func_v11(-1)->GetPosition();
-                    e.mUnk_00 -= 0x10000;
-                    e.mUnk_04 -= 0x10000;
+                    e.mX -= 0x10000;
+                    e.mY -= 0x10000;
                     if (!func_ov002_020e71a8_inline3(a, a->func_v11(-1), &e)) {
                         mUnk_71 = 3;
                     }
@@ -209,27 +209,27 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             }
             mUnk_54 = mUnk_0c.mUnk_24;
             mUnk_58 = data_ov002_02126138.AddActor(NULL, 1);
-            struct Unk020031ac e = *a->func_v11(-1)->GetPosition();
+            struct Vec2 e = *a->func_v11(-1)->GetPosition();
             switch (mUnk_71) {
                 case 0:
                 default:
-                    e.mUnk_00 += 0x10000;
-                    e.mUnk_04 += 0x10000;
+                    e.mX += 0x10000;
+                    e.mY += 0x10000;
                     mUnk_58->SetFacingAngle(0x6000);
                     break;
                 case 1:
-                    e.mUnk_00 -= 0x10000;
-                    e.mUnk_04 += 0x10000;
+                    e.mX -= 0x10000;
+                    e.mY += 0x10000;
                     mUnk_58->SetFacingAngle(0x2000);
                     break;
                 case 2:
-                    e.mUnk_00 += 0x10000;
-                    e.mUnk_04 -= 0x10000;
+                    e.mX += 0x10000;
+                    e.mY -= 0x10000;
                     mUnk_58->SetFacingAngle(0x6000);
                     break;
                 case 3:
-                    e.mUnk_00 -= 0x10000;
-                    e.mUnk_04 -= 0x10000;
+                    e.mX -= 0x10000;
+                    e.mY -= 0x10000;
                     mUnk_58->SetFacingAngle(0x2000);
                     break;
             }
@@ -254,72 +254,72 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             }
             mUnk_5c = mUnk_0c.mUnk_24;
             mUnk_60 = data_ov002_02126138.AddActor(NULL, 1);
-            struct Unk020031ac e = *a->func_v11(-1)->GetPosition();
+            struct Vec2 e = *a->func_v11(-1)->GetPosition();
             s32 f = ((c->mUnk_19 / 2) << 12) + 0x10000;
             if (mUnk_70 != 0) {
                 switch (mUnk_71) {
                     case 0:
                     default:
-                        e.mUnk_00 += f + 0x10000;
-                        e.mUnk_04 += 0x10000;
+                        e.mX += f + 0x10000;
+                        e.mY += 0x10000;
                         mUnk_60->SetFacingAngle(0x6000);
-                        mUnk_68.mUnk_00 = e.mUnk_00;
-                        mUnk_68.mUnk_04 = e.mUnk_04;
-                        mUnk_68.mUnk_00 -= f / 2;
+                        mUnk_68.mX = e.mX;
+                        mUnk_68.mY = e.mY;
+                        mUnk_68.mX -= f / 2;
                         break;
                     case 1:
-                        e.mUnk_00 -= f + 0x10000;
-                        e.mUnk_04 += 0x10000;
+                        e.mX -= f + 0x10000;
+                        e.mY += 0x10000;
                         mUnk_60->SetFacingAngle(0x2000);
-                        mUnk_68.mUnk_00 = e.mUnk_00;
-                        mUnk_68.mUnk_04 = e.mUnk_04;
-                        mUnk_68.mUnk_00 += f / 2;
+                        mUnk_68.mX = e.mX;
+                        mUnk_68.mY = e.mY;
+                        mUnk_68.mX += f / 2;
                         break;
                     case 2:
-                        e.mUnk_00 += f + 0x10000;
-                        e.mUnk_04 -= 0x10000;
+                        e.mX += f + 0x10000;
+                        e.mY -= 0x10000;
                         mUnk_60->SetFacingAngle(0x6000);
-                        mUnk_68.mUnk_00 = e.mUnk_00;
-                        mUnk_68.mUnk_04 = e.mUnk_04;
-                        mUnk_68.mUnk_00 -= f / 2;
+                        mUnk_68.mX = e.mX;
+                        mUnk_68.mY = e.mY;
+                        mUnk_68.mX -= f / 2;
                         break;
                     case 3:
-                        e.mUnk_00 -= f + 0x10000;
-                        e.mUnk_04 -= 0x10000;
+                        e.mX -= f + 0x10000;
+                        e.mY -= 0x10000;
                         mUnk_60->SetFacingAngle(0x2000);
-                        mUnk_68.mUnk_00 = e.mUnk_00;
-                        mUnk_68.mUnk_04 = e.mUnk_04;
-                        mUnk_68.mUnk_00 += f / 2;
+                        mUnk_68.mX = e.mX;
+                        mUnk_68.mY = e.mY;
+                        mUnk_68.mX += f / 2;
                         break;
                 }
-                mUnk_68.mUnk_04 -= 0x8000;
+                mUnk_68.mY -= 0x8000;
             } else {
                 switch (mUnk_71) {
                     case 0:
                     default:
-                        e.mUnk_00 -= 0x10000;
-                        e.mUnk_04 += 0x10000;
+                        e.mX -= 0x10000;
+                        e.mY += 0x10000;
                         mUnk_60->SetFacingAngle(0x2000);
                         break;
                     case 1:
-                        e.mUnk_00 += 0x10000;
-                        e.mUnk_04 += 0x10000;
+                        e.mX += 0x10000;
+                        e.mY += 0x10000;
                         mUnk_60->SetFacingAngle(0x6000);
                         break;
                     case 2:
-                        e.mUnk_00 -= 0x10000;
-                        e.mUnk_04 -= 0x10000;
+                        e.mX -= 0x10000;
+                        e.mY -= 0x10000;
                         mUnk_60->SetFacingAngle(0x2000);
                         break;
                     case 3:
-                        e.mUnk_00 += 0x10000;
-                        e.mUnk_04 -= 0x10000;
+                        e.mX += 0x10000;
+                        e.mY -= 0x10000;
                         mUnk_60->SetFacingAngle(0x6000);
                         break;
                 }
-                mUnk_68.mUnk_00 = e.mUnk_00;
-                mUnk_68.mUnk_04 = e.mUnk_04;
-                mUnk_68.mUnk_04 -= d->mUnk_53 << 12;
+                mUnk_68.mX = e.mX;
+                mUnk_68.mY = e.mY;
+                mUnk_68.mY -= d->mUnk_53 << 12;
             }
             mUnk_60->SetPosition(&e);
             mUnk_60->mHeightMotion.mBaseHeight = d->mUnk_53 << 12;
@@ -370,7 +370,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             }
         case 7:
             gSoundManager.StartSeqArc(0x77);
-            gEnvEffectManage.AddEffectAtWrapper(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
+            gEnvEffectManage.AddEffectAtWrapper(0x7e, mUnk_68.mX >> 12, mUnk_68.mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             mUnk_04 = 8;
         case 8:
@@ -409,9 +409,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
                 return;
             }
             b->CloseMessageWindow();
-            struct Unk020031ac e = *mUnk_60->GetPosition();
-            struct Unk020031ac f = a->mUnk_b0.mUnk_70;
-            e.mUnk_00 = e.mUnk_00 - f.mUnk_00 >= 0 ? f.mUnk_00 - 0xc0000 : f.mUnk_00 + 0xc0000;
+            struct Vec2 e = *mUnk_60->GetPosition();
+            struct Vec2 f = a->mUnk_b0.mUnk_70;
+            e.mX = e.mX - f.mX >= 0 ? f.mX - 0xc0000 : f.mX + 0xc0000;
             mUnk_60->StartMoveBySpeed(&e, 0x4000);
             mUnk_60->mHeightMotion.StartAccelerated(0, -0x1000, 0, -0x199);
             gSoundManager.StartStreamTwin(d->mUnk_2e, 0x40);
@@ -434,7 +434,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             return;
         case 14:
             gSoundManager.StartSeqArc(0x77);
-            gEnvEffectManage.AddEffectAtWrapper(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
+            gEnvEffectManage.AddEffectAtWrapper(0x7e, mUnk_68.mX >> 12, mUnk_68.mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             mUnk_04 = 15;
             return;
@@ -485,7 +485,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             b->CloseMessageWindow();
             gSoundManager.StartStreamTwin(d->mUnk_2e, 0x40);
             gSoundManager.StartSeqArc(0x77);
-            gEnvEffectManage.AddEffectAtWrapper(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
+            gEnvEffectManage.AddEffectAtWrapper(0x7e, mUnk_68.mX >> 12, mUnk_68.mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             mUnk_08 = 0;
             mUnk_04 = 19;
@@ -518,7 +518,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             return;
         case 22:
             gSoundManager.StartSeqArc(0x77);
-            gEnvEffectManage.AddEffectAtWrapper(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
+            gEnvEffectManage.AddEffectAtWrapper(0x7e, mUnk_68.mX >> 12, mUnk_68.mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             mUnk_04 = 24;
             return;
@@ -563,9 +563,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
                 return;
             }
             b->CloseMessageWindow();
-            struct Unk020031ac e = *mUnk_60->GetPosition();
-            struct Unk020031ac f = a->mUnk_b0.mUnk_70;
-            e.mUnk_00 = e.mUnk_00 - f.mUnk_00 >= 0 ? f.mUnk_00 - 0xc0000 : f.mUnk_00 + 0xc0000;
+            struct Vec2 e = *mUnk_60->GetPosition();
+            struct Vec2 f = a->mUnk_b0.mUnk_70;
+            e.mX = e.mX - f.mX >= 0 ? f.mX - 0xc0000 : f.mX + 0xc0000;
             mUnk_60->StartMoveBySpeed(&e, 0x4000);
             mUnk_60->mHeightMotion.StartAccelerated(0, -0x1000, 0, -0x199);
             gSoundManager.StartStreamTwin(d->mUnk_2e, 0x40);

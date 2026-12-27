@@ -11,270 +11,270 @@
 #include "main/code_02023f64.h"
 #include "fx_mtx44.h"
 
-const struct Unk0209bdb8 data_0209c01c = {0, {0, 0}, 0, 0, 0};
-const u16 data_0209c026[10] = {1, 4, 8, 0x10, 0x20, 0x30, 0x40, 0x40, 0x60, 0x80};
-const struct Unk0209c03a data_0209c03a[6] = {{1, {0, 0, 0, 0x10}, 0, 0x1000},  {1, {0, 0, 0, 0}, 0x400, 0x1000},
-                                             {1, {0, 0, 0, 0}, 0x200, 0x1000}, {1, {0, 0, 0, 0}, 0x100, 0x1000},
-                                             {1, {0, 0, 0, 0}, 0x80, 0x1000},  {1, {0, 0, 0, 0}, 0x40, 0x1000}};
-const struct Unk0209c03a data_0209c076[7] = {{2, {0, 0, 0, 0x10}, 0, 0x1000}, {2, {0, 0, 0, 0x10}, -1024, 0},
-                                             {2, {0, 0, 0, 0x10}, -512, 0},   {2, {0, 0, 0, 0x10}, -256, 0},
-                                             {2, {0, 0, 0, 0x10}, -128, 0},   {2, {0, 0, 0, 0x10}, -64, 0},
-                                             {2, {0, 0, 0, 0x10}, -32, 0}};
+const struct AlphaRampPreset gAlphaRampHoldPreset = {0, {0, 0}, 0, 0, 0};
+const u16 gPulseRampFrames[10] = {1, 4, 8, 0x10, 0x20, 0x30, 0x40, 0x40, 0x60, 0x80};
+const struct AlphaFadePreset gFadeInPresets[6] = {{1, {0, 0, 0, 0x10}, 0, 0x1000},  {1, {0, 0, 0, 0}, 0x400, 0x1000},
+                                                  {1, {0, 0, 0, 0}, 0x200, 0x1000}, {1, {0, 0, 0, 0}, 0x100, 0x1000},
+                                                  {1, {0, 0, 0, 0}, 0x80, 0x1000},  {1, {0, 0, 0, 0}, 0x40, 0x1000}};
+const struct AlphaFadePreset gFadeOutPresets[7] = {{2, {0, 0, 0, 0x10}, 0, 0x1000}, {2, {0, 0, 0, 0x10}, -1024, 0},
+                                                   {2, {0, 0, 0, 0x10}, -512, 0},   {2, {0, 0, 0, 0x10}, -256, 0},
+                                                   {2, {0, 0, 0, 0x10}, -128, 0},   {2, {0, 0, 0, 0x10}, -64, 0},
+                                                   {2, {0, 0, 0, 0x10}, -32, 0}};
 
 static inline s32 FX_Div_i(s32 a, s32 b) {
     return (((s64) a << 12) / b);
 }
 
-void Unk020305c4B::func_0203068c(s32 a1) {
-    struct Unk020305c4B b0 = *this;
-    u16 n = data_020c20bc_inline(a1);
+void ScaleAnim::AdvanceRandomly(s32 range) {
+    struct ScaleAnim copy = *this;
+    u16 stepCount = data_020c20bc_inline(range);
 
-    for (s32 i = 0; i < n; i++) {
-        b0.func_020307c4(1);
+    for (s32 i = 0; i < stepCount; i++) {
+        copy.AdvanceUniform(1);
     }
-    mUnk_00.mUnk_00 = b0.mUnk_00.mUnk_00;
-    mUnk_00.mUnk_01 = b0.mUnk_00.mUnk_01;
-    mUnk_00.mUnk_02 = b0.mUnk_00.mUnk_02;
-    mUnk_00.mUnk_03 = b0.mUnk_00.mUnk_03;
-    mUnk_00.mUnk_04 = b0.mUnk_00.mUnk_04;
-    mUnk_00.mUnk_08 = b0.mUnk_00.mUnk_08;
-    mUnk_00.mUnk_0c = b0.mUnk_00.mUnk_0c;
-    mUnk_00.mUnk_10 = b0.mUnk_00.mUnk_10;
-    mUnk_00.mUnk_14 = b0.mUnk_00.mUnk_14;
-    mUnk_00.mUnk_18 = b0.mUnk_00.mUnk_18;
-    mUnk_00.mUnk_1c = b0.mUnk_00.mUnk_1c;
-    mUnk_20 = b0.mUnk_20;
-    mUnk_24 = b0.mUnk_24;
-    mUnk_28 = b0.mUnk_28;
-    mUnk_2c = b0.mUnk_2c;
-    mUnk_30 = b0.mUnk_30;
-    mUnk_34 = b0.mUnk_34;
-    mUnk_38 = b0.mUnk_38;
-    mUnk_3c = b0.mUnk_3c;
+    mValues.mIsPingPong = copy.mValues.mIsPingPong;
+    mValues.mStepKind = copy.mValues.mStepKind;
+    mValues.mCount = copy.mValues.mCount;
+    mValues.mCountLimit = copy.mValues.mCountLimit;
+    mValues.mDeltas = copy.mValues.mDeltas;
+    mValues.mLimits = copy.mValues.mLimits;
+    mValues.mScaleX = copy.mValues.mScaleX;
+    mValues.mScaleY = copy.mValues.mScaleY;
+    mValues.mScaleZ = copy.mValues.mScaleZ;
+    mValues.mAcceleration = copy.mValues.mAcceleration;
+    mValues.mSpeed = copy.mValues.mSpeed;
+    mMaxScaleX = copy.mMaxScaleX;
+    mMinScaleX = copy.mMinScaleX;
+    mMaxScaleY = copy.mMaxScaleY;
+    mMinScaleY = copy.mMinScaleY;
+    mAccelerationY = copy.mAccelerationY;
+    mSpeedY = copy.mSpeedY;
+    mMaxSpeed = copy.mMaxSpeed;
+    mMaxSpeedY = copy.mMaxSpeedY;
 }
 
-s32 Unk020305c4B::func_020307c4(s32 a1) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+s32 ScaleAnim::AdvanceUniform(s32 copiesX) {
+    s32 step;
+    s32 nextScaleX;
+    s32 maxScaleX;
+    s32 minScaleX;
+    s32 nextScaleY;
+    s32 isPingPong;
 
-    s32 v1 = 0;
-    v2 = 0;
+    s32 hitLimit = 0;
+    step = 0;
     for (;;) {
-        if (v2 == data_020b6d0c) {
+        if (step == gEnvAnimStepCount) {
             break;
         }
-        v1 = 0;
-        v3 = mUnk_00.mUnk_0c + mUnk_00.mUnk_1c;
-        mUnk_00.mUnk_0c = v3;
-        v4 = mUnk_20;
-        if (v3 > v4) {
-            v1 = 1;
-            mUnk_00.mUnk_0c = v4;
+        hitLimit = 0;
+        nextScaleX = mValues.mScaleX + mValues.mSpeed;
+        mValues.mScaleX = nextScaleX;
+        maxScaleX = mMaxScaleX;
+        if (nextScaleX > maxScaleX) {
+            hitLimit = 1;
+            mValues.mScaleX = maxScaleX;
         } else {
-            v5 = mUnk_24;
-            if (v3 < v5) {
-                v1 = 1;
-                mUnk_00.mUnk_0c = v5;
+            minScaleX = mMinScaleX;
+            if (nextScaleX < minScaleX) {
+                hitLimit = 1;
+                mValues.mScaleX = minScaleX;
             }
         }
-        if (mUnk_00.mUnk_0c < 0) {
-            mUnk_00.mUnk_0c = 4;
+        if (mValues.mScaleX < 0) {
+            mValues.mScaleX = 4;
         }
-        v6 = a1 == 1 ? mUnk_00.mUnk_0c : mUnk_28;
-        mUnk_00.mUnk_10 = v6;
-        if (v1 == 1) {
-            v7 = mUnk_00.mUnk_00;
-            if (v7 == 1) {
-                mUnk_00.mUnk_18 = -mUnk_00.mUnk_18;
-                mUnk_00.mUnk_1c = -mUnk_00.mUnk_1c;
-                v1 = 0;
+        nextScaleY = copiesX == 1 ? mValues.mScaleX : mMaxScaleY;
+        mValues.mScaleY = nextScaleY;
+        if (hitLimit == 1) {
+            isPingPong = mValues.mIsPingPong;
+            if (isPingPong == 1) {
+                mValues.mAcceleration = -mValues.mAcceleration;
+                mValues.mSpeed = -mValues.mSpeed;
+                hitLimit = 0;
             }
         }
-        v2++;
+        step++;
     }
-    return v1;
+    return hitLimit;
 }
 
-s32 Unk020305c4B::func_02030888() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
+s32 ScaleAnim::AdvanceBoth() {
+    s32 isFinished;
+    s32 nextScaleX;
+    s32 maxScaleX;
+    s32 hitLimitX;
+    s32 minScaleX;
+    s32 hitLimitY;
+    s32 nextScaleY;
+    s32 maxScaleY;
+    s32 minScaleY;
 
-    v1 = 0;
-    v2 = mUnk_00.mUnk_0c + mUnk_00.mUnk_1c;
-    mUnk_00.mUnk_0c = v2;
-    v3 = mUnk_20;
-    v4 = 0;
-    if (v2 > v3) {
-        mUnk_00.mUnk_0c = v3;
-        v4 = 1;
+    isFinished = 0;
+    nextScaleX = mValues.mScaleX + mValues.mSpeed;
+    mValues.mScaleX = nextScaleX;
+    maxScaleX = mMaxScaleX;
+    hitLimitX = 0;
+    if (nextScaleX > maxScaleX) {
+        mValues.mScaleX = maxScaleX;
+        hitLimitX = 1;
     } else {
-        v5 = mUnk_24;
-        if (v2 < v5) {
-            mUnk_00.mUnk_0c = v5;
-            v4 = 1;
+        minScaleX = mMinScaleX;
+        if (nextScaleX < minScaleX) {
+            mValues.mScaleX = minScaleX;
+            hitLimitX = 1;
         }
     }
-    v6 = 0;
-    if (mUnk_00.mUnk_0c < 0) {
-        mUnk_00.mUnk_0c = 4;
+    hitLimitY = 0;
+    if (mValues.mScaleX < 0) {
+        mValues.mScaleX = 4;
     }
-    v7 = mUnk_00.mUnk_10 + mUnk_00.mUnk_1c;
-    mUnk_00.mUnk_10 = v7;
-    v8 = mUnk_28;
-    if (v7 > v8) {
-        mUnk_00.mUnk_10 = v8;
-        v6 = 1;
+    nextScaleY = mValues.mScaleY + mValues.mSpeed;
+    mValues.mScaleY = nextScaleY;
+    maxScaleY = mMaxScaleY;
+    if (nextScaleY > maxScaleY) {
+        mValues.mScaleY = maxScaleY;
+        hitLimitY = 1;
     } else {
-        v9 = mUnk_2c;
-        if (v7 < v9) {
-            mUnk_00.mUnk_10 = v9;
-            v6 = 1;
+        minScaleY = mMinScaleY;
+        if (nextScaleY < minScaleY) {
+            mValues.mScaleY = minScaleY;
+            hitLimitY = 1;
         }
     }
-    if (mUnk_00.mUnk_10 < 0) {
-        mUnk_00.mUnk_10 = 4;
+    if (mValues.mScaleY < 0) {
+        mValues.mScaleY = 4;
     }
-    if (v4 == 1 && v6 == 1) {
-        if (mUnk_00.mUnk_00 != 1) {
-            v1 = 1;
+    if (hitLimitX == 1 && hitLimitY == 1) {
+        if (mValues.mIsPingPong != TRUE) {
+            isFinished = 1;
         } else {
-            v1 = 0;
-            mUnk_00.mUnk_18 = -mUnk_00.mUnk_18;
-            mUnk_00.mUnk_1c = -mUnk_00.mUnk_1c;
+            isFinished = 0;
+            mValues.mAcceleration = -mValues.mAcceleration;
+            mValues.mSpeed = -mValues.mSpeed;
         }
     }
-    return v1;
+    return isFinished;
 }
 
-s32 Unk020305c4B::func_02030960() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    u32 v14;
+s32 ScaleAnim::AdvanceAccelerated() {
+    s32 isFinished;
+    s32 nextScaleX;
+    s32 maxScaleX;
+    s32 hitLimitX;
+    s32 minScaleX;
+    s32 nextSpeed;
+    s32 maxSpeed;
+    s32 hitLimitY;
+    s32 nextScaleY;
+    s32 maxScaleY;
+    s32 minScaleY;
+    s32 nextSpeedY;
+    s32 maxSpeedY;
+    u32 count;
 
-    v1 = 0;
-    v2 = mUnk_00.mUnk_0c + mUnk_00.mUnk_1c;
-    mUnk_00.mUnk_0c = v2;
-    v3 = mUnk_20;
-    v4 = 0;
-    if (v2 > v3) {
-        mUnk_00.mUnk_0c = v3;
-        v4 = 1;
+    isFinished = 0;
+    nextScaleX = mValues.mScaleX + mValues.mSpeed;
+    mValues.mScaleX = nextScaleX;
+    maxScaleX = mMaxScaleX;
+    hitLimitX = 0;
+    if (nextScaleX > maxScaleX) {
+        mValues.mScaleX = maxScaleX;
+        hitLimitX = 1;
     } else {
-        v5 = mUnk_24;
-        if (v2 < v5) {
-            mUnk_00.mUnk_0c = v5;
-            v4 = 1;
+        minScaleX = mMinScaleX;
+        if (nextScaleX < minScaleX) {
+            mValues.mScaleX = minScaleX;
+            hitLimitX = 1;
         }
     }
-    if (mUnk_00.mUnk_0c < 0) {
-        mUnk_00.mUnk_0c = 4;
+    if (mValues.mScaleX < 0) {
+        mValues.mScaleX = 4;
     }
-    v6 = mUnk_00.mUnk_1c + mUnk_00.mUnk_18;
-    mUnk_00.mUnk_1c = v6;
-    v7 = mUnk_38;
-    if (v6 > v7) {
-        mUnk_00.mUnk_1c = v7;
+    nextSpeed = mValues.mSpeed + mValues.mAcceleration;
+    mValues.mSpeed = nextSpeed;
+    maxSpeed = mMaxSpeed;
+    if (nextSpeed > maxSpeed) {
+        mValues.mSpeed = maxSpeed;
     }
-    v8 = 0;
-    v9 = mUnk_00.mUnk_10 + mUnk_34;
-    mUnk_00.mUnk_10 = v9;
-    v10 = mUnk_28;
-    if (v9 > v10) {
-        mUnk_00.mUnk_10 = v10;
-        v8 = 1;
+    hitLimitY = 0;
+    nextScaleY = mValues.mScaleY + mSpeedY;
+    mValues.mScaleY = nextScaleY;
+    maxScaleY = mMaxScaleY;
+    if (nextScaleY > maxScaleY) {
+        mValues.mScaleY = maxScaleY;
+        hitLimitY = 1;
     } else {
-        v11 = mUnk_2c;
-        if (v9 < v11) {
-            mUnk_00.mUnk_10 = v11;
-            v8 = 1;
+        minScaleY = mMinScaleY;
+        if (nextScaleY < minScaleY) {
+            mValues.mScaleY = minScaleY;
+            hitLimitY = 1;
         }
     }
-    if (mUnk_00.mUnk_10 < 0) {
-        mUnk_00.mUnk_10 = 4;
+    if (mValues.mScaleY < 0) {
+        mValues.mScaleY = 4;
     }
-    v12 = mUnk_34 + mUnk_30;
-    mUnk_34 = v12;
-    v13 = mUnk_3c;
-    if (v12 > v13) {
-        mUnk_34 = v13;
+    nextSpeedY = mSpeedY + mAccelerationY;
+    mSpeedY = nextSpeedY;
+    maxSpeedY = mMaxSpeedY;
+    if (nextSpeedY > maxSpeedY) {
+        mSpeedY = maxSpeedY;
     }
-    if (v4 == 1 && v8 == 1) {
-        if (mUnk_00.mUnk_00 == 1) {
-            v1 = 0;
-            mUnk_00.mUnk_18 = -mUnk_00.mUnk_18;
-            mUnk_00.mUnk_1c = -mUnk_00.mUnk_1c;
+    if (hitLimitX == 1 && hitLimitY == 1) {
+        if (mValues.mIsPingPong == TRUE) {
+            isFinished = 0;
+            mValues.mAcceleration = -mValues.mAcceleration;
+            mValues.mSpeed = -mValues.mSpeed;
         } else {
-            v14 = mUnk_00.mUnk_02;
-            if (v14 >= mUnk_00.mUnk_03) {
-                v1 = 1;
+            count = mValues.mCount;
+            if (count >= mValues.mCountLimit) {
+                isFinished = 1;
             } else {
-                mUnk_00.mUnk_02 = v14 + 1;
+                mValues.mCount = count + 1;
             }
         }
     }
-    return v1;
+    return isFinished;
 }
 
-void func_02030a88(s32 a0, struct AlphaRamp *a1) {
-    a1->mMode = 0;
-    a1->mLevel = a0;
-    a1->mUnk_02 = 0;
-    a1->mLevelPerFrame = 0;
-    a1->mGoalLevel = (u16) a0;
-    a1->mAlpha = FX_Mul(a0, 0x1f000) >> 12;
+void SetAlphaRampLevel(s32 level, struct AlphaRamp *ramp) {
+    ramp->mMode = ALPHA_RAMP_HOLD;
+    ramp->mLevel = level;
+    ramp->mUnk_02 = 0;
+    ramp->mLevelPerFrame = 0;
+    ramp->mGoalLevel = (u16) level;
+    ramp->mAlpha = FX_Mul(level, 0x1f000) >> 12;
 }
 
-static inline s32 Frames_i(s32 n) {
-    return FX_Div_i(n << 0xc, 0x1f000);
+static inline s32 Frames_i(s32 alpha) {
+    return FX_Div_i(alpha << 0xc, 0x1f000);
 }
 // non-matching: regs
-void EnvEffectParamRecord::func_02030ad0(struct AlphaRamp *a1, s32 a2) {
+void EnvEffectParamRecord::InitFade(struct AlphaRamp *a1, s32 a2) {
     s32 v1;
     s32 v2;
-    const struct Unk0209c03a *v3;
+    const struct AlphaFadePreset *v3;
 
     if (a2 == 1) {
         v1 = mAlpha;
-        v2 = mUnk_0d;
-        v3 = data_0209c03a;
+        v2 = mFadeInKind;
+        v3 = gFadeInPresets;
     } else {
-        v1 = mUnk_10;
-        v2 = mUnk_0f;
-        v3 = data_0209c076;
+        v1 = mFadeOutAlpha;
+        v2 = mFadeOutKind;
+        v3 = gFadeOutPresets;
     }
     s32 v5 = Frames_i(v1);
     if (v2 == 0) {
-        a1->mMode = 0;
+        a1->mMode = ALPHA_RAMP_HOLD;
     } else {
-        a1->mMode = v3[v2].mUnk_00;
+        a1->mMode = v3[v2].mMode;
     }
     a1->mUnk_02 = 0;
     a1->mLevel = v5;
-    a1->mLevelPerFrame = v3[v2].mUnk_06;
-    a1->mGoalLevel = v3[v2].mUnk_08;
-    s32 m = FX_Div_i(mUnk_13 << 0xc, 0x1f000);
+    a1->mLevelPerFrame = v3[v2].mLevelPerFrame;
+    a1->mGoalLevel = v3[v2].mGoalLevel;
+    s32 m = FX_Div_i(mMaxAlpha << 0xc, 0x1f000);
     if (a1->mGoalLevel > (s16) m) {
         a1->mGoalLevel = m;
     }
@@ -284,7 +284,7 @@ void EnvEffectParamRecord::func_02030ad0(struct AlphaRamp *a1, s32 a2) {
     }
 }
 
-void CEnvEffectEmitPrim::func_02030be0(s32 a1, struct AlphaRamp *a2, s32 a3) {
+void CEnvEffectEmitPrim::InitPulseRamp(s32 a1, struct AlphaRamp *a2, s32 a3) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -293,11 +293,11 @@ void CEnvEffectEmitPrim::func_02030be0(s32 a1, struct AlphaRamp *a2, s32 a3) {
     v1 = a1 << 0xc;
     s32 v4 = (((s64) v1 << 0xc) / 0x1f000);
     v2 = a1;
-    a2->mMode = 3;
+    a2->mMode = ALPHA_RAMP_PULSE_START_RISING;
     a2->mUnk_02 = 0;
     a2->mLevel = 0x10;
     v3 = (((s64) (v2 << 0xc) << 0xc) / 0x1f000);
-    a2->mLevelPerFrame = (((s64) v3 << 0xc) / (data_0209c026[(s32) this] << 0xc));
+    a2->mLevelPerFrame = (((s64) v3 << 0xc) / (gPulseRampFrames[(s32) this] << 0xc));
     a2->mGoalLevel = v4;
     a2->mAlpha = (s32) (((s64) a2->mLevel * 0x1f000 + 0x800) >> 12) >> 0xc;
     v8 = a2->mAlpha;
@@ -307,253 +307,253 @@ void CEnvEffectEmitPrim::func_02030be0(s32 a1, struct AlphaRamp *a2, s32 a3) {
     a2->mAlpha = 1;
 }
 
-void func_02030cc8(s32 a0, struct AlphaRamp *a1) {
-    s32 v1;
-    u32 v2;
+void InitAlphaRampHold(s32 level, struct AlphaRamp *ramp) {
+    s32 fixedLevel;
+    u32 alpha;
 
-    func_02030dc8(&data_0209c01c, a1);
-    a1->mLevel = a0 << 0xc;
-    v1 = a1->mLevel;
-    a1->mAlpha = FX_Mul(v1, 0x1f000) >> 0xc;
-    v2 = a1->mAlpha;
-    if (v2 <= 0x1f && v2 != 0) {
+    InitAlphaRamp(&gAlphaRampHoldPreset, ramp);
+    ramp->mLevel = level << 0xc;
+    fixedLevel = ramp->mLevel;
+    ramp->mAlpha = FX_Mul(fixedLevel, 0x1f000) >> 0xc;
+    alpha = ramp->mAlpha;
+    if (alpha <= 0x1f && alpha != 0) {
         return;
     }
-    a1->mAlpha = 1;
+    ramp->mAlpha = 1;
 }
 
-void func_02030d34(const struct Unk0209bdb8 *a0, struct AlphaRamp *a1, s32 a2) {
-    func_02030dc8(a0, a1);
-    s32 v2 = FX_Div_i(a2 << 0xc, 0x1f000);
-    if (a1->mGoalLevel > (s16) v2) {
-        a1->mGoalLevel = v2;
+void InitAlphaRampFromAlpha(const struct AlphaRampPreset *preset, struct AlphaRamp *ramp, s32 alpha) {
+    InitAlphaRamp(preset, ramp);
+    s32 level = FX_Div_i(alpha << 0xc, 0x1f000);
+    if (ramp->mGoalLevel > (s16) level) {
+        ramp->mGoalLevel = level;
     }
-    a1->mLevel = v2;
-    a1->mAlpha = FX_Mul(a1->mLevel, 0x1f000) >> 12;
-    if (a1->mAlpha > 0x1f || a1->mAlpha == 0) {
-        a1->mAlpha = 1;
+    ramp->mLevel = level;
+    ramp->mAlpha = FX_Mul(ramp->mLevel, 0x1f000) >> 12;
+    if (ramp->mAlpha > 0x1f || ramp->mAlpha == 0) {
+        ramp->mAlpha = 1;
     }
 }
 
-void func_02030dc8(const struct Unk0209bdb8 *a0, struct AlphaRamp *a1) {
-    s32 v1;
-    u32 v2;
+void InitAlphaRamp(const struct AlphaRampPreset *preset, struct AlphaRamp *ramp) {
+    s32 level;
+    u32 alpha;
 
-    a1->mMode = a0->mUnk_00;
-    a1->mLevel = a0->mUnk_04;
-    a1->mLevelPerFrame = a0->mUnk_06;
-    a1->mGoalLevel = a0->mUnk_08;
-    a1->mUnk_02 = 0;
-    v1 = a1->mLevel;
-    a1->mAlpha = FX_Mul(v1, 0x1f000) >> 0xc;
-    v2 = a1->mAlpha;
-    if (v2 <= 0x1f && v2 != 0) {
+    ramp->mMode = preset->mMode;
+    ramp->mLevel = preset->mLevel;
+    ramp->mLevelPerFrame = preset->mLevelPerFrame;
+    ramp->mGoalLevel = preset->mGoalLevel;
+    ramp->mUnk_02 = 0;
+    level = ramp->mLevel;
+    ramp->mAlpha = FX_Mul(level, 0x1f000) >> 0xc;
+    alpha = ramp->mAlpha;
+    if (alpha <= 0x1f && alpha != 0) {
         return;
     }
-    a1->mAlpha = 1;
+    ramp->mAlpha = 1;
 }
 
-static inline void neg02030e3c(struct AlphaRamp *a0) {
-    if (a0->mLevelPerFrame > 0) {
-        a0->mLevelPerFrame = -a0->mLevelPerFrame;
+static inline void neg02030e3c(struct AlphaRamp *ramp) {
+    if (ramp->mLevelPerFrame > 0) {
+        ramp->mLevelPerFrame = -ramp->mLevelPerFrame;
     }
 }
-static inline void pos02030e3c(struct AlphaRamp *a0) {
-    if (a0->mLevelPerFrame < 0) {
-        a0->mLevelPerFrame = -a0->mLevelPerFrame;
+static inline void pos02030e3c(struct AlphaRamp *ramp) {
+    if (ramp->mLevelPerFrame < 0) {
+        ramp->mLevelPerFrame = -ramp->mLevelPerFrame;
     }
 }
-s32 AlphaRamp::func_02030e3c(s32 a1) {
-    s32 v1 = 0;
+s32 AlphaRamp::Advance(s32 allowsZero) {
+    s32 reachedGoal = 0;
 
-    for (s32 v2 = 0;; v2++) {
-        if (v2 == data_020b6d0c) {
+    for (s32 step = 0;; step++) {
+        if (step == gEnvAnimStepCount) {
             break;
         }
         mLevel = mLevel + mLevelPerFrame;
         switch (mMode) {
-            case 2:
+            case ALPHA_RAMP_FALL:
                 if (mLevel < mGoalLevel) {
-                    v1 = 1;
+                    reachedGoal = 1;
                 }
                 break;
-            case 1:
+            case ALPHA_RAMP_RISE:
                 if (mLevel > mGoalLevel) {
                     mLevel = mGoalLevel;
-                    v1 = 1;
+                    reachedGoal = 1;
                 }
                 break;
-            case 3:
-                mMode = 5;
+            case ALPHA_RAMP_PULSE_START_RISING:
+                mMode = ALPHA_RAMP_PULSE_RISING;
                 pos02030e3c(this);
-            case 5:
+            case ALPHA_RAMP_PULSE_RISING:
                 if (mLevel >= mGoalLevel) {
                     mLevel = mGoalLevel;
                     neg02030e3c(this);
-                    mMode = 6;
-                    v1 = 1;
+                    mMode = ALPHA_RAMP_PULSE_FALLING;
+                    reachedGoal = 1;
                 }
                 break;
-            case 4:
-                mMode = 6;
+            case ALPHA_RAMP_PULSE_START_FALLING:
+                mMode = ALPHA_RAMP_PULSE_FALLING;
                 neg02030e3c(this);
-            case 6:
+            case ALPHA_RAMP_PULSE_FALLING:
                 if (mLevel <= 0) {
                     mLevel = 1;
                     pos02030e3c(this);
-                    mMode = 5;
-                    v1 = 1;
+                    mMode = ALPHA_RAMP_PULSE_RISING;
+                    reachedGoal = 1;
                 }
                 break;
-            case 0:
-                v1 = 1;
+            case ALPHA_RAMP_HOLD:
+                reachedGoal = 1;
                 break;
         }
     }
-    if (mLevel <= 0 && a1 == 0) {
+    if (mLevel <= 0 && allowsZero == 0) {
         mLevel = 1;
     }
     mAlpha = FX_Mul(mLevel, 0x1f000) >> 0xc;
     if (mAlpha > 0x1f || mAlpha == 0) {
-        if (a1 == 1) {
+        if (allowsZero == 1) {
             mAlpha = 0;
         } else {
             mAlpha = 1;
         }
     }
-    return v1;
+    return reachedGoal;
 }
 
-void EnvEffectParamRecord::func_02030fe4(struct Unk02030fe4 *a1) {
-    s32 v1;
-    s32 v2;
+void EnvEffectParamRecord::InitTexAnim(struct TexAnim *anim) {
+    s32 frameDuration;
+    s32 frameCount;
 
-    a1->mUnk_01 = mUnk_04;
-    a1->mUnk_04 = 0;
-    a1->mUnk_02 = 0;
-    v1 = mUnk_08;
-    a1->mUnk_03 = v1;
-    if (v1 == 0) {
-        a1->mUnk_03 = 1;
+    anim->mFlags = mAnimFlags;
+    anim->mFrameIndex = 0;
+    anim->mTicks = 0;
+    frameDuration = mFrameDuration;
+    anim->mTicksPerFrame = frameDuration;
+    if (frameDuration == 0) {
+        anim->mTicksPerFrame = 1;
     }
-    v2 = mUnk_02;
-    a1->mUnk_05 = v2;
-    if (v2 == 0) {
-        a1->mUnk_05 = 1;
+    frameCount = mFrameCount;
+    anim->mFrameCount = frameCount;
+    if (frameCount == 0) {
+        anim->mFrameCount = 1;
     }
-    a1->mUnk_06 = mWidth;
-    a1->mUnk_07 = mHeight;
-    a1->mUnk_08 = mTexS;
-    a1->mUnk_0a = mTexT;
-    a1->mUnk_0c = a1->mUnk_08;
-    a1->mUnk_0e = a1->mUnk_0a;
+    anim->mFrameWidth = mWidth;
+    anim->mFrameHeight = mHeight;
+    anim->mTexS = mTexS;
+    anim->mTexT = mTexT;
+    anim->mStartTexS = anim->mTexS;
+    anim->mStartTexT = anim->mTexT;
 }
 
-void func_02031054(struct Unk02030fe4 *a0, s32 a1) {
-    struct Unk02030fe4 b0 = *a0;
-    u16 n = MATH_Rand16_i(&gRandContext, a1);
-    for (s32 i = 0; i < n; i++) {
-        b0.func_02031148();
+void AdvanceTexAnimRandomly(struct TexAnim *anim, s32 range) {
+    struct TexAnim copy = *anim;
+    u16 stepCount = MATH_Rand16_i(&gRandContext, range);
+    for (s32 i = 0; i < stepCount; i++) {
+        copy.Advance();
     }
-    *a0 = b0;
+    *anim = copy;
 }
 
-s32 Unk02030fe4::func_02031148() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    u32 v6;
-    s32 v7;
+s32 TexAnim::Advance() {
+    s32 isFinished;
+    s32 step;
+    s32 nextTicks;
+    s32 nextFrame;
+    s32 lastFrame;
+    u32 sheetX;
+    s32 unwrappedX;
 
-    v1 = 0;
-    v2 = 0;
+    isFinished = 0;
+    step = 0;
     for (;;) {
-        if (v2 == data_020b6d0c) {
+        if (step == gEnvAnimStepCount) {
             break;
         }
-        if (mUnk_05 == 1) {
-            v1 = 1;
+        if (mFrameCount == 1) {
+            isFinished = 1;
         } else {
-            v3 = mUnk_02 + 1;
-            mUnk_02 = v3;
-            if (mUnk_03 - 1 < (v3 & 0xff)) {
-                mUnk_02 = 0;
-                v4 = mUnk_04 + 1;
-                mUnk_04 = v4;
-                v5 = mUnk_05 - 1;
-                if (v5 < (v4 & 0xff)) {
-                    if ((mUnk_01 & 2) != 0) {
-                        mUnk_04 = 0;
+            nextTicks = mTicks + 1;
+            mTicks = nextTicks;
+            if (mTicksPerFrame - 1 < (nextTicks & 0xff)) {
+                mTicks = 0;
+                nextFrame = mFrameIndex + 1;
+                mFrameIndex = nextFrame;
+                lastFrame = mFrameCount - 1;
+                if (lastFrame < (nextFrame & 0xff)) {
+                    if ((mFlags & TEX_ANIM_LOOP) != 0) {
+                        mFrameIndex = 0;
                     } else {
-                        v1 = 1;
-                        mUnk_04 = v5;
+                        isFinished = 1;
+                        mFrameIndex = lastFrame;
                     }
                 }
-                mUnk_08 = mUnk_06 * mUnk_04;
-                v6 = mUnk_08;
-                if (v6 < 0x100) {
-                    mUnk_0a = mUnk_0e;
+                mTexS = mFrameWidth * mFrameIndex;
+                sheetX = mTexS;
+                if (sheetX < 0x100) {
+                    mTexT = mStartTexT;
                 } else {
-                    mUnk_0a = mUnk_07 * (v6 >> 8);
-                    v7 = mUnk_08;
-                    mUnk_08 = v7 % 0x100;
+                    mTexT = mFrameHeight * (sheetX >> 8);
+                    unwrappedX = mTexS;
+                    mTexS = unwrappedX % 0x100;
                 }
             }
         }
-        v2++;
+        step++;
     }
-    return v1;
+    return isFinished;
 }
 
-void func_02031234(struct Unk02031304 *a0, struct Unk020031ac *a1, struct Unk020031ac *a2, s32 a3, s32 a4) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void InitArcMotion(struct ArcMotion *arc, struct Vec2 *start, struct Vec2 *end, s32 frames, s32 gravity) {
+    s32 halfFrames;
+    s32 fixedFrames;
+    s32 distanceX;
+    s32 distanceY;
 
-    v1 = a3 / 2 << 0xc;
-    a0->mUnk_0c = FX_Mul(v1, a4);
-    v2 = a3 << 0xc;
-    a0->mUnk_1c = a1->mUnk_00;
-    a0->mUnk_20 = a1->mUnk_04;
-    a0->mUnk_24 = a2->mUnk_00;
-    a0->mUnk_28 = a2->mUnk_04;
-    a0->mUnk_08 = a4;
-    a0->mUnk_00 = a3;
-    a0->mUnk_04 = 0;
-    a0->mUnk_10 = -a0->mUnk_0c;
-    v3 = a2->mUnk_00 - a1->mUnk_00;
-    v4 = a2->mUnk_04 - a1->mUnk_04;
-    a0->mUnk_14 = (((s64) v3 << 0xc) / v2);
-    a0->mUnk_18 = (((s64) v4 << 0xc) / v2);
+    halfFrames = frames / 2 << 0xc;
+    arc->mHeightSpeed = FX_Mul(halfFrames, gravity);
+    fixedFrames = frames << 0xc;
+    arc->mStartX = start->mX;
+    arc->mStartY = start->mY;
+    arc->mEndX = end->mX;
+    arc->mEndY = end->mY;
+    arc->mGravity = gravity;
+    arc->mRemainingFrames = frames;
+    arc->mHeight = 0;
+    arc->mMinHeightSpeed = -arc->mHeightSpeed;
+    distanceX = end->mX - start->mX;
+    distanceY = end->mY - start->mY;
+    arc->mXPerFrame = (((s64) distanceX << 0xc) / fixedFrames);
+    arc->mYPerFrame = (((s64) distanceY << 0xc) / fixedFrames);
 }
 
-s32 Unk02031304::func_02031304(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 ArcMotion::Advance(s32 ignoresDuration) {
+    s32 framesLeft;
+    s32 nextSpeed;
+    s32 minSpeed;
+    s32 remaining;
 
-    if (a1 == 0) {
-        v1 = mUnk_00;
-        if (v1 == 0) {
+    if (ignoresDuration == 0) {
+        framesLeft = mRemainingFrames;
+        if (framesLeft == 0) {
             return 1;
         }
     }
-    mUnk_04 = mUnk_04 + mUnk_0c;
-    v2 = mUnk_0c - mUnk_08;
-    mUnk_0c = v2;
-    v3 = mUnk_10;
-    if (v3 > v2) {
-        mUnk_0c = v3;
+    mHeight = mHeight + mHeightSpeed;
+    nextSpeed = mHeightSpeed - mGravity;
+    mHeightSpeed = nextSpeed;
+    minSpeed = mMinHeightSpeed;
+    if (minSpeed > nextSpeed) {
+        mHeightSpeed = minSpeed;
     }
-    v4 = mUnk_00;
-    if (v4 != 0) {
-        mUnk_00 = v4 - 1;
+    remaining = mRemainingFrames;
+    if (remaining != 0) {
+        mRemainingFrames = remaining - 1;
     }
     return 0;
 }
 
-s32 data_020b6d0c;
+s32 gEnvAnimStepCount;

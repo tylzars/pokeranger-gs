@@ -17,12 +17,12 @@ extern Unk020a1e78 data_ov002_02121764;
 class CFieldPartyManage : public CActorManage {
 public:
     CFieldPartyManage() {}
-    s32 func_ov002_020ea78c(struct Unk020031ac *a1);
+    s32 func_ov002_020ea78c(struct Vec2 *a1);
     void func_ov002_020ea974();
     void func_ov002_020eab1c(s32 a1);
     s32 func_ov002_020eaa3c(s32 a1);
-    void func_ov002_020eab28(struct Unk020031ac *a1);
-    s32 func_ov002_020eaec8(Unk020031ac *a1, Unk020031ac *a2, s32 a3, Unk020031ac *a4, s32 a5);
+    void func_ov002_020eab28(struct Vec2 *a1);
+    s32 func_ov002_020eaec8(Vec2 *a1, Vec2 *a2, s32 a3, Vec2 *a4, s32 a5);
     virtual void func_v5(CActor *a1);
     virtual void func_v6(s32 a1);
     virtual CActor *func_v8();
@@ -56,8 +56,8 @@ public:
     CFieldPartyNpcManage() {}
     virtual void func_v6(s32 a1);
     virtual CActor *func_v8();
-    void func_ov002_020eb454(struct Unk020031ac *a1);
-    s32 func_ov002_020eb56c(struct Unk020031ac *a1);
+    void func_ov002_020eb454(struct Vec2 *a1);
+    s32 func_ov002_020eb56c(struct Vec2 *a1);
     void func_ov002_020eb798(CFieldPartyNpc *a1);
     s32 func_ov002_020eb80c(s32 a1);
     s32 func_ov002_020eb8e0();

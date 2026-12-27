@@ -3,7 +3,7 @@
 #include "types.h"
 
 class CCapturePichuSupport;
-struct Unk020031ac;
+struct Vec2;
 class CCapturePichuSupportBigIcon;
 
 void func_ov003_020dc360(CCapturePichuSupportBigIcon *a0);

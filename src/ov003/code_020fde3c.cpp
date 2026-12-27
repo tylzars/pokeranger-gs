@@ -67,9 +67,9 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
         case 3:
             return v3->mUnk_159 != 0;
         case 4:
-            return v3->mUnk_134.mUnk_00;
+            return v3->mUnk_134.mX;
         case 5:
-            return v3->mUnk_134.mUnk_04;
+            return v3->mUnk_134.mY;
         case 6:
             return v3->func_v2();
         case 7:
@@ -89,7 +89,7 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
                     v5 = &v4->mUnk_f8;
                 }
             }
-            return v5->GetPosition()->mUnk_00 >> 0xc;
+            return v5->GetPosition()->mX >> 0xc;
         case 0xa:
             if (!v3->func_ov003_020e0978()) {
                 return -0xff;
@@ -103,7 +103,7 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
                     v5 = &v4->mUnk_f8;
                 }
             }
-            return v5->GetPosition()->mUnk_04 >> 0xc;
+            return v5->GetPosition()->mY >> 0xc;
         case 0xb:
             v10 = a0->mUnk_08;
             if (!v3->func_ov003_020e0978()) {

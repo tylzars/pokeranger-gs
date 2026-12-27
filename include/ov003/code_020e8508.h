@@ -21,11 +21,11 @@ struct Unkov003_020e461c {
     s32 func_ov003_020e8a94(s32 a1);
     void func_ov003_020e8aa0();
     void func_ov003_020e8c3c(s32 a1);
-    s32 func_ov003_020e8eb8(Unk020031ac *a1);
-    s32 func_ov003_020e8f80(s32 a1, Unk020031ac *a2);
+    s32 func_ov003_020e8eb8(Vec2 *a1);
+    s32 func_ov003_020e8f80(s32 a1, Vec2 *a2);
     s32 func_ov003_020e90e8(s32 a1);
-    void func_ov003_020e9164(s32 a1, Unk020031ac *a2);
-    Unk020031ac *func_ov003_020e91c0(u32 a1);
+    void func_ov003_020e9164(s32 a1, Vec2 *a2);
+    Vec2 *func_ov003_020e91c0(u32 a1);
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -38,7 +38,7 @@ struct Unkov003_020e461c {
     /* 18 */ s32 mUnk_18;
     /* 1c */ CCaptureDeltaLine mUnk_1c[4];
     /* cc */ CCaptureDeltaPolygon mUnk_cc;
-    /* 13c */ Unk020031ac mUnk_13c[4];
+    /* 13c */ Vec2 mUnk_13c[4];
 };
 
 struct Unkov003_021196a4 {

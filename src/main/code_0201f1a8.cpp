@@ -34,7 +34,7 @@ void MessageBanner::UpdateKind22() {
     switch (mState) {
         case 10:
             mStateFrames++;
-            mCellPositions[1].mUnk_00 -= 0x10000;
+            mCellPositions[1].mX -= 0x10000;
             if (mStateFrames != 32) {
                 return;
             }
@@ -43,15 +43,15 @@ void MessageBanner::UpdateKind22() {
             mCells[2].SetAnimation(0, 0x1000, 0);
             mCells[3].SetAnimation(1, 0x1000, 0);
             mCells[1].ClearCell();
-            mCellPositions[1].mUnk_00 = 0x81000;
-            mCellPositions[1].mUnk_04 = 0x2c000;
+            mCellPositions[1].mX = 0x81000;
+            mCellPositions[1].mY = 0x2c000;
             mCells[1].mScaleX = 0x2000;
             mCells[1].mScaleY = 0x2000;
             break;
         case 1:
-            mCellPositions[2].mUnk_00 -= 0x10000;
-            mCellPositions[3].mUnk_00 += 0x10000;
-            if (mCellPositions[3].mUnk_00 != 0) {
+            mCellPositions[2].mX -= 0x10000;
+            mCellPositions[3].mX += 0x10000;
+            if (mCellPositions[3].mX != 0) {
                 return;
             }
             mState = 2;
@@ -61,13 +61,13 @@ void MessageBanner::UpdateKind22() {
             break;
         case 2:
             mStateFrames++;
-            mCellPositions[4].mUnk_00 -= 0xc000;
-            mCellPositions[5].mUnk_00 += 0xc000;
-            if (mCellPositions[4].mUnk_00 < 0x10000) {
-                mCellPositions[4].mUnk_00 = 0x10000;
+            mCellPositions[4].mX -= 0xc000;
+            mCellPositions[5].mX += 0xc000;
+            if (mCellPositions[4].mX < 0x10000) {
+                mCellPositions[4].mX = 0x10000;
             }
-            if (mCellPositions[5].mUnk_00 > 0xd8000) {
-                mCellPositions[5].mUnk_00 = 0xd8000;
+            if (mCellPositions[5].mX > 0xd8000) {
+                mCellPositions[5].mX = 0xd8000;
             }
             if (mStateFrames == 1) {
                 mCells[6].SetAnimation(2, 0x1000, 0);
@@ -78,32 +78,32 @@ void MessageBanner::UpdateKind22() {
                 mCells[11].SetAnimation(2, 0x1000, 0);
             }
             if (mStateFrames > 1) {
-                mCellPositions[6].mUnk_00 -= 0xc000;
-                mCellPositions[7].mUnk_00 -= 0xc000;
-                mCellPositions[8].mUnk_00 -= 0xc000;
-                mCellPositions[9].mUnk_00 += 0xc000;
-                mCellPositions[10].mUnk_00 += 0xc000;
-                mCellPositions[11].mUnk_00 += 0xc000;
-                if (mCellPositions[6].mUnk_00 < 0x28000) {
-                    mCellPositions[6].mUnk_00 = 0x28000;
+                mCellPositions[6].mX -= 0xc000;
+                mCellPositions[7].mX -= 0xc000;
+                mCellPositions[8].mX -= 0xc000;
+                mCellPositions[9].mX += 0xc000;
+                mCellPositions[10].mX += 0xc000;
+                mCellPositions[11].mX += 0xc000;
+                if (mCellPositions[6].mX < 0x28000) {
+                    mCellPositions[6].mX = 0x28000;
                 }
-                if (mCellPositions[7].mUnk_00 < 0x48000) {
-                    mCellPositions[7].mUnk_00 = 0x48000;
+                if (mCellPositions[7].mX < 0x48000) {
+                    mCellPositions[7].mX = 0x48000;
                 }
-                if (mCellPositions[8].mUnk_00 < 0x68000) {
-                    mCellPositions[8].mUnk_00 = 0x68000;
+                if (mCellPositions[8].mX < 0x68000) {
+                    mCellPositions[8].mX = 0x68000;
                 }
-                if (mCellPositions[9].mUnk_00 > 0x78000) {
-                    mCellPositions[9].mUnk_00 = 0x78000;
+                if (mCellPositions[9].mX > 0x78000) {
+                    mCellPositions[9].mX = 0x78000;
                 }
-                if (mCellPositions[10].mUnk_00 > 0x98000) {
-                    mCellPositions[10].mUnk_00 = 0x98000;
+                if (mCellPositions[10].mX > 0x98000) {
+                    mCellPositions[10].mX = 0x98000;
                 }
-                if (mCellPositions[11].mUnk_00 > 0xb8000) {
-                    mCellPositions[11].mUnk_00 = 0xb8000;
+                if (mCellPositions[11].mX > 0xb8000) {
+                    mCellPositions[11].mX = 0xb8000;
                 }
             }
-            if (mCellPositions[4].mUnk_00 != 0x10000) {
+            if (mCellPositions[4].mX != 0x10000) {
                 return;
             }
             mState = 3;
@@ -166,8 +166,8 @@ void MessageBanner::UpdateKind22() {
             break;
         case 6:
             mStateFrames++;
-            mCellPositions[2].mUnk_00 += 0x10000;
-            mCellPositions[3].mUnk_00 -= 0x10000;
+            mCellPositions[2].mX += 0x10000;
+            mCellPositions[3].mX -= 0x10000;
             value = mStateFrames * 2;
             otherAlpha = 31 - value;
             if (otherAlpha < 0) {
@@ -177,7 +177,7 @@ void MessageBanner::UpdateKind22() {
                 value = 31;
             }
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 15, otherAlpha, value);
-            if (mCellPositions[2].mUnk_00 <= 0x120000) {
+            if (mCellPositions[2].mX <= 0x120000) {
                 return;
             }
             mCells[1].ClearCell();

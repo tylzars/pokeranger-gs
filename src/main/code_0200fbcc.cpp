@@ -154,7 +154,7 @@ struct ActorData *CreateActorData(NNSG2dBinaryFileHeader *file, s32 fileId, s32 
     struct ActorCellBankInfo *infos;
     s32 bankMask;
     u32 k;
-    struct Unk020031ac *animInfos;
+    struct Vec2 *animInfos;
     s32 animMask;
     s32 size;
     s32 alignedSize;
@@ -172,7 +172,7 @@ struct ActorData *CreateActorData(NNSG2dBinaryFileHeader *file, s32 fileId, s32 
     cellBankCount = charsCount;
     header->mCellBankInfos = (struct ActorCellBankInfo *) ((s32) header + (s32) header->mCellBankInfos);
     animCount = charsCount;
-    header->mAnimInfos = (struct Unk020031ac *) ((s32) header + (s32) header->mAnimInfos);
+    header->mAnimInfos = (struct Vec2 *) ((s32) header + (s32) header->mAnimInfos);
     ownsMemory = charsCount;
     u32 charsTotal = header->mCharsCount;
     i = 0;
@@ -203,7 +203,7 @@ struct ActorData *CreateActorData(NNSG2dBinaryFileHeader *file, s32 fileId, s32 
     if (k < animsTotal) {
         animInfos = header->mAnimInfos;
         do {
-            animMask = animInfos[k].mUnk_00;
+            animMask = animInfos[k].mX;
             k++;
             if ((kindMask & animMask) != 0) {
                 animCount++;
@@ -310,7 +310,7 @@ s32 MeasureActorData(struct AcfHeader **archive, s32 charsCount, s32 cellBankCou
     s32 firstAnimFile = header->mFirstAnimFileIndex;
     if (animIndex < header->mAnimCount) {
         do {
-            if ((kindMask & header->mAnimInfos[animIndex].mUnk_00) != 0 &&
+            if ((kindMask & header->mAnimInfos[animIndex].mX) != 0 &&
                 FindAcfFileData(archive, firstAnimFile + animIndex) != NULL) {
                 size += GetAcfFileSize(archive, firstAnimFile + animIndex);
             }

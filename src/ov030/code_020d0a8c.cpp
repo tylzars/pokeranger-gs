@@ -104,8 +104,8 @@ static inline void CSignMemoListState_func_v0_inline(CSignMemoWindow *a, s32 b) 
 
 static inline void CSignMemoListState_func_v0_inline3(Mover *a, s32 b, s32 c, s32 d) {
     a->mMoveKind = b;
-    a->mPosition.mUnk_00 = c;
-    a->mPosition.mUnk_04 = d;
+    a->mPosition.mX = c;
+    a->mPosition.mY = d;
     a->mMoveFrames = 0;
     a->mMoveFrameCount = 0;
 }
@@ -451,8 +451,8 @@ static inline void func_ov030_020d1ad0_inline2(ObjFiles *a0, s32 *a1, s32 *a2, s
 
 static inline void func_ov030_020d1ad0_inline(Unkov030_020d0f5c *a0, s32 a1, s32 a2) {
     a0->mUnk_8c.mMoveKind = MOVER_KIND_NONE;
-    a0->mUnk_8c.mPosition.mUnk_00 = a1;
-    a0->mUnk_8c.mPosition.mUnk_04 = a2;
+    a0->mUnk_8c.mPosition.mX = a1;
+    a0->mUnk_8c.mPosition.mY = a2;
 }
 
 // non-matching: size
@@ -580,7 +580,7 @@ void CSignMemoListState::func_ov030_020d1f18(s32 a1) {
     }
 }
 
-static inline void LoadMemoImage(CSignMemoObject *view, Unk020bd320A *save, s32 slot, Unk020031ac pos) {
+static inline void LoadMemoImage(CSignMemoObject *view, Unk020bd320A *save, s32 slot, Vec2 pos) {
     view->func_ov030_020d5038(save->mUnk_1f0c[slot], save->mUnk_5d0c[slot]);
 }
 
@@ -595,7 +595,7 @@ void CSignMemoListState::func_ov030_020d21e8() {
     }
     v2 = &mUnk_c50[v1];
     slot = v2->mUnk_c3c;
-    Unk020031ac pos = *&v2->mUnk_c34;
+    Vec2 pos = *&v2->mUnk_c34;
     mUnk_10.mUnk_c34 = pos;
     LoadMemoImage(&mUnk_10, data_020bd32c.func_0205c3a4_inline(), slot, pos);
 }
@@ -701,8 +701,8 @@ s32 CSignMemoListState::func_ov030_020d226c(CSignMemoContext *a1) {
             v20 = mUnk_1b200;
             if (v20 != 0) {
                 if (mUnk_1b204 != 0x63) {
-                    s16 v21 = mUnk_1adb0[2].mUnk_8c.mPosition.mUnk_00 >> 12;
-                    s16 v23 = mUnk_1adb0[2].mUnk_8c.mPosition.mUnk_04 >> 12;
+                    s16 v21 = mUnk_1adb0[2].mUnk_8c.mPosition.mX >> 12;
+                    s16 v23 = mUnk_1adb0[2].mUnk_8c.mPosition.mY >> 12;
                     if (v10 >= v21 && v10 < (s16) (v21 + 0x10) && v8 >= v23 && v8 < (s16) (v23 + 0x10)) {
                         v24 = 1;
                     } else {
@@ -714,7 +714,7 @@ s32 CSignMemoListState::func_ov030_020d226c(CSignMemoContext *a1) {
                 } else {
                     v25 = v20 << 0xc;
                     v26 = (0x40000000 / (s64) v25);
-                    v27 = (v1->mY << 0xc) - 0xa000 - mUnk_1adb0[2].mUnk_8c.mPosition.mUnk_04;
+                    v27 = (v1->mY << 0xc) - 0xa000 - mUnk_1adb0[2].mUnk_8c.mPosition.mY;
                     if (v27 < 0) {
                         v28 = -v27;
                     } else {
@@ -792,8 +792,8 @@ void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v16;
     s32 v17;
     s32 v18;
-    Unk020031ac b8;
-    Unk020031ac b0;
+    Vec2 b8;
+    Vec2 b0;
 
     v1 = mUnk_1b1ac.mMoveKind;
     v2 = 0;
@@ -864,17 +864,17 @@ void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
     }
     mUnk_1b1f0 = mUnk_1b1f4 + (mUnk_1b1fc + mUnk_1b1f8 << 2);
     if (mUnk_1b1fc != v7) {
-        v14 = mUnk_1b1ac.mPosition.mUnk_00;
-        b8.mUnk_04 = mUnk_1b1ac.mPosition.mUnk_04;
-        b8.mUnk_00 = v14;
-        b8.mUnk_04 = mUnk_1b1fc * -0x38000;
+        v14 = mUnk_1b1ac.mPosition.mX;
+        b8.mY = mUnk_1b1ac.mPosition.mY;
+        b8.mX = v14;
+        b8.mY = mUnk_1b1fc * -0x38000;
         mUnk_1b1ac.StartMoveByFrames(&b8, a4);
         func_ov030_020d1ecc(mUnk_1b1fc << 2);
         if (mUnk_1b200 != 0) {
-            struct Unk020031ac *p = &mUnk_1adb0[2].mUnk_8c.mPosition;
-            b8.mUnk_00 = mUnk_1adb0[2].mUnk_8c.mPosition.mUnk_00;
-            b8.mUnk_04 = p->mUnk_04;
-            b8.mUnk_04 = (s32) (((s64) (mUnk_1b1fc << 0x12) << 0xc) / (mUnk_1b200 << 0xc)) + 0x38000;
+            struct Vec2 *p = &mUnk_1adb0[2].mUnk_8c.mPosition;
+            b8.mX = mUnk_1adb0[2].mUnk_8c.mPosition.mX;
+            b8.mY = p->mY;
+            b8.mY = (s32) (((s64) (mUnk_1b1fc << 0x12) << 0xc) / (mUnk_1b200 << 0xc)) + 0x38000;
             mUnk_1adb0[2].mUnk_8c.StartMoveByFrames(&b8, a4);
         }
         gSoundManager.StartSeqArc(0xf2);
@@ -885,8 +885,8 @@ void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
     if (sum == v8) {
         return;
     }
-    b0.mUnk_00 = (v18 + (v18 << 1) << 0x10) + 0x17000;
-    b0.mUnk_04 = v17 * 0x38000 + 0x27000;
+    b0.mX = (v18 + (v18 << 1) << 0x10) + 0x17000;
+    b0.mY = v17 * 0x38000 + 0x27000;
     mUnk_1adb0[4].mUnk_8c.StartMoveByFrames(&b0, a3);
     gSoundManager.StartSeqArc(0xf2);
 }

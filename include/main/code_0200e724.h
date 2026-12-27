@@ -31,7 +31,7 @@ struct ActorFileHeader {
     /* 18 */ s32 mFirstCellFileIndex;
     /* 1c */ struct ActorCellBankInfo *mCellBankInfos;
     /* 20 */ s32 mFirstAnimFileIndex;
-    /* 24 */ struct Unk020031ac *mAnimInfos;
+    /* 24 */ struct Vec2 *mAnimInfos;
 };
 
 struct ActorAnimBlock {

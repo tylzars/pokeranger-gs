@@ -95,16 +95,16 @@ struct Unkov023_020d41e0B {
     s32 mUnk_14;
 };
 // The third argument is a struct passed by value: symbols.txt still has the u8* mangling.
-static inline Unk020031ac Add41e0(const Unk020031ac &a, const Unk020031ac &b) {
-    Unk020031ac r;
-    r.mUnk_00 = a.mUnk_00 + b.mUnk_00;
-    r.mUnk_04 = a.mUnk_04 + b.mUnk_04;
+static inline Vec2 Add41e0(const Vec2 &a, const Vec2 &b) {
+    Vec2 r;
+    r.mX = a.mX + b.mX;
+    r.mY = a.mY + b.mY;
     return r;
 }
-static inline void SetSpeed41e0(CWaterShotObject *o, Unk020031ac v) {
+static inline void SetSpeed41e0(CWaterShotObject *o, Vec2 v) {
     o->mUnk_298 = v;
 }
-static inline void Place41e0(CWaterShotObject *v, Unk020031ac p) {
+static inline void Place41e0(CWaterShotObject *v, Vec2 p) {
     v->mUnk_284 = p;
     v->SetPosition(&p);
 }
@@ -139,7 +139,7 @@ s32 func_ov023_020d41e0(CWaterShotObjectManage *a0, CActor *a1, struct Unkov023_
                 v2->mUnk_1dc.mUnk_08 = v1->mUnk_08;
                 v2->mUnk_1f0 = v1->mUnk_0c;
                 v2->mUnk_2d4c = v1->mUnk_14;
-                func_ov023_020d5214(v2, a1, v1, *(Unk020031ac *) &a2);
+                func_ov023_020d5214(v2, a1, v1, *(Vec2 *) &a2);
                 return (u16) v2->mUnk_08;
             }
         } else {
@@ -155,9 +155,9 @@ s32 func_ov023_020d41e0(CWaterShotObjectManage *a0, CActor *a1, struct Unkov023_
                 v4->mUnk_220 = v1->mUnk_08;
                 v4->mUnk_290 = v1->mUnk_0c;
                 v4->mUnk_27c = v1->mUnk_14;
-                Unk020031ac pos = Add41e0(*a1->GetPosition(), *(Unk020031ac *) &a2);
+                Vec2 pos = Add41e0(*a1->GetPosition(), *(Vec2 *) &a2);
                 Place41e0(v4, pos);
-                SetSpeed41e0(v4, *(Unk020031ac *) &a2.w);
+                SetSpeed41e0(v4, *(Vec2 *) &a2.w);
                 v4->mUnk_26c = 3;
                 v4->mUnk_294 = a2.mUnk_10;
                 v16 = v1->mUnk_1c;
@@ -213,7 +213,7 @@ void CWaterShotObjectManage::func_ov023_020d449c(s32 a1, s32 a2, s32 a3, s32 a4,
     v1->mUnk_28 = 0x30000;
 }
 
-void CWaterShotObjectManage::func_ov023_020d4574(s32 a1, s32 a2, struct Unk020031ac *a3) {
+void CWaterShotObjectManage::func_ov023_020d4574(s32 a1, s32 a2, struct Vec2 *a3) {
     struct Unkov023_020d5214 *v1;
 
     v1 = func_ov023_020d45bc(a1);
@@ -221,8 +221,8 @@ void CWaterShotObjectManage::func_ov023_020d4574(s32 a1, s32 a2, struct Unk02003
         return;
     }
     v1->mUnk_18 = a2;
-    v1->mUnk_20 = a3->mUnk_00;
-    v1->mUnk_24 = a3->mUnk_04;
+    v1->mUnk_20 = a3->mX;
+    v1->mUnk_24 = a3->mY;
 }
 
 void CWaterShotObjectManage::func_ov023_020d45a4(s32 a1, s32 a2) {

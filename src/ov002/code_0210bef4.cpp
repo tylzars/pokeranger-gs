@@ -70,18 +70,18 @@ void CCommuPokemon::func_v35(s32 a1) {
 }
 
 void CCommuPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct ActorData *a6, s32 a7) {
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     SetPositionXY(a1, a2);
-    mUnk_bac.mUnk_00 = a1;
-    mUnk_bac.mUnk_04 = a2;
+    mUnk_bac.mX = a1;
+    mUnk_bac.mY = a2;
     (this)->SetData(a6, 0);
     Enable();
     func_v5(a7, 0);
     (this)->SetFacingAngle(a3);
     mUnk_bb6 = mFacingAngle;
-    sp0.mUnk_00 = a4;
-    sp0.mUnk_04 = a5;
+    sp0.mX = a4;
+    sp0.mY = a5;
     func_v37(&sp0, 0x10000);
 }
 
@@ -89,7 +89,7 @@ void CCommuPokemon::func_v48(s32 a1) {
     (this)->CFieldWildPokemon::func_v48(a1);
 }
 
-void CCommuPokemon::StartMoveBySpeed(struct Unk020031ac *a1, s32 a2) {
+void CCommuPokemon::StartMoveBySpeed(struct Vec2 *a1, s32 a2) {
     CFieldWildPokemon::StartMoveBySpeed(a1, a2);
     mUnk_bb8 = a2;
     SetFacingMode(1, 0);
@@ -106,7 +106,7 @@ void CCommuPokemon::func_v51(s32 a1) {
     mUnk_1024 = 0x93;
 }
 
-void CCommuPokemon::func_v49(Unk020031ac *a1, s32 a2) {
+void CCommuPokemon::func_v49(Vec2 *a1, s32 a2) {
     (this)->CFieldWildPokemon::func_v49(a1, a2);
     mUnk_1024 = 0x84;
 }
@@ -118,7 +118,7 @@ void CCommuPokemon::func_v56(s32 a1) {
     func_ov002_0210c23c();
 }
 
-void CCommuPokemon::func_v58(Unk020031ac *a1) {
+void CCommuPokemon::func_v58(Vec2 *a1) {
     func_v5(8 << mUnk_838->mUnk_24, 0);
     CFieldWildPokemon::func_v58(a1);
     mUnk_1024 = 0x86;
@@ -131,7 +131,7 @@ void CCommuPokemon::func_v52(s32 a1) {
     func_ov002_0210c23c();
 }
 
-void CCommuPokemon::func_v55(Unk020031ac *a1) {
+void CCommuPokemon::func_v55(Vec2 *a1) {
     func_v5(8 << mUnk_838->mUnk_24, 0);
     CFieldWildPokemon::func_v55(a1);
     mUnk_1024 = 0x8b;
@@ -143,7 +143,7 @@ void CCommuPokemon::func_v59(s32 a1) {
     mUnk_1024 = 0x90;
 }
 
-void CCommuPokemon::func_v63(Unk020031ac *a1) {
+void CCommuPokemon::func_v63(Vec2 *a1) {
     CFieldWildPokemon::func_v63(a1);
     mUnk_1024 = 0x89;
 }

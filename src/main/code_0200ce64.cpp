@@ -112,7 +112,7 @@ void CRenderer::Draw() {
     reg_G3_MTX_PUSH = matrixIndex;
     for (drawable = mFirstDrawable; drawable; drawable = drawable->mUnk_08) {
         current = drawable;
-        matrixIndex += current->func_v2(matrixIndex, (struct Unk020031ac *) mCamera);
+        matrixIndex += current->func_v2(matrixIndex, (struct Vec2 *) mCamera);
         drawn = drawable;
         drawn->func_v3(NULL);
     }
@@ -154,8 +154,8 @@ CRenderer::~CRenderer() {}
 CameraHolder::~CameraHolder() {}
 
 Camera::Camera() {
-    mPos.mUnk_00 = 0x80000;
-    mPos.mUnk_04 = 0x60000;
+    mPos.mX = 0x80000;
+    mPos.mY = 0x60000;
     mSin = 0;
     mCos = 0x1000;
     mAngle = 0;
@@ -168,28 +168,28 @@ void MultCameraViewMatrix(struct Camera *camera) {
     if (camera->mAngle != 0) {
         G3_RotZ(camera->mSin, camera->mCos);
     }
-    posY = camera->mPos.mUnk_04 >> 0xc;
-    G3_Translate(-(camera->mPos.mUnk_00 >> 0xc), -posY, 0);
+    posY = camera->mPos.mY >> 0xc;
+    G3_Translate(-(camera->mPos.mX >> 0xc), -posY, 0);
 }
 
-void ScreenToWorld(struct Unk020031ac *cameraPos, struct Unk020031ac *screenPos, struct Unk020031ac *worldPos) {
-    worldPos->mUnk_00 = screenPos->mUnk_00 + cameraPos->mUnk_00 - 0x80000;
-    worldPos->mUnk_04 = screenPos->mUnk_04 + cameraPos->mUnk_04 - 0x60000;
+void ScreenToWorld(struct Vec2 *cameraPos, struct Vec2 *screenPos, struct Vec2 *worldPos) {
+    worldPos->mX = screenPos->mX + cameraPos->mX - 0x80000;
+    worldPos->mY = screenPos->mY + cameraPos->mY - 0x60000;
 }
 
-void WorldToScreen(struct Unk020031ac *cameraPos, struct Unk020031ac *worldPos, struct Unk020031ac *screenPos) {
-    screenPos->mUnk_00 = worldPos->mUnk_00 - cameraPos->mUnk_00 + 0x80000;
-    screenPos->mUnk_04 = worldPos->mUnk_04 - cameraPos->mUnk_04 + 0x60000;
+void WorldToScreen(struct Vec2 *cameraPos, struct Vec2 *worldPos, struct Vec2 *screenPos) {
+    screenPos->mX = worldPos->mX - cameraPos->mX + 0x80000;
+    screenPos->mY = worldPos->mY - cameraPos->mY + 0x60000;
 }
 
-BOOL IsSquareOnScreen(struct Unk020031ac *cameraPos, struct Unk020031ac *worldPos, s32 halfSize) {
+BOOL IsSquareOnScreen(struct Vec2 *cameraPos, struct Vec2 *worldPos, s32 halfSize) {
     s32 x;
     s32 y;
-    struct Unk020031ac screenPos;
+    struct Vec2 screenPos;
 
     WorldToScreen(cameraPos, worldPos, &screenPos);
-    x = screenPos.mUnk_00;
-    y = screenPos.mUnk_04;
+    x = screenPos.mX;
+    y = screenPos.mY;
     if (x + halfSize < 0) {
         return FALSE;
     }

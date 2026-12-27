@@ -98,8 +98,8 @@ void CDoubleScreenObject::func_v2(s32 a1) {
 
 static inline void Unk020d18c8_SetPosition(CDoubleScreenObject *a0, s32 x, s32 y) {
     a0->mMover.mMoveKind = MOVER_KIND_INSTANT;
-    a0->mMover.mGoal.mUnk_00 = x;
-    a0->mMover.mGoal.mUnk_04 = y;
+    a0->mMover.mGoal.mX = x;
+    a0->mMover.mGoal.mY = y;
 }
 
 void CDoubleScreenObject::func_ov025_020d18c8() {
@@ -141,29 +141,29 @@ void CDoubleScreenObject::func_ov025_020d18c8() {
 }
 
 void CDoubleScreenObject::func_ov025_020d1a34() {
-    Unk020031ac v1 = *GetPosition();
+    Vec2 v1 = *GetPosition();
 
     mUnk_5e0 += mUnk_5e2;
-    v1.mUnk_00 = mUnk_1f0 + MUL_FIXED12_ROUNDED(mUnk_5d8, FX_SinCosTable_[(mUnk_5e0 >> 4) * 2]);
-    v1.mUnk_04 += mUnk_1dc;
+    v1.mX = mUnk_1f0 + MUL_FIXED12_ROUNDED(mUnk_5d8, FX_SinCosTable_[(mUnk_5e0 >> 4) * 2]);
+    v1.mY += mUnk_1dc;
     mMover.func_ov025_020d1a34_inline(&v1);
 }
 
-static inline s32 len_(const Unk020031ac v) {
-    return ComputeApproxLength(v.mUnk_00, v.mUnk_04);
+static inline s32 len_(const Vec2 v) {
+    return ComputeApproxLength(v.mX, v.mY);
 }
 void CDoubleScreenObject::func_ov025_020d1ad0() {
-    Unk020031ac v1 = *GetPosition();
-    Unk020031ac d;
-    d.mUnk_00 = mUnk_1e4.mUnk_00 - v1.mUnk_00;
-    d.mUnk_04 = mUnk_1e4.mUnk_04 - v1.mUnk_04;
+    Vec2 v1 = *GetPosition();
+    Vec2 d;
+    d.mX = mUnk_1e4.mX - v1.mX;
+    d.mY = mUnk_1e4.mY - v1.mY;
     if (len_(d) <= mUnk_1dc) {
         v1 = *&mUnk_1e4;
         mUnk_1d4 = 1;
     } else {
-        s32 v8 = FX_Atan2Idx(d.mUnk_04, d.mUnk_00) >> 4 << 1;
-        v1.mUnk_00 += FX_Mul(mUnk_1dc, FX_SinCosTable_[v8 + 1]);
-        v1.mUnk_04 += FX_Mul(mUnk_1dc, FX_SinCosTable_[v8]);
+        s32 v8 = FX_Atan2Idx(d.mY, d.mX) >> 4 << 1;
+        v1.mX += FX_Mul(mUnk_1dc, FX_SinCosTable_[v8 + 1]);
+        v1.mY += FX_Mul(mUnk_1dc, FX_SinCosTable_[v8]);
     }
     SetPosition(&v1);
 }
@@ -175,47 +175,47 @@ void CDoubleScreenObject::func_v3() {
     CActor::func_v3();
 }
 
-void CDoubleScreenObject::func_ov025_020d1bf4(Unk020031ac *a1, s32 a2, s32 a3) {
-    Unk020031ac *v1;
+void CDoubleScreenObject::func_ov025_020d1bf4(Vec2 *a1, s32 a2, s32 a3) {
+    Vec2 *v1;
     s32 v2;
     s32 v3;
 
     v1 = GetPosition();
-    v2 = a1->mUnk_00 - v1->mUnk_00;
-    v3 = a1->mUnk_04 - v1->mUnk_04;
-    mUnk_1f0 = GetPosition()->mUnk_00 + (v2 >> 1);
-    mUnk_1f4 = GetPosition()->mUnk_04 + (v3 >> 1);
+    v2 = a1->mX - v1->mX;
+    v3 = a1->mY - v1->mY;
+    mUnk_1f0 = GetPosition()->mX + (v2 >> 1);
+    mUnk_1f4 = GetPosition()->mY + (v3 >> 1);
     mUnk_5d8 = -ComputeApproxLength(v2, v3) >> 1;
     mUnk_5dc = -a2;
-    mUnk_1f8 = a1->mUnk_00;
-    mUnk_1fc = a1->mUnk_04;
+    mUnk_1f8 = a1->mX;
+    mUnk_1fc = a1->mY;
     mUnk_1e0 = a3;
     mUnk_1ec = 0;
     mUnk_1d4 = 7;
 }
 
-void CDoubleScreenObject::StartMoveBySpeed(struct Unk020031ac *a1, s32 a2) {
-    Unk020031ac *v1;
+void CDoubleScreenObject::StartMoveBySpeed(struct Vec2 *a1, s32 a2) {
+    Vec2 *v1;
     u16 v2;
 
-    mUnk_1e4.mUnk_00 = a1->mUnk_00;
-    mUnk_1e4.mUnk_04 = a1->mUnk_04;
+    mUnk_1e4.mX = a1->mX;
+    mUnk_1e4.mY = a1->mY;
     v1 = GetPosition();
-    v2 = FX_Atan2Idx(a1->mUnk_04 - v1->mUnk_04, a1->mUnk_00 - v1->mUnk_00);
+    v2 = FX_Atan2Idx(a1->mY - v1->mY, a1->mX - v1->mX);
     mUnk_1dc = a2;
     mMover.StartAngleMove(v2, a2);
     mUnk_1d4 = 9;
 }
 
 void CDoubleScreenObject::func_ov025_020d1d0c(s32 a1, s32 a2) {
-    Unk020031ac *v1;
+    Vec2 *v1;
 
     mUnk_5e0 = 0;
     mUnk_5e2 = a1;
     mUnk_5d8 = a2;
     v1 = GetPosition();
-    mUnk_1f0 = v1->mUnk_00;
-    mUnk_1f4 = v1->mUnk_04;
+    mUnk_1f0 = v1->mX;
+    mUnk_1f4 = v1->mY;
     mUnk_1d4 = 8;
 }
 

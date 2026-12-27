@@ -240,13 +240,13 @@ s32 Unkov003_02122cd8::func_ov003_021007a8(Vec3 *a1, s32 *a2, s32 *a3) {
     return 1;
 }
 
-void Unkov003_02122cd8::func_ov003_021008d8(Unk020031ac *a1, s32 a2, Vec3 *a3) {
+void Unkov003_02122cd8::func_ov003_021008d8(Vec2 *a1, s32 a2, Vec3 *a3) {
     struct Vec3 b24;
     struct Vec3 b12;
     struct Vec3 b0;
 
-    b24.x = a1->mUnk_00 - 0x80000;
-    b24.y = 0x60000 - a1->mUnk_04;
+    b24.x = a1->mX - 0x80000;
+    b24.y = 0x60000 - a1->mY;
     b24.z = 0xfff59b92;
     MTX_MultVec43(&b24, &mUnk_d4, &b12);
     VEC_Subtract(&b12, &mUnk_24, &b0);
@@ -261,13 +261,13 @@ s32 Unkov003_02122cd8::func_ov003_02100968(Vec3 *a1) {
 }
 
 s32 Unkov003_02122cd8::func_ov003_02100998(Vec3 *a1) {
-    struct Unk020031ac b8;
-    struct Unk020031ac b0;
+    struct Vec2 b8;
+    struct Vec2 b0;
 
-    b8.mUnk_00 = a1->x - mUnk_104->x;
-    b8.mUnk_04 = a1->z - mUnk_104->z;
-    b0.mUnk_00 = mUnk_108.x;
-    b0.mUnk_04 = mUnk_108.z;
+    b8.mX = a1->x - mUnk_104->x;
+    b8.mY = a1->z - mUnk_104->z;
+    b0.mX = mUnk_108.x;
+    b0.mY = mUnk_108.z;
     return DotVectors(&b0, &b8);
 }
 
@@ -336,8 +336,8 @@ void CSkyContext::func_v0(CScene *a1) {
     mUnk_23c8 = 0x269ec3;
     mUnk_23cc = v4;
     do {
-        mUnk_2310[v4].mUnk_00 = 0;
-        mUnk_2310[v4].mUnk_04 = 0;
+        mUnk_2310[v4].mX = 0;
+        mUnk_2310[v4].mY = 0;
         v4++;
     } while (v4 < 4);
     data_ov003_02122cd8[0].func_ov003_02100378(0, 0x38e, &mUnk_18.mUnk_280);
@@ -717,7 +717,7 @@ void CStaffrollContext::func_ov003_02101c74() {
 
     v1 = data_020bd31c;
     if (v1->mUnk_1614 == 2) {
-        v1->mUnk_1658.mUnk_04 = 0x20000;
+        v1->mUnk_1658.mY = 0x20000;
         v1->mUnk_1618 = 0xa;
         v1->func_0205a828(1);
         v1->func_0205a3a4(5);

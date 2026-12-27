@@ -285,7 +285,7 @@ void func_ov003_02117438(CSkyCaptureContext *a0) {
     s32 v4;
     CCapturePlayer *v5;
     struct Unkov003_02117438B *v6;
-    Unk020031ac *v7;
+    Vec2 *v7;
 
     data_ov003_0211e234->func_ov003_020d0958(a0);
     v1 = 0;
@@ -313,10 +313,10 @@ void func_ov003_02117438(CSkyCaptureContext *a0) {
     v6->mUnk_51 = v4;
     v6->mUnk_52 = v4;
     do {
-        v6->mUnk_00[v4].mUnk_00 = 0;
+        v6->mUnk_00[v4].mX = 0;
         v7 = &v6->mUnk_00[v4];
         v4++;
-        v7->mUnk_04 = 0;
+        v7->mY = 0;
     } while (v4 < 8);
     v5->func_v12(0, 1);
     v5->mUnk_ec = 0;

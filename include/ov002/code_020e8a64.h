@@ -48,7 +48,7 @@ public:
     /* 5c */ struct ActorData *mUnk_5c;
     /* 60 */ CFieldActor *mUnk_60;
     /* 64 */ s32 mUnk_64;
-    /* 68 */ struct Unk020031ac mUnk_68;
+    /* 68 */ struct Vec2 mUnk_68;
     /* 70 */ s8 mUnk_70;
     /* 71 */ s8 mUnk_71;
     /* 72 */ u8 mUnk_72;

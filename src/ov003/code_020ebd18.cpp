@@ -108,7 +108,7 @@ void Unkov003_020eb7c4::func_ov003_020ebe90(s32 a1) {
     CActor *v4;
     CActor *v5;
     CActor *v6;
-    Unk020031ac *v7;
+    Vec2 *v7;
     s32 v8;
     s32 v9;
     CActor *v10;
@@ -119,7 +119,7 @@ void Unkov003_020eb7c4::func_ov003_020ebe90(s32 a1) {
     s32 v15;
     CActor *v16;
     CActor *v17;
-    struct Unk020031ac sp0;
+    struct Vec2 sp0;
 
     v1 = mUnk_ed0;
     if (!v1 || !((v2 = mUnk_ec4))) {
@@ -144,12 +144,12 @@ void Unkov003_020eb7c4::func_ov003_020ebe90(s32 a1) {
     if (v4->mHeightMotion.mBaseHeight + v4->mHeightMotion.mOffset + func_ov003_020ebe90_inline(v4) < 0x60000) {
         v6 = v4;
         v7 = v6->GetPosition();
-        v8 = v7->mUnk_00;
-        v9 = v7->mUnk_04;
-        sp0.mUnk_00 = v8;
-        sp0.mUnk_04 = v9;
-        sp0.mUnk_00 = v8 + v4->mAnimPlayer.mOffset.mUnk_00;
-        sp0.mUnk_04 = v9 + v4->mAnimPlayer.mOffset.mUnk_04;
+        v8 = v7->mX;
+        v9 = v7->mY;
+        sp0.mX = v8;
+        sp0.mY = v9;
+        sp0.mX = v8 + v4->mAnimPlayer.mOffset.mX;
+        sp0.mY = v9 + v4->mAnimPlayer.mOffset.mY;
         v10 = mUnk_ec4;
         v10->SetPosition(&sp0);
         v11 = 0x60000 - (v4->mHeightMotion.mBaseHeight + v4->mHeightMotion.mOffset + func_ov003_020ebe90_inline(v4));
@@ -170,7 +170,7 @@ void Unkov003_020eb7c4::func_ov003_020ebe90(s32 a1) {
 void Unkov003_020eb7c4::func_ov003_020ec010(s32 a1, s32 a2) {
     s32 v1;
     CActor *v2;
-    Unk020031ac *v3;
+    Vec2 *v3;
     s32 v4;
     s32 v5;
     CActor *v6;
@@ -181,8 +181,8 @@ void Unkov003_020eb7c4::func_ov003_020ec010(s32 a1, s32 a2) {
     v2 = func_ov003_020ec980(this, this);
     if (v2) {
         v3 = v2->GetPosition();
-        mUnk_08 = v3->mUnk_00;
-        mUnk_0c = v3->mUnk_04;
+        mUnk_08 = v3->mX;
+        mUnk_0c = v3->mY;
     }
     v5 = mUnk_08 - mUnk_00;
     v4 = mUnk_0c - mUnk_04;
@@ -497,14 +497,14 @@ void Unkov003_020eb7c4::func_ov003_020ec8a8() {
     mUnk_ed6 = -1;
 }
 
-void Unkov003_020eb7c4::func_ov003_020ec8dc(struct Unk020031ac *a1) {
+void Unkov003_020eb7c4::func_ov003_020ec8dc(struct Vec2 *a1) {
     CActor *v1;
     CActor *v2;
     s32 v3;
     s32 v4;
 
     v1 = &mUnk_14[mUnk_ed7];
-    v1->SetPositionXY(a1->mUnk_00, a1->mUnk_04);
+    v1->SetPositionXY(a1->mX, a1->mY);
     v2 = &mUnk_14[mUnk_ed7];
     v2->func_v5(1, 1);
     v3 = mUnk_ed7 + 1;

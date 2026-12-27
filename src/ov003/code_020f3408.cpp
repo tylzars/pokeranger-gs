@@ -245,8 +245,8 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, Capt
         v9 += v10;
     }
     v11 = v9 + a1;
-    Unk020031ac p = data_ov003_02122194[v11];
-    v6->SetPositionXY(p.mUnk_00, p.mUnk_04);
+    Vec2 p = data_ov003_02122194[v11];
+    v6->SetPositionXY(p.mX, p.mY);
     v6->SetFacingAngle(0x6000);
     if (data_ov003_0211e224->func_ov003_020d40e0() != 0) {
         v6->mUnk_212 = v6->mUnk_212 & ~1;
@@ -284,8 +284,8 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f3968(s32 a1, s32 a2, Unko
         v4 += v5;
     }
     v6 = v4 + a1;
-    Unk020031ac p = data_ov003_02122194[v6];
-    v1->SetPositionXY(p.mUnk_00, p.mUnk_04);
+    Vec2 p = data_ov003_02122194[v6];
+    v1->SetPositionXY(p.mX, p.mY);
     v1->SetFacingAngle(0x6000);
     v1->mUnk_212 = v1->mUnk_212 | 1;
     return v1;
@@ -401,8 +401,8 @@ s32 CCapturePokemonManage::func_ov003_020f3c80(Unkov003_020e16d0V *a1) {
     return v1;
 }
 
-s32 CCapturePokemonManage::func_ov003_020f3d04(Unk020031ac *a1, Unkov003_020eb170D *a2, s32 a3) {
-    Unk020031ac *v1;
+s32 CCapturePokemonManage::func_ov003_020f3d04(Vec2 *a1, Unkov003_020eb170D *a2, s32 a3) {
+    Vec2 *v1;
     s32 v2;
     CCapturePokemon *v3;
     CCapturePokemon *v5;

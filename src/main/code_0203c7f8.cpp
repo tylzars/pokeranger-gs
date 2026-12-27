@@ -135,10 +135,10 @@ void CEnvEffectMorpthPrimTri::Setup(void *arg) {
     }
     mUnk_e8 = 8;
     mAlpha = mMaterial.mAlpha;
-    func_02030d34(data_0209c344, &mUnk_148, mAlpha);
+    InitAlphaRampFromAlpha(data_0209c344, &mUnk_148, mAlpha);
     if (mUnk_1ec == 0) {
         mUnk_154.mUnk_28 = 10;
-        mUnk_148.mMode = 0;
+        mUnk_148.mMode = ALPHA_RAMP_HOLD;
     }
 }
 
@@ -317,7 +317,7 @@ void CEnvEffectMorpthPrimTri::func_0203d128() {
     switch (v1->mUnk_28) {
         case 0xa:
             if (v1->mUnk_2a >= v1->mUnk_2e) {
-                mUnk_148.mAlpha = MUL_FIXED12_ROUNDED(data_0209c344[1].mUnk_04, 0x1f000) >> 0xc;
+                mUnk_148.mAlpha = MUL_FIXED12_ROUNDED(data_0209c344[1].mLevel, 0x1f000) >> 0xc;
                 v1->mUnk_28 = 0xb;
             }
             break;
@@ -329,29 +329,29 @@ void CEnvEffectMorpthPrimTri::func_0203d128() {
             }
             break;
         case 0:
-            if (mUnk_148.func_02030e3c(0) == 1) {
+            if (mUnk_148.Advance(0) == 1) {
                 v1->mUnk_28 = 1;
             }
             break;
         case 1:
             if (v1->mUnk_2a >= v1->mUnk_2e) {
-                func_02030d34(&data_0209c344[1], &mUnk_148, mAlpha);
-                func_0203d128_inline(&mUnk_148, data_0209c344[1].mUnk_04);
+                InitAlphaRampFromAlpha(&data_0209c344[1], &mUnk_148, mAlpha);
+                func_0203d128_inline(&mUnk_148, data_0209c344[1].mLevel);
                 v1->mUnk_28 = 2;
             } else {
-                mUnk_148.func_02030e3c(0);
+                mUnk_148.Advance(0);
             }
             break;
         case 2:
             if (v1->mUnk_2a >= mUnk_154.mUnk_2c) {
-                func_02030d34(data_0209c344, &mUnk_148, mAlpha);
-                func_0203d128_inline(&mUnk_148, data_0209c344[0].mUnk_04);
+                InitAlphaRampFromAlpha(data_0209c344, &mUnk_148, mAlpha);
+                func_0203d128_inline(&mUnk_148, data_0209c344[0].mLevel);
                 v1->mUnk_34 = 0;
                 v1->mUnk_2a = 0;
                 v1->mUnk_28 = 0;
                 CEnvEffectBase::SetVisible(1, -1);
             } else {
-                mUnk_148.func_02030e3c(0);
+                mUnk_148.Advance(0);
             }
             break;
     }
@@ -401,4 +401,4 @@ CEnvEffectMorpthPrimTri::~CEnvEffectMorpthPrimTri() {}
 
 const u8 data_0209c34e[10] = {2, 0, 0, 0, 0, 0x10, 0x80, 0xff, 0, 0};
 
-const struct Unk0209bdb8 data_0209c344[2] = {{1, {0, 0}, 256, 256, 4096}, {2, {0, 0}, 4096, -128, 0}};
+const struct AlphaRampPreset data_0209c344[2] = {{1, {0, 0}, 256, 256, 4096}, {2, {0, 0}, 4096, -128, 0}};

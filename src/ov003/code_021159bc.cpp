@@ -70,7 +70,7 @@ void CSkyObjMessage::func_ov003_02115c60(CActorDataManage *a1) {
 
 void CSkyObjMessage::func_v2(s32 a1) {
     CActor::func_v2(a1);
-    Unk020031ac p = *GetPosition();
+    Vec2 p = *GetPosition();
 
     func_ov003_02115e80(&p);
 }
@@ -106,7 +106,7 @@ void CSkyObjMessage::func_ov003_02115d64(const u8 *a1, s32 a2) {
     if (mUnk_224 & 2) {
         mUnk_22c = b + 0x20;
         mUnk_228 = 0x11;
-        func_ov003_02115e28((0x80 - (mUnk_22c >> 1)) << 0xc, GetPosition()->mUnk_04, 0);
+        func_ov003_02115e28((0x80 - (mUnk_22c >> 1)) << 0xc, GetPosition()->mY, 0);
     } else {
         mUnk_228 = (mUnk_22c - b) >> 1;
     }
@@ -116,38 +116,38 @@ void CSkyObjMessage::func_ov003_02115d64(const u8 *a1, s32 a2) {
 void CSkyObjMessage::func_ov003_02115e28(s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
-    struct Unk020031ac b0;
+    struct Vec2 b0;
 
-    b0.mUnk_00 = a1;
-    b0.mUnk_04 = a2;
+    b0.mX = a1;
+    b0.mY = a2;
     if (a3 != 0) {
-        b0.mUnk_00 = a1 - (mUnk_22c >> 1 << 0xc);
+        b0.mX = a1 - (mUnk_22c >> 1 << 0xc);
     }
-    v1 = b0.mUnk_04;
-    v2 = b0.mUnk_00;
+    v1 = b0.mY;
+    v2 = b0.mX;
     mMover.mMoveKind = MOVER_KIND_NONE;
-    mMover.mPosition.mUnk_00 = v2;
-    mMover.mPosition.mUnk_04 = v1;
+    mMover.mPosition.mX = v2;
+    mMover.mPosition.mY = v1;
     mMover.mMoveFrames = 0;
     mMover.mMoveFrameCount = 0;
     func_ov003_02115e80(&b0);
 }
 
-void CSkyObjMessage::func_ov003_02115e80(Unk020031ac *a1) {
-    mUnk_1d4.SetBoxPosition(0, (a1->mUnk_00 >> 0xc) + mUnk_228, (a1->mUnk_04 >> 0xc) + 1);
+void CSkyObjMessage::func_ov003_02115e80(Vec2 *a1) {
+    mUnk_1d4.SetBoxPosition(0, (a1->mX >> 0xc) + mUnk_228, (a1->mY >> 0xc) + 1);
 }
 
-void CSkyObjMessage::func_ov003_02115eac(Unk020031ac *a1, s32 a2, s32 a3) {
+void CSkyObjMessage::func_ov003_02115eac(Vec2 *a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
-    Unk020031ac b0;
+    Vec2 b0;
 
-    v1 = a1->mUnk_00;
-    v2 = a1->mUnk_04;
-    b0.mUnk_00 = v1;
-    b0.mUnk_04 = v2;
+    v1 = a1->mX;
+    v2 = a1->mY;
+    b0.mX = v1;
+    b0.mY = v2;
     if (a3 != 0) {
-        b0.mUnk_00 = v1 - (mUnk_22c >> 1 << 0xc);
+        b0.mX = v1 - (mUnk_22c >> 1 << 0xc);
     }
     mMover.StartMoveByFrames(&b0, a2);
 }
@@ -158,14 +158,14 @@ s32 CSkyObjMessage::func_ov003_02115ef0(const u8 *a1) {
     return NNSi_G2dFontGetStringWidth(gFonts.FindFont(mUnk_220), (v1 = mUnk_230), a1, 0);
 }
 
-s32 CSkyObjMessage::CDrawWindow::func_v2(s32 a1, Unk020031ac *a2) {
+s32 CSkyObjMessage::CDrawWindow::func_v2(s32 a1, Vec2 *a2) {
     CActor *v1;
     s32 v3;
 
     G3_RestoreMtx(0);
     v1 = mUnk_0c;
-    v3 = v1->GetPosition()->mUnk_04 >> 0xc;
-    G3_Translate((mUnk_0c->GetPosition()->mUnk_00 >> 0xc) + 4, v3 + 8, a1 + 1);
+    v3 = v1->GetPosition()->mY >> 0xc;
+    G3_Translate((mUnk_0c->GetPosition()->mX >> 0xc) + 4, v3 + 8, a1 + 1);
     return 1;
 }
 

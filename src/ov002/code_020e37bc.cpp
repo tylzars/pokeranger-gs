@@ -59,7 +59,7 @@ void CFieldChapterJumpState::func_v0(CFieldContext *a1) {}
 
 void CFieldChapterJumpState::Proc(CFieldContext *a1, s32 a2) {
     s32 v1;
-    Unk0205f364 *v2;
+    ChapterStartRow *v2;
     char sp4[32];
 
     gBinaryFileLoadManage->CancelAllLoads();
@@ -69,7 +69,7 @@ void CFieldChapterJumpState::Proc(CFieldContext *a1, s32 a2) {
     data_020bd32c.func_0205c310();
     a1->func_ov002_020d832c(v1);
     gBinaryFileLoadManage->SetAsync(1, "FieldChapterJumpState.cpp", 0x2e, __FUNCTION__);
-    OS_SPrintf(sp4, "c%03d_start", v2->mUnk_08);
+    OS_SPrintf(sp4, "c%03d_start", v2->mStartNo);
     a1->func_ov002_020d8568(sp4, 1, 0);
     a1->mUnk_1f18 = 7;
     a1->mUnk_1f1c = 0;

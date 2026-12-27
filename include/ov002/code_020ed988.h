@@ -9,7 +9,7 @@
 #include "main/code_020646d4.h"
 
 struct Unk01ff8050B;
-struct Unk020031ac;
+struct Vec2;
 
 class CFieldContext;
 class CFieldTargetObject : public CFieldActor, public IFieldTouchInputListener {
@@ -24,7 +24,7 @@ public:
     virtual void Disable();
     virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 a3);
     virtual void SetPositionXY(s32 a1, s32 a2);
-    virtual void SetPosition(struct Unk020031ac *a1);
+    virtual void SetPosition(struct Vec2 *a1);
     virtual void func_v29(s32 a1);
     virtual s32 func_v30(s32 a1);
     virtual void func_v31(s32 a1, s32 a2, s32 a3);
@@ -53,7 +53,7 @@ public:
     void func_ov002_020edf6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     void func_ov002_020ee218(s32 a1);
     void func_ov002_020f1a90(CFieldContext *a1);
-    s32 func_ov002_020f162c_in(Unk020031ac *p);
+    s32 func_ov002_020f162c_in(Vec2 *p);
 
     /* 7f4 */ struct UnkS32x4 mUnk_7f4;
     /* 804 */ CFieldTouchable mUnk_804;

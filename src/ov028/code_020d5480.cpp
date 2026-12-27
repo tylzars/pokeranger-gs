@@ -32,7 +32,7 @@ void CDemoActor::func_v3() {
     s32 v3;
     CActorDLCell *v5;
     CActorDLCell *v6;
-    Unk020031ac *v7;
+    Vec2 *v7;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -59,8 +59,8 @@ void CDemoActor::func_v3() {
             return;
         }
         v7 = GetPosition();
-        v8 = v7->mUnk_00 + mAnimPlayer.mOffset.mUnk_00 >> 0xc;
-        v9 = v7->mUnk_04 + mAnimPlayer.mOffset.mUnk_04 -
+        v8 = v7->mX + mAnimPlayer.mOffset.mX >> 0xc;
+        v9 = v7->mY + mAnimPlayer.mOffset.mY -
                  (mHeightMotion.mBaseHeight + mHeightMotion.mOffset + func_ov028_020d54d8_inline(this)) >>
              0xc;
         mDrawImp.UpdateDrawParams(v8, v9, GetSortKey(), v5, v6, mElapsedFrames);
@@ -90,7 +90,7 @@ void func_ov028_020d5664(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, CActorDL
     a0->mUnk_1c = a5;
 }
 
-s32 CDemoActor::CDraw::func_v2(s32 a1, struct Unk020031ac *a2) {
+s32 CDemoActor::CDraw::func_v2(s32 a1, struct Vec2 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;

@@ -89,7 +89,7 @@ void CCaptureStylerChargePoint::func_ov003_020e6c58(s32 a1) {
     gRenderer.AddDrawable(this);
 }
 
-s32 CCaptureStylerChargePoint::func_v2(s32 a1, struct Unk020031ac *a2) {
+s32 CCaptureStylerChargePoint::func_v2(s32 a1, struct Vec2 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -125,7 +125,7 @@ void CCaptureDeltaChargePoint::func_ov003_020e6d94() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CCaptureDeltaChargePoint::func_v2(s32 a1, Unk020031ac *a2) {
+s32 CCaptureDeltaChargePoint::func_v2(s32 a1, Vec2 *a2) {
     s32 v1;
 
     G3_RestoreMtx(0);

@@ -27,9 +27,9 @@ void func_ov026_020d1e74(struct Unkov026_020d1e50Z *a0, struct Unkov026_020d1e50
 s32 func_ov026_020d1f34(struct Unkov026_020d1e50Z *a0);
 s32 func_ov026_020d1f3c(struct Unkov026_020d1e50Z *a0, s32 a1);
 s32 func_ov026_020d1f64(struct Unkov026_020d1e50Z *a0, s32 a1);
-void func_ov026_020d1f9c(struct Unk020031ac *a0);
-s32 func_ov026_020d1fac(struct Unkov026_020d1e50Z *a0, struct Unk020031ac *a1, s32 a2);
-s32 func_ov026_020d1ff0(struct Unk020031ac *a0);
+void func_ov026_020d1f9c(struct Vec2 *a0);
+s32 func_ov026_020d1fac(struct Unkov026_020d1e50Z *a0, struct Vec2 *a1, s32 a2);
+s32 func_ov026_020d1ff0(struct Vec2 *a0);
 struct Unkov026_020d201c;
 void func_ov026_020d201c(struct Unkov026_020d201c *a0);
 u8 *func_ov026_020d2038(u8 *a0);

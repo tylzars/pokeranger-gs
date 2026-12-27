@@ -37,7 +37,7 @@ CActor *CFieldPartyNpcManage::func_v8() {
     new CFieldPartyNpc;
 }
 
-void CFieldPartyNpcManage::func_ov002_020eb454(struct Unk020031ac *a1) {
+void CFieldPartyNpcManage::func_ov002_020eb454(struct Vec2 *a1) {
     s32 v1;
     CFieldPartyNpc *v3;
     s32 v4;
@@ -66,9 +66,9 @@ void CFieldPartyNpcManage::func_v6(s32 a1) {
 
     v1 = data_ov002_021260e0;
     v2 = v1->func_v11(-1);
-    v3 = v2->mMoveDirection.mUnk_00;
+    v3 = v2->mMoveDirection.mX;
     if (v3 == 0) {
-        v4 = v2->mMoveDirection.mUnk_04;
+        v4 = v2->mMoveDirection.mY;
         if (v4 == 0) {
             func_ov002_020eb56c(v2->GetPosition());
         }
@@ -79,10 +79,10 @@ void CFieldPartyNpcManage::func_v6(s32 a1) {
 CFieldPartyNpcManage data_ov002_02129858;
 
 static inline void setOffset020eb56c(CFieldPartyNpc *npc, s32 x, s32 y) {
-    npc->mUnk_904.mUnk_110.mUnk_00 = x;
-    npc->mUnk_904.mUnk_110.mUnk_04 = y;
+    npc->mUnk_904.mUnk_110.mX = x;
+    npc->mUnk_904.mUnk_110.mY = y;
 }
-s32 CFieldPartyNpcManage::func_ov002_020eb56c(Unk020031ac *a1) {
+s32 CFieldPartyNpcManage::func_ov002_020eb56c(Vec2 *a1) {
     static Unk020031acB offsets[7] = {
         Unk020031acB(-0x10000, -0x11000), Unk020031acB(0x10000, -0x11000), Unk020031acB(-0x10000, 0x11000),
         Unk020031acB(0, -0x16000),        Unk020031acB(0, 0x16000),        Unk020031acB(-0x14000, 0),
@@ -94,16 +94,16 @@ s32 CFieldPartyNpcManage::func_ov002_020eb56c(Unk020031ac *a1) {
     CFieldPartyNpc *v15;
     s32 v23;
     s32 v17;
-    Unk020031ac *v18;
+    Vec2 *v18;
     s32 v19;
     s32 v22;
-    Unk020031ac sp14;
+    Vec2 sp14;
     ActorIterator spc;
 
     v10 = 0;
     for (v14 = 0; v14 < 7; v14++) {
-        sp14.mUnk_00 = a1->mUnk_00 + offsets[v14].mUnk_00;
-        sp14.mUnk_04 = a1->mUnk_04 + offsets[v14].mUnk_04;
+        sp14.mX = a1->mX + offsets[v14].mX;
+        sp14.mY = a1->mY + offsets[v14].mY;
         if (data_ov002_0212981c.func_ov002_020eaec8(a1, &sp14, 0x7000, 0, 1) == 0) {
             v10 = v10 | (1 << v14);
         }
@@ -116,14 +116,13 @@ s32 CFieldPartyNpcManage::func_ov002_020eb56c(Unk020031ac *a1) {
     do {
         v15 = (CFieldPartyNpc *) spc.Next();
         v14 = 0;
-        v15->mUnk_904.mUnk_110.mUnk_00 = v14;
-        v15->mUnk_904.mUnk_110.mUnk_04 = v14;
+        v15->mUnk_904.mUnk_110.mX = v14;
+        v15->mUnk_904.mUnk_110.mY = v14;
         v17 = v14 - 1;
         do {
             if ((v10 & (1 << v14)) != 0) {
                 v18 = v15->GetPosition();
-                v19 = ComputeApproxLength(a1->mUnk_00 + offsets[v14].mUnk_00 - v18->mUnk_00,
-                                          a1->mUnk_04 + offsets[v14].mUnk_04 - v18->mUnk_04);
+                v19 = ComputeApproxLength(a1->mX + offsets[v14].mX - v18->mX, a1->mY + offsets[v14].mY - v18->mY);
                 if (v17 < 0 || v19 < v23) {
                     v23 = v19;
                     v17 = v14;
@@ -133,7 +132,7 @@ s32 CFieldPartyNpcManage::func_ov002_020eb56c(Unk020031ac *a1) {
         } while (v14 < 7);
         if (v17 >= 0) {
             v10 = v10 & (~(1 << v17));
-            setOffset020eb56c(v15, offsets[v17].mUnk_00, offsets[v17].mUnk_04);
+            setOffset020eb56c(v15, offsets[v17].mX, offsets[v17].mY);
         }
         v22 = spc.mIndex >= 0;
     } while (v22 != 0);

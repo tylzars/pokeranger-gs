@@ -15,7 +15,7 @@ public:
     s32 func_ov002_021160d8(CFieldContext *a1, CCommuDataManager *a2);
     s32 func_ov002_02116170(CCommuDataManager *a1);
     void func_ov002_02116240(s32 a1);
-    s32 func_ov002_02116294(Unk020031ac a1, s32 a2, s32 a3);
+    s32 func_ov002_02116294(Vec2 a1, s32 a2, s32 a3);
     s32 func_ov002_0211635c(class CCommuContext *a1);
     s32 func_ov002_02115d40(CFieldContext *a1, CCommuDataManager *a2);
     s32 func_ov002_02115e64(CFieldContext *a1, CCommuDataManager *a2);

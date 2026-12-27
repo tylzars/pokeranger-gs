@@ -122,8 +122,8 @@ void CSkyActorIcon::func_v0(s32 a1) {
         v4 = &mUnk_04[1];
         v4->func_v5(1, 0);
     }
-    mUnk_4cc = mUnk_4b4->GetPosition()->mUnk_00;
-    mUnk_4d0 = mUnk_4b4->GetPosition()->mUnk_04;
+    mUnk_4cc = mUnk_4b4->GetPosition()->mX;
+    mUnk_4d0 = mUnk_4b4->GetPosition()->mY;
     mUnk_4d4 = mUnk_4b4->mHeightMotion.mBaseHeight + mUnk_4b4->mHeightMotion.mOffset;
     s32 flags = mUnk_4b4->mUnk_1e8 & 9;
     for (s32 i = 0; i < 2; i++) {

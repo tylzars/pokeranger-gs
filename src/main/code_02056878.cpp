@@ -141,9 +141,9 @@ void CActorEffectPokemonSkill::func_02056a44() {
         return;
     }
     if (v1 == 1) {
-        mUnk_218 = GetPosition()->mUnk_00 + (mUnk_26c->mUnk_1a * 0x1000);
+        mUnk_218 = GetPosition()->mX + (mUnk_26c->mUnk_1a * 0x1000);
         v3 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
-        mUnk_21c = GetPosition()->mUnk_04 - v3 + (mUnk_26c->mUnk_1c * 0x1000);
+        mUnk_21c = GetPosition()->mY - v3 + (mUnk_26c->mUnk_1c * 0x1000);
         v4 = mUnk_26c->mUnk_14 * 0x1000;
         v5 = mDrawImp.mScaleX;
         v6 = (s64) v4 * v5;
@@ -154,9 +154,9 @@ void CActorEffectPokemonSkill::func_02056a44() {
         mUnk_220 = v7;
         return;
     }
-    mUnk_218 = GetPosition()->mUnk_00 + (mUnk_26c->mUnk_1b * 0x1000);
+    mUnk_218 = GetPosition()->mX + (mUnk_26c->mUnk_1b * 0x1000);
     v8 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
-    mUnk_21c = GetPosition()->mUnk_04 - v8 + (mUnk_26c->mUnk_1d << 0xc);
+    mUnk_21c = GetPosition()->mY - v8 + (mUnk_26c->mUnk_1d << 0xc);
     v9 = mUnk_26c->mUnk_15 << 0xc;
     v10 = mDrawImp.mScaleX;
     v11 = (s64) v9 * v10;
@@ -236,8 +236,8 @@ void CActorEffectPokemonSkill::SaveState(struct Unk02010a20T *a1) {
     a1->mUnk_a8 = mUnk_1f4;
     a1->mUnk_ac = mUnk_1f8;
     a1->mUnk_b0 = mUnk_1fc;
-    a1->mUnk_b4 = mUnk_200.mUnk_00;
-    a1->mUnk_b8 = mUnk_200.mUnk_04;
+    a1->mUnk_b4 = mUnk_200.mX;
+    a1->mUnk_b8 = mUnk_200.mY;
     a1->mUnk_bc = mUnk_224;
     a1->mUnk_d8 = mUnk_240;
     a1->mUnk_da = mUnk_242;
@@ -266,8 +266,8 @@ void CActorEffectPokemonSkill::RestoreState(struct Unk02010a20T *a1) {
     mUnk_1f4 = a1->mUnk_a8;
     mUnk_1f8 = a1->mUnk_ac;
     mUnk_1fc = a1->mUnk_b0;
-    mUnk_200.mUnk_00 = a1->mUnk_b4;
-    mUnk_200.mUnk_04 = a1->mUnk_b8;
+    mUnk_200.mX = a1->mUnk_b4;
+    mUnk_200.mY = a1->mUnk_b8;
     mUnk_224 = a1->mUnk_bc;
     mUnk_240 = a1->mUnk_d8;
     mUnk_242 = a1->mUnk_da;
@@ -291,7 +291,7 @@ void CActorEffectPokemonSkill::RestoreState(struct Unk02010a20T *a1) {
 }
 
 void CActorEffectPokemonSkill::func_02056f20(struct Unk02056f20B *a1) {
-    struct Unk020031ac *v1;
+    struct Vec2 *v1;
     s32 v2;
 
     a1->mUnk_00 = mUnk_1d4;
@@ -301,8 +301,8 @@ void CActorEffectPokemonSkill::func_02056f20(struct Unk02056f20B *a1) {
     a1->mUnk_10 = mUnk_1e6;
     a1->mUnk_11 = mUnk_1e7;
     v1 = (GetPosition());
-    a1->mUnk_14 = v1->mUnk_00;
-    a1->mUnk_18 = v1->mUnk_04;
+    a1->mUnk_14 = v1->mX;
+    a1->mUnk_18 = v1->mY;
     a1->mUnk_12 = mUnk_271;
     v2 = mEnabled != 0;
     a1->mUnk_13 = v2;

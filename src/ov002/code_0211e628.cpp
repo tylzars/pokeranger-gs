@@ -95,17 +95,17 @@ struct Unkov002_0211e6b8 {
 s32 func_ov002_0211e6b8(struct Unkov002_0211e6b8 *a0) {
     CFieldPokemon *v1 = a0->mUnk_00;
     CActor *target = func_ov002_0211da90(a0->mUnk_04);
-    Unk020031ac *pos = &v1->mUnk_7f4;
-    Unk020031ac *to = target->GetPosition();
-    s32 dist = ComputeApproxLength(to->mUnk_00 - pos->mUnk_00, to->mUnk_04 - pos->mUnk_04);
+    Vec2 *pos = &v1->mUnk_7f4;
+    Vec2 *to = target->GetPosition();
+    s32 dist = ComputeApproxLength(to->mX - pos->mX, to->mY - pos->mY);
     return dist < v1->mUnk_838->mUnk_16 << 0xc;
 }
 
 s32 func_ov002_0211e70c(struct Unkov002_0211e6b8 *a0) {
     CFieldPokemon *v1;
     CActor *v2;
-    Unk020031ac *v3;
-    Unk020031ac *v4;
+    Vec2 *v3;
+    Vec2 *v4;
     s32 v5;
     s32 v6;
 
@@ -113,7 +113,7 @@ s32 func_ov002_0211e70c(struct Unkov002_0211e6b8 *a0) {
     v2 = func_ov002_0211da90(a0->mUnk_04);
     v3 = v1->GetPosition();
     v4 = v2->GetPosition();
-    v5 = ComputeApproxLength(v4->mUnk_00 - v3->mUnk_00, v4->mUnk_04 - v3->mUnk_04);
+    v5 = ComputeApproxLength(v4->mX - v3->mX, v4->mY - v3->mY);
     v6 = v1->mUnk_838->mUnk_16;
     return v5 < v6 << 0xc;
 }
@@ -166,12 +166,12 @@ s32 func_ov002_0211e80c(struct Unkov002_0211e80c *a0) {
 
     v1 = a0->mUnk_00;
     v3 = a0->mUnk_04;
-    Unk020031ac *pos = &v1->mUnk_7f4;
+    Vec2 *pos = &v1->mUnk_7f4;
     v1->func_v5(2, 0);
     v1->SetFacingMode(1, 0);
     v1->StartMoveBySpeed(pos, v3);
-    v1->mUnk_bac.mUnk_00 = pos->mUnk_00;
-    v1->mUnk_bac.mUnk_04 = pos->mUnk_04;
+    v1->mUnk_bac.mX = pos->mX;
+    v1->mUnk_bac.mY = pos->mY;
     v1->mUnk_80c = 2;
     v1->func_v48(2);
     return 0;
@@ -464,19 +464,19 @@ s32 func_ov002_0211ee1c(void) {
     return 0;
 }
 
-s32 func_ov002_0211ee24(struct Unk020031ac *a0) {
+s32 func_ov002_0211ee24(struct Vec2 *a0) {
     Unkov002_02126750 *gp = &data_ov002_021261ec.mUnk_350.mUnk_160.mUnk_b4;
-    s32 t0 = a0->mUnk_00;
-    s32 t1 = a0->mUnk_04;
+    s32 t0 = a0->mX;
+    s32 t1 = a0->mY;
     gp->mUnk_00 = t0;
     gp->mUnk_01 = t1;
     return 0;
 }
 
-s32 func_ov002_0211ee40(struct Unk020031ac *a0) {
+s32 func_ov002_0211ee40(struct Vec2 *a0) {
     Unkov002_02126750 *gp = &data_ov002_021261ec.mUnk_350.mUnk_160.mUnk_b4;
-    s32 t0 = a0->mUnk_00;
-    s32 t1 = a0->mUnk_04;
+    s32 t0 = a0->mX;
+    s32 t1 = a0->mY;
     gp->mUnk_04 = t0;
     gp->mUnk_06 = t1;
     return 0;
@@ -501,29 +501,29 @@ s32 func_ov002_0211ee90(struct UnkS32x4 *a0) {
     s32 v3 = a0->mUnk_08;
     s32 v4 = a0->mUnk_0c;
     CFieldTargetClearState *p = &data_ov002_021261ec;
-    struct Unk020031ac b0;
-    struct Unk020031ac *v6 = p->mUnk_7ac->GetPosition();
+    struct Vec2 b0;
+    struct Vec2 *v6 = p->mUnk_7ac->GetPosition();
     s32 x, y;
 
-    b0.mUnk_00 = v6->mUnk_00;
-    b0.mUnk_04 = v6->mUnk_04;
+    b0.mX = v6->mX;
+    b0.mY = v6->mY;
     if (v1 == 0xb8 || v1 == 0xb9) {
         if (v2 != 0 || v3 != 0) {
             x = v2 << 0xc;
             y = v3 << 0xc;
         } else {
-            struct Unk020031ac b1;
+            struct Vec2 b1;
             b1 = p->func_ov002_020df420();
 
-            x = b1.mUnk_00;
-            y = b1.mUnk_04;
+            x = b1.mX;
+            y = b1.mY;
         }
     } else {
         x = v2 << 0xc;
         y = v3 << 0xc;
     }
-    b0.mUnk_00 += x;
-    b0.mUnk_04 += y;
+    b0.mX += x;
+    b0.mY += y;
     p->func_ov002_020df30c(v1, b0, v4);
     return 0;
 }
@@ -531,12 +531,12 @@ s32 func_ov002_0211ee90(struct UnkS32x4 *a0) {
 s32 func_ov002_0211ef40(struct UnkS32x3 *a0) {
     s32 v1;
 
-    struct Unk020031ac w0;
+    struct Vec2 w0;
 
     v1 = a0->mUnk_00;
-    w0.mUnk_00 = a0->mUnk_04 * 0x1000;
-    w0.mUnk_04 = a0->mUnk_08 * 0x1000;
-    struct Unk020031ac w1 = w0;
+    w0.mX = a0->mUnk_04 * 0x1000;
+    w0.mY = a0->mUnk_08 * 0x1000;
+    struct Vec2 w1 = w0;
     data_ov002_021261ec.mUnk_350.mUnk_160.mUnk_00[v1].mUnk_04 = w1;
     return 0;
 }
@@ -551,7 +551,7 @@ s32 func_ov002_0211efac(struct UnkS32x4 *a0) {
     s32 v3;
     s32 v4;
     CActor *v5;
-    Unk020031ac *v6;
+    Vec2 *v6;
     s32 v11;
     s32 v12;
 
@@ -561,9 +561,9 @@ s32 func_ov002_0211efac(struct UnkS32x4 *a0) {
     s32 v2 = a0->mUnk_0c;
     v5 = func_ov002_0211ec84();
     v6 = v5->GetPosition();
-    struct Unk020031ac w = *v6;
-    v11 = w.mUnk_00 + (v3 << 0xc);
-    v12 = w.mUnk_04 + (v4 << 0xc);
+    struct Vec2 w = *v6;
+    v11 = w.mX + (v3 << 0xc);
+    v12 = w.mY + (v4 << 0xc);
     if (func_ov002_0211ec74(v1)) {
         data_ov002_021261ec.func_ov002_020ddb80(v1, v11 >> 0xc, v12 >> 0xc, 0);
         data_ov002_021261ec.func_ov002_020ddbd0(v1, v2);
@@ -591,9 +591,9 @@ s32 func_ov002_0211f078(struct UnkS32x3 *a0) {
     s32 v2 = a0->mUnk_04;
     s32 v3 = a0->mUnk_08;
     CActor *v4 = func_ov002_0211ec84();
-    struct Unk020031ac pos = *v4->GetPosition();
-    s32 x = pos.mUnk_00 + (v2 << 0xc);
-    s32 y = pos.mUnk_04 + (v3 << 0xc);
+    struct Vec2 pos = *v4->GetPosition();
+    s32 x = pos.mX + (v2 << 0xc);
+    s32 y = pos.mY + (v3 << 0xc);
     if (v1 > 3 || v1 < 0) {
         v1 = 0;
     }
@@ -606,9 +606,9 @@ s32 func_ov002_0211f0ec(struct UnkS32x3 *a0) {
     s32 v2 = a0->mUnk_04;
     s32 v3 = a0->mUnk_08;
     CActor *v4 = func_ov002_0211ec84();
-    struct Unk020031ac pos = *v4->GetPosition();
-    s32 x = pos.mUnk_00 + (v2 << 0xc);
-    s32 y = pos.mUnk_04 + (v3 << 0xc);
+    struct Vec2 pos = *v4->GetPosition();
+    s32 x = pos.mX + (v2 << 0xc);
+    s32 y = pos.mY + (v3 << 0xc);
     if (v1 > 3 || v1 < 0) {
         v1 = 0;
     }
@@ -621,9 +621,9 @@ s32 func_ov002_0211f160(struct UnkS32x3 *a0) {
     s32 v2 = a0->mUnk_04;
     s32 v3 = a0->mUnk_08;
     CActor *v4 = func_ov002_0211ec84();
-    struct Unk020031ac pos = *v4->GetPosition();
-    s32 x = pos.mUnk_00 + (v2 << 0xc);
-    s32 y = pos.mUnk_04 + (v3 << 0xc);
+    struct Vec2 pos = *v4->GetPosition();
+    s32 x = pos.mX + (v2 << 0xc);
+    s32 y = pos.mY + (v3 << 0xc);
     if (v1 > 3 || v1 < 0) {
         v1 = 0;
     }
@@ -636,8 +636,8 @@ s32 func_ov002_0211f1cc(s32 *a0) {
     return 0;
 }
 
-s32 func_ov002_0211f1ec(struct Unk020031ac *a0) {
-    data_ov002_021261ec.func_ov002_020de2b0(a0->mUnk_00, (u16) a0->mUnk_04);
+s32 func_ov002_0211f1ec(struct Vec2 *a0) {
+    data_ov002_021261ec.func_ov002_020de2b0(a0->mX, (u16) a0->mY);
     return 0;
 }
 
@@ -646,13 +646,13 @@ s32 func_ov002_0211f210(struct UnkS32x3 *a0) {
     return 0;
 }
 
-s32 func_ov002_0211f234(struct Unk020031ac *a0) {
-    data_ov002_021261ec.func_ov002_020de38c(a0->mUnk_00, (u16) a0->mUnk_04);
+s32 func_ov002_0211f234(struct Vec2 *a0) {
+    data_ov002_021261ec.func_ov002_020de38c(a0->mX, (u16) a0->mY);
     return 0;
 }
 
-s32 func_ov002_0211f258(struct Unk020031ac *a0) {
-    gMessageWindow.SetName(a0->mUnk_00, a0->mUnk_04);
+s32 func_ov002_0211f258(struct Vec2 *a0) {
+    gMessageWindow.SetName(a0->mX, a0->mY);
     return 0;
 }
 

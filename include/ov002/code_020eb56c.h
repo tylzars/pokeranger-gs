@@ -39,7 +39,7 @@ public:
     }
     virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 a3);
     virtual void SetPositionXY(s32 a1, s32 a2);
-    virtual void SetPosition(struct Unk020031ac *a1);
+    virtual void SetPosition(struct Vec2 *a1);
     virtual s32 GetColor() {
         return mUnk_7da;
     }
@@ -50,7 +50,7 @@ public:
     virtual void ClearSolidColor();
     virtual void SetColor(s32 a1);
     virtual void RestoreState(struct Unk02010a20T *a1);
-    virtual s32 func_v22(struct Unk020031ac a1);
+    virtual s32 func_v22(struct Vec2 a1);
     virtual void func_v23() {}
     virtual s32 func_v24();
     virtual s32 func_v25() {
@@ -99,14 +99,14 @@ public:
     /* 7c0 */ struct UnkStruct_020d3894 *mUnk_7c0;
     /* 7c4 */ s32 mUnk_7c4;
     /* 7c8 */ s32 mUnk_7c8;
-    /* 7cc */ struct Unk020031ac mUnk_7cc;
+    /* 7cc */ struct Vec2 mUnk_7cc;
     /* 7d4 */ u16 mUnk_7d4;
     /* 7d6 */ s16 mUnk_7d6;
     /* 7d8 */ s16 mUnk_7d8;
     /* 7da */ u16 mUnk_7da;
     /* 7dc */ s32 mUnk_7dc;
     /* 7e0 */ s32 mUnk_7e0;
-    /* 7e4 */ Unk020031ac mUnk_7e4;
+    /* 7e4 */ Vec2 mUnk_7e4;
     /* 7ec */ s16 mUnk_7ec;
     /* 7ee */ s16 mUnk_7ee;
 };

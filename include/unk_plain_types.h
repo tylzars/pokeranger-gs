@@ -15,18 +15,23 @@ struct Unk02010d78 {
     /* 4 */ u32 mUnk_04;
 };
 
-struct Unk0203068c {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ struct UnkS32x4 *mUnk_04;
-    /* 08 */ struct Unk0209bfb0 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+// ScaleAnimState.mStepKind
+#define SCALE_STEP_DELTAS 0
+#define SCALE_STEP_UNIFORM 1
+#define SCALE_STEP_BOTH 2
+#define SCALE_STEP_SQUASH 3
+struct ScaleAnimState {
+    /* 00 */ u8 mIsPingPong;
+    /* 01 */ u8 mStepKind;
+    /* 02 */ u8 mCount;
+    /* 03 */ u8 mCountLimit;
+    /* 04 */ struct UnkS32x4 *mDeltas;
+    /* 08 */ struct ScaleLimits *mLimits;
+    /* 0c */ s32 mScaleX;
+    /* 10 */ s32 mScaleY;
+    /* 14 */ s32 mScaleZ;
+    /* 18 */ s32 mAcceleration;
+    /* 1c */ s32 mSpeed;
 };
 
 struct Unk02034e8cB {
@@ -52,13 +57,13 @@ struct Unk0205ba6cY {
     /* 6 */ u16 mUnk_06;
 };
 
-struct Unk0205f364 {
-    /* 0 */ u16 mUnk_00;
+struct ChapterStartRow {
+    /* 0 */ u16 mMapId;
     /* 2 */ u8 mUnk_02;
     /* 3 */ u8 mUnk_03;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ u8 mUnk_08;
+    /* 4 */ s16 mX;
+    /* 6 */ s16 mY;
+    /* 8 */ u8 mStartNo;
 };
 
 struct Unk0205f634 {
@@ -67,7 +72,7 @@ struct Unk0205f634 {
     /* 6 */ u16 mUnk_06;
 };
 
-struct Unk020f4380 {
+struct RectS32 {
     s32 x, y, w, h;
 };
 
@@ -89,21 +94,21 @@ struct UnkS16x4 {
     /* 6 */ s16 mUnk_06;
 };
 
-struct Unk02031304 {
+struct ArcMotion {
 #ifdef __cplusplus
-    s32 func_02031304(s32 a1);
+    s32 Advance(s32 a1);
 #endif
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 00 */ s32 mRemainingFrames;
+    /* 04 */ s32 mHeight;
+    /* 08 */ s32 mGravity;
+    /* 0c */ s32 mHeightSpeed;
+    /* 10 */ s32 mMinHeightSpeed;
+    /* 14 */ s32 mXPerFrame;
+    /* 18 */ s32 mYPerFrame;
+    /* 1c */ s32 mStartX;
+    /* 20 */ s32 mStartY;
+    /* 24 */ s32 mEndX;
+    /* 28 */ s32 mEndY;
 };
 
 struct UnkS32x12 {
@@ -123,14 +128,14 @@ struct UnkS32x12 {
 
 struct Unkov003_020f26f4B;
 
-struct Unk020031ac {
+struct Vec2 {
 #ifdef __cplusplus
     s32 LengthSquared();
-    s32 func_ov003_020f4d64(Unk020031ac *a1, Unkov003_020f26f4B *a2, s32 a3, s32 a4, s32 a5);
+    s32 func_ov003_020f4d64(Vec2 *a1, Unkov003_020f26f4B *a2, s32 a3, s32 a4, s32 a5);
 #endif
 
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mY;
 };
 
 struct UnkS32x3 {

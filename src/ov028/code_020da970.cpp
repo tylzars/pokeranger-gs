@@ -113,7 +113,7 @@ void CDemoWave::func_v5() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CDemoWave::func_v2(s32 a1, Unk020031ac *a2) {
+s32 CDemoWave::func_v2(s32 a1, Vec2 *a2) {
     func_ov028_020d31b0(mUnk_0c);
     G3_Translate(-0x100, -0x38, -0x80);
     return 1;

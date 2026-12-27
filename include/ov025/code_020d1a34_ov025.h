@@ -11,7 +11,7 @@
 #include "main/script_player.h"
 
 struct Unkov023_020d63d4Y;
-struct Unk020031ac;
+struct Vec2;
 
 class CDoubleScreenActor : public CActor {
 public:
@@ -22,7 +22,7 @@ public:
     /* 1d8 */ s32 mUnk_1d8;
     /* 1dc */ s32 mUnk_1dc;
     /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ struct Unk020031ac mUnk_1e4;
+    /* 1e4 */ struct Vec2 mUnk_1e4;
     /* 1ec */ s32 mUnk_1ec;
     /* 1f0 */ s32 mUnk_1f0;
     /* 1f4 */ s32 mUnk_1f4;
@@ -42,13 +42,13 @@ public:
     virtual ~CDoubleScreenObject();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
-    virtual void StartMoveBySpeed(struct Unk020031ac *a1, s32 a2);
+    virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
     void func_ov025_020d17a8();
     void func_ov025_020d1d0c(s32 a1, s32 a2);
     void func_ov025_020d1d50(s32 a1, s32 a2);
     void func_ov025_020d1dd4(s32 a1, s32 a2);
     void func_ov025_020d1e60(s32 a1, s32 a2);
-    void func_ov025_020d1bf4(Unk020031ac *a1, s32 a2, s32 a3);
+    void func_ov025_020d1bf4(Vec2 *a1, s32 a2, s32 a3);
     void func_ov025_020d1f4c(s32 a1);
 
     /* 200 */ CActorIcon mUnk_200;

@@ -82,8 +82,8 @@ static inline u32 func_02052688_inline(CLineBase *a0, s32 a1) {
 }
 
 void CLineBase::func_v4(s32 a1, s32 a2) {
-    Unk020031ac v1;
-    Unk020031ac *p1;
+    Vec2 v1;
+    Vec2 *p1;
     Unk020524c8C *p2;
     s32 v2;
     s32 v3;
@@ -95,16 +95,16 @@ void CLineBase::func_v4(s32 a1, s32 a2) {
     if (mUnk_08 == 0) {
         v5 = mUnk_08++;
         p1 = &mUnk_18[v5];
-        p1->mUnk_00 = a1;
-        p1->mUnk_04 = a2;
+        p1->mX = a1;
+        p1->mY = a2;
         return;
     }
     func_02052988(&v1);
-    v2 = v1.mUnk_00 - a1;
+    v2 = v1.mX - a1;
     if (v2 < 0) {
         v2 = -v2;
     }
-    v3 = v1.mUnk_04 - a2;
+    v3 = v1.mY - a2;
     if (v3 < 0) {
         v3 = -v3;
     }
@@ -118,8 +118,8 @@ void CLineBase::func_v4(s32 a1, s32 a2) {
     }
     v5 = func_02052688_inline(this, mUnk_08);
     p1 = &mUnk_18[v5];
-    p1->mUnk_00 = a1;
-    p1->mUnk_04 = a2;
+    p1->mX = a1;
+    p1->mY = a2;
     mUnk_1c[func_02052688_inline(this, mUnk_08 - 1)] = v4;
     mUnk_10 += v4;
     v6 = mUnk_14 + v4;
@@ -133,14 +133,14 @@ void CLineBase::func_v4(s32 a1, s32 a2) {
     v5 = func_02052688_inline(this, mUnk_08 - 2);
     p2 = &mUnk_20[v5];
     p1 = &mUnk_18[v5];
-    p2->mUnk_00.mUnk_00 = p1->mUnk_00;
-    p2->mUnk_00.mUnk_04 = p1->mUnk_04;
-    p2->mUnk_08.mUnk_00 = a1;
-    p2->mUnk_08.mUnk_04 = a2;
-    v7 = FX_Atan2Idx(a2 - p2->mUnk_00.mUnk_04, p2->mUnk_08.mUnk_00 - p2->mUnk_00.mUnk_00) >> 4;
+    p2->mUnk_00.mX = p1->mX;
+    p2->mUnk_00.mY = p1->mY;
+    p2->mUnk_08.mX = a1;
+    p2->mUnk_08.mY = a2;
+    v7 = FX_Atan2Idx(a2 - p2->mUnk_00.mY, p2->mUnk_08.mX - p2->mUnk_00.mX) >> 4;
     p1 = &mUnk_24[v5];
-    p1->mUnk_00 = FX_SinCosTable_[v7 << 1];
-    p1->mUnk_04 = FX_SinCosTable_[(v7 << 1) + 1];
+    p1->mX = FX_SinCosTable_[v7 << 1];
+    p1->mY = FX_SinCosTable_[(v7 << 1) + 1];
 }
 
 void CLineBase::func_v5(s32 a1) {

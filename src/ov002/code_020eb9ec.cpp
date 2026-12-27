@@ -37,27 +37,27 @@ CFieldPartyNpc::CFieldPartyNpc() {
     mUnk_904.mUnk_100 = 0;
     mUnk_904.mUnk_108 = 0;
     mUnk_904.mUnk_10c = 0;
-    mUnk_904.mUnk_110.mUnk_00 = 0;
-    mUnk_904.mUnk_110.mUnk_04 = 0;
+    mUnk_904.mUnk_110.mX = 0;
+    mUnk_904.mUnk_110.mY = 0;
     mUnk_a1c = 0;
     mUnk_a20 = 0;
     mUnk_a24 = 0;
 }
 
-static inline Unk020031acB CFieldPartyNpc_func_v2_delta(const Unk020031ac &a0, const Unk020031ac &a1) {
-    return Unk020031acB((a0.mUnk_00 >> 0xc) - (a1.mUnk_00 >> 0xc), (a0.mUnk_04 >> 0xc) - (a1.mUnk_04 >> 0xc));
+static inline Unk020031acB CFieldPartyNpc_func_v2_delta(const Vec2 &a0, const Vec2 &a1) {
+    return Unk020031acB((a0.mX >> 0xc) - (a1.mX >> 0xc), (a0.mY >> 0xc) - (a1.mY >> 0xc));
 }
 
 void CFieldPartyNpc::func_v2(s32 a1) {
     CFieldContext *v1;
     s32 v2;
-    Unk020031ac *v3;
-    Unk020031ac *v4;
+    Vec2 *v3;
+    Vec2 *v4;
     s32 v5;
     s32 v6;
     s32 v8;
     CFieldPlayer *v9;
-    struct Unk020031ac *v12;
+    struct Vec2 *v12;
     CFieldContext *v13;
     s32 v14;
 
@@ -69,8 +69,8 @@ void CFieldPartyNpc::func_v2(s32 a1) {
         v3 = GetPosition();
         v4 = mUnk_904.func_ov002_020ec5a4(mUnk_904.mUnk_108);
         v5 = a1 + (a1 << 1);
-        v6 = v3->mUnk_04 - v4->mUnk_04;
-        if (AbsValue(v3->mUnk_00 - v4->mUnk_00) < (u32) (v5 << 0xc) && AbsValue(v6) < (u32) (v5 << 0xc)) {
+        v6 = v3->mY - v4->mY;
+        if (AbsValue(v3->mX - v4->mX) < (u32) (v5 << 0xc) && AbsValue(v6) < (u32) (v5 << 0xc)) {
             Disable();
             mUnk_a20 = mUnk_a20 | 2;
         } else {
@@ -99,10 +99,10 @@ void CFieldPartyNpc::func_v2(s32 a1) {
             } else {
                 mUnk_a20 = mUnk_a20 & ~4;
                 Unk020031acB sp14 = *GetPosition();
-                Unk020031ac spc;
+                Vec2 spc;
                 v12 = mUnk_904.func_ov002_020ec5a4(mUnk_904.mUnk_10c);
                 mUnk_904.func_ov002_020ec2b4(v12);
-                if (ComputeApproxLength(v12->mUnk_00 - sp14.mUnk_00, v12->mUnk_04 - sp14.mUnk_04) > 0x1f800) {
+                if (ComputeApproxLength(v12->mX - sp14.mX, v12->mY - sp14.mY) > 0x1f800) {
                     v13 = data_ov002_021260e0;
                     v14 = v13->func_v11(-1)->mUnk_7f8;
                     if (v14 == 0) {
@@ -110,8 +110,8 @@ void CFieldPartyNpc::func_v2(s32 a1) {
                     }
                     mUnk_904.func_ov002_020ebfe0(&sp14, v12, &spc, 0x20000, (v14 + 0x800) * a1, 1);
                     Unk020031acB delta = CFieldPartyNpc_func_v2_delta(spc, sp14);
-                    if (delta.mUnk_00 != 0 || delta.mUnk_04 != 0) {
-                        mMover.CFieldPartyNpc_func_v2_inline(spc.mUnk_00, spc.mUnk_04);
+                    if (delta.mX != 0 || delta.mY != 0) {
+                        mMover.CFieldPartyNpc_func_v2_inline(spc.mX, spc.mY);
                     }
                     func_v5(2, 0);
                 } else {

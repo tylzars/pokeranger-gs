@@ -472,20 +472,20 @@ void CSignMemoInputState::func_v14() {
 
 void CSignMemoInputState::func_v15() {
     CActor *v1;
-    Unk020031ac *v2;
+    Vec2 *v2;
     s32 v3;
     s32 v4;
     CActor *v5;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     v1 = mUnk_10.GetActor(2);
     v2 = v1->GetPosition();
-    v3 = v2->mUnk_00;
-    v4 = v2->mUnk_04;
-    sp0.mUnk_00 = v3;
-    sp0.mUnk_04 = v4;
-    sp0.mUnk_00 = v3 + v1->mAnimPlayer.mOffset.mUnk_00;
-    sp0.mUnk_04 = v4 + v1->mAnimPlayer.mOffset.mUnk_04;
+    v3 = v2->mX;
+    v4 = v2->mY;
+    sp0.mX = v3;
+    sp0.mY = v4;
+    sp0.mX = v3 + v1->mAnimPlayer.mOffset.mX;
+    sp0.mY = v4 + v1->mAnimPlayer.mOffset.mY;
     v5 = mUnk_10.GetActor(3);
     v5->SetPosition(&sp0);
 }

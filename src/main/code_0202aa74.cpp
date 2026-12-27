@@ -296,27 +296,27 @@ void CEnvEffectStorm::BuildSpiralPoints() {
 extern const s32 data_0209bd84[];
 extern const s32 data_0209bd94[];
 
-void CEnvEffectStorm::InitAnimParams(s32 rowIndex, struct Unk0203068c *anim, s32 setsValues) {
+void CEnvEffectStorm::InitAnimParams(s32 rowIndex, struct ScaleAnimState *anim, s32 setsValues) {
     u8 v1 = gStormAnimRows[rowIndex].mUnk_00;
     u8 repeatLimit = gStormAnimRows[rowIndex].mRepeatLimit;
-    anim->mUnk_00 = rowIndex;
-    anim->mUnk_01 = v1;
-    anim->mUnk_03 = repeatLimit;
-    anim->mUnk_02 = 0;
+    anim->mIsPingPong = rowIndex;
+    anim->mStepKind = v1;
+    anim->mCountLimit = repeatLimit;
+    anim->mCount = 0;
     if (setsValues == TRUE) {
-        anim->mUnk_0c = gStormAnimValues[rowIndex].mUnk_00;
-        anim->mUnk_10 = gStormAnimValues[rowIndex].mUnk_04;
-        anim->mUnk_14 = gStormAnimValues[rowIndex].mUnk_08;
+        anim->mScaleX = gStormAnimValues[rowIndex].mUnk_00;
+        anim->mScaleY = gStormAnimValues[rowIndex].mUnk_04;
+        anim->mScaleZ = gStormAnimValues[rowIndex].mUnk_08;
     }
-    anim->mUnk_18 = gStormAnimValues[rowIndex].mUnk_0c;
-    anim->mUnk_1c = gStormAnimValues[rowIndex].mUnk_10;
-    anim->mUnk_04 = (struct UnkS32x4 *) data_0209bd94 + gStormAnimRows[rowIndex].mUnk_02;
-    anim->mUnk_08 = (struct Unk0209bfb0 *) data_0209bd84 + gStormAnimRows[rowIndex].mUnk_03;
+    anim->mAcceleration = gStormAnimValues[rowIndex].mUnk_0c;
+    anim->mSpeed = gStormAnimValues[rowIndex].mUnk_10;
+    anim->mDeltas = (struct UnkS32x4 *) data_0209bd94 + gStormAnimRows[rowIndex].mUnk_02;
+    anim->mLimits = (struct ScaleLimits *) data_0209bd84 + gStormAnimRows[rowIndex].mUnk_03;
 }
 
 void CEnvEffectStorm::NopStormParticle(s32 unused, u8 *unused2) {}
 
-s32 CEnvEffectStorm::func_v2(s32 depth, struct Unk020031ac *camera) {
+s32 CEnvEffectStorm::func_v2(s32 depth, struct Vec2 *camera) {
     CEnvEffectBase::func_v2(depth, camera);
 }
 

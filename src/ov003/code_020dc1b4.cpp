@@ -85,8 +85,8 @@ void CCapturePichuSupportBigIcon::func_ov003_020dc364() {
 }
 
 void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
-    Unk020031ac b8;
-    Unk020031ac b0;
+    Vec2 b8;
+    Vec2 b0;
     s32 v1;
 
     if (!(mUnk_1d8 & 1)) {
@@ -106,8 +106,8 @@ void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
                 func_v5(2, 0);
             }
             if (!func_ov003_020dc3b0_inline()) {
-                b8.mUnk_00 = GetPosition()->mUnk_00;
-                b8.mUnk_04 = 0xb0000;
+                b8.mX = GetPosition()->mX;
+                b8.mY = 0xb0000;
                 mMover.StartMoveByFrames(&b8, 0xa);
                 mUnk_1dc = 0xc;
             }
@@ -161,8 +161,8 @@ void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
             break;
         case 7:
             if (mAnimPlayer.func_ov003_020efebc_inline() == 1) {
-                b0.mUnk_00 = 0x80000;
-                b0.mUnk_04 = 0x60000;
+                b0.mX = 0x80000;
+                b0.mY = 0x60000;
                 mMover.StartMoveByFrames(&b0, 0x2d);
                 gSoundManager.StartSeqArc(0x171);
                 mHeightMotion.StartJump(0x40000, 0x2d, 0);
@@ -201,13 +201,13 @@ void CCapturePichuSupportBigIcon::func_v3() {
 
 void CCapturePichuSupportBigIcon::func_ov003_020dc808(s32 a1) {
     CCapturePichuSupportBigIcon *icon = this;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     icon->SetPositionXY(0xc0000, 0xf0000);
     icon->mDrawImp.mScaleX = 0x1000;
     icon->mDrawImp.mScaleY = 0x1000;
-    sp0.mUnk_00 = 0xc0000;
-    sp0.mUnk_04 = a1;
+    sp0.mX = 0xc0000;
+    sp0.mY = a1;
     icon->StartMoveBySpeed(&sp0, 0x8000);
     icon->func_v5(1, 0);
     icon->mUnk_1e0 = 0;
@@ -220,11 +220,11 @@ void CCapturePichuSupportBigIcon::func_ov003_020dc884() {
 }
 
 void CCapturePichuSupportBigIcon::func_ov003_020dc8ac() {
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     func_v5(1, 0);
-    sp0.mUnk_00 = GetPosition()->mUnk_00;
-    sp0.mUnk_04 = 0xf0000;
+    sp0.mX = GetPosition()->mX;
+    sp0.mY = 0xf0000;
     StartMoveBySpeed(&sp0, 0x8000);
 }
 
@@ -251,7 +251,7 @@ static inline BOOL func_ov003_020dc96c_inline(s32 px, s32 py, s32 x, s32 y, s32 
     return 0;
 }
 
-s32 CCapturePichuSupportBigIcon::func_ov003_020dc96c(Unk020031ac *a1) {
+s32 CCapturePichuSupportBigIcon::func_ov003_020dc96c(Vec2 *a1) {
     s32 v1;
     CTouchPanel *v2;
     s32 v3;
@@ -269,7 +269,7 @@ s32 CCapturePichuSupportBigIcon::func_ov003_020dc96c(Unk020031ac *a1) {
         if (v2->mPressed != 0) {
             v5 = v2->mY << 0xc;
             v3 = v2->mX << 0xc;
-            v8 = func_ov003_020dc96c_inline(v3, v5, a1->mUnk_00 - 0x8000, a1->mUnk_04 - 0x10000, 0x20000, 0x30000);
+            v8 = func_ov003_020dc96c_inline(v3, v5, a1->mX - 0x8000, a1->mY - 0x10000, 0x20000, 0x30000);
             if (v8 == 1) {
                 return 1;
             }

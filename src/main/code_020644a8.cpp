@@ -61,8 +61,8 @@ void CTouchEmulation::func_v2(s32 a1) {
     if ((v2 & 0x80000000) == 0) {
         return;
     }
-    v1->x = GetPosition()->mUnk_00 >> 0xc;
-    v1->y = GetPosition()->mUnk_04 >> 0xc;
+    v1->x = GetPosition()->mX >> 0xc;
+    v1->y = GetPosition()->mY >> 0xc;
     v3 = v1->x;
     if (v3 >= 0x100 || (v3 = v1->y) >= 0xc0) {
         return;

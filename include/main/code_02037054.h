@@ -15,8 +15,8 @@ struct MassEmitterSprite;
 struct MassEmitterSetup;
 struct MassEmitterParticle;
 struct EnvEffectModelFile;
-struct Unk0209bdb8;
-struct Unk0209bdd8;
+struct AlphaRampPreset;
+struct ScaleAnimPreset;
 
 struct MassEmitterSprite {
     /* 00 */ u16 mAlpha;
@@ -29,10 +29,10 @@ struct MassEmitterSprite {
     /* 18 */ u8 pad_18[0x18];
     /* 30 */ s32 mSin;
     /* 34 */ s32 mCos;
-    /* 38 */ struct Unk020031ac mPosition;
+    /* 38 */ struct Vec2 mPosition;
     /* 40 */ u8 pad_40[0x8];
-    /* 48 */ struct Unk02030fe4 mTexAnim;
-    /* 58 */ struct Unk020305c4B mScaleAnim;
+    /* 48 */ struct TexAnim mTexAnim;
+    /* 58 */ struct ScaleAnim mScaleAnim;
     /* 98 */ struct AlphaRamp mFade;
 };
 
@@ -41,7 +41,7 @@ struct MassEmitterSetup {
     /* 04 */ s32 mY;
     /* 08 */ u8 pad_08[0x14];
     /* 1c */ struct EnvEffectParamRecord *mParamRecords[4];
-    /* 2c */ struct Unk020305c4 *mAnimRecords[4];
+    /* 2c */ struct EnvEffectAnimRecord *mAnimRecords[4];
     /* 3c */ u8 pad_3c[0x4];
     /* 40 */ CTexture *mTextures[4];
     /* 50 */ struct TexturePalette *mTexturePalettes[4];
@@ -83,10 +83,10 @@ struct MassEmitterParticle {
     /* 04 */ s32 mPositionY;
     /* 08 */ s32 mStartPositionX;
     /* 0c */ s32 mStartPositionY;
-    /* 10 */ struct Unk020031ac mOffset;
+    /* 10 */ struct Vec2 mOffset;
     /* 18 */ s32 mVelocityX;
     /* 1c */ s32 mVelocityY;
-    /* 20 */ struct Unk020031ac mDriftOffset;
+    /* 20 */ struct Vec2 mDriftOffset;
     /* 28 */ s32 mDriftVelocityX;
     /* 2c */ s32 mDriftVelocityY;
     /* 30 */ s32 mPixelX;
@@ -134,13 +134,13 @@ public:
     void SetupPartMaterialAndQuad(s32 a1, struct EnvEffectParamRecord *a2);
     CEnvEffMassEmitter();
     virtual ~CEnvEffMassEmitter();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void Reset();
     virtual void Setup(void *a1);
     virtual void Update(u32 a1);
     virtual void Release();
-    virtual void SetPosition(struct Unk020031ac *a1, s32 a2);
+    virtual void SetPosition(struct Vec2 *a1, s32 a2);
     virtual void Start();
     virtual void Stop();
     virtual void FadeIn(s32 a1);
@@ -186,7 +186,7 @@ public:
     /* 43c */ u8 pad_43c[0xc];
 };
 
-extern const struct Unk0209bdb8 gMassEmitterFallFadeRamp;
-extern const struct Unk0209bdb8 gMassEmitterStopFadeRamp;
-extern const struct Unk0209bdd8 gMassEmitterScaleAnimState10;
-extern const struct Unk0209bdd8 gMassEmitterScaleAnimState17;
+extern const struct AlphaRampPreset gMassEmitterFallFadeRamp;
+extern const struct AlphaRampPreset gMassEmitterStopFadeRamp;
+extern const struct ScaleAnimPreset gMassEmitterScaleAnimState10;
+extern const struct ScaleAnimPreset gMassEmitterScaleAnimState17;

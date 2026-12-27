@@ -76,8 +76,8 @@ void Unk020bd32c::func_0205bd10() {
     mUnk_04 = ~RandomBelow(0x20) & 0x1f;
     func_0205c3a4_inline7()->mUnk_2c = 0;
     struct Unk020bd320A *b = func_0205c3a4_inline7();
-    b->mUnk_24.mUnk_00 = 0x166000;
-    b->mUnk_24.mUnk_04 = 0x164000;
+    b->mUnk_24.mX = 0x166000;
+    b->mUnk_24.mY = 0x164000;
     func_0205c3a4_inline7()->mUnk_2e = -1;
     func_0205c3a4_inline7()->mUnk_32 = 0;
     func_0205c3a4_inline7()->mUnk_34 = 0;
@@ -520,11 +520,11 @@ s32 Unk020bd32c::func_0205cf8c() {
     return v1;
 }
 
-void func_0205cfc8(Unk020bd32c *a0, s32 a1, const struct Unk020031ac *a2) {
+void func_0205cfc8(Unk020bd32c *a0, s32 a1, const struct Vec2 *a2) {
     func_0205c3a4_inline7()->mUnk_1e0c[a1] = *a2;
 }
 
-struct Unk020031ac *Unk020bd32c::func_0205cffc(s32 a1) {
+struct Vec2 *Unk020bd32c::func_0205cffc(s32 a1) {
     return &func_0205c3a4_inline7()->mUnk_1e0c[a1];
 }
 

@@ -214,15 +214,15 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             break;
         }
         case 25:
-            return v1->GetPosition()->mUnk_00;
+            return v1->GetPosition()->mX;
         case 26:
-            return v1->GetPosition()->mUnk_04;
+            return v1->GetPosition()->mY;
         case 27:
             return v1->mHeightMotion.mBaseHeight + v1->mHeightMotion.mOffset;
         case 28:
-            return v1->GetPosition()->mUnk_00;
+            return v1->GetPosition()->mX;
         case 29:
-            return v1->GetPosition()->mUnk_04;
+            return v1->GetPosition()->mY;
         case 30:
             return v1->mFacingAngle;
         case 31:

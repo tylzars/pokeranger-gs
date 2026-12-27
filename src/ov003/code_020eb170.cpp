@@ -85,7 +85,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                         } else {
                             CCaptureActor *v10 = func_ov003_020eb170_inline((s32) v2, v9);
                             if (v10 != 0) {
-                                struct Unk020031ac b04 = v10->func_1d4_inline();
+                                struct Vec2 b04 = v10->func_1d4_inline();
                                 mUnk_4ec->mUnk_33ac->func_ov003_020ec8dc(&b04);
                             }
                         }
@@ -113,7 +113,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                 return 1;
             } else {
                 struct Unkov003_020eb170D b64;
-                struct Unk020031ac b24[8];
+                struct Vec2 b24[8];
 
                 b64 = *(struct Unkov003_020eb170D *) &v6->mUnk_208;
                 v7 = v2->func_ov003_020f3d04(b24, &b64, v6->func_02056c70());
@@ -242,7 +242,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
                                 struct UnkS32x3 sp10;
                                 *&sp1c = *(struct Quad_b4f4 *) &v11->mUnk_208;
                                 v20 = v11->func_02056c70();
-                                set_xy_b4f4(&sp10, mUnk_f8.mUnk_1d4.mUnk_00, mUnk_f8.mUnk_1d4.mUnk_04);
+                                set_xy_b4f4(&sp10, mUnk_f8.mUnk_1d4.mX, mUnk_f8.mUnk_1d4.mY);
                                 sp10.mUnk_08 = mUnk_f8.mUnk_1d4.mUnk_08 + v20;
                                 if (DoesCircleOverlapSegment(&sp1c, &sp10) != 0) {
                                     mUnk_14 = 0x1e;

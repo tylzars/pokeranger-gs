@@ -121,28 +121,28 @@ s32 func_ov025_020d0e30(Unkov025_020d0e30 *a0) {
 
 s32 func_ov025_020d0e70(s32 *a0) {
     CDoubleScreenObject *v1;
-    Unk020031ac *v2;
+    Vec2 *v2;
 
     v1 = (func_ov025_020d0a98(*a0));
     if (!v1) {
         return 0;
     }
     v2 = v1->GetPosition();
-    struct Unk020031ac w = *v2;
-    return w.mUnk_00 >> 0xc;
+    struct Vec2 w = *v2;
+    return w.mX >> 0xc;
 }
 
 s32 func_ov025_020d0eb8(s32 *a0) {
     CDoubleScreenObject *v1;
-    Unk020031ac *v2;
+    Vec2 *v2;
 
     v1 = (func_ov025_020d0a98(*a0));
     if (!v1) {
         return 0;
     }
     v2 = v1->GetPosition();
-    struct Unk020031ac w = *v2;
-    return w.mUnk_04 >> 0xc;
+    struct Vec2 w = *v2;
+    return w.mY >> 0xc;
 }
 
 struct Unkov025_020d0f00 {
@@ -246,12 +246,12 @@ s32 func_ov025_020d1088(s32 *a0) {
     return 0;
 }
 
-s32 func_ov025_020d10b0(Unk020031ac *a0) {
+s32 func_ov025_020d10b0(Vec2 *a0) {
     u16 v1;
     CDoubleScreenObject *v2;
 
-    v1 = a0->mUnk_04;
-    v2 = func_ov025_020d0a98(a0->mUnk_00);
+    v1 = a0->mY;
+    v2 = func_ov025_020d0a98(a0->mX);
     if (v2 != 0) {
         v2->SetFacingAngle(v1);
     }

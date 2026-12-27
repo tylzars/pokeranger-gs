@@ -87,7 +87,7 @@ s32 ObjFiles::UploadPalette(s32 screen, s32 srcOffset, s32 destOffset, s32 size)
     return 0;
 }
 
-s32 ObjFiles::MakeCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 oamLimit, struct Unk020031ac *pos,
+s32 ObjFiles::MakeCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 oamLimit, struct Vec2 *pos,
                            s32 paletteNumber, s32 priority, s32 a8) {
     s32 made __attribute__((aligned(4)));
     s32 isLoaded;
@@ -183,7 +183,7 @@ s32 ObjFiles::MakeCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 
     return made;
 }
 
-s32 ObjFiles::MakeAffineCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 oamLimit, struct Unk020031ac *pos,
+s32 ObjFiles::MakeAffineCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 oamLimit, struct Vec2 *pos,
                                  MtxFx22 *cellMtx, s32 affineIndex, s32 isDoubleSize, s32 paletteNumber, s32 priority,
                                  s32 a11) {
     s32 made __attribute__((aligned(4)));
@@ -354,7 +354,7 @@ void CG2DCell::AdvanceAnimation() {
     }
 }
 
-s32 CG2DCell::DrawOams(s32 objCharMode, GXOamAttr *oams, s32 firstOam, s32 oamLimit, struct Unk020031ac *pos) {
+s32 CG2DCell::DrawOams(s32 objCharMode, GXOamAttr *oams, s32 firstOam, s32 oamLimit, struct Vec2 *pos) {
     s32 made;
     s32 v2;
     s32 v3;
@@ -371,7 +371,7 @@ s32 CG2DCell::DrawOams(s32 objCharMode, GXOamAttr *oams, s32 firstOam, s32 oamLi
     made = 0;
     ClearDrawResults();
     if (mFiles != NULL) {
-        Unk020031ac drawPos = *pos;
+        Vec2 drawPos = *pos;
         sourceKind = mSourceKind;
         switch (sourceKind) {
             case CELL_SOURCE_CELL:
@@ -380,8 +380,8 @@ s32 CG2DCell::DrawOams(s32 objCharMode, GXOamAttr *oams, s32 firstOam, s32 oamLi
             case CELL_SOURCE_ANIM:
                 cellIndex = *(*mAnimFrame);
                 if ((mAnimSequence->mAnimType & 0xff) != 0) {
-                    drawPos.mUnk_00 = drawPos.mUnk_00 + (mAnimTransX << 0xc);
-                    drawPos.mUnk_04 = drawPos.mUnk_04 + (mAnimTransY << 0xc);
+                    drawPos.mX = drawPos.mX + (mAnimTransX << 0xc);
+                    drawPos.mY = drawPos.mY + (mAnimTransY << 0xc);
                 }
                 break;
             default:

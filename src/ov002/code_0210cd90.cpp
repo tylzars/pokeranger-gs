@@ -195,10 +195,10 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
             p->func_ov002_0210ba04();
         }
         p->func_ov002_021005e0();
-        s32 y = p->GetPosition()->mUnk_04;
-        s32 x = p->GetPosition()->mUnk_00;
-        p->mUnk_89c.mUnk_00 = x;
-        p->mUnk_89c.mUnk_04 = y;
+        s32 y = p->GetPosition()->mY;
+        s32 x = p->GetPosition()->mX;
+        p->mUnk_89c.mX = x;
+        p->mUnk_89c.mY = y;
         p->mUnk_8a8 = p->mFacingAngle;
         p->mDrawImp.mPaletteNumber = i;
         if (v4 == i) {
@@ -221,7 +221,7 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
         CFieldActor *p = func_v11(-1);
         mUnk_2434->func_0204c1c8();
         mUnk_2434->func_0204c244();
-        mUnk_2434->func_0204c16c(p->GetPosition()->mUnk_00 >> 12, p->GetPosition()->mUnk_04 >> 12);
+        mUnk_2434->func_0204c16c(p->GetPosition()->mX >> 12, p->GetPosition()->mY >> 12);
         gHeaps.SetCurrent(v13);
     }
     func_02052d50();
@@ -443,7 +443,7 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
         }
         func_ov002_020d5920(a);
         if (mUnk_569c != NULL) {
-            mUnk_569c->func_0204bb00(mUnk_b0.mUnk_00.mPos.mUnk_00 - 0x80000, mUnk_b0.mUnk_00.mPos.mUnk_04 - 0x60000);
+            mUnk_569c->func_0204bb00(mUnk_b0.mUnk_00.mPos.mX - 0x80000, mUnk_b0.mUnk_00.mPos.mY - 0x60000);
             mUnk_569c->func_v0(a);
         }
     }
@@ -535,31 +535,31 @@ void CCommuContext::func_v42(CCommuDataManager *a1, s32 a2) {
     v4 = v2->mState & 0x7f;
     switch (v4) {
         case 9:
-            v2->mPosition[0] = v1->GetPosition()->mUnk_00 >> 0xc;
-            v2->mPosition[1] = v1->GetPosition()->mUnk_04 >> 0xc;
+            v2->mPosition[0] = v1->GetPosition()->mX >> 0xc;
+            v2->mPosition[1] = v1->GetPosition()->mY >> 0xc;
             v2->mAngle = ((CCommuPlayer *) v1)->mUnk_8a4;
             break;
         case 3:
             v2->mAngle = v1->mFacingAngle;
-            v2->mPosition[0] = v1->mMover.mGoal.mUnk_00 >> 0xc;
-            v2->mPosition[1] = v1->mMover.mGoal.mUnk_04 >> 0xc;
+            v2->mPosition[0] = v1->mMover.mGoal.mX >> 0xc;
+            v2->mPosition[1] = v1->mMover.mGoal.mY >> 0xc;
             break;
         case 1:
             v2->mAngle = v1->mFacingAngle;
-            v2->mPosition[0] = v1->mMover.mGoal.mUnk_00 >> 0xc;
-            v2->mPosition[1] = v1->mMover.mGoal.mUnk_04 >> 0xc;
+            v2->mPosition[0] = v1->mMover.mGoal.mX >> 0xc;
+            v2->mPosition[1] = v1->mMover.mGoal.mY >> 0xc;
             break;
         case 0xa:
             v2->mAngle = v1->mFacingAngle;
-            v2->mPosition[0] = v1->GetPosition()->mUnk_00 >> 0xc;
-            v2->mPosition[1] = v1->GetPosition()->mUnk_04 >> 0xc;
+            v2->mPosition[0] = v1->GetPosition()->mX >> 0xc;
+            v2->mPosition[1] = v1->GetPosition()->mY >> 0xc;
             break;
         case 0:
         case 4:
         case 5:
             v2->mAngle = v1->mFacingAngle;
-            v2->mPosition[0] = v1->GetPosition()->mUnk_00 >> 0xc;
-            v2->mPosition[1] = v1->GetPosition()->mUnk_04 >> 0xc;
+            v2->mPosition[0] = v1->GetPosition()->mX >> 0xc;
+            v2->mPosition[1] = v1->GetPosition()->mY >> 0xc;
             break;
         case 2:
         case 6:
@@ -567,8 +567,8 @@ void CCommuContext::func_v42(CCommuDataManager *a1, s32 a2) {
         case 8:
         default:
             v2->mAngle = v1->mFacingAngle;
-            GetPlayerState(a2)->mPosition[0] = v1->mMover.mGoal.mUnk_00 >> 0xc;
-            GetPlayerState(a2)->mPosition[1] = v1->mMover.mGoal.mUnk_04 >> 0xc;
+            GetPlayerState(a2)->mPosition[0] = v1->mMover.mGoal.mX >> 0xc;
+            GetPlayerState(a2)->mPosition[1] = v1->mMover.mGoal.mY >> 0xc;
             break;
     }
     for (u8 i = 0; i < 4; i++) {
@@ -811,8 +811,8 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
             p->func_ov002_020f7794(d->mUnk_19, d->mUnk_1a);
             s32 y1 = d->mUnk_18 << 12;
             s32 x1 = d->mUnk_17 << 12;
-            p->mUnk_7cc.mUnk_00 = x1;
-            p->mUnk_7cc.mUnk_04 = y1;
+            p->mUnk_7cc.mX = x1;
+            p->mUnk_7cc.mY = y1;
             p->mUnk_875 = 0;
             p->mUnk_875 |= d->mUnk_12;
             p->mUnk_920 = d;

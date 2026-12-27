@@ -521,13 +521,13 @@ s32 ActorData::LoadData(struct AcfHeader **archive, s32 fileId, s32 kindMask, s3
         cursor = CreateG2dCells((struct Unk0200fbcc *) this, archive, header, cursor, kindMask, loadFlags, charsSlots,
                                 bankSlots, (CActorG2dCell *) cellBuffer, bufferSize);
     }
-    struct Unk020031ac *animInfos = header->mAnimInfos;
+    struct Vec2 *animInfos = header->mAnimInfos;
     mAnims = (struct ActorAnim *) cursor;
     cursor += mAnimCount * sizeof(struct ActorAnim);
     loadedCount = 0;
     i = header->mFirstAnimFileIndex;
     for (u32 animIndex = 0; animIndex < header->mAnimCount; animIndex++) {
-        if (kindMask & header->mAnimInfos[animIndex].mUnk_00) {
+        if (kindMask & header->mAnimInfos[animIndex].mX) {
             s32 *animFile = (s32 *) FindAcfFileData(archive, i);
             if (animFile != NULL) {
                 Uncompress(animFile, (struct Unk0200bb78 **) cursor);
@@ -535,8 +535,8 @@ s32 ActorData::LoadData(struct AcfHeader **archive, s32 fileId, s32 kindMask, s3
                     (struct ActorAnimBlock *) FindPartByTag((NNSG2dBinaryFileHeader *) cursor, 0x534d4f43);
                 animBlock->mCommands += (s32) animBlock;
                 struct ActorAnim *anim = &mAnims[loadedCount];
-                anim->mId = animInfos[animIndex].mUnk_00;
-                anim->mCellBankIndex = bankSlots[animInfos[animIndex].mUnk_04];
+                anim->mId = animInfos[animIndex].mX;
+                anim->mCellBankIndex = bankSlots[animInfos[animIndex].mY];
                 anim->mCommands = animBlock->mCommands;
                 anim->mDirectionKind = animBlock->mDirectionKind;
                 anim->mLoops = animBlock->mLoops;

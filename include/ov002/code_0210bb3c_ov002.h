@@ -13,7 +13,7 @@
 #include "ov002/code_0210ff64.h"
 
 struct Unk01ff8050B;
-struct Unk020031ac;
+struct Vec2;
 Unk0203f4a8;
 class CCommuDataManager;
 class CFieldPartyManage;
@@ -51,7 +51,7 @@ public:
     void func_ov002_0210f8fc(s32 a1, s32 a2);
     void func_ov002_0210fa18();
     void func_ov002_021100d8(s32 a1);
-    s32 func_ov002_0211050c(struct Unk020031ac a1, s32 a2, s32 a3);
+    s32 func_ov002_0211050c(struct Vec2 a1, s32 a2, s32 a3);
     s32 func_ov002_0210ff64(u16 a1, u16 a2, s32 a3);
     virtual ~CCommuContext();
     virtual void func_v2(Unk0203f4a8 *a1);

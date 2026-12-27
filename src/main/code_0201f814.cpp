@@ -75,9 +75,9 @@ void MessageBanner::UpdateKind25() {
             break;
         case 1:
             mStateFrames = mStateFrames + 1;
-            mCellPositions[0].mUnk_04 = mCellPositions[0].mUnk_04 + 0x8000;
+            mCellPositions[0].mY = mCellPositions[0].mY + 0x8000;
             if (mStateFrames >= 7) {
-                mCellPositions[1].mUnk_04 = mCellPositions[1].mUnk_04 + 0x8000;
+                mCellPositions[1].mY = mCellPositions[1].mY + 0x8000;
             }
             dropFrames = mStateFrames;
             if (dropFrames != 0x13) {
@@ -88,8 +88,8 @@ void MessageBanner::UpdateKind25() {
             return;
         case 2:
             mStateFrames = mStateFrames + 1;
-            mCellPositions[0].mUnk_04 = mCellPositions[0].mUnk_04 - 0x1000;
-            mCellPositions[1].mUnk_04 = mCellPositions[1].mUnk_04 - 0x1000;
+            mCellPositions[0].mY = mCellPositions[0].mY - 0x1000;
+            mCellPositions[1].mY = mCellPositions[1].mY - 0x1000;
             riseFrames = mStateFrames;
             if (riseFrames != 4) {
                 return;
@@ -109,13 +109,13 @@ void MessageBanner::UpdateKind25() {
             return;
         case 4:
             mStateFrames = mStateFrames + 1;
-            firstY = mCellPositions[0].mUnk_04;
+            firstY = mCellPositions[0].mY;
             if (firstY > -0x38000) {
-                mCellPositions[0].mUnk_04 = firstY - 0x8000;
+                mCellPositions[0].mY = firstY - 0x8000;
             }
-            secondY = mCellPositions[1].mUnk_04;
+            secondY = mCellPositions[1].mY;
             if (secondY > -0x38000) {
-                mCellPositions[1].mUnk_04 = secondY - 0x8000;
+                mCellPositions[1].mY = secondY - 0x8000;
             }
             exitFrames = mStateFrames;
             if (exitFrames != 0x13) {

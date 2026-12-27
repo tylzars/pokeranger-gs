@@ -135,7 +135,7 @@ s32 func_ov003_0210329c(s32 *a0) {
         if ((v1->mUnk_1e8 & 1) != 0) {
             return (v1->mUnk_1dc.x >> 0xc) + 0x80;
         }
-        return v1->GetPosition()->mUnk_00 >> 0xc;
+        return v1->GetPosition()->mX >> 0xc;
     }
     return 0;
 }
@@ -148,7 +148,7 @@ s32 func_ov003_021032ec(s32 *a0) {
         if ((v1->mUnk_1e8 & 1) != 0) {
             return 0x60 - (v1->mUnk_1dc.y >> 0xc);
         }
-        return v1->GetPosition()->mUnk_04 >> 0xc;
+        return v1->GetPosition()->mY >> 0xc;
     }
     return 0;
 }
@@ -166,12 +166,12 @@ s32 func_ov003_0210333c(s32 *a0) {
     return 0;
 }
 
-s32 func_ov003_02103380(Unk020031ac *a0) {
+s32 func_ov003_02103380(Vec2 *a0) {
     s32 v1;
     CSkyActor *v2;
 
-    v1 = a0->mUnk_04;
-    v2 = (func_ov003_0210227c(a0->mUnk_00));
+    v1 = a0->mY;
+    v2 = (func_ov003_0210227c(a0->mX));
     if (v2) {
         v2->func_v5(v1, 1);
     }
@@ -270,12 +270,12 @@ s32 func_ov003_02103584(s32 *a0) {
     return 0;
 }
 
-s32 func_ov003_021035a8(Unk020031ac *a0) {
+s32 func_ov003_021035a8(Vec2 *a0) {
     u16 v1;
     class CActor *v2;
 
-    v1 = a0->mUnk_04;
-    v2 = func_ov003_0210227c(a0->mUnk_00);
+    v1 = a0->mY;
+    v2 = func_ov003_0210227c(a0->mX);
     if (v2 != 0) {
         v2->SetFacingAngle(v1);
     }
@@ -298,7 +298,7 @@ s32 func_ov003_0210360c(UnkS32x3 *a0) {
     u16 v2;
     u16 v3;
     CSkyActor *v4;
-    Unk020031ac *v5;
+    Vec2 *v5;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
@@ -307,19 +307,19 @@ s32 func_ov003_0210360c(UnkS32x3 *a0) {
     if (v4) {
         v4->mUnk_1e8 = v4->mUnk_1e8 | 0x8000000;
         v5 = (v4->GetPosition());
-        struct Unk020031ac w;
+        struct Vec2 w;
         w = *v5;
         data_ov003_02126550.func_ov003_02116774(v2, v1, v3, 0, w);
     }
     return 0;
 }
 
-s32 func_ov003_02103694(Unk020031ac *a0) {
+s32 func_ov003_02103694(Vec2 *a0) {
     s32 v1;
     class CSkyEnemyObject *v2;
 
-    v1 = a0->mUnk_04;
-    v2 = func_ov003_0210227c(a0->mUnk_00);
+    v1 = a0->mY;
+    v2 = func_ov003_0210227c(a0->mX);
     if (v2 != 0) {
         v2->func_ov003_02111268(v1);
     }
@@ -673,12 +673,12 @@ s32 func_ov003_02103c38(struct UnkS32x7 *a0) {
     s32 v3;
     CSkyActor *v4;
     Vec3 sp14;
-    struct Unk020031ac sp0;
+    struct Vec2 sp0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;
-    sp0.mUnk_00 = a0->mUnk_04 << 0xc;
-    sp0.mUnk_04 = v2;
+    sp0.mX = a0->mUnk_04 << 0xc;
+    sp0.mY = v2;
     v3 = a0->mUnk_0c;
     v4 = func_ov003_0210227c(v1);
     if (v4) {

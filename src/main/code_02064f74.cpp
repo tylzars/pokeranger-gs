@@ -64,12 +64,12 @@ void WritePrintFile(char *v1) {
     } while (*v1 != 0);
 }
 
-struct Unk020031ac gPrintSettings = {0, 3};
+struct Vec2 gPrintSettings = {0, 3};
 
 void PrintString(char *a0) {
     s32 v2;
 
-    v2 = gPrintSettings.mUnk_04;
+    v2 = gPrintSettings.mY;
     if ((v2 & 4) != 0) {
         WritePrintFile(a0);
     }

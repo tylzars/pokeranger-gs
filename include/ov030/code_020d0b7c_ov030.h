@@ -24,7 +24,7 @@ class CSignMemoObject : public CFieldCaptureLine {
 public:
     CSignMemoObject();
     virtual ~CSignMemoObject();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     void func_ov030_020d4fa0();
     void func_ov030_020d5038(u8 *a1, s32 a2);
     void func_ov030_020d5088();
@@ -32,7 +32,7 @@ public:
     /* c28 */ s32 mUnk_c28;
     /* c2c */ s32 mUnk_c2c;
     /* c30 */ s32 mUnk_c30;
-    /* c34 */ struct Unk020031ac mUnk_c34;
+    /* c34 */ struct Vec2 mUnk_c34;
     /* c3c */ s32 mUnk_c3c;
 };
 

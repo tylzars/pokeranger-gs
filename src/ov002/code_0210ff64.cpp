@@ -105,9 +105,8 @@ s32 CCommuContext::func_ov002_0210ff64(u16 a1, u16 a2, s32 a3) {
     return ((UnkVirtuals *) this)->func_v38(v4);
 }
 
-static inline BOOL func_ov002_021100d8_inline(const UnkS32x4 &a, const Unk020031ac &b) {
-    if (b.mUnk_00 >= a.mUnk_00 && b.mUnk_00 < a.mUnk_00 + a.mUnk_08 && b.mUnk_04 >= a.mUnk_04 &&
-        b.mUnk_04 < a.mUnk_04 + a.mUnk_0c) {
+static inline BOOL func_ov002_021100d8_inline(const UnkS32x4 &a, const Vec2 &b) {
+    if (b.mX >= a.mUnk_00 && b.mX < a.mUnk_00 + a.mUnk_08 && b.mY >= a.mUnk_04 && b.mY < a.mUnk_04 + a.mUnk_0c) {
         return TRUE;
     }
     return FALSE;
@@ -171,8 +170,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
         h = (UnkStruct_021100d8 *) d.Next();
         switch (h->mUnk_7f0) {
             case 0xfe:
-                if (func_ov002_021100d8_inline5(e, h->GetPosition()->mUnk_00, h->GetPosition()->mUnk_04, 0x20000,
-                                                0x18000)) {
+                if (func_ov002_021100d8_inline5(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x18000)) {
                     g = TRUE;
                     s32 i = mUnk_23a8 + a1;
                     if (i >= 60) {
@@ -195,8 +193,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                 break;
             case 0xfc:
                 if (func_ov002_021100d8_inline3(c, 1ULL << 48)) {
-                    if (func_ov002_021100d8_inline5(e, h->GetPosition()->mUnk_00, h->GetPosition()->mUnk_04, 0x20000,
-                                                    0x20000)) {
+                    if (func_ov002_021100d8_inline5(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x20000)) {
                         g = TRUE;
                         if (func_ov002_021100d8_inline4(mUnk_23a0)) {
                             b->RequestAreaChange(h->mUnk_7f1, 0);
@@ -206,8 +203,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                 }
                 break;
             default:
-                if (func_ov002_021100d8_inline5(e, h->GetPosition()->mUnk_00, h->GetPosition()->mUnk_04, 0x20000,
-                                                0x18000)) {
+                if (func_ov002_021100d8_inline5(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x18000)) {
                     g = TRUE;
                     if (func_ov002_021100d8_inline4(mUnk_23a0)) {
                         b->RequestAreaChange(h->mUnk_7f0, h->mUnk_7f1);
@@ -227,7 +223,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
     mUnk_23a8 = 0;
 }
 
-s32 CCommuContext::func_ov002_0211050c(struct Unk020031ac a1, s32 a2, s32 a3) {
+s32 CCommuContext::func_ov002_0211050c(struct Vec2 a1, s32 a2, s32 a3) {
     s32 v4;
     s32 v5;
     s32 v8;
@@ -237,7 +233,7 @@ s32 CCommuContext::func_ov002_0211050c(struct Unk020031ac a1, s32 a2, s32 a3) {
     s32 v11;
 
     CCommuDataManager *v2 = gCommuDataManager;
-    v4 = a1.mUnk_04;
+    v4 = a1.mY;
     v5 = v2->GetAid();
     v8 = GetPlayerState(v5)->mAreaAndIcons & 0xf;
     for (v7 = 0; v7 < 4; v7++) {
@@ -249,7 +245,7 @@ s32 CCommuContext::func_ov002_0211050c(struct Unk020031ac a1, s32 a2, s32 a3) {
     if (v7 < 4) {
         return 0;
     }
-    v9 = a1.mUnk_00;
+    v9 = a1.mX;
     for (v10 = 0; v10 < 4; v10 = (v10 + 1) & 0xff) {
         if (v2->IsConnected(v10) != 0) {
             v11 = (gCommuData.mPlayers[v10].mPlayerState.mPosition[1] * 0x1000) - v4;
@@ -278,18 +274,18 @@ static inline BOOL func_ov002_02110668_inline4() {
     return gCommuData.mUnk_1199 == 1;
 }
 
-static inline void func_ov002_02110668_inline(Unk020031ac &a, long b) {
-    a.mUnk_00 = gCommuData.mPlayers[b].mPlayerState.mPosition[0] << 12;
-    a.mUnk_04 = gCommuData.mPlayers[b].mPlayerState.mPosition[1] << 12;
+static inline void func_ov002_02110668_inline(Vec2 &a, long b) {
+    a.mX = gCommuData.mPlayers[b].mPlayerState.mPosition[0] << 12;
+    a.mY = gCommuData.mPlayers[b].mPlayerState.mPosition[1] << 12;
 }
 
 static inline s32 func_ov002_02110668_inline6(long a) {
     return gCommuData.mPlayers[a].mPlayerState.mAngle;
 }
 
-static inline void func_ov002_02110668_inline5(Unk020031ac &a, s32 b, s32 c) {
-    a.mUnk_00 = b;
-    a.mUnk_04 = c;
+static inline void func_ov002_02110668_inline5(Vec2 &a, s32 b, s32 c) {
+    a.mX = b;
+    a.mY = c;
 }
 
 static inline const CommuPlayerState *func_ov002_02110668_inline7(int a) {
@@ -320,7 +316,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                     switch (func_ov002_02110668_inline8(func_ov002_02110668_inline7(i))) {
                         case 1: {
                             d->func_ov002_0210b950();
-                            Unk020031ac h;
+                            Vec2 h;
                             func_ov002_02110668_inline(h, i);
                             d->SetFacingMode(1, 0);
                             d->mMover.StartMoveByFrames(&h, (s16) gCommuData.mMoveFrameCount);
@@ -328,7 +324,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             break;
                         }
                         case 10: {
-                            Unk020031ac h;
+                            Vec2 h;
                             func_ov002_02110668_inline(h, i);
                             d->SetFacingMode(1, 0);
                             d->mMover.StartMoveByFrames(&h, (s16) gCommuData.mMoveFrameCount);
@@ -337,7 +333,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                         }
                         case 0: {
                             d->func_ov002_0210b950();
-                            Unk020031ac h;
+                            Vec2 h;
                             func_ov002_02110668_inline(h, i);
                             d->SetFacingMode(0, 0);
                             d->mUnk_894 = h;
@@ -348,7 +344,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                         }
                         case 4: {
                             d->func_ov002_0210b950();
-                            Unk020031ac h;
+                            Vec2 h;
                             func_ov002_02110668_inline(h, i);
                             d->SetFacingMode(0, 0);
                             d->mUnk_894 = h;
@@ -363,7 +359,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                                 gSoundManager.StartSeqArcWithVolume(
                                     29, context->func_ov002_020d8a9c(d->GetPosition(), 48, 96, 0x260));
                             }
-                            Unk020031ac h;
+                            Vec2 h;
                             func_ov002_02110668_inline(h, i);
                             d->SetFacingMode(0, 0);
                             d->mMover.StartMoveByFrames(&h, (s16) gCommuData.mMoveFrameCount);
@@ -374,7 +370,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                         }
                         case 5: {
                             d->func_ov002_0210b950();
-                            Unk020031ac h;
+                            Vec2 h;
                             func_ov002_02110668_inline(h, i);
                             d->SetFacingMode(0, 0);
                             d->mUnk_894 = h;
@@ -385,7 +381,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                         }
                         case 9: {
                             d->func_ov002_0210b950();
-                            Unk020031ac h;
+                            Vec2 h;
                             func_ov002_02110668_inline(h, i);
                             d->mUnk_894 = h;
                             d->SetPosition(&h);
@@ -396,7 +392,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                         }
                     }
                     d->func_v2(a1);
-                    func_ov002_02110668_inline5(d->mUnk_89c, d->GetPosition()->mUnk_00, d->GetPosition()->mUnk_04);
+                    func_ov002_02110668_inline5(d->mUnk_89c, d->GetPosition()->mX, d->GetPosition()->mY);
                     d->mUnk_8a8 = d->mFacingAngle;
                     continue;
                 }

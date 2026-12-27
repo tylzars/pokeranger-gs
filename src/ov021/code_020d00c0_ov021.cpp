@@ -172,8 +172,8 @@ void CNameEntryUsScene::LoadResource() {
     mUnk_23a8 = 0;
     mUnk_23ac = 0;
     for (s32 i = 0; i < 8; i++) {
-        mUnk_23b0[i].mUnk_00 = -1;
-        mUnk_23b0[i].mUnk_04 = -1;
+        mUnk_23b0[i].mX = -1;
+        mUnk_23b0[i].mY = -1;
     }
     mUnk_23f0 = -1;
     mUnk_23f4 = 0;
@@ -729,8 +729,8 @@ void CNameEntryUsScene::func_ov021_020d1d98(s32 a1, s32 a2, s32 a3) {
 
     gp = &gMessageFiles;
 
-    mUnk_23b0[a1].mUnk_00 = a2;
-    mUnk_23b0[a1].mUnk_04 = a3;
+    mUnk_23b0[a1].mX = a2;
+    mUnk_23b0[a1].mY = a3;
     v1 = &mUnk_14;
     v2 = a1 + 1;
     if (a3 <= 0) {
@@ -788,7 +788,7 @@ void CNameEntryUsScene::func_ov021_020d1f2c() {
     char sp4[32];
 
     class MessageFiles *m = &gMessageFiles;
-    if (mUnk_23b0[0].mUnk_00 == -1) {
+    if (mUnk_23b0[0].mX == -1) {
         if ((u8) data_020bd32c.func_0205c3a4_inline()->mUnk_00_0 == 0) {
             x = data_ov021_020d2388;
             for (v2 = 0; v2 < 3; v2++) {
@@ -810,8 +810,8 @@ void CNameEntryUsScene::func_ov021_020d1f2c() {
         if (i < mUnk_23a0) {
             char *d = sp4;
             do {
-                s8 *p = (s8 *) mUnk_14.GetLabelChar(0, 0x4e, m->GetMessage(0x10000ff, mUnk_23b0[i].mUnk_00 + 8),
-                                                    mUnk_23b0[i].mUnk_04);
+                s8 *p = (s8 *) mUnk_14.GetLabelChar(0, 0x4e, m->GetMessage(0x10000ff, mUnk_23b0[i].mX + 8),
+                                                    mUnk_23b0[i].mY);
                 v8 = 0;
                 while (TRUE) {
                     v9 = p[v8];
@@ -845,13 +845,13 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
     v3 = &gMessageFiles;
     v4 = 0;
     while (v4 < 8) {
-        v5 = mUnk_23b0[v4].mUnk_04;
+        v5 = mUnk_23b0[v4].mY;
         v4++;
         if (v5 > 0) {
             v1++;
         }
     }
-    if (v1 > 0 || mUnk_23b0[0].mUnk_04 == -1) {
+    if (v1 > 0 || mUnk_23b0[0].mY == -1) {
         v2->StartSeqArc(0xe5);
         mUnk_14.SetButtonAnimation(0, 0x4c, 0x15);
         mUnk_23a8 = 0x40;

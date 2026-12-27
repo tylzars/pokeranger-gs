@@ -53,16 +53,16 @@ s32 CCaptureActor::func_v22(Unkov003_020e16d0V *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     if (mUnk_1e0 == 0) {
         return 0;
     }
-    sp0.mUnk_00 = AbsValue(p1->mUnk_00 - mUnk_1d4.mUnk_00);
-    v1 = AbsValue(p1->mUnk_04 - mUnk_1d4.mUnk_04);
-    sp0.mUnk_04 = v1;
+    sp0.mX = AbsValue(p1->mX - mUnk_1d4.mX);
+    v1 = AbsValue(p1->mY - mUnk_1d4.mY);
+    sp0.mY = v1;
     v2 = p1->mUnk_08 + mUnk_1d4.mUnk_08;
-    if (sp0.mUnk_00 > v2 || v1 > v2) {
+    if (sp0.mX > v2 || v1 > v2) {
         return 0;
     }
     v3 = 0;
@@ -70,21 +70,21 @@ s32 CCaptureActor::func_v22(Unkov003_020e16d0V *a1) {
     return v3;
 }
 
-s32 CCaptureActor::func_v23(Unk020031ac *a1) {
-    struct Unk020031ac *p1 = a1;
+s32 CCaptureActor::func_v23(Vec2 *a1) {
+    struct Vec2 *p1 = a1;
     s32 v1;
     s32 v2;
     s32 v3;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     if (mUnk_1e0 == 0) {
         return 0;
     }
-    sp0.mUnk_00 = AbsValue(p1->mUnk_00 - mUnk_1d4.mUnk_00);
-    v1 = AbsValue(p1->mUnk_04 - mUnk_1d4.mUnk_04);
-    sp0.mUnk_04 = v1;
+    sp0.mX = AbsValue(p1->mX - mUnk_1d4.mX);
+    v1 = AbsValue(p1->mY - mUnk_1d4.mY);
+    sp0.mY = v1;
     v2 = mUnk_1d4.mUnk_08;
-    if (sp0.mUnk_00 > v2 || v1 > v2) {
+    if (sp0.mX > v2 || v1 > v2) {
         return 0;
     }
     v3 = 0;
@@ -96,24 +96,24 @@ s32 CCaptureActor::func_v24(void *a1, s32 a2) {
     if (mUnk_1e0 == 0) {
         return 0;
     }
-    Unkov003_020e16d0V sp0((const Unk020031ac &) mUnk_1d4);
+    Unkov003_020e16d0V sp0((const Vec2 &) mUnk_1d4);
     sp0.mUnk_08 = mUnk_1d4.mUnk_08 + a2;
     return DoesCircleOverlapSegment(a1, (UnkS32x3 *) &sp0);
 }
 
-s32 CCaptureActor::func_v25(Unk020031ac *a1, Unkov003_020eb170D *a2, s32 a3) {
+s32 CCaptureActor::func_v25(Vec2 *a1, Unkov003_020eb170D *a2, s32 a3) {
     if (mUnk_1e0 == 0) {
         return 0;
     }
-    Unkov003_020e16d0V sp0((const Unk020031ac &) mUnk_1d4);
+    Unkov003_020e16d0V sp0((const Vec2 &) mUnk_1d4);
     sp0.mUnk_08 = mUnk_1d4.mUnk_08;
     return IntersectSegmentCircle(a1, (s32) a2, a3, (UnkS32x4 *) &sp0);
 }
 
 void CCaptureActor::func_ov003_020f8dd4(s32 a1, s32 a2) {
-    Unk020031ac *v1 = GetPosition();
-    mUnk_1d4.mUnk_00 = v1->mUnk_00;
-    mUnk_1d4.mUnk_04 = v1->mUnk_04;
-    mUnk_1d4.mUnk_00 = mUnk_1d4.mUnk_00 + a1;
-    mUnk_1d4.mUnk_04 = mUnk_1d4.mUnk_04 + (a2 - (mHeightMotion.mBaseHeight + mHeightMotion.mOffset));
+    Vec2 *v1 = GetPosition();
+    mUnk_1d4.mX = v1->mX;
+    mUnk_1d4.mY = v1->mY;
+    mUnk_1d4.mX = mUnk_1d4.mX + a1;
+    mUnk_1d4.mY = mUnk_1d4.mY + (a2 - (mHeightMotion.mBaseHeight + mHeightMotion.mOffset));
 }

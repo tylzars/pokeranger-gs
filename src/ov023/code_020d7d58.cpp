@@ -43,14 +43,14 @@
 #include "registers.h"
 
 void CWaterEnvEffect::func_v2(s32 a1) {
-    struct Unk020031ac *v2;
+    struct Vec2 *v2;
 
     if (func_ov023_020d5b18(0) == 1) {
         Disable();
     } else {
         v2 = (GetPosition());
-        Unk020031ac rp = *v2;
-        SetPositionXY(rp.mUnk_00, rp.mUnk_04 + mUnk_1f0);
+        Vec2 rp = *v2;
+        SetPositionXY(rp.mX, rp.mY + mUnk_1f0);
     }
     CActor::func_v2(a1);
 }

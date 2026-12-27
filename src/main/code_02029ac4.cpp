@@ -616,7 +616,7 @@ void CEnvEffectFlyBoost::ResetRay(s32 index) {
     ray->mUnk_0e = 0x7fff;
 }
 
-s32 CEnvEffectFlyBoost::func_v2(s32 depth, struct Unk020031ac *camera) {
+s32 CEnvEffectFlyBoost::func_v2(s32 depth, struct Vec2 *camera) {
     CEnvEffectBase::func_v2(depth, camera);
 }
 

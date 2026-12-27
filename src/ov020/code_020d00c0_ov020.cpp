@@ -167,8 +167,8 @@ void CNameEntryScene::LoadResource() {
     mUnk_23a8 = 0;
     mUnk_23ac = 0;
     for (s32 i = 0; i < 8; i++) {
-        mUnk_23b0[i].mUnk_00 = -1;
-        mUnk_23b0[i].mUnk_04 = -1;
+        mUnk_23b0[i].mX = -1;
+        mUnk_23b0[i].mY = -1;
     }
     mUnk_23f0 = -1;
     mUnk_23f4 = 0;
@@ -675,7 +675,7 @@ void CNameEntryScene::func_ov020_020d1918(s32 a1) {
             return;
         }
         v7 = mUnk_23a4;
-        func_ov020_020d1fe4(v7, mUnk_23b0[v7].mUnk_00, v6);
+        func_ov020_020d1fe4(v7, mUnk_23b0[v7].mX, v6);
         v1->StartSeqArc(0xe6);
         return;
     }
@@ -688,7 +688,7 @@ void CNameEntryScene::func_ov020_020d1918(s32 a1) {
             return;
         }
         v9 = mUnk_23a4;
-        func_ov020_020d1fe4(v9, mUnk_23b0[v9].mUnk_00, v8);
+        func_ov020_020d1fe4(v9, mUnk_23b0[v9].mX, v8);
         v1->StartSeqArc(0xe6);
         return;
     }
@@ -749,10 +749,10 @@ s32 CNameEntryScene::func_ov020_020d1c00(s32 a1) {
     if (v5 == -1) {
         return 0;
     }
-    if (mUnk_23b0[v5].mUnk_00 > 1) {
+    if (mUnk_23b0[v5].mX > 1) {
         return 0;
     }
-    v6 = mUnk_23b0[v5].mUnk_04;
+    v6 = mUnk_23b0[v5].mY;
     if (v6 > 0x3c) {
         if (a1 == 0 && v6 > 0x50) {
             return v6 - 5;
@@ -828,8 +828,8 @@ void CNameEntryScene::func_ov020_020d1fe4(s32 a1, s32 a2, s32 a3) {
 
     gp = &gMessageFiles;
 
-    mUnk_23b0[a1].mUnk_00 = a2;
-    mUnk_23b0[a1].mUnk_04 = a3;
+    mUnk_23b0[a1].mX = a2;
+    mUnk_23b0[a1].mY = a3;
     v1 = &mUnk_14;
     v2 = a1 + 1;
     if (a3 <= 0) {
@@ -865,7 +865,7 @@ void CNameEntryScene::func_ov020_020d2100() {
 void CNameEntryScene::func_ov020_020d2178() {
     MessageFiles *pD = &gMessageFiles;
 
-    if (mUnk_23b0[0].mUnk_00 == -1) {
+    if (mUnk_23b0[0].mX == -1) {
         if (data_020bd32c.func_0205c3a4_inline2() == 0) {
             struct Unkov020_020d2178Z b60 = {1, 1, 1, 5, 28, 8};
             for (s32 i = 0; i < 3; i++) {
@@ -888,8 +888,8 @@ void CNameEntryScene::func_ov020_020d2178() {
     if (v5 < mUnk_23a0) {
         d = b4;
         do {
-            s8 *s = (s8 *) mUnk_14.GetLabelChar(0, 0x4e, pD->GetMessage(0x10000ff, mUnk_23b0[v5].mUnk_00 + 8),
-                                                mUnk_23b0[v5].mUnk_04);
+            s8 *s =
+                (s8 *) mUnk_14.GetLabelChar(0, 0x4e, pD->GetMessage(0x10000ff, mUnk_23b0[v5].mX + 8), mUnk_23b0[v5].mY);
             for (s32 j = 0;;) {
                 if (s[j] == 0) {
                     break;
@@ -920,13 +920,13 @@ void CNameEntryScene::func_ov020_020d2328() {
     v3 = &gMessageFiles;
     v4 = 0;
     while (v4 < 8) {
-        v5 = mUnk_23b0[v4].mUnk_04;
+        v5 = mUnk_23b0[v4].mY;
         v4++;
         if (v5 > 0) {
             v1++;
         }
     }
-    if (v1 > 0 || mUnk_23b0[0].mUnk_04 == -1) {
+    if (v1 > 0 || mUnk_23b0[0].mY == -1) {
         v2->StartSeqArc(0xe5);
         mUnk_14.SetButtonAnimation(0, 0x4c, 0x15);
         mUnk_23a8 = 0x40;

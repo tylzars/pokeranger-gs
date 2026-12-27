@@ -315,8 +315,8 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
     struct CActor *v4;
     s32 v8;
     s32 v10;
-    Unk020031ac sp8;
-    Unk020031ac sp0;
+    Vec2 sp8;
+    Vec2 sp0;
 
     switch (CCaptureState::CCaptureState::mUnk_04) {
         case 0:
@@ -338,8 +338,8 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
                 if (mUnk_06 >= 0x28) {
                     v4 = GetActor(2);
                     v4->Enable();
-                    sp8.mUnk_00 = 0x30000;
-                    sp8.mUnk_04 = 0x90000;
+                    sp8.mX = 0x30000;
+                    sp8.mY = 0x90000;
                     (GetActor(2))->mMover.StartMoveByFrames(&sp8, 0xf);
                     mUnk_06 = 0;
                     CCaptureState::mUnk_04 = 2;
@@ -351,8 +351,8 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
             if ((GetActor(2))->mAnimPlayer.mElapsedTime >= 0x2c000) {
                 gSoundManager.StartStream(0x21a, 0x40);
                 ((GetActor(0)))->Enable();
-                sp0.mUnk_00 = 0xa8000;
-                sp0.mUnk_04 = 0x88000;
+                sp0.mX = 0xa8000;
+                sp0.mY = 0x88000;
                 (GetActor(0))->mMover.StartMoveByFrames(&sp0, 3);
                 CCaptureState::mUnk_04 = 3;
                 mUnk_06 = 0;
@@ -606,7 +606,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
     }
 }
 
-s32 CCaptureBeforeState::func_v2(s32 a1, struct Unk020031ac *a2) {
+s32 CCaptureBeforeState::func_v2(s32 a1, struct Vec2 *a2) {
     G3_RestoreMtx(0);
     G3_Translate(0, 0, a1 + 1);
     return 1;

@@ -80,7 +80,7 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     UnkStruct_02113da0 *sub = &param_1->mUnk_e60;
     param_1->mUnk_18.mUnk_20c = 0;
     CActor *actor = &sub->mUnk_1d4;
-    sub->mUnk_1d4.SetPositionXY(actor->GetPosition()->mUnk_00, -0x12000);
+    sub->mUnk_1d4.SetPositionXY(actor->GetPosition()->mX, -0x12000);
     sub->mUnk_424 = -1;
     param_1->mUnk_e48 |= 0x400;
     param_1->mUnk_e48 &= ~0x2000;
@@ -151,11 +151,11 @@ void CSkyCaptureAfterState::Proc(CSkyContext *param_1, s32 a2) {
             Unk020031acB vel(ctx->mUnk_18.mUnk_6a0);
             CSkyUpper *upper = &ctx->mUnk_df4;
             if (ctx->mUnk_2250 == 0) {
-                pos.mUnk_00 = 0x80000;
-                pos.mUnk_04 = 0x78000;
+                pos.mX = 0x80000;
+                pos.mY = 0x78000;
                 upper->func_ov003_02112b74(1);
             } else {
-                *(Unk020031ac *) &pos = ctx->mUnk_18.mUnk_698;
+                *(Vec2 *) &pos = ctx->mUnk_18.mUnk_698;
                 if (ctx->mUnk_2330 != 0) {
                     upper->func_ov003_02112b74(3);
                 } else {

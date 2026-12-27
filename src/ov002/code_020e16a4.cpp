@@ -87,15 +87,15 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *a1) {
         mUnk_148[i] = -1;
     }
     mUnk_174 = a1->mUnk_21ac;
-    Unk020031ac v = a1->mUnk_b0.mUnk_40;
+    Vec2 v = a1->mUnk_b0.mUnk_40;
     s32 v8 = gScreenFaders.IsFadedOut(0);
     if (v8 == 1 || mUnk_174 == 0) {
-        if (v.mUnk_00 == 0 && v.mUnk_04 == 0) {
+        if (v.mX == 0 && v.mY == 0) {
             mUnk_cc = 2;
         } else {
-            Unk020031ac z;
-            z.mUnk_00 = 0;
-            z.mUnk_04 = 0;
+            Vec2 z;
+            z.mX = 0;
+            z.mY = 0;
             a1->mUnk_b0.func_ov002_020d3bb0(z, 0x3000);
             mUnk_cc = 1;
         }
@@ -113,10 +113,10 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *a1) {
         gScreenFaders.StartFadeOut(0, 0x1e, 1);
         mUnk_cc = 0;
         a1->mUnk_1f64 = 0xcbaff;
-        if (v.mUnk_00 != 0 || v.mUnk_04 != 0) {
-            Unk020031ac z;
-            z.mUnk_00 = 0;
-            z.mUnk_04 = 0;
+        if (v.mX != 0 || v.mY != 0) {
+            Vec2 z;
+            z.mX = 0;
+            z.mY = 0;
             a1->mUnk_b0.func_ov002_020d3bb0(z, 0x3000);
         }
     }
@@ -183,7 +183,7 @@ static inline void func_ov002_020e18b4_inline9(s32 a, s32 *b, s32 *c) {
 
 // non-matching: regs, order
 void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
-    struct Unk020031ac v = *a1->func_v11(-1)->GetPosition();
+    struct Vec2 v = *a1->func_v11(-1)->GetPosition();
 
     if (mUnk_cc >= 4 && mUnk_cc < 8 && mUnk_17c.ExecInstructions(0xfffff) == 2 && mUnk_cc != 12 && mUnk_cc != 3) {
         if (!mUnk_174) {
@@ -195,8 +195,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
     }
     switch (mUnk_cc) {
         case 0: {
-            struct Unk020031ac w = a1->mUnk_b0.mUnk_40;
-            if (w.mUnk_00 != 0 || w.mUnk_04 != 0) {
+            struct Vec2 w = a1->mUnk_b0.mUnk_40;
+            if (w.mX != 0 || w.mY != 0) {
                 a1->mUnk_b0.func_ov002_020d3bb0(Unk020031acB(0, 0), 0x4000);
                 return;
             }
@@ -234,8 +234,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             }
             return;
         case 1: {
-            struct Unk020031ac w = a1->mUnk_b0.mUnk_40;
-            if (w.mUnk_00 != 0 || w.mUnk_04 != 0) {
+            struct Vec2 w = a1->mUnk_b0.mUnk_40;
+            if (w.mX != 0 || w.mY != 0) {
                 if (!func_ov002_020e18b4_inline4(a1, 2)) {
                     return;
                 }
@@ -249,8 +249,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             a1->func_v11(-1)->ClearSolidColor();
         case 3: {
             struct ScriptBlock *p;
-            data_ov002_02128bfc.mUnk_00 = 0;
-            data_ov002_02128bfc.mUnk_04 = 0;
+            data_ov002_02128bfc.mX = 0;
+            data_ov002_02128bfc.mY = 0;
             switch (a1->func_ov002_020d85b0()[0]) {
                 case 's':
                     p = a1->mUnk_2000.GetScriptBlock();
@@ -506,7 +506,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     s->SetFacingMode(1, 0);
                     s->mDrawImp.mPolygonId = 8;
                     mUnk_cc = 4;
-                    data_ov002_02128bfc.mUnk_04++;
+                    data_ov002_02128bfc.mY++;
                     if (a1->mUnk_22b8 == 1) {
                         ((CFieldActor *) s)->mUnk_5e0.Disable();
                     }
@@ -659,7 +659,7 @@ void CFieldAuthoringEventState::func_ov002_020e2ef0(s32 a1, s32 a2, s8 *a3) {
 }
 
 CFieldAuthoringEventState data_ov002_02128c10;
-struct Unk020031ac data_ov002_02128bfc;
+struct Vec2 data_ov002_02128bfc;
 
 void CFieldAuthoringEventState::func_ov002_020e2f54(u32 a1, s32 a2) {
     s32 v1;

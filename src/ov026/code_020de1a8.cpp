@@ -68,8 +68,8 @@
 #include "ov026/code_020df074.h"
 
 CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() {
-    struct Unk020031ac *v2;
-    struct Unk020031ac *v1;
+    struct Vec2 *v2;
+    struct Vec2 *v1;
 
     mUnk_04 = 0;
     v1 = mUnk_1c.mUnk_00;
@@ -78,8 +78,8 @@ CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() {
         func_ov026_020d1f9c(v1);
         v1++;
     } while (v1 < v2);
-    mUnk_5c.mUnk_00 = 0;
-    mUnk_5c.mUnk_04 = -1;
+    mUnk_5c.mX = 0;
+    mUnk_5c.mY = -1;
     mUnk_64 = -1;
     mUnk_b0 = 0;
     mUnk_b4 = 0;
@@ -94,7 +94,7 @@ CMultiPlayCaptureInfo::~CMultiPlayCaptureInfo() {
 
 void CMultiPlayCaptureInfo::func_ov026_020de274(MenuManager *a1, s32 a2) {
     mUnk_04 = a1;
-    mUnk_5c.mUnk_00 = a2;
+    mUnk_5c.mX = a2;
     mUnk_08->FindOrLoad(0x100010c);
     mUnk_08->FindOrLoad(0x10000f6);
     mUnk_04->StartLoadMenu(1, 0x1387, 0x1500, 0x800, 0, 1, 0);
@@ -121,9 +121,9 @@ void CMultiPlayCaptureInfo::func_ov026_020de35c(struct Unkov026_020de35cX a1) {
 }
 
 void CMultiPlayCaptureInfo::func_ov026_020de398(s32 a1) {
-    mUnk_5c.mUnk_04 = a1;
+    mUnk_5c.mY = a1;
     if (a1 < 0) {
-        mUnk_5c.mUnk_04 = 0x2a4;
+        mUnk_5c.mY = 0x2a4;
     }
 }
 
@@ -186,8 +186,8 @@ void CMultiPlayCaptureInfo::func_ov026_020de66c() {
 
     mUnk_04->ClearLabel(1, 3, 0);
     mUnk_04->ClearLabel(1, 0xc, 0);
-    v1 = func_02062858(mUnk_5c.mUnk_04);
-    v2 = data_020bd37c.func_0205f25c(mUnk_5c.mUnk_04);
+    v1 = func_02062858(mUnk_5c.mY);
+    v2 = data_020bd37c.func_0205f25c(mUnk_5c.mY);
     mUnk_04->SetExtObjVisible(1, 0x15, 1);
     mUnk_04->SetExtObjVisible(1, 0x1e, 1);
     v3 = v2->mUnk_3c << 2;
@@ -218,7 +218,7 @@ void CMultiPlayCaptureInfo::func_ov026_020de84c() {
 
     v1 = 0;
     s32 v2 = 8;
-    if (mUnk_5c.mUnk_00 != 0) {
+    if (mUnk_5c.mX != 0) {
         v1 = 1;
         v2 = 9;
     }
@@ -227,11 +227,11 @@ void CMultiPlayCaptureInfo::func_ov026_020de84c() {
         v4 = -1;
         for (; v3 < v2; v3++) {
             v5 = v3 - v1;
-            v6 = mUnk_1c.mUnk_00[v5].mUnk_00;
+            v6 = mUnk_1c.mUnk_00[v5].mX;
             mUnk_04->ClearLabel(1, v3 + 3, 0);
             mUnk_04->ClearLabel(1, v3 + 0xc, 0);
             if (v6 != v4) {
-                v7 = mUnk_1c.mUnk_00[v5].mUnk_04;
+                v7 = mUnk_1c.mUnk_00[v5].mY;
                 v8 = func_02062858(v7);
                 v9 = data_020bd37c.func_0205f25c(v7);
                 mUnk_04->SetExtObjVisible(1, v3 + 0x15, 1);

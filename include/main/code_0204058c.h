@@ -10,7 +10,7 @@
 struct Unk01ff8050B;
 class CMapPlacementDataLayerWallAttribute;
 class CMapPlacementDataLayerFloorAttribute;
-struct Unk020031ac;
+struct Vec2;
 class CFieldUpperMap;
 
 class CMapPlacementDataLayerEventRect : public CMapPlacementDataLayerBase {
@@ -49,10 +49,10 @@ public:
     }
     virtual BOOL LoadData(u8 *a1);
     virtual void Release();
-    BOOL ComputeTilePosition(struct Unk020031ac *a1, struct UnkS16x2 *a2);
+    BOOL ComputeTilePosition(struct Vec2 *a1, struct UnkS16x2 *a2);
     s32 GetTileIndex(struct UnkS16x2 *a1);
     s32 GetTile(s32 a1);
-    s32 GetTileIndexAtPosition(struct Unk020031ac *a1);
+    s32 GetTileIndexAtPosition(struct Vec2 *a1);
 
     /* 08 */ s32 mWidth;
     /* 0c */ s32 mHeight;

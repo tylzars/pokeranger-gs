@@ -17,7 +17,7 @@ public:
     public:
         CDraw();
         virtual ~CDraw() {}
-        virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+        virtual s32 func_v2(s32 a1, struct Vec2 *a2);
         virtual void func_v3(IDrawableListener *a1);
 
         /* 0c */ s32 mUnk_0c;

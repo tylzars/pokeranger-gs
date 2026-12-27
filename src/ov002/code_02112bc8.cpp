@@ -213,7 +213,7 @@ void CCommuTextPrimitive::func_v5(s32 a1) {
     func_ov002_02113778();
 }
 
-s32 CCommuTextPrimitive::func_v2(s32 a1, struct Unk020031ac *a2) {
+s32 CCommuTextPrimitive::func_v2(s32 a1, struct Vec2 *a2) {
     s32 v1;
 
     G3_RestoreMtx(0);
@@ -273,8 +273,8 @@ void CCommuTextPrimitive::func_v8(s32 a1, s32 a2) {
     mUnk_28 = a2;
 }
 
-void CCommuTextPrimitive::func_v9(struct Unk020031ac a1) {
-    func_v8(a1.mUnk_00 >> 0xc, a1.mUnk_04 >> 0xc);
+void CCommuTextPrimitive::func_v9(struct Vec2 a1) {
+    func_v8(a1.mX >> 0xc, a1.mY >> 0xc);
 }
 
 void CCommuTextPrimitive::func_ov002_021131b0(struct EnvEffectMaterial *a1) {

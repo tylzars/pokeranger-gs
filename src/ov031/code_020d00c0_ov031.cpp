@@ -34,13 +34,13 @@
 #include "main/code_02003ca0.h"
 
 extern class UnkStruct_020bd3f4 data_020bd3f4;
-static inline void Set31_(struct Unk020031ac *p, s32 a, s32 b) {
-    p->mUnk_00 = a;
-    p->mUnk_04 = b;
+static inline void Set31_(struct Vec2 *p, s32 a, s32 b) {
+    p->mX = a;
+    p->mY = b;
 }
 void CSaveBetweenChaptersScene::LoadResource() {
     s32 v1;
-    struct Unk0205f364 *v2;
+    struct ChapterStartRow *v2;
     s32 v3;
     s32 v4;
     char sp0[32];
@@ -68,10 +68,10 @@ void CSaveBetweenChaptersScene::LoadResource() {
     v2 = data_020bd3f4.func_0205f364(v1);
     data_020bd32c.func_0205c310();
     data_020bd32c.func_0205c668();
-    data_020bd32c.func_0205c3a4_inline()->mUnk_2c = v2->mUnk_00;
-    Set31_(&data_020bd32c.func_0205c3a4_inline()->mUnk_24, v2->mUnk_04 << 0xc, v2->mUnk_06 << 0xc);
+    data_020bd32c.func_0205c3a4_inline()->mUnk_2c = v2->mMapId;
+    Set31_(&data_020bd32c.func_0205c3a4_inline()->mUnk_24, v2->mX << 0xc, v2->mY << 0xc);
     data_020bd32c.func_0205c3a4_inline()->mUnk_2f = 0;
-    OS_SPrintf(sp0, "c%03d_start", v2->mUnk_08);
+    OS_SPrintf(sp0, "c%03d_start", v2->mStartNo);
     data_020bd32c.func_0205c4d4(sp0, 1);
     v4 = 0;
     data_020bd32c.func_0205c3a4_inline()->mUnk_00_11 = 1;

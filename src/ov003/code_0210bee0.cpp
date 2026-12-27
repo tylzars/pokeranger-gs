@@ -498,7 +498,7 @@ s32 CSkyPlayer::func_ov003_0210c9dc() {
     s32 v8;
     s32 v9;
     s32 v10;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     v1 = 0;
     v2 = (u16) mUnk_262 >> 4 << 1;
@@ -523,8 +523,8 @@ s32 CSkyPlayer::func_ov003_0210c9dc() {
         v1 = 1;
     }
     v10 = mUnk_290 - mUnk_280.z;
-    sp0.mUnk_00 = mUnk_28c - mUnk_280.x;
-    sp0.mUnk_04 = v10;
+    sp0.mX = mUnk_28c - mUnk_280.x;
+    sp0.mY = v10;
     if (sp0.LengthSquared() >= mUnk_274) {
         v1 = 1;
     }
@@ -542,7 +542,7 @@ void CSkyPlayer::func_ov003_0210caf0() {
     v1->func_ov003_02110dac(0, 0x14);
     v1->func_ov003_02110ce8(0, 0x14);
     mUnk_28c = mUnk_280.x;
-    mUnk_290 = GetPosition()->mUnk_04;
+    mUnk_290 = GetPosition()->mY;
     mUnk_294 = mUnk_280.z;
     mUnk_298 = v1->mUnk_1dc.x;
     mUnk_29c = v1->mUnk_1dc.y;
@@ -568,7 +568,7 @@ s32 CSkyPlayer::func_ov003_0210cbb4() {
 
     v1 = mUnk_2bc;
     v2 = v1->mHeightMotion.mBaseHeight + v1->mHeightMotion.mOffset;
-    v4 = v1->GetPosition()->mUnk_04;
+    v4 = v1->GetPosition()->mY;
     v3 = mUnk_2a4 + 1;
     mUnk_2a4 = v3;
     v5 = mUnk_2a8;
@@ -581,12 +581,12 @@ s32 CSkyPlayer::func_ov003_0210cbb4() {
         v10 = mUnk_2a8;
         v6 = v8 + v9 * (v6 - v8) / v10;
         mUnk_280.z = mUnk_294 + v9 * (mUnk_2a0 - mUnk_294) / v10;
-        SetPositionXY(GetPosition()->mUnk_00, v6);
+        SetPositionXY(GetPosition()->mX, v6);
     } else {
         mUnk_280.x = mUnk_298;
         mUnk_280.z = mUnk_2a0;
     }
-    SetPositionXY(GetPosition()->mUnk_00, v6);
+    SetPositionXY(GetPosition()->mX, v6);
     return mUnk_2a4 >= mUnk_2a8 + 0x14;
 }
 
@@ -662,28 +662,28 @@ void CSkyPlayer::func_ov003_0210ce88() {
 }
 
 void CSkyPlayer::func_ov003_0210cf10(s32 a1) {
-    Unk020031ac *v1;
-    Unk020031ac pos __attribute__((aligned(4)));
+    Vec2 *v1;
+    Vec2 pos __attribute__((aligned(4)));
 
     v1 = GetPosition();
     s32 idx = (mUnk_260 >> 4) << 1;
-    s32 x = v1->mUnk_00;
-    s32 y = v1->mUnk_04;
+    s32 x = v1->mX;
+    s32 y = v1->mY;
     x += MUL_FIXED12_ROUNDED(a1, FX_SinCosTable_[idx + 1]);
     y += MUL_FIXED12_ROUNDED(a1, FX_SinCosTable_[idx]);
-    pos.mUnk_00 = x;
-    pos.mUnk_04 = y;
-    if (pos.mUnk_00 > 0xf0000) {
-        pos.mUnk_00 = 0xf0000;
-    } else if (pos.mUnk_00 < 0x10000) {
-        pos.mUnk_00 = 0x10000;
+    pos.mX = x;
+    pos.mY = y;
+    if (pos.mX > 0xf0000) {
+        pos.mX = 0xf0000;
+    } else if (pos.mX < 0x10000) {
+        pos.mX = 0x10000;
     }
-    if (pos.mUnk_04 > 0x98000) {
-        pos.mUnk_04 = 0x98000;
-    } else if (pos.mUnk_04 < 0x20000) {
-        pos.mUnk_04 = 0x20000;
+    if (pos.mY > 0x98000) {
+        pos.mY = 0x98000;
+    } else if (pos.mY < 0x20000) {
+        pos.mY = 0x20000;
     }
-    SetPositionXY(pos.mUnk_00, pos.mUnk_04);
+    SetPositionXY(pos.mX, pos.mY);
 }
 
 const s32 data_ov003_0211982c[4] = {0x6a6, 0x6a9, 0x6b1, 0x6b4};
@@ -697,10 +697,10 @@ void CSkyPlayer::func_ov003_0210cff4(Unk020031acB a1, Unk020031acB a2, s32 a3) {
         mUnk_2a4 = 0;
         mUnk_270 = mUnk_214;
     }
-    mUnk_698.mUnk_00 = a1.mUnk_00;
-    mUnk_698.mUnk_04 = a1.mUnk_04;
-    mUnk_6a0.mUnk_00 = a2.mUnk_00;
-    mUnk_6a0.mUnk_04 = a2.mUnk_04;
+    mUnk_698.mX = a1.mX;
+    mUnk_698.mY = a1.mY;
+    mUnk_6a0.mX = a2.mX;
+    mUnk_6a0.mY = a2.mY;
     mUnk_258 = 2;
 }
 
@@ -719,7 +719,7 @@ s32 CSkyPlayer::func_ov003_0210d054() {
     s32 v13;
 
     v1 = 0;
-    struct Unk020031ac sp0 = *GetPosition();
+    struct Vec2 sp0 = *GetPosition();
     v4 = mUnk_2a8;
     v5 = v4 < 0 ? -v4 : v4;
     v6 = mUnk_2a4;
@@ -736,10 +736,10 @@ s32 CSkyPlayer::func_ov003_0210d054() {
         mUnk_2a4 = 0;
         v1 = 1;
     }
-    v9 = mUnk_698.mUnk_00;
-    sp0.mUnk_00 = v9 + mUnk_2a4 * (mUnk_6a0.mUnk_00 - v9) / v5;
-    v10 = mUnk_698.mUnk_04;
-    sp0.mUnk_04 = v10 + mUnk_2a4 * (mUnk_6a0.mUnk_04 - v10) / v5;
+    v9 = mUnk_698.mX;
+    sp0.mX = v9 + mUnk_2a4 * (mUnk_6a0.mX - v9) / v5;
+    v10 = mUnk_698.mY;
+    sp0.mY = v10 + mUnk_2a4 * (mUnk_6a0.mY - v10) / v5;
     SetPosition(&sp0);
     v11 = mUnk_270;
     v12 = v11 + (0x3000 - v11) * mUnk_2a4 / v5;
@@ -754,11 +754,11 @@ s32 CSkyPlayer::func_ov003_0210d054() {
 
 void CSkyPlayer::func_ov003_0210d198(UnkS32x3 *a1, s32 a2) {
     s32 v1;
-    Unk020031ac b0;
+    Vec2 b0;
 
     v1 = a1->mUnk_04;
-    b0.mUnk_00 = a1->mUnk_00;
-    b0.mUnk_04 = v1;
+    b0.mX = a1->mUnk_00;
+    b0.mY = v1;
     mMover.StartMoveByFrames(&b0, a2);
     mUnk_b14 = mUnk_22c;
     mUnk_b18 = a1->mUnk_08;
@@ -792,20 +792,20 @@ void CSkyPlayer::func_ov003_0210d1f0() {
     mUnk_258 = 0;
 }
 
-void CSkyPlayer::func_ov003_0210d288(Unk020031ac *a1, s32 a2, s32 a3) {
-    Unk020031ac *v1;
+void CSkyPlayer::func_ov003_0210d288(Vec2 *a1, s32 a2, s32 a3) {
+    Vec2 *v1;
     s32 v2;
     s32 v3;
 
     v1 = GetPosition();
-    v2 = a1->mUnk_00 - v1->mUnk_00;
-    v3 = a1->mUnk_04 - v1->mUnk_04;
-    mUnk_b24 = GetPosition()->mUnk_00 + (v2 >> 1);
-    mUnk_b28 = GetPosition()->mUnk_04 + (v3 >> 1);
+    v2 = a1->mX - v1->mX;
+    v3 = a1->mY - v1->mY;
+    mUnk_b24 = GetPosition()->mX + (v2 >> 1);
+    mUnk_b28 = GetPosition()->mY + (v3 >> 1);
     mUnk_b1c = ComputeApproxLength(v2, v3) >> 1;
     mUnk_b20 = a2;
-    mUnk_b2c = a1->mUnk_00;
-    mUnk_b30 = a1->mUnk_04;
+    mUnk_b2c = a1->mX;
+    mUnk_b30 = a1->mY;
     mUnk_2a8 = a3;
     mUnk_2a4 = 0;
     mUnk_258 = 0xb;
@@ -813,7 +813,7 @@ void CSkyPlayer::func_ov003_0210d288(Unk020031ac *a1, s32 a2, s32 a3) {
 
 // non-matching: regs, sched
 void CSkyPlayer::func_ov003_0210d338() {
-    struct Unk020031ac pos;
+    struct Vec2 pos;
     struct UnkS32x4 mtx;
 
     mUnk_2a4++;
@@ -831,9 +831,9 @@ void CSkyPlayer::func_ov003_0210d338() {
     s32 centreX = mUnk_b24;
     s32 centreY = mUnk_b28;
     centreX += dx;
-    pos.mUnk_00 = centreX;
+    pos.mX = centreX;
     s32 dy = FX_Mul(mtx.mUnk_04, x) + FX_Mul(mtx.mUnk_0c, y);
-    pos.mUnk_04 = centreY + dy;
+    pos.mY = centreY + dy;
     SetPosition(&pos);
 }
 
@@ -1302,7 +1302,7 @@ void CSkyPlayer::CDrawBlur::func_ov003_0210dfd4(CActorDLCell *a1, struct Vec3 *a
     mUnk_10[0].mUnk_08 = *a2;
 }
 
-s32 CSkyPlayer::CDrawBlur::func_v2(s32 a1, Unk020031ac *a2) {
+s32 CSkyPlayer::CDrawBlur::func_v2(s32 a1, Vec2 *a2) {
     s32 v1;
     s32 v2;
 

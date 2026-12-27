@@ -248,20 +248,20 @@ s32 func_ov026_020d1f64(struct Unkov026_020d1e50Z *a0, s32 a1) {
     return v2;
 }
 
-void func_ov026_020d1f9c(struct Unk020031ac *a0) {
-    a0->mUnk_00 = -1;
-    a0->mUnk_04 = -1;
+void func_ov026_020d1f9c(struct Vec2 *a0) {
+    a0->mX = -1;
+    a0->mY = -1;
 }
 
-s32 func_ov026_020d1fac(struct Unkov026_020d1e50Z *a0, struct Unk020031ac *a1, s32 a2) {
+s32 func_ov026_020d1fac(struct Unkov026_020d1e50Z *a0, struct Vec2 *a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
 
     func_ov026_020d1d9c(a0);
     for (v1 = 0; v1 < 8; v1++) {
-        v2 = a1[v1].mUnk_00;
-        v3 = a1[v1].mUnk_04;
+        v2 = a1[v1].mX;
+        v3 = a1[v1].mY;
         if (v2 == a2) {
             v2 = ((s32(*)(...)) func_ov026_020d1db8)(a0, v3);
         }
@@ -269,7 +269,7 @@ s32 func_ov026_020d1fac(struct Unkov026_020d1e50Z *a0, struct Unk020031ac *a1, s
     return v2;
 }
 
-s32 func_ov026_020d1ff0(struct Unk020031ac *a0) {
+s32 func_ov026_020d1ff0(struct Vec2 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -277,7 +277,7 @@ s32 func_ov026_020d1ff0(struct Unk020031ac *a0) {
     v1 = 0;
     v2 = 0;
     do {
-        v3 = a0[v2].mUnk_00;
+        v3 = a0[v2].mX;
         v2++;
         if (v3 != -1) {
             v1++;

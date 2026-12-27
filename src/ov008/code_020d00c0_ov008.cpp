@@ -820,16 +820,16 @@ s32 CBrowserScene::func_ov008_020d260c(s32 a1, s32 a2) {
 }
 
 void CBrowserScene::func_ov008_020d286c() {
-    struct Unk020031ac *v2;
+    struct Vec2 *v2;
 
     while (TRUE) {
         v2 = mUnk_2c.GetScrollRowToRedraw();
         if (!v2) {
             break;
         }
-        func_ov008_020d260c(v2->mUnk_00, v2->mUnk_04);
-        v2->mUnk_00 = -1;
-        v2->mUnk_04 = -1;
+        func_ov008_020d260c(v2->mX, v2->mY);
+        v2->mX = -1;
+        v2->mY = -1;
     }
 }
 

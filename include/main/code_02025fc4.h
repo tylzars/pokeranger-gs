@@ -17,12 +17,12 @@ struct EnvEffectMaterial;
 class CTexture;
 struct EnvEffectQuad;
 class EnvEffectParams;
-struct Unk020305c4;
-struct Unk020305c4B;
+struct EnvEffectAnimRecord;
+struct ScaleAnim;
 struct EnvEffectParamRecord;
 struct AlphaRamp;
-struct Unk02030fe4;
-struct Unk02031304;
+struct TexAnim;
+struct ArcMotion;
 
 struct Unk020268d4 : public Unk020270cc {
     Unk020268d4() {
@@ -43,78 +43,82 @@ struct Unk020268d4 : public Unk020270cc {
     }
 };
 
-struct Unk02030fe4 {
-    s32 func_02031148();
+struct TexAnim {
+    s32 Advance();
     /* 0 */ u8 pad_00[0x1];
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
-    /* 4 */ u8 mUnk_04;
-    /* 5 */ u8 mUnk_05;
-    /* 6 */ u8 mUnk_06;
-    /* 7 */ u8 mUnk_07;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
-    /* c */ u16 mUnk_0c;
-    /* e */ u16 mUnk_0e;
+    /* 1 */ u8 mFlags;
+    /* 2 */ u8 mTicks;
+    /* 3 */ u8 mTicksPerFrame;
+    /* 4 */ u8 mFrameIndex;
+    /* 5 */ u8 mFrameCount;
+    /* 6 */ u8 mFrameWidth;
+    /* 7 */ u8 mFrameHeight;
+    /* 8 */ u16 mTexS;
+    /* a */ u16 mTexT;
+    /* c */ u16 mStartTexS;
+    /* e */ u16 mStartTexT;
 };
 
+// mState of the param and emit prims
+#define ENV_PRIM_RUNNING 0
+#define ENV_PRIM_FADE_OUT 1
+#define ENV_PRIM_DONE 2
 class CEnvEfParamPrim : public CEnvEffectBase {
 public:
     CEnvEfParamPrim();
-    void func_020300d0(EnvEffectParams *a1);
+    void SetupFromParams(EnvEffectParams *a1);
     virtual ~CEnvEfParamPrim() {}
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void Reset();
     virtual void Setup(void *a1);
     virtual void Update(u32 a1);
     virtual void Release();
-    virtual void SetPosition(struct Unk020031ac *a1, s32 a2);
-    virtual void SetScale(struct Unk020031ac *a1, s32 a2);
+    virtual void SetPosition(struct Vec2 *a1, s32 a2);
+    virtual void SetScale(struct Vec2 *a1, s32 a2);
     virtual void SetAlpha(s32 a1, s32 a2);
     virtual void SetAngle(s32 a1, s32 a2);
     virtual void Start();
     virtual void Stop();
     virtual void SetParams(class EnvEffectParams *a1);
 
-    /* 0cc */ struct EnvEffectQuad mUnk_cc;
-    /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ s32 mUnk_ec;
-    /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ s32 mUnk_fc;
-    /* 100 */ s32 mUnk_100;
-    /* 104 */ u16 mUnk_104;
+    /* 0cc */ struct EnvEffectQuad mQuad;
+    /* 0e8 */ BOOL mHasEndPosition;
+    /* 0ec */ s32 mEndX;
+    /* 0f0 */ s32 mEndY;
+    /* 0f4 */ BOOL mFollowsActor;
+    /* 0f8 */ BOOL mIsRotated;
+    /* 0fc */ BOOL mHasArc;
+    /* 100 */ BOOL mIsStopped;
+    /* 104 */ u16 mRotationAngle;
     /* 106 */ u8 pad_106[0x2];
-    /* 108 */ s32 mUnk_108;
-    /* 10c */ s32 mUnk_10c;
-    /* 110 */ s32 mUnk_110;
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ s32 mUnk_118;
-    /* 11c */ u16 mUnk_11c;
+    /* 108 */ s32 mRotationPerFrame;
+    /* 10c */ s32 mState;
+    /* 110 */ BOOL mSortsByY;
+    /* 114 */ s32 mShownFrames;
+    /* 118 */ s32 mStartDelayTimer;
+    /* 11c */ u16 mVelocityAngle;
     /* 11e */ u16 mUnk_11e;
-    /* 120 */ s32 mUnk_120;
-    /* 124 */ CActor *mUnk_124;
-    /* 128 */ struct EnvEffectParamRecord *mUnk_128;
-    /* 12c */ struct Unk020305c4 *mUnk_12c;
-    /* 130 */ struct Unk020305c4 *mUnk_130;
-    /* 134 */ struct Unk020305c4 *mUnk_134[4];
-    /* 144 */ s32 mUnk_144;
-    /* 148 */ s32 mUnk_148;
-    /* 14c */ s32 mUnk_14c;
-    /* 150 */ s32 mUnk_150;
-    /* 154 */ s32 mUnk_154;
-    /* 158 */ s32 mUnk_158;
-    /* 15c */ s32 mUnk_15c;
-    /* 160 */ s32 mUnk_160;
-    /* 164 */ s32 mUnk_164;
-    /* 168 */ s32 mUnk_168;
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ s32 mUnk_170;
-    /* 174 */ struct Unk02030fe4 mUnk_174;
-    /* 184 */ struct Unk020305c4B mUnk_184;
-    /* 1c4 */ struct AlphaRamp mUnk_1c4;
-    /* 1d0 */ struct Unk02031304 mUnk_1d0;
+    /* 120 */ s32 mTexOffsetT;
+    /* 124 */ CActor *mActor;
+    /* 128 */ struct EnvEffectParamRecord *mParamRecord;
+    /* 12c */ struct EnvEffectAnimRecord *mAnimRecord;
+    /* 130 */ struct EnvEffectAnimRecord *mFadeOutAnimRecord;
+    /* 134 */ struct EnvEffectAnimRecord *mExtraAnimRecords[4];
+    /* 144 */ s32 mVelocityX;
+    /* 148 */ s32 mVelocityY;
+    /* 14c */ s32 mPositionX;
+    /* 150 */ s32 mPositionY;
+    /* 154 */ s32 mActorOffsetX;
+    /* 158 */ s32 mActorOffsetY;
+    /* 15c */ s32 mPrevPositionX;
+    /* 160 */ s32 mPrevPositionY;
+    /* 164 */ s32 mScaleX;
+    /* 168 */ s32 mScaleY;
+    /* 16c */ s32 mDrawScaleX;
+    /* 170 */ s32 mDrawScaleY;
+    /* 174 */ struct TexAnim mTexAnim;
+    /* 184 */ struct ScaleAnim mScaleAnim;
+    /* 1c4 */ struct AlphaRamp mFade;
+    /* 1d0 */ struct ArcMotion mArc;
 };

@@ -151,7 +151,7 @@ void CMultiPlayQuestSelectScene::func_ov026_020db6a4() {
 }
 
 void CMultiPlayQuestSelectScene::func_v24() {
-    struct Unk020031ac *p;
+    struct Vec2 *p;
 
     if (mUnk_23cc != 0 || mUnk_23c8 != mUnk_10.GetScrollSelectedIndex()) {
         mUnk_23c8 = mUnk_10.GetScrollSelectedIndex();
@@ -162,9 +162,9 @@ void CMultiPlayQuestSelectScene::func_v24() {
         mUnk_23cc = 0;
     }
     while ((p = mUnk_10.GetScrollRowToRedraw()) != 0) {
-        func_v32(p->mUnk_00, p->mUnk_04);
-        p->mUnk_00 = -1;
-        p->mUnk_04 = -1;
+        func_v32(p->mX, p->mY);
+        p->mX = -1;
+        p->mY = -1;
     }
     if (func_ov026_020d023c(this) != 0) {
         return;

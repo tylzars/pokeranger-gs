@@ -21,7 +21,7 @@ public:
     class CDrawWindow : public CDrawable {
     public:
         CDrawWindow(CActor *a1) : mUnk_0c(a1) {}
-        virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+        virtual s32 func_v2(s32 a1, struct Vec2 *a2);
         virtual void func_v3(IDrawableListener *a1);
 
         /* 0c */ CActor *mUnk_0c;
@@ -34,8 +34,8 @@ public:
     void func_ov003_02115d3c();
     void func_ov003_02115d64(const u8 *a1, s32 a2);
     void func_ov003_02115e28(s32 a1, s32 a2, s32 a3);
-    void func_ov003_02115e80(Unk020031ac *a1);
-    void func_ov003_02115eac(Unk020031ac *a1, s32 a2, s32 a3);
+    void func_ov003_02115e80(Vec2 *a1);
+    void func_ov003_02115eac(Vec2 *a1, s32 a2, s32 a3);
     s32 func_ov003_02115ef0(const u8 *a1);
     virtual ~CSkyObjMessage();
     virtual void func_v2(s32 a1);

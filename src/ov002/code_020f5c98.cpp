@@ -51,8 +51,8 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, CCommuDataManag
             if (mUnk_928 > 0) {
                 return;
             }
-            Unk020031ac *c = a1->func_v11(-1)->GetPosition();
-            if (ComputeApproxLength(c->mUnk_00 - mUnk_934.mUnk_00, c->mUnk_04 - mUnk_934.mUnk_04) > mUnk_86c << 12) {
+            Vec2 *c = a1->func_v11(-1)->GetPosition();
+            if (ComputeApproxLength(c->mX - mUnk_934.mX, c->mY - mUnk_934.mY) > mUnk_86c << 12) {
                 return;
             }
             mUnk_924 = mUnk_85c;
@@ -67,7 +67,7 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, CCommuDataManag
                 return;
             }
             mUnk_92c = 1;
-            SetPositionXY(mUnk_934.mUnk_00, mUnk_934.mUnk_04 - mUnk_93c);
+            SetPositionXY(mUnk_934.mX, mUnk_934.mY - mUnk_93c);
             func_v53(2, -1);
             UnkS32x4 d = mUnk_818.mUnk_08;
             if (d.mUnk_08 == 0) {
@@ -79,9 +79,9 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, CCommuDataManag
         }
         case 2: {
             mUnk_93c -= mUnk_868 * b << 12;
-            SetPositionXY(mUnk_934.mUnk_00, mUnk_934.mUnk_04 - mUnk_93c);
-            Unk020031ac e = data_ov002_021260e0->mUnk_b0.mUnk_70;
-            if (GetPosition()->mUnk_04 - e.mUnk_04 > 0xa0000) {
+            SetPositionXY(mUnk_934.mX, mUnk_934.mY - mUnk_93c);
+            Vec2 e = data_ov002_021260e0->mUnk_b0.mUnk_70;
+            if (GetPosition()->mY - e.mY > 0xa0000) {
                 mUnk_92c = 0;
                 mUnk_818.mUnk_18 &= ~2;
                 func_v53(0, -1);
@@ -94,11 +94,11 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, CCommuDataManag
             if (f->mUnk_83c == 1 && f->mUnk_840 != 0) {
                 return;
             }
-            Unk020031ac g = *a1->func_v11(-1)->GetPosition();
-            Unk020031ac *h = GetPosition();
-            g.mUnk_00 -= h->mUnk_00;
-            g.mUnk_04 -= h->mUnk_04;
-            s32 i = ComputeApproxLength(g.mUnk_00, g.mUnk_04);
+            Vec2 g = *a1->func_v11(-1)->GetPosition();
+            Vec2 *h = GetPosition();
+            g.mX -= h->mX;
+            g.mY -= h->mY;
+            s32 i = ComputeApproxLength(g.mX, g.mY);
             UnkS32x4 j = mUnk_818.mUnk_08;
             if (i > j.mUnk_08 >> 1) {
                 return;
@@ -114,7 +114,7 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, CCommuDataManag
 }
 
 void CFieldTargetObjectFallVertical::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    Unk020031ac *v3;
+    Vec2 *v3;
     CActor *v4;
 
     if (a2 == 0xffff) {
@@ -134,9 +134,9 @@ void CFieldTargetObjectFallVertical::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u1
     }
     CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
     v3 = (GetPosition());
-    mUnk_934.mUnk_00 = v3->mUnk_00;
+    mUnk_934.mX = v3->mX;
     v4 = &mUnk_5e0;
-    mUnk_934.mUnk_04 = v3->mUnk_04;
+    mUnk_934.mY = v3->mY;
     v4->Disable();
     if (mEnabled != 0) {
         mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;

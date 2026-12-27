@@ -48,21 +48,21 @@ void CSignMemoWindow::func_ov030_020d51b4() {
     mUnk_cd4.UnloadAnimFile();
 }
 
-static inline void set020d51f0(Unk020031ac *p, s32 x, s32 y) {
-    p->mUnk_00 = x;
-    p->mUnk_04 = y;
+static inline void set020d51f0(Vec2 *p, s32 x, s32 y) {
+    p->mX = x;
+    p->mY = y;
 }
 static inline s32 mode020d51f0() {
     return reg_GX_DISPCNT & 0x300010;
 }
-void func_ov030_020d51f0(CSignMemoWindow *a0, Unk020031ac *a1) {
+void func_ov030_020d51f0(CSignMemoWindow *a0, Vec2 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unk020031ac sp0;
+    struct Vec2 sp0;
 
-    v2 = a0->mUnk_ccc + a1->mUnk_00;
-    v1 = a0->mUnk_cd0 + a1->mUnk_04;
+    v2 = a0->mUnk_ccc + a1->mX;
+    v1 = a0->mUnk_cd0 + a1->mY;
     if (v1 <= -0x10000) {
         return;
     }
@@ -70,10 +70,10 @@ void func_ov030_020d51f0(CSignMemoWindow *a0, Unk020031ac *a1) {
         return;
     }
     v3 = v2 + 0x18000;
-    sp0.mUnk_00 = v3;
-    sp0.mUnk_04 = v1 + 0x24000;
+    sp0.mX = v3;
+    sp0.mY = v1 + 0x24000;
     a0->mUnk_c2c = v3;
-    a0->mUnk_c30 = sp0.mUnk_04;
+    a0->mUnk_c30 = sp0.mY;
     a0->Draw();
     set020d51f0(&sp0, v2 + 0xc000, v1 + 0x3000);
     CG2DCell &cell = *a0;

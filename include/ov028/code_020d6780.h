@@ -15,7 +15,7 @@ public:
     void func_ov028_020d705c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     CDemoLargeBmpMapLayerPlane();
     virtual ~CDemoLargeBmpMapLayerPlane();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_ov028_020d76f0(s32 a1, s32 a2, s32 a3);
 
@@ -47,7 +47,7 @@ class CDemoLargeBmpMapLayerObjects : public CDrawable {
 public:
     CDemoLargeBmpMapLayerObjects();
     virtual ~CDemoLargeBmpMapLayerObjects();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_ov028_020d7404(struct Unkov028_020d7404B *a1, s32 a2);
 

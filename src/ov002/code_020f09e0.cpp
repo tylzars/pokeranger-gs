@@ -14,17 +14,17 @@
 void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *g = a1;
     BOOL n;
-    struct Unk020031ac *p;
+    struct Vec2 *p;
     s32 t;
     SoundManager *s;
     s32 d;
-    struct Unk020031ac *q;
+    struct Vec2 *q;
     d = g->mUnk_21bc;
     t = g->func_v30();
     s = &gSoundManager;
     p = g->func_v11(-1)->GetPosition();
     q = GetPosition();
-    s32 k = ComputeApproxLength(q->mUnk_00 - p->mUnk_00, q->mUnk_04 - p->mUnk_04);
+    s32 k = ComputeApproxLength(q->mX - p->mX, q->mY - p->mY);
     n = FALSE;
     if (k < 0x100000) {
         n = TRUE;
@@ -62,19 +62,19 @@ void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, CCommuDataManager *
             return;
         }
 
-        struct Unk020031ac v = *g->func_v11(-1)->GetPosition();
-        struct Unk020031ac *r = GetPosition();
+        struct Vec2 v = *g->func_v11(-1)->GetPosition();
+        struct Vec2 *r = GetPosition();
 
-        v.mUnk_00 -= r->mUnk_00;
-        v.mUnk_04 -= r->mUnk_04;
-        if (ComputeApproxLength(v.mUnk_00, v.mUnk_04) > 0x18000) {
+        v.mX -= r->mX;
+        v.mY -= r->mY;
+        if (ComputeApproxLength(v.mX, v.mY) > 0x18000) {
             return;
         }
         if (func_v33(-1) == 0) {
             return;
         }
         if (mUnk_92c != 0) {
-            if (g->func_v11(-1)->func_v34(v.mUnk_00, v.mUnk_04, 20, 5, 30, 16) != 0) {
+            if (g->func_v11(-1)->func_v34(v.mX, v.mY, 20, 5, 30, 16) != 0) {
                 func_ov002_020ee218(29);
             }
             return;

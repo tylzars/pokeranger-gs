@@ -112,7 +112,7 @@ void CEnvEffectVolcanoFilter::FadeIn(s32 frameCount) {
     StartFade(TRUE, frameCount);
 }
 
-s32 CEnvEffectVolcanoFilter::func_v2(s32 depth, struct Unk020031ac *position) {
+s32 CEnvEffectVolcanoFilter::func_v2(s32 depth, struct Vec2 *position) {
     CEnvEffectBase::func_v2(depth, position);
 }
 

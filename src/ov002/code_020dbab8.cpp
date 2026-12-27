@@ -161,9 +161,9 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
                 func_ov002_020dea04();
                 mUnk_4c = 5;
             } else {
-                Unk020031ac *v2 = mUnk_7a8->GetPosition();
-                mUnk_7b0.mUnk_04 = v2->mUnk_00;
-                mUnk_7b0.mUnk_08 = v2->mUnk_04;
+                Vec2 *v2 = mUnk_7a8->GetPosition();
+                mUnk_7b0.mUnk_04 = v2->mX;
+                mUnk_7b0.mUnk_08 = v2->mY;
             }
             break;
         case 2:
@@ -1039,9 +1039,9 @@ void CFieldTargetClearState::func_ov002_020dd878() {
     mUnk_350.mUnk_160.mUnk_53 = 0;
 }
 
-static inline void func_ov002_020dd998_inline(Unk020031ac *r, const Unk020031ac *a, const Unk020031ac *b) {
-    r->mUnk_00 = a->mUnk_00 - b->mUnk_00;
-    r->mUnk_04 = a->mUnk_04 - b->mUnk_04;
+static inline void func_ov002_020dd998_inline(Vec2 *r, const Vec2 *a, const Vec2 *b) {
+    r->mX = a->mX - b->mX;
+    r->mY = a->mY - b->mY;
 }
 
 s32 CFieldTargetClearState::func_ov002_020dd998() {
@@ -1052,10 +1052,10 @@ s32 CFieldTargetClearState::func_ov002_020dd998() {
     for (v4 = 0; v4 < mUnk_74; v4++) {
         CFieldPokemon *v6 = mUnk_78[v4];
         if (v6) {
-            struct Unk020031ac pos = v6->mMover.mGoal;
-            struct Unk020031ac *home = v6->GetPosition();
+            struct Vec2 pos = v6->mMover.mGoal;
+            struct Vec2 *home = v6->GetPosition();
             struct Unk020031acB to(home);
-            struct Unk020031ac d;
+            struct Vec2 d;
             func_ov002_020dd998_inline(&d, &pos, &to);
             if (d.LengthSquared() < 0x1000) {
                 if (mUnk_78[v4]->IsMoveDone() == 1) {
@@ -1111,12 +1111,12 @@ void CFieldTargetClearState::func_ov002_020ddb80(s32 a1, s32 a2, s32 a3, s32 a4)
 
     if (a4 == 1) {
         s->mUnk_50[a1].mUnk_08 = 1;
-        s->mUnk_50[a1].mUnk_18.mUnk_00 = a2 << 12;
-        s->mUnk_50[a1].mUnk_18.mUnk_04 = a3 << 12;
+        s->mUnk_50[a1].mUnk_18.mX = a2 << 12;
+        s->mUnk_50[a1].mUnk_18.mY = a3 << 12;
     } else {
         s->mUnk_50[a1].mUnk_0c = 1;
-        s->mUnk_50[a1].mUnk_10.mUnk_00 = a2 << 12;
-        s->mUnk_50[a1].mUnk_10.mUnk_04 = a3 << 12;
+        s->mUnk_50[a1].mUnk_10.mX = a2 << 12;
+        s->mUnk_50[a1].mUnk_10.mY = a3 << 12;
     }
 }
 
@@ -1126,7 +1126,7 @@ void CFieldTargetClearState::func_ov002_020ddbd0(s32 a1, s32 a2) {
         return;
     }
 
-    Unk020031ac v2 = *v1->GetPosition();
+    Vec2 v2 = *v1->GetPosition();
     Unkov002_020ddbd0V_2 *v7 = &mUnk_350;
     s32 v8 = -1;
 
@@ -1134,10 +1134,10 @@ void CFieldTargetClearState::func_ov002_020ddbd0(s32 a1, s32 a2) {
         s32 v3 = 0x1869f000;
         for (s32 i = 0; i < 4; i++) {
             if (v7->mUnk_50[i].mUnk_0c != 0) {
-                Unk020031ac d;
-                s32 v4 = v2.mUnk_04 - v7->mUnk_50[i].mUnk_10.mUnk_04;
-                d.mUnk_00 = v2.mUnk_00 - v7->mUnk_50[i].mUnk_10.mUnk_00;
-                d.mUnk_04 = v4;
+                Vec2 d;
+                s32 v4 = v2.mY - v7->mUnk_50[i].mUnk_10.mY;
+                d.mX = v2.mX - v7->mUnk_50[i].mUnk_10.mX;
+                d.mY = v4;
                 if (d.LengthSquared() < v3) {
                     v8 = i;
                     v3 = d.LengthSquared();
@@ -1151,13 +1151,13 @@ void CFieldTargetClearState::func_ov002_020ddbd0(s32 a1, s32 a2) {
         v8 = a1;
     }
 
-    Unk020031ac v5;
+    Vec2 v5;
     if ((u8) (v1->mUnk_838->mUnk_55 % 10) != 0 && v7->mUnk_50[v8].mUnk_08 != 0) {
-        v5.mUnk_00 = v7->mUnk_50[v8].mUnk_18.mUnk_00;
-        v5.mUnk_04 = v7->mUnk_50[v8].mUnk_18.mUnk_04;
+        v5.mX = v7->mUnk_50[v8].mUnk_18.mX;
+        v5.mY = v7->mUnk_50[v8].mUnk_18.mY;
     } else {
-        v5.mUnk_00 = v7->mUnk_50[v8].mUnk_10.mUnk_00;
-        v5.mUnk_04 = v7->mUnk_50[v8].mUnk_10.mUnk_04;
+        v5.mX = v7->mUnk_50[v8].mUnk_10.mX;
+        v5.mY = v7->mUnk_50[v8].mUnk_10.mY;
     }
     v7->mUnk_38 = 1;
     v7->mUnk_3c = v7->mUnk_3e[v8];
@@ -1203,8 +1203,8 @@ void CFieldTargetClearState::func_ov002_020ddd6c(s32 a1, s32 a2) {
 }
 
 void CFieldTargetClearState::func_ov002_020ddf20(s32 a1, s32 a2, s32 a3) {
-    mUnk_350.mUnk_50[a1].mUnk_20.mUnk_00 = a2 << 0xc;
-    mUnk_350.mUnk_50[a1].mUnk_20.mUnk_04 = a3 << 0xc;
+    mUnk_350.mUnk_50[a1].mUnk_20.mX = a2 << 0xc;
+    mUnk_350.mUnk_50[a1].mUnk_20.mY = a3 << 0xc;
 }
 
 s32 CFieldTargetClearState::func_ov002_020ddf3c(s32 a1) {
@@ -1311,13 +1311,13 @@ void CFieldTargetClearState::func_ov002_020de014() {
             func_ov002_020ddd6c(i, 1);
             v1->mUnk_10 = 0;
         } else if (v1->mUnk_0d > 1 && v1->mUnk_0a % 4 == 3) {
-            Unk020031ac v9 __attribute__((aligned(4)));
-            v9.mUnk_00 = (data_020c20bc_inline(0x14) - 10) << 0xc;
-            v9.mUnk_04 = (data_020c20bc_inline(0x14) - 10) << 0xc;
-            v9.mUnk_00 += mUnk_350.mUnk_50[i].mUnk_20.mUnk_00;
-            v9.mUnk_04 += mUnk_350.mUnk_50[i].mUnk_20.mUnk_04;
-            mUnk_85c[i].mUnk_74.mUnk_00 = v9.mUnk_00;
-            mUnk_85c[i].mUnk_74.mUnk_04 = v9.mUnk_04;
+            Vec2 v9 __attribute__((aligned(4)));
+            v9.mX = (data_020c20bc_inline(0x14) - 10) << 0xc;
+            v9.mY = (data_020c20bc_inline(0x14) - 10) << 0xc;
+            v9.mX += mUnk_350.mUnk_50[i].mUnk_20.mX;
+            v9.mY += mUnk_350.mUnk_50[i].mUnk_20.mY;
+            mUnk_85c[i].mUnk_74.mX = v9.mX;
+            mUnk_85c[i].mUnk_74.mY = v9.mY;
             mUnk_85c[i].mUnk_7c = 1;
         } else {
             v1->mUnk_0a++;
@@ -1477,7 +1477,7 @@ typedef s32 (*FN)(...);
 
 void CFieldTargetClearState::func_ov002_020de5fc() {
     Unkov002_020ddbd0V_2 *s = &mUnk_350;
-    Unk020031ac v1 = *mUnk_7ac->GetPosition();
+    Vec2 v1 = *mUnk_7ac->GetPosition();
     s32 i;
     for (i = 0; i < 4; i++) {
         if (mUnk_78[i]) {
@@ -1554,9 +1554,9 @@ void CFieldTargetClearState::func_ov002_020de7f0() {
                         func_ov002_020df450(i, 0);
                     }
                     if (v1.mUnk_00 == 1) {
-                        Unk020031ac p;
-                        p.mUnk_00 = 0;
-                        p.mUnk_04 = 0;
+                        Vec2 p;
+                        p.mX = 0;
+                        p.mY = 0;
                         CFieldPokemon *f = mUnk_29c[i];
                         s32 k = 3;
                         s32 m = 8;
@@ -1666,7 +1666,7 @@ s32 CFieldTargetClearState::func_ov002_020deb68() {
     s32 v3;
     s32 v4;
     CFieldPokemon *v5;
-    Unk020031ac *v6;
+    Vec2 *v6;
     CFieldPokemon *v7;
     s32 v8;
     s32 v9;
@@ -1773,16 +1773,16 @@ void CFieldTargetClearState::func_ov002_020dedd4(CFieldContext *a1) {
     if (mUnk_350.mUnk_00 != 0) {
         return;
     }
-    mUnk_350.mUnk_10.mUnk_00 = a1->mUnk_b0.mUnk_70.mUnk_00;
-    mUnk_350.mUnk_10.mUnk_04 = a1->mUnk_b0.mUnk_70.mUnk_04;
+    mUnk_350.mUnk_10.mX = a1->mUnk_b0.mUnk_70.mX;
+    mUnk_350.mUnk_10.mY = a1->mUnk_b0.mUnk_70.mY;
 }
 
 void CFieldTargetClearState::func_ov002_020dedf4() {
-    struct Unk020031ac pos;
+    struct Vec2 pos;
     UnkS16x3 *anim;
 
-    pos.mUnk_00 = 0;
-    pos.mUnk_04 = 0;
+    pos.mX = 0;
+    pos.mY = 0;
     Unkov002_020dbab8B *v1 = mUnk_350.mUnk_160.mUnk_00;
     if (!mUnk_7ac) {
         return;
@@ -1791,10 +1791,10 @@ void CFieldTargetClearState::func_ov002_020dedf4() {
         if ((mask & mUnk_7ac->mAnimPlayer.mNewPointMask) != 0 && (anim = mUnk_7ac->mAnimPlayer.GetPoint(i))) {
             s32 x = anim->mUnk_00 << 4;
             s32 y = anim->mUnk_02 << 4;
-            pos.mUnk_00 = mUnk_7ac->GetPosition()->mUnk_00 + x;
+            pos.mX = mUnk_7ac->GetPosition()->mX + x;
             s32 base = mUnk_7ac->mHeightMotion.mBaseHeight + mUnk_7ac->mHeightMotion.mOffset;
-            pos.mUnk_04 = mUnk_7ac->GetPosition()->mUnk_04 - base + y;
-            pos.mUnk_00 += (MATH_Rand16_i(&gRandContext, 0xc) - 6) << 0xc;
+            pos.mY = mUnk_7ac->GetPosition()->mY - base + y;
+            pos.mX += (MATH_Rand16_i(&gRandContext, 0xc) - 6) << 0xc;
             func_ov002_020df30c(v1[i].mUnk_00, pos, 0);
         }
         mask <<= 1;
@@ -1808,12 +1808,12 @@ void CFieldTargetClearState::func_ov002_020dedf4() {
     }
     s32 x = anim->mUnk_00 << 4;
     s32 y = anim->mUnk_02 << 4;
-    pos.mUnk_00 = mUnk_7ac->GetPosition()->mUnk_00 + x;
+    pos.mX = mUnk_7ac->GetPosition()->mX + x;
     s32 base = mUnk_7ac->mHeightMotion.mBaseHeight + mUnk_7ac->mHeightMotion.mOffset;
-    pos.mUnk_04 = mUnk_7ac->GetPosition()->mUnk_04 - base + y;
-    pos.mUnk_00 += (MATH_Rand16_i(&gRandContext, 0xc) - 6) << 0xc;
-    mUnk_350.mUnk_160.mUnk_bc.mUnk_00 = pos.mUnk_00;
-    mUnk_350.mUnk_160.mUnk_bc.mUnk_04 = pos.mUnk_04;
+    pos.mY = mUnk_7ac->GetPosition()->mY - base + y;
+    pos.mX += (MATH_Rand16_i(&gRandContext, 0xc) - 6) << 0xc;
+    mUnk_350.mUnk_160.mUnk_bc.mX = pos.mX;
+    mUnk_350.mUnk_160.mUnk_bc.mY = pos.mY;
 }
 
 struct Unkov002_020defd4Pos {
@@ -1871,7 +1871,7 @@ s32 CFieldTargetClearState::func_ov002_020df0e4(Unkov002_020dbab8A *a1) {
     s32 v2;
     s32 v3;
     CActor *v4;
-    Unk020031ac *v5;
+    Vec2 *v5;
     s32 v7;
     s32 v8;
     s32 v9;
@@ -1912,11 +1912,11 @@ s32 CFieldTargetClearState::func_ov002_020df0e4(Unkov002_020dbab8A *a1) {
             }
             v4 = mUnk_7ac;
             v5 = v4->GetPosition();
-            a1->mUnk_10.mUnk_00 = v5->mUnk_00;
-            a1->mUnk_10.mUnk_04 = v5->mUnk_04;
+            a1->mUnk_10.mX = v5->mX;
+            a1->mUnk_10.mY = v5->mY;
             a1->mUnk_00 = 1;
         l59:;
-            Unk020031ac sp0 = a1->mUnk_10;
+            Vec2 sp0 = a1->mUnk_10;
             v7 = a1->mUnk_08;
             if (v7 != 0) {
                 v8 = a1->mUnk_04;
@@ -1956,9 +1956,9 @@ s32 CFieldTargetClearState::func_ov002_020df0e4(Unkov002_020dbab8A *a1) {
                         a1->mUnk_0a = a1->mUnk_0a + 1;
                     }
                 }
-                v13 = sp0.mUnk_04 + a1->mUnk_1c;
-                sp0.mUnk_00 = sp0.mUnk_00 + a1->mUnk_18;
-                sp0.mUnk_04 = v13;
+                v13 = sp0.mY + a1->mUnk_1c;
+                sp0.mX = sp0.mX + a1->mUnk_18;
+                sp0.mY = v13;
                 a1->mUnk_08 = a1->mUnk_08 - 1;
             } else {
                 a1->mUnk_00 = 2;
@@ -1973,13 +1973,13 @@ s32 CFieldTargetClearState::func_ov002_020df0e4(Unkov002_020dbab8A *a1) {
     return v2;
 }
 
-void CFieldTargetClearState::func_ov002_020df30c(s32 a1, struct Unk020031ac a2, s32 a3) {
+void CFieldTargetClearState::func_ov002_020df30c(s32 a1, struct Vec2 a2, s32 a3) {
     EnvEffectParams sp0;
 
     sp0.mEffectId = a1;
     sp0.mPosition = *(struct Unk02023f64 *) &a2;
     sp0.mSortsByY = 0;
-    sp0.mDrawOrder = (a2.mUnk_04 >> 0xc) + 0x80 + mUnk_2cc;
+    sp0.mDrawOrder = (a2.mY >> 0xc) + 0x80 + mUnk_2cc;
     sp0.mStartDelay = a3;
     switch (a1) {
         case 0xb8:
@@ -1997,29 +1997,29 @@ void CFieldTargetClearState::func_ov002_020df30c(s32 a1, struct Unk020031ac a2, 
 s32 CFieldTargetClearState::func_ov002_020df3ac() {
     CActor *v1;
     s32 v2;
-    Unk020031ac *v3;
+    Vec2 *v3;
     CActor *v4;
-    Unk020031ac *v7;
+    Vec2 *v7;
     s32 v10;
 
     v1 = mUnk_78[0];
     v2 = 0;
     v3 = v1->GetPosition();
     v4 = mUnk_7ac;
-    struct Unk020031ac w = *v3;
+    struct Vec2 w = *v3;
     v7 = v4->GetPosition();
-    Unk020031ac rp = *v7;
-    v10 = w.mUnk_04;
-    if (w.mUnk_00 < rp.mUnk_00) {
+    Vec2 rp = *v7;
+    v10 = w.mY;
+    if (w.mX < rp.mX) {
         v2 |= 1;
     }
-    if (v10 > rp.mUnk_04) {
+    if (v10 > rp.mY) {
         v2 |= 2;
     }
     return v2;
 }
 
-Unk020031ac CFieldTargetClearState::func_ov002_020df420() {
+Vec2 CFieldTargetClearState::func_ov002_020df420() {
     return mUnk_350.mUnk_160.mUnk_00[func_ov002_020df3ac()].mUnk_04;
 }
 
@@ -2031,7 +2031,7 @@ extern const struct func_ov002_020df450_pair data_ov002_0211fa48[];
 
 const struct func_ov002_020df450_pair data_ov002_0211fa48[6] = {{2, 0xd4}, {4, 0xd3}, {6, 0xcf},
                                                                 {5, 0xd0}, {3, 0xd1}, {7, 0xce}};
-void CFieldTargetClearState::func_ov002_020df450(s32 a1, struct Unk020031ac *a2) {
+void CFieldTargetClearState::func_ov002_020df450(s32 a1, struct Vec2 *a2) {
     Unkov002_020ddbd0V_2 *sub = &mUnk_350;
 
     if (sub->mUnk_f0[a1].mUnk_0c < sub->mUnk_f0[a1].mUnk_0d) {
@@ -2042,9 +2042,9 @@ void CFieldTargetClearState::func_ov002_020df450(s32 a1, struct Unk020031ac *a2)
                 Unk020031acB pos = sub->mUnk_50[a1].mUnk_20;
 
                 if (a2 == 0) {
-                    struct Unk020031ac off __attribute__((aligned(4)));
-                    off.mUnk_00 = 0;
-                    off.mUnk_04 = 0;
+                    struct Vec2 off __attribute__((aligned(4)));
+                    off.mX = 0;
+                    off.mY = 0;
                     struct Unkov002_02126750 *r = &sub->mUnk_160.mUnk_b4;
                     if (r->mUnk_01 != 0 && sub->mUnk_f0[a1].mUnk_0c == 0) {
                         s8 dx = func_ov002_020df634(r->mUnk_01);
@@ -2056,15 +2056,15 @@ void CFieldTargetClearState::func_ov002_020df450(s32 a1, struct Unk020031ac *a2)
                         } else if (r->mUnk_00 == 0) {
                             dx = dy = 0;
                         }
-                        off.mUnk_00 = dx << 0xc;
-                        off.mUnk_04 = dy << 0xc;
+                        off.mX = dx << 0xc;
+                        off.mY = dy << 0xc;
                     }
-                    pos.mUnk_00 += off.mUnk_00;
-                    pos.mUnk_04 += off.mUnk_04;
+                    pos.mX += off.mX;
+                    pos.mY += off.mY;
                 } else {
-                    *(struct Unk020031ac *) &pos = *a2;
+                    *(struct Vec2 *) &pos = *a2;
                 }
-                func_ov002_020df30c(data_ov002_0211fa48[i].mUnk_02, *(struct Unk020031ac *) &pos, 0);
+                func_ov002_020df30c(data_ov002_0211fa48[i].mUnk_02, *(struct Vec2 *) &pos, 0);
             }
         }
         sub->mUnk_160.mUnk_53 = 2;

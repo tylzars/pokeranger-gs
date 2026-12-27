@@ -49,7 +49,7 @@ void CSignMemoObject::func_ov030_020d4fa0() {
     mUnk_04 = 0x1000;
 }
 
-s32 CSignMemoObject::func_v2(s32 a1, Unk020031ac *a2) {
+s32 CSignMemoObject::func_v2(s32 a1, Vec2 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -59,8 +59,8 @@ s32 CSignMemoObject::func_v2(s32 a1, Unk020031ac *a2) {
     G3_Translate(mUnk_c2c >> 0xc, v1 >> 0xc, a1 + 1);
     v2 = mUnk_c28;
     G3_Scale(v2, v2, 0x1000);
-    v3 = mUnk_c34.mUnk_04;
-    G3_Translate(mUnk_c34.mUnk_00 >> 0xc, v3 >> 0xc, 0);
+    v3 = mUnk_c34.mY;
+    G3_Translate(mUnk_c34.mX >> 0xc, v3 >> 0xc, 0);
     return mPointCount + 1;
 }
 
@@ -71,8 +71,8 @@ void CSignMemoObject::func_ov030_020d5038(u8 *a1, s32 a2) {
         s32 x = a1[i * 2];
         s32 y = a1[i * 2 + 1];
         a = y << 0xc;
-        mPoints[i].mUnk_00 = x << 0xc;
-        mPoints[i].mUnk_04 = a;
+        mPoints[i].mX = x << 0xc;
+        mPoints[i].mY = a;
     }
 }
 
@@ -91,14 +91,14 @@ void CSignMemoObject::func_ov030_020d5088() {
     v5 = 0;
     v6 = 0;
     while (v6 < mPointCount) {
-        v7 = mPoints[v6].mUnk_00;
+        v7 = mPoints[v6].mX;
         if (v7 < v3) {
             v3 = v7;
         }
         if (v7 > v2) {
             v2 = v7;
         }
-        v8 = mPoints[v6].mUnk_04;
+        v8 = mPoints[v6].mY;
         v6++;
         if (v8 < v4) {
             v4 = v8;
@@ -107,6 +107,6 @@ void CSignMemoObject::func_ov030_020d5088() {
             v5 = v8;
         }
     }
-    mUnk_c34.mUnk_00 = -(v3 + v2 + 1 >> 1);
-    mUnk_c34.mUnk_04 = -(v4 + v5 + 1 >> 1);
+    mUnk_c34.mX = -(v3 + v2 + 1 >> 1);
+    mUnk_c34.mY = -(v4 + v5 + 1 >> 1);
 }

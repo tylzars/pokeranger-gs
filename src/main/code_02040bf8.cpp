@@ -68,17 +68,17 @@ s32 CMapPlacementDataLayerFloorAttribute::GetTile(s32 index) {
     return -1;
 }
 
-BOOL CMapPlacementDataLayerFloorAttribute::ComputeTilePosition(struct Unk020031ac *position, struct UnkS16x2 *tile) {
+BOOL CMapPlacementDataLayerFloorAttribute::ComputeTilePosition(struct Vec2 *position, struct UnkS16x2 *tile) {
     s32 positionX;
     s32 tileSize;
     s32 positionY;
 
-    if (tile && (positionX = position->mUnk_00) >= 0) {
+    if (tile && (positionX = position->mX) >= 0) {
         tileSize = mTileSize;
-        if (positionX <= mWidth * tileSize << 0xc && (positionY = position->mUnk_04) >= 0 &&
+        if (positionX <= mWidth * tileSize << 0xc && (positionY = position->mY) >= 0 &&
             positionY <= mHeight * tileSize << 0xc) {
             tile->mUnk_00 = (positionX >> 0xc) / tileSize;
-            tile->mUnk_02 = (position->mUnk_04 >> 0xc) / mTileSize;
+            tile->mUnk_02 = (position->mY >> 0xc) / mTileSize;
             return TRUE;
         }
     }
@@ -100,7 +100,7 @@ s32 CMapPlacementDataLayerFloorAttribute::GetTileIndex(struct UnkS16x2 *tile) {
     return -1;
 }
 
-s32 CMapPlacementDataLayerFloorAttribute::GetTileIndexAtPosition(struct Unk020031ac *position) {
+s32 CMapPlacementDataLayerFloorAttribute::GetTileIndexAtPosition(struct Vec2 *position) {
     struct UnkS16x2 tile;
 
     if (ComputeTilePosition(position, &tile) == FALSE) {

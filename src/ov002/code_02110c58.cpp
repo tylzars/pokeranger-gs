@@ -50,8 +50,8 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
     CCommuPlayer *v1;
     CCommuDataManager *v2;
     s32 v4;
-    struct Unk020031ac *v5;
-    struct Unk020031ac *v6;
+    struct Vec2 *v5;
+    struct Vec2 *v6;
     class CCommuFieldUpper *v7;
     s32 *v8;
 
@@ -76,16 +76,16 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_10 = 3;
             a1->func_ov002_0210dc4c(v2);
             v5 = (v1->GetPosition());
-            v1->mUnk_894.mUnk_00 = v5->mUnk_00;
-            v1->mUnk_894.mUnk_04 = v5->mUnk_04;
+            v1->mUnk_894.mX = v5->mX;
+            v1->mUnk_894.mY = v5->mY;
             v6 = (v1->GetPosition());
-            v1->mMover.mGoal.mUnk_00 = v6->mUnk_00;
-            v1->mMover.mGoal.mUnk_04 = v6->mUnk_04;
+            v1->mMover.mGoal.mX = v6->mX;
+            v1->mMover.mGoal.mY = v6->mY;
             v7 = ((CCommuContext *) a1)->mUnk_2434;
             if (v7 != 0) {
                 v7->func_0204c1c8();
                 v8 = (int *) (v1->GetPosition());
-                v7->func_0204c16c(*v8 >> 0xc, v1->GetPosition()->mUnk_04 >> 0xc);
+                v7->func_0204c16c(*v8 >> 0xc, v1->GetPosition()->mY >> 0xc);
             }
             gBinaryFileLoadManage->SetAsync(1, "CommuFieldMapJumpState.cpp", 0x6c, __FUNCTION__);
             mUnk_10 = 3;

@@ -190,7 +190,7 @@ void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
         gHeaps.SetCurrent(1);
         v5 = func_v11(-1);
         mUnk_2434->func_0204c1c8();
-        mUnk_2434->func_0204c16c(v5->GetPosition()->mUnk_00 >> 0xc, v5->GetPosition()->mUnk_04 >> 0xc);
+        mUnk_2434->func_0204c16c(v5->GetPosition()->mX >> 0xc, v5->GetPosition()->mY >> 0xc);
         gHeaps.SetCurrent(v4);
     }
     mUnk_2184->func_0205a6a4(1, 0);
@@ -334,18 +334,18 @@ void CCommuWaitingRoomContext::func_v42(CCommuDataManager *a1, s32 a2) {
     switch (v4) {
         case 1:
             v2->mAngle = v1->mFacingAngle;
-            v2->mPosition[0] = v1->mMover.mGoal.mUnk_00 >> 0xc;
-            v2->mPosition[1] = v1->mMover.mGoal.mUnk_04 >> 0xc;
+            v2->mPosition[0] = v1->mMover.mGoal.mX >> 0xc;
+            v2->mPosition[1] = v1->mMover.mGoal.mY >> 0xc;
             break;
         case 0:
             v2->mAngle = v1->mFacingAngle;
-            v2->mPosition[0] = v1->GetPosition()->mUnk_00 >> 0xc;
-            v2->mPosition[1] = v1->GetPosition()->mUnk_04 >> 0xc;
+            v2->mPosition[0] = v1->GetPosition()->mX >> 0xc;
+            v2->mPosition[1] = v1->GetPosition()->mY >> 0xc;
             break;
         default:
             GetPlayerState(a2)->mAngle = v1->mFacingAngle;
-            v2->mPosition[0] = v1->mMover.mGoal.mUnk_00 >> 0xc;
-            GetPlayerState(a2)->mPosition[1] = v1->mMover.mGoal.mUnk_04 >> 0xc;
+            v2->mPosition[0] = v1->mMover.mGoal.mX >> 0xc;
+            GetPlayerState(a2)->mPosition[1] = v1->mMover.mGoal.mY >> 0xc;
             break;
     }
     for (u8 i = 0; i < 4; i++) {
@@ -498,14 +498,14 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     mUnk_5798[a1] = r;
 
     CCommuPlayer *q = (CCommuPlayer *) data_ov002_0212c838.GetActor(a1);
-    struct Unk020031ac v;
+    struct Vec2 v;
 
     struct CommuPlayerState *t = &gCommuData.mPlayers[a1].mPlayerState;
     struct CommuPlayer *u = &gCommuData.mPlayers[a1];
     s32 d = u->mPokemonId;
 
-    v.mUnk_00 = t->mPosition[0] << 12;
-    v.mUnk_04 = t->mPosition[1] << 12;
+    v.mX = t->mPosition[0] << 12;
+    v.mY = t->mPosition[1] << 12;
 
     q->SetPosition(&v);
     q->mUnk_894 = v;

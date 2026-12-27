@@ -362,7 +362,7 @@ public:
     /* 23cc */ struct CMultiPlayPartnerInfo mUnk_23cc;
     /* 2404 */ struct UnkS32x4 mUnk_2404[3];
     /* 2434 */ s32 mUnk_2434;
-    /* 2438 */ struct Unk020f4380 mUnk_2438[2];
+    /* 2438 */ struct RectS32 mUnk_2438[2];
     /* 2458 */ s32 mUnk_2458;
     /* 245c */ s32 mUnk_245c;
     /* 2460 */ s32 mUnk_2460;
@@ -574,7 +574,7 @@ public:
 };
 
 struct Unkov026_020de35cX {
-    struct Unk020031ac mUnk_00[8];
+    struct Vec2 mUnk_00[8];
 };
 
 class CMultiPlayCaptureInfo {
@@ -604,7 +604,7 @@ public:
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ struct Unkov026_020de35cX mUnk_1c;
-    /* 5c */ struct Unk020031ac mUnk_5c;
+    /* 5c */ struct Vec2 mUnk_5c;
     /* 64 */ s32 mUnk_64;
     /* 68 */ struct ObjFiles *mUnk_68[9];
     /* 8c */ struct ObjFiles *mUnk_8c[9];
@@ -809,7 +809,7 @@ public:
     CMultiPlaySealInfo();
     virtual ~CMultiPlaySealInfo();
     void func_ov026_020e2cb0(MenuManager *a1, s32 *a2, s32 a3);
-    struct Unk020031ac *func_ov026_020e2d64();
+    struct Vec2 *func_ov026_020e2d64();
     s32 func_ov026_020e2da8();
     void func_ov026_020e2d60();
     void func_ov026_020e2d6c(struct Unkov026_020de35cX a1);
@@ -1039,7 +1039,7 @@ public:
     /* 23ec */ UnkStruct_0205f6c8 mUnk_23ec;
     /* 2534 */ s32 mUnk_2534[8];
     /* 2554 */ s32 mUnk_2554[8];
-    /* 2574 */ struct Unk020031ac mUnk_2574;
+    /* 2574 */ struct Vec2 mUnk_2574;
     /* 257c */ CActorDataManage mUnk_257c;
     /* 25b4 */ struct ActorData *mUnk_25b4[13];
     /* 25e8 */ CActorManage mUnk_25e8;

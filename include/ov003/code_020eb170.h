@@ -57,7 +57,7 @@ struct Unkov003_020eb7c4 {
     s32 func_ov003_020ec7c4();
     s32 func_ov003_020ec814();
     void func_ov003_020ec8a8();
-    void func_ov003_020ec8dc(struct Unk020031ac *a1);
+    void func_ov003_020ec8dc(struct Vec2 *a1);
     s32 func_ov003_020eca68();
     s32 func_ov003_020ecadc();
 

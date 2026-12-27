@@ -44,13 +44,13 @@
 #include "code_02074ddc.h"
 #include "code_02074cc8.h"
 
-extern const struct Unk0209bdb8 gEncounterAlphaRamps[3];
-const struct Unk0209bdb8 gEncounterAlphaRamps[3] = {
+extern const struct AlphaRampPreset gEncounterAlphaRamps[3];
+const struct AlphaRampPreset gEncounterAlphaRamps[3] = {
     {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}};
-extern const struct Unk0209bdd8 gEncounterScaleAnims[3];
-const struct Unk0209bdd8 gEncounterScaleAnims[3] = {{0x33, 0x33, 0x33, 0xa, 0x1200, 0, 0x1600, 0, 0x33, 0xa},
-                                                    {0x33, 0x33, 0x33, 0xa, 0x1200, 0, 0x1600, 0, 0x33, 0xa},
-                                                    {0x33, 0x33, 0x14, 0xcc, 0x1200, 0, 0x1400, 0, 0x14, 0xcc}};
+extern const struct ScaleAnimPreset gEncounterScaleAnims[3];
+const struct ScaleAnimPreset gEncounterScaleAnims[3] = {{0x33, 0x33, 0x33, 0xa, 0x1200, 0, 0x1600, 0, 0x33, 0xa},
+                                                        {0x33, 0x33, 0x33, 0xa, 0x1200, 0, 0x1600, 0, 0x33, 0xa},
+                                                        {0x33, 0x33, 0x14, 0xcc, 0x1200, 0, 0x1400, 0, 0x14, 0xcc}};
 
 CEnvEffectEncounter::CEnvEffectEncounter() {}
 
@@ -76,13 +76,13 @@ void CEnvEffectEncounter::InitParticle(struct Unk0202b684Z *particle) {
     if (effectId == 0xf2 || (u32) (effectId - 0xf5) <= 1) {
         row = 2;
     }
-    func_02030620(&gEncounterScaleAnims[row], &particle->mUnk_88);
-    func_02030dc8(&gEncounterAlphaRamps[row], &particle->mUnk_c8);
+    InitScaleAnimFromPreset(&gEncounterScaleAnims[row], &particle->mUnk_88);
+    InitAlphaRamp(&gEncounterAlphaRamps[row], &particle->mUnk_c8);
     animEffectId = mEncounterEffectId;
     if (animEffectId == 0xf7) {
-        particle->mUnk_88.mUnk_3c = 0x800;
-        particle->mUnk_88.mUnk_38 = 0x800;
-        particle->mUnk_88.mUnk_00.mUnk_03 = 0xc;
+        particle->mUnk_88.mMaxSpeedY = 0x800;
+        particle->mUnk_88.mMaxSpeed = 0x800;
+        particle->mUnk_88.mValues.mCountLimit = 0xc;
         particle->mUnk_34 = 4;
         particle->mUnk_38 = 0x10;
         particle->mUnk_30 = 0;
@@ -90,18 +90,18 @@ void CEnvEffectEncounter::InitParticle(struct Unk0202b684Z *particle) {
         return;
     }
     if (animEffectId == 0xf2 || animEffectId == 0xf6) {
-        particle->mUnk_88.mUnk_3c = 0x800;
-        particle->mUnk_88.mUnk_38 = 0x800;
-        particle->mUnk_88.mUnk_00.mUnk_03 = 0xc;
+        particle->mUnk_88.mMaxSpeedY = 0x800;
+        particle->mUnk_88.mMaxSpeed = 0x800;
+        particle->mUnk_88.mValues.mCountLimit = 0xc;
         particle->mUnk_34 = 2;
         particle->mUnk_38 = 0x20;
         particle->mUnk_30 = 0;
         particle->mUnk_24 = 0x200;
         return;
     }
-    particle->mUnk_88.mUnk_3c = 0x399;
-    particle->mUnk_88.mUnk_38 = 0x399;
-    particle->mUnk_88.mUnk_00.mUnk_03 = 0xa;
+    particle->mUnk_88.mMaxSpeedY = 0x399;
+    particle->mUnk_88.mMaxSpeed = 0x399;
+    particle->mUnk_88.mValues.mCountLimit = 0xa;
     particle->mUnk_34 = 0x20;
     particle->mUnk_38 = 0x80;
     particle->mUnk_30 = 0;
@@ -118,7 +118,7 @@ void CEnvEffectEncounter::Setup(void *setupData) {
     s32 groupIndex;
     s32 particleIndex;
     struct Unk0202b684Y *unused;
-    struct Unk020031ac position;
+    struct Vec2 position;
     struct EnvEffectQuad quad;
 
     mEncounterEffectId = setup->mUnk_28;
@@ -177,8 +177,8 @@ void CEnvEffectEncounter::Setup(void *setupData) {
             InitParticle(&group->mUnk_08[particleIndex]);
         }
     }
-    position.mUnk_00 = mX * 0x1000;
-    position.mUnk_04 = mY * 0x1000;
+    position.mX = mX * 0x1000;
+    position.mY = mY * 0x1000;
     SetPosition(&position, -1);
     mDepthCount = (mParticleCount << 2) * (mGroupCount << 2);
     mTimer = 0x78;
@@ -244,11 +244,11 @@ void CEnvEffectEncounter::Update(u32 elapsed) {
                         if (delay != 0) {
                             particle->mUnk_04 = delay - 1;
                         } else {
-                            isAnimDone = particle->mUnk_88.func_02030960();
-                            scaleX = particle->mUnk_88.mUnk_00.mUnk_0c;
+                            isAnimDone = particle->mUnk_88.AdvanceAccelerated();
+                            scaleX = particle->mUnk_88.mValues.mScaleX;
                             effectScaleX = mScaleX;
                             particle->mUnk_48 = FX_Mul(scaleX, effectScaleX);
-                            scaleY = particle->mUnk_88.mUnk_00.mUnk_10;
+                            scaleY = particle->mUnk_88.mValues.mScaleY;
                             effectScaleY = mScaleY;
                             particle->mUnk_4c = FX_Mul(scaleY, effectScaleY);
                             state = particle->mUnk_08;
@@ -257,7 +257,7 @@ void CEnvEffectEncounter::Update(u32 elapsed) {
                                     particle->mUnk_08 = 1;
                                 }
                             } else if (state == 1) {
-                                if (particle->mUnk_c8.func_02030e3c(0) == 1) {
+                                if (particle->mUnk_c8.Advance(0) == 1) {
                                     particle->mUnk_0c = 0;
                                 } else {
                                     particle->mUnk_0c = particle->mUnk_c8.mAlpha;
@@ -369,12 +369,12 @@ void CEnvEffectEncounter::Start() {
 
 void CEnvEffectEncounter::Stop() {}
 
-void CEnvEffectEncounter::SetPosition(struct Unk020031ac *position, s32 unused) {
+void CEnvEffectEncounter::SetPosition(struct Vec2 *position, s32 unused) {
     struct Unk0202b684Y *row = mGroups;
 
     if (mIsPlaced == FALSE) {
-        mX = position->mUnk_00 >> 0xc;
-        mY = position->mUnk_04 >> 0xc;
+        mX = position->mX >> 0xc;
+        mY = position->mY >> 0xc;
         for (s32 i = 0; i < mGroupCount; i++) {
             for (s32 j = 0; j < mParticleCount; j++) {
                 s32 offsetX;
@@ -406,8 +406,8 @@ void CEnvEffectEncounter::SetPosition(struct Unk020031ac *position, s32 unused) 
         }
         mIsPlaced = TRUE;
     } else {
-        s32 x = position->mUnk_00;
-        s32 y = position->mUnk_04;
+        s32 x = position->mX;
+        s32 y = position->mY;
         for (s32 i = 0; i < mGroupCount; i++) {
             for (s32 j = 0; j < mParticleCount; j++) {
                 s32 dx = (x >> 0xc) - row->mUnk_08[j].mUnk_18;
@@ -420,9 +420,9 @@ void CEnvEffectEncounter::SetPosition(struct Unk020031ac *position, s32 unused) 
     }
 }
 
-void CEnvEffectEncounter::SetScale(struct Unk020031ac *scale, s32 unused) {
-    mScaleX = scale->mUnk_00;
-    mScaleY = scale->mUnk_04;
+void CEnvEffectEncounter::SetScale(struct Vec2 *scale, s32 unused) {
+    mScaleX = scale->mX;
+    mScaleY = scale->mY;
 }
 
 void CEnvEffectEncounter::SetAlpha(s32 alpha, s32 unused) {
@@ -435,11 +435,11 @@ s32 CEnvEffectEncounter::GetEffectId() {
 
 CEnvEffectEncounter::~CEnvEffectEncounter() {}
 
-extern const struct Unk0209bdb8 data_0209bf68;
+extern const struct AlphaRampPreset gRainSplashFadeOutRamp;
 
 typedef s32 (*FN)(...);
 
-extern const struct Unk0209bdb8 data_0209bf68;
+extern const struct AlphaRampPreset gRainSplashFadeOutRamp;
 
 typedef s32 (*FN)(...);
 

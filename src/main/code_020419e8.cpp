@@ -140,7 +140,7 @@ void CCaptureBG::Update() {
     }
 }
 
-s32 CCaptureBG::func_v2(s32 depth, struct Unk020031ac *params) {
+s32 CCaptureBG::func_v2(s32 depth, struct Vec2 *params) {
     s32 y;
 
     reg_G3_VIEWPORT = 0xbfff0000;

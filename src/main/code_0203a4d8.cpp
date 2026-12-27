@@ -44,10 +44,10 @@
 #include "main/code_02023108.h"
 #include "registers.h"
 
-extern const struct Unk0209bdb8 gWaterGameFadeInRamp;
-extern const struct Unk0209bdb8 gWaterGameFadeOutRamp;
-const struct Unk0209bdb8 gWaterGameFadeOutRamp = {2, {0, 0}, 0x4d0, -64, 0};
-const struct Unk0209bdb8 gWaterGameFadeInRamp = {1, {0, 0}, 0, 0x100, 0x4d0};
+extern const struct AlphaRampPreset gWaterGameFadeInRamp;
+extern const struct AlphaRampPreset gWaterGameFadeOutRamp;
+const struct AlphaRampPreset gWaterGameFadeOutRamp = {2, {0, 0}, 0x4d0, -64, 0};
+const struct AlphaRampPreset gWaterGameFadeInRamp = {1, {0, 0}, 0, 0x100, 0x4d0};
 
 // CEnvEffectWaterGameFilter.mState
 #define WATER_FILTER_STATE_IDLE 0
@@ -68,8 +68,8 @@ void CEnvEffectWaterGameFilter::Setup(void *data) {
     BuildMaterial(&mMaterial);
     mState = WATER_FILTER_STATE_IDLE;
     CEnvEffectBase::SetVisible(FALSE, -1);
-    func_02030cc8(1, &mAlphaRamp);
-    func_02030a88(1, &mFade);
+    InitAlphaRampHold(1, &mAlphaRamp);
+    SetAlphaRampLevel(1, &mFade);
     mUpdateFrames = 0;
     mScrollY = 0;
     mScaleX = setup->mUnk_2c;
@@ -95,8 +95,7 @@ void CEnvEffectWaterGameFilter::Advance() {
 
     state = mState;
     if (state != WATER_FILTER_STATE_IDLE &&
-        (state == WATER_FILTER_STATE_FADE_IN || state == WATER_FILTER_STATE_FADE_OUT) &&
-        mAlphaRamp.func_02030e3c(0) == 1) {
+        (state == WATER_FILTER_STATE_FADE_IN || state == WATER_FILTER_STATE_FADE_OUT) && mAlphaRamp.Advance(0) == 1) {
         if (mState == WATER_FILTER_STATE_FADE_OUT) {
             CEnvEffectBase::SetVisible(FALSE, -1);
             mFade.mAlpha = 0;
@@ -142,18 +141,18 @@ void CEnvEffectWaterGameFilter::func_v3(IDrawableListener *listener) {
 }
 
 void CEnvEffectWaterGameFilter::Start() {
-    func_02030dc8(&gWaterGameFadeInRamp, &mAlphaRamp);
+    InitAlphaRamp(&gWaterGameFadeInRamp, &mAlphaRamp);
     mFade.mAlpha = 0x1f;
     CEnvEffectBase::SetVisible(TRUE, -1);
     mState = WATER_FILTER_STATE_FADE_IN;
 }
 
 void CEnvEffectWaterGameFilter::Stop() {
-    func_02030dc8(&gWaterGameFadeOutRamp, &mAlphaRamp);
+    InitAlphaRamp(&gWaterGameFadeOutRamp, &mAlphaRamp);
     mState = WATER_FILTER_STATE_FADE_OUT;
 }
 
-s32 CEnvEffectWaterGameFilter::func_v2(s32 depth, struct Unk020031ac *position) {
+s32 CEnvEffectWaterGameFilter::func_v2(s32 depth, struct Vec2 *position) {
     CEnvEffectBase::func_v2(depth, position);
 }
 

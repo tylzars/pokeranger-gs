@@ -113,7 +113,7 @@ struct S02104bf0 {
     s32 mUnk_00, mUnk_04, mUnk_08, mUnk_0c, mUnk_10, mUnk_14, mUnk_18;
 };
 
-static inline void func_ov003_02104bf0_inline(Unk020f4380 *r, s32 x, s32 y, s32 w, s32 h) {
+static inline void func_ov003_02104bf0_inline(RectS32 *r, s32 x, s32 y, s32 w, s32 h) {
     r->x = x - (w >> 1);
     r->y = y - (h >> 1);
     r->w = w;
@@ -122,7 +122,7 @@ static inline void func_ov003_02104bf0_inline(Unk020f4380 *r, s32 x, s32 y, s32 
 
 s32 func_ov003_02104bf0(S02104bf0 *a0) {
     struct S02104bf0 *t = a0;
-    Unk020f4380 r;
+    RectS32 r;
     func_ov003_02104bf0_inline(&r, t->mUnk_04, t->mUnk_08, t->mUnk_0c, t->mUnk_10);
     data_ov003_02123148->mUnk_2228->func_ov003_021162cc(t->mUnk_00, r, t->mUnk_14, t->mUnk_18);
     return 0;
@@ -291,8 +291,8 @@ s32 func_ov003_02104fbc(s32 *args) {
     return 0;
 }
 
-s32 func_ov003_02104fd8(Unk020031ac *a0) {
-    gMessageWindow.SetName(a0->mUnk_00, a0->mUnk_04);
+s32 func_ov003_02104fd8(Vec2 *a0) {
+    gMessageWindow.SetName(a0->mX, a0->mY);
     return 0;
 }
 
@@ -433,8 +433,8 @@ s32 func_ov003_0210535c(s32 *a0) {
     return data_020bd32c.func_0205c3a4_inline()->mUnk_1c96[*a0];
 }
 
-s32 func_ov003_02105384(Unk020031ac *a0) {
-    data_020bd32c.func_0205c3a4_inline()->mUnk_1c96[a0->mUnk_00] = a0->mUnk_04;
+s32 func_ov003_02105384(Vec2 *a0) {
+    data_020bd32c.func_0205c3a4_inline()->mUnk_1c96[a0->mX] = a0->mY;
     return 0;
 }
 
@@ -516,7 +516,7 @@ s32 func_ov003_0210553c(UnkS32x4 *a0) {
 s32 func_ov003_02105588(UnkS32x3 *a0) {
     s32 v1;
     s32 v3;
-    struct Unk020031ac sp0;
+    struct Vec2 sp0;
     s32 t0;
     s32 t1;
 
@@ -524,14 +524,14 @@ s32 func_ov003_02105588(UnkS32x3 *a0) {
     s32 tV4 = a0->mUnk_08;
     t0 = a0->mUnk_04 * 0x1000;
     t1 = tV4 * 0x1000;
-    sp0.mUnk_00 = t0;
-    sp0.mUnk_04 = t1;
-    if (sp0.mUnk_00 != 0) {
-        sp0.mUnk_00 = (((s64) sp0.mUnk_00 * 0x1000) / 0x64000);
+    sp0.mX = t0;
+    sp0.mY = t1;
+    if (sp0.mX != 0) {
+        sp0.mX = (((s64) sp0.mX * 0x1000) / 0x64000);
     }
-    v3 = sp0.mUnk_04;
+    v3 = sp0.mY;
     if (v3 != 0) {
-        sp0.mUnk_04 = (((s64) v3 * 0x1000) / 0x64000);
+        sp0.mY = (((s64) v3 * 0x1000) / 0x64000);
     }
     gEnvEffectManage.SetEffectScale(v1, &sp0, 0);
     return 0;

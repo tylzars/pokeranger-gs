@@ -28,11 +28,11 @@ public:
     virtual void func_v6(s32 a1);
     virtual CActor *func_v8();
     void func_ov003_02112084(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-    void func_ov003_02112160(s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    void func_ov003_02112160(s32 a1, struct Vec2 a2, struct Vec2 a3, s32 a4, s32 a5, s32 a6, s32 a7);
     s32 func_ov003_02111d68();
-    void func_ov003_021120fc(struct Unk020031ac a1, s32 a2, s32 a3);
+    void func_ov003_021120fc(struct Vec2 a1, s32 a2, s32 a3);
     class CSkyShotObject *func_ov003_02111e08();
-    class CSkyShotObject *func_ov003_02111e4c(Unk020031ac a1, Unk020031ac a2, s32 a3, s32 a4);
+    class CSkyShotObject *func_ov003_02111e4c(Vec2 a1, Vec2 a2, s32 a3, s32 a4);
 
     /* 014 */ u8 pad_14[0x4];
     /* 018 */ UnkS32x8 mUnk_18[8];

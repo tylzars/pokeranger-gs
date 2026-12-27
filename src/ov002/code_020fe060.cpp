@@ -14,7 +14,7 @@ void CFieldWildPokemon::func_ov002_020fe060(s32 a1, s32 a2) {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unk020031ac sp8;
+    struct Vec2 sp8;
     s16 sp6;
     s16 sp4;
 
@@ -29,8 +29,8 @@ void CFieldWildPokemon::func_ov002_020fe060(s32 a1, s32 a2) {
     mUnk_bd3 = v2;
     GetRunawaySpotPosition(v1, mUnk_bd2, v2, &sp6, &sp4);
     v3 = sp4 * 0x1000;
-    sp8.mUnk_00 = sp6 * 0x1000;
-    sp8.mUnk_04 = v3;
+    sp8.mX = sp6 * 0x1000;
+    sp8.mY = v3;
     SetFacingMode(1, 0);
     v4 = (mUnk_7dc & 4) != 0;
     if (v4 == 0) {

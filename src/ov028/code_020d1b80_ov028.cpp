@@ -175,10 +175,10 @@ void CDemoScene::func_ov028_020d21cc() {
     G3X_Reset();
     v1->Reset();
     v1->SetCamera(&v2->mUnk_04.mUnk_04);
-    Unk020031ac saved = *&v2->mUnk_04.mUnk_04.mPos;
-    Unk020031ac pos = saved;
+    Vec2 saved = *&v2->mUnk_04.mUnk_04.mPos;
+    Vec2 pos = saved;
     if (func_ov028_020d21cc_inline(mUnk_14) == 1 && mUnk_14->mUnk_65c == 0) {
-        pos.mUnk_04 += 0xc0000;
+        pos.mY += 0xc0000;
     }
     *&v2->mUnk_04.mUnk_04.mPos = pos;
     v1->SetupMatrices();

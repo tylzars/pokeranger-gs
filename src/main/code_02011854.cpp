@@ -86,8 +86,8 @@ void CellAnimPlayer::StartAnim(ActorAnim *anim) {
     mRepeatsRemaining = 0;
     mCellIndex = 0;
     mHeight = 0;
-    mOffset.mUnk_04 = 0;
-    mOffset.mUnk_00 = 0;
+    mOffset.mY = 0;
+    mOffset.mX = 0;
     mHeightVelocity = 0;
     mVelocityY = 0;
     mVelocityX = 0;
@@ -165,11 +165,10 @@ BOOL CellAnimPlayer::Advance(s32 elapsed, s32 isForced) {
             mFrameTimer = frameTime - elapsed;
             stepLessFrameSquared = MUL_FIXED12_ROUNDED(stepLessFrame, stepLessFrame);
             if (mVelocityX != 0) {
-                mOffset.mUnk_00 +=
-                    MUL_FIXED12_ROUNDED(mVelocityX, elapsed) + FX_Mul(mAccelerationX, stepLessFrameSquared);
+                mOffset.mX += MUL_FIXED12_ROUNDED(mVelocityX, elapsed) + FX_Mul(mAccelerationX, stepLessFrameSquared);
             }
             if (mVelocityY != 0) {
-                mOffset.mUnk_04 += FX_Mul(mVelocityY, elapsed) + FX_Mul(mAccelerationY, stepLessFrameSquared);
+                mOffset.mY += FX_Mul(mVelocityY, elapsed) + FX_Mul(mAccelerationY, stepLessFrameSquared);
             }
             if (mHeightVelocity != 0) {
                 mHeight += FX_Mul(mHeightVelocity, elapsed) + FX_Mul(mHeightAcceleration, stepLessFrameSquared);
@@ -233,7 +232,7 @@ BOOL CellAnimPlayer::Advance(s32 elapsed, s32 isForced) {
                 }
                 break;
             case ANIM_COMMAND_X:
-                mOffset.mUnk_00 = Advance_inline(this) << 4;
+                mOffset.mX = Advance_inline(this) << 4;
                 mCommandPos += command >> 0xc;
                 break;
             case ANIM_COMMAND_X_VELOCITY:
@@ -245,7 +244,7 @@ BOOL CellAnimPlayer::Advance(s32 elapsed, s32 isForced) {
                 mCommandPos += command >> 0xc;
                 break;
             case ANIM_COMMAND_Y:
-                mOffset.mUnk_04 = Advance_inline(this) << 4;
+                mOffset.mY = Advance_inline(this) << 4;
                 mCommandPos += command >> 0xc;
                 break;
             case ANIM_COMMAND_Y_VELOCITY:
@@ -402,7 +401,7 @@ void CellAnimPlayer::SetDirection(u32 direction) {
         mCellIndex = GetDirectionCell(direction);
     }
     mDirection = direction;
-    mOffset.mUnk_00 = mOffset.mUnk_04 = 0;
+    mOffset.mX = mOffset.mY = 0;
     mVelocityX = mVelocityY = 0;
     mAccelerationX = mAccelerationY = 0;
 }

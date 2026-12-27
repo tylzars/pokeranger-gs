@@ -46,8 +46,8 @@ CWaterGauge::~CWaterGauge() {
 void func_ov023_020d75f0(void) {}
 
 static inline void func_ov023_020d75f4_inline(CWaterGauge *a0) {
-    a0->mUnk_20 = a0->mUnk_14 + a0->mUnk_10->GetPosition()->mUnk_00;
-    a0->mUnk_24 = a0->mUnk_18 + a0->mUnk_10->GetPosition()->mUnk_04;
+    a0->mUnk_20 = a0->mUnk_14 + a0->mUnk_10->GetPosition()->mX;
+    a0->mUnk_24 = a0->mUnk_18 + a0->mUnk_10->GetPosition()->mY;
     a0->mUnk_28 = a0->mUnk_1c + (a0->mUnk_10->mHeightMotion.mBaseHeight + a0->mUnk_10->mHeightMotion.mOffset);
 }
 
@@ -74,7 +74,7 @@ void CDrawable::func_ov023_020d76e4() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CWaterGauge::func_v2(s32 a1, Unk020031ac *a2) {
+s32 CWaterGauge::func_v2(s32 a1, Vec2 *a2) {
     s32 v1;
 
     G3_RestoreMtx(0);

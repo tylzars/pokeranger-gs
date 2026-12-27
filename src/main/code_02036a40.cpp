@@ -59,7 +59,7 @@ void CEnvEffectPrimTriSurfaceWater::Update(u32 frameCount) {
             CEnvEffectBase::SetVisible(FALSE, -1);
             break;
         case SURFACE_WATER_STATE_START:
-            func_02030dc8((const struct Unk0209bdb8 *) gSurfaceWaterFlashRamp, &mFlashRamp);
+            InitAlphaRamp((const struct AlphaRampPreset *) gSurfaceWaterFlashRamp, &mFlashRamp);
             mMaterial.mAlpha = mFlashRamp.mAlpha;
             CEnvEffectBase::SetVisible(TRUE, -1);
             mTimer = 0x3b;
@@ -72,7 +72,7 @@ void CEnvEffectPrimTriSurfaceWater::Update(u32 frameCount) {
             } else {
                 mTimer = timer - 1;
             }
-            mFlashRamp.func_02030e3c(0);
+            mFlashRamp.Advance(0);
             mMaterial.mAlpha = mFlashRamp.mAlpha;
             BuildMaterial(&mMaterial);
             break;

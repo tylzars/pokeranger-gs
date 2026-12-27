@@ -10,12 +10,12 @@
 #include "main/code_0202bfd0.h"
 
 class IDrawableListener;
-struct Unk020305c4;
+struct EnvEffectAnimRecord;
 struct EnvEffectParamRecord;
 struct AvalancheParticle;
 struct AvalancheSprite;
 struct AvalancheTrail;
-struct Unk0209bdb8;
+struct AlphaRampPreset;
 
 struct AvalancheParticle {
     /* 00 */ s32 mStartDelayTimer;
@@ -26,9 +26,9 @@ struct AvalancheParticle {
     /* 10 */ s32 mFallDistance;
     /* 14 */ s32 mFallDistanceLimit;
     /* 18 */ u8 pad_18[0x8];
-    /* 20 */ struct Unk020031ac mVelocity;
-    /* 28 */ struct Unk020031ac mAcceleration;
-    /* 30 */ struct Unk02030fe4 mTexAnim;
+    /* 20 */ struct Vec2 mVelocity;
+    /* 28 */ struct Vec2 mAcceleration;
+    /* 30 */ struct TexAnim mTexAnim;
     /* 40 */ u8 pad_40[0x4c];
 };
 
@@ -41,7 +41,7 @@ struct AvalancheSprite {
     /* 10 */ s32 mY;
     /* 14 */ s32 mScaleX;
     /* 18 */ s32 mScaleY;
-    /* 1c */ struct Unk020031ac mPosition;
+    /* 1c */ struct Vec2 mPosition;
     /* 24 */ u8 pad_24[0x8];
 };
 
@@ -49,11 +49,11 @@ struct AvalancheTrail {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mFadeDelayTimer;
     /* 08 */ u8 pad_08[0x18];
-    /* 20 */ struct Unk020031ac mVelocity;
-    /* 28 */ struct Unk020031ac mAcceleration;
+    /* 20 */ struct Vec2 mVelocity;
+    /* 28 */ struct Vec2 mAcceleration;
     /* 30 */ u8 pad_30[0x10];
     /* 40 */ struct AlphaRamp mFade;
-    /* 4c */ struct Unk020305c4B mScaleAnim;
+    /* 4c */ struct ScaleAnim mScaleAnim;
 };
 
 // CEnvEffectAvalanche.mState
@@ -69,7 +69,7 @@ public:
     void InitParticlesAndTrails();
     CEnvEffectAvalanche();
     virtual ~CEnvEffectAvalanche();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void Reset();
     virtual void Setup(void *a1);
@@ -93,11 +93,11 @@ public:
     /* 100 */ u8 pad_100[0x8];
     /* 108 */ s32 mUnk_108;
     /* 10c */ struct EnvEffectParamRecord *mParamRecords[4];
-    /* 11c */ struct Unk020305c4 *mAnimRecords[4];
+    /* 11c */ struct EnvEffectAnimRecord *mAnimRecords[4];
     /* 12c */ CTexture *mTextures[4];
     /* 13c */ struct TexturePalette *mTexturePalettes[4];
     /* 14c */ u8 pad_14c[0x40];
-    /* 18c */ struct Unk02030fe4 mTexAnim;
+    /* 18c */ struct TexAnim mTexAnim;
     /* 19c */ u8 pad_19c[0x30];
     /* 1cc */ struct AlphaRamp mFade;
     /* 1d8 */ u8 pad_1d8[0x4];
@@ -112,4 +112,4 @@ public:
     /* 26c */ struct AvalancheSprite *mTrailSprites;
 };
 
-extern const struct Unk0209bdb8 gAvalancheFadeOutRamp;
+extern const struct AlphaRampPreset gAvalancheFadeOutRamp;

@@ -237,7 +237,7 @@ void CSkyEnemyObject::func_ov003_02110028() {
 }
 
 void CSkyEnemyObject::func_ov003_0211019c() {
-    struct Unk020031ac pos;
+    struct Vec2 pos;
     struct UnkS32x4 mtx;
 
     mUnk_768++;
@@ -261,17 +261,17 @@ void CSkyEnemyObject::func_ov003_0211019c() {
     s32 centreY = mUnk_74c.y;
     s32 centreX = mUnk_74c.x;
     centreX += dx;
-    pos.mUnk_00 = centreX;
+    pos.mX = centreX;
     s32 dy = FX_Mul(mtx.mUnk_04, x);
     dy += FX_Mul(mtx.mUnk_0c, y);
     centreY += dy;
-    pos.mUnk_04 = centreY;
+    pos.mY = centreY;
     SetPosition(&pos);
 }
 
 void CSkyEnemyObject::func_ov003_02110380() {
     s32 v1;
-    struct Unk020031ac *v2;
+    struct Vec2 *v2;
     s32 v3;
     s32 v4;
 
@@ -279,8 +279,8 @@ void CSkyEnemyObject::func_ov003_02110380() {
         func_ov003_02110f5c();
         v1 = gEnvEffectManage.AddEffect(0xf3);
         v2 = (GetPosition());
-        Unk020031ac sp0 = *v2;
-        sp0.mUnk_04 += 0x18000;
+        Vec2 sp0 = *v2;
+        sp0.mY += 0x18000;
         gEnvEffectManage.SetSlotPosition(0xf3, v1, &sp0);
         gEnvEffectManage.SetSlotDrawOrder(0xf3, v1, GetSortKey() + 1);
     }
@@ -402,7 +402,7 @@ void CSkyEnemyObject::func_ov003_021106e4() {
     s32 v16;
     s32 sp10;
     s32 spc;
-    struct Unk020031ac sp4;
+    struct Vec2 sp4;
 
     v1 = mUnk_768 + 1;
     mUnk_768 = v1;
@@ -433,8 +433,8 @@ void CSkyEnemyObject::func_ov003_021106e4() {
     if (v7->IsSlotDone(0xf7, v6) == 0) {
         mUnk_1d8->func_ov003_021007a8(&mUnk_c94, &sp10, &spc);
         v8 = spc << 0xc;
-        sp4.mUnk_00 = sp10 << 0xc;
-        sp4.mUnk_04 = v8;
+        sp4.mX = sp10 << 0xc;
+        sp4.mY = v8;
         v7->SetSlotPosition(0xf7, mUnk_c90, &sp4);
         v9 = func_ov003_0210a634(&mUnk_c94);
         v7->SetSlotScale(0xf7, mUnk_c90, v9, v9);
@@ -473,15 +473,15 @@ void CSkyEnemyObject::func_ov003_021106e4() {
 }
 
 void CSkyEnemyObject::func_ov003_0211099c() {
-    struct Unk020031ac *v1;
+    struct Vec2 *v1;
     s32 v2;
-    struct Unk020031ac sp0;
+    struct Vec2 sp0;
 
     mUnk_c90 = gEnvEffectManage.AddEffect(0xf3);
     v1 = (GetPosition());
-    v2 = v1->mUnk_00;
-    sp0.mUnk_04 = v1->mUnk_04 + 0x18000;
-    sp0.mUnk_00 = v2;
+    v2 = v1->mX;
+    sp0.mY = v1->mY + 0x18000;
+    sp0.mX = v2;
     gEnvEffectManage.SetSlotPosition(0xf3, mUnk_c90, &sp0);
     gEnvEffectManage.SetSlotDrawOrder(0xf3, mUnk_c90, GetSortKey() + 0xa);
     mUnk_790 = 0;
@@ -713,13 +713,13 @@ void CSkyEnemyObject::func_ov003_02110f5c() {
     s32 v6;
     s32 v7;
     s32 v8;
-    struct Unk020031ac *v9;
+    struct Vec2 *v9;
     s32 v10;
     s32 v11;
     u16 v12;
     s32 v13;
-    struct Unk020031ac sp8;
-    struct Unk020031ac sp0;
+    struct Vec2 sp8;
+    struct Vec2 sp0;
 
     mUnk_22c = func_ov003_0210a67c(&mUnk_1dc);
     if ((mUnk_1e8 & 0x2000000) == 0) {
@@ -760,15 +760,15 @@ void CSkyEnemyObject::func_ov003_02110f5c() {
         if ((v8 & 0x8000) != 0 && (v8 & 0x4000) != 0) {
             func_ov003_0210a704();
             v9 = (GetPosition());
-            v10 = v9->mUnk_04;
-            sp8.mUnk_00 = v9->mUnk_00;
-            sp8.mUnk_04 = v10;
+            v10 = v9->mY;
+            sp8.mX = v9->mX;
+            sp8.mY = v10;
             gEnvEffectManage.SetEffectPosition(0xfb, &sp8, 0);
             gEnvEffectManage.SetEffectPosition(0xfc, &sp8, 0);
             gEnvEffectManage.SetEffectPosition(0xfa, &sp8, 0);
             v11 = func_ov003_0210a634(&mUnk_1dc);
-            sp0.mUnk_00 = v11;
-            sp0.mUnk_04 = v11;
+            sp0.mX = v11;
+            sp0.mY = v11;
             gEnvEffectManage.SetEffectScale(0xfb, &sp0, 0);
             gEnvEffectManage.SetEffectScale(0xfc, &sp0, 0);
             gEnvEffectManage.SetEffectScale(0xfa, &sp0, 0);
@@ -828,18 +828,18 @@ void CSkyEnemyObject::func_ov003_021112d4() {
     mUnk_258.func_ov003_0210acc8();
 }
 
-void CSkyEnemyObject::func_ov003_021112fc(Unk020031ac *a1, s32 a2, s32 a3) {
-    Unk020031ac b;
+void CSkyEnemyObject::func_ov003_021112fc(Vec2 *a1, s32 a2, s32 a3) {
+    Vec2 b;
 
-    b.mUnk_00 = 0;
-    b.mUnk_04 = 0;
+    b.mX = 0;
+    b.mY = 0;
     UnkS16x3 *c = mAnimPlayer.GetPoint(a2);
 
     if (c) {
-        b.mUnk_00 = c->mUnk_00 << 4;
-        b.mUnk_04 = c->mUnk_02 << 4;
+        b.mX = c->mUnk_00 << 4;
+        b.mY = c->mUnk_02 << 4;
     }
-    Unk020031ac d;
+    Vec2 d;
 
     func_ov003_0210a74c(&b, &d);
     (data_ov003_02123148->mUnk_e5c)->func_ov003_02111e4c(d, *a1, func_ov003_0210a67c(&mUnk_1dc), a3);
@@ -874,11 +874,11 @@ void CSkyEnemyObject::func_ov003_02111408(Vec3 *a1, s32 a2) {
 }
 
 void CSkyEnemyObject::func_ov003_02111480(Vec3 *a1, s32 a2, s32 a3) {
-    s32 x = a1->x - GetPosition()->mUnk_00;
-    s32 y = a1->y - GetPosition()->mUnk_04;
+    s32 x = a1->x - GetPosition()->mX;
+    s32 y = a1->y - GetPosition()->mY;
 
-    mUnk_74c.x = GetPosition()->mUnk_00 + (x >> 1);
-    mUnk_74c.y = GetPosition()->mUnk_04 + (y >> 1);
+    mUnk_74c.x = GetPosition()->mX + (x >> 1);
+    mUnk_74c.y = GetPosition()->mY + (y >> 1);
     mUnk_74c.z = mUnk_1dc.z;
     mUnk_794 = ComputeApproxLength(x, y) >> 1;
     mUnk_798 = a2;
@@ -927,7 +927,7 @@ void CSkyEnemyObject::func_ov003_0211159c(s32 a1, s32 a2) {
 
 s32 CSkyEnemyObject::func_ov003_02111650() {
     CSkyContext *v1;
-    Unk020031ac *v3;
+    Vec2 *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -940,8 +940,8 @@ s32 CSkyEnemyObject::func_ov003_02111650() {
         v1 = (CSkyContext *) (void *) data_ov003_02123148;
         if ((v1->mUnk_e48 & 0x80) != 0) {
             v3 = v1->mUnk_18.GetPosition();
-            v4 = v3->mUnk_00 - mUnk_1ec;
-            v5 = v3->mUnk_04 - mUnk_1f0;
+            v4 = v3->mX - mUnk_1ec;
+            v5 = v3->mY - mUnk_1f0;
             v6 = mUnk_20c - 0x4000 - mUnk_1d8->mUnk_58.z;
             if (v6 != 0) {
                 func_02070dfc(sp0, FX_SinCosTable_[(u16) -v6 >> 4 << 1], FX_SinCosTable_[((u16) -v6 >> 4 << 1) + 1]);
@@ -1152,9 +1152,9 @@ void CSkyEnemyObject::func_ov003_02111bb8() {
 }
 
 void CSkyEnemyObject::func_ov003_02111c24() {
-    Unk020031ac p = *GetPosition();
+    Vec2 p = *GetPosition();
 
-    p.mUnk_04 -= (data_020bd37c.func_0205f25c(mUnk_9c6))->mUnk_4b << 0xc;
+    p.mY -= (data_020bd37c.func_0205f25c(mUnk_9c6))->mUnk_4b << 0xc;
     data_ov003_02126550.func_ov003_02116774(mUnk_9c6, -1, 0, 0, p);
 }
 

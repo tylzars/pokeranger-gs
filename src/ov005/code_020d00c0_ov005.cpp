@@ -48,7 +48,7 @@ void CCommuAreaChangeScene::func_v3() {}
 
 static struct UnkS32x3 data_ov005_020d1040[32];
 static s8 data_ov005_020d11c0[10][48];
-static struct Unkov005_020d13a0 data_ov005_020d13a0;
+static struct CommuAreaPacket data_ov005_020d13a0;
 
 struct Unkov005_020d0154Y {
     /* 00 */ s16 mUnk_00;
@@ -174,15 +174,15 @@ s32 CCommuAreaChangeScene::FieldInit() {
                               data_020c20bc_inline((s32) data_020bcf34.func_0204b8b8(gCommuData.mQuestId)->mUnk_17),
                               gCommuData.mUnk_1254);
             data_ov005_020d13a0.mUnk_bc = gCommuData.mQuestId;
-            data_ov005_020d13a0.mUnk_ac = 0;
-            data_ov005_020d13a0.mUnk_b0 = 0;
+            data_ov005_020d13a0.mStartX = 0;
+            data_ov005_020d13a0.mStartY = 0;
             data_ov005_020d13a0.mUnk_b8 = 0;
             for (i = 0; i < 4; i++) {
                 data_ov005_020d13a0.mUnk_c0[i] = func_ov005_020d0f64(data_ov005_020d13a0.mUnk_bc, i);
             }
             mUnk_20 = gBinaryFileLoadManage->mIsAsync;
             gBinaryFileLoadManage->SetAsync(1, "CommuAreaChangeScene.cpp", 0x125, __FUNCTION__);
-            data_ov005_020d13a0.mUnk_b4 = 0;
+            data_ov005_020d13a0.mPokemonCount = 0;
             mUnk_14 = 0;
             mUnk_1c = 0;
             mUnk_18 = 0;
@@ -213,7 +213,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 if (p != NULL) {
                     for (s32 i = 0; i < p->mUnk_04; i++) {
                         struct Unkov005_020d0154Y *e = p->FieldInit_inline2(i);
-                        struct CommuAreaPokemon *f = &data_ov005_020d13a0.mUnk_148[data_ov005_020d13a0.mUnk_b4];
+                        struct CommuAreaPokemon *f = &data_ov005_020d13a0.mPokemon[data_ov005_020d13a0.mPokemonCount];
                         s32 kind;
 
                         f->mArea = mUnk_14;
@@ -224,24 +224,24 @@ s32 CCommuAreaChangeScene::FieldInit() {
                         f->mY = e->mUnk_02;
                         f->mUnk_08 = e->mUnk_00;
                         f->mUnk_0a = e->mUnk_02;
-                        data_ov005_020d13a0.mUnk_c8[data_ov005_020d13a0.mUnk_b4] = e->mUnk_06;
+                        data_ov005_020d13a0.mUnk_c8[data_ov005_020d13a0.mPokemonCount] = e->mUnk_06;
                         kind = FieldInit_inline3(e->mUnk_1a, e->mUnk_1c);
                         f->mX = (u16) ((kind << 14) & 0xc000) | (u16) (f->mX & 0x3fff);
                         if (e->mUnk_05 != 0) {
-                            data_ov005_020d13a0.mUnk_b8 |= 1 << data_ov005_020d13a0.mUnk_b4;
+                            data_ov005_020d13a0.mUnk_b8 |= 1 << data_ov005_020d13a0.mPokemonCount;
                         }
                         if (gCommuData.mQuestId != 0x18) {
                             s32 r = RandomBelow(10000);
                             struct UnkU16x2 *g = (struct UnkU16x2 *) data_020bcf5c.func_0204b9a8(e->mUnk_06);
 
                             if (r < g->mUnk_00) {
-                                data_ov005_020d1040[mUnk_18].mUnk_00 = data_ov005_020d13a0.mUnk_b4;
+                                data_ov005_020d1040[mUnk_18].mUnk_00 = data_ov005_020d13a0.mPokemonCount;
                                 data_ov005_020d1040[mUnk_18].mUnk_04 = RandomBelow(g->mUnk_02);
                                 data_ov005_020d1040[mUnk_18].mUnk_08 = mUnk_14;
                                 mUnk_18++;
                             }
                         }
-                        data_ov005_020d13a0.mUnk_b4++;
+                        data_ov005_020d13a0.mPokemonCount++;
                     }
                 }
                 struct Unkov005_020d0154X *q;
@@ -267,8 +267,8 @@ s32 CCommuAreaChangeScene::FieldInit() {
                     struct Unk020400f8B *q = FindPlacementEntry(
                         (CMapPlacementDataLayerActor *) file->FindLayer(MAP_LAYER_START_POINT), place);
 
-                    data_ov005_020d13a0.mUnk_ac = q->mUnk_00;
-                    data_ov005_020d13a0.mUnk_b0 = q->mUnk_02;
+                    data_ov005_020d13a0.mStartX = q->mUnk_00;
+                    data_ov005_020d13a0.mStartY = q->mUnk_02;
                 }
                 file->Release();
                 mUnk_14++;
@@ -282,16 +282,16 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 func_0208cbbc((u16 *) data_ov005_020d1040, mUnk_18, 12, (s32(*)(...)) func_ov005_020d0f4c, 0);
                 mUnk_18 = 8;
             }
-            data_ov005_020d13a0.mUnk_338 = mUnk_18;
+            data_ov005_020d13a0.mAddedObjectCount = mUnk_18;
             for (s32 i = 0; i < mUnk_18; i++) {
                 s32 k = data_ov005_020d1040[i].mUnk_08;
 
-                data_ov005_020d13a0.mUnk_308[i].mArea = k;
-                data_ov005_020d13a0.mUnk_308[i].mActorIndex = v4->mUnk_0c[k].mUnk_03;
+                data_ov005_020d13a0.mAddedObjects[i].mArea = k;
+                data_ov005_020d13a0.mAddedObjects[i].mActorIndex = v4->mUnk_0c[k].mUnk_03;
                 v2[i] = v4->mUnk_0c[k].mUnk_03++;
                 k = data_ov005_020d1040[i].mUnk_00;
-                data_ov005_020d13a0.mUnk_308[i].mPokemonIndex = k;
-                data_ov005_020d13a0.mUnk_308[i].mUnk_04 = func_ov005_020d0f78(data_ov005_020d13a0.mUnk_c8[k]);
+                data_ov005_020d13a0.mAddedObjects[i].mPokemonIndex = k;
+                data_ov005_020d13a0.mAddedObjects[i].mUnk_04 = func_ov005_020d0f78(data_ov005_020d13a0.mUnk_c8[k]);
             }
             s32 j;
             s32 n = 0;
@@ -313,11 +313,11 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 data_ov005_020d13a0.mUnk_344[n] = -1;
             }
             for (i = 0; i < mUnk_18; i++) {
-                s32 k = v4->mUnk_0c[data_ov005_020d13a0.mUnk_308[i].mArea].mUnk_02;
+                s32 k = v4->mUnk_0c[data_ov005_020d13a0.mAddedObjects[i].mArea].mUnk_02;
 
                 k += v2[i];
 
-                data_ov005_020d13a0.mUnk_308[i].mUnk_03 = k;
+                data_ov005_020d13a0.mAddedObjects[i].mUnk_03 = k;
                 data_ov005_020d13a0.mUnk_344[k] = 7;
             }
             MIi_CpuCopyFast(v4, &data_ov005_020d13a0, 0xac);
@@ -338,12 +338,12 @@ s32 CCommuAreaChangeScene::FieldInit() {
 
             gBinaryFileLoadManage->SetAsync(mUnk_20, "CommuAreaChangeScene.cpp", 0x224, __FUNCTION__);
             MIi_CpuCopyFast(&data_ov005_020d13a0, v4, 0xac);
-            n = data_ov005_020d13a0.mUnk_b4;
+            n = data_ov005_020d13a0.mPokemonCount;
             for (s32 i = 0; i < n; i++) {
                 struct CommuAreaPokemon *p = FieldInit_inline4(i);
                 s32 *t = FieldInit_inline5(i);
 
-                *p = data_ov005_020d13a0.mUnk_148[i];
+                *p = data_ov005_020d13a0.mPokemon[i];
                 *t = data_ov005_020d13a0.mUnk_c8[i];
             }
             for (s32 i = 0; i < 4; i++) {
@@ -358,8 +358,8 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 if (i & 2) {
                     y *= -1;
                 }
-                gCommuData.mPlayers[i].mPlayerState.mPosition[0] = data_ov005_020d13a0.mUnk_ac + x;
-                gCommuData.mPlayers[i].mPlayerState.mPosition[1] = data_ov005_020d13a0.mUnk_b0 + y;
+                gCommuData.mPlayers[i].mPlayerState.mPosition[0] = data_ov005_020d13a0.mStartX + x;
+                gCommuData.mPlayers[i].mPlayerState.mPosition[1] = data_ov005_020d13a0.mStartY + y;
                 gCommuData.mPlayers[i].mPlayerState.mGauge[0] = gCommuData.mPlayers[i].mPlayerState.mGauge[1] =
                     data_020bd4e8.func_0205f640(gCommuData.mUnk_10a0[i].mUnk_02);
                 gCommuData.mSharedMasks.mCaptureTargets[i] = -1;
@@ -373,7 +373,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
             gCommuData.mSharedMasks.mShownBits = data_ov005_020d13a0.mUnk_b8;
             gCommuData.mSharedMasks.mCaughtBits = 0;
             gCommuData.mSharedMasks.mSignalBits = 0;
-            gCommuData.mAreaPokemonCount = data_ov005_020d13a0.mUnk_b4;
+            gCommuData.mAreaPokemonCount = data_ov005_020d13a0.mPokemonCount;
             if (gCommuData.mAreaPokemonCount % 3 != 0) {
                 gCommuData.mUnk_1c = gCommuData.mAreaPokemonCount / 3 + 1;
             } else {
@@ -382,11 +382,11 @@ s32 CCommuAreaChangeScene::FieldInit() {
             for (i = 0; i < 4; i++) {
                 gCommuData.mUnk_fac[i] = data_ov005_020d13a0.mUnk_c0[i];
             }
-            for (s32 i = 0; i < data_ov005_020d13a0.mUnk_338; i++) {
+            for (s32 i = 0; i < data_ov005_020d13a0.mAddedObjectCount; i++) {
                 struct CommuAreaObject *p = &gCommuData.mAreaObjects[i];
-                *p = data_ov005_020d13a0.mUnk_308[i];
+                *p = data_ov005_020d13a0.mAddedObjects[i];
             }
-            gCommuData.mAreaObjectCount = data_ov005_020d13a0.mUnk_338;
+            gCommuData.mAreaObjectCount = data_ov005_020d13a0.mAddedObjectCount;
             mUnk_14 = 0;
             MIi_CpuCopyFast(data_ov005_020d13a0.mUnk_344, gCommuData.mBoxContents, 0x30);
             gCommuData.mTimeBoxes = data_ov005_020d13a0.mUnk_33c;
@@ -410,8 +410,8 @@ s32 CCommuAreaChangeScene::FieldInit() {
     return -2;
 }
 
-s32 func_ov005_020d0f4c(struct Unkov005_020d0f4c *a0, struct Unkov005_020d0f4cB *a1) {
-    return a0->mUnk_04 < a1->mUnk_04 ? 1 : -1;
+s32 func_ov005_020d0f4c(struct CommuPickEntry *a0, struct CommuPickEntryTwin *a1) {
+    return a0->mSortKey < a1->mSortKey ? 1 : -1;
 }
 
 s32 CCommuAreaChangeScene::func_ov005_020d0f64(s32 a1, s32 a2) {

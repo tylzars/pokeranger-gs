@@ -264,14 +264,14 @@ void CCapturePlayer::func_ov003_020e43ec() {
             break;
     }
     if (mUnk_44b9 == 2) {
-        mUnk_3590.SetPositionXY(mUnk_134.mUnk_00 << 0xc, mUnk_134.mUnk_04 - 0x18 << 0xc);
+        mUnk_3590.SetPositionXY(mUnk_134.mX << 0xc, mUnk_134.mY - 0x18 << 0xc);
         mUnk_3590.func_v3();
     }
     if (mUnk_44b9 == 0) {
         return;
     }
     v13 = &mUnk_3764;
-    v13->SetPositionXY(mUnk_134.mUnk_00 << 0xc, mUnk_134.mUnk_04 - 0x18 << 0xc);
+    v13->SetPositionXY(mUnk_134.mX << 0xc, mUnk_134.mY - 0x18 << 0xc);
     v14 = &mUnk_3764;
     v14->func_v3();
     mUnk_3eb4.func_v3();
@@ -389,7 +389,7 @@ void func_ov003_020e4824(CCapturePlayer **a0, s32 a1, UnkU8x2 *a2, s32 a3) {
     if (a3 == 0) {
         return;
     }
-    func_ov003_020d43e4((Unk020031ac *) &v1->mUnk_164, a2->mUnk_00, a2->mUnk_01, 0);
+    func_ov003_020d43e4((Vec2 *) &v1->mUnk_164, a2->mUnk_00, a2->mUnk_01, 0);
 }
 
 Unkov003_020e45d8 data_ov003_0211e558;

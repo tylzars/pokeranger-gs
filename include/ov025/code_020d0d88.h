@@ -43,7 +43,7 @@ s32 func_ov025_020d1018(s32 *a0);
 s32 func_ov025_020d103c(s32 *a0);
 s32 func_ov025_020d1060(s32 *a0);
 s32 func_ov025_020d1088(s32 *a0);
-s32 func_ov025_020d10b0(struct Unk020031ac *a0);
+s32 func_ov025_020d10b0(struct Vec2 *a0);
 s32 func_ov025_020d10e0(struct UnkS32x5 *a0);
 s32 func_ov025_020d1108(s32 *a0);
 s32 func_ov025_020d111c(struct UnkS32x5 *a0);

@@ -61,7 +61,7 @@ void CSkyDirectionActor::func_v3() {
     u32 v6;
     s32 v7;
     s32 v8;
-    Unk020031ac *v9;
+    Vec2 *v9;
     s32 v10;
     s32 v11;
     s32 v12;
@@ -95,8 +95,8 @@ void CSkyDirectionActor::func_v3() {
     }
     mDrawImp.mAlpha = v7 >> 0xc;
     v9 = GetPosition();
-    v10 = v9->mUnk_00 + mAnimPlayer.mOffset.mUnk_00 >> 0xc;
-    v11 = v9->mUnk_04 + mAnimPlayer.mOffset.mUnk_04 -
+    v10 = v9->mX + mAnimPlayer.mOffset.mX >> 0xc;
+    v11 = v9->mY + mAnimPlayer.mOffset.mY -
               (mHeightMotion.mBaseHeight + mHeightMotion.mOffset + func_ov003_0210b824_inline(this)) >>
           0xc;
     SetScaleMatrix2x2(spc, mDrawImp.mScaleX, mDrawImp.mScaleY);

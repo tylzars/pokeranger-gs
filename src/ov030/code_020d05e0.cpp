@@ -12,8 +12,8 @@ CSignMemoContext *data_ov030_020d5e20;
 
 void CSignMemoContext::func_ov030_020d05e0() {
     data_ov030_020d5e20 = this;
-    mUnk_04.mPos.mUnk_00 = 0x80000;
-    mUnk_04.mPos.mUnk_04 = 0x60000;
+    mUnk_04.mPos.mX = 0x80000;
+    mUnk_04.mPos.mY = 0x60000;
     mUnk_18.Init(0x10);
     mUnk_60 = -1;
     mUnk_58 = 0;

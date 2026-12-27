@@ -13,7 +13,7 @@ struct CaptureSetup;
 struct Unkov003_020da348;
 struct Unkov003_020dcb38;
 
-struct Unk020031ac;
+struct Vec2;
 class UnkStruct_ov003_020d9b80 : public UnkStruct_0205f6c8 {
 public:
     /* 148 */ u8 mUnk_148;
@@ -63,7 +63,7 @@ public:
     void func_ov003_020dc884();
     void func_ov003_020dc8ac();
     void func_ov003_020dc938();
-    s32 func_ov003_020dc96c(struct Unk020031ac *a1);
+    s32 func_ov003_020dc96c(struct Vec2 *a1);
     void func_ov003_020dc808(s32 a1);
     void func_ov003_020dc90c();
 

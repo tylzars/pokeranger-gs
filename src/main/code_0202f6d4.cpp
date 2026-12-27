@@ -53,65 +53,65 @@ CEnvEfParamPrim::CEnvEfParamPrim() {
 }
 
 void CEnvEfParamPrim::Reset() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 zero __attribute__((aligned(4)));
 
-    v1 = 0;
-    mUnk_04 = v1;
-    mUnk_08 = 0;
+    zero = 0;
+    mUnk_04 = zero;
+    mUnk_08 = NULL;
     mDepthCount = 1;
-    mQuadListIndex = v1;
-    mVisible = v1;
-    mCounter = v1;
-    mTextureWidth = v1;
-    mTextureHeight = v1;
-    mUnk_f4 = v1;
-    mUnk_f8 = v1;
-    mUnk_e8 = v1;
-    mUnk_fc = v1;
-    mUnk_100 = 1;
-    mUnk_108 = v1;
-    mUnk_148 = v1;
-    mUnk_144 = v1;
-    mUnk_10c = mUnk_144;
-    mUnk_114 = v1;
-    mUnk_118 = v1;
-    mUnk_120 = v1;
-    mUnk_158 = v1;
-    mUnk_154 = v1;
-    mUnk_164 = 0x1000;
-    mUnk_168 = 0x1000;
-    mUnk_f0 = v1;
-    mUnk_ec = v1;
-    mUnk_110 = v1;
+    mQuadListIndex = zero;
+    mVisible = zero;
+    mCounter = zero;
+    mTextureWidth = zero;
+    mTextureHeight = zero;
+    mFollowsActor = zero;
+    mIsRotated = zero;
+    mHasEndPosition = zero;
+    mHasArc = zero;
+    mIsStopped = TRUE;
+    mRotationPerFrame = zero;
+    mVelocityY = zero;
+    mVelocityX = zero;
+    mState = mVelocityX;
+    mShownFrames = zero;
+    mStartDelayTimer = zero;
+    mTexOffsetT = zero;
+    mActorOffsetY = zero;
+    mActorOffsetX = zero;
+    mScaleX = 0x1000;
+    mScaleY = 0x1000;
+    mEndY = zero;
+    mEndX = zero;
+    mSortsByY = zero;
     mAlpha = 0x1f;
     do {
-        mUnk_134[v1] = 0;
-        v1++;
-    } while (v1 < 4);
-    mUnk_130 = 0;
+        mExtraAnimRecords[zero] = NULL;
+        zero++;
+    } while (zero < 4);
+    mFadeOutAnimRecord = NULL;
     SetRectAndPivot(0x40, 0x40, 0x80, 0x80, ENV_PIVOT_CENTER);
-    mCornerOffsets = 0;
+    mCornerOffsets = NULL;
 }
 
-void CEnvEfParamPrim::Setup(void *a1) {
-    struct Unk020270cc *b1 = (struct Unk020270cc *) a1;
-    EnvEffectParamRecord *v1 __attribute__((aligned(4)));
-    CTexture *v2;
-    struct EnvEffectMaterial *v3;
-    EnvEffectQuad *v4;
+void CEnvEfParamPrim::Setup(void *setupData) {
+    struct Unk020270cc *setup = (struct Unk020270cc *) setupData;
+    EnvEffectParamRecord *record __attribute__((aligned(4)));
+    CTexture *texture;
+    struct EnvEffectMaterial *material;
+    EnvEffectQuad *quad;
 
-    v1 = b1->mUnk_10;
-    SetRectAndPivot(b1->mUnk_08, b1->mUnk_0c, b1->mUnk_10->mWidth, v1->mHeight, v1->mUnk_12);
-    mUnk_128 = v1;
-    mTimer = v1->mUnk_06;
-    mUnk_124 = b1->mUnk_84;
-    mUnk_12c = b1->mUnk_14;
-    mUnk_130 = b1->mUnk_3c[1];
-    mUnk_134[3] = b1->mUnk_3c[3];
-    v2 = b1->mUnk_00;
-    if (v2) {
-        mTexture = v2;
-        mTexturePalette = b1->mUnk_04;
+    record = setup->mUnk_10;
+    SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10->mWidth, record->mHeight, record->mPivotMode);
+    mParamRecord = record;
+    mTimer = record->mDuration;
+    mActor = setup->mUnk_84;
+    mAnimRecord = setup->mUnk_14;
+    mFadeOutAnimRecord = setup->mUnk_3c[1];
+    mExtraAnimRecords[3] = setup->mUnk_3c[3];
+    texture = setup->mUnk_00;
+    if (texture) {
+        mTexture = texture;
+        mTexturePalette = setup->mUnk_04;
         mTextureWidth = 8 << mTexture->mWidthCode;
         mTextureHeight = 8 << mTexture->mHeightCode;
     } else {
@@ -124,37 +124,37 @@ void CEnvEfParamPrim::Setup(void *a1) {
     mMaterial.mRepeatMode = 0;
     mMaterial.mFlipMode = 0;
     mMaterial.mPaletteIndex = 0;
-    mMaterial.mAlpha = b1->mUnk_10->mAlpha;
+    mMaterial.mAlpha = setup->mUnk_10->mAlpha;
     mMaterial.mPolygonFlags = 0;
-    v3 = &mMaterial;
-    mMaterial.mColor = b1->mUnk_88;
-    if (mMaterialList == 0) {
-        InitMaterial(v3);
+    material = &mMaterial;
+    mMaterial.mColor = setup->mUnk_88;
+    if (mMaterialList == NULL) {
+        InitMaterial(material);
     } else {
-        BuildMaterial(v3);
+        BuildMaterial(material);
     }
-    mUnk_cc.mUnk_00 = 0;
-    mUnk_cc.mUnk_02 = 0;
-    mUnk_cc.mBufferSize = 0x38;
-    mUnk_cc.mUnk_14 = 0;
-    mUnk_cc.mUnk_18 = 0;
-    v4 = &mUnk_cc;
-    mUnk_cc.mTexS = b1->mUnk_10->mTexS;
-    mUnk_cc.mTexT = b1->mUnk_10->mTexT;
-    mUnk_cc.mWidth = mWidth;
-    mUnk_cc.mHeight = mHeight;
-    mUnk_cc.mTextureWidth = mTextureWidth;
-    mUnk_cc.mTextureHeight = mTextureHeight;
-    if (mQuadLists[0] == 0) {
-        InitQuad(v4, 0);
+    mQuad.mUnk_00 = 0;
+    mQuad.mUnk_02 = 0;
+    mQuad.mBufferSize = 0x38;
+    mQuad.mUnk_14 = 0;
+    mQuad.mUnk_18 = 0;
+    quad = &mQuad;
+    mQuad.mTexS = setup->mUnk_10->mTexS;
+    mQuad.mTexT = setup->mUnk_10->mTexT;
+    mQuad.mWidth = mWidth;
+    mQuad.mHeight = mHeight;
+    mQuad.mTextureWidth = mTextureWidth;
+    mQuad.mTextureHeight = mTextureHeight;
+    if (mQuadLists[0] == NULL) {
+        InitQuad(quad, 0);
     } else {
-        BuildQuad(v4, 0);
+        BuildQuad(quad, 0);
     }
-    mUnk_128->func_02030fe4(&mUnk_174);
-    BuildQuad(&mUnk_cc, 0);
-    mUnk_12c->func_020305c4(&mUnk_184);
-    mUnk_128->func_02030ad0(&mUnk_1c4, 1);
-    CEnvEffectBase::SetVisible(0, -1);
+    mParamRecord->InitTexAnim(&mTexAnim);
+    BuildQuad(&mQuad, 0);
+    mAnimRecord->InitScaleAnim(&mScaleAnim);
+    mParamRecord->InitFade(&mFade, 1);
+    CEnvEffectBase::SetVisible(FALSE, -1);
 }
 
 void CEnvEfParamPrim::Release() {
@@ -164,287 +164,287 @@ void CEnvEfParamPrim::Release() {
     mTextureHeight = 0;
 }
 
-const struct EnvEffectCorners data_0209c00c[1] = {{0x38, 0, 0, 0, 0, 0, -0x38, 0}};
+const struct EnvEffectCorners gNarrowTopCorners[1] = {{0x38, 0, 0, 0, 0, 0, -0x38, 0}};
 
-static inline void func_0202f9c8_inline(CEnvEfParamPrim *a0, s32 a1, s32 a2) {
-    if (a0->mUnk_110 == 1) {
-        if (a0->mEffectId == 0x2e) {
-            a1 += 0x1f;
+static inline void func_0202f9c8_inline(CEnvEfParamPrim *prim, s32 sortY, s32 otherKey) {
+    if (prim->mSortsByY == TRUE) {
+        if (prim->mEffectId == 0x2e) {
+            sortY += 0x1f;
         }
-        if (a0->mEffectId == 0x2f) {
-            a1 += 0x1d;
+        if (prim->mEffectId == 0x2f) {
+            sortY += 0x1d;
         }
-        a0->mUnk_04 = a1;
+        prim->mUnk_04 = sortY;
     } else {
-        a0->mUnk_04 = a2;
+        prim->mUnk_04 = otherKey;
     }
 }
 
-void CEnvEfParamPrim::Update(u32 a1) {
-    bool a = true;
-    bool b = true;
-    s32 c = 1;
+void CEnvEfParamPrim::Update(u32 elapsed) {
+    bool isShown = true;
+    bool isMoving = true;
+    s32 copiesX = 1;
 
-    if (mUnk_100 == 1) {
+    if (mIsStopped == TRUE) {
         return;
     }
     u32 i = 0;
     for (;;) {
-        if (a1 == i) {
+        if (elapsed == i) {
             return;
         }
         if (mEffectId == 0x2e) {
-            c = 0;
+            copiesX = 0;
         }
-        if (mUnk_118 != 0) {
-            CEnvEffectBase::SetVisible(0, -1);
-            mUnk_118--;
-            if (mUnk_118 == 0 && mEffectId == 0x34) {
+        if (mStartDelayTimer != 0) {
+            CEnvEffectBase::SetVisible(FALSE, -1);
+            mStartDelayTimer--;
+            if (mStartDelayTimer == 0 && mEffectId == 0x34) {
                 gEnvEffectManage.StartEffect(0x1d, -1);
                 gEnvEffectManage.StartEffect(0xb5, -1);
                 gEnvEffectManage.StartEffect(0xb6, -1);
             }
             return;
         }
-        switch (mUnk_10c) {
-            case 0: {
-                s32 d;
+        switch (mState) {
+            case ENV_PRIM_RUNNING: {
+                s32 reachedLimit;
                 if (mEffectId == 0x88 || mEffectId == 0xa0 || mEffectId == 0x90 || mEffectId == 0x86) {
-                    d = mUnk_184.func_02030888();
+                    reachedLimit = mScaleAnim.AdvanceBoth();
                 } else {
-                    d = mUnk_184.func_020307c4(c);
+                    reachedLimit = mScaleAnim.AdvanceUniform(copiesX);
                 }
-                mUnk_1c4.func_02030e3c(0);
-                if (mEffectId == 0x28 && d == 1) {
-                    if (mUnk_12c != mUnk_134[3]) {
-                        mUnk_12c = mUnk_134[3];
-                        mUnk_12c->func_020305c4(&mUnk_184);
+                mFade.Advance(0);
+                if (mEffectId == 0x28 && reachedLimit == 1) {
+                    if (mAnimRecord != mExtraAnimRecords[3]) {
+                        mAnimRecord = mExtraAnimRecords[3];
+                        mAnimRecord->InitScaleAnim(&mScaleAnim);
                     }
                 }
-                if (mTimer != 0 && mUnk_114 >= mTimer) {
-                    mUnk_114 = 0;
-                    mUnk_10c = 1;
-                    mUnk_128->func_02030ad0(&mUnk_1c4, 0);
-                    if (mUnk_128->mUnk_17 != 0) {
-                        mUnk_130->func_020305c4(&mUnk_184);
+                if (mTimer != 0 && mShownFrames >= mTimer) {
+                    mShownFrames = 0;
+                    mState = ENV_PRIM_FADE_OUT;
+                    mParamRecord->InitFade(&mFade, 0);
+                    if (mParamRecord->mFadeOutAnimIndex != 0) {
+                        mFadeOutAnimRecord->InitScaleAnim(&mScaleAnim);
                     }
                 } else {
-                    mUnk_114++;
+                    mShownFrames++;
                 }
                 break;
             }
-            case 1:
+            case ENV_PRIM_FADE_OUT:
                 if (mEffectId == 0x86 || mEffectId == 0x90 || mEffectId == 0x33) {
-                    mUnk_184.func_02030888();
+                    mScaleAnim.AdvanceBoth();
                 } else {
-                    mUnk_184.func_020307c4(c);
+                    mScaleAnim.AdvanceUniform(copiesX);
                 }
-                if (mUnk_1c4.func_02030e3c(0) == 1 || a == 0) {
-                    mUnk_10c = 2;
-                    mIsDone = 1;
+                if (mFade.Advance(0) == 1 || isShown == 0) {
+                    mState = ENV_PRIM_DONE;
+                    mIsDone = TRUE;
                 }
                 break;
-            case 2:
-                mIsDone = 1;
+            case ENV_PRIM_DONE:
+                mIsDone = TRUE;
                 break;
         }
-        if (mUnk_f4 == 1) {
-            if (mUnk_124) {
-                Unk020031ac *e = mUnk_124->GetPosition();
-                Unk020031ac j __attribute__((aligned(4)));
-                Unk020031ac *k = &j;
-                s32 l = e->mUnk_00;
-                s32 m = e->mUnk_04;
-                k->mUnk_00 = l;
-                k->mUnk_04 = m;
-                j.mUnk_00 += mUnk_154;
-                j.mUnk_04 += mUnk_158;
-                mX = j.mUnk_00 >> 0xc;
-                mY = j.mUnk_04 >> 0xc;
+        if (mFollowsActor == TRUE) {
+            if (mActor) {
+                Vec2 *actorPosition = mActor->GetPosition();
+                Vec2 followed __attribute__((aligned(4)));
+                Vec2 *followedPtr = &followed;
+                s32 actorX = actorPosition->mX;
+                s32 actorY = actorPosition->mY;
+                followedPtr->mX = actorX;
+                followedPtr->mY = actorY;
+                followed.mX += mActorOffsetX;
+                followed.mY += mActorOffsetY;
+                mX = followed.mX >> 0xc;
+                mY = followed.mY >> 0xc;
             }
-        } else if (b == 1) {
-            mUnk_15c = mUnk_14c;
-            mUnk_160 = mUnk_150;
-            mUnk_14c += mUnk_144;
-            mUnk_150 += mUnk_148;
-            if (mUnk_fc == 1) {
-                mUnk_1d0.func_02031304(1);
-                mUnk_150 -= mUnk_1d0.mUnk_04;
+        } else if (isMoving == 1) {
+            mPrevPositionX = mPositionX;
+            mPrevPositionY = mPositionY;
+            mPositionX += mVelocityX;
+            mPositionY += mVelocityY;
+            if (mHasArc == TRUE) {
+                mArc.Advance(1);
+                mPositionY -= mArc.mHeight;
             }
-            if (mUnk_e8 == 1) {
-                Vec3 f;
-                Vec3 g;
-                f.x = mUnk_144;
-                f.y = mUnk_148;
-                f.z = 0;
-                g.x = g.y = g.z = 0;
-                s32 h = VEC_Distance(&f, &g);
-                f.x = mUnk_ec;
-                f.y = mUnk_f0;
-                g.x = mUnk_14c;
-                g.y = mUnk_150;
-                if (VEC_Distance(&f, &g) <= h) {
-                    mUnk_e8 = mUnk_144 = mUnk_148 = 0;
-                    mUnk_14c = mUnk_ec;
-                    mUnk_150 = mUnk_f0;
+            if (mHasEndPosition == TRUE) {
+                Vec3 velocityOrTarget;
+                Vec3 originOrPosition;
+                velocityOrTarget.x = mVelocityX;
+                velocityOrTarget.y = mVelocityY;
+                velocityOrTarget.z = 0;
+                originOrPosition.x = originOrPosition.y = originOrPosition.z = 0;
+                s32 stepLength = VEC_Distance(&velocityOrTarget, &originOrPosition);
+                velocityOrTarget.x = mEndX;
+                velocityOrTarget.y = mEndY;
+                originOrPosition.x = mPositionX;
+                originOrPosition.y = mPositionY;
+                if (VEC_Distance(&velocityOrTarget, &originOrPosition) <= stepLength) {
+                    mHasEndPosition = mVelocityX = mVelocityY = 0;
+                    mPositionX = mEndX;
+                    mPositionY = mEndY;
                 }
             }
-            mX = mUnk_14c >> 0xc;
-            mY = mUnk_150 >> 0xc;
+            mX = mPositionX >> 0xc;
+            mY = mPositionY >> 0xc;
             if (mEffectId == 0x2e || mEffectId == 0x2f) {
                 func_0202f9c8_inline(this, mY, mY - 0x18);
-            } else if (mUnk_110 == 1) {
+            } else if (mSortsByY == TRUE) {
                 func_0202f9c8_inline(this, mY, mY);
             }
         }
-        if (a == 1) {
-            if (mAlpha < mUnk_1c4.mAlpha) {
+        if (isShown == 1) {
+            if (mAlpha < mFade.mAlpha) {
                 mMaterial.mAlpha = mAlpha;
             } else {
-                mMaterial.mAlpha = mUnk_1c4.mAlpha;
+                mMaterial.mAlpha = mFade.mAlpha;
             }
             if (mMaterial.mAlpha == 0) {
-                a = false;
+                isShown = false;
             }
             BuildMaterial(&mMaterial);
-            mUnk_174.func_02031148();
-            mUnk_cc.mTexS = mUnk_174.mUnk_08;
-            mUnk_cc.mTexT = mUnk_174.mUnk_0a;
-            BuildQuad(&mUnk_cc, 0);
-            mUnk_16c = FX_Mul(mUnk_184.mUnk_00.mUnk_0c, mUnk_164);
-            mUnk_170 = FX_Mul(mUnk_184.mUnk_00.mUnk_10, mUnk_168);
+            mTexAnim.Advance();
+            mQuad.mTexS = mTexAnim.mTexS;
+            mQuad.mTexT = mTexAnim.mTexT;
+            BuildQuad(&mQuad, 0);
+            mDrawScaleX = FX_Mul(mScaleAnim.mValues.mScaleX, mScaleX);
+            mDrawScaleY = FX_Mul(mScaleAnim.mValues.mScaleY, mScaleY);
             if (mEffectId == 0x33 && (mCounter & 2) != 0) {
-                mUnk_120 -= 0x200000;
+                mTexOffsetT -= 0x200000;
             }
             if (mEffectId == 0x34 || mEffectId == 0x35) {
-                mUnk_cc.mFlipFlags = mCounter & 2;
+                mQuad.mFlipFlags = mCounter & 2;
             }
         }
         if (mEffectId != 0x2e && mEffectId != 0x2f) {
-            CEnvEffectBase::SetVisible(a, -1);
+            CEnvEffectBase::SetVisible(isShown, -1);
         }
-        if (mUnk_f8 == 1) {
-            mUnk_104 = mUnk_104 + mUnk_108;
+        if (mIsRotated == TRUE) {
+            mRotationAngle = mRotationAngle + mRotationPerFrame;
         }
         if (mEffectId == 0xf9 || mEffectId == 0xfc) {
-            mUnk_cc.mFlipFlags = mCounter & 6;
+            mQuad.mFlipFlags = mCounter & 6;
         }
         mCounter++;
         i++;
     }
 }
 
-void CEnvEfParamPrim::func_v3(IDrawableListener *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
+void CEnvEfParamPrim::func_v3(IDrawableListener *listener) {
+    s32 texOffsetT;
+    s32 scaledPivotX;
+    s32 scaledPivotY;
+    s32 screenY;
+    s32 pivotX;
+    s32 pivotY;
+    s32 sinIndex;
+    s32 scaleY;
 
     if (mQuadListSizes[0] != 0 && mVisible == 1) {
         MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
         G3_MtxMode(3);
         G3_Identity();
-        v1 = mUnk_120;
-        G3_Translate(0, v1, 0);
+        texOffsetT = mTexOffsetT;
+        G3_Translate(0, texOffsetT, 0);
         G3_MtxMode(1);
-        v2 = FX_Mul(mPivotX << 0xc, mUnk_16c);
-        v3 = FX_Mul(mPivotY << 0xc, mUnk_170);
-        v7 = mY;
-        G3_Translate(mX, v7, 0);
-        v8 = v2 >> 0xc;
-        v9 = v3 >> 0xc;
-        if (mUnk_f8 == 1) {
-            v10 = mUnk_104 >> 4 << 1;
-            G3_RotZ(FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
+        scaledPivotX = FX_Mul(mPivotX << 0xc, mDrawScaleX);
+        scaledPivotY = FX_Mul(mPivotY << 0xc, mDrawScaleY);
+        screenY = mY;
+        G3_Translate(mX, screenY, 0);
+        pivotX = scaledPivotX >> 0xc;
+        pivotY = scaledPivotY >> 0xc;
+        if (mIsRotated == TRUE) {
+            sinIndex = mRotationAngle >> 4 << 1;
+            G3_RotZ(FX_SinCosTable_[sinIndex], FX_SinCosTable_[sinIndex + 1]);
         }
-        G3_Translate(-v8, -v9, 0);
-        v11 = mUnk_170;
-        G3_Scale(mUnk_16c, v11, 0x1000);
+        G3_Translate(-pivotX, -pivotY, 0);
+        scaleY = mDrawScaleY;
+        G3_Scale(mDrawScaleX, scaleY, 0x1000);
         MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
     }
-    if (a1 != 0) {
-        a1->OnDrawDone();
+    if (listener != NULL) {
+        listener->OnDrawDone();
     }
 }
 
-void CEnvEfParamPrim::SetPosition(struct Unk020031ac *a1, s32 a2) {
-    mUnk_14c = a1->mUnk_00;
-    mUnk_150 = a1->mUnk_04;
-    mUnk_15c = mUnk_14c;
-    mUnk_160 = mUnk_150;
-    mX = a1->mUnk_00 >> 0xc;
-    mY = a1->mUnk_04 >> 0xc;
+void CEnvEfParamPrim::SetPosition(struct Vec2 *position, s32 depth) {
+    mPositionX = position->mX;
+    mPositionY = position->mY;
+    mPrevPositionX = mPositionX;
+    mPrevPositionY = mPositionY;
+    mX = position->mX >> 0xc;
+    mY = position->mY >> 0xc;
 }
 
-void CEnvEfParamPrim::SetScale(struct Unk020031ac *a1, s32 a2) {
-    mUnk_164 = a1->mUnk_00;
-    mUnk_168 = a1->mUnk_04;
+void CEnvEfParamPrim::SetScale(struct Vec2 *scale, s32 depth) {
+    mScaleX = scale->mX;
+    mScaleY = scale->mY;
 }
 
-void CEnvEfParamPrim::func_020300d0(EnvEffectParams *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CEnvEfParamPrim::SetupFromParams(EnvEffectParams *params) {
+    s32 value;
+    s32 polygonId;
+    s32 travelTime;
 
-    SetEffectId(a1->mEffectId);
-    mUnk_110 = a1->mSortsByY;
-    SetPosition((struct Unk020031ac *) &a1->mPosition, -1);
-    v1 = a1->mDrawOrder;
-    switch (mUnk_110) {
+    SetEffectId(params->mEffectId);
+    mSortsByY = params->mSortsByY;
+    SetPosition((struct Vec2 *) &params->mPosition, -1);
+    value = params->mDrawOrder;
+    switch (mSortsByY) {
         case 1:
-            v1 = mY;
+            value = mY;
             if (mEffectId == 0x2e) {
-                v1 += 31;
+                value += 31;
             }
             if (mEffectId == 0x2f) {
-                v1 += 29;
+                value += 29;
             }
-            mUnk_04 = v1;
+            mUnk_04 = value;
             break;
         default:
-            mUnk_04 = v1;
+            mUnk_04 = value;
             break;
     }
-    mUnk_11c = a1->mAngle;
-    mUnk_11e = a1->mUnk_0c;
-    v2 = a1->mPolygonId;
-    if (v2 == -1) {
+    mVelocityAngle = params->mAngle;
+    mUnk_11e = params->mUnk_0c;
+    polygonId = params->mPolygonId;
+    if (polygonId == -1) {
         mMaterial.mPolygonId = data_020c20bc_inline(8) + 40;
     } else {
-        mMaterial.mPolygonId = v2;
+        mMaterial.mPolygonId = polygonId;
     }
-    s32 v4 __attribute__((aligned(4))) = FX_CosIdx(mUnk_11c);
-    s32 v5 = FX_SinIdx(mUnk_11c);
-    v1 = a1->mSpeed;
-    mUnk_144 = FX_Mul(v1, v4);
-    mUnk_148 = FX_Mul(v1, v5);
-    CEnvEffectBase::SetVisible(1, -1);
-    if (a1->mEndPosition.mUnk_00 != 0xffff) {
-        v3 = a1->mTravelFrames << 12;
-        mUnk_144 = ((s64) (a1->mEndPosition.mUnk_00 - mUnk_14c) << 12) / v3;
-        mUnk_ec = a1->mEndPosition.mUnk_00;
-        mUnk_148 = ((s64) (a1->mEndPosition.mUnk_04 - mUnk_150) << 12) / v3;
-        mUnk_f0 = a1->mEndPosition.mUnk_04;
-        mUnk_e8 = 1;
+    s32 cosine __attribute__((aligned(4))) = FX_CosIdx(mVelocityAngle);
+    s32 sine = FX_SinIdx(mVelocityAngle);
+    value = params->mSpeed;
+    mVelocityX = FX_Mul(value, cosine);
+    mVelocityY = FX_Mul(value, sine);
+    CEnvEffectBase::SetVisible(TRUE, -1);
+    if (params->mEndPosition.mUnk_00 != 0xffff) {
+        travelTime = params->mTravelFrames << 12;
+        mVelocityX = ((s64) (params->mEndPosition.mUnk_00 - mPositionX) << 12) / travelTime;
+        mEndX = params->mEndPosition.mUnk_00;
+        mVelocityY = ((s64) (params->mEndPosition.mUnk_04 - mPositionY) << 12) / travelTime;
+        mEndY = params->mEndPosition.mUnk_04;
+        mHasEndPosition = TRUE;
     }
-    if (a1->mDuration != 0xffff) {
-        mTimer = a1->mDuration;
+    if (params->mDuration != 0xffff) {
+        mTimer = params->mDuration;
     }
-    if (a1->mStartDelay != 0xffff) {
-        mUnk_118 = a1->mStartDelay;
+    if (params->mStartDelay != 0xffff) {
+        mStartDelayTimer = params->mStartDelay;
     }
     if (mEffectId != 0x33 && mEffectId != 0x34 && mEffectId != 0x35) {
-        mUnk_100 = 0;
+        mIsStopped = FALSE;
     } else {
-        CEnvEffectBase::SetVisible(0, -1);
-        mUnk_100 = 1;
+        CEnvEffectBase::SetVisible(FALSE, -1);
+        mIsStopped = TRUE;
     }
     if (mEffectId == 0x2e || mEffectId == 0x2f) {
-        CEnvEffectBase::SetVisible(0, -1);
+        CEnvEffectBase::SetVisible(FALSE, -1);
         if (mEffectId == 0x2f) {
             mMaterial.mPolygonFlags = 0x800;
         }
@@ -453,105 +453,105 @@ void CEnvEfParamPrim::func_020300d0(EnvEffectParams *a1) {
         mMaterial.mPolygonFlags = 0x800;
     }
     if (mEffectId == 0x23 || mEffectId == 0x85 || mEffectId == 0x83) {
-        mUnk_184.mUnk_00.mUnk_00 = 1;
+        mScaleAnim.mValues.mIsPingPong = TRUE;
     }
     if (mEffectId == 0x86 || mEffectId == 0xf8 || mEffectId == 0xf9 || mEffectId == 0x99 || mEffectId == 0x87) {
-        mUnk_f4 = 1;
+        mFollowsActor = TRUE;
     }
     if (mEffectId == 0xf9 || mEffectId == 0xfc) {
-        mUnk_f8 = 1;
-        mUnk_108 = 4;
+        mIsRotated = TRUE;
+        mRotationPerFrame = 4;
     }
     if (mEffectId == 0x86 || mEffectId == 0x87) {
-        mCornerOffsets = data_0209c00c;
+        mCornerOffsets = gNarrowTopCorners;
     }
     if (mEffectId == 0x8e) {
-        mUnk_fc = 1;
-        func_02031234(&mUnk_1d0, (struct Unk020031ac *) &a1->mPosition, (struct Unk020031ac *) &a1->mPosition, 8, 194);
+        mHasArc = TRUE;
+        InitArcMotion(&mArc, (struct Vec2 *) &params->mPosition, (struct Vec2 *) &params->mPosition, 8, 194);
     }
     if (mEffectId == 0x90) {
-        mUnk_fc = 1;
-        func_02031234(&mUnk_1d0, (struct Unk020031ac *) &a1->mPosition, (struct Unk020031ac *) &a1->mPosition, 16, 20);
+        mHasArc = TRUE;
+        InitArcMotion(&mArc, (struct Vec2 *) &params->mPosition, (struct Vec2 *) &params->mPosition, 16, 20);
     }
     if (mEffectId == 0x91) {
-        mUnk_fc = 1;
-        func_02031234(&mUnk_1d0, (struct Unk020031ac *) &a1->mPosition, (struct Unk020031ac *) &a1->mPosition, 10, 337);
+        mHasArc = TRUE;
+        InitArcMotion(&mArc, (struct Vec2 *) &params->mPosition, (struct Vec2 *) &params->mPosition, 10, 337);
     }
-    mMaterial.mRepeatMode = a1->mRepeatMode;
-    mMaterial.mFlipMode = a1->mFlipMode;
+    mMaterial.mRepeatMode = params->mRepeatMode;
+    mMaterial.mFlipMode = params->mFlipMode;
     BuildMaterial(&mMaterial);
-    mUnk_cc.mFlipFlags = a1->mFlipFlags;
-    if (a1->mScaleX != 0) {
-        mUnk_184.mUnk_20 = a1->mScaleX;
+    mQuad.mFlipFlags = params->mFlipFlags;
+    if (params->mScaleX != 0) {
+        mScaleAnim.mMaxScaleX = params->mScaleX;
     }
-    if (a1->mScaleY != 0) {
-        mUnk_184.mUnk_28 = a1->mScaleY;
+    if (params->mScaleY != 0) {
+        mScaleAnim.mMaxScaleY = params->mScaleY;
     }
-    switch (mUnk_f4) {
+    switch (mFollowsActor) {
         case 1:
-            if (a1->mPosition.mUnk_00 != 0xffff) {
-                mUnk_154 = a1->mPosition.mUnk_00;
+            if (params->mPosition.mUnk_00 != 0xffff) {
+                mActorOffsetX = params->mPosition.mUnk_00;
             }
-            if (a1->mPosition.mUnk_04 != 0xffff) {
-                mUnk_158 = a1->mPosition.mUnk_04;
+            if (params->mPosition.mUnk_04 != 0xffff) {
+                mActorOffsetY = params->mPosition.mUnk_04;
             }
             break;
     }
 }
 
-s32 CEnvEfParamPrim::func_v2(s32 a1, struct Unk020031ac *a2) {
-    CEnvEffectBase::func_v2(a1, a2);
+s32 CEnvEfParamPrim::func_v2(s32 baseDepth, struct Vec2 *viewPosition) {
+    CEnvEffectBase::func_v2(baseDepth, viewPosition);
 }
 
 void CEnvEfParamPrim::Start() {
-    if (mUnk_118 == 0) {
-        CEnvEffectBase::SetVisible(1, -1);
+    if (mStartDelayTimer == 0) {
+        CEnvEffectBase::SetVisible(TRUE, -1);
     }
-    mUnk_100 = 0;
+    mIsStopped = FALSE;
 }
 
 void CEnvEfParamPrim::Stop() {
-    s32 v1;
+    s32 effectId;
 
-    CEnvEffectBase::SetVisible(0, -1);
-    mUnk_100 = 1;
-    v1 = mEffectId;
-    if (v1 != 0x2e && v1 != 0x2f) {
-        mIsDone = 1;
+    CEnvEffectBase::SetVisible(FALSE, -1);
+    mIsStopped = TRUE;
+    effectId = mEffectId;
+    if (effectId != 0x2e && effectId != 0x2f) {
+        mIsDone = TRUE;
     }
 }
 
-void CEnvEfParamPrim::SetParams(EnvEffectParams *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void CEnvEfParamPrim::SetParams(EnvEffectParams *params) {
+    s32 x;
+    s32 y;
+    s32 height;
+    s32 fixedHeight;
+    s32 fixedPrimHeight;
+    s32 scaleY;
 
-    if (a1->mAngle != 0xffff) {
-        mUnk_f8 = 1;
-        mUnk_104 = a1->mAngle;
+    if (params->mAngle != 0xffff) {
+        mIsRotated = TRUE;
+        mRotationAngle = params->mAngle;
     }
-    v1 = a1->mPosition.mUnk_00;
-    if (v1 != 0xffff) {
-        mUnk_14c = v1;
-        mX = v1 >> 0xc;
+    x = params->mPosition.mUnk_00;
+    if (x != 0xffff) {
+        mPositionX = x;
+        mX = x >> 0xc;
     }
-    v2 = a1->mPosition.mUnk_04;
-    if (v2 != 0xffff) {
-        mUnk_150 = v2;
-        mY = v2 >> 0xc;
+    y = params->mPosition.mUnk_04;
+    if (y != 0xffff) {
+        mPositionY = y;
+        mY = y >> 0xc;
     }
-    mUnk_15c = mUnk_14c;
-    mUnk_160 = mUnk_150;
-    v3 = a1->mUnk_08;
-    if (v3 == 0xffff) {
+    mPrevPositionX = mPositionX;
+    mPrevPositionY = mPositionY;
+    height = params->mHeight;
+    if (height == 0xffff) {
         return;
     }
-    v4 = v3 << 0xc;
-    v5 = mHeight << 0xc;
-    v6 = (((s64) v4 << 0xc) / v5);
-    mUnk_184.mUnk_00.mUnk_10 = v6;
-    mUnk_184.mUnk_28 = v6;
+    fixedHeight = height << 0xc;
+    fixedPrimHeight = mHeight << 0xc;
+    scaleY = (((s64) fixedHeight << 0xc) / fixedPrimHeight);
+    mScaleAnim.mValues.mScaleY = scaleY;
+    mScaleAnim.mMaxScaleY = scaleY;
 }

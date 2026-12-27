@@ -22,7 +22,7 @@ struct UnkStruct_0205aec4 {
     void func_0205b08c(s32 a);
     void func_0205b16c();
     void func_0205b1f8(s32 a, s32 b, s32 c);
-    void func_0205b270(struct Unk020031ac a, s32 b);
+    void func_0205b270(struct Vec2 a, s32 b);
     void func_0205b2d0(s32 a, s32 b);
 
     /* 00 */ s32 mUnk_00;
@@ -103,8 +103,8 @@ struct CPlayerGauge {
     void func_02058928();
     void func_020589a4();
     BOOL func_02058ddc();
-    s32 func_0205ac44(struct Unk020031ac *a1, s32 a2);
-    s32 func_0205aab0(struct Unk020031ac *a1, s32 a2);
+    s32 func_0205ac44(struct Vec2 *a1, s32 a2);
+    s32 func_0205aab0(struct Vec2 *a1, s32 a2);
 
     /* 0004 */ class CActorDataManage *mUnk_04;
     /* 0008 */ struct ActorData *mUnk_08[3];
@@ -137,10 +137,10 @@ struct CPlayerGauge {
     /* 164c */ s32 mUnk_164c;
     /* 1650 */ s32 mUnk_1650;
     /* 1654 */ s32 mUnk_1654;
-    /* 1658 */ Unk020031ac mUnk_1658;
+    /* 1658 */ Vec2 mUnk_1658;
     /* 1660 */ s32 mUnk_1660;
     /* 1664 */ s32 mUnk_1664;
-    /* 1668 */ Unk020031ac mUnk_1668;
+    /* 1668 */ Vec2 mUnk_1668;
     /* 1670 */ UnkStruct_0205aec4 mUnk_1670;
     /* 1c44 */ UnkStruct_0205aec4 mUnk_1c44;
     /* 2218 */ CPlayerMapLocation *mUnk_2218;

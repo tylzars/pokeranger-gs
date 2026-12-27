@@ -100,12 +100,12 @@ extern "C" s32 _ZN15CCapturePokemonD1Ev(...);
 
 s32 data_ov003_0211e514;
 
-void func_ov003_020d43e4(struct Unk020031ac *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_020d43e4(struct Vec2 *a0, s32 a1, s32 a2, s32 a3) {
     if (a3 >= 1) {
         OS_Terminate();
     }
-    a0[a3].mUnk_00 = a1;
-    a0[a3].mUnk_04 = a2;
+    a0[a3].mX = a1;
+    a0[a3].mY = a2;
 }
 
 UnkStruct_020d4908::UnkStruct_020d4908() {}

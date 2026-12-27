@@ -42,16 +42,16 @@ typedef s32 (*FN)(...);
 typedef s32 (*FN)(...);
 
 CEnvEffectRoar::CEnvEffectRoar() {
-    mUnk_3c8.mUnk_00 = 0;
-    mUnk_3c8.mUnk_04 = 0;
+    mUnk_3c8.mX = 0;
+    mUnk_3c8.mY = 0;
 }
 
 void CEnvEffectRoar::Reset() {
     CEnvEffectBase::Reset();
     mInstanceIndex = 0;
     mDepthCount = 0xb;
-    *(void **) &mUnk_3c8.mUnk_00 = AllocMemory(0x1b0, 4);
-    *(void **) &mUnk_3c8.mUnk_04 = AllocMemory(0x480, 4);
+    *(void **) &mUnk_3c8.mX = AllocMemory(0x1b0, 4);
+    *(void **) &mUnk_3c8.mY = AllocMemory(0x480, 4);
 }
 
 void CEnvEffectRoar::Setup(void *a1) {
@@ -72,7 +72,7 @@ void CEnvEffectRoar::Setup(void *a1) {
             mAnimRecords[v1] = p1->mUnk_3c[v1];
             mTextures[v1] = (p1->mUnk_50[v1]);
             mTexturePalettes[v1] = p1->mUnk_60[v1];
-            v3 = mParamRecords[v1]->mUnk_12;
+            v3 = mParamRecords[v1]->mPivotMode;
             SetPartSizeAndPivot(v1, mParamRecords[v1]->mWidth, mParamRecords[v1]->mHeight, v3);
             SetPartTexture(v1, mTextures[v1], mTexturePalettes[v1]);
             InitPartMaterialAndQuad(v1, mParamRecords[v1]);
@@ -93,15 +93,15 @@ void CEnvEffectRoar::Release() {
         delete mParticleSprites;
         mParticleSprites = 0;
     }
-    if (mUnk_3c8.mUnk_00 != 0) {
-        delete (struct Unk0203c61c *) mUnk_3c8.mUnk_00;
-        mUnk_3c8.mUnk_00 = 0;
+    if (mUnk_3c8.mX != 0) {
+        delete (struct Unk0203c61c *) mUnk_3c8.mX;
+        mUnk_3c8.mX = 0;
     }
-    if (mUnk_3c8.mUnk_04 == 0) {
+    if (mUnk_3c8.mY == 0) {
         return;
     }
-    delete (struct Unk0203c61c *) mUnk_3c8.mUnk_04;
-    mUnk_3c8.mUnk_04 = 0;
+    delete (struct Unk0203c61c *) mUnk_3c8.mY;
+    mUnk_3c8.mY = 0;
 }
 
 void CEnvEffectRoar::Update(u32 a1) {
@@ -117,10 +117,10 @@ void CEnvEffectRoar::Update(u32 a1) {
     }
 }
 
-const struct Unk0209bdb8 data_0209c2e8 = {1, {0, 0}, 4, 0x100, 0x1000};
-const struct Unk0209bdb8 data_0209c2de = {1, {0, 0}, 4, 0x100, 0x1000};
-const struct Unk0209bdd8 data_0209c2f4 = {0x1000, 0x1000, 0, 0x666, 0x18000, 0x1000, 0x18000, 0x1000, 0, 0};
-const struct Unk0209bdd8 data_0209c31c = {0x1000, 0x1000, 0, 0xa3, 0x2666, 0x1000, 0x2666, 0x1000, 0, 0};
+const struct AlphaRampPreset data_0209c2e8 = {1, {0, 0}, 4, 0x100, 0x1000};
+const struct AlphaRampPreset data_0209c2de = {1, {0, 0}, 4, 0x100, 0x1000};
+const struct ScaleAnimPreset data_0209c2f4 = {0x1000, 0x1000, 0, 0x666, 0x18000, 0x1000, 0x18000, 0x1000, 0, 0};
+const struct ScaleAnimPreset data_0209c31c = {0x1000, 0x1000, 0, 0xa3, 0x2666, 0x1000, 0x2666, 0x1000, 0, 0};
 
 void CEnvEffectRoar::Advance() {
     struct Unk0203c61c *v1;
@@ -133,15 +133,15 @@ void CEnvEffectRoar::Advance() {
     s32 v8;
 
     if (mTimer != 0) {
-        v1 = *(struct Unk0203c61c **) &mUnk_3c8.mUnk_00;
+        v1 = *(struct Unk0203c61c **) &mUnk_3c8.mX;
         v2 = 0;
         do {
             v3 = v1->mUnk_04;
             if (v3 != 0) {
                 v1->mUnk_04 = v3 - 1;
             } else {
-                v1->mUnk_44.func_02030e3c(0);
-                v1->mUnk_50.func_02030888();
+                v1->mUnk_44.Advance(0);
+                v1->mUnk_50.AdvanceBoth();
                 v4 = v1->mUnk_06;
                 if (v4 != 0) {
                     v1->mUnk_06 = v4 - 1;
@@ -151,14 +151,14 @@ void CEnvEffectRoar::Advance() {
             v1++;
         } while (v2 < 3);
         v5 = 0;
-        v6 = *(struct Unk0203c61c **) &mUnk_3c8.mUnk_04;
+        v6 = *(struct Unk0203c61c **) &mUnk_3c8.mY;
         do {
             v7 = v6->mUnk_04;
             if (v7 != 0) {
                 v6->mUnk_04 = v7 - 1;
             } else {
-                v6->mUnk_44.func_02030e3c(0);
-                v6->mUnk_50.func_02030888();
+                v6->mUnk_44.Advance(0);
+                v6->mUnk_50.AdvanceBoth();
                 v8 = v6->mUnk_06;
                 if (v8 != 0) {
                     v6->mUnk_06 = v8 - 1;
@@ -183,7 +183,7 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
-        v1 = (struct Unk0203c61c *) mUnk_3c8.mUnk_00;
+        v1 = (struct Unk0203c61c *) mUnk_3c8.mX;
         for (v2 = 0; v2 < 3; v1++, v2++) {
             G3_PushMtx();
             if (v1->mUnk_04 == 0 && v1->mUnk_06 != 0) {
@@ -196,16 +196,16 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
                 {
                     s32 p0 = mFixedPivotXs[0];
                     s32 q = mFixedPivotYs[0];
-                    mPivotXs[0] = MUL_FIXED12_ROUNDED(p0, v1->mUnk_50.mUnk_00.mUnk_0c) >> 0xc;
-                    mPivotYs[0] = MUL_FIXED12_ROUNDED(q, v1->mUnk_50.mUnk_00.mUnk_10) >> 0xc;
+                    mPivotXs[0] = MUL_FIXED12_ROUNDED(p0, v1->mUnk_50.mValues.mScaleX) >> 0xc;
+                    mPivotYs[0] = MUL_FIXED12_ROUNDED(q, v1->mUnk_50.mValues.mScaleY) >> 0xc;
                 }
                 G3_Translate(-mPivotXs[0], -mPivotYs[0], 0);
-                G3_Scale(v1->mUnk_50.mUnk_00.mUnk_0c, v1->mUnk_50.mUnk_00.mUnk_10, 0x1000);
+                G3_Scale(v1->mUnk_50.mValues.mScaleX, v1->mUnk_50.mValues.mScaleY, 0x1000);
                 MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             }
             G3_PopMtx(1);
         }
-        v1 = (struct Unk0203c61c *) mUnk_3c8.mUnk_04;
+        v1 = (struct Unk0203c61c *) mUnk_3c8.mY;
         for (v2 = 0; v2 < 8; v1++, v2++) {
             G3_PushMtx();
             if (v1->mUnk_04 == 0 && v1->mUnk_06 != 0) {
@@ -220,12 +220,12 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
                 {
                     s32 p1 = mFixedPivotXs[1];
                     s32 q = mFixedPivotYs[1];
-                    mPivotXs[1] = MUL_FIXED12_ROUNDED(p1, v1->mUnk_50.mUnk_00.mUnk_0c) >> 0xc;
-                    mPivotYs[1] = MUL_FIXED12_ROUNDED(q, v1->mUnk_50.mUnk_00.mUnk_10) >> 0xc;
+                    mPivotXs[1] = MUL_FIXED12_ROUNDED(p1, v1->mUnk_50.mValues.mScaleX) >> 0xc;
+                    mPivotYs[1] = MUL_FIXED12_ROUNDED(q, v1->mUnk_50.mValues.mScaleY) >> 0xc;
                 }
                 G3_Translate(-mPivotXs[1], -mPivotYs[1], 0);
                 G3_RotZ(v1->mUnk_1c, v1->mUnk_20);
-                G3_Scale(v1->mUnk_50.mUnk_00.mUnk_0c, v1->mUnk_50.mUnk_00.mUnk_10, 0x1000);
+                G3_Scale(v1->mUnk_50.mValues.mScaleX, v1->mUnk_50.mValues.mScaleY, 0x1000);
                 MI_SendGXCommand(3, mQuadLists[1], mQuadListSizes[1]);
             }
             G3_PopMtx(1);
@@ -251,7 +251,7 @@ s32 CEnvEffectRoar::func_0203c61c(s32 a1, s32 a2, s32 a3) {
     u32 v14;
     u16 b4[3] = {0, 0x000a, 0x000f};
 
-    v1 = *(struct Unk0203c61c **) &mUnk_3c8.mUnk_00;
+    v1 = *(struct Unk0203c61c **) &mUnk_3c8.mX;
     v2 = this;
     v3 = b4;
     v4 = 0;
@@ -262,13 +262,13 @@ s32 CEnvEffectRoar::func_0203c61c(s32 a1, s32 a2, s32 a3) {
         v1->mUnk_06 = 0x3c;
         v1->mUnk_04 = v5;
         v1->mUnk_08 = a3 + v4 % 8;
-        func_02030dc8(&data_0209c2de, &v1->mUnk_44);
-        func_02030620(&data_0209c2f4, &v1->mUnk_50);
+        InitAlphaRamp(&data_0209c2de, &v1->mUnk_44);
+        InitScaleAnimFromPreset(&data_0209c2f4, &v1->mUnk_50);
         v4++;
         v1++;
     } while (v4 < 3);
     v6 = 0;
-    struct Unk0203c61c *v7 = *(struct Unk0203c61c **) &v2->mUnk_3c8.mUnk_04;
+    struct Unk0203c61c *v7 = *(struct Unk0203c61c **) &v2->mUnk_3c8.mY;
     for (v8 = 0; v8 < 8; v8++) {
         v7->mUnk_0c = a1;
         v7->mUnk_10 = a2;
@@ -282,8 +282,8 @@ s32 CEnvEffectRoar::func_0203c61c(s32 a1, s32 a2, s32 a3) {
         v7->mUnk_2c = 0;
         v7->mUnk_30 = 0;
         v7->mUnk_08 = a3 + v8 % 8;
-        func_02030dc8(&data_0209c2e8, &v7->mUnk_44);
-        func_02030620(&data_0209c31c, &v7->mUnk_50);
+        InitAlphaRamp(&data_0209c2e8, &v7->mUnk_44);
+        InitScaleAnimFromPreset(&data_0209c31c, &v7->mUnk_50);
         v14 = v6 + 0x2000 << 0x10;
         v6 = v14 >> 0x10;
         v7++;
@@ -295,7 +295,7 @@ void CEnvEffectRoar::InitParticles(s32 a1) {}
 
 void CEnvEffectRoar::func_v28() {}
 
-s32 CEnvEffectRoar::func_v2(s32 a1, struct Unk020031ac *a2) {
+s32 CEnvEffectRoar::func_v2(s32 a1, struct Vec2 *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 

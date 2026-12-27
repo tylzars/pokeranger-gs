@@ -202,7 +202,7 @@ s32 CFieldUpperLobby::func_v5() {
             mUnk_08.SetButtonAnimation(1, 15, mUnk_23ec / 100 % 10);
             mUnk_08.SetButtonAnimation(1, 16, mUnk_23ec / 10 % 10);
             mUnk_08.SetButtonAnimation(1, 17, mUnk_23ec % 10);
-            struct Unk020031ac b = data_ov002_0211fb88.mUnk_04;
+            struct Vec2 b = data_ov002_0211fb88.mUnk_04;
             s32 c = mUnk_23e8 * 0x98 / mUnk_23e4;
             s32 e;
             s32 d = 0;
@@ -212,12 +212,12 @@ s32 CFieldUpperLobby::func_v5() {
                 } else {
                     e = c;
                 }
-                func_ov002_0210aa74(1, 3, e, 30, 1, 2, b.mUnk_00 + d, b.mUnk_04);
+                func_ov002_0210aa74(1, 3, e, 30, 1, 2, b.mX + d, b.mY);
                 c -= e;
                 d++;
             }
             for (; d < 19; d++) {
-                func_ov002_0210aa74(1, 3, 0, 30, 1, 2, b.mUnk_00 + d, b.mUnk_04);
+                func_ov002_0210aa74(1, 3, 0, 30, 1, 2, b.mX + d, b.mY);
             }
             if (mUnk_23c4 < 5) {
                 mUnk_08.SetButtonAnimation(1, 19, mUnk_23c4);

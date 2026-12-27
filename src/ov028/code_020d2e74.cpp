@@ -225,12 +225,12 @@ s32 func_ov028_020d3438(s32 *a0) {
     s32 v2;
     s32 v3;
     struct CDemoObject *v4;
-    Unk020031ac b0;
+    Vec2 b0;
 
     v1 = a0[0];
     v2 = a0[2] << 0xc;
-    b0.mUnk_00 = a0[1] << 0xc;
-    b0.mUnk_04 = v2;
+    b0.mX = a0[1] << 0xc;
+    b0.mY = v2;
     v3 = a0[3];
     v4 = func_ov028_020d3228(v1);
     if (v4) {
@@ -245,12 +245,12 @@ s32 func_ov028_020d3490(s32 *a0) {
     s32 v2;
     s32 v3;
     CDemoObject *v4;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     v1 = a0[0];
     v2 = a0[2] << 0xc;
-    sp0.mUnk_00 = a0[1] << 0xc;
-    sp0.mUnk_04 = v2;
+    sp0.mX = a0[1] << 0xc;
+    sp0.mY = v2;
     v3 = a0[3];
     v4 = func_ov028_020d3228(v1);
     if (v4) {

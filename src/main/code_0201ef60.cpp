@@ -47,8 +47,8 @@ void MessageBanner::UpdateDefaultKind() {
             break;
         case 1:
             mStateFrames = mStateFrames + 1;
-            mCellPositions[2].mUnk_04 = mCellPositions[2].mUnk_04 + 0x4000;
-            mCellPositions[3].mUnk_04 = mCellPositions[3].mUnk_04 - 0x4000;
+            mCellPositions[2].mY = mCellPositions[2].mY + 0x4000;
+            mCellPositions[3].mY = mCellPositions[3].mY - 0x4000;
             dropFrames = mStateFrames;
             if (dropFrames != 8) {
                 return;
@@ -58,8 +58,8 @@ void MessageBanner::UpdateDefaultKind() {
             return;
         case 2:
             mStateFrames = mStateFrames + 1;
-            mCellPositions[0].mUnk_00 = mCellPositions[0].mUnk_00 - 0x20000;
-            mCellPositions[1].mUnk_00 = mCellPositions[1].mUnk_00 + 0x20000;
+            mCellPositions[0].mX = mCellPositions[0].mX - 0x20000;
+            mCellPositions[1].mX = mCellPositions[1].mX + 0x20000;
             slideInFrames = mStateFrames;
             if (slideInFrames != 8) {
                 return;
@@ -80,8 +80,8 @@ void MessageBanner::UpdateDefaultKind() {
             return;
         case 4:
             mStateFrames = mStateFrames + 1;
-            mCellPositions[0].mUnk_00 = mCellPositions[0].mUnk_00 - 0x20000;
-            mCellPositions[1].mUnk_00 = mCellPositions[1].mUnk_00 + 0x20000;
+            mCellPositions[0].mX = mCellPositions[0].mX - 0x20000;
+            mCellPositions[1].mX = mCellPositions[1].mX + 0x20000;
             slideOutFrames = mStateFrames;
             if (slideOutFrames != 8) {
                 return;
@@ -93,8 +93,8 @@ void MessageBanner::UpdateDefaultKind() {
             raiseFrames = mStateFrames;
             if (raiseFrames < 0xa) {
                 mStateFrames = raiseFrames + 1;
-                mCellPositions[2].mUnk_04 = mCellPositions[2].mUnk_04 - 0x4000;
-                mCellPositions[3].mUnk_04 = mCellPositions[3].mUnk_04 + 0x4000;
+                mCellPositions[2].mY = mCellPositions[2].mY - 0x4000;
+                mCellPositions[3].mY = mCellPositions[3].mY + 0x4000;
             }
             doneFrames = mStateFrames;
             if (doneFrames != 0xa) {

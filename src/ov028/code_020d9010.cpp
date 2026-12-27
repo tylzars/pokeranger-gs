@@ -95,8 +95,8 @@ void CDemoTitleState::func_v0(CDemoContext *param_1) {
     CDemoColorFilter *v1;
 
     a1->mUnk_1dc = 0x3f;
-    a1->mUnk_04.mUnk_04.mPos.mUnk_00 = 0x80000;
-    a1->mUnk_04.mUnk_04.mPos.mUnk_04 = 0x60000;
+    a1->mUnk_04.mUnk_04.mPos.mX = 0x80000;
+    a1->mUnk_04.mUnk_04.mPos.mY = 0x60000;
     a1->mUnk_178->func_ov028_020da4c4();
     a1->mUnk_16c.mUnk_00 = (a1->mUnk_16c.mUnk_00 | 5) & ~2;
     a1->mUnk_1c8 = a1->mUnk_1c8 | 4;

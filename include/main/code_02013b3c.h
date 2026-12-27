@@ -146,7 +146,7 @@ public:
     virtual void Draw();
     virtual void NopMenuComponent();
     virtual void ArrangeText();
-    virtual BOOL Contains(struct Unk020031ac *a1);
+    virtual BOOL Contains(struct Vec2 *a1);
     virtual void OnHit(s32 a1, s32 a2) = 0;
 
     /* 04 */ s32 mVisible;
@@ -390,7 +390,7 @@ public:
     u8 *GetLabelChar(s32 a1, s32 a2, const void *a3, s32 a4);
     void ClearLabelArea(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
     s32 GetRepeatedButtonId();
-    s32 FindButtonIdAt(class Unk020031ac *a1, s32 a2);
+    s32 FindButtonIdAt(class Vec2 *a1, s32 a2);
     void SetButtonPosition(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 GetButtonX(s32 a1, s32 a2);
     s32 GetButtonY(s32 a1, s32 a2);
@@ -418,7 +418,7 @@ public:
     void StartBgScroll(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     BOOL IsScrollListEnabled();
     void ResetPressedId();
-    struct Unk020031ac *GetScrollRowToRedraw();
+    struct Vec2 *GetScrollRowToRedraw();
     void UpdateMenusAndBgScrolls(s32 a1);
     void AdvanceMoves();
     void UpdateBgScrolls();

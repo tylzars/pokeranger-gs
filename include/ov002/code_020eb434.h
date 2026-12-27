@@ -3,4 +3,4 @@
 #include "types.h"
 
 struct CFieldActorManage;
-struct Unk020031ac;
+struct Vec2;

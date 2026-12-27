@@ -79,12 +79,12 @@ void CEnvEffectEventSign::Setup(void *a1) {
     SetRectAndPivot(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mWidth, p1->mUnk_10->mHeight, ENV_PIVOT_CENTER);
     mParamRecord = p1->mUnk_10;
     mAnimRecord = p1->mUnk_14;
-    mTimer = mParamRecord->mUnk_06;
+    mTimer = mParamRecord->mDuration;
     SetEffectId(p1->mUnk_74);
     SetTexture(p1->mUnk_00, p1->mUnk_04);
     InitMaterialAndQuad(p1->mUnk_10);
-    mAnimRecord->func_020305c4(&mScaleAnim);
-    mParamRecord->func_02030ad0(&mAlphaRamp, 1);
+    mAnimRecord->InitScaleAnim(&mScaleAnim);
+    mParamRecord->InitFade(&mAlphaRamp, 1);
     mState = 0;
     mUpdateFrames = 0;
     SetFollowsCamera(TRUE);
@@ -119,7 +119,7 @@ void CEnvEffectEventSign::Advance() {
     v1 = 0;
     v2 = mParticleSprites;
     while (v1 < mParticleCount) {
-        v2->mUnk_54.func_02030e3c(0);
+        v2->mUnk_54.Advance(0);
         v1++;
         v2->mUnk_00 = v2->mUnk_54.mAlpha;
         v2++;
@@ -130,17 +130,17 @@ void CEnvEffectEventSign::Advance() {
         mState = 1;
         mUpdateFrames = 0;
     } else if (v3 == 1) {
-        mAlphaRamp.func_02030e3c(0);
+        mAlphaRamp.Advance(0);
         mMaterial.mAlpha = mAlphaRamp.mAlpha;
         BuildMaterial(&mMaterial);
         if (mUpdateFrames == 2) {
             EnvEffectParams sp8c;
             Unk020031acB sp8(*&mUnk_3c8);
-            sp8.mUnk_00 = sp8.mUnk_00;
-            sp8.mUnk_04 = sp8.mUnk_04;
+            sp8.mX = sp8.mX;
+            sp8.mY = sp8.mY;
             v7 = GetEffectId() + 2;
-            v8 = sp8.mUnk_00;
-            v4 = sp8.mUnk_04;
+            v8 = sp8.mX;
+            v4 = sp8.mY;
             sp8c.mPosition.mUnk_00 = v8;
             sp8c.mPosition.mUnk_04 = v4;
             sp8c.mEffectId = v7;
@@ -153,8 +153,8 @@ void CEnvEffectEventSign::Advance() {
             EnvEffectParams sp10;
             Unk020031acB sp0(*&mUnk_3c8);
             v12 = GetEffectId() + 1;
-            v13 = sp0.mUnk_00;
-            v14 = sp0.mUnk_04;
+            v13 = sp0.mX;
+            v14 = sp0.mY;
             sp10.mSortsByY = 0;
             sp10.mEffectId = v12;
             sp10.mPosition.mUnk_00 = v13;
@@ -199,8 +199,8 @@ void CEnvEffectEventSign::func_v3(IDrawableListener *a1) {
             BuildQuad(&mQuad, 0);
             v6 = v3->mUnk_08;
             G3_Translate(v3->mUnk_04, v6, 0);
-            v7 = mScaleAnim.mUnk_00.mUnk_10;
-            G3_Scale(mScaleAnim.mUnk_00.mUnk_0c, v7, 0x1000);
+            v7 = mScaleAnim.mValues.mScaleY;
+            G3_Scale(mScaleAnim.mValues.mScaleX, v7, 0x1000);
             MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             G3_PopMtx(1);
             v3++;
@@ -244,9 +244,9 @@ void CEnvEffectEventSign::InitParticles(s32 a1) {
     v1->mUnk_08 = 0x60 - v3 / 2;
 }
 
-s32 CEnvEffectEventSign::func_v2(s32 a1, struct Unk020031ac *a2) {
-    mUnk_3c8.mUnk_00 = a2->mUnk_00;
-    mUnk_3c8.mUnk_04 = a2->mUnk_04;
+s32 CEnvEffectEventSign::func_v2(s32 a1, struct Vec2 *a2) {
+    mUnk_3c8.mX = a2->mX;
+    mUnk_3c8.mY = a2->mY;
     CEnvEffectBase::func_v2(a1, a2);
 }
 

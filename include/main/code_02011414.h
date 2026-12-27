@@ -13,7 +13,7 @@ struct ActorAnim;
 struct Unk0200bb78;
 class CFieldCompanionState;
 struct Unk0200beb4;
-struct Unk020031ac;
+struct Vec2;
 struct Unk020136c4;
 struct Unk020a1e78;
 

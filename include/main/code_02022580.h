@@ -44,7 +44,7 @@ struct EnvEffectModelFile;
 class EnvEffectManage;
 class EnvEffectParams;
 class EnvEffectCache;
-struct Unk020305c4;
+struct EnvEffectAnimRecord;
 struct EnvEffectParamRecord;
 struct Unk0203ad40B;
 struct Unk0203b020Z;
@@ -66,33 +66,35 @@ struct Unk02026a44;
 struct MassEmitterRow;
 struct MassEmitterSetup;
 struct AlphaRamp;
-struct Unk02030fe4;
+struct TexAnim;
+// EnvEffectParamRecord.mAnimFlags
+#define TEX_ANIM_LOOP 2
 struct EnvEffectParamRecord {
-    void func_02030ad0(struct AlphaRamp *a1, s32 a2);
-    void func_02030fe4(struct Unk02030fe4 *a1);
+    void InitFade(struct AlphaRamp *a1, s32 a2);
+    void InitTexAnim(struct TexAnim *a1);
     /* 00 */ u8 mTextureGroup;
     /* 01 */ u8 mTextureNumber;
-    /* 02 */ u8 mUnk_02;
+    /* 02 */ u8 mFrameCount;
     /* 03 */ u8 pad_03[0x1];
-    /* 04 */ u8 mUnk_04;
+    /* 04 */ u8 mAnimFlags;
     /* 05 */ u8 pad_05[0x1];
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 mUnk_08;
+    /* 06 */ u16 mDuration;
+    /* 08 */ u8 mFrameDuration;
     /* 09 */ u8 mTexS;
     /* 0a */ u8 mTexT;
     /* 0b */ u8 mWidth;
     /* 0c */ u8 mHeight;
-    /* 0d */ u8 mUnk_0d;
+    /* 0d */ u8 mFadeInKind;
     /* 0e */ u8 mAlpha;
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ u8 mUnk_10;
+    /* 0f */ u8 mFadeOutKind;
+    /* 10 */ u8 mFadeOutAlpha;
     /* 11 */ u8 mAnimIndex;
-    /* 12 */ u8 mUnk_12;
-    /* 13 */ u8 mUnk_13;
+    /* 12 */ u8 mPivotMode;
+    /* 13 */ u8 mMaxAlpha;
     /* 14 */ u8 mRed;
     /* 15 */ u8 mGreen;
     /* 16 */ u8 mBlue;
-    /* 17 */ u8 mUnk_17;
+    /* 17 */ u8 mFadeOutAnimIndex;
     /* 18 */ u8 mUnk_18;
     /* 19 */ u8 pad_19[0x5];
     /* 1e */ s16 mUnk_1e;
@@ -148,7 +150,7 @@ struct EnvEffectParamFile {
 // The second table of each pair.
 struct EnvEffectAnimFile {
     /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unk020305c4 mRecords[1];
+    /* 10 */ struct EnvEffectAnimRecord mRecords[1];
 };
 
 struct EnvEffectModelFile {
@@ -172,7 +174,7 @@ public:
     /* 02 */ u16 mEffectId;
     /* 04 */ u16 mDuration;
     /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
+    /* 08 */ u16 mHeight;
     /* 0a */ u16 mAngle;
     /* 0c */ u16 mUnk_0c;
     /* 0e */ u16 mStartDelay;
@@ -182,7 +184,7 @@ public:
     /* 18 */ s32 mSpeed;
     /* 1c */ s32 mScaleX;
     /* 20 */ s32 mScaleY;
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mEmitSpeed;
     /* 28 */ s32 mUnk_28;
     /* 2c */ BOOL mSortsByY;
     /* 30 */ s32 mDrawOrder;
@@ -194,13 +196,13 @@ public:
     /* 58 */ s32 mFlipMode;
     /* 5c */ s32 mPolygonId;
     /* 60 */ s32 mFlipFlags;
-    /* 64 */ u16 mUnk_64;
-    /* 66 */ u16 mUnk_66;
+    /* 64 */ u16 mInterval;
+    /* 66 */ u16 mIntervalSpread;
     /* 68 */ u16 mUnk_68;
     /* 6a */ u16 mUnk_6a;
     /* 6c */ u16 mInstanceIndex;
-    /* 6e */ u16 mUnk_6e;
-    /* 70 */ u16 mUnk_70;
+    /* 6e */ u16 mSpreadX;
+    /* 70 */ u16 mSpreadY;
     /* 72 */ u16 mUnk_72;
     /* 74 */ u16 mUnk_74;
     /* 76 */ u16 mColor;
@@ -241,24 +243,32 @@ struct EnvEffectQuad {
     /* 18 */ s32 mUnk_18;
 };
 
-struct Unk020305c4B {
-    s32 func_020307c4(s32 a1);
-    void func_0203068c(s32 a1);
-    s32 func_02030888();
-    s32 func_02030960();
-    /* 00 */ struct Unk0203068c mUnk_00;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+struct ScaleAnim {
+    s32 AdvanceUniform(s32 a1);
+    void AdvanceRandomly(s32 a1);
+    s32 AdvanceBoth();
+    s32 AdvanceAccelerated();
+    /* 00 */ struct ScaleAnimState mValues;
+    /* 20 */ s32 mMaxScaleX;
+    /* 24 */ s32 mMinScaleX;
+    /* 28 */ s32 mMaxScaleY;
+    /* 2c */ s32 mMinScaleY;
+    /* 30 */ s32 mAccelerationY;
+    /* 34 */ s32 mSpeedY;
+    /* 38 */ s32 mMaxSpeed;
+    /* 3c */ s32 mMaxSpeedY;
 };
 
+// AlphaRamp.mMode
+#define ALPHA_RAMP_HOLD 0
+#define ALPHA_RAMP_RISE 1
+#define ALPHA_RAMP_FALL 2
+#define ALPHA_RAMP_PULSE_START_RISING 3
+#define ALPHA_RAMP_PULSE_START_FALLING 4
+#define ALPHA_RAMP_PULSE_RISING 5
+#define ALPHA_RAMP_PULSE_FALLING 6
 struct AlphaRamp {
-    s32 func_02030e3c(s32 a1);
+    s32 Advance(s32 a1);
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mMode;
     /* 2 */ u16 mUnk_02;
@@ -268,7 +278,7 @@ struct AlphaRamp {
     /* a */ s16 mLevelPerFrame;
 };
 
-struct Unk0202ed8c;
+struct LevelRamp;
 // SetRectAndPivot pivotMode: the pivot height
 #define ENV_PIVOT_CENTER 0
 #define ENV_PIVOT_BOTTOM 1
@@ -285,7 +295,7 @@ public:
     void SetRectAndPivot(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5);
     CEnvEffectBase();
     virtual ~CEnvEffectBase();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual s32 GetEffectId();
     virtual void SetEffectId(s32 a1);
@@ -293,8 +303,8 @@ public:
     virtual void Setup(void *a1);
     virtual void Update(u32 a1);
     virtual void Release();
-    virtual void SetPosition(struct Unk020031ac *a1, s32 a2);
-    virtual void SetScale(struct Unk020031ac *a1, s32 a2);
+    virtual void SetPosition(struct Vec2 *a1, s32 a2);
+    virtual void SetScale(struct Vec2 *a1, s32 a2);
     virtual void SetAlpha(s32 a1, s32 a2);
     virtual void SetAngle(s32 a1, s32 a2);
     virtual void SetAngleX(s32 a1);
@@ -312,8 +322,8 @@ public:
     virtual void SetColor(s32 a1, s32 a2, s32 a3);
     void BuildMaterial(struct EnvEffectMaterial *a1);
     void InitQuad(struct EnvEffectQuad *a1, s32 a2);
-    s32 func_0202e4d0(struct Unk0203068c *a1);
-    s32 func_0202e6f0(struct Unk0202ed8c *a1, s32 a2);
+    s32 AdvanceScaleAnim(struct ScaleAnimState *a1);
+    s32 AdvanceLevelRamp(struct LevelRamp *a1, s32 a2);
 
     /* 0c */ BOOL mIsDone;
     /* 10 */ BOOL mVisible;
@@ -458,9 +468,9 @@ public:
     void SetEffectRunning(s32 a1, s32 a2, s32 a3);
     void SetEffectParams(s32 a1, u32 a2, class EnvEffectParams *a3);
     void SetEffectPosition(s32 a1, void *a2, s32 a3);
-    void SetEffectScale(s32 a1, struct Unk020031ac *a2, s32 a3);
-    void SetSpawnPoints(struct Unk020031ac a1, struct Unk020031ac a2);
-    void SpawnBetween(s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4);
+    void SetEffectScale(s32 a1, struct Vec2 *a2, s32 a3);
+    void SetSpawnPoints(struct Vec2 a1, struct Vec2 a2);
+    void SpawnBetween(s32 a1, struct Vec2 a2, struct Vec2 a3, s32 a4);
     void SetEffectColor(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     void LoadMapEffects(Unk0203f4a8 *a1);
     s32 AddEffectInstance(s32 a1, s32 a2);
@@ -546,11 +556,11 @@ public:
     /* 0f0 */ s32 mState;
     /* 0f4 */ s32 mUpdateFrames;
     /* 0f8 */ struct EnvEffectParamRecord *mParamRecord;
-    /* 0fc */ struct Unk020305c4 *mAnimRecord;
+    /* 0fc */ struct EnvEffectAnimRecord *mAnimRecord;
     /* 100 */ s32 mUnk_100;
     /* 104 */ struct EnvEffectParamRecord *mParamRecords[4];
-    /* 114 */ struct Unk020305c4 *mAnimRecords[4];
-    /* 124 */ struct Unk020305c4B mScaleAnim;
+    /* 114 */ struct EnvEffectAnimRecord *mAnimRecords[4];
+    /* 124 */ struct ScaleAnim mScaleAnim;
     /* 164 */ struct AlphaRamp mAlphaRamp;
     /* 170 */ BOOL mIsPlaced;
     /* 174 */ s32 mParticleCount;
@@ -576,7 +586,7 @@ public:
     /* 27c */ struct EnvEffectMaterial mMaterials[5];
     /* 330 */ struct EnvEffectQuad mQuads[5];
     /* 3bc */ struct AlphaRamp mFade;
-    /* 3c8 */ struct Unk020031ac mUnk_3c8;
+    /* 3c8 */ struct Vec2 mUnk_3c8;
 };
 
 struct Unk0203f478;

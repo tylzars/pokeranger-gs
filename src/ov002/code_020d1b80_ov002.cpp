@@ -351,12 +351,12 @@ Unk0203f4a8 *CFieldContext::func_v31() {
     return &mUnk_04;
 }
 
-static inline void func_ov002_020d31d4_inline_j(struct Unk020031ac a0) {
+static inline void func_ov002_020d31d4_inline_j(struct Vec2 a0) {
     Unk020bd320A *p;
 
     p = data_020bd32c.func_0205c3a4_inline();
-    p->mUnk_24.mUnk_00 = a0.mUnk_00;
-    p->mUnk_24.mUnk_04 = a0.mUnk_04;
+    p->mUnk_24.mX = a0.mX;
+    p->mUnk_24.mY = a0.mY;
 }
 
 void CFieldScene::InitData(Unk02113de0 *a1, s32 a2) {
@@ -379,8 +379,8 @@ void CFieldScene::InitData(Unk02113de0 *a1, s32 a2) {
     v3->mUnk_1f18 = 0;
     v3->mUnk_1f1c = 0;
     v1->mUnk_59 = -1;
-    v1->mUnk_5a = mUnk_14->func_v11(-1)->GetPosition()->mUnk_00 >> 0xc;
-    v1->mUnk_5c = mUnk_14->func_v11(-1)->GetPosition()->mUnk_04 >> 0xc;
+    v1->mUnk_5a = mUnk_14->func_v11(-1)->GetPosition()->mX >> 0xc;
+    v1->mUnk_5c = mUnk_14->func_v11(-1)->GetPosition()->mY >> 0xc;
     mUnk_14->func_v9(v1);
     gBinaryFileLoadManage->SetAsync(1, "FieldScene.cpp", 0x2b5, __FUNCTION__);
 }
@@ -448,12 +448,12 @@ s32 CFieldScene::func_v2() {
     return r;
 }
 
-static inline void func_ov002_020d31d4_inline(struct Unk020031ac a0) {
+static inline void func_ov002_020d31d4_inline(struct Vec2 a0) {
     Unk020bd320A *p;
 
     p = data_020bd32c.func_0205c3a4_inline();
-    p->mUnk_24.mUnk_00 = a0.mUnk_00;
-    p->mUnk_24.mUnk_04 = a0.mUnk_04;
+    p->mUnk_24.mX = a0.mX;
+    p->mUnk_24.mY = a0.mY;
 }
 
 s32 CFieldScene::func_ov002_020d337c(CFieldContext *a1, CCommuDataManager *a2) {
@@ -638,7 +638,7 @@ void UnkStruct_020d3894::func_ov002_020d37a8() {
     func_ov002_020d3bc8();
 }
 
-void UnkStruct_020d3894::func_ov002_020d3800(const struct Unk020031ac &a1, s32 a2) {
+void UnkStruct_020d3894::func_ov002_020d3800(const struct Vec2 &a1, s32 a2) {
     s32 v1;
     s32 v2;
 
@@ -647,17 +647,17 @@ void UnkStruct_020d3894::func_ov002_020d3800(const struct Unk020031ac &a1, s32 a
     mUnk_34 = a2;
     if (a2 == 0) {
         func_ov002_020d3a54(a1);
-        mUnk_18.mUnk_00 = a1.mUnk_00;
-        mUnk_18.mUnk_04 = a1.mUnk_04;
+        mUnk_18.mX = a1.mX;
+        mUnk_18.mY = a1.mY;
         return;
     }
-    mUnk_20 = a1.mUnk_00;
-    mUnk_24 = a1.mUnk_04;
-    mUnk_18.mUnk_00 = mUnk_70.mUnk_00;
-    v1 = mUnk_70.mUnk_04;
-    mUnk_18.mUnk_04 = v1;
+    mUnk_20 = a1.mX;
+    mUnk_24 = a1.mY;
+    mUnk_18.mX = mUnk_70.mX;
+    v1 = mUnk_70.mY;
+    mUnk_18.mY = v1;
     v2 = mUnk_24 - v1;
-    mUnk_28 = (mUnk_20 - mUnk_18.mUnk_00) / a2;
+    mUnk_28 = (mUnk_20 - mUnk_18.mX) / a2;
     mUnk_2c = v2 / a2;
 }
 
@@ -675,7 +675,7 @@ void UnkStruct_020d3894::func_ov002_020d3894(s32 a1) {
     s32 v2;
     s32 v3;
     s32 v4;
-    Unk020031ac *v7;
+    Vec2 *v7;
     s32 v11;
     u16 v12;
     u16 v13;
@@ -683,26 +683,26 @@ void UnkStruct_020d3894::func_ov002_020d3894(s32 a1) {
     s32 v15;
 
     if (mUnk_14) {
-        Unk020031ac *q = &mUnk_40;
-        v3 = mUnk_38 - mUnk_40.mUnk_00;
-        v4 = mUnk_3c - mUnk_40.mUnk_04;
-        func_ov002_020d3894_approach(&q->mUnk_00, v3, mUnk_38, mUnk_48);
-        func_ov002_020d3894_approach(&q->mUnk_04, v4, mUnk_3c, mUnk_48);
+        Vec2 *q = &mUnk_40;
+        v3 = mUnk_38 - mUnk_40.mX;
+        v4 = mUnk_3c - mUnk_40.mY;
+        func_ov002_020d3894_approach(&q->mX, v3, mUnk_38, mUnk_48);
+        func_ov002_020d3894_approach(&q->mY, v4, mUnk_3c, mUnk_48);
         v7 = mUnk_14->GetPosition();
-        s32 x = v7->mUnk_00 + mUnk_40.mUnk_00;
-        s32 y = v7->mUnk_04 + mUnk_40.mUnk_04;
-        mUnk_18.mUnk_00 = x;
-        mUnk_18.mUnk_04 = y;
+        s32 x = v7->mX + mUnk_40.mX;
+        s32 y = v7->mY + mUnk_40.mY;
+        mUnk_18.mX = x;
+        mUnk_18.mY = y;
     } else if (mUnk_34 != 0) {
         v1 = mUnk_30 + a1;
         mUnk_30 = v1;
         if (v1 >= mUnk_34) {
             mUnk_34 = 0;
-            mUnk_18.mUnk_00 = mUnk_20;
-            mUnk_18.mUnk_04 = mUnk_24;
+            mUnk_18.mX = mUnk_20;
+            mUnk_18.mY = mUnk_24;
         } else {
-            mUnk_18.mUnk_00 = mUnk_28 * a1 + mUnk_18.mUnk_00;
-            mUnk_18.mUnk_04 = mUnk_2c * a1 + mUnk_18.mUnk_04;
+            mUnk_18.mX = mUnk_28 * a1 + mUnk_18.mX;
+            mUnk_18.mY = mUnk_2c * a1 + mUnk_18.mY;
         }
     }
     func_ov002_020d3a54(mUnk_18);

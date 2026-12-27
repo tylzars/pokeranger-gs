@@ -6,7 +6,7 @@
 #include "main/code_02011414.h"
 #include "main/code_02012314.h"
 
-Unk020031ac;
+Vec2;
 class CActorEffect;
 
 struct Unk020524c8C;
@@ -22,18 +22,18 @@ public:
     virtual void func_v6();
     virtual s32 func_v7();
     virtual s32 func_v8(s32 a1);
-    s32 func_02052910(Unk020031ac *a1, s32 a2);
-    void func_02052988(Unk020031ac *a1);
+    s32 func_02052910(Vec2 *a1, s32 a2);
+    void func_02052988(Vec2 *a1);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk020031ac *mUnk_18;
+    /* 18 */ struct Vec2 *mUnk_18;
     /* 1c */ s32 *mUnk_1c;
     /* 20 */ struct Unk020524c8C *mUnk_20;
-    /* 24 */ struct Unk020031ac *mUnk_24;
+    /* 24 */ struct Vec2 *mUnk_24;
     /* 28 */ u8 pad_28[0x8];
 };
 

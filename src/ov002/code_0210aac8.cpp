@@ -210,8 +210,8 @@ void CCommuField::LoadResource() {
         b.mUnk_00_a[i].mUnk_00 = 1;
         s32 x = GetPlayerState(i)->mPosition[0] << 12;
         s32 y = GetPlayerState(i)->mPosition[1] << 12;
-        b.mUnk_00_a[i].mUnk_08.mUnk_00 = x;
-        b.mUnk_00_a[i].mUnk_08.mUnk_04 = y;
+        b.mUnk_00_a[i].mUnk_08.mX = x;
+        b.mUnk_00_a[i].mUnk_08.mY = y;
         b.mUnk_00_a[i].mUnk_04 = GetPlayer(i)->mPokemonId;
     }
     if ((data_ov002_0212c264 & 1) == 0) {

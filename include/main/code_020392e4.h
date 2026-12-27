@@ -6,6 +6,6 @@
 class CEnvEffMassEmitter;
 struct MassEmitterParticle;
 struct MassEmitterSprite;
-struct Unk0209bdb8;
+struct AlphaRampPreset;
 
-extern const struct Unk0209bdb8 gMassEmitterFastFadeRamp;
+extern const struct AlphaRampPreset gMassEmitterFastFadeRamp;

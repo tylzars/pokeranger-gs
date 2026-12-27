@@ -91,8 +91,8 @@ void CFieldTargetObjectTreasureBox::func_v2(s32 a1) {
     func_v30(a1);
 }
 
-static inline void setArea020f4380(struct UnkS32x4 *area, s32 *depth, const struct Unk020f4380 &box, s32 d) {
-    *(struct Unk020f4380 *) area = box;
+static inline void setArea020f4380(struct UnkS32x4 *area, s32 *depth, const struct RectS32 &box, s32 d) {
+    *(struct RectS32 *) area = box;
     *depth = d;
 }
 s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
@@ -122,7 +122,7 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
             }
             break;
     }
-    struct Unk020f4380 box;
+    struct RectS32 box;
     struct Unk0205f2b4 *size = mUnk_920;
     s32 w;
     s32 h;
@@ -131,18 +131,18 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     struct Unk0205f2b4 *s2;
     h = size->mUnk_11 << 0xc;
     w = size->mUnk_10 << 0xc;
-    y = GetPosition()->mUnk_04 + (size->mUnk_0f << 0xc) - (size->mUnk_11 << 0xc) / 2;
+    y = GetPosition()->mY + (size->mUnk_0f << 0xc) - (size->mUnk_11 << 0xc) / 2;
     s2 = mUnk_920;
-    x = GetPosition()->mUnk_00 + (s2->mUnk_0e << 0xc) - (s2->mUnk_10 << 0xc) / 2;
+    x = GetPosition()->mX + (s2->mUnk_0e << 0xc) - (s2->mUnk_10 << 0xc) / 2;
     box.x = x;
     box.y = y;
     box.w = w;
     box.h = h;
     setArea020f4380(&mUnk_818.mUnk_08, &mUnk_818.mUnk_1c, box, s2->mUnk_0d);
     setArea020f4380(&mUnk_838.mUnk_08, &mUnk_838.mUnk_1c, box, mUnk_920->mUnk_0d);
-    struct Unk020031ac pos = data_ov002_021260e0->mUnk_b0.mUnk_70;
-    if (AbsValue(pos.mUnk_00 - GetPosition()->mUnk_00) < 0xc0000) {
-        if (AbsValue(pos.mUnk_04 - GetPosition()->mUnk_04) < 0xa0000) {
+    struct Vec2 pos = data_ov002_021260e0->mUnk_b0.mUnk_70;
+    if (AbsValue(pos.mX - GetPosition()->mX) < 0xc0000) {
+        if (AbsValue(pos.mY - GetPosition()->mY) < 0xa0000) {
             data_ov002_021298b0.func_ov002_020ec880(&mUnk_804, 1);
         }
     }
@@ -456,9 +456,9 @@ s32 CFieldTargetObjectTreasureBox::func_v52() {
     }
 }
 
-static inline void func_ov002_020f4d20_inline(Unk020031ac &a, const Unk020031ac &b) {
-    a.mUnk_00 -= b.mUnk_00;
-    a.mUnk_04 -= b.mUnk_04;
+static inline void func_ov002_020f4d20_inline(Vec2 &a, const Vec2 &b) {
+    a.mX -= b.mX;
+    a.mY -= b.mY;
 }
 
 static inline BOOL func_ov002_020f4d20_inline2() {
@@ -492,9 +492,9 @@ s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
             s32 j = (i + g) % f;
             CActor *k = e->GetActorTwin(j);
             if (k != NULL && k->mEnabled) {
-                Unk020031ac l = *k->GetPosition();
+                Vec2 l = *k->GetPosition();
                 func_ov002_020f4d20_inline(l, *GetPosition());
-                if (ComputeApproxLength(l.mUnk_00, l.mUnk_04) <= 0xc000) {
+                if (ComputeApproxLength(l.mX, l.mY) <= 0xc000) {
                     c = k;
                     mUnk_92c = 1;
                     if (a->GetPlayerMode((u8) j) != 1) {
@@ -504,16 +504,16 @@ s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
             }
         }
     } else {
-        Unk020031ac l = *b->func_v11(-1)->GetPosition();
+        Vec2 l = *b->func_v11(-1)->GetPosition();
         func_ov002_020f4d20_inline(l, *GetPosition());
-        if (ComputeApproxLength(l.mUnk_00, l.mUnk_04) <= 0xc000) {
+        if (ComputeApproxLength(l.mX, l.mY) <= 0xc000) {
             mUnk_92c = 1;
         } else {
             CActor *k = b->func_v13(-1)->mUnk_04[0];
             if (k != NULL && k->mEnabled) {
-                Unk020031ac m = *k->GetPosition();
+                Vec2 m = *k->GetPosition();
                 func_ov002_020f4d20_inline(m, *GetPosition());
-                if (ComputeApproxLength(m.mUnk_00, m.mUnk_04) <= 0xc000) {
+                if (ComputeApproxLength(m.mX, m.mY) <= 0xc000) {
                     mUnk_92c = 1;
                 }
             }

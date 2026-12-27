@@ -270,19 +270,19 @@ s32 CSkyGamePlayerControl::func_ov003_02118410() {
     v1 = gTouchInput.GetTouchPanel();
     if (v1->mDown != 0) {
         v2 = mUnk_04;
-        Unk020031ac pos __attribute__((aligned(4))) = *v2->GetPosition();
+        Vec2 pos __attribute__((aligned(4))) = *v2->GetPosition();
         y = v1->mY << 0xc;
         x = v1->mX << 0xc;
-        dx = x - pos.mUnk_00;
-        dy = y - pos.mUnk_04;
+        dx = x - pos.mX;
+        dy = y - pos.mY;
         if ((dx < 0 ? -dx : dx) >= 0x8000 || (dy < 0 ? -dy : dy) >= 0x8000) {
             mUnk_0c = x;
             mUnk_10 = y;
             mUnk_28 = FX_Atan2Idx(dy, dx);
             return 1;
         }
-        mUnk_0c = pos.mUnk_00;
-        mUnk_10 = pos.mUnk_04;
+        mUnk_0c = pos.mX;
+        mUnk_10 = pos.mY;
         mUnk_30 = 0;
     }
     return 0;
@@ -293,19 +293,19 @@ s32 CSkyGamePlayerControl::func_ov003_021184d4() {
 
     v1 = gKeyInput.GetPadKey()->mDown & 0xf0;
     if (v1 != 0) {
-        Unk020031ac pos = *mUnk_04->GetPosition();
-        Unk020031ac to = *mUnk_04->GetPosition();
+        Vec2 pos = *mUnk_04->GetPosition();
+        Vec2 to = *mUnk_04->GetPosition();
         if ((v1 & 0x10) != 0) {
-            to.mUnk_00 += 0xa000;
+            to.mX += 0xa000;
         } else if ((v1 & 0x20) != 0) {
-            to.mUnk_00 -= 0xa000;
+            to.mX -= 0xa000;
         }
         if ((v1 & 0x80) != 0) {
-            to.mUnk_04 += 0xa000;
+            to.mY += 0xa000;
         } else if ((v1 & 0x40) != 0) {
-            to.mUnk_04 -= 0xa000;
+            to.mY -= 0xa000;
         }
-        mUnk_28 = FX_Atan2Idx(to.mUnk_04 - pos.mUnk_04, to.mUnk_00 - pos.mUnk_00);
+        mUnk_28 = FX_Atan2Idx(to.mY - pos.mY, to.mX - pos.mX);
         return 1;
     }
     return 0;

@@ -51,6 +51,6 @@ public:
     /* 928 */ s32 mUnk_928;
     /* 92c */ s32 mUnk_92c;
     /* 930 */ u8 pad_930[0x4];
-    /* 934 */ struct Unk020031ac mUnk_934;
+    /* 934 */ struct Vec2 mUnk_934;
     /* 93c */ s32 mUnk_93c;
 };

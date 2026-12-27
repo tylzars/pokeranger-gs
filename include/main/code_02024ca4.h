@@ -5,9 +5,9 @@
 struct EnvEffectModelFile;
 struct EnvEffectParamRecord;
 class CTexture;
-struct Unk020305c4;
+struct EnvEffectAnimRecord;
 struct TexturePalette;
-struct Unk020031ac;
+struct Vec2;
 
 // The block of CEnvEffectStormEdge.
 struct StormEdgeSetup {
@@ -30,7 +30,7 @@ struct AvalancheSetup {
     /* 0c */ s32 mY;
     /* 10 */ u8 pad_10[0x1c];
     /* 2c */ struct EnvEffectParamRecord *mParamRecords[4];
-    /* 3c */ struct Unk020305c4 *mAnimRecords[4];
+    /* 3c */ struct EnvEffectAnimRecord *mAnimRecords[4];
     /* 4c */ u8 pad_4c[0x4];
     /* 50 */ CTexture *mTextures[4];
     /* 60 */ struct TexturePalette *mTexturePalettes[4];

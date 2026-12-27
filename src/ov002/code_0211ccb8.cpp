@@ -105,13 +105,13 @@ s32 func_ov002_0211cd68(void) {
     return v1 != 0 ? v1->mUnk_21b4 : 0;
 }
 
-s32 func_ov002_0211cd88(struct Unk020031ac *a0) {
+s32 func_ov002_0211cd88(struct Vec2 *a0) {
     s32 v1;
     s32 v2;
     CFieldContext *v3;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
+    v1 = a0->mX;
+    v2 = a0->mY;
     v3 = data_ov002_021260e0;
     if (v3) {
         v3->mUnk_1f68 = v1;
@@ -302,11 +302,11 @@ s32 func_ov002_0211d054(s32 *a0) {
     return 0;
 }
 
-s32 func_ov002_0211d084(struct Unk020031ac *a0) {
-    s32 state = a0->mUnk_04;
+s32 func_ov002_0211d084(struct Vec2 *a0) {
+    s32 state = a0->mY;
     Unk020bd320A *slot = data_020bd32c.func_0205c3a4_inline();
     u8 bit = slot->mUnk_00_0;
-    s32 id = a0->mUnk_00;
+    s32 id = a0->mX;
     s32 value = state + bit * 2;
     if (state == 0) {
         slot->mUnk_30 = 0;
@@ -401,11 +401,11 @@ s32 func_ov002_0211d244(void) {
     return 1;
 }
 
-s32 func_ov002_0211d270(struct Unk020031ac *a0) {
+s32 func_ov002_0211d270(struct Vec2 *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_04;
-    data_020bd32c.func_0205c3a4_inline()->mUnk_1dfc = a0->mUnk_00;
+    v1 = a0->mY;
+    data_020bd32c.func_0205c3a4_inline()->mUnk_1dfc = a0->mX;
     data_020bd32c.func_0205c3a4_inline()->mUnk_1e00 = v1;
     return 0;
 }
@@ -606,19 +606,19 @@ s32 func_ov002_0211d6c8(void) {
     return 0;
 }
 
-u32 func_ov002_0211d6e0(struct Unk020031ac *a0) {
-    struct Unk020031ac b8;
-    struct Unk020031ac b0;
-    s32 x = a0->mUnk_00;
-    s32 y = a0->mUnk_04;
+u32 func_ov002_0211d6e0(struct Vec2 *a0) {
+    struct Vec2 b8;
+    struct Vec2 b0;
+    s32 x = a0->mX;
+    s32 y = a0->mY;
     s16 v1;
     s16 v2;
 
-    b8.mUnk_00 = x << 0xc;
-    b8.mUnk_04 = y << 0xc;
+    b8.mX = x << 0xc;
+    b8.mY = y << 0xc;
     WorldToScreen(&data_ov002_021260e0->mUnk_b0.mUnk_00.mPos, &b8, &b0);
-    v2 = b0.mUnk_04 >> 0xc;
-    v1 = b0.mUnk_00 >> 0xc;
+    v2 = b0.mY >> 0xc;
+    v1 = b0.mX >> 0xc;
     return (u16) v1 | ((u16) v2 << 0x10);
 }
 
@@ -670,13 +670,13 @@ void func_ov002_0211d884(s32 *a0) {
     data_020bd32c.func_0205e234(*a0);
 }
 
-s32 func_ov002_0211d89c(struct Unk020031ac *a0) {
-    data_020bd32c.func_0205e1d8(a0->mUnk_00, a0->mUnk_04);
+s32 func_ov002_0211d89c(struct Vec2 *a0) {
+    data_020bd32c.func_0205e1d8(a0->mX, a0->mY);
     return 0;
 }
 
-s32 func_ov002_0211d8b8(struct Unk020031ac *a0) {
-    data_020bd32c.func_0205e264(a0->mUnk_00, a0->mUnk_04);
+s32 func_ov002_0211d8b8(struct Vec2 *a0) {
+    data_020bd32c.func_0205e264(a0->mX, a0->mY);
     return 0;
 }
 

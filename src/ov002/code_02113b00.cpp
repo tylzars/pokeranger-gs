@@ -182,8 +182,8 @@ void CCommuWaitingRoom::LoadResource() {
         y = GetPlayerState(i)->mPosition[1];
         x <<= 12;
         y = (s32) (y << 12);
-        a.mUnk_00_a[i].mUnk_08.mUnk_00 = x;
-        a.mUnk_00_a[i].mUnk_08.mUnk_04 = y;
+        a.mUnk_00_a[i].mUnk_08.mX = x;
+        a.mUnk_00_a[i].mUnk_08.mY = y;
         a.mUnk_00_a[i].mUnk_04 = GetPlayer(i)->mPokemonId;
     }
     a.mUnk_40 = NULL;

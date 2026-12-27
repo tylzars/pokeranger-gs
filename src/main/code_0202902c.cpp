@@ -138,7 +138,7 @@ void CEnvEffectBase::Release() {
 }
 
 // Sets the draw matrix at this depth and returns the depth units taken.
-s32 CEnvEffectBase::func_v2(s32 depth, struct Unk020031ac *camera) {
+s32 CEnvEffectBase::func_v2(s32 depth, struct Vec2 *camera) {
     struct Unk02023f64 *cameraPos = (struct Unk02023f64 *) camera;
     struct Unk02023f64 position __attribute__((aligned(4)));
 

@@ -268,15 +268,15 @@ void MenuManager::QueueScreenCopy(s32 screen, s32 index) {
 s32 MenuManager::GetPressedButtonId(s32 visibleOnly) {
     CTouchPanel *touch;
     s32 componentId;
-    struct Unk020031ac point;
+    struct Vec2 point;
 
     touch = gTouchInput.GetTouchPanel();
     if (mScreens[0].mCurrentMenu == NULL) {
         return -1;
     }
     if (touch->mPressed != 0) {
-        point.mUnk_00 = touch->mX;
-        point.mUnk_04 = touch->mY;
+        point.mX = touch->mX;
+        point.mY = touch->mY;
         componentId = FindButtonIdAt(&point, visibleOnly);
         if (componentId >= 0) {
             mPressedId = componentId;
@@ -289,15 +289,15 @@ s32 MenuManager::GetPressedButtonId(s32 visibleOnly) {
 s32 MenuManager::GetRepeatedButtonId() {
     CTouchPanel *touch;
     s32 componentId;
-    struct Unk020031ac point;
+    struct Vec2 point;
 
     touch = gTouchInput.GetTouchPanel();
     if (mScreens[0].mCurrentMenu == NULL) {
         return -1;
     }
     if (touch->mRepeat != 0) {
-        point.mUnk_00 = touch->mX;
-        point.mUnk_04 = touch->mY;
+        point.mX = touch->mX;
+        point.mY = touch->mY;
         componentId = FindButtonIdAt(&point, 1);
         if (componentId >= 0 && mPressedId == componentId) {
             return componentId;
@@ -306,7 +306,7 @@ s32 MenuManager::GetRepeatedButtonId() {
     return -1;
 }
 
-s32 MenuManager::FindButtonIdAt(Unk020031ac *point, s32 visibleOnly) {
+s32 MenuManager::FindButtonIdAt(Vec2 *point, s32 visibleOnly) {
     u32 i;
     CMenuButton *button;
     s32 kind;
@@ -1121,7 +1121,7 @@ void MenuManager::ResetPressedId() {
     mPressedId = -1;
 }
 
-Unk020031ac *MenuManager::GetScrollRowToRedraw() {
+Vec2 *MenuManager::GetScrollRowToRedraw() {
     struct ScrollList *scrollList;
 
     scrollList = mScrollList;

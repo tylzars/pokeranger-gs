@@ -6,11 +6,11 @@
 
 struct EnvEffectParamRecord;
 class CEnvEffMassPrimBase;
-struct Unk020305c4B;
+struct ScaleAnim;
 struct AlphaRamp;
 struct GimickStormParticle;
 struct GimickStormSprite;
-struct Unk0209bdb8;
+struct AlphaRampPreset;
 class CEnvEffMassPrimBase;
 class CEnvEffectRain;
 class CEnvEffectGimickStorm;
@@ -20,7 +20,7 @@ struct GimickStormParticle {
     /* 00 */ BOOL mPresent;
     /* 04 */ u8 pad_04[0x4];
     /* 08 */ struct AlphaRamp mFade;
-    /* 14 */ struct Unk020305c4B mScaleAnim;
+    /* 14 */ struct ScaleAnim mScaleAnim;
 };
 
 struct GimickStormSprite {
@@ -36,4 +36,4 @@ struct GimickStormSprite {
     /* 20 */ s32 mVelocityY;
 };
 
-extern const struct Unk0209bdb8 gGimickStormFadeInRamp;
+extern const struct AlphaRampPreset gGimickStormFadeInRamp;

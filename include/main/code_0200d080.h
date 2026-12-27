@@ -8,7 +8,7 @@ struct Camera {
     void SetAngle(u16 a1);
     ~Camera() {}
 
-    /* 00 */ struct Unk020031ac mPos;
+    /* 00 */ struct Vec2 mPos;
     /* 08 */ s32 mSin;
     /* 0c */ s32 mCos;
     /* 10 */ u16 mAngle;

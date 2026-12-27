@@ -49,9 +49,9 @@ void CFieldTargetObjectMagmaFloor::func_ov002_020f3998(CFieldContext *a1) {
     func_ov002_020f39b0(a1);
 }
 
-static inline s32 in39b0(Unk020031ac *p, struct Unk020f4380 *r) {
-    if (p->mUnk_00 >= r->x && p->mUnk_00 < r->x + r->w) {
-        if (p->mUnk_04 >= r->y && p->mUnk_04 < r->y + r->h) {
+static inline s32 in39b0(Vec2 *p, struct RectS32 *r) {
+    if (p->mX >= r->x && p->mX < r->x + r->w) {
+        if (p->mY >= r->y && p->mY < r->y + r->h) {
             return 1;
         }
     }
@@ -59,7 +59,7 @@ static inline s32 in39b0(Unk020031ac *p, struct Unk020f4380 *r) {
 }
 s32 CFieldTargetObjectMagmaFloor::func_ov002_020f39b0(CFieldContext *a1) {
     CFieldPlayer *v1;
-    Unk020031ac *v2;
+    Vec2 *v2;
     s32 v3;
     s32 v5;
 
@@ -68,15 +68,15 @@ s32 CFieldTargetObjectMagmaFloor::func_ov002_020f39b0(CFieldContext *a1) {
         return 0;
     }
     v2 = v1->GetPosition();
-    if (in39b0(v2, (struct Unk020f4380 *) &mUnk_818.mUnk_08)) {
-        Unk020031ac pos = *v1->GetPosition();
-        Unk020031ac *own = GetPosition();
-        pos.mUnk_00 -= own->mUnk_00;
-        pos.mUnk_04 -= own->mUnk_04;
-        if (pos.mUnk_00 == 0 && pos.mUnk_04 == 0) {
-            pos.mUnk_00 = -0x1000;
+    if (in39b0(v2, (struct RectS32 *) &mUnk_818.mUnk_08)) {
+        Vec2 pos = *v1->GetPosition();
+        Vec2 *own = GetPosition();
+        pos.mX -= own->mX;
+        pos.mY -= own->mY;
+        if (pos.mX == 0 && pos.mY == 0) {
+            pos.mX = -0x1000;
         }
-        if (v1->func_v34(pos.mUnk_00, pos.mUnk_04, 0x14, mUnk_864, 0x1e, 0x10) != 0) {
+        if (v1->func_v34(pos.mX, pos.mY, 0x14, mUnk_864, 0x1e, 0x10) != 0) {
             func_ov002_020ee218(0x1d);
         }
         return 1;

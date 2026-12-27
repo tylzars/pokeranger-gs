@@ -458,7 +458,7 @@ void CDemoLargeBmpMap::func_ov028_020d65e0(s32 a1, s32 a2) {
     func_ov028_020d6bec(v18 / 0x20, v4 / 0x20, 0);
 }
 
-s32 CDemoLargeBmpMap::func_v2(s32 a1, struct Unk020031ac *a2) {
+s32 CDemoLargeBmpMap::func_v2(s32 a1, struct Vec2 *a2) {
     mUnk_e1f4 = a1 + (mUnk_e1f0 = 5);
     for (s32 i = 0; (u32) i < 160; i++) {
         if (mUnk_e19c[i >> 5] & (1 << (i & 0x1f))) {
@@ -610,11 +610,11 @@ void CDemoLargeBmpMap::func_ov028_020d6c9c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     func_ov028_020d65e0(a2 - 0xa0, a3 - 0x100);
 }
 
-void CDemoLargeBmpMap::func_ov028_020d6cb0(struct Unk020031ac *a1) {
-    Unk020031ac rp = *a1;
-    rp.mUnk_00 -= 0xa0000;
-    rp.mUnk_04 -= 0x100000;
-    func_ov028_020d6ce4(rp.mUnk_00 >> 0xc, rp.mUnk_04 >> 0xc, rp.mUnk_04);
+void CDemoLargeBmpMap::func_ov028_020d6cb0(struct Vec2 *a1) {
+    Vec2 rp = *a1;
+    rp.mX -= 0xa0000;
+    rp.mY -= 0x100000;
+    func_ov028_020d6ce4(rp.mX >> 0xc, rp.mY >> 0xc, rp.mY);
 }
 
 void CDemoLargeBmpMap::func_ov028_020d6ce4(s32 a1, s32 a2, s32 a3) {
@@ -647,23 +647,23 @@ CDemoLargeBmpMapLayerPlane::CDemoLargeBmpMapLayerPlane() {}
 
 CDemoLargeBmpMapLayerPlane::~CDemoLargeBmpMapLayerPlane() {}
 
-s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020031ac *a2) {
+s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct Vec2 *a2) {
     struct Camera *p2 = (struct Camera *) a2;
     u8 spc[48];
 
-    Unk020031ac rp = *&p2->mPos;
-    rp.mUnk_00 -= 0x80000;
-    rp.mUnk_04 -= 0x60000;
+    Vec2 rp = *&p2->mPos;
+    rp.mX -= 0x80000;
+    rp.mY -= 0x60000;
     MTX_Identity43_(&mUnk_d130);
     if (p2->mAngle != 0) {
         MTX_RotZ43_(spc, p2->mSin, p2->mCos);
         TranslateApplyMatrix4x3(&mUnk_d130, &mUnk_d130, 0x80000, 0x60000, 0);
         MTX_Concat43((const MtxFx43 *) spc, &mUnk_d130, &mUnk_d130);
-        TranslateApplyMatrix4x3(&mUnk_d130, &mUnk_d130, -((rp.mUnk_00 >> 0xc) % 0x140 + 0x80 << 0xc),
-                                -((rp.mUnk_04 >> 0xc) % 0x200 + 0x60 << 0xc), a1 + 1);
+        TranslateApplyMatrix4x3(&mUnk_d130, &mUnk_d130, -((rp.mX >> 0xc) % 0x140 + 0x80 << 0xc),
+                                -((rp.mY >> 0xc) % 0x200 + 0x60 << 0xc), a1 + 1);
     } else {
-        TranslateApplyMatrix4x3(&mUnk_d130, &mUnk_d130, -((rp.mUnk_00 >> 0xc) % 0x140 << 0xc),
-                                -((rp.mUnk_04 >> 0xc) % 0x200 << 0xc), a1 + 1);
+        TranslateApplyMatrix4x3(&mUnk_d130, &mUnk_d130, -((rp.mX >> 0xc) % 0x140 << 0xc),
+                                -((rp.mY >> 0xc) % 0x200 << 0xc), a1 + 1);
     }
     MTX_ScaleApply43(&mUnk_d130, &mUnk_d130, 0x1000000, 0x1000000, 0x1000);
     WriteCommandListMultMtx43(&mUnk_c700, (s32) &mUnk_d130);

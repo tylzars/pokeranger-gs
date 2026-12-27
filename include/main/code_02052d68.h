@@ -16,7 +16,7 @@ class CPokemonSkill;
 class CActorEffectPokemonSkill;
 
 struct ActorData;
-struct Unk020031ac;
+struct Vec2;
 struct CPokemonSkillScriptManage {
     CPokemonSkillScriptManage();
     virtual ~CPokemonSkillScriptManage();
@@ -55,13 +55,13 @@ public:
     CPokemonSkill();
     s32 func_02053fac();
     void func_02054900(s32 a1);
-    void func_02054710(class CActorEffectPokemonSkill *a1, struct Unk020031ac *a2);
+    void func_02054710(class CActorEffectPokemonSkill *a1, struct Vec2 *a2);
     void func_02054cbc(u16 a1);
     void func_02054830(CActorEffectPokemonSkill *a1);
     void func_02054fc4(s32 a1);
-    void func_02055154(struct Unk020031ac *a1);
-    void func_020551f0(struct Unk020031ac *a1, s32 a2, s32 a3);
-    void func_020552ac(struct Unk020031ac *a1, s32 a2, s32 a3, s32 a4);
+    void func_02055154(struct Vec2 *a1);
+    void func_020551f0(struct Vec2 *a1, s32 a2, s32 a3);
+    void func_020552ac(struct Vec2 *a1, s32 a2, s32 a3, s32 a4);
 
     void func_02054900_inline(s32 a1, u16 a2, s32 a3) {
         mUnk_42 = 1;
@@ -70,18 +70,18 @@ public:
         mUnk_40 = a3;
     }
 
-    void func_02054900_inline2(s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4) {
+    void func_02054900_inline2(s32 a1, struct Vec2 a2, struct Vec2 a3, s32 a4) {
         mUnk_42 = 2;
         mUnk_24 = a1;
-        *(struct Unk020031ac *) &mUnk_28 = a3;
-        mUnk_30h[0] = FX_Atan2Idx(a3.mUnk_04 - a2.mUnk_04, a3.mUnk_00 - a2.mUnk_00);
+        *(struct Vec2 *) &mUnk_28 = a3;
+        mUnk_30h[0] = FX_Atan2Idx(a3.mY - a2.mY, a3.mX - a2.mX);
         mUnk_40 = a4;
     }
 
-    void func_02054900_inline3(struct Unk020031ac a1, s32 a2, s32 a3, s32 a4) {
+    void func_02054900_inline3(struct Vec2 a1, s32 a2, s32 a3, s32 a4) {
         mUnk_42 = 8;
-        mUnk_24 = a1.mUnk_00;
-        mUnk_28 = a1.mUnk_04;
+        mUnk_24 = a1.mX;
+        mUnk_28 = a1.mY;
         mUnk_2c = a2;
         mUnk_30 = a3;
         mUnk_34h = a4;
@@ -90,10 +90,10 @@ public:
     virtual ~CPokemonSkill();
     virtual void func_v2(CActor *a1, s32 a2);
     virtual void func_v3(CActor *a1, s32 a2);
-    virtual void func_v4(CActor *a1, struct Unk020031ac *a2);
-    virtual void func_v5(CActor *a1, struct Unk020031ac *a2);
+    virtual void func_v4(CActor *a1, struct Vec2 *a2);
+    virtual void func_v5(CActor *a1, struct Vec2 *a2);
     virtual void func_v6(CActor *a1, s32 a2);
-    virtual void func_v7(CActor *a1, struct Unk020031ac *a2);
+    virtual void func_v7(CActor *a1, struct Vec2 *a2);
     virtual void func_v8(CActor *a1, s32 a2);
     virtual void func_v9();
     virtual s32 func_v10(s32 a1);
@@ -128,8 +128,8 @@ public:
     void func_020559c0(s32 a1, s16 a2);
     void func_02055b04(s32 a1, s32 a2, s32 a3, s32 a4, u16 a5, u16 a6);
     void func_0205651c(struct UnkU8x2 *a1);
-    s32 func_020560d4(Unk020031ac *a1);
-    s32 func_02055f40(Unk020031ac *a1);
+    s32 func_020560d4(Vec2 *a1);
+    s32 func_02055f40(Vec2 *a1);
     void func_02054710(void *a1, void *a2);
     void func_02054e98_move(s32 a, u16 b);
     void func_02055bec_move(s32 a, s32 b, s32 c, u16 d, u16 e, s32 f);
@@ -202,7 +202,7 @@ public:
     /* 070 */ u8 mUnk_70;
     /* 071 */ u8 mUnk_71;
     /* 072 */ u8 pad_72[0x2];
-    /* 074 */ struct Unk020031ac mUnk_74;
+    /* 074 */ struct Vec2 mUnk_74;
     /* 07c */ s32 mUnk_7c;
     /* 080 */ CActorEffectPokemonSkill **mUnk_80;
     /* 084 */ u8 mUnk_84;

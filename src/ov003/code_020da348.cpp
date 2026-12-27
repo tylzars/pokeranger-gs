@@ -105,7 +105,7 @@ void func_ov003_020da43c(Unkov003_020da348 *a0) {
 
 void Unkov003_020da348::func_ov003_020da4c8(s32 a1) {
     s32 v1;
-    struct Unk020031ac b0;
+    struct Vec2 b0;
 
     v1 = (mUnk_17fc & 1) != 0;
     if (v1 != 1) {
@@ -138,9 +138,9 @@ void Unkov003_020da348::func_ov003_020da4c8(s32 a1) {
             if (v4 == 1) {
                 mUnk_17fc |= 8;
                 mUnk_04.mUnk_1e8 |= 0x10;
-                mUnk_04.SetPositionXY(mUnk_1610.GetPosition()->mUnk_00, 0xc0000);
-                b0.mUnk_00 = 0x80000;
-                b0.mUnk_04 = 0x60000;
+                mUnk_04.SetPositionXY(mUnk_1610.GetPosition()->mX, 0xc0000);
+                b0.mX = 0x80000;
+                b0.mY = 0x60000;
                 mUnk_04.mHeightMotion.StartLinear(0x40000, 0, 0x2d);
                 gSoundManager.MoveSeqVolume(data_ov003_0211e538.mUnk_04->mUnk_06, 0x2d);
                 mUnk_04.mMover.StartMoveByFrames(&b0, 0x2d);
@@ -152,7 +152,7 @@ void Unkov003_020da348::func_ov003_020da4c8(s32 a1) {
             s32 v5 = (mUnk_1610.mUnk_1d8 & 1) != 0;
             if (v5 == 0) {
                 mUnk_17fc &= ~8;
-                mUnk_04.func_ov003_020db394(mUnk_1610.GetPosition()->mUnk_00, 0);
+                mUnk_04.func_ov003_020db394(mUnk_1610.GetPosition()->mX, 0);
                 mUnk_00 = 4;
             }
             break;
@@ -171,7 +171,7 @@ void Unkov003_020da348::func_ov003_020da4c8(s32 a1) {
                 s32 v8 = (mUnk_1610.mUnk_1d8 & 1) != 0;
                 if (v8 == 0) {
                     mUnk_17fc &= ~8;
-                    mUnk_04.func_ov003_020db394(mUnk_1610.GetPosition()->mUnk_00, 0);
+                    mUnk_04.func_ov003_020db394(mUnk_1610.GetPosition()->mX, 0);
                     mUnk_04.func_ov003_020db504();
                     mUnk_00 = 9;
                 }

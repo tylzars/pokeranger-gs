@@ -19,20 +19,19 @@
 
 Unkov002_020ec7a8 data_ov002_021298b0;
 
-void CFieldFollowTrail::func_ov002_020ebfe0(struct Unk020031ac *a1, struct Unk020031ac *a2, struct Unk020031ac *a3,
-                                            s32 a4, s32 a5, s32 a6) {
-    struct Unk020031ac b8;
+void CFieldFollowTrail::func_ov002_020ebfe0(struct Vec2 *a1, struct Vec2 *a2, struct Vec2 *a3, s32 a4, s32 a5, s32 a6) {
+    struct Vec2 b8;
 
     func_ov002_020ec3c4(a1, a2, &b8);
     s32 v2, v1;
-    v1 = b8.mUnk_00 - a1->mUnk_00;
-    v2 = b8.mUnk_04 - a1->mUnk_04;
+    v1 = b8.mX - a1->mX;
+    v2 = b8.mY - a1->mY;
     s32 v3 = ComputeApproxLength(v1, v2);
     if (a6 == 1 && v3 < a5) {
-        struct Unk020031ac b0 = b8;
+        struct Vec2 b0 = b8;
         func_ov002_020ec3c4(&b0, a2, &b8);
-        v1 = b8.mUnk_00 - a1->mUnk_00;
-        v2 = b8.mUnk_04 - a1->mUnk_04;
+        v1 = b8.mX - a1->mX;
+        v2 = b8.mY - a1->mY;
         v3 = ComputeApproxLength(v1, v2);
     }
     if (v3 > a5) {
@@ -45,36 +44,36 @@ void CFieldFollowTrail::func_ov002_020ebfe0(struct Unk020031ac *a1, struct Unk02
         if (y == 0 && v2 != 0) {
             y = v2;
         }
-        *&b8 = Unk020031acB(a1->mUnk_00 + x, a1->mUnk_04 + y);
+        *&b8 = Unk020031acB(a1->mX + x, a1->mY + y);
     }
-    if (a6 == 1 && ComputeApproxLength(b8.mUnk_00 - a2->mUnk_00, b8.mUnk_04 - a2->mUnk_04) < a4) {
-        s32 distX = b8.mUnk_00;
-        distX -= a1->mUnk_00;
-        s32 distY = b8.mUnk_04;
-        distY -= a1->mUnk_04;
+    if (a6 == 1 && ComputeApproxLength(b8.mX - a2->mX, b8.mY - a2->mY) < a4) {
+        s32 distX = b8.mX;
+        distX -= a1->mX;
+        s32 distY = b8.mY;
+        distY -= a1->mY;
         u16 angle = FX_Atan2Idx(distY, distX);
         u16 inv = -angle;
         s32 sin = FX_SinIdx(inv);
         s32 cos = FX_CosIdx(inv);
-        Unk020031acB d(a2->mUnk_00 - a1->mUnk_00, a2->mUnk_04 - a1->mUnk_04);
-        s32 px = FX_Mul(cos, d.mUnk_00) - FX_Mul(sin, d.mUnk_04);
-        s32 py = FX_Mul(sin, d.mUnk_00) + FX_Mul(cos, d.mUnk_04);
+        Unk020031acB d(a2->mX - a1->mX, a2->mY - a1->mY);
+        s32 px = FX_Mul(cos, d.mX) - FX_Mul(sin, d.mY);
+        s32 py = FX_Mul(sin, d.mX) + FX_Mul(cos, d.mY);
         s32 h = FX_Sqrt(FX_Mul(a4, a4) - FX_Mul(py, py));
         s32 r = px - h;
-        b8.mUnk_00 = a1->mUnk_00 + FX_Mul(r, FX_CosIdx(angle));
-        b8.mUnk_04 = a1->mUnk_04 + FX_Mul(r, FX_SinIdx(angle));
+        b8.mX = a1->mX + FX_Mul(r, FX_CosIdx(angle));
+        b8.mY = a1->mY + FX_Mul(r, FX_SinIdx(angle));
     }
-    a3->mUnk_00 = b8.mUnk_00;
-    a3->mUnk_04 = b8.mUnk_04;
+    a3->mX = b8.mX;
+    a3->mY = b8.mY;
 }
 
-static inline void func_ov002_020ec2b4_inline(CFieldFollowTrail *a0, struct Unk020031ac *p, s32 i) {
-    Unk020031ac *d = &a0->mUnk_00[i];
-    d->mUnk_00 = p->mUnk_00;
-    d->mUnk_04 = p->mUnk_04;
+static inline void func_ov002_020ec2b4_inline(CFieldFollowTrail *a0, struct Vec2 *p, s32 i) {
+    Vec2 *d = &a0->mUnk_00[i];
+    d->mX = p->mX;
+    d->mY = p->mY;
     a0->mUnk_100++;
 }
-void CFieldFollowTrail::func_ov002_020ec2b4(struct Unk020031ac *a1) {
+void CFieldFollowTrail::func_ov002_020ec2b4(struct Vec2 *a1) {
     s32 v5;
     s32 v6;
     u32 v7 __attribute__((aligned(4)));
@@ -84,18 +83,18 @@ void CFieldFollowTrail::func_ov002_020ec2b4(struct Unk020031ac *a1) {
     s32 v4;
 
     v1 = mUnk_100;
-    v2 = a1->mUnk_04 & ~0x7fff;
-    v3 = a1->mUnk_00 & ~0x7fff;
+    v2 = a1->mY & ~0x7fff;
+    v3 = a1->mX & ~0x7fff;
     if (v1 != 0) {
         v4 = mUnk_104 + v1;
         v5 = (v4 - 1) & 0x1f;
-        if (v3 == (mUnk_00[v5].mUnk_00 & ~0x7fff) && v2 == (mUnk_00[v5].mUnk_04 & ~0x7fff)) {
+        if (v3 == (mUnk_00[v5].mX & ~0x7fff) && v2 == (mUnk_00[v5].mY & ~0x7fff)) {
             return;
         }
         v6 = 0;
         if (v1 > 0) {
             do {
-                if (v3 == (mUnk_00[v5].mUnk_00 & ~0x7fff) && v2 == (mUnk_00[v5].mUnk_04 & ~0x7fff)) {
+                if (v3 == (mUnk_00[v5].mX & ~0x7fff) && v2 == (mUnk_00[v5].mY & ~0x7fff)) {
                     mUnk_100 = mUnk_100 - v6;
                     return;
                 }
@@ -114,7 +113,7 @@ void CFieldFollowTrail::func_ov002_020ec2b4(struct Unk020031ac *a1) {
     func_ov002_020ec2b4_inline(this, a1, mUnk_104);
 }
 
-void CFieldFollowTrail::func_ov002_020ec3c4(struct Unk020031ac *a1, struct Unk020031ac *a2, struct Unk020031ac *a3) {
+void CFieldFollowTrail::func_ov002_020ec3c4(struct Vec2 *a1, struct Vec2 *a2, struct Vec2 *a3) {
     s32 v8;
     s32 v9;
     s32 v10;
@@ -122,18 +121,18 @@ void CFieldFollowTrail::func_ov002_020ec3c4(struct Unk020031ac *a1, struct Unk02
     s32 v12;
     s32 v13;
 
-    s32 x = a1->mUnk_00 >> 0xc;
-    s32 y = a1->mUnk_04 >> 0xc;
-    if (x == mUnk_00[mUnk_104].mUnk_00 >> 0xc && y == mUnk_00[mUnk_104].mUnk_04 >> 0xc && mUnk_100 > 1) {
+    s32 x = a1->mX >> 0xc;
+    s32 y = a1->mY >> 0xc;
+    if (x == mUnk_00[mUnk_104].mX >> 0xc && y == mUnk_00[mUnk_104].mY >> 0xc && mUnk_100 > 1) {
         mUnk_104 = (mUnk_104 + 1) & 0x1f;
         mUnk_100 = mUnk_100 - 1;
     }
-    a3->mUnk_00 = mUnk_00[mUnk_104].mUnk_00;
-    a3->mUnk_04 = mUnk_00[mUnk_104].mUnk_04;
-    v8 = FX_Atan2Idx(a2->mUnk_04 - a1->mUnk_04, a2->mUnk_00 - a1->mUnk_00) << 0x10;
-    Unk020031ac *next = &mUnk_00[mUnk_104];
-    s32 v6 = next->mUnk_00 - a1->mUnk_00;
-    s32 v7 = next->mUnk_04 - a1->mUnk_04;
+    a3->mX = mUnk_00[mUnk_104].mX;
+    a3->mY = mUnk_00[mUnk_104].mY;
+    v8 = FX_Atan2Idx(a2->mY - a1->mY, a2->mX - a1->mX) << 0x10;
+    Vec2 *next = &mUnk_00[mUnk_104];
+    s32 v6 = next->mX - a1->mX;
+    s32 v7 = next->mY - a1->mY;
     v9 = (s16) ((v8 >> 0x10) - (s16) FX_Atan2Idx(v7, v6));
     if (v9 < 0) {
         v9 = -v9;
@@ -151,12 +150,12 @@ void CFieldFollowTrail::func_ov002_020ec3c4(struct Unk020031ac *a1, struct Unk02
         }
         if (v13 > 0x4000) {
             Unk020031acB sp10 = mUnk_00[v11];
-            Unk020031ac sp8;
+            Vec2 sp8;
             if (data_ov002_0212981c.func_ov002_020eaec8(a1, &sp10, 0x7000, &sp8, 1) == 0) {
                 mUnk_100 = mUnk_100 - ((v11 - mUnk_104 + 0x20) & 0x1f);
                 mUnk_104 = v11;
-                a3->mUnk_00 = mUnk_00[v11].mUnk_00;
-                a3->mUnk_04 = mUnk_00[mUnk_104].mUnk_04;
+                a3->mX = mUnk_00[v11].mX;
+                a3->mY = mUnk_00[mUnk_104].mY;
                 return;
             }
         }
@@ -164,7 +163,7 @@ void CFieldFollowTrail::func_ov002_020ec3c4(struct Unk020031ac *a1, struct Unk02
     }
 }
 
-Unk020031ac *CFieldFollowTrail::func_ov002_020ec5a4(CFieldActor *a1) {
+Vec2 *CFieldFollowTrail::func_ov002_020ec5a4(CFieldActor *a1) {
     switch ((((u32) a1->mUnk_08 >> 0x1c) & 0xf)) {
         case 1:
             return &a1->mMover.mPosition;
@@ -172,31 +171,31 @@ Unk020031ac *CFieldFollowTrail::func_ov002_020ec5a4(CFieldActor *a1) {
     return a1->GetPosition();
 }
 
-static inline Unk020031acB func_ov002_020ec5d8_inline(const Unk020031ac &a, const Unk020031ac &b) {
-    return Unk020031acB(a.mUnk_00 - b.mUnk_00, a.mUnk_04 - b.mUnk_04);
+static inline Unk020031acB func_ov002_020ec5d8_inline(const Vec2 &a, const Vec2 &b) {
+    return Unk020031acB(a.mX - b.mX, a.mY - b.mY);
 }
 
 s32 CFieldFollowTrail::func_ov002_020ec5d8(CFieldActor *a1, s32 a2) {
-    Unk020031ac v1 = *func_ov002_020ec5a4(mUnk_108);
-    Unk020031ac v2 = *func_ov002_020ec5a4(mUnk_10c);
-    Unk020031ac v3;
-    v3.mUnk_00 = v1.mUnk_00 + mUnk_110.mUnk_00;
-    v3.mUnk_04 = v1.mUnk_04 + mUnk_110.mUnk_04;
-    Unk020031ac v4 = *func_ov002_020ec5a4(a1);
+    Vec2 v1 = *func_ov002_020ec5a4(mUnk_108);
+    Vec2 v2 = *func_ov002_020ec5a4(mUnk_10c);
+    Vec2 v3;
+    v3.mX = v1.mX + mUnk_110.mX;
+    v3.mY = v1.mY + mUnk_110.mY;
+    Vec2 v4 = *func_ov002_020ec5a4(a1);
     Unk020031acB v5 = func_ov002_020ec5d8_inline(v3, v4);
-    if (v5.mUnk_00 == 0 && v5.mUnk_04 == 0) {
+    if (v5.mX == 0 && v5.mY == 0) {
         mUnk_100 = 0;
         return 1;
     }
-    if (v3.mUnk_00 != mUnk_00[mUnk_104].mUnk_00 || v3.mUnk_04 != mUnk_00[mUnk_104].mUnk_04) {
+    if (v3.mX != mUnk_00[mUnk_104].mX || v3.mY != mUnk_00[mUnk_104].mY) {
         if (data_ov002_0212981c.func_ov002_020eaec8(&v4, &v3, 0x7000, 0, 1) == 0) {
             mUnk_100 = 0;
             func_ov002_020ec2b4(&v3);
         } else {
             func_ov002_020ec2b4(&v2);
             func_ov002_020ec3c4(&v4, &v2, &v3);
-            if (v4.mUnk_00 == v3.mUnk_00 && v4.mUnk_04 == v3.mUnk_04) {
-                v3 = Unk020031acB(v1.mUnk_00 + mUnk_110.mUnk_00, v1.mUnk_04 + mUnk_110.mUnk_04);
+            if (v4.mX == v3.mX && v4.mY == v3.mY) {
+                v3 = Unk020031acB(v1.mX + mUnk_110.mX, v1.mY + mUnk_110.mY);
                 mUnk_100 = 0;
                 func_ov002_020ec2b4(&v3);
             }
@@ -214,9 +213,9 @@ s32 CFieldFollowTrail::func_ov002_020ec788() {
 
     v1 = mUnk_108;
     v2 = 1;
-    v3 = v1->mMoveDirection.mUnk_00;
+    v3 = v1->mMoveDirection.mX;
     if (v3 == 0) {
-        v4 = v1->mMoveDirection.mUnk_04;
+        v4 = v1->mMoveDirection.mY;
         if (v4 == 0) {
             v2 = 0;
         }
@@ -322,14 +321,14 @@ void Unkov002_020ec7a8::func_ov002_020ec92c(CFieldContext *a1) {
         v3 = 1;
     }
     if (v1->mPressed != 0 || v1->mDown != 0 || v1->mReleased != 0 || v3 != 0) {
-        Unk020031ac spc;
-        Unk020031ac sp4;
+        Vec2 spc;
+        Vec2 sp4;
         s32 v9 = v1->mY << 0xc;
-        spc.mUnk_00 = v1->mX << 0xc;
-        spc.mUnk_04 = v9;
+        spc.mX = v1->mX << 0xc;
+        spc.mY = v9;
         ScreenToWorld(&a1->mUnk_b0.mUnk_00.mPos, &spc, &sp4);
-        s32 x = sp4.mUnk_00;
-        s32 y = sp4.mUnk_04;
+        s32 x = sp4.mX;
+        s32 y = sp4.mY;
         if (mUnk_14) {
             IFieldTouchInputListener *o = mUnk_14->mUnk_04;
             if (o) {

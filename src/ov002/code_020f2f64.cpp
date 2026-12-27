@@ -101,8 +101,8 @@ s32 CFieldTargetObjectElectricFloor::func_ov002_020f3160() {
 
 struct RRect_150 {
     s32 x, y, w, h;
-    BOOL has(Unk020031ac *p) {
-        if (p->mUnk_00 >= x && p->mUnk_00 < x + w && p->mUnk_04 >= y && p->mUnk_04 < y + h) {
+    BOOL has(Vec2 *p) {
+        if (p->mX >= x && p->mX < x + w && p->mY >= y && p->mY < y + h) {
             return TRUE;
         }
         return FALSE;
@@ -112,7 +112,7 @@ struct RRect_150 {
 s32 CFieldTargetObjectElectricFloor::func_ov002_020f3188(CFieldContext *a1, s32 a2) {
     s32 v1;
     CFieldPlayer *v2;
-    Unk020031ac *v3;
+    Vec2 *v3;
     s32 v8;
 
     v1 = a2;
@@ -155,13 +155,13 @@ s32 CFieldTargetObjectElectricFloor::func_v53(s32 a1, s32 a2) {
 }
 
 void CFieldTargetObjectElectricFloor::func_ov002_020f331c(s32 a1, s32 a2) {
-    Unk020031ac *v1;
+    Vec2 *v1;
     s32 v2;
 
     EnvEffectParams sp0;
     v1 = GetPosition();
-    sp0.mPosition.mUnk_00 = v1->mUnk_00;
-    v2 = v1->mUnk_04;
+    sp0.mPosition.mUnk_00 = v1->mX;
+    v2 = v1->mY;
     sp0.mEffectId = a1;
     sp0.mDuration = a2;
     sp0.mPosition.mUnk_04 = v2;

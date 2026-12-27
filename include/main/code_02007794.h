@@ -51,7 +51,7 @@ struct MessagePrinter {
     void SetMessageParam(s32 a1, s32 a2);
     s32 GetMessageParam(s32 a1);
     void Init(struct TextBox *a1, s32 a2, s32 a3);
-    void SetIcons(struct CG2DCell *a1, struct Unk020031ac *a2);
+    void SetIcons(struct CG2DCell *a1, struct Vec2 *a2);
     void StartMessageText(s32 a1, s32 a2, s32 a3, void *a4);
     void StopMessageText();
     s32 UpdateMessage();
@@ -74,7 +74,7 @@ struct MessagePrinter {
     /* 14 */ u8 pad_14[0x4];
     /* 18 */ s32 mClearColor;
     /* 1c */ struct CG2DCell *mIconCells;
-    /* 20 */ struct Unk020031ac *mIconPositions;
+    /* 20 */ struct Vec2 *mIconPositions;
     /* 24 */ s32 mOamShapes[10];
     /* 4c */ s32 mOamSizes[10];
     /* 74 */ u8 *mText;

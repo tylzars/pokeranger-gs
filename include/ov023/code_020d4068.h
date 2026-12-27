@@ -36,7 +36,7 @@ public:
     void func_ov023_020d40b8();
     CActor *func_ov023_020d4184(s32 a1);
     void func_ov023_020d449c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-    void func_ov023_020d4574(s32 a1, s32 a2, struct Unk020031ac *a3);
+    void func_ov023_020d4574(s32 a1, s32 a2, struct Vec2 *a3);
     void func_ov023_020d45a4(s32 a1, s32 a2);
     struct Unkov023_020d5214 *func_ov023_020d45bc(s32 a1);
     s32 func_ov023_020d45d8(s32 a1);
@@ -66,11 +66,11 @@ public:
     /* 27c */ s32 mUnk_27c;
     /* 280 */ u16 mUnk_280;
     /* 282 */ u8 pad_282[0x2];
-    /* 284 */ Unk020031ac mUnk_284;
+    /* 284 */ Vec2 mUnk_284;
     /* 28c */ u8 pad_28c[0x4];
     /* 290 */ s32 mUnk_290;
     /* 294 */ s32 mUnk_294;
-    /* 298 */ Unk020031ac mUnk_298;
+    /* 298 */ Vec2 mUnk_298;
     /* 2a0 */ struct Unkov023_020d5214 *mUnk_2a0;
     /* 2a4 */ u8 pad_2a4[0x4];
     /* 2a8 */ s32 mUnk_2a8;

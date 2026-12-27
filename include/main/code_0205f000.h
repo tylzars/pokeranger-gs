@@ -192,7 +192,7 @@ public:
     ~UnkStruct_020bd3f4() {}
     void func_0205f32c();
     void func_0205f330(s32 a1);
-    struct Unk0205f364 *func_0205f364(s32 a1);
+    struct ChapterStartRow *func_0205f364(s32 a1);
 
     /* 00 */ CCsv2BinData mUnk_00;
 };

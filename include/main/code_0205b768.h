@@ -80,7 +80,7 @@ struct Unk020bd320A {
     /* 0000 */ u32 mUnk_00_16 : 1;
     /* 0000 */ u32 mUnk_00_17 : 15;
     /* 0004 */ char mUnk_04[0x20];
-    /* 0024 */ struct Unk020031ac mUnk_24;
+    /* 0024 */ struct Vec2 mUnk_24;
     /* 002c */ u16 mUnk_2c;
     /* 002e */ s8 mUnk_2e;
     /* 002f */ u8 mUnk_2f;
@@ -162,7 +162,7 @@ struct Unk020bd320A {
     /* 1e00 */ s32 mUnk_1e00;
     /* 1e04 */ s32 mUnk_1e04;
     /* 1e08 */ s32 mUnk_1e08;
-    /* 1e0c */ struct Unk020031ac mUnk_1e0c[0x20];
+    /* 1e0c */ struct Vec2 mUnk_1e0c[0x20];
     /* 1f0c */ u8 mUnk_1f0c[0x1f][0x200];
     /* 5d0c */ Unk020bd32cC<31> mUnk_5d0c;
     /* 5d2b */ u8 mUnk_5d2b[0x1e];

@@ -99,8 +99,8 @@ void CDemoSignState::func_v0(CDemoContext *param_1) {
     }
     mUnk_a4c = 1;
     a1->mUnk_16c.mUnk_00 = (a1->mUnk_16c.mUnk_00 | 5) & ~2;
-    a1->mUnk_04.mUnk_04.mPos.mUnk_00 = 0x80000;
-    a1->mUnk_04.mUnk_04.mPos.mUnk_04 = 0x60000;
+    a1->mUnk_04.mUnk_04.mPos.mX = 0x80000;
+    a1->mUnk_04.mUnk_04.mPos.mY = 0x60000;
     CTutorialManage *p = &data_020c15a8;
     p->Setup();
     mUnk_0c.func_ov028_020d79e8();

@@ -150,10 +150,10 @@ void CCommuPokemonManage::func_ov002_0210c5e8(CCommuDataManager *a1, CCommuPokem
 
     func_ov002_0210c5e8_inline(a3)->mUnk_02 = a2->mUnk_ba8;
     func_ov002_0210c5e8_inline(a3)->mUnk_00 = a2->mUnk_80c;
-    v2 = a2->GetPosition()->mUnk_00 >> 0xc;
+    v2 = a2->GetPosition()->mX >> 0xc;
     func_ov002_0210c5e8_inline(a3)->mX &= 0xc000;
     func_ov002_0210c5e8_inline(a3)->mX |= (u16) (v2 & 0x3fff);
-    v2 = a2->GetPosition()->mUnk_04 >> 0xc;
+    v2 = a2->GetPosition()->mY >> 0xc;
     func_ov002_0210c5e8_inline(a3)->mY &= 0xc000;
     func_ov002_0210c5e8_inline(a3)->mY |= (u16) (v2 & 0x3fff);
     v3 = a2->mUnk_1024;
@@ -174,55 +174,55 @@ void CCommuPokemonManage::func_ov002_0210c5e8(CCommuDataManager *a1, CCommuPokem
             break;
         case 2:
             func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bb6;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mUnk_00 >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mUnk_04 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mX >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mY >> 0xc;
             break;
         case 4:
             func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bb8;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mUnk_00 >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mUnk_04 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mX >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mY >> 0xc;
             break;
         case 0xf:
             func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bc4;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->GetPosition()->mUnk_00 >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->GetPosition()->mUnk_04 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->GetPosition()->mX >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->GetPosition()->mY >> 0xc;
             break;
         case 6:
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mUnk_00 >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mUnk_04 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mX >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mY >> 0xc;
             break;
         case 8:
             func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bc4;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->GetPosition()->mUnk_00 >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->GetPosition()->mUnk_04 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->GetPosition()->mX >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->GetPosition()->mY >> 0xc;
             break;
         case 0x10:
             func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bc4;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->GetPosition()->mUnk_00 >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->GetPosition()->mUnk_04 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->GetPosition()->mX >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->GetPosition()->mY >> 0xc;
             break;
         case 9:
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mUnk_00 >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mUnk_04 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mX >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mY >> 0xc;
             break;
         case 0x12:
             func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bb4;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->GetPosition()->mUnk_00 >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->GetPosition()->mUnk_04 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->GetPosition()->mX >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->GetPosition()->mY >> 0xc;
             break;
         case 0xa:
             func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bb4;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mUnk_00 >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mUnk_04 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mX >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mY >> 0xc;
             break;
         case 0x11:
             func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mUnk_bc4;
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->GetPosition()->mUnk_00 >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->GetPosition()->mUnk_04 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->GetPosition()->mX >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->GetPosition()->mY >> 0xc;
             break;
         case 0xb:
-            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mUnk_00 >> 0xc;
-            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mUnk_04 >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_08 = a2->mUnk_bac.mX >> 0xc;
+            func_ov002_0210c5e8_inline(a3)->mUnk_0a = a2->mUnk_bac.mY >> 0xc;
             break;
         case 0x13:
             func_ov002_0210c5e8_inline(a3)->mUnk_0c = a2->mFacingAngle;
@@ -248,15 +248,15 @@ void CCommuPokemonManage::func_ov002_0210c978(CCommuDataManager *a1, CFieldWildP
             a2->func_v50(q->mUnk_0c);
             break;
         case 2: {
-            struct Unk020031ac v;
+            struct Vec2 v;
 
             a2->func_v5(2, 0);
             a2->SetFacingAngle(q->mUnk_0c);
 
             s32 y = q->mUnk_0a << 12;
 
-            v.mUnk_00 = q->mUnk_08 << 12;
-            v.mUnk_04 = y;
+            v.mX = q->mUnk_08 << 12;
+            v.mY = y;
             a2->mMover.StartMoveByFrames(&v, 180);
             a2->mUnk_80c = 2;
             a2->func_v48(2);
@@ -270,11 +270,11 @@ void CCommuPokemonManage::func_ov002_0210c978(CCommuDataManager *a1, CFieldWildP
             }
             break;
         case 4: {
-            struct Unk020031ac v;
+            struct Vec2 v;
             s32 y = q->mUnk_0a << 12;
 
-            v.mUnk_00 = q->mUnk_08 << 12;
-            v.mUnk_04 = y;
+            v.mX = q->mUnk_08 << 12;
+            v.mY = y;
             a2->func_v49(&v, q->mUnk_0c);
             break;
         }
@@ -288,11 +288,11 @@ void CCommuPokemonManage::func_ov002_0210c978(CCommuDataManager *a1, CFieldWildP
             if (!(b & 0x80)) {
                 return;
             }
-            struct Unk020031ac v;
+            struct Vec2 v;
             s32 y = q->mUnk_0a << 12;
 
-            v.mUnk_00 = q->mUnk_08 << 12;
-            v.mUnk_04 = y;
+            v.mX = q->mUnk_08 << 12;
+            v.mY = y;
             a2->func_v58(&v);
             break;
         }
@@ -306,11 +306,11 @@ void CCommuPokemonManage::func_ov002_0210c978(CCommuDataManager *a1, CFieldWildP
             if (!(b & 0x80)) {
                 return;
             }
-            struct Unk020031ac v;
+            struct Vec2 v;
             s32 y = q->mUnk_0a << 12;
 
-            v.mUnk_00 = q->mUnk_08 << 12;
-            v.mUnk_04 = y;
+            v.mX = q->mUnk_08 << 12;
+            v.mY = y;
             a2->func_v55(&v);
             break;
         }
@@ -324,11 +324,11 @@ void CCommuPokemonManage::func_ov002_0210c978(CCommuDataManager *a1, CFieldWildP
             if (!(b & 0x80)) {
                 return;
             }
-            struct Unk020031ac v;
+            struct Vec2 v;
             s32 y = q->mUnk_0a << 12;
 
-            v.mUnk_00 = q->mUnk_08 << 12;
-            v.mUnk_04 = y;
+            v.mX = q->mUnk_08 << 12;
+            v.mY = y;
             a2->func_v63(&v);
             break;
         }

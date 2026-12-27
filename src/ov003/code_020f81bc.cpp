@@ -299,24 +299,24 @@ void UnkStruct_020edb9cC::func_ov003_020f872c() {
 static inline Unkov003_020e16d0V func_ov003_020f8770_pos(CCapturePokemon *a) {
     return a->mUnk_1d4;
 }
-static inline struct Unk020031ac func_ov003_020f8770_xy(Unkov003_020e16d0V v) {
+static inline struct Vec2 func_ov003_020f8770_xy(Unkov003_020e16d0V v) {
     return v;
 }
-static inline void func_ov003_020f8770_put(CActor *a, struct Unk020031ac p) {
-    a->SetPositionXY(p.mUnk_00, p.mUnk_04);
+static inline void func_ov003_020f8770_put(CActor *a, struct Vec2 p) {
+    a->SetPositionXY(p.mX, p.mY);
 }
 // non-matching: frame, sched
 void UnkStruct_020edb9cC::func_ov003_020f8770(CCapturePokemon *a1, u16 a2) {
     mUnk_534 = 1;
     mUnk_530 = a2;
     mUnk_532 = a2;
-    Unk020031ac *v1 = a1->GetPosition();
-    mUnk_00[0].SetPositionXY(v1->mUnk_00, a1->GetPosition()->mUnk_04);
+    Vec2 *v1 = a1->GetPosition();
+    mUnk_00[0].SetPositionXY(v1->mX, a1->GetPosition()->mY);
     Unkov003_020e16d0V v = func_ov003_020f8770_pos(a1);
     mUnk_528 = v.mUnk_08 + 0x8000;
     Unkov003_020e16d0V w = func_ov003_020f8770_pos(a1);
     func_ov003_020f8770_put(&mUnk_00[1], func_ov003_020f8770_xy(w));
-    mUnk_00[1].SetPositionXY(a1->GetPosition()->mUnk_00, a1->GetPosition()->mUnk_04 + 0x199);
+    mUnk_00[1].SetPositionXY(a1->GetPosition()->mX, a1->GetPosition()->mY + 0x199);
     mUnk_00[1].mSortOffsetY = 0x10;
     mUnk_00[1].mHeightMotion.mBaseHeight = a1->mHeightMotion.mBaseHeight + a1->mHeightMotion.mOffset + 0x8000;
     mUnk_00[1].mDrawImp.mPolygonId = 0x26;

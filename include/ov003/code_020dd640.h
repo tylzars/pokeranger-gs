@@ -25,7 +25,7 @@ struct Unkov003_020e92ac;
 struct Unkov003_020e9580D;
 struct Unkov003_020eb7c4;
 struct Vec3;
-struct Unk020031ac;
+struct Vec2;
 
 struct Unkov003_020dcc80 {
     Unkov003_020dcc80() {}
@@ -71,8 +71,8 @@ public:
     s32 func_ov003_020e1a78(struct Vec3 *a1);
     s32 func_ov003_020e1af8(void *a1, s32 a2);
     s32 func_ov003_020e1c74();
-    void func_ov003_020e20c0(class Unk020031ac *a1, s32 a2, s32 a3, s32 a4, u8 a5);
-    void func_ov003_020e21c8(struct Unk020031ac *a1, CCaptureCircle *a2, s32 a3, u16 a4, s32 a5, u8 a6);
+    void func_ov003_020e20c0(class Vec2 *a1, s32 a2, s32 a3, s32 a4, u8 a5);
+    void func_ov003_020e21c8(struct Vec2 *a1, CCaptureCircle *a2, s32 a3, u16 a4, s32 a5, u8 a6);
     void func_ov003_020e22d4();
     s32 func_ov003_020e2380();
     s32 func_ov003_020e29a8(s32 a1, s32 a2);
@@ -198,13 +198,13 @@ public:
     /* 012c */ s32 mUnk_12c;
     /* 0130 */ u8 mUnk_130;
     /* 0131 */ u8 pad_131[0x3];
-    /* 134 */ struct Unk020031ac mUnk_134;
+    /* 134 */ struct Vec2 mUnk_134;
     /* 013c */ s32 mUnk_13c;
     /* 0140 */ s32 mUnk_140;
     /* 0144 */ u32 mUnk_144;
     /* 0148 */ s32 mUnk_148;
     /* 014c */ s32 mUnk_14c;
-    /* 150 */ struct Unk020031ac mUnk_150;
+    /* 150 */ struct Vec2 mUnk_150;
     /* 0158 */ u8 mUnk_158;
     /* 0159 */ u8 mUnk_159;
     /* 015a */ u8 mUnk_15a;

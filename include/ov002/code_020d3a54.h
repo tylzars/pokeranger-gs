@@ -10,7 +10,7 @@ struct UnkStruct_020d3894;
 class CActor;
 class CFieldContext;
 
-struct Unk020031ac;
+struct Vec2;
 class IFieldTouchInputListener {
 public:
     virtual s32 func_v0(s32 a1, s32 a2) = 0;
@@ -106,7 +106,7 @@ public:
     virtual s32 func_v3(CFieldContext *a1, s32 a2, s32 a3);
     void func_ov002_020d3cf0();
     void func_ov002_020d3f64();
-    void func_ov002_020d3c7c(Unk020031ac *a1);
+    void func_ov002_020d3c7c(Vec2 *a1);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;

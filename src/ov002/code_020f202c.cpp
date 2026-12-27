@@ -41,10 +41,10 @@
 static inline s32 has020f1a(ActorIterator *p) {
     return p->mIndex >= 0;
 }
-static inline void sub020f1a(Unk020031ac &p, CActor *a) {
-    Unk020031ac *q = a->GetPosition();
-    p.mUnk_00 -= q->mUnk_00;
-    p.mUnk_04 -= q->mUnk_04;
+static inline void sub020f1a(Vec2 &p, CActor *a) {
+    Vec2 *q = a->GetPosition();
+    p.mX -= q->mX;
+    p.mY -= q->mY;
 }
 
 void CFieldTargetObjectDropItem::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
@@ -60,25 +60,25 @@ void CFieldTargetObjectDropItem::func_v49(CFieldContext *a1, CCommuDataManager *
         while (has020f1a(&sp18)) {
             CActor *v5 = sp18.Next();
             if (v5 && v5->mEnabled != 0) {
-                Unk020031ac p = *v5->GetPosition();
+                Vec2 p = *v5->GetPosition();
                 sub020f1a(p, this);
-                if (ComputeApproxLength(p.mUnk_00, p.mUnk_04) <= 0xc000) {
+                if (ComputeApproxLength(p.mX, p.mY) <= 0xc000) {
                     found = 1;
                     break;
                 }
             }
         }
     } else {
-        Unk020031ac p = *p1->func_v11(-1)->GetPosition();
+        Vec2 p = *p1->func_v11(-1)->GetPosition();
         sub020f1a(p, this);
-        if (ComputeApproxLength(p.mUnk_00, p.mUnk_04) <= 0xc000) {
+        if (ComputeApproxLength(p.mX, p.mY) <= 0xc000) {
             found = 1;
         } else {
             CActor *v5 = p1->func_v13(-1)->mUnk_04[0];
             if (v5 && v5->mEnabled != 0) {
-                Unk020031ac p2 = *v5->GetPosition();
+                Vec2 p2 = *v5->GetPosition();
                 sub020f1a(p2, this);
-                if (ComputeApproxLength(p2.mUnk_00, p2.mUnk_04) <= 0xc000) {
+                if (ComputeApproxLength(p2.mX, p2.mY) <= 0xc000) {
                     found = 1;
                 }
             }
@@ -109,10 +109,10 @@ void CFieldTargetObjectDropItem::func_v50(CFieldContext *a1, s32 a2, CCommuDataM
 s32 CFieldTargetObjectDropItem::func_v33(s32 a1) {
     s32 v1;
     CFieldContext *v2;
-    Unk020031ac *v3;
+    Vec2 *v3;
     CFieldContext *v4;
     CFieldPlayer *v5;
-    Unk020031ac *v6;
+    Vec2 *v6;
     CCommuDataManager *v7;
 
     v1 = CFieldTargetObject::func_v33(0);
@@ -121,8 +121,7 @@ s32 CFieldTargetObjectDropItem::func_v33(s32 a1) {
         v4 = v2;
         v5 = v4->func_v11(-1);
         v6 = v5->GetPosition();
-        if (ComputeApproxLength(v6->mUnk_00 - v3->mUnk_00, v6->mUnk_04 - v3->mUnk_04) < 0xc000 &&
-            (v7 = gCommuDataManager) != 0) {
+        if (ComputeApproxLength(v6->mX - v3->mX, v6->mY - v3->mY) < 0xc000 && (v7 = gCommuDataManager) != 0) {
             func_02044134(v7, mUnk_924, -1);
         }
     }

@@ -16,7 +16,7 @@ struct UnkStruct_ov003_02112f08 {
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ CG2DCell mUnk_04;
-    /* 8c */ Unk020031ac mUnk_8c;
+    /* 8c */ Vec2 mUnk_8c;
 };
 
 class CSkyUpperFreeFlight : public CUpperScreenBase {

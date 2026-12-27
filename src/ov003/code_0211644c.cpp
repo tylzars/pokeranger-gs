@@ -86,7 +86,7 @@
 #include "main/code_0204123c.h"
 #include "main/code_02041f08.h"
 
-s32 Unkov003_0211644c::func_ov003_0211644c(CSkyContext *a1, Unk020031ac *a2) {
+s32 Unkov003_0211644c::func_ov003_0211644c(CSkyContext *a1, Vec2 *a2) {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -102,8 +102,8 @@ s32 Unkov003_0211644c::func_ov003_0211644c(CSkyContext *a1, Unk020031ac *a2) {
     switch (mUnk_14) {
         case 1:
         case 2:
-            v3 = ((a2->mUnk_04 >> 0xc) + 0xcc0) * 0xc0;
-            v4 = ((a2->mUnk_00 >> 0xc) + 0x1100) * 0x100;
+            v3 = ((a2->mY >> 0xc) + 0xcc0) * 0xc0;
+            v4 = ((a2->mX >> 0xc) + 0x1100) * 0x100;
             v5 = v4 / 0x2200;
             v6 = v3 / 0x1980;
             v7 = 0;
@@ -146,7 +146,7 @@ s32 Unkov003_0211644c::func_ov003_0211644c(CSkyContext *a1, Unk020031ac *a2) {
     return 0;
 }
 
-void Unkov003_0211644c::func_ov003_021165e8(s32 a1, Unk020f4380 a2, s32 a3, s32 a4) {
+void Unkov003_0211644c::func_ov003_021165e8(s32 a1, RectS32 a2, s32 a3, s32 a4) {
     mUnk_10 = 1;
     mUnk_00 = a2.x;
     mUnk_04 = a2.y;
@@ -208,7 +208,7 @@ void Unkov003_02126550::func_ov003_0211671c() {
     }
 }
 
-void Unkov003_02126550::func_ov003_02116774(s32 a1, s32 a2, s32 a3, s32 a4, Unk020031ac a5) {
+void Unkov003_02126550::func_ov003_02116774(s32 a1, s32 a2, s32 a3, s32 a4, Vec2 a5) {
     if (a4 >= 10) {
         return;
     }
@@ -225,8 +225,8 @@ void Unkov003_02126550::func_ov003_02116774(s32 a1, s32 a2, s32 a3, s32 a4, Unk0
     c->mId = a2;
     c->mDirectionKind = a1;
     c->mLoops = a3;
-    c->mCellBankIndex = a5.mUnk_00;
-    c->mCommands = a5.mUnk_04;
+    c->mCellBankIndex = a5.mX;
+    c->mCommands = a5.mY;
 }
 
 void CSkyCapturePlayer::func_v10(s32 a1) {

@@ -34,7 +34,7 @@ struct Unkov003_020f7d70;
 class CCapturePokemonHPBar : public CDrawable {
 public:
     virtual ~CCapturePokemonHPBar() {}
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_ov003_020f40f4(s32 a1, s32 a2, s32 a3, u16 a4);
 
@@ -152,7 +152,7 @@ struct Unkov003_020f26f4B {
 
 class CCapturePokemonState;
 struct Unkov003_020d11d4D;
-struct Unk020031ac;
+struct Vec2;
 class CCapturePokemon : public CCaptureActor {
 public:
     s32 func_ov003_020f24c0(s32 a1);
@@ -182,7 +182,7 @@ public:
     void func_ov003_020f0a7c(s32 a1);
     void func_ov003_020f15b8(s32 a1, s32 a2, s32 a3);
     void func_ov003_020f1720(s32 a1, s32 a2, s32 a3);
-    void func_ov003_020f1798(s32 a1, Unk020031ac *a2, s32 a3);
+    void func_ov003_020f1798(s32 a1, Vec2 *a2, s32 a3);
     void func_ov003_020f1904(s32 a1);
     s32 func_ov003_020f1e60();
     s32 func_ov003_020f1d94(s32 a1, s32 a2, s32 a3);

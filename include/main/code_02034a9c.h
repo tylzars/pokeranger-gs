@@ -20,7 +20,7 @@ struct VolcanoParticle {
     /* 14 */ s32 mPositionY;
     /* 18 */ s32 mVelocityX;
     /* 1c */ s32 mVelocityY;
-    /* 20 */ struct Unk02030fe4 mTexAnim;
+    /* 20 */ struct TexAnim mTexAnim;
     /* 30 */ struct AlphaRamp mFade;
 };
 
@@ -28,7 +28,7 @@ class CEnvEffectVolcano : public CEnvEffMassPrimBase {
 public:
     CEnvEffectVolcano();
     virtual ~CEnvEffectVolcano();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void Reset();
     virtual void Setup(void *a1);

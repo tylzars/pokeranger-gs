@@ -5,8 +5,8 @@
 #include "types.h"
 
 struct Unk020f88acC {
-    /* 0 */ Unk020031ac mUnk_00;
-    /* 8 */ Unk020031ac mUnk_08;
+    /* 0 */ Vec2 mUnk_00;
+    /* 8 */ Vec2 mUnk_08;
 };
 
 struct Unk020f88acE {
@@ -30,22 +30,20 @@ struct Unk020f88acG {
 };
 
 struct Unk020f88acH {
-    /* 0 */ Unk020031ac mUnk_00;
+    /* 0 */ Vec2 mUnk_00;
     /* 8 */ s32 mUnk_08;
     /* c */ s32 mUnk_0c;
 };
 
-struct Unk020031ac;
+struct Vec2;
 struct Unkov002_020f8580B;
 
 class UnkStruct_020f8854 {
 public:
     UnkStruct_020f8854(struct Unk020f88acG *a1, struct Unkov002_020f8580B *a2, struct Unkov002_020f8580B *a3);
     ~UnkStruct_020f8854();
-    BOOL func_ov002_020f88ac(const Unk020031ac *a, const Unk020031ac *b, s32 c, s32 d, Unk020031ac *e, s32 *f,
-                             Unk020031ac *g, s32 h);
-    s32 func_ov002_020f94d4(struct Unk020031ac *a1, struct Unk020031ac *a2, s32 a3, struct Unk020031ac *a4, s32 *a5,
-                            struct Unk020031ac *a6);
+    BOOL func_ov002_020f88ac(const Vec2 *a, const Vec2 *b, s32 c, s32 d, Vec2 *e, s32 *f, Vec2 *g, s32 h);
+    s32 func_ov002_020f94d4(struct Vec2 *a1, struct Vec2 *a2, s32 a3, struct Vec2 *a4, s32 *a5, struct Vec2 *a6);
     s32 func_ov002_020f97a4(s32 a1, s32 a2);
 
     /* 00 */ struct Unk020f88acG *mUnk_00;

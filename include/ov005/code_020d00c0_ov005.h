@@ -5,31 +5,31 @@
 #include "main/code_020422a4.h"
 
 class CCommuAreaChangeScene;
-struct Unkov005_020d0f4c;
-struct Unkov005_020d0f4cB;
+struct CommuPickEntry;
+struct CommuPickEntryTwin;
 
-struct Unkov005_020d0f4c {
+struct CommuPickEntry {
     /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
+    /* 4 */ s32 mSortKey;
 };
 
-struct Unkov005_020d0f4cB {
+struct CommuPickEntryTwin {
     /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
+    /* 4 */ s32 mSortKey;
 };
 
-struct Unkov005_020d13a0 {
-    /* 000 */ u8 mUnk_00[0xac];
-    /* 0ac */ s32 mUnk_ac;
-    /* 0b0 */ s32 mUnk_b0;
-    /* 0b4 */ s32 mUnk_b4;
+struct CommuAreaPacket {
+    /* 000 */ u8 mAreaMap[0xac];
+    /* 0ac */ s32 mStartX;
+    /* 0b0 */ s32 mStartY;
+    /* 0b4 */ s32 mPokemonCount;
     /* 0b8 */ s32 mUnk_b8;
     /* 0bc */ s32 mUnk_bc;
     /* 0c0 */ s16 mUnk_c0[4];
     /* 0c8 */ s32 mUnk_c8[32];
-    /* 148 */ struct CommuAreaPokemon mUnk_148[32];
-    /* 308 */ struct CommuAreaObject mUnk_308[8];
-    /* 338 */ s32 mUnk_338;
+    /* 148 */ struct CommuAreaPokemon mPokemon[32];
+    /* 308 */ struct CommuAreaObject mAddedObjects[8];
+    /* 338 */ s32 mAddedObjectCount;
     /* 33c */ u64 mUnk_33c;
     /* 344 */ s8 mUnk_344[48];
 };

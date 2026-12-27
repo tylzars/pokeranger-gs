@@ -102,7 +102,7 @@ void CMultiPlayTradeScene::func_ov026_020e3774(s32 a1, s32 a2) {
 }
 
 s32 CMultiPlayTradeScene::func_ov026_020e37c0(struct Unkov026_020de35cX a1) {
-    struct Unk020031ac *v1 = mUnk_23c8.func_ov026_020e2d64();
+    struct Vec2 *v1 = mUnk_23c8.func_ov026_020e2d64();
 
     if (mUnk_2480 != 0) {
         mUnk_2480 = 0;
@@ -110,7 +110,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e37c0(struct Unkov026_020de35cX a1) {
         s32 i;
 
         for (i = 0; i < 8; i++) {
-            if (v1[i].mUnk_00 != a1.mUnk_00[i].mUnk_00 || v1[i].mUnk_04 != a1.mUnk_00[i].mUnk_04) {
+            if (v1[i].mX != a1.mUnk_00[i].mX || v1[i].mY != a1.mUnk_00[i].mY) {
                 break;
             }
         }
@@ -1002,7 +1002,7 @@ void CMultiPlayTradeScene::func_ov026_020e5b24() {
     s32 v9;
     struct Unkov026_020de35cX list;
 
-    struct Unk020031ac *p = list.mUnk_00;
+    struct Vec2 *p = list.mUnk_00;
     do {
         func_ov026_020d1f9c(p);
         p++;
@@ -1012,15 +1012,15 @@ void CMultiPlayTradeScene::func_ov026_020e5b24() {
     for (v6 = 0; v6 < 4; v6++) {
         if (v4->IsConnected(v6) != 0) {
             for (v9 = 0; v9 < gCommuData.mPlayerPokemon[v6].mCount; v9++) {
-                list.mUnk_00[v3].mUnk_04 = gCommuData.mPlayerPokemon[v6].mPokemonIds[v9];
-                list.mUnk_00[v3].mUnk_00 = v6;
+                list.mUnk_00[v3].mY = gCommuData.mPlayerPokemon[v6].mPokemonIds[v9];
+                list.mUnk_00[v3].mX = v6;
                 v3++;
             }
         }
     }
     for (; v3 < 8; v3++) {
-        list.mUnk_00[v3].mUnk_04 = -1;
-        list.mUnk_00[v3].mUnk_00 = -1;
+        list.mUnk_00[v3].mY = -1;
+        list.mUnk_00[v3].mX = -1;
     }
     if (func_ov026_020e37c0(list) == 0) {
         return;

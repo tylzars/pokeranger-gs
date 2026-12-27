@@ -33,7 +33,7 @@
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
-s32 CFieldTargetLine::func_v2(s32 depth, struct Unk020031ac *position) {
+s32 CFieldTargetLine::func_v2(s32 depth, struct Vec2 *position) {
     G3_RestoreMtx(0);
     G3_Translate(0, 0, depth + 1);
     return 1;

@@ -42,7 +42,7 @@ struct MessageBanner {
     /* 00c */ s32 mStateFrames;
     /* 010 */ struct ObjFiles mObjFiles[4];
     /* 1f0 */ struct CG2DCell mCells[16];
-    /* a70 */ struct Unk020031ac mCellPositions[16];
+    /* a70 */ struct Vec2 mCellPositions[16];
     /* af0 */ BOOL mIsLoaded;
 };
 

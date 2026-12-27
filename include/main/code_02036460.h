@@ -12,7 +12,7 @@ class CEnvEffectSnowFilter : public CEnvEffectFilterBase {
 public:
     CEnvEffectSnowFilter();
     virtual ~CEnvEffectSnowFilter();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void Setup(void *a1);
     virtual void FadeIn(s32 a1);
@@ -28,7 +28,7 @@ class CEnvEvRecollection : public CEnvEffectFilterBase {
 public:
     CEnvEvRecollection();
     virtual ~CEnvEvRecollection();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void Setup(void *a1);
     virtual void Stop();
@@ -42,7 +42,7 @@ public:
     /* 164 */ CTexture *mTextures[2];
     /* 16c */ struct TexturePalette *mTexturePalettes[2];
     /* 174 */ struct AlphaRamp mAlphaRamps[2];
-    /* 18c */ struct Unk020305c4B mScaleAnims[2];
+    /* 18c */ struct ScaleAnim mScaleAnims[2];
 };
 
 class CEnvEffectPrimTriSurfaceWater : public CEnvEffectPrimTri {

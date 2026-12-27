@@ -87,38 +87,38 @@ void CWaterShotObject::func_ov023_020d4798() {
     v1 = mUnk_278 + 1;
     mUnk_278 = v1;
     if (v1 >= mUnk_294) {
-        v2 = mUnk_298.mUnk_00;
-        v3 = mUnk_298.mUnk_04;
-        mUnk_284.mUnk_00 = v2;
-        mUnk_284.mUnk_04 = mUnk_298.mUnk_04;
+        v2 = mUnk_298.mX;
+        v3 = mUnk_298.mY;
+        mUnk_284.mX = v2;
+        mUnk_284.mY = mUnk_298.mY;
         mUnk_270 = mUnk_270 | 2;
         mUnk_26c = mUnk_274;
     } else {
-        v4 = mUnk_298.mUnk_04 - mUnk_284.mUnk_04;
-        v5 = mUnk_298.mUnk_00 - mUnk_284.mUnk_00;
+        v4 = mUnk_298.mY - mUnk_284.mY;
+        v5 = mUnk_298.mX - mUnk_284.mX;
         v6 = FX_Sqrt(FX_Mul(v5, v5) + FX_Mul(v4, v4));
         v7 = FX_SinIdx((u16) ((mUnk_278 << 0xf) / (mUnk_294 << 1)));
         v8 = FX_Mul(v7, v6);
         v9 = (s64) v5 * v8;
-        v2 = mUnk_284.mUnk_00 + (s32) ((v9 / v6));
+        v2 = mUnk_284.mX + (s32) ((v9 / v6));
         v10 = (s64) v4 * v8;
-        v3 = mUnk_284.mUnk_04 + (s32) ((v10 / v6));
+        v3 = mUnk_284.mY + (s32) ((v10 / v6));
     }
     mMover.mMoveKind = MOVER_KIND_INSTANT;
-    mMover.mGoal.mUnk_00 = v2;
-    mMover.mGoal.mUnk_04 = v3;
+    mMover.mGoal.mX = v2;
+    mMover.mGoal.mY = v3;
 }
 
 void CWaterShotObject::func_ov023_020d48bc() {
-    Unk020031ac *v1;
+    Vec2 *v1;
     s32 v2;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     v1 = GetPosition();
-    v2 = v1->mUnk_04;
-    sp0.mUnk_00 = v1->mUnk_00;
-    sp0.mUnk_04 = v2;
-    sp0.mUnk_04 = v2 + mUnk_290;
+    v2 = v1->mY;
+    sp0.mX = v1->mX;
+    sp0.mY = v2;
+    sp0.mY = v2 + mUnk_290;
     SetPosition(&sp0);
     func_ov023_020d4bf4();
     if (func_ov023_020d4cf8() != 1) {
@@ -131,21 +131,21 @@ void CWaterShotObject::func_ov023_020d48bc() {
 }
 
 void CWaterShotObject::func_ov023_020d4968() {
-    Unk020031ac *v1;
+    Vec2 *v1;
     s32 v2;
-    Unk020031ac sp0;
+    Vec2 sp0;
     s32 t0;
     s32 t1;
 
     v1 = GetPosition();
-    v2 = v1->mUnk_04;
-    t0 = v1->mUnk_00;
+    v2 = v1->mY;
+    t0 = v1->mX;
     t1 = v2;
-    sp0.mUnk_04 = t1;
-    sp0.mUnk_00 = t0;
+    sp0.mY = t1;
+    sp0.mX = t0;
     mUnk_280 = mUnk_280 + mUnk_2a0->mUnk_24;
-    sp0.mUnk_00 = mUnk_284.mUnk_00 + FX_Mul(mUnk_2a0->mUnk_20, FX_SinIdx(mUnk_280));
-    sp0.mUnk_04 = sp0.mUnk_04 + mUnk_290;
+    sp0.mX = mUnk_284.mX + FX_Mul(mUnk_2a0->mUnk_20, FX_SinIdx(mUnk_280));
+    sp0.mY = sp0.mY + mUnk_290;
     SetPosition(&sp0);
     func_ov023_020d4bf4();
     if (func_ov023_020d4cf8() != 1) {
@@ -158,20 +158,20 @@ void CWaterShotObject::func_ov023_020d4968() {
 }
 
 void CWaterShotObject::func_ov023_020d4a74() {
-    Unk020031ac *v1;
+    Vec2 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
     s32 v7;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     v1 = GetPosition();
-    v2 = v1->mUnk_04;
-    sp0.mUnk_00 = v1->mUnk_00;
-    sp0.mUnk_04 = v2;
-    sp0.mUnk_04 = v2 + mUnk_290;
+    v2 = v1->mY;
+    sp0.mX = v1->mX;
+    sp0.mY = v2;
+    sp0.mY = v2 + mUnk_290;
     SetPosition(&sp0);
     func_ov023_020d4bf4();
     if ((mUnk_270 & 0x10) != 0) {
@@ -208,8 +208,8 @@ void CWaterShotObject::func_ov023_020d4a74() {
     gSoundManager.StartSeqArc(0x1be);
 }
 
-static inline s32 In4bf4(Unk020031ac *p, s32 t, s32 b) {
-    if (p->mUnk_00 >= -0x100000 && p->mUnk_00 < 0x1c0000 && p->mUnk_04 >= t << 1 && p->mUnk_04 < b + (t << 1)) {
+static inline s32 In4bf4(Vec2 *p, s32 t, s32 b) {
+    if (p->mX >= -0x100000 && p->mX < 0x1c0000 && p->mY >= t << 1 && p->mY < b + (t << 1)) {
         return 1;
     }
     return 0;

@@ -298,12 +298,12 @@ Mover::Mover() {
 
 void Mover::Reset() {
     mMoveKind = MOVER_KIND_NONE;
-    mPosition.mUnk_00 = 0;
-    mPosition.mUnk_04 = 0;
+    mPosition.mX = 0;
+    mPosition.mY = 0;
     mStartX = 0;
     mStartY = 0;
-    mGoal.mUnk_00 = 0;
-    mGoal.mUnk_04 = 0;
+    mGoal.mX = 0;
+    mGoal.mY = 0;
     mVelocityX = 0;
     mVelocityY = 0;
     mMoveFrameCount = 0;
@@ -331,22 +331,22 @@ void Mover::AdvanceMove(s32 elapsed) {
     }
     switch (mMoveKind) {
         case MOVER_KIND_INSTANT:
-            mPosition.mUnk_00 = mGoal.mUnk_00;
-            mPosition.mUnk_04 = mGoal.mUnk_04;
+            mPosition.mX = mGoal.mX;
+            mPosition.mY = mGoal.mY;
             mMoveKind = MOVER_KIND_NONE;
             break;
         case MOVER_KIND_LINEAR:
-            mPosition.mUnk_00 = LerpClamped(mStartX, mGoal.mUnk_00, mMoveFrames, mMoveFrameCount);
-            mPosition.mUnk_04 = LerpClamped(mStartY, mGoal.mUnk_04, mMoveFrames, mMoveFrameCount);
+            mPosition.mX = LerpClamped(mStartX, mGoal.mX, mMoveFrames, mMoveFrameCount);
+            mPosition.mY = LerpClamped(mStartY, mGoal.mY, mMoveFrames, mMoveFrameCount);
             break;
         case MOVER_KIND_ANGLE:
-            mPosition.mUnk_00 += mVelocityX * elapsed;
-            mPosition.mUnk_04 += mVelocityY * elapsed;
+            mPosition.mX += mVelocityX * elapsed;
+            mPosition.mY += mVelocityY * elapsed;
             break;
         case MOVER_KIND_ELLIPSE:
             mOrbitAngle += mOrbitAnglePerCall;
-            mPosition.mUnk_00 = mCenterX + FX_Mul(FX_CosIdx(mOrbitAngle), mRadiusX);
-            mPosition.mUnk_04 = mCenterY + FX_Mul(FX_SinIdx(mOrbitAngle), mRadiusY);
+            mPosition.mX = mCenterX + FX_Mul(FX_CosIdx(mOrbitAngle), mRadiusX);
+            mPosition.mY = mCenterY + FX_Mul(FX_SinIdx(mOrbitAngle), mRadiusY);
             break;
         case 5:
         case 6:
@@ -357,17 +357,17 @@ void Mover::AdvanceMove(s32 elapsed) {
     }
 }
 
-void Mover::StartMoveByFrames(Unk020031ac *goal, s32 frameCount) {
+void Mover::StartMoveByFrames(Vec2 *goal, s32 frameCount) {
     mMoveKind = MOVER_KIND_LINEAR;
-    mStartX = mPosition.mUnk_00;
-    mStartY = mPosition.mUnk_04;
-    mGoal.mUnk_00 = goal->mUnk_00;
-    mGoal.mUnk_04 = goal->mUnk_04;
+    mStartX = mPosition.mX;
+    mStartY = mPosition.mY;
+    mGoal.mX = goal->mX;
+    mGoal.mY = goal->mY;
     mMoveFrameCount = frameCount;
     mMoveFrames = 0;
 }
 
-void Mover::StartMoveBySpeed(Unk020031ac *goal, s32 speed) {
+void Mover::StartMoveBySpeed(Vec2 *goal, s32 speed) {
     s32 frames;
 
     if (speed == 0) {
@@ -375,19 +375,19 @@ void Mover::StartMoveBySpeed(Unk020031ac *goal, s32 speed) {
         return;
     }
     mMoveKind = MOVER_KIND_LINEAR;
-    mStartX = mPosition.mUnk_00;
-    mStartY = mPosition.mUnk_04;
-    mGoal.mUnk_00 = goal->mUnk_00;
-    mGoal.mUnk_04 = goal->mUnk_04;
-    frames = ((((s64) ComputeApproxLength(mGoal.mUnk_00 - mStartX, mGoal.mUnk_04 - mStartY) << 0xc) / speed));
+    mStartX = mPosition.mX;
+    mStartY = mPosition.mY;
+    mGoal.mX = goal->mX;
+    mGoal.mY = goal->mY;
+    frames = ((((s64) ComputeApproxLength(mGoal.mX - mStartX, mGoal.mY - mStartY) << 0xc) / speed));
     if (frames >= 0x1000) {
         mMoveFrameCount = frames >> 0xc;
         mMoveFrames = 0;
         return;
     }
     mMoveKind = MOVER_KIND_INSTANT;
-    mGoal.mUnk_00 = goal->mUnk_00;
-    mGoal.mUnk_04 = goal->mUnk_04;
+    mGoal.mX = goal->mX;
+    mGoal.mY = goal->mY;
 }
 
 void Mover::StartAngleMove(u16 angle, s32 speed) {
@@ -402,10 +402,10 @@ void Mover::StartAngleMove(u16 angle, s32 speed) {
     mMoveFrames = 0;
 }
 
-void Mover::StartEllipseMove(Unk020031ac *center, s32 radiusX, s32 radiusY, u16 angle, s16 anglePerCall) {
+void Mover::StartEllipseMove(Vec2 *center, s32 radiusX, s32 radiusY, u16 angle, s16 anglePerCall) {
     mMoveKind = MOVER_KIND_ELLIPSE;
-    mCenterX = center->mUnk_00;
-    mCenterY = center->mUnk_04;
+    mCenterX = center->mX;
+    mCenterY = center->mY;
     mRadiusX = radiusX;
     mRadiusY = radiusY;
     mOrbitAngle = angle;

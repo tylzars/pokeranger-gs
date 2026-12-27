@@ -26,12 +26,12 @@ public:
     void func_ov028_020d8324(s32 a1, s32 a2);
     void func_ov028_020d8350();
     virtual ~CDemoLine();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_ov028_020d7a1c();
 
     /* 00c */ s32 mUnk_0c;
-    /* 010 */ struct Unk020031ac mUnk_10[0x100];
+    /* 010 */ struct Vec2 mUnk_10[0x100];
     /* 810 */ u16 mUnk_810[0x100];
     /* a10 */ u32 mUnk_a10;
     /* a14 */ u16 mUnk_a14;

@@ -8,8 +8,8 @@
 #include "main/code_02025fc4.h"
 
 class IDrawableListener;
-struct Unk020305c4;
-struct Unk020305c4B;
+struct EnvEffectAnimRecord;
+struct ScaleAnim;
 struct EnvEffectParamRecord;
 struct AlphaRamp;
 struct AvalancheParticle;
@@ -35,7 +35,7 @@ public:
     void InitParticles(s32 a1);
     CEnvEffectGimickStorm();
     virtual ~CEnvEffectGimickStorm();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void SetEffectId(s32 a1);
     virtual void Reset();
@@ -52,11 +52,11 @@ public:
     /* 0ec */ s32 mState;
     /* 0f0 */ s32 mUpdateFrames;
     /* 0f4 */ struct EnvEffectParamRecord *mParamRecord;
-    /* 0f8 */ struct Unk020305c4 *mAnimRecord;
+    /* 0f8 */ struct EnvEffectAnimRecord *mAnimRecord;
     /* 0fc */ s32 mUnk_fc;
     /* 100 */ struct EnvEffectParamRecord *mParamRecords[4];
-    /* 110 */ struct Unk020305c4 *mAnimRecords[4];
-    /* 120 */ struct Unk020305c4B mScaleAnim;
+    /* 110 */ struct EnvEffectAnimRecord *mAnimRecords[4];
+    /* 120 */ struct ScaleAnim mScaleAnim;
     /* 160 */ struct AlphaRamp mFadeInRamp;
     /* 16c */ struct AlphaRamp mFadeOutRamp;
     /* 178 */ u8 pad_178[0x4];

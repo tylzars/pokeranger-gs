@@ -263,7 +263,7 @@ void CCommuWaitingRoomState::func_ov002_02116240(s32 a1) {
 
 void CCommuWaitingRoomState::func_v2(CFieldContext *a1, s32 a2) {}
 
-s32 CCommuWaitingRoomState::func_ov002_02116294(Unk020031ac a1, s32 a2, s32 a3) {
+s32 CCommuWaitingRoomState::func_ov002_02116294(Vec2 a1, s32 a2, s32 a3) {
     CCommuDataManager *v2;
     s32 v7;
 
@@ -277,10 +277,10 @@ s32 CCommuWaitingRoomState::func_ov002_02116294(Unk020031ac a1, s32 a2, s32 a3) 
             if (v2->GetPlayerMode(v7 & 0xff) != 4) {
                 break;
             }
-            v5 = (gCommuData.mPlayers[v7].mPlayerState.mPosition[0] << 0xc) - a1.mUnk_00;
+            v5 = (gCommuData.mPlayers[v7].mPlayerState.mPosition[0] << 0xc) - a1.mX;
             v8 = gCommuData.mPlayers[v7].mPlayerState.mPosition[1];
             v8 = (s32) (v8 << 0xc);
-            v8 = (s32) (v8 - a1.mUnk_04);
+            v8 = (s32) (v8 - a1.mY);
             if (AbsValue(v5) > a2 || AbsValue(v8) > a3) {
                 break;
             }
@@ -292,7 +292,7 @@ s32 CCommuWaitingRoomState::func_ov002_02116294(Unk020031ac a1, s32 a2, s32 a3) 
 s32 CCommuWaitingRoomState::func_ov002_0211635c(CCommuContext *a1) {
     s32 v1;
     CActor *v3;
-    Unk020031ac *v4;
+    Vec2 *v4;
     s32 v5;
     ActorIterator sp4;
     sp4.Init(a1->mUnk_237c);

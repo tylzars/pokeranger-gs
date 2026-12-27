@@ -200,8 +200,8 @@ void CSkyShotObject::func_v3() {
     v1->func_v3();
 }
 
-static inline s32 func_ov003_021127bc_inline(Unk020031ac *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    if (a0->mUnk_00 >= a1 && a0->mUnk_00 < a1 + a3 && a0->mUnk_04 >= a2 && a0->mUnk_04 < a2 + a4) {
+static inline s32 func_ov003_021127bc_inline(Vec2 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    if (a0->mX >= a1 && a0->mX < a1 + a3 && a0->mY >= a2 && a0->mY < a2 + a4) {
         return 1;
     }
     return 0;

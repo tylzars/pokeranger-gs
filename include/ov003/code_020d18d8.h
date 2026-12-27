@@ -57,7 +57,7 @@ class CCaptureActorDataManage;
 enum Unkov003_020d2a64E { UNKOV003_020D2A64E_0 };
 
 struct Unkov003_02117438B {
-    /* 00 */ struct Unk020031ac mUnk_00[8];
+    /* 00 */ struct Vec2 mUnk_00[8];
     /* 40 */ u32 mUnk_40;
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
@@ -91,7 +91,7 @@ struct Unkov003_0211e228 {
 };
 
 struct Unkov003_020e45d8 {
-    s32 func_ov003_020e4d48(struct Unk020031ac *a1);
+    s32 func_ov003_020e4d48(struct Vec2 *a1);
     Unkov003_020e45d8();
     ~Unkov003_020e45d8();
     s32 func_ov003_020e4d58();
@@ -143,13 +143,13 @@ struct Unk020524c8C;
 struct Unkov003_020e7934C;
 struct Unkov003_0211e228;
 
-struct Unk020031ac;
+struct Vec2;
 class CCaptureCircle : public CDrawable {
 public:
-    s32 func_ov003_020e7380(struct Unk020031ac *a1);
+    s32 func_ov003_020e7380(struct Vec2 *a1);
     CCaptureCircle();
     virtual ~CCaptureCircle();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_ov003_020e725c(s32 a1);
     void func_ov003_020e72c4();
@@ -158,7 +158,7 @@ public:
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ struct Unk020524c8C *mUnk_10;
-    /* 14 */ struct Unk020031ac *mUnk_14;
+    /* 14 */ struct Vec2 *mUnk_14;
     /* 18 */ u32 mUnk_18;
     /* 1c */ u8 mUnk_1c;
     /* 1d */ u8 pad_1d[0x3];
@@ -176,13 +176,13 @@ class CCaptureDeltaLine : public CDrawable {
 public:
     CCaptureDeltaLine() {}
     virtual ~CCaptureDeltaLine() {}
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    s32 func_ov003_020e7b3c(Unk020031ac *a1, Unk020031ac *a2);
+    s32 func_ov003_020e7b3c(Vec2 *a1, Vec2 *a2);
     void func_ov003_020e78b8();
     void func_ov003_020e78c8();
 
-    /* 0c */ struct Unk020031ac mUnk_0c;
+    /* 0c */ struct Vec2 mUnk_0c;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
@@ -226,4 +226,4 @@ public:
     virtual ~CCapturePokemonSkillActorDataManage();
 };
 
-void func_ov003_020d43e4(struct Unk020031ac *a0, s32 a1, s32 a2, s32 a3);
+void func_ov003_020d43e4(struct Vec2 *a0, s32 a1, s32 a2, s32 a3);

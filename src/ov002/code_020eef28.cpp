@@ -133,11 +133,11 @@ void CFieldTargetObjectSwitchOnce::func_v49(CFieldContext *a1, CCommuDataManager
 }
 
 static inline s32 func_ov002_020ef150_dist(CActor *a0, CActor *obj) {
-    Unk020031ac d = *obj->GetPosition();
-    Unk020031ac *o = a0->GetPosition();
-    d.mUnk_00 -= o->mUnk_00;
-    d.mUnk_04 -= o->mUnk_04;
-    return ComputeApproxLength(d.mUnk_00, d.mUnk_04);
+    Vec2 d = *obj->GetPosition();
+    Vec2 *o = a0->GetPosition();
+    d.mX -= o->mX;
+    d.mY -= o->mY;
+    return ComputeApproxLength(d.mX, d.mY);
 }
 
 static inline BOOL func_ov002_020ef150_valid(ActorIterator *it) {

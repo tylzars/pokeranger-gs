@@ -42,15 +42,15 @@ public:
     void func_ov002_02113628(const void *a1);
     void func_ov002_02113778();
     virtual ~CCommuTextPrimitive();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v4();
     virtual void func_v5(s32 a1);
     virtual void func_v6();
     virtual void func_v7(s32 a1, s32 a2);
     virtual void func_v8(s32 a1, s32 a2);
-    virtual void func_v9(struct Unk020031ac a1);
-    virtual void func_v10(struct Unk020031ac a1);
+    virtual void func_v9(struct Vec2 a1);
+    virtual void func_v10(struct Vec2 a1);
     void func_ov002_02113408();
     void func_ov002_02113460();
     void func_ov002_02113020();

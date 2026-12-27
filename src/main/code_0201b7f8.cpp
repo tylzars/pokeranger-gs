@@ -13,7 +13,7 @@
 void ScrollList::Reset(s32 itemCount) {
     s32 visibleCount;
     s32 i;
-    struct Unk020031ac *unused;
+    struct Vec2 *unused;
 
     mScroll = 0;
     mRow = 0;
@@ -38,8 +38,8 @@ void ScrollList::Reset(s32 itemCount) {
     }
     mManager->SetComponentPosition(0, mCursorId, mManager->GetComponentX(0, mCursorId), mCursorHomeY);
     for (i = 0; i < 0x10; i++) {
-        mRowsToRedraw[i].mUnk_00 = -1;
-        mRowsToRedraw[i].mUnk_04 = -1;
+        mRowsToRedraw[i].mX = -1;
+        mRowsToRedraw[i].mY = -1;
     }
     mManager->SetBgScroll(0, 0, 0, -mY);
     mManager->SetBgScroll(0, mListBg, 0, -mY);
@@ -255,15 +255,15 @@ void ScrollList::Move(s32 direction, s32 frames, s32 movesCursor) {
 }
 
 void ScrollList::RequestRowRedraw(s32 rowSlot, s32 item) {
-    mRowsToRedraw[rowSlot].mUnk_00 = rowSlot;
-    mRowsToRedraw[rowSlot].mUnk_04 = item;
+    mRowsToRedraw[rowSlot].mX = rowSlot;
+    mRowsToRedraw[rowSlot].mY = item;
 }
 
-struct Unk020031ac *ScrollList::GetRowToRedraw() {
+struct Vec2 *ScrollList::GetRowToRedraw() {
     s32 i;
 
     for (i = 0; i < 0x10; i++) {
-        if (mRowsToRedraw[i].mUnk_00 >= 0) {
+        if (mRowsToRedraw[i].mX >= 0) {
             return &mRowsToRedraw[i];
         }
     }

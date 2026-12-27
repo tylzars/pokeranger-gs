@@ -112,13 +112,13 @@ void CCapturePlayer::func_v14(CCapturePokemon *a1) {
     }
     v3 = a1->mUnk_24c->mUnk_2e;
     for (s32 v2 = 0; v2 < 8; v2++) {
-        if (v3 == mUnk_98.mUnk_00[v2].mUnk_00) {
-            mUnk_98.mUnk_00[v2].mUnk_04++;
+        if (v3 == mUnk_98.mUnk_00[v2].mX) {
+            mUnk_98.mUnk_00[v2].mY++;
             break;
         }
-        if (mUnk_98.mUnk_00[v2].mUnk_00 == 0) {
-            mUnk_98.mUnk_00[v2].mUnk_00 = v3;
-            mUnk_98.mUnk_00[v2].mUnk_04 = 1;
+        if (mUnk_98.mUnk_00[v2].mX == 0) {
+            mUnk_98.mUnk_00[v2].mX = v3;
+            mUnk_98.mUnk_00[v2].mY = 1;
             break;
         }
     }

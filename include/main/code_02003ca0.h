@@ -208,9 +208,9 @@ extern struct BackupRegion *gBackupRegionTables[9];
 extern BOOL gBackupIdentified;
 extern struct Unk020bd358 data_020bd358;
 
-BOOL IntersectSegmentCircle(struct Unk020031ac *outPoint, s32 segment, s32 margin, struct UnkS32x4 *circle);
+BOOL IntersectSegmentCircle(struct Vec2 *outPoint, s32 segment, s32 margin, struct UnkS32x4 *circle);
 s32 GetPointSideOfLine(struct UnkS32x4 *line, struct UnkS32x4 *point);
-BOOL IntersectSegments(struct UnkS32x4 *segmentA, struct UnkS32x4 *segmentB, struct Unk020031ac *outPoint);
+BOOL IntersectSegments(struct UnkS32x4 *segmentA, struct UnkS32x4 *segmentB, struct Vec2 *outPoint);
 BOOL TryIdentifyBackup(struct BackupScript *owner);
 void *func_020042c0(void);
 void *func_020042cc(void);

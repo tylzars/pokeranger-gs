@@ -91,9 +91,9 @@ static inline void func_ov002_020e58f0_inline2(struct UnkS32x4 *a, s32 x, s32 y,
     a->mUnk_0c = h;
 }
 
-static inline s32 func_ov002_020e58f0_inline3(struct UnkS32x4 *a, struct Unk020031ac *b) {
-    if (b->mUnk_00 >= a->mUnk_00 && b->mUnk_00 < a->mUnk_00 + a->mUnk_08 && b->mUnk_04 >= a->mUnk_04 &&
-        b->mUnk_04 < a->mUnk_04 + a->mUnk_0c) {
+static inline s32 func_ov002_020e58f0_inline3(struct UnkS32x4 *a, struct Vec2 *b) {
+    if (b->mX >= a->mUnk_00 && b->mX < a->mUnk_00 + a->mUnk_08 && b->mY >= a->mUnk_04 &&
+        b->mY < a->mUnk_04 + a->mUnk_0c) {
         return 1;
     }
     return 0;
@@ -200,12 +200,12 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                 mUnk_18[i].mUnk_00 = 1;
                 mUnk_18[i].mUnk_14 = k;
                 mUnk_18[i].mUnk_16 = m;
-                func_ov002_020e58f0_inline2(&mUnk_18[i].mUnk_04, s->GetPosition()->mUnk_00 + (d->mUnk_4a << 12),
-                                            s->GetPosition()->mUnk_04 + (d->mUnk_4b << 12), d->mUnk_4c << 12,
+                func_ov002_020e58f0_inline2(&mUnk_18[i].mUnk_04, s->GetPosition()->mX + (d->mUnk_4a << 12),
+                                            s->GetPosition()->mY + (d->mUnk_4b << 12), d->mUnk_4c << 12,
                                             d->mUnk_4d << 12);
                 mUnk_18[i].mUnk_18 = d->mUnk_2e;
                 mUnk_18[i].mUnk_1a = -1;
-                s->SetPositionXY(v.mUnk_00 + ((i * 0x10 + 0x20) << 12), v.mUnk_04 - ((i * 8 + 0x40) << 12));
+                s->SetPositionXY(v.mX + ((i * 0x10 + 0x20) << 12), v.mY - ((i * 8 + 0x40) << 12));
             }
             struct ActorData *r = a1->mUnk_1ea4.FindOrLoadData(0x18ef, 3, 5, 0, 0, 0, 0, 0, 0);
             mUnk_14 = data_ov002_02126138.AddActor(NULL, 1);
@@ -287,7 +287,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                 mUnk_08 = 27;
                 return;
             }
-            struct Unk020031ac w;
+            struct Vec2 w;
             struct Unk020031acB v(t->mX << 12, t->mY << 12);
             ScreenToWorld(&a1->mUnk_b0.mUnk_00.mPos, &v, &w);
             for (s32 i = 0; i < mUnk_0c; i++) {

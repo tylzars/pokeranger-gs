@@ -7,7 +7,7 @@
 #include "main/code_02028e3c.h"
 #include "main/code_02023108.h"
 
-struct Unk0202e22cY;
+struct SmokeSortEntry;
 class CEnvEffectBase;
-struct Unk0202ed8c;
-s32 func_0202e204(struct Unk0202e22cY **a0, struct Unk0202e22cY **a1);
+struct LevelRamp;
+s32 CompareSmokeSortEntries(struct SmokeSortEntry **entryA, struct SmokeSortEntry **entryB);

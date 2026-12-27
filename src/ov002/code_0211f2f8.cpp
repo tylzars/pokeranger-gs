@@ -38,13 +38,13 @@ s32 func_ov002_0211f2f8(struct UnkS32x3 *a0) {
     s32 v1;
     s32 v2;
     UnkStruct_020d3894 *v3;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     v1 = a0->mUnk_08;
     v2 = a0->mUnk_04;
     v3 = &data_ov002_021260e0->mUnk_b0;
-    sp0.mUnk_00 = a0->mUnk_00 << 0xc;
-    sp0.mUnk_04 = (v2 << 0xc);
+    sp0.mX = a0->mUnk_00 << 0xc;
+    sp0.mY = (v2 << 0xc);
     v3->func_ov002_020d3800(sp0, v1);
     return 0;
 }
@@ -54,11 +54,11 @@ s32 func_ov002_0211f340(struct UnkS32x3 *a0) {
     s32 v2 = a0->mUnk_04;
     s32 v3 = a0->mUnk_08;
     CActor *v4 = func_ov002_0211ec84();
-    Unk020031ac pos = *(v4->GetPosition());
-    Unk020031ac out;
+    Vec2 pos = *(v4->GetPosition());
+    Vec2 out;
 
-    out.mUnk_00 = pos.mUnk_00 + (v1 << 0xc);
-    out.mUnk_04 = pos.mUnk_04 + (v2 << 0xc);
+    out.mX = pos.mX + (v1 << 0xc);
+    out.mY = pos.mY + (v2 << 0xc);
     data_ov002_021260e0->mUnk_b0.func_ov002_020d3800(*&out, v3);
     return 0;
 }
@@ -85,16 +85,16 @@ s32 func_ov002_0211f3d8(void) {
     CActor *v2;
     s32 v3;
     s32 v4;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     v1 = &data_ov002_021260e0->mUnk_b0;
     if (v1) {
         v2 = func_ov002_0211eb58(-1);
         if (v2) {
-            v3 = v2->GetPosition()->mUnk_00 >> 0xc;
-            v4 = v2->GetPosition()->mUnk_04 >> 0xc;
-            sp0.mUnk_00 = v3 << 0xc;
-            sp0.mUnk_04 = (v4 << 0xc);
+            v3 = v2->GetPosition()->mX >> 0xc;
+            v4 = v2->GetPosition()->mY >> 0xc;
+            sp0.mX = v3 << 0xc;
+            sp0.mY = (v4 << 0xc);
             v1->func_ov002_020d3800(sp0, 0x1e);
         }
     }
@@ -106,11 +106,11 @@ s32 func_ov002_0211f45c(struct UnkS32x4 *a0) {
     s32 v2 = a0->mUnk_08;
     s32 v3 = a0->mUnk_0c;
     CActor *v4 = func_ov002_0211ec74(a0->mUnk_00);
-    Unk020031ac v5 = *(v4->GetPosition());
-    Unk020031ac v6;
+    Vec2 v5 = *(v4->GetPosition());
+    Vec2 v6;
 
-    v6.mUnk_00 = v5.mUnk_00 + (v1 << 0xc);
-    v6.mUnk_04 = v5.mUnk_04 + (v2 << 0xc);
+    v6.mX = v5.mX + (v1 << 0xc);
+    v6.mY = v5.mY + (v2 << 0xc);
     data_ov002_021260e0->mUnk_b0.func_ov002_020d3800(*&v6, v3);
     return 0;
 }

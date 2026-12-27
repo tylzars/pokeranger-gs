@@ -142,10 +142,10 @@ void CDoubleScreenScene::func_ov025_020d03f4() {
     v1->Reset();
     v1->SetCamera(&v2->mUnk_04);
     v2->func_ov025_020d0788();
-    Unk020031ac old = v2->mUnk_04.mPos;
-    Unk020031ac tmp = old;
+    Vec2 old = v2->mUnk_04.mPos;
+    Vec2 tmp = old;
     if (mUnk_18 != 0) {
-        tmp.mUnk_04 -= 0xc0000;
+        tmp.mY -= 0xc0000;
     }
     v2->mUnk_04.mPos = tmp;
     v1->SetupMatrices();

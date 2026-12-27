@@ -869,7 +869,7 @@ void CMultiPlayLevelUpScene::func_ov026_020d9ce0() {
 struct P9d1c {
     s32 x, y;
 };
-static inline s32 in9d1c(struct P9d1c *p, struct Unk020f4380 *r) {
+static inline s32 in9d1c(struct P9d1c *p, struct RectS32 *r) {
     if (p->x >= r->x && p->x < r->x + r->w) {
         if (p->y >= r->y && p->y < r->y + r->h) {
             return 1;

@@ -595,7 +595,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d54d0(s32 a1) {
 }
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d5658() {
-    struct Unk020031ac *v1;
+    struct Vec2 *v1;
 
     if (mUnk_10.IsScrollListEnabled() == 0) {
         return;
@@ -605,9 +605,9 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d5658() {
         return;
     }
     do {
-        func_ov026_020d56ac(v1->mUnk_00, v1->mUnk_04);
-        v1->mUnk_00 = -1;
-        v1->mUnk_04 = -1;
+        func_ov026_020d56ac(v1->mX, v1->mY);
+        v1->mX = -1;
+        v1->mY = -1;
         v1 = mUnk_10.GetScrollRowToRedraw();
     } while (v1 != 0);
 }

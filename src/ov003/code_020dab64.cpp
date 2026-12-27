@@ -153,10 +153,10 @@ void CCapturePichuSupport::func_v2(s32 a1) {
             break;
     }
     if (mAnimPlayer.mHeight < 0x60000) {
-        Unk020031ac sp0 = *GetPosition();
-        sp0.mUnk_00 += mAnimPlayer.mOffset.mUnk_00;
+        Vec2 sp0 = *GetPosition();
+        sp0.mX += mAnimPlayer.mOffset.mX;
         CActor *v9 = &mUnk_1434;
-        sp0.mUnk_04 += mAnimPlayer.mOffset.mUnk_04;
+        sp0.mY += mAnimPlayer.mOffset.mY;
         v9->SetPosition(&sp0);
         s32 v10 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
         v10 = 0x100000 - (v10 + mAnimPlayer.mHeight);
@@ -254,7 +254,7 @@ void CCapturePichuSupport::func_ov003_020db4ec() {
 
 void CCapturePichuSupport::func_ov003_020db504() {
     s32 v1;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     if ((mUnk_1e8 & 1) == 0) {
         return;
@@ -271,8 +271,8 @@ void CCapturePichuSupport::func_ov003_020db504() {
         case 3:
             gSoundManager.MoveSeqVolume(0x7f, 0x1e);
             func_ov003_020dbfcc();
-            sp0.mUnk_00 = 0x40000;
-            sp0.mUnk_04 = 0xe0000;
+            sp0.mX = 0x40000;
+            sp0.mY = 0xe0000;
             StartMoveBySpeed(&sp0, 0x2000);
             mAnimSpeed = 0x1000;
             func_v5(2, 0);
@@ -288,7 +288,7 @@ void CCapturePichuSupport::func_ov003_020db620() {
     v1 = mUnk_1f4;
     switch (v1) {
         case 6:
-            if (GetPosition()->mUnk_04 <= 0xa0000) {
+            if (GetPosition()->mY <= 0xa0000) {
                 return;
             }
             mHeightMotion.StartJump(0x20000, 0x1e, 0);
@@ -337,7 +337,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
     s32 v3;
     s32 v4;
     CCaptureActor *v5;
-    Unk020031ac *v7;
+    Vec2 *v7;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -366,8 +366,8 @@ void CCapturePichuSupport::func_ov003_020db71c() {
                     do {
                         v7 = GetPosition();
                         Unkov003_020e16d0V pos = v5->mUnk_1d4;
-                        v10 = pos.mUnk_00 - v7->mUnk_00;
-                        v11 = pos.mUnk_04 - v7->mUnk_04;
+                        v10 = pos.mX - v7->mX;
+                        v11 = pos.mY - v7->mY;
                         v13 = ComputeApproxLength(v10, v11);
                         if (v13 < v4) {
                             v4 = v13;
@@ -557,12 +557,12 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
                     Unkov003_020e16d0V sp18;
                     s32 y = v9->mUnk_21c;
                     s32 x = v9->mUnk_218;
-                    sp18.mUnk_04 = y;
-                    sp18.mUnk_00 = x;
+                    sp18.mY = y;
+                    sp18.mX = x;
                     sp18.mUnk_08 = v9->mUnk_220;
                     if (i == 3) {
-                        sp18.mUnk_04 -= 0x56000;
-                        sp18.mUnk_04 += FX_Mul(v9->mDrawImp.mScaleX, 0x50000);
+                        sp18.mY -= 0x56000;
+                        sp18.mY += FX_Mul(v9->mDrawImp.mScaleX, 0x50000);
                     }
                     s32 hit = v2->func_ov003_020f3c80(&sp18);
                     if (hit != 0) {
@@ -588,7 +588,7 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
                             }
                         }
                         CActor *icon = &self->mUnk_1fc;
-                        icon->SetPositionXY(sp18.mUnk_00, sp18.mUnk_04);
+                        icon->SetPositionXY(sp18.mX, sp18.mY);
                         icon->func_v5(1, 1);
                         return 1;
                     }
@@ -601,8 +601,8 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
 
 void CCapturePichuSupport::func_ov003_020dbfcc() {
     for (s32 i = 0; i < 4; i++) {
-        mUnk_3d0[i].mUnk_74.mUnk_00 = -0x100000;
-        mUnk_3d0[i].mUnk_74.mUnk_04 = 0xf0000;
+        mUnk_3d0[i].mUnk_74.mX = -0x100000;
+        mUnk_3d0[i].mUnk_74.mY = 0xf0000;
         mUnk_3d0[i].mUnk_7c = 1;
         if (mUnk_3d0[i].mUnk_0f != 0) {
             s32 n = mUnk_3d0[i].mUnk_18c;

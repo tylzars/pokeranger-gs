@@ -103,9 +103,9 @@ s32 data_020bd518;
 s32 CSkyToFieldScene::func_v2() {
     const struct Unk0209c53c *e = &data_0209c53c[*&data_020bd518];
     data_020bd32c.func_0205c3a4_inline()->mUnk_2c = e->mUnk_00;
-    Unk020031ac p;
-    p.mUnk_00 = e->mUnk_04 << 0xc;
-    p.mUnk_04 = e->mUnk_08 << 0xc;
+    Vec2 p;
+    p.mX = e->mUnk_04 << 0xc;
+    p.mY = e->mUnk_08 << 0xc;
     data_020bd32c.func_0205c3a4_inline()->mUnk_24 = p;
     data_020bd32c.func_0205c3a4_inline()->mUnk_2f = 0;
     if (e->mUnk_0c != 0) {

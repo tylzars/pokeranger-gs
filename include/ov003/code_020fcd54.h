@@ -26,7 +26,7 @@ public:
 };
 
 void func_ov003_020fd260(struct Unkov003_020fd260 *a0, struct Unkov003_020f8eacT *a1, s32 a2, struct CG2DCell *a3,
-                         Unk020031ac a4, Unk020031ac a5);
+                         Vec2 a4, Vec2 a5);
 void func_ov003_020fd2c8(Unkov003_020fd260 *a0, s32 a1);
 s32 func_ov003_020fd2b4(s32 *a0);
 void func_ov003_020fd36c(Unkov003_020fd260 *a0);

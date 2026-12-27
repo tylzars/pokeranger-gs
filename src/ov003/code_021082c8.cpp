@@ -109,8 +109,8 @@ void CSkyMenuState::func_v0(CStaffrollContext *a1) {
     a1->func_ov003_021019e8(0x100010e);
     mUnk_fc = 0;
     mUnk_974 = (mUnk_0c << 4) + 0x20 >> 1;
-    mUnk_358.mUnk_00 = 0x38000;
-    mUnk_358.mUnk_04 = 0xf000;
+    mUnk_358.mX = 0x38000;
+    mUnk_358.mY = 0xf000;
     a1->mUnk_cfc.func_ov003_02101e2c(0, 0x18, 0xc, 0x10000);
     G3X_SetClearColor(0, 1, 0x7fff, 0x3f, 0);
     mUnk_04 = 0;
@@ -335,10 +335,10 @@ void CSkyMenuState::func_v3() {
     if ((mUnk_08 & 2) == 0 || (mUnk_08 & 4) != 0) {
         return;
     }
-    Unk020031ac a;
+    Vec2 a;
 
-    a.mUnk_00 = 0xe6000;
-    a.mUnk_04 = 0x2000;
+    a.mX = 0xe6000;
+    a.mY = 0x2000;
     DrawOamsToOamBuffer(&mUnk_1f0[0], func_ov003_02108d38_inline(), gScreenOamBuffers, &a);
     DrawOamsToOamBuffer(&mUnk_1f0[1], func_ov003_02108d38_inline(), gScreenOamBuffers, &mUnk_358);
 }
@@ -467,7 +467,7 @@ s32 CSkyMenuState::func_ov003_02109000() {
             }
         }
     }
-    mUnk_358.mUnk_04 = (mUnk_fc << 0x10) + 0xf000;
+    mUnk_358.mY = (mUnk_fc << 0x10) + 0xf000;
     if (a != 0) {
         gSoundManager.StartSeqArc(4);
     }

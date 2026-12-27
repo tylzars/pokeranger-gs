@@ -283,9 +283,9 @@ void CFieldTargetObjectManage::func_ov002_020ed57c(CCommuDataManager *a1) {
             v6 = v4->mUnk_876;
             if (v6 == 3 || v6 == 0x20) {
                 v7 = v3->func_0204c220(v1);
-                v7->mUnk_00 = v4->GetPosition()->mUnk_00 >> 0xc;
+                v7->mUnk_00 = v4->GetPosition()->mX >> 0xc;
                 v8 = v3->func_0204c220(v1);
-                v8->mUnk_02 = v4->GetPosition()->mUnk_04 >> 0xc;
+                v8->mUnk_02 = v4->GetPosition()->mY >> 0xc;
                 v9 = v1;
                 if (v4->mUnk_876 == 0x20) {
                     v3->func_0204c220(v9)->mUnk_04 = 0x1000;

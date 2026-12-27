@@ -24,7 +24,7 @@ void CFieldTargetObjectStayRock::func_v50(CFieldContext *a1, s32 a2, CCommuDataM
 void CFieldTargetObjectStayRock::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     CFieldPlayer *v1;
-    Unk020031ac *v2;
+    Vec2 *v2;
     struct UnkS32x3 sp0;
 
     if (func_v38() != 0) {
@@ -35,8 +35,8 @@ void CFieldTargetObjectStayRock::func_v49(CFieldContext *a1, CCommuDataManager *
         return;
     }
     v2 = v1->GetPosition();
-    sp0.mUnk_00 = v2->mUnk_00;
-    sp0.mUnk_04 = v2->mUnk_04;
+    sp0.mUnk_00 = v2->mX;
+    sp0.mUnk_04 = v2->mY;
     sp0.mUnk_08 = FX_Mul(v1->mUnk_828 != 0 ? 0xe000 : 0x7000, 0x1666);
     if ((mUnk_920->mUnk_0d != 0 ? CollideCircleEllipse(&sp0, &mUnk_838.mUnk_08, 0, 0)
                                 : CollideCircleRect((Vec3 *) &sp0, &mUnk_838.mUnk_08, 0, 0)) == 0) {
@@ -75,7 +75,7 @@ s32 CFieldTargetObjectStayRock::func_v53(s32 a1, s32 a2) {
 void CFieldTargetObjectStayRockForAction::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     CFieldPlayer *v1;
-    Unk020031ac *v2;
+    Vec2 *v2;
     struct UnkS32x3 sp0;
 
     if (func_v38() != 0) {
@@ -89,8 +89,8 @@ void CFieldTargetObjectStayRockForAction::func_v49(CFieldContext *a1, CCommuData
         return;
     }
     v2 = v1->GetPosition();
-    sp0.mUnk_00 = v2->mUnk_00;
-    sp0.mUnk_04 = v2->mUnk_04;
+    sp0.mUnk_00 = v2->mX;
+    sp0.mUnk_04 = v2->mY;
     sp0.mUnk_08 = FX_Mul(v1->mUnk_828 != 0 ? 0xe000 : 0x7000, 0x1666);
     if ((mUnk_920->mUnk_0d != 0 ? CollideCircleEllipse(&sp0, &mUnk_838.mUnk_08, 0, 0)
                                 : CollideCircleRect((Vec3 *) &sp0, &mUnk_838.mUnk_08, 0, 0)) == 0) {
@@ -102,8 +102,8 @@ void CFieldTargetObjectStayRockForAction::func_v49(CFieldContext *a1, CCommuData
 void CFieldTargetObjectStayRockExplosion::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     CFieldPlayer *v1;
-    Unk020031ac *v2;
-    Unk020031ac *v3;
+    Vec2 *v2;
+    Vec2 *v3;
     struct UnkS32x3 sp0;
 
     if (func_v38() != 0) {
@@ -117,8 +117,8 @@ void CFieldTargetObjectStayRockExplosion::func_v49(CFieldContext *a1, CCommuData
         return;
     }
     v2 = v1->GetPosition();
-    sp0.mUnk_00 = v2->mUnk_00;
-    sp0.mUnk_04 = v2->mUnk_04;
+    sp0.mUnk_00 = v2->mX;
+    sp0.mUnk_04 = v2->mY;
     sp0.mUnk_08 = FX_Mul(v1->mUnk_828 != 0 ? 0xe000 : 0x7000, 0x1666);
     if ((mUnk_920->mUnk_0d != 0 ? CollideCircleEllipse(&sp0, &mUnk_838.mUnk_08, 0, 0)
                                 : CollideCircleRect((Vec3 *) &sp0, &mUnk_838.mUnk_08, 0, 0)) == 0) {
@@ -126,8 +126,8 @@ void CFieldTargetObjectStayRockExplosion::func_v49(CFieldContext *a1, CCommuData
     }
     func_v33(0xc);
     v3 = v1->GetPosition();
-    Unk020031ac rp = *v3;
-    rp.mUnk_00 -= ((mUnk_838.mUnk_08.mUnk_00 + (mUnk_838.mUnk_08.mUnk_08 >> 1)));
-    rp.mUnk_04 -= ((mUnk_838.mUnk_08.mUnk_04 + (mUnk_838.mUnk_08.mUnk_0c >> 1)));
-    v1->func_v34(rp.mUnk_00, rp.mUnk_04, 0x14, mUnk_85c, 0x1e, 0x10);
+    Vec2 rp = *v3;
+    rp.mX -= ((mUnk_838.mUnk_08.mUnk_00 + (mUnk_838.mUnk_08.mUnk_08 >> 1)));
+    rp.mY -= ((mUnk_838.mUnk_08.mUnk_04 + (mUnk_838.mUnk_08.mUnk_0c >> 1)));
+    v1->func_v34(rp.mX, rp.mY, 0x14, mUnk_85c, 0x1e, 0x10);
 }

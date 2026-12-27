@@ -132,7 +132,7 @@ public:
     s32 func_ov002_021005e0();
     void func_ov002_0210069c();
     s32 func_ov002_02100c18();
-    void func_ov002_0210026c(struct UnkStruct_020f8854 *a1, struct Unk020031ac *a2, s32 a3, s32 a4, s32 a5);
+    void func_ov002_0210026c(struct UnkStruct_020f8854 *a1, struct Vec2 *a2, s32 a3, s32 a4, s32 a5);
     s32 func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
     void func_ov002_0210107c();
     void func_ov002_021010e4();
@@ -184,7 +184,7 @@ public:
     /* 828 */ s32 mUnk_828;
     /* 82c */ s32 mUnk_82c;
     /* 830 */ s32 mUnk_830;
-    /* 834 */ struct Unk020031ac mUnk_834;
+    /* 834 */ struct Vec2 mUnk_834;
     /* 83c */ s8 mUnk_83c;
     /* 83d */ u8 pad_83d[0x3];
     /* 840 */ s32 mUnk_840;
@@ -226,7 +226,7 @@ public:
     virtual void func_v5(CFieldContext *a1, s32 a2, s32 a3);
     virtual ~CFieldNpc() {}
 
-    /* 7f4 */ struct Unk020031ac mUnk_7f4;
+    /* 7f4 */ struct Vec2 mUnk_7f4;
     /* 7fc */ s16 mUnk_7fc;
     /* 7fe */ s16 mUnk_7fe;
     /* 800 */ s16 mUnk_800;
@@ -306,21 +306,21 @@ public:
     void func_ov002_020fa338(s32 a1);
     void func_ov002_020fa5ac(s32 a1);
     void func_ov002_020fa76c(s32 a1);
-    s32 func_ov002_020feddc(Unk020031ac pos, s32 angle, s32 range, u32 spread, Unk020031ac *center, s32 radius);
-    s32 func_ov002_020ff014(s32 a1, s32 a2, Unk020031ac *a3, s32 a4);
-    void func_ov002_020ff078(s32 a1, s32 a2, struct Unk020031ac *a3, s32 a4);
+    s32 func_ov002_020feddc(Vec2 pos, s32 angle, s32 range, u32 spread, Vec2 *center, s32 radius);
+    s32 func_ov002_020ff014(s32 a1, s32 a2, Vec2 *a3, s32 a4);
+    void func_ov002_020ff078(s32 a1, s32 a2, struct Vec2 *a3, s32 a4);
     virtual void func_v2(s32 a1);
     virtual void func_v4();
     virtual void func_v5(s32 a1, s32 a2);
     virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 a3);
     virtual void SetPositionXY(s32 a1, s32 a2);
-    virtual void SetPosition(struct Unk020031ac *a1);
-    virtual Unk020031ac *GetPosition();
+    virtual void SetPosition(struct Vec2 *a1);
+    virtual Vec2 *GetPosition();
     virtual s32 IsMoving();
     virtual s32 IsMoveDone();
     virtual void SaveState(struct Unk02010a20T *a1);
     virtual void RestoreState(struct Unk02010a20T *a1);
-    virtual s32 func_v22(struct Unk020031ac a1);
+    virtual s32 func_v22(struct Vec2 a1);
     virtual void func_v23();
     virtual s32 func_v0(s32 a1, s32 a2);
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
@@ -330,7 +330,7 @@ public:
     virtual void func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct ActorData *a6, s32 a7);
     virtual void func_v35(s32 a1);
     virtual void func_v36(s32 a1);
-    virtual void func_v37(struct Unk020031ac *a1, s32 a2);
+    virtual void func_v37(struct Vec2 *a1, s32 a2);
     virtual s32 func_v38();
     virtual void func_v39();
     void func_ov002_020f9d0c(s32 b, s32 c, s32 d, s32 e);
@@ -338,7 +338,7 @@ public:
     s32 func_ov002_020f9f84();
     void func_ov002_020fb074();
 
-    /* 07f4 */ struct Unk020031ac mUnk_7f4;
+    /* 07f4 */ struct Vec2 mUnk_7f4;
     /* 07fc */ s32 mUnk_7fc;
     /* 0800 */ s32 mUnk_800;
     /* 0804 */ class CFieldPokemonState *mUnk_804;
@@ -348,10 +348,10 @@ public:
     /* 0814 */ struct UnkS32x4 mUnk_814;
     /* 0824 */ CFieldTouchable mUnk_824;
     /* 0838 */ struct Unk0205f25c *mUnk_838;
-    /* 083c */ Unk020031ac mUnk_83c;
+    /* 083c */ Vec2 mUnk_83c;
     /* 0844 */ s32 mUnk_844;
     /* 0848 */ s32 mUnk_848;
-    /* 084c */ Unk020031ac mUnk_84c;
+    /* 084c */ Vec2 mUnk_84c;
     /* 0854 */ s32 mUnk_854;
     /* 0858 */ s32 mUnk_858;
     /* 085c */ u16 mUnk_85c;
@@ -400,7 +400,7 @@ public:
     void func_ov002_020dac24(s32 a1);
     void func_ov002_020daca0();
     virtual ~CFieldColorFilter();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;
@@ -440,7 +440,7 @@ class CLargeBmpMapLayerPlane : public CDrawable {
 public:
     CLargeBmpMapLayerPlane();
     virtual ~CLargeBmpMapLayerPlane();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     void InitBuffers(s32 a1);
     void ReleaseBuffers();
@@ -471,7 +471,7 @@ class CLargeBmpMapLayerObjects : public CDrawable {
 public:
     CLargeBmpMapLayerObjects();
     virtual ~CLargeBmpMapLayerObjects();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     void SetIsTall(s32 a1);
@@ -496,7 +496,7 @@ public:
 struct CLargeBmpMapBase : public CDrawable {
     CLargeBmpMapBase();
     virtual ~CLargeBmpMapBase();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     void LoadMap(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     void LoadFile(char *a1, s32 a2);
@@ -509,7 +509,7 @@ struct CLargeBmpMapBase : public CDrawable {
     void NopLargeBmpMap();
     void LoadBlock(s32 a1, s32 a2, u8 **a3, s32 a4);
     void LoadBlockColumn(s32 a1, s32 a2, s32 a3);
-    void AddDrawablesAt(struct Unk020031ac *a1);
+    void AddDrawablesAt(struct Vec2 *a1);
     void AddDrawables(s32 a1, s32 a2, s32 a3);
     s32 GetEntrySize(s32 a1);
     BOOL ReadEntry(s32 a1, void *a2);
@@ -566,16 +566,16 @@ struct CLargeBmpMapBase : public CDrawable {
 struct UnkStruct_020d3894 {
     void func_ov002_020d37a8();
     UnkStruct_020d3894() : mUnk_14(NULL), mUnk_38(0), mUnk_3c(0), mUnk_40(0, 0), mUnk_48(0x100000) {}
-    void func_ov002_020d3800(const struct Unk020031ac &a1, s32 a2);
+    void func_ov002_020d3800(const struct Vec2 &a1, s32 a2);
     void func_ov002_020d3894(s32 a1);
-    void func_ov002_020d3a54(struct Unk020031ac a1);
-    void func_ov002_020d3bb0(const struct Unk020031ac &a1, s32 a2);
+    void func_ov002_020d3a54(struct Vec2 a1);
+    void func_ov002_020d3bb0(const struct Vec2 &a1, s32 a2);
     void func_ov002_020d3bc8();
     void func_ov002_020d3be8(s32 a1, s32 a2, s32 a3);
 
     /* 00 */ Camera mUnk_00;
     /* 14 */ CActor *mUnk_14;
-    /* 18 */ struct Unk020031ac mUnk_18;
+    /* 18 */ struct Vec2 mUnk_18;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
@@ -593,7 +593,7 @@ struct UnkStruct_020d3894 {
     /* 66 */ u16 mUnk_66;
     /* 68 */ s32 mUnk_68;
     /* 6c */ s32 mUnk_6c;
-    /* 70 */ struct Unk020031ac mUnk_70;
+    /* 70 */ struct Vec2 mUnk_70;
 };
 
 struct UnkStruct_020ea1a0 {
@@ -640,7 +640,7 @@ struct UnkStruct_02105938 {
     void func_ov002_02105938(s32 a1);
     void func_ov002_02105978();
     s32 func_ov002_02105a28(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    s32 func_ov002_021059b4(class CFieldContext *a1, struct Unk020031ac *a2);
+    s32 func_ov002_021059b4(class CFieldContext *a1, struct Vec2 *a2);
 
     /* 0 */ s32 mUnk_00;
     /* 4 */ struct Unkov002_02105590 *mUnk_04;
@@ -765,7 +765,7 @@ public:
     void func_ov002_020d87d4();
     void func_ov002_020d8830(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_ov002_020d8870();
-    s32 func_ov002_020d8a9c(struct Unk020031ac *a1, s32 a2, s32 a3, s32 a4);
+    s32 func_ov002_020d8a9c(struct Vec2 *a1, s32 a2, s32 a3, s32 a4);
     inline virtual ~CFieldContext();
     virtual void func_v2(Unk0203f4a8 *a);
     virtual void func_v3();
@@ -862,7 +862,7 @@ public:
     s32 func_ov002_020d8568(const char *a, BOOL b, s32 c);
     void func_ov002_020d8744();
     void func_ov002_020d5b44();
-    s32 func_ov002_020d9e58(struct Unk020031ac a1);
+    s32 func_ov002_020d9e58(struct Vec2 a1);
     void func_ov002_020da1d0();
     void func_ov002_020da258();
 
@@ -974,14 +974,14 @@ inline CFieldContext::CFieldContext()
 struct Unk020f88acC;
 
 struct UnkS32x4;
-struct Unk020031ac;
+struct Vec2;
 class UnkStruct_020f80d0 {
 public:
     UnkStruct_020f80d0();
-    s32 func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3, struct Unk020031ac *a4, struct UnkS32x4 *a5, s32 *a6);
+    s32 func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3, struct Vec2 *a4, struct UnkS32x4 *a5, s32 *a6);
     void func_ov002_020f8558();
     void func_ov002_020f80bc(struct Unkov002_020f83c4D *a1);
-    s32 func_ov002_020f83c4(struct Unk020031ac *a1, s32 a2, struct Unk020031ac *a3);
+    s32 func_ov002_020f83c4(struct Vec2 *a1, s32 a2, struct Vec2 *a3);
 
     /* 0 */ struct Unkov002_020f83c4D *mUnk_00;
 };

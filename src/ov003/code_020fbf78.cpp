@@ -258,7 +258,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
     s32 v10;
     CCapturePlayer **v1;
 
-    Unk020031ac *v17;
+    Vec2 *v17;
     s32 v21;
     CActor *v22;
     CActor *v23;
@@ -296,7 +296,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
                 mUnk_30->func_v5(0x10, 0);
                 mUnk_34->func_v5(1, 0);
                 v17 = mUnk_30->GetPosition();
-                mUnk_34->SetPositionXY(v17->mUnk_00, mUnk_30->GetPosition()->mUnk_04);
+                mUnk_34->SetPositionXY(v17->mX, mUnk_30->GetPosition()->mY);
                 mUnk_34->Enable();
                 v3->func_v3(v11 & 0xff);
                 data_020bd32c.func_0205d3ac(v11);
@@ -353,7 +353,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc9fc() {
     CActor *v6;
     CActor *v7;
     CActor *v8;
-    Unk020031ac sp4;
+    Vec2 sp4;
 
     SoundManager *pD = &gSoundManager;
 
@@ -362,8 +362,8 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc9fc() {
         v2 = mUnk_30;
         v2->GetPosition();
         v3 = mUnk_30;
-        sp4.mUnk_04 = v3->GetPosition()->mUnk_04;
-        sp4.mUnk_00 = -0x40000;
+        sp4.mY = v3->GetPosition()->mY;
+        sp4.mX = -0x40000;
         v4 = mUnk_30;
         v4->StartMoveBySpeed(&sp4, 0x3000);
         mUnk_30->SetFacingAngle(0x6000);
@@ -376,7 +376,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc9fc() {
         switch (v1) {
             case 1:
                 v6 = mUnk_30;
-                if (AbsValue(v6->GetPosition()->mUnk_00 - 0x80000) >= 0x60000) {
+                if (AbsValue(v6->GetPosition()->mX - 0x80000) >= 0x60000) {
                     mUnk_30->mHeightMotion.StartJump(0x40000, 0x20, 0x40000);
                     mUnk_18 = 2;
                 }

@@ -82,11 +82,11 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
     }
     switch (mUnk_48) {
         case 0: {
-            Unk020031ac c = *&b->mUnk_b0.mUnk_40;
-            if (c.mUnk_00 != 0 || c.mUnk_04 != 0) {
-                Unk020031ac d;
-                d.mUnk_00 = 0;
-                d.mUnk_04 = 0;
+            Vec2 c = *&b->mUnk_b0.mUnk_40;
+            if (c.mX != 0 || c.mY != 0) {
+                Vec2 d;
+                d.mX = 0;
+                d.mY = 0;
                 b->mUnk_b0.func_ov002_020d3bb0(*&d, 0x4000);
                 return;
             }

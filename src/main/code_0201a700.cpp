@@ -8,17 +8,17 @@ CMenuComponent::CMenuComponent() {
 
 CMenuComponent::~CMenuComponent() {}
 
-BOOL CMenuComponent::Contains(struct Unk020031ac *point) {
+BOOL CMenuComponent::Contains(struct Vec2 *point) {
     s32 left;
     s32 pointX;
     s32 top;
     s32 pointY;
 
     left = mX;
-    pointX = point->mUnk_00;
+    pointX = point->mX;
     if (pointX >= left && pointX < left + mWidth) {
         top = mY;
-        pointY = point->mUnk_04;
+        pointY = point->mY;
         if (pointY >= top && pointY < top + mHeight) {
             return TRUE;
         }

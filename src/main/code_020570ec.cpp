@@ -49,9 +49,9 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
     CActor *v19;
     CActor *v20;
     CActor *v21;
-    struct Unk020031ac b28;
-    struct Unk020031ac b20;
-    struct Unk020031ac b12;
+    struct Vec2 b28;
+    struct Vec2 b20;
+    struct Vec2 b12;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
@@ -72,8 +72,8 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
             v2->func_02054fe4(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14);
             break;
         case 5:
-            b28.mUnk_00 = a0->mUnk_08;
-            b28.mUnk_04 = a0->mUnk_0c;
+            b28.mX = a0->mUnk_08;
+            b28.mY = a0->mUnk_0c;
             v2->func_02055154(&b28);
             break;
         case 0xc:
@@ -92,13 +92,13 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
             v2->func_020559c0(a0->mUnk_08, a0->mUnk_0c);
             break;
         case 0xe:
-            b20.mUnk_00 = a0->mUnk_08;
-            b20.mUnk_04 = a0->mUnk_0c;
+            b20.mX = a0->mUnk_08;
+            b20.mY = a0->mUnk_0c;
             v2->func_020551f0(&b20, a0->mUnk_10, a0->mUnk_14);
             break;
         case 0x16:
-            b12.mUnk_00 = a0->mUnk_08;
-            b12.mUnk_04 = a0->mUnk_0c;
+            b12.mX = a0->mUnk_08;
+            b12.mY = a0->mUnk_0c;
             v2->func_020552ac(&b12, a0->mUnk_10, a0->mUnk_14, a0->mUnk_18);
             break;
         case 0x10:
@@ -198,13 +198,13 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
             if (!v19) {
                 return 0;
             }
-            return v19->GetPosition()->mUnk_00;
+            return v19->GetPosition()->mX;
         case 9:
             v20 = v2->mUnk_188;
             if (!v20) {
                 return 0;
             }
-            return v20->GetPosition()->mUnk_04;
+            return v20->GetPosition()->mY;
         case 0xa:
             return v2->mUnk_188->mFacingAngle;
         case 0xb:
@@ -226,9 +226,9 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
         case 0x13:
             return LookupShuffledByte((u8) a0->mUnk_04_1);
         case 0x2a:
-            return v2->mUnk_74.mUnk_00;
+            return v2->mUnk_74.mX;
         case 0x2b:
-            return v2->mUnk_74.mUnk_04;
+            return v2->mUnk_74.mY;
     }
     return 0;
 }
@@ -295,8 +295,8 @@ s32 func_02057754(void) {
     return 0;
 }
 
-s32 func_02057768(struct Unk020031ac *a0) {
-    gMessageWindow.SetName(a0->mUnk_00, a0->mUnk_04);
+s32 func_02057768(struct Vec2 *a0) {
+    gMessageWindow.SetName(a0->mX, a0->mY);
     return 0;
 }
 

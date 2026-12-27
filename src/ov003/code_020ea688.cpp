@@ -25,8 +25,8 @@ static inline void func_ov003_020ea688_inline(struct Unkov003_020ea56cV *a0) {
 static inline void func_ov003_020ea688_inline2(struct Unkov003_020ea56cV *a0, s32 y, s32 x) {
     CActor *v33 = a0->mUnk_2dc;
     s32 v36 = v33->mHeightMotion.mBaseHeight + v33->mHeightMotion.mOffset;
-    Unk020031ac *v37 = v33->GetPosition();
-    a0->mUnk_2e0.SetPositionXY(v37->mUnk_00 + (x << 4), v33->GetPosition()->mUnk_04 - v36 + (y << 4));
+    Vec2 *v37 = v33->GetPosition();
+    a0->mUnk_2e0.SetPositionXY(v37->mX + (x << 4), v33->GetPosition()->mY - v36 + (y << 4));
 }
 
 void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
@@ -129,7 +129,7 @@ void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
                 v26->mDrawImp.mScaleY = 4096.0f * (1.0f + 0.1f * (10 - v25));
                 CActor *v27 = mUnk_2dc;
                 s32 v28 = v27->mHeightMotion.mBaseHeight + v27->mHeightMotion.mOffset;
-                if (v27->GetPosition()->mUnk_04 - v28 < 0) {
+                if (v27->GetPosition()->mY - v28 < 0) {
                     mUnk_f4->func_v9();
                     mUnk_22 = 4;
                 }
@@ -159,7 +159,7 @@ void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
             }
             break;
         case 6:
-            if (mUnk_24 != 0 && mUnk_2dc->GetPosition()->mUnk_04 > -0xa000) {
+            if (mUnk_24 != 0 && mUnk_2dc->GetPosition()->mY > -0xa000) {
                 mUnk_24--;
                 UnkS16x3 *v42 = mUnk_2dc->mAnimPlayer.GetPoint(0);
                 if (v42) {

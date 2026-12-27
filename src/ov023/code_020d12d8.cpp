@@ -192,7 +192,7 @@ s32 func_ov023_020d15fc(UnkS32x4 *a0) {
 s32 func_ov023_020d163c(UnkS32x3 *a0) {
     s32 v1;
     CWaterEnemyObject *v3;
-    Unk020031ac *v4;
+    Vec2 *v4;
     s32 v5;
     s32 v6;
 
@@ -202,11 +202,11 @@ s32 func_ov023_020d163c(UnkS32x3 *a0) {
     if (v3) {
         v4 = v3->GetPosition();
         v6 = v5;
-        struct Unk020031ac w = *v4;
-        if (v2 == w.mUnk_00) {
+        struct Vec2 w = *v4;
+        if (v2 == w.mX) {
             return 0;
         }
-        if (v2 < w.mUnk_00) {
+        if (v2 < w.mX) {
             v1 = -v1;
         }
         v3->mUnk_1f0 = v1;
@@ -221,12 +221,12 @@ s32 func_ov023_020d16a4(UnkS32x4 *a0) {
     s32 v2;
     s32 v3;
     CWaterEnemyObject *v4;
-    Unk020031ac b0;
+    Vec2 b0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;
-    b0.mUnk_00 = a0->mUnk_04 << 0xc;
-    b0.mUnk_04 = v2;
+    b0.mX = a0->mUnk_04 << 0xc;
+    b0.mY = v2;
     v3 = a0->mUnk_0c;
     v4 = func_ov023_020d12d8(v1);
     if (v4) {
@@ -241,7 +241,7 @@ s32 func_ov023_020d16fc(UnkS32x5 *a0) {
     s32 v2;
     s32 v4;
     CWaterEnemyObject *v5;
-    Unk020031ac sp0;
+    Vec2 sp0;
     s32 t0;
     s32 t1;
 
@@ -249,8 +249,8 @@ s32 func_ov023_020d16fc(UnkS32x5 *a0) {
     v1 = a0->mUnk_00;
     t0 = a0->mUnk_08 << 0xc;
     t1 = v2;
-    sp0.mUnk_00 = t1;
-    sp0.mUnk_04 = t0;
+    sp0.mX = t1;
+    sp0.mY = t0;
     s32 v3 = a0->mUnk_10;
     v4 = a0->mUnk_0c << 0xc;
     v5 = func_ov023_020d12d8(v1);
@@ -294,12 +294,12 @@ s32 func_ov023_020d17ac(s32 *a0) {
     return -1;
 }
 
-s32 func_ov023_020d17dc(Unk020031ac *a0) {
+s32 func_ov023_020d17dc(Vec2 *a0) {
     s32 v1;
     CWaterEnemyObject *v2;
 
-    v1 = a0->mUnk_04;
-    v2 = func_ov023_020d12d8(a0->mUnk_00);
+    v1 = a0->mY;
+    v2 = func_ov023_020d12d8(a0->mX);
     if (v2) {
         v2->mUnk_1f0 = v1;
     }
@@ -317,44 +317,44 @@ s32 func_ov023_020d17fc(UnkS32x3 *a0) {
     if (v3) {
         v3->SetPositionXY(v1, v2);
         v3->mMover.mMoveKind = MOVER_KIND_INSTANT;
-        v3->mMover.mGoal.mUnk_00 = v1;
-        v3->mMover.mGoal.mUnk_04 = v2;
+        v3->mMover.mGoal.mX = v1;
+        v3->mMover.mGoal.mY = v2;
     }
     return 0;
 }
 
 s32 func_ov023_020d184c(s32 *a0) {
     CWaterEnemyObject *v1;
-    Unk020031ac *v2;
+    Vec2 *v2;
 
     v1 = func_ov023_020d12d8(*a0);
     if (!v1) {
         return 0;
     }
     v2 = v1->GetPosition();
-    struct Unk020031ac w = *v2;
-    return w.mUnk_00 >> 0xc;
+    struct Vec2 w = *v2;
+    return w.mX >> 0xc;
 }
 
 s32 func_ov023_020d1894(s32 *a0) {
     CWaterEnemyObject *v1;
-    Unk020031ac *v2;
+    Vec2 *v2;
 
     v1 = func_ov023_020d12d8(*a0);
     if (!v1) {
         return 0;
     }
     v2 = v1->GetPosition();
-    struct Unk020031ac w = *v2;
-    return w.mUnk_04 >> 0xc;
+    struct Vec2 w = *v2;
+    return w.mY >> 0xc;
 }
 
-s32 func_ov023_020d18dc(Unk020031ac *a0) {
+s32 func_ov023_020d18dc(Vec2 *a0) {
     s32 v1;
     CWaterEnemyObject *v2;
 
-    v1 = a0->mUnk_04;
-    v2 = func_ov023_020d12d8(a0->mUnk_00);
+    v1 = a0->mY;
+    v2 = func_ov023_020d12d8(a0->mX);
     if (v2) {
         v2->func_v5(v1, 0);
     }

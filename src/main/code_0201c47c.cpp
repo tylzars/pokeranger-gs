@@ -687,7 +687,7 @@ void MessageWindow::Draw() {
         mButtonCells[0].DrawToOamBuffer(GetObjCharVramMode(), oamBuffer, &mLeftButtonX);
         mButtonCells[1].DrawToOamBuffer(GetObjCharVramMode(), oamBuffer, &mRightButtonX);
     }
-    struct Unk020031ac *position = &mIconPositions[0];
+    struct Vec2 *position = &mIconPositions[0];
     CG2DCell *cell = &mIconCells[0];
     i = 0;
     for (; i < 4; i++) {

@@ -82,9 +82,9 @@ void CWaterEnemyObject::func_v2(s32 a1) {
     CActor::func_v2(a1);
     v1 = &mUnk_33c;
     v1->func_v0(a1);
-    mUnk_1dc.mUnk_00 = mUnk_1e8 + GetPosition()->mUnk_00;
-    mUnk_1dc.mUnk_04 = func_ov023_020d37d4_inline2(mUnk_1ec + GetPosition()->mUnk_04,
-                                                   mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
+    mUnk_1dc.mUnk_00 = mUnk_1e8 + GetPosition()->mX;
+    mUnk_1dc.mUnk_04 =
+        func_ov023_020d37d4_inline2(mUnk_1ec + GetPosition()->mY, mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
     func_ov023_020d3c90();
     func_ov023_020d3f3c();
     func_ov023_020d3fbc();
@@ -92,7 +92,7 @@ void CWaterEnemyObject::func_v2(s32 a1) {
 
 void CWaterEnemyObject::func_ov023_020d395c() {
     s32 v1;
-    Unk020031ac *v2;
+    Vec2 *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -104,17 +104,17 @@ void CWaterEnemyObject::func_ov023_020d395c() {
         return;
     }
     mUnk_1f4 = v1 - 1;
-    Unk020031ac p = *GetPosition();
-    p.mUnk_00 += mUnk_1f0;
+    Vec2 p = *GetPosition();
+    p.mX += mUnk_1f0;
     mMover.mMoveKind = MOVER_KIND_INSTANT;
-    mMover.mGoal.mUnk_00 = p.mUnk_00;
-    mMover.mGoal.mUnk_04 = p.mUnk_04;
+    mMover.mGoal.mX = p.mX;
+    mMover.mGoal.mY = p.mY;
 }
 
 static inline void s3a60(CWaterEnemyObject *a0, s32 x, s32 y) {
     a0->mMover.mMoveKind = MOVER_KIND_INSTANT;
-    a0->mMover.mGoal.mUnk_00 = x;
-    a0->mMover.mGoal.mUnk_04 = y;
+    a0->mMover.mGoal.mX = x;
+    a0->mMover.mGoal.mY = y;
 }
 void CWaterEnemyObject::func_ov023_020d39c4() {
     s32 v9;
@@ -123,32 +123,32 @@ void CWaterEnemyObject::func_ov023_020d39c4() {
     s32 v6;
     s32 v5;
     s32 v2;
-    Unk020031ac *v1;
+    Vec2 *v1;
 
     v1 = GetPosition();
     v2 = mUnk_1f0;
-    struct Unk020031ac w = *v1;
+    struct Vec2 w = *v1;
     v5 = v2;
     if ((mUnk_1d8 & 0x80000000) != 0) {
         v5 = v2 + (v2 >> 1);
     }
-    v6 = w.mUnk_00 + v5;
-    w.mUnk_00 = v6;
+    v6 = w.mX + v5;
+    w.mX = v6;
     v7 = mUnk_1f8;
     if (v2 < 0) {
         if (v6 <= v7) {
-            w.mUnk_00 = v7;
+            w.mX = v7;
             mUnk_1d4 = 1;
         }
     } else if (v6 >= v7) {
-        w.mUnk_00 = v7;
+        w.mX = v7;
         mUnk_1d4 = 1;
     }
-    v8 = w.mUnk_00;
+    v8 = w.mX;
     mMover.mMoveKind = MOVER_KIND_INSTANT;
-    v9 = w.mUnk_04;
-    mMover.mGoal.mUnk_00 = v8;
-    mMover.mGoal.mUnk_04 = v9;
+    v9 = w.mY;
+    mMover.mGoal.mX = v8;
+    mMover.mGoal.mY = v9;
 }
 
 void CWaterEnemyObject::func_ov023_020d3a60() {
@@ -184,21 +184,21 @@ void CWaterEnemyObject::func_ov023_020d3a60() {
     v7 = mUnk_718;
     v8 = FX_Mul(v4, v5);
     v9 = FX_Mul(v6, v7);
-    v10 = FX_Atan2Idx(mUnk_210 - mUnk_204.mUnk_04, mUnk_20c - mUnk_204.mUnk_00) >> 4 << 1;
+    v10 = FX_Atan2Idx(mUnk_210 - mUnk_204.mY, mUnk_20c - mUnk_204.mX) >> 4 << 1;
     func_02070dfc(&sp0, FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
-    v14 = mUnk_204.mUnk_00;
-    v15 = mUnk_204.mUnk_04;
+    v14 = mUnk_204.mX;
+    v15 = mUnk_204.mY;
     v14 += (FX_Mul(sp0.mUnk_00, v8) + FX_Mul(sp0.mUnk_08, v9));
     v15 += (FX_Mul(sp0.mUnk_04, v8) + FX_Mul(sp0.mUnk_0c, v9));
     s3a60(this, v14, v15);
 }
 
 void CWaterEnemyObject::func_ov023_020d3bcc() {
-    Unk020031ac v1 = *GetPosition();
+    Vec2 v1 = *GetPosition();
 
     mUnk_71c += mUnk_71e;
-    v1.mUnk_00 = mUnk_204.mUnk_00 + FX_Mul(mUnk_714, FX_SinIdx(mUnk_71c));
-    v1.mUnk_04 += mUnk_1f0;
+    v1.mX = mUnk_204.mX + FX_Mul(mUnk_714, FX_SinIdx(mUnk_71c));
+    v1.mY += mUnk_1f0;
     mMover.func_ov025_020d1a34_inline(&v1);
 }
 
@@ -223,8 +223,8 @@ void CWaterEnemyObject::func_ov023_020d3ccc() {
     s32 v1;
     s32 v2;
 
-    v1 = GetPosition()->mUnk_00;
-    v2 = mMover.mGoal.mUnk_00;
+    v1 = GetPosition()->mX;
+    v2 = mMover.mGoal.mX;
     if (v1 == v2) {
         return;
     }
@@ -273,31 +273,31 @@ void CWaterEnemyObject::func_ov023_020d3de0() {
     mUnk_33c.func_0204f508();
 }
 
-void CWaterEnemyObject::func_ov023_020d3e08(Unk020031ac *a1, s32 a2, s32 a3) {
+void CWaterEnemyObject::func_ov023_020d3e08(Vec2 *a1, s32 a2, s32 a3) {
     s32 v2;
 
-    s32 v1 = a1->mUnk_04 - GetPosition()->mUnk_04;
-    v2 = a1->mUnk_00 - GetPosition()->mUnk_00;
-    mUnk_204.mUnk_00 = GetPosition()->mUnk_00 + (v2 >> 1);
-    mUnk_204.mUnk_04 = GetPosition()->mUnk_04 + (v1 >> 1);
+    s32 v1 = a1->mY - GetPosition()->mY;
+    v2 = a1->mX - GetPosition()->mX;
+    mUnk_204.mX = GetPosition()->mX + (v2 >> 1);
+    mUnk_204.mY = GetPosition()->mY + (v1 >> 1);
     mUnk_714 = -ComputeApproxLength(v2, v1) >> 1;
     mUnk_718 = -a2;
-    mUnk_20c = a1->mUnk_00;
-    mUnk_210 = a1->mUnk_04;
+    mUnk_20c = a1->mX;
+    mUnk_210 = a1->mY;
     mUnk_1f4 = a3;
     mUnk_200 = 0;
     mUnk_1d4 = 7;
 }
 
 void CWaterEnemyObject::func_ov023_020d3ed0(s32 a1, s32 a2) {
-    Unk020031ac *v1;
+    Vec2 *v1;
 
     mUnk_71c = 0;
     mUnk_71e = a1;
     mUnk_714 = a2;
     v1 = GetPosition();
-    mUnk_204.mUnk_00 = v1->mUnk_00;
-    mUnk_204.mUnk_04 = v1->mUnk_04;
+    mUnk_204.mX = v1->mX;
+    mUnk_204.mY = v1->mY;
     mUnk_1d4 = 8;
 }
 

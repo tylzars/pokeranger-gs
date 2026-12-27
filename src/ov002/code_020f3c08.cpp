@@ -110,15 +110,15 @@ static inline BOOL func_ov002_020f3dc4_inline(const s32 *r, const Unkov002_020f3
 }
 s32 CFieldTargetObjectSpout::func_ov002_020f3dc4(CFieldContext *a1) {
     CFieldPlayer *v1;
-    Unk020031ac *v2;
-    Unk020031ac *v3;
+    Vec2 *v2;
+    Vec2 *v3;
     s32 v4;
     s32 v5;
-    Unk020031ac *v6;
+    Vec2 *v6;
     s32 v7;
     s32 v8;
-    Unk020031ac *v14;
-    Unk020031ac *v15;
+    Vec2 *v14;
+    Vec2 *v15;
     s32 v16;
     s32 v17;
 
@@ -128,18 +128,18 @@ s32 CFieldTargetObjectSpout::func_ov002_020f3dc4(CFieldContext *a1) {
     }
     v2 = GetPosition();
     v3 = v1->GetPosition();
-    v4 = v3->mUnk_00 - v2->mUnk_00;
-    v5 = v3->mUnk_04 - v2->mUnk_04;
+    v4 = v3->mX - v2->mX;
+    v5 = v3->mY - v2->mY;
     v6 = GetPosition();
     Unkov002_020f3dc4Pt q;
-    q.x = v6->mUnk_00 + (FX_Mul(mUnk_934, v4) + FX_Mul(mUnk_93c, v5));
-    q.y = v6->mUnk_04 + (FX_Mul(mUnk_938, v4) + FX_Mul(mUnk_940, v5));
+    q.x = v6->mX + (FX_Mul(mUnk_934, v4) + FX_Mul(mUnk_93c, v5));
+    q.y = v6->mY + (FX_Mul(mUnk_938, v4) + FX_Mul(mUnk_940, v5));
     s32 v13 = func_ov002_020f3dc4_inline(&mUnk_818.mUnk_08.mUnk_00, q);
     if (v13 != 0) {
         v14 = GetPosition();
         v15 = v1->GetPosition();
-        v16 = v15->mUnk_00 - v14->mUnk_00;
-        v17 = v15->mUnk_04 - v14->mUnk_04;
+        v16 = v15->mX - v14->mX;
+        v17 = v15->mY - v14->mY;
         if (v16 == 0 && v17 == 0) {
             v16 = 0x1000;
             v16 = -v16;
@@ -180,7 +180,7 @@ s32 CFieldTargetObjectSpout::func_v53(s32 a1, s32 a2) {
 
 void CFieldTargetObjectSpout::func_ov002_020f40bc(s32 a1) {
     s32 v1;
-    Unk020031ac *v2;
+    Vec2 *v2;
     s32 v3;
 
     EnvEffectParams sp0;
@@ -200,8 +200,8 @@ void CFieldTargetObjectSpout::func_ov002_020f40bc(s32 a1) {
             break;
     }
     v2 = GetPosition();
-    sp0.mPosition.mUnk_00 = v2->mUnk_00;
-    v3 = v2->mUnk_04;
+    sp0.mPosition.mUnk_00 = v2->mX;
+    v3 = v2->mY;
     sp0.mDuration = a1;
     sp0.mPosition.mUnk_04 = v3;
     sp0.mAngle = mUnk_92c;

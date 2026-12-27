@@ -36,4 +36,4 @@ struct Unkov003_020f49f0Z {
 };
 
 s32 func_ov003_020f49f0(void *a0, struct Unkov003_020f49f0Z **a1, CCaptureCommandManage *a2, u8 *a3);
-s32 func_ov003_020f4cf0(struct Unk020031ac *a0);
+s32 func_ov003_020f4cf0(struct Vec2 *a0);

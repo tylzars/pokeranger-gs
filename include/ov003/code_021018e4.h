@@ -46,7 +46,7 @@ class CSkyColorFilter : public CDrawable {
 public:
     CSkyColorFilter();
     virtual ~CSkyColorFilter() {}
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_ov003_02101e2c(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_ov003_02101e64(s32 a1);
@@ -141,8 +141,8 @@ public:
     /* 2280 */ s32 mUnk_2280;
     /* 2284 */ s32 mUnk_2284[32];
     /* 2304 */ s32 mUnk_2304;
-    /* 2308 */ Unk020031ac mUnk_2308;
-    /* 2310 */ Unk020031ac mUnk_2310[4];
+    /* 2308 */ Vec2 mUnk_2308;
+    /* 2310 */ Vec2 mUnk_2310[4];
     /* 2330 */ s32 mUnk_2330;
     /* 2334 */ s32 mUnk_2334;
     /* 2338 */ ObjFiles mUnk_2338;

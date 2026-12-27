@@ -64,15 +64,15 @@ void CEnvEffectSpot::SetRectAndCenterPivot(s32 x, s32 y, s32 width, s32 height) 
     mPivotY = rectHeight / 2;
 }
 
-void CEnvEffectSpot::SetPosition(struct Unk020031ac *position, s32 a2) {
-    mX = position->mUnk_00 >> 0xc;
-    mY = position->mUnk_04 >> 0xc;
+void CEnvEffectSpot::SetPosition(struct Vec2 *position, s32 a2) {
+    mX = position->mX >> 0xc;
+    mY = position->mY >> 0xc;
 }
 
-void CEnvEffectSpot::SetScale(struct Unk020031ac *scale, s32 a2) {
+void CEnvEffectSpot::SetScale(struct Vec2 *scale, s32 a2) {
     s32 newScale;
 
-    newScale = ((s64) scale->mUnk_00 & -0x1000) / mWidth;
+    newScale = ((s64) scale->mX & -0x1000) / mWidth;
     mUnk_ec = newScale;
     mUnk_e8 = MUL_FIXED12_ROUNDED(newScale, 2);
 }
@@ -211,7 +211,7 @@ void CEnvEffectSpot::func_v3(IDrawableListener *listener) {
     doneListener->OnDrawDone();
 }
 
-s32 CEnvEffectSpot::func_v2(s32 depth, struct Unk020031ac *camera) {
+s32 CEnvEffectSpot::func_v2(s32 depth, struct Vec2 *camera) {
     CEnvEffectBase::func_v2(depth, camera);
 }
 

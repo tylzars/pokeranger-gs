@@ -10,15 +10,15 @@ struct Unkov003_020f26f4B;
 #define MOVER_KIND_LINEAR 2
 #define MOVER_KIND_ANGLE 3
 #define MOVER_KIND_ELLIPSE 4
-struct Unk020031acB : public Unk020031ac {
-    Unk020031acB(const Unk020031ac &a1) : Unk020031ac(a1) {}
-    Unk020031acB(const Unk020031ac *a1) {
-        mUnk_00 = a1->mUnk_00;
-        mUnk_04 = a1->mUnk_04;
+struct Unk020031acB : public Vec2 {
+    Unk020031acB(const Vec2 &a1) : Vec2(a1) {}
+    Unk020031acB(const Vec2 *a1) {
+        mX = a1->mX;
+        mY = a1->mY;
     }
     Unk020031acB(s32 a1, s32 a2) {
-        mUnk_00 = a1;
-        mUnk_04 = a2;
+        mX = a1;
+        mY = a2;
     }
 };
 
@@ -28,10 +28,10 @@ public:
     Mover();
     void Reset();
     void AdvanceMove(s32 a1);
-    void StartMoveByFrames(Unk020031ac *a1, s32 a2);
-    void StartMoveBySpeed(Unk020031ac *a1, s32 a2);
+    void StartMoveByFrames(Vec2 *a1, s32 a2);
+    void StartMoveBySpeed(Vec2 *a1, s32 a2);
     void StartAngleMove(u16 a1, s32 a2);
-    void StartEllipseMove(Unk020031ac *a1, s32 a2, s32 a3, u16 a4, s16 a5);
+    void StartEllipseMove(Vec2 *a1, s32 a2, s32 a3, u16 a4, s16 a5);
 
     void StartMoveByFrames_inline() {
         mMoveKind = 6;
@@ -39,23 +39,23 @@ public:
         mMoveFrameCount = 0;
     }
 
-    void func_ov025_020d1a34_inline(const Unk020031ac *goal) {
+    void func_ov025_020d1a34_inline(const Vec2 *goal) {
         mMoveKind = MOVER_KIND_INSTANT;
-        mGoal.mUnk_00 = goal->mUnk_00;
-        mGoal.mUnk_04 = goal->mUnk_04;
+        mGoal.mX = goal->mX;
+        mGoal.mY = goal->mY;
     }
 
     void CFieldPartyNpc_func_v2_inline(s32 x, s32 y) {
         mMoveKind = MOVER_KIND_INSTANT;
-        mGoal.mUnk_00 = x;
-        mGoal.mUnk_04 = y;
+        mGoal.mX = x;
+        mGoal.mY = y;
     }
 
     /* 00 */ s32 mMoveKind;
-    /* 04 */ Unk020031ac mPosition;
+    /* 04 */ Vec2 mPosition;
     /* 0c */ s32 mStartX;
     /* 10 */ s32 mStartY;
-    /* 14 */ struct Unk020031ac mGoal;
+    /* 14 */ struct Vec2 mGoal;
     /* 1c */ s32 mVelocityX;
     /* 20 */ s32 mVelocityY;
     /* 24 */ s32 mCenterX;

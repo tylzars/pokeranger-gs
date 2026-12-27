@@ -45,7 +45,7 @@ public:
     void ResetRay(s32 a1);
     CEnvEffectFlyBoost();
     virtual ~CEnvEffectFlyBoost();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual s32 GetEffectId();
     virtual void Reset();
@@ -184,7 +184,7 @@ struct StormParticle {
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
-    /* 3c */ struct Unk0203068c mUnk_3c;
+    /* 3c */ struct ScaleAnimState mUnk_3c;
     /* 5c */ u8 pad_5c[0x20];
     /* 7c */ u8 mUnk_7c[0xc];
 };
@@ -203,7 +203,7 @@ class CEnvEffectStorm : public CEnvEffectBase {
 public:
     CEnvEffectStorm();
     virtual ~CEnvEffectStorm();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void Reset();
     virtual void Setup(void *a1);
@@ -214,7 +214,7 @@ public:
     void AdvanceParticle(struct StormParticle *a1);
     void InitParticle(struct StormParticle *a1);
     void BuildSpiralPoints();
-    void InitAnimParams(s32 a1, struct Unk0203068c *a2, s32 a3);
+    void InitAnimParams(s32 a1, struct ScaleAnimState *a2, s32 a3);
     void NopStormParticle(s32 a1, u8 *a2);
 
     /* 0cc */ u8 pad_cc[0x1c];
@@ -249,8 +249,8 @@ public:
     virtual void Setup(void *a1);
     virtual void Update(u32 a1);
     virtual void Release();
-    virtual void SetPosition(struct Unk020031ac *a1, s32 a2);
-    virtual void SetScale(struct Unk020031ac *a1, s32 a2);
+    virtual void SetPosition(struct Vec2 *a1, s32 a2);
+    virtual void SetScale(struct Vec2 *a1, s32 a2);
     virtual void SetAlpha(s32 a1, s32 a2);
     virtual void Start();
     virtual void Stop();

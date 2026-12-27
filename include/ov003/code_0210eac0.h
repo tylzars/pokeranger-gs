@@ -28,7 +28,7 @@ public:
     public:
         CDrawPers(CActor *a1) : mUnk_0c(a1) {}
         void func_ov003_0210f5f0(s32 a1, s32 a2, s32 a3, s32 a4, class CActorDLCell *a5, s32 a6);
-        virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+        virtual s32 func_v2(s32 a1, struct Vec2 *a2);
         virtual void func_v3(IDrawableListener *a1);
 
         /* 0c */ CActor *mUnk_0c;

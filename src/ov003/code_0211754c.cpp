@@ -156,7 +156,7 @@ void CSkyRatiButton::func_v3() {
 
 void CSkyRatiButton::func_ov003_0211784c() {
     s32 v1;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     v1 = mUnk_1d4;
     if ((v1 & 1) == 0) {
@@ -165,24 +165,24 @@ void CSkyRatiButton::func_ov003_0211784c() {
     if ((v1 & 8) == 0) {
         return;
     }
-    if (GetPosition()->mUnk_04 <= 0x80000) {
+    if (GetPosition()->mY <= 0x80000) {
         return;
     }
-    sp0.mUnk_00 = 0xc0000;
-    sp0.mUnk_04 = 0x80000;
+    sp0.mX = 0xc0000;
+    sp0.mY = 0x80000;
     StartMoveBySpeed(&sp0, 0xc000);
     mUnk_1d4 = mUnk_1d4 | 4;
     mUnk_1d8 = 1;
 }
 
 void CSkyRatiButton::func_ov003_021178d4() {
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     if ((mUnk_1d4 & 4) == 0) {
         return;
     }
-    sp0.mUnk_00 = 0x100000;
-    sp0.mUnk_04 = 0xc0000;
+    sp0.mX = 0x100000;
+    sp0.mY = 0xc0000;
     StartMoveBySpeed(&sp0, 0xc000);
     mUnk_1d4 = mUnk_1d4 & ~2;
     mUnk_1d8 = 3;

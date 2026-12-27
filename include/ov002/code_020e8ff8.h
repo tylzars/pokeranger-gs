@@ -33,22 +33,22 @@ public:
         mUnk_14.mUnk_100 = 0;
         mUnk_14.mUnk_108 = 0;
         mUnk_14.mUnk_10c = 0;
-        mUnk_14.mUnk_110.mUnk_00 = 0;
-        mUnk_14.mUnk_110.mUnk_04 = 0;
+        mUnk_14.mUnk_110.mX = 0;
+        mUnk_14.mUnk_110.mY = 0;
         mUnk_12c = 0;
         mUnk_130 = 0;
     }
     void func_ov002_020e946c(class CFieldPokemon *a1, s32 a2);
     void func_ov002_020e96cc(class CFieldPokemon *a1, s32 a2);
     void func_ov002_020e986c(class CFieldPokemon *a1, s32 a2);
-    void func_ov002_020e98a4(class CFieldPokemon *a1, struct Unk020031ac *a2, struct Unk020031ac *a3);
+    void func_ov002_020e98a4(class CFieldPokemon *a1, struct Vec2 *a2, struct Vec2 *a3);
     void func_ov002_020d8cf8_inline2(s32 a, s32 b) {
         mUnk_08 = a;
         mUnk_0c = b;
     }
     void func_ov002_020eab28_inline(s32 a, s32 b) {
-        mUnk_14.mUnk_110.mUnk_00 = a;
-        mUnk_14.mUnk_110.mUnk_04 = b;
+        mUnk_14.mUnk_110.mX = a;
+        mUnk_14.mUnk_110.mY = b;
     }
     virtual void func_v0();
     virtual void func_v1(s32 a1, class CFieldPokemon *a2);
@@ -63,7 +63,7 @@ struct UnkS32x4;
 class CFieldPartnerPokemonState : public CFieldCompanionState {
 public:
     CFieldPartnerPokemonState() : mUnk_138(0xc000), mUnk_13c(0xc000), mUnk_140(0x7000), mUnk_144(0) {}
-    void func_ov002_020e9fd8(struct Unk020031ac *a1);
+    void func_ov002_020e9fd8(struct Vec2 *a1);
     void func_ov002_020ea140();
     void func_ov002_020d8cf8_inline(s32 a, s32 b) {
         mUnk_138 = a;

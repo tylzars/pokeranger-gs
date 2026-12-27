@@ -140,9 +140,9 @@ void CFieldTargetObjectMine::func_ov002_020f0588(CFieldContext *a1) {
 void CFieldTargetObjectMine::func_ov002_020f0680(CFieldContext *a1) {
     s32 v1;
     CFieldPlayer *v2;
-    Unk020031ac *v3;
-    Unk020031ac *v4;
-    Unk020031ac spc;
+    Vec2 *v3;
+    Vec2 *v4;
+    Vec2 spc;
 
     if (a1->func_v29() != 0) {
         mUnk_928 = 1;
@@ -158,21 +158,21 @@ void CFieldTargetObjectMine::func_ov002_020f0680(CFieldContext *a1) {
     }
     v3 = GetPosition();
     v4 = v2->GetPosition();
-    spc.mUnk_00 = v4->mUnk_00 - v3->mUnk_00;
-    spc.mUnk_04 = v4->mUnk_04 - v3->mUnk_04;
+    spc.mX = v4->mX - v3->mX;
+    spc.mY = v4->mY - v3->mY;
     NormalizeVector(&spc);
-    if (v2->func_v34(spc.mUnk_00, spc.mUnk_04, 0x14, 5, 0x1e, 0x10) == 0) {
+    if (v2->func_v34(spc.mX, spc.mY, 0x14, 5, 0x1e, 0x10) == 0) {
         return;
     }
     func_ov002_020ee218(0x1d);
 }
 
 s32 CFieldTargetObjectMine::func_ov002_020f07b4(CFieldContext *a1, s32 a2, CFieldPlayer *a3) {
-    Unk020031ac *v1;
-    Unk020031ac *v2;
+    Vec2 *v1;
+    Vec2 *v2;
     s32 v3;
     s32 v4;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     if (a3->mUnk_7f4 == 3) {
         return 0;
@@ -182,10 +182,10 @@ s32 CFieldTargetObjectMine::func_ov002_020f07b4(CFieldContext *a1, s32 a2, CFiel
     }
     v1 = GetPosition();
     v2 = a3->GetPosition();
-    v3 = v2->mUnk_00 - v1->mUnk_00;
-    sp0.mUnk_00 = v3;
-    sp0.mUnk_04 = v2->mUnk_04 - v1->mUnk_04;
-    if (AbsValue(v3) > a2 || AbsValue(sp0.mUnk_04) > a2) {
+    v3 = v2->mX - v1->mX;
+    sp0.mX = v3;
+    sp0.mY = v2->mY - v1->mY;
+    if (AbsValue(v3) > a2 || AbsValue(sp0.mY) > a2) {
         return 0;
     }
     v4 = 0;

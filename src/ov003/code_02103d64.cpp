@@ -223,12 +223,12 @@ s32 func_ov003_0210414c(UnkS32x7 *a0) {
     s32 v3;
     s32 v4;
     CSkyEnemyObject *v5;
-    struct Unk020031ac b0;
+    struct Vec2 b0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;
-    b0.mUnk_00 = a0->mUnk_04 << 0xc;
-    b0.mUnk_04 = v2;
+    b0.mX = a0->mUnk_04 << 0xc;
+    b0.mY = v2;
     v3 = a0->mUnk_0c;
     v4 = a0->mUnk_10;
     v5 = func_ov003_0210227c(v1);
@@ -248,10 +248,10 @@ s32 func_ov003_021041f8(UnkS32x4 *a0) {
     u16 v1;
     s32 v2;
     CSkyEnemyObject *v3;
-    struct Unk020031ac sp4;
+    struct Vec2 sp4;
 
-    sp4.mUnk_00 = a0->mUnk_04 * 0x1000;
-    sp4.mUnk_04 = a0->mUnk_08 * 0x1000;
+    sp4.mX = a0->mUnk_04 * 0x1000;
+    sp4.mY = a0->mUnk_08 * 0x1000;
     v1 = a0->mUnk_0c;
     v2 = 0xb80;
     v3 = (func_ov003_0210227c(a0->mUnk_00));
@@ -266,8 +266,8 @@ s32 CSkyEnemyObject::GetSortKey() {
     CActor::GetSortKey();
 }
 
-void func_ov003_02112160(CSkyShotObjectManage *a0, s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4, s32 a5,
-                         s32 a6, s32 a7);
+void func_ov003_02112160(CSkyShotObjectManage *a0, s32 a1, struct Vec2 a2, struct Vec2 a3, s32 a4, s32 a5, s32 a6,
+                         s32 a7);
 
 s32 func_ov003_02104284(UnkS32x8 *a0) {
     s32 v1;
@@ -275,15 +275,15 @@ s32 func_ov003_02104284(UnkS32x8 *a0) {
     u16 v5;
     s32 v6;
     CSkyEnemyObject *v7;
-    struct Unk020031ac sp20;
-    struct Unk020031ac sp18;
+    struct Vec2 sp20;
+    struct Vec2 sp18;
 
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_1c;
-    sp20.mUnk_00 = a0->mUnk_08 << 0xc;
-    sp20.mUnk_04 = a0->mUnk_0c << 0xc;
-    sp18.mUnk_00 = a0->mUnk_10 << 0xc;
-    sp18.mUnk_04 = a0->mUnk_14 << 0xc;
+    sp20.mX = a0->mUnk_08 << 0xc;
+    sp20.mY = a0->mUnk_0c << 0xc;
+    sp18.mX = a0->mUnk_10 << 0xc;
+    sp18.mY = a0->mUnk_14 << 0xc;
     v5 = a0->mUnk_18;
     v6 = 0xb80;
     v7 = (func_ov003_0210227c(a0->mUnk_00));
@@ -302,15 +302,15 @@ s32 func_ov003_02104340(UnkS32x9 *a0) {
     s32 v7;
     CSkyShotObjectManage *v10;
     CSkyEnemyObject *v8;
-    struct Unk020031ac sp20;
-    struct Unk020031ac sp18;
+    struct Vec2 sp20;
+    struct Vec2 sp18;
 
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_1c;
-    sp20.mUnk_00 = a0->mUnk_08 << 0xc;
-    sp20.mUnk_04 = a0->mUnk_0c << 0xc;
-    sp18.mUnk_00 = a0->mUnk_10 << 0xc;
-    sp18.mUnk_04 = a0->mUnk_14 << 0xc;
+    sp20.mX = a0->mUnk_08 << 0xc;
+    sp20.mY = a0->mUnk_0c << 0xc;
+    sp18.mX = a0->mUnk_10 << 0xc;
+    sp18.mY = a0->mUnk_14 << 0xc;
     v5 = a0->mUnk_18;
     v6 = a0->mUnk_20;
     v7 = 0xb80;
@@ -337,13 +337,13 @@ s32 func_ov003_02104480(void) {
     return data_ov003_02123148->mUnk_18.mUnk_258 != 3;
 }
 
-s32 func_ov003_021044a0(Unk020031ac *a0) {
+s32 func_ov003_021044a0(Vec2 *a0) {
     CSkyContext *v1;
     CSkyPlayer *v2;
 
     v1 = data_ov003_02123148;
     v2 = &v1->mUnk_18;
-    v2->SetPositionXY(a0->mUnk_00 << 0xc, a0->mUnk_04 << 0xc);
+    v2->SetPositionXY(a0->mX << 0xc, a0->mY << 0xc);
     v1->mUnk_18.mUnk_214 = 0x1000;
     v1->mUnk_18.mUnk_22c = 0xa646e;
     return 0;
@@ -355,7 +355,7 @@ s32 func_ov003_021044ec(void) {
 
     v1 = data_ov003_02123148;
     v2 = &v1->mUnk_18;
-    return v2->GetPosition()->mUnk_00 >> 0xc;
+    return v2->GetPosition()->mX >> 0xc;
 }
 
 s32 func_ov003_02104514(void) {
@@ -364,7 +364,7 @@ s32 func_ov003_02104514(void) {
 
     v1 = data_ov003_02123148;
     v2 = &v1->mUnk_18;
-    return v2->GetPosition()->mUnk_04 >> 0xc;
+    return v2->GetPosition()->mY >> 0xc;
 }
 
 s32 func_ov003_0210453c(void) {
@@ -411,13 +411,13 @@ s32 func_ov003_021045f0(s32 *args) {
     return 0;
 }
 
-static inline void func_ov003_0210464c_inline_k(Unk020031ac *a0, s32 a1, s32 a2) {
-    a0->mUnk_00 = a1;
-    a0->mUnk_04 = a2;
+static inline void func_ov003_0210464c_inline_k(Vec2 *a0, s32 a1, s32 a2) {
+    a0->mX = a1;
+    a0->mY = a2;
 }
 
 s32 func_ov003_0210464c(s32 *a0) {
-    Unk020031ac b0;
+    Vec2 b0;
 
     func_ov003_0210464c_inline_k(&b0, a0[0] << 0xc, a0[1] << 0xc);
     data_ov003_02123148->mUnk_18.func_ov003_0210d288(&b0, a0[2] << 0xc, a0[3]);
@@ -494,31 +494,31 @@ s32 func_ov003_02104824(void) {
     return data_ov003_02122cd8[0].mUnk_58.y * 0x168 >> 0x10;
 }
 
-s32 func_ov003_02104840(Unk020031ac *a0) {
+s32 func_ov003_02104840(Vec2 *a0) {
     CSkyContext *v3;
 
-    struct Unk020031ac w0;
+    struct Vec2 w0;
 
-    w0.mUnk_00 = a0->mUnk_00 << 0xc;
-    w0.mUnk_04 = a0->mUnk_04 << 0xc;
-    struct Unk020031ac w1 = w0;
+    w0.mX = a0->mX << 0xc;
+    w0.mY = a0->mY << 0xc;
+    struct Vec2 w1 = w0;
     v3 = data_ov003_02123148;
-    v3->mUnk_18.mUnk_698.mUnk_00 = w1.mUnk_00;
-    v3->mUnk_18.mUnk_698.mUnk_04 = w1.mUnk_04;
+    v3->mUnk_18.mUnk_698.mX = w1.mX;
+    v3->mUnk_18.mUnk_698.mY = w1.mY;
     return 0;
 }
 
-s32 func_ov003_02104884(Unk020031ac *a0) {
+s32 func_ov003_02104884(Vec2 *a0) {
     CSkyContext *v3;
 
-    struct Unk020031ac w0;
+    struct Vec2 w0;
 
-    w0.mUnk_00 = a0->mUnk_00 << 0xc;
-    w0.mUnk_04 = a0->mUnk_04 << 0xc;
-    struct Unk020031ac w1 = w0;
+    w0.mX = a0->mX << 0xc;
+    w0.mY = a0->mY << 0xc;
+    struct Vec2 w1 = w0;
     v3 = data_ov003_02123148;
-    v3->mUnk_18.mUnk_6a0.mUnk_00 = w1.mUnk_00;
-    v3->mUnk_18.mUnk_6a0.mUnk_04 = w1.mUnk_04;
+    v3->mUnk_18.mUnk_6a0.mX = w1.mX;
+    v3->mUnk_18.mUnk_6a0.mY = w1.mY;
     return 0;
 }
 

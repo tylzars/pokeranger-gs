@@ -43,7 +43,7 @@ public:
     virtual void func_v3();
     virtual void func_v5(class CSkyContext *a1);
     virtual ~CSkyEventFlightState();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     /* 10 */ s32 mUnk_10;
@@ -88,7 +88,7 @@ public:
     /* 100 */ ObjFiles mUnk_100[2];
     /* 1f0 */ CG2DCell mUnk_1f0[2];
     /* 300 */ struct BgFiles mUnk_300;
-    /* 358 */ Unk020031ac mUnk_358;
+    /* 358 */ Vec2 mUnk_358;
     /* 360 */ s32 mUnk_360;
     /* 364 */ struct UnkS16x2 mUnk_364[2][0xc0];
     /* 964 */ s32 mUnk_964;

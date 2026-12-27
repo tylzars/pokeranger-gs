@@ -5,34 +5,34 @@ typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);
 
-void Unk020305c4::func_020305c4(struct Unk020305c4B *a1) {
-    a1->mUnk_00.mUnk_00 = 0;
-    a1->mUnk_00.mUnk_01 = 2;
-    a1->mUnk_00.mUnk_0c = mUnk_04;
-    a1->mUnk_00.mUnk_10 = mUnk_08;
-    a1->mUnk_00.mUnk_18 = mUnk_10;
-    a1->mUnk_00.mUnk_1c = mUnk_0c;
-    a1->mUnk_20 = mUnk_14;
-    a1->mUnk_28 = mUnk_1c;
-    a1->mUnk_24 = mUnk_18;
-    a1->mUnk_2c = mUnk_20;
-    a1->mUnk_00.mUnk_03 = 0;
-    a1->mUnk_00.mUnk_02 = 0;
+void EnvEffectAnimRecord::InitScaleAnim(struct ScaleAnim *a1) {
+    a1->mValues.mIsPingPong = FALSE;
+    a1->mValues.mStepKind = SCALE_STEP_BOTH;
+    a1->mValues.mScaleX = mScaleX;
+    a1->mValues.mScaleY = mScaleY;
+    a1->mValues.mAcceleration = mAcceleration;
+    a1->mValues.mSpeed = mSpeed;
+    a1->mMaxScaleX = mMaxScaleX;
+    a1->mMaxScaleY = mMaxScaleY;
+    a1->mMinScaleX = mMinScaleX;
+    a1->mMinScaleY = mMinScaleY;
+    a1->mValues.mCountLimit = 0;
+    a1->mValues.mCount = 0;
 }
 
-void func_02030620(const struct Unk0209bdd8 *a0, struct Unk020305c4B *a1) {
-    a1->mUnk_00.mUnk_00 = 0;
-    a1->mUnk_00.mUnk_01 = 2;
-    a1->mUnk_00.mUnk_0c = a0->mUnk_00;
-    a1->mUnk_00.mUnk_10 = a0->mUnk_04;
-    a1->mUnk_00.mUnk_18 = a0->mUnk_08;
-    a1->mUnk_00.mUnk_1c = a0->mUnk_0c;
-    a1->mUnk_20 = a0->mUnk_10;
-    a1->mUnk_28 = a0->mUnk_18;
-    a1->mUnk_24 = a0->mUnk_14;
-    a1->mUnk_2c = a0->mUnk_1c;
-    a1->mUnk_30 = a0->mUnk_20;
-    a1->mUnk_34 = a0->mUnk_24;
-    a1->mUnk_00.mUnk_03 = 0;
-    a1->mUnk_00.mUnk_02 = 0;
+void InitScaleAnimFromPreset(const struct ScaleAnimPreset *a0, struct ScaleAnim *a1) {
+    a1->mValues.mIsPingPong = FALSE;
+    a1->mValues.mStepKind = SCALE_STEP_BOTH;
+    a1->mValues.mScaleX = a0->mScaleX;
+    a1->mValues.mScaleY = a0->mScaleY;
+    a1->mValues.mAcceleration = a0->mAcceleration;
+    a1->mValues.mSpeed = a0->mSpeed;
+    a1->mMaxScaleX = a0->mMaxScaleX;
+    a1->mMaxScaleY = a0->mMaxScaleY;
+    a1->mMinScaleX = a0->mMinScaleX;
+    a1->mMinScaleY = a0->mMinScaleY;
+    a1->mAccelerationY = a0->mAccelerationY;
+    a1->mSpeedY = a0->mSpeedY;
+    a1->mValues.mCountLimit = 0;
+    a1->mValues.mCount = 0;
 }

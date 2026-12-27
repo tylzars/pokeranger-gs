@@ -2,39 +2,39 @@
 
 #include "types.h"
 
-struct Unk020305c4;
-struct Unk020305c4B;
+struct EnvEffectAnimRecord;
+struct ScaleAnim;
 struct EnvEffectCorners;
-struct Unk020305c4B;
-struct Unk0209bdd8;
+struct ScaleAnim;
+struct ScaleAnimPreset;
 
-struct Unk020305c4 {
-    void func_020305c4(struct Unk020305c4B *a1);
+struct EnvEffectAnimRecord {
+    void InitScaleAnim(struct ScaleAnim *a1);
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 04 */ s32 mScaleX;
+    /* 08 */ s32 mScaleY;
+    /* 0c */ s32 mSpeed;
+    /* 10 */ s32 mAcceleration;
+    /* 14 */ s32 mMaxScaleX;
+    /* 18 */ s32 mMinScaleX;
+    /* 1c */ s32 mMaxScaleY;
+    /* 20 */ s32 mMinScaleY;
     /* 24 */ u8 pad_24[0x4];
 };
 
-struct Unk0209bdd8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+struct ScaleAnimPreset {
+    /* 00 */ s32 mScaleX;
+    /* 04 */ s32 mScaleY;
+    /* 08 */ s32 mAcceleration;
+    /* 0c */ s32 mSpeed;
+    /* 10 */ s32 mMaxScaleX;
+    /* 14 */ s32 mMinScaleX;
+    /* 18 */ s32 mMaxScaleY;
+    /* 1c */ s32 mMinScaleY;
+    /* 20 */ s32 mAccelerationY;
+    /* 24 */ s32 mSpeedY;
 };
 
-extern const struct EnvEffectCorners data_0209c00c[1];
+extern const struct EnvEffectCorners gNarrowTopCorners[1];
 
-void func_02030620(const struct Unk0209bdd8 *a0, struct Unk020305c4B *a1);
+void InitScaleAnimFromPreset(const struct ScaleAnimPreset *a0, struct ScaleAnim *a1);

@@ -382,15 +382,15 @@ void CQuestScene::func_ov015_020d102c(s32 a1, s32 a2) {
 }
 
 void CQuestScene::func_ov015_020d1144() {
-    struct Unk020031ac *v1;
+    struct Vec2 *v1;
     s32 v2;
 
     while (TRUE) {
         v1 = mUnk_18.GetScrollRowToRedraw();
         if (v1) {
-            func_ov015_020d102c(v1->mUnk_00, v1->mUnk_04);
-            v1->mUnk_00 = -1;
-            v1->mUnk_04 = -1;
+            func_ov015_020d102c(v1->mX, v1->mY);
+            v1->mX = -1;
+            v1->mY = -1;
             continue;
         }
         break;

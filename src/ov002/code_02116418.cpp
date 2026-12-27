@@ -551,7 +551,7 @@ void CReleaseScene::func_ov002_021175d4() {
 }
 
 s32 CReleaseScene::func_ov002_02117838() {
-    Unk020031ac b0 = {0x48, 0xa0};
+    Vec2 b0 = {0x48, 0xa0};
     CTouchPanel *v7;
     SoundManager *b1 = &gSoundManager;
 
@@ -561,8 +561,8 @@ s32 CReleaseScene::func_ov002_02117838() {
     v7 = gTouchInput.GetTouchPanel();
     if (v7->mPressed != 0) {
         s32 v8 = v7->mX;
-        s32 v9 = b0.mUnk_00;
-        s32 v10 = b0.mUnk_04;
+        s32 v9 = b0.mX;
+        s32 v10 = b0.mY;
         s32 v11 = v9 + 0x70;
         s32 v12 = v10 + 0x18;
         s32 v13 = v7->mY;
@@ -577,7 +577,7 @@ s32 CReleaseScene::func_ov002_02117838() {
 }
 
 s32 CReleaseScene::func_ov002_0211791c() {
-    Unk020031ac b0 = {0xe1, -2};
+    Vec2 b0 = {0xe1, -2};
     CTouchPanel *v3;
     SoundManager *b1 = &gSoundManager;
 
@@ -587,8 +587,8 @@ s32 CReleaseScene::func_ov002_0211791c() {
     v3 = gTouchInput.GetTouchPanel();
     if (v3->mPressed != 0) {
         s32 v4 = v3->mX;
-        s32 v5 = b0.mUnk_00;
-        s32 v6 = b0.mUnk_04;
+        s32 v5 = b0.mX;
+        s32 v6 = b0.mY;
         s32 v7 = v5 + 0x20;
         s32 v8 = v6 + 0x20;
         s32 v9 = v3->mY;
@@ -642,7 +642,7 @@ void CReleaseScene::func_ov002_02117a58() {
 typedef s32 (*FN)(...);
 
 struct Unk02117c34T {
-    Unk020031ac mUnk_00[12];
+    Vec2 mUnk_00[12];
 };
 
 void CReleaseScene::func_ov002_02117c34(s32 a1, s32 a2, s32 a3, s32 a4) {
@@ -659,7 +659,7 @@ void CReleaseScene::func_ov002_02117c34(s32 a1, s32 a2, s32 a3, s32 a4) {
     if (p != 0) {
         p->SetData(mUnk_25b4[a1], 0);
         if (i > 7) {
-            p->SetPositionXY(t.mUnk_00[i].mUnk_00 << 0xc, t.mUnk_00[i].mUnk_04 << 0xc);
+            p->SetPositionXY(t.mUnk_00[i].mX << 0xc, t.mUnk_00[i].mY << 0xc);
         } else {
             p->SetPositionXY(func_ov002_02117e00(i) << 0xc, func_ov002_02117f20(i) << 0xc);
         }
@@ -757,7 +757,7 @@ static inline void func_ov002_021180a8_inline(HeightMotion *a0) {
 
 void CReleaseScene::func_ov002_021180a8() {
     s32 i;
-    struct Unk020031ac pos = *(struct Unk020031ac *) gRenderer.mCamera;
+    struct Vec2 pos = *(struct Vec2 *) gRenderer.mCamera;
 
     mUnk_2574 = pos;
     for (i = 0; i < mUnk_18; i++) {
@@ -766,7 +766,7 @@ void CReleaseScene::func_ov002_021180a8() {
         }
         if (mUnk_2554[i] != 0) {
             if (--mUnk_2554[i] == 0) {
-                s32 d = mUnk_25fc[i].mUnk_00->GetPosition()->mUnk_00 - pos.mUnk_00;
+                s32 d = mUnk_25fc[i].mUnk_00->GetPosition()->mX - pos.mX;
                 s32 r;
 
                 if (AbsValue(d) < 0x1000) {
@@ -775,18 +775,18 @@ void CReleaseScene::func_ov002_021180a8() {
                     r = d > 0 ? 0 : 1;
                 }
                 if (r == 0) {
-                    struct Unk020031ac t;
+                    struct Vec2 t;
 
-                    t.mUnk_04 = mUnk_25fc[i].mUnk_00->GetPosition()->mUnk_04;
-                    t.mUnk_00 = pos.mUnk_00 - 0xc0000;
+                    t.mY = mUnk_25fc[i].mUnk_00->GetPosition()->mY;
+                    t.mX = pos.mX - 0xc0000;
                     mUnk_25fc[i].mUnk_00->StartMoveBySpeed(&t, 0x3000);
                     (mUnk_25fc[i].mUnk_00)->SetFacingAngle(0x6000);
                     mUnk_25fc[i].mUnk_00->func_v5(2, 0);
                 } else {
-                    struct Unk020031ac t;
+                    struct Vec2 t;
 
-                    t.mUnk_04 = mUnk_25fc[i].mUnk_00->GetPosition()->mUnk_04;
-                    t.mUnk_00 = pos.mUnk_00 + 0xc0000;
+                    t.mY = mUnk_25fc[i].mUnk_00->GetPosition()->mY;
+                    t.mX = pos.mX + 0xc0000;
                     mUnk_25fc[i].mUnk_00->StartMoveBySpeed(&t, 0x3000);
                     (mUnk_25fc[i].mUnk_00)->SetFacingAngle(0x2000);
                     mUnk_25fc[i].mUnk_00->func_v5(2, 0);
@@ -799,10 +799,10 @@ void CReleaseScene::func_ov002_021180a8() {
         } else {
             switch (mUnk_2534[i]) {
                 case 1: {
-                    if ((mUnk_25fc[i].mUnk_00->mMoveDirection.mUnk_00 > 0 &&
-                         mUnk_25fc[i].mUnk_00->GetPosition()->mUnk_00 - mUnk_2574.mUnk_00 >= 0x60000) ||
-                        (mUnk_25fc[i].mUnk_00->mMoveDirection.mUnk_00 < 0 &&
-                         mUnk_2574.mUnk_00 - mUnk_25fc[i].mUnk_00->GetPosition()->mUnk_00 >= 0x60000)) {
+                    if ((mUnk_25fc[i].mUnk_00->mMoveDirection.mX > 0 &&
+                         mUnk_25fc[i].mUnk_00->GetPosition()->mX - mUnk_2574.mX >= 0x60000) ||
+                        (mUnk_25fc[i].mUnk_00->mMoveDirection.mX < 0 &&
+                         mUnk_2574.mX - mUnk_25fc[i].mUnk_00->GetPosition()->mX >= 0x60000)) {
                         mUnk_25fc[i].mUnk_00->mHeightMotion.StartJump(0x40000, 0x20, 0x40000);
                         mUnk_2534[i] = 2;
                     }
@@ -948,26 +948,26 @@ s32 func_ov002_0211874c(struct Unkov002_02119644 *a0) {
     s32 v3;
     CActor *v4;
     s32 v1;
-    Unk020031ac b0;
+    Vec2 b0;
 
     v1 = a0->mUnk_0c;
     v2 = a0->mUnk_04 << 0xc;
     v3 = a0->mUnk_08 << 0xc;
     v4 = func_ov002_021183fc(a0->mUnk_00);
     if (v4) {
-        b0.mUnk_00 = v2;
-        b0.mUnk_04 = v3;
+        b0.mX = v2;
+        b0.mY = v3;
         v4->mMover.StartMoveByFrames(&b0, v1);
     }
     return 0;
 }
 
-s32 func_ov002_0211879c(struct Unk020031ac *a0) {
+s32 func_ov002_0211879c(struct Vec2 *a0) {
     s32 v1;
     CActor *v2;
 
-    v1 = a0->mUnk_04;
-    v2 = func_ov002_021183fc(a0->mUnk_00);
+    v1 = a0->mY;
+    v2 = func_ov002_021183fc(a0->mX);
     if (v2) {
         v2->func_v5(v1, 1);
     }
@@ -981,7 +981,7 @@ s32 func_ov002_021187d0(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    return v1->GetPosition()->mUnk_00 >> 0xc;
+    return v1->GetPosition()->mX >> 0xc;
 }
 
 s32 func_ov002_02118800(s32 *a0) {
@@ -991,18 +991,18 @@ s32 func_ov002_02118800(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    return v1->GetPosition()->mUnk_04 >> 0xc;
+    return v1->GetPosition()->mY >> 0xc;
 }
 
-s32 func_ov002_02118830(struct Unk020031ac *a0) {
+s32 func_ov002_02118830(struct Vec2 *a0) {
     CFieldContext *v1;
     s32 v2;
     s32 v3;
     CFieldPlayer *v4;
 
     v1 = data_ov002_021260e0;
-    v2 = a0->mUnk_00 << 0xc;
-    v3 = a0->mUnk_04 << 0xc;
+    v2 = a0->mX << 0xc;
+    v3 = a0->mY << 0xc;
     v4 = v1->func_v11(-1);
     v4->SetPositionXY(v2, v3);
     return 0;
@@ -1013,15 +1013,15 @@ s32 func_ov002_0211887c(struct UnkS32x3 *a0) {
     s32 v3;
     s32 v4;
     Mover *v5;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     v1 = data_ov002_021260e0;
     s32 v2 = a0->mUnk_08;
     v3 = a0->mUnk_00 << 0xc;
     v4 = a0->mUnk_04 << 0xc;
     v5 = &v1->func_v11(-1)->mMover;
-    sp0.mUnk_00 = v3;
-    sp0.mUnk_04 = v4;
+    sp0.mX = v3;
+    sp0.mY = v4;
     v5->StartMoveByFrames(&sp0, v2);
     return 0;
 }
@@ -1044,7 +1044,7 @@ s32 func_ov002_02118914(void) {
 
     v1 = data_ov002_021260e0;
     v2 = v1->func_v11(-1);
-    return v2->GetPosition()->mUnk_00 >> 0xc;
+    return v2->GetPosition()->mX >> 0xc;
 }
 
 s32 func_ov002_0211894c(void) {
@@ -1053,7 +1053,7 @@ s32 func_ov002_0211894c(void) {
 
     v1 = data_ov002_021260e0;
     v2 = v1->func_v11(-1);
-    return v2->GetPosition()->mUnk_04 >> 0xc;
+    return v2->GetPosition()->mY >> 0xc;
 }
 
 s32 func_ov002_02118984(void) {
@@ -1201,8 +1201,8 @@ s32 func_ov002_02118c3c(s32 *a0) {
     return 0;
 }
 
-s32 func_ov002_02118cac(struct Unk020031ac *a0) {
-    gMessageWindow.SetName(a0->mUnk_00, a0->mUnk_04);
+s32 func_ov002_02118cac(struct Vec2 *a0) {
+    gMessageWindow.SetName(a0->mX, a0->mY);
     return 0;
 }
 

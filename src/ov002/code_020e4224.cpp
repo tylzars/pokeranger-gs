@@ -157,11 +157,11 @@ static inline void func_ov002_020e457c_inline(s32 a) {
     }
 }
 
-static inline void func_ov002_020e457c_inline2(CFieldActor *a, struct Unk020031ac b) {
+static inline void func_ov002_020e457c_inline2(CFieldActor *a, struct Vec2 b) {
     a->mUnk_7cc = b;
 }
 
-static inline s32 func_ov002_020e457c_inline3(CFieldContext *a, struct Unk020031ac *b) {
+static inline s32 func_ov002_020e457c_inline3(CFieldContext *a, struct Vec2 *b) {
     CFieldPlayer *c = a->func_v11(-1);
     UnkStruct_020f8854 *d = a->mUnk_1df4;
     return d->func_ov002_020f88ac(a->func_v11(-1)->GetPosition(), b, c->mUnk_800, 6, NULL, NULL, NULL, 1);
@@ -252,8 +252,8 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             mUnk_04 = 5;
             break;
         case 5: {
-            struct Unk020031ac w;
-            struct Unk020031ac *v;
+            struct Vec2 w;
+            struct Vec2 *v;
             s32 y;
             s32 x;
 
@@ -261,34 +261,34 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
                 return;
             }
             v = a->func_v11(-1)->GetPosition();
-            y = v->mUnk_04 + 0x10000;
-            x = v->mUnk_00 + 0x18000;
-            w.mUnk_04 = y;
-            w.mUnk_00 = x;
+            y = v->mY + 0x10000;
+            x = v->mX + 0x18000;
+            w.mY = y;
+            w.mX = x;
             mUnk_54->SetFacingAngle(0x6000);
             mUnk_68 = 0;
             if (func_ov002_020e457c_inline3(a, &w) != 0) {
                 w = *a->func_v11(-1)->GetPosition();
-                w.mUnk_00 -= 0x18000;
-                w.mUnk_04 += 0x10000;
+                w.mX -= 0x18000;
+                w.mY += 0x10000;
                 mUnk_54->SetFacingAngle(0x2000);
                 mUnk_68 = 1;
                 if (func_ov002_020e457c_inline3(a, &w) != 0) {
                     w = *a->func_v11(-1)->GetPosition();
-                    w.mUnk_00 += 0x18000;
-                    w.mUnk_04 -= 0x10000;
+                    w.mX += 0x18000;
+                    w.mY -= 0x10000;
                     mUnk_54->SetFacingAngle(0x6000);
                     mUnk_68 = 2;
                     if (func_ov002_020e457c_inline3(a, &w) != 0) {
                         w = *a->func_v11(-1)->GetPosition();
-                        w.mUnk_00 -= 0x18000;
-                        w.mUnk_04 -= 0x10000;
+                        w.mX -= 0x18000;
+                        w.mY -= 0x10000;
                         mUnk_54->SetFacingAngle(0x2000);
                         mUnk_68 = 3;
                         if (func_ov002_020e457c_inline3(a, &w) != 0) {
                             w = *a->func_v11(-1)->GetPosition();
-                            w.mUnk_00 += 0x18000;
-                            w.mUnk_04 += 0x10000;
+                            w.mX += 0x18000;
+                            w.mY += 0x10000;
                             mUnk_54->SetFacingAngle(0x6000);
                             mUnk_68 = 0;
                         }
@@ -331,8 +331,8 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             break;
         case 9:
             gSoundManager.StartSeqArc(0x77);
-            gEnvEffectManage.AddEffectAtWrapper(0x7e, a->func_v11(-1)->GetPosition()->mUnk_00 >> 12,
-                                                a->func_v11(-1)->GetPosition()->mUnk_04 >> 12, 0);
+            gEnvEffectManage.AddEffectAtWrapper(0x7e, a->func_v11(-1)->GetPosition()->mX >> 12,
+                                                a->func_v11(-1)->GetPosition()->mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             mUnk_64 = 0;
             mUnk_04 = 10;
@@ -359,8 +359,8 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             mUnk_04 = 13;
             break;
         case 13: {
-            struct Unk020031ac w;
-            struct Unk020031ac *v;
+            struct Vec2 w;
+            struct Vec2 *v;
             s32 y;
             s32 x;
 
@@ -378,34 +378,34 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             func_ov002_020e457c_inline2(mUnk_54, mUnk_58->mUnk_7cc);
             func_ov002_020e457c_inline7(mUnk_54, mUnk_58->mUnk_7c4);
             v = a->func_v11(-1)->GetPosition();
-            y = v->mUnk_04 + 0x10000;
-            x = v->mUnk_00 + 0x18000;
-            w.mUnk_04 = y;
-            w.mUnk_00 = x;
+            y = v->mY + 0x10000;
+            x = v->mX + 0x18000;
+            w.mY = y;
+            w.mX = x;
             mUnk_54->SetFacingAngle(0x6000);
             mUnk_68 = 0;
             if (func_ov002_020e457c_inline3(a, &w) != 0) {
                 w = *a->func_v11(-1)->GetPosition();
-                w.mUnk_00 -= 0x18000;
-                w.mUnk_04 += 0x10000;
+                w.mX -= 0x18000;
+                w.mY += 0x10000;
                 mUnk_54->SetFacingAngle(0x2000);
                 mUnk_68 = 1;
                 if (func_ov002_020e457c_inline3(a, &w) != 0) {
                     w = *a->func_v11(-1)->GetPosition();
-                    w.mUnk_00 += 0x18000;
-                    w.mUnk_04 -= 0x10000;
+                    w.mX += 0x18000;
+                    w.mY -= 0x10000;
                     mUnk_54->SetFacingAngle(0x6000);
                     mUnk_68 = 2;
                     if (func_ov002_020e457c_inline3(a, &w) != 0) {
                         w = *a->func_v11(-1)->GetPosition();
-                        w.mUnk_00 -= 0x18000;
-                        w.mUnk_04 -= 0x10000;
+                        w.mX -= 0x18000;
+                        w.mY -= 0x10000;
                         mUnk_54->SetFacingAngle(0x2000);
                         mUnk_68 = 3;
                         if (func_ov002_020e457c_inline3(a, &w) != 0) {
                             w = *a->func_v11(-1)->GetPosition();
-                            w.mUnk_00 += 0x18000;
-                            w.mUnk_04 += 0x10000;
+                            w.mX += 0x18000;
+                            w.mY += 0x10000;
                             mUnk_54->SetFacingAngle(0x6000);
                             mUnk_68 = 0;
                         }
@@ -418,8 +418,8 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
                 gEnvEffectManage.SetupEffectTexture(0x7e, 0);
                 mUnk_6c = 1;
             }
-            gEnvEffectManage.AddEffectAtWrapper(0x7e, a->func_v11(-1)->GetPosition()->mUnk_00 >> 12,
-                                                a->func_v11(-1)->GetPosition()->mUnk_04 >> 12, 0);
+            gEnvEffectManage.AddEffectAtWrapper(0x7e, a->func_v11(-1)->GetPosition()->mX >> 12,
+                                                a->func_v11(-1)->GetPosition()->mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             gSoundManager.LoadGroup(0x152);
             gBinaryFileLoadManage->SetAsync(1, "FieldTeleportState.cpp", 0x251, __FUNCTION__);

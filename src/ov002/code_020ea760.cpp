@@ -82,14 +82,14 @@ CActor *CFieldPartyManage::func_v8() {
     return new CFieldPokemon;
 }
 
-s32 CFieldPartyManage::func_ov002_020ea78c(struct Unk020031ac *a1) {
+s32 CFieldPartyManage::func_ov002_020ea78c(struct Vec2 *a1) {
     s32 v1;
     CFieldPokemon *v4;
     CFieldCompanionState *v5;
     s32 v6;
     s32 v7;
     ActorIterator sp8;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     func_ov002_020eab28(a1);
     mUnk_14 = 1;
@@ -110,8 +110,8 @@ s32 CFieldPartyManage::func_ov002_020ea78c(struct Unk020031ac *a1) {
             v6 = (v5->mUnk_130 & 4) != 0;
             if (v6 == 0) {
                 v5->mUnk_130 = v5->mUnk_130 | 8;
-                sp0.mUnk_00 = a1->mUnk_00 + v5->mUnk_14.mUnk_110.mUnk_00;
-                sp0.mUnk_04 = a1->mUnk_04 + v5->mUnk_14.mUnk_110.mUnk_04;
+                sp0.mX = a1->mX + v5->mUnk_14.mUnk_110.mX;
+                sp0.mY = a1->mY + v5->mUnk_14.mUnk_110.mY;
                 v4->StartMoveBySpeed((&sp0), 0x1ccc);
                 v4->func_v5(2, 0);
             }
@@ -160,7 +160,7 @@ void CFieldPartyManage::func_v6(s32 a1) {
 
 void CFieldPartyManage::func_ov002_020ea974() {
     CFieldContext *v1;
-    Unk020031ac *v3;
+    Vec2 *v3;
 
     v1 = data_ov002_021260e0;
     CFieldPlayer *v2 = v1->func_v11(-1);
@@ -168,22 +168,22 @@ void CFieldPartyManage::func_ov002_020ea974() {
     if (mUnk_28 == 0) {
         func_ov002_020ea78c(v3);
     }
-    if (v2->mMoveDirection.mUnk_00 == 0 && v2->mMoveDirection.mUnk_04 == 0) {
+    if (v2->mMoveDirection.mX == 0 && v2->mMoveDirection.mY == 0) {
         if (mUnk_14 == 0) {
             func_ov002_020eab28(v3);
             mUnk_14 = 1;
         } else {
-            if (v3->mUnk_00 == mUnk_20) {
+            if (v3->mX == mUnk_20) {
             }
-            if (v3->mUnk_00 != mUnk_20 || v3->mUnk_04 != mUnk_24) {
+            if (v3->mX != mUnk_20 || v3->mY != mUnk_24) {
                 mUnk_14 = 0;
             }
         }
     } else {
         mUnk_14 = 0;
     }
-    mUnk_20 = v3->mUnk_00;
-    mUnk_24 = v3->mUnk_04;
+    mUnk_20 = v3->mX;
+    mUnk_24 = v3->mY;
 }
 
 s32 CFieldPartyManage::func_ov002_020eaa3c(s32 a1) {
@@ -228,7 +228,7 @@ void CFieldPartyManage::func_ov002_020eab1c(s32 a1) {
     func_ov002_020eaa3c(a1);
 }
 
-void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
+void CFieldPartyManage::func_ov002_020eab28(struct Vec2 *a1) {
     s32 s;
     s32 z;
     s32 l;
@@ -245,7 +245,7 @@ void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
     }
     n = 0;
 
-    struct Unk020031ac v[56];
+    struct Vec2 v[56];
     u8 f[56];
     u8 d[56];
 
@@ -264,19 +264,19 @@ void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
             s32 y = r * FX_SinCosTable_[(a >> 4) * 2];
             s32 x = r * FX_SinCosTable_[(a >> 4) * 2 + 1];
 
-            v[k].mUnk_00 = x;
-            v[k].mUnk_04 = y;
+            v[k].mX = x;
+            v[k].mY = y;
             if (f[k] == 0) {
                 f[k] = 0xff;
                 if (y >= -0x48000 && y <= 0x48000) {
-                    struct Unk020031ac p;
-                    struct Unk020031ac q;
+                    struct Vec2 p;
+                    struct Vec2 q;
 
-                    s32 g = a1->mUnk_04;
-                    s32 h = a1->mUnk_00;
+                    s32 g = a1->mY;
+                    s32 h = a1->mX;
 
-                    p.mUnk_00 = h + x;
-                    p.mUnk_04 = g + y;
+                    p.mX = h + x;
+                    p.mY = g + y;
                     if (func_ov002_020eaec8(a1, &p, 0x3000, &q, 1) == 0) {
                         f[k] = 0;
                         d[n++] = k;
@@ -299,8 +299,8 @@ void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
         }
     }
 
-    s = data_ov002_0211faa4[c - 1].mUnk_04;
-    z = data_ov002_0211faa4[c - 1].mUnk_00 + 0x800;
+    s = data_ov002_0211faa4[c - 1].mY;
+    z = data_ov002_0211faa4[c - 1].mX + 0x800;
     l = n;
     w = 0;
 
@@ -324,10 +324,10 @@ void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
                 if (f[m] == 0) {
                     b = TRUE;
                     f[m] = 1;
-                    const struct Unk020031ac *h = v;
+                    const struct Vec2 *h = v;
                     h += m;
-                    s32 y = h->mUnk_04;
-                    s32 x = h->mUnk_00;
+                    s32 y = h->mY;
+                    s32 x = h->mX;
 
                     e->func_ov002_020eab28_inline(x, y);
                     l--;
@@ -340,10 +340,10 @@ void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
 
                     if (f[m] == 0) {
                         f[m] = 1;
-                        const struct Unk020031ac *h = v;
+                        const struct Vec2 *h = v;
                         h += m;
-                        s32 y = h->mUnk_04;
-                        s32 x = h->mUnk_00;
+                        s32 y = h->mY;
+                        s32 x = h->mX;
 
                         e->func_ov002_020eab28_inline(x, y);
                         l--;
@@ -355,24 +355,24 @@ void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
             s32 m = d[w];
 
             w = (w + 1) % n;
-            const struct Unk020031ac *h = v;
+            const struct Vec2 *h = v;
             h += m;
-            s32 y = h->mUnk_04;
-            s32 x = h->mUnk_00;
+            s32 y = h->mY;
+            s32 x = h->mX;
 
             e->func_ov002_020eab28_inline(x, y);
         }
     }
 }
 
-s32 CFieldPartyManage::func_ov002_020eaec8(Unk020031ac *a1, Unk020031ac *a2, s32 a3, Unk020031ac *a4, s32 a5) {
+s32 CFieldPartyManage::func_ov002_020eaec8(Vec2 *a1, Vec2 *a2, s32 a3, Vec2 *a4, s32 a5) {
     s32 sx, sy;
     s32 dx, dy;
-    Unk020031ac cur = *a1;
-    Unk020031ac next;
+    Vec2 cur = *a1;
+    Vec2 next;
     do {
-        dx = a2->mUnk_00 - cur.mUnk_00;
-        dy = a2->mUnk_04 - cur.mUnk_04;
+        dx = a2->mX - cur.mX;
+        dy = a2->mY - cur.mY;
         s32 i = FX_Atan2Idx(dy, dx) >> 4 << 1;
         sx = FX_SinCosTable_[i + 1] << 4;
         sy = FX_SinCosTable_[i] << 4;
@@ -382,8 +382,8 @@ s32 CFieldPartyManage::func_ov002_020eaec8(Unk020031ac *a1, Unk020031ac *a2, s32
         if (AbsValue(sy) > AbsValue(dy)) {
             sy = dy;
         }
-        next.mUnk_00 = cur.mUnk_00 + sx;
-        next.mUnk_04 = cur.mUnk_04 + sy;
+        next.mX = cur.mX + sx;
+        next.mY = cur.mY + sy;
         s32 hit = 0;
         CFieldContext *const g = data_ov002_021260e0;
         if (g->mUnk_1df4 != NULL) {
@@ -400,8 +400,8 @@ s32 CFieldPartyManage::func_ov002_020eaec8(Unk020031ac *a1, Unk020031ac *a2, s32
                 return 1;
             }
         }
-        cur.mUnk_00 = next.mUnk_00;
-        cur.mUnk_04 = next.mUnk_04;
+        cur.mX = next.mX;
+        cur.mY = next.mY;
     } while (ComputeApproxLength(dx, dy) > 0x10000);
     return 0;
 }
@@ -536,5 +536,5 @@ void CFieldPartyManage::func_v5(CActor *a1) {
     CActorManage::func_v5(a1);
 }
 
-const struct Unk020031ac data_ov002_0211faa4[7] = {{0x0, 0x1000}, {0x2000, 0x4000}, {0x0, 0x2aaa}, {0x0, 0x2000},
-                                                   {0x0, 0x1999}, {0x0, 0x1555},    {0x0, 0x1249}};
+const struct Vec2 data_ov002_0211faa4[7] = {{0x0, 0x1000}, {0x2000, 0x4000}, {0x0, 0x2aaa}, {0x0, 0x2000},
+                                            {0x0, 0x1999}, {0x0, 0x1555},    {0x0, 0x1249}};

@@ -80,8 +80,8 @@
 #include "main/code_0201ab68.h"
 
 CMultiPlaySealInfo::CMultiPlaySealInfo() : mUnk_04(0) {
-    struct Unk020031ac *v2;
-    struct Unk020031ac *v1;
+    struct Vec2 *v2;
+    struct Vec2 *v1;
 
     v1 = mUnk_20.mUnk_00;
     v2 = mUnk_20.mUnk_00 + 8;
@@ -128,7 +128,7 @@ void CMultiPlaySealInfo::func_ov026_020e2cb0(MenuManager *a1, s32 *a2, s32 a3) {
 
 void CMultiPlaySealInfo::func_ov026_020e2d60() {}
 
-struct Unk020031ac *CMultiPlaySealInfo::func_ov026_020e2d64() {
+struct Vec2 *CMultiPlaySealInfo::func_ov026_020e2d64() {
     return mUnk_20.mUnk_00;
 }
 

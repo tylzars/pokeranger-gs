@@ -21,7 +21,7 @@
 #include "ov002/code_020d6408_types.h"
 #include "fx_mtx44.h"
 
-void UnkStruct_020d3894::func_ov002_020d3a54(struct Unk020031ac a1) {
+void UnkStruct_020d3894::func_ov002_020d3a54(struct Vec2 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -31,9 +31,9 @@ void UnkStruct_020d3894::func_ov002_020d3a54(struct Unk020031ac a1) {
     s32 v8;
 
     v1 = mUnk_4c.mUnk_00;
-    v2 = a1.mUnk_00;
+    v2 = a1.mX;
     v3 = v1 + 0x80000;
-    v4 = a1.mUnk_04;
+    v4 = a1.mY;
     if (v2 < v3) {
         if (mUnk_5c != 0) {
             v3 += RandomBelow((mUnk_60 << 1) + 1) << 0xc;
@@ -71,23 +71,23 @@ void UnkStruct_020d3894::func_ov002_020d3a54(struct Unk020031ac a1) {
             }
         }
     }
-    mUnk_00.mPos.mUnk_00 = v3;
-    mUnk_00.mPos.mUnk_04 = v8;
-    mUnk_70.mUnk_00 = v3;
-    mUnk_70.mUnk_04 = v8 + 0x8000;
+    mUnk_00.mPos.mX = v3;
+    mUnk_00.mPos.mY = v8;
+    mUnk_70.mX = v3;
+    mUnk_70.mY = v8 + 0x8000;
 }
 
-void UnkStruct_020d3894::func_ov002_020d3bb0(const struct Unk020031ac &a1, s32 a2) {
-    mUnk_38 = a1.mUnk_00;
-    mUnk_3c = a1.mUnk_04;
+void UnkStruct_020d3894::func_ov002_020d3bb0(const struct Vec2 &a1, s32 a2) {
+    mUnk_38 = a1.mX;
+    mUnk_3c = a1.mY;
     mUnk_48 = a2;
 }
 
 void UnkStruct_020d3894::func_ov002_020d3bc8() {
     mUnk_38 = 0;
     mUnk_3c = 0;
-    mUnk_40.mUnk_00 = 0;
-    mUnk_40.mUnk_04 = 0;
+    mUnk_40.mX = 0;
+    mUnk_40.mY = 0;
     mUnk_48 = 0x100000;
 }
 
@@ -124,13 +124,13 @@ s32 CFieldTargetLineHandle::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-void CFieldTargetLineHandle::func_ov002_020d3c7c(Unk020031ac *a1) {
+void CFieldTargetLineHandle::func_ov002_020d3c7c(Vec2 *a1) {
     CActor *v1;
     s32 v2;
     CActor *v3;
 
-    mUnk_70.mStartX = a1->mUnk_00;
-    mUnk_70.mStartY = a1->mUnk_04;
+    mUnk_70.mStartX = a1->mX;
+    mUnk_70.mStartY = a1->mY;
     v1 = mUnk_28;
     if (v1) {
         v1->func_v3();
@@ -155,9 +155,9 @@ void CFieldTargetLineHandle::func_ov002_020d3d10() {
             line->mUnk_2c[i]->Disable();
         }
     }
-    Unk020031ac diff;
-    diff.mUnk_00 = AbsValue(line->mUnk_0c - line->mUnk_04);
-    diff.mUnk_04 = AbsValue(line->mUnk_10 - line->mUnk_08);
+    Vec2 diff;
+    diff.mX = AbsValue(line->mUnk_0c - line->mUnk_04);
+    diff.mY = AbsValue(line->mUnk_10 - line->mUnk_08);
     s32 distance = FX_Sqrt(diff.LengthSquared());
     line->mUnk_1c = (s32) (((s64) distance << 0xc) / 0x10000) >> 0xc;
     if (line->mUnk_1c >= 0x10) {

@@ -86,10 +86,10 @@ void CFieldTargetObjectPokeSwitch::func_v49(CFieldContext *a1, CCommuDataManager
 static inline s32 has020f1a(ActorIterator *p) {
     return p->mIndex >= 0;
 }
-static inline void sub020f1a(Unk020031ac &p, CActor *a) {
-    Unk020031ac *q = a->GetPosition();
-    p.mUnk_00 -= q->mUnk_00;
-    p.mUnk_04 -= q->mUnk_04;
+static inline void sub020f1a(Vec2 &p, CActor *a) {
+    Vec2 *q = a->GetPosition();
+    p.mX -= q->mX;
+    p.mY -= q->mY;
 }
 void CFieldTargetObject::func_ov002_020f1a90(CFieldContext *a1) {
     if (func_v37() != 0) {
@@ -103,25 +103,25 @@ void CFieldTargetObject::func_ov002_020f1a90(CFieldContext *a1) {
         while (has020f1a(&sp18)) {
             CActor *v5 = sp18.Next();
             if (v5 && v5->mEnabled != 0) {
-                Unk020031ac p = *v5->GetPosition();
+                Vec2 p = *v5->GetPosition();
                 sub020f1a(p, this);
-                if (ComputeApproxLength(p.mUnk_00, p.mUnk_04) <= 0xc000) {
+                if (ComputeApproxLength(p.mX, p.mY) <= 0xc000) {
                     found = 1;
                     break;
                 }
             }
         }
     } else {
-        Unk020031ac p = *a1->func_v11(-1)->GetPosition();
+        Vec2 p = *a1->func_v11(-1)->GetPosition();
         sub020f1a(p, this);
-        if (ComputeApproxLength(p.mUnk_00, p.mUnk_04) <= 0xc000) {
+        if (ComputeApproxLength(p.mX, p.mY) <= 0xc000) {
             found = 1;
         } else {
             CActor *v5 = a1->func_v13(-1)->mUnk_04[0];
             if (v5 && v5->mEnabled != 0) {
-                Unk020031ac p2 = *v5->GetPosition();
+                Vec2 p2 = *v5->GetPosition();
                 sub020f1a(p2, this);
-                if (ComputeApproxLength(p2.mUnk_00, p2.mUnk_04) <= 0xc000) {
+                if (ComputeApproxLength(p2.mX, p2.mY) <= 0xc000) {
                     found = 1;
                 }
             }

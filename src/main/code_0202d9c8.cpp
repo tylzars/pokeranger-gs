@@ -35,11 +35,12 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 
-const struct Unk0209bf74 data_0209bf74[2] = {{0, 0x50, 0, 0}, {0, 0x28, 1, 1}};
-const struct Unk0209bf7c data_0209bf7c[2] = {{1, 0, 0, 0x80, 0xaaa}, {2, 0, 0xaaa, -0x200, 0}};
-const struct UnkS32x4 data_0209bf90[2] = {{-0xc, -0xc, -0xc, -5}, {-0x1b, -0x1b, -0x1b, -5}};
-const struct Unk0209bfb0 data_0209bfb0[2] = {{0x200, 0x200, 0x200, 0x399}, {0x866, 0x866, 0x866, 0x399}};
-const struct Unk0209bfd0 data_0209bfd0[2] = {{0xa00, 0xa00, 0xa00, 0x1b, 0}, {0x1000, 0x1000, 0x1000, 0x1b, 0}};
+const struct StormSmokeScalePreset gStormSmokeScalePresets[2] = {{0, 0x50, 0, 0}, {0, 0x28, 1, 1}};
+const struct LevelRampPreset gStormSmokeRampPresets[2] = {{1, 0, 0, 0x80, 0xaaa}, {2, 0, 0xaaa, -0x200, 0}};
+const struct UnkS32x4 gStormSmokeScaleDeltas[2] = {{-0xc, -0xc, -0xc, -5}, {-0x1b, -0x1b, -0x1b, -5}};
+const struct ScaleLimits gStormSmokeScaleLimits[2] = {{0x200, 0x200, 0x200, 0x399}, {0x866, 0x866, 0x866, 0x399}};
+const struct StormSmokeScaleStart gStormSmokeScaleStarts[2] = {{0xa00, 0xa00, 0xa00, 0x1b, 0},
+                                                               {0x1000, 0x1000, 0x1000, 0x1b, 0}};
 
 // non-matching: sched
 CEnvEffectStormSmoke::CEnvEffectStormSmoke() {
@@ -54,82 +55,82 @@ CEnvEffectStormSmoke::CEnvEffectStormSmoke() {
 }
 
 void CEnvEffectStormSmoke::Reset() {
-    s32 v1;
+    s32 i;
 
     CEnvEffectBase::Reset();
-    v1 = 0;
-    mCounter = v1;
-    mTextureWidth = v1;
-    mTextureHeight = v1;
-    mUnk_118 = v1;
-    mUnk_fc = v1;
+    i = 0;
+    mCounter = i;
+    mTextureWidth = i;
+    mTextureHeight = i;
+    mSortEntryCount = i;
+    mUnk_fc = i;
     do {
-        mUnk_11c[v1] = 0;
-        v1++;
-    } while (v1 < 0x30);
+        mSortEntries[i] = NULL;
+        i++;
+    } while (i < 0x30);
 }
 
-void CEnvEffectStormSmoke::func_0202da6c(struct Unk0202da6cB *a1) {
-    s32 v1;
+void CEnvEffectStormSmoke::InitPuff(struct SmokePuff *puff) {
+    s32 presetIndex;
 
-    v1 = 0;
-    a1->mUnk_0a = v1;
-    a1->mUnk_28 = 1;
-    a1->mUnk_2c = v1;
-    a1->mUnk_30 = v1;
-    a1->mUnk_0c = 0x1f;
-    a1->mUnk_38 = 0x20;
-    a1->mUnk_3c = 0x80;
-    a1->mUnk_34 = v1;
-    a1->mUnk_06 = v1;
-    if (mUnk_e8 == 0xff) {
-        v1 = 1;
+    presetIndex = 0;
+    puff->mUnk_0a = presetIndex;
+    puff->mUnk_28 = 1;
+    puff->mOffsetX = presetIndex;
+    puff->mOffsetY = presetIndex;
+    puff->mAlpha = 0x1f;
+    puff->mUnk_38 = 0x20;
+    puff->mUnk_3c = 0x80;
+    puff->mUnk_34 = presetIndex;
+    puff->mShrinkInterval = presetIndex;
+    if (mSetupEffectId == 0xff) {
+        presetIndex = 1;
     }
-    func_0202e3fc(v1, &a1->mUnk_40, 1);
-    func_0202e69c(v1, &a1->mUnk_80);
+    InitPuffScaleAnim(presetIndex, &puff->mScaleAnim, 1);
+    InitLevelRamp(presetIndex, &puff->mFade);
 }
 
-void CEnvEffectStormSmoke::func_0202dae4(struct Unk0202da6cB *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    Vec3 sp3c;
-    Vec3 sp30;
-    MtxFx43 sp0;
+void CEnvEffectStormSmoke::UpdatePuffOrbit(struct SmokePuff *puff) {
+    s32 radius;
+    s32 sinIndex;
+    s32 sine;
+    Vec3 position;
+    Vec3 circlePoint;
+    MtxFx43 tilt;
 
-    v1 = a1->mUnk_18;
-    v2 = a1->mUnk_14 >> 4 << 1;
-    v3 = FX_SinCosTable_[v2];
-    sp30.x = FX_Mul(v1, v3) + 0x80000;
-    sp30.y = 0;
-    sp30.z = (s32) (((s64) v1 * (FX_SinCosTable_[v2 + 1]) + 0x800) >> 12) + 0x80000;
-    MTX_Identity43_(&sp0);
-    MTX_RotX43_(&sp0, SIN_OF_ANGLE(DEG_TO_ANGLE(315 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(315 << 12)));
-    MTX_MultVec43(&sp30, &sp0, &sp3c);
-    a1->mUnk_20 = sp3c.x >> 0xc;
-    a1->mUnk_24 = sp3c.z >> 0xc;
-    a1->mUnk_14 = a1->mUnk_14 + a1->mUnk_16;
+    radius = puff->mRadius;
+    sinIndex = puff->mAngle >> 4 << 1;
+    sine = FX_SinCosTable_[sinIndex];
+    circlePoint.x = FX_Mul(radius, sine) + 0x80000;
+    circlePoint.y = 0;
+    circlePoint.z = (s32) (((s64) radius * (FX_SinCosTable_[sinIndex + 1]) + 0x800) >> 12) + 0x80000;
+    MTX_Identity43_(&tilt);
+    MTX_RotX43_(&tilt, SIN_OF_ANGLE(DEG_TO_ANGLE(315 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(315 << 12)));
+    MTX_MultVec43(&circlePoint, &tilt, &position);
+    puff->mX = position.x >> 0xc;
+    puff->mY = position.z >> 0xc;
+    puff->mAngle = puff->mAngle + puff->mAnglePerCall;
 }
 
-void CEnvEffectStormSmoke::Setup(void *p) {
-    struct StormSmokeSetup *a1 = (struct StormSmokeSetup *) p;
-    s32 n;
-    struct Unk0202dbbc *v1;
+void CEnvEffectStormSmoke::Setup(void *setupData) {
+    struct StormSmokeSetup *setup = (struct StormSmokeSetup *) setupData;
+    s32 eight;
+    struct SmokeRing *ring;
     s32 i;
     s32 j;
-    u16 v2;
-    struct EnvEffectQuad b0 __attribute__((aligned(4)));
+    u16 startAngle;
+    struct EnvEffectQuad quad __attribute__((aligned(4)));
 
-    SetRectAndPivot(a1->mX, a1->mY, a1->mWidth, a1->mHeight, ENV_PIVOT_CENTER);
-    mUnk_fc = a1->mUnk_20 == 0 ? 0 : 1;
-    mUnk_e8 = a1->mEffectId;
-    CTexture *v4 = a1->mTexture;
-    struct TexturePalette *v5 = a1->mTexturePalette;
-    mTexture = v4;
-    mTexturePalette = v5;
-    n = 8;
-    mTextureWidth = n << v4->mWidthCode;
-    mTextureHeight = n << v4->mHeightCode;
+    SetRectAndPivot(setup->mX, setup->mY, setup->mWidth, setup->mHeight, ENV_PIVOT_CENTER);
+    mUnk_fc = setup->mUnk_20 == 0 ? 0 : 1;
+    mSetupEffectId = setup->mEffectId;
+    CTexture *texture = setup->mTexture;
+    struct TexturePalette *palette = setup->mTexturePalette;
+    mTexture = texture;
+    mTexturePalette = palette;
+    eight = 8;
+    mTextureWidth = eight << texture->mWidthCode;
+    mTextureHeight = eight << texture->mHeightCode;
     mDepthCount = 2;
     mMaterial.mTexture = mTexture;
     mMaterial.mTexturePalette = mTexturePalette;
@@ -141,190 +142,190 @@ void CEnvEffectStormSmoke::Setup(void *p) {
     mMaterial.mPolygonFlags = 0;
     mMaterial.mColor = 0x7fff;
     InitMaterial(&mMaterial);
-    b0.mUnk_02 = 2;
-    b0.mUnk_00 = 0;
-    b0.mTexS = 0;
-    b0.mTexT = 0;
-    b0.mUnk_14 = 0;
-    b0.mUnk_18 = 0;
-    b0.mBufferSize = ((n * 2 + 3) & ~3) + n * 8 + 0x20;
-    b0.mWidth = mWidth;
-    b0.mHeight = mWidth;
-    b0.mTextureWidth = mTextureWidth;
-    b0.mTextureHeight = mTextureHeight;
-    InitQuad(&b0, 0);
-    if (mUnk_e8 == 0xff) {
-        mUnk_10c = 1;
-        mUnk_110 = 8;
+    quad.mUnk_02 = 2;
+    quad.mUnk_00 = 0;
+    quad.mTexS = 0;
+    quad.mTexT = 0;
+    quad.mUnk_14 = 0;
+    quad.mUnk_18 = 0;
+    quad.mBufferSize = ((eight * 2 + 3) & ~3) + eight * 8 + 0x20;
+    quad.mWidth = mWidth;
+    quad.mHeight = mWidth;
+    quad.mTextureWidth = mTextureWidth;
+    quad.mTextureHeight = mTextureHeight;
+    InitQuad(&quad, 0);
+    if (mSetupEffectId == 0xff) {
+        mRingCount = 1;
+        mPuffsPerRing = 8;
     } else {
-        mUnk_10c = 1;
-        mUnk_110 = 3;
+        mRingCount = 1;
+        mPuffsPerRing = 3;
     }
-    mUnk_114 = (struct Unk0202dbbc *) AllocMemory(mUnk_10c * sizeof(struct Unk0202dbbc), 4);
-    v1 = mUnk_114;
-    for (i = 0; i < mUnk_10c; i++) {
+    mRings = (struct SmokeRing *) AllocMemory(mRingCount * sizeof(struct SmokeRing), 4);
+    ring = mRings;
+    for (i = 0; i < mRingCount; i++) {
         j = 0;
-        v1->mUnk_00 = j;
-        v1->mUnk_08 = mUnk_110;
-        v1->mUnk_02 = i * 4;
-        v1->mUnk_06 = mUnk_110;
-        v2 = data_020c20bc_inline(0x10) << 0xc;
-        for (; j < v1->mUnk_06; j++) {
-            func_0202da6c(&v1->mUnk_0c[j]);
-            if (mUnk_e8 == 0xff) {
-                v1->mUnk_0c[j].mUnk_14 = v2 - 0x10000 / v1->mUnk_06 * j;
-                v1->mUnk_0c[j].mUnk_16 = 0x100;
-                v1->mUnk_0c[j].mUnk_1c = (i * 0xc + 0x10) << 0xc;
-                v1->mUnk_0c[j].mUnk_18 = v1->mUnk_0c[j].mUnk_1c + 0x60000;
-                v1->mUnk_0c[j].mUnk_04 = j + data_020c20bc_inline(0xc);
+        ring->mUnk_00 = j;
+        ring->mUpdatedPuffCount = mPuffsPerRing;
+        ring->mUnk_02 = i * 4;
+        ring->mPuffCount = mPuffsPerRing;
+        startAngle = data_020c20bc_inline(0x10) << 0xc;
+        for (; j < ring->mPuffCount; j++) {
+            InitPuff(&ring->mPuffs[j]);
+            if (mSetupEffectId == 0xff) {
+                ring->mPuffs[j].mAngle = startAngle - 0x10000 / ring->mPuffCount * j;
+                ring->mPuffs[j].mAnglePerCall = 0x100;
+                ring->mPuffs[j].mMinRadius = (i * 0xc + 0x10) << 0xc;
+                ring->mPuffs[j].mRadius = ring->mPuffs[j].mMinRadius + 0x60000;
+                ring->mPuffs[j].mDelayTimer = j + data_020c20bc_inline(0xc);
             } else {
-                v1->mUnk_0c[j].mUnk_14 = v2 + (data_020c20bc_inline(0x80) << 9);
-                v1->mUnk_0c[j].mUnk_18 = (0x70 - j * 4) << 0xc;
-                v1->mUnk_0c[j].mUnk_16 = 0x100;
-                v1->mUnk_0c[j].mUnk_04 = j * 8 + data_020c20bc_inline(8);
-                v1->mUnk_0c[j].mUnk_08 = 0;
-                func_0202e69c(0, &v1->mUnk_0c[j].mUnk_80);
+                ring->mPuffs[j].mAngle = startAngle + (data_020c20bc_inline(0x80) << 9);
+                ring->mPuffs[j].mRadius = (0x70 - j * 4) << 0xc;
+                ring->mPuffs[j].mAnglePerCall = 0x100;
+                ring->mPuffs[j].mDelayTimer = j * 8 + data_020c20bc_inline(8);
+                ring->mPuffs[j].mShrinkFrames = 0;
+                InitLevelRamp(0, &ring->mPuffs[j].mFade);
             }
-            v1->mUnk_0c[j].mUnk_08 = 0;
-            func_0202e69c(0, &v1->mUnk_0c[j].mUnk_80);
-            func_0202dae4(&v1->mUnk_0c[j]);
+            ring->mPuffs[j].mShrinkFrames = 0;
+            InitLevelRamp(0, &ring->mPuffs[j].mFade);
+            UpdatePuffOrbit(&ring->mPuffs[j]);
         }
-        v1++;
+        ring++;
     }
     SetEffectId(0xf0);
-    mUnk_100 = 0;
+    mIsStarted = FALSE;
 }
 
 void CEnvEffectStormSmoke::Release() {
-    CEnvEffectBase::SetVisible(0, -1);
+    CEnvEffectBase::SetVisible(FALSE, -1);
     CEnvEffectBase::Release();
-    if (mUnk_114 != 0) {
-        delete mUnk_114;
-        mUnk_114 = 0;
+    if (mRings != NULL) {
+        delete mRings;
+        mRings = NULL;
     }
     mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
 }
 
-void CEnvEffectStormSmoke::Update(u32 a1) {
-    s32 n;
+void CEnvEffectStormSmoke::Update(u32 elapsed) {
+    s32 entryCount;
     s32 j;
     s32 i;
 
-    if (mUnk_100 == 0) {
-        mUnk_100 = 1;
+    if (mIsStarted == FALSE) {
+        mIsStarted = TRUE;
         mTimer = 0x50;
         mCounter = 0;
-        CEnvEffectBase::SetVisible(1, -1);
+        CEnvEffectBase::SetVisible(TRUE, -1);
         return;
     }
-    n = 0;
-    for (j = 0; j < mUnk_10c; j++) {
-        struct Unk0202dbbc *g = &mUnk_114[j];
-        for (i = 0; i < g->mUnk_08; i++) {
-            struct Unk0202da6cB *e = &g->mUnk_0c[i];
-            if (e->mUnk_04 != 0) {
-                e->mUnk_04--;
+    entryCount = 0;
+    for (j = 0; j < mRingCount; j++) {
+        struct SmokeRing *ring = &mRings[j];
+        for (i = 0; i < ring->mUpdatedPuffCount; i++) {
+            struct SmokePuff *puff = &ring->mPuffs[i];
+            if (puff->mDelayTimer != 0) {
+                puff->mDelayTimer--;
                 continue;
             }
-            if (mUnk_e8 == 0xff) {
-                func_0202e4d0(&e->mUnk_40);
+            if (mSetupEffectId == 0xff) {
+                AdvanceScaleAnim(&puff->mScaleAnim);
             }
-            u32 t = e->mUnk_08;
-            if (e->mUnk_06 <= t) {
-                u32 m;
-                if (mUnk_e8 == 0xff) {
-                    e->mUnk_18 -= 0x1400;
-                    if (e->mUnk_18 < e->mUnk_1c) {
-                        e->mUnk_18 = e->mUnk_1c;
+            u32 shrinkFrames = puff->mShrinkFrames;
+            if (puff->mShrinkInterval <= shrinkFrames) {
+                u32 maxAnglePerCall;
+                if (mSetupEffectId == 0xff) {
+                    puff->mRadius -= 0x1400;
+                    if (puff->mRadius < puff->mMinRadius) {
+                        puff->mRadius = puff->mMinRadius;
                     }
-                    m = 0x400;
-                    e->mUnk_16 += 8;
+                    maxAnglePerCall = 0x400;
+                    puff->mAnglePerCall += 8;
                 } else {
-                    e->mUnk_18 -= 0x1400;
-                    if (e->mUnk_18 < 0x20000) {
-                        e->mUnk_18 = 0x20000;
+                    puff->mRadius -= 0x1400;
+                    if (puff->mRadius < 0x20000) {
+                        puff->mRadius = 0x20000;
                     }
-                    m = 0x800;
+                    maxAnglePerCall = 0x800;
                 }
-                if (e->mUnk_16 >= m) {
-                    e->mUnk_16 = m;
+                if (puff->mAnglePerCall >= maxAnglePerCall) {
+                    puff->mAnglePerCall = maxAnglePerCall;
                 }
-                e->mUnk_08 = 0;
+                puff->mShrinkFrames = 0;
             } else {
-                e->mUnk_08 = t + 1;
+                puff->mShrinkFrames = shrinkFrames + 1;
             }
-            func_0202e6f0(&e->mUnk_80, 0);
-            e->mUnk_0c = MUL_FIXED12_ROUNDED(e->mUnk_80.mUnk_08, 0x1f000) >> 0xc;
-            if (e->mUnk_0c == 0) {
-                e->mUnk_0c = 1;
+            AdvanceLevelRamp(&puff->mFade, 0);
+            puff->mAlpha = MUL_FIXED12_ROUNDED(puff->mFade.mLevel, 0x1f000) >> 0xc;
+            if (puff->mAlpha == 0) {
+                puff->mAlpha = 1;
             }
             if (mTimer == 8) {
-                func_0202e69c(1, &g->mUnk_0c[i].mUnk_80);
+                InitLevelRamp(1, &ring->mPuffs[i].mFade);
             }
-            func_0202dae4(e);
-            g->mUnk_46c[i].mUnk_08 = g->mUnk_0c[i].mUnk_24 << 0xc;
-            g->mUnk_46c[i].mUnk_0c = e;
-            mUnk_11c[n] = &g->mUnk_46c[i];
-            n++;
+            UpdatePuffOrbit(puff);
+            ring->mSortEntries[i].mSortKey = ring->mPuffs[i].mY << 0xc;
+            ring->mSortEntries[i].mPuff = puff;
+            mSortEntries[entryCount] = &ring->mSortEntries[i];
+            entryCount++;
         }
     }
-    func_0208cbbc((u16 *) mUnk_11c, n, 4, (s32(*)(...)) func_0202e204, 0);
-    mUnk_118 = n;
-    mDepthCount = n;
+    func_0208cbbc((u16 *) mSortEntries, entryCount, 4, (s32(*)(...)) CompareSmokeSortEntries, 0);
+    mSortEntryCount = entryCount;
+    mDepthCount = entryCount;
     mCounter += 0x800;
     if (mTimer != 0) {
         mTimer -= 1;
         return;
     }
     Release();
-    mIsDone = 1;
+    mIsDone = TRUE;
 }
 
-s32 func_0202e204(struct Unk0202e22cY **a0, struct Unk0202e22cY **a1) {
-    s32 v1;
-    s32 v2;
+s32 CompareSmokeSortEntries(struct SmokeSortEntry **entryA, struct SmokeSortEntry **entryB) {
+    s32 keyB;
+    s32 keyA;
 
-    v1 = (*a1)->mUnk_08;
-    v2 = (*a0)->mUnk_08;
-    if (v2 < v1) {
+    keyB = (*entryB)->mSortKey;
+    keyA = (*entryA)->mSortKey;
+    if (keyA < keyB) {
         return -1;
     }
-    return v2 != v1;
+    return keyA != keyB;
 }
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectStormSmoke::func_v3(IDrawableListener *a1) {
+void CEnvEffectStormSmoke::func_v3(IDrawableListener *listener) {
     if (mQuadListSizes[0] != 0 && mVisible == 1) {
         s32 i __attribute__((aligned(4)));
-        for (i = 0; i < mUnk_118; i++) {
-            struct Unk0202e22cY *v4 = mUnk_11c[i];
-            if (v4) {
-                struct Unk0202da6cB *v5 = v4->mUnk_0c;
-                if (v5->mUnk_0c != 0) {
+        for (i = 0; i < mSortEntryCount; i++) {
+            struct SmokeSortEntry *entry = mSortEntries[i];
+            if (entry) {
+                struct SmokePuff *puff = entry->mPuff;
+                if (puff->mAlpha != 0) {
                     G3_MtxMode(3);
                     G3_Identity();
                     G3_MtxMode(1);
                     mMaterial.mPolygonId = 0x20;
-                    mMaterial.mAlpha = v5->mUnk_0c;
+                    mMaterial.mAlpha = puff->mAlpha;
                     BuildMaterial(&mMaterial);
                     MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
                     G3_PushMtx();
-                    s32 w = mPivotX << 0xc;
-                    s32 h = mPivotY << 0xc;
-                    w = MUL_FIXED12_ROUNDED(w, v5->mUnk_40.mUnk_0c) >> 0xc;
-                    h = MUL_FIXED12_ROUNDED(h, v5->mUnk_40.mUnk_10) >> 0xc;
-                    s32 y = v5->mUnk_24 + (v5->mUnk_30 >> 0xc);
-                    reg_G3_MTX_TRANS = v5->mUnk_20 + (v5->mUnk_2c >> 0xc);
+                    s32 scaledPivotX = mPivotX << 0xc;
+                    s32 scaledPivotY = mPivotY << 0xc;
+                    scaledPivotX = MUL_FIXED12_ROUNDED(scaledPivotX, puff->mScaleAnim.mScaleX) >> 0xc;
+                    scaledPivotY = MUL_FIXED12_ROUNDED(scaledPivotY, puff->mScaleAnim.mScaleY) >> 0xc;
+                    s32 y = puff->mY + (puff->mOffsetY >> 0xc);
+                    reg_G3_MTX_TRANS = puff->mX + (puff->mOffsetX >> 0xc);
                     reg_G3_MTX_TRANS = y;
                     reg_G3_MTX_TRANS = 0;
                     s32 angle = (u16) mCounter >> 4;
                     G3_RotZ(FX_SinCosTable_[angle * 2], FX_SinCosTable_[angle * 2 + 1]);
-                    G3_Translate(-w, -h, 0);
-                    s32 scaleY = v5->mUnk_40.mUnk_10;
-                    reg_G3_MTX_SCALE = v5->mUnk_40.mUnk_0c;
+                    G3_Translate(-scaledPivotX, -scaledPivotY, 0);
+                    s32 scaleY = puff->mScaleAnim.mScaleY;
+                    reg_G3_MTX_SCALE = puff->mScaleAnim.mScaleX;
                     reg_G3_MTX_SCALE = scaleY;
                     reg_G3_MTX_SCALE = 0x1000;
                     MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
@@ -333,8 +334,8 @@ void CEnvEffectStormSmoke::func_v3(IDrawableListener *a1) {
             }
         }
     }
-    if (a1) {
-        a1->OnDrawDone();
+    if (listener) {
+        listener->OnDrawDone();
     }
 }
 
@@ -345,177 +346,177 @@ void CEnvEffectStormSmoke::Stop() {
     mTimer = 0x3c;
 }
 
-void CEnvEffectStormSmoke::func_0202e3fc(s32 a1, struct Unk0203068c *a2, s32 a3) {
-    u8 v1 = data_0209bf74[a1].mUnk_00;
-    u8 v2 = data_0209bf74[a1].mUnk_01;
-    a2->mUnk_00 = a1;
-    a2->mUnk_01 = v1;
-    a2->mUnk_03 = v2;
-    a2->mUnk_02 = 0;
-    if (a3 == 1) {
-        a2->mUnk_0c = data_0209bfd0[a1].mUnk_00;
-        a2->mUnk_10 = data_0209bfd0[a1].mUnk_04;
-        a2->mUnk_14 = data_0209bfd0[a1].mUnk_08;
+void CEnvEffectStormSmoke::InitPuffScaleAnim(s32 presetIndex, struct ScaleAnimState *anim, s32 setsScales) {
+    u8 stepKind = gStormSmokeScalePresets[presetIndex].mStepKind;
+    u8 countLimit = gStormSmokeScalePresets[presetIndex].mCountLimit;
+    anim->mIsPingPong = presetIndex;
+    anim->mStepKind = stepKind;
+    anim->mCountLimit = countLimit;
+    anim->mCount = 0;
+    if (setsScales == 1) {
+        anim->mScaleX = gStormSmokeScaleStarts[presetIndex].mScaleX;
+        anim->mScaleY = gStormSmokeScaleStarts[presetIndex].mScaleY;
+        anim->mScaleZ = gStormSmokeScaleStarts[presetIndex].mScaleZ;
     }
-    a2->mUnk_18 = data_0209bfd0[a1].mUnk_0c;
-    a2->mUnk_1c = data_0209bfd0[a1].mUnk_10;
-    a2->mUnk_04 = (struct UnkS32x4 *) &data_0209bf90[data_0209bf74[a1].mUnk_02];
-    a2->mUnk_08 = (struct Unk0209bfb0 *) &data_0209bfb0[data_0209bf74[a1].mUnk_03];
+    anim->mAcceleration = gStormSmokeScaleStarts[presetIndex].mAcceleration;
+    anim->mSpeed = gStormSmokeScaleStarts[presetIndex].mSpeed;
+    anim->mDeltas = (struct UnkS32x4 *) &gStormSmokeScaleDeltas[gStormSmokeScalePresets[presetIndex].mDeltaIndex];
+    anim->mLimits = (struct ScaleLimits *) &gStormSmokeScaleLimits[gStormSmokeScalePresets[presetIndex].mLimitIndex];
 }
 
-s32 CEnvEffectBase::func_0202e4d0(struct Unk0203068c *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
+s32 CEnvEffectBase::AdvanceScaleAnim(struct ScaleAnimState *anim) {
+    s32 reachedLimit;
+    s32 step;
+    s32 stepKind;
+    s32 minScaleX;
+    s32 minScaleY;
+    s32 nextScaleX;
+    s32 maxScaleX;
+    s32 uniformScale;
+    s32 bothScaleX;
+    s32 bothMaxX;
+    s32 bothScaleY;
+    s32 bothMaxY;
+    s32 tallScaleY;
+    s32 tallMaxY;
     s32 v15;
     s32 v16;
-    s32 v17;
+    s32 nextCount;
 
-    v1 = 0;
-    v2 = 0;
-    for (;; v2++) {
-        if (v2 == 1) {
+    reachedLimit = 0;
+    step = 0;
+    for (;; step++) {
+        if (step == 1) {
             break;
         }
-        v3 = a1->mUnk_01;
-        switch (v3) {
-            case 0:
-                a1->mUnk_0c = a1->mUnk_0c + a1->mUnk_04->mUnk_00;
-                a1->mUnk_10 = a1->mUnk_10 + a1->mUnk_04->mUnk_04;
-                a1->mUnk_14 = a1->mUnk_14 + a1->mUnk_04->mUnk_08;
-                v4 = a1->mUnk_08->mUnk_00;
-                if (a1->mUnk_0c < v4) {
-                    a1->mUnk_0c = v4;
+        stepKind = anim->mStepKind;
+        switch (stepKind) {
+            case SCALE_STEP_DELTAS:
+                anim->mScaleX = anim->mScaleX + anim->mDeltas->mUnk_00;
+                anim->mScaleY = anim->mScaleY + anim->mDeltas->mUnk_04;
+                anim->mScaleZ = anim->mScaleZ + anim->mDeltas->mUnk_08;
+                minScaleX = anim->mLimits->mLimitX;
+                if (anim->mScaleX < minScaleX) {
+                    anim->mScaleX = minScaleX;
                 }
-                v5 = a1->mUnk_08->mUnk_04;
-                if (a1->mUnk_10 < v5) {
-                    a1->mUnk_10 = v5;
+                minScaleY = anim->mLimits->mLimitY;
+                if (anim->mScaleY < minScaleY) {
+                    anim->mScaleY = minScaleY;
                 }
-                a1->mUnk_18 = a1->mUnk_18 + a1->mUnk_04->mUnk_0c;
+                anim->mAcceleration = anim->mAcceleration + anim->mDeltas->mUnk_0c;
                 break;
-            case 1:
-                v6 = a1->mUnk_0c + a1->mUnk_1c;
-                a1->mUnk_0c = v6;
-                v7 = a1->mUnk_08->mUnk_00;
-                if (v6 > v7) {
-                    a1->mUnk_0c = v7;
+            case SCALE_STEP_UNIFORM:
+                nextScaleX = anim->mScaleX + anim->mSpeed;
+                anim->mScaleX = nextScaleX;
+                maxScaleX = anim->mLimits->mLimitX;
+                if (nextScaleX > maxScaleX) {
+                    anim->mScaleX = maxScaleX;
                 }
-                v8 = a1->mUnk_0c;
-                a1->mUnk_14 = v8;
-                a1->mUnk_10 = v8;
+                uniformScale = anim->mScaleX;
+                anim->mScaleZ = uniformScale;
+                anim->mScaleY = uniformScale;
                 break;
-            case 2:
-                v9 = a1->mUnk_0c + a1->mUnk_1c;
-                a1->mUnk_0c = v9;
-                v10 = a1->mUnk_08->mUnk_00;
-                if (v9 > v10) {
-                    a1->mUnk_0c = v10;
+            case SCALE_STEP_BOTH:
+                bothScaleX = anim->mScaleX + anim->mSpeed;
+                anim->mScaleX = bothScaleX;
+                bothMaxX = anim->mLimits->mLimitX;
+                if (bothScaleX > bothMaxX) {
+                    anim->mScaleX = bothMaxX;
                 }
-                v11 = a1->mUnk_10 + a1->mUnk_1c;
-                a1->mUnk_10 = v11;
-                v12 = a1->mUnk_08->mUnk_04;
-                if (v11 > v12) {
-                    a1->mUnk_10 = v12;
+                bothScaleY = anim->mScaleY + anim->mSpeed;
+                anim->mScaleY = bothScaleY;
+                bothMaxY = anim->mLimits->mLimitY;
+                if (bothScaleY > bothMaxY) {
+                    anim->mScaleY = bothMaxY;
                 }
-                a1->mUnk_14 = a1->mUnk_0c;
+                anim->mScaleZ = anim->mScaleX;
                 break;
-            case 3:
-                a1->mUnk_0c = a1->mUnk_0c - a1->mUnk_1c;
-                v13 = a1->mUnk_10 + a1->mUnk_1c;
-                a1->mUnk_10 = v13;
-                v14 = a1->mUnk_08->mUnk_04;
-                if (v13 > v14) {
-                    a1->mUnk_10 = v14;
+            case SCALE_STEP_SQUASH:
+                anim->mScaleX = anim->mScaleX - anim->mSpeed;
+                tallScaleY = anim->mScaleY + anim->mSpeed;
+                anim->mScaleY = tallScaleY;
+                tallMaxY = anim->mLimits->mLimitY;
+                if (tallScaleY > tallMaxY) {
+                    anim->mScaleY = tallMaxY;
                 }
-                a1->mUnk_14 = a1->mUnk_0c;
+                anim->mScaleZ = anim->mScaleX;
                 break;
         }
-        if (a1->mUnk_0c < 0) {
-            a1->mUnk_0c = 1;
+        if (anim->mScaleX < 0) {
+            anim->mScaleX = 1;
         }
-        if (a1->mUnk_1c > a1->mUnk_08->mUnk_0c) {
-            a1->mUnk_1c = a1->mUnk_08->mUnk_0c;
+        if (anim->mSpeed > anim->mLimits->mSpeedLimit) {
+            anim->mSpeed = anim->mLimits->mSpeedLimit;
         } else {
-            a1->mUnk_1c += a1->mUnk_18;
+            anim->mSpeed += anim->mAcceleration;
         }
-        v17 = a1->mUnk_02 + 1;
-        a1->mUnk_02 = v17;
-        if ((u32) (v17 & 0xff) >= a1->mUnk_03) {
-            v1 = 1;
+        nextCount = anim->mCount + 1;
+        anim->mCount = nextCount;
+        if ((u32) (nextCount & 0xff) >= anim->mCountLimit) {
+            reachedLimit = 1;
         }
-        if (v1 == 1) {
+        if (reachedLimit == 1) {
             break;
         }
     }
-    return v1;
+    return reachedLimit;
 }
 
-void CEnvEffectStormSmoke::func_0202e69c(s32 a1, struct Unk0202ed8c *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CEnvEffectStormSmoke::InitLevelRamp(s32 presetIndex, struct LevelRamp *ramp) {
+    s32 mode;
+    s32 level;
+    s32 levelPerFrame;
+    s32 goalLevel;
 
-    v1 = data_0209bf7c[a1].mUnk_00;
-    a2->mUnk_00 = a1;
-    v2 = data_0209bf7c[a1].mUnk_04;
-    a2->mUnk_01 = v1;
-    v3 = data_0209bf7c[a1].mUnk_06;
-    a2->mUnk_08 = v2;
-    v4 = data_0209bf7c[a1].mUnk_08;
-    a2->mUnk_0a = v3;
-    a2->mUnk_06 = v4;
+    mode = gStormSmokeRampPresets[presetIndex].mMode;
+    ramp->mPresetIndex = presetIndex;
+    level = gStormSmokeRampPresets[presetIndex].mLevel;
+    ramp->mMode = mode;
+    levelPerFrame = gStormSmokeRampPresets[presetIndex].mLevelPerFrame;
+    ramp->mLevel = level;
+    goalLevel = gStormSmokeRampPresets[presetIndex].mGoalLevel;
+    ramp->mLevelPerFrame = levelPerFrame;
+    ramp->mGoalLevel = goalLevel;
 }
 
-s32 CEnvEffectBase::func_0202e6f0(struct Unk0202ed8c *a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 CEnvEffectBase::AdvanceLevelRamp(struct LevelRamp *ramp, s32 allowsZero) {
+    s32 reachedGoal;
+    s32 step;
+    s32 mode;
+    s32 goalLevel;
 
-    v1 = 0;
-    v2 = 0;
+    reachedGoal = 0;
+    step = 0;
     while (TRUE) {
-        a1->mUnk_08 = a1->mUnk_08 + a1->mUnk_0a;
-        v3 = a1->mUnk_01;
-        if (v3 != 1) {
-            if (v3 == 2 && a1->mUnk_08 < 0) {
-                if (a2 == 0) {
-                    a1->mUnk_08 = 1;
+        ramp->mLevel = ramp->mLevel + ramp->mLevelPerFrame;
+        mode = ramp->mMode;
+        if (mode != 1) {
+            if (mode == 2 && ramp->mLevel < 0) {
+                if (allowsZero == 0) {
+                    ramp->mLevel = 1;
                 } else {
-                    a1->mUnk_08 = 0;
+                    ramp->mLevel = 0;
                 }
-                v1 = 1;
+                reachedGoal = 1;
             }
         } else {
-            v4 = a1->mUnk_06;
-            if (a1->mUnk_08 > v4) {
-                v1 = 1;
-                a1->mUnk_08 = v4;
+            goalLevel = ramp->mGoalLevel;
+            if (ramp->mLevel > goalLevel) {
+                reachedGoal = 1;
+                ramp->mLevel = goalLevel;
             }
         }
-        if (v2 != 1) {
-            v2++;
+        if (step != 1) {
+            step++;
             continue;
         }
         break;
     }
-    return v1;
+    return reachedGoal;
 }
 
-s32 CEnvEffectStormSmoke::func_v2(s32 a1, struct Unk020031ac *a2) {
-    CEnvEffectBase::func_v2(a1, a2);
+s32 CEnvEffectStormSmoke::func_v2(s32 baseDepth, struct Vec2 *viewPosition) {
+    CEnvEffectBase::func_v2(baseDepth, viewPosition);
 }
 
 CEnvEffectStormSmoke::~CEnvEffectStormSmoke() {}

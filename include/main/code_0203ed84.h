@@ -78,7 +78,7 @@ struct Unk020d6408L {
     /* 01 */ u8 pad_01[0x3];
     /* 04 */ u16 mUnk_04;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ struct Unk020031ac mUnk_08;
+    /* 08 */ struct Vec2 mUnk_08;
 };
 
 // Which map to enter and how.
@@ -87,7 +87,7 @@ struct Unk02113de0 {
         struct {
             /* 00 */ u8 mUnk_00;
             /* 01 */ u8 pad_01[0x7];
-            /* 08 */ struct Unk020031ac mUnk_08;
+            /* 08 */ struct Vec2 mUnk_08;
         };
         struct Unk020d6408L mUnk_00_a[4];
     };
@@ -181,7 +181,7 @@ public:
         mColor = 0x7fff;
         mUnk_04 = 0x7fffffff;
     }
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;

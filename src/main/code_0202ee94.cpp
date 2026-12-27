@@ -39,81 +39,81 @@ typedef s32 (*FN)(...);
 CEnvEffectEmitterBase::CEnvEffectEmitterBase() {}
 
 CEnvEffectEmitterBase::~CEnvEffectEmitterBase() {
-    func_v6();
+    Release();
 }
 
 // non-matching: sched
-void CEnvEffectEmitterBase::func_v4(struct Unk0202ef24V *a1) {
+void CEnvEffectEmitterBase::Setup(struct EnvEmitterSetup *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
-    struct Unk0202f5f4 *v5;
+    struct EnvEmitterRecord *v5;
     s32 v6;
     s32 v9;
 
-    func_v6();
-    mUnk_1c = a1->mUnk_2c;
-    mUnk_14 = 0;
-    mUnk_10 = 1;
-    mUnk_18 = 0x3c;
-    mUnk_08 = 1;
-    mUnk_04 = 0;
+    Release();
+    mEffectId = a1->mEffectId;
+    mInstanceIndex = 0;
+    mHasDuration = TRUE;
+    mTimer = 0x3c;
+    mIsActive = TRUE;
+    mIsDone = FALSE;
     mUnk_b8 = 0;
-    mUnk_bc = 0;
-    v1 = a1->mUnk_0a;
+    mElapsedFrames = 0;
+    v1 = a1->mColor;
     if (v1 == 0) {
         v1 = 0x7fff;
     }
-    mUnk_c8 = v1;
-    mUnk_70 = a1->mUnk_1c;
-    mUnk_74 = a1->mUnk_20;
-    mUnk_68.mUnk_00 = 0xffff;
-    mUnk_84 = a1->mUnk_30;
+    mColor = v1;
+    mPositionX = a1->mPositionX;
+    mPositionY = a1->mPositionY;
+    mEndPosition.mX = 0xffff;
+    mRecordCount = a1->mRecordCount;
     for (v2 = 0; v2 < 4; v2++) {
-        mUnk_88[v2] = a1->mUnk_34[v2];
-        mUnk_98[v2] = a1->mUnk_44[v2];
-        mUnk_a8[v2] = (struct Unk0202f5f4 *) a1->mUnk_54[v2];
+        mParamRecords[v2] = a1->mParamRecords[v2];
+        mAnimRecords[v2] = a1->mAnimRecords[v2];
+        mEmitterRecords[v2] = (struct EnvEmitterRecord *) a1->mEmitterRecords[v2];
     }
-    mUnk_78 = a1->mUnk_24;
-    mUnk_7c = a1->mUnk_28;
-    v5 = mUnk_a8[0];
-    if (a1->mUnk_00[0].mUnk_00 != 0xffff) {
-        v6 = a1->mUnk_06;
+    mSortsByY = a1->mSortsByY;
+    mDrawOrder = a1->mDrawOrder;
+    v5 = mEmitterRecords[0];
+    if (a1->mOverrides[0].mUnk_00 != 0xffff) {
+        v6 = a1->mAngle;
     } else {
-        v6 = (((-v5->mUnk_14 * 0x1000) * 0xb60b60b60bLL + 0x80000000000)) >> 44;
+        v6 = (((-v5->mAngleDegrees * 0x1000) * 0xb60b60b60bLL + 0x80000000000)) >> 44;
     }
-    mUnk_58 = v6;
+    mAngle = v6;
     if (v5) {
-        mUnk_28 = v5->mUnk_18;
+        mSpeed = v5->mSpeed;
     }
-    v9 = a1->mUnk_00[0].mUnk_02;
+    v9 = a1->mOverrides[0].mUnk_02;
     if (v9 != 0xffff) {
-        mUnk_18 = v9;
+        mTimer = v9;
     } else {
-        mUnk_18 = v5->mUnk_0c;
+        mTimer = v5->mDuration;
     }
-    if (mUnk_18 == 0) {
-        mUnk_10 = 0;
+    if (mTimer == 0) {
+        mHasDuration = FALSE;
     }
 }
 
-void CEnvEffectEmitterBase::func_v6() {}
+void CEnvEffectEmitterBase::Release() {}
 
-void CEnvEffectEmitterBase::func_v8() {
+void CEnvEffectEmitterBase::UpdateFrame() {
     s32 v1;
 
-    if (mUnk_10 == 1) {
-        v1 = mUnk_18;
+    if (mHasDuration == TRUE) {
+        v1 = mTimer;
         if (v1 != 0) {
-            mUnk_18 = v1 - 1;
+            mTimer = v1 - 1;
         } else {
-            mUnk_08 = 0;
-            mUnk_04 = 1;
+            mIsActive = FALSE;
+            mIsDone = TRUE;
         }
     }
-    mUnk_bc = mUnk_bc + 1;
+    mElapsedFrames = mElapsedFrames + 1;
 }
 
-void CEnvEffectEmitterBase::func_v18(s32 a1, s32 a2, s32 a3) {
+void CEnvEffectEmitterBase::SetColor(s32 a1, s32 a2, s32 a3) {
     if (a1 > 0x1f || a1 < 0) {
         a1 = 0x1f;
     }
@@ -123,9 +123,9 @@ void CEnvEffectEmitterBase::func_v18(s32 a1, s32 a2, s32 a3) {
     if (a3 > 0x1f || a3 < 0) {
         a3 = 0x1f;
     }
-    mUnk_c8 = a1 | (a2 << 5) | (a3 << 0xa);
+    mColor = a1 | (a2 << 5) | (a3 << 0xa);
 }
 
-s32 CEnvEffectEmitterBase::func_v14() {
-    return mUnk_08;
+s32 CEnvEffectEmitterBase::IsActive() {
+    return mIsActive;
 }

@@ -217,7 +217,7 @@ s32 CCaptureAddBrowserState::func_v2() {
 }
 
 void CCaptureAddBrowserState::func_v3() {
-    Unk020031ac sp0;
+    Vec2 sp0;
     struct OamBuffer *pD = gScreenOamBuffers;
 
     if (mUnk_04 < 3) {
@@ -226,8 +226,8 @@ void CCaptureAddBrowserState::func_v3() {
     if (mUnk_18 == 0) {
         return;
     }
-    sp0.mUnk_00 = 0x78000;
-    sp0.mUnk_04 = 0x10000;
+    sp0.mX = 0x78000;
+    sp0.mY = 0x10000;
     mUnk_94.DrawToOamBuffer(GetObjCharVramMode(), pD, &sp0);
 }
 

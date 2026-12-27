@@ -96,10 +96,10 @@ void UnkStruct_020d5304::func_ov003_020d56f4(s32 a1) {
     v1->func_v2(a1);
     v2 = mUnk_00.mHeightMotion.mBaseHeight + mUnk_00.mHeightMotion.mOffset;
     v3 = &mUnk_1d4;
-    v3->SetPositionXY(mUnk_97f << 0xc, v8->GetPosition()->mUnk_04 - v2 + 0x6000);
+    v3->SetPositionXY(mUnk_97f << 0xc, v8->GetPosition()->mY - v2 + 0x6000);
     mUnk_3a8.func_0205b08c(a1);
     v4 = mUnk_00.mHeightMotion.mBaseHeight + mUnk_00.mHeightMotion.mOffset;
-    mUnk_3a8.func_0205b1f8(mUnk_97e << 0xc, v8->GetPosition()->mUnk_04 - v4 + 0x6000, 8);
+    mUnk_3a8.func_0205b1f8(mUnk_97e << 0xc, v8->GetPosition()->mY - v4 + 0x6000, 8);
     v5 = mUnk_980;
     switch (v5) {
         case 2:

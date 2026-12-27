@@ -9,18 +9,18 @@
 #include "main/code_02033348.h"
 
 class IDrawableListener;
-struct Unk020305c4;
+struct EnvEffectAnimRecord;
 struct EnvEffectParamRecord;
 class CEnvEffMassEmitter;
 struct MassEmitterParticle;
 struct MassEmitterSprite;
-struct Unk0209bdb8;
+struct AlphaRampPreset;
 
 class CEnvEffectWaterGameFilter : public CEnvEffectFilterBase {
 public:
     CEnvEffectWaterGameFilter();
     virtual ~CEnvEffectWaterGameFilter();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void Setup(void *a1);
     virtual void Update(u32 a1);
@@ -37,7 +37,7 @@ class CEnvEffectEventSign : public CEnvEffMassPrimBase {
 public:
     CEnvEffectEventSign();
     virtual ~CEnvEffectEventSign();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void Reset();
     virtual void Setup(void *a1);
@@ -49,4 +49,4 @@ public:
     virtual void Advance();
 };
 
-extern const struct Unk0209bdb8 gMassEmitterFadeInRamp;
+extern const struct AlphaRampPreset gMassEmitterFadeInRamp;

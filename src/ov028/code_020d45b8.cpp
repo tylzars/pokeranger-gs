@@ -109,8 +109,8 @@ void CDemoObject::func_v2(s32 a1) {
 
 static inline void CDemoObject_SetPosition(CDemoObject *a, s32 x, s32 y) {
     a->mMover.mMoveKind = MOVER_KIND_INSTANT;
-    a->mMover.mGoal.mUnk_00 = x;
-    a->mMover.mGoal.mUnk_04 = y;
+    a->mMover.mGoal.mX = x;
+    a->mMover.mGoal.mY = y;
 }
 
 void CDemoObject::func_ov028_020d48e4() {
@@ -150,49 +150,49 @@ void CDemoObject::func_ov028_020d48e4() {
     CDemoObject_SetPosition(this, v14, v15);
 }
 
-static inline Unk020031acB func_ov028_020d4a50_inline(const Unk020031ac &a, const Unk020031ac &b) {
-    s32 x = a.mUnk_00 - b.mUnk_00;
-    s32 y = a.mUnk_04 - b.mUnk_04;
+static inline Unk020031acB func_ov028_020d4a50_inline(const Vec2 &a, const Vec2 &b) {
+    s32 x = a.mX - b.mX;
+    s32 y = a.mY - b.mY;
     return Unk020031acB(x, y);
 }
 
-static inline s32 func_ov028_020d4a50_inline2(Unk020031ac v) {
-    return ComputeApproxLength(v.mUnk_00, v.mUnk_04);
+static inline s32 func_ov028_020d4a50_inline2(Vec2 v) {
+    return ComputeApproxLength(v.mX, v.mY);
 }
 
 #pragma opt_propagation off
 void CDemoObject::func_ov028_020d4a50() {
-    Unk020031ac pos = *GetPosition();
-    Unk020031ac d;
+    Vec2 pos = *GetPosition();
+    Vec2 d;
     d = func_ov028_020d4a50_inline(*&mUnk_1e4, pos);
     if (func_ov028_020d4a50_inline2(d) <= mUnk_1dc) {
         pos = *&mUnk_1e4;
         mUnk_1d4 = 1;
     } else {
-        s32 idx = FX_Atan2Idx(d.mUnk_04, d.mUnk_00) >> 4 << 1;
-        pos.mUnk_00 += MUL_FIXED12_ROUNDED(mUnk_1dc, FX_SinCosTable_[idx + 1]);
-        pos.mUnk_04 += MUL_FIXED12_ROUNDED(mUnk_1dc, FX_SinCosTable_[idx]);
+        s32 idx = FX_Atan2Idx(d.mY, d.mX) >> 4 << 1;
+        pos.mX += MUL_FIXED12_ROUNDED(mUnk_1dc, FX_SinCosTable_[idx + 1]);
+        pos.mY += MUL_FIXED12_ROUNDED(mUnk_1dc, FX_SinCosTable_[idx]);
     }
     mMover.mMoveKind = MOVER_KIND_INSTANT;
-    mMover.mGoal.mUnk_00 = pos.mUnk_00;
-    mMover.mGoal.mUnk_04 = pos.mUnk_04;
+    mMover.mGoal.mX = pos.mX;
+    mMover.mGoal.mY = pos.mY;
 }
 
 void CDemoObject::func_ov028_020d4b58() {
-    Unk020031ac v = *GetPosition();
+    Vec2 v = *GetPosition();
 
     mUnk_228 += mUnk_22a;
-    v.mUnk_00 = mUnk_1f0 + MUL_FIXED12_ROUNDED(mUnk_220, FX_SinCosTable_[(mUnk_228 >> 4) << 1]);
-    v.mUnk_04 += mUnk_1dc;
+    v.mX = mUnk_1f0 + MUL_FIXED12_ROUNDED(mUnk_220, FX_SinCosTable_[(mUnk_228 >> 4) << 1]);
+    v.mY += mUnk_1dc;
     mMover.mMoveKind = MOVER_KIND_INSTANT;
-    mMover.mGoal.mUnk_00 = v.mUnk_00;
-    mMover.mGoal.mUnk_04 = v.mUnk_04;
+    mMover.mGoal.mX = v.mX;
+    mMover.mGoal.mY = v.mY;
 }
 
 void CDemoObject::func_v3() {
     s32 v3;
     s32 v4;
-    Unk020031ac *v1;
+    Vec2 *v1;
     s32 v2;
 
     if ((mUnk_1d8 & 0x40000000) != 0) {
@@ -201,8 +201,8 @@ void CDemoObject::func_v3() {
         }
         v1 = GetPosition();
         v2 = mDrawImp.mScaleX;
-        v3 = v1->mUnk_00 >> 0xc;
-        v4 = v1->mUnk_04 - (mHeightMotion.mBaseHeight + mHeightMotion.mOffset) >> 0xc;
+        v3 = v1->mX >> 0xc;
+        v4 = v1->mY - (mHeightMotion.mBaseHeight + mHeightMotion.mOffset) >> 0xc;
         func_ov028_020d5238(&mUnk_49c, v3, v4, v2, GetSortKey());
         gRenderer.AddDrawable(&mUnk_49c);
         return;
@@ -210,47 +210,47 @@ void CDemoObject::func_v3() {
     CDemoActor::func_v3();
 }
 
-void CDemoObject::func_ov028_020d4c90(Unk020031ac *a1, s32 a2, s32 a3) {
-    Unk020031ac *v1;
+void CDemoObject::func_ov028_020d4c90(Vec2 *a1, s32 a2, s32 a3) {
+    Vec2 *v1;
     s32 v2;
     s32 v3;
 
     v1 = GetPosition();
-    v2 = a1->mUnk_00 - v1->mUnk_00;
-    v3 = a1->mUnk_04 - v1->mUnk_04;
-    mUnk_1f0 = GetPosition()->mUnk_00 + (v2 >> 1);
-    mUnk_1f4 = GetPosition()->mUnk_04 + (v3 >> 1);
+    v2 = a1->mX - v1->mX;
+    v3 = a1->mY - v1->mY;
+    mUnk_1f0 = GetPosition()->mX + (v2 >> 1);
+    mUnk_1f4 = GetPosition()->mY + (v3 >> 1);
     mUnk_220 = -ComputeApproxLength(v2, v3) >> 1;
     mUnk_224 = -a2;
-    mUnk_1f8 = a1->mUnk_00;
-    mUnk_1fc = a1->mUnk_04;
+    mUnk_1f8 = a1->mX;
+    mUnk_1fc = a1->mY;
     mUnk_1e0 = a3;
     mUnk_1ec = 0;
     mUnk_1d4 = 7;
 }
 
-void CDemoObject::StartMoveBySpeed(Unk020031ac *a1, s32 a2) {
-    Unk020031ac *v1;
+void CDemoObject::StartMoveBySpeed(Vec2 *a1, s32 a2) {
+    Vec2 *v1;
     u16 v2;
 
-    mUnk_1e4.mUnk_00 = a1->mUnk_00;
-    mUnk_1e4.mUnk_04 = a1->mUnk_04;
+    mUnk_1e4.mX = a1->mX;
+    mUnk_1e4.mY = a1->mY;
     v1 = GetPosition();
-    v2 = FX_Atan2Idx(a1->mUnk_04 - v1->mUnk_04, a1->mUnk_00 - v1->mUnk_00);
+    v2 = FX_Atan2Idx(a1->mY - v1->mY, a1->mX - v1->mX);
     mUnk_1dc = a2;
     mMover.StartAngleMove(v2, a2);
     mUnk_1d4 = 9;
 }
 
 void CDemoObject::func_ov028_020d4da8(s32 a1, s32 a2) {
-    Unk020031ac *v1;
+    Vec2 *v1;
 
     mUnk_228 = 0;
     mUnk_22a = a1;
     mUnk_220 = a2;
     v1 = GetPosition();
-    mUnk_1f0 = v1->mUnk_00;
-    mUnk_1f4 = v1->mUnk_04;
+    mUnk_1f0 = v1->mX;
+    mUnk_1f4 = v1->mY;
     mUnk_1d4 = 8;
 }
 
@@ -397,8 +397,8 @@ void CDemoObject::func_ov028_020d5000() {
 
 static inline void Unk_SetPos(CActor *o, s32 x, s32 y) {
     o->mMover.mMoveKind = MOVER_KIND_INSTANT;
-    o->mMover.mGoal.mUnk_00 = x;
-    o->mMover.mGoal.mUnk_04 = y;
+    o->mMover.mGoal.mX = x;
+    o->mMover.mGoal.mY = y;
 }
 static inline s32 Unk_Sin(u16 a) {
     return (FX_SinCosTable_)[(a >> 4) * 2];
@@ -431,13 +431,13 @@ void CDemoObject::func_ov028_020d5168(s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 idx = (u16) a2 >> 4;
     s32 i = idx * 2;
     s32 r = mUnk_220;
-    Unk020031ac *v3 = GetPosition();
+    Vec2 *v3 = GetPosition();
     s32 sin = (FX_SinCosTable_)[i];
     s32 cos = (FX_SinCosTable_)[i + 1];
-    Unk_Set1f0(this, v3->mUnk_00 - FX_Mul(cos, r), v3->mUnk_04 - FX_Mul(sin, r));
+    Unk_Set1f0(this, v3->mX - FX_Mul(cos, r), v3->mY - FX_Mul(sin, r));
     mUnk_1d4 = 0xa;
-    Unk020031ac *p = GetPosition();
-    Unk_SetPos(this, p->mUnk_00, p->mUnk_04);
+    Vec2 *p = GetPosition();
+    Unk_SetPos(this, p->mX, p->mY);
 }
 
 void func_ov028_020d5238(CDemoObject::CDraw *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
@@ -447,7 +447,7 @@ void func_ov028_020d5238(CDemoObject::CDraw *a0, s32 a1, s32 a2, s32 a3, s32 a4)
     a0->mUnk_1c = a4;
 }
 
-s32 CDemoObject::CDraw::func_v2(s32 a1, struct Unk020031ac *a2) {
+s32 CDemoObject::CDraw::func_v2(s32 a1, struct Vec2 *a2) {
     s32 v1;
 
     G3_RestoreMtx(0);

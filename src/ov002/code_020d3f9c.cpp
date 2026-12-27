@@ -632,10 +632,10 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
     }
     func_ov002_020d5920(a);
     if (mUnk_22ba == 1) {
-        Unk020031ac d = *mUnk_128->GetPosition();
+        Vec2 d = *mUnk_128->GetPosition();
         Unk020031acB e(func_ov002_020d9ef4() << 12, func_ov002_020d9ef4() << 12);
 
-        d.mUnk_04 -= 0xc000;
+        d.mY -= 0xc000;
         gEnvEffectManage.SetEffectPosition(0xe8, &d, 0);
         gEnvEffectManage.SetEffectScale(0xe8, &e, 0);
     }
@@ -693,7 +693,7 @@ void CFieldContext::func_ov002_020d5920(s32 a1) {
             gEnvEffectManage.Update(a1);
         }
         if (mUnk_22b8 != 0xa) {
-            mUnk_2184->func_0205a4dc(mUnk_b0.mUnk_00.mPos.mUnk_00 - 0x80000, mUnk_b0.mUnk_00.mPos.mUnk_04 - 0x60000);
+            mUnk_2184->func_0205a4dc(mUnk_b0.mUnk_00.mPos.mX - 0x80000, mUnk_b0.mUnk_00.mPos.mY - 0x60000);
             v2 = mUnk_2184;
             v2->func_v0(a1);
         }
@@ -731,7 +731,7 @@ void CFieldContext::func_ov002_020d5920(s32 a1) {
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 1, v9);
             break;
     }
-    mUnk_c50.ScrollToCenter(a1, mUnk_b0.mUnk_70.mUnk_00 >> 0xc, mUnk_b0.mUnk_70.mUnk_04 >> 0xc);
+    mUnk_c50.ScrollToCenter(a1, mUnk_b0.mUnk_70.mX >> 0xc, mUnk_b0.mUnk_70.mY >> 0xc);
 }
 
 void CFieldContext::func_v5() {
@@ -834,22 +834,22 @@ CFieldWildPokemon *CFieldContext::func_v15() {
         s32 i;
         n = mUnk_1f38->mActorCount;
         CFieldPlayer *o = func_v11(-1);
-        Unk020031ac p = *o->GetPosition();
+        Vec2 p = *o->GetPosition();
         for (i = 0; i < n; i++) {
             e = mUnk_1f38->GetActor(i);
             if (e->func_ov002_020fe73c() != 0 && (u32) e->mAlpha >= 0x1f) {
-                Unk020031ac q = *e->GetPosition();
-                dx = q.mUnk_00 - p.mUnk_00;
-                dy = q.mUnk_04 - p.mUnk_04;
+                Vec2 q = *e->GetPosition();
+                dx = q.mX - p.mX;
+                dy = q.mY - p.mY;
                 CFieldPlayer *m = func_v11(-1);
                 s32 dz = m->mHeightMotion.mBaseHeight + m->mHeightMotion.mOffset -
                          (e->mHeightMotion.mBaseHeight + e->mHeightMotion.mOffset);
                 u8 rx = e->mUnk_838->mUnk_19;
                 if (AbsValue(dx) < rx << 0xc) {
-                    dx = q.mUnk_00 - p.mUnk_00;
+                    dx = q.mX - p.mX;
                     u8 ry = e->mUnk_838->mUnk_19;
                     if (AbsValue(dy) < ry << 0xc && AbsValue(dz) < 0x20000) {
-                        dy = q.mUnk_04 - p.mUnk_04;
+                        dy = q.mY - p.mY;
                         u8 r = e->mUnk_838->mUnk_19;
                         if (ComputeApproxLength(dx, dy) < r << 0xc) {
                             return e;
@@ -862,7 +862,7 @@ CFieldWildPokemon *CFieldContext::func_v15() {
     return 0;
 }
 
-Unk020031ac *CFieldPokemon::GetPosition() {
+Vec2 *CFieldPokemon::GetPosition() {
     return &mUnk_83c;
 }
 
@@ -1134,7 +1134,7 @@ static inline struct CFieldActorManage *func_ov002_020d6408_inline15(CFieldConte
 }
 
 void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
-    struct Unk020031ac v;
+    struct Vec2 v;
     struct ActorData *m;
     CBinaryFileLoadManage *n;
     struct CActorDataManage *h;
@@ -1155,8 +1155,8 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     mUnk_1f34 = a->mUnk_50;
     y1 = a->mUnk_5c << 12;
     x1 = a->mUnk_5a << 12;
-    v.mUnk_00 = x1;
-    v.mUnk_04 = y1;
+    v.mX = x1;
+    v.mY = y1;
     if (a->mUnk_59 >= 0 && a->mUnk_59 < 9) {
         CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mUnk_1f74.FindLayer(MAP_LAYER_START_POINT);
         BOOL f = FALSE;
@@ -1165,16 +1165,16 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
             for (s32 i1 = 0; i1 < l->mEntryCount; i1++) {
                 struct Unk020400f8B *e = func_ov002_020d6408_inline12(l, i1);
                 if (e != NULL && e->mUnk_0e == a->mUnk_59) {
-                    v.mUnk_00 += e->mUnk_00 << 12;
-                    v.mUnk_04 += e->mUnk_02 << 12;
+                    v.mX += e->mUnk_00 << 12;
+                    v.mY += e->mUnk_02 << 12;
                     f = TRUE;
                     break;
                 }
             }
         }
         if (!f) {
-            v.mUnk_00 += 0x100000;
-            v.mUnk_04 += 0xc0000;
+            v.mX += 0x100000;
+            v.mY += 0xc0000;
         }
     }
     func_v11(-1)->SetPosition(&v);
@@ -1182,7 +1182,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     if (a->mUnk_59 < 0 || a->mUnk_59 >= 9) {
         func_v11(-1)->SetFacingAngle(a->mUnk_5e);
     }
-    mUnk_c50.LoadMap(a->mUnk_56, a->mUnk_57, a->mUnk_58, v.mUnk_00 >> 12, (v.mUnk_04 >> 12) - 8, a->mUnk_7b);
+    mUnk_c50.LoadMap(a->mUnk_56, a->mUnk_57, a->mUnk_58, v.mX >> 12, (v.mY >> 12) - 8, a->mUnk_7b);
     mUnk_c50.SetSortKeys(0x8000000a, 0x8000001e, 0x8000001f, 0x801, 0x80000000);
     {
         struct UnkS32x4 r = func_ov002_020d6408_inline8(&mUnk_c50);
@@ -1196,7 +1196,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     mUnk_b0.mUnk_14 = func_v11(-1);
     mUnk_b0.mUnk_34 = 0;
     mUnk_b0.func_ov002_020d3894(0);
-    mUnk_2184->func_0205a4dc(mUnk_b0.mUnk_00.mPos.mUnk_00 - 0x80000, mUnk_b0.mUnk_00.mPos.mUnk_04 - 0x60000);
+    mUnk_2184->func_0205a4dc(mUnk_b0.mUnk_00.mPos.mX - 0x80000, mUnk_b0.mUnk_00.mPos.mY - 0x60000);
     if (a->mUnk_74 == 1) {
         gEnvEffectManage.AddEffectWrapper(4, 0);
         gEnvEffectManage.SetEffectVisible(0xe8, 1, 0);
@@ -1279,8 +1279,8 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                 p->func_ov002_020f7794(d->mUnk_19, d->mUnk_1a);
                 y1 = d->mUnk_18 << 12;
                 x1 = d->mUnk_17 << 12;
-                p->mUnk_7cc.mUnk_00 = x1;
-                p->mUnk_7cc.mUnk_04 = y1;
+                p->mUnk_7cc.mX = x1;
+                p->mUnk_7cc.mY = y1;
                 p->mUnk_875 = 0;
                 p->mUnk_875 |= d->mUnk_12;
                 p->func_ov002_020edf6c(d->mUnk_0e, d->mUnk_0f, d->mUnk_10, d->mUnk_11, d->mUnk_0d);
@@ -1508,11 +1508,11 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                             t->mUsesFixedSortKey = 1;
                             mUnk_22fc.func_ov002_020db248(t, 1);
                             mUnk_22fc.func_ov002_020db310(t, 0);
-                            struct Unk020031ac v1 = *p->GetPosition();
+                            struct Vec2 v1 = *p->GetPosition();
                             w1 = p->mAnimPlayer.GetPoint(1);
                             if (w1 != NULL) {
-                                v1.mUnk_00 += w1->mUnk_00 << 4;
-                                v1.mUnk_04 += w1->mUnk_02 << 4;
+                                v1.mX += w1->mUnk_00 << 4;
+                                v1.mY += w1->mUnk_02 << 4;
                             }
                             t->SetPosition(&v1);
                             break;
@@ -1533,11 +1533,11 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                                 t->mUsesFixedSortKey = 1;
                                 mUnk_22fc.func_ov002_020db248(t, 1);
                                 mUnk_22fc.func_ov002_020db310(t, 0);
-                                struct Unk020031ac v1 = *p->GetPosition();
+                                struct Vec2 v1 = *p->GetPosition();
                                 w1 = p->mAnimPlayer.GetPoint(i1 + 1);
                                 if (w1 != NULL) {
-                                    v1.mUnk_00 += w1->mUnk_00 << 4;
-                                    v1.mUnk_04 += w1->mUnk_02 << 4;
+                                    v1.mX += w1->mUnk_00 << 4;
+                                    v1.mY += w1->mUnk_02 << 4;
                                 }
                                 t->SetPosition(&v1);
                             }
@@ -1808,21 +1808,21 @@ void CFieldContext::func_v8(s32 a1, s32 a2, s32 a3, u16 a4, s32 a5) {
 extern class UnkStruct_020bd3f4 data_020bd3f4;
 
 void CFieldContext::func_ov002_020d832c(s32 a1) {
-    struct Unk0205f364 *v1;
+    struct ChapterStartRow *v1;
     Unk0203f4a8 *v2;
 
     v1 = data_020bd3f4.func_0205f364(a1);
-    func_ov002_020d7ed8(v1->mUnk_00);
+    func_ov002_020d7ed8(v1->mMapId);
     func_ov002_020d8744();
     func_ov002_020d85e8(a1);
     v2 = (func_v31());
     MIi_CpuClearFast(0, v2, 0xac);
-    gFieldMapDataManage.func_ov002_020d1cec_inline(v1->mUnk_00, v2);
-    v2->mUnk_5a = v1->mUnk_04;
-    v2->mUnk_5c = v1->mUnk_06;
+    gFieldMapDataManage.func_ov002_020d1cec_inline(v1->mMapId, v2);
+    v2->mUnk_5a = v1->mX;
+    v2->mUnk_5c = v1->mY;
     v2->mUnk_5e = 0x4000;
-    v2->mUnk_48 = (v1->mUnk_00 << 0x10) | 0x20000000;
-    v2->mUnk_4c = (v1->mUnk_00 << 0x10) | 0x30000000;
+    v2->mUnk_48 = (v1->mMapId << 0x10) | 0x20000000;
+    v2->mUnk_4c = (v1->mMapId << 0x10) | 0x30000000;
     func_v9(v2);
     func_ov002_020d7fd4();
 }
@@ -1894,7 +1894,7 @@ typedef s32 (*FN)(...);
 
 void CFieldContext::func_ov002_020d85e8(s32 a1) {
     CBinaryFileLoadManage *v1;
-    Unk0205f364 *v2;
+    ChapterStartRow *v2;
 
     mUnk_22b0 = a1;
     v1 = gBinaryFileLoadManage;
@@ -1906,7 +1906,7 @@ void CFieldContext::func_ov002_020d85e8(s32 a1) {
 }
 
 void CFieldContext::func_ov002_020d8698(s32 a1) {
-    Unk0205f364 *v1;
+    ChapterStartRow *v1;
     s32 v2;
 
     mUnk_22b0 = a1;
@@ -2032,7 +2032,7 @@ s32 CFieldContext::func_v20() {
     return v1;
 }
 
-s32 CFieldContext::func_ov002_020d8a9c(struct Unk020031ac *a1, s32 a2, s32 a3, s32 a4) {
+s32 CFieldContext::func_ov002_020d8a9c(struct Vec2 *a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -2041,8 +2041,8 @@ s32 CFieldContext::func_ov002_020d8a9c(struct Unk020031ac *a1, s32 a2, s32 a3, s
     s32 v6;
 
     v1 = a2;
-    v2 = mUnk_b0.mUnk_70.mUnk_04 - a1->mUnk_04;
-    v3 = AbsValue(mUnk_b0.mUnk_70.mUnk_00 - a1->mUnk_00);
+    v2 = mUnk_b0.mUnk_70.mY - a1->mY;
+    v3 = AbsValue(mUnk_b0.mUnk_70.mX - a1->mX);
     v4 = AbsValue(v2);
     if (v3 < a4 << 0xc && v4 < a4 << 0xc) {
         v5 = ComputeApproxLength(v3, v4);
@@ -2418,12 +2418,12 @@ s32 CFieldContext::func_ov002_020d94d0() {
     return mUnk_21c8;
 }
 
-s32 CFieldContext::func_ov002_020d9e58(struct Unk020031ac a1) {
-    s32 top = a1.mUnk_04;
+s32 CFieldContext::func_ov002_020d9e58(struct Vec2 a1) {
+    s32 top = a1.mY;
     if (mUnk_22ba == 1) {
-        Unk020031ac pos = *mUnk_128->GetPosition();
-        pos.mUnk_04 -= 0xc000;
-        s32 dist = ComputeApproxLength(a1.mUnk_00 - pos.mUnk_00, top - pos.mUnk_04);
+        Vec2 pos = *mUnk_128->GetPosition();
+        pos.mY -= 0xc000;
+        s32 dist = ComputeApproxLength(a1.mX - pos.mX, top - pos.mY);
         return dist >= func_ov002_020d9ef4() / 2 << 0xc;
     }
     return 0;

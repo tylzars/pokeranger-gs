@@ -16,7 +16,7 @@ struct Unk01ff8050B;
 class CSkyCapturePokemon;
 class CWaterEnemyObject;
 
-struct Unk020031ac;
+struct Vec2;
 struct Unkov023_020d5d88 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -30,7 +30,7 @@ public:
     public:
         CDrawBlur(CWaterActor *a1) : mUnk_0c(a1), mUnk_118(0) {}
         virtual ~CDrawBlur() {}
-        virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+        virtual s32 func_v2(s32 a1, struct Vec2 *a2);
         virtual void func_v3(IDrawableListener *a1);
 
         /* 00c */ CWaterActor *mUnk_0c;
@@ -63,7 +63,7 @@ public:
     /* 1f8 */ s32 mUnk_1f8;
     /* 1fc */ u8 pad_1fc[0x4];
     /* 200 */ s32 mUnk_200;
-    /* 204 */ Unk020031ac mUnk_204;
+    /* 204 */ Vec2 mUnk_204;
     /* 20c */ s32 mUnk_20c;
     /* 210 */ s32 mUnk_210;
     /* 214 */ CDrawBlur mUnk_214;
@@ -92,7 +92,7 @@ public:
     virtual void func_v3();
     void func_ov023_020d3d70();
     void func_ov023_020d3de0();
-    void func_ov023_020d3e08(Unk020031ac *a1, s32 a2, s32 a3);
+    void func_ov023_020d3e08(Vec2 *a1, s32 a2, s32 a3);
     void func_ov023_020d3ed0(s32 a1, s32 a2);
     void func_ov023_020d3f14(s32 a1, s32 a2, s32 a3);
     void func_ov023_020d3f94(s32 a1, s32 a2, s32 a3);

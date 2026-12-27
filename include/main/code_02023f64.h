@@ -27,9 +27,9 @@ struct Random32BitState {
 
 class CTexture;
 struct TexturePalette;
-struct Unk020031ac;
+struct Vec2;
 struct EnvEffectParamRecord;
-struct Unk020305c4;
+struct EnvEffectAnimRecord;
 class CActor;
 
 // The parameter block of CEnvEffectBase::Setup differs from effect to effect. This one is what the particle effects
@@ -40,7 +40,7 @@ struct Unk020270cc {
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ struct EnvEffectParamRecord *mUnk_10;
-    /* 14 */ struct Unk020305c4 *mUnk_14;
+    /* 14 */ struct EnvEffectAnimRecord *mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
@@ -48,7 +48,7 @@ struct Unk020270cc {
     /* 26 */ u16 mUnk_26;
     /* 28 */ s32 mUnk_28;
     /* 2c */ struct EnvEffectParamRecord *mUnk_2c[4];
-    /* 3c */ struct Unk020305c4 *mUnk_3c[4];
+    /* 3c */ struct EnvEffectAnimRecord *mUnk_3c[4];
     /* 4c */ u16 mUnk_4c;
     /* 4e */ u16 mUnk_4e;
     /* 50 */ CTexture *mUnk_50[4];

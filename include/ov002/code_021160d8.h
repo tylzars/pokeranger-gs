@@ -4,5 +4,5 @@
 
 struct Unk01ff8050B;
 class CCommuWaitingRoomState;
-struct Unk020031ac;
+struct Vec2;
 class CCommuDataManager;

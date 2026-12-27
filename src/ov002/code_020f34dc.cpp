@@ -42,7 +42,7 @@ void CFieldTargetObjectThrowRock::func_v49(CFieldContext *a1, CCommuDataManager 
     s32 v3;
     u32 v4;
     CFieldPlayer *v5;
-    Unk020031ac *v6;
+    Vec2 *v6;
     s32 v7;
 
     v1 = mUnk_858;
@@ -57,9 +57,7 @@ void CFieldTargetObjectThrowRock::func_v49(CFieldContext *a1, CCommuDataManager 
                     if (v4 >= mUnk_85c) {
                         v5 = p1->func_v11(-1);
                         v6 = v5->GetPosition();
-                        mMover.StartAngleMove(
-                            FX_Atan2Idx(v6->mUnk_04 - mUnk_92c.mUnk_04, v6->mUnk_00 - mUnk_92c.mUnk_00),
-                            mUnk_860 << 0xc);
+                        mMover.StartAngleMove(FX_Atan2Idx(v6->mY - mUnk_92c.mY, v6->mX - mUnk_92c.mX), mUnk_860 << 0xc);
                         gSoundManager.StartSeqArc(0x1c2);
                         mUnk_928 = 1;
                     }
@@ -88,24 +86,24 @@ s32 CFieldTargetObjectThrowRock::func_ov002_020f3690(CFieldContext *a1) {
     class UnkStruct_020f8854 *v1;
     s32 v2;
     s32 v3;
-    Unk020031ac *v4;
+    Vec2 *v4;
     CFieldPlayer *v5;
-    Unk020031ac *v6;
-    Unk020031ac *v7;
+    Vec2 *v6;
+    Vec2 *v7;
     s32 v8;
     s32 v10;
     s32 v11;
-    Unk020031ac *v12;
-    Unk020031ac sp1c;
-    Unk020031ac sp14;
+    Vec2 *v12;
+    Vec2 sp1c;
+    Vec2 sp14;
 
     v1 = a1->mUnk_1df4;
     v2 = mUnk_818.mUnk_08.mUnk_08;
     v3 = v2 / 2;
     if (v1 != 0) {
         v4 = GetPosition();
-        sp1c.mUnk_00 = v4->mUnk_00 + mMoveDirection.mUnk_00;
-        sp1c.mUnk_04 = v4->mUnk_04 + mMoveDirection.mUnk_04;
+        sp1c.mX = v4->mX + mMoveDirection.mX;
+        sp1c.mY = v4->mY + mMoveDirection.mY;
         if (v1->func_ov002_020f88ac(GetPosition(), &sp1c, v3, 0, &sp14, 0, 0, 1) != 0) {
             SetPosition(&sp14);
             return 1;
@@ -114,8 +112,8 @@ s32 CFieldTargetObjectThrowRock::func_ov002_020f3690(CFieldContext *a1) {
     v5 = a1->func_v11(-1);
     v6 = GetPosition();
     v7 = v5->GetPosition();
-    v8 = v7->mUnk_00 - v6->mUnk_00;
-    s32 v9 = v7->mUnk_04 - v6->mUnk_04;
+    v8 = v7->mX - v6->mX;
+    s32 v9 = v7->mY - v6->mY;
     v10 = v3 + v5->mUnk_800;
     if (ComputeApproxLength(v8, v9) <= v10) {
         mMover.StartMoveByFrames_inline();
@@ -128,16 +126,16 @@ s32 CFieldTargetObjectThrowRock::func_ov002_020f3690(CFieldContext *a1) {
         return 1;
     }
     v12 = GetPosition();
-    return ComputeApproxLength(v12->mUnk_00 - mUnk_92c.mUnk_00, v12->mUnk_04 - mUnk_92c.mUnk_04) > 0x200000;
+    return ComputeApproxLength(v12->mX - mUnk_92c.mX, v12->mY - mUnk_92c.mY) > 0x200000;
 }
 
 void CFieldTargetObjectThrowRock::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    Unk020031ac *v1;
+    Vec2 *v1;
 
     CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
     v1 = GetPosition();
-    mUnk_92c.mUnk_00 = v1->mUnk_00;
-    mUnk_92c.mUnk_04 = v1->mUnk_04;
+    mUnk_92c.mX = v1->mX;
+    mUnk_92c.mY = v1->mY;
 }
 
 CFieldTargetObjectThrowRock::~CFieldTargetObjectThrowRock() {}

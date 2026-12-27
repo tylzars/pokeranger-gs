@@ -134,12 +134,12 @@ static inline BOOL func_ov003_02113f94_inline(UnkStruct_02113da0 *a0) {
 
 void UnkStruct_02113da0::func_ov003_02113f94(s32 a1) {
     UnkStruct_ov003_02114138 *b = &data_ov003_02123148->mUnk_128c;
-    Unk020031ac p = *mUnk_1d4.GetPosition();
+    Vec2 p = *mUnk_1d4.GetPosition();
 
     if (!func_ov003_02113f94_inline(this)) {
         b->mUnk_cdc = -1;
         b->mUnk_cd0 &= ~0x800;
-        p.mUnk_04 = -0x12000;
+        p.mY = -0x12000;
         mUnk_1d4.StartMoveBySpeed(&p, 0x1000);
         mUnk_424 = -1;
     } else {
@@ -149,7 +149,7 @@ void UnkStruct_02113da0::func_ov003_02113f94(s32 a1) {
         if (c >= 0) {
             b->mUnk_cd0 |= 0x800;
         }
-        p.mUnk_04 = 0;
+        p.mY = 0;
         mUnk_1d4.StartMoveBySpeed(&p, 0x1000);
     }
     mUnk_1d4.func_v2(a1);

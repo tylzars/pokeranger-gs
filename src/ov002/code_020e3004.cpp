@@ -101,9 +101,9 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
         case 2: {
             mUnk_10 = data_ov002_02126138.AddActor(NULL, 1);
 
-            struct Unk020031ac *p = a1->func_v11(-1)->GetPosition();
+            struct Vec2 *p = a1->func_v11(-1)->GetPosition();
 
-            mUnk_10->SetPositionXY(p->mUnk_00, a1->func_v11(-1)->GetPosition()->mUnk_04);
+            mUnk_10->SetPositionXY(p->mX, a1->func_v11(-1)->GetPosition()->mY);
             mUnk_10->SetData(mUnk_0c, 0);
             mUnk_10->func_v5(1, 0);
             mUnk_10->SetFacingAngle(0x4000);

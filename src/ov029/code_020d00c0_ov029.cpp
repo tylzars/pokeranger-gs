@@ -105,8 +105,8 @@ static inline Unk020bd320A *func_ov029_020d00c0_inline3() {
 
 static inline void func_ov029_020d00c0_inline5(s32 a0, s32 a1) {
     Unk020bd320A *v1 = func_ov029_020d00c0_inline3();
-    v1->mUnk_24.mUnk_00 = a0 << 12;
-    v1->mUnk_24.mUnk_04 = a1 << 12;
+    v1->mUnk_24.mX = a0 << 12;
+    v1->mUnk_24.mY = a1 << 12;
 }
 
 static inline void func_ov029_020d00c0_inline2(Unk020bd32c *a0, const struct Unkov029_020d0af0 *a1, u32 a2, BOOL *a3) {

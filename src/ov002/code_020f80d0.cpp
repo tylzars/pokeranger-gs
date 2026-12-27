@@ -32,8 +32,8 @@ Unkov002_02129918 data_ov002_02129918;
 UnkStruct_020f80d0 data_ov002_02129914;
 UnkStruct_020f80d0 data_ov002_0212991c;
 
-s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3, struct Unk020031ac *a4,
-                                            struct UnkS32x4 *a5, s32 *a6) {
+s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3, struct Vec2 *a4, struct UnkS32x4 *a5,
+                                            s32 *a6) {
     struct Unkov002_020f83c4D *v1;
     s32 v2;
     CFieldActor *v3;
@@ -50,8 +50,8 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
     IFieldCollisionListener *v15;
     IFieldCollisionListener *v16;
     s32 v18;
-    struct Unk020031ac b16;
-    struct Unk020031ac b8;
+    struct Vec2 b16;
+    struct Vec2 b8;
     struct Vec3 b24;
 
     v2 = a2;
@@ -73,14 +73,14 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
                     }
                     if (v6 != 0) {
                         if (a4) {
-                            a4->mUnk_00 = b16.mUnk_00;
-                            a4->mUnk_04 = b16.mUnk_04;
+                            a4->mX = b16.mX;
+                            a4->mY = b16.mY;
                         }
                         if (a6) {
                             v7 = a1->mUnk_00;
                             v8 = a1->mUnk_04;
-                            v9 = (((s64) (b16.mUnk_00 - v7) << 0xc) / (a1->mUnk_08 - v7));
-                            v10 = (((s64) (b16.mUnk_04 - v8) << 0xc) / (a1->mUnk_0c - v8));
+                            v9 = (((s64) (b16.mX - v7) << 0xc) / (a1->mUnk_08 - v7));
+                            v10 = (((s64) (b16.mY - v8) << 0xc) / (a1->mUnk_0c - v8));
                             if (v9 <= 0 || v10 <= 0) {
                                 *a6 = 0;
                             } else {
@@ -99,14 +99,14 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
                     }
                     if (v6 != 0) {
                         if (a4) {
-                            a4->mUnk_00 = b8.mUnk_00;
-                            a4->mUnk_04 = b8.mUnk_04;
+                            a4->mX = b8.mX;
+                            a4->mY = b8.mY;
                         }
                         if (a6) {
                             v11 = a1->mUnk_00;
                             v12 = a1->mUnk_04;
-                            v13 = (((s64) (b8.mUnk_00 - v11) << 0xc) / (a1->mUnk_08 - v11));
-                            v14 = (((s64) (b8.mUnk_04 - v12) << 0xc) / (a1->mUnk_0c - v12));
+                            v13 = (((s64) (b8.mX - v11) << 0xc) / (a1->mUnk_08 - v11));
+                            v14 = (((s64) (b8.mY - v12) << 0xc) / (a1->mUnk_0c - v12));
                             if (v13 <= 0 || v14 <= 0) {
                                 *a6 = 0;
                             } else {
@@ -143,21 +143,21 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
     return 0;
 }
 
-static inline s32 func_ov002_020f83c4_len(struct Unk020031ac v) {
-    return ComputeApproxLength(v.mUnk_00, v.mUnk_04);
+static inline s32 func_ov002_020f83c4_len(struct Vec2 v) {
+    return ComputeApproxLength(v.mX, v.mY);
 }
 
-s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct Unk020031ac *a1, s32 a2, struct Unk020031ac *a3) {
+s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct Vec2 *a1, s32 a2, struct Vec2 *a3) {
     s32 hit = 0;
     if (a3) {
-        struct Unk020031ac pt;
-        struct Unk020031ac acc;
-        struct Unk020031ac n;
+        struct Vec2 pt;
+        struct Vec2 acc;
+        struct Vec2 n;
         struct Vec3 b32;
-        b32.x = a1->mUnk_00;
-        b32.y = a1->mUnk_04;
-        acc.mUnk_00 = 0;
-        acc.mUnk_04 = 0;
+        b32.x = a1->mX;
+        b32.y = a1->mY;
+        acc.mX = 0;
+        acc.mY = 0;
         b32.z = a2;
         for (struct Unkov002_020f83c4D *v4 = mUnk_00; v4; v4 = v4->mUnk_00) {
             s32 v8 = (v4->mUnk_18 & 2) != 0;
@@ -166,26 +166,26 @@ s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct Unk020031ac *a1, s32 a2, stru
                                           : CollideCircleCapsule(&b32, &v4->mUnk_08, &pt, (struct UnkS32x4 *) &n);
                 if (v9 != 0) {
                     hit = 1;
-                    acc.mUnk_00 = acc.mUnk_00 + n.mUnk_00;
-                    acc.mUnk_04 = acc.mUnk_04 + n.mUnk_04;
+                    acc.mX = acc.mX + n.mX;
+                    acc.mY = acc.mY + n.mY;
                 }
             }
         }
         if (hit != 0) {
             s32 len = func_ov002_020f83c4_len(acc);
             if (len > 0) {
-                acc.mUnk_00 = (((s64) acc.mUnk_00 << 0xc) / len);
-                acc.mUnk_04 = (((s64) acc.mUnk_04 << 0xc) / len);
-                s32 ny = b32.y + acc.mUnk_04;
-                a3->mUnk_00 = b32.x + acc.mUnk_00;
-                a3->mUnk_04 = ny;
+                acc.mX = (((s64) acc.mX << 0xc) / len);
+                acc.mY = (((s64) acc.mY << 0xc) / len);
+                s32 ny = b32.y + acc.mY;
+                a3->mX = b32.x + acc.mX;
+                a3->mY = ny;
             } else {
-                a3->mUnk_00 = b32.x;
-                a3->mUnk_04 = b32.y;
+                a3->mX = b32.x;
+                a3->mY = b32.y;
             }
         } else {
-            a3->mUnk_00 = b32.x;
-            a3->mUnk_04 = b32.y;
+            a3->mX = b32.x;
+            a3->mY = b32.y;
         }
     }
     return hit;

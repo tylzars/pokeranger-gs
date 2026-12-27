@@ -331,7 +331,7 @@ void Unkov003_020f7d70::func_ov003_020f8084(s32 a1, CCapturePokemon *a2, s32 a3,
     v2->func_v3(a2, a2->mFacingAngle);
 }
 
-void Unkov003_020f7d70::func_ov003_020f80cc(s32 a1, CCapturePokemon *a2, Unk020031ac *a3, s32 a4) {
+void Unkov003_020f7d70::func_ov003_020f80cc(s32 a1, CCapturePokemon *a2, Vec2 *a3, s32 a4) {
     CPokemonSkill *v1;
     CPokemonSkill *v2;
 

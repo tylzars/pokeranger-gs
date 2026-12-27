@@ -69,18 +69,18 @@ void UnkStruct_020d4908::func_ov003_020d4908(s32 a1) {
         }
     } else if (mUnk_1528 != 0) {
         if (mUnk_152c-- == 0) {
-            struct Unk020031ac v;
-            struct Unk020031ac w;
-            struct Unk020031ac x;
+            struct Vec2 v;
+            struct Vec2 w;
+            struct Vec2 x;
 
-            v.mUnk_00 = -0x4a000;
-            v.mUnk_04 = 0x2000;
+            v.mX = -0x4a000;
+            v.mY = 0x2000;
             mUnk_00[0].func_0205b270(v, 10);
-            w.mUnk_00 = -0x2b000;
-            w.mUnk_04 = 0xb000;
+            w.mX = -0x2b000;
+            w.mY = 0xb000;
             mUnk_117c.mMover.StartMoveByFrames(&w, 10);
-            x.mUnk_00 = -0x4a000;
-            x.mUnk_04 = 0x18000;
+            x.mX = -0x4a000;
+            x.mY = 0x18000;
             mUnk_1350.mMover.StartMoveByFrames(&x, 10);
             mUnk_1528 = 0;
         }
@@ -112,14 +112,14 @@ void UnkStruct_020d4908::func_ov003_020d4cd4() {
 
 void UnkStruct_020d4908::func_ov003_020d4d38(s32 a1, s32 a2) {
     CActor *v1;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     mUnk_152c = 0;
     if (a1 == 2) {
         v1 = &mUnk_1350;
         v1->SetPositionXY(-0x4a000, 0x18000);
-        sp0.mUnk_00 = 0;
-        sp0.mUnk_04 = 0x18000;
+        sp0.mX = 0;
+        sp0.mY = 0x18000;
         mUnk_1350.mMover.StartMoveByFrames(&sp0, 7);
         mUnk_117c.mAlpha = 0;
         mUnk_1524 = 0x18;
@@ -163,7 +163,7 @@ void CCaptureParticle::func_v5() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CCaptureParticle::func_v2(s32 a1, struct Unk020031ac *a2) {
+s32 CCaptureParticle::func_v2(s32 a1, struct Vec2 *a2) {
     s32 v1;
     s32 v2;
 

@@ -221,9 +221,9 @@ void CCommuTextPrimitive::func_ov002_02113778() {
     NNS_GfdRegisterNewVramTransferTask(0, (u16) mUnk_fc->mVramKey << 3, &mUnk_904, 0x400);
 }
 
-void CCommuTextPrimitive::func_v10(struct Unk020031ac a1) {
-    mUnk_30 = a1.mUnk_00;
-    mUnk_34 = a1.mUnk_04;
+void CCommuTextPrimitive::func_v10(struct Vec2 a1) {
+    mUnk_30 = a1.mX;
+    mUnk_34 = a1.mY;
 }
 
 CCommuFieldPlayerGauge::CCommuFieldPlayerGauge() {
@@ -239,13 +239,13 @@ void CCommuFieldPlayerGauge::func_v0(s32 a1) {
 }
 
 s32 CCommuFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
-    struct Unk020031ac v2;
-    struct Unk020031ac v1;
+    struct Vec2 v2;
+    struct Vec2 v1;
 
-    v2.mUnk_00 = a1;
-    v2.mUnk_04 = a2;
+    v2.mX = a1;
+    v2.mY = a2;
     WorldToScreen(&data_ov002_021260e0->mUnk_b0.mUnk_00.mPos, &v2, &v1);
-    mUnk_2de0.mUnk_10 = func_0205adb4(v1.mUnk_00 >> 12, v1.mUnk_04 >> 12, 0);
+    mUnk_2de0.mUnk_10 = func_0205adb4(v1.mX >> 12, v1.mY >> 12, 0);
     switch (mUnk_2de0.mUnk_10) {
         case 2:
             return 1;

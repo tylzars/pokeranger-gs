@@ -14,7 +14,7 @@ class CCaptureActorDataManage;
 class CPokemonSkill;
 struct Unk01ff8050B;
 struct Unk02010a20T;
-struct Unk020031ac;
+struct Vec2;
 class CActorEffectPokemonSkill;
 struct Unk02056f20;
 struct Unk02056f20B;
@@ -72,7 +72,7 @@ public:
     void func_ov002_020fd168(s32 a1);
     s32 func_ov002_020fd5d4(s32 a);
     void func_ov002_020fe060(s32 a1, s32 a2);
-    BOOL func_ov002_020fe1ec(struct Unk020031ac *a);
+    BOOL func_ov002_020fe1ec(struct Vec2 *a);
     s32 func_ov002_020ff110(s32 a1, s32 a2);
     s32 func_ov002_020feb38();
     s32 func_ov002_020ff2dc();
@@ -84,27 +84,27 @@ public:
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void StartMoveBySpeed(struct Unk020031ac *a1, s32 a2);
+    virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
     virtual void SaveState(struct Unk02010a20T *a1);
     virtual void RestoreState(struct Unk02010a20T *a1);
     virtual void func_v36(s32 a1);
     virtual s32 func_v38();
     virtual void func_v48(s32 a1);
-    virtual void func_v49(struct Unk020031ac *a1, s32 a2);
+    virtual void func_v49(struct Vec2 *a1, s32 a2);
     virtual void func_v50(s32 a);
     virtual void func_v51(s32 a);
     virtual void func_v52(s32 a1);
-    virtual void func_v53(struct Unk020031ac *a1);
+    virtual void func_v53(struct Vec2 *a1);
     virtual void func_v54(s32 a1);
-    virtual void func_v55(struct Unk020031ac *a1);
+    virtual void func_v55(struct Vec2 *a1);
     virtual void func_v56(s32 a1);
     virtual void func_v57(s32 a1);
-    virtual void func_v58(struct Unk020031ac *a1);
+    virtual void func_v58(struct Vec2 *a1);
     virtual void func_v59(s32 a1);
-    virtual void func_v60(struct Unk020031ac *a1);
+    virtual void func_v60(struct Vec2 *a1);
     virtual void func_v61(s32 a1);
     virtual void func_v62(s32 a1);
-    virtual void func_v63(struct Unk020031ac *a1);
+    virtual void func_v63(struct Vec2 *a1);
     virtual void func_v64(s32 a1);
     s32 func_ov002_020fe7b8();
     void func_ov002_020ff234(s32 a1);
@@ -125,8 +125,8 @@ public:
     void func_ov002_020fce4c(s32 a1);
     void func_ov002_020fe6f0(s32 a1);
     s32 func_ov002_020fe73c();
-    void func_ov002_020febf0(Unk020031ac *a1, s32 a2);
-    void func_ov002_020fecac(struct Unk020031ac *a1);
+    void func_ov002_020febf0(Vec2 *a1, s32 a2);
+    void func_ov002_020fecac(struct Vec2 *a1);
     void func_ov002_020fe19c();
     void func_ov002_020ff26c(s32 a1, s32 a2);
 
@@ -148,7 +148,7 @@ public:
     /* 0aa0 */ struct UnkU8x2 mUnk_aa0[0x82];
     /* 0ba4 */ s32 mUnk_ba4;
     /* 0ba8 */ s32 mUnk_ba8;
-    /* 0bac */ struct Unk020031ac mUnk_bac;
+    /* 0bac */ struct Vec2 mUnk_bac;
     /* 0bb4 */ u16 mUnk_bb4;
     /* 0bb6 */ u16 mUnk_bb6;
     /* 0bb8 */ u16 mUnk_bb8;
@@ -184,21 +184,21 @@ public:
     CCommuPokemon() : mUnk_1028(0x14000) {}
     virtual ~CCommuPokemon() {}
     virtual void func_v2(s32 a1);
-    virtual void StartMoveBySpeed(struct Unk020031ac *a1, s32 a2);
+    virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
     virtual void func_v50(s32 a1);
     virtual void func_v51(s32 a1);
     virtual void func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct ActorData *a6, s32 a7);
     virtual void func_v35(s32 a1);
     virtual void func_v39() {}
     virtual void func_v48(s32 a1);
-    virtual void func_v49(struct Unk020031ac *a1, s32 a2);
+    virtual void func_v49(struct Vec2 *a1, s32 a2);
     virtual void func_v52(s32 a1);
-    virtual void func_v55(struct Unk020031ac *a1);
+    virtual void func_v55(struct Vec2 *a1);
     virtual void func_v56(s32 a1);
-    virtual void func_v58(struct Unk020031ac *a1);
+    virtual void func_v58(struct Vec2 *a1);
     virtual void func_v59(s32 a1);
     virtual void func_v61(s32 a1);
-    virtual void func_v63(struct Unk020031ac *a1);
+    virtual void func_v63(struct Vec2 *a1);
     virtual void func_v64(s32 a1);
     void func_ov002_0210c23c();
 

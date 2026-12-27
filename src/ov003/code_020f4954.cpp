@@ -165,15 +165,15 @@ void CCapturePokemon::func_ov003_020f4cc0() {
     mUnk_240 = 0;
 }
 
-s32 func_ov003_020f4cf0(Unk020031ac *a0) {
+s32 func_ov003_020f4cf0(Vec2 *a0) {
     s32 v1;
     s32 v2;
 
-    v1 = a0->mUnk_00;
+    v1 = a0->mX;
     if (v1 < 0x60000) {
-        return a0->mUnk_04 < 0x60000 ? 1 : 3;
+        return a0->mY < 0x60000 ? 1 : 3;
     }
-    v2 = a0->mUnk_04;
+    v2 = a0->mY;
     if (v1 > 0xa0000) {
         return v2 < 0x60000 ? 2 : 4;
     }
@@ -199,9 +199,9 @@ static inline BOOL Unkov003_020f4d64InRectRef(const s32 &x, const s32 &y, s32 l,
     return FALSE;
 }
 
-s32 Unk020031ac::func_ov003_020f4d64(Unk020031ac *a1, Unkov003_020f26f4B *a2, s32 a3, s32 a4, s32 a5) {
+s32 Vec2::func_ov003_020f4d64(Vec2 *a1, Unkov003_020f26f4B *a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
-    Unk020031ac *v2;
+    Vec2 *v2;
     Unkov003_020f26f4B *v3;
     s32 v4;
     s32 v5;
@@ -243,16 +243,16 @@ s32 Unk020031ac::func_ov003_020f4d64(Unk020031ac *a1, Unkov003_020f26f4B *a2, s3
     s32 m = v4 << 0xc;
     s32 w = (0x100 - v5) << 0xc;
     s32 h = (0xc0 - v5) << 0xc;
-    if (Unkov003_020f4d64InRectRef(a1->mUnk_00, a1->mUnk_04, 0x40000, 0x40000, 0x80000, 0x40000)) {
+    if (Unkov003_020f4d64InRectRef(a1->mX, a1->mY, 0x40000, 0x40000, 0x80000, 0x40000)) {
         for (v11 = 0; v11 < 4; v11++) {
             v13 = MATH_Rand16_i(&gRandContext, 0) >> 4 << 1;
             v14 = FX_SinCosTable_[v13 + 1];
             v15 = FX_SinCosTable_[v13];
-            v16 = a1->mUnk_00 + FX_Mul(v14, v1);
-            v17 = a1->mUnk_04 + FX_Mul(v15, v1);
+            v16 = a1->mX + FX_Mul(v14, v1);
+            v17 = a1->mY + FX_Mul(v15, v1);
             if (Unkov003_020f4d64InRect(v16, v17, m, m, w, h)) {
-                v2->mUnk_00 = v16 >> 0xc;
-                v2->mUnk_04 = v3->mUnk_4a + (v17 >> 0xc);
+                v2->mX = v16 >> 0xc;
+                v2->mY = v3->mUnk_4a + (v17 >> 0xc);
                 return 1;
             }
         }
@@ -260,14 +260,14 @@ s32 Unk020031ac::func_ov003_020f4d64(Unk020031ac *a1, Unkov003_020f26f4B *a2, s3
         for (v21 = 0; v21 < 4; v21++) {
             s32 tx = MATH_Rand16_i(&gRandContext, 0x80) + 0x40;
             s32 ty = MATH_Rand16_i(&gRandContext, 0x40) + 0x40;
-            v26 = FX_Atan2Idx((ty << 0xc) - a1->mUnk_04, (tx << 0xc) - a1->mUnk_00) >> 4 << 1;
+            v26 = FX_Atan2Idx((ty << 0xc) - a1->mY, (tx << 0xc) - a1->mX) >> 4 << 1;
             v27 = FX_SinCosTable_[v26 + 1];
             v28 = FX_SinCosTable_[v26];
-            v29 = a1->mUnk_00 + FX_Mul(v27, v1);
-            v30 = a1->mUnk_04 + FX_Mul(v28, v1);
+            v29 = a1->mX + FX_Mul(v27, v1);
+            v30 = a1->mY + FX_Mul(v28, v1);
             if (Unkov003_020f4d64InRect(v29, v30, m, m, w, h)) {
-                v2->mUnk_00 = v29 >> 0xc;
-                v2->mUnk_04 = v3->mUnk_4a + (v30 >> 0xc);
+                v2->mX = v29 >> 0xc;
+                v2->mY = v3->mUnk_4a + (v30 >> 0xc);
                 return 1;
             }
         }

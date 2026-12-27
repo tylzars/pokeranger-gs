@@ -23,14 +23,14 @@ struct Unkov002_020dbab8A {
     /* 08 */ s16 mUnk_08;
     /* 0a */ s16 mUnk_0a;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ Unk020031ac mUnk_10;
+    /* 10 */ Vec2 mUnk_10;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
 };
 
 struct Unkov002_020dbab8B {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ Unk020031ac mUnk_04;
+    /* 04 */ Vec2 mUnk_04;
     /* 0c */ u8 pad_0c[0x8];
 };
 
@@ -54,9 +54,9 @@ struct Unkov002_020ddbd0W_2 {
     /* 04 */ u16 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ Unk020031ac mUnk_10;
-    /* 18 */ Unk020031ac mUnk_18;
-    /* 20 */ Unk020031ac mUnk_20;
+    /* 10 */ Vec2 mUnk_10;
+    /* 18 */ Vec2 mUnk_18;
+    /* 20 */ Vec2 mUnk_20;
 };
 
 struct Unkov002_020de4b8Z {
@@ -81,7 +81,7 @@ struct Unkov002_020defd4_3 {
     /* 53 */ u8 mUnk_53;
     /* 54 */ struct Unkov002_020dbab8A mUnk_54[3];
     /* b4 */ struct Unkov002_02126750 mUnk_b4;
-    /* bc */ Unk020031ac mUnk_bc;
+    /* bc */ Vec2 mUnk_bc;
 };
 
 struct Unkov002_020ddbd0V_2 {
@@ -90,7 +90,7 @@ struct Unkov002_020ddbd0V_2 {
     /* 008 */ u16 mUnk_08;
     /* 00a */ u16 mUnk_0a;
     /* 00c */ s32 mUnk_0c;
-    /* 010 */ Unk020031ac mUnk_10;
+    /* 010 */ Vec2 mUnk_10;
     /* 018 */ s32 mUnk_18[8];
     /* 038 */ s32 mUnk_38;
     /* 03c */ u16 mUnk_3c;
@@ -153,7 +153,7 @@ public:
     void func_ov002_020defd4(CFieldContext *a1);
     s32 func_ov002_020df0e4(struct Unkov002_020dbab8A *a1);
     s32 func_ov002_020df3ac();
-    struct Unk020031ac func_ov002_020df420();
+    struct Vec2 func_ov002_020df420();
     s32 func_ov002_020df634(s32 a1);
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
@@ -161,28 +161,28 @@ public:
     virtual void func_v4(CFieldContext *a1);
     virtual void func_v0(s32 a1, void *a2);
     void func_ov002_020de7f0();
-    void func_ov002_020df30c(s32 a1, struct Unk020031ac a2, s32 a3);
-    void func_ov002_020df450(s32 a1, struct Unk020031ac *a2);
+    void func_ov002_020df30c(s32 a1, struct Vec2 a2, s32 a3);
+    void func_ov002_020df450(s32 a1, struct Vec2 *a2);
     virtual ~CFieldTargetClearState() {}
-    void func_ov002_020dbcd4_inline(Unk020031ac *a) {
-        mUnk_7b0.mUnk_0c = a->mUnk_00;
-        mUnk_7b0.mUnk_10 = a->mUnk_04;
-        mUnk_7b0.mUnk_04 = a->mUnk_00;
-        mUnk_7b0.mUnk_08 = a->mUnk_04;
+    void func_ov002_020dbcd4_inline(Vec2 *a) {
+        mUnk_7b0.mUnk_0c = a->mX;
+        mUnk_7b0.mUnk_10 = a->mY;
+        mUnk_7b0.mUnk_04 = a->mX;
+        mUnk_7b0.mUnk_08 = a->mY;
         mUnk_7b0.mUnk_04 += 0x1000;
-        mUnk_7b0.mUnk_70.mStartX = a->mUnk_00;
-        mUnk_7b0.mUnk_70.mStartY = a->mUnk_04;
-        mUnk_7b0.mUnk_70.mEndX = a->mUnk_00;
-        mUnk_7b0.mUnk_70.mEndY = a->mUnk_04;
+        mUnk_7b0.mUnk_70.mStartX = a->mX;
+        mUnk_7b0.mUnk_70.mStartY = a->mY;
+        mUnk_7b0.mUnk_70.mEndX = a->mX;
+        mUnk_7b0.mUnk_70.mEndY = a->mY;
         mUnk_7b0.mUnk_70.mUnk_0c = 1;
         if (mUnk_7b0.mUnk_28 != 0) {
             mUnk_7b0.mUnk_28->Enable();
-            mUnk_7b0.mUnk_28->SetPositionXY(a->mUnk_00, a->mUnk_04);
+            mUnk_7b0.mUnk_28->SetPositionXY(a->mX, a->mY);
         }
         for (s32 i = 0; i < 17; i++) {
             if (mUnk_7b0.mUnk_2c[i] != 0) {
                 mUnk_7b0.mUnk_2c[i]->Enable();
-                mUnk_7b0.mUnk_2c[i]->SetPositionXY(a->mUnk_00, a->mUnk_04);
+                mUnk_7b0.mUnk_2c[i]->SetPositionXY(a->mX, a->mY);
             }
         }
     }

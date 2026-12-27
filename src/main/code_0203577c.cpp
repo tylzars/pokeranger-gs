@@ -29,7 +29,7 @@
 #include "main/code_0202f9c8.h"
 #include "main/code_0202bfd0.h"
 
-extern const struct Unk0209bdb8 gVolcanoFadeOutRamp;
+extern const struct AlphaRampPreset gVolcanoFadeOutRamp;
 
 CEnvEffectVolcano::CEnvEffectVolcano() {
     mUnk_3d0 = NULL;
@@ -56,7 +56,7 @@ void CEnvEffectVolcano::Reset() {
         i++;
     } while (i < 4);
     mParticleCount = 0x20;
-    mUnk_3c8.mUnk_04 = 0x20;
+    mUnk_3c8.mY = 0x20;
     mDepthCount = mParticleCount;
     mUnk_3d0 = (u8 *) AllocMemory(mParticleCount * 0xc, 4);
     mVolcanoParticles = (struct VolcanoParticle *) AllocMemory(mParticleCount * 0x3c, 4);
@@ -78,16 +78,16 @@ void CEnvEffectVolcano::Setup(void *data) {
     SetRectAndPivot(setup->mUnk_08, setup->mUnk_0c, setup->mUnk_10->mWidth, setup->mUnk_10->mHeight, ENV_PIVOT_CENTER);
     mParamRecord = setup->mUnk_10;
     mAnimRecord = setup->mUnk_14;
-    mTimer = mParamRecord->mUnk_06;
+    mTimer = mParamRecord->mDuration;
     SetTexture(setup->mUnk_00, setup->mUnk_04);
     InitMaterialAndQuad(setup->mUnk_10);
     InitParticles(TRUE);
     mIsPlaced = FALSE;
-    mUnk_3c8.mUnk_00 = 1;
+    mUnk_3c8.mX = 1;
     mUnk_180 = 1;
     mWrapCheckFrames = 1;
-    mAnimRecord->func_020305c4(&mScaleAnim);
-    mParamRecord->func_02030ad0(&mAlphaRamp, 1);
+    mAnimRecord->InitScaleAnim(&mScaleAnim);
+    mParamRecord->InitFade(&mAlphaRamp, 1);
     mState = 0;
     mUpdateFrames = 0;
     ResetFade();
@@ -135,7 +135,7 @@ void CEnvEffectVolcano::Advance() {
     s32 i;
     s32 viewY;
 
-    mAlphaRamp.func_02030e3c(0);
+    mAlphaRamp.Advance(0);
     phase = mWrapCheckFrames % 8;
     viewX = mViewX;
     viewY = mViewY;
@@ -165,11 +165,11 @@ void CEnvEffectVolcano::Advance() {
             if (particle->mFadeDelayTimer != 0) {
                 particle->mFadeDelayTimer--;
             } else {
-                particle->mFade.func_02030e3c(0);
+                particle->mFade.Advance(0);
                 particle->mAlpha = particle->mFade.mAlpha;
             }
         }
-        particle->mTexAnim.func_02031148();
+        particle->mTexAnim.Advance();
     }
     mAlpha = AdvanceFade();
     mWrapCheckFrames++;
@@ -205,13 +205,13 @@ void CEnvEffectVolcano::func_v3(IDrawableListener *listener) {
                 }
                 BuildMaterial(&mMaterial);
                 MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
-                mQuad.mTexS = particle->mTexAnim.mUnk_08;
-                mQuad.mTexT = particle->mTexAnim.mUnk_0a;
+                mQuad.mTexS = particle->mTexAnim.mTexS;
+                mQuad.mTexT = particle->mTexAnim.mTexT;
                 BuildQuad(&mQuad, 0);
                 y = particle->mY;
                 G3_Translate(particle->mX, y, 0);
-                scaleY = mScaleAnim.mUnk_00.mUnk_10;
-                G3_Scale(mScaleAnim.mUnk_00.mUnk_0c, scaleY, 0x1000);
+                scaleY = mScaleAnim.mValues.mScaleY;
+                G3_Scale(mScaleAnim.mValues.mScaleX, scaleY, 0x1000);
                 MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             }
             G3_PopMtx(1);
@@ -232,7 +232,7 @@ void CEnvEffectVolcano::func_v3(IDrawableListener *listener) {
 void CEnvEffectVolcano::Start() {}
 
 void CEnvEffectVolcano::Stop() {
-    mUnk_3c8.mUnk_00 = 0;
+    mUnk_3c8.mX = 0;
     mTimer = 0;
 }
 
@@ -269,10 +269,10 @@ void CEnvEffectVolcano::InitParticles(s32 isDelayed) {
             speedRandom = data_020c20bc_inline(0) & 0x7fff;
             particle->mVelocityY = (speedRandom % 7 << 8) + 0xc00;
             variant = data_020c20bc_inline(3);
-            mParamRecords[variant]->func_02030fe4(&particle->mTexAnim);
+            mParamRecords[variant]->InitTexAnim(&particle->mTexAnim);
             s32 stepCount = data_020c20bc_inline(0x20);
             for (s32 i = 0; i < stepCount; i++) {
-                particle->mTexAnim.func_02031148();
+                particle->mTexAnim.Advance();
             }
             if (GetEffectId() != 0x15) {
                 velocityX = 0;
@@ -309,8 +309,8 @@ void CEnvEffectVolcano::InitParticleFade(struct VolcanoParticle *particle, s32 i
             particle->mFadeDelayTimer = MATH_Rand16_i(&gRandContext, 0x14) + 2;
         }
     }
-    func_02030dc8(&gVolcanoFadeOutRamp, &particle->mFade);
-    if (mUnk_3c8.mUnk_00 != 0) {
+    InitAlphaRamp(&gVolcanoFadeOutRamp, &particle->mFade);
+    if (mUnk_3c8.mX != 0) {
         return;
     }
     particle->mFade.mGoalLevel = 0;
@@ -318,17 +318,17 @@ void CEnvEffectVolcano::InitParticleFade(struct VolcanoParticle *particle, s32 i
     particle->mAlpha = 0;
 }
 
-s32 CEnvEffectVolcano::func_v2(s32 depth, struct Unk020031ac *position) {
-    Unk020031ac point __attribute__((aligned(4)));
+s32 CEnvEffectVolcano::func_v2(s32 depth, struct Vec2 *position) {
+    Vec2 point __attribute__((aligned(4)));
 
     G3_RestoreMtx(0);
-    point.mUnk_00 = position->mUnk_00 >> 12;
-    point.mUnk_04 = position->mUnk_04 >> 12;
-    mViewX = point.mUnk_00 - 0x80;
-    mViewY = point.mUnk_04 - 0x60;
-    point.mUnk_00 -= 0x80;
-    point.mUnk_04 -= 0x60;
-    G3_Translate(point.mUnk_00, point.mUnk_04, depth + mDepthCount);
+    point.mX = position->mX >> 12;
+    point.mY = position->mY >> 12;
+    mViewX = point.mX - 0x80;
+    mViewY = point.mY - 0x60;
+    point.mX -= 0x80;
+    point.mY -= 0x60;
+    G3_Translate(point.mX, point.mY, depth + mDepthCount);
     if (mIsPlaced == FALSE) {
         if (mUpdateFrames > 2) {
             CEnvEffectBase::SetVisible(mIsFadedIn, -1);
@@ -356,4 +356,4 @@ void CEnvEffectVolcano::FadeIn(s32 frameCount) {
 
 CEnvEffectVolcano::~CEnvEffectVolcano() {}
 
-const struct Unk0209bdb8 gVolcanoFadeOutRamp = {2, {0, 0}, 0x1000, -0x100, 0};
+const struct AlphaRampPreset gVolcanoFadeOutRamp = {2, {0, 0}, 0x1000, -0x100, 0};

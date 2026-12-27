@@ -110,7 +110,7 @@ s32 func_ov003_020d179c(s32 a0) {
     return v1->mUnk_720.func_ov003_020f492c();
 }
 
-struct Unk020031ac *func_ov003_020d17c8(s32 a0) {
+struct Vec2 *func_ov003_020d17c8(s32 a0) {
     CCapturePokemon *v1;
 
     v1 = data_ov003_02122174.func_ov003_020f3408(a0);

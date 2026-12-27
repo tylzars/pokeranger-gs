@@ -33,10 +33,10 @@
 #include "registers.h"
 #include "main/code_0202bfd0.h"
 
-const struct Unk0209bdb8 gFilterSlowFadeInRamp = {1, {0, 0}, 1, 0x30, 0xc00};
-const struct Unk0209bdb8 gFilterPulseRamp = {3, {0, 0}, 0, 0x40, 0x800};
-const struct Unk0209bdb8 gFilterStopRamp = {2, {0, 0}, 0x1000, -0x800, 0};
-const struct Unk0209bdb8 gFilterFadeInRamp = {1, {0, 0}, 1, 0x800, 0x1000};
+const struct AlphaRampPreset gFilterSlowFadeInRamp = {1, {0, 0}, 1, 0x30, 0xc00};
+const struct AlphaRampPreset gFilterPulseRamp = {3, {0, 0}, 0, 0x40, 0x800};
+const struct AlphaRampPreset gFilterStopRamp = {2, {0, 0}, 0x1000, -0x800, 0};
+const struct AlphaRampPreset gFilterFadeInRamp = {1, {0, 0}, 1, 0x800, 0x1000};
 
 typedef s32 (*FN)(...);
 
@@ -50,18 +50,18 @@ void CEnvEffectFilter::Setup(void *data) {
     mEffectId = setup->mUnk_28;
     state = mState;
     if (state == 1) {
-        func_02030dc8(&gFilterFadeInRamp, &mAlphaRamp);
+        InitAlphaRamp(&gFilterFadeInRamp, &mAlphaRamp);
         mMaterial.mColor = 0;
         mMaterial.mAlpha = 1;
     } else if (state == 3) {
-        func_02030dc8(&gFilterPulseRamp, &mAlphaRamp);
+        InitAlphaRamp(&gFilterPulseRamp, &mAlphaRamp);
         mMaterial.mColor = 0x109f;
         mMaterial.mAlpha = 1;
     } else if (state == 4) {
         mMaterial.mColor = 0x211f;
         mMaterial.mAlpha = setup->mUnk_20;
     } else if (state == 7) {
-        func_02030dc8(&gFilterSlowFadeInRamp, &mAlphaRamp);
+        InitAlphaRamp(&gFilterSlowFadeInRamp, &mAlphaRamp);
         mMaterial.mColor = setup->mUnk_34;
         mMaterial.mAlpha = setup->mUnk_20;
     } else {
@@ -90,7 +90,7 @@ void CEnvEffectFilter::Advance() {
     state = mState;
     if (state == 1 || state == 3 || state == 7 || state == 2) {
         CEnvEffectBase::SetVisible(TRUE, -1);
-        mAlphaRamp.func_02030e3c(0);
+        mAlphaRamp.Advance(0);
         mMaterial.mAlpha = mAlphaRamp.mAlpha;
         BuildMaterial(&mMaterial);
         if (mState == 2 && mMaterial.mAlpha <= 1) {
@@ -101,7 +101,7 @@ void CEnvEffectFilter::Advance() {
 }
 
 void CEnvEffectFilter::Stop() {
-    func_02030dc8(&gFilterStopRamp, &mAlphaRamp);
+    InitAlphaRamp(&gFilterStopRamp, &mAlphaRamp);
     mState = 2;
 }
 
@@ -113,7 +113,7 @@ void CEnvEffectFilter::FadeIn(s32 frameCount) {
     StartFade(TRUE, frameCount);
 }
 
-s32 CEnvEffectFilter::func_v2(s32 depth, struct Unk020031ac *camera) {
+s32 CEnvEffectFilter::func_v2(s32 depth, struct Vec2 *camera) {
     CEnvEffectBase::func_v2(depth, camera);
 }
 

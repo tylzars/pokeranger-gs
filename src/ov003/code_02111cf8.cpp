@@ -131,7 +131,7 @@ static inline void set284_(CSkyShotObject *o, Vec3 v) {
 static inline void set278_(CSkyShotObject *o, Vec3 v) {
     o->mUnk_278 = v;
 }
-CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e4c(Unk020031ac a1, Unk020031ac a2, s32 a3, s32 a4) {
+CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e4c(Vec2 a1, Vec2 a2, s32 a3, s32 a4) {
     CSkyShotObject **v1;
     CSkyShotObject *v5;
     u32 v4;
@@ -140,16 +140,16 @@ CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e4c(Unk020031ac a1, Unk020
     struct UnkS32x8 *v6;
     s32 v8;
     s32 v9;
-    struct Unk020031ac *v10;
-    struct Unk020031ac sp58;
+    struct Vec2 *v10;
+    struct Vec2 sp58;
     Vec3 p;
     Vec3 sp4c;
     u8 sp40[12];
-    struct Unk020031ac sp34;
-    struct Unk020031ac sp10;
-    struct Unk020031ac sp4;
+    struct Vec2 sp34;
+    struct Vec2 sp10;
+    struct Vec2 sp4;
 
-    v2 = a2.mUnk_04;
+    v2 = a2.mY;
     if (mActors) {
         for (v4 = 0; v4 < mCapacity; v4++) {
             v5 = (CSkyShotObject *) mActors[v4];
@@ -168,8 +168,8 @@ CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e4c(Unk020031ac a1, Unk020
                 v5->Enable();
                 data_ov003_02122cd8[2].func_ov003_021008d8(&a1, a3, &sp4c);
                 v5->mUnk_22c = a3;
-                s32 v8 = 0x60000 - a2.mUnk_04;
-                s32 v9 = a2.mUnk_00 - 0x80000;
+                s32 v8 = 0x60000 - a2.mY;
+                s32 v9 = a2.mX - 0x80000;
                 set1dc_(v5, sp4c);
                 set264_(v5, sp4c);
                 p.x = v9;
@@ -212,20 +212,19 @@ void CSkyShotObjectManage::func_ov003_02112084(s32 a1, s32 a2, s32 a3, s32 a4, s
     v3->mUnk_1c = a7;
 }
 
-void CSkyShotObjectManage::func_ov003_021120fc(struct Unk020031ac a1, s32 a2, s32 a3) {
+void CSkyShotObjectManage::func_ov003_021120fc(struct Vec2 a1, s32 a2, s32 a3) {
     EnvEffectParams sp0;
 
     sp0.mEffectId = 0x23;
-    sp0.mPosition.mUnk_00 = a1.mUnk_00;
-    sp0.mPosition.mUnk_04 = a1.mUnk_04;
+    sp0.mPosition.mUnk_00 = a1.mX;
+    sp0.mPosition.mUnk_04 = a1.mY;
     sp0.mSortsByY = 0;
     sp0.mDrawOrder = a3;
     sp0.mDuration = a2;
     gEnvEffectManage.SpawnEffect((&sp0));
 }
 
-void CSkyShotObjectManage::func_ov003_02112160(s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4, s32 a5,
-                                               s32 a6, s32 a7) {
+void CSkyShotObjectManage::func_ov003_02112160(s32 a1, struct Vec2 a2, struct Vec2 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     CSkyShotObject *v1;
 
     v1 = func_ov003_02111e08();

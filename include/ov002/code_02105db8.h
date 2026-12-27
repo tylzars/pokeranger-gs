@@ -122,7 +122,7 @@ public:
 
 class CFieldUpperNormal;
 
-extern struct Unk020031ac data_ov002_021247b4;
+extern struct Vec2 data_ov002_021247b4;
 
 class CFieldUpperNormal;
 

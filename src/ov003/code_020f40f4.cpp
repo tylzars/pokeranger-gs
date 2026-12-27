@@ -64,7 +64,7 @@ void CCapturePokemonHPBar::func_ov003_020f40f4(s32 a1, s32 a2, s32 a3, u16 a4) {
     mUnk_04 = 0x84a;
 }
 
-s32 CCapturePokemonHPBar::func_v2(s32 a1, Unk020031ac *a2) {
+s32 CCapturePokemonHPBar::func_v2(s32 a1, Vec2 *a2) {
     G3_RestoreMtx(0);
     G3_Translate(0, 0, a1 + 1);
     return 1;

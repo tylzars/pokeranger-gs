@@ -35,7 +35,7 @@ const ZeroVector gZeroVector;
 
 #pragma explicit_zero_data reset
 
-const struct Unk0209bdb8 gAvalancheFadeOutRamp = {2, {0, 0}, 0xf00, -64, 0};
+const struct AlphaRampPreset gAvalancheFadeOutRamp = {2, {0, 0}, 0xf00, -64, 0};
 
 CEnvEffectAvalanche::CEnvEffectAvalanche() {}
 
@@ -80,8 +80,8 @@ void CEnvEffectAvalanche::Setup(void *data) {
         i++;
     }
     SetRectAndPivot(setup->mX, setup->mY, mParamRecords[0]->mWidth, mParamRecords[0]->mHeight, ENV_PIVOT_CENTER);
-    mParamRecords[0]->func_02030fe4(&mTexAnim);
-    func_02031054(&mTexAnim, 0x100);
+    mParamRecords[0]->InitTexAnim(&mTexAnim);
+    AdvanceTexAnimRandomly(&mTexAnim, 0x100);
     SetTexture(setup->mTexture, setup->mTexturePalette);
     mDepthCount = 4;
     s32 count __attribute__((aligned(4))) = 0x10;
@@ -196,7 +196,7 @@ void CEnvEffectAvalanche::Update(u32 frameCount) {
     switch (state) {
         case AVALANCHE_STATE_START:
             CEnvEffectBase::SetVisible(TRUE, -1);
-            func_02030dc8(&gAvalancheFadeOutRamp, &mFade);
+            InitAlphaRamp(&gAvalancheFadeOutRamp, &mFade);
             mFallDistance = 0;
             mFallSpeed = 0x800;
             mState = AVALANCHE_STATE_FALL;
@@ -217,7 +217,7 @@ void CEnvEffectAvalanche::Update(u32 frameCount) {
         case AVALANCHE_STATE_STOP:
             mState = AVALANCHE_STATE_FADE_OUT;
         case AVALANCHE_STATE_FADE_OUT:
-            if (mFade.func_02030e3c(0) == 1) {
+            if (mFade.Advance(0) == 1) {
                 CEnvEffectBase::SetVisible(FALSE, -1);
                 mState = AVALANCHE_STATE_DONE;
             }
@@ -228,7 +228,7 @@ void CEnvEffectAvalanche::Update(u32 frameCount) {
     particle = mParticles;
     i = 0;
     do {
-        particle->mTexAnim.func_02031148();
+        particle->mTexAnim.Advance();
         i++;
         particle++;
     } while (i < 0x40);
@@ -302,13 +302,13 @@ void CEnvEffectAvalanche::func_v3(IDrawableListener *listener) {
         BuildQuad(&mUntexturedQuad, 0);
         DrawParticles(8, 9);
         BuildMaterial(&mMaterial);
-        mQuad.mTexS = particle->mTexAnim.mUnk_08;
-        mQuad.mTexT = particle->mTexAnim.mUnk_0a;
+        mQuad.mTexS = particle->mTexAnim.mTexS;
+        mQuad.mTexT = particle->mTexAnim.mTexT;
         BuildQuad(&mQuad, 0);
         DrawParticles(0, 8);
         BuildMaterial(&mMaterial);
-        mQuad.mTexS = particle->mTexAnim.mUnk_08;
-        mQuad.mTexT = particle->mTexAnim.mUnk_0a;
+        mQuad.mTexS = particle->mTexAnim.mTexS;
+        mQuad.mTexT = particle->mTexAnim.mTexT;
         BuildQuad(&mQuad, 0);
         DrawParticles(0xa, 0x2a);
         BuildMaterial(&mTrailMaterial);
@@ -345,10 +345,10 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
         b->mUnk_0a = 0x7fff;
         b->mScaleX = 0x1000;
         b->mScaleY = 0x1000;
-        c->mVelocity.mUnk_00 = gZeroVector.mX;
-        c->mVelocity.mUnk_04 = gZeroVector.mY;
-        c->mAcceleration.mUnk_00 = gZeroVector.mX;
-        c->mAcceleration.mUnk_04 = gZeroVector.mY;
+        c->mVelocity.mX = gZeroVector.mX;
+        c->mVelocity.mY = gZeroVector.mY;
+        c->mAcceleration.mX = gZeroVector.mX;
+        c->mAcceleration.mY = gZeroVector.mY;
         c->mStartDelayTimer = 0;
         if (i < 8) {
             b->mX = i % 8 * 0x20 - 0x20;
@@ -356,8 +356,8 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
             angle += 0x2800;
             c->mFallDistanceLimit = 0x280000;
             c->mFallDistance = 0;
-            c->mVelocity.mUnk_04 = 0x1400;
-            c->mAcceleration.mUnk_04 = 0x40;
+            c->mVelocity.mY = 0x1400;
+            c->mAcceleration.mY = 0x40;
         } else if (i < 0xa) {
             b->mX = 0;
             b->mY = -0x180;
@@ -366,8 +366,8 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
             c->mFallDistanceLimit = 0x180000;
             c->mFallDistance = 0;
             c->mUnk_0c = 0x1000;
-            c->mVelocity.mUnk_04 = 0x1400;
-            c->mAcceleration.mUnk_04 = 0x40;
+            c->mVelocity.mY = 0x1400;
+            c->mAcceleration.mY = 0x40;
         } else {
             s32 n = i - 8;
             c->mStartDelayTimer = n / 4 * 0xc + 0x30 + data_020c20bc_inline(0x20);
@@ -379,21 +379,21 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
             u16 dir = data_020c20bc_inline(0x20) * 0x40 + 0x3c00;
             s64 cos = FX_SinCosTable_[(dir >> 4 << 1) + 1];
             s64 sin = FX_SinCosTable_[dir >> 4 << 1];
-            c->mVelocity.mUnk_00 = MUL_FIXED12_ROUNDED(0x1400, cos);
-            c->mVelocity.mUnk_04 = MUL_FIXED12_ROUNDED(0x1400, sin);
+            c->mVelocity.mX = MUL_FIXED12_ROUNDED(0x1400, cos);
+            c->mVelocity.mY = MUL_FIXED12_ROUNDED(0x1400, sin);
             s32 speed = MUL_FIXED12_ROUNDED((data_020c20bc_inline(0) & 0x7fff) >> 3, 0x200) + 0x40;
-            c->mAcceleration.mUnk_00 = MUL_FIXED12_ROUNDED(cos, speed);
-            c->mAcceleration.mUnk_04 = MUL_FIXED12_ROUNDED(sin, speed);
+            c->mAcceleration.mX = MUL_FIXED12_ROUNDED(cos, speed);
+            c->mAcceleration.mY = MUL_FIXED12_ROUNDED(sin, speed);
         }
         c->mTrailFrames = data_020c20bc_inline(0x40);
-        b->mPosition.mUnk_00 = b->mX << 0xc;
-        b->mPosition.mUnk_04 = b->mY << 0xc;
+        b->mPosition.mX = b->mX << 0xc;
+        b->mPosition.mY = b->mY << 0xc;
         b++;
-        mParamRecords[0]->func_02030fe4(&c->mTexAnim);
-        func_02031054(&c->mTexAnim, 0x100);
+        mParamRecords[0]->InitTexAnim(&c->mTexAnim);
+        AdvanceTexAnimRandomly(&c->mTexAnim, 0x100);
         c++;
     }
-    func_02030a88(0x1000, &mFade);
+    SetAlphaRampLevel(0x1000, &mFade);
 
     struct AvalancheSprite *d = mTrailSprites;
     struct AvalancheTrail *e = mTrails;
@@ -406,17 +406,17 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
         d->mPresent = FALSE;
         d->mPolygonId = i % 0x10 + 0x1f;
         e->mFadeDelayTimer = 0;
-        mAnimRecords[1]->func_020305c4(&e->mScaleAnim);
+        mAnimRecords[1]->InitScaleAnim(&e->mScaleAnim);
         d++;
         e++;
     }
 }
 
-static inline void AdvanceParticlesAndTrails_inline(struct Unk020031ac *a, const struct Unk020031ac &b) {
-    s32 x = a->mUnk_00 + b.mUnk_00;
-    s32 y = a->mUnk_04 + b.mUnk_04;
-    a->mUnk_00 = x;
-    a->mUnk_04 = y;
+static inline void AdvanceParticlesAndTrails_inline(struct Vec2 *a, const struct Vec2 &b) {
+    s32 x = a->mX + b.mX;
+    s32 y = a->mY + b.mY;
+    a->mX = x;
+    a->mY = y;
 }
 
 void CEnvEffectAvalanche::AdvanceParticlesAndTrails() {
@@ -433,13 +433,13 @@ void CEnvEffectAvalanche::AdvanceParticlesAndTrails() {
         if (particle->mStartDelayTimer != 0) {
             particle->mStartDelayTimer--;
         } else {
-            struct Unk020031ac pos = sprite->mPosition;
+            struct Vec2 pos = sprite->mPosition;
             if (particle->mFallDistance < particle->mFallDistanceLimit) {
                 AdvanceParticlesAndTrails_inline(&pos, particle->mVelocity);
-                particle->mFallDistance += particle->mVelocity.mUnk_04;
+                particle->mFallDistance += particle->mVelocity.mY;
                 AdvanceParticlesAndTrails_inline(&particle->mVelocity, particle->mAcceleration);
-                if (particle->mVelocity.mUnk_04 >= 0x2800) {
-                    particle->mVelocity.mUnk_04 = 0x2800;
+                if (particle->mVelocity.mY >= 0x2800) {
+                    particle->mVelocity.mY = 0x2800;
                 }
                 if (i < 8) {
                     if (particle->mTrailFrames % 0x20 == 0) {
@@ -453,8 +453,8 @@ void CEnvEffectAvalanche::AdvanceParticlesAndTrails() {
                 particle->mTrailFrames++;
             }
             sprite->mPosition = pos;
-            sprite->mX = pos.mUnk_00 >> 0xc;
-            sprite->mY = pos.mUnk_04 >> 0xc;
+            sprite->mX = pos.mX >> 0xc;
+            sprite->mY = pos.mY >> 0xc;
         }
     }
     trailSprite = mTrailSprites;
@@ -462,23 +462,23 @@ void CEnvEffectAvalanche::AdvanceParticlesAndTrails() {
     for (j = 0; j < mParticleCount; j++, trail++, trailSprite++) {
         if (trail->mFadeDelayTimer != 0) {
             trail->mFadeDelayTimer--;
-        } else if (trail->mFade.func_02030e3c(0) == 1) {
+        } else if (trail->mFade.Advance(0) == 1) {
             trailSprite->mPresent = FALSE;
         } else {
             trailSprite->mAlpha = trail->mFade.mAlpha;
         }
-        struct Unk020031ac pos = trailSprite->mPosition;
+        struct Vec2 pos = trailSprite->mPosition;
         AdvanceParticlesAndTrails_inline(&pos, trail->mVelocity);
         trailSprite->mPosition = pos;
-        trailSprite->mX = pos.mUnk_00 >> 0xc;
-        trailSprite->mY = pos.mUnk_04 >> 0xc;
+        trailSprite->mX = pos.mX >> 0xc;
+        trailSprite->mY = pos.mY >> 0xc;
         AdvanceParticlesAndTrails_inline(&trail->mVelocity, trail->mAcceleration);
-        if (trail->mVelocity.mUnk_04 >= 0x2800) {
-            trail->mVelocity.mUnk_04 = 0x2800;
+        if (trail->mVelocity.mY >= 0x2800) {
+            trail->mVelocity.mY = 0x2800;
         }
-        trail->mScaleAnim.func_020307c4(1);
-        trailSprite->mScaleX = trail->mScaleAnim.mUnk_00.mUnk_0c;
-        trailSprite->mScaleY = trail->mScaleAnim.mUnk_00.mUnk_10;
+        trail->mScaleAnim.AdvanceUniform(1);
+        trailSprite->mScaleX = trail->mScaleAnim.mValues.mScaleX;
+        trailSprite->mScaleY = trail->mScaleAnim.mValues.mScaleY;
     }
 }
 
@@ -499,20 +499,20 @@ s32 CEnvEffectAvalanche::AddTrail(s32 particleIndex, s32 x, s32 y) {
         present = trailSprite->mPresent;
         if (present == 0) {
             trailSprite->mPresent = TRUE;
-            trailSprite->mPosition.mUnk_00 = x << 0xc;
-            trailSprite->mPosition.mUnk_04 = y << 0xc;
+            trailSprite->mPosition.mX = x << 0xc;
+            trailSprite->mPosition.mY = y << 0xc;
             trailSprite->mX = trailSprite->mY = -0x40;
             trail->mFadeDelayTimer = 0x18;
-            velocityX = particle->mVelocity.mUnk_00;
-            trail->mVelocity.mUnk_00 = (((s64) velocityX << 0xc) / 0x4000);
-            velocityY = particle->mVelocity.mUnk_04;
-            trail->mVelocity.mUnk_04 = (((s64) velocityY << 0xc) / 0x4000);
-            trail->mAcceleration.mUnk_00 = gZeroVector.mX;
-            trail->mAcceleration.mUnk_04 = gZeroVector.mY;
-            mAnimRecords[1]->func_020305c4(&trail->mScaleAnim);
-            trailSprite->mScaleX = trail->mScaleAnim.mUnk_00.mUnk_0c;
-            trailSprite->mScaleY = trail->mScaleAnim.mUnk_00.mUnk_10;
-            mParamRecords[1]->func_02030ad0(&trail->mFade, 0);
+            velocityX = particle->mVelocity.mX;
+            trail->mVelocity.mX = (((s64) velocityX << 0xc) / 0x4000);
+            velocityY = particle->mVelocity.mY;
+            trail->mVelocity.mY = (((s64) velocityY << 0xc) / 0x4000);
+            trail->mAcceleration.mX = gZeroVector.mX;
+            trail->mAcceleration.mY = gZeroVector.mY;
+            mAnimRecords[1]->InitScaleAnim(&trail->mScaleAnim);
+            trailSprite->mScaleX = trail->mScaleAnim.mValues.mScaleX;
+            trailSprite->mScaleY = trail->mScaleAnim.mValues.mScaleY;
+            mParamRecords[1]->InitFade(&trail->mFade, 0);
             trailSprite->mAlpha = 0x10;
             return 0x10;
         }
@@ -523,7 +523,7 @@ s32 CEnvEffectAvalanche::AddTrail(s32 particleIndex, s32 x, s32 y) {
     return present;
 }
 
-s32 CEnvEffectAvalanche::func_v2(s32 depth, struct Unk020031ac *camera) {
+s32 CEnvEffectAvalanche::func_v2(s32 depth, struct Vec2 *camera) {
     CEnvEffectBase::func_v2(depth, camera);
 }
 

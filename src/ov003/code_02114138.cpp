@@ -101,31 +101,31 @@ void UnkStruct_ov003_02114138::func_ov003_02114dc4(s32 a1) {
     s32 v3;
     s32 v4;
     s32 v8;
-    Unk020031ac v2;
-    Unk020031ac v5;
-    Unk020031ac v6;
+    Vec2 v2;
+    Vec2 v5;
+    Vec2 v6;
 
     func_ov003_02115198();
     if ((mUnk_cd4 & 2) != 0) {
-        v2.mUnk_00 = 0x74000;
-        v2.mUnk_04 = 0x98000;
+        v2.mX = 0x74000;
+        v2.mY = 0x98000;
         v1 = mUnk_cd0;
         if ((v1 & 0x800) != 0) {
-            if (mUnk_00.GetPosition()->mUnk_04 == 0x98000) {
+            if (mUnk_00.GetPosition()->mY == 0x98000) {
                 mUnk_cd0 = mUnk_cd0 | 0x2000;
             }
         } else {
             mUnk_cd0 = v1 & ~0x2000;
-            v2.mUnk_04 = 0xc0000;
+            v2.mY = 0xc0000;
         }
         if (mUnk_00.IsMoving() == 0) {
-            if (mUnk_00.GetPosition()->mUnk_04 == 0xc0000) {
+            if (mUnk_00.GetPosition()->mY == 0xc0000) {
                 mUnk_00.func_v5(1, 0);
             }
-            if (v2.mUnk_04 != mUnk_00.GetPosition()->mUnk_04) {
+            if (v2.mY != mUnk_00.GetPosition()->mY) {
                 mUnk_00.mMover.StartMoveByFrames(&v2, 5);
-                v2.mUnk_00 = v2.mUnk_00 - 0x8000;
-                v2.mUnk_04 = v2.mUnk_04 + 0x8000;
+                v2.mX = v2.mX - 0x8000;
+                v2.mY = v2.mY + 0x8000;
                 mUnk_1d4.mMover.StartMoveByFrames(&v2, 5);
             }
         }
@@ -142,12 +142,12 @@ void UnkStruct_ov003_02114138::func_ov003_02114dc4(s32 a1) {
             v4 = 0x100000;
         }
         if (mUnk_750.IsMoving() == 0) {
-            if (v3 != mUnk_750.GetPosition()->mUnk_00) {
-                v8 = mUnk_750.GetPosition()->mUnk_04;
-                v5.mUnk_00 = v3;
-                v5.mUnk_04 = v8;
+            if (v3 != mUnk_750.GetPosition()->mX) {
+                v8 = mUnk_750.GetPosition()->mY;
+                v5.mX = v3;
+                v5.mY = v8;
                 mUnk_750.mMover.StartMoveByFrames(&v5, 5);
-                v5.mUnk_00 = v4;
+                v5.mX = v4;
                 mUnk_924.mMover.StartMoveByFrames(&v5, 5);
             }
         }
@@ -157,22 +157,22 @@ void UnkStruct_ov003_02114138::func_ov003_02114dc4(s32 a1) {
     if ((mUnk_cd4 & 0x10) == 0) {
         return;
     }
-    v6.mUnk_00 = 0xde000;
-    v6.mUnk_04 = 0xa7000;
+    v6.mX = 0xde000;
+    v6.mY = 0xa7000;
     v1 = mUnk_cd0;
     if ((v1 & 0x10000) != 0) {
-        if (mUnk_af8.GetPosition()->mUnk_04 == 0xa7000) {
+        if (mUnk_af8.GetPosition()->mY == 0xa7000) {
             mUnk_cd0 = mUnk_cd0 | 0x8000;
         }
     } else {
         mUnk_cd0 = v1 & ~0x8000;
-        v6.mUnk_04 = 0xc0000;
+        v6.mY = 0xc0000;
     }
     if (mUnk_af8.IsMoving() == 0) {
-        if (mUnk_af8.GetPosition()->mUnk_04 == 0xc0000) {
+        if (mUnk_af8.GetPosition()->mY == 0xc0000) {
             mUnk_af8.func_v5(1, 0);
         }
-        if (v6.mUnk_04 != mUnk_af8.GetPosition()->mUnk_04) {
+        if (v6.mY != mUnk_af8.GetPosition()->mY) {
             mUnk_af8.mMover.StartMoveByFrames(&v6, 5);
         }
     }

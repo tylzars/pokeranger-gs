@@ -35,9 +35,9 @@ public:
 class IFieldSystemEventListener;
 void func_ov002_020dabcc(IFieldSystemEventListener **a0, s32 a1, void *a2);
 
-extern struct Unk020031ac data_ov002_02120b8c[10];
-extern struct Unk020031ac data_ov002_02120bdc[13];
-extern struct Unk020031ac *data_ov002_02120b84[2];
+extern struct Vec2 data_ov002_02120b8c[10];
+extern struct Vec2 data_ov002_02120bdc[13];
+extern struct Vec2 *data_ov002_02120b84[2];
 
 #include "main/code_02012fcc.h"
 #include "ov002/code_020f88ac.h"

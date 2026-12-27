@@ -27,8 +27,8 @@
 #include "main/code_02026a44.h"
 #include "main/code_0202bfd0.h"
 
-const struct Unk0209bdb8 gRuinThunderStartFlashRamp = {3, {0, 0}, 0x100, 0x400, 0xc00};
-const struct Unk0209bdb8 gRuinThunderFlashRamp = {3, {0, 0}, 0x100, 0x200, 0x400};
+const struct AlphaRampPreset gRuinThunderStartFlashRamp = {3, {0, 0}, 0x100, 0x400, 0xc00};
+const struct AlphaRampPreset gRuinThunderFlashRamp = {3, {0, 0}, 0x100, 0x200, 0x400};
 
 // CEnvEffectRuinThunderFilter.mState
 #define RUIN_THUNDER_STATE_SET_DELAY 0
@@ -42,7 +42,7 @@ CEnvEffectRuinThunderFilter::CEnvEffectRuinThunderFilter() {}
 void CEnvEffectRuinThunderFilter::Setup(void *data) {
     struct Unk02033dd8B *setup = (struct Unk02033dd8B *) data;
     mEffectId = setup->mUnk_28;
-    func_02030dc8(&gRuinThunderFlashRamp, &mAlphaRamp);
+    InitAlphaRamp(&gRuinThunderFlashRamp, &mAlphaRamp);
     mMaterial.mAlpha = 1;
     mMaterial.mColor = 0x7fff;
     CEnvEffectFilterBase::SetupFilter(setup);
@@ -53,7 +53,7 @@ void CEnvEffectRuinThunderFilter::Setup(void *data) {
     }
 }
 
-extern const struct Unk0209bdb8 gRuinThunderStartFlashRamp;
+extern const struct AlphaRampPreset gRuinThunderStartFlashRamp;
 
 void CEnvEffectRuinThunderFilter::Advance() {
     CEnvEffectRuinThunderFilter *self = this;
@@ -74,14 +74,14 @@ void CEnvEffectRuinThunderFilter::Advance() {
             break;
         case RUIN_THUNDER_STATE_DARK_WAIT:
             if (self->mFlashDelayTimer == 0) {
-                func_02030dc8(&gRuinThunderStartFlashRamp, &self->mAlphaRamp);
+                InitAlphaRamp(&gRuinThunderStartFlashRamp, &self->mAlphaRamp);
                 self->mMaterial.mColor = 0x7fff;
                 self->mMaterial.mAlpha = self->mAlphaRamp.mAlpha;
                 self->mState = RUIN_THUNDER_STATE_START_FLASH;
             }
             break;
         case RUIN_THUNDER_STATE_START_FLASH:
-            if (self->mAlphaRamp.func_02030e3c(0) == 1) {
+            if (self->mAlphaRamp.Advance(0) == 1) {
                 self->mMaterial.mAlpha = self->mAlphaRamp.mAlpha;
                 self->mState = RUIN_THUNDER_STATE_DARKEN;
             }
@@ -97,14 +97,14 @@ void CEnvEffectRuinThunderFilter::Advance() {
             if (delay != 0) {
                 self->mFlashDelayTimer = delay - 1;
             } else {
-                func_02030dc8(&gRuinThunderFlashRamp, &self->mAlphaRamp);
+                InitAlphaRamp(&gRuinThunderFlashRamp, &self->mAlphaRamp);
                 self->mMaterial.mColor = 0x7fff;
                 self->mMaterial.mAlpha = self->mAlphaRamp.mAlpha;
                 self->mState = RUIN_THUNDER_STATE_FLASH;
             }
             break;
         case RUIN_THUNDER_STATE_FLASH:
-            if (self->mAlphaRamp.func_02030e3c(0) == 1) {
+            if (self->mAlphaRamp.Advance(0) == 1) {
                 random = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
                 roll = (random >> 0x10) * 0x20 >> 0x10;
                 gRandContext.mValue = random;
@@ -126,7 +126,7 @@ void CEnvEffectRuinThunderFilter::Start() {
     mState = RUIN_THUNDER_STATE_DARK_WAIT;
 }
 
-s32 CEnvEffectRuinThunderFilter::func_v2(s32 depth, struct Unk020031ac *position) {
+s32 CEnvEffectRuinThunderFilter::func_v2(s32 depth, struct Vec2 *position) {
     CEnvEffectBase::func_v2(depth, position);
 }
 

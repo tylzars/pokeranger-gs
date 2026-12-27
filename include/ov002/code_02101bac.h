@@ -11,4 +11,4 @@
 #include "main/code_0204058c.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unk020031ac;
+struct Vec2;

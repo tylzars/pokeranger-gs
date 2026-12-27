@@ -54,7 +54,7 @@ void CFieldTargetObjectFallFloor::func_v49(CFieldContext *a1, CCommuDataManager 
     s32 v2;
     s32 v3;
     CFieldPlayer *v4;
-    Unk020031ac *v5;
+    Vec2 *v5;
     s32 v10;
     CFieldPlayer *v11;
 

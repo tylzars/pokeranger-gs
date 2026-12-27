@@ -12,7 +12,7 @@ class CActorDLCell;
 
 class IDrawableListener;
 struct Unk01ff8050B;
-struct Unk020031ac;
+struct Vec2;
 class CSkyEnvEffectManage;
 
 class CDemoObjectManage : public CActorManage {
@@ -40,7 +40,7 @@ public:
     class CDraw : public CDrawable {
     public:
         CDraw(CActor *a1) : mUnk_0c(a1) {}
-        virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+        virtual s32 func_v2(s32 a1, struct Vec2 *a2);
         virtual void func_v3(IDrawableListener *a1);
 
         /* 0c */ CActor *mUnk_0c;
@@ -59,7 +59,7 @@ public:
     /* 1d8 */ s32 mUnk_1d8;
     /* 1dc */ s32 mUnk_1dc;
     /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ struct Unk020031ac mUnk_1e4;
+    /* 1e4 */ struct Vec2 mUnk_1e4;
     /* 1ec */ s32 mUnk_1ec;
     /* 1f0 */ s32 mUnk_1f0;
     /* 1f4 */ s32 mUnk_1f4;
@@ -73,7 +73,7 @@ public:
     class CDraw : public CDrawable {
     public:
         CDraw(CActor *a1) : mUnk_0c(a1) {}
-        virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+        virtual s32 func_v2(s32 a1, struct Vec2 *a2);
         virtual void func_v3(IDrawableListener *a1);
 
         /* 0c */ CActor *mUnk_0c;
@@ -95,14 +95,14 @@ public:
     void func_ov028_020d50ac();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
-    virtual void StartMoveBySpeed(struct Unk020031ac *a1, s32 a2);
+    virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
     virtual s32 GetSortKey();
     void func_ov028_020d4e70(s32 a1, s32 a2);
     void func_ov028_020d4efc(s32 a1, s32 a2);
     void func_ov028_020d4f94(s32 a1, s32 a2);
     void func_ov028_020d5168(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_ov028_020d4788();
-    void func_ov028_020d4c90(Unk020031ac *a1, s32 a2, s32 a3);
+    void func_ov028_020d4c90(Vec2 *a1, s32 a2, s32 a3);
     void func_ov028_020d4da8(s32 a1, s32 a2);
     void func_ov028_020d4dec(s32 a1, s32 a2);
 
@@ -150,7 +150,7 @@ s32 func_ov028_020d382c(s32 *a0);
 s32 func_ov028_020d3850(s32 *a0);
 s32 func_ov028_020d3874(s32 *a0);
 s32 func_ov028_020d389c(s32 *a0);
-s32 func_ov028_020d38c4(struct Unk020031ac *a0);
+s32 func_ov028_020d38c4(struct Vec2 *a0);
 s32 func_ov028_020d38f4(s32 *a0);
 s32 func_ov028_020d391c(s32 *a0);
 s32 func_ov028_020d3930(s32 *a0);
@@ -159,7 +159,7 @@ s32 func_ov028_020d3990(s32 *a0);
 s32 func_ov028_020d39b8(s32 *a0);
 s32 func_ov028_020d39f0(s32 *a0);
 s32 func_ov028_020d3a18(s32 *a0);
-s32 func_ov028_020d3a38(struct Unk020031ac *a0);
+s32 func_ov028_020d3a38(struct Vec2 *a0);
 void func_ov028_020d3a64(void);
 s32 func_ov028_020d3a80(s32 *a0);
 s32 func_ov028_020d3acc(s32 *a0);
@@ -187,7 +187,7 @@ s32 func_ov028_020d34e4(s32 *a0);
 s32 func_ov028_020d35e4(s32 *a0);
 s32 func_ov028_020d3624(s32 *a0);
 s32 func_ov028_020d366c(s32 *a0);
-s32 func_ov028_020d36b4(struct Unk020031ac *a0);
+s32 func_ov028_020d36b4(struct Vec2 *a0);
 s32 func_ov028_020d36e8(s32 *a0);
-s32 func_ov028_020d37cc(Unk020031ac *a0);
-s32 func_ov028_020d3c24(Unk020031ac *a0);
+s32 func_ov028_020d37cc(Vec2 *a0);
+s32 func_ov028_020d3c24(Vec2 *a0);

@@ -9,7 +9,7 @@
 
 class CFieldUpperNormal;
 
-struct Unk020031ac;
+struct Vec2;
 class CFieldPartyNpc;
 class CFieldActor;
 struct CFieldActorManage;
@@ -55,5 +55,5 @@ public:
     };
 };
 
-extern struct Unk020031ac data_ov002_02128bfc;
+extern struct Vec2 data_ov002_02128bfc;
 extern class CFieldUpper data_ov002_02129980;

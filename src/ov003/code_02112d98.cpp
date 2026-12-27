@@ -107,9 +107,9 @@ s32 CSkyUpperFreeFlight::func_v5() {
                 for (s32 i = 0; i < 4; i++) {
                     mUnk_174[3 + i].mUnk_04.mFiles = &mUnk_0c[2];
                     mUnk_174[3 + i].mUnk_04.SetAnimation(0, 0x1000, 0);
-                    Unk020031ac p = d->mUnk_2310[i];
+                    Vec2 p = d->mUnk_2310[i];
                     mUnk_174[3 + i].mUnk_8c = p;
-                    if (mUnk_174[3 + i].mUnk_8c.mUnk_00 > 0) {
+                    if (mUnk_174[3 + i].mUnk_8c.mX > 0) {
                         mUnk_174[3 + i].mUnk_00 = 1;
                     }
                 }
@@ -156,8 +156,8 @@ s32 CSkyUpperFreeFlight::func_v7() {
         }
         v3 = func_ov003_0210beb8(&data_ov003_02126308, (u16) v1->mUnk_23b4);
         v4 = v3->mUnk_04;
-        mUnk_174[2].mUnk_8c.mUnk_00 = v3->mUnk_02 << 0xc;
-        mUnk_174[2].mUnk_8c.mUnk_04 = v4 << 0xc;
+        mUnk_174[2].mUnk_8c.mX = v3->mUnk_02 << 0xc;
+        mUnk_174[2].mUnk_8c.mY = v4 << 0xc;
     } else if (mUnk_174[1].mUnk_04.mSourceKind == CELL_SOURCE_CELL) {
         mUnk_174[1].mUnk_04.SetAnimation(0, 0x1000, 0);
         mUnk_174[2].mUnk_00 = 0;
@@ -167,10 +167,10 @@ s32 CSkyUpperFreeFlight::func_v7() {
     v7 = v5->x;
     v8 = (v7 / 0x2200 << 8) + 0x80000;
     v9 = v6 / 0x1980 * 0xc0 + 0x60000;
-    mUnk_174[0].mUnk_8c.mUnk_00 = v8;
-    mUnk_174[0].mUnk_8c.mUnk_04 = v9;
-    mUnk_174[1].mUnk_8c.mUnk_00 = v8;
-    mUnk_174[1].mUnk_8c.mUnk_04 = v9;
+    mUnk_174[0].mUnk_8c.mX = v8;
+    mUnk_174[0].mUnk_8c.mY = v9;
+    mUnk_174[1].mUnk_8c.mX = v8;
+    mUnk_174[1].mUnk_8c.mY = v9;
     for (v11 = 0; v11 < 7; v11++) {
         mUnk_174[v11].mUnk_04.AdvanceAnimation();
     }

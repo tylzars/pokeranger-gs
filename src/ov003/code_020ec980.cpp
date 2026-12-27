@@ -25,8 +25,8 @@
 #include "main/code_020096fc.h"
 #include "ov003/code_020e9ebc.h"
 
-static inline s32 InArea980(const Unk020031ac &p) {
-    return p.mUnk_00 >= -0x40000 && p.mUnk_00 < 0x140000 && p.mUnk_04 >= -0x40000 && p.mUnk_04 < 0x140000;
+static inline s32 InArea980(const Vec2 &p) {
+    return p.mX >= -0x40000 && p.mX < 0x140000 && p.mY >= -0x40000 && p.mY < 0x140000;
 }
 CActor *func_ov003_020ec980(Unkov003_020eb7c4 *a0, Unkov003_020eb7c4 *a1) {
     CActor *v3;
@@ -38,13 +38,13 @@ CActor *func_ov003_020ec980(Unkov003_020eb7c4 *a0, Unkov003_020eb7c4 *a1) {
     v1 = 0;
     v2 = 0x400000;
     for (v3 = sp8.Next(); v3; v3 = sp8.Next()) {
-        Unk020031ac p = *v3->GetPosition();
+        Vec2 p = *v3->GetPosition();
         if (InArea980(p)) {
-            s32 dy = p.mUnk_04 - a1->mUnk_04;
+            s32 dy = p.mY - a1->mUnk_04;
             if (dy < 0) {
                 dy = -dy;
             }
-            s32 dx = p.mUnk_00 - a1->mUnk_00;
+            s32 dx = p.mX - a1->mUnk_00;
             if (dx < 0) {
                 dx = -dx;
             }
@@ -155,25 +155,25 @@ void Unkov003_020ecb40::func_ov003_020ecd08() {
     CG2DCell *v3;
     s32 v4;
     s32 v5;
-    struct Unk020031ac sp10;
-    struct Unk020031ac sp8;
-    struct Unk020031ac sp0;
+    struct Vec2 sp10;
+    struct Vec2 sp8;
+    struct Vec2 sp0;
 
     v1 = gScreenOamBuffers;
     v2 = mUnk_294;
-    sp10.mUnk_00 = mUnk_290;
-    sp10.mUnk_04 = v2;
+    sp10.mX = mUnk_290;
+    sp10.mY = v2;
     v3 = mUnk_28c;
     if (v3 != 0) {
         v3->DrawToOamBuffer(GX_GetOBJVRamModeChar(), v1, &sp10);
     }
     v4 = mUnk_294 + 0x3000;
-    sp8.mUnk_00 = mUnk_290 + 0x3000;
-    sp8.mUnk_04 = v4;
+    sp8.mX = mUnk_290 + 0x3000;
+    sp8.mY = v4;
     mUnk_7c.DrawToOamBuffer(GX_GetOBJVRamModeChar(), v1, &sp8);
     v5 = mUnk_294 + 0x16000;
-    sp0.mUnk_00 = mUnk_290 + 0x3000;
-    sp0.mUnk_04 = v5;
+    sp0.mX = mUnk_290 + 0x3000;
+    sp0.mY = v5;
     mUnk_17c.DrawToOamBuffer(GX_GetOBJVRamModeChar(), v1, &sp0);
     mUnk_204.DrawToOamBuffer(GX_GetOBJVRamModeChar(), v1, &sp10);
     if ((mUnk_2a1 & 1) != 0) {

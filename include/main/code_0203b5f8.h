@@ -13,7 +13,7 @@ public:
     s32 func_0203c61c(s32 a1, s32 a2, s32 a3);
     CEnvEffectRoar();
     virtual ~CEnvEffectRoar();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void Reset();
     virtual void Setup(void *a1);

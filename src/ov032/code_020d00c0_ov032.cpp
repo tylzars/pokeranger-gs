@@ -35,9 +35,9 @@
 #include "main/code_0202271c.h"
 #include "gx_inlines.h"
 
-static inline void setPosition(Unk020031ac *pos, s32 x, s32 y) {
-    pos->mUnk_00 = x;
-    pos->mUnk_04 = y;
+static inline void setPosition(Vec2 *pos, s32 x, s32 y) {
+    pos->mX = x;
+    pos->mY = y;
 }
 
 void CDownloadMissionStartScene::LoadResource() {
@@ -53,12 +53,12 @@ void CDownloadMissionStartScene::LoadResource() {
     player->func_0205d3ac(player->func_0205d7a0());
     data_020bd32c.func_0205c3a4_inline()->mUnk_00_11 = 1;
     data_020bd32c.func_0205e8b0();
-    struct Unk0205f364 *info = data_020bd3f4.func_0205f364(mUnk_14 + 0x2d);
+    struct ChapterStartRow *info = data_020bd3f4.func_0205f364(mUnk_14 + 0x2d);
     char name[32];
-    OS_SPrintf(name, "c%03d_start", info->mUnk_08);
+    OS_SPrintf(name, "c%03d_start", info->mStartNo);
     player->func_0205c4d4(name, 1);
-    data_020bd32c.func_0205c3a4_inline()->mUnk_2c = info->mUnk_00;
-    setPosition(&data_020bd32c.func_0205c3a4_inline()->mUnk_24, info->mUnk_04 << 0xc, info->mUnk_06 << 0xc);
+    data_020bd32c.func_0205c3a4_inline()->mUnk_2c = info->mMapId;
+    setPosition(&data_020bd32c.func_0205c3a4_inline()->mUnk_24, info->mX << 0xc, info->mY << 0xc);
     data_020bd32c.func_0205c3a4_inline()->mUnk_2f = 0;
     player->func_0205d3ac(0xff);
     data_020bd32c.func_0205c3a4_inline()->mUnk_00_6 = 1;

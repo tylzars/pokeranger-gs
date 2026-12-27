@@ -75,16 +75,16 @@ s32 CWaterActor::func_ov023_020d5a7c(struct UnkS32x3 *a1) {
 
 s32 CWaterActor::func_ov023_020d5b18(s32 a1) {
     s32 v1;
-    Unk020031ac *v2;
+    Vec2 *v2;
 
     v1 = 0;
     v2 = (GetPosition());
-    struct Unk020031ac w = *v2;
+    struct Vec2 w = *v2;
     if (mUnk_1f0 > 0) {
-        if (w.mUnk_04 - mUnk_1dc.mUnk_08 > a1 + 0x100000) {
+        if (w.mY - mUnk_1dc.mUnk_08 > a1 + 0x100000) {
             v1 = 1;
         }
-    } else if (w.mUnk_04 + mUnk_1dc.mUnk_08 < -a1) {
+    } else if (w.mY + mUnk_1dc.mUnk_08 < -a1) {
         v1 = 1;
     }
     return v1;
@@ -100,7 +100,7 @@ void CWaterActor::func_v3() {
     s32 v2;
     CActorDLCell *v4;
     CActorDLCell *v5;
-    Unk020031ac *v6;
+    Vec2 *v6;
     s32 v7;
     s32 v8;
 
@@ -119,8 +119,8 @@ void CWaterActor::func_v3() {
         return;
     }
     v6 = a0->GetPosition();
-    v7 = v6->mUnk_00 + a0->mAnimPlayer.mOffset.mUnk_00 >> 0xc;
-    v8 = v6->mUnk_04 + a0->mAnimPlayer.mOffset.mUnk_04 -
+    v7 = v6->mX + a0->mAnimPlayer.mOffset.mX >> 0xc;
+    v8 = v6->mY + a0->mAnimPlayer.mOffset.mY -
              (a0->mHeightMotion.mBaseHeight + a0->mHeightMotion.mOffset + func_ov023_020d5b84_inline(a0)) >>
          0xc;
     func_ov023_020d5ca0(&a0->mUnk_214, v7, v8, a0->CActor::GetSortKey(), v5);
@@ -171,7 +171,7 @@ void func_ov023_020d5ca0(CWaterActor::CDrawBlur *p, s32 a1, s32 a2, s32 a3, CAct
     p->mUnk_10[0].mUnk_0c = 0x1f;
 }
 
-s32 CWaterActor::CDrawBlur::func_v2(s32 a1, Unk020031ac *a2) {
+s32 CWaterActor::CDrawBlur::func_v2(s32 a1, Vec2 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;

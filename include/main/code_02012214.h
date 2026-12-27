@@ -37,7 +37,7 @@ struct CellAnimPlayer {
     /* 1c */ s32 mFrameTimer;
     /* 20 */ u16 mRepeatsRemaining;
     /* 22 */ u16 mCellIndex;
-    /* 24 */ Unk020031ac mOffset;
+    /* 24 */ Vec2 mOffset;
     /* 2c */ s32 mHeight;
     /* 30 */ s32 mVelocityX;
     /* 34 */ s32 mVelocityY;

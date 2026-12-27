@@ -79,7 +79,7 @@ void CEnvEffectGimickStorm::Setup(void *data) {
     }
     record = setup->mUnk_10;
     mParamRecord = record;
-    mTimer = record->mUnk_06;
+    mTimer = record->mDuration;
     mAnimRecord = setup->mUnk_14;
     texture = setup->mUnk_00;
     if (texture) {
@@ -117,8 +117,8 @@ void CEnvEffectGimickStorm::Setup(void *data) {
     InitParticles(0);
     mUnk_180 = 1;
     mWrapCheckFrames = 1;
-    mAnimRecord->func_020305c4(&mScaleAnim);
-    mParamRecord->func_02030ad0(&mFadeInRamp, 1);
+    mAnimRecord->InitScaleAnim(&mScaleAnim);
+    mParamRecord->InitFade(&mFadeInRamp, 1);
     mState = GIMICK_STORM_STATE_IDLE;
     mUpdateFrames = 0;
     mVisible = FALSE;
@@ -137,8 +137,8 @@ void CEnvEffectGimickStorm::Release() {
     mCounter = 0;
 }
 
-const struct Unk0209bdb8 gGimickStormFadeOutRamp = {2, {0, 0}, 0x800, -32, 0};
-const struct Unk0209bdb8 gGimickStormFadeInRamp = {1, {0, 0}, 0x200, 0x20, 0x800};
+const struct AlphaRampPreset gGimickStormFadeOutRamp = {2, {0, 0}, 0x800, -32, 0};
+const struct AlphaRampPreset gGimickStormFadeInRamp = {1, {0, 0}, 0x200, 0x20, 0x800};
 
 static inline s32 AdvanceParticles_inline(void) {
     return MATH_Rand16_i(&gRandContext, 0) & 0x7fff;
@@ -161,11 +161,11 @@ BOOL CEnvEffectGimickStorm::AdvanceParticles() {
             continue;
         }
         BOOL wrapped = FALSE;
-        Unk020031ac position __attribute__((aligned(4)));
-        position.mUnk_00 = sprite->mPositionX + sprite->mVelocityX;
-        position.mUnk_04 = sprite->mPositionY + sprite->mVelocityY;
-        sprite->mPositionX = position.mUnk_00;
-        sprite->mPositionY = position.mUnk_04;
+        Vec2 position __attribute__((aligned(4)));
+        position.mX = sprite->mPositionX + sprite->mVelocityX;
+        position.mY = sprite->mPositionY + sprite->mVelocityY;
+        sprite->mPositionX = position.mX;
+        sprite->mPositionY = position.mY;
         sprite->mX = (sprite->mPositionX >> 0xc) - viewX;
         sprite->mY = (sprite->mPositionY >> 0xc) - viewY;
         if (i % 8 == phase) {
@@ -188,15 +188,15 @@ BOOL CEnvEffectGimickStorm::AdvanceParticles() {
             if (mEnabled == FALSE) {
                 particle->mPresent = FALSE;
             }
-            func_02030dc8(&gGimickStormFadeInRamp, &particle->mFade);
-            mAnimRecord->func_020305c4(&particle->mScaleAnim);
+            InitAlphaRamp(&gGimickStormFadeInRamp, &particle->mFade);
+            mAnimRecord->InitScaleAnim(&particle->mScaleAnim);
         } else {
-            particle->mFade.func_02030e3c(0);
-            particle->mScaleAnim.func_020307c4(1);
+            particle->mFade.Advance(0);
+            particle->mScaleAnim.AdvanceUniform(1);
         }
         sprite->mAlpha = particle->mFade.mAlpha;
-        sprite->mScaleX = particle->mScaleAnim.mUnk_00.mUnk_0c;
-        sprite->mScaleY = particle->mScaleAnim.mUnk_00.mUnk_10;
+        sprite->mScaleX = particle->mScaleAnim.mValues.mScaleX;
+        sprite->mScaleY = particle->mScaleAnim.mValues.mScaleY;
         particle++;
         sprite++;
     }
@@ -220,7 +220,7 @@ void CEnvEffectGimickStorm::Update(u32 frameCount) {
             break;
         case GIMICK_STORM_STATE_FADE_OUT:
             AdvanceParticles();
-            if (mFadeOutRamp.func_02030e3c(0) == 1) {
+            if (mFadeOutRamp.Advance(0) == 1) {
                 mState = GIMICK_STORM_STATE_DONE;
             }
             mAlpha = mFadeOutRamp.mAlpha;
@@ -304,29 +304,29 @@ void CEnvEffectGimickStorm::InitParticles(s32 a1) {
         randomSpeed = 0x7fff & MATH_Rand16_i(&gRandContext, 0);
         sprite->mVelocityY = (randomSpeed % 8 << 0xa) + 0x4000;
         sprite++;
-        func_02030dc8(&gGimickStormFadeInRamp, &particle->mFade);
-        mAnimRecord->func_020305c4(&particle->mScaleAnim);
+        InitAlphaRamp(&gGimickStormFadeInRamp, &particle->mFade);
+        mAnimRecord->InitScaleAnim(&particle->mScaleAnim);
         particle->mPresent = TRUE;
         particle++;
         i++;
     }
 }
 
-struct Unk02032cb8P : public Unk020031ac {
+struct Unk02032cb8P : public Vec2 {
     ~Unk02032cb8P() {}
 };
 
-s32 CEnvEffectGimickStorm::func_v2(s32 depth, struct Unk020031ac *camera) {
+s32 CEnvEffectGimickStorm::func_v2(s32 depth, struct Vec2 *camera) {
     Unk02032cb8P position;
 
     G3_RestoreMtx(0);
-    position.mUnk_00 = camera->mUnk_00 >> 0xc;
-    position.mUnk_04 = camera->mUnk_04 >> 0xc;
-    mViewX = position.mUnk_00 - 0x80;
-    mViewY = position.mUnk_04 - 0x60;
-    position.mUnk_00 -= 0x80;
-    position.mUnk_04 -= 0x60;
-    G3_Translate(position.mUnk_00, position.mUnk_04, depth + mDepthCount);
+    position.mX = camera->mX >> 0xc;
+    position.mY = camera->mY >> 0xc;
+    mViewX = position.mX - 0x80;
+    mViewY = position.mY - 0x60;
+    position.mX -= 0x80;
+    position.mY -= 0x60;
+    G3_Translate(position.mX, position.mY, depth + mDepthCount);
     if (mVisible == FALSE) {
         CEnvEffectBase::SetVisible(TRUE, -1);
         InitParticles(0);
@@ -334,7 +334,7 @@ s32 CEnvEffectGimickStorm::func_v2(s32 depth, struct Unk020031ac *camera) {
     return mDepthCount;
 }
 
-extern const struct Unk0209bdb8 gGimickStormFadeOutRamp;
+extern const struct AlphaRampPreset gGimickStormFadeOutRamp;
 
 void CEnvEffectGimickStorm::Start() {
     if (mState == GIMICK_STORM_STATE_IDLE) {
@@ -346,7 +346,7 @@ void CEnvEffectGimickStorm::Start() {
 }
 
 void CEnvEffectGimickStorm::Stop() {
-    func_02030dc8(&gGimickStormFadeOutRamp, &mFadeOutRamp);
+    InitAlphaRamp(&gGimickStormFadeOutRamp, &mFadeOutRamp);
     mState = GIMICK_STORM_STATE_FADE_OUT;
     mEnabled = FALSE;
 }
@@ -458,28 +458,28 @@ void CEnvEffMassPrimBase::StartFade(s32 isFadeIn, s32 frameCount) {
     s32 fixedMaxAlpha;
     s32 goalLevel;
     s32 fadeOutMaxAlpha;
-    Unk0209bdb8 ramp;
+    AlphaRampPreset ramp;
 
     if (frameCount > 1) {
         frames = frameCount << 0xc;
-        ramp.mUnk_06 = (0x1000000 / (s64) frames);
+        ramp.mLevelPerFrame = (0x1000000 / (s64) frames);
         if (isFadeIn == TRUE) {
-            ramp.mUnk_00 = 1;
+            ramp.mMode = 1;
             levelStart = 0;
-            ramp.mUnk_08 = mMaxAlpha;
+            ramp.mGoalLevel = mMaxAlpha;
             fixedMaxAlpha = mMaxAlpha << 0xc;
             goalLevel = ((levelStart << 32 | 0x1f000000) / (s64) fixedMaxAlpha);
         } else {
-            ramp.mUnk_00 = 2;
-            ramp.mUnk_08 = 0;
-            ramp.mUnk_06 = -ramp.mUnk_06;
+            ramp.mMode = 2;
+            ramp.mGoalLevel = 0;
+            ramp.mLevelPerFrame = -ramp.mLevelPerFrame;
             fadeOutMaxAlpha = mMaxAlpha << 0xc;
             levelStart = (0x1f000000 / (s64) fadeOutMaxAlpha);
             goalLevel = 0;
         }
-        ramp.mUnk_08 = goalLevel;
-        ramp.mUnk_04 = levelStart;
-        func_02030dc8(&ramp, &mFade);
+        ramp.mGoalLevel = goalLevel;
+        ramp.mLevel = levelStart;
+        InitAlphaRamp(&ramp, &mFade);
         return;
     }
     if (isFadeIn == TRUE) {
@@ -496,7 +496,7 @@ void CEnvEffMassPrimBase::StartFade(s32 isFadeIn, s32 frameCount) {
 s32 CEnvEffMassPrimBase::AdvanceFade() {
     u32 alpha;
 
-    mFade.func_02030e3c(0);
+    mFade.Advance(0);
     alpha = mFade.mAlpha;
     if (alpha > 1) {
         CEnvEffectBase::SetVisible(TRUE, -1);
@@ -507,7 +507,7 @@ s32 CEnvEffMassPrimBase::AdvanceFade() {
 }
 
 void CEnvEffMassPrimBase::ResetFade() {
-    func_02030a88(0x1000, &mFade);
+    SetAlphaRampLevel(0x1000, &mFade);
 }
 
 void CEnvEffMassPrimBase::Release() {

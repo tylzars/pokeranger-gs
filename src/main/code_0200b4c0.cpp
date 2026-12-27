@@ -22,7 +22,7 @@
 #include "ov002/code_02112bc8.h"
 
 s32 CG2DCell::DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oamIndex, s32 oamLimit,
-                                  struct Unk020031ac *position, s32 affineIndex) {
+                                  struct Vec2 *position, s32 affineIndex) {
     MtxFx22 affineMtx;
     MtxFx22 cellMtx;
     s32 oamCount;
@@ -40,7 +40,7 @@ s32 CG2DCell::DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oa
     oamCount = 0;
     ClearDrawResults();
     if (mFiles != NULL) {
-        struct Unk020031ac pos = *position;
+        struct Vec2 pos = *position;
 
         MTX_Identity22_(&affineMtx);
         isAffine = FALSE;
@@ -62,8 +62,8 @@ s32 CG2DCell::DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oa
                         scaleY = MUL_FIXED12_ROUNDED(scaleY, mAnimScaleY);
                         angle += mAnimRotZ;
                     case 2:
-                        pos.mUnk_00 += mAnimTransX << 12;
-                        pos.mUnk_04 += mAnimTransY << 12;
+                        pos.mX += mAnimTransX << 12;
+                        pos.mY += mAnimTransY << 12;
                         break;
                 }
                 break;
@@ -184,7 +184,7 @@ s32 DrawOamsToOamBuffer(void *cell, s32 vramMode, struct OamBuffer *buffer, void
 
     oamCount = ((CG2DCell *) cell)
                    ->DrawOams(vramMode, buffer->mOam, buffer->mOamCount, 0x80 - buffer->mReservedOamCount,
-                              (struct Unk020031ac *) position);
+                              (struct Vec2 *) position);
     buffer->AddOamCount(oamCount);
     return oamCount;
 }
@@ -194,7 +194,7 @@ s32 CG2DCell::DrawToOamBuffer(s32 vramMode, struct OamBuffer *buffer, void *posi
     s32 affineCount;
 
     oamCount = DrawTransformedOams(vramMode, buffer, buffer->mOamCount, 0x80 - buffer->mReservedOamCount,
-                                   (struct Unk020031ac *) position, buffer->mAffineCount);
+                                   (struct Vec2 *) position, buffer->mAffineCount);
     buffer->AddOamCount(oamCount);
     affineCount = mDrawnAffineCount;
     if (affineCount != 0) {

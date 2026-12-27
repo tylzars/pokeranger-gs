@@ -74,7 +74,7 @@ public:
             ClearAfterimages();
         }
         virtual ~CDrawImp() {}
-        virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+        virtual s32 func_v2(s32 a1, struct Vec2 *a2);
         virtual void func_v3(IDrawableListener *a1);
         void func_ov003_0210a200_inline(u16 a1) {
             mAngle = a1;
@@ -141,9 +141,9 @@ public:
     virtual void Disable();
     virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 a3);
     virtual void SetPositionXY(s32 a1, s32 a2);
-    virtual void SetPosition(Unk020031ac *a1);
-    virtual Unk020031ac *GetPosition();
-    virtual void StartMoveBySpeed(Unk020031ac *a1, s32 a2);
+    virtual void SetPosition(Vec2 *a1);
+    virtual Vec2 *GetPosition();
+    virtual void StartMoveBySpeed(Vec2 *a1, s32 a2);
     virtual s32 IsMoving();
     virtual s32 IsMoveDone();
     virtual void SetSolidColor(s32 a1);
@@ -180,7 +180,7 @@ public:
         mDrawImp.mScaleX = a1;
         mDrawImp.mScaleY = a2;
     }
-    void SetFacingToPoint(Unk020031ac *a1);
+    void SetFacingToPoint(Vec2 *a1);
     void func_ov028_020db290();
     s32 func_ov002_020f5544();
 
@@ -201,7 +201,7 @@ public:
     /* 128 */ BOOL mUsesFixedSortKey;
     /* 12c */ s32 mSortOffsetY;
     /* 130 */ s32 mFixedSortKey;
-    /* 134 */ struct Unk020031ac mMoveDirection;
+    /* 134 */ struct Vec2 mMoveDirection;
     /* 13c */ s32 mAlpha;
     /* 140 */ class CActor *mFacingTarget;
     /* 144 */ s32 mElapsedFrames;
@@ -215,7 +215,7 @@ struct UnkStruct_020507c0B {
 
 struct UnkStruct_020507c0C {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ Unk020031ac mUnk_04;
+    /* 4 */ Vec2 mUnk_04;
     /* c */ u16 mUnk_0c;
 };
 
@@ -335,9 +335,9 @@ public:
     /* 1f4 */ s32 mUnk_1f4;
     /* 1f8 */ s32 mUnk_1f8;
     /* 1fc */ s32 mUnk_1fc;
-    /* 200 */ Unk020031ac mUnk_200;
-    /* 208 */ Unk020031ac mUnk_208;
-    /* 210 */ Unk020031ac mUnk_210;
+    /* 200 */ Vec2 mUnk_200;
+    /* 208 */ Vec2 mUnk_208;
+    /* 210 */ Vec2 mUnk_210;
     /* 218 */ s32 mUnk_218;
     /* 21c */ s32 mUnk_21c;
     /* 220 */ s32 mUnk_220;

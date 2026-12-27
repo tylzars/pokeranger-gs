@@ -153,52 +153,52 @@ static inline s32 abs0210026c(s32 a) {
 }
 inline void CFieldPlayer::func_ov002_0210026c_set(s32 a1, s32 a2) {
     mMover.mMoveKind = MOVER_KIND_INSTANT;
-    mMover.mGoal.mUnk_00 = a1;
-    mMover.mGoal.mUnk_04 = a2;
+    mMover.mGoal.mX = a1;
+    mMover.mGoal.mY = a2;
 }
 
-void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, s32 a3, s32 a4, s32 a5) {
+void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Vec2 *a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
-    Unk020031ac *v2;
+    Vec2 *v2;
     s32 v5;
     s32 v6;
     s32 v10;
     s32 v16;
-    Unk020031ac hit;
-    Unk020031ac target;
-    Unk020031ac delta;
+    Vec2 hit;
+    Vec2 target;
+    Vec2 delta;
     s32 angle;
 
     v1 = 0;
     v2 = GetPosition();
-    delta.mUnk_00 = a2->mUnk_00 - v2->mUnk_00;
-    delta.mUnk_04 = a2->mUnk_04 - v2->mUnk_04;
-    v5 = FX_Atan2Idx(delta.mUnk_04, delta.mUnk_00);
+    delta.mX = a2->mX - v2->mX;
+    delta.mY = a2->mY - v2->mY;
+    v5 = FX_Atan2Idx(delta.mY, delta.mX);
     v6 = mUnk_7f8 * a4;
-    target.mUnk_00 = v2->mUnk_00 + FX_Mul(v6, FX_SinCosTable_[(v5 >> 4 << 1) + 1]);
-    target.mUnk_04 = v2->mUnk_04 + FX_Mul(v6, FX_SinCosTable_[v5 >> 4 << 1]);
+    target.mX = v2->mX + FX_Mul(v6, FX_SinCosTable_[(v5 >> 4 << 1) + 1]);
+    target.mY = v2->mY + FX_Mul(v6, FX_SinCosTable_[v5 >> 4 << 1]);
     v10 = 0;
     if ((((&data_ov002_02129914)))->func_ov002_020f83c4(v2, mUnk_828 != 0 ? 0xe000 : 0x7000, (&hit)) != 0) {
-        delta.mUnk_00 = hit.mUnk_00 - v2->mUnk_00;
-        delta.mUnk_04 = hit.mUnk_04 - v2->mUnk_04;
-        Unk020031ac d = delta;
-        v16 = ComputeApproxLength(d.mUnk_00, d.mUnk_04);
+        delta.mX = hit.mX - v2->mX;
+        delta.mY = hit.mY - v2->mY;
+        Vec2 d = delta;
+        v16 = ComputeApproxLength(d.mX, d.mY);
         if (v16 > 0x1000) {
-            s32 dx = FX_Mul(((s64) delta.mUnk_00 << 0xc) / v16, 0x1000);
-            s32 dy = FX_Mul(((s64) delta.mUnk_04 << 0xc) / v16, 0x1000);
-            s32 hitX = v2->mUnk_00 + dx;
-            s32 hitY = v2->mUnk_04 + dy;
-            delta.mUnk_00 = dx;
-            delta.mUnk_04 = dy;
-            hit.mUnk_00 = hitX;
-            hit.mUnk_04 = hitY;
+            s32 dx = FX_Mul(((s64) delta.mX << 0xc) / v16, 0x1000);
+            s32 dy = FX_Mul(((s64) delta.mY << 0xc) / v16, 0x1000);
+            s32 hitX = v2->mX + dx;
+            s32 hitY = v2->mY + dy;
+            delta.mX = dx;
+            delta.mY = dy;
+            hit.mX = hitX;
+            hit.mY = hitY;
         }
         target = hit;
         v10 = 1;
     }
     if (v10 != 0) {
-        delta.mUnk_00 = target.mUnk_00 - v2->mUnk_00;
-        delta.mUnk_04 = target.mUnk_04 - v2->mUnk_04;
+        delta.mX = target.mX - v2->mX;
+        delta.mY = target.mY - v2->mY;
     } else {
         if (a1 != 0) {
             if (a1->func_ov002_020f88ac(v2, &target, mUnk_828 != 0 ? 0xe000 : 0x7000, 2, &hit, &angle, 0, 2) != 0) {
@@ -207,8 +207,8 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
             }
         }
         if (v1 != 0) {
-            delta.mUnk_00 = target.mUnk_00 - v2->mUnk_00;
-            delta.mUnk_04 = target.mUnk_04 - v2->mUnk_04;
+            delta.mX = target.mX - v2->mX;
+            delta.mY = target.mY - v2->mY;
         }
     }
     if (a3 != 0) {
@@ -217,12 +217,12 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
     if (a3 == 2) {
         mUnk_7f4 = 1;
     }
-    if (abs0210026c(delta.mUnk_00) < 0xcc && abs0210026c(delta.mUnk_04) < 0xcc) {
+    if (abs0210026c(delta.mX) < 0xcc && abs0210026c(delta.mY) < 0xcc) {
         if (a5 != 0) {
             SetFacingAngle(v5);
         }
-        Unk020031ac *pos = GetPosition();
-        func_ov002_0210026c_set(pos->mUnk_00, pos->mUnk_04);
+        Vec2 *pos = GetPosition();
+        func_ov002_0210026c_set(pos->mX, pos->mY);
         return;
     }
     if (mUnk_7f4 != 3) {
@@ -230,7 +230,7 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
             SetFacingAngle(v5);
         }
     }
-    func_ov002_0210026c_set(target.mUnk_00, target.mUnk_04);
+    func_ov002_0210026c_set(target.mX, target.mY);
 }
 
 s32 CFieldPlayer::func_ov002_021005e0() {
@@ -270,11 +270,11 @@ s32 CFieldPlayer::func_v0(s32 a1, s32 a2) {
     s32 x;
     s32 y;
     s32 d;
-    Unk020031ac *p = GetPosition();
+    Vec2 *p = GetPosition();
 
     d = mUnk_83c;
-    y = p->mUnk_04 - (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
-    x = p->mUnk_00;
+    y = p->mY - (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
+    x = p->mX;
     switch (d) {
         case 0:
         case 1:
@@ -368,12 +368,12 @@ s32 CFieldPlayer::func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
             mUnk_7f4 = 3;
             mUnk_82c = c;
             if (a == 0 && b == 0) {
-                mUnk_834.mUnk_00 = 0;
-                mUnk_834.mUnk_04 = 0;
+                mUnk_834.mX = 0;
+                mUnk_834.mY = 0;
             } else {
                 s32 o = ComputeApproxLength(a, b);
-                mUnk_834.mUnk_00 = ((s64) MUL_FIXED12_ROUNDED(a, 0x3800) << 12) / o;
-                mUnk_834.mUnk_04 = ((s64) MUL_FIXED12_ROUNDED(b, 0x3800) << 12) / o;
+                mUnk_834.mX = ((s64) MUL_FIXED12_ROUNDED(a, 0x3800) << 12) / o;
+                mUnk_834.mY = ((s64) MUL_FIXED12_ROUNDED(b, 0x3800) << 12) / o;
             }
             if (e < 0) {
                 mUnk_848 = e;
@@ -415,16 +415,16 @@ s32 CFieldPlayer::func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s3
     CMapPlacementDataLayerFloorAttribute *v9;
     s32 v10;
     s32 *v11;
-    Unk020031ac *v12;
-    Unk020031ac *v13;
-    Unk020031ac *v14;
+    Vec2 *v12;
+    Vec2 *v13;
+    Vec2 *v14;
     s32 v15;
-    Unk020031ac *v16;
+    Vec2 *v16;
     s32 v17;
     s32 v18;
-    Unk020031ac *v19;
-    Unk020031ac sp1c;
-    Unk020031ac sp14;
+    Vec2 *v19;
+    Vec2 sp1c;
+    Vec2 sp14;
 
     v1 = a1;
     v7 = a2 >= 0 ? a6 : -a6;
@@ -435,12 +435,12 @@ s32 CFieldPlayer::func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s3
         v10 = v8->mTileSize;
         if (a2 != 0) {
             v11 = (s32 *) GetPosition();
-            v7 = (v10 * ((v7 + *v11 >> 0xc) / v10) + v10 / 2 << 0xc) - GetPosition()->mUnk_00;
+            v7 = (v10 * ((v7 + *v11 >> 0xc) / v10) + v10 / 2 << 0xc) - GetPosition()->mX;
             a6 = v7 >= 0 ? v7 : -v7;
         }
         v12 = GetPosition();
         v13 = GetPosition();
-        a7 = (v10 * ((a7 + v12->mUnk_04 >> 0xc) / v10) + v10 / 2 << 0xc) - v13->mUnk_04;
+        a7 = (v10 * ((a7 + v12->mY >> 0xc) / v10) + v10 / 2 << 0xc) - v13->mY;
     }
     mUnk_850 = v1;
     mUnk_7f4 = 6;
@@ -455,8 +455,8 @@ s32 CFieldPlayer::func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s3
         func_v5(0x100, 0);
         gSoundManager.StartSeqArc(8);
     }
-    mUnk_834.mUnk_00 = a2;
-    mUnk_834.mUnk_04 = a3;
+    mUnk_834.mX = a2;
+    mUnk_834.mY = a3;
     mUnk_860 = a6;
     mUnk_858 = a7;
     mUnk_864 = a4;
@@ -464,9 +464,9 @@ s32 CFieldPlayer::func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s3
     mUnk_86c = a8;
     mUnk_85c = 0;
     v14 = (GetPosition());
-    v15 = v14->mUnk_00 + v7;
-    sp1c.mUnk_04 = v14->mUnk_04 + a7;
-    sp1c.mUnk_00 = v15;
+    v15 = v14->mX + v7;
+    sp1c.mY = v14->mY + a7;
+    sp1c.mX = v15;
     v16 = &sp1c;
     if (a9 != 0 && v8) {
         v17 = v8->GetTile(v8->GetTileIndexAtPosition(v16));
@@ -476,7 +476,7 @@ s32 CFieldPlayer::func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s3
         }
         v19 = &sp1c;
         while (IsSolidTile(v17) != 0 || v17 == 0x3d || v18 == 0xe || v18 == 0x1f || IsSolidTile(v17) != 0) {
-            sp1c.mUnk_04 = sp1c.mUnk_04 + 0x10000;
+            sp1c.mY = sp1c.mY + 0x10000;
             mUnk_858 = mUnk_858 + 0x10000;
             a7 += 0x10000;
             v17 = v8->GetTile(v8->GetTileIndexAtPosition(v19));
@@ -485,10 +485,10 @@ s32 CFieldPlayer::func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s3
             }
         }
     }
-    SetPositionXY(GetPosition()->mUnk_00, sp1c.mUnk_04);
+    SetPositionXY(GetPosition()->mX, sp1c.mY);
     mHeightMotion.mBaseHeight = a7;
-    sp14.mUnk_00 = 0;
-    sp14.mUnk_04 = -a7;
+    sp14.mX = 0;
+    sp14.mY = -a7;
     v4->mUnk_b0.func_ov002_020d3bb0(sp14, 0x200000);
     return 1;
 }

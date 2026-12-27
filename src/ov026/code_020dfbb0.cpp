@@ -277,8 +277,8 @@ void CMultiPlayQuestFailureScene::func_ov026_020e0330() {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    mUnk_24a4.mPos.mUnk_00 = 0;
-    mUnk_24a4.mPos.mUnk_04 = 0;
+    mUnk_24a4.mPos.mX = 0;
+    mUnk_24a4.mPos.mY = 0;
     gRenderer.SetCamera(&mUnk_24a4);
     mUnk_24b8.Init(4);
     v2 = mUnk_246c;

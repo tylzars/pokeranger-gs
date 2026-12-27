@@ -388,10 +388,10 @@ s32 func_ov003_021026d8(void) {
 }
 
 s32 func_ov003_021026f8(UnkS32x5 *a0) {
-    Unk020031ac p;
+    Vec2 p;
 
-    p.mUnk_00 = a0->mUnk_0c << 0xc;
-    p.mUnk_04 = a0->mUnk_10 << 0xc;
+    p.mX = a0->mUnk_0c << 0xc;
+    p.mY = a0->mUnk_10 << 0xc;
     data_ov003_02126550.func_ov003_02116774((u16) a0->mUnk_00, -1, (u16) a0->mUnk_04, a0->mUnk_08, p);
     return 0;
 }
@@ -517,13 +517,13 @@ s32 func_ov003_0210291c(UnkS32x7 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unk020031ac b0;
+    struct Vec2 b0;
 
     v1 = data_ov003_0211c9c0[a0->mUnk_00];
     v2 = gEnvEffectManage.AddEffect(v1);
     v3 = a0->mUnk_08 << 0xc;
-    b0.mUnk_00 = a0->mUnk_04 << 0xc;
-    b0.mUnk_04 = v3;
+    b0.mX = a0->mUnk_04 << 0xc;
+    b0.mY = v3;
     gEnvEffectManage.SetSlotPosition(v1, v2, &b0);
     gEnvEffectManage.SetSlotDrawOrder(v1, v2, 0xb01);
     return 0;
@@ -574,12 +574,12 @@ s32 func_ov003_02102a88(UnkS32x7 *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unk020031ac b0;
+    struct Vec2 b0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;
-    b0.mUnk_00 = a0->mUnk_04 << 0xc;
-    b0.mUnk_04 = v2;
+    b0.mX = a0->mUnk_04 << 0xc;
+    b0.mY = v2;
     v3 = a0->mUnk_0c;
     if (v1 == 0) {
         v4 = gEnvEffectManage.AddEffect(0xf3);
@@ -636,9 +636,9 @@ s32 func_ov003_02102b7c(UnkS32x7 *a0) {
     return 0;
 }
 
-s32 func_ov003_02102bec(Unk020031ac *a0) {
-    s32 to = a0->mUnk_00 << 0xc;
-    s32 frames = a0->mUnk_04;
+s32 func_ov003_02102bec(Vec2 *a0) {
+    s32 to = a0->mX << 0xc;
+    s32 frames = a0->mY;
     CSkyEnvEffectManage *v1 = data_ov003_02123148->mUnk_e54;
     v1->mOffsetYFrames = 0;
     v1->mOffsetYFrameCount = frames;
@@ -718,21 +718,21 @@ s32 func_ov003_02102d28(void) {
     return 0;
 }
 
-s32 func_ov003_02102d48(Unk020031ac *a0) {
+s32 func_ov003_02102d48(Vec2 *a0) {
     s32 v1;
     s32 v2;
     CSkyContext *v7;
 
-    v1 = a0->mUnk_00 << 0xc;
-    v2 = a0->mUnk_04 << 0xc;
+    v1 = a0->mX << 0xc;
+    v2 = a0->mY << 0xc;
     if (v1 < 0) {
-        Unk020031ac rp = *(Unk020031ac *) &data_020bd508.mUnk_04;
-        v1 = rp.mUnk_00 << 0xc;
-        v2 = rp.mUnk_04 << 0xc;
+        Vec2 rp = *(Vec2 *) &data_020bd508.mUnk_04;
+        v1 = rp.mX << 0xc;
+        v2 = rp.mY << 0xc;
     }
     v7 = data_ov003_02123148;
-    v7->mUnk_2308.mUnk_00 = v1 - 0x8000;
-    v7->mUnk_2308.mUnk_04 = v2 - 0x8000;
+    v7->mUnk_2308.mX = v1 - 0x8000;
+    v7->mUnk_2308.mY = v2 - 0x8000;
     return 0;
 }
 
@@ -824,8 +824,8 @@ s32 func_ov003_02102f1c(UnkS32x7 *a0) {
     v3 = a0->mUnk_08 - 5 << 0xc;
     v4 = data_ov003_02123148;
     if (v1 < 4) {
-        v4->mUnk_2310[v1].mUnk_00 = v2;
-        v4->mUnk_2310[v1].mUnk_04 = v3;
+        v4->mUnk_2310[v1].mX = v2;
+        v4->mUnk_2310[v1].mY = v3;
     }
     return 0;
 }

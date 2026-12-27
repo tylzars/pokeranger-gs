@@ -61,15 +61,15 @@ s32 UnkStruct_ov027_020d7db4::func_ov027_020d7e38() {
             }
             break;
         case 3:
-            if (data_ov027_020eacbc.mUnk_00 != 1 && data_ov027_020eacbc.mUnk_00 != 2) {
+            if (data_ov027_020eacbc.mX != 1 && data_ov027_020eacbc.mX != 2) {
                 break;
             }
             mUnk_0c = 4;
         case 4:
-            if ((u32) (data_ov027_020eacbc.mUnk_00 - 2) <= 1) {
+            if ((u32) (data_ov027_020eacbc.mX - 2) <= 1) {
                 mUnk_00->func_ov027_020db608(0xd7, 0);
                 mUnk_0c = 0x19;
-            } else if (data_ov027_020eacbc.mUnk_00 == 5 || --mUnk_0e == 0) {
+            } else if (data_ov027_020eacbc.mX == 5 || --mUnk_0e == 0) {
                 mUnk_0c = 0x19;
             }
             break;
@@ -78,7 +78,7 @@ s32 UnkStruct_ov027_020d7db4::func_ov027_020d7e38() {
             mUnk_0c = 0x18;
             break;
         case 0x18:
-            switch (data_ov027_020eacbc.mUnk_00) {
+            switch (data_ov027_020eacbc.mX) {
                 case 4:
                 case 5:
                 case 6:
@@ -96,23 +96,23 @@ s32 UnkStruct_ov027_020d7db4::func_ov027_020d7e38() {
 void func_ov027_020d7f98(s32 a0) {
     switch (a0) {
         case 0:
-            data_ov027_020eacbc.mUnk_00 = 1;
+            data_ov027_020eacbc.mX = 1;
             break;
         case 1:
-            data_ov027_020eacbc.mUnk_00 = 2;
+            data_ov027_020eacbc.mX = 2;
             break;
         case 2:
-            data_ov027_020eacbc.mUnk_00 = 3;
+            data_ov027_020eacbc.mX = 3;
             break;
         case 3:
-            if (data_ov027_020eacbc.mUnk_00 == 3) {
-                data_ov027_020eacbc.mUnk_00 = 4;
+            if (data_ov027_020eacbc.mX == 3) {
+                data_ov027_020eacbc.mX = 4;
             } else {
-                data_ov027_020eacbc.mUnk_00 = 6;
+                data_ov027_020eacbc.mX = 6;
             }
             break;
         case 4:
-            data_ov027_020eacbc.mUnk_00 = 5;
+            data_ov027_020eacbc.mX = 5;
             break;
     }
 }

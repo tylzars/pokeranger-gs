@@ -17,6 +17,6 @@ s32 func_ov003_020e4d80(CCapturePlayer **a0);
 s32 func_ov003_020e4ecc(CCapturePlayer **a0);
 s32 func_ov003_020e4f10(CCapturePlayer **a0);
 s32 func_ov003_020e4f88(CCapturePlayer **a0);
-s32 func_ov003_020e5000(struct Unkov003_020e5758B a0, struct Unk020031ac a1);
+s32 func_ov003_020e5000(struct Unkov003_020e5758B a0, struct Vec2 a1);
 s32 func_ov003_020e509c(struct Unkov003_020e5758B a0, struct Unkov003_020e5758B a1);
 s32 func_ov003_020e5194(struct Unkov003_020e5758B a0, struct Unkov003_020e5758B a1);

@@ -69,7 +69,7 @@ struct Unkov026_020de274 {
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Unk020031ac mUnk_1c[8];
+    /* 1c */ struct Vec2 mUnk_1c[8];
     /* 5c */ s32 mUnk_5c;
     /* 60 */ s32 mUnk_60;
     /* 64 */ s32 mUnk_64;
@@ -176,7 +176,7 @@ struct ScrollList {
     void Update();
     void Move(s32 a1, s32 a2, s32 a3);
     void RequestRowRedraw(s32 a1, s32 a2);
-    struct Unk020031ac *GetRowToRedraw();
+    struct Vec2 *GetRowToRedraw();
     s32 GetSelectedIndex();
     s32 TakeCopyIndex();
     void SetScrollAndRow(s32 a1, s32 a2);
@@ -216,7 +216,7 @@ struct ScrollList {
     /* 74 */ BOOL mEnabled;
 // cleared while the list is being positioned
     /* 78 */ BOOL mSoundEnabled;
-    /* 7c */ struct Unk020031ac mRowsToRedraw[16];
+    /* 7c */ struct Vec2 mRowsToRedraw[16];
     /* fc */ s32 mPendingCopyIndex;
 };
 

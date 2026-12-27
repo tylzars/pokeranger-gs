@@ -18,7 +18,7 @@ s32 func_ov002_0211bc54(void);
 s32 func_ov002_0211bc5c(void);
 void func_ov002_0211bc64(void);
 s32 func_ov002_0211bd8c(void);
-s32 func_ov002_0211bdb4(struct Unk020031ac *a0);
+s32 func_ov002_0211bdb4(struct Vec2 *a0);
 s32 func_ov002_0211be38(void);
 s32 func_ov002_0211be40(void);
 s32 func_ov002_0211be48(void);

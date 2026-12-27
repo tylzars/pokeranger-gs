@@ -4,4 +4,4 @@
 
 struct ActorData;
 class CReleaseScene;
-struct Unk020031ac;
+struct Vec2;

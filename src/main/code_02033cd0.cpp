@@ -112,27 +112,27 @@ void CEnvEffectFilterBase::StartFade(s32 isFadeIn, s32 frameCount) {
     s32 fixedMaxAlpha;
     s32 goalLevel;
     s32 fadeOutMaxAlpha;
-    Unk0209bdb8 ramp;
+    AlphaRampPreset ramp;
 
     if (frameCount > 1) {
         frames = frameCount << 0xc;
         mAlpha = mMaxAlpha;
-        ramp.mUnk_06 = (0x1000000 / (s64) frames);
+        ramp.mLevelPerFrame = (0x1000000 / (s64) frames);
         if (isFadeIn == TRUE) {
-            ramp.mUnk_00 = 1;
+            ramp.mMode = 1;
             levelStart = 0;
             fixedMaxAlpha = mMaxAlpha << 0xc;
             goalLevel = (((s64) fixedMaxAlpha << 0xc) / (levelStart << 32 | 0x1f000));
         } else {
-            ramp.mUnk_00 = 2;
-            ramp.mUnk_06 = -ramp.mUnk_06;
+            ramp.mMode = 2;
+            ramp.mLevelPerFrame = -ramp.mLevelPerFrame;
             fadeOutMaxAlpha = mMaxAlpha << 0xc;
             levelStart = (((s64) fadeOutMaxAlpha << 0xc) / 0x1f000);
             goalLevel = 0;
         }
-        ramp.mUnk_08 = goalLevel;
-        ramp.mUnk_04 = levelStart;
-        func_02030dc8(&ramp, &mFade);
+        ramp.mGoalLevel = goalLevel;
+        ramp.mLevel = levelStart;
+        InitAlphaRamp(&ramp, &mFade);
         return;
     }
     if (isFadeIn == TRUE) {
@@ -157,7 +157,7 @@ void CEnvEffectFilterBase::FadeOut(s32 frameCount) {
 s32 CEnvEffectFilterBase::AdvanceFade() {
     u32 alpha;
 
-    mFade.func_02030e3c(0);
+    mFade.Advance(0);
     alpha = mFade.mAlpha;
     if (alpha > 1) {
         CEnvEffectBase::SetVisible(TRUE, -1);
@@ -168,7 +168,7 @@ s32 CEnvEffectFilterBase::AdvanceFade() {
 }
 
 void CEnvEffectFilterBase::ResetFade() {
-    func_02030a88(0x1000, &mFade);
+    SetAlphaRampLevel(0x1000, &mFade);
 }
 
 typedef s32 (*FN)(...);

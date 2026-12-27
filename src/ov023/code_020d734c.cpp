@@ -57,17 +57,17 @@ void CWaterPlayerControl::func_ov023_020d734c(CWaterPlayer *a1) {
 
 void CWaterPlayerControl::func_v0(CWaterContext *a1) {
     CWaterPlayer *v1;
-    struct Unk020031ac *v2;
+    struct Vec2 *v2;
     s32 v3;
     CWaterPlayer *v4;
     s32 v5;
-    struct Unk020031ac b0;
+    struct Vec2 b0;
 
     v1 = mUnk_04;
     v2 = v1->GetPosition();
-    v3 = v2->mUnk_00;
-    b0.mUnk_04 = v2->mUnk_04;
-    b0.mUnk_00 = v3;
+    v3 = v2->mX;
+    b0.mY = v2->mY;
+    b0.mX = v3;
     v4 = mUnk_04;
     v4->mUnk_1d8 = v4->mUnk_1d8 & ~0x20000000;
     v5 = a1->mUnk_18.mUnk_33c;
@@ -76,8 +76,8 @@ void CWaterPlayerControl::func_v0(CWaterContext *a1) {
     }
     func_ov023_020d74a4(a1);
     if (func_ov023_020d7408() == 1) {
-        b0.mUnk_00 = mUnk_08;
-        b0.mUnk_04 = mUnk_0c;
+        b0.mX = mUnk_08;
+        b0.mY = mUnk_0c;
     }
     mUnk_04->func_ov023_020d69ec(&b0);
 }
@@ -86,17 +86,17 @@ s32 CWaterPlayerControl::func_ov023_020d7408() {
     CTouchPanel *v1 __attribute__((aligned(4))) = gTouchInput.GetTouchPanel();
     s32 moved = 0;
     if (v1->mDown != 0) {
-        Unk020031ac pos = *mUnk_04->GetPosition();
-        s32 dx = (v1->mY << 0xc) - pos.mUnk_00;
-        s32 dy = pos.mUnk_04 - pos.mUnk_04;
+        Vec2 pos = *mUnk_04->GetPosition();
+        s32 dx = (v1->mY << 0xc) - pos.mX;
+        s32 dy = pos.mY - pos.mY;
         s32 dist = dx < 0 ? -dx : dx;
         if (dist >= 0x8000) {
             s32 step = 0xa000;
             if (dx <= 0) {
                 step = -step;
             }
-            mUnk_08 = pos.mUnk_00 + step;
-            mUnk_0c = pos.mUnk_04 + dy;
+            mUnk_08 = pos.mX + step;
+            mUnk_0c = pos.mY + dy;
             moved = 1;
         }
     }
@@ -109,7 +109,7 @@ s32 CWaterPlayerControl::func_ov023_020d74a4(CWaterContext *a1) {
     s32 v3;
     s32 v2;
     CTouchPanel *v1;
-    Unk020031ac b0;
+    Vec2 b0;
 
     v1 = gTouchInput.GetTouchPanel();
     if ((mUnk_04->mUnk_1d8 & 0x1000000) == 0) {
@@ -117,8 +117,8 @@ s32 CWaterPlayerControl::func_ov023_020d74a4(CWaterContext *a1) {
             v2 = v1->mY << 0xc;
             v3 = v1->mX << 0xc;
             if (v1->mPressed != 0) {
-                b0.mUnk_00 = mUnk_18 - v3;
-                b0.mUnk_04 = mUnk_1c - v2;
+                b0.mX = mUnk_18 - v3;
+                b0.mY = mUnk_1c - v2;
                 if (b0.LengthSquared() < 0x90000) {
                     v4 = mUnk_04;
                     v4->mUnk_1d8 = v4->mUnk_1d8 | 0x20000000;

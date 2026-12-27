@@ -134,7 +134,7 @@ void CDemoLine::func_ov028_020d7a74(s32 a1) {
 
 void CDemoLine::func_ov028_020d7b08(s32 a1, s32 a2) {
     u32 v1;
-    struct Unk020031ac *v2;
+    struct Vec2 *v2;
     u32 v3;
     s32 v4;
     s32 v5;
@@ -142,7 +142,7 @@ void CDemoLine::func_ov028_020d7b08(s32 a1, s32 a2) {
     u32 v7;
     s16 v8;
     s32 v9;
-    struct Unk020031ac *v10;
+    struct Vec2 *v10;
     s32 v11;
     s32 v12;
     u16 v13;
@@ -152,14 +152,14 @@ void CDemoLine::func_ov028_020d7b08(s32 a1, s32 a2) {
         return;
     }
     v2 = mUnk_10;
-    v2[v1].mUnk_00 = a1;
-    v2[v1].mUnk_04 = a2;
+    v2[v1].mX = a1;
+    v2[v1].mY = a2;
     v3 = mUnk_a10;
     if (v3 >= 1) {
         v4 = v3 - 1;
         __typeof__(v2[v4]) *r6e = &v2[v4];
-        v5 = a1 - r6e->mUnk_00;
-        v6 = a2 - r6e->mUnk_04;
+        v5 = a1 - r6e->mX;
+        v6 = a2 - r6e->mY;
         if (ComputeApproxLength(v5, v6) < 0x2000) {
             return;
         }
@@ -173,10 +173,10 @@ void CDemoLine::func_ov028_020d7b08(s32 a1, s32 a2) {
             if (v9 < 0x71c) {
                 v10 = mUnk_10;
                 v11 = v7 - 1;
-                v10[v11].mUnk_00 = a1;
-                v10[v11].mUnk_04 = a2;
+                v10[v11].mX = a1;
+                v10[v11].mY = a2;
                 v12 = mUnk_a10 - 2;
-                (mUnk_810 - 2)[mUnk_a10] = FX_Atan2Idx(a2 - v10[v12].mUnk_04, a1 - v10[v12].mUnk_00);
+                (mUnk_810 - 2)[mUnk_a10] = FX_Atan2Idx(a2 - v10[v12].mY, a1 - v10[v12].mX);
                 return;
             }
         }
@@ -196,7 +196,7 @@ void CDemoLine::func_ov028_020d7c40() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CDemoLine::func_v2(s32 a1, struct Unk020031ac *a2) {
+s32 CDemoLine::func_v2(s32 a1, struct Vec2 *a2) {
     s32 v1;
 
     G3_RestoreMtx(0);
@@ -235,22 +235,22 @@ static inline void func_ov028_020d7cac_inline6(s32 a0, s32 a1) {
 void CDemoLine::func_v3(IDrawableListener *a1) {
     if (mUnk_a10 >= 2) {
         struct Unkov003_020e7934G *v2 = func_ov003_020e7934_inline(mUnk_a38, 0);
-        struct Unk020031ac *v3 = mUnk_a38->mUnk_18;
+        struct Vec2 *v3 = mUnk_a38->mUnk_18;
 
         reg_G3_TEXIMAGE_PARAM = (u16) v2->mUnk_0c & -0xe0000001 | (v2->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
-        func_ov028_020d7cac_inline5((u16) v3->mUnk_04 << 3, v3->mUnk_00);
+        func_ov028_020d7cac_inline5((u16) v3->mY << 3, v3->mX);
         reg_G3_POLYGON_ATTR = mUnk_a1c << 0x10 | 0xc0;
         G3_Color(mUnk_a14);
         G3_Begin(2);
         {
-            s32 x = mUnk_10[0].mUnk_00 >> 0xc;
-            s32 y = mUnk_10[0].mUnk_04 >> 0xc;
+            s32 x = mUnk_10[0].mX >> 0xc;
+            s32 y = mUnk_10[0].mY >> 0xc;
             func_ov028_020d7cac_inline6(x, y);
         }
         G3_Begin(2);
         {
-            s32 x = (&mUnk_10[mUnk_a10])[-1].mUnk_00 >> 0xc;
-            s32 y = (&mUnk_10[mUnk_a10])[-1].mUnk_04 >> 0xc;
+            s32 x = (&mUnk_10[mUnk_a10])[-1].mX >> 0xc;
+            s32 y = (&mUnk_10[mUnk_a10])[-1].mY >> 0xc;
             func_ov028_020d7cac_inline6(x, y);
         }
         G3_Begin(3);
@@ -263,10 +263,10 @@ void CDemoLine::func_v3(IDrawableListener *a1) {
             s32 v9 = mUnk_810[v8] >> 4;
             s32 v10 = FX_SinCosTable_[v9 * 2];
             s32 v11 = FX_SinCosTable_[v9 * 2 + 1];
-            s32 v12 = mUnk_10[v8].mUnk_00 + v10 * 4;
-            s32 v13 = mUnk_10[v8].mUnk_04 - v11 * 4;
-            s32 v14 = mUnk_10[v8].mUnk_00 - v10 * 4;
-            s32 v15 = mUnk_10[v8].mUnk_04 + v11 * 4;
+            s32 v12 = mUnk_10[v8].mX + v10 * 4;
+            s32 v13 = mUnk_10[v8].mY - v11 * 4;
+            s32 v14 = mUnk_10[v8].mX - v10 * 4;
+            s32 v15 = mUnk_10[v8].mY + v11 * 4;
 
             if (v8 > 0 && v8 < mUnk_a10 - 1) {
                 s32 v16 = mUnk_810[v8 - 1] >> 4;

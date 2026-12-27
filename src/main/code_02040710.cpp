@@ -68,17 +68,17 @@ s32 CMapPlacementDataLayerWallAttribute::GetTile(s32 index) {
     return -1;
 }
 
-BOOL CMapPlacementDataLayerWallAttribute::ComputeTilePosition(struct Unk020031ac *position, struct UnkS16x2 *tile) {
+BOOL CMapPlacementDataLayerWallAttribute::ComputeTilePosition(struct Vec2 *position, struct UnkS16x2 *tile) {
     s32 positionX;
     s32 tileSize;
     s32 positionY;
 
-    if (tile && (positionX = position->mUnk_00) >= 0) {
+    if (tile && (positionX = position->mX) >= 0) {
         tileSize = mTileSize;
-        if (positionX <= mWidth * tileSize << 0xc && (positionY = position->mUnk_04) >= 0 &&
+        if (positionX <= mWidth * tileSize << 0xc && (positionY = position->mY) >= 0 &&
             positionY <= mHeight * tileSize << 0xc) {
             tile->mUnk_00 = (positionX >> 0xc) / tileSize;
-            tile->mUnk_02 = (position->mUnk_04 >> 0xc) / mTileSize;
+            tile->mUnk_02 = (position->mY >> 0xc) / mTileSize;
             return TRUE;
         }
     }
@@ -100,7 +100,7 @@ s32 CMapPlacementDataLayerWallAttribute::GetTileIndex(struct UnkS16x2 *tile) {
     return -1;
 }
 
-s32 CMapPlacementDataLayerWallAttribute::GetTileIndexAtPosition(struct Unk020031ac *position) {
+s32 CMapPlacementDataLayerWallAttribute::GetTileIndexAtPosition(struct Vec2 *position) {
     struct UnkS16x2 tile;
 
     if (ComputeTilePosition(position, &tile) == FALSE) {
@@ -137,19 +137,19 @@ BOOL func_0204099c(s32 tile) {
     return FALSE;
 }
 
-BOOL CMapPlacementDataLayerWallAttribute::IsSquareBlocked(Unk020031ac position, s32 halfSize, s32 mask) {
-    Unk020031ac corner;
+BOOL CMapPlacementDataLayerWallAttribute::IsSquareBlocked(Vec2 position, s32 halfSize, s32 mask) {
+    Vec2 corner;
     UnkS16x2 firstCell;
     UnkS16x2 cell;
 
-    corner.mUnk_00 = position.mUnk_00 - halfSize;
-    corner.mUnk_04 = position.mUnk_04 - halfSize;
-    if (corner.mUnk_00 < 0 || ((volatile Unk020031ac *) &position)->mUnk_00 + halfSize > mWidth * mTileSize << 0xc ||
-        corner.mUnk_04 < 0 || ((volatile Unk020031ac *) &position)->mUnk_04 + halfSize > mHeight * mTileSize << 0xc) {
+    corner.mX = position.mX - halfSize;
+    corner.mY = position.mY - halfSize;
+    if (corner.mX < 0 || ((volatile Vec2 *) &position)->mX + halfSize > mWidth * mTileSize << 0xc || corner.mY < 0 ||
+        ((volatile Vec2 *) &position)->mY + halfSize > mHeight * mTileSize << 0xc) {
         return TRUE;
     }
-    s32 columnCount = (corner.mUnk_00 + (halfSize << 1) >> 0xc) / mTileSize - (corner.mUnk_00 >> 0xc) / mTileSize + 1;
-    s32 rowCount = (corner.mUnk_04 + (halfSize << 1) >> 0xc) / mTileSize - (corner.mUnk_04 >> 0xc) / mTileSize + 1;
+    s32 columnCount = (corner.mX + (halfSize << 1) >> 0xc) / mTileSize - (corner.mX >> 0xc) / mTileSize + 1;
+    s32 rowCount = (corner.mY + (halfSize << 1) >> 0xc) / mTileSize - (corner.mY >> 0xc) / mTileSize + 1;
     ComputeTilePosition(&corner, &firstCell);
     for (s32 y = 0; y < rowCount; y++) {
         for (s32 x = 0; x < columnCount; x++) {

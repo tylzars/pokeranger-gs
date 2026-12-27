@@ -5,7 +5,7 @@
 #include "ov002/code_020f6224_types.h"
 #include "types.h"
 
-struct Unk020031ac;
+struct Vec2;
 class CFieldActor;
 struct UnkStruct_020d3894;
 

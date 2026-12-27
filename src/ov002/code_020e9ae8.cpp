@@ -102,7 +102,7 @@ void CFieldPartnerPokemonState::func_v5(CFieldContext *a1, CFieldPokemon *a2) {
 }
 
 void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
-    if (mUnk_14.mUnk_108->mMoveDirection.mUnk_00 == 0 && mUnk_14.mUnk_108->mMoveDirection.mUnk_04 == 0) {
+    if (mUnk_14.mUnk_108->mMoveDirection.mX == 0 && mUnk_14.mUnk_108->mMoveDirection.mY == 0) {
         func_ov002_020e9fd8(mUnk_14.mUnk_108->GetPosition());
     }
     CFieldCompanionState::func_v1(a1, a2);
@@ -181,7 +181,7 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
         mUnk_134 = 0;
         mUnk_144 = 0;
     }
-    if (mUnk_14.mUnk_108->mMoveDirection.mUnk_00 == 0 && mUnk_14.mUnk_108->mMoveDirection.mUnk_04 == 0) {
+    if (mUnk_14.mUnk_108->mMoveDirection.mX == 0 && mUnk_14.mUnk_108->mMoveDirection.mY == 0) {
         a2->SetFacingAngle(mUnk_14.mUnk_108->mFacingAngle);
     }
 }
@@ -192,7 +192,7 @@ struct Unkov002_020e9fd8Dir {
     Unkov002_020e9fd8Dir(s32 x, s32 y) : mUnk_00(x), mUnk_04(y) {}
 };
 
-void CFieldPartnerPokemonState::func_ov002_020e9fd8(struct Unk020031ac *a1) {
+void CFieldPartnerPokemonState::func_ov002_020e9fd8(struct Vec2 *a1) {
     static Unkov002_020e9fd8Dir data_ov002_021297d0[8] = {
         Unkov002_020e9fd8Dir(0x1000, 0x1000),   Unkov002_020e9fd8Dir(0, 0x1000),
         Unkov002_020e9fd8Dir(-0x1000, 0x1000),  Unkov002_020e9fd8Dir(-0x1000, 0),
@@ -206,11 +206,11 @@ void CFieldPartnerPokemonState::func_ov002_020e9fd8(struct Unk020031ac *a1) {
     s32 v15;
     s32 v16;
     s32 v17;
-    Unk020031ac sp8;
+    Vec2 sp8;
 
     v10 = 0;
-    mUnk_14.mUnk_110.mUnk_00 = v10;
-    mUnk_14.mUnk_110.mUnk_04 = v10;
+    mUnk_14.mUnk_110.mX = v10;
+    mUnk_14.mUnk_110.mY = v10;
     for (; v10 < 8; v10++) {
         v12 = data_ov002_021297d0[v10].mUnk_00;
         v13 = mUnk_138;
@@ -218,11 +218,11 @@ void CFieldPartnerPokemonState::func_ov002_020e9fd8(struct Unk020031ac *a1) {
         v15 = data_ov002_021297d0[v10].mUnk_04;
         v16 = mUnk_13c;
         v17 = FX_Mul(v15, v16);
-        sp8.mUnk_00 = a1->mUnk_00 + v14;
-        sp8.mUnk_04 = a1->mUnk_04 + v17;
+        sp8.mX = a1->mX + v14;
+        sp8.mY = a1->mY + v17;
         if (data_ov002_0212981c.func_ov002_020eaec8(a1, &sp8, mUnk_140, 0, 1) == 0) {
-            mUnk_14.mUnk_110.mUnk_00 = v14;
-            mUnk_14.mUnk_110.mUnk_04 = v17;
+            mUnk_14.mUnk_110.mX = v14;
+            mUnk_14.mUnk_110.mY = v17;
             return;
         }
     }
@@ -262,8 +262,8 @@ void UnkStruct_020ea1a0::func_ov002_020ea29c(CFieldPlayer *a1, CFieldCompanionSt
     v2->mUnk_08 = -0x14000;
     v2->mUnk_0c = -0x10000;
     v3 = mUnk_9d4;
-    v3->mUnk_14.mUnk_110.mUnk_00 = 0x14000;
-    v3->mUnk_14.mUnk_110.mUnk_04 = -0x6000;
+    v3->mUnk_14.mUnk_110.mX = 0x14000;
+    v3->mUnk_14.mUnk_110.mY = -0x6000;
     v4 = mUnk_9d4;
     v4->mUnk_130 = v4->mUnk_130 | 4;
     mUnk_28 = 0;
@@ -321,8 +321,8 @@ void UnkStruct_020ea1a0::func_ov002_020ea39c(CFieldPokemon *a) {
                           Unk020031acB(-0x20000, 0x4000),   Unk020031acB(0x34000, 0x4000)};
     for (u32 i = 1; i < mUnk_28; i++) {
         mUnk_04[i]->mUnk_804->mUnk_10 = 0x8000;
-        v1->mUnk_14.mUnk_110.mUnk_00 = v2[i].mUnk_00;
-        v1->mUnk_14.mUnk_110.mUnk_04 = v2[i].mUnk_04;
+        v1->mUnk_14.mUnk_110.mX = v2[i].mX;
+        v1->mUnk_14.mUnk_110.mY = v2[i].mY;
     }
     data_ov002_0212981c.mUnk_14 = 0;
 }

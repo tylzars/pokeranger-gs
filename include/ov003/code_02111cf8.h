@@ -7,5 +7,5 @@
 #include "ov003/code_0210aa8c.h"
 
 class CSkyShotObject;
-struct Unk020031ac;
+struct Vec2;
 class CSkyShotObjectManage;

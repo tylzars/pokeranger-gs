@@ -259,11 +259,11 @@ void CCapturePokemon::func_ov003_020ef63c(u32 a1) {
     func_ov003_020ef740(a1);
 }
 
-static inline struct Unk020031ac func_ov003_020ef740_xy(Unkov003_020e16d0V v) {
+static inline struct Vec2 func_ov003_020ef740_xy(Unkov003_020e16d0V v) {
     return v;
 }
-static inline void func_ov003_020ef740_put(CActor *a, struct Unk020031ac p) {
-    a->SetPositionXY(p.mUnk_00, p.mUnk_04);
+static inline void func_ov003_020ef740_put(CActor *a, struct Vec2 p) {
+    a->SetPositionXY(p.mX, p.mY);
 }
 static inline Unkov003_020e16d0V func_ov003_020ef740_pos(CCapturePokemon *a) {
     return a->mUnk_1d4;
@@ -322,7 +322,7 @@ static inline s32 func_ov003_020ef970_inline(CCapturePokemon *a0) {
 
 void CCapturePokemon::func_ov003_020ef970(s32 a1) {
     CCapturePokemon *a0 = this;
-    Unk020031ac *v2;
+    Vec2 *v2;
     s32 v3;
     s32 v4;
     CActor *v5;
@@ -332,8 +332,8 @@ void CCapturePokemon::func_ov003_020ef970(s32 a1) {
     s32 v9;
     CActor *v10;
     CActor *v11;
-    struct Unk020031ac sp8;
-    struct Unk020031ac sp0;
+    struct Vec2 sp8;
+    struct Vec2 sp0;
 
     if ((a0->mUnk_212 & 1) != 0) {
         a0->mUnk_2e10.Enable();
@@ -341,13 +341,13 @@ void CCapturePokemon::func_ov003_020ef970(s32 a1) {
             a0->mHeightMotion.mBaseHeight + a0->mHeightMotion.mOffset + func_ov003_020ef970_inline(a0) < 0x60000 &&
             func_ov003_020f72f4() == 0) {
             v2 = a0->GetPosition();
-            v3 = v2->mUnk_00;
-            v4 = v2->mUnk_04;
-            sp8.mUnk_00 = v3;
-            sp8.mUnk_04 = v4;
-            sp8.mUnk_00 = v3 + a0->mAnimPlayer.mOffset.mUnk_00;
+            v3 = v2->mX;
+            v4 = v2->mY;
+            sp8.mX = v3;
+            sp8.mY = v4;
+            sp8.mX = v3 + a0->mAnimPlayer.mOffset.mX;
             v5 = &a0->mUnk_2e10;
-            sp8.mUnk_04 = v4 + a0->mAnimPlayer.mOffset.mUnk_04;
+            sp8.mY = v4 + a0->mAnimPlayer.mOffset.mY;
             v5->SetPosition(&sp8);
             v6 = 0x60000 - (a0->mHeightMotion.mBaseHeight + a0->mHeightMotion.mOffset + func_ov003_020ef970_inline(a0));
             v7 = a0->mUnk_24c->mUnk_4e * 0x1000 >> 6;
@@ -359,8 +359,8 @@ void CCapturePokemon::func_ov003_020ef970(s32 a1) {
             v10->func_v2(a1);
             return;
         }
-        sp0.mUnk_00 = -0x80000;
-        sp0.mUnk_04 = -0x80000;
+        sp0.mX = -0x80000;
+        sp0.mY = -0x80000;
         v11 = &a0->mUnk_2e10;
         v11->SetPosition(&sp0);
         return;
@@ -897,9 +897,9 @@ void CCapturePokemon::func_v3() {
             mUnk_720.func_ov003_020f483c(mUnk_220);
         }
         Unkov003_020f26f4B *g = mUnk_248;
-        Unk020031ac *n = GetPosition();
-        Unk020031ac *o = GetPosition();
-        mUnk_720.func_ov003_020f4810(n->mUnk_00, o->mUnk_04 + (g->mUnk_49 << 12));
+        Vec2 *n = GetPosition();
+        Vec2 *o = GetPosition();
+        mUnk_720.func_ov003_020f4810(n->mX, o->mY + (g->mUnk_49 << 12));
         mUnk_720.func_ov003_020f46e0();
         if ((mUnk_213 & 0xf) != 0) {
             struct UnkS16x3 *h = mAnimPlayer.GetPoint(0);
@@ -909,7 +909,7 @@ void CCapturePokemon::func_v3() {
                 s32 k = MUL_FIXED12_ROUNDED(h->mUnk_02 << 4, mUnk_228);
                 s32 l = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
 
-                mUnk_3c4c.SetPositionXY(j + GetPosition()->mUnk_00 + 0x9000, k + (GetPosition()->mUnk_04 - l));
+                mUnk_3c4c.SetPositionXY(j + GetPosition()->mX + 0x9000, k + (GetPosition()->mY - l));
                 mUnk_3c4c.func_v3();
             }
             b = TRUE;
@@ -922,7 +922,7 @@ void CCapturePokemon::func_v3() {
                 s32 k = MUL_FIXED12_ROUNDED(h->mUnk_02 << 4, mUnk_228);
                 s32 l = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
 
-                mUnk_3a78.SetPositionXY(j + GetPosition()->mUnk_00 - 0x9000, k + (GetPosition()->mUnk_04 - l));
+                mUnk_3a78.SetPositionXY(j + GetPosition()->mX - 0x9000, k + (GetPosition()->mY - l));
             }
             mUnk_3a78.func_v3();
         }
@@ -984,17 +984,17 @@ void CCapturePokemon::func_ov003_020f103c(s32 a1) {
     RequestActorData(v2, a1, -1, mUnk_230, 0, 0, 0, 0, 0, 0);
 }
 
-static inline Unk020031ac func_ov003_020f10d4_inline(s32 a0, s32 a1) {
-    Unk020031ac a;
+static inline Vec2 func_ov003_020f10d4_inline(s32 a0, s32 a1) {
+    Vec2 a;
 
-    a.mUnk_00 = a0;
-    a.mUnk_04 = a1;
+    a.mX = a0;
+    a.mY = a1;
     return a;
 }
 
-static inline void func_ov003_020f10d4_inline2(CCapturePokemon *a0, Unk020031ac a1, s32 a2) {
-    a0->mUnk_1d4.mUnk_00 = a1.mUnk_00;
-    a0->mUnk_1d4.mUnk_04 = a1.mUnk_04;
+static inline void func_ov003_020f10d4_inline2(CCapturePokemon *a0, Vec2 a1, s32 a2) {
+    a0->mUnk_1d4.mX = a1.mX;
+    a0->mUnk_1d4.mY = a1.mY;
     a0->mUnk_1d4.mUnk_08 = a2;
 }
 
@@ -1123,9 +1123,9 @@ void CCapturePokemon::func_ov003_020f12e0(s32 a1, s32 a2) {
     mUnk_36a0.func_0204f508();
 }
 
-static inline void func_020f147c_set(CCapturePokemon *a0, Unk020031ac p, Unk020031ac d, s32 h) {
-    a0->mUnk_1d4.mUnk_00 = p.mUnk_00;
-    a0->mUnk_1d4.mUnk_04 = p.mUnk_04;
+static inline void func_020f147c_set(CCapturePokemon *a0, Vec2 p, Vec2 d, s32 h) {
+    a0->mUnk_1d4.mX = p.mX;
+    a0->mUnk_1d4.mY = p.mY;
     a0->mUnk_1d4.mUnk_08 = h;
 }
 
@@ -1134,12 +1134,12 @@ void CCapturePokemon::func_ov003_020f147c(s32 a1) {
     mDrawImp.mScaleX = a1;
     mDrawImp.mScaleY = a1;
     s32 h = FX_Mul(mUnk_248->mUnk_44 >> 1 << 0xc, mUnk_228);
-    Unk020031ac p;
-    Unk020031ac d;
-    p.mUnk_00 = 0;
-    p.mUnk_04 = 0;
-    d.mUnk_00 = 0;
-    d.mUnk_04 = 0;
+    Vec2 p;
+    Vec2 d;
+    p.mX = 0;
+    p.mY = 0;
+    d.mX = 0;
+    d.mY = 0;
     func_020f147c_set(this, p, d, h);
 }
 
@@ -1189,10 +1189,10 @@ void CCapturePokemon::func_ov003_020f15b8(s32 a1, s32 a2, s32 a3) {
     }
     u16 m = skill->mUnk_180->mUnk_00;
     u16 n = pokemon->mUnk_250[a1].mUnk_06;
-    Unk020031ac pos = *pokemon->GetPosition();
+    Vec2 pos = *pokemon->GetPosition();
     s32 r = m * n;
-    pos.mUnk_00 += FX_Mul(FX_SinCosTable_[(pokemon->mFacingAngle >> 4 << 1) + 1], r);
-    pos.mUnk_04 += FX_Mul(FX_SinCosTable_[pokemon->mFacingAngle >> 4 << 1], r);
+    pos.mX += FX_Mul(FX_SinCosTable_[(pokemon->mFacingAngle >> 4 << 1) + 1], r);
+    pos.mY += FX_Mul(FX_SinCosTable_[pokemon->mFacingAngle >> 4 << 1], r);
     pokemon->mMover.StartMoveByFrames(&pos, n);
 }
 
@@ -1209,9 +1209,9 @@ void CCapturePokemon::func_ov003_020f1720(s32 a1, s32 a2, s32 a3) {
     mUnk_222 = mUnk_2c38->mUnk_0c[a1];
 }
 
-void CCapturePokemon::func_ov003_020f1798(s32 a1, Unk020031ac *a2, s32 a3) {
+void CCapturePokemon::func_ov003_020f1798(s32 a1, Vec2 *a2, s32 a3) {
     CCapturePokemon *pokemon = this;
-    Unk020031ac *pos = a2;
+    Vec2 *pos = a2;
 
     pokemon->mUnk_3a78.Disable();
     if (!pokemon->mUnk_2c38) {
@@ -1231,8 +1231,8 @@ void CCapturePokemon::func_ov003_020f1798(s32 a1, Unk020031ac *a2, s32 a3) {
     u16 n = pokemon->mUnk_250[a1].mUnk_06;
     *pos = *pokemon->GetPosition();
     s32 r = m * n;
-    pos->mUnk_00 += FX_Mul(FX_SinCosTable_[(pokemon->mFacingAngle >> 4 << 1) + 1], r);
-    pos->mUnk_04 += FX_Mul(FX_SinCosTable_[pokemon->mFacingAngle >> 4 << 1], r);
+    pos->mX += FX_Mul(FX_SinCosTable_[(pokemon->mFacingAngle >> 4 << 1) + 1], r);
+    pos->mY += FX_Mul(FX_SinCosTable_[pokemon->mFacingAngle >> 4 << 1], r);
     pokemon->mMover.StartMoveByFrames(pos, n);
 }
 
@@ -1281,7 +1281,7 @@ void CCapturePokemon::func_ov003_020f1a0c() {
     s32 v5;
     s32 v6;
     Unkov003_020f7d70 *v8;
-    struct Unk020031ac sp0;
+    struct Vec2 sp0;
 
     mUnk_218 = 0x3c;
     func_v5(1, 0);
@@ -1300,9 +1300,9 @@ void CCapturePokemon::func_ov003_020f1a0c() {
     v4 = data_ov003_0211e22c;
     v4->mUnk_1e = v4->mUnk_1e + 1;
     if ((v1->mFlags & 1) != 0) {
-        v5 = GetPosition()->mUnk_04;
-        sp0.mUnk_00 = GetPosition()->mUnk_00;
-        sp0.mUnk_04 = v5;
+        v5 = GetPosition()->mY;
+        sp0.mX = GetPosition()->mX;
+        sp0.mY = v5;
         v6 = gEnvEffectManage.AddEffect(0xa4);
         gEnvEffectManage.SetSlotPosition(0xa4, v6, &sp0);
         gEnvEffectManage.SetSlotDrawOrder(0xa4, v6, 0x845);
@@ -1327,8 +1327,8 @@ void CCapturePokemon::func_ov003_020f1a0c() {
 
 void CCapturePokemon::func_ov003_020f1c34() {
     for (s32 i = 0; i < 8; i++) {
-        s32 y = GetPosition()->mUnk_04 - (data_020c20bc_inline(0x40) << 0xc);
-        s32 x = GetPosition()->mUnk_00;
+        s32 y = GetPosition()->mY - (data_020c20bc_inline(0x40) << 0xc);
+        s32 x = GetPosition()->mX;
         mUnk_351c[i].mUnk_0c = x;
         mUnk_351c[i].mUnk_10 = y;
         mUnk_351c[i].mUnk_04 = 0x200;
@@ -1759,9 +1759,9 @@ BOOL CCapturePokemon::func_v30(s32 a1, Unkov003_020f26f4 *a2) {
             if (mUnk_21b == 0) {
                 func_v5(2, 0);
             }
-            Unk020031ac v2;
-            v2.mUnk_00 = a2->mUnk_00.mUnk_00 << 12;
-            v2.mUnk_04 = a2->mUnk_00.mUnk_02 << 12;
+            Vec2 v2;
+            v2.mX = a2->mUnk_00.mUnk_00 << 12;
+            v2.mY = a2->mUnk_00.mUnk_02 << 12;
             s32 v3 = a2->mUnk_00.mUnk_06;
             if (v3 == 0) {
                 v3 = 1;
@@ -1778,9 +1778,9 @@ BOOL CCapturePokemon::func_v30(s32 a1, Unkov003_020f26f4 *a2) {
             if (mUnk_21b == 0) {
                 func_v5(2, 0);
             }
-            Unk020031ac v4;
-            v4.mUnk_00 = a2->mUnk_00.mUnk_00 << 12;
-            v4.mUnk_04 = a2->mUnk_00.mUnk_02 << 12;
+            Vec2 v4;
+            v4.mX = a2->mUnk_00.mUnk_00 << 12;
+            v4.mY = a2->mUnk_00.mUnk_02 << 12;
             s32 v5 = a2->mUnk_00.mUnk_06;
             if (v5 == 0) {
                 v5 = 1;
@@ -1796,9 +1796,9 @@ BOOL CCapturePokemon::func_v30(s32 a1, Unkov003_020f26f4 *a2) {
             mUnk_6e4 = a2->mUnk_00.mUnk_06;
             SetFacingMode(1, 0);
             func_v5(2, 0);
-            Unk020031ac v6;
-            v6.mUnk_00 = a2->mUnk_00.mUnk_00 << 12;
-            v6.mUnk_04 = a2->mUnk_00.mUnk_02 << 12;
+            Vec2 v6;
+            v6.mX = a2->mUnk_00.mUnk_00 << 12;
+            v6.mY = a2->mUnk_00.mUnk_02 << 12;
             s32 v7 = a2->mUnk_00.mUnk_06;
             mMover.StartMoveByFrames(&v6, v7);
             mHeightMotion.StartJump(a2->mUnk_00.mUnk_04 << 12, v7, 0);
@@ -1887,9 +1887,9 @@ BOOL CCapturePokemon::func_v30(s32 a1, Unkov003_020f26f4 *a2) {
             return TRUE;
         case 18: {
             mUnk_702 = 11;
-            Unk020031ac v8;
-            v8.mUnk_00 = a2->mUnk_00.mUnk_00 << 12;
-            v8.mUnk_04 = a2->mUnk_00.mUnk_02 << 12;
+            Vec2 v8;
+            v8.mX = a2->mUnk_00.mUnk_00 << 12;
+            v8.mY = a2->mUnk_00.mUnk_02 << 12;
             mMover.StartMoveByFrames_inline();
             mMover.StartMoveByFrames(&v8, a2->mUnk_00.mUnk_06);
             mUnk_6e4 = a2->mUnk_00.mUnk_06;
@@ -1905,12 +1905,12 @@ BOOL CCapturePokemon::func_v30(s32 a1, Unkov003_020f26f4 *a2) {
             mUnk_6e4 = a2->mUnk_00.mUnk_06;
             func_ov003_020f1fe0(mUnk_6e8);
             mUnk_700 = 0;
-            Unk020031ac v9;
-            v9.mUnk_00 = a2->mUnk_00.mUnk_00 << 12;
-            v9.mUnk_04 = a2->mUnk_00.mUnk_02 << 12;
-            Unk020031ac *v10 = GetPosition();
-            s32 v11 = v9.mUnk_00 - v10->mUnk_00;
-            s32 v12 = v9.mUnk_04 - v10->mUnk_04;
+            Vec2 v9;
+            v9.mX = a2->mUnk_00.mUnk_00 << 12;
+            v9.mY = a2->mUnk_00.mUnk_02 << 12;
+            Vec2 *v10 = GetPosition();
+            s32 v11 = v9.mX - v10->mX;
+            s32 v12 = v9.mY - v10->mY;
             u16 v13 = 0;
             if (v11 != 0 || v12 != 0) {
                 v13 = FX_Atan2Idx(v12, v11);
@@ -1924,14 +1924,14 @@ BOOL CCapturePokemon::func_v30(s32 a1, Unkov003_020f26f4 *a2) {
         }
         case 19: {
             mUnk_702 = 11;
-            Unk020031ac v14;
-            v14.mUnk_00 = a2->mUnk_00.mUnk_00 << 12;
-            v14.mUnk_04 = a2->mUnk_00.mUnk_02 << 12;
+            Vec2 v14;
+            v14.mX = a2->mUnk_00.mUnk_00 << 12;
+            v14.mY = a2->mUnk_00.mUnk_02 << 12;
             mMover.StartMoveByFrames_inline();
-            Unk020031ac *v15 = GetPosition();
-            Unk020031ac v16;
-            v16.mUnk_00 = v15->mUnk_00 - v14.mUnk_00;
-            v16.mUnk_04 = v15->mUnk_04 - v14.mUnk_04;
+            Vec2 *v15 = GetPosition();
+            Vec2 v16;
+            v16.mX = v15->mX - v14.mX;
+            v16.mY = v15->mY - v14.mY;
             if (v16.LengthSquared() >= 0x1000) {
                 mMover.StartMoveByFrames(&v14, a2->mUnk_00.mUnk_06);
             }

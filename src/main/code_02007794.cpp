@@ -185,7 +185,7 @@ void MessagePrinter::Init(struct TextBox *box, s32 oamCount, s32 clearColor) {
     mIsInserting = FALSE;
 }
 
-void MessagePrinter::SetIcons(struct CG2DCell *cells, struct Unk020031ac *positions) {
+void MessagePrinter::SetIcons(struct CG2DCell *cells, struct Vec2 *positions) {
     mIconCells = cells;
     mIconPositions = positions;
 }
@@ -222,7 +222,7 @@ s32 MessagePrinter::UpdateMessage() {
     s32 state;
     s32 v3;
     s32 i;
-    struct Unk020031ac *position;
+    struct Vec2 *position;
     u32 y;
     s32(*sizes)[4];
     u8 *chars;
@@ -259,15 +259,15 @@ s32 MessagePrinter::UpdateMessage() {
             if (v3 < 3) {
                 for (i = 0; i < 4; i++) {
                     if (mIconCells[i].mSourceKind != CELL_SOURCE_NONE) {
-                        y = mIconPositions[i].mUnk_04;
+                        y = mIconPositions[i].mY;
                         if (y == mStartY + mBox->mY << 0xc) {
                             mIconCells[i].ClearCell();
                         } else {
                             y = (s32) y - 0x8000;
-                            v3 = mIconPositions[i].mUnk_00;
+                            v3 = mIconPositions[i].mX;
                             position = &mIconPositions[i];
-                            position->mUnk_00 = v3;
-                            position->mUnk_04 = y;
+                            position->mX = v3;
+                            position->mY = y;
                         }
                     }
                 }
@@ -462,9 +462,9 @@ BOOL MessagePrinter::ReadResetIntervalTag() {
 
 extern const u8 gMessageIconSpaces[];
 
-static inline void InsertIcon_inline(struct Unk020031ac *pos, s32 i, s32 x, s32 y) {
-    pos[i].mUnk_00 = x;
-    pos[i].mUnk_04 = y;
+static inline void InsertIcon_inline(struct Vec2 *pos, s32 i, s32 x, s32 y) {
+    pos[i].mX = x;
+    pos[i].mY = y;
 }
 
 BOOL MessagePrinter::InsertIcon() {

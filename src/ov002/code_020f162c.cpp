@@ -19,12 +19,12 @@
 #include "ov002/code_020f09e0.h"
 #include "ov002/code_020f22d8.h"
 
-inline s32 CFieldTargetObject::func_ov002_020f162c_in(Unk020031ac *p) {
+inline s32 CFieldTargetObject::func_ov002_020f162c_in(Vec2 *p) {
     s32 x0 = mUnk_838.mUnk_08.mUnk_00;
-    s32 x = p->mUnk_00;
+    s32 x = p->mX;
     if (x >= x0 && x < x0 + mUnk_838.mUnk_08.mUnk_08) {
         s32 y0 = mUnk_838.mUnk_08.mUnk_04;
-        s32 y = p->mUnk_04;
+        s32 y = p->mY;
         if (y >= y0 && y < y0 + mUnk_838.mUnk_08.mUnk_0c) {
             return 1;
         }
@@ -36,7 +36,7 @@ void CFieldTargetObjectClumbleFloor::func_v49(CFieldContext *a1, CCommuDataManag
     CFieldContext *p1 = a1;
     s32 v2;
     CFieldPlayer *v3;
-    Unk020031ac *v4;
+    Vec2 *v4;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -51,7 +51,7 @@ void CFieldTargetObjectClumbleFloor::func_v49(CFieldContext *a1, CCommuDataManag
     if (v3->mUnk_83c != 0 || v3->mUnk_840 == 0) {
         v4 = v3->GetPosition();
         v5 = mUnk_838.mUnk_08.mUnk_00;
-        v6 = v4->mUnk_00;
+        v6 = v4->mX;
         v9 = func_ov002_020f162c_in(v4);
         if (v9 != 0) {
             if (func_v38() == 0) {

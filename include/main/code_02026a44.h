@@ -71,7 +71,7 @@ struct Unk02026a44B {
 struct Unk0203d030B {
     /* 00 */ struct UnkU16x2 mUnk_00[3];
     /* 0c */ struct UnkS16x2 mUnk_0c[3];
-    /* 18 */ struct Unk020031ac mUnk_18;
+    /* 18 */ struct Vec2 mUnk_18;
 };
 
 struct Unk0203d030C {
@@ -185,7 +185,7 @@ class CEnvEffectPrimTri : public CEnvEffectBase {
 public:
     void ResetScrollDelayTimer();
     CEnvEffectPrimTri();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void Reset();
     virtual void Setup(void *a1);

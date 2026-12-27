@@ -404,7 +404,7 @@ void CMultiPlayQuestDictionaryScene::func_v24() {
 }
 
 void CMultiPlayQuestDictionaryScene::func_ov026_020d3334() {
-    struct Unk020031ac *v1;
+    struct Vec2 *v1;
 
     if (mUnk_23d0[mUnk_23cc] != mUnk_10.GetScrollSelectedIndex()) {
         mUnk_23d0[mUnk_23cc] = mUnk_10.GetScrollSelectedIndex();
@@ -417,9 +417,9 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3334() {
         return;
     }
     do {
-        func_ov026_020d2c14(v1->mUnk_00, v1->mUnk_04);
-        v1->mUnk_00 = -1;
-        v1->mUnk_04 = -1;
+        func_ov026_020d2c14(v1->mX, v1->mY);
+        v1->mX = -1;
+        v1->mY = -1;
         v1 = mUnk_10.GetScrollRowToRedraw();
     } while (v1);
 }

@@ -33,7 +33,7 @@
 #include "registers.h"
 #include "main/code_0202bfd0.h"
 
-const struct Unk0209bdb8 gPrimTriFadeOutRamp = {2, {0, 0}, 0x1000, -0x100, 0};
+const struct AlphaRampPreset gPrimTriFadeOutRamp = {2, {0, 0}, 0x1000, -0x100, 0};
 const u16 gTextureSizeShifts[7] = {3, 4, 5, 6, 7, 8, 0};
 
 static inline u16 func_02033348_inline(s32 a0) {
@@ -113,7 +113,7 @@ void CEnvEffectPrimTri::Setup(void *data) {
     material->mAlpha = setup->mUnk_1c;
     material->mPolygonFlags = 0;
     material->mColor = 0x7fff;
-    func_02030cc8(setup->mUnk_1c, &mUnk_148);
+    InitAlphaRampHold(setup->mUnk_1c, &mUnk_148);
     InitMaterial(&mMaterial);
     triangleCount = setup->mUnk_0c;
     width = mUnk_ec;
@@ -139,8 +139,8 @@ void CEnvEffectPrimTri::Setup(void *data) {
     mUnk_e8 = 0;
 }
 
-extern const struct Unk0209bdb8 gPrimTriFadeOutRamp;
-extern const struct Unk0209bdb8 gPrimTriStopRamp;
+extern const struct AlphaRampPreset gPrimTriFadeOutRamp;
+extern const struct AlphaRampPreset gPrimTriStopRamp;
 
 void CEnvEffectPrimTri::Release() {
     CEnvEffectBase::Release();
@@ -171,10 +171,10 @@ void CEnvEffectPrimTri::Update(u32 frameCount) {
             self->mUnk_e8 = 2;
             break;
         case 3:
-            func_02030d34(&gPrimTriStopRamp, &self->mUnk_148, self->mMaterial.mAlpha);
+            InitAlphaRampFromAlpha(&gPrimTriStopRamp, &self->mUnk_148, self->mMaterial.mAlpha);
             self->mUnk_e8 = 4;
         case 4:
-            if (self->mUnk_148.func_02030e3c(0) == 1) {
+            if (self->mUnk_148.Advance(0) == 1) {
                 self->mUnk_e8 = 2;
             } else {
                 self->mMaterial.mAlpha = self->mUnk_148.mAlpha;
@@ -187,17 +187,17 @@ void CEnvEffectPrimTri::Update(u32 frameCount) {
             break;
         case 6:
             if (self->mTimer != 0) {
-                self->mUnk_148.func_02030e3c(0);
+                self->mUnk_148.Advance(0);
                 self->mMaterial.mAlpha = self->mUnk_148.mAlpha;
                 self->BuildMaterial(&self->mMaterial);
                 self->mTimer = self->mTimer - 1;
             } else {
-                func_02030dc8(&gPrimTriFadeOutRamp, &self->mUnk_148);
+                InitAlphaRamp(&gPrimTriFadeOutRamp, &self->mUnk_148);
                 self->mUnk_e8 = 7;
             }
             break;
         case 7:
-            if (self->mUnk_148.func_02030e3c(0) == 1) {
+            if (self->mUnk_148.Advance(0) == 1) {
                 self->mUnk_e8 = 5;
                 self->CEnvEffectBase::SetVisible(FALSE, -1);
             } else {
@@ -349,24 +349,24 @@ s32 CEnvEffectPrimTri::GetTextureSizeShift(s32 sizeCode) {
     return gTextureSizeShifts[sizeCode];
 }
 
-extern const struct Unk0209bdb8 gPrimTriFadeInRamp;
+extern const struct AlphaRampPreset gPrimTriFadeInRamp;
 
 void CEnvEffectPrimTri::FadeIn(s32 holdFrames) {
     CEnvEffectPrimTri *self = this;
     if (self->mUnk_e8 != 5) {
         return;
     }
-    func_02030dc8(&gPrimTriFadeInRamp, &self->mUnk_148);
+    InitAlphaRamp(&gPrimTriFadeInRamp, &self->mUnk_148);
     self->CEnvEffectBase::SetVisible(TRUE, -1);
     self->mTimer = holdFrames;
     self->mUnk_e8 = 6;
 }
 
-s32 CEnvEffectPrimTri::func_v2(s32 depth, struct Unk020031ac *camera) {
+s32 CEnvEffectPrimTri::func_v2(s32 depth, struct Vec2 *camera) {
     CEnvEffectBase::func_v2(depth, camera);
 }
 
-const struct Unk0209bdb8 gPrimTriStopRamp = {2, {0, 0}, 0x1000, -16, 0};
-const struct Unk0209bdb8 gPrimTriFadeInRamp = {1, {0, 0}, 0, 0x400, 0x1000};
+const struct AlphaRampPreset gPrimTriStopRamp = {2, {0, 0}, 0x1000, -16, 0};
+const struct AlphaRampPreset gPrimTriFadeInRamp = {1, {0, 0}, 0, 0x400, 0x1000};
 
 typedef s32 (*FN)(...);

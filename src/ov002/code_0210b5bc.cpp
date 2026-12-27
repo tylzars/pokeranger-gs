@@ -111,14 +111,14 @@ CCommuPlayer::CCommuPlayer() {
 }
 
 void CCommuPlayer::func_v2(s32 a1) {
-    Unk020031ac *v1;
+    Vec2 *v1;
 
     func_ov002_02100188(a1);
     if (!mEnabled) {
         return;
     }
     v1 = GetPosition();
-    mUnk_1248.func_v9(*(Unk020031ac *) &v1->mUnk_00);
+    mUnk_1248.func_v9(*(Vec2 *) &v1->mX);
     mUnk_1248.func_v5(a1);
 }
 
@@ -200,7 +200,7 @@ s32 CCommuPlayer::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     return 0;
 }
 
-void CCommuPlayer::StartMoveBySpeed(struct Unk020031ac *param_1, s32 a2) {
+void CCommuPlayer::StartMoveBySpeed(struct Vec2 *param_1, s32 a2) {
     CCommuPlayer *a0 = this;
     a0->mMover.StartMoveBySpeed(param_1, a2);
     a0->func_v5(2, 0);

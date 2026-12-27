@@ -67,14 +67,14 @@ void Unkov003_0211617c::func_ov003_0211621c() {
 void Unkov003_0211617c::func_ov003_02116228(CSkyContext *a1) {
     s32 v2;
     struct Unkov003_0211644c *v4;
-    struct Unk020031ac sp0;
+    struct Vec2 sp0;
 
     if (!mUnk_04) {
         return;
     }
     Vec3 sp8 = a1->mUnk_18.mUnk_280;
-    sp0.mUnk_00 = sp8.x;
-    sp0.mUnk_04 = sp8.z;
+    sp0.mX = sp8.x;
+    sp0.mY = sp8.z;
     for (v2 = 0; v2 < mUnk_00; v2++) {
         v4 = &mUnk_04[v2];
         if (v4->mUnk_10 != 0 && v4->func_ov003_0211644c(a1, &sp0) == 1) {
@@ -83,7 +83,7 @@ void Unkov003_0211617c::func_ov003_02116228(CSkyContext *a1) {
     }
 }
 
-s32 Unkov003_0211617c::func_ov003_021162cc(s32 a1, Unk020f4380 a2, s32 a3, s32 a4) {
+s32 Unkov003_0211617c::func_ov003_021162cc(s32 a1, RectS32 a2, s32 a3, s32 a4) {
     if (a1 >= mUnk_00) {
         return -1;
     }
@@ -108,10 +108,10 @@ s32 Unkov003_0211617c::func_ov003_021163c4(s32 a1, s32 a2, s32 a3) {
 }
 
 Unkov003_0211644c::Unkov003_0211644c() {
-    Unk020f4380 *v1;
-    struct Unk020f4380 b0;
+    RectS32 *v1;
+    struct RectS32 b0;
 
-    v1 = (Unk020f4380 *) (s32) &b0;
+    v1 = (RectS32 *) (s32) &b0;
     v1->x = 0;
     v1->y = 0;
     v1->w = 0;

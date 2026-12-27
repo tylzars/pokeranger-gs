@@ -9,10 +9,10 @@ struct Unkov003_02126564 {
     /* 08 */ struct ActorAnim mUnk_08[8];
 };
 
-struct Unk020031ac;
+struct Vec2;
 struct Unkov003_02126550 {
     void func_ov003_0211671c();
-    void func_ov003_02116774(s32 a1, s32 a2, s32 a3, s32 a4, Unk020031ac a5);
+    void func_ov003_02116774(s32 a1, s32 a2, s32 a3, s32 a4, Vec2 a5);
     Unkov003_02126550() {}
 
     /* 000 */ s32 mUnk_00;

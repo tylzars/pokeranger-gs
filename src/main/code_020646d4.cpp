@@ -87,15 +87,15 @@ s32 func_02064628(void) {
     return 0;
 }
 
-s32 func_02064640(struct Unk020031ac *a0) {
+s32 func_02064640(struct Vec2 *a0) {
     s32 v1;
     CTutorialObject *v2;
-    struct Unk020031ac sp0;
+    struct Vec2 sp0;
 
-    v1 = a0->mUnk_04 << 0xc;
-    sp0.mUnk_00 = a0->mUnk_00 << 0xc;
+    v1 = a0->mY << 0xc;
+    sp0.mX = a0->mX << 0xc;
     v2 = data_020c15a8.mUnk_14;
-    sp0.mUnk_04 = v1;
+    sp0.mY = v1;
     v2->SetPosition(&sp0);
     return 0;
 }
@@ -104,11 +104,11 @@ s32 func_02064684(struct UnkS32x3 *a0) {
     s32 v1;
     s32 v2;
     CTutorialObject *v3;
-    struct Unk020031ac b0;
+    struct Vec2 b0;
 
     v1 = a0->mUnk_04 << 0xc;
-    b0.mUnk_00 = a0->mUnk_00 << 0xc;
-    b0.mUnk_04 = v1;
+    b0.mX = a0->mUnk_00 << 0xc;
+    b0.mY = v1;
     v2 = a0->mUnk_08;
     v3 = func_020645c8(0);
     v3->mMover.StartMoveByFrames((&b0), v2);
@@ -120,11 +120,11 @@ s32 func_020646d4(struct UnkS32x3 *a0) {
     s32 v1;
     s32 v2;
     CTutorialObject *v3;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     v1 = a0->mUnk_04 << 0xc;
-    sp0.mUnk_00 = a0->mUnk_00 << 0xc;
-    sp0.mUnk_04 = v1;
+    sp0.mX = a0->mUnk_00 << 0xc;
+    sp0.mY = v1;
     v2 = a0->mUnk_08;
     v3 = func_020645c8(0);
     v3->StartMoveBySpeed(&sp0, v2);
@@ -135,11 +135,11 @@ s32 func_020646d4(struct UnkS32x3 *a0) {
 s32 func_02064728(struct UnkS32x4 *a0) {
     s32 v1;
     s32 v3;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     v1 = a0->mUnk_00;
-    sp0.mUnk_04 = a0->mUnk_04 << 0xc;
-    sp0.mUnk_00 = (v1 << 0xc);
+    sp0.mY = a0->mUnk_04 << 0xc;
+    sp0.mX = (v1 << 0xc);
     s32 v2 = a0->mUnk_0c;
     ((func_020645c8(0)))->func_02064068(&sp0, (v3 = a0->mUnk_08 << 0xc), v2);
     return 0;
@@ -202,12 +202,12 @@ s32 func_02064890(s32 *a0) {
     return 0;
 }
 
-s32 func_020648b4(struct Unk020031ac *a0) {
+s32 func_020648b4(struct Vec2 *a0) {
     s32 v1;
     CTutorialObject *v2;
 
-    v1 = a0->mUnk_04;
-    v2 = func_020645c8(a0->mUnk_00);
+    v1 = a0->mY;
+    v2 = func_020645c8(a0->mX);
     if (v2) {
         v2->func_v5(v1, 0);
     }
@@ -232,12 +232,12 @@ s32 func_02064910(struct UnkS32x3 *a0) {
     s32 v1;
     s32 v2;
     CTutorialObject *v3;
-    Unk020031ac b0;
+    Vec2 b0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;
-    b0.mUnk_00 = a0->mUnk_04 << 0xc;
-    b0.mUnk_04 = v2;
+    b0.mX = a0->mUnk_04 << 0xc;
+    b0.mY = v2;
     v3 = func_020645c8(v1);
     if (v3) {
         v3->SetPosition(&b0);
@@ -250,12 +250,12 @@ s32 func_02064954(struct UnkS32x4 *a0) {
     s32 v2;
     s32 v3;
     CTutorialObject *v4;
-    struct Unk020031ac b0;
+    struct Vec2 b0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;
-    b0.mUnk_00 = a0->mUnk_04 << 0xc;
-    b0.mUnk_04 = v2;
+    b0.mX = a0->mUnk_04 << 0xc;
+    b0.mY = v2;
     v3 = a0->mUnk_0c;
     v4 = func_020645c8(v1);
     if (v4) {
@@ -270,12 +270,12 @@ s32 func_020649ac(struct UnkS32x4 *a0) {
     s32 v2;
     s32 v3;
     CTutorialObject *v4;
-    Unk020031ac sp0;
+    Vec2 sp0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;
-    sp0.mUnk_00 = a0->mUnk_04 << 0xc;
-    sp0.mUnk_04 = v2;
+    sp0.mX = a0->mUnk_04 << 0xc;
+    sp0.mY = v2;
     v3 = a0->mUnk_0c;
     v4 = func_020645c8(v1);
     if (v4) {
@@ -290,7 +290,7 @@ s32 func_02064a08(struct UnkS32x5 *a0) {
     s32 v2;
     s32 v4;
     CTutorialObject *v5;
-    Unk020031ac sp0;
+    Vec2 sp0;
     s32 t0;
     s32 t1;
 
@@ -298,8 +298,8 @@ s32 func_02064a08(struct UnkS32x5 *a0) {
     v1 = a0->mUnk_00;
     t0 = a0->mUnk_08 << 0xc;
     t1 = v2;
-    sp0.mUnk_00 = t1;
-    sp0.mUnk_04 = t0;
+    sp0.mX = t1;
+    sp0.mY = t0;
     s32 v3 = a0->mUnk_10;
     v4 = a0->mUnk_0c << 0xc;
     v5 = (func_020645c8(v1));
@@ -330,12 +330,12 @@ s32 func_02064a98(s32 *a0) {
     return v1->IsMoving();
 }
 
-s32 func_02064ac0(struct Unk020031ac *a0) {
+s32 func_02064ac0(struct Vec2 *a0) {
     u16 v1;
     class CActor *v2;
 
-    v1 = a0->mUnk_04;
-    v2 = func_020645c8(a0->mUnk_00);
+    v1 = a0->mY;
+    v2 = func_020645c8(a0->mX);
     if (v2 != 0) {
         v2->SetFacingAngle(v1);
     }
@@ -389,12 +389,12 @@ s32 func_02064bd0(s32 *a0) {
     return 0;
 }
 
-s32 func_02064bf4(struct Unk020031ac *a0) {
+s32 func_02064bf4(struct Vec2 *a0) {
     s32 v1;
     CTutorialObject *v2;
 
-    v1 = a0->mUnk_04;
-    v2 = func_020645c8(a0->mUnk_00);
+    v1 = a0->mY;
+    v2 = func_020645c8(a0->mX);
     if (v2 != 0) {
         v2->func_02064434(v1, 0x1000);
     }
@@ -439,8 +439,8 @@ void func_02064c98(struct UnkS32x5 *a0) {
     func_02064a08(a0);
 }
 
-s32 func_02064ca4(struct Unk020031ac *a0) {
-    gMessageWindow.SetName(a0->mUnk_00, a0->mUnk_04);
+s32 func_02064ca4(struct Vec2 *a0) {
+    gMessageWindow.SetName(a0->mX, a0->mY);
     return 0;
 }
 

@@ -13,7 +13,7 @@ struct CommandListBuffer;
 #include "code_02072fbc.h"
 
 struct Unk0200beb4;
-struct Unk020031ac;
+struct Vec2;
 struct Unk02013568Y;
 struct Unk020136c4;
 

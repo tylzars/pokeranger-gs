@@ -118,7 +118,7 @@ void CTutorialObject::func_v3() {
     if ((v1 & 0x20) == 0) {
         return;
     }
-    struct Unk020031ac sp0 = *GetPosition();
+    struct Vec2 sp0 = *GetPosition();
     DrawOamsToOamBuffer(&this->CG2DCell::mFiles, GetObjCharVramMode(), gScreenOamBuffers, &sp0);
 }
 
@@ -161,8 +161,8 @@ void CTutorialObject::func_02063f00() {
     v14 += MUL_FIXED12_ROUNDED(v10, v7) + MUL_FIXED12_ROUNDED(v11, v8);
     v15 += MUL_FIXED12_ROUNDED(v12, v7) + MUL_FIXED12_ROUNDED(v13, v8);
     mMover.mMoveKind = MOVER_KIND_INSTANT;
-    mMover.mGoal.mUnk_00 = v14;
-    mMover.mGoal.mUnk_04 = v15;
+    mMover.mGoal.mX = v14;
+    mMover.mGoal.mY = v15;
     v16 = mUnk_284;
     if (mUnk_280 >= v16) {
         mUnk_280 = v16;
@@ -170,35 +170,35 @@ void CTutorialObject::func_02063f00() {
     }
 }
 
-void CTutorialObject::func_02064068(struct Unk020031ac *a1, s32 a2, s32 a3) {
+void CTutorialObject::func_02064068(struct Vec2 *a1, s32 a2, s32 a3) {
     s32 v2;
-    Unk020031ac *v3;
+    Vec2 *v3;
     s32 v4;
     s32 v5;
 
-    s32 v1 = a1->mUnk_04 - GetPosition()->mUnk_04;
-    v2 = a1->mUnk_00 - GetPosition()->mUnk_00;
-    mUnk_268 = GetPosition()->mUnk_00 + (v2 >> 1);
-    mUnk_26c = GetPosition()->mUnk_04 + (v1 >> 1);
+    s32 v1 = a1->mY - GetPosition()->mY;
+    v2 = a1->mX - GetPosition()->mX;
+    mUnk_268 = GetPosition()->mX + (v2 >> 1);
+    mUnk_26c = GetPosition()->mY + (v1 >> 1);
     mUnk_278 = -ComputeApproxLength(v2, v1) >> 1;
     mUnk_27c = -a2;
-    mUnk_270 = a1->mUnk_00;
-    mUnk_274 = a1->mUnk_04;
+    mUnk_270 = a1->mX;
+    mUnk_274 = a1->mY;
     mUnk_284 = a3;
     mUnk_280 = 0;
     mUnk_25c = 3;
     v3 = GetPosition();
-    v5 = v3->mUnk_04;
-    v4 = v3->mUnk_00;
+    v5 = v3->mY;
+    v4 = v3->mX;
     mMover.mMoveKind = MOVER_KIND_INSTANT;
-    mMover.mGoal.mUnk_00 = v4;
-    mMover.mGoal.mUnk_04 = v5;
+    mMover.mGoal.mX = v4;
+    mMover.mGoal.mY = v5;
 }
 
 static inline void SetTarget(CTutorialObject *a0, s32 x, s32 y) {
     a0->mMover.mMoveKind = MOVER_KIND_INSTANT;
-    a0->mMover.mGoal.mUnk_00 = x;
-    a0->mMover.mGoal.mUnk_04 = y;
+    a0->mMover.mGoal.mX = x;
+    a0->mMover.mGoal.mY = y;
 }
 
 static inline s32 SinIdx(u16 angle) {
@@ -224,8 +224,8 @@ void CTutorialObject::func_02064154() {
 void CTutorialObject::func_02064210(s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     s32 v2;
-    Unk020031ac *v3;
-    Unk020031ac *v6;
+    Vec2 *v3;
+    Vec2 *v6;
 
     mUnk_278 = a1;
     mUnk_2b0 = a2;
@@ -235,14 +235,14 @@ void CTutorialObject::func_02064210(s32 a1, s32 a2, s32 a3, s32 a4) {
     v1 = ((u16) a2 >> 4) << 1;
     v2 = mUnk_278;
     v3 = GetPosition();
-    Unk020031ac pos;
-    pos.mUnk_04 = v3->mUnk_04 - FX_Mul(FX_SinCosTable_[v1], v2);
-    pos.mUnk_00 = v3->mUnk_00 - FX_Mul(FX_SinCosTable_[v1 + 1], v2);
-    mUnk_268 = pos.mUnk_00;
-    mUnk_26c = pos.mUnk_04;
+    Vec2 pos;
+    pos.mY = v3->mY - FX_Mul(FX_SinCosTable_[v1], v2);
+    pos.mX = v3->mX - FX_Mul(FX_SinCosTable_[v1 + 1], v2);
+    mUnk_268 = pos.mX;
+    mUnk_26c = pos.mY;
     mUnk_25c = 4;
     v6 = GetPosition();
-    SetTarget(this, v6->mUnk_00, v6->mUnk_04);
+    SetTarget(this, v6->mX, v6->mY);
 }
 
 void CTutorialObject::func_020642e0(s32 a1, s32 a2) {

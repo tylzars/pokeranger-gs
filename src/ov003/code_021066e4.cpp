@@ -312,13 +312,13 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
             }
             break;
         case 9: {
-            struct Unk020031ac v;
+            struct Vec2 v;
 
             func_ov003_021075b4();
             p = &mUnk_2c;
-            s32 v1 = p->GetPosition()->mUnk_04;
-            v.mUnk_00 = 0x80000;
-            v.mUnk_04 = v1;
+            s32 v1 = p->GetPosition()->mY;
+            v.mX = 0x80000;
+            v.mY = v1;
             mUnk_2c.func_ov003_02115eac(&v, 10, 1);
             gSoundManager.StartSeqArc(0x164);
             a->mUnk_df4.func_ov003_02112b74(4);
@@ -334,13 +334,13 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
             break;
         case 14:
             if (mUnk_1c >= 60) {
-                struct Unk020031ac v;
+                struct Vec2 v;
 
                 CActorManage::GetActor(1)->Enable();
                 func_ov003_02106bbc_inline(1)->func_ov003_0210b998(0x1000, 10);
                 p = &mUnk_2c;
-                v.mUnk_04 = p->GetPosition()->mUnk_04;
-                v.mUnk_00 = -0x80000;
+                v.mY = p->GetPosition()->mY;
+                v.mX = -0x80000;
                 mUnk_2c.func_ov003_02115eac(&v, 10, 1);
                 gSoundManager.StartStream(0x21a, 64);
                 mUnk_18 = 10;
@@ -461,7 +461,7 @@ void CSkyCaptureBeforeState::func_ov003_02107494(CSkyContext *a1) {
         CSkyCapturePokemon *pokemon = new CSkyCapturePokemon;
         CCapturePokemonNormalState *state = new CCapturePokemonNormalState;
         context->func_ov003_020f3968(i, num, &sp8, state, pokemon);
-        pokemon->SetPosition((Unk020031ac *) &entry->mCellBankIndex);
+        pokemon->SetPosition((Vec2 *) &entry->mCellBankIndex);
         CActor *found = a1->mUnk_e58->FindActor(entry->mId | 0x10000000);
         if (found) {
             pokemon->SetFacingAngle(found->mFacingAngle);
@@ -550,16 +550,16 @@ void CSkyObjMessage::Enable() {
 
 s32 CSkyCaptureBeforeState::func_ov003_02107998() {
     s32 r = 1;
-    Unk020031ac *src = CActorManage::GetActor(2)->GetPosition();
-    Unk020031ac p;
-    p.mUnk_00 = src->mUnk_00;
-    p.mUnk_04 = src->mUnk_04 - mUnk_27c;
+    Vec2 *src = CActorManage::GetActor(2)->GetPosition();
+    Vec2 p;
+    p.mX = src->mX;
+    p.mY = src->mY - mUnk_27c;
     mUnk_27c -= 0x2e1;
-    if (p.mUnk_04 <= 0x40000) {
-        p.mUnk_04 = 0x40000;
+    if (p.mY <= 0x40000) {
+        p.mY = 0x40000;
         r = 0;
     }
-    CActorManage::GetActor(2)->SetPositionXY(*(volatile s32 *) &p.mUnk_00, p.mUnk_04);
+    CActorManage::GetActor(2)->SetPositionXY(*(volatile s32 *) &p.mX, p.mY);
     return r;
 }
 

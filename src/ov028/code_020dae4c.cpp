@@ -126,7 +126,7 @@ void CDemoCloud::func_v5() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CDemoCloud::func_v2(s32 a1, Unk020031ac *a2) {
+s32 CDemoCloud::func_v2(s32 a1, Vec2 *a2) {
     G3_RestoreMtx(0);
     G3_Translate(0x80, 0x50, a1 + 1);
     G3_RotZ(SIN_OF_ANGLE(DEG_TO_ANGLE(340 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(340 << 12)));

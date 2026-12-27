@@ -91,9 +91,9 @@ void CSkyActor::func_v3() {
         mDrawImp.func_ov003_0210a200_inline(f);
     }
     s32 m[4];
-    s32 g = mUnk_200 + mAnimPlayer.mOffset.mUnk_00;
-    s32 h = mUnk_204 + mAnimPlayer.mOffset.mUnk_04 - mAnimPlayer.mHeight -
-            (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
+    s32 g = mUnk_200 + mAnimPlayer.mOffset.mX;
+    s32 h =
+        mUnk_204 + mAnimPlayer.mOffset.mY - mAnimPlayer.mHeight - (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
     func_02070dfc(m, FX_SinCosTable_[((u16) f >> 4) * 2], FX_SinCosTable_[((u16) f >> 4) * 2 + 1]);
     s32 i;
     s32 j;
@@ -104,8 +104,8 @@ void CSkyActor::func_v3() {
         i = MUL_FIXED12_ROUNDED(g, mUnk_214);
         j = MUL_FIXED12_ROUNDED(h, mUnk_214);
     }
-    s32 k = (mMover.mPosition.mUnk_00 + MUL_FIXED12_ROUNDED(m[0], i) + MUL_FIXED12_ROUNDED(m[2], j)) >> 0xc;
-    s32 l = (mMover.mPosition.mUnk_04 + MUL_FIXED12_ROUNDED(m[1], i) + MUL_FIXED12_ROUNDED(m[3], j)) >> 0xc;
+    s32 k = (mMover.mPosition.mX + MUL_FIXED12_ROUNDED(m[0], i) + MUL_FIXED12_ROUNDED(m[2], j)) >> 0xc;
+    s32 l = (mMover.mPosition.mY + MUL_FIXED12_ROUNDED(m[1], i) + MUL_FIXED12_ROUNDED(m[3], j)) >> 0xc;
     mDrawImp.UpdateDrawParams(k, l, CActor::GetSortKey(), c, d, 1);
     if ((mUnk_1e8 & 1) != 0 && mUnk_1d8 != 0) {
         mUnk_1d8->func_ov003_021007a8(&mUnk_1dc, &k, &l);
@@ -157,11 +157,11 @@ s32 CSkyActor::func_ov003_0210a67c(Vec3 *a1) {
 }
 
 void CSkyActor::func_ov003_0210a6ac(s32 a1, s32 a2) {
-    Unk020031ac *v1;
+    Vec2 *v1;
 
     v1 = GetPosition();
-    mUnk_1ec = v1->mUnk_00;
-    mUnk_1f0 = v1->mUnk_04;
+    mUnk_1ec = v1->mX;
+    mUnk_1f0 = v1->mY;
     mUnk_1ec = mUnk_1ec + a1;
     mUnk_1f0 = mUnk_1f0 + (a2 + (mHeightMotion.mBaseHeight + mHeightMotion.mOffset));
 }
@@ -174,7 +174,7 @@ void CSkyActor::func_ov003_0210a704() {
     SetPositionXY(sp4 << 0xc, sp0 << 0xc);
 }
 
-void CSkyActor::func_ov003_0210a74c(Unk020031ac *a1, Unk020031ac *a2) {
+void CSkyActor::func_ov003_0210a74c(Vec2 *a1, Vec2 *a2) {
     s32 v12;
     s32 v11;
     s32 v10;
@@ -194,19 +194,18 @@ void CSkyActor::func_ov003_0210a74c(Unk020031ac *a1, Unk020031ac *a2) {
         v2 -= v1->mUnk_58.z;
     }
     func_02070dfc(&sp8, FX_SinCosTable_[(u16) v2 >> 4 << 1], FX_SinCosTable_[((u16) v2 >> 4 << 1) + 1]);
-    v6 = mUnk_200 + mAnimPlayer.mOffset.mUnk_00;
-    v7 = mUnk_204 + mAnimPlayer.mOffset.mUnk_04 - mAnimPlayer.mHeight -
-         (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
-    v6 += a1->mUnk_00;
-    v7 += a1->mUnk_04;
+    v6 = mUnk_200 + mAnimPlayer.mOffset.mX;
+    v7 = mUnk_204 + mAnimPlayer.mOffset.mY - mAnimPlayer.mHeight - (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
+    v6 += a1->mX;
+    v7 += a1->mY;
     if ((mUnk_1e8 & 1) != 0 && mUnk_1d8) {
         mUnk_1d8->func_ov003_021007a8(&mUnk_1dc, &sp4, &sp0);
-        a2->mUnk_00 = sp4 << 0xc;
-        a2->mUnk_04 = sp0 << 0xc;
+        a2->mX = sp4 << 0xc;
+        a2->mY = sp0 << 0xc;
         v8 = func_ov003_0210a634(&mUnk_1dc);
     } else {
-        a2->mUnk_00 = mMover.mPosition.mUnk_00;
-        a2->mUnk_04 = mMover.mPosition.mUnk_04;
+        a2->mX = mMover.mPosition.mX;
+        a2->mY = mMover.mPosition.mY;
         v8 = mUnk_214;
     }
     if (v8 != 0x1000) {
@@ -215,10 +214,10 @@ void CSkyActor::func_ov003_0210a74c(Unk020031ac *a1, Unk020031ac *a2) {
     }
     v9 = sp8.mUnk_00;
     v10 = sp8.mUnk_08;
-    a2->mUnk_00 = a2->mUnk_00 + (FX_Mul(v9, v6) + FX_Mul(v10, v7));
+    a2->mX = a2->mX + (FX_Mul(v9, v6) + FX_Mul(v10, v7));
     v11 = sp8.mUnk_04;
     v12 = sp8.mUnk_0c;
-    a2->mUnk_04 = a2->mUnk_04 + (FX_Mul(v11, v6) + FX_Mul(v12, v7));
+    a2->mY = a2->mY + (FX_Mul(v11, v6) + FX_Mul(v12, v7));
 }
 
 void CSkyActor::func_ov003_0210a90c(CActorDataManage *a1, s32 a2, s32 a3, s32 a4) {
@@ -237,7 +236,7 @@ void CSkyActor::CDrawPers::func_ov003_0210a974(s32 a1, s32 a2, s32 a3, s32 a4, C
     mUnk_18 = a5;
 }
 
-s32 CSkyActor::CDrawPers::func_v2(s32 a1, Unk020031ac *a2) {
+s32 CSkyActor::CDrawPers::func_v2(s32 a1, Vec2 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;

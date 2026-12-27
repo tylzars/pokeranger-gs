@@ -711,7 +711,7 @@ void CLargeBmpMapBase::ScrollTo(s32 x, s32 y) {
     }
 }
 
-s32 CLargeBmpMapBase::func_v2(s32 depth, struct Unk020031ac *view) {
+s32 CLargeBmpMapBase::func_v2(s32 depth, struct Vec2 *view) {
     s32 index;
     s32 layer;
     struct LargeBmpMapObject *object;
@@ -897,11 +897,11 @@ void CLargeBmpMapBase::ScrollToCenter(s32 unused, s32 x, s32 y) {
     ScrollTo(x - ((u32) mViewWidth >> 1), y - ((u32) mViewHeight >> 1));
 }
 
-void CLargeBmpMapBase::AddDrawablesAt(struct Unk020031ac *center) {
-    Unk020031ac topLeft = *center;
-    topLeft.mUnk_00 -= ((u32) mViewWidth >> 1 << 0xc);
-    topLeft.mUnk_04 -= ((u32) mViewHeight >> 1 << 0xc);
-    AddDrawables(topLeft.mUnk_00 >> 0xc, topLeft.mUnk_04 >> 0xc, topLeft.mUnk_04);
+void CLargeBmpMapBase::AddDrawablesAt(struct Vec2 *center) {
+    Vec2 topLeft = *center;
+    topLeft.mX -= ((u32) mViewWidth >> 1 << 0xc);
+    topLeft.mY -= ((u32) mViewHeight >> 1 << 0xc);
+    AddDrawables(topLeft.mX >> 0xc, topLeft.mY >> 0xc, topLeft.mY);
 }
 
 void CLargeBmpMapBase::AddDrawables(s32 x, s32 y, s32 unused) {
@@ -968,7 +968,7 @@ void CLargeBmpMapLayerPlane::ReleaseBuffers() {
     mTileList = NULL;
 }
 
-s32 CLargeBmpMapLayerPlane::func_v2(s32 depth, struct Unk020031ac *position) {
+s32 CLargeBmpMapLayerPlane::func_v2(s32 depth, struct Vec2 *position) {
     struct LargeBmpMapView *view = (struct LargeBmpMapView *) position;
     MtxFx43 *moveMtx;
     MtxFx43 *rotateMtx;
@@ -977,9 +977,9 @@ s32 CLargeBmpMapLayerPlane::func_v2(s32 depth, struct Unk020031ac *position) {
     MtxFx43 *scaleMtx;
     MtxFx43 rotation;
 
-    Unk020031ac offset = *position;
-    offset.mUnk_00 -= 0x80000;
-    offset.mUnk_04 -= 0x60000;
+    Vec2 offset = *position;
+    offset.mX -= 0x80000;
+    offset.mY -= 0x60000;
     MTX_Identity43_(&mMatrix);
     if (view->mIsRotated != 0) {
         MTX_RotZ43_(&rotation, view->mSin, view->mCos);
@@ -988,12 +988,12 @@ s32 CLargeBmpMapLayerPlane::func_v2(s32 depth, struct Unk020031ac *position) {
         rotateMtx = &mMatrix;
         MTX_Concat43(&rotation, rotateMtx, rotateMtx);
         offsetMtx = &mMatrix;
-        TranslateApplyMatrix4x3(offsetMtx, offsetMtx, -((offset.mUnk_00 >> 0xc) % mViewWidth + 0x80 << 0xc),
-                                -((offset.mUnk_04 >> 0xc) % mViewHeight + 0x60 << 0xc), depth + 1);
+        TranslateApplyMatrix4x3(offsetMtx, offsetMtx, -((offset.mX >> 0xc) % mViewWidth + 0x80 << 0xc),
+                                -((offset.mY >> 0xc) % mViewHeight + 0x60 << 0xc), depth + 1);
     } else {
         flatMtx = &mMatrix;
-        TranslateApplyMatrix4x3(flatMtx, flatMtx, -((offset.mUnk_00 >> 0xc) % mViewWidth << 0xc),
-                                -((offset.mUnk_04 >> 0xc) % mViewHeight << 0xc), depth + 1);
+        TranslateApplyMatrix4x3(flatMtx, flatMtx, -((offset.mX >> 0xc) % mViewWidth << 0xc),
+                                -((offset.mY >> 0xc) % mViewHeight << 0xc), depth + 1);
     }
     scaleMtx = &mMatrix;
     MTX_ScaleApply43(scaleMtx, scaleMtx, 0x1000000, 0x1000000, 0x1000);
@@ -1120,18 +1120,18 @@ void CLargeBmpMapLayerObjects::AddObject(struct LargeBmpMapObject *object, s32 l
     }
 }
 
-s32 CLargeBmpMapLayerObjects::func_v2(s32 depth, struct Unk020031ac *position) {
+s32 CLargeBmpMapLayerObjects::func_v2(s32 depth, struct Vec2 *position) {
     struct LargeBmpMapView *view = (struct LargeBmpMapView *) position;
     s16 left;
     s16 top;
     struct LargeBmpMapObject *object;
 
     mDepth = depth + 1;
-    struct Unk020031ac offset = *(struct Unk020031ac *) view;
-    offset.mUnk_00 -= 0x80000;
-    offset.mUnk_04 -= 0x60000;
-    mScreenX = offset.mUnk_00 >> 12;
-    mScreenY = offset.mUnk_04 >> 12;
+    struct Vec2 offset = *(struct Vec2 *) view;
+    offset.mX -= 0x80000;
+    offset.mY -= 0x60000;
+    mScreenX = offset.mX >> 12;
+    mScreenY = offset.mY >> 12;
     G3_MtxMode(1);
     G3_PushMtx();
     G3_Identity();
@@ -1142,10 +1142,10 @@ s32 CLargeBmpMapLayerObjects::func_v2(s32 depth, struct Unk020031ac *position) {
     G3_Translate(-0x80000, -0x60000, 0);
     G3_Scale(0x1000000, 0x1000000, 0x1000);
     G3_Color(0x7fff);
-    offset.mUnk_00 = view->mX - (((u32) mViewWidth >> 1) << 12);
-    offset.mUnk_04 = view->mY - (((u32) mViewHeight >> 1) << 12);
-    left = offset.mUnk_00 >> 12;
-    top = offset.mUnk_04 >> 12;
+    offset.mX = view->mX - (((u32) mViewWidth >> 1) << 12);
+    offset.mY = view->mY - (((u32) mViewHeight >> 1) << 12);
+    left = offset.mX >> 12;
+    top = offset.mY >> 12;
     object = mFirstObject;
     if (object) {
         do {

@@ -67,18 +67,18 @@ void CCaptureCircle::func_ov003_020e7300() {
     s32 x1;
     s32 y0;
     s32 y1;
-    x0 = x1 = obj->mUnk_10[0].mUnk_00.mUnk_00;
-    y0 = y1 = obj->mUnk_10[0].mUnk_00.mUnk_04;
+    x0 = x1 = obj->mUnk_10[0].mUnk_00.mX;
+    y0 = y1 = obj->mUnk_10[0].mUnk_00.mY;
     for (u32 i = 1; i < obj->mUnk_18; i++) {
-        if (x0 > obj->mUnk_10[i].mUnk_00.mUnk_00) {
-            x0 = obj->mUnk_10[i].mUnk_00.mUnk_00;
-        } else if (x1 < obj->mUnk_10[i].mUnk_00.mUnk_00) {
-            x1 = obj->mUnk_10[i].mUnk_00.mUnk_00;
+        if (x0 > obj->mUnk_10[i].mUnk_00.mX) {
+            x0 = obj->mUnk_10[i].mUnk_00.mX;
+        } else if (x1 < obj->mUnk_10[i].mUnk_00.mX) {
+            x1 = obj->mUnk_10[i].mUnk_00.mX;
         }
-        if (y0 > obj->mUnk_10[i].mUnk_00.mUnk_04) {
-            y0 = obj->mUnk_10[i].mUnk_00.mUnk_04;
-        } else if (y1 < obj->mUnk_10[i].mUnk_00.mUnk_04) {
-            y1 = obj->mUnk_10[i].mUnk_00.mUnk_04;
+        if (y0 > obj->mUnk_10[i].mUnk_00.mY) {
+            y0 = obj->mUnk_10[i].mUnk_00.mY;
+        } else if (y1 < obj->mUnk_10[i].mUnk_00.mY) {
+            y1 = obj->mUnk_10[i].mUnk_00.mY;
         }
     }
     obj->mUnk_28 = x0;
@@ -87,14 +87,14 @@ void CCaptureCircle::func_ov003_020e7300() {
     obj->mUnk_34 = y1 - y0;
 }
 
-static inline BOOL func_ov003_020e7380_inline(s32 *a0, struct Unk020031ac *a1) {
-    if (a1->mUnk_00 >= a0[0] && a1->mUnk_00 < a0[0] + a0[2] && a1->mUnk_04 >= a0[1] && a1->mUnk_04 < a0[1] + a0[3]) {
+static inline BOOL func_ov003_020e7380_inline(s32 *a0, struct Vec2 *a1) {
+    if (a1->mX >= a0[0] && a1->mX < a0[0] + a0[2] && a1->mY >= a0[1] && a1->mY < a0[1] + a0[3]) {
         return 1;
     }
     return 0;
 }
 
-s32 CCaptureCircle::func_ov003_020e7380(struct Unk020031ac *a1) {
+s32 CCaptureCircle::func_ov003_020e7380(struct Vec2 *a1) {
     if (!func_ov003_020e7380_inline(&mUnk_28, a1)) {
         return 0;
     }
@@ -111,7 +111,7 @@ void CCaptureCircle::func_ov003_020e7448() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CCaptureCircle::func_v2(s32 a1, Unk020031ac *a2) {
+s32 CCaptureCircle::func_v2(s32 a1, Vec2 *a2) {
     G3_RestoreMtx(0);
     G3_Translate(0, 0, a1 + 1);
     return 1;
@@ -127,18 +127,18 @@ void CCaptureCircle::func_v3(IDrawableListener *a1) {
     G3_Color(mUnk_38);
     G3_Begin(2);
     struct Unk020524c8C *p = mUnk_10;
-    struct Unk020031ac *d = mUnk_14;
-    s32 dy = d[0].mUnk_04;
-    s32 dx = d[0].mUnk_00;
-    G3_Vtx((p[0].mUnk_00.mUnk_00 + (dx << 1)) >> 0xc, (p[0].mUnk_00.mUnk_04 - (dy << 1)) >> 0xc, 0);
-    G3_VtxXY((p[0].mUnk_00.mUnk_00 - (dx << 1)) >> 0xc, (p[0].mUnk_00.mUnk_04 + (dy << 1)) >> 0xc);
+    struct Vec2 *d = mUnk_14;
+    s32 dy = d[0].mY;
+    s32 dx = d[0].mX;
+    G3_Vtx((p[0].mUnk_00.mX + (dx << 1)) >> 0xc, (p[0].mUnk_00.mY - (dy << 1)) >> 0xc, 0);
+    G3_VtxXY((p[0].mUnk_00.mX - (dx << 1)) >> 0xc, (p[0].mUnk_00.mY + (dy << 1)) >> 0xc);
     for (u32 i = 0; i < (dx = mUnk_18); i++) {
         struct Unk020524c8C *q = &mUnk_10[i];
-        struct Unk020031ac *t = &mUnk_14[i];
-        s32 ey = t->mUnk_04;
-        u32 ex = t->mUnk_00;
-        G3_VtxXY((q->mUnk_08.mUnk_00 + (ex << 1)) >> 0xc, (q->mUnk_08.mUnk_04 - (ey << 1)) >> 0xc);
-        G3_VtxXY((q->mUnk_08.mUnk_00 - (ex * 2)) >> 0xc, (q->mUnk_08.mUnk_04 + (ey << 1)) >> 0xc);
+        struct Vec2 *t = &mUnk_14[i];
+        s32 ey = t->mY;
+        u32 ex = t->mX;
+        G3_VtxXY((q->mUnk_08.mX + (ex << 1)) >> 0xc, (q->mUnk_08.mY - (ey << 1)) >> 0xc);
+        G3_VtxXY((q->mUnk_08.mX - (ex * 2)) >> 0xc, (q->mUnk_08.mY + (ey << 1)) >> 0xc);
     }
     G3_End();
     if (a1) {
@@ -146,7 +146,7 @@ void CCaptureCircle::func_v3(IDrawableListener *a1) {
     }
 }
 
-s32 func_ov003_020e762c(Unkov003_020e5758B a0, struct Unk020031ac a1) {
+s32 func_ov003_020e762c(Unkov003_020e5758B a0, struct Vec2 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -155,26 +155,26 @@ s32 func_ov003_020e762c(Unkov003_020e5758B a0, struct Unk020031ac a1) {
     s32 v6;
     s32 v7;
 
-    v1 = a0.mUnk_00.mUnk_04;
-    v2 = a0.mUnk_00.mUnk_00;
-    v3 = a0.mUnk_08.mUnk_00 - v2;
-    v4 = a1.mUnk_04 - v1;
+    v1 = a0.mUnk_00.mY;
+    v2 = a0.mUnk_00.mX;
+    v3 = a0.mUnk_08.mX - v2;
+    v4 = a1.mY - v1;
     v5 = 0;
-    v6 = a0.mUnk_08.mUnk_04 - v1;
-    v7 = a1.mUnk_00 - v2;
+    v6 = a0.mUnk_08.mY - v1;
+    v7 = a1.mX - v2;
     if (FX_Mul(v3, v4) - FX_Mul(v6, v7) <= 0) {
         v5 = 1;
     }
     return v5;
 }
 
-s32 func_ov003_020e76a0(struct Unk020031ac a0, Unkov003_020e5758B a1) {
-    struct Unk020031ac b0;
+s32 func_ov003_020e76a0(struct Vec2 a0, Unkov003_020e5758B a1) {
+    struct Vec2 b0;
     s32 v1;
 
-    if ((a0.mUnk_04 <= a1.mUnk_00.mUnk_04) != (a0.mUnk_04 <= a1.mUnk_08.mUnk_04)) {
-        b0.mUnk_00 = a0.mUnk_00 - 0x100000;
-        b0.mUnk_04 = a0.mUnk_04;
+    if ((a0.mY <= a1.mUnk_00.mY) != (a0.mY <= a1.mUnk_08.mY)) {
+        b0.mX = a0.mX - 0x100000;
+        b0.mY = a0.mY;
         v1 = func_ov003_020e762c(a1, a0);
         if (v1 != func_ov003_020e762c(a1, b0)) {
             return 1;
@@ -183,7 +183,7 @@ s32 func_ov003_020e76a0(struct Unk020031ac a0, Unkov003_020e5758B a1) {
     return 0;
 }
 
-s32 func_ov003_020e7750(Unk020031ac *a0, Unk020031ac *a1, Unk020031ac *a2, Unk020031ac *a3) {
+s32 func_ov003_020e7750(Vec2 *a0, Vec2 *a1, Vec2 *a2, Vec2 *a3) {
     Unkov003_020e5758B l;
     l.mUnk_00 = *a2;
     l.mUnk_08 = *a1;
@@ -198,7 +198,7 @@ s32 func_ov003_020e7750(Unk020031ac *a0, Unk020031ac *a1, Unk020031ac *a2, Unk02
     return v == func_ov003_020e762c(l, *a0);
 }
 
-s32 func_ov003_020e7838(Unk020031ac *a0) {
+s32 func_ov003_020e7838(Vec2 *a0) {
     if (func_ov003_020e7750(a0, a0 + 1, a0 + 2, a0 + 3) != 0) {
         return 0;
     }

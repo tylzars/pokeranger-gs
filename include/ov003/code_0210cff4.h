@@ -7,7 +7,7 @@
 #include "main/code_02012214.h"
 
 class CSkyPlayer;
-struct Unk020031ac;
+struct Vec2;
 
 struct Unkov003_02122cd8;
 class CActorDataManage;

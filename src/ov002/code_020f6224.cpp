@@ -80,8 +80,8 @@ CFieldActor::CFieldActor() {
     mUnk_7c0 = 0;
     mUnk_7c4 = 0x4cc;
     mUnk_7c8 = 0x4cc;
-    mUnk_7cc.mUnk_00 = 0;
-    mUnk_7cc.mUnk_04 = 0;
+    mUnk_7cc.mX = 0;
+    mUnk_7cc.mY = 0;
     if (data_ov002_021260f0.mUnk_38 != 0) {
         mUnk_5e0.SetData(data_ov002_021260f0.mUnk_38, 0);
         mUnk_5e0.Enable();
@@ -119,8 +119,8 @@ void CFieldActor::func_v4() {
     mUnk_7c0 = 0;
     mUnk_7c4 = 0x4cc;
     mUnk_7c8 = 0x4cc;
-    mUnk_7cc.mUnk_00 = 0;
-    mUnk_7cc.mUnk_04 = 0;
+    mUnk_7cc.mX = 0;
+    mUnk_7cc.mY = 0;
     v1 = data_ov002_021260f0.mUnk_38;
     if (v1 != 0) {
         mUnk_5e0.SetData(v1, 0);
@@ -146,9 +146,9 @@ void CFieldActor::func_v4() {
     mUnk_7b5 = 0;
 }
 
-static inline void func_ov002_020f6cf8_inline(Unk020031ac &c, const Unk020031ac &a, const Unk020031ac &b) {
-    c.mUnk_00 = a.mUnk_00 + b.mUnk_00;
-    c.mUnk_04 = a.mUnk_04 + b.mUnk_04;
+static inline void func_ov002_020f6cf8_inline(Vec2 &c, const Vec2 &a, const Vec2 &b) {
+    c.mX = a.mX + b.mX;
+    c.mY = a.mY + b.mY;
 }
 
 void CFieldActor::func_ov002_020f6cf8() {
@@ -160,28 +160,28 @@ void CFieldActor::func_ov002_020f6cf8() {
         mUnk_5e0.mAlpha = 0x10;
         mUnk_5e0.mDrawImp.mPolygonId = 1;
     }
-    Unk020031ac b1 = *GetPosition();
-    b1.mUnk_00 += mAnimPlayer.mOffset.mUnk_00;
-    b1.mUnk_04 += mAnimPlayer.mOffset.mUnk_04;
-    Unk020031ac b0;
+    Vec2 b1 = *GetPosition();
+    b1.mX += mAnimPlayer.mOffset.mX;
+    b1.mY += mAnimPlayer.mOffset.mY;
+    Vec2 b0;
     func_ov002_020f6cf8_inline(b0, b1, mUnk_7cc);
     mUnk_5e0.SetPosition(&b0);
     mUnk_5e0.Enable();
 }
 
-static inline Unk020031acB func_v2_inline(const Unk020031ac &a0, const Unk020031ac &a1) {
+static inline Unk020031acB func_v2_inline(const Vec2 &a0, const Vec2 &a1) {
     Unk020031acB v1(a0);
 
-    v1.mUnk_00 += a1.mUnk_00;
-    v1.mUnk_04 += a1.mUnk_04;
+    v1.mX += a1.mX;
+    v1.mY += a1.mY;
     return v1;
 }
 
-static inline void func_v2_inline5(CActor *a0, const Unk020031ac &a1, const Unk020031ac &a2) {
-    Unk020031ac v1;
+static inline void func_v2_inline5(CActor *a0, const Vec2 &a1, const Vec2 &a2) {
+    Vec2 v1;
 
-    v1.mUnk_00 = a1.mUnk_00 + a2.mUnk_00;
-    v1.mUnk_04 = a1.mUnk_04 + a2.mUnk_04;
+    v1.mX = a1.mX + a2.mX;
+    v1.mY = a1.mY + a2.mY;
     a0->SetPosition(&v1);
 }
 
@@ -208,8 +208,8 @@ void CFieldActor::func_v2(s32 a1) {
     v6 = data_ov002_021260e0;
     switch (mUnk_7e0) {
         case 1:
-            if ((mMoveDirection.mUnk_00 > 0 && GetPosition()->mUnk_00 - mUnk_7e4.mUnk_00 >= 0x60000) ||
-                (mMoveDirection.mUnk_00 < 0 && mUnk_7e4.mUnk_00 - GetPosition()->mUnk_00 >= 0x60000)) {
+            if ((mMoveDirection.mX > 0 && GetPosition()->mX - mUnk_7e4.mX >= 0x60000) ||
+                (mMoveDirection.mX < 0 && mUnk_7e4.mX - GetPosition()->mX >= 0x60000)) {
                 mHeightMotion.StartJump(0x40000, 0x20, 0x40000);
                 func_v23();
                 mUnk_7e0 = 2;
@@ -243,7 +243,7 @@ void CFieldActor::func_v2(s32 a1) {
     CActor::func_v2(a1);
     mUnk_7dc &= ~0x10;
     if (func_ov002_020e9be0_inline(2) && v6->mUnk_1df4 != 0) {
-        Unk020031ac v2;
+        Vec2 v2;
         if ((v6->mUnk_1df4)->func_ov002_020f88ac(&v1, &mMover.mPosition, 0x7000, 0, &v2, 0, 0, 1)) {
             SetPosition(&v2);
             mUnk_7dc |= 0x10;
@@ -303,12 +303,12 @@ void CFieldActor::func_v2(s32 a1) {
         if (mUnk_5b0[i] == 0) {
             continue;
         }
-        Unk020031ac v5 = *GetPosition();
+        Vec2 v5 = *GetPosition();
         if (mUnk_5c0[i] >= 0) {
             v7 = mAnimPlayer.GetPoint(mUnk_5c0[i]);
             if (v7) {
-                v5.mUnk_00 += v7->mUnk_00 << 4;
-                v5.mUnk_04 += v7->mUnk_02 << 4;
+                v5.mX += v7->mUnk_00 << 4;
+                v5.mY += v7->mUnk_02 << 4;
             }
         }
         mUnk_5b0[i]->SetPosition(&v5);
@@ -436,7 +436,7 @@ void CFieldActor::func_ov002_020f7794(s32 a1, s32 a2) {
 
 void CFieldActorManage::func_v3() {
     CFieldContext *v1 = data_ov002_021260e0;
-    Unk020031ac pos = *(Unk020031ac *) &v1->mUnk_b0.mUnk_70.mUnk_00;
+    Vec2 pos = *(Vec2 *) &v1->mUnk_b0.mUnk_70.mX;
     if (mActors == 0) {
         return;
     }
@@ -444,36 +444,36 @@ void CFieldActorManage::func_v3() {
         CFieldActor *v9 = ((CFieldActor **) mActors)[i];
         if (v9 && v9->mEnabled) {
             s32 v10 = (v9->mUnk_7dc & 0x20) != 0;
-            if (v10 || (AbsValue(pos.mUnk_00 - v9->GetPosition()->mUnk_00) < 0xc0000 &&
-                        AbsValue(pos.mUnk_04 - v9->GetPosition()->mUnk_04) < 0xa0000)) {
+            if (v10 || (AbsValue(pos.mX - v9->GetPosition()->mX) < 0xc0000 &&
+                        AbsValue(pos.mY - v9->GetPosition()->mY) < 0xa0000)) {
                 v9->func_v3();
             }
         }
     }
 }
 
-s32 CFieldActor::func_v22(struct Unk020031ac a1) {
+s32 CFieldActor::func_v22(struct Vec2 a1) {
     s32 v2;
     s32 v3;
     s32 v5;
     s32 v6;
-    Unk020031ac spc;
-    Unk020031ac sp4;
+    Vec2 spc;
+    Vec2 sp4;
 
-    mUnk_7e4.mUnk_00 = a1.mUnk_00;
-    mUnk_7e4.mUnk_04 = a1.mUnk_04;
-    v2 = GetPosition()->mUnk_00 - a1.mUnk_00;
+    mUnk_7e4.mX = a1.mX;
+    mUnk_7e4.mY = a1.mY;
+    v2 = GetPosition()->mX - a1.mX;
     v3 = AbsValue(v2) < 0x1000 ? RandomBelow(2) : v2 <= 0;
     mUnk_7e0 = 1;
     if (v3 == 0) {
-        v5 = a1.mUnk_00;
-        spc.mUnk_04 = GetPosition()->mUnk_04;
-        spc.mUnk_00 = v5 - 0xc0000;
+        v5 = a1.mX;
+        spc.mY = GetPosition()->mY;
+        spc.mX = v5 - 0xc0000;
         StartMoveBySpeed(&spc, 0x3000);
     } else {
-        v6 = a1.mUnk_00;
-        sp4.mUnk_04 = GetPosition()->mUnk_04;
-        sp4.mUnk_00 = v6 + 0xc0000;
+        v6 = a1.mX;
+        sp4.mY = GetPosition()->mY;
+        sp4.mX = v6 + 0xc0000;
         StartMoveBySpeed(&sp4, 0x3000);
     }
     mDrawImp.StartAfterimages(3, 8, 0x7fff, 0);
@@ -511,7 +511,7 @@ void CFieldActor::func_ov002_020f7a40(s32 a1, s32 a2) {
     struct Unk0203f478 *v7;
     s32 v8;
     s32 v9;
-    Unk020031ac *v10;
+    Vec2 *v10;
     s32 v11;
     s32 v12;
 
@@ -635,14 +635,14 @@ void CFieldActor::func_ov002_020f7a40(s32 a1, s32 a2) {
     EnvEffectParams sp4;
     sp4.mEffectId = v6 + 0x190 + mUnk_7ba;
     v10 = (GetPosition());
-    v11 = v10->mUnk_00;
+    v11 = v10->mX;
     sp4.mPosition.mUnk_00 = v11;
-    v12 = v10->mUnk_04;
+    v12 = v10->mY;
     sp4.mPosition.mUnk_04 = v12;
     sp4.mPosition.mUnk_00 = v11 + (mUnk_7b4 << 0xc);
     sp4.mPosition.mUnk_04 = v12 + (mUnk_7b5 << 0xc);
     sp4.mAngle = mFacingAngle;
-    sp4.mUnk_24 = v1->func_v11(-1)->mUnk_7f8;
+    sp4.mEmitSpeed = v1->func_v11(-1)->mUnk_7f8;
     gEnvEffectManage.SpawnEffect(&sp4);
 }
 
@@ -652,74 +652,74 @@ void CFieldActor::RestoreState(struct Unk02010a20T *param_1) {
     if (!mUnk_5e0.mEnabled) {
         return;
     }
-    Unk020031ac off = *GetPosition();
-    Unk020031ac pos;
-    off.mUnk_00 += mAnimPlayer.mOffset.mUnk_00;
-    off.mUnk_04 += mAnimPlayer.mOffset.mUnk_04;
-    pos.mUnk_00 = off.mUnk_00 + mUnk_7cc.mUnk_00;
-    pos.mUnk_04 = off.mUnk_04 + mUnk_7cc.mUnk_04;
+    Vec2 off = *GetPosition();
+    Vec2 pos;
+    off.mX += mAnimPlayer.mOffset.mX;
+    off.mY += mAnimPlayer.mOffset.mY;
+    pos.mX = off.mX + mUnk_7cc.mX;
+    pos.mY = off.mY + mUnk_7cc.mY;
     mUnk_5e0.SetPosition(&pos);
 }
 
 void CFieldActor::SetPositionAndHeight(s32 a1, s32 a2, s32 a3) {
 
     mMover.mMoveKind = MOVER_KIND_NONE;
-    mMover.mPosition.mUnk_00 = a1;
-    mMover.mPosition.mUnk_04 = a2;
+    mMover.mPosition.mX = a1;
+    mMover.mPosition.mY = a2;
     mMover.mMoveFrames = 0;
     mMover.mMoveFrameCount = 0;
     mHeightMotion.mBaseHeight = a3;
     if (!mUnk_5e0.mEnabled) {
         return;
     }
-    Unk020031ac off = *GetPosition();
-    Unk020031ac pos;
-    off.mUnk_00 += mAnimPlayer.mOffset.mUnk_00;
-    off.mUnk_04 += mAnimPlayer.mOffset.mUnk_04;
-    pos.mUnk_00 = off.mUnk_00 + mUnk_7cc.mUnk_00;
-    pos.mUnk_04 = off.mUnk_04 + mUnk_7cc.mUnk_04;
+    Vec2 off = *GetPosition();
+    Vec2 pos;
+    off.mX += mAnimPlayer.mOffset.mX;
+    off.mY += mAnimPlayer.mOffset.mY;
+    pos.mX = off.mX + mUnk_7cc.mX;
+    pos.mY = off.mY + mUnk_7cc.mY;
     mUnk_5e0.SetPosition(&pos);
 }
 
 void CFieldActor::SetPositionXY(s32 a1, s32 a2) {
 
     mMover.mMoveKind = MOVER_KIND_NONE;
-    mMover.mPosition.mUnk_00 = a1;
-    mMover.mPosition.mUnk_04 = a2;
+    mMover.mPosition.mX = a1;
+    mMover.mPosition.mY = a2;
     mMover.mMoveFrames = 0;
     mMover.mMoveFrameCount = 0;
     if (!mUnk_5e0.mEnabled) {
         return;
     }
-    Unk020031ac off = *GetPosition();
-    Unk020031ac pos;
-    off.mUnk_00 += mAnimPlayer.mOffset.mUnk_00;
-    off.mUnk_04 += mAnimPlayer.mOffset.mUnk_04;
-    pos.mUnk_00 = off.mUnk_00 + mUnk_7cc.mUnk_00;
-    pos.mUnk_04 = off.mUnk_04 + mUnk_7cc.mUnk_04;
+    Vec2 off = *GetPosition();
+    Vec2 pos;
+    off.mX += mAnimPlayer.mOffset.mX;
+    off.mY += mAnimPlayer.mOffset.mY;
+    pos.mX = off.mX + mUnk_7cc.mX;
+    pos.mY = off.mY + mUnk_7cc.mY;
     mUnk_5e0.SetPosition(&pos);
 }
 
-void CFieldActor::SetPosition(struct Unk020031ac *param_1) {
+void CFieldActor::SetPosition(struct Vec2 *param_1) {
     s32 v1;
     s32 v2;
 
-    v2 = param_1->mUnk_04;
-    v1 = param_1->mUnk_00;
+    v2 = param_1->mY;
+    v1 = param_1->mX;
     mMover.mMoveKind = MOVER_KIND_NONE;
-    mMover.mPosition.mUnk_00 = v1;
-    mMover.mPosition.mUnk_04 = v2;
+    mMover.mPosition.mX = v1;
+    mMover.mPosition.mY = v2;
     mMover.mMoveFrames = 0;
     mMover.mMoveFrameCount = 0;
     if (!mUnk_5e0.mEnabled) {
         return;
     }
-    Unk020031ac off = *GetPosition();
-    Unk020031ac pos;
-    off.mUnk_00 += mAnimPlayer.mOffset.mUnk_00;
-    off.mUnk_04 += mAnimPlayer.mOffset.mUnk_04;
-    pos.mUnk_00 = off.mUnk_00 + mUnk_7cc.mUnk_00;
-    pos.mUnk_04 = off.mUnk_04 + mUnk_7cc.mUnk_04;
+    Vec2 off = *GetPosition();
+    Vec2 pos;
+    off.mX += mAnimPlayer.mOffset.mX;
+    off.mY += mAnimPlayer.mOffset.mY;
+    pos.mX = off.mX + mUnk_7cc.mX;
+    pos.mY = off.mY + mUnk_7cc.mY;
     mUnk_5e0.SetPosition(&pos);
 }
 

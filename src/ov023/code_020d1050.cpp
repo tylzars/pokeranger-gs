@@ -99,7 +99,7 @@ void CWaterColorFilter::func_ov023_020d11d4() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CWaterColorFilter::func_v2(s32 a1, Unk020031ac *a2) {
+s32 CWaterColorFilter::func_v2(s32 a1, Vec2 *a2) {
     G3_Identity();
     G3_Scale(0x1000000, 0x1000000, 0x1000);
     G3_Translate(0, 0, a1 + 1);

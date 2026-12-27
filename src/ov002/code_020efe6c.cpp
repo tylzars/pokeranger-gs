@@ -84,8 +84,8 @@ s32 CFieldTargetObjectThunderBar::func_ov002_020f0024(CFieldContext *a1) {
     s32 v2;
     s32 v3;
     s32 v4;
-    Unk020031ac *v5;
-    Unk020031ac *v6;
+    Vec2 *v5;
+    Vec2 *v6;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -102,14 +102,14 @@ s32 CFieldTargetObjectThunderBar::func_ov002_020f0024(CFieldContext *a1) {
     if (v1->mUnk_7f4 == 3) {
         return 0;
     }
-    v2 = mUnk_7f4.mUnk_00 - GetPosition()->mUnk_00;
-    v4 = mUnk_7f4.mUnk_04 - GetPosition()->mUnk_04;
+    v2 = mUnk_7f4.mUnk_00 - GetPosition()->mX;
+    v4 = mUnk_7f4.mUnk_04 - GetPosition()->mY;
     v3 = (0x168 - mUnk_924) % 0x168;
     u16 angle = v3 * 0xffff / 0x168;
     v5 = GetPosition();
     v6 = v1->GetPosition();
-    v8 = v6->mUnk_00 - v5->mUnk_00;
-    v9 = v6->mUnk_04 - v5->mUnk_04;
+    v8 = v6->mX - v5->mX;
+    v9 = v6->mY - v5->mY;
     struct UnkS32x3 sp24 = {0, 0, 0};
     sp24.mUnk_00 = v8;
     sp24.mUnk_04 = v9;

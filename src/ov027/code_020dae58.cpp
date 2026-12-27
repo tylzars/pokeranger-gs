@@ -330,7 +330,7 @@ void CRangerNetScene::func_ov027_020db608(s32 a1, s32 a2) {
         func_ov027_020db65c(a1);
         return;
     }
-    mUnk_23d0.func_ov027_020df91c((struct Unk020031ac *) &a1, Unkov027_020df91cC());
+    mUnk_23d0.func_ov027_020df91c((struct Vec2 *) &a1, Unkov027_020df91cC());
 }
 
 void CRangerNetScene::func_ov027_020db65c(s32 a) {
@@ -1987,7 +1987,7 @@ void CRangerNetScene::func_ov027_020df908() {
     mUnk_2424->func_ov027_020d8110();
 }
 
-void Unkov027_020dfe50::func_ov027_020df91c(struct Unk020031ac *a1, struct Unkov027_020df91cC a2) {
+void Unkov027_020dfe50::func_ov027_020df91c(struct Vec2 *a1, struct Unkov027_020df91cC a2) {
     s32 v1;
     s32 v2;
 
@@ -1998,7 +1998,7 @@ void Unkov027_020dfe50::func_ov027_020df91c(struct Unk020031ac *a1, struct Unkov
     }
     s32 *v3 = func_ov027_020e0ef8(mUnk_04).mUnk_10;
     if (v3) {
-        *v3 = a1->mUnk_00;
+        *v3 = a1->mX;
     }
     mUnk_04 = mUnk_04 + 1;
 }
@@ -2527,8 +2527,8 @@ void UnkStruct_ov027_020e1754::func_ov027_020e17ec(CRangerNetScene *a1, MenuMana
 
     mUnk_00 = a1;
     mUnk_04 = a2;
-    mUnk_08.mPos.mUnk_00 = 0;
-    mUnk_08.mPos.mUnk_04 = 0;
+    mUnk_08.mPos.mX = 0;
+    mUnk_08.mPos.mY = 0;
     gRenderer.SetCamera(&mUnk_08);
     func_ov027_020e2194();
     mUnk_1c.Init(8);

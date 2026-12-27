@@ -7,11 +7,11 @@
 #include "main/code_0202f9c8.h"
 #include "main/code_0203ce5c.h"
 
-struct Unk020305c4B;
+struct ScaleAnim;
 struct AlphaRamp;
 struct Unk0203c61c;
-struct Unk0209bdb8;
-struct Unk0209bdd8;
+struct AlphaRampPreset;
+struct ScaleAnimPreset;
 class CEnvEffectMorpthPrimTri;
 
 struct Unk0203c61c {
@@ -31,11 +31,11 @@ struct Unk0203c61c {
     /* 30 */ s32 mUnk_30;
     /* 34 */ u8 pad_34[0x10];
     /* 44 */ struct AlphaRamp mUnk_44;
-    /* 50 */ struct Unk020305c4B mUnk_50;
+    /* 50 */ struct ScaleAnim mUnk_50;
 };
 
-extern const struct Unk0209bdb8 data_0209c2de;
-extern const struct Unk0209bdb8 data_0209c2e8;
-extern const struct Unk0209bdd8 data_0209c2f4;
-extern const struct Unk0209bdd8 data_0209c31c;
-extern const struct Unk0209bdb8 data_0209c344[];
+extern const struct AlphaRampPreset data_0209c2de;
+extern const struct AlphaRampPreset data_0209c2e8;
+extern const struct ScaleAnimPreset data_0209c2f4;
+extern const struct ScaleAnimPreset data_0209c31c;
+extern const struct AlphaRampPreset data_0209c344[];

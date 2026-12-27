@@ -12,7 +12,7 @@ class IDrawableListener;
 struct AlphaRamp;
 struct Unk0203ad40B;
 struct Unk0203b020Z;
-struct Unk0209bdb8;
+struct AlphaRampPreset;
 
 struct Unk0203ad40B {
     /* 00 */ u16 mUnk_00;
@@ -33,14 +33,14 @@ struct Unk0203b020Z {
     /* 0 */ u8 pad_00[0xc];
     /* c */ u16 mUnk_0c;
     /* e */ u8 pad_0e[0x12];
-    /* 20 */ struct Unk020305c4B mUnk_20;
+    /* 20 */ struct ScaleAnim mUnk_20;
 };
 
 class CEnvEffectPokemonTeleport : public CEnvEffMassPrimBase {
 public:
     CEnvEffectPokemonTeleport();
     virtual ~CEnvEffectPokemonTeleport();
-    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
+    virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void Reset();
     virtual void Setup(void *a1);
@@ -52,5 +52,5 @@ public:
     virtual void Advance();
 };
 
-extern const struct Unk0209bdb8 data_0209c274;
-extern const struct Unk0209bdb8 data_0209c27e;
+extern const struct AlphaRampPreset data_0209c274;
+extern const struct AlphaRampPreset data_0209c27e;
