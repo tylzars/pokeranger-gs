@@ -1883,7 +1883,7 @@ s32 CFieldContext::func_ov002_020d8568(char *a1, BOOL a2, s32 a3) {
 }
 
 s8 *CFieldContext::func_ov002_020d85b0() {
-    return (s8 *) mUnk_218c;
+    return mUnk_218c;
 }
 
 void CFieldContext::func_ov002_020d85bc() {

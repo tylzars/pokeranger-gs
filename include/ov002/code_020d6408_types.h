@@ -904,7 +904,7 @@ public:
     /* 2048 */ struct UnkStruct_02105a74 mUnk_2048;
     /* 2184 */ struct CPlayerGauge *mUnk_2184;
     /* 2188 */ s32 mUnk_2188;
-    /* 218c */ u8 mUnk_218c[0x20];
+    /* 218c */ s8 mUnk_218c[0x20];
     /* 21ac */ s32 mUnk_21ac;
     /* 21b0 */ s32 mUnk_21b0;
     /* 21b4 */ s32 mUnk_21b4;
