@@ -304,7 +304,7 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
             }
             return;
         case MULTIBOOT_PARENT_ERROR:
-            errorCode = event->mUnk_00;
+            errorCode = event->mErrorCode;
             if (errorCode <= 8) {
                 if (errorCode >= 8) {
                     return;

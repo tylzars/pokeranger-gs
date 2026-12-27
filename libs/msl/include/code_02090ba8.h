@@ -197,7 +197,7 @@ double scalbn(double x, int n);
 extern "C" {
 #endif
 
-extern const u8 data_020a196c[];
+extern const u8 gLowerCaseMap[];
 
 s32 CompareStringsIgnoreCase(u8 *a0, u8 *a1);
 

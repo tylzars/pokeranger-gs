@@ -19,7 +19,7 @@ void GXS_EndLoadOBJExtPltt(void) {
     gSubBgExtPaletteLoadBankMask.mSubObjExtPaletteLoadBankMask = 0;
 }
 
-struct TexLoadState data_020c64dc[1];
+struct TexLoadState gTexLoadState[1];
 
 extern const u16 gTextureBlockTable[16][3];
 
@@ -34,11 +34,11 @@ s32 GX_BeginLoadTex(void) {
     v2 = gTextureBlockTable[v1][0];
     v3 = gTextureBlockTable[v1][1];
     v4 = gTextureBlockTable[v1][2];
-    data_020c64dc->mTextureLoadBankMask = v1;
-    data_020c64dc->mTextureLoadFirstBase = v2 << 0xc;
-    data_020c64dc->mTextureLoadSecondBase = v3 << 0xc;
+    gTexLoadState->mTextureLoadBankMask = v1;
+    gTexLoadState->mTextureLoadFirstBase = v2 << 0xc;
+    gTexLoadState->mTextureLoadSecondBase = v3 << 0xc;
     v5 = v4 << 0xc;
-    data_020c64dc->mTextureLoadFirstSize = v5;
+    gTexLoadState->mTextureLoadFirstSize = v5;
     return v5;
 }
 
@@ -55,18 +55,18 @@ void GX_LoadTex(const void *src, u32 offset, u32 size) {
     u32 headSize;
     u32 firstBase;
 
-    secondBlock = data_020c64dc->mTextureLoadSecondBase;
+    secondBlock = gTexLoadState->mTextureLoadSecondBase;
     if (secondBlock == 0) {
-        dest = data_020c64dc->mTextureLoadFirstBase + offset;
+        dest = gTexLoadState->mTextureLoadFirstBase + offset;
     } else {
-        firstSize = data_020c64dc->mTextureLoadFirstSize;
+        firstSize = gTexLoadState->mTextureLoadFirstSize;
         if (offset + size < firstSize) {
-            dest = data_020c64dc->mTextureLoadFirstBase + offset;
+            dest = gTexLoadState->mTextureLoadFirstBase + offset;
         } else if (offset >= firstSize) {
             dest = secondBlock + offset - firstSize;
         } else {
             headSize = firstSize - offset;
-            firstBase = data_020c64dc->mTextureLoadFirstBase;
+            firstBase = gTexLoadState->mTextureLoadFirstBase;
             if (GXi_DmaId != -1 && headSize > 0x30) {
                 MI_DmaCopy32(GXi_DmaId, src, (void *) (firstBase + offset), headSize);
             } else {
@@ -95,11 +95,11 @@ void GX_EndLoadTex(void) {
     if (dmaId != -1) {
         MI_WaitDma(dmaId);
     }
-    GX_SetBankForTex(data_020c64dc->mTextureLoadBankMask);
-    data_020c64dc->mTextureLoadFirstSize = 0;
-    data_020c64dc->mTextureLoadSecondBase = 0;
-    data_020c64dc->mTextureLoadFirstBase = 0;
-    data_020c64dc->mTextureLoadBankMask = 0;
+    GX_SetBankForTex(gTexLoadState->mTextureLoadBankMask);
+    gTexLoadState->mTextureLoadFirstSize = 0;
+    gTexLoadState->mTextureLoadSecondBase = 0;
+    gTexLoadState->mTextureLoadFirstBase = 0;
+    gTexLoadState->mTextureLoadBankMask = 0;
 }
 
 extern const u16 gTexturePaletteBaseTable[];
@@ -113,14 +113,14 @@ s32 GX_BeginLoadTexPltt(void) {
 
     bankMask = GX_ResetBankForTexPltt();
     baseUnits = gTexturePaletteBaseTable[bankMask >> 4];
-    data_020c64dc->mTexturePaletteLoadBankMask = bankMask;
+    gTexLoadState->mTexturePaletteLoadBankMask = bankMask;
     base = baseUnits << 0xc;
-    data_020c64dc->mTexturePaletteLoadBase = base;
+    gTexLoadState->mTexturePaletteLoadBase = base;
     return base;
 }
 
 void GX_LoadTexPltt(const void *src, u32 offset, u32 size) {
-    u32 dest = data_020c64dc->mTexturePaletteLoadBase + offset;
+    u32 dest = gTexLoadState->mTexturePaletteLoadBase + offset;
 
     if (GXi_DmaId != -1) {
         MI_DmaCopy32Async(GXi_DmaId, src, (void *) dest, size, NULL, NULL);
@@ -136,16 +136,16 @@ void GX_EndLoadTexPltt(void) {
     if (dmaId != -1) {
         MI_WaitDma(dmaId);
     }
-    GX_SetBankForTexPltt(data_020c64dc->mTexturePaletteLoadBankMask);
-    data_020c64dc->mTexturePaletteLoadBankMask = 0;
-    data_020c64dc->mTexturePaletteLoadBase = 0;
+    GX_SetBankForTexPltt(gTexLoadState->mTexturePaletteLoadBankMask);
+    gTexLoadState->mTexturePaletteLoadBankMask = 0;
+    gTexLoadState->mTexturePaletteLoadBase = 0;
 }
 
 void GX_BeginLoadClearImage(void) {
     s32 bankMask;
 
     bankMask = GX_ResetBankForClearImage();
-    data_020c64dc->mClearImageLoadBankMask = bankMask;
+    gTexLoadState->mClearImageLoadBankMask = bankMask;
     switch (bankMask) {
         case 0:
             break;
@@ -163,23 +163,23 @@ void GX_BeginLoadClearImage(void) {
             break;
         case 2:
         case 3:
-            data_020c64dc->mClearImageLoadBase = HW_LCDC_VRAM_A;
+            gTexLoadState->mClearImageLoadBase = HW_LCDC_VRAM_A;
             break;
         case 8:
         case 0xc:
-            data_020c64dc->mClearImageLoadBase = 0x6840000;
+            gTexLoadState->mClearImageLoadBase = 0x6840000;
             break;
         case 1:
-            data_020c64dc->mClearImageLoadBase = 0x67e0000;
+            gTexLoadState->mClearImageLoadBase = 0x67e0000;
             break;
         case 4:
-            data_020c64dc->mClearImageLoadBase = 0x6820000;
+            gTexLoadState->mClearImageLoadBase = 0x6820000;
             break;
     }
 }
 
 void GX_LoadClearImageColor(const void *src, u32 size) {
-    u32 dest = data_020c64dc->mClearImageLoadBase;
+    u32 dest = gTexLoadState->mClearImageLoadBase;
 
     if (GXi_DmaId != -1) {
         MI_DmaCopy32Async(GXi_DmaId, src, (void *) dest, size, NULL, NULL);
@@ -189,7 +189,7 @@ void GX_LoadClearImageColor(const void *src, u32 size) {
 }
 
 void GX_LoadClearImageDepth(const void *src, u32 size) {
-    u32 base = data_020c64dc->mClearImageLoadBase;
+    u32 base = gTexLoadState->mClearImageLoadBase;
 
     if (GXi_DmaId != -1) {
         MI_DmaCopy32Async(GXi_DmaId, src, (void *) (base + 0x20000), size, NULL, NULL);
@@ -205,9 +205,9 @@ void GX_EndLoadClearImage(void) {
     if (dmaId != -1) {
         MI_WaitDma(dmaId);
     }
-    GX_SetBankForClearImage(data_020c64dc->mClearImageLoadBankMask);
-    data_020c64dc->mClearImageLoadBankMask = 0;
-    data_020c64dc->mClearImageLoadBase = 0;
+    GX_SetBankForClearImage(gTexLoadState->mClearImageLoadBankMask);
+    gTexLoadState->mClearImageLoadBankMask = 0;
+    gTexLoadState->mClearImageLoadBase = 0;
 }
 
 void InitCommandList(struct CommandListWriter *info, void *buffer, s32 length) {

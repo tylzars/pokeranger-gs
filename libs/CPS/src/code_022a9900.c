@@ -11,7 +11,7 @@ void CPSi_big_power(u16 *result, u16 *base, u16 *exponent, s32 digitCount, u16 *
     u16 *divisionWork;
     s32 zeroDigitCount;
     s32 bitIndex;
-    scratch = data_ov004_022f2c90(digitCount * 8);
+    scratch = CPSiAlloc(digitCount * 8);
     if (scratch != NULL) {
         divisionWork = scratch + digitCount;
         MI_CpuFill8(result + 1, 0, (digitCount - 1) * 2);
@@ -39,6 +39,6 @@ void CPSi_big_power(u16 *result, u16 *base, u16 *exponent, s32 digitCount, u16 *
                 }
             }
         }
-        data_ov004_022f2cbc(scratch);
+        CPSiFree(scratch);
     }
 }

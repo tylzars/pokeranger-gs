@@ -32,7 +32,7 @@ struct MemFuncs {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct MemFuncs data_ov004_022ef468;
+extern struct MemFuncs gMemFuncs;
 #ifdef __cplusplus
 }
 #endif

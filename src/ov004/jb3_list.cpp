@@ -826,7 +826,7 @@ void PrintJb3ListEntryBytes(u8 *bytes, s32 row) {
     char narrowText[16];
 
     OS_SNPrintf(narrowText, 0x10, "%3d.%3d.%3d.%3d", bytes[0], bytes[1], bytes[2], bytes[3]);
-    func_ov004_022983fc(text, (u8 *) narrowText, 0x10);
+    CopyNarrowToWideString(text, (u8 *) narrowText, 0x10);
     DrawCharsCentered(gJb3ListState.mList->mBgTextCanvas, 0x5f, row * 0x1d + 8, 2, 7, text, 1);
 }
 

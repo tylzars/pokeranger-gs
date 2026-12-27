@@ -18,7 +18,7 @@ void CPSi_big_montpower(u16 *result, u16 *base, u16 *exponent, s32 digitCount, u
     u16 *b3;
     u16 *b4;
     u16 *b5;
-    p = data_ov004_022f2c90(digitCount * 22);
+    p = CPSiAlloc(digitCount * 22);
     if (p == NULL) {
         return;
     }
@@ -45,5 +45,5 @@ void CPSi_big_montpower(u16 *result, u16 *base, u16 *exponent, s32 digitCount, u
         }
     }
     CPSi_big_montmult(result, b4, NULL, digitCount, n, modulus, b0, b2, b3);
-    data_ov004_022f2cbc(p);
+    CPSiFree(p);
 }

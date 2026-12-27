@@ -11,6 +11,5 @@ static u8 sModulus[128] = {
 
 static u8 sExponent[3] = {0x01, 0x00, 0x01};
 
-struct CPSCaInfo data_ov004_022b0e14 = {
-    "US, Washington, Nintendo of America Inc, NOA, Nintendo CA, ca@noa.nintendo.com", sizeof(sModulus), sModulus,
-    sizeof(sExponent), sExponent};
+struct CPSCaInfo gNintendoCaInfo = {"US, Washington, Nintendo of America Inc, NOA, Nintendo CA, ca@noa.nintendo.com",
+                                    sizeof(sModulus), sModulus, sizeof(sExponent), sExponent};

@@ -42,7 +42,7 @@ WMDataSet gWhDataSharingRecv __attribute__((aligned(32)));
 ScanParam gWhScanParam __attribute__((aligned(32)));
 u16 gWhWepKey[10] __attribute__((aligned(32)));
 s32 (*gWhConnectCallback)(struct WhStartParentMessage *);
-s32 data_020ba65c;
+s32 gUnusedWhWord;
 s32 gWhRecvBufferSize;
 s32 gWhRandomSeed;
 BOOL gWhIsPictochatSearch;
@@ -1164,7 +1164,7 @@ BOOL WhInitialize(void) {
 void WhClearSettings(void) {
     gWhRecvBufferSize = 0;
     gWhSendBufferSize = 0;
-    data_020ba65c = 0;
+    gUnusedWhWord = 0;
     gWhAid = 0;
     gWhConnectedMask = 1;
     gWhErrorCode = 0;

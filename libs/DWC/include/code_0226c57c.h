@@ -105,8 +105,8 @@ typedef struct ACHOLD {
     /* 15 */ u8 mEndType;
     /* 16 */ u8 mEndSequence;
     /* 17 */ u8 mApType;
-    /* 18 */ u8 mUnk_18[0xa];
-    /* 22 */ u8 mUnk_22;
+    /* 18 */ u8 mPostalCode[0xa];
+    /* 22 */ u8 mSpecifiedApType;
 } ACHOLD;
 
 #ifdef __cplusplus

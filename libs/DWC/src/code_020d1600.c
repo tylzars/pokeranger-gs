@@ -3,11 +3,11 @@
 #include "main/code_020674b8.h"
 #include "main/code_02067948.h"
 
-void func_ov027_020d15c8(s32 a0, s32 a1);
+void StartWvrCallback(s32 a0, s32 a1);
 
 void StartWvr(void) {
     gLinkState.mWvrState = 1;
-    if (WVR_StartUpAsync(4, (s32(*)()) func_ov027_020d15c8, 0) != 1) {
+    if (WVR_StartUpAsync(4, (s32(*)()) StartWvrCallback, 0) != 1) {
         OS_Terminate();
     }
 }

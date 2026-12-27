@@ -66,7 +66,7 @@ void ReleaseDwcArchive(void) {
     FS_UnloadArchiveTables(&gDwcArchive->mArchive);
     FS_UnloadArchive(&gDwcArchive->mArchive);
     FS_ReleaseArchiveName(&gDwcArchive->mArchive);
-    func_02076e84(gDwcArchive->mLockId);
+    OS_ReleaseLockID(gDwcArchive->mLockId);
     gDwcArchive->mLockId = 0;
     FreeExpHeapBlockAndClearPointer(&gDwcArchive->mTables);
     gDwcArchive->mTables = NULL;

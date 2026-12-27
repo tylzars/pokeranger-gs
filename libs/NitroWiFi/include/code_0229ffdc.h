@@ -29,9 +29,9 @@ typedef struct SOCConfig {
     /* 54 */ s32 mUdpRecvBuff;
 } SOCConfig;
 
-struct Unk0229ffdc;
+struct SocketLibraryWork;
 
-struct Unk0229ffdc {
+struct SocketLibraryWork {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ SocketFreeFn mFree;
     /* 08 */ u8 pad_08[0x4];

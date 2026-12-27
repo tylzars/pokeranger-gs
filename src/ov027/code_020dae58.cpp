@@ -1711,7 +1711,7 @@ void CRangerNetScene::UpdateMenu() {
                 OS_InitAlarm();
                 OSIrqMask irqMask = reg_OS_IE;
                 OS_SetIrqMask(0);
-                RunMainLoopWithBuffer(&data_ov004_022b32c4);
+                RunMainLoopWithBuffer(&gInetConnect);
                 OS_SetIrqMask(irqMask);
                 u16 ime = reg_OS_IME;
                 reg_OS_IME = 1;

@@ -4,12 +4,12 @@
 #include "code_020d0ddc.h"
 #include "ov004/code_02298698.h"
 
-InetConnect data_ov004_022b32c4;
-CHeap data_ov004_022b32b8;
-u8 data_ov004_022b3340[0x3c000] __attribute__((aligned(32)));
+InetConnect gInetConnect;
+CHeap gInetHeap;
+u8 gInetHeapBuffer[0x3c000] __attribute__((aligned(32)));
 
 InetConnect::InetConnect() {
-    func_ov004_0226c034();
+    ClearDwcWork();
 }
 
 InetConnect::~InetConnect() {
@@ -21,11 +21,11 @@ InetConnect::~InetConnect() {
     }
 }
 
-void InetConnect::func_ov004_0226c034() {
+void InetConnect::ClearDwcWork() {
     mDwcWork = 0;
 }
 
-s32 func_ov004_0226c040(void *unused) {
+s32 InitDwcAndHeap(void *unused) {
     void *work;
     s32 result;
 
@@ -35,7 +35,7 @@ s32 func_ov004_0226c040(void *unused) {
     if (work != 0) {
         FreeMemory(work);
     }
-    data_ov004_022b32b8.CHeap::Create(data_ov004_022b3340, 0x3c000);
+    gInetHeap.CHeap::Create(gInetHeapBuffer, 0x3c000);
     DWC_SetMemFunc((void *(*) (u32, u32, s32)) AllocDwcMemory, (void (*)(u32, void *, u32)) FreeDwcMemory);
     return result;
 }

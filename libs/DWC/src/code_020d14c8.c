@@ -3,5 +3,5 @@
 
 void InitPlayerData(struct PlayerProfile *playerData) {
     memset(playerData, 0, sizeof(struct PlayerProfile));
-    playerData->mUnk_19 = 2;
+    playerData->mProtocolVersion = 2;
 }

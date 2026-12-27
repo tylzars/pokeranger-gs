@@ -685,9 +685,9 @@ s32 SignRecognizer::LoadPatterns(s32 fileId) {
     for (k = 0; k < mPrototypes.mEntryCount; k++) {
         mPrototypeEntries[k].mEnabled = 1;
         mPrototypeEntries[k].mKind = 1;
-        mPrototypeEntries[k].mUnk_08 = k;
+        mPrototypeEntries[k].mUnused08 = k;
         mPrototypeEntries[k].mCorrection = 0;
-        mPrototypeEntries[k].mUnk_0c = 0;
+        mPrototypeEntries[k].mUnused0c = 0;
         mPrototypeEntries[k].mPointIndex = pointStarts[k];
         mPrototypeEntries[k].mPointCount = pointCounts[k];
         mPrototypeEntries[k].mStrokeCount = 1;
@@ -737,4 +737,4 @@ void InitScripts(void *unusedArg) {
     SetSyscallPage(2, gSyscallPage2);
 }
 
-UnusedScriptData data_020b6160;
+UnusedScriptData gUnusedScriptData;

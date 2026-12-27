@@ -476,7 +476,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
 }
 
 // Nothing reads this.
-s32 data_ov002_0212c5a4;
+s32 gUnusedCommuJumpWord;
 
 s32 gCommuJumpPokemonPlacementsGuard;
 extern class CCommuFieldMapJumpState gCommuFieldMapJumpState;

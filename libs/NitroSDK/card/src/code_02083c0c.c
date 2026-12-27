@@ -14,7 +14,7 @@ CARDRomStat gRomReadState __attribute__((aligned(32)));
 void OS_WakeupThreadDirect(OSThread *thread);
 void CARDi_CheckPulledOutCore(u32 id);
 void OS_WakeupThread(OSThreadQueue *queue);
-CARDRomHeader *data_020a9b50 = (CARDRomHeader *) 0x027ffe00;
+CARDRomHeader *gCardRomHeader = (CARDRomHeader *) 0x027ffe00;
 OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
 void OS_SetIrqFunction(OSIrqMask intrBit, void (*function)(void));
 void DC_StoreRange(const void *addr, u32 size);
@@ -145,7 +145,7 @@ int CARDi_TryReadCardDma(CARDRomStat *romStat) {
     if (dmaAligned && len != 0) {
         ok = 1;
     }
-    romStat->mCtrl = (data_020a9b50->mRomCtrl & ~0x7000000) | 0xa1000000;
+    romStat->mCtrl = (gCardRomHeader->mRomCtrl & ~0x7000000) | 0xa1000000;
     if (ok) {
         u32 e;
         e = OS_DisableInterrupts();
@@ -224,7 +224,7 @@ void CARDi_ReadCard(CARDRomStat *romStat) {
 u32 CARDi_ReadRomIDCore(void) {
     u32 ctrl;
     CARDi_SetRomOp(0xb8000000, 0);
-    ctrl = (data_020a9b50->mRomCtrl & ~0x7000000) | 0xa7000000;
+    ctrl = (gCardRomHeader->mRomCtrl & ~0x7000000) | 0xa7000000;
     reg_MI_MCCNT1 = ctrl & ~0x1fff;
     while (!(reg_MI_MCCNT1 & CARD_ROMCNT_DATA_READY)) {
     }

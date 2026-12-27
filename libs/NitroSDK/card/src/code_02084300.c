@@ -1,7 +1,7 @@
 #include "code_02084300.h"
 #include "code_02083370.h"
 
-CardPullout data_020c8f00;
+CardPullout gCardPullout;
 
 void OS_Terminate(void);
 void CARD_TerminateForPulledOut(void);
@@ -89,7 +89,7 @@ int CARDi_Request(CARDiCommon *common, u32 reqType, int tries) {
 void CARD_InitPulledOutCallback(void) {
     PXI_Init();
     PXI_SetFifoRecvCallback(CARD_PULLOUT_PXI_TAG, CARDi_PulledOutCallback);
-    data_020c8f00.callback = NULL;
+    gCardPullout.callback = NULL;
 }
 
 // Tag 14 callback: the first pulled-out command sets the pulledOut flag, calls the user callback and ends the program
@@ -97,13 +97,13 @@ void CARD_InitPulledOutCallback(void) {
 void CARDi_PulledOutCallback(int tag, u32 data, BOOL err) {
     if ((data & 0x3f) == CARD_PULLOUT_MESSAGE) {
         BOOL terminate;
-        if (data_020c8f00.pulledOut != 0) {
+        if (gCardPullout.pulledOut != 0) {
             return;
         }
-        data_020c8f00.pulledOut = 1;
+        gCardPullout.pulledOut = 1;
         terminate = 1;
-        if (data_020c8f00.callback != NULL) {
-            terminate = data_020c8f00.callback();
+        if (gCardPullout.callback != NULL) {
+            terminate = gCardPullout.callback();
         }
         if (terminate == 0) {
             return;

@@ -1919,7 +1919,7 @@ void CFieldContext::LoadDownloadedChapterFiles(s32 chapter) {
     mChapter = chapter;
     chapterRow = gChapterStartTable.GetEntry(chapter);
     scriptSize = gSaveData.GetBackupSlotBuffer()->mBodySize >> 8;
-    func_02079fa8(gSaveData.GetBackupSlotBuffer(), mChapterScriptBuffer);
+    MI_UncompressLZ8(gSaveData.GetBackupSlotBuffer(), mChapterScriptBuffer);
     mChapterScript.SetData(mChapterScriptBuffer, scriptSize, 1);
     mChapterMessageFile->Load(chapterRow->mMessageFileNumber + 0x1000003, mChapterMessageBuffer);
     gMessageFiles.Add(mChapterMessageFile);

@@ -113,7 +113,7 @@ s32 SOCLi_ConsumeCPSBuffer(SOCLSocket *socket) {
     return consumed;
 }
 
-u32 data_ov004_022f2bf4[2];
+u32 gUdpDropCounts[2];
 
 s32 SOCLi_ReadUdpBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 *remotePort, u32 *peerAddr, s32 isBlocking) {
     SOCLiSocketRecvCommandPipe *inPipe = socket->mReceiveBlock;
@@ -183,10 +183,10 @@ s32 SOCLi_UdpRecvCallback(void *data, u32 length, SOCLSocket *socket) {
                 inPipe->mUdpDataOut = datagram;
             }
         } else {
-            data_ov004_022f2bf4[0]++;
+            gUdpDropCounts[0]++;
         }
     } else {
-        data_ov004_022f2bf4[1]++;
+        gUdpDropCounts[1]++;
     }
     if (socket->mLocalPort == 0) {
         socket->mLocalPort = socket->mCps.mLocalPort;

@@ -1,24 +1,25 @@
 #include "code_020d00c0.h"
 
-extern struct BeaconDownloadControl data_ov027_020eac80;
+extern struct BeaconDownloadControl gBeaconDownloadControl;
 
 void SetBeaconState(s32 state) {
-    if (data_ov027_020eac80.mLog != NULL) {
-        data_ov027_020eac80.mLog("%s -> ", data_ov027_020ea954[data_ov027_020eac80.mBeaconDownload->mState]);
+    if (gBeaconDownloadControl.mLog != NULL) {
+        gBeaconDownloadControl.mLog("%s -> ",
+                                    gBeaconDownloadStateNames[gBeaconDownloadControl.mBeaconDownload->mState]);
     }
-    data_ov027_020eac80.mBeaconDownload->mState = state;
-    if (data_ov027_020eac80.mLog != NULL) {
-        data_ov027_020eac80.mLog("%s\n", data_ov027_020ea954[data_ov027_020eac80.mBeaconDownload->mState]);
+    gBeaconDownloadControl.mBeaconDownload->mState = state;
+    if (gBeaconDownloadControl.mLog != NULL) {
+        gBeaconDownloadControl.mLog("%s\n", gBeaconDownloadStateNames[gBeaconDownloadControl.mBeaconDownload->mState]);
     }
 }
 
 void SetBeaconError(s32 errorCode) {
-    if ((u32) (data_ov027_020eac80.mBeaconDownload->mState - 9) > 1) {
-        data_ov027_020eac80.mBeaconDownload->mErrorCode = errorCode;
+    if ((u32) (gBeaconDownloadControl.mBeaconDownload->mState - 9) > 1) {
+        gBeaconDownloadControl.mBeaconDownload->mErrorCode = errorCode;
     }
 }
 
-char *data_ov027_020ea954[10] = {
+char *gBeaconDownloadStateNames[10] = {
     "mywh_SYSSTATE_STOP",       "mywh_SYSSTATE_IDLE",           "mywh_SYSSTATE_SCANNING",
     "mywh_SYSSTATE_BUSY",       "mywh_SYSSTATE_CONNECTED",      "mywh_SYSSTATE_DATASHARING",
     "mywh_SYSSTATE_KEYSHARING", "mywh_SYSSTATE_MEASURECHANNEL", "mywh_SYSSTATE_CONNECT_FAIL",

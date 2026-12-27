@@ -59,7 +59,7 @@ void decrypt_premaster_secret(u8 *secret, u8 *encrypted, CPSPrivateKey *privateK
         return;
     }
     n = privateKey->mModulusLength * 2 / 2 + 1;
-    p0 = data_ov004_022f2c90(n * 0x14);
+    p0 = CPSiAlloc(n * 0x14);
     if (p0 == NULL) {
         return;
     }
@@ -97,7 +97,7 @@ void decrypt_premaster_secret(u8 *secret, u8 *encrypted, CPSPrivateKey *privateK
         CPSi_big_div(NULL, p2, p1, p6, n, p7);
     }
     CPSi_char_from_big(secret, p6, 0x30, n);
-    data_ov004_022f2cbc(p0);
+    CPSiFree(p0);
 }
 
 void ComputeLabeledDigest16(u8 *digest, u8 *label, HttpsState *httpsState) {

@@ -15,13 +15,13 @@ extern "C" {
 #endif
 
 // the texts of the self test and their SHA-1 digests
-extern char data_020a9a38[4];
-extern u8 data_020a9a3c[21];
-extern u8 data_020a9a54[21];
-extern u8 data_020a9a6c[21];
-extern u8 data_020a9a84[21];
-extern char data_020a9a9c[57];
-extern char data_020a9ad8[65];
+extern char gHash2TestTextAbc[4];
+extern u8 gHash2TestDigestA[21];
+extern u8 gHash2TestDigestDigits[21];
+extern u8 gHash2TestDigestAbc[21];
+extern u8 gHash2TestDigestAlphabet[21];
+extern char gHash2TestTextAlphabet[57];
+extern char gHash2TestTextDigits[65];
 
 void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length);
 void DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest);

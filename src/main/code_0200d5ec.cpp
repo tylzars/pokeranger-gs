@@ -116,7 +116,7 @@ void CGameSystem::InitSystem(struct GameSystemParams *params) {
     gScreenOamBuffers->Init(0);
     gScreenOamBuffers[1].Init(1);
     gTouchInput.Init(1);
-    InitScripts(&data_020b6160);
+    InitScripts(&gUnusedScriptData);
     mIsSceneStopped = FALSE;
     mBinaryFileLoadManage.Init();
     for (i = 0; i < params->mArchiveCount; i++) {

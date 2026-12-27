@@ -20,7 +20,7 @@ struct StreamWork {
     /* 8 */ u8 *mDecodeBuffer;
 };
 
-extern struct StreamWork data_020c5630;
+extern struct StreamWork gStreamWork;
 extern NNSSndStrmPlayer sStrmPlayer[];
 extern NNSSndStrmThread sStrmThread;
 

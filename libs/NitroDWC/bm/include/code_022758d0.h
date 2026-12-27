@@ -20,7 +20,7 @@ struct ErrorState {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct ErrorState data_ov004_022ef460;
+extern struct ErrorState gErrorState;
 #ifdef __cplusplus
 }
 #endif

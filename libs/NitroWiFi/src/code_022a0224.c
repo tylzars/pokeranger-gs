@@ -22,8 +22,8 @@
 #include "code_02076f40.h"
 #include "code_022a6ef0.h"
 
-s32 SOC_Poll(struct Unk022a0224Z *entries, u32 entryCount, s64 ticksLeft) {
-    struct Unk022a0224Z *v1;
+s32 SOC_Poll(struct SOCPollFD *entries, u32 entryCount, s64 ticksLeft) {
+    struct SOCPollFD *v1;
     u32 v2;
     s32 v3;
     BOOL v4;

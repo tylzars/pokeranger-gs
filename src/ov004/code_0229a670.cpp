@@ -16,7 +16,7 @@ void HttpThreadMain(void *param) {
     s32 used;
     s32 lengthOrStart;
     s32 colon;
-    struct Unk022a0224Z poll;
+    struct SOCPollFD poll;
     char version[3];
     s32 socket;
     s32 address;

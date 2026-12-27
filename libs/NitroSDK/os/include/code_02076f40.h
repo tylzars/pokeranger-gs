@@ -37,7 +37,7 @@ typedef struct {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern OSThreadSys data_020c6560;
+extern OSThreadSys gThreadSystem;
 #ifdef __cplusplus
 }
 #endif

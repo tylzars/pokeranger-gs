@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct ModeMaxEntries {
-    /* 00 */ u8 mUnk_00[26];
+    /* 00 */ u8 mEntries[26];
 } ModeMaxEntries;
 
 u32 GetModeMaxEntry(u16 mode);
@@ -14,5 +14,5 @@ u32 GetModeMaxEntry(u16 mode) {
     ModeMaxEntries maxEntries;
 
     maxEntries = gModeMaxEntries[0];
-    return maxEntries.mUnk_00[mode];
+    return maxEntries.mEntries[mode];
 }

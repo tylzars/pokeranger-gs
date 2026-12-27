@@ -102,7 +102,7 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
     s32 attempts;
     SOCSockAddrIn senderAddress;
     s32 srcLen;
-    struct Unk022a0224Z set;
+    struct SOCPollFD set;
     WaitTimeout wait;
     SOCSockAddrIn bindAddress;
     s32 scanResult;
@@ -1266,7 +1266,7 @@ s32 SendItemChainPacket(SendPacketScratch *buf, PacketTag *list, s32 descriptor)
         }
         return -1;
     }
-    container->mUnk_00 = 0;
+    container->mUnused00 = 0;
     container->mLength = PacketSwapBytes16(fields.mPayloadLength);
     fields.mPayloadLength += 4;
     FillPayloadRecord(0, payloadRecord, container, &fields.mPayloadLength, &fields.mFlags, &fields.mPayloadCrc);
@@ -1301,7 +1301,7 @@ s32 SendWantedMaskPacket(SendPacketScratch *buf, PacketTag *list, s32 descriptor
     FillBytes2(&item, 0, 8);
     FillBytes2(packetBuffer, 0, 0x5dc);
     item.mType = PAYLOAD_ITEM_WANTED_MASK;
-    item.mUnk_01 = 0;
+    item.mHasNext = 0;
     item.mLength = PacketSwapBytes16(4);
     item.mWantedRecordMask = gRequestState.mWantedRecordMask;
     item.mWantedRecordMask = SwapBytes32(item.mWantedRecordMask);
@@ -1341,7 +1341,7 @@ s16 BuildTwoItemChain(void *buffer) {
     u32 value;
     totalSize = 0;
     firstItem->mType = gRequestState.mItemType;
-    firstItem->mUnk_01 = 1;
+    firstItem->mHasNext = 1;
     firstLength = gRequestState.mItemLength;
     CopyBytes(firstItem->mValue, gRequestState.mItemBytes, firstLength);
     firstItem->mLength = PacketSwapBytes16(firstLength);
@@ -1351,7 +1351,7 @@ s16 BuildTwoItemChain(void *buffer) {
     totalSize += firstSize;
     secondItem = OFFSET_PTR(OutgoingPacketItem, firstItem, firstSize);
     ((u8 *) firstItem)[firstSize] = PACKET_ITEM_TRAILER;
-    secondItem->mUnk_01 = 0;
+    secondItem->mHasNext = 0;
     secondItem->mNextOffset = PacketSwapBytes16(0);
     value = SwapBytes32(0xe);
     CopyBytes(secondItem->mValue, &value, 4);
@@ -1377,10 +1377,10 @@ void FillPacketHeader(void *buffer, s32 kind, s32 payloadLength, s32 flags, s8 p
                       const u8 *tagBytes) {
     PacketHeader *header = buffer;
     header->mNonzeroWord = PacketSwapBytes16(1);
-    header->mUnk_02 = 0;
-    header->mUnk_04 = 0;
+    header->mUnused02 = 0;
+    header->mUnused04 = 0;
     header->mKind = PacketSwapBytes16(kind);
-    header->mUnk_08 = 0;
+    header->mUnused08 = 0;
     header->mPayloadLength = PacketSwapBytes16(payloadLength);
     header->mFlags = PacketSwapBytes16(flags);
     header->mPayloadCrc = payloadCrc;
@@ -1648,10 +1648,10 @@ s32 RecvFromSocket(s32 descriptor, void *buffer, s32 length, s32 flags, SOCSockA
     return SOC_RecvFrom(descriptor, buffer, length, flags, address);
 }
 
-s32 PollSocketWithTimeout(s32 unusedDescriptorLimit, struct Unk022a0224Z *set, void *unusedSecondSet,
-                          void *unusedThirdSet, WaitTimeout *timeout) {
+s32 PollSocketWithTimeout(s32 unusedDescriptorLimit, struct SOCPollFD *set, void *unusedSecondSet, void *unusedThirdSet,
+                          WaitTimeout *timeout) {
     u64 ticks;
-    struct Unk022a0224Z setCopy = *set;
+    struct SOCPollFD setCopy = *set;
 
     ticks = 0;
     ticks += (u64) timeout->mSeconds * 0x1ff6210 / 64;
@@ -1727,13 +1727,13 @@ u16 NextRandomValue(void) {
     return ((gRandomState[0] >> 16) * 0x7fff) >> 16;
 }
 
-void ClearPollEntry(struct Unk022a0224Z *entry) {
+void ClearPollEntry(struct SOCPollFD *entry) {
     entry->mSocket = NULL;
     entry->mEvents = 0;
     entry->mReturnedEvents = 0;
 }
 
-void SetPollEntryForRead(s32 descriptor, struct Unk022a0224Z *entry) {
+void SetPollEntryForRead(s32 descriptor, struct SOCPollFD *entry) {
     entry->mSocket = descriptor;
     entry->mEvents = 1;
 }

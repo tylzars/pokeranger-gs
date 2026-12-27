@@ -154,7 +154,7 @@ s32 CBackupBase::Open() {
 
 s32 CBackupBase::Close() {
     if (mIsOpen != FALSE) {
-        func_02076e84((u16) mLockId);
+        OS_ReleaseLockID((u16) mLockId);
         mIsOpen = FALSE;
         mLockId = -3;
     }
@@ -203,7 +203,7 @@ BOOL TryIdentifyBackup(struct BackupScript *owner) {
         gBackupTotalSize = CARD_GetBackupTotalSize();
         gBackupIdentified = TRUE;
     }
-    func_02076e84((u16) lockId);
+    OS_ReleaseLockID((u16) lockId);
     return gBackupIdentified;
 }
 

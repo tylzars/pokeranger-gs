@@ -12,13 +12,13 @@
 
 s32 CPSi_TcpWrite2Raw(const u8 *a0, u32 a1, const u8 *a2, s32 a3, CPSSoc *a4);
 
-const u8 data_ov004_022b00c8[8] = {0x15, 3, 0, 0, 2, 1, 0x29, 0};
+const u8 gNoCertificateAlert[8] = {0x15, 3, 0, 0, 2, 1, 0x29, 0};
 
 void SendOneByteRecordAndMessageDigests(CPSSoc *connection) {
     HttpsState *httpsState = connection->mHttpsState;
     u8 *message;
 
-    message = data_ov004_022f2c90(0x83);
+    message = CPSiAlloc(0x83);
     if (message == NULL) {
         httpsState->mSetupState = 9;
         return;
@@ -48,7 +48,7 @@ void SendOneByteRecordAndMessageDigests(CPSSoc *connection) {
     UpdateMessageHashes(httpsState, message + 0xb, 0x28);
     CPSi_TcpWrite2Raw(message, AppendDigestAndXorSentRecordWithKeyStream(httpsState, message + 6) + 6, 0, 0,
                       connection);
-    data_ov004_022f2cbc(message);
+    CPSiFree(message);
 }
 
 void SendOfferRecord(CPSSoc *connection) {
@@ -60,7 +60,7 @@ void SendOfferRecord(CPSSoc *connection) {
     s32 payloadLength;
     u32 offeredIndex;
 
-    message = data_ov004_022f2c90(0x98);
+    message = CPSiAlloc(0x98);
     if (message == NULL) {
         httpsState->mSetupState = 9;
         return;
@@ -91,10 +91,10 @@ void SendOfferRecord(CPSSoc *connection) {
     cursor += 2;
     *byteCursor = 4;
     for (; offeredIndex < 2; offeredIndex++) {
-        *cursor = data_ov004_022b306c.mOfferedValues[offeredIndex] >> 8;
+        *cursor = gSslSettings.mOfferedValues[offeredIndex] >> 8;
         byteCursor = cursor + 1;
         cursor += 2;
-        *byteCursor = data_ov004_022b306c.mOfferedValues[offeredIndex];
+        *byteCursor = gSslSettings.mOfferedValues[offeredIndex];
     }
     *cursor = 1;
     cursor[1] = 0;
@@ -111,10 +111,10 @@ void SendOfferRecord(CPSSoc *connection) {
     message[8] = payloadLength - 4;
     CPSi_TcpWrite2Raw(message, payloadLength + 5, 0, 0, connection);
     UpdateMessageHashes(httpsState, message + 5, payloadLength);
-    data_ov004_022f2cbc(message);
+    CPSiFree(message);
 }
 
-extern const u8 data_ov004_022b00c8[];
+extern const u8 gNoCertificateAlert[];
 
 void send_client_key_exchange(CPSSoc *connection) {
     HttpsState *httpsState = connection->mHttpsState;
@@ -132,14 +132,14 @@ void send_client_key_exchange(CPSSoc *connection) {
     u16 *exponent;
 
     if (httpsState->mDatesSeen != 0) {
-        CPSi_TcpWrite2Raw(data_ov004_022b00c8, 7, 0, 0, connection);
+        CPSi_TcpWrite2Raw(gNoCertificateAlert, 7, 0, 0, connection);
     }
     httpsState->mMasterSecret[0] = 3;
     httpsState->mMasterSecret[1] = 0;
     FillNonzeroRandomBytes(&httpsState->mMasterSecret[2], 0x2e);
     modulusLength = httpsState->mFirstValueLength;
     digitCount = (modulusLength * 2) / 2;
-    paddedSecret = data_ov004_022f2c90(modulusLength);
+    paddedSecret = CPSiAlloc(modulusLength);
     if (paddedSecret == NULL) {
         httpsState->mSetupState = 9;
         return;
@@ -149,9 +149,9 @@ void send_client_key_exchange(CPSSoc *connection) {
     FillNonzeroRandomBytes(paddedSecret + 2, modulusLength - 0x33);
     paddedSecret[modulusLength - 0x31] = 0;
     MI_CpuCopy8(httpsState->mMasterSecret, paddedSecret + modulusLength - 0x30, sizeof(httpsState->mMasterSecret));
-    result = data_ov004_022f2c90(digitCount * 8);
+    result = CPSiAlloc(digitCount * 8);
     if (result == NULL) {
-        data_ov004_022f2cbc(paddedSecret);
+        CPSiFree(paddedSecret);
         httpsState->mSetupState = 9;
         return;
     }
@@ -164,10 +164,10 @@ void send_client_key_exchange(CPSSoc *connection) {
     savedPriority = LowerSslThreadPriority();
     CPSi_big_power(result, base, exponent, digitCount, modulus);
     RestoreSslThreadPriority(savedPriority);
-    record = data_ov004_022f2c90(modulusLength + 0x49);
+    record = CPSiAlloc(modulusLength + 0x49);
     if (record == NULL) {
-        data_ov004_022f2cbc(paddedSecret);
-        data_ov004_022f2cbc(result);
+        CPSiFree(paddedSecret);
+        CPSiFree(result);
         httpsState->mSetupState = 9;
         return;
     }
@@ -192,7 +192,7 @@ void send_client_key_exchange(CPSSoc *connection) {
     }
     CPSi_TcpWrite2Raw(record, modulusLength + 9, 0, 0, connection);
     UpdateMessageHashes(httpsState, record + 5, modulusLength + 4);
-    data_ov004_022f2cbc(record);
-    data_ov004_022f2cbc(result);
-    data_ov004_022f2cbc(paddedSecret);
+    CPSiFree(record);
+    CPSiFree(result);
+    CPSiFree(paddedSecret);
 }

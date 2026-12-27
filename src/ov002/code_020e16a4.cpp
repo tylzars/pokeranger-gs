@@ -248,8 +248,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
             context->GetPlayer(-1)->ClearSolidColor();
         case 3: {
             struct ScriptBlock *scriptBlock;
-            data_ov002_02128bfc.mX = 0;
-            data_ov002_02128bfc.mY = 0;
+            gUnusedActorLoadCount.mX = 0;
+            gUnusedActorLoadCount.mY = 0;
             switch (context->GetScriptFunction()[0]) {
                 case 's':
                     scriptBlock = context->mCommonScript.GetScriptBlock();
@@ -513,7 +513,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                     eventActor->SetFacingMode(1, NULL);
                     eventActor->mDrawImp.mPolygonId = 8;
                     mState = 4;
-                    data_ov002_02128bfc.mY++;
+                    gUnusedActorLoadCount.mY++;
                     if (context->mMapKind == 1) {
                         ((CFieldActor *) eventActor)->mShadow.Disable();
                     }
@@ -661,7 +661,7 @@ void CFieldAuthoringEventState::RequestPartyNpc(s32 objectId, s32 partyNpcId, s8
 }
 
 CFieldAuthoringEventState gFieldAuthoringEventState;
-struct Vec2 data_ov002_02128bfc;
+struct Vec2 gUnusedActorLoadCount;
 
 void CFieldAuthoringEventState::RequestPartyPokemon(u32 objectId, s32 pokemonId) {
     s32 slot;

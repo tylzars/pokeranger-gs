@@ -256,7 +256,7 @@ void CSkyEnemyObject::UpdateArcMove() {
     fx32 x = -FX_Mul(FX_SinCosTable_[phase + 1], mArcHalfLength);
     fx32 y = FX_Mul(FX_SinCosTable_[phase], mArcHeight);
     s32 angle = FX_Atan2Idx(mMoveGoalPos.y - mMoveStartPos.y, mMoveGoalPos.x - mMoveStartPos.x) >> 4 << 1;
-    func_02070dfc(&mtx, FX_SinCosTable_[angle], FX_SinCosTable_[angle + 1]);
+    MTX_Rot22_(&mtx, FX_SinCosTable_[angle], FX_SinCosTable_[angle + 1]);
     s32 dx = FX_Mul(mtx._[0], x) + FX_Mul(mtx._[2], y);
     s32 centreY = mMoveStartPos.y;
     s32 centreX = mMoveStartPos.x;
@@ -950,8 +950,8 @@ BOOL CSkyEnemyObject::IsHittingPlayer() {
             offsetY = playerPos->mY - mHitY;
             angle = mAngle - 0x4000 - mCamera->mAngles.z;
             if (angle != 0) {
-                func_02070dfc(matrix, FX_SinCosTable_[(u16) -angle >> 4 << 1],
-                              FX_SinCosTable_[((u16) -angle >> 4 << 1) + 1]);
+                MTX_Rot22_(matrix, FX_SinCosTable_[(u16) -angle >> 4 << 1],
+                           FX_SinCosTable_[((u16) -angle >> 4 << 1) + 1]);
                 rotationX = matrix[0];
                 rotationY = matrix[2];
                 offsetX = FX_Mul(rotationX, offsetX) + FX_Mul(rotationY, offsetY);

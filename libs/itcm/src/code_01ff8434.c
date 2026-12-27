@@ -17,7 +17,7 @@ void ReadHeaderAndTwoRegionsFromCard(void) {
     u32 savedInterrupts;
     u32 i;
 
-    romOffset = SYSTEM_WORK_PTR->mUnk_02c;
+    romOffset = SYSTEM_WORK_PTR->mRomBaseOffset;
     if (romOffset >= 0x8000) {
         ReadCardBlocksToBuffer(romOffset, 0x027ffe00, 0x160);
     }

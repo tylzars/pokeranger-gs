@@ -11,6 +11,6 @@ static u8 sModulus[128] = {
 
 static u8 sExponent[3] = {0x01, 0x00, 0x01};
 
-struct CPSCaInfo data_ov004_022b101c = {"ZA, Western Cape, Cape Town, Thawte Consulting cc, Certification Services "
+struct CPSCaInfo gThawteServerCaInfo = {"ZA, Western Cape, Cape Town, Thawte Consulting cc, Certification Services "
                                         "Division, Thawte Server CA, server-certs@thawte.com",
                                         sizeof(sModulus), sModulus, sizeof(sExponent), sExponent};

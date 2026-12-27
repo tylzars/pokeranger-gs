@@ -2,11 +2,11 @@
 #include "code_02079d64.h"
 #include "code_0226f034.h"
 
-extern const u8 data_ov004_022acbf4[];
-extern const u8 data_ov004_022acc04[];
+extern const u8 gWepKeyByteOrder[];
+extern const u8 gWepKeyNibbleMap[];
 
-const u8 data_ov004_022acbf4[16] = {5, 1, 0xc, 4, 2, 3, 0xa, 0, 0xb, 7, 9, 8, 6, 0, 0, 0};
-const u8 data_ov004_022acc04[16] = {0xa, 0xd, 0xe, 8, 9, 3, 6, 0, 0xc, 5, 2, 7, 0xb, 1, 0xf, 4};
+const u8 gWepKeyByteOrder[16] = {5, 1, 0xc, 4, 2, 3, 0xa, 0, 0xb, 7, 9, 8, 6, 0, 0, 0};
+const u8 gWepKeyNibbleMap[16] = {0xa, 0xd, 0xe, 8, 9, 3, 6, 0, 0xc, 5, 2, 7, 0xb, 1, 0xf, 4};
 
 void MakeUsbWepKey(const u8 *name, u8 *wepKey) {
     u8 copy[13];
@@ -32,7 +32,7 @@ void MakeUsbWepKey(const u8 *name, u8 *wepKey) {
     MI_CpuCopy8(wepKey, copy, 13);
     copyIndex = 0;
     source = copy;
-    target = data_ov004_022acbf4;
+    target = gWepKeyByteOrder;
     for (; copyIndex < 13; copyIndex++) {
         wepKey[*target] = *source;
         source++;
@@ -43,7 +43,7 @@ void MakeUsbWepKey(const u8 *name, u8 *wepKey) {
     }
     for (convIndex = 0; convIndex < 13; convIndex++) {
         u8 keyByte = wepKey[convIndex];
-        wepKey[convIndex] = (data_ov004_022acc04[(keyByte >> 4) & 15] << 4) | data_ov004_022acc04[keyByte & 15];
+        wepKey[convIndex] = (gWepKeyNibbleMap[(keyByte >> 4) & 15] << 4) | gWepKeyNibbleMap[keyByte & 15];
     }
     for (mixIndex = 0; mixIndex < 3; mixIndex++) {
         wepKey[mixIndex] ^= wepKey[mixIndex + 6];

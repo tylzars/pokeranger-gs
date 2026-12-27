@@ -26,7 +26,7 @@ struct TexLoadState {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct TexLoadState data_020c64dc[1];
+extern struct TexLoadState gTexLoadState[1];
 #ifdef __cplusplus
 }
 #endif

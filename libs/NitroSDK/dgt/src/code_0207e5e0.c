@@ -5,16 +5,16 @@
 #include "code_0207e9c4.h"
 #include "code_0207e930.h"
 
-extern struct Hash2TestTable data_020a9a04;
-extern char data_020a9a00[2];
+extern struct Hash2TestTable gHash2TestTable;
+extern char gHash2TestTextA[2];
 
 void DGTi_hash2_arm4_small(DGTHash2Context *ctx, const void *block, s32 length);
 
-char data_020a9a00[2] = "a";
-struct Hash2TestTable data_020a9a04 = {
+char gHash2TestTextA[2] = "a";
+struct Hash2TestTable gHash2TestTable = {
     DGTi_hash2_arm4_small,
-    {data_020a9a6c, data_020a9a84, data_020a9a3c, data_020a9a54},
-    {data_020a9a38, data_020a9a9c, data_020a9a00, data_020a9ad8},
+    {gHash2TestDigestAbc, gHash2TestDigestAlphabet, gHash2TestDigestA, gHash2TestDigestDigits},
+    {gHash2TestTextAbc, gHash2TestTextAlphabet, gHash2TestTextA, gHash2TestTextDigits},
     {1, 1, 1000000, 10},
 };
 
@@ -39,7 +39,7 @@ void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
             MI_CpuCopy8(input, buf + ctx->mBufferLen, chunkLen);
             length -= chunkLen;
             input += chunkLen;
-            data_020a9a04.mHashBlockFunc(ctx, buf, 0x40);
+            gHash2TestTable.mHashBlockFunc(ctx, buf, 0x40);
             ctx->mBufferLen = 0;
         } else {
             MI_CpuCopy8(input, buf + ctx->mBufferLen, length);
@@ -51,13 +51,13 @@ void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
         chunkLen = length & ~0x3f;
         length -= chunkLen;
         if (((u32) input & 3) == 0) {
-            data_020a9a04.mHashBlockFunc(ctx, input, chunkLen);
+            gHash2TestTable.mHashBlockFunc(ctx, input, chunkLen);
             input += chunkLen;
         } else {
             do {
                 MI_CpuCopy8(input, buf, 0x40);
                 input += 0x40;
-                data_020a9a04.mHashBlockFunc(ctx, buf, 0x40);
+                gHash2TestTable.mHashBlockFunc(ctx, buf, 0x40);
                 chunkLen -= 0x40;
             } while ((s32) chunkLen > 0);
         }
@@ -99,7 +99,7 @@ void DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest) {
             blockWords[wordIndex] = 0;
             wordIndex++;
         }
-        data_020a9a04.mHashBlockFunc(ctx, blockWords, 0x40);
+        gHash2TestTable.mHashBlockFunc(ctx, blockWords, 0x40);
         wordIndex = 0;
     }
     while (wordIndex < 0xe) {
@@ -116,7 +116,7 @@ void DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest) {
     blockBytes[0x3a] = bitCountHigh >> 8;
     blockBytes[0x39] = bitCountHigh >> 0x10;
     blockBytes[0x38] = bitCountHigh >> 0x18;
-    data_020a9a04.mHashBlockFunc(ctx, blockWords, 0x40);
+    gHash2TestTable.mHashBlockFunc(ctx, blockWords, 0x40);
     stateWord0 = ctx->mWords[0];
     digest[0] = stateWord0 >> 0x18;
     digest[1] = stateWord0 >> 0x10;
@@ -146,11 +146,11 @@ void DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest) {
     MIi_CpuClear32(0, &ctx, 4);
 }
 
-extern const HmacHashFuncs data_020a18f4[3];
+extern const HmacHashFuncs gHmacHashFuncsTemplates[3];
 
-const HmacHashFuncs data_020a18f4[3] = {{0x14, 0x40, NULL, NULL, NULL, NULL, NULL},
-                                        {0x14, 0x40, NULL, NULL, NULL, NULL, NULL},
-                                        {0x14, 0x40, NULL, NULL, NULL, NULL, NULL}};
+const HmacHashFuncs gHmacHashFuncsTemplates[3] = {{0x14, 0x40, NULL, NULL, NULL, NULL, NULL},
+                                                  {0x14, 0x40, NULL, NULL, NULL, NULL, NULL},
+                                                  {0x14, 0x40, NULL, NULL, NULL, NULL, NULL}};
 
 void DGT_Hash2CalcHmac(s32 digest, s32 binPtr, s32 binLen, s32 keyPtr, s32 keyLen) {
     HmacHashFuncs *v1;
@@ -159,7 +159,7 @@ void DGT_Hash2CalcHmac(s32 digest, s32 binPtr, s32 binLen, s32 keyPtr, s32 keyLe
     HmacHashFuncs sp8;
 
     v1 = &sp8;
-    *v1 = data_020a18f4[0];
+    *v1 = gHmacHashFuncsTemplates[0];
     sp8.mContext = sp38;
     sp8.mDigestBuffer = sp24;
     sp8.mReset = (void (*)(void *)) DGT_Hash2Reset;

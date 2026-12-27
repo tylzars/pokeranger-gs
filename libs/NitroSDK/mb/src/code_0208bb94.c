@@ -95,7 +95,7 @@ void MBi_InitTaskThread(WorkerQueue *workerQueue, u32 totalSize) {
         workerQueue->mFirstTask = 0;
         stackSize = (totalSize - 0xe4) & ~3;
         OS_CreateThread(&workerQueue->mThread, (void (*)(void *)) MBi_TaskThread, workerQueue,
-                        workerQueue->mUnk_d4 + 0x10 + stackSize, stackSize, 0);
+                        workerQueue->mStackArea + 0x10 + stackSize, stackSize, 0);
         OS_WakeupThreadDirect(&workerQueue->mThread);
     }
     OS_RestoreInterrupts(savedInterrupts);

@@ -21,13 +21,13 @@ void UpdateSessionShutDown(void) {
     }
 }
 
-extern u8 data_ov027_020ea9c8[];
+extern u8 gJoinRequestText[];
 
 void ReceiveJoinRequest(s32 aid, s32 size, u8 *data) {
     if (GetOwnAid() != 0) {
         return;
     }
-    if (ReceiveJoinRequest_inline(data_ov027_020ea9c8, data) != 0 && gSessionWork->mUnk_3c == 0) {
+    if (ReceiveJoinRequest_inline(gJoinRequestText, data) != 0 && gSessionWork->mIsJoinClosed == 0) {
         gJoinAcceptText[0] = aid;
         QueueFixedParentCommand(7, gJoinAcceptText);
     } else {
@@ -70,5 +70,5 @@ void ReceiveJoinReply(s32 aid, s32 size, u8 *data) {
     }
 }
 u8 gJoinAcceptText[6] = " GAME";
-u8 data_ov027_020ea9c8[6] = "FREAK";
+u8 gJoinRequestText[6] = "FREAK";
 u8 gJoinFullText[6] = " FULL";

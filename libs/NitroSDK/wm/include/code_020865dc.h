@@ -83,7 +83,7 @@ typedef struct {
     /* 04 */ u8 pad_04[0x6];
     /* 0a */ u16 mPort;
     /* 0c */ u8 pad_0c[0xe];
-    /* 1a */ u16 mUnk_1a;
+    /* 1a */ u16 mSeqNo;
     /* 1c */ u8 pad_1c[0x4];
     /* 20 */ void *mArg;
 } Unk02086bc0;

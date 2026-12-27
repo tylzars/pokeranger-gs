@@ -94,7 +94,7 @@
 #include "main/code_0200148c.h"
 #include "main/code_02010668.h"
 
-s32 data_ov003_0211e514;
+s32 gUnusedComboCounterValue;
 
 // points holds one entry: an index of 1 or more halts.
 void SetVec2At(struct Vec2 *points, s32 x, s32 y, s32 index) {
@@ -109,7 +109,7 @@ CaptureComboCounter::CaptureComboCounter() {}
 
 CaptureComboCounter::~CaptureComboCounter() {}
 
-extern s32 data_ov003_0211e514;
+extern s32 gUnusedComboCounterValue;
 
 void CaptureComboCounter::Init() {
     CActorDataManage *dataManage = &gCaptureActorDataManage;
@@ -146,7 +146,7 @@ void CaptureComboCounter::Init() {
         mSlidingActor.mFixedSortKey = 0x8a8;
     }
     mHideTimer = 0;
-    data_ov003_0211e514 = 2;
+    gUnusedComboCounterValue = 2;
 }
 
 void CaptureComboCounter::UpdateWrapper(s32 frames) {

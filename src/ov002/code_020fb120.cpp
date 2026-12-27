@@ -1226,7 +1226,7 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
 
             distance = gSaveData.GetBlock()->mRideKind == -1 ? 0x64000 : 0x96000;
             angle = player->mFacingAngle;
-            func_02070dfc(&rotation, FX_SinIdx(angle), FX_CosIdx(angle));
+            MTX_Rot22_(&rotation, FX_SinIdx(angle), FX_CosIdx(angle));
             ahead.mX = 0;
             ahead.mY = distance;
             ahead.mY = GetRotatedY(rotation, ahead.mX, ahead.mY);
@@ -1310,7 +1310,7 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
     }
 }
 
-s32 data_ov002_021241c4[2] = {0x34, 1};
+s32 gRunawaySettings[2] = {0x34, 1};
 
 static inline BOOL IsAnimLocked(CFieldWildPokemon *pokemon) {
     return (pokemon->mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
@@ -1352,7 +1352,7 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                 s32 stepX = playerPosition->mX - position->mX;
                 s32 stepY = playerPosition->mY - position->mY;
                 if (ComputeApproxLength(stepX, stepY) > mPokeParam->mNearRange << 12) {
-                    if (data_ov002_021241c4[0] != 0) {
+                    if (gRunawaySettings[0] != 0) {
                         SetMoverKind(this, 6);
                     }
                     StartWaitFacing(FX_Atan2Idx(stepY, stepX));

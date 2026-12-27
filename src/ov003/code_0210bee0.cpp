@@ -823,7 +823,7 @@ void CSkyPlayer::UpdateArcMove() {
     fx32 x = -FX_Mul(FX_SinCosTable_[phase + 1], mArcHalfLength);
     fx32 y = FX_Mul(FX_SinCosTable_[phase], mArcHeight);
     s32 angle = FX_Atan2Idx(mArcGoalY - mArcCenterY, mArcGoalX - mArcCenterX) >> 4 << 1;
-    func_02070dfc(&mtx, FX_SinCosTable_[angle], FX_SinCosTable_[angle + 1]);
+    MTX_Rot22_(&mtx, FX_SinCosTable_[angle], FX_SinCosTable_[angle + 1]);
     s32 dx = FX_Mul(mtx._[0], x);
     dx += FX_Mul(mtx._[2], y);
     s32 centreX = mArcCenterX;

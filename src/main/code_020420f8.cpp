@@ -702,7 +702,7 @@ s32 gGroupModeStarts[9] = {0, 1, 3, 5, 6, 7, 8, 9, 0xa};
 s32 gCommandGroups[11] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa};
 s32 gCommandSubgroupStarts[13] = {0, 1, 3, 4, 6, 0xa, 0xb, 0xf, 0x12, 0x13, 0x14, 0x15, 0x16};
 s32 gCommandSubgroups[13] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc};
-s32 data_020b7cc0;
+s32 gHasPostedRequest;
 s32 gHostCount;
 BOOL gIsAcceptingEntry;
 WMBssDesc gHostList[14];
@@ -731,11 +731,11 @@ void CCommuDataManager::SetPlayerCommand(u8 aid, s32 command, u16 arg) {
 void SetRequest(u8 request, u16 arg) {
     gCommuData.mRequest = request;
     gCommuData.mRequestArg = arg;
-    if (data_020b7cc0 > 0) {
-        data_020b7cc0 = 1;
+    if (gHasPostedRequest > 0) {
+        gHasPostedRequest = 1;
     }
     if (request != 0) {
-        data_020b7cc0 = 1;
+        gHasPostedRequest = 1;
     }
 }
 

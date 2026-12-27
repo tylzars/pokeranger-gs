@@ -12,11 +12,11 @@ extern "C" {
 
 extern OSThread gTcpipThread;
 
-extern OSThread data_ov004_022f2e24;
+extern OSThread gScavengerThread;
 
-extern u32 data_ov004_022b3040;
-extern u16 data_ov004_022f2c7e;
-extern u16 data_ov004_022f2c82;
+extern u32 gHelperThreadsPriority;
+extern u16 gMyMss;
+extern u16 gIpId;
 
 void CPS_SetThreadPriority(s32 priority);
 
@@ -120,7 +120,7 @@ struct CPSArpCache {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct CPSArpCache data_ov004_022f2cfc[];
+extern struct CPSArpCache gArpCache[];
 #ifdef __cplusplus
 }
 #endif
@@ -141,7 +141,7 @@ struct CPSFragTable {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct CPSFragTable data_ov004_022f2fa4[];
+extern struct CPSFragTable gFragTable[];
 #ifdef __cplusplus
 }
 #endif
@@ -190,7 +190,7 @@ BOOL valid_IP(int sourceAddress, int destAddress);
 
 typedef struct IcmpHeader {
     /* 00 */ u8 mType;
-    /* 01 */ u8 mUnk_01;
+    /* 01 */ u8 mCode;
     /* 02 */ u16 mChecksum;
     /* 04 */ u16 mIdentifier;
     /* 06 */ u16 mSequence;
@@ -334,7 +334,7 @@ void dt_fin(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length);
 typedef struct UdpHeader {
     /* 00 */ u16 mSourcePort;
     /* 02 */ u16 mDestPort;
-    /* 04 */ u16 mUnk_04;
+    /* 04 */ u16 mLength;
     /* 06 */ u16 mChecksum;
 } UdpHeader;
 
@@ -371,7 +371,7 @@ typedef struct ArpPacket {
 
 // Frame start: two addresses and a type word, then an IP packet or an ARP packet.
 typedef struct EthernetHeader {
-    /* 00 */ u8 mUnk_00[0xc];
+    /* 00 */ u8 mMacAddresses[0xc];
     /* 0c */ u16 mEtherType;
     union {
         /* 0e */ IpHeader mIp;
@@ -616,11 +616,11 @@ u32 CPS_Resolve(const char *name);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *(*data_ov004_022f2c90)(u32 size);
+extern void *(*CPSiAlloc)(u32 size);
 extern s32 CPSNetMask;
 extern s32 CPSGatewayIp;
-extern void (*data_ov004_022f2cbc)(void *block);
-extern MATHRandContext32 data_ov004_022f2ce4;
+extern void (*CPSiFree)(void *block);
+extern MATHRandContext32 CPSiRand32ctx;
 #ifdef __cplusplus
 }
 #endif

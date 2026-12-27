@@ -24,7 +24,7 @@ void ReceiveCommandTableClearOrder(s32 aid, s32 size, u8 *data) {
     gCommandTable->mTable = 0;
     gCommandTable->mTableCount = 0;
     gCommandTable->mContext = 0;
-    gCommandTable->mUnk_14 = 1;
+    gCommandTable->mIsCleared = 1;
     QueueFixedCommand(0xf, data);
 }
 

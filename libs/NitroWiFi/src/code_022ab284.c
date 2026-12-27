@@ -12,8 +12,8 @@
 
 void WcmWmReset(void);
 s32 WM_StartDCF(WirelessMessageCallback a0, void *a1, u32 a2);
-s32 func_ov004_022ab17c(s32 a0, s32 a1);
-s32 func_ov004_022ab1a8(s32 a0);
+s32 CountChannelBits(s32 a0, s32 a1);
+s32 CountLeadingZeroBits(s32 a0);
 
 void WcmWmcbCommon(struct WirelessMessage *callback) {
     s32 result;
@@ -128,14 +128,14 @@ void WcmWmcbScanEx(WMStartScanExCallback *callback) {
                     }
                     option = gWcmWork->mOption;
                     if ((option & 0xc00000) == 0xc00000 &&
-                        (channelCount = func_ov004_022ab17c(option & 0x3ffe, option)) != 0) {
+                        (channelCount = CountChannelBits(option & 0x3ffe, option)) != 0) {
                         scanCount = gWcmWork->mScanCount;
                         if (scanCount % channelCount == 0) {
                             WcmNotifyEx(8, 0, (void *) scanCount, 0, 0x728);
                         }
                     }
                     gWcmWork->mScanExParam.mChannelList =
-                        1 << WcmGetNextScanChannel(0x20 - func_ov004_022ab1a8(callback->mChannelList)) >> 1;
+                        1 << WcmGetNextScanChannel(0x20 - CountLeadingZeroBits(callback->mChannelList)) >> 1;
                     rescanWork = gWcmWork;
                     DC_InvalidateRange(rescanWork->mScanExParam.mScanBuf, rescanWork->mScanExParam.mScanBufSize);
                     countWork = gWcmWork;

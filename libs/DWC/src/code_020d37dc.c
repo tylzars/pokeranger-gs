@@ -3,7 +3,7 @@
 #include "code_020d665c.h"
 #include "code_020d2f00.h"
 
-s32 func_ov027_020d5148(void);
+s32 IsKeySendEnabled(void);
 s32 WhGetAidBits(void);
 s32 GetOwnAid(void);
 s32 IsAidConnected(s32 a0);
@@ -106,11 +106,11 @@ s32 UpdateCommunication(void) {
     UpdateShare();
     UpdateSession();
     if (gTransferState.mWork != 0) {
-        if (gTransferState.mWork->mUnk_686 == 0) {
+        if (gTransferState.mWork->mIsPaused == 0) {
             gTransferState.mUpdated = 0;
-            func_ov027_020d370c();
+            UpdateRelayState();
             UpdateChildSend();
-            gTransferState.mWork->mUnk_624 &= 0x8000;
+            gTransferState.mWork->mSendKeys &= 0x8000;
             if (GetRelayState() == 0) {
                 ReadParentRecvRing();
             }
@@ -124,7 +124,7 @@ s32 UpdateCommunication(void) {
         }
         UpdateLinkIfCreated(gTransferState.mWork->mConnectedBitmap);
         if (GetOwnAid() == 0) {
-            func_ov027_020d3660();
+            ResetDisconnectedTransferAids();
         }
         ReleaseTransferIfEndRequested();
     } else {
@@ -471,20 +471,20 @@ s32 ReadPacketHeaderBits(u8 *data, s32 aid) {
     s32 header;
     s32 keyCode;
 
-    gTransferState.mWork->mUnk_60c[aid] = 0;
+    gTransferState.mWork->mRecvKeys[aid] = 0;
     header = *data;
     if ((header & 0x10) == 0x10) {
         keyCode = (u8) (header & 0xc);
         if (keyCode == 0) {
-            gTransferState.mWork->mUnk_60c[aid] |= 0x40;
+            gTransferState.mWork->mRecvKeys[aid] |= 0x40;
         } else if (keyCode == 4) {
-            gTransferState.mWork->mUnk_60c[aid] |= 0x80;
+            gTransferState.mWork->mRecvKeys[aid] |= 0x80;
         } else if (keyCode == 8) {
-            gTransferState.mWork->mUnk_60c[aid] |= 0x20;
+            gTransferState.mWork->mRecvKeys[aid] |= 0x20;
         } else if (keyCode == 0xc) {
-            gTransferState.mWork->mUnk_60c[aid] |= 0x10;
+            gTransferState.mWork->mRecvKeys[aid] |= 0x10;
         }
-        gTransferState.mWork->mUnk_61c[aid] = (*data >> 5) & 7;
+        gTransferState.mWork->mRecvKeyTag[aid] = (*data >> 5) & 7;
     }
     return 1;
 }
@@ -494,31 +494,31 @@ s32 WritePacketHeaderBits(u8 *header) {
     s32 timer;
     s32 keys;
 
-    if (gTransferState.mWork->mUnk_626 != 0) {
+    if (gTransferState.mWork->mIsKeySendBlocked != 0) {
         return 0;
     }
-    if (func_ov027_020d5148() == 0) {
+    if (IsKeySendEnabled() == 0) {
         return 0;
     }
     work = gTransferState.mWork;
-    timer = work->mUnk_67d;
+    timer = work->mKeySendTimer;
     if (timer != 0) {
-        work->mUnk_67d = timer - 1;
+        work->mKeySendTimer = timer - 1;
     }
-    keys = gTransferState.mWork->mUnk_624;
+    keys = gTransferState.mWork->mSendKeys;
     if ((keys & 0x40) != 0) {
         header[0] = header[0] | 0x10;
-        gTransferState.mWork->mUnk_67d = 8;
+        gTransferState.mWork->mKeySendTimer = 8;
     } else if ((keys & 0x80) != 0) {
         header[0] = header[0] | 0x14;
-        gTransferState.mWork->mUnk_67d = 8;
+        gTransferState.mWork->mKeySendTimer = 8;
     } else if ((keys & 0x20) != 0) {
         header[0] = header[0] | 0x18;
-        gTransferState.mWork->mUnk_67d = 8;
+        gTransferState.mWork->mKeySendTimer = 8;
     } else if ((keys & 0x10) != 0) {
         header[0] = header[0] | 0x1c;
-        gTransferState.mWork->mUnk_67d = 8;
+        gTransferState.mWork->mKeySendTimer = 8;
     }
-    header[0] = header[0] | (gTransferState.mWork->mUnk_627 << 5) & 0xff;
+    header[0] = header[0] | (gTransferState.mWork->mSendKeyTag << 5) & 0xff;
     return 0;
 }

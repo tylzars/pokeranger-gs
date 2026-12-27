@@ -7,8 +7,9 @@ s32 WhStartInitialize(void);
 
 s32 WhDecideChannel(void) {
     WhSetSysState(1);
-    data_ov027_020eacb4.mWork->mDecidedChannel = PickRandomChannel(data_ov027_020eacb4.mWork->mLowestBusyChannelMask);
-    return data_ov027_020eacb4.mWork->mDecidedChannel;
+    gWirelessHelperGlobals.mWork->mDecidedChannel =
+        PickRandomChannel(gWirelessHelperGlobals.mWork->mLowestBusyChannelMask);
+    return gWirelessHelperGlobals.mWork->mDecidedChannel;
 }
 
 s32 PickRandomChannel(u16 mask) {
@@ -29,8 +30,9 @@ s32 PickRandomChannel(u16 mask) {
     if (v2 <= 1) {
         return v1;
     }
-    data_ov027_020eacb4.mWork->mChannelRandomSeed = data_ov027_020eacb4.mWork->mChannelRandomSeed * 0x10dcd + 0x3039;
-    v6 = v2 * (data_ov027_020eacb4.mWork->mChannelRandomSeed & 0xff) >> 8;
+    gWirelessHelperGlobals.mWork->mChannelRandomSeed =
+        gWirelessHelperGlobals.mWork->mChannelRandomSeed * 0x10dcd + 0x3039;
+    v6 = v2 * (gWirelessHelperGlobals.mWork->mChannelRandomSeed & 0xff) >> 8;
     for (v4 = 0; v4 < 0x10; v4++) {
         if ((mask & 1) != 0) {
             if (v6 == 0) {
@@ -44,19 +46,19 @@ s32 PickRandomChannel(u16 mask) {
 }
 
 s32 WhAllocWorkAndInitialize(void) {
-    data_ov027_020eacb4.mWork = AllocMemory(sizeof(struct WirelessHelperWork), 0x20);
-    data_ov027_020eacb4.mWork->mReceiveBufferSize = 0;
-    data_ov027_020eacb4.mWork->mSendBufferSize = 0;
-    data_ov027_020eacb4.mWork->mReceiveFunc = 0;
-    data_ov027_020eacb4.mWork->mAid = 0;
-    data_ov027_020eacb4.mWork->mAidBits = 1;
-    data_ov027_020eacb4.mWork->mError = 0;
-    data_ov027_020eacb4.mWork->mSysState = 0;
-    data_ov027_020eacb4.mWork->mParentParam.mUserGameInfo = 0;
-    data_ov027_020eacb4.mWork->mParentParam.mUserGameInfoLength = 0;
-    data_ov027_020eacb4.mWork->mUnk_133c = 0;
-    data_ov027_020eacb4.mWork->mMaxAidCount = 8;
-    data_ov027_020eacb4.mWork->mUnk_1351 = 0;
-    data_ov027_020eacb4.mWork->mUnk_135e = 0;
+    gWirelessHelperGlobals.mWork = AllocMemory(sizeof(struct WirelessHelperWork), 0x20);
+    gWirelessHelperGlobals.mWork->mReceiveBufferSize = 0;
+    gWirelessHelperGlobals.mWork->mSendBufferSize = 0;
+    gWirelessHelperGlobals.mWork->mReceiveFunc = 0;
+    gWirelessHelperGlobals.mWork->mAid = 0;
+    gWirelessHelperGlobals.mWork->mAidBits = 1;
+    gWirelessHelperGlobals.mWork->mError = 0;
+    gWirelessHelperGlobals.mWork->mSysState = 0;
+    gWirelessHelperGlobals.mWork->mParentParam.mUserGameInfo = 0;
+    gWirelessHelperGlobals.mWork->mParentParam.mUserGameInfoLength = 0;
+    gWirelessHelperGlobals.mWork->mUnused133c = 0;
+    gWirelessHelperGlobals.mWork->mMaxAidCount = 8;
+    gWirelessHelperGlobals.mWork->mUnused1351 = 0;
+    gWirelessHelperGlobals.mWork->mIsEntryClosed = 0;
     return WhStartInitialize() != 0;
 }

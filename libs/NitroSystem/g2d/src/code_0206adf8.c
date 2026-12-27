@@ -682,21 +682,21 @@ s32 NNS_G2dCharCanvasDrawChar(NNSG2dCharCanvas *pCanvas, NNSG2dFont *pFont, s32 
     return glyphInfo.mPWidths->mCharWidth;
 }
 
-extern const struct CharCanvasVtable data_0209ca08;
-extern const struct CharCanvasVtable data_0209ca14;
+extern const struct CharCanvasVtable gBgCharCanvasVtable;
+extern const struct CharCanvasVtable gObj1DCharCanvasVtable;
 
 extern const u8 gObjSizes[4][4][2];
 
-const struct CharCanvasVtable data_0209ca08 = {DrawGlyphLine, ClearContinuous, ClearAreaLine};
+const struct CharCanvasVtable gBgCharCanvasVtable = {DrawGlyphLine, ClearContinuous, ClearAreaLine};
 
-const struct CharCanvasVtable data_0209c9fc = {DrawGlyphLine, FillCharCanvas, ClearAreaLine};
+const struct CharCanvasVtable gFillCharCanvasVtable = {DrawGlyphLine, FillCharCanvas, ClearAreaLine};
 
-const struct CharCanvasVtable data_0209ca14 = {DrawGlyph1D, ClearContinuous, ClearArea1D};
+const struct CharCanvasVtable gObj1DCharCanvasVtable = {DrawGlyph1D, ClearContinuous, ClearArea1D};
 
 const u32 data_0209c9f0[3] = {0xffffffff, 0xffffffff, 0xffffffff};
 
 void NNS_G2dCharCanvasInitForBG(void *pCanvas, void *charBase, s32 areaWidth, s32 areaHeight, s32 colorMode) {
-    InitCharCanvas(pCanvas, charBase, areaWidth, areaHeight, colorMode, &data_0209ca08, areaWidth);
+    InitCharCanvas(pCanvas, charBase, areaWidth, areaHeight, colorMode, &gBgCharCanvasVtable, areaWidth);
 }
 
 void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *pCanvas, void *charBase, s32 areaWidth, s32 areaHeight, s32 colorMode) {
@@ -718,5 +718,5 @@ void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *pCanvas, void *charBase, s3
     v2 = gObjSizes[v3][v4];
     v1.mShifts.mWidthShift = v2[0];
     v1.mShifts.mHeightShift = v2[1];
-    InitCharCanvas(pCanvas, charBase, areaWidth, areaHeight, colorMode, &data_0209ca14, v1.mPacked);
+    InitCharCanvas(pCanvas, charBase, areaWidth, areaHeight, colorMode, &gObj1DCharCanvasVtable, v1.mPacked);
 }

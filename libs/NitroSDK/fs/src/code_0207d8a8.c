@@ -16,22 +16,22 @@ void FSi_InitRom(u32 dmaNo) {
     volatile FSRomInfo *header;
     FSModeAddr addr;
     u32 fnt, fat;
-    data_020c84fc.dma = dmaNo;
-    data_020c84fc.lock_id = OS_GetLockID();
-    data_020c84fc.mFat.mOffset = 0;
-    data_020c84fc.mFat.mLength = 0;
-    data_020c84fc.mFnt.mOffset = 0;
-    data_020c84fc.mFnt.mLength = 0;
+    gFsRomWork.dma = dmaNo;
+    gFsRomWork.lock_id = OS_GetLockID();
+    gFsRomWork.mFat.mOffset = 0;
+    gFsRomWork.mFat.mLength = 0;
+    gFsRomWork.mFnt.mOffset = 0;
+    gFsRomWork.mFnt.mLength = 0;
     CARD_Init();
     FS_InitArchive(&fsi_arc_rom);
     FS_RegisterArchiveName(&fsi_arc_rom, gRomArchiveLabel, 3);
     addr = FS_MODE_ADDR;
     header = (volatile FSRomInfo *) addr;
     if (header->mode == FS_MODE_NO_TABLES) {
-        data_020c84fc.mFat.mOffset = -1;
-        data_020c84fc.mFat.mLength = 0;
-        data_020c84fc.mFnt.mOffset = -1;
-        data_020c84fc.mFnt.mLength = 0;
+        gFsRomWork.mFat.mOffset = -1;
+        gFsRomWork.mFat.mLength = 0;
+        gFsRomWork.mFnt.mOffset = -1;
+        gFsRomWork.mFnt.mLength = 0;
         FS_SetArchiveProc(&fsi_arc_rom, FSi_EmptyArchiveProc, -1);
         FS_LoadArchive(&fsi_arc_rom, 0, 0, 0, 0, 0, FSi_ReadDummyCallback, FSi_WriteDummyCallback);
     } else {

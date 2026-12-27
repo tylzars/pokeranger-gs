@@ -18,9 +18,9 @@ typedef struct {
     /* 03c */ u16 mMpMaxSendSize;
     /* 03e */ u16 mMpRecvBufSize;
     /* 040 */ u8 mUnk_040[0x32];
-    /* 072 */ u16 mUnk_072;
+    /* 072 */ u16 mMpRecvBufEntrySize;
     /* 074 */ u8 mUnk_074[8];
-    /* 07c */ void *mUnk_07c;
+    /* 07c */ void *mMpSendData;
     /* 080 */ u8 mUnk_080[6];
     /* 086 */ u16 mMpReadyBitmap;
     /* 088 */ u8 mUnk_088[0x14];

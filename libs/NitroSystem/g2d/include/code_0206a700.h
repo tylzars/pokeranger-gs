@@ -43,8 +43,8 @@ u16 NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellDa
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern const u16 data_0209c9c0[3][4];
-extern const u16 data_0209c9d8[3][4];
+extern const u16 gObjShapeHeight[3][4];
+extern const u16 gObjShapeWidth[3][4];
 #ifdef __cplusplus
 }
 #endif

@@ -1,11 +1,11 @@
 #include "code_02081290.h"
 #include "code_02081844.h"
 
-s32 data_020c8608;
+s32 gIsPatternRecognitionInitialized;
 
 void InitPatternRecognition(void) {
-    if (data_020c8608 != 1) {
-        data_020c8608 = 1;
+    if (gIsPatternRecognitionInitialized != 1) {
+        gIsPatternRecognitionInitialized = 1;
     }
 }
 

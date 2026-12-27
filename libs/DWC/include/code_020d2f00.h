@@ -42,15 +42,15 @@ struct SessionCommWork {
     /* 588 */ struct RecvCommand mRecvCommand[8];
     /* 5e8 */ struct RecvCommand mParentRecvCommand;
     /* 5f4 */ MATHRandContext32 mRand;
-    /* 60c */ u16 mUnk_60c[8];
-    /* 61c */ u8 mUnk_61c[8];
-    /* 624 */ u16 mUnk_624;
-    /* 626 */ u8 mUnk_626;
-    /* 627 */ u8 mUnk_627;
-    /* 628 */ u8 mUnk_628;
-    /* 629 */ u8 mUnk_629;
+    /* 60c */ u16 mRecvKeys[8];
+    /* 61c */ u8 mRecvKeyTag[8];
+    /* 624 */ u16 mSendKeys;
+    /* 626 */ u8 mIsKeySendBlocked;
+    /* 627 */ u8 mSendKeyTag;
+    /* 628 */ u8 mUnused628;
+    /* 629 */ u8 mUnused629;
     /* 62a */ u8 pad_62a[0x2];
-    /* 62c */ s32 mUnk_62c;
+    /* 62c */ s32 mUnused62c;
     /* 630 */ s32 mUnansweredSendCount;
     /* 634 */ s32 mUnansweredParentSendCount[8];
     /* 654 */ s32 mRingSize;
@@ -62,20 +62,20 @@ struct SessionCommWork {
     /* 677 */ u8 mRelayRequestState;
     /* 678 */ u8 mRequestedRelayMode;
     /* 679 */ u8 mRelayState;
-    /* 67a */ u8 mUnk_67a;
+    /* 67a */ u8 mUnused67a;
     /* 67b */ u8 mSendBufIndex;
     /* 67c */ u8 mParentSendBufIndex;
-    /* 67d */ u8 mUnk_67d;
+    /* 67d */ u8 mKeySendTimer;
     /* 67e */ u8 mAwaitingParentStart;
     /* 67f */ u8 mFirstSend;
     /* 680 */ u8 mSendSplit;
     /* 681 */ u8 mParentSendSplit;
     /* 682 */ u8 mAlone;
-    /* 683 */ u8 mUnk_683;
-    /* 684 */ u8 mUnk_684;
+    /* 683 */ u8 mUnused683;
+    /* 684 */ u8 mUnused684;
     /* 685 */ u8 mHasError;
-    /* 686 */ u8 mUnk_686;
-    /* 687 */ u8 mUnk_687;
+    /* 686 */ u8 mIsPaused;
+    /* 687 */ u8 mIsRecvPaused;
 };
 
 struct SendStates {
@@ -93,13 +93,13 @@ struct SessionCommGlobals {
 extern "C" {
 #endif
 
-void func_ov027_020d2f00(void);
-void func_ov027_020d325c(void);
-void func_ov027_020d3580(s32 a0);
-s32 func_ov027_020d3660(void);
-s32 func_ov027_020d36c0(s32 a0, s32 a1, s32 a2, s32 a3);
-void func_ov027_020d370c(void);
-void func_ov027_020d3794(s32 a0);
+void InitTransferBuffers(void);
+void ResetTransferBuffers(void);
+void ResetTransferAid(s32 aid);
+s32 ResetDisconnectedTransferAids(void);
+s32 StartLinkAndTransfer(s32 a0, s32 a1, s32 a2, s32 a3);
+void UpdateRelayState(void);
+void RequestRelayMode(s32 requestedMode);
 
 #ifdef __cplusplus
 }

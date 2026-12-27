@@ -36,7 +36,7 @@ void InitChildWaitSession(ChildWaitSessionView *session, ChildWaitParams *params
     OS_GetTick();
     ReadNvramEntries(gChildWaitSessionView->mNvramEntries);
     OS_GetTick();
-    gChildWaitSessionView->mUnk_aa0[1] = GetApStore();
+    gChildWaitSessionView->mRecords[1] = GetApStore();
 }
 
 BOOL StopChildWaitSession(void) {
@@ -78,7 +78,7 @@ void ResetChildWaitSessionState(void) {
     SetWhGgid(gChildWaitSessionView->mGameRegistry.mGgid);
     gChildWaitSessionView->mState = CHILD_WAIT_STATE_IDLE;
     gChildWaitSessionView->mTgid = WM_GetNextTgid();
-    MI_CpuCopy8(gChildWaitSessionView->mUnk_aa0[1], gChildWaitSessionView->mApStoreFirstBlockCopy,
+    MI_CpuCopy8(gChildWaitSessionView->mRecords[1], gChildWaitSessionView->mApStoreFirstBlockCopy,
                 sizeof(gChildWaitSessionView->mApStoreFirstBlockCopy));
     gChildWaitSessionView->mHandshakeDone = FALSE;
     gChildWaitSessionView->mStallCount = 0;
@@ -357,7 +357,7 @@ void AdvanceChildWaitDataSharing(void) {
             blockNumber = gChildWaitSessionView->mBlockNumber;
             blockIndex = blockNumber % 16;
             ExchangeChildWaitSharedEntries(CHILD_WAIT_CODE_NONE, blockNumber,
-                                           gChildWaitSessionView->mUnk_aa0[1] + (blockIndex << 6));
+                                           gChildWaitSessionView->mRecords[1] + (blockIndex << 6));
             ReadChildWaitReply();
             if (gChildWaitSessionView->mState != CHILD_WAIT_STATE_ABORT_FINALIZE) {
                 if (gChildWaitSessionView->mStallCount > CHILD_WAIT_STALL_ABORT_LIMIT) {
@@ -410,7 +410,7 @@ u32 AcceptMatchingWhChild(WirelessMessage *event) {
     if (aid == 0) {
         return 0;
     }
-    gChildWaitSessionView->mUnk_aa0[aid - 1] = GetMultiBootChildRecord(aid);
+    gChildWaitSessionView->mRecords[aid - 1] = GetMultiBootChildRecord(aid);
     return 1;
 }
 
@@ -482,7 +482,7 @@ void ReadChildWaitReply(void) {
                         }
                     }
                 } else {
-                    session->mUnk_202 = CHILD_WAIT_CODE_HANDSHAKE_REQUEST;
+                    session->mUnused202 = CHILD_WAIT_CODE_HANDSHAKE_REQUEST;
                     if (entry->mCode == CHILD_WAIT_CODE_HANDSHAKE_ACK) {
                         gChildWaitSessionView->mHandshakeDone = TRUE;
                         gChildWaitSessionView->mBlockNumber = 0;

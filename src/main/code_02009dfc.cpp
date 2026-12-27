@@ -21,7 +21,7 @@
 #include "main/code_02009488.h"
 #include "gx_inlines.h"
 
-Unk02009dfc data_020aa7b0;
+Unk02009dfc gUnusedSceneState;
 
 Unk02009dfc::Unk02009dfc() {
     Reset();

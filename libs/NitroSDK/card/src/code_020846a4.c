@@ -251,7 +251,7 @@ void ReceiveWirelessFifo(int tag, u32 address, int error) {
             if (p->indCb[message->mPort] != 0) {
                 n->mArg = p->indArg[message->mPort];
                 n->mConnectedBitmap = p->bitmap;
-                DC_InvalidateRange(message->mRecvBuf, p->st->mUnk_072);
+                DC_InvalidateRange(message->mRecvBuf, p->st->mMpRecvBufEntrySize);
                 p->indCb[message->mPort](message);
             }
         } else if (d == 0x81) {
@@ -265,7 +265,7 @@ void ReceiveWirelessFifo(int tag, u32 address, int error) {
         if (d == 14) {
             if ((u16) (message->mState + 0xfff5) <= 1) {
                 if (message->mResultCode == 0) {
-                    DC_InvalidateRange(message->mRecvBuf, p->st->mUnk_072);
+                    DC_InvalidateRange(message->mRecvBuf, p->st->mMpRecvBufEntrySize);
                 }
             }
         }

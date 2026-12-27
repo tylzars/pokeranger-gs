@@ -21,7 +21,7 @@ struct NvramState {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct NvramState data_ov004_022ef41c;
+extern struct NvramState gNvramState;
 #ifdef __cplusplus
 }
 #endif

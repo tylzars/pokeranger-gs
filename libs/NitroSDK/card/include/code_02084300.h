@@ -28,7 +28,7 @@ typedef struct {
 extern "C" {
 #endif
 
-extern CardPullout data_020c8f00;
+extern CardPullout gCardPullout;
 
 void CARDi_OnFifoRecv(int tag, u32 data, BOOL err);
 void CARDi_TaskThread(void *arg);

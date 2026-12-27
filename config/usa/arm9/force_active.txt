@@ -1,7 +1,7 @@
 # Data symbols the original link kept although nothing references them.
 OS_DisableProtectionUnit
 SoftFloatNan
-data_020a9b20
+sMonthStartDay
 # Objects no code refers to, between the ranges of two files: here until a file holds them.
 gChapterArchive
 data_ov003_0211e04c
@@ -9,9 +9,9 @@ data_ov003_02122484
 data_ov003_02122bf0
 data_ov003_0212588c
 data_ov000_020d1b14
-data_ov002_021299a0
+gUnusedQuestMarkerWord
 data_ov002_0212c958
-data_ov002_0212ccf8
+gCommuScriptStackRest
 data_ov003_021260e0
 data_ov011_020d14d4
 data_ov031_020d05e0
@@ -20,17 +20,17 @@ _ZTV26CDownloadMissionStartScene
 _ZTV28CDownloadMissionRestartScene
 _ZTV24CDownloadMissionEndScene
 gUnusedDoubleScreenWords
-data_ov027_020e9fc8
+gUnusedRangerNetWord
 data_020c9b10
 data_ov003_021227dc
-data_0209c8ec
-data_ov002_0212c5a4  # nothing refers to it
+gUnusedBackupWord
+gUnusedCommuJumpWord  # nothing refers to it
 data_ov027_020eacc8  # nothing refers to it
 data_020a1f0c  # nothing refers to it
 data_0209c9f0  # nothing refers to it
-data_0209c9fc  # nothing refers to it
-data_ov002_021299a0  # nothing refers to it
+gFillCharCanvasVtable  # nothing refers to it
+gUnusedQuestMarkerWord  # nothing refers to it
 data_020c67f0  # nothing refers to it
-data_ov004_022f44c4  # nothing refers to it
-data_020a0dbc  # nothing refers to it
-data_020a0fbc  # nothing refers to it
+gUnusedHttpsWord  # nothing refers to it
+gVolumeDecibelSquareTable  # nothing refers to it
+gPitchTable  # nothing refers to it

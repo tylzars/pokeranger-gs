@@ -5,7 +5,7 @@
 s32 SetTransferError();
 
 s32 GetPlayerRecordSize();
-s32 func_ov027_020d1248();
+s32 ReceiveUnusedFlag();
 s32 ReceivePlayerRecordForAid();
 s32 ReceivePlayerRecord();
 s32 ReceiveJoinRequest();
@@ -27,26 +27,26 @@ s32 GetOneByteCommandSize(void);
 s32 GetTwoByteCommandSize(void);
 
 const struct CommandHandler gSystemCommands[21] = {{0, GetZeroCommandSize, 0},
-                                                          {0, GetZeroCommandSize, 0},
-                                                          {ReceiveEndRequest, GetZeroCommandSize, 0},
-                                                          {ReceivePlayerRecord, GetPlayerRecordSize, 0},
-                                                          {ReceivePlayerRecordForAid, GetPlayerRecordSize, 0},
-                                                          {func_ov027_020d1248, GetZeroCommandSize, 0},
-                                                          {ReceiveJoinRequest, GetJoinMessageSize, 0},
-                                                          {ReceiveJoinReply, GetJoinMessageSize, 0},
-                                                          {0, 0, 0},
-                                                          {0, 0, 0},
-                                                          {ReceiveRelayRequest, GetOneByteCommandSize, 0},
-                                                          {ReceiveRelayOrder, GetOneByteCommandSize, 0},
-                                                          {ReceiveRelayReply, GetOneByteCommandSize, 0},
-                                                          {(s32(*)()) ReceiveCommandTableClearRequest, GetZeroCommandSize, 0},
-                                                          {(s32(*)()) ReceiveCommandTableClearOrder, GetZeroCommandSize, 0},
-                                                          {(s32(*)()) ReceiveCommandTableClearReply, GetZeroCommandSize, 0},
-                                                          {ReceiveSyncRequest, GetOneByteCommandSize, 0},
-                                                          {ReceiveSyncedValue, GetOneByteCommandSize, 0},
-                                                          {ReceiveAidSyncValue, GetTwoByteCommandSize, 0},
-                                                          {ReceiveSyncBytePair, GetSyncBytePairSize, 0},
-                                                          {ReceiveSyncPlayerData, GetSyncPlayerDataSize, 0}};
+                                                   {0, GetZeroCommandSize, 0},
+                                                   {ReceiveEndRequest, GetZeroCommandSize, 0},
+                                                   {ReceivePlayerRecord, GetPlayerRecordSize, 0},
+                                                   {ReceivePlayerRecordForAid, GetPlayerRecordSize, 0},
+                                                   {ReceiveUnusedFlag, GetZeroCommandSize, 0},
+                                                   {ReceiveJoinRequest, GetJoinMessageSize, 0},
+                                                   {ReceiveJoinReply, GetJoinMessageSize, 0},
+                                                   {0, 0, 0},
+                                                   {0, 0, 0},
+                                                   {ReceiveRelayRequest, GetOneByteCommandSize, 0},
+                                                   {ReceiveRelayOrder, GetOneByteCommandSize, 0},
+                                                   {ReceiveRelayReply, GetOneByteCommandSize, 0},
+                                                   {(s32(*)()) ReceiveCommandTableClearRequest, GetZeroCommandSize, 0},
+                                                   {(s32(*)()) ReceiveCommandTableClearOrder, GetZeroCommandSize, 0},
+                                                   {(s32(*)()) ReceiveCommandTableClearReply, GetZeroCommandSize, 0},
+                                                   {ReceiveSyncRequest, GetOneByteCommandSize, 0},
+                                                   {ReceiveSyncedValue, GetOneByteCommandSize, 0},
+                                                   {ReceiveAidSyncValue, GetTwoByteCommandSize, 0},
+                                                   {ReceiveSyncBytePair, GetSyncBytePairSize, 0},
+                                                   {ReceiveSyncPlayerData, GetSyncPlayerDataSize, 0}};
 
 void RunCommandHandler(s32 aid, s32 command, s32 size, void *data) {
     s32 (*v1)();
@@ -54,14 +54,14 @@ void RunCommandHandler(s32 aid, s32 command, s32 size, void *data) {
     struct CommandDispatcher *v3;
 
     if (command < 0x16) {
-        v1 = gSystemCommands[command].mUnk_00;
+        v1 = gSystemCommands[command].mReceive;
     } else {
         v2 = gCommandTable;
         if (command > v2->mTableCount + 0x16) {
             SetTransferError();
             return;
         }
-        v1 = v2->mTable[command - 0x16].mUnk_00;
+        v1 = v2->mTable[command - 0x16].mReceive;
     }
     if (v1 == 0) {
         return;
@@ -81,7 +81,7 @@ s32 GetCommandSize(s32 command) {
 
     v1 = 0;
     if (command < 0x16) {
-        v2 = gSystemCommands[command].mUnk_04;
+        v2 = gSystemCommands[command].mGetSize;
     } else {
         v3 = gCommandTable;
         if (!v3) {
@@ -92,7 +92,7 @@ s32 GetCommandSize(s32 command) {
             SetTransferError();
             return 0;
         }
-        v2 = v3->mTable[command - 0x16].mUnk_04;
+        v2 = v3->mTable[command - 0x16].mGetSize;
     }
     if (v2 != 0) {
         v1 = v2();
@@ -102,19 +102,19 @@ s32 GetCommandSize(s32 command) {
 
 s32 HasCommandBuffer(s32 command) {
     if (command < 0x16) {
-        return gSystemCommands[command].mUnk_08 != 0;
+        return gSystemCommands[command].mGetBuffer != 0;
     }
-    return gCommandTable->mTable[command - 0x16].mUnk_08 != 0;
+    return gCommandTable->mTable[command - 0x16].mGetBuffer != 0;
 }
 
 s32 GetCommandBuffer(s32 command, s32 aid, s32 size) {
     struct CommandDispatcher *v1;
 
     if (command < 0x16) {
-        return gSystemCommands[command].mUnk_08(aid, 0, size);
+        return gSystemCommands[command].mGetBuffer(aid, 0, size);
     }
     v1 = gCommandTable;
-    return v1->mTable[command - 0x16].mUnk_08(aid, v1->mContext, size);
+    return v1->mTable[command - 0x16].mGetBuffer(aid, v1->mContext, size);
 }
 
 s32 GetZeroCommandSize(void) {

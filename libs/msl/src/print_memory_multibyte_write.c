@@ -3,9 +3,9 @@
 #include "swi_runtime_support.h"
 #include "swi_runtime_support_3.h"
 
-u8 data_020cff80[0x100];
-u8 data_020cfe80[0x100];
-u8 data_020cfd80[0x100];
+u8 gStdinBuffer[0x100];
+u8 gStdoutBuffer[0x100];
+u8 gStderrBuffer[0x100];
 
 FILE gStdioFiles[3] = {
     {0,
@@ -22,9 +22,9 @@ FILE gStdioFiles[3] = {
      0,
      {0},
      0,
-     data_020cff80,
-     sizeof(data_020cff80),
-     data_020cff80,
+     gStdinBuffer,
+     sizeof(gStdinBuffer),
+     gStdinBuffer,
      0,
      0,
      0,
@@ -48,9 +48,9 @@ FILE gStdioFiles[3] = {
      0,
      {0},
      0,
-     data_020cfe80,
-     sizeof(data_020cfe80),
-     data_020cfe80,
+     gStdoutBuffer,
+     sizeof(gStdoutBuffer),
+     gStdoutBuffer,
      0,
      0,
      0,
@@ -74,9 +74,9 @@ FILE gStdioFiles[3] = {
      0,
      {0},
      0,
-     data_020cfd80,
-     sizeof(data_020cfd80),
-     data_020cfd80,
+     gStderrBuffer,
+     sizeof(gStderrBuffer),
+     gStderrBuffer,
      0,
      0,
      0,

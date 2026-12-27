@@ -20,16 +20,16 @@ void BuildLinkGameInfo(void) {
     v2 = GetSessionOpenData();
     if (mode != 0xf) {
         v3 = gLinkState.mWork;
-        MI_CpuCopy8(v2, v3->mUnk_10, GetSessionOpenDataCopySize());
+        MI_CpuCopy8(v2, v3->mOpenDataCopy, GetSessionOpenDataCopySize());
         v3->mUnk_00 = v2->mUnk_10;
         v3->mMode = GetSessionMode();
-        v3->mUnk_54 = func_ov027_020d68a8();
+        v3->mIsEntryClosed = WhIsEntryClosed();
     } else {
         v4 = gLinkState.mWork;
         v4->mUnk_00 = v2->mUnk_10;
         v4->mMode = GetSessionMode();
-        v4->mUnk_05 = func_ov027_020d2cc8();
-        MI_CpuCopy8(gLinkState.mWork->mBeaconData, v4->mUnk_08, 0x54);
+        v4->mUserGameInfoByte = GetSessionUserGameInfoByte();
+        MI_CpuCopy8(gLinkState.mWork->mBeaconData, v4->mBeaconInfoCopy, 0x54);
     }
     DC_FlushRange(gLinkState.mWork, 0x5c);
     WhSetUserGameInfo(gLinkState.mWork, 0x5c);

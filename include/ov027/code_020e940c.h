@@ -9,7 +9,7 @@ void MissionDownloadEndCallback(void);
 BOOL IsDownloadRequestDone();
 
 extern "C" {
-BOOL func_ov004_022760a4();
+BOOL DWC_CleanupInetAsync();
 }
 
 struct MissionDownloadFlags {

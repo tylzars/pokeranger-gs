@@ -8,8 +8,8 @@
 
 struct SessionControlWork *AllocMemory();
 
-u8 data_ov027_020ea9a8[32] = {0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0,
-                              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 gDefaultSessionOpenData[32] = {0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0,
+                                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
 void CreateSessionWork(s32 mode) {
     struct SessionControlWork *v1;
@@ -21,11 +21,11 @@ void CreateSessionWork(s32 mode) {
     gSessionWork = v1;
     MI_CpuFill8(v1, 0, 0x44);
     gSessionWork->mWaitTimer = 0x32;
-    gSessionWork->mUnk_37 = 1;
-    gSessionWork->mUnk_24 = (struct SessionOpenData *) data_ov027_020ea9a8;
-    gSessionWork->mUnk_30 = 2;
+    gSessionWork->mUnused37 = 1;
+    gSessionWork->mOpenData = (struct SessionOpenData *) gDefaultSessionOpenData;
+    gSessionWork->mUnused30 = 2;
     gSessionWork->mParentReply = 0;
-    gSessionWork->mUnk_3c = 0;
+    gSessionWork->mIsJoinClosed = 0;
     gSessionWork->mMode = mode;
     SeedRandomFromClock(&gSessionWork->mRand);
     CreateCommandTable(0, 0, 0);

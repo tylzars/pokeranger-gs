@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-extern const struct CharCanvasVtable data_0209ca08;
+extern const struct CharCanvasVtable gBgCharCanvasVtable;
 
 void NNS_G2dCharCanvasInitForBG(void *pCanvas, void *charBase, s32 areaWidth, s32 areaHeight, s32 colorMode);
 

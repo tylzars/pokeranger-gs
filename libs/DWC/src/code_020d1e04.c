@@ -4,5 +4,5 @@
 #include "code_020d1600.h"
 
 struct SessionOpenData *GetSessionOpenData(void) {
-    return gLinkState.mWork->mUnk_d90;
+    return gLinkState.mWork->mOpenData;
 }

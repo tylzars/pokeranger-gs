@@ -36,9 +36,9 @@ int ScanStringSourceOp(void *context, int character, int operation) {
 }
 
 typedef s32 (*FN)();
-extern void (*data_020d0084[7])(int);
+extern void (*gSignalHandlers[7])(int);
 
-void (*data_020d0084[7])(int);
+void (*gSignalHandlers[7])(int);
 
 s32 raise(s32 signalNumber) {
     void (*v1)(int);
@@ -56,9 +56,9 @@ s32 raise(s32 signalNumber) {
         gLockOwnerThreadIds[7] = OSi_ThreadInfo.mCurrentThread->mId;
         gLockHoldCounts[7] = 1;
     }
-    v1 = data_020d0084[signalNumber - 1];
+    v1 = gSignalHandlers[signalNumber - 1];
     if (v1 != (void (*)(int)) 1) {
-        data_020d0084[signalNumber - 1] = 0;
+        gSignalHandlers[signalNumber - 1] = 0;
     }
     if (--gLockHoldCounts[7] == 0) {
         OS_UnlockMutex(&gLockMutexes[7]);

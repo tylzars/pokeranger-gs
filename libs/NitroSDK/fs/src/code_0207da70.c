@@ -61,9 +61,9 @@ u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {
     CARDRomRegion *i;
 
     if (selector == 0) {
-        f = &data_020c84fc.mFat;
+        f = &gFsRomWork.mFat;
     } else {
-        f = &data_020c84fc.mFnt;
+        f = &gFsRomWork.mFnt;
     }
     if (f->mOffset != 0) {
         if (index << 5 >= f->mLength) {
@@ -107,17 +107,17 @@ u32 FS_LoadOverlayImage(FSOverlayInfo *info) {
 }
 
 s32 FSi_GetOverlayBinarySize(FSOverlayInfo *a0);
-extern OverlayDigest data_020aa084_end[];
-extern OverlayDigest data_020aa084[];
+extern OverlayDigest gOverlayDigestsEnd[];
+extern OverlayDigest gOverlayDigests[];
 void MIi_UncompressBackward(void *bottom);
-extern const u8 data_020a18b4[0x40];
-const u8 data_020a18b4[0x40] = {
+extern const u8 fsi_def_digest_key[0x40];
+const u8 fsi_def_digest_key[0x40] = {
     0x21, 0x06, 0xc0, 0xde, 0xba, 0x98, 0xce, 0x3f, 0xa6, 0x92, 0xe3, 0x9d, 0x46, 0xf2, 0xed, 0x01,
     0x76, 0xe3, 0xcc, 0x08, 0x56, 0x23, 0x63, 0xfa, 0xca, 0xd4, 0xec, 0xdf, 0x9a, 0x62, 0x78, 0x34,
     0x8f, 0x6d, 0x63, 0x3c, 0xfe, 0x22, 0xca, 0x92, 0x20, 0x88, 0x97, 0x23, 0xd2, 0xcf, 0xae, 0xc2,
     0x32, 0x67, 0x8d, 0xfe, 0xca, 0x83, 0x64, 0x98, 0xac, 0xfd, 0x3e, 0x37, 0x87, 0x46, 0x58, 0x24,
 };
-DigestKey data_020a9834 = {data_020a18b4, sizeof(data_020a18b4)};
+DigestKey gDigestKey = {fsi_def_digest_key, sizeof(fsi_def_digest_key)};
 
 u32 FSi_CompareDigest(const OverlayDigest *expected, const u8 *data, u32 size) {
     u8 d[0x14];
@@ -126,8 +126,8 @@ u32 FSi_CompareDigest(const OverlayDigest *expected, const u8 *data, u32 size) {
     u32 *g;
 
     MI_CpuFill8(d, 0, sizeof(d));
-    MI_CpuCopy8(data_020a9834.mBytes, e, data_020a9834.mLength);
-    DGT_Hash2CalcHmac((s32) d, (s32) data, (s32) size, (s32) e, (s32) data_020a9834.mLength);
+    MI_CpuCopy8(gDigestKey.mBytes, e, gDigestKey.mLength);
+    DGT_Hash2CalcHmac((s32) d, (s32) data, (s32) size, (s32) e, (s32) gDigestKey.mLength);
     f = 0;
     g = d;
     do {
@@ -150,8 +150,8 @@ void FS_StartOverlay(FSOverlayInfo *info) {
     if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2) {
         c = 0;
         if (info->mCompressedSizeAndFlags.f.mFlag & 2) {
-            if (info->mId < (data_020aa084_end - data_020aa084)) {
-                c = FSi_CompareDigest(&data_020aa084[info->mId], info->mRamAddress, b);
+            if (info->mId < (gOverlayDigestsEnd - gOverlayDigests)) {
+                c = FSi_CompareDigest(&gOverlayDigests[info->mId], info->mRamAddress, b);
             }
         }
         if (c == 0) {

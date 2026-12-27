@@ -174,7 +174,7 @@ typedef struct ItemContainerView {
 
 typedef struct WantedMaskItem {
     /* 0 */ u8 mType;
-    /* 1 */ u8 mUnk_01;
+    /* 1 */ u8 mHasNext;
     /* 2 */ u16 mLength;
     /* 4 */ u32 mWantedRecordMask;
 } WantedMaskItem;
@@ -194,10 +194,10 @@ typedef struct PayloadRecord {
 
 typedef struct PacketHeader {
     /* 00 */ u16 mNonzeroWord;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
+    /* 02 */ u16 mUnused02;
+    /* 04 */ u16 mUnused04;
     /* 06 */ u16 mKind;
-    /* 08 */ u16 mUnk_08;
+    /* 08 */ u16 mUnused08;
     /* 0a */ u16 mPayloadLength;
     /* 0c */ u16 mFlags;
     /* 0e */ s8 mPayloadCrc;
@@ -207,14 +207,14 @@ typedef struct PacketHeader {
 
 typedef struct OutgoingPacketItem {
     /* 00 */ s8 mType;
-    /* 01 */ u8 mUnk_01;
+    /* 01 */ u8 mHasNext;
     /* 02 */ u16 mLength;
     /* 04 */ u16 mNextOffset;
     /* 06 */ u8 mValue[1];
 } OutgoingPacketItem;
 
 typedef struct ItemContainer {
-    /* 00 */ u8 mUnk_00;
+    /* 00 */ u8 mUnused00;
     /* 02 */ u16 mLength;
     /* 04 */ u8 mItems[1];
 } ItemContainer;
@@ -381,7 +381,7 @@ s32 CompareBytes(const u8 *left, const u8 *right, s32 count);
 void CopyBytes(void *destination, const void *source, u32 size);
 void FillBytes2(void *buffer, s32 value, u32 size);
 s32 RecvFromSocket(s32 id, void *buffer, s32 length, s32 flags, SOCSockAddrIn *out, s32 *outLength);
-s32 PollSocketWithTimeout(s32 descriptorCount, struct Unk022a0224Z *set, void *unusedSecondSet, void *unusedThirdSet,
+s32 PollSocketWithTimeout(s32 descriptorCount, struct SOCPollFD *set, void *unusedSecondSet, void *unusedThirdSet,
                           WaitTimeout *timeout);
 s32 SendToSocket(s32 descriptor, void *buffer, s32 length, s32 flags, SOCSockAddrIn *address, u32 addressLength);
 s32 SocketReturnArgument(s32 id, s32 unusedLevel, s32 unusedOption, void *value, s32 length);
@@ -394,8 +394,8 @@ u32 PacketSwapBytes32(u32 input);
 u16 SwapBytes16(u16 value);
 int GetStringLength2(const void *string);
 u16 NextRandomValue(void);
-void SetPollEntryForRead(s32 value, struct Unk022a0224Z *object);
-void ClearPollEntry(struct Unk022a0224Z *entry);
+void SetPollEntryForRead(s32 value, struct SOCPollFD *object);
+void ClearPollEntry(struct SOCPollFD *entry);
 
 #ifdef __cplusplus
 }

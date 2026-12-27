@@ -72,7 +72,7 @@ s32 CG2DCell::DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oa
         }
         if (scaleX != 0x1000 || scaleY != 0x1000 || angle != 0) {
             isAffine = TRUE;
-            func_02070dfc(&affineMtx, FX_SinCosTable_[(angle >> 4) * 2], FX_SinCosTable_[(angle >> 4) * 2 + 1]);
+            MTX_Rot22_(&affineMtx, FX_SinCosTable_[(angle >> 4) * 2], FX_SinCosTable_[(angle >> 4) * 2 + 1]);
             cellMtx = affineMtx;
             ScaleApplyMatrix2x2(&affineMtx, &affineMtx, 0x1000000LL / scaleX, 0x1000000LL / scaleY);
             ScaleApplyMatrix2x2(&cellMtx, &cellMtx, scaleX, scaleY);

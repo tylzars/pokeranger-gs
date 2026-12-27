@@ -2,7 +2,7 @@
 
 s32 DWC_GetLastError(s32 *errorCode) {
     if (errorCode != NULL) {
-        *errorCode = data_ov004_022ef460.mErrorCode;
+        *errorCode = gErrorState.mErrorCode;
     }
-    return data_ov004_022ef460.mError;
+    return gErrorState.mError;
 }

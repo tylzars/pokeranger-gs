@@ -90,29 +90,29 @@ void MBi_EndTaskThread(void (*done)(void)) {
     OS_RestoreInterrupts(savedInterrupts);
 }
 
-struct PieceState data_020cf544;
+struct PieceState gPieceState;
 
 void MBi_SetChildMPMaxSize(s32 packetSize) {
     s32 pieceSize;
 
     pieceSize = packetSize - 2;
-    data_020cf544.mPieceSize = pieceSize;
-    data_020cf544.mPieceCount = 0x1e / pieceSize;
-    data_020cf544.mBufSize = 0x1e;
+    gPieceState.mPieceSize = pieceSize;
+    gPieceState.mPieceCount = 0x1e / pieceSize;
+    gPieceState.mBufSize = 0x1e;
 }
 
 void MBi_SetParentPieceBuffer(MbRequestPieceBuf *buffer) {
-    data_020cf544.mPieceBuffer = buffer;
+    gPieceState.mPieceBuffer = buffer;
     MI_CpuFill8(buffer, 0, sizeof(MbRequestPieceBuf));
 }
 
 void MBi_ClearParentPieceBuffer(s32 child) {
     s32 childIndex;
 
-    if (data_020cf544.mPieceBuffer == 0) {
+    if (gPieceState.mPieceBuffer == 0) {
         return;
     }
     childIndex = child - 1;
-    MI_CpuFill8(data_020cf544.mPieceBuffer->mDataBuf + childIndex * 32, 0, 30);
-    data_020cf544.mPieceBuffer->mDataBmp[childIndex] = 0;
+    MI_CpuFill8(gPieceState.mPieceBuffer->mDataBuf + childIndex * 32, 0, 30);
+    gPieceState.mPieceBuffer->mDataBmp[childIndex] = 0;
 }

@@ -2,9 +2,9 @@
     .arm
 
 // Releases the lock ID in r0 (0x40 to 0x7f) by setting its bit in the two words of free lock IDs in the system work.
-    .global func_02076e84
-    .type func_02076e84, @function
-func_02076e84:
+    .global OS_ReleaseLockID
+    .type OS_ReleaseLockID, @function
+OS_ReleaseLockID:
     // r3 = the first word of free lock IDs
     ldr r3, func_02076e84_flag_words
     // IDs from 0x60 up are in the second word
@@ -34,4 +34,4 @@ func_02076e84_set_bit:
     bx lr
 func_02076e84_flag_words:
     .word 0x027fffb0
-    .size func_02076e84, . - func_02076e84
+    .size OS_ReleaseLockID, . - OS_ReleaseLockID

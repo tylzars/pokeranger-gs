@@ -12,13 +12,13 @@ struct PlayerExchangeWork {
     /* 000 */ s32 mContext;
     /* 004 */ MATHRandContext32 mRand;
     /* 01c */ void (*mUpdateFunc)(void);
-    /* 020 */ u16 mUnk_20;
-    /* 022 */ u8 mUnk_22;
+    /* 020 */ u16 mUnused20;
+    /* 022 */ u8 mIsUpdatePaused;
     /* 023 */ u8 mSenderAid;
     /* 024 */ struct PlayerProfile *mPlayerData[16];
     /* 064 */ u8 mRecvBuf[0x358];
     /* 3bc */ u8 mReceived;
-    /* 3bd */ u8 mUnk_3bd[16];
+    /* 3bd */ u8 mHasReplied[16];
     /* 3cd */ u8 pad_3cd[0x3];
 };
 
@@ -35,7 +35,7 @@ void SendShareData(void *data, s32 size);
 void ReceiveShareData(s32 aid);
 s32 GetShareBufferSize(void);
 u8 *GetShareBuffer(void);
-void func_ov027_020d20d8(s32 a0);
+void ReceiveShareReply(s32 aid);
 void EndShare(void);
 
 #ifdef __cplusplus

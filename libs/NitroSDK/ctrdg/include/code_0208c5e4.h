@@ -41,7 +41,7 @@ void CTRDG_TerminateForPulledOut(void);
 extern "C" {
 #endif
 
-extern CTRDGTaskWork data_020cf640;
+extern CTRDGTaskWork gCtrdgTaskWork;
 
 void CTRDG_Init(void);
 void CTRDGi_InitModuleInfo(void);

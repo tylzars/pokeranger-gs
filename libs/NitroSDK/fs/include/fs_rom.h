@@ -15,7 +15,7 @@ typedef struct {
     /* 10 */ CARDRomRegion mFnt;
 } FSRomWork; /* 18 */
 
-extern FSRomWork data_020c84fc;
+extern FSRomWork gFsRomWork;
 
 #ifdef __cplusplus
 extern "C" {

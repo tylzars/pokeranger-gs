@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_0209559c(void *a0, void *a1, u32 a2);
+s32 JumpToCatchHandler(void *a0, void *a1, u32 a2);
 
 #ifdef __cplusplus
 }

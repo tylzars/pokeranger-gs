@@ -57,5 +57,5 @@ public:
     };
 };
 
-extern struct Vec2 data_ov002_02128bfc;
+extern struct Vec2 gUnusedActorLoadCount;
 extern class CFieldUpper gFieldUpper;

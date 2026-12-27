@@ -12,12 +12,12 @@ s32 WhAllocWorkAndInitialize(void);
 
 void LinkWmIndicationCallback(struct WirelessMessage *message) {
     if (message->mState == 0x10 && gLinkState.mWork != 0) {
-        gLinkState.mWork->mUnk_d88 = 2;
+        gLinkState.mWork->mIndicationStatus = 2;
     }
 }
 
 void InitLinkWireless(void) {
-    gLinkState.mWork->mUnk_d88 = 0;
+    gLinkState.mWork->mIndicationStatus = 0;
     WhAllocWorkAndInitialize();
     WM_SetIndCallback(LinkWmIndicationCallback);
     WhSetGgid(gLinkState.mWork->mGgid);
@@ -28,9 +28,9 @@ void SetLinkIncrementsTgid(s32 isTgidCounted) {
 }
 
 void ResetLinkFlags(void) {
-    gLinkState.mWork->mUnk_d8c = 0;
-    gLinkState.mWork->mUnk_da1_0 = 0;
-    gLinkState.mWork->mUnk_da1_2 = 0;
+    gLinkState.mWork->mUnusedD8c = 0;
+    gLinkState.mWork->mIsLinkBroken = 0;
+    gLinkState.mWork->mBreaksWhenAlone = 0;
     gLinkState.mWork->mEndState = 0;
     gLinkState.mWork->mEndRequested = 0;
     gLinkState.mWork->mShutDownStep = 0;

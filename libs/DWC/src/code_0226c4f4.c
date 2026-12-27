@@ -11,7 +11,7 @@ s32 GetApType(void) {
     v1 = 0xff;
     v2 = DWCi_AC_GetPhase();
     if (v2 >= 0xa && v2 <= 0x10) {
-        v1 = data_ov004_022ef340.mHold->mApType;
+        v1 = gAutoConnectMemoryBlocks.mHold->mApType;
     }
     return v1;
 }
@@ -25,10 +25,10 @@ s32 CopyApPostalCode(u8 *a0) {
     v1 = 0;
     v2 = DWCi_AC_GetPhase();
     if (v2 >= 0xa && v2 <= 0x10) {
-        v3 = data_ov004_022ef340.mHold;
+        v3 = gAutoConnectMemoryBlocks.mHold;
         v4 = v3->mApType;
         if (v4 == 4 || v4 == 8) {
-            MI_CpuCopy8(v3->mUnk_18, a0, 0xa);
+            MI_CpuCopy8(v3->mPostalCode, a0, 0xa);
             v1 = 1;
         }
     }

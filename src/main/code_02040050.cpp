@@ -194,7 +194,7 @@ void GetRunawaySpotPosition(CMapPlacementDataLayerActor *layer, s32 pointId, s32
     }
     degrees = (spot - 1) * 0x2d + MATH_Rand16_i(&gRandContext, 0x28);
     u16 angle = (degrees << 0x10) / 0x168;
-    func_02070dfc(&offset, FX_SinCosTable_[(angle >> 4) * 2], FX_SinCosTable_[(angle >> 4) * 2 + 1]);
+    MTX_Rot22_(&offset, FX_SinCosTable_[(angle >> 4) * 2], FX_SinCosTable_[(angle >> 4) * 2 + 1]);
     *outX += FX_Mul(offset.mX, 0x10000) >> 12;
     *outY += FX_Mul(offset.mY, 0x10000) >> 12;
 }

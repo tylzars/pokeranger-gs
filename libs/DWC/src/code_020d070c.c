@@ -4,7 +4,7 @@
 #include "code_020858dc.h"
 
 s32 ResetBeaconRadio(void);
-extern struct BeaconDownloadControl data_ov027_020eac80;
+extern struct BeaconDownloadControl gBeaconDownloadControl;
 void SetBeaconState(s32 a0);
 s32 StartBeaconSearch(void);
 void SetBeaconError(s32 a0);
@@ -24,19 +24,19 @@ void ReceiveBeaconInitReply(struct WirelessMessage *message) {
         return;
     }
     SetBeaconState(1);
-    data_ov027_020eac80.mRadioInitialized = 1;
+    gBeaconDownloadControl.mRadioInitialized = 1;
     StartBeaconSearch();
 }
 
 s32 StopBeaconRadio(void) {
-    if (data_ov027_020eac80.mBeaconDownload->mState != 1) {
+    if (gBeaconDownloadControl.mBeaconDownload->mState != 1) {
         OS_Terminate();
     }
     SetBeaconState(3);
     if (WM_End(ReceiveBeaconEndReply) != 2) {
         SetBeaconState(9);
-        if (data_ov027_020eac80.mBeaconDownload->mEventCallback != NULL) {
-            data_ov027_020eac80.mBeaconDownload->mEventCallback(4);
+        if (gBeaconDownloadControl.mBeaconDownload->mEventCallback != NULL) {
+            gBeaconDownloadControl.mBeaconDownload->mEventCallback(4);
         }
         return 0;
     }
@@ -44,7 +44,7 @@ s32 StopBeaconRadio(void) {
 }
 
 s32 StopBeaconDownload(void) {
-    if (data_ov027_020eac80.mBeaconDownload->mState == 1) {
+    if (gBeaconDownloadControl.mBeaconDownload->mState == 1) {
         return StopBeaconRadio();
     }
     return ResetBeaconRadio();

@@ -37,9 +37,10 @@ struct PrototypeList {
 struct PrototypeEntry {
     /* 00 */ s32 mEnabled;
     /* 04 */ s32 mKind;
-    /* 08 */ u16 mUnk_08;
+// mUnused08 and mUnused0c: the prototype list code of src/main writes them; nothing reads them
+    /* 08 */ u16 mUnused08;
     /* 0a */ s16 mCorrection;
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ s32 mUnused0c;
     /* 10 */ s32 mPointIndex;
     /* 14 */ u16 mPointCount;
     /* 16 */ u16 mStrokeCount;
@@ -51,7 +52,7 @@ struct InputPatternParam {
     /* 8 */ s32 mResampleThreshold;
 };
 
-extern s32 data_020c8608;
+extern s32 gIsPatternRecognitionInitialized;
 
 void InitPatternRecognition(void);
 void GetPrototypeStrokePoints(struct StrokePointList *a0, struct PrototypeList *a1, struct PrototypeEntry *a2);

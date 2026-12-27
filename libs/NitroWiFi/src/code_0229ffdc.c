@@ -1,6 +1,6 @@
 #include "code_0229ffdc.h"
 
-struct Unk0229ffdc data_ov004_022f2c04;
+struct SocketLibraryWork gSocketLibraryWork;
 s32 SOCL_Startup(SOCLConfig *a0);
 
 void *AllocFunc_SOCL(u32 size) {
@@ -8,7 +8,7 @@ void *AllocFunc_SOCL(u32 size) {
     s32 *memory;
 
     totalSize = size + 4;
-    memory = data_ov004_022f2c04.mAlloc(0, totalSize);
+    memory = gSocketLibraryWork.mAlloc(0, totalSize);
     if (memory) {
         *memory = totalSize;
         memory++;
@@ -23,22 +23,22 @@ void FreeFunc_SOCL(void *memory) {
         return;
     }
     block--;
-    data_ov004_022f2c04.mFree(0, block, *block);
+    gSocketLibraryWork.mFree(0, block, *block);
 }
 
 s32 SOC_Startup(const SOCConfig *config) {
-    data_ov004_022f2c04.mSoclConfig.mUseDhcp = config->mFlag == 1;
-    data_ov004_022f2c04.mSoclConfig.mMyIp = SOC_Startup_inline(config->mAddr);
-    data_ov004_022f2c04.mSoclConfig.mNetMask = SOC_Startup_inline(config->mNetmask);
-    data_ov004_022f2c04.mSoclConfig.mGatewayIp = SOC_Startup_inline(config->mRouter);
-    data_ov004_022f2c04.mSoclConfig.mDnsFirstIp = SOC_Startup_inline(config->mDns1);
-    data_ov004_022f2c04.mSoclConfig.mDnsSecondIp = SOC_Startup_inline(config->mDns2);
-    data_ov004_022f2c04.mSoclConfig.mAlloc = AllocFunc_SOCL;
-    data_ov004_022f2c04.mSoclConfig.mFree = FreeFunc_SOCL;
-    data_ov004_022f2c04.mAlloc = config->mAlloc;
-    data_ov004_022f2c04.mFree = config->mFree;
-    data_ov004_022f2c04.mSoclConfig.mCmdPacketMax = 0x40;
-    data_ov004_022f2c04.mSoclConfig.mMtu = config->mMtu;
-    data_ov004_022f2c04.mSoclConfig.mRwin = config->mRwin;
-    return SOCL_Startup(&data_ov004_022f2c04.mSoclConfig);
+    gSocketLibraryWork.mSoclConfig.mUseDhcp = config->mFlag == 1;
+    gSocketLibraryWork.mSoclConfig.mMyIp = SOC_Startup_inline(config->mAddr);
+    gSocketLibraryWork.mSoclConfig.mNetMask = SOC_Startup_inline(config->mNetmask);
+    gSocketLibraryWork.mSoclConfig.mGatewayIp = SOC_Startup_inline(config->mRouter);
+    gSocketLibraryWork.mSoclConfig.mDnsFirstIp = SOC_Startup_inline(config->mDns1);
+    gSocketLibraryWork.mSoclConfig.mDnsSecondIp = SOC_Startup_inline(config->mDns2);
+    gSocketLibraryWork.mSoclConfig.mAlloc = AllocFunc_SOCL;
+    gSocketLibraryWork.mSoclConfig.mFree = FreeFunc_SOCL;
+    gSocketLibraryWork.mAlloc = config->mAlloc;
+    gSocketLibraryWork.mFree = config->mFree;
+    gSocketLibraryWork.mSoclConfig.mCmdPacketMax = 0x40;
+    gSocketLibraryWork.mSoclConfig.mMtu = config->mMtu;
+    gSocketLibraryWork.mSoclConfig.mRwin = config->mRwin;
+    return SOCL_Startup(&gSocketLibraryWork.mSoclConfig);
 }

@@ -97,7 +97,7 @@ CScene *CSceneManage::ChangeScene(s32 sceneId) {
     }
     gHeaps.CreateHeap(2, (s32) lo, (u8 *) hi - lo);
     gHeaps.SetCurrent(2);
-    data_020aa7b0.Reset();
+    gUnusedSceneState.Reset();
     scene = (*gSceneCallbacks.mSceneCreator)(sceneId);
     mScene = scene;
     scene->mPrevSceneId = prevSceneId;

@@ -8,10 +8,10 @@
 s32 ReceiveShareData();
 s32 GetShareBufferSize();
 s32 GetShareBuffer();
-s32 func_ov027_020d20d8();
+s32 ReceiveShareReply();
 
-const struct CommandHandler gShareCommands[2] = {
-    {ReceiveShareData, GetShareBufferSize, GetShareBuffer}, {func_ov027_020d20d8, GetZeroCommandSize, 0}};
+const struct CommandHandler gShareCommands[2] = {{ReceiveShareData, GetShareBufferSize, GetShareBuffer},
+                                                 {ReceiveShareReply, GetZeroCommandSize, 0}};
 
 void CreateShareCommandTable(s32 context) {
     CreateCommandTable(gShareCommands, 2, context);
@@ -31,7 +31,7 @@ void CreatePlayerTable(void) {
         gPlayerTable->mPlayerData[i] = &gPlayerTable->mPlayers[i].mData;
         ResetPlayerSlot(i);
     }
-    gPlayerTable->mUnk_398 = 0;
+    gPlayerTable->mUnused398 = 0;
     gPlayerTable->mHasOtherPlayer = 0;
     gPlayerTable->mLastAid = 0;
 }

@@ -95,7 +95,7 @@ void CSkyActor::Draw() {
     s32 offsetX = mDrawOffsetX + mAnimPlayer.mOffset.mX;
     s32 offsetY = mDrawOffsetY + mAnimPlayer.mOffset.mY - mAnimPlayer.mHeight -
                   (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
-    func_02070dfc(matrix, FX_SinCosTable_[((u16) angle >> 4) * 2], FX_SinCosTable_[((u16) angle >> 4) * 2 + 1]);
+    MTX_Rot22_(matrix, FX_SinCosTable_[((u16) angle >> 4) * 2], FX_SinCosTable_[((u16) angle >> 4) * 2 + 1]);
     s32 scaledX;
     s32 scaledY;
     if (mScale == 0x1000) {
@@ -198,7 +198,7 @@ void CSkyActor::GetPointOnScreen(Vec2 *offset, Vec2 *screenPos) {
     if (camera && (mFlags & SKY_ACTOR_CAMERA_ROLL) != 0) {
         angle -= camera->mAngles.z;
     }
-    func_02070dfc(&matrix, FX_SinCosTable_[(u16) angle >> 4 << 1], FX_SinCosTable_[((u16) angle >> 4 << 1) + 1]);
+    MTX_Rot22_(&matrix, FX_SinCosTable_[(u16) angle >> 4 << 1], FX_SinCosTable_[((u16) angle >> 4 << 1) + 1]);
     offsetX = mDrawOffsetX + mAnimPlayer.mOffset.mX;
     offsetY = mDrawOffsetY + mAnimPlayer.mOffset.mY - mAnimPlayer.mHeight -
               (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);

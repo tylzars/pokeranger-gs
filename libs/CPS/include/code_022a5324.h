@@ -29,7 +29,7 @@ CPSCaInfo *FindAuthorityByName(HttpsState *httpsState, const char *name);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct SslSettings data_ov004_022b306c;
+extern struct SslSettings gSslSettings;
 #ifdef __cplusplus
 }
 #endif

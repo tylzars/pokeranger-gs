@@ -17,7 +17,7 @@ void SetBeaconError(s32 errorCode);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern char *data_ov027_020ea954[10];
+extern char *gBeaconDownloadStateNames[10];
 #ifdef __cplusplus
 }
 #endif

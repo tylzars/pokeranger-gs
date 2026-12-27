@@ -2,7 +2,7 @@
 
 #include "code_0208ec14.h"
 
-#define ISDIGIT(c) (((c) < 0 || (c) >= 128) ? 0 : (data_020a1a6c[c] & 8))
+#define ISDIGIT(c) (((c) < 0 || (c) >= 128) ? 0 : (gCharTypeMap[c] & 8))
 
 #ifdef __cplusplus
 extern "C" {
@@ -17,7 +17,7 @@ const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern const u16 data_020a1a6c[];
+extern const u16 gCharTypeMap[];
 #ifdef __cplusplus
 }
 #endif

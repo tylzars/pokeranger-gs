@@ -135,7 +135,7 @@ public:
     /* 8f4 */ BOOL mIsPaused;
 };
 
-extern struct InetConnect data_ov004_022b32c4;
+extern struct InetConnect gInetConnect;
 /* message file and entry pairs */
 extern const s32 gRangerNetSendConfirmMessages[14];
 extern s32 gMissionDownloadResult;

@@ -39,7 +39,7 @@ s32 CreateTransferWork(s32 a0, s32 a1) {
         MI_CpuFill8(v3, v1, 0x688);
         gTransferState.mWork->mRingSize = a1 + 0x40;
         gTransferState.mWork->mRelayState = v1;
-        gTransferState.mWork->mUnk_67a = 0x1b;
+        gTransferState.mWork->mUnused67a = 0x1b;
         gTransferState.mWork->mParentRecvRingData = AllocMemory(gTransferState.mWork->mRingSize << 1, 4);
         gTransferState.mWork->mCommandBuf = AllocMemory(gTransferState.mWork->mRingSize, 4);
         gTransferState.mWork->mRecvRingData = AllocMemory(v2 * gTransferState.mWork->mRingSize, 4);
@@ -65,10 +65,10 @@ s32 CreateTransferWork(s32 a0, s32 a1) {
         v8++;
     } while (v8 < 4);
     if (v1 == 0) {
-        func_ov027_020d2f00();
+        InitTransferBuffers();
     }
     SeedRandomFromClock(&gTransferState.mWork->mRand);
-    gTransferState.mWork->mUnk_683 = 0;
+    gTransferState.mWork->mUnused683 = 0;
     return 1;
 }
 

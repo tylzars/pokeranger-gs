@@ -75,8 +75,8 @@ void NNS_G2dTickCellAnimation(struct NNSG2dCellAnimation *cellAnim, s32 frames) 
     }
 }
 
-const u16 data_0209c9c0[3][4] = {{8, 16, 32, 64}, {8, 8, 16, 32}, {16, 32, 32, 64}};
-const u16 data_0209c9d8[3][4] = {{8, 16, 32, 64}, {16, 32, 32, 64}, {8, 8, 16, 32}};
+const u16 gObjShapeHeight[3][4] = {{8, 16, 32, 64}, {8, 8, 16, 32}, {16, 32, 32, 64}};
+const u16 gObjShapeWidth[3][4] = {{8, 16, 32, 64}, {16, 32, 32, 64}, {8, 8, 16, 32}};
 
 static inline void MulMtx22(const MtxFx22 *mtx, const s32 *pSrc, s32 *pDst) {
     s32 buffer[2];
@@ -145,8 +145,8 @@ u16 NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellDa
                     sizeBits = attr & 0xc000c000;
                     shape = (sizeBits & 0xc000) >> 14;
                     size = (sizeBits & 0xc0000000) >> 30;
-                    oamOffset[0] += data_0209c9d8[shape][size] << 11;
-                    oamOffset[1] += data_0209c9c0[shape][size] << 11;
+                    oamOffset[0] += gObjShapeWidth[shape][size] << 11;
+                    oamOffset[1] += gObjShapeHeight[shape][size] << 11;
                 }
                 effectAfter = bDoubleAffine != 0 ? 0x300 : 0x100;
                 shouldAdjust = effectAfter == 0x300 ? 1 : 0;
@@ -160,8 +160,8 @@ u16 NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellDa
                 sizeBits = attr & 0xc000c000;
                 shape = (sizeBits & 0xc000) >> 14;
                 size = (sizeBits & 0xc0000000) >> 30;
-                halfWidth = data_0209c9d8[shape][size] >> 1;
-                halfHeight = data_0209c9c0[shape][size] >> 1;
+                halfWidth = gObjShapeWidth[shape][size] >> 1;
+                halfHeight = gObjShapeHeight[shape][size] >> 1;
                 oamOffset[0] += pMtxSR->_[0] * halfWidth + (s32) - (halfWidth << 12) + pMtxSR->_[2] * halfHeight;
                 oamOffset[1] += pMtxSR->_[1] * halfWidth + (s32) - (halfHeight << 12) + pMtxSR->_[3] * halfHeight;
                 if (shouldAdjust != 0) {
@@ -180,8 +180,8 @@ u16 NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellDa
     return numDstOam;
 }
 
-struct CellTransferStateManager data_020c2230;
+struct CellTransferStateManager gCellTransferStateManager;
 
 NNSG2dCellTransferState *NNSi_G2dGetCellTransferState(u32 handle) {
-    return data_020c2230.mStates + handle;
+    return gCellTransferStateManager.mStates + handle;
 }

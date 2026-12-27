@@ -359,8 +359,8 @@ void DeleteHttpResponse(struct HttpResponse *response) {
         gHttpFree(block);
         response->mHeaderBlocks = next;
     }
-    if (response->mUnk_10) {
-        gHttpFree(response->mUnk_10);
+    if (response->mExtraBuffer) {
+        gHttpFree(response->mExtraBuffer);
     }
     if (response->mHeaderValue) {
         gHttpFree(response->mHeaderValue);

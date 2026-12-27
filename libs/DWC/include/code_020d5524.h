@@ -12,7 +12,7 @@ struct SyncPlayerData {
 
 // The values and player data that the units of a session synchronise.
 struct AidSyncWork {
-    /* 000 */ u8 mUnk_00[8][2];
+    /* 000 */ u8 mSyncBytePairs[8][2];
     /* 010 */ u8 mAidSyncValue[8];
     /* 018 */ struct SyncPlayerData mPlayerData[8];
     /* 248 */ u8 mHasPlayerData[8];

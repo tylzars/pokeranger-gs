@@ -413,7 +413,7 @@ void ActorData::Uncompress(s32 *src, void *dest) {
     type = *src & 0xf0;
     switch (type) {
         case COMPRESSION_TYPE_LZ:
-            func_02079fa8(src, dest);
+            MI_UncompressLZ8(src, dest);
             break;
         case COMPRESSION_TYPE_RUN_LENGTH:
             func_0207a1a0(src, dest);

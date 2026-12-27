@@ -156,7 +156,7 @@ void NNS_SndPlayerSetTrackVolume(NNSSndSeqPlayer **a0, s32 a1, s32 a2) {
     if (!IsSeqHandleValid(a0)) {
         return;
     }
-    SND_SetTrackVolume((*a0)->mPlayerNo, a1, data_020a0ebc[a2]);
+    SND_SetTrackVolume((*a0)->mPlayerNo, a1, gVolumeDecibelTable[a2]);
 }
 
 void NNS_SndPlayerSetTrackPitch(NNSSndSeqPlayer **handle, u32 tracks, int pitch) {

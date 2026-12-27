@@ -2,9 +2,9 @@
     .arm
 
 // Number of set bits in r0, result in r0.
-    .global func_ov004_022ab17c
-    .type func_ov004_022ab17c, @function
-func_ov004_022ab17c:
+    .global CountChannelBits
+    .type CountChannelBits, @function
+CountChannelBits:
     // r1 = the bits left, r0 = the count
     mov r1, r0
     mov r0, #0
@@ -22,4 +22,4 @@ func_ov004_022ab17c_clear_bit:
     bic r1, r1, r3, lsl r2
     add r0, r0, #1
     b func_ov004_022ab17c_next_bit
-    .size func_ov004_022ab17c, . - func_ov004_022ab17c
+    .size CountChannelBits, . - CountChannelBits

@@ -21,7 +21,7 @@ struct InetGlobals {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct InetGlobals data_ov004_022ef470;
+extern struct InetGlobals gInetGlobals;
 #ifdef __cplusplus
 }
 #endif

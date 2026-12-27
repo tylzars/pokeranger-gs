@@ -10,12 +10,12 @@ s32 IsAlone(void);
 s32 IsAidConnected(s32 a0);
 u32 GetModeMaxEntry(u16 a0);
 
-void func_ov027_020d2f00(void) {
+void InitTransferBuffers(void) {
     s32 i;
     s32 n;
 
-    gTransferState.mWork->mUnk_628 = 0;
-    gTransferState.mWork->mUnk_629 = 0;
+    gTransferState.mWork->mUnused628 = 0;
+    gTransferState.mWork->mUnused629 = 0;
     gTransferState.mWork->mSendBufIndex = 0;
     gTransferState.mWork->mParentSendBufIndex = 0;
     n = GetModeMaxEntry(GetSessionMode()) + 1;
@@ -57,7 +57,7 @@ void func_ov027_020d2f00(void) {
         gTransferState.mWork->mRecvCount[i] = 0;
         gTransferState.mWork->mAwaitingStart[i] = 1;
         gTransferState.mWork->mSkipFirst[i] = 1;
-        gTransferState.mWork->mUnk_60c[i] = 0;
+        gTransferState.mWork->mRecvKeys[i] = 0;
         gTransferState.mWork->mRecvCommand[i].mCommand = 0xee;
         gTransferState.mWork->mRecvCommand[i].mSize = 0xffff;
         gTransferState.mWork->mRecvCommand[i].mBuf = 0;
@@ -65,7 +65,7 @@ void func_ov027_020d2f00(void) {
         gTransferState.mWork->mUnansweredParentSendCount[i] = 0;
     }
     gTransferState.mWork->mUnansweredSendCount = 0;
-    gTransferState.mWork->mUnk_62c = 1;
+    gTransferState.mWork->mUnused62c = 1;
     gTransferState.mWork->mParentRecvCommand.mCommand = 0xee;
     gTransferState.mWork->mParentRecvCommand.mSize = 0xffff;
     gTransferState.mWork->mParentRecvCommand.mBuf = 0;
@@ -76,15 +76,15 @@ void func_ov027_020d2f00(void) {
     gSendStates.mSendState = 4;
     ClearCommandQueue(&gTransferState.mWork->mSendQueue);
     ClearCommandQueue(&gTransferState.mWork->mParentSendQueue);
-    gTransferState.mWork->mUnk_684 = 0;
+    gTransferState.mWork->mUnused684 = 0;
 }
 
-void func_ov027_020d325c(void) {
+void ResetTransferBuffers(void) {
     s32 i;
     s32 n;
 
-    gTransferState.mWork->mUnk_628 = 0;
-    gTransferState.mWork->mUnk_629 = 0;
+    gTransferState.mWork->mUnused628 = 0;
+    gTransferState.mWork->mUnused629 = 0;
     n = GetModeMaxEntry(GetSessionMode()) + 1;
     MI_CpuFill8(gTransferState.mWork->mRecvRingData, 0, gTransferState.mWork->mRingSize * n);
     for (i = 0; i < n; i++) {
@@ -124,13 +124,13 @@ void func_ov027_020d325c(void) {
         gTransferState.mWork->mRecvCount[i] = 0;
         gTransferState.mWork->mAwaitingStart[i] = 1;
         gTransferState.mWork->mSkipFirst[i] = 1;
-        gTransferState.mWork->mUnk_60c[i] = 0;
+        gTransferState.mWork->mRecvKeys[i] = 0;
         gTransferState.mWork->mRecvCommand[i].mCommand = 0xee;
         gTransferState.mWork->mRecvCommand[i].mSize = 0xffff;
         gTransferState.mWork->mRecvCommand[i].mBuf = 0;
         gTransferState.mWork->mRecvCommand[i].mReceivedSize = 0;
     }
-    gTransferState.mWork->mUnk_62c = 1;
+    gTransferState.mWork->mUnused62c = 1;
     gTransferState.mWork->mParentRecvCommand.mCommand = 0xee;
     gTransferState.mWork->mParentRecvCommand.mSize = 0xffff;
     gTransferState.mWork->mParentRecvCommand.mBuf = 0;
@@ -139,41 +139,41 @@ void func_ov027_020d325c(void) {
     gTransferState.mWork->mFirstSend = 1;
     ClearCommandQueue(&gTransferState.mWork->mSendQueue);
     ClearCommandQueue(&gTransferState.mWork->mParentSendQueue);
-    gTransferState.mWork->mUnk_684 = 0;
+    gTransferState.mWork->mUnused684 = 0;
 }
 
-void func_ov027_020d3580(s32 a0) {
-    gTransferState.mWork->mRecvCount[a0] = 0;
-    gTransferState.mWork->mAwaitingStart[a0] = 1;
-    gTransferState.mWork->mUnansweredParentSendCount[a0] = 0;
-    gTransferState.mWork->mSkipFirst[a0] = 1;
-    InitRingBuffer(&gTransferState.mWork->mRelayRing[a0],
-                        gTransferState.mWork->mRelayRingData + a0 * gTransferState.mWork->mRingSize,
-                        gTransferState.mWork->mRingSize);
-    InitRingBuffer(&gTransferState.mWork->mRecvRing[a0],
-                        gTransferState.mWork->mRecvRingData + a0 * gTransferState.mWork->mRingSize,
-                        gTransferState.mWork->mRingSize);
-    gTransferState.mWork->mRecvCommand[a0].mCommand = 0xee;
-    gTransferState.mWork->mRecvCommand[a0].mSize = 0xffff;
-    gTransferState.mWork->mRecvCommand[a0].mBuf = 0;
-    gTransferState.mWork->mRecvCommand[a0].mReceivedSize = 0;
+void ResetTransferAid(s32 aid) {
+    gTransferState.mWork->mRecvCount[aid] = 0;
+    gTransferState.mWork->mAwaitingStart[aid] = 1;
+    gTransferState.mWork->mUnansweredParentSendCount[aid] = 0;
+    gTransferState.mWork->mSkipFirst[aid] = 1;
+    InitRingBuffer(&gTransferState.mWork->mRelayRing[aid],
+                   gTransferState.mWork->mRelayRingData + aid * gTransferState.mWork->mRingSize,
+                   gTransferState.mWork->mRingSize);
+    InitRingBuffer(&gTransferState.mWork->mRecvRing[aid],
+                   gTransferState.mWork->mRecvRingData + aid * gTransferState.mWork->mRingSize,
+                   gTransferState.mWork->mRingSize);
+    gTransferState.mWork->mRecvCommand[aid].mCommand = 0xee;
+    gTransferState.mWork->mRecvCommand[aid].mSize = 0xffff;
+    gTransferState.mWork->mRecvCommand[aid].mBuf = 0;
+    gTransferState.mWork->mRecvCommand[aid].mReceivedSize = 0;
 }
 
-s32 func_ov027_020d3660(void) {
+s32 ResetDisconnectedTransferAids(void) {
     u32 v1;
     u32 v2;
 
     for (v1 = 1; v1 < 8; v1 = v2 >> 0x10) {
         if (IsAidConnected(v1) == 0 && gTransferState.mWork->mAwaitingStart[v1] == 0 &&
             IsAlone() == 0) {
-            func_ov027_020d3580(v1);
+            ResetTransferAid(v1);
         }
         v2 = v1 + 1 << 0x10;
     }
     return v2;
 }
 
-s32 func_ov027_020d36c0(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 StartLinkAndTransfer(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
 
     v1 = 1;
@@ -184,7 +184,7 @@ s32 func_ov027_020d36c0(s32 a0, s32 a1, s32 a2, s32 a3) {
     return v1;
 }
 
-void func_ov027_020d370c(void) {
+void UpdateRelayState(void) {
     s32 v1;
 
     v1 = 0;
@@ -206,16 +206,16 @@ void func_ov027_020d370c(void) {
         gTransferState.mWork->mRelayState = v1;
     }
     if (v1 != 0) {
-        func_ov027_020d325c();
+        ResetTransferBuffers();
     }
     UpdateRelayRequest();
 }
 
-void func_ov027_020d3794(s32 a0) {
+void RequestRelayMode(s32 requestedMode) {
     u8 v1 = gTransferState.mWork->mRelayState;
-    if (v1 == 0 && a0 == 1) {
+    if (v1 == 0 && requestedMode == 1) {
         gTransferState.mWork->mRelayState = 3;
-    } else if (v1 == 1 && a0 == 0) {
+    } else if (v1 == 1 && requestedMode == 0) {
         gTransferState.mWork->mRelayState = 2;
     }
 }

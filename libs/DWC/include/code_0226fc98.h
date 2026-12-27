@@ -51,7 +51,7 @@ struct AuthGlobals {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct AuthGlobals data_ov004_022ef364;
+extern struct AuthGlobals gAuthGlobals;
 #ifdef __cplusplus
 }
 #endif

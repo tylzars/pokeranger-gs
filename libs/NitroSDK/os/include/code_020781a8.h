@@ -195,9 +195,9 @@ typedef struct OSSystemWork {
     /* 012 */ u8 mUnk_012[2];
     /* 014 */ u16 mUnk_014;
     /* 016 */ u8 mUnk_016[0xa];
-    /* 020 */ u32 mUnk_020;
+    /* 020 */ u32 mResetParameter;
     /* 024 */ u8 mUnk_024[8];
-    /* 02c */ u32 mUnk_02c;
+    /* 02c */ u32 mRomBaseOffset;
     /* 030 */ CTRDGModuleInfo mCartridgeModuleInfo;
     /* 03c */ vu32 mVblankCount;
     /* 040 */ BootInfo mWmBootBuf;
@@ -212,9 +212,9 @@ typedef struct OSSystemWork {
     /* 390 */ u32 mMicLastAddress;
     /* 394 */ u16 mMicSamplingData;
     /* 396 */ u16 mWmCallbackControl;
-    /* 398 */ u16 mUnk_398;
-    /* 39a */ u8 mUnk_39a[6];
-    /* 3a0 */ struct OSThreadInfo *mUnk_3a0;
+    /* 398 */ u16 mWmRssiPool;
+    /* 39a */ u8 mCartridgeCheckFlags[6];
+    /* 3a0 */ struct OSThreadInfo *mThreadInfo;
     /* 3a4 */ u8 mUnk_3a4[4];
     /* 3a8 */ vu16 mButtonXY;
     /* 3aa */ u16 mTouchPanel[2];

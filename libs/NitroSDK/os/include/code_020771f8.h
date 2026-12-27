@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-/* data_020c6560.initialized, which OS_IsThreadAvailable reads by its own address */
-extern s32 data_020c656c;
+/* gThreadSystem.initialized, which OS_IsThreadAvailable reads by its own address */
+extern s32 OSi_IsThreadInitialized;
 
 #ifdef __cplusplus
 }

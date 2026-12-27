@@ -93,7 +93,7 @@ void PrintJb4Error(void) {
     textCanvas = InitBgTextCanvas(0, gJb4ErrorFontIndices.mFontIndices[GetLanguageIndex()]);
     messageEntry = GetMessageEntry(gMessages, messageIndex);
     OS_SNPrintf(narrowText, 8, "%d", -gJb4ErrorCode);
-    func_ov004_022983fc(codeText, (u8 *) narrowText, 8);
+    CopyNarrowToWideString(codeText, (u8 *) narrowText, 8);
     textY = gJb4ErrorCodePositions[GetLanguageIndex()].mY;
     textX = gJb4ErrorCodePositions[GetLanguageIndex()].mX;
     DrawCharsCentered(textCanvas, textX, textY, 2, 0xa, codeText, 0);

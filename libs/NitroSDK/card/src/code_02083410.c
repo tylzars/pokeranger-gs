@@ -175,20 +175,20 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
         switch (mode) {
             case 0:
                 DC_InvalidateRange((void *) buf, len);
-                common->mCmd->mUnk_0c = (u8 *) common->mSrc;
-                common->mCmd->mUnk_10 = buf;
+                common->mCmd->mTransferSrc = (u8 *) common->mSrc;
+                common->mCmd->mTransferDst = buf;
                 break;
             case 1:
             case 2:
                 MI_CpuCopy8((void *) common->mSrc, (void *) buf, len);
                 DC_FlushRange((void *) buf, len);
                 DC_WaitWriteBufferEmpty();
-                common->mCmd->mUnk_0c = buf;
-                common->mCmd->mUnk_10 = common->mDst;
+                common->mCmd->mTransferSrc = buf;
+                common->mCmd->mTransferDst = common->mDst;
                 break;
             case 3:
-                common->mCmd->mUnk_0c = (u8 *) common->mSrc;
-                common->mCmd->mUnk_10 = common->mDst;
+                common->mCmd->mTransferSrc = (u8 *) common->mSrc;
+                common->mCmd->mTransferDst = common->mDst;
                 break;
         }
         if (!CARDi_Request(common, cmd, retry)) {

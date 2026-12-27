@@ -21,21 +21,21 @@ struct WirelessHelperWork {
     /* 1330 */ s32 mSysState;
     /* 1334 */ s32 mConnectMode;
     /* 1338 */ void (*mReceiveFunc)();
-    /* 133c */ s32 mUnk_133c;
+    /* 133c */ s32 mUnused133c;
     /* 1340 */ u8 pad_1340[0x4];
     /* 1344 */ s32 (*mChildDisconnectedFunc)(...);
     /* 1348 */ u16 mAid;
     /* 134a */ u16 mAidBits;
     /* 134c */ s32 mError;
     /* 1350 */ u8 mMaxAidCount;
-    /* 1351 */ u8 mUnk_1351;
+    /* 1351 */ u8 mUnused1351;
     /* 1352 */ u8 pad_1352[0x2];
     /* 1354 */ u32 mChannelRandomSeed;
     /* 1358 */ u16 mDecidedChannel;
     /* 135a */ u16 mLowestBusyRatio;
     /* 135c */ u16 mLowestBusyChannelMask;
-    /* 135e */ u8 mUnk_135e;
-    /* 135f */ u8 mUnk_135f;
+    /* 135e */ u8 mIsEntryClosed;
+    /* 135f */ u8 mRefusesChildren;
     /* 1360 */ u8 pad_1360;
     /* 1361 */ u8 mBeaconSentCount;
     /* 1362 */ u8 pad_1362[0x2];
@@ -63,7 +63,7 @@ s32 WhSetParentParam(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct WirelessHelperGlobals data_ov027_020eacb4;
+extern struct WirelessHelperGlobals gWirelessHelperGlobals;
 #ifdef __cplusplus
 }
 #endif

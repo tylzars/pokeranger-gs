@@ -13,9 +13,9 @@ extern "C" {
 #endif
 
 extern struct DWCHttpParam gAuthHttpParam;
-extern char *data_ov004_022b06b4;
-extern struct NetcheckGlobals data_ov004_022ef388;
-extern struct AuthCreateParams data_ov004_022ef3bc;
+extern char *gConnectionTestUrl;
+extern struct NetcheckGlobals gNetcheckGlobals;
+extern struct AuthCreateParams gNetcheckAuthParam;
 s32 DWC_Http_Add_PostBase64Item(struct Http *http, char *name, const void *data, s32 dataSize);
 
 void DWCi_Netcheck_Thread(void *unused);

@@ -10,7 +10,7 @@ s32 WhStartInitialize(void) {
     s32 v1;
 
     WhSetSysState(3);
-    v1 = ((s32(*)()) WM_Initialize)(data_ov027_020eacb4.mWork, WhStartInitializeCallback, 2);
+    v1 = ((s32(*)()) WM_Initialize)(gWirelessHelperGlobals.mWork, WhStartInitializeCallback, 2);
     if (v1 == 2) {
         return 1;
     }

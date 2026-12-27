@@ -24,7 +24,7 @@ u8 *ReadHttpsRecordsUntilBytesReceived(s32 *unreadCount, CPSSoc *connection) {
     if (receivedBlock != 0 && httpsState->mReceivedBlockReady == 0) {
         offset = httpsState->mReceivedBlockOffset;
         if (ReadExactReceivedBytes(receivedBlock + offset, httpsState->mReceivedBlockEnd - offset, connection) != 0) {
-            data_ov004_022f2cbc(httpsState->mReceivedBlock);
+            CPSiFree(httpsState->mReceivedBlock);
             httpsState->mReceivedBlock = 0;
             *unreadCount = 0;
             return 0;
@@ -52,7 +52,7 @@ void SkipHttpsReceivedBytes(u32 count, CPSSoc *connection) {
     if (count >= (httpsState->mReceivedBlockEnd - httpsState->mReceivedBlockOffset)) {
         receivedBlock = httpsState->mReceivedBlock;
         if (receivedBlock) {
-            data_ov004_022f2cbc(receivedBlock);
+            CPSiFree(receivedBlock);
         }
         httpsState->mReceivedBlock = 0;
         return;
@@ -77,7 +77,7 @@ void ReadBufferedHttpsRecord(CPSSoc *connection) {
             httpsState->mSetupState = 9;
             return;
         }
-        httpsState->mReceivedBlock = data_ov004_022f2c90(n);
+        httpsState->mReceivedBlock = CPSiAlloc(n);
         if (httpsState->mReceivedBlock == 0) {
             httpsState->mSetupState = 9;
             return;
@@ -148,7 +148,7 @@ s32 SendHttpsBytesInChunks(const u8 *firstBytes, u32 firstLength, const u8 *seco
         } else {
             chunkLength = remaining;
         }
-        record = data_ov004_022f2c90(chunkLength + 0x19);
+        record = CPSiAlloc(chunkLength + 0x19);
         if (record == 0) {
             break;
         }
@@ -172,7 +172,7 @@ s32 SendHttpsBytesInChunks(const u8 *firstBytes, u32 firstLength, const u8 *seco
         if (CPSi_TcpWrite2Raw(record, v6, 0, 0, connection) < v6) {
             chunkLength = 0;
         }
-        data_ov004_022f2cbc(record);
+        CPSiFree(record);
         remaining -= chunkLength;
         sentCount += chunkLength;
     } while (remaining != 0 && chunkLength != 0);
@@ -208,7 +208,7 @@ s32 ResetHttpsState(CPSSoc *connection) {
     httpsState->mSetupState = 0;
     receivedBlock = httpsState->mReceivedBlock;
     if (receivedBlock) {
-        data_ov004_022f2cbc(receivedBlock);
+        CPSiFree(receivedBlock);
     }
     httpsState->mReceivedBlock = 0;
     return 0;

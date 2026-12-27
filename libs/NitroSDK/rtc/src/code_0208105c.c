@@ -1,7 +1,7 @@
 #include "code_0208105c.h"
 #include "code_02081158.h"
 
-extern u32 data_020a9b1c[13];
+extern u32 gPowerLockWaitFunc[13];
 int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
 
 BOOL SendReadDateTimeCommand(void) {
@@ -35,7 +35,7 @@ s32 RTC_ConvertDateToDay(const RTCDate *date) {
         return -1;
     }
     days = date->day - 1;
-    days += data_020a9b1c[date->month];
+    days += gPowerLockWaitFunc[date->month];
     if (date->month >= 3 && (date->year & 3) == 0) {
         days++;
     }

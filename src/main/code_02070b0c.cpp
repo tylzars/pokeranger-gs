@@ -40,7 +40,7 @@ BOOL OpenFileStrm(NNSSndStrmPlayer *player, u32 fileId) {
     if (!FS_OpenFileFast(&player->mFile, arcFileId)) {
         return FALSE;
     }
-    player->mUnk_a4 = GetArcFileOffset(fileId);
+    player->mFileStart = GetArcFileOffset(fileId);
     return TRUE;
 }
 
@@ -49,7 +49,7 @@ void CloseFileStrm(NNSSndStrmPlayer *player) {
 }
 
 u32 ReadFileStrm(NNSSndStrmPlayer *player, void *dest, u32 size, u32 position) {
-    FS_SeekFile(&player->mFile, player->mUnk_a4 + position, 0);
+    FS_SeekFile(&player->mFile, player->mFileStart + position, 0);
     return FS_ReadFile(&player->mFile, dest, size);
 }
 
@@ -58,15 +58,15 @@ void StopFileStrm(NNSSndStrmPlayer *player) {
 }
 
 BOOL OpenMemoryStrm(NNSSndStrmPlayer *player, u32 fileId) {
-    player->mUnk_a4 = (u32) NNS_SndArcGetFileAddress(fileId);
-    MI_CpuCopy8((void *) player->mUnk_a4, player->mHeader, 0x40);
+    player->mFileStart = (u32) NNS_SndArcGetFileAddress(fileId);
+    MI_CpuCopy8((void *) player->mFileStart, player->mHeader, 0x40);
     return TRUE;
 }
 
 void NopCloseMemoryStrm(NNSSndStrmPlayer *player) {}
 
 u32 ReadMemoryStrm(NNSSndStrmPlayer *player, void *dest, u32 size, u32 position) {
-    MI_CpuCopy8((void *) (player->mUnk_a4 + position), dest, size);
+    MI_CpuCopy8((void *) (player->mFileStart + position), dest, size);
     return size;
 }
 

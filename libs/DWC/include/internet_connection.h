@@ -7,7 +7,7 @@ typedef struct UsbApResult {
     /* 00 */ u8 mSsid[0x20];
     /* 20 */ u8 mWepKey[0x20];
     /* 40 */ s32 mWepMode;
-    /* 44 */ u8 mUnk_44[0xa];
+    /* 44 */ u8 mPostalCode[0xa];
 } UsbApResult;
 
 typedef struct DWCInetControl {
@@ -16,8 +16,8 @@ typedef struct DWCInetControl {
     /* 06 */ u16 mOnline;
     /* 08 */ u16 mDmaNo;
     /* 0a */ u16 mPowerMode;
-    /* 0c */ u8 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 0c */ u8 mSkipsUsbApSearch;
+    /* 10 */ s32 mUsbApSearchState;
     /* 14 */ UsbApResult mUsbAp;
 } DWCInetControl;
 

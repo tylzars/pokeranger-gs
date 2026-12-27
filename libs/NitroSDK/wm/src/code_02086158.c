@@ -8,10 +8,10 @@ s32 WM_StartMPEx(WirelessMessageCallback callback, s32 recvBuf, s32 recvBufSize,
 
     MIi_CpuClear32(0, &b8, 0x10);
     b8.mMask = 0x1e03;
-    b8.mUnk_04 = mpFreq;
+    b8.mMinMpFrequency = mpFreq;
     b8.mDefaultRetryCount = defaultRetryCount;
     b8.mMinPollBmpMode = minPollBmpMode;
-    b8.mUnk_06 = mpFreq;
+    b8.mMpFrequency = mpFreq;
     b8.mSinglePacketMode = singlePacketMode;
     b8.mIgnoreFatalError = ignoreFatalError;
     if (fixFreqMode != 0 && mpFreq != 0) {

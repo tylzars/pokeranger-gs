@@ -92,7 +92,7 @@ void ReadParentRecvRing(void) {
     if (work == 0) {
         return;
     }
-    v2 = work->mUnk_687;
+    v2 = work->mIsRecvPaused;
     if (v2 != 0) {
         return;
     }
@@ -115,7 +115,7 @@ void ReadRecvRings(void) {
     if (work == 0) {
         return;
     }
-    if (work->mUnk_687 != 0) {
+    if (work->mIsRecvPaused != 0) {
         return;
     }
     playerCount = GetModeMaxEntry((u16) GetSessionMode()) + 1;
@@ -174,14 +174,14 @@ s32 IsLinkActive(void) {
     return IsLinkWorkCreated();
 }
 
-s32 func_ov027_020d5148(void) {
+s32 IsKeySendEnabled(void) {
     struct SessionCommWork *v1;
 
     v1 = gTransferState.mWork;
     if (!v1) {
         return 1;
     }
-    return v1->mUnk_624 & 0x8000;
+    return v1->mSendKeys & 0x8000;
 }
 
 void UpdateRelayRequest(void) {
@@ -210,7 +210,7 @@ void UpdateRelayRequest(void) {
             if (!QueueFixedCommand(0xc, &v1->mRequestedRelayMode)) {
                 return;
             }
-            func_ov027_020d3794(gTransferState.mWork->mRequestedRelayMode);
+            RequestRelayMode(gTransferState.mWork->mRequestedRelayMode);
             gTransferState.mWork->mRelayRequestState = 0;
             return;
     }
@@ -239,7 +239,7 @@ void ReceiveRelayReply(s32 aid, s32 size, u8 *data) {
     if (gTransferState.mWork->mRelayRequestState != 2) {
         return;
     }
-    func_ov027_020d3794(*data);
+    RequestRelayMode(*data);
     gTransferState.mWork->mRelayRequestState = 0;
 }
 

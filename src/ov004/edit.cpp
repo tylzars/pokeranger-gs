@@ -235,8 +235,8 @@ void UpdateEditRelease(void) {
     FreeExpHeapBlockAndClearPointer(&gEdit);
 }
 
-struct Unkov004_02287958Z : TextRect {
-    Unkov004_02287958Z() {
+struct EditCharRect : TextRect {
+    EditCharRect() {
         TextRect *rect = this;
         rect->mY = 0;
         rect->mWidth = 0;
@@ -248,7 +248,7 @@ struct Unkov004_02287958Z : TextRect {
 void PrintEditText(void) {
     s32 column;
     s32 i;
-    Unkov004_02287958Z charRect;
+    EditCharRect charRect;
     struct KeyText charText;
 
     charRect.mY = gEditLineY[0];

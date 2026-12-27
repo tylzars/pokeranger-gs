@@ -622,7 +622,7 @@ void SetCaptureToFieldPCreator(void) {
 }
 
 void RestoreSceneCreator(s32 unused, CScene *(*creator)(s32)) {
-    creator = (CScene * (*) (s32))(data_020b4d94 ? *data_020b4d94 : 0);
+    creator = (CScene * (*) (s32))(gSceneCreatorPtr ? *gSceneCreatorPtr : 0);
     SetSceneCreator(gGameSystem.mSceneManage, creator);
 }
 

@@ -70,7 +70,7 @@ extern "C" char SDK_OVERLAY_OV000_ID[];
 void CDemoScene::LoadResource() {
     s32 creator;
 
-    creator = data_020b4d94 != NULL ? *data_020b4d94 : 0;
+    creator = gSceneCreatorPtr != NULL ? *gSceneCreatorPtr : 0;
     s32 inverted;
     u32 overlayId = (u32) SDK_OVERLAY_OV000_ID;
     FS_LoadOverlay(0, overlayId);

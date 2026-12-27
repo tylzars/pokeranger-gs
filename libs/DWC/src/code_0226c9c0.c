@@ -9,7 +9,7 @@
 #include "code_0226c9c0.h"
 
 s32 DWCi_AC_GetError(void) {
-    return data_ov004_022ef340.mHold->mError;
+    return gAutoConnectMemoryBlocks.mHold->mError;
 }
 
 void SetAcHoldApType(s32 apType) {
@@ -20,18 +20,18 @@ void SetAcHoldApType(s32 apType) {
     s32 v5;
     s32 v4;
 
-    v1 = data_ov004_022ef340.mHold->mUnk_22;
+    v1 = gAutoConnectMemoryBlocks.mHold->mSpecifiedApType;
     if (v1 == 0) {
         v1 = ((s32(*)()) DWCi_ConvConnectAPType)(apType);
     }
-    data_ov004_022ef340.mHold->mApType = v1;
+    gAutoConnectMemoryBlocks.mHold->mApType = v1;
     v2 = WCM_GetApEssid(0);
     if (v2 != 0) {
         DC_InvalidateRange(v2, 0x20);
-        DWCi_AC_GetPostalCode(v2, data_ov004_022ef340.mHold->mUnk_18);
+        DWCi_AC_GetPostalCode(v2, gAutoConnectMemoryBlocks.mHold->mPostalCode);
     }
     v3 = 0;
-    v4 = (s32) data_ov004_022ef340.mHold;
+    v4 = (s32) gAutoConnectMemoryBlocks.mHold;
     v5 = v4;
     do {
         v6 = *(s8 *) ((u8 *) v5 + 0x18);

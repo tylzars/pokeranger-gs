@@ -18,7 +18,7 @@ s32 WhIsError(void);
 s32 WhIsScanning(void);
 void WhSetGameInfo(void *userGameInfo, s32 userGameInfoSize, s32 ggid, s32 tgid);
 void WhClearBeaconSentCount(void);
-s32 func_ov027_020d68a8(void);
+s32 WhIsEntryClosed(void);
 
 #ifdef __cplusplus
 }

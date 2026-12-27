@@ -35,8 +35,8 @@ char *strstr(const char *haystack, const char *needle) {
     return 0;
 }
 
-extern const u8 data_020a19ec[];
-const u16 data_020a1a6c[128] = {
+extern const u8 gUpperCaseMap[];
+const u16 gCharTypeMap[128] = {
     4,     4,     4,     4,     4,     4,     4,     4,     4,     0x106, 0x104, 0x104, 0x104, 0x104, 4,     4,
     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,     4,
     0x142, 0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,  0xd0,
@@ -46,7 +46,7 @@ const u16 data_020a1a6c[128] = {
     0xd0,  0x471, 0x471, 0x471, 0x471, 0x471, 0x471, 0x71,  0x71,  0x71,  0x71,  0x71,  0x71,  0x71,  0x71,  0x71,
     0x71,  0x71,  0x71,  0x71,  0x71,  0x71,  0x71,  0x71,  0x71,  0x71,  0x71,  0xd0,  0xd0,  0xd0,  0xd0,  4};
 
-const u8 data_020a196c[128] = {
+const u8 gLowerCaseMap[128] = {
     0,    1,    2,    3,    4,    5,    6,    7,    8,    9,    0xa,  0xb,  0xc,  0xd,  0xe,  0xf,  0x10, 0x11, 0x12,
     0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25,
     0x26, 0x27, 0x28, 0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0x2e, 0x2f, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38,
@@ -82,7 +82,7 @@ u32 ScanInt32(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSourc
     while (scanCount <= maxChars && curChar != -1 && !(state & 0x60)) {
         switch (state) {
             case 1:
-                if (((curChar < 0 || curChar >= 128) ? 0 : (data_020a1a6c[curChar] & 0x100))) {
+                if (((curChar < 0 || curChar >= 128) ? 0 : (gCharTypeMap[curChar] & 0x100))) {
                     curChar = readChar(source, 0, 0);
                     spaceCount++;
                 } else {
@@ -127,7 +127,7 @@ u32 ScanInt32(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSourc
                 if (limit == 0) {
                     limit = 0xffffffffU / base;
                 }
-                if (((curChar < 0 || curChar >= 128) ? 0 : (data_020a1a6c[curChar] & 8))) {
+                if (((curChar < 0 || curChar >= 128) ? 0 : (gCharTypeMap[curChar] & 8))) {
                     curChar -= '0';
                     if (curChar >= base) {
                         if (state == 0x10) {
@@ -139,8 +139,8 @@ u32 ScanInt32(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSourc
                         break;
                     }
                 } else {
-                    if (!(((curChar < 0 || curChar >= 128) ? 0 : (data_020a1a6c[curChar] & 1)) &&
-                          ((curChar < 0 || curChar >= 128) ? curChar : data_020a19ec[curChar]) - 0x37 < base)) {
+                    if (!(((curChar < 0 || curChar >= 128) ? 0 : (gCharTypeMap[curChar] & 1)) &&
+                          ((curChar < 0 || curChar >= 128) ? curChar : gUpperCaseMap[curChar]) - 0x37 < base)) {
                         if (state == 0x10) {
                             state = 0x20;
                         } else {
@@ -148,7 +148,7 @@ u32 ScanInt32(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSourc
                         }
                         break;
                     }
-                    curChar = (curChar < 0 || curChar >= 128) ? curChar : data_020a19ec[curChar];
+                    curChar = (curChar < 0 || curChar >= 128) ? curChar : gUpperCaseMap[curChar];
                     curChar -= 0x37;
                 }
                 if (result > limit) {
@@ -653,7 +653,7 @@ int DoubleFpClassify(double x) {
     return FP_NORMAL;
 }
 
-const u8 data_020a19ec[128] = {
+const u8 gUpperCaseMap[128] = {
     0,    1,    2,    3,    4,    5,    6,    7,    8,    9,    0xa,  0xb,  0xc,  0xd,  0xe,  0xf,  0x10, 0x11, 0x12,
     0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25,
     0x26, 0x27, 0x28, 0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0x2e, 0x2f, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38,
@@ -663,7 +663,7 @@ const u8 data_020a19ec[128] = {
     0x52, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58, 0x59, 0x5a, 0x7b, 0x7c, 0x7d, 0x7e, 0x7f};
 
 static inline s32 CompareStringsIgnoreCase_inline(s32 c) {
-    return (c < 0 || c >= 0x80) ? c : data_020a196c[c];
+    return (c < 0 || c >= 0x80) ? c : gLowerCaseMap[c];
 }
 s32 CompareStringsIgnoreCase(u8 *a0, u8 *a1) {
     s32 v1;

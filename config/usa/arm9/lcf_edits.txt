@@ -9,7 +9,7 @@ alias func_ov004_02297ecc TaskVBlankIrqHandler 0
 alias func_02071fe8 MTX_PerspectiveW 0
 alias func_0208921c MBi_MakeBlockInfoTable 0
 alias func_02070df0 SetScaleMatrix2x2 0
-alias data_020aa084_end data_020aa084 0
+alias gOverlayDigestsEnd gOverlayDigests 0
 alias _Z13func_02001164j _Znwm 0
 alias _Z8StartWvrv StartWvr 0
 alias _Z12TerminateWvrv TerminateWvr 0
@@ -4327,7 +4327,6 @@ alias func_ov016_020d0140 _ZN15CFieldMenuSceneD1Ev 0
 alias _Z14SetRideSeqFlagz _ZN12SoundManager14SetRideSeqFlagEv 0
 alias _Z22LoadGroupOnFourthStatez _ZN12SoundManager22LoadGroupOnFourthStateEi 0
 alias _Z7AddTaskjiij AddTask 0
-alias func_02070dfc _Z13func_02070dfcPvii 0
 
 alias func_020570d0 _ZN24CActorEffectPokemonSkillD0Ev 0
 
@@ -4803,21 +4802,20 @@ alias data_020a1e9c _ZTV11CBinaryFile 8
 alias data_020a1d18 _ZTV15CPadKeyEmulator 8
 alias data_020a1d30 _ZTV7CPadKey 8
 alias _ZN18CCapturePlayerData13GetGaugeValueEv _Z17GetGaugeValueTwinP18CCapturePlayerData 0
-alias data_020c656c data_020c6560 0xc
-alias OSi_ThreadInfo data_020c6560 0x24
+alias OSi_IsThreadInitialized gThreadSystem 0xc
+alias OSi_ThreadInfo gThreadSystem 0x24
 
-alias data_020b4d90 gSceneCallbacks 8
-alias data_020b4d94 gSceneCallbacks 12
+alias gSceneHeapCallbackPtr gSceneCallbacks 8
+alias gSceneCreatorPtr gSceneCallbacks 12
 alias _Z14MIi_CpuClear32jPvj MIi_CpuClear32 0
 
-alias func_ov004_0226c034 _ZN11InetConnect19func_ov004_0226c034Ev 0
 alias _ZN12CTextureBaseD2Ev _ZN12CTextureBaseD1Ev 0
 
 alias _ZN13CPokemonSkill12FinishLaunchEPvS0_ _ZN13CPokemonSkill12FinishLaunchEP24CActorEffectPokemonSkillP4Vec2 0
 
 alias _ZN15CCaptureContext19IsCaptureOnMapKind1Ev _Z19IsCaptureOnMapKind1P15CCaptureContext 0
-alias data_ov004_022ef38c data_ov004_022ef388 4
-alias data_ov004_022ef3bc data_ov004_022ef388 0x34
+alias gNetcheckRedirected gNetcheckGlobals 4
+alias gNetcheckAuthParam gNetcheckGlobals 0x34
 alias data_ov004_022af554 gEditKeyboardRowTextAreaSize 60
 # The list of memory blocks that BuildInfo points at: in the image it follows the static data, one 12-byte entry per block. The .bss lies over it.
 alias gAutoloadList gScreenOamBuffers 0xac

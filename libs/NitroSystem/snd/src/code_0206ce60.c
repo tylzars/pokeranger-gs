@@ -32,10 +32,10 @@ void NNSi_SndPlayerMain(void) {
             continue;
         }
         NNSi_SndFaderUpdate(&seq->mFader);
-        extDecibel = data_020a0ebc[seq->mExtVolume];
-        initDecibel = data_020a0ebc[seq->mInitVolume];
-        playerDecibel = data_020a0ebc[seq->mPlayer->mVolume];
-        volume = data_020a0ebc[NNSi_SndFaderGet(&seq->mFader) >> 8];
+        extDecibel = gVolumeDecibelTable[seq->mExtVolume];
+        initDecibel = gVolumeDecibelTable[seq->mInitVolume];
+        playerDecibel = gVolumeDecibelTable[seq->mPlayer->mVolume];
+        volume = gVolumeDecibelTable[NNSi_SndFaderGet(&seq->mFader) >> 8];
         volume += playerDecibel + (initDecibel + extDecibel);
         if (volume < -0x8000) {
             volume = -0x8000;

@@ -12,9 +12,9 @@ struct WhWork {
     /* 0038 */ u8 pad_38[0x8];
     /* 0040 */ s32 mState;
     /* 0044 */ s32 mConnectMode;
-    /* 0048 */ s32 mUnk_48;
+    /* 0048 */ s32 mUnused48;
     /* 004c */ u32 (*mConnectCallback)(WirelessMessage *a0);
-    /* 0050 */ u16 mUnk_50;
+    /* 0050 */ u16 mAid;
     /* 0052 */ u16 mConnectedMask;
     /* 0054 */ s32 mErrorCode;
     /* 0058 */ s32 mRandomSeed;
@@ -28,9 +28,9 @@ struct WhWork {
     /* 12a0 */ s32 mSendBufferSize;
     /* 12a4 */ s32 mReceiveBufferSize;
     /* 12a8 */ u8 pad_12a8[0x100];
-    /* 13a8 */ s32 mUnk_13a8;
+    /* 13a8 */ s32 mUnused13a8;
     /* 13ac */ s32 (*mWepKeyCallback)(...);
-    /* 13b0 */ s32 mUnk_13b0;
+    /* 13b0 */ s32 mUnused13b0;
     /* 13b4 */ u8 pad_13b4[0xc];
     /* 13c0 */ u8 mWepKey[0x20];
     /* 13e0 */ WMDataSharing mDataSharingInfo;

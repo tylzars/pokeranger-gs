@@ -16,26 +16,26 @@
 
 s32 strcmp(const char *a0, const char *a1);
 
-struct SslSettings data_ov004_022b306c = {{4, 5}, 0xffffffff};
+struct SslSettings gSslSettings = {{4, 5}, 0xffffffff};
 
 s32 GetSslLowThreadPriority(void) {
-    return data_ov004_022b306c.mSslLowThreadPriority;
+    return gSslSettings.mSslLowThreadPriority;
 }
 
 void SetSslLowThreadPriority(u32 priority) {
-    data_ov004_022b306c.mSslLowThreadPriority = priority;
+    gSslSettings.mSslLowThreadPriority = priority;
 }
 
 s32 LowerSslThreadPriority(void) {
     OSThread *thread;
     s32 savedPriority;
 
-    if (data_ov004_022b306c.mSslLowThreadPriority >= 0x20) {
+    if (gSslSettings.mSslLowThreadPriority >= 0x20) {
         return -1;
     }
     thread = OSi_ThreadInfo.mCurrentThread;
     savedPriority = OS_GetThreadPriority(thread);
-    OS_SetThreadPriority(thread, data_ov004_022b306c.mSslLowThreadPriority);
+    OS_SetThreadPriority(thread, gSslSettings.mSslLowThreadPriority);
     return savedPriority;
 }
 
@@ -142,14 +142,14 @@ u32 ParseDateText(const u8 *digits, u32 tagKind) {
     return (year << 16) + ((digits[1] + digits[0] * 10 - 0x210) << 8) + (digits[3] + digits[2] * 10 - 0x210);
 }
 
-u8 data_ov004_022b3064[4] = {0x55, 0x04, 0x03, 0x00};
-u8 data_ov004_022b3068[4] = {0xff, 0xff, 0xff, 0x00};
-u8 data_ov004_022b308c[8] = {0x55, 0x08, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00};
-u8 data_ov004_022b30a0[12] = {0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x04, 0x00, 0x00, 0x00};
-u8 data_ov004_022b3094[12] = {0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00};
-u8 data_ov004_022b30ac[12] = {0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x05, 0x00, 0x00, 0x00};
-const u8 *data_ov004_022b3074[6] = {data_ov004_022b3068, data_ov004_022b3094, data_ov004_022b308c,
-                                    data_ov004_022b30a0, data_ov004_022b30ac, data_ov004_022b3064};
+u8 sPrefixHostPattern[4] = {0x55, 0x04, 0x03, 0x00};
+u8 sPrefixNone[4] = {0xff, 0xff, 0xff, 0x00};
+u8 sPrefixKeyValuesShort[8] = {0x55, 0x08, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00};
+u8 sPrefixMd5Digest[12] = {0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x04, 0x00, 0x00, 0x00};
+u8 sPrefixKeyValuesLong[12] = {0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00};
+u8 sPrefixSha1Digest[12] = {0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x05, 0x00, 0x00, 0x00};
+const u8 *gTaggedItemPrefixes[6] = {sPrefixNone,      sPrefixKeyValuesLong, sPrefixKeyValuesShort,
+                                    sPrefixMd5Digest, sPrefixSha1Digest,    sPrefixHostPattern};
 
 BOOL ParseTaggedItem(HttpsState *httpsState, u8 **position, s32 depth, s32 index, s32 mode) {
     u8 *cursor;
@@ -228,7 +228,7 @@ BOOL ParseTaggedItem(HttpsState *httpsState, u8 **position, s32 depth, s32 index
         case ITEM_TAG_PREFIX_LOOKUP:
             itemStart = cursor;
             for (v6 = 0; v6 < 6; v6++) {
-                prefix = data_ov004_022b3074[v6];
+                prefix = gTaggedItemPrefixes[v6];
                 if (memcmp(itemStart, prefix, strlen(prefix)) == 0) {
                     switch (v6) {
                         case 1:
@@ -354,7 +354,7 @@ s32 CheckTransformedBytesHoldPaddedDigest(HttpsState *httpsState, CPSCaInfo *aut
     }
     digitCount = authority->mModulusLen * 2;
     digitCount = digitCount / 2;
-    result = data_ov004_022f2c90(digitCount * 8);
+    result = CPSiAlloc(digitCount * 8);
     if (result == 0) {
         return 2;
     }
@@ -383,7 +383,7 @@ s32 CheckTransformedBytesHoldPaddedDigest(HttpsState *httpsState, CPSCaInfo *aut
             status = 2;
         }
     }
-    data_ov004_022f2cbc(result);
+    CPSiFree(result);
     return status;
 }
 

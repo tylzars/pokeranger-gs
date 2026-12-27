@@ -5,10 +5,10 @@
 
 typedef struct {
     /* 00 */ u16 init;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
+    /* 04 */ u32 mLcdOffFrame;
+    /* 08 */ u32 mLcdOnFrame;
+    /* 0c */ u32 mIsSleepEnded;
+    /* 10 */ u32 mLcdOnRegisterValue;
     /* 14 */ PMSleepCallbackInfo *postList;
     /* 18 */ PMSleepCallbackInfo *preList;
     /* 1c */ u32 lock;
@@ -91,7 +91,7 @@ int PMi_SendSleepStart(u32 trigger, u32 keyIntrData);
 extern "C" {
 #endif
 
-extern s32 (*data_020a9b1c[])(...);
+extern s32 (*gPowerLockWaitFunc[])(...);
 
 int SendPmCommandAsync(u32 a0, u32 a1, u16 *a2, void (*a3)(u32, u32 *), u32 *a4);
 int SendPmCommand(u32 a0, u32 a1, u16 *a2);

@@ -18,5 +18,5 @@ static u8 sModulus[256] = {
 
 static u8 sExponent[3] = {0x01, 0x00, 0x01};
 
-struct CPSCaInfo data_ov004_022b0b18 = {"IE, Baltimore, CyberTrust, Baltimore CyberTrust Root", sizeof(sModulus),
-                                        sModulus, sizeof(sExponent), sExponent};
+struct CPSCaInfo gBaltimoreRootCaInfo = {"IE, Baltimore, CyberTrust, Baltimore CyberTrust Root", sizeof(sModulus),
+                                         sModulus, sizeof(sExponent), sExponent};

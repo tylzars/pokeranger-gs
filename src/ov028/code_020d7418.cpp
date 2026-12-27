@@ -155,7 +155,7 @@ BOOL CDemoLargeBmpMap::ReadEntry(s32 index, void *dest) {
         size = GetAcfFileSize(&acf, index);
         if (compression != 0) {
             if ((*data & 0xf0) == COMPRESSION_TYPE_LZ) {
-                func_02079fa8(data, dest);
+                MI_UncompressLZ8(data, dest);
             }
         } else {
             MIi_CpuCopyFast(data, dest, size);

@@ -10,10 +10,10 @@ struct AuthCreateParams;
 
 struct AuthCreateParams {
     /* 00 */ u16 mIngamesn;
-    /* 02 */ u8 mUnk_02[0x30];
-    /* 32 */ u16 mUnk_32;
+    /* 02 */ u8 mIngamesnRest[0x30];
+    /* 32 */ u16 mIngamesnTerminator;
     /* 34 */ char mGsbrcd;
-    /* 35 */ u8 mUnk_35[0xb];
+    /* 35 */ u8 mGsbrcdRest[0xb];
     /* 40 */ void *(*mAlloc)(char *, s32);
     /* 44 */ void (*mFree)(char *, void *, s32);
 };
@@ -52,7 +52,7 @@ struct NetcheckGlobals {
     /* 00 */ struct DWCNetcheck *mNetcheck;
     /* 04 */ s32 mRedirected;
     /* 08 */ s32 mIpAddress;
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ s32 mIgnoresServerErrors;
     /* 10 */ s32 mUnk_10;
     /* 14 */ struct Http *mHttp;
     /* 18 */ struct DWCHttpParam mHttpParam;
@@ -77,7 +77,7 @@ struct Http {
     /* 0000 */ u8 pad_00[0x1000];
     /* 1000 */ u8 mInitFlag;
     /* 1001 */ u8 pad_1001[0x3];
-    /* 1004 */ struct DWCHttpParam mUnk_1004;
+    /* 1004 */ struct DWCHttpParam mHttpParam;
     /* 1020 */ s32 mResult;
     /* 1024 */ char mUrl[0x100];
     /* 1124 */ char *mHost;

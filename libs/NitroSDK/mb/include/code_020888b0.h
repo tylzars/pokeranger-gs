@@ -12,8 +12,8 @@ typedef struct SegmentRange {
 extern "C" {
 #endif
 
-extern const SegmentRange data_020a1954[3];
-extern const SegmentRange *data_020a9b5c;
+extern const SegmentRange mbi_seg_header_default[3];
+extern const SegmentRange *mbi_seg_header;
 extern u8 gSegmentRomArchiveName[];
 
 BOOL MB_ReadSegment(FSFile *file, SegmentBuffer *buffer, u32 bufferSize);

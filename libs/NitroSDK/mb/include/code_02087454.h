@@ -41,16 +41,16 @@ typedef struct MBiCacheList {
 // The segment info a multiboot file is registered from: entry addresses, RAM ranges, auth code and mCacheList.
 typedef struct SegmentBuffer {
     /* 000 */ u8 mRomHeader[0x20];
-    /* 020 */ u32 mUnk_020;
+    /* 020 */ u32 mMainRomOffset;
     /* 024 */ u32 mMainEntryAddress;
     /* 028 */ u32 mMainRamRange[2];
-    /* 030 */ u32 mUnk_030;
+    /* 030 */ u32 mSubRomOffset;
     /* 034 */ u32 mSubEntryAddress;
     /* 038 */ u32 mSubRamRange[2];
     /* 040 */ u8 mUnk_040[0x20];
-    /* 060 */ u32 mUnk_060;
+    /* 060 */ u32 mRomCtrl;
     /* 064 */ u8 mUnk_064[0x1c];
-    /* 080 */ u32 mUnk_080;
+    /* 080 */ u32 mRomSize;
     /* 084 */ u8 mUnk_084[0xdc];
     /* 160 */ u8 mAuthCode[0x88];
     /* 1e8 */ MBiCacheList mCacheList;
@@ -139,7 +139,7 @@ typedef struct WorkerQueue {
     /* 00 */ OSThread mThread;
     /* c0 */ WorkerTask *volatile mFirstTask;
     /* c4 */ WorkerTask mStopTask;
-    /* d4 */ u8 mUnk_d4[0x10];
+    /* d4 */ u8 mStackArea[0x10];
 } WorkerQueue;
 
 typedef struct MbSegmentInfo {

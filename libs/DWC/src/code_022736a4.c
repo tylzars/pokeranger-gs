@@ -30,9 +30,9 @@ char *gHttpMonthNames[12] = {
 };
 
 void DWCi_Netcheck_SetError(s32 error) {
-    OS_LockMutex(&data_ov004_022ef388.mNetcheck->mMutex);
-    data_ov004_022ef388.mNetcheck->mError = error;
-    OS_UnlockMutex(&data_ov004_022ef388.mNetcheck->mMutex);
+    OS_LockMutex(&gNetcheckGlobals.mNetcheck->mMutex);
+    gNetcheckGlobals.mNetcheck->mError = error;
+    OS_UnlockMutex(&gNetcheckGlobals.mNetcheck->mMutex);
 }
 
 s32 ParseServerDate(char *dateText) {

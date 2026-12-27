@@ -2458,7 +2458,7 @@ _ZTV11CFieldActor kind:data(any) addr:0x02124050
 _ZTS13CFieldPokemon kind:data(any) addr:0x021240cc weak
 _ZTI13CFieldPokemon kind:data(any) addr:0x021240dc weak
 _ZTV13CFieldPokemon kind:data(any) addr:0x021240fc
-data_ov002_021241c4 kind:data(any) addr:0x021241c4
+gRunawaySettings kind:data(any) addr:0x021241c4
 _ZTI17CFieldWildPokemon kind:data(any) addr:0x021241cc weak
 _ZTS17CFieldWildPokemon kind:data(any) addr:0x021241d8 weak
 _ZTV17CFieldWildPokemon kind:data(any) addr:0x021241ec
@@ -2637,7 +2637,7 @@ gFieldMapJumpState kind:bss(size=0x10) addr:0x02128afc
 gFieldRidePokemonState kind:bss(size=0x70) addr:0x02128b18
 @5789 kind:bss addr:0x02128b88 local
 gFieldGetoffPokemonState kind:bss(size=0x68) addr:0x02128b94
-data_ov002_02128bfc kind:bss addr:0x02128bfc
+gUnusedActorLoadCount kind:bss addr:0x02128bfc
 @6469 kind:bss addr:0x02128c04 local
 gFieldAuthoringEventState kind:bss(size=0x3a4) addr:0x02128c10
 @6049 kind:bss addr:0x02128fb4 local
@@ -2660,8 +2660,8 @@ gMultiPlayPartnerAddFieldPartyState kind:bss(size=0x74) addr:0x021291c0
 gFieldPartyAbsorbState kind:bss(size=0x10) addr:0x02129234
 gFieldToGameOverState kind:bss(size=0x4) addr:0x02129244
 gFieldEnemyStateManage kind:bss(size=0x584) addr:0x02129248
-_ZGVdata_ov002_021297d0$6468 kind:bss addr:0x021297cc local
-data_ov002_021297d0$6468 kind:bss(size=0x40) addr:0x021297d0 local
+_ZGVsSpotDirections$6468 kind:bss addr:0x021297cc local
+sSpotDirections$6468 kind:bss(size=0x40) addr:0x021297d0 local
 @6426 kind:bss addr:0x02129810 local
 gFieldPartyManage kind:bss(size=0x2c) addr:0x0212981c
 _ZGVoffsets$5656 kind:bss addr:0x02129848 local
@@ -2685,16 +2685,16 @@ gFieldEventRectManage kind:bss addr:0x02129940
 gFieldNpcManage kind:bss(size=0x14) addr:0x02129960
 @7596 kind:bss addr:0x02129974 local
 gFieldUpper kind:bss(size=0x20) addr:0x02129980
-data_ov002_021299a0 kind:bss(size=0x4) addr:0x021299a0
+gUnusedQuestMarkerWord kind:bss(size=0x4) addr:0x021299a0
 @2974 kind:bss addr:0x021299a4 local
-data_ov002_021299b0 kind:bss(size=0x28b4) addr:0x021299b0
+gFieldUpperNormal kind:bss(size=0x28b4) addr:0x021299b0
 gCommuFieldPokemonPlacementsGuard kind:bss addr:0x0212c264
 gCommuFieldPokemonPlacements kind:bss(size=0x280) addr:0x0212c268
 @6959 kind:bss addr:0x0212c4e8 local
 gCommuFieldState kind:bss(size=0x90) addr:0x0212c4f4
 @7130 kind:bss addr:0x0212c584 local
 gCommuPokemonManage kind:bss(size=0x14) addr:0x0212c590
-data_ov002_0212c5a4 kind:bss addr:0x0212c5a4
+gUnusedCommuJumpWord kind:bss addr:0x0212c5a4
 gCommuJumpPokemonPlacementsGuard kind:bss addr:0x0212c5a8
 gCommuJumpPokemonPlacements kind:bss(size=0x280) addr:0x0212c5ac
 @6895 kind:bss addr:0x0212c82c local
@@ -2713,10 +2713,10 @@ gCommuFieldAreaChangeState kind:bss(size=0x7c) addr:0x0212c8e0
 gCommuWarpPointManage kind:bss(size=0x14) addr:0x0212c968
 @6631 kind:bss addr:0x0212c97c local
 gCommuFieldTargetClearState kind:bss(size=0x2dc) addr:0x0212c988
-data_ov002_0212cc64 kind:bss addr:0x0212cc64
+gUnusedCommuActorLoadCount kind:bss addr:0x0212cc64
 @6261 kind:bss addr:0x0212cc6c local
 gCommuFieldAuthoringEventState kind:bss addr:0x0212cc78
-data_ov002_0212ccf8 kind:bss(size=0x1fc) addr:0x0212ccf8
+gCommuScriptStackRest kind:bss(size=0x1fc) addr:0x0212ccf8
 @6282 kind:bss addr:0x0212cef4 local
 gCommuWaitingRoomState kind:bss(size=0xa0) addr:0x0212cf00
 gIsRidePartyLoadPending kind:bss(size=0x4) addr:0x0212cfa0

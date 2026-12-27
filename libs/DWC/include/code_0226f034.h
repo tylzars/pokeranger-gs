@@ -39,7 +39,7 @@ struct WMBssDesc;
 // The settings of an access point, as the search returns them.
 struct UsbApRecord {
     /* 00 */ u8 mSsid[0x20];
-    /* 20 */ u8 mUnk_20[0x24];
+    /* 20 */ u8 mPostalCode[0x24];
     /* 44 */ u8 mWepKey[0x21];
     /* 65 */ u8 mWepMode;
     /* 66 */ u8 mFlags;
@@ -58,8 +58,8 @@ struct UsbApScanWork {
     /* 1a88 */ s32 mRecordCount;
     /* 1a8c */ s32 mNextRecord;
     /* 1a90 */ s32 mState;
-    /* 1a94 */ u16 mUnk_1a94;
-    /* 1a96 */ u16 mUnk_1a96;
+    /* 1a94 */ u16 mCrcContext;
+    /* 1a96 */ u16 mCrcTable;
     /* 1a98 */ u8 pad_1a98[0x1fe];
     /* 1c96 */ struct Rc4ByteState mRc4State;
 };
@@ -77,7 +77,7 @@ struct UsbApSearchWork {
     /* 004 */ u64 mStartTick;
     /* 00c */ struct UsbApEntry mEntries[0x10];
     /* 78c */ s32 mBestIndex;
-    /* 790 */ s32 mUnk_790;
+    /* 790 */ s32 mDmaNo;
 };
 
 struct UsbApSearchGlobals {

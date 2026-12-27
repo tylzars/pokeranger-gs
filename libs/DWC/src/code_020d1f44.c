@@ -10,7 +10,7 @@ s32 GetOwnAid(void);
 
 void SetShareUpdateFunc(void (*updateFunc)(void), s32 a1) {
     gShareWork->mUpdateFunc = updateFunc;
-    gShareWork->mUnk_20 = a1;
+    gShareWork->mUnused20 = a1;
 }
 
 void UpdateShareConnect(void) {
@@ -22,7 +22,7 @@ void UpdateShareConnect(void) {
     }
     clearValue = 0;
     for (i = 0; i < 0x10; i++) {
-        gShareWork->mUnk_3bd[i] = clearValue;
+        gShareWork->mHasReplied[i] = clearValue;
     }
     SendOwnPlayerRecord();
     SetShareUpdateFunc(UpdateSharePlayerData, 0);
@@ -43,7 +43,7 @@ void UpdateShare(void) {
     void (*v2)(void);
 
     v1 = gShareWork;
-    if (v1 != 0 && (v2 = v1->mUpdateFunc) != 0 && v1->mUnk_22 == 0) {
+    if (v1 != 0 && (v2 = v1->mUpdateFunc) != 0 && v1->mIsUpdatePaused == 0) {
         v2();
     }
 }
@@ -76,8 +76,8 @@ u8 *GetShareBuffer(void) {
     return gShareWork->mRecvBuf;
 }
 
-void func_ov027_020d20d8(s32 a0) {
-    gShareWork->mUnk_3bd[a0] = 1;
+void ReceiveShareReply(s32 aid) {
+    gShareWork->mHasReplied[aid] = 1;
 }
 
 void EndShare(void) {

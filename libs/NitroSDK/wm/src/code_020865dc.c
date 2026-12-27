@@ -227,7 +227,7 @@ void WmDataSharingSetDataCallback(Unk02086bc0 *callback) {
         if (aid != 0) {
             return;
         }
-        share->mSeqNum[share->mSendIndex] = callback->mUnk_1a >> 1;
+        share->mSeqNum[share->mSendIndex] = callback->mSeqNo >> 1;
         share->mSendIndex = (share->mSendIndex + 1) & 3;
         return;
     }

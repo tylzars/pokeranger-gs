@@ -50,13 +50,13 @@ static inline u32 GetOamShapeSize(const union OamAttrView *oam) {
 static inline s32 GetOamWidth(u32 attributes) {
     s32 shape = (s32) (attributes & 0xc000) >> 14;
     s32 size = (attributes & 0xc0000000) >> 30;
-    return data_0209c9d8[shape][size];
+    return gObjShapeWidth[shape][size];
 }
 
 static inline s32 GetOamHeight(u32 attributes) {
     s32 shape = (s32) (attributes & 0xc000) >> 14;
     s32 size = (attributes & 0xc0000000) >> 30;
-    return data_0209c9c0[shape][size];
+    return gObjShapeHeight[shape][size];
 }
 
 static inline u32 GetOamX(const union OamAttrView *oam) {

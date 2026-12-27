@@ -215,7 +215,7 @@ s32 CMultiPlayMenuScene::Update() {
                 linkLevel = WM_GetLinkLevel();
                 break;
             case LINK_LEVEL_SOURCE_WIFI:
-                linkLevel = 3 - func_ov004_02276194();
+                linkLevel = 3 - DWC_GetLinkLevel();
                 break;
             case LINK_LEVEL_SOURCE_SCENE:
                 linkLevel = GetSceneLinkLevel();

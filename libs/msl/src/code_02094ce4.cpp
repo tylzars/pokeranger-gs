@@ -47,5 +47,5 @@ void DispatchThrow(ThrowState *state) {
     ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(v1 + 5, &b4.mCodeOffset), &b4.mRecordOffset);
     RunUnwindActions(state, &b16, v1);
     StoreCaughtException(state, b4.mRecordOffset, b0);
-    func_0209559c(state, &b16, b16.mFunction + b4.mCodeOffset);
+    JumpToCatchHandler(state, &b16, b16.mFunction + b4.mCodeOffset);
 }

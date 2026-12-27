@@ -11,6 +11,6 @@ static u8 sModulus[128] = {
 
 static u8 sExponent[3] = {0x01, 0x00, 0x01};
 
-struct CPSCaInfo data_ov004_022b0c68 = {
+struct CPSCaInfo gGteGlobalRootCaInfo = {
     "US, GTE Corporation, GTE CyberTrust Solutions, Inc., GTE CyberTrust Global Root", sizeof(sModulus), sModulus,
     sizeof(sExponent), sExponent};

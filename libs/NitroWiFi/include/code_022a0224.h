@@ -5,19 +5,19 @@
 #include "ov004/code_02299604.h"
 #include "types.h"
 
-struct Unk022a0224Z;
+struct SOCPollFD;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-struct Unk022a0224Z {
+struct SOCPollFD {
     /* 0 */ SOCLSocket *mSocket;
     /* 4 */ s16 mEvents;
     /* 6 */ s16 mReturnedEvents;
 };
 
-s32 SOC_Poll(struct Unk022a0224Z *entries, u32 entryCount, s64 ticksLeft);
+s32 SOC_Poll(struct SOCPollFD *entries, u32 entryCount, s64 ticksLeft);
 
 #ifdef __cplusplus
 }

@@ -2,9 +2,9 @@
     .arm
 
 // Unpacks LZ77 data (types 0x10 and 0x11) from r0 to r1. r2 = bytes left, lr = flag bits, r7 = the long form.
-    .global func_02079fa8
-    .type func_02079fa8, @function
-func_02079fa8:
+    .global MI_UncompressLZ8
+    .type MI_UncompressLZ8, @function
+MI_UncompressLZ8:
     stmfd sp!, {r4, r5, r6, r7, lr}
     ldr r5, [r0], #4
     mov r2, r5, lsr #8
@@ -84,4 +84,4 @@ func_02079fa8_token_done:
 func_02079fa8_done:
     ldmfd sp!, {r4, r5, r6, r7, lr}
     bx lr
-    .size func_02079fa8, . - func_02079fa8
+    .size MI_UncompressLZ8, . - MI_UncompressLZ8

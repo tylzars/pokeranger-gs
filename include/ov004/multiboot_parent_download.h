@@ -93,7 +93,7 @@ struct MultiBootParent {
     /* 1b160 */ struct WhWork mWhWork;
 };
 struct MultiBootChildEvent {
-    /* 0 */ u16 mUnk_00;
+    /* 0 */ u16 mErrorCode;
     /* 2 */ u8 pad_02[0x8];
     /* a */ u8 mMacAddress0;
     /* b */ u8 mMacAddress1;

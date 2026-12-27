@@ -6,8 +6,8 @@
 // The options block of WM_StartMPEx.
 struct MpStartParam {
     /* 0 */ s32 mMask;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
+    /* 4 */ u16 mMinMpFrequency;
+    /* 6 */ u16 mMpFrequency;
     /* 8 */ u16 mFixedFrequency;
     /* a */ u16 mDefaultRetryCount;
     /* c */ u8 mMinPollBmpMode;

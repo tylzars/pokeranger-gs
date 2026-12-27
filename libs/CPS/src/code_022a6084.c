@@ -6,8 +6,8 @@ s32 FindOfferedValueInList(u8 *list, s32 count, s32 width) {
     u32 offerIndex;
 
     for (offerIndex = 0; offerIndex < 2; offerIndex++) {
-        if (IsBigEndianValueInList(list, count, width, data_ov004_022b306c.mOfferedValues[offerIndex]) != FALSE) {
-            return data_ov004_022b306c.mOfferedValues[offerIndex];
+        if (IsBigEndianValueInList(list, count, width, gSslSettings.mOfferedValues[offerIndex]) != FALSE) {
+            return gSslSettings.mOfferedValues[offerIndex];
         }
     }
     return 0;

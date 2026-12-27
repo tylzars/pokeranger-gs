@@ -14,7 +14,7 @@ void WaitByLoop(u32 count);
 
 static CTRDGWork sCtrdgWork;
 struct CartridgeHeaderCopy gCartridgeHeaderCopy __attribute__((aligned(32)));
-CTRDGTaskWork data_020cf640;
+CTRDGTaskWork gCtrdgTaskWork;
 
 void CTRDG_Init(void) {
     if (sCtrdgWork.init != 0) {
@@ -31,7 +31,7 @@ void CTRDG_Init(void) {
     PXI_SetFifoRecvCallback(0xd, 0);
     PXI_SetFifoRecvCallback(0xd, (PXIFifoCallback) CTRDGi_PulledOutCallback);
     sCtrdgWork.cb = 0;
-    CTRDGi_InitTaskThread(&data_020cf640);
+    CTRDGi_InitTaskThread(&gCtrdgTaskWork);
     PXI_SetFifoRecvCallback(0x11, (PXIFifoCallback) ReceiveCtrdgPxiReply);
     CTRDG_Enable(0);
 }
@@ -67,7 +67,7 @@ void CTRDGi_InitModuleInfo(void) {
     reg_MI_EXMEMCNT = (reg_MI_EXMEMCNT & ~0x8000) | (savedBit15 << 15);
     CTRDGi_RestoreAccessCycle(&savedAccessCycle);
     CTRDGi_UnlockByProcessor(gCartridgeWork.id, &procLock);
-    if (SYSTEM_WORK_PTR->mUnk_39a[1] != 0 || SYSTEM_WORK_PTR->mUnk_39a[0] == 0) {
+    if (SYSTEM_WORK_PTR->mCartridgeCheckFlags[1] != 0 || SYSTEM_WORK_PTR->mCartridgeCheckFlags[0] == 0) {
         moduleInfo = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
         headerCopy = &gCartridgeHeaderCopy;
         moduleInfo->mIdHalfword = headerCopy->mModuleId;
@@ -76,8 +76,8 @@ void CTRDGi_InitModuleInfo(void) {
         }
         moduleInfo->mMakerCode = headerCopy->mMakerCode;
         moduleInfo->mIdWord = headerCopy->mGameCode;
-        SYSTEM_WORK_PTR->mUnk_39a[1] = CTRDG_IsExisting() ? 1 : 0;
-        SYSTEM_WORK_PTR->mUnk_39a[0] = 1;
+        SYSTEM_WORK_PTR->mCartridgeCheckFlags[1] = CTRDG_IsExisting() ? 1 : 0;
+        SYSTEM_WORK_PTR->mCartridgeCheckFlags[0] = 1;
     }
     MIi_CpuCopy32((const void *) 0xffff0020, gCartridgeHeaderCopy.mBiosBytes, 0x9c);
     DC_FlushAll();

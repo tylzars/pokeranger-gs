@@ -9,8 +9,8 @@
 s32 DWCi_AC_Free();
 
 void FreeDisused(void) {
-    DWCi_AC_Free(8, data_ov004_022ef340.mNetcheckParam, 0xc);
-    DWCi_AC_Free(0x10, data_ov004_022ef340.mWork, 0xd18);
+    DWCi_AC_Free(8, gAutoConnectMemoryBlocks.mNetcheckParam, 0xc);
+    DWCi_AC_Free(0x10, gAutoConnectMemoryBlocks.mWork, 0xd18);
 }
 
 s32 CheckDuplicate(void) {
@@ -20,7 +20,7 @@ s32 CheckDuplicate(void) {
     u8 *chosenBssid;
     u8 findListNum;
 
-    work = data_ov004_022ef340.mWork;
+    work = gAutoConnectMemoryBlocks.mWork;
     chosenBssid = work->mBssDesc[0].mBssid;
     connectNo = work->mConnectNo;
     chosenBssid += connectNo * 0xc0;

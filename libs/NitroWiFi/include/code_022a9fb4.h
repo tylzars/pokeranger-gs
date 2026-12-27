@@ -17,7 +17,7 @@
 // The result of a wireless scan: the error code, state, channel list, the count of found devices and the found devices
 // with their link levels.
 typedef struct WMStartScanExCallback {
-    /* 00 */ u16 mUnk_00;
+    /* 00 */ u16 mCommand;
     /* 02 */ u16 mErrcode;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;

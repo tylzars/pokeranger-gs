@@ -1,14 +1,14 @@
 #include "code_02275a28.h"
 #include "code_022758d0.h"
 
-struct MemFuncs data_ov004_022ef468;
+struct MemFuncs gMemFuncs;
 
 void DWCi_SetError(s32 error, s32 errorCode) {
-    if (data_ov004_022ef460.mError == 9) {
+    if (gErrorState.mError == 9) {
         return;
     }
-    data_ov004_022ef460.mError = error;
-    data_ov004_022ef460.mErrorCode = errorCode;
+    gErrorState.mError = error;
+    gErrorState.mErrorCode = errorCode;
 }
 
 void *GetDwcAllocHeader(struct AllocHeader *block) {
@@ -22,8 +22,8 @@ void *WriteDwcAllocHeader(struct AllocHeader *header, u32 size) {
 }
 
 void DWC_SetMemFunc(void *(*alloc)(u32, u32, s32), void (*free)(u32, void *, u32)) {
-    data_ov004_022ef468.mAlloc = alloc;
-    data_ov004_022ef468.mFree = free;
+    gMemFuncs.mAlloc = alloc;
+    gMemFuncs.mFree = free;
 }
 
 void *DWC_Alloc(u32 name, u32 size) {
@@ -32,7 +32,7 @@ void *DWC_Alloc(u32 name, u32 size) {
 
 void *DWC_AllocEx(u32 name, u32 size, s32 align) {
     void *p;
-    p = data_ov004_022ef468.mAlloc(name, size + 0x20, align);
+    p = gMemFuncs.mAlloc(name, size + 0x20, align);
     if (p == NULL) {
         return NULL;
     }

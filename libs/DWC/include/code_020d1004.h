@@ -8,9 +8,9 @@ struct CommandDispatcher;
 
 // How one command of the session is handled: its receiver, and the size and buffer of its data.
 struct CommandHandler {
-    /* 0 */ s32 (*mUnk_00)();
-    /* 4 */ s32 (*mUnk_04)(void);
-    /* 8 */ s32 (*mUnk_08)();
+    /* 0 */ s32 (*mReceive)();
+    /* 4 */ s32 (*mGetSize)(void);
+    /* 8 */ s32 (*mGetBuffer)();
 };
 
 // The game's command table and the context that its handlers are given.
@@ -19,7 +19,7 @@ struct CommandDispatcher {
     /* 04 */ s32 mTableCount;
     /* 08 */ s32 mContext;
     /* 0c */ u8 mReported[8];
-    /* 14 */ u8 mUnk_14;
+    /* 14 */ u8 mIsCleared;
 };
 
 #ifdef __cplusplus

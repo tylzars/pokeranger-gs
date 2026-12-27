@@ -15,15 +15,15 @@
 
 static inline void LockLoadMutexes(void) {
     OS_LockMutex(&sStrmThread.mLoadMutex);
-    if (data_020c5630.mPrepareThread) {
-        OS_LockMutex(&data_020c5630.mPrepareThread->mLoadMutex);
+    if (gStreamWork.mPrepareThread) {
+        OS_LockMutex(&gStreamWork.mPrepareThread->mLoadMutex);
     }
 }
 
 static inline void UnlockLoadMutexes(void) {
     OS_UnlockMutex(&sStrmThread.mLoadMutex);
-    if (data_020c5630.mPrepareThread) {
-        OS_UnlockMutex(&data_020c5630.mPrepareThread->mLoadMutex);
+    if (gStreamWork.mPrepareThread) {
+        OS_UnlockMutex(&gStreamWork.mPrepareThread->mLoadMutex);
     }
 }
 
@@ -75,8 +75,8 @@ void QueueLoadCommand(s32 status, s32 channelCount, void *buffers[], u32 length,
     }
     command->mLength = length;
     worker = &sStrmThread;
-    if (status == STRM_STATUS_SETUP && data_020c5630.mPrepareThread) {
-        worker = data_020c5630.mPrepareThread;
+    if (status == STRM_STATUS_SETUP && gStreamWork.mPrepareThread) {
+        worker = gStreamWork.mPrepareThread;
     }
     player->mCommandCount++;
     NNS_FndAppendListObject(&worker->mCommandList, command);

@@ -10,7 +10,7 @@ struct PlayerProfile {
     /* 00 */ u16 mName[0x8];
     /* 10 */ s32 mNumber;
     /* 14 */ u8 pad_14[0x5];
-    /* 19 */ u8 mUnk_19;
+    /* 19 */ u8 mProtocolVersion;
     /* 1a */ u8 pad_1a[0x6];
 };
 
@@ -31,7 +31,7 @@ struct PlayerTable {
     /* 000 */ struct PlayerEntry mPlayers[8];
     /* 340 */ struct PlayerProfile *mPlayerData[20];
     /* 390 */ u8 mPlayerState[8];
-    /* 398 */ u8 mUnk_398;
+    /* 398 */ u8 mUnused398;
     /* 399 */ u8 mHasOtherPlayer;
     /* 39a */ u8 mLastAid;
 };
@@ -43,7 +43,7 @@ extern "C" {
 void ReleasePlayerTable(void);
 void SendOwnPlayerRecord(void);
 s32 GetPlayerRecordSize(void);
-void func_ov027_020d1248(void);
+void ReceiveUnusedFlag(void);
 void ReceivePlayerRecordForAid(s32 aid, s32 size, struct PlayerEntry *player);
 void ReceivePlayerRecord(s32 aid, s32 size, struct PlayerEntry *player);
 void ResetPlayerSlot(s32 aid);

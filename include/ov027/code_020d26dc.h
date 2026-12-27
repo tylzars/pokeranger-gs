@@ -10,7 +10,7 @@
 
 struct RecvCommand;
 
-extern u8 data_ov027_020ea9a8[];
+extern u8 gDefaultSessionOpenData[];
 
 void CreateSessionWork(s32 mode);
 void ReleaseInactiveSession(void);

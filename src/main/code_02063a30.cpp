@@ -152,7 +152,7 @@ void CTutorialObject::UpdateArcMove() {
     alongLine = FX_Mul(cosine, radius);
     acrossLine = FX_Mul(sine, height);
     lineIndex = FX_Atan2Idx(mGoalY - mCenterY, mGoalX - mCenterX) >> 4 << 1;
-    func_02070dfc(&matrix, FX_SinCosTable_[lineIndex], FX_SinCosTable_[lineIndex + 1]);
+    MTX_Rot22_(&matrix, FX_SinCosTable_[lineIndex], FX_SinCosTable_[lineIndex + 1]);
     xFromAlong = matrix._[0];
     xFromAcross = matrix._[2];
     yFromAlong = matrix._[1];

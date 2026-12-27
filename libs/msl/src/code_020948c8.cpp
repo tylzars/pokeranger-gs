@@ -58,7 +58,8 @@ s32 IsTypeListed(u8 *typeName, struct ExceptionSpec *spec) {
 
     cursor = spec->mTypes;
     for (u32 i = 0; i < spec->mTypeCount; i++) {
-        b0.mTypeName = (u8 *) (cursor->mUnk_00 | (cursor->mUnk_01 << 8) | (cursor->mUnk_02 << 0x10) | (cursor->mUnk_03 << 0x18));
+        b0.mTypeName = (u8 *) (cursor->mTypeNameByte0 | (cursor->mTypeNameByte1 << 8) |
+                               (cursor->mTypeNameByte2 << 0x10) | (cursor->mTypeNameByte3 << 0x18));
         if (MatchEncodedTypeStrings(typeName, b0.mTypeName, &b0.mOffset)) {
             return TRUE;
         }
@@ -77,7 +78,7 @@ void EnterUnexpectedBlock(ThrowState *state, UnwindInfo *info, struct ExceptionS
     record->mTypeName = state->mTypeName;
     record->mDestructor = state->mDestructor;
     record->mAction = action;
-    func_0209559c(state, info, info->mFunction + spec->mCodeOffset);
+    JumpToCatchHandler(state, info, info->mFunction + spec->mCodeOffset);
 }
 
 u8 *FindMatchingCatch(ThrowState *state, UnwindInfo *info, u32 *baseOffset) {

@@ -98,12 +98,12 @@ void UsbScanCallback(WMStartScanExCallback *message) {
     }
     scan = gUsbScan;
     if (scan->mReleaseProgress != USB_SCAN_RELEASE_RUNNING) {
-        if (message->mUnk_00 == WIRELESS_REQUEST_CLOSE_STACK) {
+        if (message->mCommand == WIRELESS_REQUEST_CLOSE_STACK) {
             scan->mReleaseProgress = USB_SCAN_RELEASE_DONE;
         }
         return;
     }
-    if (message->mUnk_00 != WIRELESS_REQUEST_BEGIN_SEARCH_CHANNELS) {
+    if (message->mCommand != WIRELESS_REQUEST_BEGIN_SEARCH_CHANNELS) {
         return;
     }
     switch (message->mState) {

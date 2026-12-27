@@ -42,7 +42,7 @@ CreatePlayerTable kind:function(arm,size=0x94) addr:0x020d110c
 ReleasePlayerTable kind:function(arm,size=0x5c) addr:0x020d11a0
 SendOwnPlayerRecord kind:function(arm,size=0x44) addr:0x020d11fc
 GetPlayerRecordSize kind:function(arm,size=0x8) addr:0x020d1240
-func_ov027_020d1248 kind:function(arm,size=0x1c) addr:0x020d1248
+ReceiveUnusedFlag kind:function(arm,size=0x1c) addr:0x020d1248
 ReceivePlayerRecordForAid kind:function(arm,size=0xac) addr:0x020d1264
 ReceivePlayerRecord kind:function(arm,size=0xb8) addr:0x020d1310
 ResetPlayerSlot kind:function(arm,size=0x38) addr:0x020d13c8
@@ -50,8 +50,8 @@ ResetDisconnectedPlayerSlots kind:function(arm,size=0x84) addr:0x020d1400
 GetPlayerData kind:function(arm,size=0x44) addr:0x020d1484
 InitPlayerData kind:function(arm,size=0x20) addr:0x020d14c8
 GetModeMaxEntry kind:function(arm,size=0x48) addr:0x020d14e8
-func_ov027_020d1530 kind:function(arm,size=0x98) addr:0x020d1530
-func_ov027_020d15c8 kind:function(arm,size=0x24) addr:0x020d15c8
+CreateLinkWork kind:function(arm,size=0x98) addr:0x020d1530
+StartWvrCallback kind:function(arm,size=0x24) addr:0x020d15c8
 TerminateWvrCallback kind:function(arm,size=0x14) addr:0x020d15ec
 StartWvr kind:function(arm,size=0x38) addr:0x020d1600
 IsWvrStarted kind:function(arm,size=0x1c) addr:0x020d1638
@@ -89,7 +89,7 @@ SendShareData kind:function(arm,size=0x18) addr:0x020d2084
 ReceiveShareData kind:function(arm,size=0x20) addr:0x020d209c
 GetShareBufferSize kind:function(arm,size=0x8) addr:0x020d20bc
 GetShareBuffer kind:function(arm,size=0x14) addr:0x020d20c4
-func_ov027_020d20d8 kind:function(arm,size=0x1c) addr:0x020d20d8
+ReceiveShareReply kind:function(arm,size=0x1c) addr:0x020d20d8
 EndShare kind:function(arm,size=0x30) addr:0x020d20f4
 FindFreeQueueItem kind:function(arm,size=0x38) addr:0x020d2124
 IsQueueEmpty kind:function(arm,size=0x3c) addr:0x020d215c
@@ -128,16 +128,16 @@ WaitSessionConnection kind:function(arm,size=0x28) addr:0x020d2c04
 WaitSessionDisconnection kind:function(arm,size=0x24) addr:0x020d2c2c
 UpdateSessionStart kind:function(arm,size=0x5c) addr:0x020d2c50
 GetSessionMode kind:function(arm,size=0x1c) addr:0x020d2cac
-func_ov027_020d2cc8 kind:function(arm,size=0x1c) addr:0x020d2cc8
+GetSessionUserGameInfoByte kind:function(arm,size=0x1c) addr:0x020d2cc8
 LoopForever kind:function(arm,size=0x4) addr:0x020d2ce4
 CreateTransferWork kind:function(arm,size=0x218) addr:0x020d2ce8
-func_ov027_020d2f00 kind:function(arm,size=0x35c) addr:0x020d2f00
-func_ov027_020d325c kind:function(arm,size=0x324) addr:0x020d325c
-func_ov027_020d3580 kind:function(arm,size=0xe0) addr:0x020d3580
-func_ov027_020d3660 kind:function(arm,size=0x60) addr:0x020d3660
-func_ov027_020d36c0 kind:function(arm,size=0x4c) addr:0x020d36c0
-func_ov027_020d370c kind:function(arm,size=0x88) addr:0x020d370c
-func_ov027_020d3794 kind:function(arm,size=0x38) addr:0x020d3794
+InitTransferBuffers kind:function(arm,size=0x35c) addr:0x020d2f00
+ResetTransferBuffers kind:function(arm,size=0x324) addr:0x020d325c
+ResetTransferAid kind:function(arm,size=0xe0) addr:0x020d3580
+ResetDisconnectedTransferAids kind:function(arm,size=0x60) addr:0x020d3660
+StartLinkAndTransfer kind:function(arm,size=0x4c) addr:0x020d36c0
+UpdateRelayState kind:function(arm,size=0x88) addr:0x020d370c
+RequestRelayMode kind:function(arm,size=0x38) addr:0x020d3794
 RequestRelayEnable kind:function(arm,size=0x10) addr:0x020d37cc
 GetRelayState kind:function(arm,size=0x28) addr:0x020d37dc
 ReleaseTransfer kind:function(arm,size=0x13c) addr:0x020d3804
@@ -170,7 +170,7 @@ ReadRecvRings kind:function(arm,size=0xd8) addr:0x020d4f64
 IsAidConnected kind:function(arm,size=0xa8) addr:0x020d503c
 CountConnectedAids kind:function(arm,size=0x34) addr:0x020d50e4
 IsLinkActive kind:function(arm,size=0x30) addr:0x020d5118
-func_ov027_020d5148 kind:function(arm,size=0x28) addr:0x020d5148
+IsKeySendEnabled kind:function(arm,size=0x28) addr:0x020d5148
 UpdateRelayRequest kind:function(arm,size=0xc8) addr:0x020d5170
 ReceiveRelayRequest kind:function(arm,size=0x38) addr:0x020d5238
 ReceiveRelayOrder kind:function(arm,size=0x38) addr:0x020d5270
@@ -200,7 +200,7 @@ WhSetError kind:function(arm,size=0x24) addr:0x020d5758
 WhSetParentParam kind:function(arm,size=0x48) addr:0x020d577c
 WhSetParentParamCallback kind:function(arm,size=0x38) addr:0x020d57c4
 WhStartParent kind:function(arm,size=0x98) addr:0x020d57fc
-func_ov027_020d5894 kind:function(arm,size=0x198) addr:0x020d5894
+WhStartParentCallbackTwin kind:function(arm,size=0x198) addr:0x020d5894
 WhStartParentMp kind:function(arm,size=0x98) addr:0x020d5a2c
 WhStartParentMpCallback kind:function(arm,size=0x84) addr:0x020d5ac4
 WhEndParentMp kind:function(arm,size=0x30) addr:0x020d5b48
@@ -248,7 +248,7 @@ WhIsError kind:function(arm,size=0x24) addr:0x020d67d8
 WhIsScanning kind:function(arm,size=0x34) addr:0x020d67fc
 WhSetGameInfo kind:function(arm,size=0x5c) addr:0x020d6830
 WhClearBeaconSentCount kind:function(arm,size=0x1c) addr:0x020d688c
-func_ov027_020d68a8 kind:function(arm,size=0x18) addr:0x020d68a8
+WhIsEntryClosed kind:function(arm,size=0x18) addr:0x020d68a8
 _ZN17RangerNetWirelessC1EP15CRangerNetScene kind:function(arm,size=0x84) addr:0x020d68c0
 _ZN17RangerNetWirelessD1Ev kind:function(arm,size=0x60) addr:0x020d6944
 _ZN17RangerNetWireless13RequestCancelEi kind:function(arm,size=0x10) addr:0x020d69a4
@@ -730,7 +730,7 @@ _ZN15MissionDownload9ReadErrorEv kind:function(arm,size=0x50) addr:0x020e9e30
 gSystemCommands kind:data(any) addr:0x020e9e80
 gShareCommands kind:data(any) addr:0x020e9f7c
 gModeMaxEntries kind:data(any) addr:0x020e9f94
-data_ov027_020e9fc8 kind:data(word) addr:0x020e9fc8
+gUnusedRangerNetWord kind:data(word) addr:0x020e9fc8
 gRangerNetLinkParams kind:data(any) addr:0x020e9fcc
 @4899 kind:data(any) addr:0x020e9fd8 local
 gRangerNetBannerActorIds kind:data(any) addr:0x020e9fe8
@@ -759,12 +759,12 @@ gRangerNetErrorCodeRanges kind:data(any) addr:0x020ea5f8
 @147 kind:data(byte[26]) addr:0x020ea8fc local
 @150 kind:data(byte[27]) addr:0x020ea918 local
 @149 kind:data(byte[29]) addr:0x020ea934 local
-data_ov027_020ea954 kind:data(any) addr:0x020ea954
+gBeaconDownloadStateNames kind:data(any) addr:0x020ea954
 @165 kind:data(byte[7]) addr:0x020ea97c local
 @166 kind:data(any) addr:0x020ea984 local
-data_ov027_020ea988 kind:data(byte[31]) addr:0x020ea988
-data_ov027_020ea9a8 kind:data(any) addr:0x020ea9a8
-data_ov027_020ea9c8 kind:data(byte[6]) addr:0x020ea9c8
+gParentGgidMismatchFormat kind:data(byte[31]) addr:0x020ea988
+gDefaultSessionOpenData kind:data(any) addr:0x020ea9a8
+gJoinRequestText kind:data(byte[6]) addr:0x020ea9c8
 gJoinAcceptText kind:data(byte[6]) addr:0x020ea9d0
 gJoinFullText kind:data(byte[6]) addr:0x020ea9d8
 gSendStates kind:data(byte[2]) addr:0x020ea9e0
@@ -802,7 +802,7 @@ gMissionDownloadResult kind:data(any) addr:0x020eac38
 @6583 kind:data(byte[17]) addr:0x020eac44 local
 @6584 kind:data(byte[25]) addr:0x020eac58 local
 @6601 kind:data(byte[1]) addr:0x020eac74 local
-data_ov027_020eac80 kind:bss(size=0xc) addr:0x020eac80
+gBeaconDownloadControl kind:bss(size=0xc) addr:0x020eac80
 gCommandTable kind:bss(size=0x4) addr:0x020eac8c
 gPlayerTable kind:bss(size=0x4) addr:0x020eac90
 gLinkState kind:bss(size=0xc) addr:0x020eac94
@@ -810,7 +810,7 @@ gShareWork kind:bss(size=0x4) addr:0x020eaca0
 gSessionWork kind:bss(size=0x4) addr:0x020eaca4
 gTransferState kind:bss(size=0x8) addr:0x020eaca8
 gSyncWork kind:bss(size=0x4) addr:0x020eacb0
-data_ov027_020eacb4 kind:bss(size=0x8) addr:0x020eacb4
+gWirelessHelperGlobals kind:bss(size=0x8) addr:0x020eacb4
 gBroadcastStatus kind:bss(size=0x8) addr:0x020eacbc
 gRangerNetWirelessDone kind:bss(size=0x4) addr:0x020eacc4
 data_ov027_020eacc8 kind:bss addr:0x020eacc8

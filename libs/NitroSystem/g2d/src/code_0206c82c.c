@@ -7,24 +7,24 @@
 void EndSleep(void);
 void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);
 void NNSi_SndCaptureInit(void);
-struct SndSystemWork data_020c2240 __attribute__((aligned(32)));
+struct SndSystemWork gSndSystemWork __attribute__((aligned(32)));
 void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);
 
 void NNS_SndInit(void) {
-    if (data_020c2240.mInitialized != 0) {
+    if (gSndSystemWork.mInitialized != 0) {
         return;
     }
-    data_020c2240.mInitialized = 1;
+    gSndSystemWork.mInitialized = 1;
     SND_Init();
-    data_020c2240.mPreSleepCallback.mCallback = BeginSleep;
-    data_020c2240.mPreSleepCallback.mArg = 0;
-    data_020c2240.mPostSleepCallback.mCallback = (PMSleepCallback) EndSleep;
-    data_020c2240.mPostSleepCallback.mArg = 0;
-    PM_PrependPreSleepCallback(&data_020c2240.mPreSleepCallback);
-    PM_AppendPostSleepCallback(&data_020c2240.mPostSleepCallback);
+    gSndSystemWork.mPreSleepCallback.mCallback = BeginSleep;
+    gSndSystemWork.mPreSleepCallback.mArg = 0;
+    gSndSystemWork.mPostSleepCallback.mCallback = (PMSleepCallback) EndSleep;
+    gSndSystemWork.mPostSleepCallback.mArg = 0;
+    PM_PrependPreSleepCallback(&gSndSystemWork.mPreSleepCallback);
+    PM_AppendPostSleepCallback(&gSndSystemWork.mPostSleepCallback);
     NNSi_SndInitResourceMgr();
     NNSi_SndCaptureInit();
     NNSi_SndPlayerInit();
-    data_020c2240.mCurDriverInfo = -1;
-    data_020c2240.mDriverInfoFirstFlag = 1;
+    gSndSystemWork.mCurDriverInfo = -1;
+    gSndSystemWork.mDriverInfoFirstFlag = 1;
 }

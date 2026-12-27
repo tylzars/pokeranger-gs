@@ -25,7 +25,7 @@ void OS_GetLowEntropyData(void *buffer) {
     v5->mClockSecond = v2->mRealTimeClock.mWords[1];
     v5->mMicrophone = (v2->mMicSamplingData << 0x10) ^ v2->mMicLastAddress;
     v5->mTouchPanel = (v2->mTouchPanel[0] << 0x10) | v2->mTouchPanel[1];
-    v5->mWmRssiPoolAndButtons = reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY | (v2->mUnk_398 << 0x10);
+    v5->mWmRssiPoolAndButtons = reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY | (v2->mWmRssiPool << 0x10);
 }
 
 void OS_Terminate(void) {

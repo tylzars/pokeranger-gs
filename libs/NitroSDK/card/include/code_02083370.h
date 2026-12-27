@@ -12,8 +12,8 @@ typedef struct CardCommandArg {
     /* 00 */ s32 mResult;
     /* 04 */ s32 mType;
     /* 08 */ u8 mUnk_08[4];
-    /* 0c */ u8 *mUnk_0c;
-    /* 10 */ u8 *mUnk_10;
+    /* 0c */ u8 *mTransferSrc;
+    /* 10 */ u8 *mTransferDst;
     /* 14 */ s32 mLength;
     /* 18 */ u32 mTotalSize;
     /* 1c */ u32 mSectSize;

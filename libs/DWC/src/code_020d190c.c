@@ -4,9 +4,9 @@
 void FreeMemory(void *a0);
 
 void ReleaseLinkWork(void) {
-    if (gLinkState.mWork->mUnk_d84 != 0) {
-        FreeMemory(gLinkState.mWork->mUnk_d84);
-        gLinkState.mWork->mUnk_d84 = 0;
+    if (gLinkState.mWork->mWhWork != 0) {
+        FreeMemory(gLinkState.mWork->mWhWork);
+        gLinkState.mWork->mWhWork = 0;
     }
     if (gLinkState.mWork != 0) {
         FreeMemory(gLinkState.mWork);

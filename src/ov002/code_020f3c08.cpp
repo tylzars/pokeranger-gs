@@ -166,7 +166,7 @@ void CFieldTargetObjectSpout::SetPlacementData(s32 kind, s32 restFrames, s32 spo
     scaledAngle = angleDegrees << 0x10;
     mAngle = scaledAngle / 0x168;
     sinCosIndex = (u16) -mAngle >> 4 << 1;
-    func_02070dfc(&mRotationXX, FX_SinCosTable_[sinCosIndex], FX_SinCosTable_[sinCosIndex + 1]);
+    MTX_Rot22_(&mRotationXX, FX_SinCosTable_[sinCosIndex], FX_SinCosTable_[sinCosIndex + 1]);
     mHitDelayFrameCount = gSpoutHitDelays[mPlacementValue4];
     mDamage = gSpoutDamages[mPlacementValue4];
 }

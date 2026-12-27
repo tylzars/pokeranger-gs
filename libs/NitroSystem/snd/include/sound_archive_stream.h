@@ -27,7 +27,7 @@ typedef struct LoadCommand {
 typedef struct NNSSndStrmPlayer {
     /* 00 */ NNSSndStrm mStream;
     /* 5c */ FSFile mFile;
-    /* a4 */ u32 mUnk_a4;
+    /* a4 */ u32 mFileStart;
     /* a8 */ u8 mHeader[0x18];
     /* c0 */ u8 mSampleFormat;
     /* c1 */ u8 mLoopFlag;

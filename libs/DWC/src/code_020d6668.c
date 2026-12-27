@@ -9,7 +9,7 @@ s32 WhEndParentMp(void);
 s32 WhStartShutDown(void);
 
 void WhShutDownOrFail(void) {
-    if (data_ov027_020eacb4.mWork->mSysState == 2) {
+    if (gWirelessHelperGlobals.mWork->mSysState == 2) {
         for (;;) {
         }
     }
@@ -20,17 +20,17 @@ void WhShutDownOrFail(void) {
 }
 
 void WhFinalize(void) {
-    if (data_ov027_020eacb4.mWork->mSysState == 1) {
+    if (gWirelessHelperGlobals.mWork->mSysState == 1) {
         return;
     }
-    if (data_ov027_020eacb4.mWork->mSysState != 6 && data_ov027_020eacb4.mWork->mSysState != 5 &&
-        data_ov027_020eacb4.mWork->mSysState != 4) {
+    if (gWirelessHelperGlobals.mWork->mSysState != 6 && gWirelessHelperGlobals.mWork->mSysState != 5 &&
+        gWirelessHelperGlobals.mWork->mSysState != 4) {
         WhSetSysState(3);
         WhShutDownOrFail();
         return;
     }
     WhSetSysState(3);
-    switch (data_ov027_020eacb4.mWork->mConnectMode) {
+    switch (gWirelessHelperGlobals.mWork->mConnectMode) {
         case 3:
             break;
         case 2:
@@ -60,25 +60,25 @@ s32 WhEnd(void) {
 }
 
 s32 WhGetAid(void) {
-    return data_ov027_020eacb4.mWork->mAid;
+    return gWirelessHelperGlobals.mWork->mAid;
 }
 
 s32 WhIsIdle(void) {
-    return data_ov027_020eacb4.mWork->mSysState == 1;
+    return gWirelessHelperGlobals.mWork->mSysState == 1;
 }
 
 s32 WhIsBusy(void) {
-    return data_ov027_020eacb4.mWork->mSysState == 3;
+    return gWirelessHelperGlobals.mWork->mSysState == 3;
 }
 
 s32 WhIsError(void) {
-    return data_ov027_020eacb4.mWork->mSysState == 9;
+    return gWirelessHelperGlobals.mWork->mSysState == 9;
 }
 
 s32 WhIsScanning(void) {
     struct WirelessHelperWork *v1;
 
-    v1 = data_ov027_020eacb4.mWork;
+    v1 = gWirelessHelperGlobals.mWork;
     if (v1 != 0) {
         return v1->mSysState == 2;
     }
@@ -86,16 +86,16 @@ s32 WhIsScanning(void) {
 }
 
 void WhSetGameInfo(void *userGameInfo, s32 userGameInfoSize, s32 ggid, s32 tgid) {
-    if (data_ov027_020eacb4.mWork->mSysState != 4) {
+    if (gWirelessHelperGlobals.mWork->mSysState != 4) {
         return;
     }
     WM_SetGameInfo(0, userGameInfo, userGameInfoSize, ggid, tgid, 1);
 }
 
 void WhClearBeaconSentCount(void) {
-    data_ov027_020eacb4.mWork->mBeaconSentCount = 0;
+    gWirelessHelperGlobals.mWork->mBeaconSentCount = 0;
 }
 
-s32 func_ov027_020d68a8(void) {
-    return data_ov027_020eacb4.mWork->mUnk_135e;
+s32 WhIsEntryClosed(void) {
+    return gWirelessHelperGlobals.mWork->mIsEntryClosed;
 }

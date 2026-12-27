@@ -15,7 +15,7 @@ void ReadRecvRings(void);
 s32 IsAidConnected(s32 aid);
 s32 CountConnectedAids(void);
 s32 IsLinkActive(void);
-s32 func_ov027_020d5148(void);
+s32 IsKeySendEnabled(void);
 void UpdateRelayRequest(void);
 void ReceiveRelayRequest(s32 aid, s32 size, u8 *data);
 void ReceiveRelayOrder(s32 aid, s32 size, u8 *data);

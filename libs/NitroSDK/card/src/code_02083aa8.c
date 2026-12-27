@@ -38,8 +38,8 @@ s32 CARD_IdentifyBackup(s32 type) {
     CARDi_IdentifyBackupCore(type);
     gAccessState.mCurTh = OSi_ThreadInfo.mCurrentThread;
     CARDi_Request(v1, 2, 1);
-    v1->mCmd->mUnk_0c = 0;
-    v1->mCmd->mUnk_10 = v1->mBackupCachePageBuf;
+    v1->mCmd->mTransferSrc = 0;
+    v1->mCmd->mTransferDst = v1->mBackupCachePageBuf;
     v1->mCmd->mLength = 1;
     CARDi_Request(v1, 6, 1);
     v3 = (s32(*)()) v1->mCallback;

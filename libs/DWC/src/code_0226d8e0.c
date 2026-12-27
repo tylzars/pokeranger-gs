@@ -13,7 +13,7 @@ s32 GetNotFoundInet(ACHOLD *hold) {
     s32 v3;
     s32 v4;
 
-    v1 = hold->mUnk_22;
+    v1 = hold->mSpecifiedApType;
     v2 = hold->mEndSequence;
     if (v1 == 0) {
         v1 = hold->mEndType;
@@ -84,21 +84,21 @@ u8 DWCi_AC_MakeSearchList(u32 type) {
     return work->mSearchListNum;
 }
 
-extern const u8 data_ov004_022acb30[];
-extern const u8 data_ov004_022acb38[];
-extern const u8 data_ov004_022acb40[];
-extern u8 data_ov004_022b0160[];
+extern const u8 gWayportSsid[];
+extern const u8 gFreespotSsid[];
+extern const u8 gNintendoWfcSsid[];
+extern u8 gNintendoUsbApSsid[];
 
-const u8 data_ov004_022acb30[8] = {0x57, 0x61, 0x79, 0x70, 0x6f, 0x72, 0x74, 0x32};
-const u8 data_ov004_022acb38[8] = {0x46, 0x52, 0x45, 0x45, 0x53, 0x50, 0x4f, 0x54};
-const u8 data_ov004_022acb40[12] = "NINTENDOWFC";
-u8 data_ov004_022b0160[9] = "NWCUSBAP";
+const u8 gWayportSsid[8] = {0x57, 0x61, 0x79, 0x70, 0x6f, 0x72, 0x74, 0x32};
+const u8 gFreespotSsid[8] = {0x46, 0x52, 0x45, 0x45, 0x53, 0x50, 0x4f, 0x54};
+const u8 gNintendoWfcSsid[12] = "NINTENDOWFC";
+u8 gNintendoUsbApSsid[9] = "NWCUSBAP";
 
 s32 DWCi_AC_CheckFreespot(s32 bssDesc) {
     s32 v1;
 
     v1 = ((ACWORK *) DWCi_AC_GetMemPtr(AC_MEM_WORK))->mConnectType;
-    if ((v1 == 0 || v1 == 6) && strncmp(bssDesc + 0xc, data_ov004_022acb38, 8) == 0) {
+    if ((v1 == 0 || v1 == 6) && strncmp(bssDesc + 0xc, gFreespotSsid, 8) == 0) {
         return 8;
     }
     return 0;
@@ -112,7 +112,7 @@ u8 MakeAroundList(ACWORK *work) {
     num = MakeUserList(work);
     list += num;
     if (work->mConnectType == AUTO_CONNECT_TYPE_ANY || work->mConnectType == AUTO_CONNECT_TYPE_FREESPOT_SSID) {
-        MI_CpuCopy8(data_ov004_022acb38, list->mSsid, 8);
+        MI_CpuCopy8(gFreespotSsid, list->mSsid, 8);
         list->mSsidLength = 8;
         list->mApType = AUTO_CONNECT_AP_TYPE_FREESPOT_SSID;
         num++;
@@ -128,21 +128,21 @@ u8 MakeStealthList(ACWORK *work) {
     num = MakeUserList(work);
     list += num;
     if (work->mConnectType == AUTO_CONNECT_TYPE_ANY || work->mConnectType == AUTO_CONNECT_TYPE_NWCUSBAP_SSID) {
-        MI_CpuCopy8(data_ov004_022b0160, list->mSsid, 8);
+        MI_CpuCopy8(gNintendoUsbApSsid, list->mSsid, 8);
         list->mSsidLength = 8;
         list->mApType = AUTO_CONNECT_AP_TYPE_NWCUSBAP_SSID;
         num++;
         list++;
     }
     if (work->mConnectType == AUTO_CONNECT_TYPE_ANY || work->mConnectType == AUTO_CONNECT_TYPE_WAYPORT2_SSID) {
-        MI_CpuCopy8(data_ov004_022acb30, list->mSsid, 8);
+        MI_CpuCopy8(gWayportSsid, list->mSsid, 8);
         list->mSsidLength = 8;
         list->mApType = AUTO_CONNECT_AP_TYPE_WAYPORT2_SSID;
         num++;
         list++;
     }
     if (work->mConnectType == AUTO_CONNECT_TYPE_ANY || work->mConnectType == AUTO_CONNECT_TYPE_NINTENDOWFC_SSID) {
-        MI_CpuCopy8(data_ov004_022acb40, list->mSsid, 0xb);
+        MI_CpuCopy8(gNintendoWfcSsid, list->mSsid, 0xb);
         list->mSsidLength = 0xb;
         list->mApType = AUTO_CONNECT_AP_TYPE_NINTENDOWFC_SSID;
         num++;

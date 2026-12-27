@@ -472,7 +472,7 @@ public:
     /* 1d4 */ class CommuQuestTable *mQuestTable;
 };
 
-extern s32 data_020b7cc0;
+extern s32 gHasPostedRequest;
 extern s32 gHostCount;
 extern BOOL gIsAcceptingEntry;
 extern struct CommuData gCommuData;

@@ -33,7 +33,7 @@ class CDoubleDigitCounter;
 
 class CFieldScene;
 
-extern s32 *data_020b4d94;
+extern s32 *gSceneCreatorPtr;
 
 void SetCaptureToFieldPCreator(void);
 void RestoreSceneCreator(s32 unused, CScene *(*creator)(s32));

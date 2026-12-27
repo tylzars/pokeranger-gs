@@ -7,8 +7,8 @@
 #include "code_020d070c.h"
 #include "code_020d0848.h"
 
-extern u8 data_ov027_020ea988[];
-extern struct BeaconDownloadControl data_ov027_020eac80;
+extern u8 gParentGgidMismatchFormat[];
+extern struct BeaconDownloadControl gBeaconDownloadControl;
 
 s32 StartBeaconScan(void);
 void ReceiveBeaconScanReply(struct WirelessMessage *message);

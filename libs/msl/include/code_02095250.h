@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-extern struct ExceptionHandlers data_020aa07c;
+extern struct ExceptionHandlers gExceptionHandlers;
 
 void DefaultTerminateHandler(void);
 void CallTerminateHandlerWrapper(void);

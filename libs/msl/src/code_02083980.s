@@ -2,9 +2,9 @@
     .arm
 
 // Enters an exception handler: takes r4-r11 and sp from the throw state in r0 and jumps to the address in r2.
-    .global func_0209559c
-    .type func_0209559c, @function
-func_0209559c:
+    .global JumpToCatchHandler
+    .type JumpToCatchHandler, @function
+JumpToCatchHandler:
     // r4-r11 = the saved registers 4 to 11 of the frame
     ldr r4, [r0, #44]
     ldr r5, [r0, #48]
@@ -20,4 +20,4 @@ func_0209559c:
     sub sp, sp, ip
     // jump to the handler
     bx r2
-    .size func_0209559c, . - func_0209559c
+    .size JumpToCatchHandler, . - JumpToCatchHandler

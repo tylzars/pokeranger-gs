@@ -1,7 +1,7 @@
 _ZN11InetConnectC1Ev kind:function(arm,size=0x14) addr:0x0226c000
 _ZN11InetConnectD1Ev kind:function(arm,size=0x20) addr:0x0226c014
-_ZN11InetConnect19func_ov004_0226c034Ev kind:function(arm,size=0xc) addr:0x0226c034
-func_ov004_0226c040 kind:function(arm,size=0x64) addr:0x0226c040
+_ZN11InetConnect12ClearDwcWorkEv kind:function(arm,size=0xc) addr:0x0226c034
+InitDwcAndHeap kind:function(arm,size=0x64) addr:0x0226c040
 ResetInetConnect kind:function(arm,size=0xc) addr:0x0226c0a4
 UpdateInetConnect kind:function(arm,size=0xd4) addr:0x0226c0b0
 AllocDwcMemory kind:function(arm,size=0x3c) addr:0x0226c184
@@ -220,15 +220,15 @@ DWC_Free kind:function(arm,size=0x3c) addr:0x02275ab8
 DWC_InitInetEx kind:function(arm,size=0x64) addr:0x02275af4
 DWC_InitInet kind:function(arm,size=0x18) addr:0x02275b58
 DWC_SetAuthServer kind:function(arm,size=0x50) addr:0x02275b70
-func_ov004_02275bc0 kind:function(arm,size=0xb4) addr:0x02275bc0
-func_ov004_02275c74 kind:function(arm,size=0x5c) addr:0x02275c74
-func_ov004_02275cd0 kind:function(arm,size=0x58) addr:0x02275cd0
-func_ov004_02275d28 kind:function(arm,size=0x11c) addr:0x02275d28
-func_ov004_02275e44 kind:function(arm,size=0x1d4) addr:0x02275e44
-func_ov004_02276018 kind:function(arm,size=0x8c) addr:0x02276018
-func_ov004_022760a4 kind:function(arm,size=0xc4) addr:0x022760a4
-func_ov004_02276168 kind:function(arm,size=0x2c) addr:0x02276168
-func_ov004_02276194 kind:function(arm,size=0xc) addr:0x02276194
+DWC_ConnectInetAsync kind:function(arm,size=0xb4) addr:0x02275bc0
+ConnectSpecifiedApAsync kind:function(arm,size=0x5c) addr:0x02275c74
+DWC_CheckInet kind:function(arm,size=0x58) addr:0x02275cd0
+DWC_ProcessInet kind:function(arm,size=0x11c) addr:0x02275d28
+DWC_GetInetStatus kind:function(arm,size=0x1d4) addr:0x02275e44
+DWC_CleanupInet kind:function(arm,size=0x8c) addr:0x02276018
+DWC_CleanupInetAsync kind:function(arm,size=0xc4) addr:0x022760a4
+IsInetLinkLost kind:function(arm,size=0x2c) addr:0x02276168
+DWC_GetLinkLevel kind:function(arm,size=0xc) addr:0x02276194
 ReadApInfo kind:function(arm,size=0x160) addr:0x022761a0
 ReportIfDisconnected kind:function(arm,size=0x78) addr:0x02276300
 StartServiceLocate kind:function(arm,size=0x74) addr:0x02276378
@@ -1339,7 +1339,7 @@ InitObjCharRanges kind:function(arm,size=0xc0) addr:0x02298158
 CreateObjCharRange kind:function(arm,size=0x178) addr:0x02298218
 DeleteObjCharRange kind:function(arm,size=0x40) addr:0x02298390
 GetStringLengthWithLimit kind:function(arm,size=0x2c) addr:0x022983d0
-func_ov004_022983fc kind:function(arm,size=0x48) addr:0x022983fc
+CopyNarrowToWideString kind:function(arm,size=0x48) addr:0x022983fc
 SaveBankSettingsAndClearVram kind:function(arm,size=0xb4) addr:0x02298444
 RestoreBankSettingsAndResetDisplay kind:function(arm,size=0xf0) addr:0x022984f8
 _Z23ResetVramOamAndPalettesv kind:function(arm,size=0x84) addr:0x022985e8
@@ -1767,9 +1767,9 @@ CPSi_big_mult kind:function(arm,size=0xac) addr:0x022a947c
 CPSi_big_mult_small kind:function(arm,size=0x78) addr:0x022a9528
 CPSi_big_sqr kind:function(arm,size=0x134) addr:0x022a95a0
 GetOneDigitTrialDivisor kind:function(arm,size=0xc) addr:0x022a96d4
-func_ov004_022a96e0 kind:function(arm,size=0x10) addr:0x022a96e0
-func_ov004_022a96f0 kind:function(arm,size=0x14) addr:0x022a96f0
-func_ov004_022a9704 kind:function(arm,size=0x1c) addr:0x022a9704
+GetTwoDigitTrialDivisor kind:function(arm,size=0x10) addr:0x022a96e0
+GetThreeDigitTrialDivisor kind:function(arm,size=0x14) addr:0x022a96f0
+GetFourDigitTrialDividend kind:function(arm,size=0x1c) addr:0x022a9704
 CPSi_big_div kind:function(arm,size=0x1e0) addr:0x022a9720
 CPSi_big_power kind:function(arm,size=0x194) addr:0x022a9900
 CPSi_big_modinv kind:function(arm,size=0x14c) addr:0x022a9a94
@@ -1799,8 +1799,8 @@ WcmNotifyEx kind:function(arm,size=0x54) addr:0x022ab00c
 WcmSetPhase kind:function(arm,size=0x98) addr:0x022ab060
 WCMi_ResetKeepAliveAlarm kind:function(arm,size=0x74) addr:0x022ab0f8
 WcmKeepAliveAlarm kind:function(arm,size=0x10) addr:0x022ab16c
-func_ov004_022ab17c kind:function(arm,size=0x2c) addr:0x022ab17c
-func_ov004_022ab1a8 kind:function(arm,size=0x8) addr:0x022ab1a8
+CountChannelBits kind:function(arm,size=0x2c) addr:0x022ab17c
+CountLeadingZeroBits kind:function(arm,size=0x8) addr:0x022ab1a8
 WcmWmReset kind:function(arm,size=0x5c) addr:0x022ab1b0
 WcmWmcbIndication kind:function(arm,size=0x78) addr:0x022ab20c
 WcmWmcbCommon kind:function(arm,size=0x2bc) addr:0x022ab284
@@ -1837,16 +1837,16 @@ WCM_GetLinkLevel kind:function(arm,size=0x44) addr:0x022ac9d8
 WCMi_GetRssiAverage kind:function(arm,size=0x80) addr:0x022aca1c
 WcmGetLinkLevel kind:function(arm,size=0x34) addr:0x022aca9c
 WCMi_ShelterRssi kind:function(arm,size=0x60) addr:0x022acad0
-data_ov004_022acb30 kind:data(any) addr:0x022acb30
-data_ov004_022acb38 kind:data(any) addr:0x022acb38
-data_ov004_022acb40 kind:data(any) addr:0x022acb40
-data_ov004_022acb4c kind:data(any) addr:0x022acb4c
-data_ov004_022acb80 kind:data(any) addr:0x022acb80
+gWayportSsid kind:data(any) addr:0x022acb30
+gFreespotSsid kind:data(any) addr:0x022acb38
+gNintendoWfcSsid kind:data(any) addr:0x022acb40
+gWcmChannelOptions kind:data(any) addr:0x022acb4c
+gDefaultSocConfig kind:data(any) addr:0x022acb80
 @355 kind:data(byte[3]) addr:0x022acbd8 local
 @357 kind:data(byte[24]) addr:0x022acbdb local
-data_ov004_022acbf4 kind:data(any) addr:0x022acbf4
-data_ov004_022acc04 kind:data(any) addr:0x022acc04
-data_ov004_022acc14 kind:data(any) addr:0x022acc14
+gWepKeyByteOrder kind:data(any) addr:0x022acbf4
+gWepKeyNibbleMap kind:data(any) addr:0x022acc04
+gUsbApKeyBytes kind:data(any) addr:0x022acc14
 DWCi_SETTING_NONE kind:data(any) addr:0x022acc18
 DWCi_util_wifiid_exctable kind:data(any) addr:0x022acc1c
 DWCi_util_wifiid_ttable kind:data(any) addr:0x022acc24
@@ -2023,12 +2023,12 @@ gDownloadActionCount kind:data(byte[9]) addr:0x022b0020
 gDownloadActionList kind:data(byte[9]) addr:0x022b002c
 gDownloadActionContents kind:data(byte[13]) addr:0x022b0038
 gDecimalPlaceValues kind:data(any) addr:0x022b0048
-data_ov004_022b00c8 kind:data(any) addr:0x022b00c8
+gNoCertificateAlert kind:data(any) addr:0x022b00c8
 WCM_Bssid_Any kind:data(byte[6]) addr:0x022b00d0
 WCM_Essid_Any kind:data(any) addr:0x022b00d8
 __sinit_code_0226c000.cpp kind:function(arm,size=0x50) addr:0x022b00f8 local
 .p__sinit_code_0226c000.cpp kind:data(word) addr:0x022b0148 local
-data_ov004_022b0160 kind:data(byte[9]) addr:0x022b0160
+gNintendoUsbApSsid kind:data(byte[9]) addr:0x022b0160
 @249 kind:data(any) addr:0x022b016c local
 gAccessPointKeys kind:data(any) addr:0x022b0178
 gUsbWepFirstXorKey kind:data(any) addr:0x022b0188
@@ -2120,7 +2120,7 @@ gCaInfoTable kind:data(any) addr:0x022b0428
 @1501 kind:data(byte[2]) addr:0x022b0678 local
 @1554 kind:data(byte[26]) addr:0x022b067c local
 @1555 kind:data(byte[26]) addr:0x022b0698 local
-data_ov004_022b06b4 kind:data(any) addr:0x022b06b4
+gConnectionTestUrl kind:data(any) addr:0x022b06b4
 @421 kind:data(byte[34]) addr:0x022b06b8 local
 @859 kind:data(byte[18]) addr:0x022b06dc local
 @860 kind:data(byte[14]) addr:0x022b06f0 local
@@ -2176,51 +2176,51 @@ gHttpMonthNames kind:data(any) addr:0x022b0898
 gBase64Alphabet kind:data(any) addr:0x022b0980
 @395 kind:data(byte[65]) addr:0x022b0984 local
 sExponent kind:data(byte[3]) addr:0x022b09c8 local
-data_ov004_022b09cc kind:data(any) addr:0x022b09cc
+gGlobalSignRootCaInfo kind:data(any) addr:0x022b09cc
 @141 kind:data(byte[50]) addr:0x022b09e0 local
 sModulus kind:data(any) addr:0x022b0a14 local
 sExponent kind:data(byte[3]) addr:0x022b0b14 local
-data_ov004_022b0b18 kind:data(any) addr:0x022b0b18
+gBaltimoreRootCaInfo kind:data(any) addr:0x022b0b18
 @141 kind:data(byte[53]) addr:0x022b0b2c local
 sModulus kind:data(any) addr:0x022b0b64 local
 sExponent kind:data(byte[3]) addr:0x022b0c64 local
-data_ov004_022b0c68 kind:data(any) addr:0x022b0c68
+gGteGlobalRootCaInfo kind:data(any) addr:0x022b0c68
 @141 kind:data(any) addr:0x022b0c7c local
 sModulus kind:data(any) addr:0x022b0ccc local
 sExponent kind:data(byte[3]) addr:0x022b0d4c local
-data_ov004_022b0d50 kind:data(any) addr:0x022b0d50
+gGteRootCaInfo kind:data(any) addr:0x022b0d50
 @141 kind:data(byte[41]) addr:0x022b0d64 local
 sModulus kind:data(any) addr:0x022b0d90 local
 sExponent kind:data(byte[3]) addr:0x022b0e10 local
-data_ov004_022b0e14 kind:data(any) addr:0x022b0e14
+gNintendoCaInfo kind:data(any) addr:0x022b0e14
 @141 kind:data(byte[79]) addr:0x022b0e28 local
 sModulus kind:data(any) addr:0x022b0e78 local
 sExponent kind:data(byte[3]) addr:0x022b0ef8 local
-data_ov004_022b0efc kind:data(any) addr:0x022b0efc
+gThawtePremiumServerCaInfo kind:data(any) addr:0x022b0efc
 sModulus kind:data(any) addr:0x022b0f10 local
 @141 kind:data(any) addr:0x022b0f90 local
 sExponent kind:data(byte[3]) addr:0x022b1018 local
-data_ov004_022b101c kind:data(any) addr:0x022b101c
+gThawteServerCaInfo kind:data(any) addr:0x022b101c
 @141 kind:data(byte[126]) addr:0x022b1030 local
 sModulus kind:data(any) addr:0x022b10b0 local
 sExponent kind:data(byte[3]) addr:0x022b1130 local
-data_ov004_022b1134 kind:data(any) addr:0x022b1134
+gVeriSignClass3G2CaInfo kind:data(any) addr:0x022b1134
 sModulus kind:data(any) addr:0x022b1148 local
 @141 kind:data(byte[147]) addr:0x022b11c8 local
 sExponent kind:data(byte[3]) addr:0x022b125c local
-data_ov004_022b1260 kind:data(any) addr:0x022b1260
+gVeriSignClass3G3CaInfo kind:data(any) addr:0x022b1260
 @141 kind:data(any) addr:0x022b1274 local
 sModulus kind:data(any) addr:0x022b1310 local
 sExponent kind:data(byte[3]) addr:0x022b1410 local
-data_ov004_022b1414 kind:data(any) addr:0x022b1414
+gVeriSignClass3CaInfo kind:data(any) addr:0x022b1414
 @141 kind:data(byte[67]) addr:0x022b1428 local
 sModulus kind:data(any) addr:0x022b146c local
 sExponent kind:data(byte[3]) addr:0x022b14ec local
-data_ov004_022b14f0 kind:data(any) addr:0x022b14f0
+gRsaSecureServerCaInfo kind:data(any) addr:0x022b14f0
 @141 kind:data(byte[67]) addr:0x022b1504 local
 sModulus kind:data(byte[125]) addr:0x022b1548 local
 sExponent kind:data(byte[3]) addr:0x022b15c8 local
-data_ov004_022b15cc kind:data(any) addr:0x022b15cc
+gGlobalSignRootR2CaInfo kind:data(any) addr:0x022b15cc
 @141 kind:data(any) addr:0x022b15e0 local
 sModulus kind:data(any) addr:0x022b1610 local
 @21 kind:data(byte[37]) addr:0x022b1710 local
@@ -2413,16 +2413,16 @@ commStateNames$638 kind:data(any) addr:0x022b26e4 local
 @646 kind:data(byte[29]) addr:0x022b28c8 local
 @648 kind:data(byte[30]) addr:0x022b28e8 local
 @710 kind:data(byte[31]) addr:0x022b2908 local
-data_ov004_022b2928 kind:data(byte[26]) addr:0x022b2928
-data_ov004_022b2944 kind:data(byte[26]) addr:0x022b2944
-data_ov004_022b2960 kind:data(byte[26]) addr:0x022b2960
-data_ov004_022b297c kind:data(byte[27]) addr:0x022b297c
-data_ov004_022b2998 kind:data(byte[30]) addr:0x022b2998
-data_ov004_022b29b8 kind:data(byte[31]) addr:0x022b29b8
-data_ov004_022b29d8 kind:data(any) addr:0x022b29d8
-data_ov004_022b29f8 kind:data(byte[33]) addr:0x022b29f8
-data_ov004_022b2a1c kind:data(byte[34]) addr:0x022b2a1c
-data_ov004_022b2a40 kind:data(any) addr:0x022b2a40
+gWhStateNameStop kind:data(byte[26]) addr:0x022b2928
+gWhStateNameIdle kind:data(byte[26]) addr:0x022b2944
+gWhStateNameBusy kind:data(byte[26]) addr:0x022b2960
+gWhStateNameError kind:data(byte[27]) addr:0x022b297c
+gWhStateNameScanning kind:data(byte[30]) addr:0x022b2998
+gWhStateNameConnected kind:data(byte[31]) addr:0x022b29b8
+gWhStateNameKeySharing kind:data(any) addr:0x022b29d8
+gWhStateNameDataSharing kind:data(byte[33]) addr:0x022b29f8
+gWhStateNameConnectFail kind:data(byte[34]) addr:0x022b2a1c
+gWhStateNameMeasureChannel kind:data(any) addr:0x022b2a40
 gWhStateNames kind:data(any) addr:0x022b2a64
 @1046 kind:data(byte[7]) addr:0x022b2a8c local
 @1047 kind:data(any) addr:0x022b2a94 local
@@ -2503,50 +2503,50 @@ SOCLiResultCodeInConnecting kind:data(any) addr:0x022b2ff4
 SOCLSocketParamUDP kind:data(any) addr:0x022b2ff8
 SOCLSocketParamTCP kind:data(any) addr:0x022b3010
 gUdpSendSocketParam kind:data(any) addr:0x022b3028
-data_ov004_022b3040 kind:data(any) addr:0x022b3040
-data_ov004_022b3044 kind:data(any) addr:0x022b3044
+gHelperThreadsPriority kind:data(any) addr:0x022b3040
+gMacBroadcast kind:data(any) addr:0x022b3044
 gIpv4LlcSnapHeader kind:data(any) addr:0x022b304c
 @4354 kind:data(byte[11]) addr:0x022b3058 local
-data_ov004_022b3064 kind:data(any) addr:0x022b3064
-data_ov004_022b3068 kind:data(any) addr:0x022b3068
-data_ov004_022b306c kind:data(any) addr:0x022b306c
-data_ov004_022b3074 kind:data(any) addr:0x022b3074
-data_ov004_022b308c kind:data(any) addr:0x022b308c
-data_ov004_022b3094 kind:data(any) addr:0x022b3094
-data_ov004_022b30a0 kind:data(any) addr:0x022b30a0
-data_ov004_022b30ac kind:data(any) addr:0x022b30ac
+sPrefixHostPattern kind:data(any) addr:0x022b3064
+sPrefixNone kind:data(any) addr:0x022b3068
+gSslSettings kind:data(any) addr:0x022b306c
+gTaggedItemPrefixes kind:data(any) addr:0x022b3074
+sPrefixKeyValuesShort kind:data(any) addr:0x022b308c
+sPrefixKeyValuesLong kind:data(any) addr:0x022b3094
+sPrefixMd5Digest kind:data(any) addr:0x022b30a0
+sPrefixSha1Digest kind:data(any) addr:0x022b30ac
 @761 kind:data(byte[2]) addr:0x022b30b8 local
 @762 kind:data(byte[3]) addr:0x022b30bc local
 @763 kind:data(any) addr:0x022b30c0 local
 @792 kind:data(byte[5]) addr:0x022b30c4 local
 @793 kind:data(byte[5]) addr:0x022b30cc local
-data_ov004_022b30d4 kind:data(any) addr:0x022b30d4
+gMd5WordIndexes kind:data(any) addr:0x022b30d4
 gMd5PaddingBytes kind:data(any) addr:0x022b3114
-data_ov004_022b3154 kind:data(any) addr:0x022b3154
+gMd5StepConstants kind:data(any) addr:0x022b3154
 gSha1PaddingBytes kind:data(byte[64]) addr:0x022b3254
 @443 kind:bss addr:0x022b32a0 local
 @444 kind:bss addr:0x022b32ac local
-data_ov004_022b32b8 kind:bss addr:0x022b32b8
-data_ov004_022b32c4 kind:bss(size=0x6c) addr:0x022b32c4
-data_ov004_022b3340 kind:bss(size=0x3c000) addr:0x022b3340
-data_ov004_022ef340 kind:bss(size=0x14) addr:0x022ef340
-data_ov004_022ef354 kind:bss addr:0x022ef354
-data_ov004_022ef358 kind:bss(size=0xc) addr:0x022ef358
-data_ov004_022ef364 kind:bss(size=0x20) addr:0x022ef364
+gInetHeap kind:bss addr:0x022b32b8
+gInetConnect kind:bss(size=0x6c) addr:0x022b32c4
+gInetHeapBuffer kind:bss(size=0x3c000) addr:0x022b3340
+gAutoConnectMemoryBlocks kind:bss(size=0x14) addr:0x022ef340
+gUsbApScanWork kind:bss addr:0x022ef354
+gUsbApSearchGlobals kind:bss(size=0xc) addr:0x022ef358
+gAuthGlobals kind:bss(size=0x20) addr:0x022ef364
 gHttpIgnoreCa kind:bss(size=0x4) addr:0x022ef384
-data_ov004_022ef388 kind:bss addr:0x022ef388
-data_ov004_022ef38c kind:bss addr:0x022ef38c
-data_ov004_022ef3bc kind:bss addr:0x022ef3bc
+gNetcheckGlobals kind:bss addr:0x022ef388
+gNetcheckRedirected kind:bss addr:0x022ef38c
+gNetcheckAuthParam kind:bss addr:0x022ef3bc
 gHasServerTime kind:bss addr:0x022ef404 local
 gLocalSecond kind:bss addr:0x022ef408 local
 gServerOffset kind:bss(size=0x8) addr:0x022ef410 local
 gSvcLocWork kind:bss(size=0x4) addr:0x022ef418
-data_ov004_022ef41c kind:bss addr:0x022ef41c
+gNvramState kind:bss addr:0x022ef41c
 gPackedWiFiInfo kind:bss(size=0xe) addr:0x022ef428
-data_ov004_022ef440 kind:bss(size=0x20) addr:0x022ef440
-data_ov004_022ef460 kind:bss(size=0x8) addr:0x022ef460
-data_ov004_022ef468 kind:bss(size=0x8) addr:0x022ef468
-data_ov004_022ef470 kind:bss(size=0x8) addr:0x022ef470
+gNvramStatusBuffer kind:bss(size=0x20) addr:0x022ef440
+gErrorState kind:bss(size=0x8) addr:0x022ef460
+gMemFuncs kind:bss(size=0x8) addr:0x022ef468
+gInetGlobals kind:bss(size=0x8) addr:0x022ef470
 gDownloadAuthWork kind:bss(size=0x4) addr:0x022ef478
 gDownloadWork kind:bss(size=0x4) addr:0x022ef47c
 gUseKeyStream kind:bss addr:0x022ef480
@@ -2762,53 +2762,53 @@ SOCLiUDPSendSocket kind:bss addr:0x022f2b9c
 SOCLiCPSConfig kind:bss(size=0x30) addr:0x022f2ba0
 SOCLiCommandPackets kind:bss addr:0x022f2bd0
 SOCLiCommandPacketQueue kind:bss(size=0x20) addr:0x022f2bd4
-data_ov004_022f2bf4 kind:bss(size=0x8) addr:0x022f2bf4
+gUdpDropCounts kind:bss(size=0x8) addr:0x022f2bf4
 SOCLiSocketList kind:bss addr:0x022f2bfc
 SOCLiSocketListTrash kind:bss(size=0x4) addr:0x022f2c00
-data_ov004_022f2c04 kind:bss(size=0x78) addr:0x022f2c04
+gSocketLibraryWork kind:bss(size=0x78) addr:0x022f2c04
 gSendFailed kind:bss addr:0x022f2c7c
-data_ov004_022f2c7d kind:bss addr:0x022f2c7d
-data_ov004_022f2c7e kind:bss addr:0x022f2c7e
+gIpConflict kind:bss addr:0x022f2c7d
+gMyMss kind:bss addr:0x022f2c7e
 pingSequence$914 kind:bss addr:0x022f2c80 local
-data_ov004_022f2c82 kind:bss addr:0x022f2c82
-data_ov004_022f2c84 kind:bss(size=0x2) addr:0x022f2c84
-data_ov004_022f2c88 kind:bss addr:0x022f2c88
-data_ov004_022f2c8c kind:bss addr:0x022f2c8c
-data_ov004_022f2c90 kind:bss addr:0x022f2c90
-data_ov004_022f2c94 kind:bss addr:0x022f2c94
+gIpId kind:bss addr:0x022f2c82
+gEport kind:bss(size=0x2) addr:0x022f2c84
+CPSNoIpReason kind:bss addr:0x022f2c88
+gCPSMode kind:bss addr:0x022f2c8c
+CPSiAlloc kind:bss addr:0x022f2c90
+gDhcpCallback kind:bss addr:0x022f2c94
 CPSNetMask kind:bss addr:0x022f2c98
-data_ov004_022f2c9c kind:bss addr:0x022f2c9c
-data_ov004_022f2ca0 kind:bss addr:0x022f2ca0
-data_ov004_022f2ca4 kind:bss addr:0x022f2ca4
+CPSDhcpServerIp kind:bss addr:0x022f2c9c
+gYieldWait kind:bss addr:0x022f2ca0
+gWlanPutPnt kind:bss addr:0x022f2ca4
 CPSGatewayIp kind:bss addr:0x022f2ca8
-data_ov004_022f2cac kind:bss addr:0x022f2cac
-data_ov004_022f2cb0 kind:bss addr:0x022f2cb0
-data_ov004_022f2cb4 kind:bss addr:0x022f2cb4
-data_ov004_022f2cb8 kind:bss addr:0x022f2cb8
-data_ov004_022f2cbc kind:bss addr:0x022f2cbc
-data_ov004_022f2cc0 kind:bss addr:0x022f2cc0
-data_ov004_022f2cc4 kind:bss addr:0x022f2cc4
-data_ov004_022f2cc8 kind:bss addr:0x022f2cc8
+gWlanGetPnt kind:bss addr:0x022f2cac
+gOfferedMyIp kind:bss addr:0x022f2cb0
+gSleepSave kind:bss addr:0x022f2cb4
+gScavengerCallback kind:bss addr:0x022f2cb8
+CPSiFree kind:bss addr:0x022f2cbc
+gScavengerForceExit kind:bss addr:0x022f2cc0
+gLinkIsOn kind:bss addr:0x022f2cc4
+gLeaseTime kind:bss addr:0x022f2cc8
 CPSMyIp kind:bss addr:0x022f2ccc
-data_ov004_022f2cd0 kind:bss addr:0x022f2cd0
-data_ov004_022f2cd4 kind:bss addr:0x022f2cd4
-data_ov004_022f2cd8 kind:bss addr:0x022f2cd8
+gReceiverThread kind:bss addr:0x022f2cd0
+gWlanBuf kind:bss addr:0x022f2cd4
+gWlanBufLen kind:bss addr:0x022f2cd8
 CPSDnsIp kind:bss addr:0x022f2cdc
-data_ov004_022f2ce4 kind:bss addr:0x022f2ce4
-data_ov004_022f2cfc kind:bss addr:0x022f2cfc
-data_ov004_022f2d5c kind:bss addr:0x022f2d5c
-data_ov004_022f2dc0 kind:bss addr:0x022f2dc0
-data_ov004_022f2e24 kind:bss addr:0x022f2e24
+CPSiRand32ctx kind:bss addr:0x022f2ce4
+gArpCache kind:bss addr:0x022f2cfc
+gScavengerSoc kind:bss addr:0x022f2d5c
+gTmpSoc kind:bss addr:0x022f2dc0
+gScavengerThread kind:bss addr:0x022f2e24
 gTcpipThread kind:bss addr:0x022f2ee4
-data_ov004_022f2fa4 kind:bss addr:0x022f2fa4
+gFragTable kind:bss addr:0x022f2fa4
 CPSMyMac kind:bss(size=0x6) addr:0x022f3164
-data_ov004_022f316c kind:bss addr:0x022f316c
-data_ov004_022f31a8 kind:bss addr:0x022f31a8
-data_ov004_022f3328 kind:bss(size=0x180) addr:0x022f3328
-data_ov004_022f34c0 kind:bss addr:0x022f34c0
-data_ov004_022f3cc0 kind:bss(size=0x800) addr:0x022f3cc0
+gTcpipThreadHeaderBuffer kind:bss addr:0x022f316c
+gScavengerSendBuffer kind:bss addr:0x022f31a8
+gScavengerReceiveBuffer kind:bss(size=0x180) addr:0x022f3328
+gScavengerStack kind:bss addr:0x022f34c0
+gTcpipThreadStack kind:bss(size=0x800) addr:0x022f3cc0
 gRandomByteStateMixed kind:bss(size=0x1) addr:0x022f44c0
-data_ov004_022f44c4 kind:bss addr:0x022f44c4
+gUnusedHttpsWord kind:bss addr:0x022f44c4
 gHttpsEntries kind:bss(size=0x170) addr:0x022f44c8
 gRandomByteState kind:bss(size=0x14) addr:0x022f4638
 gWcmWork kind:bss(size=0x4) addr:0x022f464c

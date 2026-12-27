@@ -14,14 +14,14 @@ s32 GetSyncPlayerDataSize(void) {
 }
 
 s32 WhSetSysState(s32 state) {
-    data_ov027_020eacb4.mWork->mSysState = state;
+    gWirelessHelperGlobals.mWork->mSysState = state;
     return state;
 }
 
 s32 WhSetError(s32 error) {
     struct WirelessHelperWork *v1;
 
-    v1 = data_ov027_020eacb4.mWork;
+    v1 = gWirelessHelperGlobals.mWork;
     if ((u32) (v1->mSysState - 9) > 1) {
         v1->mError = error;
     }
@@ -32,7 +32,8 @@ s32 WhSetParentParam(void) {
     s32 v1;
 
     WhSetSysState(3);
-    v1 = WM_SetParentParameter((void (*)(struct WirelessMessage *)) WhSetParentParamCallback, &data_ov027_020eacb4.mWork->mParentParam);
+    v1 = WM_SetParentParameter((void (*)(struct WirelessMessage *)) WhSetParentParamCallback,
+                               &gWirelessHelperGlobals.mWork->mParentParam);
     if (v1 == 2) {
         return 1;
     }
@@ -41,4 +42,4 @@ s32 WhSetParentParam(void) {
     return 0;
 }
 
-struct WirelessHelperGlobals data_ov027_020eacb4;
+struct WirelessHelperGlobals gWirelessHelperGlobals;

@@ -39,9 +39,9 @@ s32 GetPlayerRecordSize(void) {
     return sizeof(struct PlayerEntry);
 }
 
-void func_ov027_020d1248(void) {
+void ReceiveUnusedFlag(void) {
     if (gPlayerTable != 0) {
-        gPlayerTable->mUnk_398 = 1;
+        gPlayerTable->mUnused398 = 1;
     }
 }
 
@@ -49,7 +49,7 @@ void ReceivePlayerRecordForAid(s32 aid, s32 size, struct PlayerEntry *player) {
     if (gPlayerTable == 0) {
         return;
     }
-    if (player->mData.mUnk_19 != 2) {
+    if (player->mData.mProtocolVersion != 2) {
         WM_Disconnect(0, (u16) aid);
         return;
     }
@@ -67,7 +67,7 @@ void ReceivePlayerRecord(s32 aid, s32 size, struct PlayerEntry *player) {
     if (gPlayerTable == 0) {
         return;
     }
-    if (player->mData.mUnk_19 != 2) {
+    if (player->mData.mProtocolVersion != 2) {
         WM_Disconnect(0, (u16) aid);
         return;
     }

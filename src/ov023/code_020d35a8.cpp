@@ -185,7 +185,7 @@ void CWaterEnemyObject::UpdateArcMove() {
     along = FX_Mul(cosine, halfLength);
     across = FX_Mul(sine, arcHeight);
     directionIndex = FX_Atan2Idx(mArcGoalY - mMoveCenter.mY, mArcGoalX - mMoveCenter.mX) >> 4 << 1;
-    func_02070dfc(&rotation, FX_SinCosTable_[directionIndex], FX_SinCosTable_[directionIndex + 1]);
+    MTX_Rot22_(&rotation, FX_SinCosTable_[directionIndex], FX_SinCosTable_[directionIndex + 1]);
     x = mMoveCenter.mX;
     y = mMoveCenter.mY;
     x += (FX_Mul(rotation._[0], along) + FX_Mul(rotation._[2], across));

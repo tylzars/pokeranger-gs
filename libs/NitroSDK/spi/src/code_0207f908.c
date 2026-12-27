@@ -105,7 +105,7 @@ void PM_Init(void) {
         }
     }
     PXI_SetFifoRecvCallback(PM_PXI_TAG, PMi_CommonCallback);
-    gPowerCommand.mUnk_04 = gPowerCommand.mUnk_08 = *PM_SHARED_FRAME_COUNT;
+    gPowerCommand.mLcdOffFrame = gPowerCommand.mLcdOnFrame = *PM_SHARED_FRAME_COUNT;
 }
 
 // Receive handler for the power-management FIFO channel.
@@ -138,7 +138,7 @@ void PMi_CommonCallback(int tag, u32 data, BOOL err) {
         case 0x62:
             break;
         case 0x63:
-            gPowerCommand.mUnk_0c = 1;
+            gPowerCommand.mIsSleepEnded = 1;
             break;
     }
     PMi_CallCallbackAndUnlock(arg);
@@ -218,7 +218,7 @@ int SendPmCommand(u32 a0, u32 a1, u16 *a2) {
     if (v1 != 0) {
         return v1;
     }
-    data_020a9b1c[0]();
+    gPowerLockWaitFunc[0]();
     return b4;
 }
 
@@ -253,7 +253,7 @@ int PMi_SetLED(u32 status) {
     if (ret != 0) {
         return ret;
     }
-    data_020a9b1c[0]();
+    gPowerLockWaitFunc[0]();
     return replyCode;
 }
 
@@ -297,17 +297,17 @@ int PM_SetBackLight(u32 target, u32 backlightSwitch) {
     if (ret != 0) {
         return ret;
     }
-    data_020a9b1c[0]();
+    gPowerLockWaitFunc[0]();
     return replyCode;
 }
 
 s32 PM_ForceToPowerOffAsync(s32 (*callback)(...), s32 *arg) {
     s32 (*v1)(...);
 
-    v1 = data_020a9b1c[0];
-    data_020a9b1c[0] = (s32(*)(...)) WaitPowerLockWithIrqOffOrIrqMode;
+    v1 = gPowerLockWaitFunc[0];
+    gPowerLockWaitFunc[0] = (s32(*)(...)) WaitPowerLockWithIrqOffOrIrqMode;
     PrepareLcdForPowerOff();
-    data_020a9b1c[0] = v1;
+    gPowerLockWaitFunc[0] = v1;
     return SendPmCommandAsync(0xe, 0, 0, (void (*)(u32, u32 *)) callback, arg);
 }
 
@@ -319,9 +319,9 @@ s32 ForceToPowerOffAndWait(void) {
     if (r != 0) {
         return r;
     }
-    data_020a9b1c[0] = (s32(*)(...)) WaitPowerLockWithIrqOff;
-    data_020a9b1c[0]();
-    data_020a9b1c[0] = (s32(*)(...)) WaitPowerLockInIrqMode;
+    gPowerLockWaitFunc[0] = (s32(*)(...)) WaitPowerLockWithIrqOff;
+    gPowerLockWaitFunc[0]();
+    gPowerLockWaitFunc[0] = (s32(*)(...)) WaitPowerLockInIrqMode;
     return v;
 }
 
@@ -342,7 +342,7 @@ u32 PM_ForceToPowerOff(void) {
     }
 }
 
-s32 (*data_020a9b1c[1])(...) = {(s32(*)(...)) WaitPowerLockInIrqMode};
+s32 (*gPowerLockWaitFunc[1])(...) = {(s32(*)(...)) WaitPowerLockInIrqMode};
 
 int PMi_WriteRegister(u32 v) {
     if (!PM_GetLCDPower()) {
@@ -435,9 +435,9 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     do {
         savedIme = *PM_SHARED_FRAME_COUNT;
     } while (tick == savedIme);
-    gPowerCommand.mUnk_0c = 0;
+    gPowerCommand.mIsSleepEnded = 0;
     PMi_SendSleepStart((u16) (trigger | (led0 ? 0x40 : 0) | (led1 ? 0x80 : 0)), (u16) (logic | keyPattern));
-    while (gPowerCommand.mUnk_0c == 0) {
+    while (gPowerCommand.mIsSleepEnded == 0) {
         OS_Halt();
     }
     if (trigger & 8) {
@@ -475,7 +475,7 @@ BOOL PMi_SetLCDPower(int sw, int led, int skip, int isSync) {
     switch (sw) {
         case 1:
             if (skip == 0) {
-                if (*PM_SHARED_FRAME_COUNT - gPowerCommand.mUnk_04 <= 7) {
+                if (*PM_SHARED_FRAME_COUNT - gPowerCommand.mLcdOffFrame <= 7) {
                     return 0;
                 }
             }
@@ -495,10 +495,10 @@ BOOL PMi_SetLCDPower(int sw, int led, int skip, int isSync) {
                 }
             }
             REG_POWCNT |= 1;
-            if (PMi_WriteRegister(gPowerCommand.mUnk_10)) {
+            if (PMi_WriteRegister(gPowerCommand.mLcdOnRegisterValue)) {
                 do {
                     OS_SpinWait(PM_RETRY_WAIT);
-                } while (PMi_WriteRegister(gPowerCommand.mUnk_10));
+                } while (PMi_WriteRegister(gPowerCommand.mLcdOnRegisterValue));
             }
             break;
         case 0:
@@ -507,12 +507,12 @@ BOOL PMi_SetLCDPower(int sw, int led, int skip, int isSync) {
                     OS_SpinWait(PM_RETRY_WAIT);
                 } while (PMi_WriteRegister(0));
             }
-            if (*PM_SHARED_FRAME_COUNT - gPowerCommand.mUnk_08 <= 2) {
+            if (*PM_SHARED_FRAME_COUNT - gPowerCommand.mLcdOnFrame <= 2) {
                 OS_WaitVBlankIntr();
                 OS_WaitVBlankIntr();
             }
             REG_POWCNT &= ~1;
-            gPowerCommand.mUnk_04 = *PM_SHARED_FRAME_COUNT;
+            gPowerCommand.mLcdOffFrame = *PM_SHARED_FRAME_COUNT;
             if (led) {
                 if (isSync) {
                     if (PMi_SetLED(led)) {

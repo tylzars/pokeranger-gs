@@ -11,8 +11,8 @@ void FSi_OnRomReadDone(void *p_arc) {
 
 // Archive read callback that reads from the card in the background.
 FSResult FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len) {
-    CARDi_ReadRom(data_020c84fc.dma, src, dst, len, FSi_OnRomReadDone, archive, 1);
+    CARDi_ReadRom(gFsRomWork.dma, src, dst, len, FSi_OnRomReadDone, archive, 1);
     return ARCHIVE_RESULT_RUNNING_IN_BACKGROUND;
 }
 
-FSRomWork data_020c84fc;
+FSRomWork gFsRomWork;

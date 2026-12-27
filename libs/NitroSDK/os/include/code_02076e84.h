@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_02076e84(s32 a0);
+s32 OS_ReleaseLockID(s32 a0);
 
 #ifdef __cplusplus
 }

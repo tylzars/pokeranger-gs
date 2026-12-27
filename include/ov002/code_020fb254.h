@@ -15,4 +15,4 @@ class CFieldWildPokemon;
 #include "ov002/code_020feddc.h"
 #include "ov002/code_020d6408.h"
 
-extern s32 data_ov002_021241c4[2];
+extern s32 gRunawaySettings[2];

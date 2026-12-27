@@ -236,7 +236,7 @@ public:
     /* 000c */ CDemoLargeBmpMap mMap;
 };
 
-extern s32 (**data_020b4d90)(s32, void **, void **);
+extern s32 (**gSceneHeapCallbackPtr)(s32, void **, void **);
 extern CDemoContext *gCurrentDemoContext;
 extern class CDemoObjectManage gDemoObjectManage;
 extern class CDemoLogoState gDemoLogoState;

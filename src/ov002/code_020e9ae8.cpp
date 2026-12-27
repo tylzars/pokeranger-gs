@@ -193,7 +193,7 @@ struct SpotDirection {
 };
 
 void CFieldPartnerPokemonState::ArrangeAround(struct Vec2 *position) {
-    static SpotDirection data_ov002_021297d0[8] = {
+    static SpotDirection sSpotDirections[8] = {
         SpotDirection(0x1000, 0x1000),  SpotDirection(0, 0x1000),        SpotDirection(-0x1000, 0x1000),
         SpotDirection(-0x1000, 0),      SpotDirection(-0x1000, -0x1000), SpotDirection(0, -0x1000),
         SpotDirection(0x1000, -0x1000), SpotDirection(0x1000, 0),
@@ -211,10 +211,10 @@ void CFieldPartnerPokemonState::ArrangeAround(struct Vec2 *position) {
     mFollowTrail.mLeaderOffset.mX = i;
     mFollowTrail.mLeaderOffset.mY = i;
     for (; i < 8; i++) {
-        directionX = data_ov002_021297d0[i].mX;
+        directionX = sSpotDirections[i].mX;
         distanceX = mSpotDistanceX;
         offsetX = FX_Mul(directionX, distanceX);
-        directionY = data_ov002_021297d0[i].mY;
+        directionY = sSpotDirections[i].mY;
         distanceY = mSpotDistanceY;
         offsetY = FX_Mul(directionY, distanceY);
         spot.mX = position->mX + offsetX;

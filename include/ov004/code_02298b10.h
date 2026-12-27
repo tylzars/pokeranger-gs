@@ -88,7 +88,7 @@ struct HttpResponse {
     /* 004 */ volatile s32 mBodyLength;
     /* 008 */ BOOL mSucceeded;
     /* 00c */ u32 mBodyBufferSize;
-    /* 010 */ void *mUnk_10;
+    /* 010 */ void *mExtraBuffer;
     /* 014 */ char *mHeaderValue;
     /* 018 */ char *mBody;
     /* 01c */ struct HttpHeaderBlock *mHeaderBlocks;

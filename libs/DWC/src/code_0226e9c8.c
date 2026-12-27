@@ -18,29 +18,29 @@ s32 ConnectTestRetry(void) {
     return result == 0 || result == -0x27 ? 9 : 0xb;
 }
 
-const SOCConfig data_ov004_022acb80 = {{0, 0, 0, 1},
-                                       NULL,
-                                       NULL,
-                                       1,
-                                       0,
-                                       0,
-                                       0,
-                                       0,
-                                       0,
-                                       0x1000,
-                                       0x1000,
-                                       0,
-                                       0,
-                                       {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                                       "NINTENDO-DS",
-                                       4,
-                                       0,
-                                       0};
+const SOCConfig gDefaultSocConfig = {{0, 0, 0, 1},
+                                     NULL,
+                                     NULL,
+                                     1,
+                                     0,
+                                     0,
+                                     0,
+                                     0,
+                                     0,
+                                     0x1000,
+                                     0x1000,
+                                     0,
+                                     0,
+                                     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+                                     "NINTENDO-DS",
+                                     4,
+                                     0,
+                                     0};
 
 void MakeSOCConfig(const ACHOLD *hold, ACWORK *work, SOCConfig *config) {
     DWCMemPage *v1;
 
-    MI_CpuCopy8(&data_ov004_022acb80, config, 0x58);
+    MI_CpuCopy8(&gDefaultSocConfig, config, 0x58);
     config->mAlloc = hold->mAlloc;
     config->mFree = hold->mFree;
     if (work->mConnectApType >= 6) {

@@ -22,7 +22,7 @@ void ClearSceneHeapCallback(void) {
 }
 
 void RestoreSceneHeapCallback(s32 unused, s32 (*callback)(s32, void **, void **)) {
-    callback = data_020b4d90 ? *data_020b4d90 : NULL;
+    callback = gSceneHeapCallbackPtr ? *gSceneHeapCallbackPtr : NULL;
     StoreSceneHeapCallback(gGameSystem.mSceneManage, callback);
 }
 

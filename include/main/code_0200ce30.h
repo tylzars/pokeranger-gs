@@ -79,7 +79,8 @@ extern void *gVramThreadStack;
 extern OSThread gVramThread;
 extern CGameSystem gGameSystem;
 class UnusedScriptData;
-extern UnusedScriptData data_020b6160;
+// only passed to InitScripts, which does not use it
+extern UnusedScriptData gUnusedScriptData;
 void NopReleaseRenderer(void *renderer);
 void MultCameraViewMatrix(struct Camera *camera);
 void ScreenToWorld(struct Vec2 *cameraPos, struct Vec2 *screenPos, struct Vec2 *worldPos);

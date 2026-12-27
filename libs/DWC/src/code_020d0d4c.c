@@ -24,7 +24,7 @@ void CreateCommandTable(const struct CommandHandler *table, s32 tableCount, s32 
         gCommandTable->mReported[v2] = 0;
         v2++;
     }
-    gCommandTable->mUnk_14 = 0;
+    gCommandTable->mIsCleared = 0;
 }
 
 struct CommandDispatcher *gCommandTable;

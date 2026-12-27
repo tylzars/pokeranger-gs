@@ -15,7 +15,7 @@ struct ExitState {
 extern "C" {
 #endif
 
-extern struct ExitState data_020cfb50;
+extern struct ExitState gExitState;
 
 void abort(void);
 void exit(s32 status);

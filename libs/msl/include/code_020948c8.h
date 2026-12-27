@@ -15,10 +15,10 @@ struct ExceptionSpec {
 };
 
 struct PackedTypeName {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
+    /* 0 */ u8 mTypeNameByte0;
+    /* 1 */ u8 mTypeNameByte1;
+    /* 2 */ u8 mTypeNameByte2;
+    /* 3 */ u8 mTypeNameByte3;
 };
 
 struct TypeMatch {

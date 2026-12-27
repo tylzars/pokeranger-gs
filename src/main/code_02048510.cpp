@@ -15,10 +15,10 @@
 const u8 gScanBssid[8] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0};
 
 u16 gTgid;
-u16 data_020b9ac4;
+u16 gUnusedCommuHalfword;
 s32 gSharingFailedFrames;
-s32 data_020b9ac8;
-u8 data_020b9ac0;
+s32 gUnusedCommuWord;
+u8 gUnusedCommuByte;
 BOOL gIsReceived[20];
 u8 gSendBuffers[2][0x1c0];
 u8 gReceiveBuffers[2][0x3c0];
@@ -51,14 +51,14 @@ void CCommuWireless::Reset() {
     SetSendBufferIndex(0);
     SetReceiveBufferIndex(0);
     i = 0;
-    data_020b9ac4 = i;
+    gUnusedCommuHalfword = i;
     gTgid = i;
     while (i < 4) {
         gIsReceived[i] = FALSE;
         i++;
     }
-    data_020b9ac8 = 0;
-    data_020b9ac0 = 0;
+    gUnusedCommuWord = 0;
+    gUnusedCommuByte = 0;
     gHostCount = 0;
     this->CCommuDataManager::Reset();
     WhSetConnectCallback(NULL);

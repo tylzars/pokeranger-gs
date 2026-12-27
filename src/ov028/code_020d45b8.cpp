@@ -142,7 +142,7 @@ void CDemoObject::UpdateArcMove() {
     alongOffset = MUL_FIXED12_ROUNDED(cosine, radius);
     acrossOffset = MUL_FIXED12_ROUNDED(sine, arcHeight);
     lineIndex = FX_Atan2Idx(mArcGoalY - mCenterY, mArcGoalX - mCenterX) >> 4 << 1;
-    func_02070dfc(&axes, FX_SinCosTable_[lineIndex], FX_SinCosTable_[lineIndex + 1]);
+    MTX_Rot22_(&axes, FX_SinCosTable_[lineIndex], FX_SinCosTable_[lineIndex + 1]);
     x = mCenterX;
     y = mCenterY;
     x += (FX_Mul(axes._[0], alongOffset) + FX_Mul(axes._[2], acrossOffset));

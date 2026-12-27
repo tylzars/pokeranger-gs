@@ -24,17 +24,17 @@ BOOL DWC_AC_Destroy(void) {
 void *DWCi_AC_GetMemPtr(u32 name);
 void SetSpecifiedAp(const u8 *a0, const u8 *a1, s32 a2);
 
-s32 SetSpecifiedApWithPostalCode(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+s32 SetSpecifiedApWithPostalCode(s32 ssid, s32 wepKey, s32 wepMode, s32 postalCode, s32 apType) {
     ACHOLD *v1;
 
     v1 = DWCi_AC_GetMemPtr(AC_MEM_HOLD);
-    if (a3 != 0) {
-        MI_CpuCopy8((void *) a3, v1->mUnk_18, 0xa);
+    if (postalCode != 0) {
+        MI_CpuCopy8((void *) postalCode, v1->mPostalCode, 0xa);
     } else {
-        MI_CpuFill8(v1->mUnk_18, 0, 0xa);
+        MI_CpuFill8(v1->mPostalCode, 0, 0xa);
     }
-    v1->mUnk_22 = a4;
-    return ((s32(*)()) SetSpecifiedAp)(a0, a1, a2);
+    v1->mSpecifiedApType = apType;
+    return ((s32(*)()) SetSpecifiedAp)(ssid, wepKey, wepMode);
 }
 
 void SetSpecifiedAp(const u8 *a0, const u8 *a1, s32 a2) {
@@ -103,7 +103,7 @@ void DWCi_AC_Free(s32 a0, s32 a1, s32 a2) {
     v1->mAllocState = v2 & ~a0;
     v1->mFree(a0, a1, a2);
     if (a0 == 1) {
-        data_ov004_022ef340.mHold = 0;
+        gAutoConnectMemoryBlocks.mHold = 0;
     }
 }
 
@@ -145,21 +145,21 @@ void DWCi_AC_FreeAll(void) {
     }
     v1->mAllocState = v6 & ~1;
     v1->mFree(1, v1, 0x24);
-    data_ov004_022ef340.mHold = 0;
+    gAutoConnectMemoryBlocks.mHold = 0;
 }
 
 void *DWCi_AC_GetMemPtr(u32 name) {
     if (name & 1) {
-        return data_ov004_022ef340.mHold;
+        return gAutoConnectMemoryBlocks.mHold;
     }
     if (name & 2) {
-        return data_ov004_022ef340.mWcmBuffer;
+        return gAutoConnectMemoryBlocks.mWcmBuffer;
     }
     if (name & 4) {
-        return data_ov004_022ef340.mSocConfig;
+        return gAutoConnectMemoryBlocks.mSocConfig;
     }
     if (name & 8) {
-        return data_ov004_022ef340.mNetcheckParam;
+        return gAutoConnectMemoryBlocks.mNetcheckParam;
     }
-    return name & 0x10 ? data_ov004_022ef340.mWork : 0;
+    return name & 0x10 ? gAutoConnectMemoryBlocks.mWork : 0;
 }

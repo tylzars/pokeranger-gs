@@ -2,16 +2,16 @@
 #include "code_022758f0.h"
 #include "code_022758d0.h"
 
-struct ErrorState data_ov004_022ef460;
+struct ErrorState gErrorState;
 
 s32 GetLastErrorAndType(s32 *errorCode, s32 *errorType) {
     s32 v1;
 
     if (errorCode) {
-        *errorCode = data_ov004_022ef460.mErrorCode;
+        *errorCode = gErrorState.mErrorCode;
     }
     if (errorType) {
-        v1 = data_ov004_022ef460.mError;
+        v1 = gErrorState.mError;
         switch (v1) {
             case 2:
             case 3:
@@ -56,5 +56,5 @@ s32 GetLastErrorAndType(s32 *errorCode, s32 *errorType) {
                 break;
         }
     }
-    return data_ov004_022ef460.mError;
+    return gErrorState.mError;
 }

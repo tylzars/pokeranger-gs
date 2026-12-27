@@ -3615,7 +3615,7 @@ NNSi_SndFaderUpdate kind:function(arm,size=0x18) addr:0x02070da8
 NNSi_SndFaderIsFinished kind:function(arm,size=0x18) addr:0x02070dc0
 MTX_Identity22_ kind:function(arm,size=0x18) addr:0x02070dd8
 SetScaleMatrix2x2 kind:function(thumb,size=0xc) addr:0x02070df0
-_Z13func_02070dfcPvii kind:function(thumb,size=0xc) addr:0x02070dfc
+_Z10MTX_Rot22_Pvii kind:function(thumb,size=0xc) addr:0x02070dfc
 ScaleApplyMatrix2x2 kind:function(arm,size=0x58) addr:0x02070e08
 MTX_ScaleApply33 kind:function(arm,size=0xc0) addr:0x02070e60
 MTX_RotZ33_ kind:function(thumb,size=0x18) addr:0x02070f20
@@ -3867,7 +3867,7 @@ OSi_AllocateCardBus kind:function(arm,size=0x18) addr:0x02076de4
 OSi_FreeCardBus kind:function(arm,size=0x18) addr:0x02076dfc
 OS_ReadOwnerOfLockWord kind:function(arm,size=0x8) addr:0x02076e14
 OS_GetLockID kind:function(arm,size=0x68) addr:0x02076e1c
-func_02076e84 kind:function(arm,size=0x48) addr:0x02076e84
+OS_ReleaseLockID kind:function(arm,size=0x48) addr:0x02076e84
 OS_SPrintf kind:function(arm,size=0x28) addr:0x02076ecc
 OS_VSPrintf kind:function(arm,size=0x18) addr:0x02076ef4
 OS_SNPrintf kind:function(arm,size=0x28) addr:0x02076f0c
@@ -4025,7 +4025,7 @@ MI_Copy48B kind:function(arm,size=0x24) addr:0x02079d40
 MI_CpuFill8 kind:function(arm,size=0xbc) addr:0x02079d64
 MI_CpuCopy8 kind:function(arm,size=0x180) addr:0x02079e20
 MI_SwapWord kind:function(arm,size=0x8) addr:0x02079fa0
-func_02079fa8 kind:function(arm,size=0x100) addr:0x02079fa8
+MI_UncompressLZ8 kind:function(arm,size=0x100) addr:0x02079fa8
 func_0207a0a8 kind:function(arm,size=0xf8) addr:0x0207a0a8
 func_0207a1a0 kind:function(arm,size=0x6c) addr:0x0207a1a0
 MIi_CardDmaCopy32 kind:function(arm,size=0x74) addr:0x0207a20c
@@ -4656,7 +4656,7 @@ RestoreFrameRegistersFromStack kind:function(arm,size=0x5c) addr:0x02095450
 ParseExceptionFrameRecord kind:function(arm,size=0xa0) addr:0x020954ac
 __FindExceptionTable kind:function(arm,size=0x20) addr:0x0209554c
 SkipExceptionRecordHeader kind:function(arm,size=0x30) addr:0x0209556c
-func_0209559c kind:function(arm,size=0x30) addr:0x0209559c
+JumpToCatchHandler kind:function(arm,size=0x30) addr:0x0209559c
 __rethrow kind:function(arm,size=0x4c) addr:0x020955cc
 _Z9ExitBySwii kind:function(arm,size=0xc) addr:0x02095618
 @ET@0208fc74 kind:data(any) addr:0x02095624 local
@@ -4903,16 +4903,16 @@ gCustomUpgradeLimits kind:data(any) addr:0x0209c51c
 gDefaultNameNatsumi kind:data(any) addr:0x0209c524
 gDefaultNameNatsuya kind:data(any) addr:0x0209c530
 gSkyToFieldTable kind:data(byte[944]) addr:0x0209c53c
-data_0209c8ec kind:data(any) addr:0x0209c8ec
+gUnusedBackupWord kind:data(any) addr:0x0209c8ec
 @6039 kind:data(any) addr:0x0209c8f0 local
 gTransferFunctions kind:data(any) addr:0x0209c900
 @175 kind:data(any) addr:0x0209c990 local
-data_0209c9c0 kind:data(any) addr:0x0209c9c0
-data_0209c9d8 kind:data(any) addr:0x0209c9d8
+gObjShapeHeight kind:data(any) addr:0x0209c9c0
+gObjShapeWidth kind:data(any) addr:0x0209c9d8
 data_0209c9f0 kind:data(any) addr:0x0209c9f0
-data_0209c9fc kind:data(any) addr:0x0209c9fc
-data_0209ca08 kind:data(any) addr:0x0209ca08
-data_0209ca14 kind:data(any) addr:0x0209ca14
+gFillCharCanvasVtable kind:data(any) addr:0x0209c9fc
+gBgCharCanvasVtable kind:data(any) addr:0x0209ca08
+gObj1DCharCanvasVtable kind:data(any) addr:0x0209ca14
 gObjSizes kind:data(any) addr:0x0209ca20
 gObjShapes kind:data(any) addr:0x0209ca40
 sStepIndexDeltas kind:data(any) addr:0x0209ca80
@@ -4922,18 +4922,18 @@ gAtanTable kind:data(any) addr:0x020a0b44
 FX_AtanIdxTable_ kind:data(byte[258]) addr:0x020a0c48
 gTexturePaletteBaseTable kind:data(any) addr:0x020a0d4c
 gTextureBlockTable kind:data(any) addr:0x020a0d5c
-data_020a0dbc kind:data(any) addr:0x020a0dbc
-data_020a0ebc kind:data(any) addr:0x020a0ebc
-data_020a0fbc kind:data(any) addr:0x020a0fbc
+gVolumeDecibelSquareTable kind:data(any) addr:0x020a0dbc
+gVolumeDecibelTable kind:data(any) addr:0x020a0ebc
+gPitchTable kind:data(any) addr:0x020a0fbc
 VolumeTable kind:data(any) addr:0x020a15bc
 fsi_default_command kind:data(any) addr:0x020a1890
-data_020a18b4 kind:data(any) addr:0x020a18b4
-data_020a18f4 kind:data(any) addr:0x020a18f4
+fsi_def_digest_key kind:data(any) addr:0x020a18b4
+gHmacHashFuncsTemplates kind:data(any) addr:0x020a18f4
 MBi_defaultLoadSegList kind:data(any) addr:0x020a1948
-data_020a1954 kind:data(any) addr:0x020a1954
-data_020a196c kind:data(any) addr:0x020a196c
-data_020a19ec kind:data(any) addr:0x020a19ec
-data_020a1a6c kind:data(any) addr:0x020a1a6c
+mbi_seg_header_default kind:data(any) addr:0x020a1954
+gLowerCaseMap kind:data(any) addr:0x020a196c
+gUpperCaseMap kind:data(any) addr:0x020a19ec
+gCharTypeMap kind:data(any) addr:0x020a1a6c
 .p__sinit_code_02000ba0.cpp kind:data(word) addr:0x020a1b6c local
 .p__sinit_code_020010ec.cpp kind:data(word) addr:0x020a1b70 local
 .p__sinit_code_02001420.cpp kind:data(word) addr:0x020a1b74 local
@@ -5530,7 +5530,7 @@ gCommuEmptySlotCopies kind:data(any) addr:0x020a7cf0
 gCommuUsedSlotCopies kind:data(any) addr:0x020a7cfc
 gCommuPlayerMapIconIds kind:data(any) addr:0x020a7d08
 gCommuKindIconIds kind:data(any) addr:0x020a7d18
-data_020a7d28 kind:data(any) addr:0x020a7d28
+gUnusedCommuSlotIds kind:data(any) addr:0x020a7d28
 gCommuNameLabelIds kind:data(any) addr:0x020a7d38
 gCommuValueMarkIds kind:data(any) addr:0x020a7d48
 gCommuPokemonIconIds kind:data(any) addr:0x020a7d58
@@ -5707,25 +5707,25 @@ OSi_IrqCallbackInfoIndex kind:data(any) addr:0x020a9818
 gConsoleType kind:data(any) addr:0x020a9828
 @852 kind:data(byte[3]) addr:0x020a982c local
 gRomArchiveLabel kind:data(any) addr:0x020a9830
-data_020a9834 kind:data(any) addr:0x020a9834
+gDigestKey kind:data(any) addr:0x020a9834
 gHash1Padding kind:data(any) addr:0x020a983c
 gHash1WordOrder kind:data(any) addr:0x020a9840
 gHash1RoundConstants kind:data(any) addr:0x020a9900
-data_020a9a00 kind:data(byte[2]) addr:0x020a9a00
-data_020a9a04 kind:data(any) addr:0x020a9a04
-data_020a9a38 kind:data(any) addr:0x020a9a38
-data_020a9a3c kind:data(byte[21]) addr:0x020a9a3c
-data_020a9a54 kind:data(byte[21]) addr:0x020a9a54
-data_020a9a6c kind:data(byte[21]) addr:0x020a9a6c
-data_020a9a84 kind:data(byte[21]) addr:0x020a9a84
-data_020a9a9c kind:data(byte[57]) addr:0x020a9a9c
-data_020a9ad8 kind:data(byte[65]) addr:0x020a9ad8
-data_020a9b1c kind:data(any) addr:0x020a9b1c
-data_020a9b20 kind:data(any) addr:0x020a9b20
-data_020a9b50 kind:data(any) addr:0x020a9b50
+gHash2TestTextA kind:data(byte[2]) addr:0x020a9a00
+gHash2TestTable kind:data(any) addr:0x020a9a04
+gHash2TestTextAbc kind:data(any) addr:0x020a9a38
+gHash2TestDigestA kind:data(byte[21]) addr:0x020a9a3c
+gHash2TestDigestDigits kind:data(byte[21]) addr:0x020a9a54
+gHash2TestDigestAbc kind:data(byte[21]) addr:0x020a9a6c
+gHash2TestDigestAlphabet kind:data(byte[21]) addr:0x020a9a84
+gHash2TestTextAlphabet kind:data(byte[57]) addr:0x020a9a9c
+gHash2TestTextDigits kind:data(byte[65]) addr:0x020a9ad8
+gPowerLockWaitFunc kind:data(any) addr:0x020a9b1c
+sMonthStartDay kind:data(any) addr:0x020a9b20
+gCardRomHeader kind:data(any) addr:0x020a9b50
 tgid_bak kind:data(any) addr:0x020a9b54
 prev_fid kind:data(byte[1]) addr:0x020a9b58
-data_020a9b5c kind:data(any) addr:0x020a9b5c
+mbi_seg_header kind:data(any) addr:0x020a9b5c
 gSegmentRomArchiveName kind:data(any) addr:0x020a9b60
 mbi_life_frame kind:data(byte[2]) addr:0x020a9b64 local
 mbi_life_cam kind:data(byte[2]) addr:0x020a9b66 local
@@ -5791,8 +5791,8 @@ _ZTVN10__cxxabiv117__class_type_infoE kind:data(any) addr:0x020a9ff8
 _ZTSN10__cxxabiv117__class_type_infoE kind:data(any) addr:0x020aa008
 _ZTSN10__cxxabiv120__si_class_type_infoE kind:data(any) addr:0x020aa02c
 _ZTSN10__cxxabiv121__vmi_class_type_infoE kind:data(any) addr:0x020aa054
-data_020aa07c kind:data(any) addr:0x020aa07c
-data_020aa084 kind:data(any) addr:0x020aa084
+gExceptionHandlers kind:data(any) addr:0x020aa07c
+gOverlayDigests kind:data(any) addr:0x020aa084
 gGameSystemSetup kind:bss(size=0x1c) addr:0x020aa0a0
 @3328 kind:bss addr:0x020aa0bc local
 gHeaps kind:bss(size=0x20) addr:0x020aa0c8
@@ -5818,7 +5818,7 @@ gFonts kind:bss addr:0x020aa750
 gMessageFiles kind:bss(size=0x30) addr:0x020aa770
 gDisplaySystem kind:bss addr:0x020aa7a0
 @2588 kind:bss(size=0xc) addr:0x020aa7a4 local
-data_020aa7b0 kind:bss(size=0x9) addr:0x020aa7b0
+gUnusedSceneState kind:bss(size=0x9) addr:0x020aa7b0
 @2588 kind:bss(size=0xc) addr:0x020aa7bc local
 @5488 kind:bss addr:0x020aa7c8 local
 gScreenOamBuffers kind:bss(size=0x830) addr:0x020aa7d4
@@ -5839,12 +5839,12 @@ gVramThreadStack kind:bss addr:0x020ab4b8
 gVramThread kind:bss addr:0x020ab4c8
 gGameSystem kind:bss(size=0x9800) addr:0x020ab588
 gSceneCallbacks kind:bss addr:0x020b4d88
-data_020b4d90 kind:bss addr:0x020b4d90
-data_020b4d94 kind:bss addr:0x020b4d94
+gSceneHeapCallbackPtr kind:bss addr:0x020b4d90
+gSceneCreatorPtr kind:bss addr:0x020b4d94
 @5982 kind:bss addr:0x020b4d98 local
 gMessageWindow kind:bss(size=0x13b4) addr:0x020b4da4
 gSignThreadArg kind:bss(size=0x8) addr:0x020b6158
-data_020b6160 kind:bss addr:0x020b6160
+gUnusedScriptData kind:bss addr:0x020b6160
 @5490 kind:bss(size=0xc) addr:0x020b6164 local
 @4904 kind:bss addr:0x020b6170 local
 gSoundManager kind:bss(size=0x28) addr:0x020b617c
@@ -5867,7 +5867,7 @@ gCaptureBG kind:bss(size=0x134) addr:0x020b7b38
 gCapturePokemonTable kind:bss(size=0x20) addr:0x020b7c78
 @3347 kind:bss addr:0x020b7c98 local
 gPokemonSkillTable kind:bss(size=0x1c) addr:0x020b7ca4
-data_020b7cc0 kind:bss addr:0x020b7cc0
+gHasPostedRequest kind:bss addr:0x020b7cc0
 gHostCount kind:bss addr:0x020b7cc4
 gIsAcceptingEntry kind:bss addr:0x020b7cc8
 gHostList kind:bss addr:0x020b7ccc
@@ -5878,10 +5878,10 @@ gCommuFieldUpper kind:bss addr:0x020b99f4
 gCommuDataManager kind:bss addr:0x020b99f8
 gCommuField kind:bss addr:0x020b99fc
 gCommuThread kind:bss(size=0xc0) addr:0x020b9a00
-data_020b9ac0 kind:bss(size=0x1) addr:0x020b9ac0
+gUnusedCommuByte kind:bss(size=0x1) addr:0x020b9ac0
 gTgid kind:bss addr:0x020b9ac2
-data_020b9ac4 kind:bss(size=0x2) addr:0x020b9ac4
-data_020b9ac8 kind:bss addr:0x020b9ac8
+gUnusedCommuHalfword kind:bss(size=0x2) addr:0x020b9ac4
+gUnusedCommuWord kind:bss addr:0x020b9ac8
 gSharingFailedFrames kind:bss addr:0x020b9acc
 gIsReceived kind:bss addr:0x020b9ad0
 gSendBuffers kind:bss addr:0x020b9b20
@@ -5905,7 +5905,7 @@ gWhIsPictochatSearch kind:bss addr:0x020ba64c
 gWhIndicationCallback kind:bss addr:0x020ba650
 gWhConnectCallback kind:bss addr:0x020ba654
 gWhRandomSeed kind:bss addr:0x020ba658
-data_020ba65c kind:bss addr:0x020ba65c
+gUnusedWhWord kind:bss addr:0x020ba65c
 gWhParentWepKeyFunc kind:bss addr:0x020ba660
 gWhChildWepKeyFunc kind:bss(size=0x4) addr:0x020ba664
 gWhWepKey kind:bss(size=0x14) addr:0x020ba680
@@ -5982,8 +5982,8 @@ sRootList kind:bss(size=0xc) addr:0x020c21e0
 s_VramTransferManager kind:bss(size=0x14) addr:0x020c21ec
 gTexVramManager kind:bss(size=0x1c) addr:0x020c2200
 gPlttVramManager kind:bss(size=0x14) addr:0x020c221c
-data_020c2230 kind:bss(size=0xc) addr:0x020c2230
-data_020c2240 kind:bss(size=0x2400) addr:0x020c2240
+gCellTransferStateManager kind:bss(size=0xc) addr:0x020c2230
+gSndSystemWork kind:bss(size=0x2400) addr:0x020c2240
 sCaptureLock kind:bss addr:0x020c4640
 sAlarmLock kind:bss addr:0x020c4644
 sChannelLock kind:bss(size=0x4) addr:0x020c4648
@@ -5995,12 +5995,12 @@ sStrmListInitialized kind:bss addr:0x020c4f24
 sStrmList kind:bss(size=0xc) addr:0x020c4f28
 sStrmBufferPtrs kind:bss addr:0x020c4f34
 sStrmChannel kind:bss(size=0x80) addr:0x020c4f74
-data_020c4ff4 kind:bss addr:0x020c4ff4
-data_020c4ffc kind:bss addr:0x020c4ffc
-data_020c503c kind:bss(size=0x5b4) addr:0x020c503c
+sCaptureClearedWord kind:bss addr:0x020c4ff4
+gCaptureMessageQueue kind:bss addr:0x020c4ffc
+gCaptureWork kind:bss(size=0x5b4) addr:0x020c503c
 sCurrent kind:bss(size=0x4) addr:0x020c55f0
 sWaveArcHeader kind:bss(size=0x3c) addr:0x020c55f4
-data_020c5630 kind:bss addr:0x020c5630
+gStreamWork kind:bss addr:0x020c5630
 sFreeCommandList kind:bss addr:0x020c563c
 sDecodeMutex kind:bss addr:0x020c5648
 sCommandPool kind:bss addr:0x020c5660
@@ -6011,11 +6011,11 @@ gSavedDispMode kind:bss addr:0x020c64a0
 gVramLockId kind:bss(size=0x2) addr:0x020c64a2
 gVramBankMasks kind:bss(size=0x1a) addr:0x020c64a4
 gSubBgExtPaletteLoadBankMask kind:bss(size=0x1c) addr:0x020c64c0
-data_020c64dc kind:bss(size=0x20) addr:0x020c64dc
+gTexLoadState kind:bss(size=0x20) addr:0x020c64dc
 OSi_IrqCallbackInfo kind:bss(size=0x60) addr:0x020c64fc
 v1$43 kind:bss(size=0x4) addr:0x020c655c local
-data_020c6560 kind:bss addr:0x020c6560
-data_020c656c kind:bss addr:0x020c656c
+gThreadSystem kind:bss addr:0x020c6560
+OSi_IsThreadInitialized kind:bss addr:0x020c656c
 OSi_ThreadInfo kind:bss addr:0x020c6584
 sArenaState kind:bss(size=0x8) addr:0x020c67dc
 sExceptionState kind:bss(size=0xc) addr:0x020c67e4
@@ -6052,19 +6052,19 @@ pxiCallback kind:bss(size=0x80) addr:0x020c8468
 arc_list kind:bss addr:0x020c84e8
 current_dir_pos kind:bss(size=0xc) addr:0x020c84ec
 is_init kind:bss(size=0x4) addr:0x020c84f8
-data_020c84fc kind:bss(size=0x18) addr:0x020c84fc
+gFsRomWork kind:bss(size=0x18) addr:0x020c84fc
 fsi_arc_rom kind:bss(size=0x5c) addr:0x020c8514
 gTouchPanelState kind:bss(size=0x3c) addr:0x020c8570
 gPowerCommand kind:bss(size=0x2c) addr:0x020c85ac
 gClockRequest kind:bss(size=0x30) addr:0x020c85d8
-data_020c8608 kind:bss(size=0x4) addr:0x020c8608
+gIsPatternRecognitionInitialized kind:bss(size=0x4) addr:0x020c8608
 gCardEnabled kind:bss(size=0x4) addr:0x020c8620
 gRequestBlock kind:bss addr:0x020c8640
 gAccessState kind:bss addr:0x020c86a0
 gCardThreadStack kind:bss(size=0x400) addr:0x020c88c0
 gRomBaseOffset kind:bss addr:0x020c8cc0
 gRomReadState kind:bss(size=0x220) addr:0x020c8ce0
-data_020c8f00 kind:bss(size=0x8) addr:0x020c8f00
+gCardPullout kind:bss(size=0x8) addr:0x020c8f00
 wmInitialized kind:bss addr:0x020c8f20
 bufMsgQ kind:bss addr:0x020c8f28
 gWirelessRequestSlots kind:bss addr:0x020c8f48
@@ -6073,7 +6073,7 @@ gWirelessRequestBuffers kind:bss(size=0xa00) addr:0x020c8fc0
 tmpUserGameInfoBuf kind:bss(size=0x80) addr:0x020c99c0
 gNextSendBlockSetMask kind:bss(size=0x4) addr:0x020c9a40
 gNextSeqNoFixed kind:bss(size=0x1) addr:0x020c9a44
-data_020c9a60 kind:bss(size=0x2c) addr:0x020c9a60
+mbss kind:bss(size=0x2c) addr:0x020c9a60
 gGameInfoBlock kind:bss addr:0x020c9aa0
 data_020c9b10 kind:bss(size=0x59f0) addr:0x020c9b10
 gWirelessDmaNo kind:bss(size=0x2) addr:0x020cf500 local
@@ -6082,23 +6082,23 @@ gWirelessWork kind:bss addr:0x020cf508 local
 mbc kind:bss(size=0x4) addr:0x020cf50c
 gScanParams kind:bss(size=0x20) addr:0x020cf520 local
 mbi_task_work kind:bss(size=0x4) addr:0x020cf540
-data_020cf544 kind:bss(size=0x14) addr:0x020cf544
+gPieceState kind:bss(size=0x14) addr:0x020cf544
 gCtrdgEnabled kind:bss addr:0x020cf558
 gCartridgeWork kind:bss(size=0x4) addr:0x020cf55c
 isInitialized$142 kind:bss addr:0x020cf560 local
 sCtrdgWork kind:bss(size=0x18) addr:0x020cf564 local
 gCartridgeHeaderCopy kind:bss addr:0x020cf580
-data_020cf640 kind:bss(size=0xe8) addr:0x020cf640
-data_020cf728 kind:bss addr:0x020cf728
-data_020cf750 kind:bss(size=0x400) addr:0x020cf750
-data_020cfb50 kind:bss addr:0x020cfb50
+gCtrdgTaskWork kind:bss(size=0xe8) addr:0x020cf640
+gCtrdgGlobal kind:bss addr:0x020cf728
+gCtrdgThreadStack kind:bss(size=0x400) addr:0x020cf750
+gExitState kind:bss addr:0x020cfb50
 gExitFunctions kind:bss(size=0x100) addr:0x020cfb60
 gLockOwnerThreadIds kind:bss addr:0x020cfc60
 gLockHoldCounts kind:bss addr:0x020cfc84
 gLockMutexes kind:bss(size=0xd8) addr:0x020cfca8
-data_020cfd80 kind:bss addr:0x020cfd80
-data_020cfe80 kind:bss addr:0x020cfe80
-data_020cff80 kind:bss(size=0x100) addr:0x020cff80
+gStderrBuffer kind:bss addr:0x020cfd80
+gStdoutBuffer kind:bss addr:0x020cfe80
+gStdinBuffer kind:bss(size=0x100) addr:0x020cff80
 gLibErrorCode kind:bss(size=0x4) addr:0x020d0080
-data_020d0084 kind:bss(size=0x1c) addr:0x020d0084
+gSignalHandlers kind:bss(size=0x1c) addr:0x020d0084
 gGlobalDestructorChain kind:bss(size=0x4) addr:0x020d00a0

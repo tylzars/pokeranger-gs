@@ -30,7 +30,7 @@ void ProcessHttpsRecord(HttpsState *httpsState, u8 *recordArg) {
     s32 messageLength;
 
     if (httpsState->mSetupState == 9) {
-        data_ov004_022f2cbc(record);
+        CPSiFree(record);
         return;
     }
     length = ((record[3] << 8) + record[4]) + 5;
@@ -38,7 +38,7 @@ void ProcessHttpsRecord(HttpsState *httpsState, u8 *recordArg) {
     if (((u8) (httpsState->mSetupState + 0xf9) <= 1 && recordType != 0x15) || (recordType == 0x15 && length > 7)) {
         length = XorReceivedRecordWithKeyStreamAndCheckDigest(httpsState, record);
         if (httpsState->mSetupState == 9) {
-            data_ov004_022f2cbc(record);
+            CPSiFree(record);
             return;
         }
     }
@@ -110,7 +110,7 @@ void ProcessHttpsRecord(HttpsState *httpsState, u8 *recordArg) {
             httpsState->mSetupState = 9;
             break;
     }
-    data_ov004_022f2cbc(record);
+    CPSiFree(record);
 }
 
 u8 ReadHttpsRecordAndSetState(CPSSoc *connection) {
@@ -130,7 +130,7 @@ u8 ReadHttpsRecordAndSetState(CPSSoc *connection) {
         if (httpsState->mReceivesOfferRecord != 0 && httpsState->mSetupState == 0) {
             length = header[1];
             CPSi_SocConsumeRaw(2, connection);
-            record = data_ov004_022f2c90(length);
+            record = CPSiAlloc(length);
             if (record == NULL) {
                 httpsState->mSetupState = 9;
                 return httpsState->mSetupState;
@@ -141,7 +141,7 @@ u8 ReadHttpsRecordAndSetState(CPSSoc *connection) {
                 httpsState->mSetupState = 9;
             }
             UpdateMessageHashes(httpsState, record, length);
-            data_ov004_022f2cbc(record);
+            CPSiFree(record);
         } else {
             httpsState->mSetupState = 9;
         }
@@ -151,13 +151,13 @@ u8 ReadHttpsRecordAndSetState(CPSSoc *connection) {
             httpsState->mSetupState = 9;
             return httpsState->mSetupState;
         }
-        record = data_ov004_022f2c90(length);
+        record = CPSiAlloc(length);
         if (record == NULL) {
             httpsState->mSetupState = 9;
             return httpsState->mSetupState;
         }
         if (ReadExactReceivedBytes(record, length, connection) != 0) {
-            data_ov004_022f2cbc(record);
+            CPSiFree(record);
             httpsState->mSetupState = 9;
             return httpsState->mSetupState;
         }
@@ -180,7 +180,7 @@ void FillNonzeroRandomBytes(u8 *out, s32 count) {
     u32 sum;
 
     if (gRandomByteStateMixed == 0) {
-        randomWord = MATH_Rand32(&data_ov004_022f2ce4, 0);
+        randomWord = MATH_Rand32(&CPSiRand32ctx, 0);
         MixBytesIntoRandomState(&randomWord, 4);
     }
     digestIndex = 0x14;

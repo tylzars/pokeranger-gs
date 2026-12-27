@@ -12,7 +12,7 @@ void WaitSessionConnection(void);
 void WaitSessionDisconnection(void);
 void UpdateSessionStart(void);
 s32 GetSessionMode(void);
-s32 func_ov027_020d2cc8(void);
+s32 GetSessionUserGameInfoByte(void);
 
 #ifdef __cplusplus
 }

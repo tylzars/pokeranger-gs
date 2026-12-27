@@ -6,11 +6,11 @@ s32 WhStartParentMp(void) {
     struct WirelessHelperWork *v1;
     s32 v2;
 
-    if ((u32) (data_ov027_020eacb4.mWork->mSysState - 4) <= 2) {
+    if ((u32) (gWirelessHelperGlobals.mWork->mSysState - 4) <= 2) {
         return 1;
     }
     WhSetSysState(4);
-    v1 = data_ov027_020eacb4.mWork;
+    v1 = gWirelessHelperGlobals.mWork;
     v2 = WM_StartMP(WhStartParentMpCallback, (u32) v1->mReceiveBuffer, (u16) v1->mReceiveBufferSize, (u32) v1->mSendBuffer,
                     (u16) v1->mSendBufferSize, 1);
     if (v2 == 2) {
@@ -28,8 +28,8 @@ void WhStartParentMpCallback(struct WirelessMessage *message) {
     }
     switch (message->mState) {
         case 0xa:
-            if (data_ov027_020eacb4.mWork->mConnectMode == 2 && data_ov027_020eacb4.mWork->mSysState != 4 &&
-                data_ov027_020eacb4.mWork->mSysState == 6) {
+            if (gWirelessHelperGlobals.mWork->mConnectMode == 2 && gWirelessHelperGlobals.mWork->mSysState != 4 &&
+                gWirelessHelperGlobals.mWork->mSysState == 6) {
                 return;
             }
             WhSetSysState(4);

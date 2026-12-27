@@ -16,7 +16,7 @@ BOOL DWCi_BM_SetWiFiInfo(const DWCWiFiInfo *info, u8 *work) {
     s32 i;
     u32 address;
 
-    address = data_ov004_022ef41c.mAddress;
+    address = gNvramState.mAddress;
     DWCi_BACKUPlConvWifiInfo(info);
     MATHi_CRC16InitTableRev(work + 0x200, 0xa001);
     for (i = 0; i < 2; i++) {
@@ -38,12 +38,12 @@ s32 ReadNvramEntriesOffset(struct NvramPages *pages) {
     if (readNvram(0x20, 0x20, pages) == 0) {
         return 0;
     }
-    data_ov004_022ef41c.mAddress = (*(u16 *) pages << 3) - 0x400;
+    gNvramState.mAddress = (*(u16 *) pages << 3) - 0x400;
     return 1;
 }
 
 BOOL ReadNvramEntries(void *buffer) {
-    return readNvram(data_ov004_022ef41c.mAddress, 0x400, buffer) != FALSE;
+    return readNvram(gNvramState.mAddress, 0x400, buffer) != FALSE;
 }
 
 s32 WriteFlaggedNvramEntries(s32 data, s32 *flags, s32 verifyBuffer) {
@@ -51,7 +51,7 @@ s32 WriteFlaggedNvramEntries(s32 data, s32 *flags, s32 verifyBuffer) {
     s32 v2;
     s32 v1;
 
-    v1 = data_ov004_022ef41c.mAddress;
+    v1 = gNvramState.mAddress;
     v2 = data;
     v3 = 0;
     do {
@@ -72,7 +72,7 @@ s32 WriteNvramEntriesWithCrc16(struct NvramPages *pages) {
     u32 v1;
     u8 *p;
 
-    v1 = (data_ov004_022ef41c).mAddress;
+    v1 = (gNvramState).mAddress;
     p = (u8 *) pages;
     for (i = 0; i < 4; i++) {
         pages->mPages[i].mCrc = MATH_CalcCRC16(pages->mCrcTable, p, 0xfe);

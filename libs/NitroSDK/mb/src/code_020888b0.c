@@ -21,9 +21,9 @@
 #include "multiboot_file_register.h"
 
 const u32 MBi_defaultLoadSegList[3] = {2, 0, 1};
-const SegmentRange data_020a1954[3] = {{0x4000, 0x1000}, {0x7000, 0x1000}, {0, 0}};
+const SegmentRange mbi_seg_header_default[3] = {{0x4000, 0x1000}, {0x7000, 0x1000}, {0, 0}};
 
-const SegmentRange *data_020a9b5c = data_020a1954;
+const SegmentRange *mbi_seg_header = mbi_seg_header_default;
 
 u8 gSegmentRomArchiveName[4] = "rom";
 
@@ -47,14 +47,14 @@ BOOL MB_ReadSegment(FSFile *file, SegmentBuffer *buffer, u32 bufferSize) {
             if (FS_ReadFile(file, buffer, 0x160) < 0x160) {
                 n = 0;
             }
-            c = buffer->mUnk_080;
+            c = buffer->mRomSize;
             if (c == 0) {
                 c = 0x1000000;
             }
         } else {
             const SegmentBuffer *w = (const SegmentBuffer *) 0x027ffe00;
 
-            c = w->mUnk_080;
+            c = w->mRomSize;
             if (c == 0) {
                 c = 0x1000000;
             }
@@ -64,7 +64,7 @@ BOOL MB_ReadSegment(FSFile *file, SegmentBuffer *buffer, u32 bufferSize) {
             file = &f;
             b = f.mPosition - f.mProp.w.mUnk_04;
             MI_CpuCopy8(w, buffer, 0x160);
-            buffer->mUnk_060 |= 0x406000;
+            buffer->mRomCtrl |= 0x406000;
         }
         if (n < 0x88) {
             n = 0;
@@ -101,8 +101,8 @@ BOOL MB_ReadSegment(FSFile *file, SegmentBuffer *buffer, u32 bufferSize) {
         } else {
             m = p;
             m[0] = 0;
-            m[1] = buffer->mUnk_020 + (b + file->mProp.w.mUnk_04);
-            m[2] = buffer->mUnk_030 + (b + file->mProp.w.mUnk_04);
+            m[1] = buffer->mMainRomOffset + (b + file->mProp.w.mUnk_04);
+            m[2] = buffer->mSubRomOffset + (b + file->mProp.w.mUnk_04);
             p += 16;
             n -= 16;
         }
@@ -143,11 +143,11 @@ BOOL MB_ReadSegment(FSFile *file, SegmentBuffer *buffer, u32 bufferSize) {
             FS_CloseFile(&f);
             if (r) {
                 u32 h[4];
-                const SegmentRange *q = data_020a9b5c;
+                const SegmentRange *q = mbi_seg_header;
 
-                h[0] = buffer->mUnk_020;
-                h[1] = buffer->mMainRamRange[0] - buffer->mUnk_020;
-                h[2] = (u32) t->mList[1].mPtr - buffer->mUnk_020;
+                h[0] = buffer->mMainRomOffset;
+                h[1] = buffer->mMainRamRange[0] - buffer->mMainRomOffset;
+                h[2] = (u32) t->mList[1].mPtr - buffer->mMainRomOffset;
                 h[3] = bufferSize;
                 MBi_ReadSegmentHeader(h, 0x4000, 0x8000, 1);
                 for (; q->mSize != 0; q++) {

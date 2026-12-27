@@ -1,7 +1,7 @@
 #include "code_0208c0d0.h"
 #include "code_02079d64.h"
 
-extern struct PieceState data_020cf544;
+extern struct PieceState gPieceState;
 
 u8 *MBi_SetRecvBufferFromChild(u8 *bytes, struct ChildMessage *message, u32 child) {
     u8 *result;
@@ -10,13 +10,13 @@ u8 *MBi_SetRecvBufferFromChild(u8 *bytes, struct ChildMessage *message, u32 chil
     switch (message->mKind) {
         case 7:
             if (IsGetAllRequestData(child) != 0) {
-                return data_020cf544.mPieceBuffer->mDataBuf + (child - 1) * 32;
+                return gPieceState.mPieceBuffer->mDataBuf + (child - 1) * 32;
             }
             message->mUnk_02_b = bytes[1];
-            if (message->mUnk_02_b > data_020cf544.mPieceCount) {
+            if (message->mUnk_02_b > gPieceState.mPieceCount) {
                 return 0;
             }
-            MI_CpuCopy8(bytes + 2, message->mPieceData, data_020cf544.mPieceSize);
+            MI_CpuCopy8(bytes + 2, message->mPieceData, gPieceState.mPieceSize);
             result = MBi_ReceiveRequestDataPiece(message, child);
             break;
         case 8:
@@ -28,8 +28,8 @@ u8 *MBi_SetRecvBufferFromChild(u8 *bytes, struct ChildMessage *message, u32 chil
             result = bytes + 3;
             message->mPieceRequest = bytes[1];
             message->mPieceRequest = message->mPieceRequest | ((bytes[2] << 8) & 0xff00);
-            MI_CpuCopy8(result, message->mData, data_020cf544.mPieceSize);
-            result += data_020cf544.mPieceSize;
+            MI_CpuCopy8(result, message->mData, gPieceState.mPieceSize);
+            result += gPieceState.mPieceSize;
             break;
         default:
             return 0;
@@ -41,19 +41,20 @@ u8 *MBi_ReceiveRequestDataPiece(struct ChildMessage *message, s32 child) {
     u8 pieceIndex;
     s32 childIndex;
 
-    if (data_020cf544.mPieceBuffer == 0) {
+    if (gPieceState.mPieceBuffer == 0) {
         return 0;
     }
     pieceIndex = message->mUnk_02_b;
-    if (pieceIndex > data_020cf544.mPieceCount) {
+    if (pieceIndex > gPieceState.mPieceCount) {
         return 0;
     }
     childIndex = child - 1;
-    MI_CpuCopy8(message->mPieceData, data_020cf544.mPieceBuffer->mDataBuf + childIndex * 32 + pieceIndex * data_020cf544.mPieceSize,
-                data_020cf544.mPieceSize);
-    data_020cf544.mPieceBuffer->mDataBmp[childIndex] |= 1 << pieceIndex;
+    MI_CpuCopy8(message->mPieceData,
+                gPieceState.mPieceBuffer->mDataBuf + childIndex * 32 + pieceIndex * gPieceState.mPieceSize,
+                gPieceState.mPieceSize);
+    gPieceState.mPieceBuffer->mDataBmp[childIndex] |= 1 << pieceIndex;
     if (IsGetAllRequestData(child) != 0) {
-        return data_020cf544.mPieceBuffer->mDataBuf + childIndex * 32;
+        return gPieceState.mPieceBuffer->mDataBuf + childIndex * 32;
     }
     return 0;
 }
@@ -66,8 +67,8 @@ s32 IsGetAllRequestData(s32 child) {
 
     {
         u16 i;
-        for (i = 0; i < data_020cf544.mPieceCount; i++) {
-            if ((data_020cf544.mPieceBuffer->mDataBmp[child - 1] & (1 << i)) == 0) {
+        for (i = 0; i < gPieceState.mPieceCount; i++) {
+            if ((gPieceState.mPieceBuffer->mDataBmp[child - 1] & (1 << i)) == 0) {
                 return 0;
             }
         }

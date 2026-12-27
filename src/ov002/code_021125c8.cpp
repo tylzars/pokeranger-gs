@@ -42,10 +42,10 @@
 
 CCommuFieldAuthoringEventState gCommuFieldAuthoringEventState;
 
-s32 data_ov002_0212cc64[2];
+s32 gUnusedCommuActorLoadCount[2];
 
 // Follows gCommuFieldAuthoringEventState: the rest of its script stack.
-u32 data_ov002_0212ccf8[0x7f];
+u32 gCommuScriptStackRest[0x7f];
 
 void CCommuFieldAuthoringEventState::Enter(CFieldContext *contextArg) {
     CFieldContext *context = contextArg;
@@ -120,8 +120,8 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
                 }
             }
             commuContext->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
-            data_ov002_0212cc64[0] = 0;
-            data_ov002_0212cc64[1] = 0;
+            gUnusedCommuActorLoadCount[0] = 0;
+            gUnusedCommuActorLoadCount[1] = 0;
             struct ScriptBlock *block = commuContext->mQuestScript.GetScriptBlock();
             if ((block == NULL || !mScriptRunner.StartNamedFunction(block, commuContext->GetScriptFunction())) &&
                 gScreenFaders.GetBrightness(0)) {

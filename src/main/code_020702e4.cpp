@@ -155,7 +155,7 @@ void ExecLoadCommand(LoadCommand *command) {
                 u32 end = offset + samples;
                 if (player->mSampleFormat == 2) {
                     OS_LockMutex(&sDecodeMutex);
-                    output = data_020c5630.mDecodeBuffer;
+                    output = gStreamWork.mDecodeBuffer;
                 }
                 readCount = player->mReadFunc(player, output, readSize, filePos + i * blockSize);
                 if (readCount != readSize) {
@@ -169,7 +169,7 @@ void ExecLoadCommand(LoadCommand *command) {
                     break;
                 }
                 if (player->mSampleFormat == 2) {
-                    u8 *decodeBuffer = data_020c5630.mDecodeBuffer;
+                    u8 *decodeBuffer = gStreamWork.mDecodeBuffer;
                     u8 *input = decodeBuffer;
                     u32 sample;
                     if (offset == 0) {

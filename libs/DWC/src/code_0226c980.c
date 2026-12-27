@@ -6,6 +6,6 @@
 s32 DWCi_AC_GetPhase(void) {
     ACHOLD *v1;
 
-    v1 = data_ov004_022ef340.mHold;
+    v1 = gAutoConnectMemoryBlocks.mHold;
     return v1 ? v1->mPhase : 0;
 }

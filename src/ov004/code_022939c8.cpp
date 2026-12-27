@@ -23,28 +23,29 @@
 
 WhPrintFunction gWhPrintFunction;
 
-char data_ov004_022b2960[] = "DWCi_MOV_WH_SYSSTATE_BUSY";
-char data_ov004_022b2928[] = "DWCi_MOV_WH_SYSSTATE_STOP";
-char data_ov004_022b2944[] = "DWCi_MOV_WH_SYSSTATE_IDLE";
-char data_ov004_022b297c[] = "DWCi_MOV_WH_SYSSTATE_ERROR";
-char data_ov004_022b2998[] = "DWCi_MOV_WH_SYSSTATE_SCANNING";
-char data_ov004_022b29b8[] = "DWCi_MOV_WH_SYSSTATE_CONNECTED";
-char data_ov004_022b29d8[] = "DWCi_MOV_WH_SYSSTATE_KEYSHARING";
-char data_ov004_022b29f8[] = "DWCi_MOV_WH_SYSSTATE_DATASHARING";
-char data_ov004_022b2a1c[] = "DWCi_MOV_WH_SYSSTATE_CONNECT_FAIL";
-char data_ov004_022b2a40[] = "DWCi_MOV_WH_SYSSTATE_MEASURECHANNEL";
+char gWhStateNameBusy[] = "DWCi_MOV_WH_SYSSTATE_BUSY";
+char gWhStateNameStop[] = "DWCi_MOV_WH_SYSSTATE_STOP";
+char gWhStateNameIdle[] = "DWCi_MOV_WH_SYSSTATE_IDLE";
+char gWhStateNameError[] = "DWCi_MOV_WH_SYSSTATE_ERROR";
+char gWhStateNameScanning[] = "DWCi_MOV_WH_SYSSTATE_SCANNING";
+char gWhStateNameConnected[] = "DWCi_MOV_WH_SYSSTATE_CONNECTED";
+char gWhStateNameKeySharing[] = "DWCi_MOV_WH_SYSSTATE_KEYSHARING";
+char gWhStateNameDataSharing[] = "DWCi_MOV_WH_SYSSTATE_DATASHARING";
+char gWhStateNameConnectFail[] = "DWCi_MOV_WH_SYSSTATE_CONNECT_FAIL";
+char gWhStateNameMeasureChannel[] = "DWCi_MOV_WH_SYSSTATE_MEASURECHANNEL";
 
 const char *gWhStateNames[10] = {
-    data_ov004_022b2928, data_ov004_022b2944, data_ov004_022b2998, data_ov004_022b2960, data_ov004_022b29b8,
-    data_ov004_022b29f8, data_ov004_022b29d8, data_ov004_022b2a40, data_ov004_022b2a1c, data_ov004_022b297c,
+    gWhStateNameStop,        gWhStateNameIdle,        gWhStateNameScanning,   gWhStateNameBusy,
+    gWhStateNameConnected,   gWhStateNameDataSharing, gWhStateNameKeySharing, gWhStateNameMeasureChannel,
+    gWhStateNameConnectFail, gWhStateNameError,
 };
 
 void InitWhWork(struct WhWork *work) {
     gWhMovWork = work;
     work->mState = WH_STATE_STOP;
-    gWhMovWork->mUnk_13a8 = 0;
+    gWhMovWork->mUnused13a8 = 0;
     gWhMovWork->mWepKeyCallback = NULL;
-    gWhMovWork->mUnk_13b0 = 0;
+    gWhMovWork->mUnused13b0 = 0;
 }
 
 void SetWhState(u32 newState) {
@@ -145,7 +146,7 @@ BOOL StartWhParent(void) {
         SetWhErrorCode(result);
         return FALSE;
     }
-    gWhMovWork->mUnk_50 = 0;
+    gWhMovWork->mAid = 0;
     gWhMovWork->mConnectedMask = 1;
     return TRUE;
 }
@@ -621,13 +622,13 @@ s32 PickWhChannel(s32 channelMask) {
     return 0;
 }
 
-enum Unk02294664 { UNK02294664_0, UNK02294664_1 };
+enum WhInitResult { UNK02294664_0, UNK02294664_1 };
 
 BOOL ClearWhAndInitialize(void) {
     gWhMovWork->mReceiveBufferSize = 0;
     gWhMovWork->mSendBufferSize = 0;
-    gWhMovWork->mUnk_48 = 0;
-    gWhMovWork->mUnk_50 = 0;
+    gWhMovWork->mUnused48 = 0;
+    gWhMovWork->mAid = 0;
     gWhMovWork->mConnectedMask = 1;
     gWhMovWork->mErrorCode = 0;
     gWhMovWork->mParentParameter.mUserGameInfo = NULL;

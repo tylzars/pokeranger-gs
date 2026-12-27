@@ -455,26 +455,26 @@ BOOL ReadDownloadFileList(struct HttpResponse *response, struct DownloadRequest 
                             if ((u32) GetBase64DecodedSize(number) > 0x66) {
                                 goto done;
                             }
-                            DecodeDownloadBase64(file->mUnk_22, body + start, number);
-                            file->mUnk_86 = 0;
+                            DecodeDownloadBase64(file->mExplain, body + start, number);
+                            file->mExplainTerminator = 0;
                             break;
                         case 2:
                             if ((u32) (pos - start) > 10) {
                                 goto done;
                             }
-                            CopyDownloadData(file->mUnk_88, body + start, pos - start);
+                            CopyDownloadData(file->mParam1, body + start, pos - start);
                             break;
                         case 3:
                             if ((u32) (pos - start) > 10) {
                                 goto done;
                             }
-                            CopyDownloadData(file->mUnk_93, body + start, pos - start);
+                            CopyDownloadData(file->mParam2, body + start, pos - start);
                             break;
                         case 4:
                             if ((u32) (pos - start) > 10) {
                                 goto done;
                             }
-                            CopyDownloadData(file->mUnk_9e, body + start, pos - start);
+                            CopyDownloadData(file->mParam3, body + start, pos - start);
                             break;
                         case 5:
                             number = pos - start;

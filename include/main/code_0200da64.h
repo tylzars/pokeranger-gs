@@ -120,4 +120,4 @@ extern struct SceneCallbacks gSceneCallbacks;
 
 void OnVBlank(void);
 void WorkerVramTransferLoop(void);
-extern struct Unk02009dfc data_020aa7b0;
+extern struct Unk02009dfc gUnusedSceneState;

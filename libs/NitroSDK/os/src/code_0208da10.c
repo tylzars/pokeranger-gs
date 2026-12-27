@@ -13,23 +13,23 @@ s32 _Z9ExitBySwii();
 
 void (*volatile gExitFunctions[64])(void);
 
-struct ExitState data_020cfb50;
+struct ExitState gExitState;
 
 void abort(void) {
     raise(1);
-    data_020cfb50.mAborted = 1;
+    gExitState.mAborted = 1;
     exit(1);
 }
 
 void exit(s32 status) {
     void (*exitHook)(void);
 
-    if (data_020cfb50.mAborted == 0) {
+    if (gExitState.mAborted == 0) {
         RunListNodeCallbacks();
-        exitHook = data_020cfb50.mExitCallback;
+        exitHook = gExitState.mExitCallback;
         if (exitHook != 0) {
             exitHook();
-            data_020cfb50.mExitCallback = 0;
+            gExitState.mExitCallback = 0;
         }
     }
     ExitTail(status);
@@ -54,10 +54,10 @@ void ExitTail(s32 status) {
         gLockOwnerThreadIds[0] = OSi_ThreadInfo.mCurrentThread->mId;
         gLockHoldCounts[0] = 1;
     }
-    while (data_020cfb50.mExitFunctionCount > 0) {
-        index = data_020cfb50.mExitFunctionCount - 1;
+    while (gExitState.mExitFunctionCount > 0) {
+        index = gExitState.mExitFunctionCount - 1;
         atexitFunc = gExitFunctions[index];
-        data_020cfb50.mExitFunctionCount = index;
+        gExitState.mExitFunctionCount = index;
         atexitFunc();
     }
     heldCount = gLockHoldCounts;
@@ -66,10 +66,10 @@ void ExitTail(s32 status) {
     if (remaining == 0) {
         OS_UnlockMutex(gLockMutexes);
     }
-    finalHook = data_020cfb50.mExitTailCallback;
+    finalHook = gExitState.mExitTailCallback;
     if (finalHook != 0) {
         finalHook();
-        data_020cfb50.mExitTailCallback = 0;
+        gExitState.mExitTailCallback = 0;
     }
     _Z9ExitBySwii(fflush(0));
 }

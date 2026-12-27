@@ -18,7 +18,7 @@ static u8 sModulus[256] = {
 
 static u8 sExponent[3] = {0x01, 0x00, 0x01};
 
-struct CPSCaInfo data_ov004_022b1260 = {
+struct CPSCaInfo gVeriSignClass3G3CaInfo = {
     "US, VeriSign, Inc., VeriSign Trust Network, (c) 1999 VeriSign, Inc. - For authorized use only, VeriSign Class 3 "
     "Public Primary Certification Authority - G3",
     sizeof(sModulus), sModulus, sizeof(sExponent), sExponent};

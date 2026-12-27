@@ -16,12 +16,13 @@ void MeasureChannelCallback(struct WirelessMessage *message) {
     }
     v2 = message->mBusyRatio;
     v1 = message->mReplyState;
-    p = &data_ov027_020eacb4.mWork->mLowestBusyRatio;
-    if (data_ov027_020eacb4.mWork->mLowestBusyRatio > v2) {
+    p = &gWirelessHelperGlobals.mWork->mLowestBusyRatio;
+    if (gWirelessHelperGlobals.mWork->mLowestBusyRatio > v2) {
         *p = v2;
-        data_ov027_020eacb4.mWork->mLowestBusyChannelMask = 1 << (v1 - 1);
-    } else if (data_ov027_020eacb4.mWork->mLowestBusyRatio == v2) {
-        data_ov027_020eacb4.mWork->mLowestBusyChannelMask = data_ov027_020eacb4.mWork->mLowestBusyChannelMask | (1 << (v1 - 1));
+        gWirelessHelperGlobals.mWork->mLowestBusyChannelMask = 1 << (v1 - 1);
+    } else if (gWirelessHelperGlobals.mWork->mLowestBusyRatio == v2) {
+        gWirelessHelperGlobals.mWork->mLowestBusyChannelMask =
+            gWirelessHelperGlobals.mWork->mLowestBusyChannelMask | (1 << (v1 - 1));
     }
     v7 = MeasureNextChannel((u16) (v1 + 1));
     if (v7 == 0x18) {

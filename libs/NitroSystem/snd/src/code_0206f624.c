@@ -137,8 +137,9 @@ void NNSi_SndArcStrmMain(void) {
             continue;
         }
         NNSi_SndFaderUpdate(&player->mFader);
-        volume = data_020a0ebc[player->mInitVolume];
-        volume = data_020a0ebc[player->mVolume] + (data_020a0ebc[NNSi_SndFaderGet(&player->mFader) >> 8] - -volume);
+        volume = gVolumeDecibelTable[player->mInitVolume];
+        volume = gVolumeDecibelTable[player->mVolume] +
+                 (gVolumeDecibelTable[NNSi_SndFaderGet(&player->mFader) >> 8] - -volume);
         if (volume != player->mAppliedVolume) {
             NNS_SndStrmSetVolume(&player->mStream, volume);
             player->mAppliedVolume = volume;
@@ -278,8 +279,8 @@ void StopStrmPlayer(NNSSndStrmPlayer *player, s32 fadeSteps) {
 
 void ForceStopStrm_(NNSSndStrmPlayer *player) {
     OS_LockMutex(&sStrmThread.mLoadMutex);
-    if (data_020c5630.mPrepareThread != 0) {
-        OS_LockMutex(&data_020c5630.mPrepareThread->mLoadMutex);
+    if (gStreamWork.mPrepareThread != 0) {
+        OS_LockMutex(&gStreamWork.mPrepareThread->mLoadMutex);
     }
     if (player->mPlayFlag) {
         NNS_SndStrmStop(&player->mStream);
@@ -289,8 +290,8 @@ void ForceStopStrm_(NNSSndStrmPlayer *player) {
     }
     ShutdownPlayer_(player);
     OS_UnlockMutex(&sStrmThread.mLoadMutex);
-    if (data_020c5630.mPrepareThread != 0) {
-        OS_UnlockMutex(&data_020c5630.mPrepareThread->mLoadMutex);
+    if (gStreamWork.mPrepareThread != 0) {
+        OS_UnlockMutex(&gStreamWork.mPrepareThread->mLoadMutex);
     }
 }
 
@@ -301,8 +302,8 @@ void ShutdownPlayer_(NNSSndStrmPlayer *player) {
     FreeChannel(player);
     player->mCloseFunc(player);
     RemoveCommandByPlayer(&sStrmThread.mCommandList, player);
-    if (data_020c5630.mPrepareThread != 0) {
-        RemoveCommandByPlayer(&data_020c5630.mPrepareThread->mCommandList, player);
+    if (gStreamWork.mPrepareThread != 0) {
+        RemoveCommandByPlayer(&gStreamWork.mPrepareThread->mCommandList, player);
     }
     FreePlayer(player);
 }

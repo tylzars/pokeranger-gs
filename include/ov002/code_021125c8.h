@@ -117,4 +117,4 @@ public:
     /* 7c */ u8 mScriptStack[0x4];
 };
 
-extern s32 data_ov002_0212cc64[];
+extern s32 gUnusedCommuActorLoadCount[];

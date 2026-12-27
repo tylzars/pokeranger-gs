@@ -34,8 +34,8 @@ void UpdateLinkState(u32 connectedBitmap) {
     UpdateLinkConnectedCount();
     if (WhGetAid() == 0 && GetLinkChildAidBits() == 0) {
         v2 = gLinkState.mWork;
-        if (v2->mUnk_da1_2) {
-            v2->mUnk_da1_0 = 1;
+        if (v2->mBreaksWhenAlone) {
+            v2->mIsLinkBroken = 1;
         }
     }
     v4 = gLinkState.mWork;
@@ -43,8 +43,8 @@ void UpdateLinkState(u32 connectedBitmap) {
         v4->mInitialConnectedBitmap = connectedBitmap;
     }
     v5 = gLinkState.mWork;
-    if (v5->mUnk_da1_1 && v5->mInitialConnectedBitmap > connectedBitmap) {
-        v5->mUnk_da1_0 = 1;
+    if (v5->mBreaksOnPeerLoss && v5->mInitialConnectedBitmap > connectedBitmap) {
+        v5->mIsLinkBroken = 1;
     }
     if (WhGetError() == 0x19) {
         LoopForever(0);
@@ -75,7 +75,7 @@ void UpdateLinkState(u32 connectedBitmap) {
             if (!v15) {
                 break;
             }
-            v15->mUnk_da1_0 = 1;
+            v15->mIsLinkBroken = 1;
             break;
         case 7:
             v9 = WhDecideChannel();

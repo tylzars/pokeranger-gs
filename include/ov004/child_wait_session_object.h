@@ -19,7 +19,7 @@ typedef struct ChildWaitSessionView {
     /* 100 */ ChildWaitSharedEntry mSharedEntries[2];
     /* 188 */ u8 pad_188[0x78];
     /* 200 */ u16 mBlockNumber;
-    /* 202 */ u16 mUnk_202;
+    /* 202 */ u16 mUnused202;
     /* 204 */ u32 mStallCount;
     /* 208 */ u32 mEntryPresent[16];
     /* 248 */ u8 pad_248[0x400];
@@ -34,7 +34,7 @@ typedef struct ChildWaitSessionView {
     /* a94 */ u32 mReplyCount;
     /* a98 */ u32 mMultiBootInitFrames;
     /* a9c */ u32 mEndWaitFrames;
-    /* aa0 */ void *mUnk_aa0[2];
+    /* aa0 */ void *mRecords[2];
     /* aa8 */ u8 mUnk_aa8[4];
     /* aac */ u8 mRequest;
     /* aad */ u8 mUnk_aad[3];

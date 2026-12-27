@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-extern const u32 data_ov004_022acb4c[];
+extern const u32 gWcmChannelOptions[];
 
 #ifdef __cplusplus
 extern "C" {

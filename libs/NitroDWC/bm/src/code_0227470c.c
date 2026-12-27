@@ -20,11 +20,11 @@
 #include "mi_memory.h"
 #include "code_0227443c.h"
 
-extern u8 data_ov004_022ef440[32];
+extern u8 gNvramStatusBuffer[32];
 
 void WaitByLoop(u32 count);
 
-u8 data_ov004_022ef440[32] __attribute__((aligned(32)));
+u8 gNvramStatusBuffer[32] __attribute__((aligned(32)));
 
 static inline BOOL SendNvramReadCommand(u32 address, u32 size, u8 *buffer) {
     if (PXI_SendWordByFifo(4, ((address >> 16) & 0xff) | 0x02002300, 0) < 0) {
@@ -94,11 +94,11 @@ static inline BOOL SendNvramStatusCommand(u8 *buffer) {
 BOOL NVRAMm_ExecuteCommand(u32 nv_state, u32 addr, u16 size, u8 *srcp) {
     BOOL sending = FALSE;
     OSTick startTick;
-    u8 *status = data_ov004_022ef440;
+    u8 *status = gNvramStatusBuffer;
 
     while (TRUE) {
         if (!sending) {
-            data_ov004_022ef41c.mIsDone = 0;
+            gNvramState.mIsDone = 0;
             switch (nv_state) {
                 case 1:
                     sending = SendNvramReadCommand(addr, size, srcp);
@@ -121,9 +121,9 @@ BOOL NVRAMm_ExecuteCommand(u32 nv_state, u32 addr, u16 size, u8 *srcp) {
                     sending = SendNvramCommandWord(0x03002100);
                     break;
             }
-        } else if (data_ov004_022ef41c.mIsDone == 1) {
+        } else if (gNvramState.mIsDone == 1) {
             sending = FALSE;
-            if (data_ov004_022ef41c.mResult == 0) {
+            if (gNvramState.mResult == 0) {
                 switch (nv_state) {
                     case 1:
                         return TRUE;
@@ -235,18 +235,18 @@ BOOL writeDisable(void) {
     return TRUE;
 }
 
-struct NvramState data_ov004_022ef41c;
+struct NvramState gNvramState;
 
 const u8 DWCi_SETTING_NONE[4] = {0, 0, 0, 0};
 u8 gPackedWiFiInfo[14];
 
 u16 Callback_NVRAM(u32 tag, u32 data, u32 err) {
-    data_ov004_022ef41c.mResult = (u8) data;
-    data_ov004_022ef41c.mIsDone = 1;
+    gNvramState.mResult = (u8) data;
+    gNvramState.mIsDone = 1;
     if (err != 0) {
-        data_ov004_022ef41c.mResult = 0xff;
+        gNvramState.mResult = 0xff;
     }
-    return data_ov004_022ef41c.mResult;
+    return gNvramState.mResult;
 }
 
 u8 *DWCi_BACKUPlConvWifiInfo(const DWCWiFiInfo *info) {

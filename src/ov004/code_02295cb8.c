@@ -47,7 +47,7 @@ void *LoadFile(const u8 *path, u32 *outSize, s32 alignment) {
     {
         void *uncompressed = AllocZeroedExpHeapBlock(size, alignment);
 
-        func_02079fa8(fileData, uncompressed);
+        MI_UncompressLZ8(fileData, uncompressed);
         FreeExpHeapBlockAndClearPointer(&fileData);
         return uncompressed;
     }

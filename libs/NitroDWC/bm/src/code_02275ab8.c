@@ -4,7 +4,7 @@
 #include "code_02275b70.h"
 #include "ov004/code_02275b70.h"
 
-struct InetGlobals data_ov004_022ef470;
+struct InetGlobals gInetGlobals;
 
 s32 DWC_Free(s32 name, void *ptr, s32 size) {
     struct AllocHeader *v1;
@@ -13,14 +13,14 @@ s32 DWC_Free(s32 name, void *ptr, s32 size) {
         return name;
     }
     v1 = GetDwcAllocHeader(ptr);
-    return ((s32(*)()) data_ov004_022ef468.mFree)(name, v1, v1->mSize + 0x20);
+    return ((s32(*)()) gMemFuncs.mFree)(name, v1, v1->mSize + 0x20);
 }
 
 s32 MI_CpuFill8();
 s32 SetSslLowThreadPriority();
 
 void DWC_InitInetEx(DWCInetControl *inetCntl, s32 dmaNo, s32 powerMode, s32 sslThreadPriority) {
-    if (data_ov004_022ef470.mInetControl) {
+    if (gInetGlobals.mInetControl) {
         return;
     }
     MI_CpuFill8(inetCntl, 0, sizeof(DWCInetControl));
@@ -28,8 +28,8 @@ void DWC_InitInetEx(DWCInetControl *inetCntl, s32 dmaNo, s32 powerMode, s32 sslT
     inetCntl->mPowerMode = 1;
     inetCntl->mState = 1;
     inetCntl->mOnline = 0;
-    inetCntl->mUnk_0c = 0;
-    inetCntl->mUnk_10 = 0;
-    data_ov004_022ef470.mInetControl = inetCntl;
+    inetCntl->mSkipsUsbApSearch = 0;
+    inetCntl->mUsbApSearchState = 0;
+    gInetGlobals.mInetControl = inetCntl;
     SetSslLowThreadPriority(sslThreadPriority);
 }

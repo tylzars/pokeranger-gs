@@ -29,12 +29,12 @@ struct AutoConnectMemoryBlocks {
 extern "C" {
 #endif
 
-extern struct CHeap data_ov004_022b32b8;
-extern u8 data_ov004_022b3340[];
-extern struct AutoConnectMemoryBlocks data_ov004_022ef340;
+extern struct CHeap gInetHeap;
+extern u8 gInetHeapBuffer[];
+extern struct AutoConnectMemoryBlocks gAutoConnectMemoryBlocks;
 void DWCi_AC_FreeAll(void);
 
-s32 func_ov004_0226c040(void *unused);
+s32 InitDwcAndHeap(void *unused);
 s32 UpdateInetConnect(struct InetConnect *work);
 void *AllocDwcMemory(s32 name, s32 size, s32 align);
 void FreeDwcMemory(s32 a0, void *a1);

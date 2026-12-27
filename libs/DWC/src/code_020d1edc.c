@@ -17,7 +17,7 @@ void CreateShareWork(s32 a0) {
     v1 = AllocMemory(0x3d0, 4);
     gShareWork = v1;
     MI_CpuFill8(v1, 0, 0x3d0);
-    gShareWork->mUnk_20 = 0x32;
+    gShareWork->mUnused20 = 0x32;
     gShareWork->mContext = a0;
     ((s32(*)()) SeedRandomFromClock)(&gShareWork->mRand);
 }

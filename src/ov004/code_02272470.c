@@ -18,106 +18,106 @@
 #include "code_02077ebc.h"
 #include "code_02079d64.h"
 
-char *data_ov004_022b06b4 = "http://conntest.nintendowifi.net/";
+char *gConnectionTestUrl = "http://conntest.nintendowifi.net/";
 
-struct NetcheckGlobals data_ov004_022ef388;
+struct NetcheckGlobals gNetcheckGlobals;
 
 u32 DWC_Netcheck_Create(DWCNetcheckParam *param) {
     void *(*allocFunc)() = param->mAlloc;
 
-    if (data_ov004_022ef388.mNetcheck != NULL) {
+    if (gNetcheckGlobals.mNetcheck != NULL) {
         return 4;
     }
-    data_ov004_022ef388.mNetcheck = allocFunc("ALLOC DWCnetcheck", sizeof(struct DWCNetcheck));
-    if (data_ov004_022ef388.mNetcheck == NULL) {
+    gNetcheckGlobals.mNetcheck = allocFunc("ALLOC DWCnetcheck", sizeof(struct DWCNetcheck));
+    if (gNetcheckGlobals.mNetcheck == NULL) {
         return 4;
     }
-    MI_CpuFill8(data_ov004_022ef388.mNetcheck, 0, sizeof(struct DWCNetcheck));
-    data_ov004_022ef388.mNetcheck->mReturnCode = -99999;
-    data_ov004_022ef388.mNetcheck->mParam = *param;
-    if (data_ov004_022ef388.mHttp != NULL) {
+    MI_CpuFill8(gNetcheckGlobals.mNetcheck, 0, sizeof(struct DWCNetcheck));
+    gNetcheckGlobals.mNetcheck->mReturnCode = -99999;
+    gNetcheckGlobals.mNetcheck->mParam = *param;
+    if (gNetcheckGlobals.mHttp != NULL) {
         return 4;
     }
-    data_ov004_022ef388.mHttp = allocFunc("ALLOC DWChttp", 0x1c14);
-    if (data_ov004_022ef388.mHttp == NULL) {
+    gNetcheckGlobals.mHttp = allocFunc("ALLOC DWChttp", 0x1c14);
+    if (gNetcheckGlobals.mHttp == NULL) {
         return 4;
     }
-    data_ov004_022ef388.mRedirected = 0;
-    OS_InitMutex(&data_ov004_022ef388.mNetcheck->mMutex);
+    gNetcheckGlobals.mRedirected = 0;
+    OS_InitMutex(&gNetcheckGlobals.mNetcheck->mMutex);
     DWCi_Netcheck_StartThread();
     return 0;
 }
 
 void DWC_Netcheck_Destroy(void) {
-    void (*freeFunc)(char *, void *, s32) = data_ov004_022ef388.mNetcheck->mParam.mFree;
+    void (*freeFunc)(char *, void *, s32) = gNetcheckGlobals.mNetcheck->mParam.mFree;
 
-    if (data_ov004_022ef388.mHttp != NULL) {
-        ReleaseHttp(data_ov004_022ef388.mHttp);
-        freeFunc("FREE DWChttp", data_ov004_022ef388.mHttp, 0);
-        data_ov004_022ef388.mHttp = NULL;
+    if (gNetcheckGlobals.mHttp != NULL) {
+        ReleaseHttp(gNetcheckGlobals.mHttp);
+        freeFunc("FREE DWChttp", gNetcheckGlobals.mHttp, 0);
+        gNetcheckGlobals.mHttp = NULL;
     }
     DWC_Auth_Destroy();
-    if (data_ov004_022ef388.mNetcheck == NULL) {
+    if (gNetcheckGlobals.mNetcheck == NULL) {
         return;
     }
-    if (data_ov004_022ef388.mNetcheck->mBody302 != NULL) {
-        freeFunc("FREE DWCnetcheck->body_302", data_ov004_022ef388.mNetcheck->mBody302, 0);
-        data_ov004_022ef388.mNetcheck->mBody302 = NULL;
+    if (gNetcheckGlobals.mNetcheck->mBody302 != NULL) {
+        freeFunc("FREE DWCnetcheck->body_302", gNetcheckGlobals.mNetcheck->mBody302, 0);
+        gNetcheckGlobals.mNetcheck->mBody302 = NULL;
     }
-    if (data_ov004_022ef388.mNetcheck->mBodyWayport != NULL) {
-        freeFunc("FREE DWCnetcheck->body_wayport", data_ov004_022ef388.mNetcheck->mBodyWayport, 0);
-        data_ov004_022ef388.mNetcheck->mBodyWayport = NULL;
+    if (gNetcheckGlobals.mNetcheck->mBodyWayport != NULL) {
+        freeFunc("FREE DWCnetcheck->body_wayport", gNetcheckGlobals.mNetcheck->mBodyWayport, 0);
+        gNetcheckGlobals.mNetcheck->mBodyWayport = NULL;
     }
-    freeFunc("FREE DWCnetcheck", data_ov004_022ef388.mNetcheck, 0);
-    data_ov004_022ef388.mNetcheck = NULL;
+    freeFunc("FREE DWCnetcheck", gNetcheckGlobals.mNetcheck, 0);
+    gNetcheckGlobals.mNetcheck = NULL;
 }
 
 void DWC_Netcheck_Abort(void) {
-    if (data_ov004_022ef388.mNetcheck == NULL) {
+    if (gNetcheckGlobals.mNetcheck == NULL) {
         return;
     }
-    if (data_ov004_022ef388.mHttp != NULL) {
-        DWC_Http_Abort(data_ov004_022ef388.mHttp);
+    if (gNetcheckGlobals.mHttp != NULL) {
+        DWC_Http_Abort(gNetcheckGlobals.mHttp);
     }
     DWC_Auth_Abort();
-    if (data_ov004_022ef388.mNetcheck->mThread.mId != 0) {
-        OS_JoinThread(&data_ov004_022ef388.mNetcheck->mThread);
+    if (gNetcheckGlobals.mNetcheck->mThread.mId != 0) {
+        OS_JoinThread(&gNetcheckGlobals.mNetcheck->mThread);
     }
-    data_ov004_022ef388.mNetcheck->mReturnCode = -7;
+    gNetcheckGlobals.mNetcheck->mReturnCode = -7;
 }
 
 u32 DWC_Netcheck_GetError(void) {
     u32 error;
 
-    OS_LockMutex(&data_ov004_022ef388.mNetcheck->mMutex);
-    error = data_ov004_022ef388.mNetcheck->mError;
-    OS_UnlockMutex(&data_ov004_022ef388.mNetcheck->mMutex);
+    OS_LockMutex(&gNetcheckGlobals.mNetcheck->mMutex);
+    error = gNetcheckGlobals.mNetcheck->mError;
+    OS_UnlockMutex(&gNetcheckGlobals.mNetcheck->mMutex);
     return error;
 }
 
 u32 DWC_Netcheck_GetReturnCode(void) {
-    return data_ov004_022ef388.mNetcheck->mReturnCode;
+    return gNetcheckGlobals.mNetcheck->mReturnCode;
 }
 
 void DWCi_Netcheck_StartThread(void) {
-    if (data_ov004_022ef388.mNetcheck->mThread.mId != 0 &&
-        OS_IsThreadTerminated(&data_ov004_022ef388.mNetcheck->mThread) == 0) {
+    if (gNetcheckGlobals.mNetcheck->mThread.mId != 0 &&
+        OS_IsThreadTerminated(&gNetcheckGlobals.mNetcheck->mThread) == 0) {
         return;
     }
-    OS_CreateThread(&data_ov004_022ef388.mNetcheck->mThread, DWCi_Netcheck_Thread, data_ov004_022ef388.mNetcheck,
-                    data_ov004_022ef388.mNetcheck->mThreadStack + 0x1000, 0x1000, 0x10);
-    OS_WakeupThreadDirect(&data_ov004_022ef388.mNetcheck->mThread);
+    OS_CreateThread(&gNetcheckGlobals.mNetcheck->mThread, DWCi_Netcheck_Thread, gNetcheckGlobals.mNetcheck,
+                    gNetcheckGlobals.mNetcheck->mThreadStack + 0x1000, 0x1000, 0x10);
+    OS_WakeupThreadDirect(&gNetcheckGlobals.mNetcheck->mThread);
 }
 
 static inline void DWCi_Netcheck_Thread_inline(char *url, s32 action, s32 receiveBufferSize,
                                                void *(*allocFunc)(char *, s32), void (*freeFunc)(char *, void *, s32),
                                                u32 timeoutMillis) {
-    data_ov004_022ef388.mHttpParam.mUrl = url;
-    data_ov004_022ef388.mHttpParam.mAction = action;
-    data_ov004_022ef388.mHttpParam.mReceiveBufferSize = receiveBufferSize;
-    data_ov004_022ef388.mHttpParam.mAlloc = allocFunc;
-    data_ov004_022ef388.mHttpParam.mFree = freeFunc;
-    data_ov004_022ef388.mHttpParam.mTimeoutMillis = timeoutMillis;
+    gNetcheckGlobals.mHttpParam.mUrl = url;
+    gNetcheckGlobals.mHttpParam.mAction = action;
+    gNetcheckGlobals.mHttpParam.mReceiveBufferSize = receiveBufferSize;
+    gNetcheckGlobals.mHttpParam.mAlloc = allocFunc;
+    gNetcheckGlobals.mHttpParam.mFree = freeFunc;
+    gNetcheckGlobals.mHttpParam.mTimeoutMillis = timeoutMillis;
 }
 
 static inline void DWCi_Netcheck_Thread_inline2(struct Http *http) {
@@ -127,14 +127,14 @@ static inline void DWCi_Netcheck_Thread_inline2(struct Http *http) {
 }
 
 static inline s32 DWCi_Netcheck_Thread_inline3(char *response) {
-    return DWC_Http_Add_PostBase64Item(data_ov004_022ef388.mHttp, "HotSpotResponse", response, strlen(response));
+    return DWC_Http_Add_PostBase64Item(gNetcheckGlobals.mHttp, "HotSpotResponse", response, strlen(response));
 }
 
 void DWCi_Netcheck_Thread(void *unused) {
     s32 httpStatus;
     char *bodyData;
-    void *(*allocFunc)(char *, s32) = data_ov004_022ef388.mNetcheck->mParam.mAlloc;
-    void (*freeFunc)(char *, void *, s32) = data_ov004_022ef388.mNetcheck->mParam.mFree;
+    void *(*allocFunc)(char *, s32) = gNetcheckGlobals.mNetcheck->mParam.mAlloc;
+    void (*freeFunc)(char *, void *, s32) = gNetcheckGlobals.mNetcheck->mParam.mFree;
     u32 noUserId = 0;
     u32 timeoutMillis = 40000;
     char *body302Tag = "ALLOC DWCnetcheck->body_302";
@@ -159,138 +159,139 @@ void DWCi_Netcheck_Thread(void *unused) {
 
     waitText = bodyData = urlText = NULL;
     for (;;) {
-        DWCi_Netcheck_Thread_inline(data_ov004_022b06b4, 1, 0x1000, allocFunc, freeFunc, timeoutMillis / 2);
-        data_ov004_022ef388.mNetcheck->mReturnCode = -2;
-        if (DWC_Http_Create(data_ov004_022ef388.mHttp, &data_ov004_022ef388.mHttpParam) != 0) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+        DWCi_Netcheck_Thread_inline(gConnectionTestUrl, 1, 0x1000, allocFunc, freeFunc, timeoutMillis / 2);
+        gNetcheckGlobals.mNetcheck->mReturnCode = -2;
+        if (DWC_Http_Create(gNetcheckGlobals.mHttp, &gNetcheckGlobals.mHttpParam) != 0) {
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(1);
             break;
         }
-        if (DWC_Http_FinishHeader(data_ov004_022ef388.mHttp) != 0) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+        if (DWC_Http_FinishHeader(gNetcheckGlobals.mHttp) != 0) {
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(1);
             break;
         }
-        DWC_Http_StartThread(data_ov004_022ef388.mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
-        DWCi_Netcheck_Thread_inline2(data_ov004_022ef388.mHttp);
-        switch (data_ov004_022ef388.mHttp->mResult) {
+        DWC_Http_StartThread(gNetcheckGlobals.mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
+        DWCi_Netcheck_Thread_inline2(gNetcheckGlobals.mHttp);
+        switch (gNetcheckGlobals.mHttp->mResult) {
             case 2:
-                data_ov004_022ef388.mNetcheck->mReturnCode = -1;
+                gNetcheckGlobals.mNetcheck->mReturnCode = -1;
             default:
-                ReleaseHttp(data_ov004_022ef388.mHttp);
+                ReleaseHttp(gNetcheckGlobals.mHttp);
                 DWCi_Netcheck_SetError(3);
                 goto end;
             case 8:
                 break;
         }
-        if (DWC_Http_ParseResult(data_ov004_022ef388.mHttp, 0) != 1) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+        if (DWC_Http_ParseResult(gNetcheckGlobals.mHttp, 0) != 1) {
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(2);
             break;
         }
-        httpStatus = StrtolBase10(DWC_Http_GetResult(data_ov004_022ef388.mHttp, resultLabel));
+        httpStatus = StrtolBase10(DWC_Http_GetResult(gNetcheckGlobals.mHttp, resultLabel));
         if (gLibErrorCode == 0x22) {
             DWCi_Netcheck_SetError(2);
             break;
         }
         switch (httpStatus) {
             case 200:
-                data_ov004_022ef388.mIpAddress = data_ov004_022ef388.mHttp->mIpAddress;
+                gNetcheckGlobals.mIpAddress = gNetcheckGlobals.mHttp->mIpAddress;
                 break;
             case 302:
-                data_ov004_022ef388.mRedirected = 1;
-                if (data_ov004_022ef388.mNetcheck->mBodyWayport != NULL) {
-                    data_ov004_022ef388.mNetcheck->mReturnCode = -6;
-                    ReleaseHttp(data_ov004_022ef388.mHttp);
+                gNetcheckGlobals.mRedirected = 1;
+                if (gNetcheckGlobals.mNetcheck->mBodyWayport != NULL) {
+                    gNetcheckGlobals.mNetcheck->mReturnCode = -6;
+                    ReleaseHttp(gNetcheckGlobals.mHttp);
                     DWCi_Netcheck_Thread_inline(gAuthHttpParam.mUrl, 0, 0x200, allocFunc, freeFunc, 20000);
-                    if (strcmp(data_ov004_022ef388.mHttpParam.mUrl, "https://nas.nintendowifi.net/ac") != 0) {
-                        data_ov004_022ef388.mHttpParam.mIgnoreCa = 1;
+                    if (strcmp(gNetcheckGlobals.mHttpParam.mUrl, "https://nas.nintendowifi.net/ac") != 0) {
+                        gNetcheckGlobals.mHttpParam.mIgnoreCa = 1;
                     }
-                    if (DWC_Http_Create(data_ov004_022ef388.mHttp, &data_ov004_022ef388.mHttpParam) != 0) {
-                        ReleaseHttp(data_ov004_022ef388.mHttp);
+                    if (DWC_Http_Create(gNetcheckGlobals.mHttp, &gNetcheckGlobals.mHttpParam) != 0) {
+                        ReleaseHttp(gNetcheckGlobals.mHttp);
                         DWCi_Netcheck_SetError(1);
                         goto end;
                     }
                     if (GetWiFiInfoAndFillAuthPostData(&postData) == 0 ||
-                        AddAuthPostItems(data_ov004_022ef388.mHttp, &postData, 1) == 0) {
-                        ReleaseHttp(data_ov004_022ef388.mHttp);
+                        AddAuthPostItems(gNetcheckGlobals.mHttp, &postData, 1) == 0) {
+                        ReleaseHttp(gNetcheckGlobals.mHttp);
                         DWCi_Netcheck_SetError(8);
                         goto end;
                     }
-                    if (DWC_Http_Add_PostBase64Item(data_ov004_022ef388.mHttp, "action", "message", 7) != 0 ||
-                        DWCi_Netcheck_Thread_inline3(data_ov004_022ef388.mNetcheck->mBodyWayport) != 0) {
-                        ReleaseHttp(data_ov004_022ef388.mHttp);
+                    if (DWC_Http_Add_PostBase64Item(gNetcheckGlobals.mHttp, "action", "message", 7) != 0 ||
+                        DWCi_Netcheck_Thread_inline3(gNetcheckGlobals.mNetcheck->mBodyWayport) != 0) {
+                        ReleaseHttp(gNetcheckGlobals.mHttp);
                         DWCi_Netcheck_SetError(8);
                         goto end;
                     }
-                    freeFunc("FREE DWCnetcheck->body_wayport", data_ov004_022ef388.mNetcheck->mBodyWayport, 0);
-                    data_ov004_022ef388.mNetcheck->mBodyWayport = NULL;
-                    if (DWC_Http_FinishHeader(data_ov004_022ef388.mHttp) != 0) {
-                        ReleaseHttp(data_ov004_022ef388.mHttp);
+                    freeFunc("FREE DWCnetcheck->body_wayport", gNetcheckGlobals.mNetcheck->mBodyWayport, 0);
+                    gNetcheckGlobals.mNetcheck->mBodyWayport = NULL;
+                    if (DWC_Http_FinishHeader(gNetcheckGlobals.mHttp) != 0) {
+                        ReleaseHttp(gNetcheckGlobals.mHttp);
                         DWCi_Netcheck_SetError(1);
                         goto end;
                     }
-                    DWC_Http_StartThread(data_ov004_022ef388.mHttp,
+                    DWC_Http_StartThread(gNetcheckGlobals.mHttp,
                                          OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
-                    DWCi_Netcheck_Thread_inline2(data_ov004_022ef388.mHttp);
-                    switch (data_ov004_022ef388.mHttp->mResult) {
+                    DWCi_Netcheck_Thread_inline2(gNetcheckGlobals.mHttp);
+                    switch (gNetcheckGlobals.mHttp->mResult) {
                         case 2:
-                            data_ov004_022ef388.mNetcheck->mReturnCode = -1;
+                            gNetcheckGlobals.mNetcheck->mReturnCode = -1;
                         default:
-                            ReleaseHttp(data_ov004_022ef388.mHttp);
+                            ReleaseHttp(gNetcheckGlobals.mHttp);
                             DWCi_Netcheck_SetError(3);
                             goto end;
                         case 8:
-                            ReleaseHttp(data_ov004_022ef388.mHttp);
+                            ReleaseHttp(gNetcheckGlobals.mHttp);
                             DWCi_Netcheck_SetError(7);
                             goto end;
                     }
                 } else {
-                    body = data_ov004_022ef388.mHttp->mReceiveBuffer.mStart;
+                    body = gNetcheckGlobals.mHttp->mReceiveBuffer.mStart;
                     if (body == NULL) {
-                        ReleaseHttp(data_ov004_022ef388.mHttp);
+                        ReleaseHttp(gNetcheckGlobals.mHttp);
                         DWCi_Netcheck_SetError(2);
                         goto end;
                     }
-                    data_ov004_022ef388.mNetcheck->mBody302 = allocFunc(body302Tag, strlen(body) + 1);
-                    if (data_ov004_022ef388.mNetcheck->mBody302 == NULL) {
-                        ReleaseHttp(data_ov004_022ef388.mHttp);
+                    gNetcheckGlobals.mNetcheck->mBody302 = allocFunc(body302Tag, strlen(body) + 1);
+                    if (gNetcheckGlobals.mNetcheck->mBody302 == NULL) {
+                        ReleaseHttp(gNetcheckGlobals.mHttp);
                         DWCi_Netcheck_SetError(4);
                         goto end;
                     }
-                    strncpy(data_ov004_022ef388.mNetcheck->mBody302, body, strlen(body) + 1);
+                    strncpy(gNetcheckGlobals.mNetcheck->mBody302, body, strlen(body) + 1);
                 }
                 break;
             default:
-                ReleaseHttp(data_ov004_022ef388.mHttp);
+                ReleaseHttp(gNetcheckGlobals.mHttp);
                 DWCi_Netcheck_SetError(10);
                 goto end;
         }
-        ReleaseHttp(data_ov004_022ef388.mHttp);
+        ReleaseHttp(gNetcheckGlobals.mHttp);
         DWCi_BM_GetWiFiInfo(&wifiInfo);
         if (wifiInfo.mAttestedUserId == noUserId) {
-            data_ov004_022ef388.mNetcheck->mReturnCode = -3;
-            data_ov004_022ef3bc.mIngamesn = 0;
-            data_ov004_022ef3bc.mGsbrcd = 0;
-            data_ov004_022ef3bc.mAlloc = data_ov004_022ef388.mNetcheck->mParam.mAlloc;
-            data_ov004_022ef3bc.mFree = data_ov004_022ef388.mNetcheck->mParam.mFree;
-            if (DWC_Auth_Create(&data_ov004_022ef3bc, data_ov004_022ef388.mHttp) != 0) {
+            gNetcheckGlobals.mNetcheck->mReturnCode = -3;
+            gNetcheckAuthParam.mIngamesn = 0;
+            gNetcheckAuthParam.mGsbrcd = 0;
+            gNetcheckAuthParam.mAlloc = gNetcheckGlobals.mNetcheck->mParam.mAlloc;
+            gNetcheckAuthParam.mFree = gNetcheckGlobals.mNetcheck->mParam.mFree;
+            if (DWC_Auth_Create(&gNetcheckAuthParam, gNetcheckGlobals.mHttp) != 0) {
                 DWCi_Netcheck_SetError(5);
                 break;
             }
             DWC_Auth_Join();
             if (DWC_Auth_GetError() != 21) {
                 if (DWC_Auth_GetError() == 9) {
-                    data_ov004_022ef388.mNetcheck->mReturnCode = -1;
+                    gNetcheckGlobals.mNetcheck->mReturnCode = -1;
                 } else {
                     DWC_Auth_GetResult(authResult);
-                    if (data_ov004_022ef388.mUnk_0c == 1 && (authResult[0] == -23302 || DWC_Auth_GetError() == 11)) {
-                        data_ov004_022ef388.mNetcheck->mReturnCode = 0;
+                    if (gNetcheckGlobals.mIgnoresServerErrors == 1 &&
+                        (authResult[0] == -23302 || DWC_Auth_GetError() == 11)) {
+                        gNetcheckGlobals.mNetcheck->mReturnCode = 0;
                         DWC_Auth_Destroy();
                         DWCi_Netcheck_SetError(11);
                         break;
                     }
-                    data_ov004_022ef388.mNetcheck->mReturnCode = authResult[0];
+                    gNetcheckGlobals.mNetcheck->mReturnCode = authResult[0];
                 }
                 DWC_Auth_Destroy();
                 DWCi_Netcheck_SetError(6);
@@ -299,162 +300,162 @@ void DWCi_Netcheck_Thread(void *unused) {
             DWC_Auth_Destroy();
         }
         if (httpStatus == 200) {
-            data_ov004_022ef388.mNetcheck->mReturnCode = 0;
+            gNetcheckGlobals.mNetcheck->mReturnCode = 0;
             DWCi_Netcheck_SetError(11);
             break;
         }
-        data_ov004_022ef388.mNetcheck->mReturnCode = -4;
+        gNetcheckGlobals.mNetcheck->mReturnCode = -4;
         DWCi_Netcheck_Thread_inline(gAuthHttpParam.mUrl, 0, 0x1000, allocFunc, freeFunc, 40000);
-        if (strcmp(data_ov004_022ef388.mHttpParam.mUrl, "https://nas.nintendowifi.net/ac") != 0) {
-            data_ov004_022ef388.mHttpParam.mIgnoreCa = 1;
+        if (strcmp(gNetcheckGlobals.mHttpParam.mUrl, "https://nas.nintendowifi.net/ac") != 0) {
+            gNetcheckGlobals.mHttpParam.mIgnoreCa = 1;
         }
-        if (DWC_Http_Create(data_ov004_022ef388.mHttp, &data_ov004_022ef388.mHttpParam) != 0) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+        if (DWC_Http_Create(gNetcheckGlobals.mHttp, &gNetcheckGlobals.mHttpParam) != 0) {
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(1);
             break;
         }
         if (GetWiFiInfoAndFillAuthPostData(&postData) == 0 ||
-            AddAuthPostItems(data_ov004_022ef388.mHttp, &postData, 1) == 0) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+            AddAuthPostItems(gNetcheckGlobals.mHttp, &postData, 1) == 0) {
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(8);
             break;
         }
-        if (DWC_Http_Add_PostBase64Item(data_ov004_022ef388.mHttp, "action", "parse", 5) != 0 ||
-            DWC_Http_Add_PostBase64Item(data_ov004_022ef388.mHttp, "HTML", data_ov004_022ef388.mNetcheck->mBody302,
-                                        strlen(data_ov004_022ef388.mNetcheck->mBody302)) != 0) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+        if (DWC_Http_Add_PostBase64Item(gNetcheckGlobals.mHttp, "action", "parse", 5) != 0 ||
+            DWC_Http_Add_PostBase64Item(gNetcheckGlobals.mHttp, "HTML", gNetcheckGlobals.mNetcheck->mBody302,
+                                        strlen(gNetcheckGlobals.mNetcheck->mBody302)) != 0) {
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(8);
             break;
         }
-        freeFunc("FREE DWCnetcheck->body_302", data_ov004_022ef388.mNetcheck->mBody302, 0);
-        data_ov004_022ef388.mNetcheck->mBody302 = NULL;
-        if (DWC_Http_FinishHeader(data_ov004_022ef388.mHttp) != 0) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+        freeFunc("FREE DWCnetcheck->body_302", gNetcheckGlobals.mNetcheck->mBody302, 0);
+        gNetcheckGlobals.mNetcheck->mBody302 = NULL;
+        if (DWC_Http_FinishHeader(gNetcheckGlobals.mHttp) != 0) {
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(1);
             break;
         }
-        DWC_Http_StartThread(data_ov004_022ef388.mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
-        DWCi_Netcheck_Thread_inline2(data_ov004_022ef388.mHttp);
-        switch (data_ov004_022ef388.mHttp->mResult) {
+        DWC_Http_StartThread(gNetcheckGlobals.mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
+        DWCi_Netcheck_Thread_inline2(gNetcheckGlobals.mHttp);
+        switch (gNetcheckGlobals.mHttp->mResult) {
             case 3:
-                ReleaseHttp(data_ov004_022ef388.mHttp);
-                if (data_ov004_022ef388.mUnk_0c == 1) {
-                    data_ov004_022ef388.mNetcheck->mReturnCode = 0;
+                ReleaseHttp(gNetcheckGlobals.mHttp);
+                if (gNetcheckGlobals.mIgnoresServerErrors == 1) {
+                    gNetcheckGlobals.mNetcheck->mReturnCode = 0;
                     DWCi_Netcheck_SetError(11);
                     goto end;
                 }
                 DWCi_Netcheck_SetError(3);
                 goto end;
             case 2:
-                data_ov004_022ef388.mNetcheck->mReturnCode = -1;
+                gNetcheckGlobals.mNetcheck->mReturnCode = -1;
             default:
-                ReleaseHttp(data_ov004_022ef388.mHttp);
+                ReleaseHttp(gNetcheckGlobals.mHttp);
                 DWCi_Netcheck_SetError(3);
                 goto end;
             case 8:
                 break;
         }
-        if (DWC_Http_ParseResult(data_ov004_022ef388.mHttp, 0) != 1) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+        if (DWC_Http_ParseResult(gNetcheckGlobals.mHttp, 0) != 1) {
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(2);
             break;
         }
-        httpStatus = StrtolBase10(DWC_Http_GetResult(data_ov004_022ef388.mHttp, resultLabel));
+        httpStatus = StrtolBase10(DWC_Http_GetResult(gNetcheckGlobals.mHttp, resultLabel));
         if (gLibErrorCode == 0x22) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(2);
             break;
         }
         if (httpStatus != 200) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
-            if (data_ov004_022ef388.mUnk_0c == 1 && httpStatus == 302) {
-                data_ov004_022ef388.mNetcheck->mReturnCode = 0;
+            ReleaseHttp(gNetcheckGlobals.mHttp);
+            if (gNetcheckGlobals.mIgnoresServerErrors == 1 && httpStatus == 302) {
+                gNetcheckGlobals.mNetcheck->mReturnCode = 0;
                 DWCi_Netcheck_SetError(11);
                 break;
             }
             DWCi_Netcheck_SetError(2);
             break;
         }
-        if (DWC_Http_GetBase64DecodedResult(data_ov004_022ef388.mHttp, "returncd", returnCodeText, 4) <= 0) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+        if (DWC_Http_GetBase64DecodedResult(gNetcheckGlobals.mHttp, "returncd", returnCodeText, 4) <= 0) {
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(9);
             break;
         }
         value = StrtolBase10(returnCodeText);
         if (gLibErrorCode == 0x22) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(9);
             break;
         }
-        if (data_ov004_022ef388.mUnk_0c == 1 && value == 114) {
-            data_ov004_022ef388.mNetcheck->mReturnCode = 0;
+        if (gNetcheckGlobals.mIgnoresServerErrors == 1 && value == 114) {
+            gNetcheckGlobals.mNetcheck->mReturnCode = 0;
             DWCi_Netcheck_SetError(11);
             break;
         }
         if (value >= 100) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(6);
             break;
         }
-        urlSize = DWC_Http_GetBase64DecodedResult(data_ov004_022ef388.mHttp, "url", 0, 0);
+        urlSize = DWC_Http_GetBase64DecodedResult(gNetcheckGlobals.mHttp, "url", 0, 0);
         if (urlSize <= 0) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(9);
             break;
         }
-        dataSize = DWC_Http_GetBase64DecodedResult(data_ov004_022ef388.mHttp, "data", 0, 0);
+        dataSize = DWC_Http_GetBase64DecodedResult(gNetcheckGlobals.mHttp, "data", 0, 0);
         if (dataSize <= 0) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(9);
             break;
         }
-        waitSize = DWC_Http_GetBase64DecodedResult(data_ov004_022ef388.mHttp, "wait", 0, 0);
+        waitSize = DWC_Http_GetBase64DecodedResult(gNetcheckGlobals.mHttp, "wait", 0, 0);
         urlText = allocFunc(urlTag, urlSize + 1);
         if (urlText == NULL) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(4);
             break;
         }
         bodyData = allocFunc(dataTag, dataSize + 1);
         if (bodyData == NULL) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(4);
             break;
         }
         if (waitSize > 0) {
             waitText = allocFunc(waitTag, waitSize + 1);
             if (waitText == NULL) {
-                ReleaseHttp(data_ov004_022ef388.mHttp);
+                ReleaseHttp(gNetcheckGlobals.mHttp);
                 DWCi_Netcheck_SetError(4);
                 break;
             }
         }
-        value = DWC_Http_GetBase64DecodedResult(data_ov004_022ef388.mHttp, "url", urlText, urlSize + 1);
+        value = DWC_Http_GetBase64DecodedResult(gNetcheckGlobals.mHttp, "url", urlText, urlSize + 1);
         if (value < 0) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(9);
             break;
         }
         urlText[value] = 0;
-        value = DWC_Http_GetBase64DecodedResult(data_ov004_022ef388.mHttp, "data", bodyData, dataSize + 1);
+        value = DWC_Http_GetBase64DecodedResult(gNetcheckGlobals.mHttp, "data", bodyData, dataSize + 1);
         if (value < 0) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(9);
             break;
         }
         bodyData[value] = 0;
         waitMillis = 0;
         if (waitSize > 0) {
-            value = DWC_Http_GetBase64DecodedResult(data_ov004_022ef388.mHttp, "wait", waitText, waitSize + 1);
+            value = DWC_Http_GetBase64DecodedResult(gNetcheckGlobals.mHttp, "wait", waitText, waitSize + 1);
             if (value < 0) {
-                ReleaseHttp(data_ov004_022ef388.mHttp);
+                ReleaseHttp(gNetcheckGlobals.mHttp);
                 DWCi_Netcheck_SetError(9);
                 break;
             }
             waitText[value] = 0;
             value = StrtolBase10(waitText);
             if (gLibErrorCode == 0x22) {
-                ReleaseHttp(data_ov004_022ef388.mHttp);
+                ReleaseHttp(gNetcheckGlobals.mHttp);
                 DWCi_Netcheck_SetError(9);
                 break;
             }
@@ -463,55 +464,55 @@ void DWCi_Netcheck_Thread(void *unused) {
                 waitMillis = 180000;
             }
         }
-        ReleaseHttp(data_ov004_022ef388.mHttp);
-        data_ov004_022ef388.mNetcheck->mReturnCode = -5;
+        ReleaseHttp(gNetcheckGlobals.mHttp);
+        gNetcheckGlobals.mNetcheck->mReturnCode = -5;
         DWCi_Netcheck_Thread_inline(urlText, 0, 0x1000, allocFunc, freeFunc, 120000);
-        if (DWC_Http_Create(data_ov004_022ef388.mHttp, &data_ov004_022ef388.mHttpParam) != 0) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+        if (DWC_Http_Create(gNetcheckGlobals.mHttp, &gNetcheckGlobals.mHttpParam) != 0) {
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(1);
             break;
         }
-        if (DWC_Http_Add_Body(data_ov004_022ef388.mHttp, bodyData) != 0) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+        if (DWC_Http_Add_Body(gNetcheckGlobals.mHttp, bodyData) != 0) {
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(8);
             break;
         }
-        if (DWC_Http_FinishHeader(data_ov004_022ef388.mHttp) != 0) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+        if (DWC_Http_FinishHeader(gNetcheckGlobals.mHttp) != 0) {
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(1);
             break;
         }
-        DWC_Http_StartThread(data_ov004_022ef388.mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
-        DWCi_Netcheck_Thread_inline2(data_ov004_022ef388.mHttp);
-        switch (data_ov004_022ef388.mHttp->mResult) {
+        DWC_Http_StartThread(gNetcheckGlobals.mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
+        DWCi_Netcheck_Thread_inline2(gNetcheckGlobals.mHttp);
+        switch (gNetcheckGlobals.mHttp->mResult) {
             case 2:
-                data_ov004_022ef388.mNetcheck->mReturnCode = -1;
+                gNetcheckGlobals.mNetcheck->mReturnCode = -1;
             default:
-                ReleaseHttp(data_ov004_022ef388.mHttp);
+                ReleaseHttp(gNetcheckGlobals.mHttp);
                 DWCi_Netcheck_SetError(3);
                 goto end;
             case 8:
                 break;
         }
-        if (DWC_Http_ParseResult(data_ov004_022ef388.mHttp, 1) != 1) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+        if (DWC_Http_ParseResult(gNetcheckGlobals.mHttp, 1) != 1) {
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(2);
             break;
         }
-        wayportBody = data_ov004_022ef388.mHttp->mReceiveBuffer.mStart;
+        wayportBody = gNetcheckGlobals.mHttp->mReceiveBuffer.mStart;
         if (wayportBody == NULL) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(2);
             break;
         }
-        data_ov004_022ef388.mNetcheck->mBodyWayport = allocFunc(wayportTag, strlen(wayportBody) + 1);
-        if (data_ov004_022ef388.mNetcheck->mBodyWayport == NULL) {
-            ReleaseHttp(data_ov004_022ef388.mHttp);
+        gNetcheckGlobals.mNetcheck->mBodyWayport = allocFunc(wayportTag, strlen(wayportBody) + 1);
+        if (gNetcheckGlobals.mNetcheck->mBodyWayport == NULL) {
+            ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(4);
             break;
         }
-        strncpy(data_ov004_022ef388.mNetcheck->mBodyWayport, wayportBody, strlen(wayportBody) + 1);
-        ReleaseHttp(data_ov004_022ef388.mHttp);
+        strncpy(gNetcheckGlobals.mNetcheck->mBodyWayport, wayportBody, strlen(wayportBody) + 1);
+        ReleaseHttp(gNetcheckGlobals.mHttp);
         OS_Sleep(waitMillis);
     }
 end:

@@ -133,7 +133,7 @@ void CDoubleScreenObject::UpdateArcMove() {
     along = FX_Mul(cosine, halfLength);
     across = FX_Mul(sine, arcHeight);
     directionIndex = FX_Atan2Idx(mArcGoalY - mMoveCenterY, mArcGoalX - mMoveCenterX) >> 4 << 1;
-    func_02070dfc(&rotation, FX_SinCosTable_[directionIndex], FX_SinCosTable_[directionIndex + 1]);
+    MTX_Rot22_(&rotation, FX_SinCosTable_[directionIndex], FX_SinCosTable_[directionIndex + 1]);
     x = mMoveCenterX;
     y = mMoveCenterY;
     x += FX_Mul(rotation._[0], along) + FX_Mul(rotation._[2], across);

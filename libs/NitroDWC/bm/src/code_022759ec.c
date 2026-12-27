@@ -2,8 +2,8 @@
 #include "code_022758d0.h"
 
 void DWC_ClearError(void) {
-    if (data_ov004_022ef460.mError != 9) {
-        data_ov004_022ef460.mError = 0;
-        data_ov004_022ef460.mErrorCode = 0;
+    if (gErrorState.mError != 9) {
+        gErrorState.mError = 0;
+        gErrorState.mErrorCode = 0;
     }
 }

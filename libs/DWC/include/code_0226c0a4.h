@@ -8,7 +8,7 @@ struct InetConnect {
 #ifdef __cplusplus
     InetConnect();
     ~InetConnect();
-    void func_ov004_0226c034();
+    void ClearDwcWork();
 #endif
     /* 00 */ u16 mState;
     /* 04 */ DWCInetControl mInetControl;

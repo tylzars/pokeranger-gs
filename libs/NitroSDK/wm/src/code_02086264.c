@@ -25,8 +25,8 @@ int WM_SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *send
     if (ok == 0) {
         return 7;
     }
-    DC_InvalidateRange(&st->mUnk_07c, 2);
-    if (sendData == st->mUnk_07c) {
+    DC_InvalidateRange(&st->mMpSendData, 2);
+    if (sendData == st->mMpSendData) {
         return 6;
     }
     if (size > 0x200) {

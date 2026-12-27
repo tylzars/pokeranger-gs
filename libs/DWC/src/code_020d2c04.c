@@ -4,8 +4,8 @@ struct SessionOpenData;
 #include "code_020d2934.h"
 
 void RequestRelayEnable(void);
-s32 func_ov027_020d36c0(s32 a0, s32 a1, s32 a2, s32 a3);
-void func_ov027_020d1530(struct SessionOpenData *a0);
+s32 StartLinkAndTransfer(s32 a0, s32 a1, s32 a2, s32 a3);
+void CreateLinkWork(struct SessionOpenData *a0);
 void SetSessionUpdateFunc(void (*a0)(void), s32 a1);
 void CreatePlayerTable(void);
 s32 IsLinkActive(void);
@@ -27,9 +27,9 @@ void WaitSessionDisconnection(void) {
 
 void UpdateSessionStart(void) {
     if (IsWvrStarted() != 0) {
-        func_ov027_020d1530(gSessionWork->mUnk_24);
+        CreateLinkWork(gSessionWork->mOpenData);
         CreatePlayerTable();
-        if (func_ov027_020d36c0(1, 1, 0x200, 1) != 0) {
+        if (StartLinkAndTransfer(1, 1, 0x200, 1) != 0) {
             RequestRelayEnable();
             SetSessionUpdateFunc(WaitSessionConnection, 0);
         }
@@ -40,6 +40,6 @@ s32 GetSessionMode(void) {
     return gSessionWork != 0 ? gSessionWork->mMode : 1;
 }
 
-s32 func_ov027_020d2cc8(void) {
-    return gSessionWork != 0 ? gSessionWork->mUnk_34 : 0;
+s32 GetSessionUserGameInfoByte(void) {
+    return gSessionWork != 0 ? gSessionWork->mUserGameInfoByte : 0;
 }

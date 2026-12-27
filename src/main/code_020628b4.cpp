@@ -250,8 +250,8 @@ BOOL ReadChapterExFile(s32 buffer, s32 fileIndex, void *archiveData) {
 BackupSlotBuffer gBackupSlotBuffer;
 
 // Nothing reads the 4; the array holds the PRS archive, reached past the end of the slot buffer
-extern const s32 data_0209c8ec;
-const s32 data_0209c8ec = 4;
+extern const s32 gUnusedBackupWord;
+const s32 gUnusedBackupWord = 4;
 u8 gChapterArchive[0x68];
 
 struct Rc4Key {

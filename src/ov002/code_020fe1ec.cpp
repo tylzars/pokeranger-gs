@@ -80,7 +80,7 @@ static inline void SetRotated(Vec2 &result, s32 x, s32 y, s32 angle) {
     unused.x = x;
     unused.y = y;
     angle = (u16) ((angle << 16) / 360);
-    func_02070dfc(matrix, FX_SinCosTable_[(angle >> 4) * 2], FX_SinCosTable_[(angle >> 4) * 2 + 1]);
+    MTX_Rot22_(matrix, FX_SinCosTable_[(angle >> 4) * 2], FX_SinCosTable_[(angle >> 4) * 2 + 1]);
     result.mX = MUL_FIXED12_ROUNDED(x, matrix[0]) + MUL_FIXED12_ROUNDED(y, matrix[2]);
     result.mY = MUL_FIXED12_ROUNDED(x, matrix[1]) + MUL_FIXED12_ROUNDED(y, matrix[3]);
 }

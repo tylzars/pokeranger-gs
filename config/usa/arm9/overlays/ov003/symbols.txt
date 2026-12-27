@@ -2459,7 +2459,7 @@ gCaptureContextObject kind:bss(size=0x204) addr:0x0211e244
 gCaptureBeforeEventActorDataManage kind:bss addr:0x0211e46c
 gCapturePokemonSkillActorDataManage kind:bss addr:0x0211e4a4
 gCaptureActorDataManage kind:bss(size=0x38) addr:0x0211e4dc
-data_ov003_0211e514 kind:bss(size=0x4) addr:0x0211e514
+gUnusedComboCounterValue kind:bss(size=0x4) addr:0x0211e514
 @6813 kind:bss addr:0x0211e518 local
 gCaptureUpper kind:bss(size=0x14) addr:0x0211e524
 gPichuSupportSettings kind:bss addr:0x0211e538

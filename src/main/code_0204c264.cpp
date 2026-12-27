@@ -29,7 +29,7 @@ s32 gCommuMapCenterY = 107;
 s32 gCommuStateButtonIds[3] = {0x12, 0x13, 0x14};
 s32 gCommuEmptySlotCopies[3] = {7, 8, 9};
 s32 gCommuUsedSlotCopies[3] = {0x10, 0x11, 0x12};
-s32 data_020a7d28[4] = {4, 5, 6, 7};
+s32 gUnusedCommuSlotIds[4] = {4, 5, 6, 7};
 s32 gCommuPlayerMapIconIds[4] = {6, 7, 8, 9};
 s32 gCommuKindIconIds[4] = {0x1b, 0x1d, 0x1f, 0x21};
 s32 gCommuNameLabelIds[4] = {0x15, 0x17, 0x18, 0x19};
@@ -786,7 +786,7 @@ void CCommuFieldUpperNormal::SetSlotIcons(s32 slot, s32 aid) {
     MenuManager *menuManager;
     void *pokemonFiles;
     void *kindFiles;
-    s32 unused = data_020a7d28[slot];
+    s32 unused = gUnusedCommuSlotIds[slot];
 
     menuManager = mMenuManager;
     if (aid < 0) {

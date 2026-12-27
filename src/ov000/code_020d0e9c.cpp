@@ -284,7 +284,7 @@ s32 GetRomDifferValueBody(s32 unused) {
         offset += 0x200;
     }
     CARD_UnlockRom(lockId);
-    func_02076e84(lockId);
+    OS_ReleaseLockID(lockId);
     s32 value;
     u32 libraryCrc = crc[3];
     s32 i;
@@ -320,7 +320,7 @@ s32 GetRomMatchValueBody(s32 unused) {
         offset += 0x200;
     }
     CARD_UnlockRom(lockId);
-    func_02076e84(lockId);
+    OS_ReleaseLockID(lockId);
     s32 value;
     u32 libraryCrc = crc[3];
     s32 i;

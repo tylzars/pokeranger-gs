@@ -53,7 +53,7 @@ MissionDownload::MissionDownload(CRangerNetScene *scene) {
     mIsReverseLookup = FALSE;
     mScene = scene;
     mIsPaused = FALSE;
-    mInet = &data_ov004_022b32c4;
+    mInet = &gInetConnect;
     Init();
 }
 
@@ -145,7 +145,7 @@ s32 MissionDownload::Update() {
             if (EndDownload(MissionDownloadEndCallback)) {
                 mState = MISSION_DOWNLOAD_STATE_WAIT_DOWNLOAD_END;
             } else {
-                func_ov004_02276018();
+                DWC_CleanupInet();
                 mState = MISSION_DOWNLOAD_STATE_WAIT_CLEANUP;
             }
             break;
@@ -154,7 +154,7 @@ s32 MissionDownload::Update() {
             if (gMissionDownloadFlags.mEndDone == FALSE) {
                 break;
             }
-            func_ov004_02276018();
+            DWC_CleanupInet();
             mState = MISSION_DOWNLOAD_STATE_WAIT_CLEANUP;
         case MISSION_DOWNLOAD_STATE_WAIT_CLEANUP:
             if (++mTimer < 120) {
@@ -572,7 +572,7 @@ s32 MissionDownload::UpdateDownload() {
             if (mTimer > 0) {
                 mTimer--;
             }
-            if (!func_ov004_022760a4()) {
+            if (!DWC_CleanupInetAsync()) {
                 break;
             }
             mStep = MISSION_DOWNLOAD_STEP_CLEANED_UP_WAIT;

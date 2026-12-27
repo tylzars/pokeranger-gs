@@ -8,13 +8,13 @@
 #include "code_0206c928.h"
 #include "sound_fader.h"
 
-s32 data_020c4ff4[2];
-struct CaptureMessageQueue data_020c4ffc;
-struct CaptureWork data_020c503c;
+s32 sCaptureClearedWord[2];
+struct CaptureMessageQueue gCaptureMessageQueue;
+struct CaptureWork gCaptureWork;
 
 void NNSi_SndCaptureInit(void) {
-    data_020c4ff4[0] = 0;
-    data_020c503c.mParam.mActiveFlag = 0;
+    sCaptureClearedWord[0] = 0;
+    gCaptureWork.mParam.mActiveFlag = 0;
 }
 
 void NNSi_SndCaptureMain(void) {
@@ -22,8 +22,8 @@ void NNSi_SndCaptureMain(void) {
     s32 isFinished;
     s32 volume;
 
-    capture = &data_020c503c.mParam;
-    if (data_020c503c.mParam.mActiveFlag == 0) {
+    capture = &gCaptureWork.mParam;
+    if (gCaptureWork.mParam.mActiveFlag == 0) {
         return;
     }
     if (capture->mType != 0) {
@@ -47,8 +47,8 @@ void NNSi_SndCaptureStop(void) {
     s32 hasAlarm;
     u32 tag;
 
-    capture = &data_020c503c.mParam;
-    if (data_020c503c.mParam.mActiveFlag == 0) {
+    capture = &gCaptureWork.mParam;
+    if (gCaptureWork.mParam.mActiveFlag == 0) {
         return;
     }
     hasAlarm = capture->mAlarmNo >= 0;
@@ -57,7 +57,7 @@ void NNSi_SndCaptureStop(void) {
         tag = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
         SND_WaitForCommandProc(tag);
-        while (OS_ReceiveMessage(&data_020c4ffc.mQueue, 0, 0) != 0) {
+        while (OS_ReceiveMessage(&gCaptureMessageQueue.mQueue, 0, 0) != 0) {
         }
     }
     if (capture->mCapBitMask != 0) {
@@ -79,8 +79,8 @@ void NNSi_SndCaptureBeginSleep(void) {
     CaptureParam *capture;
     u32 tag;
 
-    capture = &data_020c503c.mParam;
-    if (data_020c503c.mParam.mActiveFlag == 0) {
+    capture = &gCaptureWork.mParam;
+    if (gCaptureWork.mParam.mActiveFlag == 0) {
         return;
     }
     SND_StopTimer(capture->mPlayChBitMask, capture->mCapBitMask, capture->mAlarmNo >= 0 ? 1 << capture->mAlarmNo : 0, 0);
@@ -92,8 +92,8 @@ void NNSi_SndCaptureBeginSleep(void) {
 void NNSi_SndCaptureEndSleep(void) {
     CaptureParam *capture;
 
-    capture = &data_020c503c.mParam;
-    if (data_020c503c.mParam.mActiveFlag == 0) {
+    capture = &gCaptureWork.mParam;
+    if (gCaptureWork.mParam.mActiveFlag == 0) {
         return;
     }
     capture->mCurBuffer = 0;

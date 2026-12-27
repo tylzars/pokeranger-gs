@@ -21,23 +21,23 @@ char *strstr(const char *a0, const char *a1);
 void *memmove(void *dst, const void *src, u32 count);
 void SetAuthorityTable(CPSCaInfo **a0, s32 a1);
 void CPS_SetSsl(s32 a0);
-extern struct CPSCaInfo data_ov004_022b09cc;
-extern struct CPSCaInfo data_ov004_022b0b18;
-extern struct CPSCaInfo data_ov004_022b0c68;
-extern struct CPSCaInfo data_ov004_022b0d50;
-extern struct CPSCaInfo data_ov004_022b0e14;
-extern struct CPSCaInfo data_ov004_022b0efc;
-extern struct CPSCaInfo data_ov004_022b101c;
-extern struct CPSCaInfo data_ov004_022b1134;
-extern struct CPSCaInfo data_ov004_022b1260;
-extern struct CPSCaInfo data_ov004_022b1414;
-extern struct CPSCaInfo data_ov004_022b14f0;
-extern struct CPSCaInfo data_ov004_022b15cc;
+extern struct CPSCaInfo gGlobalSignRootCaInfo;
+extern struct CPSCaInfo gBaltimoreRootCaInfo;
+extern struct CPSCaInfo gGteGlobalRootCaInfo;
+extern struct CPSCaInfo gGteRootCaInfo;
+extern struct CPSCaInfo gNintendoCaInfo;
+extern struct CPSCaInfo gThawtePremiumServerCaInfo;
+extern struct CPSCaInfo gThawteServerCaInfo;
+extern struct CPSCaInfo gVeriSignClass3G2CaInfo;
+extern struct CPSCaInfo gVeriSignClass3G3CaInfo;
+extern struct CPSCaInfo gVeriSignClass3CaInfo;
+extern struct CPSCaInfo gRsaSecureServerCaInfo;
+extern struct CPSCaInfo gGlobalSignRootR2CaInfo;
 
 struct CPSCaInfo *gCaInfoTable[12] = {
-    &data_ov004_022b1260, &data_ov004_022b1134, &data_ov004_022b1414, &data_ov004_022b14f0,
-    &data_ov004_022b09cc, &data_ov004_022b0c68, &data_ov004_022b0d50, &data_ov004_022b0b18,
-    &data_ov004_022b101c, &data_ov004_022b0efc, &data_ov004_022b15cc, &data_ov004_022b0e14,
+    &gVeriSignClass3G3CaInfo, &gVeriSignClass3G2CaInfo,    &gVeriSignClass3CaInfo,   &gRsaSecureServerCaInfo,
+    &gGlobalSignRootCaInfo,   &gGteGlobalRootCaInfo,       &gGteRootCaInfo,          &gBaltimoreRootCaInfo,
+    &gThawteServerCaInfo,     &gThawtePremiumServerCaInfo, &gGlobalSignRootR2CaInfo, &gNintendoCaInfo,
 };
 void CPS_TcpClose(void);
 u32 DWCi_Http_CPSCallback(u32 flags, struct HttpsState *httpsState, s32 itemIndex);
@@ -49,7 +49,7 @@ s32 DWC_Http_Create(struct Http *a0, struct DWCHttpParam *a1) {
     MI_CpuFill8(a0, 0, sizeof(struct Http));
     a0->mContentLength = -1;
     a0->mReceivedBodyLength = -1;
-    a0->mUnk_1004 = *a1;
+    a0->mHttpParam = *a1;
     a0->mLowReceiveBuffer = v1("ALLOC http->lowrecvbuf", 0xb68);
     if (!a0->mLowReceiveBuffer) {
         a0->mResult = 1;
@@ -60,7 +60,7 @@ s32 DWC_Http_Create(struct Http *a0, struct DWCHttpParam *a1) {
         a0->mResult = 1;
         return 1;
     }
-    if (!InitHttpBuffer(a0, &a0->mReceiveBuffer, a0->mUnk_1004.mReceiveBufferSize)) {
+    if (!InitHttpBuffer(a0, &a0->mReceiveBuffer, a0->mHttpParam.mReceiveBufferSize)) {
         a0->mResult = 1;
         return 1;
     }
@@ -96,7 +96,7 @@ void DWC_Http_StartThread(struct Http *http, s32 priority) {
     http->mAbort = 0;
     OS_InitMutex(&http->mAbortMutex);
     OS_InitMutex(&http->mReceiveMutex);
-    if (http->mUnk_1004.mIgnoreCa == 1) {
+    if (http->mHttpParam.mIgnoreCa == 1) {
         gHttpIgnoreCa = 1;
     } else {
         gHttpIgnoreCa = 0;
@@ -180,7 +180,7 @@ s32 ParseHttpContentLength(struct Http *http) {
 
 void DWCi_Http_Thread(void *argument) {
     struct Http *http = argument;
-    s32 timeoutMillis = http->mUnk_1004.mTimeoutMillis;
+    s32 timeoutMillis = http->mHttpParam.mTimeoutMillis;
     struct CPSSoc *soc = &http->mSoc;
     struct HttpsState *sslInfo = &http->mHttpsState;
     struct HttpBuffer *receiveBuffer = &http->mReceiveBuffer;
@@ -293,7 +293,7 @@ end:
 }
 
 void ReleaseHttp(struct Http *httpContext) {
-    void (*freeFunc)(char *, void *, s32) = httpContext->mUnk_1004.mFree;
+    void (*freeFunc)(char *, void *, s32) = httpContext->mHttpParam.mFree;
 
     if (httpContext == NULL) {
         return;
@@ -319,7 +319,7 @@ s32 DWCi_Http_WriteBasicHeader(struct Http *http) {
     s32 formatLength;
     s32 totalLength;
 
-    if (http->mUnk_1004.mAction == 0) {
+    if (http->mHttpParam.mAction == 0) {
         format = "POST /%s HTTP/1.0\r\nContent-type: application/x-www-form-urlencoded\r\nHost: %s\r\n\r\n";
     } else {
         format = "GET /%s HTTP/1.0\r\nHost: %s\r\n\r\n";
@@ -431,7 +431,7 @@ int strncmp(const char *left, const char *right, u32 count);
 char *strstr(const char *a0, const char *a1);
 
 u32 InitHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer, s32 size) {
-    void *(*v1)(char *, s32) = http->mUnk_1004.mAlloc;
+    void *(*v1)(char *, s32) = http->mHttpParam.mAlloc;
 
     if (size == 0) {
         return 0;
@@ -447,7 +447,7 @@ u32 InitHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer, s32 size) {
 }
 
 void FreeHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer) {
-    void (*v1)(char *, void *, s32) = http->mUnk_1004.mFree;
+    void (*v1)(char *, void *, s32) = http->mHttpParam.mFree;
 
     if (httpBuffer->mStart != NULL) {
         v1("FREE buf->buffer", httpBuffer->mStart, 0);
@@ -456,8 +456,8 @@ void FreeHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer) {
 }
 
 s32 GrowHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer, s32 addedSize) {
-    void (*v1)(char *, void *, s32) = http->mUnk_1004.mFree;
-    void *(*v2)(char *, s32) = http->mUnk_1004.mAlloc;
+    void (*v1)(char *, void *, s32) = http->mHttpParam.mFree;
+    void *(*v2)(char *, s32) = http->mHttpParam.mAlloc;
     char *v3;
 
     if (addedSize <= 0) {
@@ -523,8 +523,8 @@ s32 DWCi_Http_SetHostinfo(struct Http *a0, const char *a1) {
 }
 
 s32 DWCi_Http_AddResult(struct Http *http, struct DWCHttpParseResult *list, const char *first, const char *second) {
-    void *(*v1)(char *, s32) = http->mUnk_1004.mAlloc;
-    void (*v2)(char *, void *, s32) = http->mUnk_1004.mFree;
+    void *(*v1)(char *, s32) = http->mHttpParam.mAlloc;
+    void (*v2)(char *, void *, s32) = http->mHttpParam.mFree;
 
     if (list->mCount > list->mCapacity) {
         return 0;
@@ -700,7 +700,7 @@ s32 DWC_Http_GetRawResult(struct Http *http, const char *label, char *buffer, s3
 }
 
 void FreeHttpLabelValues(struct Http *http, struct DWCHttpLabelValue *entries, s32 count) {
-    void (*v1)(char *, void *, s32) = http->mUnk_1004.mFree;
+    void (*v1)(char *, void *, s32) = http->mHttpParam.mFree;
     s32 i;
     char *n0;
     char *n1;

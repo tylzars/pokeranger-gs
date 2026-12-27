@@ -577,7 +577,7 @@ void CFieldUpperNormal::PlaceAreaMarker() {
     marker->mVisible = FALSE;
 }
 /* nothing reads it */
-s32 data_ov002_021299a0;
+s32 gUnusedQuestMarkerWord;
 
 typedef s32 (*FN)(...);
 

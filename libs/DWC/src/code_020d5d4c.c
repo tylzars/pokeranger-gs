@@ -10,7 +10,7 @@ s32 MeasureNextChannel(s32 a0);
 s32 WhSendData(void *data, u16 size, s32 port, void *sendCallback) {
     struct WirelessHelperWork *v1;
 
-    v1 = data_ov027_020eacb4.mWork;
+    v1 = gWirelessHelperGlobals.mWork;
     DC_FlushRange(v1->mSendBuffer, v1->mSendBufferSize);
     return WM_SetMPDataToPortEx((WirelessMessageCallback) WhSendDataCallback, sendCallback, data, size, 0xffff, port, 2) == 2;
 }
@@ -38,17 +38,17 @@ void WhPortCallback(struct WirelessMessage *message) {
         WhSetError(message->mResultCode);
         return;
     }
-    if (data_ov027_020eacb4.mWork->mReceiveFunc == 0 || message->mState == 0x19) {
+    if (gWirelessHelperGlobals.mWork->mReceiveFunc == 0 || message->mState == 0x19) {
         return;
     }
     if (message->mState == 0x15) {
-        data_ov027_020eacb4.mWork->mReceiveFunc(message->mAid, message->mData, message->mLength);
+        gWirelessHelperGlobals.mWork->mReceiveFunc(message->mAid, message->mData, message->mLength);
         return;
     }
     if (message->mState != 9) {
         return;
     }
-    data_ov027_020eacb4.mWork->mReceiveFunc(message->mAid, 0, 0);
+    gWirelessHelperGlobals.mWork->mReceiveFunc(message->mAid, 0, 0);
 }
 
 void WhEndCallback(struct WirelessMessage *message) {
@@ -61,22 +61,22 @@ void WhEndCallback(struct WirelessMessage *message) {
 }
 
 void WhSetGgid(s32 ggid) {
-    data_ov027_020eacb4.mWork->mParentParam.mGgid = ggid;
+    gWirelessHelperGlobals.mWork->mParentParam.mGgid = ggid;
 }
 
 void WhSetUserGameInfo(void *userGameInfo, s32 userGameInfoLength) {
-    data_ov027_020eacb4.mWork->mParentParam.mUserGameInfo = userGameInfo;
-    data_ov027_020eacb4.mWork->mParentParam.mUserGameInfoLength = userGameInfoLength;
+    gWirelessHelperGlobals.mWork->mParentParam.mUserGameInfo = userGameInfo;
+    gWirelessHelperGlobals.mWork->mParentParam.mUserGameInfoLength = userGameInfoLength;
 }
 
 s32 WhGetAidBits(void) {
-    return data_ov027_020eacb4.mWork->mAidBits;
+    return gWirelessHelperGlobals.mWork->mAidBits;
 }
 
 s32 WhCountAids(void) {
     u16 v1 = 0;
     u16 i;
-    u16 v3 = data_ov027_020eacb4.mWork->mAidBits;
+    u16 v3 = gWirelessHelperGlobals.mWork->mAidBits;
 
     for (i = 0; i < 0x10; i++) {
         if ((v3 & 1) != 0) {
@@ -88,11 +88,11 @@ s32 WhCountAids(void) {
 }
 
 s32 WhGetSysState(void) {
-    return data_ov027_020eacb4.mWork->mSysState;
+    return gWirelessHelperGlobals.mWork->mSysState;
 }
 
 s32 WhGetError(void) {
-    return data_ov027_020eacb4.mWork->mError;
+    return gWirelessHelperGlobals.mWork->mError;
 }
 
 s32 TryStartChannelMeasure(void) {
@@ -103,10 +103,11 @@ s32 TryStartChannelMeasure(void) {
     OS_GetMacAddress(b0);
     v3 = SYSTEM_WORK_PTR->mVblankCount;
     v3 = b0[0] + v3 + b0[1] + b0[2];
-    data_ov027_020eacb4.mWork->mChannelRandomSeed = v3;
-    data_ov027_020eacb4.mWork->mChannelRandomSeed = data_ov027_020eacb4.mWork->mChannelRandomSeed * 0x10dcd + 0x3039;
-    data_ov027_020eacb4.mWork->mDecidedChannel = 0;
-    data_ov027_020eacb4.mWork->mLowestBusyRatio = 0x65;
+    gWirelessHelperGlobals.mWork->mChannelRandomSeed = v3;
+    gWirelessHelperGlobals.mWork->mChannelRandomSeed =
+        gWirelessHelperGlobals.mWork->mChannelRandomSeed * 0x10dcd + 0x3039;
+    gWirelessHelperGlobals.mWork->mDecidedChannel = 0;
+    gWirelessHelperGlobals.mWork->mLowestBusyRatio = 0x65;
     WhSetSysState(3);
     v2 = MeasureNextChannel(1);
     if (v2 == 0x18) {
