@@ -17,6 +17,8 @@
 #include "ov023/code_020d7d58.h"
 #include "ov023/code_020d7ec0.h"
 
+struct s3;
+
 class IDrawableListener;
 class CWaterContext;
 class CWaterEnemyObjectManage;

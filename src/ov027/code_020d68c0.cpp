@@ -279,7 +279,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6b70() {
                 return;
             }
             MIi_CpuClear16(0, mUnk_2c, 4);
-            StartLinkReceive((s32) mUnk_2c);
+            StartLinkReceive(mUnk_2c);
             mUnk_11e = 0xa;
             break;
         case 0xa:

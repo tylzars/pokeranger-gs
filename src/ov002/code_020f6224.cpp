@@ -226,10 +226,10 @@ void CFieldActor::func_v2(s32 a1) {
             }
             break;
     }
-    if (*(s16 *) &mUnk_7ee > 0) {
-        *(s16 *) &mUnk_7ec += a1;
-        if (*(s16 *) &mUnk_7ec < *(s16 *) &mUnk_7ee) {
-            v9 = mUnk_7be + (mUnk_7bf - mUnk_7be) * *(s16 *) &mUnk_7ec / *(s16 *) &mUnk_7ee;
+    if (mUnk_7ee > 0) {
+        mUnk_7ec += a1;
+        if (mUnk_7ec < mUnk_7ee) {
+            v9 = mUnk_7be + (mUnk_7bf - mUnk_7be) * mUnk_7ec / mUnk_7ee;
         } else {
             v9 = mUnk_7bf;
             mUnk_7be = 0;

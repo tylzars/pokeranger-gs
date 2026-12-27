@@ -84,7 +84,7 @@ s32 func_ov002_0211e8e8(struct Unkov002_0211e8e8Y *a0);
 s32 func_ov002_0211e8f8(CActor **a0);
 s32 func_ov002_0211e914(struct Unkov002_0211e914Y *a0);
 s32 func_ov002_0211e948(struct Unkov002_0211e948Y *a0);
-s32 func_ov002_0211e958(s32 a0);
+s32 func_ov002_0211e958(CFieldPokemon**a0);
 void func_ov002_0211e9a4(s32 *a0);
 s32 func_ov002_0211e9b8(CFieldPokemon **a0);
 s32 func_ov002_0211ea54(CActor **a0);

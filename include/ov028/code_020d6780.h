@@ -29,7 +29,7 @@ public:
     /* c714 */ struct CommandListWriter mUnk_c714;
     /* c728 */ u8 pad_c728[0x8];
     /* c730 */ u32 *mUnk_c730[20][32];
-    /* d130 */ u8 mUnk_d130[0x30];
+    /* d130 */ MtxFx43 mUnk_d130;
 };
 
 struct Unkov028_020d7404B {

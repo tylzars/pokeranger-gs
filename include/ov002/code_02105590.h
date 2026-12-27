@@ -6,6 +6,8 @@
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020d6408.h"
 
+struct CBinaryFile;
+
 struct Unkov002_02105590;
 
 class CFieldNpcManage : public CFieldActorManage {
@@ -36,4 +38,4 @@ struct Unkov002_02105590 {
     /* 48 */ s32 mUnk_48;
 };
 
-s32 func_ov002_02105aac(void *a0);
+s32 func_ov002_02105aac(void*a0);

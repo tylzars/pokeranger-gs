@@ -224,7 +224,7 @@ s32 func_ov002_0211e948(struct Unkov002_0211e948Y *a0) {
     return 0;
 }
 
-s32 func_ov002_0211e958(s32 a0) {
+s32 func_ov002_0211e958(CFieldPokemon**a0) {
     ((*(CFieldPokemon **) a0))->func_ov002_020fa110();
     return 0;
 }

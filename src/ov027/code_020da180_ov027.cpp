@@ -103,7 +103,7 @@ void StartLinkNoticeWait(void) {
     v1->mPacketType = 0xfd;
 }
 
-void StartLinkReceive(s32 a0) {
+void StartLinkReceive(void*a0) {
     struct LinkTransfer *v1;
 
     v1 = GetTransfer();

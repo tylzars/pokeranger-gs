@@ -107,8 +107,8 @@ public:
     /* 7dc */ s32 mUnk_7dc;
     /* 7e0 */ s32 mUnk_7e0;
     /* 7e4 */ Unk020031ac mUnk_7e4;
-    /* 7ec */ u16 mUnk_7ec;
-    /* 7ee */ u16 mUnk_7ee;
+    /* 7ec */ s16 mUnk_7ec;
+    /* 7ee */ s16 mUnk_7ee;
 };
 
 struct CFieldActorManage : public CActorManage {
