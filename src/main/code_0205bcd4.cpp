@@ -774,7 +774,7 @@ s32 SaveData::GetSecondGaugeMax() {
 s32 SaveData::func_0205d804() {
     s32 base;
 
-    base = gLevelTable.GetEntry((GetSaveValue_inline7()->mLevel ^ GetSaveValue_inline7()->mLevelKey) & 0xff)->mUnk_06;
+    base = gLevelTable.GetEntry((GetSaveValue_inline7()->mLevel ^ GetSaveValue_inline7()->mLevelKey) & 0xff)->mPower;
     return base + GetSaveValue_inline7()->mCustomUpgradeLevels[1] * 5;
 }
 

@@ -8,7 +8,7 @@ struct LevelRow;
 struct LevelRow {
     /* 0 */ s32 mPointsNeeded;
     /* 4 */ u16 mGaugeMax;
-    /* 6 */ u16 mUnk_06;
+    /* 6 */ u16 mPower;
     /* 8 */ s32 pad_08[9];
 };
 

@@ -210,7 +210,7 @@ void CCapturePichuSupport::StartEnter(s32 x, s32 unused) {
     mStep = 1;
     mPowerScale = 0x1000;
     mState = PICHU_SUPPORT_STATE_ENTER;
-    mPower = gLevelTable.GetEntry(func_ov003_020d0fc4()->mUnk_00[0]->mUnk_08)->mUnk_06;
+    mPower = gLevelTable.GetEntry(func_ov003_020d0fc4()->mUnk_00[0]->mUnk_08)->mPower;
     mFlags = (mFlags & ~0x10) | 1;
 }
 

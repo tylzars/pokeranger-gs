@@ -180,7 +180,7 @@ void CCapturePlayer::InitResultValues() {
     mNewLevel = level;
     mNewLevelPoints = points;
     mNewPointsNeeded = pointsNeeded;
-    mPowerGain = newRow->mUnk_06 - startRow->mUnk_06;
+    mPowerGain = newRow->mPower - startRow->mPower;
     mGaugeMaxGain = newRow->mGaugeMax - startRow->mGaugeMax;
     mIsLevelUp = isLevelUp;
     mShownLevelUps = 0;
@@ -290,7 +290,7 @@ s32 CCapturePlayer::UpdatePointCount() {
             SetGaugeValueAndShow(func_v4());
             mShownLevelUps = mShownLevelUps + 1;
             mShownPointsNeeded = nextRow->mPointsNeeded;
-            mShownPowerGain = mShownPowerGain + (u16) (nextRow->mUnk_06 - row->mUnk_06);
+            mShownPowerGain = mShownPowerGain + (u16) (nextRow->mPower - row->mPower);
             mShownGaugeMaxGain = mShownGaugeMaxGain + (u16) (nextRow->mGaugeMax - row->mGaugeMax);
             overflow = mOverflowPoints;
             mEarnedPoints = overflow;
