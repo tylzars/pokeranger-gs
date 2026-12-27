@@ -1027,12 +1027,12 @@ void CCommuScene::SetupQuestResultScene(CMultiPlayQuestResultScene *scene) {
         timeRank = 2;
     }
     memberMask = gCommuData.mStartMemberMask;
-    scene->func_ov026_020e0f3c(memberMask, manager->GetAid());
-    scene->func_ov026_020e0fac(clearTimeLeft / 0x3c);
-    scene->func_ov026_020e0fc4(gCommuData.mUnk_f94);
-    scene->func_ov026_020e0fdc(gCommuData.mQuestId);
-    scene->func_ov026_020e1034(gCommuData.mRankPokemonIds[timeRank]);
-    scene->func_ov026_020e101c(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mFinalPokemonId);
+    scene->SetMemberMask(memberMask, manager->GetAid());
+    scene->SetSecondsLeft(clearTimeLeft / 0x3c);
+    scene->SetCaptureCount(gCommuData.mUnk_f94);
+    scene->SetQuestId(gCommuData.mQuestId);
+    scene->SetRankPokemonId(gCommuData.mRankPokemonIds[timeRank]);
+    scene->SetFinalPokemonId(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mFinalPokemonId);
     resultKind = 3;
     switch (timeRank) {
         case 0:
@@ -1047,13 +1047,13 @@ void CCommuScene::SetupQuestResultScene(CMultiPlayQuestResultScene *scene) {
         case 3:
             break;
     }
-    scene->func_ov026_020e0ff4(resultKind);
+    scene->SetQuestState(resultKind);
     points = gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mRankPoints[timeRank];
     if (clearTimeLeft <= 0) {
         points = 0;
     }
     bonusPoints = gCommuData.mBonusPoints;
-    scene->func_ov026_020e10a4(points + bonusPoints);
+    scene->SetGainedPoints(points + bonusPoints);
     PlayerSexes playerSexes;
     ResultCatches catches;
     count = 0;
@@ -1077,12 +1077,12 @@ void CCommuScene::SetupQuestResultScene(CMultiPlayQuestResultScene *scene) {
             }
         }
     }
-    scene->func_ov026_020e0f8c(playerSexes);
+    scene->SetPlayerSexes(playerSexes);
     for (; count < 8; count++) {
         catches.mEntries[count].mAid = -1;
         catches.mEntries[count].mPokemonId = 0;
     }
-    func_ov026_020e1048(scene, catches);
+    SetQuestResultCatches(scene, catches);
 }
 
 BOOL CCommuScene::TrySetupTradeScene(CMultiPlayTradeScene *scene) {
@@ -1098,8 +1098,8 @@ BOOL CCommuScene::TrySetupTradeScene(CMultiPlayTradeScene *scene) {
         return FALSE;
     }
     connectedMask = manager->GetConnectedMask();
-    scene->func_ov026_020e3774(connectedMask, manager->GetAid());
-    scene->func_ov026_020e5b24();
+    scene->SetMemberMask(connectedMask, manager->GetAid());
+    scene->SyncCatches();
     return TRUE;
 }
 

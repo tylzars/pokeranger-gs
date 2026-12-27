@@ -36,190 +36,206 @@
 #include "ov002/code_020d2f50.h"
 #include "gx_inlines.h"
 
+#define TRADE_CURSOR_LAST_CATCH 0xa
+#define TRADE_CURSOR_SEND 0xb
+#define TRADE_CURSOR_FINISH 0xc
+#define TRADE_CURSOR_NONE 0xe
+// CMultiPlayTradeScene::SetCursorShape
+#define TRADE_CURSOR_SHAPE_MEMBER 0
+#define TRADE_CURSOR_SHAPE_CATCH 1
+#define TRADE_CURSOR_SHAPE_BOTTOM_BUTTON 2
+// CMultiPlayTradeScene::MoveCursor
+#define TRADE_MOVE_LEFT 0
+#define TRADE_MOVE_RIGHT 1
+#define TRADE_MOVE_UP 2
+#define TRADE_MOVE_DOWN 3
+// CMultiPlayTradeScene::mCursorIndex
+#define TRADE_CURSOR_FIRST_CATCH 3
 CMultiPlayTradeScene::CMultiPlayTradeScene()
-    : CMultiPlayTransmissionMenuScene(3), mUnk_2480(0), mUnk_2484(0), mUnk_2488(-1) {
-    mUnk_2500 = 1;
-    mUnk_2504 = 5;
-    mUnk_2588 = 0;
-    mUnk_258c = 0;
-    mUnk_2590 = 0xe;
-    mUnk_264c = 0;
-    MI_CpuFill8(mUnk_248c, 0, 0xc);
-    MI_CpuFill8(mUnk_2594, 0, 0x20);
-    MI_CpuFill8(mUnk_25b4, 0, 0x20);
-    mUnk_25d4[0] = 0;
-    mUnk_25d4[1] = 1;
-    mUnk_25d4[2] = 0x20;
-    mUnk_25d4[3] = 1;
-    mUnk_25d4[4] = 0x1f;
-    mUnk_25d4[5] = 1;
-    mUnk_25d4[6] = 0x1e;
-    mUnk_25d4[7] = 1;
-    mUnk_25d4[8] = 0x60;
-    mUnk_25d4[9] = 2;
-    mUnk_25d4[10] = 0x24;
-    mUnk_25d4[11] = 5;
-    mUnk_25d4[12] = 0x24;
-    mUnk_25d4[13] = 5;
-    mUnk_25d4[14] = 0x24;
-    mUnk_25d4[15] = 5;
-    mUnk_25d4[16] = 0x24;
-    mUnk_25d4[17] = 5;
-    mUnk_25d4[18] = 0x24;
-    mUnk_25d4[19] = 5;
-    mUnk_25d4[20] = 0x24;
-    mUnk_25d4[21] = 5;
-    mUnk_25d4[22] = 0x24;
-    mUnk_25d4[23] = 5;
-    mUnk_25d4[24] = 0x24;
-    mUnk_25d4[25] = 5;
-    mUnk_25d4[26] = 0x3c;
-    mUnk_25d4[27] = 4;
-    mUnk_25d4[28] = 0x3c;
-    mUnk_25d4[29] = 4;
+    : CMultiPlayTransmissionMenuScene(3), mNeedsCatchUpdate(FALSE), mOtherMemberCount(0), mOwnAid(-1) {
+    mNeedsListRedraw = TRUE;
+    mSelectedMemberIndex = 5;
+    mIsFinished = FALSE;
+    mIsCancelPending = FALSE;
+    mCursorIndex = TRADE_CURSOR_NONE;
+    mNeedsSealInfoRedraw = FALSE;
+    MI_CpuFill8(mOtherMemberAids, 0, 0xc);
+    MI_CpuFill8(mIconFiles, 0, 0x20);
+    MI_CpuFill8(mAssistIconFiles, 0, 0x20);
+    mLabelPositions[0] = 0;
+    mLabelPositions[1] = 1;
+    mLabelPositions[2] = 0x20;
+    mLabelPositions[3] = 1;
+    mLabelPositions[4] = 0x1f;
+    mLabelPositions[5] = 1;
+    mLabelPositions[6] = 0x1e;
+    mLabelPositions[7] = 1;
+    mLabelPositions[8] = 0x60;
+    mLabelPositions[9] = 2;
+    mLabelPositions[10] = 0x24;
+    mLabelPositions[11] = 5;
+    mLabelPositions[12] = 0x24;
+    mLabelPositions[13] = 5;
+    mLabelPositions[14] = 0x24;
+    mLabelPositions[15] = 5;
+    mLabelPositions[16] = 0x24;
+    mLabelPositions[17] = 5;
+    mLabelPositions[18] = 0x24;
+    mLabelPositions[19] = 5;
+    mLabelPositions[20] = 0x24;
+    mLabelPositions[21] = 5;
+    mLabelPositions[22] = 0x24;
+    mLabelPositions[23] = 5;
+    mLabelPositions[24] = 0x24;
+    mLabelPositions[25] = 5;
+    mLabelPositions[26] = 0x3c;
+    mLabelPositions[27] = 4;
+    mLabelPositions[28] = 0x3c;
+    mLabelPositions[29] = 4;
 }
 
 CMultiPlayTradeScene::~CMultiPlayTradeScene() {}
 
-void CMultiPlayTradeScene::func_ov026_020e3774(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
+void CMultiPlayTradeScene::SetMemberMask(s32 connectedMask, s32 ownAid) {
+    s32 count;
+    s32 aid;
 
-    v1 = 0;
-    for (v2 = 0; v2 < 4; v2++) {
-        if (v2 != a2 && (a1 & (1 << v2)) != 0) {
-            mUnk_248c[v1] = v2;
-            v1++;
+    count = 0;
+    for (aid = 0; aid < 4; aid++) {
+        if (aid != ownAid && (connectedMask & (1 << aid)) != 0) {
+            mOtherMemberAids[count] = aid;
+            count++;
         }
     }
-    mUnk_2484 = v1;
-    mUnk_2488 = a2;
+    mOtherMemberCount = count;
+    mOwnAid = ownAid;
 }
 
-s32 CMultiPlayTradeScene::func_ov026_020e37c0(struct ResultCatches a1) {
-    ResultCatch *v1 = mUnk_23c8.func_ov026_020e2d64();
+BOOL CMultiPlayTradeScene::UpdateCatches(struct ResultCatches catches) {
+    ResultCatch *shownCatches = mSealInfo.GetCatches();
 
-    if (mUnk_2480 != 0) {
-        mUnk_2480 = 0;
+    if (mNeedsCatchUpdate != FALSE) {
+        mNeedsCatchUpdate = FALSE;
     } else {
         s32 i;
 
         for (i = 0; i < 8; i++) {
-            if (v1[i].mAid != a1.mEntries[i].mAid || v1[i].mPokemonId != a1.mEntries[i].mPokemonId) {
+            if (shownCatches[i].mAid != catches.mEntries[i].mAid ||
+                shownCatches[i].mPokemonId != catches.mEntries[i].mPokemonId) {
                 break;
             }
         }
         if (i >= 8) {
-            return 0;
+            return FALSE;
         }
     }
-    mUnk_23c8.func_ov026_020e2d6c(a1);
-    CatchList v3 = a1.CollectPlayerCatches(mUnk_2488);
-    mUnk_24b8.SyncCounts(&v3);
-    mUnk_2500 = 1;
-    return 1;
+    mSealInfo.SetCatches(catches);
+    CatchList ownCatches = catches.CollectPlayerCatches(mOwnAid);
+    mOwnCatches.SyncCounts(&ownCatches);
+    mNeedsListRedraw = TRUE;
+    return TRUE;
 }
 
-void CMultiPlayTradeScene::func_ov026_020e38c4(s32 a1) {
-    if (a1 != 0) {
-        mUnk_23c8.func_ov026_020e3220();
-        mUnk_264c = 1;
+void CMultiPlayTradeScene::RefreshView(s32 redrawsSealInfo) {
+    if (redrawsSealInfo != FALSE) {
+        mSealInfo.HideCatches();
+        mNeedsSealInfoRedraw = TRUE;
     }
-    if (mUnk_2500 != 0) {
-        func_ov026_020e4214();
+    if (mNeedsListRedraw != FALSE) {
+        ShowCatches();
     }
-    func_ov026_020e4424();
-    func_ov026_020e4520();
-    func_ov026_020e4600();
-    func_ov026_020e4974();
-    mUnk_2500 = 0;
+    RefreshMemberButtons();
+    RefreshCatchRows();
+    RefreshButtonsAndGuide();
+    RefreshLockedMarks();
+    mNeedsListRedraw = FALSE;
 }
 
-s32 CMultiPlayTradeScene::func_ov026_020e3934() {
-    return mUnk_248c[mUnk_2504];
+s32 CMultiPlayTradeScene::GetSelectedAid() {
+    return mOtherMemberAids[mSelectedMemberIndex];
 }
 
 void CMultiPlayTradeScene::SetMainBgControls() {
-    BgControl sp1c;
-    struct BgControlParams sp0;
+    BgControl bgControl;
+    struct BgControlParams params;
 
-    sp1c.SetBg(0);
-    sp0.SetControl_inline();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 0;
-    sp0.mCharBase = 3;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
-    sp1c.SetBg(1);
-    sp0.SetControl_inline();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 1;
-    sp0.mCharBase = 1;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
-    sp1c.SetBg(2);
-    sp0.SetControl_inline();
-    sp0.mColorMode = 0;
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 3;
-    sp0.mScreenBase = 2;
-    sp0.mCharBase = 1;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
-    sp1c.SetBg(3);
-    sp0.SetControl_inline();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 4;
-    sp0.mCharBase = 1;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
+    bgControl.SetBg(0);
+    params.SetControl_inline();
+    params.mKind = BG_KIND_TEXT;
+    params.mSizeCode = 2;
+    params.mScreenBase = 0;
+    params.mCharBase = 3;
+    params.mColorMode = 0;
+    bgControl.SetControl(&params);
+    bgControl.SetBg(1);
+    params.SetControl_inline();
+    params.mKind = BG_KIND_TEXT;
+    params.mSizeCode = 2;
+    params.mScreenBase = 1;
+    params.mCharBase = 1;
+    params.mColorMode = 0;
+    bgControl.SetControl(&params);
+    bgControl.SetBg(2);
+    params.SetControl_inline();
+    params.mColorMode = 0;
+    params.mKind = BG_KIND_TEXT;
+    params.mSizeCode = 3;
+    params.mScreenBase = 2;
+    params.mCharBase = 1;
+    params.mColorMode = 0;
+    bgControl.SetControl(&params);
+    bgControl.SetBg(3);
+    params.SetControl_inline();
+    params.mKind = BG_KIND_TEXT;
+    params.mSizeCode = 2;
+    params.mScreenBase = 4;
+    params.mCharBase = 1;
+    params.mColorMode = 0;
+    bgControl.SetControl(&params);
 }
 
 void CMultiPlayTradeScene::SetSubBgControls() {
-    BgControl sp1c;
-    struct BgControlParams sp0;
+    BgControl bgControl;
+    struct BgControlParams params;
 
-    sp1c.SetBg(4);
-    sp0.SetControl_inline();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 0;
-    sp0.mCharBase = 3;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
-    sp1c.SetBg(5);
-    sp0.SetControl_inline();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 1;
-    sp0.mCharBase = 1;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
-    sp1c.SetBg(6);
-    sp0.SetControl_inline();
-    sp0.mColorMode = 0;
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 3;
-    sp0.mScreenBase = 2;
-    sp0.mCharBase = 1;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
-    sp1c.SetBg(7);
-    sp0.SetControl_inline();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 4;
-    sp0.mCharBase = 1;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
+    bgControl.SetBg(4);
+    params.SetControl_inline();
+    params.mKind = BG_KIND_TEXT;
+    params.mSizeCode = 2;
+    params.mScreenBase = 0;
+    params.mCharBase = 3;
+    params.mColorMode = 0;
+    bgControl.SetControl(&params);
+    bgControl.SetBg(5);
+    params.SetControl_inline();
+    params.mKind = BG_KIND_TEXT;
+    params.mSizeCode = 2;
+    params.mScreenBase = 1;
+    params.mCharBase = 1;
+    params.mColorMode = 0;
+    bgControl.SetControl(&params);
+    bgControl.SetBg(6);
+    params.SetControl_inline();
+    params.mColorMode = 0;
+    params.mKind = BG_KIND_TEXT;
+    params.mSizeCode = 3;
+    params.mScreenBase = 2;
+    params.mCharBase = 1;
+    params.mColorMode = 0;
+    bgControl.SetControl(&params);
+    bgControl.SetBg(7);
+    params.SetControl_inline();
+    params.mKind = BG_KIND_TEXT;
+    params.mSizeCode = 2;
+    params.mScreenBase = 4;
+    params.mCharBase = 1;
+    params.mColorMode = 0;
+    bgControl.SetControl(&params);
 }
 
 void CMultiPlayTradeScene::SetVisiblePlanes() {
     GX_SetVisiblePlane(0x1f);
-    func_ov026_020e2c94(&mUnk_23c8);
+    SetSealInfoVisiblePlanes(&mSealInfo);
 }
 
 void CMultiPlayTradeScene::LoadMenuResource() {
@@ -228,368 +244,372 @@ void CMultiPlayTradeScene::LoadMenuResource() {
     mMessages->FindOrLoad(0x100010c);
     mMessages->FindOrLoad(0x10000f6);
     mMenuManager.StartLoadMenu(0, 0x1388, 0x3000, 0x1000, 0, 1, 0);
-    func_ov026_020e3d54();
-    func_ov026_020e3e88();
-    func_ov026_020e3ffc();
-    func_ov026_020e4104();
-    func_ov026_020e4168();
-    mUnk_23c8.func_ov026_020e2cb0(&mMenuManager, mUnk_248c, mUnk_2484);
+    InitTextBoxes();
+    LoadIconObjects();
+    InitMemberButtons();
+    InitTouchRects();
+    InitLockedMarks();
+    mSealInfo.Init(&mMenuManager, mOtherMemberAids, mOtherMemberCount);
     mMenuManager.SetButtonPriority(0, 5, 1);
     mMenuManager.SetButtonPriority(0, 6, 1);
     mMenuManager.SetButtonPriority(0, 0x28, 1);
     mMenuManager.SetButtonPriority(0, 0x34, 1);
-    func_ov026_020e4198();
-    func_ov026_020e4214();
-    func_ov026_020e5ae0();
-    SetLinkLevelButton(1, mUnk_23c8.func_ov026_020e2da8(), LINK_LEVEL_SOURCE_COMMU);
-    func_ov026_020e4a28(3, 1);
-    mUnk_258c = 0;
-    mUnk_2500 = 1;
+    PrintFixedLabels();
+    ShowCatches();
+    ClearCursor();
+    SetLinkLevelButton(1, mSealInfo.GetLinkLevelButtonId(), LINK_LEVEL_SOURCE_COMMU);
+    SelectMember(TRADE_MEMBER_NONE, TRUE);
+    mIsCancelPending = FALSE;
+    mNeedsListRedraw = TRUE;
 }
 
 void CMultiPlayTradeScene::ReleaseMenuResource() {
-    mUnk_23c8.func_ov026_020e2d60();
+    mSealInfo.NopSealInfo();
 }
 
-void CMultiPlayTradeScene::func_ov026_020e3d54() {
+void CMultiPlayTradeScene::InitTextBoxes() {
     s32 i;
-    s32 n = 0;
+    s32 textBox = 0;
 
-    mMenuManager.InitLabelTextBox(0, 0x17, n++, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x17, textBox++, 0x1000115, -1, -1);
     for (i = 0; i < 3; i++) {
-        mMenuManager.InitLabelTextBox(0, i + 0x18, n++, 0x1000115, -1, -1);
+        mMenuManager.InitLabelTextBox(0, i + 0x18, textBox++, 0x1000115, -1, -1);
     }
-    mMenuManager.InitLabelTextBox(0, 0x1b, n++, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x1b, textBox++, 0x1000115, -1, -1);
     for (i = 0; i < 8; i++) {
-        mMenuManager.InitLabelTextBox(0, i + 0x1c, n++, 0x1000115, -1, -1);
+        mMenuManager.InitLabelTextBox(0, i + 0x1c, textBox++, 0x1000115, -1, -1);
     }
-    mMenuManager.InitLabelTextBox(0, 0x24, n++, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x25, n, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x24, textBox++, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x25, textBox, 0x1000115, -1, -1);
 }
 
-void CMultiPlayTradeScene::func_ov026_020e3e88() {
+void CMultiPlayTradeScene::LoadIconObjects() {
     s32 i;
     s32 j = 0;
     s32 k;
-    s32 l;
+    s32 assistOffset;
 
     for (i = 0, j = 0; i < 8; i++) {
-        mUnk_2594[i] = mMenuManager.LoadObjFiles(0, j + 0xe7a, j + 0xe79, j + 0xe7b, j + 0xe7c, 1, 1);
-        mMenuManager.SetExtObjAnimation(0, i + 7, mUnk_2594[i], 0);
-        mMenuManager.SetExtObjVisible(0, i + 7, 0);
+        mIconFiles[i] = mMenuManager.LoadObjFiles(0, j + 0xe7a, j + 0xe79, j + 0xe7b, j + 0xe7c, 1, 1);
+        mMenuManager.SetExtObjAnimation(0, i + 7, mIconFiles[i], 0);
+        mMenuManager.SetExtObjVisible(0, i + 7, FALSE);
         mMenuManager.func_0201704c(0, i + 7);
         j += 4;
     }
-    for (k = 0, l = 0; k < 8; k++) {
-        mUnk_25b4[k] = mMenuManager.LoadObjFiles(0, l + 0xe02, l + 0xe01, l + 0xe03, l + 0xe04, k == 0 ? 2 : -2, 1);
-        mMenuManager.SetExtObjAnimation(0, k + 0xf, mUnk_25b4[k], 0);
-        mMenuManager.SetExtObjVisible(0, k + 0xf, 0);
+    for (k = 0, assistOffset = 0; k < 8; k++) {
+        mAssistIconFiles[k] = mMenuManager.LoadObjFiles(0, assistOffset + 0xe02, assistOffset + 0xe01,
+                                                        assistOffset + 0xe03, assistOffset + 0xe04, k == 0 ? 2 : -2, 1);
+        mMenuManager.SetExtObjAnimation(0, k + 0xf, mAssistIconFiles[k], 0);
+        mMenuManager.SetExtObjVisible(0, k + 0xf, FALSE);
         mMenuManager.func_0201704c(0, k + 0xf);
-        l += 4;
+        assistOffset += 4;
     }
 }
 
-void CMultiPlayTradeScene::func_ov026_020e3ffc() {
+void CMultiPlayTradeScene::InitMemberButtons() {
     s32 j;
     s32 i;
 
     for (i = 0, j = 2; i < 3; j += 2, i++) {
-        if (i < mUnk_2484) {
-            mMenuManager.SetButtonVisible(0, i, 1);
-            mMenuManager.SetButtonAnimation(0, i, mUnk_248c[i]);
+        if (i < mOtherMemberCount) {
+            mMenuManager.SetButtonVisible(0, i, TRUE);
+            mMenuManager.SetButtonAnimation(0, i, mOtherMemberAids[i]);
             mMenuManager.ClearLabel(0, i + 0x18, 0);
-            if (i < mUnk_2484) {
-                mMenuManager.PrintLabelText(0, i + 0x18, gCommuDataManager->GetPlayerName(mUnk_248c[i]), mUnk_25d4[j],
-                                            mUnk_25d4[j + 1], 1, 1, 0);
+            if (i < mOtherMemberCount) {
+                mMenuManager.PrintLabelText(0, i + 0x18, gCommuDataManager->GetPlayerName(mOtherMemberAids[i]),
+                                            mLabelPositions[j], mLabelPositions[j + 1], 1, 1, 0);
             }
             mMenuManager.SetButtonPriority(0, i, 1);
         } else {
-            mMenuManager.SetButtonVisible(0, i, 0);
+            mMenuManager.SetButtonVisible(0, i, FALSE);
         }
     }
 }
 
-void CMultiPlayTradeScene::func_ov026_020e4104() {
-    s32 v2;
-    s32 v4;
+void CMultiPlayTradeScene::InitTouchRects() {
+    s32 rectX;
+    s32 row;
 
-    for (s32 v1 = 0; v1 < 8; v1++) {
-        v2 = v1 % 2 * 0x70 + 0x10;
-        v4 = v1 / 2 + 1;
-        mUnk_2508[v1].mUnk_00 = v2;
-        mUnk_2508[v1].mUnk_04 = v4 * 0x18;
-        mUnk_2508[v1].mUnk_08 = 0x70;
-        mUnk_2508[v1].mUnk_0c = 0x18;
+    for (s32 i = 0; i < 8; i++) {
+        rectX = i % 2 * 0x70 + 0x10;
+        row = i / 2 + 1;
+        mTouchRects[i].mUnk_00 = rectX;
+        mTouchRects[i].mUnk_04 = row * 0x18;
+        mTouchRects[i].mUnk_08 = 0x70;
+        mTouchRects[i].mUnk_0c = 0x18;
     }
 }
 
-void CMultiPlayTradeScene::func_ov026_020e4168() {
-    s32 v1;
-
-    for (v1 = 0; v1 < 8; v1++) {
-        mMenuManager.func_02016e8c(0, v1 + 0x2c);
-    }
-}
-
-void CMultiPlayTradeScene::func_ov026_020e4198() {
-    mMenuManager.ClearLabel(0, 0x1b, 0);
-    mMenuManager.PrintLabelText(0, 0x1b, mMessages->GetMessage(0x10000f6, 0xc), mUnk_25d4[8], mUnk_25d4[9], 3, 1, 0);
-}
-
-void CMultiPlayTradeScene::func_ov026_020e4214() {
+void CMultiPlayTradeScene::InitLockedMarks() {
     s32 i;
-    s32 n;
 
-    n = mUnk_24b8.GetCount();
-    for (i = 0; i < n; i++) {
-        s32 j = i * 2 + 10;
-        PokeParam *v6 = gPokeParamTable.GetEntry(mUnk_24b8.Get(i));
-        mMenuManager.ClearLabel(0, i + 0x1c, 0);
-        mMenuManager.SetExtObjVisible(0, i + 7, 1);
-        mMenuManager.SetExtObjVisible(0, i + 0xf, 1);
-        s32 v7 = v6->mIconNumber << 2;
-        mMenuManager.ReloadObjFiles(0, mUnk_2594[i], v7 + 0xe7a, v7 + 0xe79, v7 + 0xe7b, v7 + 0xe7c, 1);
-        s32 v8 = v6->mAssistKind << 2;
-        mMenuManager.ReloadObjFiles(0, mUnk_25b4[i], v8 + 0xe02, v8 + 0xe01, v8 + 0xe03, v8 + 0xe04, -2);
-        mMenuManager.PrintLabelText(0, i + 0x1c, mMessages->GetMessage(0x100010c, v6->mBrowserNumber), mUnk_25d4[j],
-                                    mUnk_25d4[j + 1], 1, 1, 1);
-    }
-    for (; n < 8; n++) {
-        mMenuManager.ClearLabel(0, n + 0x1c, 0);
-        mMenuManager.SetExtObjVisible(0, n + 7, 0);
-        mMenuManager.SetExtObjVisible(0, n + 0xf, 0);
+    for (i = 0; i < 8; i++) {
+        mMenuManager.func_02016e8c(0, i + 0x2c);
     }
 }
 
-void CMultiPlayTradeScene::func_ov026_020e4424() {
-    s32 v1;
-    s32 v2;
+void CMultiPlayTradeScene::PrintFixedLabels() {
+    mMenuManager.ClearLabel(0, 0x1b, 0);
+    mMenuManager.PrintLabelText(0, 0x1b, mMessages->GetMessage(0x10000f6, 0xc), mLabelPositions[8], mLabelPositions[9],
+                                3, 1, 0);
+}
 
-    if (mUnk_2588 != 0 || mUnk_24b8.GetCount() <= 0) {
-        for (v1 = 0; v1 < 3; v1++) {
-            mMenuManager.SetButtonAnimation(0, v1, mUnk_248c[v1] + 8);
+void CMultiPlayTradeScene::ShowCatches() {
+    s32 i;
+    s32 count;
+
+    count = mOwnCatches.GetCount();
+    for (i = 0; i < count; i++) {
+        s32 j = i * 2 + 10;
+        PokeParam *pokeParam = gPokeParamTable.GetEntry(mOwnCatches.Get(i));
+        mMenuManager.ClearLabel(0, i + 0x1c, 0);
+        mMenuManager.SetExtObjVisible(0, i + 7, TRUE);
+        mMenuManager.SetExtObjVisible(0, i + 0xf, TRUE);
+        s32 iconOffset = pokeParam->mIconNumber << 2;
+        mMenuManager.ReloadObjFiles(0, mIconFiles[i], iconOffset + 0xe7a, iconOffset + 0xe79, iconOffset + 0xe7b,
+                                    iconOffset + 0xe7c, 1);
+        s32 assistOffset = pokeParam->mAssistKind << 2;
+        mMenuManager.ReloadObjFiles(0, mAssistIconFiles[i], assistOffset + 0xe02, assistOffset + 0xe01,
+                                    assistOffset + 0xe03, assistOffset + 0xe04, -2);
+        mMenuManager.PrintLabelText(0, i + 0x1c, mMessages->GetMessage(0x100010c, pokeParam->mBrowserNumber),
+                                    mLabelPositions[j], mLabelPositions[j + 1], 1, 1, 1);
+    }
+    for (; count < 8; count++) {
+        mMenuManager.ClearLabel(0, count + 0x1c, 0);
+        mMenuManager.SetExtObjVisible(0, count + 7, FALSE);
+        mMenuManager.SetExtObjVisible(0, count + 0xf, FALSE);
+    }
+}
+
+void CMultiPlayTradeScene::RefreshMemberButtons() {
+    s32 i;
+    s32 j;
+
+    if (mIsFinished != FALSE || mOwnCatches.GetCount() <= 0) {
+        for (i = 0; i < 3; i++) {
+            mMenuManager.SetButtonAnimation(0, i, mOtherMemberAids[i] + 8);
         }
         return;
     }
-    for (v2 = 0; v2 < 3; v2++) {
-        if (v2 < mUnk_2484) {
-            if (v2 == mUnk_2504) {
-                mMenuManager.SetButtonAnimation(0, v2, mUnk_248c[v2] + 4);
+    for (j = 0; j < 3; j++) {
+        if (j < mOtherMemberCount) {
+            if (j == mSelectedMemberIndex) {
+                mMenuManager.SetButtonAnimation(0, j, mOtherMemberAids[j] + 4);
             } else {
-                mMenuManager.SetButtonAnimation(0, v2, mUnk_248c[v2]);
+                mMenuManager.SetButtonAnimation(0, j, mOtherMemberAids[j]);
             }
         } else {
-            mMenuManager.SetButtonAnimation(0, v2, mUnk_248c[v2] + 8);
+            mMenuManager.SetButtonAnimation(0, j, mOtherMemberAids[j] + 8);
         }
     }
 }
 
-void CMultiPlayTradeScene::func_ov026_020e4520() {
-    s32 v1;
-    s32 t5;
+void CMultiPlayTradeScene::RefreshCatchRows() {
+    s32 i;
+    s32 memberOffset;
 
-    for (v1 = 0; v1 < 8; v1++) {
-        if (mUnk_2504 == 3) {
-            if (v1 < mUnk_24b8.GetCount()) {
-                mMenuManager.QueueScreenCopy(0, v1);
+    for (i = 0; i < 8; i++) {
+        if (mSelectedMemberIndex == TRADE_MEMBER_NONE) {
+            if (i < mOwnCatches.GetCount()) {
+                mMenuManager.QueueScreenCopy(0, i);
             } else {
-                mMenuManager.QueueScreenCopy(0, v1 + 0x30);
+                mMenuManager.QueueScreenCopy(0, i + 0x30);
             }
-        } else if (v1 < mUnk_24b8.GetCount()) {
-            if (mUnk_2498.Get(v1) != FALSE) {
-                t5 = func_ov026_020e3934() << 3;
-                mMenuManager.QueueScreenCopy(0, t5 + 0x10 + v1);
+        } else if (i < mOwnCatches.GetCount()) {
+            if (mSelectFlags.Get(i) != FALSE) {
+                memberOffset = GetSelectedAid() << 3;
+                mMenuManager.QueueScreenCopy(0, memberOffset + 0x10 + i);
             } else {
-                mMenuManager.QueueScreenCopy(0, v1);
+                mMenuManager.QueueScreenCopy(0, i);
             }
         } else {
-            mMenuManager.QueueScreenCopy(0, v1 + 0x30);
+            mMenuManager.QueueScreenCopy(0, i + 0x30);
         }
     }
 }
 
-void CMultiPlayTradeScene::func_ov026_020e4600() {
+void CMultiPlayTradeScene::RefreshButtonsAndGuide() {
     mMenuManager.ClearLabel(0, 0x24, 0);
     mMenuManager.ClearLabel(0, 0x25, 0);
     mMenuManager.ClearLabel(0, 0x17, 0);
-    mMenuManager.SetButtonVisible(0, 5, 0);
-    mMenuManager.SetButtonVisible(0, 6, 0);
-    mMenuManager.SetButtonVisible(0, 0x28, 0);
+    mMenuManager.SetButtonVisible(0, 5, FALSE);
+    mMenuManager.SetButtonVisible(0, 6, FALSE);
+    mMenuManager.SetButtonVisible(0, 0x28, FALSE);
     mMenuManager.SetButtonAnimation(0, 5, 0);
     mMenuManager.SetButtonAnimation(0, 6, 0);
     mMenuManager.SetButtonAnimation(0, 0x28, 0);
-    if (mUnk_2498.HasAny()) {
-        mMenuManager.SetButtonVisible(0, 5, 1);
-        mMenuManager.PrintLabelText(0, 0x24, mMessages->GetMessage(0x10000f6, 0xf), mUnk_25d4[26], mUnk_25d4[27], 1, 1,
-                                    0);
-        mMenuManager.SetButtonVisible(0, 6, 1);
-        mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000f6, 0xd), mUnk_25d4[28], mUnk_25d4[29], 1, 1,
-                                    0);
-        mMenuManager.PrintLabelText(0, 0x17, mMessages->GetMessage(0x10000f6, 0xa), mUnk_25d4[0], mUnk_25d4[1], 0xb, 0,
-                                    0);
-    } else if (mUnk_2588 != 0) {
-        mMenuManager.SetButtonVisible(0, 0x28, 1);
-        mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000f6, 0xe), mUnk_25d4[28], mUnk_25d4[29], 1, 1,
-                                    0);
-        mMenuManager.PrintLabelText(0, 0x17, mMessages->GetMessage(0x10000f6, 9), mUnk_25d4[0], mUnk_25d4[1], 0xb, 0,
-                                    0);
+    if (mSelectFlags.HasAny()) {
+        mMenuManager.SetButtonVisible(0, 5, TRUE);
+        mMenuManager.PrintLabelText(0, 0x24, mMessages->GetMessage(0x10000f6, 0xf), mLabelPositions[26],
+                                    mLabelPositions[27], 1, 1, 0);
+        mMenuManager.SetButtonVisible(0, 6, TRUE);
+        mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000f6, 0xd), mLabelPositions[28],
+                                    mLabelPositions[29], 1, 1, 0);
+        mMenuManager.PrintLabelText(0, 0x17, mMessages->GetMessage(0x10000f6, 0xa), mLabelPositions[0],
+                                    mLabelPositions[1], 0xb, 0, 0);
+    } else if (mIsFinished != FALSE) {
+        mMenuManager.SetButtonVisible(0, 0x28, TRUE);
+        mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000f6, 0xe), mLabelPositions[28],
+                                    mLabelPositions[29], 1, 1, 0);
+        mMenuManager.PrintLabelText(0, 0x17, mMessages->GetMessage(0x10000f6, 9), mLabelPositions[0],
+                                    mLabelPositions[1], 0xb, 0, 0);
     } else {
-        s32 v1;
+        s32 messageIndex;
 
-        mMenuManager.SetButtonVisible(0, 6, 1);
-        mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000f6, 0xd), mUnk_25d4[28], mUnk_25d4[29], 1, 1,
-                                    0);
-        v1 = 8;
-        if (mUnk_24b8.GetCount() == 0) {
-            v1 = 0xb;
-        } else if (mUnk_2504 != 3) {
-            v1 = 0xa;
+        mMenuManager.SetButtonVisible(0, 6, TRUE);
+        mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000f6, 0xd), mLabelPositions[28],
+                                    mLabelPositions[29], 1, 1, 0);
+        messageIndex = 8;
+        if (mOwnCatches.GetCount() == 0) {
+            messageIndex = 0xb;
+        } else if (mSelectedMemberIndex != TRADE_MEMBER_NONE) {
+            messageIndex = 0xa;
         }
-        mMenuManager.PrintLabelText(0, 0x17, mMessages->GetMessage(0x10000f6, v1), mUnk_25d4[0], mUnk_25d4[1], 0xb, 0,
-                                    0);
+        mMenuManager.PrintLabelText(0, 0x17, mMessages->GetMessage(0x10000f6, messageIndex), mLabelPositions[0],
+                                    mLabelPositions[1], 0xb, 0, 0);
     }
 }
 
-void CMultiPlayTradeScene::func_ov026_020e4974() {
-    s32 v1;
-    s32 v3;
+void CMultiPlayTradeScene::RefreshLockedMarks() {
+    s32 i;
+    BOOL isLocked;
 
-    v1 = 0;
-    if (mUnk_24b8.GetCount() > 0) {
+    i = 0;
+    if (mOwnCatches.GetCount() > 0) {
         do {
-            v3 = gSaveData.IsMultiPartnerUnlocked(FindMultiPartnerIndex(mUnk_24b8.Get(v1))) == 0;
-            mMenuManager.SetButtonVisible(0, v1 + 0x2c, v3);
-            v1++;
-        } while (v1 < mUnk_24b8.GetCount());
+            isLocked = gSaveData.IsMultiPartnerUnlocked(FindMultiPartnerIndex(mOwnCatches.Get(i))) == FALSE;
+            mMenuManager.SetButtonVisible(0, i + 0x2c, isLocked);
+            i++;
+        } while (i < mOwnCatches.GetCount());
     }
-    if (v1 >= 8) {
+    if (i >= 8) {
         return;
     }
     do {
-        mMenuManager.SetButtonVisible(0, v1 + 0x2c, 0);
-        v1++;
-    } while (v1 < 8);
+        mMenuManager.SetButtonVisible(0, i + 0x2c, FALSE);
+        i++;
+    } while (i < 8);
 }
 
-s32 CMultiPlayTradeScene::func_ov026_020e4a28(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+BOOL CMultiPlayTradeScene::SelectMember(s32 memberIndex, s32 redrawsSealInfo) {
+    BOOL isNone;
+    s32 prevIndex;
+    BOOL hasCatches;
+    BOOL canSelect;
+    s32 selectedIndex;
+    BOOL clearsCursor;
+    BOOL isChanged;
 
-    v2 = mUnk_2504;
-    v1 = a1 == 3;
-    if (v1 != 0 || (a1 != v2 && a1 < mUnk_2484)) {
-        if (mUnk_24b8.GetCount() <= 0) {
-            v3 = 0;
+    prevIndex = mSelectedMemberIndex;
+    isNone = memberIndex == TRADE_MEMBER_NONE;
+    if (isNone != FALSE || (memberIndex != prevIndex && memberIndex < mOtherMemberCount)) {
+        if (mOwnCatches.GetCount() <= 0) {
+            hasCatches = FALSE;
         } else {
-            v3 = 1;
+            hasCatches = TRUE;
         }
-        v4 = mUnk_2588 == 0 && v3 != 0;
-        if (v1 != 0 || v4 != 0) {
-            mUnk_2504 = a1;
+        canSelect = mIsFinished == FALSE && hasCatches != FALSE;
+        if (isNone != FALSE || canSelect != FALSE) {
+            mSelectedMemberIndex = memberIndex;
         }
-        mUnk_2498.Clear();
-        v5 = mUnk_2504;
-        if (v5 == 3) {
-            if (!(a1 != 3 && v3 == 0)) {
-                v6 = 1;
+        mSelectFlags.Clear();
+        selectedIndex = mSelectedMemberIndex;
+        if (selectedIndex == TRADE_MEMBER_NONE) {
+            if (!(memberIndex != TRADE_MEMBER_NONE && hasCatches == FALSE)) {
+                clearsCursor = TRUE;
             } else {
-                v6 = 0;
+                clearsCursor = FALSE;
             }
-            if (v6 != 0) {
-                func_ov026_020e5ae0();
+            if (clearsCursor != FALSE) {
+                ClearCursor();
             }
             GX_SetVisiblePlane(0x1f);
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 3, 0xe, 9, 7);
         } else {
-            func_ov026_020e5660(v5);
+            SetCursor(selectedIndex);
             GX_SetVisiblePlane(0x1d);
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
         }
-        func_ov026_020e38c4(a2);
+        RefreshView(redrawsSealInfo);
     }
-    if (v2 == mUnk_2504) {
-        v7 = 0;
+    if (prevIndex == mSelectedMemberIndex) {
+        isChanged = FALSE;
     } else {
-        v7 = 1;
+        isChanged = TRUE;
     }
-    return v7;
+    return isChanged;
 }
 
 s32 CMultiPlayTradeScene::Update() {
-    if (mUnk_264c != 0) {
-        mUnk_23c8.func_ov026_020e2db0(mUnk_2504);
-        mUnk_264c = 0;
+    if (mNeedsSealInfoRedraw != FALSE) {
+        mSealInfo.ShowCatches(mSelectedMemberIndex);
+        mNeedsSealInfoRedraw = FALSE;
     }
     CMultiPlayTransmissionMenuScene::Update();
 }
 
 void CMultiPlayTradeScene::UpdateMenu() {
-    if (func_ov026_020e4c9c() != 0) {
+    if (UpdateSync() != FALSE) {
         return;
     }
-    if (mUnk_258c != 0 && IsSceneChangeRequested() == 0) {
+    if (mIsCancelPending != FALSE && IsSceneChangeRequested() == FALSE) {
         StartSeqArc(6);
         mMenuManager.SetButtonAnimation(0, 0x28, 1);
-        if (func_ov026_020e4a28(3, 0) != 0) {
-            mUnk_23c8.func_ov026_020e2db0(mUnk_2504);
+        if (SelectMember(TRADE_MEMBER_NONE, FALSE) != FALSE) {
+            mSealInfo.ShowCatches(mSelectedMemberIndex);
         }
-        mUnk_258c = 0;
+        mIsCancelPending = FALSE;
     }
-    if (func_ov026_020e4f90() != 0) {
+    if (UpdateKeyInput() != FALSE) {
         return;
     }
-    if (func_ov026_020e50e0(mMenuManager.GetPressedButtonId(1)) != 0) {
+    if (OnButtonPressed(mMenuManager.GetPressedButtonId(1)) != FALSE) {
         return;
     }
-    func_ov026_020e5458(func_ov026_020e54a8());
+    ToggleCatch(GetTouchedCatch());
 }
 
-s32 CMultiPlayTradeScene::func_ov026_020e4c9c() {
-    s32 v1;
-    s32 v9;
-    CCommuDataManager *v2;
-    s32 *v3;
-    u8 *v4;
-    s32 *v6;
-    s32 v7;
-    s32 v8;
-    s32 v10;
+BOOL CMultiPlayTradeScene::UpdateSync() {
+    s32 ownAid;
+    s32 otherAid;
+    CCommuDataManager *commuDataManager;
+    s32 *syncSteps;
+    u8 *changeCounts;
+    s32 *steps;
+    s32 memberAid;
+    s32 memberStepAid;
+    s32 otherStepAid;
 
-    v1 = mUnk_2488;
-    v2 = gCommuDataManager;
-    if (v1 != 0) {
-        v3 = gCommuData.mSyncSteps;
-        if (*v3 == 6) {
-            v3[v2->GetAid()] = 7;
+    ownAid = mOwnAid;
+    commuDataManager = gCommuDataManager;
+    if (ownAid != 0) {
+        syncSteps = gCommuData.mSyncSteps;
+        if (*syncSteps == 6) {
+            syncSteps[commuDataManager->GetAid()] = 7;
             gCommuData.mQuestState = 3;
             RequestScene(-3);
-            func_ov026_020e4f18();
-            return 1;
+            PrintCancelFinishLabel();
+            return TRUE;
         }
-        v4 = gCommuData.mListChangeCounts;
-        if (*v4 != v4[v1]) {
-            return 1;
+        changeCounts = gCommuData.mListChangeCounts;
+        if (*changeCounts != changeCounts[ownAid]) {
+            return TRUE;
         }
-        if (mUnk_2588 != 0) {
-            v3[v2->GetAid()] = 6;
+        if (mIsFinished != FALSE) {
+            syncSteps[commuDataManager->GetAid()] = 6;
         } else {
-            v3[v2->GetAid()] = 0;
+            syncSteps[commuDataManager->GetAid()] = 0;
         }
     } else {
-        if ((v6 = gCommuData.mSyncSteps)[v2->GetAid()] == 6) {
-            for (v7 = 1; v7 < 4; v7++) {
-                if (v2->IsConnected(v7) != 0) {
-                    if (v2->GetPlayerMode(v7 & 0xff) == 5) {
-                        v8 = v7;
-                        if (v7 < 0) {
-                            v8 = v2->GetAid();
+        if ((steps = gCommuData.mSyncSteps)[commuDataManager->GetAid()] == 6) {
+            for (memberAid = 1; memberAid < 4; memberAid++) {
+                if (commuDataManager->IsConnected(memberAid) != 0) {
+                    if (commuDataManager->GetPlayerMode(memberAid & 0xff) == 5) {
+                        memberStepAid = memberAid;
+                        if (memberAid < 0) {
+                            memberStepAid = commuDataManager->GetAid();
                         }
-                        if (gCommuData.mSyncSteps[v8] != 7) {
+                        if (gCommuData.mSyncSteps[memberStepAid] != 7) {
                             break;
                         }
                     } else {
@@ -597,193 +617,194 @@ s32 CMultiPlayTradeScene::func_ov026_020e4c9c() {
                     }
                 }
             }
-            if (v7 >= 4) {
+            if (memberAid >= 4) {
                 RequestScene(-3);
-                func_ov026_020e4f18();
-                return 1;
+                PrintCancelFinishLabel();
+                return TRUE;
             }
         } else {
-            if (mUnk_2588 != 0) {
-                if (v2->IsDisconnected() == 0) {
-                    for (v9 = 1; v9 < 4; v9++) {
-                        if (v2->IsConnected(v9) != 0) {
-                            v10 = v9;
-                            if (v9 < 0) {
-                                v10 = v2->GetAid();
+            if (mIsFinished != FALSE) {
+                if (commuDataManager->IsDisconnected() == 0) {
+                    for (otherAid = 1; otherAid < 4; otherAid++) {
+                        if (commuDataManager->IsConnected(otherAid) != 0) {
+                            otherStepAid = otherAid;
+                            if (otherAid < 0) {
+                                otherStepAid = commuDataManager->GetAid();
                             }
-                            if (gCommuData.mSyncSteps[v10] != 6) {
+                            if (gCommuData.mSyncSteps[otherStepAid] != 6) {
                                 break;
                             }
                         }
                     }
-                    if (v9 >= 4) {
+                    if (otherAid >= 4) {
                         gCommuData.mQuestState = 3;
-                        v6[v2->GetAid()] = 6;
-                        return 1;
+                        steps[commuDataManager->GetAid()] = 6;
+                        return TRUE;
                     }
                 } else {
                     goto l_end;
                 }
             }
-            v6[v2->GetAid()] = 1;
+            steps[commuDataManager->GetAid()] = 1;
         }
     }
 l_end:
-    func_ov026_020e5b24();
-    return 0;
+    SyncCatches();
+    return FALSE;
 }
 
-void CMultiPlayTradeScene::func_ov026_020e4f18() {
+void CMultiPlayTradeScene::PrintCancelFinishLabel() {
     mMenuManager.ClearLabel(0, 0x25, 0);
-    mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000f6, 0xe), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
+    mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000f6, 0xe), mLabelPositions[28],
+                                mLabelPositions[29], 1, 1, 0);
 }
 
-s32 CMultiPlayTradeScene::func_ov026_020e4f90() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+BOOL CMultiPlayTradeScene::UpdateKeyInput() {
+    s32 handled;
+    s32 pressed;
+    s32 cursor;
 
-    v1 = 1;
-    v2 = gKeyInput.GetPadKey()->mPressed;
-    if ((u16) (v2 & 1) != 0) {
-        v3 = mUnk_2590;
-        if (v3 != 0xe) {
-            if (func_ov026_020e59e4(v3) != 0) {
-                func_ov026_020e50e0(mUnk_2590);
+    handled = 1;
+    pressed = gKeyInput.GetPadKey()->mPressed;
+    if ((u16) (pressed & 1) != 0) {
+        cursor = mCursorIndex;
+        if (cursor != TRADE_CURSOR_NONE) {
+            if (IsMemberCursor(cursor) != FALSE) {
+                OnButtonPressed(mCursorIndex);
             } else {
-                if (func_ov026_020e5a00(mUnk_2590) != 0) {
-                    func_ov026_020e5458(mUnk_2590 - 3);
-                } else if (mUnk_2590 == 0xb) {
-                    func_ov026_020e50e0(5);
-                } else if (mUnk_2588 != 0) {
-                    func_ov026_020e50e0(0x28);
+                if (IsCatchCursor(mCursorIndex) != FALSE) {
+                    ToggleCatch(mCursorIndex - TRADE_CURSOR_FIRST_CATCH);
+                } else if (mCursorIndex == TRADE_CURSOR_SEND) {
+                    OnButtonPressed(5);
+                } else if (mIsFinished != FALSE) {
+                    OnButtonPressed(0x28);
                 } else {
-                    func_ov026_020e50e0(6);
+                    OnButtonPressed(6);
                 }
             }
         }
-    } else if ((u16) (v2 & 0x20) != 0) {
-        func_ov026_020e5570(0);
-    } else if ((u16) (v2 & 0x10) != 0) {
-        func_ov026_020e5570(v1);
-    } else if ((u16) (v2 & 0x40) != 0) {
-        func_ov026_020e5570(2);
-    } else if ((u16) (v2 & 0x80) == 0) {
-        v1 = 0;
+    } else if ((u16) (pressed & 0x20) != 0) {
+        MoveCursor(TRADE_MOVE_LEFT);
+    } else if ((u16) (pressed & 0x10) != 0) {
+        MoveCursor(handled);
+    } else if ((u16) (pressed & 0x40) != 0) {
+        MoveCursor(TRADE_MOVE_UP);
+    } else if ((u16) (pressed & 0x80) == 0) {
+        handled = 0;
     } else {
-        func_ov026_020e5570(3);
+        MoveCursor(TRADE_MOVE_DOWN);
     }
-    return v1;
+    return handled;
 }
 
-s32 CMultiPlayTradeScene::func_ov026_020e50e0(s32 a1) {
-    s32 v1 = 1;
+BOOL CMultiPlayTradeScene::OnButtonPressed(s32 buttonId) {
+    BOOL handled = TRUE;
 
-    if (mUnk_2588 != 0 && a1 != 0x28) {
-        a1 = -1;
+    if (mIsFinished != FALSE && buttonId != 0x28) {
+        buttonId = -1;
     }
-    switch (a1) {
+    switch (buttonId) {
         case 0:
-            if (func_ov026_020e4a28(0, 0)) {
+            if (SelectMember(0, FALSE)) {
                 StartSeqArc(4);
-                mUnk_23c8.func_ov026_020e2db0(mUnk_2504);
+                mSealInfo.ShowCatches(mSelectedMemberIndex);
             }
             break;
         case 1:
-            if (func_ov026_020e4a28(1, 0)) {
+            if (SelectMember(1, FALSE)) {
                 StartSeqArc(4);
-                mUnk_23c8.func_ov026_020e2db0(mUnk_2504);
+                mSealInfo.ShowCatches(mSelectedMemberIndex);
             }
             break;
         case 2:
-            if (func_ov026_020e4a28(2, 0)) {
+            if (SelectMember(2, FALSE)) {
                 StartSeqArc(4);
-                mUnk_23c8.func_ov026_020e2db0(mUnk_2504);
+                mSealInfo.ShowCatches(mSelectedMemberIndex);
             }
             break;
         case 5: {
-            CCommuDataManager *v2;
-            s32 v4;
-            s32 v5;
+            CCommuDataManager *commuDataManager;
+            s32 sentCount;
+            s32 targetAid;
 
             StartSeqArc(5);
-            mUnk_2480 = 1;
-            mUnk_24dc.Clear();
-            v2 = gCommuDataManager;
-            for (s32 v3 = mUnk_24b8.GetCount() - 1; v3 >= 0; v3--) {
-                if (mUnk_2498.Get(v3)) {
-                    mUnk_24dc.Add(mUnk_24b8.Get(v3));
+            mNeedsCatchUpdate = TRUE;
+            mSentCatches.Clear();
+            commuDataManager = gCommuDataManager;
+            for (s32 i = mOwnCatches.GetCount() - 1; i >= 0; i--) {
+                if (mSelectFlags.Get(i)) {
+                    mSentCatches.Add(mOwnCatches.Get(i));
                 }
             }
-            v4 = mUnk_24dc.GetCount();
-            for (s32 v3 = 0; v3 < v4; v3++) {
-                s32 v7 = mUnk_24dc.Get(v3);
-                s32 v8 = mUnk_2488;
+            sentCount = mSentCatches.GetCount();
+            for (s32 i = 0; i < sentCount; i++) {
+                s32 pokemonId = mSentCatches.Get(i);
+                s32 fromAid = mOwnAid;
 
-                gCommuData.mMovedPokemon.mPokemonIds[v3] = v7;
-                gCommuData.mMovedPokemon.mOwners[v3] = v8;
+                gCommuData.mMovedPokemon.mPokemonIds[i] = pokemonId;
+                gCommuData.mMovedPokemon.mOwners[i] = fromAid;
             }
-            gCommuData.mMovedPokemon.mCount = v4;
-            mUnk_24b8.Clear();
-            v5 = func_ov026_020e3934();
-            if (mUnk_2488 == 0) {
-                v2->MovePokemonIds(mUnk_2488, &gCommuData.mMovedPokemon, v5);
+            gCommuData.mMovedPokemon.mCount = sentCount;
+            mOwnCatches.Clear();
+            targetAid = GetSelectedAid();
+            if (mOwnAid == 0) {
+                commuDataManager->MovePokemonIds(mOwnAid, &gCommuData.mMovedPokemon, targetAid);
             } else {
-                s32 v6 = 0;
+                s32 step = 0;
 
-                switch (v5) {
+                switch (targetAid) {
                     case 0:
-                        v6 = 2;
+                        step = 2;
                         break;
                     case 1:
-                        v6 = 3;
+                        step = 3;
                         break;
                     case 2:
-                        v6 = 4;
+                        step = 4;
                         break;
                     case 3:
-                        v6 = 5;
+                        step = 5;
                         break;
                 }
-                gCommuData.mSyncSteps[v2->GetAid()] = v6;
-                gCommuData.mListChangeCounts[mUnk_2488]++;
+                gCommuData.mSyncSteps[commuDataManager->GetAid()] = step;
+                gCommuData.mListChangeCounts[mOwnAid]++;
             }
-            mUnk_2500 = 1;
+            mNeedsListRedraw = TRUE;
             mMenuManager.SetButtonAnimation(0, 5, 1);
-            func_ov026_020e4a28(3, 1);
+            SelectMember(TRADE_MEMBER_NONE, TRUE);
             break;
         }
         case 6:
             StartSeqArc(5);
-            mUnk_2588 = 1;
-            mUnk_258c = 0;
+            mIsFinished = TRUE;
+            mIsCancelPending = FALSE;
             mMenuManager.SetButtonAnimation(0, 6, 1);
-            if (func_ov026_020e4a28(3, 0)) {
-                mUnk_23c8.func_ov026_020e2db0(mUnk_2504);
+            if (SelectMember(TRADE_MEMBER_NONE, FALSE)) {
+                mSealInfo.ShowCatches(mSelectedMemberIndex);
             }
             break;
         case 0x28:
-            if (IsSceneChangeRequested() == 0) {
-                mUnk_2588 = 0;
-                mUnk_258c = 1;
+            if (IsSceneChangeRequested() == FALSE) {
+                mIsFinished = FALSE;
+                mIsCancelPending = TRUE;
             }
             break;
         default:
-            v1 = 0;
+            handled = FALSE;
             break;
     }
-    return v1;
+    return handled;
 }
 
-void CMultiPlayTradeScene::func_ov026_020e5458(s32 a1) {
-    if (a1 == -1) {
+void CMultiPlayTradeScene::ToggleCatch(s32 catchIndex) {
+    if (catchIndex == -1) {
         return;
     }
     StartSeqArc(4);
-    mUnk_2498.Toggle(a1);
-    func_ov026_020e5660(a1 + 3);
-    func_ov026_020e4520();
-    func_ov026_020e4600();
+    mSelectFlags.Toggle(catchIndex);
+    SetCursor(catchIndex + TRADE_CURSOR_FIRST_CATCH);
+    RefreshCatchRows();
+    RefreshButtonsAndGuide();
 }
 
 static inline s32 func_ov026_020e54a8_inl(UnkS32x4 *r, s32 x, s32 y) {
@@ -792,14 +813,14 @@ static inline s32 func_ov026_020e54a8_inl(UnkS32x4 *r, s32 x, s32 y) {
     }
     return 0;
 }
-s32 CMultiPlayTradeScene::func_ov026_020e54a8() {
-    struct CTouchPanel *v1 = gTouchInput.GetTouchPanel();
-    if (mUnk_2504 != 3 && v1->mPressed != 0) {
+s32 CMultiPlayTradeScene::GetTouchedCatch() {
+    struct CTouchPanel *panel = gTouchInput.GetTouchPanel();
+    if (mSelectedMemberIndex != TRADE_MEMBER_NONE && panel->mPressed != 0) {
         s32 i;
-        s32 x = v1->mX;
-        s32 y = v1->mY;
-        for (i = 0; i < mUnk_24b8.GetCount(); i++) {
-            if (func_ov026_020e54a8_inl(&mUnk_2508[i], x, y)) {
+        s32 x = panel->mX;
+        s32 y = panel->mY;
+        for (i = 0; i < mOwnCatches.GetCount(); i++) {
+            if (func_ov026_020e54a8_inl(&mTouchRects[i], x, y)) {
                 return i;
             }
         }
@@ -807,222 +828,222 @@ s32 CMultiPlayTradeScene::func_ov026_020e54a8() {
     return -1;
 }
 
-void CMultiPlayTradeScene::func_ov026_020e5570(s32 a1) {
-    s32 v1;
+void CMultiPlayTradeScene::MoveCursor(s32 direction) {
+    s32 newCursor;
 
-    if (mUnk_2588 != 0 || mUnk_24b8.GetCount() <= 0) {
-        func_ov026_020e5660(0xc);
+    if (mIsFinished != FALSE || mOwnCatches.GetCount() <= 0) {
+        SetCursor(TRADE_CURSOR_FINISH);
         return;
     }
-    if (func_ov026_020e5a38() != 0) {
-        func_ov026_020e5660(func_ov026_020e5758(a1, mUnk_2590));
+    if (IsCursorVisible() != FALSE) {
+        SetCursor(GetNextCursor(direction, mCursorIndex));
         return;
     }
-    if (mUnk_2504 == 3) {
-        if (a1 == 0) {
-            func_ov026_020e5660(mUnk_2484 - 1);
+    if (mSelectedMemberIndex == TRADE_MEMBER_NONE) {
+        if (direction == TRADE_MOVE_LEFT) {
+            SetCursor(mOtherMemberCount - 1);
             return;
         }
-        func_ov026_020e5660(0);
+        SetCursor(0);
         return;
     }
-    if (a1 == 0) {
-        v1 = mUnk_24b8.GetCount() > 1 ? 4 : 3;
-        func_ov026_020e5660(v1);
+    if (direction == TRADE_MOVE_LEFT) {
+        newCursor = mOwnCatches.GetCount() > 1 ? 4 : TRADE_CURSOR_FIRST_CATCH;
+        SetCursor(newCursor);
         return;
     }
-    if (a1 != 1) {
+    if (direction != TRADE_MOVE_RIGHT) {
         return;
     }
-    func_ov026_020e5660(3);
+    SetCursor(TRADE_CURSOR_FIRST_CATCH);
 }
 
-void CMultiPlayTradeScene::func_ov026_020e5660(s32 a1) {
-    s32 v1;
+void CMultiPlayTradeScene::SetCursor(s32 cursor) {
+    s32 catchIndex;
 
-    mUnk_2590 = a1;
-    if (a1 >= 0 && a1 <= 2) {
-        func_ov026_020e5afc(0);
-        mMenuManager.SetComponentPosition(0, 0x29, a1 * 0x4f + 8, 0);
+    mCursorIndex = cursor;
+    if (cursor >= 0 && cursor <= 2) {
+        SetCursorShape(TRADE_CURSOR_SHAPE_MEMBER);
+        mMenuManager.SetComponentPosition(0, 0x29, cursor * 0x4f + 8, 0);
         return;
     }
-    if (a1 >= 3 && a1 <= 0xa) {
-        func_ov026_020e5afc(1);
-        v1 = a1 - 3;
-        mMenuManager.SetComponentPosition(0, 0x2a, v1 % 2 * 0x78 + 8, v1 / 2 * 0x18 + 0x17);
+    if (cursor >= TRADE_CURSOR_FIRST_CATCH && cursor <= TRADE_CURSOR_LAST_CATCH) {
+        SetCursorShape(TRADE_CURSOR_SHAPE_CATCH);
+        catchIndex = cursor - TRADE_CURSOR_FIRST_CATCH;
+        mMenuManager.SetComponentPosition(0, 0x2a, catchIndex % 2 * 0x78 + 8, catchIndex / 2 * 0x18 + 0x17);
         return;
     }
-    if (a1 < 0xb) {
+    if (cursor < TRADE_CURSOR_SEND) {
         return;
     }
-    if (a1 > 0xc) {
+    if (cursor > TRADE_CURSOR_FINISH) {
         return;
     }
-    func_ov026_020e5afc(2);
-    mMenuManager.SetComponentPosition(0, 0x2b, (a1 - 0xb) * 0x78 + 0xa, 0x87);
+    SetCursorShape(TRADE_CURSOR_SHAPE_BOTTOM_BUTTON);
+    mMenuManager.SetComponentPosition(0, 0x2b, (cursor - TRADE_CURSOR_SEND) * 0x78 + 0xa, 0x87);
 }
 
-s32 CMultiPlayTradeScene::func_ov026_020e5758(s32 a1, u32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+s32 CMultiPlayTradeScene::GetNextCursor(s32 direction, u32 cursor) {
+    s32 nextCursor;
+    s32 downIndex;
+    s32 catchCount;
+    s32 upIndex;
+    s32 rightIndex;
+    s32 lastMember;
+    s32 leftIndex;
 
-    v1 = a2;
-    if (a1 == 0) {
-        if (func_ov026_020e59e4(a2) != 0) {
-            v1 = a2 - 1;
-            if (v1 < 0) {
-                v1 = 0;
+    nextCursor = cursor;
+    if (direction == TRADE_MOVE_LEFT) {
+        if (IsMemberCursor(cursor) != FALSE) {
+            nextCursor = cursor - 1;
+            if (nextCursor < 0) {
+                nextCursor = 0;
             }
-        } else if (func_ov026_020e5a00(a2) != 0) {
-            v8 = a2 - 3;
-            if (v8 % 2 != 0) {
-                v1 = a2 - 1;
+        } else if (IsCatchCursor(cursor) != FALSE) {
+            leftIndex = cursor - TRADE_CURSOR_FIRST_CATCH;
+            if (leftIndex % 2 != 0) {
+                nextCursor = cursor - 1;
             }
-        } else if (a2 == 0xc && mUnk_2498.HasAny() != FALSE) {
-            v1 = 0xb;
+        } else if (cursor == TRADE_CURSOR_FINISH && mSelectFlags.HasAny() != FALSE) {
+            nextCursor = TRADE_CURSOR_SEND;
         }
-    } else if (a1 == 1) {
-        if (func_ov026_020e59e4(a2) != 0) {
-            v1 = a2 + 1;
-            v7 = mUnk_2484 - 1;
-            if (v1 > v7) {
-                v1 = v7;
+    } else if (direction == TRADE_MOVE_RIGHT) {
+        if (IsMemberCursor(cursor) != FALSE) {
+            nextCursor = cursor + 1;
+            lastMember = mOtherMemberCount - 1;
+            if (nextCursor > lastMember) {
+                nextCursor = lastMember;
             }
-        } else if (func_ov026_020e5a00(a2) != 0) {
-            v6 = a2 - 3;
-            if (v6 % 2 == 0 && v6 < mUnk_24b8.GetCount() - 1) {
-                v1 = a2 + 1;
+        } else if (IsCatchCursor(cursor) != FALSE) {
+            rightIndex = cursor - TRADE_CURSOR_FIRST_CATCH;
+            if (rightIndex % 2 == 0 && rightIndex < mOwnCatches.GetCount() - 1) {
+                nextCursor = cursor + 1;
             }
         } else {
-            v1 = 0xc;
+            nextCursor = TRADE_CURSOR_FINISH;
         }
-    } else if (a1 == 2) {
-        if (func_ov026_020e5a00(a2) != 0) {
-            v1 = a2 - 2;
-            if (v1 < 3) {
-                v5 = a2 - 3;
-                v1 = v5 % 2 != 0 ? mUnk_2484 - 1 : 0;
+    } else if (direction == TRADE_MOVE_UP) {
+        if (IsCatchCursor(cursor) != FALSE) {
+            nextCursor = cursor - 2;
+            if (nextCursor < TRADE_CURSOR_FIRST_CATCH) {
+                upIndex = cursor - TRADE_CURSOR_FIRST_CATCH;
+                nextCursor = upIndex % 2 != 0 ? mOtherMemberCount - 1 : 0;
             }
-        } else if (func_ov026_020e5a1c(a2) != 0) {
-            if (a2 == 0xb) {
-                v3 = mUnk_24b8.GetCount();
-                if (v3 % 2 == 0) {
-                    v1 = mUnk_24b8.GetCount() + 1;
+        } else if (IsBottomButtonCursor(cursor) != FALSE) {
+            if (cursor == TRADE_CURSOR_SEND) {
+                catchCount = mOwnCatches.GetCount();
+                if (catchCount % 2 == 0) {
+                    nextCursor = mOwnCatches.GetCount() + 1;
                 } else {
-                    v1 = mUnk_24b8.GetCount() + 2;
+                    nextCursor = mOwnCatches.GetCount() + 2;
                 }
-            } else if (mUnk_2504 == 3) {
-                v1 = 0;
+            } else if (mSelectedMemberIndex == TRADE_MEMBER_NONE) {
+                nextCursor = 0;
             } else {
-                mUnk_24b8.GetCount();
-                v1 = mUnk_24b8.GetCount() + 2;
+                mOwnCatches.GetCount();
+                nextCursor = mOwnCatches.GetCount() + 2;
             }
         }
-    } else if (func_ov026_020e59e4(a2) != 0) {
-        if (mUnk_2504 == 3) {
-            v1 = 0xc;
-        } else if (a2 <= 1) {
-            v1 = 3;
-        } else if (mUnk_24b8.GetCount() > 1) {
-            v1 = 4;
+    } else if (IsMemberCursor(cursor) != FALSE) {
+        if (mSelectedMemberIndex == TRADE_MEMBER_NONE) {
+            nextCursor = TRADE_CURSOR_FINISH;
+        } else if (cursor <= 1) {
+            nextCursor = TRADE_CURSOR_FIRST_CATCH;
+        } else if (mOwnCatches.GetCount() > 1) {
+            nextCursor = 4;
         } else {
-            v1 = 3;
+            nextCursor = TRADE_CURSOR_FIRST_CATCH;
         }
-    } else if (func_ov026_020e5a00(a2) != 0) {
-        v1 = a2 + 2;
-        if (v1 - 3 >= mUnk_24b8.GetCount()) {
-            v2 = a2 - 3;
-            if (v2 % 2 == 0) {
-                if (mUnk_2498.HasAny() != FALSE) {
-                    v1 = 0xb;
+    } else if (IsCatchCursor(cursor) != FALSE) {
+        nextCursor = cursor + 2;
+        if (nextCursor - TRADE_CURSOR_FIRST_CATCH >= mOwnCatches.GetCount()) {
+            downIndex = cursor - TRADE_CURSOR_FIRST_CATCH;
+            if (downIndex % 2 == 0) {
+                if (mSelectFlags.HasAny() != FALSE) {
+                    nextCursor = TRADE_CURSOR_SEND;
                 } else {
-                    v1 = 0xc;
+                    nextCursor = TRADE_CURSOR_FINISH;
                 }
             } else {
-                v1 = 0xc;
+                nextCursor = TRADE_CURSOR_FINISH;
             }
         }
     }
-    return v1;
+    return nextCursor;
 }
 
-s32 CMultiPlayTradeScene::func_ov026_020e59e4(s32 a1) {
-    if (a1 >= 0 && a1 <= 2) {
-        return 1;
+BOOL CMultiPlayTradeScene::IsMemberCursor(s32 cursor) {
+    if (cursor >= 0 && cursor <= 2) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CMultiPlayTradeScene::func_ov026_020e5a00(s32 a1) {
-    if (a1 >= 3 && a1 <= 0xa) {
-        return 1;
+BOOL CMultiPlayTradeScene::IsCatchCursor(s32 cursor) {
+    if (cursor >= TRADE_CURSOR_FIRST_CATCH && cursor <= TRADE_CURSOR_LAST_CATCH) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CMultiPlayTradeScene::func_ov026_020e5a1c(s32 a1) {
-    if (a1 >= 0xb && a1 <= 0xc) {
-        return 1;
+BOOL CMultiPlayTradeScene::IsBottomButtonCursor(s32 cursor) {
+    if (cursor >= TRADE_CURSOR_SEND && cursor <= TRADE_CURSOR_FINISH) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CMultiPlayTradeScene::func_ov026_020e5a38() {
-    if (mMenuManager.IsButtonVisible(0, 0x29) != 0 || mMenuManager.IsButtonVisible(0, 0x2a) != 0 ||
-        mMenuManager.IsButtonVisible(0, 0x2b) != 0) {
-        return 1;
+BOOL CMultiPlayTradeScene::IsCursorVisible() {
+    if (mMenuManager.IsButtonVisible(0, 0x29) != FALSE || mMenuManager.IsButtonVisible(0, 0x2a) != FALSE ||
+        mMenuManager.IsButtonVisible(0, 0x2b) != FALSE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void CMultiPlayTradeScene::func_ov026_020e5a98() {
-    mMenuManager.SetButtonVisible(0, 0x29, 0);
-    mMenuManager.SetButtonVisible(0, 0x2a, 0);
-    mMenuManager.SetButtonVisible(0, 0x2b, 0);
+void CMultiPlayTradeScene::HideCursors() {
+    mMenuManager.SetButtonVisible(0, 0x29, FALSE);
+    mMenuManager.SetButtonVisible(0, 0x2a, FALSE);
+    mMenuManager.SetButtonVisible(0, 0x2b, FALSE);
 }
 
-void CMultiPlayTradeScene::func_ov026_020e5ae0() {
-    func_ov026_020e5a98();
-    mUnk_2590 = 0xe;
+void CMultiPlayTradeScene::ClearCursor() {
+    HideCursors();
+    mCursorIndex = TRADE_CURSOR_NONE;
 }
 
-void CMultiPlayTradeScene::func_ov026_020e5afc(s32 a1) {
-    func_ov026_020e5a98();
-    mMenuManager.SetButtonVisible(0, a1 + 0x29, 1);
+void CMultiPlayTradeScene::SetCursorShape(s32 shape) {
+    HideCursors();
+    mMenuManager.SetButtonVisible(0, shape + 0x29, TRUE);
 }
 
-void CMultiPlayTradeScene::func_ov026_020e5b24() {
-    CCommuDataManager *v4;
-    s32 v6;
-    s32 v3;
-    s32 v9;
+void CMultiPlayTradeScene::SyncCatches() {
+    CCommuDataManager *commuDataManager;
+    s32 aid;
+    s32 count;
+    s32 i;
     struct ResultCatches list;
 
-    v3 = 0;
-    v4 = gCommuDataManager;
-    for (v6 = 0; v6 < 4; v6++) {
-        if (v4->IsConnected(v6) != 0) {
-            for (v9 = 0; v9 < gCommuData.mPlayerPokemon[v6].mCount; v9++) {
-                list.mEntries[v3].mPokemonId = gCommuData.mPlayerPokemon[v6].mPokemonIds[v9];
-                list.mEntries[v3].mAid = v6;
-                v3++;
+    count = 0;
+    commuDataManager = gCommuDataManager;
+    for (aid = 0; aid < 4; aid++) {
+        if (commuDataManager->IsConnected(aid) != 0) {
+            for (i = 0; i < gCommuData.mPlayerPokemon[aid].mCount; i++) {
+                list.mEntries[count].mPokemonId = gCommuData.mPlayerPokemon[aid].mPokemonIds[i];
+                list.mEntries[count].mAid = aid;
+                count++;
             }
         }
     }
-    for (; v3 < 8; v3++) {
-        list.mEntries[v3].mPokemonId = -1;
-        list.mEntries[v3].mAid = -1;
+    for (; count < 8; count++) {
+        list.mEntries[count].mPokemonId = -1;
+        list.mEntries[count].mAid = -1;
     }
-    if (func_ov026_020e37c0(list) == 0) {
+    if (UpdateCatches(list) == FALSE) {
         return;
     }
-    if (IsResourceLoaded() == 0) {
+    if (IsResourceLoaded() == FALSE) {
         return;
     }
-    func_ov026_020e38c4(1);
+    RefreshView(TRUE);
 }

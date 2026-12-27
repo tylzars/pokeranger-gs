@@ -10,4 +10,4 @@ class CMultiPlayQuestResultScene;
 class CMultiPlayQuestResultScene;
 struct PlayerSexes;
 
-void func_ov026_020e1048(CMultiPlayQuestResultScene *a0, struct ResultCatches a1);
+void SetQuestResultCatches(CMultiPlayQuestResultScene *scene, struct ResultCatches catches);

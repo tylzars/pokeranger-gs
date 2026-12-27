@@ -172,7 +172,7 @@ public:
     BOOL HasAnim(u32 a1);
     void SetFacingMode(s32 a1, CActor *a2);
 
-    BOOL func_ov026_020e19e8_inline() {
+    BOOL LoadMemberActors_inline() {
         return mAnimPlayer.mCommandPos != 0;
     }
 

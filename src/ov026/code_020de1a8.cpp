@@ -68,8 +68,8 @@
 #include "ov026/code_020df074.h"
 
 CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() : mMenuManager(NULL) {
-    mFinalPokemon.mX = FALSE;
-    mFinalPokemon.mY = -1;
+    mRankPokemon.mX = FALSE;
+    mRankPokemon.mY = -1;
     mOwnAid = -1;
     mHasTrade = FALSE;
     mNextLabelOffsetY = 0;
@@ -82,9 +82,9 @@ CMultiPlayCaptureInfo::~CMultiPlayCaptureInfo() {
     NopCaptureInfo();
 }
 
-void CMultiPlayCaptureInfo::Init(MenuManager *menuManager, s32 hasFinalPokemon) {
+void CMultiPlayCaptureInfo::Init(MenuManager *menuManager, s32 hasRankPokemon) {
     mMenuManager = menuManager;
-    mFinalPokemon.mX = hasFinalPokemon;
+    mRankPokemon.mX = hasRankPokemon;
     mMessages->FindOrLoad(0x100010c);
     mMessages->FindOrLoad(0x10000f6);
     mMenuManager->StartLoadMenu(1, 0x1387, 0x1500, 0x800, 0, 1, 0);
@@ -92,8 +92,8 @@ void CMultiPlayCaptureInfo::Init(MenuManager *menuManager, s32 hasFinalPokemon) 
     InitTextBoxes();
     LoadIconObjects();
     PrintFixedLabels();
-    if (hasFinalPokemon != FALSE) {
-        ShowFinalPokemon();
+    if (hasRankPokemon != FALSE) {
+        ShowRankPokemon();
     }
     ShowCatches();
     mMenuManager->SetButtonPriority(1, 0, 1);
@@ -110,10 +110,10 @@ void CMultiPlayCaptureInfo::SetCatches(struct ResultCatches catches) {
     mCatches = catches;
 }
 
-void CMultiPlayCaptureInfo::SetFinalPokemonId(s32 pokemonId) {
-    mFinalPokemon.mY = pokemonId;
+void CMultiPlayCaptureInfo::SetRankPokemonId(s32 pokemonId) {
+    mRankPokemon.mY = pokemonId;
     if (pokemonId < 0) {
-        mFinalPokemon.mY = 0x2a4;
+        mRankPokemon.mY = 0x2a4;
     }
 }
 
@@ -169,7 +169,7 @@ void CMultiPlayCaptureInfo::PrintFixedLabels() {
     mMenuManager->PrintLabelText(1, 1, mMessages->GetMessage(0x10000f6, 5), 0x38, 4, 3, 1, FALSE);
 }
 
-void CMultiPlayCaptureInfo::ShowFinalPokemon() {
+void CMultiPlayCaptureInfo::ShowRankPokemon() {
     s32 partnerIndex;
     struct PokeParam *pokeParam;
     s32 iconOffset;
@@ -179,8 +179,8 @@ void CMultiPlayCaptureInfo::ShowFinalPokemon() {
 
     mMenuManager->ClearLabel(1, 3, 0);
     mMenuManager->ClearLabel(1, 0xc, 0);
-    partnerIndex = FindMultiPartnerIndex(mFinalPokemon.mY);
-    pokeParam = gPokeParamTable.GetEntry(mFinalPokemon.mY);
+    partnerIndex = FindMultiPartnerIndex(mRankPokemon.mY);
+    pokeParam = gPokeParamTable.GetEntry(mRankPokemon.mY);
     mMenuManager->SetExtObjVisible(1, 0x15, TRUE);
     mMenuManager->SetExtObjVisible(1, 0x1e, TRUE);
     iconOffset = pokeParam->mIconNumber << 2;
@@ -213,7 +213,7 @@ void CMultiPlayCaptureInfo::ShowCatches() {
 
     firstRow = 0;
     s32 rowEnd = 8;
-    if (mFinalPokemon.mX != FALSE) {
+    if (mRankPokemon.mX != FALSE) {
         firstRow = 1;
         rowEnd = 9;
     }

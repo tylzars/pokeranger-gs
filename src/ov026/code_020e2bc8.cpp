@@ -79,203 +79,209 @@
 #include "ov026/code_020e2a08_ov026.h"
 #include "main/code_0201ab68.h"
 
-CMultiPlaySealInfo::CMultiPlaySealInfo() : mUnk_04(0) {
-    mUnk_6c = 0;
-    mUnk_b0 = 0;
-    mUnk_b4 = 3;
-    MI_CpuFill8(&mUnk_20 + 1, 0, 0xc);
-    MI_CpuFill8(mUnk_70, 0, 0x20);
-    MI_CpuFill8(mUnk_90, 0, 0x20);
-    mUnk_08 = &gMessageFiles;
+CMultiPlaySealInfo::CMultiPlaySealInfo() : mMenuManager(NULL) {
+    mOtherMemberCount = 0;
+    mNeedsFullRedraw = FALSE;
+    mShownSelectedIndex = TRADE_MEMBER_NONE;
+    MI_CpuFill8(&mCatches + 1, 0, 0xc);
+    MI_CpuFill8(mIconFiles, 0, 0x20);
+    MI_CpuFill8(mAssistIconFiles, 0, 0x20);
+    mMessages = &gMessageFiles;
 }
 
 CMultiPlaySealInfo::~CMultiPlaySealInfo() {}
 
-void func_ov026_020e2c94(void *a0) {
+void SetSealInfoVisiblePlanes(void *sealInfo) {
     GXS_SetVisiblePlane(0x1f);
 }
 
-void CMultiPlaySealInfo::func_ov026_020e2cb0(MenuManager *a1, s32 *a2, s32 a3) {
-    s32 v1;
-    s32 v2;
+void CMultiPlaySealInfo::Init(MenuManager *menuManager, s32 *memberAids, s32 memberCount) {
+    s32 i;
+    s32 aid;
 
-    mUnk_04 = a1;
-    v1 = 0;
-    if (a3 > 0) {
+    mMenuManager = menuManager;
+    i = 0;
+    if (memberCount > 0) {
         do {
-            v2 = a2[v1];
-            mUnk_60[v1] = v2;
-            v1++;
-        } while (v1 < a3);
+            aid = memberAids[i];
+            mOtherMemberAids[i] = aid;
+            i++;
+        } while (i < memberCount);
     }
-    mUnk_6c = a3;
-    mUnk_04->StartLoadMenu(1, 0x13b2, 0x3000, 0x1000, 0, 1, 0);
-    func_ov026_020e3294();
-    func_ov026_020e335c();
-    func_ov026_020e34a8();
+    mOtherMemberCount = memberCount;
+    mMenuManager->StartLoadMenu(1, 0x13b2, 0x3000, 0x1000, 0, 1, 0);
+    InitTextBoxes();
+    LoadIconObjects();
+    PrintFixedLabels();
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 5, 0xe, 9, 7);
-    mUnk_b0 = 1;
+    mNeedsFullRedraw = TRUE;
 }
 
-void CMultiPlaySealInfo::func_ov026_020e2d60() {}
+void CMultiPlaySealInfo::NopSealInfo() {}
 
-ResultCatch *CMultiPlaySealInfo::func_ov026_020e2d64() {
-    return mUnk_20.mEntries;
+ResultCatch *CMultiPlaySealInfo::GetCatches() {
+    return mCatches.mEntries;
 }
 
-void CMultiPlaySealInfo::func_ov026_020e2d6c(struct ResultCatches a1) {
-    mUnk_20 = a1;
+void CMultiPlaySealInfo::SetCatches(struct ResultCatches catches) {
+    mCatches = catches;
 }
 
-s32 CMultiPlaySealInfo::func_ov026_020e2da8() {
+s32 CMultiPlaySealInfo::GetLinkLevelButtonId() {
     return 0x1c;
 }
 
-void CMultiPlaySealInfo::func_ov026_020e2db0(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void CMultiPlaySealInfo::ShowCatches(s32 selectedIndex) {
+    s32 x;
+    s32 y;
+    s32 catchIndex;
+    s32 iconIndex;
+    s32 column;
 
-    v4 = 0;
-    v1 = 0x18;
-    v2 = 0x38;
-    for (v5 = 0; v5 < mUnk_6c; v5++) {
-        s32 v7;
+    iconIndex = 0;
+    x = 0x18;
+    y = 0x38;
+    for (column = 0; column < mOtherMemberCount; column++) {
+        s32 aid;
 
-        v7 = mUnk_60[v5];
-        if (mUnk_b0 != 0 || (a1 != mUnk_b4 && (v5 == a1 || v5 == mUnk_b4))) {
-            s32 v8 = v5 * 3 + 0xc;
+        aid = mOtherMemberAids[column];
+        if (mNeedsFullRedraw != FALSE ||
+            (selectedIndex != mShownSelectedIndex && (column == selectedIndex || column == mShownSelectedIndex))) {
+            s32 copyIndex = column * 3 + 0xc;
 
-            if (v5 == a1) {
-                v8 = v5 * 3 + 0x15;
+            if (column == selectedIndex) {
+                copyIndex = column * 3 + 0x15;
             }
-            for (s32 v9 = 0; v9 < 3; v9++) {
-                mUnk_04->QueueScreenCopy(1, v8 + v9);
+            for (s32 i = 0; i < 3; i++) {
+                mMenuManager->QueueScreenCopy(1, copyIndex + i);
             }
-            if (v5 == a1) {
-                mUnk_04->ClearLabel(1, v5 + 1, 0);
-                mUnk_04->PrintLabelText(1, v5 + 0x1d, gCommuDataManager->GetPlayerName(v7), 0x20, 1, 0xb, 1, 0);
+            if (column == selectedIndex) {
+                mMenuManager->ClearLabel(1, column + 1, 0);
+                mMenuManager->PrintLabelText(1, column + 0x1d, gCommuDataManager->GetPlayerName(aid), 0x20, 1, 0xb, 1,
+                                             0);
             } else {
-                mUnk_04->ClearLabel(1, v5 + 0x1d, 0);
-                mUnk_04->PrintLabelText(1, v5 + 1, gCommuDataManager->GetPlayerName(v7), 0x20, 1, 0xb, 1, 0);
+                mMenuManager->ClearLabel(1, column + 0x1d, 0);
+                mMenuManager->PrintLabelText(1, column + 1, gCommuDataManager->GetPlayerName(aid), 0x20, 1, 0xb, 1, 0);
             }
         }
-        CatchList v6 = mUnk_20.CollectPlayerCatches(v7);
-        for (v3 = 0; v3 < v6.GetCount(); v3++) {
-            s32 v10;
-            s32 v11;
-            PokeParam *v12;
-            s32 v13;
-            s32 v14;
+        CatchList catches = mCatches.CollectPlayerCatches(aid);
+        for (catchIndex = 0; catchIndex < catches.GetCount(); catchIndex++) {
+            s32 pokemonId;
+            s32 partnerIndex;
+            PokeParam *pokeParam;
+            s32 iconOffset;
+            s32 assistOffset;
 
-            v10 = v6.Get(v3);
-            v11 = FindMultiPartnerIndex(v10);
-            v12 = gPokeParamTable.GetEntry(v10);
-            v13 = v12->mIconNumber << 2;
-            mUnk_04->ReloadObjFiles(1, mUnk_70[v4], v13 + 0xe7a, v13 + 0xe79, v13 + 0xe7b, v13 + 0xe7c, 1);
-            v14 = v12->mAssistKind << 2;
-            mUnk_04->ReloadObjFiles(1, mUnk_90[v4], v14 + 0xe02, v14 + 0xe01, v14 + 0xe03, v14 + 0xe04, -2);
-            mUnk_04->SetExtObjVisible(1, v4 + 4, 1);
-            mUnk_04->SetComponentPosition(1, v4 + 4, v1, v2);
-            mUnk_04->SetExtObjVisible(1, v4 + 0xc, 1);
-            mUnk_04->SetComponentPosition(1, v4 + 0xc, v1 + 0x18, v2);
-            mUnk_04->SetButtonVisible(1, v4 + 0x14, gSaveData.IsMultiPartnerUnlocked(v11) == 0);
-            mUnk_04->SetComponentPosition(1, v4 + 0x14, v1 + 0x10, v2 + 4);
-            if (v5 == a1) {
-                mUnk_04->func_02017090(1, v4 + 4);
-                mUnk_04->func_02017090(1, v4 + 0xc);
-                mUnk_04->func_02016ed0(1, v4 + 0x14);
+            pokemonId = catches.Get(catchIndex);
+            partnerIndex = FindMultiPartnerIndex(pokemonId);
+            pokeParam = gPokeParamTable.GetEntry(pokemonId);
+            iconOffset = pokeParam->mIconNumber << 2;
+            mMenuManager->ReloadObjFiles(1, mIconFiles[iconIndex], iconOffset + 0xe7a, iconOffset + 0xe79,
+                                         iconOffset + 0xe7b, iconOffset + 0xe7c, 1);
+            assistOffset = pokeParam->mAssistKind << 2;
+            mMenuManager->ReloadObjFiles(1, mAssistIconFiles[iconIndex], assistOffset + 0xe02, assistOffset + 0xe01,
+                                         assistOffset + 0xe03, assistOffset + 0xe04, -2);
+            mMenuManager->SetExtObjVisible(1, iconIndex + 4, TRUE);
+            mMenuManager->SetComponentPosition(1, iconIndex + 4, x, y);
+            mMenuManager->SetExtObjVisible(1, iconIndex + 0xc, TRUE);
+            mMenuManager->SetComponentPosition(1, iconIndex + 0xc, x + 0x18, y);
+            mMenuManager->SetButtonVisible(1, iconIndex + 0x14,
+                                           gSaveData.IsMultiPartnerUnlocked(partnerIndex) == FALSE);
+            mMenuManager->SetComponentPosition(1, iconIndex + 0x14, x + 0x10, y + 4);
+            if (column == selectedIndex) {
+                mMenuManager->func_02017090(1, iconIndex + 4);
+                mMenuManager->func_02017090(1, iconIndex + 0xc);
+                mMenuManager->func_02016ed0(1, iconIndex + 0x14);
             } else {
-                mUnk_04->func_0201704c(1, v4 + 4);
-                mUnk_04->func_0201704c(1, v4 + 0xc);
-                mUnk_04->func_02016e8c(1, v4 + 0x14);
+                mMenuManager->func_0201704c(1, iconIndex + 4);
+                mMenuManager->func_0201704c(1, iconIndex + 0xc);
+                mMenuManager->func_02016e8c(1, iconIndex + 0x14);
             }
-            func_ov026_020e3550(v7, v1 / 8, v2 / 8);
-            v4++;
-            v2 += 0x10;
+            DrawCatchBackground(aid, x / 8, y / 8);
+            iconIndex++;
+            y += 0x10;
         }
-        v1 += 0x50;
-        v2 = 0x38;
+        x += 0x50;
+        y = 0x38;
     }
-    for (; v4 < 8; v4++) {
-        mUnk_04->SetExtObjVisible(1, v4 + 4, 0);
-        mUnk_04->SetExtObjVisible(1, v4 + 0xc, 0);
-        mUnk_04->SetButtonVisible(1, v4 + 0x14, 0);
+    for (; iconIndex < 8; iconIndex++) {
+        mMenuManager->SetExtObjVisible(1, iconIndex + 4, FALSE);
+        mMenuManager->SetExtObjVisible(1, iconIndex + 0xc, FALSE);
+        mMenuManager->SetButtonVisible(1, iconIndex + 0x14, FALSE);
     }
-    mUnk_b4 = a1;
-    mUnk_b0 = 0;
+    mShownSelectedIndex = selectedIndex;
+    mNeedsFullRedraw = FALSE;
 }
 
-void CMultiPlaySealInfo::func_ov026_020e3220() {
-    s32 v1;
+void CMultiPlaySealInfo::HideCatches() {
+    s32 i;
 
-    func_ov026_020e3504();
-    for (v1 = 0; v1 < 8; v1++) {
-        mUnk_04->SetExtObjVisible(1, v1 + 4, 0);
-        mUnk_04->SetExtObjVisible(1, v1 + 0xc, 0);
-        mUnk_04->SetButtonVisible(1, v1 + 0x14, 0);
-    }
-}
-
-void CMultiPlaySealInfo::func_ov026_020e3294() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    v1 = 0;
-    mUnk_04->InitLabelTextBox(1, v1++, 0, 0x1000115, -1, -1);
-    for (v2 = 0; v2 < 3; v2++) {
-        mUnk_04->InitLabelTextBox(1, v2 + 0x1d, v1++, 0x1000115, -1, -1);
-    }
-    v3 = 0;
-    for (v4 = 0; v4 < 3; v4++) {
-        mUnk_04->InitLabelTextBox(1, v4 + 1, v3++, 0x1000115, -1, -1);
+    DrawMemberColumns();
+    for (i = 0; i < 8; i++) {
+        mMenuManager->SetExtObjVisible(1, i + 4, FALSE);
+        mMenuManager->SetExtObjVisible(1, i + 0xc, FALSE);
+        mMenuManager->SetButtonVisible(1, i + 0x14, FALSE);
     }
 }
 
-void CMultiPlaySealInfo::func_ov026_020e335c() {
+void CMultiPlaySealInfo::InitTextBoxes() {
+    s32 textBox;
+    s32 i;
+    s32 plainTextBox;
+    s32 j;
+    textBox = 0;
+    mMenuManager->InitLabelTextBox(1, textBox++, 0, 0x1000115, -1, -1);
+    for (i = 0; i < 3; i++) {
+        mMenuManager->InitLabelTextBox(1, i + 0x1d, textBox++, 0x1000115, -1, -1);
+    }
+    plainTextBox = 0;
+    for (j = 0; j < 3; j++) {
+        mMenuManager->InitLabelTextBox(1, j + 1, plainTextBox++, 0x1000115, -1, -1);
+    }
+}
+
+void CMultiPlaySealInfo::LoadIconObjects() {
     s32 i;
     s32 j;
 
     for (i = 0, j = 0; i < 8; i++) {
-        mUnk_70[i] = mUnk_04->LoadObjFiles(1, j + 0xe7a, j + 0xe79, j + 0xe7b, j + 0xe7c, 1, 1);
-        mUnk_04->SetExtObjAnimation(1, i + 4, mUnk_70[i], 0);
-        mUnk_04->SetExtObjVisible(1, i + 4, 0);
+        mIconFiles[i] = mMenuManager->LoadObjFiles(1, j + 0xe7a, j + 0xe79, j + 0xe7b, j + 0xe7c, 1, 1);
+        mMenuManager->SetExtObjAnimation(1, i + 4, mIconFiles[i], 0);
+        mMenuManager->SetExtObjVisible(1, i + 4, FALSE);
         j += 4;
     }
     for (i = 0, j = 0; i < 8; i++) {
-        mUnk_90[i] = mUnk_04->LoadObjFiles(1, j + 0xe02, j + 0xe01, j + 0xe03, j + 0xe04, i == 0 ? 2 : -2, 1);
-        mUnk_04->SetExtObjAnimation(1, i + 0xc, mUnk_90[i], 0);
-        mUnk_04->SetExtObjVisible(1, i + 0xc, 0);
+        mAssistIconFiles[i] =
+            mMenuManager->LoadObjFiles(1, j + 0xe02, j + 0xe01, j + 0xe03, j + 0xe04, i == 0 ? 2 : -2, 1);
+        mMenuManager->SetExtObjAnimation(1, i + 0xc, mAssistIconFiles[i], 0);
+        mMenuManager->SetExtObjVisible(1, i + 0xc, FALSE);
         j += 4;
     }
 }
 
-void CMultiPlaySealInfo::func_ov026_020e34a8() {
-    mUnk_04->PrintLabelText(1, 0, mUnk_08->GetMessage(0x10000f6, 6), 0x38, 6, 3, 1, 0);
+void CMultiPlaySealInfo::PrintFixedLabels() {
+    mMenuManager->PrintLabelText(1, 0, mMessages->GetMessage(0x10000f6, 6), 0x38, 6, 3, 1, 0);
 }
 
-void CMultiPlaySealInfo::func_ov026_020e3504() {
-    s32 v1;
-    s32 v2;
+void CMultiPlaySealInfo::DrawMemberColumns() {
+    s32 i;
+    s32 copyBase;
 
-    v1 = 0;
-    if (mUnk_6c <= 0) {
+    i = 0;
+    if (mOtherMemberCount <= 0) {
         return;
     }
     do {
-        v2 = mUnk_60[v1] * 3;
-        mUnk_04->QueueScreenCopy(1, v2 + v1);
-        v1++;
-    } while (v1 < mUnk_6c);
+        copyBase = mOtherMemberAids[i] * 3;
+        mMenuManager->QueueScreenCopy(1, copyBase + i);
+        i++;
+    } while (i < mOtherMemberCount);
 }
 
-void CMultiPlaySealInfo::func_ov026_020e3550(s32 a1, u16 a2, u16 a3) {
-    u16 v1;
+void CMultiPlaySealInfo::DrawCatchBackground(s32 aid, u16 tileX, u16 tileY) {
+    u16 srcY;
 
-    v1 = ((a1 << 1) + 0x18);
-    mUnk_0c.Init(1, 3, 0, v1, 6, 2, a2, a3);
-    mUnk_0c.Queue();
+    srcY = ((aid << 1) + 0x18);
+    mScreenCopy.Init(1, 3, 0, srcY, 6, 2, tileX, tileY);
+    mScreenCopy.Queue();
 }
