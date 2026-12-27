@@ -62,7 +62,7 @@ public:
     virtual void func_v9(Unk0203f4a8 *a1);
     virtual void func_v10();
     virtual CFieldPlayer *func_v11(s32 a1);
-    virtual s32 func_v12(s32 a1);
+    virtual class CActor *func_v12(s32 a1);
     virtual UnkStruct_020ea1a0 *func_v13(s32 a1);
     virtual void *func_v14(s32 a1);
     virtual void func_v17();
@@ -79,7 +79,7 @@ public:
     virtual void func_v28();
     virtual s32 func_v29();
     virtual Unk0203f4a8 *func_v31();
-    virtual s32 func_v32(s32 a1);
+    virtual class CActor *func_v32(s32 a1);
     virtual s32 func_v33();
     virtual CFieldWildPokemon *func_v34();
     virtual void func_v35(s32 a1);

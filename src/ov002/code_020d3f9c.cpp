@@ -2829,8 +2829,8 @@ s32 CFieldContext::func_v33() {
     return (u16) mUnk_21bc;
 }
 
-s32 CFieldContext::func_v32(s32 a1) {
-    return (s32) mUnk_12c;
+CActor *CFieldContext::func_v32(s32 a1) {
+    return mUnk_12c;
 }
 
 s32 CFieldContext::func_v29() {
@@ -2845,6 +2845,6 @@ s32 CFieldContext::func_v18() {
     return 0;
 }
 
-s32 CFieldContext::func_v12(s32 a1) {
-    return (s32) mUnk_128;
+CActor *CFieldContext::func_v12(s32 a1) {
+    return mUnk_128;
 }

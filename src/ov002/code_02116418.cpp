@@ -829,14 +829,14 @@ CActor *func_ov002_021183fc(u32 a0) {
 
 CFieldActor *func_ov002_02118414(u32 a0, s32 a1) {
     CFieldContext *p = data_ov002_021260e0;
-    s32 v = 0;
+    CActor *v = 0;
 
     switch (a0) {
         case -1:
-            v = (s32) p->func_v11(v - 1);
+            v = p->func_v11(-1);
             break;
         case -3:
-            v = p->func_v12(v);
+            v = p->func_v12(0);
             break;
         case -4:
             v = p->func_v12(1);
@@ -848,10 +848,10 @@ CFieldActor *func_ov002_02118414(u32 a0, s32 a1) {
             v = p->func_v12(3);
             break;
         case -2:
-            v = (s32) p->mUnk_12c;
+            v = p->mUnk_12c;
             break;
         case -7:
-            v = p->func_v32(v);
+            v = p->func_v32(0);
             break;
         case -8:
             v = p->func_v32(1);
@@ -866,33 +866,33 @@ CFieldActor *func_ov002_02118414(u32 a0, s32 a1) {
             switch ((a0 >> 0x1c) & 0xf) {
                 case 1:
                     if (a1 != 0) {
-                        v = (s32) data_ov002_0212981c.func_02012e2c(a0);
+                        v = data_ov002_0212981c.func_02012e2c(a0);
                     }
-                    if (v == 0 && p->mUnk_1f38 != 0) {
-                        v = (s32) p->mUnk_1f38->func_02012e2c(a0);
+                    if (!v && p->mUnk_1f38 != 0) {
+                        v = p->mUnk_1f38->func_02012e2c(a0);
                     }
                     break;
                 case 2:
                     if (p->mUnk_1f3c != 0) {
-                        v = (s32) p->mUnk_1f3c->func_02012e2c(a0);
+                        v = p->mUnk_1f3c->func_02012e2c(a0);
                     }
                     break;
                 case 3:
                     if (p->mUnk_1f44 != 0) {
-                        v = (s32) p->mUnk_1f44->func_02012e2c(a0);
+                        v = p->mUnk_1f44->func_02012e2c(a0);
                     }
                     break;
                 case 6:
-                    v = (s32) data_ov002_02129858.func_02012e2c(a0);
+                    v = data_ov002_02129858.func_02012e2c(a0);
                     break;
                 case 5:
-                    v = (s32) data_ov002_0212981c.func_02012e2c(a0);
-                    if (v == 0) {
-                        v = (s32) data_ov002_0212981c.func_02012e2c(a0);
+                    v = data_ov002_0212981c.func_02012e2c(a0);
+                    if (!v) {
+                        v = data_ov002_0212981c.func_02012e2c(a0);
                     }
                     break;
                 default:
-                    v = (s32) data_ov002_02126138.func_02012e2c((u16) a0 | 0x40000000);
+                    v = data_ov002_02126138.func_02012e2c((u16) a0 | 0x40000000);
                     break;
             }
             break;

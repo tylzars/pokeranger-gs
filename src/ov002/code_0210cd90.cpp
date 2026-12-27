@@ -977,7 +977,7 @@ CFieldPlayer *CCommuContext::func_v11(s32 a1) {
     data_ov002_0212c838.func_02012dd0(func_ov002_0210f358(a1));
 }
 
-s32 CCommuContext::func_v12(s32 a1) {
+CActor *CCommuContext::func_v12(s32 a1) {
     s32 v3;
     CActorManage *v1;
     s32 v2;
@@ -994,7 +994,7 @@ s32 CCommuContext::func_v12(s32 a1) {
         v5 = v1->func_02012dd0(v4);
         if (v5 && v5->mUnk_04_0 != 0) {
             if (v3 == v2) {
-                return (s32) v5;
+                return v5;
             }
             v3++;
         }
@@ -1002,7 +1002,7 @@ s32 CCommuContext::func_v12(s32 a1) {
     return 0;
 }
 
-s32 CCommuContext::func_v32(s32 a1) {
+CActor *CCommuContext::func_v32(s32 a1) {
     s32 v3;
     CActor *v5;
     s32 v1;
@@ -1031,7 +1031,7 @@ s32 CCommuContext::func_v32(s32 a1) {
             v3++;
         }
     }
-    return (s32) v5;
+    return v5;
 }
 
 CFieldPartyManage *CCommuContext::func_v39(s32 a1) {
