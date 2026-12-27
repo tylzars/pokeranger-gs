@@ -111,7 +111,7 @@ void CEnvEffectStormEdge::func_0202e8fc(s32 a1, s32 a2, s16 *a3, s16 *a4) {
 }
 
 void CEnvEffectStormEdge::func_0202ea08() {
-    Unk020031ac *v1;
+    struct TexturePalette *v1;
     CTexture *v2;
     s32 v3;
     struct UnkS16x2 *v4;
@@ -125,7 +125,7 @@ void CEnvEffectStormEdge::func_0202ea08() {
     AddCommandListPolygonAttr(&sp18, 0, 0, 3, mUnk_fc, mUnk_100, 0);
     AddCommandListColor(&sp18, 0x7fff);
     v1 = mUnk_a4;
-    AddCommandListTexPalette(&sp18, (u16) v1->mUnk_04 << 3, v1->mUnk_00);
+    AddCommandListTexPalette(&sp18, (u16) v1->mVramKey << 3, v1->mFormat);
     v2 = mUnk_a0;
     AddCommandListTexImage(&sp18, v2->mFormat, 1, v2->mWidthCode, v2->mHeightCode, 3, 0, 1, (u16) v2->mVramKey << 3);
     AddCommandListBegin(&sp18, 3);

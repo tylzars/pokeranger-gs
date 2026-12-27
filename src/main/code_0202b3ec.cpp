@@ -112,7 +112,7 @@ void CEnvEffectEncounter::func_v7(void *a1) {
     struct Unk0202b244 *p1 = (struct Unk0202b244 *) a1;
     s32 v1 __attribute__((aligned(4)));
     CTexture *v2;
-    struct Unk020031ac *v3;
+    struct TexturePalette *v3;
     s32 v4;
     struct Unk0202b684Y *v7;
     s32 v6;

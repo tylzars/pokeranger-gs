@@ -66,7 +66,7 @@ void CEnvEffectPrimTri::func_v7(void *p) {
     s32 v6;
     struct Unk02033348E *v7;
     s16 v8;
-    struct Unk020031ac *v9;
+    struct TexturePalette *v9;
     s32 i;
     struct CommandListWriter b0 __attribute__((aligned(4)));
 

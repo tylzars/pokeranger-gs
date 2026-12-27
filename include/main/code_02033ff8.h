@@ -49,7 +49,7 @@ public:
     /* 0f4 */ u16 mUnk_f4;
     /* 0f6 */ u8 pad_f6[0x2];
     /* 0f8 */ CTexture *mUnk_f8[2];
-    /* 100 */ struct Unk020031ac *mUnk_100[2];
+    /* 100 */ struct TexturePalette *mUnk_100[2];
 };
 
 struct Unk02034e8c {

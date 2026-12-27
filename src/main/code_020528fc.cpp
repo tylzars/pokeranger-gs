@@ -403,15 +403,15 @@ void CPokemonSkill::func_02053168(class CTextureVramBlock *a1, class CTextureVra
     mUnk_88.func_02052bbc(0, mUnk_178);
     v2 = mUnk_184->mUnk_0e;
     if (v2 != 0) {
-        func_0200e9cc(mUnk_194, v2 + 0x190d, 1, 0x65, 0, 0, a2->mUnk_0c, a2->mUnk_20, 0, 0);
+        func_0200e9cc(mUnk_194, v2 + 0x190d, 1, 0x65, 0, 0, a2->mVramKey, a2->mBlockSize, 0, 0);
     }
     v3 = mUnk_184->mUnk_0c;
     if (v3 != 0) {
-        func_0200e9cc(mUnk_194, v3 + 0x190d, 1, 0x65, 0, 0, a1->mUnk_0c, a1->mUnk_20, 0, 0);
+        func_0200e9cc(mUnk_194, v3 + 0x190d, 1, 0x65, 0, 0, a1->mVramKey, a1->mBlockSize, 0, 0);
     }
     v4 = mUnk_184->mUnk_10;
     if (v4 != 0) {
-        func_0200e9cc(mUnk_194, v4 + 0x190d, 1, 0x65, 0, 0, a3->mUnk_0c, a3->mUnk_20, 0, 0);
+        func_0200e9cc(mUnk_194, v4 + 0x190d, 1, 0x65, 0, 0, a3->mVramKey, a3->mBlockSize, 0, 0);
     }
     mUnk_0e = 1;
 }

@@ -515,7 +515,7 @@ _ZN9OamBuffer6UploadEv kind:function(arm,size=0x34) addr:0x0200baa8
 _ZN9OamBuffer10StoreCacheEv kind:function(arm,size=0x1c) addr:0x0200badc
 _ZN9OamBuffer14ReserveEntriesEP7UnkU8x4ii kind:function(arm,size=0x48) addr:0x0200baf8
 _ZN9OamBuffer17ClearReservationsEv kind:function(arm,size=0x10) addr:0x0200bb40
-__arraydtor$5579 kind:function(arm,size=0x28) addr:0x0200bb50 local
+__arraydtor$5577 kind:function(arm,size=0x28) addr:0x0200bb50 local
 _ZN12CTextureBase11SetCharDataEP19NNSG2dCharacterDatai kind:function(arm,size=0x44) addr:0x0200bb78
 _Z18SetTextureCharDataP8CTextureP19NNSG2dCharacterDatai kind:function(arm,size=0x11c) addr:0x0200bbbc
 _ZN8CTexture9SetupVramEP18TexVramManagerWorkiii kind:function(arm,size=0xb8) addr:0x0200bcd8
@@ -1388,7 +1388,7 @@ _ZN14CEnvEffectBase13func_02029298EP12Unk02029298B kind:function(arm,size=0x2c) 
 _ZN14CEnvEffectBase13func_020292c4EP12Unk02029298B kind:function(arm,size=0x128) addr:0x020292c4
 _ZN14CEnvEffectBase13func_020293ecEP12Unk020293ecBi kind:function(arm,size=0x38) addr:0x020293ec
 _ZN14CEnvEffectBase13func_02029424EP12Unk020293ecBi kind:function(arm,size=0x200) addr:0x02029424
-_ZN14CEnvEffectBase13func_02029624EP8CTextureP11Unk020031ac kind:function(arm,size=0x54) addr:0x02029624
+_ZN14CEnvEffectBase13func_02029624EP8CTextureP14TexturePalette kind:function(arm,size=0x54) addr:0x02029624
 _ZN14CEnvEffectBase13func_02029678Eiiiih kind:function(arm,size=0x7c) addr:0x02029678
 _ZN14CEnvEffectBase8func_v26Eiii kind:function(arm,size=0x58) addr:0x020296f4
 _ZN14CEnvEffectBase8func_v17Ei kind:function(arm,size=0x8) addr:0x0202974c
@@ -1625,7 +1625,7 @@ _ZN21CEnvEffectGimickStormD0Ev kind:function(arm,size=0x1c) addr:0x02032dc8
 _ZN19CEnvEffMassPrimBaseC2Ev kind:function(arm,size=0x38) addr:0x02032de4
 _ZN19CEnvEffMassPrimBase13func_02032e1cEP11Unk02030ad0 kind:function(arm,size=0xbc) addr:0x02032e1c
 _ZN19CEnvEffMassPrimBase13func_02032ed8Eiiih kind:function(arm,size=0xb4) addr:0x02032ed8
-_ZN19CEnvEffMassPrimBase13func_02032f8cEiP8CTextureP11Unk020031ac kind:function(arm,size=0x5c) addr:0x02032f8c
+_ZN19CEnvEffMassPrimBase13func_02032f8cEiP8CTextureP14TexturePalette kind:function(arm,size=0x5c) addr:0x02032f8c
 _ZN19CEnvEffMassPrimBase13func_02032fe8EiP11Unk02030ad0 kind:function(arm,size=0xd0) addr:0x02032fe8
 _ZN19CEnvEffMassPrimBase13func_020330b8Eii kind:function(arm,size=0x10c) addr:0x020330b8
 _ZN19CEnvEffMassPrimBase13func_020331c4Ev kind:function(arm,size=0x50) addr:0x020331c4
@@ -5202,7 +5202,7 @@ data_020a302c kind:data(byte[9]) addr:0x020a302c
 __FUNCTION__$7579 kind:data(byte[19]) addr:0x020a3038 local
 data_020a304c kind:data(any) addr:0x020a304c
 data_020a3090 kind:data(any) addr:0x020a3090
-@10488 kind:data(any) addr:0x020a3270 local
+@10485 kind:data(any) addr:0x020a3270 local
 _ZTI14CEnvEffectBase kind:data(any) addr:0x020a3284 weak
 _ZTS14CEnvEffectBase kind:data(byte[17]) addr:0x020a3290 weak
 _ZTV14CEnvEffectBase kind:data(any) addr:0x020a32a4

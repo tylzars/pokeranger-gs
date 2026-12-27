@@ -40,7 +40,7 @@ public:
     /* 15c */ s32 mUnk_15c;
     /* 160 */ s32 mUnk_160;
     /* 164 */ CTexture *mUnk_164[2];
-    /* 16c */ struct Unk020031ac *mUnk_16c[2];
+    /* 16c */ struct TexturePalette *mUnk_16c[2];
     /* 174 */ struct Unk02030ad0B mUnk_174[2];
     /* 18c */ struct Unk020305c4B mUnk_18c[2];
 };

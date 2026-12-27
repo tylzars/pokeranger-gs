@@ -1956,8 +1956,8 @@ _ZN17Unkov003_0211926419func_ov003_02119588Ev kind:function(arm,size=0x30) addr:
 @8519 kind:data(any) addr:0x021195d0 local
 data_ov003_021195e0 kind:data(any) addr:0x021195e0
 data_ov003_021195e8 kind:data(any) addr:0x021195e8
-@9272 kind:data(any) addr:0x02119628 local
-@9239 kind:data(any) addr:0x02119638 local
+@9280 kind:data(any) addr:0x02119628 local
+@9247 kind:data(any) addr:0x02119638 local
 data_ov003_02119654 kind:data(any) addr:0x02119654 local
 data_ov003_0211966c kind:data(any) addr:0x0211966c
 data_ov003_02119688 kind:data(any) addr:0x02119688
@@ -2463,12 +2463,12 @@ data_ov003_0211e514 kind:bss(size=0x4) addr:0x0211e514
 @6874 kind:bss addr:0x0211e518 local
 data_ov003_0211e524 kind:bss(size=0x14) addr:0x0211e524
 data_ov003_0211e538 kind:bss addr:0x0211e538
-@7322 kind:bss(size=0xc) addr:0x0211e540 local
-@6803 kind:bss addr:0x0211e54c local
+@7330 kind:bss(size=0xc) addr:0x0211e540 local
+@6811 kind:bss addr:0x0211e54c local
 data_ov003_0211e558 kind:bss(size=0x24) addr:0x0211e558
 data_ov003_0211e57c kind:bss addr:0x0211e57c
-@6656 kind:bss addr:0x0211e588 local
-@6657 kind:bss addr:0x0211e594 local
+@6664 kind:bss addr:0x0211e588 local
+@6665 kind:bss addr:0x0211e594 local
 data_ov003_0211e5a0 kind:bss addr:0x0211e5a0
 data_ov003_0211e5bc kind:bss addr:0x0211e5bc
 data_ov003_0211e5d8 kind:bss(size=0x80) addr:0x0211e5d8

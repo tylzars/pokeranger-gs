@@ -413,7 +413,7 @@ void CEnvEffMassPrimBase::func_02032ed8(s32 a1, s32 a2, s32 a3, u8 a4) {
     mUnk_268[a1] = mUnk_24a[a1] << 0xc;
 }
 
-void CEnvEffMassPrimBase::func_02032f8c(s32 a1, CTexture *a2, struct Unk020031ac *a3) {
+void CEnvEffMassPrimBase::func_02032f8c(s32 a1, CTexture *a2, struct TexturePalette *a3) {
     if (a2) {
         mUnk_1a0[a1] = a2;
         mUnk_1b4[a1] = a3;

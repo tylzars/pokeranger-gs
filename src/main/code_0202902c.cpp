@@ -183,7 +183,7 @@ void CEnvEffectBase::func_02029298(struct Unk02029298B *a1) {
 
 void CEnvEffectBase::func_020292c4(struct Unk02029298B *a1) {
     CTexture *v1 __attribute__((aligned(4)));
-    struct Unk020031ac *v2;
+    struct TexturePalette *v2;
     struct CommandListWriter sp14;
 
     InitCommandList(&sp14, mUnk_1c, 0x40);
@@ -196,8 +196,8 @@ void CEnvEffectBase::func_020292c4(struct Unk02029298B *a1) {
         s32 address = v1->mFormat;
         AddCommandListTexImage(&sp14, address, 1, width, height, a1->mUnk_08, a1->mUnk_0c, 1, format << 3);
         v2 = a1->mUnk_04;
-        AddCommandListTexPalette(&sp14, (a1->mUnk_10 * 0x10) + (((u32) (v2->mUnk_04 << 0x10) >> 0x10) << 3),
-                                 v2->mUnk_00);
+        AddCommandListTexPalette(&sp14, (a1->mUnk_10 * 0x10) + (((u32) (v2->mVramKey << 0x10) >> 0x10) << 3),
+                                 v2->mFormat);
     } else {
         AddCommandListTexImage(&sp14, 0, 0, 0, 0, 0, 0, 0, 0);
     }
@@ -259,7 +259,7 @@ void CEnvEffectBase::func_02029424(struct Unk020293ecB *a1, s32 a2) {
     mUnk_3c[a2] = FinishCommandList(&sp0);
 }
 
-void CEnvEffectBase::func_02029624(CTexture *a1, struct Unk020031ac *a2) {
+void CEnvEffectBase::func_02029624(CTexture *a1, struct TexturePalette *a2) {
     if (a1) {
         mUnk_a0 = a1;
         mUnk_a4 = a2;
@@ -404,14 +404,14 @@ CTexture *UnkStruct_02029a00::func_02029a00(s32 a1) {
     return v1;
 }
 
-struct Unk020031ac *UnkStruct_02029a00::func_02029a30(s32 a1) {
-    struct Unk020031ac *v1;
+struct TexturePalette *UnkStruct_02029a00::func_02029a30(s32 a1) {
+    struct TexturePalette *v1;
     s32 v2;
 
     v1 = 0;
     v2 = func_0202a34c(1, a1);
     if (v2 != -1) {
-        v1 = (struct Unk020031ac *) mUnk_100[v2].mUnk_04;
+        v1 = mUnk_100[v2].mUnk_04;
     }
     return v1;
 }

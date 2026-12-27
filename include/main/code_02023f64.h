@@ -26,6 +26,7 @@ struct Random32BitState {
 };
 
 class CTexture;
+struct TexturePalette;
 struct Unk020031ac;
 struct Unk02030ad0;
 struct Unk020305c4;
@@ -35,7 +36,7 @@ class CActor;
 // read.
 struct Unk020270cc {
     /* 00 */ CTexture *mUnk_00;
-    /* 04 */ struct Unk020031ac *mUnk_04;
+    /* 04 */ struct TexturePalette *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ struct Unk02030ad0 *mUnk_10;
@@ -51,7 +52,7 @@ struct Unk020270cc {
     /* 4c */ u16 mUnk_4c;
     /* 4e */ u16 mUnk_4e;
     /* 50 */ CTexture *mUnk_50[4];
-    /* 60 */ struct Unk020031ac *mUnk_60[4];
+    /* 60 */ struct TexturePalette *mUnk_60[4];
     /* 70 */ u16 mUnk_70;
     /* 72 */ u16 mUnk_72;
     /* 74 */ s32 mUnk_74 __attribute__((aligned(4)));
@@ -66,7 +67,7 @@ struct Unk020270cc {
 // The block of CEnvEffectSpot.
 struct Unk02034400 {
     /* 00 */ CTexture *mUnk_00;
-    /* 04 */ struct Unk020031ac *mUnk_04;
+    /* 04 */ struct TexturePalette *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -75,13 +76,13 @@ struct Unk02034400 {
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ CTexture *mUnk_24;
-    /* 28 */ struct Unk020031ac *mUnk_28;
+    /* 28 */ struct TexturePalette *mUnk_28;
 };
 
 // The block of the screen filter effects.
 struct Unk02033dd8B {
     /* 00 */ CTexture *mUnk_00;
-    /* 04 */ struct Unk020031ac *mUnk_04;
+    /* 04 */ struct TexturePalette *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -94,13 +95,13 @@ struct Unk02033dd8B {
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
     /* 38 */ CTexture *mUnk_38;
-    /* 3c */ struct Unk020031ac *mUnk_3c;
+    /* 3c */ struct TexturePalette *mUnk_3c;
 };
 
 // The block of CEnvEffectEncounter.
 struct Unk0202b244 {
     /* 00 */ CTexture *mUnk_00;
-    /* 04 */ struct Unk020031ac *mUnk_04;
+    /* 04 */ struct TexturePalette *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;

@@ -124,7 +124,7 @@ void CEnvEffectStormSmoke::func_v7(void *p) {
     mUnk_fc = a1->mUnk_20 == 0 ? 0 : 1;
     mUnk_e8 = a1->mUnk_1c;
     CTexture *v4 = a1->mUnk_00;
-    struct Unk020031ac *v5 = a1->mUnk_04;
+    struct TexturePalette *v5 = a1->mUnk_04;
     mUnk_a0 = v4;
     mUnk_a4 = v5;
     n = 8;

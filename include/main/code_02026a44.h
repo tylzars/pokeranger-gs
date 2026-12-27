@@ -82,7 +82,7 @@ struct Unk0203d030C {
 // The block of CEnvEffectPrimTri and CEnvEffectMorpthPrimTri.
 struct Unk02033348B {
     /* 00 */ CTexture *mUnk_00;
-    /* 04 */ struct Unk020031ac *mUnk_04;
+    /* 04 */ struct TexturePalette *mUnk_04;
     /* 08 */ struct Unk02033348D *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u8 pad_10[0x8];

@@ -135,7 +135,7 @@ void CEnvEffectStorm::func_v7(void *a1) {
     struct Unk0202ac50B *p1 = (struct Unk0202ac50B *) a1;
     s32 v1;
     CTexture *v3;
-    struct Unk020031ac *v4;
+    struct TexturePalette *v4;
     struct Unk0202ac50D *v6;
     s32 v7;
     s32 v8;

@@ -86,7 +86,7 @@ void CCommuTextPrimitive::func_v4() {
     func_ov002_02113460();
     func_ov002_02113628(0);
     mUnk_3c.mUnk_00 = mUnk_fc;
-    mUnk_3c.mUnk_04 = (struct Unk020031ac *) mUnk_100;
+    mUnk_3c.mUnk_04 = mUnk_100;
     v2 = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
     gRandContext.mValue = v2;
     mUnk_3c.mUnk_14 = (u16) ((v2 >> 0x10) * 0x8 >> 0x10) + 0x30;

@@ -216,7 +216,7 @@ public:
 
 struct Unk02029298B {
     /* 000 */ CTexture *mUnk_00;
-    /* 004 */ struct Unk020031ac *mUnk_04;
+    /* 004 */ struct TexturePalette *mUnk_04;
     /* 008 */ s32 mUnk_08;
     /* 00c */ s32 mUnk_0c;
     /* 010 */ s32 mUnk_10;
@@ -274,7 +274,7 @@ public:
     void func_02029290(s32 a1);
     void func_02029298(struct Unk02029298B *a1);
     void func_02029424(struct Unk020293ecB *a1, s32 a2);
-    void func_02029624(CTexture *a1, struct Unk020031ac *a2);
+    void func_02029624(CTexture *a1, struct TexturePalette *a2);
     void func_02029678(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5);
     CEnvEffectBase();
     virtual ~CEnvEffectBase();
@@ -336,7 +336,7 @@ public:
     /* 9c */ u16 mUnk_9c;
     /* 9e */ u16 mUnk_9e;
     /* a0 */ CTexture *mUnk_a0;
-    /* a4 */ struct Unk020031ac *mUnk_a4;
+    /* a4 */ struct TexturePalette *mUnk_a4;
     /* a8 */ struct Unk02029298B mUnk_a8;
 };
 
@@ -345,7 +345,7 @@ public:
     UnkStruct_02029a00();
     ~UnkStruct_02029a00();
     CTexture *func_02029a00(s32 a1);
-    struct Unk020031ac *func_02029a30(s32 a1);
+    struct TexturePalette *func_02029a30(s32 a1);
     struct Unk02029a60 *func_02029a60(s32 a1);
     void func_02029808(s32 a1, s32 a2);
     void func_02029958();
@@ -525,7 +525,7 @@ public:
     s32 func_020331c4();
     void func_02033214();
     void func_02032ed8(s32 a1, s32 a2, s32 a3, u8 a4);
-    void func_02032f8c(s32 a1, CTexture *a2, struct Unk020031ac *a3);
+    void func_02032f8c(s32 a1, CTexture *a2, struct TexturePalette *a3);
     void func_02032e1c(struct Unk02030ad0 *a1);
 
     /* 0cc */ struct Unk020293ecB mUnk_cc;
@@ -551,7 +551,7 @@ public:
     /* 198 */ struct Unk0203b020Z *mUnk_198;
     /* 19c */ struct Unk0203ad40B *mUnk_19c;
     /* 1a0 */ CTexture *mUnk_1a0[5];
-    /* 1b4 */ struct Unk020031ac *mUnk_1b4[5];
+    /* 1b4 */ struct TexturePalette *mUnk_1b4[5];
     /* 1c8 */ s32 mUnk_1c8[5];
     /* 1dc */ s32 mUnk_1dc[5];
     /* 1f0 */ u8 pad_1f0[0x28];
