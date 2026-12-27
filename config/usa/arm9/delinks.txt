@@ -2044,7 +2044,7 @@ libs/NitroSDK/os/src/exception_capture.s:
 libs/NitroSDK/os/src/exception_context_display.c:
     complete
     .text       start:0x02078794 end:0x02078824
-    .bss        start:0x020c6810 end:0x020c6890
+    .bss        start:0x020c67f0 end:0x020c6890
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/exception_callback.s:

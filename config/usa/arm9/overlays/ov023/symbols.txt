@@ -331,11 +331,11 @@ __sinit_ov023_020d8af0 kind:function(arm,size=0x5c) addr:0x020d8af0
 .p__sinit_ov023_020d8ac4 kind:data(word) addr:0x020d8b64
 .p__sinit_ov023_020d8af0 kind:data(word) addr:0x020d8b68
 _ZTI11CWaterScene kind:data(any) addr:0x020d8b80 weak
-__FUNCTION__$5696 kind:data(byte[13]) addr:0x020d8b8c local
+__FUNCTION__$5686 kind:data(byte[13]) addr:0x020d8b8c local
 _ZTS11CWaterScene kind:data(byte[14]) addr:0x020d8b9c weak
-__FUNCTION__$5704 kind:data(any) addr:0x020d8bac local
+__FUNCTION__$5694 kind:data(any) addr:0x020d8bac local
 _ZTV11CWaterScene kind:data(any) addr:0x020d8bbc
-@5819 kind:data(byte[15]) addr:0x020d8bfc local
+@5809 kind:data(byte[15]) addr:0x020d8bfc local
 _ZTI13CWaterContext kind:data(any) addr:0x020d8c0c weak
 _ZTV13CWaterContext kind:data(any) addr:0x020d8c14
 _ZTS13CWaterContext kind:data(any) addr:0x020d8c24 weak
@@ -350,7 +350,7 @@ _ZTI17CWaterNormalState kind:data(any) addr:0x020d8e0c weak
 _ZTS11CWaterState kind:data(byte[14]) addr:0x020d8e18 weak
 _ZTS17CWaterNormalState kind:data(any) addr:0x020d8e28 weak
 _ZTV17CWaterNormalState kind:data(any) addr:0x020d8e3c
-@7667 kind:data(byte[5]) addr:0x020d8e58 local
+@8026 kind:data(byte[5]) addr:0x020d8e58 local
 _ZTI16CWaterEventState kind:data(any) addr:0x020d8e60 weak
 _ZTS16CWaterEventState kind:data(byte[19]) addr:0x020d8e6c weak
 _ZTV16CWaterEventState kind:data(any) addr:0x020d8e80

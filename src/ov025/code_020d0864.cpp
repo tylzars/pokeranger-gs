@@ -45,6 +45,9 @@
 #include "unk_virtuals.h"
 #include "g3_inlines.h"
 
+// Nothing reads this.
+u32 data_ov025_020d2ef0[8];
+
 CDoubleScreenColorFilter::CDoubleScreenColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
     mUnk_04 = 0x7fffffff;
 }

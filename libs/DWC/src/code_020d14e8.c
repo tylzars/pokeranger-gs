@@ -7,3 +7,6 @@ u32 func_ov027_020d14e8(u16 a0) {
 
     return v1[a0];
 }
+
+// A second table of the kind above; nothing reads it.
+const u8 data_ov027_020e9fb0[26] = {1, 1, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0};

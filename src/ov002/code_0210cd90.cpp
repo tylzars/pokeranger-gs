@@ -473,6 +473,9 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
     b->func_02043cb0();
 }
 
+// Nothing reads this.
+s32 data_ov002_0212c5a4;
+
 s32 data_ov002_0212c5a8;
 extern class CCommuFieldMapJumpState data_ov002_0212c858;
 

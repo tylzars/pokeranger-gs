@@ -12,6 +12,8 @@ extern struct WirelessLink gWirelessLink;
 u8 gLinkParentParameter[64] = {0, 0, 0,    0, 0, 0, 0, 0, 0x31, 1, 0x40, 0, 0, 0, 1, 0, 9, 0, 0, 0, 0, 0,
                                0, 0, 0xc8, 0, 0, 0, 0, 0, 0,    0, 0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                0, 0, 0,    0, 0, 0, 0, 0, 0x40, 0, 0x40, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+// Nothing reads this.
+u32 data_ov027_020eacc8[5];
 struct WirelessLink gWirelessLink;
 
 void EndWirelessLink(void) {
