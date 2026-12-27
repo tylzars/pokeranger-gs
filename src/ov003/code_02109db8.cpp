@@ -125,7 +125,7 @@ void CSkyActor::func_v3() {
     }
     if (b != mUnk_18) {
         if (c->func_ov003_0210a200_inline()) {
-            if (mUnk_148.func_020114b8(c, (CTextureBase *) mUnk_1c->func_ov003_0210a200_inline(a->mUnk_00))) {
+            if (mUnk_148.func_020114b8(c, mUnk_1c->func_ov003_0210a200_inline(a->mUnk_00))) {
                 mUnk_18 = b;
             }
         } else {

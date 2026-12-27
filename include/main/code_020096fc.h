@@ -74,7 +74,8 @@ struct Unk020ab014 {
     s32 func_0200c37c(u32 a1);
     s32 func_0200c14c(s32 a1, s32 a2, s32 a3);
     void func_0200c530();
-    void func_0200c4c4(s32 a1, s32 a2, s32 a3, s32 a4);
+    void func_0200c4f4(class CTextureBase *a1);
+    void func_0200c4c4(CTextureBase *a1, s32 a2, s32 a3, s32 a4);
     void func_0200bf90(s32 a1);
     void func_0200c54c(s32 a1);
     void func_0200c664();
@@ -92,6 +93,7 @@ struct Unk020ab234 {
     Unk020ab234();
     ~Unk020ab234();
     s32 func_0200cbb0(struct Unkov002_02113460Y *a1);
+    s32 func_0200cd0c(struct Unkov002_02113460Y *a1);
     void func_0200cce4(struct Unkov002_02113460Y *a1, s32 a2, s32 a3, s32 a4);
     void func_0200c840(s32 a1);
     void func_0200c8b0(s32 a1);

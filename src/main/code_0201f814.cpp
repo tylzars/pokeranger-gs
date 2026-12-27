@@ -186,7 +186,7 @@ void UnkStruct_0201fa34::func_0201fad4(s32 a1, s32 a2) {
 void UnkStruct_0201fa34::func_0201fcec() {
     data_020b617c.func_020220ac(0xed, 0);
     func_02020ed0();
-    func_0200ce84((s32) (&data_020ab4a0));
+    func_0200ce84(&data_020ab4a0);
     mUnk_34e8.func_02012868();
     mUnk_34a4.func_0200e588();
 }

@@ -23,7 +23,7 @@ UnkStruct_0201e44c::UnkStruct_0201e44c() {}
 
 UnkStruct_0201e44c::~UnkStruct_0201e44c() {}
 
-void func_0201e4ec(s32 a0) {}
+void func_0201e4ec(void *a0) {}
 
 void UnkStruct_0201e44c::func_0201e4f0() {
     s32 v3;

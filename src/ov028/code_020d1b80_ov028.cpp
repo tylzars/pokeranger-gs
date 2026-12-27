@@ -85,7 +85,7 @@ void CDemoScene::LoadResource() {
     mUnk_14->mUnk_1e0.func_ov028_020d78c4();
     v1 += ((s32) func_ov000_020d0460((void (*)()) func_ov028_020d1b80, (void (*)()) func_ov028_020d22f0, 0) == h) << 7;
     FS_UnloadOverlay(0, id);
-    func_0200e3c0((s32) data_020ab588.mUnk_97f0, (CScene * (*) (s32)) v1);
+    func_0200e3c0(data_020ab588.mUnk_97f0, (CScene * (*) (s32)) v1);
 }
 
 void CDemoScene::func_v14() {

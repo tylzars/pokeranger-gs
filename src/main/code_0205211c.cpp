@@ -76,5 +76,5 @@ s32 CActorEffectBullet::func_v23(s32 a1) {
 }
 
 void CActorEffectBullet::func_v28(void *a1) {
-    MIi_CpuCopyFast(a1, (void *) (((s32) this) + 0x224), 0x20);
+    MIi_CpuCopyFast(a1, &mUnk_224, 0x20);
 }

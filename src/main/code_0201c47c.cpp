@@ -109,7 +109,7 @@ void UnkStruct_0201c520::Init(s32 a1, s32 a2, s32 a3) {
     func_02006de4(&a0->mUnk_00, 0, 0, (v4 << 3) + 0x7000300, 9, 2, 8, 0xc0, v5 + 0x300, -1, 0, 0xe, 0x1000115, 0, 0);
     a0->mUnk_3d4 = 0;
     a0->WindowInit();
-    func_0201e4ec((s32) &a0->mUnk_8bc);
+    func_0201e4ec(&a0->mUnk_8bc);
     if (a1 < 0) {
         return;
     }

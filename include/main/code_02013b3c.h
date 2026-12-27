@@ -80,10 +80,10 @@ public:
     void func_02019e3c();
     void func_02019e94(s32 a1);
     s32 func_02019f44();
-    void func_0201a0e0(u32 a1, s32 a2);
+    void func_0201a0e0(u32 a1, void *a2);
     void func_0201a190(struct Unk0201a190W *a1);
     s32 func_0201a248();
-    void func_0201a264(s32 a1);
+    void func_0201a264(void *a1);
     void func_0201a3c8(u16 *a1);
     void func_0201a4d0(struct Unk0201a4d0 *a1);
     s32 func_0201a574(CMenuComponent *a1);

@@ -167,7 +167,7 @@ void CActor::func_v3() {
     Unk02010668 *v15;
     u32 v16;
     Unk0200f448 *v17;
-    s32 v18;
+    CTextureBase *v18;
 
     v1 = mUnk_1c;
     if (!v1) {
@@ -207,7 +207,7 @@ void CActor::func_v3() {
                     v16 = v3->mUnk_00;
                     v17 = v15->mUnk_20;
                     v18 = (v17 && v16 < v15->mUnk_0c) ? v17[v16].mUnk_00 : 0;
-                    if (mUnk_148.func_020114b8(v6, (CTextureBase *) v18) != 0) {
+                    if (mUnk_148.func_020114b8(v6, v18) != 0) {
                         mUnk_18 = v4;
                     }
                 } else {

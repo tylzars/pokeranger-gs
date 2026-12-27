@@ -7,9 +7,10 @@ struct Unk02003040B;
 struct Unk0200bb78;
 struct Unk0200da64C;
 struct Unk0200fe58C;
+class CTextureBase;
 
 struct Unk0200f448 {
-    /* 0 */ s32 mUnk_00;
+    /* 0 */ CTextureBase *mUnk_00;
     /* 4 */ void *mUnk_04;
 };
 
@@ -28,7 +29,7 @@ struct Unk02010668 {
     s32 func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
                       s32 a10);
     struct Unk0200fe58C *func_0200fe58(struct Unk0200da64C *a1);
-    s32 func_ov003_0210a200_inline(u32 a1) {
+    CTextureBase *func_ov003_0210a200_inline(u32 a1) {
         if (mUnk_20 != 0 && a1 < mUnk_0c) {
             return mUnk_20[a1].mUnk_00;
         }

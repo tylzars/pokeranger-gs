@@ -166,7 +166,7 @@ s32 CFieldCaptureLine::func_v2(s32 a1, struct Unk020031ac *a2) {
 
 static inline CTextureBase *func_0203ed84_inline(struct Unk02010668 *a0, u32 a1) {
     if (a0->mUnk_20 != 0 && a1 < a0->mUnk_0c) {
-        return (CTextureBase *) a0->mUnk_20[a1].mUnk_00;
+        return a0->mUnk_20[a1].mUnk_00;
     }
     return 0;
 }

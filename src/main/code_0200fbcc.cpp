@@ -137,7 +137,7 @@ Unk0200da64C *Unk02010668::func_0200fe6c(s32 a1) {
     return 0;
 }
 
-struct Unk02010668 *func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9) {
+struct Unk02010668 *func_0200feac(NNSG2dBinaryFileHeader *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     struct Unk0200ee10 *v4;
@@ -320,18 +320,18 @@ void *func_0201025c(struct Unk02003040B **a0, u32 a1) {
     return func_02003060(a0, a1);
 }
 
-void func_0201027c(s32 *a0, NNSG2dCharacterData *a1, s32 a2) {
-    *a0 = (s32) data_020ab014.func_0200c0a4(a1, a2, 0);
+void func_0201027c(CTextureBase **a0, NNSG2dCharacterData *a1, s32 a2) {
+    *a0 = data_020ab014.func_0200c0a4(a1, a2, 0);
 }
 
-void func_0201029c(s32 *a0) {
-    s32 v1;
+void func_0201029c(CTextureBase **a0) {
+    CTextureBase *v1;
 
     v1 = *a0;
     if (v1 == 0) {
         return;
     }
-    data_020ab014.func_0200c37c(v1);
+    data_020ab014.func_0200c37c((u32) v1);
     *a0 = 0;
 }
 

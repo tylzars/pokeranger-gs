@@ -427,7 +427,7 @@ void CMenu::func_02019e94(s32 a1) {
                 u32 v4 = v3->mUnk_00;
                 u32 v5 = v3->mUnk_04;
 
-                func_0201a0e0(v4, (s32) (v3 + 1));
+                func_0201a0e0(v4, v3 + 1);
                 v3 = (struct UnkU32x2 *) ((u8 *) v3 + v5);
             }
         }
@@ -476,7 +476,7 @@ s32 CMenu::func_02019f44() {
             mUnk_20 = v6;
             v7 = mUnk_1c;
             v8 = v7->mUnk_04;
-            func_0201a0e0(v6, (s32) v7->mUnk_08);
+            func_0201a0e0(v6, v7->mUnk_08);
             mUnk_1c = (struct Unk02019f44B *) ((u8 *) mUnk_1c + v8);
             return 0;
         case 2:
@@ -485,7 +485,7 @@ s32 CMenu::func_02019f44() {
                 mUnk_20 = v9;
                 v10 = mUnk_1c;
                 v11 = v10->mUnk_04;
-                func_0201a0e0(v9, (s32) v10->mUnk_08);
+                func_0201a0e0(v9, v10->mUnk_08);
                 mUnk_1c = (struct Unk02019f44B *) ((u8 *) mUnk_1c + v11);
             }
             return 0;
@@ -494,7 +494,7 @@ s32 CMenu::func_02019f44() {
             mUnk_20 = v12;
             v13 = mUnk_1c;
             v14 = v13->mUnk_04;
-            func_0201a0e0(v12, (s32) v13->mUnk_08);
+            func_0201a0e0(v12, v13->mUnk_08);
             mUnk_1c = (struct Unk02019f44B *) ((u8 *) mUnk_1c + v14);
             return 0;
         case 4:
@@ -507,7 +507,7 @@ s32 CMenu::func_02019f44() {
                 mUnk_20 = v15;
                 v16 = mUnk_1c;
                 v17 = v16->mUnk_04;
-                func_0201a0e0(v15, (s32) v16->mUnk_08);
+                func_0201a0e0(v15, v16->mUnk_08);
                 mUnk_1c = (struct Unk02019f44B *) ((u8 *) mUnk_1c + v17);
             }
             return 0;
@@ -516,7 +516,7 @@ s32 CMenu::func_02019f44() {
     }
 }
 
-void CMenu::func_0201a0e0(u32 a1, s32 a2) {
+void CMenu::func_0201a0e0(u32 a1, void *a2) {
     switch (a1) {
         case 0x5245434e:
             mUnk_18 = 2;
@@ -572,7 +572,7 @@ s32 CMenu::func_0201a248() {
     return mUnk_38->func_020188bc() != 0;
 }
 
-void CMenu::func_0201a264(s32 a1) {
+void CMenu::func_0201a264(void *a1) {
     u16 *p = (u16 *) a1;
     u32 n = *(u32 *) p;
     p += 2;

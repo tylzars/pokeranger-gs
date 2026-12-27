@@ -61,7 +61,7 @@ void CRenderer::func_0200ce64() {
     func_0200ce88();
 }
 
-void func_0200ce84(s32 a0) {}
+void func_0200ce84(void *a0) {}
 
 class CRenderer *CRenderer::func_0200ce88() {
     mUnk_04 = 0;

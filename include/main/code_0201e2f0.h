@@ -40,5 +40,5 @@ struct UnkStruct_0201e44c {
 
 s32 func_0201e44c(struct UnkStruct_0201e44c *a0);
 s32 func_0201e4ac(struct UnkStruct_0201e44c *a0);
-void func_0201e4ec(s32 a0);
+void func_0201e4ec(void *a0);
 void func_0201ee9c(void);

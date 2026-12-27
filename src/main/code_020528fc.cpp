@@ -1094,9 +1094,9 @@ void CPokemonSkill::func_02054830(CActorEffectPokemonSkill *a1) {
     v3 = mUnk_6c;
     v4 = v3 & 0x20;
     SetBits0c(&a1->mUnk_271, v3 & 0x10, v4);
-    func_02051794((s32) a1, &mUnk_24);
-    func_020517b0((s32) a1, &mUnk_44);
-    func_020517cc((s32) a1, &pad_4d[3]);
+    a1->func_02051794(&mUnk_24);
+    a1->func_020517b0(&mUnk_44);
+    a1->func_020517cc(&pad_4d[3]);
     a1->mUnk_1ec = mUnk_60;
     mUnk_6d++;
 }

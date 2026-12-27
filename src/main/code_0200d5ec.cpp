@@ -111,7 +111,7 @@ void CGameSystem::InitSystem(struct Unk020aa0a8 *a1) {
     data_020aa7d4->func_0200b9f8(0);
     data_020aa7d4[1].func_0200b9f8(1);
     gGameData.func_02001d10(1);
-    func_02021678((s32) &data_020b6160);
+    func_02021678(&data_020b6160);
     mUnk_97f8 = 0;
     mUnk_04.func_02002218();
     for (v2 = 0; v2 < a1->mUnk_08; v2++) {
@@ -224,12 +224,12 @@ void CGameSystem::func_0200da64(s32 a1, s32 a2, s32 a3) {
 }
 
 void CGameSystem::func_0200dc38(CScene *(*a1)(s32), s32 a2) {
-    func_0200e3c0((s32) mUnk_97f0, a1);
+    func_0200e3c0(mUnk_97f0, a1);
     mUnk_97f4 = a2;
 }
 
 void CGameSystem::func_0200dc5c(s32 (*a1)(s32, void **, void **)) {
-    func_0200e418((s32) mUnk_97f0, a1);
+    func_0200e418(mUnk_97f0, a1);
 }
 
 void CGameSystem::func_0200dc70() {

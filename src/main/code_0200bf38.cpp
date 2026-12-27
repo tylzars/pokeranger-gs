@@ -99,7 +99,7 @@ CTexture *Unk020ab014::func_0200bff4(NNSG2dCharacterData *a1, s32 a2, s32 a3) {
         v1 = v2;
         func_0200bbbc(v2, a1, a2);
         if (a3 != 0) {
-            func_0200c4c4((s32) v2, 0, 0, 0);
+            func_0200c4c4(v2, 0, 0, 0);
         }
     }
     return v1;
@@ -116,7 +116,7 @@ CTexture1D *Unk020ab014::func_0200c0a4(NNSG2dCharacterData *a1, s32 a2, s32 a3) 
         v1 = v2;
         func_0200bd90(v2, a1, a2);
         if (a3 != 0) {
-            func_0200c4c4((s32) v2, 0, 0, 0);
+            func_0200c4c4(v2, 0, 0, 0);
         }
     }
     return v1;
@@ -133,7 +133,7 @@ s32 Unk020ab014::func_0200c14c(s32 a1, s32 a2, s32 a3) {
         v1 = (s32) v2;
         v2->func_0200be4c(a1, a2);
         if (a3 != 0) {
-            func_0200c4c4((s32) v2, 0, 0, 0);
+            func_0200c4c4(v2, 0, 0, 0);
         }
     }
     return v1;
@@ -231,7 +231,7 @@ static inline void func_0200c37c_inline3(struct Unk020ab014 *a0, struct Unk0200c
 s32 Unk020ab014::func_0200c37c(u32 a1) {
     s32 r = 0;
     CTextureBase *v1 = (CTextureBase *) a1;
-    func_0200c4f4((s32) this, v1);
+    func_0200c4f4(v1);
     if (a1 != 0) {
         for (struct Unk0200c638 *b = mUnk_00; b != 0; b = b->mUnk_a00) {
             if (func_0200c37c_inline(b, (struct Unk0200c1f8I *) a1)) {
@@ -247,19 +247,21 @@ s32 Unk020ab014::func_0200c37c(u32 a1) {
     return r;
 }
 
-void Unk020ab014::func_0200c4c4(s32 a1, s32 a2, s32 a3, s32 a4) {
+void Unk020ab014::func_0200c4c4(CTextureBase *a1, s32 a2, s32 a3, s32 a4) {
     if (!a1) {
         return;
     }
-    ((CTextureBase *) a1)->func_v2(&mUnk_0c, a2, a3, a4);
+    a1->func_v2(&mUnk_0c, a2, a3, a4);
 }
 
-void func_0200c4f4(s32 a0, CTextureBase *a1) {
-    if (!a1 || (a0 = a1->mUnk_0c) == 0) {
+void Unk020ab014::func_0200c4f4(CTextureBase *a1) {
+    s32 key;
+
+    if (!a1 || (key = a1->mUnk_0c) == 0) {
         return;
     }
     if (a1->mUnk_1c != 0) {
-        NNS_GfdDefaultFuncFreeTexVram(a0);
+        NNS_GfdDefaultFuncFreeTexVram(key);
     }
     a1->mUnk_0c = 0;
 }

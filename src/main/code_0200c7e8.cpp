@@ -33,7 +33,7 @@ Unk020ab234::Unk020ab234() {
 }
 
 Unk020ab234::~Unk020ab234() {
-    func_0200cd74((s32) &mUnk_0c);
+    func_0200cd74(&mUnk_0c);
     mUnk_08 = 0;
     if (mUnk_04 != 0) {
         delete[] mUnk_04;
@@ -190,7 +190,7 @@ static inline void func_0200cbb0_inline3(struct Unk020ab234 *a0, struct Unk0200c
 }
 s32 Unk020ab234::func_0200cbb0(struct Unkov002_02113460Y *a1) {
     s32 r = 0;
-    func_0200cd0c((s32) this, a1);
+    func_0200cd0c(a1);
     if (a1 != 0) {
         for (struct Unk0200c988B *b = mUnk_00; b != 0; b = b->mUnk_600) {
             if (func_0200cbb0_inline(b, a1)) {
@@ -212,18 +212,20 @@ void Unk020ab234::func_0200cce4(struct Unkov002_02113460Y *a1, s32 a2, s32 a3, s
     func_0200c738(a1, &mUnk_0c, a2, a3, a4);
 }
 
-s32 func_0200cd0c(s32 a0, struct Unkov002_02113460Y *a1) {
+s32 Unk020ab234::func_0200cd0c(struct Unkov002_02113460Y *a1) {
+    s32 key;
+
     if (a1) {
-        a0 = a1->mUnk_04;
-        if (a0 != 0) {
+        key = a1->mUnk_04;
+        if (key != 0) {
             if (a1->mUnk_14 != 0) {
-                NNS_GfdDefaultFuncFreePlttVram(a0);
+                NNS_GfdDefaultFuncFreePlttVram(key);
             }
             a1->mUnk_04 = 0;
             return 0;
         }
     }
-    return a0;
+    return key;
 }
 
 void Unk020ab234::func_0200cd48() {
@@ -237,7 +239,7 @@ void Unk020ab234::func_0200cd48() {
     data_020ab224 = 0;
 }
 
-void func_0200cd74(s32 a0) {}
+void func_0200cd74(void *a0) {}
 
 void Unk0200cd78::func_0200cd78() {
     mUnk_200 = NNS_GfdGetLnkPlttVramManagerWorkSize(0x20);

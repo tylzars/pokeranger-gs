@@ -300,6 +300,9 @@ public:
     void func_02051a1c();
     void func_0205167c(s32 a1);
     void func_02051c24();
+    void func_02051794(void *a1);
+    void func_020517b0(void *a1);
+    void func_020517cc(void *a1);
     CActorEffect();
     virtual ~CActorEffect();
     virtual void func_v2(s32 a1);

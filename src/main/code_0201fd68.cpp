@@ -730,7 +730,7 @@ s32 func_02021670(void) {
     return 0;
 }
 
-void func_02021678(s32 a0) {
+void func_02021678(void *a0) {
     InitScriptTables();
     SetSyscallPage(2, data_020a2f18);
 }

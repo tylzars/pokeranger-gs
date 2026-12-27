@@ -483,16 +483,16 @@ s32 CActorEffect::func_02051784(s32 a1, struct Unk02010668 *a2) {
     return 1;
 }
 
-void func_02051794(s32 a0, void *a1) {
-    MIi_CpuCopyFast(a1, (void *) (a0 + 0x224), 0x20);
+void CActorEffect::func_02051794(void *a1) {
+    MIi_CpuCopyFast(a1, &mUnk_224, 0x20);
 }
 
-void func_020517b0(s32 a0, void *a1) {
-    MIi_CpuCopyFast(a1, (void *) (a0 + 0x244), 0xc);
+void CActorEffect::func_020517b0(void *a1) {
+    MIi_CpuCopyFast(a1, &mUnk_244, 0xc);
 }
 
-void func_020517cc(s32 a0, void *a1) {
-    MIi_CpuCopyFast(a1, (void *) (a0 + 0x250), 0x10);
+void CActorEffect::func_020517cc(void *a1) {
+    MIi_CpuCopyFast(a1, &mUnk_250, 0x10);
 }
 
 void func_020517e8(CActorEffect *a0, s32 a1) {
