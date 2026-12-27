@@ -68,7 +68,7 @@ void CFieldTargetObjectFlyingPlate::UpdateState(CFieldContext *context) {
             player = context->GetPlayer(-1);
             playerPosition = player->GetPosition();
             mMover.StartAngleMove(FX_Atan2Idx(playerPosition->mY - mStartY, playerPosition->mX - mStartX),
-                                  mUnk_860 << 0xc);
+                                  mPlacementValue2 << 0xc);
             SetState(2, -1);
             break;
         case 2:
@@ -102,7 +102,7 @@ BOOL CFieldTargetObjectFlyingPlate::IsPlayerInRange(CFieldContext *context) {
     position = GetPosition();
     offset.mX -= position->mX;
     offset.mY -= position->mY;
-    return ComputeApproxLength(offset.mX, offset.mY) <= mUnk_85c << 0xc;
+    return ComputeApproxLength(offset.mX, offset.mY) <= mPlacementValue1 << 0xc;
 }
 
 BOOL CFieldTargetObjectFlyingPlate::CheckFlightEnd(CFieldContext *context) {
@@ -119,7 +119,7 @@ BOOL CFieldTargetObjectFlyingPlate::CheckFlightEnd(CFieldContext *context) {
     position = GetPosition();
     s32 startDiffY = mStartY;
     startDiffY -= position->mY;
-    if (ComputeApproxLength(mStartX - position->mX, startDiffY) > mUnk_85c << 0xc) {
+    if (ComputeApproxLength(mStartX - position->mX, startDiffY) > mPlacementValue1 << 0xc) {
         return TRUE;
     }
     player = context->GetPlayer(-1);
@@ -132,7 +132,7 @@ BOOL CFieldTargetObjectFlyingPlate::CheckFlightEnd(CFieldContext *context) {
     if (ComputeApproxLength(diffX, diffY) <= reach) {
         mMover.StartMoveByFrames_inline();
         if (player->mMoveState != 3) {
-            damage = mUnk_864;
+            damage = mPlacementValue3;
             if (player->KnockBack(diffX, diffY, 0x14, damage, 0x1e, 0x10) != 0) {
                 StartSeqArcByDistance(0x1d);
             }

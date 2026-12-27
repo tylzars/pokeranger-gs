@@ -213,11 +213,11 @@ void CFieldTargetObject::SetPlacementData(s32 kind, s32 a2, s32 value2, u16 valu
     CActor *secondShadow;
 
     mKind = kind;
-    mUnk_85c = a2;
-    mUnk_860 = value2;
-    mUnk_864 = value3;
-    mUnk_868 = value4;
-    mUnk_86c = value5;
+    mPlacementValue1 = a2;
+    mPlacementValue2 = value2;
+    mPlacementValue3 = value3;
+    mPlacementValue4 = value4;
+    mPlacementValue5 = value5;
     a2 = (mParamFlags & 1) != 0;
     if (mEnabled != 0) {
         flags = mAreaShape.mUnk_18;

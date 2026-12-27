@@ -321,7 +321,7 @@ void CFieldTargetObjectTreasureBox::UpdateState(CFieldContext *context) {
             if (playerIndex == -1) {
                 return;
             }
-            fieldMoveKind = mUnk_868;
+            fieldMoveKind = mPlacementValue4;
             if (fieldMoveKind == -1) {
                 fieldMoveKind = 0;
             }
@@ -353,7 +353,7 @@ s32 CFieldTargetObjectTreasureBox::SetState(s32 newState, s32 seqArcIndex) {
         SetFacingAngle(0);
         switch (newState) {
             case 0:
-                fieldMoveKind = mUnk_868;
+                fieldMoveKind = mPlacementValue4;
                 if (fieldMoveKind == -1) {
                     fieldMoveKind = 0;
                 }
@@ -363,7 +363,7 @@ s32 CFieldTargetObjectTreasureBox::SetState(s32 newState, s32 seqArcIndex) {
             case 5:
                 if (HasAnim(0x2000) != 0) {
                     SetAnim(0x2000, 0);
-                    facingFieldMoveKind = mUnk_868;
+                    facingFieldMoveKind = mPlacementValue4;
                     if (facingFieldMoveKind == -1) {
                         facingFieldMoveKind = 0;
                     }
@@ -374,7 +374,7 @@ s32 CFieldTargetObjectTreasureBox::SetState(s32 newState, s32 seqArcIndex) {
                 break;
             case 2:
             case 6:
-                contents = mUnk_86c;
+                contents = mPlacementValue5;
                 contentAnim = 0;
                 switch (contents) {
                     case 1:
@@ -524,7 +524,7 @@ BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
         return FALSE;
     }
     BOOL isOwnPlayer = taker == context->GetPlayer(-1);
-    switch (mUnk_86c) {
+    switch (mPlacementValue5) {
         case 1:
         case 2:
         case 3:

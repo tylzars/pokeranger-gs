@@ -67,80 +67,80 @@ void CMultiPlayModeSelectScene::SetVisiblePlanes() {
 }
 
 void CMultiPlayModeSelectScene::LoadMenuResource() {
-    CMultiPlayModeSelectScene *a0 = this;
-    a0->LoadSoundGroup(0xe5);
-    a0->LoadSoundGroup(0x1fb);
-    a0->StartSeqIfStopped(0x33, 0x32);
-    a0->mMessages->FindOrLoad(0x1000111);
-    a0->mMenuManager.StartLoadMenu(0, 0x137f, 0x1500, 0x6000, 0, 1, 0);
-    a0->mMenuManager.StartLoadMenu(1, 0x1380, 0x300, 0x8000, 0, 1, 0);
-    a0->mMenuManager.SetButtonPriority(0, 1, 3);
-    a0->mMenuManager.SetButtonPriority(0, 2, 3);
-    a0->mMenuManager.InitLabelTextBox(0, 4, 0, 0x1000115, -1, -1);
-    a0->mMenuManager.PrintLabelText(0, 4, a0->mMessages->GetMessage(0x1000111, 3), 0x30, 0, 3, 1, 0);
-    a0->mMenuManager.InitLabelTextBox(0, 5, 1, 0x1000115, -1, -1);
-    a0->mMenuManager.PrintLabelText(0, 5, a0->mMessages->GetMessage(0x1000111, 4), 0x30, 0, 3, 1, 0);
-    a0->mMenuManager.InitLabelTextBox(0, 6, 2, 0x1000115, -1, -1);
-    a0->mMenuManager.PrintLabelText(0, 6, a0->mMessages->GetMessage(0x1000111, 2), 0, 0, 0xb, 0, 0);
-    a0->mMenuManager.SetComponentPosition(0, 7, 0x36, 0x27);
+    CMultiPlayModeSelectScene *self = this;
+    self->LoadSoundGroup(0xe5);
+    self->LoadSoundGroup(0x1fb);
+    self->StartSeqIfStopped(0x33, 0x32);
+    self->mMessages->FindOrLoad(0x1000111);
+    self->mMenuManager.StartLoadMenu(0, 0x137f, 0x1500, 0x6000, 0, 1, 0);
+    self->mMenuManager.StartLoadMenu(1, 0x1380, 0x300, 0x8000, 0, 1, 0);
+    self->mMenuManager.SetButtonPriority(0, 1, 3);
+    self->mMenuManager.SetButtonPriority(0, 2, 3);
+    self->mMenuManager.InitLabelTextBox(0, 4, 0, 0x1000115, -1, -1);
+    self->mMenuManager.PrintLabelText(0, 4, self->mMessages->GetMessage(0x1000111, 3), 0x30, 0, 3, 1, 0);
+    self->mMenuManager.InitLabelTextBox(0, 5, 1, 0x1000115, -1, -1);
+    self->mMenuManager.PrintLabelText(0, 5, self->mMessages->GetMessage(0x1000111, 4), 0x30, 0, 3, 1, 0);
+    self->mMenuManager.InitLabelTextBox(0, 6, 2, 0x1000115, -1, -1);
+    self->mMenuManager.PrintLabelText(0, 6, self->mMessages->GetMessage(0x1000111, 2), 0, 0, 0xb, 0, 0);
+    self->mMenuManager.SetComponentPosition(0, 7, 0x36, 0x27);
 }
 
 void CMultiPlayModeSelectScene::UpdateMenu() {
-    if (func_ov026_020dadc0() != 0) {
+    if (UpdateKeyInput() != FALSE) {
         return;
     }
-    func_ov026_020dafbc(mMenuManager.GetPressedButtonId(1));
+    OnButtonPressed(mMenuManager.GetPressedButtonId(1));
 }
 
-s32 CMultiPlayModeSelectScene::func_ov026_020dadc0() {
-    s32 v1;
-    s32 v2;
+BOOL CMultiPlayModeSelectScene::UpdateKeyInput() {
+    s32 handled;
+    s32 pressed;
 
-    v1 = 1;
-    v2 = gKeyInput.GetPadKey()->mPressed;
-    if ((u16) (v2 & 2) != 0) {
-        func_ov026_020dafbc(0);
-    } else if ((u16) (v2 & 1) != 0) {
-        if (this->mMenuManager.IsButtonVisible(0, 7) != 0) {
+    handled = 1;
+    pressed = gKeyInput.GetPadKey()->mPressed;
+    if ((u16) (pressed & 2) != 0) {
+        OnButtonPressed(0);
+    } else if ((u16) (pressed & 1) != 0) {
+        if (this->mMenuManager.IsButtonVisible(0, 7) != FALSE) {
             if (mMenuManager.GetComponentY(0, 7) == 0x27) {
-                func_ov026_020dafbc(v1);
+                OnButtonPressed(handled);
             } else {
-                func_ov026_020dafbc(2);
+                OnButtonPressed(2);
             }
         }
-    } else if ((u16) (v2 & 0x40) != 0) {
-        if (this->mMenuManager.IsButtonVisible(0, 7) != 0) {
+    } else if ((u16) (pressed & 0x40) != 0) {
+        if (this->mMenuManager.IsButtonVisible(0, 7) != FALSE) {
             if (mMenuManager.GetComponentY(0, 7) != 0x27) {
                 StartSeqArc(0xf2);
                 (&mMenuManager)->SetComponentPosition(0, 7, 0x36, 0x27);
             }
         } else {
             StartSeqArc(0xf2);
-            mMenuManager.SetButtonVisible(0, 7, v1);
+            mMenuManager.SetButtonVisible(0, 7, handled);
             mMenuManager.SetComponentPosition(0, 7, 0x36, 0x57);
         }
-    } else if ((u16) (v2 & 0x80) != 0) {
-        if (this->mMenuManager.IsButtonVisible(0, 7) != 0) {
+    } else if ((u16) (pressed & 0x80) != 0) {
+        if (this->mMenuManager.IsButtonVisible(0, 7) != FALSE) {
             if (mMenuManager.GetComponentY(0, 7) != 0x57) {
                 StartSeqArc(0xf2);
                 (&mMenuManager)->SetComponentPosition(0, 7, 0x36, 0x57);
             }
         } else {
             StartSeqArc(0xf2);
-            mMenuManager.SetButtonVisible(0, 7, v1);
+            mMenuManager.SetButtonVisible(0, 7, handled);
             mMenuManager.SetComponentPosition(0, 7, 0x36, 0x27);
         }
     } else {
-        v1 = 0;
+        handled = 0;
     }
-    return v1;
+    return handled;
 }
 
-s32 CMultiPlayModeSelectScene::func_ov026_020dafbc(s32 a1) {
-    s32 v1;
+BOOL CMultiPlayModeSelectScene::OnButtonPressed(s32 buttonId) {
+    s32 handled;
 
-    v1 = 1;
-    switch (a1) {
+    handled = 1;
+    switch (buttonId) {
         case 1:
             StartSeqArc(5);
             mMenuManager.SetButtonAnimation(0, 1, 1);
@@ -150,19 +150,19 @@ s32 CMultiPlayModeSelectScene::func_ov026_020dafbc(s32 a1) {
             break;
         case 2:
             StartSeqArc(5);
-            mMenuManager.SetButtonAnimation(0, v1, 0);
-            mMenuManager.SetButtonAnimation(0, 2, v1);
+            mMenuManager.SetButtonAnimation(0, handled, 0);
+            mMenuManager.SetButtonAnimation(0, 2, handled);
             mMenuManager.SetComponentPosition(0, 7, 0x36, 0x57);
             RequestScene(SCENE_ID_MULTI_PLAY_QUEST_SELECT_MEMBER);
             break;
         case 0:
             StartSeqArc(6);
-            mMenuManager.SetButtonAnimation(0, 0, v1);
-            RequestScene(v1);
+            mMenuManager.SetButtonAnimation(0, 0, handled);
+            RequestScene(handled);
             break;
         default:
-            v1 = 0;
+            handled = 0;
             break;
     }
-    return v1;
+    return handled;
 }

@@ -152,8 +152,8 @@ void CFieldTargetObjectPokeSwitch::ShowLinkedPokemon() {
         return;
     }
     for (s32 i = 0; i < 5; i++) {
-        if ((&mUnk_85c)[i] != 0xffff) {
-            CFieldWildPokemon *pokemon = wildManage->GetActor((&mUnk_85c)[i]);
+        if ((&mPlacementValue1)[i] != 0xffff) {
+            CFieldWildPokemon *pokemon = wildManage->GetActor((&mPlacementValue1)[i]);
             if (!ShowLinkedPokemon_inline(gCommuData.mSharedMasks.mCaughtBits, pokemon->mUnk_08) &&
                 !ShowLinkedPokemon_inline(gCommuData.mSharedMasks.mShownBits, pokemon->mUnk_08)) {
                 s32 objectId = pokemon->mUnk_08;

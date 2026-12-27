@@ -60,11 +60,11 @@ public:
     /* 818 */ Unkov002_020f83c4D mAreaShape;
     /* 838 */ Unkov002_020f83c4D mBlockShape;
     /* 858 */ s32 mState;
-    /* 85c */ s32 mUnk_85c;
-    /* 860 */ u32 mUnk_860;
-    /* 864 */ s32 mUnk_864;
-    /* 868 */ s32 mUnk_868;
-    /* 86c */ s32 mUnk_86c;
+    /* 85c */ s32 mPlacementValue1;
+    /* 860 */ u32 mPlacementValue2;
+    /* 864 */ s32 mPlacementValue3;
+    /* 868 */ s32 mPlacementValue4;
+    /* 86c */ s32 mPlacementValue5;
     /* 870 */ s32 mParamIndex;
     /* 874 */ u8 mIsAreaShapeEnabled : 1;
     /* 874 */ u8 mIsBlockShapeEnabled : 1;

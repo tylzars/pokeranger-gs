@@ -54,12 +54,12 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CComm
             }
             Vec2 *playerPosition = fieldContext->GetPlayer(-1)->GetPosition();
             if (ComputeApproxLength(playerPosition->mX - mStartPosition.mX, playerPosition->mY - mStartPosition.mY) >
-                mUnk_86c << 12) {
+                mPlacementValue5 << 12) {
                 return;
             }
-            mDropTimer = mUnk_85c;
-            mRepeatTimer = mUnk_860;
-            mDropHeight = mUnk_864 << 12;
+            mDropTimer = mPlacementValue1;
+            mRepeatTimer = mPlacementValue2;
+            mDropHeight = mPlacementValue3 << 12;
             SetState(4, -1);
             break;
         }
@@ -80,7 +80,7 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CComm
             break;
         }
         case 2: {
-            mDropHeight -= mUnk_868 * frames << 12;
+            mDropHeight -= mPlacementValue4 * frames << 12;
             SetPositionXY(mStartPosition.mX, mStartPosition.mY - mDropHeight);
             Vec2 viewPosition = gFieldContext->mCamera.mCenter;
             if (GetPosition()->mY - viewPosition.mY > 0xa0000) {

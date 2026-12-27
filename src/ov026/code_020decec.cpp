@@ -69,408 +69,410 @@
 #include "main/code_0205c000.h"
 
 CMultiPlayQuestExperience::CMultiPlayQuestExperience() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = 0;
-    mUnk_10 = 0;
-    mUnk_14 = -1;
-    mUnk_18 = 0;
-    mUnk_1c = 0;
-    mUnk_20 = 0;
-    mUnk_24 = 0;
-    mUnk_80 = 0;
-    MI_CpuFill8(&mUnk_38, 0, 0x48);
-    mUnk_0c = &gMessageFiles;
+    mScene = NULL;
+    mMenuManager = NULL;
+    mMessages = NULL;
+    mScreen = 0;
+    mGainedPoints = -1;
+    mLevelCounter = NULL;
+    mPointsCounter = NULL;
+    mGaugeMaxGainCounter = NULL;
+    mPowerGainCounter = NULL;
+    mNeedsCountSeq = FALSE;
+    MI_CpuFill8(&mStartPoints, 0, 0x48);
+    mMessages = &gMessageFiles;
 }
 
 CMultiPlayQuestExperience::~CMultiPlayQuestExperience() {
-    func_ov026_020defc4();
+    Release();
 }
 
-void CMultiPlayQuestExperience::func_ov026_020ded98(CMultiPlayMenuScene *a1, MenuManager *a2, s32 a3) {
-    CDoubleDigitCounter *v1;
-    CQuadrupleDigitCounter *v2;
-    CDoubleDigitCounter *v3;
-    CDoubleDigitCounter *v4;
+void CMultiPlayQuestExperience::Init(CMultiPlayMenuScene *scene, MenuManager *menuManager, s32 screen) {
+    CDoubleDigitCounter *levelCounter;
+    CQuadrupleDigitCounter *pointsCounter;
+    CDoubleDigitCounter *gaugeMaxGainCounter;
+    CDoubleDigitCounter *powerGainCounter;
 
-    mUnk_04 = a1;
-    mUnk_08 = a2;
-    mUnk_10 = a3;
-    mUnk_0c->FindOrLoad(0x10000e9);
-    mUnk_0c->FindOrLoad(0x10000f6);
-    mUnk_0c->FindOrLoad(0x10000ef);
-    mUnk_08->StartLoadMenu(mUnk_10, 0x13b1, 0x3500, 0x400, 0, 1, 0);
-    v1 = new CDoubleDigitCounter();
-    mUnk_18 = v1;
-    mUnk_18->Init(mUnk_08, mUnk_10, 8, 9, 0);
-    v2 = new CQuadrupleDigitCounter();
-    mUnk_1c = v2;
-    mUnk_1c->Init(mUnk_08, mUnk_10, 0xa, 0xb, 0xc, 0xd, 0);
-    v3 = new CDoubleDigitCounter();
-    mUnk_20 = v3;
-    mUnk_20->Init(mUnk_08, mUnk_10, 0x10, 0x11, 0);
-    v4 = new CDoubleDigitCounter();
-    mUnk_24 = v4;
-    mUnk_24->Init(mUnk_08, mUnk_10, 0x13, 0x14, 0);
-    func_ov026_020df2a4();
-    func_ov026_020df2e4();
-    func_ov026_020df3c4();
-    mUnk_08->SetButtonPriority(mUnk_10, 0, 1);
-    mUnk_08->SetButtonPriority(mUnk_10, 1, 1);
-    mUnk_08->SetButtonPriority(mUnk_10, 2, 1);
-    mUnk_08->SetButtonPriority(mUnk_10, 0x28, 1);
-    mUnk_28 = 0x48;
-    mUnk_2c = 0xa4;
-    mUnk_30 = 0x70;
-    mUnk_34 = 0x18;
+    mScene = scene;
+    mMenuManager = menuManager;
+    mScreen = screen;
+    mMessages->FindOrLoad(0x10000e9);
+    mMessages->FindOrLoad(0x10000f6);
+    mMessages->FindOrLoad(0x10000ef);
+    mMenuManager->StartLoadMenu(mScreen, 0x13b1, 0x3500, 0x400, 0, 1, 0);
+    levelCounter = new CDoubleDigitCounter();
+    mLevelCounter = levelCounter;
+    mLevelCounter->Init(mMenuManager, mScreen, 8, 9, 0);
+    pointsCounter = new CQuadrupleDigitCounter();
+    mPointsCounter = pointsCounter;
+    mPointsCounter->Init(mMenuManager, mScreen, 0xa, 0xb, 0xc, 0xd, 0);
+    gaugeMaxGainCounter = new CDoubleDigitCounter();
+    mGaugeMaxGainCounter = gaugeMaxGainCounter;
+    mGaugeMaxGainCounter->Init(mMenuManager, mScreen, 0x10, 0x11, 0);
+    powerGainCounter = new CDoubleDigitCounter();
+    mPowerGainCounter = powerGainCounter;
+    mPowerGainCounter->Init(mMenuManager, mScreen, 0x13, 0x14, 0);
+    SetVisiblePlanes();
+    InitTextBoxes();
+    PrintFixedLabels();
+    mMenuManager->SetButtonPriority(mScreen, 0, 1);
+    mMenuManager->SetButtonPriority(mScreen, 1, 1);
+    mMenuManager->SetButtonPriority(mScreen, 2, 1);
+    mMenuManager->SetButtonPriority(mScreen, 0x28, 1);
+    mNextButtonX = 0x48;
+    mNextButtonY = 0xa4;
+    mNextButtonWidth = 0x70;
+    mNextButtonHeight = 0x18;
     gMultiPlayLevelTable.NopMultiPlayLevelTable();
-    func_ov026_020df464();
-    func_ov026_020df618();
-    mUnk_80 = 1;
+    CalcResult();
+    ShowStartValues();
+    mNeedsCountSeq = TRUE;
 }
 
-void CMultiPlayQuestExperience::func_ov026_020defc4() {
-    if (mUnk_18 != NULL) {
-        delete mUnk_18;
-        mUnk_18 = NULL;
+void CMultiPlayQuestExperience::Release() {
+    if (mLevelCounter != NULL) {
+        delete mLevelCounter;
+        mLevelCounter = NULL;
     }
-    if (mUnk_1c != NULL) {
-        delete mUnk_1c;
-        mUnk_1c = NULL;
+    if (mPointsCounter != NULL) {
+        delete mPointsCounter;
+        mPointsCounter = NULL;
     }
-    if (mUnk_20 != NULL) {
-        delete mUnk_20;
-        mUnk_20 = NULL;
+    if (mGaugeMaxGainCounter != NULL) {
+        delete mGaugeMaxGainCounter;
+        mGaugeMaxGainCounter = NULL;
     }
-    if (mUnk_24 != NULL) {
-        delete mUnk_24;
-        mUnk_24 = NULL;
+    if (mPowerGainCounter != NULL) {
+        delete mPowerGainCounter;
+        mPowerGainCounter = NULL;
     }
     gMultiPlayLevelTable.Unload();
-    mUnk_08 = 0;
+    mMenuManager = NULL;
 }
 
-s32 CMultiPlayQuestExperience::func_ov026_020df074() {
-    s32 v1;
-    s32 v2;
-    MultiPlayLevelTable *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+BOOL CMultiPlayQuestExperience::Update() {
+    BOOL isDone;
+    s32 frames;
+    MultiPlayLevelTable *levelTable;
+    s32 gauge;
+    s32 needed;
+    s32 neededFx;
 
-    v1 = 0;
-    if (mUnk_04->IsSeqPlaying(0x58) != 0) {
-        return v1;
+    isDone = FALSE;
+    if (mScene->IsSeqPlaying(0x58) != FALSE) {
+        return isDone;
     }
-    v2 = mUnk_7c;
-    if (v2 >= 5) {
-        if (mUnk_58 <= 0 && mUnk_64 == mUnk_50) {
-            func_ov026_020df208();
-            v1 = 1;
+    frames = mStepFrames;
+    if (frames >= 5) {
+        if (mLevelsRemaining <= 0 && mShownGauge == mEndGauge) {
+            Finish();
+            isDone = TRUE;
         } else {
-            if (mUnk_80 != 0) {
-                mUnk_04->StartSeqArc(0x156);
-                mUnk_80 = 0;
+            if (mNeedsCountSeq != FALSE) {
+                mScene->StartSeqArc(0x156);
+                mNeedsCountSeq = FALSE;
             }
-            v3 = &gMultiPlayLevelTable;
-            v4 = mUnk_64 + 1;
-            mUnk_64 = v4;
-            if (v4 > 0x13) {
-                func_ov026_020dfa80(1);
-                v5 = v3->GetLevelPointsNeeded(mUnk_60);
-                v6 = v5 << 0xc;
-                mUnk_68 = mUnk_70;
-                mUnk_70 = mUnk_70 + (v5 << 0xc);
-                mUnk_6c = (((s64) v6 << 0xc) / 0x13000);
-                if (v5 > 0) {
-                    mUnk_5c = 0;
-                    mUnk_64 = 0;
+            levelTable = &gMultiPlayLevelTable;
+            gauge = mShownGauge + 1;
+            mShownGauge = gauge;
+            if (gauge > 0x13) {
+                AddLevels(1);
+                needed = levelTable->GetLevelPointsNeeded(mShownLevel);
+                neededFx = needed << 0xc;
+                mShownGainedPoints = mLevelEndGainedPoints;
+                mLevelEndGainedPoints = mLevelEndGainedPoints + (needed << 0xc);
+                mPointsPerCell = (((s64) neededFx << 0xc) / 0x13000);
+                if (needed > 0) {
+                    mShownPoints = 0;
+                    mShownGauge = 0;
                 } else {
-                    mUnk_64 = 0x13;
-                    mUnk_5c = 0;
+                    mShownGauge = 0x13;
+                    mShownPoints = 0;
                 }
-                func_ov026_020df870();
-                func_ov026_020df8b0();
+                RefreshLevel();
+                RefreshStatGains();
             } else {
-                v5 = v3->GetLevelPointsNeeded(mUnk_60);
-                mUnk_5c = v5 * mUnk_64 / 0x13;
-                mUnk_68 = mUnk_68 + mUnk_6c;
+                needed = levelTable->GetLevelPointsNeeded(mShownLevel);
+                mShownPoints = needed * mShownGauge / 0x13;
+                mShownGainedPoints = mShownGainedPoints + mPointsPerCell;
             }
         }
-        mUnk_7c = 0;
-        func_ov026_020df88c();
-        func_ov026_020df89c();
+        mStepFrames = 0;
+        RefreshGauge();
+        RefreshGainedPoints();
     } else {
-        mUnk_7c = v2 + 1;
+        mStepFrames = frames + 1;
     }
-    return v1;
+    return isDone;
 }
 
-void CMultiPlayQuestExperience::func_ov026_020df208() {
-    s32 v1;
+void CMultiPlayQuestExperience::Finish() {
+    s32 remaining;
 
-    mUnk_04->StopSeqArc(0x156);
-    v1 = mUnk_58;
-    if (v1 > 0) {
-        func_ov026_020dfa80(v1);
+    mScene->StopSeqArc(0x156);
+    remaining = mLevelsRemaining;
+    if (remaining > 0) {
+        AddLevels(remaining);
     }
-    mUnk_5c = mUnk_48;
-    mUnk_60 = mUnk_4c;
-    mUnk_64 = mUnk_50;
-    mUnk_68 = mUnk_54 << 0xc;
-    mUnk_7c = 0;
-    func_ov026_020df870();
-    func_ov026_020df88c();
-    func_ov026_020df89c();
-    func_ov026_020df8b0();
+    mShownPoints = mEndPoints;
+    mShownLevel = mEndLevel;
+    mShownGauge = mEndGauge;
+    mShownGainedPoints = mEndGainedPoints << 0xc;
+    mStepFrames = 0;
+    RefreshLevel();
+    RefreshGauge();
+    RefreshGainedPoints();
+    RefreshStatGains();
 }
 
-void CMultiPlayQuestExperience::func_ov026_020df284() {
-    func_ov026_020df464();
-    func_ov026_020df618();
-    mUnk_80 = 1;
+void CMultiPlayQuestExperience::Reset() {
+    CalcResult();
+    ShowStartValues();
+    mNeedsCountSeq = TRUE;
 }
 
-void CMultiPlayQuestExperience::func_ov026_020df2a4() {
-    if (mUnk_10 == 0) {
+void CMultiPlayQuestExperience::SetVisiblePlanes() {
+    if (mScreen == 0) {
         GX_SetVisiblePlane(0x18);
         return;
     }
     GXS_SetVisiblePlane(0x18);
 }
 
-void CMultiPlayQuestExperience::func_ov026_020df2e4() {
-    mUnk_08->InitLabelTextBox(mUnk_10, 4, 0, 0x1000115, -1, -1);
-    mUnk_08->InitLabelTextBox(mUnk_10, 5, 1, 0x1000115, -1, -1);
-    mUnk_08->InitLabelTextBox(mUnk_10, 7, 2, 0x1000115, -1, -1);
-    mUnk_08->InitLabelTextBox(mUnk_10, 6, 3, 0x1000115, -1, -1);
-    mUnk_08->InitLabelTextBox(mUnk_10, 0x29, 4, 0x1000115, -1, -1);
+void CMultiPlayQuestExperience::InitTextBoxes() {
+    mMenuManager->InitLabelTextBox(mScreen, 4, 0, 0x1000115, -1, -1);
+    mMenuManager->InitLabelTextBox(mScreen, 5, 1, 0x1000115, -1, -1);
+    mMenuManager->InitLabelTextBox(mScreen, 7, 2, 0x1000115, -1, -1);
+    mMenuManager->InitLabelTextBox(mScreen, 6, 3, 0x1000115, -1, -1);
+    mMenuManager->InitLabelTextBox(mScreen, 0x29, 4, 0x1000115, -1, -1);
 }
 
-void CMultiPlayQuestExperience::func_ov026_020df3c4() {
-    mUnk_08->PrintLabelText(mUnk_10, 4, mUnk_0c->GetMessage(0x10000e9, 0x1f), 0x40, 0, 3, 1, 0);
-    mUnk_08->PrintLabelText(mUnk_10, 5, mUnk_0c->GetMessage(0x10000e9, 0x20), 0, 0, 3, 0, 0);
+void CMultiPlayQuestExperience::PrintFixedLabels() {
+    mMenuManager->PrintLabelText(mScreen, 4, mMessages->GetMessage(0x10000e9, 0x1f), 0x40, 0, 3, 1, 0);
+    mMenuManager->PrintLabelText(mScreen, 5, mMessages->GetMessage(0x10000e9, 0x20), 0, 0, 3, 0, 0);
 }
 
-void CMultiPlayQuestExperience::func_ov026_020df464() {
-    SaveData *v1;
-    MultiPlayLevelTable *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
+void CMultiPlayQuestExperience::CalcResult() {
+    SaveData *saveData;
+    MultiPlayLevelTable *levelTable;
+    s32 points;
+    s32 level;
+    s32 needed;
+    s32 walkLevel;
+    s32 pointsLeft;
+    s32 levelUps;
+    s32 walkNeeded;
+    s32 startLevel;
+    s32 endLevel;
+    s32 startNeeded;
+    s32 startGauge;
+    s32 endNeeded;
+    s32 endGauge;
+    s32 oldLevel;
+    s32 startNeededFx;
 
-    v1 = (&gSaveData);
-    v2 = &gMultiPlayLevelTable;
-    SaveBlock *b = v1->GetSaveValue_inline();
-    v3 = b->mMultiPlayLevelPoints ^ b->mMultiPlayLevelPointsKey;
-    v4 = b->mMultiPlayLevel ^ b->mMultiPlayLevelKey;
-    v5 = v2->GetLevelPointsNeeded(v4);
-    if (v3 >= v5) {
-        v3 = v5 > 0 ? v5 - 1 : 0;
+    saveData = (&gSaveData);
+    levelTable = &gMultiPlayLevelTable;
+    SaveBlock *saveBlock = saveData->GetSaveValue_inline();
+    points = saveBlock->mMultiPlayLevelPoints ^ saveBlock->mMultiPlayLevelPointsKey;
+    level = saveBlock->mMultiPlayLevel ^ saveBlock->mMultiPlayLevelKey;
+    needed = levelTable->GetLevelPointsNeeded(level);
+    if (points >= needed) {
+        points = needed > 0 ? needed - 1 : 0;
     }
-    s32 v6 = mUnk_14;
-    v7 = v4;
-    v8 = v3 + v6;
-    v9 = 0;
+    s32 gained = mGainedPoints;
+    walkLevel = level;
+    pointsLeft = points + gained;
+    levelUps = 0;
     for (;;) {
-        v10 = v2->GetLevelPointsNeeded(v7);
-        if (v10 == -1) {
-            if (v9 > 0) {
-                v6 -= v8;
-                v8 = 0;
+        walkNeeded = levelTable->GetLevelPointsNeeded(walkLevel);
+        if (walkNeeded == -1) {
+            if (levelUps > 0) {
+                gained -= pointsLeft;
+                pointsLeft = 0;
                 break;
             }
-            v8 = v3;
-            v6 = 0;
+            pointsLeft = points;
+            gained = 0;
             break;
         }
-        if (v8 < v10) {
+        if (pointsLeft < walkNeeded) {
             break;
         }
-        v8 -= v10;
-        v9++;
-        v7++;
+        pointsLeft -= walkNeeded;
+        levelUps++;
+        walkLevel++;
     }
-    v11 = v4;
-    v12 = v11 + v9;
-    v13 = v2->GetLevelPointsNeeded(v11);
-    v14 = 0x13;
-    if (v13 > 0) {
-        v14 = v3 * v14 / v13;
+    startLevel = level;
+    endLevel = startLevel + levelUps;
+    startNeeded = levelTable->GetLevelPointsNeeded(startLevel);
+    startGauge = 0x13;
+    if (startNeeded > 0) {
+        startGauge = points * startGauge / startNeeded;
     }
-    v15 = v2->GetLevelPointsNeeded(v12);
-    v16 = 0x13;
-    if (v15 > 0) {
-        v16 = v8 * v16 / v15;
+    endNeeded = levelTable->GetLevelPointsNeeded(endLevel);
+    endGauge = 0x13;
+    if (endNeeded > 0) {
+        endGauge = pointsLeft * endGauge / endNeeded;
     }
-    v17 = v4;
-    mUnk_38 = v3;
-    mUnk_3c = v17;
-    mUnk_40 = v14;
-    mUnk_44 = 0;
-    mUnk_48 = v8;
-    mUnk_4c = v12;
-    mUnk_50 = v16;
-    mUnk_54 = v6;
-    mUnk_74 = 0;
-    mUnk_78 = 0;
-    v18 = v13 * 0x1000;
-    mUnk_58 = mUnk_4c - mUnk_3c;
-    mUnk_5c = mUnk_38;
-    mUnk_60 = mUnk_3c;
-    mUnk_64 = mUnk_40;
-    mUnk_68 = mUnk_44 << 0xc;
-    mUnk_6c = (((s64) v18 << 0xc) / 0x13000);
-    mUnk_70 = v13 - mUnk_38 << 0xc;
-    mUnk_7c = 0;
+    oldLevel = level;
+    mStartPoints = points;
+    mStartLevel = oldLevel;
+    mStartGauge = startGauge;
+    mStartGainedPoints = 0;
+    mEndPoints = pointsLeft;
+    mEndLevel = endLevel;
+    mEndGauge = endGauge;
+    mEndGainedPoints = gained;
+    mGaugeMaxGain = 0;
+    mPowerGain = 0;
+    startNeededFx = startNeeded * 0x1000;
+    mLevelsRemaining = mEndLevel - mStartLevel;
+    mShownPoints = mStartPoints;
+    mShownLevel = mStartLevel;
+    mShownGauge = mStartGauge;
+    mShownGainedPoints = mStartGainedPoints << 0xc;
+    mPointsPerCell = (((s64) startNeededFx << 0xc) / 0x13000);
+    mLevelEndGainedPoints = startNeeded - mStartPoints << 0xc;
+    mStepFrames = 0;
 }
 
-void CMultiPlayQuestExperience::func_ov026_020df618() {
-    mUnk_08->SetButtonVisible(mUnk_10, 3, 0);
-    mUnk_18->SetValue(mUnk_3c, 0);
-    func_ov026_020dfb2c(mUnk_44);
-    mUnk_08->SetComponentPosition(mUnk_10, 0x2c, (mUnk_40 << 3) + 0x31, 0x5d);
-    func_ov026_020df8d8(mUnk_40);
-    func_ov026_020df91c(0, 0, 0);
+void CMultiPlayQuestExperience::ShowStartValues() {
+    mMenuManager->SetButtonVisible(mScreen, 3, FALSE);
+    mLevelCounter->SetValue(mStartLevel, FALSE);
+    ShowGainedPoints(mStartGainedPoints);
+    mMenuManager->SetComponentPosition(mScreen, 0x2c, (mStartGauge << 3) + 0x31, 0x5d);
+    SetGaugeCells(mStartGauge);
+    ShowStatGains(FALSE, 0, 0);
 }
 
-s32 CMultiPlayQuestExperience::func_ov026_020df6a0() {
-    CTouchPanel *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
+BOOL CMultiPlayQuestExperience::UpdateTouchInput() {
+    CTouchPanel *panel;
+    s32 touchX;
+    s32 left;
+    s32 touchY;
+    BOOL isInside;
 
-    if (mUnk_08->IsButtonVisible(mUnk_10, 0x28) != 0) {
-        v1 = gTouchInput.GetTouchPanel();
-        if (v1->mPressed != 0) {
-            v4 = v1->mY;
-            v2 = v1->mX;
-            v3 = mUnk_28;
-            v6 = v2 >= v3 && v2 < v3 + mUnk_30 && v4 >= mUnk_2c && v4 < mUnk_2c + mUnk_34;
-            if (v6 != 0) {
-                func_ov026_020df740();
-                return 1;
+    if (mMenuManager->IsButtonVisible(mScreen, 0x28) != FALSE) {
+        panel = gTouchInput.GetTouchPanel();
+        if (panel->mPressed != 0) {
+            touchY = panel->mY;
+            touchX = panel->mX;
+            left = mNextButtonX;
+            isInside = touchX >= left && touchX < left + mNextButtonWidth && touchY >= mNextButtonY &&
+                       touchY < mNextButtonY + mNextButtonHeight;
+            if (isInside != FALSE) {
+                PressNextButton();
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void CMultiPlayQuestExperience::func_ov026_020df740() {
-    mUnk_04->StartSeqArc(0x16f);
-    mUnk_08->SetButtonAnimation(mUnk_10, 0x28, 1);
-    mUnk_08->SetComponentPosition(mUnk_10, 0x29, 0x48, 0xa5);
+void CMultiPlayQuestExperience::PressNextButton() {
+    mScene->StartSeqArc(0x16f);
+    mMenuManager->SetButtonAnimation(mScreen, 0x28, 1);
+    mMenuManager->SetComponentPosition(mScreen, 0x29, 0x48, 0xa5);
 }
 
-void CMultiPlayQuestExperience::func_ov026_020df794(s32 a1, s32 a2) {
-    MessageFiles *v1;
-    const char *v2;
+void CMultiPlayQuestExperience::ShowNextButton(s32 isShown, s32 isResultScene) {
+    MessageFiles *messageFiles;
+    const char *text;
 
-    if (a1 != 0) {
-        v1 = mUnk_0c;
-        v2 = a2 != 0 ? v1->GetMessage(0x10000f6, 0x13) : v1->GetMessage(0x10000ef, 0x1e);
-        mUnk_08->SetButtonVisible(mUnk_10, 0x28, 1);
-        mUnk_08->PrintLabelText(mUnk_10, 0x29, v2, 0x38, 0, 1, 1, 0);
+    if (isShown != FALSE) {
+        messageFiles = mMessages;
+        text = isResultScene != FALSE ? messageFiles->GetMessage(0x10000f6, 0x13)
+                                      : messageFiles->GetMessage(0x10000ef, 0x1e);
+        mMenuManager->SetButtonVisible(mScreen, 0x28, TRUE);
+        mMenuManager->PrintLabelText(mScreen, 0x29, text, 0x38, 0, 1, 1, 0);
         return;
     }
-    mUnk_08->SetButtonVisible(mUnk_10, 0x28, 0);
-    mUnk_08->ClearLabel(mUnk_10, 0x29, 0);
+    mMenuManager->SetButtonVisible(mScreen, 0x28, FALSE);
+    mMenuManager->ClearLabel(mScreen, 0x29, 0);
 }
 
-void CMultiPlayQuestExperience::func_ov026_020df85c(s32 a1) {
-    mUnk_14 = a1;
-    if (a1 < 0) {
-        mUnk_14 = 0;
+void CMultiPlayQuestExperience::SetGainedPoints(s32 points) {
+    mGainedPoints = points;
+    if (points < 0) {
+        mGainedPoints = 0;
     }
 }
 
-void CMultiPlayQuestExperience::func_ov026_020df870() {
-    mUnk_18->SetValue(mUnk_60, 0);
+void CMultiPlayQuestExperience::RefreshLevel() {
+    mLevelCounter->SetValue(mShownLevel, FALSE);
 }
 
-void CMultiPlayQuestExperience::func_ov026_020df88c() {
-    func_ov026_020df8d8(mUnk_64);
+void CMultiPlayQuestExperience::RefreshGauge() {
+    SetGaugeCells(mShownGauge);
 }
 
-void CMultiPlayQuestExperience::func_ov026_020df89c() {
-    func_ov026_020dfb2c(mUnk_68 >> 0xc);
+void CMultiPlayQuestExperience::RefreshGainedPoints() {
+    ShowGainedPoints(mShownGainedPoints >> 0xc);
 }
 
-void CMultiPlayQuestExperience::func_ov026_020df8b0() {
-    s32 v1;
+void CMultiPlayQuestExperience::RefreshStatGains() {
+    BOOL isLevelUp;
 
-    v1 = mUnk_60 > mUnk_3c;
-    func_ov026_020df91c(v1, mUnk_74, mUnk_78);
+    isLevelUp = mShownLevel > mStartLevel;
+    ShowStatGains(isLevelUp, mGaugeMaxGain, mPowerGain);
 }
 
-void CMultiPlayQuestExperience::func_ov026_020df8d8(s32 a1) {
-    s32 v1;
+void CMultiPlayQuestExperience::SetGaugeCells(s32 cellCount) {
+    s32 i;
 
-    for (v1 = 0; v1 < 0x13; v1++) {
-        mUnk_08->SetButtonVisible(mUnk_10, v1 + 0x15, v1 < a1);
+    for (i = 0; i < 0x13; i++) {
+        mMenuManager->SetButtonVisible(mScreen, i + 0x15, i < cellCount);
     }
 }
 
-void CMultiPlayQuestExperience::func_ov026_020df91c(s32 a1, s32 a2, s32 a3) {
-    mUnk_08->SetButtonVisible(mUnk_10, 1, a1);
-    mUnk_08->SetButtonVisible(mUnk_10, 2, a1);
-    mUnk_08->SetButtonVisible(mUnk_10, 0xf, a1);
-    mUnk_08->SetButtonVisible(mUnk_10, 0x12, a1);
-    mUnk_20->SetVisible(a1);
-    mUnk_24->SetVisible(a1);
-    if (a1 != 0) {
-        mUnk_08->PrintLabelText(mUnk_10, 6, mUnk_0c->GetMessage(0x10000e9, 0x22), 0, 0, 3, 0, 0);
-        mUnk_08->PrintLabelText(mUnk_10, 7, mUnk_0c->GetMessage(0x10000e9, 0x21), 0, 0, 3, 0, 0);
-        mUnk_20->SetValue(a2, 1);
-        mUnk_24->SetValue(a3, 1);
+void CMultiPlayQuestExperience::ShowStatGains(s32 isShown, s32 gaugeMaxGain, s32 powerGain) {
+    mMenuManager->SetButtonVisible(mScreen, 1, isShown);
+    mMenuManager->SetButtonVisible(mScreen, 2, isShown);
+    mMenuManager->SetButtonVisible(mScreen, 0xf, isShown);
+    mMenuManager->SetButtonVisible(mScreen, 0x12, isShown);
+    mGaugeMaxGainCounter->SetVisible(isShown);
+    mPowerGainCounter->SetVisible(isShown);
+    if (isShown != FALSE) {
+        mMenuManager->PrintLabelText(mScreen, 6, mMessages->GetMessage(0x10000e9, 0x22), 0, 0, 3, 0, 0);
+        mMenuManager->PrintLabelText(mScreen, 7, mMessages->GetMessage(0x10000e9, 0x21), 0, 0, 3, 0, 0);
+        mGaugeMaxGainCounter->SetValue(gaugeMaxGain, TRUE);
+        mPowerGainCounter->SetValue(powerGain, TRUE);
         return;
     }
-    mUnk_08->ClearLabel(mUnk_10, 6, 0);
-    mUnk_08->ClearLabel(mUnk_10, 7, 0);
+    mMenuManager->ClearLabel(mScreen, 6, 0);
+    mMenuManager->ClearLabel(mScreen, 7, 0);
 }
 
-void CMultiPlayQuestExperience::func_ov026_020dfa80(s32 a1) {
-    s32 v1;
-    s32 v2;
+void CMultiPlayQuestExperience::AddLevels(s32 levelCount) {
+    s32 gaugeMax;
+    s32 power;
 
-    mUnk_60 = mUnk_60 + a1;
-    mUnk_58 = mUnk_58 - a1;
-    mUnk_08->SetButtonVisible(mUnk_10, 3, 1);
-    v1 = gMultiPlayLevelTable.GetGaugeMax(mUnk_60);
-    mUnk_74 = v1 - gMultiPlayLevelTable.GetGaugeMax(mUnk_3c);
-    v2 = gMultiPlayLevelTable.GetPower(mUnk_60);
-    mUnk_78 = v2 - gMultiPlayLevelTable.GetPower(mUnk_3c);
-    mUnk_04->StopSeqArc(0x156);
-    mUnk_04->StartSeqIfStopped(0x59, 0x58);
-    mUnk_80 = 1;
+    mShownLevel = mShownLevel + levelCount;
+    mLevelsRemaining = mLevelsRemaining - levelCount;
+    mMenuManager->SetButtonVisible(mScreen, 3, TRUE);
+    gaugeMax = gMultiPlayLevelTable.GetGaugeMax(mShownLevel);
+    mGaugeMaxGain = gaugeMax - gMultiPlayLevelTable.GetGaugeMax(mStartLevel);
+    power = gMultiPlayLevelTable.GetPower(mShownLevel);
+    mPowerGain = power - gMultiPlayLevelTable.GetPower(mStartLevel);
+    mScene->StopSeqArc(0x156);
+    mScene->StartSeqIfStopped(0x59, 0x58);
+    mNeedsCountSeq = TRUE;
 }
 
-void CMultiPlayQuestExperience::func_ov026_020dfb2c(s32 a1) {
-    s32 v1;
-    s32 v2;
+void CMultiPlayQuestExperience::ShowGainedPoints(s32 points) {
+    s32 rest;
+    s32 buttonX;
 
-    mUnk_1c->SetValue(a1, 1);
-    v1 = a1;
-    v2 = 0xbc;
-    if (a1 > 9) {
+    mPointsCounter->SetValue(points, TRUE);
+    rest = points;
+    buttonX = 0xbc;
+    if (points > 9) {
         do {
-            v1 = v1 / 0xa;
-            v2 -= 8;
-        } while (v1 > 9);
+            rest = rest / 0xa;
+            buttonX -= 8;
+        } while (rest > 9);
     }
-    mUnk_08->SetComponentPosition(mUnk_10, 0x2a, v2, 0x4b);
-    mUnk_08->SetButtonVisible(mUnk_10, 0x2a, a1 > 0);
+    mMenuManager->SetComponentPosition(mScreen, 0x2a, buttonX, 0x4b);
+    mMenuManager->SetButtonVisible(mScreen, 0x2a, points > 0);
 }

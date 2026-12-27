@@ -71,19 +71,19 @@ void CFieldTargetObjectFallIcicle::UpdateLocally(CFieldContext *context, CCommuD
     mapFrames = fieldContext->GetMapFrames();
     SoundManager *sound = &gSoundManager;
     if (mIsDropped == FALSE) {
-        if (mapFrames > mUnk_85c) {
+        if (mapFrames > mPlacementValue1) {
             waitFrames = mWaitFrames;
-            if (waitFrames < mUnk_860) {
+            if (waitFrames < mPlacementValue2) {
                 mWaitFrames = waitFrames + 1;
             } else {
                 position = GetPosition();
                 player = fieldContext->GetPlayer(-1);
                 playerPosition = player->GetPosition();
                 if (ComputeApproxLength(playerPosition->mX - position->mX, playerPosition->mY - position->mY) <=
-                    mUnk_86c << 0xc) {
+                    mPlacementValue5 << 0xc) {
                     mWaitFrames = 0;
                     mIsDropped = TRUE;
-                    mHeightMotion.mBaseHeight = mUnk_864 << 0xc;
+                    mHeightMotion.mBaseHeight = mPlacementValue3 << 0xc;
                     ResetState(-1);
                     sound->StartSeqArc(0x1c2);
                 }
@@ -96,7 +96,7 @@ void CFieldTargetObjectFallIcicle::UpdateLocally(CFieldContext *context, CCommuD
     if (HasTurnedOn() != 0) {
         return;
     }
-    height = (mHeightMotion.mBaseHeight + mHeightMotion.mOffset >> 0xc) - mUnk_868 * frames;
+    height = (mHeightMotion.mBaseHeight + mHeightMotion.mOffset >> 0xc) - mPlacementValue4 * frames;
     if (height <= 0) {
         mHeightMotion.mBaseHeight = 0;
         TurnOn(0x1e5);
@@ -146,8 +146,8 @@ void CFieldTargetObjectFallIcicle::SetPlacementData(s32 kind, s32 startFrame, s3
     mUnk_7c4 = 0x4cc;
     mUnk_7c8 = 0x4cc;
     mIsDropped = FALSE;
-    if (gSaveData.GetSaveValue_inline()->mMapFrames <= (u32) mUnk_85c) {
-        mWaitFrames = mUnk_860;
+    if (gSaveData.GetSaveValue_inline()->mMapFrames <= (u32) mPlacementValue1) {
+        mWaitFrames = mPlacementValue2;
     } else {
         mWaitFrames = 0;
     }

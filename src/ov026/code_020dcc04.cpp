@@ -89,24 +89,35 @@
 #include "main/code_02060010.h"
 #include "main/scene_ids.h"
 
+// CMultiPlayQuestStartScene::mState
+#define QUEST_START_STATE_START 0
+#define QUEST_START_STATE_LONG_WAIT 1
+#define QUEST_START_STATE_SHORT_WAIT 2
+#define QUEST_START_STATE_START_ANIM 3
+#define QUEST_START_STATE_PLAY_ANIM 4
+#define QUEST_START_STATE_COUNT_TIME 5
+#define QUEST_START_STATE_MOVE_TEXT 6
+#define QUEST_START_STATE_MOVE_ICONS 7
+#define QUEST_START_STATE_WAIT_EXIT 8
+#define QUEST_START_STATE_NONE 0xa
 CMultiPlayQuestStartScene::CMultiPlayQuestStartScene()
-    : CMultiPlayTransmissionMenuScene(1), mUnk_23c8(0xa), mUnk_23cc(0), mUnk_23d0(0), mUnk_2420(0), mUnk_2422(0),
-      mUnk_2424(0), mUnk_2428(0) {
-    mUnk_2488 = 0;
-    mUnk_248c = 0;
-    MI_CpuFill8(mUnk_2478, 0, 0x10);
-    MI_CpuFill8(mUnk_23d4, 0, 0x10);
-    MI_CpuFill8(mUnk_23e4, 0, 0x28);
-    mUnk_23e4[0] = 0;
-    mUnk_23e8[0] = -0x10;
-    mUnk_23e8[1] = -mUnk_23e8[0];
-    mUnk_23f0[0] = -0x20;
-    mUnk_23f0[1] = 0;
-    mUnk_23f0[2] = -mUnk_23f0[0];
-    mUnk_23fc[0] = -0x30;
-    mUnk_23fc[1] = -0x10;
-    mUnk_23fc[2] = -mUnk_23fc[1];
-    mUnk_23fc[3] = -mUnk_23fc[0];
+    : CMultiPlayTransmissionMenuScene(1), mState(QUEST_START_STATE_NONE), mQuestId(0), mMemberCount(0), mTargetKind(0),
+      mTargetPokemonId(0), mTargetCount(0), mTimeCounter(NULL) {
+    mTargetIconFiles = NULL;
+    mStateFrames = 0;
+    MI_CpuFill8(mMemberActors, 0, 0x10);
+    MI_CpuFill8(mMemberAids, 0, 0x10);
+    MI_CpuFill8(mOneMemberX, 0, 0x28);
+    mOneMemberX[0] = 0;
+    mTwoMemberX[0] = -0x10;
+    mTwoMemberX[1] = -mTwoMemberX[0];
+    mThreeMemberX[0] = -0x20;
+    mThreeMemberX[1] = 0;
+    mThreeMemberX[2] = -mThreeMemberX[0];
+    mFourMemberX[0] = -0x30;
+    mFourMemberX[1] = -0x10;
+    mFourMemberX[2] = -mFourMemberX[1];
+    mFourMemberX[3] = -mFourMemberX[0];
 }
 
 CMultiPlayQuestStartScene::~CMultiPlayQuestStartScene() {}
@@ -131,40 +142,40 @@ void CMultiPlayQuestStartScene::ReleaseResource() {
     ReleaseMenuResource();
 }
 
-void CMultiPlayQuestStartScene::func_ov026_020dce70(s32 a1) {
-    mUnk_23cc = a1;
-    if (a1 < 0) {
-        mUnk_23cc = 1;
+void CMultiPlayQuestStartScene::SetQuestId(s32 questId) {
+    mQuestId = questId;
+    if (questId < 0) {
+        mQuestId = 1;
     }
 }
 
-void CMultiPlayQuestStartScene::func_ov026_020dce88(s32 a1) {
-    s32 v1;
-    s32 v2;
+void CMultiPlayQuestStartScene::SetMemberMask(s32 memberMask) {
+    s32 count;
+    s32 aid;
 
-    v1 = 0;
-    for (v2 = 0; v2 < 4; v2++) {
-        if ((a1 & (1 << v2)) != 0) {
-            mUnk_23d4[v1] = v2;
-            v1++;
+    count = 0;
+    for (aid = 0; aid < 4; aid++) {
+        if ((memberMask & (1 << aid)) != 0) {
+            mMemberAids[count] = aid;
+            count++;
         }
     }
-    mUnk_23d0 = v1;
+    mMemberCount = count;
 }
 
-void CMultiPlayQuestStartScene::func_ov026_020dcec8(struct PlayerSexes a1) {
-    mUnk_240c.mUnk_00 = a1.mUnk_00;
+void CMultiPlayQuestStartScene::SetPlayerSexes(struct PlayerSexes playerSexes) {
+    mPlayerSexes.mUnk_00 = playerSexes.mUnk_00;
 }
 
-void CMultiPlayQuestStartScene::func_ov026_020dcee8(s32 a1, s32 a2, s32 a3) {
-    mUnk_2420 = a1;
-    if ((u32) (a1 & 0xff) >= 7) {
-        mUnk_2420 = 0;
+void CMultiPlayQuestStartScene::SetTarget(s32 targetKind, s32 pokemonId, s32 targetCount) {
+    mTargetKind = targetKind;
+    if ((u32) (targetKind & 0xff) >= 7) {
+        mTargetKind = 0;
     }
-    mUnk_2422 = a2;
-    mUnk_2424 = a3;
-    if (mUnk_2424 == 0) {
-        mUnk_2424 = 1;
+    mTargetPokemonId = pokemonId;
+    mTargetCount = targetCount;
+    if (mTargetCount == 0) {
+        mTargetCount = 1;
     }
 }
 
@@ -186,29 +197,29 @@ void CMultiPlayQuestStartScene::SetVisiblePlanes() {
 }
 
 void CMultiPlayQuestStartScene::LoadMenuResource() {
-    char b28[128];
-    s32 v1 = GetCurrentHeap();
-    s32 a;
+    char targetText[128];
+    s32 heap = GetCurrentHeap();
+    s32 paletteSrc;
 
     SetCurrentHeap(1);
     gCommuQuestTable.Load(0x24e7);
     gCommuQuestTable.NopCommuQuestTable();
-    SetCurrentHeap(v1);
+    SetCurrentHeap(heap);
     LoadSoundGroup(0x111);
     LoadSoundGroup(0x112);
     mMessages->FindOrLoad(0x1000112);
     mMessages->FindOrLoad(0x10000f4);
     mMenuManager.StartLoadMenu(0, 0x138c, 0x1500, 0x1800, 0, 1, 0);
-    a = ((GetMultiQuestKind(mUnk_23cc) << 1) * 4 << 2) + 0x5000000;
-    MIi_CpuCopy32((void *) a, (void *) HW_BG_PLTT, 0x20);
+    paletteSrc = ((GetMultiQuestKind(mQuestId) << 1) * 4 << 2) + HW_BG_PLTT;
+    MIi_CpuCopy32((void *) paletteSrc, (void *) HW_BG_PLTT, 0x20);
     mMenuManager.InitLabelTextBox(0, 5, 0, 0x1000115, -1, -1);
     mMenuManager.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
     mMenuManager.SetComponentPosition(0, 5, 0x28, 0x39);
-    mMenuManager.PrintLabelText(0, 5, mMessages->GetMessage(0x10000f4, mUnk_23cc), 0x58, 0, 1, 1, 0);
-    s32 v2 = ((u16 *) gCommuQuestTable.GetQuest(mUnk_23cc))[3];
-    s32 v3 = v2 / 100 * 60 + v2 % 100;
-    mUnk_2428 = new CAnimatedTimeCounter(&mMenuManager, 0, 0, 1, 0, 2, 3, 0, v3, 60);
-    mUnk_2428->Finish();
+    mMenuManager.PrintLabelText(0, 5, mMessages->GetMessage(0x10000f4, mQuestId), 0x58, 0, 1, 1, 0);
+    s32 timeLimit = gCommuQuestTable.GetQuest(mQuestId)->mTimeLimit;
+    s32 seconds = timeLimit / 100 * 60 + timeLimit % 100;
+    mTimeCounter = new CAnimatedTimeCounter(&mMenuManager, 0, 0, 1, 0, 2, 3, 0, seconds, 60);
+    mTimeCounter->Finish();
     mMenuManager.SetButtonPriority(0, 0, 1);
     mMenuManager.SetButtonPriority(0, 1, 1);
     mMenuManager.SetButtonPriority(0, 2, 1);
@@ -217,150 +228,151 @@ void CMultiPlayQuestStartScene::LoadMenuResource() {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    mUnk_242c.mPos.mX = 0;
-    mUnk_242c.mPos.mY = 0;
-    gRenderer.SetCamera(&mUnk_242c);
-    mUnk_2440.Init(4);
-    s32 *v4 = mUnk_23e4;
-    if (mUnk_23d0 == 2) {
-        v4 = mUnk_23e8;
-    } else if (mUnk_23d0 == 3) {
-        v4 = mUnk_23f0;
-    } else if (mUnk_23d0 == 4) {
-        v4 = mUnk_23fc;
+    mCamera.mPos.mX = 0;
+    mCamera.mPos.mY = 0;
+    gRenderer.SetCamera(&mCamera);
+    mActorDataManage.Init(4);
+    s32 *memberX = mOneMemberX;
+    if (mMemberCount == 2) {
+        memberX = mTwoMemberX;
+    } else if (mMemberCount == 3) {
+        memberX = mThreeMemberX;
+    } else if (mMemberCount == 4) {
+        memberX = mFourMemberX;
     }
-    for (s32 i = 0; i < mUnk_23d0; i++) {
-        struct ActorData *v5 = mUnk_2440.FindOrLoadData(mUnk_240c.mUnk_00.mUnk_00[mUnk_23d4[i]] == 0 ? 0x6a1 : 0x6ac,
-                                                        0x21, 0x2c, 0, 0, 0, 0, 0, 0);
-        mUnk_2478[i] = new CActor();
-        mUnk_2478[i]->SetData(v5, 0);
-        mUnk_2478[i]->SetAnim(1, 0);
-        mUnk_2478[i]->SetPositionXY(v4[i] << 12, 0x30000);
-        mUnk_2478[i]->mDrawImp.mPaletteNumber = mUnk_23d4[i];
+    for (s32 i = 0; i < mMemberCount; i++) {
+        struct ActorData *actorData = mActorDataManage.FindOrLoadData(
+            mPlayerSexes.mUnk_00.mUnk_00[mMemberAids[i]] == 0 ? 0x6a1 : 0x6ac, 0x21, 0x2c, 0, 0, 0, 0, 0, 0);
+        mMemberActors[i] = new CActor();
+        mMemberActors[i]->SetData(actorData, 0);
+        mMemberActors[i]->SetAnim(1, 0);
+        mMemberActors[i]->SetPositionXY(memberX[i] << 12, 0x30000);
+        mMemberActors[i]->mDrawImp.mPaletteNumber = mMemberAids[i];
     }
-    mUnk_2488 = mMenuManager.LoadObjFiles(0, 0xe7a, 0xe79, 0xe7b, 0xe7c, 1, 1);
-    mMenuManager.SetExtObjAnimation(0, 7, mUnk_2488, 0);
-    func_ov026_020ddc3c(b28, mUnk_2420, mUnk_2422, mUnk_2424);
+    mTargetIconFiles = mMenuManager.LoadObjFiles(0, 0xe7a, 0xe79, 0xe7b, 0xe7c, 1, 1);
+    mMenuManager.SetExtObjAnimation(0, 7, mTargetIconFiles, 0);
+    BuildTargetText(targetText, mTargetKind, mTargetPokemonId, mTargetCount);
     mMenuManager.ClearLabel(0, 6, 0);
-    mMenuManager.PrintLabelText(0, 6, b28, 0x78, 0, 0xb, 1, 0);
+    mMenuManager.PrintLabelText(0, 6, targetText, 0x78, 0, 0xb, 1, 0);
     mMenuManager.SetButtonPriority(0, 8, 1);
     mMenuManager.SetButtonPriority(0, 9, 1);
     mMenuManager.StartComponentMove(0, 8, 0, 0xc0, 1);
     mMenuManager.StartComponentMove(0, 6, 8, 0xc5, 1);
-    func_ov026_020ddc28(0);
-    if (mUnk_23d0 > 1) {
+    SetState(QUEST_START_STATE_START);
+    if (mMemberCount > 1) {
         SetLinkLevelButton(0, 0xa, LINK_LEVEL_SOURCE_COMMU);
         return;
     }
-    mMenuManager.SetButtonVisible(0, 0xa, 0);
+    mMenuManager.SetButtonVisible(0, 0xa, FALSE);
 }
 
 void CMultiPlayQuestStartScene::ReleaseMenuResource() {
-    CMultiPlayQuestStartScene *a0 = this;
+    CMultiPlayQuestStartScene *self = this;
     s32 i;
 
-    if (a0->mUnk_2428) {
-        delete a0->mUnk_2428;
-        a0->mUnk_2428 = 0;
+    if (self->mTimeCounter) {
+        delete self->mTimeCounter;
+        self->mTimeCounter = NULL;
     }
-    a0->mUnk_2440.Release();
+    self->mActorDataManage.Release();
     for (i = 0; i < 4; i++) {
-        if (a0->mUnk_2478[i]) {
-            delete a0->mUnk_2478[i];
-            a0->mUnk_2478[i] = 0;
+        if (self->mMemberActors[i]) {
+            delete self->mMemberActors[i];
+            self->mMemberActors[i] = NULL;
         }
     }
 }
 
-s32 data_ov026_020e69c4[7] = {0x42, 0x62, 0x62, 0x62, 0x62, 0x62, 0x62};
+s32 gTargetIconXByKind[7] = {0x42, 0x62, 0x62, 0x62, 0x62, 0x62, 0x62};
 
 void CMultiPlayQuestStartScene::UpdateMenu() {
-    CCommuDataManager *v1;
-    s32 v2;
-    s32 v3;
+    CCommuDataManager *commuDataManager;
+    s32 aid;
+    s32 i;
 
-    v1 = gCommuDataManager;
-    switch (mUnk_23c8) {
-        case 0:
+    commuDataManager = gCommuDataManager;
+    switch (mState) {
+        case QUEST_START_STATE_START:
             StartSeqIfStopped(0x53, 0x52);
-            v2 = 0;
-            if (v1 != NULL) {
-                v2 = v1->GetAid();
+            aid = 0;
+            if (commuDataManager != NULL) {
+                aid = commuDataManager->GetAid();
             }
-            if (v2 < 0 || v2 >= 4) {
-                v2 = 0;
+            if (aid < 0 || aid >= 4) {
+                aid = 0;
             }
-            if (mUnk_240c.mUnk_00.mUnk_00[v2] == 0) {
+            if (mPlayerSexes.mUnk_00.mUnk_00[aid] == 0) {
                 StartSeqArc(0x36);
-                func_ov026_020ddc28(1);
+                SetState(QUEST_START_STATE_LONG_WAIT);
             } else {
                 StartSeqArc(0x37);
-                func_ov026_020ddc28(2);
+                SetState(QUEST_START_STATE_SHORT_WAIT);
             }
             break;
-        case 1:
-            if (mUnk_248c < 0xd) {
-                mUnk_248c++;
+        case QUEST_START_STATE_LONG_WAIT:
+            if (mStateFrames < 0xd) {
+                mStateFrames++;
             } else {
-                func_ov026_020ddc28(3);
+                SetState(QUEST_START_STATE_START_ANIM);
             }
             break;
-        case 2:
-            if (mUnk_248c < 0xa) {
-                mUnk_248c++;
+        case QUEST_START_STATE_SHORT_WAIT:
+            if (mStateFrames < 0xa) {
+                mStateFrames++;
             } else {
-                func_ov026_020ddc28(3);
+                SetState(QUEST_START_STATE_START_ANIM);
             }
             break;
-        case 3:
-            for (v3 = 0; v3 < mUnk_23d0; v3++) {
-                mUnk_2478[v3]->SetAnim(0x20, 0);
+        case QUEST_START_STATE_START_ANIM:
+            for (i = 0; i < mMemberCount; i++) {
+                mMemberActors[i]->SetAnim(0x20, 0);
             }
-            func_ov026_020ddc28(4);
+            SetState(QUEST_START_STATE_PLAY_ANIM);
             break;
-        case 4:
-            if (mUnk_2478[0]->mAnimPlayer.UpdateAction_inline()) {
-                func_ov026_020ddc28(8);
+        case QUEST_START_STATE_PLAY_ANIM:
+            if (mMemberActors[0]->mAnimPlayer.UpdateAction_inline()) {
+                SetState(QUEST_START_STATE_WAIT_EXIT);
                 return;
             }
-            for (v3 = 0; v3 < 4; v3++) {
-                if (mUnk_2478[v3] != NULL) {
-                    mUnk_2478[v3]->Update(1);
+            for (i = 0; i < 4; i++) {
+                if (mMemberActors[i] != NULL) {
+                    mMemberActors[i]->Update(1);
                 }
             }
-            if (mUnk_248c == 0x77) {
+            if (mStateFrames == 0x77) {
                 mMenuManager.StartComponentMove(0, 6, 8, 0x9d, 8);
             }
-            if (mUnk_248c == 0x78) {
+            if (mStateFrames == 0x78) {
                 mMenuManager.StartComponentMove(0, 8, 0, 0x98, 8);
-                mMenuManager.StartComponentMove(0, 7, mUnk_241c, 0x9c, 8);
-                mMenuManager.StartComponentMove(0, 9, mUnk_241c, 0x9c, 8);
+                mMenuManager.StartComponentMove(0, 7, mTargetIconX, 0x9c, 8);
+                mMenuManager.StartComponentMove(0, 9, mTargetIconX, 0x9c, 8);
             }
-            mUnk_248c++;
+            mStateFrames++;
             break;
-        case 5:
-            if (mUnk_2428->IsDone() != FALSE) {
+// nothing sets state 5, so it and states 6 and 7 do not run in this build
+        case QUEST_START_STATE_COUNT_TIME:
+            if (mTimeCounter->IsDone() != FALSE) {
                 StopSeqArc(0x156);
-                func_ov026_020ddc28(6);
+                SetState(QUEST_START_STATE_MOVE_TEXT);
             } else {
-                mUnk_2428->Update();
+                mTimeCounter->Update();
             }
             break;
-        case 6:
+        case QUEST_START_STATE_MOVE_TEXT:
             mMenuManager.StartComponentMove(0, 6, 8, 0x9d, 8);
-            func_ov026_020ddc28(7);
+            SetState(QUEST_START_STATE_MOVE_ICONS);
             break;
-        case 7:
+        case QUEST_START_STATE_MOVE_ICONS:
             mMenuManager.StartComponentMove(0, 8, 0, 0x98, 8);
-            mMenuManager.StartComponentMove(0, 7, data_ov026_020e69c4[mUnk_2420], 0x9c, 8);
-            mMenuManager.StartComponentMove(0, 9, data_ov026_020e69c4[mUnk_2420], 0x9c, 8);
-            func_ov026_020ddc28(8);
+            mMenuManager.StartComponentMove(0, 7, gTargetIconXByKind[mTargetKind], 0x9c, 8);
+            mMenuManager.StartComponentMove(0, 9, gTargetIconXByKind[mTargetKind], 0x9c, 8);
+            SetState(QUEST_START_STATE_WAIT_EXIT);
             break;
-        case 8:
-            if (mUnk_248c >= 0xb4) {
-                if (v1 != NULL && v1->IsDisconnected() != 0) {
+        case QUEST_START_STATE_WAIT_EXIT:
+            if (mStateFrames >= 0xb4) {
+                if (commuDataManager != NULL && commuDataManager->IsDisconnected() != 0) {
                     gCommuData.mExitKind = 3;
-                } else if (v1->GetPlayerMode(v1->GetAid()) != 1) {
+                } else if (commuDataManager->GetPlayerMode(commuDataManager->GetAid()) != 1) {
                     SetRequest(1, 0);
                     gCommuData.mRequestArg = 0;
                 } else {
@@ -368,128 +380,131 @@ void CMultiPlayQuestStartScene::UpdateMenu() {
                     RequestScene(SCENE_ID_COMMU_FIELD);
                 }
             } else {
-                mUnk_248c++;
+                mStateFrames++;
             }
             break;
     }
 }
 
-extern s32 data_ov026_020e69c4[];
+extern s32 gTargetIconXByKind[];
 
 void CMultiPlayQuestStartScene::Draw() {
-    CMultiPlayQuestStartScene *a0 = this;
-    class CRenderer *v1;
-    s32 v2;
-    CActor *v3;
+    CMultiPlayQuestStartScene *self = this;
+    class CRenderer *renderer;
+    s32 i;
+    CActor *actor;
 
-    a0->CMultiPlayMenuScene::Draw();
+    self->CMultiPlayMenuScene::Draw();
     G3X_Reset();
-    v1 = &gRenderer;
-    v1->Reset();
-    v1->SetupMatrices();
-    for (v2 = 0; v2 < 4; v2++) {
-        v3 = a0->mUnk_2478[v2];
-        if (v3) {
-            v3->Draw();
+    renderer = &gRenderer;
+    renderer->Reset();
+    renderer->SetupMatrices();
+    for (i = 0; i < 4; i++) {
+        actor = self->mMemberActors[i];
+        if (actor) {
+            actor->Draw();
         }
     }
-    v1->Draw();
+    renderer->Draw();
     reg_G3_SWAP_BUFFERS = 1;
 }
 
-void CMultiPlayQuestStartScene::func_ov026_020ddc28(s32 a1) {
-    mUnk_23c8 = a1;
-    mUnk_248c = 0;
+void CMultiPlayQuestStartScene::SetState(s32 state) {
+    mState = state;
+    mStateFrames = 0;
 }
 
-void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s32 a4) {
-    const char *v1;
-    const char *v2;
-    char *v3;
+void CMultiPlayQuestStartScene::BuildTargetText(char *text, s32 targetKind, s32 pokemonId, s32 targetCount) {
+    const char *kindText;
+    const char *prefix;
+    char *iconGap;
 
-    v2 = mMessages->GetMessage(0x1000112, 8);
-    v3 = "            ";
-    if (a3 == 0) {
-        v1 = mMessages->GetMessage(0x1000112, a2 + 5);
-        mMenuManager.SetExtObjVisible(0, 7, 0);
-        mMenuManager.SetButtonVisible(0, 9, 0);
+    prefix = mMessages->GetMessage(0x1000112, 8);
+    iconGap = "            ";
+    if (pokemonId == 0) {
+        kindText = mMessages->GetMessage(0x1000112, targetKind + 5);
+        mMenuManager.SetExtObjVisible(0, 7, FALSE);
+        mMenuManager.SetButtonVisible(0, 9, FALSE);
     } else {
-        s32 v4;
+        s32 iconOffset;
 
-        v1 = mMessages->GetMessage(0x1000112, a2 + 2);
-        mMenuManager.SetExtObjVisible(0, 7, 1);
-        mMenuManager.SetButtonVisible(0, 9, 1);
-        v4 = gPokeParamTable.GetEntry(a3)->mIconNumber << 2;
-        mMenuManager.ReloadObjFiles(0, mUnk_2488, v4 + 0xe7a, v4 + 0xe79, v4 + 0xe7b, v4 + 0xe7c, 1);
+        kindText = mMessages->GetMessage(0x1000112, targetKind + 2);
+        mMenuManager.SetExtObjVisible(0, 7, TRUE);
+        mMenuManager.SetButtonVisible(0, 9, TRUE);
+        iconOffset = gPokeParamTable.GetEntry(pokemonId)->mIconNumber << 2;
+        mMenuManager.ReloadObjFiles(0, mTargetIconFiles, iconOffset + 0xe7a, iconOffset + 0xe79, iconOffset + 0xe7b,
+                                    iconOffset + 0xe7c, 1);
     }
     switch (gSaveData.GetLanguage()) {
         case 0:
             break;
         case 1:
         case 3:
-            if (a3 == 0) {
-                OS_SPrintf(a1, "%s%s%d%s%s%s", v2, " ", a4, " ", v1, "!");
+            if (pokemonId == 0) {
+                OS_SPrintf(text, "%s%s%d%s%s%s", prefix, " ", targetCount, " ", kindText, "!");
             } else {
-                char b1[128];
+                char line[128];
 
-                if (a2 != 0) {
-                    OS_SPrintf(b1, "%s%s%d%s%s%s%s", v2, " ", a4, " ", v1, v3, "!");
+                if (targetKind != 0) {
+                    OS_SPrintf(line, "%s%s%d%s%s%s%s", prefix, " ", targetCount, " ", kindText, iconGap, "!");
                 } else {
-                    OS_SPrintf(b1, "%s%s%d%s%s", v2, " ", a4, v3, "!");
+                    OS_SPrintf(line, "%s%s%d%s%s", prefix, " ", targetCount, iconGap, "!");
                 }
-                mUnk_241c = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) b1, 0) / 2 + 0x60;
-                mMenuManager.StartComponentMove(0, 7, mUnk_241c, 0xc4, 1);
-                mMenuManager.StartComponentMove(0, 9, mUnk_241c, 0xc4, 1);
-                OS_SPrintf(a1, "%s", b1);
+                mTargetIconX = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) line, 0) / 2 + 0x60;
+                mMenuManager.StartComponentMove(0, 7, mTargetIconX, 0xc4, 1);
+                mMenuManager.StartComponentMove(0, 9, mTargetIconX, 0xc4, 1);
+                OS_SPrintf(text, "%s", line);
             }
             break;
         case 2:
         case 4:
-            if (a3 == 0) {
-                OS_SPrintf(a1, "%s%s%d%s%s%s", v2, " ", a4, " ", v1, "!");
+            if (pokemonId == 0) {
+                OS_SPrintf(text, "%s%s%d%s%s%s", prefix, " ", targetCount, " ", kindText, "!");
             } else {
-                char b1[128];
+                char line[128];
 
-                if (a2 != 0) {
-                    char b2[128];
-                    s32 v4;
+                if (targetKind != 0) {
+                    char kindCopy[128];
+                    s32 textWidth;
 
-                    OS_SPrintf(b1, "%s%s%d%s%s%s", v2, " ", a4, v3, v1, "!");
-                    v4 = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) b1, 0);
-                    OS_SPrintf(b2, "%s", v1);
-                    mUnk_241c =
-                        v4 / 2 + 0x60 - NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) b2, 0);
+                    OS_SPrintf(line, "%s%s%d%s%s%s", prefix, " ", targetCount, iconGap, kindText, "!");
+                    textWidth = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) line, 0);
+                    OS_SPrintf(kindCopy, "%s", kindText);
+                    mTargetIconX = textWidth / 2 + 0x60 -
+                                   NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) kindCopy, 0);
                 } else {
-                    OS_SPrintf(b1, "%s%s%d%s%s", v2, " ", a4, v3, "!");
-                    mUnk_241c = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) b1, 0) / 2 + 0x60;
+                    OS_SPrintf(line, "%s%s%d%s%s", prefix, " ", targetCount, iconGap, "!");
+                    mTargetIconX =
+                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) line, 0) / 2 + 0x60;
                 }
-                mMenuManager.StartComponentMove(0, 7, mUnk_241c, 0xc4, 1);
-                mMenuManager.StartComponentMove(0, 9, mUnk_241c, 0xc4, 1);
-                OS_SPrintf(a1, "%s", b1);
+                mMenuManager.StartComponentMove(0, 7, mTargetIconX, 0xc4, 1);
+                mMenuManager.StartComponentMove(0, 9, mTargetIconX, 0xc4, 1);
+                OS_SPrintf(text, "%s", line);
             }
             break;
         case 5:
-            if (a3 == 0) {
-                OS_SPrintf(a1, "%s%d%s%s%s", v2, a4, " ", v1, "!");
+            if (pokemonId == 0) {
+                OS_SPrintf(text, "%s%d%s%s%s", prefix, targetCount, " ", kindText, "!");
             } else {
-                char b1[128];
+                char line[128];
 
-                if (a2 != 0) {
-                    char b2[128];
-                    s32 v4;
+                if (targetKind != 0) {
+                    char kindCopy[128];
+                    s32 textWidth;
 
-                    OS_SPrintf(b1, "%s%s%d%s%s%s", v2, " ", a4, v3, v1, "!");
-                    v4 = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) b1, 0);
-                    OS_SPrintf(b2, "%s", v1);
-                    mUnk_241c =
-                        v4 / 2 + 0x60 - NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) b2, 0);
+                    OS_SPrintf(line, "%s%s%d%s%s%s", prefix, " ", targetCount, iconGap, kindText, "!");
+                    textWidth = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) line, 0);
+                    OS_SPrintf(kindCopy, "%s", kindText);
+                    mTargetIconX = textWidth / 2 + 0x60 -
+                                   NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) kindCopy, 0);
                 } else {
-                    OS_SPrintf(b1, "%s%s%d%s%s", v2, " ", a4, v3, "!");
-                    mUnk_241c = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) b1, 0) / 2 + 0x60;
+                    OS_SPrintf(line, "%s%s%d%s%s", prefix, " ", targetCount, iconGap, "!");
+                    mTargetIconX =
+                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) line, 0) / 2 + 0x60;
                 }
-                mMenuManager.StartComponentMove(0, 7, mUnk_241c, 0xc4, 1);
-                mMenuManager.StartComponentMove(0, 9, mUnk_241c, 0xc4, 1);
-                OS_SPrintf(a1, "%s", b1);
+                mMenuManager.StartComponentMove(0, 7, mTargetIconX, 0xc4, 1);
+                mMenuManager.StartComponentMove(0, 9, mTargetIconX, 0xc4, 1);
+                OS_SPrintf(text, "%s", line);
             }
             break;
     }

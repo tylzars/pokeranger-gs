@@ -61,7 +61,7 @@ void CFieldTargetObjectElectricFloor::UpdateCycle(CFieldContext *context) {
     switch (state) {
         case 0:
             mapFrames = gSaveData.GetSaveValue_inline()->mMapFrames;
-            if (mapFrames < mUnk_864) {
+            if (mapFrames < mPlacementValue3) {
                 return;
             }
             mCycleStartFrame = mapFrames;
@@ -72,7 +72,7 @@ void CFieldTargetObjectElectricFloor::UpdateCycle(CFieldContext *context) {
             if ((u32) GetCycleFrames() < 0x1e) {
                 return;
             }
-            AddEffect(0x2d, mUnk_860);
+            AddEffect(0x2d, mPlacementValue2);
             SetState(2, -1);
             break;
         case 2:
@@ -143,9 +143,9 @@ void CFieldTargetObjectElectricFloor::SetPlacementData(s32 kind, s32 restFrames,
     s32 hurtEndFrame;
 
     CFieldTargetObject::SetPlacementData(kind, restFrames, hurtFrames, startFrame, value4, value5);
-    hurtEndFrame = mUnk_860 + 0x1e;
+    hurtEndFrame = mPlacementValue2 + 0x1e;
     mHurtEndFrame = hurtEndFrame;
-    mCycleFrameCount = hurtEndFrame + mUnk_85c;
+    mCycleFrameCount = hurtEndFrame + mPlacementValue1;
     mIsHitSoundOn = FALSE;
 }
 
@@ -167,7 +167,7 @@ void CFieldTargetObjectElectricFloor::AddEffect(s32 effectId, s32 duration) {
     params.mEffectId = effectId;
     params.mDuration = duration;
     params.mPosition.mY = y;
-    params.mUnk_68 = mUnk_868;
+    params.mUnk_68 = mPlacementValue4;
     gEnvEffectManage.AddEmitterForEffect(&params);
 }
 
@@ -189,7 +189,7 @@ void CFieldTargetObjectElectricFloor::SyncCycle() {
     u32 cycleFrame;
     u32 hurtEndFrame;
 
-    startFrame = mUnk_864;
+    startFrame = mPlacementValue3;
     mapFrames = gSaveData.GetSaveValue_inline8()->mMapFrames;
     if (mapFrames > startFrame) {
         cycleFrame = (mapFrames - startFrame) % mCycleFrameCount;

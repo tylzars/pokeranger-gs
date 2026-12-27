@@ -29,9 +29,9 @@ void CFieldTargetObjectFallRock::UpdateLocally(CFieldContext *context, CCommuDat
     if (distance < 0x100000) {
         isNear = TRUE;
     }
-    if (mIsDropped == FALSE && (mapFrames - mUnk_85c) % mUnk_860 == 0) {
+    if (mIsDropped == FALSE && (mapFrames - mPlacementValue1) % mPlacementValue2 == 0) {
         mIsDropped = TRUE;
-        mHeightMotion.mBaseHeight = mUnk_864 << 12;
+        mHeightMotion.mBaseHeight = mPlacementValue3 << 12;
         ResetState(-1);
         if (mDropsOnPlayer != FALSE) {
             SetPosition(fieldContext->GetPlayer(-1)->GetPosition());
@@ -47,7 +47,7 @@ void CFieldTargetObjectFallRock::UpdateLocally(CFieldContext *context, CCommuDat
         return;
     }
 
-    s32 height = ((mHeightMotion.mBaseHeight + mHeightMotion.mOffset) >> 12) - mUnk_868 * frames;
+    s32 height = ((mHeightMotion.mBaseHeight + mHeightMotion.mOffset) >> 12) - mPlacementValue4 * frames;
 
     if (mStopsAtGround != FALSE && height <= 0) {
         mHeightMotion.mBaseHeight = 0;

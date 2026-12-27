@@ -51,47 +51,48 @@
 #include "main/code_02001de8.h"
 #include "registers.h"
 
-CMultiPlayQuestSelectScene::CMultiPlayQuestSelectScene() : CMultiPlayScrollMenuScene(1), mUnk_23c8(0), mUnk_23cc(0) {}
+CMultiPlayQuestSelectScene::CMultiPlayQuestSelectScene()
+    : CMultiPlayScrollMenuScene(1), mSelectedIndex(0), mNeedsDetailsRedraw(FALSE) {}
 
 CMultiPlayQuestSelectScene::~CMultiPlayQuestSelectScene() {}
 
 void CMultiPlayQuestSelectScene::SetMainBgControls() {
-    BgControl v1;
-    struct BgControlParams v2;
+    BgControl bgControl;
+    struct BgControlParams params;
 
-    v1.SetBg(0);
-    v2.SetControl_inline();
-    v2.mKind = BG_KIND_TEXT;
-    v2.mSizeCode = 2;
-    v2.mScreenBase = 0;
-    v2.mCharBase = 3;
-    v2.mColorMode = 0;
-    v1.SetControl(&v2);
-    v1.SetBg(1);
-    v2.SetControl_inline();
-    v2.mKind = BG_KIND_TEXT;
-    v2.mSizeCode = 2;
-    v2.mScreenBase = 1;
-    v2.mCharBase = 1;
-    v2.mColorMode = 0;
-    v1.SetControl(&v2);
-    v1.SetBg(2);
-    v2.mColorMode = 0;
-    v2.SetControl_inline();
-    v2.mKind = BG_KIND_TEXT;
-    v2.mSizeCode = 2;
-    v2.mScreenBase = 2;
-    v2.mCharBase = 1;
-    v2.mColorMode = 0;
-    v1.SetControl(&v2);
-    v1.SetBg(3);
-    v2.SetControl_inline();
-    v2.mKind = BG_KIND_TEXT;
-    v2.mSizeCode = 3;
-    v2.mScreenBase = 3;
-    v2.mCharBase = 1;
-    v2.mColorMode = 0;
-    v1.SetControl(&v2);
+    bgControl.SetBg(0);
+    params.SetControl_inline();
+    params.mKind = BG_KIND_TEXT;
+    params.mSizeCode = 2;
+    params.mScreenBase = 0;
+    params.mCharBase = 3;
+    params.mColorMode = 0;
+    bgControl.SetControl(&params);
+    bgControl.SetBg(1);
+    params.SetControl_inline();
+    params.mKind = BG_KIND_TEXT;
+    params.mSizeCode = 2;
+    params.mScreenBase = 1;
+    params.mCharBase = 1;
+    params.mColorMode = 0;
+    bgControl.SetControl(&params);
+    bgControl.SetBg(2);
+    params.mColorMode = 0;
+    params.SetControl_inline();
+    params.mKind = BG_KIND_TEXT;
+    params.mSizeCode = 2;
+    params.mScreenBase = 2;
+    params.mCharBase = 1;
+    params.mColorMode = 0;
+    bgControl.SetControl(&params);
+    bgControl.SetBg(3);
+    params.SetControl_inline();
+    params.mKind = BG_KIND_TEXT;
+    params.mSizeCode = 3;
+    params.mScreenBase = 3;
+    params.mCharBase = 1;
+    params.mColorMode = 0;
+    bgControl.SetControl(&params);
 }
 
 void CMultiPlayQuestSelectScene::SetVisiblePlanes() {
@@ -100,13 +101,13 @@ void CMultiPlayQuestSelectScene::SetVisiblePlanes() {
 }
 
 void CMultiPlayQuestSelectScene::LoadMenuResource() {
-    s32 v1;
+    s32 heap;
 
-    v1 = GetCurrentHeap();
+    heap = GetCurrentHeap();
     SetCurrentHeap(1);
     gCommuQuestTable.Load(0x24e7);
     gCommuQuestTable.NopCommuQuestTable();
-    SetCurrentHeap(v1);
+    SetCurrentHeap(heap);
     LoadSoundGroup(0xe5);
     mMessages->FindOrLoad(0x10000f2);
     mMessages->FindOrLoad(0x10000f3);
@@ -114,27 +115,27 @@ void CMultiPlayQuestSelectScene::LoadMenuResource() {
     mMenuManager.StartLoadMenu(0, 0x1383, 0x1500, 0x1000, 0, 1, 0);
     mMenuManager.StartLoadMenu(1, 0x1384, 0x1500, 0x800, 0, 1, 0);
     mMenuManager.SetButtonPriority(0, 1, 1);
-    mUnk_23e4.Init(&mMenuManager, 1, 0x10, 0x11, 0);
-    mUnk_23fc.Init(&mMenuManager, 1, 0x13, 0x14, 0);
-    mMenuManager.SetButtonVisible(1, 0xa, 0);
-    func_ov026_020db554();
-    func_ov026_020db6a4();
-    func_v31();
-    func_v29();
+    mMinuteCounter.Init(&mMenuManager, 1, 0x10, 0x11, 0);
+    mSecondCounter.Init(&mMenuManager, 1, 0x13, 0x14, 0);
+    mMenuManager.SetButtonVisible(1, 0xa, FALSE);
+    InitTextBoxes();
+    PrintFixedLabels();
+    PrintModeLabels();
+    InitList();
     for (s32 i = 0; i < 7; i++) {
-        func_v32(i, i);
+        PrintListRow(i, i);
     }
     DiscardRowsToRedraw();
-    func_v30();
-    func_v33();
-    mMenuManager.SetScrollListEnabled(0);
+    InitButtons();
+    ShowSelectedQuestDetails();
+    mMenuManager.SetScrollListEnabled(FALSE);
 }
 
-s32 CMultiPlayQuestSelectScene::func_v28() {
-    return mUnk_23c8;
+s32 CMultiPlayQuestSelectScene::GetSelectedQuestId() {
+    return mSelectedIndex;
 }
 
-void CMultiPlayQuestSelectScene::func_ov026_020db554() {
+void CMultiPlayQuestSelectScene::InitTextBoxes() {
     mMenuManager.InitLabelTextBox(0, 0xa, 0, 0x1000115, -1, -1);
     mMenuManager.InitLabelTextBox(0, 4, 0, 0x1000115, -1, -1);
     mMenuManager.InitLabelTextBox(0, 0xb, 1, 0x1000115, -1, -1);
@@ -145,137 +146,137 @@ void CMultiPlayQuestSelectScene::func_ov026_020db554() {
     mMenuManager.InitLabelTextBox(1, 6, 3, 0x1000115, -1, -1);
 }
 
-void CMultiPlayQuestSelectScene::func_ov026_020db6a4() {
+void CMultiPlayQuestSelectScene::PrintFixedLabels() {
     mMenuManager.PrintLabelText(1, 5, mMessages->GetMessage(0x10000f3, 3), 0, 0, 3, 0, 0);
     mMenuManager.PrintLabelText(1, 6, mMessages->GetMessage(0x10000f3, 4), 0, 0, 3, 0, 0);
 }
 
 void CMultiPlayQuestSelectScene::UpdateMenu() {
-    struct Vec2 *p;
+    struct Vec2 *rowToRedraw;
 
-    if (mUnk_23cc != 0 || mUnk_23c8 != mMenuManager.GetScrollSelectedIndex()) {
-        mUnk_23c8 = mMenuManager.GetScrollSelectedIndex();
-        if (mUnk_23c8 < 0) {
-            mUnk_23c8 = 0;
+    if (mNeedsDetailsRedraw != FALSE || mSelectedIndex != mMenuManager.GetScrollSelectedIndex()) {
+        mSelectedIndex = mMenuManager.GetScrollSelectedIndex();
+        if (mSelectedIndex < 0) {
+            mSelectedIndex = 0;
         }
-        func_v33();
-        mUnk_23cc = 0;
+        ShowSelectedQuestDetails();
+        mNeedsDetailsRedraw = FALSE;
     }
-    while ((p = mMenuManager.GetScrollRowToRedraw()) != 0) {
-        func_v32(p->mX, p->mY);
-        p->mX = -1;
-        p->mY = -1;
+    while ((rowToRedraw = mMenuManager.GetScrollRowToRedraw()) != NULL) {
+        PrintListRow(rowToRedraw->mX, rowToRedraw->mY);
+        rowToRedraw->mX = -1;
+        rowToRedraw->mY = -1;
     }
     if (IsMenuScreenMoving(this) != FALSE) {
         return;
     }
-    if (func_v35() != 0) {
+    if (UpdateKeyInput() != FALSE) {
         return;
     }
-    func_ov026_020dbbc0(mMenuManager.GetPressedButtonId(1));
+    OnButtonPressed(mMenuManager.GetPressedButtonId(1));
     if ((gTouchInput.GetTouchPanel())->mPressed) {
-        func_v34();
+        UpdateTouchInput();
     }
 }
 
-void CMultiPlayQuestSelectScene::func_ov026_020db858(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    MenuManager *v4;
-    struct CommuQuest *v5;
-    s32 v6;
-    s32 v7;
-    s32 v9;
-    s32 v8;
-    s32 v10;
+void CMultiPlayQuestSelectScene::ShowQuestDetails(s32 questId) {
+    s32 questState;
+    BOOL isCleared;
+    s32 textOffset;
+    MenuManager *menuManager;
+    struct CommuQuest *quest;
+    s32 timeLimit;
+    s32 rating;
+    s32 fullCount;
+    s32 index;
+    BOOL hasHalf;
 
-    v1 = gSaveData.GetMultiQuestState(a1);
-    v2 = 0;
-    switch (v1) {
+    questState = gSaveData.GetMultiQuestState(questId);
+    isCleared = FALSE;
+    switch (questState) {
         case 0:
         case 1:
         case 2:
-            mMenuManager.SetButtonVisible(1, 0xa, v2);
+            mMenuManager.SetButtonVisible(1, 0xa, isCleared);
             break;
         case 3:
         case 4:
         case 5:
         case 6:
-            mMenuManager.SetButtonVisible(1, 0xa, 1);
-            mMenuManager.SetButtonAnimation(1, 0xa, 6 - v1);
-            v2 = 1;
+            mMenuManager.SetButtonVisible(1, 0xa, TRUE);
+            mMenuManager.SetButtonAnimation(1, 0xa, 6 - questState);
+            isCleared = TRUE;
             break;
     }
     mMenuManager.ClearLabel(1, 2, 0);
-    mMenuManager.PrintLabelText(1, 2, mMessages->GetMessage(0x10000f4, a1), 0, 0, 1, 0, 0);
-    v3 = 0;
-    v4 = &mMenuManager;
-    if (v2 != 0) {
-        v3 = 0x19;
+    mMenuManager.PrintLabelText(1, 2, mMessages->GetMessage(0x10000f4, questId), 0, 0, 1, 0, 0);
+    textOffset = 0;
+    menuManager = &mMenuManager;
+    if (isCleared != FALSE) {
+        textOffset = 0x19;
     }
-    v4->ClearLabel(1, 4, 0);
-    mMenuManager.PrintLabelText(1, 4, (mMessages->GetMessage(0x10000f2, v3 + a1)), 0, 0, 0xb, 0, 0);
-    v5 = gCommuQuestTable.GetQuest(a1);
-    v6 = v5->mTimeLimit;
-    mUnk_23e4.SetValue(v6 / 0x64, 0);
-    mUnk_23fc.SetValue(v6 % 0x64, 0);
-    v7 = v5->mRating;
-    v9 = (u32) v7 >> 1;
-    v10 = v7 % 2 == 1;
-    for (v8 = 0; v8 < v9; v8++) {
-        mMenuManager.QueueScreenCopy(1, v8 + 0xa);
+    menuManager->ClearLabel(1, 4, 0);
+    mMenuManager.PrintLabelText(1, 4, (mMessages->GetMessage(0x10000f2, textOffset + questId)), 0, 0, 0xb, 0, 0);
+    quest = gCommuQuestTable.GetQuest(questId);
+    timeLimit = quest->mTimeLimit;
+    mMinuteCounter.SetValue(timeLimit / 0x64, FALSE);
+    mSecondCounter.SetValue(timeLimit % 0x64, FALSE);
+    rating = quest->mRating;
+    fullCount = (u32) rating >> 1;
+    hasHalf = rating % 2 == 1;
+    for (index = 0; index < fullCount; index++) {
+        mMenuManager.QueueScreenCopy(1, index + 0xa);
     }
-    if (v10 != 0) {
-        mMenuManager.QueueScreenCopy(1, v8 + 5);
-        v8++;
+    if (hasHalf != FALSE) {
+        mMenuManager.QueueScreenCopy(1, index + 5);
+        index++;
     }
-    if (v8 >= 5) {
+    if (index >= 5) {
         return;
     }
     do {
-        mMenuManager.QueueScreenCopy(1, v8);
-        v8++;
-    } while (v8 < 5);
+        mMenuManager.QueueScreenCopy(1, index);
+        index++;
+    } while (index < 5);
 }
 
-void CMultiPlayQuestSelectMemberScene::func_ov026_020dbaac() {
-    s32 v1;
+void CMultiPlayQuestSelectMemberScene::ClearQuestDetails() {
+    s32 i;
 
     mMenuManager.ClearLabel(1, 2, 0);
     mMenuManager.ClearLabel(1, 4, 0);
-    mMenuManager.SetButtonVisible(1, 0xa, 0);
-    for (v1 = 0; v1 < 5; v1++) {
-        mMenuManager.QueueScreenCopy(1, v1);
+    mMenuManager.SetButtonVisible(1, 0xa, FALSE);
+    for (i = 0; i < 5; i++) {
+        mMenuManager.QueueScreenCopy(1, i);
     }
-    mUnk_23e4.SetValue(0, 0);
-    mUnk_23fc.SetValue(0, 0);
+    mMinuteCounter.SetValue(0, FALSE);
+    mSecondCounter.SetValue(0, FALSE);
 }
 
-s32 CMultiPlayQuestSelectScene::func_v35() {
-    s32 v1;
-    s32 v2;
+BOOL CMultiPlayQuestSelectScene::UpdateKeyInput() {
+    s32 handled;
+    s32 pressed;
 
-    v1 = 1;
-    v2 = gKeyInput.GetPadKey()->mPressed;
-    if ((u16) (v2 & 2) != 0) {
-        func_ov026_020dbbc0(0);
-    } else if ((u16) (v2 & 1) != 0) {
-        if (mMenuManager.IsButtonVisible(0, v1) != 0) {
-            func_ov026_020dbbc0(v1);
+    handled = 1;
+    pressed = gKeyInput.GetPadKey()->mPressed;
+    if ((u16) (pressed & 2) != 0) {
+        OnButtonPressed(0);
+    } else if ((u16) (pressed & 1) != 0) {
+        if (mMenuManager.IsButtonVisible(0, handled) != FALSE) {
+            OnButtonPressed(handled);
         }
     } else {
-        v1 = 0;
+        handled = 0;
     }
-    return v1;
+    return handled;
 }
 
-s32 CMultiPlayQuestSelectScene::func_ov026_020dbbc0(s32 a1) {
-    if (a1 != 0) {
-        if (a1 == 1) {
+BOOL CMultiPlayQuestSelectScene::OnButtonPressed(s32 buttonId) {
+    if (buttonId != 0) {
+        if (buttonId == 1) {
             StartSeqArc(5);
             mMenuManager.SetButtonAnimation(0, 1, 0);
-            func_v36();
+            SetQuestMessageText();
             RequestScene(-4);
         }
     } else {
@@ -283,25 +284,25 @@ s32 CMultiPlayQuestSelectScene::func_ov026_020dbbc0(s32 a1) {
         mMenuManager.SetButtonAnimation(0, 0, 1);
         RequestScene(-3);
     }
-    return 1;
+    return TRUE;
 }
 
-void CMultiPlayQuestSelectScene::func_ov026_020dbc54(s32 a1, s32 a2) {
-    if (a1 == 8) {
-        a1 = 7;
+void CMultiPlayQuestSelectScene::QueueQuestKindIcon(s32 kind, s32 row) {
+    if (kind == 8) {
+        kind = 7;
     }
-    mUnk_23d0.Init(0, 3, 0x20, a1 << 1, 0x1a, 2, 2, a2 << 1);
-    mUnk_23d0.Queue();
+    mScreenCopy.Init(0, 3, 0x20, kind << 1, 0x1a, 2, 2, row << 1);
+    mScreenCopy.Queue();
 }
 
-void CMultiPlayQuestSelectScene::func_ov026_020dbcc0(s32 a1, s32 a2) {
-    u16 v1;
+void CMultiPlayQuestSelectScene::QueueClearedMark(s32 kind, s32 row) {
+    u16 srcY;
 
-    v1 = (a1 << 1);
-    mUnk_23d0.Init(0, 3, 0x3a, v1, 4, 2, 2, a2 << 1);
-    mUnk_23d0.Queue();
+    srcY = (kind << 1);
+    mScreenCopy.Init(0, 3, 0x3a, srcY, 4, 2, 2, row << 1);
+    mScreenCopy.Queue();
 }
 
-s32 CMultiPlayQuestSelectScene::func_v34() {
-    return 0;
+BOOL CMultiPlayQuestSelectScene::UpdateTouchInput() {
+    return FALSE;
 }

@@ -130,5 +130,5 @@ void CFieldTargetObjectStayRockExplosion::UpdateLocally(CFieldContext *context, 
     Vec2 offset = *pushedPosition;
     offset.mX -= ((mBlockShape.mUnk_08.mUnk_00 + (mBlockShape.mUnk_08.mUnk_08 >> 1)));
     offset.mY -= ((mBlockShape.mUnk_08.mUnk_04 + (mBlockShape.mUnk_08.mUnk_0c >> 1)));
-    player->KnockBack(offset.mX, offset.mY, 0x14, mUnk_85c, 0x1e, 0x10);
+    player->KnockBack(offset.mX, offset.mY, 0x14, mPlacementValue1, 0x1e, 0x10);
 }

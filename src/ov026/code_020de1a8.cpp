@@ -68,234 +68,244 @@
 #include "ov026/code_020df074.h"
 
 CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() {
-    struct Vec2 *v2;
-    struct Vec2 *v1;
+    struct Vec2 *end;
+    struct Vec2 *entry;
 
-    mUnk_04 = 0;
-    v1 = mUnk_1c.mUnk_00;
-    v2 = &mUnk_5c;
+    mMenuManager = NULL;
+    entry = mCatches.mUnk_00;
+    end = &mFinalPokemon;
     do {
-        ConstructResultCatch(v1);
-        v1++;
-    } while (v1 < v2);
-    mUnk_5c.mX = 0;
-    mUnk_5c.mY = -1;
-    mUnk_64 = -1;
-    mUnk_b0 = 0;
-    mUnk_b4 = 0;
-    MI_CpuFill8(mUnk_68, 0, 0x24);
-    MI_CpuFill8(mUnk_8c, 0, 0x24);
-    mUnk_08 = &gMessageFiles;
+        ConstructResultCatch(entry);
+        entry++;
+    } while (entry < end);
+    mFinalPokemon.mX = FALSE;
+    mFinalPokemon.mY = -1;
+    mOwnAid = -1;
+    mHasTrade = FALSE;
+    mNextLabelOffsetY = 0;
+    MI_CpuFill8(mIconFiles, 0, 0x24);
+    MI_CpuFill8(mAssistIconFiles, 0, 0x24);
+    mMessages = &gMessageFiles;
 }
 
 CMultiPlayCaptureInfo::~CMultiPlayCaptureInfo() {
-    func_ov026_020de358();
+    NopCaptureInfo();
 }
 
-void CMultiPlayCaptureInfo::func_ov026_020de274(MenuManager *a1, s32 a2) {
-    mUnk_04 = a1;
-    mUnk_5c.mX = a2;
-    mUnk_08->FindOrLoad(0x100010c);
-    mUnk_08->FindOrLoad(0x10000f6);
-    mUnk_04->StartLoadMenu(1, 0x1387, 0x1500, 0x800, 0, 1, 0);
-    func_ov026_020de3d0();
-    func_ov026_020de3ec();
-    func_ov026_020de4c0();
-    func_ov026_020de60c();
-    if (a2 != 0) {
-        func_ov026_020de66c();
+void CMultiPlayCaptureInfo::Init(MenuManager *menuManager, s32 hasFinalPokemon) {
+    mMenuManager = menuManager;
+    mFinalPokemon.mX = hasFinalPokemon;
+    mMessages->FindOrLoad(0x100010c);
+    mMessages->FindOrLoad(0x10000f6);
+    mMenuManager->StartLoadMenu(1, 0x1387, 0x1500, 0x800, 0, 1, 0);
+    SetVisiblePlanes();
+    InitTextBoxes();
+    LoadIconObjects();
+    PrintFixedLabels();
+    if (hasFinalPokemon != FALSE) {
+        ShowFinalPokemon();
     }
-    func_ov026_020de84c();
-    mUnk_04->SetButtonPriority(1, 0, 1);
-    mUnk_0c = 0x48;
-    mUnk_10 = 0xa4;
-    mUnk_14 = 0x70;
-    mUnk_18 = 0x18;
-    mUnk_b4 = 0;
+    ShowCatches();
+    mMenuManager->SetButtonPriority(1, 0, 1);
+    mNextButtonX = 0x48;
+    mNextButtonY = 0xa4;
+    mNextButtonWidth = 0x70;
+    mNextButtonHeight = 0x18;
+    mNextLabelOffsetY = 0;
 }
 
-void CMultiPlayCaptureInfo::func_ov026_020de358() {}
+void CMultiPlayCaptureInfo::NopCaptureInfo() {}
 
-void CMultiPlayCaptureInfo::func_ov026_020de35c(struct Unkov026_020de35cX a1) {
-    mUnk_1c = a1;
+void CMultiPlayCaptureInfo::SetCatches(struct Unkov026_020de35cX catches) {
+    mCatches = catches;
 }
 
-void CMultiPlayCaptureInfo::func_ov026_020de398(s32 a1) {
-    mUnk_5c.mY = a1;
-    if (a1 < 0) {
-        mUnk_5c.mY = 0x2a4;
+void CMultiPlayCaptureInfo::SetFinalPokemonId(s32 pokemonId) {
+    mFinalPokemon.mY = pokemonId;
+    if (pokemonId < 0) {
+        mFinalPokemon.mY = 0x2a4;
     }
 }
 
-void CMultiPlayCaptureInfo::func_ov026_020de3ac(s32 a1) {
-    mUnk_64 = a1;
+void CMultiPlayCaptureInfo::SetOwnAid(s32 aid) {
+    mOwnAid = aid;
 }
 
-s32 CMultiPlayCaptureInfo::func_ov026_020de3b4() {
-    return CountResultCatches(mUnk_1c.mUnk_00) > 0;
+BOOL CMultiPlayCaptureInfo::HasCatches() {
+    return CountResultCatches(mCatches.mUnk_00) > 0;
 }
 
-void CMultiPlayCaptureInfo::func_ov026_020de3d0() {
+void CMultiPlayCaptureInfo::SetVisiblePlanes() {
     GXS_SetVisiblePlane(0x17);
 }
 
-void CMultiPlayCaptureInfo::func_ov026_020de3ec() {
-    s32 v1;
-    s32 v2;
+void CMultiPlayCaptureInfo::InitTextBoxes() {
+    s32 textBox;
+    s32 i;
 
-    v1 = 0;
-    mUnk_04->InitLabelTextBox(1, 1, v1, 0x1000115, -1, -1);
-    v1 += 2;
-    mUnk_04->InitLabelTextBox(1, 2, 1, 0x1000115, -1, -1);
-    for (v2 = 0; v2 < 9; v2++) {
-        mUnk_04->InitLabelTextBox(1, v2 + 3, v1, 0x1000115, -1, -1);
-        s32 v3 = v1 + 1;
-        v1 += 2;
-        mUnk_04->InitLabelTextBox(1, v2 + 0xc, v3, 0x1000115, -1, -1);
+    textBox = 0;
+    mMenuManager->InitLabelTextBox(1, 1, textBox, 0x1000115, -1, -1);
+    textBox += 2;
+    mMenuManager->InitLabelTextBox(1, 2, 1, 0x1000115, -1, -1);
+    for (i = 0; i < 9; i++) {
+        mMenuManager->InitLabelTextBox(1, i + 3, textBox, 0x1000115, -1, -1);
+        s32 nameTextBox = textBox + 1;
+        textBox += 2;
+        mMenuManager->InitLabelTextBox(1, i + 0xc, nameTextBox, 0x1000115, -1, -1);
     }
 }
 
-s32 CMultiPlayCaptureInfo::func_ov026_020de4c0() {
+s32 CMultiPlayCaptureInfo::LoadIconObjects() {
     for (s32 i = 0; i < 9; i++) {
-        s32 n = i * 4;
+        s32 iconFileOffset = i * 4;
 
-        mUnk_68[i] = mUnk_04->LoadObjFiles(1, n + 0xe7a, n + 0xe79, n + 0xe7b, n + 0xe7c, 1, 1);
-        mUnk_04->SetExtObjAnimation(1, i + 0x15, mUnk_68[i], 0);
-        mUnk_04->SetExtObjVisible(1, i + 0x15, 0);
+        mIconFiles[i] = mMenuManager->LoadObjFiles(1, iconFileOffset + 0xe7a, iconFileOffset + 0xe79,
+                                                   iconFileOffset + 0xe7b, iconFileOffset + 0xe7c, 1, 1);
+        mMenuManager->SetExtObjAnimation(1, i + 0x15, mIconFiles[i], 0);
+        mMenuManager->SetExtObjVisible(1, i + 0x15, FALSE);
     }
     for (s32 i = 0; i < 9; i++) {
-        s32 n = i * 4;
+        s32 assistFileOffset = i * 4;
 
-        mUnk_8c[i] = mUnk_04->LoadObjFiles(1, n + 0xe02, n + 0xe01, n + 0xe03, n + 0xe04, i == 0 ? 2 : -2, 1);
-        mUnk_04->SetExtObjAnimation(1, i + 0x1e, mUnk_8c[i], 0);
-        mUnk_04->SetExtObjVisible(1, i + 0x1e, 0);
+        mAssistIconFiles[i] =
+            mMenuManager->LoadObjFiles(1, assistFileOffset + 0xe02, assistFileOffset + 0xe01, assistFileOffset + 0xe03,
+                                       assistFileOffset + 0xe04, i == 0 ? 2 : -2, 1);
+        mMenuManager->SetExtObjAnimation(1, i + 0x1e, mAssistIconFiles[i], 0);
+        mMenuManager->SetExtObjVisible(1, i + 0x1e, FALSE);
     }
 }
 
-void CMultiPlayCaptureInfo::func_ov026_020de60c() {
-    mUnk_04->PrintLabelText(1, 1, mUnk_08->GetMessage(0x10000f6, 5), 0x38, 4, 3, 1, 0);
+void CMultiPlayCaptureInfo::PrintFixedLabels() {
+    mMenuManager->PrintLabelText(1, 1, mMessages->GetMessage(0x10000f6, 5), 0x38, 4, 3, 1, 0);
 }
 
-void CMultiPlayCaptureInfo::func_ov026_020de66c() {
-    s32 v1;
-    struct PokeParam *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void CMultiPlayCaptureInfo::ShowFinalPokemon() {
+    s32 partnerIndex;
+    struct PokeParam *pokeParam;
+    s32 iconOffset;
+    s32 assistOffset;
+    BOOL isUnlocked;
+    s32 aid;
 
-    mUnk_04->ClearLabel(1, 3, 0);
-    mUnk_04->ClearLabel(1, 0xc, 0);
-    v1 = FindMultiPartnerIndex(mUnk_5c.mY);
-    v2 = gPokeParamTable.GetEntry(mUnk_5c.mY);
-    mUnk_04->SetExtObjVisible(1, 0x15, 1);
-    mUnk_04->SetExtObjVisible(1, 0x1e, 1);
-    v3 = v2->mIconNumber << 2;
-    mUnk_04->ReloadObjFiles(1, mUnk_68[0], v3 + 0xe7a, v3 + 0xe79, v3 + 0xe7b, v3 + 0xe7c, 1);
-    v4 = v2->mAssistKind << 2;
-    mUnk_04->ReloadObjFiles(1, mUnk_8c[0], v4 + 0xe02, v4 + 0xe01, v4 + 0xe03, v4 + 0xe04, -2);
-    mUnk_04->PrintLabelText(1, 3, mUnk_08->GetMessage(0x100010c, v2->mBrowserNumber), 3, 1, 1, 0, 1);
-    mUnk_04->PrintLabelText(1, 0xc, mUnk_08->GetMessage(0x10000f6, 0x12), 9, 1, 1, 0, 0);
-    v5 = gSaveData.IsMultiPartnerUnlocked(v1);
-    mUnk_04->SetButtonVisible(1, 0x27, v5 == 0);
-    v6 = mUnk_64;
-    mUnk_04->QueueScreenCopy(1, v6 + (v6 << 3) + 0x24);
+    mMenuManager->ClearLabel(1, 3, 0);
+    mMenuManager->ClearLabel(1, 0xc, 0);
+    partnerIndex = FindMultiPartnerIndex(mFinalPokemon.mY);
+    pokeParam = gPokeParamTable.GetEntry(mFinalPokemon.mY);
+    mMenuManager->SetExtObjVisible(1, 0x15, TRUE);
+    mMenuManager->SetExtObjVisible(1, 0x1e, TRUE);
+    iconOffset = pokeParam->mIconNumber << 2;
+    mMenuManager->ReloadObjFiles(1, mIconFiles[0], iconOffset + 0xe7a, iconOffset + 0xe79, iconOffset + 0xe7b,
+                                 iconOffset + 0xe7c, 1);
+    assistOffset = pokeParam->mAssistKind << 2;
+    mMenuManager->ReloadObjFiles(1, mAssistIconFiles[0], assistOffset + 0xe02, assistOffset + 0xe01,
+                                 assistOffset + 0xe03, assistOffset + 0xe04, -2);
+    mMenuManager->PrintLabelText(1, 3, mMessages->GetMessage(0x100010c, pokeParam->mBrowserNumber), 3, 1, 1, 0, 1);
+    mMenuManager->PrintLabelText(1, 0xc, mMessages->GetMessage(0x10000f6, 0x12), 9, 1, 1, 0, 0);
+    isUnlocked = gSaveData.IsMultiPartnerUnlocked(partnerIndex);
+    mMenuManager->SetButtonVisible(1, 0x27, isUnlocked == FALSE);
+    aid = mOwnAid;
+    mMenuManager->QueueScreenCopy(1, aid + (aid << 3) + 0x24);
 }
 
-void CMultiPlayCaptureInfo::func_ov026_020de84c() {
-    s32 v1;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    struct PokeParam *v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
+void CMultiPlayCaptureInfo::ShowCatches() {
+    s32 firstRow;
+    s32 row;
+    s32 noAid;
+    s32 catchIndex;
+    s32 aid;
+    s32 pokemonId;
+    s32 partnerIndex;
+    struct PokeParam *pokeParam;
+    s32 iconOffset;
+    s32 assistOffset;
+    BOOL isUnlocked;
     s32 v13;
 
-    v1 = 0;
-    s32 v2 = 8;
-    if (mUnk_5c.mX != 0) {
-        v1 = 1;
-        v2 = 9;
+    firstRow = 0;
+    s32 rowEnd = 8;
+    if (mFinalPokemon.mX != FALSE) {
+        firstRow = 1;
+        rowEnd = 9;
     }
-    v3 = v1;
-    if (v1 < v2) {
-        v4 = -1;
-        for (; v3 < v2; v3++) {
-            v5 = v3 - v1;
-            v6 = mUnk_1c.mUnk_00[v5].mX;
-            mUnk_04->ClearLabel(1, v3 + 3, 0);
-            mUnk_04->ClearLabel(1, v3 + 0xc, 0);
-            if (v6 != v4) {
-                v7 = mUnk_1c.mUnk_00[v5].mY;
-                v8 = FindMultiPartnerIndex(v7);
-                v9 = gPokeParamTable.GetEntry(v7);
-                mUnk_04->SetExtObjVisible(1, v3 + 0x15, 1);
-                mUnk_04->SetExtObjVisible(1, v3 + 0x1e, 1);
-                v10 = v9->mIconNumber * 0x4;
-                mUnk_04->ReloadObjFiles(1, mUnk_68[v3], v10 + 0xe7a, v10 + 0xe79, v10 + 0xe7b, v10 + 0xe7c, 1);
-                v11 = v9->mAssistKind << 2;
-                mUnk_04->ReloadObjFiles(1, mUnk_8c[v3], v11 + 0xe02, v11 + 0xe01, v11 + 0xe03, v11 + 0xe04, -2);
-                mUnk_04->PrintLabelText(1, v3 + 3, mUnk_08->GetMessage(0x100010c, v9->mBrowserNumber), 3, 1, 1, 0, 1);
-                mUnk_04->PrintLabelText(1, v3 + 0xc, gCommuDataManager->GetPlayerName(v6), 9, 1, 1, 0, 0);
-                v12 = gSaveData.IsMultiPartnerUnlocked(v8);
-                mUnk_04->SetButtonVisible(1, v3 + 0x27, v12 == 0);
-                mUnk_04->QueueScreenCopy(1, v3 + (v6 == mUnk_64 ? v6 * 9 + 0x24 : v6 * 9));
+    row = firstRow;
+    if (firstRow < rowEnd) {
+        noAid = -1;
+        for (; row < rowEnd; row++) {
+            catchIndex = row - firstRow;
+            aid = mCatches.mUnk_00[catchIndex].mX;
+            mMenuManager->ClearLabel(1, row + 3, 0);
+            mMenuManager->ClearLabel(1, row + 0xc, 0);
+            if (aid != noAid) {
+                pokemonId = mCatches.mUnk_00[catchIndex].mY;
+                partnerIndex = FindMultiPartnerIndex(pokemonId);
+                pokeParam = gPokeParamTable.GetEntry(pokemonId);
+                mMenuManager->SetExtObjVisible(1, row + 0x15, TRUE);
+                mMenuManager->SetExtObjVisible(1, row + 0x1e, TRUE);
+                iconOffset = pokeParam->mIconNumber * 0x4;
+                mMenuManager->ReloadObjFiles(1, mIconFiles[row], iconOffset + 0xe7a, iconOffset + 0xe79,
+                                             iconOffset + 0xe7b, iconOffset + 0xe7c, 1);
+                assistOffset = pokeParam->mAssistKind << 2;
+                mMenuManager->ReloadObjFiles(1, mAssistIconFiles[row], assistOffset + 0xe02, assistOffset + 0xe01,
+                                             assistOffset + 0xe03, assistOffset + 0xe04, -2);
+                mMenuManager->PrintLabelText(1, row + 3, mMessages->GetMessage(0x100010c, pokeParam->mBrowserNumber), 3,
+                                             1, 1, 0, 1);
+                mMenuManager->PrintLabelText(1, row + 0xc, gCommuDataManager->GetPlayerName(aid), 9, 1, 1, 0, 0);
+                isUnlocked = gSaveData.IsMultiPartnerUnlocked(partnerIndex);
+                mMenuManager->SetButtonVisible(1, row + 0x27, isUnlocked == FALSE);
+                mMenuManager->QueueScreenCopy(1, row + (aid == mOwnAid ? aid * 9 + 0x24 : aid * 9));
             } else {
-                mUnk_04->SetExtObjVisible(1, v3 + 0x15, 0);
-                mUnk_04->SetExtObjVisible(1, v3 + 0x1e, 0);
-                mUnk_04->SetButtonVisible(1, v3 + 0x27, 0);
+                mMenuManager->SetExtObjVisible(1, row + 0x15, FALSE);
+                mMenuManager->SetExtObjVisible(1, row + 0x1e, FALSE);
+                mMenuManager->SetButtonVisible(1, row + 0x27, FALSE);
             }
         }
     }
-    for (; v2 < 9; v2++) {
-        mUnk_04->SetExtObjVisible(1, v2 + 0x15, 0);
-        mUnk_04->SetExtObjVisible(1, v2 + 0x1e, 0);
-        mUnk_04->SetButtonVisible(1, v2 + 0x27, 0);
+    for (; rowEnd < 9; rowEnd++) {
+        mMenuManager->SetExtObjVisible(1, rowEnd + 0x15, FALSE);
+        mMenuManager->SetExtObjVisible(1, rowEnd + 0x1e, FALSE);
+        mMenuManager->SetButtonVisible(1, rowEnd + 0x27, FALSE);
     }
 }
 
-s32 CMultiPlayCaptureInfo::func_ov026_020deb50() {
-    CTouchPanel *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
+BOOL CMultiPlayCaptureInfo::UpdateTouchInput() {
+    CTouchPanel *panel;
+    s32 touchX;
+    s32 left;
+    s32 touchY;
+    BOOL isInside;
 
-    if (mUnk_04->IsButtonVisible(1, 0) != 0) {
-        v1 = gTouchInput.GetTouchPanel();
-        if (v1->mPressed != 0) {
-            v4 = v1->mY;
-            v2 = v1->mX;
-            v3 = mUnk_0c;
-            v6 = v2 >= v3 && v2 < v3 + mUnk_14 && v4 >= mUnk_10 && v4 < mUnk_10 + mUnk_18;
-            if (v6 != 0) {
-                func_ov026_020debf0();
-                return 1;
+    if (mMenuManager->IsButtonVisible(1, 0) != FALSE) {
+        panel = gTouchInput.GetTouchPanel();
+        if (panel->mPressed != 0) {
+            touchY = panel->mY;
+            touchX = panel->mX;
+            left = mNextButtonX;
+            isInside = touchX >= left && touchX < left + mNextButtonWidth && touchY >= mNextButtonY &&
+                       touchY < mNextButtonY + mNextButtonHeight;
+            if (isInside != FALSE) {
+                PressNextButton();
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void CMultiPlayCaptureInfo::func_ov026_020debf0() {
-    mUnk_04->SetButtonAnimation(1, 0, 1);
-    mUnk_b4 = 0;
-    mUnk_04->ClearLabel(1, 2, 0);
-    func_ov026_020dec38(1, mUnk_b0);
+void CMultiPlayCaptureInfo::PressNextButton() {
+    mMenuManager->SetButtonAnimation(1, 0, 1);
+    mNextLabelOffsetY = 0;
+    mMenuManager->ClearLabel(1, 2, 0);
+    ShowNextButton(TRUE, mHasTrade);
 }
 
-void CMultiPlayCaptureInfo::func_ov026_020dec38(s32 a1, s32 a2) {
-    mUnk_b0 = a2;
-    if (a1 != 0) {
-        mUnk_04->SetButtonVisible(1, 0, 1);
-        mUnk_04->PrintLabelText(1, 2, mUnk_08->GetMessage(0x10000f6, a2 != 0 ? 6 : 7), 0x38, mUnk_b4 + 3, 1, 1, 0);
+void CMultiPlayCaptureInfo::ShowNextButton(s32 isShown, s32 hasTrade) {
+    mHasTrade = hasTrade;
+    if (isShown != FALSE) {
+        mMenuManager->SetButtonVisible(1, 0, TRUE);
+        mMenuManager->PrintLabelText(1, 2, mMessages->GetMessage(0x10000f6, hasTrade != FALSE ? 6 : 7), 0x38,
+                                     mNextLabelOffsetY + 3, 1, 1, 0);
         return;
     }
-    mUnk_04->SetButtonVisible(1, 0, 0);
-    mUnk_04->ClearLabel(1, 2, 0);
+    mMenuManager->SetButtonVisible(1, 0, FALSE);
+    mMenuManager->ClearLabel(1, 2, 0);
 }

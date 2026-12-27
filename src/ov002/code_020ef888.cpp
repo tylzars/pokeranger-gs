@@ -73,7 +73,7 @@ void CFieldTargetObjectDoorCoupledWithSwitch::UpdateLocally(CFieldContext *conte
 }
 
 static inline s32 id020efa18(CFieldTargetObject *target, s32 index) {
-    return (&target->mUnk_860)[index];
+    return (&target->mPlacementValue2)[index];
 }
 static inline s32 base020efa18(CFieldTargetObjectManage *list) {
     return list->mUnk_14;
@@ -93,7 +93,7 @@ void CFieldTargetObjectDoorCoupledWithSwitch::CheckCoupledSwitches(CFieldContext
     if (obj->IsOn() != 0) {
         return;
     }
-    linkCount = obj->mUnk_85c;
+    linkCount = obj->mPlacementValue1;
     CFieldTargetObjectManage *manage = context->mTargetObjectManage;
     if (linkCount <= 0) {
         return;

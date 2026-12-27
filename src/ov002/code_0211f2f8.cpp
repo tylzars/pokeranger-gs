@@ -239,7 +239,7 @@ s32 ShowLinkedPokemonSyscall(void) {
     if (!target) {
         return 0;
     }
-    pokemon = gFieldContext->mWildPokemonManage->GetActor(target->mUnk_85c);
+    pokemon = gFieldContext->mWildPokemonManage->GetActor(target->mPlacementValue1);
     pokemon->SetPosition(target->GetPosition());
     pokemon->StartAction(POKEMON_ACTION_NONE);
     pokemon->SetAnim(0x4000000, FALSE);
@@ -259,7 +259,7 @@ s32 UpdateLinkedPokemonAnimSyscall(void) {
     if (!target) {
         return 0;
     }
-    pokemon = gFieldContext->mWildPokemonManage->GetActor(target->mUnk_85c);
+    pokemon = gFieldContext->mWildPokemonManage->GetActor(target->mPlacementValue1);
     isEnded = pokemon->mAnimPlayer.mCommandPos == 0;
     if (isEnded == FALSE) {
         return 1;
@@ -275,7 +275,7 @@ s32 SetLinkedPokemonSortOffsetSyscall(s32 *args) {
     if (target == NULL) {
         return 0;
     }
-    (gFieldContext->mWildPokemonManage->GetActor(target->mUnk_85c))->mSortOffsetY = *args;
+    (gFieldContext->mWildPokemonManage->GetActor(target->mPlacementValue1))->mSortOffsetY = *args;
     return 0;
 }
 

@@ -704,7 +704,7 @@ CFieldTargetObject *CFieldWildPokemon::FindLinkedTarget() {
     CFieldTargetObjectManage *v4 = ctx->mTargetObjectManage;
     for (u32 i = 0; i < v4->mActorCount; i++) {
         CFieldTargetObject *v6 = v4->GetActor(i);
-        if (v6->mKind == 0x1f && n == v6->mUnk_85c) {
+        if (v6->mKind == 0x1f && n == v6->mPlacementValue1) {
             return v6;
         }
     }

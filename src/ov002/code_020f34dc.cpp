@@ -55,12 +55,12 @@ void CFieldTargetObjectThrowRock::UpdateLocally(CFieldContext *context, CCommuDa
                 case 0:
                     waitFrames = mWaitFrames + frames;
                     mWaitFrames = waitFrames;
-                    if (waitFrames >= mUnk_85c) {
+                    if (waitFrames >= mPlacementValue1) {
                         player = fieldContext->GetPlayer(-1);
                         playerPosition = player->GetPosition();
                         mMover.StartAngleMove(
                             FX_Atan2Idx(playerPosition->mY - mStartPosition.mY, playerPosition->mX - mStartPosition.mX),
-                            mUnk_860 << 0xc);
+                            mPlacementValue2 << 0xc);
                         gSoundManager.StartSeqArc(0x1c2);
                         mThrowStep = 1;
                     }
@@ -121,7 +121,7 @@ BOOL CFieldTargetObjectThrowRock::CheckFlightEnd(CFieldContext *context) {
     if (ComputeApproxLength(diffX, diffY) <= reach) {
         mMover.StartMoveByFrames_inline();
         if (player->mMoveState != 3) {
-            damage = mUnk_864;
+            damage = mPlacementValue3;
             if (player->KnockBack(diffX, diffY, 0x14, damage, 0x1e, 0x10) != 0) {
                 StartSeqArcByDistance(0x1d);
             }

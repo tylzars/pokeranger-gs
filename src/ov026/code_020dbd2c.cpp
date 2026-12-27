@@ -60,9 +60,9 @@
 #include "code_02076ecc.h"
 
 CMultiPlayQuestSelectLeaderScene::CMultiPlayQuestSelectLeaderScene() {
-    mUnk_2414 = 0;
-    mUnk_2418 = 0;
-    mUnk_241c = 0;
+    mListedQuestIds = NULL;
+    mQuestCount = 0;
+    mListedCount = 0;
 }
 
 CMultiPlayQuestSelectLeaderScene::~CMultiPlayQuestSelectLeaderScene() {}
@@ -74,102 +74,102 @@ void CMultiPlayQuestSelectLeaderScene::LoadMenuResource() {
 
 void CMultiPlayQuestSelectLeaderScene::ReleaseMenuResource() {
     gBackupSlotBuffer.Release();
-    if (mUnk_2414 != 0) {
-        delete[] mUnk_2414;
-        mUnk_2414 = 0;
+    if (mListedQuestIds != NULL) {
+        delete[] mListedQuestIds;
+        mListedQuestIds = NULL;
     }
     CMultiPlayMenuScene::ReleaseMenuResource();
 }
 
-s32 CMultiPlayQuestSelectLeaderScene::func_v28() {
-    return mUnk_2414[mUnk_23c8];
+s32 CMultiPlayQuestSelectLeaderScene::GetSelectedQuestId() {
+    return mListedQuestIds[mSelectedIndex];
 }
 
-void CMultiPlayQuestSelectLeaderScene::func_v29() {
-    CMultiPlayQuestSelectLeaderScene *a0 = this;
-    s32 v1;
-    s32 v2;
+void CMultiPlayQuestSelectLeaderScene::InitList() {
+    CMultiPlayQuestSelectLeaderScene *self = this;
+    s32 questCount;
+    s32 listSize;
 
-    v1 = a0->mMessages->GetMessageCount(0x10000f4);
-    a0->mUnk_2418 = v1;
-    v2 = v1 << 2;
-    a0->mUnk_2414 = (s32 *) AllocMemory(v2, 4);
-    MIi_CpuClearFast(0, a0->mUnk_2414, v2);
-    a0->func_ov026_020dc144();
-    a0->mMenuManager.CreateScrollList(7, a0->mUnk_241c, 0x100, 0x10, 0x28, 0xd0, 0x70, 7, 9, 8, 6, 3);
-    a0->mMenuManager.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
+    questCount = self->mMessages->GetMessageCount(0x10000f4);
+    self->mQuestCount = questCount;
+    listSize = questCount << 2;
+    self->mListedQuestIds = (s32 *) AllocMemory(listSize, 4);
+    MIi_CpuClearFast(0, self->mListedQuestIds, listSize);
+    self->CollectListedQuests();
+    self->mMenuManager.CreateScrollList(7, self->mListedCount, 0x100, 0x10, 0x28, 0xd0, 0x70, 7, 9, 8, 6, 3);
+    self->mMenuManager.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
 }
 
-void CMultiPlayQuestSelectLeaderScene::func_v30() {
-    mMenuManager.SetButtonVisible(0, 2, 1);
-    mMenuManager.SetButtonVisible(1, 0x16, 0);
+void CMultiPlayQuestSelectLeaderScene::InitButtons() {
+    mMenuManager.SetButtonVisible(0, 2, TRUE);
+    mMenuManager.SetButtonVisible(1, 0x16, FALSE);
 }
 
-void CMultiPlayQuestSelectLeaderScene::func_v31() {
+void CMultiPlayQuestSelectLeaderScene::PrintModeLabels() {
     mMenuManager.PrintLabelText(0, 4, mMessages->GetMessage(0x10000f3, 5), 0x34, 0, 3, 1, 0);
     mMenuManager.PrintLabelText(0, 5, mMessages->GetMessage(0x10000f3, 6), 0x48, 0, 1, 1, 0);
 }
 
-void CMultiPlayQuestSelectLeaderScene::func_v32(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CMultiPlayQuestSelectLeaderScene::PrintListRow(s32 row, s32 index) {
+    s32 questId;
+    s32 kind;
+    BOOL isCleared;
 
-    mMenuManager.ClearLabelArea(0, 0xa, 0, 0, a1 << 4, 0xb0, 0x10);
-    if (a2 < mUnk_241c) {
-        v1 = mUnk_2414[a2];
-        v2 = GetMultiQuestKind(v1);
-        func_ov026_020dbc54(v2, a1);
-        v3 = gSaveData.GetMultiQuestState(v1) > 2;
-        if (v3 != 0) {
-            func_ov026_020dbcc0(v2, a1);
+    mMenuManager.ClearLabelArea(0, 0xa, 0, 0, row << 4, 0xb0, 0x10);
+    if (index < mListedCount) {
+        questId = mListedQuestIds[index];
+        kind = GetMultiQuestKind(questId);
+        QueueQuestKindIcon(kind, row);
+        isCleared = gSaveData.GetMultiQuestState(questId) > 2;
+        if (isCleared != FALSE) {
+            QueueClearedMark(kind, row);
         }
-        mMenuManager.PrintLabelText(0, 0xa, mMessages->GetMessage(0x10000f4, v1), 3, (a1 << 4) + 1, 1, 0, 0);
+        mMenuManager.PrintLabelText(0, 0xa, mMessages->GetMessage(0x10000f4, questId), 3, (row << 4) + 1, 1, 0, 0);
         return;
     }
-    func_ov026_020dbc54(8, a1);
+    QueueQuestKindIcon(8, row);
 }
 
-void CMultiPlayQuestSelectLeaderScene::func_v33() {
-    func_ov026_020db858(mUnk_2414[mUnk_23c8]);
+void CMultiPlayQuestSelectLeaderScene::ShowSelectedQuestDetails() {
+    ShowQuestDetails(mListedQuestIds[mSelectedIndex]);
 }
 
-void CMultiPlayQuestSelectLeaderScene::func_v36() {
-    const char *v1;
-    CCommuDataManager *v2;
+void CMultiPlayQuestSelectLeaderScene::SetQuestMessageText() {
+    const char *questName;
+    CCommuDataManager *commuDataManager;
 
-    v1 = mMessages->GetMessage(0x10000f4, func_v28());
-    v2 = gCommuDataManager;
-    if (!v2) {
+    questName = mMessages->GetMessage(0x10000f4, GetSelectedQuestId());
+    commuDataManager = gCommuDataManager;
+    if (!commuDataManager) {
         return;
     }
-    v2->SetMessageText((s8 *) v1);
+    commuDataManager->SetMessageText((s8 *) questName);
 }
 
-void CMultiPlayQuestSelectLeaderScene::func_ov026_020dc144() {
-    SaveData *gd32c = &gSaveData;
-    s32 v1;
-    s32 v3;
-    s8 *flag;
+void CMultiPlayQuestSelectLeaderScene::CollectListedQuests() {
+    SaveData *saveData = &gSaveData;
+    s32 questId;
+    BOOL isListed;
+    s8 *slotLoadedFlag;
 
-    mUnk_241c = 0;
-    v1 = mUnk_2418 - 1;
-    if (v1 < 0) {
+    mListedCount = 0;
+    questId = mQuestCount - 1;
+    if (questId < 0) {
         return;
     }
-    flag = &gCommuData.mUnk_126a;
+    slotLoadedFlag = &gCommuData.mUnk_126a;
     do {
-        v3 = 0;
-        if (v1 == 0x18) {
+        isListed = FALSE;
+        if (questId == 0x18) {
             gBackupSlotBuffer.ResetState();
-            v3 = *flag == 1;
-        } else if (gd32c->GetMultiQuestState(v1) != 0) {
-            v3 = 1;
+            isListed = *slotLoadedFlag == 1;
+        } else if (saveData->GetMultiQuestState(questId) != 0) {
+            isListed = TRUE;
         }
-        if (v3 != 0) {
-            mUnk_2414[mUnk_241c] = v1;
-            mUnk_241c++;
+        if (isListed != FALSE) {
+            mListedQuestIds[mListedCount] = questId;
+            mListedCount++;
         }
-        v1--;
-    } while (v1 >= 0);
+        questId--;
+    } while (questId >= 0);
 }

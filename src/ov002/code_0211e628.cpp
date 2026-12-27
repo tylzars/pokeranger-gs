@@ -446,7 +446,7 @@ s32 GetLinkedPokemonBrowserNumberSyscall(void) {
     s32 browserNumber = 0;
     CFieldTargetObject *target = state->mTargetObject;
     if (target) {
-        browserNumber = state->GetBrowserNumber(gFieldContext->mWildPokemonManage->GetActor(target->mUnk_85c));
+        browserNumber = state->GetBrowserNumber(gFieldContext->mWildPokemonManage->GetActor(target->mPlacementValue1));
     }
     return browserNumber;
 }
@@ -456,7 +456,7 @@ s32 StartLinkedPokemonStreamSyscall(void) {
 
     target = gFieldTargetClearState.mTargetObject;
     if (target != NULL) {
-        ((gFieldContext->mWildPokemonManage->GetActor(target->mUnk_85c)))->StartPokemonStream();
+        ((gFieldContext->mWildPokemonManage->GetActor(target->mPlacementValue1)))->StartPokemonStream();
     }
     return 0;
 }

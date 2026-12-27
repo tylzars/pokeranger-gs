@@ -66,7 +66,7 @@ void CFieldTargetObjectSpout::UpdateCycle(CFieldContext *context) {
     switch (state) {
         case 0:
             mapFrames = gSaveData.GetSaveValue_inline()->mMapFrames;
-            if (mapFrames < mUnk_864) {
+            if (mapFrames < mPlacementValue3) {
                 return;
             }
             mCycleStartFrame = mapFrames;
@@ -160,15 +160,15 @@ void CFieldTargetObjectSpout::SetPlacementData(s32 kind, s32 restFrames, s32 spo
 
     CFieldTargetObject::SetPlacementData(kind, restFrames, spoutFrames, startFrame, variant, degrees);
     mCycleStartFrame = 0;
-    mSpoutFrameCount = mUnk_860;
-    mCycleFrameCount = mUnk_85c + mUnk_860;
-    angleDegrees = mUnk_86c;
+    mSpoutFrameCount = mPlacementValue2;
+    mCycleFrameCount = mPlacementValue1 + mPlacementValue2;
+    angleDegrees = mPlacementValue5;
     scaledAngle = angleDegrees << 0x10;
     mAngle = scaledAngle / 0x168;
     sinCosIndex = (u16) -mAngle >> 4 << 1;
     func_02070dfc(&mRotationXX, FX_SinCosTable_[sinCosIndex], FX_SinCosTable_[sinCosIndex + 1]);
-    mHitDelayFrameCount = gSpoutHitDelays[mUnk_868];
-    mDamage = gSpoutDamages[mUnk_868];
+    mHitDelayFrameCount = gSpoutHitDelays[mPlacementValue4];
+    mDamage = gSpoutDamages[mPlacementValue4];
 }
 
 s32 CFieldTargetObjectSpout::SetState(s32 newState, s32 seqArcIndex) {
@@ -185,7 +185,7 @@ void CFieldTargetObjectSpout::AddEffect(s32 duration) {
     s32 y;
 
     EnvEffectParams params;
-    variant = mUnk_868;
+    variant = mPlacementValue4;
     switch (variant) {
         case 0:
             mSeqArcIndex = 0x1e2;
@@ -223,7 +223,7 @@ void CFieldTargetObjectSpout::SyncCycle() {
     u32 cycleFrame;
     u32 spoutFrames;
 
-    startFrame = mUnk_864;
+    startFrame = mPlacementValue3;
     mapFrames = gSaveData.GetSaveValue_inline8()->mMapFrames;
     if (mapFrames > startFrame) {
         cycleFrame = (mapFrames - startFrame) % mCycleFrameCount;

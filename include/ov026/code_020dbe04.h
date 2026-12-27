@@ -7,5 +7,5 @@
 class CMultiPlayQuestSelectLeaderScene;
 class CMultiPlayQuestSelectMemberScene;
 
-void func_ov026_020dc350(CMultiPlayQuestSelectMemberScene *a0);
-void func_ov026_020dc368(struct CommuHost *a0, CMultiPlayQuestSelectMemberScene *a1);
+void StartRetryWait(CMultiPlayQuestSelectMemberScene *scene);
+void GetSelectedCommuHost(struct CommuHost *host, CMultiPlayQuestSelectMemberScene *scene);

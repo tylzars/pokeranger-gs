@@ -77,76 +77,89 @@
 #include "ov026/code_020e12f0.h"
 #include "ov026/code_020e1f38.h"
 
+// CMultiPlayQuestFailureScene::mState
+#define QUEST_FAILURE_STATE_START 0
+#define QUEST_FAILURE_STATE_COUNT 1
+#define QUEST_FAILURE_STATE_SHOW_NEXT 2
+#define QUEST_FAILURE_STATE_WAIT_NEXT 3
+#define QUEST_FAILURE_STATE_FADE_OUT 4
+#define QUEST_FAILURE_STATE_FADE_IN 5
+#define QUEST_FAILURE_STATE_START_ALPHA 6
+#define QUEST_FAILURE_STATE_FADE_ACTORS 7
+#define QUEST_FAILURE_STATE_SHOW_BACK 8
+#define QUEST_FAILURE_STATE_WAIT_BACK 9
+#define QUEST_FAILURE_STATE_NONE 0xb
 CMultiPlayQuestFailureScene::CMultiPlayQuestFailureScene()
-    : CMultiPlayMenuScene(1), mUnk_23c4(0), mUnk_244c(0xb), mUnk_2450(0), mUnk_2454(0), mUnk_2458(0) {
-    mUnk_2500 = 0;
-    mUnk_2504 = 0;
-    mUnk_2508 = 0;
-    MI_CpuFill8(mUnk_24f0, 0, 0x10);
-    MI_CpuFill8(mUnk_245c, 0, 0x10);
-    MI_CpuFill8(mUnk_246c, 0, 0x28);
-    mUnk_246c[0] = 0;
-    mUnk_2470[0] = -0x18;
-    mUnk_2470[1] = -mUnk_2470[0];
-    mUnk_2478[0] = -0x30;
-    mUnk_2478[1] = 0;
-    mUnk_2478[2] = -mUnk_2478[0];
-    mUnk_2484[0] = -0x48;
-    mUnk_2484[1] = -0x18;
-    mUnk_2484[2] = -mUnk_2484[1];
-    mUnk_2484[3] = -mUnk_2484[0];
+    : CMultiPlayMenuScene(1), mSecondMenuManager(NULL), mState(QUEST_FAILURE_STATE_NONE), mStateFrames(0), mQuestId(0),
+      mMemberCount(0) {
+    mActorAlpha = 0;
+    mIsSkippable = FALSE;
+    mAreActorsVisible = FALSE;
+    MI_CpuFill8(mMemberActors, 0, 0x10);
+    MI_CpuFill8(mMemberAids, 0, 0x10);
+    MI_CpuFill8(mOneMemberX, 0, 0x28);
+    mOneMemberX[0] = 0;
+    mTwoMemberX[0] = -0x18;
+    mTwoMemberX[1] = -mTwoMemberX[0];
+    mThreeMemberX[0] = -0x30;
+    mThreeMemberX[1] = 0;
+    mThreeMemberX[2] = -mThreeMemberX[0];
+    mFourMemberX[0] = -0x48;
+    mFourMemberX[1] = -0x18;
+    mFourMemberX[2] = -mFourMemberX[1];
+    mFourMemberX[3] = -mFourMemberX[0];
 }
 
 CMultiPlayQuestFailureScene::~CMultiPlayQuestFailureScene() {}
 
 s32 CMultiPlayQuestFailureScene::Update() {
-    s32 v1;
+    s32 nextSceneId;
 
-    v1 = CMultiPlayMenuScene::Update();
-    mUnk_23c4->Update(0x1000);
-    return v1;
+    nextSceneId = CMultiPlayMenuScene::Update();
+    mSecondMenuManager->Update(0x1000);
+    return nextSceneId;
 }
 
 void CMultiPlayQuestFailureScene::func_v5() {
     CMultiPlayMenuScene::func_v5();
-    mUnk_23c4->NopMenuManager();
+    mSecondMenuManager->NopMenuManager();
 }
 
 void CMultiPlayQuestFailureScene::UpdateAfterVBlank(s32 a1) {
     this->CMultiPlayMenuScene::UpdateAfterVBlank(a1);
-    mUnk_23c4->ArrangeText();
+    mSecondMenuManager->ArrangeText();
 }
 
-void CMultiPlayQuestFailureScene::func_ov026_020dfdc0(s32 a1) {
-    mUnk_2454 = a1;
-    if (a1 < 0) {
-        mUnk_2454 = 1;
+void CMultiPlayQuestFailureScene::SetQuestId(s32 questId) {
+    mQuestId = questId;
+    if (questId < 0) {
+        mQuestId = 1;
     }
 }
 
-void CMultiPlayQuestFailureScene::func_ov026_020dfdd8(s32 a1) {
-    s32 v1;
-    s32 v2;
+void CMultiPlayQuestFailureScene::SetMemberMask(s32 memberMask) {
+    s32 count;
+    s32 aid;
 
-    v1 = 0;
-    for (v2 = 0; v2 < 4; v2++) {
-        if ((a1 & (1 << v2)) != 0) {
-            mUnk_245c[v1] = v2;
-            v1++;
+    count = 0;
+    for (aid = 0; aid < 4; aid++) {
+        if ((memberMask & (1 << aid)) != 0) {
+            mMemberAids[count] = aid;
+            count++;
         }
     }
-    mUnk_2458 = v1;
+    mMemberCount = count;
 }
 
-void CMultiPlayQuestFailureScene::func_ov026_020dfe18(struct PlayerSexes a1) {
-    mUnk_2494.mUnk_00 = a1.mUnk_00;
+void CMultiPlayQuestFailureScene::SetPlayerSexes(struct PlayerSexes playerSexes) {
+    mPlayerSexes.mUnk_00 = playerSexes.mUnk_00;
 }
 
-void CMultiPlayQuestFailureScene::func_ov026_020dfe38(s32 a1) {
-    if (a1 < 0 || a1 >= 0x2710) {
-        a1 = 0;
+void CMultiPlayQuestFailureScene::SetGainedPoints(s32 points) {
+    if (points < 0 || points >= 0x2710) {
+        points = 0;
     }
-    mUnk_23c8.func_ov026_020df85c(a1);
+    mExperience.SetGainedPoints(points);
 }
 
 void CMultiPlayQuestFailureScene::SetGraphicsModes() {
@@ -187,8 +200,8 @@ static inline BOOL func_ov026_020dff28_inline4(u32 a) {
 }
 
 void CMultiPlayQuestFailureScene::LoadMenuResource() {
-    CCommuDataManager *v1;
-    s32 v2;
+    CCommuDataManager *commuDataManager;
+    s32 failReason;
 
     LoadSoundGroup(0xd1);
     mMessages->FindOrLoad(0x10000f6);
@@ -197,133 +210,133 @@ void CMultiPlayQuestFailureScene::LoadMenuResource() {
     mMenuManager.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
     mMenuManager.InitLabelTextBox(1, 1, 1, 0x1000115, -1, -1);
     mMenuManager.InitLabelTextBox(1, 3, 2, 0x1000115, -1, -1);
-    v1 = gCommuDataManager;
-    v2 = gCommuData.mFailReason;
-    if (v2 == 0xa) {
+    commuDataManager = gCommuDataManager;
+    failReason = gCommuData.mFailReason;
+    if (failReason == 0xa) {
         mMenuManager.PrintLabelText(1, 0, mMessages->GetMessage(0x10000ef, 0x1c), 0, 0, 1, 0, 0);
         mMenuManager.PrintLabelText(1, 1, mMessages->GetMessage(0x10000ef, 0x1d), 0, 0, 1, 0, 0);
     } else {
-        if (v2 == 4 || v2 == 9) {
+        if (failReason == 4 || failReason == 9) {
             mMenuManager.PrintLabelText(1, 1, mMessages->GetMessage(0x10000ef, 3), 0, 0, 1, 0, 0);
         } else {
-            s32 v3;
-            char *v4;
-            const char *v5;
-            char b1[40];
+            s32 failedAid;
+            char *playerName;
+            const char *outText;
+            char line[40];
 
-            v3 = v2;
-            if (v2 >= 5 && v2 <= 8) {
-                v3 = v2 - 5;
+            failedAid = failReason;
+            if (failReason >= 5 && failReason <= 8) {
+                failedAid = failReason - 5;
             }
-            v4 = v1->GetPlayerName(v3);
-            v5 = mMessages->GetMessage(0x10000ef, 1);
+            playerName = commuDataManager->GetPlayerName(failedAid);
+            outText = mMessages->GetMessage(0x10000ef, 1);
             switch (gSaveData.GetLanguage()) {
                 case 2:
                 case 4:
                 case 5:
-                    OS_SPrintf(b1, "%s%s%s", v5, " ", v4);
+                    OS_SPrintf(line, "%s%s%s", outText, " ", playerName);
                     break;
                 default:
-                    OS_SPrintf(b1, "%s%s%s", v4, " ", v5);
+                    OS_SPrintf(line, "%s%s%s", playerName, " ", outText);
                     break;
             }
-            mMenuManager.PrintLabelText(1, 0, b1, 0, 0, 1, 0, 0);
+            mMenuManager.PrintLabelText(1, 0, line, 0, 0, 1, 0, 0);
             mMenuManager.PrintLabelText(1, 1, mMessages->GetMessage(0x10000ef, 2), 0, 0, 1, 0, 0);
         }
-        BOOL v6 = func_ov026_020dff28_inline(v2);
-        BOOL v7 = func_ov026_020dff28_inline2(v2);
-        BOOL v8 = func_ov026_020dff28_inline3(v2);
-        BOOL v9 = func_ov026_020dff28_inline4(v2);
-        s32 v10 = -1;
-        if (v6) {
-            v10 = 0x1f;
-        } else if (v7) {
-            v10 = 0x38;
-        } else if (v8) {
-            v10 = 0x51;
-        } else if (v9) {
-            v10 = 0x6a;
+        BOOL isPlayerOut = func_ov026_020dff28_inline(failReason);
+        BOOL isTimeOver = func_ov026_020dff28_inline2(failReason);
+        BOOL isPlayerOutLate = func_ov026_020dff28_inline3(failReason);
+        BOOL isTimeOverLate = func_ov026_020dff28_inline4(failReason);
+        s32 messageBase = -1;
+        if (isPlayerOut) {
+            messageBase = 0x1f;
+        } else if (isTimeOver) {
+            messageBase = 0x38;
+        } else if (isPlayerOutLate) {
+            messageBase = 0x51;
+        } else if (isTimeOverLate) {
+            messageBase = 0x6a;
         }
-        mMenuManager.PrintLabelText(1, 3, mMessages->GetMessage(0x10000ef, v10 + mUnk_2454), 0, 0, 1, 0, 0);
+        mMenuManager.PrintLabelText(1, 3, mMessages->GetMessage(0x10000ef, messageBase + mQuestId), 0, 0, 1, 0, 0);
     }
-    mMenuManager.SetButtonVisible(1, 4, 0);
-    mUnk_23c4 = new MenuManager();
-    mUnk_23c4->Init(1, 0);
-    mUnk_23c8.func_ov026_020ded98(this, mUnk_23c4, 0);
-    mUnk_23c8.func_ov026_020df794(0, 0);
-    func_ov026_020e0d40(0);
-    mUnk_2508 = 0;
+    mMenuManager.SetButtonVisible(1, 4, FALSE);
+    mSecondMenuManager = new MenuManager();
+    mSecondMenuManager->Init(1, 0);
+    mExperience.Init(this, mSecondMenuManager, 0);
+    mExperience.ShowNextButton(FALSE, FALSE);
+    SetState(QUEST_FAILURE_STATE_START);
+    mAreActorsVisible = FALSE;
 }
 
-void CMultiPlayQuestFailureScene::func_ov026_020e0330() {
-    s32 v1;
-    s32 *v2;
+void CMultiPlayQuestFailureScene::LoadMemberScreen() {
+    s32 i;
+    s32 *memberX;
 
     GX_SetVisiblePlane(0x19);
-    if (mUnk_23c4 != NULL) {
-        delete mUnk_23c4;
-        mUnk_23c4 = NULL;
+    if (mSecondMenuManager != NULL) {
+        delete mSecondMenuManager;
+        mSecondMenuManager = NULL;
     }
-    mUnk_23c4 = new MenuManager();
-    mUnk_23c4->Init(1, 0);
-    mUnk_23c4->StartLoadMenu(0, 0x13ad, 0x3000, 0x4000, 0, 1, 0);
-    mUnk_23c4->InitLabelTextBox(0, 1, 0, 0x1000115, -1, -1);
-    mUnk_23c4->SetButtonPriority(0, 0, 1);
-    mUnk_23c4->SetButtonVisible(0, 0, 0);
-    for (v1 = 0; v1 < 4; v1++) {
-        mUnk_23c4->SetButtonPriority(0, v1 + 3, 1);
+    mSecondMenuManager = new MenuManager();
+    mSecondMenuManager->Init(1, 0);
+    mSecondMenuManager->StartLoadMenu(0, 0x13ad, 0x3000, 0x4000, 0, 1, 0);
+    mSecondMenuManager->InitLabelTextBox(0, 1, 0, 0x1000115, -1, -1);
+    mSecondMenuManager->SetButtonPriority(0, 0, 1);
+    mSecondMenuManager->SetButtonVisible(0, 0, FALSE);
+    for (i = 0; i < 4; i++) {
+        mSecondMenuManager->SetButtonPriority(0, i + 3, 1);
     }
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    mUnk_24a4.mPos.mX = 0;
-    mUnk_24a4.mPos.mY = 0;
-    gRenderer.SetCamera(&mUnk_24a4);
-    mUnk_24b8.Init(4);
-    v2 = mUnk_246c;
-    if (mUnk_2458 == 2) {
-        v2 = mUnk_2470;
-    } else if (mUnk_2458 == 3) {
-        v2 = mUnk_2478;
-    } else if (mUnk_2458 == 4) {
-        v2 = mUnk_2484;
+    mCamera.mPos.mX = 0;
+    mCamera.mPos.mY = 0;
+    gRenderer.SetCamera(&mCamera);
+    mActorDataManage.Init(4);
+    memberX = mOneMemberX;
+    if (mMemberCount == 2) {
+        memberX = mTwoMemberX;
+    } else if (mMemberCount == 3) {
+        memberX = mThreeMemberX;
+    } else if (mMemberCount == 4) {
+        memberX = mFourMemberX;
     }
-    for (v1 = 0; v1 < mUnk_2458; v1++) {
-        struct ActorData *v3;
-        s32 v4;
+    for (i = 0; i < mMemberCount; i++) {
+        struct ActorData *actorData;
+        s32 actorX;
 
-        v3 = mUnk_24b8.FindOrLoadData(mUnk_2494.mUnk_00.mUnk_00[mUnk_245c[v1]] == 0 ? 0x6a1 : 0x6ac, 0x40, 0x2c, 0, 0,
-                                      0, 0, 0, 0);
-        mUnk_24f0[v1] = new CActor();
-        mUnk_24f0[v1]->SetData(v3, 0);
-        mUnk_24f0[v1]->SetAnim(0x40, 0);
-        v4 = v2[v1];
-        mUnk_24f0[v1]->SetPositionXY(v4 << 12, 0x10000);
-        mUnk_24f0[v1]->mDrawImp.mPaletteNumber = mUnk_245c[v1];
-        mUnk_23c4->SetButtonVisible(0, v1 + 3, 1);
-        mUnk_23c4->StartComponentMove(0, v1 + 3, v4 + 0x68, 0x66, 1);
+        actorData = mActorDataManage.FindOrLoadData(mPlayerSexes.mUnk_00.mUnk_00[mMemberAids[i]] == 0 ? 0x6a1 : 0x6ac,
+                                                    0x40, 0x2c, 0, 0, 0, 0, 0, 0);
+        mMemberActors[i] = new CActor();
+        mMemberActors[i]->SetData(actorData, 0);
+        mMemberActors[i]->SetAnim(0x40, 0);
+        actorX = memberX[i];
+        mMemberActors[i]->SetPositionXY(actorX << 12, 0x10000);
+        mMemberActors[i]->mDrawImp.mPaletteNumber = mMemberAids[i];
+        mSecondMenuManager->SetButtonVisible(0, i + 3, TRUE);
+        mSecondMenuManager->StartComponentMove(0, i + 3, actorX + 0x68, 0x66, 1);
     }
-    for (v1 = mUnk_2458; v1 < 4; v1++) {
-        mUnk_23c4->SetButtonVisible(0, v1 + 3, 0);
+    for (i = mMemberCount; i < 4; i++) {
+        mSecondMenuManager->SetButtonVisible(0, i + 3, FALSE);
     }
-    mUnk_2508 = 1;
+    mAreActorsVisible = TRUE;
 }
 
 void CMultiPlayQuestFailureScene::ReleaseMenuResource() {
-    s32 v1;
+    s32 i;
 
-    mUnk_24b8.Release();
-    for (v1 = 0; v1 < 4; v1++) {
-        if (mUnk_24f0[v1] != NULL) {
-            delete mUnk_24f0[v1];
-            mUnk_24f0[v1] = NULL;
+    mActorDataManage.Release();
+    for (i = 0; i < 4; i++) {
+        if (mMemberActors[i] != NULL) {
+            delete mMemberActors[i];
+            mMemberActors[i] = NULL;
         }
     }
-    mUnk_23c4->Release();
-    if (mUnk_23c4 != NULL) {
-        delete mUnk_23c4;
-        mUnk_23c4 = NULL;
+    mSecondMenuManager->Release();
+    if (mSecondMenuManager != NULL) {
+        delete mSecondMenuManager;
+        mSecondMenuManager = NULL;
     }
 }
 
@@ -331,87 +344,88 @@ void CMultiPlayQuestFailureScene::UpdateMenu() {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (mUnk_24f0[i]) {
-            mUnk_24f0[i]->Update(1);
+        if (mMemberActors[i]) {
+            mMemberActors[i]->Update(1);
         }
     }
-    if (mUnk_2504 != 0) {
-        CPadKey *v1 = gKeyInput.GetPadKey();
-        CTouchPanel *v2 = gTouchInput.GetTouchPanel();
+    if (mIsSkippable != FALSE) {
+        CPadKey *padKey = gKeyInput.GetPadKey();
+        CTouchPanel *panel = gTouchInput.GetTouchPanel();
 
-        if (v1->func_ov016_020d0b0c_inline(1) || v2->mPressed) {
-            mUnk_23c8.func_ov026_020df208();
-            func_ov026_020e0d40(2);
-            mUnk_2504 = 0;
+        if (padKey->func_ov016_020d0b0c_inline(1) || panel->mPressed) {
+            mExperience.Finish();
+            SetState(QUEST_FAILURE_STATE_SHOW_NEXT);
+            mIsSkippable = FALSE;
         }
     }
-    switch (mUnk_244c) {
-        case 0:
-            mUnk_2504 = 1;
-            func_ov026_020e0d40(1);
+    switch (mState) {
+        case QUEST_FAILURE_STATE_START:
+            mIsSkippable = TRUE;
+            SetState(QUEST_FAILURE_STATE_COUNT);
             break;
-        case 1:
-            if (mUnk_23c8.func_ov026_020df074() != 0) {
-                func_ov026_020e0d40(2);
-                mUnk_2504 = 0;
+        case QUEST_FAILURE_STATE_COUNT:
+            if (mExperience.Update() != FALSE) {
+                SetState(QUEST_FAILURE_STATE_SHOW_NEXT);
+                mIsSkippable = FALSE;
             }
             break;
-        case 2:
-            mUnk_23c8.func_ov026_020df794(1, 0);
-            func_ov026_020e0d40(3);
+        case QUEST_FAILURE_STATE_SHOW_NEXT:
+            mExperience.ShowNextButton(TRUE, FALSE);
+            SetState(QUEST_FAILURE_STATE_WAIT_NEXT);
             break;
-        case 3: {
-            BOOL v3 = FALSE;
+        case QUEST_FAILURE_STATE_WAIT_NEXT: {
+            BOOL isPressed = FALSE;
 
             if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(1)) {
-                mUnk_23c8.func_ov026_020df740();
-                v3 = TRUE;
-            } else if (mUnk_23c8.func_ov026_020df6a0() != 0) {
-                v3 = TRUE;
+                mExperience.PressNextButton();
+                isPressed = TRUE;
+            } else if (mExperience.UpdateTouchInput() != FALSE) {
+                isPressed = TRUE;
             }
-            if (v3) {
+            if (isPressed) {
                 gScreenFaders.StartFadeOut(0, 0x1e, 1);
-                func_ov026_020e0d40(4);
+                SetState(QUEST_FAILURE_STATE_FADE_OUT);
             }
             break;
         }
-        case 4:
-            if (gScreenFaders.IsFading(0) == 0) {
-                mUnk_23c8.func_ov026_020defc4();
-                func_ov026_020e0330();
+        case QUEST_FAILURE_STATE_FADE_OUT:
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                mExperience.Release();
+                LoadMemberScreen();
                 gScreenFaders.StartFadeIn(0, 0x1e, 1);
-                func_ov026_020e0d40(5);
+                SetState(QUEST_FAILURE_STATE_FADE_IN);
             }
             break;
-        case 5:
-            if (gScreenFaders.IsFading(0) == 0) {
-                func_ov026_020e0d40(6);
+        case QUEST_FAILURE_STATE_FADE_IN:
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                SetState(QUEST_FAILURE_STATE_START_ALPHA);
             }
             break;
-        case 6:
-            mUnk_2500 = 0;
+        case QUEST_FAILURE_STATE_START_ALPHA:
+            mActorAlpha = 0;
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0x18, 0, 0);
-            func_ov026_020e0d40(7);
+            SetState(QUEST_FAILURE_STATE_FADE_ACTORS);
             break;
-        case 7:
-            if (mUnk_2450 >= 0x78) {
-                mUnk_2500 = 0x1f;
-                func_ov026_020e0d40(8);
+        case QUEST_FAILURE_STATE_FADE_ACTORS:
+            if (mStateFrames >= 0x78) {
+                mActorAlpha = 0x1f;
+                SetState(QUEST_FAILURE_STATE_SHOW_BACK);
             } else {
-                mUnk_2500 = mUnk_2450 * 0x1f / 0x78;
-                mUnk_2450++;
+                mActorAlpha = mStateFrames * 0x1f / 0x78;
+                mStateFrames++;
             }
             break;
-        case 8:
-            mUnk_23c4->SetButtonVisible(0, 0, 1);
-            mUnk_23c4->PrintLabelText(0, 1, mMessages->GetMessage(0x10000f6, 7), 0x38, 0, 1, 1, 0);
-            func_ov026_020e0d40(9);
+        case QUEST_FAILURE_STATE_SHOW_BACK:
+            mSecondMenuManager->SetButtonVisible(0, 0, TRUE);
+            mSecondMenuManager->PrintLabelText(0, 1, mMessages->GetMessage(0x10000f6, 7), 0x38, 0, 1, 1, 0);
+            SetState(QUEST_FAILURE_STATE_WAIT_BACK);
             break;
-        case 9:
-            if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(1) || mUnk_23c4->GetPressedButtonId(1) == 0) {
+        case QUEST_FAILURE_STATE_WAIT_BACK:
+            if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(1) ||
+                mSecondMenuManager->GetPressedButtonId(1) == 0) {
                 StartSeqArc(0x16f);
-                mUnk_23c4->SetButtonAnimation(0, 0, 1);
-                mUnk_23c4->SetComponentPosition(0, 1, 0x48, 0xaa);
+                mSecondMenuManager->SetButtonAnimation(0, 0, 1);
+                mSecondMenuManager->SetComponentPosition(0, 1, 0x48, 0xaa);
                 RequestScene(-3);
             }
             break;
@@ -420,25 +434,25 @@ void CMultiPlayQuestFailureScene::UpdateMenu() {
 
 void CMultiPlayQuestFailureScene::Draw() {
     CMultiPlayMenuScene::Draw();
-    mUnk_23c4->Draw();
-    if (mUnk_2508 == 0) {
+    mSecondMenuManager->Draw();
+    if (mAreActorsVisible == FALSE) {
         return;
     }
     G3X_Reset();
-    class CRenderer *v1 = &gRenderer;
-    v1->Reset();
-    v1->SetupMatrices();
+    class CRenderer *renderer = &gRenderer;
+    renderer->Reset();
+    renderer->SetupMatrices();
     for (s32 i = 0; i < 4; i++) {
-        if (mUnk_24f0[i]) {
-            mUnk_24f0[i]->mAlpha = mUnk_2500;
-            mUnk_24f0[i]->Draw();
+        if (mMemberActors[i]) {
+            mMemberActors[i]->mAlpha = mActorAlpha;
+            mMemberActors[i]->Draw();
         }
     }
-    v1->Draw();
+    renderer->Draw();
     reg_G3_SWAP_BUFFERS = 1;
 }
 
-void CMultiPlayQuestFailureScene::func_ov026_020e0d40(s32 a1) {
-    mUnk_244c = a1;
-    mUnk_2450 = 0;
+void CMultiPlayQuestFailureScene::SetState(s32 state) {
+    mState = state;
+    mStateFrames = 0;
 }

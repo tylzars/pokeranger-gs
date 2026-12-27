@@ -53,7 +53,7 @@ void CFieldTargetObjectSplinterFloor::UpdateCycle(CFieldContext *context) {
     switch (state) {
         case 0:
             mapFrames = gSaveData.GetSaveValue_inline()->mMapFrames;
-            if (mapFrames < mUnk_864) {
+            if (mapFrames < mPlacementValue3) {
                 return;
             }
             mCycleStartFrame = mapFrames;
@@ -118,8 +118,8 @@ BOOL CFieldTargetObjectSplinterFloor::CheckPlayerHit(CFieldContext *context) {
 void CFieldTargetObjectSplinterFloor::SetPlacementData(s32 kind, s32 restFrames, s32 hurtFrames, u16 startFrame,
                                                        u16 value4, u16 value5) {
     CFieldTargetObject::SetPlacementData(kind, restFrames, hurtFrames, startFrame, value4, value5);
-    mHurtFrameCount = mUnk_860;
-    mCycleFrameCount = mUnk_85c + mUnk_860;
+    mHurtFrameCount = mPlacementValue2;
+    mCycleFrameCount = mPlacementValue1 + mPlacementValue2;
 }
 
 s32 CFieldTargetObjectSplinterFloor::ResetState(s32 seqArcIndex) {
@@ -132,7 +132,7 @@ void CFieldTargetObjectSplinterFloor::JumpToOn() {
 
 s32 CFieldTargetObjectSplinterFloor::SyncCycle() {
     u32 startFrame, mapFrames, cycleFrame;
-    startFrame = mUnk_864;
+    startFrame = mPlacementValue3;
     mapFrames = gSaveData.GetSaveValue_inline8()->mMapFrames;
     if (mapFrames > startFrame) {
         cycleFrame = (mapFrames - startFrame) % mCycleFrameCount;

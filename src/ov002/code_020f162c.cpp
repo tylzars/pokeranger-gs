@@ -70,7 +70,7 @@ void CFieldTargetObjectClumbleFloor::UpdateLocally(CFieldContext *context, CComm
             }
             standFrames = mStandFrames + frames;
             mStandFrames = standFrames;
-            collapseFrames = mUnk_85c;
+            collapseFrames = mPlacementValue1;
             if (standFrames > collapseFrames) {
                 TurnOff(-1);
                 fieldContext->SetScriptFunction("sFallCrumbledFloor", FALSE, 0);

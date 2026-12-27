@@ -88,8 +88,14 @@
 #include "code_0206ac44.h"
 #include "main/code_02060010.h"
 
-CMultiPlayQuestSelectMemberScene::CMultiPlayQuestSelectMemberScene() : mUnk_2414(0), mUnk_2418(0), mUnk_241c(4) {
-    mUnk_266c = 0;
+// CMultiPlayQuestSelectMemberScene::mViewKind
+#define MEMBER_SELECT_VIEW_NO_HOSTS 0
+#define MEMBER_SELECT_VIEW_HOST_LIST 1
+#define MEMBER_SELECT_VIEW_RETRY_WAIT 2
+#define MEMBER_SELECT_VIEW_NONE 4
+CMultiPlayQuestSelectMemberScene::CMultiPlayQuestSelectMemberScene()
+    : mIsRetryWaiting(FALSE), mRetryWaitFrames(0), mViewKind(MEMBER_SELECT_VIEW_NONE) {
+    mSelectedRow = 0;
 }
 
 CMultiPlayQuestSelectMemberScene::~CMultiPlayQuestSelectMemberScene() {}
@@ -101,204 +107,205 @@ void CMultiPlayQuestSelectMemberScene::SetVisiblePlanes() {
 
 void CMultiPlayQuestSelectMemberScene::LoadMenuResource() {
     CMultiPlayQuestSelectScene::LoadMenuResource();
-    if (mUnk_2414 == 0) {
+    if (mIsRetryWaiting == FALSE) {
         return;
     }
-    func_ov026_020dc6d0(2);
+    SetView(MEMBER_SELECT_VIEW_RETRY_WAIT);
 }
 
 void CMultiPlayQuestSelectMemberScene::UpdateMenu() {
-    s32 v1;
+    s32 frames;
 
-    if (IsSeqPlaying(0x32) == 0) {
+    if (IsSeqPlaying(0x32) == FALSE) {
         StartSeqIfStopped(0x33, 0x32);
     }
-    if (mUnk_2414 != 0) {
-        v1 = mUnk_2418;
-        if (v1 < 0x12c) {
-            mUnk_2418 = v1 + 1;
+    if (mIsRetryWaiting != FALSE) {
+        frames = mRetryWaitFrames;
+        if (frames < 0x12c) {
+            mRetryWaitFrames = frames + 1;
             return;
         }
-        mUnk_2414 = 0;
-        func_ov026_020dcaec();
+        mIsRetryWaiting = FALSE;
+        RefreshHostList();
         return;
     }
     CMultiPlayQuestSelectScene::UpdateMenu();
 }
 
-void func_ov026_020dc350(CMultiPlayQuestSelectMemberScene *a0) {
-    a0->mUnk_2414 = 1;
-    a0->mUnk_2418 = 0;
+void StartRetryWait(CMultiPlayQuestSelectMemberScene *scene) {
+    scene->mIsRetryWaiting = TRUE;
+    scene->mRetryWaitFrames = 0;
 }
 
-void func_ov026_020dc368(CommuHost *a0, CMultiPlayQuestSelectMemberScene *a1) {
-    ConstructCommuHost(a0);
-    if (GetCommuHostCount(a1->mUnk_2420) <= 0) {
+void GetSelectedCommuHost(CommuHost *host, CMultiPlayQuestSelectMemberScene *scene) {
+    ConstructCommuHost(host);
+    if (GetCommuHostCount(scene->mHosts) <= 0) {
         return;
     }
-    CopyCommuHost(a0, GetCommuHost(a1->mUnk_2420, a1->mUnk_23c8));
+    CopyCommuHost(host, GetCommuHost(scene->mHosts, scene->mSelectedIndex));
 }
 
-void CMultiPlayQuestSelectMemberScene::func_ov026_020dc3b0(struct CommuHost *a1) {
-    if (IsSceneChangeRequested() != 0) {
+void CMultiPlayQuestSelectMemberScene::UpdateHostList(struct CommuHost *hosts) {
+    if (IsSceneChangeRequested() != FALSE) {
         return;
     }
     if (IsMenuScreenMoving(this) != FALSE) {
         return;
     }
-    if (a1 == 0) {
+    if (hosts == NULL) {
         return;
     }
-    ClearCommuHost(&mUnk_2642);
-    if (GetCommuHostCount(mUnk_2420) > 0) {
-        CopyCommuHost(&mUnk_2642, GetCommuHost(mUnk_2420, mUnk_23c8));
-        mUnk_266c = mMenuManager.GetListRow();
+    ClearCommuHost(&mSelectedHost);
+    if (GetCommuHostCount(mHosts) > 0) {
+        CopyCommuHost(&mSelectedHost, GetCommuHost(mHosts, mSelectedIndex));
+        mSelectedRow = mMenuManager.GetListRow();
     }
-    if (SyncCommuHostList(mUnk_2420, a1) == FALSE) {
+    if (SyncCommuHostList(mHosts, hosts) == FALSE) {
         return;
     }
-    func_ov026_020dcaec();
+    RefreshHostList();
 }
 
-void CMultiPlayQuestSelectMemberScene::func_v29() {
+void CMultiPlayQuestSelectMemberScene::InitList() {
     mMenuManager.CreateScrollList(7, 0, 0x100, 0x10, 0x28, 0xd0, 0x70, 7, 9, 8, 6, 3);
     mMenuManager.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
-    func_ov026_020dcaec();
+    RefreshHostList();
 }
 
-void CMultiPlayQuestSelectMemberScene::func_v30() {
-    mMenuManager.SetButtonVisible(0, 2, 0);
-    mMenuManager.SetButtonVisible(1, 0x16, 1);
+void CMultiPlayQuestSelectMemberScene::InitButtons() {
+    mMenuManager.SetButtonVisible(0, 2, FALSE);
+    mMenuManager.SetButtonVisible(1, 0x16, TRUE);
     SetLinkLevelButton(1, 0x16, LINK_LEVEL_SOURCE_COMMU);
 }
 
-void CMultiPlayQuestSelectMemberScene::func_v31() {}
+void CMultiPlayQuestSelectMemberScene::PrintModeLabels() {}
 
-void CMultiPlayQuestSelectMemberScene::func_v32(s32 a1, s32 a2) {
-    struct CommuHost *v1;
-    char sp14[56];
+void CMultiPlayQuestSelectMemberScene::PrintListRow(s32 row, s32 index) {
+    struct CommuHost *host;
+    char nameText[56];
 
-    mMenuManager.ClearLabelArea(0, 0xa, 0, 0, a1 << 4, 0xb0, 0x10);
-    if (a2 < GetCommuHostCount(mUnk_2420)) {
-        v1 = GetCommuHost(mUnk_2420, a2);
-        func_ov026_020dbc54(GetMultiQuestKind(v1->mQuestId), a1);
-        OS_SPrintf(sp14, "%s", v1->mName);
-        mMenuManager.PrintLabelText(0, 0xa, sp14, 3, (a1 << 4) + 1, 1, 0, 0);
+    mMenuManager.ClearLabelArea(0, 0xa, 0, 0, row << 4, 0xb0, 0x10);
+    if (index < GetCommuHostCount(mHosts)) {
+        host = GetCommuHost(mHosts, index);
+        QueueQuestKindIcon(GetMultiQuestKind(host->mQuestId), row);
+        OS_SPrintf(nameText, "%s", host->mName);
+        mMenuManager.PrintLabelText(0, 0xa, nameText, 3, (row << 4) + 1, 1, 0, 0);
         return;
     }
-    func_ov026_020dbc54(8, a1);
+    QueueQuestKindIcon(8, row);
 }
 
-void CMultiPlayQuestSelectMemberScene::func_v33() {
-    if (GetCommuHostCount(mUnk_2420) <= 0) {
+void CMultiPlayQuestSelectMemberScene::ShowSelectedQuestDetails() {
+    if (GetCommuHostCount(mHosts) <= 0) {
         return;
     }
-    func_ov026_020db858(GetCommuHost(mUnk_2420, mUnk_23c8)->mQuestId);
+    ShowQuestDetails(GetCommuHost(mHosts, mSelectedIndex)->mQuestId);
 }
 
-void CMultiPlayQuestSelectMemberScene::func_v36() {
-    const char *v1;
-    CCommuDataManager *v2;
-    struct CommuHost b0;
+void CMultiPlayQuestSelectMemberScene::SetQuestMessageText() {
+    const char *questName;
+    CCommuDataManager *commuDataManager;
+    struct CommuHost host;
 
-    func_ov026_020dc368(&b0, this);
-    v1 = mMessages->GetMessage(0x10000f4, b0.mQuestId);
-    v2 = gCommuDataManager;
-    if (v2 == 0) {
+    GetSelectedCommuHost(&host, this);
+    questName = mMessages->GetMessage(0x10000f4, host.mQuestId);
+    commuDataManager = gCommuDataManager;
+    if (commuDataManager == NULL) {
         return;
     }
-    v2->SetMessageText((s8 *) v1);
+    commuDataManager->SetMessageText((s8 *) questName);
 }
 
-s32 CMultiPlayQuestSelectMemberScene::func_v34() {
-    return 0;
+BOOL CMultiPlayQuestSelectMemberScene::UpdateTouchInput() {
+    return FALSE;
 }
 
-void CMultiPlayQuestSelectMemberScene::func_ov026_020dc6d0(s32 a1) {
-    if (a1 == mUnk_241c) {
+void CMultiPlayQuestSelectMemberScene::SetView(s32 viewKind) {
+    if (viewKind == mViewKind) {
         return;
     }
-    mUnk_241c = a1;
+    mViewKind = viewKind;
     mMenuManager.ClearLabel(0, 4, 0);
     mMenuManager.ClearLabel(0, 0xb, 0);
-    switch (mUnk_241c) {
-        case 1:
+    switch (mViewKind) {
+        case MEMBER_SELECT_VIEW_HOST_LIST:
             GX_SetVisiblePlane(0x1d);
-            mMenuManager.SetScrollListEnabled(1);
+            mMenuManager.SetScrollListEnabled(TRUE);
             mMenuManager.PrintLabelText(0, 4, mMessages->GetMessage(0x10000f3, 7), 0x34, 0, 3, 1, 0);
             mMenuManager.PrintLabelText(0, 5, mMessages->GetMessage(0x10000f3, 8), 0x48, 0, 1, 1, 0);
-            mMenuManager.SetButtonVisible(0, 0, 1);
-            mMenuManager.SetButtonVisible(0, 1, 1);
-            mMenuManager.SetButtonVisible(0, 7, 1);
-            mMenuManager.SetButtonVisible(0, 8, 1);
-            mMenuManager.SetButtonVisible(0, 9, 1);
-            mMenuManager.SetButtonVisible(0, 6, 1);
+            mMenuManager.SetButtonVisible(0, 0, TRUE);
+            mMenuManager.SetButtonVisible(0, 1, TRUE);
+            mMenuManager.SetButtonVisible(0, 7, TRUE);
+            mMenuManager.SetButtonVisible(0, 8, TRUE);
+            mMenuManager.SetButtonVisible(0, 9, TRUE);
+            mMenuManager.SetButtonVisible(0, 6, TRUE);
             break;
-        case 0:
+        case MEMBER_SELECT_VIEW_NO_HOSTS:
             GX_SetVisiblePlane(0x14);
-            mMenuManager.SetScrollListEnabled(0);
+            mMenuManager.SetScrollListEnabled(FALSE);
             mMenuManager.PrintLabelText(0, 4, mMessages->GetMessage(0x10000f3, 9), 0x34, 0, 3, 1, 0);
             mMenuManager.PrintLabelText(0, 0xb, mMessages->GetMessage(0x10000f3, 0xa), 0, 0, 1, 0, 0);
             mMenuManager.ClearLabel(0, 5, 0);
-            mMenuManager.SetButtonVisible(0, 0, 1);
-            mMenuManager.SetButtonVisible(0, 1, 0);
-            mMenuManager.SetButtonVisible(0, 7, 0);
-            mMenuManager.SetButtonVisible(0, 8, 0);
-            mMenuManager.SetButtonVisible(0, 9, 0);
-            mMenuManager.SetButtonVisible(0, 6, 0);
+            mMenuManager.SetButtonVisible(0, 0, TRUE);
+            mMenuManager.SetButtonVisible(0, 1, FALSE);
+            mMenuManager.SetButtonVisible(0, 7, FALSE);
+            mMenuManager.SetButtonVisible(0, 8, FALSE);
+            mMenuManager.SetButtonVisible(0, 9, FALSE);
+            mMenuManager.SetButtonVisible(0, 6, FALSE);
             break;
-        case 2:
+        case MEMBER_SELECT_VIEW_RETRY_WAIT:
             GX_SetVisiblePlane(0x14);
-            mMenuManager.SetScrollListEnabled(0);
+            mMenuManager.SetScrollListEnabled(FALSE);
             mMenuManager.PrintLabelText(0, 4, mMessages->GetMessage(0x10000f3, 0xc), 0x34, 0, 3, 1, 0);
             mMenuManager.PrintLabelText(0, 0xb, mMessages->GetMessage(0x10000f3, 0xd), 0, 0, 1, 0, 0);
             mMenuManager.ClearLabel(0, 5, 0);
-            mMenuManager.SetButtonVisible(0, 0, 0);
-            mMenuManager.SetButtonVisible(0, 1, 0);
-            mMenuManager.SetButtonVisible(0, 7, 0);
-            mMenuManager.SetButtonVisible(0, 8, 0);
-            mMenuManager.SetButtonVisible(0, 9, 0);
-            mMenuManager.SetButtonVisible(0, 6, 0);
+            mMenuManager.SetButtonVisible(0, 0, FALSE);
+            mMenuManager.SetButtonVisible(0, 1, FALSE);
+            mMenuManager.SetButtonVisible(0, 7, FALSE);
+            mMenuManager.SetButtonVisible(0, 8, FALSE);
+            mMenuManager.SetButtonVisible(0, 9, FALSE);
+            mMenuManager.SetButtonVisible(0, 6, FALSE);
             break;
     }
 }
 
-static inline s32 func_ov026_020dcaec_inline(s32 a0) {
+static inline s32 RefreshHostList_inline(s32 a0) {
     return a0 <= 0;
 }
 
-void CMultiPlayQuestSelectMemberScene::func_ov026_020dcaec() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CMultiPlayQuestSelectMemberScene::RefreshHostList() {
+    s32 scroll;
+    s32 row;
+    s32 hostCount;
+    s32 hostIndex;
     s32 i;
 
-    if (mUnk_2414 != 0) {
+    if (mIsRetryWaiting != FALSE) {
         return;
     }
-    v1 = 0;
-    v2 = v1;
-    v3 = GetCommuHostCount(mUnk_2420);
-    if (func_ov026_020dcaec_inline(v3)) {
-        func_ov026_020dc6d0(0);
-        func_ov026_020dbaac();
+    scroll = 0;
+    row = scroll;
+    hostCount = GetCommuHostCount(mHosts);
+    if (RefreshHostList_inline(hostCount)) {
+        SetView(MEMBER_SELECT_VIEW_NO_HOSTS);
+        ClearQuestDetails();
     } else {
-        func_ov026_020dc6d0(1);
-        if (IsCommuHostUsed(&mUnk_2642) != FALSE && (v4 = FindCommuHostIndex(mUnk_2420, &mUnk_2642)) != -1) {
-            v2 = mUnk_266c;
-            if (v2 <= v4 && v3 > 7) {
-                v1 = v4 - v2;
+        SetView(MEMBER_SELECT_VIEW_HOST_LIST);
+        if (IsCommuHostUsed(&mSelectedHost) != FALSE &&
+            (hostIndex = FindCommuHostIndex(mHosts, &mSelectedHost)) != -1) {
+            row = mSelectedRow;
+            if (row <= hostIndex && hostCount > 7) {
+                scroll = hostIndex - row;
             } else {
-                v2 = v4;
-                v1 = 0;
+                row = hostIndex;
+                scroll = 0;
             }
         }
-        mUnk_23cc = 1;
+        mNeedsDetailsRedraw = TRUE;
     }
-    mMenuManager.ResetScrollList(v3);
-    for (i = v1; i < 7; i++) {
-        func_v32(i, i);
+    mMenuManager.ResetScrollList(hostCount);
+    for (i = scroll; i < 7; i++) {
+        PrintListRow(i, i);
     }
-    mMenuManager.SetListScrollAndRow(v1, v2);
+    mMenuManager.SetListScrollAndRow(scroll, row);
 }

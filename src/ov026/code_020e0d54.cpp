@@ -121,7 +121,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e0f3c(s32 a1, s32 a2) {
         }
     }
     mUnk_23c8 = v1;
-    mUnk_2484.func_ov026_020de3ac(a2);
+    mUnk_2484.SetOwnAid(a2);
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e0f8c(struct PlayerSexes a1) {
@@ -165,11 +165,11 @@ void CMultiPlayQuestResultScene::func_ov026_020e101c(s32 a1) {
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e1034(s32 a1) {
-    mUnk_2484.func_ov026_020de398(a1);
+    mUnk_2484.SetFinalPokemonId(a1);
 }
 
 void func_ov026_020e1048(CMultiPlayQuestResultScene *a0, struct Unkov026_020de35cX a1) {
-    a0->mUnk_2484.func_ov026_020de35c(a1);
+    a0->mUnk_2484.SetCatches(a1);
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e10a4(s32 a1) {
@@ -177,7 +177,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e10a4(s32 a1) {
     if (a1 < 0 || a1 >= 0x2710) {
         mUnk_23f0 = 0;
     }
-    mUnk_253c.func_ov026_020df85c(mUnk_23f0);
+    mUnk_253c.SetGainedPoints(mUnk_23f0);
 }
 
 void CMultiPlayQuestResultScene::SetSubBgControls() {
@@ -261,7 +261,7 @@ void CMultiPlayQuestResultScene::LoadMenuResource() {
     a0->mMessages->FindOrLoad(0x10000f5);
     a0->mMessages->FindOrLoad(0x10000f6);
     a0->mMenuManager.StartLoadMenu(0, GetMultiQuestKind(a0->mUnk_23e4) + 0x138d, 0x4500, 0x4800, 0, 1, 0);
-    a0->mUnk_253c.func_ov026_020ded98(a0, a0->mUnk_23c4, 1);
+    a0->mUnk_253c.Init(a0, a0->mUnk_23c4, 1);
     a0->func_ov026_020e1730();
     func_ov026_020e1d1c(a0);
     func_ov026_020e1dcc(a0);
@@ -273,7 +273,7 @@ void CMultiPlayQuestResultScene::LoadMenuResource() {
     v4 = new CAnimatedTimeCounter(&a0->mMenuManager, 0, 0xc, 0xd, 0, 0xf, 0x10, 0, a0->mUnk_23dc, 0x3c);
     a0->mUnk_25d0 = v4;
     a0->mMenuManager.SetButtonVisible(0, 0, 0);
-    a0->mUnk_253c.func_ov026_020df794(0, 1);
+    a0->mUnk_253c.ShowNextButton(0, 1);
     a0->mMenuManager.SetButtonVisible(0, 0xe, 0);
     a0->mUnk_25c8->SetVisible(0);
     a0->mUnk_25cc->SetVisible(0);
@@ -316,8 +316,8 @@ void CMultiPlayQuestResultScene::ReleaseMenuResource() {
         delete mUnk_242c;
         mUnk_242c = NULL;
     }
-    mUnk_2484.func_ov026_020de358();
-    mUnk_253c.func_ov026_020defc4();
+    mUnk_2484.NopCaptureInfo();
+    mUnk_253c.Release();
     mUnk_23c4->Release();
     if (mUnk_23c4 != NULL) {
         delete mUnk_23c4;
@@ -461,7 +461,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             func_ov026_020e1f38_inline2(this)->ClearLabel(0, 7, 0);
             func_ov026_020e1f38_inline2(this)->ClearLabel(0, 8, 0);
             func_ov026_020e1f38_inline2(this)->SetButtonVisible(0, 14, 0);
-            mUnk_253c.func_ov026_020df284();
+            mUnk_253c.Reset();
             mUnk_25c8->Reset();
             mUnk_25c8->SetVisible(0);
             mUnk_25cc->Reset();
@@ -471,7 +471,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             func_ov026_020e1f38_inline2(this)->SetButtonPriority(0, 0, 1);
             func_ov026_020e1f38_inline2(this)->SetButtonVisible(0, 0, 0);
             GX_SetVisiblePlane(0x1d);
-            mUnk_253c.func_ov026_020df794(0, 1);
+            mUnk_253c.ShowNextButton(0, 1);
             mUnk_25d4->Reset();
             func_ov026_020e1cc4(4, 0, 0);
             break;
@@ -578,21 +578,21 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             func_ov026_020e1cc4(7, 1, 30);
             break;
         case 16:
-            if (mUnk_253c.func_ov026_020df074()) {
+            if (mUnk_253c.Update()) {
                 func_ov026_020e1cc4(17, 0, 0);
             }
             break;
         case 17:
-            mUnk_253c.func_ov026_020df794(1, 1);
+            mUnk_253c.ShowNextButton(1, 1);
             func_ov026_020e1cc4(18, 0, 0);
             break;
         case 18: {
             BOOL a = FALSE;
             CPadKey *b = gKeyInput.GetPadKey();
-            if (mUnk_253c.func_ov026_020df6a0()) {
+            if (mUnk_253c.UpdateTouchInput()) {
                 a = TRUE;
             } else if (func_ov026_020e1f38_inline(b, 1)) {
-                mUnk_253c.func_ov026_020df740();
+                mUnk_253c.PressNextButton();
                 a = TRUE;
             }
             if (a) {
@@ -607,14 +607,14 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             func_ov026_020e2a84();
             func_ov026_020e2aec();
             func_ov026_020e2b54();
-            mUnk_253c.func_ov026_020df794(1, 1);
+            mUnk_253c.ShowNextButton(1, 1);
             mUnk_25c8->Finish();
             mUnk_25cc->Finish();
             mUnk_25d0->Finish();
             if (mUnk_25d4 != NULL) {
                 mUnk_25d4->Finish();
             }
-            mUnk_253c.func_ov026_020df208();
+            mUnk_253c.Finish();
             func_ov026_020e1cc4(18, 0, 0);
             break;
         case 20:
@@ -625,9 +625,9 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
                 }
                 mUnk_23c4 = new MenuManager();
                 mUnk_23c4->Init(1, 0);
-                mUnk_253c.func_ov026_020defc4();
-                mUnk_2484.func_ov026_020de274(mUnk_23c4, mUnk_23ec == 5 || mUnk_23ec == 6);
-                mUnk_2484.func_ov026_020dec38(1, func_ov026_020e2b70());
+                mUnk_253c.Release();
+                mUnk_2484.Init(mUnk_23c4, mUnk_23ec == 5 || mUnk_23ec == 6);
+                mUnk_2484.ShowNextButton(1, func_ov026_020e2b70());
                 gScreenFaders.StartFadeIn(1, 30, 1);
                 func_ov026_020e1cc4(21, 0, 0);
             }
@@ -640,9 +640,9 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
         case 22: {
             BOOL a = FALSE;
             if (func_ov026_020e1f38_inline(gKeyInput.GetPadKey(), 1)) {
-                mUnk_2484.func_ov026_020debf0();
+                mUnk_2484.PressNextButton();
                 a = TRUE;
-            } else if (mUnk_2484.func_ov026_020deb50()) {
+            } else if (mUnk_2484.UpdateTouchInput()) {
                 a = TRUE;
             }
             if (a) {
@@ -726,7 +726,7 @@ s32 CMultiPlayQuestResultScene::func_ov026_020e2b70() {
     CCommuDataManager *v1;
 
     v1 = (*&gCommuDataManager);
-    if (mUnk_23c8 > 1 && mUnk_2484.func_ov026_020de3b4() != 0 && v1 && gCommuData.mExitKind == 0) {
+    if (mUnk_23c8 > 1 && mUnk_2484.HasCatches() != FALSE && v1 && gCommuData.mExitKind == 0) {
         return 1;
     }
     return 0;
