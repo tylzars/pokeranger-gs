@@ -1876,7 +1876,7 @@ void CPokemonSkill::func_02056440(struct UnkU8x2 *a1) {
     v1->func_v19((struct Unk02010a20T *) a1);
 }
 
-void CPokemonSkill::func_0205646c(s32 a1) {
+void CPokemonSkill::func_0205646c(UnkU8x2 *a1) {
     CActorEffectPokemonSkill *v1;
     CActorEffectPokemonSkill *v2;
 
@@ -1918,7 +1918,7 @@ void CPokemonSkill::func_020564c0(struct UnkU8x2 *a1) {
     } while (v1 < 8);
 }
 
-void CPokemonSkill::func_0205651c(s32 a1) {
+void CPokemonSkill::func_0205651c(UnkU8x2 *a1) {
     struct Unk020564c0E *v1;
     struct Unk02056f20B *v4;
     s32 v2;

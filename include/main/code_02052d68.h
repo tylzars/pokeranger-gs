@@ -121,14 +121,14 @@ public:
     void func_020532f0();
     void func_02055e5c(struct UnkS32x4 *a1);
     void func_02056440(struct UnkU8x2 *a1);
-    void func_0205646c(s32 a1);
+    void func_0205646c(struct UnkU8x2 *a1);
     void func_020564c0(struct UnkU8x2 *a1);
     void func_02054e98(s32 a1);
     void func_02054fe4(s32 a1, s32 a2, s32 a3, s32 a4);
     Unk02055da8C *func_02055830(s32 a1, s32 a2, u16 a3, s32 a4, s32 a5, u16 a6);
     void func_020559c0(s32 a1, s16 a2);
     void func_02055b04(s32 a1, s32 a2, s32 a3, s32 a4, u16 a5, u16 a6);
-    void func_0205651c(s32 a1);
+    void func_0205651c(struct UnkU8x2 *a1);
     s32 func_020560d4(Unk020031ac *a1);
     s32 func_02055f40(Unk020031ac *a1);
     void func_02054710(void *a1, void *a2);
