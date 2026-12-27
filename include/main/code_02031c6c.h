@@ -32,7 +32,7 @@ struct ZeroVector {
 #define GIMICK_STORM_STATE_DONE 4
 class CEnvEffectGimickStorm : public CEnvEffectBase {
 public:
-    void InitParticles(s32 a1);
+    void InitParticles(s32 unused);
     CEnvEffectGimickStorm();
     virtual ~CEnvEffectGimickStorm();
     virtual s32 SetupDraw(s32 depth, struct Vec2 *camera);

@@ -293,9 +293,9 @@ void CFieldScene::LoadResource() {
         saveData->ResetMapState();
         mContext->mMapEventScript.RunEnter();
         gSaveData.GetBlock()->mHasMapState = TRUE;
-        for (s32 index = 0; index < 4; index++) {
-            for (s32 r = 0; r < saveData->GetPartyCount(index); r++) {
-                u32 objectId = saveData->GetPartyObjectId(r, index);
+        for (s32 party = 0; party < 4; party++) {
+            for (s32 memberIndex = 0; memberIndex < saveData->GetPartyCount(party); memberIndex++) {
+                u32 objectId = saveData->GetPartyObjectId(memberIndex, party);
                 if (((objectId >> 16) & 0xfff) == gSaveData.GetBlock()->mMapId) {
                     gSaveData.GetBlock()->mDisabledWildPokemonBits |= 1 << (objectId & 0xffff);
                 }

@@ -120,7 +120,7 @@ public:
     virtual s32 GetStringWidth(s32 fontId, void *text) = 0;
     virtual void ClearBox(s32 index, s32 color) = 0;
     virtual void ClearBoxArea(s32 index, s32 color, s32 left, s32 top, s32 width, s32 height) = 0;
-    virtual s32 func_v9(s32 a1) = 0;
+    virtual s32 func_v9(s32 unused) = 0;
     virtual void ArrangeBox(s32 index) = 0;
     virtual void SetInsertId(s32 slot, s32 insertId) = 0;
 };
@@ -136,7 +136,7 @@ public:
     virtual s32 GetStringWidth(s32 fontId, void *text);
     virtual void ClearBox(s32 index, s32 color);
     virtual void ClearBoxArea(s32 index, s32 color, s32 left, s32 top, s32 width, s32 height);
-    virtual s32 func_v9(s32 a1);
+    virtual s32 func_v9(s32 unused);
     virtual void ArrangeBox(s32 index);
     virtual void SetInsertId(s32 slot, s32 insertId);
     virtual void GetInsertId(s32 slot);

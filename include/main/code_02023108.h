@@ -36,9 +36,9 @@ public:
     virtual s32 GetEffectId();
     virtual s32 GetInstanceIndex();
     virtual void Setup(struct EnvEmitterSetup *a1);
-    virtual void SetupFromParams(class EnvEffectParams *a1, struct ZeroedEnvParticleSetup *a2);
+    virtual void SetupFromParams(class EnvEffectParams *params, struct ZeroedEnvParticleSetup *block);
     virtual void Release();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frameCount);
     virtual void UpdateFrame();
     virtual void func_v9() = 0;
     virtual void func_v10() = 0;
@@ -46,10 +46,10 @@ public:
     virtual void Stop();
     virtual s32 IsDone();
     virtual s32 IsActive();
-    virtual void SetDrawOrder(s32 a1);
-    virtual void SetEffectId(s32 a1);
+    virtual void SetDrawOrder(s32 drawOrder);
+    virtual void SetEffectId(s32 effectId);
     virtual void Deactivate();
-    virtual void SetColor(s32 a1, s32 a2, s32 a3);
+    virtual void SetColor(s32 red, s32 green, s32 blue);
 
     /* 04 */ BOOL mIsDone;
     /* 08 */ BOOL mIsActive;

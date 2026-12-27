@@ -58,10 +58,10 @@ class CFieldNormalStateBase : public CFieldState {
 public:
     CFieldNormalStateBase();
     virtual void Enter(CFieldContext *context);
-    virtual void Proc(CFieldContext *context, s32 a2);
+    virtual void Proc(CFieldContext *context, s32 frameStep);
     virtual void DrawState();
     virtual void Leave(CFieldContext *context);
-    virtual void UpdateBeforeProc(CFieldContext *context, s32 a2);
+    virtual void UpdateBeforeProc(CFieldContext *context, s32 frameStep);
 
     /* 4 */ class CFieldPlayerControl *mPlayerControl;
 };
@@ -70,8 +70,8 @@ class CFieldNormalState : public CFieldNormalStateBase {
 public:
     CFieldNormalState();
     virtual void Enter(CFieldContext *context);
-    virtual void Proc(CFieldContext *context, s32 a2);
-    virtual void UpdateAfterField(CFieldContext *context, s32 a2);
+    virtual void Proc(CFieldContext *context, s32 frameStep);
+    virtual void UpdateAfterField(CFieldContext *context, s32 frameStep);
     virtual void Leave(CFieldContext *context);
 
     /* 8 */ CFieldPlayerControl mOwnPlayerControl;

@@ -50,8 +50,8 @@ public:
     virtual void AddPoint(s32 a1, s32 a2);
     virtual void Clear();
     virtual s32 ExtendTo(s32 a1, s32 a2, CCaptureCircle *circle, s32 *didClose);
-    virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
+    virtual void SubmitDraw(IDrawableListener *listener);
     BOOL FindLinkedCrossing(struct Segment *segment, s32 otherCount);
     void TakeLoopSegments(struct Segment *outSegments);
     BOOL IsStillAtStart(struct Vec2 *point);

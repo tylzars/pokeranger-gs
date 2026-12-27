@@ -101,7 +101,7 @@ public:
     }
     void UpdateActors();
     virtual BOOL IsTouchHit(s32 a1, s32 a2);
-    virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 OnTouchPressed(CFieldContext *context, s32 a2, s32 a3);
     virtual s32 OnTouchHeld(CFieldContext *context, s32 a2, s32 a3);
     virtual s32 OnTouchReleased(CFieldContext *context, s32 a2, s32 a3);
     void AddTouchable();

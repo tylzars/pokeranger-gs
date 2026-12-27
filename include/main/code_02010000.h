@@ -78,13 +78,13 @@ public:
         }
         virtual ~CDrawImp() {}
         virtual s32 SetupDraw(s32 depth, struct Vec2 *unused);
-        virtual void SubmitDraw(IDrawableListener *a1);
+        virtual void SubmitDraw(IDrawableListener *listener);
         void SetRotation(u16 angle) {
             mAngle = angle;
             mSin = FX_SinCosTable_[(mAngle >> 4) * 2];
             mCos = FX_SinCosTable_[(mAngle >> 4) * 2 + 1];
         }
-        void SetupTexture(u32 a1, class CTextureVramBlock *vramBlock);
+        void SetupTexture(u32 byteSize, class CTextureVramBlock *vramBlock);
         void ReleaseTexture();
         s32 TransferCellChars(void *cell, CTextureBase *texture);
         void StartAfterimages(s32 interval, s32 count, s32 color, s32 isFlat);

@@ -47,7 +47,7 @@ public:
     void InitGraphics(s32 bgNumber, s32 setsPriority);
     void Init(s32 bgNumber, s32 soundSet, s32 setsPriority);
     void Draw();
-    void StartBanner(s32 a1);
+    void StartBanner(s32 kind);
     void AdvanceAnimations();
     void QueueScreenCopy(s32 srcX, s32 srcY, s32 width, u16 height, u16 destX, u16 destY);
     void ReleaseMessageWindow();

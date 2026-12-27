@@ -9,7 +9,7 @@ struct ScaleAnim;
 struct ScaleAnimPreset;
 
 struct EnvEffectAnimRecord {
-    void InitScaleAnim(struct ScaleAnim *a1);
+    void InitScaleAnim(struct ScaleAnim *scaleAnim);
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mScaleX;
     /* 08 */ s32 mScaleY;

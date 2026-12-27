@@ -36,7 +36,7 @@ class CFaderMain : public CFaderBase {
 public:
     virtual ~CFaderMain() {}
     virtual s32 GetBrightness();
-    virtual void SetBrightness(s32 a1);
+    virtual void SetBrightness(s32 brightness);
 };
 
 class CFaderSub : public CFaderBase {

@@ -1975,7 +1975,7 @@ void CFieldContext::ClearRide2JumpPoints() {
     mIsRide2JumpPointsClear = TRUE;
 }
 
-s32 CFieldContext::GetPlayerGaugeMax(s32 aid) {
+s32 CFieldContext::GetPlayerGaugeMax(s32 playerIndex) {
     return gSaveData.GetGaugeMax() & 0xff;
 }
 
@@ -2428,11 +2428,11 @@ s32 CFieldContext::UpdatePartyLoad() {
         case 7:
             mPartyLoader.UnloadFile();
             mPartnerPokemon->Enable();
-            for (u32 a = 0; a < gFieldPartyManage.mActorCount; a++) {
-                gFieldPartyManage.GetActor(a)->Enable();
+            for (u32 partyIndex = 0; partyIndex < gFieldPartyManage.mActorCount; partyIndex++) {
+                gFieldPartyManage.GetActor(partyIndex)->Enable();
             }
-            for (u32 a = 0; a < gFieldPartyNpcManage.mActorCount; a++) {
-                gFieldPartyNpcManage.GetActor(a)->Enable();
+            for (u32 partyNpcIndex = 0; partyNpcIndex < gFieldPartyNpcManage.mActorCount; partyNpcIndex++) {
+                gFieldPartyNpcManage.GetActor(partyNpcIndex)->Enable();
             }
             mPartyLoadState = 0;
             break;

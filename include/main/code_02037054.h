@@ -142,12 +142,12 @@ public:
     virtual void Setup(void *data);
     virtual void Update(u32 frameCount);
     virtual void Release();
-    virtual void SetPosition(struct Vec2 *position, s32 a2);
+    virtual void SetPosition(struct Vec2 *position, s32 unused);
     virtual void Start();
     virtual void Stop();
     virtual void FadeIn(s32 frameCount);
     virtual void FadeOut(s32 frameCount);
-    virtual void InitParticles(s32 a1);
+    virtual void InitParticles(s32 unused);
     virtual void func_v28();
     virtual void Advance();
     void InitParticleBuffers();

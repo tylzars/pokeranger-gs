@@ -75,8 +75,8 @@ public:
     virtual void Release();
     virtual void SetPosition(struct Vec2 *position, s32 depth);
     virtual void SetScale(struct Vec2 *scale, s32 depth);
-    virtual void SetAlpha(s32 a1, s32 a2);
-    virtual void SetAngle(s32 a1, s32 a2);
+    virtual void SetAlpha(s32 alpha, s32 unused);
+    virtual void SetAngle(s32 angle, s32 unused);
     virtual void Start();
     virtual void Stop();
     virtual void SetParams(class EnvEffectParams *params);

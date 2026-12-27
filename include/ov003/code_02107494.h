@@ -25,7 +25,7 @@ public:
     class CDrawWindow : public CDrawable {
     public:
         CDrawWindow(CActor *a1) : mActor(a1) {}
-        virtual s32 SetupDraw(s32 depth, struct Vec2 *a2);
+        virtual s32 SetupDraw(s32 depth, struct Vec2 *unused);
         virtual void SubmitDraw(IDrawableListener *listener);
 
         /* 0c */ CActor *mActor;

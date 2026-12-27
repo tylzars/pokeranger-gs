@@ -37,10 +37,10 @@ public:
     virtual s32 GetEffectId();
     virtual void Reset();
     virtual void Setup(void *data);
-    virtual void Update(u32 a1);
+    virtual void Update(u32 frameCount);
     virtual void Release();
-    virtual void SetPosition(struct Vec2 *position, s32 a2);
-    virtual void SetScale(struct Vec2 *scale, s32 a2);
+    virtual void SetPosition(struct Vec2 *position, s32 unused);
+    virtual void SetScale(struct Vec2 *scale, s32 unused);
 
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mPulseScaleOffset;
@@ -87,7 +87,7 @@ public:
     virtual void Release();
     virtual void FadeIn(s32 frameCount);
     virtual void FadeOut(s32 frameCount);
-    virtual void InitParticles(s32 a1);
+    virtual void InitParticles(s32 unused);
     virtual void func_v28();
     virtual void Advance();
     virtual void ResetWithEffectId(s32 effectId);

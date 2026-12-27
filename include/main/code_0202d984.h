@@ -198,18 +198,18 @@ public:
 class CEnvEffectEmitter : public CEnvEffectEmitterBase {
 public:
     CEnvEffectEmitter();
-    void EmitRing(EnvEmitterRecord *a1, class EnvEffectParams *a2);
+    void EmitRing(EnvEmitterRecord *record, class EnvEffectParams *params);
     virtual ~CEnvEffectEmitter();
     virtual s32 GetEffectId();
     virtual s32 GetInstanceIndex();
-    virtual void Setup(struct EnvEmitterSetup *a1);
-    virtual void SetupFromParams(class EnvEffectParams *a1, struct ZeroedEnvParticleSetup *a2);
+    virtual void Setup(struct EnvEmitterSetup *setup);
+    virtual void SetupFromParams(class EnvEffectParams *params, struct ZeroedEnvParticleSetup *block);
     virtual void Release();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frameCount);
     virtual void UpdateFrame();
     virtual void func_v9();
     virtual void func_v10();
-    virtual void SetDrawOrder(s32 a1);
+    virtual void SetDrawOrder(s32 drawOrder);
 
     /* cc */ s32 mBurstCount;
     /* d0 */ BOOL mHasForcedDrawOrder;

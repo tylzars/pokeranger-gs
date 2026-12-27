@@ -145,9 +145,9 @@ public:
     virtual void Setup(void *setupData);
     virtual void Update(u32 elapsed);
     virtual void Release();
-    virtual void FadeIn(s32 a1);
-    virtual void FadeOut(s32 a1);
-    virtual void InitParticles(s32 a1);
+    virtual void FadeIn(s32 frameCount);
+    virtual void FadeOut(s32 frameCount);
+    virtual void InitParticles(s32 unused);
     virtual void func_v28();
     virtual void Advance();
 

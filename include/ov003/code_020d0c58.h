@@ -16,9 +16,9 @@ class CCaptureCommandManage : public CCaptureCommandManageData {
 public:
     CCaptureCommandManage();
     virtual ~CCaptureCommandManage();
-    virtual void StoreCommand(void *message, s32 a2);
+    virtual void StoreCommand(void *message, s32 flag);
     virtual void DispatchCommand(void *message, s32 flag);
-    virtual void StoreLineHit(s32 pokemonIndex, s32 hitFlags, s32 power, s32 a4, u8 combo, u8 lineValue);
+    virtual void StoreLineHit(s32 pokemonIndex, s32 hitFlags, s32 power, s32 unused, u8 combo, u8 lineValue);
     virtual void StoreSkillHit(s32 pokemonIndex, s32 power, s32 status, u16 duration);
 
     void Clear();

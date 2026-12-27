@@ -156,7 +156,7 @@ public:
     BOOL AddBrowserPokemon(s32 pokemonId);
     BOOL NeedsPartyRelease();
     BOOL HandleCommand(struct CaptureCommand *command);
-    void RequestRunaway(s32 a1);
+    void RequestRunaway(s32 unused);
     BOOL IsAdvanceInputPressed();
     void LoadOwnPlayer();
     void StartScriptedMode();

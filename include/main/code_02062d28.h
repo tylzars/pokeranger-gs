@@ -59,7 +59,7 @@ public:
     virtual ~CTutorialManage();
     virtual void Setup();
     virtual void ReleaseActors();
-    virtual void UpdateActors(s32 a1);
+    virtual void UpdateActors(s32 frames);
     virtual void Draw();
     s32 StartScriptFunction(const char *name);
     void RunScriptFunction(const char *name);
@@ -109,7 +109,7 @@ public:
     CTutorialObject();
     virtual void Update(s32 frames);
     virtual void Draw();
-    virtual void SetAnim(s32 animId, s32 a2);
+    virtual void SetAnim(s32 animId, s32 restart);
     void StartArcMove(struct Vec2 *goal, s32 arcHeight, s32 frameCount);
     void StartCircleMove(s32 radius, s32 startAngle, s32 goalAngle, s32 frameCount);
     void InitActorData(CActorDataManage *actorDataManage, s32 fileId, s32 kindMask, s32 loadFlags);

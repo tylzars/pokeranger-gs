@@ -270,7 +270,7 @@ public:
 class CFieldPlayerGauge : public CPlayerGauge, public IFieldTouchInputListener, public IFieldButtonInputListener {
 public:
     CFieldPlayerGauge();
-    virtual void UpdateGauge(s32 a1);
+    virtual void UpdateGauge(s32 frames);
     virtual BOOL IsTouchHit(s32 a1, s32 a2);
     virtual s32 OnTouchPressed(CFieldContext *context, s32 a2, s32 a3);
     virtual s32 OnTouchReleased(CFieldContext *context, s32 a2, s32 a3);
@@ -322,7 +322,7 @@ public:
     void FindPlayerInSightFromEffect(s32 range, s32 spread, struct Vec2 *center, s32 radius);
     virtual void Update(s32 elapsedFrames);
     virtual void Reset();
-    virtual void SetAnim(s32 animId, s32 a2);
+    virtual void SetAnim(s32 animId, s32 restart);
     virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 height);
     virtual void SetPositionXY(s32 a1, s32 a2);
     virtual void SetPosition(struct Vec2 *position);
@@ -340,7 +340,7 @@ public:
     virtual void OnCollision(CFieldActor *actor, s32 contactState);
     virtual void SetupAtPosition(s32 a1, s32 a2, s32 angle, s32 roamX, s32 roamY, struct ActorData *actorData,
                                  s32 animId);
-    virtual void func_v35(s32 a1);
+    virtual void func_v35(s32 unused);
     virtual void SetBehaviorIndex(s32 behaviorIndex);
     virtual void SetRoamCenter(struct Vec2 *center, s32 radius);
     virtual s32 IsShown();
@@ -810,7 +810,7 @@ public:
     virtual void SetupMap(FieldMapParams *params);
     virtual void UnloadMap();
     virtual CFieldPlayer *GetPlayer(s32 index);
-    virtual class CActor *GetPlayerActor(s32 a);
+    virtual class CActor *GetPlayerActor(s32 index);
     virtual struct FieldCompanionManage *GetCompanions(s32 a) {
         return &mCompanions;
     }
@@ -821,18 +821,18 @@ public:
     virtual s32 GetPacketCounter();
     virtual s32 GetOwnAid();
     virtual s32 GetCaptureBgIndex();
-    virtual s32 GetPlayerGaugeMax(s32 aid);
-    virtual s32 GetGauge(s32 a);
-    virtual s32 GetSecondGauge(s32 a);
-    virtual s32 GetPlayerSecondGaugeMax(s32 a);
-    virtual void SetGaugeMax(s32 gaugeMax, s32 b);
-    virtual void SetGauge(s32 gauge, s32 b);
+    virtual s32 GetPlayerGaugeMax(s32 playerIndex);
+    virtual s32 GetGauge(s32 playerIndex);
+    virtual s32 GetSecondGauge(s32 playerIndex);
+    virtual s32 GetPlayerSecondGaugeMax(s32 playerIndex);
+    virtual void SetGaugeMax(s32 gaugeMax, s32 playerIndex);
+    virtual void SetGauge(s32 gauge, s32 playerIndex);
     virtual void SetSecondGauge(s32 secondGauge);
     virtual void func_v28();
     virtual BOOL IsHiddenMineShown();
     virtual s32 GetMapFrames();
     virtual FieldMapParams *GetMapParams();
-    virtual class CActor *GetPartnerPokemon(s32 a);
+    virtual class CActor *GetPartnerPokemon(s32 index);
     virtual s32 GetFramesPerUpdate();
     virtual CFieldWildPokemon *CreateWildPokemon();
     virtual void ShowNormalUpperScreen(BOOL isImmediate);

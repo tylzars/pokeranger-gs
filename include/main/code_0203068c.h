@@ -28,7 +28,7 @@ struct AlphaFadePreset {
 class CEnvEffectEmitPrim : public CEnvEffectBase {
 public:
     CEnvEffectEmitPrim();
-    void InitPulseRamp(s32 a1, struct AlphaRamp *a2, s32 a3);
+    void InitPulseRamp(s32 level, struct AlphaRamp *ramp, s32 unused);
     virtual ~CEnvEffectEmitPrim();
     virtual s32 SetupDraw(s32 depth, struct Vec2 *camera);
     virtual void SubmitDraw(IDrawableListener *listener);

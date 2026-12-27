@@ -199,7 +199,7 @@ public:
     struct Vec2 GetSideOffset();
     s32 GetRandomOffset(s32 width);
     virtual void Enter(CFieldContext *context);
-    virtual void Proc(CFieldContext *context, s32 a2);
+    virtual void Proc(CFieldContext *context, s32 frameStep);
     virtual void DrawState();
     virtual void Leave(CFieldContext *context);
     virtual void OnFieldEvent(s32 event, void *source);
