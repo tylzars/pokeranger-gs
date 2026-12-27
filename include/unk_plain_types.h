@@ -271,3 +271,14 @@ struct Unkov003_020fb8a8C {
     /* 10 */ u16 mUnk_10[8];
     /* 20 */ u8 mUnk_20;
 };
+
+union Unkov003_020f26f4 {
+    struct {
+        /* 0 */ s16 mUnk_00;
+        /* 2 */ s16 mUnk_02;
+        /* 4 */ s16 mUnk_04;
+        /* 6 */ s16 mUnk_06;
+    } mUnk_00;
+    /* 0 */ u16 mUnk_00_2[4];
+    /* 0 */ u8 mUnk_00_3[8];
+};

@@ -332,7 +332,7 @@ public:
     /* 0711 */ u8 mUnk_711;
     /* 0712 */ u8 mUnk_712;
     /* 0713 */ u8 mUnk_713;
-    /* 0714 */ u8 mUnk_714[0x8];
+    /* 0714 */ union Unkov003_020f26f4 mUnk_714;
     /* 071c */ void *mUnk_71c;
     /* 0720 */ UnkStruct_020edb9cB mUnk_720;
     /* 2c38 */ Unkov003_020f7d70 *mUnk_2c38;

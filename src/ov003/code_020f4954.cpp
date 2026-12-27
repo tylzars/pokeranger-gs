@@ -161,7 +161,7 @@ void CCapturePokemon::func_ov003_020f4a14(Unkov003_020d11d4D *a1) {
     mUnk_711 = a1->mUnk_09;
     mUnk_712 = a1->mUnk_0a;
     mUnk_713 = a1->mUnk_0b;
-    *(Unkov003_020f4a14Q *) &mUnk_714 = *(Unkov003_020f4a14Q *) &a1->mUnk_0c;
+    mUnk_714 = a1->mUnk_0c;
 }
 
 void CCapturePokemon::func_ov003_020f4cc0() {
