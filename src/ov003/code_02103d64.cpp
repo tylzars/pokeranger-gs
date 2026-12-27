@@ -238,9 +238,7 @@ s32 func_ov003_0210414c(UnkS32x7 *a0) {
     return 0;
 }
 
-s32 func_ov003_021041a0(s32 a0) {
-    s32 *args = (s32 *) a0;
-
+s32 func_ov003_021041a0(s32 *args) {
     data_ov003_02123148->mUnk_e5c->func_ov003_02112084(args[0], args[1], args[2], (u32) args[3] >> 1 << 0xc, args[4],
                                                        args[5], args[6]);
     return 0;
@@ -403,9 +401,7 @@ s32 func_ov003_021045a0(UnkS32x3 *a0) {
     return 0;
 }
 
-s32 func_ov003_021045f0(s32 a0) {
-    s32 *args = (s32 *) a0;
-
+s32 func_ov003_021045f0(s32 *args) {
     struct UnkS32x3 b0;
 
     b0.mUnk_00 = args[0] << 0xc;
@@ -441,9 +437,7 @@ s32 func_ov003_021046b8(void) {
     return 0;
 }
 
-s32 func_ov003_021046e8(s32 a0) {
-    s32 *args = (s32 *) a0;
-
+s32 func_ov003_021046e8(s32 *args) {
     s32 v1;
 
     v1 = args[0];
@@ -451,9 +445,7 @@ s32 func_ov003_021046e8(s32 a0) {
     return 0;
 }
 
-s32 func_ov003_0210472c(s32 a0) {
-    s32 *args = (s32 *) a0;
-
+s32 func_ov003_0210472c(s32 *args) {
     data_ov003_02123148->mUnk_18.func_ov003_0210db94(args[0] << 0xc, args[1] << 0xc);
     return 0;
 }
@@ -484,9 +476,7 @@ s32 func_ov003_0210479c(void) {
     return 0;
 }
 
-s32 func_ov003_021047bc(s32 a0) {
-    s32 *args = (s32 *) a0;
-
+s32 func_ov003_021047bc(s32 *args) {
     data_ov003_02123148->mUnk_18.func_ov003_0210dbcc(args[0]);
     return 0;
 }
@@ -532,9 +522,7 @@ s32 func_ov003_02104884(Unk020031ac *a0) {
     return 0;
 }
 
-s32 func_ov003_021048c8(s32 a0) {
-    s32 *args = (s32 *) a0;
-
+s32 func_ov003_021048c8(s32 *args) {
     s32 v1;
 
     v1 = args[0];
@@ -546,9 +534,7 @@ s32 func_ov003_0210490c(void) {
     return data_ov003_02123148->mUnk_18.mUnk_20c * 0x168 >> 0x10;
 }
 
-s32 func_ov003_0210492c(s32 a0) {
-    s32 *args = (s32 *) a0;
-
+s32 func_ov003_0210492c(s32 *args) {
     s32 v1;
     CSkyContext *v2;
 
@@ -595,16 +581,12 @@ s32 func_ov003_021049b4(void) {
     return 0;
 }
 
-s32 func_ov003_021049d4(s32 a0) {
-    s32 *args = (s32 *) a0;
-
+s32 func_ov003_021049d4(s32 *args) {
     data_ov003_02123148->mUnk_18.mUnk_8b4.func_ov003_0210b4e0(args[0]);
     return 0;
 }
 
-s32 func_ov003_021049fc(s32 a0) {
-    s32 *args = (s32 *) a0;
-
+s32 func_ov003_021049fc(s32 *args) {
     data_ov003_02123148->mUnk_18.func_ov003_0210df34(args[0] << 0xc, args[1]);
     return 0;
 }
