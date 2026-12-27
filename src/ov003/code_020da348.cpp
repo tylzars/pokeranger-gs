@@ -345,5 +345,5 @@ void Unkov003_020da348::func_ov003_020dab38() {
     if (v1 != 1) {
         return;
     }
-    func_ov003_020dbd2c((Unkov003_020dbd2cW *) &mUnk_04);
+    mUnk_04.func_ov003_020dbd2c();
 }

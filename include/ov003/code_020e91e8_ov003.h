@@ -10,7 +10,6 @@ struct Unkov003_020e97c8;
 struct Unkov003_020ea56cV;
 class CPokemonSkill;
 struct Unkov003_020e99d0Z;
-struct Unkov003_020e9238;
 
 class CCapturePokeAssist {
 public:

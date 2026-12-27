@@ -545,31 +545,12 @@ void CCapturePichuSupport::func_ov003_020dbc04() {
     }
 }
 
-struct Unkov003_020dbd2cW;
+static inline s32 func_ov003_020dbd2c_inline(s32 a, s32 b) {
+    return (s32) (((s64) a * b + 0x800) >> 12);
+}
 
-struct Unk020dbd2cItem {
-    /* 000 */ u8 pad_00[0xc];
-    /* 00c */ u16 mUnk_0c;
-    /* 00e */ u8 pad_0e[1];
-    /* 00f */ u8 mUnk_0f;
-    /* 010 */ u8 pad_10[0x17c];
-    /* 18c */ s32 mUnk_18c;
-    /* 190 */ u8 pad_190[8];
-    /* 198 */ Unk02056c28 *mUnk_198;
-    /* 19c */ u8 pad_19c[0x270];
-};
-
-struct Unk020dbd2cSelf {
-    /* 0000 */ u8 pad_00[0x1fc];
-    /* 01fc */ CActor mUnk_1fc;
-    /* 03d0 */ struct Unk020dbd2cItem mUnk_3d0[4];
-    /* 1400 */ u8 pad_1400[0x2c];
-    /* 142c */ s32 mUnk_142c;
-    /* 1430 */ s32 mUnk_1430;
-};
-
-s32 func_ov003_020dbd2c(struct Unkov003_020dbd2cW *a0) {
-    struct Unk020dbd2cSelf *self = (struct Unk020dbd2cSelf *) a0;
+s32 CCapturePichuSupport::func_ov003_020dbd2c() {
+    CCapturePichuSupport *self = this;
     CCapturePokemonManage *v2 = data_ov003_0211e22c_inline();
     CCaptureCommandManage *v4 = data_ov003_0211e234;
     for (s32 i = 0; i < 4; i++) {
@@ -577,7 +558,7 @@ s32 func_ov003_020dbd2c(struct Unkov003_020dbd2cW *a0) {
             s32 j;
             s32 n = self->mUnk_3d0[i].mUnk_18c;
             for (j = 0; j < n; j++) {
-                Unk02056c28 *v9 = j < self->mUnk_3d0[i].mUnk_18c ? &self->mUnk_3d0[i].mUnk_198[j] : 0;
+                Unk02056c28 *v9 = j < self->mUnk_3d0[i].mUnk_18c ? &((Unk02056c28 *) self->mUnk_3d0[i].mUnk_198)[j] : 0;
                 s32 v8 = 0;
                 s32 v10 = v9->mUnk_1e6;
                 if (v10 != 0 && v10 != 4) {
