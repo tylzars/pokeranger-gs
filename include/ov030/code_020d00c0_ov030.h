@@ -71,5 +71,3 @@ extern class CSignMemoRegisterState data_ov030_020f3678;
 void func_ov030_020d0644(CSignMemoContext *a0);
 void func_ov030_020d06d4(CSignMemoContext *a0, s32 a1, s32 a2);
 void func_ov030_020d06d8(CSignMemoContext *a0);
-void func_ov030_020d0958(struct Unkov030_020d55c4 **a0);
-void func_ov030_020d0a70(void);
