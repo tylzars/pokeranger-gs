@@ -581,7 +581,7 @@ void CSignMemoListState::func_ov030_020d1f18(s32 a1) {
 }
 
 static inline void LoadMemoImage(CSignMemoObject *view, s32 base, s32 slot, Unk020031ac pos) {
-    view->func_ov030_020d5038((UnkU8x2 *) (base + 0x1f0c + (slot << 9)), *(u8 *) ((u8 *) base + slot + 0x5d0c));
+    view->func_ov030_020d5038((UnkU8x2 *) (base + 0x1f0c + (slot << 9)), *(u8 *) (base + slot + 0x5d0c));
 }
 
 void CSignMemoListState::func_ov030_020d21e8() {

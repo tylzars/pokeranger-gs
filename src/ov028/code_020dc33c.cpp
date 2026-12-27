@@ -62,19 +62,19 @@ void Unkov028_020db9d8::func_ov028_020dc33c() {
             v5++;
             v4 += 8;
         } while (v5 < 3);
-        v7 = func_ov028_020dc530((s32) this, (s32) v2, (s32) data_ov028_020dc9b0, 6, 0xe0);
+        v7 = func_ov028_020dc530((s32) this, v2, (s32) data_ov028_020dc9b0, 6, 0xe0);
         func_ov028_020dbf40((char *) sp20);
         v2->func_02006818(0, 9, 3, 0x10, 9, v7, -1, 0, 0xe, 0x1000115, 0);
         v8 = (s32) sp20;
         v2->func_v3(0, 4, 3, 1, (const void *) v8, 0);
     } else {
-        func_ov028_020dc530((s32) this, (s32) v2, (s32) data_ov028_020dc998, 3, 0xe0);
+        func_ov028_020dc530((s32) this, v2, (s32) data_ov028_020dc998, 3, 0xe0);
     }
     delete v2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204 | 0xc000;
 }
 
-s32 func_ov028_020dc530(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+s32 func_ov028_020dc530(s32 a0, CBGText*a1, s32 a2, s32 a3, s32 a4) {
     struct func_ov028_020dc530_entry {
         s16 mUnk_00, mUnk_02, mUnk_04, mUnk_06;
     };
@@ -103,7 +103,7 @@ s32 func_ov028_020dc530(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         if (v9 == -1) {
             v10 = (s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2);
             v11 = v10 + 4;
-            if (*(u16 *) ((u8 *) v10 + 0x32) == 2) {
+            if (*(u16 *) (v10 + 0x32) == 2) {
                 switch (data_020bd32c.func_0205eb40()) {
                     case 1:
                         v11 = (s32) names.m[0];

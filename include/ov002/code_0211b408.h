@@ -3,10 +3,12 @@
 #include "unk_plain_types.h"
 #include "types.h"
 
+struct Unkov002_0211b700;
+
 struct Unk01ff8050B;
 
 void func_ov002_0211b408(void);
-s32 func_ov002_0211b574(s32 *a0);
+s32 func_ov002_0211b574(char **a0);
 s32 func_ov002_0211b670(void);
 s32 func_ov002_0211b7f0(s32 *a0);
 void func_ov002_0211bb00(void);
@@ -31,13 +33,13 @@ s32 func_ov002_0211bfa0(void);
 s32 func_ov002_0211b41c(void);
 s32 func_ov002_0211b464(void);
 s32 func_ov002_0211b4ac(s32 *a0);
-s32 func_ov002_0211b4e4(s32 *a0);
-s32 func_ov002_0211b534(s32 *a0);
+s32 func_ov002_0211b4e4(char **a0);
+s32 func_ov002_0211b534(char **a0);
 s32 func_ov002_0211b590(void);
 s32 func_ov002_0211b618(void);
 s32 func_ov002_0211b678(void);
-s32 func_ov002_0211b700(struct Unk020031ac *a0);
-s32 func_ov002_0211b778(struct Unk020031ac *a0);
+s32 func_ov002_0211b700(struct Unkov002_0211b700 *a0);
+s32 func_ov002_0211b778(struct Unkov002_0211b700 *a0);
 s32 func_ov002_0211b850(void);
 s32 func_ov002_0211b88c(void);
 s32 func_ov002_0211b954(s32 *a0);

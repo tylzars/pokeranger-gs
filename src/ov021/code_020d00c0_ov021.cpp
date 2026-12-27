@@ -789,7 +789,7 @@ void CNameEntryUsScene::func_ov021_020d1f2c() {
 
     class UnkStruct_020aa770 *m = &data_020aa770;
     if (mUnk_23b0[0].mUnk_00 == -1) {
-        if ((u8) ((struct Unk020bd320A *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))->mUnk_00_0 ==
+        if ((u8) data_020bd32c.func_0205c3a4_inline()->mUnk_00_0 ==
             0) {
             x = data_ov021_020d2388;
             for (v2 = 0; v2 < 3; v2++) {

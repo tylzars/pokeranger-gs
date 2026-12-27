@@ -306,7 +306,7 @@ s32 func_ov023_020d1e60(s32 *a0) {
     return v2->func_ov023_020d45d8(v1);
 }
 
-s32 func_ov023_020d1e88(s32 a0) {
+s32 func_ov023_020d1e88(s32*a0) {
     CActor *v1;
 
     v1 = data_ov023_020d9470.mUnk_1868->func_02012dd0(((s32 *) a0)[0]);
@@ -344,7 +344,7 @@ s32 func_ov023_020d1ee0(UnkS32x3 *a0) {
     return 0;
 }
 
-s32 func_ov023_020d1f04(s32 a0) {
+s32 func_ov023_020d1f04(s32*a0) {
     s32 v1;
     s32 v2;
 
@@ -486,61 +486,61 @@ s32 func_ov023_020d2220(s32 *a0) {
     return 0;
 }
 
-s32 func_ov023_020d2240(s32 a0) {
+s32 func_ov023_020d2240(s32*a0) {
     data_020b617c.func_020219e4(((s32 *) a0)[0]);
     return 0;
 }
 
-s32 func_ov023_020d225c(s32 a0) {
+s32 func_ov023_020d225c(s32*a0) {
     data_020b617c.func_02021b1c(((s32 *) a0)[0], ((s32 *) a0)[1]);
     return 0;
 }
 
-s32 func_ov023_020d2278(s32 a0) {
+s32 func_ov023_020d2278(s32*a0) {
     data_020b617c.func_02021c30(((s32 *) a0)[0]);
     return 0;
 }
 
-void func_ov023_020d2294(s32 a0) {
+void func_ov023_020d2294(s32*a0) {
     data_020b617c.func_02021c7c(((s32 *) a0)[0]);
 }
 
-s32 func_ov023_020d22ac(s32 a0) {
+s32 func_ov023_020d22ac(s32*a0) {
     data_020b617c.func_02021c40(((s32 *) a0)[0]);
     return 0;
 }
 
-s32 func_ov023_020d22c8(s32 a0) {
+s32 func_ov023_020d22c8(s32*a0) {
     data_020b617c.func_02021c50(((s32 *) a0)[0]);
     return 0;
 }
 
-s32 func_ov023_020d22e4(s32 a0) {
+s32 func_ov023_020d22e4(s32*a0) {
     data_020b617c.func_02021d6c(((s32 *) a0)[0]);
     return 0;
 }
 
-s32 func_ov023_020d2300(s32 a0) {
+s32 func_ov023_020d2300(s32*a0) {
     data_020b617c.func_0202208c(((s32 *) a0)[0]);
     return 0;
 }
 
-s32 func_ov023_020d231c(s32 a0) {
+s32 func_ov023_020d231c(s32*a0) {
     data_020b617c.func_0202209c(((s32 *) a0)[0], ((s32 *) a0)[1]);
     return 0;
 }
 
-s32 func_ov023_020d2338(s32 a0) {
+s32 func_ov023_020d2338(s32*a0) {
     data_020b617c.func_020220ac(((s32 *) a0)[0], ((s32 *) a0)[1]);
     return 0;
 }
 
-s32 func_ov023_020d2354(s32 a0) {
+s32 func_ov023_020d2354(s32*a0) {
     data_020b617c.func_020220cc(((s32 *) a0)[0], 0x40);
     return 0;
 }
 
-s32 func_ov023_020d2374(s32 a0) {
+s32 func_ov023_020d2374(s32*a0) {
     data_020b617c.func_020220ec(((s32 *) a0)[0]);
     return 0;
 }

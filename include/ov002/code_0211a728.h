@@ -48,5 +48,5 @@ s32 func_ov002_0211b22c(void);
 s32 func_ov002_0211b290(void);
 s32 func_ov002_0211b2d4(void);
 s32 func_ov002_0211b2ec(s32 *a0);
-s32 func_ov002_0211b32c(s32 *a0);
-s32 func_ov002_0211b390(s32 *a0);
+s32 func_ov002_0211b32c(char **a0);
+s32 func_ov002_0211b390(char **a0);

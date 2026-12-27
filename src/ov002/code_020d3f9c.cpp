@@ -2649,7 +2649,7 @@ void CFieldContext::func_ov002_020da31c() {
 }
 
 s32 CFieldContext::func_ov002_020da32c() {
-    CFieldContext *c = (CFieldContext *) this;
+    CFieldContext *c = this;
     for (s32 i = 0; i < 7; i++) {
         if ((c->mUnk_2358 & (1 << i)) == 0) {
             c->mUnk_2358 |= 1 << i;

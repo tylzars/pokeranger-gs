@@ -185,7 +185,7 @@ void CCommuTextPrimitive::func_ov002_02113628(s32 a1) {
     if (a1 != 0) {
         s32 p = (s32) mUnk_f0;
         Unk02113628 d = {0, 0};
-        switch (*(u8 *) ((u8 *) *(s32 *) ((u8 *) *(s32 *) ((u8 *) p) + 8) + 7)) {
+        switch (*(u8 *) ((u8 *) *(s32 *) ((u8 *) *(s32 *) (p) + 8) + 7)) {
             case 0:
             case 7:
                 d.mUnk_00 = 1;
@@ -211,7 +211,7 @@ void CCommuTextPrimitive::func_ov002_02113628(s32 a1) {
             v9 = v6 ? v6 / 8 : 0;
             v7 = (s32) this;
             v7 += v5 * 0x10 << 5;
-            *(s32 *) ((u8 *) v7 + (v8 << 6) + (v9 << 2) + 0x904) = *(s32 *) ((u8 *) v7 + (v9 << 5) + (v8 << 2) + 0x104);
+            *(s32 *) (v7 + (v8 << 6) + (v9 << 2) + 0x904) = *(s32 *) (v7 + (v9 << 5) + (v8 << 2) + 0x104);
         }
     }
     DC_FlushAll();

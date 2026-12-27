@@ -141,7 +141,7 @@ s32 func_ov028_020d32b8(s32 *a0) {
     return v1->func_02022664(*a0);
 }
 
-s32 func_ov028_020d32e0(s32 a0) {
+s32 func_ov028_020d32e0(s32*a0) {
     u16 v1;
     s32 v2;
     s32 v3;
@@ -171,7 +171,7 @@ s32 func_ov028_020d3324(void) {
     return 0;
 }
 
-s32 func_ov028_020d3354(s32 a0) {
+s32 func_ov028_020d3354(s32*a0) {
     s32 v1;
 
     v1 = *(s32 *) a0;

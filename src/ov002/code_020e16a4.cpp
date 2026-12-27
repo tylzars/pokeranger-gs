@@ -692,7 +692,7 @@ void CFieldAuthoringEventState::func_ov002_020e2fb0() {
     mUnk_cc = 0xc;
 }
 
-void CFieldAuthoringEventState::func_ov002_020e2fbc(u8 *a1) {
+void CFieldAuthoringEventState::func_ov002_020e2fbc(char *a1) {
     mUnk_cc = 3;
-    data_ov002_021260e0->func_ov002_020d8568((char *) a1, 1, 0);
+    data_ov002_021260e0->func_ov002_020d8568(a1, 1, 0);
 }

@@ -69,20 +69,20 @@ void CSaveBetweenChaptersScene::LoadResource() {
     b0.func_0200a8e0();
     b0.func_0200a8f0();
     b0.func_0200a900();
-    v1 = *(u16 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x32);
+    v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_32;
     v2 = data_020bd3f4.func_0205f364(v1);
     data_020bd32c.func_0205c310();
     data_020bd32c.func_0205c668();
-    *(u16 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x2c) = *(u16 *) v2;
+    data_020bd32c.func_0205c3a4_inline()->mUnk_2c = *(u16 *) v2;
     Set31_((struct Xy31_ *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x24), v2->mUnk_04 << 0xc,
            v2->mUnk_06 << 0xc);
-    *((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x2f) = 0;
+    data_020bd32c.func_0205c3a4_inline()->mUnk_2f = 0;
     OS_SPrintf((char *) sp0, "c%03d_start", v2->mUnk_08);
     data_020bd32c.func_0205c4d4((char *) sp0, 1);
     v4 = 0;
     v5 = (s32) data_020bd32c.mUnk_00;
     v6 = data_020bd32c.mUnk_04;
-    *(s32 *) ((u8 *) v5 + (v6 << 2)) |= 0x800;
+    *(s32 *) (v5 + (v6 << 2)) |= 0x800;
     if (data_020bd32c.func_0205c418(v4) == 0) {
         v4 |= 0x80;
     }

@@ -168,7 +168,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
     BOOL g = FALSE;
 
     while (d.func_02012f04_inline()) {
-        h = (UnkStruct_021100d8 *) (void *) d.func_02012f54();
+        h = (UnkStruct_021100d8 *) d.func_02012f54();
         switch (h->mUnk_7f0) {
             case 0xfe:
                 if (func_ov002_021100d8_inline5(e, h->func_v11()->mUnk_00, h->func_v11()->mUnk_04, 0x20000, 0x18000)) {
