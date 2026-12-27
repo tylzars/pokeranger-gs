@@ -30,8 +30,15 @@
 #include "g3_inlines.h"
 #include "ov023/code_020d0d98.h"
 
-const u8 data_ov023_020d8884[24] = {0, 1, 0, 1, 0, 0, 0, 1, 0, 2, 2, 0, 0, 2, 0, 1, 1, 0, 0, 2, 0, 2, 3, 0};
-const u8 data_ov023_020d889c[24] = {0x80, 0, 0x80, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 2, 0, 2, 2, 0, 0, 4, 0, 4, 3, 0};
+// The largest screen for each size setting: width, height and the setting.
+struct Unkov023_020d63d4Y {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u16 mUnk_04;
+};
+
+const Unkov023_020d63d4Y data_ov023_020d8884[4] = {{0x100, 0x100, 0}, {0x100, 0x200, 2}, {0x200, 0x100, 1}, {0x200, 0x200, 3}};
+const Unkov023_020d63d4Y data_ov023_020d889c[4] = {{0x80, 0x80, 0}, {0x100, 0x100, 1}, {0x200, 0x200, 2}, {0x400, 0x400, 3}};
 
 Unkov023_020d5ed8::Unkov023_020d5ed8() {
     func_ov023_020d5f00();
@@ -123,15 +130,9 @@ void Unkov023_020d5ed8::func_ov023_020d60ec() {
     WaitAndStartDmaTransfer(2, &mUnk_98[mUnk_94], (void *) 0x4000018, 8);
 }
 
-struct Unkov023_020d6160Z {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-};
-
 void Unkov023_020d5ed8::func_ov023_020d6160(s32 a1, s32 a2, s32 a3) {
     s32 v1 __attribute__((aligned(4)));
-    struct Unkov023_020d6160Z *v2;
+    struct Unk0200d52cZ *v2;
     s32 v3;
     s32 t5;
 
@@ -141,9 +142,9 @@ void Unkov023_020d5ed8::func_ov023_020d6160(s32 a1, s32 a2, s32 a3) {
     b0.func_0200a8b8(&b0.mUnk_3c, v1 + 1, 0);
     b0.func_0200a8b8(&b0.mUnk_20, v1 + 2, 0);
     DC_StoreAll();
-    v2 = (Unkov023_020d6160Z *) b0.mUnk_20.mUnk_18;
+    v2 = b0.mUnk_20.mUnk_18;
     v1 = !v2->mUnk_04 ? 0 : 1;
-    v3 = func_ov023_020d63d4((Unkov023_020d63d4Y *) data_ov023_020d8884, v2->mUnk_00, v2->mUnk_02);
+    v3 = func_ov023_020d63d4(data_ov023_020d8884, (s32) v2->mUnk_00, (s32) v2->mUnk_02);
     switch (a1) {
         case 1:
             *(vu16 *) 0x400000a =
@@ -158,7 +159,8 @@ void Unkov023_020d5ed8::func_ov023_020d6160(s32 a1, s32 a2, s32 a3) {
         case 0x13:
             *(vu16 *) 0x400000e =
                 (*(vu16 *) 0x400000e & 0x43) |
-                (func_ov023_020d63d4((Unkov023_020d63d4Y *) data_ov023_020d889c, v2->mUnk_00, v2->mUnk_02) << 0xe) |
+                (func_ov023_020d63d4(data_ov023_020d889c, (s32) v2->mUnk_00, (s32) v2->mUnk_02)
+                 << 0xe) |
                 0x600 | (mUnk_c9c << 2);
             break;
     }
@@ -187,35 +189,20 @@ void Unkov023_020d5ed8::func_ov023_020d63bc(s32 a1, s32 a2) {
     v1->mUnk_10 = 1;
 }
 
-struct Unkov023_020d63d4Z {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 mUnk_02[0x4];
-};
-
-struct Unkov023_020d63d4Y {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ struct Unkov023_020d63d4Z mUnk_04[3];
-    /* 16 */ u16 mUnk_16;
-};
-
-s32 Unkov023_020d5ed8::func_ov023_020d63d4(Unkov023_020d63d4Y *a1, s32 a2, s32 a3) {
+s32 Unkov023_020d5ed8::func_ov023_020d63d4(const Unkov023_020d63d4Y *a1, s32 a2, s32 a3) {
     s32 v2;
     s32 v3;
     s32 v4;
 
-    struct R6Row {
-        u16 m[3];
-    };
     v2 = 0;
     for (; v2 < 4; v2++) {
-        v3 = ((R6Row *) a1)[v2].m[0];
+        v3 = a1[v2].mUnk_00;
         if (a2 <= v3) {
-            v4 = ((R6Row *) a1)[v2].m[1];
+            v4 = a1[v2].mUnk_02;
             if (a3 <= v4) {
-                return a1->mUnk_04[v2].mUnk_00;
+                return a1[v2].mUnk_04;
             }
         }
     }
-    return a1->mUnk_16;
+    return a1[3].mUnk_04;
 }

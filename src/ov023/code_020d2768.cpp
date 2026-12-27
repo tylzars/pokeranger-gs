@@ -170,21 +170,19 @@ void CWaterInfoState::func_v3() {
     v1->func_v3();
 }
 
-struct Unk0206abb0;
-
-s32 func_ov023_020d2f28(CWaterInfoState *a0, Unk0206abb0 *a1, s32 a2) {
+s32 func_ov023_020d2f28(CWaterInfoState *a0, NNSG2dFont *a1, s32 a2) {
     s32 v1;
 
-    return 0x60 - ((v1 = NNSi_G2dFontGetStringWidth((NNSG2dFont *) a1, 0, (const u8 *) a2, 0)) % 2 + v1 / 2);
+    return 0x60 - ((v1 = NNSi_G2dFontGetStringWidth(a1, 0, (const u8 *) a2, 0)) % 2 + v1 / 2);
 }
 
 void CWaterInfoState::func_ov023_020d2f58(s32 a1, s32 a2, s32 a3) {
-    struct Unk02008fb8B *v1;
+    NNSG2dFont *v1;
     s32 v2;
     CBGText *v3;
 
-    v1 = (Unk02008fb8B *) data_020aa750.func_02008fb8(0x1000114);
+    v1 = data_020aa750.func_02008fb8(0x1000114);
     v2 = (s32) data_020aa770.func_0200918c(0x100010f, a3);
     v3 = &mUnk_1dc[a1];
-    v3->func_v3(0, a2, func_ov023_020d2f28(this, (Unk0206abb0 *) v1, v2), 1, (const void *) v2, 0);
+    v3->func_v3(0, a2, func_ov023_020d2f28(this, v1, v2), 1, (const void *) v2, 0);
 }

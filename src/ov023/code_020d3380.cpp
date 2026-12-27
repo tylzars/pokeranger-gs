@@ -50,23 +50,10 @@ CActor *CWaterEnemyObjectManage::func_v8() {
     return new CWaterEnemyObject;
 }
 
-struct Unkov023_020d33a0Y {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
-struct Unkov023_020d33a0X {
-    /* 000 */ struct Unkov023_020d33a0Y *mUnk_00;
-    /* 004 */ s32 pad_04[1];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 pad_0c[0x1c6];
-    /* 1d2 */ u8 mUnk_1d2;
-};
-
 void CWaterEnemyObjectManage::func_ov023_020d33a0() {
     s32 v1;
     u32 v2;
-    struct Unkov023_020d33a0X *v3;
+    CActor *v3;
 
     if (mUnk_08 == 0) {
         return;
@@ -74,10 +61,10 @@ void CWaterEnemyObjectManage::func_ov023_020d33a0() {
     v1 = 4;
     v2 = 0;
     while (v2 < mUnk_04) {
-        v3 = (struct Unkov023_020d33a0X *) func_02012934(0, 1);
-        ((CActor *) v3)->func_v7();
+        v3 = func_02012934(0, 1);
+        v3->func_v7();
         v3->mUnk_08 = v2 | 0x10000000;
-        v3->mUnk_1d2 = v1;
+        v3->mUnk_148.mUnk_8a = v1;
         v1++;
         v2++;
         if (v1 >= 0x20) {
@@ -88,16 +75,16 @@ void CWaterEnemyObjectManage::func_ov023_020d33a0() {
 
 void CWaterEnemyObjectManage::func_v6(s32 a1) {
     u32 v1;
-    struct Unkov023_020d3420C *v2;
-    struct Unkov023_020d3420C *v3;
+    CActor *v2;
+    CActor *v3;
 
     if (mUnk_08) {
         for (v1 = 0; v1 < mUnk_04; v1++) {
-            v2 = (struct Unkov023_020d3420C *) mUnk_08[v1];
-            if (v2 && (u32) (v2->mUnk_04 << 0x1f) >> 0x1f != 0) {
+            v2 = mUnk_08[v1];
+            if (v2 && v2->mUnk_04_0 != 0) {
                 mUnk_14 = (u16) v2->mUnk_08;
-                v3 = (struct Unkov023_020d3420C *) mUnk_08[v1];
-                v3->mUnk_00->mUnk_08(v3, 1);
+                v3 = mUnk_08[v1];
+                v3->func_v2(1);
             }
         }
     }

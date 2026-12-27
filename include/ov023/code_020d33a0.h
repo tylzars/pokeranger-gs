@@ -14,23 +14,12 @@ class IDrawableListener;
 struct Unk01ff8050B;
 class CSkyCapturePokemon;
 class CWaterEnemyObject;
-struct Unkov023_020d3420C;
 
 struct Unk020031ac;
-// The object a water blur entry draws.
-class UnkStruct_020d5d88B {
-public:
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual void func_v2(IDrawableListener *a1, s32 a2);
-
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unkov023_020d5d88 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ UnkStruct_020d5d88B *mUnk_08;
+    /* 08 */ class CActorDLCell *mUnk_08;
     /* 0c */ s32 mUnk_0c;
 };
 
@@ -128,12 +117,6 @@ public:
     /* 95a */ s16 mUnk_95a;
 };
 
-struct Unkov023_020d3420C {
-    /* 0 */ struct Unk01ff8050B *mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
 void func_ov023_020d5c4c(CWaterActor::CDrawBlur *a0, s32 a1, s32 a2, s32 a3);
 void func_ov023_020d5c8c(CWaterActor::CDrawBlur *a0);
-void func_ov023_020d5ca0(CWaterActor::CDrawBlur *p, s32 a1, s32 a2, s32 a3, s32 a4);
+void func_ov023_020d5ca0(CWaterActor::CDrawBlur *p, s32 a1, s32 a2, s32 a3, class CActorDLCell *a4);

@@ -34,7 +34,7 @@ struct Unkov023_020d5ed8 {
     void func_ov023_020d60ec();
     void func_ov023_020d6160(s32 a1, s32 a2, s32 a3);
     void func_ov023_020d63bc(s32 a1, s32 a2);
-    s32 func_ov023_020d63d4(struct Unkov023_020d63d4Y *a1, s32 a2, s32 a3);
+    s32 func_ov023_020d63d4(const struct Unkov023_020d63d4Y *a1, s32 a2, s32 a3);
 
     /* 000 */ Unkov023_020d5ed8Wave mUnk_00[4];
     /* 090 */ s32 mUnk_90;

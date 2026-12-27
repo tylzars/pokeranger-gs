@@ -123,7 +123,7 @@ void CWaterActor::func_v3() {
     v8 = v6->mUnk_04 + a0->mUnk_20.mUnk_24.mUnk_04 -
              (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08 + func_ov023_020d5b84_inline(a0)) >>
          0xc;
-    func_ov023_020d5ca0(&a0->mUnk_214, v7, v8, a0->CActor::func_v21(), (s32) v5);
+    func_ov023_020d5ca0(&a0->mUnk_214, v7, v8, (s32) a0->CActor::func_v21(), v5);
     data_020ab4a0.func_0200ce9c(&a0->mUnk_214);
 }
 
@@ -149,7 +149,7 @@ void func_ov023_020d5c8c(CWaterActor::CDrawBlur *a0) {
     v1->mUnk_1d8 = v1->mUnk_1d8 & ~4;
 }
 
-void func_ov023_020d5ca0(CWaterActor::CDrawBlur *p, s32 a1, s32 a2, s32 a3, s32 a4) {
+void func_ov023_020d5ca0(CWaterActor::CDrawBlur *p, s32 a1, s32 a2, s32 a3, CActorDLCell *a4) {
     p->mUnk_114++;
     if (p->mUnk_114 >= p->mUnk_110) {
         p->mUnk_114 = 0;
@@ -167,7 +167,7 @@ void func_ov023_020d5ca0(CWaterActor::CDrawBlur *p, s32 a1, s32 a2, s32 a3, s32 
     p->mUnk_04 = a3;
     p->mUnk_10[0].mUnk_00 = a1;
     p->mUnk_10[0].mUnk_04 = a2;
-    p->mUnk_10[0].mUnk_08 = (UnkStruct_020d5d88B *) a4;
+    p->mUnk_10[0].mUnk_08 = a4;
     p->mUnk_10[0].mUnk_0c = 0x1f;
 }
 
