@@ -484,7 +484,7 @@ s32 Unk020bd32c::func_0205cde0(s32 a1) {
     return 0;
 }
 
-s32 func_0205ce7c(s32 a0, s32 a1) {
+s32 func_0205ce7c(Unk020bd32c *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -576,7 +576,7 @@ s32 Unk020bd32c::func_0205d16c() {
     }
 }
 
-void func_0205d1cc(s32 a0, s32 a1) {
+void func_0205d1cc(Unk020bd32c *a0, s32 a1) {
     func_0205c3a4_inline7()->mUnk_1414[a1 >> 3] |= 1 << (a1 & 7);
 }
 
@@ -590,7 +590,7 @@ s32 Unk020bd32c::func_0205d200(s32 a1) {
     return v1;
 }
 
-void func_0205d234(s32 a0, s32 a1, s32 a2, s32 a3) {
+void func_0205d234(Unk020bd32c *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
 
     if (a1 >= 0x188 || a2 >= 0x20) {

@@ -598,11 +598,11 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
             CFieldTargetObject *p = mUnk_1f3c->func_02012dd0(i);
 
             if (p != NULL) {
-                func_0205d234((s32) g, mUnk_1f30, i, p->func_v52());
+                func_0205d234(g, mUnk_1f30, i, p->func_v52());
                 g->func_0205d2ec(mUnk_1f30, i, !p->mUnk_04_0);
             }
         }
-        func_0205d1cc((s32) g, mUnk_1f30);
+        func_0205d1cc(g, mUnk_1f30);
         if (mUnk_1f44 != NULL && (func_v16() & 0x40)) {
             mUnk_1f44->func_v6(a);
         }

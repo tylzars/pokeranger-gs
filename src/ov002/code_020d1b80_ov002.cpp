@@ -623,9 +623,9 @@ void func_ov002_020d3758(void) {
     func_0200e3c0(data_020ab588.mUnk_97f0, (CScene * (*) (s32)) func_0203e6e4);
 }
 
-void func_ov002_020d3778(s32 a0, s32 (*a1)(...)) {
-    a1 = (s32(*)(...))(data_020b4d94 ? *data_020b4d94 : 0);
-    func_0200e3c0(data_020ab588.mUnk_97f0, (CScene * (*) (s32)) a1);
+void func_ov002_020d3778(s32 a0, CScene *(*a1)(s32)) {
+    a1 = (CScene * (*) (s32))(data_020b4d94 ? *data_020b4d94 : 0);
+    func_0200e3c0(data_020ab588.mUnk_97f0, a1);
 }
 
 void UnkStruct_020d3894::func_ov002_020d37a8() {

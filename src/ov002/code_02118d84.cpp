@@ -926,7 +926,7 @@ s32 func_ov002_02119bec(s32 *a0) {
             v5->mUnk_1e34.func_0200e920(v4);
         }
     }
-    func_0205ce7c((s32) (&data_020bd32c), v1);
+    func_0205ce7c(&data_020bd32c, v1);
     return 0;
 }
 

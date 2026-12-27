@@ -356,4 +356,4 @@ extern s32 *data_020b4d94;
 extern u8 data_ov002_02120880[];
 
 void func_ov002_020d3758(void);
-void func_ov002_020d3778(s32 a0, s32 (*a1)(...));
+void func_ov002_020d3778(s32 a0, class CScene *(*a1)(s32));
