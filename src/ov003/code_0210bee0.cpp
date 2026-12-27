@@ -933,7 +933,7 @@ void CSkyPlayer::func_ov003_0210d69c() {
     if (!v4) {
         return;
     }
-    mUnk_b3c.func_ov003_0210dfd4((s32) v4, (s32) &mUnk_1dc);
+    mUnk_b3c.func_ov003_0210dfd4(v4, (struct Vec3 *) &mUnk_1dc);
     data_020ab4a0.func_0200ce9c(&mUnk_b3c);
 }
 
@@ -1262,8 +1262,8 @@ void CSkyPlayer::func_ov003_0210df34(s32 a1, s32 a2) {
     mUnk_b3a = 0x10000 / a2;
 }
 
-void Unkov003_0210df78::func_ov003_0210df78(s32 a1, s32 a2, s32 a3) {
-    struct Unkov003_0210df78B *v1;
+void CSkyPlayer::CDrawBlur::func_ov003_0210df78(s32 a1, s32 a2, s32 a3) {
+    CSkyPlayer *v1;
 
     v1 = mUnk_0c;
     v1->mUnk_1e8 = v1->mUnk_1e8 | 0x10;
@@ -1277,8 +1277,8 @@ void Unkov003_0210df78::func_ov003_0210df78(s32 a1, s32 a2, s32 a3) {
     mUnk_194 = mUnk_190;
 }
 
-void Unkov003_0210df78::func_ov003_0210dfb8() {
-    struct Unkov003_0210df78B *v1;
+void CSkyPlayer::CDrawBlur::func_ov003_0210dfb8() {
+    CSkyPlayer *v1;
 
     v1 = mUnk_0c;
     if ((v1->mUnk_1e8 & 0x10) != 0) {
@@ -1286,7 +1286,7 @@ void Unkov003_0210df78::func_ov003_0210dfb8() {
     }
 }
 
-void CSkyPlayer::CDrawBlur::func_ov003_0210dfd4(s32 a1, s32 a2) {
+void CSkyPlayer::CDrawBlur::func_ov003_0210dfd4(CActorDLCell *a1, struct Vec3 *a2) {
     s32 i;
     s32 j;
 
@@ -1320,10 +1320,10 @@ void CSkyPlayer::CDrawBlur::func_ov003_0210dfd4(s32 a1, s32 a2) {
         }
     }
     mUnk_04 = 0xc00;
-    mUnk_10[0].mUnk_00 = (struct Unkov003_0210e164B *) a1;
+    mUnk_10[0].mUnk_00 = a1;
     mUnk_10[0].mUnk_04 = 0x1f;
     mUnk_10[0].mUnk_14 = mUnk_0c->mUnk_20c;
-    mUnk_10[0].mUnk_08 = *(Vec3 *) a2;
+    mUnk_10[0].mUnk_08 = *a2;
 }
 
 s32 CSkyPlayer::CDrawBlur::func_v2(s32 a1, Unk020031ac *a2) {

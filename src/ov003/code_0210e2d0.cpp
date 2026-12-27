@@ -22,19 +22,6 @@
 #include "main/code_02010d78.h"
 #include "ov003/code_020feb94.h"
 
-struct Unkov003_0210e2d0Y {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ class CSkyPlayer *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
 struct Unkov003_0210e2d0W {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u8 pad_02[0x2];
@@ -45,7 +32,8 @@ struct Unkov003_0210e2d0V {
     /* 30 */ struct Unkov003_0210e2d0W mUnk_30[1];
 };
 
-void func_ov003_0210e2d0(Unkov003_0210e2d0Y *a0, CSkyContext *a1) {
+void CSkyPlayerControl::func_ov003_0210e2d0(CSkyContext *a1) {
+    CSkyPlayerControl *a0 = this;
     s32 v1;
 
     a0->mUnk_10 = 0;

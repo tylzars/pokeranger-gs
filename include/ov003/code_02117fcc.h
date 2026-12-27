@@ -4,20 +4,19 @@
 class CSkyPlayer;
 
 class CStaffrollContext;
+class CSkyContext;
 struct Unkov003_02122cd8;
 struct Unk01ff8050B;
 class CStaffrollScene;
-struct Unkov003_0211806cB;
-
 class CSkyGamePlayerControl {
 public:
     CSkyGamePlayerControl() : mUnk_04(0) {}
     void func_ov003_02118014(class CSkyPlayer *a1, struct Unkov003_02122cd8 *a2);
-    void func_ov003_021180d4(struct Unkov003_0211806cB *a1, s32 a2);
-    void func_ov003_021181a0(struct Unkov003_0211806cB *a1, s32 a2);
+    void func_ov003_021180d4(CSkyContext *a1, s32 a2);
+    void func_ov003_021181a0(CSkyContext *a1, s32 a2);
     s32 func_ov003_02118410();
     s32 func_ov003_021184d4();
-    virtual void func_v0(struct Unkov003_0211806cB *a1);
+    virtual void func_v0(CSkyContext *a1);
 
     /* 04 */ class CSkyPlayer *mUnk_04;
     /* 08 */ struct Unkov003_02122cd8 *mUnk_08;
@@ -35,9 +34,3 @@ public:
     /* 34 */ s32 mUnk_34;
 };
 
-struct Unkov003_0211806cB {
-    /* 000 */ u8 pad_00[0x270];
-    /* 270 */ s32 mUnk_270;
-    /* 274 */ u8 pad_274[0xbd4];
-    /* e48 */ s32 mUnk_e48;
-};

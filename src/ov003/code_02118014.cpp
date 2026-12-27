@@ -130,11 +130,11 @@ void CSkyGamePlayerControl::func_ov003_02118014(CSkyPlayer *a1, Unkov003_02122cd
     mUnk_04->func_ov003_0210c6e4(1);
 }
 
-void CSkyGamePlayerControl::func_v0(Unkov003_0211806cB *a1) {
+void CSkyGamePlayerControl::func_v0(CSkyContext *a1) {
     s32 v1;
 
     v1 = 0;
-    if (a1->mUnk_270 == 0xc) {
+    if (a1->mUnk_18.mUnk_258 == 0xc) {
         if ((mUnk_04->mUnk_1e8 & 0x4000000) == 0) {
             v1 = func_ov003_021184d4();
             if (v1 == 0) {
@@ -150,7 +150,7 @@ void CSkyGamePlayerControl::func_v0(Unkov003_0211806cB *a1) {
     func_ov003_021181a0(a1, v1);
 }
 
-void CSkyGamePlayerControl::func_ov003_021180d4(struct Unkov003_0211806cB *a1, s32 a2) {
+void CSkyGamePlayerControl::func_ov003_021180d4(CSkyContext *a1, s32 a2) {
     s32 v1;
     class CSkyPlayer *v2;
     s32 v4;
@@ -189,7 +189,7 @@ void CSkyGamePlayerControl::func_ov003_021180d4(struct Unkov003_0211806cB *a1, s
     mUnk_04->func_ov003_0210cf10(mUnk_30);
 }
 
-void CSkyGamePlayerControl::func_ov003_021181a0(Unkov003_0211806cB *a1, s32 a2) {
+void CSkyGamePlayerControl::func_ov003_021181a0(CSkyContext *a1, s32 a2) {
     struct Unkov003_02122cd8 *p = data_ov003_02122cd8;
     s32 v1 = p->mUnk_58.x;
     s32 v2 = p->mUnk_58.y;

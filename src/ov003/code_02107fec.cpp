@@ -74,9 +74,8 @@ void CSkyEventFlightState::func_v0(CStaffrollContext *a1) {
 }
 
 void CSkyEventFlightState::Proc(class CSkyContext *a1, s32 a2) {
-    struct Unkov003_021080e0Y *p1 = (struct Unkov003_021080e0Y *) a1;
     CSkyEventFlightState *state = this;
-    CSkyContext *ctx = (CSkyContext *) p1;
+    CSkyContext *ctx = a1;
     s32 v1;
     CSkyGamePlayerControl *v2;
 
@@ -98,7 +97,7 @@ void CSkyEventFlightState::Proc(class CSkyContext *a1, s32 a2) {
         ctx->mUnk_e44 = 6;
     }
     v2 = &state->mUnk_14;
-    v2->func_v0((Unkov003_0211806cB *) p1);
+    v2->func_v0(a1);
 }
 
 void CSkyEventFlightState::func_v5(CSkyContext *a1) {}

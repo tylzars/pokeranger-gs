@@ -67,10 +67,12 @@ public:
         virtual void func_v3(IDrawableListener *a1);
 
         /* 00c */ CSkyPlayer *mUnk_0c;
-        void func_ov003_0210dfd4(s32 a1, s32 a2);
+        void func_ov003_0210df78(s32 a1, s32 a2, s32 a3);
+        void func_ov003_0210dfb8();
+        void func_ov003_0210dfd4(class CActorDLCell *a1, struct Vec3 *a2);
 
         struct Element {
-            /* 00 */ struct Unkov003_0210e164B *mUnk_00;
+            /* 00 */ class CActorDLCell *mUnk_00;
             /* 04 */ s32 mUnk_04;
             /* 08 */ Vec3 mUnk_08;
             /* 14 */ s32 mUnk_14;
@@ -81,7 +83,8 @@ public:
         /* 194 */ s32 mUnk_194;
         /* 198 */ s32 mUnk_198;
         /* 19c */ s32 mUnk_19c;
-        /* 1a0 */ u8 pad_1a0[0x4];
+        /* 1a0 */ u16 mUnk_1a0;
+        /* 1a2 */ u8 pad_1a2[0x2];
         /* 1a4 */ s32 mUnk_1a4;
     };
 

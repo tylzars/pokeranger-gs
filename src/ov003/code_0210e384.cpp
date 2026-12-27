@@ -28,36 +28,37 @@
 #include "ov003/code_0210046c.h"
 #include "ov003/code_02105720.h"
 #include "ov003/code_0210c32c.h"
+#include "ov003/code_02114138.h"
 
-void CSkyPlayerControl::func_v0(Unkov003_0210e384 *a1) {
+void CSkyPlayerControl::func_v0(CSkyContext *a1) {
     s32 v1;
 
-    v1 = a1->mUnk_270;
+    v1 = a1->mUnk_18.mUnk_258;
     if (v1 != 1 && v1 != 7 && v1 != 8) {
         return;
     }
     func_ov003_0210e3a4(a1);
 }
 
-static inline BOOL func_ov003_0210e3a4_inline(struct Unkov003_0210e3a4C *a0, s32 a1) {
+static inline BOOL func_ov003_0210e3a4_inline(UnkStruct_ov003_02114138 *a0, s32 a1) {
     return (a0->mUnk_cd0 & a1) != 0;
 }
 
-void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
+void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
     s32 d;
     s32 e;
     struct Unkov003_02122cd8 *j;
     s32 c;
-    struct Unkov003_0210e3a4C *b;
+    UnkStruct_ov003_02114138 *b;
     b = &a1->mUnk_128c;
 
-    if ((a1->mUnk_270 == 1 || a1->mUnk_270 == 7) && mUnk_04->mUnk_2bc != 0) {
+    if ((a1->mUnk_18.mUnk_258 == 1 || a1->mUnk_18.mUnk_258 == 7) && mUnk_04->mUnk_2bc != 0) {
         if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
             data_020b6468.func_020266dc(0xef, -1);
         }
         data_020b617c.func_0202208c(0x1ca);
         mUnk_04->mUnk_b3c.func_ov003_0210dfb8();
-        ((CSkyPlayer *) mUnk_04)->func_ov003_0210caf0();
+        mUnk_04->func_ov003_0210caf0();
     }
     if (func_ov003_0210e3a4_inline(b, 4) == TRUE) {
         if (func_ov003_0210e3a4_inline(b, 1) == FALSE) {
@@ -124,7 +125,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
         }
         h += g;
         mUnk_04->mUnk_262 = h;
-        mUnk_08->mUnk_5c = h;
+        mUnk_08->mUnk_58.y = h;
         if (mUnk_04->mUnk_25c != 0) {
             if (mUnk_0c >= 0) {
                 s32 i = f * 0x11c7 / 100 + 0x38e;
@@ -162,7 +163,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
         }
         h += g;
         mUnk_04->mUnk_262 = h;
-        mUnk_08->mUnk_5c = h;
+        mUnk_08->mUnk_58.y = h;
         if (mUnk_04->mUnk_25c != 0) {
             if (mUnk_0c <= 0) {
                 s32 i = f * 0x11c7 / 100 + 0x38e;
