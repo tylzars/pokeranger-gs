@@ -562,7 +562,7 @@ void CSkyContext::InitBase(s32 a1) {
         v2->mUnk_00 |= 0xa;
         mUnk_e58->func_ov003_0210f6e0(v2);
         mUnk_e5c->func_ov003_02111d68();
-        func_ov003_021156e8((struct Unkov003_021156e8 *) &mUnk_1f70);
+        func_ov003_021156e8((Unkov003_02115698 *) &mUnk_1f70);
         mUnk_2330 = 0;
         if (mUnk_2250 == 1) {
             mUnk_1fd0.func_ov003_021056ac(data_020bd508.mUnk_00 + 0x514);
@@ -685,10 +685,10 @@ void CSkyContext::func_ov003_02101b48(s32 a1) {
     mUnk_2284[v1] = a1;
 }
 
-void Unkov003_02101ba4::func_ov003_02101ba4() {
+void CSkyContext::func_ov003_02101ba4() {
     s32 v1;
 
-    v1 = mUnk_2c4;
+    v1 = mUnk_18.mUnk_2ac;
     if (v1 <= 0) {
         return;
     }

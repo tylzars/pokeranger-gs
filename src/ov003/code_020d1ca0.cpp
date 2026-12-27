@@ -873,10 +873,10 @@ void CCaptureContext::func_v8() {
             }
         }
     }
-    ((Unkov003_020d3394 *) this)->func_ov003_020d3470();
+    func_ov003_020d3470();
 }
 
-void Unkov003_020d3394::func_ov003_020d3470() {}
+void CCaptureContext::func_ov003_020d3470() {}
 
 void CCaptureContext::func_v9() {
     struct Unkov003_020d32dcZ **v1;

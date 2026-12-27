@@ -66,7 +66,7 @@ void CSkyExitState::Proc(class CSkyContext *a1, s32 a2) {
     if (v1 < 0) {
         v1 = 0x39;
     }
-    (((struct Unkov003_02101ba4 *) a1))->func_ov003_02101ba4();
+    (((CSkyContext *) a1))->func_ov003_02101ba4();
     if (a1->mUnk_e4c < 0) {
         a1->mUnk_e4c = v1;
     }

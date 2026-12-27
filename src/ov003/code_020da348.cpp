@@ -61,7 +61,7 @@ Unkov003_020da348::~Unkov003_020da348() {
     func_ov003_020da414(&mUnk_00);
 }
 
-void Unkov003_020da39c::func_ov003_020da39c() {
+void Unkov003_020da348::func_ov003_020da39c() {
     struct Unkov003_020dcb38 *v1;
     struct Unkov003_020d1d38W *v2;
 

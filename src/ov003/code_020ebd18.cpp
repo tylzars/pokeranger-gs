@@ -514,8 +514,8 @@ void Unkov003_020eb7c4::func_ov003_020ec8dc(struct Unk020031ac *a1) {
     }
 }
 
-s32 Unkov003_020ec94c::func_ov003_020ec94c() {
-    struct Unkov003_020ec94cB *v1;
+s32 Unkov003_020eb7c4::func_ov003_020ec94c() {
+    Unkov003_020ea56cV *v1;
 
     v1 = mUnk_ed0;
     if (v1) {

@@ -34,7 +34,6 @@ struct Unk02009064;
 class CSkyContext;
 class CStaffrollContext;
 class CSkyCaptureContext;
-struct Unkov003_02101ba4;
 class CSkyEnemyObject;
 struct Unkov003_02115bac;
 struct Unkov003_0211617c;
@@ -91,6 +90,7 @@ struct Unkov003_02115bac {
 
 class CSkyContext {
 public:
+    void func_ov003_02101ba4();
     CSkyContext() : mUnk_e40(0), mUnk_e44(0), mUnk_e48(0x4bd), mUnk_e4c(-1), mUnk_e50(-1), mUnk_2274(0), mUnk_23b0(0) {}
     ~CSkyContext();
     void func_ov003_02101a88();
@@ -171,15 +171,6 @@ public:
     struct Unk020b617c_52 *func_ov003_021019e8(s32 a1);
 
     /* 23d0 */ struct Unkov003_02119264 mUnk_23d0;
-};
-
-struct Unkov003_02101ba4 {
-    void func_ov003_02101ba4();
-    /* 000 */ u8 pad_00[0x2c4];
-    /* 2c4 */ s32 mUnk_2c4;
-    /* 2c8 */ u8 pad_2c8[0xb84];
-    /* e4c */ s32 mUnk_e4c;
-    /* e50 */ s32 mUnk_e50;
 };
 
 extern CSkyContext *data_ov003_02123148;

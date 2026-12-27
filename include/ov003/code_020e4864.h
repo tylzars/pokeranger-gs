@@ -9,14 +9,7 @@ class CCaptureContext;
 struct Unkov003_020e45d8;
 struct Unkov003_020e45d8;
 struct Unkov003_020e498cY;
-struct Unkov003_020e4d48Z;
 struct Unkov003_020e45d8;
-
-struct Unkov003_020e4d48Z {
-    s32 func_ov003_020e4d48(s32 a1);
-    /* 00 */ s32 pad_00[8];
-    /* 20 */ struct Unkov003_020e461c *mUnk_20;
-};
 
 void func_ov003_020e498c(CCapturePlayer **a0, struct Unkov003_020e498cY *a1, s32 a2);
 void func_ov003_020e49e8(CCapturePlayer **a0, s32 a1, s32 a2, s32 a3);

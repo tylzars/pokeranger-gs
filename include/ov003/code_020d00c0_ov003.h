@@ -82,6 +82,7 @@ struct Unkov003_020d4fc0 {
 struct Unkov003_020d1578B;
 class CCaptureContext {
 public:
+    void func_ov003_020d3470();
     CCaptureContext()
         : mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_18(-1), mUnk_20(0), mUnk_24(0), mUnk_28(0xffff), mUnk_2a(0),
           mUnk_2b(0), mUnk_2c(0), mUnk_2d(0), mUnk_2e(0), mUnk_2f(0), mUnk_30(0), mUnk_31(0), mUnk_32(0), mUnk_33(0),

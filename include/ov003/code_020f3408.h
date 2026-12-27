@@ -4,7 +4,6 @@
 #include "main/code_02012314.h"
 struct Unkov003_020eb170D;
 struct Unkov003_020f3968Z;
-struct Unkov003_020f727cB;
 struct Unkov003_020e16d0V;
 
 class CCapturePokemon;
@@ -51,7 +50,7 @@ public:
     void func_ov003_020f3f4c();
     s32 func_ov003_020f3fa0();
     void func_ov003_020f3ff8();
-    void func_ov003_020f404c(s32 a1, Unkov003_020f727cB *a2);
+    void func_ov003_020f404c(s32 a1, s32 a2);
     CCapturePokemon *func_ov003_020f360c(struct Unkov003_020f360cZ *a1, CCapturePokemonState *a2);
 
     /* 14 */ s32 mUnk_14;

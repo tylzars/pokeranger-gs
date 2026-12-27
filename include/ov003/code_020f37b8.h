@@ -16,29 +16,4 @@ typedef s32 (*FN)(...);
 struct Unk020031ac;
 struct Unkov003_020e16d0V;
 struct Unkov003_020eb170D;
-struct Unkov003_020f727c;
-struct Unkov003_020f727cB;
-struct Unkov003_020f727cC;
-struct Unkov003_020f72cc;
 
-struct Unkov003_020f727c {
-    void func_ov003_020f727c(s32 a1, struct Unkov003_020f727cB *a2);
-    /* 0000 */ u8 pad_00[0x2c38];
-    /* 2c38 */ struct Unkov003_020f727cC *mUnk_2c38;
-};
-
-struct Unkov003_020f727cB {
-    /* 0 */ u8 pad_00[0xf];
-    /* f */ u8 mUnk_0f;
-};
-
-struct Unkov003_020f727cC {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ struct Unkov003_020f727cB *mUnk_20;
-};
-
-struct Unkov003_020f72cc {
-    s32 func_ov003_020f72cc();
-    /* 000 */ u8 pad_00[0x1e6];
-    /* 1e6 */ u16 mUnk_1e6;
-};

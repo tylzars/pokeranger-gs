@@ -353,12 +353,7 @@ void func_ov003_021156d8(s32 a0) {
     ((CBGText *) (a0 + 0x10))->func_0200650c();
 }
 
-struct Unkov003_021156e8 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unkov003_021156e8C *mUnk_10;
-};
-
-void func_ov003_021156e8(struct Unkov003_021156e8 *a0) {
+void func_ov003_021156e8(Unkov003_02115698 *a0) {
     data_020aa714.func_02008e30(0, 0, 0xc, 0x1000116);
     ((CBGText *) &a0->mUnk_10)->func_02006544(3, 5, 1);
     ((CBGText *) &a0->mUnk_10)->func_v2(1);
@@ -368,7 +363,7 @@ void func_ov003_02115748(void *a0, s32 a1) {
     func_ov003_021157ac((struct UnkS32x4 *) a0);
 }
 
-void Unkov003_02115828Y::func_ov003_02115754(s32 a1, s32 a2) {
+void Unkov003_02115698::func_ov003_02115754(s32 a1, s32 a2) {
     if (a2 != 0) {
         mUnk_00 = 0;
         mUnk_04 = a2;
@@ -405,7 +400,11 @@ static inline s32 func_ov003_02115828_inline() {
     return GX_GetVisiblePlane();
 }
 
-void Unkov003_02115828Y::func_ov003_02115828(u32 a1, s32 a2, s32 a3, s32 a4) {
+static inline void func_ov003_02115828_inline2(s32 a0) {
+    GX_SetVisiblePlane(a0);
+}
+
+void Unkov003_02115698::func_ov003_02115828(u32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     const char *v2;
     s32 v3;

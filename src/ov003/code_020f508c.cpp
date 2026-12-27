@@ -71,6 +71,7 @@
 #include "main/code_0205341c.h"
 #include "main/code_0205f000.h"
 #include "main/code_020096fc.h"
+#include "main/code_02052d68.h"
 
 typedef s32 (*FN)(...);
 
@@ -1298,17 +1299,18 @@ void CCapturePokemon::func_ov003_020f724c(s32 a1) {
     }
 }
 
-void Unkov003_020f727c::func_ov003_020f727c(s32 a1, Unkov003_020f727cB *a2) {
-    struct Unkov003_020f727cZ b0;
+void CCapturePokemon::func_ov003_020f727c(s32 a1, s32 a2) {
+    Unk020031ac b0;
+    CPokemonSkill *v1;
 
     b0.mUnk_00 = a1;
     b0.mUnk_04 = a2;
-    a2 = mUnk_2c38 ? mUnk_2c38->mUnk_20 : 0;
-    a2->mUnk_0f = 1;
-    ((CPokemonSkill *) (mUnk_2c38 ? mUnk_2c38->mUnk_20 : 0))->func_02055154((Unk020031ac *) (&b0));
+    v1 = mUnk_2c38 ? mUnk_2c38->mUnk_18[2] : 0;
+    v1->mUnk_0f = 1;
+    (mUnk_2c38 ? mUnk_2c38->mUnk_18[2] : 0)->func_02055154(&b0);
 }
 
-s32 Unkov003_020f72cc::func_ov003_020f72cc() {
+s32 CCapturePokemon::func_ov003_020f72cc() {
     s32 v1;
     s32 v2;
     s32 v3;

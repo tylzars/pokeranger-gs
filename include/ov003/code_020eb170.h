@@ -35,6 +35,7 @@ struct Unkov003_020eb170D {
 };
 
 struct Unkov003_020eb7c4 {
+    s32 func_ov003_020ec94c();
     Unkov003_020eb7c4();
     ~Unkov003_020eb7c4();
     void func_ov003_020eb850(s32 a1, class CCapturePlayer *a2, s32 a3);

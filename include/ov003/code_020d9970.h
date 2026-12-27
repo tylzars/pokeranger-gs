@@ -11,7 +11,6 @@ class CCapturePichuSupportBigIcon;
 class CCapturePichuSupport;
 struct Unkov003_020d1d38W;
 struct Unkov003_020da348;
-struct Unkov003_020da39c;
 struct Unkov003_020dcb38;
 
 struct Unk020031ac;
@@ -117,6 +116,7 @@ public:
 };
 
 struct Unkov003_020da348 {
+    void func_ov003_020da39c();
     Unkov003_020da348();
     ~Unkov003_020da348();
     void func_ov003_020da4c8(s32 a1);
@@ -133,17 +133,6 @@ struct Unkov003_020da348 {
     /* 0001 */ u8 pad_01[0x3];
     /* 0004 */ CCapturePichuSupport mUnk_04;
     /* 1610 */ CCapturePichuSupportBigIcon mUnk_1610;
-    /* 17fc */ s32 mUnk_17fc;
-    /* 1800 */ s32 mUnk_1800;
-    /* 1804 */ s32 mUnk_1804;
-    /* 1808 */ s32 mUnk_1808;
-    /* 180c */ s32 mUnk_180c;
-};
-
-struct Unkov003_020da39c {
-    void func_ov003_020da39c();
-    /* 0000 */ u8 mUnk_00;
-    /* 0001 */ u8 pad_01[0x17fb];
     /* 17fc */ s32 mUnk_17fc;
     /* 1800 */ s32 mUnk_1800;
     /* 1804 */ s32 mUnk_1804;

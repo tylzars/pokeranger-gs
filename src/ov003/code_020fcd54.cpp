@@ -163,7 +163,7 @@ void CCaptureIntrusionState::func_v3() {
 
     data_ov003_0211e224->mUnk_54->func_ov003_020f91dc();
     for (s32 i = 0; i < mUnk_20; i++) {
-        ((Unkov003_020fd454 *) &mUnk_1c[i])->func_ov003_020fd454();
+        mUnk_1c[i].func_ov003_020fd454();
     }
 }
 
@@ -265,11 +265,11 @@ void func_ov003_020fd36c(Unkov003_020fd260 *a0) {
     a0->mUnk_28 = a0->mUnk_28 + 1;
 }
 
-void Unkov003_020fd454::func_ov003_020fd454() {
+void Unkov003_020fd260::func_ov003_020fd454() {
     if (mUnk_00 == 0) {
         return;
     }
-    mUnk_0c->func_0200b95c(reg_GX_DISPCNT & 0x300010, data_020aa7d4, mUnk_20);
+    mUnk_0c->func_0200b95c(reg_GX_DISPCNT & 0x300010, data_020aa7d4, &mUnk_20);
 }
 
 void func_ov003_020fd494(Unkov003_020fd260 *a0, s32 a1) {

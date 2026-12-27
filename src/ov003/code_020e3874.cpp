@@ -42,7 +42,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
             func_ov003_020e22d4();
             func_ov003_020dfa94(this);
             if (a1 == 0x82) {
-                data_ov003_0211e22c->func_ov003_020f404c(c << 0xc, (struct Unkov003_020f727cB *) (d << 0xc));
+                data_ov003_0211e22c->func_ov003_020f404c(c << 0xc, d << 0xc);
             }
             func_ov003_020dfb58(b, c << 0xc, d << 0xc);
             if (mUnk_159 == 1) {

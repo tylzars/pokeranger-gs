@@ -9,19 +9,7 @@
 #include "ov003/code_0210046c.h"
 #include "ov003/code_021018e4.h"
 
-struct Unkov003_02115828Y;
 struct Unkov003_02122cd8;
-
-struct Unkov003_02115828Y {
-    void func_ov003_02115754(s32 a1, s32 a2);
-    void func_ov003_02115828(u32 a1, s32 a2, s32 a3, s32 a4);
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ CBGText mUnk_10;
-    /* 05c */ s32 mUnk_5c;
-};
 
 extern s32 data_ov003_0211c9c0[];
 extern struct Unkov003_02122cd8 data_ov003_02122cd8[4];

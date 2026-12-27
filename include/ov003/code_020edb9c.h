@@ -155,6 +155,8 @@ struct Unk020031ac;
 struct Unkov003_020f4a14;
 class CCapturePokemon : public CCaptureActor {
 public:
+    s32 func_ov003_020f72cc();
+    void func_ov003_020f727c(s32 a1, s32 a2);
     CCapturePokemon();
     virtual ~CCapturePokemon();
     virtual void func_v2(s32 a1);

@@ -91,6 +91,7 @@ struct Unkov003_0211e228 {
 };
 
 struct Unkov003_020e45d8 {
+    s32 func_ov003_020e4d48(s32 a1);
     Unkov003_020e45d8();
     ~Unkov003_020e45d8();
     s32 func_ov003_020e4d58();
@@ -136,7 +137,6 @@ class CCaptureDeltaChargePoint;
 class CCaptureCircle;
 class CCaptureDeltaLine;
 struct Unkov003_020d32dcZ;
-struct Unkov003_020d3394;
 struct Unkov003_020d5830;
 struct Unkov003_020dce30B;
 struct Unkov003_020dce30C;
@@ -196,22 +196,6 @@ struct Unkov003_020d32dcZ {
     /* 14 */ s32 (*mUnk_14)(...);
     /* 18 */ s32 (*mUnk_18)(...);
     /* 1c */ s32 (*mUnk_1c)(...);
-};
-
-struct Unkov003_020d3394 {
-    void func_ov003_020d3470();
-    /* 000 */ u8 pad_00[0x20];
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 pad_24[0x4];
-    /* 028 */ u16 mUnk_28;
-    /* 02a */ u8 pad_2a[0x1e];
-    /* 048 */ s32 mUnk_48;
-    /* 04c */ u8 pad_4c[0x64];
-    /* 0b0 */ struct Unkov003_020d5830 *mUnk_b0;
-    /* 0b4 */ u8 pad_b4[0x18];
-    /* 0cc */ CCaptureBG mUnk_cc;
-    /* 200 */ s32 mUnk_200;
-    /* 204 */ s32 mUnk_204;
 };
 
 struct Unkov003_020d5830 {

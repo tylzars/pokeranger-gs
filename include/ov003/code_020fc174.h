@@ -88,6 +88,7 @@ struct Unkov003_020fc174B {
 };
 
 struct Unkov003_020fd260 {
+    void func_ov003_020fd454();
     Unkov003_020fd260();
 
     /* 00 */ s32 mUnk_00;

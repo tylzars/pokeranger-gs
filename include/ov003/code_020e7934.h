@@ -9,7 +9,6 @@
 #include "main/code_02012314.h"
 
 class IDrawableListener;
-struct Unkov003_020e7e10Y;
 class CCaptureDeltaPolygon;
 class CCaptureDeltaLine;
 struct Unkov003_020e7934C;
@@ -68,4 +67,4 @@ struct Unkov003_020e7934G {
     /* c */ s32 mUnk_0c;
 };
 
-void func_ov003_020e7e10(struct Unkov003_020e7e10Y *a0);
+void func_ov003_020e7e10(CCaptureDeltaPolygon *a0);
