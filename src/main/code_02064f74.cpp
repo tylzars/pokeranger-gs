@@ -26,83 +26,86 @@
 #include "main/data_020a96b0.h"
 
 struct PrintOutputState gPrintOutputState;
+// gPrintSettings.mY bits, where PrintString writes
+#define PRINT_OUTPUT_FILE 4
+#define PRINT_OUTPUT_CALLBACK 0x10
 u8 gPrintFileBuffer[1024];
 
-char *NopPrintWrapper(char *a0) {
-    return a0;
+char *NopPrintWrapper(char *string) {
+    return string;
 }
 
-char *NopPrintOutput(char *a0) {
-    return a0;
+char *NopPrintOutput(char *string) {
+    return string;
 }
 
 void FlushPrintFile(void) {
-    void *v1;
-    s32 v2;
+    void *file;
+    s32 size;
 
-    v1 = gPrintOutputState.mFile;
-    if (v1 == 0) {
+    file = gPrintOutputState.mFile;
+    if (file == NULL) {
         return;
     }
-    v2 = gPrintOutputState.mBufferPos - gPrintFileBuffer;
-    if (v2 != 0) {
-        fwrite(gPrintFileBuffer, v2, 1, (FILE *) v1);
+    size = gPrintOutputState.mBufferPos - gPrintFileBuffer;
+    if (size != 0) {
+        fwrite(gPrintFileBuffer, size, 1, (FILE *) file);
         fflush(gPrintOutputState.mFile);
     }
     gPrintOutputState.mBufferPos = gPrintFileBuffer;
 }
 
-void WritePrintFile(char *v1) {
-    if (gPrintOutputState.mFile == 0 || *v1 == 0) {
+void WritePrintFile(char *string) {
+    if (gPrintOutputState.mFile == NULL || *string == 0) {
         return;
     }
     do {
-        *gPrintOutputState.mBufferPos++ = *v1++;
+        *gPrintOutputState.mBufferPos++ = *string++;
         if (gPrintOutputState.mBufferPos >= (u8 *) &gRandContext) {
             FlushPrintFile();
         }
-    } while (*v1 != 0);
+    } while (*string != 0);
 }
 
 struct Vec2 gPrintSettings = {0, 3};
 
-void PrintString(char *a0) {
-    s32 v2;
+void PrintString(char *string) {
+    s32 flags;
 
-    v2 = gPrintSettings.mY;
-    if ((v2 & 4) != 0) {
-        WritePrintFile(a0);
+    flags = gPrintSettings.mY;
+    if ((flags & PRINT_OUTPUT_FILE) != 0) {
+        WritePrintFile(string);
     }
-    if ((v2 & 2) != 0) {
-        NopPrintWrapper(a0);
+    if ((flags & 2) != 0) {
+        NopPrintWrapper(string);
     }
-    if ((v2 & 8) != 0) {
-        NopPrintOutput(a0);
+    if ((flags & 8) != 0) {
+        NopPrintOutput(string);
     }
-    if ((v2 & 0x10) != 0 && gPrintOutputState.mCallback != 0) {
-        gPrintOutputState.mCallback(a0, gPrintOutputState.mUnk_0c, gPrintOutputState.mUnk_08);
+    if ((flags & PRINT_OUTPUT_CALLBACK) != 0 && gPrintOutputState.mCallback != NULL) {
+        gPrintOutputState.mCallback(string, gPrintOutputState.mUnk_0c, gPrintOutputState.mUnk_08);
     }
 }
 
-void VPrintLine(char *a0, void *a1) {
-    char b0[512];
+void VPrintLine(char *format, void *args) {
+    char text[512];
 
-    vsprintf(b0, a0, (char *) a1);
-    strcat(b0, "\n");
-    PrintString(b0);
+    vsprintf(text, format, (char *) args);
+    strcat(text, "\n");
+    PrintString(text);
 }
 
-void VPrint(char *a0, char *a1) {
-    char b0[512];
+void VPrint(char *format, char *args) {
+    char text[512];
 
-    vsprintf(b0, a0, a1);
-    PrintString(b0);
+    vsprintf(text, format, args);
+    PrintString(text);
 }
 
-void PrintLine(s32 a0, s32 a1, s32 a2, s32 a3) {
-    VPrintLine((char *) a0, &a0 + 1);
+void PrintLine(s32 format, s32 firstArg, s32 secondArg, s32 thirdArg) {
+    VPrintLine((char *) format, &format + 1);
 }
 
-void VPrintWrapper(char *a0, struct Unk0206741cB *a1) {
-    VPrint(a0, (char *) a1);
+void VPrintWrapper(char *format, struct ScriptPrintArgList *args) {
+    VPrint(format, (char *) args);
 }

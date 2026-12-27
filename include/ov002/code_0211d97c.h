@@ -110,7 +110,7 @@ void func_ov002_0211e3cc(CFieldWildPokemon **a0);
 void func_ov002_0211e4e8(struct Unkov002_0211e4e8 *a0);
 void func_ov002_0211e540(struct Unkov002_0211e540 *a0);
 
-extern Unk020c20cc data_ov002_02125e74[90];
+extern ScriptSyscallFunc data_ov002_02125e74[90];
 
 struct Unkov002_0211dbb0 {
     /* 000 */ CFieldWildPokemon *mUnk_00;

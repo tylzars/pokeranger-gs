@@ -301,7 +301,7 @@ void CPokemonSkill::Init(u32 effectCount, CActorDataManage *actorDataManage) {
     mFollowPointKind = 0;
     mLaunchEffect.SetData(NULL, NULL);
     mScriptBlock = NULL;
-    mRunner.func_02065940(mScriptStack, 0x30);
+    mRunner.Init(mScriptStack, 0x30);
     mScriptManage.Init();
     mIsScriptRunning = FALSE;
 }

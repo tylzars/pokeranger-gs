@@ -33,4 +33,4 @@ void InitRandom(void) {
     gRandContext.mIncrement = 0x269ec3;
 }
 
-void func_0206515c(void) {}
+void NopRandom(void) {}

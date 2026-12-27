@@ -71,7 +71,7 @@
 #include "ov002/code_0211f2f8.h"
 #include "main/scene_ids.h"
 
-extern "C" void _ZN12Unk02064f0cZC1Ev(void *self);
+extern "C" void _ZN16MultiQuestResultC1Ev(void *self);
 
 s32 func_ov002_020d1b80(s32 a0) {
     if (a0 != 0) {
@@ -397,7 +397,7 @@ void CFieldScene::ReleaseResource() {
     }
     mUnk_14->func_v3();
     mUnk_14 = 0;
-    func_0206515c();
+    NopRandom();
     if (data_ov002_021260e0->mUnk_1f2c != SCENE_ID_BOSS_PRODUCE) {
         gSoundManager.StopSeq(0x14);
     }
@@ -441,7 +441,7 @@ s32 CFieldScene::func_v2() {
         }
     }
     if (r == SCENE_ID_COMMU_WIRELESS) {
-        _ZN12Unk02064f0cZC1Ev(&data_020c1c74);
+        _ZN16MultiQuestResultC1Ev(&gMultiQuestResult);
     }
     if (r != -2) {
         mUnk_14->func_ov002_020da5d4();

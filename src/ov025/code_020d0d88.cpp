@@ -199,7 +199,7 @@ s32 func_ov025_020d0fb0(Unkov025_020d0fb0Z *a0) {
     v2 = func_ov025_020d0a98(a0->mUnk_00);
     if (v2 != 0) {
         v3 = ((CScriptData *) &data_ov025_020d2b10.mUnk_150)->GetScriptBlock();
-        v2->mUnk_5e4.func_02065940(v2->mUnk_608, 0x80);
+        v2->mUnk_5e4.Init(v2->mUnk_608, 0x80);
         v2->mUnk_5e4.Reset();
         v2->mUnk_5e4.StartNamedFunction(v3, v1);
     }

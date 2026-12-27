@@ -835,7 +835,7 @@ s32 CFieldTargetClearState::func_ov002_020dd3bc() {
             if (mUnk_2d0 <= 4) {
                 v4 = v3->GetScriptBlock();
                 if (v4) {
-                    mUnk_584.func_02065940(mUnk_5a8, 0x80);
+                    mUnk_584.Init(mUnk_5a8, 0x80);
                     mUnk_584.StartNamedFunction(v4, data_ov002_02120f04[mUnk_2d0]);
                     v5 = mUnk_2d0 + 1;
                     mUnk_2d0 = v5;

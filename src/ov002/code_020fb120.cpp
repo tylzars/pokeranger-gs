@@ -81,7 +81,7 @@ CFieldWildPokemon::~CFieldWildPokemon() {
 void CFieldWildPokemon::func_ov002_020fb354() {
     mUnk_864 = 0;
     mUnk_868 = 0;
-    mUnk_86c.func_02065940(mUnk_890, 0x80);
+    mUnk_86c.Init(mUnk_890, 0x80);
     mUnk_bd2 = -1;
     mUnk_838 = data_020bd37c.func_0205f25c(mUnk_85c);
     mUnk_1020 = 0;

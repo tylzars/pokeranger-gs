@@ -100,7 +100,7 @@ void CDoubleScreenScene::ReleaseResource() {
     gBinaryFileLoadManage->SetAsync(0, "DoubleScreenScene.cpp", 0xb2, __FUNCTION__);
     mUnk_14->func_ov025_020d06a0();
     mUnk_14 = 0;
-    func_0206515c();
+    NopRandom();
 }
 
 s32 CDoubleScreenScene::func_v2() {

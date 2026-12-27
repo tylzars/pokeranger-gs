@@ -120,7 +120,7 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *a1) {
             a1->mUnk_b0.func_ov002_020d3bb0(z, 0x3000);
         }
     }
-    mUnk_17c.func_02065940(mUnk_1a0, 0x80);
+    mUnk_17c.Init(mUnk_1a0, 0x80);
     a1->func_v11(-1)->SetFacingMode(1, 0);
     a1->mUnk_1f44->func_ov002_02105c3c();
     mUnk_178 = 0;

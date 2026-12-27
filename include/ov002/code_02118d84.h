@@ -82,4 +82,4 @@ s32 func_ov002_021198f8(struct Vec2 *a0);
 s32 func_ov002_0211993c(s32 *a0);
 s32 func_ov002_0211997c(s32 *a0);
 
-extern Unk020c20cc data_ov002_02125860[296];
+extern ScriptSyscallFunc data_ov002_02125860[296];

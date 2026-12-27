@@ -135,7 +135,7 @@ void CCommuWaitingRoom::ReleaseResource() {
         v2->func_v3();
         mUnk_14 = 0;
     }
-    func_0206515c();
+    NopRandom();
     gSoundManager.StopSeq(0x14);
     gMessageWindow.ReleaseMessageWindow();
     func_ov002_020d3fac();

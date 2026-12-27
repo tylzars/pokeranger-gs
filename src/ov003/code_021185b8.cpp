@@ -121,7 +121,7 @@ void CStaffrollScene::ReleaseResource() {
         mUnk_14 = 0;
     }
     mUnk_14 = 0;
-    func_0206515c();
+    NopRandom();
     gSoundManager.StopSeq(0x14);
 }
 

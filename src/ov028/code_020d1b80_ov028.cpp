@@ -109,7 +109,7 @@ void CDemoScene::ReleaseResource() {
     gBinaryFileLoadManage->SetAsync(0, "DemoScene.cpp", 0x10e, __FUNCTION__);
     mUnk_14->func_ov028_020d2410();
     mUnk_14 = 0;
-    func_0206515c();
+    NopRandom();
     gSoundManager.StopSeq(0x14);
 }
 

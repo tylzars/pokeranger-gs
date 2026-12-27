@@ -146,7 +146,7 @@ void CCaptureContext::func_ov003_020d1d38() {
     SetSyscallPage(8, data_ov003_0211c608);
     SetSyscallPage(7, data_ov003_0211c9c8);
     SetSyscallPage(0xf, data_ov003_0211c610);
-    SetSyscallPage(0xd, data_020a9498);
+    SetSyscallPage(0xd, gTutorialSyscalls);
     RegisterPokemonSkillSyscalls();
     if (!func_ov003_020d4088()) {
         data_020bd2c4.LoadCaptureSkillTable();

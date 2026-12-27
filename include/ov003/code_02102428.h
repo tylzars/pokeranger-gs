@@ -77,4 +77,4 @@ struct Unkov003_02102b7cB {
     /* 5c */ struct PaletteCrossFade mUnk_5c;
 };
 
-extern Unk020c20cc data_ov003_0211c9c8[241];
+extern ScriptSyscallFunc data_ov003_0211c9c8[241];

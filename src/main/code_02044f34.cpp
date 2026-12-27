@@ -1127,46 +1127,46 @@ void CCommuScene::WriteQuestResult() {
     CCommuDataManager *loopManager;
     CCommuDataManager *parentManager;
 
-    data_020c1c74.mUnk_00 = gCommuData.mQuestId;
+    gMultiQuestResult.mQuestId = gCommuData.mQuestId;
     clearTimeLeft = gCommuData.mClearTimeLeft;
     if (clearTimeLeft >= 0x4650) {
-        data_020c1c74.mUnk_04 = 6;
+        gMultiQuestResult.mQuestState = 6;
         timeRank = 0;
     } else if (clearTimeLeft >= 0x2a30) {
-        data_020c1c74.mUnk_04 = 5;
+        gMultiQuestResult.mQuestState = 5;
         timeRank = 1;
     } else if (clearTimeLeft >= 0x2a30 >> 1) {
-        data_020c1c74.mUnk_04 = 4;
+        gMultiQuestResult.mQuestState = 4;
         timeRank = 2;
     } else if (clearTimeLeft >= 0) {
         timeRank = 3;
-        data_020c1c74.mUnk_04 = timeRank;
+        gMultiQuestResult.mQuestState = timeRank;
     } else {
         timeRank = -1;
         if (clearTimeLeft == timeRank) {
-            data_020c1c74.mUnk_04 = 1;
+            gMultiQuestResult.mQuestState = 1;
         } else {
-            data_020c1c74.mUnk_04 = 2;
-            data_020c1c74.mUnk_2c = gCommuData.mBonusPoints;
+            gMultiQuestResult.mQuestState = 2;
+            gMultiQuestResult.mPoints = gCommuData.mBonusPoints;
         }
     }
     if (timeRank >= 0) {
         if ((u32) timeRank <= 1) {
-            data_020c1c74.func_02064f40(gCommuData.mUnk_fac[timeRank]);
+            gMultiQuestResult.AddPartnerPokemonId(gCommuData.mUnk_fac[timeRank]);
         }
         i = 0;
         countManager = gCommuDataManager;
         if (gCommuData.mPlayerPokemon[countManager->GetAid()].mCount > 0) {
             do {
                 addManager = gCommuDataManager;
-                data_020c1c74.func_02064f40(gCommuData.mPlayerPokemon[addManager->GetAid()].mPokemonIds[i]);
+                gMultiQuestResult.AddPartnerPokemonId(gCommuData.mPlayerPokemon[addManager->GetAid()].mPokemonIds[i]);
                 loopManager = gCommuDataManager;
                 i++;
             } while (i < gCommuData.mPlayerPokemon[loopManager->GetAid()].mCount);
         }
         s32 points = gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mRankPoints[timeRank];
-        data_020c1c74.mUnk_2c = points + gCommuData.mBonusPoints;
+        gMultiQuestResult.mPoints = points + gCommuData.mBonusPoints;
     }
     parentManager = gCommuDataManager;
-    data_020c1c74.mUnk_30 = parentManager->GetAid() == 0;
+    gMultiQuestResult.mIsParent = parentManager->GetAid() == 0;
 }

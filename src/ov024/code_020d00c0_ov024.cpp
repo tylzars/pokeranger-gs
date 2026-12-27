@@ -178,7 +178,7 @@ const struct UnkS32x5 data_ov024_020d1118[9] = {
 };
 
 void CPlayerSelectScene::ReleaseResource() {
-    func_0206515c();
+    NopRandom();
     mUnk_24.Release();
     gMessageFiles.Unload(0x10000e8);
     gMessageWindow.ReleaseMessageWindow();

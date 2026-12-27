@@ -258,7 +258,7 @@ void CSignScene::ReleaseResource() {
     (&mUnk_5a24)->ReleaseActors();
     mUnk_59e0.Release();
     gMessageWindow.ReleaseMessageWindow();
-    func_0206515c();
+    NopRandom();
 }
 
 s32 CSignScene::func_v2() {

@@ -56,7 +56,7 @@ BOOL BackupScript::Update() {
 void BackupScript::Init() {
     TryIdentifyBackup(this);
     mIsRunning = FALSE;
-    mRunner.func_02065940(mStack, 0x80);
+    mRunner.Init(mStack, 0x80);
     gBinaryFileLoadManage->Load(&mScriptFile, 0x699, 0, 0);
     mScriptBlock = mScriptFile.GetScriptBlock();
     mUseAsync = TRUE;

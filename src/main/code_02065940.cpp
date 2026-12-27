@@ -28,60 +28,130 @@
 #include "code_0207233c.h"
 #include "fx_mtx44.h"
 #include "fx_sincos.h"
+// ScriptInstruction.mOpcode values
+#define SCRIPT_OP_NOP 0
+#define SCRIPT_OP_SYSCALL 1
+#define SCRIPT_OP_CONTROL 2
+#define SCRIPT_OP_CALL 3
+#define SCRIPT_OP_CALL_LONG 4
+#define SCRIPT_OP_CALL_IMPORT 5
+#define SCRIPT_OP_RETURN 6
+#define SCRIPT_OP_RESERVE_STACK 7
+#define SCRIPT_OP_JUMP 8
+#define SCRIPT_OP_CASE_JUMP 10
+#define SCRIPT_OP_PUSH_LOCAL 11
+#define SCRIPT_OP_STORE_LOCAL 12
+#define SCRIPT_OP_PUSH_STACK 13
+#define SCRIPT_OP_DROP 15
+#define SCRIPT_OP_PUSH_SHORT 16
+#define SCRIPT_OP_PUSH_WORD 17
+#define SCRIPT_OP_PUSH_RESULT 18
+#define SCRIPT_OP_PUSH_DATA_ADDRESS 19
+#define SCRIPT_OP_MATH 20
+#define SCRIPT_OP_COMPARE 22
+#define SCRIPT_OP_SHIFT 24
+#define SCRIPT_OP_PUSH_CODE_ADDRESS 25
+#define SCRIPT_OP_LOAD_MEMORY 26
+#define SCRIPT_OP_STORE_MEMORY 27
+// mModifier of SCRIPT_OP_CONTROL
+#define SCRIPT_CONTROL_WAIT 0
+#define SCRIPT_CONTROL_HALT 1
+#define SCRIPT_CONTROL_RESET 2
+#define SCRIPT_CONTROL_WAIT_POPPED 3
+#define SCRIPT_CONTROL_WAIT_IF 4
+// mModifier of SCRIPT_OP_JUMP
+#define SCRIPT_JUMP_ALWAYS 0
+#define SCRIPT_JUMP_IF_TRUE 1
+#define SCRIPT_JUMP_IF_FALSE 2
+#define SCRIPT_JUMP_IF_TRUE_YIELD 3
+#define SCRIPT_JUMP_IF_FALSE_YIELD 4
+#define SCRIPT_JUMP_IF_TRUE_KEEP 5
+#define SCRIPT_JUMP_IF_FALSE_KEEP 6
+#define SCRIPT_JUMP_IF_EQUAL 7
+// how a popped value is stored into a local or to memory
+#define SCRIPT_STORE_SET 0
+#define SCRIPT_STORE_ADD 1
+#define SCRIPT_STORE_SUBTRACT 2
+// mOperand of SCRIPT_OP_MATH
+#define SCRIPT_MATH_ADD 0
+#define SCRIPT_MATH_SUBTRACT 1
+#define SCRIPT_MATH_MULTIPLY 2
+#define SCRIPT_MATH_DIVIDE 3
+#define SCRIPT_MATH_MODULO 4
+#define SCRIPT_MATH_AND 5
+#define SCRIPT_MATH_OR 6
+#define SCRIPT_MATH_XOR 7
+#define SCRIPT_MATH_NOT 8
+#define SCRIPT_MATH_LOGICAL_NOT 9
+#define SCRIPT_MATH_NEGATE 10
+// mOperand of SCRIPT_OP_COMPARE
+#define SCRIPT_COMPARE_EQUAL 11
+#define SCRIPT_COMPARE_NOT_EQUAL 12
+#define SCRIPT_COMPARE_GREATER 13
+#define SCRIPT_COMPARE_LESS 14
+#define SCRIPT_COMPARE_GREATER_EQUAL 15
+#define SCRIPT_COMPARE_LESS_EQUAL 16
+// mOperand of SCRIPT_OP_SHIFT
+#define SCRIPT_SHIFT_LEFT 0
+#define SCRIPT_SHIFT_RIGHT 1
+#define SCRIPT_SHIFT_RIGHT_UNSIGNED 2
+// mModifier of SCRIPT_OP_LOAD_MEMORY and SCRIPT_OP_STORE_MEMORY
+#define SCRIPT_MEMORY_INDEXED 0x10
+#define SCRIPT_MEMORY_STORE_MASK 0xf
 
-struct ScriptImport *ScriptRunner::func_020659f4(s32 a1) {
-    struct ScriptImport *v1;
-    struct ScriptFunction *v2;
-    u8 v5[16];
-    struct ScriptBlock *v3;
-    struct Vec2 v4;
+struct ScriptImport *ScriptRunner::ResolveImport(s32 importIndex) {
+    struct ScriptImport *import;
+    struct ScriptFunction *function;
+    u8 nameText[16];
+    struct ScriptBlock *block;
+    struct Vec2 name;
 
-    v1 = &mBlock->mImports[a1];
-    if (v1->mFunction != 0) {
-        return v1;
+    import = &mBlock->mImports[importIndex];
+    if (import->mFunction != NULL) {
+        return import;
     }
-    v4.mX = v1->mFirstNameWord;
-    v4.mY = v1->mSecondNameWord;
-    v2 = FindFunctionInBlocks((ScriptNameWords *) &v4, &v3);
-    if (v2 != 0) {
-        v1->mFunction = (struct Unk020659f4A *) v2;
-        v1->mBlock = v3;
-        return v1;
+    name.mX = import->mFirstNameWord;
+    name.mY = import->mSecondNameWord;
+    function = FindFunctionInBlocks((ScriptNameWords *) &name, &block);
+    if (function != NULL) {
+        import->mFunction = (struct Unk020659f4A *) function;
+        import->mBlock = block;
+        return import;
     }
-    UnpackScriptName((s32 *) &v4, v5);
-    func_02065998((const char *) "fsc:symbol not found %s\n", v5);
-    return 0;
+    UnpackScriptName((s32 *) &name, nameText);
+    ReportError((const char *) "fsc:symbol not found %s\n", nameText);
+    return NULL;
 }
 
-s32 ScriptRunner::ExecInstructions(s32 a) {
-    union Unk02065a80A w;
+s32 ScriptRunner::ExecInstructions(s32 count) {
+    union ScriptInstruction instruction;
 
     if (mWaitTimer != 0) {
         mWaitTimer--;
         return 0x10;
     }
-    while (a-- != 0) {
+    while (count-- != 0) {
         if (mCode == NULL) {
             return 2;
         }
-        w.mUnk_00_W = *mCode++;
-        switch (w.mUnk_00_B.mUnk_00) {
-            case 0:
+        instruction.mWord = *mCode++;
+        switch (instruction.mFields.mOpcode) {
+            case SCRIPT_OP_NOP:
                 break;
-            case 2:
-                switch (w.mUnk_00_B.mUnk_01) {
-                    case 0:
-                        mWaitTimer = w.mUnk_00_B.mUnk_02;
+            case SCRIPT_OP_CONTROL:
+                switch (instruction.mFields.mModifier) {
+                    case SCRIPT_CONTROL_WAIT:
+                        mWaitTimer = instruction.mFields.mOperand;
                         return 4;
-                    case 1:
+                    case SCRIPT_CONTROL_HALT:
                         return 1;
-                    case 2:
+                    case SCRIPT_CONTROL_RESET:
                         Reset();
                         break;
-                    case 3:
+                    case SCRIPT_CONTROL_WAIT_POPPED:
                         mWaitTimer = *mStackTop++;
                         return 4;
-                    case 4:
+                    case SCRIPT_CONTROL_WAIT_IF:
                         if (*mStackTop++) {
                             mWaitTimer = *mStackTop++ - 1;
                             return 4;
@@ -89,419 +159,419 @@ s32 ScriptRunner::ExecInstructions(s32 a) {
                         break;
                 }
                 break;
-            case 8:
-                switch (w.mUnk_00_B.mUnk_01) {
-                    case 1:
+            case SCRIPT_OP_JUMP:
+                switch (instruction.mFields.mModifier) {
+                    case SCRIPT_JUMP_IF_TRUE:
                         if (*mStackTop++) {
-                            mCode += w.mUnk_00_B.mUnk_02;
+                            mCode += instruction.mFields.mOperand;
                         }
                         break;
-                    case 2:
+                    case SCRIPT_JUMP_IF_FALSE:
                         if (!*mStackTop++) {
-                            mCode += w.mUnk_00_B.mUnk_02;
+                            mCode += instruction.mFields.mOperand;
                         }
                         break;
-                    case 3:
+                    case SCRIPT_JUMP_IF_TRUE_YIELD:
                         if (*mStackTop++) {
-                            mCode += w.mUnk_00_B.mUnk_02;
+                            mCode += instruction.mFields.mOperand;
                             return 4;
                         }
                         break;
-                    case 4:
+                    case SCRIPT_JUMP_IF_FALSE_YIELD:
                         if (!*mStackTop++) {
-                            mCode += w.mUnk_00_B.mUnk_02;
+                            mCode += instruction.mFields.mOperand;
                             return 4;
                         }
                         break;
-                    case 5:
+                    case SCRIPT_JUMP_IF_TRUE_KEEP:
                         if (*mStackTop++) {
-                            mCode += w.mUnk_00_B.mUnk_02;
+                            mCode += instruction.mFields.mOperand;
                             *--mStackTop = 1;
                         }
                         break;
-                    case 6:
+                    case SCRIPT_JUMP_IF_FALSE_KEEP:
                         if (!*mStackTop++) {
-                            mCode += w.mUnk_00_B.mUnk_02;
+                            mCode += instruction.mFields.mOperand;
                             *--mStackTop = 0;
                         }
                         break;
-                    case 7:
+                    case SCRIPT_JUMP_IF_EQUAL:
                         if (mStackTop[0] == mStackTop[1]) {
-                            mCode += w.mUnk_00_B.mUnk_02;
+                            mCode += instruction.mFields.mOperand;
                             mStackTop += 2;
                         } else {
                             mStackTop++;
                         }
                         break;
                     default:
-                    case 0:
-                        mCode += w.mUnk_00_B.mUnk_02;
+                    case SCRIPT_JUMP_ALWAYS:
+                        mCode += instruction.mFields.mOperand;
                         break;
                 }
                 break;
-            case 10:
-                if (w.mUnk_00_B.mUnk_01 == *mStackTop) {
-                    mCode += w.mUnk_00_B.mUnk_02;
+            case SCRIPT_OP_CASE_JUMP:
+                if (instruction.mFields.mModifier == *mStackTop) {
+                    mCode += instruction.mFields.mOperand;
                     mStackTop++;
                 }
                 break;
-            case 1: {
-                s32 c = w.mUnk_00_B.mUnk_02 & 0x3ff;
-                s32 d = (w.mUnk_00_B.mUnk_02 >> 10) & 0x3f;
-                s32 b = w.mUnk_00_B.mUnk_01;
-                Unk020c20cc *e = data_020c20cc[d];
-                if (e == NULL) {
-                    func_02065998("fsc:undef syscall page=%d\n", d, c);
+            case SCRIPT_OP_SYSCALL: {
+                s32 functionIndex = instruction.mFields.mOperand & 0x3ff;
+                s32 pageNumber = (instruction.mFields.mOperand >> 10) & 0x3f;
+                s32 argCount = instruction.mFields.mModifier;
+                ScriptSyscallFunc *table = gSyscallPages[pageNumber];
+                if (table == NULL) {
+                    ReportError("fsc:undef syscall page=%d\n", pageNumber, functionIndex);
                 } else {
-                    Unk020c20cc f = e[c];
-                    if (f == NULL) {
-                        func_02065998("fsc:undef syscall function page=%d id=%x\n", d, c);
+                    ScriptSyscallFunc handler = table[functionIndex];
+                    if (handler == NULL) {
+                        ReportError("fsc:undef syscall function page=%d id=%x\n", pageNumber, functionIndex);
                     } else {
-                        mResult = f(mStackTop, b);
+                        mResult = handler(mStackTop, argCount);
                     }
                 }
                 if (mCode != NULL) {
-                    mStackTop += b;
-                    a++;
+                    mStackTop += argCount;
+                    count++;
                 }
                 break;
             }
-            case 4: {
-                s32 b = *mCode++;
+            case SCRIPT_OP_CALL_LONG: {
+                s32 callOffset = *mCode++;
                 ExecInstructions_inline(mCode);
                 ExecInstructions_inline(mFramePointer);
                 ExecInstructions_inline(mBlock);
                 mFramePointer = mStackTop;
-                mCode += b;
+                mCode += callOffset;
                 break;
             }
-            case 3:
+            case SCRIPT_OP_CALL:
                 ExecInstructions_inline(mCode);
                 ExecInstructions_inline(mFramePointer);
                 ExecInstructions_inline(mBlock);
                 mFramePointer = mStackTop;
-                mCode += w.mUnk_00_B.mUnk_02;
+                mCode += instruction.mFields.mOperand;
                 break;
-            case 5: {
-                struct ScriptImport *b = func_020659f4(w.mUnk_00_B.mUnk_02);
-                if (b != NULL) {
+            case SCRIPT_OP_CALL_IMPORT: {
+                struct ScriptImport *import = ResolveImport(instruction.mFields.mOperand);
+                if (import != NULL) {
                     ExecInstructions_inline(mCode);
                     ExecInstructions_inline(mFramePointer);
                     ExecInstructions_inline(mBlock);
-                    mCode = b->mFunction->mUnk_08;
-                    mBlock = b->mBlock;
+                    mCode = import->mFunction->mCode;
+                    mBlock = import->mBlock;
                     mFramePointer = mStackTop;
                 }
                 break;
             }
-            case 6:
+            case SCRIPT_OP_RETURN:
                 mBlock = (struct ScriptBlock *) *--mCallStackTop;
                 mFramePointer = (s32 *) *--mCallStackTop;
                 mCode = (s32 *) *--mCallStackTop;
-                if (w.mUnk_00_B.mUnk_01) {
-                    a++;
+                if (instruction.mFields.mModifier) {
+                    count++;
                     mResult = *mStackTop++;
                 }
-                mStackTop += w.mUnk_00_B.mUnk_02;
+                mStackTop += instruction.mFields.mOperand;
                 break;
-            case 7:
-                mStackTop -= w.mUnk_00_B.mUnk_02;
+            case SCRIPT_OP_RESERVE_STACK:
+                mStackTop -= instruction.mFields.mOperand;
                 break;
-            case 15:
-                mStackTop += w.mUnk_00_B.mUnk_02;
+            case SCRIPT_OP_DROP:
+                mStackTop += instruction.mFields.mOperand;
                 break;
-            case 13: {
-                s32 b = mStackTop[w.mUnk_00_B.mUnk_02];
-                *--mStackTop = b;
-                break;
-            }
-            case 11: {
-                s32 b = mFramePointer[w.mUnk_00_B.mUnk_02];
-                *--mStackTop = b;
+            case SCRIPT_OP_PUSH_STACK: {
+                s32 value = mStackTop[instruction.mFields.mOperand];
+                *--mStackTop = value;
                 break;
             }
-            case 12:
-                switch (w.mUnk_00_B.mUnk_01) {
-                    case 0:
-                        mFramePointer[w.mUnk_00_B.mUnk_02] = *mStackTop++;
+            case SCRIPT_OP_PUSH_LOCAL: {
+                s32 value = mFramePointer[instruction.mFields.mOperand];
+                *--mStackTop = value;
+                break;
+            }
+            case SCRIPT_OP_STORE_LOCAL:
+                switch (instruction.mFields.mModifier) {
+                    case SCRIPT_STORE_SET:
+                        mFramePointer[instruction.mFields.mOperand] = *mStackTop++;
                         break;
-                    case 1:
-                        mFramePointer[w.mUnk_00_B.mUnk_02] += *mStackTop++;
+                    case SCRIPT_STORE_ADD:
+                        mFramePointer[instruction.mFields.mOperand] += *mStackTop++;
                         break;
-                    case 2:
-                        mFramePointer[w.mUnk_00_B.mUnk_02] -= *mStackTop++;
+                    case SCRIPT_STORE_SUBTRACT:
+                        mFramePointer[instruction.mFields.mOperand] -= *mStackTop++;
                         break;
                 }
                 break;
-            case 16:
-                *--mStackTop = w.mUnk_00_B.mUnk_02;
+            case SCRIPT_OP_PUSH_SHORT:
+                *--mStackTop = instruction.mFields.mOperand;
                 break;
-            case 17:
+            case SCRIPT_OP_PUSH_WORD:
                 ExecInstructions_inline2(*mCode++);
                 break;
-            case 25:
-                *--mStackTop = (s32) (mCode + (w.mUnk_00_W >> 8));
+            case SCRIPT_OP_PUSH_CODE_ADDRESS:
+                *--mStackTop = (s32) (mCode + (instruction.mWord >> 8));
                 break;
-            case 26: {
-                s32 b = 0;
-                s32 c = w.mUnk_00_B.mUnk_02;
-                s32 d;
-                if (w.mUnk_00_B.mUnk_01 & 0x10) {
-                    b = c * *mStackTop++;
+            case SCRIPT_OP_LOAD_MEMORY: {
+                s32 offset = 0;
+                s32 size = instruction.mFields.mOperand;
+                s32 address;
+                if (instruction.mFields.mModifier & SCRIPT_MEMORY_INDEXED) {
+                    offset = size * *mStackTop++;
                 }
-                d = *mStackTop++;
-                switch (c) {
+                address = *mStackTop++;
+                switch (size) {
                     default:
-                        *--mStackTop = *(s32 *) (b + d);
+                        *--mStackTop = *(s32 *) (offset + address);
                         break;
                     case 2:
-                        *--mStackTop = *(s16 *) (b + d);
+                        *--mStackTop = *(s16 *) (offset + address);
                         break;
                     case 1:
-                        *--mStackTop = *(s8 *) (b + d);
+                        *--mStackTop = *(s8 *) (offset + address);
                         break;
                 }
                 break;
             }
-            case 27: {
-                s32 b = 0;
-                s32 c = w.mUnk_00_B.mUnk_02;
-                s32 d;
-                s32 e;
-                if (w.mUnk_00_B.mUnk_01 & 0x10) {
-                    b = c * *mStackTop++;
+            case SCRIPT_OP_STORE_MEMORY: {
+                s32 offset = 0;
+                s32 size = instruction.mFields.mOperand;
+                s32 address;
+                s32 value;
+                if (instruction.mFields.mModifier & SCRIPT_MEMORY_INDEXED) {
+                    offset = size * *mStackTop++;
                 }
-                d = *mStackTop++;
-                e = *mStackTop++;
-                switch (w.mUnk_00_B.mUnk_01 & 0xf) {
-                    case 0:
-                        switch (c) {
+                address = *mStackTop++;
+                value = *mStackTop++;
+                switch (instruction.mFields.mModifier & SCRIPT_MEMORY_STORE_MASK) {
+                    case SCRIPT_STORE_SET:
+                        switch (size) {
                             case 4:
-                                *(s32 *) (b + d) = e;
+                                *(s32 *) (offset + address) = value;
                                 break;
                             case 2:
-                                *(s16 *) (b + d) = e;
+                                *(s16 *) (offset + address) = value;
                                 break;
                             case 1:
-                                *(s8 *) (b + d) = e;
+                                *(s8 *) (offset + address) = value;
                                 break;
                         }
                         break;
-                    case 1:
-                        switch (c) {
+                    case SCRIPT_STORE_ADD:
+                        switch (size) {
                             case 4:
-                                *(s32 *) (b + d) += e;
+                                *(s32 *) (offset + address) += value;
                                 break;
                             case 2:
-                                *(s16 *) (b + d) += e;
+                                *(s16 *) (offset + address) += value;
                                 break;
                             case 1:
-                                *(s8 *) (b + d) += e;
+                                *(s8 *) (offset + address) += value;
                                 break;
                         }
                         break;
-                    case 2:
-                        switch (c) {
+                    case SCRIPT_STORE_SUBTRACT:
+                        switch (size) {
                             case 4:
-                                *(s32 *) (b + d) -= e;
+                                *(s32 *) (offset + address) -= value;
                                 break;
                             case 2:
-                                *(s16 *) (b + d) -= e;
+                                *(s16 *) (offset + address) -= value;
                                 break;
                             case 1:
-                                *(s8 *) (b + d) -= e;
+                                *(s8 *) (offset + address) -= value;
                                 break;
                         }
                         break;
                 }
                 break;
             }
-            case 18:
+            case SCRIPT_OP_PUSH_RESULT:
                 *--mStackTop = mResult;
                 break;
-            case 19:
-                *--mStackTop = mBlock->mData + (w.mUnk_00_W >> 8);
+            case SCRIPT_OP_PUSH_DATA_ADDRESS:
+                *--mStackTop = mBlock->mData + (instruction.mWord >> 8);
                 break;
-            case 20:
-                switch (w.mUnk_00_B.mUnk_02) {
+            case SCRIPT_OP_MATH:
+                switch (instruction.mFields.mOperand) {
                     default:
-                    case 0: {
-                        s32 b = mStackTop[1] + mStackTop[0];
-                        *++mStackTop = b;
+                    case SCRIPT_MATH_ADD: {
+                        s32 result = mStackTop[1] + mStackTop[0];
+                        *++mStackTop = result;
                         break;
                     }
-                    case 2: {
-                        s32 b = mStackTop[1] * mStackTop[0];
-                        *++mStackTop = b;
+                    case SCRIPT_MATH_MULTIPLY: {
+                        s32 result = mStackTop[1] * mStackTop[0];
+                        *++mStackTop = result;
                         break;
                     }
-                    case 1: {
-                        s32 b = mStackTop[1] - mStackTop[0];
-                        *++mStackTop = b;
+                    case SCRIPT_MATH_SUBTRACT: {
+                        s32 result = mStackTop[1] - mStackTop[0];
+                        *++mStackTop = result;
                         break;
                     }
-                    case 3: {
-                        s32 b = mStackTop[1] / mStackTop[0];
-                        *++mStackTop = b;
+                    case SCRIPT_MATH_DIVIDE: {
+                        s32 result = mStackTop[1] / mStackTop[0];
+                        *++mStackTop = result;
                         break;
                     }
-                    case 4: {
-                        s32 b = mStackTop[1] % mStackTop[0];
-                        *++mStackTop = b;
+                    case SCRIPT_MATH_MODULO: {
+                        s32 result = mStackTop[1] % mStackTop[0];
+                        *++mStackTop = result;
                         break;
                     }
-                    case 5: {
-                        s32 b = mStackTop[1] & mStackTop[0];
-                        *++mStackTop = b;
+                    case SCRIPT_MATH_AND: {
+                        s32 result = mStackTop[1] & mStackTop[0];
+                        *++mStackTop = result;
                         break;
                     }
-                    case 6: {
-                        s32 b = mStackTop[1] | mStackTop[0];
-                        *++mStackTop = b;
+                    case SCRIPT_MATH_OR: {
+                        s32 result = mStackTop[1] | mStackTop[0];
+                        *++mStackTop = result;
                         break;
                     }
-                    case 7: {
-                        s32 b = mStackTop[1] ^ mStackTop[0];
-                        *++mStackTop = b;
+                    case SCRIPT_MATH_XOR: {
+                        s32 result = mStackTop[1] ^ mStackTop[0];
+                        *++mStackTop = result;
                         break;
                     }
-                    case 8:
+                    case SCRIPT_MATH_NOT:
                         *mStackTop = ~*mStackTop;
                         break;
-                    case 9:
+                    case SCRIPT_MATH_LOGICAL_NOT:
                         *mStackTop = !*mStackTop;
                         break;
-                    case 10:
+                    case SCRIPT_MATH_NEGATE:
                         *mStackTop = -*mStackTop;
                         break;
                 }
                 break;
             case 21:
-                func_02065998("fsc:float operator not imprement\n");
+                ReportError("fsc:float operator not imprement\n");
                 break;
-            case 22:
-                switch (w.mUnk_00_B.mUnk_02) {
+            case SCRIPT_OP_COMPARE:
+                switch (instruction.mFields.mOperand) {
                     default:
-                    case 11: {
-                        s32 b = mStackTop[1] == mStackTop[0];
-                        *++mStackTop = b;
+                    case SCRIPT_COMPARE_EQUAL: {
+                        s32 result = mStackTop[1] == mStackTop[0];
+                        *++mStackTop = result;
                         break;
                     }
-                    case 12: {
-                        s32 b = mStackTop[1] != mStackTop[0];
-                        *++mStackTop = b;
+                    case SCRIPT_COMPARE_NOT_EQUAL: {
+                        s32 result = mStackTop[1] != mStackTop[0];
+                        *++mStackTop = result;
                         break;
                     }
-                    case 13: {
-                        s32 b = mStackTop[1] > mStackTop[0];
-                        *++mStackTop = b;
+                    case SCRIPT_COMPARE_GREATER: {
+                        s32 result = mStackTop[1] > mStackTop[0];
+                        *++mStackTop = result;
                         break;
                     }
-                    case 14: {
-                        s32 b = mStackTop[1] < mStackTop[0];
-                        *++mStackTop = b;
+                    case SCRIPT_COMPARE_LESS: {
+                        s32 result = mStackTop[1] < mStackTop[0];
+                        *++mStackTop = result;
                         break;
                     }
-                    case 15: {
-                        s32 b = mStackTop[1] >= mStackTop[0];
-                        *++mStackTop = b;
+                    case SCRIPT_COMPARE_GREATER_EQUAL: {
+                        s32 result = mStackTop[1] >= mStackTop[0];
+                        *++mStackTop = result;
                         break;
                     }
-                    case 16: {
-                        s32 b = mStackTop[1] <= mStackTop[0];
-                        *++mStackTop = b;
+                    case SCRIPT_COMPARE_LESS_EQUAL: {
+                        s32 result = mStackTop[1] <= mStackTop[0];
+                        *++mStackTop = result;
                         break;
                     }
                 }
                 break;
             case 23:
-                func_02065998("fsc:float operator not imprement\n");
+                ReportError("fsc:float operator not imprement\n");
                 break;
-            case 24:
-                switch (w.mUnk_00_B.mUnk_02) {
+            case SCRIPT_OP_SHIFT:
+                switch (instruction.mFields.mOperand) {
                     default:
-                    case 0: {
-                        s32 b = mStackTop[1] << mStackTop[0];
-                        *++mStackTop = b;
+                    case SCRIPT_SHIFT_LEFT: {
+                        s32 result = mStackTop[1] << mStackTop[0];
+                        *++mStackTop = result;
                         break;
                     }
-                    case 1: {
-                        s32 b = mStackTop[1] >> mStackTop[0];
-                        *++mStackTop = b;
+                    case SCRIPT_SHIFT_RIGHT: {
+                        s32 result = mStackTop[1] >> mStackTop[0];
+                        *++mStackTop = result;
                         break;
                     }
-                    case 2: {
-                        s32 b = (u32) mStackTop[1] >> mStackTop[0];
-                        *++mStackTop = b;
+                    case SCRIPT_SHIFT_RIGHT_UNSIGNED: {
+                        s32 result = (u32) mStackTop[1] >> mStackTop[0];
+                        *++mStackTop = result;
                         break;
                     }
                 }
                 break;
             case 28:
-                func_02065998("fsc:float operator not imprement\n");
+                ReportError("fsc:float operator not imprement\n");
                 break;
             default:
-                func_02065998("fsc:unknown opcode %x\n", w.mUnk_00_W);
+                ReportError("fsc:unknown opcode %x\n", instruction.mWord);
                 return 1;
         }
         if ((s32) mStackTop <= (s32) mCallStackTop) {
-            func_02065998("fsc:stack overflow stacksize=%d\n", mStackSize);
+            ReportError("fsc:stack overflow stacksize=%d\n", mStackSize);
         }
     }
     return 8;
 }
 
-void ScriptRunner::PushCall(struct ScriptBlock *a1, s32 a2) {
+void ScriptRunner::PushCall(struct ScriptBlock *block, s32 code) {
     ExecInstructions_inline(mCode);
     ExecInstructions_inline(mFramePointer);
     ExecInstructions_inline(mBlock);
     mWaitTimer = 0;
     mFramePointer = mStackTop;
-    mBlock = a1;
-    mCode = (s32 *) a2;
+    mBlock = block;
+    mCode = (s32 *) code;
 }
 
-void ScriptRunner::PushCallWrapper(struct ScriptBlock *a1, s32 a2) {
-    PushCall(a1, a2);
+void ScriptRunner::PushCallWrapper(struct ScriptBlock *block, s32 code) {
+    PushCall(block, code);
 }
 
-s32 ScriptRunner::StartNamedFunction(struct ScriptBlock *a1, const void *a2) {
-    const s8 *v2 = (const s8 *) a2;
-    ScriptNameWords b0(v2);
-    s32 v1;
+BOOL ScriptRunner::StartNamedFunction(struct ScriptBlock *block, const void *name) {
+    const s8 *nameText = (const s8 *) name;
+    ScriptNameWords packedName(nameText);
+    s32 code;
 
-    v1 = FindFunctionCode(a1, v2);
-    if (v1 == 0) {
-        return 0;
+    code = FindFunctionCode(block, nameText);
+    if (code == 0) {
+        return FALSE;
     }
-    PushCallWrapper(a1, v1);
-    return 1;
+    PushCallWrapper(block, code);
+    return TRUE;
 }
 
-s32 ScriptRunner::RunFunction(struct ScriptBlock *a1, s32 a2, s32 a3) {
-    s32 *v1;
-    s32 v2;
+s32 ScriptRunner::RunFunction(struct ScriptBlock *block, s32 code, s32 unused) {
+    s32 *returnCode;
+    s32 savedWaitTimer;
 
-    v1 = mCode;
-    v2 = mWaitTimer;
-    PushCall(a1, a2);
-    while (mCode != v1) {
+    returnCode = mCode;
+    savedWaitTimer = mWaitTimer;
+    PushCall(block, code);
+    while (mCode != returnCode) {
         if ((ExecInstructions(1) & 3) != 0) {
             return -2;
         }
     }
-    mWaitTimer = v2;
+    mWaitTimer = savedWaitTimer;
     return mResult;
 }
 
-s32 ScriptRunner::RunNamedFunction(struct ScriptBlock *a1, const void *a2, s32 a3) {
-    const s8 *v2 = (const s8 *) a2;
-    ScriptNameWords b0(v2);
-    s32 v1;
+s32 ScriptRunner::RunNamedFunction(struct ScriptBlock *block, const void *name, s32 unused) {
+    const s8 *nameText = (const s8 *) name;
+    ScriptNameWords packedName(nameText);
+    s32 code;
 
-    v1 = FindFunctionCode(a1, v2);
-    if (v1 == 0) {
+    code = FindFunctionCode(block, nameText);
+    if (code == 0) {
         return -1;
     }
-    return RunFunction(a1, v1, a3);
+    return RunFunction(block, code, unused);
 }

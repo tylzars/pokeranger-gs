@@ -106,4 +106,4 @@ s32 func_ov002_0211d8e8(void);
 s32 func_ov002_0211d904(void);
 s32 func_ov002_0211d91c(s32 *a0);
 
-extern Unk020c20cc data_ov002_02125d3c[78];
+extern ScriptSyscallFunc data_ov002_02125d3c[78];

@@ -4,7 +4,6 @@
 #include "types.h"
 #include "main/code_020646d4.h"
 
-
 s32 func_ov002_0211f4c8(void);
 s32 func_ov002_0211f4e8(void);
 s32 func_ov002_0211f50c(struct UnkS32x3 *a0);
@@ -16,7 +15,6 @@ s32 func_ov002_0211f668(void);
 s32 func_ov002_0211f7ec(s32 *a0);
 s32 func_ov002_0211f838(void);
 s32 func_ov002_0211f994(s32 *a0);
-
 
 /* script system calls */
 s32 func_ov002_0211f2f8(struct UnkS32x3 *a0);
@@ -35,4 +33,4 @@ s32 func_ov002_0211f8b4(s32 *a0);
 s32 func_ov002_0211f90c(void);
 s32 func_ov002_0211f93c(void);
 
-extern Unk020c20cc data_ov002_021260c0[8];
+extern ScriptSyscallFunc data_ov002_021260c0[8];

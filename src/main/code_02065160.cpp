@@ -25,41 +25,41 @@
 #include "types.h"
 #include "main/data_020a96b0.h"
 
-struct Unk020c20c8 gScriptTables;
-Unk020c20cc *data_020c20cc[64];
+struct ScriptTables gScriptTables;
+ScriptSyscallFunc *gSyscallPages[64];
 s8 gScriptNameChars[40] = {0,    0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x41, 0x42, 0x43,
                            0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4a, 0x4b, 0x4c, 0x4d, 0x4e, 0x4f, 0x50, 0x51,
                            0x52, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58, 0x59, 0x5a, 0x5f, 0x2d, 0x2f};
 
-s32 UnpackScriptNameWord(struct Unk02065160 *a0, u32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    u32 v4;
+BOOL UnpackScriptNameWord(struct ScriptNameText *text, u32 value) {
+    BOOL isFull;
+    s32 i;
+    s32 character;
+    u32 previous;
 
-    v1 = 1;
-    for (v2 = 5; v2 >= 0; v2--) {
-        v3 = gScriptNameChars[a1 % 0x28];
-        a0->mUnk_00[v2] = v3;
-        v4 = a1;
-        if (v3 == 0) {
-            v1 = 0;
+    isFull = TRUE;
+    for (i = 5; i >= 0; i--) {
+        character = gScriptNameChars[value % 0x28];
+        text->mChars[i] = character;
+        previous = value;
+        if (character == 0) {
+            isFull = FALSE;
         }
-        a1 = v4 / 0x28;
+        value = previous / 0x28;
     }
-    a0->mUnk_06 = 0;
-    return v1;
+    text->mTerminator = 0;
+    return isFull;
 }
 
-void UnpackScriptName(s32 *a0, u8 *a1) {
-    s32 v2;
+void UnpackScriptName(s32 *words, u8 *text) {
+    s32 i;
 
-    for (v2 = 0; v2 < 2 && UnpackScriptNameWord((struct Unk02065160 *) a1, a0[v2]); v2++, a1 += 6) {
+    for (i = 0; i < 2 && UnpackScriptNameWord((struct ScriptNameText *) text, words[i]); i++, text += 6) {
     }
 }
 
 void InitScriptTables(void) {
-    gScriptTables.mUnk_00 = 0;
+    gScriptTables.mBlocks = NULL;
     SetSyscallPage(0, gSyscallPage0);
 }
 
@@ -67,107 +67,107 @@ static inline BOOL FindFunctionEntry_inline(const struct ScriptNameWords *a0, co
     return a0->mFirstWord == a1->mFirstWord && a0->mSecondWord == a1->mSecondWord;
 }
 
-struct ScriptFunction *FindFunctionEntry(struct ScriptBlock *a0, struct ScriptNameWords *a1) {
-    struct ScriptFunction *v1;
+struct ScriptFunction *FindFunctionEntry(struct ScriptBlock *block, struct ScriptNameWords *name) {
+    struct ScriptFunction *function;
 
-    for (v1 = a0->mFunctions; v1 < ((struct ScriptFunction **) a0)[2]; v1++) {
-        if (FindFunctionEntry_inline(a1, (struct ScriptNameWords *) v1)) {
-            return v1;
+    for (function = block->mFunctions; function < ((struct ScriptFunction **) block)[2]; function++) {
+        if (FindFunctionEntry_inline(name, (struct ScriptNameWords *) function)) {
+            return function;
         }
     }
-    return 0;
+    return NULL;
 }
 
-struct ScriptFunction *FindFunctionInBlocks(ScriptNameWords *a0, struct ScriptBlock **a1) {
-    struct ScriptBlock *v1;
-    struct ScriptFunction *v2;
+struct ScriptFunction *FindFunctionInBlocks(ScriptNameWords *name, struct ScriptBlock **blockOut) {
+    struct ScriptBlock *block;
+    struct ScriptFunction *function;
 
-    for (v1 = gScriptTables.mUnk_00; v1 != 0; v1 = v1->mNext) {
-        v2 = FindFunctionEntry(v1, a0);
-        if (v2 != 0) {
-            if (a1 != 0) {
-                *a1 = v1;
+    for (block = gScriptTables.mBlocks; block != NULL; block = block->mNext) {
+        function = FindFunctionEntry(block, name);
+        if (function != NULL) {
+            if (blockOut != NULL) {
+                *blockOut = block;
             }
-            return v2;
+            return function;
         }
     }
-    return 0;
+    return NULL;
 }
 
-s32 FindFunctionCode(struct ScriptBlock *a0, const s8 *a1) {
-    ScriptNameWords b0(a1);
-    struct ScriptFunction *v1;
+s32 FindFunctionCode(struct ScriptBlock *block, const s8 *name) {
+    ScriptNameWords packedName(name);
+    struct ScriptFunction *function;
 
-    v1 = FindFunctionEntry(a0, &b0);
-    return v1 ? v1->mCode : 0;
+    function = FindFunctionEntry(block, &packedName);
+    return function ? function->mCode : 0;
 }
 
-void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3) {
-    struct UnkS32x5 *v0;
-    s32 v1;
-    u32 v2;
+void RelocateScriptBlock(s32 data, s32 unused, s32 extra, s32 secondExtra) {
+    struct UnkS32x5 *scriptBlock;
+    s32 headerSize;
+    u32 function;
 
-    v0 = (struct UnkS32x5 *) a0;
-    if (a0 == 0) {
+    scriptBlock = (struct UnkS32x5 *) data;
+    if (data == 0) {
         return;
     }
-    v1 = v0->mUnk_00;
-    if (v1 == 0x20000000) {
-        PrintLine((s32) "fsc:script endian error\n", v1, a2, a3);
+    headerSize = scriptBlock->mUnk_00;
+    if (headerSize == 0x20000000) {
+        PrintLine((s32) "fsc:script endian error\n", headerSize, extra, secondExtra);
         return;
     }
-    if (v1 != 0x20) {
-        PrintLine((s32) "fsc:script block header error\n", v1, a2, a3);
+    if (headerSize != 0x20) {
+        PrintLine((s32) "fsc:script block header error\n", headerSize, extra, secondExtra);
         return;
     }
-    v0->mUnk_00 = v1 + a0;
-    v0->mUnk_04 += a0;
-    v0->mUnk_08 += a0;
-    v0->mUnk_0c += a0;
-    v0->mUnk_10 = 0;
-    v2 = v0->mUnk_04;
-    if (v2 >= v0->mUnk_08) {
+    scriptBlock->mUnk_00 = headerSize + data;
+    scriptBlock->mUnk_04 += data;
+    scriptBlock->mUnk_08 += data;
+    scriptBlock->mUnk_0c += data;
+    scriptBlock->mUnk_10 = 0;
+    function = scriptBlock->mUnk_04;
+    if (function >= scriptBlock->mUnk_08) {
         return;
     }
     do {
-        ((struct Unk0206588cB *) v2)->mUnk_08 = a0 + (((struct Unk0206588cB *) v2)->mUnk_08 << 2);
-        v2 += sizeof(struct Unk0206588cB);
-    } while (v2 < v0->mUnk_08);
+        ((struct Unk0206588cB *) function)->mCode = data + (((struct Unk0206588cB *) function)->mCode << 2);
+        function += sizeof(struct Unk0206588cB);
+    } while (function < scriptBlock->mUnk_08);
 }
 
-s32 SetSyscallPage(s32 a0, void *a1) {
-    data_020c20cc[a0] = (Unk020c20cc *) a1;
-    return a0;
+s32 SetSyscallPage(s32 page, void *table) {
+    gSyscallPages[page] = (ScriptSyscallFunc *) table;
+    return page;
 }
 
-void ScriptRunner::func_02065940(u8 *a1, s32 a2) {
-    mStackTop = 0;
-    mCallStackTop = 0;
-    mFramePointer = 0;
+void ScriptRunner::Init(u8 *stack, s32 stackSize) {
+    mStackTop = NULL;
+    mCallStackTop = NULL;
+    mFramePointer = NULL;
     mResult = 0;
-    mBlock = 0;
+    mBlock = NULL;
     mWaitTimer = 0;
-    mStackSize = a2;
-    mStack = (s32 *) a1;
+    mStackSize = stackSize;
+    mStack = (s32 *) stack;
     Reset();
 }
 
 void ScriptRunner::Reset() {
-    mCode = 0;
+    mCode = NULL;
     mStackTop = mStack + mStackSize;
     mCallStackTop = mStack;
     mWaitTimer = 0;
 }
 
-struct Unk01ff8050B *func_02065998(const char *a0, ...) {
-    struct Unk01ff8050B *v1;
-    struct Unk02065998Z b0;
+struct Unk01ff8050B *ReportError(const char *format, ...) {
+    struct Unk01ff8050B *page;
+    struct ReportedPrintArgs printArgs;
 
-    v1 = (struct Unk01ff8050B *) data_020c20cc[0];
-    b0.mUnk_00 = a0;
-    b0.mUnk_04 = (&a0 + 1);
-    if (!v1) {
-        return v1;
+    page = (struct Unk01ff8050B *) gSyscallPages[0];
+    printArgs.mFormat = format;
+    printArgs.mArgs = (&format + 1);
+    if (!page) {
+        return page;
     }
-    return (struct Unk01ff8050B *) v1->mUnk_08(&b0, 1);
+    return (struct Unk01ff8050B *) page->mUnk_08(&printArgs, 1);
 }

@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-typedef s32 (*Unk020c20cc)(s32 *a, s32 b);
+typedef s32 (*ScriptSyscallFunc)(s32 *args, s32 argCount);
 
-extern Unk020c20cc gSyscallPage0[80];
+extern ScriptSyscallFunc gSyscallPage0[80];

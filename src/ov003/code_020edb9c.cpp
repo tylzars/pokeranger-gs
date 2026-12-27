@@ -116,8 +116,8 @@ void CCapturePokemon::func_v26() {
         v1++;
     } while (v2 < 6);
     mUnk_294 = 0;
-    mUnk_298[0].func_02065940(mUnk_2e0, 0x80);
-    mUnk_298[1].func_02065940(mUnk_4e0, 0x80);
+    mUnk_298[0].Init(mUnk_2e0, 0x80);
+    mUnk_298[1].Init(mUnk_4e0, 0x80);
     mUnk_28c.func_ov003_020f7a48();
     mUnk_23f = 0;
     mUnk_240 = 0;

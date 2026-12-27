@@ -4,14 +4,16 @@
 #include "code_02068e10.h"
 #include "sound_archive_stream.h"
 
-union Unk020702e4D {
-    /* 0 */ u16 mUnk_00[2];
+union DecoderStateView {
+    /* 0 */ u16 mHalves[2];
 };
 
-typedef enum Unk020702e4E {
-    UNK_0205F2FC_E_0,
-    UNK_0205F2FC_E_1,
-} Unk020702e4E;
+typedef enum StreamCallbackFormat {
+    STREAM_FORMAT_8BIT,
+    STREAM_FORMAT_16BIT,
+} StreamCallbackFormat;
+// LoadCommand.mStatus of the first fill, before the stream starts
+#define STRM_STATUS_SETUP 0
 
 extern const s8 sStepIndexDeltas[];
 extern const s16 sStepSizes[];

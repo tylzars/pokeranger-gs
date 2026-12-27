@@ -132,31 +132,31 @@ static inline s32 func_ov029_020d00c0_inline4() {
 
 void CMultiPlayToFieldScene::LoadResource() {
     SaveData *v1 = &gSaveData;
-    struct Unk02064f0cZ *v10 = &data_020c1c74;
+    struct MultiQuestResult *v10 = &gMultiQuestResult;
     BOOL v2 = FALSE;
 
     func_ov029_020d00c0_inline3()->mUnk_00_11 = 1;
-    func_ov029_020d00c0_inline3()->mUnk_1def = v10->mUnk_04;
-    if (v10->mUnk_00 >= 0) {
-        s32 v3 = v1->GetMultiQuestState(v10->mUnk_00);
-        if (v10->mUnk_00 == 24 && v10->mUnk_30 != 0 && v3 < 1) {
+    func_ov029_020d00c0_inline3()->mUnk_1def = v10->mQuestState;
+    if (v10->mQuestId >= 0) {
+        s32 v3 = v1->GetMultiQuestState(v10->mQuestId);
+        if (v10->mQuestId == 24 && v10->mIsParent != 0 && v3 < 1) {
             v3 = 1;
         }
         if (v3 >= 1) {
-            v1->SetMultiQuestState(v10->mUnk_00, v10->mUnk_04, 0);
+            v1->SetMultiQuestState(v10->mQuestId, v10->mQuestState, 0);
         }
         for (s32 i = 0; i < 9; i++) {
-            if (v10->mUnk_08[i] < 0) {
+            if (v10->mPartnerPokemonIds[i] < 0) {
                 break;
             }
-            v1->SetMultiPartnerUnlocked(data_020bd4c0.func_0205f584(v10->mUnk_08[i]), 1);
+            v1->SetMultiPartnerUnlocked(data_020bd4c0.func_0205f584(v10->mPartnerPokemonIds[i]), 1);
         }
         s32 v12 = func_ov029_020d00c0_inline4();
-        v12 += v10->mUnk_2c;
+        v12 += v10->mPoints;
         v1->SetMultiPlayPoints(v12);
         Unk020bd320A *v4 = func_ov029_020d00c0_inline3();
         s32 v6 = v4->mUnk_1af4 ^ v4->mUnk_1dbc;
-        v6 += v10->mUnk_2c;
+        v6 += v10->mPoints;
         s32 v5 = v4->mUnk_1af8 ^ v4->mUnk_1db8;
         Unk0205f634 *v7 = data_020bd4e8.func_0205f634(v5);
         while (v7 != NULL && v7->mUnk_00 > 0 && v6 >= v7->mUnk_00) {
@@ -169,13 +169,13 @@ void CMultiPlayToFieldScene::LoadResource() {
         }
         SetMultiPlayLevelPoints(v1, v6);
         SetMultiPlayLevel(v1, v5);
-        if (v10->mUnk_04 == 2) {
-            func_ov029_020d00c0_inline2(v1, data_ov029_020d0af0, v10->mUnk_00, &v2);
-        } else if (v10->mUnk_04 >= 3) {
+        if (v10->mQuestState == 2) {
+            func_ov029_020d00c0_inline2(v1, data_ov029_020d0af0, v10->mQuestId, &v2);
+        } else if (v10->mQuestState >= 3) {
             if (v3 >= 1) {
-                if (v10->mUnk_00 == 24) {
-                    if (v10->mUnk_30 != 0) {
-                        func_ov029_020d00c0_inline2(v1, data_ov029_020d0ce4, v10->mUnk_00, &v2);
+                if (v10->mQuestId == 24) {
+                    if (v10->mIsParent != 0) {
+                        func_ov029_020d00c0_inline2(v1, data_ov029_020d0ce4, v10->mQuestId, &v2);
                     }
                 } else if (v3 <= 2) {
                     for (u32 i = 0; i < 25; i++) {
@@ -192,11 +192,11 @@ void CMultiPlayToFieldScene::LoadResource() {
                             }
                         }
                     }
-                    func_ov029_020d00c0_inline2(v1, data_ov029_020d0ce4, v10->mUnk_00, &v2);
+                    func_ov029_020d00c0_inline2(v1, data_ov029_020d0ce4, v10->mQuestId, &v2);
                 }
             }
-            if (v10->mUnk_00 == 24 && v10->mUnk_30 != 0) {
-                switch (v10->mUnk_04) {
+            if (v10->mQuestId == 24 && v10->mIsParent != 0) {
+                switch (v10->mQuestState) {
                     case 3:
                         data_020bd358.func_0205ec58(3, 1);
                         break;
@@ -225,7 +225,7 @@ void CMultiPlayToFieldScene::LoadResource() {
             v9->mUnk_2c = 0x165;
         }
     }
-    if (v10->mUnk_04 == 1) {
+    if (v10->mQuestState == 1) {
         mUnk_68 = 1;
         return;
     }

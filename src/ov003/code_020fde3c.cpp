@@ -25,21 +25,39 @@
 #include "ov003/code_020fd768.h"
 #include "ov003/code_021198c8.h"
 
-Unk020c20cc data_ov003_0211c608[2] = {
-    (Unk020c20cc) func_ov003_020fd768,
-    (Unk020c20cc) func_ov003_020fde3c,
+ScriptSyscallFunc data_ov003_0211c608[2] = {
+    (ScriptSyscallFunc) func_ov003_020fd768,
+    (ScriptSyscallFunc) func_ov003_020fde3c,
 };
 
-Unk020c20cc data_ov003_0211c610[27] = {
-    (Unk020c20cc) func_ov003_020fe01c, (Unk020c20cc) func_ov003_020fe038, (Unk020c20cc) func_ov003_020fe064,
-    (Unk020c20cc) func_ov003_020fe094, (Unk020c20cc) func_ov003_020fe0c4, (Unk020c20cc) func_ov003_020fe0e8,
-    (Unk020c20cc) func_ov003_020fe188, (Unk020c20cc) func_ov003_020fe1a4, (Unk020c20cc) func_ov003_020fe1c0,
-    (Unk020c20cc) func_ov003_020fe1dc, (Unk020c20cc) func_ov003_020fe1f8, (Unk020c20cc) func_ov003_020fe224,
-    (Unk020c20cc) func_ov003_020fe250, (Unk020c20cc) func_ov003_020fe268, (Unk020c20cc) func_ov003_020fe288,
-    (Unk020c20cc) func_ov003_020fe2a4, (Unk020c20cc) func_ov003_020fe2b8, (Unk020c20cc) func_ov003_020fe310,
-    (Unk020c20cc) func_ov003_020fe354, (Unk020c20cc) func_ov003_020fe370, (Unk020c20cc) func_ov003_020fe3bc,
-    (Unk020c20cc) func_ov003_020fe3d8, (Unk020c20cc) func_ov003_020fe3f4, (Unk020c20cc) func_ov003_020fe410,
-    (Unk020c20cc) func_ov003_020fe42c, (Unk020c20cc) func_ov003_020fe48c, NULL,
+ScriptSyscallFunc data_ov003_0211c610[27] = {
+    (ScriptSyscallFunc) func_ov003_020fe01c,
+    (ScriptSyscallFunc) func_ov003_020fe038,
+    (ScriptSyscallFunc) func_ov003_020fe064,
+    (ScriptSyscallFunc) func_ov003_020fe094,
+    (ScriptSyscallFunc) func_ov003_020fe0c4,
+    (ScriptSyscallFunc) func_ov003_020fe0e8,
+    (ScriptSyscallFunc) func_ov003_020fe188,
+    (ScriptSyscallFunc) func_ov003_020fe1a4,
+    (ScriptSyscallFunc) func_ov003_020fe1c0,
+    (ScriptSyscallFunc) func_ov003_020fe1dc,
+    (ScriptSyscallFunc) func_ov003_020fe1f8,
+    (ScriptSyscallFunc) func_ov003_020fe224,
+    (ScriptSyscallFunc) func_ov003_020fe250,
+    (ScriptSyscallFunc) func_ov003_020fe268,
+    (ScriptSyscallFunc) func_ov003_020fe288,
+    (ScriptSyscallFunc) func_ov003_020fe2a4,
+    (ScriptSyscallFunc) func_ov003_020fe2b8,
+    (ScriptSyscallFunc) func_ov003_020fe310,
+    (ScriptSyscallFunc) func_ov003_020fe354,
+    (ScriptSyscallFunc) func_ov003_020fe370,
+    (ScriptSyscallFunc) func_ov003_020fe3bc,
+    (ScriptSyscallFunc) func_ov003_020fe3d8,
+    (ScriptSyscallFunc) func_ov003_020fe3f4,
+    (ScriptSyscallFunc) func_ov003_020fe410,
+    (ScriptSyscallFunc) func_ov003_020fe42c,
+    (ScriptSyscallFunc) func_ov003_020fe48c,
+    NULL,
 };
 
 s32 func_ov003_020fde3c(UnkS32x3 *a0) {

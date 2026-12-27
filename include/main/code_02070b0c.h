@@ -3,11 +3,11 @@
 #include "types.h"
 #include "sound_archive_stream.h"
 
-s32 OpenFileStrm(NNSSndStrmPlayer *a0, u32 a1);
-void CloseFileStrm(NNSSndStrmPlayer *a0);
-u32 ReadFileStrm(NNSSndStrmPlayer *a0, void *a1, u32 a2, u32 a3);
-void StopFileStrm(NNSSndStrmPlayer *a0);
-s32 OpenMemoryStrm(NNSSndStrmPlayer *a0, u32 a1);
-void NopCloseMemoryStrm(NNSSndStrmPlayer *a0);
-u32 ReadMemoryStrm(NNSSndStrmPlayer *a0, void *a1, u32 a2, u32 a3);
-void NopStopMemoryStrm(NNSSndStrmPlayer *a0);
+BOOL OpenFileStrm(NNSSndStrmPlayer *player, u32 fileId);
+void CloseFileStrm(NNSSndStrmPlayer *player);
+u32 ReadFileStrm(NNSSndStrmPlayer *player, void *dest, u32 size, u32 position);
+void StopFileStrm(NNSSndStrmPlayer *player);
+BOOL OpenMemoryStrm(NNSSndStrmPlayer *player, u32 fileId);
+void NopCloseMemoryStrm(NNSSndStrmPlayer *player);
+u32 ReadMemoryStrm(NNSSndStrmPlayer *player, void *dest, u32 size, u32 position);
+void NopStopMemoryStrm(NNSSndStrmPlayer *player);

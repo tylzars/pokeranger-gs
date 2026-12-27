@@ -30,10 +30,10 @@ extern "C" {
 
 void ForceStopStrm_(NNSSndStrmPlayer *player);
 
-void StrmBufferDisposeCallback(void *a0, u32 a1, void *a2, u32 a3);
-void QueueLoadCommand(s32 a0, s32 a1, void *a2[], u32 a3, u32 a4, void *a5);
-void SetStrmSourceFuncs(NNSSndStrmPlayer *a0, s32 a1);
-void StrmWorkerLoop(void *a0);
+void StrmBufferDisposeCallback(void *memory, u32 size, void *playerArg, u32 unused);
+void QueueLoadCommand(s32 status, s32 channelCount, void *buffers[], u32 length, u32 format, void *playerArg);
+void SetStrmSourceFuncs(NNSSndStrmPlayer *player, s32 fileId);
+void StrmWorkerLoop(void *arg);
 
 #ifdef __cplusplus
 }

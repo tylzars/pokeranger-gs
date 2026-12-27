@@ -58,173 +58,174 @@ static inline s16 ExecLoadCommand_inline(struct DecoderState *v1, u32 v2) {
     return v4;
 }
 
-void ExecLoadCommand(LoadCommand *v1) {
-    NNSSndStrmPlayer *v2;
-    u32 v3;
-    unsigned long v4;
-    u32 v5;
-    u32 v6;
-    u32 v7;
-    u32 v8;
-    u32 v9;
-    u32 v10;
-    u32 v11;
+void ExecLoadCommand(LoadCommand *command) {
+    NNSSndStrmPlayer *player;
+    u32 wrapped;
+    unsigned long done;
+    u32 remaining;
+    u32 blockSize;
+    u32 offset;
+    u32 filePos;
+    u32 samples;
+    u32 bytes;
+    u32 readSize;
     s32 i;
-    u32 v12;
-    u32 v13;
-    u32 v14;
+    u32 block;
+    u32 blockLen;
+    u32 readOffset;
 
-    v2 = v1->mPlayer;
-    if (v2->mEndFlag) {
-        if (v2->mFinishCounter > 0) {
-            (*(u32 *) &v2->mFinishCounter)--;
+    player = command->mPlayer;
+    if (player->mEndFlag) {
+        if (player->mFinishCounter > 0) {
+            (*(u32 *) &player->mFinishCounter)--;
         }
     }
-    v5 = v1->mLength;
-    v4 = 0;
-    while (v5 != 0) {
-        if (v2->mEndFlag) {
-            for (i = 0; i < v1->mChannelCount; i++) {
-                MI_CpuFill8(v1->mBuffers[i] + v4, 0, v5);
+    remaining = command->mLength;
+    done = 0;
+    while (remaining != 0) {
+        if (player->mEndFlag) {
+            for (i = 0; i < command->mChannelCount; i++) {
+                MI_CpuFill8(command->mBuffers[i] + done, 0, remaining);
             }
             break;
         }
-        v12 = v2->mPlayPosition / v2->mBlockSamples;
-        if (v12 < v2->mBlockCount - 1) {
-            v6 = v2->mBlockSize;
-            v13 = v2->mBlockSamples;
+        block = player->mPlayPosition / player->mBlockSamples;
+        if (block < player->mBlockCount - 1) {
+            blockSize = player->mBlockSize;
+            blockLen = player->mBlockSamples;
         } else {
-            v6 = v2->mLastBlockSize;
-            v13 = v2->mLastBlockSamples;
+            blockSize = player->mLastBlockSize;
+            blockLen = player->mLastBlockSamples;
         }
-        v7 = v2->mPlayPosition - v12 * v2->mBlockSamples;
-        v9 = v5;
-        if (v2->mSampleFormat != 0) {
-            v9 = v5 >> 1;
+        offset = player->mPlayPosition - block * player->mBlockSamples;
+        samples = remaining;
+        if (player->mSampleFormat != 0) {
+            samples = remaining >> 1;
         }
-        if (v2->mSkipPending) {
-            if (v7 == 0) {
-                v2->mSkipPending = 0;
+        if (player->mSkipPending) {
+            if (offset == 0) {
+                player->mSkipPending = FALSE;
             } else {
-                v9 = v7;
-                v7 = 0;
+                samples = offset;
+                offset = 0;
             }
         }
-        v3 = 0;
-        if (v7 + v9 >= v13) {
-            v9 = v13 - v7;
-            if (v12 >= v2->mBlockCount - 1) {
-                if (v2->mLoopFlag != 0) {
-                    v3 = 1;
+        wrapped = 0;
+        if (offset + samples >= blockLen) {
+            samples = blockLen - offset;
+            if (block >= player->mBlockCount - 1) {
+                if (player->mLoopFlag != 0) {
+                    wrapped = 1;
                 } else {
-                    v2->mEndFlag = 1;
+                    player->mEndFlag = TRUE;
                 }
             }
         }
-        v14 = v7;
-        v10 = v9;
-        switch (v2->mSampleFormat) {
+        readOffset = offset;
+        bytes = samples;
+        switch (player->mSampleFormat) {
             case 0:
-                v11 = v9;
+                readSize = samples;
                 break;
             case 1:
-                v14 = v7 << 1;
-                v10 = v9 << 1;
-                v11 = v10;
+                readOffset = offset << 1;
+                bytes = samples << 1;
+                readSize = bytes;
                 break;
             case 2:
-                v11 = ((v7 + v9 + 1) >> 1) - (v7 >> 1);
-                v14 = v7 >> 1;
-                if (v7 == 0) {
-                    v11 += 4;
+                readSize = ((offset + samples + 1) >> 1) - (offset >> 1);
+                readOffset = offset >> 1;
+                if (offset == 0) {
+                    readSize += 4;
                 } else {
-                    v14 += 4;
+                    readOffset += 4;
                 }
-                v10 = v10 << 1;
+                bytes = bytes << 1;
                 break;
         }
-        v8 = v2->mChannelCount * (v12 * v2->mBlockSize) + v14;
-        v8 += v2->mDataOffset;
-        for (i = 0; i < v1->mChannelCount; i++) {
-            struct DecoderState *v15 = &v2->mDecoderState[i];
-            u8 *v16 = v1->mBuffers[i] + v4;
-            s16 *v17 = (s16 *) v16;
+        filePos = player->mChannelCount * (block * player->mBlockSize) + readOffset;
+        filePos += player->mDataOffset;
+        for (i = 0; i < command->mChannelCount; i++) {
+            struct DecoderState *decoder = &player->mDecoderState[i];
+            u8 *output = command->mBuffers[i] + done;
+            s16 *outSamples = (s16 *) output;
 
-            if (i < v2->mChannelCount) {
-                u32 v18;
-                u32 v19 = v7 + v9;
-                if (v2->mSampleFormat == 2) {
+            if (i < player->mChannelCount) {
+                u32 readCount;
+                u32 end = offset + samples;
+                if (player->mSampleFormat == 2) {
                     OS_LockMutex(&sDecodeMutex);
-                    v16 = data_020c5630.mDecodeBuffer;
+                    output = data_020c5630.mDecodeBuffer;
                 }
-                v18 = v2->mReadFunc(v2, v16, v11, v8 + i * v6);
-                if (v18 != v11) {
-                    v10 = 0;
-                    v9 = 0;
-                    v3 = 0;
-                    v2->mEndFlag = 1;
-                    if (v2->mSampleFormat == 2) {
+                readCount = player->mReadFunc(player, output, readSize, filePos + i * blockSize);
+                if (readCount != readSize) {
+                    bytes = 0;
+                    samples = 0;
+                    wrapped = 0;
+                    player->mEndFlag = TRUE;
+                    if (player->mSampleFormat == 2) {
                         OS_UnlockMutex(&sDecodeMutex);
                     }
                     break;
                 }
-                if (v2->mSampleFormat == 2) {
-                    u8 *v20 = data_020c5630.mDecodeBuffer;
-                    u8 *v21 = v20;
-                    u32 v22;
-                    if (v7 == 0) {
-                        v21 = v20 + 4;
-                        *(union Unk020702e4D *) v15 = *(union Unk020702e4D *) v20;
+                if (player->mSampleFormat == 2) {
+                    u8 *decodeBuffer = data_020c5630.mDecodeBuffer;
+                    u8 *input = decodeBuffer;
+                    u32 sample;
+                    if (offset == 0) {
+                        input = decodeBuffer + 4;
+                        *(union DecoderStateView *) decoder = *(union DecoderStateView *) decodeBuffer;
                     }
-                    v22 = v7;
-                    if (v7 & 1) {
-                        *v17++ = ExecLoadCommand_inline(v15, (*v21 >> 4) & 15);
-                        v22++;
-                        v21++;
+                    sample = offset;
+                    if (offset & 1) {
+                        *outSamples++ = ExecLoadCommand_inline(decoder, (*input >> 4) & 15);
+                        sample++;
+                        input++;
                     }
-                    while (v22 < (v19 & ~1)) {
-                        *v17++ = ExecLoadCommand_inline(v15, *v21 & 15);
-                        v22++;
-                        *v17++ = ExecLoadCommand_inline(v15, (*v21 >> 4) & 15);
-                        v22++;
-                        v21++;
+                    while (sample < (end & ~1)) {
+                        *outSamples++ = ExecLoadCommand_inline(decoder, *input & 15);
+                        sample++;
+                        *outSamples++ = ExecLoadCommand_inline(decoder, (*input >> 4) & 15);
+                        sample++;
+                        input++;
                     }
-                    if (v22 < v19) {
-                        *v17 = ExecLoadCommand_inline(v15, *v21 & 15);
+                    if (sample < end) {
+                        *outSamples = ExecLoadCommand_inline(decoder, *input & 15);
                     }
                     OS_UnlockMutex(&sDecodeMutex);
                 }
-            } else if (v2->mMonoFlag) {
-                MI_CpuFill8(v16, 0, v10);
+            } else if (player->mMonoFlag) {
+                MI_CpuFill8(output, 0, bytes);
             } else {
-                MI_CpuCopy8(v1->mBuffers[0] + v4, v16, v10);
+                MI_CpuCopy8(command->mBuffers[0] + done, output, bytes);
             }
         }
-        if (v2->mSkipPending) {
-            v2->mSkipPending = 0;
+        if (player->mSkipPending) {
+            player->mSkipPending = FALSE;
         } else {
-            if (v3 != 0) {
-                v2->mPlayPosition = v2->mLoopStart;
+            if (wrapped != 0) {
+                player->mPlayPosition = player->mLoopStart;
             } else {
-                v2->mPlayPosition = v2->mPlayPosition + v9;
+                player->mPlayPosition = player->mPlayPosition + samples;
             }
-            v4 = v4 + v10;
-            v5 = v5 - v10;
-            if (v2->mEndFlag) {
-                if (v2->mNextStrmCallback != 0) {
-                    SwitchToNextStrm(v2);
+            done = done + bytes;
+            remaining = remaining - bytes;
+            if (player->mEndFlag) {
+                if (player->mNextStrmCallback != NULL) {
+                    SwitchToNextStrm(player);
                 }
             }
         }
     }
-    if (v2->mDataCallback != 0) {
-        v2->mDataCallback(v1->mStatus, v1->mChannelCount, v1->mBuffers, v1->mLength,
-                          v2->mSampleFormat == 0 ? UNK_0205F2FC_E_0 : UNK_0205F2FC_E_1, v2->mDataCallbackArg);
+    if (player->mDataCallback != NULL) {
+        player->mDataCallback(command->mStatus, command->mChannelCount, command->mBuffers, command->mLength,
+                              player->mSampleFormat == 0 ? STREAM_FORMAT_8BIT : STREAM_FORMAT_16BIT,
+                              player->mDataCallbackArg);
     }
-    for (i = 0; i < v1->mChannelCount; i++) {
-        DC_FlushRange(v1->mBuffers[i], v1->mLength);
+    for (i = 0; i < command->mChannelCount; i++) {
+        DC_FlushRange(command->mBuffers[i], command->mLength);
     }
-    if (v1->mStatus == 0) {
-        v2->mPrepareFlag = 1;
+    if (command->mStatus == STRM_STATUS_SETUP) {
+        player->mPrepareFlag = TRUE;
     }
 }

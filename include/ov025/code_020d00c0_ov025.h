@@ -80,7 +80,7 @@ public:
     /* 3dc */ s32 mUnk_3dc;
 };
 
-extern Unk020c20cc data_ov025_020d28a8[54];
+extern ScriptSyscallFunc data_ov025_020d28a8[54];
 extern CDoubleScreenContext data_ov025_020d2b10;
 
 void func_ov025_020d07c4(void);

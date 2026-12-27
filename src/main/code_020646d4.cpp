@@ -63,468 +63,470 @@
 #include "ov003/code_021018e4.h"
 #include "ov002/code_020e2f54.h"
 
-CTutorialObject *func_020645c8(s32 a0) {
-    return gTutorialManage.GetObject(a0);
+CTutorialObject *GetTutorialObject(s32 objectId) {
+    return gTutorialManage.GetObject(objectId);
 }
 
-s32 func_020645e0(void) {
+s32 StartTutorialEmulationSyscall(void) {
     gTutorialManage.StartEmulation();
     return 0;
 }
 
-s32 func_020645f8(void) {
+s32 StopTutorialEmulationSyscall(void) {
     gTutorialManage.StopEmulation();
     return 0;
 }
 
-s32 func_02064610(void) {
+s32 StartTutorialTouchSyscall(void) {
     gTutorialManage.StartTouch();
     return 0;
 }
 
-s32 func_02064628(void) {
+s32 StopTutorialTouchSyscall(void) {
     gTutorialManage.StopTouch();
     return 0;
 }
 
-s32 func_02064640(struct Vec2 *a0) {
-    s32 v1;
-    CTutorialObject *v2;
-    struct Vec2 sp0;
+s32 SetTutorialTouchPositionSyscall(struct Vec2 *args) {
+    s32 y;
+    CTutorialObject *object;
+    struct Vec2 position;
 
-    v1 = a0->mY << 0xc;
-    sp0.mX = a0->mX << 0xc;
-    v2 = gTutorialManage.mTouchEmulation;
-    sp0.mY = v1;
-    v2->SetPosition(&sp0);
+    y = args->mY << 0xc;
+    position.mX = args->mX << 0xc;
+    object = gTutorialManage.mTouchEmulation;
+    position.mY = y;
+    object->SetPosition(&position);
     return 0;
 }
 
-s32 func_02064684(struct UnkS32x3 *a0) {
-    s32 v1;
-    s32 v2;
-    CTutorialObject *v3;
-    struct Vec2 b0;
+s32 MoveTutorialTouchByFramesSyscall(struct UnkS32x3 *args) {
+    s32 y;
+    s32 frameCount;
+    CTutorialObject *object;
+    struct Vec2 goal;
 
-    v1 = a0->mUnk_04 << 0xc;
-    b0.mX = a0->mUnk_00 << 0xc;
-    b0.mY = v1;
-    v2 = a0->mUnk_08;
-    v3 = func_020645c8(0);
-    v3->mMover.StartMoveByFrames((&b0), v2);
-    v3->mState = TUTORIAL_OBJECT_STATE_MOVING;
+    y = args->mUnk_04 << 0xc;
+    goal.mX = args->mUnk_00 << 0xc;
+    goal.mY = y;
+    frameCount = args->mUnk_08;
+    object = GetTutorialObject(0);
+    object->mMover.StartMoveByFrames((&goal), frameCount);
+    object->mState = TUTORIAL_OBJECT_STATE_MOVING;
     return 0;
 }
 
-s32 func_020646d4(struct UnkS32x3 *a0) {
-    s32 v1;
-    s32 v2;
-    CTutorialObject *v3;
-    Vec2 sp0;
+s32 MoveTutorialTouchBySpeedSyscall(struct UnkS32x3 *args) {
+    s32 y;
+    s32 speed;
+    CTutorialObject *object;
+    Vec2 goal;
 
-    v1 = a0->mUnk_04 << 0xc;
-    sp0.mX = a0->mUnk_00 << 0xc;
-    sp0.mY = v1;
-    v2 = a0->mUnk_08;
-    v3 = func_020645c8(0);
-    v3->StartMoveBySpeed(&sp0, v2);
-    v3->mState = TUTORIAL_OBJECT_STATE_MOVING;
+    y = args->mUnk_04 << 0xc;
+    goal.mX = args->mUnk_00 << 0xc;
+    goal.mY = y;
+    speed = args->mUnk_08;
+    object = GetTutorialObject(0);
+    object->StartMoveBySpeed(&goal, speed);
+    object->mState = TUTORIAL_OBJECT_STATE_MOVING;
     return 0;
 }
 
-s32 func_02064728(struct UnkS32x4 *a0) {
-    s32 v1;
-    s32 v3;
-    Vec2 sp0;
+s32 MoveTutorialTouchInArcSyscall(struct UnkS32x4 *args) {
+    s32 x;
+    s32 arcHeight;
+    Vec2 goal;
 
-    v1 = a0->mUnk_00;
-    sp0.mY = a0->mUnk_04 << 0xc;
-    sp0.mX = (v1 << 0xc);
-    s32 v2 = a0->mUnk_0c;
-    ((func_020645c8(0)))->func_02064068(&sp0, (v3 = a0->mUnk_08 << 0xc), v2);
+    x = args->mUnk_00;
+    goal.mY = args->mUnk_04 << 0xc;
+    goal.mX = (x << 0xc);
+    s32 frameCount = args->mUnk_0c;
+    ((GetTutorialObject(0)))->StartArcMove(&goal, (arcHeight = args->mUnk_08 << 0xc), frameCount);
     return 0;
 }
 
-s32 func_02064774(void) {
-    CTutorialObject *v1;
+s32 StopTutorialTouchMoveSyscall(void) {
+    CTutorialObject *object;
 
-    v1 = func_020645c8(0);
-    v1->mMover.StartMoveByFrames_inline();
-    v1->mState = TUTORIAL_OBJECT_STATE_IDLE;
+    object = GetTutorialObject(0);
+    object->mMover.StartMoveByFrames_inline();
+    object->mState = TUTORIAL_OBJECT_STATE_IDLE;
     return 0;
 }
 
-void func_020647a4(void) {
-    CTutorialObject *v1;
+void IsTutorialTouchMovingSyscall(void) {
+    CTutorialObject *object;
 
-    v1 = func_020645c8(0);
-    v1->IsMoving();
+    object = GetTutorialObject(0);
+    object->IsMoving();
 }
 
-s32 func_020647c0(struct UnkS32x4 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    CTutorialObject *v5;
+s32 MoveTutorialTouchInCircleSyscall(struct UnkS32x4 *args) {
+    s32 startAngle;
+    s32 goalAngle;
+    s32 radius;
+    s32 frameCount;
+    CTutorialObject *object;
 
-    v3 = a0->mUnk_00 << 0xc;
-    v1 = (a0->mUnk_04 << 16) / 360;
-    v2 = (a0->mUnk_08 << 16) / 360;
-    v4 = a0->mUnk_0c;
-    v5 = func_020645c8(0);
-    v5->func_02064210(v3, v1, v2, v4);
+    radius = args->mUnk_00 << 0xc;
+    startAngle = (args->mUnk_04 << 16) / 360;
+    goalAngle = (args->mUnk_08 << 16) / 360;
+    frameCount = args->mUnk_0c;
+    object = GetTutorialObject(0);
+    object->StartCircleMove(radius, startAngle, goalAngle, frameCount);
     return 0;
 }
 
-s32 func_0206482c(struct UnkS32x5 *a0) {
-    gTutorialManage.PlaceActorObject(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 << 0xc, a0->mUnk_0c << 0xc, a0->mUnk_10);
+s32 PlaceTutorialActorObjectSyscall(struct UnkS32x5 *args) {
+    gTutorialManage.PlaceActorObject(args->mUnk_00, args->mUnk_04, args->mUnk_08 << 0xc, args->mUnk_0c << 0xc,
+                                     args->mUnk_10);
     return 0;
 }
 
-s32 func_0206486c(s32 *a0) {
-    CTutorialObject *v1;
+s32 ShowTutorialActorObjectSyscall(s32 *args) {
+    CTutorialObject *object;
 
-    v1 = func_020645c8(*a0);
-    if (v1) {
-        v1->mObjectFlags = v1->mObjectFlags | TUTORIAL_OBJECT_FLAG_DRAW_ACTOR;
+    object = GetTutorialObject(*args);
+    if (object) {
+        object->mObjectFlags = object->mObjectFlags | TUTORIAL_OBJECT_FLAG_DRAW_ACTOR;
     }
     return 0;
 }
 
-s32 func_02064890(s32 *a0) {
-    CTutorialObject *v1;
+s32 HideTutorialActorObjectSyscall(s32 *args) {
+    CTutorialObject *object;
 
-    v1 = func_020645c8(*a0);
-    if (v1) {
-        v1->mObjectFlags = v1->mObjectFlags & ~TUTORIAL_OBJECT_FLAG_DRAW_ACTOR;
+    object = GetTutorialObject(*args);
+    if (object) {
+        object->mObjectFlags = object->mObjectFlags & ~TUTORIAL_OBJECT_FLAG_DRAW_ACTOR;
     }
     return 0;
 }
 
-s32 func_020648b4(struct Vec2 *a0) {
-    s32 v1;
-    CTutorialObject *v2;
+s32 SetTutorialActorObjectAnimSyscall(struct Vec2 *args) {
+    s32 animId;
+    CTutorialObject *object;
 
-    v1 = a0->mY;
-    v2 = func_020645c8(a0->mX);
-    if (v2) {
-        v2->func_v5(v1, 0);
+    animId = args->mY;
+    object = GetTutorialObject(args->mX);
+    if (object) {
+        object->func_v5(animId, 0);
     }
     return 0;
 }
 
-s32 func_020648e8(struct UnkS32x3 *a0) {
-    s32 v1;
-    s32 v2;
-    CTutorialObject *v3;
+s32 FadeTutorialObjectAlphaSyscall(struct UnkS32x3 *args) {
+    s32 alpha;
+    s32 frameCount;
+    CTutorialObject *object;
 
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_08;
-    v3 = func_020645c8(a0->mUnk_00);
-    if (v3 != 0) {
-        v3->func_020642e0(v1, v2);
+    alpha = args->mUnk_04;
+    frameCount = args->mUnk_08;
+    object = GetTutorialObject(args->mUnk_00);
+    if (object != NULL) {
+        object->StartAlphaFade(alpha, frameCount);
     }
     return 0;
 }
 
-s32 func_02064910(struct UnkS32x3 *a0) {
-    s32 v1;
-    s32 v2;
-    CTutorialObject *v3;
-    Vec2 b0;
+s32 SetTutorialObjectPositionSyscall(struct UnkS32x3 *args) {
+    s32 objectId;
+    s32 y;
+    CTutorialObject *object;
+    Vec2 position;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_08 << 0xc;
-    b0.mX = a0->mUnk_04 << 0xc;
-    b0.mY = v2;
-    v3 = func_020645c8(v1);
-    if (v3) {
-        v3->SetPosition(&b0);
+    objectId = args->mUnk_00;
+    y = args->mUnk_08 << 0xc;
+    position.mX = args->mUnk_04 << 0xc;
+    position.mY = y;
+    object = GetTutorialObject(objectId);
+    if (object) {
+        object->SetPosition(&position);
     }
     return 0;
 }
 
-s32 func_02064954(struct UnkS32x4 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CTutorialObject *v4;
-    struct Vec2 b0;
+s32 MoveTutorialObjectByFramesSyscall(struct UnkS32x4 *args) {
+    s32 objectId;
+    s32 y;
+    s32 frameCount;
+    CTutorialObject *object;
+    struct Vec2 goal;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_08 << 0xc;
-    b0.mX = a0->mUnk_04 << 0xc;
-    b0.mY = v2;
-    v3 = a0->mUnk_0c;
-    v4 = func_020645c8(v1);
-    if (v4) {
-        v4->mMover.StartMoveByFrames((&b0), v3);
-        v4->mState = TUTORIAL_OBJECT_STATE_MOVING;
+    objectId = args->mUnk_00;
+    y = args->mUnk_08 << 0xc;
+    goal.mX = args->mUnk_04 << 0xc;
+    goal.mY = y;
+    frameCount = args->mUnk_0c;
+    object = GetTutorialObject(objectId);
+    if (object) {
+        object->mMover.StartMoveByFrames((&goal), frameCount);
+        object->mState = TUTORIAL_OBJECT_STATE_MOVING;
     }
     return 0;
 }
 
-s32 func_020649ac(struct UnkS32x4 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CTutorialObject *v4;
-    Vec2 sp0;
+s32 MoveTutorialObjectBySpeedSyscall(struct UnkS32x4 *args) {
+    s32 objectId;
+    s32 y;
+    s32 speed;
+    CTutorialObject *object;
+    Vec2 goal;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_08 << 0xc;
-    sp0.mX = a0->mUnk_04 << 0xc;
-    sp0.mY = v2;
-    v3 = a0->mUnk_0c;
-    v4 = func_020645c8(v1);
-    if (v4) {
-        v4->StartMoveBySpeed(&sp0, v3);
-        v4->mState = TUTORIAL_OBJECT_STATE_MOVING;
+    objectId = args->mUnk_00;
+    y = args->mUnk_08 << 0xc;
+    goal.mX = args->mUnk_04 << 0xc;
+    goal.mY = y;
+    speed = args->mUnk_0c;
+    object = GetTutorialObject(objectId);
+    if (object) {
+        object->StartMoveBySpeed(&goal, speed);
+        object->mState = TUTORIAL_OBJECT_STATE_MOVING;
     }
     return 0;
 }
 
-s32 func_02064a08(struct UnkS32x5 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v4;
-    CTutorialObject *v5;
-    Vec2 sp0;
-    s32 t0;
-    s32 t1;
+s32 MoveTutorialObjectInArcSyscall(struct UnkS32x5 *args) {
+    s32 objectId;
+    s32 x;
+    s32 arcHeight;
+    CTutorialObject *object;
+    Vec2 goal;
+    s32 y;
+    s32 goalX;
 
-    v2 = a0->mUnk_04 << 0xc;
-    v1 = a0->mUnk_00;
-    t0 = a0->mUnk_08 << 0xc;
-    t1 = v2;
-    sp0.mX = t1;
-    sp0.mY = t0;
-    s32 v3 = a0->mUnk_10;
-    v4 = a0->mUnk_0c << 0xc;
-    v5 = (func_020645c8(v1));
-    if (v5) {
-        v5->func_02064068(&sp0, v4, v3);
+    x = args->mUnk_04 << 0xc;
+    objectId = args->mUnk_00;
+    y = args->mUnk_08 << 0xc;
+    goalX = x;
+    goal.mX = goalX;
+    goal.mY = y;
+    s32 frameCount = args->mUnk_10;
+    arcHeight = args->mUnk_0c << 0xc;
+    object = (GetTutorialObject(objectId));
+    if (object) {
+        object->StartArcMove(&goal, arcHeight, frameCount);
     }
     return 0;
 }
 
-s32 func_02064a60(s32 *a0) {
-    CTutorialObject *v1;
+s32 StopTutorialObjectMoveSyscall(s32 *args) {
+    CTutorialObject *object;
 
-    v1 = func_020645c8(*a0);
-    if (v1) {
-        v1->mMover.StartMoveByFrames_inline();
-        v1->mState = TUTORIAL_OBJECT_STATE_IDLE;
+    object = GetTutorialObject(*args);
+    if (object) {
+        object->mMover.StartMoveByFrames_inline();
+        object->mState = TUTORIAL_OBJECT_STATE_IDLE;
     }
     return 0;
 }
 
-s32 func_02064a98(s32 *a0) {
-    CTutorialObject *v1;
+s32 IsTutorialObjectMovingSyscall(s32 *args) {
+    CTutorialObject *object;
 
-    v1 = func_020645c8(*a0);
-    if (!v1) {
+    object = GetTutorialObject(*args);
+    if (!object) {
         return 0;
     }
-    return v1->IsMoving();
+    return object->IsMoving();
 }
 
-s32 func_02064ac0(struct Vec2 *a0) {
-    u16 v1;
-    class CActor *v2;
+s32 SetTutorialObjectFacingAngleSyscall(struct Vec2 *args) {
+    u16 angle;
+    class CActor *object;
 
-    v1 = a0->mY;
-    v2 = func_020645c8(a0->mX);
-    if (v2 != 0) {
-        v2->SetFacingAngle(v1);
+    angle = args->mY;
+    object = GetTutorialObject(args->mX);
+    if (object != NULL) {
+        object->SetFacingAngle(angle);
     }
     return 0;
 }
 
-s32 func_02064af0(struct UnkS32x5 *a0) {
-    s32 v5;
-    s32 v6;
-    s32 v1;
-    CTutorialObject *v7;
-    s32 v4;
-    s32 v3;
-    s32 v2;
+s32 MoveTutorialObjectInCircleSyscall(struct UnkS32x5 *args) {
+    s32 startAngle;
+    s32 goalAngle;
+    s32 startDegrees;
+    CTutorialObject *object;
+    s32 radius;
+    s32 frameCount;
+    s32 goalDegrees;
 
-    v1 = a0->mUnk_08;
-    v2 = a0->mUnk_0c;
-    v3 = a0->mUnk_10;
-    v4 = a0->mUnk_04 << 0xc;
-    v5 = (v1 << 0x10) / 0x168;
-    v6 = (v2 << 0x10) / 0x168;
-    v7 = func_020645c8(a0->mUnk_00);
-    if (v7 != 0) {
-        v7->func_02064210(v4, v5, v6, v3);
+    startDegrees = args->mUnk_08;
+    goalDegrees = args->mUnk_0c;
+    frameCount = args->mUnk_10;
+    radius = args->mUnk_04 << 0xc;
+    startAngle = (startDegrees << 0x10) / 0x168;
+    goalAngle = (goalDegrees << 0x10) / 0x168;
+    object = GetTutorialObject(args->mUnk_00);
+    if (object != NULL) {
+        object->StartCircleMove(radius, startAngle, goalAngle, frameCount);
     }
     return 0;
 }
 
-s32 func_02064b6c(struct UnkS32x5 *a0) {
-    gTutorialManage.PlaceCellObject(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 << 0xc, a0->mUnk_0c << 0xc, a0->mUnk_10);
+s32 PlaceTutorialCellObjectSyscall(struct UnkS32x5 *args) {
+    gTutorialManage.PlaceCellObject(args->mUnk_00, args->mUnk_04, args->mUnk_08 << 0xc, args->mUnk_0c << 0xc,
+                                    args->mUnk_10);
     return 0;
 }
 
-s32 func_02064bac(s32 *a0) {
-    CTutorialObject *v1;
+s32 ShowTutorialCellObjectSyscall(s32 *args) {
+    CTutorialObject *object;
 
-    v1 = func_020645c8(*a0);
-    if (v1) {
-        v1->mObjectFlags = v1->mObjectFlags | TUTORIAL_OBJECT_FLAG_SHOW_CELL;
+    object = GetTutorialObject(*args);
+    if (object) {
+        object->mObjectFlags = object->mObjectFlags | TUTORIAL_OBJECT_FLAG_SHOW_CELL;
     }
     return 0;
 }
 
-s32 func_02064bd0(s32 *a0) {
-    CTutorialObject *v1;
+s32 HideTutorialCellObjectSyscall(s32 *args) {
+    CTutorialObject *object;
 
-    v1 = func_020645c8(*a0);
-    if (v1) {
-        v1->mObjectFlags = v1->mObjectFlags & ~TUTORIAL_OBJECT_FLAG_SHOW_CELL;
+    object = GetTutorialObject(*args);
+    if (object) {
+        object->mObjectFlags = object->mObjectFlags & ~TUTORIAL_OBJECT_FLAG_SHOW_CELL;
     }
     return 0;
 }
 
-s32 func_02064bf4(struct Vec2 *a0) {
-    s32 v1;
-    CTutorialObject *v2;
+s32 SetTutorialCellObjectAnimSyscall(struct Vec2 *args) {
+    s32 animIndex;
+    CTutorialObject *object;
 
-    v1 = a0->mY;
-    v2 = func_020645c8(a0->mX);
-    if (v2 != 0) {
-        v2->func_02064434(v1, 0x1000);
+    animIndex = args->mY;
+    object = GetTutorialObject(args->mX);
+    if (object != NULL) {
+        object->SetCellAnim(animIndex, 0x1000);
     }
     return 0;
 }
 
-void func_02064c20(struct UnkS32x3 *a0) {
-    func_02064910(a0);
+void SetTutorialObjectPositionTwinSyscall(struct UnkS32x3 *args) {
+    SetTutorialObjectPositionSyscall(args);
 }
 
-void func_02064c2c(struct UnkS32x4 *a0) {
-    func_02064954(a0);
+void MoveTutorialObjectByFramesTwinSyscall(struct UnkS32x4 *args) {
+    MoveTutorialObjectByFramesSyscall(args);
 }
 
-void func_02064c38(struct UnkS32x4 *a0) {
-    func_020649ac(a0);
+void MoveTutorialObjectBySpeedTwinSyscall(struct UnkS32x4 *args) {
+    MoveTutorialObjectBySpeedSyscall(args);
 }
 
-void func_02064c44(struct UnkS32x5 *a0) {
-    func_02064a08(a0);
+void MoveTutorialObjectInArcTwinSyscall(struct UnkS32x5 *args) {
+    MoveTutorialObjectInArcSyscall(args);
 }
 
-void func_02064c50(s32 *a0) {
-    func_02064a60(a0);
+void StopTutorialObjectMoveTwinSyscall(s32 *args) {
+    StopTutorialObjectMoveSyscall(args);
 }
 
-void func_02064c5c(s32 *a0) {
-    func_02064a98(a0);
+void IsTutorialObjectMovingTwinSyscall(s32 *args) {
+    IsTutorialObjectMovingSyscall(args);
 }
 
-s32 func_02064c68(s32 *a0) {
-    gTutorialManage.mCharVramOffset = *a0;
+s32 SetTutorialCharVramOffsetSyscall(s32 *args) {
+    gTutorialManage.mCharVramOffset = *args;
     return 0;
 }
 
-s32 func_02064c80(s32 *a0) {
-    gTutorialManage.mPaletteVramOffset = *a0;
+s32 SetTutorialPaletteVramOffsetSyscall(s32 *args) {
+    gTutorialManage.mPaletteVramOffset = *args;
     return 0;
 }
 
-void func_02064c98(struct UnkS32x5 *a0) {
-    func_02064a08(a0);
+void MoveTutorialArcOtherTwinSyscall(struct UnkS32x5 *args) {
+    MoveTutorialObjectInArcSyscall(args);
 }
 
-s32 func_02064ca4(struct Vec2 *a0) {
-    gMessageWindow.SetName(a0->mX, a0->mY);
+s32 SetTutorialMessageNameSyscall(struct Vec2 *args) {
+    gMessageWindow.SetName(args->mX, args->mY);
     return 0;
 }
 
-s32 func_02064cc0(struct UnkS32x5 *a0) {
-    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 0);
+s32 StartTutorialBottomMessageSyscall(struct UnkS32x5 *args) {
+    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 0, 1, 1, 0);
     return 0;
 }
 
-s32 func_02064cfc(struct UnkS32x5 *a0) {
-    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 1, 1, 1, 0);
+s32 StartTutorialBottomTwinSyscall(struct UnkS32x5 *args) {
+    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 1, 1, 1, 0);
     return 0;
 }
 
-s32 func_02064d3c(struct UnkS32x5 *a0) {
-    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 2, 1, 1, 0);
+s32 StartTutorialBottomOtherTwinSyscall(struct UnkS32x5 *args) {
+    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 2, 1, 1, 0);
     return 0;
 }
 
-void func_02064d7c(void) {
+void IsTutorialMessageActiveSyscall(void) {
     gMessageWindow.IsMessageActive();
 }
 
-s32 func_02064d90(void) {
+s32 CloseTutorialMessageWindowSyscall(void) {
     gMessageWindow.CloseMessageWindow();
     return 0;
 }
 
-s32 func_02064da8(struct UnkS32x5 *a0) {
-    gMessageWindow.SetMessageParam(a0->mUnk_00, a0->mUnk_04);
+s32 SetTutorialMessageParamSyscall(struct UnkS32x5 *args) {
+    gMessageWindow.SetMessageParam(args->mUnk_00, args->mUnk_04);
     return 0;
 }
 
-s32 func_02064dc4(void) {
+s32 ForceTutorialCharIntervalSyscall(void) {
     gMessageWindow.ForceCharInterval();
     return 0;
 }
 
-s32 func_02064ddc(void) {
+s32 UnforceTutorialCharIntervalSyscall(void) {
     gMessageWindow.UnforceCharInterval();
     return 0;
 }
 
-s32 func_02064df4(s32 *a0) {
-    gMessageWindow.SetAutoAdvance(*a0);
+s32 SetTutorialAutoAdvanceSyscall(s32 *args) {
+    gMessageWindow.SetAutoAdvance(*args);
     return 0;
 }
 
-s32 func_02064e10(void) {
+s32 ClearTutorialAutoAdvanceSyscall(void) {
     gMessageWindow.ClearAutoAdvance();
     return 0;
 }
 
-s32 func_02064e28(s32 *a0) {
-    gMessageWindow.SetAutoClose(*a0);
+s32 SetTutorialAutoCloseSyscall(s32 *args) {
+    gMessageWindow.SetAutoClose(*args);
     return 0;
 }
 
-s32 func_02064e44(void) {
+s32 ClearTutorialAutoCloseSyscall(void) {
     gMessageWindow.ClearAutoClose();
     return 0;
 }
 
-s32 func_02064e5c(void) {
+s32 NopTutorialSyscall50(void) {
     return 0;
 }
 
-void func_02064e64(void) {
+void UpdateTutorialChoiceSyscall(void) {
     gMessageWindow.UpdateChoice();
 }
 
-void func_02064e78(void) {
+void GetTutorialChoiceSyscall(void) {
     gMessageWindow.GetChoice();
 }
 
-s32 func_02064e8c(s32 *a0) {
-    gTutorialManage.LoadMessageFile(*a0);
+s32 LoadTutorialMessageFileSyscall(s32 *args) {
+    gTutorialManage.LoadMessageFile(*args);
     return 0;
 }
 
-s32 func_02064ea8(void) {
-    return gTutorialManage.mLoadingMessageFile != 0;
+s32 IsTutorialMessageFileLoadingSyscall(void) {
+    return gTutorialManage.mLoadingMessageFile != NULL;
 }
 
-s32 func_02064ec4(struct UnkS32x5 *a0) {
-    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, 1, 1, 0);
+s32 StartTutorialMessageSyscall(struct UnkS32x5 *args) {
+    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, args->mUnk_0c, args->mUnk_10, 1, 1, 0);
     return 0;
 }

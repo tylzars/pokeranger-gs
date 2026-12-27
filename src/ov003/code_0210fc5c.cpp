@@ -1058,7 +1058,7 @@ void CSkyEnemyObject::func_ov003_02111a40() {
     CSkyContext *v1;
 
     v1 = data_ov003_02123148;
-    mUnk_7a0.func_02065940(mUnk_7c4, 0x80);
+    mUnk_7a0.Init(mUnk_7c4, 0x80);
     mUnk_7a0.Reset();
     mUnk_7a0.StartNamedFunction(v1->mUnk_1fd0.mUnk_00.GetScriptBlock(), mUnk_9c8);
 }

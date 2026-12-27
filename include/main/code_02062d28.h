@@ -314,8 +314,8 @@ public:
     void RestoreHeap();
     void StartTouch();
     void StopTouch();
-    void func_02064c68();
-    void func_02064c80();
+    void SetTutorialCharVramOffsetSyscall();
+    void SetTutorialPaletteVramOffsetSyscall();
     s32 func_ov002_0211d654();
     virtual ~CTutorialManage();
     virtual void Setup();
@@ -364,20 +364,20 @@ public:
 #define TUTORIAL_OBJECT_STATE_CIRCLING 4
 class CTutorialObject : public CActor, public CG2DCell {
 public:
-    void func_02063f00();
-    void func_02064154();
-    void func_02064308();
+    void UpdateArcMove();
+    void UpdateCircleMove();
+    void UpdateAlphaFade();
     CTutorialObject();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v5(s32 a1, s32 a2);
-    void func_02064068(struct Vec2 *a1, s32 a2, s32 a3);
-    void func_02064210(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_0206435c(CActorDataManage *a1, s32 a2, s32 a3, s32 a4);
-    void func_020642e0(s32 a1, s32 a2);
-    void func_02064434(s32 a1, s32 a2);
-    void func_020643f0(s32 a1);
-    void func_02064558();
+    void StartArcMove(struct Vec2 *a1, s32 a2, s32 a3);
+    void StartCircleMove(s32 a1, s32 a2, s32 a3, s32 a4);
+    void InitActorData(CActorDataManage *a1, s32 a2, s32 a3, s32 a4);
+    void StartAlphaFade(s32 a1, s32 a2);
+    void SetCellAnim(s32 a1, s32 a2);
+    void SetObjFiles(s32 a1);
+    void ClearTouch();
 
     /* 25c */ s32 mState;
     /* 260 */ s32 mObjectFlags;
@@ -440,13 +440,13 @@ class CTutorialManage;
 
 extern CTutorialManage gTutorialManage;
 
-CTutorialObject *func_020645c8(s32 a0);
-s32 func_020645e0(void);
-s32 func_020645f8(void);
-s32 func_02064610(void);
-s32 func_02064628(void);
-s32 func_02064684(struct UnkS32x3 *a0);
-s32 func_02064640(struct Vec2 *a0);
+CTutorialObject *GetTutorialObject(s32 objectId);
+s32 StartTutorialEmulationSyscall(void);
+s32 StopTutorialEmulationSyscall(void);
+s32 StartTutorialTouchSyscall(void);
+s32 StopTutorialTouchSyscall(void);
+s32 MoveTutorialTouchByFramesSyscall(struct UnkS32x3 *args);
+s32 SetTutorialTouchPositionSyscall(struct Vec2 *args);
 
 struct Unk02063a30 : public Unk02057ec8D {
     /* 1d4 */ struct Unk02057ec8D mUnk_1d4;

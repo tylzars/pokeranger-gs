@@ -159,7 +159,7 @@ void CCaptureScene::ReleaseResource() {
         v1->Term();
         data_ov003_0211dde0 = 0;
     }
-    func_0206515c();
+    NopRandom();
     gSoundManager.StopSeq(0);
     gSoundManager.StopSeqArc(0x152, 0);
     gSoundManager.StopPitchedSeqArc();

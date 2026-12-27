@@ -16,78 +16,78 @@
 #include "code_0206ffa0.h"
 #include "sound_archive_stream.h"
 
-void SetStrmSourceFuncs(NNSSndStrmPlayer *a0, s32 a1) {
-    if (!NNS_SndArcGetFileAddress(a1)) {
-        a0->mOpenFunc = OpenFileStrm;
-        a0->mCloseFunc = CloseFileStrm;
-        a0->mReadFunc = ReadFileStrm;
-        a0->mStopFunc = StopFileStrm;
+void SetStrmSourceFuncs(NNSSndStrmPlayer *player, s32 fileId) {
+    if (!NNS_SndArcGetFileAddress(fileId)) {
+        player->mOpenFunc = OpenFileStrm;
+        player->mCloseFunc = CloseFileStrm;
+        player->mReadFunc = ReadFileStrm;
+        player->mStopFunc = StopFileStrm;
     } else {
-        a0->mOpenFunc = OpenMemoryStrm;
-        a0->mCloseFunc = NopCloseMemoryStrm;
-        a0->mReadFunc = ReadMemoryStrm;
-        a0->mStopFunc = NopStopMemoryStrm;
+        player->mOpenFunc = OpenMemoryStrm;
+        player->mCloseFunc = NopCloseMemoryStrm;
+        player->mReadFunc = ReadMemoryStrm;
+        player->mStopFunc = NopStopMemoryStrm;
     }
 }
 
-s32 OpenFileStrm(NNSSndStrmPlayer *a0, u32 a1) {
-    FSFileID b0;
+BOOL OpenFileStrm(NNSSndStrmPlayer *player, u32 fileId) {
+    FSFileID arcFileId;
 
-    if (NNS_SndArcReadFile(a1, a0->mHeader, 0x40, 0) != 0x40) {
-        return 0;
+    if (NNS_SndArcReadFile(fileId, player->mHeader, 0x40, 0) != 0x40) {
+        return FALSE;
     }
-    GetArcFileId(&b0);
-    if (!FS_OpenFileFast(&a0->mFile, b0)) {
-        return 0;
+    GetArcFileId(&arcFileId);
+    if (!FS_OpenFileFast(&player->mFile, arcFileId)) {
+        return FALSE;
     }
-    a0->mUnk_a4 = GetArcFileOffset(a1);
-    return 1;
+    player->mUnk_a4 = GetArcFileOffset(fileId);
+    return TRUE;
 }
 
-void CloseFileStrm(NNSSndStrmPlayer *a0) {
-    FS_CloseFile(&a0->mFile);
+void CloseFileStrm(NNSSndStrmPlayer *player) {
+    FS_CloseFile(&player->mFile);
 }
 
-u32 ReadFileStrm(NNSSndStrmPlayer *a0, void *a1, u32 a2, u32 a3) {
-    FS_SeekFile(&a0->mFile, a0->mUnk_a4 + a3, 0);
-    return FS_ReadFile(&a0->mFile, a1, a2);
+u32 ReadFileStrm(NNSSndStrmPlayer *player, void *dest, u32 size, u32 position) {
+    FS_SeekFile(&player->mFile, player->mUnk_a4 + position, 0);
+    return FS_ReadFile(&player->mFile, dest, size);
 }
 
-void StopFileStrm(NNSSndStrmPlayer *a0) {
-    FS_CancelFile(&a0->mFile);
+void StopFileStrm(NNSSndStrmPlayer *player) {
+    FS_CancelFile(&player->mFile);
 }
 
-s32 OpenMemoryStrm(NNSSndStrmPlayer *a0, u32 a1) {
-    a0->mUnk_a4 = (u32) NNS_SndArcGetFileAddress(a1);
-    MI_CpuCopy8((void *) a0->mUnk_a4, a0->mHeader, 0x40);
-    return 1;
+BOOL OpenMemoryStrm(NNSSndStrmPlayer *player, u32 fileId) {
+    player->mUnk_a4 = (u32) NNS_SndArcGetFileAddress(fileId);
+    MI_CpuCopy8((void *) player->mUnk_a4, player->mHeader, 0x40);
+    return TRUE;
 }
 
-void NopCloseMemoryStrm(NNSSndStrmPlayer *a0) {}
+void NopCloseMemoryStrm(NNSSndStrmPlayer *player) {}
 
-u32 ReadMemoryStrm(NNSSndStrmPlayer *a0, void *a1, u32 a2, u32 a3) {
-    MI_CpuCopy8((void *) (a0->mUnk_a4 + a3), a1, a2);
-    return a2;
+u32 ReadMemoryStrm(NNSSndStrmPlayer *player, void *dest, u32 size, u32 position) {
+    MI_CpuCopy8((void *) (player->mUnk_a4 + position), dest, size);
+    return size;
 }
 
-void NopStopMemoryStrm(NNSSndStrmPlayer *a0) {}
+void NopStopMemoryStrm(NNSSndStrmPlayer *player) {}
 
-void StrmWorkerLoop(void *a0) {
-    NNSSndStrmThread *v1 = (NNSSndStrmThread *) a0;
-    LoadCommand *v2;
+void StrmWorkerLoop(void *arg) {
+    NNSSndStrmThread *worker = (NNSSndStrmThread *) arg;
+    LoadCommand *command;
 
     while (TRUE) {
-        OS_SleepThread(&v1->mThreadQueue);
+        OS_SleepThread(&worker->mThreadQueue);
         while (TRUE) {
-            OS_LockMutex(&v1->mLoadMutex);
-            v2 = PopLoadCommand(&v1->mCommandList);
-            if (!v2) {
-                OS_UnlockMutex(&v1->mLoadMutex);
+            OS_LockMutex(&worker->mLoadMutex);
+            command = PopLoadCommand(&worker->mCommandList);
+            if (!command) {
+                OS_UnlockMutex(&worker->mLoadMutex);
                 break;
             }
-            ExecLoadCommand(v2);
-            FreeCommandBuffer(v2);
-            OS_UnlockMutex(&v1->mLoadMutex);
+            ExecLoadCommand(command);
+            FreeCommandBuffer(command);
+            OS_UnlockMutex(&worker->mLoadMutex);
         }
     }
 }

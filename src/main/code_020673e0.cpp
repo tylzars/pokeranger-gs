@@ -46,116 +46,116 @@ s32 NopSyscall0(void) {
     return 0;
 }
 
-s32 PrintLineSyscall(s32 *a0, s32 a1, s32 a2, s32 a3) {
-    PrintLine((s32) "%s", *a0, a2, a3);
+s32 PrintLineSyscall(s32 *args, s32 argCount, s32 extra, s32 secondExtra) {
+    PrintLine((s32) "%s", *args, extra, secondExtra);
     return 0;
 }
 
-s32 func_02067404(struct MulFixedArgs *a0) {
-    VPrintWrapper(a0->mFirstFactor, (struct Unk0206741cB *) a0->mSecondFactor);
+s32 PrintSyscall(struct MulFixedArgs *args) {
+    VPrintWrapper(args->mFirstFactor, (struct ScriptPrintArgList *) args->mSecondFactor);
     return 0;
 }
 
-s32 PrintTwinSyscall(struct ScriptPrintArgs *a0) {
-    char *v1;
-    struct Unk0206741cB *v2;
+s32 PrintTwinSyscall(struct ScriptPrintArgs *args) {
+    char *format;
+    struct ScriptPrintArgList *list;
 
-    v1 = a0->mFormat;
-    v2 = &a0->mArgs;
-    VPrintWrapper(v1, v2);
+    format = args->mFormat;
+    list = &args->mArgs;
+    VPrintWrapper(format, list);
     return 0;
 }
 
-s32 MulFixedSyscall(struct MulFixedArgs *a0) {
-    s32 v1;
-    s32 v2;
+s32 MulFixedSyscall(struct MulFixedArgs *args) {
+    s32 first;
+    s32 second;
 
-    v1 = (s32) (a0->mFirstFactor);
-    v2 = (s32) a0->mSecondFactor;
-    return FX_Mul(v1, v2);
+    first = (s32) (args->mFirstFactor);
+    second = (s32) args->mSecondFactor;
+    return FX_Mul(first, second);
 }
 
-void DivFixedSyscall(struct MulFixedArgs *a0) {
-    FX_Div((s32) a0->mFirstFactor, (s32) a0->mSecondFactor);
+void DivFixedSyscall(struct MulFixedArgs *args) {
+    FX_Div((s32) args->mFirstFactor, (s32) args->mSecondFactor);
 }
 
-s32 SinSyscall(s32 *a0) {
-    return FX_SinIdx((u16) *a0);
+s32 SinSyscall(s32 *args) {
+    return FX_SinIdx((u16) *args);
 }
 
-s32 CosSyscall(s32 *a0) {
-    return FX_CosIdx((u16) *a0);
+s32 CosSyscall(s32 *args) {
+    return FX_CosIdx((u16) *args);
 }
 
 extern "C" s32 LookUpArctan(s32 a0);
 extern "C" s32 FX_Atan2(s32 a0, s32 a1);
 
-struct Unk02067818 *data_020c21cc;
+struct NameTable *gNameTable;
 
-s32 SinRadiansSyscall(s32 *a0, s32 a1, s32 a2, s32 a3) {
-    return ComputeSine64(*a0) >> 20;
+s32 SinRadiansSyscall(s32 *args, s32 argCount, s32 extra, s32 secondExtra) {
+    return ComputeSine64(*args) >> 20;
 }
 
-s32 CosRadiansSyscall(s32 *a0, s32 a1, s32 a2, s32 a3) {
-    return ComputeCosine64(*a0) >> 20;
+s32 CosRadiansSyscall(s32 *args, s32 argCount, s32 extra, s32 secondExtra) {
+    return ComputeCosine64(*args) >> 20;
 }
 
-s32 RandomSyscall(s32 *a0) {
-    u32 v1;
-    u16 v3;
-    s32 v4;
+s32 RandomSyscall(s32 *args) {
+    u32 unused;
+    u16 max;
+    s32 value;
 
-    v3 = *a0;
-    v4 = MATH_Rand16_i(&gRandContext, v3);
-    return v4;
+    max = *args;
+    value = MATH_Rand16_i(&gRandContext, max);
+    return value;
 }
 
-s32 RandomFixedSyscall(s32 *a0) {
-    s32 v2;
-    s32 v3;
-    s64 v4;
+s32 RandomFixedSyscall(s32 *args) {
+    s32 random;
+    s32 range;
+    s64 product;
 
-    v3 = *a0;
-    v2 = (0x7fff & data_020c20bc_inline(0)) >> 3;
-    v4 = ((s64) v2 * v3 + 0x800);
-    return v4 >> 12;
+    range = *args;
+    random = (0x7fff & data_020c20bc_inline(0)) >> 3;
+    product = ((s64) random * range + 0x800);
+    return product >> 12;
 }
 
-s32 RandomFixedCenteredSyscall(s32 *a0) {
-    s32 v2;
-    s32 v3;
+s32 RandomFixedCenteredSyscall(s32 *args) {
+    s32 range;
+    s32 random;
 
-    v2 = *a0;
-    v3 = (0x7fff & (u16) ((gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement) >> 0x10)) >> 3;
+    range = *args;
+    random = (0x7fff & (u16) ((gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement) >> 0x10)) >> 3;
     gRandContext.mValue = (gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement);
-    return FX_Mul(v3, v2) - (v2 >> 1);
+    return FX_Mul(random, range) - (range >> 1);
 }
 
-void SqrtFixedSyscall(s32 *a0) {
-    FX_Sqrt(*a0);
+void SqrtFixedSyscall(s32 *args) {
+    FX_Sqrt(*args);
 }
 
-void InvFixedSyscall(s32 *a0) {
-    FX_Inv(*a0);
+void InvFixedSyscall(s32 *args) {
+    FX_Inv(*args);
 }
 
-void InvSqrtFixedSyscall(s32 *a0) {
-    ComputeInverseSqrt(*a0);
+void InvSqrtFixedSyscall(s32 *args) {
+    ComputeInverseSqrt(*args);
 }
 
-s32 DegreesToRadiansSyscall(s32 *a0) {
-    return (*a0 >> 6) * 0x11de >> 0xc;
+s32 DegreesToRadiansSyscall(s32 *args) {
+    return (*args >> 6) * 0x11de >> 0xc;
 }
 
-s32 func_02067608(s32 *a0) {
-    s32 v1;
+s32 RadiansToDegreesSyscall(s32 *args) {
+    s32 radians;
 
-    v1 = *a0;
-    return FX_Mul(v1, 0x394cd);
+    radians = *args;
+    return FX_Mul(radians, 0x394cd);
 }
 
-void DegreesToAngleSyscall(s32 *a0) {
-    FX_Div(*a0 << 4, 0x168000);
+void DegreesToAngleSyscall(s32 *args) {
+    FX_Div(*args << 4, 0x168000);
 }
 
 s32 NopSyscall47(void) {
@@ -178,12 +178,12 @@ s32 NopSyscall51(void) {
     return 0;
 }
 
-void AtanSyscall(s32 *a0) {
-    LookUpArctan(*a0);
+void AtanSyscall(s32 *args) {
+    LookUpArctan(*args);
 }
 
-void Atan2Syscall(struct MulFixedArgs *a0) {
-    FX_Atan2((s32) a0->mFirstFactor, (s32) a0->mSecondFactor);
+void Atan2Syscall(struct MulFixedArgs *args) {
+    FX_Atan2((s32) args->mFirstFactor, (s32) args->mSecondFactor);
 }
 
 s32 NopSyscall54(void) {
@@ -198,56 +198,56 @@ s32 NopSyscall56(void) {
     return 0;
 }
 
-s32 FloorFixedSyscall(s32 *a0) {
-    return *a0 & ~0xfff;
+s32 FloorFixedSyscall(s32 *args) {
+    return *args & ~0xfff;
 }
 
-s32 AbsSyscall(s32 *a0) {
-    s32 v1;
+s32 AbsSyscall(s32 *args) {
+    s32 value;
 
-    v1 = *a0;
-    if (v1 < 0) {
-        v1 = -v1;
+    value = *args;
+    if (value < 0) {
+        value = -value;
     }
-    return v1;
+    return value;
 }
 
-s32 IntToFixedSyscall(s32 *a0) {
-    return *a0 << 0xc;
+s32 IntToFixedSyscall(s32 *args) {
+    return *args << 0xc;
 }
 
-s32 FixedToIntSyscall(s32 *a0) {
-    return *a0 >> 0xc;
+s32 FixedToIntSyscall(s32 *args) {
+    return *args >> 0xc;
 }
 
-s32 StringLengthSyscall(s32 *a0) {
-    char *v1;
+s32 StringLengthSyscall(s32 *args) {
+    char *string;
 
-    v1 = (char *) (*a0);
-    if (v1 == 0) {
+    string = (char *) (*args);
+    if (string == NULL) {
         return 0;
     }
-    return strlen(v1);
+    return strlen(string);
 }
 
-void func_02067708(struct MulFixedArgs *a0) {
-    strcmp(a0->mFirstFactor, a0->mSecondFactor);
+void CompareStringsSyscall(struct MulFixedArgs *args) {
+    strcmp(args->mFirstFactor, args->mSecondFactor);
 }
 
-void func_0206771c(struct MulFixedArgs *a0) {
-    CompareStringsIgnoreCase((u8 *) a0->mFirstFactor, (u8 *) a0->mSecondFactor);
+void CompareStringsIgnoreCaseSyscall(struct MulFixedArgs *args) {
+    CompareStringsIgnoreCase((u8 *) args->mFirstFactor, (u8 *) args->mSecondFactor);
 }
 
-s32 func_02067730(struct MulFixedArgs *a0) {
-    strcpy(a0->mFirstFactor, a0->mSecondFactor);
+s32 CopyStringSyscall(struct MulFixedArgs *args) {
+    strcpy(args->mFirstFactor, args->mSecondFactor);
     return 0;
 }
 
-void func_02067748(s32 *a0) {
-    func_02067948(data_020c21cc, *a0);
+void LookupNamedValueSyscall(s32 *args) {
+    LookupNamedValue(gNameTable, *args);
 }
 
-// the object behind the handle the table functions gSyscallPage0[17..22] are given
+// the object behind the handle that entries 17 to 22 of gSyscallPage0 are given
 struct IUnk02067768 {
     virtual void func_v0() = 0;
     virtual void func_v1(void *a1, s32 a2) = 0;
@@ -257,182 +257,182 @@ struct IUnk02067768 {
     virtual void func_v5() = 0;
 };
 
-void func_02067768(IUnk02067768 **a0) {
-    (*a0)->func_v0();
+void func_02067768(IUnk02067768 **args) {
+    (*args)->func_v0();
 }
 
-void func_02067780(IUnk02067768 **a0, s32 a1) {
-    (*a0)->func_v1(a0 + 1, a1 - 1);
+void func_02067780(IUnk02067768 **args, s32 argCount) {
+    (*args)->func_v1(args + 1, argCount - 1);
 }
 
-void func_020677a8(IUnk02067768 **a0) {
-    (*a0)->func_v2();
+void func_020677a8(IUnk02067768 **args) {
+    (*args)->func_v2();
 }
 
-void func_020677c0(IUnk02067768 **a0) {
-    (*a0)->func_v3();
+void func_020677c0(IUnk02067768 **args) {
+    (*args)->func_v3();
 }
 
-void func_020677d8(struct Unk020677d8 *a0, s32 a1) {
-    a0->mUnk_04->func_v4(a0->mUnk_00, &a0->mUnk_08, a1 - 2);
+void func_020677d8(struct Unk020677d8 *args, s32 argCount) {
+    args->mUnk_04->func_v4(args->mUnk_00, &args->mUnk_08, argCount - 2);
 }
 
-void func_02067800(IUnk02067768 **a0) {
-    (*a0)->func_v5();
+void func_02067800(IUnk02067768 **args) {
+    (*args)->func_v5();
 }
 
-struct Unk02067818B *func_02067818(struct Unk02067818 *a0, const char *a1) {
-    long v1;
-    s32 v2;
-    s32 v5;
-    struct Unk02067818B *v4;
-    struct Unk02067818B *v3;
-    s32 v6;
-    struct Unk02067818B *v7;
+struct NameTableSection *FindNameTableSection(struct NameTable *table, const char *name) {
+    long count;
+    s32 first;
+    s32 half;
+    struct NameTableSection *middle;
+    struct NameTableSection *sections;
+    s32 order;
+    struct NameTableSection *section;
 
-    v1 = a0->mUnk_08;
-    if (v1 != 0) {
-        v2 = 0;
-        if (v1 > 1) {
-            v3 = a0->mUnk_00;
+    count = table->mSectionCount;
+    if (count != 0) {
+        first = 0;
+        if (count > 1) {
+            sections = table->mSections;
             do {
-                v4 = &v3[v2 + (v1 >> 1)];
-                v5 = v1 >> 1;
-                v6 = strcmp((const char *) v4->mUnk_04, (const char *) a1);
-                if (v6 > 0) {
-                    v1 = v5;
+                middle = &sections[first + (count >> 1)];
+                half = count >> 1;
+                order = strcmp((const char *) middle->mName, (const char *) name);
+                if (order > 0) {
+                    count = half;
                 } else {
-                    if (v6 == 0) {
-                        return v4;
+                    if (order == 0) {
+                        return middle;
                     }
-                    v1 -= v5;
-                    v2 += v5;
+                    count -= half;
+                    first += half;
                 }
-            } while (v1 > 1);
+            } while (count > 1);
         }
-        v7 = &a0->mUnk_00[v2];
-        if (strcmp((const char *) v7->mUnk_04, a1) == 0) {
-            return v7;
+        section = &table->mSections[first];
+        if (strcmp((const char *) section->mName, name) == 0) {
+            return section;
         }
     }
-    return 0;
+    return NULL;
 }
 
-struct Unk020678a4 *func_020678a4(struct Unk02067818 *a0, s32 a1) {
-    long n;
+struct NameRecord *FindNameRecord(struct NameTable *table, s32 name) {
+    long count;
     s32 i;
-    s32 h;
+    s32 half;
     long base;
-    struct Unk020678a4 *p;
-    struct Unk020678a4 *t;
-    s32 r;
-    struct Unk020678a4 *q;
-    base = func_02067818(a0, "Name")->mUnk_00;
-    n = a0->mUnk_14;
-    if (n != 0) {
+    struct NameRecord *middle;
+    struct NameRecord *records;
+    s32 order;
+    struct NameRecord *record;
+    base = FindNameTableSection(table, "Name")->mBase;
+    count = table->mRecordCount;
+    if (count != 0) {
         i = 0;
-        if (n > 1) {
-            t = a0->mUnk_0c;
+        if (count > 1) {
+            records = table->mRecords;
             do {
-                p = &t[i + (n >> 1)];
-                h = n >> 1;
-                r = strcmp((const char *) p->mUnk_04 + base, (const char *) a1);
-                if (r > 0) {
-                    n = h;
+                middle = &records[i + (count >> 1)];
+                half = count >> 1;
+                order = strcmp((const char *) middle->mOffset + base, (const char *) name);
+                if (order > 0) {
+                    count = half;
                 } else {
-                    if (r == 0) {
-                        return p;
+                    if (order == 0) {
+                        return middle;
                     }
-                    n -= h;
-                    i += h;
+                    count -= half;
+                    i += half;
                 }
-            } while (n > 1);
+            } while (count > 1);
         }
-        q = &a0->mUnk_0c[i];
-        if (strcmp((const char *) q->mUnk_04 + base, (const char *) a1) == 0) {
-            return q;
+        record = &table->mRecords[i];
+        if (strcmp((const char *) record->mOffset + base, (const char *) name) == 0) {
+            return record;
         }
     }
-    return 0;
+    return NULL;
 }
 
-Unk020c20cc gSyscallPage0[80] = {(Unk020c20cc) NopSyscall0,
-                                 (Unk020c20cc) PrintLineSyscall,
-                                 (Unk020c20cc) func_02067404,
-                                 (Unk020c20cc) PrintTwinSyscall,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 (Unk020c20cc) func_02067748,
-                                 (Unk020c20cc) func_02067768,
-                                 (Unk020c20cc) func_02067780,
-                                 (Unk020c20cc) func_020677a8,
-                                 (Unk020c20cc) func_020677c0,
-                                 (Unk020c20cc) func_020677d8,
-                                 (Unk020c20cc) func_02067800,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 (Unk020c20cc) MulFixedSyscall,
-                                 (Unk020c20cc) DivFixedSyscall,
-                                 (Unk020c20cc) SinRadiansSyscall,
-                                 (Unk020c20cc) CosRadiansSyscall,
-                                 (Unk020c20cc) RandomSyscall,
-                                 (Unk020c20cc) SqrtFixedSyscall,
-                                 (Unk020c20cc) InvFixedSyscall,
-                                 (Unk020c20cc) InvSqrtFixedSyscall,
-                                 (Unk020c20cc) SinSyscall,
-                                 (Unk020c20cc) CosSyscall,
-                                 (Unk020c20cc) RandomFixedSyscall,
-                                 (Unk020c20cc) RandomFixedCenteredSyscall,
-                                 (Unk020c20cc) DegreesToRadiansSyscall,
-                                 (Unk020c20cc) func_02067608,
-                                 (Unk020c20cc) DegreesToAngleSyscall,
-                                 (Unk020c20cc) NopSyscall47,
-                                 (Unk020c20cc) NopSyscall48,
-                                 (Unk020c20cc) NopSyscall49,
-                                 (Unk020c20cc) NopSyscall50,
-                                 (Unk020c20cc) NopSyscall51,
-                                 (Unk020c20cc) AtanSyscall,
-                                 (Unk020c20cc) Atan2Syscall,
-                                 (Unk020c20cc) NopSyscall54,
-                                 (Unk020c20cc) NopSyscall55,
-                                 (Unk020c20cc) NopSyscall56,
-                                 (Unk020c20cc) FloorFixedSyscall,
-                                 (Unk020c20cc) AbsSyscall,
-                                 (Unk020c20cc) IntToFixedSyscall,
-                                 (Unk020c20cc) FixedToIntSyscall,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 0,
-                                 (Unk020c20cc) StringLengthSyscall,
-                                 (Unk020c20cc) func_02067708,
-                                 (Unk020c20cc) func_0206771c,
-                                 (Unk020c20cc) func_02067730,
-                                 0,
-                                 0,
-                                 0,
-                                 0};
+ScriptSyscallFunc gSyscallPage0[80] = {(ScriptSyscallFunc) NopSyscall0,
+                                       (ScriptSyscallFunc) PrintLineSyscall,
+                                       (ScriptSyscallFunc) PrintSyscall,
+                                       (ScriptSyscallFunc) PrintTwinSyscall,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       (ScriptSyscallFunc) LookupNamedValueSyscall,
+                                       (ScriptSyscallFunc) func_02067768,
+                                       (ScriptSyscallFunc) func_02067780,
+                                       (ScriptSyscallFunc) func_020677a8,
+                                       (ScriptSyscallFunc) func_020677c0,
+                                       (ScriptSyscallFunc) func_020677d8,
+                                       (ScriptSyscallFunc) func_02067800,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       (ScriptSyscallFunc) MulFixedSyscall,
+                                       (ScriptSyscallFunc) DivFixedSyscall,
+                                       (ScriptSyscallFunc) SinRadiansSyscall,
+                                       (ScriptSyscallFunc) CosRadiansSyscall,
+                                       (ScriptSyscallFunc) RandomSyscall,
+                                       (ScriptSyscallFunc) SqrtFixedSyscall,
+                                       (ScriptSyscallFunc) InvFixedSyscall,
+                                       (ScriptSyscallFunc) InvSqrtFixedSyscall,
+                                       (ScriptSyscallFunc) SinSyscall,
+                                       (ScriptSyscallFunc) CosSyscall,
+                                       (ScriptSyscallFunc) RandomFixedSyscall,
+                                       (ScriptSyscallFunc) RandomFixedCenteredSyscall,
+                                       (ScriptSyscallFunc) DegreesToRadiansSyscall,
+                                       (ScriptSyscallFunc) RadiansToDegreesSyscall,
+                                       (ScriptSyscallFunc) DegreesToAngleSyscall,
+                                       (ScriptSyscallFunc) NopSyscall47,
+                                       (ScriptSyscallFunc) NopSyscall48,
+                                       (ScriptSyscallFunc) NopSyscall49,
+                                       (ScriptSyscallFunc) NopSyscall50,
+                                       (ScriptSyscallFunc) NopSyscall51,
+                                       (ScriptSyscallFunc) AtanSyscall,
+                                       (ScriptSyscallFunc) Atan2Syscall,
+                                       (ScriptSyscallFunc) NopSyscall54,
+                                       (ScriptSyscallFunc) NopSyscall55,
+                                       (ScriptSyscallFunc) NopSyscall56,
+                                       (ScriptSyscallFunc) FloorFixedSyscall,
+                                       (ScriptSyscallFunc) AbsSyscall,
+                                       (ScriptSyscallFunc) IntToFixedSyscall,
+                                       (ScriptSyscallFunc) FixedToIntSyscall,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       (ScriptSyscallFunc) StringLengthSyscall,
+                                       (ScriptSyscallFunc) CompareStringsSyscall,
+                                       (ScriptSyscallFunc) CompareStringsIgnoreCaseSyscall,
+                                       (ScriptSyscallFunc) CopyStringSyscall,
+                                       0,
+                                       0,
+                                       0,
+                                       0};

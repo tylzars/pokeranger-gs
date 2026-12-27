@@ -52,52 +52,52 @@ CTutorialObject::CTutorialObject() {
     mObjectFlags = 0;
 }
 
-void CTutorialObject::func_v2(s32 a1) {
-    s32 b1 = a1;
-    CActorDataManage *v1;
-    s32 v2;
-    struct ActorData *v3;
-    s32 v4;
-    struct ObjFiles *v5;
-    s32 v6;
+void CTutorialObject::func_v2(s32 frames) {
+    s32 framesCopy = frames;
+    CActorDataManage *dataManage;
+    s32 requestCount;
+    struct ActorData *pendingFreeData;
+    BOOL isBusy;
+    struct ObjFiles *objFiles;
+    s32 state;
 
     if ((mObjectFlags & TUTORIAL_OBJECT_FLAG_DATA_PENDING) != 0) {
-        v1 = mActorDataManage;
-        v2 = v1->mRequestCount;
-        v4 = v2 != 0 || (v3 = v1->mPendingFreeData) != 0;
-        if (v4 == 0) {
-            SetData(v1->FindData(mActorDataFileId, mKindMask, mLoadFlags), 0);
+        dataManage = mActorDataManage;
+        requestCount = dataManage->mRequestCount;
+        isBusy = requestCount != 0 || (pendingFreeData = dataManage->mPendingFreeData) != NULL;
+        if (isBusy == FALSE) {
+            SetData(dataManage->FindData(mActorDataFileId, mKindMask, mLoadFlags), NULL);
             func_v5(mRequestedAnimId, 1);
             mObjectFlags = mObjectFlags & ~TUTORIAL_OBJECT_FLAG_DATA_PENDING;
         }
     }
     if ((mObjectFlags & TUTORIAL_OBJECT_FLAG_FILES_PENDING) != 0 &&
-        (v5 = gTutorialManage.FindOrLoadObjFiles(mObjFilesId)) != 0) {
-        CG2DCell::mFiles = v5;
+        (objFiles = gTutorialManage.FindOrLoadObjFiles(mObjFilesId)) != NULL) {
+        CG2DCell::mFiles = objFiles;
         SetAnimation(mAnimIndex, 0x1000, 0);
         mObjectFlags = (mObjectFlags & ~TUTORIAL_OBJECT_FLAG_FILES_PENDING) | TUTORIAL_OBJECT_FLAG_FILES_READY;
     }
-    CActor::func_v2(b1);
-    func_02064308();
+    CActor::func_v2(framesCopy);
+    UpdateAlphaFade();
     if ((mObjectFlags & TUTORIAL_OBJECT_FLAG_ANIMATE_CELL) != 0) {
         ((CG2DCell *) &this->CG2DCell::mFiles)->AdvanceAnimation();
     }
-    v6 = mState;
-    switch (v6) {
+    state = mState;
+    switch (state) {
         case 0:
             break;
         case TUTORIAL_OBJECT_STATE_IDLE:
             break;
         case TUTORIAL_OBJECT_STATE_MOVING:
-            if (IsMoving() == 0) {
+            if (IsMoving() == FALSE) {
                 mState = TUTORIAL_OBJECT_STATE_IDLE;
             }
             break;
         case TUTORIAL_OBJECT_STATE_ARCING:
-            func_02063f00();
+            UpdateArcMove();
             break;
         case TUTORIAL_OBJECT_STATE_CIRCLING:
-            func_02064154();
+            UpdateCircleMove();
             break;
     }
 }
@@ -107,99 +107,99 @@ static inline s32 GetObjCharVramMode(void) {
 }
 
 void CTutorialObject::func_v3() {
-    s32 v1;
+    s32 flags;
 
     if ((mObjectFlags & TUTORIAL_OBJECT_FLAG_DRAW_ACTOR) != 0) {
         CActor::func_v3();
     }
-    v1 = mObjectFlags;
-    if ((v1 & TUTORIAL_OBJECT_FLAG_SHOW_CELL) == 0) {
+    flags = mObjectFlags;
+    if ((flags & TUTORIAL_OBJECT_FLAG_SHOW_CELL) == 0) {
         return;
     }
-    if ((v1 & TUTORIAL_OBJECT_FLAG_FILES_READY) == 0) {
+    if ((flags & TUTORIAL_OBJECT_FLAG_FILES_READY) == 0) {
         return;
     }
-    struct Vec2 sp0 = *GetPosition();
-    DrawOamsToOamBuffer(&this->CG2DCell::mFiles, GetObjCharVramMode(), gScreenOamBuffers, &sp0);
+    struct Vec2 position = *GetPosition();
+    DrawOamsToOamBuffer(&this->CG2DCell::mFiles, GetObjCharVramMode(), gScreenOamBuffers, &position);
 }
 
-void CTutorialObject::func_02063f00() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    struct UnkS32x4 sp0;
+void CTutorialObject::UpdateArcMove() {
+    s32 frames;
+    s32 angleIndex;
+    s32 cosine;
+    s32 radius;
+    s32 sine;
+    s32 height;
+    s32 alongLine;
+    s32 acrossLine;
+    s32 lineIndex;
+    s32 xFromAlong;
+    s32 xFromAcross;
+    s32 yFromAlong;
+    s32 yFromAcross;
+    s32 x;
+    s32 y;
+    s32 frameCount;
+    struct UnkS32x4 matrix;
 
-    v1 = mMoveFrames + 1;
-    mMoveFrames = v1;
-    v2 = (u16) ((v1 << 0xf) / mMoveFrameCount) >> 4 << 1;
-    v3 = FX_SinCosTable_[v2 + 1];
-    v4 = mRadius;
-    v5 = FX_SinCosTable_[v2];
-    v6 = mArcHeight;
-    v7 = FX_Mul(v3, v4);
-    v8 = FX_Mul(v5, v6);
-    v9 = FX_Atan2Idx(mGoalY - mCenterY, mGoalX - mCenterX) >> 4 << 1;
-    func_02070dfc(&sp0, FX_SinCosTable_[v9], FX_SinCosTable_[v9 + 1]);
-    v10 = sp0.mUnk_00;
-    v11 = sp0.mUnk_08;
-    v12 = sp0.mUnk_04;
-    v13 = sp0.mUnk_0c;
-    v14 = mCenterX;
-    v15 = mCenterY;
-    v14 += MUL_FIXED12_ROUNDED(v10, v7) + MUL_FIXED12_ROUNDED(v11, v8);
-    v15 += MUL_FIXED12_ROUNDED(v12, v7) + MUL_FIXED12_ROUNDED(v13, v8);
+    frames = mMoveFrames + 1;
+    mMoveFrames = frames;
+    angleIndex = (u16) ((frames << 0xf) / mMoveFrameCount) >> 4 << 1;
+    cosine = FX_SinCosTable_[angleIndex + 1];
+    radius = mRadius;
+    sine = FX_SinCosTable_[angleIndex];
+    height = mArcHeight;
+    alongLine = FX_Mul(cosine, radius);
+    acrossLine = FX_Mul(sine, height);
+    lineIndex = FX_Atan2Idx(mGoalY - mCenterY, mGoalX - mCenterX) >> 4 << 1;
+    func_02070dfc(&matrix, FX_SinCosTable_[lineIndex], FX_SinCosTable_[lineIndex + 1]);
+    xFromAlong = matrix.mUnk_00;
+    xFromAcross = matrix.mUnk_08;
+    yFromAlong = matrix.mUnk_04;
+    yFromAcross = matrix.mUnk_0c;
+    x = mCenterX;
+    y = mCenterY;
+    x += MUL_FIXED12_ROUNDED(xFromAlong, alongLine) + MUL_FIXED12_ROUNDED(xFromAcross, acrossLine);
+    y += MUL_FIXED12_ROUNDED(yFromAlong, alongLine) + MUL_FIXED12_ROUNDED(yFromAcross, acrossLine);
     mMover.mMoveKind = MOVER_KIND_INSTANT;
-    mMover.mGoal.mX = v14;
-    mMover.mGoal.mY = v15;
-    v16 = mMoveFrameCount;
-    if (mMoveFrames >= v16) {
-        mMoveFrames = v16;
+    mMover.mGoal.mX = x;
+    mMover.mGoal.mY = y;
+    frameCount = mMoveFrameCount;
+    if (mMoveFrames >= frameCount) {
+        mMoveFrames = frameCount;
         mState = TUTORIAL_OBJECT_STATE_IDLE;
     }
 }
 
-void CTutorialObject::func_02064068(struct Vec2 *a1, s32 a2, s32 a3) {
-    s32 v2;
-    Vec2 *v3;
-    s32 v4;
-    s32 v5;
+void CTutorialObject::StartArcMove(struct Vec2 *goal, s32 arcHeight, s32 frameCount) {
+    s32 deltaX;
+    Vec2 *position;
+    s32 currentX;
+    s32 currentY;
 
-    s32 v1 = a1->mY - GetPosition()->mY;
-    v2 = a1->mX - GetPosition()->mX;
-    mCenterX = GetPosition()->mX + (v2 >> 1);
-    mCenterY = GetPosition()->mY + (v1 >> 1);
-    mRadius = -ComputeApproxLength(v2, v1) >> 1;
-    mArcHeight = -a2;
-    mGoalX = a1->mX;
-    mGoalY = a1->mY;
-    mMoveFrameCount = a3;
+    s32 deltaY = goal->mY - GetPosition()->mY;
+    deltaX = goal->mX - GetPosition()->mX;
+    mCenterX = GetPosition()->mX + (deltaX >> 1);
+    mCenterY = GetPosition()->mY + (deltaY >> 1);
+    mRadius = -ComputeApproxLength(deltaX, deltaY) >> 1;
+    mArcHeight = -arcHeight;
+    mGoalX = goal->mX;
+    mGoalY = goal->mY;
+    mMoveFrameCount = frameCount;
     mMoveFrames = 0;
     mState = TUTORIAL_OBJECT_STATE_ARCING;
-    v3 = GetPosition();
-    v5 = v3->mY;
-    v4 = v3->mX;
+    position = GetPosition();
+    currentY = position->mY;
+    currentX = position->mX;
     mMover.mMoveKind = MOVER_KIND_INSTANT;
-    mMover.mGoal.mX = v4;
-    mMover.mGoal.mY = v5;
+    mMover.mGoal.mX = currentX;
+    mMover.mGoal.mY = currentY;
 }
 
-static inline void SetTarget(CTutorialObject *a0, s32 x, s32 y) {
-    a0->mMover.mMoveKind = MOVER_KIND_INSTANT;
-    a0->mMover.mGoal.mX = x;
-    a0->mMover.mGoal.mY = y;
+static inline void SetTarget(CTutorialObject *object, s32 x, s32 y) {
+    object->mMover.mMoveKind = MOVER_KIND_INSTANT;
+    object->mMover.mGoal.mX = x;
+    object->mMover.mGoal.mY = y;
 }
 
 static inline s32 SinIdx(u16 angle) {
@@ -210,7 +210,7 @@ static inline s32 CosIdx(u16 angle) {
     return COS_OF_ANGLE(angle);
 }
 
-void CTutorialObject::func_02064154() {
+void CTutorialObject::UpdateCircleMove() {
     mMoveFrames++;
     u16 angle = (mStartAngle * (mMoveFrameCount - mMoveFrames) + mGoalAngle * mMoveFrames) / mMoveFrameCount;
     s32 sine = SinIdx(angle);
@@ -222,95 +222,95 @@ void CTutorialObject::func_02064154() {
     }
 }
 
-void CTutorialObject::func_02064210(s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
-    s32 v2;
-    Vec2 *v3;
-    Vec2 *v6;
+void CTutorialObject::StartCircleMove(s32 radius, s32 startAngle, s32 goalAngle, s32 frameCount) {
+    s32 angleIndex;
+    s32 radiusCopy;
+    Vec2 *position;
+    Vec2 *current;
 
-    mRadius = a1;
-    mStartAngle = a2;
-    mGoalAngle = a3;
-    mMoveFrameCount = a4;
+    mRadius = radius;
+    mStartAngle = startAngle;
+    mGoalAngle = goalAngle;
+    mMoveFrameCount = frameCount;
     mMoveFrames = 0;
-    v1 = ((u16) a2 >> 4) << 1;
-    v2 = mRadius;
-    v3 = GetPosition();
+    angleIndex = ((u16) startAngle >> 4) << 1;
+    radiusCopy = mRadius;
+    position = GetPosition();
     Vec2 pos;
-    pos.mY = v3->mY - FX_Mul(FX_SinCosTable_[v1], v2);
-    pos.mX = v3->mX - FX_Mul(FX_SinCosTable_[v1 + 1], v2);
+    pos.mY = position->mY - FX_Mul(FX_SinCosTable_[angleIndex], radiusCopy);
+    pos.mX = position->mX - FX_Mul(FX_SinCosTable_[angleIndex + 1], radiusCopy);
     mCenterX = pos.mX;
     mCenterY = pos.mY;
     mState = TUTORIAL_OBJECT_STATE_CIRCLING;
-    v6 = GetPosition();
-    SetTarget(this, v6->mX, v6->mY);
+    current = GetPosition();
+    SetTarget(this, current->mX, current->mY);
 }
 
-void CTutorialObject::func_020642e0(s32 a1, s32 a2) {
-    if (a2 == 0) {
-        mAlpha = a1;
+void CTutorialObject::StartAlphaFade(s32 alpha, s32 frameCount) {
+    if (frameCount == 0) {
+        mAlpha = alpha;
         return;
     }
     mFadeFrames = 0;
-    mFadeFrameCount = a2;
+    mFadeFrameCount = frameCount;
     mStartAlpha = mAlpha;
-    mGoalAlpha = a1;
+    mGoalAlpha = alpha;
 }
 
-void CTutorialObject::func_02064308() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CTutorialObject::UpdateAlphaFade() {
+    s32 frames;
+    s32 frameCount;
+    s32 alpha;
 
     if (mFadeFrameCount == 0) {
         return;
     }
-    v1 = mFadeFrames + 1;
-    mFadeFrames = v1;
-    v2 = mFadeFrameCount;
-    v3 = mGoalAlpha;
-    if (v1 >= v2) {
+    frames = mFadeFrames + 1;
+    mFadeFrames = frames;
+    frameCount = mFadeFrameCount;
+    alpha = mGoalAlpha;
+    if (frames >= frameCount) {
         mFadeFrameCount = 0;
     } else {
-        v3 = (mStartAlpha * (v2 - v1) + v3 * v1) / v2;
+        alpha = (mStartAlpha * (frameCount - frames) + alpha * frames) / frameCount;
     }
-    mAlpha = v3;
+    mAlpha = alpha;
 }
 
-void CTutorialObject::func_0206435c(CActorDataManage *a1, s32 a2, s32 a3, s32 a4) {
+void CTutorialObject::InitActorData(CActorDataManage *actorDataManage, s32 fileId, s32 kindMask, s32 loadFlags) {
     CTutorialObject *self = this;
-    struct ActorData *v1;
+    struct ActorData *data;
 
-    mActorDataManage = a1;
-    mActorDataFileId = a2;
-    mKindMask = a3;
-    mLoadFlags = a4;
-    v1 = RequestActorData(mActorDataManage, mActorDataFileId, mKindMask, mLoadFlags, 0, 0, 0, 0, 0, 0);
-    SetData(v1, 0);
+    mActorDataManage = actorDataManage;
+    mActorDataFileId = fileId;
+    mKindMask = kindMask;
+    mLoadFlags = loadFlags;
+    data = RequestActorData(mActorDataManage, mActorDataFileId, mKindMask, mLoadFlags, 0, 0, 0, 0, 0, 0);
+    SetData(data, NULL);
     func_v5(1, 1);
-    if (v1 == 0) {
+    if (data == NULL) {
         mObjectFlags = mObjectFlags | TUTORIAL_OBJECT_FLAG_DATA_PENDING;
     }
 }
 
-void CTutorialObject::func_020643f0(s32 a1) {
-    struct ObjFiles *v1;
-    s32 v2;
+void CTutorialObject::SetObjFiles(s32 objFilesId) {
+    struct ObjFiles *objFiles;
+    s32 flags;
 
-    mObjFilesId = a1;
-    v1 = gTutorialManage.FindOrLoadObjFiles(a1);
-    CG2DCell::mFiles = v1;
-    v2 = mObjectFlags;
-    if (v1 != 0) {
-        mObjectFlags = v2 | TUTORIAL_OBJECT_FLAG_FILES_READY;
+    mObjFilesId = objFilesId;
+    objFiles = gTutorialManage.FindOrLoadObjFiles(objFilesId);
+    CG2DCell::mFiles = objFiles;
+    flags = mObjectFlags;
+    if (objFiles != NULL) {
+        mObjectFlags = flags | TUTORIAL_OBJECT_FLAG_FILES_READY;
     } else {
-        mObjectFlags = v2 | TUTORIAL_OBJECT_FLAG_FILES_PENDING;
+        mObjectFlags = flags | TUTORIAL_OBJECT_FLAG_FILES_PENDING;
     }
-    func_02064434(0, 0x1000);
+    SetCellAnim(0, 0x1000);
 }
 
-void CTutorialObject::func_02064434(s32 a1, s32 a2) {
-    mAnimIndex = a1;
+void CTutorialObject::SetCellAnim(s32 animIndex, s32 unusedSpeed) {
+    mAnimIndex = animIndex;
     if ((mObjectFlags & TUTORIAL_OBJECT_FLAG_FILES_READY) == 0) {
         return;
     }

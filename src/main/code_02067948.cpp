@@ -21,19 +21,20 @@
 
 extern "C" s32 LookUpArctan(s32 a0);
 extern "C" s32 FX_Atan2(s32 a0, s32 a1);
+// the command in the upper half of a message to and from the other processor
+#define WIRELESS_COMMAND_START_UP 0x10000
+#define WIRELESS_COMMAND_TERMINATE 0x20000
 
-char data_020a97fc[4] = "Ptr";
+char gPtrSectionName[4] = "Ptr";
 
-// the object behind the handle the table functions gSyscallPage0[17..22] are given
+s32 LookupNamedValue(struct NameTable *table, s32 name) {
+    struct NameRecord *record;
 
-s32 func_02067948(struct Unk02067818 *a0, s32 a1) {
-    struct Unk020678a4 *v1;
-
-    v1 = func_020678a4(a0, a1);
-    if (!v1) {
+    record = FindNameRecord(table, name);
+    if (!record) {
         return 0;
     }
-    return *(s32 *) (v1->mUnk_04 + func_02067818(v1->mUnk_00, data_020a97fc)->mUnk_00);
+    return *(s32 *) (record->mOffset + FindNameTableSection(record->mTable, gPtrSectionName)->mBase);
 }
 
 struct WvrState {
@@ -45,50 +46,50 @@ struct WvrState {
 
 struct WvrState gWvrState;
 
-s32 WVR_StartUpAsync(s32 a0, s32 (*a1)(), s32 a2) {
-    s32 v1;
-    s32 v2;
+s32 WVR_StartUpAsync(s32 vram, s32 (*callback)(), s32 arg) {
+    s32 lockId;
+    s32 enabled;
 
     PXI_Init();
-    if (PXI_IsCallbackReady(0xf, 1) == 0) {
+    if (PXI_IsCallbackReady(0xf, 1) == FALSE) {
         return 2;
     }
     while (gWvrState.mLockId == 0) {
-        v1 = OS_GetLockID();
-        if (v1 == -3) {
+        lockId = OS_GetLockID();
+        if (lockId == -3) {
             return 7;
         }
-        gWvrState.mLockId = v1;
+        gWvrState.mLockId = lockId;
     }
-    v2 = OS_DisableInterrupts();
-    if (gWvrState.mCallback != 0) {
-        OS_RestoreInterrupts(v2);
+    enabled = OS_DisableInterrupts();
+    if (gWvrState.mCallback != NULL) {
+        OS_RestoreInterrupts(enabled);
         return 5;
     }
     if (gWvrState.mVRam != 0) {
-        OS_RestoreInterrupts(v2);
+        OS_RestoreInterrupts(enabled);
         return 5;
     }
-    switch (a0) {
+    switch (vram) {
         case 4:
-            if (OSi_TryLockVram(4, gWvrState.mLockId) == 0) {
-                OS_RestoreInterrupts(v2);
+            if (OSi_TryLockVram(4, gWvrState.mLockId) == FALSE) {
+                OS_RestoreInterrupts(enabled);
                 return 6;
             }
             gWvrState.mVRam = 4;
             reg_GX_VRAMCNT_C = 0x82;
             break;
         case 8:
-            if (OSi_TryLockVram(8, gWvrState.mLockId) == 0) {
-                OS_RestoreInterrupts(v2);
+            if (OSi_TryLockVram(8, gWvrState.mLockId) == FALSE) {
+                OS_RestoreInterrupts(enabled);
                 return 6;
             }
             gWvrState.mVRam = 8;
             reg_GX_VRAMCNT_D = 0x82;
             break;
         case 0xc:
-            if (OSi_TryLockVram(0xc, gWvrState.mLockId) == 0) {
-                OS_RestoreInterrupts(v2);
+            if (OSi_TryLockVram(0xc, gWvrState.mLockId) == FALSE) {
+                OS_RestoreInterrupts(enabled);
                 return 6;
             }
             gWvrState.mVRam = 0xc;
@@ -96,94 +97,94 @@ s32 WVR_StartUpAsync(s32 a0, s32 (*a1)(), s32 a2) {
             reg_GX_VRAMCNT_D = 0x8a;
             break;
         default:
-            OS_RestoreInterrupts(v2);
+            OS_RestoreInterrupts(enabled);
             return 3;
     }
-    if (PXI_IsCallbackReady(0xf, 0) == 0) {
+    if (PXI_IsCallbackReady(0xf, 0) == FALSE) {
         PXI_SetFifoRecvCallback(0xf, (PXIFifoCallback) WvrReceiveCallback);
     }
-    if (a1 == 0) {
+    if (callback == NULL) {
         gWvrState.mCallback = (int (*)(...))(WvrDummyAsyncCallback);
     } else {
-        gWvrState.mCallback = (int (*)(...))(a1);
+        gWvrState.mCallback = (int (*)(...))(callback);
     }
-    gWvrState.mArg = a2;
-    if (PXI_SendWordByFifo(0xf, 0x10000, 0) < 0) {
+    gWvrState.mArg = arg;
+    if (PXI_SendWordByFifo(0xf, WIRELESS_COMMAND_START_UP, 0) < 0) {
         OSi_UnlockVram(gWvrState.mVRam, gWvrState.mLockId);
         gWvrState.mVRam = 0;
-        gWvrState.mCallback = 0;
-        OS_RestoreInterrupts(v2);
+        gWvrState.mCallback = NULL;
+        OS_RestoreInterrupts(enabled);
         return 4;
     }
-    OS_RestoreInterrupts(v2);
+    OS_RestoreInterrupts(enabled);
     return 1;
 }
 
-s32 WVR_TerminateAsync(s32 (*a0)(), s32 a1) {
-    s32 v1;
+s32 WVR_TerminateAsync(s32 (*callback)(), s32 arg) {
+    s32 enabled;
 
     PXI_Init();
-    if (PXI_IsCallbackReady(0xf, 1) == 0) {
+    if (PXI_IsCallbackReady(0xf, 1) == FALSE) {
         return 2;
     }
-    v1 = OS_DisableInterrupts();
-    if (gWvrState.mCallback != 0) {
-        OS_RestoreInterrupts(v1);
+    enabled = OS_DisableInterrupts();
+    if (gWvrState.mCallback != NULL) {
+        OS_RestoreInterrupts(enabled);
         return 5;
     }
-    if (PXI_IsCallbackReady(0xf, 0) == 0) {
+    if (PXI_IsCallbackReady(0xf, 0) == FALSE) {
         PXI_SetFifoRecvCallback(0xf, (PXIFifoCallback) WvrReceiveCallback);
     }
-    if (a0 == 0) {
+    if (callback == NULL) {
         gWvrState.mCallback = (int (*)(...))(WvrDummyAsyncCallback);
     } else {
-        gWvrState.mCallback = (int (*)(...))(a0);
+        gWvrState.mCallback = (int (*)(...))(callback);
     }
-    gWvrState.mArg = a1;
-    if (PXI_SendWordByFifo(0xf, 0x20000, 0) < 0) {
-        gWvrState.mCallback = 0;
-        OS_RestoreInterrupts(v1);
+    gWvrState.mArg = arg;
+    if (PXI_SendWordByFifo(0xf, WIRELESS_COMMAND_TERMINATE, 0) < 0) {
+        gWvrState.mCallback = NULL;
+        OS_RestoreInterrupts(enabled);
         return 4;
     }
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(enabled);
     return 1;
 }
 
-void WvrReceiveCallback(s32 a0, s32 a1) {
-    s32 (*v3)(...);
-    s32 v1;
-    s32 v4;
-    s32 v2;
+void WvrReceiveCallback(s32 tag, s32 data) {
+    s32 (*callback)(...);
+    s32 command;
+    s32 callbackArg;
+    s32 result;
 
-    v1 = a1 & ~0xffff;
-    v2 = a1 & 0xff;
-    v3 = gWvrState.mCallback;
-    v4 = gWvrState.mArg;
-    switch (v1) {
-        case 0x10000:
-            if (v2 == 7) {
+    command = data & ~0xffff;
+    result = data & 0xff;
+    callback = gWvrState.mCallback;
+    callbackArg = gWvrState.mArg;
+    switch (command) {
+        case WIRELESS_COMMAND_START_UP:
+            if (result == 7) {
                 if (gWvrState.mVRam != 0 && gWvrState.mLockId != 0) {
                     OSi_UnlockVram(gWvrState.mVRam, gWvrState.mLockId);
                     gWvrState.mVRam = 0;
                 }
             }
             break;
-        case 0x20000:
-            if (v2 == 0) {
+        case WIRELESS_COMMAND_TERMINATE:
+            if (result == 0) {
                 if (gWvrState.mVRam != 0 && gWvrState.mLockId != 0) {
                     OSi_UnlockVram(gWvrState.mVRam, gWvrState.mLockId);
                     gWvrState.mVRam = 0;
                 }
             }
-            PXI_SetFifoRecvCallback(0xf, 0);
+            PXI_SetFifoRecvCallback(0xf, NULL);
             break;
     }
-    if (v3 == 0) {
+    if (callback == NULL) {
         return;
     }
-    gWvrState.mCallback = 0;
+    gWvrState.mCallback = NULL;
     gWvrState.mArg = 0;
-    v3(v4, v2);
+    callback(callbackArg, result);
 }
 
 void WvrDummyAsyncCallback(void) {}

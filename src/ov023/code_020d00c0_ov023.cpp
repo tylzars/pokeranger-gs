@@ -74,7 +74,7 @@ void CWaterScene::ReleaseResource() {
     gBinaryFileLoadManage->SetAsync(0, "WaterScene.cpp", 0xcc, __FUNCTION__);
     mUnk_14->func_ov023_020d09d8();
     mUnk_14 = 0;
-    func_0206515c();
+    NopRandom();
     gSoundManager.StopSeq(0x14);
 }
 

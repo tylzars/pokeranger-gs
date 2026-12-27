@@ -25,27 +25,27 @@
 #include "types.h"
 #include "main/data_020a96b0.h"
 
-Unk02064f0cZ data_020c1c74;
+MultiQuestResult gMultiQuestResult;
 
-Unk02064f0cZ::Unk02064f0cZ() {
+MultiQuestResult::MultiQuestResult() {
 
-    mUnk_00 = -1;
-    mUnk_04 = -1;
-    for (u32 v1 = 0; v1 < 9; v1++) {
-        mUnk_08[v1] = -1;
+    mQuestId = -1;
+    mQuestState = -1;
+    for (u32 i = 0; i < 9; i++) {
+        mPartnerPokemonIds[i] = -1;
     }
-    mUnk_2c = 0;
-    mUnk_30 = 0;
+    mPoints = 0;
+    mIsParent = FALSE;
 }
 
-s32 Unk02064f0cZ::func_02064f40(s32 a1) {
-    u32 v1;
+BOOL MultiQuestResult::AddPartnerPokemonId(s32 pokemonId) {
+    u32 i;
 
-    for (v1 = 0; v1 < 9; v1++) {
-        if (mUnk_08[v1] < 0) {
-            mUnk_08[v1] = a1;
-            return 1;
+    for (i = 0; i < 9; i++) {
+        if (mPartnerPokemonIds[i] < 0) {
+            mPartnerPokemonIds[i] = pokemonId;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }

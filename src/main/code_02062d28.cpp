@@ -65,7 +65,7 @@ void CTutorialManage::Setup() {
     CActor *object;
     CActorDataManage *dataManager;
 
-    SetSyscallPage(0xd, data_020a9498);
+    SetSyscallPage(0xd, gTutorialSyscalls);
     SetHeap(1);
     ReleaseTutorial();
     CActorManage::func_v3(8);
@@ -146,7 +146,7 @@ void CTutorialManage::ReleaseTutorial() {
     }
     emulation = self->mTouchEmulation;
     if (emulation != NULL) {
-        emulation->func_02064558();
+        emulation->ClearTouch();
     }
     CActorManage::ReleaseActors();
     if (self->mActorDataManage != NULL) {
@@ -186,13 +186,13 @@ void CTutorialManage::StartEmulation() {
     SaveInputSources();
     gTouchInput.mSourceKind = TOUCH_SOURCE_EMULATOR;
     gKeyInput.mSourceKind = KEY_SOURCE_NONE;
-    mTouchEmulation->func_02064558();
+    mTouchEmulation->ClearTouch();
     mTouchEmulation->Enable();
     mFlags = mFlags | TUTORIAL_FLAG_EMULATING;
 }
 
 void CTutorialManage::StopEmulation() {
-    mTouchEmulation->func_02064558();
+    mTouchEmulation->ClearTouch();
     mTouchEmulation->Disable();
     RestoreInputSources();
     mFlags = mFlags & ~TUTORIAL_FLAG_EMULATING;
@@ -213,7 +213,7 @@ void CTutorialManage::PlaceActorObject(s32 objectId, s32 fileId, s32 x, s32 y, s
 
     SetHeap(1);
     object = GetObject(objectId);
-    object->func_0206435c(mActorDataManage, fileId, 0xff, 5);
+    object->InitActorData(mActorDataManage, fileId, 0xff, 5);
     object->func_v5(1, 0);
     object->SetPositionXY(x, y);
     object->mUsesFixedSortKey = 1;
@@ -236,7 +236,7 @@ void CTutorialManage::PlaceCellObject(s32 objectId, s32 fileId, s32 x, s32 y, s3
     object->mObjectFlags = object->mObjectFlags | TUTORIAL_OBJECT_FLAG_ANIMATE_CELL;
     object->mPriority = priority;
     object->SetPositionXY(x, y);
-    object->func_020643f0(fileId);
+    object->SetObjFiles(fileId);
     object->Enable();
     RestoreHeap();
 }
@@ -337,7 +337,7 @@ s32 CTutorialManage::StartScriptFunction(const char *name) {
 
     MI_CpuFill8(&mFunctionName, 0, 0x20);
     MI_CpuCopy8(name, &mFunctionName, GetStringLength(name));
-    mScriptRunner.func_02065940(mScriptStack, 0x80);
+    mScriptRunner.Init(mScriptStack, 0x80);
     mScriptRunner.Reset();
     isLoaded = mScript.mUnk_14 == 5;
     if (isLoaded != 0) {
@@ -350,7 +350,7 @@ s32 CTutorialManage::StartScriptFunction(const char *name) {
 }
 
 void CTutorialManage::RunScriptFunction(const char *name) {
-    mScriptRunner.func_02065940(mScriptStack, 0x80);
+    mScriptRunner.Init(mScriptStack, 0x80);
     mScriptRunner.Reset();
     mScriptRunner.RunNamedFunction(mScript.GetScriptBlock(), name, 0);
 }
@@ -371,7 +371,7 @@ void CTutorialManage::RestoreHeap() {
 void CTutorialManage::StartTouch() {
     CTutorialObject *emulation;
 
-    mTouchEmulation->func_02064558();
+    mTouchEmulation->ClearTouch();
     emulation = mTouchEmulation;
     emulation->mObjectFlags = emulation->mObjectFlags | TUTORIAL_OBJECT_FLAG_TOUCHING;
 }
@@ -379,7 +379,7 @@ void CTutorialManage::StartTouch() {
 void CTutorialManage::StopTouch() {
     CTutorialObject *emulation;
 
-    mTouchEmulation->func_02064558();
+    mTouchEmulation->ClearTouch();
     emulation = mTouchEmulation;
     emulation->mObjectFlags = emulation->mObjectFlags & ~TUTORIAL_OBJECT_FLAG_TOUCHING;
 }

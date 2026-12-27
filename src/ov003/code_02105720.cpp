@@ -66,7 +66,7 @@ u8 data_ov003_0211cd98[5] = "init";
 char data_ov003_0211cda0[5] = "main";
 
 void Unkov003_0210566c::func_ov003_02105720() {
-    mUnk_30.func_02065940(mUnk_54, 0x80);
+    mUnk_30.Init(mUnk_54, 0x80);
     mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), data_ov003_0211cd98, 0);
     func_ov003_0210576c(data_ov003_0211cda0);
 }

@@ -89,7 +89,7 @@ CFieldNpc::CFieldNpc() {
     mUnk_804 = 0x8000;
     mUnk_808.mUnk_04 = this;
     mUnk_808.mUnk_0c = 0x6000;
-    mUnk_840.func_02065940(mUnk_864, 0x20);
+    mUnk_840.Init(mUnk_864, 0x20);
     mUnk_7dc |= 0x80;
     mUnk_81c.mUnk_04 = this;
 }

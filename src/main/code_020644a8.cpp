@@ -48,54 +48,92 @@
 
 CTouchEmulation::CTouchEmulation() {}
 
-void CTouchEmulation::func_v2(s32 a1) {
-    TPData *v1;
-    s32 v2;
-    u32 v3;
+void CTouchEmulation::func_v2(s32 frames) {
+    TPData *sample;
+    s32 flags;
+    u32 coordinate;
 
-    CTutorialObject::func_v2(a1);
-    v1 = (TPData *) &gTouchInput.mEmulator.mSampleX;
-    v1->validity = TOUCH_VALIDITY_INVALID;
-    v1->touch = 0;
-    v2 = mObjectFlags;
-    if ((v2 & TUTORIAL_OBJECT_FLAG_TOUCHING) == 0) {
+    CTutorialObject::func_v2(frames);
+    sample = (TPData *) &gTouchInput.mEmulator.mSampleX;
+    sample->validity = TOUCH_VALIDITY_INVALID;
+    sample->touch = 0;
+    flags = mObjectFlags;
+    if ((flags & TUTORIAL_OBJECT_FLAG_TOUCHING) == 0) {
         return;
     }
-    v1->x = GetPosition()->mX >> 0xc;
-    v1->y = GetPosition()->mY >> 0xc;
-    v3 = v1->x;
-    if (v3 >= 0x100 || (v3 = v1->y) >= 0xc0) {
+    sample->x = GetPosition()->mX >> 0xc;
+    sample->y = GetPosition()->mY >> 0xc;
+    coordinate = sample->x;
+    if (coordinate >= 0x100 || (coordinate = sample->y) >= 0xc0) {
         return;
     }
-    v1->validity = 0;
-    v1->touch = 1;
+    sample->validity = 0;
+    sample->touch = 1;
 }
 
-void CTutorialObject::func_02064558() {
-    TPData *gp = (TPData *) &gTouchInput.mEmulator.mSampleX;
-    s32 t0 = TOUCH_VALIDITY_INVALID;
-    s32 t1 = 0;
-    gp->validity = t0;
-    gp->touch = t1;
+void CTutorialObject::ClearTouch() {
+    TPData *sample = (TPData *) &gTouchInput.mEmulator.mSampleX;
+    s32 validity = TOUCH_VALIDITY_INVALID;
+    s32 touch = 0;
+    sample->validity = validity;
+    sample->touch = touch;
     mObjectFlags = mObjectFlags & ~TUTORIAL_OBJECT_FLAG_TOUCHING;
 }
 
-Unk020c20cc data_020a9498[57] = {(Unk020c20cc) func_020645e0, (Unk020c20cc) func_020645f8, (Unk020c20cc) func_02064610,
-                                 (Unk020c20cc) func_02064628, (Unk020c20cc) func_02064640, (Unk020c20cc) func_02064684,
-                                 (Unk020c20cc) func_020646d4, (Unk020c20cc) func_02064728, (Unk020c20cc) func_02064774,
-                                 (Unk020c20cc) func_020647a4, (Unk020c20cc) func_020647c0, (Unk020c20cc) func_0206482c,
-                                 (Unk020c20cc) func_0206486c, (Unk020c20cc) func_02064890, (Unk020c20cc) func_020648b4,
-                                 (Unk020c20cc) func_020648e8, (Unk020c20cc) func_02064910, (Unk020c20cc) func_02064954,
-                                 (Unk020c20cc) func_020649ac, (Unk020c20cc) func_02064a08, (Unk020c20cc) func_02064a60,
-                                 (Unk020c20cc) func_02064a98, (Unk020c20cc) func_02064ac0, (Unk020c20cc) func_02064af0,
-                                 (Unk020c20cc) func_02064b6c, (Unk020c20cc) func_02064bac, (Unk020c20cc) func_02064bd0,
-                                 (Unk020c20cc) func_02064bf4, (Unk020c20cc) func_02064c20, (Unk020c20cc) func_02064c2c,
-                                 (Unk020c20cc) func_02064c38, (Unk020c20cc) func_02064c44, (Unk020c20cc) func_02064c50,
-                                 (Unk020c20cc) func_02064c5c, (Unk020c20cc) func_02064c68, (Unk020c20cc) func_02064c80,
-                                 (Unk020c20cc) func_02064c98, (Unk020c20cc) func_02064ca4, (Unk020c20cc) func_02064cc0,
-                                 (Unk020c20cc) func_02064cfc, (Unk020c20cc) func_02064d3c, (Unk020c20cc) func_02064d7c,
-                                 (Unk020c20cc) func_02064d90, (Unk020c20cc) func_02064da8, (Unk020c20cc) func_02064dc4,
-                                 (Unk020c20cc) func_02064ddc, (Unk020c20cc) func_02064df4, (Unk020c20cc) func_02064e10,
-                                 (Unk020c20cc) func_02064e28, (Unk020c20cc) func_02064e44, (Unk020c20cc) func_02064e5c,
-                                 (Unk020c20cc) func_02064e64, (Unk020c20cc) func_02064e78, (Unk020c20cc) func_02064e8c,
-                                 (Unk020c20cc) func_02064ea8, (Unk020c20cc) func_02064ec4, 0};
+ScriptSyscallFunc gTutorialSyscalls[57] = {(ScriptSyscallFunc) StartTutorialEmulationSyscall,
+                                           (ScriptSyscallFunc) StopTutorialEmulationSyscall,
+                                           (ScriptSyscallFunc) StartTutorialTouchSyscall,
+                                           (ScriptSyscallFunc) StopTutorialTouchSyscall,
+                                           (ScriptSyscallFunc) SetTutorialTouchPositionSyscall,
+                                           (ScriptSyscallFunc) MoveTutorialTouchByFramesSyscall,
+                                           (ScriptSyscallFunc) MoveTutorialTouchBySpeedSyscall,
+                                           (ScriptSyscallFunc) MoveTutorialTouchInArcSyscall,
+                                           (ScriptSyscallFunc) StopTutorialTouchMoveSyscall,
+                                           (ScriptSyscallFunc) IsTutorialTouchMovingSyscall,
+                                           (ScriptSyscallFunc) MoveTutorialTouchInCircleSyscall,
+                                           (ScriptSyscallFunc) PlaceTutorialActorObjectSyscall,
+                                           (ScriptSyscallFunc) ShowTutorialActorObjectSyscall,
+                                           (ScriptSyscallFunc) HideTutorialActorObjectSyscall,
+                                           (ScriptSyscallFunc) SetTutorialActorObjectAnimSyscall,
+                                           (ScriptSyscallFunc) FadeTutorialObjectAlphaSyscall,
+                                           (ScriptSyscallFunc) SetTutorialObjectPositionSyscall,
+                                           (ScriptSyscallFunc) MoveTutorialObjectByFramesSyscall,
+                                           (ScriptSyscallFunc) MoveTutorialObjectBySpeedSyscall,
+                                           (ScriptSyscallFunc) MoveTutorialObjectInArcSyscall,
+                                           (ScriptSyscallFunc) StopTutorialObjectMoveSyscall,
+                                           (ScriptSyscallFunc) IsTutorialObjectMovingSyscall,
+                                           (ScriptSyscallFunc) SetTutorialObjectFacingAngleSyscall,
+                                           (ScriptSyscallFunc) MoveTutorialObjectInCircleSyscall,
+                                           (ScriptSyscallFunc) PlaceTutorialCellObjectSyscall,
+                                           (ScriptSyscallFunc) ShowTutorialCellObjectSyscall,
+                                           (ScriptSyscallFunc) HideTutorialCellObjectSyscall,
+                                           (ScriptSyscallFunc) SetTutorialCellObjectAnimSyscall,
+                                           (ScriptSyscallFunc) SetTutorialObjectPositionTwinSyscall,
+                                           (ScriptSyscallFunc) MoveTutorialObjectByFramesTwinSyscall,
+                                           (ScriptSyscallFunc) MoveTutorialObjectBySpeedTwinSyscall,
+                                           (ScriptSyscallFunc) MoveTutorialObjectInArcTwinSyscall,
+                                           (ScriptSyscallFunc) StopTutorialObjectMoveTwinSyscall,
+                                           (ScriptSyscallFunc) IsTutorialObjectMovingTwinSyscall,
+                                           (ScriptSyscallFunc) SetTutorialCharVramOffsetSyscall,
+                                           (ScriptSyscallFunc) SetTutorialPaletteVramOffsetSyscall,
+                                           (ScriptSyscallFunc) MoveTutorialArcOtherTwinSyscall,
+                                           (ScriptSyscallFunc) SetTutorialMessageNameSyscall,
+                                           (ScriptSyscallFunc) StartTutorialBottomMessageSyscall,
+                                           (ScriptSyscallFunc) StartTutorialBottomTwinSyscall,
+                                           (ScriptSyscallFunc) StartTutorialBottomOtherTwinSyscall,
+                                           (ScriptSyscallFunc) IsTutorialMessageActiveSyscall,
+                                           (ScriptSyscallFunc) CloseTutorialMessageWindowSyscall,
+                                           (ScriptSyscallFunc) SetTutorialMessageParamSyscall,
+                                           (ScriptSyscallFunc) ForceTutorialCharIntervalSyscall,
+                                           (ScriptSyscallFunc) UnforceTutorialCharIntervalSyscall,
+                                           (ScriptSyscallFunc) SetTutorialAutoAdvanceSyscall,
+                                           (ScriptSyscallFunc) ClearTutorialAutoAdvanceSyscall,
+                                           (ScriptSyscallFunc) SetTutorialAutoCloseSyscall,
+                                           (ScriptSyscallFunc) ClearTutorialAutoCloseSyscall,
+                                           (ScriptSyscallFunc) NopTutorialSyscall50,
+                                           (ScriptSyscallFunc) UpdateTutorialChoiceSyscall,
+                                           (ScriptSyscallFunc) GetTutorialChoiceSyscall,
+                                           (ScriptSyscallFunc) LoadTutorialMessageFileSyscall,
+                                           (ScriptSyscallFunc) IsTutorialMessageFileLoadingSyscall,
+                                           (ScriptSyscallFunc) StartTutorialMessageSyscall,
+                                           0};

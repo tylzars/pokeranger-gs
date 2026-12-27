@@ -3,4 +3,4 @@
 #include "types.h"
 #include "unwind_action_code_read.h"
 
-s32 StepUnwindWalk(UnwindWalk *a0);
+s32 StepUnwindWalk(UnwindWalk *walk);

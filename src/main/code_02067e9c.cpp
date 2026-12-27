@@ -3,7 +3,7 @@
 
 // clang-format off
 // Encrypts or decrypts r2 bytes from r1 to r3 with a table of words whose value is the top byte, eight bytes a round.
-asm void Rc4State::Crypt(u8 *a, u32 b, u8 *c) {
+asm void Rc4State::Crypt(u8 *source, u32 length, u8 *dest) {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
     ldr r7, [r0]
     ldr r6, [r0, #4]
@@ -130,7 +130,7 @@ done:
 }
 
 // Encrypts or decrypts r2 bytes from r1 to r3 with a table of bytes. r7, r6 = the two indices, held in the top byte.
-asm void CryptRc4Bytes(void *a0, void *a1, u32 a2, void *a3) {
+asm void CryptRc4Bytes(void *state, void *source, u32 length, void *dest) {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
     ldrb r7, [r0]
     ldrb r6, [r0, #1]

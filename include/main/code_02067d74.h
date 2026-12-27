@@ -25,10 +25,10 @@ struct Rc4ByteState {
 extern "C" {
 #endif
 
-void CryptRc4Bytes(void *a0, void *a1, u32 a2, void *a3);
+void CryptRc4Bytes(void *state, void *source, u32 length, void *dest);
 
 #ifdef __cplusplus
 }
 
-void InitRc4ByteState(struct Rc4ByteState *a0, u8 *a1, u32 a2);
+void InitRc4ByteState(struct Rc4ByteState *state, u8 *key, u32 keyLength);
 #endif

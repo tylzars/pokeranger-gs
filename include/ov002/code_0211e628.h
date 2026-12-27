@@ -151,4 +151,4 @@ s32 func_ov002_0211f078(struct UnkS32x3 *a0);
 s32 func_ov002_0211f0ec(struct UnkS32x3 *a0);
 s32 func_ov002_0211f160(struct UnkS32x3 *a0);
 
-extern Unk020c20cc data_ov002_02125fdc[57];
+extern ScriptSyscallFunc data_ov002_02125fdc[57];

@@ -9,10 +9,10 @@ struct ScriptFunction;
 
 struct Unk01ff8050B;
 struct PrintOutputState;
-struct Unk02065160;
+struct ScriptNameText;
 struct ScriptNameWords;
-struct Unk0206741cB;
-struct Unk020c20c8;
+struct ScriptPrintArgList;
+struct ScriptTables;
 
 struct PrintOutputState {
     /* 00 */ u8 *mBufferPos;
@@ -22,9 +22,9 @@ struct PrintOutputState {
     /* 10 */ s32 (*mCallback)(...);
 };
 
-struct Unk02065160 {
-    /* 0 */ u8 mUnk_00[6];
-    /* 6 */ u8 mUnk_06;
+struct ScriptNameText {
+    /* 0 */ u8 mChars[6];
+    /* 6 */ u8 mTerminator;
 };
 
 struct ScriptFunction {
@@ -33,100 +33,101 @@ struct ScriptFunction {
     /* 8 */ s32 mCode;
 };
 
-struct Unk0206741cB {
+struct ScriptPrintArgList {
     /* 0 */ u8 pad_00[0x1];
 };
 
-extern struct Unk02064f0cZ data_020c1c74;
+extern struct MultiQuestResult gMultiQuestResult;
 
-struct Unk02064f0cZ;
+struct MultiQuestResult;
 
-struct Unk020c20c8 {
-    /* 0 */ struct ScriptBlock *mUnk_00;
+struct ScriptTables {
+    /* 0 */ struct ScriptBlock *mBlocks;
 };
 
-struct Unk02064f0cZ {
-    Unk02064f0cZ();
-    ~Unk02064f0cZ() {}
-    s32 func_02064f40(s32 a1);
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08[9];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+// what a multi play quest leaves for the scene that goes back to the field
+struct MultiQuestResult {
+    MultiQuestResult();
+    ~MultiQuestResult() {}
+    BOOL AddPartnerPokemonId(s32 a1);
+    /* 00 */ s32 mQuestId;
+    /* 04 */ s32 mQuestState;
+    /* 08 */ s32 mPartnerPokemonIds[9];
+    /* 2c */ s32 mPoints;
+    /* 30 */ BOOL mIsParent;
 };
 
 extern s8 gScriptNameChars[];
 extern struct PrintOutputState gPrintOutputState;
 extern u8 gPrintFileBuffer[];
-extern struct Unk020c20c8 gScriptTables;
+extern struct ScriptTables gScriptTables;
 
-s32 func_02064774(void);
-void func_020647a4(void);
-s32 func_0206482c(struct UnkS32x5 *a0);
-s32 func_0206486c(s32 *a0);
-s32 func_02064890(s32 *a0);
-s32 func_020648e8(struct UnkS32x3 *a0);
-s32 func_02064910(struct UnkS32x3 *a0);
-s32 func_02064954(struct UnkS32x4 *a0);
-s32 func_020649ac(struct UnkS32x4 *a0);
-s32 func_02064a08(struct UnkS32x5 *a0);
-s32 func_02064a60(s32 *a0);
-s32 func_02064a98(s32 *a0);
-s32 func_02064ac0(struct Vec2 *a0);
-s32 func_02064af0(struct UnkS32x5 *a0);
-s32 func_02064b6c(struct UnkS32x5 *a0);
-s32 func_02064bac(s32 *a0);
-s32 func_02064bd0(s32 *a0);
-s32 func_02064bf4(struct Vec2 *a0);
-void func_02064c20(struct UnkS32x3 *a0);
-void func_02064c2c(struct UnkS32x4 *a0);
-void func_02064c38(struct UnkS32x4 *a0);
-void func_02064c44(struct UnkS32x5 *a0);
-void func_02064c50(s32 *a0);
-void func_02064c5c(s32 *a0);
-void func_02064c98(struct UnkS32x5 *a0);
-s32 func_02064ca4(struct Vec2 *a0);
-s32 func_02064cc0(struct UnkS32x5 *a0);
-s32 func_02064cfc(struct UnkS32x5 *a0);
-s32 func_02064d3c(struct UnkS32x5 *a0);
-void func_02064d7c(void);
-s32 func_02064d90(void);
-s32 func_02064da8(struct UnkS32x5 *a0);
-s32 func_02064dc4(void);
-s32 func_02064ddc(void);
-s32 func_02064df4(s32 *a0);
-s32 func_02064e10(void);
-s32 func_02064e28(s32 *a0);
-s32 func_02064e44(void);
-s32 func_02064e5c(void);
-void func_02064e64(void);
-void func_02064e78(void);
-s32 func_02064e8c(s32 *a0);
-s32 func_02064ec4(struct UnkS32x5 *a0);
-char *NopPrintWrapper(char *a0);
-char *NopPrintOutput(char *a0);
+s32 StopTutorialTouchMoveSyscall(void);
+void IsTutorialTouchMovingSyscall(void);
+s32 PlaceTutorialActorObjectSyscall(struct UnkS32x5 *args);
+s32 ShowTutorialActorObjectSyscall(s32 *args);
+s32 HideTutorialActorObjectSyscall(s32 *args);
+s32 FadeTutorialObjectAlphaSyscall(struct UnkS32x3 *args);
+s32 SetTutorialObjectPositionSyscall(struct UnkS32x3 *args);
+s32 MoveTutorialObjectByFramesSyscall(struct UnkS32x4 *args);
+s32 MoveTutorialObjectBySpeedSyscall(struct UnkS32x4 *args);
+s32 MoveTutorialObjectInArcSyscall(struct UnkS32x5 *args);
+s32 StopTutorialObjectMoveSyscall(s32 *args);
+s32 IsTutorialObjectMovingSyscall(s32 *args);
+s32 SetTutorialObjectFacingAngleSyscall(struct Vec2 *args);
+s32 MoveTutorialObjectInCircleSyscall(struct UnkS32x5 *args);
+s32 PlaceTutorialCellObjectSyscall(struct UnkS32x5 *args);
+s32 ShowTutorialCellObjectSyscall(s32 *args);
+s32 HideTutorialCellObjectSyscall(s32 *args);
+s32 SetTutorialCellObjectAnimSyscall(struct Vec2 *args);
+void SetTutorialObjectPositionTwinSyscall(struct UnkS32x3 *args);
+void MoveTutorialObjectByFramesTwinSyscall(struct UnkS32x4 *args);
+void MoveTutorialObjectBySpeedTwinSyscall(struct UnkS32x4 *args);
+void MoveTutorialObjectInArcTwinSyscall(struct UnkS32x5 *args);
+void StopTutorialObjectMoveTwinSyscall(s32 *args);
+void IsTutorialObjectMovingTwinSyscall(s32 *args);
+void MoveTutorialArcOtherTwinSyscall(struct UnkS32x5 *args);
+s32 SetTutorialMessageNameSyscall(struct Vec2 *args);
+s32 StartTutorialBottomMessageSyscall(struct UnkS32x5 *args);
+s32 StartTutorialBottomTwinSyscall(struct UnkS32x5 *args);
+s32 StartTutorialBottomOtherTwinSyscall(struct UnkS32x5 *args);
+void IsTutorialMessageActiveSyscall(void);
+s32 CloseTutorialMessageWindowSyscall(void);
+s32 SetTutorialMessageParamSyscall(struct UnkS32x5 *args);
+s32 ForceTutorialCharIntervalSyscall(void);
+s32 UnforceTutorialCharIntervalSyscall(void);
+s32 SetTutorialAutoAdvanceSyscall(s32 *args);
+s32 ClearTutorialAutoAdvanceSyscall(void);
+s32 SetTutorialAutoCloseSyscall(s32 *args);
+s32 ClearTutorialAutoCloseSyscall(void);
+s32 NopTutorialSyscall50(void);
+void UpdateTutorialChoiceSyscall(void);
+void GetTutorialChoiceSyscall(void);
+s32 LoadTutorialMessageFileSyscall(s32 *args);
+s32 StartTutorialMessageSyscall(struct UnkS32x5 *args);
+char *NopPrintWrapper(char *string);
+char *NopPrintOutput(char *string);
 void FlushPrintFile(void);
-void PrintString(char *a0);
-void VPrintLine(char *a0, void *a1);
-void VPrint(char *a0, char *a1);
-void PrintLine(s32 a0, s32 a1, s32 a2, s32 a3);
-void VPrintWrapper(char *a0, struct Unk0206741cB *a1);
+void PrintString(char *string);
+void VPrintLine(char *format, void *args);
+void VPrint(char *format, char *args);
+void PrintLine(s32 format, s32 firstArg, s32 secondArg, s32 thirdArg);
+void VPrintWrapper(char *format, struct ScriptPrintArgList *args);
 void InitRandom(void);
-void func_0206515c(void);
-s32 UnpackScriptNameWord(struct Unk02065160 *a0, u32 a1);
+void NopRandom(void);
+BOOL UnpackScriptNameWord(struct ScriptNameText *text, u32 value);
 void InitScriptTables(void);
-struct ScriptFunction *FindFunctionEntry(struct ScriptBlock *a0, struct ScriptNameWords *a1);
+struct ScriptFunction *FindFunctionEntry(struct ScriptBlock *block, struct ScriptNameWords *name);
 
-struct ScriptFunction *FindFunctionInBlocks(ScriptNameWords *a0, struct ScriptBlock **a1);
-void UnpackScriptName(s32 *a0, u8 *a1);
-s32 func_020646d4(struct UnkS32x3 *a0);
-s32 func_02064728(struct UnkS32x4 *a0);
-s32 func_020647c0(struct UnkS32x4 *a0);
-s32 func_020648b4(struct Vec2 *a0);
-s32 func_02064c68(s32 *a0);
-s32 func_02064c80(s32 *a0);
-s32 func_02064ea8(void);
+struct ScriptFunction *FindFunctionInBlocks(ScriptNameWords *name, struct ScriptBlock **blockOut);
+void UnpackScriptName(s32 *words, u8 *text);
+s32 MoveTutorialTouchBySpeedSyscall(struct UnkS32x3 *args);
+s32 MoveTutorialTouchInArcSyscall(struct UnkS32x4 *args);
+s32 MoveTutorialTouchInCircleSyscall(struct UnkS32x4 *args);
+s32 SetTutorialActorObjectAnimSyscall(struct Vec2 *args);
+s32 SetTutorialCharVramOffsetSyscall(s32 *args);
+s32 SetTutorialPaletteVramOffsetSyscall(s32 *args);
+s32 IsTutorialMessageFileLoadingSyscall(void);
 
 struct Unk02065970B {
     /* 0 */ void *mUnk_00;
@@ -135,7 +136,7 @@ struct Unk02065970B {
 
 struct Unk020659f4A {
     /* 0 */ u8 pad_00[8];
-    /* 8 */ s32 *mUnk_08;
+    /* 8 */ s32 *mCode;
 };
 
 struct ScriptImport {
@@ -150,10 +151,10 @@ public:
     ScriptRunner() {}
     ~ScriptRunner() {}
     void Reset();
-    void func_02065940(u8 *a1, s32 a2);
-    struct ScriptImport *func_020659f4(s32 a);
+    void Init(u8 *a1, s32 a2);
+    struct ScriptImport *ResolveImport(s32 a);
     s32 ExecInstructions(s32 a);
-    s32 StartNamedFunction(struct ScriptBlock *a1, const void *a2);
+    BOOL StartNamedFunction(struct ScriptBlock *a1, const void *a2);
     s32 RunFunction(struct ScriptBlock *a1, s32 a2, s32 a3);
     s32 RunNamedFunction(struct ScriptBlock *a1, const void *a2, s32 a3);
     void PushCall(struct ScriptBlock *a1, s32 a2);
@@ -185,7 +186,7 @@ public:
 
 class ScriptRunner;
 struct Unk01ff8050B;
-struct Unk02065998Z;
+struct ReportedPrintArgs;
 
 static inline s32 FindFunctionCode_inline(s8 a0) {
     if (a0 >= '0' && a0 <= '9') {
@@ -255,37 +256,38 @@ struct ScriptNameWords {
 
 struct Unk0206588cB {
     /* 0 */ u8 pad_00[0x8];
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ s32 mCode;
 };
 
-struct Unk02065998Z {
-    /* 0 */ const char *mUnk_00;
-    /* 4 */ void *mUnk_04;
+struct ReportedPrintArgs {
+    /* 0 */ const char *mFormat;
+    /* 4 */ void *mArgs;
 };
 
-/* one page of script system calls */
-typedef s32 (*Unk020c20cc)(s32 *a, s32 b);
+/* a script system call, given its argument words and their count; a page is an array of them */
+typedef s32 (*ScriptSyscallFunc)(s32 *args, s32 argCount);
 
-extern Unk020c20cc *data_020c20cc[];
+extern ScriptSyscallFunc *gSyscallPages[];
 
-s32 FindFunctionCode(struct ScriptBlock *a0, const s8 *a1);
-void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3);
-s32 SetSyscallPage(s32 a0, void *a1);
-struct Unk01ff8050B *func_02065998(const char *a0, ...);
+s32 FindFunctionCode(struct ScriptBlock *block, const s8 *name);
+void RelocateScriptBlock(s32 data, s32 unused, s32 extra, s32 secondExtra);
+s32 SetSyscallPage(s32 page, void *table);
+struct Unk01ff8050B *ReportError(const char *format, ...);
 
 struct Unk01ff8050B;
 
-struct Unk01ff8050B *func_02065998(const char *a0, ...);
+struct Unk01ff8050B *ReportError(const char *format, ...);
 
-typedef s32 (*Unk020c20cc)(s32 *a, s32 b);
+typedef s32 (*ScriptSyscallFunc)(s32 *args, s32 argCount);
 
-union Unk02065a80A {
-    s32 mUnk_00_W;
+// one script instruction word; mOperand is its upper halfword
+union ScriptInstruction {
+    s32 mWord;
     struct {
-        /* 0 */ u8 mUnk_00;
-        /* 1 */ u8 mUnk_01;
-        /* 2 */ s16 mUnk_02;
-    } mUnk_00_B;
+        /* 0 */ u8 mOpcode;
+        /* 1 */ u8 mModifier;
+        /* 2 */ s16 mOperand;
+    } mFields;
 };
 
-extern Unk020c20cc *data_020c20cc[64];
+extern ScriptSyscallFunc *gSyscallPages[64];

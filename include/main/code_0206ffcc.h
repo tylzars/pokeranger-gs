@@ -3,4 +3,4 @@
 #include "types.h"
 #include "sound_archive_stream.h"
 
-void SwitchToNextStrm(NNSSndStrmPlayer *a0);
+void SwitchToNextStrm(NNSSndStrmPlayer *player);

@@ -173,7 +173,7 @@ void CSkyGameScene::ReleaseResource() {
     gBinaryFileLoadManage->SetAsync(0, "SkyGameScene.cpp", 0xc6, __FUNCTION__);
     mUnk_14->func_v5();
     mUnk_14 = 0;
-    func_0206515c();
+    NopRandom();
     gSoundManager.StopSeq(0x14);
     gMessageWindow.ReleaseMessageWindow();
 }

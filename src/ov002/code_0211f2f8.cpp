@@ -23,11 +23,11 @@
 #include "unk_virtuals.h"
 #include "main/code_02010000.h"
 
-Unk020c20cc data_ov002_021260c0[8] = {
-    (Unk020c20cc) func_ov002_0211f8b4,
-    (Unk020c20cc) func_ov002_0211f90c,
-    (Unk020c20cc) func_ov002_0211f93c,
-    (Unk020c20cc) func_ov002_0211f994,
+ScriptSyscallFunc data_ov002_021260c0[8] = {
+    (ScriptSyscallFunc) func_ov002_0211f8b4,
+    (ScriptSyscallFunc) func_ov002_0211f90c,
+    (ScriptSyscallFunc) func_ov002_0211f93c,
+    (ScriptSyscallFunc) func_ov002_0211f994,
     NULL,
     NULL,
     NULL,

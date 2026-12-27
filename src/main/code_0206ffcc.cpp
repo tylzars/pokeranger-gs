@@ -27,102 +27,102 @@ static inline void StrmBufferDisposeCallback_inline2(void) {
     }
 }
 
-void StrmBufferDisposeCallback(void *a0, u32 a1, void *a2, u32 a3) {
-    NNSSndStrmPlayer *v1 = (NNSSndStrmPlayer *) a2;
+void StrmBufferDisposeCallback(void *memory, u32 size, void *playerArg, u32 unused) {
+    NNSSndStrmPlayer *player = (NNSSndStrmPlayer *) playerArg;
 
-    if (a0 != v1->mBuffer) {
+    if (memory != player->mBuffer) {
         return;
     }
     StrmBufferDisposeCallback_inline();
-    ForceStopStrm_(v1);
-    v1->mBuffer = 0;
-    v1->mBufferSize = 0;
-    v1->mChannelCapacity = 0;
-    if (v1->mAllocChannelCount > 0) {
-        NNS_SndStrmFreeChannel(&v1->mStream);
-        v1->mAllocChannelCount = 0;
+    ForceStopStrm_(player);
+    player->mBuffer = NULL;
+    player->mBufferSize = 0;
+    player->mChannelCapacity = 0;
+    if (player->mAllocChannelCount > 0) {
+        NNS_SndStrmFreeChannel(&player->mStream);
+        player->mAllocChannelCount = 0;
     }
     StrmBufferDisposeCallback_inline2();
 }
 
-void QueueLoadCommand(s32 a0, s32 a1, void *a2[], u32 a3, u32 a4, void *a5) {
-    NNSSndStrmPlayer *v2 = (NNSSndStrmPlayer *) a5;
-    LoadCommand *v1;
+void QueueLoadCommand(s32 status, s32 channelCount, void *buffers[], u32 length, u32 format, void *playerArg) {
+    NNSSndStrmPlayer *player = (NNSSndStrmPlayer *) playerArg;
+    LoadCommand *command;
     s32 i;
-    NNSSndStrmThread *v3;
+    NNSSndStrmThread *worker;
 
-    if (v2->mCommandCount >= 2) {
-        v1 = (LoadCommand *) NNS_FndGetNextListObject(&sStrmThread.mCommandList, 0);
-        while (v1) {
-            if (v1->mPlayer == v2) {
+    if (player->mCommandCount >= 2) {
+        command = (LoadCommand *) NNS_FndGetNextListObject(&sStrmThread.mCommandList, NULL);
+        while (command) {
+            if (command->mPlayer == player) {
                 break;
             }
-            v1 = (LoadCommand *) NNS_FndGetNextListObject(&sStrmThread.mCommandList, v1);
+            command = (LoadCommand *) NNS_FndGetNextListObject(&sStrmThread.mCommandList, command);
         }
-        for (i = 0; i < v1->mChannelCount; i++) {
-            MI_CpuFill8(v1->mBuffers[i], 0, v1->mLength);
+        for (i = 0; i < command->mChannelCount; i++) {
+            MI_CpuFill8(command->mBuffers[i], 0, command->mLength);
         }
-        NNS_FndRemoveListObject(&sStrmThread.mCommandList, v1);
-        v2->mCommandCount--;
-        FreeCommandBuffer(v1);
+        NNS_FndRemoveListObject(&sStrmThread.mCommandList, command);
+        player->mCommandCount--;
+        FreeCommandBuffer(command);
     }
-    v1 = AllocLoadCommand();
-    v1->mPlayer = v2;
-    v1->mStatus = a0;
-    v1->mChannelCount = a1;
-    for (i = 0; i < a1; i++) {
-        v1->mBuffers[i] = (u8 *) a2[i];
+    command = AllocLoadCommand();
+    command->mPlayer = player;
+    command->mStatus = status;
+    command->mChannelCount = channelCount;
+    for (i = 0; i < channelCount; i++) {
+        command->mBuffers[i] = (u8 *) buffers[i];
     }
-    v1->mLength = a3;
-    v3 = &sStrmThread;
-    if (a0 == 0 && data_020c5630.mPrepareThread) {
-        v3 = data_020c5630.mPrepareThread;
+    command->mLength = length;
+    worker = &sStrmThread;
+    if (status == STRM_STATUS_SETUP && data_020c5630.mPrepareThread) {
+        worker = data_020c5630.mPrepareThread;
     }
-    v2->mCommandCount++;
-    NNS_FndAppendListObject(&v3->mCommandList, v1);
-    OS_WakeupThread(&v3->mThreadQueue);
+    player->mCommandCount++;
+    NNS_FndAppendListObject(&worker->mCommandList, command);
+    OS_WakeupThread(&worker->mThreadQueue);
 }
 
-void SwitchToNextStrm(NNSSndStrmPlayer *a0) {
-    struct Unk02010d78 b8;
-    struct Unk02010d78 b0;
-    s32 *v1;
-    u8 v2;
-    u16 v3;
+void SwitchToNextStrm(NNSSndStrmPlayer *player) {
+    struct Unk02010d78 current;
+    struct Unk02010d78 next;
+    s32 *info;
+    u8 format;
+    u16 sampleRate;
 
-    b8.mUnk_00 = a0->mPlayerNo;
-    b8.mUnk_04 = a0->mStrmNo;
-    b0.mUnk_00 = a0->mStrmNo;
-    b0.mUnk_04 = 0;
-    if (!a0->mNextStrmCallback(0, &b8, &b0, a0->mNextStrmArg)) {
+    current.mUnk_00 = player->mPlayerNo;
+    current.mUnk_04 = player->mStrmNo;
+    next.mUnk_00 = player->mStrmNo;
+    next.mUnk_04 = 0;
+    if (!player->mNextStrmCallback(0, &current, &next, player->mNextStrmArg)) {
         return;
     }
-    v1 = (s32 *) GetStrmInfo(b0.mUnk_00);
-    if (!v1) {
+    info = (s32 *) GetStrmInfo(next.mUnk_00);
+    if (!info) {
         return;
     }
-    v2 = a0->mSampleFormat;
-    v3 = a0->mSampleRate;
-    a0->mCloseFunc(a0);
-    SetStrmSourceFuncs(a0, *v1);
-    if (!a0->mOpenFunc(a0, *v1)) {
+    format = player->mSampleFormat;
+    sampleRate = player->mSampleRate;
+    player->mCloseFunc(player);
+    SetStrmSourceFuncs(player, *info);
+    if (!player->mOpenFunc(player, *info)) {
         return;
     }
-    if (v3 != a0->mSampleRate) {
+    if (sampleRate != player->mSampleRate) {
         return;
     }
-    if (!v2 && a0->mSampleFormat) {
+    if (!format && player->mSampleFormat) {
         return;
     }
-    if (v2 && !a0->mSampleFormat) {
+    if (format && !player->mSampleFormat) {
         return;
     }
-    a0->mStrmNo = b0.mUnk_00;
-    a0->mPlayPosition = (u64) a0->mSampleRate * b0.mUnk_04 / 1000;
-    if (a0->mPlayPosition != 0 && a0->mSampleFormat == 2) {
-        a0->mSkipPending = TRUE;
+    player->mStrmNo = next.mUnk_00;
+    player->mPlayPosition = (u64) player->mSampleRate * next.mUnk_04 / 1000;
+    if (player->mPlayPosition != 0 && player->mSampleFormat == 2) {
+        player->mSkipPending = TRUE;
     } else {
-        a0->mSkipPending = FALSE;
+        player->mSkipPending = FALSE;
     }
-    a0->mEndFlag = FALSE;
+    player->mEndFlag = FALSE;
 }

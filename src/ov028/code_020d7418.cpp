@@ -194,7 +194,7 @@ void Unkov028_020d7844::func_ov028_020d78b8() {
 }
 
 void Unkov028_020d7844::func_ov028_020d78c4() {
-    mUnk_30.func_02065940(mUnk_54, 0x100);
+    mUnk_30.Init(mUnk_54, 0x100);
 }
 
 void Unkov028_020d7844::func_ov028_020d78e0(s8 *a1) {

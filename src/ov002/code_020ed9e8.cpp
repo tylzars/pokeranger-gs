@@ -18,7 +18,7 @@ CFieldTargetObject::CFieldTargetObject() : mUnk_858(0), mUnk_875(0) {
     mUnk_818.mUnk_04 = this;
     mUnk_838.mUnk_04 = this;
     mUnk_7dc &= ~8;
-    mUnk_87c.func_02065940(mUnk_8a0, 0x20);
+    mUnk_87c.Init(mUnk_8a0, 0x20);
     mUnk_874_0 = 0;
     mUnk_874_1 = 0;
 }

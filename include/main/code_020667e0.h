@@ -5,13 +5,13 @@
 
 struct ScriptBlock;
 struct ScriptPrintArgs;
-struct Unk0206741cB;
+struct ScriptPrintArgList;
 struct MulFixedArgs;
 struct Unk020677d8C;
 
 struct ScriptPrintArgs {
     /* 0 */ char *mFormat;
-    /* 4 */ struct Unk0206741cB mArgs;
+    /* 4 */ struct ScriptPrintArgList mArgs;
 };
 
 struct Unk020677d8C {
@@ -25,10 +25,10 @@ struct MulFixedArgs {
 };
 
 s32 NopSyscall0(void);
-s32 PrintLineSyscall(s32 *a0, s32 a1, s32 a2, s32 a3);
-s32 func_02067404(struct MulFixedArgs *a0);
-s32 PrintTwinSyscall(struct ScriptPrintArgs *a0);
-s32 MulFixedSyscall(struct MulFixedArgs *a0);
-void DivFixedSyscall(struct MulFixedArgs *a0);
-s32 SinSyscall(s32 *a0);
-s32 CosSyscall(s32 *a0);
+s32 PrintLineSyscall(s32 *args, s32 argCount, s32 extra, s32 secondExtra);
+s32 PrintSyscall(struct MulFixedArgs *args);
+s32 PrintTwinSyscall(struct ScriptPrintArgs *args);
+s32 MulFixedSyscall(struct MulFixedArgs *args);
+void DivFixedSyscall(struct MulFixedArgs *args);
+s32 SinSyscall(s32 *args);
+s32 CosSyscall(s32 *args);

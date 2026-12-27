@@ -252,7 +252,7 @@ void Unkov025_020d25f8::func_ov025_020d2570() {
 }
 
 void Unkov025_020d25f8::func_ov025_020d257c() {
-    mUnk_30.func_02065940(mUnk_54, 0x80);
+    mUnk_30.Init(mUnk_54, 0x80);
     mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), "init", 0);
     func_ov025_020d25c8((s8 *) "main");
 }

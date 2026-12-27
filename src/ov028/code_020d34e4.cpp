@@ -213,7 +213,7 @@ s32 func_ov028_020d37cc(Vec2 *a0) {
     v2 = func_ov028_020d3228(a0->mX);
     if (v2 != 0) {
         v3 = data_ov028_020dd700->mUnk_1e0.mUnk_00.GetScriptBlock();
-        v2->mUnk_22c.func_02065940(v2->mUnk_250, 0x80);
+        v2->mUnk_22c.Init(v2->mUnk_250, 0x80);
         v2->mUnk_22c.Reset();
         v2->mUnk_22c.StartNamedFunction(v3, (void *) v1);
     }

@@ -49,7 +49,7 @@ ScriptBlock *CScriptData::GetScriptBlock() {
 
     block = (ScriptBlock *) mUnk_0c;
     if (block && block->mUnk_00 < block) {
-        ((s32(*)(...)) func_0206588c)(block);
+        ((s32(*)(...)) RelocateScriptBlock)(block);
     }
     return block;
 }

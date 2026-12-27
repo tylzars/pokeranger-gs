@@ -102,7 +102,7 @@ void Unkov003_020ea56cV::func_ov003_020e9e30(CCapturePlayer *a1, CPokemonSkill *
     mUnk_f4 = a2;
     a2->Init(0x10, &mUnk_4b4);
     mUnk_2c = 0;
-    mUnk_30.func_02065940(mUnk_54, 0x20);
+    mUnk_30.Init(mUnk_54, 0x20);
     mUnk_2dc = 0;
     mUnk_28 = 0;
     mUnk_15 = 0;

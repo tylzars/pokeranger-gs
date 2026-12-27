@@ -192,7 +192,7 @@ void Unkov002_02105590::func_ov002_02105850(s32 a1, s32 a2, s32 a3, s32 a4, s32 
 
 s32 Unkov002_02105590::func_ov002_02105898(s8 *a1, ScriptBlock *a2) {
     if (a2 != 0) {
-        mUnk_1c.func_02065940(mUnk_40, 0x40);
+        mUnk_1c.Init(mUnk_40, 0x40);
         if (mUnk_1c.StartNamedFunction(a2, a1) == 0) {
             return 0;
         }
