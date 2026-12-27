@@ -79,7 +79,7 @@ public:
             mUnk_24 = FX_SinCosTable_[(mUnk_22 >> 4) * 2];
             mUnk_28 = FX_SinCosTable_[(mUnk_22 >> 4) * 2 + 1];
         }
-        void func_02011414(u32 a1, s32 a2);
+        void func_02011414(u32 a1, class CTextureVramBlock *a2);
         void func_02011480();
         s32 func_020114b8(void *a1, CTextureBase *a2);
         void func_020114d4(s32 a1, s32 a2, s32 a3, s32 a4);
@@ -109,7 +109,7 @@ public:
         /* 28 */ s32 mUnk_28;
         /* 2c */ class CActorDLCell *mUnk_2c;
         /* 30 */ class CActorDLCell *mUnk_30;
-        /* 34 */ s32 mUnk_34;
+        /* 34 */ class CTextureVramBlock *mUnk_34;
         /* 38 */ u16 mUnk_38;
         /* 3a */ u16 mUnk_3a;
         /* 3c */ s32 mUnk_3c;
@@ -151,7 +151,7 @@ public:
     virtual void func_v19(struct Unk02010a20T *a1);
     virtual void func_v20(struct Unk02010a20T *a1);
     virtual s32 func_v21();
-    void func_02010668(struct Unk02010668 *a1, s32 a2);
+    void func_02010668(struct Unk02010668 *a1, class CTextureVramBlock *a2);
     void func_02010938();
     void func_02010968(s32 a1);
     void func_02053858_inline2(u16 a1) {

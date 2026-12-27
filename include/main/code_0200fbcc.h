@@ -62,7 +62,7 @@ public:
     }
     virtual ~CCellData() {}
     virtual void func_v2(class IDrawableListener *a1, s32 a2) = 0;
-    virtual void func_v3(s32 a1) = 0;
+    virtual void func_v3(class CTextureVramBlock *a1) = 0;
     CCellData *func_0201366c(u16 *a1);
 
     /* 04 */ u32 mUnk_04;
@@ -77,7 +77,7 @@ public:
     }
     virtual ~CActorG2dCell();
     virtual void func_v2(class IDrawableListener *a1, s32 a2);
-    virtual void func_v3(s32 a1);
+    virtual void func_v3(class CTextureVramBlock *a1);
 
     void *operator new(unsigned long a, void *b) {
         return b;
@@ -95,7 +95,7 @@ public:
     CActorDLCell(void *a1, s32 a2, u16 a3);
     virtual ~CActorDLCell();
     virtual void func_v2(class IDrawableListener *a1, s32 a2);
-    virtual void func_v3(s32 a1);
+    virtual void func_v3(class CTextureVramBlock *a1);
     BOOL func_ov003_0210a200_inline() {
         return mUnk_08 != 0;
     }

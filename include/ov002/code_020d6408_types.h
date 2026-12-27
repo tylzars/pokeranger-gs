@@ -816,12 +816,12 @@ public:
     s32 func_ov002_020da180(s32 a);
     CFieldActor *func_ov002_020da1b0(s32 a);
     s32 func_ov002_020d94d0();
-    s32 func_ov002_020da3e4();
-    s32 func_ov002_020da418(s32 a);
+    CTextureVramBlock *func_ov002_020da3e4();
+    CTextureVramBlock *func_ov002_020da418(s32 a);
     s32 func_ov002_020da178();
     CFieldPokemon *func_ov002_020da190(s32 a);
     s32 func_ov002_020da32c();
-    s32 func_ov002_020da3fc(s32 a);
+    CTextureVramBlock *func_ov002_020da3fc(s32 a);
     void func_ov002_020da68c();
 
     void func_ov002_020dfacc_inline(s32 a, s32 b) {

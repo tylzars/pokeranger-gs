@@ -116,13 +116,13 @@ struct Unkov003_0211e14c {
     void func_ov003_020d188c();
     /* 00 */ void *mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ class CTextureVramBlock *mUnk_08;
 };
 
 struct Unkov003_020d18d8 {
     void func_ov003_020d18d8(s32 a1);
     void func_ov003_020d19c8();
-    /* 00 */ s32 mUnk_00[3];
+    /* 00 */ class CTextureVramBlock *mUnk_00[3];
     /* 0c */ s32 mUnk_0c[3];
 };
 

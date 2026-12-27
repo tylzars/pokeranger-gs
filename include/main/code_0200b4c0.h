@@ -95,7 +95,7 @@ public:
 };
 
 extern struct Unk0200b91c data_020aa7d4[2];
-extern s32 data_020ab004;
+extern CTexture *data_020ab004;
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -32,7 +32,7 @@
 #include "unk_virtuals.h"
 
 Unk020ab014 data_020ab014;
-s32 data_020ab004;
+CTexture *data_020ab004;
 
 u8 data_020a2368[512] = {
     0,    0, 0,    0, 0,    0, 0,    0, 0,    0, 0,    0, 0,    0, 0,    0, 9,    0, 9,    0, 9,    0, 9,    0, 9,    0,
@@ -122,15 +122,15 @@ CTexture1D *Unk020ab014::func_0200c0a4(NNSG2dCharacterData *a1, s32 a2, s32 a3) 
     return v1;
 }
 
-s32 Unk020ab014::func_0200c14c(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
+CTextureVramBlock *Unk020ab014::func_0200c14c(s32 a1, s32 a2, s32 a3) {
+    CTextureVramBlock *v1;
     CTextureVramBlock *v2;
     void *p;
 
     v1 = 0;
     if (a1 != 0 && (p = func_0200c1f8(a1, a2, a3)) != 0) {
         v2 = new (p) CTextureVramBlock;
-        v1 = (s32) v2;
+        v1 = v2;
         v2->func_0200be4c(a1, a2);
         if (a3 != 0) {
             func_0200c4c4(v2, 0, 0, 0);
@@ -228,9 +228,9 @@ static inline void func_0200c37c_inline3(struct Unk020ab014 *a0, struct Unk0200c
         }
     }
 }
-s32 Unk020ab014::func_0200c37c(u32 a1) {
+s32 Unk020ab014::func_0200c37c(CTextureBase *a1) {
     s32 r = 0;
-    CTextureBase *v1 = (CTextureBase *) a1;
+    CTextureBase *v1 = a1;
     func_0200c4f4(v1);
     if (a1 != 0) {
         for (struct Unk0200c638 *b = mUnk_00; b != 0; b = b->mUnk_a00) {
@@ -305,7 +305,7 @@ void Unk020ab014::func_0200c54c(s32 a1) {
     sp4.mMappingType = 0;
     sp4.mCharacterFmt = 0;
     sp4.mH = 2;
-    (*&data_020ab004) = (s32) func_0200bff4(&sp4, 1, 1);
+    (*&data_020ab004) = func_0200bff4(&sp4, 1, 1);
 }
 
 Unk0200c638::Unk0200c638() {
@@ -315,7 +315,7 @@ Unk0200c638::Unk0200c638() {
 }
 
 void Unk020ab014::func_0200c664() {
-    s32 v1;
+    CTexture *v1;
 
     v1 = data_020ab004;
     if (v1 == 0) {

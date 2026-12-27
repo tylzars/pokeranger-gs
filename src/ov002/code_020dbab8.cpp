@@ -679,7 +679,7 @@ s32 CFieldTargetClearState::func_ov002_020dcee0(CFieldContext *a1) {
         if (mUnk_08.func_ov002_020f62f8() == 1) {
             v3 = mUnk_08.mUnk_24;
             v4 = (CFieldPokemon *) data_ov002_02126138.func_02012934((CActor *) v2, 1);
-            v4->func_02010668(v3, v2);
+            v4->func_02010668(v3, NULL);
             v4->mUnk_08 = v1 | 0x40000000;
             v4->func_02010a04(0, 0);
             v4->func_v6();

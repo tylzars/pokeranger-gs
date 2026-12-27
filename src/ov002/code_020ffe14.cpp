@@ -522,7 +522,7 @@ void CFieldPlayer::func_ov002_0210107c() {
     Unk02010668 *v1;
     CActor *v2;
 
-    func_02010668(mUnk_81c, (s32) mUnk_888);
+    func_02010668(mUnk_81c, mUnk_888);
     mUnk_7c4 = 0x4cc;
     mUnk_7c8 = 0x4cc;
     mUnk_7ba = 0;
@@ -543,7 +543,7 @@ void CFieldPlayer::func_ov002_021010e4() {
     Unk02010668 *v5;
     CActor *v6;
 
-    func_02010668(mUnk_820, (s32) mUnk_88c);
+    func_02010668(mUnk_820, mUnk_88c);
     v1 = mUnk_820->mUnk_00;
     switch (v1) {
         case 0x6a3:

@@ -166,9 +166,9 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
     mUnk_2348 = AllocMemory(0x67800, 4);
     mUnk_234c = new CFieldPokemon[7];
     mUnk_2350 = new CFieldPartyNpc[2];
-    mUnk_235c = (CTextureVramBlock *) data_020ab014.func_0200c14c(0xc00, 0, 1);
-    mUnk_2360 = (CTextureVramBlock *) data_020ab014.func_0200c14c(0xc00, 0, 1);
-    mUnk_2364 = (CTextureVramBlock *) data_020ab014.func_0200c14c(0x5400, 0, 1);
+    mUnk_235c = data_020ab014.func_0200c14c(0xc00, 0, 1);
+    mUnk_2360 = data_020ab014.func_0200c14c(0xc00, 0, 1);
+    mUnk_2364 = data_020ab014.func_0200c14c(0x5400, 0, 1);
     mUnk_2368 = new CTextureVramBlock[7];
     {
         u32 e = (mUnk_2364->mUnk_0c & 0xffff) << 3;
@@ -183,7 +183,7 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
     }
     mUnk_236c = (CTextureVramBlock **) AllocMemory(8, 4);
     for (s32 i = 0; i < 2; i++) {
-        mUnk_236c[i] = (CTextureVramBlock *) data_020ab014.func_0200c14c(0xc00, 0, 1);
+        mUnk_236c[i] = data_020ab014.func_0200c14c(0xc00, 0, 1);
     }
     mUnk_2370 = (struct Unk0200bb78 **) AllocMemory(0xf000, 4);
     mUnk_2374 = (struct Unk0200bb78 **) AllocMemory(0x9000, 4);
@@ -259,7 +259,7 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
         mUnk_128->mUnk_820 =
             mUnk_1dfc.func_0200e724(a->mUnk_a8, 0x60e003, 12, func_ov002_020da130(0), 0x40800, 0, 0, 0, 0);
         if (a->mUnk_a8 == 0x6a5 || a->mUnk_a8 == 0x6b0) {
-            CTextureVramBlock *e = (CTextureVramBlock *) func_ov002_020da3fc(6);
+            CTextureVramBlock *e = func_ov002_020da3fc(6);
 
             mUnk_128->mUnk_824 =
                 mUnk_1dfc.func_0200e724(0x18dd, 1, 5, func_ov002_020da130(6), 0x15800, e->mUnk_0c, 0x1800, 0, 0);
@@ -437,7 +437,7 @@ void CFieldContext::func_v3() {
     }
     if (mUnk_236c) {
         for (v7 = 0; v7 < 2; v7++) {
-            data_020ab014.func_0200c37c((u32) mUnk_236c[v7]);
+            data_020ab014.func_0200c37c(mUnk_236c[v7]);
         }
         v8 = mUnk_236c;
         if (v8) {
@@ -450,9 +450,9 @@ void CFieldContext::func_v3() {
         delete[] v9;
         mUnk_2368 = 0;
     }
-    data_020ab014.func_0200c37c((u32) mUnk_2364);
-    data_020ab014.func_0200c37c((u32) mUnk_2360);
-    data_020ab014.func_0200c37c((u32) mUnk_235c);
+    data_020ab014.func_0200c37c(mUnk_2364);
+    data_020ab014.func_0200c37c(mUnk_2360);
+    data_020ab014.func_0200c37c(mUnk_235c);
     v10 = mUnk_2350;
     if (v10) {
         delete[] v10;
@@ -2682,25 +2682,25 @@ CTextureVramBlock *CFieldContext::func_ov002_020da3d8() {
     return mUnk_235c;
 }
 
-s32 CFieldContext::func_ov002_020da3e4() {
-    return (s32) mUnk_2360;
+CTextureVramBlock *CFieldContext::func_ov002_020da3e4() {
+    return mUnk_2360;
 }
 
 CTextureVramBlock *CFieldContext::func_ov002_020da3f0() {
     return mUnk_2364;
 }
 
-s32 CFieldContext::func_ov002_020da3fc(s32 a1) {
-    s32 v1;
+CTextureVramBlock *CFieldContext::func_ov002_020da3fc(s32 a1) {
+    CTextureVramBlock *v1;
 
-    v1 = (s32) mUnk_2368;
-    return v1 != 0 ? v1 + a1 * 0x24 : 0;
+    v1 = mUnk_2368;
+    return v1 != 0 ? &v1[a1] : 0;
 }
 
-s32 CFieldContext::func_ov002_020da418(s32 a1) {
-    s32 *v1;
+CTextureVramBlock *CFieldContext::func_ov002_020da418(s32 a1) {
+    CTextureVramBlock **v1;
 
-    v1 = (s32 *) mUnk_236c;
+    v1 = mUnk_236c;
     return v1 ? v1[a1] : 0;
 }
 

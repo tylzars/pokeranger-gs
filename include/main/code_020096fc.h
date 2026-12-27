@@ -71,8 +71,8 @@ struct Unk0200b91c {
 struct Unk020ab014 {
     Unk020ab014();
     ~Unk020ab014();
-    s32 func_0200c37c(u32 a1);
-    s32 func_0200c14c(s32 a1, s32 a2, s32 a3);
+    s32 func_0200c37c(class CTextureBase *a1);
+    class CTextureVramBlock *func_0200c14c(s32 a1, s32 a2, s32 a3);
     void func_0200c530();
     void func_0200c4f4(class CTextureBase *a1);
     void func_0200c4c4(CTextureBase *a1, s32 a2, s32 a3, s32 a4);

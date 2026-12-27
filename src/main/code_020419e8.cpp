@@ -50,10 +50,10 @@ s32 CCaptureBG::func_020419e8(s32 a1, s32 a2) {
 }
 
 void CCaptureBG::func_02041adc() {
-    s32 v1;
+    CTexture *v1;
     s32 v2;
 
-    v1 = (s32) mUnk_44;
+    v1 = mUnk_44;
     if (v1 != 0) {
         data_020ab014.func_0200c37c(v1);
         mUnk_0c.Unload();

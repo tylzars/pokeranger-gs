@@ -109,7 +109,7 @@ Unk020031ac *CActor::func_v11() {
     return &mUnk_b0.mUnk_04;
 }
 
-void CActor::func_02010668(Unk02010668 *a1, s32 a2) {
+void CActor::func_02010668(Unk02010668 *a1, CTextureVramBlock *a2) {
     CDrawImp *v1;
     Unk02010668 *v2;
     u32 v3;
@@ -385,7 +385,7 @@ s32 CActor::CDrawImp::func_v2(s32 a1, struct Unk020031ac *a2) {
     s32 v2;
     s32 v3;
     s32 v4;
-    s32 v5;
+    CTextureVramBlock *v5;
     CActorDLCell *v6;
     CActorDLCell *v7;
 
@@ -566,7 +566,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
     }
 }
 
-void CActor::CDrawImp::func_02011414(u32 a1, s32 a2) {
+void CActor::CDrawImp::func_02011414(u32 a1, CTextureVramBlock *a2) {
     u32 v1;
     s32 v2;
     Unk020ab014 *v3;
@@ -574,8 +574,9 @@ void CActor::CDrawImp::func_02011414(u32 a1, s32 a2) {
     v1 = a1;
     v2 = mUnk_89;
     v3 = &data_020ab014;
-    if (v2 != 0 && (a1 = mUnk_34)) {
-        v3->func_0200c37c(a1);
+    CTextureVramBlock *v4;
+    if (v2 != 0 && (v4 = mUnk_34)) {
+        v3->func_0200c37c(v4);
     }
     mUnk_89 = 0;
     if (a2) {
@@ -588,12 +589,11 @@ void CActor::CDrawImp::func_02011414(u32 a1, s32 a2) {
 }
 
 void CActor::CDrawImp::func_02011480() {
-    s32 v1;
+    CTextureVramBlock *v1;
 
     struct Unk020ab014 *pD = &data_020ab014;
 
-    v1 = mUnk_89;
-    if (v1 != 0 && (v1 = mUnk_34) != 0) {
+    if (mUnk_89 != 0 && (v1 = mUnk_34) != 0) {
         pD->func_0200c37c(v1);
     }
     mUnk_34 = 0;

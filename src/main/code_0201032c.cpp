@@ -59,6 +59,6 @@ void CActorDLCell::func_v2(IDrawableListener *a1, s32 a2) {
     mUnk_10.func_0200ce0c(v1);
 }
 
-void CActorDLCell::func_v3(s32 a1) {
+void CActorDLCell::func_v3(CTextureVramBlock *a1) {
     mUnk_10.func_02013568((struct Unk02013568Y *) a1, this, mUnk_34);
 }

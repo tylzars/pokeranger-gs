@@ -146,7 +146,7 @@ void Unkov003_0211e14c::func_ov003_020d185c(s32 a1) {
 }
 
 void Unkov003_0211e14c::func_ov003_020d188c() {
-    s32 v1;
+    CTextureVramBlock *v1;
     void *v2;
 
     v1 = mUnk_08;
