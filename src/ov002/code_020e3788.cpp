@@ -67,4 +67,3 @@ void CFieldToEventSkyState::Proc(CFieldContext *a1, s32 a2) {
 }
 
 void CFieldToEventSkyState::func_v3() {}
-

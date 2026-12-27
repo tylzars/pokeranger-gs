@@ -157,7 +157,7 @@ static inline Unk020031acB func_ov028_020d4a50_inline(const Unk020031ac &a, cons
 }
 
 static inline s32 func_ov028_020d4a50_inline2(Unk020031ac v) {
-    return func_02003108(v.mUnk_00, v.mUnk_04);
+    return ComputeApproxLength(v.mUnk_00, v.mUnk_04);
 }
 
 #pragma opt_propagation off
@@ -220,7 +220,7 @@ void CDemoObject::func_ov028_020d4c90(Unk020031ac *a1, s32 a2, s32 a3) {
     v3 = a1->mUnk_04 - v1->mUnk_04;
     mUnk_1f0 = func_v11()->mUnk_00 + (v2 >> 1);
     mUnk_1f4 = func_v11()->mUnk_04 + (v3 >> 1);
-    mUnk_220 = -func_02003108(v2, v3) >> 1;
+    mUnk_220 = -ComputeApproxLength(v2, v3) >> 1;
     mUnk_224 = -a2;
     mUnk_1f8 = a1->mUnk_00;
     mUnk_1fc = a1->mUnk_04;

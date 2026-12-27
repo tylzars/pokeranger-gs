@@ -12,13 +12,13 @@ CCommuFieldUpper::~CCommuFieldUpper() {
 void CCommuFieldUpper::func_v2() {
     s32 v1;
 
-    v1 = data_020aa0c8.mUnk_1c;
-    data_020aa0c8.func_02000ff0(1);
+    v1 = gHeaps.mCurrentIndex;
+    gHeaps.SetCurrent(1);
     if (!mUnk_04) {
         mUnk_04 = new CCommuFieldUpperNormal;
     }
     mUnk_04->func_v4();
-    data_020aa0c8.func_02000ff0(v1);
+    gHeaps.SetCurrent(v1);
 }
 
 s32 CCommuFieldUpper::func_v3() {

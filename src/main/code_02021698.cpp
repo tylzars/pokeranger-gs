@@ -40,7 +40,7 @@ CScriptData::CScriptData() {}
 
 CScriptData::~CScriptData() {}
 
-s32 CScriptData::func_v2() {
+s32 CScriptData::OnLoad() {
     return func_02021700() != 0;
 }
 

@@ -164,7 +164,7 @@ void UnkStruct_02016094::func_02016468(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
 }
 
 void UnkStruct_02016094::func_020164b0(s32 a1) {
-    if (data_020aa2d4->mUnk_08 == 0) {
+    if (gBinaryFileLoadManage->mIsAsync == 0) {
         data_020aa714.func_02008e30(1, a1, 0xe, 0x1000117);
         data_020aa714.func_02008e30(1, a1, 0xf, 0x1000116);
         return;
@@ -195,7 +195,7 @@ s32 UnkStruct_02016094::func_02016538() {
 }
 
 void UnkStruct_02016094::func_020165d8(s32 a1) {
-    if (data_020aa2d4->mUnk_08 == 0) {
+    if (gBinaryFileLoadManage->mIsAsync == 0) {
         data_020aa714.func_02008e30(0, a1, 0xe, 0x1000117);
         data_020aa714.func_02008e30(0, a1, 0xf, 0x1000116);
         return;
@@ -268,13 +268,13 @@ s32 UnkStruct_02016094::func_0201692c(s32 a1) {
     s32 v2;
     struct Unk020031ac b0;
 
-    v1 = gGameData.func_02001d9c();
+    v1 = gTouchInput.GetTouchPanel();
     if (mUnk_27c[0].mUnk_fe0 == 0) {
         return -1;
     }
-    if (v1->mUnk_0c != 0) {
-        b0.mUnk_00 = v1->mUnk_04;
-        b0.mUnk_04 = v1->mUnk_06;
+    if (v1->mPressed != 0) {
+        b0.mUnk_00 = v1->mX;
+        b0.mUnk_04 = v1->mY;
         v2 = func_02016a28(&b0, a1);
         if (v2 >= 0) {
             mUnk_00 = v2;
@@ -289,13 +289,13 @@ s32 UnkStruct_02016094::func_020169a8() {
     s32 v2;
     struct Unk020031ac b0;
 
-    v1 = gGameData.func_02001d9c();
+    v1 = gTouchInput.GetTouchPanel();
     if (mUnk_27c[0].mUnk_fe0 == 0) {
         return -1;
     }
-    if (v1->mUnk_0f != 0) {
-        b0.mUnk_00 = v1->mUnk_04;
-        b0.mUnk_04 = v1->mUnk_06;
+    if (v1->mRepeat != 0) {
+        b0.mUnk_00 = v1->mX;
+        b0.mUnk_04 = v1->mY;
         v2 = func_02016a28(&b0, 1);
         if (v2 >= 0 && mUnk_00 == v2) {
             return v2;
@@ -1264,7 +1264,7 @@ void UnkStruct_02016094::func_02017f7c(s32 a1) {
         }
         v1++;
     }
-    if (gGameData.func_02001d9c()->mUnk_0e == 1) {
+    if (gTouchInput.GetTouchPanel()->mReleased == 1) {
         mUnk_00 = -1;
     }
     func_0201803c();
@@ -1283,7 +1283,7 @@ void UnkStruct_02016094::func_02017fe0() {
         }
         v1++;
     }
-    if (gGameData.func_02001d9c()->mUnk_0e == 1) {
+    if (gTouchInput.GetTouchPanel()->mReleased == 1) {
         mUnk_00 = -1;
     }
     func_02018248();
@@ -1436,7 +1436,7 @@ void UnkStruct_02016094::func_02018354(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s
         }
     }
     v5 = mUnk_254;
-    if (data_020aa2d4->mUnk_08 == 0) {
+    if (gBinaryFileLoadManage->mIsAsync == 0) {
         mUnk_24c = func_02018574(v5, 0);
         mUnk_24c->func_02019e94(mUnk_258);
         func_0201643c(mUnk_254, mUnk_25c);
@@ -1534,7 +1534,7 @@ struct UnkStruct_0200ab40 *UnkStruct_02016094::func_02018650(s32 a1, s32 a2, s32
     u32 v3;
     struct UnkStruct_02016148 *v2;
 
-    if (data_020aa2d4->mUnk_08 == 0) {
+    if (gBinaryFileLoadManage->mIsAsync == 0) {
         v2 = &mUnk_27c[a1];
         for (v3 = 0; v3 < 8; v3++) {
             v4 = &v2->mUnk_08[v3];
@@ -1665,7 +1665,7 @@ static inline BOOL func_02018cb0_inline(struct UnkStruct_0200ab40 *a) {
 }
 
 struct UnkStruct_0200ab40 *UnkStruct_02016094::func_02018cb0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    if (data_020aa2d4->mUnk_08 == 0) {
+    if (gBinaryFileLoadManage->mIsAsync == 0) {
         struct UnkStruct_02016148 *y = &mUnk_27c[a1];
         struct UnkStruct_0200ab40 *z;
         u32 i;

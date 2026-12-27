@@ -47,7 +47,6 @@
 #include "ov003/code_021018e4.h"
 #include "fx_mtx44.h"
 
-
 CTutorialObject::CTutorialObject() {
     mUnk_25c = 0;
     mUnk_260 = 0;
@@ -181,7 +180,7 @@ void CTutorialObject::func_02064068(struct Unk020031ac *a1, s32 a2, s32 a3) {
     v2 = a1->mUnk_00 - func_v11()->mUnk_00;
     mUnk_268 = func_v11()->mUnk_00 + (v2 >> 1);
     mUnk_26c = func_v11()->mUnk_04 + (v1 >> 1);
-    mUnk_278 = -func_02003108(v2, v1) >> 1;
+    mUnk_278 = -ComputeApproxLength(v2, v1) >> 1;
     mUnk_27c = -a2;
     mUnk_270 = a1->mUnk_00;
     mUnk_274 = a1->mUnk_04;

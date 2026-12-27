@@ -430,7 +430,7 @@ void CMultiPlayQuestResultScene::func_v7(s32 a1) {
 }
 
 static inline u16 func_ov026_020e1f38_inline(CPadKey *a, u16 b) {
-    return a->mUnk_06 & b;
+    return a->mPressed & b;
 }
 
 static inline UnkStruct_02016094 *func_ov026_020e1f38_inline2(CMultiPlayQuestResultScene *a) {
@@ -443,9 +443,9 @@ void CMultiPlayQuestResultScene::func_v24() {
     }
 
     if (mUnk_25e0 != 0) {
-        CPadKey *a = gChapterProgress.func_0200148c();
-        CTouchPanel *b = gGameData.func_02001d9c();
-        if (func_ov026_020e1f38_inline(a, 1) || b->mUnk_0c != 0) {
+        CPadKey *a = gKeyInput.GetPadKey();
+        CTouchPanel *b = gTouchInput.GetTouchPanel();
+        if (func_ov026_020e1f38_inline(a, 1) || b->mPressed != 0) {
             func_ov026_020e1cc4(19, 0, 0);
             mUnk_25e0 = 0;
         }
@@ -587,7 +587,7 @@ void CMultiPlayQuestResultScene::func_v24() {
             break;
         case 18: {
             BOOL a = FALSE;
-            CPadKey *b = gChapterProgress.func_0200148c();
+            CPadKey *b = gKeyInput.GetPadKey();
             if (mUnk_253c.func_ov026_020df6a0()) {
                 a = TRUE;
             } else if (func_ov026_020e1f38_inline(b, 1)) {
@@ -638,7 +638,7 @@ void CMultiPlayQuestResultScene::func_v24() {
             break;
         case 22: {
             BOOL a = FALSE;
-            if (func_ov026_020e1f38_inline(gChapterProgress.func_0200148c(), 1)) {
+            if (func_ov026_020e1f38_inline(gKeyInput.GetPadKey(), 1)) {
                 mUnk_2484.func_ov026_020debf0();
                 a = TRUE;
             } else if (mUnk_2484.func_ov026_020deb50()) {

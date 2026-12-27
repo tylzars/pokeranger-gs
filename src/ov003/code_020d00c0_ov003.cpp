@@ -117,7 +117,7 @@ void CCaptureScene::LoadResourceBase() {
     CCaptureContext *v5;
     CCaptureContext *v6;
 
-    data_020aa2d4->func_02002960(0, "CaptureScene.cpp", 0xef, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "CaptureScene.cpp", 0xef, __FUNCTION__);
     v1 = data_ov003_0211dde0;
     v1->Init((struct Unk01ff8050B **) this);
     v2 = data_ov003_0211dde0;
@@ -163,7 +163,7 @@ void CCaptureScene::ReleaseResource() {
     data_020b617c.func_02021c30(0);
     data_020b617c.func_020220ac(0x152, 0);
     data_020b617c.func_0202215c();
-    data_020aa2d4->func_02002960(0, "CaptureScene.cpp", 0x130, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "CaptureScene.cpp", 0x130, __FUNCTION__);
 }
 
 void CCaptureScene::func_v14() {

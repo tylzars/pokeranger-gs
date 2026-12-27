@@ -183,12 +183,12 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d29ec() {
     v1 = mUnk_2398->func_02009200(0x10000ee) - 1;
     v2 = v1 << 2;
     mUnk_23dc = v1;
-    mUnk_23d8[0] = (s32 *) func_020010ec(v2, 4);
+    mUnk_23d8[0] = (s32 *) AllocMemory(v2, 4);
     MIi_CpuClearFast(0, mUnk_23d8[0], v2);
     func_ov026_020d2ba4();
     mUnk_23e0 = mUnk_2398->func_02009200(0x10000f4);
     v4 = mUnk_23e0 << 2;
-    mUnk_23d8[1] = (s32 *) func_020010ec(v4, 4);
+    mUnk_23d8[1] = (s32 *) AllocMemory(v4, 4);
     MIi_CpuClearFast(0, mUnk_23d8[1], v4);
     func_ov026_020d2b34();
     mUnk_10.func_02017b80(8, mUnk_23e8, 0x100, 0x10, 0x28, 0xd0, 0x80, 1, 2, 3, 4, 2);
@@ -434,7 +434,7 @@ s32 CMultiPlayQuestDictionaryScene::func_ov026_020d33d4() {
     v2 = 1;
     switch (v1) {
         case 0:
-            v3 = gChapterProgress.func_0200148c()->mUnk_06;
+            v3 = gKeyInput.GetPadKey()->mPressed;
             if ((u16) (v3 & 1) != 0) {
                 if (mUnk_23e4[mUnk_23cc] > 0) {
                     func_ov026_020d3530(4);
@@ -452,7 +452,7 @@ s32 CMultiPlayQuestDictionaryScene::func_ov026_020d33d4() {
             }
             break;
         case 1:
-            v4 = gChapterProgress.func_0200148c()->mUnk_06;
+            v4 = gKeyInput.GetPadKey()->mPressed;
             if ((u16) (v4 & 2) != 0) {
                 func_ov026_020d3530(0);
             } else if ((u16) (v4 & 0x20) != 0) {

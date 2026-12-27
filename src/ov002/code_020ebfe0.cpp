@@ -27,13 +27,13 @@ void CFieldFollowTrail::func_ov002_020ebfe0(struct Unk020031ac *a1, struct Unk02
     s32 v2, v1;
     v1 = b8.mUnk_00 - a1->mUnk_00;
     v2 = b8.mUnk_04 - a1->mUnk_04;
-    s32 v3 = func_02003108(v1, v2);
+    s32 v3 = ComputeApproxLength(v1, v2);
     if (a6 == 1 && v3 < a5) {
         struct Unk020031ac b0 = b8;
         func_ov002_020ec3c4(&b0, a2, &b8);
         v1 = b8.mUnk_00 - a1->mUnk_00;
         v2 = b8.mUnk_04 - a1->mUnk_04;
-        v3 = func_02003108(v1, v2);
+        v3 = ComputeApproxLength(v1, v2);
     }
     if (v3 > a5) {
         u16 angle = FX_Atan2Idx(v2, v1);
@@ -47,7 +47,7 @@ void CFieldFollowTrail::func_ov002_020ebfe0(struct Unk020031ac *a1, struct Unk02
         }
         *&b8 = Unk020031acB(a1->mUnk_00 + x, a1->mUnk_04 + y);
     }
-    if (a6 == 1 && func_02003108(b8.mUnk_00 - a2->mUnk_00, b8.mUnk_04 - a2->mUnk_04) < a4) {
+    if (a6 == 1 && ComputeApproxLength(b8.mUnk_00 - a2->mUnk_00, b8.mUnk_04 - a2->mUnk_04) < a4) {
         s32 distX = b8.mUnk_00;
         distX -= a1->mUnk_00;
         s32 distY = b8.mUnk_04;
@@ -320,19 +320,19 @@ struct Unkov002_020ec92cV {
 };
 
 void Unkov002_020ec7a8::func_ov002_020ec92c(CFieldContext *a1) {
-    CTouchPanel *v1 = gGameData.func_02001d9c();
+    CTouchPanel *v1 = gTouchInput.GetTouchPanel();
     s32 v3 = 0;
-    if (v1->mUnk_0c != 0 || v1->mUnk_0d != 0) {
+    if (v1->mPressed != 0 || v1->mDown != 0) {
         mUnk_1c = 1;
     } else if (mUnk_1c != 0) {
         mUnk_1c = v3;
         v3 = 1;
     }
-    if (v1->mUnk_0c != 0 || v1->mUnk_0d != 0 || v1->mUnk_0e != 0 || v3 != 0) {
+    if (v1->mPressed != 0 || v1->mDown != 0 || v1->mReleased != 0 || v3 != 0) {
         Unk020031ac spc;
         struct Unkov002_020ec92cV sp4;
-        s32 v9 = v1->mUnk_06 << 0xc;
-        spc.mUnk_00 = v1->mUnk_04 << 0xc;
+        s32 v9 = v1->mY << 0xc;
+        spc.mUnk_00 = v1->mX << 0xc;
         spc.mUnk_04 = v9;
         func_0200d114(&a1->mUnk_b0.mUnk_00.mUnk_00, &spc, (struct Unk020031ac *) &sp4);
         s32 x = sp4.mUnk_00;
@@ -340,11 +340,11 @@ void Unkov002_020ec7a8::func_ov002_020ec92c(CFieldContext *a1) {
         if (mUnk_14) {
             IFieldTouchInputListener *o = mUnk_14->mUnk_04;
             if (o) {
-                if (v1->mUnk_0c != 0) {
+                if (v1->mPressed != 0) {
                     o->func_v1(a1, x, y);
-                } else if (v1->mUnk_0d != 0) {
+                } else if (v1->mDown != 0) {
                     o->func_v2(a1, x, y);
-                } else if (v1->mUnk_0e != 0 || v3 != 0) {
+                } else if (v1->mReleased != 0 || v3 != 0) {
                     o->func_v3(a1, x, y);
                 }
             }
@@ -358,14 +358,14 @@ void Unkov002_020ec7a8::func_ov002_020ec92c(CFieldContext *a1) {
                     if (o->func_v0(x, y) != 0) {
                         s32 r = 0;
                         if (o) {
-                            if (v1->mUnk_0c != 0 && !v1->mUnk_16_1) {
+                            if (v1->mPressed != 0 && !v1->mHeldSinceReset) {
                                 r = o->func_v1(a1, x, y);
-                            } else if (v1->mUnk_0d != 0 && (!v1->mUnk_16_1 || v16->mUnk_10 != 0)) {
+                            } else if (v1->mDown != 0 && (!v1->mHeldSinceReset || v16->mUnk_10 != 0)) {
                                 r = o->func_v2(a1, x, y);
                                 if (v17 == 0 || r != 0) {
                                     v17 = v16;
                                 }
-                            } else if ((v1->mUnk_0e != 0 || v3 != 0) && !v1->mUnk_16_1) {
+                            } else if ((v1->mReleased != 0 || v3 != 0) && !v1->mHeldSinceReset) {
                                 r = o->func_v3(a1, x, y);
                                 if (v16 == mUnk_18) {
                                     mUnk_18 = 0;

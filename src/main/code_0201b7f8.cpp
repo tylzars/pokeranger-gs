@@ -76,35 +76,35 @@ void Unk0201b7f8Y::func_0201ba20() {
     if (mUnk_74 == 0) {
         return;
     }
-    p = gGameData.func_02001d9c();
+    p = gTouchInput.GetTouchPanel();
     mUnk_78 = 1;
     if (mUnk_00->func_02017a6c(0) == 0) {
         a = mUnk_00->func_0201692c(1);
         b = mUnk_00->func_020169a8();
-        if (gChapterProgress.func_0200148c()->func_ov016_020d0b0c_inline(0x40)) {
+        if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(0x40)) {
             func_0201bfb8(0, 8, 1);
-        } else if (gChapterProgress.func_0200148c()->func_ov016_020d0b0c_inline2(0x40)) {
+        } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline2(0x40)) {
             func_0201bfb8(0, 4, 1);
-        } else if (gChapterProgress.func_0200148c()->func_ov016_020d0b0c_inline(0x80)) {
+        } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(0x80)) {
             func_0201bfb8(2, 8, 1);
-        } else if (gChapterProgress.func_0200148c()->func_ov016_020d0b0c_inline2(0x80)) {
+        } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline2(0x80)) {
             func_0201bfb8(2, 4, 1);
-        } else if (gChapterProgress.func_0200148c()->func_ov016_020d0b0c_inline(0x20)) {
+        } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(0x20)) {
             for (s32 i = 0; i < mUnk_20; i++) {
                 func_0201bfb8(0, 1, 0);
                 mUnk_00->func_02017fe0();
             }
-        } else if (gChapterProgress.func_0200148c()->func_ov016_020d0b0c_inline2(0x20)) {
+        } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline2(0x20)) {
             for (s32 i = 0; i < mUnk_20; i++) {
                 func_0201bfb8(0, 1, 0);
                 mUnk_00->func_02017fe0();
             }
-        } else if (gChapterProgress.func_0200148c()->func_ov016_020d0b0c_inline(0x10)) {
+        } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(0x10)) {
             for (s32 i = 0; i < mUnk_20; i++) {
                 func_0201bfb8(2, 1, 0);
                 mUnk_00->func_02017fe0();
             }
-        } else if (gChapterProgress.func_0200148c()->func_ov016_020d0b0c_inline2(0x10)) {
+        } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline2(0x10)) {
             for (s32 i = 0; i < mUnk_20; i++) {
                 func_0201bfb8(2, 1, 0);
                 mUnk_00->func_02017fe0();
@@ -120,9 +120,9 @@ void Unk0201b7f8Y::func_0201ba20() {
         } else if (b == mUnk_48 && mUnk_24 > mUnk_20) {
             func_0201bfb8(2, 4, 0);
         } else if (a == mUnk_4c) {
-            mUnk_40 = (p->mUnk_06 << 0xc) - mUnk_30;
+            mUnk_40 = (p->mY << 0xc) - mUnk_30;
         } else if (mUnk_4c == mUnk_00->mUnk_00) {
-            s32 c = (p->mUnk_06 << 0xc) - mUnk_40;
+            s32 c = (p->mY << 0xc) - mUnk_40;
             s32 d = mUnk_28;
             while (d != 0) {
                 d--;
@@ -146,9 +146,9 @@ void Unk0201b7f8Y::func_0201ba20() {
                     }
                 }
             }
-        } else if (p->mUnk_0c != 0) {
-            s32 e = p->mUnk_04;
-            s32 f = p->mUnk_06;
+        } else if (p->mPressed != 0) {
+            s32 e = p->mX;
+            s32 f = p->mY;
             if (func_0201ba20_inline(this, e, f)) {
                 s32 g = mUnk_00->func_02017408(0, mUnk_50);
                 s32 h = (f - mUnk_14) / 0x10;
@@ -160,7 +160,7 @@ void Unk0201b7f8Y::func_0201ba20() {
             }
         }
     }
-    if (p->mUnk_0e == 0) {
+    if (p->mReleased == 0) {
         return;
     }
     if (mUnk_24 <= mUnk_20) {

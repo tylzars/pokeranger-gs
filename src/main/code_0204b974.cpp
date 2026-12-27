@@ -3,7 +3,7 @@
 #include "main/code_0205f000.h"
 
 void UnkStruct_020bcf5c::func_0204b974(s32 a1) {
-    data_020aa2d4->func_v0(&mUnk_00, a1, 0, 0);
+    gBinaryFileLoadManage->Load(&mUnk_00, a1, 0, 0);
 }
 
 struct Unk0204b9a8 *UnkStruct_020bcf5c::func_0204b9a8(s32 a1) {

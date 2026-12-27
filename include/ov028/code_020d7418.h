@@ -8,7 +8,7 @@
 class CDemoContext;
 class IDrawableListener;
 class CDemoLargeBmpMap;
-struct Unk02003040B;
+struct AcfHeader;
 class CDemoLine;
 struct Unkov028_020d7404B;
 class CDemoLargeBmpMap;

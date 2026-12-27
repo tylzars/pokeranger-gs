@@ -5,14 +5,14 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_02001124(void *a0);
+void FreeMemory(void *block);
 #ifdef __cplusplus
 }
 #endif
 
 static inline void ReleaseCommandTable_inline(void *a0) {
     if (a0 != 0) {
-        func_02001124(a0);
+        FreeMemory(a0);
     }
 }
 

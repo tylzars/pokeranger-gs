@@ -102,11 +102,11 @@ void CMultiPlayQuestSelectScene::func_v21() {
 void CMultiPlayQuestSelectScene::func_v22() {
     s32 v1;
 
-    v1 = func_02001154();
-    func_0200113c(1);
+    v1 = GetCurrentHeap();
+    SetCurrentHeap(1);
     data_020bcf34.func_0204b884(0x24e7);
     data_020bcf34.func_0204b880();
-    func_0200113c(v1);
+    SetCurrentHeap(v1);
     func_020624e4(0xe5);
     mUnk_2398->func_0200910c(0x10000f2);
     mUnk_2398->func_0200910c(0x10000f3);
@@ -173,7 +173,7 @@ void CMultiPlayQuestSelectScene::func_v24() {
         return;
     }
     func_ov026_020dbbc0(mUnk_10.func_0201692c(1));
-    if ((gGameData.func_02001d9c())->mUnk_0c) {
+    if ((gTouchInput.GetTouchPanel())->mPressed) {
         func_v34();
     }
 }
@@ -257,7 +257,7 @@ s32 CMultiPlayQuestSelectScene::func_v35() {
     s32 v2;
 
     v1 = 1;
-    v2 = gChapterProgress.func_0200148c()->mUnk_06;
+    v2 = gKeyInput.GetPadKey()->mPressed;
     if ((u16) (v2 & 2) != 0) {
         func_ov026_020dbbc0(0);
     } else if ((u16) (v2 & 1) != 0) {

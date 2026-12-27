@@ -54,7 +54,7 @@ CNameEntryScene::CNameEntryScene() {
 CNameEntryScene::~CNameEntryScene() {}
 
 void CNameEntryScene::InitGraphics() {
-    data_020aa2d4->func_02002960(0, "NameEntryScene.cpp", 0x3d, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "NameEntryScene.cpp", 0x3d, __FUNCTION__);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
@@ -227,8 +227,8 @@ void CNameEntryScene::ReleaseResource() {
 s32 CNameEntryScene::func_v2() {
     UnkStruct_020b617c *v1 = &data_020b617c;
     UnkStruct_020aa770 *v2 = &data_020aa770;
-    CPadKey *v3 = gChapterProgress.func_0200148c();
-    CTouchPanel *v4 = gGameData.func_02001d9c();
+    CPadKey *v3 = gKeyInput.GetPadKey();
+    CTouchPanel *v4 = gTouchInput.GetTouchPanel();
 
     mUnk_14.func_02017f4c(0x1000);
     if (mUnk_10 == 0 && !data_020b61b0.func_02022664(0)) {
@@ -282,11 +282,11 @@ s32 CNameEntryScene::func_v2() {
             case 1: {
                 s32 v5 = -1;
                 s32 v6 = -1;
-                if (v4->mUnk_0c) {
+                if (v4->mPressed) {
                     Unk020d0b0c v7[2] = {{0x28, 0x5d, 0x50, 0x13}, {0x88, 0x5d, 0x50, 0x13}};
                     s32 v8;
-                    s32 v9 = v4->mUnk_04;
-                    s32 v10 = v4->mUnk_06;
+                    s32 v9 = v4->mX;
+                    s32 v10 = v4->mY;
                     for (v8 = 0; v8 < 2; v8++) {
                         if (v7[v8].func_ov016_020d0b0c_inline4(v9, v10)) {
                             v5 = v8;
@@ -389,7 +389,7 @@ void CNameEntryScene::func_ov020_020d1214() {
     if (v2 != 0 || (v3 = mUnk_23f0) != -1) {
         return;
     }
-    v4 = gChapterProgress.func_0200148c()->mUnk_06;
+    v4 = gKeyInput.GetPadKey()->mPressed;
     if ((u16) (v4 & 0x200) != 0) {
         v5 = mUnk_23ac;
         if (v5 == 0) {
@@ -488,7 +488,7 @@ void CNameEntryScene::func_ov020_020d13ec() {
 s32 CNameEntryScene::func_ov020_020d14cc() {
     UnkStruct_020b617c *t = &data_020b617c;
     s32 a = mUnk_23a8;
-    CPadKey *p = gChapterProgress.func_0200148c();
+    CPadKey *p = gKeyInput.GetPadKey();
 
     if (p->func_ov016_020d0b0c_inline(1) && mUnk_23f0 == -1) {
         func_ov020_020d1918(mUnk_23a8 + 12);
@@ -590,7 +590,7 @@ s32 CNameEntryScene::func_ov020_020d17f4() {
     s32 v1;
     s32 v2;
 
-    gGameData.func_02001d9c();
+    gTouchInput.GetTouchPanel();
     v1 = mUnk_23a8;
     v2 = mUnk_14.func_0201692c(1);
     if (v2 >= 0xc && v2 < 0x4c) {
@@ -887,8 +887,8 @@ void CNameEntryScene::func_ov020_020d2178() {
     if (v5 < mUnk_23a0) {
         d = b4;
         do {
-            s8 *s = (s8 *) mUnk_14.func_02016808(
-                0, 0x4e, pD->func_0200918c(0x10000ff, mUnk_23b0[v5].mUnk_00 + 8), mUnk_23b0[v5].mUnk_04);
+            s8 *s = (s8 *) mUnk_14.func_02016808(0, 0x4e, pD->func_0200918c(0x10000ff, mUnk_23b0[v5].mUnk_00 + 8),
+                                                 mUnk_23b0[v5].mUnk_04);
             for (s32 j = 0;;) {
                 if (s[j] == 0) {
                     break;

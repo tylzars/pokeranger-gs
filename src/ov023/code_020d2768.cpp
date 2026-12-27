@@ -90,8 +90,8 @@ void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
     s32 v5;
     CActor *v6;
 
-    v1 = gGameData.func_02001d9c();
-    gChapterProgress.func_0200148c();
+    v1 = gTouchInput.GetTouchPanel();
+    gKeyInput.GetPadKey();
     v2 = mUnk_04;
     switch (v2) {
         case 1:
@@ -111,7 +111,7 @@ void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
             }
             break;
         case 3:
-            if (v1->mUnk_0c != 0) {
+            if (v1->mPressed != 0) {
                 data_020b617c.func_0202208c(4);
                 if (a1->mUnk_185c != 0) {
                     mUnk_04 = 5;
@@ -125,7 +125,7 @@ void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
         case 4:
             if (mUnk_274 < 0x12c) {
                 mUnk_274++;
-                if (v1->mUnk_0c == 0) {
+                if (v1->mPressed == 0) {
                     break;
                 }
                 data_020b617c.func_0202208c(4);

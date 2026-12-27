@@ -83,7 +83,7 @@ CScene *CSceneManage::func_0200e018(s32 a1) {
             mUnk_04 = 0;
         }
     }
-    data_020aa0c8.func_02000f98(2);
+    gHeaps.ReleaseHeap(2);
     data_020aa7d4->func_0200ba08();
     data_020aa7d4[1].func_0200ba08();
     lo = 0;
@@ -96,8 +96,8 @@ CScene *CSceneManage::func_0200e018(s32 a1) {
         lo = (void *) (((u32) OS_GetArenaLo((OSArenaId) 0) + 15) & ~15);
         hi = (void *) ((u32) OS_GetArenaHi((OSArenaId) 0) & ~15);
     }
-    data_020aa0c8.func_02000f64(2, (s32) lo, (u8 *) hi - lo);
-    data_020aa0c8.func_02000ff0(2);
+    gHeaps.CreateHeap(2, (s32) lo, (u8 *) hi - lo);
+    gHeaps.SetCurrent(2);
     data_020aa7b0.func_02009e14();
     v2 = (*data_020b4d88.mUnk_0c)(a1);
     mUnk_04 = v2;
@@ -216,10 +216,10 @@ void func_0200e3c0(CSceneManage *a0, CScene *(*a1)(s32)) {
     s32 v1;
 
     if (!data_020b4d88.mUnk_0c) {
-        v1 = func_02001154();
-        func_0200113c(0);
-        data_020b4d88.mUnk_0c = (CScene * (**) (s32)) func_020010ec(4, 4);
-        func_0200113c(v1);
+        v1 = GetCurrentHeap();
+        SetCurrentHeap(0);
+        data_020b4d88.mUnk_0c = (CScene * (**) (s32)) AllocMemory(4, 4);
+        SetCurrentHeap(v1);
     }
     *data_020b4d88.mUnk_0c = a1;
 }
@@ -228,10 +228,10 @@ void func_0200e418(CSceneManage *a0, s32 (*a1)(s32, void **, void **)) {
     s32 v1;
 
     if (!data_020b4d88.mUnk_08) {
-        v1 = func_02001154();
-        func_0200113c(0);
-        data_020b4d88.mUnk_08 = (s32(**)(s32, void **, void **)) func_020010ec(4, 4);
-        func_0200113c(v1);
+        v1 = GetCurrentHeap();
+        SetCurrentHeap(0);
+        data_020b4d88.mUnk_08 = (s32(**)(s32, void **, void **)) AllocMemory(4, 4);
+        SetCurrentHeap(v1);
     }
     *data_020b4d88.mUnk_08 = a1;
 }

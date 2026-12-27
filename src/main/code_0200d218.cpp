@@ -67,12 +67,12 @@ CNCGRFile::CNCGRFile() : mUnk_18(0) {}
 
 CNCGRFile::~CNCGRFile() {}
 
-s32 CNCGRFile::func_v2() {
+s32 CNCGRFile::OnLoad() {
     if (((CNCGRFile *) mUnk_0c)->func_0200d218(&mUnk_18) != 0) {
         return 1;
     }
     mUnk_18 = 0;
-    func_02002150();
+    Unload();
     return 0;
 }
 

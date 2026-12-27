@@ -1,7 +1,7 @@
 #include "code_020d61e4.h"
 #include "code_020d56fc.h"
 
-void *func_020010ec(s32 a0, s32 a1);
+void *AllocMemory(s32 a0, s32 a1);
 
 s32 WhStartInitialize(void);
 
@@ -44,7 +44,7 @@ s32 PickRandomChannel(u16 mask) {
 }
 
 s32 WhAllocWorkAndInitialize(void) {
-    data_ov027_020eacb4.mWork = func_020010ec(sizeof(struct WirelessHelperWork), 0x20);
+    data_ov027_020eacb4.mWork = AllocMemory(sizeof(struct WirelessHelperWork), 0x20);
     data_ov027_020eacb4.mWork->mReceiveBufferSize = 0;
     data_ov027_020eacb4.mWork->mSendBufferSize = 0;
     data_ov027_020eacb4.mWork->mReceiveFunc = 0;

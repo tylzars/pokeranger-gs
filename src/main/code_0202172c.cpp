@@ -116,7 +116,6 @@ void UnkStruct_020b617c::func_02021840() {
     mUnk_00->func_020060b8();
 }
 
-
 void UnkStruct_020b617c::func_02021850() {
     s32 v1;
     Unk02005fc4Z *v2;
@@ -794,4 +793,3 @@ inline void CFaderSub::func_v3(s32 a1) {
 inline void CFaderMain::func_v3(s32 a1) {
     GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, a1);
 }
-

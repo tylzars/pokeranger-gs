@@ -22,4 +22,3 @@ struct Unkov003_02119264 {
     /* a8 */ s32 mUnk_a8;
     /* ac */ s32 mUnk_ac;
 };
-

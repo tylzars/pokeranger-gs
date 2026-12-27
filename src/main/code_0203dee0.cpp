@@ -22,10 +22,10 @@ CScene *func_0203dee0(s32 a0) {
             a = new CCaptureScene();
             break;
         case 3: {
-            s32 b = func_02001154();
-            func_0200113c(1);
+            s32 b = GetCurrentHeap();
+            SetCurrentHeap(1);
             a = new CCommuWirelessScene();
-            func_0200113c(b);
+            SetCurrentHeap(b);
             break;
         }
         case 4:

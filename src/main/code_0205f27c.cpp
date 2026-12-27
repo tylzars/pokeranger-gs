@@ -26,7 +26,7 @@ UnkStruct_020bd3a4 data_020bd3a4;
 void UnkStruct_020bd3a4::func_0205f27c() {}
 
 void UnkStruct_020bd3a4::func_0205f280(s32 a1) {
-    data_020aa2d4->func_v0(this, a1, 0, 0);
+    gBinaryFileLoadManage->Load(this, a1, 0, 0);
 }
 
 struct Unk0205f2b4 *UnkStruct_020bd3a4::func_0205f2b4(s32 a1) {

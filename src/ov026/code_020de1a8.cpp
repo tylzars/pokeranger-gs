@@ -267,10 +267,10 @@ s32 CMultiPlayCaptureInfo::func_ov026_020deb50() {
     s32 v6;
 
     if (mUnk_04->func_02016db0(1, 0) != 0) {
-        v1 = gGameData.func_02001d9c();
-        if (v1->mUnk_0c != 0) {
-            v4 = v1->mUnk_06;
-            v2 = v1->mUnk_04;
+        v1 = gTouchInput.GetTouchPanel();
+        if (v1->mPressed != 0) {
+            v4 = v1->mY;
+            v2 = v1->mX;
             v3 = mUnk_0c;
             v6 = v2 >= v3 && v2 < v3 + mUnk_14 && v4 >= mUnk_10 && v4 < mUnk_10 + mUnk_18;
             if (v6 != 0) {

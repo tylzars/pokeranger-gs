@@ -729,7 +729,7 @@ s32 func_ov002_02119814(struct UnkS32x3 *a0) {
     if (v3 && v1 != 0) {
         v5 = (v4->func_v11());
         v6 = (v3->func_v11());
-        if (func_02003108(v6->mUnk_00 - v5->mUnk_00, v6->mUnk_04 - v5->mUnk_04) <= v2 << 0xc) {
+        if (ComputeApproxLength(v6->mUnk_00 - v5->mUnk_00, v6->mUnk_04 - v5->mUnk_04) <= v2 << 0xc) {
             return 1;
         }
     }
@@ -813,7 +813,7 @@ s32 func_ov002_021199e0(struct Unkov002_02119644 *a0) {
     if (v1) {
         v3 = v1->mUnk_f0.mUnk_04 + v1->mUnk_f0.mUnk_08;
         v1->mUnk_f0.mUnk_04 = 0;
-        v1->mUnk_f0.func_02013e24(v3, 0, func_02003228((s32) ((((s64) v3 << 0xc) / v2)) >> 0xc));
+        v1->mUnk_f0.func_02013e24(v3, 0, AbsValue((s32) ((((s64) v3 << 0xc) / v2)) >> 0xc));
     }
     return 0;
 }
@@ -831,7 +831,7 @@ s32 func_ov002_02119a50(struct Unkov002_02119644 *a0) {
     if (v1) {
         v4 = v1->mUnk_f0.mUnk_04 + v1->mUnk_f0.mUnk_08;
         v5 = v2 - v4;
-        v1->mUnk_f0.func_02013e24(v4, v2, func_02003228((s32) ((((s64) v5 << 0xc) / v3)) >> 0xc));
+        v1->mUnk_f0.func_02013e24(v4, v2, AbsValue((s32) ((((s64) v5 << 0xc) / v3)) >> 0xc));
     }
     return 0;
 }
@@ -1223,7 +1223,7 @@ s32 func_ov002_0211a178(void) {
 }
 
 static inline s32 len(Unk020031ac v) {
-    return func_02003108(v.mUnk_00, v.mUnk_04);
+    return ComputeApproxLength(v.mUnk_00, v.mUnk_04);
 }
 static inline Unk020031ac sub(const Unk020031ac &a, const Unk020031ac &b) {
     Unk020031ac c;
@@ -1395,7 +1395,7 @@ s32 func_ov002_0211a4c0(void) {
     return data_ov002_02129980.func_ov002_02106ca0() == 0;
 }
 
-s32 func_ov002_0211a4e0(s32*a0) {
+s32 func_ov002_0211a4e0(s32 *a0) {
     *(s32 *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + (*a0 << 2) + 0x1830) = 1;
     return 0;
 }
@@ -1706,7 +1706,7 @@ s32 func_ov002_0211ab24(void) {
 s32 data_ov002_0212cfa0;
 
 static inline BOOL func_ov002_0211ad20_inline(CBinaryFileLoadManage *p) {
-    return p->mUnk_668 != p->mUnk_66a;
+    return p->mQueueReadIndex != p->mQueueWriteIndex;
 }
 
 s32 func_ov002_0211ad20(void) {
@@ -1734,10 +1734,10 @@ s32 func_ov002_0211ad20(void) {
         }
         v2->mUnk_148.func_02011524();
         v2->mUnk_148.func_02011558();
-        if (data_020b61b0.func_02022580(0) == 1 && !func_ov002_0211ad20_inline(*&data_020aa2d4)) {
-            v6 = data_020aa2d4;
-            v7 = v6->mUnk_08;
-            v6->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
+        if (data_020b61b0.func_02022580(0) == 1 && !func_ov002_0211ad20_inline(*&gBinaryFileLoadManage)) {
+            v6 = gBinaryFileLoadManage;
+            v7 = v6->mIsAsync;
+            v6->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
             v1->func_ov002_020da1d0();
             data_ov002_0212981c.func_ov002_020ea78c(v2->func_v11());
             data_ov002_02129858.func_ov002_020eb454(v2->func_v11());
@@ -1746,7 +1746,7 @@ s32 func_ov002_0211ad20(void) {
                 v9 = v1->func_v11(-1);
                 v8->func_v10(v9->func_v11());
             }
-            data_020aa2d4->func_02002960(v7, "BinaryFileLoadManage.h", 0x18a, "");
+            gBinaryFileLoadManage->SetAsync(v7, "BinaryFileLoadManage.h", 0x18a, "");
         } else {
             v1->func_ov002_020da258();
             data_ov002_0212cfa0 = 1;
@@ -1985,7 +1985,8 @@ s32 func_ov002_0211b590(void) {
     v1 = 0;
     v2 = 0;
     do {
-        v3 = data_020bd32c.func_0205d9b8((data_020bd37c.func_0205f25c((data_020bd444.func_0205f450(v2))->mUnk_02))->mUnk_2e)
+        v3 = data_020bd32c
+                 .func_0205d9b8((data_020bd37c.func_0205f25c((data_020bd444.func_0205f450(v2))->mUnk_02))->mUnk_2e)
                  ->mUnk_00;
         v2++;
         if (v3 >= 3) {
@@ -2025,7 +2026,8 @@ s32 func_ov002_0211b678(void) {
     v1 = 0;
     v2 = 0;
     do {
-        v3 = data_020bd32c.func_0205d9b8((data_020bd37c.func_0205f25c((data_020bd444.func_0205f450(v2))->mUnk_02))->mUnk_2e)
+        v3 = data_020bd32c
+                 .func_0205d9b8((data_020bd37c.func_0205f25c((data_020bd444.func_0205f450(v2))->mUnk_02))->mUnk_2e)
                  ->mUnk_00;
         v2++;
         if (v3 == 6) {
@@ -2679,7 +2681,7 @@ s32 func_ov002_0211c6cc(s32 *a0) {
     return 0;
 }
 
-s32 func_ov002_0211c6ec(s32*a0) {
+s32 func_ov002_0211c6ec(s32 *a0) {
     struct Unk020031ac start;
     struct Unk020031ac end;
 
@@ -2722,7 +2724,7 @@ s32 func_ov002_0211c7ec(struct Unkov002_02119644 *a0) {
     return 0;
 }
 
-s32 func_ov002_0211c808(s32*a0) {
+s32 func_ov002_0211c808(s32 *a0) {
     struct Unk020031ac start;
     struct Unk020031ac end;
 
@@ -2860,10 +2862,10 @@ void _syscall_debug_message_load(s32 *a0) {
     s32 v2;
 
     v1 = *a0;
-    v2 = func_020aa2d4_inline()->mUnk_08;
-    (data_020aa2d4)->func_02002960(0, "syscallFieldAuthoringEvent.cpp", 0x10f5, __FUNCTION__);
+    v2 = func_020aa2d4_inline()->mIsAsync;
+    (gBinaryFileLoadManage)->SetAsync(0, "syscallFieldAuthoringEvent.cpp", 0x10f5, __FUNCTION__);
     data_020aa770.func_0200910c(v1);
-    (data_020aa2d4)->func_02002960(v2, "syscallFieldAuthoringEvent.cpp", 0x10f9, __FUNCTION__);
+    (gBinaryFileLoadManage)->SetAsync(v2, "syscallFieldAuthoringEvent.cpp", 0x10f9, __FUNCTION__);
     data_020aa770.func_02009200(v1);
 }
 

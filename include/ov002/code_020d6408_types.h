@@ -34,7 +34,7 @@ class CBinaryFileBase {
 public:
     CBinaryFileBase();
     virtual ~CBinaryFileBase();
-    void *func_0200200c(void *a1, s32 a2, s32 a3);
+    void *SetData(void *a1, s32 a2, s32 a3);
     void Release();
 
     /* 04 */ s32 mUnk_04;
@@ -46,8 +46,8 @@ class CBinaryFile : public CBinaryFileBase {
 public:
     CBinaryFile();
     virtual ~CBinaryFile();
-    virtual s32 func_v2();
-    void func_02002150();
+    virtual s32 OnLoad();
+    void Unload();
 
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
@@ -65,7 +65,7 @@ public:
     s32 func_0202272c();
     s32 func_02022740();
     void *func_02022754(s32 a1);
-    virtual s32 func_v2();
+    virtual s32 OnLoad();
 
     /* 18 */ struct Unk02022754B *mUnk_18;
 };
@@ -74,7 +74,7 @@ class CScriptData : public CBinaryFile {
 public:
     CScriptData();
     virtual ~CScriptData();
-    virtual s32 func_v2();
+    virtual s32 OnLoad();
     ScriptBlock *func_02021700();
 };
 
@@ -551,7 +551,7 @@ struct CLargeBmpMapBase : public CDrawable {
     /* 1160 */ s32 mUnk_1160;
     /* 1164 */ s32 mUnk_1164;
     /* 1168 */ s32 mUnk_1168;
-    /* 116c */ struct Unk02003040B *mUnk_116c;
+    /* 116c */ struct AcfHeader *mUnk_116c;
     /* 1170 */ void *mUnk_1170;
     /* 1174 */ s32 mUnk_1174;
     /* 1178 */ s32 mUnk_1178;
@@ -692,7 +692,7 @@ public:
 struct UnkStruct_020f6224 {
     UnkStruct_020f6224() : mUnk_00(0), mUnk_04(0), mUnk_08(0), mUnk_24(NULL) {}
     ~UnkStruct_020f6224() {
-        mUnk_0c.func_02002150();
+        mUnk_0c.Unload();
     }
     void func_ov002_020f6248();
     s32 func_ov002_020f62f8();

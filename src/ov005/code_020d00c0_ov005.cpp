@@ -180,8 +180,8 @@ s32 CCommuAreaChangeScene::FieldInit() {
             for (i = 0; i < 4; i++) {
                 data_ov005_020d13a0.mUnk_c0[i] = func_ov005_020d0f64(data_ov005_020d13a0.mUnk_bc, i);
             }
-            mUnk_20 = data_020aa2d4->mUnk_08;
-            data_020aa2d4->func_02002960(1, "CommuAreaChangeScene.cpp", 0x125, __FUNCTION__);
+            mUnk_20 = gBinaryFileLoadManage->mIsAsync;
+            gBinaryFileLoadManage->SetAsync(1, "CommuAreaChangeScene.cpp", 0x125, __FUNCTION__);
             data_ov005_020d13a0.mUnk_b4 = 0;
             mUnk_14 = 0;
             mUnk_1c = 0;
@@ -231,12 +231,12 @@ s32 CCommuAreaChangeScene::FieldInit() {
                             data_ov005_020d13a0.mUnk_b8 |= 1 << data_ov005_020d13a0.mUnk_b4;
                         }
                         if (data_020b874c.mUnk_20 != 0x18) {
-                            s32 r = func_02003234(10000);
+                            s32 r = RandomBelow(10000);
                             struct UnkU16x2 *g = (struct UnkU16x2 *) data_020bcf5c.func_0204b9a8(e->mUnk_06);
 
                             if (r < g->mUnk_00) {
                                 data_ov005_020d1040[mUnk_18].mUnk_00 = data_ov005_020d13a0.mUnk_b4;
-                                data_ov005_020d1040[mUnk_18].mUnk_04 = func_02003234(g->mUnk_02);
+                                data_ov005_020d1040[mUnk_18].mUnk_04 = RandomBelow(g->mUnk_02);
                                 data_ov005_020d1040[mUnk_18].mUnk_08 = mUnk_14;
                                 mUnk_18++;
                             }
@@ -336,7 +336,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
             party5 = v4->mUnk_01;
             s32 n;
 
-            data_020aa2d4->func_02002960(mUnk_20, "CommuAreaChangeScene.cpp", 0x224, __FUNCTION__);
+            gBinaryFileLoadManage->SetAsync(mUnk_20, "CommuAreaChangeScene.cpp", 0x224, __FUNCTION__);
             MIi_CpuCopyFast(&data_ov005_020d13a0, v4, 0xac);
             n = data_ov005_020d13a0.mUnk_b4;
             for (s32 i = 0; i < n; i++) {

@@ -97,7 +97,7 @@ struct UnkStruct_0200ab40 *UnkStruct_02016094::func_02019348(s32 a1, u32 a2, s32
     if (a2 >= 24) {
         return 0;
     }
-    if (data_020aa2d4->mUnk_08 == 0) {
+    if (gBinaryFileLoadManage->mIsAsync == 0) {
         v1 = &mUnk_27c[a1];
         v2 = &v1->mUnk_3d8[a2];
         if (mUnk_1ec[a2] == 1) {
@@ -412,10 +412,10 @@ void CMenu::func_02019e3c() {
 void CMenuComponent::func_v6() {}
 
 void CMenu::func_02019e94(s32 a1) {
-    CBinaryFileLoadManage *v1 = data_020aa2d4;
+    CBinaryFileLoadManage *v1 = gBinaryFileLoadManage;
 
-    if (v1->mUnk_08 == 0) {
-        v1->func_v0(this, a1, 0, 0);
+    if (v1->mIsAsync == 0) {
+        v1->Load(this, a1, 0, 0);
         struct UnkU32x2 *v2 = (struct UnkU32x2 *) mUnk_00.mUnk_0c;
         if (v2->mUnk_00 != 0x4d444154) {
             struct UnkU32x2 *v3;
@@ -432,7 +432,7 @@ void CMenu::func_02019e94(s32 a1) {
             }
         }
     } else {
-        v1->func_v0(this, a1, 0, 0);
+        v1->Load(this, a1, 0, 0);
         mUnk_18 = 0;
     }
 }

@@ -643,7 +643,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e4f90() {
     s32 v3;
 
     v1 = 1;
-    v2 = gChapterProgress.func_0200148c()->mUnk_06;
+    v2 = gKeyInput.GetPadKey()->mPressed;
     if ((u16) (v2 & 1) != 0) {
         v3 = mUnk_2590;
         if (v3 != 0xe) {
@@ -792,11 +792,11 @@ static inline s32 func_ov026_020e54a8_inl(UnkS32x4 *r, s32 x, s32 y) {
     return 0;
 }
 s32 CMultiPlayTradeScene::func_ov026_020e54a8() {
-    struct CTouchPanel *v1 = gGameData.func_02001d9c();
-    if (mUnk_2504 != 3 && v1->mUnk_0c != 0) {
+    struct CTouchPanel *v1 = gTouchInput.GetTouchPanel();
+    if (mUnk_2504 != 3 && v1->mPressed != 0) {
         s32 i;
-        s32 x = v1->mUnk_04;
-        s32 y = v1->mUnk_06;
+        s32 x = v1->mX;
+        s32 y = v1->mY;
         for (i = 0; i < func_ov026_020d1f34(&mUnk_24b8); i++) {
             if (func_ov026_020e54a8_inl(&mUnk_2508[i], x, y)) {
                 return i;

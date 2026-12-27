@@ -78,7 +78,7 @@ void CEnvEffectMorpthPrimTri::func_v7(void *arg) {
     s32 f = mUnk_f0;
     s32 g = func_02033c38(mUnk_a0->mUnk_20);
     s32 h = func_02033c38(mUnk_a0->mUnk_24);
-    mUnk_28[1] = func_020010ec(i, 4);
+    mUnk_28[1] = AllocMemory(i, 4);
     struct Unk0203d030B *d = a1->mUnk_48->mUnk_10;
     struct CommandListWriter b __attribute__((aligned(4)));
     InitCommandList(&b, mUnk_28[1], i);
@@ -114,12 +114,12 @@ void CEnvEffectMorpthPrimTri::func_v7(void *arg) {
     mUnk_154.mUnk_1c = mUnk_f0;
     mUnk_154.mUnk_10 = func_02033c38(mUnk_a0->mUnk_20);
     mUnk_154.mUnk_14 = func_02033c38(mUnk_a0->mUnk_24);
-    mUnk_154.mUnk_58 = func_020010ec(p, 4);
+    mUnk_154.mUnk_58 = AllocMemory(p, 4);
     mUnk_154.mUnk_44 = a1->mUnk_48;
     s32 k = mUnk_154.mUnk_04 * sizeof(struct Unk0203d030B);
-    mUnk_154.mUnk_4c = (struct Unk0203d030B *) func_020010ec(k, 4);
-    mUnk_154.mUnk_48 = (struct Unk0203d030B *) func_020010ec(k, 4);
-    mUnk_154.mUnk_50 = (struct Unk0203d030B *) func_020010ec(k, 4);
+    mUnk_154.mUnk_4c = (struct Unk0203d030B *) AllocMemory(k, 4);
+    mUnk_154.mUnk_48 = (struct Unk0203d030B *) AllocMemory(k, 4);
+    mUnk_154.mUnk_50 = (struct Unk0203d030B *) AllocMemory(k, 4);
     struct Unk0203d030B *l = ((struct Unk0203d030C *) a1->mUnk_08)->mUnk_10;
     for (s32 j = 0; j < mUnk_154.mUnk_04; j++) {
         mUnk_154.mUnk_4c[j] = l[j];

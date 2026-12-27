@@ -106,7 +106,7 @@ void CFieldTargetObject::func_ov002_020f1a90(CFieldContext *a1) {
             if (v5 && v5->mUnk_04_0 != 0) {
                 Unk020031ac p = *v5->func_v11();
                 sub020f1a(p, this);
-                if (func_02003108(p.mUnk_00, p.mUnk_04) <= 0xc000) {
+                if (ComputeApproxLength(p.mUnk_00, p.mUnk_04) <= 0xc000) {
                     found = 1;
                     break;
                 }
@@ -115,14 +115,14 @@ void CFieldTargetObject::func_ov002_020f1a90(CFieldContext *a1) {
     } else {
         Unk020031ac p = *a1->func_v11(-1)->func_v11();
         sub020f1a(p, this);
-        if (func_02003108(p.mUnk_00, p.mUnk_04) <= 0xc000) {
+        if (ComputeApproxLength(p.mUnk_00, p.mUnk_04) <= 0xc000) {
             found = 1;
         } else {
             CActor *v5 = a1->func_v13(-1)->mUnk_04[0];
             if (v5 && v5->mUnk_04_0 != 0) {
                 Unk020031ac p2 = *v5->func_v11();
                 sub020f1a(p2, this);
-                if (func_02003108(p2.mUnk_00, p2.mUnk_04) <= 0xc000) {
+                if (ComputeApproxLength(p2.mUnk_00, p2.mUnk_04) <= 0xc000) {
                     found = 1;
                 }
             }

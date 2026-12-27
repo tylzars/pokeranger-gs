@@ -95,7 +95,7 @@ static inline BOOL func_ov003_020fb8a8_inline2(UnkStruct_0200ab40 *a0) {
 }
 
 s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, Unkov003_020fb8a8B *a4) {
-    gGameData.func_02001d9c();
+    gTouchInput.GetTouchPanel();
     switch (mUnk_04) {
         case 0:
             if (::func_ov003_020fb8a8_inline(&mUnk_1c) && func_ov003_020fb8a8_inline2(&mUnk_1c)) {
@@ -106,7 +106,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
                 data_020bd31c->func_0205a3a4(2);
                 data_020b4da4.func_0201da34();
                 data_020b4da4.Init(1, 0, 1);
-                data_020aa2d4->func_02002960(1, "CaptureAddBrowserState.cpp", 0xb5, __FUNCTION__);
+                gBinaryFileLoadManage->SetAsync(1, "CaptureAddBrowserState.cpp", 0xb5, __FUNCTION__);
                 DC_StoreAll();
                 mUnk_1c.func_0200ac1c(0, 0, 0x20, 0);
                 mUnk_1c.func_0200aca8(0, 0, 0, 0x20);

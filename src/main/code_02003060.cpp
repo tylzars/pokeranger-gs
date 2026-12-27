@@ -8,7 +8,7 @@
 #include "ov002/code_020f80d0.h"
 #include "fx_mtx44.h"
 
-const s32 data_02096714[256] = {
+const s32 gShuffledBytes[256] = {
     0xad, 0x5b, 0x72, 0x43, 0xf2, 0x15, 0x58, 0x5a, 0xda, 0x82, 0xfe, 0x3a, 0x7b, 0xae, 0x7a, 0x2e, 0xce, 4,    0x98,
     0xd5, 0x6b, 0x19, 0x62, 0x73, 0xcd, 0xc5, 0xe1, 0x83, 0xb2, 0xf9, 5,    0x27, 0xe2, 0xf7, 0x5e, 0xfb, 0xa2, 0xbe,
     0x7e, 0xf6, 0x95, 1,    0x5f, 0x8c, 0x87, 0x49, 0x56, 0xe6, 0x9e, 0x26, 0x29, 0x52, 0xa8, 0xcf, 0x74, 0xb3, 0xfd,
@@ -24,451 +24,458 @@ const s32 data_02096714[256] = {
     0x63, 0xc9, 0x66, 0x8d, 0xb5, 0x54, 0x71, 0x92, 0xe7, 0x3b, 0xd4, 0x32, 0xa3, 0x34, 0x91, 0x1d, 0xff, 0xd7, 0x69,
     6,    0xfc, 3,    0xd2, 0x99, 0x93, 0x68, 0x46, 0x2c};
 
-void *func_02003060(struct Unk02003040B **a0, s32 a1) {
-    struct Unk02003040B *v1;
+void *GetAcfFileData(struct AcfHeader **acf, s32 index) {
+    struct AcfHeader *header;
 
-    v1 = *a0;
-    if (!v1) {
+    header = *acf;
+    if (!header) {
+        return NULL;
+    }
+    return (u8 *) header +
+           (header->mDataOffset + *(s32 *) ((u8 *) header + (index * GetAcfEntrySize(acf) + header->mTableOffset)));
+}
+
+s32 GetAcfFileSize(struct AcfHeader **acf, s32 index) {
+    struct AcfHeader *header;
+
+    header = *acf;
+    if (!header) {
         return 0;
     }
-    return (u8 *) v1 + (v1->mUnk_08 + *(s32 *) ((u8 *) v1 + (a1 * func_02003040(a0) + v1->mUnk_04)));
+    return *(s32 *) (header->mTableOffset + index * GetAcfEntrySize(acf) + ((u8 *) &header->mTableOffset));
 }
 
-s32 func_02003094(struct Unk02003040B **a0, s32 a1) {
-    struct Unk02003040B *v1;
+s32 GetAcfFileCompression(struct AcfHeader **acf, s32 index) {
+    struct AcfHeader *header;
+    s32 hasCompression;
+    s32 result;
 
-    v1 = *a0;
-    if (!v1) {
+    header = *acf;
+    if (header == NULL) {
         return 0;
     }
-    return *(s32 *) (v1->mUnk_04 + a1 * func_02003040(a0) + ((u8 *) &v1->mUnk_04));
-}
-
-s32 func_020030c4(struct Unk02003040B **a0, s32 a1) {
-    struct Unk02003040B *v1;
-    s32 v2;
-    s32 v3;
-
-    v1 = *a0;
-    if (v1 == 0) {
-        return 0;
+    hasCompression = header->mFlags & ACF_COMPRESSION_FLAG;
+    result = (s32) header + (index * GetAcfEntrySize(acf) + header->mTableOffset);
+    if (hasCompression == 0 || (result = *(s32 *) ((u8 *) result + 8)) == 0) {
+        result = 0;
     }
-    v2 = v1->mUnk_10 & 1;
-    v3 = (s32) v1 + (a1 * func_02003040(a0) + v1->mUnk_04);
-    if (v2 == 0 || (v3 = *(s32 *) ((u8 *) v3 + 8)) == 0) {
-        v3 = 0;
+    return result;
+}
+
+s32 ComputeApproxLength(s32 x, s32 y) {
+    long major;
+    s32 temp;
+    s64 minorSquared;
+    s32 ratio;
+
+    major = x;
+    if (major < 0) {
+        major = -major;
     }
-    return v3;
-}
-
-s32 func_02003108(s32 a0, s32 a1) {
-    long v1;
-    s32 v2;
-    s64 v3;
-    s32 v4;
-
-    v1 = a0;
-    if (v1 < 0) {
-        v1 = -v1;
+    temp = major;
+    if (y < 0) {
+        y = -y;
     }
-    v2 = v1;
-    if (a1 < 0) {
-        a1 = -a1;
+    if (temp < y) {
+        major = y;
+        y = temp;
     }
-    if (v2 < a1) {
-        v1 = a1;
-        a1 = v2;
+    minorSquared = (s64) y * y;
+    ratio = (minorSquared / major);
+    return major + (s32) ((((s64) ratio * 0x6dd) + 0x800) >> 12);
+}
+
+s32 DotVectors(struct Unk020031ac *first, struct Unk020031ac *second) {
+    s32 firstX;
+    s32 secondX;
+    s32 firstY;
+    s32 secondY;
+
+    firstX = first->mUnk_00;
+    secondX = second->mUnk_00;
+    firstY = first->mUnk_04;
+    secondY = second->mUnk_04;
+    return FX_Mul(firstX, secondX) + FX_Mul(firstY, secondY);
+}
+
+s32 Unk020031ac::LengthSquared() {
+    struct Unk020031ac *self = this;
+    s32 y;
+    s32 x;
+
+    y = self->mUnk_04;
+    x = self->mUnk_00;
+    return FX_Mul(x, x) + FX_Mul(y, y);
+}
+
+s32 NormalizeVector(struct Unk020031ac *vector) {
+    s32 tableIndex;
+
+    tableIndex = FX_Atan2Idx(vector->mUnk_04, vector->mUnk_00) >> 4 << 1;
+    vector->mUnk_00 = FX_SinCosTable_[tableIndex + 1];
+    vector->mUnk_04 = FX_SinCosTable_[tableIndex];
+    return FX_SinCosTable_[tableIndex];
+}
+
+s32 AbsValue(s32 value) {
+    if (value < 0) {
+        value = -value;
     }
-    v3 = (s64) a1 * a1;
-    v4 = (v3 / v1);
-    return v1 + (s32) ((((s64) v4 * 0x6dd) + 0x800) >> 12);
+    return value;
 }
 
-s32 func_0200316c(struct Unk020031ac *a0, struct Unk020031ac *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 RandomBelow(s32 bound) {
+    u16 limit;
+    u32 value;
+    s32 result;
 
-    v1 = a0->mUnk_00;
-    v2 = a1->mUnk_00;
-    v3 = a0->mUnk_04;
-    v4 = a1->mUnk_04;
-    return FX_Mul(v1, v2) + FX_Mul(v3, v4);
+    value = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
+    gRandContext.mValue = value;
+    limit = bound;
+    result = (u16) (limit != 0 ? (value >> 0x10) * limit >> 0x10 : value >> 0x10);
+    return result;
 }
 
-s32 Unk020031ac::func_020031ac() {
-    struct Unk020031ac *a0 = this;
-    s32 v1;
-    s32 v2;
-
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_00;
-    return FX_Mul(v2, v2) + FX_Mul(v1, v1);
+s32 LookupShuffledByte(s32 index) {
+    return gShuffledBytes[index];
 }
 
-s32 func_020031e4(struct Unk020031ac *a0) {
-    s32 v1;
-
-    v1 = FX_Atan2Idx(a0->mUnk_04, a0->mUnk_00) >> 4 << 1;
-    a0->mUnk_00 = FX_SinCosTable_[v1 + 1];
-    a0->mUnk_04 = FX_SinCosTable_[v1];
-    return FX_SinCosTable_[v1];
-}
-
-s32 func_02003228(s32 a0) {
-    if (a0 < 0) {
-        a0 = -a0;
-    }
-    return a0;
-}
-
-s32 func_02003234(s32 a0) {
-    u16 v1;
-    u32 v2;
-    s32 v3;
-
-    v2 = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
-    gRandContext.mValue = v2;
-    v1 = a0;
-    v3 = (u16) (v1 != 0 ? (v2 >> 0x10) * v1 >> 0x10 : v2 >> 0x10);
-    return v3;
-}
-
-s32 func_0200326c(s32 a0) {
-    return data_02096714[a0];
-}
-
-s32 func_0200327c(Vec3 *a0, struct UnkS32x4 *a1, struct Unk020031ac *a2, struct UnkS32x4 *a3) {
-    s32 dx = 0;
-    s32 dy = 0;
-    s32 left = a1->mUnk_00;
-    s32 x = a0->x;
+s32 CollideCircleRect(Vec3 *circle, struct UnkS32x4 *rect, struct Unk020031ac *outPosition,
+                      struct UnkS32x4 *outNormal) {
+    s32 weightX = 0;
+    s32 weightY = 0;
+    s32 left = rect->mUnk_00;
+    s32 x = circle->x;
     s32 top;
     s32 y;
 
     if (x < left) {
-        s32 d = x - left;
-        if (-d > a0->z) {
-            return 0;
+        s32 leftDelta = x - left;
+        if (-leftDelta > circle->z) {
+            return FALSE;
         }
-        dx = MUL_FIXED12_ROUNDED(d, d);
+        weightX = MUL_FIXED12_ROUNDED(leftDelta, leftDelta);
     } else {
-        s32 right = left + a1->mUnk_08;
+        s32 right = left + rect->mUnk_08;
         if (x > right) {
-            s32 d = x - right;
-            if (d > a0->z) {
-                return 0;
+            s32 rightDelta = x - right;
+            if (rightDelta > circle->z) {
+                return FALSE;
             }
-            dx = MUL_FIXED12_ROUNDED(d, d);
+            weightX = MUL_FIXED12_ROUNDED(rightDelta, rightDelta);
         }
     }
-    top = a1->mUnk_04;
-    y = a0->y;
+    top = rect->mUnk_04;
+    y = circle->y;
     if (y < top) {
-        s32 d = y - top;
-        if (-d > a0->z) {
-            return 0;
+        s32 topDelta = y - top;
+        if (-topDelta > circle->z) {
+            return FALSE;
         }
-        dy = MUL_FIXED12_ROUNDED(d, d);
+        weightY = MUL_FIXED12_ROUNDED(topDelta, topDelta);
     } else {
-        s32 bottom = top + a1->mUnk_0c;
+        s32 bottom = top + rect->mUnk_0c;
         if (y > bottom) {
-            s32 d = y - bottom;
-            if (d > a0->z) {
-                return 0;
+            s32 bottomDelta = y - bottom;
+            if (bottomDelta > circle->z) {
+                return FALSE;
             }
-            dy = MUL_FIXED12_ROUNDED(d, d);
+            weightY = MUL_FIXED12_ROUNDED(bottomDelta, bottomDelta);
         }
     }
-    s32 r = a0->z;
-    if (dx + dy > MUL_FIXED12_ROUNDED(r, r)) {
-        return 0;
+    s32 radius = circle->z;
+    if (weightX + weightY > MUL_FIXED12_ROUNDED(radius, radius)) {
+        return FALSE;
     }
-    if (a2 || a3) {
-        s32 nx;
-        s32 ny;
-        if (dx == 0 && dy == 0) {
-            if (x <= left + (a1->mUnk_08 >> 1)) {
-                dy = x - left;
+    if (outPosition || outNormal) {
+        s32 normalX;
+        s32 normalY;
+        if (weightX == 0 && weightY == 0) {
+            if (x <= left + (rect->mUnk_08 >> 1)) {
+                weightY = x - left;
             } else {
-                dy = left + a1->mUnk_08 - x;
+                weightY = left + rect->mUnk_08 - x;
             }
-            if (y <= top + (a1->mUnk_0c >> 1)) {
-                dx = y - top;
+            if (y <= top + (rect->mUnk_0c >> 1)) {
+                weightX = y - top;
             } else {
-                dx = top + a1->mUnk_0c - y;
+                weightX = top + rect->mUnk_0c - y;
             }
         }
-        if (dx >= dy) {
-            if (x < left + (a1->mUnk_08 >> 1)) {
-                x = left - r;
-                nx = -0x1000;
+        if (weightX >= weightY) {
+            if (x < left + (rect->mUnk_08 >> 1)) {
+                x = left - radius;
+                normalX = -0x1000;
             } else {
-                nx = 0x1000;
-                x = r + (left + a1->mUnk_08);
+                normalX = 0x1000;
+                x = radius + (left + rect->mUnk_08);
             }
-            ny = 0;
-        } else if (dx < dy) {
-            if (y < top + (a1->mUnk_0c >> 1)) {
-                y = top - r;
-                ny = -0x1000;
+            normalY = 0;
+        } else if (weightX < weightY) {
+            if (y < top + (rect->mUnk_0c >> 1)) {
+                y = top - radius;
+                normalY = -0x1000;
             } else {
-                y = r + (top + a1->mUnk_0c);
-                ny = 0x1000;
+                y = radius + (top + rect->mUnk_0c);
+                normalY = 0x1000;
             }
-            nx = 0;
+            normalX = 0;
         } else {
-            if (x < left + (a1->mUnk_08 >> 1)) {
-                x = left - r;
-                nx = -0xb50;
+            if (x < left + (rect->mUnk_08 >> 1)) {
+                x = left - radius;
+                normalX = -0xb50;
             } else {
-                nx = 0xb50;
-                x = r + (left + a1->mUnk_08);
+                normalX = 0xb50;
+                x = radius + (left + rect->mUnk_08);
             }
-            if (y < top + (a1->mUnk_0c >> 1)) {
-                y = top - r;
-                ny = -0xb50;
+            if (y < top + (rect->mUnk_0c >> 1)) {
+                y = top - radius;
+                normalY = -0xb50;
             } else {
-                y = r + (top + a1->mUnk_0c);
-                ny = 0xb50;
+                y = radius + (top + rect->mUnk_0c);
+                normalY = 0xb50;
             }
         }
-        if (a2) {
-            a2->mUnk_00 = x;
-            a2->mUnk_04 = y;
+        if (outPosition) {
+            outPosition->mUnk_00 = x;
+            outPosition->mUnk_04 = y;
         }
-        if (a3) {
-            a3->mUnk_00 = nx;
-            a3->mUnk_04 = ny;
+        if (outNormal) {
+            outNormal->mUnk_00 = normalX;
+            outNormal->mUnk_04 = normalY;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-s32 func_020034b0(struct UnkS32x3 *a0, struct UnkS32x4 *a1, struct Unk020031ac *a2, struct Unk020031ac *a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s64 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 t5;
+s32 CollideCircleEllipse(struct UnkS32x3 *circle, struct UnkS32x4 *rect, struct Unk020031ac *outPosition,
+                         struct Unk020031ac *outNormal) {
+    s32 offsetX;
+    s32 offsetY;
+    s32 angleIndex;
+    s32 width;
+    s32 height;
+    s32 halfWidth;
+    s32 cosine;
+    s32 halfHeight;
+    s32 sine;
+    s64 scaledSine;
+    s32 edgeX;
+    s32 edgeY;
+    s32 distance;
+    s32 radius;
+    s32 reach;
+    s32 savedRadius;
+    s32 sign;
+    s32 signCopy;
+    s32 normalX;
+    s32 normalY;
+    s32 radiusX;
+    s32 radiusY;
+    s32 edgeDistance;
 
-    v1 = a0->mUnk_00 - (a1->mUnk_00 + (a1->mUnk_08 >> 1));
-    v2 = a0->mUnk_04 - (a1->mUnk_04 + (a1->mUnk_0c >> 1));
-    v3 = FX_Atan2Idx(v2, v1) >> 4 << 1;
-    v4 = a1->mUnk_08;
-    v5 = a1->mUnk_0c;
-    v6 = v4 / 2;
-    v7 = FX_SinCosTable_[v3 + 1];
-    v8 = v5 / 2;
-    v9 = FX_SinCosTable_[v3];
-    v10 = (s64) v8 * v9;
-    v11 = (((s64) v6 * v7 + 0x800) >> 12);
-    v12 = (v10 + 0x800) >> 12;
-    v13 = func_02003108(v1, v2);
-    t5 = func_02003108(v11, v12);
-    v15 = t5 + (v14 = a0->mUnk_08);
-    v16 = v14;
-    if (v13 <= v15) {
-        if (a2 || a3) {
-            v17 = v13 >> 0x1f;
-            v18 = v17;
-            v19 = (((s64) v1 * 0x1000) / v13);
-            v20 = (((s64) v2 * 0x1000) / v13);
-            if (a2) {
-                v21 = v16;
-                a2->mUnk_00 = v11 + (a1->mUnk_00 + (a1->mUnk_08 >> 1)) + FX_Mul(v21, v19);
-                v22 = a0->mUnk_08;
-                a2->mUnk_04 = v12 + (a1->mUnk_04 + (a1->mUnk_0c >> 1)) + FX_Mul(v22, v20);
+    offsetX = circle->mUnk_00 - (rect->mUnk_00 + (rect->mUnk_08 >> 1));
+    offsetY = circle->mUnk_04 - (rect->mUnk_04 + (rect->mUnk_0c >> 1));
+    angleIndex = FX_Atan2Idx(offsetY, offsetX) >> 4 << 1;
+    width = rect->mUnk_08;
+    height = rect->mUnk_0c;
+    halfWidth = width / 2;
+    cosine = FX_SinCosTable_[angleIndex + 1];
+    halfHeight = height / 2;
+    sine = FX_SinCosTable_[angleIndex];
+    scaledSine = (s64) halfHeight * sine;
+    edgeX = (((s64) halfWidth * cosine + 0x800) >> 12);
+    edgeY = (scaledSine + 0x800) >> 12;
+    distance = ComputeApproxLength(offsetX, offsetY);
+    edgeDistance = ComputeApproxLength(edgeX, edgeY);
+    reach = edgeDistance + (radius = circle->mUnk_08);
+    savedRadius = radius;
+    if (distance <= reach) {
+        if (outPosition || outNormal) {
+            sign = distance >> 0x1f;
+            signCopy = sign;
+            normalX = (((s64) offsetX * 0x1000) / distance);
+            normalY = (((s64) offsetY * 0x1000) / distance);
+            if (outPosition) {
+                radiusX = savedRadius;
+                outPosition->mUnk_00 = edgeX + (rect->mUnk_00 + (rect->mUnk_08 >> 1)) + FX_Mul(radiusX, normalX);
+                radiusY = circle->mUnk_08;
+                outPosition->mUnk_04 = edgeY + (rect->mUnk_04 + (rect->mUnk_0c >> 1)) + FX_Mul(radiusY, normalY);
             }
-            if (a3) {
-                a3->mUnk_00 = v19;
-                a3->mUnk_04 = v20;
+            if (outNormal) {
+                outNormal->mUnk_00 = normalX;
+                outNormal->mUnk_04 = normalY;
             }
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02003908(Vec3 *a0, struct UnkS32x3 a1, struct Unk020031ac *a2, struct Unk020031ac *a3);
+s32 CollideCircles(Vec3 *circle, struct UnkS32x3 other, struct Unk020031ac *outPosition, struct Unk020031ac *outNormal);
 
-s32 func_02003670(Vec3 *a0, struct UnkS32x4 *a1, struct Unk020031ac *a2, struct UnkS32x4 *a3) {
-    if (func_02003228(a1->mUnk_08 - a1->mUnk_0c) < 0x2000) {
-        struct UnkS32x3 v1 = {a1->mUnk_00 + (a1->mUnk_08 >> 1), a1->mUnk_04 + (a1->mUnk_0c >> 1),
-                              a1->mUnk_08 >= a1->mUnk_0c ? a1->mUnk_08 / 2 : a1->mUnk_0c / 2};
+s32 CollideCircleCapsule(Vec3 *circle, struct UnkS32x4 *rect, struct Unk020031ac *outPosition,
+                         struct UnkS32x4 *outNormal) {
+    if (AbsValue(rect->mUnk_08 - rect->mUnk_0c) < 0x2000) {
+        struct UnkS32x3 round = {rect->mUnk_00 + (rect->mUnk_08 >> 1), rect->mUnk_04 + (rect->mUnk_0c >> 1),
+                                 rect->mUnk_08 >= rect->mUnk_0c ? rect->mUnk_08 / 2 : rect->mUnk_0c / 2};
 
-        return func_02003908(a0, v1, a2, (struct Unk020031ac *) a3);
+        return CollideCircles(circle, round, outPosition, (struct Unk020031ac *) outNormal);
     }
-    if (a1->mUnk_08 > a1->mUnk_0c) {
-        s32 v3 = (a1->mUnk_08 - a1->mUnk_0c) / 2;
-        s32 v2 = a1->mUnk_00 + (a1->mUnk_08 >> 1);
-        s32 v4 = v2 - v3;
-        s32 v5 = v2 + v3;
-        if (a0->x < v4) {
-            struct UnkS32x3 v6;
+    if (rect->mUnk_08 > rect->mUnk_0c) {
+        s32 halfSpanX = (rect->mUnk_08 - rect->mUnk_0c) / 2;
+        s32 centerX = rect->mUnk_00 + (rect->mUnk_08 >> 1);
+        s32 leftX = centerX - halfSpanX;
+        s32 rightX = centerX + halfSpanX;
+        if (circle->x < leftX) {
+            struct UnkS32x3 leftCap;
 
-            v6.mUnk_04 = a1->mUnk_04 + (a1->mUnk_0c >> 1);
-            v6.mUnk_00 = v4;
-            v6.mUnk_08 = a1->mUnk_0c / 2;
-            return func_02003908(a0, v6, a2, (struct Unk020031ac *) a3);
+            leftCap.mUnk_04 = rect->mUnk_04 + (rect->mUnk_0c >> 1);
+            leftCap.mUnk_00 = leftX;
+            leftCap.mUnk_08 = rect->mUnk_0c / 2;
+            return CollideCircles(circle, leftCap, outPosition, (struct Unk020031ac *) outNormal);
         }
-        if (a0->x > v5) {
-            struct UnkS32x3 v7;
+        if (circle->x > rightX) {
+            struct UnkS32x3 rightCap;
 
-            v7.mUnk_04 = a1->mUnk_04 + (a1->mUnk_0c >> 1);
-            v7.mUnk_00 = v5;
-            v7.mUnk_08 = a1->mUnk_0c / 2;
-            return func_02003908(a0, v7, a2, (struct Unk020031ac *) a3);
+            rightCap.mUnk_04 = rect->mUnk_04 + (rect->mUnk_0c >> 1);
+            rightCap.mUnk_00 = rightX;
+            rightCap.mUnk_08 = rect->mUnk_0c / 2;
+            return CollideCircles(circle, rightCap, outPosition, (struct Unk020031ac *) outNormal);
         }
-        return func_0200327c(a0, a1, a2, a3);
+        return CollideCircleRect(circle, rect, outPosition, outNormal);
     } else {
-        s32 v9 = (a1->mUnk_0c - a1->mUnk_08) / 2;
-        s32 v8 = a1->mUnk_04 + (a1->mUnk_0c >> 1);
-        s32 v10 = v8 - v9;
-        s32 v11 = v8 + v9;
-        if (a0->y < v10) {
-            struct UnkS32x3 v12;
+        s32 halfSpanY = (rect->mUnk_0c - rect->mUnk_08) / 2;
+        s32 centerY = rect->mUnk_04 + (rect->mUnk_0c >> 1);
+        s32 topY = centerY - halfSpanY;
+        s32 bottomY = centerY + halfSpanY;
+        if (circle->y < topY) {
+            struct UnkS32x3 topCap;
 
-            v12.mUnk_00 = a1->mUnk_00 + (a1->mUnk_08 >> 1);
-            v12.mUnk_04 = v10;
-            v12.mUnk_08 = a1->mUnk_08 / 2;
-            return func_02003908(a0, v12, a2, (struct Unk020031ac *) a3);
+            topCap.mUnk_00 = rect->mUnk_00 + (rect->mUnk_08 >> 1);
+            topCap.mUnk_04 = topY;
+            topCap.mUnk_08 = rect->mUnk_08 / 2;
+            return CollideCircles(circle, topCap, outPosition, (struct Unk020031ac *) outNormal);
         }
-        if (a0->y > v11) {
-            struct UnkS32x3 v13;
+        if (circle->y > bottomY) {
+            struct UnkS32x3 bottomCap;
 
-            v13.mUnk_00 = a1->mUnk_00 + (a1->mUnk_08 >> 1);
-            v13.mUnk_04 = v11;
-            v13.mUnk_08 = a1->mUnk_08 / 2;
-            return func_02003908(a0, v13, a2, (struct Unk020031ac *) a3);
+            bottomCap.mUnk_00 = rect->mUnk_00 + (rect->mUnk_08 >> 1);
+            bottomCap.mUnk_04 = bottomY;
+            bottomCap.mUnk_08 = rect->mUnk_08 / 2;
+            return CollideCircles(circle, bottomCap, outPosition, (struct Unk020031ac *) outNormal);
         }
-        return func_0200327c(a0, a1, a2, a3);
+        return CollideCircleRect(circle, rect, outPosition, outNormal);
     }
 }
 
-s32 func_02003880(struct UnkS32x4 *a0, struct UnkS32x4 *a1) {
-    s32 x0 = a0->mUnk_00 < a1->mUnk_00 ? a0->mUnk_00 : a1->mUnk_00;
-    s32 x1 =
-        a0->mUnk_00 + a0->mUnk_08 > a1->mUnk_00 + a1->mUnk_08 ? a0->mUnk_00 + a0->mUnk_08 : a1->mUnk_00 + a1->mUnk_08;
-    s32 y0 = a0->mUnk_04 < a1->mUnk_04 ? a0->mUnk_04 : a1->mUnk_04;
-    s32 y1 =
-        a0->mUnk_04 + a0->mUnk_0c > a1->mUnk_04 + a1->mUnk_0c ? a0->mUnk_04 + a0->mUnk_0c : a1->mUnk_04 + a1->mUnk_0c;
-    if (x1 - x0 < a0->mUnk_08 + a1->mUnk_08 && y1 - y0 < a0->mUnk_0c + a1->mUnk_0c) {
-        return 1;
+s32 DoRectsOverlap(struct UnkS32x4 *rectA, struct UnkS32x4 *rectB) {
+    s32 left = rectA->mUnk_00 < rectB->mUnk_00 ? rectA->mUnk_00 : rectB->mUnk_00;
+    s32 right = rectA->mUnk_00 + rectA->mUnk_08 > rectB->mUnk_00 + rectB->mUnk_08 ? rectA->mUnk_00 + rectA->mUnk_08
+                                                                                  : rectB->mUnk_00 + rectB->mUnk_08;
+    s32 top = rectA->mUnk_04 < rectB->mUnk_04 ? rectA->mUnk_04 : rectB->mUnk_04;
+    s32 bottom = rectA->mUnk_04 + rectA->mUnk_0c > rectB->mUnk_04 + rectB->mUnk_0c ? rectA->mUnk_04 + rectA->mUnk_0c
+                                                                                   : rectB->mUnk_04 + rectB->mUnk_0c;
+    if (right - left < rectA->mUnk_08 + rectB->mUnk_08 && bottom - top < rectA->mUnk_0c + rectB->mUnk_0c) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 func_02003908_inline(struct Unk020031ac a0) {
-    return func_02003108(a0.mUnk_00, a0.mUnk_04);
+static inline s32 CollideCircles_inline(struct Unk020031ac a0) {
+    return ComputeApproxLength(a0.mUnk_00, a0.mUnk_04);
 }
 
 static inline s32 func_02003908_len(struct Unk020031ac v) {
-    return func_02003108(v.mUnk_00, v.mUnk_04);
+    return ComputeApproxLength(v.mUnk_00, v.mUnk_04);
 }
 
 static inline s32 func_02003908_div(s32 a, s32 b) {
     return ((s64) a << 0xc) / b;
 }
 
-s32 func_02003908(Vec3 *a0, struct UnkS32x3 a1, struct Unk020031ac *a2, struct Unk020031ac *a3) {
-    struct Unk020031ac v;
-    s32 len;
-    s32 r;
-    s32 y = a1.mUnk_04;
-    v.mUnk_04 = a0->y - y;
-    v.mUnk_00 = a0->x - a1.mUnk_00;
-    len = func_02003908_len(v);
-    r = a0->z + a1.mUnk_08;
-    if (len < r) {
-        if (len != 0) {
-            if (a2) {
-                a2->mUnk_00 = a1.mUnk_00 + func_02003908_div(FX_Mul(v.mUnk_00, r), len);
-                a2->mUnk_04 = y + func_02003908_div(FX_Mul(v.mUnk_04, r), len);
+s32 CollideCircles(Vec3 *circle, struct UnkS32x3 other, struct Unk020031ac *outPosition,
+                   struct Unk020031ac *outNormal) {
+    struct Unk020031ac offset;
+    s32 length;
+    s32 reach;
+    s32 y = other.mUnk_04;
+    offset.mUnk_04 = circle->y - y;
+    offset.mUnk_00 = circle->x - other.mUnk_00;
+    length = func_02003908_len(offset);
+    reach = circle->z + other.mUnk_08;
+    if (length < reach) {
+        if (length != 0) {
+            if (outPosition) {
+                outPosition->mUnk_00 = other.mUnk_00 + func_02003908_div(FX_Mul(offset.mUnk_00, reach), length);
+                outPosition->mUnk_04 = y + func_02003908_div(FX_Mul(offset.mUnk_04, reach), length);
             }
-            if (a3) {
-                a3->mUnk_00 = func_02003908_div(v.mUnk_00, len);
-                a3->mUnk_04 = func_02003908_div(v.mUnk_04, len);
+            if (outNormal) {
+                outNormal->mUnk_00 = func_02003908_div(offset.mUnk_00, length);
+                outNormal->mUnk_04 = func_02003908_div(offset.mUnk_04, length);
             }
         } else {
-            if (a2) {
-                a2->mUnk_00 = a1.mUnk_00;
-                a2->mUnk_04 = y;
+            if (outPosition) {
+                outPosition->mUnk_00 = other.mUnk_00;
+                outPosition->mUnk_04 = y;
             }
-            if (a3) {
-                a3->mUnk_00 = 0;
-                a3->mUnk_04 = 0;
+            if (outNormal) {
+                outNormal->mUnk_00 = 0;
+                outNormal->mUnk_04 = 0;
             }
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_02003a90(struct Unk020031ac *a0, struct UnkS32x4 *a1, struct Vec3 *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
+void ComputeNearestPointOnSegment(struct Unk020031ac *outPoint, struct UnkS32x4 *segment, struct Vec3 *point) {
+    s32 startX;
+    s32 endX;
+    s32 startY;
+    s32 segmentX;
+    s32 segmentY;
+    s32 pointX;
+    s32 pointY;
+    s32 dot;
+    s32 lengthSquared;
+    s32 ratio;
 
-    v1 = a1->mUnk_00;
-    v2 = a1->mUnk_08;
-    v3 = a1->mUnk_04;
-    v4 = v2 - v1;
-    v5 = a1->mUnk_0c - v3;
-    v6 = a2->x - v1;
-    v7 = a2->y - v3;
-    v8 = FX_Mul(v4, v6) + FX_Mul(v5, v7);
-    if ((0) >= ((s64) v8)) {
-        a0->mUnk_00 = v1;
-        a0->mUnk_04 = a1->mUnk_04;
+    startX = segment->mUnk_00;
+    endX = segment->mUnk_08;
+    startY = segment->mUnk_04;
+    segmentX = endX - startX;
+    segmentY = segment->mUnk_0c - startY;
+    pointX = point->x - startX;
+    pointY = point->y - startY;
+    dot = FX_Mul(segmentX, pointX) + FX_Mul(segmentY, pointY);
+    if ((0) >= ((s64) dot)) {
+        outPoint->mUnk_00 = startX;
+        outPoint->mUnk_04 = segment->mUnk_04;
         return;
     }
-    v9 = FX_Mul(v4, v4) + FX_Mul(v5, v5);
-    if (v9 < ((s64) v8)) {
-        a0->mUnk_00 = v2;
-        a0->mUnk_04 = a1->mUnk_0c;
+    lengthSquared = FX_Mul(segmentX, segmentX) + FX_Mul(segmentY, segmentY);
+    if (lengthSquared < ((s64) dot)) {
+        outPoint->mUnk_00 = endX;
+        outPoint->mUnk_04 = segment->mUnk_0c;
         return;
     }
-    v10 = (((s64) v8 << 0xc) / v9);
-    a0->mUnk_00 = v1 + FX_Mul(v4, v10);
-    a0->mUnk_04 = a1->mUnk_04 + FX_Mul(v5, v10);
+    ratio = (((s64) dot << 0xc) / lengthSquared);
+    outPoint->mUnk_00 = startX + FX_Mul(segmentX, ratio);
+    outPoint->mUnk_04 = segment->mUnk_04 + FX_Mul(segmentY, ratio);
 }
 
-s32 func_02003be4(void *a0, struct UnkS32x3 *a1) {
-    Unk020031ac sp0;
+// The squared-distance test adds dx * dy and dy * dy.
+s32 DoesCircleOverlapSegment(void *segment, struct UnkS32x3 *circle) {
+    Unk020031ac nearest;
 
-    func_02003a90(&sp0, (struct UnkS32x4 *) a0, (struct Vec3 *) a1);
-    s32 dx = a1->mUnk_00 - sp0.mUnk_00;
-    s32 dy = a1->mUnk_04 - sp0.mUnk_04;
-    if (a1->mUnk_08 < func_02003228(dx) || a1->mUnk_08 < func_02003228(dy) ||
-        MUL_FIXED12_ROUNDED(a1->mUnk_08, a1->mUnk_08) < MUL_FIXED12_ROUNDED(dx, dy) + MUL_FIXED12_ROUNDED(dy, dy)) {
-        return 0;
+    ComputeNearestPointOnSegment(&nearest, (struct UnkS32x4 *) segment, (struct Vec3 *) circle);
+    s32 deltaX = circle->mUnk_00 - nearest.mUnk_00;
+    s32 deltaY = circle->mUnk_04 - nearest.mUnk_04;
+    if (circle->mUnk_08 < AbsValue(deltaX) || circle->mUnk_08 < AbsValue(deltaY) ||
+        MUL_FIXED12_ROUNDED(circle->mUnk_08, circle->mUnk_08) <
+            MUL_FIXED12_ROUNDED(deltaX, deltaY) + MUL_FIXED12_ROUNDED(deltaY, deltaY)) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }

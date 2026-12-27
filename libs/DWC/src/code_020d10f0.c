@@ -17,7 +17,7 @@ void CreateShareCommandTable(s32 context) {
     CreateCommandTable(gShareCommands, 2, context);
 }
 
-void *func_020010ec(s32 a0, s32 a1);
+void *AllocMemory(s32 a0, s32 a1);
 
 void CreatePlayerTable(void) {
     s32 i;
@@ -25,7 +25,7 @@ void CreatePlayerTable(void) {
     if (gPlayerTable != 0) {
         return;
     }
-    gPlayerTable = func_020010ec(sizeof(struct PlayerTable), 4);
+    gPlayerTable = AllocMemory(sizeof(struct PlayerTable), 4);
     MI_CpuFill8(gPlayerTable, 0, sizeof(struct PlayerTable));
     for (i = 0; i < 8; i++) {
         gPlayerTable->mPlayerData[i] = &gPlayerTable->mPlayers[i].mData;

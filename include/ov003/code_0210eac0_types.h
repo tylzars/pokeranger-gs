@@ -25,4 +25,3 @@ struct Unk02001fa4_5 {
     /* 68 */ s32 mUnk_68;
     /* 6c */ u8 pad_6c[0x74];
 };
-

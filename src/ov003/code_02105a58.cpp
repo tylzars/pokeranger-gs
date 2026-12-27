@@ -188,9 +188,9 @@ void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
                 if (mUnk_1c < 10) {
                     mUnk_1c++;
                 } else {
-                    CTouchPanel *v8 = gGameData.func_02001d9c();
-                    CPadKey *v7 = &gChapterProgress.mUnk_00;
-                    if (v8->mUnk_0c == 0 && (u16) (v7->mUnk_06 & 1) == 0) {
+                    CTouchPanel *v8 = gTouchInput.GetTouchPanel();
+                    CPadKey *v7 = &gKeyInput.mPad;
+                    if (v8->mPressed == 0 && (u16) (v7->mPressed & 1) == 0) {
                         break;
                     }
                     CCapturePlayer *v2 = func_ov003_02105c30_inline();
@@ -251,9 +251,9 @@ void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
             break;
         case 7:
             if (data_020b61b0.func_02022664(0) == 0) {
-                s32 v3 = (*(CBinaryFileLoadManage **) &data_020aa2d4)->mUnk_08;
-                (*(CBinaryFileLoadManage **) &data_020aa2d4)
-                    ->func_02002960(0, "SkyCaptureState.cpp", 0x13e, __FUNCTION__);
+                s32 v3 = (*(CBinaryFileLoadManage **) &gBinaryFileLoadManage)->mIsAsync;
+                (*(CBinaryFileLoadManage **) &gBinaryFileLoadManage)
+                    ->SetAsync(0, "SkyCaptureState.cpp", 0x13e, __FUNCTION__);
                 CSkyUpper *v9 = &a1->mUnk_df4;
                 if (a1->mUnk_2250 == 0) {
                     v9->func_ov003_02112be4(1);
@@ -262,7 +262,7 @@ void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
                 } else {
                     v9->func_ov003_02112be4(2);
                 }
-                (data_020aa2d4)->func_02002960(v3, "SkyCaptureState.cpp", 0x14f, __FUNCTION__);
+                (gBinaryFileLoadManage)->SetAsync(v3, "SkyCaptureState.cpp", 0x14f, __FUNCTION__);
                 a1->mUnk_1fd0.func_ov003_0210576c("gameover");
                 a1->mUnk_e44 = 4;
             }

@@ -62,7 +62,7 @@ void CFieldTargetObjectDropItem::func_v49(CFieldContext *a1, s32 a2) {
             if (v5 && v5->mUnk_04_0 != 0) {
                 Unk020031ac p = *v5->func_v11();
                 sub020f1a(p, this);
-                if (func_02003108(p.mUnk_00, p.mUnk_04) <= 0xc000) {
+                if (ComputeApproxLength(p.mUnk_00, p.mUnk_04) <= 0xc000) {
                     found = 1;
                     break;
                 }
@@ -71,14 +71,14 @@ void CFieldTargetObjectDropItem::func_v49(CFieldContext *a1, s32 a2) {
     } else {
         Unk020031ac p = *p1->func_v11(-1)->func_v11();
         sub020f1a(p, this);
-        if (func_02003108(p.mUnk_00, p.mUnk_04) <= 0xc000) {
+        if (ComputeApproxLength(p.mUnk_00, p.mUnk_04) <= 0xc000) {
             found = 1;
         } else {
             CActor *v5 = p1->func_v13(-1)->mUnk_04[0];
             if (v5 && v5->mUnk_04_0 != 0) {
                 Unk020031ac p2 = *v5->func_v11();
                 sub020f1a(p2, this);
-                if (func_02003108(p2.mUnk_00, p2.mUnk_04) <= 0xc000) {
+                if (ComputeApproxLength(p2.mUnk_00, p2.mUnk_04) <= 0xc000) {
                     found = 1;
                 }
             }
@@ -122,7 +122,7 @@ s32 CFieldTargetObjectDropItem::func_v33(s32 a1) {
         v4 = v2;
         v5 = v4->func_v11(-1);
         v6 = v5->func_v11();
-        if (func_02003108(v6->mUnk_00 - v3->mUnk_00, v6->mUnk_04 - v3->mUnk_04) < 0xc000 &&
+        if (ComputeApproxLength(v6->mUnk_00 - v3->mUnk_00, v6->mUnk_04 - v3->mUnk_04) < 0xc000 &&
             (v7 = (s32) data_020b99f8) != 0) {
             func_02044134(v7, mUnk_924, -1);
         }

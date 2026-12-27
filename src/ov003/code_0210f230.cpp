@@ -95,7 +95,7 @@ void CSkyEnvEffect::func_ov003_0210f248() {
         if (v1->mUnk_2250 != 0 && !func_ov003_0210f248_flag(v1)) {
             return;
         }
-        if (func_02003228(pos.mUnk_00) - 0x20000 > v14) {
+        if (AbsValue(pos.mUnk_00) - 0x20000 > v14) {
             mUnk_1f0 = mUnk_1f0 | 0x80000000;
             return;
         }

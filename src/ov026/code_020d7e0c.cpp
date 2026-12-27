@@ -323,14 +323,14 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d8844() {
     CPadKey *v2;
 
     v1 = 1;
-    v2 = gChapterProgress.func_0200148c();
-    if ((u16) (v2->mUnk_06 & 1)) {
+    v2 = gKeyInput.GetPadKey();
+    if ((u16) (v2->mPressed & 1)) {
         if (mUnk_251c != 9) {
             func_ov026_020da380(mUnk_251c);
         }
-    } else if ((u16) (v2->mUnk_06 & 2)) {
+    } else if ((u16) (v2->mPressed & 2)) {
         func_ov026_020d8c58(6);
-    } else if ((u16) (v2->mUnk_06 & 0x40) || (u16) (v2->mUnk_0a & 0x40)) {
+    } else if ((u16) (v2->mPressed & 0x40) || (u16) (v2->mRepeat & 0x40)) {
         if (mUnk_2434 == 4) {
             if (mUnk_251c != 9) {
                 mUnk_10.func_02016d6c(0, 8, 0);
@@ -350,7 +350,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d8844() {
         } else {
             v1 = 0;
         }
-    } else if ((u16) (v2->mUnk_06 & 0x80) || (u16) (v2->mUnk_0a & 0x80)) {
+    } else if ((u16) (v2->mPressed & 0x80) || (u16) (v2->mRepeat & 0x80)) {
         if (mUnk_2434 == 4) {
             if (mUnk_251c == 9) {
                 func_ov026_020d9500(0, 1, 0);
@@ -375,7 +375,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d8844() {
         } else {
             v1 = 0;
         }
-    } else if ((u16) (v2->mUnk_06 & 0x20)) {
+    } else if ((u16) (v2->mPressed & 0x20)) {
         if (mUnk_251c == 9) {
             if (mUnk_2434 != 4) {
                 func_ov026_020da188(mUnk_2434 * 2 + 1, v1);
@@ -392,7 +392,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d8844() {
         } else {
             v1 = 0;
         }
-    } else if ((u16) (v2->mUnk_06 & 0x10)) {
+    } else if ((u16) (v2->mPressed & 0x10)) {
         if (mUnk_251c == 9) {
             if (mUnk_2434 != 4) {
                 func_ov026_020da188(mUnk_2434 * 2, v1);
@@ -641,10 +641,10 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d9468() {
     CTouchPanel *v1;
     s32 v4;
 
-    v1 = gGameData.func_02001d9c();
-    if (v1->mUnk_0c != 0) {
-        s32 v2 = v1->mUnk_04;
-        s32 v3 = v1->mUnk_06;
+    v1 = gTouchInput.GetTouchPanel();
+    if (v1->mPressed != 0) {
+        s32 v2 = v1->mX;
+        s32 v3 = v1->mY;
         for (v4 = 0; v4 < 3; v4++) {
             if (inRect(v2, v3, this, v4)) {
                 return v4;
@@ -827,11 +827,11 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d9b04() {
     s32 v2;
     s32 v7;
 
-    v1 = gGameData.func_02001d9c();
-    if (v1->mUnk_0c != 0) {
-        v2 = v1->mUnk_06;
+    v1 = gTouchInput.GetTouchPanel();
+    if (v1->mPressed != 0) {
+        v2 = v1->mY;
         v3 = 0;
-        v4 = v1->mUnk_04;
+        v4 = v1->mX;
         for (; v3 < 6; v3++) {
             v5 = mUnk_24bc[v3].mUnk_00;
             v7 = v4 >= v5 && v4 < v5 + mUnk_24bc[v3].mUnk_08 && v2 >= mUnk_24bc[v3].mUnk_04 &&
@@ -931,11 +931,11 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d9d1c() {
     if (func_ov026_020d9dc4() == 0) {
         return 3;
     }
-    v1 = gGameData.func_02001d9c();
-    if (v1->mUnk_0c != 0) {
+    v1 = gTouchInput.GetTouchPanel();
+    if (v1->mPressed != 0) {
         struct P9d1c pos;
-        pos.x = v1->mUnk_04;
-        pos.y = v1->mUnk_06;
+        pos.x = v1->mX;
+        pos.y = v1->mY;
         for (v4 = 0; v4 < 2; v4++) {
             if (in9d1c(&pos, &mUnk_2438[v4])) {
                 return v4;

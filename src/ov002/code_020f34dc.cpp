@@ -117,7 +117,7 @@ s32 CFieldTargetObjectThrowRock::func_ov002_020f3690(CFieldContext *a1) {
     v8 = v7->mUnk_00 - v6->mUnk_00;
     s32 v9 = v7->mUnk_04 - v6->mUnk_04;
     v10 = v3 + v5->mUnk_800;
-    if (func_02003108(v8, v9) <= v10) {
+    if (ComputeApproxLength(v8, v9) <= v10) {
         mUnk_b0.func_020139a0_inline();
         if (v5->mUnk_7f4 != 3) {
             v11 = mUnk_864;
@@ -128,7 +128,7 @@ s32 CFieldTargetObjectThrowRock::func_ov002_020f3690(CFieldContext *a1) {
         return 1;
     }
     v12 = func_v11();
-    return func_02003108(v12->mUnk_00 - mUnk_92c.mUnk_00, v12->mUnk_04 - mUnk_92c.mUnk_04) > 0x200000;
+    return ComputeApproxLength(v12->mUnk_00 - mUnk_92c.mUnk_00, v12->mUnk_04 - mUnk_92c.mUnk_04) > 0x200000;
 }
 
 void CFieldTargetObjectThrowRock::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {

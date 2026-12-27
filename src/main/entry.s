@@ -5,7 +5,7 @@
     .extern __call_static_initializers
     .extern do_autoload
     .extern OS_IrqHandler
-    .extern func_02000954
+    .extern INITi_CpuClear32
     .extern NitroStartUp
     .extern NopStartup
     .extern init_cp15
@@ -58,17 +58,17 @@ Entry_irq_stack_set:
     mov r0, #0
     ldr r1, Entry_dtcm_base
     mov r2, #16384
-    bl func_02000954
+    bl INITi_CpuClear32
     // clear 0x400 bytes at 0x05000000 (palette memory)
     mov r0, #0
     ldr r1, Entry_palette
     mov r2, #1024
-    bl func_02000954
+    bl INITi_CpuClear32
     // fill 0x400 bytes at 0x07000000 (object attribute memory) with 0x200
     mov r0, #512
     ldr r1, Entry_oam
     mov r2, #1024
-    bl func_02000954
+    bl INITi_CpuClear32
     // decompress backwards from the end address in word 5 of the start-up parameters
     ldr r1, Entry_parameters
     ldr r0, [r1, #20]

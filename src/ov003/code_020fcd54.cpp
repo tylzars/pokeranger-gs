@@ -326,7 +326,7 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
     switch (v1) {
         case 0:
             if (mUnk_08 >= 7) {
-                v2 = (*(Unkov003_020fd550X **) &data_020aa2d4);
+                v2 = (*(Unkov003_020fd550X **) &gBinaryFileLoadManage);
                 v3 = v2->mUnk_668 != v2->mUnk_66a;
                 if (v3 == 0) {
                     a1->func_v4();
@@ -358,7 +358,7 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
             }
             break;
         case 1:
-            v8 = (*(Unkov003_020fd550X **) &data_020aa2d4);
+            v8 = (*(Unkov003_020fd550X **) &gBinaryFileLoadManage);
             v9 = v8->mUnk_668 != v8->mUnk_66a;
             if (v9 == 0) {
                 data_020b617c.func_02021e10();

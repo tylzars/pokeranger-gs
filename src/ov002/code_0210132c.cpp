@@ -57,7 +57,7 @@ static inline void func_ov002_0210173c_inline(Unk020031ac &c, const Unk020031ac 
 }
 
 static inline s32 func_ov002_0210173c_inline2(Unk020031ac a) {
-    return func_02003108(a.mUnk_00, a.mUnk_04);
+    return ComputeApproxLength(a.mUnk_00, a.mUnk_04);
 }
 
 s32 CFieldPlayerControl::func_v0(s32 a1, s32 a2) {
@@ -98,7 +98,7 @@ s32 CFieldPlayerControl::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
             v6 = FX_Atan2Idx(a3 - mUnk_08->func_v11()->mUnk_04, v3);
             v4 = mUnk_08->mUnk_124;
             v5 = (u32) (v4 - 0x3000 << 0x10) >> 0x1d;
-            if (func_02003228((s16) (v6 - v4)) < 0x3000) {
+            if (AbsValue((s16) (v6 - v4)) < 0x3000) {
                 mUnk_68 = 1;
             }
             v6 = mUnk_08->mUnk_83c;
@@ -297,7 +297,7 @@ static inline void func_ov002_02101bac_inline5(Unk020031ac &c, s32 a, s32 b) {
 }
 
 static inline s32 func_ov002_02101bac_inline6(Unk020031ac a) {
-    return func_02003108(a.mUnk_00, a.mUnk_04);
+    return ComputeApproxLength(a.mUnk_00, a.mUnk_04);
 }
 
 s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
@@ -831,7 +831,7 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Unk020
                     mUnk_4c.mUnk_04 = dy;
                     mUnk_54.mUnk_00 = mUnk_4c.mUnk_00;
                     mUnk_54.mUnk_04 = mUnk_4c.mUnk_04;
-                    len = func_02003108(mUnk_4c.mUnk_00, mUnk_4c.mUnk_04);
+                    len = ComputeApproxLength(mUnk_4c.mUnk_00, mUnk_4c.mUnk_04);
                     mUnk_08->mUnk_878 = (func_ov002_02102f0c_inline3(len, 0x4800) >> 12) + 1;
                     mUnk_08->mUnk_87c = 1;
                     data_020bd32c.func_0205c3a4_inline()->mUnk_00_7 = e->mUnk_04_1;
@@ -1074,7 +1074,7 @@ void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Unk020
                     mUnk_4c.mUnk_04 = dy;
                     mUnk_54.mUnk_00 = mUnk_4c.mUnk_00;
                     mUnk_54.mUnk_04 = mUnk_4c.mUnk_04;
-                    len = func_02003108(mUnk_4c.mUnk_00, mUnk_4c.mUnk_04);
+                    len = ComputeApproxLength(mUnk_4c.mUnk_00, mUnk_4c.mUnk_04);
                     mUnk_08->mUnk_878 = (func_ov002_02102f0c_inline3(len, 0x4000) >> 12) + 1;
                     mUnk_08->mUnk_87c = 1;
                     data_020bd32c.func_0205c3a4_inline()->mUnk_00_7 = e->mUnk_04_1;
@@ -1148,7 +1148,7 @@ void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Unk020
 }
 
 static inline s32 func_ov002_02104334_inline(struct Unk020031ac a) {
-    return func_02003108(a.mUnk_00, a.mUnk_04);
+    return ComputeApproxLength(a.mUnk_00, a.mUnk_04);
 }
 
 // non-matching: regs, sched
@@ -1265,7 +1265,7 @@ void CFieldPlayerControl::func_ov002_02104704(CFieldContext *a1, struct Unk02003
         v1.mUnk_00 = func_ov002_02104704_inline(v1.mUnk_00, v2 << 12);
         v1.mUnk_04 = func_ov002_02104704_inline(v1.mUnk_04, v2 << 12);
     }
-    v4 = func_02003228(v1.mUnk_00);
+    v4 = AbsValue(v1.mUnk_00);
     if (v4 > func_ov002_02104704_inline(*(const s32 *) &data_ov002_021244c8->mUnk_0c, v2 << 12)) {
         Unk020031ac v3;
 
@@ -1334,7 +1334,7 @@ void CFieldPlayerControl::func_ov002_0210496c(CFieldContext *a) {
                 mUnk_08->mUnk_834.mUnk_04 = mUnk_08->mUnk_868;
             }
             s32 f = mUnk_08->mUnk_85c;
-            mUnk_08->mUnk_85c = f + func_02003228(c * mUnk_08->mUnk_834.mUnk_00);
+            mUnk_08->mUnk_85c = f + AbsValue(c * mUnk_08->mUnk_834.mUnk_00);
             if ((mUnk_08->mUnk_834.mUnk_00 != 0 && mUnk_08->mUnk_85c >= mUnk_08->mUnk_860) ||
                 (mUnk_08->mUnk_834.mUnk_00 == 0 && func_ov002_0210496c_inline(mUnk_08->mUnk_f0) <= mUnk_08->mUnk_858)) {
                 if (mUnk_08->mUnk_834.mUnk_04 < mUnk_08->mUnk_868) {

@@ -223,5 +223,3 @@ void func_02022be4(void) {
 void func_02022bfc(void) {
     SetSyscallPage(0xb, data_020a87b4);
 }
-
-

@@ -53,7 +53,7 @@ void CActorDLCell::func_v2(IDrawableListener *a1, s32 a2) {
 
     v1 = a2 != 0 ? mUnk_30 : 0;
     if (a1 != 0) {
-        func_01ff8000(&mUnk_10, (s32) a1, v1, 1);
+        SendDisplayList(&mUnk_10, (s32) a1, v1, 1);
         return;
     }
     mUnk_10.func_0200ce0c(v1);

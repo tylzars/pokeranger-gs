@@ -24,7 +24,6 @@ struct MulFixedArgs {
     /* 8 */ struct Unk020677d8C mUnk_08;
 };
 
-
 s32 NopSyscall0(void);
 s32 PrintLineSyscall(s32 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_02067404(struct MulFixedArgs *a0);

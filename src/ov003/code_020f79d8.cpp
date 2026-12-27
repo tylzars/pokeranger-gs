@@ -105,7 +105,7 @@ s32 CCapturePokemonScriptManage::func_ov003_020f7ae0() {
             if (!func_ov003_020f7ae0_inline(&mUnk_04[i])) {
                 return 0;
             }
-            mUnk_04[i].mUnk_04.func_02002150();
+            mUnk_04[i].mUnk_04.Unload();
         }
         if (mUnk_04 != 0) {
             delete[] mUnk_04;
@@ -119,8 +119,8 @@ s32 CCapturePokemonScriptManage::func_ov003_020f7b88(s32 a1, s32 a2) {
     if (!func_ov003_020f7ae0_inline(&mUnk_04[a1])) {
         return 0;
     }
-    mUnk_04[a1].mUnk_04.func_02002150();
-    if (data_020aa2d4->func_v0(&mUnk_04[a1].mUnk_04, a2, 0, 0)) {
+    mUnk_04[a1].mUnk_04.Unload();
+    if (gBinaryFileLoadManage->Load(&mUnk_04[a1].mUnk_04, a2, 0, 0)) {
         mUnk_04[a1].mUnk_00 = 1;
         return 1;
     }
@@ -149,7 +149,7 @@ s32 CCapturePokemonScriptManage::func_ov003_020f7c28() {
             if (v3 == 0) {
                 return 0;
             }
-            v4->mUnk_04.func_02002150();
+            v4->mUnk_04.Unload();
         }
     }
     return 1;

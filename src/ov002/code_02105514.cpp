@@ -149,7 +149,7 @@ void Unkov002_02105590::func_ov002_0210575c() {
     mUnk_48 = 0;
     mUnk_18 = 2;
     if (mUnk_40 == 0) {
-        mUnk_40 = (u8 *) func_020010ec(0x100, 4);
+        mUnk_40 = (u8 *) AllocMemory(0x100, 4);
         return;
     }
     MIi_CpuClear32(0, mUnk_40, 0x100);
@@ -173,7 +173,7 @@ void Unkov002_02105590::func_ov002_021057e0() {
     mUnk_14 = 0;
     v2 = mUnk_40;
     if (v2 != 0) {
-        func_02001124(v2);
+        FreeMemory(v2);
         mUnk_40 = 0;
     }
     mUnk_18 = 2;
@@ -261,13 +261,13 @@ s32 UnkStruct_02105938::func_ov002_02105a28(s32 a1, s32 a2, s32 a3, s32 a4, s32 
 s32 UnkStruct_02105a74::func_ov002_02105a74(s32 a1) {
     CBinaryFileLoadManage *v1;
 
-    v1 = *&data_020aa2d4;
-    v1->func_v0(this, a1, 0, 0);
+    v1 = *&gBinaryFileLoadManage;
+    v1->Load(this, a1, 0, 0);
     return 1;
 }
 
 s32 UnkStruct_02105a74::func_ov002_02105aac() {
-    mUnk_00.func_02002150();
+    mUnk_00.Unload();
     return 1;
 }
 

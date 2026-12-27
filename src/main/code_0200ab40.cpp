@@ -20,33 +20,33 @@
 UnkStruct_0200ab40::UnkStruct_0200ab40() {}
 
 UnkStruct_0200ab40::~UnkStruct_0200ab40() {
-    mUnk_00.func_02002150();
-    mUnk_1c.func_02002150();
-    mUnk_38.func_02002150();
-    mUnk_54.func_02002150();
+    mUnk_00.Unload();
+    mUnk_1c.Unload();
+    mUnk_38.Unload();
+    mUnk_54.Unload();
 }
 
 void UnkStruct_0200ab40::func_0200abb8() {
-    mUnk_00.func_02002150();
-    mUnk_1c.func_02002150();
-    mUnk_38.func_02002150();
-    mUnk_54.func_02002150();
+    mUnk_00.Unload();
+    mUnk_1c.Unload();
+    mUnk_38.Unload();
+    mUnk_54.Unload();
 }
 
 void UnkStruct_0200ab40::func_0200abe0() {
-    mUnk_00.func_02002150();
+    mUnk_00.Unload();
 }
 
 void UnkStruct_0200ab40::func_0200abec() {
-    mUnk_1c.func_02002150();
+    mUnk_1c.Unload();
 }
 
 void UnkStruct_0200ab40::func_0200abfc() {
-    mUnk_38.func_02002150();
+    mUnk_38.Unload();
 }
 
 void UnkStruct_0200ab40::func_0200ac0c() {
-    mUnk_54.func_02002150();
+    mUnk_54.Unload();
 }
 
 s32 UnkStruct_0200ab40::func_0200ac1c(s32 a1, s32 a2, s32 a3, s32 a4) {
@@ -114,9 +114,9 @@ s32 UnkStruct_0200ab40::func_0200ad34(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, str
         v2 = 0;
     }
     v3 = a3;
-    if (v2 != 0 &&
-        (v1 = NNS_G2dMakeCellToOams(v3, a4, (const NNSG2dCellDataWithBR *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)),
-                            0, (const s32 *) a5, 0, 0)) != 0) {
+    if (v2 != 0 && (v1 = NNS_G2dMakeCellToOams(
+                        v3, a4, (const NNSG2dCellDataWithBR *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)), 0,
+                        (const s32 *) a5, 0, 0)) != 0) {
         func_0200b110(mUnk_38.mUnk_18->mMappingMode, a1, v3, v1);
         v4 = mUnk_70;
         if (v4 > 0) {
@@ -205,9 +205,9 @@ s32 UnkStruct_0200ab40::func_0200af00(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, str
         v2 = 0;
     }
     v3 = a3;
-    if (v2 != 0 &&
-        (v1 = NNS_G2dMakeCellToOams(v3, a4, (const NNSG2dCellDataWithBR *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)),
-                            a6, (const s32 *) a5, a7, a8)) != 0) {
+    if (v2 != 0 && (v1 = NNS_G2dMakeCellToOams(
+                        v3, a4, (const NNSG2dCellDataWithBR *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)), a6,
+                        (const s32 *) a5, a7, a8)) != 0) {
         func_0200b110(mUnk_38.mUnk_18->mMappingMode, a1, v3, v1);
         v4 = mUnk_70;
         if (v4 > 0) {
@@ -272,8 +272,8 @@ s32 UnkStruct_0200ab40::func_0200af00(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, str
 s32 func_0200b0dc(void *a0, s32 a1) {
     CBinaryFileLoadManage *v1;
 
-    v1 = (*&data_020aa2d4);
-    return v1->func_v0(a0, a1, 0, 0);
+    v1 = (*&gBinaryFileLoadManage);
+    return v1->Load(a0, a1, 0, 0);
 }
 
 s32 func_0200b110(s32 a0, s32 a1, GXOamAttr *a2, s32 a3) {

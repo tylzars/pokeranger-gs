@@ -326,7 +326,7 @@ void CCommuFieldTargetClearState::func_ov002_0211234c() {
     if (mUnk_bc != 1) {
         return;
     }
-    if (gGameData.func_02001d9c()->mUnk_0d == 1) {
+    if (gTouchInput.GetTouchPanel()->mDown == 1) {
         return;
     }
     v1 = mUnk_08;

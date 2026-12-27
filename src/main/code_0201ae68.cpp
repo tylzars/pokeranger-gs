@@ -148,7 +148,7 @@ void UnkStruct_0201b0f0::func_0201b19c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     Unk0200a910 *v1;
     Unk0200a910 *v2;
 
-    if (data_020aa2d4->mUnk_08 == 0) {
+    if (gBinaryFileLoadManage->mIsAsync == 0) {
         mUnk_00[a2].mUnk_00 = a2 | (a1 << 2);
         v1 = &mUnk_00[a2];
         if (mUnk_174 != a4) {

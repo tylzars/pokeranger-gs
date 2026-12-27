@@ -58,8 +58,8 @@ void CEnvEffectVolcano::func_v6() {
     mUnk_174 = 0x20;
     mUnk_3c8.mUnk_04 = 0x20;
     mUnk_58 = mUnk_174;
-    mUnk_3d0 = (u8 *) func_020010ec(mUnk_174 * 0xc, 4);
-    mUnk_3d4 = (struct Unk02035dcc_2 *) func_020010ec(mUnk_174 * 0x3c, 4);
+    mUnk_3d0 = (u8 *) AllocMemory(mUnk_174 * 0xc, 4);
+    mUnk_3d4 = (struct Unk02035dcc_2 *) AllocMemory(mUnk_174 * 0x3c, 4);
 }
 
 void CEnvEffectVolcano::func_v7(void *a1) {

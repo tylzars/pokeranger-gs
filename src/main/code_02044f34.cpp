@@ -99,7 +99,7 @@ void CCommuScene::InitGraphics() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    gEventFlags.func_02001e44(func_02046510);
+    gIrqControl.SetVBlankHandler(func_02046510);
 }
 
 void CCommuScene::LoadResource() {
@@ -108,30 +108,30 @@ void CCommuScene::LoadResource() {
     s32 v4;
 
     func_02005f88(1);
-    v1 = data_020aa2d4;
-    v2 = v1->mUnk_08;
-    v1->func_02002960(0, "CommuScene.cpp", 0xf3, __FUNCTION__);
+    v1 = gBinaryFileLoadManage;
+    v2 = v1->mIsAsync;
+    v1->SetAsync(0, "CommuScene.cpp", 0xf3, __FUNCTION__);
     mUnk_8a0 = 0;
     mUnk_8a4 = 0;
     data_020b99f8->func_v19();
     data_020b874c.mUnk_0a = 1;
     data_020b874c.mUnk_126b = 0;
     func_0204463c(data_020b99f8, (s8 *) func_0205c3a4_inline7()->mUnk_04);
-    v4 = func_02001154();
-    func_0200113c(1);
+    v4 = GetCurrentHeap();
+    SetCurrentHeap(1);
     data_020bcf0c.func_0204b820(0x24e6);
     data_020bcf34.func_0204b884(0x24e7);
     data_020bcf5c.func_0204b974(0x24e8);
     func_02046a30();
-    func_0200113c(v4);
+    SetCurrentHeap(v4);
     data_020bcf0c.func_0204b810();
-    data_020aa2d4->func_02002960(v2, "CommuScene.cpp", 0x113, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(v2, "CommuScene.cpp", 0x113, __FUNCTION__);
 }
 
 void CCommuScene::ReleaseResource() {
     CCommuFieldUpper *v1;
 
-    gEventFlags.func_02001e44(func_0200de38);
+    gIrqControl.SetVBlankHandler(func_0200de38);
     KillThread((OSThread *) &data_020b9a00, 0);
     data_020bcf0c.func_0204b814();
     v1 = data_020b99f4;
@@ -151,7 +151,7 @@ s32 CCommuScene::func_v2() {
     CCommuDataManager *v7;
 
     mUnk_88c = 0;
-    gChapterProgress.func_0200148c();
+    gKeyInput.GetPadKey();
     mUnk_894 = 0;
     v1 = data_020b99f8;
     if (v1->func_v16() == 0) {

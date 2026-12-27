@@ -52,7 +52,7 @@ CNCERFile::CNCERFile() : mUnk_18(0) {}
 
 CNCERFile::~CNCERFile() {}
 
-s32 CNCERFile::func_v2() {
+s32 CNCERFile::OnLoad() {
     s32 v1;
 
     if (::UnpackCellBankFile(mUnk_0c, &mUnk_18) == 0) {

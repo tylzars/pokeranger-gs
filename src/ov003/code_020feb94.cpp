@@ -98,7 +98,7 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
     mUnk_210 = 0;
     mUnk_c8 = 0;
     mUnk_22c = 0x69780;
-    data_020aa0c8.func_02001068();
+    gHeaps.func_02001068();
     func_v10();
     mUnk_220 = 0;
     mUnk_224 = 0;
@@ -221,19 +221,19 @@ static inline CCommuDataManager *func_ov003_020fefb4_inline(CCommuCaptureContext
 
 void CCommuCaptureContext::func_v5(s32 a1) {
     if (func_ov003_020ff4b8() != 0 && (mUnk_28 & 2) != 0) {
-        CTouchPanel *a = gGameData.func_02001d9c();
+        CTouchPanel *a = gTouchInput.GetTouchPanel();
 
         BOOL d;
         u8 *p = (u8 *) &data_020b874c.mUnk_cb8[0].mUnk_08.mUnk_08;
         for (s32 i = 0; i < 4; i++, p += sizeof(struct Unk020b9404)) {
             if (data_ov003_0211e230->mUnk_00[i]->mUnk_159 == 1) {
                 u8 b[16];
-                u8 c = a->mUnk_38[a->mUnk_40];
+                u8 c = a->mPointCounts[a->mReadIndex];
 
                 if (c != 0) {
                     for (s32 j = 0; j < c; j++) {
-                        b[j * 2] = a->mUnk_18[a->mUnk_40][j].mUnk_00;
-                        b[j * 2 + 1] = a->mUnk_18[a->mUnk_40][j].mUnk_02;
+                        b[j * 2] = a->mPoints[a->mReadIndex][j].mUnk_00;
+                        b[j * 2 + 1] = a->mPoints[a->mReadIndex][j].mUnk_02;
                     }
                 } else {
                     b[1] = 0xff;

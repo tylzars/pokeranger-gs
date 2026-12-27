@@ -14,7 +14,7 @@ s32 LoopForever(s32 a0) {
     }
 }
 
-void *func_020010ec(s32 a0, s32 a1);
+void *AllocMemory(s32 a0, s32 a1);
 
 s32 CreateTransferWork(s32 a0, s32 a1) {
     s32 v1;
@@ -34,16 +34,16 @@ s32 CreateTransferWork(s32 a0, s32 a1) {
             return 1;
         }
         CreateSyncWork(v1);
-        v3 = func_020010ec(0x688, 4);
+        v3 = AllocMemory(0x688, 4);
         gTransferState.mWork = v3;
         MI_CpuFill8(v3, v1, 0x688);
         gTransferState.mWork->mRingSize = a1 + 0x40;
         gTransferState.mWork->mRelayState = v1;
         gTransferState.mWork->mUnk_67a = 0x1b;
-        gTransferState.mWork->mParentRecvRingData = func_020010ec(gTransferState.mWork->mRingSize << 1, 4);
-        gTransferState.mWork->mCommandBuf = func_020010ec(gTransferState.mWork->mRingSize, 4);
-        gTransferState.mWork->mRecvRingData = func_020010ec(v2 * gTransferState.mWork->mRingSize, 4);
-        gTransferState.mWork->mRelayRingData = func_020010ec(v2 * gTransferState.mWork->mRingSize, 4);
+        gTransferState.mWork->mParentRecvRingData = AllocMemory(gTransferState.mWork->mRingSize << 1, 4);
+        gTransferState.mWork->mCommandBuf = AllocMemory(gTransferState.mWork->mRingSize, 4);
+        gTransferState.mWork->mRecvRingData = AllocMemory(v2 * gTransferState.mWork->mRingSize, 4);
+        gTransferState.mWork->mRelayRingData = AllocMemory(v2 * gTransferState.mWork->mRingSize, 4);
         if (GetSessionMode() == 0xa) {
             v4 = gTransferState.mWork;
             InitCommandQueue(&v4->mSendQueue, 0x64, &v4->mSendRing);

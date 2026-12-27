@@ -234,7 +234,7 @@ void func_020601dc(UnkStruct_020601cc *a0) {
 void UnkStruct_020601cc::func_0206038c() {
     s32 v1;
 
-    v1 = data_020aa2d4->mUnk_08;
+    v1 = gBinaryFileLoadManage->mIsAsync;
     mUnk_34 = 0;
     if (v1 == 0) {
         mUnk_00->func_02018354(1, 0x136b, 0x1800, 0x1800, 0, 1, 0);

@@ -134,7 +134,7 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
     Unk020031ac delta;
     delta.mUnk_00 = 0x80000 - v11;
     delta.mUnk_04 = 0x60000 - v12;
-    if (delta.func_020031ac() <= 0x1000) {
+    if (delta.LengthSquared() <= 0x1000) {
         to.mUnk_00 = 0x80000;
         to.mUnk_04 = 0x60000;
     } else {

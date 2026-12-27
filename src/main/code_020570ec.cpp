@@ -224,7 +224,7 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
         case 0x19:
             return v2->mUnk_12;
         case 0x13:
-            return func_0200326c((u8) a0->mUnk_04_1);
+            return LookupShuffledByte((u8) a0->mUnk_04_1);
         case 0x2a:
             return v2->mUnk_74.mUnk_00;
         case 0x2b:

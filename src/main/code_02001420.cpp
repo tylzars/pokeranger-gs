@@ -43,31 +43,31 @@
 #include "code_0207d4d8.h"
 #include "fs_file_seek.h"
 
-UnkStruct_020aa0f4::UnkStruct_020aa0f4() {
-    mUnk_94 = 0;
+KeyInput::KeyInput() {
+    mSourceKind = KEY_SOURCE_PAD;
 }
 
-UnkStruct_020aa0f4::~UnkStruct_020aa0f4() {}
+KeyInput::~KeyInput() {}
 
-void UnkStruct_020aa0f4::func_02001474() {
-    mUnk_00.func_02001294();
-    mUnk_30.func_02001294();
+void KeyInput::Update() {
+    mPad.Update();
+    mEmulator.Update();
 }
 
-CPadKey *UnkStruct_020aa0f4::func_0200148c() {
-    s32 v1;
+CPadKey *KeyInput::GetPadKey() {
+    s32 sourceKind;
 
-    v1 = mUnk_94;
-    switch (v1) {
-        case 0:
-            return &mUnk_00;
+    sourceKind = mSourceKind;
+    switch (sourceKind) {
+        case KEY_SOURCE_PAD:
+            return &mPad;
         default:
-            return &mUnk_00;
-        case 1:
-            return &mUnk_30;
-        case 2:
-            return &mUnk_64;
+            return &mPad;
+        case KEY_SOURCE_EMULATOR:
+            return &mEmulator;
+        case KEY_SOURCE_NONE:
+            return &mNone;
     }
 }
 
-UnkStruct_020aa0f4 gChapterProgress;
+KeyInput gKeyInput;

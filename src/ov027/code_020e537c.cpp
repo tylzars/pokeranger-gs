@@ -1973,8 +1973,7 @@ void UnkStruct_ov027_020e84e0::func_ov027_020e8b88() {
     char sp14[32];
 
     mUnk_00->func_02016750(1, 0, mUnk_04->func_0200918c(0x10000f9, 0x4c), 0x70, 0x64, 3, 1, 0);
-    OS_SPrintf(sp14, "%s %s", mUnk_04->func_0200918c(0x10000f9, 0x3d),
-               data_020bd32c.func_0205c3a4_inline()->mUnk_04);
+    OS_SPrintf(sp14, "%s %s", mUnk_04->func_0200918c(0x10000f9, 0x3d), data_020bd32c.func_0205c3a4_inline()->mUnk_04);
     mUnk_00->func_02016750(1, 0, sp14, 8, 0x84, 1, 0, 0);
 }
 

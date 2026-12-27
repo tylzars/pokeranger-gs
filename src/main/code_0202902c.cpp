@@ -120,7 +120,7 @@ void CEnvEffectBase::func_v9() {
     s32 v3;
 
     if (mUnk_1c != 0) {
-        func_02001124(mUnk_1c);
+        FreeMemory(mUnk_1c);
         mUnk_1c = 0;
     }
     v2 = 0;
@@ -129,7 +129,7 @@ void CEnvEffectBase::func_v9() {
     mUnk_10 = v2;
     do {
         if (mUnk_28[v2] != 0) {
-            func_02001124(mUnk_28[v2]);
+            FreeMemory(mUnk_28[v2]);
             mUnk_28[v2] = 0;
         }
         mUnk_3c[v2] = 0;
@@ -177,7 +177,7 @@ void CEnvEffectBase::func_02029290(s32 a1) {
 }
 
 void CEnvEffectBase::func_02029298(struct Unk02029298B *a1) {
-    mUnk_1c = func_020010ec(0x40, 4);
+    mUnk_1c = AllocMemory(0x40, 4);
     func_020292c4(a1);
 }
 
@@ -209,7 +209,7 @@ void CEnvEffectBase::func_020292c4(struct Unk02029298B *a1) {
 }
 
 void CEnvEffectBase::func_020293ec(struct Unk020293ecB *a1, s32 a2) {
-    mUnk_28[a2] = func_020010ec(a1->mUnk_04, 4);
+    mUnk_28[a2] = AllocMemory(a1->mUnk_04, 4);
     func_02029424(a1, a2);
 }
 

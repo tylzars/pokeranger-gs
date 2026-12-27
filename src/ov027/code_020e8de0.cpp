@@ -59,7 +59,7 @@ UnkStruct_ov027_020e8de0::UnkStruct_ov027_020e8de0(CRangerNetScene *a) {
 
 UnkStruct_ov027_020e8de0::~UnkStruct_ov027_020e8de0() {
     if (mUnk_8bc != 0) {
-        func_02001124(mUnk_8bc);
+        FreeMemory(mUnk_8bc);
     }
 }
 
@@ -499,10 +499,10 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
                 return 8;
             }
             if (mUnk_8bc != NULL) {
-                func_02001124(mUnk_8bc);
+                FreeMemory(mUnk_8bc);
                 mUnk_8bc = NULL;
             }
-            mUnk_8bc = func_020010ec(mFiles[mUnk_8b8].mSize, 4);
+            mUnk_8bc = AllocMemory(mFiles[mUnk_8b8].mSize, 4);
             if (mUnk_8bc == NULL) {
                 return 8;
             }

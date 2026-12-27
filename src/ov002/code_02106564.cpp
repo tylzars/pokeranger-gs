@@ -146,17 +146,17 @@ void CFieldUpper::func_ov002_02106654(s32 a1) {
 
 s32 CFieldUpper::func_v5(s32 a1) {
     s32 v1;
-    struct Unk020011cc *v2;
+    struct HeapSet *v2;
     s32 v3;
     s32 v4;
     CUpperScreenBase *v5;
     s32 v6;
 
     v1 = mUnk_04;
-    v2 = &data_020aa0c8;
-    v3 = v2->mUnk_1c;
+    v2 = &gHeaps;
+    v3 = v2->mCurrentIndex;
     v4 = mUnk_10;
-    v5 = (CUpperScreenBase *) v2->func_02000ff0(1);
+    v5 = (CUpperScreenBase *) v2->SetCurrent(1);
     if (v4 != 2) {
         v5 = mUnk_0c;
         if (v5) {
@@ -175,7 +175,7 @@ s32 CFieldUpper::func_v5(s32 a1) {
         }
     }
     func_ov002_02106b74();
-    v2->func_02000ff0(v3);
+    v2->SetCurrent(v3);
     return 1;
 }
 
@@ -231,7 +231,7 @@ void CFieldUpper::func_ov002_02106884() {
 }
 
 void CFieldUpper::func_ov002_021068a8(s32 a1, s32 a2, s32 a3, s32 a4) {
-    Unk020011cc *v3;
+    HeapSet *v3;
     s32 v4;
     UnkStruct_020b61b0 *v5;
 
@@ -252,11 +252,11 @@ void CFieldUpper::func_ov002_021068a8(s32 a1, s32 a2, s32 a3, s32 a4) {
     }
     mUnk_08 = a1;
     if (a4 != 0) {
-        v3 = &data_020aa0c8;
-        v4 = v3->mUnk_1c;
-        v3->func_02000ff0(1);
+        v3 = &gHeaps;
+        v4 = v3->mCurrentIndex;
+        v3->SetCurrent(1);
         func_ov002_02106970(1);
-        data_020aa0c8.func_02000ff0(v4);
+        gHeaps.SetCurrent(v4);
         return;
     }
     mUnk_10 = 1;
@@ -286,7 +286,7 @@ s32 CFieldUpper::func_ov002_02106970(s32 a1) {
     CUpperScreenBase *v12;
 
     v1 = mUnk_08;
-    v2 = (*&data_020aa2d4);
+    v2 = (*&gBinaryFileLoadManage);
     if (mUnk_04 == v1) {
         v3 = mUnk_0c;
         if (v3->mUnk_04 != 0) {
@@ -294,12 +294,12 @@ s32 CFieldUpper::func_ov002_02106970(s32 a1) {
             v4 = mUnk_0c;
             v4->func_v12();
             if (a1 != 0) {
-                v5 = v2->mUnk_08;
-                v2->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
+                v5 = v2->mIsAsync;
+                v2->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
                 do {
                     v6 = mUnk_0c;
                 } while (v6->func_v13() == 0);
-                v2->func_02002960(v5, "BinaryFileLoadManage.h", 0x18a, "");
+                v2->SetAsync(v5, "BinaryFileLoadManage.h", 0x18a, "");
                 v7 = mUnk_0c;
                 v7->func_v2();
                 if (mUnk_18 == 0) {
@@ -318,12 +318,12 @@ s32 CFieldUpper::func_ov002_02106970(s32 a1) {
     v9 = mUnk_0c;
     v9->func_v4();
     if (a1 != 0) {
-        v10 = v2->mUnk_08;
-        v2->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
+        v10 = v2->mIsAsync;
+        v2->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
         do {
             v11 = mUnk_0c;
         } while (v11->func_v5() == 0);
-        v2->func_02002960(v10, "BinaryFileLoadManage.h", 0x18a, "");
+        v2->SetAsync(v10, "BinaryFileLoadManage.h", 0x18a, "");
         v12 = mUnk_0c;
         v12->func_v2();
         if (mUnk_18 == 0) {

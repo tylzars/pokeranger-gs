@@ -267,12 +267,12 @@ s32 CSkyGamePlayerControl::func_ov003_02118410() {
     s32 dx;
     s32 dy;
 
-    v1 = gGameData.func_02001d9c();
-    if (v1->mUnk_0d != 0) {
+    v1 = gTouchInput.GetTouchPanel();
+    if (v1->mDown != 0) {
         v2 = mUnk_04;
         Unk020031ac pos __attribute__((aligned(4))) = *v2->func_v11();
-        y = v1->mUnk_06 << 0xc;
-        x = v1->mUnk_04 << 0xc;
+        y = v1->mY << 0xc;
+        x = v1->mX << 0xc;
         dx = x - pos.mUnk_00;
         dy = y - pos.mUnk_04;
         if ((dx < 0 ? -dx : dx) >= 0x8000 || (dy < 0 ? -dy : dy) >= 0x8000) {
@@ -291,7 +291,7 @@ s32 CSkyGamePlayerControl::func_ov003_02118410() {
 s32 CSkyGamePlayerControl::func_ov003_021184d4() {
     u16 v1;
 
-    v1 = gChapterProgress.func_0200148c()->mUnk_04 & 0xf0;
+    v1 = gKeyInput.GetPadKey()->mDown & 0xf0;
     if (v1 != 0) {
         Unk020031ac pos = *mUnk_04->func_v11();
         Unk020031ac to = *mUnk_04->func_v11();

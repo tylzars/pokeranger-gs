@@ -131,11 +131,11 @@ void Unkov002_020ecc38::func_ov002_020ecd9c(CFieldContext *a1) {
     Unkov002_020ecc38 *v14;
 
     v1 = this;
-    v2 = gChapterProgress.func_0200148c();
-    v3 = v2->mUnk_06 & 0x2fff;
-    v7 = v2->mUnk_04 & 0x2fff;
-    v8 = v2->mUnk_08 & 0x2fff;
-    v9 = v2->mUnk_0a & 0x2fff;
+    v2 = gKeyInput.GetPadKey();
+    v3 = v2->mPressed & 0x2fff;
+    v7 = v2->mDown & 0x2fff;
+    v8 = v2->mReleased & 0x2fff;
+    v9 = v2->mRepeat & 0x2fff;
     v10 = v3 | v7 | v8 | v9;
     if (v10 != 0) {
         for (v11 = v1->mUnk_10; v11 && v10 != 0; v11 = v11->mUnk_08) {

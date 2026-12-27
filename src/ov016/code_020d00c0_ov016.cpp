@@ -120,7 +120,7 @@ void CFieldMenuScene::LoadResource() {
     Unk020bd32c *v3;
     Unk020bd32c *v4;
 
-    data_020aa2d4->func_02002960(0, "FieldMenuScene.cpp", 0xa1, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "FieldMenuScene.cpp", 0xa1, __FUNCTION__);
     v1 = &data_020aa770;
     v2 = data_020bd32c.func_0205c3a4(0xa);
     a0->mUnk_24e8 = v2 & 1;
@@ -215,7 +215,7 @@ void CFieldMenuScene::ReleaseResource() {
 }
 
 s32 CFieldMenuScene::func_v2() {
-    CTouchPanel *p = gGameData.func_02001d9c();
+    CTouchPanel *p = gTouchInput.GetTouchPanel();
     UnkStruct_020aa770 *r = &data_020aa770;
     UnkStruct_020b617c *t = &data_020b617c;
 
@@ -233,7 +233,7 @@ s32 CFieldMenuScene::func_v2() {
         s32 c[9] = {2, 3, 4, 5, 6, 7, 8, 8, -1};
         s32 d[9] = {-1, 0, -1, 2, -1, 4, -1, 6, -1};
         s32 e[9] = {1, -1, 3, -1, 5, -1, 7, -1, -1};
-        CPadKey *k = &gChapterProgress.mUnk_00;
+        CPadKey *k = &gKeyInput.mPad;
         if (k->func_ov016_020d0b0c_inline(0x40) || k->func_ov016_020d0b0c_inline2(0x40)) {
             a = b[mUnk_2508];
             if (a == 6 && (mUnk_250c == 6 || mUnk_250c == 7)) {
@@ -261,10 +261,10 @@ s32 CFieldMenuScene::func_v2() {
             {0x80, 0x40, 0x78, 0x20}, {0x08, 0x60, 0x78, 0x20}, {0x80, 0x60, 0x78, 0x20},
             {0x08, 0x80, 0x78, 0x20}, {0x80, 0x80, 0x78, 0x20}, {0x50, 0xa0, 0x60, 0x18},
         };
-        if (p->mUnk_0c) {
+        if (p->mPressed) {
             s32 i;
-            s32 g = p->mUnk_04;
-            s32 h = p->mUnk_06;
+            s32 g = p->mX;
+            s32 h = p->mY;
             for (i = 0; i < 9; i++) {
                 if (f[i].func_ov016_020d0b0c_inline4(g, h)) {
                     mUnk_2504 = i;
@@ -278,9 +278,9 @@ s32 CFieldMenuScene::func_v2() {
         if (!mUnk_14.func_0201692c(1)) {
             mUnk_2504 = 9;
         }
-        if (gChapterProgress.mUnk_00.func_ov016_020d0b0c_inline(2)) {
+        if (gKeyInput.mPad.func_ov016_020d0b0c_inline(2)) {
             mUnk_2504 = 9;
-        } else if (gChapterProgress.mUnk_00.func_ov016_020d0b0c_inline(1)) {
+        } else if (gKeyInput.mPad.func_ov016_020d0b0c_inline(1)) {
             mUnk_2504 = mUnk_2508;
         }
         switch (mUnk_2504) {

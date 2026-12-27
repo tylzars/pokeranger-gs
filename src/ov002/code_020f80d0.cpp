@@ -67,9 +67,9 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
                 v5 = &b24;
                 if (v1->mUnk_1c == 0) {
                     if (a4 || a6) {
-                        v6 = func_0200327c(v5, &v1->mUnk_08, &b16, a5);
+                        v6 = CollideCircleRect(v5, &v1->mUnk_08, &b16, a5);
                     } else {
-                        v6 = func_0200327c(v5, &v1->mUnk_08, 0, a5);
+                        v6 = CollideCircleRect(v5, &v1->mUnk_08, 0, a5);
                     }
                     if (v6 != 0) {
                         if (a4) {
@@ -93,9 +93,9 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
                     }
                 } else {
                     if (a4 || a6) {
-                        v6 = func_02003670(v5, &v1->mUnk_08, &b8, a5);
+                        v6 = CollideCircleCapsule(v5, &v1->mUnk_08, &b8, a5);
                     } else {
-                        v6 = func_02003670(v5, &v1->mUnk_08, 0, a5);
+                        v6 = CollideCircleCapsule(v5, &v1->mUnk_08, 0, a5);
                     }
                     if (v6 != 0) {
                         if (a4) {
@@ -144,7 +144,7 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
 }
 
 static inline s32 func_ov002_020f83c4_len(struct Unk020031ac v) {
-    return func_02003108(v.mUnk_00, v.mUnk_04);
+    return ComputeApproxLength(v.mUnk_00, v.mUnk_04);
 }
 
 s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct Unk020031ac *a1, s32 a2, struct Unk020031ac *a3) {
@@ -162,8 +162,8 @@ s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct Unk020031ac *a1, s32 a2, stru
         for (struct Unkov002_020f83c4D *v4 = mUnk_00; v4; v4 = v4->mUnk_00) {
             s32 v8 = (v4->mUnk_18 & 2) != 0;
             if (v8 != 0) {
-                s32 v9 = v4->mUnk_1c == 0 ? func_0200327c(&b32, &v4->mUnk_08, &pt, (struct UnkS32x4 *) &n)
-                                          : func_02003670(&b32, &v4->mUnk_08, &pt, (struct UnkS32x4 *) &n);
+                s32 v9 = v4->mUnk_1c == 0 ? CollideCircleRect(&b32, &v4->mUnk_08, &pt, (struct UnkS32x4 *) &n)
+                                          : CollideCircleCapsule(&b32, &v4->mUnk_08, &pt, (struct UnkS32x4 *) &n);
                 if (v9 != 0) {
                     hit = 1;
                     acc.mUnk_00 = acc.mUnk_00 + n.mUnk_00;

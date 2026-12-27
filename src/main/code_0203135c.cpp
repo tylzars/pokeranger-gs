@@ -58,10 +58,10 @@ void CEnvEffectAvalanche::func_v6() {
     mUnk_268 = 0;
     mUnk_26c = 0;
     mUnk_58 = mUnk_1dc = 0x40;
-    mUnk_1e0 = (struct Unk020320b8 *) func_020010ec(mUnk_1dc * 0x8c, 4);
-    mUnk_268 = (struct Unk02032314 *) func_020010ec(mUnk_1dc * 0x8c, 4);
-    mUnk_1e4 = (struct Unk020320b8B *) func_020010ec(mUnk_1dc * 0x2c, 4);
-    mUnk_26c = (struct Unk020320b8B *) func_020010ec(mUnk_1dc * 0x2c, 4);
+    mUnk_1e0 = (struct Unk020320b8 *) AllocMemory(mUnk_1dc * 0x8c, 4);
+    mUnk_268 = (struct Unk02032314 *) AllocMemory(mUnk_1dc * 0x8c, 4);
+    mUnk_1e4 = (struct Unk020320b8B *) AllocMemory(mUnk_1dc * 0x2c, 4);
+    mUnk_26c = (struct Unk020320b8B *) AllocMemory(mUnk_1dc * 0x2c, 4);
 }
 
 static inline s32 func_02031444_size(s32 count) {

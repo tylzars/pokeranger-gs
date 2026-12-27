@@ -160,7 +160,7 @@ void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
     mUnk_1f30 = a1->mUnk_54;
     mUnk_1f34 = a1->mUnk_50;
     func_ov002_020d4ae8(&b18);
-    data_020aa0c8.func_0200104c(2)->func_02000eb8(1);
+    gHeaps.GetHeap(2)->SetGroupId(1);
     data_ov002_0212c838.func_v3(4);
     mUnk_237c->func_v3(1);
     v6 = &mUnk_1dfc;
@@ -186,12 +186,12 @@ void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
     func_v40(v2, v8->mUnk_08);
     func_ov002_02115438(v2);
     if (mUnk_2434 != 0) {
-        v4 = data_020aa0c8.mUnk_1c;
-        data_020aa0c8.func_02000ff0(1);
+        v4 = gHeaps.mCurrentIndex;
+        gHeaps.SetCurrent(1);
         v5 = func_v11(-1);
         mUnk_2434->func_0204c1c8();
         mUnk_2434->func_0204c16c(v5->func_v11()->mUnk_00 >> 0xc, v5->func_v11()->mUnk_04 >> 0xc);
-        data_020aa0c8.func_02000ff0(v4);
+        gHeaps.SetCurrent(v4);
     }
     mUnk_2184->func_0205a6a4(1, 0);
     mUnk_57a8 = 1;

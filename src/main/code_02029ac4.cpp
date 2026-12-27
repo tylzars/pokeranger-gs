@@ -53,7 +53,7 @@ s32 UnkStruct_02029a00::func_02029ac4(s32 a1) {
     v1 = 1;
     if (func_0202a34c(0, a1) == -1) {
         if ((v2 = func_0202a34c(0, -1)) != -1) {
-            data_020aa2d4->func_v0(this, a1, 0, 0);
+            gBinaryFileLoadManage->Load(this, a1, 0, 0);
             DC_FlushAll();
             v4 = mUnk_38;
             v4[v2].mUnk_00 = a1;
@@ -62,7 +62,7 @@ s32 UnkStruct_02029a00::func_02029ac4(s32 a1) {
             v5->mUnk_04 = v6;
             func_0200bbbc(v6, mUnk_00.mUnk_18, 0);
             v5->mUnk_04->func_v2(&data_020ab014.mUnk_0c, 0, 0, 0);
-            mUnk_00.func_02002150();
+            mUnk_00.Unload();
             if (mUnk_38[v2].mUnk_04->mUnk_0c == 0) {
                 func_0202a1d0(v2);
                 v1 = 0;
@@ -85,7 +85,7 @@ s32 UnkStruct_02029a00::func_02029c04(s32 a1) {
     if (func_0202a34c(0, a1) == -1 && (v2 = func_0202a34c(0, -1)) != v1) {
         v4 = mUnk_38;
         v5 = &v4[v2];
-        data_020aa2d4->func_v0(this, a1, 0, 0);
+        gBinaryFileLoadManage->Load(this, a1, 0, 0);
         DC_FlushAll();
         v4[v2].mUnk_00 = a1;
         v6 = ::new CTexture;
@@ -106,7 +106,7 @@ s32 UnkStruct_02029a00::func_02029d1c(s32 a1) {
     v2 = func_0202a34c(v1, a1);
     if (v2 != -1) {
         if (GetVramTransferTotalSize() == 0) {
-            mUnk_00.func_02002150();
+            mUnk_00.Unload();
             if (mUnk_38[v2].mUnk_04->mUnk_0c == 0) {
                 func_0202a1d0(v2);
             }
@@ -130,8 +130,8 @@ s32 UnkStruct_02029a00::func_02029d8c(s32 a1) {
     if (func_0202a34c(v1, a1) == -1) {
         v2 = func_0202a34c(v1, -1);
         if (v2 != -1) {
-            v3 = data_020aa2d4;
-            v3->func_v0(&mUnk_1c, a1, 0, 0);
+            v3 = gBinaryFileLoadManage;
+            v3->Load(&mUnk_1c, a1, 0, 0);
             DC_FlushAll();
             v4 = mUnk_100;
             v4[v2].mUnk_00 = a1;
@@ -140,7 +140,7 @@ s32 UnkStruct_02029a00::func_02029d8c(s32 a1) {
             v5->mUnk_04 = v6;
             func_0200c710(v6, mUnk_1c.mUnk_18);
             func_0200c738(v5->mUnk_04, &data_020ab234.mUnk_0c, 0, 0, 0);
-            mUnk_1c.func_02002150();
+            mUnk_1c.Unload();
             if (mUnk_100[v2].mUnk_04->mUnk_04 == 0) {
                 func_0202a23c(v2);
                 v1 = 0;
@@ -163,9 +163,9 @@ s32 UnkStruct_02029a00::func_02029e9c(s32 a1) {
     v1 = -1;
     if (func_0202a34c(1, a1) == -1 && (v2 = func_0202a34c(1, -1)) != -1) {
         v3 = mUnk_100;
-        v4 = data_020aa2d4;
+        v4 = gBinaryFileLoadManage;
         v5 = &v3[v2];
-        v4->func_v0(&mUnk_1c, a1, 0, 0);
+        v4->Load(&mUnk_1c, a1, 0, 0);
         DC_FlushAll();
         v3[v2].mUnk_00 = a1;
         v6 = new Unkov002_02113460Y;
@@ -185,7 +185,7 @@ s32 UnkStruct_02029a00::func_02029f84(s32 a1) {
     v2 = func_0202a34c(1, a1);
     if (v2 != -1) {
         if (GetVramTransferTotalSize() == 0) {
-            mUnk_1c.func_02002150();
+            mUnk_1c.Unload();
             if (mUnk_100[v2].mUnk_04->mUnk_04 == 0) {
                 func_0202a23c(v2);
             }
@@ -211,7 +211,7 @@ s32 UnkStruct_02029a00::func_02029ff4(s32 a1) {
             v3[v2].mUnk_00 = a1;
             v4 = &v3[v2];
             v4->mUnk_04 = new CBinaryFile;
-            data_020aa2d4->func_v0(v4->mUnk_04, a1, 0, 0);
+            gBinaryFileLoadManage->Load(v4->mUnk_04, a1, 0, 0);
             DC_FlushAll();
         } else {
             v1 = 0;
@@ -328,7 +328,7 @@ void UnkStruct_02029a00::func_0202a290(s32 a1) {
         return;
     }
     v2->mUnk_00 = -1;
-    v2->mUnk_04->func_02002150();
+    v2->mUnk_04->Unload();
     if (v2->mUnk_04 == 0) {
         return;
     }
@@ -422,8 +422,8 @@ void CEnvEffectFlyBoost::func_v6() {
     mUnk_fe = 0x46;
     mUnk_ec = 0x30;
     mUnk_58 = mUnk_ec;
-    mUnk_104 = (struct Unk0202a830 *) func_020010ec(mUnk_ec << 4, 4);
-    mUnk_108 = (struct Unk0202a830W *) func_020010ec(mUnk_ec * 0x12, 4);
+    mUnk_104 = (struct Unk0202a830 *) AllocMemory(mUnk_ec << 4, 4);
+    mUnk_108 = (struct Unk0202a830W *) AllocMemory(mUnk_ec * 0x12, 4);
     mUnk_100 = 0xffff / mUnk_ec;
     for (v1 = 0; v1 < mUnk_ec; v1++) {
         mUnk_104[v1].mUnk_00 = 0;

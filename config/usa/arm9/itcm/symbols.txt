@@ -1,7 +1,7 @@
-_Z13func_01ff8000P11Unk0200cdd8iii kind:function(arm,size=0x50) addr:0x01ff8000
-_Z13func_01ff8050PPPFizE kind:function(arm,size=0x1c) addr:0x01ff8050
-_ZN17CDLChainProcessor13func_01ff806cEi kind:function(arm,size=0x80) addr:0x01ff806c
-_ZN17CDLChainProcessor13func_01ff80ecEv kind:function(arm,size=0x3c) addr:0x01ff80ec
+_Z15SendDisplayListP11Unk0200cdd8iii kind:function(arm,size=0x50) addr:0x01ff8000
+_Z21NotifyDisplayListSentPPPFizE kind:function(arm,size=0x1c) addr:0x01ff8050
+_ZN17CDLChainProcessor15SendCurrentListEi kind:function(arm,size=0x80) addr:0x01ff806c
+_ZN17CDLChainProcessor12AdvanceChainEv kind:function(arm,size=0x3c) addr:0x01ff80ec
 _ZN17CDLChainProcessor7func_v0Ev kind:function(arm,size=0xc) addr:0x01ff8128
 OS_IrqHandler kind:function(arm,size=0x68) addr:0x01ff8134
 OS_IrqHandler_ThreadSwitch kind:function(arm,size=0x17c) addr:0x01ff819c

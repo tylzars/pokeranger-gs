@@ -53,7 +53,7 @@ CNameEntryUsScene::CNameEntryUsScene() {
 CNameEntryUsScene::~CNameEntryUsScene() {}
 
 void CNameEntryUsScene::InitGraphics() {
-    data_020aa2d4->func_02002960(0, "NameEntryUsScene.cpp", 0x3d, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "NameEntryUsScene.cpp", 0x3d, __FUNCTION__);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
@@ -247,8 +247,8 @@ void CNameEntryUsScene::ReleaseResource() {
 s32 CNameEntryUsScene::func_v2() {
     UnkStruct_020b617c *t = &data_020b617c;
     UnkStruct_020aa770 *r = &data_020aa770;
-    CPadKey *p = gChapterProgress.func_0200148c();
-    CTouchPanel *q = gGameData.func_02001d9c();
+    CPadKey *p = gKeyInput.GetPadKey();
+    CTouchPanel *q = gTouchInput.GetTouchPanel();
 
     mUnk_14.func_02017f4c(0x1000);
     if (mUnk_10 == 0 && !data_020b61b0.func_02022664(0)) {
@@ -302,14 +302,14 @@ s32 CNameEntryUsScene::func_v2() {
             case 1: {
                 s32 a = -1;
                 s32 b = -1;
-                if (q->mUnk_0c) {
+                if (q->mPressed) {
                     struct Unk020d0b0c c[2] = {
                         {40, 93, 80, 19},
                         {136, 93, 80, 19},
                     };
                     s32 i = 0;
-                    s32 d = q->mUnk_04;
-                    s32 e = q->mUnk_06;
+                    s32 d = q->mX;
+                    s32 e = q->mY;
                     for (; i < 2; i++) {
                         if (c[i].func_ov016_020d0b0c_inline4(d, e)) {
                             a = i;
@@ -412,7 +412,7 @@ void CNameEntryUsScene::func_ov021_020d1350() {
     if (v2 != 0 || (v3 = mUnk_23f0) != -1) {
         return;
     }
-    v4 = gChapterProgress.func_0200148c()->mUnk_06;
+    v4 = gKeyInput.GetPadKey()->mPressed;
     if ((u16) (v4 & 0x200) != 0) {
         if (mUnk_23ac == 0) {
             mUnk_23ac = 2;
@@ -496,7 +496,7 @@ void CNameEntryUsScene::func_ov021_020d14ec() {
 s32 CNameEntryUsScene::func_ov021_020d1598() {
     UnkStruct_020b617c *t = &data_020b617c;
     s32 a = mUnk_23a8;
-    CPadKey *p = gChapterProgress.func_0200148c();
+    CPadKey *p = gKeyInput.GetPadKey();
 
     if (p->func_ov016_020d0b0c_inline(1) && mUnk_23f0 == -1) {
         func_ov021_020d1934(mUnk_23a8 + 12);
@@ -574,7 +574,7 @@ s32 CNameEntryUsScene::func_ov021_020d1810() {
     s32 v1;
     s32 v2;
 
-    gGameData.func_02001d9c();
+    gTouchInput.GetTouchPanel();
     v1 = mUnk_23a8;
     v2 = mUnk_14.func_0201692c(1);
     if (v2 >= 0xc && v2 < 0x4c) {
@@ -789,8 +789,7 @@ void CNameEntryUsScene::func_ov021_020d1f2c() {
 
     class UnkStruct_020aa770 *m = &data_020aa770;
     if (mUnk_23b0[0].mUnk_00 == -1) {
-        if ((u8) data_020bd32c.func_0205c3a4_inline()->mUnk_00_0 ==
-            0) {
+        if ((u8) data_020bd32c.func_0205c3a4_inline()->mUnk_00_0 == 0) {
             x = data_ov021_020d2388;
             for (v2 = 0; v2 < 3; v2++) {
                 func_ov021_020d1d98(v2, ((s32 *) &x)[v2], ((s32 *) &x)[v2 + 3]);
@@ -811,8 +810,8 @@ void CNameEntryUsScene::func_ov021_020d1f2c() {
         if (i < mUnk_23a0) {
             char *d = sp4;
             do {
-                s8 *p = (s8 *) mUnk_14.func_02016808(
-                    0, 0x4e, m->func_0200918c(0x10000ff, mUnk_23b0[i].mUnk_00 + 8), mUnk_23b0[i].mUnk_04);
+                s8 *p = (s8 *) mUnk_14.func_02016808(0, 0x4e, m->func_0200918c(0x10000ff, mUnk_23b0[i].mUnk_00 + 8),
+                                                     mUnk_23b0[i].mUnk_04);
                 v8 = 0;
                 while (TRUE) {
                     v9 = p[v8];
@@ -827,8 +826,7 @@ void CNameEntryUsScene::func_ov021_020d1f2c() {
             } while (i < mUnk_23a0);
         }
     }
-    CopyStringUpToSize(data_020bd32c.func_0205c3a4_inline()->mUnk_04, sp4,
-                       0x1f);
+    CopyStringUpToSize(data_020bd32c.func_0205c3a4_inline()->mUnk_04, sp4, 0x1f);
 }
 
 void CNameEntryUsScene::func_ov021_020d20f8() {

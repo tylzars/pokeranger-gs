@@ -139,9 +139,9 @@ Unk02005fc4Z::~Unk02005fc4Z() {
 
 void Unk02005fc4Z::func_02005fc4() {
     NNS_SndInit();
-    mUnk_00 = func_020010ec(0x50000, 4);
-    mUnk_04 = func_020010ec(0x1b800, 4);
-    mUnk_08 = func_020010ec(0xf000, 4);
+    mUnk_00 = AllocMemory(0x50000, 4);
+    mUnk_04 = AllocMemory(0x1b800, 4);
+    mUnk_08 = AllocMemory(0xf000, 4);
     mUnk_a0 = NNS_SndHeapCreate(mUnk_00, 0x50000);
     mUnk_a4 = NNS_SndHeapCreate(mUnk_04, 0x1b800);
     mUnk_a8 = NNS_SndHeapCreate(mUnk_08, 0xf000);
@@ -158,9 +158,9 @@ void Unk02005fc4Z::func_02005fc4() {
 }
 
 void Unk02005fc4Z::func_02006094() {
-    func_02001124(mUnk_a0);
-    func_02001124(mUnk_a4);
-    func_02001124(mUnk_a8);
+    FreeMemory(mUnk_a0);
+    FreeMemory(mUnk_a4);
+    FreeMemory(mUnk_a8);
 }
 
 void Unk02005fc4Z::func_020060b8() {

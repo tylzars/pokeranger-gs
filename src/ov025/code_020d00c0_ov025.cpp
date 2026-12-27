@@ -81,7 +81,7 @@ void CDoubleScreenScene::InitGraphics() {
 }
 
 void CDoubleScreenScene::LoadResource() {
-    data_020aa2d4->func_02002960(0, "DoubleScreenScene.cpp", 0x81, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "DoubleScreenScene.cpp", 0x81, __FUNCTION__);
     mUnk_14 = &data_ov025_020d2b10;
     func_ov025_020d0310();
     data_020b61b0.func_020224f0(0, 0x1e, 0);
@@ -96,8 +96,8 @@ void CDoubleScreenScene::func_ov025_020d0310() {
 }
 
 void CDoubleScreenScene::ReleaseResource() {
-    data_020aa2d4->func_020028bc();
-    data_020aa2d4->func_02002960(0, "DoubleScreenScene.cpp", 0xb2, __FUNCTION__);
+    gBinaryFileLoadManage->CancelAllLoads();
+    gBinaryFileLoadManage->SetAsync(0, "DoubleScreenScene.cpp", 0xb2, __FUNCTION__);
     mUnk_14->func_ov025_020d06a0();
     mUnk_14 = 0;
     func_0206515c();

@@ -58,8 +58,8 @@ void CEnvEffectGimickStorm::func_v6() {
     } while (v1 < 4);
     mUnk_17c = 0xa;
     mUnk_58 = 0xa;
-    mUnk_198 = (struct Unk02032b74 *) func_020010ec(mUnk_17c * 0x54, 4);
-    mUnk_19c = (struct Unk02032b74B *) func_020010ec(mUnk_17c * 0x24, 4);
+    mUnk_198 = (struct Unk02032b74 *) AllocMemory(mUnk_17c * 0x54, 4);
+    mUnk_19c = (struct Unk02032b74B *) AllocMemory(mUnk_17c * 0x24, 4);
 }
 
 void CEnvEffectGimickStorm::func_v7(void *a1) {

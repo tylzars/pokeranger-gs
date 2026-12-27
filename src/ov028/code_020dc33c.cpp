@@ -124,12 +124,10 @@ s32 func_ov028_020dc530(Unkov028_020db9d8 *a0, CBGText *a1, const func_ov028_020
               << 1;
         v15 = (e[v8].mUnk_02 & 7) > 4 ? 3 : 2;
         if (e[v8].mUnk_00 == 0) {
-            (a1)
-                ->func_02006818(0, v12, v15, 0x10 - (v12 >> 1), e[v8].mUnk_02 >> 3, a4, -1, 0, 0xe, 0x1000115, 0);
+            (a1)->func_02006818(0, v12, v15, 0x10 - (v12 >> 1), e[v8].mUnk_02 >> 3, a4, -1, 0, 0xe, 0x1000115, 0);
             a1->func_v3(0, v12 << 2, e[v8].mUnk_02 & 7, e[v8].mUnk_06, v11, 1);
         } else {
-            (a1)
-                ->func_02006818(0, v12, v15, e[v8].mUnk_00 >> 3, e[v8].mUnk_02 >> 3, a4, -1, 0, 0xe, 0x1000115, 0);
+            (a1)->func_02006818(0, v12, v15, e[v8].mUnk_00 >> 3, e[v8].mUnk_02 >> 3, a4, -1, 0, 0xe, 0x1000115, 0);
             a1->func_v3(0, e[v8].mUnk_00 & 7, e[v8].mUnk_02 & 7, e[v8].mUnk_06, v11, 0);
         }
         a4 += v12 + (v12 << 1);
@@ -142,7 +140,7 @@ CGameTitleScene::CGameTitleScene() {}
 CGameTitleScene::~CGameTitleScene() {}
 
 void CGameTitleScene::LoadResource() {
-    data_020aa2d4->func_02002960(0, "GameTitleScene.cpp", 0x36, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "GameTitleScene.cpp", 0x36, __FUNCTION__);
     CDemoContext *gp;
 
     gp = mUnk_14 = &data_ov028_020dd710;

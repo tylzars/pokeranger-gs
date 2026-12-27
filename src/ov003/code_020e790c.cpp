@@ -727,7 +727,7 @@ s32 Unkov003_020e461c::func_ov003_020e8f80(s32 a1, Unk020031ac *a2) {
                     v4 = &mUnk_1c[i];
                     b1.mUnk_00 = a2->mUnk_00 - v4->mUnk_0c.mUnk_00;
                     b1.mUnk_04 = a2->mUnk_04 - v4->mUnk_0c.mUnk_04;
-                    if (b1.func_020031ac() < 0x100000) {
+                    if (b1.LengthSquared() < 0x100000) {
                         return i;
                     }
                 }

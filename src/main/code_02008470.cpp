@@ -317,20 +317,20 @@ s32 Unk02007b08::func_02008b64() {
 }
 
 s32 Unk02007b08::func_02008bc4() {
-    CTouchPanel *gp = &gGameData.mUnk_00;
-    CPadKey *v1 = &gChapterProgress.mUnk_00;
+    CTouchPanel *gp = &gTouchInput.mDirect;
+    CPadKey *v1 = &gKeyInput.mPad;
 
-    if ((u16) (v1->mUnk_06 & 1) || (u16) (v1->mUnk_06 & 0x200) || (u16) (v1->mUnk_06 & 2) || gp->mUnk_0c) {
+    if ((u16) (v1->mPressed & 1) || (u16) (v1->mPressed & 0x200) || (u16) (v1->mPressed & 2) || gp->mPressed) {
         return 1;
     }
     return 0;
 }
 
 s32 Unk02007b08::func_02008c24() {
-    CTouchPanel *gp = &gGameData.mUnk_00;
-    CPadKey *v1 = &gChapterProgress.mUnk_00;
+    CTouchPanel *gp = &gTouchInput.mDirect;
+    CPadKey *v1 = &gKeyInput.mPad;
 
-    if ((u16) (v1->mUnk_04 & 1) || (u16) (v1->mUnk_04 & 0x200) || (u16) (v1->mUnk_04 & 2) || gp->mUnk_0d) {
+    if ((u16) (v1->mDown & 1) || (u16) (v1->mDown & 0x200) || (u16) (v1->mDown & 2) || gp->mDown) {
         return 1;
     }
     return 0;
@@ -349,20 +349,20 @@ Unk02008cdcZ::Unk02008cdcZ() {}
 Unk02008cdcZ::~Unk02008cdcZ() {
     CBinaryFile *v1 = &mUnk_04;
 
-    v1->func_v2();
+    v1->OnLoad();
 }
 
 void LoadFontFile(struct Unk02008cdcZ *a0, s32 a1) {
     CBinaryFileLoadManage *v1;
     s32 v2;
 
-    v1 = data_020aa2d4;
+    v1 = gBinaryFileLoadManage;
     a0->mUnk_00 = a1;
-    v2 = v1->mUnk_08;
-    data_020aa2d4->func_02002960(0, "TextFont.cpp", 0x31, __FUNCTION__);
-    v1->func_v0(&a0->mUnk_04, a0->mUnk_00, 0, 0);
+    v2 = v1->mIsAsync;
+    gBinaryFileLoadManage->SetAsync(0, "TextFont.cpp", 0x31, __FUNCTION__);
+    v1->Load(&a0->mUnk_04, a0->mUnk_00, 0, 0);
     InitFontUtf8(&a0->mUnk_1c, a0->mUnk_04.mUnk_0c);
-    data_020aa2d4->func_02002960(v2, "TextFont.cpp", 0x3f, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(v2, "TextFont.cpp", 0x3f, __FUNCTION__);
 }
 
 Unk020aa714::Unk020aa714() : mUnk_38(0) {}
@@ -372,10 +372,10 @@ Unk020aa714::~Unk020aa714() {}
 void Unk020aa714::func_02008dd8(s32 a1, s32 a2) {
     s32 v1;
 
-    v1 = func_02001154();
-    func_0200113c(0);
-    data_020aa2d4->func_v0(&mUnk_00[a1], a2, 0, 0);
-    func_0200113c(v1);
+    v1 = GetCurrentHeap();
+    SetCurrentHeap(0);
+    gBinaryFileLoadManage->Load(&mUnk_00[a1], a2, 0, 0);
+    SetCurrentHeap(v1);
 }
 
 void Unk020aa714::func_02008e30(s32 a1, s32 a2, s32 a3, s32 a4) {

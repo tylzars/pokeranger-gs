@@ -117,9 +117,9 @@ void CDemoLine::func_ov028_020d7a74(s32 a1) {
     s32 v5;
 
     v1 = 2;
-    v2 = gGameData.func_02001d9c();
-    if (v2->mUnk_0d != 0) {
-        func_ov028_020d7b08(v2->mUnk_04 - 0x80 << 0xc, v2->mUnk_06 - 0x60 << 0xc);
+    v2 = gTouchInput.GetTouchPanel();
+    if (v2->mDown != 0) {
+        func_ov028_020d7b08(v2->mX - 0x80 << 0xc, v2->mY - 0x60 << 0xc);
         v1 = 1;
     }
     v3 = mUnk_0c + v1;
@@ -159,7 +159,7 @@ void CDemoLine::func_ov028_020d7b08(s32 a1, s32 a2) {
         __typeof__(v2[v4]) *r6e = &v2[v4];
         v5 = a1 - r6e->mUnk_00;
         v6 = a2 - r6e->mUnk_04;
-        if (func_02003108(v5, v6) < 0x2000) {
+        if (ComputeApproxLength(v5, v6) < 0x2000) {
             return;
         }
         v8 = FX_Atan2Idx(v6, v5);

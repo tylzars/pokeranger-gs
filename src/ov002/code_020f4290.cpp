@@ -141,8 +141,8 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     setArea020f4380(&mUnk_818.mUnk_08, &mUnk_818.mUnk_1c, box, s2->mUnk_0d);
     setArea020f4380(&mUnk_838.mUnk_08, &mUnk_838.mUnk_1c, box, mUnk_920->mUnk_0d);
     struct Unk020031ac pos = data_ov002_021260e0->mUnk_b0.mUnk_70;
-    if (func_02003228(pos.mUnk_00 - func_v11()->mUnk_00) < 0xc0000) {
-        if (func_02003228(pos.mUnk_04 - func_v11()->mUnk_04) < 0xa0000) {
+    if (AbsValue(pos.mUnk_00 - func_v11()->mUnk_00) < 0xc0000) {
+        if (AbsValue(pos.mUnk_04 - func_v11()->mUnk_04) < 0xa0000) {
             data_ov002_021298b0.func_ov002_020ec880(&mUnk_804, 1);
         }
     }
@@ -495,7 +495,7 @@ s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
             if (k != NULL && k->mUnk_04_0) {
                 Unk020031ac l = *k->func_v11();
                 func_ov002_020f4d20_inline(l, *func_v11());
-                if (func_02003108(l.mUnk_00, l.mUnk_04) <= 0xc000) {
+                if (ComputeApproxLength(l.mUnk_00, l.mUnk_04) <= 0xc000) {
                     c = k;
                     mUnk_92c = 1;
                     if (a->func_02043d20((u8) j) != 1) {
@@ -507,14 +507,14 @@ s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
     } else {
         Unk020031ac l = *b->func_v11(-1)->func_v11();
         func_ov002_020f4d20_inline(l, *func_v11());
-        if (func_02003108(l.mUnk_00, l.mUnk_04) <= 0xc000) {
+        if (ComputeApproxLength(l.mUnk_00, l.mUnk_04) <= 0xc000) {
             mUnk_92c = 1;
         } else {
             CActor *k = b->func_v13(-1)->mUnk_04[0];
             if (k != NULL && k->mUnk_04_0) {
                 Unk020031ac m = *k->func_v11();
                 func_ov002_020f4d20_inline(m, *func_v11());
-                if (func_02003108(m.mUnk_00, m.mUnk_04) <= 0xc000) {
+                if (ComputeApproxLength(m.mUnk_00, m.mUnk_04) <= 0xc000) {
                     mUnk_92c = 1;
                 }
             }

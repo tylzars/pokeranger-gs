@@ -22,4 +22,4 @@ extern struct Unkov002_02129918 data_ov002_02129918;
 extern UnkStruct_020f80d0 data_ov002_0212991c;
 
 void operator delete(void *a) throw();
-s32 func_02003234(s32 a);
+s32 RandomBelow(s32 a);

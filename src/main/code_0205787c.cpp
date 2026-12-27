@@ -150,4 +150,3 @@ void func_02057ad0(void) {
     delete v1;
     data_020bd31c = 0;
 }
-

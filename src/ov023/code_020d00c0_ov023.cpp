@@ -49,7 +49,7 @@ void CWaterScene::InitGraphics() {
 }
 
 void CWaterScene::LoadResource() {
-    data_020aa2d4->func_02002960(0, "WaterScene.cpp", 0x90, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "WaterScene.cpp", 0x90, __FUNCTION__);
     mUnk_14 = &data_ov023_020d9470;
     func_ov023_020d0314();
     data_020b61b0.func_020224f0(0, 0x1e, 0);
@@ -70,8 +70,8 @@ void CWaterScene::func_ov023_020d0314() {
 }
 
 void CWaterScene::ReleaseResource() {
-    data_020aa2d4->func_020028bc();
-    data_020aa2d4->func_02002960(0, "WaterScene.cpp", 0xcc, __FUNCTION__);
+    gBinaryFileLoadManage->CancelAllLoads();
+    gBinaryFileLoadManage->SetAsync(0, "WaterScene.cpp", 0xcc, __FUNCTION__);
     mUnk_14->func_ov023_020d09d8();
     mUnk_14 = 0;
     func_0206515c();

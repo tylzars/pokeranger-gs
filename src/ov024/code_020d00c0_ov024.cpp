@@ -92,7 +92,7 @@ void CPlayerSelectScene::InitGraphics() {
 
 void CPlayerSelectScene::LoadResource() {
     struct Unk0200a910 b0;
-    data_020aa2d4->func_02002960(0, "PlayerSelectScene.cpp", 0x8f, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "PlayerSelectScene.cpp", 0x8f, __FUNCTION__);
     b0.mUnk_00 = 2;
     b0.func_0200a8b8(&b0.mUnk_04, 0x253c, 0);
     b0.func_0200a8b8(&b0.mUnk_20, 0x253e, 0);
@@ -346,15 +346,15 @@ static inline s32 func_ov024_020d0d18_inline2(CPlayerSelectScene *a0) {
 }
 s32 CPlayerSelectScene::func_ov024_020d0d18() {
     u32 i;
-    CTouchPanel *v1 = gGameData.func_02001d9c();
+    CTouchPanel *v1 = gTouchInput.GetTouchPanel();
     UnkStruct_020b617c *v5 = &data_020b617c;
-    CPadKey *v2 = gChapterProgress.func_0200148c();
+    CPadKey *v2 = gKeyInput.GetPadKey();
     s32 v3 = func_ov024_020d0d18_inline2(this);
     s32 v4 = 0;
 
-    if (v1->mUnk_0c != 0) {
-        s16 x = v1->mUnk_04;
-        s16 y = v1->mUnk_06;
+    if (v1->mPressed != 0) {
+        s16 x = v1->mX;
+        s16 y = v1->mY;
         for (i = 0; i < 2; i++) {
             if (func_ov024_020d0d18_inline(&data_ov024_020d1108[i], x, y) == 1) {
                 mUnk_68 = i;
@@ -363,13 +363,13 @@ s32 CPlayerSelectScene::func_ov024_020d0d18() {
             }
         }
     } else {
-        if ((u16) (v2->mUnk_06 & 1) != 0) {
+        if ((u16) (v2->mPressed & 1) != 0) {
             if (v3 >= 0) {
                 v4 = 1;
             }
-        } else if ((u16) (v2->mUnk_06 & 0x20) != 0) {
+        } else if ((u16) (v2->mPressed & 0x20) != 0) {
             mUnk_68 = 0;
-        } else if ((u16) (v2->mUnk_06 & 0x10) != 0) {
+        } else if ((u16) (v2->mPressed & 0x10) != 0) {
             mUnk_68 = 1;
         }
     }

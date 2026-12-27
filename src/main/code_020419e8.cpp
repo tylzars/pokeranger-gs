@@ -24,8 +24,8 @@ s32 CCaptureBG::func_020419e8(s32 a1, s32 a2) {
 
     func_02041adc();
     v2 = func_020aa2d4_inline();
-    data_020aa2d4->func_v0(&mUnk_0c, a1, 0, 0);
-    v2->func_v0(&mUnk_28, a2, 0, 0);
+    gBinaryFileLoadManage->Load(&mUnk_0c, a1, 0, 0);
+    v2->Load(&mUnk_28, a2, 0, 0);
     v3 = 0;
     mUnk_44 = NULL;
     mUnk_48 = 0;
@@ -56,13 +56,13 @@ void CCaptureBG::func_02041adc() {
     v1 = (s32) mUnk_44;
     if (v1 != 0) {
         data_020ab014.func_0200c37c(v1);
-        mUnk_0c.func_02002150();
+        mUnk_0c.Unload();
         mUnk_44 = 0;
     }
     struct Unkov002_02113460Y *v5 = mUnk_48;
     if (v5 != 0) {
         data_020ab234.func_0200cbb0(v5);
-        mUnk_28.func_02002150();
+        mUnk_28.Unload();
         mUnk_48 = 0;
     }
     mUnk_04 = -1;

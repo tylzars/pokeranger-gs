@@ -62,7 +62,7 @@ void InitHuffmanUncompContext(HuffmanDecompressionState *context, u8 *dest, cons
 // clang-format off
 // Unpacks the next r2 bytes of run-length data at r1. r0 = the state: 0x0 the target, 0x4 bytes left, 0xb the flag byte,
 // 0xc the length left of the run. Returns the bytes left.
-asm s32 ReadUncompRunLength8(RunLengthDecompressionState *context, struct Unk020aa2e0 *data, s32 len) {
+asm s32 ReadUncompRunLength8(RunLengthDecompressionState *context, struct UncompReadBuffer *data, s32 len) {
     stmfd sp!, {r4, r5, r6, r7, r8}
     ldr r3, [r0]
     ldr r4, [r0, #4]

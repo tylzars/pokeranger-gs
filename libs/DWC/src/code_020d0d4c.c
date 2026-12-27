@@ -6,14 +6,14 @@ s32 GetBeaconGgid(void) {
     return 0x401190;
 }
 
-struct CommandDispatcher *func_020010ec();
+struct CommandDispatcher *AllocMemory();
 
 void CreateCommandTable(const struct CommandHandler *table, s32 tableCount, s32 context) {
     struct CommandDispatcher **v1;
     s32 v2;
 
     if (!gCommandTable) {
-        gCommandTable = func_020010ec(0x18, 4);
+        gCommandTable = AllocMemory(0x18, 4);
     }
     v1 = &gCommandTable;
     v2 = 0;

@@ -51,8 +51,8 @@ CPlayerStatusScene::~CPlayerStatusScene() {}
 void CPlayerStatusScene::InitGraphics() {
     s32 v1;
 
-    v1 = func_020aa2d4_inline()->mUnk_08;
-    data_020aa2d4->func_02002960(0, "PlayerStatusScene.cpp", 0x40, __FUNCTION__);
+    v1 = func_020aa2d4_inline()->mIsAsync;
+    gBinaryFileLoadManage->SetAsync(0, "PlayerStatusScene.cpp", 0x40, __FUNCTION__);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
@@ -145,7 +145,7 @@ void CPlayerStatusScene::InitGraphics() {
     GXS_SetVisiblePlane(0x1f);
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    data_020aa2d4->func_02002960(v1, "PlayerStatusScene.cpp", 0xd6, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(v1, "PlayerStatusScene.cpp", 0xd6, __FUNCTION__);
 }
 
 void CPlayerStatusScene::LoadResource() {
@@ -392,8 +392,8 @@ s32 CPlayerStatusScene::func_v2() {
                 }
                 break;
         }
-        v4 = gChapterProgress.func_0200148c();
-        v5 = v4->mUnk_06;
+        v4 = gKeyInput.GetPadKey();
+        v5 = v4->mPressed;
         if ((u16) (v5 & 2) != 0) {
             v1->func_0202208c(0xe7);
             mUnk_14.func_02016c84(0, 6, 1);
@@ -407,7 +407,7 @@ s32 CPlayerStatusScene::func_v2() {
             mUnk_10 = 3;
             return -2;
         }
-        if ((u16) (v4->mUnk_06 & 0x10) != 0 && mUnk_14.func_02016db0(0, 0) != 0 && mUnk_23c0 == 0) {
+        if ((u16) (v4->mPressed & 0x10) != 0 && mUnk_14.func_02016db0(0, 0) != 0 && mUnk_23c0 == 0) {
             func_ov017_020d1ab8();
             mUnk_10 = 4;
             return -2;

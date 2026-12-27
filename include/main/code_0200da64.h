@@ -18,7 +18,7 @@ struct Unk020a1e78;
 struct Unk01ff8050B;
 struct Unk0200e3c0Z;
 class CScene;
-struct Unk020aa0a8;
+struct GameSystemParams;
 struct Unk0200e61cY;
 class CActorDataManage;
 struct Unk0200e9ccZ;
@@ -47,7 +47,7 @@ struct Unk0200e9ccZ {
     /* 24 */ s32 mUnk_24;
 };
 
-struct Unk02003040B;
+struct AcfHeader;
 struct Unk0200d5ecB {
     /* 0:0 */ s32 mUnk_00_0 : 1;
     /* 0:1 */ s32 mUnk_00_1 : 1;
@@ -57,7 +57,7 @@ struct Unk0200d5ecB {
 class CGameSystem {
 public:
     CGameSystem();
-    void InitSystem(struct Unk020aa0a8 *a1);
+    void InitSystem(struct GameSystemParams *a1);
     void func_0200dc38(CScene *(*a1)(s32), s32 a2);
     void func_0200dc5c(s32 (*a1)(s32, void **, void **));
     void func_0200dc70();

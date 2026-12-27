@@ -97,7 +97,7 @@ s32 func_ov002_0211e6b8(struct Unkov002_0211e6b8 *a0) {
     CActor *target = func_ov002_0211da90(a0->mUnk_04);
     Unk020031ac *pos = &v1->mUnk_7f4;
     Unk020031ac *to = target->func_v11();
-    s32 dist = func_02003108(to->mUnk_00 - pos->mUnk_00, to->mUnk_04 - pos->mUnk_04);
+    s32 dist = ComputeApproxLength(to->mUnk_00 - pos->mUnk_00, to->mUnk_04 - pos->mUnk_04);
     return dist < v1->mUnk_838->mUnk_16 << 0xc;
 }
 
@@ -113,7 +113,7 @@ s32 func_ov002_0211e70c(struct Unkov002_0211e6b8 *a0) {
     v2 = func_ov002_0211da90(a0->mUnk_04);
     v3 = v1->func_v11();
     v4 = v2->func_v11();
-    v5 = func_02003108(v4->mUnk_00 - v3->mUnk_00, v4->mUnk_04 - v3->mUnk_04);
+    v5 = ComputeApproxLength(v4->mUnk_00 - v3->mUnk_00, v4->mUnk_04 - v3->mUnk_04);
     v6 = v1->mUnk_838->mUnk_16;
     return v5 < v6 << 0xc;
 }
@@ -224,7 +224,7 @@ s32 func_ov002_0211e948(struct Unkov002_0211e948Y *a0) {
     return 0;
 }
 
-s32 func_ov002_0211e958(CFieldPokemon**a0) {
+s32 func_ov002_0211e958(CFieldPokemon **a0) {
     ((*a0))->func_ov002_020fa110();
     return 0;
 }

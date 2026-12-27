@@ -100,7 +100,7 @@ s32 CFieldTargetObjectFlyingPlate::func_ov002_020f2a0c(CFieldContext *a1) {
     v5 = func_v11();
     w.mUnk_00 -= v5->mUnk_00;
     w.mUnk_04 -= v5->mUnk_04;
-    return func_02003108(w.mUnk_00, w.mUnk_04) <= mUnk_85c << 0xc;
+    return ComputeApproxLength(w.mUnk_00, w.mUnk_04) <= mUnk_85c << 0xc;
 }
 
 s32 CFieldTargetObjectFlyingPlate::func_ov002_020f2a98(CFieldContext *a1) {
@@ -117,7 +117,7 @@ s32 CFieldTargetObjectFlyingPlate::func_ov002_020f2a98(CFieldContext *a1) {
     v1 = func_v11();
     s32 y = mUnk_92c;
     y -= v1->mUnk_04;
-    if (func_02003108(mUnk_928 - v1->mUnk_00, y) > mUnk_85c << 0xc) {
+    if (ComputeApproxLength(mUnk_928 - v1->mUnk_00, y) > mUnk_85c << 0xc) {
         return 1;
     }
     v2 = a1->func_v11(-1);
@@ -127,7 +127,7 @@ s32 CFieldTargetObjectFlyingPlate::func_ov002_020f2a98(CFieldContext *a1) {
     v6 = v4->mUnk_00 - v3->mUnk_00;
     v7 = v4->mUnk_04 - v3->mUnk_04;
     v8 = v2->mUnk_800 + v5 / 2;
-    if (func_02003108(v6, v7) <= v8) {
+    if (ComputeApproxLength(v6, v7) <= v8) {
         mUnk_b0.func_020139a0_inline();
         if (v2->mUnk_7f4 != 3) {
             v9 = mUnk_864;

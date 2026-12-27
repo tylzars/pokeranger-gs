@@ -144,7 +144,7 @@ void CEnvEffectLenzFlare::func_v7(void *a1) {
     mUnk_410 = 0;
     mUnk_408 = 0;
     mUnk_404 = 0;
-    mUnk_4c8 = (struct Unk0202cadcB *) func_020010ec(0x6c8, 4);
+    mUnk_4c8 = (struct Unk0202cadcB *) AllocMemory(0x6c8, 4);
     if (p1->mUnk_74 == 0xea) {
         mUnk_3c8.mUnk_04 = 1;
         mUnk_3f4 = 1;

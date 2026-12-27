@@ -132,7 +132,7 @@ void CCaptureContext::Init(struct Unk01ff8050B **a1) {
     data_ov003_0211e46c.func_0200e4f0(8);
     func_ov003_020d1d38();
     func_v11();
-    data_020aa2d4->func_02002960(1, "CaptureContext.cpp", 0xbb, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(1, "CaptureContext.cpp", 0xbb, __FUNCTION__);
 }
 
 void CCaptureContext::func_ov003_020d1d38() {
@@ -462,7 +462,7 @@ void CCaptureContext::Term() {
     data_ov003_0211e46c.func_0200e588();
     data_ov003_0211e4a4.func_0200e588();
     data_ov003_0211e4dc.func_0200e588();
-    data_020aa2d4->func_02002960(0, "CaptureContext.cpp", 0x2f3, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "CaptureContext.cpp", 0x2f3, __FUNCTION__);
     mUnk_1c = 0;
     data_020bd31c->func_02058584();
     func_02057ad0();
@@ -756,14 +756,14 @@ void CCaptureContext::func_ov003_020d3198(s32 a1) {
     if ((mUnk_28 & 2) == 0) {
         return;
     }
-    CTouchPanel *link = gGameData.func_02001d9c();
+    CTouchPanel *link = gTouchInput.GetTouchPanel();
     s32 count = 1;
     struct Unkov003_020e45d8 *manager = data_ov003_0211e230;
-    if (link->mUnk_0d == 0) {
+    if (link->mDown == 0) {
         b[1] = 0xff;
     } else {
-        b[0] = link->mUnk_04;
-        b[1] = link->mUnk_06;
+        b[0] = link->mX;
+        b[1] = link->mY;
     }
     func_ov003_020e4824(manager->mUnk_00, 0, (UnkU8x2 *) b, count);
 }
@@ -1322,9 +1322,9 @@ void func_ov003_020d3ff8(s32 a0, struct UnkS32x3 *a1, s32 a2) {
         return;
     }
     do {
-        data_020aa0c8.func_02001018(2);
+        gHeaps.GetFreeSize(2);
         func_0200e9cc(ge4dc, v1->mUnk_00, v1->mUnk_04, v1->mUnk_08, 0, 0, 0, 0, 0, 0);
-        data_020aa0c8.func_02001018(2);
+        gHeaps.GetFreeSize(2);
         v1++;
         v2++;
     } while (v2 < a2);
@@ -1355,9 +1355,9 @@ s32 CCaptureContext::func_ov003_020d4110() {
     CTouchPanel *v1;
     CPadKey *v2;
 
-    v1 = gGameData.func_02001d9c();
-    v2 = gChapterProgress.func_0200148c();
-    if (v1->mUnk_0c != 0 || (u16) (v2->mUnk_06 & 1) != 0) {
+    v1 = gTouchInput.GetTouchPanel();
+    v2 = gKeyInput.GetPadKey();
+    if (v1->mPressed != 0 || (u16) (v2->mPressed & 1) != 0) {
         return 1;
     }
     return 0;

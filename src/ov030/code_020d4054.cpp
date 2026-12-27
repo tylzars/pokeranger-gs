@@ -179,7 +179,8 @@ void CSignMemoOverwriteState::func_v11(CSignMemoContext *a1) {
     mUnk_c90.mUnk_c2c = 0x40000;
     mUnk_c90.mUnk_c30 = 0x67000;
     v2 = a1->mUnk_9c;
-    mUnk_c90.func_ov030_020d5038(data_020bd32c.func_0205c3a4_inline()->mUnk_1f0c[v2], data_020bd32c.func_0205c3a4_inline()->mUnk_5d0c[v2]);
+    mUnk_c90.func_ov030_020d5038(data_020bd32c.func_0205c3a4_inline()->mUnk_1f0c[v2],
+                                 data_020bd32c.func_0205c3a4_inline()->mUnk_5d0c[v2]);
     mUnk_c90.func_ov030_020d5088();
     mUnk_40.func_ov030_020d4fa0();
     mUnk_40.func_0203ead4(v1);

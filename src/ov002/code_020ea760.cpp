@@ -376,10 +376,10 @@ s32 CFieldPartyManage::func_ov002_020eaec8(Unk020031ac *a1, Unk020031ac *a2, s32
         s32 i = FX_Atan2Idx(dy, dx) >> 4 << 1;
         sx = FX_SinCosTable_[i + 1] << 4;
         sy = FX_SinCosTable_[i] << 4;
-        if (func_02003228(sx) > func_02003228(dx)) {
+        if (AbsValue(sx) > AbsValue(dx)) {
             sx = dx;
         }
-        if (func_02003228(sy) > func_02003228(dy)) {
+        if (AbsValue(sy) > AbsValue(dy)) {
             sy = dy;
         }
         next.mUnk_00 = cur.mUnk_00 + sx;
@@ -402,7 +402,7 @@ s32 CFieldPartyManage::func_ov002_020eaec8(Unk020031ac *a1, Unk020031ac *a2, s32
         }
         cur.mUnk_00 = next.mUnk_00;
         cur.mUnk_04 = next.mUnk_04;
-    } while (func_02003108(dx, dy) > 0x10000);
+    } while (ComputeApproxLength(dx, dy) > 0x10000);
     return 0;
 }
 

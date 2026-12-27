@@ -97,7 +97,7 @@ BOOL CFieldWildPokemon::func_ov002_020fe1ec(Unk020031ac *a1) {
     CFieldPlayer *t = data_ov002_021260e0->func_v11(mUnk_bc4);
 
     func_ov002_020fe1ec_inline3(v, *t->func_v11(), mUnk_b0.mUnk_04);
-    r = func_02003108(v.mUnk_00, v.mUnk_04);
+    r = ComputeApproxLength(v.mUnk_00, v.mUnk_04);
     Unk020031ac n = v;
     s32 f[2];
     s32 l[2];
@@ -127,7 +127,7 @@ BOOL CFieldWildPokemon::func_ov002_020fe1ec(Unk020031ac *a1) {
             } else {
                 Unk020031ac *a = t->func_v11();
                 Unk020031ac *b = t->func_v11();
-                l[i] = func_02003108(p[i].mUnk_00 - a->mUnk_00, p[i].mUnk_04 - b->mUnk_04);
+                l[i] = ComputeApproxLength(p[i].mUnk_00 - a->mUnk_00, p[i].mUnk_04 - b->mUnk_04);
                 break;
             }
         }
@@ -478,14 +478,14 @@ s32 func_ov002_020feddc(s32 a0, Unk020031ac pos, s32 angle, s32 range, u32 sprea
         v20 = v19->func_v11(v12);
         if (v20->mUnk_04_0 != 0 && (v11 <= 1 || v4->mUnk_1f30 == v20->mUnk_884)) {
             v21 = v20->func_v11();
-            s32 distance = func_02003108(v21->mUnk_00 - center->mUnk_00, v21->mUnk_04 - center->mUnk_04);
+            s32 distance = ComputeApproxLength(v21->mUnk_00 - center->mUnk_00, v21->mUnk_04 - center->mUnk_04);
             if (radius <= 0 || distance <= radius) {
                 v22 = v20->func_v11();
                 v23 = v22->mUnk_00 - pos.mUnk_00;
                 sp28.mUnk_00 = v23;
                 v24 = v22->mUnk_04 - pos.mUnk_04;
                 sp28.mUnk_04 = v24;
-                v25 = func_02003108(v23, v24);
+                v25 = ComputeApproxLength(v23, v24);
                 if (v25 <= range) {
                     if (spread == 0 && v25 < v9) {
                         v9 = v25;
@@ -494,11 +494,10 @@ s32 func_ov002_020feddc(s32 a0, Unk020031ac pos, s32 angle, s32 range, u32 sprea
                     if (v25 != 0) {
                         sp20.mUnk_00 = (FX_SinCosTable_[(angle >> 4 << 1) + 1]);
                         sp20.mUnk_04 = (FX_SinCosTable_[angle >> 4 << 1]);
-                        v26 = func_0200316c(&sp20, &sp28);
+                        v26 = DotVectors(&sp20, &sp28);
                         if (v26 != 0 &&
                             (s32) ((((s64) v26 << 0xc) / v25)) >
-                                (FX_SinCosTable_[((u16) ((s32) ((spread >> 1) << 0x10) / 0x168) >> 4 << 1) +
-                                                            1]) &&
+                                (FX_SinCosTable_[((u16) ((s32) ((spread >> 1) << 0x10) / 0x168) >> 4 << 1) + 1]) &&
                             v25 < v9) {
                             v9 = v25;
                             v10 = v12;
@@ -569,10 +568,10 @@ s32 CFieldWildPokemon::func_ov002_020ff110(s32 a1, s32 a2) {
         w.mUnk_00 = v7;
         v8 = w.mUnk_04 - v6->mUnk_04;
         w.mUnk_04 = v8;
-        v9 = func_02003108(v7, v8);
+        v9 = ComputeApproxLength(v7, v8);
         v10 = mUnk_838->mUnk_22;
         v11 = v2->mUnk_f0.mUnk_04 + v2->mUnk_f0.mUnk_08 - (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08);
-        if (v9 <= v10 << 0xc && func_02003228(v11) < 0x20000) {
+        if (v9 <= v10 << 0xc && AbsValue(v11) < 0x20000) {
             if (v2->func_v34(w.mUnk_00, v8, 0x14, a2, 0x1e, 0x10) != 0) {
                 data_020b617c.func_0202208c(0x1d);
                 return 1;
@@ -773,7 +772,7 @@ void CFieldWildPokemon::func_v57(s32 a1) {
     v6 = v4->mUnk_00 - v3->mUnk_00;
     sp0.mUnk_00 = v6;
     sp0.mUnk_04 = v5;
-    v7 = func_02003108(v6, v5);
+    v7 = ComputeApproxLength(v6, v5);
     if (v7 < 0x1000) {
         sp0.mUnk_00 = 0;
         sp0.mUnk_04 = 0;
@@ -938,7 +937,7 @@ s32 CFieldPokemonScriptManage::func_ov002_020ffbe0() {
                     v3 = 0;
                 }
                 if (v3 != 0) {
-                    v4->mUnk_04.func_02002150();
+                    v4->mUnk_04.Unload();
                 }
             }
         }
@@ -964,10 +963,10 @@ s32 CFieldPokemonScriptManage::func_ov002_020ffc84(s32 a1, s32 a2) {
         if (!isFree020ffc84(e)) {
             return 0;
         }
-        e->mUnk_04.func_02002150();
+        e->mUnk_04.Unload();
         mUnk_04[a1].mUnk_00 = 0;
     }
-    if (data_020aa2d4->func_v0(&mUnk_04[a1].mUnk_04, a2, 0, 0) != 0) {
+    if (gBinaryFileLoadManage->Load(&mUnk_04[a1].mUnk_04, a2, 0, 0) != 0) {
         mUnk_04[a1].mUnk_00 = 1;
         return 1;
     }

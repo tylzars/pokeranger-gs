@@ -141,7 +141,6 @@ CActor *CCapturePokemonManage::func_v8() {
     return new CCapturePokemon;
 }
 
-
 CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct Unkov003_0211de30B *a1, CCapturePokemonState *a2) {
     CCapturePokemon *v1;
     struct Unkov003_020f26f4B *v3;
@@ -215,7 +214,8 @@ static inline CCapturePokemon *func_ov003_020f37b8_inline() {
     return found;
 }
 
-CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, Unk02061940B *a3, CCapturePokemonState *a4) {
+CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, Unk02061940B *a3,
+                                                            CCapturePokemonState *a4) {
     CCapturePokemon *v2;
     CCapturePokemon *v6;
     Unkov003_020f26f4B *v7;

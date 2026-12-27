@@ -39,7 +39,7 @@ CFieldMapDataManage::~CFieldMapDataManage() {
 }
 
 void CFieldMapDataManage::func_0203f420() {
-    data_020aa2d4->func_v0(&mUnk_0c, 0x9b2, 0, 0);
+    gBinaryFileLoadManage->Load(&mUnk_0c, 0x9b2, 0, 0);
     mUnk_04 = mUnk_0c.func_02022740();
     mUnk_08 = mUnk_0c.func_0202272c();
 }

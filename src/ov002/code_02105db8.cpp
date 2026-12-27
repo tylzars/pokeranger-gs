@@ -136,10 +136,10 @@ void CFieldNpc::func_v2(s32 a1) {
         return;
     }
     Unk020031ac p = v2->mUnk_b0.mUnk_70;
-    if (func_02003228(p.mUnk_00 - func_v11()->mUnk_00) >= 0xc0000) {
+    if (AbsValue(p.mUnk_00 - func_v11()->mUnk_00) >= 0xc0000) {
         return;
     }
-    if (func_02003228(p.mUnk_04 - func_v11()->mUnk_04) >= 0xa0000) {
+    if (AbsValue(p.mUnk_04 - func_v11()->mUnk_04) >= 0xa0000) {
         return;
     }
     data_ov002_021298b0.func_ov002_020ec880(&mUnk_808, 1);
@@ -198,7 +198,7 @@ s32 CFieldNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
             v2.mUnk_04 = 0x18000;
             v2.mUnk_08 = 0xe0000;
             v2.mUnk_0c = 0x98000;
-            if (func_02003880(&v3, &v2) != 0) {
+            if (DoRectsOverlap(&v3, &v2) != 0) {
                 func_ov002_021063d8(a1);
             }
         }

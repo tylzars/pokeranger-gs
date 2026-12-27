@@ -47,11 +47,11 @@ struct UnkS32x4 data_020a88c0[60] = {
     {0x18, 0xf, 0x300f0000, 5},     {0x13, 0x3a, 0x303a0006, 0x12}, {0x62, 0xd1, 0x30d10001, 0x14}};
 
 void UnkStruct_020bd41c::func_0205f384() {
-    mUnk_00.func_02002150();
+    mUnk_00.Unload();
 }
 
 void UnkStruct_020bd41c::func_0205f390(s32 a1) {
-    data_020aa2d4->func_v0(this, a1, 0, 0);
+    gBinaryFileLoadManage->Load(this, a1, 0, 0);
 }
 
 struct Unkov003_020e2fa4X *UnkStruct_020bd41c::func_0205f3c4(s32 a1) {

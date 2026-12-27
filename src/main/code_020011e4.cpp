@@ -28,62 +28,62 @@
 #include "main/code_02001000.h"
 
 CPadKey::CPadKey() {
-    func_0200126c();
+    Init();
 }
 
 CPadKey::~CPadKey() {}
 
-void CPadKey::func_v2() {
-    mUnk_04 = 0;
-    mUnk_06 = 0;
-    mUnk_08 = 0;
-    mUnk_0a = 0;
-    MIi_CpuClearFast(0, mUnk_10, 0x20);
+void CPadKey::Reset() {
+    mDown = 0;
+    mPressed = 0;
+    mReleased = 0;
+    mRepeat = 0;
+    MIi_CpuClearFast(0, mRepeatTimers, 0x20);
 }
 
-void CPadKey::func_0200126c() {
-    func_v2();
-    mUnk_0c = 0x18;
-    mUnk_0d = 4;
+void CPadKey::Init() {
+    Reset();
+    mRepeatDelay = INPUT_REPEAT_DELAY;
+    mRepeatInterval = INPUT_REPEAT_INTERVAL;
 }
 
-s16 *CPadKey::func_02001294() {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s16 *v5;
-    s32 v6;
-    s16 v7;
+s16 *CPadKey::Update() {
+    s32 keys __attribute__((aligned(4)));
+    s32 prevKeys;
+    s32 bit;
+    s32 lastKeys;
+    s16 *timers;
+    s32 keyBit;
+    s16 timer;
 
-    v1 = func_v3();
-    v2 = mUnk_04;
-    v3 = 0;
-    mUnk_06 = v1 & (v1 ^ v2);
-    v4 = mUnk_04;
-    mUnk_08 = v4 & (v1 ^ v4);
-    mUnk_04 = v1;
-    mUnk_0a = v3;
-    v5 = (short *) mUnk_10;
-    while (v3 < 0x10) {
-        v6 = mUnk_04 & (1 << v3);
-        if (v6 != (v2 & (1 << v3))) {
-            mUnk_0a = mUnk_0a | v6;
-            mUnk_10[v3] = mUnk_0c;
+    keys = ReadKeys();
+    prevKeys = mDown;
+    bit = 0;
+    mPressed = keys & (keys ^ prevKeys);
+    lastKeys = mDown;
+    mReleased = lastKeys & (keys ^ lastKeys);
+    mDown = keys;
+    mRepeat = bit;
+    timers = (short *) mRepeatTimers;
+    while (bit < 0x10) {
+        keyBit = mDown & (1 << bit);
+        if (keyBit != (prevKeys & (1 << bit))) {
+            mRepeat = mRepeat | keyBit;
+            mRepeatTimers[bit] = mRepeatDelay;
         } else {
-            v7 = v5[v3] - 1;
-            v5[v3] = v7;
-            if (v7 <= 0) {
-                mUnk_0a = mUnk_0a | (mUnk_04 & (1 << v3));
-                mUnk_10[v3] = mUnk_0d;
+            timer = timers[bit] - 1;
+            timers[bit] = timer;
+            if (timer <= 0) {
+                mRepeat = mRepeat | (mDown & (1 << bit));
+                mRepeatTimers[bit] = mRepeatInterval;
             }
         }
-        v3++;
+        bit++;
     }
-    return v5;
+    return timers;
 }
 
-s32 CPadKey::func_v3() {
+s32 CPadKey::ReadKeys() {
     if (PM_GetLCDPower() != 1) {
         return 0;
     }
@@ -91,16 +91,16 @@ s32 CPadKey::func_v3() {
 }
 
 CPadKeyEmulator::CPadKeyEmulator() {
-    mUnk_30 = 0;
+    mKeys = 0;
 }
 
 CPadKeyEmulator::~CPadKeyEmulator() {}
 
-s32 CPadKeyEmulator::func_v3() {
-    return mUnk_30;
+s32 CPadKeyEmulator::ReadKeys() {
+    return mKeys;
 }
 
-void CPadKeyEmulator::func_v2() {
-    mUnk_30 = 0;
-    CPadKey::func_v2();
+void CPadKeyEmulator::Reset() {
+    mKeys = 0;
+    CPadKey::Reset();
 }

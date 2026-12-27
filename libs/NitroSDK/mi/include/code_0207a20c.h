@@ -64,7 +64,7 @@ typedef struct HuffmanDecompressionState {
     /* 1c */ u8 mTree[0x200];
 } HuffmanDecompressionState;
 
-struct Unk020aa2e0;
+struct UncompReadBuffer;
 
 #ifdef __cplusplus
 extern "C" {
@@ -73,7 +73,7 @@ extern "C" {
 void InitRunLengthUncompContext(RunLengthDecompressionState *context, u8 *dest, const MICompressionHeader *header);
 void MI_InitUncompContextLZ(MIUncompContextLZ *context, u8 *dest, const MICompressionHeader *header);
 void InitHuffmanUncompContext(HuffmanDecompressionState *context, u8 *dest, const MICompressionHeader *header);
-s32 ReadUncompRunLength8(RunLengthDecompressionState *context, struct Unk020aa2e0 *data, s32 len);
+s32 ReadUncompRunLength8(RunLengthDecompressionState *context, struct UncompReadBuffer *data, s32 len);
 s32 MI_ReadUncompLZ8(MIUncompContextLZ *context, u8 *data, s32 len);
 s32 ReadUncompHuffman(HuffmanDecompressionState *context, void *data, s32 len);
 

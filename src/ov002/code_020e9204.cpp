@@ -76,7 +76,7 @@ void CFieldCompanionState::func_v1(s32 a1, CFieldPokemon *a2) {
         s32 v5 = v2->mUnk_00 - v3->mUnk_00;
         s32 v6 = v2->mUnk_04 - v3->mUnk_04;
 
-        if ((u32) func_02003228(v5) < v4 << 0xc && (u32) func_02003228(v6) < v4 << 0xc) {
+        if ((u32) AbsValue(v5) < v4 << 0xc && (u32) AbsValue(v6) < v4 << 0xc) {
             a2->func_v7();
             mUnk_130 |= 2;
         } else {
@@ -134,8 +134,9 @@ void CFieldCompanionState::func_ov002_020e946c(CFieldPokemon *a1, s32 a2) {
 
     v3 = mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_10c);
     mUnk_14.func_ov002_020ec2b4(v3);
-    v4 = func_02003108(mUnk_08, mUnk_0c);
-    if (func_02003108(v3->mUnk_00 - a1->mUnk_b0.mUnk_04.mUnk_00, v3->mUnk_04 - a1->mUnk_b0.mUnk_04.mUnk_04) > v4) {
+    v4 = ComputeApproxLength(mUnk_08, mUnk_0c);
+    if (ComputeApproxLength(v3->mUnk_00 - a1->mUnk_b0.mUnk_04.mUnk_00, v3->mUnk_04 - a1->mUnk_b0.mUnk_04.mUnk_04) >
+        v4) {
         v5 = mUnk_14.mUnk_10c;
         Unk020031ac dir = v5->mUnk_134;
         Unk020031ac sp10;
@@ -188,10 +189,11 @@ void CFieldCompanionState::func_ov002_020e96cc(CFieldPokemon *a1, s32 a2) {
 
     Unk020031ac *v1 __attribute__((aligned(4))) = mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_10c);
     mUnk_14.func_ov002_020ec2b4(v1);
-    v2 = func_02003108(v1->mUnk_00 - a1->mUnk_b0.mUnk_04.mUnk_00, v1->mUnk_04 - a1->mUnk_b0.mUnk_04.mUnk_04);
+    v2 = ComputeApproxLength(v1->mUnk_00 - a1->mUnk_b0.mUnk_04.mUnk_00, v1->mUnk_04 - a1->mUnk_b0.mUnk_04.mUnk_04);
     if (a1->mUnk_0c == 1) {
         v3 = mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_108);
-        if (func_02003108(v3->mUnk_00 - a1->mUnk_b0.mUnk_04.mUnk_00, v3->mUnk_04 - a1->mUnk_b0.mUnk_04.mUnk_04) < v2) {
+        if (ComputeApproxLength(v3->mUnk_00 - a1->mUnk_b0.mUnk_04.mUnk_00, v3->mUnk_04 - a1->mUnk_b0.mUnk_04.mUnk_04) <
+            v2) {
             func_ov002_020e986c(a1, 1);
             return;
         }
@@ -238,7 +240,7 @@ void CFieldCompanionState::func_ov002_020e98a4(CFieldPokemon *a1, Unk020031ac *a
     mUnk_130 |= 0x10;
     u16 h = (a1->mUnk_124 & ~0x3fff) + 0x2000;
     s32 ang = FX_Atan2Idx(dy, dx);
-    s32 d = func_02003228(ang - h);
+    s32 d = AbsValue(ang - h);
     if (d > 0x8000) {
         d = 0x10000 - d;
     }
@@ -335,5 +337,5 @@ void CFieldCompanionState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
         return;
     }
     v12->mUnk_1f20 = a2;
-    func_ov002_020dabcc(& a1->mUnk_1df8, 0, this);
+    func_ov002_020dabcc(&a1->mUnk_1df8, 0, this);
 }

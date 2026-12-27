@@ -6,7 +6,7 @@
 #include "code_020d0d4c.h"
 #include "code_020d2934.h"
 
-struct SessionControlWork *func_020010ec();
+struct SessionControlWork *AllocMemory();
 
 u8 data_ov027_020ea9a8[32] = {0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0,
                               0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -17,7 +17,7 @@ void CreateSessionWork(s32 mode) {
     if (gSessionWork) {
         return;
     }
-    v1 = func_020010ec(0x44, 4);
+    v1 = AllocMemory(0x44, 4);
     gSessionWork = v1;
     MI_CpuFill8(v1, 0, 0x44);
     gSessionWork->mWaitTimer = 0x32;

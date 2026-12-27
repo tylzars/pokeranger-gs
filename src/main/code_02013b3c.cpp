@@ -266,7 +266,7 @@ void CLargeBmpMapBase::func_0201406c(char *a1, s32 a2) {
     void *dest;
     s32 size;
     s32 idx;
-    struct Unk020aa2e0 *buf[2];
+    struct UncompReadBuffer *buf[2];
     s32 result[2];
     FSFile file;
     HuffmanDecompressionState context;
@@ -276,8 +276,8 @@ void CLargeBmpMapBase::func_0201406c(char *a1, s32 a2) {
     FS_InitFile(&file);
     FS_OpenFile(&file, path);
     idx = 0;
-    struct Unk020aa2e0 *data = &data_020aa2e0;
-    buf[1] = (struct Unk020aa2e0 *) &data->mUnk_200;
+    struct UncompReadBuffer *data = &gUncompReadBuffer;
+    buf[1] = (struct UncompReadBuffer *) &data->mSecondHalf;
     buf[0] = data;
     size = 0x200;
     other = 1;
@@ -285,7 +285,7 @@ void CLargeBmpMapBase::func_0201406c(char *a1, s32 a2) {
     p[0] = idx;
     p[1] = idx;
     FS_ReadFile(&file, data, 4);
-    dest = func_020010ec(buf[0]->mUnk_00 >> 8, -4);
+    dest = AllocMemory(buf[0]->mHeaderWord >> 8, -4);
     InitHuffmanUncompContext(&context, (u8 *) dest, (MICompressionHeader *) buf[0]);
     result[idx] = FS_ReadFileAsync(&file, buf[idx], size - 4);
     for (;;) {
@@ -339,8 +339,8 @@ void CLargeBmpMapBase::func_020141a8(void *a1, s32 a2) {
         mUnk_54 = 0x18;
         mUnk_56 = 0x14;
     }
-    mUnk_116c = (Unk02003040B *) a1;
-    mUnk_1170 = func_020010ec(func_02015f20(0), 4);
+    mUnk_116c = (AcfHeader *) a1;
+    mUnk_1170 = AllocMemory(func_02015f20(0), 4);
     func_02015f6c(0, mUnk_1170);
     func_020142d0((struct Unk020d6408D *) mUnk_1170, a2);
     mUnk_1174 = 1;
@@ -419,7 +419,7 @@ void CLargeBmpMapBase::func_020142d0(struct Unk020d6408D *a1, s32 a2) {
                 break;
         }
     }
-    mUnk_10f8 = (u8 *) func_020010ec(mUnk_3c->mUnk_04 * (mUnk_48 + mUnk_4c), 4);
+    mUnk_10f8 = (u8 *) AllocMemory(mUnk_3c->mUnk_04 * (mUnk_48 + mUnk_4c), 4);
     for (v15 = 0; v15 < mUnk_48; v15++) {
         mUnk_40[v15] = mUnk_3c->mUnk_04 * v15 + mUnk_10f8;
     }
@@ -498,12 +498,12 @@ void CLargeBmpMapBase::func_02014748() {
     s32 v1;
 
     mUnk_3c = 0;
-    mUnk_24.func_02002150();
+    mUnk_24.Unload();
     if (mUnk_10f8 != 0) {
-        func_02001124(mUnk_10f8);
+        FreeMemory(mUnk_10f8);
         mUnk_10f8 = 0;
     }
-    data_020aa2d4->func_02002330(2);
+    gBinaryFileLoadManage->CloseArchive(2);
     mUnk_1148 = 0;
     mUnk_114c = 0;
     v2 = mUnk_1158;
@@ -517,11 +517,11 @@ void CLargeBmpMapBase::func_02014748() {
     mUnk_1158 = -1;
     mUnk_115c = -1;
     if (mUnk_116c != 0) {
-        func_02001124(mUnk_116c);
+        FreeMemory(mUnk_116c);
         mUnk_116c = 0;
     }
     if (mUnk_1170 != 0) {
-        func_02001124(mUnk_1170);
+        FreeMemory(mUnk_1170);
         mUnk_1170 = 0;
     }
     if (mUnk_40 != 0) {
@@ -605,7 +605,7 @@ void CLargeBmpMapBase::func_02014944(s32 a1, s32 a2) {
     mUnk_112c = v7 * 0x20;
     if (mUnk_116c != 0) {
         v9 = func_02015f20(1);
-        v10 = (u8 *) func_020010ec(v9, -4);
+        v10 = (u8 *) AllocMemory(v9, -4);
         func_02015f6c(1, v10);
         DC_StoreRange(v10, v9);
         GX_BeginLoadTexPltt();
@@ -614,15 +614,15 @@ void CLargeBmpMapBase::func_02014944(s32 a1, s32 a2) {
         if (v10 == 0) {
             return;
         }
-        func_02001124(v10);
+        FreeMemory(v10);
         return;
     }
-    data_020aa2d4->func_v0(&mUnk_0c, 0x2000001, 0, 0);
+    gBinaryFileLoadManage->Load(&mUnk_0c, 0x2000001, 0, 0);
     DC_StoreRange(mUnk_0c.mUnk_0c, mUnk_0c.mUnk_04);
     GX_BeginLoadTexPltt();
     GX_LoadTexPltt((u8 *) mUnk_0c.mUnk_0c + 0x10, mUnk_1144, mUnk_114c);
     GX_EndLoadTexPltt();
-    mUnk_0c.func_02002150();
+    mUnk_0c.Unload();
 }
 
 static inline s32 func_02014adc_clamp(s32 v, s32 max) {
@@ -646,7 +646,7 @@ void CLargeBmpMapBase::func_02014adc(s32 a1, s32 a2) {
         s32 i;
         s32 j;
         d = mUnk_1120 - mUnk_1128;
-        func_02003228(d);
+        AbsValue(d);
         edge = -1;
         if (d >= 0x20) {
             d = d / 0x20 << 5;
@@ -924,8 +924,8 @@ CLargeBmpMapLayerPlane::~CLargeBmpMapLayerPlane() {
 
 void CLargeBmpMapLayerPlane::func_02015534(s32 a1) {
     if (a1 != 0) {
-        mUnk_b4 = (s32 **) func_020010ec(0x900, 4);
-        mUnk_6c = func_020010ec(0xb2f8, 4);
+        mUnk_b4 = (s32 **) AllocMemory(0x900, 4);
+        mUnk_6c = AllocMemory(0xb2f8, 4);
         mUnk_70 = 0xb2f8;
         mUnk_e8 = 0x180;
         mUnk_ea = 0x180;
@@ -933,8 +933,8 @@ void CLargeBmpMapLayerPlane::func_02015534(s32 a1) {
         mUnk_ee = 0x18;
         return;
     }
-    mUnk_b4 = (s32 **) func_020010ec(0x780, 4);
-    mUnk_6c = func_020010ec(0x9560, 4);
+    mUnk_b4 = (s32 **) AllocMemory(0x780, 4);
+    mUnk_6c = AllocMemory(0x9560, 4);
     mUnk_70 = 0x9560;
     mUnk_e8 = 0x180;
     mUnk_ea = 0x140;
@@ -948,14 +948,14 @@ void CLargeBmpMapLayerPlane::func_020155d8() {
 
     v1 = mUnk_b4;
     if (v1 != 0) {
-        func_02001124(v1);
+        FreeMemory(v1);
         mUnk_b4 = 0;
     }
     v2 = mUnk_6c;
     if (v2 == 0) {
         return;
     }
-    func_02001124(v2);
+    FreeMemory(v2);
     mUnk_6c = 0;
 }
 
@@ -980,10 +980,11 @@ s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020031ac *p2) {
         MTX_Concat43(&spc, v4, v4);
         v5 = &mUnk_b8;
         TranslateApplyMatrix4x3(v5, v5, -((rp.mUnk_00 >> 0xc) % mUnk_e8 + 0x80 << 0xc),
-                      -((rp.mUnk_04 >> 0xc) % mUnk_ea + 0x60 << 0xc), a1 + 1);
+                                -((rp.mUnk_04 >> 0xc) % mUnk_ea + 0x60 << 0xc), a1 + 1);
     } else {
         v6 = &mUnk_b8;
-        TranslateApplyMatrix4x3(v6, v6, -((rp.mUnk_00 >> 0xc) % mUnk_e8 << 0xc), -((rp.mUnk_04 >> 0xc) % mUnk_ea << 0xc), a1 + 1);
+        TranslateApplyMatrix4x3(v6, v6, -((rp.mUnk_00 >> 0xc) % mUnk_e8 << 0xc),
+                                -((rp.mUnk_04 >> 0xc) % mUnk_ea << 0xc), a1 + 1);
     }
     v7 = &mUnk_b8;
     MTX_ScaleApply43(v7, v7, 0x1000000, 0x1000000, 0x1000);
@@ -1212,30 +1213,30 @@ void CLargeBmpMapLayerPlane::func_02015ef4(s32 a1, s32 a2, s32 a3) {
 }
 
 s32 CLargeBmpMapBase::func_02015f20(s32 a1) {
-    Unk02003040B *b0;
+    AcfHeader *b0;
 
     if (mUnk_116c == 0) {
         return 0;
     }
     b0 = 0;
-    func_02003058(&b0, mUnk_116c);
-    return func_02003094(&b0, a1);
+    SetAcfHeader(&b0, mUnk_116c);
+    return GetAcfFileSize(&b0, a1);
 }
 
 s32 CLargeBmpMapBase::func_02015f6c(s32 a1, void *a2) {
     s32 *v1;
     s32 v2;
     s32 v3;
-    Unk02003040B *b0;
+    AcfHeader *b0;
 
     if (mUnk_116c != 0) {
         b0 = 0;
-        func_02003058(&b0, mUnk_116c);
-        v1 = (s32 *) func_02003060(&b0, a1);
-        v2 = func_020030c4(&b0, a1);
-        v3 = func_02003094(&b0, a1);
+        SetAcfHeader(&b0, mUnk_116c);
+        v1 = (s32 *) GetAcfFileData(&b0, a1);
+        v2 = GetAcfFileCompression(&b0, a1);
+        v3 = GetAcfFileSize(&b0, a1);
         if (v2 != 0) {
-            if ((*v1 & 0xf0) == 0x10) {
+            if ((*v1 & 0xf0) == COMPRESSION_TYPE_LZ) {
                 func_02079fa8(v1, (struct Unk0200bb78 **) a2);
             }
         } else {

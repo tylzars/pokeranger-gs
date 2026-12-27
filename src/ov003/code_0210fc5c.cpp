@@ -305,7 +305,7 @@ struct P478 {
     s32 x, y;
 };
 static inline s32 len478(struct P478 p) {
-    return func_02003108(p.x, p.y);
+    return ComputeApproxLength(p.x, p.y);
 }
 static inline void set478(Vec3 *d, Vec3 v) {
     d->x = v.x;
@@ -415,9 +415,7 @@ void CSkyEnemyObject::func_ov003_021106e4() {
         mUnk_1dc.x = v3 + v1 * (mUnk_758.x - v3) / v2;
         v4 = mUnk_74c.z;
         mUnk_1dc.z = v4 + mUnk_768 * (mUnk_758.z - v4) / mUnk_764;
-        v5 = mUnk_74c.y +
-             (FX_SinCosTable_[((u16) ((mUnk_768 << 0xf) / mUnk_764 + 0x4000) >> 4) << 1]
-              << 6);
+        v5 = mUnk_74c.y + (FX_SinCosTable_[((u16) ((mUnk_768 << 0xf) / mUnk_764 + 0x4000) >> 4) << 1] << 6);
         mUnk_1dc.y = v5;
         if (v5 < -0x20000) {
             if (mUnk_c90 < 0) {
@@ -882,7 +880,7 @@ void CSkyEnemyObject::func_ov003_02111480(Vec3 *a1, s32 a2, s32 a3) {
     mUnk_74c.x = func_v11()->mUnk_00 + (x >> 1);
     mUnk_74c.y = func_v11()->mUnk_04 + (y >> 1);
     mUnk_74c.z = mUnk_1dc.z;
-    mUnk_794 = func_02003108(x, y) >> 1;
+    mUnk_794 = ComputeApproxLength(x, y) >> 1;
     mUnk_798 = a2;
     mUnk_758.x = a1->x;
     mUnk_758.y = a1->y;
@@ -985,7 +983,7 @@ void CSkyEnemyObject::func_ov003_0211175c() {
         return;
     }
     v8 = mUnk_1d8->mUnk_104;
-    v9 = func_02003108(pos.x - v8->x, z - v8->z);
+    v9 = ComputeApproxLength(pos.x - v8->x, z - v8->z);
     if (v7 < 0) {
         v7 = -v7;
     }
@@ -1023,7 +1021,7 @@ void CSkyEnemyObject::func_ov003_021118c8() {
     v3 = b0.mUnk_00[0] - v2->x;
     v4 = b0.mUnk_00[2] - v2->z;
     v5 = data_ov003_02123148;
-    if (func_02003108(v3, v4) >= 0x60000) {
+    if (ComputeApproxLength(v3, v4) >= 0x60000) {
         return;
     }
     v6 = (s16) FX_Atan2Idx(-v3, -v4) - mUnk_1d8->mUnk_58.y;

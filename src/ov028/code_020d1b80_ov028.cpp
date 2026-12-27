@@ -75,7 +75,7 @@ void CDemoScene::LoadResource() {
     FS_LoadOverlay(0, id);
     h = ~(s32) func_ov028_020d22f0;
     v1 += (func_ov000_020d0550((void (*)()) func_ov028_020d1b80, func_ov028_020d22f0, 0) == h) << 7;
-    data_020aa2d4->func_02002960(0, "DemoScene.cpp", 0xc5, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "DemoScene.cpp", 0xc5, __FUNCTION__);
     mUnk_14 = &data_ov028_020dd710;
     mUnk_10 = (CDemoState *) mUnk_14->func_v0(1);
     mUnk_14->mUnk_1c0 = 1;
@@ -104,8 +104,8 @@ void CDemoScene::func_v14() {
 }
 
 void CDemoScene::ReleaseResource() {
-    data_020aa2d4->func_020028bc();
-    data_020aa2d4->func_02002960(0, "DemoScene.cpp", 0x10e, __FUNCTION__);
+    gBinaryFileLoadManage->CancelAllLoads();
+    gBinaryFileLoadManage->SetAsync(0, "DemoScene.cpp", 0x10e, __FUNCTION__);
     mUnk_14->func_ov028_020d2410();
     mUnk_14 = 0;
     func_0206515c();

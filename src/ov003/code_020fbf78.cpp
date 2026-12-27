@@ -142,7 +142,7 @@ s32 CCaptureCheckReleaseState::ProcMain(Unkov003_020fc174B *a1, s32 a2, CCapture
     BOOL b;
     struct Unkov003_020d1d38T *c;
 
-    gGameData.func_02001d9c();
+    gTouchInput.GetTouchPanel();
     a = func_ov003_020fc174_inline();
     switch (mUnk_16) {
         case 0:
@@ -157,7 +157,7 @@ s32 CCaptureCheckReleaseState::ProcMain(Unkov003_020fc174B *a1, s32 a2, CCapture
                 data_020b4da4.func_0201da34();
                 data_020b4da4.Init(1, 0, 1);
                 data_020b4da4.LoadReleaseButton();
-                data_020aa2d4->func_02002960(1, "CaptureCheckReleaseState.cpp", 0xee, __FUNCTION__);
+                gBinaryFileLoadManage->SetAsync(1, "CaptureCheckReleaseState.cpp", 0xee, __FUNCTION__);
                 mUnk_08 = data_020aa770.func_0200910c(0x10000e9);
                 mUnk_0c = data_020aa770.func_0200910c(0x100010e);
                 mUnk_10 = 0;
@@ -376,7 +376,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc9fc() {
         switch (v1) {
             case 1:
                 v6 = mUnk_30;
-                if (func_02003228(v6->func_v11()->mUnk_00 - 0x80000) >= 0x60000) {
+                if (AbsValue(v6->func_v11()->mUnk_00 - 0x80000) >= 0x60000) {
                     mUnk_30->mUnk_f0.func_02013d90(0x40000, 0x20, 0x40000);
                     mUnk_18 = 2;
                 }

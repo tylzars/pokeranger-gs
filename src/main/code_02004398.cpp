@@ -17,17 +17,11 @@
 
 struct Unk02005054Z data_020a1f14[2] = {{func_020042f8, 0x4000}, {0, 1}};
 
-struct Unk02005054Z data_020a1f48[5] = {{func_020042e8, 0x8b9c},
-                                        {func_020042dc, 4},
-                                        {func_020042cc, 0x88},
-                                        {func_020042c0, 4},
-                                        {0, 1}};
+struct Unk02005054Z data_020a1f48[5] = {
+    {func_020042e8, 0x8b9c}, {func_020042dc, 4}, {func_020042cc, 0x88}, {func_020042c0, 4}, {0, 1}};
 
-struct Unk02005054Z data_020a1f70[5] = {{func_020042e8, 0x8b9c},
-                                        {func_020042dc, 4},
-                                        {func_020042cc, 0x88},
-                                        {func_020042c0, 4},
-                                        {0, 2}};
+struct Unk02005054Z data_020a1f70[5] = {
+    {func_020042e8, 0x8b9c}, {func_020042dc, 4}, {func_020042cc, 0x88}, {func_020042c0, 4}, {0, 2}};
 
 struct Unk02005054Z *data_020a1f24[9] = {data_020a1f70, data_020a1f48, data_020a1f14, data_020a1f14, data_020a1f14,
                                          data_020a1f14, data_020a1f14, data_020a1f14, data_020a1f14};
@@ -115,10 +109,10 @@ void UnkStruct_02004304::func_020044f8(s32 a1) {
     v1 = func_020043c4(a1);
     v2 = mUnk_5c;
     if (v2 != 0) {
-        func_02001124(v2);
+        FreeMemory(v2);
         mUnk_5c = 0;
     }
-    mUnk_5c = (u8 *) func_020010ec(v1, 4);
+    mUnk_5c = (u8 *) AllocMemory(v1, 4);
     mUnk_60 = v1;
     mUnk_64 = func_020043f8(a1);
     mUnk_6a = a1;

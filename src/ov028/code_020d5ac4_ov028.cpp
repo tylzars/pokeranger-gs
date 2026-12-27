@@ -87,7 +87,7 @@ CDemoLargeBmpMap::~CDemoLargeBmpMap() {
     func_ov028_020d62ac();
 }
 
-static inline void readNext(FSFile *a0, struct Unk020aa2e0 **a1, s32 *a2, s32 a3, s32 a4) {
+static inline void readNext(FSFile *a0, struct UncompReadBuffer **a1, s32 *a2, s32 a3, s32 a4) {
     a2[a3] = FS_ReadFileAsync(a0, a1[a3], a4);
 }
 
@@ -99,7 +99,7 @@ void CDemoLargeBmpMap::func_ov028_020d5d20(void *a1) {
     s32 v5;
     void *v6;
     s32 v11;
-    struct Unk020aa2e0 *b20[2];
+    struct UncompReadBuffer *b20[2];
     s32 b12[2];
     FSFile b632;
     HuffmanDecompressionState b92;
@@ -109,17 +109,17 @@ void CDemoLargeBmpMap::func_ov028_020d5d20(void *a1) {
     OS_SPrintf(b28, "data/mapz/%s.acz", a1);
     FS_InitFile(&b632);
     FS_OpenFile(&b632, b28);
-    struct Unk020aa2e0 *p = &data_020aa2e0;
+    struct UncompReadBuffer *p = &gUncompReadBuffer;
     v3 = 0;
     v12 = 0x200;
     v5 = 1;
-    b20[1] = (struct Unk020aa2e0 *) &p->mUnk_200;
+    b20[1] = (struct UncompReadBuffer *) &p->mSecondHalf;
     b20[0] = p;
     v4 = b12;
     v4[0] = v3;
     v4[1] = v3;
     FS_ReadFile(&b632, p, 4);
-    v6 = func_020010ec(b20[0]->mUnk_00 >> 8, -4);
+    v6 = AllocMemory(b20[0]->mHeaderWord >> 8, -4);
     InitHuffmanUncompContext(&b92, (u8 *) v6, (MICompressionHeader *) b20[0]);
     readNext(&b632, b20, b12, v3, v12 - 4);
     while (TRUE) {
@@ -146,7 +146,7 @@ void CDemoLargeBmpMap::func_ov028_020d5d20(void *a1) {
 
 void CDemoLargeBmpMap::func_ov028_020d5e64(void *a1) {
     mUnk_e20c = a1;
-    mUnk_e210 = func_020010ec(func_ov028_020d7720(0), 4);
+    mUnk_e210 = AllocMemory(func_ov028_020d7720(0), 4);
     func_ov028_020d776c(0, mUnk_e210);
     func_ov028_020d5ebc(mUnk_e210);
     mUnk_e214 = 1;
@@ -216,7 +216,7 @@ void CDemoLargeBmpMap::func_ov028_020d5ebc(void *a1) {
                 break;
         }
     }
-    mUnk_e198 = func_020010ec(mUnk_3c->mUnk_04 * 0x1a, 4);
+    mUnk_e198 = AllocMemory(mUnk_3c->mUnk_04 * 0x1a, 4);
     for (s32 v15 = 0; v15 < 0xa; v15++) {
         mUnk_40[v15].mUnk_00 = (struct Unkov028_020d6becD *) (mUnk_3c->mUnk_04 * v15 + (s32) mUnk_e198);
     }
@@ -290,13 +290,13 @@ void CDemoLargeBmpMap::func_ov028_020d62ac() {
     void *v5;
 
     mUnk_3c = 0;
-    mUnk_24.func_02002150();
+    mUnk_24.Unload();
     v1 = mUnk_e198;
     if (v1 != 0) {
-        func_02001124(v1);
+        FreeMemory(v1);
         mUnk_e198 = 0;
     }
-    data_020aa2d4->func_02002330(2);
+    gBinaryFileLoadManage->CloseArchive(2);
     mUnk_e1e8 = 0;
     mUnk_e1ec = 0;
     v2 = mUnk_e1f8;
@@ -311,12 +311,12 @@ void CDemoLargeBmpMap::func_ov028_020d62ac() {
     mUnk_e1fc = -1;
     v4 = mUnk_e20c;
     if (v4 != 0) {
-        func_02001124(v4);
+        FreeMemory(v4);
         mUnk_e20c = 0;
     }
     v5 = mUnk_e210;
     if (v5 != 0) {
-        func_02001124(v5);
+        FreeMemory(v5);
         mUnk_e210 = 0;
     }
     mUnk_e214 = 0;
@@ -380,7 +380,7 @@ void CDemoLargeBmpMap::func_ov028_020d6460(s32 a1, s32 a2) {
     mUnk_e1cc = v7 << 5;
     if (mUnk_e20c != 0) {
         v9 = func_ov028_020d7720(1);
-        v10 = (u8 *) func_020010ec(v9, -4);
+        v10 = (u8 *) AllocMemory(v9, -4);
         func_ov028_020d776c(1, v10);
         DC_StoreRange(v10, v9);
         GX_BeginLoadTexPltt();
@@ -389,15 +389,15 @@ void CDemoLargeBmpMap::func_ov028_020d6460(s32 a1, s32 a2) {
         if (v10 == 0) {
             return;
         }
-        func_02001124(v10);
+        FreeMemory(v10);
         return;
     }
-    data_020aa2d4->func_v0(&mUnk_0c, 0x2000001, 0, 0);
+    gBinaryFileLoadManage->Load(&mUnk_0c, 0x2000001, 0, 0);
     DC_StoreRange(mUnk_0c.mUnk_0c, mUnk_0c.mUnk_04);
     GX_BeginLoadTexPltt();
     GX_LoadTexPltt((const u8 *) mUnk_0c.mUnk_0c + 0x10, mUnk_e1e4, mUnk_e1ec);
     GX_EndLoadTexPltt();
-    mUnk_0c.func_02002150();
+    mUnk_0c.Unload();
 }
 
 void CDemoLargeBmpMap::func_ov028_020d65e0(s32 a1, s32 a2) {
@@ -660,10 +660,10 @@ s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020031ac *a2) {
         TranslateApplyMatrix4x3(&mUnk_d130, &mUnk_d130, 0x80000, 0x60000, 0);
         MTX_Concat43((const MtxFx43 *) spc, &mUnk_d130, &mUnk_d130);
         TranslateApplyMatrix4x3(&mUnk_d130, &mUnk_d130, -((rp.mUnk_00 >> 0xc) % 0x140 + 0x80 << 0xc),
-                      -((rp.mUnk_04 >> 0xc) % 0x200 + 0x60 << 0xc), a1 + 1);
+                                -((rp.mUnk_04 >> 0xc) % 0x200 + 0x60 << 0xc), a1 + 1);
     } else {
         TranslateApplyMatrix4x3(&mUnk_d130, &mUnk_d130, -((rp.mUnk_00 >> 0xc) % 0x140 << 0xc),
-                      -((rp.mUnk_04 >> 0xc) % 0x200 << 0xc), a1 + 1);
+                                -((rp.mUnk_04 >> 0xc) % 0x200 << 0xc), a1 + 1);
     }
     MTX_ScaleApply43(&mUnk_d130, &mUnk_d130, 0x1000000, 0x1000000, 0x1000);
     WriteCommandListMultMtx43(&mUnk_c700, (s32) &mUnk_d130);

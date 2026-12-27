@@ -4,7 +4,7 @@
 void UnkStruct_020bcf34::func_0204b880() {}
 
 void UnkStruct_020bcf34::func_0204b884(s32 a1) {
-    data_020aa2d4->func_v0(&mUnk_00, a1, 0, 0);
+    gBinaryFileLoadManage->Load(&mUnk_00, a1, 0, 0);
 }
 
 struct Unk0204b8b8 *UnkStruct_020bcf34::func_0204b8b8(s32 a1) {

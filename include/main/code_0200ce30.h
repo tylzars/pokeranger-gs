@@ -80,17 +80,17 @@ public:
     CDLChainProcessor() : mUnk_04(0), mUnk_08(NULL), mUnk_10(0), mUnk_18(0), mUnk_1c(1), mUnk_20(NULL) {}
     ~CDLChainProcessor();
     virtual void func_v0();
-    void func_01ff806c(s32 a1);
-    void func_01ff80ec();
+    void SendCurrentList(s32 a1);
+    void AdvanceChain();
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ void *mUnk_08;
     /* 0c */ u8 pad_0c[0x4];
     /* 10 */ s32 mUnk_10;
-    /* 14 */ struct Unk01ff806c *mUnk_14;
+    /* 14 */ struct DLChainEntry *mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
-    /* 20 */ struct Unk01ff806cB *mUnk_20;
+    /* 20 */ struct DLChainCallback *mUnk_20;
 };
 
 class CRenderer : public IDrawableListener {

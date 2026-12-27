@@ -69,7 +69,7 @@ void CEnvEffectStormEdge::func_v7(void *p) {
     v4 = a1->mUnk_0c;
     mUnk_f4 = v4;
     mUnk_f8 = ((v4 << 1) + 3 & ~3) + (v4 << 3) + 0x40;
-    mUnk_28[0] = (func_020010ec(mUnk_f8, 4));
+    mUnk_28[0] = (AllocMemory(mUnk_f8, 4));
     mUnk_fc = a1->mUnk_18;
     mUnk_100 = 1;
     mUnk_58 = v3;

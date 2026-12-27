@@ -265,10 +265,10 @@ s32 CCapturePichuSupportBigIcon::func_ov003_020dc96c(Unk020031ac *a1) {
         v1 = 0;
     }
     if (v1 == 0) {
-        v2 = gGameData.func_02001d9c();
-        if (v2->mUnk_0c != 0) {
-            v5 = v2->mUnk_06 << 0xc;
-            v3 = v2->mUnk_04 << 0xc;
+        v2 = gTouchInput.GetTouchPanel();
+        if (v2->mPressed != 0) {
+            v5 = v2->mY << 0xc;
+            v3 = v2->mX << 0xc;
             v8 = func_ov003_020dc96c_inline(v3, v5, a1->mUnk_00 - 0x8000, a1->mUnk_04 - 0x10000, 0x20000, 0x30000);
             if (v8 == 1) {
                 return 1;

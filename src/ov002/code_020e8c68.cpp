@@ -89,8 +89,8 @@ void CFieldToGameOverState::Proc(CFieldContext *a1, s32 a2) {
     if (data_020b61b0.func_02022664(1) != 0) {
         return;
     }
-    if (a1->mUnk_22b8 == 1 || (a1->func_v11(-1)->mUnk_83c == 2 &&
-                               data_020bd32c.func_0205c3a4_inline()->mUnk_00_7 != 0)) {
+    if (a1->mUnk_22b8 == 1 ||
+        (a1->func_v11(-1)->mUnk_83c == 2 && data_020bd32c.func_0205c3a4_inline()->mUnk_00_7 != 0)) {
         a1->func_ov002_020d8568("sGameOverSea", 1, 0);
     } else {
         a1->func_v11(-1)->func_ov002_0210107c();

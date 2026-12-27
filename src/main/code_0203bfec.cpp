@@ -50,8 +50,8 @@ void CEnvEffectRoar::func_v6() {
     CEnvEffectBase::func_v6();
     mUnk_78 = 0;
     mUnk_58 = 0xb;
-    *(void **) &mUnk_3c8.mUnk_00 = func_020010ec(0x1b0, 4);
-    *(void **) &mUnk_3c8.mUnk_04 = func_020010ec(0x480, 4);
+    *(void **) &mUnk_3c8.mUnk_00 = AllocMemory(0x1b0, 4);
+    *(void **) &mUnk_3c8.mUnk_04 = AllocMemory(0x480, 4);
 }
 
 void CEnvEffectRoar::func_v7(void *a1) {

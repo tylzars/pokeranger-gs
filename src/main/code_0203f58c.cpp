@@ -48,7 +48,7 @@ void CMapPlacementDataLayerActor::func_v4() {
 
     v1 = mUnk_08;
     if (v1 != 0) {
-        func_02001124(v1);
+        FreeMemory(v1);
         mUnk_08 = 0;
     }
     mUnk_04 = 0;
@@ -67,7 +67,7 @@ s32 CMapPlacementDataLayerActor::func_0203f5b8(u8 *a1, const struct UnkU8x2 *a2,
 
     MI_CpuCopy8(v1, &b12, 4);
     v1 += 4;
-    mUnk_08 = (struct Unk020400f8B *) func_020010ec(b12 * sizeof(struct Unk020400f8B), 4);
+    mUnk_08 = (struct Unk020400f8B *) AllocMemory(b12 * sizeof(struct Unk020400f8B), 4);
     mUnk_04 = b12;
     MIi_CpuClear16(0, mUnk_08, b12 * sizeof(struct Unk020400f8B));
     for (v2 = 0; v2 < b12; v2++) {
@@ -155,7 +155,7 @@ UnkStruct_0203f8b4::~UnkStruct_0203f8b4() {
 
 s32 UnkStruct_0203f8b4::func_0203f8b4(s32 a1) {
     func_0203fa74();
-    data_020aa2d4->func_v0(&mUnk_0c, a1, 0, 0);
+    gBinaryFileLoadManage->Load(&mUnk_0c, a1, 0, 0);
     return 1;
 }
 
@@ -231,7 +231,7 @@ void UnkStruct_0203f8b4::func_0203fa74() {
         mUnk_04 = 0;
     }
     mUnk_08 = 0;
-    mUnk_0c.func_02002150();
+    mUnk_0c.Unload();
     mUnk_00 = 0;
 }
 

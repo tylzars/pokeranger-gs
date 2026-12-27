@@ -43,7 +43,7 @@ void CSignMemoScene::InitGraphics() {
 }
 
 void CSignMemoScene::LoadResource() {
-    data_020aa2d4->func_02002960(0, "SignMemoScene.cpp", 0x85, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "SignMemoScene.cpp", 0x85, __FUNCTION__);
     mUnk_14 = &data_ov030_020d5e30;
     mUnk_10 = mUnk_14->func_v0(1);
     mUnk_14->mUnk_50 = 1;
@@ -62,8 +62,8 @@ void CSignMemoScene::func_v15() {
 }
 
 void CSignMemoScene::ReleaseResource() {
-    data_020aa2d4->func_020028bc();
-    data_020aa2d4->func_02002960(0, "SignMemoScene.cpp", 0xba, __FUNCTION__);
+    gBinaryFileLoadManage->CancelAllLoads();
+    gBinaryFileLoadManage->SetAsync(0, "SignMemoScene.cpp", 0xba, __FUNCTION__);
     func_ov030_020d0644(mUnk_14);
     mUnk_14 = 0;
     func_0206515c();

@@ -27,209 +27,209 @@
 #include "main/code_0200148c.h"
 #include "main/code_02001000.h"
 
-CHeap::CHeap() : mUnk_04(0) {}
+CHeap::CHeap() : mHeapHandle(NULL) {}
 
 CHeap::~CHeap() {
-    func_02000dec();
+    Release();
 }
 
-s32 CHeap::func_v0(u8 *a1, s32 a2) {
-    NNSiFndHeapHead *v1;
+s32 CHeap::Create(u8 *buffer, s32 size) {
+    NNSiFndHeapHead *heap;
 
-    func_02000dec();
-    v1 = NNS_FndCreateExpHeapEx(a1, a2, 1);
-    mUnk_04 = v1;
-    if (v1 == 0) {
+    Release();
+    heap = NNS_FndCreateExpHeapEx(buffer, size, 1);
+    mHeapHandle = heap;
+    if (heap == NULL) {
         return 0;
     }
-    mUnk_08 = NNS_FndGetTotalFreeSizeForExpHeap(v1);
+    mInitialFreeSize = NNS_FndGetTotalFreeSizeForExpHeap(heap);
     return 1;
 }
 
-s32 CHeap::func_02000dec() {
-    NNSiFndHeapHead *v1;
+s32 CHeap::Release() {
+    NNSiFndHeapHead *heap;
 
-    v1 = mUnk_04;
-    if (v1 == 0) {
-        return 0;
+    heap = mHeapHandle;
+    if (heap == NULL) {
+        return FALSE;
     }
-    NNS_FndDestroyExpHeap(v1);
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    return 1;
+    NNS_FndDestroyExpHeap(heap);
+    mHeapHandle = NULL;
+    mInitialFreeSize = 0;
+    return TRUE;
 }
 
-void *CHeap::func_v1(s32 a1, s32 a2) {
-    NNSiFndHeapHead *v1;
+void *CHeap::Alloc(s32 size, s32 alignment) {
+    NNSiFndHeapHead *heap;
 
-    v1 = mUnk_04;
-    if (v1 == 0) {
-        return 0;
+    heap = mHeapHandle;
+    if (heap == NULL) {
+        return NULL;
     }
-    return NNS_FndAllocFromExpHeapEx(v1, a1, a2);
+    return NNS_FndAllocFromExpHeapEx(heap, size, alignment);
 }
 
-s32 CHeap::func_02000e38(void *a1) {
-    if (func_02000e68(a1) == 0) {
-        return 0;
+s32 CHeap::Free(void *block) {
+    if (Contains(block) == 0) {
+        return FALSE;
     }
-    NNS_FndFreeToExpHeap(mUnk_04, a1);
-    return 1;
+    NNS_FndFreeToExpHeap(mHeapHandle, block);
+    return TRUE;
 }
 
-s32 CHeap::func_02000e68(void *a1) {
-    NNSiFndHeapHead *v1;
+s32 CHeap::Contains(void *block) {
+    NNSiFndHeapHead *heap;
 
-    v1 = mUnk_04;
-    if (v1 && v1 <= a1 && a1 < v1->mHeapEnd) {
-        return 1;
+    heap = mHeapHandle;
+    if (heap && heap <= block && block < heap->mHeapEnd) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CHeap::func_02000e94() {
-    NNSFndHeapHandle v1;
+s32 CHeap::GetFreeSize() {
+    NNSFndHeapHandle heap;
 
-    v1 = mUnk_04;
-    if (v1 == 0) {
+    heap = mHeapHandle;
+    if (heap == NULL) {
         return 0;
     }
-    return NNS_FndGetTotalFreeSizeForExpHeap(v1);
+    return NNS_FndGetTotalFreeSizeForExpHeap(heap);
 }
 
 s32 CHeap::func_02000eb0() {
     return 1;
 }
 
-s32 CHeap::func_02000eb8(s32 a1) {
-    NNSFndHeapHandle v1;
+s32 CHeap::SetGroupId(s32 groupId) {
+    NNSFndHeapHandle heap;
 
-    v1 = mUnk_04;
-    if (v1 == 0) {
+    heap = mHeapHandle;
+    if (heap == NULL) {
         return 0;
     }
-    return NNS_FndSetGroupIDForExpHeap(v1, a1);
+    return NNS_FndSetGroupIDForExpHeap(heap, groupId);
 }
 
-void *Unk020011cc::func_02000edc(s32 a1, s32 a2) {
-    return func_02000fb4(mUnk_1c, a1, a2);
+void *HeapSet::Alloc(s32 size, s32 alignment) {
+    return AllocFromHeap(mCurrentIndex, size, alignment);
 }
 
-s32 Unk020011cc::func_02000ef8(void *a1) {
-    CHeap *v1;
-    s32 v2;
-    s32 v3;
+s32 HeapSet::Free(void *block) {
+    CHeap *heap;
+    BOOL hasHeap;
+    s32 i;
 
-    v1 = mUnk_00[3];
-    if (v1->mUnk_04) {
-        v2 = 1;
+    heap = mHeaps[3];
+    if (heap->mHeapHandle) {
+        hasHeap = TRUE;
     } else {
-        v2 = 0;
+        hasHeap = FALSE;
     }
-    if (v2 != 0 && v1->func_02000e38(a1) != 0) {
-        return 1;
+    if (hasHeap != 0 && heap->Free(block) != 0) {
+        return TRUE;
     }
-    for (v3 = 0; v3 < 3; v3++) {
-        if (mUnk_00[v3]->func_02000e38(a1) != 0) {
-            return 1;
+    for (i = 0; i < 3; i++) {
+        if (mHeaps[i]->Free(block) != 0) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 Unk020011cc::func_02000f64(s32 a1, s32 a2, s32 a3) {
-    CHeap *v1;
+s32 HeapSet::CreateHeap(s32 index, s32 buffer, s32 size) {
+    CHeap *heap;
 
-    v1 = func_0200104c(a1);
-    if (!v1) {
+    heap = GetHeap(index);
+    if (!heap) {
+        return FALSE;
+    }
+    return heap->Create((u8 *) buffer, size);
+}
+
+s32 HeapSet::ReleaseHeap(s32 index) {
+    CHeap *heap;
+
+    heap = GetHeap(index);
+    if (!heap) {
+        return FALSE;
+    }
+    return heap->Release();
+}
+
+void *HeapSet::AllocFromHeap(s32 index, s32 size, s32 alignment) {
+    CHeap *heap;
+    void *block;
+
+    heap = GetHeap(index);
+    block = NULL;
+    if (heap) {
+        block = heap->Alloc(size, alignment);
+    }
+    return block;
+}
+
+s32 HeapSet::SetCurrent(s32 index) {
+    if (index >= 0 && index < 4) {
+        mCurrentIndex = index;
+        return TRUE;
+    }
+    mCurrentIndex = -1;
+    return FALSE;
+}
+
+s32 HeapSet::GetFreeSize(s32 index) {
+    CHeap *heap;
+
+    heap = GetHeap(index);
+    if (!heap) {
         return 0;
     }
-    return v1->func_v0((u8 *) a2, a3);
+    return heap->GetFreeSize();
 }
 
-s32 Unk020011cc::func_02000f98(s32 a1) {
-    CHeap *v1;
+void NopHeapSet(s32 heaps, s32 index) {}
 
-    v1 = func_0200104c(a1);
-    if (!v1) {
-        return 0;
-    }
-    return v1->func_02000dec();
-}
-
-void *Unk020011cc::func_02000fb4(s32 a1, s32 a2, s32 a3) {
-    CHeap *v1;
-    void *v2;
-
-    v1 = func_0200104c(a1);
-    v2 = 0;
-    if (v1) {
-        v2 = v1->func_v1(a2, a3);
-    }
-    return v2;
-}
-
-s32 Unk020011cc::func_02000ff0(s32 a1) {
-    if (a1 >= 0 && a1 < 4) {
-        mUnk_1c = a1;
-        return 1;
-    }
-    mUnk_1c = -1;
-    return 0;
-}
-
-s32 Unk020011cc::func_02001018(s32 a1) {
-    CHeap *v1;
-
-    v1 = func_0200104c(a1);
-    if (!v1) {
-        return 0;
-    }
-    return v1->func_02000e94();
-}
-
-void func_02001034(s32 a0, s32 a1) {}
-
-void Unk020011cc::func_02001038(s32 a1, CHeap *a2) {
-    if (a1 < 0) {
+void HeapSet::SetHeap(s32 index, CHeap *heap) {
+    if (index < 0) {
         return;
     }
-    if (a1 < 4) {
-        mUnk_00[a1] = a2;
+    if (index < 4) {
+        mHeaps[index] = heap;
     }
 }
 
-CHeap *Unk020011cc::func_0200104c(s32 a1) {
-    if (a1 >= 0 && a1 < 4) {
-        return mUnk_00[a1];
+CHeap *HeapSet::GetHeap(s32 index) {
+    if (index >= 0 && index < 4) {
+        return mHeaps[index];
     }
-    return 0;
+    return NULL;
 }
 
-s32 Unk020011cc::func_02001068() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 HeapSet::func_02001068() {
+    s32 result;
+    s32 i;
+    s32 heapResult;
 
-    v1 = 1;
-    v2 = 0;
+    result = 1;
+    i = 0;
     do {
-        v3 = mUnk_00[v2]->func_02000eb0();
-        v2++;
-        v1 &= v3;
-    } while (v2 < 4);
-    return v1;
+        heapResult = mHeaps[i]->func_02000eb0();
+        i++;
+        result &= heapResult;
+    } while (i < 4);
+    return result;
 }
 
-s32 CHeapP::func_v0(u8 *a1, s32 a2) {
-    CHeap::func_v0(a1, a2);
+s32 CHeapP::Create(u8 *buffer, s32 size) {
+    CHeap::Create(buffer, size);
 }
 
-void *CHeapP::func_v1(s32 a1, s32 a2) {
-    void *v1;
+void *CHeapP::Alloc(s32 size, s32 alignment) {
+    void *block;
 
-    CHeap::func_v1(0x40, -a2);
-    v1 = CHeap::func_v1(a1, a2);
-    CHeap::func_v1(0x40, a2);
-    return v1;
+    CHeap::Alloc(0x40, -alignment);
+    block = CHeap::Alloc(size, alignment);
+    CHeap::Alloc(0x40, alignment);
+    return block;
 }

@@ -78,8 +78,8 @@ CStylerCustomScene::~CStylerCustomScene() {}
 void CStylerCustomScene::InitGraphics() {
     s32 v1;
 
-    v1 = func_020aa2d4_inline()->mUnk_08;
-    data_020aa2d4->func_02002960(0, "StylerCustomScene.cpp", 0x5a, __FUNCTION__);
+    v1 = func_020aa2d4_inline()->mIsAsync;
+    gBinaryFileLoadManage->SetAsync(0, "StylerCustomScene.cpp", 0x5a, __FUNCTION__);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
@@ -173,7 +173,7 @@ void CStylerCustomScene::InitGraphics() {
     data_020b4da4.Init(0, 1, 1);
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    data_020aa2d4->func_02002960(v1, "StylerCustomScene.cpp", 0xf5, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(v1, "StylerCustomScene.cpp", 0xf5, __FUNCTION__);
 }
 
 void CStylerCustomScene::LoadResource() {
@@ -593,8 +593,8 @@ static inline BOOL func_ov018_020d1be0_inline(const struct UnkS32x4 *a0, s32 x, 
 }
 
 s32 CStylerCustomScene::func_ov018_020d1be0() {
-    CPadKey *k = &gChapterProgress.mUnk_00;
-    CTouchPanel *t = gGameData.func_02001d9c();
+    CPadKey *k = &gKeyInput.mPad;
+    CTouchPanel *t = gTouchInput.GetTouchPanel();
 
     s32 v1 = -1;
     s32 v2 = -1;
@@ -640,15 +640,15 @@ s32 CStylerCustomScene::func_ov018_020d1be0() {
             v2 = mUnk_18;
             v1 = 1;
         }
-    } else if (t->mUnk_0c) {
+    } else if (t->mPressed) {
         struct Unkov018_020d1be0B b0 = {8,   32, 176, 16, 8,   48, 176, 16,  8,   64, 176, 16,  8,   80,
                                         176, 16, 8,   96, 176, 16, 8,   112, 176, 16, 8,   128, 176, 16};
         s32 n;
         s32 i;
         s32 x;
         s32 y;
-        x = t->mUnk_04;
-        y = t->mUnk_06;
+        x = t->mX;
+        y = t->mY;
         n = 7;
         if (mUnk_24 == 0) {
             n = 3;
@@ -686,10 +686,10 @@ static inline s32 hit020d1e54(Unk020f4380 *r, s32 x, s32 y) {
     return 0;
 }
 s32 CStylerCustomScene::func_ov018_020d1e54() {
-    CPadKey *p = &gChapterProgress.mUnk_00;
-    CTouchPanel *c = gGameData.func_02001d9c();
+    CPadKey *p = &gKeyInput.mPad;
+    CTouchPanel *c = gTouchInput.GetTouchPanel();
     if (mUnk_2428 == 0) {
-        if ((u16) (p->mUnk_06 & 1)) {
+        if ((u16) (p->mPressed & 1)) {
             if (mUnk_18 < 7) {
                 func_ov018_020d2a0c();
                 return 1;
@@ -697,7 +697,7 @@ s32 CStylerCustomScene::func_ov018_020d1e54() {
             func_ov018_020d2cd4();
             return 1;
         }
-        if ((u16) (p->mUnk_06 & 2) && mUnk_30.func_02016db0(0, 0) == 1) {
+        if ((u16) (p->mPressed & 2) && mUnk_30.func_02016db0(0, 0) == 1) {
             mUnk_23b8->func_0202208c(0xe7);
             mUnk_30.func_02016c84(0, 0, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);
@@ -716,9 +716,9 @@ s32 CStylerCustomScene::func_ov018_020d1e54() {
     }
     s32 trg, x, y;
     if (mUnk_2428 == 0) {
-        trg = c->mUnk_0c;
-        x = c->mUnk_04;
-        y = c->mUnk_06;
+        trg = c->mPressed;
+        x = c->mX;
+        y = c->mY;
     } else {
         trg = mUnk_2458;
         x = mUnk_245c;
@@ -790,8 +790,8 @@ void CStylerCustomScene::func_ov018_020d2198() {
 }
 
 void CStylerCustomScene::func_ov018_020d21d4() {
-    CPadKey *v1 = &gChapterProgress.mUnk_00;
-    CTouchPanel *v2 = gGameData.func_02001d9c();
+    CPadKey *v1 = &gKeyInput.mPad;
+    CTouchPanel *v2 = gTouchInput.GetTouchPanel();
     s32 v3;
 
     if (mUnk_23f8 == 1) {
@@ -829,24 +829,23 @@ void CStylerCustomScene::func_ov018_020d21d4() {
                 mUnk_2408 = 5;
                 mUnk_23fc = 20;
                 mUnk_30.func_02016c84(0, 0x44, 3);
-            } else if (v2->mUnk_0c != 0) {
-                if (v2->mUnk_04 < 0x68 && v2->mUnk_06 >= 0x40 && v2->mUnk_06 < 0x80) {
+            } else if (v2->mPressed != 0) {
+                if (v2->mX < 0x68 && v2->mY >= 0x40 && v2->mY < 0x80) {
                     mUnk_2404 = 1;
                     mUnk_30.func_02016c84(0, 0x43, 1);
-                } else if (v2->mUnk_04 >= 0x98 && v2->mUnk_04 < 0x100 && v2->mUnk_06 >= 0x40 && v2->mUnk_06 < 0x80) {
+                } else if (v2->mX >= 0x98 && v2->mX < 0x100 && v2->mY >= 0x40 && v2->mY < 0x80) {
                     mUnk_2404 = 2;
                     mUnk_30.func_02016c84(0, 0x44, 3);
                 }
-            } else if (mUnk_2404 != 0 && v2->mUnk_0e != 0) {
-                if (mUnk_2404 == 1 && v2->mUnk_04 < 0x68 && v2->mUnk_06 >= 0x40 && v2->mUnk_06 < 0x80) {
+            } else if (mUnk_2404 != 0 && v2->mReleased != 0) {
+                if (mUnk_2404 == 1 && v2->mX < 0x68 && v2->mY >= 0x40 && v2->mY < 0x80) {
                     mUnk_23b8->func_0202208c(0xef);
                     mUnk_23f8 = 3;
                     mUnk_2400 = 1;
                     mUnk_2408 = 5;
                     mUnk_23fc = 20;
                     mUnk_2404 = 0;
-                } else if (mUnk_2404 == 2 && v2->mUnk_04 >= 0x98 && v2->mUnk_04 < 0x100 && v2->mUnk_06 >= 0x40 &&
-                           v2->mUnk_06 < 0x80) {
+                } else if (mUnk_2404 == 2 && v2->mX >= 0x98 && v2->mX < 0x100 && v2->mY >= 0x40 && v2->mY < 0x80) {
                     mUnk_23b8->func_0202208c(0xe4);
                     mUnk_23f8 = 3;
                     mUnk_2400 = 2;

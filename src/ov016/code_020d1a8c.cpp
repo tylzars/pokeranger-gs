@@ -81,9 +81,9 @@ void CFieldMenuSuspendScene::InitGraphics() {
 void CFieldMenuSuspendScene::LoadResource() {
     s32 v1;
 
-    v1 = data_020aa2d4->mUnk_08;
+    v1 = gBinaryFileLoadManage->mIsAsync;
     mUnk_24e0 = 0;
-    (data_020aa2d4)->func_02002960(0, "FieldMenuSuspendScene.cpp", 0x79, __FUNCTION__);
+    (gBinaryFileLoadManage)->SetAsync(0, "FieldMenuSuspendScene.cpp", 0x79, __FUNCTION__);
     data_020b4da4.Init(1, 0, 1);
     data_020aa770.func_0200910c(0x100010e);
     data_020aa770.func_0200910c(0x10000eb);
@@ -93,7 +93,7 @@ void CFieldMenuSuspendScene::LoadResource() {
     mUnk_2398.func_0205f88c();
     data_020bd32c.func_0205e43c(0, 0);
     func_020227d8()->func_020228ec(0x41);
-    ((data_020aa2d4))->func_02002960(v1, "FieldMenuSuspendScene.cpp", 0x9b, __FUNCTION__);
+    ((gBinaryFileLoadManage))->SetAsync(v1, "FieldMenuSuspendScene.cpp", 0x9b, __FUNCTION__);
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
     data_020b61b0.func_020224f0(0, 0x1e, 1);

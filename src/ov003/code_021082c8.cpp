@@ -431,11 +431,11 @@ static inline u16 func_ov003_02109000_inline2(u16 a0, u16 a1) {
 s32 CSkyMenuState::func_ov003_02109000() {
     s32 a = 0;
     s32 i;
-    CTouchPanel *b = gGameData.func_02001d9c();
+    CTouchPanel *b = gTouchInput.GetTouchPanel();
 
-    if (b->mUnk_0c != 0) {
-        s16 x = b->mUnk_04;
-        s16 y = b->mUnk_06;
+    if (b->mPressed != 0) {
+        s16 x = b->mX;
+        s16 y = b->mY;
         s16 e = 0x10;
 
         if (func_ov003_02109000_inline(x, y, 0xe6, 2, 0x18, 0x18) == 1) {
@@ -451,17 +451,17 @@ s32 CSkyMenuState::func_ov003_02109000() {
             }
         }
     } else {
-        CPadKey *f = gChapterProgress.func_0200148c();
+        CPadKey *f = gKeyInput.GetPadKey();
 
-        if (func_ov003_02109000_inline2(f->mUnk_06, 1)) {
+        if (func_ov003_02109000_inline2(f->mPressed, 1)) {
             a = 1;
-        } else if (func_ov003_02109000_inline2(f->mUnk_06, 2)) {
+        } else if (func_ov003_02109000_inline2(f->mPressed, 2)) {
             a = -1;
-        } else if (func_ov003_02109000_inline2(f->mUnk_0a, 0x80)) {
+        } else if (func_ov003_02109000_inline2(f->mRepeat, 0x80)) {
             if (++mUnk_fc >= mUnk_0c) {
                 mUnk_fc = 0;
             }
-        } else if (func_ov003_02109000_inline2(f->mUnk_0a, 0x40)) {
+        } else if (func_ov003_02109000_inline2(f->mRepeat, 0x40)) {
             if (--mUnk_fc < 0) {
                 mUnk_fc = mUnk_0c - 1;
             }

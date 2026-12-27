@@ -125,9 +125,9 @@ void CSignMemoRegisterState::func_v1(CSignMemoContext *param_1, s32 a2) {
             if (v10 != 0) {
                 return;
             }
-            v11 = gGameData.func_02001d9c();
-            v12 = gChapterProgress.func_0200148c();
-            if (v11->mUnk_0c == 0 && (v13 = (u16) (v12->mUnk_06 & 1)) == 0) {
+            v11 = gTouchInput.GetTouchPanel();
+            v12 = gKeyInput.GetPadKey();
+            if (v11->mPressed == 0 && (v13 = (u16) (v12->mPressed & 1)) == 0) {
                 return;
             }
             data_020b4da4.func_0201cec8();

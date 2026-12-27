@@ -24,7 +24,7 @@ void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, s32 a2) {
     s = &data_020b617c;
     p = g->func_v11(-1)->func_v11();
     q = func_v11();
-    s32 k = func_02003108(q->mUnk_00 - p->mUnk_00, q->mUnk_04 - p->mUnk_04);
+    s32 k = ComputeApproxLength(q->mUnk_00 - p->mUnk_00, q->mUnk_04 - p->mUnk_04);
     n = FALSE;
     if (k < 0x100000) {
         n = TRUE;
@@ -67,7 +67,7 @@ void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, s32 a2) {
 
         v.mUnk_00 -= r->mUnk_00;
         v.mUnk_04 -= r->mUnk_04;
-        if (func_02003108(v.mUnk_00, v.mUnk_04) > 0x18000) {
+        if (ComputeApproxLength(v.mUnk_00, v.mUnk_04) > 0x18000) {
             return;
         }
         if (func_v33(-1) == 0) {

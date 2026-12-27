@@ -70,7 +70,7 @@ void CFieldPartyNpc::func_v2(s32 a1) {
         v4 = mUnk_904.func_ov002_020ec5a4(mUnk_904.mUnk_108);
         v5 = a1 + (a1 << 1);
         v6 = v3->mUnk_04 - v4->mUnk_04;
-        if (func_02003228(v3->mUnk_00 - v4->mUnk_00) < (u32) (v5 << 0xc) && func_02003228(v6) < (u32) (v5 << 0xc)) {
+        if (AbsValue(v3->mUnk_00 - v4->mUnk_00) < (u32) (v5 << 0xc) && AbsValue(v6) < (u32) (v5 << 0xc)) {
             func_v7();
             mUnk_a20 = mUnk_a20 | 2;
         } else {
@@ -102,7 +102,7 @@ void CFieldPartyNpc::func_v2(s32 a1) {
                 Unk020031ac spc;
                 v12 = mUnk_904.func_ov002_020ec5a4(mUnk_904.mUnk_10c);
                 mUnk_904.func_ov002_020ec2b4(v12);
-                if (func_02003108(v12->mUnk_00 - sp14.mUnk_00, v12->mUnk_04 - sp14.mUnk_04) > 0x1f800) {
+                if (ComputeApproxLength(v12->mUnk_00 - sp14.mUnk_00, v12->mUnk_04 - sp14.mUnk_04) > 0x1f800) {
                     v13 = data_ov002_021260e0;
                     v14 = v13->func_v11(-1)->mUnk_7f8;
                     if (v14 == 0) {

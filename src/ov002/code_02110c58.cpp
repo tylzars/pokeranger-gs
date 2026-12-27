@@ -77,8 +77,8 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
             }
             break;
         case 2:
-            data_020aa2d4->func_020028bc();
-            data_020aa2d4->func_02002960(0, "CommuFieldMapJumpState.cpp", 0x55, __FUNCTION__);
+            gBinaryFileLoadManage->CancelAllLoads();
+            gBinaryFileLoadManage->SetAsync(0, "CommuFieldMapJumpState.cpp", 0x55, __FUNCTION__);
             a1->func_v7(a1->mUnk_1f68, a1->mUnk_1f6a, v2);
             mUnk_10 = 3;
             a1->func_ov002_0210dc4c(v2);
@@ -94,7 +94,7 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
                 v8 = (int *) (v1->func_v11());
                 v7->func_0204c16c(*v8 >> 0xc, *(s32 *) ((u8 *) v1->func_v11() + 4) >> 0xc);
             }
-            data_020aa2d4->func_02002960(1, "CommuFieldMapJumpState.cpp", 0x6c, __FUNCTION__);
+            gBinaryFileLoadManage->SetAsync(1, "CommuFieldMapJumpState.cpp", 0x6c, __FUNCTION__);
             mUnk_10 = 3;
             break;
         case 3:

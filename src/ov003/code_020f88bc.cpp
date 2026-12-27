@@ -57,15 +57,15 @@ s32 CCaptureActor::func_v22(Unkov003_020e16d0V *a1) {
     if (mUnk_1e0 == 0) {
         return 0;
     }
-    sp0.mUnk_00 = func_02003228(p1->mUnk_00 - mUnk_1d4.mUnk_00);
-    v1 = func_02003228(p1->mUnk_04 - mUnk_1d4.mUnk_04);
+    sp0.mUnk_00 = AbsValue(p1->mUnk_00 - mUnk_1d4.mUnk_00);
+    v1 = AbsValue(p1->mUnk_04 - mUnk_1d4.mUnk_04);
     sp0.mUnk_04 = v1;
     v2 = p1->mUnk_08 + mUnk_1d4.mUnk_08;
     if (sp0.mUnk_00 > v2 || v1 > v2) {
         return 0;
     }
     v3 = 0;
-    v3 = sp0.func_020031ac() <= (s32) (((s64) v2 * v2 + 0x800) >> 12) ? 1 : v3;
+    v3 = sp0.LengthSquared() <= (s32) (((s64) v2 * v2 + 0x800) >> 12) ? 1 : v3;
     return v3;
 }
 
@@ -79,15 +79,15 @@ s32 CCaptureActor::func_v23(Unk020031ac *a1) {
     if (mUnk_1e0 == 0) {
         return 0;
     }
-    sp0.mUnk_00 = func_02003228(p1->mUnk_00 - mUnk_1d4.mUnk_00);
-    v1 = func_02003228(p1->mUnk_04 - mUnk_1d4.mUnk_04);
+    sp0.mUnk_00 = AbsValue(p1->mUnk_00 - mUnk_1d4.mUnk_00);
+    v1 = AbsValue(p1->mUnk_04 - mUnk_1d4.mUnk_04);
     sp0.mUnk_04 = v1;
     v2 = mUnk_1d4.mUnk_08;
     if (sp0.mUnk_00 > v2 || v1 > v2) {
         return 0;
     }
     v3 = 0;
-    v3 = sp0.func_020031ac() <= (s32) (((s64) v2 * v2 + 0x800) >> 12) ? 1 : v3;
+    v3 = sp0.LengthSquared() <= (s32) (((s64) v2 * v2 + 0x800) >> 12) ? 1 : v3;
     return v3;
 }
 
@@ -98,7 +98,7 @@ s32 CCaptureActor::func_v24(void *a1, s32 a2) {
     }
     Unkov003_020e16d0V sp0((const Unk020031ac &) mUnk_1d4);
     sp0.mUnk_08 = mUnk_1d4.mUnk_08 + a2;
-    return func_02003be4((void *) p1, (UnkS32x3 *) &sp0);
+    return DoesCircleOverlapSegment((void *) p1, (UnkS32x3 *) &sp0);
 }
 
 s32 CCaptureActor::func_v25(Unk020031ac *a1, Unkov003_020eb170D *a2, s32 a3) {

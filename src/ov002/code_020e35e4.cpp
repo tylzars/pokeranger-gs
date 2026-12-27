@@ -83,4 +83,3 @@ void CFieldMenuState::Proc(CFieldContext *param_1, s32 a2) {
 }
 
 void CFieldMenuState::func_v3() {}
-

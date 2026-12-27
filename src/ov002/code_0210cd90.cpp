@@ -98,7 +98,7 @@ static inline u8 func_ov002_0210d3ec_inline(u8 a) {
 }
 
 void CCommuContext::func_v2(Unk0203f4a8 *a) {
-    data_020aa0c8.func_02000ff0(2);
+    gHeaps.SetCurrent(2);
     CCommuDataManager *b = data_020b99f8;
     mUnk_128 = NULL;
     mUnk_1f48 = NULL;
@@ -216,21 +216,21 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
     mUnk_2384 = 0;
     mUnk_2388 = 0;
     if (mUnk_2434 != NULL) {
-        s32 v13 = data_020aa0c8.mUnk_1c;
-        data_020aa0c8.func_02000ff0(1);
+        s32 v13 = gHeaps.mCurrentIndex;
+        gHeaps.SetCurrent(1);
         CFieldActor *p = func_v11(-1);
         mUnk_2434->func_0204c1c8();
         mUnk_2434->func_0204c244();
         mUnk_2434->func_0204c16c(p->func_v11()->mUnk_00 >> 12, p->func_v11()->mUnk_04 >> 12);
-        data_020aa0c8.func_02000ff0(v13);
+        gHeaps.SetCurrent(v13);
     }
     func_02052d50();
-    data_020aa2d4->func_v0(&mUnk_56a0, data_020b874c.mUnk_20 + 0x464, 0, 0);
+    gBinaryFileLoadManage->Load(&mUnk_56a0, data_020b874c.mUnk_20 + 0x464, 0, 0);
     mUnk_569c->func_0204baec(&data_ov002_021260f0);
     mUnk_569c->func_0204bbf4();
     mUnk_569c->func_0204bb5c();
     mUnk_2184->func_0205a6a4(1, 0);
-    data_020aa0c8.func_0200104c(2)->func_02000eb8(0);
+    gHeaps.GetHeap(2)->SetGroupId(0);
     mUnk_2184->mUnk_2228 = 1;
     mUnk_23a0 = 1;
     mUnk_23a8 = 0;
@@ -246,7 +246,7 @@ void CCommuContext::func_v3() {
     CActorManage *v1;
 
     data_ov002_0212c838.func_02012868();
-    mUnk_56a0.func_02002150();
+    mUnk_56a0.Unload();
     v1 = mUnk_237c;
     if (v1) {
         v1->func_02012868();

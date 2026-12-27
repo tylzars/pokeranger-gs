@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02003040B;
+struct AcfHeader;
 struct Unk02010668;
 struct Unk0200ee10;
 struct Unk0200f448;

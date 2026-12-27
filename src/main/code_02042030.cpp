@@ -7,11 +7,11 @@
 void UnkStruct_020b7ca4::func_02042030() {}
 
 void UnkStruct_020b7ca4::func_02042034() {
-    mUnk_00.func_02002150();
+    mUnk_00.Unload();
 }
 
 void UnkStruct_020b7ca4::func_02042040() {
-    data_020aa2d4->func_v0(&mUnk_00, 0x1abf, 0, 0);
+    gBinaryFileLoadManage->Load(&mUnk_00, 0x1abf, 0, 0);
 }
 
 struct Unk02042074 *UnkStruct_020b7ca4::func_02042074(s32 a1) {

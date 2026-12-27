@@ -7,22 +7,32 @@
 #include "main/code_02001de8.h"
 #include "code_02068e10.h"
 
-struct Unk02002ea8Z;
-struct Unk02003040B;
+struct UncompStream;
+struct AcfHeader;
 struct Unk0200bb78;
 struct Unk0201406c;
 struct Unk0207a2f0;
 struct Unk0207a2f0B;
 struct Unk0207d590;
-struct Unk020aa2e0;
+struct UncompReadBuffer;
 class CBinaryFileLoadManage;
 
-struct Unk02003040B {
+// Compression types, bits 4-7 of the header word.
+#define COMPRESSION_TYPE_LZ 0x10
+#define COMPRESSION_TYPE_HUFFMAN 0x20
+#define COMPRESSION_TYPE_RUN_LENGTH 0x30
+// UncompStream.mStatus
+#define UNCOMP_STATUS_ERROR 0
+#define UNCOMP_STATUS_READING 1
+#define UNCOMP_STATUS_DONE 2
+// Flag bit of an .acf header: the table entries carry a compression word.
+#define ACF_COMPRESSION_FLAG 1
+struct AcfHeader {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 04 */ s32 mTableOffset;
+    /* 08 */ s32 mDataOffset;
     /* 0c */ u32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mFlags;
 };
 
 struct Unk0201406c {
@@ -48,18 +58,18 @@ struct Unk0207a2f0 {
     /* 1d */ u8 pad_1d[0x3];
 };
 
-struct Unk020aa2e0 {
-    /* 000 */ u32 mUnk_00;
+struct UncompReadBuffer {
+    /* 000 */ u32 mHeaderWord;
     /* 004 */ struct Unk0207a2f0 mUnk_04;
     /* 024 */ u8 pad_24[0x1dc];
-    /* 200 */ struct Unk0201406c mUnk_200;
+    /* 200 */ struct Unk0201406c mSecondHalf;
     /* 201 */ u8 pad_201[0x1ff];
 };
 
-extern struct Unk020aa2e0 data_020aa2e0;
+extern struct UncompReadBuffer gUncompReadBuffer;
 
-void func_02002f80(struct Unk02002ea8Z *a0);
-void func_02002fe0(struct Unk02002ea8Z *a0);
-void func_02003034(struct Unk02002ea8Z *a0);
-s32 func_02003040(struct Unk02003040B **a0);
-void func_02003058(struct Unk02003040B **a0, struct Unk02003040B *a1);
+void ReadLzThread(struct UncompStream *stream);
+void ReadHuffmanThread(struct UncompStream *stream);
+void ReadRunLengthThread(struct UncompStream *stream);
+s32 GetAcfEntrySize(struct AcfHeader **acf);
+void SetAcfHeader(struct AcfHeader **acf, struct AcfHeader *header);

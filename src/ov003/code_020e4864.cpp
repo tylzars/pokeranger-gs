@@ -831,7 +831,7 @@ s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
     v1 = ABS(a1 - b1.mUnk_00);
     v2 = ABS(a2 - b1.mUnk_04);
     if (MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2) >= 0x40000) {
-        v3 = func_02003108(v1, v2);
+        v3 = ComputeApproxLength(v1, v2);
         v1 = ((s64) (a1 - b1.mUnk_00) << 12) / v3;
         v2 = ((s64) (a2 - b1.mUnk_04) << 12) / v3;
         v6 = (s32) (((s64) v3 << 12) / 0x8000) >> 12;
@@ -872,7 +872,7 @@ Unk020524c8C *CCaptureStylerLine::func_ov003_020e5c58(struct Vec3 *a1) {
         if (v4 >= CLineBase::mUnk_04) {
             v4 -= CLineBase::mUnk_04;
         }
-        if (func_02003be4(&mUnk_20[v4], (struct UnkS32x3 *) a1) != 0) {
+        if (DoesCircleOverlapSegment(&mUnk_20[v4], (struct UnkS32x3 *) a1) != 0) {
             v6 = v2 + mUnk_0c;
             if (v6 >= CLineBase::mUnk_04) {
                 v6 -= CLineBase::mUnk_04;
@@ -912,7 +912,8 @@ Unk020524c8C *CCaptureStylerLine::func_ov003_020e5cec(struct Unkov003_020e5758B 
         sp10.x = *(s32 *) &v6[v5];
         sp10.y = *((s32 *) &v6[v5] + 1);
         v5 = func_ov003_020e5cec_inline(this, v1);
-        if (func_ov003_020e5194(*a1, mUnk_20[v5]) != 0 && func_02003be4(a1, (struct UnkS32x3 *) &sp10) != 0) {
+        if (func_ov003_020e5194(*a1, mUnk_20[v5]) != 0 &&
+            DoesCircleOverlapSegment(a1, (struct UnkS32x3 *) &sp10) != 0) {
             v5 = func_ov003_020e5cec_inline(this, v1);
             return &mUnk_20[v5];
         }
@@ -965,7 +966,7 @@ s32 CCaptureStylerLine::func_ov003_020e5e70(struct Unk020031ac *a1) {
     v1 = &mUnk_18[mUnk_0c];
     sp0.mUnk_00 = a1->mUnk_00 - v1->mUnk_00;
     sp0.mUnk_04 = a1->mUnk_04 - v1->mUnk_04;
-    return sp0.func_020031ac() < 0x100000;
+    return sp0.LengthSquared() < 0x100000;
 }
 
 s32 CCaptureStylerLine::func_ov003_020e5ee8(struct Unkov003_020e5758B *a1, s32 a2) {
@@ -1015,7 +1016,7 @@ s32 CCaptureStylerLine::func_ov003_020e5ff8(struct Unk020031ac *a1) {
         v1 = &mUnk_18[mUnk_0c];
         sp0.mUnk_00 = a1->mUnk_00 - v1->mUnk_00;
         sp0.mUnk_04 = a1->mUnk_04 - v1->mUnk_04;
-        if (sp0.func_020031ac() < 0x40000) {
+        if (sp0.LengthSquared() < 0x40000) {
             return 1;
         }
     }
@@ -1037,7 +1038,7 @@ s32 CCaptureStylerLine::func_ov003_020e6070(struct Unk020031ac *a1) {
         __typeof__(v1[v2]) *r6e = &v1[v2];
         sp0.mUnk_00 = a1->mUnk_00 - r6e->mUnk_00;
         sp0.mUnk_04 = a1->mUnk_04 - r6e->mUnk_04;
-        if (sp0.func_020031ac() < 0x100000) {
+        if (sp0.LengthSquared() < 0x100000) {
             return 1;
         }
     }

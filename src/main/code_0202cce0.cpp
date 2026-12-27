@@ -60,8 +60,8 @@ void CEnvEffectRain::func_v6() {
     mUnk_174 = 0x30;
     mUnk_3d8 = 0x10;
     mUnk_58 = mUnk_174;
-    mUnk_3dc = (struct Unk0202b3ecA *) func_020010ec(mUnk_174 * 0x4c, 4);
-    mUnk_3e4 = (struct Unk0202b3ecA *) func_020010ec(mUnk_3d8 * 0x4c, 4);
+    mUnk_3dc = (struct Unk0202b3ecA *) AllocMemory(mUnk_174 * 0x4c, 4);
+    mUnk_3e4 = (struct Unk0202b3ecA *) AllocMemory(mUnk_3d8 * 0x4c, 4);
 }
 
 void CEnvEffectRain::func_v7(void *a1) {

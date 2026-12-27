@@ -113,11 +113,11 @@ void CDemoLogoState::func_v1(CDemoContext *param_1, s32 a2) {
 
     u32 v1 = mUnk_04;
     if (v1 < 6) {
-        gp = &gGameData.mUnk_00;
+        gp = &gTouchInput.mDirect;
         v2 = 0;
-        if ((u16) (gChapterProgress.mUnk_00.mUnk_06 & 0x2fff) != 0) {
+        if ((u16) (gKeyInput.mPad.mPressed & 0x2fff) != 0) {
             v2 = 1;
-        } else if (gp->mUnk_0c != 0) {
+        } else if (gp->mPressed != 0) {
             v2 = 1;
         }
         if (v1 == 1 || (v1 == 2 && mUnk_08 < 0xa)) {

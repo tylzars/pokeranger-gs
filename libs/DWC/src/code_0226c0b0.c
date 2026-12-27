@@ -48,10 +48,10 @@ s32 UpdateInetConnect(struct InetConnect *work) {
     return 3;
 }
 
-s32 _ZN5CHeap7func_v1Eii();
-s32 _ZN5CHeap13func_02000e38EPv(void *heap, void *a1);
-void *func_020010ec();
-void func_02001124();
+s32 _ZN5CHeap5AllocEii();
+s32 _ZN5CHeap4FreeEPv(void *heap, void *a1);
+void *AllocMemory();
+void FreeMemory();
 s32 RunMainLoop();
 
 void *AllocDwcMemory(s32 name, s32 size, s32 align) {
@@ -59,21 +59,21 @@ void *AllocDwcMemory(s32 name, s32 size, s32 align) {
     void *v2;
 
     v1 = OS_DisableInterrupts();
-    v2 = (void *) _ZN5CHeap7func_v1Eii(&data_ov004_022b32b8, size, align);
+    v2 = (void *) _ZN5CHeap5AllocEii(&data_ov004_022b32b8, size, align);
     OS_RestoreInterrupts(v1);
     return v2;
 }
 
 void FreeDwcMemory(s32 a0, struct Unk02000e68 *a1) {
-    _ZN5CHeap13func_02000e38EPv(&data_ov004_022b32b8, a1);
+    _ZN5CHeap4FreeEPv(&data_ov004_022b32b8, a1);
 }
 
 void RunMainLoopWithBuffer(struct InetConnect *a0) {
     void *v1;
 
-    v1 = func_020010ec(0x40000, 4);
+    v1 = AllocMemory(0x40000, 4);
     RunMainLoop(v1, GetMainLoopLanguageIndex(), 0);
-    func_02001124(v1);
+    FreeMemory(v1);
 }
 
 s32 GetMainLoopLanguageIndex(void) {

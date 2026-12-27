@@ -12,7 +12,6 @@ extern const s32 data_ov027_020ea474[8];
 /* pairs of a message and the number that goes with it */
 extern const s32 data_ov027_020ea524[14];
 
-
 class CRangerNetScene;
 struct InetConnect;
 

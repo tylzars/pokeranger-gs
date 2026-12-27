@@ -76,7 +76,7 @@ void CCaptureResultState::Init(CCaptureContext *a1) {
 
     a1->func_v4();
     data_ov003_0211e228->func_ov003_020f84e0();
-    data_020aa2d4->func_02002960(1, "CaptureResultState.cpp", 0x72, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(1, "CaptureResultState.cpp", 0x72, __FUNCTION__);
     a1->func_ov003_020d37d0();
     a1->mUnk_08->func_ov003_020d5c00(2);
     v1 = 0;
@@ -164,7 +164,7 @@ s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandMa
             mUnk_06 = mUnk_06 + 1;
             if (mUnk_06 == 0xa) {
                 data_020b4da4.Init(1, 0, 1);
-                ((data_020aa2d4))->func_02002960(1, "CaptureResultState.cpp", 0xdd, __FUNCTION__);
+                ((gBinaryFileLoadManage))->SetAsync(1, "CaptureResultState.cpp", 0xdd, __FUNCTION__);
                 data_020b4da4.func_0201df04(0, a1->mUnk_60.mUnk_29);
                 data_020b4da4.func_0201cccc(0x10000e9, 0x27, 0, 1, 0, 0, 0, 0);
                 func_ov003_020fb4a8();

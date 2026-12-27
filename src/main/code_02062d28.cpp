@@ -60,7 +60,6 @@ CTutorialManage::~CTutorialManage() {
     func_02012868();
 }
 
-
 void CTutorialManage::func_02012fe4() {
     u32 v1;
     CActor *v2;
@@ -176,7 +175,7 @@ void CTutorialManage::func_02063264() {
         v4++;
         v5++;
     } while (v4 < 8);
-    self->mUnk_45c.func_02002150();
+    self->mUnk_45c.Unload();
 }
 
 void CTutorialManage::func_v3() {
@@ -185,8 +184,8 @@ void CTutorialManage::func_v3() {
 
 void CTutorialManage::func_02063360() {
     func_020633ec();
-    gGameData.mUnk_124 = 1;
-    gChapterProgress.mUnk_94 = 2;
+    gTouchInput.mSourceKind = TOUCH_SOURCE_EMULATOR;
+    gKeyInput.mSourceKind = KEY_SOURCE_NONE;
     mUnk_14->func_02064558();
     mUnk_14->func_v6();
     mUnk_20 = mUnk_20 | 1;
@@ -200,13 +199,13 @@ void CTutorialManage::func_020633b4() {
 }
 
 void CTutorialManage::func_020633ec() {
-    mUnk_18 = gGameData.mUnk_124;
-    mUnk_1c = gChapterProgress.mUnk_94;
+    mUnk_18 = gTouchInput.mSourceKind;
+    mUnk_1c = gKeyInput.mSourceKind;
 }
 
 void CTutorialManage::func_02063410() {
-    gGameData.mUnk_124 = mUnk_18;
-    gChapterProgress.mUnk_94 = mUnk_1c;
+    gTouchInput.mSourceKind = mUnk_18;
+    gKeyInput.mSourceKind = mUnk_1c;
 }
 
 void CTutorialManage::func_02063434(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
@@ -327,7 +326,7 @@ void CTutorialManage::func_02063814(s32 a1) {
         return;
     }
     func_020639b0(1);
-    data_020aa2d4->func_v0(&mUnk_45c, a1, 0, 0);
+    gBinaryFileLoadManage->Load(&mUnk_45c, a1, 0, 0);
     mUnk_20 = mUnk_20 | 8;
     func_020639d0();
 }
@@ -361,12 +360,12 @@ CTutorialObject *CTutorialManage::func_020639a4(s32 a1) {
 }
 
 void CTutorialManage::func_020639b0(s32 a1) {
-    mUnk_6bc = data_020aa0c8.mUnk_1c;
-    data_020aa0c8.func_02000ff0(a1);
+    mUnk_6bc = gHeaps.mCurrentIndex;
+    gHeaps.SetCurrent(a1);
 }
 
 void CTutorialManage::func_020639d0() {
-    data_020aa0c8.func_02000ff0(mUnk_6bc);
+    gHeaps.SetCurrent(mUnk_6bc);
 }
 
 void CTutorialManage::func_020639e8() {

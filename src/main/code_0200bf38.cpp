@@ -292,10 +292,10 @@ void Unk020ab014::func_0200c54c(s32 a1) {
         mUnk_04 = 0;
     }
     mUnk_00 = 0;
-    v2 = func_02001154();
-    func_0200113c(0);
+    v2 = GetCurrentHeap();
+    SetCurrentHeap(0);
     mUnk_04 = new Unk0200c638[4];
-    func_0200113c(v2);
+    SetCurrentHeap(v2);
     mUnk_00 = mUnk_04;
     mUnk_08 = 1;
     sp4.mPixelFmt = 6;

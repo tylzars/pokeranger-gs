@@ -17,7 +17,7 @@ InetConnect::~InetConnect() {
 
     v1 = mDwcWork;
     if (v1 != 0) {
-        func_02001124(v1);
+        FreeMemory(v1);
     }
 }
 
@@ -25,19 +25,19 @@ void InetConnect::func_ov004_0226c034() {
     mDwcWork = 0;
 }
 
-extern "C" s32 _ZN5CHeap7func_v0EPhi(void *a0, void *a1, s32 a2);
+extern "C" s32 _ZN5CHeap6CreateEPhi(void *a0, void *a1, s32 a2);
 
 s32 func_ov004_0226c040(void *a0) {
     void *v1;
     s32 v2;
 
-    v1 = func_020010ec(0x700, 0x20);
+    v1 = AllocMemory(0x700, 0x20);
     v2 = DWC_Init(v1);
     DWC_ClearError();
     if (v1 != 0) {
-        func_02001124(v1);
+        FreeMemory(v1);
     }
-    _ZN5CHeap7func_v0EPhi(&data_ov004_022b32b8, &data_ov004_022b3340, 0x3c000);
+    _ZN5CHeap6CreateEPhi(&data_ov004_022b32b8, &data_ov004_022b3340, 0x3c000);
     DWC_SetMemFunc((void *(*) (u32, u32, s32)) AllocDwcMemory, (void (*)(u32, void *, u32)) FreeDwcMemory);
     return v2;
 }

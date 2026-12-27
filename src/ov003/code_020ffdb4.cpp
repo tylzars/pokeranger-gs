@@ -111,7 +111,7 @@ void CSkyScene::InitGraphics() {
 }
 
 void CSkyScene::LoadResource() {
-    data_020aa2d4->func_02002960(0, "SkyScene.cpp", 0x98, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "SkyScene.cpp", 0x98, __FUNCTION__);
     mUnk_14 = &data_ov003_02123158;
     mUnk_10 = mUnk_14->func_v6(1);
     mUnk_14->mUnk_e40 = 1;
@@ -132,8 +132,8 @@ void CSkyScene::func_ov003_02100078() {
 }
 
 void CSkyScene::ReleaseResource() {
-    data_020aa2d4->func_020028bc();
-    data_020aa2d4->func_02002960(0, "SkyScene.cpp", 0xcf, __FUNCTION__);
+    gBinaryFileLoadManage->CancelAllLoads();
+    gBinaryFileLoadManage->SetAsync(0, "SkyScene.cpp", 0xcf, __FUNCTION__);
     mUnk_14->func_v5();
     mUnk_14 = 0;
     func_0206515c();

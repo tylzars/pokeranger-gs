@@ -78,7 +78,7 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, s32 a2) {
                 v5 = func_v11();
                 v6 = p1->func_v11(-1);
                 v7 = v6->func_v11();
-                if (func_02003108(v7->mUnk_00 - v5->mUnk_00, v7->mUnk_04 - v5->mUnk_04) <= mUnk_86c << 0xc) {
+                if (ComputeApproxLength(v7->mUnk_00 - v5->mUnk_00, v7->mUnk_04 - v5->mUnk_04) <= mUnk_86c << 0xc) {
                     mUnk_924 = 0;
                     mUnk_928 = 1;
                     mUnk_f0.mUnk_04 = mUnk_864 << 0xc;
@@ -110,7 +110,7 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, s32 a2) {
     }
     Unk020031ac p = *p1->func_v11(-1)->func_v11();
     sub020f5834(p, this);
-    v19 = func_02003108(p.mUnk_00, p.mUnk_04);
+    v19 = ComputeApproxLength(p.mUnk_00, p.mUnk_04);
     struct UnkS32x4 r = mUnk_818.mUnk_08;
     if (v19 > r.mUnk_08 >> 1) {
         return;

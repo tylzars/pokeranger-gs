@@ -4,11 +4,11 @@
 
 s32 GetOwnAid(void);
 s32 IsAidConnected(s32 a0);
-void func_02001124(void *a0);
+void FreeMemory(void *a0);
 
 void ReleaseSyncWork(void) {
     if (gSyncWork != 0) {
-        func_02001124(gSyncWork);
+        FreeMemory(gSyncWork);
     }
     gSyncWork = 0;
 }

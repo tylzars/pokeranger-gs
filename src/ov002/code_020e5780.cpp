@@ -63,7 +63,7 @@ void CFieldPokePortState::func_v0(CFieldContext *a1) {
     mUnk_6c = v1;
     if (mUnk_0c != 0) {
         mUnk_08 = 0;
-        mUnk_18 = (struct Unkov002_020e58f0 *) func_020010ec(mUnk_0c * 0x1c, 4);
+        mUnk_18 = (struct Unkov002_020e58f0 *) AllocMemory(mUnk_0c * 0x1c, 4);
         v2 = mUnk_6c;
         a1->mUnk_b0.func_ov002_020d3800(*v2->func_v11(), 0x14);
     } else {
@@ -106,7 +106,7 @@ static inline void func_ov002_020e58f0_inline4(CFieldActor *a, s32 b) {
 
 void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
     UnkStruct_0201c520 *p = &data_020b4da4;
-    CTouchPanel *t = gGameData.func_02001d9c();
+    CTouchPanel *t = gTouchInput.GetTouchPanel();
 
     switch (mUnk_08) {
         case 0:
@@ -181,7 +181,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_08 = 10;
             return;
         case 10: {
-            data_020aa2d4->func_02002960(0, "FieldPokePortState.cpp", 0xdc, __FUNCTION__);
+            gBinaryFileLoadManage->SetAsync(0, "FieldPokePortState.cpp", 0xdc, __FUNCTION__);
             for (s32 i = 0; i < mUnk_0c; i++) {
                 s32 k = data_020bd32c.func_0205dd58(i);
                 s32 m = data_020bd494.func_0205f518(k)->mUnk_04;
@@ -215,7 +215,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_14->func_02010968(0);
             mUnk_14->mUnk_5e0.func_v7();
             mUnk_14->func_v6();
-            data_020aa2d4->func_02002960(1, "FieldPokePortState.cpp", 0x112, __FUNCTION__);
+            gBinaryFileLoadManage->SetAsync(1, "FieldPokePortState.cpp", 0x112, __FUNCTION__);
             a1->mUnk_1f64 = 0xcb2cf;
             a1->mUnk_b0.func_ov002_020d3800(Unk020031acB(0x19a000, 0x82000), 0x14);
             a1->func_v11(-1)->mUnk_b0.func_020139a0(&Unk020031acB(0x140000, 0xaa000), 0x14);
@@ -272,23 +272,23 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_08 = 17;
             return;
         case 17: {
-            if (gChapterProgress.func_0200148c()->func_ov016_020d0b0c_inline(2)) {
+            if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(2)) {
                 data_020b617c.func_0202208c(3);
                 mUnk_14->func_v5(2, 0);
                 mUnk_08 = 27;
                 return;
             }
-            if (!t->mUnk_0c) {
+            if (!t->mPressed) {
                 return;
             }
-            if (t->mUnk_04 > 0xe6 && t->mUnk_06 < 0x1a) {
+            if (t->mX > 0xe6 && t->mY < 0x1a) {
                 data_020b617c.func_0202208c(3);
                 mUnk_14->func_v5(2, 0);
                 mUnk_08 = 27;
                 return;
             }
             struct Unk020031ac w;
-            struct Unk020031acB v(t->mUnk_04 << 12, t->mUnk_06 << 12);
+            struct Unk020031acB v(t->mX << 12, t->mY << 12);
             func_0200d114(&a1->mUnk_b0.mUnk_00.mUnk_00, &v, &w);
             for (s32 i = 0; i < mUnk_0c; i++) {
                 if (mUnk_18[i].mUnk_00 && func_ov002_020e58f0_inline3(&mUnk_18[i].mUnk_04, &w)) {
@@ -432,7 +432,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                     }
                 }
             } else {
-                data_020aa2d4->func_02002960(0, "FieldPokePortState.cpp", 0x239, __FUNCTION__);
+                gBinaryFileLoadManage->SetAsync(0, "FieldPokePortState.cpp", 0x239, __FUNCTION__);
                 for (s32 i = 0; i < mUnk_0c - mUnk_10; i++) {
                     for (s32 j = 0; j < mUnk_0c; j++) {
                         if (!mUnk_18[j].mUnk_00 && i == mUnk_18[j].mUnk_1a) {
@@ -467,7 +467,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                         }
                     }
                 }
-                data_020aa2d4->func_02002960(1, "FieldPokePortState.cpp", 0x279, __FUNCTION__);
+                gBinaryFileLoadManage->SetAsync(1, "FieldPokePortState.cpp", 0x279, __FUNCTION__);
             }
             a1->mUnk_1f48->func_ov002_021068a8(1, 0, 1, 0);
             mUnk_6c = mUnk_70;
@@ -536,7 +536,7 @@ void CFieldPokePortState::func_v4(CFieldContext *a1) {
     }
     v4 = mUnk_18;
     if (v4) {
-        func_02001124(v4);
+        FreeMemory(v4);
         mUnk_18 = 0;
     }
     v5 = a1->mUnk_1f44->func_02012e2c(0x30d10002);

@@ -26,54 +26,54 @@
 #include "code_02079c48.h"
 #include "code_020778d4.h"
 
-s32 func_02001efc(CBinaryFileLoadManage *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 BinaryFileLoadThread(CBinaryFileLoadManage *manager) {
+    s32 hasRequests;
+    s32 result;
+    s32 hasMore;
 
-    if (!a0) {
-        return (s32) a0;
+    if (!manager) {
+        return (s32) manager;
     }
-    v1 = a0->mUnk_668 != a0->mUnk_66a;
-    if (!v1) {
-        return v1;
+    hasRequests = manager->mQueueReadIndex != manager->mQueueWriteIndex;
+    if (!hasRequests) {
+        return hasRequests;
     }
     do {
-        v2 = a0->func_v2();
-        if (v2) {
-            return v2;
+        result = manager->AdvanceQueue();
+        if (result) {
+            return result;
         }
-        v3 = a0->mUnk_668 != a0->mUnk_66a;
-    } while (v3);
-    return v3;
+        hasMore = manager->mQueueReadIndex != manager->mQueueWriteIndex;
+    } while (hasMore);
+    return hasMore;
 }
 
-void func_02001f6c(struct Unk02001f6c *a0) {
-    a0->mUnk_0c = FS_ReadFile(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+void ReadFileThread(struct ReadFileArgs *args) {
+    args->mReadResult = FS_ReadFile(args->mFile, args->mDest, args->mSize);
 }
 
-CBinaryFileBase::CBinaryFileBase() : mUnk_04(0), mUnk_08(0), mUnk_0c(0) {}
+CBinaryFileBase::CBinaryFileBase() : mUnk_04(0), mUnk_08(0), mUnk_0c(NULL) {}
 
 CBinaryFileBase::~CBinaryFileBase() {
     Release();
 }
 
-void *CBinaryFileBase::func_0200200c(void *a1, s32 a2, s32 a3) {
+void *CBinaryFileBase::SetData(void *data, s32 size, s32 isExternal) {
     Release();
-    mUnk_0c = (struct NNSG2dBinaryFileHeader *) a1;
-    mUnk_04 = a2;
-    mUnk_08 = a3;
+    mUnk_0c = (struct NNSG2dBinaryFileHeader *) data;
+    mUnk_04 = size;
+    mUnk_08 = isExternal;
     return mUnk_0c;
 }
 
 void CBinaryFileBase::Release() {
-    void *v1;
+    void *data;
 
-    if (mUnk_08 == 0 && (v1 = mUnk_0c) != 0) {
-        func_02001124(v1);
-        mUnk_0c = 0;
+    if (mUnk_08 == 0 && (data = mUnk_0c) != NULL) {
+        FreeMemory(data);
+        mUnk_0c = NULL;
     }
-    mUnk_0c = 0;
+    mUnk_0c = NULL;
     mUnk_04 = 0;
     mUnk_08 = 0;
 }
@@ -81,491 +81,493 @@ void CBinaryFileBase::Release() {
 CBinaryFile::CBinaryFile() : mUnk_10(0), mUnk_14(0) {}
 
 CBinaryFile::~CBinaryFile() {
-    func_02002150();
+    Unload();
 }
 
-void CBinaryFile::func_02002150() {
+void CBinaryFile::Unload() {
     if ((u32) (mUnk_14 - 1) <= 3) {
-        data_020aa2d4->func_02002800(this);
+        gBinaryFileLoadManage->CancelLoad(this);
     }
     mUnk_14 = 0;
     Release();
 }
 
 CBinaryFileLoadManage::CBinaryFileLoadManage() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = 0;
-    mUnk_668 = 0;
-    mUnk_66a = 0;
-    E02002190 *p = mUnk_66c;
+    mHasArchive = 0;
+    mIsAsync = 0;
+    mStopRequested = 0;
+    mQueueReadIndex = 0;
+    mQueueWriteIndex = 0;
+    LoadRequest *request = mQueue;
     do {
-        p->mUnk_04 = 0;
-        p++;
-    } while (p < &mUnk_66c[256]);
-    data_020aa2d4 = this;
+        request->mFile = NULL;
+        request++;
+    } while (request < &mQueue[256]);
+    gBinaryFileLoadManage = this;
 }
 
 CBinaryFileLoadManage::~CBinaryFileLoadManage() {
-    func_0200236c();
-    data_020aa2d4 = 0;
+    CloseAllArchives();
+    gBinaryFileLoadManage = NULL;
 }
 
-void CBinaryFileLoadManage::func_02002218() {
-    MIi_CpuClearFast(0, &mUnk_666c, 0xc0);
-    mUnk_666c.mState = 2;
-    MIi_CpuClearFast(0, &mUnk_60[0], 0x3c0);
+void CBinaryFileLoadManage::Init() {
+    MIi_CpuClearFast(0, &mLoadThread, 0xc0);
+    mLoadThread.mState = 2;
+    MIi_CpuClearFast(0, &mArchives[0], 0x3c0);
 }
 
-s32 CBinaryFileLoadManage::func_02002254(u32 a1, char *a2, s32 a3) {
-    s32 v1;
-    struct Unk02002330 *v2;
-    s32 v3;
+s32 CBinaryFileLoadManage::OpenArchive(u32 slot, char *path, s32 loadTable) {
+    s32 hasRequests;
+    struct AcfArchive *archive;
+    s32 tableSize;
 
-    v1 = mUnk_668 != mUnk_66a;
-    if (v1 != 0) {
-        return 0;
+    hasRequests = mQueueReadIndex != mQueueWriteIndex;
+    if (hasRequests != 0) {
+        return FALSE;
     }
-    v2 = &mUnk_60[a1];
-    mUnk_04 = 1;
-    if (FS_ConvertPathToFileID(&v2->mUnk_00, a2) == 0) {
-        return 0;
+    archive = &mArchives[slot];
+    mHasArchive = 1;
+    if (FS_ConvertPathToFileID(&archive->mArchiveFileId, path) == 0) {
+        return FALSE;
     }
-    FS_InitFile(&v2->mUnk_08);
-    FS_OpenFileFast(&v2->mUnk_08, v2->mUnk_00);
-    FS_ReadFile(&v2->mUnk_08, v2->mUnk_50, 0x20);
-    if (a3 != 0) {
-        v3 = v2->mUnk_5c * func_020029a0(a1);
-        v2->mUnk_70 = func_020010ec(v3, 4);
-        FS_SeekFile(&v2->mUnk_08, v2->mUnk_54, 0);
-        FS_ReadFile(&v2->mUnk_08, v2->mUnk_70, v3);
+    FS_InitFile(&archive->mFsFile);
+    FS_OpenFileFast(&archive->mFsFile, archive->mArchiveFileId);
+    FS_ReadFile(&archive->mFsFile, archive->mUnk_50, 0x20);
+    if (loadTable != 0) {
+        tableSize = archive->mFileCount * GetEntrySize(slot);
+        archive->mTable = AllocMemory(tableSize, 4);
+        FS_SeekFile(&archive->mFsFile, archive->mTableOffset, 0);
+        FS_ReadFile(&archive->mFsFile, archive->mTable, tableSize);
     }
-    v2->mUnk_74 = 1;
-    return 1;
+    archive->mIsOpen = 1;
+    return TRUE;
 }
 
-void CBinaryFileLoadManage::func_02002330(s32 a1) {
-    void *v1;
+void CBinaryFileLoadManage::CloseArchive(s32 slot) {
+    void *table;
 
-    v1 = mUnk_60[a1].mUnk_70;
-    if (v1 != 0) {
-        func_02001124(v1);
+    table = mArchives[slot].mTable;
+    if (table != NULL) {
+        FreeMemory(table);
     }
-    MIi_CpuClearFast(0, &mUnk_60[a1], 0x78);
+    MIi_CpuClearFast(0, &mArchives[slot], 0x78);
 }
 
-void CBinaryFileLoadManage::func_0200236c() {
-    s32 v1;
+void CBinaryFileLoadManage::CloseAllArchives() {
+    s32 i;
 
-    v1 = 0;
-    mUnk_04 = v1;
-    mUnk_0c = v1;
-    mUnk_08 = v1;
-    mUnk_668 = v1;
-    mUnk_66a = v1;
+    i = 0;
+    mHasArchive = i;
+    mStopRequested = i;
+    mIsAsync = i;
+    mQueueReadIndex = i;
+    mQueueWriteIndex = i;
     do {
-        func_02002330(v1);
-        v1++;
-    } while (v1 < 8);
+        CloseArchive(i);
+        i++;
+    } while (i < 8);
 }
 
-CBinaryFileLoadManage *data_020aa2d4;
+CBinaryFileLoadManage *gBinaryFileLoadManage;
 
-s32 CBinaryFileLoadManage::func_020023ac(CBinaryFile *a1, u32 a2, void *a3, s32 a4) {
-    s32 v1;
-    u32 v3;
-    struct Unk02002330 *v2;
-    s32 v4;
-    void *v5;
-    s32 v6;
-    s32 v8;
-    u8 *v9;
-    CBinaryFile *v12;
-    struct UnkS32x3 sp4;
-    struct Unk02002ea8Z sp10;
+s32 CBinaryFileLoadManage::LoadNow(CBinaryFile *file, u32 fileId, void *buffer, s32 flags) {
+    s32 slot;
+    u32 index;
+    struct AcfArchive *archive;
+    s32 hasCompression;
+    void *data;
+    s32 isExternal;
+    s32 entrySize;
+    u8 *table;
+    CBinaryFile *loadedFile;
+    struct UnkS32x3 entry;
+    struct UncompStream stream;
 
-    v1 = a2 >> 0x18;
-    v2 = &mUnk_60[v1];
-    v3 = a2 & -0xff000001;
-    v5 = a3;
-    v6 = v5 != 0;
-    v4 = v2->mUnk_60 & 1;
-    v8 = func_020029a0(v1);
-    if (mUnk_04 == 0) {
-        return 0;
+    slot = fileId >> 0x18;
+    archive = &mArchives[slot];
+    index = fileId & -0xff000001;
+    data = buffer;
+    isExternal = data != NULL;
+    hasCompression = archive->mFlags & ACF_COMPRESSION_FLAG;
+    entrySize = GetEntrySize(slot);
+    if (mHasArchive == 0) {
+        return FALSE;
     }
-    if (v3 >= v2->mUnk_5c) {
-        return 0;
+    if (index >= archive->mFileCount) {
+        return FALSE;
     }
-    v9 = (u8 *) v2->mUnk_70;
-    if (v9 != 0) {
-        MIi_CpuCopyFast(v9 + v3 * v8, &sp4, 0xc);
+    table = (u8 *) archive->mTable;
+    if (table != NULL) {
+        MIi_CpuCopyFast(table + index * entrySize, &entry, 0xc);
     } else {
-        FS_SeekFile(&v2->mUnk_08, v3 * v8 + v2->mUnk_54, 0);
-        FS_ReadFile(&v2->mUnk_08, &sp4, 0xc);
+        FS_SeekFile(&archive->mFsFile, index * entrySize + archive->mTableOffset, 0);
+        FS_ReadFile(&archive->mFsFile, &entry, 0xc);
     }
-    if (v4 == 0) {
-        sp4.mUnk_08 = 0;
+    if (hasCompression == 0) {
+        entry.mUnk_08 = 0;
     }
-    if (sp4.mUnk_08 != 0) {
-        if (v5 == 0) {
-            v5 = (a4 & 1) != 0 ? func_020010ec(sp4.mUnk_04, -4) : func_020010ec(sp4.mUnk_04, 4);
+    if (entry.mUnk_08 != 0) {
+        if (data == NULL) {
+            data = (flags & 1) != 0 ? AllocMemory(entry.mUnk_04, -4) : AllocMemory(entry.mUnk_04, 4);
         }
-        FS_SeekFile(&v2->mUnk_08, v2->mUnk_58 + sp4.mUnk_00, 0);
-        sp10.func_02002ea8(&v2->mUnk_08, sp4.mUnk_08, (struct Unk0200bb78 **) v5, 0x400);
-        switch (sp10.mUnk_0c) {
-            case 0x10:
-                while (sp10.mUnk_230 == 1) {
-                    sp10.func_02002f38();
+        FS_SeekFile(&archive->mFsFile, archive->mDataOffset + entry.mUnk_00, 0);
+        stream.Start(&archive->mFsFile, entry.mUnk_08, (struct Unk0200bb78 **) data, 0x400);
+        switch (stream.mCompressionType) {
+            case COMPRESSION_TYPE_LZ:
+                while (stream.mStatus == UNCOMP_STATUS_READING) {
+                    stream.ReadLz();
                 }
                 break;
-            case 0x20:
-                while (sp10.mUnk_230 == 1) {
-                    sp10.func_02002f8c();
+            case COMPRESSION_TYPE_HUFFMAN:
+                while (stream.mStatus == UNCOMP_STATUS_READING) {
+                    stream.ReadHuffman();
                 }
                 break;
-            case 0x30:
-                while (sp10.mUnk_230 == 1) {
-                    sp10.func_02002fec();
+            case COMPRESSION_TYPE_RUN_LENGTH:
+                while (stream.mStatus == UNCOMP_STATUS_READING) {
+                    stream.ReadRunLength();
                 }
                 break;
         }
     } else {
-        if (v5 == 0) {
-            if ((a4 & 1) != 0) {
-                v5 = func_020010ec(sp4.mUnk_04, -4);
+        if (data == NULL) {
+            if ((flags & 1) != 0) {
+                data = AllocMemory(entry.mUnk_04, -4);
             } else {
-                v5 = func_020010ec(sp4.mUnk_04, 4);
+                data = AllocMemory(entry.mUnk_04, 4);
             }
         }
-        FS_SeekFile(&v2->mUnk_08, v2->mUnk_58 + sp4.mUnk_00, 0);
-        FS_ReadFile(&v2->mUnk_08, v5, sp4.mUnk_04);
+        FS_SeekFile(&archive->mFsFile, archive->mDataOffset + entry.mUnk_00, 0);
+        FS_ReadFile(&archive->mFsFile, data, entry.mUnk_04);
     }
-    a1->func_0200200c(v5, sp4.mUnk_04, v6);
-    v12 = a1;
-    v12->func_v2();
-    a1->mUnk_14 = 5;
+    file->SetData(data, entry.mUnk_04, isExternal);
+    loadedFile = file;
+    loadedFile->OnLoad();
+    file->mUnk_14 = 5;
+    return TRUE;
+}
+
+s32 CBinaryFile::OnLoad() {
     return 1;
 }
 
-s32 CBinaryFile::func_v2() {
-    return 1;
-}
-
-struct Unk02002618Z {
+struct AcfEntry {
     /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 04 */ s32 mSize;
+    /* 08 */ s32 mCompression;
 };
 
-static inline struct Unk02002330 *func_02002618_inline0(CBinaryFileLoadManage *a0, s32 a1) {
-    return &a0->mUnk_60[a1];
+static inline struct AcfArchive *func_02002618_inline0(CBinaryFileLoadManage *a0, s32 a1) {
+    return &a0->mArchives[a1];
 }
 
-static inline struct E02002190 *func_02002618_inline1(CBinaryFileLoadManage *a0, s32 a1) {
-    return &a0->mUnk_66c[a1];
+static inline struct LoadRequest *func_02002618_inline1(CBinaryFileLoadManage *a0, s32 a1) {
+    return &a0->mQueue[a1];
 }
 
-s32 CBinaryFileLoadManage::func_v0(void *p1, s32 p2, void *a3, s32 a4) {
-    CBinaryFile *a1 = (CBinaryFile *) p1;
-    u32 a2 = p2;
-    s32 v1;
-    struct Unk02002330 *v2;
-    void *v3;
-    s32 v4;
-    u32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    struct E02002190 *v9;
-    u8 *v10;
-    struct Unk02002618Z spc;
+s32 CBinaryFileLoadManage::Load(void *object, s32 packedId, void *buffer, s32 flags) {
+    CBinaryFile *file = (CBinaryFile *) object;
+    u32 fileId = packedId;
+    s32 slot;
+    struct AcfArchive *archive;
+    void *data;
+    s32 isExternal;
+    u32 index;
+    s32 hasCompression;
+    s32 entrySize;
+    s32 writeIndex;
+    struct LoadRequest *request;
+    u8 *table;
+    struct AcfEntry entry;
 
-    v1 = a2 >> 0x18;
-    v2 = func_02002618_inline0(this, v1);
-    v3 = a3;
-    v4 = v3 != 0;
-    v5 = a2 & -0xff000001;
-    v6 = v2->mUnk_60 & 1;
-    v7 = func_020029a0(v1);
-    if (mUnk_04 == 0) {
+    slot = fileId >> 0x18;
+    archive = func_02002618_inline0(this, slot);
+    data = buffer;
+    isExternal = data != NULL;
+    index = fileId & -0xff000001;
+    hasCompression = archive->mFlags & ACF_COMPRESSION_FLAG;
+    entrySize = GetEntrySize(slot);
+    if (mHasArchive == 0) {
         return 0;
     }
-    if (v5 >= v2->mUnk_5c) {
+    if (index >= archive->mFileCount) {
         return 0;
     }
-    if (mUnk_08 == 1) {
-        v8 = mUnk_66a;
-        if (mUnk_668 == ((v8 + 1) & 0xff)) {
+    if (mIsAsync == 1) {
+        writeIndex = mQueueWriteIndex;
+        if (mQueueReadIndex == ((writeIndex + 1) & 0xff)) {
             return 0;
         }
-        v9 = func_02002618_inline1(this, v8);
-        a1->func_02002150();
-        v10 = (u8 *) v2->mUnk_70;
-        if (v10 != 0) {
-            MIi_CpuCopyFast(v10 + v5 * v7, &spc, 0xc);
+        request = func_02002618_inline1(this, writeIndex);
+        file->Unload();
+        table = (u8 *) archive->mTable;
+        if (table != NULL) {
+            MIi_CpuCopyFast(table + index * entrySize, &entry, 0xc);
         } else {
-            FS_SeekFile(&v2->mUnk_08, v5 * v7 + v2->mUnk_54, 0);
-            FS_ReadFile(&v2->mUnk_08, &spc, 0xc);
+            FS_SeekFile(&archive->mFsFile, index * entrySize + archive->mTableOffset, 0);
+            FS_ReadFile(&archive->mFsFile, &entry, 0xc);
         }
-        if (v6 == 0) {
-            spc.mUnk_08 = 0;
+        if (hasCompression == 0) {
+            entry.mCompression = 0;
         }
-        if (v3 == 0) {
-            v3 = (a4 & 1) != 0 ? func_020010ec(spc.mUnk_04, -4) : func_020010ec(spc.mUnk_04, 4);
+        if (data == NULL) {
+            data = (flags & 1) != 0 ? AllocMemory(entry.mSize, -4) : AllocMemory(entry.mSize, 4);
         }
-        a1->func_0200200c(v3, spc.mUnk_04, v4);
-        MIi_CpuCopyFast(&spc, v9->mUnk_54, 0xc);
-        v9->mUnk_00 = v5;
-        v9->mUnk_08 = v2;
-        v9->mUnk_04 = a1;
-        MIi_CpuCopyFast(&v2->mUnk_08, &v9->mUnk_0c, 0x48);
-        a1->mUnk_14 = 1;
-        a1->mUnk_10 = a2;
-        mUnk_66a = mUnk_66a + 1;
-        mUnk_66a = mUnk_66a & 0xff;
+        file->SetData(data, entry.mSize, isExternal);
+        MIi_CpuCopyFast(&entry, request->mEntry, 0xc);
+        request->mFileIndex = index;
+        request->mArchive = archive;
+        request->mFile = file;
+        MIi_CpuCopyFast(&archive->mFsFile, &request->mFsFile, 0x48);
+        file->mUnk_14 = 1;
+        file->mUnk_10 = fileId;
+        mQueueWriteIndex = mQueueWriteIndex + 1;
+        mQueueWriteIndex = mQueueWriteIndex & 0xff;
         return 1;
     }
-    a1->mUnk_10 = a2;
-    return func_020023ac(a1, a2, v3, a4);
+    file->mUnk_10 = fileId;
+    return LoadNow(file, fileId, data, flags);
 }
 
-void CBinaryFileLoadManage::func_02002800(CBinaryFile *a1) {
-    s32 v1;
-    s32 v2;
-    struct E02002190 *v4;
-    CBinaryFile *v91;
+void CBinaryFileLoadManage::CancelLoad(CBinaryFile *file) {
+    s32 readIndex;
+    s32 writeIndex;
+    struct LoadRequest *request;
+    CBinaryFile *runningFile;
 
-    v91 = mUnk_66c[mUnk_668].mUnk_04;
+    runningFile = mQueue[mQueueReadIndex].mFile;
 
-    if (v91 == a1) {
-        mUnk_0c = 1;
-        OS_WakeupThreadDirect(&mUnk_666c);
-        OS_JoinThread(&mUnk_666c);
-        mUnk_66c[mUnk_668].mUnk_04 = 0;
-        mUnk_0c = 0;
+    if (runningFile == file) {
+        mStopRequested = 1;
+        OS_WakeupThreadDirect(&mLoadThread);
+        OS_JoinThread(&mLoadThread);
+        mQueue[mQueueReadIndex].mFile = NULL;
+        mStopRequested = 0;
     }
-    v1 = mUnk_668;
-    v2 = mUnk_66a;
-    if (v1 == v2) {
+    readIndex = mQueueReadIndex;
+    writeIndex = mQueueWriteIndex;
+    if (readIndex == writeIndex) {
         return;
     }
     do {
-        v4 = &mUnk_66c[v1];
-        if (v4->mUnk_04 == a1) {
-            v4->mUnk_04 = 0;
+        request = &mQueue[readIndex];
+        if (request->mFile == file) {
+            request->mFile = NULL;
             return;
         }
-        v1 = (u16) (v1 + 1) & 0xff;
-    } while (v2 != (u16) v1);
+        readIndex = (u16) (readIndex + 1) & 0xff;
+    } while (writeIndex != (u16) readIndex);
 }
 
-void CBinaryFileLoadManage::func_020028bc() {
-    u16 *v3;
-    struct E02002190 *v2;
-    s32 v1;
+void CBinaryFileLoadManage::CancelAllLoads() {
+    u16 *readIndexPtr;
+    struct LoadRequest *queue;
+    s32 index;
 
-    if (OS_IsThreadTerminated(&mUnk_666c) == 0) {
-        mUnk_0c = 1;
-        OS_WakeupThreadDirect(&mUnk_666c);
-        OS_JoinThread(&mUnk_666c);
-        mUnk_0c = 0;
+    if (OS_IsThreadTerminated(&mLoadThread) == 0) {
+        mStopRequested = 1;
+        OS_WakeupThreadDirect(&mLoadThread);
+        OS_JoinThread(&mLoadThread);
+        mStopRequested = 0;
     }
-    v1 = mUnk_668;
-    if (v1 == mUnk_66a) {
+    index = mQueueReadIndex;
+    if (index == mQueueWriteIndex) {
         return;
     }
-    v2 = mUnk_66c;
-    v3 = &mUnk_668;
+    queue = mQueue;
+    readIndexPtr = &mQueueReadIndex;
     do {
-        func_02002d14(&v2[v1]);
-        *v3 = *v3 + 1;
-        *v3 = *v3 & 0xff;
-        v1 = mUnk_668;
-    } while (v1 != mUnk_66a);
+        CancelRequest(&queue[index]);
+        *readIndexPtr = *readIndexPtr + 1;
+        *readIndexPtr = *readIndexPtr & 0xff;
+        index = mQueueReadIndex;
+    } while (index != mQueueWriteIndex);
 }
 
-s32 CBinaryFileLoadManage::func_02002960(s32 a1, const char *file, s32 line, const char *function) {
-    s32 v1;
+s32 CBinaryFileLoadManage::SetAsync(s32 async, const char *file, s32 line, const char *function) {
+    s32 hasRequests;
 
-    if (a1 == 0) {
-        v1 = mUnk_668 != mUnk_66a;
-        if (v1 != 0) {
-            return 0;
+    if (async == 0) {
+        hasRequests = mQueueReadIndex != mQueueWriteIndex;
+        if (hasRequests != 0) {
+            return FALSE;
         }
     }
-    mUnk_08 = a1;
-    return 1;
+    mIsAsync = async;
+    return TRUE;
 }
 
 s32 CBinaryFileLoadManage::func_v1() {
     return 1;
 }
 
-s32 CBinaryFileLoadManage::func_020029a0(s32 a1) {
-    return (mUnk_60[a1].mUnk_60 & 1) != 0 ? 0xc : 8;
+s32 CBinaryFileLoadManage::GetEntrySize(s32 slot) {
+    return (mArchives[slot].mFlags & ACF_COMPRESSION_FLAG) != 0 ? 0xc : 8;
 }
 
-s32 CBinaryFileLoadManage::func_020029bc(FSFile *a1, void *a2, s32 a3) {
-    struct Unk02001f6c *v1 __attribute__((aligned(4)));
-    struct Unk02001f6c sp8;
+s32 CBinaryFileLoadManage::ReadOnThread(FSFile *file, void *dest, s32 size) {
+    struct ReadFileArgs *argsPointer __attribute__((aligned(4)));
+    struct ReadFileArgs args;
 
-    v1 = &sp8;
-    v1->mUnk_00 = 0;
-    v1->mUnk_04 = 0;
-    v1->mUnk_08 = 0;
-    sp8.mUnk_00 = a1;
-    sp8.mUnk_04 = a2;
-    v1->mUnk_0c = 0;
-    sp8.mUnk_08 = a3;
-    OS_CreateThread(&mUnk_872c.mUnk_00, (void (*)(void *)) func_02001f6c, v1, mUnk_872c.mUnk_c0 + 0x1000, 0x1000, 0xf);
-    OS_WakeupThreadDirect(&mUnk_872c.mUnk_00);
-    return sp8.mUnk_0c;
+    argsPointer = &args;
+    argsPointer->mFile = NULL;
+    argsPointer->mDest = NULL;
+    argsPointer->mSize = 0;
+    args.mFile = file;
+    args.mDest = dest;
+    argsPointer->mReadResult = 0;
+    args.mSize = size;
+    OS_CreateThread(&mWorkThread.mThread, (void (*)(void *)) ReadFileThread, argsPointer, mWorkThread.mStack + 0x1000,
+                    0x1000, 0xf);
+    OS_WakeupThreadDirect(&mWorkThread.mThread);
+    return args.mReadResult;
 }
 
-s32 CBinaryFileLoadManage::func_02002a34(E02002190 *a1) {
-    s32 v2;
-    struct Unk02002330 *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    u32 v8;
-    u8 *v9;
-    FSFile *v10;
-    s32 v11;
+s32 CBinaryFileLoadManage::AdvanceRequest(LoadRequest *request) {
+    s32 state;
+    struct AcfArchive *archive;
+    s32 nextState;
+    s32 vcount;
+    s32 compressionType;
+    s32 readVcount;
+    u32 remaining;
+    u8 *dest;
+    FSFile *fsFile;
+    s32 readSize;
 
-    CBinaryFile *v1 = a1->mUnk_04;
-    if (!v1) {
-        return 1;
+    CBinaryFile *file = request->mFile;
+    if (!file) {
+        return TRUE;
     }
-    v2 = v1->mUnk_14;
-    v3 = a1->mUnk_08;
-    switch (v2) {
+    state = file->mUnk_14;
+    archive = request->mArchive;
+    switch (state) {
         case 1:
-            MIi_CpuCopyFast(a1->mUnk_54, &mUnk_420, 0xc);
-            if (mUnk_428 != 0) {
-                FS_SeekFile(&a1->mUnk_0c, v3->mUnk_58 + mUnk_420, 0);
-                mUnk_434.func_02002ea8(&a1->mUnk_0c, mUnk_428, (struct Unk0200bb78 **) v1->mUnk_0c, 0x80);
-                v4 = 2;
+            MIi_CpuCopyFast(request->mEntry, &mEntryOffset, 0xc);
+            if (mEntryCompression != 0) {
+                FS_SeekFile(&request->mFsFile, archive->mDataOffset + mEntryOffset, 0);
+                mStream.Start(&request->mFsFile, mEntryCompression, (struct Unk0200bb78 **) file->mUnk_0c, 0x80);
+                nextState = 2;
             } else {
-                mUnk_42c = mUnk_424;
-                mUnk_430 = (u8 *) v1->mUnk_0c;
-                FS_SeekFile(&a1->mUnk_0c, v3->mUnk_58 + mUnk_420, 0);
-                v4 = 4;
+                mReadRemaining = mEntrySize;
+                mReadDest = (u8 *) file->mUnk_0c;
+                FS_SeekFile(&request->mFsFile, archive->mDataOffset + mEntryOffset, 0);
+                nextState = 4;
             }
-            v1->mUnk_14 = v4;
-            return 0;
+            file->mUnk_14 = nextState;
+            return FALSE;
         case 2:
-            v5 = reg_GX_VCOUNT;
-            if (v5 > 0xbc) {
-                return 0;
+            vcount = reg_GX_VCOUNT;
+            if (vcount > 0xbc) {
+                return FALSE;
             }
-            v6 = mUnk_434.mUnk_0c;
-            switch (v6) {
-                case 0x10:
-                    OS_CreateThread(&mUnk_872c.mUnk_00, (void (*)(void *)) func_02002f80, &mUnk_434,
-                                    mUnk_872c.mUnk_c0 + 0x1000, 0x1000, 0xf);
-                    OS_WakeupThreadDirect(&mUnk_872c.mUnk_00);
+            compressionType = mStream.mCompressionType;
+            switch (compressionType) {
+                case COMPRESSION_TYPE_LZ:
+                    OS_CreateThread(&mWorkThread.mThread, (void (*)(void *)) ReadLzThread, &mStream,
+                                    mWorkThread.mStack + 0x1000, 0x1000, 0xf);
+                    OS_WakeupThreadDirect(&mWorkThread.mThread);
                     break;
-                case 0x20:
-                    OS_CreateThread(&mUnk_872c.mUnk_00, (void (*)(void *)) func_02002fe0, &mUnk_434,
-                                    mUnk_872c.mUnk_c0 + 0x1000, 0x1000, 0xf);
-                    OS_WakeupThreadDirect(&mUnk_872c.mUnk_00);
+                case COMPRESSION_TYPE_HUFFMAN:
+                    OS_CreateThread(&mWorkThread.mThread, (void (*)(void *)) ReadHuffmanThread, &mStream,
+                                    mWorkThread.mStack + 0x1000, 0x1000, 0xf);
+                    OS_WakeupThreadDirect(&mWorkThread.mThread);
                     break;
-                case 0x30:
-                    OS_CreateThread(&mUnk_872c.mUnk_00, (void (*)(void *)) func_02003034, &mUnk_434,
-                                    mUnk_872c.mUnk_c0 + 0x1000, 0x1000, 0xf);
-                    OS_WakeupThreadDirect(&mUnk_872c.mUnk_00);
+                case COMPRESSION_TYPE_RUN_LENGTH:
+                    OS_CreateThread(&mWorkThread.mThread, (void (*)(void *)) ReadRunLengthThread, &mStream,
+                                    mWorkThread.mStack + 0x1000, 0x1000, 0xf);
+                    OS_WakeupThreadDirect(&mWorkThread.mThread);
                     break;
                 default:
-                    return 0;
+                    return FALSE;
             }
-            if (mUnk_434.mUnk_230 == 2) {
-                v1->mUnk_14 = 3;
+            if (mStream.mStatus == UNCOMP_STATUS_DONE) {
+                file->mUnk_14 = 3;
             }
             break;
         case 3:
-            v1->func_v2();
-            v1->mUnk_14 = 5;
-            return 1;
+            file->OnLoad();
+            file->mUnk_14 = 5;
+            return TRUE;
         case 4:
-            v7 = reg_GX_VCOUNT;
-            if (v7 > 0xbc) {
-                return 0;
+            readVcount = reg_GX_VCOUNT;
+            if (readVcount > 0xbc) {
+                return FALSE;
             }
-            v8 = mUnk_42c;
-            v9 = mUnk_430;
-            v10 = &a1->mUnk_0c;
-            if (v8 > 0x80) {
-                v11 = func_020029bc(v10, v9, 0x80);
-                if (v11 < 0) {
-                    return 0;
+            remaining = mReadRemaining;
+            dest = mReadDest;
+            fsFile = &request->mFsFile;
+            if (remaining > 0x80) {
+                readSize = ReadOnThread(fsFile, dest, 0x80);
+                if (readSize < 0) {
+                    return FALSE;
                 }
-                mUnk_430 = mUnk_430 + v11;
-                mUnk_42c = mUnk_42c - v11;
+                mReadDest = mReadDest + readSize;
+                mReadRemaining = mReadRemaining - readSize;
             } else {
-                if (func_020029bc(v10, v9, v8) < 0) {
-                    return 0;
+                if (ReadOnThread(fsFile, dest, remaining) < 0) {
+                    return FALSE;
                 }
-                v1->func_v2();
-                v1->mUnk_14 = 5;
-                return 1;
+                file->OnLoad();
+                file->mUnk_14 = 5;
+                return TRUE;
             }
-            return 0;
+            return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CBinaryFileLoadManage::func_02002d14(E02002190 *a1) {
-    CBinaryFile *v1;
-    s32 v2;
+s32 CBinaryFileLoadManage::CancelRequest(LoadRequest *request) {
+    CBinaryFile *file;
+    s32 state;
 
-    v1 = a1->mUnk_04;
-    if (!v1) {
-        return 1;
+    file = request->mFile;
+    if (!file) {
+        return TRUE;
     }
-    a1->mUnk_04 = 0;
-    v2 = v1->mUnk_14;
-    switch (v2) {
+    request->mFile = NULL;
+    state = file->mUnk_14;
+    switch (state) {
         case 1:
-            v1->mUnk_14 = 0;
-            v1->func_02002150();
-            return 1;
+            file->mUnk_14 = 0;
+            file->Unload();
+            return TRUE;
         case 2:
-            v1->mUnk_14 = 0;
-            v1->func_02002150();
-            return 1;
+            file->mUnk_14 = 0;
+            file->Unload();
+            return TRUE;
         case 3:
-            v1->mUnk_14 = 0;
-            v1->func_02002150();
-            return 1;
+            file->mUnk_14 = 0;
+            file->Unload();
+            return TRUE;
         case 4:
-            v1->mUnk_14 = 0;
-            v1->func_02002150();
-            return 1;
+            file->mUnk_14 = 0;
+            file->Unload();
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CBinaryFileLoadManage::func_v2() {
-    if (mUnk_0c != 0) {
+s32 CBinaryFileLoadManage::AdvanceQueue() {
+    if (mStopRequested != 0) {
         return 1;
     }
-    if (func_02002a34(&mUnk_66c[mUnk_668]) != 0) {
-        mUnk_668 = mUnk_668 + 1;
-        mUnk_668 = mUnk_668 & 0xff;
+    if (AdvanceRequest(&mQueue[mQueueReadIndex]) != 0) {
+        mQueueReadIndex = mQueueReadIndex + 1;
+        mQueueReadIndex = mQueueReadIndex & 0xff;
     }
-    return mUnk_668 == mUnk_66a;
+    return mQueueReadIndex == mQueueWriteIndex;
 }
 
-s32 CBinaryFileLoadManage::func_02002e10() {
-    if (mUnk_668 != mUnk_66a && OS_IsThreadTerminated(&mUnk_666c) != 0) {
-        OS_CreateThread(&mUnk_666c, (void (*)(void *)) func_02001efc, this, mUnk_672c + 0x2000, 0x2000, 0x18);
-        OS_SetThreadStackWarningOffset(&mUnk_666c, 0x100);
-        OS_WakeupThreadDirect(&mUnk_666c);
+s32 CBinaryFileLoadManage::StartLoadThread() {
+    if (mQueueReadIndex != mQueueWriteIndex && OS_IsThreadTerminated(&mLoadThread) != 0) {
+        OS_CreateThread(&mLoadThread, (void (*)(void *)) BinaryFileLoadThread, this, mLoadThreadStack + 0x2000, 0x2000,
+                        0x18);
+        OS_SetThreadStackWarningOffset(&mLoadThread, 0x100);
+        OS_WakeupThreadDirect(&mLoadThread);
     }
-    return OS_IsThreadTerminated(&mUnk_666c);
+    return OS_IsThreadTerminated(&mLoadThread);
 }
 
-void CBinaryFileLoadManage::func_02002ea4() {}
+void CBinaryFileLoadManage::NopOnVBlank() {}

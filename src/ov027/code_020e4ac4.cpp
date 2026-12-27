@@ -110,4 +110,3 @@ struct Unkov027_020e4408Y Unkov027_020dfe50::func_ov027_020e52d0(u32 a1) {
     UnkS32x5 *v3 = mUnk_08.mUnk_08 == 0 ? 0 : (UnkS32x5 *) *v2.mUnk_00;
     return Unkov027_020e4408Y(v2, v3 + a1 % 0x33);
 }
-

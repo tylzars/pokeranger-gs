@@ -225,10 +225,10 @@ void Unkov003_0211e134::func_ov003_020d1ac4() {
         v3++;
     } while (v4 < 7);
     if ((mUnk_e4 & 1) != 0) {
-        data_020aa0c8.func_02000f98(3);
+        gHeaps.ReleaseHeap(3);
         v5 = mUnk_e8;
         if (v5 != 0) {
-            func_02001124(v5);
+            FreeMemory(v5);
             mUnk_e8 = 0;
         }
     }
@@ -264,9 +264,9 @@ void Unkov003_0211e134::func_ov003_020d1be4(s32 a1) {
         mUnk_ec = mUnk_ec + 0x18000;
     }
     mUnk_e4 = mUnk_e4 | 1;
-    mUnk_e8 = func_020010ec(mUnk_ec, 4);
-    data_020aa0c8.func_02000f64(3, ((s32) mUnk_e8 + 0xf) & ~0xf, mUnk_ec - 0x10);
-    data_020aa0c8.func_02001068();
+    mUnk_e8 = AllocMemory(mUnk_ec, 4);
+    gHeaps.CreateHeap(3, ((s32) mUnk_e8 + 0xf) & ~0xf, mUnk_ec - 0x10);
+    gHeaps.func_02001068();
     mUnk_6c.func_ov003_020d18d8(3);
     if (a1 == 0) {
         return;

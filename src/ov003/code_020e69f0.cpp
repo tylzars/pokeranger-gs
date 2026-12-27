@@ -84,9 +84,9 @@ void func_ov003_020e69f0(void) {
     struct CommandListWriter sp14 __attribute__((aligned(4)));
 
     func_ov003_020e6be4();
-    CBinaryFileLoadManage *v1 = data_020aa2d4;
-    v1->func_v0(&data_ov003_0211e5bc, 0x1ab1, 0, 0);
-    v1->func_v0(&data_ov003_0211e5a0, 0x1ab2, 0, 0);
+    CBinaryFileLoadManage *v1 = gBinaryFileLoadManage;
+    v1->Load(&data_ov003_0211e5bc, 0x1ab1, 0, 0);
+    v1->Load(&data_ov003_0211e5a0, 0x1ab2, 0, 0);
     data_ov003_0211e57c.mUnk_04 =
         (struct Unkov003_020e69f0Z *) (&data_020ab014)->func_0200bff4(data_ov003_0211e5bc.mUnk_18, 0, 1);
     data_ov003_0211e57c.mUnk_08 = data_020ab234.func_0200c9e4(data_ov003_0211e5a0.mUnk_18, 1);
@@ -119,7 +119,7 @@ void func_ov003_020e6be4(void) {
     v1 = data_ov003_0211e57c.mUnk_04;
     if (v1 != 0) {
         data_020ab014.func_0200c37c((s32) v1);
-        data_ov003_0211e5bc.func_02002150();
+        data_ov003_0211e5bc.Unload();
         data_ov003_0211e57c.mUnk_04 = 0;
     }
     v2 = data_ov003_0211e57c.mUnk_08;
@@ -127,6 +127,6 @@ void func_ov003_020e6be4(void) {
         return;
     }
     data_020ab234.func_0200cbb0(v2);
-    data_ov003_0211e5a0.func_02002150();
+    data_ov003_0211e5a0.Unload();
     data_ov003_0211e57c.mUnk_08 = 0;
 }

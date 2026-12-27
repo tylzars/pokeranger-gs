@@ -65,7 +65,7 @@ CBrowserScene::CBrowserScene() {
 CBrowserScene::~CBrowserScene() {}
 
 void CBrowserScene::InitGraphics() {
-    data_020aa2d4->func_02002960(0, "BrowserScene.cpp", 0x48, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "BrowserScene.cpp", 0x48, __FUNCTION__);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
@@ -372,7 +372,7 @@ s32 CBrowserScene::func_v2() {
                 mUnk_2c.func_02017c64(0);
                 return -2;
         }
-        e = gChapterProgress.func_0200148c()->mUnk_06;
+        e = gKeyInput.GetPadKey()->mPressed;
         if ((u16) (e & 2)) {
             a->func_0202208c(0xe7);
             mUnk_2c.func_02016c84(0, 5, 1);
@@ -485,7 +485,7 @@ s32 CBrowserScene::func_ov008_020d164c() {
         mUnk_28 = 0xa;
         return 1;
     }
-    if ((u16) (gChapterProgress.func_0200148c()->mUnk_06 & 1) != 0) {
+    if ((u16) (gKeyInput.GetPadKey()->mPressed & 1) != 0) {
         v2->func_0202208c(0xe6);
         mUnk_2c.func_02016c84(0, 0xa, 1);
         v6 = mUnk_2c.func_02017408(0, 0x11);
@@ -533,7 +533,7 @@ s32 CBrowserScene::func_ov008_020d1818() {
         mUnk_28 = 0xa;
         return 1;
     }
-    if ((u16) (gChapterProgress.func_0200148c()->mUnk_06 & 1) != 0) {
+    if ((u16) (gKeyInput.GetPadKey()->mPressed & 1) != 0) {
         v2->func_0202208c(0xe6);
         mUnk_2c.func_02016c84(0, 0xa, 1);
         v6 = mUnk_2c.func_02017408(0, 0x11);
@@ -596,7 +596,7 @@ s32 CBrowserScene::func_ov008_020d1a7c() {
         mUnk_28 = 0xa;
         return 1;
     }
-    if ((u16) (gChapterProgress.func_0200148c()->mUnk_06 & 1) != 0) {
+    if ((u16) (gKeyInput.GetPadKey()->mPressed & 1) != 0) {
         pS->func_0202208c(0xe6);
         mUnk_2c.func_02016c84(0, 0xa, 1);
         v6 = mUnk_2c.func_02017408(0, 0x11);
@@ -622,10 +622,10 @@ s32 CBrowserScene::func_ov008_020d1d18() {
     s32 c[18] = {24, 56, 88, 120, 152, 184, 24, 56, 88, 120, 152, 184, 24, 56, 88, 120, 152, 184};
     s32 d[18] = {56, 56, 56, 56, 56, 56, 80, 80, 80, 80, 80, 80, 104, 104, 104, 104, 104, 104};
     mUnk_24 = mUnk_20;
-    CTouchPanel *p = gGameData.func_02001d9c();
-    if (p->mUnk_0c) {
-        s32 e = p->mUnk_04;
-        s32 f = p->mUnk_06;
+    CTouchPanel *p = gTouchInput.GetTouchPanel();
+    if (p->mPressed) {
+        s32 e = p->mX;
+        s32 f = p->mY;
         switch (mUnk_1c) {
             case 1:
                 for (s32 i = 0; i < 9; i++) {
@@ -671,7 +671,7 @@ s32 CBrowserScene::func_ov008_020d1d18() {
                 break;
         }
     }
-    CPadKey *q = gChapterProgress.func_0200148c();
+    CPadKey *q = gKeyInput.GetPadKey();
     switch (mUnk_1c) {
         case 1:
             if ((q->func_ov016_020d0b0c_inline(0x40) || q->func_ov016_020d0b0c_inline2(0x40)) && mUnk_20 > 4) {
@@ -1278,13 +1278,13 @@ s32 CBrowserScene::func_ov008_020d3f9c() {
     if (mUnk_2c.func_02017a6c(0) == 1 || mUnk_1c != 0) {
         return 0;
     }
-    v1 = gGameData.func_02001d9c();
-    v2 = gChapterProgress.func_0200148c();
+    v1 = gTouchInput.GetTouchPanel();
+    v2 = gKeyInput.GetPadKey();
     v3 = &data_020b617c;
     if (mUnk_2bd0 == 1) {
-        if (v1->mUnk_0c != 0) {
-            v4 = v1->mUnk_04;
-            v5 = v1->mUnk_06;
+        if (v1->mPressed != 0) {
+            v4 = v1->mX;
+            v5 = v1->mY;
             if (v4 >= 0x9b && v4 < 0xf7 && v5 >= 0xa5 && v5 < 0xb7) {
                 v6 = 1;
             } else {
@@ -1303,7 +1303,7 @@ s32 CBrowserScene::func_ov008_020d3f9c() {
                 return 1;
             }
         }
-        if ((u16) (v2->mUnk_06 & 1) != 0 && mUnk_1c == 0) {
+        if ((u16) (v2->mPressed & 1) != 0 && mUnk_1c == 0) {
             v3->func_0202208c(0xe6);
             mUnk_2c.func_02016900(0, 0x9f);
             v8 = mUnk_2c.func_02017408(0, 0x12);

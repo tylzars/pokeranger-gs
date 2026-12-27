@@ -26,7 +26,7 @@ class CFieldContext;
 #include "code_02079c48.h"
 
 struct Unk01ff8050B;
-struct Unk02003040B;
+struct AcfHeader;
 struct Unk02006cf8A;
 class COBJText;
 class CTextBase;

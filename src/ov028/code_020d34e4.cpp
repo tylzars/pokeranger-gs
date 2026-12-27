@@ -627,8 +627,8 @@ void CDemoObjectManage::func_v3() {
     struct Unk020031ac w = *&v1->mUnk_04.mUnk_04.mUnk_00;
     for (v7 = 0; v7 < mUnk_04; v7++) {
         v8 = (mUnk_08)[v7];
-        if (v8 && v8->mUnk_04_0 && func_02003228(w.mUnk_00 - v8->func_v11()->mUnk_00) < 0xc0000) {
-            if (func_02003228(w.mUnk_04 - (mUnk_08)[v7]->func_v11()->mUnk_04) < 0xa0000) {
+        if (v8 && v8->mUnk_04_0 && AbsValue(w.mUnk_00 - v8->func_v11()->mUnk_00) < 0xc0000) {
+            if (AbsValue(w.mUnk_04 - (mUnk_08)[v7]->func_v11()->mUnk_04) < 0xa0000) {
                 (mUnk_08)[v7]->func_v3();
             }
         }

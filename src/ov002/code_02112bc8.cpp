@@ -125,22 +125,22 @@ void CCommuTextPrimitive::func_v6() {
     }
     v3 = mUnk_fc;
     if (v3 != 0) {
-        func_02001124(v3);
+        FreeMemory(v3);
         mUnk_fc = 0;
     }
     v4 = mUnk_100;
     if (v4 != 0) {
-        func_02001124(v4);
+        FreeMemory(v4);
         mUnk_100 = 0;
     }
     v5 = mUnk_10;
     if (v5 != 0) {
-        func_02001124(v5);
+        FreeMemory(v5);
         mUnk_10 = 0;
     }
     v6 = mUnk_18;
     if (v6 != 0) {
-        func_02001124(v6);
+        FreeMemory(v6);
         mUnk_18 = 0;
     }
     mUnk_14 = 0;
@@ -278,6 +278,6 @@ void CCommuTextPrimitive::func_v9(struct Unk020031ac a1) {
 }
 
 void CCommuTextPrimitive::func_ov002_021131b0(struct Unkov002_021131dc *a1) {
-    mUnk_10 = func_020010ec(0x40, 4);
+    mUnk_10 = AllocMemory(0x40, 4);
     func_ov002_021131dc(a1);
 }

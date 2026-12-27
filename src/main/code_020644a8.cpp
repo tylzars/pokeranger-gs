@@ -46,7 +46,6 @@
 #include "main/code_020096fc.h"
 #include "ov003/code_021018e4.h"
 
-
 struct Unk020a20ec_24 {
     /* 00 */ s32 (*mUnk_00)(...);
     /* 04 */ s32 (*mUnk_04)(...);
@@ -182,8 +181,8 @@ void CTouchEmulation::func_v2(s32 a1) {
     u32 v3;
 
     CTutorialObject::func_v2(a1);
-    v1 = (TPData *) &gGameData.mUnk_94.mUnk_42;
-    v1->validity = 3;
+    v1 = (TPData *) &gTouchInput.mEmulator.mSampleX;
+    v1->validity = TOUCH_VALIDITY_INVALID;
     v1->touch = 0;
     v2 = mUnk_260;
     if ((v2 & 0x80000000) == 0) {
@@ -200,31 +199,30 @@ void CTouchEmulation::func_v2(s32 a1) {
 }
 
 void CTutorialObject::func_02064558() {
-    TPData *gp = (TPData *) &gGameData.mUnk_94.mUnk_42;
-    s32 t0 = 3;
+    TPData *gp = (TPData *) &gTouchInput.mEmulator.mSampleX;
+    s32 t0 = TOUCH_VALIDITY_INVALID;
     s32 t1 = 0;
     gp->validity = t0;
     gp->touch = t1;
     mUnk_260 = mUnk_260 & -0x80000001;
 }
 
-Unk020c20cc data_020a9498[57] = {
-    (Unk020c20cc) func_020645e0, (Unk020c20cc) func_020645f8, (Unk020c20cc) func_02064610,
-    (Unk020c20cc) func_02064628, (Unk020c20cc) func_02064640, (Unk020c20cc) func_02064684,
-    (Unk020c20cc) func_020646d4, (Unk020c20cc) func_02064728, (Unk020c20cc) func_02064774,
-    (Unk020c20cc) func_020647a4, (Unk020c20cc) func_020647c0, (Unk020c20cc) func_0206482c,
-    (Unk020c20cc) func_0206486c, (Unk020c20cc) func_02064890, (Unk020c20cc) func_020648b4,
-    (Unk020c20cc) func_020648e8, (Unk020c20cc) func_02064910, (Unk020c20cc) func_02064954,
-    (Unk020c20cc) func_020649ac, (Unk020c20cc) func_02064a08, (Unk020c20cc) func_02064a60,
-    (Unk020c20cc) func_02064a98, (Unk020c20cc) func_02064ac0, (Unk020c20cc) func_02064af0,
-    (Unk020c20cc) func_02064b6c, (Unk020c20cc) func_02064bac, (Unk020c20cc) func_02064bd0,
-    (Unk020c20cc) func_02064bf4, (Unk020c20cc) func_02064c20, (Unk020c20cc) func_02064c2c,
-    (Unk020c20cc) func_02064c38, (Unk020c20cc) func_02064c44, (Unk020c20cc) func_02064c50,
-    (Unk020c20cc) func_02064c5c, (Unk020c20cc) func_02064c68, (Unk020c20cc) func_02064c80,
-    (Unk020c20cc) func_02064c98, (Unk020c20cc) func_02064ca4, (Unk020c20cc) func_02064cc0,
-    (Unk020c20cc) func_02064cfc, (Unk020c20cc) func_02064d3c, (Unk020c20cc) func_02064d7c,
-    (Unk020c20cc) func_02064d90, (Unk020c20cc) func_02064da8, (Unk020c20cc) func_02064dc4,
-    (Unk020c20cc) func_02064ddc, (Unk020c20cc) func_02064df4, (Unk020c20cc) func_02064e10,
-    (Unk020c20cc) func_02064e28, (Unk020c20cc) func_02064e44, (Unk020c20cc) func_02064e5c,
-    (Unk020c20cc) func_02064e64, (Unk020c20cc) func_02064e78, (Unk020c20cc) func_02064e8c,
-    (Unk020c20cc) func_02064ea8, (Unk020c20cc) func_02064ec4, 0};
+Unk020c20cc data_020a9498[57] = {(Unk020c20cc) func_020645e0, (Unk020c20cc) func_020645f8, (Unk020c20cc) func_02064610,
+                                 (Unk020c20cc) func_02064628, (Unk020c20cc) func_02064640, (Unk020c20cc) func_02064684,
+                                 (Unk020c20cc) func_020646d4, (Unk020c20cc) func_02064728, (Unk020c20cc) func_02064774,
+                                 (Unk020c20cc) func_020647a4, (Unk020c20cc) func_020647c0, (Unk020c20cc) func_0206482c,
+                                 (Unk020c20cc) func_0206486c, (Unk020c20cc) func_02064890, (Unk020c20cc) func_020648b4,
+                                 (Unk020c20cc) func_020648e8, (Unk020c20cc) func_02064910, (Unk020c20cc) func_02064954,
+                                 (Unk020c20cc) func_020649ac, (Unk020c20cc) func_02064a08, (Unk020c20cc) func_02064a60,
+                                 (Unk020c20cc) func_02064a98, (Unk020c20cc) func_02064ac0, (Unk020c20cc) func_02064af0,
+                                 (Unk020c20cc) func_02064b6c, (Unk020c20cc) func_02064bac, (Unk020c20cc) func_02064bd0,
+                                 (Unk020c20cc) func_02064bf4, (Unk020c20cc) func_02064c20, (Unk020c20cc) func_02064c2c,
+                                 (Unk020c20cc) func_02064c38, (Unk020c20cc) func_02064c44, (Unk020c20cc) func_02064c50,
+                                 (Unk020c20cc) func_02064c5c, (Unk020c20cc) func_02064c68, (Unk020c20cc) func_02064c80,
+                                 (Unk020c20cc) func_02064c98, (Unk020c20cc) func_02064ca4, (Unk020c20cc) func_02064cc0,
+                                 (Unk020c20cc) func_02064cfc, (Unk020c20cc) func_02064d3c, (Unk020c20cc) func_02064d7c,
+                                 (Unk020c20cc) func_02064d90, (Unk020c20cc) func_02064da8, (Unk020c20cc) func_02064dc4,
+                                 (Unk020c20cc) func_02064ddc, (Unk020c20cc) func_02064df4, (Unk020c20cc) func_02064e10,
+                                 (Unk020c20cc) func_02064e28, (Unk020c20cc) func_02064e44, (Unk020c20cc) func_02064e5c,
+                                 (Unk020c20cc) func_02064e64, (Unk020c20cc) func_02064e78, (Unk020c20cc) func_02064e8c,
+                                 (Unk020c20cc) func_02064ea8, (Unk020c20cc) func_02064ec4, 0};

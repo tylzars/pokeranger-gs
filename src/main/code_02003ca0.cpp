@@ -30,12 +30,10 @@ s32 func_02003ca0(struct Unk020031ac *a0, s32 a1, s32 a2, struct UnkS32x4 *a3) {
     struct Unk020031ac sp0;
 
     v1 = a3->mUnk_08 + a2;
-    func_02003a90(&sp0, (struct UnkS32x4 *) a1, (struct Vec3 *) a3);
+    ComputeNearestPointOnSegment(&sp0, (struct UnkS32x4 *) a1, (struct Vec3 *) a3);
     v2 = sp0.mUnk_00 - a3->mUnk_00;
     v3 = sp0.mUnk_04 - a3->mUnk_04;
-    if (v1 < func_02003228(v2) || v1 < func_02003228(v3) ||
-        FX_Mul(v1, v1) <
-            FX_Mul(v2, v3) + FX_Mul(v3, v3)) {
+    if (v1 < AbsValue(v2) || v1 < AbsValue(v3) || FX_Mul(v1, v1) < FX_Mul(v2, v3) + FX_Mul(v3, v3)) {
         return 0;
     }
     v4 = a3->mUnk_08;
@@ -105,9 +103,8 @@ s32 func_02003e50(struct UnkS32x4 *a0, struct UnkS32x4 *a1, struct Unk020031ac *
         v8 = a0->mUnk_04 - v4;
         v9 = a0->mUnk_08 - v3;
         v10 = a0->mUnk_0c - v4;
-        v11 = func_02003228((s32) (((s64) v5 * (a0->mUnk_00 - v3) + 0x800) >> 12) -
-                            FX_Mul(v7, v8));
-        v12 = v11 + func_02003228(FX_Mul(v5, v9) - FX_Mul(v7, v10));
+        v11 = AbsValue((s32) (((s64) v5 * (a0->mUnk_00 - v3) + 0x800) >> 12) - FX_Mul(v7, v8));
+        v12 = v11 + AbsValue(FX_Mul(v5, v9) - FX_Mul(v7, v10));
         if (v12 == 0) {
             a2->mUnk_00 = a0->mUnk_00;
             a2->mUnk_04 = a0->mUnk_04;
@@ -247,7 +244,7 @@ UnkStruct_02004304::UnkStruct_02004304(s32 a1) {
 
 UnkStruct_02004304::~UnkStruct_02004304() {
     if (mUnk_5c != 0) {
-        func_02001124(mUnk_5c);
+        FreeMemory(mUnk_5c);
         mUnk_5c = 0;
     }
 }

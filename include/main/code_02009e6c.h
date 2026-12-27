@@ -38,7 +38,7 @@ public:
     CNCGRFile();
     s32 func_0200d218(NNSG2dCharacterData **a1);
     virtual ~CNCGRFile();
-    virtual s32 func_v2();
+    virtual s32 OnLoad();
     u8 *func_0200d2e4();
     s32 func_0200d2f8();
 
@@ -52,7 +52,7 @@ public:
     CNCLRFile();
     s32 func_0200d31c(NNSG2dPaletteData **a1);
     virtual ~CNCLRFile();
-    virtual s32 func_v2();
+    virtual s32 OnLoad();
     u8 *func_0200d3f4();
     s32 func_0200d408();
 
@@ -63,7 +63,7 @@ class CNSCRFile : public CBinaryFile {
 public:
     CNSCRFile();
     virtual ~CNSCRFile();
-    virtual s32 func_v2();
+    virtual s32 OnLoad();
 
     /* 18 */ struct Unk0200d52cZ *mUnk_18;
     u16 *func_0200d52c();

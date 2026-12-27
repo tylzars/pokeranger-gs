@@ -119,7 +119,7 @@ void UnkStruct_0201e44c::func_0201e65c() {
 
     mUnk_08 = 1;
     mUnk_0c = 0;
-    v1 = data_020aa2d4->mUnk_08;
+    v1 = gBinaryFileLoadManage->mIsAsync;
     func_0200b0dc(&mUnk_10[0], 0x1000171);
     func_0200b0dc(&mUnk_10[0].mUnk_1c, 0x1000172);
     func_0200b0dc(&mUnk_10[0].mUnk_38, 0x1000173);
@@ -145,7 +145,7 @@ void UnkStruct_0201e44c::func_0201e788() {
 
     mUnk_08 = 0xa;
     mUnk_0c = 0;
-    v1 = data_020aa2d4->mUnk_08;
+    v1 = gBinaryFileLoadManage->mIsAsync;
     if (mUnk_00 == 0x16) {
         func_0200b0dc(&mUnk_10[0], 0x1000175);
         func_0200b0dc(&mUnk_10[0].mUnk_1c, 0x1000176);
@@ -184,7 +184,7 @@ void UnkStruct_0201e44c::func_0201e788() {
 s32 UnkStruct_0201e44c::func_0201e964() {
     mUnk_08 = 1;
     mUnk_0c = 0;
-    if (data_020aa2d4->mUnk_08 != 0) {
+    if (gBinaryFileLoadManage->mIsAsync != 0) {
         mUnk_af0 = 0;
         return (s32) this;
     }
@@ -198,7 +198,7 @@ void UnkStruct_0201e44c::func_0201e9a8() {
 
     mUnk_08 = 1;
     mUnk_0c = 0;
-    v1 = data_020aa2d4->mUnk_08;
+    v1 = gBinaryFileLoadManage->mIsAsync;
     func_0200b0dc(&mUnk_10[0], 0x100017d);
     func_0200b0dc(&mUnk_10[0].mUnk_1c, 0x100017e);
     func_0200b0dc(&mUnk_10[0].mUnk_38, 0x100017f);

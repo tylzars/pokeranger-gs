@@ -52,7 +52,7 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, s32 a2) {
                 return;
             }
             Unk020031ac *c = a1->func_v11(-1)->func_v11();
-            if (func_02003108(c->mUnk_00 - mUnk_934.mUnk_00, c->mUnk_04 - mUnk_934.mUnk_04) > mUnk_86c << 12) {
+            if (ComputeApproxLength(c->mUnk_00 - mUnk_934.mUnk_00, c->mUnk_04 - mUnk_934.mUnk_04) > mUnk_86c << 12) {
                 return;
             }
             mUnk_924 = mUnk_85c;
@@ -98,7 +98,7 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, s32 a2) {
             Unk020031ac *h = func_v11();
             g.mUnk_00 -= h->mUnk_00;
             g.mUnk_04 -= h->mUnk_04;
-            s32 i = func_02003108(g.mUnk_00, g.mUnk_04);
+            s32 i = ComputeApproxLength(g.mUnk_00, g.mUnk_04);
             UnkS32x4 j = mUnk_818.mUnk_08;
             if (i > j.mUnk_08 >> 1) {
                 return;

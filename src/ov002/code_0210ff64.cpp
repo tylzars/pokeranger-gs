@@ -251,8 +251,7 @@ s32 CCommuContext::func_ov002_0211050c(struct Unk020031ac a1, s32 a2, s32 a3) {
     for (v10 = 0; v10 < 4; v10 = (v10 + 1) & 0xff) {
         if (v2->func_v18(v10) != 0) {
             v11 = (data_020b874c.mUnk_12c[v10].mUnk_21a.mUnk_04[1] * 0x1000) - v4;
-            if (func_02003228((data_020b874c.mUnk_12c[v10].mUnk_21a.mUnk_04[0] * 0x1000) - v9) > a2 ||
-                func_02003228(v11) > a3) {
+            if (AbsValue((data_020b874c.mUnk_12c[v10].mUnk_21a.mUnk_04[0] * 0x1000) - v9) > a2 || AbsValue(v11) > a3) {
                 return 0;
             }
         }

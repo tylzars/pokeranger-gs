@@ -20,7 +20,7 @@ void func_0200f3b8(struct Unk02010668 *a0) {
     if ((a0->mUnk_30 & 1) == 0 || a0->mUnk_38 == 0) {
         return;
     }
-    func_02001124((void *) a0->mUnk_38);
+    FreeMemory((void *) a0->mUnk_38);
     a0->mUnk_38 = 0;
 }
 
@@ -34,7 +34,7 @@ void func_0200f448(struct Unk02010668 *a0, struct Unk0200f448 *a1) {
     if (v1 == 0) {
         return;
     }
-    func_02001124(v1);
+    FreeMemory(v1);
     a1->mUnk_04 = 0;
 }
 
@@ -48,6 +48,6 @@ void func_0200f478(struct Unk02010668 *a0, struct Unk0200f478 *a1) {
     if (v1 == 0) {
         return;
     }
-    func_02001124(v1);
+    FreeMemory(v1);
     a1->mUnk_04 = 0;
 }

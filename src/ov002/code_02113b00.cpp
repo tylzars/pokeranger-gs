@@ -124,8 +124,8 @@ void CCommuWaitingRoom::ReleaseResource() {
     CFieldContext *v2;
     CFieldState *v1;
 
-    (data_020aa2d4)->func_020028bc();
-    data_020aa2d4->func_02002960(0, "CommuWaitingRoom.cpp", 0xa5, __FUNCTION__);
+    (gBinaryFileLoadManage)->CancelAllLoads();
+    gBinaryFileLoadManage->SetAsync(0, "CommuWaitingRoom.cpp", 0xa5, __FUNCTION__);
     v1 = mUnk_10;
     if (v1) {
         v1->func_v4(mUnk_14);

@@ -95,7 +95,7 @@ s32 CFieldCaptureLine::func_0203eadc(s32 a1, s32 a2) {
                 v4 = -v4;
             }
             if (v3 > 0x4000 || v4 > 0x4000) {
-                mUnk_808[mUnk_c08] = func_02003108(v3, v4);
+                mUnk_808[mUnk_c08] = ComputeApproxLength(v3, v4);
                 mUnk_c0c = mUnk_c0c + mUnk_808[mUnk_c08];
                 mUnk_c08 = mUnk_c08 + 1;
             }
@@ -131,7 +131,7 @@ s32 CFieldCaptureLine::func_0203eb9c(s32 a1, s32 a2) {
         v3 = -v3;
     }
     if (FX_Mul(v2, v2) + FX_Mul(v3, v3) >= 0x40000) {
-        v4 = func_02003108(v2, v3);
+        v4 = ComputeApproxLength(v2, v3);
         v5 = ((s64) (a1 - v1.mUnk_00) << 12) / v4;
         v6 = ((s64) (a2 - v1.mUnk_04) << 12) / v4;
         v7 = (s32) (((s64) v4 << 12) / 0x8000) >> 12;

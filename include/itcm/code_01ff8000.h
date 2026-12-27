@@ -5,16 +5,16 @@
 struct Unk0200cdd8;
 class CDLChainProcessor;
 
-struct Unk01ff806c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unk0200cdd8 *mUnk_04;
+struct DLChainEntry {
+    /* 0 */ s32 mKind;
+    /* 4 */ struct Unk0200cdd8 *mList;
     /* 8 */ s32 pad_08[1];
-    /* c */ s32 mUnk_0c;
+    /* c */ s32 mCallbackArg;
 };
 
-struct Unk01ff806cB {
-    /* 0 */ s32 (**mUnk_00)(...);
+struct DLChainCallback {
+    /* 0 */ s32 (**mFuncs)(...);
 };
 
-void func_01ff8000(struct Unk0200cdd8 *a0, s32 a1, s32 a2, s32 a3);
-void func_01ff8050(s32 (***a0)(...));
+void SendDisplayList(struct Unk0200cdd8 *list, s32 callbackArg, s32 offset, s32 useFast);
+void NotifyDisplayListSent(s32 (***listener)(...));

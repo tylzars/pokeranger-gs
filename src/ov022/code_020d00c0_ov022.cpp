@@ -30,7 +30,7 @@ CBossProduceScene::CBossProduceScene() {}
 CBossProduceScene::~CBossProduceScene() {}
 
 void CBossProduceScene::InitGraphics() {
-    data_020aa2d4->func_02002960(0, "BossProduceScene.cpp", 0x34, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "BossProduceScene.cpp", 0x34, __FUNCTION__);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 5, 0);
     GX_SetBankForTex(0);

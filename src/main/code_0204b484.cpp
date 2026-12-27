@@ -390,11 +390,11 @@ UnkStruct_0204b7b4 *UnkStruct_0204b7b4::func_0204b7ec() {
 void UnkStruct_020bcf0c::func_0204b810() {}
 
 void UnkStruct_020bcf0c::func_0204b814() {
-    mUnk_00.func_02002150();
+    mUnk_00.Unload();
 }
 
 void UnkStruct_020bcf0c::func_0204b820(s32 a1) {
-    data_020aa2d4->func_v0(&mUnk_00, a1, 0, 0);
+    gBinaryFileLoadManage->Load(&mUnk_00, a1, 0, 0);
 }
 
 s32 *UnkStruct_020bcf0c::func_0204b854(s32 a1) {

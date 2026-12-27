@@ -1638,7 +1638,7 @@ void CRangerNetScene::func_ov027_020dec10() {
 }
 
 static inline BOOL func_ov027_020dec64_inline() {
-    return gGameData.func_02001d9c()->mUnk_0c || gChapterProgress.func_0200148c()->func_ov016_020d0b0c_inline(1);
+    return gTouchInput.GetTouchPanel()->mPressed || gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(1);
 }
 
 void CRangerNetScene::func_v24() {
@@ -1868,7 +1868,7 @@ s32 CRangerNetScene::func_ov027_020df480() {
     s32 v3;
 
     v1 = 1;
-    v2 = gChapterProgress.func_0200148c()->mUnk_06;
+    v2 = gKeyInput.GetPadKey()->mPressed;
     if ((u16) (v2 & 2) != 0) {
         func_ov027_020df6ac(4);
     } else if ((u16) (v2 & 1) != 0) {

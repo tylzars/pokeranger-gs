@@ -133,7 +133,7 @@ void CMultiPlayPartnerSelectScene::func_v22() {
     v1 = data_ov026_020e6d70.mUnk_00.func_0202272c();
     mUnk_23e4 = v1;
     v2 = v1 * 0x4;
-    mUnk_23e0 = (s32 *) func_020010ec(v2, 4);
+    mUnk_23e0 = (s32 *) AllocMemory(v2, 4);
     MIi_CpuClearFast(0, mUnk_23e0, v2);
     mUnk_2398->func_0200910c(0x10000fe);
     mUnk_2398->func_0200910c(0x100010c);
@@ -212,10 +212,10 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d453c() {
         case 4:
             break;
     }
-    v4 = gGameData.func_02001d9c();
-    if (v4->mUnk_0c != 0) {
-        v5 = v4->mUnk_04;
-        v6 = v4->mUnk_06;
+    v4 = gTouchInput.GetTouchPanel();
+    if (v4->mPressed != 0) {
+        v5 = v4->mX;
+        v6 = v4->mY;
         while (v2 <= v3) {
             v7 = mUnk_2404[v2].mUnk_00;
             v9 = v5 >= v7 && v5 < v7 + mUnk_2404[v2].mUnk_08 && v6 >= mUnk_2404[v2].mUnk_04 &&
@@ -328,10 +328,10 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d4b14() {
     CPadKey *v2;
 
     v1 = 1;
-    v2 = gChapterProgress.func_0200148c();
-    if ((u16) (v2->mUnk_06 & 2)) {
+    v2 = gKeyInput.GetPadKey();
+    if ((u16) (v2->mPressed & 2)) {
         func_ov026_020d4f2c(0);
-    } else if ((u16) (v2->mUnk_06 & 0x200)) {
+    } else if ((u16) (v2->mPressed & 0x200)) {
         s32 v3 = func_ov026_020d6128();
         if (v3 == 0) {
             func_ov026_020d4f2c(0xa);
@@ -344,7 +344,7 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d4b14() {
         } else {
             func_ov026_020d4f2c(0xa);
         }
-    } else if ((u16) (v2->mUnk_06 & 0x100)) {
+    } else if ((u16) (v2->mPressed & 0x100)) {
         s32 v3 = func_ov026_020d6128();
         if (v3 == 0) {
             func_ov026_020d4f2c(8);
@@ -357,17 +357,17 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d4b14() {
         } else {
             func_ov026_020d4f2c(8);
         }
-    } else if ((u16) (v2->mUnk_06 & 1)) {
+    } else if ((u16) (v2->mPressed & 1)) {
         if (mUnk_2400 == 1 || mUnk_2400 == 2 || mUnk_2400 == 3) {
             func_ov026_020d4f2c(0xd);
         } else if (mUnk_2400 == 0) {
             func_ov026_020d50d8(0);
         }
-    } else if ((u16) (v2->mUnk_06 & 0x400)) {
+    } else if ((u16) (v2->mPressed & 0x400)) {
         if (mUnk_2400 == 0) {
             func_ov026_020d50d8(1);
         }
-    } else if ((u16) (v2->mUnk_06 & 0x40) || (u16) (v2->mUnk_0a & 0x40)) {
+    } else if ((u16) (v2->mPressed & 0x40) || (u16) (v2->mRepeat & 0x40)) {
         if (mUnk_2400 == 1) {
             if (mUnk_25e4 - 5 >= 2) {
                 func_ov026_020d50d8(mUnk_25e4 - 5);
@@ -377,7 +377,7 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d4b14() {
                 func_ov026_020d50d8(mUnk_25e4 - 6);
             }
         }
-    } else if ((u16) (v2->mUnk_06 & 0x80) || (u16) (v2->mUnk_0a & 0x80)) {
+    } else if ((u16) (v2->mPressed & 0x80) || (u16) (v2->mRepeat & 0x80)) {
         if (mUnk_2400 == 1) {
             if (mUnk_25e4 + 5 <= 0xa) {
                 func_ov026_020d50d8(mUnk_25e4 + 5);
@@ -387,7 +387,7 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d4b14() {
                 func_ov026_020d50d8(mUnk_25e4 + 6);
             }
         }
-    } else if ((u16) (v2->mUnk_06 & 0x20) || (u16) (v2->mUnk_0a & 0x20)) {
+    } else if ((u16) (v2->mPressed & 0x20) || (u16) (v2->mRepeat & 0x20)) {
         if (mUnk_2400 == 1) {
             if ((mUnk_25e4 - 2) % 5 != 0) {
                 func_ov026_020d50d8(mUnk_25e4 - 1);
@@ -397,7 +397,7 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d4b14() {
                 func_ov026_020d50d8(mUnk_25e4 - 1);
             }
         }
-    } else if ((u16) (v2->mUnk_06 & 0x10) || (u16) (v2->mUnk_0a & 0x10)) {
+    } else if ((u16) (v2->mPressed & 0x10) || (u16) (v2->mRepeat & 0x10)) {
         if (mUnk_2400 == 1) {
             if ((mUnk_25e4 - 2) % 5 != 4) {
                 func_ov026_020d50d8(mUnk_25e4 + 1);

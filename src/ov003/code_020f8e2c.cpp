@@ -248,9 +248,9 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
     CBinaryFileLoadManage *v1;
     s32 v2;
 
-    v1 = data_020aa2d4;
-    v2 = v1->mUnk_08;
-    v1->func_02002960(0, "CaptureBeforeState.cpp", 0x5c, __FUNCTION__);
+    v1 = gBinaryFileLoadManage;
+    v2 = v1->mIsAsync;
+    v1->SetAsync(0, "CaptureBeforeState.cpp", 0x5c, __FUNCTION__);
     a1->mUnk_28 = a1->mUnk_28 & ~4;
     if (a1->func_ov003_020d40cc() != 0) {
         data_020b4da4.func_0201da34();
@@ -264,7 +264,7 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
     func_ov003_020f99f0(a1);
     func_ov003_020f9aec(a1);
     func_ov003_020f9fd4(a1);
-    data_020aa2d4->func_02002960(v2, "CaptureBeforeState.cpp", 0x70, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(v2, "CaptureBeforeState.cpp", 0x70, __FUNCTION__);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 3, 0x1d, 2);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;

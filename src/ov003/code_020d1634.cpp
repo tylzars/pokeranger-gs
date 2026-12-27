@@ -141,7 +141,7 @@ void Unkov003_0211e14c::func_ov003_020d185c(s32 a1) {
     if (mUnk_00 != 0) {
         func_ov003_020d188c();
     }
-    mUnk_00 = func_020010ec(a1, 4);
+    mUnk_00 = AllocMemory(a1, 4);
     mUnk_04 = a1;
 }
 
@@ -156,7 +156,7 @@ void Unkov003_0211e14c::func_ov003_020d188c() {
     }
     v2 = mUnk_00;
     if (v2 != 0) {
-        func_02001124(v2);
+        FreeMemory(v2);
         mUnk_00 = 0;
     }
     mUnk_04 = 0;

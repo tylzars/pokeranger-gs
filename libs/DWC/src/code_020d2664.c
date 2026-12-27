@@ -2,7 +2,7 @@
 #include "code_02079d64.h"
 
 void SetTransferError(void);
-void func_02001124(void *a0);
+void FreeMemory(void *a0);
 
 void ClearCommandQueue(struct SendQueue *queue) {
     MI_CpuFill8(queue->mItems, 0, queue->mItemCount << 4);
@@ -15,7 +15,7 @@ void ClearCommandQueue(struct SendQueue *queue) {
 
 void ReleaseCommandQueue(struct SendQueue *queue) {
     if (queue->mItems != 0) {
-        func_02001124(queue->mItems);
+        FreeMemory(queue->mItems);
         queue->mItems = 0;
     }
 }

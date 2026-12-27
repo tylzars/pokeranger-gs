@@ -160,7 +160,7 @@ void CEnvEffectStormSmoke::func_v7(void *p) {
         mUnk_10c = 1;
         mUnk_110 = 3;
     }
-    mUnk_114 = (struct Unk0202dbbc *) func_020010ec(mUnk_10c * sizeof(struct Unk0202dbbc), 4);
+    mUnk_114 = (struct Unk0202dbbc *) AllocMemory(mUnk_10c * sizeof(struct Unk0202dbbc), 4);
     v1 = mUnk_114;
     for (i = 0; i < mUnk_10c; i++) {
         j = 0;

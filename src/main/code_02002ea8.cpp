@@ -2,86 +2,86 @@
 #include "main/code_020023ac.h"
 #include "code_0207a20c.h"
 
-struct Unk020aa2e0 data_020aa2e0 __attribute__((aligned(32)));
+struct UncompReadBuffer gUncompReadBuffer __attribute__((aligned(32)));
 
-void Unk02002ea8Z::func_02002ea8(FSFile *a1, s32 a2, struct Unk0200bb78 **a3, s32 a4) {
-    s32 v1;
+void UncompStream::Start(FSFile *file, s32 compression, struct Unk0200bb78 **dest, s32 chunkSize) {
+    s32 type;
 
-    mUnk_00 = a1;
-    mUnk_04 = a3;
-    mUnk_08 = a4;
-    FS_ReadFile(mUnk_00, &mHeader, 4);
-    v1 = mUnk_10 & 0xf0;
-    mUnk_0c = v1;
-    switch (v1) {
-        case 0x10:
-            MI_InitUncompContextLZ(&mContext.mLz, (u8 *) mUnk_04, &mHeader);
+    mFile = file;
+    mDest = dest;
+    mChunkSize = chunkSize;
+    FS_ReadFile(mFile, &mHeader, 4);
+    type = mHeaderWord & 0xf0;
+    mCompressionType = type;
+    switch (type) {
+        case COMPRESSION_TYPE_LZ:
+            MI_InitUncompContextLZ(&mContext.mLz, (u8 *) mDest, &mHeader);
             break;
-        case 0x20:
-            InitHuffmanUncompContext(&mContext.mHuffman, (u8 *) mUnk_04, &mHeader);
+        case COMPRESSION_TYPE_HUFFMAN:
+            InitHuffmanUncompContext(&mContext.mHuffman, (u8 *) mDest, &mHeader);
             break;
-        case 0x30:
-            InitRunLengthUncompContext(&mContext.mRl, (u8 *) mUnk_04, &mHeader);
+        case COMPRESSION_TYPE_RUN_LENGTH:
+            InitRunLengthUncompContext(&mContext.mRl, (u8 *) mDest, &mHeader);
             break;
     }
-    mUnk_230 = 1;
+    mStatus = UNCOMP_STATUS_READING;
 }
 
-void Unk02002ea8Z::func_02002f38() {
-    s32 v1;
+void UncompStream::ReadLz() {
+    s32 readSize;
 
-    v1 = FS_ReadFile(mUnk_00, &data_020aa2e0, mUnk_08);
-    if (v1 <= 0) {
-        mUnk_230 = 0;
+    readSize = FS_ReadFile(mFile, &gUncompReadBuffer, mChunkSize);
+    if (readSize <= 0) {
+        mStatus = UNCOMP_STATUS_ERROR;
     }
-    if (MI_ReadUncompLZ8(&mContext.mLz, (u8 *) (&data_020aa2e0), v1) == 0) {
-        mUnk_230 = 2;
+    if (MI_ReadUncompLZ8(&mContext.mLz, (u8 *) (&gUncompReadBuffer), readSize) == 0) {
+        mStatus = UNCOMP_STATUS_DONE;
     }
 }
 
-void func_02002f80(struct Unk02002ea8Z *a0) {
-    a0->func_02002f38();
+void ReadLzThread(struct UncompStream *stream) {
+    stream->ReadLz();
 }
 
-void Unk02002ea8Z::func_02002f8c() {
-    s32 v1;
+void UncompStream::ReadHuffman() {
+    s32 readSize;
 
-    v1 = FS_ReadFile(mUnk_00, &data_020aa2e0, mUnk_08);
-    if (v1 <= 0) {
-        mUnk_230 = 0;
+    readSize = FS_ReadFile(mFile, &gUncompReadBuffer, mChunkSize);
+    if (readSize <= 0) {
+        mStatus = UNCOMP_STATUS_ERROR;
         return;
     }
-    if (ReadUncompHuffman(&mContext.mHuffman, &data_020aa2e0, v1) == 0) {
-        mUnk_230 = 2;
+    if (ReadUncompHuffman(&mContext.mHuffman, &gUncompReadBuffer, readSize) == 0) {
+        mStatus = UNCOMP_STATUS_DONE;
     } else {
-        mUnk_230 = 1;
+        mStatus = UNCOMP_STATUS_READING;
     }
 }
 
-void func_02002fe0(struct Unk02002ea8Z *a0) {
-    a0->func_02002f8c();
+void ReadHuffmanThread(struct UncompStream *stream) {
+    stream->ReadHuffman();
 }
 
-void Unk02002ea8Z::func_02002fec() {
-    s32 v1;
+void UncompStream::ReadRunLength() {
+    s32 readSize;
 
-    v1 = FS_ReadFile(mUnk_00, &data_020aa2e0, mUnk_08);
-    if (v1 <= 0) {
-        mUnk_230 = 0;
+    readSize = FS_ReadFile(mFile, &gUncompReadBuffer, mChunkSize);
+    if (readSize <= 0) {
+        mStatus = UNCOMP_STATUS_ERROR;
     }
-    if (ReadUncompRunLength8(&mContext.mRl, &data_020aa2e0, v1) == 0) {
-        mUnk_230 = 2;
+    if (ReadUncompRunLength8(&mContext.mRl, &gUncompReadBuffer, readSize) == 0) {
+        mStatus = UNCOMP_STATUS_DONE;
     }
 }
 
-void func_02003034(struct Unk02002ea8Z *a0) {
-    a0->func_02002fec();
+void ReadRunLengthThread(struct UncompStream *stream) {
+    stream->ReadRunLength();
 }
 
-s32 func_02003040(struct Unk02003040B **a0) {
-    return ((*a0)->mUnk_10 & 1) != 0 ? 0xc : 8;
+s32 GetAcfEntrySize(struct AcfHeader **acf) {
+    return ((*acf)->mFlags & ACF_COMPRESSION_FLAG) != 0 ? 0xc : 8;
 }
 
-void func_02003058(struct Unk02003040B **a0, struct Unk02003040B *a1) {
-    *a0 = a1;
+void SetAcfHeader(struct AcfHeader **acf, struct AcfHeader *header) {
+    *acf = header;
 }

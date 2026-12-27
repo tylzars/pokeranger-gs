@@ -2169,7 +2169,7 @@ void UnkStruct_020287f4::func_02026cac(s32 a1, s32 a2, s32 a3) {
 }
 
 static inline BOOL SetupEffectTexture_inline(const CBinaryFileLoadManage *d) {
-    return d->mUnk_668 != d->mUnk_66a;
+    return d->mQueueReadIndex != d->mQueueWriteIndex;
 }
 
 void UnkStruct_020287f4::SetupEffectTexture(s32 a1, s32 a2) {
@@ -2181,14 +2181,14 @@ void UnkStruct_020287f4::SetupEffectTexture(s32 a1, s32 a2) {
 
     CBinaryFileLoadManage *a;
     CBinaryFileLoadManage *b;
-    d = data_020aa2d4;
-    v = d->mUnk_08;
+    d = gBinaryFileLoadManage;
+    v = d->mIsAsync;
     u = SetupEffectTexture_inline(d);
     if (v == 1 && u == 1) {
         return;
     }
-    b = data_020aa2d4;
-    b->func_02002960(0, "EnvEffectManage.cpp", 0xf1d, __FUNCTION__);
+    b = gBinaryFileLoadManage;
+    b->SetAsync(0, "EnvEffectManage.cpp", 0xf1d, __FUNCTION__);
     for (e = data_0209745c, i = 0; i < 0x81; e++, i++) {
         if (e->mUnk_00 == a1) {
             Unk020268d4 f;
@@ -2206,8 +2206,8 @@ void UnkStruct_020287f4::SetupEffectTexture(s32 a1, s32 a2) {
             }
         }
     }
-    a = data_020aa2d4;
-    a->func_02002960(v, "EnvEffectManage.cpp", 0xf3b, __FUNCTION__);
+    a = gBinaryFileLoadManage;
+    a->SetAsync(v, "EnvEffectManage.cpp", 0xf3b, __FUNCTION__);
 }
 
 void UnkStruct_020287f4::func_020270cc(s32 a, struct Unk020270cc *b) {

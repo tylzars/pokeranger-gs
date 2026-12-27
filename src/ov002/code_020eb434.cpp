@@ -122,8 +122,8 @@ s32 CFieldPartyNpcManage::func_ov002_020eb56c(Unk020031ac *a1) {
         do {
             if ((v10 & (1 << v14)) != 0) {
                 v18 = v15->func_v11();
-                v19 = func_02003108(a1->mUnk_00 + offsets[v14].mUnk_00 - v18->mUnk_00,
-                                    a1->mUnk_04 + offsets[v14].mUnk_04 - v18->mUnk_04);
+                v19 = ComputeApproxLength(a1->mUnk_00 + offsets[v14].mUnk_00 - v18->mUnk_00,
+                                          a1->mUnk_04 + offsets[v14].mUnk_04 - v18->mUnk_04);
                 if (v17 < 0 || v19 < v23) {
                     v23 = v19;
                     v17 = v14;

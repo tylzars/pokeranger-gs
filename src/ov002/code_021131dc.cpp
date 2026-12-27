@@ -93,7 +93,7 @@ void CCommuTextPrimitive::func_ov002_02113304(struct Unkov002_02113304 *a1) {
     s32 v7;
     struct CommandListWriter sp0;
 
-    mUnk_18 = func_020010ec(a1->mUnk_04, 4);
+    mUnk_18 = AllocMemory(a1->mUnk_04, 4);
     InitCommandList(&sp0, mUnk_18, a1->mUnk_04);
     v2 = a1->mUnk_0a;
     v3 = a1->mUnk_08;

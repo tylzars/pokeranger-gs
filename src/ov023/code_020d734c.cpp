@@ -137,11 +137,11 @@ void CWaterPlayerControl::func_v0(CWaterContext *a1) {
 }
 
 s32 CWaterPlayerControl::func_ov023_020d7408() {
-    CTouchPanel *v1 __attribute__((aligned(4))) = gGameData.func_02001d9c();
+    CTouchPanel *v1 __attribute__((aligned(4))) = gTouchInput.GetTouchPanel();
     s32 moved = 0;
-    if (v1->mUnk_0d != 0) {
+    if (v1->mDown != 0) {
         Unk020031ac pos = *mUnk_04->func_v11();
-        s32 dx = (v1->mUnk_06 << 0xc) - pos.mUnk_00;
+        s32 dx = (v1->mY << 0xc) - pos.mUnk_00;
         s32 dy = pos.mUnk_04 - pos.mUnk_04;
         s32 dist = dx < 0 ? -dx : dx;
         if (dist >= 0x8000) {
@@ -165,15 +165,15 @@ s32 CWaterPlayerControl::func_ov023_020d74a4(CWaterContext *a1) {
     CTouchPanel *v1;
     Unk020031ac b0;
 
-    v1 = gGameData.func_02001d9c();
+    v1 = gTouchInput.GetTouchPanel();
     if ((mUnk_04->mUnk_1d8 & 0x1000000) == 0) {
-        if (v1->mUnk_0d != 0) {
-            v2 = v1->mUnk_06 << 0xc;
-            v3 = v1->mUnk_04 << 0xc;
-            if (v1->mUnk_0c != 0) {
+        if (v1->mDown != 0) {
+            v2 = v1->mY << 0xc;
+            v3 = v1->mX << 0xc;
+            if (v1->mPressed != 0) {
                 b0.mUnk_00 = mUnk_18 - v3;
                 b0.mUnk_04 = mUnk_1c - v2;
-                if (b0.func_020031ac() < 0x90000) {
+                if (b0.LengthSquared() < 0x90000) {
                     v4 = mUnk_04;
                     v4->mUnk_1d8 = v4->mUnk_1d8 | 0x20000000;
                 }

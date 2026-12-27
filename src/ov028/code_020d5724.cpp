@@ -95,8 +95,8 @@ struct Unkov028_020d59a0Z *CDemoTextureDataManage::func_ov028_020d5854(s32 a1) {
     v1 = new Unkov028_020d59a0Z();
     v1->mUnk_00 = a1;
     v3 = func_020aa2d4_inline();
-    data_020aa2d4->func_v0(&v1->mUnk_04, a1, 0, 0);
-    v3->func_v0(&v1->mUnk_20, a1 + 1, 0, 0);
+    gBinaryFileLoadManage->Load(&v1->mUnk_04, a1, 0, 0);
+    v3->Load(&v1->mUnk_20, a1 + 1, 0, 0);
     DC_StoreAll();
     v1->mUnk_3c = data_020ab014.func_0200bff4(v1->mUnk_04.mUnk_18, 0, 1);
     v1->mUnk_40 = data_020ab234.func_0200c9e4(v1->mUnk_20.mUnk_18, 1);
@@ -124,9 +124,9 @@ struct Unkov028_020d59a0Z *CDemoTextureDataManage::func_ov028_020d5954(s32 a1) {
 
 void CDemoTextureDataManage::func_ov028_020d59a0(struct Unkov028_020d59a0Z *a1) {
     data_020ab014.func_0200c37c((u32) a1->mUnk_3c);
-    a1->mUnk_04.func_02002150();
+    a1->mUnk_04.Unload();
     data_020ab234.func_0200cbb0(a1->mUnk_40);
-    a1->mUnk_20.func_02002150();
+    a1->mUnk_20.Unload();
     delete a1;
 }
 

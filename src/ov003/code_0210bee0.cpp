@@ -525,7 +525,7 @@ s32 CSkyPlayer::func_ov003_0210c9dc() {
     v10 = mUnk_290 - mUnk_280.z;
     sp0.mUnk_00 = mUnk_28c - mUnk_280.x;
     sp0.mUnk_04 = v10;
-    if (sp0.func_020031ac() >= mUnk_274) {
+    if (sp0.LengthSquared() >= mUnk_274) {
         v1 = 1;
     }
     return v1;
@@ -802,7 +802,7 @@ void CSkyPlayer::func_ov003_0210d288(Unk020031ac *a1, s32 a2, s32 a3) {
     v3 = a1->mUnk_04 - v1->mUnk_04;
     mUnk_b24 = func_v11()->mUnk_00 + (v2 >> 1);
     mUnk_b28 = func_v11()->mUnk_04 + (v3 >> 1);
-    mUnk_b1c = func_02003108(v2, v3) >> 1;
+    mUnk_b1c = ComputeApproxLength(v2, v3) >> 1;
     mUnk_b20 = a2;
     mUnk_b2c = a1->mUnk_00;
     mUnk_b30 = a1->mUnk_04;

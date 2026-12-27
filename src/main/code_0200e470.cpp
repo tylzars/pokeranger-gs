@@ -214,10 +214,10 @@ struct Unk02010668 *LoadNewData(CActorDataManage *a0, s32 a1, s32 a2, s32 a3, s3
     CBinaryFileLoadManage *v1;
     struct Unk02010668 *v2;
 
-    v1 = (*&data_020aa2d4);
+    v1 = (*&gBinaryFileLoadManage);
     CBinaryFile sp18;
-    data_020aa2d4->func_02002960(0, "ActorDataManage.cpp", 0xfb, __FUNCTION__);
-    v1->func_v0(&sp18, a1, 0, 1);
+    gBinaryFileLoadManage->SetAsync(0, "ActorDataManage.cpp", 0xfb, __FUNCTION__);
+    v1->Load(&sp18, a1, 0, 1);
     v2 = func_0200feac(sp18.mUnk_0c, a1, a2, a3, a4, a5, a6, a7, a8, a9);
     return v2;
 }
@@ -260,7 +260,7 @@ struct Unk02010668 *func_0200e9cc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 
     struct Unk0200e9ccZ *v11;
 
     v12 = (CActorDataManage *) a0;
-    if (data_020aa2d4->mUnk_08 == 0) {
+    if (gBinaryFileLoadManage->mIsAsync == 0) {
         return v12->func_0200e724(a1, a2, a3, a4, a5, a6, a7, a8, a9);
     }
     for (v1 = 0; v1 < v12->mUnk_08; v1++) {
@@ -316,8 +316,8 @@ s32 CActorDataManage::func_0200eb58() {
     v3 = &mUnk_0c[mUnk_10];
     switch (v2) {
         case 0:
-            v4 = (*&data_020aa2d4);
-            v4->func_v0(&mUnk_1c, v3->mUnk_00, 0, 1);
+            v4 = (*&gBinaryFileLoadManage);
+            v4->Load(&mUnk_1c, v3->mUnk_00, 0, 1);
             mUnk_18 = 1;
             break;
         case 1:
@@ -325,7 +325,7 @@ s32 CActorDataManage::func_0200eb58() {
             if (v5 != 0) {
                 mUnk_34 = func_0200e688(&mUnk_1c, v3->mUnk_04, v3->mUnk_08 | 0x10, v3->mUnk_10, v3->mUnk_14,
                                         v3->mUnk_18, v3->mUnk_1c, v3->mUnk_20, v3->mUnk_24);
-                mUnk_1c.func_02002150();
+                mUnk_1c.Unload();
                 mUnk_18 = 2;
                 v6 = mUnk_10 + 1;
                 mUnk_10 = v6;
@@ -334,8 +334,8 @@ s32 CActorDataManage::func_0200eb58() {
                     mUnk_10 = 0;
                     mUnk_18 = 0;
                 } else {
-                    v7 = (*&data_020aa2d4);
-                    v7->func_v0(&mUnk_1c, mUnk_0c[v6].mUnk_00, 0, 1);
+                    v7 = (*&gBinaryFileLoadManage);
+                    v7->Load(&mUnk_1c, mUnk_0c[v6].mUnk_00, 0, 1);
                     mUnk_18 = 1;
                 }
             }
@@ -352,7 +352,7 @@ void CActorDataManage::func_0200ecd8() {
     if (v3 == 0) {
         return;
     }
-    mUnk_1c.func_02002150();
+    mUnk_1c.Unload();
     mUnk_14 = 0;
     mUnk_10 = 0;
     mUnk_18 = 0;
@@ -404,19 +404,19 @@ void Unk02010668::func_0200edb8(s32 *a1, struct Unk0200bb78 **a2) {
 
     v1 = *a1 & 0xf0;
     switch (v1) {
-        case 0x10:
+        case COMPRESSION_TYPE_LZ:
             func_02079fa8(a1, a2);
             break;
-        case 0x30:
+        case COMPRESSION_TYPE_RUN_LENGTH:
             func_0207a1a0(a1, a2);
             break;
-        case 0x20:
+        case COMPRESSION_TYPE_HUFFMAN:
             func_0207a0a8(a1, a2);
             break;
     }
 }
 
-s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
+s32 Unk02010668::func_0200ee10(struct AcfHeader **a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
                                s32 a10) {
     s32 x;
     s32 b;
@@ -431,15 +431,15 @@ s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4,
     mUnk_20 = (struct Unk0200f448 *) (mUnk_0c != 0 ? x : 0);
     b = x + mUnk_0c * 8 + mUnk_10 * 4;
     b += mUnk_14 * 4;
-    c = (struct Unk0200ee10 *) func_02003060(a1, 0);
+    c = (struct Unk0200ee10 *) GetAcfFileData(a1, 0);
     d = (s32 *) func_0201025c(a1, 1);
     if (d != 0) {
         NNSG2dPaletteData *f;
         if (a4 & 2) {
             e = (NNSG2dBinaryFileHeader *) b;
-            b += func_02003094(a1, 1);
+            b += GetAcfFileSize(a1, 1);
         } else {
-            e = (NNSG2dBinaryFileHeader *) func_020010ec(func_02003094(a1, 1), -4);
+            e = (NNSG2dBinaryFileHeader *) AllocMemory(GetAcfFileSize(a1, 1), -4);
         }
         func_0200edb8(d, (struct Unk0200bb78 **) e);
         GetUnpackedPaletteData(e, &f);
@@ -450,13 +450,13 @@ s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4,
             data_020ab234.func_0200cce4(mUnk_18.mUnk_00, (a4 & 0x10) != 0, a9, a10);
         }
         if (!(a4 & 2) && !(a4 & 0x10)) {
-            func_02001124(e);
+            FreeMemory(e);
             mUnk_18.mUnk_04 = 0;
         }
     }
     u32 j;
     long g = 0;
-    s32 *h = (s32 *) func_020010ec(c->mUnk_09 * 4, -4);
+    s32 *h = (s32 *) AllocMemory(c->mUnk_09 * 4, -4);
     s32 i = c->mUnk_10;
     for (j = 0; j < c->mUnk_09; j++) {
         h[j] = -1;
@@ -466,9 +466,9 @@ s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4,
                 NNSG2dCharacterData *m;
                 if (a4 & 0xa) {
                     e = (NNSG2dBinaryFileHeader *) b;
-                    b += func_02003094(a1, i);
+                    b += GetAcfFileSize(a1, i);
                 } else {
-                    e = (NNSG2dBinaryFileHeader *) func_020010ec(func_02003094(a1, i), -4);
+                    e = (NNSG2dBinaryFileHeader *) AllocMemory(GetAcfFileSize(a1, i), -4);
                 }
                 func_0200edb8(k, (struct Unk0200bb78 **) e);
                 UnpackBgCharsFile(e, &m);
@@ -478,7 +478,7 @@ s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4,
                     data_020ab014.func_0200c4c4(mUnk_20[g].mUnk_00, (a4 & 0x10) != 0, a7, a8);
                 }
                 if (!(a4 & 0xa) && !(a4 & 0x10)) {
-                    func_02001124(e);
+                    FreeMemory(e);
                     mUnk_20[g].mUnk_04 = 0;
                 }
                 h[j] = g++;
@@ -503,7 +503,7 @@ s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4,
     } else {
         mUnk_24 = 0;
     }
-    s32 *p = (s32 *) func_020010ec(c->mUnk_0a * 4, -4);
+    s32 *p = (s32 *) AllocMemory(c->mUnk_0a * 4, -4);
     if (a4 & 4) {
         b = (s32) func_0200f4a8(this, a1, c, (CActorDLCell **) b, a3, a4, h, p, a5, a6);
     } else {
@@ -528,14 +528,14 @@ s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4,
                 w->mUnk_0c = v->mUnk_0c;
                 w->mUnk_04 = v->mUnk_0a;
                 w->mUnk_06 = v->mUnk_08;
-                b += func_02003094(a1, i);
+                b += GetAcfFileSize(a1, i);
             }
             g++;
         }
         i++;
     }
-    func_02001124(p);
-    func_02001124(h);
+    FreeMemory(p);
+    FreeMemory(h);
     return b;
 }
 

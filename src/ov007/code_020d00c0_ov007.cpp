@@ -141,7 +141,7 @@ void CSignScene::InitGraphics() {
 }
 
 void CSignScene::LoadResource() {
-    data_020aa2d4->func_02002960(0, "SignScene.cpp", 0xde, (const char *) data_ov007_020d24fc);
+    gBinaryFileLoadManage->SetAsync(0, "SignScene.cpp", 0xde, (const char *) data_ov007_020d24fc);
     mUnk_10.func_0201fad4(0x230f, 0x2310);
     mUnk_58f4 = 0;
     mUnk_58f8 = -1;
@@ -261,7 +261,7 @@ void CSignScene::ReleaseResource() {
 }
 
 s32 CSignScene::func_v2() {
-    CTouchPanel *p = gGameData.func_02001d9c();
+    CTouchPanel *p = gTouchInput.GetTouchPanel();
     UnkStruct_020b617c *q = &data_020b617c;
 
     mUnk_3558.func_02017f4c(0x1000);
@@ -317,7 +317,7 @@ s32 CSignScene::func_v2() {
             }
         } else if (mUnk_5904 > 0) {
             mUnk_5904--;
-        } else if (p->mUnk_0c == 0 && p->mUnk_0d == 0 && p->mUnk_0e == 0) {
+        } else if (p->mPressed == 0 && p->mDown == 0 && p->mReleased == 0) {
             mUnk_10.func_0201fd40();
             mUnk_5900 = 1;
         }
@@ -447,12 +447,12 @@ s32 CSignScene::func_ov007_020d12a4() {
     s32 v9;
     CActor *v10;
 
-    v1 = gGameData.func_02001d9c();
+    v1 = gTouchInput.GetTouchPanel();
     v2 = &data_020b617c;
     if (mUnk_5900 == 1) {
         v3 = mUnk_591c;
         if (v3 != 1 && v3 != 2 && v3 != 5) {
-            if ((u16) (gChapterProgress.func_0200148c()->mUnk_06 & 2) != 0) {
+            if ((u16) (gKeyInput.GetPadKey()->mPressed & 2) != 0) {
                 mUnk_5a44 = 1;
                 v4 = mUnk_5a40;
                 v4->func_v5(1 << mUnk_5a44, 0);
@@ -466,9 +466,9 @@ s32 CSignScene::func_ov007_020d12a4() {
                 data_020b61b0.func_02022538(1, 0x1e, 1);
                 return -2;
             }
-            if (v1->mUnk_0c != 0) {
-                v5 = v1->mUnk_04;
-                v6 = v1->mUnk_06;
+            if (v1->mPressed != 0) {
+                v5 = v1->mX;
+                v6 = v1->mY;
                 if (v5 >= 0xe4 && v5 <= 0x100 && v6 >= 0 && v6 <= 0x1c) {
                     mUnk_5a44 = 1;
                     v7 = mUnk_5a40;
@@ -485,9 +485,9 @@ s32 CSignScene::func_ov007_020d12a4() {
                 }
             }
         }
-        if (v1->mUnk_0c != 0) {
-            v8 = v1->mUnk_04;
-            v9 = v1->mUnk_06;
+        if (v1->mPressed != 0) {
+            v8 = v1->mX;
+            v9 = v1->mY;
             if (v8 >= 0 && v8 <= 0x1c && v9 >= 0 && v9 <= 0x1c) {
                 mUnk_5a4c = 1;
                 v10 = mUnk_5a48;
@@ -510,7 +510,7 @@ s32 CSignScene::func_ov007_020d12a4() {
 void CSignScene::func_ov007_020d1554() {
     UnkStruct_0201fa34 *a = &mUnk_10;
 
-    gGameData.func_02001d9c();
+    gTouchInput.GetTouchPanel();
     UnkStruct_020b617c *d = &data_020b617c;
     if (mUnk_5900 != 1) {
         return;

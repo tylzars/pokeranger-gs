@@ -136,7 +136,7 @@ UnkStruct_ov027_020d801c::~UnkStruct_ov027_020d801c() {
 }
 
 void UnkStruct_ov027_020d801c::func_ov027_020d8090() {
-    mUnk_00 = (Unkov027_020d8090Z *) func_020010ec(0x1e24, 4);
+    mUnk_00 = (Unkov027_020d8090Z *) AllocMemory(0x1e24, 4);
     memset(mUnk_00, 0, 0x1e24);
     mUnk_00->mUnk_1ac0 = 1;
     mUnk_00->mUnk_1ac4 = 0;
@@ -385,7 +385,7 @@ u8 *UnkStruct_ov027_020d801c::func_ov027_020d876c(s32 a1) {
 
     MI_CpuFill8(mUnk_04, 0, 0x3a8);
     CBinaryFile sp14;
-    data_020aa2d4->func_v0(&sp14, a1, 0, 1);
+    gBinaryFileLoadManage->Load(&sp14, a1, 0, 1);
     memcpy(mUnk_04, sp14.mUnk_0c, 0x3a8);
     struct Unkov027_020d876cZ sp4 = {0x24, 5, 0x79, 0x11, 3, 0x85, 0x29, 6, 0x63, 0x10, 0x10, 0x75, 2, 8, 0x34, 0xab};
     sp2c.Init((const u8 *) &sp4, 0x10);
@@ -420,11 +420,11 @@ void UnkStruct_ov027_020d801c::func_ov027_020d8860(u8 *a1, u8 *a2) {
     void *v7;
     struct Unkov027_020d8860Z sp0;
 
-    v1 = (u16 *) func_020010ec(0x200, 4);
+    v1 = (u16 *) AllocMemory(0x200, 4);
     MATHi_CRC16InitTableRev(v1, 0xa001);
     v2 = MATH_CalcCRC16(v1, a1, 0x50);
     if (v1 != 0) {
-        func_02001124(v1);
+        FreeMemory(v1);
     }
     OS_GetMacAddress(&sp0);
     v3 = 0xd679;
@@ -437,13 +437,13 @@ void UnkStruct_ov027_020d801c::func_ov027_020d8860(u8 *a1, u8 *a2) {
         ((u16 *) &sp0)[v6] = v3 ^ ((u16 *) &sp0)[v6];
         v3 = ((u16 *) &sp0)[v6];
     } while (v4 < 4);
-    v7 = func_020010ec(0x104, 4);
+    v7 = AllocMemory(0x104, 4);
     InitRc4ByteState((Rc4ByteState *) v7, (u8 *) &sp0, 8);
     CryptRc4Bytes(v7, a1 + 0x50, 0x358, a2);
     if (v7 == 0) {
         return;
     }
-    func_02001124(v7);
+    FreeMemory(v7);
 }
 
 void UnkStruct_ov027_020d801c::func_ov027_020d8940() {

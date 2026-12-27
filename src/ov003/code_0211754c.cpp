@@ -196,10 +196,10 @@ s32 CSkyRatiButton::func_ov003_02117930() {
     s32 *v5;
 
     if ((mUnk_1d4 & 2) != 0) {
-        v1 = gGameData.func_02001d9c();
-        if (v1->mUnk_0c != 0) {
-            v2 = v1->mUnk_06 << 0xc;
-            v3 = v1->mUnk_04 << 0xc;
+        v1 = gTouchInput.GetTouchPanel();
+        if (v1->mPressed != 0) {
+            v2 = v1->mY << 0xc;
+            v3 = v1->mX << 0xc;
             if (v3 >= 0xc8000 && v3 < 0x100000 && v2 >= 0x88000 && v2 < 0xc0000) {
                 v4 = 1;
             } else {

@@ -156,7 +156,7 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             if (mUnk_7a8 == 0) {
                 return;
             }
-            if (mUnk_74 > 0 && (u16) (gChapterProgress.func_0200148c()->mUnk_06 & 2)) {
+            if (mUnk_74 > 0 && (u16) (gKeyInput.GetPadKey()->mPressed & 2)) {
                 mUnk_7a8->mUnk_148.func_02011558();
                 func_ov002_020dea04();
                 mUnk_4c = 5;
@@ -240,7 +240,7 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             break;
         }
         case 11:
-            if (mUnk_74 > 0 && (u16) (gChapterProgress.func_0200148c()->mUnk_06 & 2)) {
+            if (mUnk_74 > 0 && (u16) (gKeyInput.GetPadKey()->mPressed & 2)) {
                 func_ov002_020dea04();
                 mUnk_4c = 5;
             } else if (func_ov002_020de9e8() == 1) {
@@ -319,7 +319,7 @@ void CFieldTargetClearState::func_v4(CFieldContext *a1) {
     data_020b6468.mUnk_4e8.mUnk_2ac = 0;
     data_020b6468.mUnk_4e8.mUnk_298.func_02012ae0();
     data_020bd2c4.func_02056808();
-    mUnk_2e4.func_02002150();
+    mUnk_2e4.Unload();
 }
 
 void CFieldTargetClearState::func_ov002_020dc53c() {
@@ -433,16 +433,16 @@ s32 CFieldTargetClearState::func_ov002_020dc6d4(CFieldContext *a1) {
             break;
         case 2:
             if (func_ov002_020dd574() == 0) {
-                v3 = data_020aa2d4;
-                mUnk_2c8 = v3->mUnk_08;
-                v3->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
+                v3 = gBinaryFileLoadManage;
+                mUnk_2c8 = v3->mIsAsync;
+                v3->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
                 mUnk_2d8 = 0;
                 mUnk_2c4 = 3;
             }
             break;
         case 3:
             v2 = mUnk_2d8;
-            v3 = data_020aa2d4;
+            v3 = gBinaryFileLoadManage;
             v4 = mUnk_7ac->mUnk_920->mUnk_13;
             for (; v2 < 10; v2++) {
                 if (v4 == data_ov002_0211fa60[v2].mUnk_00) {
@@ -453,7 +453,7 @@ s32 CFieldTargetClearState::func_ov002_020dc6d4(CFieldContext *a1) {
                 }
             }
             if (v2 >= 10) {
-                v3->func_02002960(mUnk_2c8, "BinaryFileLoadManage.h", 0x18a, "");
+                v3->SetAsync(mUnk_2c8, "BinaryFileLoadManage.h", 0x18a, "");
                 mUnk_2c4 = 5;
             } else {
                 mUnk_2d8 = v2;
@@ -557,16 +557,16 @@ s32 CFieldTargetClearState::func_ov002_020dcaa0(CFieldContext *a1) {
             break;
         case 13:
             if (func_ov002_020dcee0(a1) == 1) {
-                v3 = data_020aa2d4;
-                mUnk_2c8 = v3->mUnk_08;
-                v3->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
+                v3 = gBinaryFileLoadManage;
+                mUnk_2c8 = v3->mIsAsync;
+                v3->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
                 mUnk_2d8 = 0;
                 mUnk_2c4 = 14;
             }
             break;
         case 14:
             v2 = mUnk_2d8;
-            v3 = data_020aa2d4;
+            v3 = gBinaryFileLoadManage;
             v4 = mUnk_7ac->mUnk_920->mUnk_13;
             for (; v2 < 10; v2++) {
                 if (v4 == data_ov002_0211fa60[v2].mUnk_00) {
@@ -577,7 +577,7 @@ s32 CFieldTargetClearState::func_ov002_020dcaa0(CFieldContext *a1) {
                 }
             }
             if (v2 >= 10) {
-                v3->func_02002960(mUnk_2c8, "BinaryFileLoadManage.h", 0x18a, "");
+                v3->SetAsync(mUnk_2c8, "BinaryFileLoadManage.h", 0x18a, "");
                 mUnk_2c0 = 0;
                 mUnk_2d0 = 0;
                 mUnk_2c4 = 18;
@@ -853,8 +853,8 @@ s32 CFieldTargetClearState::func_ov002_020dd3bc() {
                     }
                 }
             } else {
-                v3->func_02002150();
-                data_020aa2d4->func_02002960(mUnk_2c8, "BinaryFileLoadManage.h", 0x18a, "");
+                v3->Unload();
+                gBinaryFileLoadManage->SetAsync(mUnk_2c8, "BinaryFileLoadManage.h", 0x18a, "");
                 v1 = 0;
             }
         }
@@ -869,8 +869,8 @@ void CFieldTargetClearState::func_ov002_020dd518(s32 a1) {
     CBinaryFileLoadManage *m;
     s32 n;
 
-    m = data_020aa2d4;
-    mUnk_2c8 = m->mUnk_08;
+    m = gBinaryFileLoadManage;
+    mUnk_2c8 = m->mIsAsync;
     if (a1 >= 200) {
         n = a1 + 150 + 0x300;
     } else if (a1 >= 100) {
@@ -878,14 +878,14 @@ void CFieldTargetClearState::func_ov002_020dd518(s32 a1) {
     } else {
         n = a1 + 37 + 0x400;
     }
-    m->func_v0(&mUnk_2e4, n, 0, 0);
+    m->Load(&mUnk_2e4, n, 0, 0);
 }
 
 s32 func_ov002_020dd574(void) {
     CBinaryFileLoadManage *v1;
 
-    v1 = data_020aa2d4;
-    return v1->mUnk_668 != v1->mUnk_66a;
+    v1 = gBinaryFileLoadManage;
+    return v1->mQueueReadIndex != v1->mQueueWriteIndex;
 }
 
 static inline void func_ov002_020dd648_inline(CFieldActor *a0, s32 a1) {
@@ -1058,7 +1058,7 @@ s32 CFieldTargetClearState::func_ov002_020dd998() {
             struct Unk020031acB to(home);
             struct Unk020031ac d;
             func_ov002_020dd998_inline(&d, &pos, &to);
-            if (d.func_020031ac() < 0x1000) {
+            if (d.LengthSquared() < 0x1000) {
                 if (mUnk_78[v4]->func_v14() == 1) {
                     mUnk_78[v4]->func_v5(1, 0);
                     v3++;
@@ -1139,9 +1139,9 @@ void CFieldTargetClearState::func_ov002_020ddbd0(s32 a1, s32 a2) {
                 s32 v4 = v2.mUnk_04 - v7->mUnk_50[i].mUnk_10.mUnk_04;
                 d.mUnk_00 = v2.mUnk_00 - v7->mUnk_50[i].mUnk_10.mUnk_00;
                 d.mUnk_04 = v4;
-                if (d.func_020031ac() < v3) {
+                if (d.LengthSquared() < v3) {
                     v8 = i;
-                    v3 = d.func_020031ac();
+                    v3 = d.LengthSquared();
                 }
             }
         }

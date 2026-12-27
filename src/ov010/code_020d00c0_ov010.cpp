@@ -57,8 +57,8 @@ CMapScene::~CMapScene() {}
 void CMapScene::InitGraphics() {
     s32 v1;
 
-    v1 = func_020aa2d4_inline()->mUnk_08;
-    data_020aa2d4->func_02002960(0, "MapScene.cpp", 0x48, __FUNCTION__);
+    v1 = func_020aa2d4_inline()->mIsAsync;
+    gBinaryFileLoadManage->SetAsync(0, "MapScene.cpp", 0x48, __FUNCTION__);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
@@ -147,7 +147,7 @@ void CMapScene::InitGraphics() {
     }
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    data_020aa2d4->func_02002960(v1, "MapScene.cpp", 0xe8, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(v1, "MapScene.cpp", 0xe8, __FUNCTION__);
 }
 
 s32 data_ov010_020d1b08[124] = {
@@ -380,7 +380,7 @@ s32 CMapScene::func_v2() {
             }
             return -2;
         }
-        if ((u16) (gChapterProgress.func_0200148c()->mUnk_06 & 2) != 0) {
+        if ((u16) (gKeyInput.GetPadKey()->mPressed & 2) != 0) {
             v1->func_0202208c(0xe7);
             mUnk_14.func_02016c84(0, 0xb, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);

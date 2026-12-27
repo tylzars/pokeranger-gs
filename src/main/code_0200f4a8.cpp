@@ -25,8 +25,8 @@ static inline void func_0200f4a8_inline(struct Unk0200fe58C *a0, s32 a1, u32 a2,
     }
 }
 
-CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, struct Unk0200ee10 *a2,
-                             CActorDLCell **a3, s32 a4, s32 a5, s32 *a6, s32 *a7, s32 a8, s32 a9) {
+CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct AcfHeader **a1, struct Unk0200ee10 *a2, CActorDLCell **a3,
+                             s32 a4, s32 a5, s32 *a6, s32 *a7, s32 a8, s32 a9) {
     unsigned long b = a2->mUnk_18;
     struct Unk0200f4a8X *c = a2->mUnk_1c;
     s32 d = 0;
@@ -36,10 +36,10 @@ CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, s
     d += a2->mUnk_0a * 4;
     for (u32 i = 0; i < a2->mUnk_0a; i++) {
         if (a4 & a2->mUnk_1c[i].mUnk_00) {
-            d += func_02003094(a1, b + i);
+            d += GetAcfFileSize(a1, b + i);
         }
     }
-    NNSG2dCellDataBank **e = (NNSG2dCellDataBank **) func_020010ec(d, -4);
+    NNSG2dCellDataBank **e = (NNSG2dCellDataBank **) AllocMemory(d, -4);
     NNSG2dBinaryBlockHeader **f = (NNSG2dBinaryBlockHeader **) (e + a0->mUnk_10);
     u8 *g = (u8 *) (f + a0->mUnk_10);
     u32 h = 0;
@@ -85,7 +85,7 @@ CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, s
                         data_020ab014.func_0200c4c4(a0->mUnk_20[m].mUnk_00, (a5 & 0x10) != 0, 0, 0);
                     }
                 }
-                g += func_02003094(a1, b + i);
+                g += GetAcfFileSize(a1, b + i);
                 a7[i] = k;
                 k++;
             }
@@ -94,7 +94,7 @@ CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, s
     if (a8 != 0) {
         a0->mUnk_38 = a8;
     } else {
-        a0->mUnk_38 = (s32) func_020010ec(h, 4);
+        a0->mUnk_38 = (s32) AllocMemory(h, 4);
         a0->mUnk_30 |= 1;
     }
     u8 *r = (u8 *) a0->mUnk_38;
@@ -113,8 +113,8 @@ CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, s
                 if ((a5 & 8) && f[k2] != 0) {
                     w = 1;
                 }
-                func_02013018(n, a0->mUnk_20[m].mUnk_00, (a5 & 0x20) == 0 ? a0->mUnk_18.mUnk_00 : 0,
-                              &v->mUnk_10, w, &t);
+                func_02013018(n, a0->mUnk_20[m].mUnk_00, (a5 & 0x20) == 0 ? a0->mUnk_18.mUnk_00 : 0, &v->mUnk_10, w,
+                              &t);
                 r += u + sizeof(CActorDLCell);
                 v->mUnk_30 = t;
                 v->mUnk_34 = (a5 & 0x20) != 0;
@@ -126,8 +126,7 @@ CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, s
                         z->mUnk_0c[j] = v;
                     }
                     m = a6[c[i].mUnk_04];
-                    func_02013018(n, a0->mUnk_20[m].mUnk_00, 0, &v->mUnk_10, (a5 & 8) && f[k2] != 0,
-                                  &t);
+                    func_02013018(n, a0->mUnk_20[m].mUnk_00, 0, &v->mUnk_10, (a5 & 8) && f[k2] != 0, &t);
                     r += u + sizeof(CActorDLCell);
                     v->mUnk_30 = t;
                     v->mUnk_34 = 1;
@@ -162,6 +161,6 @@ CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, s
             k2++;
         }
     }
-    func_02001124(e);
+    FreeMemory(e);
     return a3;
 }

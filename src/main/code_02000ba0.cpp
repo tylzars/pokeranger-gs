@@ -28,23 +28,23 @@
 #include "main/code_02001000.h"
 #include "card_rom_backup_access.h"
 
-// The list of the memory blocks that the start-up code fills; the image has it behind the static data.
-extern u8 data_020aa880[];
-extern u8 data_020aa898[];
+// The list of the blocks do_autoload copies and clears; the image has it behind the static data.
+extern u8 gAutoloadList[];
+extern u8 gAutoloadListEnd[];
 
-struct Unk020aa0a0 data_020aa0a0;
+struct GameSystemSetup gGameSystemSetup;
 
-const char *data_020a1c60[3] = {"data_game_us", "data_localize_us", NULL};
+const char *gArchiveNames[3] = {"data_game_us", "data_localize_us", NULL};
 
 #pragma define_section BUILD_INFO_TEXT ".text"                                                                         \
                                        ".bss" abs32 RWX
 #pragma section BUILD_INFO_TEXT begin
 
 BuildInfoLayout BuildInfo = {
-    data_020aa880,
-    data_020aa898,
-    &data_020aa0a0,
-    &data_020aa0a0,
+    gAutoloadList,
+    gAutoloadListEnd,
+    &gGameSystemSetup,
+    &gGameSystemSetup,
     (void *) 0x020d00c0,
     NULL,
     0x04027539,
@@ -60,27 +60,27 @@ BuildInfoLayout BuildInfo = {
 #pragma section BUILD_INFO_TEXT end
 
 int main(void) {
-    if (!(data_020aa0a0.mUnk_04 & 1)) {
-        data_020aa0a0.mUnk_00 = &data_020ab588;
-        data_020aa0a0.mUnk_04 |= 1;
+    if (!(gGameSystemSetup.mInitFlags & 1)) {
+        gGameSystemSetup.mGameSystem = &data_020ab588;
+        gGameSystemSetup.mInitFlags |= 1;
     }
-    func_02000d1c();
-    data_020aa0a0.mUnk_00->InitSystem(&data_020aa0a0.mUnk_08);
-    func_0200113c(0);
-    data_020aa0a0.mUnk_00->func_0200dc38(func_0203dee0, 0);
-    data_020aa0a0.mUnk_00->func_0200dc5c(func_0203d9bc);
+    InitGameSystemParams();
+    gGameSystemSetup.mGameSystem->InitSystem(&gGameSystemSetup.mParams);
+    SetCurrentHeap(0);
+    gGameSystemSetup.mGameSystem->func_0200dc38(func_0203dee0, 0);
+    gGameSystemSetup.mGameSystem->func_0200dc5c(func_0203d9bc);
     func_0205f0d0(data_020bd36c);
-    func_0200113c(2);
+    SetCurrentHeap(2);
     data_020bd32c.func_0205bd10();
     for (;;) {
-        data_020aa0a0.mUnk_00->func_0200dc70();
+        gGameSystemSetup.mGameSystem->func_0200dc70();
     }
 }
 
-void func_02000d1c(void) {
-    data_020aa0a0.mUnk_08.mUnk_00 = 0xb9000;
-    data_020aa0a0.mUnk_08.mUnk_04 = 0x18000;
-    data_020aa0a0.mUnk_08.mUnk_08 = 3;
-    data_020aa0a0.mUnk_08.mUnk_0c = data_020a1c60;
-    data_020aa0a0.mUnk_08.mUnk_10 = (u8 *) "data";
+void InitGameSystemParams(void) {
+    gGameSystemSetup.mParams.mFirstHeapSize = 0xb9000;
+    gGameSystemSetup.mParams.mSecondHeapSize = 0x18000;
+    gGameSystemSetup.mParams.mArchiveCount = 3;
+    gGameSystemSetup.mParams.mArchiveNames = gArchiveNames;
+    gGameSystemSetup.mParams.mArchiveDir = (u8 *) "data";
 }

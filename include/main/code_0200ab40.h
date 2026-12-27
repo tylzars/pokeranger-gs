@@ -71,7 +71,7 @@ public:
     CNCERFile();
     s32 UnpackCellBankFile(NNSG2dCellDataBank **a1);
     virtual ~CNCERFile();
-    virtual s32 func_v2();
+    virtual s32 OnLoad();
 
     /* 18 */ NNSG2dCellDataBank *mUnk_18;
 };
@@ -80,7 +80,7 @@ class CNANRFile : public CBinaryFile {
 public:
     CNANRFile();
     virtual ~CNANRFile();
-    virtual s32 func_v2();
+    virtual s32 OnLoad();
 
     /* 18 */ AnimBank *mUnk_18;
 };

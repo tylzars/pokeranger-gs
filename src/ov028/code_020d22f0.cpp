@@ -215,12 +215,12 @@ s32 CDemoContext::func_ov028_020d2854(s32 a1) {
 s32 func_ov028_020d28c0(CDemoContext *a0, s32 a1) {
     CTouchPanel *gp;
 
-    gp = &gGameData.mUnk_00;
-    if ((u16) (gChapterProgress.mUnk_00.mUnk_06 & a1) != 0) {
+    gp = &gTouchInput.mDirect;
+    if ((u16) (gKeyInput.mPad.mPressed & a1) != 0) {
         data_020b617c.func_0202208c(0xe6);
         return 1;
     }
-    if (gp->mUnk_0c == 0) {
+    if (gp->mPressed == 0) {
         return 0;
     }
     data_020b617c.func_0202208c(0xe6);
@@ -325,11 +325,11 @@ void CDemoContext::func_ov028_020d2a8c() {
 s32 CDemoContext::func_ov028_020d2b2c() {
     CTouchPanel *gp;
 
-    gp = &gGameData.mUnk_00;
+    gp = &gTouchInput.mDirect;
     mUnk_668 = mUnk_668 + 1;
-    if ((u16) (gChapterProgress.mUnk_00.mUnk_04 & 0x2fff) != 0) {
+    if ((u16) (gKeyInput.mPad.mDown & 0x2fff) != 0) {
         mUnk_668 = 0;
-    } else if (gp->mUnk_0d != 0) {
+    } else if (gp->mDown != 0) {
         mUnk_668 = 0;
     }
     if (mUnk_668 >= 0xe10) {

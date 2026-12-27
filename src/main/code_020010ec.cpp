@@ -27,37 +27,37 @@
 #include "main/code_0200148c.h"
 #include "main/code_02001000.h"
 
-Unk020011cc data_020aa0c8;
+HeapSet gHeaps;
 
-void *func_020010ec(s32 a0, s32 a1) {
-    data_020aa0c8.func_02001018(data_020aa0c8.mUnk_1c);
-    return data_020aa0c8.func_02000edc(a0, a1);
+void *AllocMemory(s32 size, s32 alignment) {
+    gHeaps.GetFreeSize(gHeaps.mCurrentIndex);
+    return gHeaps.Alloc(size, alignment);
 }
 
-void func_02001124(void *a0) {
-    data_020aa0c8.func_02000ef8(a0);
+void FreeMemory(void *block) {
+    gHeaps.Free(block);
 }
 
-void func_0200113c(s32 a0) {
-    data_020aa0c8.func_02000ff0(a0);
+void SetCurrentHeap(s32 index) {
+    gHeaps.SetCurrent(index);
 }
 
-s32 func_02001154(void) {
-    return data_020aa0c8.mUnk_1c;
+s32 GetCurrentHeap(void) {
+    return gHeaps.mCurrentIndex;
 }
 
-void *operator new(unsigned long a0) {
-    return data_020aa0c8.func_02000edc(a0, 4);
+void *operator new(unsigned long size) {
+    return gHeaps.Alloc(size, 4);
 }
 
-void *operator new[](unsigned long a0) {
-    return data_020aa0c8.func_02000edc(a0, 4);
+void *operator new[](unsigned long size) {
+    return gHeaps.Alloc(size, 4);
 }
 
-void operator delete(void *a0) throw() {
-    data_020aa0c8.func_02000ef8(a0);
+void operator delete(void *block) throw() {
+    gHeaps.Free(block);
 }
 
-void operator delete[](void *a0) throw() {
-    data_020aa0c8.func_02000ef8(a0);
+void operator delete[](void *block) throw() {
+    gHeaps.Free(block);
 }

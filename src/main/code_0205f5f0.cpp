@@ -27,11 +27,11 @@ UnkStruct_020bd4e8 data_020bd4e8;
 void UnkStruct_020bd4e8::func_0205f5f0() {}
 
 void UnkStruct_020bd4e8::func_0205f5f4() {
-    mUnk_00.func_02002150();
+    mUnk_00.Unload();
 }
 
 void UnkStruct_020bd4e8::func_0205f600(s32 a1) {
-    data_020aa2d4->func_v0(this, a1, 0, 0);
+    gBinaryFileLoadManage->Load(this, a1, 0, 0);
 }
 
 struct Unk0205f634 *UnkStruct_020bd4e8::func_0205f634(s32 a1) {

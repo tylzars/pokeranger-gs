@@ -474,31 +474,31 @@ s32 func_0200a6e4(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1) {
 Unk0200a910::Unk0200a910() {}
 
 Unk0200a910::~Unk0200a910() {
-    mUnk_04.func_02002150();
-    mUnk_20.func_02002150();
-    mUnk_3c.func_02002150();
+    mUnk_04.Unload();
+    mUnk_20.Unload();
+    mUnk_3c.Unload();
 }
 
 void Unk0200a910::func_0200a894() {
-    mUnk_04.func_02002150();
-    mUnk_20.func_02002150();
-    mUnk_3c.func_02002150();
+    mUnk_04.Unload();
+    mUnk_20.Unload();
+    mUnk_3c.Unload();
 }
 
 void Unk0200a910::func_0200a8b8(void *a1, s32 a2, u8 *a3) {
-    data_020aa2d4->func_v0(a1, a2, a3, 0);
+    gBinaryFileLoadManage->Load(a1, a2, a3, 0);
 }
 
 void Unk0200a910::func_0200a8e0() {
-    mUnk_04.func_02002150();
+    mUnk_04.Unload();
 }
 
 void Unk0200a910::func_0200a8f0() {
-    mUnk_20.func_02002150();
+    mUnk_20.Unload();
 }
 
 void Unk0200a910::func_0200a900() {
-    mUnk_3c.func_02002150();
+    mUnk_3c.Unload();
 }
 
 void Unk0200a910::func_0200a910(s32 a1, s32 a2, s32 a3) {

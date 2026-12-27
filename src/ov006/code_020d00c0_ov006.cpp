@@ -76,9 +76,9 @@ void CCommuErrorMessageScene::LoadResource() {
     s32 v2;
 
     InitGraphics();
-    CBinaryFileLoadManage *v1 = data_020aa2d4;
-    v2 = (s64) v1->mUnk_08;
-    v1->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
+    CBinaryFileLoadManage *v1 = gBinaryFileLoadManage;
+    v2 = (s64) v1->mIsAsync;
+    v1->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
     mUnk_14.func_0200a894();
     mUnk_14.mUnk_00 = 4;
     mUnk_14.func_0200a8b8(&mUnk_14.mUnk_04, 0xb72, 0);
@@ -95,7 +95,7 @@ void CCommuErrorMessageScene::LoadResource() {
     data_020aa770.func_0200910c(0x1000112);
     data_020b617c.func_02021c8c();
     data_020aa7a0.func_02009db0();
-    v1->func_02002960(v2, "BinaryFileLoadManage.h", 0x18a, "");
+    v1->SetAsync(v2, "BinaryFileLoadManage.h", 0x18a, "");
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
     mUnk_10 = 0;

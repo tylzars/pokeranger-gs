@@ -1,6 +1,6 @@
 #include "ov002/code_020d6408_types.h"
 
-s32 CCsv2BinData::func_v2() {
+s32 CCsv2BinData::OnLoad() {
     mUnk_18 = (struct Unk02022754B *) mUnk_0c;
     return 1;
 }

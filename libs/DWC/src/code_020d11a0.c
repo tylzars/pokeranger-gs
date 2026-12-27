@@ -10,7 +10,7 @@ void InitPlayerData(struct PlayerProfile *a0);
 s32 GetOwnAid(void);
 void SetLinkMacAddress(void *a0, s32 a1);
 s32 QueueCommandCopy(s32 a0, u8 *a1, s32 a2);
-void func_02001124(void *a0);
+void FreeMemory(void *a0);
 
 void ReleasePlayerTable(void) {
     s32 i;
@@ -22,7 +22,7 @@ void ReleasePlayerTable(void) {
         gPlayerTable->mPlayerData[i] = 0;
     }
     if (gPlayerTable != 0) {
-        func_02001124(gPlayerTable);
+        FreeMemory(gPlayerTable);
     }
     gPlayerTable = 0;
 }

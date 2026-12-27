@@ -49,7 +49,7 @@ CDictionaryScene::CDictionaryScene() {
 CDictionaryScene::~CDictionaryScene() {}
 
 void CDictionaryScene::InitGraphics() {
-    data_020aa2d4->func_02002960(0, "DictionaryScene.cpp", 0x48, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "DictionaryScene.cpp", 0x48, __FUNCTION__);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
@@ -311,8 +311,7 @@ void CDictionaryScene::func_ov009_020d0ca8(s32 a1) {
     switch (a1) {
         case 0:
             for (i = 0; i < 0x50; i++) {
-                if (i + 1 <= 0x19 &&
-                    data_020bd32c.func_0205c3a4_inline()->func_0205c3a4_inline9()[i] != 0) {
+                if (i + 1 <= 0x19 && data_020bd32c.func_0205c3a4_inline()->func_0205c3a4_inline9()[i] != 0) {
                     mUnk_23ec[mUnk_252c] = i + 1;
                     mUnk_252c++;
                 }
@@ -320,8 +319,7 @@ void CDictionaryScene::func_ov009_020d0ca8(s32 a1) {
             break;
         case 1:
             for (i = 0; i < 0x50; i++) {
-                if (i + 0x1a <= 0x2d &&
-                    data_020bd32c.func_0205c3a4_inline()->func_0205c3a4_inline9()[i + 0x19] != 0) {
+                if (i + 0x1a <= 0x2d && data_020bd32c.func_0205c3a4_inline()->func_0205c3a4_inline9()[i + 0x19] != 0) {
                     mUnk_23ec[mUnk_252c] = i + 0x1a;
                     mUnk_252c++;
                 }
@@ -329,8 +327,7 @@ void CDictionaryScene::func_ov009_020d0ca8(s32 a1) {
             break;
         case 2:
             for (i = 0; i < 0x50; i++) {
-                if (i + 0x2e <= 0x3d &&
-                    data_020bd32c.func_0205c3a4_inline()->func_0205c3a4_inline9()[i + 0x2d] != 0) {
+                if (i + 0x2e <= 0x3d && data_020bd32c.func_0205c3a4_inline()->func_0205c3a4_inline9()[i + 0x2d] != 0) {
                     mUnk_23ec[mUnk_252c] = i + 0x2e;
                     mUnk_252c++;
                 }
@@ -428,7 +425,7 @@ s32 CDictionaryScene::func_ov009_020d1218() {
             mUnk_20.func_02017c64(0);
             return -2;
     }
-    CPadKey *b = gChapterProgress.func_0200148c();
+    CPadKey *b = gKeyInput.GetPadKey();
     if (b->func_ov016_020d0b0c_inline(2)) {
         a->func_0202208c(0xe7);
         mUnk_20.func_02016c84(0, 0, 1);
@@ -476,7 +473,7 @@ void CDictionaryScene::func_ov009_020d168c() {
         mUnk_25a4 = 1;
         return;
     }
-    if ((u16) (gChapterProgress.func_0200148c()->mUnk_06 & 1) == 0) {
+    if ((u16) (gKeyInput.GetPadKey()->mPressed & 1) == 0) {
         return;
     }
     if (mUnk_20.func_02017a6c(0) != 0) {
@@ -518,8 +515,8 @@ s32 CDictionaryScene::func_ov009_020d1764() {
                     mUnk_25a4 = 4;
                     return -2;
                 default:
-                    v4 = gChapterProgress.func_0200148c();
-                    v5 = v4->mUnk_06;
+                    v4 = gKeyInput.GetPadKey();
+                    v5 = v4->mPressed;
                     if ((u16) (v5 & 2) != 0) {
                         v2->func_0202208c(0xe7);
                         mUnk_20.func_02016c84(0, 0, 1);
@@ -532,7 +529,7 @@ s32 CDictionaryScene::func_ov009_020d1764() {
                         mUnk_25a4 = 2;
                         return -2;
                     }
-                    if ((u16) (v4->mUnk_06 & 0x10) != 0 && mUnk_20.func_02016db0(0, 8) != 0) {
+                    if ((u16) (v4->mPressed & 0x10) != 0 && mUnk_20.func_02016db0(0, 8) != 0) {
                         func_ov009_020d19b0();
                         mUnk_25a4 = 4;
                         return -2;

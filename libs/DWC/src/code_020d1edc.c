@@ -5,7 +5,7 @@
 #include "code_020d5344.h"
 #include "code_020d1f44.h"
 
-struct PlayerExchangeWork *func_020010ec();
+struct PlayerExchangeWork *AllocMemory();
 
 void CreateShareWork(s32 a0) {
     struct PlayerExchangeWork *v1;
@@ -14,7 +14,7 @@ void CreateShareWork(s32 a0) {
         return;
     }
     CreateShareCommandTable(a0);
-    v1 = func_020010ec(0x3d0, 4);
+    v1 = AllocMemory(0x3d0, 4);
     gShareWork = v1;
     MI_CpuFill8(v1, 0, 0x3d0);
     gShareWork->mUnk_20 = 0x32;

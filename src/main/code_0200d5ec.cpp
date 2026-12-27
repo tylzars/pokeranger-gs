@@ -78,7 +78,7 @@ CGameSystem::CGameSystem() {
 
 CGameSystem::~CGameSystem() {}
 
-void CGameSystem::InitSystem(struct Unk020aa0a8 *a1) {
+void CGameSystem::InitSystem(struct GameSystemParams *a1) {
     char v1[64];
     u32 v2;
     s32 v3;
@@ -96,32 +96,32 @@ void CGameSystem::InitSystem(struct Unk020aa0a8 *a1) {
     v3 += (~(u32) func_02022be4 == func_ov000_020d0514((void (*)()) func_0200d5d4, func_02022be4, 0)) * 0x1a47bc;
     v3 += (~(u32) func_02022bfc == func_ov000_020d0460((void (*)()) func_0200d5d4, func_02022bfc, 0)) * 0x244d;
     FS_UnloadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
-    func_0200da64(a1->mUnk_00, a1->mUnk_04, v3);
-    data_020aa0c8.func_02000ff0(0);
+    func_0200da64(a1->mFirstHeapSize, a1->mSecondHeapSize, v3);
+    gHeaps.SetCurrent(0);
     mUnk_97f0 = new CSceneManage();
     EnableDtcm();
     data_020ab4b8 = OS_AllocFromArenaLo((OSArenaId) 4, 0x200, 8);
-    data_020aa0c8.func_02000ff0(0);
+    gHeaps.SetCurrent(0);
     data_020aa7a0.func_0200998c();
-    gEventFlags.func_02001e10();
-    gEventFlags.func_02001e44(func_0200de38);
+    gIrqControl.Init();
+    gIrqControl.SetVBlankHandler(func_0200de38);
     data_020aa7a0.func_02009aa0();
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
     data_020aa7d4->func_0200b9f8(0);
     data_020aa7d4[1].func_0200b9f8(1);
-    gGameData.func_02001d10(1);
+    gTouchInput.Init(1);
     func_02021678(&data_020b6160);
     mUnk_97f8 = 0;
-    mUnk_04.func_02002218();
-    for (v2 = 0; v2 < a1->mUnk_08; v2++) {
-        if (a1->mUnk_0c[v2] != 0) {
-            OS_SPrintf(v1, "%s/%s.acf", a1->mUnk_10, a1->mUnk_0c[v2]);
-            mUnk_04.func_02002254(v2, v1, 0);
+    mUnk_04.Init();
+    for (v2 = 0; v2 < a1->mArchiveCount; v2++) {
+        if (a1->mArchiveNames[v2] != 0) {
+            OS_SPrintf(v1, "%s/%s.acf", a1->mArchiveDir, a1->mArchiveNames[v2]);
+            mUnk_04.OpenArchive(v2, v1, 0);
         }
     }
-    data_020aa2d4->func_02002960(0, "GameSystem.cpp", 0x145, __FUNCTION__);
-    data_020aa0c8.func_02000ff0(0);
+    gBinaryFileLoadManage->SetAsync(0, "GameSystem.cpp", 0x145, __FUNCTION__);
+    gHeaps.SetCurrent(0);
     func_0205bcd4();
     func_0205eb50();
     data_020b617c.func_02021770();
@@ -134,7 +134,7 @@ void CGameSystem::InitSystem(struct Unk020aa0a8 *a1) {
     data_020aa770.func_02009080();
     data_020bd2ac.func_0204efcc(-1);
     func_020227d8()->func_02022848();
-    data_020aa0c8.func_02000ff0(2);
+    gHeaps.SetCurrent(2);
     data_020b61b0.func_02022474();
     data_020b61b0.func_020225d8(0);
     data_020b61b0.func_020225d8(1);
@@ -194,10 +194,10 @@ void CGameSystem::func_0200da64(s32 a1, s32 a2, s32 a3) {
         v6++;
         gRandContext.mValue = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
     }
-    AllocFromArenaHi(0, func_02003234(0x20) << 4, 0x10);
+    AllocFromArenaHi(0, RandomBelow(0x20) << 4, 0x10);
     if (a1 != 0) {
-        data_020aa0c8.func_02000f64(0, AllocFromArenaHi(0, a1, 0x10), a1);
-        func_0200113c(0);
+        gHeaps.CreateHeap(0, AllocFromArenaHi(0, a1, 0x10), a1);
+        SetCurrentHeap(0);
         v7 = 1;
         v8 = a3 != 0;
         v9 = a3 % 0x21f5 == 0;
@@ -211,16 +211,16 @@ void CGameSystem::func_0200da64(s32 a1, s32 a2, s32 a3) {
             } else {
                 v12 = new CHeapP;
             }
-            data_020aa0c8.func_02001038(v7, v12);
+            gHeaps.SetHeap(v7, v12);
             v7++;
         } while (v7 < 4);
     }
     v14 = v1;
     if (v14 != 0) {
-        data_020aa0c8.func_02000f64(1, AllocFromArenaHi(0, v14, 0x10), v1);
+        gHeaps.CreateHeap(1, AllocFromArenaHi(0, v14, 0x10), v1);
     }
     v15 = ((s32) OS_GetArenaLo((OSArenaId) 0) + 0xf) & ~0xf;
-    data_020aa0c8.func_02000f64(2, v15, ((s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf) - v15);
+    gHeaps.CreateHeap(2, v15, ((s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf) - v15);
 }
 
 void CGameSystem::func_0200dc38(CScene *(*a1)(s32), s32 a2) {
@@ -240,14 +240,14 @@ void CGameSystem::func_0200dc70() {
     func_02005f74();
     if (self->mUnk_97f8 == 0) {
         if (self->mUnk_97fc.mUnk_00_0) {
-            gChapterProgress.func_02001474();
-            gGameData.func_02001d64();
+            gKeyInput.Update();
+            gTouchInput.Update();
         } else {
             self->mUnk_97fc.mUnk_00_0 = 1;
         }
         v2 = self->mUnk_97f4;
         if (v2 != -2 && v2 != -1) {
-            gGameData.mUnk_00.func_02001854(-1);
+            gTouchInput.mDirect.Reset(-1);
             self->mUnk_97f0->func_0200e018(self->mUnk_97f4);
             self->mUnk_97f4 = -2;
         }
@@ -264,9 +264,9 @@ void CGameSystem::func_0200dc70() {
     if (self->mUnk_97fc.mUnk_00_1) {
         self->mUnk_97fc.mUnk_00_2 = 1;
     }
-    data_020aa2d4->func_02002e10();
+    gBinaryFileLoadManage->StartLoadThread();
     OS_WaitVBlankIntr();
-    func_02001b34();
+    UpdateTouchPoints();
     data_020b61b0.func_020224d8();
     if (!self->mUnk_97fc.mUnk_00_1) {
         NNS_GfdDoVramTransfer();
@@ -287,13 +287,13 @@ void CGameSystem::func_0200dc70() {
 extern void func_0200de38(void) {
     s32 *v1;
 
-    data_020aa2d4->func_02002ea4();
+    gBinaryFileLoadManage->NopOnVBlank();
     v1 = (s32 *) &data_020ab588.mUnk_97fc;
     if (*v1 << 0x1d >> 0x1f != 0) {
         OS_WakeupThreadDirect(&data_020ab4c8);
         *v1 = *v1 & ~4;
     }
-    (*(struct Unk027e0000 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 |= 1;
+    (*(struct DtcmIrqFlags *) &SDK_AUTOLOAD_DTCM_START).mIrqFlags |= 1;
 }
 
 s32 CGameSystem::func_0200de98() {

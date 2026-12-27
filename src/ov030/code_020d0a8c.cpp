@@ -636,13 +636,13 @@ s32 CSignMemoListState::func_ov030_020d226c(CSignMemoContext *a1) {
     s32 v31;
     s32 v33;
 
-    v1 = gGameData.func_02001d9c();
-    v2 = gChapterProgress.func_0200148c();
+    v1 = gTouchInput.GetTouchPanel();
+    v2 = gKeyInput.GetPadKey();
     v3 = 0;
     v6 = mUnk_1b1f0;
-    if (v1->mUnk_0c != 0 || v1->mUnk_0f != 0) {
-        s16 v8 = v1->mUnk_06;
-        s16 v10 = v1->mUnk_04;
+    if (v1->mPressed != 0 || v1->mRepeat != 0) {
+        s16 v8 = v1->mY;
+        s16 v10 = v1->mX;
         v11 = -1;
         for (u32 i = 0; i < 0xc; i++) {
             if (Contains020d226c(&data_ov030_020d5738[i], v10, v8) == 1) {
@@ -651,7 +651,7 @@ s32 CSignMemoListState::func_ov030_020d226c(CSignMemoContext *a1) {
             }
         }
         if (v11 >= 0) {
-            if (v1->mUnk_0c != 0) {
+            if (v1->mPressed != 0) {
                 mUnk_1b204 = v11;
             } else if (mUnk_1b204 != v11) {
                 v11 = -1;
@@ -714,7 +714,7 @@ s32 CSignMemoListState::func_ov030_020d226c(CSignMemoContext *a1) {
                 } else {
                     v25 = v20 << 0xc;
                     v26 = (0x40000000 / (s64) v25);
-                    v27 = (v1->mUnk_06 << 0xc) - 0xa000 - mUnk_1adb0[2].mUnk_8c.mUnk_04.mUnk_04;
+                    v27 = (v1->mY << 0xc) - 0xa000 - mUnk_1adb0[2].mUnk_8c.mUnk_04.mUnk_04;
                     if (v27 < 0) {
                         v28 = -v27;
                     } else {
@@ -730,7 +730,7 @@ s32 CSignMemoListState::func_ov030_020d226c(CSignMemoContext *a1) {
                 }
             }
         }
-    } else if (v1->mUnk_0e != 0) {
+    } else if (v1->mReleased != 0) {
         mUnk_1b204 = v3 - 1;
         if (mUnk_1b200 != 0) {
             mUnk_1adb0[0].mUnk_04.func_0200b888(1, 0x1000, v3);
@@ -738,7 +738,7 @@ s32 CSignMemoListState::func_ov030_020d226c(CSignMemoContext *a1) {
         }
     }
     if (mUnk_1b1f0 == v6) {
-        v29 = v2->mUnk_06;
+        v29 = v2->mPressed;
         if ((u16) (v29 & 1) != 0) {
             if (Press020d226c(a1) == 1) {
                 v3 = 1;
@@ -746,14 +746,14 @@ s32 CSignMemoListState::func_ov030_020d226c(CSignMemoContext *a1) {
         } else if ((u16) (v29 & 2) != 0) {
             v3 = -1;
         } else {
-            v30 = v2->mUnk_0a;
+            v30 = v2->mRepeat;
             if ((u16) (v30 & 0x80) != 0) {
                 func_ov030_020d27dc(2, 1, 4, 8);
             } else if ((u16) (v30 & 0x40) != 0) {
                 func_ov030_020d27dc(2, -1, 4, 8);
             }
             if (mUnk_1b1f0 == v6) {
-                v31 = v2->mUnk_0a;
+                v31 = v2->mRepeat;
                 if ((u16) (v31 & 0x20) != 0) {
                     func_ov030_020d27dc(1, -1, 4, 8);
                 } else if ((u16) (v31 & 0x10) != 0) {

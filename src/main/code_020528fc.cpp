@@ -202,7 +202,7 @@ s32 CPokemonSkillScriptManage::func_02052b14() {
             if (v3 == 0) {
                 return 0;
             }
-            v4->mUnk_04.func_02002150();
+            v4->mUnk_04.Unload();
         }
         if (mUnk_04 != 0) {
             delete[] mUnk_04;
@@ -222,9 +222,9 @@ s32 CPokemonSkillScriptManage::func_02052bbc(s32 a1, s32 a2) {
         if (!Idle_i(&items[a1])) {
             return 0;
         }
-        items[a1].mUnk_04.func_02002150();
+        items[a1].mUnk_04.Unload();
     }
-    data_020aa2d4->func_v0(&mUnk_04[a1].mUnk_04, a2, 0, 0);
+    gBinaryFileLoadManage->Load(&mUnk_04[a1].mUnk_04, a2, 0, 0);
     return 0;
 }
 
@@ -246,7 +246,7 @@ s32 CPokemonSkillScriptManage::func_02052c50() {
             if (v2 == 0) {
                 return 0;
             }
-            v3->mUnk_04.func_02002150();
+            v3->mUnk_04.Unload();
         }
     }
     return 1;
@@ -1850,8 +1850,7 @@ CActorEffectPokemonSkill *func_02056300(CPokemonSkill *a0, struct UnkS32x3 *a1) 
                             }
                             sp0.mUnk_04 = v11;
                             v12 = a1->mUnk_08 + sp8.mUnk_08;
-                            if (sp0.mUnk_00 <= v12 && v11 <= v12 &&
-                                sp0.func_020031ac() <= FX_Mul(v12, v12)) {
+                            if (sp0.mUnk_00 <= v12 && v11 <= v12 && sp0.LengthSquared() <= FX_Mul(v12, v12)) {
                                 return v3;
                             }
                         }
@@ -1988,8 +1987,8 @@ CCapturePokemonSkill::~CCapturePokemonSkill() {}
 void UnkStruct_020bd2c4::func_02056734() {}
 
 void UnkStruct_020bd2c4::func_02056738() {
-    data_020aa2d4->func_v0(&mUnk_00, 0x19f3, 0, 0);
-    data_020aa2d4->func_v0(&mUnk_38, 0x19f2, 0, 0);
+    gBinaryFileLoadManage->Load(&mUnk_00, 0x19f3, 0, 0);
+    gBinaryFileLoadManage->Load(&mUnk_38, 0x19f2, 0, 0);
 }
 
 void *UnkStruct_020bd2c4::func_020567a0(s32 a1, s32 a2) {
@@ -2004,15 +2003,15 @@ struct Unk02055da8C *UnkStruct_020bd2c4::func_020567c0(s32 a1) {
 }
 
 void UnkStruct_020bd2c4::func_020567d0() {
-    data_020aa2d4->func_v0(&mUnk_1c, 0x19f4, 0, 0);
+    gBinaryFileLoadManage->Load(&mUnk_1c, 0x19f4, 0, 0);
 }
 
 void UnkStruct_020bd2c4::func_02056808() {
-    mUnk_1c.func_02002150();
+    mUnk_1c.Unload();
 }
 
 void UnkStruct_020bd2c4::func_02056818() {
-    data_020aa2d4->func_v0(&mUnk_1c, 0x19f5, 0, 0);
+    gBinaryFileLoadManage->Load(&mUnk_1c, 0x19f5, 0, 0);
 }
 
 UnkStruct_020bd2c4::~UnkStruct_020bd2c4() {}

@@ -1,7 +1,7 @@
 #include "main/code_02000b98.h"
 
-s32 NitroStartUp(s32 a0) {
-    return a0;
+s32 NitroStartUp(s32 argument) {
+    return argument;
 }
 
 const void *OSi_ReferSymbol(const void *symbol) {

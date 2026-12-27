@@ -35,18 +35,18 @@ void UnkStruct_020d3894::func_ov002_020d3a54(struct Unk020031ac a1) {
     v4 = a1.mUnk_04;
     if (v2 < v3) {
         if (mUnk_5c != 0) {
-            v3 += func_02003234((mUnk_60 << 1) + 1) << 0xc;
+            v3 += RandomBelow((mUnk_60 << 1) + 1) << 0xc;
         }
     } else {
         v3 = v1 + mUnk_4c.mUnk_08 - 0x80000;
         if (v2 > v3) {
             if (mUnk_5c != 0) {
-                v3 -= func_02003234((mUnk_60 << 1) + 1) << 0xc;
+                v3 -= RandomBelow((mUnk_60 << 1) + 1) << 0xc;
             }
         } else {
             v3 = v2;
             if (mUnk_5c != 0) {
-                v3 += func_02003234((mUnk_60 << 1) + 1) - mUnk_60 << 0xc;
+                v3 += RandomBelow((mUnk_60 << 1) + 1) - mUnk_60 << 0xc;
             }
         }
     }
@@ -55,18 +55,18 @@ void UnkStruct_020d3894::func_ov002_020d3a54(struct Unk020031ac a1) {
     v8 = v6 + 0x60000;
     if (v7 < v8) {
         if (mUnk_5c != 0) {
-            v8 += func_02003234((mUnk_60 << 1) + 1) << 0xc;
+            v8 += RandomBelow((mUnk_60 << 1) + 1) << 0xc;
         }
     } else {
         v8 = v6 + mUnk_4c.mUnk_0c - 0x60000;
         if (v7 > v8) {
             if (mUnk_5c != 0) {
-                v8 -= func_02003234((mUnk_60 << 1) + 1) << 0xc;
+                v8 -= RandomBelow((mUnk_60 << 1) + 1) << 0xc;
             }
         } else {
             v8 = v7;
             if (mUnk_5c != 0) {
-                v8 += func_02003234((mUnk_60 << 1) + 1) - mUnk_60 << 0xc;
+                v8 += RandomBelow((mUnk_60 << 1) + 1) - mUnk_60 << 0xc;
             }
         }
     }
@@ -119,7 +119,7 @@ s32 CFieldTargetLineHandle::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
 
 s32 CFieldTargetLineHandle::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
     mUnk_a8 = 0;
-    func_ov002_020dabcc(& a1->mUnk_1df8, 3, this);
+    func_ov002_020dabcc(&a1->mUnk_1df8, 3, this);
     return 1;
 }
 
@@ -155,9 +155,9 @@ void CFieldTargetLineHandle::func_ov002_020d3d10() {
         }
     }
     Unk020031ac diff;
-    diff.mUnk_00 = func_02003228(line->mUnk_0c - line->mUnk_04);
-    diff.mUnk_04 = func_02003228(line->mUnk_10 - line->mUnk_08);
-    s32 distance = FX_Sqrt(diff.func_020031ac());
+    diff.mUnk_00 = AbsValue(line->mUnk_0c - line->mUnk_04);
+    diff.mUnk_04 = AbsValue(line->mUnk_10 - line->mUnk_08);
+    s32 distance = FX_Sqrt(diff.LengthSquared());
     line->mUnk_1c = (s32) (((s64) distance << 0xc) / 0x10000) >> 0xc;
     if (line->mUnk_1c >= 0x10) {
         line->mUnk_1c = 0x10;

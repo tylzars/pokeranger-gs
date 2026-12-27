@@ -12,11 +12,11 @@ void UnkStruct_020b7c78::func_02041f08() {
 }
 
 void UnkStruct_020b7c78::func_02041f14(s32 a1) {
-    data_020aa2d4->func_v0(&mUnk_04, 0x1abe, 0, 0);
+    gBinaryFileLoadManage->Load(&mUnk_04, 0x1abe, 0, 0);
 }
 
 void UnkStruct_020b7c78::func_02041f4c() {
-    mUnk_04.func_02002150();
+    mUnk_04.Unload();
 }
 
 struct Unkov003_020f26f4B *UnkStruct_020b7c78::func_02041f5c(s32 a1) {

@@ -57,8 +57,8 @@ CSubMap001Scene::~CSubMap001Scene() {}
 void CSubMap001Scene::InitGraphics() {
     s32 v1;
 
-    v1 = func_020aa2d4_inline()->mUnk_08;
-    data_020aa2d4->func_02002960(0, "SubMap001Scene.cpp", 0x4a, __FUNCTION__);
+    v1 = func_020aa2d4_inline()->mIsAsync;
+    gBinaryFileLoadManage->SetAsync(0, "SubMap001Scene.cpp", 0x4a, __FUNCTION__);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
@@ -115,7 +115,7 @@ void CSubMap001Scene::InitGraphics() {
     }
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    data_020aa2d4->func_02002960(v1, "SubMap001Scene.cpp", 0xae, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(v1, "SubMap001Scene.cpp", 0xae, __FUNCTION__);
 }
 
 void CSubMap001Scene::LoadResource() {
@@ -316,7 +316,7 @@ s32 CSubMap001Scene::func_v2() {
             mUnk_10 = 5;
             return -2;
         }
-        if ((u16) (gChapterProgress.func_0200148c()->mUnk_06 & 2) != 0) {
+        if ((u16) (gKeyInput.GetPadKey()->mPressed & 2) != 0) {
             v1->func_0202208c(0xe7);
             mUnk_14.func_02016c84(0, 0x18, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);

@@ -377,7 +377,7 @@ void UnkStruct_020139a0::func_020139d8(Unk020031ac *a1, s32 a2) {
     mUnk_10 = mUnk_04.mUnk_04;
     mUnk_14.mUnk_00 = a1->mUnk_00;
     mUnk_14.mUnk_04 = a1->mUnk_04;
-    v2 = ((((s64) func_02003108(mUnk_14.mUnk_00 - mUnk_0c, mUnk_14.mUnk_04 - mUnk_10) << 0xc) / a2));
+    v2 = ((((s64) ComputeApproxLength(mUnk_14.mUnk_00 - mUnk_0c, mUnk_14.mUnk_04 - mUnk_10) << 0xc) / a2));
     if (v2 >= 0x1000) {
         mUnk_38 = v2 >> 0xc;
         mUnk_3c = 0;

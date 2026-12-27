@@ -143,7 +143,7 @@ void CSignMemoInputState::func_v6(CSignMemoContext *a1) {
             mUnk_04 = mUnk_c8c == 1 ? 2 : 3;
             return;
         case 2:
-            if ((gGameData.func_02001d9c())->mUnk_0c != 0) {
+            if ((gTouchInput.GetTouchPanel())->mPressed != 0) {
                 data_020b4da4.func_0201cec8();
                 mUnk_c8c = 0;
                 mUnk_04 = 3;
@@ -289,11 +289,11 @@ s32 CSignMemoInputState::func_v9() {
     v1 = 0;
     v2 = mUnk_10.func_02012dd0(1);
     if (v2->mUnk_04_0 != 0) {
-        v3 = gGameData.func_02001d9c();
-        v4 = gChapterProgress.func_0200148c();
-        if (v3->mUnk_0c != 0) {
-            v6 = (s16) v3->mUnk_06;
-            if ((s16) v3->mUnk_04 >= 0xe6 && (s16) v3->mUnk_04 < 0xfe && v6 >= 2 && v6 < 0x1a) {
+        v3 = gTouchInput.GetTouchPanel();
+        v4 = gKeyInput.GetPadKey();
+        if (v3->mPressed != 0) {
+            v6 = (s16) v3->mY;
+            if ((s16) v3->mX >= 0xe6 && (s16) v3->mX < 0xfe && v6 >= 2 && v6 < 0x1a) {
                 v7 = 1;
             } else {
                 v7 = 0;
@@ -302,7 +302,7 @@ s32 CSignMemoInputState::func_v9() {
                 v2->func_v5(2, 0);
                 v1 = -1;
             }
-        } else if ((u16) (v4->mUnk_06 & 2) != 0) {
+        } else if ((u16) (v4->mPressed & 2) != 0) {
             v2->func_v5(2, v1);
             v1 = -1;
         }

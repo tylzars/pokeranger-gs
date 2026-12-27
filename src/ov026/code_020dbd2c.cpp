@@ -93,7 +93,7 @@ void CMultiPlayQuestSelectLeaderScene::func_v29() {
     v1 = a0->mUnk_2398->func_02009200(0x10000f4);
     a0->mUnk_2418 = v1;
     v2 = v1 << 2;
-    a0->mUnk_2414 = (s32 *) func_020010ec(v2, 4);
+    a0->mUnk_2414 = (s32 *) AllocMemory(v2, 4);
     MIi_CpuClearFast(0, a0->mUnk_2414, v2);
     a0->func_ov026_020dc144();
     a0->mUnk_10.func_02017b80(7, a0->mUnk_241c, 0x100, 0x10, 0x28, 0xd0, 0x70, 7, 9, 8, 6, 3);

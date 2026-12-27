@@ -244,7 +244,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
                                 v20 = v11->func_02056c70();
                                 set_xy_b4f4(&sp10, mUnk_f8.mUnk_1d4.mUnk_00, mUnk_f8.mUnk_1d4.mUnk_04);
                                 sp10.mUnk_08 = mUnk_f8.mUnk_1d4.mUnk_08 + v20;
-                                if (func_02003be4(&sp1c, &sp10) != 0) {
+                                if (DoesCircleOverlapSegment(&sp1c, &sp10) != 0) {
                                     mUnk_14 = 0x1e;
                                     return dec_b4f4(this);
                                 }

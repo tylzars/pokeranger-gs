@@ -7,14 +7,14 @@ s32 GetSessionOpenDataCopySize(void) {
     return 0x20;
 }
 
-struct AidSyncWork *func_020010ec();
+struct AidSyncWork *AllocMemory();
 
 void CreateSyncWork(s32 a0) {
     struct AidSyncWork *v1;
     s32 v2;
 
     if (!gSyncWork) {
-        v1 = func_020010ec(0x253, 4);
+        v1 = AllocMemory(0x253, 4);
         gSyncWork = v1;
         MI_CpuFill8(v1, 0, 0x253);
     }

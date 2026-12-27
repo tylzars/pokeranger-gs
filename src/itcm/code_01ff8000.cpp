@@ -10,68 +10,70 @@
 #include "main/code_0200d218.h"
 #include "dma_copy_fill_wait.h"
 
-CDLChainProcessor data_020ab450;
+CDLChainProcessor gDLChainProcessor;
 
-void func_01ff8000(struct Unk0200cdd8 *a0, s32 a1, s32 a2, s32 a3) {
-    if (a3 != 0) {
-        MI_SendGXCommandAsyncFast(3, a0->mUnk_14 + a2, a0->mUnk_1c - (a2 << 2), (void (*)(u32)) func_01ff8050, a1);
+void SendDisplayList(struct Unk0200cdd8 *list, s32 callbackArg, s32 offset, s32 useFast) {
+    if (useFast != 0) {
+        MI_SendGXCommandAsyncFast(3, list->mUnk_14 + offset, list->mUnk_1c - (offset << 2),
+                                  (void (*)(u32)) NotifyDisplayListSent, callbackArg);
         return;
     }
-    MI_SendGXCommandAsync(3, (s32) a0->mUnk_14, a0->mUnk_1c - (a2 << 2), (s32(*)()) func_01ff8050, a1);
+    MI_SendGXCommandAsync(3, (s32) list->mUnk_14, list->mUnk_1c - (offset << 2), (s32(*)()) NotifyDisplayListSent,
+                          callbackArg);
 }
 
-void func_01ff8050(s32 (***a0)(...)) {
-    if (!a0) {
+void NotifyDisplayListSent(s32 (***listener)(...)) {
+    if (!listener) {
         return;
     }
-    (*(*a0))(a0);
+    (*(*listener))(listener);
 }
 
-void CDLChainProcessor::func_01ff806c(s32 a1) {
-    struct Unk01ff806c *v2;
-    struct Unk0200cdd8 *v3;
-    struct Unk01ff806cB *v4;
+void CDLChainProcessor::SendCurrentList(s32 async) {
+    struct DLChainEntry *entry;
+    struct Unk0200cdd8 *list;
+    struct DLChainCallback *callback;
 
-    v2 = mUnk_14;
-    if (v2 == 0 || v2->mUnk_00 == 0) {
+    entry = mUnk_14;
+    if (entry == NULL || entry->mKind == 0) {
         return;
     }
-    if (v2->mUnk_00 != 1) {
+    if (entry->mKind != 1) {
         return;
     }
-    v3 = v2->mUnk_04;
-    if (v3 == 0) {
+    list = entry->mList;
+    if (list == NULL) {
         return;
     }
-    v4 = mUnk_20;
-    if (v4 != 0) {
-        v4->mUnk_00[0](v4, v2->mUnk_0c);
+    callback = mUnk_20;
+    if (callback != NULL) {
+        callback->mFuncs[0](callback, entry->mCallbackArg);
     }
-    if (a1 != 0) {
-        func_01ff8000(v3, (s32) this, mUnk_1c, 1);
+    if (async != 0) {
+        SendDisplayList(list, (s32) this, mUnk_1c, 1);
         return;
     }
-    v3->func_0200ce0c(0);
+    list->func_0200ce0c(0);
 }
 
-void CDLChainProcessor::func_01ff80ec() {
-    s32 v1;
-    s32 v2;
+void CDLChainProcessor::AdvanceChain() {
+    s32 count;
+    s32 remaining;
 
-    v1 = mUnk_10;
-    if (v1 == 0) {
+    count = mUnk_10;
+    if (count == 0) {
         return;
     }
-    v2 = v1 - 1;
-    mUnk_10 = v2;
-    if (v2 == 0) {
+    remaining = count - 1;
+    mUnk_10 = remaining;
+    if (remaining == 0) {
         mUnk_18 = 0;
         return;
     }
     mUnk_14 = mUnk_14 + 1;
-    func_01ff806c(1);
+    SendCurrentList(1);
 }
 
 void CDLChainProcessor::func_v0() {
-    func_01ff80ec();
+    AdvanceChain();
 }

@@ -236,7 +236,7 @@ s32 func_ov003_021034c8(UnkS32x7 *a0, s32 a1) {
     }
     struct Vec3 b0 = *data_ov003_02122cd8[0].mUnk_104;
     struct Vec3 b1 = v1->mUnk_1dc;
-    return func_02003108(b0.x - b1.x, b0.z - b1.z) >> 0xc;
+    return ComputeApproxLength(b0.x - b1.x, b0.z - b1.z) >> 0xc;
 }
 
 s32 func_ov003_02103538(s32 *a0) {

@@ -1,6 +1,6 @@
 #include "code_020d1f44.h"
 
-void func_02001124(void *a0);
+void FreeMemory(void *a0);
 s32 QueueParentCommand(s32 a0, u8 *a1, s32 a2);
 s32 IsLinkActive(void);
 void CreateShareWork(s32 a0);
@@ -82,7 +82,7 @@ void func_ov027_020d20d8(s32 a0) {
 
 void EndShare(void) {
     if (gShareWork != 0) {
-        func_02001124(gShareWork);
+        FreeMemory(gShareWork);
     }
     gShareWork = 0;
     EndSession();

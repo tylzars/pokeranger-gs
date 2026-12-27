@@ -182,7 +182,7 @@ void CEnvEffectEncounter::func_v7(void *a1) {
         mUnk_f0 = 8;
         mUnk_f4 = 3;
     }
-    mUnk_104 = (struct Unk0202b684Y *) func_020010ec(mUnk_f0 * 0x358, 4);
+    mUnk_104 = (struct Unk0202b684Y *) AllocMemory(mUnk_f0 * 0x358, 4);
     v7 = mUnk_104;
     for (v6 = 0; v6 < mUnk_f0; v7++, v6++) {
         v7->mUnk_00 = 0;
@@ -353,8 +353,8 @@ void CEnvEffectEncounter::func_v3(IDrawableListener *a1) {
                             v12 = v5->mUnk_4c;
                             v13 = v5->mUnk_1c + (v5->mUnk_2c >> 0xc);
                             G3_Translate((v5->mUnk_28 >> 0xc) + v5->mUnk_18, v13, v3);
-                            G3_Translate(-(FX_Mul(v9, v10) >> 0xc),
-                                         -((s32) (((s64) v11 * v12 + 0x800) >> 12) >> 0xc), 0);
+                            G3_Translate(-(FX_Mul(v9, v10) >> 0xc), -((s32) (((s64) v11 * v12 + 0x800) >> 12) >> 0xc),
+                                         0);
                             v14 = v5->mUnk_4c;
                             G3_Scale(v5->mUnk_48, v14, 0x1000);
                             MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);

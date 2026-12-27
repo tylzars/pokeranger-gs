@@ -152,8 +152,8 @@ s32 CCommuFieldUpperNormal::func_v5() {
             mUnk_30c = -1;
             mUnk_310 = -1;
             DC_StoreAll();
-            s32 a = data_020aa0c8.mUnk_1c;
-            data_020aa0c8.func_02000ff0(1);
+            s32 a = gHeaps.mCurrentIndex;
+            gHeaps.SetCurrent(1);
             if (!mUnk_29c) {
                 mUnk_29c = new UnkStruct_02016094();
             }
@@ -162,25 +162,25 @@ s32 CCommuFieldUpperNormal::func_v5() {
                 mUnk_16c = 0;
             }
             mUnk_16c = new UnkStruct_0204e5d0;
-            data_020aa0c8.func_02000ff0(a);
+            gHeaps.SetCurrent(a);
         }
         case 1: {
-            s32 a = data_020aa0c8.mUnk_1c;
-            data_020aa0c8.func_02000ff0(1);
+            s32 a = gHeaps.mCurrentIndex;
+            gHeaps.SetCurrent(1);
             mUnk_128[4] = (s32) data_020aa770.func_0200910c(0x1000112);
             mUnk_304 = 2;
-            data_020aa0c8.func_02000ff0(a);
+            gHeaps.SetCurrent(a);
         }
         case 2: {
             if (((Unk02009064 *) mUnk_128[4])->func_0200937c() == 0) {
                 break;
             }
             mUnk_304 = 3;
-            s32 a = data_020aa0c8.mUnk_1c;
-            data_020aa0c8.func_02000ff0(1);
+            s32 a = gHeaps.mCurrentIndex;
+            gHeaps.SetCurrent(1);
             mUnk_29c->func_0201620c(1, 0);
             mUnk_29c->func_02018354(1, 0x1357, 0x3800, 0x1c00, 7, 0, 0);
-            data_020aa0c8.func_02000ff0(a);
+            gHeaps.SetCurrent(a);
             g = new UnkStruct_0200ab40;
             mUnk_180 = g;
             func_0200b0dc(&mUnk_180->mUnk_1c, 0xac8);
@@ -189,8 +189,8 @@ s32 CCommuFieldUpperNormal::func_v5() {
             if (mUnk_29c->func_0201849c() == 0) {
                 break;
             }
-            s32 a = data_020aa0c8.mUnk_1c;
-            data_020aa0c8.func_02000ff0(1);
+            s32 a = gHeaps.mCurrentIndex;
+            gHeaps.SetCurrent(1);
             mUnk_16c->func_0204e5d8(mUnk_29c, mUnk_04);
             mUnk_304 = 4;
             if (mUnk_2f8) {
@@ -199,7 +199,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
             }
             mUnk_2f8 = new CCommuFieldUpperMap();
             mUnk_2f8->func_v5(99, 35, 160, 144);
-            data_020aa0c8.func_02000ff0(a);
+            gHeaps.SetCurrent(a);
         }
         case 4: {
             if (mUnk_2f8 && mUnk_2f8->func_v3(1, 2, 8) == 0) {
@@ -216,8 +216,8 @@ s32 CCommuFieldUpperNormal::func_v5() {
                 delete mUnk_180;
                 mUnk_180 = 0;
             }
-            s32 a = data_020aa0c8.mUnk_1c;
-            data_020aa0c8.func_02000ff0(1);
+            s32 a = gHeaps.mCurrentIndex;
+            gHeaps.SetCurrent(1);
             s32 i;
             CMenu *c = mUnk_29c->mUnk_27c[1].mUnk_fe0;
             mUnk_08 = (CMenuButton *) c->func_0201a5f8(55);
@@ -259,12 +259,12 @@ s32 CCommuFieldUpperNormal::func_v5() {
             }
             func_0204dbd0();
             mUnk_304 = 501;
-            data_020aa0c8.func_02000ff0(a);
+            gHeaps.SetCurrent(a);
         }
         case 501: {
             s32 i;
-            s32 a = data_020aa0c8.mUnk_1c;
-            data_020aa0c8.func_02000ff0(1);
+            s32 a = gHeaps.mCurrentIndex;
+            gHeaps.SetCurrent(1);
             if (func_0204dc60()) {
                 f = mUnk_04;
                 for (i = 0; i < 4; i++) {
@@ -274,31 +274,31 @@ s32 CCommuFieldUpperNormal::func_v5() {
                 }
                 mUnk_304 = 511;
             }
-            data_020aa0c8.func_02000ff0(a);
+            gHeaps.SetCurrent(a);
             break;
         }
         case 511: {
-            s32 a = data_020aa0c8.mUnk_1c;
-            data_020aa0c8.func_02000ff0(1);
+            s32 a = gHeaps.mCurrentIndex;
+            gHeaps.SetCurrent(1);
             if (func_0204da44()) {
                 func_v11();
                 mUnk_304 = 6;
                 func_0204dfac();
                 func_0204d550();
             }
-            data_020aa0c8.func_02000ff0(a);
+            gHeaps.SetCurrent(a);
             break;
         }
         case 5: {
-            s32 a = data_020aa0c8.mUnk_1c;
-            data_020aa0c8.func_02000ff0(1);
+            s32 a = gHeaps.mCurrentIndex;
+            gHeaps.SetCurrent(1);
             if (mUnk_2f8->func_v9() == 0) {
                 break;
             }
             Unk020031ac *pos = data_ov002_021260e0->func_v11(-1)->func_v11();
             func_v12(pos->mUnk_00 >> 15, pos->mUnk_04 >> 15);
             mUnk_304 = 6;
-            data_020aa0c8.func_02000ff0(a);
+            gHeaps.SetCurrent(a);
         }
         case 6:
             return 1;
@@ -339,10 +339,10 @@ s32 CCommuFieldUpperNormal::func_v7() {
     v2 = v1->mUnk_216 << 0xc;
     v4 = func_0204df20();
     func_0204df14((v2 >> 0xc) / v4, (v3 >> 0xc) / v4, v4);
-    v5 = data_020aa0c8.mUnk_1c;
-    data_020aa0c8.func_02000ff0(1);
+    v5 = gHeaps.mCurrentIndex;
+    gHeaps.SetCurrent(1);
     mUnk_29c->func_02017f4c(0x1000);
-    data_020aa0c8.func_02000ff0(v5);
+    gHeaps.SetCurrent(v5);
     if (mUnk_2f8 != 0) {
         func_020411ac();
     }
@@ -353,10 +353,10 @@ s32 CCommuFieldUpperNormal::func_v7() {
         mUnk_16c->func_0204e620();
     }
     func_0204da00();
-    v5 = data_020aa0c8.mUnk_1c;
-    data_020aa0c8.func_02000ff0(1);
+    v5 = gHeaps.mCurrentIndex;
+    gHeaps.SetCurrent(1);
     func_0204cf2c();
-    data_020aa0c8.func_02000ff0(v5);
+    gHeaps.SetCurrent(v5);
     return -2;
 }
 
@@ -364,10 +364,10 @@ void CCommuFieldUpperNormal::func_v8() {
     s32 v1;
     CCommuFieldUpperMap *v2;
 
-    v1 = data_020aa0c8.mUnk_1c;
-    data_020aa0c8.func_02000ff0(1);
+    v1 = gHeaps.mCurrentIndex;
+    gHeaps.SetCurrent(1);
     mUnk_29c->func_020182e8();
-    data_020aa0c8.func_02000ff0(v1);
+    gHeaps.SetCurrent(v1);
     v2 = mUnk_2f8;
     if (!v2) {
         return;

@@ -3,25 +3,27 @@
 #include "unk_plain_types.h"
 #include "types.h"
 
-struct Unk02003040B;
-struct Unk02003040B;
+struct AcfHeader;
+struct AcfHeader;
 struct Unk020031ac;
 struct Vec3;
 
-extern const s32 data_02096714[];
+extern const s32 gShuffledBytes[];
 
-void *func_02003060(struct Unk02003040B **a0, s32 a1);
-s32 func_02003094(struct Unk02003040B **a0, s32 a1);
-s32 func_020030c4(struct Unk02003040B **a0, s32 a1);
-s32 func_02003108(s32 a0, s32 a1);
-s32 func_0200316c(struct Unk020031ac *a0, struct Unk020031ac *a1);
-s32 func_020031e4(struct Unk020031ac *a0);
-s32 func_02003228(s32 a0);
-s32 func_02003234(s32 a0);
-s32 func_0200326c(s32 a0);
-s32 func_0200327c(Vec3 *a0, struct UnkS32x4 *a1, struct Unk020031ac *a2, struct UnkS32x4 *a3);
-s32 func_020034b0(struct UnkS32x3 *a0, struct UnkS32x4 *a1, struct Unk020031ac *a2, struct Unk020031ac *a3);
-s32 func_02003670(Vec3 *a0, struct UnkS32x4 *a1, struct Unk020031ac *a2, struct UnkS32x4 *a3);
-s32 func_02003880(struct UnkS32x4 *a0, struct UnkS32x4 *a1);
-void func_02003a90(struct Unk020031ac *a0, struct UnkS32x4 *a1, struct Vec3 *a2);
-s32 func_02003be4(void *a0, struct UnkS32x3 *a1);
+void *GetAcfFileData(struct AcfHeader **acf, s32 index);
+s32 GetAcfFileSize(struct AcfHeader **acf, s32 index);
+s32 GetAcfFileCompression(struct AcfHeader **acf, s32 index);
+s32 ComputeApproxLength(s32 x, s32 y);
+s32 DotVectors(struct Unk020031ac *first, struct Unk020031ac *second);
+s32 NormalizeVector(struct Unk020031ac *vector);
+s32 AbsValue(s32 value);
+s32 RandomBelow(s32 bound);
+s32 LookupShuffledByte(s32 index);
+s32 CollideCircleRect(Vec3 *circle, struct UnkS32x4 *rect, struct Unk020031ac *outPosition, struct UnkS32x4 *outNormal);
+s32 CollideCircleEllipse(struct UnkS32x3 *circle, struct UnkS32x4 *rect, struct Unk020031ac *outPosition,
+                         struct Unk020031ac *outNormal);
+s32 CollideCircleCapsule(Vec3 *circle, struct UnkS32x4 *rect, struct Unk020031ac *outPosition,
+                         struct UnkS32x4 *outNormal);
+s32 DoRectsOverlap(struct UnkS32x4 *rectA, struct UnkS32x4 *rectB);
+void ComputeNearestPointOnSegment(struct Unk020031ac *outPoint, struct UnkS32x4 *segment, struct Vec3 *point);
+s32 DoesCircleOverlapSegment(void *segment, struct UnkS32x3 *circle);

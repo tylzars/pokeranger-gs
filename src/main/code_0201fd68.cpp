@@ -71,10 +71,10 @@ void UnkStruct_0201fa34::func_0201fd68() {
     if (mUnk_3470 == 0) {
         return;
     }
-    v1 = gGameData.func_02001d9c();
+    v1 = gTouchInput.GetTouchPanel();
     mUnk_3468 = 0;
     mUnk_346c = 0;
-    if (v1->mUnk_0c != 0 && mUnk_3470 == 1) {
+    if (v1->mPressed != 0 && mUnk_3470 == 1) {
         if (mUnk_3540 == 0) {
             mUnk_34fc.mUnk_00->func_v6();
             mUnk_350c.mUnk_00->func_v6();
@@ -92,26 +92,26 @@ void UnkStruct_0201fa34::func_0201fd68() {
         mUnk_3484 = 0;
         data_020b6d20.func_0203eac0();
         mUnk_1148.mCount = 0;
-        data_020b6d20.func_0203eb9c(v1->mUnk_04 << 12, v1->mUnk_06 << 12);
-        func_0201fd68_inline(&mUnk_1148, v1->mUnk_04, v1->mUnk_06);
-        mUnk_34fc.mUnk_00->func_v9(v1->mUnk_04 << 12, v1->mUnk_06 << 12);
-        mUnk_350c.mUnk_00->func_v9(v1->mUnk_04 << 12, v1->mUnk_06 << 12);
-        mUnk_351c.mUnk_00->func_v9(v1->mUnk_04 << 12, v1->mUnk_06 << 12);
-        mUnk_3488 = v1->mUnk_04;
-        mUnk_348a = v1->mUnk_06;
-        mUnk_353c = v1->mUnk_04;
-        mUnk_353e = v1->mUnk_06;
-        mUnk_3494 = v1->mUnk_04;
-        mUnk_3498 = v1->mUnk_06;
-        mUnk_349c = v1->mUnk_04;
-        mUnk_34a0 = v1->mUnk_06;
+        data_020b6d20.func_0203eb9c(v1->mX << 12, v1->mY << 12);
+        func_0201fd68_inline(&mUnk_1148, v1->mX, v1->mY);
+        mUnk_34fc.mUnk_00->func_v9(v1->mX << 12, v1->mY << 12);
+        mUnk_350c.mUnk_00->func_v9(v1->mX << 12, v1->mY << 12);
+        mUnk_351c.mUnk_00->func_v9(v1->mX << 12, v1->mY << 12);
+        mUnk_3488 = v1->mX;
+        mUnk_348a = v1->mY;
+        mUnk_353c = v1->mX;
+        mUnk_353e = v1->mY;
+        mUnk_3494 = v1->mX;
+        mUnk_3498 = v1->mY;
+        mUnk_349c = v1->mX;
+        mUnk_34a0 = v1->mY;
         mUnk_348c = -1;
         mUnk_3490 = -1;
-    } else if (v1->mUnk_0d != 0 && mUnk_3484 == 0 && mUnk_3544 != 0) {
+    } else if (v1->mDown != 0 && mUnk_3484 == 0 && mUnk_3544 != 0) {
         if (!func_0201fd68_inline2(&mUnk_1148)) {
             if (mUnk_3534 == 1) {
-                s16 v4 = mUnk_353c - v1->mUnk_04;
-                s16 v5 = mUnk_353e - v1->mUnk_06;
+                s16 v4 = mUnk_353c - v1->mX;
+                s16 v5 = mUnk_353e - v1->mY;
                 if (v4 < 8 && v4 > -8 && v5 < 8 && v5 > -8) {
                     mUnk_3538++;
                     if (mUnk_3538 == 20) {
@@ -145,17 +145,17 @@ void UnkStruct_0201fa34::func_0201fd68() {
             }
             mUnk_3470 = 2;
             v2 = data_020b6d20.mUnk_c08;
-            if (data_020b6d20.func_0203eb9c(v1->mUnk_04 << 12, v1->mUnk_06 << 12) == 1) {
-                mUnk_34fc.mUnk_00->func_v9(v1->mUnk_04 << 12, v1->mUnk_06 << 12);
+            if (data_020b6d20.func_0203eb9c(v1->mX << 12, v1->mY << 12) == 1) {
+                mUnk_34fc.mUnk_00->func_v9(v1->mX << 12, v1->mY << 12);
                 if (v2 != data_020b6d20.mUnk_c08) {
                     s32 v6;
                     s32 v7;
                     s16 v8;
                     s16 v9;
                     s32 v10;
-                    func_0201fd68_inline(&mUnk_1148, v1->mUnk_04, v1->mUnk_06);
-                    v6 = v1->mUnk_04;
-                    v7 = v1->mUnk_06;
+                    func_0201fd68_inline(&mUnk_1148, v1->mX, v1->mY);
+                    v6 = v1->mX;
+                    v7 = v1->mY;
                     if (v6 < mUnk_3494) {
                         mUnk_3494 = v6;
                     }
@@ -168,8 +168,8 @@ void UnkStruct_0201fa34::func_0201fd68() {
                     if (v7 > mUnk_34a0) {
                         mUnk_34a0 = v7;
                     }
-                    v8 = v1->mUnk_04;
-                    v9 = v1->mUnk_06;
+                    v8 = v1->mX;
+                    v9 = v1->mY;
                     v3 = FX_Atan2Idx(v9 - mUnk_348a, v8 - mUnk_3488);
                     v10 = FX_Sqrt(((mUnk_3488 - v8) * (mUnk_3488 - v8) + (mUnk_348a - v9) * (mUnk_348a - v9)) << 12) >>
                           12;
@@ -192,7 +192,7 @@ void UnkStruct_0201fa34::func_0201fd68() {
                 mUnk_3484 = 1;
             }
         }
-    } else if (v1->mUnk_0e != 0 && mUnk_3544 != 0) {
+    } else if (v1->mReleased != 0 && mUnk_3544 != 0) {
         mUnk_346c = 1;
     } else {
         mUnk_3470 = 1;
@@ -519,16 +519,15 @@ void UnkStruct_0201fa34::func_02020d30(s32 a1) {
 
 void UnkStruct_0201fa34::func_02020d98() {
     InitPatternRecognition();
-    mUnk_3370 = data_020aa0c8.func_02000edc(GetPrototypeSetBufferSize(&mUnk_1c, -1, 0, 0), 4);
+    mUnk_3370 = gHeaps.Alloc(GetPrototypeSetBufferSize(&mUnk_1c, -1, 0, 0), 4);
     if (((s32(*)(...)) InitPrototypePatternSet)(&mUnk_32e8, mUnk_3370, &mUnk_1c, -1, 0, 0) == 0) {
         OS_Terminate();
     }
-    mUnk_3374 = data_020aa0c8.func_02000edc(GetInputPatternBufferSize(0x28, 0x14), 4);
-    mUnk_3378 = data_020aa0c8.func_02000edc(GetRecognitionWorkBufferSize(0x28, 0x14, &mUnk_32e8, 0), 4);
+    mUnk_3374 = gHeaps.Alloc(GetInputPatternBufferSize(0x28, 0x14), 4);
+    mUnk_3378 = gHeaps.Alloc(GetRecognitionWorkBufferSize(0x28, 0x14, &mUnk_32e8, 0), 4);
     OS_InitMessageQueue(&mUnk_3440, mUnk_3460, 2);
-    mUnk_343c = (u8 *) data_020aa0c8.func_02000edc(0x4000, 4);
-    OS_CreateThread(&mUnk_337c, (void (*)(void *)) func_0201fa20, &data_020b6158, mUnk_343c + 0x4000, 0x4000,
-                    0x14);
+    mUnk_343c = (u8 *) gHeaps.Alloc(0x4000, 4);
+    OS_CreateThread(&mUnk_337c, (void (*)(void *)) func_0201fa20, &data_020b6158, mUnk_343c + 0x4000, 0x4000, 0x14);
     OS_WakeupThreadDirect(&mUnk_337c);
 }
 
@@ -537,10 +536,10 @@ void UnkStruct_0201fa34::func_02020ed0() {
         OS_JamMessage(&mUnk_3440, 0, 1);
         OS_JoinThread(&mUnk_337c);
     }
-    data_020aa0c8.func_02000ef8(mUnk_343c);
-    data_020aa0c8.func_02000ef8(mUnk_3378);
-    data_020aa0c8.func_02000ef8(mUnk_3374);
-    data_020aa0c8.func_02000ef8(mUnk_3370);
+    gHeaps.Free(mUnk_343c);
+    gHeaps.Free(mUnk_3378);
+    gHeaps.Free(mUnk_3374);
+    gHeaps.Free(mUnk_3370);
 }
 
 BOOL UnkStruct_0201fa34::func_02020f50(Unk0201fd68D *a1) {
@@ -568,7 +567,8 @@ void UnkStruct_0201fa34::func_02020f70(s32 a1) {
             break;
         }
         if (InitInputPattern(&mUnk_3330, mUnk_3374, &v5->mUnk_04, 0x28, 0x14, &sp20) != 0) {
-            ((s32(*)(...)) RecognizeStrokePattern)(v5->mUnk_1010, v5->mUnk_1014, 1, mUnk_3378, &mUnk_3330, &mUnk_32e8, -1, 0);
+            ((s32(*)(...)) RecognizeStrokePattern)(v5->mUnk_1010, v5->mUnk_1014, 1, mUnk_3378, &mUnk_3330, &mUnk_32e8,
+                                                   -1, 0);
             GetInputPatternStrokes(&sp14, &mUnk_3330);
             CopyStrokePointList(&sp14, &v5->mUnk_1018);
         } else {
@@ -638,9 +638,9 @@ UnkStruct_02021334::UnkStruct_02021334() {}
 UnkStruct_02021334::~UnkStruct_02021334() {
     CBinaryFile *v1 = &mUnk_00;
 
-    v1->func_v2();
+    v1->OnLoad();
     if (mUnk_18 != 0) {
-        func_02001124(mUnk_18);
+        FreeMemory(mUnk_18);
         mUnk_18 = 0;
     }
 }
@@ -657,9 +657,9 @@ s32 UnkStruct_0201fa34::func_02021394(s32 a1) {
     s32 sp104[64];
     s32 sp4[64];
 
-    v1 = data_020aa2d4;
-    v1->func_02002960(0, data_020a2f08, 0x2d, data_020a2ef8);
-    v1->func_v0(&mUnk_00, a1, 0, 0);
+    v1 = gBinaryFileLoadManage;
+    v1->SetAsync(0, data_020a2f08, 0x2d, data_020a2ef8);
+    v1->Load(&mUnk_00, a1, 0, 0);
     mUnk_1c.mPoints = (StrokePoint *) mUnk_00.mUnk_0c;
     mUnk_1c.mPointCount = (u32) mUnk_00.mUnk_04 >> 2;
     mUnk_1c.mEntryCount = 0;
@@ -668,7 +668,7 @@ s32 UnkStruct_0201fa34::func_02021394(s32 a1) {
             mUnk_1c.mEntryCount++;
         }
     }
-    mUnk_18 = (struct PrototypeEntry *) func_020010ec(mUnk_1c.mEntryCount * 0x18, 4);
+    mUnk_18 = (struct PrototypeEntry *) AllocMemory(mUnk_1c.mEntryCount * 0x18, 4);
     v7 = 0;
     sp104[0] = 0;
     sp4[0] = 0;
@@ -703,9 +703,9 @@ void UnkStruct_0201fa34::func_020215a8(s32 a1) {
     s32 v3;
     CBinaryFileLoadManage *v1;
 
-    v1 = data_020aa2d4;
-    v1->func_02002960(0, data_020a2f08, 0x73, data_020a2eec);
-    v1->func_v0(&mUnk_30, a1, 0, 0);
+    v1 = gBinaryFileLoadManage;
+    v1->SetAsync(0, data_020a2f08, 0x73, data_020a2eec);
+    v1->Load(&mUnk_30, a1, 0, 0);
     v2 = 0;
     v4 = (s8 *) mUnk_30.mUnk_0c;
     for (v3 = 0; v3 < mUnk_1c.mEntryCount; v3++) {

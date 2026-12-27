@@ -192,8 +192,7 @@ void CSkyActor::func_ov003_0210a74c(Unk020031ac *a1, Unk020031ac *a2) {
     if (v1 && (mUnk_1e8 & 8) != 0) {
         v2 -= v1->mUnk_58.z;
     }
-    func_02070dfc(&sp8, FX_SinCosTable_[(u16) v2 >> 4 << 1],
-                  FX_SinCosTable_[((u16) v2 >> 4 << 1) + 1]);
+    func_02070dfc(&sp8, FX_SinCosTable_[(u16) v2 >> 4 << 1], FX_SinCosTable_[((u16) v2 >> 4 << 1) + 1]);
     v6 = mUnk_200 + mUnk_20.mUnk_24.mUnk_00;
     v7 = mUnk_204 + mUnk_20.mUnk_24.mUnk_04 - mUnk_20.mUnk_2c - (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08);
     v6 += a1->mUnk_00;

@@ -5,7 +5,6 @@
 #include "types.h"
 #include "main/code_0205aab0.h"
 
-
 struct UnkStruct_0205aec4 {
     UnkStruct_0205aec4() {}
     ~UnkStruct_0205aec4() {}

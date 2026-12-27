@@ -186,13 +186,13 @@ void CMultiPlayQuestStartScene::func_v21() {
 
 void CMultiPlayQuestStartScene::func_v22() {
     char b28[128];
-    s32 v1 = func_02001154();
+    s32 v1 = GetCurrentHeap();
     s32 a;
 
-    func_0200113c(1);
+    SetCurrentHeap(1);
     data_020bcf34.func_0204b884(0x24e7);
     data_020bcf34.func_0204b880();
-    func_0200113c(v1);
+    SetCurrentHeap(v1);
     func_020624e4(0x111);
     func_020624e4(0x112);
     mUnk_2398->func_0200910c(0x1000112);

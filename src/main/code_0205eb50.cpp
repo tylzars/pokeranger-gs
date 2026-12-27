@@ -49,8 +49,8 @@ static inline void func_0205ee54_inline(void) {
 }
 
 void func_0205eb50(void) {
-    data_020bd358.mUnk_00 = (u32 *) func_020010ec(0x88, 4);
-    data_020bd358.mUnk_04 = ~func_02003234(0x20) & 0x1f;
+    data_020bd358.mUnk_00 = (u32 *) AllocMemory(0x88, 4);
+    data_020bd358.mUnk_04 = ~RandomBelow(0x20) & 0x1f;
 }
 
 Unk020bd358::Unk020bd358() {}
@@ -65,7 +65,7 @@ s32 func_0205eb90(void) {
 }
 
 void Unk020bd358::func_0205ebd4() {
-    mUnk_04 = ~(func_02003234(0x20) & 0x1f) & 0x1f;
+    mUnk_04 = ~(RandomBelow(0x20) & 0x1f) & 0x1f;
     func_0205eb90_inline()->mUnk_00 = 0x8c2d;
     func_0205eb90_inline()->mUnk_06 = 0xa14b;
     func_0205eb90_inline()->mUnk_02 = 0x180;
@@ -190,9 +190,9 @@ s32 Unk020bd358::func_0205f06c(s32 a1) {
 void func_0205f0d0(u8 *a0) {
     s32 v2;
 
-    CBinaryFileLoadManage *d = data_020aa2d4;
-    v2 = d->mUnk_08;
-    d->func_02002960(0, "StationedParamDataManage.cpp", 0x23, data_020a8898);
+    CBinaryFileLoadManage *d = gBinaryFileLoadManage;
+    v2 = d->mIsAsync;
+    d->SetAsync(0, "StationedParamDataManage.cpp", 0x23, data_020a8898);
     data_020bd37c.func_0205f224();
     data_020bd37c.func_0205f228(0x9b0);
     data_020bd3a4.func_0205f27c();
@@ -212,5 +212,5 @@ void func_0205f0d0(u8 *a0) {
     data_020bd4e8.func_0205f5f0();
     data_020bd4e8.func_0205f600(0x9b9);
     data_020b7954.func_0203f420();
-    data_020aa2d4->func_02002960(v2, "StationedParamDataManage.cpp", 0x4b, data_020a8898);
+    gBinaryFileLoadManage->SetAsync(v2, "StationedParamDataManage.cpp", 0x4b, data_020a8898);
 }

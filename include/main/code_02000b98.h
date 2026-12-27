@@ -8,10 +8,13 @@
 struct Unk01ff8050B;
 struct Unk02000e68;
 struct Unk020a1e78;
-struct Unk020aa0a0;
+struct GameSystemSetup;
 class CHeap;
 class CPadKey;
 class CTouchPanelDirect;
+// Updates before a held key or pen repeats, and between repeats.
+#define INPUT_REPEAT_DELAY 0x18
+#define INPUT_REPEAT_INTERVAL 4
 class CPadKeyEmulator;
 
 struct Unk01ff8050B {
@@ -85,27 +88,27 @@ struct Unk02000e68 {
 
 class CPadKey {
 public:
-    void func_0200126c();
+    void Init();
     CPadKey();
     virtual ~CPadKey();
-    virtual void func_v2();
-    virtual s32 func_v3();
-    s16 *func_02001294();
+    virtual void Reset();
+    virtual s32 ReadKeys();
+    s16 *Update();
     inline u16 func_ov016_020d0b0c_inline(u16 a) {
-        return mUnk_06 & a;
+        return mPressed & a;
     }
     inline u16 func_ov016_020d0b0c_inline2(u16 a) {
-        return mUnk_0a & a;
+        return mRepeat & a;
     }
 
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
+    /* 04 */ u16 mDown;
+    /* 06 */ u16 mPressed;
+    /* 08 */ u16 mReleased;
+    /* 0a */ u16 mRepeat;
+    /* 0c */ u8 mRepeatDelay;
+    /* 0d */ u8 mRepeatInterval;
     /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ u16 mUnk_10[0x10];
+    /* 10 */ u16 mRepeatTimers[0x10];
 };
 
 struct Unk020a1e78 {
@@ -162,80 +165,80 @@ struct Unk020a1e78 {
     /* 100 */ s32 (*mUnk_100)(...);
 };
 
-struct Unk020aa0a8 {
-    Unk020aa0a8() : mUnk_00(0x20000), mUnk_04(0x20000), mUnk_08(0), mUnk_0c(0) {}
+struct GameSystemParams {
+    GameSystemParams() : mFirstHeapSize(0x20000), mSecondHeapSize(0x20000), mArchiveCount(0), mArchiveNames(0) {}
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ const char **mUnk_0c;
-    /* 10 */ u8 *mUnk_10;
+    /* 00 */ s32 mFirstHeapSize;
+    /* 04 */ s32 mSecondHeapSize;
+    /* 08 */ s32 mArchiveCount;
+    /* 0c */ const char **mArchiveNames;
+    /* 10 */ u8 *mArchiveDir;
 };
 
-struct Unk020aa0a0 {
-    /* 00 */ class CGameSystem *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk020aa0a8 mUnk_08;
+struct GameSystemSetup {
+    /* 00 */ class CGameSystem *mGameSystem;
+    /* 04 */ s32 mInitFlags;
+    /* 08 */ struct GameSystemParams mParams;
 };
 
 class CHeap {
 public:
     CHeap();
     ~CHeap();
-    s32 func_02000dec();
-    virtual s32 func_v0(u8 *a1, s32 a2);
-    virtual void *func_v1(s32 a1, s32 a2);
-    s32 func_02000e38(void *a1);
-    s32 func_02000e68(void *a1);
+    s32 Release();
+    virtual s32 Create(u8 *a1, s32 a2);
+    virtual void *Alloc(s32 a1, s32 a2);
+    s32 Free(void *a1);
+    s32 Contains(void *a1);
     s32 func_02000eb0();
-    s32 func_02000e94();
-    s32 func_02000eb8(s32 a1);
+    s32 GetFreeSize();
+    s32 SetGroupId(s32 a1);
 
-    /* 4 */ NNSiFndHeapHead *mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 4 */ NNSiFndHeapHead *mHeapHandle;
+    /* 8 */ s32 mInitialFreeSize;
 };
 
 class CPadKeyEmulator : public CPadKey {
 public:
     CPadKeyEmulator();
     virtual ~CPadKeyEmulator();
-    virtual void func_v2();
-    virtual s32 func_v3();
+    virtual void Reset();
+    virtual s32 ReadKeys();
 
-    /* 30 */ u16 mUnk_30;
+    /* 30 */ u16 mKeys;
     /* 32 */ u8 pad_32[0x2];
 };
 
 class CHeapP : public CHeap {
 public:
-    virtual s32 func_v0(u8 *a1, s32 a2);
-    virtual void *func_v1(s32 a1, s32 a2);
+    virtual s32 Create(u8 *a1, s32 a2);
+    virtual void *Alloc(s32 a1, s32 a2);
 };
 
-struct Unk020011cc {
-    Unk020011cc() : mUnk_1c(-1) {
-        mUnk_00[0] = &mUnk_10;
+struct HeapSet {
+    HeapSet() : mCurrentIndex(-1) {
+        mHeaps[0] = &mFirstHeap;
     }
-    ~Unk020011cc() {}
-    s32 func_02000ff0(s32 a1);
-    s32 func_02000f98(s32 a1);
-    s32 func_02000f64(s32 a1, s32 a2, s32 a3);
+    ~HeapSet() {}
+    s32 SetCurrent(s32 a1);
+    s32 ReleaseHeap(s32 a1);
+    s32 CreateHeap(s32 a1, s32 a2, s32 a3);
     s32 func_02001068();
-    s32 func_02001018(s32 a1);
-    CHeap *func_0200104c(s32 a1);
-    void *func_02000edc(s32 a1, s32 a2);
-    s32 func_02000ef8(void *a1);
-    void func_02001038(s32 a1, class CHeap *a2);
-    void *func_02000fb4(s32 a1, s32 a2, s32 a3);
+    s32 GetFreeSize(s32 a1);
+    CHeap *GetHeap(s32 a1);
+    void *Alloc(s32 a1, s32 a2);
+    s32 Free(void *a1);
+    void SetHeap(s32 a1, class CHeap *a2);
+    void *AllocFromHeap(s32 a1, s32 a2, s32 a3);
 
-    /* 00 */ CHeap *mUnk_00[4];
-    /* 10 */ CHeap mUnk_10;
-    /* 1c */ s32 mUnk_1c;
+    /* 00 */ CHeap *mHeaps[4];
+    /* 10 */ CHeap mFirstHeap;
+    /* 1c */ s32 mCurrentIndex;
 };
 
-extern const char *data_020a1c60[3];
-extern struct Unk020aa0a0 data_020aa0a0;
-extern struct Unk020011cc data_020aa0c8;
+extern const char *gArchiveNames[3];
+extern struct GameSystemSetup gGameSystemSetup;
+extern struct HeapSet gHeaps;
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -246,37 +249,35 @@ extern "C" {
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 NitroStartUp(s32 a0);
+s32 NitroStartUp(s32 argument);
 const void *OSi_ReferSymbol(const void *symbol);
 #ifdef __cplusplus
 }
 #endif
-void func_02000d1c(void);
-CHeap *func_02000d88(CHeap *a0);
-void func_02001034(s32 a0, s32 a1);
+void InitGameSystemParams(void);
+void NopHeapSet(s32 heaps, s32 index);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *func_020010ec(s32 a0, s32 a1);
+void *AllocMemory(s32 size, s32 alignment);
 #ifdef __cplusplus
 }
 #endif
-void func_0200113c(s32 a0);
-s32 func_02001154(void);
-void *operator new(unsigned long a0);
+void SetCurrentHeap(s32 index);
+s32 GetCurrentHeap(void);
+void *operator new(unsigned long size);
 void *operator new[](unsigned long a0);
-void operator delete(void *a0) throw();
+void operator delete(void *block) throw();
 void operator delete[](void *a0) throw();
-s32 func_020011cc(s32 a0);
 
 extern u8 data_020bd36c[];
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_02001124(void *a0);
+void FreeMemory(void *block);
 #ifdef __cplusplus
 }
 #endif
 
-extern CTouchPanelDirect *data_020aa18c;
+extern CTouchPanelDirect *gTouchPanelDirect;

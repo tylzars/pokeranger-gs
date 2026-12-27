@@ -16,30 +16,30 @@ void CFieldActorEffectManage::func_v3(s32 a1) {
 
     v1 = mUnk_14;
     if (v1 != 0) {
-        func_02001124(v1);
+        FreeMemory(v1);
         mUnk_14 = 0;
     }
     v2 = mUnk_1c;
     if (v2 != 0) {
-        func_02001124(v2);
+        FreeMemory(v2);
         mUnk_1c = 0;
     }
     v3 = mUnk_18;
     if (v3 != 0) {
-        func_02001124(v3);
+        FreeMemory(v3);
         mUnk_18 = 0;
     }
     v4 = mUnk_20;
     if (v4 != 0) {
-        func_02001124(v4);
+        FreeMemory(v4);
         mUnk_20 = 0;
     }
     CActorManage::func_v3(a1);
     v5 = (u32) (a1 + 0x1f) >> 5;
-    mUnk_14 = (s32 *) func_020010ec(v5, 4);
-    mUnk_1c = (s32 *) func_020010ec(v5, 4);
-    mUnk_18 = (s32 *) func_020010ec(v5, 4);
-    mUnk_20 = (s32 *) func_020010ec(v5, 4);
+    mUnk_14 = (s32 *) AllocMemory(v5, 4);
+    mUnk_1c = (s32 *) AllocMemory(v5, 4);
+    mUnk_18 = (s32 *) AllocMemory(v5, 4);
+    mUnk_20 = (s32 *) AllocMemory(v5, 4);
 }
 
 void CFieldActorEffectManage::func_02012868() {
@@ -51,24 +51,24 @@ void CFieldActorEffectManage::func_02012868() {
     CActorManage::func_02012868();
     v1 = mUnk_14;
     if (v1 != 0) {
-        func_02001124(v1);
+        FreeMemory(v1);
         mUnk_14 = 0;
     }
     v2 = mUnk_1c;
     if (v2 != 0) {
-        func_02001124(v2);
+        FreeMemory(v2);
         mUnk_1c = 0;
     }
     v3 = mUnk_18;
     if (v3 != 0) {
-        func_02001124(v3);
+        FreeMemory(v3);
         mUnk_18 = 0;
     }
     v4 = mUnk_20;
     if (v4 == 0) {
         return;
     }
-    func_02001124(v4);
+    FreeMemory(v4);
     mUnk_20 = 0;
 }
 

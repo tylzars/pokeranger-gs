@@ -19,7 +19,7 @@ void SendPendingSync(void);
 void ReadRecvRings(void);
 s32 GetLinkChildAidBits(void);
 s32 IsLinkWorkEndRequested(void);
-void func_02001124(void *a0);
+void FreeMemory(void *a0);
 void ReleaseSyncWork(void);
 s32 EndLink(void);
 void ReleasePlayerTable(void);
@@ -55,25 +55,25 @@ void ReleaseTransfer(void) {
     ReleasePlayerTable();
     gTransferState.mUpdated = 0;
     if (gTransferState.mWork->mParentRecvRingData != 0) {
-        func_02001124(gTransferState.mWork->mParentRecvRingData);
+        FreeMemory(gTransferState.mWork->mParentRecvRingData);
         gTransferState.mWork->mParentRecvRingData = 0;
     }
     if (gTransferState.mWork->mCommandBuf != 0) {
-        func_02001124(gTransferState.mWork->mCommandBuf);
+        FreeMemory(gTransferState.mWork->mCommandBuf);
         gTransferState.mWork->mCommandBuf = 0;
     }
     if (gTransferState.mWork->mRecvRingData != 0) {
-        func_02001124(gTransferState.mWork->mRecvRingData);
+        FreeMemory(gTransferState.mWork->mRecvRingData);
         gTransferState.mWork->mRecvRingData = 0;
     }
     if (gTransferState.mWork->mRelayRingData != 0) {
-        func_02001124(gTransferState.mWork->mRelayRingData);
+        FreeMemory(gTransferState.mWork->mRelayRingData);
         gTransferState.mWork->mRelayRingData = 0;
     }
     ReleaseCommandQueue(&gTransferState.mWork->mParentSendQueue);
     ReleaseCommandQueue(&gTransferState.mWork->mSendQueue);
     if (gTransferState.mWork != 0) {
-        func_02001124(gTransferState.mWork);
+        FreeMemory(gTransferState.mWork);
     }
     gTransferState.mWork = 0;
 }

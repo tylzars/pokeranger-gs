@@ -138,7 +138,7 @@ static inline s32 func_ov002_020ef150_dist(CActor *a0, CActor *obj) {
     Unk020031ac *o = a0->func_v11();
     d.mUnk_00 -= o->mUnk_00;
     d.mUnk_04 -= o->mUnk_04;
-    return func_02003108(d.mUnk_00, d.mUnk_04);
+    return ComputeApproxLength(d.mUnk_00, d.mUnk_04);
 }
 
 static inline BOOL func_ov002_020ef150_valid(Unk02012f04_2 *it) {

@@ -182,7 +182,7 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
         delta.mUnk_00 = hit.mUnk_00 - v2->mUnk_00;
         delta.mUnk_04 = hit.mUnk_04 - v2->mUnk_04;
         Unk020031ac d = delta;
-        v16 = func_02003108(d.mUnk_00, d.mUnk_04);
+        v16 = ComputeApproxLength(d.mUnk_00, d.mUnk_04);
         if (v16 > 0x1000) {
             s32 dx = FX_Mul(((s64) delta.mUnk_00 << 0xc) / v16, 0x1000);
             s32 dy = FX_Mul(((s64) delta.mUnk_04 << 0xc) / v16, 0x1000);
@@ -371,7 +371,7 @@ s32 CFieldPlayer::func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
                 mUnk_834.mUnk_00 = 0;
                 mUnk_834.mUnk_04 = 0;
             } else {
-                s32 o = func_02003108(a, b);
+                s32 o = ComputeApproxLength(a, b);
                 mUnk_834.mUnk_00 = ((s64) MUL_FIXED12_ROUNDED(a, 0x3800) << 12) / o;
                 mUnk_834.mUnk_04 = ((s64) MUL_FIXED12_ROUNDED(b, 0x3800) << 12) / o;
             }

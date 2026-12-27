@@ -150,8 +150,8 @@ void CCommuField::ReleaseResource() {
     CFieldState *v1;
     CFieldContext *v2;
 
-    data_020aa2d4->func_020028bc();
-    data_020aa2d4->func_02002960(0, "CommuField.cpp", 0xb1, __FUNCTION__);
+    gBinaryFileLoadManage->CancelAllLoads();
+    gBinaryFileLoadManage->SetAsync(0, "CommuField.cpp", 0xb1, __FUNCTION__);
     v1 = mUnk_10;
     if (v1 != 0) {
         v1->func_v4(mUnk_14);

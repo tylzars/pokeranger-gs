@@ -5,10 +5,10 @@
 #include "code_02068e10.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unk02001f6c;
+struct ReadFileArgs;
 struct Unk0200bb78;
 class CBinaryFileLoadManage;
-void func_02001ec4(void);
-void func_02001ee0(void);
-s32 func_02001efc(CBinaryFileLoadManage *a0);
-void func_02001f6c(struct Unk02001f6c *a0);
+void SetVBlankIntrFlag(void);
+void SetHBlankIntrFlag(void);
+s32 BinaryFileLoadThread(CBinaryFileLoadManage *manager);
+void ReadFileThread(struct ReadFileArgs *args);

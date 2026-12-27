@@ -378,7 +378,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
                         Unkov003_020e16d0V pos = v5->mUnk_1d4;
                         v10 = pos.mUnk_00 - v7->mUnk_00;
                         v11 = pos.mUnk_04 - v7->mUnk_04;
-                        v13 = func_02003108(v10, v11);
+                        v13 = ComputeApproxLength(v10, v11);
                         if (v13 < v4) {
                             v4 = v13;
                             mUnk_1f6 = FX_Atan2Idx(v11, v10);

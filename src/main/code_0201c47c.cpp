@@ -78,10 +78,10 @@ void UnkStruct_0201c520::Init(s32 a1, s32 a2, s32 a3) {
     s32 i;
     s32 j;
 
-    v2 = func_020aa2d4_inline()->mUnk_08;
+    v2 = func_020aa2d4_inline()->mIsAsync;
     data_020aa714.func_02008e30(1, 0, 0xe, 0x1000117);
     data_020aa714.func_02008e30(1, 0, 0xf, 0x1000116);
-    data_020aa2d4->func_02002960(v2, "MessageWindow.cpp", 0x5a, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(v2, "MessageWindow.cpp", 0x5a, __FUNCTION__);
     v1 = &a0->mUnk_50;
     v1->func_v2(3);
     func_02006de4(&a0->mUnk_50, 0, 0, -0xf8fffd00, 0x1e, 4, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
@@ -120,8 +120,8 @@ void UnkStruct_0201c520::InitGraphics(s32 a1, s32 a2) {
     s32 v1;
 
     mUnk_434 = a1;
-    v1 = func_020aa2d4_inline()->mUnk_08;
-    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0xa2, __FUNCTION__);
+    v1 = func_020aa2d4_inline()->mIsAsync;
+    gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0xa2, __FUNCTION__);
     mUnk_3dc.mUnk_00 = mUnk_434;
     mUnk_3dc.func_0200a8b8(&mUnk_3dc.mUnk_04, 0x1902, 0);
     mUnk_3dc.func_0200a8b8(&mUnk_3dc.mUnk_20, 0x1904, 0);
@@ -133,7 +133,7 @@ void UnkStruct_0201c520::InitGraphics(s32 a1, s32 a2) {
     mUnk_3dc.func_0200a8e0();
     mUnk_3dc.func_0200a8f0();
     mUnk_3dc.func_0200a900();
-    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0xb3, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(v1, "MessageWindow.cpp", 0xb3, __FUNCTION__);
     if (a2 != 0) {
         switch (mUnk_434) {
             case 0:
@@ -302,8 +302,8 @@ s32 UnkStruct_0201c520::func_0201cfa4() {
     u32 v17;
     s32 v20;
 
-    v1 = gChapterProgress.func_0200148c();
-    v2 = gGameData.func_02001d9c();
+    v1 = gKeyInput.GetPadKey();
+    v2 = gTouchInput.GetTouchPanel();
     v3 = mUnk_8a8;
     if (v3 == 1) {
         v4 = mUnk_8b8 - 1;
@@ -334,7 +334,7 @@ s32 UnkStruct_0201c520::func_0201cfa4() {
         }
     } else if (v3 == 2) {
         v8 = mUnk_8b4;
-        if (v8 == 0 && (u16) (v1->mUnk_06 & 1) != 0) {
+        if (v8 == 0 && (u16) (v1->mPressed & 1) != 0) {
             if (mUnk_3c0 == 1) {
                 data_020b617c.func_0201cfa4_se(mUnk_3d8, 5, 0xe3, 0x16f);
             }
@@ -343,7 +343,7 @@ s32 UnkStruct_0201c520::func_0201cfa4() {
             mUnk_8b8 = 5;
             mUnk_8ac = 0x14;
             mUnk_780[0].func_0200b874(1);
-        } else if (v8 == 0 && (u16) (v1->mUnk_06 & 2) != 0) {
+        } else if (v8 == 0 && (u16) (v1->mPressed & 2) != 0) {
             if (mUnk_3c0 == 1) {
                 data_020b617c.func_0201cfa4_se(mUnk_3d8, 6, 0xe4, 0x173);
             }
@@ -352,19 +352,19 @@ s32 UnkStruct_0201c520::func_0201cfa4() {
             mUnk_8b8 = 5;
             mUnk_8ac = 0x14;
             mUnk_780[1].func_0200b874(3);
-        } else if (v2->mUnk_0c != 0) {
-            v15 = v2->mUnk_04;
-            if (v15 < 0x68 && (v17 = v2->mUnk_06) >= 0x40 && v17 < 0x80) {
+        } else if (v2->mPressed != 0) {
+            v15 = v2->mX;
+            if (v15 < 0x68 && (v17 = v2->mY) >= 0x40 && v17 < 0x80) {
                 mUnk_8b4 = 1;
                 mUnk_780[0].func_0200b874(1);
-            } else if (v15 >= 0x98 && v15 < 0x100 && (v16 = v2->mUnk_06) >= 0x40 && v16 < 0x80) {
+            } else if (v15 >= 0x98 && v15 < 0x100 && (v16 = v2->mY) >= 0x40 && v16 < 0x80) {
                 mUnk_8b4 = 2;
                 mUnk_780[1].func_0200b874(3);
             }
         } else if (v8 != 0) {
-            v9 = v2->mUnk_0e;
+            v9 = v2->mReleased;
             if (v9 != 0) {
-                if (v8 == 1 && v2->mUnk_04 < 0x68 && (v13 = v2->mUnk_06) >= 0x40 && v13 < 0x80) {
+                if (v8 == 1 && v2->mX < 0x68 && (v13 = v2->mY) >= 0x40 && v13 < 0x80) {
                     if (mUnk_3c0 == 1) {
                         data_020b617c.func_0201cfa4_se(mUnk_3d8, 5, 0xe3, 0x16f);
                     }
@@ -373,8 +373,7 @@ s32 UnkStruct_0201c520::func_0201cfa4() {
                     mUnk_8b8 = 5;
                     mUnk_8ac = 0x14;
                     mUnk_8b4 = 0;
-                } else if (v8 == 2 && (v10 = v2->mUnk_04) >= 0x98 && v10 < 0x100 && (v11 = v2->mUnk_06) >= 0x40 &&
-                           v11 < 0x80) {
+                } else if (v8 == 2 && (v10 = v2->mX) >= 0x98 && v10 < 0x100 && (v11 = v2->mY) >= 0x40 && v11 < 0x80) {
                     if (mUnk_3c0 == 1) {
                         data_020b617c.func_0201cfa4_se(mUnk_3d8, 6, 0xe4, 0x173);
                     }
@@ -547,8 +546,8 @@ void UnkStruct_0201c520::WindowInit() {
     struct UnkStruct_0200ab40 *v5;
 
     WindowCharInit();
-    v1 = func_020aa2d4_inline()->mUnk_08;
-    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x34c, __FUNCTION__);
+    v1 = func_020aa2d4_inline()->mIsAsync;
+    gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0x34c, __FUNCTION__);
     func_0200b0dc(&mUnk_438.mUnk_38, 0x1000167);
     func_0200b0dc(&mUnk_438.mUnk_54, 0x1000168);
     DC_StoreAll();
@@ -569,15 +568,15 @@ void UnkStruct_0201c520::WindowInit() {
     data_020aa770.func_0200910c(0x100010d);
     data_020aa770.func_0200910c(0x1000108);
     data_020aa770.func_0200910c(0x1000107);
-    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0x36b, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(v1, "MessageWindow.cpp", 0x36b, __FUNCTION__);
     mUnk_13b0 = 0;
 }
 
 void UnkStruct_0201c520::WindowCharInit() {
     s32 v1;
 
-    v1 = func_020aa2d4_inline()->mUnk_08;
-    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x37a, __FUNCTION__);
+    v1 = func_020aa2d4_inline()->mIsAsync;
+    gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0x37a, __FUNCTION__);
     func_0200b0dc(&mUnk_438.mUnk_00, 0x1000165);
     func_0200b0dc(&mUnk_438.mUnk_1c, 0x1000166);
     DC_StoreAll();
@@ -585,7 +584,7 @@ void UnkStruct_0201c520::WindowCharInit() {
     mUnk_438.func_0200aca8(0, 0, 0, 0x60);
     mUnk_438.func_0200abe0();
     mUnk_438.func_0200abec();
-    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0x38a, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(v1, "MessageWindow.cpp", 0x38a, __FUNCTION__);
 }
 
 void UnkStruct_0201c520::func_0201da34() {
@@ -794,8 +793,8 @@ void UnkStruct_0201c520::LoadYesNoButton() {
 
     mUnk_438.func_0200abfc();
     mUnk_438.func_0200ac0c();
-    v1 = data_020aa2d4->mUnk_08;
-    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x4a8, __FUNCTION__);
+    v1 = gBinaryFileLoadManage->mIsAsync;
+    gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0x4a8, __FUNCTION__);
     func_0200b0dc(&mUnk_438.mUnk_00, 0x1000165);
     func_0200b0dc(&mUnk_438.mUnk_1c, 0x1000166);
     DC_StoreAll();
@@ -816,7 +815,7 @@ void UnkStruct_0201c520::LoadYesNoButton() {
     } while (v3 < 4);
     mUnk_780[0].mUnk_00 = v2;
     mUnk_780[1].mUnk_00 = v2;
-    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0x4c5, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(v1, "MessageWindow.cpp", 0x4c5, __FUNCTION__);
     mUnk_13b0 = 0;
 }
 
@@ -828,8 +827,8 @@ void UnkStruct_0201c520::LoadReleaseButton() {
 
     mUnk_438.func_0200abfc();
     mUnk_438.func_0200ac0c();
-    v1 = data_020aa2d4->mUnk_08;
-    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x4d6, __FUNCTION__);
+    v1 = gBinaryFileLoadManage->mIsAsync;
+    gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0x4d6, __FUNCTION__);
     func_0200b0dc(&mUnk_438.mUnk_00, 0x1000169);
     func_0200b0dc(&mUnk_438.mUnk_1c, 0x100016a);
     DC_StoreAll();
@@ -850,7 +849,7 @@ void UnkStruct_0201c520::LoadReleaseButton() {
     } while (v3 < 4);
     mUnk_780[0].mUnk_00 = v2;
     mUnk_780[1].mUnk_00 = v2;
-    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0x4f2, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(v1, "MessageWindow.cpp", 0x4f2, __FUNCTION__);
     mUnk_13b0 = 1;
 }
 
@@ -862,8 +861,8 @@ void UnkStruct_0201c520::LoadSaveButton() {
 
     mUnk_438.func_0200abfc();
     mUnk_438.func_0200ac0c();
-    v1 = data_020aa2d4->mUnk_08;
-    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x503, __FUNCTION__);
+    v1 = gBinaryFileLoadManage->mIsAsync;
+    gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0x503, __FUNCTION__);
     func_0200b0dc(&mUnk_438, 0x1905);
     func_0200b0dc(&mUnk_438.mUnk_1c, 0x1906);
     DC_StoreAll();
@@ -884,6 +883,6 @@ void UnkStruct_0201c520::LoadSaveButton() {
     } while (v3 < 4);
     mUnk_780[0].mUnk_00 = v2;
     mUnk_780[1].mUnk_00 = v2;
-    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0x520, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(v1, "MessageWindow.cpp", 0x520, __FUNCTION__);
     mUnk_13b0 = 1;
 }

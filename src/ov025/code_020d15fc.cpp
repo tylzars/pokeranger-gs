@@ -157,7 +157,7 @@ void CDoubleScreenObject::func_ov025_020d1a34() {
 }
 
 static inline s32 len_(const Unk020031ac v) {
-    return func_02003108(v.mUnk_00, v.mUnk_04);
+    return ComputeApproxLength(v.mUnk_00, v.mUnk_04);
 }
 void CDoubleScreenObject::func_ov025_020d1ad0() {
     Unk020031ac v1 = *func_v11();
@@ -192,7 +192,7 @@ void CDoubleScreenObject::func_ov025_020d1bf4(Unk020031ac *a1, s32 a2, s32 a3) {
     v3 = a1->mUnk_04 - v1->mUnk_04;
     mUnk_1f0 = func_v11()->mUnk_00 + (v2 >> 1);
     mUnk_1f4 = func_v11()->mUnk_04 + (v3 >> 1);
-    mUnk_5d8 = -func_02003108(v2, v3) >> 1;
+    mUnk_5d8 = -ComputeApproxLength(v2, v3) >> 1;
     mUnk_5dc = -a2;
     mUnk_1f8 = a1->mUnk_00;
     mUnk_1fc = a1->mUnk_04;

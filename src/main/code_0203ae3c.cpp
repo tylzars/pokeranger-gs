@@ -46,8 +46,8 @@ void CEnvEffectPokemonTeleport::func_v6() {
     } while (v1 < 4);
     mUnk_174 = 2;
     mUnk_58 = 2;
-    mUnk_198 = (struct Unk0203b020Z *) func_020010ec(mUnk_174 * 0x60, 4);
-    mUnk_19c = (struct Unk0203ad40B *) func_020010ec(mUnk_174 * 0x60, 4);
+    mUnk_198 = (struct Unk0203b020Z *) AllocMemory(mUnk_174 * 0x60, 4);
+    mUnk_19c = (struct Unk0203ad40B *) AllocMemory(mUnk_174 * 0x60, 4);
 }
 
 void CEnvEffectPokemonTeleport::func_v7(void *a1) {

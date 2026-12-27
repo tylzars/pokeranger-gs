@@ -609,8 +609,8 @@ s32 func_ov002_0211d654(s32 *a0) {
 s32 func_ov002_0211d684(void) {
     CBinaryFileLoadManage *v1;
 
-    v1 = data_020aa2d4;
-    return v1->mUnk_668 != v1->mUnk_66a;
+    v1 = gBinaryFileLoadManage;
+    return v1->mQueueReadIndex != v1->mQueueWriteIndex;
 }
 
 s32 func_ov002_0211d6ac(struct Unkov002_0211ccb8 *a0) {

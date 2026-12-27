@@ -673,7 +673,7 @@ void CActorManage::func_v3(s32 a1) {
         MI_CpuFill8(mUnk_08, 0, a1 << 2);
         v1 = (u32) (a1 + 31) >> 5;
         mUnk_04 = a1;
-        mUnk_10 = (s32 *) func_020010ec(v1 << 2, 4);
+        mUnk_10 = (s32 *) AllocMemory(v1 << 2, 4);
         for (i = 0; i < v1; i++) {
             mUnk_10[i] = 0;
         }
@@ -709,7 +709,7 @@ void CActorManage::func_02012868() {
     }
     v5 = mUnk_10;
     if (v5) {
-        func_02001124(v5);
+        FreeMemory(v5);
         mUnk_10 = 0;
     }
     mUnk_04 = 0;

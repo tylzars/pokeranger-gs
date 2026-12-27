@@ -149,7 +149,7 @@ void Unkov003_020ea56cV::func_ov003_020ea1c8() {
     v1 = data_ov003_0211e4dc.func_0200e61c(0x18dc, 1, 0x45);
     if (data_ov003_0211e224->func_ov003_020d40cc() != 0) {
         data_020b617c.func_02022058();
-        data_020aa0c8.func_02000ff0(3);
+        gHeaps.SetCurrent(3);
         func_0200e9cc(&mUnk_4b4, mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
         v2 = mUnk_4f8;
         if (v2) {
@@ -168,7 +168,7 @@ void Unkov003_020ea56cV::func_ov003_020ea1c8() {
         }
     }
     mUnk_d4 = 0x5e0;
-    data_020aa2d4->func_v0(mUnk_d8, mUnk_d4, 0, 0);
+    gBinaryFileLoadManage->Load(mUnk_d8, mUnk_d4, 0, 0);
     mUnk_23 = 1;
     mUnk_22 = 1;
 }
@@ -232,7 +232,7 @@ void Unkov003_020ea56cV::func_ov003_020ea4ec() {
     CPokemonSkill *v2;
 
     mUnk_4b4.func_0200ecd8();
-    mUnk_d8->func_02002150();
+    mUnk_d8->Unload();
     mUnk_f0 = 0;
     v1 = mUnk_f8.mUnk_1c;
     if (v1 != 0) {
@@ -265,7 +265,7 @@ void Unkov003_020ea56cV::func_ov003_020ea56c(s32 a1) {
         mUnk_f4->func_02055e5c((struct UnkS32x4 *) &v1);
     }
     func_ov003_020eb088();
-    gGameData.func_02001d9c();
+    gTouchInput.GetTouchPanel();
     switch (mUnk_22) {
         case 1:
             if (func_ov003_020ea378() == 0) {

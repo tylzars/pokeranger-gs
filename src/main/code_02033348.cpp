@@ -119,7 +119,7 @@ void CEnvEffectPrimTri::func_v7(void *p) {
     v5 = mUnk_ec;
     v6 = mUnk_f0;
     v8 = ((v4 * 2 + 3) & ~3) + v4 * 0x20 + 0x20;
-    mUnk_28[0] = func_020010ec(v8, 4);
+    mUnk_28[0] = AllocMemory(v8, 4);
     struct Unk02033348D *d = a1->mUnk_08;
     v7 = &d->mUnk_10;
     InitCommandList(&b0, mUnk_28[0], v8);

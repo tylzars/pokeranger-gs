@@ -537,7 +537,7 @@ void func_ov002_0211e324(struct Unkov002_0211e324 *a0) {
     v2 = a0->mUnk_04;
     s32 v3 = a0->mUnk_08;
     v4 = v1->func_v11();
-    func_02003108(v4->mUnk_00 - v2, v4->mUnk_04 - v3);
+    ComputeApproxLength(v4->mUnk_00 - v2, v4->mUnk_04 - v3);
 }
 
 void func_ov002_0211e350(CFieldWildPokemon **a0) {
@@ -626,7 +626,7 @@ void func_ov002_0211e4e8(struct Unkov002_0211e4e8 *a0) {
     v2 = func_ov002_0211da90(a0->mUnk_04);
     v3 = v1->func_v11();
     v4 = v2->func_v11();
-    func_02003108(v4->mUnk_00 - v3->mUnk_00, v4->mUnk_04 - v3->mUnk_04);
+    ComputeApproxLength(v4->mUnk_00 - v3->mUnk_00, v4->mUnk_04 - v3->mUnk_04);
 }
 
 struct Unkov002_0211e540 {

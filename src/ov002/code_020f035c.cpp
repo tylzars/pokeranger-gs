@@ -160,7 +160,7 @@ void CFieldTargetObjectMine::func_ov002_020f0680(CFieldContext *a1) {
     v4 = v2->func_v11();
     spc.mUnk_00 = v4->mUnk_00 - v3->mUnk_00;
     spc.mUnk_04 = v4->mUnk_04 - v3->mUnk_04;
-    func_020031e4(&spc);
+    NormalizeVector(&spc);
     if (v2->func_v34(spc.mUnk_00, spc.mUnk_04, 0x14, 5, 0x1e, 0x10) == 0) {
         return;
     }
@@ -185,11 +185,11 @@ s32 CFieldTargetObjectMine::func_ov002_020f07b4(CFieldContext *a1, s32 a2, CFiel
     v3 = v2->mUnk_00 - v1->mUnk_00;
     sp0.mUnk_00 = v3;
     sp0.mUnk_04 = v2->mUnk_04 - v1->mUnk_04;
-    if (func_02003228(v3) > a2 || func_02003228(sp0.mUnk_04) > a2) {
+    if (AbsValue(v3) > a2 || AbsValue(sp0.mUnk_04) > a2) {
         return 0;
     }
     v4 = 0;
-    v4 = sp0.func_020031ac() <= FX_Mul(a2, a2) ? 1 : v4;
+    v4 = sp0.LengthSquared() <= FX_Mul(a2, a2) ? 1 : v4;
     return v4;
 }
 

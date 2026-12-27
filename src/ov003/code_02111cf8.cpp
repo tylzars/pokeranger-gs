@@ -155,8 +155,7 @@ CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e4c(Unk020031ac a1, Unk020
             v5 = (CSkyShotObject *) mUnk_08[v4];
             if (v5 && !v5->mUnk_04_0) {
                 v6 = &mUnk_18[a4];
-                v5->func_ov003_0210a90c(&data_ov003_02123148->mUnk_e08, v6->mUnk_08, -1,
-                                          5);
+                v5->func_ov003_0210a90c(&data_ov003_02123148->mUnk_e08, v6->mUnk_08, -1, 5);
                 v5->func_v5(1, 0);
                 v5->func_ov003_021125a0();
                 v5->mUnk_1e8 = v5->mUnk_1e8 | 0x80;

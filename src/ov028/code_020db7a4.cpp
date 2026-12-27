@@ -205,16 +205,16 @@ static inline s32 func_ov028_020dbc7c_inline3(const UnkS16x4 *a0) {
 }
 
 s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
-    CTouchPanel *t = gGameData.func_02001d9c();
+    CTouchPanel *t = gTouchInput.GetTouchPanel();
     s32 v1 = func_ov028_020dbc7c_inline2(this);
     UnkStruct_020b617c *v3 = &data_020b617c;
-    CPadKey *v4 = &gChapterProgress.mUnk_00;
+    CPadKey *v4 = &gKeyInput.mPad;
     s32 v2 = 0;
 
-    if (t->mUnk_0c) {
+    if (t->mPressed) {
         s32 i;
-        s16 x = t->mUnk_04;
-        s16 y = t->mUnk_06;
+        s16 x = t->mX;
+        s16 y = t->mY;
 
         for (i = 0; i < 3; i++) {
             if (mUnk_21c[i].mUnk_00 == 1) {
@@ -319,8 +319,7 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
         mUnk_04[1].func_0200abe0();
         mUnk_04[1].func_0200abec();
         mUnk_f4[1].mUnk_04.mUnk_00 = &mUnk_04[1];
-        mUnk_f4[1].mUnk_04.func_0200b888(
-            data_020bd32c.func_0205c3a4_inline2(), 0x1000, 0);
+        mUnk_f4[1].mUnk_04.func_0200b888(data_020bd32c.func_0205c3a4_inline2(), 0x1000, 0);
         mUnk_f4[1].mUnk_00 = 1;
         mUnk_f4[1].mUnk_8c = 0x50000;
         mUnk_f4[1].mUnk_90 = 0x20000;

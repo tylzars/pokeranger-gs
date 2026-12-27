@@ -133,30 +133,30 @@ void CDemoLargeBmpMapLayerPlane::func_ov028_020d76f0(s32 a1, s32 a2, s32 a3) {
 }
 
 s32 CDemoLargeBmpMap::func_ov028_020d7720(s32 a1) {
-    struct Unk02003040B *b0;
+    struct AcfHeader *b0;
 
     if (mUnk_e20c == 0) {
         return 0;
     }
     b0 = 0;
-    func_02003058(&b0, (struct Unk02003040B *) mUnk_e20c);
-    return func_02003094(&b0, a1);
+    SetAcfHeader(&b0, (struct AcfHeader *) mUnk_e20c);
+    return GetAcfFileSize(&b0, a1);
 }
 
 s32 CDemoLargeBmpMap::func_ov028_020d776c(s32 a1, void *a2) {
     s32 *v1;
     s32 v2;
     s32 v3;
-    struct Unk02003040B *b0;
+    struct AcfHeader *b0;
 
     if (mUnk_e20c != 0) {
         b0 = 0;
-        func_02003058(&b0, (struct Unk02003040B *) mUnk_e20c);
-        v1 = (s32 *) func_02003060(&b0, a1);
-        v2 = func_020030c4(&b0, a1);
-        v3 = func_02003094(&b0, a1);
+        SetAcfHeader(&b0, (struct AcfHeader *) mUnk_e20c);
+        v1 = (s32 *) GetAcfFileData(&b0, a1);
+        v2 = GetAcfFileCompression(&b0, a1);
+        v3 = GetAcfFileSize(&b0, a1);
         if (v2 != 0) {
-            if ((*v1 & 0xf0) == 0x10) {
+            if ((*v1 & 0xf0) == COMPRESSION_TYPE_LZ) {
                 func_02079fa8(v1, (struct Unk0200bb78 **) a2);
             }
         } else {
@@ -185,12 +185,12 @@ Unkov028_020d7844::~Unkov028_020d7844() {
 void Unkov028_020d7844::func_ov028_020d7884(s32 a1) {
     CBinaryFileLoadManage *v1;
 
-    v1 = *&data_020aa2d4;
-    v1->func_v0(this, a1, 0, 0);
+    v1 = *&gBinaryFileLoadManage;
+    v1->Load(this, a1, 0, 0);
 }
 
 void Unkov028_020d7844::func_ov028_020d78b8() {
-    mUnk_00.func_02002150();
+    mUnk_00.Unload();
 }
 
 void Unkov028_020d7844::func_ov028_020d78c4() {

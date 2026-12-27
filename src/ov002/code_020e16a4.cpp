@@ -135,7 +135,7 @@ static inline u8 func_ov002_020e18b4_inline2(Unk020bd32c *a) {
 }
 
 static inline s32 func_ov002_020e18b4_inline3(CBinaryFileLoadManage *a) {
-    return a->mUnk_668 != a->mUnk_66a;
+    return a->mQueueReadIndex != a->mQueueWriteIndex;
 }
 
 static inline s32 func_ov002_020e18b4_inline4(CFieldContext *a, s32 b) {
@@ -160,7 +160,7 @@ static inline void func_ov002_020e18b4_inline6(CFieldActor *a, s32 b) {
 }
 
 static inline void func_ov002_020e18b4_inline7(s32 a) {
-    data_020aa2d4->func_02002960(a, "BinaryFileLoadManage.h", 0x18a, "");
+    gBinaryFileLoadManage->SetAsync(a, "BinaryFileLoadManage.h", 0x18a, "");
 }
 
 static inline void func_ov002_020e18b4_inline8(Unk020bd32c *a, u32 b) {
@@ -276,10 +276,10 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
         }
         case 4: {
             s32 b = 0;
-            if (data_020b61b0.func_02022580(0) == 1 && !func_ov002_020e18b4_inline3((*&data_020aa2d4))) {
-                CBinaryFileLoadManage *m = data_020aa2d4;
-                s32 o = m->mUnk_08;
-                m->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
+            if (data_020b61b0.func_02022580(0) == 1 && !func_ov002_020e18b4_inline3((*&gBinaryFileLoadManage))) {
+                CBinaryFileLoadManage *m = gBinaryFileLoadManage;
+                s32 o = m->mIsAsync;
+                m->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
                 for (s32 i = 0; i < 2; i++) {
                     if (mUnk_d0[i] != -1) {
                         s32 c;

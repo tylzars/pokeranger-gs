@@ -69,10 +69,10 @@ void CEnvEffMassEmitter::func_02036c80() {
     struct Unk020398bcC *v3;
 
     for (s32 v1 = 0; v1 < 4; v1++) {
-        v2 = (struct Unk02037244X *) func_020010ec(mUnk_3dc[v1] * 0xa4, 4);
+        v2 = (struct Unk02037244X *) AllocMemory(mUnk_3dc[v1] * 0xa4, 4);
         mUnk_41c = v2;
         (&mUnk_438)[v1] = v2;
-        v3 = (struct Unk020398bcC *) func_020010ec(mUnk_3dc[v1] << 7, 4);
+        v3 = (struct Unk020398bcC *) AllocMemory(mUnk_3dc[v1] << 7, 4);
         mUnk_418 = v3;
         (&mUnk_428)[v1] = mUnk_418;
     }
@@ -160,13 +160,26 @@ struct Unk020a4238 {
 };
 
 struct Unk020a4238 data_020a4238[20] = {
-    {func_02037c78, 0}, {func_020382f0, 0}, {func_02038614, 0},
-    {func_020388a0, 0}, {func_02038bcc, 0}, {func_0203966c, 0},
-    {func_02037c78, 0}, {func_02037c78, 0}, {func_02039924, 0},
-    {(void (*)(struct Unk020382f0 *, struct Unk020382f0B *, struct Unk02037244X *)) func_02037f34, 0}, {func_0203812c, 0}, {func_02038960, 0},
-    {func_02038a0c, 0}, {func_02038f5c, 0}, {func_020392e4, 0},
-    {func_02039924, 0}, {func_02039e60, 0}, {func_02039c6c, 0},
-    {func_0203a14c, 0}, {func_02039924, 0}};
+    {func_02037c78, 0},
+    {func_020382f0, 0},
+    {func_02038614, 0},
+    {func_020388a0, 0},
+    {func_02038bcc, 0},
+    {func_0203966c, 0},
+    {func_02037c78, 0},
+    {func_02037c78, 0},
+    {func_02039924, 0},
+    {(void (*)(struct Unk020382f0 *, struct Unk020382f0B *, struct Unk02037244X *)) func_02037f34, 0},
+    {func_0203812c, 0},
+    {func_02038960, 0},
+    {func_02038a0c, 0},
+    {func_02038f5c, 0},
+    {func_020392e4, 0},
+    {func_02039924, 0},
+    {func_02039e60, 0},
+    {func_02039c6c, 0},
+    {func_0203a14c, 0},
+    {func_02039924, 0}};
 const struct Unk0209bdb8 data_0209c206 = {2, {0, 0}, 4096, -128, 0};
 const struct Unk0209bdb8 data_0209c1fc = {2, {0, 0}, 0x1000, -64, 0};
 const struct Unk0209bdb8 data_0209c1de = {2, {0, 0}, 2048, -256, 0};

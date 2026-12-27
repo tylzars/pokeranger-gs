@@ -15,7 +15,6 @@ class CCommuDataManager;
 class CCommuFieldUpperNormal;
 class CCommuFieldUpperMap;
 
-
 class CCommuIcon {
 public:
     CCommuIcon();

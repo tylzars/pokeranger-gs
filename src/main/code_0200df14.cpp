@@ -1,7 +1,7 @@
 #include "main/code_0200da64.h"
 
-// Unused, and dropped by the linker. This file leaves the inline functions and the vtable of CScene, in the order that a
-// scene gives which overrides the usual methods; which scene that was is not known.
+// Unused, and dropped by the linker. This file leaves the inline functions and the vtable of CScene, in the order that
+// a scene gives which overrides the usual methods; which scene that was is not known.
 class CUnusedScene : public CScene {
 public:
     virtual ~CUnusedScene() {}

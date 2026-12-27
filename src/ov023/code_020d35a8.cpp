@@ -279,7 +279,7 @@ void CWaterEnemyObject::func_ov023_020d3e08(Unk020031ac *a1, s32 a2, s32 a3) {
     v2 = a1->mUnk_00 - func_v11()->mUnk_00;
     mUnk_204.mUnk_00 = func_v11()->mUnk_00 + (v2 >> 1);
     mUnk_204.mUnk_04 = func_v11()->mUnk_04 + (v1 >> 1);
-    mUnk_714 = -func_02003108(v2, v1) >> 1;
+    mUnk_714 = -ComputeApproxLength(v2, v1) >> 1;
     mUnk_718 = -a2;
     mUnk_20c = a1->mUnk_00;
     mUnk_210 = a1->mUnk_04;

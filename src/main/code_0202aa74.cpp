@@ -176,7 +176,7 @@ void CEnvEffectStorm::func_v7(void *a1) {
     func_020293ec(&spc, 0);
     mUnk_108 = 4;
     mUnk_10c = 8;
-    mUnk_110 = (struct Unk0202ac50D *) func_020010ec(mUnk_108 * 0x4c8, 4);
+    mUnk_110 = (struct Unk0202ac50D *) AllocMemory(mUnk_108 * 0x4c8, 4);
     v6 = mUnk_110;
     for (v7 = 0; v7 < mUnk_108; v7++) {
         v6->mUnk_00 = 0;

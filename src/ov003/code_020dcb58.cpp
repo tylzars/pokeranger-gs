@@ -978,7 +978,7 @@ s32 CCapturePlayer::func_ov003_020de9c0(s32 a1, s32 a2, s32 a3) {
             if (a0->mUnk_90 < 0xe0f) {
                 a0->mUnk_90++;
             }
-            if (a0->mUnk_150.func_020031ac() >= 0x40000) {
+            if (a0->mUnk_150.LengthSquared() >= 0x40000) {
                 a0->mUnk_2738 += 0xc;
                 if (a0->mUnk_2738 >= 0x3ff) {
                     a0->mUnk_2738 = 0x3ff;
@@ -1168,7 +1168,7 @@ void CCapturePlayer::func_ov003_020df1a8() {
     mUnk_170.func_ov003_020e53e8(v3);
     if (mUnk_170.CLineBase::mUnk_08 != 0) {
         if (mUnk_159 == 1) {
-            gGameData.func_02001d9c();
+            gTouchInput.GetTouchPanel();
         } else {
             mUnk_33bc.mUnk_148.mUnk_18 = 0x800;
             mUnk_33bc.mUnk_148.mUnk_1c = 0x800;
@@ -2536,7 +2536,7 @@ s32 CCapturePlayer::func_ov003_020e1a78(Vec3 *a1) {
         return 0;
     }
     v4 = 0;
-    v4 = sp0.func_020031ac() <= (s32) (((s64) v3 * v3 + 0x800) >> 12) ? 1 : v4;
+    v4 = sp0.LengthSquared() <= (s32) (((s64) v3 * v3 + 0x800) >> 12) ? 1 : v4;
     return v4;
 }
 
@@ -2546,7 +2546,7 @@ s32 CCapturePlayer::func_ov003_020e1af8(void *a1, s32 a2) {
     b0.x = mUnk_134.mUnk_00 << 0xc;
     b0.y = mUnk_134.mUnk_04 << 0xc;
     b0.z = a2 + 0x4000;
-    return func_02003be4(a1, (UnkS32x3 *) &b0);
+    return DoesCircleOverlapSegment(a1, (UnkS32x3 *) &b0);
 }
 
 struct Unkov003_020e1b34X {
@@ -2770,7 +2770,7 @@ void CCapturePlayer::func_ov003_020e20c0(Unk020031ac *a1, s32 a2, s32 a3, s32 a4
         pos.mUnk_00 -= cur->mUnk_00;
         pos.mUnk_04 -= cur->mUnk_04;
         u16 ang = FX_Atan2Idx(pos.mUnk_04, pos.mUnk_00);
-        s32 len = func_02003108(pos.mUnk_00, pos.mUnk_04) / 0xf;
+        s32 len = ComputeApproxLength(pos.mUnk_00, pos.mUnk_04) / 0xf;
         o->mUnk_b0.func_02013a88(ang, len);
     }
     p->mUnk_23f = 0xf;
@@ -2792,7 +2792,7 @@ void CCapturePlayer::func_ov003_020e21c8(Unk020031ac *a1, CCaptureCircle *a2, s3
         diff.mUnk_00 -= pos->mUnk_00;
         diff.mUnk_04 -= pos->mUnk_04;
         u16 angle = FX_Atan2Idx(diff.mUnk_04, diff.mUnk_00);
-        s32 length = func_02003108(diff.mUnk_00, diff.mUnk_04) / 0xf;
+        s32 length = ComputeApproxLength(diff.mUnk_00, diff.mUnk_04) / 0xf;
         actors[i].mUnk_b0.func_02013a88(angle, length);
     }
     mUnk_23f = 0xf;

@@ -4,14 +4,14 @@ void UpdateSessionShutDown(void);
 s32 IsLinkActive(void);
 void CreateSessionWork(s32 a0);
 void UpdateSessionStart(void);
-void func_02001124(void *a0);
+void FreeMemory(void *a0);
 void ReleaseCommandTable(void);
 
 void ReleaseSessionWork(void) {
     if (gSessionWork != 0) {
         ReleaseCommandTable();
         if (gSessionWork != 0) {
-            func_02001124(gSessionWork);
+            FreeMemory(gSessionWork);
         }
         gSessionWork = 0;
     }

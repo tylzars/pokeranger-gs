@@ -89,8 +89,8 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, s32
     CTouchPanel *a;
     CPadKey *b;
 
-    a = gGameData.func_02001d9c();
-    b = &gChapterProgress.mUnk_00;
+    a = gTouchInput.GetTouchPanel();
+    b = &gKeyInput.mPad;
     switch (mUnk_17) {
         case 0:
             if (::func_ov003_02109744_inline(&mUnk_18) && func_ov003_02109744_inline2(&mUnk_18)) {
@@ -145,7 +145,7 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, s32
                     data_020b617c.func_0202208c(0x15a);
                     mUnk_0c = 1;
                 }
-                if (a->mUnk_0c != 0 || (u16) (b->mUnk_06 & 1) != 0) {
+                if (a->mPressed != 0 || (u16) (b->mPressed & 1) != 0) {
                     a1->mUnk_23b0->func_ov003_020d41c8(0);
                     if (mUnk_16 < mUnk_08->mUnk_20) {
                         data_020bd32c.func_0205c4b0(0, (s16) mUnk_08->mUnk_00[mUnk_16]);

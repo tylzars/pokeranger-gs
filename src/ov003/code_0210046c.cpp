@@ -268,7 +268,7 @@ s32 Unkov003_02122cd8::func_ov003_02100998(Vec3 *a1) {
     b8.mUnk_04 = a1->z - mUnk_104->z;
     b0.mUnk_00 = mUnk_108.x;
     b0.mUnk_04 = mUnk_108.z;
-    return func_0200316c(&b0, &b8);
+    return DotVectors(&b0, &b8);
 }
 
 void Unkov003_02122cd8::func_ov003_021009ec(s32 a1, s32 a2) {
@@ -583,7 +583,7 @@ void CSkyContext::InitBase(s32 a1) {
         data_020b6468.func_02023648(0xb);
     }
     mUnk_d24.func_ov003_0210bb3c();
-    data_020aa2d4->func_02002960(1, "SkyContext.cpp", 0x2a1, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(1, "SkyContext.cpp", 0x2a1, __FUNCTION__);
     for (s32 i = 0; i <= 10; i++) {
         func_0200e9cc(v5, i + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }
@@ -632,7 +632,6 @@ void CSkyContext::func_ov003_0210199c(void *a1) {
 void CSkyContext::func_ov003_021019cc() {
     MI_CpuFill8(mUnk_2230, 0, 0x20);
 }
-
 
 struct Unk02009064 *CStaffrollContext::func_ov003_021019e8(s32 a1) {
     s32 v1;

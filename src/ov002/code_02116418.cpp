@@ -118,7 +118,7 @@ CReleaseScene::CReleaseScene() {
 CReleaseScene::~CReleaseScene() {}
 
 void CReleaseScene::InitGraphics() {
-    data_020aa2d4->func_02002960(0, "ReleaseScene.cpp", 0x63, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "ReleaseScene.cpp", 0x63, __FUNCTION__);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 3, 1);
     data_020aa7a0.func_02009dd0(7);
@@ -207,8 +207,8 @@ void CReleaseScene::ReleaseResource() {
 }
 
 s32 CReleaseScene::func_v2() {
-    gChapterProgress.func_0200148c();
-    gGameData.func_02001d9c();
+    gKeyInput.GetPadKey();
+    gTouchInput.GetTouchPanel();
     UnkStruct_020b617c *t = &data_020b617c;
 
     if (mUnk_10 == 0 && data_020b61b0.func_02022664(0)) {
@@ -499,12 +499,12 @@ void CReleaseScene::func_ov002_021175d4() {
         return;
     }
     UnkStruct_020b617c *b1 = &data_020b617c;
-    v1 = gGameData.func_02001d9c();
-    if (v1->mUnk_0c == 0) {
+    v1 = gTouchInput.GetTouchPanel();
+    if (v1->mPressed == 0) {
         return;
     }
-    v2 = v1->mUnk_04;
-    v4 = v1->mUnk_06;
+    v2 = v1->mX;
+    v4 = v1->mY;
     for (v3 = 0, v5 = 0; v3 < mUnk_18; v3++) {
         s32 v6 = func_ov002_02117e00(v3) - 0x20;
         s32 v7 = func_ov002_02117f20(v3) - 0x20;
@@ -558,14 +558,14 @@ s32 CReleaseScene::func_ov002_02117838() {
     if (mUnk_25fc[16].mUnk_04 == 1 || mUnk_20 == 0) {
         return 0;
     }
-    v7 = gGameData.func_02001d9c();
-    if (v7->mUnk_0c != 0) {
-        s32 v8 = v7->mUnk_04;
+    v7 = gTouchInput.GetTouchPanel();
+    if (v7->mPressed != 0) {
+        s32 v8 = v7->mX;
         s32 v9 = b0.mUnk_00;
         s32 v10 = b0.mUnk_04;
         s32 v11 = v9 + 0x70;
         s32 v12 = v10 + 0x18;
-        s32 v13 = v7->mUnk_06;
+        s32 v13 = v7->mY;
 
         if (v8 > v9 && v8 < v11 && v13 > v10 && v13 < v12) {
             b1->func_0202208c(0xe3);
@@ -584,14 +584,14 @@ s32 CReleaseScene::func_ov002_0211791c() {
     if (mUnk_25fc[19].mUnk_00->mUnk_04_0 == 0) {
         return 0;
     }
-    v3 = gGameData.func_02001d9c();
-    if (v3->mUnk_0c != 0) {
-        s32 v4 = v3->mUnk_04;
+    v3 = gTouchInput.GetTouchPanel();
+    if (v3->mPressed != 0) {
+        s32 v4 = v3->mX;
         s32 v5 = b0.mUnk_00;
         s32 v6 = b0.mUnk_04;
         s32 v7 = v5 + 0x20;
         s32 v8 = v6 + 0x20;
-        s32 v9 = v3->mUnk_06;
+        s32 v9 = v3->mY;
 
         if (v4 > v5 && v4 < v7 && v9 > v6 && v9 < v8) {
             b1->func_0202208c(0xe7);
@@ -599,7 +599,7 @@ s32 CReleaseScene::func_ov002_0211791c() {
             return 1;
         }
     }
-    if ((u16) (gChapterProgress.func_0200148c()->mUnk_06 & 2) == 0) {
+    if ((u16) (gKeyInput.GetPadKey()->mPressed & 2) == 0) {
         return 0;
     }
     b1->func_0202208c(0xe7);
@@ -769,8 +769,8 @@ void CReleaseScene::func_ov002_021180a8() {
                 s32 d = mUnk_25fc[i].mUnk_00->func_v11()->mUnk_00 - pos.mUnk_00;
                 s32 r;
 
-                if (func_02003228(d) < 0x1000) {
-                    r = func_02003234(2);
+                if (AbsValue(d) < 0x1000) {
+                    r = RandomBelow(2);
                 } else {
                     r = d > 0 ? 0 : 1;
                 }

@@ -123,7 +123,7 @@ void CFieldScene::LoadResource() {
     a += (~(u32) func_ov002_020d3758 ==
           func_ov000_020d0460((void (*)(void)) func_ov002_020d1b80, func_ov002_020d3758, 0)) *
          0x3a1;
-    data_020aa2d4->func_02002960(0, "FieldScene.cpp", 233, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "FieldScene.cpp", 233, __FUNCTION__);
     data_020aa770.func_0200910c(0x100010e);
     data_020aa770.func_0200910c(0x100010a);
     a -= (~(u32) func_ov002_020d3778 ==
@@ -382,14 +382,14 @@ void CFieldScene::InitData(s32 a1, s32 a2) {
     v1->mUnk_5a = mUnk_14->func_v11(-1)->func_v11()->mUnk_00 >> 0xc;
     v1->mUnk_5c = mUnk_14->func_v11(-1)->func_v11()->mUnk_04 >> 0xc;
     mUnk_14->func_v9(v1);
-    data_020aa2d4->func_02002960(1, "FieldScene.cpp", 0x2b5, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(1, "FieldScene.cpp", 0x2b5, __FUNCTION__);
 }
 
 void CFieldScene::ReleaseResource() {
     CFieldState *v1;
 
-    data_020aa2d4->func_020028bc();
-    data_020aa2d4->func_02002960(0, "FieldScene.cpp", 0x2c6, __FUNCTION__);
+    gBinaryFileLoadManage->CancelAllLoads();
+    gBinaryFileLoadManage->SetAsync(0, "FieldScene.cpp", 0x2c6, __FUNCTION__);
     v1 = mUnk_10;
     if (v1 != 0) {
         v1->func_v4(mUnk_14);

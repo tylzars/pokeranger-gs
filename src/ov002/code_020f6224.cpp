@@ -13,17 +13,17 @@ void func_ov002_020f6224(struct UnkStruct_020f6224 *a0) {
     a0->mUnk_04 = 0;
     a0->mUnk_08 = 0;
     a0->mUnk_24 = 0;
-    a0->mUnk_0c.func_02002150();
+    a0->mUnk_0c.Unload();
 }
 
 void UnkStruct_020f6224::func_ov002_020f6248() {
-    mUnk_0c.func_02002150();
+    mUnk_0c.Unload();
 }
 
 s32 UnkStruct_020f6224::func_ov002_020f6258(CActorDataManage *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                                             s32 a8, s32 a9, s32 a10) {
     if (mUnk_00 == 0) {
-        data_020aa2d4->func_v0(&mUnk_0c, a2, 0, 1);
+        gBinaryFileLoadManage->Load(&mUnk_0c, a2, 0, 1);
         mUnk_40 = a1;
         mUnk_04 = a3;
         mUnk_08 = a4;
@@ -51,7 +51,7 @@ s32 UnkStruct_020f6224::func_ov002_020f62f8() {
             if (v2 != 0) {
                 mUnk_24 = mUnk_40->func_0200e688(&mUnk_0c, mUnk_04, mUnk_08 | 0x10, mUnk_28, mUnk_2c, mUnk_30, mUnk_34,
                                                  mUnk_38, mUnk_3c);
-                mUnk_0c.func_02002150();
+                mUnk_0c.Unload();
                 mUnk_00 = 2;
             }
             break;
@@ -297,7 +297,7 @@ void CFieldActor::func_v2(s32 a1) {
             mUnk_148.mUnk_3a = r | (g << 5) | (b << 10);
         }
     }
-    v9 = func_02003234(0x20);
+    v9 = RandomBelow(0x20);
     for (i = 0; i < 4; i++) {
         if (mUnk_5b0[i] == 0) {
             continue;
@@ -443,8 +443,8 @@ void CFieldActorManage::func_v3() {
         CFieldActor *v9 = ((CFieldActor **) mUnk_08)[i];
         if (v9 && v9->mUnk_04_0) {
             s32 v10 = (v9->mUnk_7dc & 0x20) != 0;
-            if (v10 || (func_02003228(pos.mUnk_00 - v9->func_v11()->mUnk_00) < 0xc0000 &&
-                        func_02003228(pos.mUnk_04 - v9->func_v11()->mUnk_04) < 0xa0000)) {
+            if (v10 || (AbsValue(pos.mUnk_00 - v9->func_v11()->mUnk_00) < 0xc0000 &&
+                        AbsValue(pos.mUnk_04 - v9->func_v11()->mUnk_04) < 0xa0000)) {
                 v9->func_v3();
             }
         }
@@ -462,7 +462,7 @@ s32 CFieldActor::func_v22(struct Unk020031ac a1) {
     mUnk_7e4.mUnk_00 = a1.mUnk_00;
     mUnk_7e4.mUnk_04 = a1.mUnk_04;
     v2 = func_v11()->mUnk_00 - a1.mUnk_00;
-    v3 = func_02003228(v2) < 0x1000 ? func_02003234(2) : v2 <= 0;
+    v3 = AbsValue(v2) < 0x1000 ? RandomBelow(2) : v2 <= 0;
     mUnk_7e0 = 1;
     if (v3 == 0) {
         v5 = a1.mUnk_00;

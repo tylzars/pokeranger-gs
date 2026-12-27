@@ -43,7 +43,7 @@
 #include "code_0207d4d8.h"
 #include "fs_file_seek.h"
 
-static inline void func_02001798_inline(UnkU16x2 *d) {
+static inline void ClearPoints_inline(UnkU16x2 *d) {
     UnkU16x2 t __attribute__((aligned(4)));
     UnkU16x2 *p = &t;
     p->mUnk_00 = 0;
@@ -52,27 +52,27 @@ static inline void func_02001798_inline(UnkU16x2 *d) {
 }
 
 CTouchPanel::CTouchPanel() {
-    func_02001798_inline(&mPos);
-    func_02001798_inline(&mStartPos);
-    mUnk_12 = 0x18;
-    mUnk_14 = 4;
-    func_02001798(-1);
-    mUnk_40 = 0;
+    ClearPoints_inline(&mPos);
+    ClearPoints_inline(&mLastPos);
+    mRepeatDelay = INPUT_REPEAT_DELAY;
+    mRepeatInterval = INPUT_REPEAT_INTERVAL;
+    ClearPoints(-1);
+    mReadIndex = 0;
     s32 j = 0;
     do {
-        mUnk_38[j] = 0;
+        mPointCounts[j] = 0;
         s32 i = 0;
         do {
-            func_02001798_inline(&mUnk_18[j][i]);
+            ClearPoints_inline(&mPoints[j][i]);
         } while (++i < 4);
     } while (++j < 2);
-    mUnk_16_0 = 0;
-    mUnk_17 = 0;
+    mIsIgnoring = 0;
+    mIgnoreTimer = 0;
 }
 
 CTouchPanel::~CTouchPanel() {}
 
-void CTouchPanel::func_v2() {
+void CTouchPanel::Update() {
     CTouchPanel *a0 = this;
     s32 v2;
     s32 v1;
@@ -80,286 +80,286 @@ void CTouchPanel::func_v2() {
     s32 v7;
     TPData sp0;
 
-    if (a0->func_v3(&sp0) == 0) {
+    if (a0->ReadSample(&sp0) == 0) {
         return;
     }
-    v1 = a0->mUnk_0d;
+    v1 = a0->mDown;
     v2 = sp0.touch & 0xff;
-    if (a0->mUnk_16_0) {
-        if (v2 != 0 && a0->mUnk_17 != 0) {
-            if (a0->mUnk_17 > 0) {
-                a0->mUnk_17 = a0->mUnk_17 - 1;
+    if (a0->mIsIgnoring) {
+        if (v2 != 0 && a0->mIgnoreTimer != 0) {
+            if (a0->mIgnoreTimer > 0) {
+                a0->mIgnoreTimer = a0->mIgnoreTimer - 1;
             }
             return;
         }
-        a0->mUnk_16_0 = 0;
-        a0->mUnk_17 = 0;
+        a0->mIsIgnoring = 0;
+        a0->mIgnoreTimer = 0;
     }
-    if (a0->mUnk_16_1) {
-        a0->mUnk_16_1 = v2 != 0;
+    if (a0->mHeldSinceReset) {
+        a0->mHeldSinceReset = v2 != 0;
     }
     v6 = v2 ^ v1;
-    a0->mUnk_0d = v2;
-    a0->mUnk_0c = v2 & v6;
-    a0->mUnk_0e = v1 & v6;
-    a0->mUnk_0f = 0;
-    if (a0->mUnk_0c != 0) {
-        a0->mUnk_10 = a0->mUnk_12;
-        a0->mUnk_0f = sp0.touch;
-    } else if (a0->mUnk_0d != 0 && (a0->mUnk_10 = a0->mUnk_10 - 1) == 0) {
-        a0->mUnk_10 = a0->mUnk_14;
-        a0->mUnk_0f = sp0.touch;
+    a0->mDown = v2;
+    a0->mPressed = v2 & v6;
+    a0->mReleased = v1 & v6;
+    a0->mRepeat = 0;
+    if (a0->mPressed != 0) {
+        a0->mRepeatTimer = a0->mRepeatDelay;
+        a0->mRepeat = sp0.touch;
+    } else if (a0->mDown != 0 && (a0->mRepeatTimer = a0->mRepeatTimer - 1) == 0) {
+        a0->mRepeatTimer = a0->mRepeatInterval;
+        a0->mRepeat = sp0.touch;
     }
     if (sp0.touch != 0) {
-        a0->mUnk_04 = sp0.x;
-        a0->mUnk_06 = sp0.y;
+        a0->mX = sp0.x;
+        a0->mY = sp0.y;
         v7 = sp0.validity;
         if (v7 == 0) {
-            a0->mUnk_08 = sp0.x;
-            a0->mUnk_0a = sp0.y;
+            a0->mLastX = sp0.x;
+            a0->mLastY = sp0.y;
             return;
         }
         switch (v7) {
-            case 1:
-                a0->mUnk_04 = a0->mUnk_08;
+            case TOUCH_VALIDITY_INVALID_X:
+                a0->mX = a0->mLastX;
                 break;
-            case 2:
-                a0->mUnk_06 = a0->mUnk_0a;
+            case TOUCH_VALIDITY_INVALID_Y:
+                a0->mY = a0->mLastY;
                 break;
-            case 3:
-                a0->mUnk_04 = a0->mUnk_08;
-                a0->mUnk_06 = a0->mUnk_0a;
+            case TOUCH_VALIDITY_INVALID:
+                a0->mX = a0->mLastX;
+                a0->mY = a0->mLastY;
                 break;
         }
-        if (a0->mUnk_0c == 0) {
+        if (a0->mPressed == 0) {
             return;
         }
-        a0->mUnk_0c = 0;
-        a0->mUnk_0d = 0;
-        a0->mUnk_0f = 0;
+        a0->mPressed = 0;
+        a0->mDown = 0;
+        a0->mRepeat = 0;
         return;
     }
-    a0->mUnk_04 = a0->mUnk_08;
-    a0->mUnk_06 = a0->mUnk_0a;
+    a0->mX = a0->mLastX;
+    a0->mY = a0->mLastY;
 }
 
-void CTouchPanel::func_02001798(s32 a1) {
-    switch (a1) {
+void CTouchPanel::ClearPoints(s32 index) {
+    switch (index) {
         case 0:
         case 1:
-            mUnk_38[a1] = 0;
+            mPointCounts[index] = 0;
             s32 i = 0;
             do {
-                func_02001798_inline(&mUnk_18[a1][i]);
+                ClearPoints_inline(&mPoints[index][i]);
             } while (++i < 4);
             break;
         default:
-            mUnk_40 = 0;
+            mReadIndex = 0;
             s32 j = 0;
             do {
-                mUnk_38[j] = 0;
+                mPointCounts[j] = 0;
                 s32 i = 0;
                 do {
-                    func_02001798_inline(&mUnk_18[j][i]);
+                    ClearPoints_inline(&mPoints[j][i]);
                 } while (++i < 4);
             } while (++j < 2);
             break;
     }
 }
 
-void CTouchPanel::func_02001854(s32 a1) {
-    func_02001798_inline(&mPos);
-    func_02001798_inline(&mStartPos);
-    mUnk_0c = 0;
-    mUnk_0d = 0;
-    mUnk_0e = 0;
-    mUnk_0f = 0;
-    mUnk_10 = 0;
-    mUnk_12 = 0x18;
-    mUnk_14 = 4;
-    mUnk_16_0 = 1;
-    mUnk_16_1 = 1;
-    mUnk_17 = a1;
+void CTouchPanel::Reset(s32 ignoreFrames) {
+    ClearPoints_inline(&mPos);
+    ClearPoints_inline(&mLastPos);
+    mPressed = 0;
+    mDown = 0;
+    mReleased = 0;
+    mRepeat = 0;
+    mRepeatTimer = 0;
+    mRepeatDelay = INPUT_REPEAT_DELAY;
+    mRepeatInterval = INPUT_REPEAT_INTERVAL;
+    mIsIgnoring = 1;
+    mHeldSinceReset = 1;
+    mIgnoreTimer = ignoreFrames;
 }
 
 CTouchPanelDirect::CTouchPanelDirect() {
-    data_020aa18c = this;
-    mUnk_92 = 0;
+    gTouchPanelDirect = this;
+    mIsAutoSampling = 0;
     mUnk_90 = 0;
-    mUnk_8c = 0;
+    mPointsWritten = 0;
 }
 
 CTouchPanelDirect::~CTouchPanelDirect() {
-    func_02001afc();
-    data_020aa18c = 0;
+    StopAutoSampling();
+    gTouchPanelDirect = NULL;
 }
 
-s32 CTouchPanelDirect::func_v3(TPData *a1) {
-    CTouchPanelDirect *a0 = this;
-    TPData *v1 __attribute__((aligned(4)));
-    s32 v2;
-    TPData sp0;
+s32 CTouchPanelDirect::ReadSample(TPData *sample) {
+    CTouchPanelDirect *self = this;
+    TPData *raw __attribute__((aligned(4)));
+    s32 index;
+    TPData rawPoint;
 
-    if (a0->mUnk_92 == 0) {
+    if (self->mIsAutoSampling == 0) {
         if (PM_GetLCDPower() == 1) {
-            v1 = &sp0;
-            v1->x = 0;
-            v1->y = 0;
-            v1->touch = 0;
-            v1->validity = 0;
+            raw = &rawPoint;
+            raw->x = 0;
+            raw->y = 0;
+            raw->touch = 0;
+            raw->validity = 0;
             do {
                 TP_RequestSamplingAsync();
-            } while (TP_WaitRawResult(v1) != 0);
-            TP_GetCalibratedPoint(a1, &sp0);
+            } while (TP_WaitRawResult(raw) != 0);
+            TP_GetCalibratedPoint(sample, &rawPoint);
         } else {
-            a1->x = 0;
-            a1->y = 0;
-            a1->touch = 0;
-            a1->validity = 3;
+            sample->x = 0;
+            sample->y = 0;
+            sample->touch = 0;
+            sample->validity = TOUCH_VALIDITY_INVALID;
         }
     } else {
-        a1->x = 0;
-        a1->y = 0;
-        a1->validity = 0;
-        a1->touch = 0;
-        a0->mUnk_40 = a0->mUnk_40 ^ 1;
-        if (a0->mUnk_8c != 0 && PM_GetLCDPower() == 1) {
-            v2 = a0->mUnk_40;
-            if (a0->mUnk_38[v2] != 0) {
-                a1->x = a0->mUnk_18[v2][0].mUnk_00;
-                a1->y = a0->mUnk_18[a0->mUnk_40][0].mUnk_02;
-                a1->validity = 0;
-                a1->touch = 1;
+        sample->x = 0;
+        sample->y = 0;
+        sample->validity = 0;
+        sample->touch = 0;
+        self->mReadIndex = self->mReadIndex ^ 1;
+        if (self->mPointsWritten != 0 && PM_GetLCDPower() == 1) {
+            index = self->mReadIndex;
+            if (self->mPointCounts[index] != 0) {
+                sample->x = self->mPoints[index][0].mUnk_00;
+                sample->y = self->mPoints[self->mReadIndex][0].mUnk_02;
+                sample->validity = 0;
+                sample->touch = 1;
             }
         } else {
-            a1->validity = 3;
-            a0->mUnk_38[a0->mUnk_40] = 0;
+            sample->validity = TOUCH_VALIDITY_INVALID;
+            self->mPointCounts[self->mReadIndex] = 0;
         }
-        a0->mUnk_8c = 0;
+        self->mPointsWritten = 0;
     }
     return 1;
 }
 
-void CTouchPanelDirect::func_02001ab8() {
-    if (mUnk_92 != 1) {
-        TP_RequestAutoSamplingStartAsync(0, 4, &mUnk_42, 9);
+void CTouchPanelDirect::StartAutoSampling() {
+    if (mIsAutoSampling != 1) {
+        TP_RequestAutoSamplingStartAsync(0, 4, &mSampleX, 9);
         TP_WaitBusy(2);
         TP_CheckError(2);
     }
-    mUnk_92 = 1;
+    mIsAutoSampling = 1;
 }
 
-s32 CTouchPanelDirect::func_02001afc() {
-    if (mUnk_92 == 1) {
+s32 CTouchPanelDirect::StopAutoSampling() {
+    if (mIsAutoSampling == 1) {
         TP_RequestAutoSamplingStopAsync();
         TP_WaitBusy(4);
         TP_CheckError(4);
     }
-    mUnk_92 = 0;
-    return 1;
+    mIsAutoSampling = 0;
+    return TRUE;
 }
 
-void func_02001b34(void) {
-    CTouchPanelDirect *v1;
-    UnkU16x2 *v6;
-    s32 v3;
-    s32 v5;
-    s32 v4;
-    s32 v2;
-    s16 v9;
-    TPData *v10;
-    TPData sp0;
+void UpdateTouchPoints(void) {
+    CTouchPanelDirect *panel;
+    UnkU16x2 *points;
+    s32 pointCount;
+    s32 i;
+    s32 latestIndex;
+    s32 writeIndex;
+    s16 sampleIndex;
+    TPData *rawPoint;
+    TPData point;
 
-    v1 = data_020aa18c;
-    if (data_020aa18c == 0) {
+    panel = gTouchPanelDirect;
+    if (gTouchPanelDirect == NULL) {
         return;
     }
-    if (v1->mUnk_92 != 1) {
+    if (panel->mIsAutoSampling != 1) {
         return;
     }
-    v2 = v1->mUnk_40 ^ 1;
-    if (v1->mUnk_8c == 0) {
-        v1->func_02001798(v2);
+    writeIndex = panel->mReadIndex ^ 1;
+    if (panel->mPointsWritten == 0) {
+        panel->ClearPoints(writeIndex);
     }
-    v4 = TP_GetLatestIndexInAuto();
-    v3 = 0;
-    v6 = v1->mUnk_18[v2];
-    for (v5 = 0; v5 < 4; v5++) {
-        v9 = v4 - v5;
-        if (v9 < 0) {
-            v9 += 9;
+    latestIndex = TP_GetLatestIndexInAuto();
+    pointCount = 0;
+    points = panel->mPoints[writeIndex];
+    for (i = 0; i < 4; i++) {
+        sampleIndex = latestIndex - i;
+        if (sampleIndex < 0) {
+            sampleIndex += 9;
         }
-        v10 = (TPData *) ((u8 *) v1 + 0x42 + (v9 << 3));
-        if (v10->validity == 0 && v10->touch != 0) {
-            TP_GetCalibratedPoint(&sp0, v10);
-            v3++;
-            v6->mUnk_00 = sp0.x;
-            v6->mUnk_02 = sp0.y;
-            v6++;
+        rawPoint = (TPData *) ((u8 *) panel + 0x42 + (sampleIndex << 3));
+        if (rawPoint->validity == 0 && rawPoint->touch != 0) {
+            TP_GetCalibratedPoint(&point, rawPoint);
+            pointCount++;
+            points->mUnk_00 = point.x;
+            points->mUnk_02 = point.y;
+            points++;
         }
     }
-    v1->mUnk_38[v2] = v3;
-    v1->mUnk_8c = 1;
+    panel->mPointCounts[writeIndex] = pointCount;
+    panel->mPointsWritten = 1;
 }
 
 CTouchPanelEmulator::CTouchPanelEmulator() {}
 
 CTouchPanelEmulator::~CTouchPanelEmulator() {}
 
-s32 CTouchPanelEmulator::func_v3(TPData *a1) {
-    CTouchPanelEmulator *a0 = this;
-    a1->x = a0->mUnk_42;
-    a1->y = a0->mUnk_44;
-    a1->touch = a0->mUnk_46;
-    a1->validity = a0->mUnk_48;
+s32 CTouchPanelEmulator::ReadSample(TPData *sample) {
+    CTouchPanelEmulator *self = this;
+    sample->x = self->mSampleX;
+    sample->y = self->mSampleY;
+    sample->touch = self->mSampleTouch;
+    sample->validity = self->mSampleValidity;
     return 1;
 }
 
-s32 CTouchPanelNone::func_v3(TPData *a1) {
+s32 CTouchPanelNone::ReadSample(TPData *sample) {
     return 0;
 }
 
-UnkStruct_02001c9c::UnkStruct_02001c9c() : mUnk_124(0) {}
+TouchInput::TouchInput() : mSourceKind(TOUCH_SOURCE_DIRECT) {}
 
-UnkStruct_02001c9c::~UnkStruct_02001c9c() {}
+TouchInput::~TouchInput() {}
 
-void UnkStruct_02001c9c::func_02001d10(s32 a1) {
-    TPCalibrateParam b0;
+void TouchInput::Init(s32 useAutoSampling) {
+    TPCalibrateParam calibrateParam;
 
     TP_Init();
-    if (TP_GetUserInfo(&b0) == 0) {
+    if (TP_GetUserInfo(&calibrateParam) == 0) {
         OS_Terminate();
     }
-    TP_SetCalibrateParam(&b0);
-    if (a1 != 0) {
-        mUnk_00.func_02001ab8();
+    TP_SetCalibrateParam(&calibrateParam);
+    if (useAutoSampling != 0) {
+        mDirect.StartAutoSampling();
     }
-    mUnk_00.func_02001854(-1);
+    mDirect.Reset(-1);
 }
 
-void UnkStruct_02001c9c::func_02001d64() {
-    CTouchPanel *v1 = &mUnk_00;
-    CTouchPanel *v2 = &mUnk_94;
-    CTouchPanel *v3 = &mUnk_e0;
+void TouchInput::Update() {
+    CTouchPanel *direct = &mDirect;
+    CTouchPanel *emulator = &mEmulator;
+    CTouchPanel *none = &mNone;
 
-    v1->func_v2();
-    v2->func_v2();
-    v3->func_v2();
+    direct->Update();
+    emulator->Update();
+    none->Update();
 }
 
-CTouchPanel *UnkStruct_02001c9c::func_02001d9c() {
-    switch (mUnk_124) {
-        case 0:
-            return &mUnk_00;
+CTouchPanel *TouchInput::GetTouchPanel() {
+    switch (mSourceKind) {
+        case TOUCH_SOURCE_DIRECT:
+            return &mDirect;
         default:
-            return &mUnk_00;
-        case 1:
-            return &mUnk_94;
-        case 2:
-            return &mUnk_e0;
+            return &mDirect;
+        case TOUCH_SOURCE_EMULATOR:
+            return &mEmulator;
+        case TOUCH_SOURCE_NONE:
+            return &mNone;
     }
 }
 
-CTouchPanelDirect *data_020aa18c;
+CTouchPanelDirect *gTouchPanelDirect;
 
-UnkStruct_02001c9c gGameData;
+TouchInput gTouchInput;

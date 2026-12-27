@@ -94,7 +94,7 @@ inline CSkyContext::~CSkyContext() {}
 void CStaffrollScene::LoadResource() {
     CStaffrollContext *v1;
 
-    data_020aa2d4->func_02002960(0, "StaffrollScene.cpp", 0x94, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(0, "StaffrollScene.cpp", 0x94, __FUNCTION__);
     v1 = new CStaffrollContext;
     mUnk_14 = v1;
     mUnk_10 = v1->func_v6(5);
@@ -112,8 +112,8 @@ void CStaffrollScene::func_ov003_02118914() {
 void CStaffrollScene::ReleaseResource() {
     CSkyContext *v2;
 
-    data_020aa2d4->func_020028bc();
-    data_020aa2d4->func_02002960(0, "StaffrollScene.cpp", 0xc0, __FUNCTION__);
+    gBinaryFileLoadManage->CancelAllLoads();
+    gBinaryFileLoadManage->SetAsync(0, "StaffrollScene.cpp", 0xc0, __FUNCTION__);
     mUnk_14->func_v5();
     v2 = mUnk_14;
     if (v2 != 0) {

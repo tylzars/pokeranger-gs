@@ -1163,9 +1163,9 @@ void CCapturePokemon::func_ov003_020f0fa4(s32 a1) {
     v2 = data_ov003_0211e134.mUnk_00.mUnk_04 != 0;
     if (v2 != 0) {
         func_ov003_020f752c(v1);
-        data_020aa0c8.func_02000ff0(3);
+        gHeaps.SetCurrent(3);
         func_ov003_020f7694();
-        data_020aa0c8.func_02000ff0(2);
+        gHeaps.SetCurrent(2);
     } else {
         func_ov003_020f10d4(v1);
     }
@@ -2135,7 +2135,7 @@ BOOL CCapturePokemon::func_v30(s32 a1, Unkov003_020f26f4 *a2) {
             Unk020031ac v16;
             v16.mUnk_00 = v15->mUnk_00 - v14.mUnk_00;
             v16.mUnk_04 = v15->mUnk_04 - v14.mUnk_04;
-            if (v16.func_020031ac() >= 0x1000) {
+            if (v16.LengthSquared() >= 0x1000) {
                 mUnk_b0.func_020139a0(&v14, a2->mUnk_00.mUnk_06);
             }
             mUnk_6e4 = a2->mUnk_00.mUnk_06;
