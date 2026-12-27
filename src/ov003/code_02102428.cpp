@@ -638,9 +638,9 @@ s32 StartSkyPaletteFadeSyscall(StartSkyPaletteFadeSyscallArgs *args) {
     return 0;
 }
 
-s32 StartSkyEnvOffsetYMoveSyscall(Vec2 *args) {
-    s32 to = args->mX << 0xc;
-    s32 frames = args->mY;
+s32 StartSkyEnvOffsetYMoveSyscall(StartSkyEnvOffsetYMoveSyscallArgs *args) {
+    s32 to = args->mOffsetY << 0xc;
+    s32 frames = args->mFrames;
     CSkyEnvEffectManage *envEffects = gCurrentSkyContext->mEnvEffectManage;
     envEffects->mOffsetYFrames = 0;
     envEffects->mOffsetYFrameCount = frames;

@@ -6,6 +6,7 @@
 class CActorDLCell;
 
 #include "types.h"
+#include "script_args.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02012314.h"
 #include "ov028/code_020d4e70.h"
@@ -152,6 +153,16 @@ public:
 void SetDemoObjectDrawParams(CDemoObject::CDraw *draw, s32 x, s32 y, s32 scale, s32 sortKey);
 void SetDemoActorDrawParams(CDemoActor::CDraw *draw, s32 x, s32 y, s32 scale, CActorDLCell *cell, s32 sortKey);
 
+struct StartDemoObjectScriptFunctionSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mFunctionName;
+};
+
+struct SetDemoObjectFacingModeSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mFacingMode;
+};
+
 s32 StartDemoObjectSwaySyscall(s32 *args);
 s32 StopDemoObjectSyscall(s32 *args);
 s32 IsDemoObjectBusySyscall(s32 *args);
@@ -163,7 +174,7 @@ s32 ResumeDemoObjectScriptSyscall(s32 *args);
 s32 SuspendDemoObjectScriptSyscall(s32 *args);
 s32 EnableDemoObjectSyscall(s32 *args);
 s32 DisableDemoObjectSyscall(s32 *args);
-s32 SetDemoObjectFacingAngleSyscall(struct Vec2 *args);
+s32 SetDemoObjectFacingAngleSyscall(struct ObjectAngleSyscallArgs *args);
 s32 StartDemoObjectSpeedChangeSyscall(s32 *args);
 s32 NopDemoSyscall33(s32 *args);
 s32 StartDemoObjectScaleChangeSyscall(s32 *args);
@@ -172,7 +183,7 @@ s32 SetDemoObjectSortKeySyscall(s32 *args);
 s32 SetDemoObjectSolidColorSyscall(s32 *args);
 s32 ClearDemoObjectSolidColorSyscall(s32 *args);
 s32 SetDemoObjectAnimSpeedSyscall(s32 *args);
-s32 SetDemoObjectFacingModeSyscall(struct Vec2 *args);
+s32 SetDemoObjectFacingModeSyscall(struct SetDemoObjectFacingModeSyscallArgs *args);
 void GetFreeDemoObjectIndexSyscall(void);
 s32 StartDemoObjectRotationSyscall(s32 *args);
 s32 SpawnDemoRisingGroupSyscall(s32 *args);
@@ -200,7 +211,7 @@ s32 MoveDemoObjectInArcSyscall(s32 *args);
 s32 SetDemoObjectPositionSyscall(s32 *args);
 s32 GetDemoObjectXSyscall(s32 *args);
 s32 GetDemoObjectYSyscall(s32 *args);
-s32 SetDemoObjectAnimSyscall(struct Vec2 *args);
+s32 SetDemoObjectAnimSyscall(struct ObjectAnimSyscallArgs *args);
 BOOL IsDemoObjectAnimUnfinishedSyscall(s32 *args);
-s32 StartDemoObjectScriptFunctionSyscall(Vec2 *args);
+s32 StartDemoObjectScriptFunctionSyscall(StartDemoObjectScriptFunctionSyscallArgs *args);
 s32 SetDemoCameraPositionSyscall(Vec2 *args);

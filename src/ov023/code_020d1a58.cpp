@@ -49,12 +49,12 @@ s32 DisableWaterEnemySyscall(s32 *args) {
     return 0;
 }
 
-s32 SetWaterEnemyFacingAngleSyscall(Vec2 *args) {
+s32 SetWaterEnemyFacingAngleSyscall(EnemyFacingSyscallArgs *args) {
     u16 angle;
     CWaterEnemyObject *enemy;
 
-    angle = args->mY;
-    enemy = FindWaterEnemyObject(args->mX);
+    angle = args->mAngle;
+    enemy = FindWaterEnemyObject(args->mEnemyId);
     if (enemy != NULL) {
         enemy->SetFacingAngle(angle);
     }
@@ -143,12 +143,12 @@ s32 StartWaterEnemyAlphaChangeSyscall(StartWaterEnemyAlphaChangeSyscallArgs *arg
     return 0;
 }
 
-s32 SetWaterEnemySortKeySyscall(Vec2 *args) {
+s32 SetWaterEnemySortKeySyscall(EnemySortKeySyscallArgs *args) {
     s32 sortKey;
     CWaterEnemyObject *enemy;
 
-    sortKey = args->mY;
-    enemy = FindWaterEnemyObject(args->mX);
+    sortKey = args->mSortKey;
+    enemy = FindWaterEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->mUsesFixedSortKey = 1;
         enemy->mFixedSortKey = sortKey;
@@ -156,12 +156,12 @@ s32 SetWaterEnemySortKeySyscall(Vec2 *args) {
     return 0;
 }
 
-s32 SetWaterEnemySolidColorSyscall(Vec2 *args) {
+s32 SetWaterEnemySolidColorSyscall(EnemyColorSyscallArgs *args) {
     u16 color;
     CWaterEnemyObject *enemy;
 
-    color = args->mY;
-    enemy = FindWaterEnemyObject(args->mX);
+    color = args->mColor;
+    enemy = FindWaterEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->SetSolidColor(color);
     }
@@ -178,12 +178,12 @@ s32 ClearWaterEnemySolidColorSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetWaterEnemyAnimSpeedSyscall(Vec2 *args) {
+s32 SetWaterEnemyAnimSpeedSyscall(EnemySpeedSyscallArgs *args) {
     s32 speed;
     CWaterEnemyObject *enemy;
 
-    speed = args->mY;
-    enemy = FindWaterEnemyObject(args->mX);
+    speed = args->mSpeed;
+    enemy = FindWaterEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->mAnimSpeed = speed;
     }
@@ -281,13 +281,13 @@ s32 SetWaterShotKindSyscall(SetWaterShotKindSyscallArgs *args) {
     return 0;
 }
 
-s32 SetWaterShotKnockbackSyscall(Vec2 *args) {
+s32 SetWaterShotKnockbackSyscall(SetWaterShotKnockbackSyscallArgs *args) {
     s32 paramsIndex;
     CWaterShotObjectManage *shots;
     s32 knockback;
 
-    paramsIndex = args->mX;
-    knockback = args->mY << 0xc;
+    paramsIndex = args->mParamsIndex;
+    knockback = args->mKnockback << 0xc;
     shots = gWaterContextObject.mShotObjectManage;
     if (shots) {
         shots->SetShotKnockback(paramsIndex, knockback);
@@ -420,8 +420,8 @@ s32 SetWaterPlayerSpeedXSyscall(s32 *args) {
     return 0;
 }
 
-s32 ShowWaterGaugeSyscall(Vec2 *args) {
-    gWaterContextObject.mPlayer.ShowGauge(args->mX, args->mY);
+s32 ShowWaterGaugeSyscall(ShowWaterGaugeSyscallArgs *args) {
+    gWaterContextObject.mPlayer.ShowGauge(args->mGaugeMax, args->mGaugeValue);
     return 0;
 }
 

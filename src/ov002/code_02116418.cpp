@@ -903,8 +903,8 @@ CFieldActor *FindFieldActor(u32 objectId, s32 includesParty) {
     return (CFieldActor *) actor;
 }
 
-s32 RequestEventActorSyscall(struct FieldSyscallArgs *args) {
-    gFieldAuthoringEventState.RequestEventActor(args->mArg0, args->mArg1, args->mArg2);
+s32 RequestEventActorSyscall(struct RequestEventActorSyscallArgs *args) {
+    gFieldAuthoringEventState.RequestEventActor(args->mSlot, args->mFileId, args->mKindMask);
     return 0;
 }
 
@@ -946,17 +946,17 @@ s32 SetEventActorPositionSyscall(struct IndexedPositionSyscallArgs *args) {
     return 0;
 }
 
-s32 MoveEventActorSyscall(struct FieldSyscallArgs *args) {
+s32 MoveEventActorSyscall(struct MoveEventActorSyscallArgs *args) {
     s32 posX;
     s32 posY;
     CActor *actor;
     s32 frames;
     Vec2 target;
 
-    frames = args->mArg3;
-    posX = args->mArg1 << 0xc;
-    posY = args->mArg2 << 0xc;
-    actor = GetEventActor(args->mArg0);
+    frames = args->mFrames;
+    posX = args->mX << 0xc;
+    posY = args->mY << 0xc;
+    actor = GetEventActor(args->mIndex);
     if (actor) {
         target.mX = posX;
         target.mY = posY;
@@ -965,12 +965,12 @@ s32 MoveEventActorSyscall(struct FieldSyscallArgs *args) {
     return 0;
 }
 
-s32 SetEventActorAnimSyscall(struct Vec2 *args) {
+s32 SetEventActorAnimSyscall(struct SetEventActorAnimSyscallArgs *args) {
     s32 animId;
     CActor *actor;
 
-    animId = args->mY;
-    actor = GetEventActor(args->mX);
+    animId = args->mAnimId;
+    actor = GetEventActor(args->mIndex);
     if (actor) {
         actor->SetAnim(animId, 1);
     }
@@ -1204,22 +1204,22 @@ s32 RestartFieldSeqSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetMessageNameTwinSyscall(struct Vec2 *args) {
-    gMessageWindow.SetName(args->mX, args->mY);
+s32 SetMessageNameTwinSyscall(struct MessageIndexSyscallArgs *args) {
+    gMessageWindow.SetName(args->mFileId, args->mMessageIndex);
     return 0;
 }
 
-s32 StartFieldBottomMessageSyscall(struct FieldSyscallArgs *args) {
-    gMessageWindow.StartMessage(args->mArg0, args->mArg1, args->mArg2, 1, 0, TRUE, 1, FALSE);
+s32 StartFieldBottomMessageSyscall(struct BoxMessageSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mFileId, args->mMessageIndex, args->mBoxIndex, 1, 0, TRUE, 1, FALSE);
     return 0;
 }
 
-s32 StartFieldBottomTwinSyscall(struct FieldSyscallArgs *args) {
-    gMessageWindow.StartMessage(args->mArg0, args->mArg1, args->mArg2, 1, 1, TRUE, 1, FALSE);
+s32 StartFieldBottomTwinSyscall(struct BoxMessageSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mFileId, args->mMessageIndex, args->mBoxIndex, 1, 1, TRUE, 1, FALSE);
     return 0;
 }
 
-s32 StartFieldBottomOtherTwinSyscall(struct FieldSyscallArgs *args) {
-    gMessageWindow.StartMessage(args->mArg0, args->mArg1, args->mArg2, 1, 2, TRUE, 1, FALSE);
+s32 StartFieldBottomOtherTwinSyscall(struct BoxMessageSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mFileId, args->mMessageIndex, args->mBoxIndex, 1, 2, TRUE, 1, FALSE);
     return 0;
 }

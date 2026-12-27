@@ -3785,9 +3785,9 @@ void EnvEffectManage::SpawnBetween(s32 effectId, struct Vec2 start, struct Vec2 
     gEnvEffectManage.SpawnEffect(&params);
 }
 
-void EnvEffectManage::func_020288e4(u32 a1, s32 a2) {
-    mSpawnParams.mInterval = a1;
-    mSpawnParams.mDuration = a2;
+void EnvEffectManage::SetSpawnTiming(u32 interval, s32 duration) {
+    mSpawnParams.mInterval = interval;
+    mSpawnParams.mDuration = duration;
 }
 
 void EnvEffectManage::AddActorEmitter(CActor *actor, s32 a2, u16 angle, u16 a4, s32 speedPercent) {

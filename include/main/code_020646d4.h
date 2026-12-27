@@ -78,13 +78,6 @@ struct TimedObjectMoveSyscallArgs {
     /* c */ s32 mFrames;
 };
 
-struct SpeedObjectMoveSyscallArgs {
-    /* 0 */ s32 mObjectId;
-    /* 4 */ s32 mX;
-    /* 8 */ s32 mY;
-    /* c */ s32 mSpeed;
-};
-
 struct ObjectArcMoveSyscallArgs {
     /* 00 */ s32 mObjectId;
     /* 04 */ s32 mX;
@@ -117,6 +110,11 @@ struct StartTutorialMessageSyscallArgs {
     /* 10 */ s32 mUnused;
 };
 
+struct SetTutorialCellObjectAnimSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mAnimIndex;
+};
+
 s32 StopTutorialTouchMoveSyscall(void);
 void IsTutorialTouchMovingSyscall(void);
 s32 PlaceTutorialActorObjectSyscall(struct PlaceTutorialActorObjectSyscallArgs *args);
@@ -129,12 +127,12 @@ s32 MoveTutorialObjectBySpeedSyscall(struct SpeedObjectMoveSyscallArgs *args);
 s32 MoveTutorialObjectInArcSyscall(struct ObjectArcMoveSyscallArgs *args);
 s32 StopTutorialObjectMoveSyscall(s32 *args);
 s32 IsTutorialObjectMovingSyscall(s32 *args);
-s32 SetTutorialObjectFacingAngleSyscall(struct Vec2 *args);
+s32 SetTutorialObjectFacingAngleSyscall(struct ObjectAngleSyscallArgs *args);
 s32 MoveTutorialObjectInCircleSyscall(struct MoveTutorialObjectInCircleSyscallArgs *args);
 s32 PlaceTutorialCellObjectSyscall(struct PlaceTutorialCellObjectSyscallArgs *args);
 s32 ShowTutorialCellObjectSyscall(s32 *args);
 s32 HideTutorialCellObjectSyscall(s32 *args);
-s32 SetTutorialCellObjectAnimSyscall(struct Vec2 *args);
+s32 SetTutorialCellObjectAnimSyscall(struct SetTutorialCellObjectAnimSyscallArgs *args);
 void SetTutorialObjectPositionTwinSyscall(struct ObjectPositionSyscallArgs *args);
 void MoveTutorialObjectByFramesTwinSyscall(struct TimedObjectMoveSyscallArgs *args);
 void MoveTutorialObjectBySpeedTwinSyscall(struct SpeedObjectMoveSyscallArgs *args);
@@ -142,7 +140,7 @@ void MoveTutorialObjectInArcTwinSyscall(struct ObjectArcMoveSyscallArgs *args);
 void StopTutorialObjectMoveTwinSyscall(s32 *args);
 void IsTutorialObjectMovingTwinSyscall(s32 *args);
 void MoveTutorialArcOtherTwinSyscall(struct ObjectArcMoveSyscallArgs *args);
-s32 SetTutorialMessageNameSyscall(struct Vec2 *args);
+s32 SetTutorialMessageNameSyscall(struct MessageIndexSyscallArgs *args);
 s32 StartTutorialBottomMessageSyscall(struct BoxMessageSyscallArgs *args);
 s32 StartTutorialBottomTwinSyscall(struct BoxMessageSyscallArgs *args);
 s32 StartTutorialBottomOtherTwinSyscall(struct BoxMessageSyscallArgs *args);
@@ -193,7 +191,7 @@ void UnpackScriptName(s32 *words, u8 *text);
 s32 MoveTutorialTouchBySpeedSyscall(struct SpeedPositionSyscallArgs *args);
 s32 MoveTutorialTouchInArcSyscall(struct MoveTutorialTouchInArcSyscallArgs *args);
 s32 MoveTutorialTouchInCircleSyscall(struct MoveTutorialTouchInCircleSyscallArgs *args);
-s32 SetTutorialActorObjectAnimSyscall(struct Vec2 *args);
+s32 SetTutorialActorObjectAnimSyscall(struct ObjectAnimSyscallArgs *args);
 s32 SetTutorialCharVramOffsetSyscall(s32 *args);
 s32 SetTutorialPaletteVramOffsetSyscall(s32 *args);
 s32 IsTutorialMessageFileLoadingSyscall(void);

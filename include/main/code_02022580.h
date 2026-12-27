@@ -440,7 +440,7 @@ public:
     s32 AddMassEmitter(s32 a1, s32 a2, s32 a3);
     const struct MassEmitterRow *FillMassEmitterParams(s32 a1, struct MassEmitterSetup *a2);
     void SpawnWithParams(s32 a1, s32 a2);
-    void func_020288e4(u32 a1, s32 a2);
+    void SetSpawnTiming(u32 interval, s32 duration);
     void SetLensFlareKind(s32 a1, s32 a2);
     void AddEffectAt(s32 a1, s32 a2, s32 a3, class CSkyActor *a4, s32 a5);
     void AddEffectAtWrapper(s32 a1, s32 a2, s32 a3, s32 a4);

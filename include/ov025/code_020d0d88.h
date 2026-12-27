@@ -111,6 +111,11 @@ struct StopDoubleScreenSeqArcSyscallArgs {
     /* 4 */ s32 mFadeFrames;
 };
 
+struct SetDoubleScreenFacingAngleSyscallArgs {
+    /* 0 */ s32 mObjectIndex;
+    /* 4 */ s32 mAngle;
+};
+
 s32 StartDoubleScreenObjectSwaySyscall(struct StartDoubleScreenObjectSwaySyscallArgs *args);
 s32 StopDoubleScreenObjectSyscall(s32 *args);
 s32 IsDoubleScreenObjectBusySyscall(s32 *args);
@@ -122,7 +127,7 @@ s32 ResumeDoubleScreenObjectScriptSyscall(s32 *args);
 s32 SuspendDoubleScreenObjectScriptSyscall(s32 *args);
 s32 EnableDoubleScreenObjectSyscall(s32 *args);
 s32 DisableDoubleScreenObjectSyscall(s32 *args);
-s32 SetDoubleScreenFacingAngleSyscall(struct Vec2 *args);
+s32 SetDoubleScreenFacingAngleSyscall(struct SetDoubleScreenFacingAngleSyscallArgs *args);
 s32 StartDoubleScreenSpeedChangeSyscall(struct StartDoubleScreenSpeedChangeSyscallArgs *args);
 s32 NopDoubleScreenSyscall31(s32 *args);
 s32 StartDoubleScreenScaleChangeSyscall(struct StartDoubleScreenScaleChangeSyscallArgs *args);

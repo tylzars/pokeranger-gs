@@ -158,13 +158,13 @@ s32 GetFieldScriptArgSyscall(void) {
     return context != NULL ? context->mScriptArg : 0;
 }
 
-s32 RequestStartPointJumpSyscall(struct Vec2 *args) {
+s32 RequestStartPointJumpSyscall(struct RequestStartPointJumpSyscallArgs *args) {
     s32 mapId;
     s32 startPoint;
     CFieldContext *context;
 
-    mapId = args->mX;
-    startPoint = args->mY;
+    mapId = args->mMapId;
+    startPoint = args->mStartPoint;
     context = gFieldContext;
     if (context) {
         context->mJumpMapId = mapId;
@@ -355,11 +355,11 @@ s32 RequestSceneSyscall(s32 *args) {
     return 0;
 }
 
-s32 RequestEventSkySyscall(struct Vec2 *args) {
-    s32 state = args->mY;
+s32 RequestEventSkySyscall(struct RequestEventSkySyscallArgs *args) {
+    s32 state = args->mState;
     SaveBlock *saveBlock = gSaveData.GetSaveValue_inline();
     u8 playerSex = saveBlock->mPlayerSex;
-    s32 scriptIndex = args->mX;
+    s32 scriptIndex = args->mScriptIndex;
     s32 playerKind = state + playerSex * 2;
     if (state == 0) {
         saveBlock->mRideScore = 0;
@@ -455,11 +455,11 @@ s32 IsScriptTimerStoppedSyscall(void) {
     return 1;
 }
 
-s32 SetPushSyscall(struct Vec2 *args) {
+s32 SetPushSyscall(struct SetPushSyscallArgs *args) {
     s32 speed;
 
-    speed = args->mY;
-    gSaveData.GetSaveValue_inline()->mPushAngle = args->mX;
+    speed = args->mSpeed;
+    gSaveData.GetSaveValue_inline()->mPushAngle = args->mAngle;
     gSaveData.GetSaveValue_inline()->mPushSpeed = speed;
     return 0;
 }
@@ -724,13 +724,13 @@ void HasMultiQuestFlag40Syscall(s32 *args) {
     gSaveData.func_0205e234(*args);
 }
 
-s32 SetMultiQuestFlag80Syscall(struct Vec2 *args) {
-    gSaveData.func_0205e1d8(args->mX, args->mY);
+s32 SetMultiQuestFlag80Syscall(struct QuestFlagSyscallArgs *args) {
+    gSaveData.func_0205e1d8(args->mQuest, args->mIsSet);
     return 0;
 }
 
-s32 SetMultiQuestFlag40Syscall(struct Vec2 *args) {
-    gSaveData.func_0205e264(args->mX, args->mY);
+s32 SetMultiQuestFlag40Syscall(struct QuestFlagSyscallArgs *args) {
+    gSaveData.func_0205e264(args->mQuest, args->mIsSet);
     return 0;
 }
 

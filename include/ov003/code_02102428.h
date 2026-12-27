@@ -89,6 +89,11 @@ struct MoveSkyEnemyToDepthSyscallArgs {
     /* 10 */ s32 mFrames;
 };
 
+struct StartSkyEnvOffsetYMoveSyscallArgs {
+    /* 0 */ s32 mOffsetY;
+    /* 4 */ s32 mFrames;
+};
+
 s32 RunSkyScriptFunctionSyscall(s32 *args);
 s32 StartSkyScriptFunctionSyscall(s32 *args);
 s32 AddScaledSinSyscall(struct ScaledAngleSyscallArgs *args);
@@ -131,7 +136,7 @@ s32 GetPlayerSexSyscallTwin(void);
 s32 RequestSkyCaptureSyscall(void);
 s32 AddSkyCapturePokemonSyscall(struct AddSkyCapturePokemonSyscallArgs *args);
 s32 SetSkyGaugeShownSyscall(s32 *args);
-s32 StartSkyEnvOffsetYMoveSyscall(struct Vec2 *args);
+s32 StartSkyEnvOffsetYMoveSyscall(struct StartSkyEnvOffsetYMoveSyscallArgs *args);
 s32 DisableSkyAutoPitchSyscall(void);
 s32 DisableSkyAutoYawSyscall(void);
 s32 DisableSkyAutoRollSyscall(void);

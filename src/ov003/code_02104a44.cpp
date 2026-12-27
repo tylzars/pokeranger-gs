@@ -294,8 +294,8 @@ s32 StopSkyStreamSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetSkyMessageNameSyscall(Vec2 *args) {
-    gMessageWindow.SetName(args->mX, args->mY);
+s32 SetSkyMessageNameSyscall(MessageIndexSyscallArgs *args) {
+    gMessageWindow.SetName(args->mFileId, args->mMessageIndex);
     return 0;
 }
 
@@ -414,11 +414,11 @@ s32 SetSkyChapterValueSyscall(IndexedValueSyscallArgs *args) {
     return 0;
 }
 
-void GetSkyQuestValueSyscall(GetSkyQuestValueSyscallArgs *args) {
+void GetSkyQuestValueSyscall(QuestFieldSyscallArgs *args) {
     gSaveData.GetQuestValue(args->mQuest, args->mField);
 }
 
-s32 SetSkyQuestValueSyscall(SetSkyQuestValueSyscallArgs *args) {
+s32 SetSkyQuestValueSyscall(QuestValueSyscallArgs *args) {
     gSaveData.SetQuestValue(args->mQuest, args->mField, args->mValue & 0xff);
     return 0;
 }
@@ -436,8 +436,8 @@ s32 GetSkySaveArrayByteSyscall(s32 *args) {
     return gSaveData.GetSaveValue_inline()->mUnk_1c96[*args];
 }
 
-s32 SetSkySaveArrayByteSyscall(Vec2 *args) {
-    gSaveData.GetSaveValue_inline()->mUnk_1c96[args->mX] = args->mY;
+s32 SetSkySaveArrayByteSyscall(IndexedValueSyscallArgs *args) {
+    gSaveData.GetSaveValue_inline()->mUnk_1c96[args->mIndex] = args->mValue;
     return 0;
 }
 

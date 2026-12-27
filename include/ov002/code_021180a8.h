@@ -7,25 +7,27 @@
 struct Unk01ff8050B;
 class CActor;
 class CFieldActor;
-struct FieldSyscallArgs;
 
-struct FieldSyscallArgs {
-    /* 00 */ u32 mArg0;
-    /* 04 */ s32 mArg1;
-    /* 08 */ s32 mArg2;
-    /* 0c */ s32 mArg3;
-    /* 10 */ s32 mArg4;
-    /* 14 */ s32 mArg5;
-    /* 18 */ s32 mUnk_18;
+struct RequestEventActorSyscallArgs {
+    /* 0 */ s32 mSlot;
+    /* 4 */ s32 mFileId;
+    /* 8 */ s32 mKindMask;
+};
+
+struct MoveEventActorSyscallArgs {
+    /* 0 */ s32 mIndex;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mY;
+    /* c */ s32 mFrames;
 };
 
 CActor *GetEventActor(u32 index);
 CFieldActor *FindFieldActor(u32 objectId, s32 includesParty);
-s32 RequestEventActorSyscall(struct FieldSyscallArgs *args);
+s32 RequestEventActorSyscall(struct RequestEventActorSyscallArgs *args);
 s32 IsEventActorLoadedSyscall(void);
 s32 EnableEventActorSyscall(s32 *args);
 s32 DisableEventActorSyscall(s32 *args);
-s32 MoveEventActorSyscall(struct FieldSyscallArgs *args);
+s32 MoveEventActorSyscall(struct MoveEventActorSyscallArgs *args);
 s32 GetEventActorXSyscall(s32 *args);
 s32 GetEventActorYSyscall(s32 *args);
 s32 GetPlayerXSyscall(void);
@@ -56,14 +58,19 @@ s32 NopFieldSyscall37(void);
 s32 LoadStoredSeqGroupSyscall(void);
 s32 StartStoredSeqSyscall(s32 *args);
 void HasStoredSeqSyscall(void);
-s32 SetMessageNameTwinSyscall(struct Vec2 *args);
-s32 StartFieldBottomMessageSyscall(struct FieldSyscallArgs *args);
-s32 StartFieldBottomTwinSyscall(struct FieldSyscallArgs *args);
-s32 StartFieldBottomOtherTwinSyscall(struct FieldSyscallArgs *args);
+s32 SetMessageNameTwinSyscall(struct MessageIndexSyscallArgs *args);
+s32 StartFieldBottomMessageSyscall(struct BoxMessageSyscallArgs *args);
+s32 StartFieldBottomTwinSyscall(struct BoxMessageSyscallArgs *args);
+s32 StartFieldBottomOtherTwinSyscall(struct BoxMessageSyscallArgs *args);
+
+struct SetEventActorAnimSyscallArgs {
+    /* 0 */ s32 mIndex;
+    /* 4 */ s32 mAnimId;
+};
 
 /* script system calls */
 s32 SetEventActorPositionSyscall(struct IndexedPositionSyscallArgs *args);
-s32 SetEventActorAnimSyscall(struct Vec2 *args);
+s32 SetEventActorAnimSyscall(struct SetEventActorAnimSyscallArgs *args);
 s32 SetPlayerPositionSyscall(struct Vec2 *args);
 s32 MovePlayerSyscall(struct TimedPositionSyscallArgs *args);
 s32 SetPlayerAnimSyscall(s32 *args);

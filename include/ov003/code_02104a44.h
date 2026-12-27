@@ -19,23 +19,6 @@ struct StartSkyEnemyMessageSyscallArgs {
     /* c */ s32 mBoxIndex;
 };
 
-struct GetSkyQuestValueSyscallArgs {
-    /* 0 */ s32 mQuest;
-    /* 4 */ s32 mField;
-};
-
-struct SetSkyQuestValueSyscallArgs {
-    /* 0 */ s32 mQuest;
-    /* 4 */ s32 mField;
-    /* 8 */ s32 mValue;
-};
-
-struct AddSkyEffectAtSyscallArgs {
-    /* 0 */ s32 mEffectId;
-    /* 4 */ s32 mX;
-    /* 8 */ s32 mY;
-};
-
 struct SetSkyEffectAngleSyscallArgs {
     /* 0 */ s32 mEffectId;
     /* 4 */ s32 mAngle;
@@ -65,7 +48,7 @@ s32 StartSkySeqArcWithVolumeSyscall(s32 *args);
 s32 StopSkySeqArcSyscall(s32 *args);
 s32 StartSkyStreamSyscall(s32 *args);
 s32 StopSkyStreamSyscall(s32 *args);
-s32 SetSkyMessageNameSyscall(struct Vec2 *args);
+s32 SetSkyMessageNameSyscall(struct MessageIndexSyscallArgs *args);
 s32 StartSkyBottomMessageSyscall(struct BoxMessageSyscallArgs *args);
 s32 StartSkyBottomMessageTwinSyscall(struct BoxMessageSyscallArgs *args);
 s32 StartSkyBottomMessageOtherTwinSyscall(struct BoxMessageSyscallArgs *args);
@@ -87,8 +70,8 @@ s32 LoadSkyMessageFileSyscall(s32 *args);
 BOOL IsSkyMessageFileLoadingSyscall(void);
 void GetSkyChapterValueSyscall(s32 *args);
 s32 SetSkyChapterValueSyscall(struct IndexedValueSyscallArgs *args);
-void GetSkyQuestValueSyscall(struct GetSkyQuestValueSyscallArgs *args);
-s32 SetSkyQuestValueSyscall(struct SetSkyQuestValueSyscallArgs *args);
+void GetSkyQuestValueSyscall(struct QuestFieldSyscallArgs *args);
+s32 SetSkyQuestValueSyscall(struct QuestValueSyscallArgs *args);
 void GetSkySaveValueSyscall(s32 *args);
 s32 SetSkySaveValueSyscall(struct IndexedValueSyscallArgs *args);
 s32 RequestSkyRunawaySyscall(void);
@@ -136,7 +119,7 @@ s32 ShowSkySubPlaneSyscall(s32 *args);
 s32 HideSkySubPlaneSyscall(s32 *args);
 s32 GetSkyChapterSyscall(void);
 s32 GetSkySaveArrayByteSyscall(s32 *args);
-s32 SetSkySaveArrayByteSyscall(struct Vec2 *args);
+s32 SetSkySaveArrayByteSyscall(struct IndexedValueSyscallArgs *args);
 s32 SetSkyRollTextSpeedSyscall(s32 *args);
 s32 EnableSkyRatiButtonSyscall(void);
 s32 HideSkyGaugeAndBlockInputSyscall(void);

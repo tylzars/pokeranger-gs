@@ -5,7 +5,6 @@
 #include "script_args.h"
 
 struct Unk01ff8050B;
-struct FieldSyscallArgs;
 struct PartyNpcSyscallArgs;
 
 struct SignRegisterSyscallArgs {
@@ -28,19 +27,73 @@ struct StartActorOutlineSyscallArgs {
     /* c */ s32 mBlue;
 };
 
-s32 ChangeActorHeightSyscall(struct FieldSyscallArgs *args);
-s32 EaseActorHeightSyscall(struct FieldSyscallArgs *args);
-s32 JumpActorSyscall(struct FieldSyscallArgs *args);
+struct ChangeActorHeightSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mTargetHeight;
+    /* 8 */ s32 mSpeed;
+};
+
+struct EaseActorHeightSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mStartHeight;
+    /* 8 */ s32 mEndHeight;
+    /* c */ s32 mFrames;
+};
+
+struct JumpActorSyscallArgs {
+    /* 00 */ s32 mObjectId;
+    /* 04 */ s32 mX;
+    /* 08 */ s32 mY;
+    /* 0c */ s32 mFrames;
+    /* 10 */ s32 mJumpHeight;
+};
+
+struct SetActorShadowRectSyscallArgs {
+    /* 00 */ s32 mObjectId;
+    /* 04 */ s32 mOffsetX;
+    /* 08 */ s32 mOffsetY;
+    /* 0c */ s32 mWidth;
+    /* 10 */ s32 mHeight;
+};
+
+struct DropActorSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mAcceleration;
+};
+
+struct JumpActorToHeightSyscallArgs {
+    /* 00 */ s32 mObjectId;
+    /* 04 */ s32 mX;
+    /* 08 */ s32 mY;
+    /* 0c */ s32 mEndHeight;
+    /* 10 */ s32 mFrames;
+    /* 14 */ s32 mJumpHeight;
+};
+
+struct FieldFadeSyscallArgs {
+    /* 0 */ s32 mScreen;
+    /* 4 */ s32 mMode;
+    /* 8 */ s32 mFrames;
+};
+
+struct AddCapturePokemonWithValueSyscallArgs {
+    /* 0 */ s32 mPokemonId;
+    /* 4 */ s32 mValue;
+};
+
+s32 ChangeActorHeightSyscall(struct ChangeActorHeightSyscallArgs *args);
+s32 EaseActorHeightSyscall(struct EaseActorHeightSyscallArgs *args);
+s32 JumpActorSyscall(struct JumpActorSyscallArgs *args);
 s32 RequestPartyNpcSyscall(struct PartyNpcSyscallArgs *args);
 s32 StartActorOutlineSyscall(struct StartActorOutlineSyscallArgs *args);
 s32 StopActorOutlineSyscall(s32 *args);
 s32 NopFieldSyscall119(void);
 s32 ShowActorShadowSyscall(s32 *args);
-s32 SetActorShadowRectSyscall(struct FieldSyscallArgs *args);
-s32 SetActorPokemonShadowSyscall(struct FieldSyscallArgs *args);
+s32 SetActorShadowRectSyscall(struct SetActorShadowRectSyscallArgs *args);
+s32 SetActorPokemonShadowSyscall(struct ObjectPokemonIdSyscallArgs *args);
 s32 NopFieldSyscall124(void);
-s32 DropActorSyscall(struct FieldSyscallArgs *args);
-s32 JumpActorToHeightSyscall(struct FieldSyscallArgs *args);
+s32 DropActorSyscall(struct DropActorSyscallArgs *args);
+s32 JumpActorToHeightSyscall(struct JumpActorToHeightSyscallArgs *args);
 s32 StartActorAlphaChangeSyscall(struct ObjectAlphaSyscallArgs *args);
 s32 EnableWildPokemonSyscall(s32 *args);
 s32 PlayActorFootStepEffectSyscall(s32 *args);
@@ -51,8 +104,8 @@ s32 GetCameraXSyscall(void);
 s32 GetCameraYSyscall(void);
 s32 StartCameraRotationSyscall(s32 *args);
 s32 RotateCameraToZeroSyscall(s32 *args);
-s32 StartFadeOutSyscall(struct FieldSyscallArgs *args);
-s32 StartFadeInSyscall(struct FieldSyscallArgs *args);
+s32 StartFadeOutSyscall(struct FieldFadeSyscallArgs *args);
+s32 StartFadeInSyscall(struct FieldFadeSyscallArgs *args);
 s32 IsFadingSyscall(s32 *args);
 s32 SetNextScriptFunctionSyscall(char **args);
 s32 SetNextScriptFunctionNoFadeSyscall(char **args);
@@ -64,7 +117,7 @@ s32 InitCaptureDataSyscall(void);
 s32 SetNextScriptFunctionTwinSyscall(char **args);
 s32 SetNextScriptNoFadeTwinSyscall(char **args);
 s32 AddCapturePokemonSyscall(s32 *args);
-s32 AddCapturePokemonWithValueSyscall(struct FieldSyscallArgs *args);
+s32 AddCapturePokemonWithValueSyscall(struct AddCapturePokemonWithValueSyscallArgs *args);
 s32 SetCaptureSeqKindSyscall(s32 *args);
 s32 SetCaptureFlag2Syscall(void);
 s32 func_ov002_0211a658(s32 *args);

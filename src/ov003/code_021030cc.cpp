@@ -166,12 +166,12 @@ s32 GetSkyEnemyZSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetSkyEnemyAnimSyscall(Vec2 *args) {
+s32 SetSkyEnemyAnimSyscall(EnemyAnimSyscallArgs *args) {
     s32 animId;
     CSkyActor *enemy;
 
-    animId = args->mY;
-    enemy = (FindSkyEnemyObject(args->mX));
+    animId = args->mAnimId;
+    enemy = (FindSkyEnemyObject(args->mEnemyId));
     if (enemy) {
         enemy->SetAnim(animId, 1);
     }
@@ -270,12 +270,12 @@ s32 SuspendSkyEnemyScriptSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetSkyEnemyFacingAngleSyscall(Vec2 *args) {
+s32 SetSkyEnemyFacingAngleSyscall(EnemyFacingSyscallArgs *args) {
     u16 angle;
     class CActor *enemy;
 
-    angle = args->mY;
-    enemy = FindSkyEnemyObject(args->mX);
+    angle = args->mAngle;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy != NULL) {
         enemy->SetFacingAngle(angle);
     }
@@ -314,12 +314,12 @@ s32 AddSkyEnemyCapturePokemonSyscall(AddSkyEnemyCapturePokemonSyscallArgs *args)
     return 0;
 }
 
-s32 ShowSkyEnemyIconSyscall(Vec2 *args) {
+s32 ShowSkyEnemyIconSyscall(ShowSkyEnemyIconSyscallArgs *args) {
     s32 kind;
     class CSkyEnemyObject *enemy;
 
-    kind = args->mY;
-    enemy = FindSkyEnemyObject(args->mX);
+    kind = args->mKind;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy != NULL) {
         enemy->ShowIcon(kind);
     }
@@ -348,7 +348,7 @@ s32 SetSkyEnemyScaleSyscall(SetSkyEnemyScaleSyscallArgs *args) {
     return 0;
 }
 
-s32 SetSkyEnemyAngleSyscall(SetSkyEnemyAngleSyscallArgs *args) {
+s32 SetSkyEnemyAngleSyscall(EnemyFacingSyscallArgs *args) {
     u16 angle;
     CSkyEnemyObject *enemy;
 
@@ -591,7 +591,7 @@ s32 HideSkyEnemySyscall(s32 *args) {
     return 0;
 }
 
-s32 SetSkyEnemySolidColorSyscall(SetSkyEnemySolidColorSyscallArgs *args) {
+s32 SetSkyEnemySolidColorSyscall(EnemyColorSyscallArgs *args) {
     u16 color;
     CSkyEnemyObject *enemy;
 
@@ -695,7 +695,7 @@ s32 SpawnSkyEnemyKindMaskSyscall(SpawnSkyEnemyKindMaskSyscallArgs *args) {
     return 0;
 }
 
-s32 SetSkyEnemySortKeySyscall(SetSkyEnemySortKeySyscallArgs *args) {
+s32 SetSkyEnemySortKeySyscall(EnemySortKeySyscallArgs *args) {
     s32 sortKey;
     CSkyEnemyObject *enemy;
 

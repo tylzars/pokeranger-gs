@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "script_args.h"
 
 struct SignRegisterSyscallArgs;
 
@@ -18,7 +19,7 @@ s32 NopFieldSyscall241(void);
 s32 NopFieldSyscall242(void);
 void GetPartyCountSyscall(void);
 s32 NopFieldSyscall246(void);
-s32 GetPartyObjectIdSyscall(struct Vec2 *args);
+s32 GetPartyObjectIdSyscall(struct NthPokemonSyscallArgs *args);
 s32 NopFieldSyscall249(void);
 s32 NopFieldSyscall250(void);
 s32 func_ov002_0211be48(void);

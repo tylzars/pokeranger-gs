@@ -246,12 +246,12 @@ s32 DisableDoubleScreenObjectSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetDoubleScreenFacingAngleSyscall(Vec2 *args) {
+s32 SetDoubleScreenFacingAngleSyscall(SetDoubleScreenFacingAngleSyscallArgs *args) {
     u16 angle;
     CDoubleScreenObject *object;
 
-    angle = args->mY;
-    object = FindDoubleScreenObject(args->mX);
+    angle = args->mAngle;
+    object = FindDoubleScreenObject(args->mObjectIndex);
     if (object != NULL) {
         object->SetFacingAngle(angle);
     }

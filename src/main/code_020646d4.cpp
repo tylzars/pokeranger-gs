@@ -202,12 +202,12 @@ s32 HideTutorialActorObjectSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetTutorialActorObjectAnimSyscall(struct Vec2 *args) {
+s32 SetTutorialActorObjectAnimSyscall(struct ObjectAnimSyscallArgs *args) {
     s32 animId;
     CTutorialObject *object;
 
-    animId = args->mY;
-    object = GetTutorialObject(args->mX);
+    animId = args->mAnimId;
+    object = GetTutorialObject(args->mObjectId);
     if (object) {
         object->SetAnim(animId, 0);
     }
@@ -330,12 +330,12 @@ s32 IsTutorialObjectMovingSyscall(s32 *args) {
     return object->IsMoving();
 }
 
-s32 SetTutorialObjectFacingAngleSyscall(struct Vec2 *args) {
+s32 SetTutorialObjectFacingAngleSyscall(struct ObjectAngleSyscallArgs *args) {
     u16 angle;
     class CActor *object;
 
-    angle = args->mY;
-    object = GetTutorialObject(args->mX);
+    angle = args->mAngle;
+    object = GetTutorialObject(args->mObjectId);
     if (object != NULL) {
         object->SetFacingAngle(angle);
     }
@@ -389,12 +389,12 @@ s32 HideTutorialCellObjectSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetTutorialCellObjectAnimSyscall(struct Vec2 *args) {
+s32 SetTutorialCellObjectAnimSyscall(struct SetTutorialCellObjectAnimSyscallArgs *args) {
     s32 animIndex;
     CTutorialObject *object;
 
-    animIndex = args->mY;
-    object = GetTutorialObject(args->mX);
+    animIndex = args->mAnimIndex;
+    object = GetTutorialObject(args->mObjectId);
     if (object != NULL) {
         object->SetCellAnim(animIndex, 0x1000);
     }
@@ -439,8 +439,8 @@ void MoveTutorialArcOtherTwinSyscall(struct ObjectArcMoveSyscallArgs *args) {
     MoveTutorialObjectInArcSyscall(args);
 }
 
-s32 SetTutorialMessageNameSyscall(struct Vec2 *args) {
-    gMessageWindow.SetName(args->mX, args->mY);
+s32 SetTutorialMessageNameSyscall(struct MessageIndexSyscallArgs *args) {
+    gMessageWindow.SetName(args->mFileId, args->mMessageIndex);
     return 0;
 }
 

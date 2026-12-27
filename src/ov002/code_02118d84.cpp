@@ -425,8 +425,8 @@ s32 CloseActorMessageSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetMessageParamTwinSyscall(struct FieldSyscallArgs *args) {
-    gMessageWindow.SetMessageParam(args->mArg0, args->mArg1);
+s32 SetMessageParamTwinSyscall(struct IndexedValueSyscallArgs *args) {
+    gMessageWindow.SetMessageParam(args->mIndex, args->mValue);
     return 0;
 }
 
@@ -486,8 +486,8 @@ void GetSaveValueSyscall(s32 *args) {
     gSaveData.GetSaveValue(*args);
 }
 
-s32 SetSaveValueSyscall(struct FieldSyscallArgs *args) {
-    gSaveData.SetSaveValue(args->mArg0, args->mArg1 & 0xff);
+s32 SetSaveValueSyscall(struct IndexedValueSyscallArgs *args) {
+    gSaveData.SetSaveValue(args->mIndex, args->mValue & 0xff);
     return 0;
 }
 
@@ -495,17 +495,17 @@ void GetChapterValueSyscall(s32 *args) {
     gSaveData.GetChapterValue(*args);
 }
 
-s32 SetChapterValueSyscall(struct FieldSyscallArgs *args) {
-    gSaveData.SetChapterValue(args->mArg0, args->mArg1 & 0xff);
+s32 SetChapterValueSyscall(struct IndexedValueSyscallArgs *args) {
+    gSaveData.SetChapterValue(args->mIndex, args->mValue & 0xff);
     return 0;
 }
 
-void GetQuestValueSyscall(struct FieldSyscallArgs *args) {
-    gSaveData.GetQuestValue(args->mArg0, args->mArg1);
+void GetQuestValueSyscall(struct QuestFieldSyscallArgs *args) {
+    gSaveData.GetQuestValue(args->mQuest, args->mField);
 }
 
-s32 SetQuestValueSyscall(struct FieldSyscallArgs *args) {
-    gSaveData.SetQuestValue(args->mArg0, args->mArg1, args->mArg2 & 0xff);
+s32 SetQuestValueSyscall(struct QuestValueSyscallArgs *args) {
+    gSaveData.SetQuestValue(args->mQuest, args->mField, args->mValue & 0xff);
     return 0;
 }
 
@@ -513,8 +513,8 @@ void GetSceneArgSyscall(s32 *args) {
     gSaveData.GetSceneArg(*args);
 }
 
-s32 SetSceneArgSyscall(struct FieldSyscallArgs *args) {
-    gSaveData.SetSceneArg(args->mArg0, (s16) args->mArg1);
+s32 SetSceneArgSyscall(struct IndexedValueSyscallArgs *args) {
+    gSaveData.SetSceneArg(args->mIndex, (s16) args->mValue);
     return 0;
 }
 
@@ -532,8 +532,8 @@ s32 func_ov002_02119094(s32 *args) {
     return 0;
 }
 
-s32 SetDictionaryQuestStateSyscall(struct FieldSyscallArgs *args) {
-    gSaveData.SetDictionaryQuestState(args->mArg0, args->mArg1);
+s32 SetDictionaryQuestStateSyscall(struct SetDictionaryQuestStateSyscallArgs *args) {
+    gSaveData.SetDictionaryQuestState(args->mQuest, args->mState);
     return 0;
 }
 
@@ -541,8 +541,8 @@ void GetDictionaryQuestStateSyscall(s32 *args) {
     gSaveData.GetDictionaryQuestState(*args);
 }
 
-s32 SetDictionaryEntryStateSyscall(struct FieldSyscallArgs *args) {
-    gSaveData.SetDictionaryEntryState(args->mArg0, args->mArg1);
+s32 SetDictionaryEntryStateSyscall(struct SetDictionaryEntryStateSyscallArgs *args) {
+    gSaveData.SetDictionaryEntryState(args->mEntry, args->mState);
     return 0;
 }
 
@@ -601,17 +601,17 @@ s32 MoveActorSlowSyscall(struct ObjectPositionSyscallArgs *args) {
     return 0;
 }
 
-s32 MoveActorBySpeedSyscall(struct FieldSyscallArgs *args) {
+s32 MoveActorBySpeedSyscall(struct SpeedObjectMoveSyscallArgs *args) {
     CActor *actor;
     s32 posX;
     s32 posY;
     s32 speed;
     Vec2 target;
 
-    actor = FindFieldActor(args->mArg0, 1);
-    posX = args->mArg1 << 0xc;
-    posY = args->mArg2 << 0xc;
-    speed = args->mArg3;
+    actor = FindFieldActor(args->mObjectId, 1);
+    posX = args->mX << 0xc;
+    posY = args->mY << 0xc;
+    speed = args->mSpeed;
     if (actor) {
         target.mY = posY;
         target.mX = posX;
@@ -649,14 +649,14 @@ s32 IsActorMovingSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetActorPositionSyscall(struct FieldSyscallArgs *args) {
+s32 SetActorPositionSyscall(struct ObjectPositionSyscallArgs *args) {
     CActor *actor;
     s32 posX;
     s32 posY;
 
-    actor = FindFieldActor(args->mArg0, 1);
-    posX = args->mArg1 << 0xc;
-    posY = args->mArg2 << 0xc;
+    actor = FindFieldActor(args->mObjectId, 1);
+    posX = args->mX << 0xc;
+    posY = args->mY << 0xc;
     if (actor) {
         actor->SetPositionXY(posX, posY);
     }
@@ -683,12 +683,12 @@ s32 GetActorYSyscall(s32 *args) {
     return actor->GetPosition()->mY >> 0xc;
 }
 
-s32 SetActorFacingAngleSyscall(struct Vec2 *args) {
+s32 SetActorFacingAngleSyscall(struct ObjectAngleSyscallArgs *args) {
     CActor *actor;
 
-    actor = FindFieldActor(args->mX, 1);
+    actor = FindFieldActor(args->mObjectId, 1);
     if (actor != NULL) {
-        actor->SetFacingAngle((u16) args->mY);
+        actor->SetFacingAngle((u16) args->mAngle);
     }
     return 0;
 }
@@ -743,13 +743,13 @@ s32 StartActorFacingMovementSyscall(s32 *args) {
     return 0;
 }
 
-s32 FaceActorToActorSyscall(struct FieldSyscallArgs *args) {
+s32 FaceActorToActorSyscall(struct ObjectTargetSyscallArgs *args) {
     s32 targetId;
     CActor *actor;
     CActor *targetActor;
 
-    targetId = args->mArg1;
-    actor = FindFieldActor(args->mArg0, 1);
+    targetId = args->mTargetId;
+    actor = FindFieldActor(args->mObjectId, 1);
     targetActor = FindFieldActor(targetId, 1);
     if (actor && targetActor) {
         actor->SetFacingToPoint(targetActor->GetPosition());
@@ -757,13 +757,13 @@ s32 FaceActorToActorSyscall(struct FieldSyscallArgs *args) {
     return 0;
 }
 
-s32 StartFacingActorSyscall(struct Vec2 *args) {
+s32 StartFacingActorSyscall(struct ObjectTargetSyscallArgs *args) {
     s32 targetId;
     CActor *actor;
     CActor *targetActor;
 
-    targetId = args->mY;
-    actor = FindFieldActor(args->mX, 1);
+    targetId = args->mTargetId;
+    actor = FindFieldActor(args->mObjectId, 1);
     targetActor = FindFieldActor(targetId, 1);
     if (actor != NULL && targetActor != NULL) {
         actor->SetFacingMode(2, targetActor);
@@ -781,13 +781,13 @@ s32 StopFacingActorSyscall(s32 *args) {
     return 0;
 }
 
-s32 FaceActorsToEachOtherSyscall(struct Vec2 *args) {
+s32 FaceActorsToEachOtherSyscall(struct FaceActorsToEachOtherSyscallArgs *args) {
     s32 otherId;
     class CActor *actor;
     class CActor *otherActor;
 
-    otherId = args->mY;
-    actor = FindFieldActor(args->mX, 1);
+    otherId = args->mOtherId;
+    actor = FindFieldActor(args->mObjectId, 1);
     otherActor = FindFieldActor(otherId, 1);
     if (actor && otherActor) {
         actor->SetFacingToPoint(otherActor->GetPosition());
@@ -796,15 +796,15 @@ s32 FaceActorsToEachOtherSyscall(struct Vec2 *args) {
     return 0;
 }
 
-s32 FaceActorToPointSyscall(struct FieldSyscallArgs *args) {
+s32 FaceActorToPointSyscall(struct ObjectPositionSyscallArgs *args) {
     s32 pointX;
     s32 pointY;
     CActor *actor;
     struct Vec2 point;
 
-    pointX = args->mArg1;
-    pointY = args->mArg2;
-    actor = FindFieldActor(args->mArg0, 1);
+    pointX = args->mX;
+    pointY = args->mY;
+    actor = FindFieldActor(args->mObjectId, 1);
     if (actor) {
         point.mX = pointX << 0xc;
         point.mY = pointY << 0xc;
@@ -813,12 +813,12 @@ s32 FaceActorToPointSyscall(struct FieldSyscallArgs *args) {
     return 0;
 }
 
-s32 SetActorHeightSyscall(struct FieldSyscallArgs *args) {
+s32 SetActorHeightSyscall(struct SetActorHeightSyscallArgs *args) {
     CActor *actor;
     s32 height;
 
-    actor = FindFieldActor(args->mArg0, 1);
-    height = args->mArg1 << 0xc;
+    actor = FindFieldActor(args->mObjectId, 1);
+    height = args->mHeight << 0xc;
     if (actor) {
         actor->mHeightMotion.mOffset = 0;
         actor->mHeightMotion.mFlags = actor->mHeightMotion.mFlags & -0x80000001;
@@ -867,12 +867,12 @@ s32 IsActorEnabledSyscall(s32 *args) {
     return actor->mEnabled;
 }
 
-s32 ShowActorIconSyscall(struct Vec2 *args) {
+s32 ShowActorIconSyscall(struct ShowActorIconSyscallArgs *args) {
     CFieldActor *actor;
 
-    actor = FindFieldActor(args->mX, 1);
+    actor = FindFieldActor(args->mObjectId, 1);
     if (actor != NULL) {
-        actor->mIcon.Show(args->mY);
+        actor->mIcon.Show(args->mKind);
     }
     return 0;
 }
@@ -955,12 +955,12 @@ s32 ResumeActorAnimSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartActorAnimSyscall(struct Vec2 *args) {
+s32 StartActorAnimSyscall(struct ObjectAnimSyscallArgs *args) {
     CFieldActor *actor;
 
-    actor = FindFieldActor(args->mX, 1);
+    actor = FindFieldActor(args->mObjectId, 1);
     if (actor) {
-        actor->SetAnim(args->mY, 0);
+        actor->SetAnim(args->mAnimId, 0);
         actor->mFieldFlags = actor->mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
     }
     return 0;
@@ -989,25 +989,25 @@ s32 EnableActorAutoAnimSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetActorAnimSpeedSyscall(struct FieldSyscallArgs *args) {
+s32 SetActorAnimSpeedSyscall(struct ObjectSpeedSyscallArgs *args) {
     s32 speed;
     CActor *actor;
 
-    speed = args->mArg1;
-    actor = FindFieldActor(args->mArg0, 1);
+    speed = args->mSpeed;
+    actor = FindFieldActor(args->mObjectId, 1);
     if (actor) {
         actor->mAnimSpeed = speed;
     }
     return 0;
 }
 
-s32 LowerActorSyscall(struct FieldSyscallArgs *args) {
+s32 LowerActorSyscall(struct ObjectSpeedSyscallArgs *args) {
     CActor *actor;
     s32 speed;
     s32 height;
 
-    actor = FindFieldActor(args->mArg0, 1);
-    speed = args->mArg1;
+    actor = FindFieldActor(args->mObjectId, 1);
+    speed = args->mSpeed;
     if (actor) {
         height = actor->mHeightMotion.mBaseHeight + actor->mHeightMotion.mOffset;
         actor->mHeightMotion.mBaseHeight = 0;
@@ -1016,16 +1016,16 @@ s32 LowerActorSyscall(struct FieldSyscallArgs *args) {
     return 0;
 }
 
-s32 ChangeActorHeightSyscall(struct FieldSyscallArgs *args) {
+s32 ChangeActorHeightSyscall(struct ChangeActorHeightSyscallArgs *args) {
     CFieldActor *actor;
     s32 targetHeight;
     s32 speed;
     s32 height;
     s32 distance;
 
-    actor = FindFieldActor(args->mArg0, 1);
-    targetHeight = args->mArg1 << 0xc;
-    speed = args->mArg2;
+    actor = FindFieldActor(args->mObjectId, 1);
+    targetHeight = args->mTargetHeight << 0xc;
+    speed = args->mSpeed;
     if (actor) {
         height = actor->mHeightMotion.mBaseHeight + actor->mHeightMotion.mOffset;
         distance = targetHeight - height;
@@ -1035,23 +1035,23 @@ s32 ChangeActorHeightSyscall(struct FieldSyscallArgs *args) {
     return 0;
 }
 
-s32 EaseActorHeightSyscall(struct FieldSyscallArgs *args) {
+s32 EaseActorHeightSyscall(struct EaseActorHeightSyscallArgs *args) {
     CFieldActor *actor;
     s32 frames;
     s32 startHeight;
     s32 endHeight;
 
-    actor = FindFieldActor(args->mArg0, 1);
-    frames = args->mArg3;
-    startHeight = args->mArg1 << 0xc;
-    endHeight = args->mArg2 << 0xc;
+    actor = FindFieldActor(args->mObjectId, 1);
+    frames = args->mFrames;
+    startHeight = args->mStartHeight << 0xc;
+    endHeight = args->mEndHeight << 0xc;
     if (actor) {
         actor->mHeightMotion.StartEase(startHeight, endHeight, frames);
     }
     return 0;
 }
 
-s32 JumpActorSyscall(struct FieldSyscallArgs *args) {
+s32 JumpActorSyscall(struct JumpActorSyscallArgs *args) {
     s32 pointX;
     s32 pointY;
     s32 frames;
@@ -1059,11 +1059,11 @@ s32 JumpActorSyscall(struct FieldSyscallArgs *args) {
     CFieldActor *actor;
     Vec2 point;
 
-    pointX = args->mArg1;
-    pointY = args->mArg2;
-    frames = args->mArg3;
-    jumpHeight = args->mArg4;
-    actor = FindFieldActor(args->mArg0, 1);
+    pointX = args->mX;
+    pointY = args->mY;
+    frames = args->mFrames;
+    jumpHeight = args->mJumpHeight;
+    actor = FindFieldActor(args->mObjectId, 1);
     if (actor) {
         point.mX = pointX << 0xc;
         point.mY = pointY << 0xc;
@@ -1181,18 +1181,18 @@ s32 ShowActorShadowSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetActorShadowRectSyscall(struct FieldSyscallArgs *args) {
+s32 SetActorShadowRectSyscall(struct SetActorShadowRectSyscallArgs *args) {
     s32 offsetX;
     s32 offsetY;
     s32 width;
     s32 height;
     CFieldActor *actor;
 
-    offsetX = args->mArg1;
-    offsetY = args->mArg2;
-    width = args->mArg3;
-    height = args->mArg4;
-    actor = FindFieldActor(args->mArg0, 1);
+    offsetX = args->mOffsetX;
+    offsetY = args->mOffsetY;
+    width = args->mWidth;
+    height = args->mHeight;
+    actor = FindFieldActor(args->mObjectId, 1);
     if (actor) {
         actor->mShadowOffset.mX = offsetX << 0xc;
         actor->mShadowOffset.mY = offsetY << 0xc;
@@ -1201,14 +1201,14 @@ s32 SetActorShadowRectSyscall(struct FieldSyscallArgs *args) {
     return 0;
 }
 
-s32 SetActorPokemonShadowSyscall(struct FieldSyscallArgs *args) {
+s32 SetActorPokemonShadowSyscall(struct ObjectPokemonIdSyscallArgs *args) {
     s32 pokemonId;
     CFieldActor *actor;
     s32 fxScale;
     s32 scale;
 
-    pokemonId = args->mArg1;
-    actor = FindFieldActor(args->mArg0, 1);
+    pokemonId = args->mPokemonId;
+    actor = FindFieldActor(args->mObjectId, 1);
     if (actor) {
         fxScale = (gPokeParamTable.GetEntry(pokemonId))->mShadowScale << 0xc;
         scale = fxScale / 0x40;
@@ -1224,14 +1224,14 @@ s32 NopFieldSyscall124(void) {
     return 0;
 }
 
-s32 DropActorSyscall(struct FieldSyscallArgs *args) {
+s32 DropActorSyscall(struct DropActorSyscallArgs *args) {
     s32 acceleration;
     CFieldActor *actor;
     s32 baseHeight;
     s32 offset;
 
-    acceleration = args->mArg1;
-    actor = FindFieldActor(args->mArg0, 1);
+    acceleration = args->mAcceleration;
+    actor = FindFieldActor(args->mObjectId, 1);
     if (actor) {
         baseHeight = actor->mHeightMotion.mBaseHeight;
         offset = actor->mHeightMotion.mOffset;
@@ -1241,7 +1241,7 @@ s32 DropActorSyscall(struct FieldSyscallArgs *args) {
     return 0;
 }
 
-s32 JumpActorToHeightSyscall(struct FieldSyscallArgs *args) {
+s32 JumpActorToHeightSyscall(struct JumpActorToHeightSyscallArgs *args) {
     s32 pointX;
     s32 pointY;
     s32 endHeight;
@@ -1250,12 +1250,12 @@ s32 JumpActorToHeightSyscall(struct FieldSyscallArgs *args) {
     CFieldActor *actor;
     Vec2 point;
 
-    pointX = args->mArg1;
-    pointY = args->mArg2;
-    endHeight = args->mArg3;
-    frames = args->mArg4;
-    jumpHeight = args->mArg5;
-    actor = FindFieldActor(args->mArg0, 1);
+    pointX = args->mX;
+    pointY = args->mY;
+    endHeight = args->mEndHeight;
+    frames = args->mFrames;
+    jumpHeight = args->mJumpHeight;
+    actor = FindFieldActor(args->mObjectId, 1);
     if (actor) {
         point.mX = pointX << 0xc;
         point.mY = pointY << 0xc;
@@ -1464,13 +1464,13 @@ s32 IsCameraRotatingSyscall(void) {
     return isStill == 0;
 }
 
-s32 StartFadeOutSyscall(struct FieldSyscallArgs *args) {
-    gScreenFaders.StartFadeOut(args->mArg0, args->mArg2, args->mArg1);
+s32 StartFadeOutSyscall(struct FieldFadeSyscallArgs *args) {
+    gScreenFaders.StartFadeOut(args->mScreen, args->mFrames, args->mMode);
     return 0;
 }
 
-s32 StartFadeInSyscall(struct FieldSyscallArgs *args) {
-    gScreenFaders.StartFadeIn(args->mArg0, args->mArg2, args->mArg1);
+s32 StartFadeInSyscall(struct FieldFadeSyscallArgs *args) {
+    gScreenFaders.StartFadeIn(args->mScreen, args->mFrames, args->mMode);
     return 0;
 }
 
@@ -1640,8 +1640,8 @@ s32 AddCapturePokemonSyscall(s32 *args) {
     return 0;
 }
 
-s32 AddCapturePokemonWithValueSyscall(struct FieldSyscallArgs *args) {
-    gCaptureData.AddPokemonWrapper((u16) args->mArg0, (u16) args->mArg1);
+s32 AddCapturePokemonWithValueSyscall(struct AddCapturePokemonWithValueSyscallArgs *args) {
+    gCaptureData.AddPokemonWrapper((u16) args->mPokemonId, (u16) args->mValue);
     return 0;
 }
 
@@ -2495,14 +2495,14 @@ s32 GetShowsPartnerSyscall(void) {
     return gSaveData.GetSaveValue_inline()->mShowsPartner;
 }
 
-s32 GetPartyObjectIdSyscall(struct Vec2 *args) {
+s32 GetPartyObjectIdSyscall(struct NthPokemonSyscallArgs *args) {
     s32 pokemonId;
     s32 nth;
     s32 index;
 
     index = 0;
-    pokemonId = args->mX;
-    nth = args->mY;
+    pokemonId = args->mPokemonId;
+    nth = args->mNth;
     if (gSaveData.GetPartyCount(index - 1) > 0) {
         do {
             if (pokemonId == gSaveData.GetPartyPokemonId(index, -1)) {
@@ -2615,7 +2615,7 @@ s32 GetShowsPartnerTwinSyscall(void) {
     return gSaveData.GetSaveValue_inline()->mShowsPartner;
 }
 
-s32 RemovePartyPokemonSyscall(struct Vec2 *args) {
+s32 RemovePartyPokemonSyscall(struct NthPokemonSyscallArgs *args) {
     s32 pokemonId;
     s32 nth;
     s32 objectId;
@@ -2625,8 +2625,8 @@ s32 RemovePartyPokemonSyscall(struct Vec2 *args) {
     s32 index;
 
     CFieldPartyManage *partyManage = &gFieldPartyManage;
-    pokemonId = args->mX;
-    nth = args->mY;
+    pokemonId = args->mPokemonId;
+    nth = args->mNth;
     if (partyManage->mActorCount != 0) {
         objectId = partyManage->FindObjectIdByPokemonId(pokemonId, nth);
         if (objectId != -1 && (pokemon = partyManage->FindActor(objectId))) {
@@ -2720,18 +2720,18 @@ s32 StopAvalancheSyscall(void) {
     return 0;
 }
 
-s32 SetEffectPairParamsSyscall(struct FieldSyscallArgs *args) {
+s32 SetEffectPairParamsSyscall(struct SetEffectPairParamsSyscallArgs *args) {
     u32 instanceIndex;
     s32 posX;
     s32 posY;
     s32 angle;
     s32 height;
 
-    instanceIndex = args->mArg0;
-    posX = args->mArg1;
-    posY = args->mArg2;
-    angle = args->mArg3;
-    height = args->mArg4;
+    instanceIndex = args->mInstanceIndex;
+    posX = args->mX;
+    posY = args->mY;
+    angle = args->mAngle;
+    height = args->mHeight;
     EnvEffectParams params;
     params.mPosition.mX = posX << 0xc;
     params.mPosition.mY = posY << 0xc;
@@ -2742,11 +2742,11 @@ s32 SetEffectPairParamsSyscall(struct FieldSyscallArgs *args) {
     return 0;
 }
 
-s32 SwitchEffectPairSyscall(struct FieldSyscallArgs *args) {
+s32 SwitchEffectPairSyscall(struct SwitchEffectPairSyscallArgs *args) {
     u32 instanceIndex;
 
-    instanceIndex = args->mArg0;
-    if (args->mArg1 == 0) {
+    instanceIndex = args->mInstanceIndex;
+    if (args->mStops == 0) {
         gEnvEffectManage.StartEffect(0x2e, instanceIndex);
         gEnvEffectManage.StartEffect(0x2f, instanceIndex);
     } else {
@@ -2824,8 +2824,8 @@ s32 StartEffectGroupSyscall(void) {
     return 0;
 }
 
-s32 AddEffectAtSyscall(struct FieldSyscallArgs *args) {
-    gEnvEffectManage.AddEffectAt(args->mArg0, args->mArg1, args->mArg2, NULL, -1);
+s32 AddEffectAtSyscall(struct AddSkyEffectAtSyscallArgs *args) {
+    gEnvEffectManage.AddEffectAt(args->mEffectId, args->mX, args->mY, NULL, -1);
     return 0;
 }
 
@@ -2849,16 +2849,16 @@ s32 StopEffectSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetEffectPositionSyscall(struct FieldSyscallArgs *args) {
+s32 SetEffectPositionSyscall(struct SetEffectPositionSyscallArgs *args) {
     u32 effectId;
     u32 instanceIndex;
     s32 posX;
     s32 posY;
 
-    effectId = args->mArg0;
-    instanceIndex = args->mArg1;
-    posX = args->mArg2;
-    posY = args->mArg3;
+    effectId = args->mEffectId;
+    instanceIndex = args->mInstanceIndex;
+    posX = args->mX;
+    posY = args->mY;
     EnvEffectParams params;
     params.mPosition.mX = posX << 0xc;
     params.mPosition.mY = posY - 0x1c << 0xc;
@@ -2866,13 +2866,13 @@ s32 SetEffectPositionSyscall(struct FieldSyscallArgs *args) {
     return 0;
 }
 
-s32 SwitchEffectSyscall(struct FieldSyscallArgs *args) {
+s32 SwitchEffectSyscall(struct SwitchEffectSyscallArgs *args) {
     u32 effectId;
     s32 instanceIndex;
 
-    effectId = args->mArg0;
-    instanceIndex = args->mArg1;
-    if (args->mArg2 == 0) {
+    effectId = args->mEffectId;
+    instanceIndex = args->mInstanceIndex;
+    if (args->mStops == 0) {
         gEnvEffectManage.StartEffect(effectId, instanceIndex);
     } else {
         gEnvEffectManage.StopEffect(effectId, instanceIndex);
@@ -2923,8 +2923,8 @@ s32 ResetEffectSpawnParamsSyscall(void) {
     return 0;
 }
 
-s32 SetEffectSpawnScaleSyscall(struct FieldSyscallArgs *args) {
-    gEnvEffectManage.SetSpawnScale(args->mArg0, args->mArg1);
+s32 SetEffectSpawnScaleSyscall(struct SetEffectSpawnScaleSyscallArgs *args) {
+    gEnvEffectManage.SetSpawnScale(args->mPercentX, args->mPercentY);
     return 0;
 }
 
@@ -2959,13 +2959,13 @@ s32 SetSpawnPointsFromEventActorSyscall(struct SetSpawnPointsFromEventActorSysca
     return 0;
 }
 
-s32 SpawnEffectWithParamsSyscall(struct FieldSyscallArgs *args) {
-    gEnvEffectManage.SpawnWithParams(args->mArg0, args->mArg1);
+s32 SpawnEffectWithParamsSyscall(struct SpawnEffectWithParamsSyscallArgs *args) {
+    gEnvEffectManage.SpawnWithParams(args->mEffectId, args->mFrames);
     return 0;
 }
 
-s32 SetEffectSpawnTimingSyscall(struct FieldSyscallArgs *args) {
-    gEnvEffectManage.func_020288e4(args->mArg0, args->mArg1);
+s32 SetEffectSpawnTimingSyscall(struct SetEffectSpawnTimingSyscallArgs *args) {
+    gEnvEffectManage.SetSpawnTiming(args->mInterval, args->mDuration);
     return 0;
 }
 
@@ -2993,18 +2993,18 @@ s32 RemoveActorEmitterSyscall(s32 *args) {
     return 0;
 }
 
-s32 AddEffectInstanceAtSyscall(struct FieldSyscallArgs *args) {
-    gEnvEffectManage.AddEffectAtWrapper(args->mArg0, args->mArg2, args->mArg3, args->mArg1);
+s32 AddEffectInstanceAtSyscall(struct SetEffectPositionSyscallArgs *args) {
+    gEnvEffectManage.AddEffectAtWrapper(args->mEffectId, args->mX, args->mY, args->mInstanceIndex);
     return 0;
 }
 
-s32 StopEffectInstanceSyscall(struct FieldSyscallArgs *args) {
-    gEnvEffectManage.StopEffect(args->mArg0, args->mArg1);
+s32 StopEffectInstanceSyscall(struct StopEffectInstanceSyscallArgs *args) {
+    gEnvEffectManage.StopEffect(args->mEffectId, args->mInstanceIndex);
     return 0;
 }
 
-s32 SetEffectDrawOrderSyscall(struct FieldSyscallArgs *args) {
-    gEnvEffectManage.SetEffectDrawOrder(args->mArg0, args->mArg2, args->mArg1);
+s32 SetEffectDrawOrderSyscall(struct SetEffectDrawOrderSyscallArgs *args) {
+    gEnvEffectManage.SetEffectDrawOrder(args->mEffectId, args->mDrawOrder, args->mInstanceIndex);
     return 0;
 }
 
@@ -3024,8 +3024,8 @@ s32 SpawnAngledEffectSyscall(struct SpawnAngledEffectSyscallArgs *args) {
     return 0;
 }
 
-s32 SetEffectColorSyscall(struct FieldSyscallArgs *args) {
-    gEnvEffectManage.SetEffectColor(args->mArg0, args->mArg1, args->mArg2, args->mArg3, args->mArg4);
+s32 SetEffectColorSyscall(struct SetEffectColorSyscallArgs *args) {
+    gEnvEffectManage.SetEffectColor(args->mEffectId, args->mInstanceIndex, args->mRed, args->mBlue, args->mGreen);
     return 0;
 }
 
@@ -3057,8 +3057,8 @@ void GetPokePortIdCountSyscall(void) {
     gSaveData.GetPokePortIdCount();
 }
 
-s32 RequestPartyPokemonSyscall(struct FieldSyscallArgs *args) {
-    gFieldAuthoringEventState.RequestPartyPokemon(args->mArg0, args->mArg1);
+s32 RequestPartyPokemonSyscall(struct ObjectPokemonIdSyscallArgs *args) {
+    gFieldAuthoringEventState.RequestPartyPokemon(args->mObjectId, args->mPokemonId);
     return 0;
 }
 

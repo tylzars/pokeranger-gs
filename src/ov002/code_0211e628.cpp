@@ -504,19 +504,19 @@ s32 NopTargetClearSyscall43(void) {
     return 0;
 }
 
-s32 SetTargetHitScatterSyscall(struct Vec2 *args) {
+s32 SetTargetHitScatterSyscall(struct SetTargetHitScatterSyscallArgs *args) {
     TargetHitScatter *scatter = &gFieldTargetClearState.mWork.mEffects.mHitScatter;
-    s32 axes = args->mX;
-    s32 range = args->mY;
+    s32 axes = args->mAxes;
+    s32 range = args->mRange;
     scatter->mAxes = axes;
     scatter->mRange = range;
     return 0;
 }
 
-s32 SetHitScatterSecondPairSyscall(struct Vec2 *args) {
+s32 SetHitScatterSecondPairSyscall(struct SetHitScatterSecondPairSyscallArgs *args) {
     TargetHitScatter *scatter = &gFieldTargetClearState.mWork.mEffects.mHitScatter;
-    s32 first = args->mX;
-    s32 second = args->mY;
+    s32 first = args->mFirst;
+    s32 second = args->mSecond;
     scatter->mUnk_04 = first;
     scatter->mUnk_06 = second;
     return 0;
@@ -676,23 +676,23 @@ s32 MoveFirstClearPokemonSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetClearPokemonFacingSyscall(struct Vec2 *args) {
-    gFieldTargetClearState.SetPokemonFacing(args->mX, (u16) args->mY);
+s32 SetClearPokemonFacingSyscall(struct IndexedAngleSyscallArgs *args) {
+    gFieldTargetClearState.SetPokemonFacing(args->mIndex, (u16) args->mAngle);
     return 0;
 }
 
-s32 SetClearSpotFacingSyscall(struct SetClearSpotFacingSyscallArgs *args) {
+s32 SetClearSpotFacingSyscall(struct IndexedAngleSyscallArgs *args) {
     gFieldTargetClearState.SetSpotFacing(args->mIndex, (u16) args->mAngle);
     return 0;
 }
 
-s32 RequestClearPokemonFacingSyscall(struct Vec2 *args) {
-    gFieldTargetClearState.RequestPokemonFacing(args->mX, (u16) args->mY);
+s32 RequestClearPokemonFacingSyscall(struct IndexedAngleSyscallArgs *args) {
+    gFieldTargetClearState.RequestPokemonFacing(args->mIndex, (u16) args->mAngle);
     return 0;
 }
 
-s32 SetTargetClearMessageNameSyscall(struct Vec2 *args) {
-    gMessageWindow.SetName(args->mX, args->mY);
+s32 SetTargetClearMessageNameSyscall(struct MessageIndexSyscallArgs *args) {
+    gMessageWindow.SetName(args->mFileId, args->mMessageIndex);
     return 0;
 }
 

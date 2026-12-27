@@ -3,6 +3,7 @@
 #include "main/code_020646d4.h"
 #include "unk_plain_types.h"
 #include "types.h"
+#include "script_args.h"
 #include "main/code_0201c000.h"
 
 class CActorEffectPokemonSkill;
@@ -52,7 +53,7 @@ s32 GetScriptArgSyscall(void);
 void StartSaveScriptSyscall(s32 *args);
 void StartLoadScriptSyscall(s32 *args);
 s32 DeleteBackupManagerSyscall(void);
-s32 SetMessageNameSyscall(struct Vec2 *args);
+s32 SetMessageNameSyscall(struct MessageIndexSyscallArgs *args);
 s32 StartBottomMessageSyscall(struct MessageSyscallArgs *args);
 s32 StartBottomMessageTwinSyscall(struct MessageSyscallArgs *args);
 s32 StartBottomMessageOtherTwinSyscall(struct MessageSyscallArgs *args);

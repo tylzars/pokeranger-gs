@@ -388,7 +388,7 @@ alias func_02022058 _ZN12SoundManager13func_02022058Ev 0
 alias func_020226bc _ZN9CFaderSubD0Ev 0
 alias func_020226ec _ZN10CFaderMainD0Ev 0
 alias func_020232ac _ZN15CEnvEfParamPrimD0Ev 0
-alias func_020288e4 _ZN15EnvEffectManage13func_020288e4Eji 0
+alias func_020288e4 _ZN15EnvEffectManage14SetSpawnTimingEji 0
 alias func_02029760 _ZN14EnvEffectCacheC1Ev 0
 alias func_020297d4 _ZN14EnvEffectCacheD1Ev 0
 alias func_0203e990 _ZN15CFieldMenuScene10GetSceneIdEv 0

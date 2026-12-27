@@ -81,7 +81,7 @@ struct SpawnTargetClearEffectSyscallArgs {
     /* c */ s32 mDelay;
 };
 
-struct SetClearSpotFacingSyscallArgs {
+struct IndexedAngleSyscallArgs {
     /* 0 */ s32 mIndex;
     /* 4 */ s32 mAngle;
 };
@@ -133,10 +133,10 @@ s32 SpawnTargetClearEffectSyscall(struct SpawnTargetClearEffectSyscallArgs *args
 s32 SetClearEffectByteSyscall(s32 *args);
 BOOL UpdateClearPokemonMovesSyscall(void);
 s32 MoveFirstClearPokemonSyscall(s32 *args);
-s32 SetClearPokemonFacingSyscall(struct Vec2 *args);
-s32 SetClearSpotFacingSyscall(struct SetClearSpotFacingSyscallArgs *args);
-s32 RequestClearPokemonFacingSyscall(struct Vec2 *args);
-s32 SetTargetClearMessageNameSyscall(struct Vec2 *args);
+s32 SetClearPokemonFacingSyscall(struct IndexedAngleSyscallArgs *args);
+s32 SetClearSpotFacingSyscall(struct IndexedAngleSyscallArgs *args);
+s32 RequestClearPokemonFacingSyscall(struct IndexedAngleSyscallArgs *args);
+s32 SetTargetClearMessageNameSyscall(struct MessageIndexSyscallArgs *args);
 s32 StartTargetClearMessageSyscall(struct BoxMessageSyscallArgs *args);
 void IsTargetClearMessageActiveSyscall(void);
 s32 CloseTargetClearMessageSyscall(void);
@@ -171,6 +171,16 @@ struct IndexedOffsetSyscallArgs {
     /* 8 */ s32 mOffsetY;
 };
 
+struct SetTargetHitScatterSyscallArgs {
+    /* 0 */ s32 mAxes;
+    /* 4 */ s32 mRange;
+};
+
+struct SetHitScatterSecondPairSyscallArgs {
+    /* 0 */ s32 mFirst;
+    /* 4 */ s32 mSecond;
+};
+
 /* script system calls */
 s32 GetPlayerMapIdByIndexSyscall(s32 *args);
 BOOL IsPlayerNearRoamCenterSyscall(struct PokemonPlayerSyscallArgs *args);
@@ -185,8 +195,8 @@ class CActor *FindTargetClearScriptActor(u32 objectId);
 s32 GetLinkedPokemonBrowserNumberSyscall(void);
 s32 StartTargetShakeSyscall(struct TargetShakeSyscallArgs *args);
 s32 StartTargetHitShakeSyscall(struct TargetShakeSyscallArgs *args);
-s32 SetTargetHitScatterSyscall(struct Vec2 *args);
-s32 SetHitScatterSecondPairSyscall(struct Vec2 *args);
+s32 SetTargetHitScatterSyscall(struct SetTargetHitScatterSyscallArgs *args);
+s32 SetHitScatterSecondPairSyscall(struct SetHitScatterSecondPairSyscallArgs *args);
 s32 SetClearEffectSideOffsetSyscall(struct SetClearEffectSideOffsetSyscallArgs *args);
 s32 MoveClearPokemonToTargetSyscall(struct MoveClearPokemonToTargetSyscallArgs *args);
 s32 SetSecondClearSpotSyscall(struct IndexedPositionSyscallArgs *args);

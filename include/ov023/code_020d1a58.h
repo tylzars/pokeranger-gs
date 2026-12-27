@@ -79,9 +79,14 @@ struct BgSpeedSyscallArgs {
     /* 4 */ s32 mSpeed;
 };
 
+struct ShowWaterGaugeSyscallArgs {
+    /* 0 */ s32 mGaugeMax;
+    /* 4 */ s32 mGaugeValue;
+};
+
 s32 EnableWaterEnemySyscall(s32 *args);
 s32 DisableWaterEnemySyscall(s32 *args);
-s32 SetWaterEnemyFacingAngleSyscall(struct Vec2 *args);
+s32 SetWaterEnemyFacingAngleSyscall(struct EnemyFacingSyscallArgs *args);
 s32 EnableWaterEnemyAutoFacingSyscall(s32 *args);
 s32 DisableWaterEnemyAutoFacingSyscall(s32 *args);
 s32 EnableWaterEnemyAutoAnimSyscall(s32 *args);
@@ -89,10 +94,10 @@ s32 DisableWaterEnemyAutoAnimSyscall(s32 *args);
 s32 EnableWaterEnemyMoveFacingSyscall(s32 *args);
 s32 StartWaterEnemyScaleChangeSyscall(struct StartWaterEnemyScaleChangeSyscallArgs *args);
 s32 StartWaterEnemyAlphaChangeSyscall(struct StartWaterEnemyAlphaChangeSyscallArgs *args);
-s32 SetWaterEnemySortKeySyscall(struct Vec2 *args);
-s32 SetWaterEnemySolidColorSyscall(struct Vec2 *args);
+s32 SetWaterEnemySortKeySyscall(struct EnemySortKeySyscallArgs *args);
+s32 SetWaterEnemySolidColorSyscall(struct EnemyColorSyscallArgs *args);
 s32 ClearWaterEnemySolidColorSyscall(s32 *args);
-s32 SetWaterEnemyAnimSpeedSyscall(struct Vec2 *args);
+s32 SetWaterEnemyAnimSpeedSyscall(struct EnemySpeedSyscallArgs *args);
 s32 HideWaterEnemyIconSyscall(s32 *args);
 s32 SetWaterShotKindSyscall(struct SetWaterShotKindSyscallArgs *args);
 s32 IsWaterShotActiveSyscall(s32 *args);
@@ -101,7 +106,7 @@ s32 LoadWaterBgSyscall(struct BgFileSyscallArgs *args);
 s32 SetWaterBgScrollSpeedSyscall(struct BgSpeedSyscallArgs *args);
 s32 SetWaterPlayerOutlineSyscall(s32 *args);
 s32 ClearWaterPlayerOutlineSyscall(void);
-s32 ShowWaterGaugeSyscall(struct Vec2 *args);
+s32 ShowWaterGaugeSyscall(struct ShowWaterGaugeSyscallArgs *args);
 s32 HideWaterGaugeSyscall(s32 args);
 s32 SetWaterGaugeColorSyscall(s32 *args);
 s32 StartWaterGaugeEffectSyscall(void);
@@ -133,10 +138,15 @@ struct FireWaterEnemyShotSyscallArgs {
     /* 10 */ s32 mParamsIndex;
 };
 
+struct SetWaterShotKnockbackSyscallArgs {
+    /* 0 */ s32 mParamsIndex;
+    /* 4 */ s32 mKnockback;
+};
+
 /* script system calls */
 s32 FireWaterEnemyShotSyscall(struct FireWaterEnemyShotSyscallArgs *args);
 s32 SetWaterShotParamsSyscall(struct WaterShotParamsSyscallArgs *args);
-s32 SetWaterShotKnockbackSyscall(struct Vec2 *args);
+s32 SetWaterShotKnockbackSyscall(struct SetWaterShotKnockbackSyscallArgs *args);
 s32 SetWaterPlayerPositionSyscall(s32 *args);
 s32 MoveWaterPlayerByFramesSyscall(struct TimedPositionSyscallArgs *args);
 s32 GetWaterPlayerXSyscall(void);

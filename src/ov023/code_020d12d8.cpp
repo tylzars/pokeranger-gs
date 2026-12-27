@@ -294,12 +294,12 @@ s32 IsWaterEnemyBusySyscall(s32 *args) {
     return -1;
 }
 
-s32 SetWaterEnemySpeedSyscall(Vec2 *args) {
+s32 SetWaterEnemySpeedSyscall(EnemySpeedSyscallArgs *args) {
     s32 speed;
     CWaterEnemyObject *enemy;
 
-    speed = args->mY;
-    enemy = FindWaterEnemyObject(args->mX);
+    speed = args->mSpeed;
+    enemy = FindWaterEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->mSpeed = speed;
     }
@@ -349,12 +349,12 @@ s32 GetWaterEnemyYSyscall(s32 *args) {
     return current.mY >> 0xc;
 }
 
-s32 SetWaterEnemyAnimSyscall(Vec2 *args) {
+s32 SetWaterEnemyAnimSyscall(EnemyAnimSyscallArgs *args) {
     s32 animId;
     CWaterEnemyObject *enemy;
 
-    animId = args->mY;
-    enemy = FindWaterEnemyObject(args->mX);
+    animId = args->mAnimId;
+    enemy = FindWaterEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->SetAnim(animId, 0);
     }

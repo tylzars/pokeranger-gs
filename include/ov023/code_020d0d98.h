@@ -171,7 +171,7 @@ s32 MoveWaterEnemySyscall(struct EnemyMoveSyscallArgs *args);
 s32 StartWaterEnemySwaySyscall(struct StartWaterEnemySwaySyscallArgs *args);
 s32 StopWaterEnemySyscall(s32 *args);
 s32 IsWaterEnemyBusySyscall(s32 *args);
-s32 SetWaterEnemySpeedSyscall(struct Vec2 *args);
+s32 SetWaterEnemySpeedSyscall(struct EnemySpeedSyscallArgs *args);
 s32 SpawnWaterEnemySyscall(s32 *args);
 s32 GetUpdatingWaterEnemyIdSyscall(void);
 s32 StartWaterEnemyScriptFunctionSyscall(struct WaterEnemyScriptSyscallArgs *args);
@@ -205,7 +205,7 @@ s32 MoveWaterEnemyInArcSyscall(struct EnemyArcMoveSyscallArgs *args);
 s32 SetWaterEnemyPositionSyscall(EnemyPositionSyscallArgs *args);
 s32 GetWaterEnemyXSyscall(s32 *args);
 s32 GetWaterEnemyYSyscall(s32 *args);
-s32 SetWaterEnemyAnimSyscall(struct Vec2 *args);
+s32 SetWaterEnemyAnimSyscall(struct EnemyAnimSyscallArgs *args);
 BOOL IsWaterEnemyAnimUnfinishedSyscall(s32 *args);
 
 extern ScriptSyscallFunc gWaterSyscalls[97];

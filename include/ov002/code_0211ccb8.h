@@ -38,6 +38,16 @@ struct ScriptFunctionSyscallArgs {
 extern struct SkyStartParams gSkyStartParams;
 extern class CFieldTargetObjectManage gFieldTargetObjectManage;
 
+struct SetPushSyscallArgs {
+    /* 0 */ s32 mAngle;
+    /* 4 */ s32 mSpeed;
+};
+
+struct QuestFlagSyscallArgs {
+    /* 0 */ s32 mQuest;
+    /* 4 */ BOOL mIsSet;
+};
+
 s32 RunScriptFunctionWithArgSyscall(struct ScriptFunctionSyscallArgs *args);
 s32 RunScriptNoFadeWithArgSyscall(struct ScriptFunctionSyscallArgs *args);
 s32 GetFieldScriptArgSyscall(void);
@@ -54,7 +64,7 @@ s32 SetFrameFlagSyscall(void);
 s32 ClearScriptTimerSyscall(void);
 s32 StartScriptCountdownSyscall(s32 *args);
 s32 StartScriptCountUpSyscall(s32 *args);
-s32 SetPushSyscall(struct Vec2 *args);
+s32 SetPushSyscall(struct SetPushSyscallArgs *args);
 s32 ClearPushSyscall(void);
 s32 GetSkyPlayerVariantSyscall(void);
 s32 GetTargetObjectCommuStateSyscall(s32 *args);
@@ -83,8 +93,8 @@ s32 GetSavedMapIdSyscall(void);
 void GetMultiQuestStateSyscall(s32 *args);
 void HasMultiQuestFlag80Syscall(s32 *args);
 void HasMultiQuestFlag40Syscall(s32 *args);
-s32 SetMultiQuestFlag80Syscall(struct Vec2 *args);
-s32 SetMultiQuestFlag40Syscall(struct Vec2 *args);
+s32 SetMultiQuestFlag80Syscall(struct QuestFlagSyscallArgs *args);
+s32 SetMultiQuestFlag40Syscall(struct QuestFlagSyscallArgs *args);
 void FindMarkedPartyObjectSyscall(void);
 s32 GetScriptByteSyscall(void);
 
@@ -100,12 +110,22 @@ struct SetSaveTripleSyscallArgs {
     /* 8 */ s32 mThird;
 };
 
+struct RequestStartPointJumpSyscallArgs {
+    /* 0 */ s32 mMapId;
+    /* 4 */ s32 mStartPoint;
+};
+
+struct RequestEventSkySyscallArgs {
+    /* 0 */ s32 mScriptIndex;
+    /* 4 */ s32 mState;
+};
+
 /* script system calls */
-s32 RequestStartPointJumpSyscall(struct Vec2 *args);
+s32 RequestStartPointJumpSyscall(struct RequestStartPointJumpSyscallArgs *args);
 s32 RequestMapJumpSameFacingSyscall(struct RequestMapJumpSameFacingSyscallArgs *args);
 s32 RequestReturnPointJumpSyscall(void);
 s32 RequestSceneSyscall(s32 *args);
-s32 RequestEventSkySyscall(struct Vec2 *args);
+s32 RequestEventSkySyscall(struct RequestEventSkySyscallArgs *args);
 s32 RequestWaterSceneSyscall(s32 *args);
 s32 ResetFrameFlagSyscall(void);
 s32 GetFrameFlagSyscall(void);

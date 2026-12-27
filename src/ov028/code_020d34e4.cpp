@@ -152,12 +152,12 @@ s32 GetDemoObjectYSyscall(s32 *args) {
     return pos.mY >> 0xc;
 }
 
-s32 SetDemoObjectAnimSyscall(Vec2 *args) {
+s32 SetDemoObjectAnimSyscall(ObjectAnimSyscallArgs *args) {
     s32 animId;
     CDemoObject *object;
 
-    animId = args->mY;
-    object = FindDemoObject(args->mX);
+    animId = args->mAnimId;
+    object = FindDemoObject(args->mObjectId);
     if (object) {
         object->SetAnim(animId, 0);
     }
@@ -204,13 +204,13 @@ s32 GetUpdatingDemoObjectIdSyscall(s32 *args) {
     return gCurrentDemoContext->mObjectManage->mUpdatingObjectId;
 }
 
-s32 StartDemoObjectScriptFunctionSyscall(Vec2 *args) {
+s32 StartDemoObjectScriptFunctionSyscall(StartDemoObjectScriptFunctionSyscallArgs *args) {
     s32 functionName;
     CDemoObject *object;
     ScriptBlock *scriptBlock;
 
-    functionName = args->mY;
-    object = FindDemoObject(args->mX);
+    functionName = args->mFunctionName;
+    object = FindDemoObject(args->mObjectId);
     if (object != NULL) {
         scriptBlock = gCurrentDemoContext->mScriptPlayer.mUnk_00.GetScriptBlock();
         object->mScriptRunner.Init(object->mScriptStack, 0x80);
@@ -260,12 +260,12 @@ s32 DisableDemoObjectSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetDemoObjectFacingAngleSyscall(Vec2 *args) {
+s32 SetDemoObjectFacingAngleSyscall(ObjectAngleSyscallArgs *args) {
     u16 angle;
     CDemoObject *object;
 
-    angle = args->mY;
-    object = FindDemoObject(args->mX);
+    angle = args->mAngle;
+    object = FindDemoObject(args->mObjectId);
     if (object != NULL) {
         object->SetFacingAngle(angle);
     }
@@ -366,12 +366,12 @@ s32 SetDemoObjectAnimSpeedSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetDemoObjectFacingModeSyscall(Vec2 *args) {
+s32 SetDemoObjectFacingModeSyscall(SetDemoObjectFacingModeSyscallArgs *args) {
     s32 facingMode;
     CDemoObject *object;
 
-    facingMode = args->mY;
-    object = FindDemoObject(args->mX);
+    facingMode = args->mFacingMode;
+    object = FindDemoObject(args->mObjectId);
     if (object != NULL) {
         object->SetFacingMode(facingMode, NULL);
     }

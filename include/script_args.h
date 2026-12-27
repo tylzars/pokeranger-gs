@@ -88,3 +88,77 @@ struct BgFileSyscallArgs {
     /* 0 */ s32 mBgPlane;
     /* 4 */ s32 mFileId;
 };
+
+struct QuestFieldSyscallArgs {
+    /* 0 */ s32 mQuest;
+    /* 4 */ s32 mField;
+};
+
+struct QuestValueSyscallArgs {
+    /* 0 */ s32 mQuest;
+    /* 4 */ s32 mField;
+    /* 8 */ s32 mValue;
+};
+
+struct SpeedObjectMoveSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mY;
+    /* c */ s32 mSpeed;
+};
+
+struct AddSkyEffectAtSyscallArgs {
+    /* 0 */ s32 mEffectId;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mY;
+};
+
+struct EnemyFacingSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mAngle;
+};
+
+struct EnemySpeedSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mSpeed;
+};
+
+struct EnemySortKeySyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mSortKey;
+};
+
+struct EnemyColorSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mColor;
+};
+
+struct MessageIndexSyscallArgs {
+    /* 0 */ s32 mFileId;
+    /* 4 */ s32 mMessageIndex;
+};
+
+struct ObjectAnimSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mAnimId;
+};
+
+struct ObjectAngleSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mAngle;
+};
+
+struct ObjectPokemonIdSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mPokemonId;
+};
+
+struct NthPokemonSyscallArgs {
+    /* 0 */ s32 mPokemonId;
+    /* 4 */ s32 mNth;
+};
+
+struct EnemyAnimSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mAnimId;
+};

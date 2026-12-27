@@ -296,8 +296,8 @@ s32 DeleteBackupManagerSyscall(void) {
     return 0;
 }
 
-s32 SetMessageNameSyscall(struct Vec2 *args) {
-    gMessageWindow.SetName(args->mX, args->mY);
+s32 SetMessageNameSyscall(struct MessageIndexSyscallArgs *args) {
+    gMessageWindow.SetName(args->mFileId, args->mMessageIndex);
     return 0;
 }
 
