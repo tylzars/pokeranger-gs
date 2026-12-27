@@ -164,7 +164,7 @@ struct Unk01ff8050B *func_02065998(const char *a0, ...) {
     struct Unk02065998Z b0;
 
     v1 = (struct Unk01ff8050B *) data_020c20cc[0];
-    b0.mUnk_00 = (s32) a0;
+    b0.mUnk_00 = a0;
     b0.mUnk_04 = (&a0 + 1);
     if (!v1) {
         return v1;

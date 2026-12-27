@@ -157,10 +157,10 @@ void CBGText::func_02006818(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 
     } else {
         mUnk_04[a1].mUnk_38 = 1;
     }
-    s32 v5 = (s32) func_02006b38(mUnk_08);
+    u8 *v5 = (u8 *) func_02006b38(mUnk_08);
     func_02006818_inline0(&mUnk_04[a1], a2, a3);
     func_02006818_inline1(&mUnk_04[a1], a4, a5);
-    NNS_G2dCharCanvasInitForBG(&mUnk_04[a1], (u8 *) (v5 + (a6 << 5)), mUnk_04[a1].mUnk_30, mUnk_04[a1].mUnk_34, 4);
+    NNS_G2dCharCanvasInitForBG(&mUnk_04[a1], v5 + (a6 << 5), mUnk_04[a1].mUnk_30, mUnk_04[a1].mUnk_34, 4);
     func_02006818_inline2(&mUnk_04[a1], d->func_02008fb8(a10), a7, a8);
     struct Unk0200696cB *e = &mUnk_04[a1];
     NNS_G2dMapScrToCharText(func_02006bac(mUnk_08), e->mUnk_30, e->mUnk_34, e->mUnk_28, e->mUnk_2c, 0x20, a6, a9);

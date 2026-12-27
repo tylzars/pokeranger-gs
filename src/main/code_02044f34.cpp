@@ -1006,7 +1006,6 @@ void CCommuScene::func_02046e7c(CMultiPlayQuestFailureScene *a1) {
     a1->func_ov026_020dfe38(data_020b874c.mUnk_1190);
 }
 
-
 struct Unk02046f1cScore : public Unk020031ac {
     Unk02046f1cScore() {
         func_ov026_020d1f9c(this);

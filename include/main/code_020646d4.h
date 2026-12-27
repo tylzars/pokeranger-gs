@@ -259,7 +259,7 @@ struct Unk0206588cB {
 };
 
 struct Unk02065998Z {
-    /* 0 */ s32 mUnk_00;
+    /* 0 */ const char *mUnk_00;
     /* 4 */ void *mUnk_04;
 };
 
