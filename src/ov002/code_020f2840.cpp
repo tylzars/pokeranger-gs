@@ -36,9 +36,9 @@ s32 CFieldTargetObjectFlyingPlate::func_v30(s32 a1) {
     return 0;
 }
 
-void CFieldTargetObjectFlyingPlate::func_v50(CFieldContext *a1, s32 a2, s32 a3) {}
+void CFieldTargetObjectFlyingPlate::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
 
-void CFieldTargetObjectFlyingPlate::func_v49(CFieldContext *a1, s32 a2) {
+void CFieldTargetObjectFlyingPlate::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     func_ov002_020f28bc(p1);
     CFieldActor::func_v2(p1->mUnk_21bc);

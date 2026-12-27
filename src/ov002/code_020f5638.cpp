@@ -63,9 +63,9 @@ s32 CFieldTargetObjectTreasureEffect::func_v35(s32 a1) {
     return 0;
 }
 
-void CFieldTargetObjectTreasureEffect::func_v50(CFieldContext *a1, s32 a2, s32 a3) {}
+void CFieldTargetObjectTreasureEffect::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
 
-void CFieldTargetObjectTreasureEffect::func_v49(CFieldContext *a1, s32 a2) {}
+void CFieldTargetObjectTreasureEffect::func_v49(CFieldContext *a1, CCommuDataManager *a2) {}
 
 s32 CFieldTargetObjectTreasureEffect::func_v53(s32 a1, s32 a2) {
     return 0;

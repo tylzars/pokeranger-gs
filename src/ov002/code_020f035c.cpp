@@ -79,7 +79,7 @@ s32 CFieldTargetObjectMine::func_v35(s32 a1) {
     return 0;
 }
 
-void CFieldTargetObjectMine::func_v50(CFieldContext *a1, s32 a2, s32 a3) {
+void CFieldTargetObjectMine::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {
     CFieldContext *p1 = a1;
     if (a2 != func_v52()) {
         switch (a2) {
@@ -97,7 +97,7 @@ void CFieldTargetObjectMine::func_v50(CFieldContext *a1, s32 a2, s32 a3) {
     func_ov002_020f0680(p1);
 }
 
-void CFieldTargetObjectMine::func_v49(CFieldContext *a1, s32 a2) {
+void CFieldTargetObjectMine::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     func_ov002_020f0588(p1);
     func_ov002_020f0680(p1);
@@ -222,4 +222,4 @@ s32 CFieldTargetObjectFallRock::func_v30(s32 a1) {
     return v1;
 }
 
-void CFieldTargetObjectFallRock::func_v50(CFieldContext *a1, s32 a2, s32 a3) {}
+void CFieldTargetObjectFallRock::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}

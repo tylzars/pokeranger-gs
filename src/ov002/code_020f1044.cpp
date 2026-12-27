@@ -18,9 +18,9 @@ s32 CFieldTargetObjectStayRock::func_v30(s32 a1) {
     CFieldTargetObject::func_v30(a1);
 }
 
-void CFieldTargetObjectStayRock::func_v50(CFieldContext *a1, s32 a2, s32 a3) {}
+void CFieldTargetObjectStayRock::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
 
-void CFieldTargetObjectStayRock::func_v49(CFieldContext *a1, s32 a2) {
+void CFieldTargetObjectStayRock::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     CFieldPlayer *v1;
     Unk020031ac *v2;
@@ -71,7 +71,7 @@ s32 CFieldTargetObjectStayRock::func_v53(s32 a1, s32 a2) {
     return r;
 }
 
-void CFieldTargetObjectStayRockForAction::func_v49(CFieldContext *a1, s32 a2) {
+void CFieldTargetObjectStayRockForAction::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     CFieldPlayer *v1;
     Unk020031ac *v2;
@@ -98,7 +98,7 @@ void CFieldTargetObjectStayRockForAction::func_v49(CFieldContext *a1, s32 a2) {
     func_v33(0xc);
 }
 
-void CFieldTargetObjectStayRockExplosion::func_v49(CFieldContext *a1, s32 a2) {
+void CFieldTargetObjectStayRockExplosion::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     CFieldPlayer *v1;
     Unk020031ac *v2;

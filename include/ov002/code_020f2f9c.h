@@ -13,8 +13,8 @@ public:
     virtual void func_v2(s32 a1);
     virtual s32 func_v30(s32 a1);
     virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-    virtual void func_v49(class CFieldContext *a1, s32 a2);
-    virtual void func_v50(class CFieldContext *a1, s32 a2, s32 a3);
+    virtual void func_v49(class CFieldContext *a1, class CCommuDataManager *a2);
+    virtual void func_v50(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
     s32 func_ov002_020f3690(CFieldContext *a1);
 
     /* 924 */ s32 mUnk_924;
@@ -29,8 +29,8 @@ public:
     virtual void func_v2(s32 a1);
     virtual s32 func_v30(s32 a1);
     virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-    virtual void func_v49(class CFieldContext *a1, s32 a2);
-    virtual void func_v50(class CFieldContext *a1, s32 a2, s32 a3);
+    virtual void func_v49(class CFieldContext *a1, class CCommuDataManager *a2);
+    virtual void func_v50(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
     void func_ov002_020f3998(CFieldContext *a1);
     s32 func_ov002_020f39b0(CFieldContext *a1);
 
@@ -46,8 +46,8 @@ public:
     virtual s32 func_v35(s32 a1);
     virtual void func_v39();
     virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-    virtual void func_v49(class CFieldContext *a1, s32 a2);
-    virtual void func_v50(class CFieldContext *a1, s32 a2, s32 a3);
+    virtual void func_v49(class CFieldContext *a1, class CCommuDataManager *a2);
+    virtual void func_v50(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
     virtual s32 func_v53(s32 a1, s32 a2);
     void func_ov002_020f3c80(CFieldContext *a1);
     s32 func_ov002_020f3d9c();

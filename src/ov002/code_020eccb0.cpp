@@ -307,14 +307,14 @@ void CFieldTargetObjectManage::func_ov002_020ed6c0(s32 a1, CFieldContext *a2, CC
         for (v1 = 0; v1 < mUnk_04; v1++) {
             v2 = GetUnk08(v1);
             if (v2 && v2->mUnk_04_0 != 0) {
-                v2->func_v49(a2, (s32) a3);
+                v2->func_v49(a2, a3);
             }
         }
     }
     func_v6(a1);
 }
 
-void CFieldTargetObject::func_v49(CFieldContext *a1, s32 a2) {}
+void CFieldTargetObject::func_v49(CFieldContext *a1, CCommuDataManager *a2) {}
 
 void CFieldTargetObjectManage::func_ov002_020ed750(s32 a1, CFieldContext *a2, CCommuDataManager *a3) {
     u32 v1;
@@ -324,14 +324,14 @@ void CFieldTargetObjectManage::func_ov002_020ed750(s32 a1, CFieldContext *a2, CC
         for (v1 = 0; v1 < mUnk_04; v1++) {
             v2 = GetUnk08(v1);
             if (v2 && v2->mUnk_04_0 != 0) {
-                v2->func_v50(a2, a3->func_02043e98((u16) v2->mUnk_08), (s32) a3);
+                v2->func_v50(a2, a3->func_02043e98((u16) v2->mUnk_08), a3);
             }
         }
     }
     func_v6(a1);
 }
 
-void CFieldTargetObject::func_v50(CFieldContext *a1, s32 a2, s32 a3) {}
+void CFieldTargetObject::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
 
 void CFieldTargetObjectManage::func_ov002_020ed7fc(struct UnkStruct_020d3894 *a1) {
     u32 v1;

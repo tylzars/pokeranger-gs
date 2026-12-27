@@ -32,7 +32,7 @@ s32 CFieldTargetObjectFallFloor::func_v30(s32 a1) {
     CFieldTargetObject::func_v30(a1);
 }
 
-void CFieldTargetObjectFallFloor::func_v50(CFieldContext *a1, s32 a2, s32 a3) {}
+void CFieldTargetObjectFallFloor::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
 
 struct RPoint_175 {
     s32 x, y;
@@ -48,7 +48,7 @@ struct RRect_175 {
     }
 };
 
-void CFieldTargetObjectFallFloor::func_v49(CFieldContext *a1, s32 a2) {
+void CFieldTargetObjectFallFloor::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     s32 v1;
     s32 v2;

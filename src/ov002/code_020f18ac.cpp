@@ -62,7 +62,7 @@ s32 CFieldTargetObjectPokeSwitch::func_v35(s32 a1) {
     return 0;
 }
 
-void CFieldTargetObjectPokeSwitch::func_v50(CFieldContext *a1, s32 a2, s32 a3) {
+void CFieldTargetObjectPokeSwitch::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {
     if (a2 == func_v52()) {
         return;
     }
@@ -79,7 +79,7 @@ void CFieldTargetObjectPokeSwitch::func_v50(CFieldContext *a1, s32 a2, s32 a3) {
     }
 }
 
-void CFieldTargetObjectPokeSwitch::func_v49(CFieldContext *a1, s32 a2) {
+void CFieldTargetObjectPokeSwitch::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
     func_ov002_020f1a90(a1);
 }
 

@@ -47,7 +47,7 @@ static inline void sub020f1a(Unk020031ac &p, CActor *a) {
     p.mUnk_04 -= q->mUnk_04;
 }
 
-void CFieldTargetObjectDropItem::func_v49(CFieldContext *a1, s32 a2) {
+void CFieldTargetObjectDropItem::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     if (func_v37() != 0) {
         return;
@@ -89,7 +89,7 @@ void CFieldTargetObjectDropItem::func_v49(CFieldContext *a1, s32 a2) {
     }
 }
 
-void CFieldTargetObjectDropItem::func_v50(CFieldContext *a1, s32 a2, s32 a3) {
+void CFieldTargetObjectDropItem::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {
     if (a2 == func_v52()) {
         return;
     }

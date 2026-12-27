@@ -32,7 +32,7 @@ inline s32 CFieldTargetObject::func_ov002_020f162c_in(Unk020031ac *p) {
     return 0;
 }
 
-void CFieldTargetObjectClumbleFloor::func_v49(CFieldContext *a1, s32 a2) {
+void CFieldTargetObjectClumbleFloor::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     s32 v2;
     CFieldPlayer *v3;

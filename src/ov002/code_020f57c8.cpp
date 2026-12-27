@@ -34,7 +34,7 @@ s32 CFieldTargetObjectFallIcicle::func_v30(s32 a1) {
     return v1;
 }
 
-void CFieldTargetObjectFallIcicle::func_v50(CFieldContext *a1, s32 a2, s32 a3) {}
+void CFieldTargetObjectFallIcicle::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
 
 static inline void sub020f5834(Unk020031ac &p, CActor *a) {
     Unk020031ac *q = a->func_v11();
@@ -46,7 +46,7 @@ static inline s32 func_ov002_020f5834_inline(CFieldContext *c) {
     return c->mUnk_21bc;
 }
 
-void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, s32 a2) {
+void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     CFieldPlayer *v20;
     s32 v19;

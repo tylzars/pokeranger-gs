@@ -111,7 +111,7 @@ s32 CFieldTargetObjectSwitchOnce::func_v35(s32 a1) {
     return 0;
 }
 
-void CFieldTargetObjectSwitchOnce::func_v50(CFieldContext *a1, s32 a2, s32 a3) {
+void CFieldTargetObjectSwitchOnce::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {
     if (a2 == func_v52()) {
         return;
     }
@@ -128,7 +128,7 @@ void CFieldTargetObjectSwitchOnce::func_v50(CFieldContext *a1, s32 a2, s32 a3) {
     }
 }
 
-void CFieldTargetObjectSwitchOnce::func_v49(CFieldContext *a1, s32 a2) {
+void CFieldTargetObjectSwitchOnce::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
     func_ov002_020ef150(a1);
 }
 
