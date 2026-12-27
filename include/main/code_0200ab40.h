@@ -95,9 +95,9 @@ struct ObjFiles {
     s32 UploadPalette(s32 screen, s32 srcOffset, s32 destOffset, s32 size);
     s32 MakeAffineCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 oamLimit, struct Vec2 *pos,
                            MtxFx22 *cellMtx, s32 affineIndex, BOOL isDoubleSize, s32 paletteNumber, s32 priority,
-                           s32 a11);
+                           s32 isBlended);
     s32 MakeCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 oamLimit, struct Vec2 *pos, s32 paletteNumber,
-                     s32 priority, s32 a8);
+                     s32 priority, s32 isBlended);
 
     /* 00 */ CNCGRFile mCharFile;
     /* 1c */ CNCLRFile mPaletteFile;

@@ -35,7 +35,7 @@ public:
     virtual ~CEnvEffectEmitterBase();
     virtual s32 GetEffectId();
     virtual s32 GetInstanceIndex();
-    virtual void Setup(struct EnvEmitterSetup *a1);
+    virtual void Setup(struct EnvEmitterSetup *setup);
     virtual void SetupFromParams(class EnvEffectParams *params, struct ZeroedEnvParticleSetup *block);
     virtual void Release();
     virtual void Update(s32 frameCount);

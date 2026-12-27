@@ -246,10 +246,10 @@ void LookupNamedValueSyscall(s32 *args) {
 // the object behind the handle that entries 17 to 22 of gSyscallPage0 are given
 struct ScriptSyscallObject {
     virtual void func_v0() = 0;
-    virtual void func_v1(void *a1, s32 a2) = 0;
+    virtual void func_v1(void *restArgs, s32 restArgCount) = 0;
     virtual void func_v2() = 0;
     virtual void func_v3() = 0;
-    virtual void func_v4(s32 a1, void *a2, s32 a3) = 0;
+    virtual void func_v4(s32 firstArg, void *otherArgs, s32 otherArgCount) = 0;
     virtual void func_v5() = 0;
 };
 

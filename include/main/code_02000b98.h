@@ -98,7 +98,7 @@ struct HeapSet {
     BOOL ReleaseHeap(s32 index);
     BOOL CreateHeap(s32 index, s32 buffer, s32 size);
     s32 func_02001068();
-    void NopHeapSet(s32 a1);
+    void NopHeapSet(s32 unused);
     s32 GetFreeSize(s32 index);
     CHeap *GetHeap(s32 index);
     void *Alloc(s32 size, s32 alignment);

@@ -41,8 +41,8 @@ struct RPoint_175 {
 
 struct RRect_175 {
     s32 x, y, w, h;
-    BOOL has(RPoint_175 *p) {
-        if (p->x >= x && p->x < x + w && p->y >= y && p->y < y + h) {
+    BOOL has(RPoint_175 *point) {
+        if (point->x >= x && point->x < x + w && point->y >= y && point->y < y + h) {
             return TRUE;
         }
         return FALSE;

@@ -137,7 +137,7 @@ public:
     CEnvEffMassEmitter();
     virtual ~CEnvEffMassEmitter();
     virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual void SubmitDraw(IDrawableListener *listener);
     virtual void Reset();
     virtual void Setup(void *data);
     virtual void Update(u32 frameCount);

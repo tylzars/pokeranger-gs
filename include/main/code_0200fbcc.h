@@ -74,8 +74,8 @@ public:
         mOamCount = a1->mNumOAMAttrs;
     }
     virtual ~CActorG2dCell();
-    virtual void Draw(class IDrawableListener *a1, s32 a2);
-    virtual void SetTextureAddress(class CTextureVramBlock *a1);
+    virtual void Draw(class IDrawableListener *listener, s32 ownAttr);
+    virtual void SetTextureAddress(class CTextureVramBlock *texture);
 
     void *operator new(unsigned long a, void *b) {
         return b;

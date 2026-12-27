@@ -36,7 +36,8 @@ public:
     void UpdateRide0(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 speed, s32 unused);
     void UpdateRide1(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 speed, s32 unused);
     void UpdateRide2(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 speed, s32 unused);
-    void MoveByInertia(BOOL a, CFieldContext *b, Vec2 *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
+    void MoveByInertia(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 maxSpeed, s32 accel, s32 friction,
+                       s32 animId, s32 blendsVelocity, s32 setsFacing);
     void UpdateJump(CFieldContext *context);
     void UpdateCameraOffset(CFieldContext *context, struct Vec2 *move, s32 cameraSpeed);
     void UpdateRideAction(class CFieldContext *context);

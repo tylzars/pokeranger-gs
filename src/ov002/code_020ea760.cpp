@@ -280,9 +280,9 @@ void CFieldPartyManage::ArrangeAround(struct Vec2 *center) {
                         isTaken[k] = 0;
                         freeSpots[freeCount++] = k;
                     } else {
-                        for (u32 m = i + 2; m < 7; m++) {
-                            if (radius < gPartySpotRadii[m]) {
-                                isTaken[m * 8 + j] = 0xff;
+                        for (u32 ringIndex = i + 2; ringIndex < 7; ringIndex++) {
+                            if (radius < gPartySpotRadii[ringIndex]) {
+                                isTaken[ringIndex * 8 + j] = 0xff;
                             }
                         }
                     }
@@ -291,8 +291,8 @@ void CFieldPartyManage::ArrangeAround(struct Vec2 *center) {
             angle = angle + 0x2000;
         }
         if (freeCount >= memberCount) {
-            for (u32 m = (i + 1) * 8; m < 56; m++) {
-                isTaken[m] = 0xff;
+            for (u32 takenIndex = (i + 1) * 8; takenIndex < 56; takenIndex++) {
+                isTaken[takenIndex] = 0xff;
             }
             break;
         }

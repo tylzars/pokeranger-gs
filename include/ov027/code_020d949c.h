@@ -49,7 +49,7 @@ struct LinkTransfer {
 };
 
 // packet type whose data is not read
-#define LINK_PACKET_NOTICE 0xfd
+enum LinkPacketType { LINK_PACKET_NOTICE = 0xfd };
 // LinkPacket::mStatus of a reply
 #define LINK_PACKET_STATUS_OK 0
 #define LINK_PACKET_STATUS_RESEND 1

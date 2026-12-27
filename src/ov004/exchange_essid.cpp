@@ -1425,10 +1425,7 @@ s32 BuildSingleItemBody(u8 *out, s32 type, void *value, s32 length) {
     return size;
 }
 
-enum ParseAndCheckFirstExchangePacket_inline_enum {
-    ParseAndCheckFirstExchangePacket_inline_enum_0,
-    ParseAndCheckFirstExchangePacket_inline_enum_1
-};
+enum PayloadLength { PAYLOAD_LENGTH_NONE, PAYLOAD_LENGTH_ONE };
 
 BOOL ParseAndCheckFirstExchangePacket(u8 *packet, s32 *replyIncludesMacAddress) {
     s32 kind;
@@ -1441,7 +1438,7 @@ BOOL ParseAndCheckFirstExchangePacket(u8 *packet, s32 *replyIncludesMacAddress) 
     s32 item1Value;
     s32 item2Value;
     s32 item5Value;
-    enum ParseAndCheckFirstExchangePacket_inline_enum payloadLength;
+    enum PayloadLength payloadLength;
 
     payload = ReadExchangePacketAndCheckSum(packet, &kind, &length);
     item1Value = 0;
@@ -1454,7 +1451,7 @@ BOOL ParseAndCheckFirstExchangePacket(u8 *packet, s32 *replyIncludesMacAddress) 
     if (kind != 1) {
         return FALSE;
     }
-    payloadLength = (enum ParseAndCheckFirstExchangePacket_inline_enum) length;
+    payloadLength = (enum PayloadLength) length;
     cursor = payload + 8;
     while ((item = ReadNextItem(&cursor, payload + payloadLength, &type, &itemLength)) != NULL) {
         switch (type) {

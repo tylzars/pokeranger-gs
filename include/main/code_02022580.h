@@ -67,7 +67,7 @@ struct TexAnim;
 // EnvEffectParamRecord.mAnimFlags
 #define TEX_ANIM_LOOP 2
 struct EnvEffectParamRecord {
-    void InitFade(struct AlphaRamp *a1, s32 a2);
+    void InitFade(struct AlphaRamp *ramp, s32 isFadeIn);
     void InitTexAnim(struct TexAnim *anim);
     /* 00 */ u8 mTextureGroup;
     /* 01 */ u8 mTextureNumber;
@@ -557,7 +557,7 @@ public:
     virtual void Release();
     virtual void FadeIn(s32 unused);
     virtual void FadeOut(s32 unused);
-    virtual void InitParticles(s32 a1);
+    virtual void InitParticles(s32 unused);
     virtual void func_v28() = 0;
     virtual void Advance() = 0;
     void InitPartMaterialAndQuad(s32 part, struct EnvEffectParamRecord *record);

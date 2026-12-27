@@ -265,7 +265,7 @@ public:
     void InitParticle(struct EncounterParticle *particle);
     CEnvEffectEncounter();
     virtual ~CEnvEffectEncounter();
-    virtual void SubmitDraw(IDrawableListener *a1);
+    virtual void SubmitDraw(IDrawableListener *listener);
     virtual s32 GetEffectId();
     virtual void Reset();
     virtual void Setup(void *setupData);

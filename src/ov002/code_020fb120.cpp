@@ -1345,10 +1345,10 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
             s32 sightRange = mPokeParam->mSightRange << 12;
             s32 playerIndex = FindPlayerInSightFromSelf(sightRange, 0, GetPosition(), sightRange);
             if (playerIndex != -1) {
-                CActor *k = (context->GetPlayer(playerIndex));
+                CActor *playerActor = (context->GetPlayer(playerIndex));
                 mTargetPlayerIndex = playerIndex;
                 struct Vec2 *position = GetPosition();
-                struct Vec2 *playerPosition = k->GetPosition();
+                struct Vec2 *playerPosition = playerActor->GetPosition();
                 s32 stepX = playerPosition->mX - position->mX;
                 s32 stepY = playerPosition->mY - position->mY;
                 if (ComputeApproxLength(stepX, stepY) > mPokeParam->mNearRange << 12) {
@@ -1366,15 +1366,15 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                     if (pointIndex < 0) {
                         if (pointLayer->mEntryCount >= 2) {
                             struct Vec2 points[2];
-                            s32 q[2];
+                            s32 gapsOrGains[2];
                             s32 indices[2];
                             s32 slot;
 
                             for (slot = 0; slot < 2; slot++) {
                                 struct MapActorPlacement *entry = FindPlacementEntryTwin(pointLayer, slot);
                                 SetVec2Values(&points[slot], entry->mX << 12, entry->mY << 12);
-                                q[slot] = ComputeApproxLength(points[slot].mX - GetPosition()->mX,
-                                                              points[slot].mY - GetPosition()->mY);
+                                gapsOrGains[slot] = ComputeApproxLength(points[slot].mX - GetPosition()->mX,
+                                                                        points[slot].mY - GetPosition()->mY);
                                 indices[slot] = slot;
                             }
                             for (slot = 2; slot < pointLayer->mEntryCount; slot++) {
@@ -1384,24 +1384,24 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                                 s32 pointGap =
                                     ComputeApproxLength(point.mX - GetPosition()->mX, point.mY - GetPosition()->mY);
                                 for (s32 keptSlot = 0; keptSlot < 2; keptSlot++) {
-                                    if (q[keptSlot] > pointGap) {
-                                        struct Vec2 &z = points[keptSlot];
-                                        z = point;
-                                        q[keptSlot] = pointGap;
+                                    if (gapsOrGains[keptSlot] > pointGap) {
+                                        struct Vec2 &keptPoint = points[keptSlot];
+                                        keptPoint = point;
+                                        gapsOrGains[keptSlot] = pointGap;
                                         indices[keptSlot] = slot;
                                         break;
                                     }
                                 }
                             }
-                            for (s32 z = 0; z < 2; z++) {
-                                s32 y = points[z].mY;
-                                s32 x = points[z].mX;
-                                s32 playerDistance =
-                                    ComputeApproxLength(x - k->GetPosition()->mX, y - k->GetPosition()->mY);
-                                q[z] =
+                            for (s32 pointSlot = 0; pointSlot < 2; pointSlot++) {
+                                s32 y = points[pointSlot].mY;
+                                s32 x = points[pointSlot].mX;
+                                s32 playerDistance = ComputeApproxLength(x - playerActor->GetPosition()->mX,
+                                                                         y - playerActor->GetPosition()->mY);
+                                gapsOrGains[pointSlot] =
                                     playerDistance - ComputeApproxLength(x - GetPosition()->mX, y - GetPosition()->mY);
                             }
-                            pointIndex = q[0] >= q[1] ? indices[0] : indices[1];
+                            pointIndex = gapsOrGains[0] >= gapsOrGains[1] ? indices[0] : indices[1];
                         } else if (pointLayer->mEntryCount == 1) {
                             pointIndex = 0;
                         }
@@ -1431,15 +1431,15 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                             linkCount++;
                         }
                         s32 bestGain = -0x3e8000;
-                        for (s32 q = 0; q < linkCount; q++) {
-                            struct MapActorPlacement *link = links[q];
+                        for (s32 linkSlot = 0; linkSlot < linkCount; linkSlot++) {
+                            struct MapActorPlacement *link = links[linkSlot];
                             if (link != NULL) {
-                                s32 playerGap = ComputeApproxLength((link->mX << 12) - k->GetPosition()->mX,
-                                                                    (link->mY << 12) - k->GetPosition()->mY);
+                                s32 playerGap = ComputeApproxLength((link->mX << 12) - playerActor->GetPosition()->mX,
+                                                                    (link->mY << 12) - playerActor->GetPosition()->mY);
                                 s32 gain = playerGap - ComputeApproxLength((link->mX << 12) - GetPosition()->mX,
                                                                            (link->mY << 12) - GetPosition()->mY);
                                 if (pointIndex < 0 || bestGain < gain) {
-                                    pointIndex = linkIndices[q];
+                                    pointIndex = linkIndices[linkSlot];
                                     bestGain = gain;
                                 }
                             }

@@ -63,7 +63,7 @@ public:
     void QueueSetAnim(s32 anim);
     void QueueAction(s32 action);
     void Hide();
-    void QueueCommand(s32 command, s32 a2, struct RangerNetCommandArgs a3);
+    void QueueCommand(s32 command, s32 delay, struct RangerNetCommandArgs args);
     void RunCommand();
     void MoveLabel(s32 position, s32 frames);
     void MoveButton(s32 positionIndex, s32 frames);

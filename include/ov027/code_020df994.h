@@ -250,10 +250,10 @@ struct Deque {
     DequeElementRef GetElementRef(s32 index);
     CommandDequeRef GetCommandRef(u32 index);
     void PopFront(s32 count, DequeTag tag);
-    void ReserveBack(u32 a1);
+    void ReserveBack(u32 elementCount);
     struct Deque *Release();
     void PushBackCommand(const RangerNetCommand &command, DequeTag tag);
-    void ReserveBackCommands(u32 a1);
+    void ReserveBackCommands(u32 elementCount);
     void PopFrontCommands(s32 count, struct DequeTag tag);
     struct Deque *ReleaseTwin();
     struct Deque *ReleaseOtherTwin();

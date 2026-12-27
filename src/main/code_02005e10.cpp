@@ -54,7 +54,7 @@ void CPowerManage::Init() {
     mMode = 0;
 }
 
-extern "C" void InitStrmHandle(u8 *a0);
+extern "C" void InitStrmHandle(u8 *handle);
 
 u8 gSoundDataPath[28] = "/data/sound/sound_data.sdat";
 

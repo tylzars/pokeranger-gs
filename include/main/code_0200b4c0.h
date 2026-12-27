@@ -31,7 +31,7 @@ public:
     CTextureBase()
         : mFormat(0), mColor0Transparent(1), mVramKey(0), mData(0), mSize(0), mUnk_18(0), mUnk_1a(0), mOwnsVram(0) {}
     virtual ~CTextureBase() {}
-    void SetCharData(NNSG2dCharacterData *charData, s32 a2);
+    void SetCharData(NNSG2dCharacterData *charData, s32 unused);
     virtual void SetupVram(struct TexVramManagerWork *work, s32 useTransferTask, s32 vramKey, s32 unused) = 0;
     virtual s32 GetSize() {
         return mSize;
@@ -69,7 +69,7 @@ public:
 class CTextureVramBlock : public CTextureBase {
 public:
     CTextureVramBlock() : mBlockSize(0) {}
-    void SetSize(s32 size, s32 b);
+    void SetSize(s32 size, s32 unused);
     void TransferToVram(void *data, s32 size, s32 offset);
     virtual ~CTextureVramBlock() {}
     virtual void SetupVram(struct TexVramManagerWork *work, s32 useTransferTask, s32 vramKey, s32 unused);

@@ -200,7 +200,7 @@ static inline void AddMarkerBars(struct CommandListWriter *list, s32 x, s32 y, s
 }
 
 struct MarkerOffset {
-    MarkerOffset(s32 a0, s32 a1) : x(a0), y(a1) {}
+    MarkerOffset(s32 offsetX, s32 offsetY) : x(offsetX), y(offsetY) {}
 
     /* 0 */ s32 x;
     /* 4 */ s32 y;

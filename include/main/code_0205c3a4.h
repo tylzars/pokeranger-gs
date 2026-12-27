@@ -22,7 +22,7 @@ struct SaveBlock;
 class SaveData {
 public:
     ~SaveData() {}
-    void SetPlayerSexAndDefaultName(s32 a1);
+    void SetPlayerSexAndDefaultName(s32 sex);
     s32 GetSaveValue(s32 index);
     s32 GetChapterValue(s32 index);
     s32 GetSceneArg(s32 index);

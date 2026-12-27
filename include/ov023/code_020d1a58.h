@@ -49,7 +49,7 @@ public:
     virtual void Enter(CWaterContext *context);
     virtual void Proc(CWaterContext *context, s32 frames);
     virtual void Draw();
-    virtual void Leave(CWaterContext *a1);
+    virtual void Leave(CWaterContext *context);
 };
 
 struct StartWaterEnemyScaleChangeSyscallArgs {

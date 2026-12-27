@@ -50,7 +50,7 @@ public:
     s32 GetPlayerAid(s32 playerIndex);
     void PlaceTreasureBox(s32 objectIndex, BOOL enablesBox);
     void UpdateQuestProgress();
-    void UpdateWarpPoints(s32 a1);
+    void UpdateWarpPoints(s32 frameStep);
     BOOL IsEveryPlayerNear(struct Vec2 center, s32 rangeX, s32 rangeY);
     s32 RequestCaptureStart(u16 pokemonId, u16 captureTarget, BOOL isFinal);
     virtual ~CCommuContext();

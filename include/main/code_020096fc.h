@@ -80,7 +80,7 @@ struct TexturePool {
     TexturePool();
     ~TexturePool();
     BOOL DeleteTexture(class CTextureBase *handle);
-    CTextureVramBlock *CreateVramBlock(s32 size, s32 a2, BOOL isAlloc);
+    CTextureVramBlock *CreateVramBlock(s32 size, s32 unused, BOOL isAlloc);
     void NopWalkBlocks();
     void FreeTextureVram(class CTextureBase *texture);
     void SetupTextureVram(CTextureBase *texture, s32 useTransferTask, s32 vramKey, s32 unused);
@@ -88,8 +88,8 @@ struct TexturePool {
     void Init(s32 banks);
     void DeleteRampTexture();
     void Release();
-    class CTexture *CreateTexture(NNSG2dCharacterData *charData, s32 a2, s32 isUpload);
-    class CTexture1D *CreateTexture1D(NNSG2dCharacterData *charData, s32 a2, BOOL isUpload);
+    class CTexture *CreateTexture(NNSG2dCharacterData *charData, s32 unused, s32 isUpload);
+    class CTexture1D *CreateTexture1D(NNSG2dCharacterData *charData, s32 unused, BOOL isUpload);
     void *AllocSlot(s32 unused, s32 unusedSecond, s32 unusedThird);
     /* 0 */ struct TexturePoolBlock *mFirstBlock;
     /* 4 */ struct TexturePoolBlock *mBlocks;

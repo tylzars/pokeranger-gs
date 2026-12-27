@@ -81,7 +81,7 @@ class CCommuFieldUpperNormal {
 public:
     CCommuFieldUpperNormal();
     s32 UpdatePlayers();
-    void SetupPlayerSlot(s32 a1, s32 a2);
+    void SetupPlayerSlot(s32 slot, s32 aid);
     void UpdatePlayerSlots();
     void UpdateExitMarkers(CCommuDataManager *manager);
     void UpdateLinkLevelIcon();

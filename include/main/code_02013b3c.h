@@ -129,13 +129,13 @@ class CMenuComponent {
 public:
     CMenuComponent();
     virtual ~CMenuComponent();
-    virtual void Update(s32 a1);
+    virtual void Update(s32 updateArg);
     virtual void AdvanceMove();
     virtual void Draw();
     virtual void NopMenuComponent();
     virtual void ArrangeText();
     virtual BOOL Contains(struct Vec2 *point);
-    virtual void OnHit(s32 a1, s32 a2) = 0;
+    virtual void OnHit(s32 unused, s32 unusedSecond) = 0;
 
     /* 04 */ s32 mVisible;
     /* 08 */ s32 mId;
@@ -165,7 +165,7 @@ public:
     virtual void Update(s32 updateArg);
     virtual void AdvanceMove();
     virtual void Draw();
-    virtual void OnHit(s32 a1, s32 a2);
+    virtual void OnHit(s32 unused, s32 unusedSecond);
 
     /* 34 */ struct CG2DCell mCell;
     /* bc */ s32 mTouchable;
@@ -197,7 +197,7 @@ public:
     virtual void AdvanceMove();
     virtual void Draw();
     virtual void ArrangeText();
-    virtual void OnHit(s32 a1, s32 a2);
+    virtual void OnHit(s32 unused, s32 unusedSecond);
 
     /* 34 */ class CTextBase *mText;
     /* 38 */ s32 mBoxIndex;
@@ -228,7 +228,7 @@ public:
     virtual void Update(s32 updateArg);
     virtual void AdvanceMove();
     virtual void Draw();
-    virtual void OnHit(s32 a1, s32 a2);
+    virtual void OnHit(s32 unused, s32 unusedSecond);
 
     /* 34 */ struct CG2DCell mCell;
     /* bc */ BOOL mIsMoving;

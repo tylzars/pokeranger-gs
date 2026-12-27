@@ -187,7 +187,7 @@ public:
     virtual void ResetPokemon();
     virtual void RunScripts(s32 unused);
     virtual BOOL StartAction(s32 command, CaptureCommandArgs *args);
-    void UpdateParts(s32 a1);
+    void UpdateParts(s32 frames);
     void RequestPokemonActorData(s32 fileId);
     void ApplyCaptureParam(struct CapturePokemonParam *captureParam);
     void LoadScript();

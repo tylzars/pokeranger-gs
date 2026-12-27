@@ -92,12 +92,10 @@ void StartLinkMPCallback(WirelessMessage *message) {
     ResetLinkOnError();
 }
 
-enum func_ov027_020d95e0_inline_enum { func_ov027_020d95e0_inline_enum_0, func_ov027_020d95e0_inline_enum_1 };
-
 void ReceiveLinkReply(WirelessMessage *message) {
     struct LinkTransfer *transfer;
     struct LinkPacket *packet;
-    enum func_ov027_020d95e0_inline_enum type;
+    enum LinkPacketType type;
 
     transfer = GetTransfer();
     if (transfer->mState != LINK_TRANSFER_STATE_WAIT_REPLY) {
@@ -113,7 +111,7 @@ void ReceiveLinkReply(WirelessMessage *message) {
         return;
     }
     UnscrambleWirelessPacket(transfer->mReceivePacket);
-    type = (enum func_ov027_020d95e0_inline_enum) packet->mType;
+    type = (enum LinkPacketType) packet->mType;
     if (transfer->mPacketType != type) {
         return;
     }

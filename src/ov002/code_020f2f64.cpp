@@ -102,8 +102,8 @@ s32 CFieldTargetObjectElectricFloor::GetCycleFrames() {
 
 struct RRect_150 {
     s32 x, y, w, h;
-    BOOL has(Vec2 *p) {
-        if (p->mX >= x && p->mX < x + w && p->mY >= y && p->mY < y + h) {
+    BOOL has(Vec2 *point) {
+        if (point->mX >= x && point->mX < x + w && point->mY >= y && point->mY < y + h) {
             return TRUE;
         }
         return FALSE;

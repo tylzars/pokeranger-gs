@@ -16,8 +16,8 @@ public:
     virtual void OnTouchPress(class CFieldContext *context, class CFieldPokemon *pokemon);
     virtual void OnTouchRelease(class CFieldContext *context, class CFieldPokemon *pokemon);
     virtual void OnTouchLeave(class CFieldContext *context, class CFieldPokemon *pokemon);
-    virtual void OnCollision(class CFieldActor *actor, s32 a2);
-    virtual void func_v7(s32 a1, class CFieldPokemon *a2);
+    virtual void OnCollision(class CFieldActor *actor, s32 contactState);
+    virtual void func_v7(s32 frameStep, class CFieldPokemon *pokemon);
     virtual void Reset();
 
     /* 004 */ s32 mStateFlags;

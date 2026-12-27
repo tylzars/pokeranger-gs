@@ -237,11 +237,11 @@ void UpdateEditRelease(void) {
 
 struct Unkov004_02287958Z : TextRect {
     Unkov004_02287958Z() {
-        TextRect *v1 = this;
-        v1->mY = 0;
-        v1->mWidth = 0;
-        v1->mHeight = 0;
-        v1->mX = 0;
+        TextRect *rect = this;
+        rect->mY = 0;
+        rect->mWidth = 0;
+        rect->mHeight = 0;
+        rect->mX = 0;
     }
 };
 

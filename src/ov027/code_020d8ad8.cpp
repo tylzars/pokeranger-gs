@@ -267,15 +267,13 @@ static inline struct MacAddressHead GetMacAddressHead(u8 *macAddress) {
     return head;
 }
 
-enum func_ov027_020d8e40_inline3_enum { func_ov027_020d8e40_inline3_enum_0, func_ov027_020d8e40_inline3_enum_1 };
-
 void StartLinkParentCallback(struct WirelessMessage *message) {
     struct LinkParentWork *work;
     struct LinkMember *members;
     struct MacAddressTail tail;
     struct MacAddressHead head;
     s32 i;
-    enum func_ov027_020d8e40_inline3_enum memberTail;
+    u32 memberTail;
 
     NopLinkState(message->mReplyState);
     if (message->mResultCode == 0) {
@@ -316,7 +314,7 @@ void StartLinkParentCallback(struct WirelessMessage *message) {
                 tail = GetMacAddressTail(message->mMacAddress);
                 head = GetMacAddressHead(message->mMacAddress);
                 for (i = 0; i < 1; i++) {
-                    memberTail = (enum func_ov027_020d8e40_inline3_enum) members[i].mMacAddressTail;
+                    memberTail = members[i].mMacAddressTail;
                     if (memberTail == tail.mValue) {
                         members[i].mAid = message->mConnectedAid;
                         members[i].mConnected = 1;
