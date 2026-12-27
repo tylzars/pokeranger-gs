@@ -294,7 +294,7 @@ void StartLinkParentCallback(Unkov027_020d8e40 *message) {
             work->mStatus = LINK_PARENT_STATUS_STARTED;
         }
         switch (message->mUnk_08) {
-            case 0:
+            case RANGER_NET_LINK_EVENT_PARENT_STARTED:
                 if (RequestLinkStartMP() == 0) {
                     ResetLinkOnError();
                     return;
@@ -303,7 +303,7 @@ void StartLinkParentCallback(Unkov027_020d8e40 *message) {
                 return;
             case 2:
                 break;
-            case 7:
+            case RANGER_NET_LINK_EVENT_CONNECTED:
                 GetChildTable();
                 NopLinkParentEvent();
                 if (work->mStatus != LINK_PARENT_STATUS_STARTED) {
@@ -337,7 +337,7 @@ void StartLinkParentCallback(Unkov027_020d8e40 *message) {
                     }
                 }
                 return;
-            case 9:
+            case RANGER_NET_LINK_EVENT_DISCONNECTED:
                 DisconnectLinkMember(message->mUnk_10);
                 return;
         }
@@ -451,11 +451,11 @@ void StartLinkScanCallback(WirelessMessage *callbackArg) {
             GetParentTable()->mUnk_3b_4 = 1;
         }
         switch (message->mReplyState) {
-            case 5:
+            case RANGER_NET_LINK_EVENT_PARENT_FOUND:
                 if (ProcessLinkScanResult(message) != FALSE) {
                     return;
                 }
-            case 4:
+            case RANGER_NET_LINK_EVENT_PARENT_NOT_FOUND:
                 ScanNextLinkChannel();
                 return;
             default:
@@ -504,7 +504,7 @@ void ConnectLinkCallback(WirelessMessage *message) {
         switch (message->mReplyState) {
             case 6:
                 break;
-            case 7:
+            case RANGER_NET_LINK_EVENT_CONNECTED:
                 SetOwnAid(message->mOwnAid);
                 SetWirelessConnected(TRUE);
                 SetWirelessWasDisconnected(FALSE);
@@ -514,7 +514,7 @@ void ConnectLinkCallback(WirelessMessage *message) {
                 return;
             case 8:
                 break;
-            case 9:
+            case RANGER_NET_LINK_EVENT_DISCONNECTED:
                 if (IsWirelessConnected() != FALSE) {
                     SetWirelessWasDisconnected(TRUE);
                 }

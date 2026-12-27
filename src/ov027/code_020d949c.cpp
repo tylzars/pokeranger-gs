@@ -227,7 +227,7 @@ void LinkPortCallback(WirelessMessage *message) {
     switch (event) {
         default:
             return;
-        case 0x15:
+        case RANGER_NET_LINK_EVENT_DATA_RECEIVED:
             state = GetWirelessState();
             if (state != LINK_STATE_PARENT_MP && state != LINK_STATE_CHILD_MP) {
                 return;
@@ -244,11 +244,11 @@ void LinkPortCallback(WirelessMessage *message) {
                     return;
             }
             break;
-        case 7:
+        case RANGER_NET_LINK_EVENT_CONNECTED:
             SetWirelessConnected(TRUE);
             SetWirelessWasDisconnected(FALSE);
             return;
-        case 9:
+        case RANGER_NET_LINK_EVENT_DISCONNECTED:
             if (IsWirelessConnected()) {
                 SetWirelessWasDisconnected(TRUE);
             }

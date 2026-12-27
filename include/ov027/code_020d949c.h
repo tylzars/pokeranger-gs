@@ -64,6 +64,13 @@ struct LinkPacket {
     /* 10 */ s32 mBody;
 };
 
+// WirelessMessage::mState, mReplyState and mUnk_08 in the link callbacks
+#define RANGER_NET_LINK_EVENT_PARENT_STARTED 0
+#define RANGER_NET_LINK_EVENT_PARENT_NOT_FOUND 4
+#define RANGER_NET_LINK_EVENT_PARENT_FOUND 5
+#define RANGER_NET_LINK_EVENT_CONNECTED 7
+#define RANGER_NET_LINK_EVENT_DISCONNECTED 9
+#define RANGER_NET_LINK_EVENT_DATA_RECEIVED 0x15
 void StartLinkByRole(void);
 void DisconnectLinkChildrenCallback(struct WirelessMessage *message);
 void StartLinkMPCallback(struct WirelessMessage *message);

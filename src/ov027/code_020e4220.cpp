@@ -16,6 +16,7 @@
 #include "main/code_02016d6c.h"
 #include "ov027/code_020df994.h"
 #include "ov002/code_020d2f50.h"
+#include "ov027/code_020db65c_types.h"
 
 s32 gCommandDequeMaxSizeGuard;
 
@@ -61,16 +62,16 @@ void RangerNetButton::SetLabel(s32 messageIndex) {
 void RangerNetButton::SetMarker(s32 marker) {
     class MenuManager *menuManager;
 
-    mMenuManager->SetButtonVisible(0, mFirstMarkerId, marker == 1);
-    mMenuManager->SetButtonVisible(0, mSecondMarkerId, marker == 2);
-    if (marker == 3) {
+    mMenuManager->SetButtonVisible(0, mFirstMarkerId, marker == RANGER_NET_MARKER_BEACON);
+    mMenuManager->SetButtonVisible(0, mSecondMarkerId, marker == RANGER_NET_MARKER_WIFI);
+    if (marker == RANGER_NET_MARKER_PENDING) {
         mMenuManager->SetButtonAnimation(0, mThirdMarkerId, 4);
         mMenuManager->SetButtonVisible(0, mThirdMarkerId, TRUE);
         return;
     }
     menuManager = mMenuManager;
     switch (marker) {
-        case 4:
+        case RANGER_NET_MARKER_DONE:
             menuManager->SetButtonAnimation(0, mThirdMarkerId, 5);
             mMenuManager->SetButtonVisible(0, mThirdMarkerId, TRUE);
             return;

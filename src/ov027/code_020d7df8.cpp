@@ -67,7 +67,7 @@ s32 BroadcastSearch::Update() {
             mState = BROADCAST_SEARCH_STATE_SEARCH;
         case BROADCAST_SEARCH_STATE_SEARCH:
             if ((u32) (gBroadcastStatus.mX - BROADCAST_STATUS_FOUND) <= 1) {
-                mScene->RequestAction(0xd7, FALSE);
+                mScene->RequestAction(RANGER_NET_ACTION_BROADCAST_FOUND, FALSE);
                 mState = BROADCAST_SEARCH_STATE_STOP;
             } else if (gBroadcastStatus.mX == BROADCAST_STATUS_ERROR || --mTimer == 0) {
                 mState = BROADCAST_SEARCH_STATE_STOP;
@@ -95,23 +95,23 @@ s32 BroadcastSearch::Update() {
 
 void BroadcastSearchCallback(s32 event) {
     switch (event) {
-        case 0:
+        case RANGER_NET_BEACON_EVENT_SCANNING:
             gBroadcastStatus.mX = BROADCAST_STATUS_SCANNING;
             break;
-        case 1:
+        case RANGER_NET_BEACON_EVENT_FOUND:
             gBroadcastStatus.mX = BROADCAST_STATUS_FOUND;
             break;
-        case 2:
+        case RANGER_NET_BEACON_EVENT_RECEIVED:
             gBroadcastStatus.mX = BROADCAST_STATUS_RECEIVED;
             break;
-        case 3:
+        case RANGER_NET_BEACON_EVENT_END:
             if (gBroadcastStatus.mX == BROADCAST_STATUS_RECEIVED) {
                 gBroadcastStatus.mX = BROADCAST_STATUS_RECEIVED_END;
             } else {
                 gBroadcastStatus.mX = BROADCAST_STATUS_ENDED;
             }
             break;
-        case 4:
+        case RANGER_NET_BEACON_EVENT_ERROR:
             gBroadcastStatus.mX = BROADCAST_STATUS_ERROR;
             break;
     }
@@ -121,10 +121,10 @@ SendBinSender::SendBinSender(CRangerNetScene *scene, MessageFiles *messageFiles)
     mScene = scene;
     mMessageFiles = messageFiles;
     mCancelRequested = FALSE;
-    mCancelAction = 0xd9;
+    mCancelAction = RANGER_NET_ACTION_NONE;
     mIsWaiting = FALSE;
     mEndStep = SEND_BIN_END_STEP_NONE;
-    mEndAction = 0xd9;
+    mEndAction = RANGER_NET_ACTION_NONE;
     MI_CpuFill8(mReceiverName, 0, 0x33);
     InitWork();
 }
@@ -161,7 +161,7 @@ s32 SendBinSender::Update() {
 
     work = mWork;
     if (work == NULL) {
-        StartEndLink(0xd9);
+        StartEndLink(RANGER_NET_ACTION_NONE);
         return 0;
     }
     if (mCancelRequested != FALSE) {
@@ -185,7 +185,7 @@ s32 SendBinSender::Update() {
                     mWork->mState = SEND_BIN_STATE_RECEIVER_FOUND;
                     mTimer = 0x1c20;
                     DecodeReceiverName();
-                    mScene->RequestAction(0xba, FALSE);
+                    mScene->RequestAction(RANGER_NET_ACTION_PEER_FOUND, FALSE);
                     SetWaiting();
                     break;
                 }
@@ -204,7 +204,7 @@ s32 SendBinSender::Update() {
                         mReceiver = GetPlayerData(1);
                         mWork->mState = SEND_BIN_STATE_RECEIVER_FOUND;
                         mWork->mState = SEND_BIN_STATE_WAIT_SYNC_START;
-                        mScene->RequestAction(0xc9, FALSE);
+                        mScene->RequestAction(RANGER_NET_ACTION_ASK_SEND, FALSE);
                         SetWaiting();
                     }
                     break;
@@ -221,7 +221,7 @@ s32 SendBinSender::Update() {
                         work->mUnk_1abc = 1;
                         mWork->mState = SEND_BIN_STATE_SEND_BODY;
                         mScene->StartResultSave();
-                        mScene->RequestAction(0xce, FALSE);
+                        mScene->RequestAction(RANGER_NET_ACTION_START_SEND_ANIM, FALSE);
                         SetWaiting();
                     }
                     break;
@@ -238,7 +238,7 @@ s32 SendBinSender::Update() {
                 SendShareData(work->mEncryptedBody, 0x358);
                 mWork->mState = SEND_BIN_STATE_WAIT_SAVE_PAUSED;
                 mTimer = 0x1c20;
-                mScene->RequestAction(0xd0, FALSE);
+                mScene->RequestAction(RANGER_NET_ACTION_CLEAR_BANNER, FALSE);
             }
             break;
         case SEND_BIN_STATE_WAIT_SAVE_PAUSED:
@@ -263,7 +263,7 @@ s32 SendBinSender::Update() {
             break;
         case SEND_BIN_STATE_FINISH_SAVE:
             saveState = mScene->UpdateResultSave();
-            if (saveState != 0) {
+            if (saveState != BACKUP_RESULT_BUSY) {
                 if (saveState & BACKUP_RESULT_ERROR) {
                     mWork->mState = SEND_BIN_STATE_SAVE_ERROR;
                     EndShare();
@@ -274,23 +274,23 @@ s32 SendBinSender::Update() {
             }
             break;
         case SEND_BIN_STATE_DONE:
-            StartEndLink(0xd4);
+            StartEndLink(RANGER_NET_ACTION_SHOW_SEND_DONE);
             break;
         case SEND_BIN_STATE_NO_RECEIVER:
             EndShare();
-            StartEndLink(0xb8);
+            StartEndLink(RANGER_NET_ACTION_SHOW_NO_RECEIVER);
             break;
         case SEND_BIN_STATE_RECEIVER_LOST:
             EndShare();
-            StartEndLink(0xbf);
+            StartEndLink(RANGER_NET_ACTION_SHOW_SEND_STOPPED);
             break;
         case SEND_BIN_STATE_RECEIVER_LOST_SAVING:
             EndShare();
-            StartEndLink(0xd1);
+            StartEndLink(RANGER_NET_ACTION_SHOW_SEND_FAILED);
             break;
         case SEND_BIN_STATE_SAVE_ERROR:
             EndShare();
-            StartEndLink(0xd2);
+            StartEndLink(RANGER_NET_ACTION_SHOW_SEND_SAVE_ERROR);
             break;
         case SEND_BIN_STATE_CANCEL:
             EndShare();

@@ -179,7 +179,7 @@ void RangerNetMessageWindow::Update() {
         }
     }
     if (mPeerNumber != -1) {
-        if (mFooterIndex != 0) {
+        if (mFooterIndex != RANGER_NET_RESULT_KIND_LINK) {
             PrintPeerNameForm();
         } else {
             PrintPeerIdForm();
@@ -322,7 +322,7 @@ void RangerNetMessageWindow::RequestPeerId(s32 peerNumber, s32 idLow, s32 idHigh
     mPeerIdLow = idLow;
     mPeerIdHigh = idHigh;
     mIsConfirming = isConfirming;
-    mFooterIndex = 0;
+    mFooterIndex = RANGER_NET_RESULT_KIND_LINK;
     SetLayout(4);
 }
 

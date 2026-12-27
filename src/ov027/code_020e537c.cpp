@@ -307,13 +307,13 @@ void RangerNetButtonGroup::ShowTopMenu() {
 
     hasSlotData = mScene->HasAnySlotData();
     hasResult = mScene->HasAnyResult();
-    firstButton = GetButtonByAction(0xd9);
-    secondButton = GetButtonByAction(0xda);
-    thirdButton = GetButtonByAction(0xdb);
-    fourthButton = GetButtonByAction(0xdc);
+    firstButton = GetButtonByAction(RANGER_NET_ACTION_NONE);
+    secondButton = GetButtonByAction((RANGER_NET_ACTION_NONE + 1));
+    thirdButton = GetButtonByAction((RANGER_NET_ACTION_NONE + 2));
+    fourthButton = GetButtonByAction((RANGER_NET_ACTION_NONE + 3));
     firstButton->QueueNormalAnim();
     firstButton->QueuePlace(4);
-    firstButton->QueueSetContent(2, 4, 0);
+    firstButton->QueueSetContent(2, RANGER_NET_ACTION_OPEN_DOWNLOAD_MENU, RANGER_NET_MARKER_NONE);
     firstButton->QueueMove(8, 0xa);
     firstButton->QueueSelectedAnim();
     firstButton->QueueWait();
@@ -321,8 +321,8 @@ void RangerNetButtonGroup::ShowTopMenu() {
     rowPosition = 9;
     secondButton->QueueNormalAnim();
     secondButton->QueuePlace(startPosition);
-    slotMarker = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
-    secondButton->QueueSetContent(3, 5, slotMarker);
+    slotMarker = mScene->AreAllSlotsDone() != FALSE ? RANGER_NET_MARKER_NONE : RANGER_NET_MARKER_PENDING;
+    secondButton->QueueSetContent(3, RANGER_NET_ACTION_OPEN_SLOT_MENU, slotMarker);
     if (hasSlotData != FALSE) {
         secondButton->QueueMove(9, 0xa);
         startPosition = 6;
@@ -331,8 +331,8 @@ void RangerNetButtonGroup::ShowTopMenu() {
     secondButton->QueueWait();
     thirdButton->QueueNormalAnim();
     thirdButton->QueuePlace(startPosition);
-    resultMarker = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
-    thirdButton->QueueSetContent(4, 6, resultMarker);
+    resultMarker = mScene->HasAnyUnsentResult() != FALSE ? RANGER_NET_MARKER_PENDING : RANGER_NET_MARKER_NONE;
+    thirdButton->QueueSetContent(4, RANGER_NET_ACTION_OPEN_RESULT_MENU, resultMarker);
     if (hasResult != FALSE) {
         thirdButton->QueueMove(rowPosition, 0xa);
         if (hasSlotData != FALSE) {
@@ -346,10 +346,10 @@ void RangerNetButtonGroup::ShowTopMenu() {
     thirdButton->QueueWait();
     fourthButton->QueueNormalAnim();
     fourthButton->QueuePlace(startPosition);
-    fourthButton->QueueSetContent(5, 7, 2);
+    fourthButton->QueueSetContent(5, RANGER_NET_ACTION_OPEN_MAIN_LOOP, RANGER_NET_MARKER_WIFI);
     fourthButton->QueueMove(rowPosition, 0xa);
     fourthButton->QueueWait();
-    fourthButton->QueueAction(0);
+    fourthButton->QueueAction(RANGER_NET_ACTION_ENABLE_INPUT);
 }
 
 void RangerNetButtonGroup::LeaveTopMenuForDownload() {
@@ -363,10 +363,10 @@ void RangerNetButtonGroup::LeaveTopMenuForDownload() {
 
     hasSlotData = mScene->HasAnySlotData();
     hasResult = mScene->HasAnyResult();
-    firstButton = GetButtonByAction(4);
-    secondButton = GetButtonByAction(5);
-    thirdButton = GetButtonByAction(6);
-    fourthButton = GetButtonByAction(7);
+    firstButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_DOWNLOAD_MENU);
+    secondButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_SLOT_MENU);
+    thirdButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_RESULT_MENU);
+    fourthButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_MAIN_LOOP);
     firstButton->QueueAnim2();
     firstButton->QueueDelay(0x1e);
     firstButton->QueueWait();
@@ -387,7 +387,7 @@ void RangerNetButtonGroup::LeaveTopMenuForDownload() {
     fourthButton->QueueNormalAnim();
     fourthButton->QueueMove(exitPosition, 0xa);
     fourthButton->QueueWait();
-    firstButton->QueueAction(0xd6);
+    firstButton->QueueAction(RANGER_NET_ACTION_START_BROADCAST_SEARCH);
 }
 
 void RangerNetButtonGroup::ShowDownloadMenu() {
@@ -396,27 +396,27 @@ void RangerNetButtonGroup::ShowDownloadMenu() {
     RangerNetButton *thirdButton;
     RangerNetButton *fourthButton;
 
-    firstButton = GetButtonByAction(4);
-    secondButton = GetButtonByAction(5);
-    thirdButton = GetButtonByAction(6);
-    fourthButton = GetButtonByAction(7);
-    firstButton->QueueSetContent(1, 0xd9, 0);
+    firstButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_DOWNLOAD_MENU);
+    secondButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_SLOT_MENU);
+    thirdButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_RESULT_MENU);
+    fourthButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_MAIN_LOOP);
+    firstButton->QueueSetContent(1, RANGER_NET_ACTION_NONE, RANGER_NET_MARKER_NONE);
     firstButton->QueueWait();
     secondButton->QueuePlace(0xd);
-    secondButton->QueueSetContent(6, 0xe, 2);
+    secondButton->QueueSetContent(6, RANGER_NET_ACTION_PICK_INET_DOWNLOAD, RANGER_NET_MARKER_WIFI);
     secondButton->QueueMove(9, 0xa);
     secondButton->QueueWait();
     secondButton->QueueSelectedAnim();
     thirdButton->QueuePlace(0xd);
-    thirdButton->QueueSetContent(7, 0x4a, 1);
+    thirdButton->QueueSetContent(7, RANGER_NET_ACTION_PICK_BEACON_DOWNLOAD, RANGER_NET_MARKER_BEACON);
     if (mScene->IsBroadcastFound() != FALSE) {
         thirdButton->QueueDelay(5);
         thirdButton->QueueMove(0xa, 0xa);
     }
     thirdButton->QueueWait();
-    fourthButton->QueueSetContent(1, 0xda, 0);
+    fourthButton->QueueSetContent(1, (RANGER_NET_ACTION_NONE + 1), RANGER_NET_MARKER_NONE);
     fourthButton->QueueWait();
-    fourthButton->QueueAction(0);
+    fourthButton->QueueAction(RANGER_NET_ACTION_ENABLE_INPUT);
 }
 
 void RangerNetButtonGroup::ReturnToTopMenuFromDownload() {
@@ -433,10 +433,10 @@ void RangerNetButtonGroup::ReturnToTopMenuFromDownload() {
 
     hasSlotData = mScene->HasAnySlotData();
     hasResult = mScene->HasAnyResult();
-    firstButton = GetButtonByAction(0xd9);
-    secondButton = GetButtonByAction(0xe);
-    thirdButton = GetButtonByAction(0x4a);
-    fourthButton = GetButtonByAction(0xda);
+    firstButton = GetButtonByAction(RANGER_NET_ACTION_NONE);
+    secondButton = GetButtonByAction(RANGER_NET_ACTION_PICK_INET_DOWNLOAD);
+    thirdButton = GetButtonByAction(RANGER_NET_ACTION_PICK_BEACON_DOWNLOAD);
+    fourthButton = GetButtonByAction((RANGER_NET_ACTION_NONE + 1));
     firstButton->QueueDelay(0xa);
     firstButton->QueueNormalAnim();
     firstButton->QueueWait();
@@ -448,18 +448,18 @@ void RangerNetButtonGroup::ReturnToTopMenuFromDownload() {
         thirdButton->QueueMove(6, 0xa);
     }
     thirdButton->QueueWait();
-    fourthButton->QueueSetContent(5, 7, 2);
+    fourthButton->QueueSetContent(5, RANGER_NET_ACTION_OPEN_MAIN_LOOP, RANGER_NET_MARKER_WIFI);
     fourthButton->QueueWait();
     firstButton->QueueDelay(0xa);
-    firstButton->QueueSetContent(1, 4, 0);
+    firstButton->QueueSetContent(1, RANGER_NET_ACTION_OPEN_DOWNLOAD_MENU, RANGER_NET_MARKER_NONE);
     firstButton->QueueSelectedAnim();
     firstButton->QueueWait();
     startPosition = 1;
     rowPosition = 9;
     secondButton->QueueNormalAnim();
     secondButton->QueuePlace(startPosition);
-    slotMarker = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
-    secondButton->QueueSetContent(3, 5, slotMarker);
+    slotMarker = mScene->AreAllSlotsDone() != FALSE ? RANGER_NET_MARKER_NONE : RANGER_NET_MARKER_PENDING;
+    secondButton->QueueSetContent(3, RANGER_NET_ACTION_OPEN_SLOT_MENU, slotMarker);
     if (hasSlotData != FALSE) {
         secondButton->QueueMove(9, 0xa);
         startPosition = 6;
@@ -468,8 +468,8 @@ void RangerNetButtonGroup::ReturnToTopMenuFromDownload() {
     secondButton->QueueWait();
     thirdButton->QueueNormalAnim();
     thirdButton->QueuePlace(startPosition);
-    resultMarker = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
-    thirdButton->QueueSetContent(4, 6, resultMarker);
+    resultMarker = mScene->HasAnyUnsentResult() != FALSE ? RANGER_NET_MARKER_PENDING : RANGER_NET_MARKER_NONE;
+    thirdButton->QueueSetContent(4, RANGER_NET_ACTION_OPEN_RESULT_MENU, resultMarker);
     if (hasResult != FALSE) {
         thirdButton->QueueMove(rowPosition, 0xa);
         if (hasSlotData != FALSE) {
@@ -483,10 +483,10 @@ void RangerNetButtonGroup::ReturnToTopMenuFromDownload() {
     thirdButton->QueueWait();
     fourthButton->QueueNormalAnim();
     fourthButton->QueuePlace(startPosition);
-    fourthButton->QueueSetContent(5, 7, 2);
+    fourthButton->QueueSetContent(5, RANGER_NET_ACTION_OPEN_MAIN_LOOP, RANGER_NET_MARKER_WIFI);
     fourthButton->QueueMove(rowPosition, 0xa);
     fourthButton->QueueWait();
-    fourthButton->QueueAction(0);
+    fourthButton->QueueAction(RANGER_NET_ACTION_ENABLE_INPUT);
 }
 
 void RangerNetButtonGroup::LeaveDownloadMenuForMissions() {
@@ -495,10 +495,10 @@ void RangerNetButtonGroup::LeaveDownloadMenuForMissions() {
     RangerNetButton *thirdButton;
     RangerNetButton *fourthButton;
 
-    firstButton = GetButtonByAction(0xd9);
-    secondButton = GetButtonByAction(0xe);
-    thirdButton = GetButtonByAction(0x4a);
-    fourthButton = GetButtonByAction(0xda);
+    firstButton = GetButtonByAction(RANGER_NET_ACTION_NONE);
+    secondButton = GetButtonByAction(RANGER_NET_ACTION_PICK_INET_DOWNLOAD);
+    thirdButton = GetButtonByAction(RANGER_NET_ACTION_PICK_BEACON_DOWNLOAD);
+    fourthButton = GetButtonByAction((RANGER_NET_ACTION_NONE + 1));
     firstButton->QueueMove(0, 0xa);
     firstButton->QueueWait();
     secondButton->QueueAnim2();
@@ -511,7 +511,7 @@ void RangerNetButtonGroup::LeaveDownloadMenuForMissions() {
     }
     thirdButton->QueueWait();
     fourthButton->QueueWait();
-    fourthButton->QueueAction(0xf);
+    fourthButton->QueueAction(RANGER_NET_ACTION_START_INET_DOWNLOAD);
 }
 
 void RangerNetButtonGroup::ShowMissionPage(s32 *missions, BOOL showsHeading, s32 action) {
@@ -531,14 +531,15 @@ void RangerNetButtonGroup::ShowMissionPage(s32 *missions, BOOL showsHeading, s32
     if (showsHeading != FALSE) {
         firstButton->QueuePlace(4);
         firstButton->QueueAnim3();
-        firstButton->QueueSetContent(6, 0xd9, 0);
+        firstButton->QueueSetContent(6, RANGER_NET_ACTION_NONE, RANGER_NET_MARKER_NONE);
         firstButton->QueueMove(8, 0xa);
     }
     firstButton->QueueWait();
     secondButton->QueuePlace(0xd);
     secondButton->QueueNormalAnim();
     firstMission = missionList->mUnk_00;
-    secondButton->QueueSetContent(firstMission + 0xe, firstMission + 0x24, 0);
+    secondButton->QueueSetContent(firstMission + 0xe, firstMission + RANGER_NET_ACTION_PICK_MISSION,
+                                  RANGER_NET_MARKER_NONE);
     secondButton->QueueMove(9, 0xa);
     secondButton->QueueWait();
     secondButton->QueueSelectedAnim();
@@ -546,22 +547,24 @@ void RangerNetButtonGroup::ShowMissionPage(s32 *missions, BOOL showsHeading, s32
     thirdButton->QueueNormalAnim();
     secondMission = missionList->mUnk_04;
     if (secondMission >= 0) {
-        thirdButton->QueueSetContent(secondMission + 0xe, secondMission + 0x24, 0);
+        thirdButton->QueueSetContent(secondMission + 0xe, secondMission + RANGER_NET_ACTION_PICK_MISSION,
+                                     RANGER_NET_MARKER_NONE);
         thirdButton->QueueDelay(5);
         thirdButton->QueueMove(0xa, 0xa);
     } else {
-        thirdButton->QueueSetContent(1, 0xda, 0);
+        thirdButton->QueueSetContent(1, (RANGER_NET_ACTION_NONE + 1), RANGER_NET_MARKER_NONE);
     }
     thirdButton->QueueWait();
     fourthButton->QueuePlace(0xd);
     fourthButton->QueueNormalAnim();
     thirdMission = missionList->mUnk_08;
     if (thirdMission >= 0) {
-        fourthButton->QueueSetContent(thirdMission + 0xe, thirdMission + 0x24, 0);
+        fourthButton->QueueSetContent(thirdMission + 0xe, thirdMission + RANGER_NET_ACTION_PICK_MISSION,
+                                      RANGER_NET_MARKER_NONE);
         fourthButton->QueueDelay(0xa);
         fourthButton->QueueMove(0xb, 0xa);
     } else {
-        fourthButton->QueueSetContent(1, 0xdb, 0);
+        fourthButton->QueueSetContent(1, (RANGER_NET_ACTION_NONE + 2), RANGER_NET_MARKER_NONE);
     }
     fourthButton->QueueWait();
     fourthButton->QueueAction(action);
@@ -576,11 +579,11 @@ void RangerNetButtonGroup::PickMission(s32 pickedAction) {
     RangerNetButton *pickedButton;
     RangerNetButton *headingButton;
 
-    headingButton = GetButtonByAction(0xd9);
+    headingButton = GetButtonByAction(RANGER_NET_ACTION_NONE);
     pickedButton = GetButtonByAction(pickedAction);
     headingButton->QueueMove(0, 0xa);
     headingButton->QueueWait();
-    headingButton->QueueAction(0x35);
+    headingButton->QueueAction(RANGER_NET_ACTION_MISSION_PICKED);
     pickedButton->QueueAnim2();
     pickedButton->QueueDelay(0xa);
     pickedButton->QueueMove(0xc, 0xa);
@@ -592,7 +595,7 @@ void RangerNetButtonGroup::PickMission(s32 pickedAction) {
         action = button->GetAction();
         if (action != pickedAction) {
             current = button;
-            if ((u32) (action - 0xd9) <= 3) {
+            if ((u32) (action - RANGER_NET_ACTION_NONE) <= 3) {
                 current->QueueWait();
             } else {
                 current->QueueNormalAnim();
@@ -613,7 +616,7 @@ void RangerNetButtonGroup::HideMissionPage(s32 endAction, BOOL hidesHeading) {
     s32 sideOffset;
     RangerNetButton *headingButton;
 
-    headingButton = GetButtonByAction(0xd9);
+    headingButton = GetButtonByAction(RANGER_NET_ACTION_NONE);
     if (hidesHeading != FALSE) {
         headingButton->QueueMove(0, 0xa);
     }
@@ -623,7 +626,7 @@ void RangerNetButtonGroup::HideMissionPage(s32 endAction, BOOL hidesHeading) {
     i = 1;
     do {
         current = button;
-        if ((u32) (button->GetAction() - 0xd9) <= 3) {
+        if ((u32) (button->GetAction() - RANGER_NET_ACTION_NONE) <= 3) {
             current->QueueWait();
         } else {
             current->QueueNormalAnim();
@@ -634,7 +637,7 @@ void RangerNetButtonGroup::HideMissionPage(s32 endAction, BOOL hidesHeading) {
         i++;
         button++;
     } while (i < 4);
-    if (endAction == 0xd9) {
+    if (endAction == RANGER_NET_ACTION_NONE) {
         return;
     }
     (this)->SetDownloadMenuContent(endAction);
@@ -650,10 +653,10 @@ void RangerNetButtonGroup::SetDownloadMenuContent(s32 endAction) {
     secondButton = GetButtonById(1);
     thirdButton = GetButtonById(2);
     fourthButton = GetButtonById(3);
-    firstButton->QueueSetContent(1, 0xd9, 0);
-    secondButton->QueueSetContent(6, 0xe, 2);
-    thirdButton->QueueSetContent(7, 0x4a, 1);
-    fourthButton->QueueSetContent(1, 0xda, 0);
+    firstButton->QueueSetContent(1, RANGER_NET_ACTION_NONE, RANGER_NET_MARKER_NONE);
+    secondButton->QueueSetContent(6, RANGER_NET_ACTION_PICK_INET_DOWNLOAD, RANGER_NET_MARKER_WIFI);
+    thirdButton->QueueSetContent(7, RANGER_NET_ACTION_PICK_BEACON_DOWNLOAD, RANGER_NET_MARKER_BEACON);
+    fourthButton->QueueSetContent(1, (RANGER_NET_ACTION_NONE + 1), RANGER_NET_MARKER_NONE);
     fourthButton->QueueAction(endAction);
 }
 
@@ -663,10 +666,10 @@ void RangerNetButtonGroup::LeaveDownloadMenuForBroadcast() {
     RangerNetButton *thirdButton;
     RangerNetButton *fourthButton;
 
-    firstButton = GetButtonByAction(0xd9);
-    secondButton = GetButtonByAction(0xe);
-    thirdButton = GetButtonByAction(0x4a);
-    fourthButton = GetButtonByAction(0xda);
+    firstButton = GetButtonByAction(RANGER_NET_ACTION_NONE);
+    secondButton = GetButtonByAction(RANGER_NET_ACTION_PICK_INET_DOWNLOAD);
+    thirdButton = GetButtonByAction(RANGER_NET_ACTION_PICK_BEACON_DOWNLOAD);
+    fourthButton = GetButtonByAction((RANGER_NET_ACTION_NONE + 1));
     firstButton->QueueMove(0, 0xa);
     firstButton->QueueWait();
     secondButton->QueueNormalAnim();
@@ -677,7 +680,7 @@ void RangerNetButtonGroup::LeaveDownloadMenuForBroadcast() {
     thirdButton->QueueMove(0xc, 0xa);
     thirdButton->QueueWait();
     fourthButton->QueueWait();
-    fourthButton->QueueAction(0x4b);
+    fourthButton->QueueAction(RANGER_NET_ACTION_START_BEACON_DOWNLOAD);
 }
 
 void RangerNetButtonGroup::ShowBroadcastMission(s32 missionIndex, s32 endAction) {
@@ -690,13 +693,14 @@ void RangerNetButtonGroup::ShowBroadcastMission(s32 missionIndex, s32 endAction)
     secondButton = GetButtonById(1);
     thirdButton = GetButtonById(2);
     fourthButton = GetButtonById(3);
-    firstButton->QueueSetContent(1, 0xd9, 0);
+    firstButton->QueueSetContent(1, RANGER_NET_ACTION_NONE, RANGER_NET_MARKER_NONE);
     firstButton->QueueAnim3();
     firstButton->QueuePlace(4);
     firstButton->QueueMove(8, 0xa);
     firstButton->QueueWait();
     secondButton->QueueNormalAnim();
-    secondButton->QueueSetContent(missionIndex + 0xe, missionIndex + 0x54, 0);
+    secondButton->QueueSetContent(missionIndex + 0xe, missionIndex + RANGER_NET_ACTION_PICK_BEACON_MISSION,
+                                  RANGER_NET_MARKER_NONE);
     secondButton->QueuePlace(0xd);
     secondButton->QueueMove(9, 0xa);
     secondButton->QueueSelectedAnim();
@@ -718,7 +722,7 @@ void RangerNetButtonGroup::PickBroadcastMission() {
     fourthButton = GetButtonById(3);
     firstButton->QueueMove(0, 0xa);
     firstButton->QueueWait();
-    firstButton->QueueAction(0x60);
+    firstButton->QueueAction(RANGER_NET_ACTION_BEACON_MISSION_PICKED);
     secondButton->QueueAnim2();
     secondButton->QueueDelay(0xa);
     secondButton->QueueMove(0xc, 0xa);
@@ -757,13 +761,13 @@ void RangerNetButtonGroup::SetDownloadMenuContentUnmarked(s32 endAction) {
     secondButton = GetButtonById(1);
     thirdButton = GetButtonById(2);
     fourthButton = GetButtonById(3);
-    firstButton->QueueSetContent(2, 0xd9, 0);
+    firstButton->QueueSetContent(2, RANGER_NET_ACTION_NONE, RANGER_NET_MARKER_NONE);
     firstButton->QueueWait();
-    secondButton->QueueSetContent(6, 0xe, 0);
+    secondButton->QueueSetContent(6, RANGER_NET_ACTION_PICK_INET_DOWNLOAD, RANGER_NET_MARKER_NONE);
     secondButton->QueueWait();
-    thirdButton->QueueSetContent(7, 0x4a, 0);
+    thirdButton->QueueSetContent(7, RANGER_NET_ACTION_PICK_BEACON_DOWNLOAD, RANGER_NET_MARKER_NONE);
     thirdButton->QueueWait();
-    fourthButton->QueueSetContent(1, 0xda, 0);
+    fourthButton->QueueSetContent(1, (RANGER_NET_ACTION_NONE + 1), RANGER_NET_MARKER_NONE);
     fourthButton->QueueWait();
     fourthButton->QueueAction(endAction);
 }
@@ -777,10 +781,10 @@ void RangerNetButtonGroup::LeaveTopMenuForSlots() {
     s32 exitPosition;
 
     hasResult = mScene->HasAnyResult();
-    firstButton = GetButtonByAction(4);
-    secondButton = GetButtonByAction(5);
-    thirdButton = GetButtonByAction(6);
-    fourthButton = GetButtonByAction(7);
+    firstButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_DOWNLOAD_MENU);
+    secondButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_SLOT_MENU);
+    thirdButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_RESULT_MENU);
+    fourthButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_MAIN_LOOP);
     firstButton->QueueNormalAnim();
     firstButton->QueueMove(0, 0xa);
     firstButton->QueueWait();
@@ -812,18 +816,18 @@ void RangerNetButtonGroup::ShowSlotMenu() {
     s32 listedMarker;
     s32 unlistedMarker;
 
-    firstButton = GetButtonByAction(4);
-    secondButton = GetButtonByAction(5);
-    thirdButton = GetButtonByAction(6);
-    fourthButton = GetButtonByAction(7);
-    secondButton->QueueSetContent(1, 0xd9, 0);
+    firstButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_DOWNLOAD_MENU);
+    secondButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_SLOT_MENU);
+    thirdButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_RESULT_MENU);
+    fourthButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_MAIN_LOOP);
+    secondButton->QueueSetContent(1, RANGER_NET_ACTION_NONE, RANGER_NET_MARKER_NONE);
     secondButton->QueueWait();
     unlistedRow = 9;
     unlistedDelay = 0;
     selectsUnlisted = TRUE;
     firstButton->QueuePlace(0xd);
-    listedMarker = mScene->AreAllListedSlotsDone() != FALSE ? 0 : 3;
-    firstButton->QueueSetContent(8, 0x75, listedMarker);
+    listedMarker = mScene->AreAllListedSlotsDone() != FALSE ? RANGER_NET_MARKER_NONE : RANGER_NET_MARKER_PENDING;
+    firstButton->QueueSetContent(8, RANGER_NET_ACTION_OPEN_LISTED_SLOTS, listedMarker);
     if (mScene->HasAnyListedSlotData() != FALSE) {
         firstButton->QueueMove(9, 0xa);
         firstButton->QueueWait();
@@ -835,8 +839,8 @@ void RangerNetButtonGroup::ShowSlotMenu() {
         firstButton->QueueWait();
     }
     thirdButton->QueuePlace(0xd);
-    unlistedMarker = mScene->AreAllUnlistedSlotsDone() != FALSE ? 0 : 3;
-    thirdButton->QueueSetContent(9, 0x79, unlistedMarker);
+    unlistedMarker = mScene->AreAllUnlistedSlotsDone() != FALSE ? RANGER_NET_MARKER_NONE : RANGER_NET_MARKER_PENDING;
+    thirdButton->QueueSetContent(9, RANGER_NET_ACTION_OPEN_UNLISTED_SLOTS, unlistedMarker);
     if (mScene->HasAnyUnlistedSlotData() != FALSE) {
         thirdButton->QueueDelay(unlistedDelay);
         thirdButton->QueueMove(unlistedRow, 0xa);
@@ -847,9 +851,9 @@ void RangerNetButtonGroup::ShowSlotMenu() {
     } else {
         thirdButton->QueueWait();
     }
-    fourthButton->QueueSetContent(1, 0xda, 0);
+    fourthButton->QueueSetContent(1, (RANGER_NET_ACTION_NONE + 1), RANGER_NET_MARKER_NONE);
     fourthButton->QueueWait();
-    fourthButton->QueueAction(0);
+    fourthButton->QueueAction(RANGER_NET_ACTION_ENABLE_INPUT);
 }
 
 void RangerNetButtonGroup::ReturnToTopMenuFromSlots() {
@@ -865,10 +869,10 @@ void RangerNetButtonGroup::ReturnToTopMenuFromSlots() {
     s32 resultMarker;
 
     hasResult = mScene->HasAnyResult();
-    firstButton = GetButtonByAction(0xd9);
-    secondButton = GetButtonByAction(0x75);
-    thirdButton = GetButtonByAction(0x79);
-    fourthButton = GetButtonByAction(0xda);
+    firstButton = GetButtonByAction(RANGER_NET_ACTION_NONE);
+    secondButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_LISTED_SLOTS);
+    thirdButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_UNLISTED_SLOTS);
+    fourthButton = GetButtonByAction((RANGER_NET_ACTION_NONE + 1));
     firstButton->QueueDelay(0xa);
     firstButton->QueueNormalAnim();
     firstButton->QueueMove(9, 0xa);
@@ -888,11 +892,11 @@ void RangerNetButtonGroup::ReturnToTopMenuFromSlots() {
     fourthButton->QueueWait();
     secondButton->QueueNormalAnim();
     secondButton->QueuePlace(0);
-    secondButton->QueueSetContent(2, 4, 0);
+    secondButton->QueueSetContent(2, RANGER_NET_ACTION_OPEN_DOWNLOAD_MENU, RANGER_NET_MARKER_NONE);
     secondButton->QueueMove(8, 0xa);
     secondButton->QueueWait();
-    slotMarker = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
-    firstButton->QueueSetContent(1, 5, slotMarker);
+    slotMarker = mScene->AreAllSlotsDone() != FALSE ? RANGER_NET_MARKER_NONE : RANGER_NET_MARKER_PENDING;
+    firstButton->QueueSetContent(1, RANGER_NET_ACTION_OPEN_SLOT_MENU, slotMarker);
     firstButton->QueueDelay(0xa);
     firstButton->QueueSelectedAnim();
     firstButton->QueueWait();
@@ -900,8 +904,8 @@ void RangerNetButtonGroup::ReturnToTopMenuFromSlots() {
     rowPosition = 0xa;
     thirdButton->QueueNormalAnim();
     thirdButton->QueuePlace(startPosition);
-    resultMarker = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
-    thirdButton->QueueSetContent(4, 6, resultMarker);
+    resultMarker = mScene->HasAnyUnsentResult() != FALSE ? RANGER_NET_MARKER_PENDING : RANGER_NET_MARKER_NONE;
+    thirdButton->QueueSetContent(4, RANGER_NET_ACTION_OPEN_RESULT_MENU, resultMarker);
     if (hasResult != FALSE) {
         thirdButton->QueueMove(0xa, 0xa);
         startPosition = 3;
@@ -910,10 +914,10 @@ void RangerNetButtonGroup::ReturnToTopMenuFromSlots() {
     thirdButton->QueueWait();
     fourthButton->QueueNormalAnim();
     fourthButton->QueuePlace(startPosition);
-    fourthButton->QueueSetContent(5, 7, 2);
+    fourthButton->QueueSetContent(5, RANGER_NET_ACTION_OPEN_MAIN_LOOP, RANGER_NET_MARKER_WIFI);
     fourthButton->QueueMove(rowPosition, 0xa);
     fourthButton->QueueWait();
-    fourthButton->QueueAction(0);
+    fourthButton->QueueAction(RANGER_NET_ACTION_ENABLE_INPUT);
 }
 
 void RangerNetButtonGroup::LeaveSlotMenuForListedSlots() {
@@ -922,14 +926,14 @@ void RangerNetButtonGroup::LeaveSlotMenuForListedSlots() {
     RangerNetButton *thirdButton;
     RangerNetButton *fourthButton;
 
-    firstButton = GetButtonByAction(0xd9);
-    secondButton = GetButtonByAction(0x75);
-    thirdButton = GetButtonByAction(0x79);
-    fourthButton = GetButtonByAction(0xda);
+    firstButton = GetButtonByAction(RANGER_NET_ACTION_NONE);
+    secondButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_LISTED_SLOTS);
+    thirdButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_UNLISTED_SLOTS);
+    fourthButton = GetButtonByAction((RANGER_NET_ACTION_NONE + 1));
     firstButton->QueueMove(0, 0xa);
     firstButton->QueueNormalAnim();
     firstButton->QueueWait();
-    secondButton->QueueSetContent(1, 0xdb, 0);
+    secondButton->QueueSetContent(1, (RANGER_NET_ACTION_NONE + 2), RANGER_NET_MARKER_NONE);
     secondButton->QueueAnim2();
     secondButton->QueueDelay(0xa);
     secondButton->QueueMove(8, 0xa);
@@ -960,12 +964,12 @@ void RangerNetButtonGroup::ShowListedSlotPage(s32 *slots, BOOL isFromMenu) {
 
     slotList = slots;
     if (isFromMenu != FALSE) {
-        headingButton = GetButtonByAction(0x75);
-        rowButtons.mFirstButton[0] = GetButtonByAction(0xd9);
-        rowButtons.mSecondButton = GetButtonByAction(0x79);
-        rowButtons.mThirdButton = GetButtonByAction(0xda);
+        headingButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_LISTED_SLOTS);
+        rowButtons.mFirstButton[0] = GetButtonByAction(RANGER_NET_ACTION_NONE);
+        rowButtons.mSecondButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_UNLISTED_SLOTS);
+        rowButtons.mThirdButton = GetButtonByAction((RANGER_NET_ACTION_NONE + 1));
     } else {
-        headingButton = GetButtonByAction(0xdb);
+        headingButton = GetButtonByAction((RANGER_NET_ACTION_NONE + 2));
         count = 0;
         i = 0;
         button = mButtons;
@@ -979,7 +983,7 @@ void RangerNetButtonGroup::ShowListedSlotPage(s32 *slots, BOOL isFromMenu) {
         } while (i < 4);
     }
     headingButton->QueueWait();
-    headingButton->QueueAction(0x77);
+    headingButton->QueueAction(RANGER_NET_ACTION_SLOT_PAGE_SHOWN);
     delay = 0;
     rowPosition = 9;
     isNoneSelected = TRUE;
@@ -988,8 +992,8 @@ void RangerNetButtonGroup::ShowListedSlotPage(s32 *slots, BOOL isFromMenu) {
         rowButton = rowButtons.mFirstButton[row];
         rowButton->QueuePlace(0xd);
         if (slot != -1) {
-            marker = mScene->IsSlotDone(slot) != FALSE ? 4 : 3;
-            rowButton->QueueSetContent(slot + 0x1a, slot + 0x7b, marker);
+            marker = mScene->IsSlotDone(slot) != FALSE ? RANGER_NET_MARKER_DONE : RANGER_NET_MARKER_PENDING;
+            rowButton->QueueSetContent(slot + 0x1a, slot + RANGER_NET_ACTION_PICK_SLOT, marker);
             rowButton->QueueDelay(delay);
             rowButton->QueueMove(rowPosition, 0xa);
             rowButton->QueueWait();
@@ -1000,7 +1004,7 @@ void RangerNetButtonGroup::ShowListedSlotPage(s32 *slots, BOOL isFromMenu) {
             rowPosition++;
             delay += 5;
         } else {
-            rowButton->QueueSetContent(1, row + 0xda, 0);
+            rowButton->QueueSetContent(1, row + RANGER_NET_ACTION_NONE + 1, RANGER_NET_MARKER_NONE);
             rowButton->QueueWait();
         }
     }
@@ -1021,7 +1025,7 @@ void RangerNetButtonGroup::ReturnToSlotMenuFromListed() {
     s32 unlistedMarker;
     struct RangerNetRowButtons rowButtons;
 
-    headingButton = GetButtonByAction(0xdb);
+    headingButton = GetButtonByAction((RANGER_NET_ACTION_NONE + 2));
     count = 0;
     i = 0;
     button = mButtons;
@@ -1041,7 +1045,7 @@ void RangerNetButtonGroup::ReturnToSlotMenuFromListed() {
     for (row = 0; row < 3; row++) {
         rowButton = rowButtons.mFirstButton[row];
         action = rowButton->GetAction();
-        if (action >= 0x7b && action <= 0x81) {
+        if (action >= RANGER_NET_ACTION_PICK_SLOT && action <= RANGER_NET_ACTION_PICK_SLOT + 6) {
             rowButton->QueueNormalAnim();
             rowButton->QueueMove(exitPosition, 0xa);
             if (exitPosition == 1) {
@@ -1056,25 +1060,25 @@ void RangerNetButtonGroup::ReturnToSlotMenuFromListed() {
     thirdButton = rowButtons.mThirdButton;
     rowButtons.mFirstButton[0]->QueuePlace(4);
     rowButtons.mFirstButton[0]->QueueAnim3();
-    rowButtons.mFirstButton[0]->QueueSetContent(3, 0xd9, 0);
+    rowButtons.mFirstButton[0]->QueueSetContent(3, RANGER_NET_ACTION_NONE, RANGER_NET_MARKER_NONE);
     rowButtons.mFirstButton[0]->QueueMove(8, 0xa);
     rowButtons.mFirstButton[0]->QueueWait();
-    listedMarker = mScene->AreAllListedSlotsDone() != FALSE ? 0 : 3;
-    headingButton->QueueSetContent(1, 0x75, listedMarker);
+    listedMarker = mScene->AreAllListedSlotsDone() != FALSE ? RANGER_NET_MARKER_NONE : RANGER_NET_MARKER_PENDING;
+    headingButton->QueueSetContent(1, RANGER_NET_ACTION_OPEN_LISTED_SLOTS, listedMarker);
     headingButton->QueueSelectedAnim();
     headingButton->QueueWait();
     secondButton->QueuePlace(2);
-    unlistedMarker = mScene->AreAllUnlistedSlotsDone() != FALSE ? 0 : 3;
-    secondButton->QueueSetContent(9, 0x79, unlistedMarker);
+    unlistedMarker = mScene->AreAllUnlistedSlotsDone() != FALSE ? RANGER_NET_MARKER_NONE : RANGER_NET_MARKER_PENDING;
+    secondButton->QueueSetContent(9, RANGER_NET_ACTION_OPEN_UNLISTED_SLOTS, unlistedMarker);
     if (mScene->HasAnyUnlistedSlotData() != FALSE) {
         secondButton->QueueMove(0xa, 0xa);
         secondButton->QueueWait();
     } else {
         secondButton->QueueWait();
     }
-    thirdButton->QueueSetContent(1, 0xda, 0);
+    thirdButton->QueueSetContent(1, (RANGER_NET_ACTION_NONE + 1), RANGER_NET_MARKER_NONE);
     thirdButton->QueueWait();
-    thirdButton->QueueAction(0);
+    thirdButton->QueueAction(RANGER_NET_ACTION_ENABLE_INPUT);
 }
 
 void RangerNetButtonGroup::HideListedSlotPage(s32 pickedAction, BOOL hidesHeading) {
@@ -1088,16 +1092,16 @@ void RangerNetButtonGroup::HideListedSlotPage(s32 pickedAction, BOOL hidesHeadin
     s32 sideOffset;
 
     pickedButton = NULL;
-    if (pickedAction != 0xd9) {
+    if (pickedAction != RANGER_NET_ACTION_NONE) {
         pickedButton = GetButtonByAction(pickedAction);
     }
-    headingButton = GetButtonByAction(0xdb);
+    headingButton = GetButtonByAction((RANGER_NET_ACTION_NONE + 2));
     if (hidesHeading != FALSE) {
         headingButton->QueueMove(0, 0xa);
     }
     headingButton->QueueWait();
-    if (pickedAction != 0xd9) {
-        headingButton->QueueAction(0);
+    if (pickedAction != RANGER_NET_ACTION_NONE) {
+        headingButton->QueueAction(RANGER_NET_ACTION_ENABLE_INPUT);
     }
     if (pickedButton) {
         pickedButton->QueueAnim2();
@@ -1113,7 +1117,8 @@ void RangerNetButtonGroup::HideListedSlotPage(s32 pickedAction, BOOL hidesHeadin
         if (button != headingButton && button != pickedButton) {
             button->QueueNormalAnim();
             action = button->GetAction();
-            if ((action >= 0x7b && action <= 0x7d) || action == 0x81) {
+            if ((action >= RANGER_NET_ACTION_PICK_SLOT && action <= RANGER_NET_ACTION_PICK_SLOT + 2) ||
+                action == RANGER_NET_ACTION_PICK_SLOT + 6) {
                 positionIndex = button->GetPositionIndex();
                 sideOffset = usesLeftSide != FALSE ? 0 : 4;
                 usesLeftSide = usesLeftSide == FALSE;
@@ -1141,7 +1146,7 @@ void RangerNetButtonGroup::ReturnToListedSlotPage(s32 promptAction, s32 *slots) 
     RangerNetButton *rowButtons[3];
 
     slotList = slots;
-    headingButton = GetButtonByAction(0xdb);
+    headingButton = GetButtonByAction((RANGER_NET_ACTION_NONE + 2));
     count = 0;
     i = 0;
     button = mButtons;
@@ -1156,7 +1161,7 @@ void RangerNetButtonGroup::ReturnToListedSlotPage(s32 promptAction, s32 *slots) 
     headingButton->QueuePlace(4);
     headingButton->QueueMove(8, 0xa);
     headingButton->QueueWait();
-    headingButton->QueueAction(0x77);
+    headingButton->QueueAction(RANGER_NET_ACTION_SLOT_PAGE_SHOWN);
     delay = 0;
     rowPosition = 9;
     for (row = 0; row < 3; row++) {
@@ -1165,18 +1170,18 @@ void RangerNetButtonGroup::ReturnToListedSlotPage(s32 promptAction, s32 *slots) 
         rowButton->QueuePlace(0xd);
         rowButton->QueueNormalAnim();
         if (slot != -1) {
-            marker = mScene->IsSlotDone(slot) != FALSE ? 4 : 3;
-            rowButton->QueueSetContent(slot + 0x1a, slot + 0x7b, marker);
+            marker = mScene->IsSlotDone(slot) != FALSE ? RANGER_NET_MARKER_DONE : RANGER_NET_MARKER_PENDING;
+            rowButton->QueueSetContent(slot + 0x1a, slot + RANGER_NET_ACTION_PICK_SLOT, marker);
             rowButton->QueueDelay(delay);
             rowButton->QueueMove(rowPosition, 0xa);
             rowButton->QueueWait();
-            if (slot == (promptAction - 0x94)) {
+            if (slot == (promptAction - RANGER_NET_ACTION_CLOSE_SLOT_ASK)) {
                 rowButton->QueueSelectedAnim();
             }
             rowPosition++;
             delay += 5;
         } else {
-            rowButton->QueueSetContent(1, row + 0xda, 0);
+            rowButton->QueueSetContent(1, row + RANGER_NET_ACTION_NONE + 1, RANGER_NET_MARKER_NONE);
             rowButton->QueueWait();
         }
     }
@@ -1195,10 +1200,10 @@ void RangerNetButtonGroup::ShowUnlistedSlotPage() {
     s32 marker;
     struct RangerNetRowButtons rowButtons;
 
-    firstButton = GetButtonByAction(0xd9);
-    secondButton = GetButtonByAction(0x75);
-    thirdButton = GetButtonByAction(0x79);
-    fourthButton = GetButtonByAction(0xda);
+    firstButton = GetButtonByAction(RANGER_NET_ACTION_NONE);
+    secondButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_LISTED_SLOTS);
+    thirdButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_UNLISTED_SLOTS);
+    fourthButton = GetButtonByAction((RANGER_NET_ACTION_NONE + 1));
     firstButton->QueueMove(0, 0xa);
     firstButton->QueueNormalAnim();
     firstButton->QueueWait();
@@ -1207,7 +1212,7 @@ void RangerNetButtonGroup::ShowUnlistedSlotPage() {
         secondButton->QueueMove(5, 0xa);
     }
     secondButton->QueueWait();
-    thirdButton->QueueSetContent(1, 0xdb, 0);
+    thirdButton->QueueSetContent(1, (RANGER_NET_ACTION_NONE + 2), RANGER_NET_MARKER_NONE);
     thirdButton->QueueAnim2();
     thirdButton->QueueDelay(0xa);
     thirdButton->QueueMove(8, 0xa);
@@ -1215,7 +1220,7 @@ void RangerNetButtonGroup::ShowUnlistedSlotPage() {
     thirdButton->QueueWait();
     fourthButton->QueueWait();
     thirdButton->QueueWait();
-    thirdButton->QueueAction(0);
+    thirdButton->QueueAction(RANGER_NET_ACTION_ENABLE_INPUT);
     rowButtons.mSecondButton = secondButton;
     hasSelection = FALSE;
     rowButtons.mFirstButton[0] = firstButton;
@@ -1225,8 +1230,8 @@ void RangerNetButtonGroup::ShowUnlistedSlotPage() {
     for (row = 0; row < 3; row++) {
         rowButton = rowButtons.mFirstButton[row];
         rowButton->QueuePlace(0xd);
-        marker = mScene->IsSlotDone(row + 3) != FALSE ? 4 : 3;
-        rowButton->QueueSetContent(row + 0x1d, row + 0x7e, marker);
+        marker = mScene->IsSlotDone(row + 3) != FALSE ? RANGER_NET_MARKER_DONE : RANGER_NET_MARKER_PENDING;
+        rowButton->QueueSetContent(row + 0x1d, row + RANGER_NET_ACTION_PICK_SLOT + 3, marker);
         if (mScene->HasSlotData(row + 3) != FALSE) {
             rowButton->QueueDelay(delay);
             rowButton->QueueMove(rowPosition, 0xa);
@@ -1260,10 +1265,10 @@ void RangerNetButtonGroup::ReturnToSlotMenuFromUnlisted() {
     hasFirstSlotData = mScene->HasSlotData(3);
     hasSecondSlotData = mScene->HasSlotData(4);
     hasThirdSlotData = mScene->HasSlotData(5);
-    firstButton = GetButtonByAction(0xdb);
-    secondButton = GetButtonByAction(0x7e);
-    thirdButton = GetButtonByAction(0x7f);
-    fourthButton = GetButtonByAction(0x80);
+    firstButton = GetButtonByAction((RANGER_NET_ACTION_NONE + 2));
+    secondButton = GetButtonByAction(RANGER_NET_ACTION_PICK_SLOT + 3);
+    thirdButton = GetButtonByAction(RANGER_NET_ACTION_PICK_SLOT + 4);
+    fourthButton = GetButtonByAction(RANGER_NET_ACTION_PICK_SLOT + 5);
     firstButton->QueueDelay(0xa);
     firstButton->QueueNormalAnim();
     headingRow = hasListedData != FALSE ? 0xa : 9;
@@ -1290,23 +1295,23 @@ void RangerNetButtonGroup::ReturnToSlotMenuFromUnlisted() {
     fourthButton->QueueWait();
     firstButton->QueueWait();
     firstButton->QueueSelectedAnim();
-    unlistedMarker = mScene->AreAllUnlistedSlotsDone() != FALSE ? 0 : 3;
-    firstButton->QueueSetContent(1, 0x79, unlistedMarker);
-    secondButton->QueueSetContent(3, 0xd9, 0);
+    unlistedMarker = mScene->AreAllUnlistedSlotsDone() != FALSE ? RANGER_NET_MARKER_NONE : RANGER_NET_MARKER_PENDING;
+    firstButton->QueueSetContent(1, RANGER_NET_ACTION_OPEN_UNLISTED_SLOTS, unlistedMarker);
+    secondButton->QueueSetContent(3, RANGER_NET_ACTION_NONE, RANGER_NET_MARKER_NONE);
     secondButton->QueuePlace(4);
     secondButton->QueueAnim3();
     secondButton->QueueMove(8, 0xa);
     secondButton->QueueWait();
-    listedMarker = mScene->AreAllListedSlotsDone() != FALSE ? 0 : 3;
-    thirdButton->QueueSetContent(8, 0x75, listedMarker);
+    listedMarker = mScene->AreAllListedSlotsDone() != FALSE ? RANGER_NET_MARKER_NONE : RANGER_NET_MARKER_PENDING;
+    thirdButton->QueueSetContent(8, RANGER_NET_ACTION_OPEN_LISTED_SLOTS, listedMarker);
     if (mScene->HasAnyListedSlotData() != FALSE) {
         thirdButton->QueuePlace(1);
         thirdButton->QueueMove(9, 0xa);
     }
     thirdButton->QueueWait();
-    fourthButton->QueueSetContent(1, 0xda, 0);
+    fourthButton->QueueSetContent(1, (RANGER_NET_ACTION_NONE + 1), RANGER_NET_MARKER_NONE);
     fourthButton->QueueWait();
-    fourthButton->QueueAction(0);
+    fourthButton->QueueAction(RANGER_NET_ACTION_ENABLE_INPUT);
 }
 
 void RangerNetButtonGroup::PickUnlistedSlot(s32 pickedAction) {
@@ -1323,11 +1328,11 @@ void RangerNetButtonGroup::PickUnlistedSlot(s32 pickedAction) {
     hasFirstSlotData = mScene->HasSlotData(3);
     hasSecondSlotData = mScene->HasSlotData(4);
     hasThirdSlotData = mScene->HasSlotData(5);
-    headingButton = GetButtonByAction(0xdb);
+    headingButton = GetButtonByAction((RANGER_NET_ACTION_NONE + 2));
     pickedButton = GetButtonByAction(pickedAction);
     headingButton->QueueMove(0, 0xa);
     headingButton->QueueWait();
-    headingButton->QueueAction(0);
+    headingButton->QueueAction(RANGER_NET_ACTION_ENABLE_INPUT);
     pickedButton->QueueAnim2();
     pickedButton->QueueDelay(0xa);
     pickedButton->QueueMove(0xc, 0xa);
@@ -1337,11 +1342,11 @@ void RangerNetButtonGroup::PickUnlistedSlot(s32 pickedAction) {
     for (i = 0; i < 4; i++) {
         if (button != headingButton && button != pickedButton) {
             button->QueueNormalAnim();
-            if (button->GetAction() == 0x7e) {
+            if (button->GetAction() == RANGER_NET_ACTION_PICK_SLOT + 3) {
                 exitPosition = 5;
                 hasData = hasFirstSlotData;
-            } else if (button->GetAction() == 0x7f) {
-                exitPosition = pickedAction == 0x7e ? 6 : hasFirstSlotData != FALSE ? 2 : 5;
+            } else if (button->GetAction() == RANGER_NET_ACTION_PICK_SLOT + 4) {
+                exitPosition = pickedAction == RANGER_NET_ACTION_PICK_SLOT + 3 ? 6 : hasFirstSlotData != FALSE ? 2 : 5;
                 hasData = hasSecondSlotData;
             } else {
                 exitPosition = hasFirstSlotData != FALSE    ? hasSecondSlotData != FALSE ? 3 : 6
@@ -1372,14 +1377,14 @@ void RangerNetButtonGroup::ReturnToUnlistedSlotPage(s32 promptAction) {
     mScene->HasSlotData(3);
     mScene->HasSlotData(4);
     mScene->HasSlotData(5);
-    firstButton = GetButtonByAction(0xdb);
-    secondButton = GetButtonByAction(0x7e);
-    thirdButton = GetButtonByAction(0x7f);
-    fourthButton = GetButtonByAction(0x80);
+    firstButton = GetButtonByAction((RANGER_NET_ACTION_NONE + 2));
+    secondButton = GetButtonByAction(RANGER_NET_ACTION_PICK_SLOT + 3);
+    thirdButton = GetButtonByAction(RANGER_NET_ACTION_PICK_SLOT + 4);
+    fourthButton = GetButtonByAction(RANGER_NET_ACTION_PICK_SLOT + 5);
     firstButton->QueuePlace(4);
     firstButton->QueueMove(8, 0xa);
     firstButton->QueueWait();
-    firstButton->QueueAction(0);
+    firstButton->QueueAction(RANGER_NET_ACTION_ENABLE_INPUT);
     rowButtons.mFirstButton[0] = secondButton;
     delay = 0;
     rowButtons.mSecondButton = thirdButton;
@@ -1411,10 +1416,10 @@ void RangerNetButtonGroup::LeaveTopMenuForResults() {
     s32 exitPosition;
 
     hasSlotData = mScene->HasAnySlotData();
-    firstButton = GetButtonByAction(4);
-    secondButton = GetButtonByAction(5);
-    thirdButton = GetButtonByAction(6);
-    fourthButton = GetButtonByAction(7);
+    firstButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_DOWNLOAD_MENU);
+    secondButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_SLOT_MENU);
+    thirdButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_RESULT_MENU);
+    fourthButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_MAIN_LOOP);
     firstButton->QueueNormalAnim();
     firstButton->QueueMove(0, 0xa);
     firstButton->QueueWait();
@@ -1451,12 +1456,12 @@ void RangerNetButtonGroup::ShowResultPage(s32 *kinds, BOOL isFromMenu) {
     struct RangerNetRowButtons rowButtons;
 
     if (isFromMenu != FALSE) {
-        headingButton = GetButtonByAction(6);
-        rowButtons.mFirstButton[0] = GetButtonByAction(4);
-        rowButtons.mSecondButton = GetButtonByAction(5);
-        rowButtons.mThirdButton = GetButtonByAction(7);
+        headingButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_RESULT_MENU);
+        rowButtons.mFirstButton[0] = GetButtonByAction(RANGER_NET_ACTION_OPEN_DOWNLOAD_MENU);
+        rowButtons.mSecondButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_SLOT_MENU);
+        rowButtons.mThirdButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_MAIN_LOOP);
     } else {
-        headingButton = GetButtonByAction(0xd9);
+        headingButton = GetButtonByAction(RANGER_NET_ACTION_NONE);
         count = 0;
         i = 0;
         button = mButtons;
@@ -1468,9 +1473,9 @@ void RangerNetButtonGroup::ShowResultPage(s32 *kinds, BOOL isFromMenu) {
             }
         }
     }
-    headingButton->QueueSetContent(1, 0xd9, 0);
+    headingButton->QueueSetContent(1, RANGER_NET_ACTION_NONE, RANGER_NET_MARKER_NONE);
     headingButton->QueueWait();
-    headingButton->QueueAction(0xa1);
+    headingButton->QueueAction(RANGER_NET_ACTION_RESULT_PAGE_SHOWN);
     delay = 0;
     rowPosition = 9;
     isNoneSelected = TRUE;
@@ -1479,8 +1484,8 @@ void RangerNetButtonGroup::ShowResultPage(s32 *kinds, BOOL isFromMenu) {
         rowButton = rowButtons.mFirstButton[row];
         rowButton->QueuePlace(0xd);
         if (kind != RANGER_NET_RESULT_KIND_NONE) {
-            marker = mScene->HasUnsentResult(kind) != FALSE ? 3 : 0;
-            rowButton->QueueSetContent(kind + 0xa, kind + 0xa3, marker);
+            marker = mScene->HasUnsentResult(kind) != FALSE ? RANGER_NET_MARKER_PENDING : RANGER_NET_MARKER_NONE;
+            rowButton->QueueSetContent(kind + 0xa, kind + RANGER_NET_ACTION_PICK_RESULT, marker);
             rowButton->QueueDelay(delay);
             rowButton->QueueMove(rowPosition, 0xa);
             rowButton->QueueWait();
@@ -1491,7 +1496,7 @@ void RangerNetButtonGroup::ShowResultPage(s32 *kinds, BOOL isFromMenu) {
             rowPosition++;
             delay += 5;
         } else {
-            rowButton->QueueSetContent(1, row + 0xda, 0);
+            rowButton->QueueSetContent(1, row + RANGER_NET_ACTION_NONE + 1, RANGER_NET_MARKER_NONE);
             rowButton->QueueWait();
         }
     }
@@ -1532,7 +1537,7 @@ void RangerNetButtonGroup::ReturnToTopMenuFromResults() {
     struct RangerNetRowButtons rowButtons;
 
     hasSlotData = mScene->HasAnySlotData();
-    headingButton = GetButtonByAction(0xd9);
+    headingButton = GetButtonByAction(RANGER_NET_ACTION_NONE);
     count = 0;
     button = &mButtons[0];
     for (i = 0; i < 4; i++, button++) {
@@ -1553,7 +1558,7 @@ void RangerNetButtonGroup::ReturnToTopMenuFromResults() {
     for (row = 0; row < 3; row++) {
         rowButton = rowButtons.mFirstButton[row];
         action = rowButton->GetAction();
-        if (action >= 0xa3 && action <= 0xa6) {
+        if (action >= RANGER_NET_ACTION_PICK_RESULT && action <= RANGER_NET_ACTION_PICK_RESULT + 3) {
             rowButton->QueueNormalAnim();
             rowButton->QueueMove(exitPosition, 0xa);
             if (exitPosition == 1) {
@@ -1568,13 +1573,13 @@ void RangerNetButtonGroup::ReturnToTopMenuFromResults() {
     thirdButton = rowButtons.mThirdButton;
     rowButtons.mFirstButton[0]->QueueNormalAnim();
     rowButtons.mFirstButton[0]->QueuePlace(4);
-    rowButtons.mFirstButton[0]->QueueSetContent(2, 4, 0);
+    rowButtons.mFirstButton[0]->QueueSetContent(2, RANGER_NET_ACTION_OPEN_DOWNLOAD_MENU, RANGER_NET_MARKER_NONE);
     rowButtons.mFirstButton[0]->QueueMove(8, 0xa);
     rowButtons.mFirstButton[0]->QueueWait();
     secondButton->QueueNormalAnim();
     secondButton->QueuePlace(1);
-    slotMarker = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
-    secondButton->QueueSetContent(3, 5, slotMarker);
+    slotMarker = mScene->AreAllSlotsDone() != FALSE ? RANGER_NET_MARKER_NONE : RANGER_NET_MARKER_PENDING;
+    secondButton->QueueSetContent(3, RANGER_NET_ACTION_OPEN_SLOT_MENU, slotMarker);
     if (hasSlotData == FALSE) {
         startPosition = 2;
         rowPosition = 0xa;
@@ -1584,17 +1589,17 @@ void RangerNetButtonGroup::ReturnToTopMenuFromResults() {
         rowPosition = 0xb;
     }
     secondButton->QueueWait();
-    resultMarker = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
-    headingButton->QueueSetContent(1, 6, resultMarker);
+    resultMarker = mScene->HasAnyUnsentResult() != FALSE ? RANGER_NET_MARKER_PENDING : RANGER_NET_MARKER_NONE;
+    headingButton->QueueSetContent(1, RANGER_NET_ACTION_OPEN_RESULT_MENU, resultMarker);
     headingButton->QueueDelay(0xa);
     headingButton->QueueSelectedAnim();
     headingButton->QueueWait();
     thirdButton->QueueNormalAnim();
     thirdButton->QueuePlace(startPosition);
-    thirdButton->QueueSetContent(5, 7, 2);
+    thirdButton->QueueSetContent(5, RANGER_NET_ACTION_OPEN_MAIN_LOOP, RANGER_NET_MARKER_WIFI);
     thirdButton->QueueMove(rowPosition, 0xa);
     thirdButton->QueueWait();
-    thirdButton->QueueAction(0);
+    thirdButton->QueueAction(RANGER_NET_ACTION_ENABLE_INPUT);
 }
 
 void RangerNetButtonGroup::HideResultPage(s32 pickedAction, BOOL hidesHeading) {
@@ -1608,16 +1613,16 @@ void RangerNetButtonGroup::HideResultPage(s32 pickedAction, BOOL hidesHeading) {
     s32 sideOffset;
 
     pickedButton = NULL;
-    if (pickedAction != 0xd9) {
+    if (pickedAction != RANGER_NET_ACTION_NONE) {
         pickedButton = GetButtonByAction(pickedAction);
     }
-    headingButton = GetButtonByAction(0xd9);
+    headingButton = GetButtonByAction(RANGER_NET_ACTION_NONE);
     if (hidesHeading != FALSE) {
         headingButton->QueueMove(0, 0xa);
     }
     headingButton->QueueWait();
-    if (pickedAction != 0xd9) {
-        headingButton->QueueAction(0);
+    if (pickedAction != RANGER_NET_ACTION_NONE) {
+        headingButton->QueueAction(RANGER_NET_ACTION_ENABLE_INPUT);
     }
     if (pickedButton) {
         pickedButton->QueueAnim2();
@@ -1633,7 +1638,7 @@ void RangerNetButtonGroup::HideResultPage(s32 pickedAction, BOOL hidesHeading) {
         if (button != headingButton && button != pickedButton) {
             button->QueueNormalAnim();
             action = button->GetAction();
-            if (action >= 0xa3 && action <= 0xa6) {
+            if (action >= RANGER_NET_ACTION_PICK_RESULT && action <= RANGER_NET_ACTION_PICK_RESULT + 3) {
                 positionIndex = button->GetPositionIndex();
                 sideOffset = usesLeftSide != FALSE ? 0 : 4;
                 usesLeftSide = usesLeftSide == FALSE;
@@ -1658,7 +1663,7 @@ void RangerNetButtonGroup::ReturnToResultPage(s32 promptAction, s32 *kinds) {
     RangerNetButton *rowButton;
     RangerNetButton *rowButtons[3];
 
-    headingButton = GetButtonByAction(0xd9);
+    headingButton = GetButtonByAction(RANGER_NET_ACTION_NONE);
     count = 0;
     i = 0;
     button = &mButtons[0];
@@ -1673,7 +1678,7 @@ void RangerNetButtonGroup::ReturnToResultPage(s32 promptAction, s32 *kinds) {
     headingButton->QueuePlace(4);
     headingButton->QueueMove(8, 0xa);
     headingButton->QueueWait();
-    headingButton->QueueAction(0xa1);
+    headingButton->QueueAction(RANGER_NET_ACTION_RESULT_PAGE_SHOWN);
     delay = 0;
     rowPosition = 9;
     for (row = 0; row < 3; row++) {
@@ -1682,17 +1687,19 @@ void RangerNetButtonGroup::ReturnToResultPage(s32 promptAction, s32 *kinds) {
         rowButton->QueuePlace(0xd);
         rowButton->QueueNormalAnim();
         if (kind != RANGER_NET_RESULT_KIND_NONE) {
-            rowButton->QueueSetContent(kind + 0xa, kind + 0xa3, (mScene->HasUnsentResult(kind) != FALSE ? 3 : 0));
+            rowButton->QueueSetContent(
+                kind + 0xa, kind + RANGER_NET_ACTION_PICK_RESULT,
+                (mScene->HasUnsentResult(kind) != FALSE ? RANGER_NET_MARKER_PENDING : RANGER_NET_MARKER_NONE));
             rowButton->QueueDelay(delay);
             rowButton->QueueMove(rowPosition, 0xa);
             rowButton->QueueWait();
-            if (kind == (promptAction - 0xab)) {
+            if (kind == (promptAction - RANGER_NET_ACTION_LEAVE_SEND_GUIDE)) {
                 rowButton->QueueSelectedAnim();
             }
             rowPosition++;
             delay += 5;
         } else {
-            rowButton->QueueSetContent(1, row + 0xda, 0);
+            rowButton->QueueSetContent(1, row + RANGER_NET_ACTION_NONE + 1, RANGER_NET_MARKER_NONE);
             rowButton->QueueWait();
         }
     }
@@ -1709,10 +1716,10 @@ void RangerNetButtonGroup::LeaveTopMenuForMainLoop() {
 
     hasSlotData = mScene->HasAnySlotData();
     hasResult = mScene->HasAnyResult();
-    firstButton = GetButtonByAction(4);
-    secondButton = GetButtonByAction(5);
-    thirdButton = GetButtonByAction(6);
-    fourthButton = GetButtonByAction(7);
+    firstButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_DOWNLOAD_MENU);
+    secondButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_SLOT_MENU);
+    thirdButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_RESULT_MENU);
+    fourthButton = GetButtonByAction(RANGER_NET_ACTION_OPEN_MAIN_LOOP);
     firstButton->QueueNormalAnim();
     firstButton->QueueMove(0, 0xa);
     firstButton->QueueWait();
@@ -1732,7 +1739,7 @@ void RangerNetButtonGroup::LeaveTopMenuForMainLoop() {
     fourthButton->QueueWait();
     fourthButton->QueueDelay(0x1e);
     fourthButton->QueueMove(0xc, 0xa);
-    fourthButton->QueueAction(0xd5);
+    fourthButton->QueueAction(RANGER_NET_ACTION_FADE_TO_MAIN_LOOP);
 }
 
 void RangerNetButtonGroup::Hide() {
@@ -1754,7 +1761,7 @@ RangerNetConfirmButton::RangerNetConfirmButton() {
     mScene = NULL;
     mMenuManager = NULL;
     mMessageFiles = NULL;
-    mAction = 0xd9;
+    mAction = RANGER_NET_ACTION_NONE;
 }
 
 RangerNetConfirmButton::~RangerNetConfirmButton() {}

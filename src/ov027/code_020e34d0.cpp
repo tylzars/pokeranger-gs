@@ -121,7 +121,7 @@ BOOL RangerNetPageButtons::OnButtonPressed(s32 buttonId) {
 RangerNetBackButton::RangerNetBackButton() {
     mScene = NULL;
     mMenuManager = NULL;
-    mAction = 0xd9;
+    mAction = RANGER_NET_ACTION_NONE;
     mShownButton = RANGER_NET_SHOW_NONE;
 }
 
@@ -153,7 +153,7 @@ void RangerNetBackButton::Show(s32 shownButton, s32 action) {
 }
 
 void RangerNetBackButton::Hide() {
-    Show(RANGER_NET_SHOW_NONE, 0xd9);
+    Show(RANGER_NET_SHOW_NONE, RANGER_NET_ACTION_NONE);
 }
 
 void RangerNetBackButton::SetNormalAnim() {
@@ -198,8 +198,8 @@ BOOL RangerNetBackButton::IsShown() {
 
 RangerNetButton::RangerNetButton()
     : mScene(NULL), mMenuManager(NULL), mMessageFiles(NULL), mButtonId(0), mLabelId(0), mFirstMarkerId(0),
-      mSecondMarkerId(0), mThirdMarkerId(0), mAction(0xd9), mCommands(0), mCommand(RANGER_NET_COMMAND_NONE),
-      mDelayTimer(0), mArg0(0), mArg1(0), mArg2(0), mIsWaiting(FALSE) {}
+      mSecondMarkerId(0), mThirdMarkerId(0), mAction(RANGER_NET_ACTION_NONE), mCommands(0),
+      mCommand(RANGER_NET_COMMAND_NONE), mDelayTimer(0), mArg0(0), mArg1(0), mArg2(0), mIsWaiting(FALSE) {}
 
 RangerNetButton::~RangerNetButton() {
     mCommands.ReleaseTwin();
@@ -216,7 +216,7 @@ void RangerNetButton::Init(CRangerNetScene *scene, MenuManager *menuManager, Mes
     mFirstMarkerId = buttonId + 0xa;
     mSecondMarkerId = buttonId + 0xe;
     mThirdMarkerId = buttonId + 0x12;
-    mAction = buttonId + 0xd9;
+    mAction = buttonId + RANGER_NET_ACTION_NONE;
     columnOffset = buttonId % 2 == 0 ? 0 : 4;
     MoveLabel(buttonId + columnOffset, 1);
     MoveButton(buttonId + columnOffset, 1);
@@ -452,8 +452,8 @@ void RangerNetButton::Hide() {
 }
 
 // non-matching: regs
-void RangerNetButton::QueueCommand(s32 a1, s32 a2, struct RangerNetCommandArgs a3) {
-    mCommands.PushBackCommand(RangerNetCommand(a1, a2, a3), Unkov027_020e40a4E());
+void RangerNetButton::QueueCommand(s32 command, s32 a2, struct RangerNetCommandArgs a3) {
+    mCommands.PushBackCommand(RangerNetCommand(command, a2, a3), Unkov027_020e40a4E());
 }
 
 void RangerNetButton::RunCommand() {

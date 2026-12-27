@@ -24,6 +24,12 @@ struct InetConnect;
 #define MISSION_DOWNLOAD_CANCELLED 6
 #define MISSION_DOWNLOAD_SAVE_ERROR 7
 #define MISSION_DOWNLOAD_ERROR 8
+#define MISSION_DOWNLOAD_SETTINGS_LOST 9
+// MissionDownload::mInetResult, what UpdateInetConnect returns
+#define RANGER_NET_INET_RESULT_OK 0
+#define RANGER_NET_INET_RESULT_SETTINGS_LOST 1
+#define RANGER_NET_INET_RESULT_FAILED 2
+#define RANGER_NET_INET_RESULT_PENDING 3
 // MissionDownload::mState
 #define MISSION_DOWNLOAD_STATE_IDLE 0
 #define MISSION_DOWNLOAD_STATE_START_CONNECT 1
@@ -73,6 +79,9 @@ struct InetConnect;
 #define RANGER_NET_INFO_TEXT 1
 #define RANGER_NET_INFO_PEER 2
 #define RANGER_NET_INFO_SLOT 3
+// CRangerNetScene::mSendKind and the other result kinds. Kind 0 goes over the wireless link, the others as send bins
+#define RANGER_NET_RESULT_KIND_LINK 0
+#define RANGER_NET_RESULT_KIND_VARIANT 3
 // a kind in the page lists of CRangerNetScene::ListResultsOnPage that shows no button
 #define RANGER_NET_RESULT_KIND_NONE 5
 class MissionDownload {

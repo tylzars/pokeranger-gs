@@ -48,7 +48,7 @@ MissionDownload::MissionDownload(CRangerNetScene *scene) {
     mCancelRequested = FALSE;
     mIsInputTimedOut = FALSE;
     mMissionIndex = -1;
-    mInetResult = 0;
+    mInetResult = RANGER_NET_INET_RESULT_OK;
     mErrorCode = 0;
     mIsReverseLookup = FALSE;
     mScene = scene;
@@ -78,16 +78,16 @@ s32 MissionDownload::Update() {
                 break;
             }
             mInetResult = UpdateInetConnect(mInet);
-            if (mInetResult == 3) {
+            if (mInetResult == RANGER_NET_INET_RESULT_PENDING) {
                 break;
             }
-            if (mInetResult == 1) {
-                gMissionDownloadResult = 9;
+            if (mInetResult == RANGER_NET_INET_RESULT_SETTINGS_LOST) {
+                gMissionDownloadResult = MISSION_DOWNLOAD_SETTINGS_LOST;
                 mState = MISSION_DOWNLOAD_STATE_END_CONNECTION;
                 mTimer = 7200;
                 break;
             }
-            if (mInetResult == 2) {
+            if (mInetResult == RANGER_NET_INET_RESULT_FAILED) {
                 gMissionDownloadResult = MISSION_DOWNLOAD_ERROR;
                 mState = MISSION_DOWNLOAD_STATE_END_CONNECTION;
                 break;
@@ -112,8 +112,8 @@ s32 MissionDownload::Update() {
                     mState = MISSION_DOWNLOAD_STATE_SHOW_RESULT;
                     break;
                 case MISSION_DOWNLOAD_STALLED:
-                    mScene->RequestAction(0x33, FALSE);
-                    mScene->RequestAction(1, TRUE);
+                    mScene->RequestAction(RANGER_NET_ACTION_SHOW_STALLED, FALSE);
+                    mScene->RequestAction(RANGER_NET_ACTION_DISABLE_INPUT, TRUE);
                     mState = MISSION_DOWNLOAD_STATE_END_CONNECTION;
                     mTimer = 0;
                     break;
@@ -167,7 +167,7 @@ s32 MissionDownload::Update() {
                     if (mConnected == FALSE) {
                         mState = MISSION_DOWNLOAD_STATE_WAIT_MESSAGE;
                     } else {
-                        mScene->RequestAction(0x39, FALSE);
+                        mScene->RequestAction(RANGER_NET_ACTION_SHOW_DISCONNECTED, FALSE);
                         mTimer = 120;
                         mState = MISSION_DOWNLOAD_STATE_WAIT_MESSAGE;
                     }
@@ -177,7 +177,7 @@ s32 MissionDownload::Update() {
                     mState = MISSION_DOWNLOAD_STATE_SHOW_RESULT;
                     break;
                 case MISSION_DOWNLOAD_NO_INPUT:
-                    mScene->RequestAction(0x32, FALSE);
+                    mScene->RequestAction(RANGER_NET_ACTION_SHOW_TIMEOUT_CLOSED, FALSE);
                     mTimer = 120;
                     mState = MISSION_DOWNLOAD_STATE_WAIT_MESSAGE;
                     break;
@@ -194,22 +194,22 @@ s32 MissionDownload::Update() {
         case MISSION_DOWNLOAD_STATE_SHOW_RESULT:
             switch (gMissionDownloadResult) {
                 case MISSION_DOWNLOAD_NO_USABLE_FILES:
-                    mScene->RequestAction(0x48, FALSE);
+                    mScene->RequestAction(RANGER_NET_ACTION_SHOW_NO_FILES, FALSE);
                     break;
                 case MISSION_DOWNLOAD_ERROR:
-                case 9:
+                case MISSION_DOWNLOAD_SETTINGS_LOST:
                     ReadError();
-                    mScene->RequestAction(0x47, FALSE);
+                    mScene->RequestAction(RANGER_NET_ACTION_SHOW_INET_ERROR, FALSE);
                     break;
                 case MISSION_DOWNLOAD_STALLED:
                 case MISSION_DOWNLOAD_NO_INPUT:
-                    mScene->RequestAction(0x10, FALSE);
+                    mScene->RequestAction(RANGER_NET_ACTION_SHOW_INET_TIMED_OUT, FALSE);
                     return 1;
                 case MISSION_DOWNLOAD_SAVE_ERROR:
-                    mScene->RequestAction(0x49, FALSE);
+                    mScene->RequestAction(RANGER_NET_ACTION_SHOW_SAVE_FAILED, FALSE);
                     break;
                 case MISSION_DOWNLOAD_CANCELLED:
-                    mScene->RequestAction(0x20, FALSE);
+                    mScene->RequestAction(RANGER_NET_ACTION_SHOW_INET_CANCELLED, FALSE);
                     return 3;
                 default:
                     return 0;
@@ -223,7 +223,7 @@ s32 MissionDownload::Update() {
         case MISSION_DOWNLOAD_STATE_END_ERROR:
             mTimer = 0;
             switch (gMissionDownloadResult) {
-                case 9:
+                case MISSION_DOWNLOAD_SETTINGS_LOST:
                     mState = MISSION_DOWNLOAD_STATE_END_CONNECTION;
                     break;
                 default:
@@ -242,7 +242,7 @@ void MissionDownload::Init() {
     mCancelRequested = FALSE;
     mIsInputTimedOut = FALSE;
     mMissionIndex = -1;
-    mInetResult = 0;
+    mInetResult = RANGER_NET_INET_RESULT_OK;
     mErrorCode = 0;
     mIsReverseLookup = FALSE;
     mIsPaused = FALSE;
@@ -254,7 +254,7 @@ void MissionDownload::Start() {
     mCancelRequested = FALSE;
     mIsInputTimedOut = FALSE;
     mMissionIndex = -1;
-    mInetResult = 0;
+    mInetResult = RANGER_NET_INET_RESULT_OK;
     mErrorCode = 0;
     mIsReverseLookup = FALSE;
     mIsPaused = FALSE;
@@ -463,8 +463,8 @@ s32 MissionDownload::UpdateDownload() {
             }
         }
         case MISSION_DOWNLOAD_STEP_SETUP_LIST:
-            mScene->RequestAction(33, FALSE);
-            mScene->RequestAction(1, TRUE);
+            mScene->RequestAction(RANGER_NET_ACTION_OPEN_MISSION_LIST, FALSE);
+            mScene->RequestAction(RANGER_NET_ACTION_DISABLE_INPUT, TRUE);
             mReturnStep = MISSION_DOWNLOAD_STEP_SETUP_LIST;
             mStep = MISSION_DOWNLOAD_STEP_SELECT;
             Pause();
@@ -516,7 +516,7 @@ s32 MissionDownload::UpdateDownload() {
             mStallFrames = 0;
             mPrevProgress = 0;
         case MISSION_DOWNLOAD_STEP_START_PROGRESS:
-            mScene->RequestAction(54, FALSE);
+            mScene->RequestAction(RANGER_NET_ACTION_SHOW_RECEIVING, FALSE);
             mStep = MISSION_DOWNLOAD_STEP_WAIT_FILE;
             mReturnStep = MISSION_DOWNLOAD_STEP_START_PROGRESS;
         case MISSION_DOWNLOAD_STEP_WAIT_FILE:
@@ -545,8 +545,8 @@ s32 MissionDownload::UpdateDownload() {
                 }
                 break;
             }
-            mScene->RequestAction(56, FALSE);
-            mScene->RequestAction(1, TRUE);
+            mScene->RequestAction(RANGER_NET_ACTION_SHOW_RECEIVED, FALSE);
+            mScene->RequestAction(RANGER_NET_ACTION_DISABLE_INPUT, TRUE);
             mStep = MISSION_DOWNLOAD_STEP_RECEIVED_WAIT;
             mTimer = 120;
             break;
@@ -581,7 +581,7 @@ s32 MissionDownload::UpdateDownload() {
                 mTimer--;
                 break;
             }
-            mScene->RequestAction(57, FALSE);
+            mScene->RequestAction(RANGER_NET_ACTION_SHOW_DISCONNECTED, FALSE);
             mStep = MISSION_DOWNLOAD_STEP_WAIT_BEFORE_SAVE;
             mTimer = 120;
             break;
@@ -590,7 +590,7 @@ s32 MissionDownload::UpdateDownload() {
         case MISSION_DOWNLOAD_STEP_WAIT_BEFORE_SAVE:
             mTimer--;
             if (mTimer <= 0) {
-                mScene->RequestAction(55, FALSE);
+                mScene->RequestAction(RANGER_NET_ACTION_SHOW_SAVING, FALSE);
                 mStep = MISSION_DOWNLOAD_STEP_FIND_SLOT;
                 mSaveSlot = 0;
             }
@@ -626,12 +626,12 @@ s32 MissionDownload::UpdateDownload() {
         case MISSION_DOWNLOAD_STEP_SAVED_WAIT:
             mTimer++;
             if (mTimer >= 180) {
-                mScene->RequestAction(mMissionIndex + 58, FALSE);
+                mScene->RequestAction(mMissionIndex + RANGER_NET_ACTION_MISSION_SAVED, FALSE);
                 mStep = MISSION_DOWNLOAD_STEP_FINISH;
             }
             break;
         case MISSION_DOWNLOAD_STEP_FINISH:
-            mScene->RequestAction(70, FALSE);
+            mScene->RequestAction(RANGER_NET_ACTION_SHOW_MISSION_SAVED, FALSE);
             return MISSION_DOWNLOAD_DONE;
         case 22:
             if (IsDownloadRequestDone() != FALSE) {
