@@ -42,8 +42,6 @@ BOOL DWCi_AC_CheckNintendoUsbAP(const u8 *ssid) {
     return 0;
 }
 
-s32 MakeUsbWepKey();
-
 void DWCi_AC_GetNintendoUSBWepKey(const u8 *input, u8 *output) {
     MakeUsbWepKey(input + 0xc, output);
 }

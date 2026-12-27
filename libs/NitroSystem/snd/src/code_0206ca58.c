@@ -150,8 +150,6 @@ void NNS_SndPlayerSetChannelPriority(NNSSndSeqPlayer **handle, s32 priority) {
     SND_SetPlayerChannelPriority((*handle)->mPlayerNo, priority);
 }
 
-s32 SND_SetTrackVolume();
-
 void NNS_SndPlayerSetTrackVolume(NNSSndSeqPlayer **a0, s32 a1, s32 a2) {
     if (!IsSeqHandleValid(a0)) {
         return;

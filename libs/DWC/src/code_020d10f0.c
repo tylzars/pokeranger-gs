@@ -4,11 +4,7 @@
 #include "code_02079d64.h"
 #include "code_020d11a0.h"
 #include "code_020d0d4c.h"
-
-s32 ReceiveShareData();
-s32 GetShareBufferSize();
-s32 GetShareBuffer();
-s32 ReceiveShareReply();
+#include "code_020d1f44.h"
 
 const struct CommandHandler gShareCommands[2] = {{ReceiveShareData, GetShareBufferSize, GetShareBuffer},
                                                  {ReceiveShareReply, GetZeroCommandSize, 0}};

@@ -311,8 +311,6 @@ BOOL is_multicast(u32 address) {
     return FALSE;
 }
 
-s32 is_broadcast();
-
 s32 ip_isme(s32 address) {
     return CPSMyIp == 0 || address == CPSMyIp || address == 0x7f000001 || is_broadcast(address) != 0 ||
            is_multicast(address) != 0;
@@ -332,8 +330,6 @@ BOOL maccmp(const u16 *first, const u16 *second) {
 u8 gIpv4LlcSnapHeader[12] = {0xaa, 0xaa, 0x03, 0, 0, 0, 8, 0};
 
 s32 ip_islocal(s32 a0);
-
-s32 SendDcfDataParts();
 
 u8 gMacBroadcast[8] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0};
 
@@ -450,7 +446,6 @@ void throw_packet(void) {
 }
 
 extern u8 gMacBroadcast[];
-s32 is_broadcast();
 
 u8 *inq_arpcache(u32 address) {
     u32 interruptState;
@@ -1708,8 +1703,6 @@ void CPS_SocDatagramMode(void) {
     socket->mReceiveBufferLength = 0;
 }
 
-s32 CPS_SocGetEport();
-
 void CPS_SocBind(int ownPort, u16 remotePort, int remoteAddress) {
     CPSSoc *socket;
     s32 remoteIp;
@@ -1770,8 +1763,6 @@ void CPS_SetUdpCallback(ConnectionReceiveFn callback) {
         socket->mUdpreadCallback = callback;
     }
 }
-
-s32 get_seqno();
 
 s32 CPSi_TcpConnectRaw(CPSSoc *socket) {
     u32 attempt;
@@ -1844,7 +1835,6 @@ void CPS_TcpShutdown(void) {
     CPSi_TcpShutdownRaw(socket);
 }
 
-s32 ResetHttpsState();
 void yield_thread(void);
 
 void CPS_TcpClose(void) {
@@ -2400,8 +2390,6 @@ u8 *pad_mem(u8 pattern, u32 minimum, u8 *position, u32 currentLength) {
     return position;
 }
 
-u8 *dhcp_setcommon();
-
 s32 dhcp_send_discover(void) {
     void *v2;
     u8 *v1;
@@ -2580,9 +2568,6 @@ BOOL dhcp_discover_server(void) {
     return FALSE;
 }
 
-s32 dhcp_analyze_response();
-s32 dhcp_send_request();
-
 s32 dhcp_request_server(u32 *sleep, s32 mode) {
     u32 v4;
     s32 v3;
@@ -2627,8 +2612,6 @@ s32 dhcp_request_server(u32 *sleep, s32 mode) {
     }
     return 0;
 }
-
-u8 *dhcp_setcommon();
 
 void dhcp_release_server(void) {
     void *v1;

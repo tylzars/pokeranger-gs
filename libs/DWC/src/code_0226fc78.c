@@ -38,17 +38,6 @@ s32 _Z16InitRc4ByteStateP12Rc4ByteStatePhj();
 
 extern struct UsbApSearchGlobals gUsbApSearchGlobals;
 
-void UsbApInitCallback();
-s32 StartUsbApScan();
-void UsbApScanResultCallback();
-s64 _ll_udiv();
-void UsbApScanStopCallback();
-s32 IsPrintablePostalCode();
-void UsbApEndCallback();
-void UsbApErrorEndCallback();
-
-s32 DWC_Free();
-
 void DWC_Auth_SetCustomNas(char *nasAddress) {
     gAuthHttpParam.mUrl = nasAddress;
 }

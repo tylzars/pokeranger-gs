@@ -1,27 +1,15 @@
 #include "types.h"
 #include "ov027/code_020d0e0c.h"
 #include "code_020d1004.h"
+#include "code_020d11a0.h"
+#include "code_020d2a3c.h"
+#include "ov027/code_020d26dc.h"
+#include "code_020d4d18.h"
+#include "ov027/code_020d4b68.h"
+#include "code_020d5344.h"
+#include "code_020d5524.h"
+#include "code_020d56fc.h"
 
-s32 SetTransferError();
-
-s32 GetPlayerRecordSize();
-s32 ReceiveUnusedFlag();
-s32 ReceivePlayerRecordForAid();
-s32 ReceivePlayerRecord();
-s32 ReceiveJoinRequest();
-s32 ReceiveJoinReply();
-s32 GetJoinMessageSize();
-s32 ReceiveRelayRequest();
-s32 ReceiveRelayOrder();
-s32 ReceiveRelayReply();
-s32 ReceiveEndRequest();
-s32 ReceiveSyncRequest();
-s32 ReceiveAidSyncValue();
-s32 ReceiveSyncedValue();
-s32 ReceiveSyncBytePair();
-s32 GetSyncBytePairSize();
-s32 ReceiveSyncPlayerData();
-s32 GetSyncPlayerDataSize();
 s32 GetZeroCommandSize(void);
 s32 GetOneByteCommandSize(void);
 s32 GetTwoByteCommandSize(void);
@@ -39,9 +27,9 @@ const struct CommandHandler gSystemCommands[21] = {{0, GetZeroCommandSize, 0},
                                                    {ReceiveRelayRequest, GetOneByteCommandSize, 0},
                                                    {ReceiveRelayOrder, GetOneByteCommandSize, 0},
                                                    {ReceiveRelayReply, GetOneByteCommandSize, 0},
-                                                   {(s32(*)()) ReceiveCommandTableClearRequest, GetZeroCommandSize, 0},
-                                                   {(s32(*)()) ReceiveCommandTableClearOrder, GetZeroCommandSize, 0},
-                                                   {(s32(*)()) ReceiveCommandTableClearReply, GetZeroCommandSize, 0},
+                                                   {ReceiveCommandTableClearRequest, GetZeroCommandSize, 0},
+                                                   {ReceiveCommandTableClearOrder, GetZeroCommandSize, 0},
+                                                   {ReceiveCommandTableClearReply, GetZeroCommandSize, 0},
                                                    {ReceiveSyncRequest, GetOneByteCommandSize, 0},
                                                    {ReceiveSyncedValue, GetOneByteCommandSize, 0},
                                                    {ReceiveAidSyncValue, GetTwoByteCommandSize, 0},
@@ -49,7 +37,7 @@ const struct CommandHandler gSystemCommands[21] = {{0, GetZeroCommandSize, 0},
                                                    {ReceiveSyncPlayerData, GetSyncPlayerDataSize, 0}};
 
 void RunCommandHandler(s32 aid, s32 command, s32 size, void *data) {
-    s32 (*v1)();
+    void (*v1)();
     struct CommandDispatcher *v2;
     struct CommandDispatcher *v3;
 
@@ -107,7 +95,7 @@ s32 HasCommandBuffer(s32 command) {
     return gCommandTable->mTable[command - 0x16].mGetBuffer != 0;
 }
 
-s32 GetCommandBuffer(s32 command, s32 aid, s32 size) {
+u8 *GetCommandBuffer(s32 command, s32 aid, s32 size) {
     struct CommandDispatcher *v1;
 
     if (command < 0x16) {

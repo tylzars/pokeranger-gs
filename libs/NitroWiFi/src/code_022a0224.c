@@ -128,8 +128,6 @@ struct Unkov004_022a0394D {
     /* 0c */ s32 mHttpsState;
 };
 
-s32 CPS_SetSsl();
-
 s32 RunSetSocketSslCommand(struct Unkov004_022a0394 *packet) {
     struct Unkov004_022a0394B *v1;
     struct Unkov004_022a0394C *v2;

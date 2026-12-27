@@ -77,10 +77,7 @@ s32 CalcUsbApLinkLevel(s32 a0) {
 typedef s32 (*FN)();
 extern const u8 gUsbApKeyBytes[];
 extern u8 gUsbApScanWork[];
-s32 DC_InvalidateRange();
-s32 MI_CpuCopy8();
 s32 _Z16InitRc4ByteStateP12Rc4ByteStatePhj();
-s32 MI_CpuFill8();
 
 static inline BOOL UsbApScanCallback_inline(WMBssDesc *entry) {
     volatile struct UsbApScanWork *work = *(struct UsbApScanWork *volatile *) gUsbApScanWork;
@@ -269,14 +266,11 @@ s32 InitUsbApSearch(struct UsbApResult *a0, s32 a1) {
     return 1;
 }
 
-void UsbApInitCallback();
-s32 StartUsbApScan();
-void UsbApScanResultCallback();
-s64 _ll_udiv();
-void UsbApScanStopCallback();
-s32 IsPrintablePostalCode();
-void UsbApEndCallback();
-void UsbApErrorEndCallback();
+void UsbApInitCallback(void);
+void UsbApScanResultCallback(void);
+void UsbApScanStopCallback(void);
+void UsbApEndCallback(void);
+void UsbApErrorEndCallback(void);
 
 s32 UpdateUsbApSearch(void) {
     struct UsbApScanWork *v1;
@@ -384,8 +378,6 @@ void FinishUsbApScanWait(void) {
         gUsbApSearchGlobals.mState = 5;
     }
 }
-
-s32 DWC_Free();
 
 void ReleaseUsbApSearch(void) {
     struct UsbApScanWork *v1;

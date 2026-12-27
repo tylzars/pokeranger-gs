@@ -4,9 +4,6 @@
 #include "code_02085380.h"
 #include "cache_flush_and_invalidate.h"
 
-s32 OS_Terminate();
-s32 WM_StartScan();
-
 #pragma push
 #pragma optimization_level 2
 #pragma opt_common_subs off
@@ -132,8 +129,6 @@ void ReceiveBeaconScanReply(struct WirelessMessage *message) {
         gBeaconDownloadControl.mBeaconDownload->mEventCallback(4);
     }
 }
-
-s32 WM_EndScan();
 
 s32 StopBeaconScan(void) {
     s32 result;

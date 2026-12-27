@@ -12,8 +12,6 @@ s32 GetBackupPageSize(void) {
     return gAccessState.mCmd->mAddrWidth;
 }
 
-s32 CARDi_IdentifyBackupCore();
-
 s32 CARD_IdentifyBackup(s32 type) {
     s32 v5;
     CARDiCommon *v1;

@@ -16,9 +16,6 @@ s32 DWC_Free(s32 name, void *ptr, s32 size) {
     return ((s32(*)()) gMemFuncs.mFree)(name, v1, v1->mSize + 0x20);
 }
 
-s32 MI_CpuFill8();
-s32 SetSslLowThreadPriority();
-
 void DWC_InitInetEx(DWCInetControl *inetCntl, s32 dmaNo, s32 powerMode, s32 sslThreadPriority) {
     if (gInetGlobals.mInetControl) {
         return;

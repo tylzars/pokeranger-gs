@@ -36,8 +36,6 @@ void WriteCommandListThreeParams(struct CommandListWriter *a0, s32 a1, s32 a2, s
     a0->mNextWord[2] = a4;
 }
 
-s32 MI_Copy48B();
-
 void WriteCommandListMultMtx43(struct CommandListWriter *a0, s32 a1) {
     a0->mNeedsZeroParam = 0;
     *a0->mCurrent = 0x19;

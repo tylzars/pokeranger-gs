@@ -21,8 +21,6 @@ void WhSetParentParamCallback(struct WirelessMessage *message) {
     WhSetSysState(9);
 }
 
-s32 WM_StartParent();
-
 s32 WhStartParent(void) {
     WMStatus *v1;
     s32 v2;

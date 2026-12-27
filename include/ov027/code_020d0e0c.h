@@ -10,7 +10,7 @@ extern "C" {
 extern const struct CommandHandler gSystemCommands[21];
 extern const struct CommandHandler gShareCommands[2];
 
-s32 GetCommandBuffer(s32 command, s32 aid, s32 size);
+u8 *GetCommandBuffer(s32 command, s32 aid, s32 size);
 
 #ifdef __cplusplus
 }

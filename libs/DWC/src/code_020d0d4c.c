@@ -6,8 +6,6 @@ s32 GetBeaconGgid(void) {
     return 0x401190;
 }
 
-struct CommandDispatcher *AllocMemory();
-
 void CreateCommandTable(const struct CommandHandler *table, s32 tableCount, s32 context) {
     struct CommandDispatcher **v1;
     s32 v2;

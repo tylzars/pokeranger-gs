@@ -7,8 +7,6 @@ s32 GetSessionOpenDataCopySize(void) {
     return 0x20;
 }
 
-struct AidSyncWork *AllocMemory();
-
 void CreateSyncWork(s32 a0) {
     struct AidSyncWork *v1;
     s32 v2;

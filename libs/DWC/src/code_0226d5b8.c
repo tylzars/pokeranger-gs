@@ -9,8 +9,6 @@
 #include "wireless_connection_manager.h"
 #include "code_022a9fb4.h"
 
-void DWCi_AC_GetNintendoUSBWepKey();
-
 u32 FillApWepKey(struct ACWORK *work, u32 type, WCMWepDesc *wepKey) {
     DWCMemPage *userInfo;
 

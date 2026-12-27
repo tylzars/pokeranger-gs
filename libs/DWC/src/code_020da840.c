@@ -17,14 +17,11 @@
 #include "code_020da840.h"
 #include "ov027/code_020da640.h"
 #include "ov027/code_020d949c.h"
+#include "code_020da510.h"
 
 struct LinkBssDesc;
 struct LinkBssDesc *GetBeaconBuffer(void);
 
-s32 MakeScrambleSeed();
-u32 GetCRC16();
-s32 GetPacketHeaderSize();
-void *MI_CpuCopy8();
 void _Z13NopLinkPacketP10LinkPacket();
 s32 ScramblePacketWords(u32 a0, u32 a1, s32 *a2);
 
@@ -84,8 +81,6 @@ void NopLinkScanResult(void) {}
 void NopLinkParentEvent(void) {}
 
 ParentParameter *_Z22GetLinkParentParameterv();
-struct LinkParentWork *GetChildTable();
-s32 GetBeaconGameInfoSize();
 s32 _Z27LinkParentParameterCallbackP15WirelessMessage();
 void _Z12NopLinkErrori();
 
@@ -180,7 +175,6 @@ s32 RequestLinkEndScan(void) {
     return 0;
 }
 
-s32 GetConnectSsid();
 s32 _Z19ConnectLinkCallbackP15WirelessMessage();
 
 s32 RequestLinkConnect(void) {
@@ -207,11 +201,7 @@ s32 RequestLinkDisconnectChildren(s32 aidBitmap) {
 }
 
 s32 _Z16LinkPortCallbackP15WirelessMessage();
-s32 GetRecvBuffer();
-s32 GetRecvBufferSize();
-s32 GetSendBuffer();
 s32 _Z19StartLinkMPCallbackP15WirelessMessage();
-s32 GetSendBufferSize();
 
 s32 RequestLinkStartMP(void) {
     s32 v1;

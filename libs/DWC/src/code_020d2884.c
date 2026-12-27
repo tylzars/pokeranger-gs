@@ -6,8 +6,6 @@
 #include "code_020d0d4c.h"
 #include "code_020d2934.h"
 
-struct SessionControlWork *AllocMemory();
-
 u8 gDefaultSessionOpenData[32] = {0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0,
                                   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 

@@ -5,8 +5,6 @@
 #include "code_020d5344.h"
 #include "code_020d1f44.h"
 
-struct PlayerExchangeWork *AllocMemory();
-
 void CreateShareWork(s32 a0) {
     struct PlayerExchangeWork *v1;
 

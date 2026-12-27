@@ -53,9 +53,6 @@ s32 GetPrototypeSetBufferSize(struct PrototypeList *a0, s32 a1, s32 a2, s32 a3) 
     return CalcPrototypeSetBufferSize(b32, b28, b24);
 }
 
-s32 SetPrototypeSetArrays();
-s32 SetupPrototypePatterns();
-
 s32 InitPrototypePatternSet(struct PrototypePatternSet *a0, void *a1, struct PrototypeList *a2, s32 a3, s32 a4,
                             s32 unused) {
     s32 *v1;

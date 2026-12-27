@@ -3,8 +3,6 @@
 #include "code_02079d64.h"
 #include "code_020d261c.h"
 
-struct SendItem *AllocMemory();
-
 void InitCommandQueue(struct SendQueue *a0, s32 a1, struct RingBuffer *a2) {
     s32 v1;
     struct SendItem *v2;

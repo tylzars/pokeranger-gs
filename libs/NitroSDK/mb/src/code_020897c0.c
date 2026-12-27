@@ -87,7 +87,6 @@ void MBi_ClearSendStatus(void) {
 
 void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u8 attr);
 void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u8 attr);
-s32 MBi_ReadyBeaconSendStatus();
 
 void MB_SendGameInfoBeacon(u32 ggid, u16 tgid, u8 attr) {
     while (TRUE) {

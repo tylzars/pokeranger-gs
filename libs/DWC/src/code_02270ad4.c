@@ -15,11 +15,11 @@
 s32 FillAuthPostData(struct AuthPostData *a0, DWCWiFiInfo *a1) {
     s32 v5;
     u8 *v3;
-    char (*v4)[2];
+    char(*v4)[2];
     s32 v6;
     s32 v7;
     u8 *v8;
-    char (*v9)[2];
+    char(*v9)[2];
     s32 v10;
     u32 v11;
     void *v12;
@@ -47,7 +47,7 @@ s32 FillAuthPostData(struct AuthPostData *a0, DWCWiFiInfo *a1) {
     a0->mUnitcd[0] = 0x30;
     OS_GetMacAddress(sp16);
     v3 = sp16;
-    v4 = (char (*)[2]) a0->mMacadr;
+    v4 = (char(*)[2]) a0->mMacadr;
     v5 = 0;
     do {
         v6 = *v3;
@@ -66,8 +66,8 @@ s32 FillAuthPostData(struct AuthPostData *a0, DWCWiFiInfo *a1) {
     if (GetDateAndTime(&sp28, &sp1c) != 0) {
         return 0;
     }
-    OS_SNPrintf(a0->mDevtime, 0xd, (u8 *) "%02d%02d%02d%02d%02d%02d", sp28.year, sp28.month, sp28.day,
-                sp1c.mHour, sp1c.mMinute, sp1c.mSecond);
+    OS_SNPrintf(a0->mDevtime, 0xd, (u8 *) "%02d%02d%02d%02d%02d%02d", sp28.year, sp28.month, sp28.day, sp1c.mHour,
+                sp1c.mMinute, sp1c.mSecond);
     v7 = OS_DisableInterrupts();
     v8 = WCM_GetApMacAddress();
     DC_InvalidateRange(v8, 6);
@@ -75,7 +75,7 @@ s32 FillAuthPostData(struct AuthPostData *a0, DWCWiFiInfo *a1) {
         OS_RestoreInterrupts(v7);
         return 0;
     }
-    v9 = (char (*)[2]) a0->mBssid;
+    v9 = (char(*)[2]) a0->mBssid;
     v10 = 0;
     do {
         OS_SPrintf(*v9, (const char *) "%02x", v8[v10]);
@@ -98,11 +98,6 @@ s32 FillAuthPostData(struct AuthPostData *a0, DWCWiFiInfo *a1) {
     OS_RestoreInterrupts(v7);
     return 1;
 }
-
-s32 DWC_Http_Add_PostBase64Item();
-s32 strlen();
-s32 wcslen();
-s32 DWC_Http_Add_HeaderItem();
 
 s32 AddAuthPostItems(struct Http *http, struct AuthPostData *postData, s32 addsSsid) {
     u8 sp4[36];
@@ -147,7 +142,8 @@ s32 AddAuthPostItems(struct Http *http, struct AuthPostData *postData, s32 addsS
     if (DWC_Http_Add_PostBase64Item(http, (u8 *) "devname", postData->mDevname, wcslen(postData->mDevname) << 1) != 0) {
         return 0;
     }
-    if (addsSsid == 1 && DWC_Http_Add_PostBase64Item(http, (u8 *) "ssid", postData->mSsid, strlen(postData->mSsid)) != 0) {
+    if (addsSsid == 1 &&
+        DWC_Http_Add_PostBase64Item(http, (u8 *) "ssid", postData->mSsid, strlen(postData->mSsid)) != 0) {
         return 0;
     }
     OS_SNPrintf(sp4, 0x21, (u8 *) "Nitro WiFi SDK/%d.%d", 3, 1);

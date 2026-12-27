@@ -2,8 +2,6 @@
 #include "code_02081290.h"
 #include "code_02081844.h"
 
-s32 FX_Atan2Idx();
-
 s32 RecognizeStrokePattern(struct PrototypeEntry **a0, s32 *a1, s32 a2, void *a3, struct PatternData *a4,
                            struct PrototypePatternSet *a5, s32 a6, s32 unused) {
     struct PrototypeEntry *v8;

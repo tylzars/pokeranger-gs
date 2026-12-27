@@ -364,7 +364,7 @@ void OS_DestroyThread(OSThread *thread) {
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 
-void KillThreadWithPriority();
+void KillThreadWithPriority(OSThread *a0, void *a1, u32 a2);
 
 void KillThread(OSThread *a0, s32 a1) {
     KillThreadWithPriority(a0, a1, OS_GetThreadPriority(a0));

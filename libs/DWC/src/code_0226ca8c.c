@@ -6,8 +6,6 @@
 #include "code_0226cde0.h"
 #include "code_0226c980.h"
 
-s32 DWCi_AC_Free();
-
 void FreeDisused(void) {
     DWCi_AC_Free(8, gAutoConnectMemoryBlocks.mNetcheckParam, 0xc);
     DWCi_AC_Free(0x10, gAutoConnectMemoryBlocks.mWork, 0xd18);
@@ -38,8 +36,6 @@ s32 CheckDuplicate(void) {
     }
     return 1;
 }
-
-s32 DWCi_AC_GetMemPtr();
 
 void DWCi_AC_GetBeacon(WMBssDesc *bssdesc) {
     s32 type;

@@ -50,9 +50,6 @@ s32 UpdateInetConnect(struct InetConnect *work) {
 
 s32 _ZN5CHeap5AllocEii();
 s32 _ZN5CHeap4FreeEPv(void *heap, void *a1);
-void *AllocMemory();
-void FreeMemory();
-s32 RunMainLoop();
 
 void *AllocDwcMemory(s32 name, s32 size, s32 align) {
     OSIntrMode v1;
