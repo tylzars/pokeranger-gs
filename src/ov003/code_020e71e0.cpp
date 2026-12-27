@@ -106,8 +106,8 @@ s32 CCaptureCircle::func_ov003_020e7380(struct Unk020031ac *a1) {
     return (n & 1) != 0;
 }
 
-void func_ov003_020e7448(Unk0200cef8 *a0) {
-    data_020ab4a0.func_0200ce9c((CDrawable *) a0);
+void CCaptureCircle::func_ov003_020e7448() {
+    data_020ab4a0.func_0200ce9c(this);
 }
 
 s32 CCaptureCircle::func_v2(s32 a1, Unk020031ac *a2) {

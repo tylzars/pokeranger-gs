@@ -1244,7 +1244,7 @@ void CCapturePlayer::func_ov003_020df1a8() {
             v4 = mUnk_15a * 0x1f / 0xf;
             mUnk_1d4.mUnk_20 = mUnk_158 + 5;
             mUnk_1d4.mUnk_24 = v4;
-            func_ov003_020e7448((Unk0200cef8 *) &mUnk_1d4);
+            mUnk_1d4.func_ov003_020e7448();
         } else {
             v4 = mUnk_15a * 0xf / 0xf;
             mUnk_1d4.mUnk_20 = mUnk_158 + 5;

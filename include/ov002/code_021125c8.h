@@ -71,6 +71,7 @@ public:
     virtual void func_v10(struct Unk020031ac a1);
     void func_ov002_02113408();
     void func_ov002_02113460();
+    void func_ov002_02113020();
 
     /* 000c */ s32 mUnk_0c;
     /* 0010 */ s32 mUnk_10;

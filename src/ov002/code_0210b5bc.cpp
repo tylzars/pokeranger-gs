@@ -127,7 +127,7 @@ void CCommuPlayer::func_v3() {
     if (!mUnk_04_0) {
         return;
     }
-    func_ov002_02113020((struct Unk0200cef8 *) &mUnk_1248);
+    mUnk_1248.func_ov002_02113020();
 }
 
 void CCommuPlayer::func_ov002_0210b72c() {

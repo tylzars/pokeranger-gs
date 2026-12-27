@@ -515,7 +515,7 @@ _ZN11Unk0200b91c13func_0200baa8Ev kind:function(arm,size=0x34) addr:0x0200baa8
 _ZN11Unk0200b91c13func_0200badcEv kind:function(arm,size=0x1c) addr:0x0200badc
 _ZN11Unk0200b91c13func_0200baf8EP7UnkU8x4ii kind:function(arm,size=0x48) addr:0x0200baf8
 _ZN11Unk0200b91c13func_0200bb40Ev kind:function(arm,size=0x10) addr:0x0200bb40
-__arraydtor$5538 kind:function(arm,size=0x28) addr:0x0200bb50
+__arraydtor$5537 kind:function(arm,size=0x28) addr:0x0200bb50
 _ZN12CTextureBase13func_0200bb78EP19NNSG2dCharacterDatai kind:function(arm,size=0x44) addr:0x0200bb78
 _Z13func_0200bbbcP8CTextureP19NNSG2dCharacterDatai kind:function(arm,size=0x11c) addr:0x0200bbbc
 _ZN8CTexture7func_v2EP11Unk0200c6a8iii kind:function(arm,size=0xb8) addr:0x0200bcd8
@@ -4909,9 +4909,9 @@ data_0209c3a4 kind:data(any) addr:0x0209c3a4 local
 @5159 kind:data(any) addr:0x0209c44c local
 @5196 kind:data(any) addr:0x0209c474 local
 data_0209c49c kind:data(any) addr:0x0209c49c
-@6281 kind:data(any) addr:0x0209c4e4 local
-@6014 kind:data(any) addr:0x0209c50c local
-@6044 kind:data(any) addr:0x0209c514 local
+@6280 kind:data(any) addr:0x0209c4e4 local
+@6013 kind:data(any) addr:0x0209c50c local
+@6043 kind:data(any) addr:0x0209c514 local
 data_0209c51c kind:data(any) addr:0x0209c51c
 data_0209c524 kind:data(any) addr:0x0209c524
 data_0209c530 kind:data(any) addr:0x0209c530
@@ -5398,9 +5398,9 @@ _ZTV11CCommuScene kind:data(any) addr:0x020a4e58
 _ZTI19CCommuWirelessScene kind:data(any) addr:0x020a4ebc weak
 _ZTS19CCommuWirelessScene kind:data(byte[22]) addr:0x020a4ec8 weak
 _ZTV19CCommuWirelessScene kind:data(any) addr:0x020a4ee0
-@6354 kind:data(byte[42]) addr:0x020a4f24 local
-@6355 kind:data(any) addr:0x020a4f50 local
-@6356 kind:data(byte[14]) addr:0x020a4f60 local
+@6353 kind:data(byte[42]) addr:0x020a4f24 local
+@6354 kind:data(any) addr:0x020a4f50 local
+@6355 kind:data(byte[14]) addr:0x020a4f60 local
 _ZTI14CCommuWireless kind:data(any) addr:0x020a4f70 weak
 _ZTS14CCommuWireless kind:data(byte[17]) addr:0x020a4f7c weak
 _ZTV14CCommuWireless kind:data(any) addr:0x020a4f90
@@ -5833,7 +5833,7 @@ data_020aa7a0 kind:bss addr:0x020aa7a0
 @2462 kind:bss(size=0xc) addr:0x020aa7a4 local
 data_020aa7b0 kind:bss addr:0x020aa7b0
 data_020aa7bc kind:bss addr:0x020aa7bc
-@5539 kind:bss addr:0x020aa7c8 local
+@5538 kind:bss addr:0x020aa7c8 local
 data_020aa7d4 kind:bss(size=0x830) addr:0x020aa7d4
 data_020ab004 kind:bss addr:0x020ab004
 @2386 kind:bss addr:0x020ab008 local

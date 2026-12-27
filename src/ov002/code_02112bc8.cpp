@@ -222,8 +222,8 @@ s32 CCommuTextPrimitive::func_v2(s32 a1, struct Unk020031ac *a2) {
     return mUnk_20;
 }
 
-void func_ov002_02113020(struct Unk0200cef8 *a0) {
-    data_020ab4a0.func_0200ce9c((CDrawable *) a0);
+void CCommuTextPrimitive::func_ov002_02113020() {
+    data_020ab4a0.func_0200ce9c(this);
 }
 
 void CCommuTextPrimitive::func_v3(IDrawableListener *a1) {

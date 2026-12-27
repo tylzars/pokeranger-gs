@@ -155,6 +155,7 @@ public:
     void func_ov003_020e725c(s32 a1);
     void func_ov003_020e72c4();
     void func_ov003_020e7300();
+    void func_ov003_020e7448();
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ struct Unk020524c8C *mUnk_10;
