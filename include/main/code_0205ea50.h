@@ -49,7 +49,7 @@ struct Unk0205f4b0 {
     /* 12 */ u16 mUnk_12;
 };
 
-extern u8 data_020a8898[];
+extern char data_020a8898[];
 extern struct UnkS32x4 data_020a88c0[];
 extern u8 data_020a8c80[];
 extern class UnkStruct_020bd3f4 data_020bd3f4;

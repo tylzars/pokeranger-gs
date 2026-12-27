@@ -26,7 +26,7 @@
 
 Unk020aa714 data_020aa714;
 
-u8 data_020a2120[3] = "%d";
+char data_020a2120[3] = "%d";
 s32 Unk02007b08::func_02008470() {
     s32 v4;
 
@@ -79,7 +79,7 @@ s32 Unk02007b08::func_0200859c() {
     return 0;
 }
 
-extern u8 data_020a2120[];
+extern char data_020a2120[];
 
 s32 Unk02007b08::func_02008600() {
     s32 v3;
@@ -88,7 +88,7 @@ s32 Unk02007b08::func_02008600() {
     v3 = func_02008c90(*mUnk_74 & 0xf);
     mUnk_74++;
     mUnk_74++;
-    OS_SPrintf(mUnk_80, (const char *) data_020a2120, v3);
+    OS_SPrintf(mUnk_80, data_020a2120, v3);
     mUnk_78 = mUnk_74;
     mUnk_74 = (u8 *) mUnk_80;
     mUnk_7c = 1;

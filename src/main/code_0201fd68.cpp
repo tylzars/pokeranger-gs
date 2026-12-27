@@ -446,10 +446,10 @@ s32 UnkStruct_0201fa34::func_02020bc8() {
     return mUnk_3478;
 }
 
-u8 data_020a2eec[12] = "LoadPatName";
+char data_020a2eec[12] = "LoadPatName";
 s32 (*data_020a2f18[5])(void) = {func_02021658, func_02021660, func_02021668, func_02021670, NULL};
-u8 data_020a2ef8[13] = "LoadPatterns";
-u8 data_020a2f08[16] = {0x70, 0x61, 0x74, 0x74, 0x65, 0x72, 0x6e, 0x73, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0};
+char data_020a2ef8[13] = "LoadPatterns";
+char data_020a2f08[16] = "patterns.cpp";
 
 s32 UnkStruct_0201fa34::func_02020bd4() {
     return mUnk_3470;
@@ -645,8 +645,8 @@ UnkStruct_02021334::~UnkStruct_02021334() {
     }
 }
 
-extern u8 data_020a2ef8[];
-extern u8 data_020a2f08[];
+extern char data_020a2ef8[];
+extern char data_020a2f08[];
 
 s32 UnkStruct_0201fa34::func_02021394(s32 a1) {
     CBinaryFileLoadManage *v1;
@@ -658,7 +658,7 @@ s32 UnkStruct_0201fa34::func_02021394(s32 a1) {
     s32 sp4[64];
 
     v1 = data_020aa2d4;
-    v1->func_02002960(0, (const char *) data_020a2f08, 0x2d, (const char *) data_020a2ef8);
+    v1->func_02002960(0, data_020a2f08, 0x2d, data_020a2ef8);
     v1->func_v0(&mUnk_00, a1, 0, 0);
     mUnk_1c.mPoints = (StrokePoint *) mUnk_00.mUnk_0c;
     mUnk_1c.mPointCount = (u32) mUnk_00.mUnk_04 >> 2;
@@ -695,7 +695,7 @@ s32 UnkStruct_0201fa34::func_02021394(s32 a1) {
     return 0x40;
 }
 
-extern u8 data_020a2eec[];
+extern char data_020a2eec[];
 
 void UnkStruct_0201fa34::func_020215a8(s32 a1) {
     s8 *v4;
@@ -704,7 +704,7 @@ void UnkStruct_0201fa34::func_020215a8(s32 a1) {
     CBinaryFileLoadManage *v1;
 
     v1 = data_020aa2d4;
-    v1->func_02002960(0, (const char *) data_020a2f08, 0x73, (const char *) data_020a2eec);
+    v1->func_02002960(0, data_020a2f08, 0x73, data_020a2eec);
     v1->func_v0(&mUnk_30, a1, 0, 0);
     v2 = 0;
     v4 = (s8 *) mUnk_30.mUnk_0c;

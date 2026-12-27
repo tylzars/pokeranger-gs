@@ -24,7 +24,7 @@
 
 Unk020bd358 data_020bd358;
 
-u8 data_020a8898[5] = "Init";
+char data_020a8898[5] = "Init";
 
 static inline struct Unk0205ec58 *func_0205eb90_inline(void) {
     return (struct Unk0205ec58 *) &data_020bd358.mUnk_00[data_020bd358.mUnk_04];
@@ -192,7 +192,7 @@ void func_0205f0d0(u8 *a0) {
 
     CBinaryFileLoadManage *d = data_020aa2d4;
     v2 = d->mUnk_08;
-    d->func_02002960(0, "StationedParamDataManage.cpp", 0x23, (const char *) data_020a8898);
+    d->func_02002960(0, "StationedParamDataManage.cpp", 0x23, data_020a8898);
     data_020bd37c.func_0205f224();
     data_020bd37c.func_0205f228(0x9b0);
     data_020bd3a4.func_0205f27c();
@@ -212,5 +212,5 @@ void func_0205f0d0(u8 *a0) {
     data_020bd4e8.func_0205f5f0();
     data_020bd4e8.func_0205f600(0x9b9);
     data_020b7954.func_0203f420();
-    data_020aa2d4->func_02002960(v2, "StationedParamDataManage.cpp", 0x4b, (const char *) data_020a8898);
+    data_020aa2d4->func_02002960(v2, "StationedParamDataManage.cpp", 0x4b, data_020a8898);
 }
