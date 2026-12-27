@@ -5,6 +5,7 @@
 #include "main/code_02009e6c.h"
 #include "main/code_020422a4.h"
 
+class CActorDataManage;
 class UnkStruct_02016094;
 struct Unk01ff8050B;
 struct Unk02016538;
@@ -14,14 +15,13 @@ class CCommuDataManager;
 class CCommuFieldUpperNormal;
 class CCommuFieldUpperMap;
 
-class CFieldStationedActorDataManage;
 
 class CCommuIcon {
 public:
     CCommuIcon();
     ~CCommuIcon();
     virtual void func_v0(s32 a1);
-    void func_0204baec(class CFieldStationedActorDataManage *a);
+    void func_0204baec(class CActorDataManage *a);
     void func_0204bb00(s32 a, s32 b);
     void func_0204bb14();
     void func_0204bb5c();

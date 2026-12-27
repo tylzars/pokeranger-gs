@@ -50,7 +50,7 @@ void CWaterContext::func_ov023_020d0690() {
     mUnk_18.func_ov023_020d6eec(0, 0);
     v5 = new CPlayerGauge();
     mUnk_1870 = v5;
-    mUnk_1870->func_02058300(1, (class CFieldStationedActorDataManage *) &mUnk_1814, 0);
+    mUnk_1870->func_02058300(1, &mUnk_1814, 0);
     mUnk_1870->func_020586c8();
     v6 = mUnk_1870;
     v7 = mUnk_18.mUnk_730;

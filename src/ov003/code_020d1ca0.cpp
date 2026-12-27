@@ -169,10 +169,10 @@ void CCaptureContext::func_ov003_020d1d38() {
         func_02057a94(0);
     }
     if (func_ov003_020d40cc() == 0) {
-        data_020bd31c->func_02058300(1, (class CFieldStationedActorDataManage *) &data_ov003_0211e4dc, 1);
+        data_020bd31c->func_02058300(1, &data_ov003_0211e4dc, 1);
         data_020bd31c->func_0205a68c(1);
     } else {
-        data_020bd31c->func_02058300(1, (class CFieldStationedActorDataManage *) &data_ov003_0211e4dc, 0);
+        data_020bd31c->func_02058300(1, &data_ov003_0211e4dc, 0);
     }
     data_ov003_0211e234->func_ov003_020d0958(this);
     data_ov003_0211e228->func_ov003_020f8228(&data_ov003_0211e4a4);

@@ -5,7 +5,6 @@
 #include "types.h"
 #include "main/code_0205aab0.h"
 
-class CFieldStationedActorDataManage;
 
 struct UnkStruct_0205aec4 {
     UnkStruct_0205aec4() {}
@@ -45,7 +44,7 @@ struct CPlayerGauge {
     void func_020594f0(s32 a);
     void func_020595a0(s32 a);
     void func_0205aa00();
-    void func_02058300(s32 a, class CFieldStationedActorDataManage *b, s32 c);
+    void func_02058300(s32 a, class CActorDataManage *b, s32 c);
     void func_020586c8();
     void func_02059f14();
     void func_0205a2a8(s32 a, s32 b);
@@ -108,7 +107,7 @@ struct CPlayerGauge {
     s32 func_0205ac44(struct Unk020031ac *a1, s32 a2);
     s32 func_0205aab0(struct Unk020031ac *a1, s32 a2);
 
-    /* 0004 */ class CFieldStationedActorDataManage *mUnk_04;
+    /* 0004 */ class CActorDataManage *mUnk_04;
     /* 0008 */ struct Unk02010668 *mUnk_08[3];
     /* 0014 */ CActor mUnk_14[10];
     /* 125c */ CActor mUnk_125c;

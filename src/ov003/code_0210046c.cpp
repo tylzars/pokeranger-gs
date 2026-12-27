@@ -511,7 +511,7 @@ void CSkyContext::InitBase(s32 a1) {
     mUnk_d24.mUnk_00 = data_ov003_02122cd8;
     CActorDataManage *v5 = &mUnk_e08;
     mUnk_e54->func_ov003_0210ec64(v5);
-    data_020bd31c->func_02058300(1, (class CFieldStationedActorDataManage *) &mUnk_e08, 0);
+    data_020bd31c->func_02058300(1, &mUnk_e08, 0);
     data_020bd31c->func_020586c8();
     data_020bd31c->func_0205a4dc(0, 0);
     data_020bd31c->func_0205a6a4(1, 0);
