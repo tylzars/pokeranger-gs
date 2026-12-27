@@ -140,10 +140,10 @@ struct UnkS32x3 {
 };
 
 struct UnkS32x4 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+    /* 000 */ s32 mUnk_00;
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ s32 mUnk_08;
+    /* 00c */ s32 mUnk_0c;
 };
 
 struct UnkS32x5 {

@@ -6,17 +6,11 @@
 class CRangerNetScene;
 struct Unkov027_020e6cf8X;
 class UnkStruct_ov027_020e3984;
-struct Unkov027_020e6e70X;
 class UnkStruct_ov027_020e3984;
 
 struct Unkov027_020e6cf8X {
-    /* 0 */ UnkStruct_ov027_020e3984 *mUnk_00[1];
-    /* 4 */ UnkStruct_ov027_020e3984 *mUnk_04;
-    /* 8 */ UnkStruct_ov027_020e3984 *mUnk_08;
+    /* 000 */ UnkStruct_ov027_020e3984 *mUnk_00[1];
+    /* 004 */ UnkStruct_ov027_020e3984 *mUnk_04;
+    /* 008 */ UnkStruct_ov027_020e3984 *mUnk_08;
 };
 
-struct Unkov027_020e6e70X {
-    /* 0 */ UnkStruct_ov027_020e3984 *mUnk_00[1];
-    /* 4 */ UnkStruct_ov027_020e3984 *mUnk_04;
-    /* 8 */ UnkStruct_ov027_020e3984 *mUnk_08;
-};

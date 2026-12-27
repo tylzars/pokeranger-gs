@@ -87,6 +87,7 @@
 #include "main/code_02008470.h"
 #include "main/code_02011414.h"
 #include "main/code_0205167c.h"
+#include "ov003/code_020e7934.h"
 
 typedef s32 (*FN)(...);
 
@@ -106,7 +107,7 @@ void CDemoLine::func_ov028_020d79e8() {
 
 void CDemoLine::func_ov028_020d7a1c() {
     mUnk_a38 =
-        (struct Unkov028_020d7cacX *) data_ov028_020dd700->mUnk_17c.func_0200e724(0x18ff, -1, 5, 0, 0, 0, 0, 0, 0);
+        (struct Unkov003_020e7934C *) data_ov028_020dd700->mUnk_17c.func_0200e724(0x18ff, -1, 5, 0, 0, 0, 0, 0, 0);
 }
 
 void CDemoLine::func_ov028_020d7a74(s32 a1) {
@@ -231,16 +232,9 @@ static inline void func_ov028_020d7cac_inline6(s32 a0, s32 a1) {
     G3_End();
 }
 
-static inline struct Unkov028_020d7cacZ *func_ov028_020d7cac_inline7(struct Unkov028_020d7cacX *a0, u32 a1) {
-    if (a0->mUnk_20 && a1 < a0->mUnk_0c) {
-        return a0->mUnk_20[a1];
-    }
-    return 0;
-}
-
 void CDemoLine::func_v3(IDrawableListener *a1) {
     if (mUnk_a10 >= 2) {
-        struct Unkov028_020d7cacZ *v2 = func_ov028_020d7cac_inline7(mUnk_a38, 0);
+        struct Unkov003_020e7934G *v2 = func_ov003_020e7934_inline(mUnk_a38, 0);
         struct Unk020031ac *v3 = mUnk_a38->mUnk_18;
 
         reg_G3_TEXIMAGE_PARAM = (u16) v2->mUnk_0c & -0xe0000001 | (v2->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;

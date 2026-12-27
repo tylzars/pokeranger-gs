@@ -1020,7 +1020,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6e70() {
     UnkStruct_ov027_020e3984 *v12;
     s32 v13;
     s32 v14;
-    struct Unkov027_020e6e70X b0;
+    struct Unkov027_020e6cf8X b0;
 
     v1 = func_ov027_020e57d8(0xdb);
     v2 = 0;
@@ -1194,7 +1194,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e72f4() {
     s32 v8;
     UnkStruct_ov027_020e3984 *v10;
     s32 v11;
-    struct Unkov027_020e72f4Z b0;
+    struct Unkov027_020e6cf8X b0;
 
     v1 = func_ov027_020e57d8(0xd9);
     v2 = func_ov027_020e57d8(0x75);
@@ -1364,7 +1364,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7884(s32 a1) {
     s32 v5;
     s32 v8;
     UnkStruct_ov027_020e3984 *v10;
-    struct Unkov027_020e7884Z b0;
+    struct Unkov027_020e6cf8X b0;
 
     mUnk_00->func_ov027_020db0a8(3);
     mUnk_00->func_ov027_020db0a8(4);
@@ -1445,7 +1445,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7acc(s32 *a1, s32 a2) {
     s32 v11;
     UnkStruct_ov027_020e3984 *v10;
     s32 v12;
-    struct Unkov027_020e7accX b0;
+    struct Unkov027_020e6cf8X b0;
 
     if (a2 != 0) {
         v1 = func_ov027_020e57d8(6);

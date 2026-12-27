@@ -52,19 +52,26 @@ public:
 };
 
 struct Unkov003_020e7934C {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ struct Unk020031ac *mUnk_18;
-    /* 1c */ u8 pad_1c[0x4];
-    /* 20 */ struct Unkov003_020e7934G **mUnk_20;
+    /* 000 */ u8 pad_00[0xc];
+    /* 00c */ u32 mUnk_0c;
+    /* 010 */ u8 pad_10[0x8];
+    /* 018 */ struct Unk020031ac *mUnk_18;
+    /* 01c */ u8 pad_1c[0x4];
+    /* 020 */ struct Unkov003_020e7934G **mUnk_20;
 };
 
 struct Unkov003_020e7934G {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ u8 pad_08[0x4];
-    /* c */ s32 mUnk_0c;
+    /* 000 */ u8 pad_00[0x4];
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ u8 pad_08[0x4];
+    /* 00c */ s32 mUnk_0c;
 };
+
+static inline struct Unkov003_020e7934G *func_ov003_020e7934_inline(struct Unkov003_020e7934C *c, u32 i) {
+    if (c->mUnk_20 && i < c->mUnk_0c) {
+        return c->mUnk_20[i];
+    }
+    return 0;
+}
 
 void func_ov003_020e7e10(CCaptureDeltaPolygon *a0);

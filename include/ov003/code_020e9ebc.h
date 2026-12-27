@@ -11,18 +11,11 @@
 
 struct Unkov003_020f26f4B;
 
-struct Unk02055e5cV;
+struct UnkS32x4;
 class CPokemonSkill;
 class CCaptureActorDataManage;
 struct Unk0205f25c;
 struct Unkov003_020ea56cV;
-
-struct Unk02055e5cV {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
 
 struct Unkov003_020eb7c4;
 struct Unkov003_020ea56cV {

@@ -14,22 +14,6 @@ struct Unkov028_020d7404B;
 class CDemoLargeBmpMap;
 struct Unkov028_020d6460;
 
-struct Unkov028_020d7cacZ {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ u8 pad_08[0x4];
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unkov028_020d7cacX {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ struct Unk020031ac *mUnk_18;
-    /* 1c */ u8 pad_1c[0x4];
-    /* 20 */ struct Unkov028_020d7cacZ **mUnk_20;
-};
-
 class CDemoLine : public CDrawable {
 public:
     CDemoLine();
@@ -63,7 +47,7 @@ public:
     /* a32 */ s16 mUnk_a32;
     /* a34 */ s16 mUnk_a34;
     /* a36 */ s16 mUnk_a36;
-    /* a38 */ struct Unkov028_020d7cacX *mUnk_a38;
+    /* a38 */ struct Unkov003_020e7934C *mUnk_a38;
     /* a3c */ u8 pad_a3c[0x4];
 };
 

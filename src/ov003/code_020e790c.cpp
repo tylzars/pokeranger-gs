@@ -57,13 +57,6 @@ static inline void func_ov003_020e7934_inline2(u32 a, int f) {
     reg_G3_TEXPLTT_BASE = a >> s;
 }
 
-static inline struct Unkov003_020e7934G *func_ov003_020e7934_inline(struct Unkov003_020e7934C *c, u32 i) {
-    if (c->mUnk_20 && i < c->mUnk_0c) {
-        return c->mUnk_20[i];
-    }
-    return 0;
-}
-
 void CCaptureDeltaLine::func_v3(IDrawableListener *a1) {
     s32 v1;
     s32 v2;

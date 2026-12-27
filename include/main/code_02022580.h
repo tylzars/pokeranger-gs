@@ -215,15 +215,15 @@ public:
 };
 
 struct Unk02029298B {
-    /* 00 */ CTexture *mUnk_00;
-    /* 04 */ struct Unk020031ac *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
+    /* 000 */ CTexture *mUnk_00;
+    /* 004 */ struct Unk020031ac *mUnk_04;
+    /* 008 */ s32 mUnk_08;
+    /* 00c */ s32 mUnk_0c;
+    /* 010 */ s32 mUnk_10;
+    /* 014 */ s32 mUnk_14;
+    /* 018 */ s32 mUnk_18;
+    /* 01c */ s32 mUnk_1c;
+    /* 020 */ u16 mUnk_20;
 };
 
 struct Unk020293ecB {

@@ -44,3 +44,9 @@ struct Unkov023_020d5ed8 {
     /* c9a */ u8 pad_c9a[0x2];
     /* c9c */ s32 mUnk_c9c;
 };
+
+struct Unkov023_020d63d4Y {
+    /* 000 */ u16 mUnk_00;
+    /* 002 */ u16 mUnk_02;
+    /* 004 */ u16 mUnk_04;
+};

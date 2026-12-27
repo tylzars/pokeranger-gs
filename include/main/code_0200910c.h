@@ -23,7 +23,6 @@ struct Unk0204f2c4;
 struct Unk0204f3a8;
 struct Unk0204f508;
 struct Unk02057ec8;
-struct Unk02057ec8B;
 struct Unk02057ec8D;
 struct Unk02057ec8E;
 struct Unk02058a20E;
@@ -122,17 +121,9 @@ struct Unk0204f3a8 {
 };
 
 struct Unk02057ec8 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ UnkStruct_020139a0 mUnk_10;
-    /* 50 */ u8 pad_50[0x8];
-    /* 58 */ u8 mUnk_58[0x4];
-};
-
-struct Unk02057ec8B {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ UnkStruct_020139a0 mUnk_10;
-    /* 50 */ u8 pad_50[0x8];
-    /* 58 */ u8 mUnk_58[0x4];
+    /* 000 */ u8 pad_00[0x10];
+    /* 010 */ UnkStruct_020139a0 mUnk_10;
+    /* 058 */ u8 mUnk_58[0x4];
 };
 
 struct Unk0208cfc4 {
@@ -465,7 +456,7 @@ struct Unk020bd31c {
     /* 166c */ s32 mUnk_166c;
     /* 1670 */ struct Unk02057ec8 mUnk_1670;
     /* 16cc */ u8 pad_16cc[0x578];
-    /* 1c44 */ struct Unk02057ec8B mUnk_1c44;
+    /* 1c44 */ struct Unk02057ec8 mUnk_1c44;
     /* 1ca0 */ u8 pad_1ca0[0x578];
     /* 2218 */ CPlayerMapLocation *mUnk_2218;
     /* 221c */ struct Unk02058a20E *mUnk_221c;

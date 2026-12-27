@@ -33,12 +33,6 @@
 #include "ov023/code_020d0d98.h"
 
 // The largest screen for each size setting: width, height and the setting.
-struct Unkov023_020d63d4Y {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-};
-
 const Unkov023_020d63d4Y data_ov023_020d8884[4] = {
     {0x100, 0x100, 0}, {0x100, 0x200, 2}, {0x200, 0x100, 1}, {0x200, 0x200, 3}};
 const Unkov023_020d63d4Y data_ov023_020d889c[4] = {

@@ -33,24 +33,12 @@ struct Unkov002_02112ea8C {
 class CTexture;
 struct TexturePalette;
 
-struct Unkov002_021131dc {
-    /* 00 */ CTexture *mUnk_00;
-    /* 04 */ struct TexturePalette *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-};
-
 class CCommuTextPrimitive : public CDrawable {
 public:
     CCommuTextPrimitive();
     void NNSi_G2dTextCanvasDrawText(s32 a1, s32 a2, s32 a3, s32 a4, u8 *a5, s32 a6);
-    void func_ov002_021131b0(struct Unkov002_021131dc *a1);
-    void func_ov002_021131dc(struct Unkov002_021131dc *a1);
+    void func_ov002_021131b0(struct Unk02029298B *a1);
+    void func_ov002_021131dc(struct Unk02029298B *a1);
     void func_ov002_02113304(struct Unkov002_02113304 *a1);
     void func_ov002_02113628(const void *a1);
     void func_ov002_02113778();
@@ -82,7 +70,7 @@ public:
     /* 0034 */ s32 mUnk_34;
     /* 0038 */ u16 mUnk_38;
     /* 003a */ u8 pad_3a[0x2];
-    /* 003c */ struct Unkov002_021131dc mUnk_3c;
+    /* 003c */ struct Unk02029298B mUnk_3c;
     /* 0060 */ struct Unkov002_02113304 mUnk_60;
     /* 0070 */ u16 mUnk_70;
     /* 0072 */ u16 mUnk_72;

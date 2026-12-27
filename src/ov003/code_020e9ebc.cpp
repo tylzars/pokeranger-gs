@@ -244,7 +244,7 @@ void Unkov003_020ea56cV::func_ov003_020ea4ec() {
 }
 
 void Unkov003_020ea56cV::func_ov003_020ea56c(s32 a1) {
-    struct Unk02055e5cV v1;
+    struct UnkS32x4 v1;
 
     if (mUnk_22 == 0) {
         return;
@@ -259,7 +259,7 @@ void Unkov003_020ea56cV::func_ov003_020ea56c(s32 a1) {
         v1.mUnk_04 = -0x40000;
         v1.mUnk_08 = 0x180000;
         v1.mUnk_0c = 0x180000;
-        mUnk_f4->func_02055e5c((struct UnkS32x4 *) &v1);
+        mUnk_f4->func_02055e5c(&v1);
     }
     func_ov003_020eb088();
     gTouchInput.GetTouchPanel();

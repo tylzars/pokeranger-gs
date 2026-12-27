@@ -84,13 +84,7 @@ s32 func_ov002_0211e618(CFieldWildPokemon **a0);
 struct Unkov002_0211dbb0;
 struct Unkov002_0211dc44;
 struct Unkov002_0211dcb4;
-struct Unkov002_0211dd18;
 struct Unkov002_0211ddd0;
-struct Unkov002_0211e090;
-struct Unkov002_0211e0d0;
-struct Unkov002_0211e1d8;
-struct Unkov002_0211e224;
-struct Unkov002_0211e324;
 struct Unkov002_0211e4e8;
 struct Unkov002_0211e540;
 
@@ -103,17 +97,30 @@ s32 func_ov002_0211dbb0(struct Unkov002_0211dbb0 *a0);
 s32 func_ov002_0211dc1c(struct Unkov002_0211dbb0 *a0);
 s32 func_ov002_0211dc44(struct Unkov002_0211dc44 *a0);
 s32 func_ov002_0211dcb4(struct Unkov002_0211dcb4 *a0);
-s32 func_ov002_0211dd18(struct Unkov002_0211dd18 *a0);
+s32 func_ov002_0211dd18(struct Unkov002_0211dbb0 *a0);
 s32 func_ov002_0211ddd0(struct Unkov002_0211ddd0 *a0);
 s32 func_ov002_0211de84(CFieldWildPokemon **a0, s32 a1);
-s32 func_ov002_0211e090(struct Unkov002_0211e090 *a0);
-s32 func_ov002_0211e0d0(struct Unkov002_0211e0d0 *a0);
-s32 func_ov002_0211e1d8(struct Unkov002_0211e1d8 *a0);
-s32 func_ov002_0211e224(struct Unkov002_0211e224 *a0);
-void func_ov002_0211e324(struct Unkov002_0211e324 *a0);
+s32 func_ov002_0211e090(struct Unkov002_0211dcb4 *a0);
+s32 func_ov002_0211e0d0(struct Unkov002_0211dcb4 *a0);
+s32 func_ov002_0211e1d8(struct Unkov002_0211dcb4 *a0);
+s32 func_ov002_0211e224(struct Unkov002_0211dcb4 *a0);
+void func_ov002_0211e324(struct Unkov002_0211dcb4 *a0);
 void func_ov002_0211e384(CFieldWildPokemon **a0);
 void func_ov002_0211e3cc(CFieldWildPokemon **a0);
 void func_ov002_0211e4e8(struct Unkov002_0211e4e8 *a0);
 void func_ov002_0211e540(struct Unkov002_0211e540 *a0);
 
 extern Unk020c20cc data_ov002_02125e74[90];
+
+struct Unkov002_0211dbb0 {
+    /* 000 */ CFieldWildPokemon *mUnk_00;
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ s32 mUnk_08;
+    /* 00c */ s32 mUnk_0c;
+};
+
+struct Unkov002_0211dcb4 {
+    /* 000 */ CFieldWildPokemon *mUnk_00;
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ s32 mUnk_08;
+};

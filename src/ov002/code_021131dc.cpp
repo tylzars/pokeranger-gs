@@ -57,9 +57,9 @@
 #include "gx_inlines.h"
 #include "main/code_02062d28.h"
 
-void CCommuTextPrimitive::func_ov002_021131dc(struct Unkov002_021131dc *a1) {
+void CCommuTextPrimitive::func_ov002_021131dc(struct Unk02029298B *a1) {
     CTexture *v1 __attribute__((aligned(4)));
-    struct TexturePalette *v2;
+    struct Unk020031ac *v2;
     struct CommandListWriter sp14;
 
     InitCommandList(&sp14, mUnk_10, 0x20);

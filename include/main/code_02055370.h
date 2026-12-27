@@ -4,7 +4,7 @@
 #include "types.h"
 
 struct Unk01ff8050B;
-struct Unk02055e5cV;
+struct UnkS32x4;
 class CPokemonSkill;
 class CSkyCapturePokemon;
 
