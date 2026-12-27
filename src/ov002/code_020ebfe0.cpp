@@ -190,7 +190,7 @@ BOOL CFieldFollowTrail::MoveTowardLeader(CFieldActor *follower, s32 speed) {
         return TRUE;
     }
     if (destination.mX != mPoints[mFirstPointIndex].mX || destination.mY != mPoints[mFirstPointIndex].mY) {
-        if (gFieldPartyManage.IsPathBlocked(&position, &destination, 0x7000, NULL, 1) == 0) {
+        if (gFieldPartyManage.IsPathBlocked(&position, &destination, 0x7000, NULL, 1) == FALSE) {
             mPointCount = 0;
             AddPoint(&destination);
         } else {
