@@ -6,7 +6,6 @@
 
 class CSkyEnvEffectManage;
 
-struct Unkov003_0210f230_3;
 class CCaptureActorDataManage;
 
 #include "main/code_0200fbcc.h"

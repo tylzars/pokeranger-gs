@@ -264,12 +264,6 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, Unk0
     return v6;
 }
 
-struct Unkov003_020f3968Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-};
-
 CCapturePokemon *CCapturePokemonManage::func_ov003_020f3968(s32 a1, s32 a2, Unkov003_020f3968Z *a3,
                                                             CCapturePokemonState *a4, CActor *a5) {
     CCapturePokemon *v1;

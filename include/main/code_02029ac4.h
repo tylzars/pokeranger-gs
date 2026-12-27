@@ -21,7 +21,6 @@ struct Unkov003_02102004;
 class CCapturePokemon;
 struct Unkov003_020f360cZ;
 class CCapturePokemonState;
-struct Unkov003_0210f230_3;
 struct Unk0202a830 {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
@@ -117,7 +116,7 @@ public:
     void func_ov003_0210f1c0();
     void func_ov003_0210ef20();
     void func_ov003_0210f150();
-    struct Unkov003_0210f230_3 *func_ov003_0210eee4();
+    class CSkyEnvEffect *func_ov003_0210eee4();
     void func_ov003_0210f194(s32 a1, s32 a2, s32 a3);
 
     /* 14 */ s32 mUnk_14;

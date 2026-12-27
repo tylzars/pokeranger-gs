@@ -3,7 +3,6 @@
 #include "types.h"
 #include "main/code_02012314.h"
 struct Unkov003_020eb170D;
-struct Unkov003_020f3968Z;
 struct Unkov003_020e16d0V;
 
 class CCapturePokemon;
@@ -20,6 +19,14 @@ typedef s32 (*FN)(...);
 struct Unk02061940B;
 
 class CCapturePokemonState;
+struct Unkov003_020f3968Z {
+    /* 00 */ s32 pad_00[1];
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u8 pad_0a[0x2];
+};
+
 class CCapturePokemonManage : public CActorManage {
 public:
     CCapturePokemonManage() : mUnk_14(0), mUnk_18(0) {}

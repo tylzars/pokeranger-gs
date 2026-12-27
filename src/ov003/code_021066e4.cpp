@@ -444,14 +444,6 @@ void CSkyCaptureBeforeState::Proc(class CSkyContext *a, s32 b) {
 
 CSkyCaptureBeforeState data_ov003_021255cc;
 
-struct Unkov003_02107494T {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x2];
-};
-
 static inline CCapturePokemonManage *func_ov003_02107494_inline() {
     return func_ov003_020d0b9c();
 }
@@ -463,13 +455,13 @@ void CSkyCaptureBeforeState::func_ov003_02107494(CSkyContext *a1) {
 
     for (s32 i = 0; i < num; i++) {
         struct Unk0200da64C *entry = &data->mUnk_14[0].mUnk_08[i];
-        struct Unkov003_02107494T sp8;
+        struct Unkov003_020f3968Z sp8;
         sp8.mUnk_04 = entry->mUnk_04;
         sp8.mUnk_06 = entry->mUnk_06;
         sp8.mUnk_08 = 0;
         CSkyCapturePokemon *pokemon = new CSkyCapturePokemon;
         CCapturePokemonNormalState *state = new CCapturePokemonNormalState;
-        context->func_ov003_020f3968(i, num, (Unkov003_020f3968Z *) &sp8, state, pokemon);
+        context->func_ov003_020f3968(i, num, &sp8, state, pokemon);
         pokemon->func_v10((Unk020031ac *) &entry->mUnk_08);
         CActor *found = a1->mUnk_e58->func_02012e2c(entry->mUnk_00 | 0x10000000);
         if (found) {

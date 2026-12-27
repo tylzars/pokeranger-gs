@@ -320,14 +320,6 @@ s32 CSkyCaptureState::func_ov003_021062b0(class CSkyContext *a1) {
 
 struct Unkov003_02106360_108;
 
-struct Unkov003_02106360_109 {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x2];
-};
-
 struct V02106360 {
     s32 x, y;
 };
@@ -364,7 +356,7 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
     s32 v27;
     class CCaptureUpperNormalScreen *v28;
     Unk02012f04_2 sp14;
-    struct Unkov003_02106360_109 sp1c;
+    struct Unkov003_020f3968Z sp1c;
 
     mUnk_10 = 0x14;
     v1 = func_ov003_02106360_entry(mUnk_0c, mUnk_14);
@@ -390,7 +382,7 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
         return;
     }
     v10 = new CCapturePokemonNormalState;
-    v5->func_ov003_020f3968(v9, mUnk_18, (Unkov003_020f3968Z *) &sp1c, v10, v4);
+    v5->func_ov003_020f3968((s32) v9, (s32) mUnk_18, &sp1c, v10, v4);
     V02106360 pos = *(V02106360 *) &v1->mUnk_08;
     if (pos.x < 0) {
         pos.y >>= 0xc;
