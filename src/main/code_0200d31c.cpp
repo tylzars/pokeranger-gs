@@ -51,15 +51,15 @@
 #include "g3_inlines.h"
 
 s32 CNCLRFile::func_0200d31c(NNSG2dPaletteData **a1) {
-    s32 v1;
+    NNSG2dBinaryBlockHeader *v1;
 
-    v1 = (s32) FindPartByTag((NNSG2dBinaryFileHeader *) this, 0x504c5454);
+    v1 = FindPartByTag((NNSG2dBinaryFileHeader *) this, 0x504c5454);
     if (v1 == 0) {
         *a1 = 0;
         return 0;
     }
-    func_0200d30c((NNSG2dPaletteData *) (v1 + 8));
-    *a1 = (NNSG2dPaletteData *) (v1 + 8);
+    func_0200d30c((NNSG2dPaletteData *) (v1 + 1));
+    *a1 = (NNSG2dPaletteData *) (v1 + 1);
     return 1;
 }
 

@@ -31,7 +31,7 @@
 
 struct ScriptImport *ScriptRunner::func_020659f4(s32 a1) {
     struct ScriptImport *v1;
-    s32 v2;
+    struct ScriptFunction *v2;
     u8 v5[16];
     struct ScriptBlock *v3;
     struct Unk020031ac v4;
@@ -42,13 +42,13 @@ struct ScriptImport *ScriptRunner::func_020659f4(s32 a1) {
     }
     v4.mUnk_00 = v1->mFirstNameWord;
     v4.mUnk_04 = v1->mSecondNameWord;
-    v2 = (s32) FindFunctionInBlocks((ScriptNameWords *) &v4, &v3);
+    v2 = FindFunctionInBlocks((ScriptNameWords *) &v4, &v3);
     if (v2 != 0) {
         v1->mFunction = (struct Unk020659f4A *) v2;
         v1->mBlock = v3;
         return v1;
     }
-    UnpackScriptName((s32 *) &v4, (s32) v5);
+    UnpackScriptName((s32 *) &v4, v5);
     func_02065998((const char *) "fsc:symbol not found %s\n", v5);
     return 0;
 }
@@ -168,26 +168,26 @@ s32 ScriptRunner::ExecInstructions(s32 a) {
             }
             case 4: {
                 s32 b = *mCode++;
-                ExecInstructions_inline((s32) mCode);
-                ExecInstructions_inline((s32) mFramePointer);
-                ExecInstructions_inline((s32) mBlock);
+                ExecInstructions_inline(mCode);
+                ExecInstructions_inline(mFramePointer);
+                ExecInstructions_inline(mBlock);
                 mFramePointer = mStackTop;
                 mCode += b;
                 break;
             }
             case 3:
-                ExecInstructions_inline((s32) mCode);
-                ExecInstructions_inline((s32) mFramePointer);
-                ExecInstructions_inline((s32) mBlock);
+                ExecInstructions_inline(mCode);
+                ExecInstructions_inline(mFramePointer);
+                ExecInstructions_inline(mBlock);
                 mFramePointer = mStackTop;
                 mCode += w.mUnk_00_B.mUnk_02;
                 break;
             case 5: {
                 struct ScriptImport *b = func_020659f4(w.mUnk_00_B.mUnk_02);
                 if (b != NULL) {
-                    ExecInstructions_inline((s32) mCode);
-                    ExecInstructions_inline((s32) mFramePointer);
-                    ExecInstructions_inline((s32) mBlock);
+                    ExecInstructions_inline(mCode);
+                    ExecInstructions_inline(mFramePointer);
+                    ExecInstructions_inline(mBlock);
                     mCode = b->mFunction->mUnk_08;
                     mBlock = b->mBlock;
                     mFramePointer = mStackTop;
@@ -452,9 +452,9 @@ s32 ScriptRunner::ExecInstructions(s32 a) {
 }
 
 void ScriptRunner::PushCall(struct ScriptBlock *a1, s32 a2) {
-    ExecInstructions_inline((s32) mCode);
-    ExecInstructions_inline((s32) mFramePointer);
-    ExecInstructions_inline((s32) mBlock);
+    ExecInstructions_inline(mCode);
+    ExecInstructions_inline(mFramePointer);
+    ExecInstructions_inline(mBlock);
     mWaitTimer = 0;
     mFramePointer = mStackTop;
     mBlock = a1;

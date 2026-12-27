@@ -26,7 +26,7 @@ struct Unkov028_020dbf40;
 struct Vec3;
 
 struct Unk02005054Z {
-    /* 0 */ void *(*mUnk_00)(...);
+    /* 0 */ void *(*mUnk_00)(void);
     /* 4 */ s32 mUnk_04;
 };
 
@@ -189,7 +189,7 @@ s32 func_02003dd8(struct UnkS32x4 *a0, struct UnkS32x4 *a1);
 s32 func_02003e50(struct UnkS32x4 *a0, struct UnkS32x4 *a1, struct Unk020031ac *a2);
 s32 TryIdentifyBackup(struct Unk020b6208 *a0);
 void *func_020042c0(void);
-u32 *func_020042cc(void);
+void *func_020042cc(void);
 void *func_020042dc(void);
-struct Unkov026_020df464 *func_020042e8(void);
-struct Unk020628b4 *func_020042f8(void);
+void *func_020042e8(void);
+void *func_020042f8(void);

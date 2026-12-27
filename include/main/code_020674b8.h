@@ -38,7 +38,7 @@ struct Unk020677d8 {
     /* 08 */ struct Unk020677d8B mUnk_08;
 };
 
-extern u8 data_020a97fc[];
+extern char data_020a97fc[];
 extern struct Unk02067818 *data_020c21cc;
 
 s32 SinRadiansSyscall(s32 *a0, s32 a1, s32 a2, s32 a3);
@@ -72,7 +72,7 @@ void func_02067768(struct IUnk02067768 **a0);
 void func_020677a8(struct IUnk02067768 **a0);
 void func_020677c0(struct IUnk02067768 **a0);
 void func_02067800(struct IUnk02067768 **a0);
-struct Unk02067818B *func_02067818(struct Unk02067818 *a0, s32 a1);
+struct Unk02067818B *func_02067818(struct Unk02067818 *a0, const char *a1);
 struct Unk020678a4 *func_020678a4(struct Unk02067818 *a0, s32 a1);
 void func_02067780(struct IUnk02067768 **a0, s32 a1);
 void func_020677d8(struct Unk020677d8 *a0, s32 a1);

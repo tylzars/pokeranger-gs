@@ -15,18 +15,18 @@
 #include "main/code_020620e8.h"
 #include "unk_virtuals.h"
 
-struct Unk02005054Z data_020a1f14[2] = {{(void *(*) (...)) func_020042f8, 0x4000}, {0, 1}};
+struct Unk02005054Z data_020a1f14[2] = {{func_020042f8, 0x4000}, {0, 1}};
 
-struct Unk02005054Z data_020a1f48[5] = {{(void *(*) (...)) func_020042e8, 0x8b9c},
-                                        {(void *(*) (...)) func_020042dc, 4},
-                                        {(void *(*) (...)) func_020042cc, 0x88},
-                                        {(void *(*) (...)) func_020042c0, 4},
+struct Unk02005054Z data_020a1f48[5] = {{func_020042e8, 0x8b9c},
+                                        {func_020042dc, 4},
+                                        {func_020042cc, 0x88},
+                                        {func_020042c0, 4},
                                         {0, 1}};
 
-struct Unk02005054Z data_020a1f70[5] = {{(void *(*) (...)) func_020042e8, 0x8b9c},
-                                        {(void *(*) (...)) func_020042dc, 4},
-                                        {(void *(*) (...)) func_020042cc, 0x88},
-                                        {(void *(*) (...)) func_020042c0, 4},
+struct Unk02005054Z data_020a1f70[5] = {{func_020042e8, 0x8b9c},
+                                        {func_020042dc, 4},
+                                        {func_020042cc, 0x88},
+                                        {func_020042c0, 4},
                                         {0, 2}};
 
 struct Unk02005054Z *data_020a1f24[9] = {data_020a1f70, data_020a1f48, data_020a1f14, data_020a1f14, data_020a1f14,
@@ -44,7 +44,7 @@ s32 UnkStruct_02004304::func_020043c4(s32 a1) {
     s32 v1;
     struct Unk02005054Z *v2;
     s32 v3;
-    void *(*v4)(...);
+    void *(*v4)(void);
 
     v1 = 0;
     v2 = data_020a1f24[a1];
@@ -478,7 +478,7 @@ s32 UnkStruct_02004304::func_02005044() {
 
 void UnkStruct_02004304::func_02005054(s32 a1) {
     struct Unk02005054Z *v1;
-    void *(*v2)(...);
+    void *(*v2)(void);
     u8 *v3;
     s32 v4;
 
@@ -504,7 +504,7 @@ void UnkStruct_02004304::func_02005054(s32 a1) {
 void UnkStruct_02004304::func_020050b8() {
     struct Unk02005054Z *v1;
     u8 *v2;
-    void *(*v3)(...);
+    void *(*v3)(void);
     s32 v4;
 
     v1 = mUnk_6c;

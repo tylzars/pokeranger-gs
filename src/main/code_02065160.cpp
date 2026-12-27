@@ -51,7 +51,7 @@ s32 UnpackScriptNameWord(struct Unk02065160 *a0, u32 a1) {
     return v1;
 }
 
-void UnpackScriptName(s32 *a0, s32 a1) {
+void UnpackScriptName(s32 *a0, u8 *a1) {
     s32 v2;
 
     for (v2 = 0; v2 < 2 && UnpackScriptNameWord((struct Unk02065160 *) a1, a0[v2]); v2++, a1 += 6) {

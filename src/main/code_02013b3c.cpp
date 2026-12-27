@@ -577,7 +577,7 @@ void CLargeBmpMapBase::func_02014944(s32 a1, s32 a2) {
     s32 v7;
     s32 v8;
     s32 v9;
-    s32 v10;
+    u8 *v10;
 
     v1 = mUnk_3c;
     v2 = v1->mUnk_00;
@@ -605,16 +605,16 @@ void CLargeBmpMapBase::func_02014944(s32 a1, s32 a2) {
     mUnk_112c = v7 * 0x20;
     if (mUnk_116c != 0) {
         v9 = func_02015f20(1);
-        v10 = (s32) func_020010ec(v9, -4);
-        func_02015f6c(1, (void *) v10);
-        DC_StoreRange((const void *) v10, v9);
+        v10 = (u8 *) func_020010ec(v9, -4);
+        func_02015f6c(1, v10);
+        DC_StoreRange(v10, v9);
         GX_BeginLoadTexPltt();
-        GX_LoadTexPltt((const void *) (v10 + 0x10), mUnk_1144, mUnk_114c);
+        GX_LoadTexPltt(v10 + 0x10, mUnk_1144, mUnk_114c);
         GX_EndLoadTexPltt();
         if (v10 == 0) {
             return;
         }
-        func_02001124((void *) v10);
+        func_02001124(v10);
         return;
     }
     data_020aa2d4->func_v0(&mUnk_0c, 0x2000001, 0, 0);

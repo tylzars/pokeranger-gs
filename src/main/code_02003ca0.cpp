@@ -213,7 +213,7 @@ void *func_020042c0(void) {
     return &data_020bd358.mUnk_04;
 }
 
-u32 *func_020042cc(void) {
+void *func_020042cc(void) {
     return data_020bd358.mUnk_00;
 }
 
@@ -221,11 +221,11 @@ void *func_020042dc(void) {
     return &data_020bd32c.mUnk_04;
 }
 
-struct Unkov026_020df464 *func_020042e8(void) {
+void *func_020042e8(void) {
     return data_020bd32c.mUnk_00;
 }
 
-struct Unk020628b4 *func_020042f8(void) {
+void *func_020042f8(void) {
     return &data_020bd52c;
 }
 

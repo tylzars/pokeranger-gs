@@ -281,7 +281,7 @@ void func_02067800(IUnk02067768 **a0) {
     (*a0)->func_v5();
 }
 
-struct Unk02067818B *func_02067818(struct Unk02067818 *a0, s32 a1) {
+struct Unk02067818B *func_02067818(struct Unk02067818 *a0, const char *a1) {
     long v1;
     s32 v2;
     s32 v5;
@@ -311,7 +311,7 @@ struct Unk02067818B *func_02067818(struct Unk02067818 *a0, s32 a1) {
             } while (v1 > 1);
         }
         v7 = &a0->mUnk_00[v2];
-        if (strcmp((const char *) v7->mUnk_04, (const char *) a1) == 0) {
+        if (strcmp((const char *) v7->mUnk_04, a1) == 0) {
             return v7;
         }
     }
@@ -327,7 +327,7 @@ struct Unk020678a4 *func_020678a4(struct Unk02067818 *a0, s32 a1) {
     struct Unk020678a4 *t;
     s32 r;
     struct Unk020678a4 *q;
-    base = func_02067818(a0, (s32) "Name")->mUnk_00;
+    base = func_02067818(a0, "Name")->mUnk_00;
     n = a0->mUnk_14;
     if (n != 0) {
         i = 0;

@@ -119,7 +119,7 @@ void InitScriptTables(void);
 struct ScriptFunction *FindFunctionEntry(struct ScriptBlock *a0, struct ScriptNameWords *a1);
 
 struct ScriptFunction *FindFunctionInBlocks(ScriptNameWords *a0, struct ScriptBlock **a1);
-void UnpackScriptName(s32 *a0, s32 a1);
+void UnpackScriptName(s32 *a0, u8 *a1);
 s32 func_020646d4(struct UnkS32x3 *a0);
 s32 func_02064728(struct UnkS32x4 *a0);
 s32 func_020647c0(struct UnkS32x4 *a0);
@@ -164,8 +164,8 @@ public:
         return (Unk02065970B *) mStackTop;
     }
 
-    inline void ExecInstructions_inline(s32 a) {
-        *mCallStackTop++ = a;
+    inline void ExecInstructions_inline(const void *a) {
+        *mCallStackTop++ = (s32) a;
     }
 
     inline void ExecInstructions_inline2(s32 a) {

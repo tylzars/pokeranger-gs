@@ -51,15 +51,15 @@
 #include "g3_inlines.h"
 
 s32 CNCGRFile::func_0200d218(NNSG2dCharacterData **a1) {
-    s32 v1;
+    NNSG2dBinaryBlockHeader *v1;
 
-    v1 = (s32) FindPartByTag((NNSG2dBinaryFileHeader *) this, 0x43484152);
+    v1 = FindPartByTag((NNSG2dBinaryFileHeader *) this, 0x43484152);
     if (v1 == 0) {
         *a1 = 0;
         return 0;
     }
-    func_0200d208((NNSG2dCharacterData *) (v1 + 8));
-    *a1 = (NNSG2dCharacterData *) (v1 + 8);
+    func_0200d208((NNSG2dCharacterData *) (v1 + 1));
+    *a1 = (NNSG2dCharacterData *) (v1 + 1);
     return 1;
 }
 
