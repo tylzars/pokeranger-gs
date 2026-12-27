@@ -275,24 +275,7 @@ void CCommuField::LoadResource() {
     mUnk_20->mUnk_20 = 1;
 }
 
-struct Unkov002_0210b420 {
-    /* 00 */ Unk020a1e78 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
 extern Unk020a1e78 data_ov002_02121764;
-
-void func_ov002_0210b420(struct Unkov002_0210b420 *a0) {
-    a0->mUnk_00 = (&data_020a29bc);
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_00 = &data_ov002_02121764;
-}
 
 CCommuFieldPartnerPokemonState::CCommuFieldPartnerPokemonState() : mUnk_148(0) {}
 

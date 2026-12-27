@@ -1216,7 +1216,7 @@ _ZN11CCommuFieldD2Ev kind:function(arm,size=0x14) addr:0x0210ab48
 _ZN11CCommuField12InitGraphicsEv kind:function(arm,size=0x198) addr:0x0210ab5c
 _ZN11CCommuField15ReleaseResourceEv kind:function(arm,size=0xbc) addr:0x0210acf4
 _ZN11CCommuField12LoadResourceEv kind:function(arm,size=0x670) addr:0x0210adb0
-_Z19func_ov002_0210b420P17Unkov002_0210b420 kind:function(arm,size=0x2c) addr:0x0210b420
+_ZN17CFieldPartyManageC1Ev kind:function(arm,size=0x2c) addr:0x0210b420 weak
 _ZN30CCommuFieldPartnerPokemonStateC1Ev kind:function(arm,size=0x84) addr:0x0210b44c
 _ZN30CCommuFieldPartnerPokemonStateD1Ev kind:function(arm,size=0x4) addr:0x0210b4d0
 _ZN11CCommuField8func_v11Ev kind:function(arm,size=0x20) addr:0x0210b4d4
@@ -2556,11 +2556,11 @@ _ZTV18CCommuPlayerManage kind:data(any) addr:0x021250c0
 _ZTI19CCommuPlayerControl kind:data(any) addr:0x021250f0 weak
 _ZTS19CCommuPlayerControl kind:data(byte[22]) addr:0x021250fc weak
 _ZTV19CCommuPlayerControl kind:data(any) addr:0x02125114
-__FUNCTION__$6685 kind:data(byte[5]) addr:0x02125160 local
+__FUNCTION__$6701 kind:data(byte[5]) addr:0x02125160 local
 _ZTI23CCommuFieldMapJumpState kind:data(any) addr:0x02125168 weak
 _ZTS23CCommuFieldMapJumpState kind:data(byte[26]) addr:0x02125174 weak
 _ZTV23CCommuFieldMapJumpState kind:data(any) addr:0x02125190
-@6777 kind:data(byte[27]) addr:0x021251b0 local
+@6793 kind:data(byte[27]) addr:0x021251b0 local
 _ZTI21CCommuFieldClearState kind:data(any) addr:0x021251cc weak
 _ZTS21CCommuFieldClearState kind:data(any) addr:0x021251d8 weak
 _ZTV21CCommuFieldClearState kind:data(any) addr:0x021251f0
@@ -2699,7 +2699,7 @@ data_ov002_0212c5a8 kind:bss addr:0x0212c5a8
 data_ov002_0212c5ac kind:bss(size=0x280) addr:0x0212c5ac
 @6942 kind:bss addr:0x0212c82c local
 data_ov002_0212c838 kind:bss(size=0x14) addr:0x0212c838
-@6725 kind:bss addr:0x0212c84c local
+@6741 kind:bss addr:0x0212c84c local
 data_ov002_0212c858 kind:bss(size=0x14) addr:0x0212c858
 @6755 kind:bss addr:0x0212c86c local
 data_ov002_0212c878 kind:bss(size=0x18) addr:0x0212c878

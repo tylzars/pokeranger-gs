@@ -62,15 +62,21 @@ public:
 
     virtual void func_v3(s32 a1);
 
-    virtual s32 func_v4();
+    virtual s32 func_v4() {
+        return mUnk_0a;
+    }
 
     virtual void func_v5(s32 a1);
 
-    virtual s32 func_v6();
+    virtual s32 func_v6() {
+        return mUnk_0b;
+    }
 
     virtual void func_v7(s32 a1);
 
-    virtual s32 func_v8();
+    virtual s32 func_v8() {
+        return mUnk_0c;
+    }
 
     virtual void func_v9(s32 a1);
 

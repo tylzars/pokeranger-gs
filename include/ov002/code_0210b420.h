@@ -5,7 +5,6 @@
 #include "ov002/code_02112bc8.h"
 #include "ov002/code_021006d4.h"
 
-struct Unkov002_0210b420;
 struct Unk020031ac;
 struct Unk020bd31c;
 
@@ -46,5 +45,3 @@ public:
     /* 1248 */ CCommuTextPrimitive mUnk_1248;
     /* 2350 */ u8 pad_2350[0x1c];
 };
-
-void func_ov002_0210b420(struct Unkov002_0210b420 *a0);

@@ -621,6 +621,7 @@ src/ov002/code_02109720.cpp:
 
 // provisional: file name and boundaries
 src/ov002/code_0210aac8.cpp:
+    complete
     .text       start:0x0210aac8 end:0x0210b5bc
     .data       start:0x02124ca4 end:0x02124d24
     .bss        start:0x0212c264 end:0x0212c4e8
@@ -770,6 +771,7 @@ src/ov002/code_021131dc.cpp:
 
 // provisional: file name and boundaries
 src/ov002/code_02113b00.cpp:
+    complete
     .text       start:0x02113b00 end:0x02114560
     .data       start:0x02125614 end:0x021256a0
 

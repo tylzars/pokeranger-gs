@@ -1128,14 +1128,6 @@ void CCaptureContext::func_ov003_020d3a5c() {
     }
 }
 
-s32 CCapturePlayerData::func_v4() {
-    return mUnk_0a;
-}
-
-s32 CCapturePlayerData::func_v6() {
-    return mUnk_0b;
-}
-
 s32 CCaptureContext::func_v17() {
     return 0;
 }

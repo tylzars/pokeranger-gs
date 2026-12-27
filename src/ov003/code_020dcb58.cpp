@@ -441,10 +441,6 @@ void CCapturePlayer::func_v12(s32 a1, s32 a2) {
     }
 }
 
-s32 CCapturePlayerData::func_v8() {
-    return mUnk_0c;
-}
-
 void CCapturePlayer::func_ov003_020dde30() {
     struct Unk020418d4Z *v1;
     CCaptureContext *v2;
