@@ -64,8 +64,8 @@ void CActor::func_v2(s32 a1) {
     v3 = mUnk_b0.mUnk_04.mUnk_04 - w.mUnk_04;
     if (v4 != 0 || v3 != 0) {
         v5 = FX_Atan2Idx(v3, v4);
-        mUnk_134.mUnk_00 = ((s16 *) &FX_SinCosTable_)[(v5 >> 4 << 1) + 1];
-        v6 = ((s16 *) &FX_SinCosTable_)[v5 >> 4 << 1];
+        mUnk_134.mUnk_00 = FX_SinCosTable_[(v5 >> 4 << 1) + 1];
+        v6 = FX_SinCosTable_[v5 >> 4 << 1];
         mUnk_134.mUnk_04 = v6;
         if (mUnk_120 == 1) {
             v7 = mUnk_124;

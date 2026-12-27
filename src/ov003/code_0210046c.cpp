@@ -299,7 +299,7 @@ void CSkyContext::func_v0(s32 a1) {
     CSkyShotObjectManage *v3;
     u32 v4;
 
-    SetSyscallPage(7, (u8 *) data_ov003_0211c9c8);
+    SetSyscallPage(7, data_ov003_0211c9c8);
     data_020b617c.func_02021c8c();
     data_020b617c.func_02021c30(0);
     mUnk_e54 = &data_ov003_02126334;

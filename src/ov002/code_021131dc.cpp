@@ -164,7 +164,7 @@ void CCommuTextPrimitive::func_ov002_02113460() {
     sp4.mSzByte = 0x20;
     sp4.mRawData = mUnk_1104;
     func_0200c710(v4, &sp4);
-    func_0200c738(v4, (u8 *) &data_020ab234.mUnk_0c, 0, 0, 0);
+    func_0200c738(v4, &data_020ab234.mUnk_0c, 0, 0, 0);
     mUnk_100 = v4;
     SumTexVramBlockSizes();
 }

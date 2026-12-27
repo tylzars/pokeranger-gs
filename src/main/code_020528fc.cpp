@@ -270,7 +270,7 @@ ScriptBlock *CPokemonSkillScriptManage::func_02052cc4(s32 a1) {
 }
 
 void func_02052d50(void) {
-    SetSyscallPage(9, (u8 *) data_020a8730);
+    SetSyscallPage(9, data_020a8730);
 }
 
 CPokemonSkill::CPokemonSkill() : mUnk_80(0), mUnk_19c(0) {}
@@ -789,8 +789,8 @@ s32 CPokemonSkill::func_02053fac() {
                     v13 = &mUnk_198[v12];
                     v12++;
                     v13->mUnk_148.mUnk_22 = 0;
-                    v13->mUnk_148.mUnk_24 = ((struct UnkS16x2 *) &FX_SinCosTable_)[v13->mUnk_148.mUnk_22 >> 4].mUnk_00;
-                    v13->mUnk_148.mUnk_28 = ((struct UnkS16x2 *) &FX_SinCosTable_)[v13->mUnk_148.mUnk_22 >> 4].mUnk_02;
+                    v13->mUnk_148.mUnk_24 = FX_SinCosTable_[(v13->mUnk_148.mUnk_22 >> 4) * 2];
+                    v13->mUnk_148.mUnk_28 = FX_SinCosTable_[(v13->mUnk_148.mUnk_22 >> 4) * 2 + 1];
                 } while (v12 < mUnk_18c);
             }
             v14 = mUnk_184;

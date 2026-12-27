@@ -95,7 +95,7 @@ extern struct Unkov002_02113460Y *data_020ab224;
 void func_0200c4f4(s32 a0, CTextureBase *a1);
 void func_0200c704(s32 a0);
 void func_0200c710(struct Unkov002_02113460Y *a0, NNSG2dPaletteData *a1);
-void func_0200c738(struct Unkov002_02113460Y *a0, u8 *a1, s32 a2, s32 a3, s32 a4);
+void func_0200c738(struct Unkov002_02113460Y *a0, void *a1, s32 a2, s32 a3, s32 a4);
 s32 func_0200cd0c(s32 a0, struct Unkov002_02113460Y *a1);
 void func_0200cd74(s32 a0);
 void func_0200cdcc(s32 a0);

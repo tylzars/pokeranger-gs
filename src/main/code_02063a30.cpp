@@ -238,8 +238,8 @@ void CTutorialObject::func_02064210(s32 a1, s32 a2, s32 a3, s32 a4) {
     v2 = mUnk_278;
     v3 = func_v11();
     Unk020031ac pos;
-    pos.mUnk_04 = v3->mUnk_04 - FX_Mul(((s16 *) &FX_SinCosTable_)[v1], v2);
-    pos.mUnk_00 = v3->mUnk_00 - FX_Mul(((s16 *) &FX_SinCosTable_)[v1 + 1], v2);
+    pos.mUnk_04 = v3->mUnk_04 - FX_Mul(FX_SinCosTable_[v1], v2);
+    pos.mUnk_00 = v3->mUnk_00 - FX_Mul(FX_SinCosTable_[v1 + 1], v2);
     mUnk_268 = pos.mUnk_00;
     mUnk_26c = pos.mUnk_04;
     mUnk_25c = 4;

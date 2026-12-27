@@ -89,7 +89,7 @@ void CDemoScene::LoadResource() {
 }
 
 void CDemoScene::func_v14() {
-    SetSyscallPage(0xe, ((u8 *) &data_ov028_020dceb4));
+    SetSyscallPage(0xe, &data_ov028_020dceb4);
     data_020b617c.func_02021c8c();
     data_020b617c.func_02021d6c(0x1fb);
     data_020b617c.func_02021d6c(0x14f);

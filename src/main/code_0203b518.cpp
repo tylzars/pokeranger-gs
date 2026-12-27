@@ -292,11 +292,11 @@ void CEnvEffectEmitPrim::func_v3(IDrawableListener *a1) {
         G3_Translate(a0->mUnk_88, a0->mUnk_8c, 0);
         if (a0->mUnk_f8 == 1) {
             v9 = a0->mUnk_112 >> 4 << 1;
-            MultRotationX(((s16 *) &FX_SinCosTable_)[v9], ((s16 *) &FX_SinCosTable_)[v9 + 1]);
+            MultRotationX(FX_SinCosTable_[v9], FX_SinCosTable_[v9 + 1]);
             v10 = a0->mUnk_110 >> 4 << 1;
-            MultRotationY(((s16 *) &FX_SinCosTable_)[v10], ((s16 *) &FX_SinCosTable_)[v10 + 1]);
+            MultRotationY(FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
             v11 = a0->mUnk_104 >> 4 << 1;
-            G3_RotZ(((s16 *) &FX_SinCosTable_)[v11], ((s16 *) &FX_SinCosTable_)[v11 + 1]);
+            G3_RotZ(FX_SinCosTable_[v11], FX_SinCosTable_[v11 + 1]);
         }
         G3_Translate(-v7, -v8, 0);
         G3_Scale(a0->mUnk_1b8.mUnk_00.mUnk_0c, a0->mUnk_1b8.mUnk_00.mUnk_10, 0x1000);

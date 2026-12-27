@@ -194,7 +194,7 @@ void CEnvEffectPokemonTeleport::func_v3(IDrawableListener *a1) {
             G3_Translate(mUnk_88, v11, 0);
             if (v3->mUnk_0c == 1) {
                 v12 = v3->mUnk_10 >> 4 << 1;
-                G3_RotZ(((s16 *) &FX_SinCosTable_)[v12], ((s16 *) &FX_SinCosTable_)[v12 + 1]);
+                G3_RotZ(FX_SinCosTable_[v12], FX_SinCosTable_[v12 + 1]);
             }
             G3_Translate(-v7, -v10, 0);
             v13 = mUnk_124.mUnk_00.mUnk_10;

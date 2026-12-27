@@ -60,7 +60,7 @@ void UnpackScriptName(s32 *a0, s32 a1) {
 
 void InitScriptTables(void) {
     gScriptTables.mUnk_00 = 0;
-    SetSyscallPage(0, (u8 *) gSyscallPage0);
+    SetSyscallPage(0, gSyscallPage0);
 }
 
 static inline BOOL FindFunctionEntry_inline(const struct ScriptNameWords *a0, const struct ScriptNameWords *a1) {
@@ -135,7 +135,7 @@ void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3) {
     } while (v2 < v0->mUnk_08);
 }
 
-s32 SetSyscallPage(s32 a0, u8 *a1) {
+s32 SetSyscallPage(s32 a0, void *a1) {
     data_020c20cc[a0] = (Unk020c20cc *) a1;
     return a0;
 }

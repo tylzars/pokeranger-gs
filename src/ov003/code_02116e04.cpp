@@ -96,7 +96,7 @@
 #include "ov002/code_020e4224.h"
 
 void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
-    SetSyscallPage(8, (u8 *) data_ov003_0211c608);
+    SetSyscallPage(8, data_ov003_0211c608);
     func_02052d50();
     mUnk_50 = a1;
     func_v10();

@@ -56,7 +56,7 @@ void CWaterScene::LoadResource() {
 }
 
 void CWaterScene::func_ov023_020d0314() {
-    SetSyscallPage(5, (u8 *) data_ov023_020d8c80);
+    SetSyscallPage(5, data_ov023_020d8c80);
     data_020b617c.func_02021c8c();
     data_020b617c.func_02021d6c(0xb0);
     data_020b617c.func_02021c30(0);

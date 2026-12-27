@@ -1439,7 +1439,7 @@ alias func_02064610 _Z13func_02064610v 0
 alias func_02064628 _Z13func_02064628v 0
 alias func_02064684 _Z13func_02064684P8UnkS32x3 0
 alias func_0206588c _Z13func_0206588ciiii 0
-alias SetSyscallPage _Z14SetSyscallPageiPh 0
+alias SetSyscallPage _Z14SetSyscallPageiPv 0
 alias func_02065940 _ZN12ScriptRunner13func_02065940EPhi 0
 alias func_02065998 _Z13func_02065998PKcz 0
 alias PushCall _ZN12ScriptRunner8PushCallEP11ScriptBlocki 0
@@ -4534,7 +4534,7 @@ alias _Z13func_0200ad34z _ZN18UnkStruct_0200ab4013func_0200ad34EiiP9GXOamAttriP1
 alias _Z13func_0200b110z _Z13func_0200b110iiP9GXOamAttri 0
 alias _Z13func_0200befcPv _ZN17CTextureVramBlockD1Ev 0
 alias _Z13func_0200c4f4z _Z13func_0200c4f4iP12CTextureBase 0
-alias _Z13func_0200c738z _Z13func_0200c738P18Unkov002_02113460YPhiii 0
+alias _Z13func_0200c738z _Z13func_0200c738P18Unkov002_02113460YPviii 0
 alias _Z13func_0200c988z _ZN12Unk0200c988BC1Ev 0
 alias _Z13func_0200cd0cz _Z13func_0200cd0ciP18Unkov002_02113460Y 0
 alias _Z13func_0200d114z _Z13func_0200d114P11Unk020031acS0_S0_ 0
@@ -6017,7 +6017,7 @@ alias func_0200c4c4 _ZN11Unk020ab01413func_0200c4c4Eiiii 0
 alias func_0200c4f4 _Z13func_0200c4f4iP12CTextureBase 0
 alias func_0200c54c _ZN11Unk020ab01413func_0200c54cEi 0
 alias func_0200c6c0 _ZN11Unk0200c6a813func_0200c6c0Ei 0
-alias func_0200c738 _Z13func_0200c738P18Unkov002_02113460YPhiii 0
+alias func_0200c738 _Z13func_0200c738P18Unkov002_02113460YPviii 0
 alias func_0200c800 _ZN11Unk020ab234D1Ev 0
 alias func_0200c8b0 _ZN11Unk020ab23413func_0200c8b0Ei 0
 alias func_0200c988 _ZN12Unk0200c988BC1Ev 0

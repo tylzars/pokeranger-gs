@@ -114,10 +114,10 @@ void CEnvEffectStorm::func_0202ab78(struct Unk0202ab18 *a1) {
 
     v1 = a1->mUnk_18;
     v2 = a1->mUnk_14 >> 4 << 1;
-    v3 = ((s16 *) &FX_SinCosTable_)[v2];
+    v3 = FX_SinCosTable_[v2];
     sp30.x = (s32) (((s64) v1 * v3 + 0x800) >> 12) + 0x80000;
     sp30.y = 0;
-    sp30.z = (s32) (((s64) v1 * (((s16 *) &FX_SinCosTable_)[v2 + 1]) + 0x800) >> 12) + 0x58000;
+    sp30.z = (s32) (((s64) v1 * (FX_SinCosTable_[v2 + 1]) + 0x800) >> 12) + 0x58000;
     MTX_Identity43_(&sp0);
     MTX_RotX43_(&sp0, SIN_OF_ANGLE(DEG_TO_ANGLE(315 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(315 << 12)));
     MTX_MultVec43(&sp30, &sp0, &sp3c);

@@ -89,7 +89,7 @@ void CDoubleScreenScene::LoadResource() {
 }
 
 void CDoubleScreenScene::func_ov025_020d0310() {
-    SetSyscallPage(0xc, (u8 *) data_ov025_020d28a8);
+    SetSyscallPage(0xc, data_ov025_020d28a8);
     data_020b617c.func_02021c8c();
     mUnk_14->func_ov025_020d0588();
     mUnk_14->func_ov025_020d05e4();

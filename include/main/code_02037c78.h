@@ -138,7 +138,7 @@ static inline void func_02037c78_inline(Unk020031ac *a0, struct Unk020382f0B *a1
     d.z = a.mUnk_04;
     MTX_Identity43_(&m);
     b <<= 0xc;
-    MTX_RotX43_((u8 *) &m, FX_SinCosTable_[DEG_TO_ANGLE(b) >> 4 << 1],
+    MTX_RotX43_(&m, FX_SinCosTable_[DEG_TO_ANGLE(b) >> 4 << 1],
                 FX_SinCosTable_[(DEG_TO_ANGLE(b) >> 4 << 1) + 1]);
     MTX_MultVec43(&d, &m, &c);
     s32 y = a1->mUnk_04 + c.z;

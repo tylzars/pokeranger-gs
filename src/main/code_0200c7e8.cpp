@@ -211,7 +211,7 @@ void Unk020ab234::func_0200cce4(struct Unkov002_02113460Y *a1, s32 a2, s32 a3, s
     if (a1 == 0) {
         return;
     }
-    func_0200c738(a1, (u8 *) &mUnk_0c, a2, a3, a4);
+    func_0200c738(a1, &mUnk_0c, a2, a3, a4);
 }
 
 s32 func_0200cd0c(s32 a0, struct Unkov002_02113460Y *a1) {

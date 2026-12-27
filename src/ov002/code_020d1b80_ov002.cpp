@@ -363,11 +363,11 @@ void CFieldScene::InitData(s32 a1, s32 a2) {
     Unk0203f4a8 *v1;
     CFieldContext *v3;
 
-    SetSyscallPage(3, (u8 *) data_ov002_02125860);
-    SetSyscallPage(4, (u8 *) data_ov002_02125d3c);
-    SetSyscallPage(6, (u8 *) data_ov002_02125e74);
-    SetSyscallPage(0xa, (u8 *) data_ov002_02125fdc);
-    SetSyscallPage(0x10, (u8 *) data_ov002_021260c0);
+    SetSyscallPage(3, data_ov002_02125860);
+    SetSyscallPage(4, data_ov002_02125d3c);
+    SetSyscallPage(6, data_ov002_02125e74);
+    SetSyscallPage(0xa, data_ov002_02125fdc);
+    SetSyscallPage(0x10, data_ov002_021260c0);
     if (a2 != 0) {
         data_020b4da4.Init(1, 0, 1);
     }

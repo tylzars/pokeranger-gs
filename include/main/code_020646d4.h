@@ -270,7 +270,7 @@ extern Unk020c20cc *data_020c20cc[];
 
 s32 FindFunctionCode(struct ScriptBlock *a0, const s8 *a1);
 void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3);
-s32 SetSyscallPage(s32 a0, u8 *a1);
+s32 SetSyscallPage(s32 a0, void *a1);
 struct Unk01ff8050B *func_02065998(const char *a0, ...);
 
 struct Unk01ff8050B;

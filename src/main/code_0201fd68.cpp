@@ -732,7 +732,7 @@ s32 func_02021670(void) {
 
 void func_02021678(s32 a0) {
     InitScriptTables();
-    SetSyscallPage(2, (u8 *) data_020a2f18);
+    SetSyscallPage(2, data_020a2f18);
 }
 
 UnkStruct_02021694 data_020b6160;

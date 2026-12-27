@@ -98,10 +98,10 @@ void CEnvEffectStormSmoke::func_0202dae4(struct Unk0202da6cB *a1) {
 
     v1 = a1->mUnk_18;
     v2 = a1->mUnk_14 >> 4 << 1;
-    v3 = ((s16 *) &FX_SinCosTable_)[v2];
+    v3 = FX_SinCosTable_[v2];
     sp30.x = (s32) (((s64) v1 * v3 + 0x800) >> 12) + 0x80000;
     sp30.y = 0;
-    sp30.z = (s32) (((s64) v1 * (((s16 *) &FX_SinCosTable_)[v2 + 1]) + 0x800) >> 12) + 0x80000;
+    sp30.z = (s32) (((s64) v1 * (FX_SinCosTable_[v2 + 1]) + 0x800) >> 12) + 0x80000;
     MTX_Identity43_(&sp0);
     MTX_RotX43_(&sp0, SIN_OF_ANGLE(DEG_TO_ANGLE(315 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(315 << 12)));
     MTX_MultVec43(&sp30, &sp0, &sp3c);
@@ -320,7 +320,7 @@ void CEnvEffectStormSmoke::func_v3(IDrawableListener *a1) {
                     reg_G3_MTX_TRANS = y;
                     reg_G3_MTX_TRANS = 0;
                     s32 angle = (u16) mUnk_70 >> 4;
-                    G3_RotZ(((s16 *) &FX_SinCosTable_)[angle * 2], ((s16 *) &FX_SinCosTable_)[angle * 2 + 1]);
+                    G3_RotZ(FX_SinCosTable_[angle * 2], FX_SinCosTable_[angle * 2 + 1]);
                     G3_Translate(-w, -h, 0);
                     s32 scaleY = v5->mUnk_40.mUnk_10;
                     reg_G3_MTX_SCALE = v5->mUnk_40.mUnk_0c;

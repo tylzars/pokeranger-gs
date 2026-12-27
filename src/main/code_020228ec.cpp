@@ -217,11 +217,11 @@ s32 Unk020b6208::func_02022bd0() {
 }
 
 void func_02022be4(void) {
-    SetSyscallPage(0xb, (u8 *) data_020a8738);
+    SetSyscallPage(0xb, data_020a8738);
 }
 
 void func_02022bfc(void) {
-    SetSyscallPage(0xb, (u8 *) data_020a87b4);
+    SetSyscallPage(0xb, data_020a87b4);
 }
 
 

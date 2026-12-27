@@ -67,7 +67,7 @@ void CTutorialManage::func_02012fe4() {
     CActor *v2;
     CActorDataManage *v3;
 
-    SetSyscallPage(0xd, (u8 *) data_020a9498);
+    SetSyscallPage(0xd, data_020a9498);
     func_020639b0(1);
     func_02063264();
     CActorManage::func_v3(8);
