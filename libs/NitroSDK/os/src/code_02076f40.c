@@ -1,3 +1,4 @@
+#include "code_020776b4.h"
 #include "code_02076f40.h"
 #include "code_020771f8.h"
 #include "code_020783a8.h"
@@ -23,9 +24,8 @@
 #include "code_02078b38.h"
 #include "code_020792f0.h"
 #include "code_0207f908.h"
-
-s32 OS_SaveContext(OSThread *context);
-void OS_LoadContext(OSThread *context);
+#include "mi_memory.h"
+#include "thread_context_save_and_load.h"
 
 // Adds 1 to the thread id counter and returns the new value.
 u32 OSi_GetUnusedThreadId(void) {
@@ -159,9 +159,6 @@ void OSi_RemoveThreadFromList(OSThread *thread) {
     }
 }
 
-s32 OS_SaveContext(OSThread *context);
-void OS_LoadContext(OSThread *context);
-
 void OSi_RescheduleThread(void) {
     OSThreadInfo *system;
     OSThread *next;
@@ -241,9 +238,6 @@ s32 OS_IsThreadAvailable(void) {
     return OSi_IsThreadInitialized;
 }
 
-void OS_LoadContext(OSThread *context);
-asm void MIi_CpuClear32(u32 data, void *dest, u32 size);
-
 void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio) {
     OSIntrMode enabled = OS_DisableInterrupts();
     u32 stackTop;
@@ -275,9 +269,6 @@ void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *st
     thread->mSpecific[3] = NULL;
     OS_RestoreInterrupts(enabled);
 }
-
-void OS_LoadContext(OSThread *context);
-asm void MIi_CpuClear32(u32 data, void *dest, u32 size);
 
 void OS_ExitThread(void) {
     OS_DisableInterrupts();
@@ -344,8 +335,6 @@ void OS_DestroyThread(OSThread *thread) {
     OS_RestoreInterrupts(enabled);
     OS_RescheduleThread();
 }
-
-void KillThreadWithPriority(OSThread *thread, void *arg, u32 priority);
 
 void KillThread(OSThread *thread, s32 arg) {
     KillThreadWithPriority(thread, arg, OS_GetThreadPriority(thread));

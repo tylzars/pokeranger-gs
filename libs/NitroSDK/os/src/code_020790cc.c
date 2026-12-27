@@ -1,7 +1,6 @@
 #include "code_020790cc.h"
-
-void MIi_CpuCopy16(const void *src, void *dest, u32 size);
-void MI_CpuCopy8(const void *src, void *dest, u32 size);
+#include "code_02079d64.h"
+#include "mi_memory.h"
 
 // Copies the 6-byte MAC address from the fixed system block into macAddress.
 void OS_GetMacAddress(void *macAddress) {

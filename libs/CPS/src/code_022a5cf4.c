@@ -8,6 +8,8 @@
 #include "tcp_ip_stack.h"
 #include "code_022a5bec.h"
 #include "ov004/code_020808dc.h"
+#include "code_022a5324.h"
+#include "code_022a5cf4.h"
 
 s32 CompareTextWithWildcard(s8 *text, s8 *pattern) {
     s32 textPartLength;
@@ -33,9 +35,6 @@ s32 CompareTextWithWildcard(s8 *text, s8 *pattern) {
         text += textPartLength - patternPartLength;
     }
 }
-
-s32 CheckTransformedBytesHoldPaddedDigest(struct HttpsState *httpsState, struct CPSCaInfo *authority);
-s32 CompareTextWithWildcard(s8 *text, s8 *pattern);
 
 void ParseAndCheckItemListMessage(HttpsState *httpsState, u8 *cursor) {
     s32 unused;

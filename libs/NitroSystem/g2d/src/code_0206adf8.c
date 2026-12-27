@@ -88,8 +88,6 @@ s32 OBJSizeToShape(const u8 *pSize) {
     return gObjShapes[pSize[1]][pSize[0]];
 }
 
-s32 GetCharIndex1D(u32 charX, u32 charY, s32 areaWidth, s32 areaHeight, s32 objWidthShift, s32 objHeightShift);
-
 void ClearChar(u8 *pChar, s32 startX, s32 startY, s32 width, s32 height, u32 cl8, s32 dstBpp) {
     u32 color;
     u32 *pRow;

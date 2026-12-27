@@ -2,9 +2,6 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "cache_flush_and_invalidate.h"
 
-void IC_InvalidateAll(void);
-void InvalidateEntireDataCache(void);
-
 void ReadHeaderAndTwoRegionsFromCard(void) {
     u32 romOffset;
     u32 mainRomOffset;

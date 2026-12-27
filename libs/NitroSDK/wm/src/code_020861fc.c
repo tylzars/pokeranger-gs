@@ -1,7 +1,6 @@
 #include "code_020861fc.h"
 #include "code_02085fe8.h"
-
-asm void MIi_CpuClear32(u32 data, void *dest, u32 size);
+#include "mi_memory.h"
 
 int WM_StartMP(WirelessMessageCallback cb, u32 a, u32 b, u32 c, u16 e, u16 f) {
     struct MpStartParam t;

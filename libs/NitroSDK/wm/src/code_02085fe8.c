@@ -2,9 +2,8 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_020846d0.h"
 #include "code_02085048.h"
-
-asm void MIi_CpuClear32(u32 data, void *dest, u32 size);
-asm void MIi_CpuCopy32(const void *src, void *dest, u32 size);
+#include "mi_memory.h"
+#include "code_02079c48.h"
 
 int WMi_StartMP(WirelessMessageCallback cb, u32 a, int b, u32 c, u16 e, void *f) {
     WMArm9Buf *w = GetSystemWork();

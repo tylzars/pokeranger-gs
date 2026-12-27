@@ -17,6 +17,7 @@
 #include "code_022a679c.h"
 #include "code_0208e2f0.h"
 #include "code_022a6084.h"
+#include "code_022a9d08.h"
 
 void ParseOfferMessage(HttpsState *httpsState, u8 *message) {
     u8 idLength;
@@ -40,8 +41,6 @@ void ParseOfferMessage(HttpsState *httpsState, u8 *message) {
         }
     }
 }
-
-void CPSi_big_montpower(u16 *result, u16 *base, u16 *exponent, s32 digitCount, u16 *modulus);
 
 void decrypt_premaster_secret(u8 *secret, u8 *encrypted, CPSPrivateKey *privateKey) {
     s32 n;

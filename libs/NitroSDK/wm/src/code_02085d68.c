@@ -1,9 +1,7 @@
 #include "code_02085d68.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_020846d0.h"
-
-asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
-asm void MI_CpuFill8(void *dest, u8 data, u32 size);
+#include "code_02079d64.h"
 
 // Ends the scan (command 11). Needs state 5.
 s32 WM_EndScan(WirelessMessageCallback callback) {

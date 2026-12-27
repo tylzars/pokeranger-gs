@@ -20,8 +20,6 @@
 
 struct SvcLocWork *gSvcLocWork;
 
-s32 ParseSvcLocResponse(void);
-
 s32 UpdateSvcLoc(void) {
     struct SvcLocWork *work;
 

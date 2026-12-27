@@ -26,9 +26,7 @@
 #include "code_022a7ab8.h"
 #include "code_022a7e44.h"
 #include "code_022a7ff4.h"
-
-s32 ResetHttpsState(CPSSoc *connection);
-s32 SendDcfDataParts(s32 destMac, s32 header, s32 headerLength, s32 body, s32 bodyLength);
+#include "code_022ac5a0.h"
 
 u16 gEport;
 u8 gSendFailed;
@@ -286,16 +284,12 @@ s32 ip_islocal(s32 address) {
     return result;
 }
 
-s32 ip_islocal(s32 address);
-
 u32 get_targetip(u32 address) {
     if (ip_islocal(address) == 0) {
         address = CPSGatewayIp;
     }
     return address;
 }
-
-s32 ip_islocal(s32 address);
 
 s32 is_broadcast(s32 address) {
     s32 result;
@@ -335,8 +329,6 @@ BOOL maccmp(const u16 *first, const u16 *second) {
 }
 
 u8 gIpv4LlcSnapHeader[12] = {0xaa, 0xaa, 0x03, 0, 0, 0, 8, 0};
-
-s32 ip_islocal(s32 address);
 
 u8 gMacBroadcast[8] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0};
 
@@ -578,9 +570,6 @@ void reg_arpcache(u8 *mac, u32 address, u32 allowNewEntry) {
     }
 }
 
-u8 *arprequest(u32 address);
-u8 *inq_arpcache(u32 address);
-
 void send_ether(u8 *header, u32 headerLength, void *body, u32 bodyLength, u32 addressTo, u16 type) {
     u8 *destMac;
 
@@ -609,8 +598,6 @@ void send_ether(u8 *header, u32 headerLength, void *body, u32 bodyLength, u32 ad
     MI_CpuCopy8(CPSMyMac, header - 8, sizeof(CPSMyMac));
     send_packet(header - 0xe, headerLength + 0xe, body, bodyLength);
 }
-
-void reg_arpcache(u8 *mac, u32 address, u32 allowNewEntry);
 
 void put_in_buffer(const void *sourceAddress, const void *destAddress, u8 *firstBuffer, u32 firstSize,
                    void *secondBuffer, u32 secondSize);
@@ -906,10 +893,6 @@ void dispatch_arp(struct ArpPacket *packet, u32 length) {
     }
 }
 
-u8 *inq_arpcache(u32 address);
-void send_ip(void *header, s32 headerLength, void *body, u32 bodyLength, u32 addressTo, u8 protocol);
-void send_arprequest(u32 address);
-
 void reply_icmp(IpHeader *ipHeader, IcmpHeader *icmp, u32 length) {
     u32 senderAddress;
     u32 targetAddress;
@@ -995,9 +978,6 @@ void dispatch_icmp(IpHeader *ipHeader, IcmpHeader *icmp, s32 length) {
         }
     }
 }
-
-void send_arprequest(u32 address);
-u8 *inq_arpcache(u32 address);
 
 CPSSoc *check_listener(const IpHeader *ipHeader, const TcpHeader *tcpHeader) {
     CPSSoc *socket;
@@ -1575,9 +1555,6 @@ IpHeader *check_frag(IpHeader *packet, u32 *fragmented) {
     return rebuilt;
 }
 
-s32 ip_isme(s32 address);
-void reg_arpcache(u8 *mac, u32 address, u32 allowNewEntry);
-
 void dispatch_ip(IpHeader *packet, u32 length) {
     u32 mustFree;
 
@@ -1624,9 +1601,6 @@ void dispatch_ip(IpHeader *packet, u32 length) {
         }
     }
 }
-
-void throw_packet(void);
-void dispatch_ip(IpHeader *packet, u32 length);
 
 void tcpip(void) {
     u32 length;
@@ -1830,8 +1804,6 @@ void CPS_TcpShutdown(void) {
     CPSi_TcpShutdownRaw(socket);
 }
 
-void yield_thread(void);
-
 void CPS_TcpClose(void) {
     CPSSoc *socket;
     s32 startTick;
@@ -1985,16 +1957,12 @@ s32 tcp_write_do(const u8 *buffer, s32 length, CPSSoc *socket, s32 probeFlag) {
     return segmentLength;
 }
 
-s32 tcp_write_do(const u8 *buffer, s32 length, CPSSoc *socket, s32 probeFlag);
-
 void tcp_write_do2(const u8 *buffer, s32 length, const u8 *secondBuffer, s32 secondLength, CPSSoc *socket,
                    s32 probeFlag) {
     if (tcp_write_do(buffer, length, socket, probeFlag) != 0 && secondLength != 0) {
         tcp_write_do(secondBuffer, secondLength, socket, 0);
     }
 }
-
-void yield_thread(void);
 
 s32 CPSi_TcpWrite2Raw(const u8 *buffer, u32 length, const u8 *secondBuffer, s32 secondLength, CPSSoc *socket) {
     s32 bytesWritten;
@@ -2057,7 +2025,6 @@ s32 CPSi_TcpWrite2Raw(const u8 *buffer, u32 length, const u8 *secondBuffer, s32 
     return bytesWritten;
 }
 
-s32 CPSi_TcpWrite2Raw(const u8 *buffer, u32 length, const u8 *secondBuffer, s32 secondLength, CPSSoc *socket);
 s32 SendHttpsBytesInChunks(const u8 *firstBytes, u32 firstLength, const u8 *secondBytes, u32 secondLength,
                            CPSSoc *connection);
 
@@ -2149,9 +2116,6 @@ void CPS_SocFlush(void) {
     }
 }
 
-void send_arprequest(u32 address);
-void reset_network_vars(u32 reason);
-
 void set_fixed_ip(void) {
     s32 startTick;
 
@@ -2170,8 +2134,6 @@ void set_fixed_ip(void) {
         }
     }
 }
-
-s32 dhcp_request_server(u32 *sleep, s32 mode);
 
 void scavenger(void) {
     u32 dhcpDelay;
@@ -2442,8 +2404,6 @@ struct DhcpMessage {
     /* ec */ u8 mOptions[0x4];
 };
 
-void yield_thread(void);
-
 static inline u16 func_ov004_022a4600_swap16(u16 a) {
     return (u16) ((a >> 8) | (a << 8));
 }
@@ -2533,8 +2493,6 @@ s32 dhcp_analyze_response(u32 queryId, s32 retry) {
     }
     return state;
 }
-
-s32 dhcp_analyze_response(u32 queryId, s32 retry);
 
 BOOL dhcp_discover_server(void) {
     u32 queryId;
@@ -2642,8 +2600,6 @@ struct DnsQueryPacket {
     /* 0a */ u16 mAdditionalCount;
     /* 0c */ u8 mQuestion[0x30];
 };
-
-void yield_thread(void);
 
 static inline u16 func_ov004_022a4b40_swap16(u16 a) {
     return (u16) ((a >> 8) | (a << 8));

@@ -6,6 +6,7 @@
 #include "code_0207699c.h"
 #include "ov004/application.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_02078ce0.h"
 
 static u16 gTickInitialized;
 static int OSi_NeedResetTimer;
@@ -31,8 +32,6 @@ void OS_InitTick(void) {
 u32 OS_IsTickAvailable(void) {
     return gTickInitialized;
 }
-
-asm void AlarmTimerEntry(void *arg);
 
 void OSi_CountUpTick(void) {
     gTickOverflowCount++;

@@ -30,6 +30,7 @@
 #include "code_02270ad4.h"
 #include "code_0226f034.h"
 #include "code_022756e0.h"
+#include "code_0226fc78.h"
 
 typedef s32 (*FN)();
 s32 _Z16InitRc4ByteStateP12Rc4ByteStatePhj();
@@ -44,8 +45,6 @@ char *GetAuthNasUrl(void) {
 }
 
 struct AuthGlobals gAuthGlobals;
-
-s32 DWCi_Auth_Start(s32 getWiFiInfoFromFlash);
 
 s32 DWC_Auth_Create(struct AuthCreateParams *createParams, struct Http *http) {
     void *(*alloc)(char *, s32);
@@ -182,8 +181,6 @@ s32 DWCi_Auth_Start(s32 getWiFiInfoFromFlash) {
     DWC_Http_StartThread(gAuthGlobals.mAuth->mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
     return 0;
 }
-
-s32 DWCi_Auth_Start(s32 getWiFiInfoFromFlash);
 
 void DWCi_Auth_Thread(void *authAddress) {
     s32 n = 0;

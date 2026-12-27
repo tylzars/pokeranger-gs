@@ -2,6 +2,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_020846d0.h"
 #include "code_020864a4.h"
+#include "code_02079d64.h"
 
 s32 WM_StartDCF(WirelessMessageCallback callback, void *recvBuf, u32 recvBufSize) {
     WMArm9Buf *work;
@@ -31,8 +32,6 @@ s32 WM_StartDCF(WirelessMessageCallback callback, void *recvBuf, u32 recvBufSize
     }
     return sendResult;
 }
-
-asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
 
 s32 WM_SetDCFData(WirelessMessageCallback callback, const void *destAdr, void *sendData, u16 sendDataSize) {
     WMArm9Buf *work;

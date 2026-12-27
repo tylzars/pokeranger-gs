@@ -619,6 +619,26 @@ extern s32 CPSNetMask;
 extern s32 CPSGatewayIp;
 extern void (*CPSiFree)(void *block);
 extern MATHRandContext32 CPSiRand32ctx;
+s32 CPS_CalmDown(void);
+void CPS_Cleanup(void);
+s32 CPS_SocGetEport(void);
+void CPS_TcpClose(void);
+s32 CPSi_TcpWrite2Raw(const u8 *buffer, u32 length, const u8 *secondBuffer, s32 secondLength, CPSSoc *socket);
+u8 *arprequest(u32 address);
+s32 dhcp_analyze_response(u32 queryId, s32 retry);
+s32 dhcp_request_server(u32 *sleep, s32 mode);
+void dispatch_ip(IpHeader *packet, u32 length);
+u8 *inq_arpcache(u32 address);
+s32 ip_islocal(s32 address);
+s32 ip_isme(s32 address);
+void reg_arpcache(u8 *mac, u32 address, u32 allowNewEntry);
+void reset_network_vars(u32 reason);
+void send_arprequest(u32 address);
+void send_ip(void *header, s32 headerLength, void *body, u32 bodyLength, u32 addressTo, u8 protocol);
+s32 tcp_write_do(const u8 *buffer, s32 length, CPSSoc *socket, s32 probeFlag);
+void throw_packet(void);
+void yield_thread(void);
+
 #ifdef __cplusplus
 }
 #endif

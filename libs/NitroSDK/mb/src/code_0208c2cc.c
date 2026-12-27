@@ -5,8 +5,10 @@
 #include "code_02076de4.h"
 #include "code_0207b834.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "main/bios_calls.h"
+#include "data_access_permissions.h"
+#include "lock_id_and_cartridge_unlock.h"
 
-void CpuSet(const void *src, void *dst, u32 control);
 CTRDGState gCartridgeWork;
 u32 gCtrdgEnabled;
 
@@ -17,8 +19,6 @@ void CTRDGi_InitCommon(void) {
     CpuSet(&zero, &gCartridgeWork, 0x05000001);
     gCartridgeWork.id = OS_GetLockID();
 }
-
-void OS_UnLockCartridge(u16 lockID);
 
 int CTRDG_IsOptionCartridge(void) {
     if (CTRDG_IsExisting() != 0) {
@@ -110,8 +110,6 @@ void CTRDGi_SendtoPxi(u32 data) {
         WaitByLoop(1);
     }
 }
-
-void OS_SetDPermissionsForProtectionRegion(u32 clear, u32 set);
 
 void CTRDG_Enable(u32 v) {
     u32 e = OS_DisableInterrupts();

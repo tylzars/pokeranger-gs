@@ -1,4 +1,5 @@
 #include "code_0226d5b8.h"
+#include "code_0226d5b8.h"
 #include "types.h"
 #include "code_02079d64.h"
 #include "code_0226ebe8.h"
@@ -10,7 +11,7 @@
 #include "code_022a9fb4.h"
 #include "code_0226c99c.h"
 #include "code_02271c74.h"
-void DWCi_AC_GetNintendoUSBWepKey(const u8 *input, u8 *output);
+#include "code_0226d7bc.h"
 
 u32 FillApWepKey(struct ACWORK *work, u32 type, WCMWepDesc *wepKey) {
     DWCMemPage *userInfo;
@@ -50,8 +51,6 @@ u32 FillApWepKey(struct ACWORK *work, u32 type, WCMWepDesc *wepKey) {
     }
     return 0;
 }
-
-BOOL CleanupSocketApi(void);
 
 u32 DWCi_AC_CloseNetwork(u8 *phase) {
     u8 phaseValue;

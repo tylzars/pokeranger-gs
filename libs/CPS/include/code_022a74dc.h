@@ -10,6 +10,8 @@ extern "C" {
 extern const u8 gNoCertificateAlert[];
 
 void SendOneByteRecordAndMessageDigests(struct CPSSoc *connection);
+void SendOfferRecord(CPSSoc *connection);
+void send_client_key_exchange(CPSSoc *connection);
 
 #ifdef __cplusplus
 }

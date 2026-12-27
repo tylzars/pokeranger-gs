@@ -8,9 +8,6 @@
 #include "code_022a6498.h"
 #include "code_022a6ef0.h"
 
-void send_client_key_exchange(CPSSoc *connection);
-void SendOfferRecord(CPSSoc *connection);
-
 s32 RunSetupBySendingOfferRecord(CPSSoc *connection) {
     HttpsState *httpsState;
     s32 state;

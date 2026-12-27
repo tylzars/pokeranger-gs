@@ -22,6 +22,8 @@ struct NvramState {
 extern "C" {
 #endif
 extern struct NvramState gNvramState;
+s32 ParseSvcLocResponse(void);
+
 #ifdef __cplusplus
 }
 #endif

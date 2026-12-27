@@ -9,8 +9,7 @@
 #include "code_0226e9c8.h"
 #include "code_0226e9f8.h"
 #include "code_02271c74.h"
-
-void *DWCi_AC_GetMemPtr(u32 name);
+#include "code_0226c57c.h"
 
 u8 DWCi_AC_Start(void) {
     u32 linkPhase;
@@ -36,8 +35,6 @@ u8 DWCi_AC_Start(void) {
     }
     return AC_PHASE_STARTING_UP;
 }
-
-void *DWCi_AC_GetMemPtr(u32 name);
 
 u32 DWCi_AC_ConnectTest(void) {
     u32 phase;

@@ -2,7 +2,7 @@
 
 #include "os_reset.h"
 #include "code_01ff8434.h"
-void OSi_DoBoot(void);
+#include "boot_jump.h"
 
 void WaitForResetThenReadCardAndBoot(void) {
     while (sResetState.mIsResetOccurred == 0) {

@@ -20,9 +20,6 @@ BOOL DWC_AC_Destroy(void) {
     return FALSE;
 }
 
-void *DWCi_AC_GetMemPtr(u32 name);
-void SetSpecifiedAp(const u8 *ssid, const u8 *wepKey, s32 wepMode);
-
 void SetSpecifiedApWithPostalCode(const u8 *ssid, const u8 *wepKey, s32 wepMode, const u8 *postalCode, s32 apType) {
     ACHOLD *hold;
 
@@ -65,8 +62,6 @@ void SetSpecifiedAp(const u8 *ssid, const u8 *wepKey, s32 wepMode) {
     work->mUserInfo[0].mWepMode = wepMode;
 }
 
-void *DWCi_AC_GetMemPtr(u32 name);
-
 void DWCi_AC_InsertApInfo(int slotIndex, void *info) {
     ACWORK *work;
     work = DWCi_AC_GetMemPtr(AC_MEM_WORK);
@@ -84,8 +79,6 @@ void *DWCi_AC_Alloc(u8 name, u32 size) {
     }
     return NULL;
 }
-
-void *DWCi_AC_GetMemPtr(u32 name);
 
 void DWCi_AC_Free(s32 name, s32 ptr, s32 size) {
     ACHOLD *hold;

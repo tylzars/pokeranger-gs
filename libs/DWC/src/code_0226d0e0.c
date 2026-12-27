@@ -3,10 +3,9 @@
 #include "code_0226c980.h"
 #include "access_point_connect.h"
 #include "code_0226d2a8.h"
-
-u32 FillApWepKey(struct ACWORK *object, u32 type, WCMWepDesc *out);
-void *DWCi_AC_GetMemPtr(u32 name);
-void DWCi_AC_GetBeacon(WMBssDesc *bssdesc);
+#include "code_0226ca8c.h"
+#include "code_0226c57c.h"
+#include "code_0226d5b8.h"
 
 void DWCi_AC_CallBackWCM(WifiReportArgument *notice) {
     ACWORK *work;

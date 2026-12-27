@@ -20,8 +20,9 @@
 #include "code_02090988.h"
 #include "code_02090b3c.h"
 #include "code_022a5324.h"
+#include "code_022a7bd8.h"
+#include "code_02273f6c.h"
 
-void CPS_SetSsl(s32 useHttps);
 extern struct CPSCaInfo gGlobalSignRootCaInfo;
 extern struct CPSCaInfo gBaltimoreRootCaInfo;
 extern struct CPSCaInfo gGteGlobalRootCaInfo;
@@ -40,8 +41,6 @@ struct CPSCaInfo *gCaInfoTable[12] = {
     &gGlobalSignRootCaInfo,   &gGteGlobalRootCaInfo,       &gGteRootCaInfo,          &gBaltimoreRootCaInfo,
     &gThawteServerCaInfo,     &gThawtePremiumServerCaInfo, &gGlobalSignRootR2CaInfo, &gNintendoCaInfo,
 };
-void CPS_TcpClose(void);
-u32 DWCi_Http_CPSCallback(u32 flags, struct HttpsState *httpsState, s32 itemIndex);
 s32 gHttpIgnoreCa;
 
 s32 DWC_Http_Create(struct Http *http, struct DWCHttpParam *param) {
@@ -419,8 +418,6 @@ u32 DWCi_Http_CPSCallback(u32 flags, struct HttpsState *httpsState, s32 itemInde
     }
     return flags;
 }
-
-s32 DWC_Auth_Base64Decode(const s8 *src, u32 srcLength, char *dst, u32 dstLength);
 
 u32 InitHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer, s32 size) {
     void *(*alloc)(char *, s32) = http->mHttpParam.mAlloc;

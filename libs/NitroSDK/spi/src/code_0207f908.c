@@ -369,8 +369,6 @@ void PMi_SendPxiData(u32 data) {
     }
 }
 
-int PMi_SetLED(u32 status);
-
 // Runs the pre-sleep callbacks, switches both backlights and the screens off, asks the other processor to sleep (wake
 // triggers trigger, key data logic | keyPattern), halts, then restores the screens and runs the post-sleep callbacks.
 // When bit 0x8 of trigger is set and IRQ request bit 0x100000 is pending after the wake, it powers off instead of

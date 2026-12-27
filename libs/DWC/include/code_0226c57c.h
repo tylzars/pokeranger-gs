@@ -115,6 +115,9 @@ extern "C" {
 
 void DWCi_AC_InsertApInfo(int slotIndex, void *info);
 void *DWCi_AC_Alloc(u8 name, u32 size);
+void DWCi_AC_Free(s32 name, s32 ptr, s32 size);
+void *DWCi_AC_GetMemPtr(u32 name);
+void SetSpecifiedAp(const u8 *ssid, const u8 *wepKey, s32 wepMode);
 
 #ifdef __cplusplus
 }

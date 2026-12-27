@@ -11,9 +11,8 @@
 #include "code_022aad80.h"
 #include "code_02086404.h"
 #include "code_022ab1b0.h"
-
-s32 CountChannelBits(s32 channelMask, s32 option);
-s32 CountLeadingZeroBits(s32 value);
+#include "set_bit_count.h"
+#include "code_022ab1a8.h"
 
 void WcmWmcbCommon(struct WirelessMessage *callback) {
     s32 result;

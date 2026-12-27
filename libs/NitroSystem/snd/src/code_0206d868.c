@@ -4,13 +4,13 @@
 #include "code_0207a7c0.h"
 #include "code_0207aaf8.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "integer_multiply_and_divide.h"
 
 void StrmAlarmCallback(void *stream) {
     FillStrmBuffer(stream, 1);
 }
 
 NNSSndStrmChannel sStrmChannel[16];
-s32 _u32_div_f(s32 a, s32 b);
 void *sStrmBufferPtrs[16];
 
 // Has the stream callback fill the next block and steps the block index.

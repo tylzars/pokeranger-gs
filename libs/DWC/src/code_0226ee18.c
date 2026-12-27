@@ -1,6 +1,7 @@
 #include "types.h"
 #include "code_02079d64.h"
 #include "code_0226f034.h"
+#include "code_0226ee18.h"
 
 extern const u8 gWepKeyByteOrder[];
 extern const u8 gWepKeyNibbleMap[];

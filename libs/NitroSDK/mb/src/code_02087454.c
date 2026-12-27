@@ -2,8 +2,7 @@
 #include "code_020892e8.h"
 #include "code_020887fc.h"
 #include "processor_interrupt_flags_and_halt.h"
-
-asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
+#include "code_02079d64.h"
 
 void MB_CommSetParentStateCallback(MBParentStateCallback parentStateCallback) {
     u32 enabled = (OS_DisableInterrupts());

@@ -12,6 +12,7 @@
 #include "code_0207e930.h"
 #include "code_0207d9f0.h"
 #include "code_0207d8a8.h"
+#include "main/backward_decompress_and_autoload.h"
 
 u32 FSi_LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive *archive, u8 *base0, u32 size0,
                             u8 *base1, u32 size1) {
@@ -107,7 +108,6 @@ u32 FS_LoadOverlayImage(FSOverlayInfo *info) {
 
 extern OverlayDigest gOverlayDigestsEnd[];
 extern OverlayDigest gOverlayDigests[];
-void MIi_UncompressBackward(void *bottom);
 const u8 fsi_def_digest_key[0x40] = {
     0x21, 0x06, 0xc0, 0xde, 0xba, 0x98, 0xce, 0x3f, 0xa6, 0x92, 0xe3, 0x9d, 0x46, 0xf2, 0xed, 0x01,
     0x76, 0xe3, 0xcc, 0x08, 0x56, 0x23, 0x63, 0xfa, 0xca, 0xd4, 0xec, 0xdf, 0x9a, 0x62, 0x78, 0x34,

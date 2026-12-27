@@ -1,8 +1,7 @@
 #include "code_0226ccd0.h"
 #include "code_02090988.h"
 #include "code_0226ebe8.h"
-
-void *DWCi_AC_GetMemPtr(u32 name);
+#include "code_0226c57c.h"
 
 s32 DWCi_AC_CheckNintendoSSID(WMBssDesc *bssdesc) {
     ACWORK *work;

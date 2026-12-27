@@ -10,6 +10,7 @@ extern "C" {
 #endif
 
 u32 SearchDifferChannel(ACWORK *work);
+u32 SearchStealth(ACWORK *work);
 
 #ifdef __cplusplus
 }

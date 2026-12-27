@@ -16,7 +16,6 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_02079d64.h"
 #include "ov004/code_02275b70.h"
-s32 IsPrintablePostalCode(u8 *postalCode);
 
 s32 DecodeBase64(const u8 *encoded, u8 *decoded, s32 encodedLength, u32 capacity) {
     s32 remainder;
@@ -267,12 +266,6 @@ s32 InitUsbApSearch(struct UsbApResult *resultInfo, s32 omitFlag) {
     gUsbApSearchGlobals.mState = 0;
     return 1;
 }
-
-void UsbApInitCallback(void);
-void UsbApScanResultCallback(void);
-void UsbApScanStopCallback(void);
-void UsbApEndCallback(void);
-void UsbApErrorEndCallback(void);
 
 s32 UpdateUsbApSearch(void) {
     struct UsbApScanWork *scanWork;

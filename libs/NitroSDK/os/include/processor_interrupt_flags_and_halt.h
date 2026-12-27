@@ -10,6 +10,8 @@ extern "C" {
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 void OS_SpinWait(u32 n);
+OSIntrMode OS_DisableInterrupts_IrqAndFiq(void);
+OSIntrMode OS_RestoreInterrupts_IrqAndFiq(OSIntrMode state);
 
 #ifdef __cplusplus
 }

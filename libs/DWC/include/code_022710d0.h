@@ -23,6 +23,7 @@ void DWCi_Http_Thread(void *argument);
 void ReleaseHttp(struct Http *httpContext);
 s32 DWCi_Http_WriteBasicHeader(struct Http *http);
 s32 DWC_Http_Add_HeaderItem(struct Http *http, const char *name, const char *value);
+u32 DWCi_Http_CPSCallback(u32 flags, struct HttpsState *httpsState, s32 itemIndex);
 
 #ifdef __cplusplus
 }

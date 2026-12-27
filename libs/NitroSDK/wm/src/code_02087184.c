@@ -1,9 +1,9 @@
 #include "code_02087184.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_020846d0.h"
+#include "mi_memory.h"
 
 u8 tmpUserGameInfoBuf[0x80];
-asm void MIi_CpuCopy16(const void *src, void *dest, u32 size);
 
 // Sets the WEP mode (0 to 3) and key (command 20). Needs state 2 or later; the key is required for a mode above 0.
 int WM_SetWEPKey(WirelessMessageCallback callback, u32 wepmode, void *wepkey) {

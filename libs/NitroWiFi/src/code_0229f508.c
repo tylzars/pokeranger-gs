@@ -8,8 +8,6 @@
 #include "code_0229f6a0.h"
 #include "tcp_ip_stack.h"
 
-void CPS_TcpClose(void);
-
 s32 SOCLi_CloseCallBack(SOCLiCommandPacket *command) {
     SOCLSocket *sockObj = command->mSocket;
     void *block;

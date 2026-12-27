@@ -1,12 +1,13 @@
 #include "code_0207867c.h"
+#include "exception_handler.h"
 
-void OSi_ExceptionHandler(void);
 struct {
     u32 handler;
     u32 callbackArg;
     u32 callback;
 } sExceptionState;
 
+// clang-format off
 // Writes param to protection region 1 (coprocessor 15 register c6,c1).
 asm void OS_SetProtectionRegion1(u32 param) {
     mcr p15, 0, r0, c6, c1, 0
@@ -18,6 +19,7 @@ asm void OS_SetProtectionRegion2(u32 param) {
     mcr p15, 0, r0, c6, c2, 0
     bx lr
 }
+// clang-format on
 
 void OS_InitException(void) {
     u32 handler = *(vu32 *) HW_EXCP_VECTOR_MAIN;

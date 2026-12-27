@@ -6,6 +6,7 @@
 #include "code_020792f0.h"
 #include "code_02085aec.h"
 #include "code_02085d68.h"
+#include "code_020d0234.h"
 
 #pragma push
 #pragma optimization_level 2

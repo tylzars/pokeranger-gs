@@ -31,6 +31,8 @@ extern "C" {
 #endif
 
 s32 SOCLi_GetWriteBufferFreeSize(SOCLSocket *socket);
+s32 SOCLi_AllocWriteBuffer(SOCLSocket *socket, s32 maxSize, s32 lowestSize, u32 *ringInPtr, s32 isBlocking);
+s32 SOCLi_WriteCallBack(SOCLiCommandPacket *packet);
 
 #ifdef __cplusplus
 }

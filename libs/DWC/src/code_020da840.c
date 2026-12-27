@@ -20,6 +20,7 @@
 #include "code_020da510.h"
 #include "code_02079d64.h"
 #include "code_020da7bc.h"
+#include "main/bios_calls.h"
 
 s32 GetSendBufferSize(void);
 s32 GetSendBuffer(void);
@@ -31,7 +32,6 @@ struct LinkBssDesc *GetBeaconBuffer(void);
 s32 GetConnectSsid(void);
 
 s32 GetBeaconGameInfoSize(void);
-u32 GetCRC16();
 
 struct LinkBssDesc;
 

@@ -9,8 +9,7 @@
 #include "code_020885f0.h"
 #include "code_02089e44.h"
 #include "multiboot_parent_state_machine_2.h"
-
-void MB_SendGameInfoBeacon(u32 ggid, u16 tgid, u8 attr);
+#include "code_020897c0.h"
 
 void MBi_CommParentCallback(s32 eventCode, struct WirelessMessage *eventData) {
     s32 i;

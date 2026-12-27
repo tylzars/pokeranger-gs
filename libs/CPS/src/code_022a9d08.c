@@ -7,6 +7,7 @@
 #include "code_022a9448.h"
 #include "code_022a9720.h"
 #include "code_022a9be0.h"
+#include "code_022a9d08.h"
 
 void CPSi_big_montpower(u16 *result, u16 *base, u16 *exponent, s32 digitCount, u16 *modulus) {
     u16 *p;

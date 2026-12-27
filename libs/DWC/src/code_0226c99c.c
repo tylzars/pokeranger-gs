@@ -1,7 +1,6 @@
 #include "code_0226c99c.h"
 #include "code_0226c980.h"
-
-void *DWCi_AC_GetMemPtr(u32 name);
+#include "code_0226c57c.h"
 
 void DWCi_AC_SetError(u32 error) {
     u32 value = error;

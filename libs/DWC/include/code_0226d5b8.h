@@ -1,5 +1,10 @@
 #pragma once
 
+#include "types.h"
+
+struct WCMWepDesc;
+struct ACWORK;
+
 enum {
     AP_WEP_MODE_NONE,
     AP_WEP_MODE_KEY_5_BYTES,
@@ -10,6 +15,7 @@ enum {
 #ifdef __cplusplus
 extern "C" {
 #endif
+u32 FillApWepKey(struct ACWORK *work, u32 type, struct WCMWepDesc *wepKey);
 
 #ifdef __cplusplus
 }

@@ -55,8 +55,6 @@ s32 SOCL_WriteTo(u32 socketHandle, void *buffer, u32 length, u16 remotePort, u32
     return result;
 }
 
-s32 SOCLi_AllocWriteBuffer(SOCLSocket *socket, s32 maxSize, s32 lowestSize, u32 *ringInPtr, s32 isBlocking);
-
 s32 SOCLi_WriteBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 remotePort, u32 peerAddr, s32 isBlocking) {
     s32 chunkLimit;
     s32 writeLength;
@@ -134,9 +132,6 @@ s32 SOCLi_GetWriteBufferFreeSize(SOCLSocket *socket) {
     return freeSize;
 }
 
-s32 SOCLi_WriteCallBack(SOCLiCommandPacket *packet);
-s32 CPS_SocGetEport(void);
-
 s32 SOCLi_ExecWriteCommand(SOCLSocket *socket, u8 *buffer, s32 length, s32 ringIn, u16 remotePort, u32 remoteIp,
                            s32 isBlocking) {
     SOCLiSocketSendCommandPipe *outPipe = socket->mSendBlock;
@@ -197,8 +192,6 @@ s32 SOCLi_ExecWriteCommand(SOCLSocket *socket, u8 *buffer, s32 length, s32 ringI
     }
     return length;
 }
-
-void CPS_TcpClose(void);
 
 static inline s32 IsWriteSocketTCP(SOCLSocket *socket) {
     BOOL isTcp = TRUE;

@@ -9,8 +9,7 @@
 #include "code_020792f0.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02076b18.h"
-
-void MIi_CpuCopy32(const void *src, void *dest, u32 size);
+#include "code_02079c48.h"
 
 static CTRDGWork sCtrdgWork;
 struct CartridgeHeaderCopy gCartridgeHeaderCopy __attribute__((aligned(32)));

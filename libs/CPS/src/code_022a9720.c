@@ -4,10 +4,7 @@
 #include "code_022a8ee4.h"
 #include "code_0208e290.h"
 #include "code_022a95a0.h"
-
-u64 GetTwoDigitTrialDivisor(u16 *digits);
-u64 GetFourDigitTrialDividend(u16 *digits);
-u64 GetThreeDigitTrialDivisor(u16 *digits);
+#include "code_02052ec4.h"
 
 void CPSi_big_div(u16 *quotient, u16 *dividend, u16 *divisor, u16 *remainder, s32 digitCount, u16 *work) {
     s32 a;

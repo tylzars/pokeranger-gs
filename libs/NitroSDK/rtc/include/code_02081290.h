@@ -69,6 +69,7 @@ void CountPrototypeListSizes(s32 *pointCount, s32 *strokeCount, s32 *patternCoun
 s32 CalcPrototypeSetBufferSize(s32 pointCount, s32 strokeCount, s32 patternCount);
 s32 CalcInputPatternBufferSize(s32 maxPointCount, s32 maxStrokeCount);
 s32 SetInputPatternArrays(struct InputPatternArrays *arrays, void *buffer, s32 maxPointCount, s32 maxStrokeCount);
+s32 SetupPrototypePatterns(struct PrototypePatternSet *patternSet, u32 kindMask, s32 onlyEnabled);
 
 #ifdef __cplusplus
 }

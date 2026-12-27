@@ -30,6 +30,8 @@ CPSCaInfo *FindAuthorityByName(HttpsState *httpsState, const char *name);
 extern "C" {
 #endif
 extern struct SslSettings gSslSettings;
+s32 CheckTransformedBytesHoldPaddedDigest(HttpsState *httpsState, CPSCaInfo *authority);
+
 #ifdef __cplusplus
 }
 #endif

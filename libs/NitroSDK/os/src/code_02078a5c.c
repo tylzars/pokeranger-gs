@@ -3,10 +3,9 @@
 #include "code_02078b38.h"
 #include "code_0207699c.h"
 #include "os_interrupt.h"
+#include "code_02078ce0.h"
 
 struct AlarmState sAlarmQueue;
-
-asm void AlarmTimerEntry(void *arg);
 
 void OSi_SetTimer(OSAlarm *alarm) {
     OSTick tick = OS_GetTick();

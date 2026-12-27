@@ -1,8 +1,7 @@
 #include "vram_load_2d_graphics.h"
 #include "code_02075988.h"
 #include "code_020793dc.h"
-
-void MIi_CpuCopy16(const void *src, void *dest, u32 size);
+#include "mi_memory.h"
 
 void GX_LoadBGPltt(const void *src, u32 offset, u32 size) {
     if (GXi_DmaId != -1 && size > 0x1c) {

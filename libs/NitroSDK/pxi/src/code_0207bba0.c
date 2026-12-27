@@ -5,6 +5,7 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_0207d82c.h"
 #include "code_0207c6c8.h"
+#include "code_02079d64.h"
 
 FSResult FSi_TranslateCommand(FSFile *file, FSCommandType command) {
     FSResult result;
@@ -66,8 +67,6 @@ FSResult (*const fsi_default_command[9])(FSFile *) = {
     FSi_ReadFileCommand,     FSi_WriteFileCommand,      FSi_SeekDirCommand,
     FSi_ReadDirCommand,      FSi_FindPathCommand,       FSi_GetPathCommand,
     FSi_OpenFileFastCommand, FSi_OpenFileDirectCommand, (FSResult(*)(FSFile *)) FSi_CloseFileCommand};
-
-asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
 
 // Compares two names for len characters, ignoring case; returns the difference of the first pair that differs.
 int FSi_StrNICmp(const u8 *str1, const u8 *str2, u32 len) {

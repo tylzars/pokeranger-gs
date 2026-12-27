@@ -170,8 +170,6 @@ BOOL MB_ReadSegment(FSFile *file, SegmentBuffer *buffer, u32 bufferSize) {
     return r;
 }
 
-asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
-
 void MBi_ReadSegmentHeader(u32 *segmentHeader, u32 offsetStart, u32 offsetEnd, int fillFlag) {
     u32 rangeStart;
     if (offsetStart < (0x00004000u)) {

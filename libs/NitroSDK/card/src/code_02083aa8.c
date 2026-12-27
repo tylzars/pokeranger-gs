@@ -7,7 +7,8 @@
 #include "code_02076f40.h"
 #include "code_02083370.h"
 #include "card_rom_backup_access.h"
-void CARDi_IdentifyBackupCore(s32 id);
+#include "code_02083aa8.h"
+#include "code_02083410.h"
 
 s32 GetBackupPageSize(void) {
     return gAccessState.mCmd->mAddrWidth;

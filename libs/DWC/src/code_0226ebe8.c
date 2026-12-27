@@ -4,10 +4,9 @@
 #include "types.h"
 #include "code_0226f034.h"
 #include "ssid_wep_decode.h"
-void MakeUsbWepKey(const u8 *name, u8 *wepKey);
+#include "code_0226ee18.h"
 
 char gShopSsidPrefix[] = "NDWCSHAP";
-void DecodeSsid(const u8 *ssid, u8 *decoded);
 
 BOOL DWCi_AC_CheckNintendoShopAP(const u8 *ssid) {
     int compare;

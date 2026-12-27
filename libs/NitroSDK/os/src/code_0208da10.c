@@ -6,9 +6,8 @@
 #include "code_02077ff0.h"
 #include "stream_write_and_wide_string_conversion.h"
 #include "code_02076f40.h"
+#include "code_020906a0.h"
 
-void ExitTail(s32 status);
-s32 raise(s32 signalNumber);
 s32 _Z9ExitBySwii();
 
 void (*volatile gExitFunctions[64])(void);

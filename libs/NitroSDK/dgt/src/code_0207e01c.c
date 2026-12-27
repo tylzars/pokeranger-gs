@@ -1,7 +1,6 @@
 #include "code_0207e01c.h"
 #include "code_0207e1dc.h"
-
-asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
+#include "code_02079d64.h"
 
 void DGT_Hash1Reset(DGTHash1Context *ctx) {
     ctx->mState[0] = 0x67452301;

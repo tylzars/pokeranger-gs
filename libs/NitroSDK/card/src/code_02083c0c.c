@@ -13,14 +13,12 @@
 #include "code_02084568.h"
 #include "os_interrupt.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_02079d64.h"
+#include "memory_protection.h"
 
 u8 gRomBaseOffset[0x20];
 CARDRomStat gRomReadState __attribute__((aligned(32)));
 CARDRomHeader *gCardRomHeader = (CARDRomHeader *) 0x027ffe00;
-void IC_InvalidateRange(void *address, u32 size);
-void IC_InvalidateAll(void);
-asm u32 OS_GetDTCMAddress(void);
-asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
 
 int CARDi_ReadFromCache(CARDRomStat *romStat) {
     CARDiCommon *common = &gAccessState;

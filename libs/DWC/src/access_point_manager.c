@@ -6,9 +6,7 @@
 #include "code_0226d0e0.h"
 #include "code_0226ddf8.h"
 #include "access_point_state.h"
-
-s32 CheckDuplicate(void);
-void FreeDisused(void);
+#include "code_0226ca8c.h"
 
 s32 DWC_AC_Process(void) {
     u8 phase;

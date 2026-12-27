@@ -4,11 +4,10 @@
 #include "types.h"
 #include "code_0207e9c4.h"
 #include "code_0207e930.h"
+#include "digest_hash_block.h"
 
 extern struct Hash2TestTable gHash2TestTable;
 extern char gHash2TestTextA[2];
-
-void DGTi_hash2_arm4_small(DGTHash2Context *ctx, const void *block, s32 length);
 
 char gHash2TestTextA[2] = "a";
 struct Hash2TestTable gHash2TestTable = {

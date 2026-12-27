@@ -4,7 +4,6 @@
 #include "code_02087184.h"
 #include "code_02089514.h"
 #include "mi_memory.h"
-s32 MBi_ReadyBeaconSendStatus(void);
 
 struct GameInfoList {
     /* 00 */ u8 pad_00[0x10];
@@ -85,9 +84,6 @@ void MBi_ClearSendStatus(void) {
     mbss.mFlagmentMaxNum = 0;
     mbss.mNextSequence = 0;
 }
-
-void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u8 attr);
-void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u8 attr);
 
 void MB_SendGameInfoBeacon(u32 ggid, u16 tgid, u8 attr) {
     while (TRUE) {

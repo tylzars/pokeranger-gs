@@ -19,6 +19,7 @@ extern struct ExitState gExitState;
 
 void abort(void);
 void exit(s32 status);
+void ExitTail(s32 status);
 
 #ifdef __cplusplus
 }

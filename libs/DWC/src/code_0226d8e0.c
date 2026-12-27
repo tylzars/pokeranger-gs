@@ -7,6 +7,7 @@
 #include "code_02079d64.h"
 #include "code_0226da84.h"
 #include "code_0226dd24.h"
+#include "code_0226c57c.h"
 
 s32 GetNotFoundInet(ACHOLD *hold) {
     s32 typeOffset __attribute__((aligned(4)));
@@ -56,10 +57,6 @@ s32 GetNotFoundInet(ACHOLD *hold) {
     }
     return returnCode;
 }
-
-u8 MakeAroundList(ACWORK *work);
-u8 MakeStealthList(ACWORK *work);
-void *DWCi_AC_GetMemPtr(u32 name);
 
 u8 DWCi_AC_MakeSearchList(u32 type) {
     ACWORK *work;

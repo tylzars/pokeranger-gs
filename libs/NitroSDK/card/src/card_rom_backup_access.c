@@ -4,8 +4,7 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_02076f40.h"
 #include "code_02083370.h"
-
-void CARDi_RequestStreamCommandCore(CARDiCommon *common);
+#include "code_02083410.h"
 
 // Starts a backup transfer of the given source, destination and length. Waits for the previous transfer first. The
 // game always passes isAsync 1, which queues CARDi_RequestStreamCommandCore on the worker thread.

@@ -4,9 +4,8 @@
 #include "code_020790cc.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "wm_api.h"
-
-asm void MIi_CpuCopyFast(const void *src, void *dest, u32 size);
-asm void MI_CpuFill8(void *dest, u8 data, u32 size);
+#include "code_02079d64.h"
+#include "code_02079c48.h"
 
 s32 WM_SetIndCallback(WirelessMessageCallback callback) {
     u32 e;

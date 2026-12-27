@@ -14,12 +14,9 @@
 #include "code_0208c5e4.h"
 #include "os_reset.h"
 #include "vram_lock_init_and_release.h"
+#include "code_02076f40.h"
 
 ArenaState sArenaState;
-
-asm void OS_SetProtectionRegion1(u32 param);
-asm void OS_SetProtectionRegion2(u32 param);
-void OS_InitThread(void);
 
 // Waits for the display's vertical counter to read 0, with the interrupt master enable (IME) cleared meanwhile and
 // restored afterwards; the base address is written to IME, which clears its enable bit.

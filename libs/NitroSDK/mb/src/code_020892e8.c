@@ -1,7 +1,6 @@
 #include "code_020892e8.h"
 #include "code_0208939c.h"
-
-s32 _u32_div_f(s32 a, s32 b);
+#include "integer_multiply_and_divide.h"
 
 static inline s32 GetBlockSizeMax(MB_CommPWork *work) {
     return work->mBlockSizeMax;

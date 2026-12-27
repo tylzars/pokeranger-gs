@@ -2,9 +2,9 @@
 #include "code_02077350.h"
 #include "code_020776b4.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_02079d64.h"
 
 CTRDGGlobal gCtrdgGlobal;
-asm void MI_CpuFill8(void *dest, u8 data, u32 size);
 u8 gCtrdgThreadStack[0x400];
 
 void CTRDGi_InitTaskThread(CTRDGTaskWork *p) {

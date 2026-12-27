@@ -7,6 +7,8 @@
 #include "code_02083370.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_0207b834.h"
+#include "code_02079d64.h"
+#include "code_02079c48.h"
 
 void CARDi_LockResource(u32 id, u32 target) {
     CARDiCommon *common = (CARDiCommon *) (u8 *) &gAccessState;
@@ -31,8 +33,6 @@ CARDiCommon gAccessState __attribute__((aligned(32)));
 u32 gCardThreadStack[0x100];
 
 CardCommandArg gRequestBlock __attribute__((aligned(32)));
-void MI_CpuCopy8(const void *src, void *dest, u32 size);
-void MIi_CpuClearFast(u32 data, void *dest, u32 size);
 
 void CARDi_UnlockResource(u32 id, u32 target) {
     CARDiCommon *common = (CARDiCommon *) (u8 *) &gAccessState;

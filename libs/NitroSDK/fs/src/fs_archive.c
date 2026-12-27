@@ -1,6 +1,5 @@
 #include "fs_archive.h"
-
-asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
+#include "code_02079d64.h"
 
 // Packs a name of at most three characters into a word, one byte each, upper case folded to lower; a longer name gives
 // 0.

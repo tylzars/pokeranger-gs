@@ -12,6 +12,8 @@ extern const u8 gFreespotSsid[];
 extern const u8 gWayportSsid[];
 
 s32 GetNotFoundInet(ACHOLD *hold);
+u8 MakeAroundList(ACWORK *work);
+u8 MakeStealthList(ACWORK *work);
 
 #ifdef __cplusplus
 }

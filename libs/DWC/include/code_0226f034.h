@@ -33,6 +33,13 @@ struct AccessPointKeys {
 extern "C" {
 #endif
 extern struct AccessPointKeys gAccessPointKeys;
+s32 IsPrintablePostalCode(u8 *postalCode);
+void UsbApEndCallback(void);
+void UsbApErrorEndCallback(void);
+void UsbApInitCallback(void);
+void UsbApScanResultCallback(void);
+void UsbApScanStopCallback(void);
+
 #ifdef __cplusplus
 }
 #endif

@@ -9,8 +9,6 @@
 #include "code_0229f8c8.h"
 #include "ov004/code_0229d8f4.h"
 
-void CPS_Cleanup(void);
-
 void SOCLi_TrashSocket(void) {
     u32 interruptState = OS_DisableInterrupts();
     while (SOCLiSocketListTrash != NULL) {

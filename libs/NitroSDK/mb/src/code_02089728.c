@@ -1,6 +1,5 @@
 #include "code_02089728.h"
-
-asm void MIi_CpuCopy16(const void *src, void *dest, u32 size);
+#include "mi_memory.h"
 
 void MB_UpdateGameInfoMember(GameInfoEntry *entry, const void *records, u32 recordMask, u32 value) {
     u8 count;

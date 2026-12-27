@@ -57,6 +57,8 @@ OSMutex *OSi_RemoveMutexLinkFromQueue(OSMutexQueue *queue);
 void OSi_InsertThreadToList(OSThread *thread);
 void OSi_RemoveThreadFromList(OSThread *thread);
 void OSi_RescheduleThread(void);
+void KillThreadWithPriority(OSThread *thread, void *arg, u32 priority);
+void OS_InitThread(void);
 
 #ifdef __cplusplus
 }

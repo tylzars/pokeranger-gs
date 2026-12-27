@@ -12,6 +12,7 @@
 #include "code_020776b4.h"
 #include "code_022aaf18.h"
 #include "code_022ac924.h"
+#include "code_022ac5a0.h"
 
 WCMCpsifWork gWcmCpsifWork;
 

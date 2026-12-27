@@ -1,7 +1,6 @@
 #include "access_point_state.h"
 #include "code_0226ca7c.h"
-
-void *DWCi_AC_GetMemPtr(u32 name);
+#include "code_0226c57c.h"
 
 void DWCi_AC_SetPhase(u8 phase) {
     ACHOLD *hold;

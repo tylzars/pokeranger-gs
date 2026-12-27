@@ -7,9 +7,7 @@
 #include "code_0226e114.h"
 #include "code_0226e250.h"
 #include "code_0226e498.h"
-
-void *DWCi_AC_GetMemPtr(u32 name);
-u32 SearchStealth(ACWORK *work);
+#include "code_0226c57c.h"
 
 u32 DWCi_AC_ConnectRetryAP(void) {
     ACWORK *work;

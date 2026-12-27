@@ -1,9 +1,6 @@
 #include "code_02076cc4.h"
 #include "processor_interrupt_flags_and_halt.h"
-
-OSIntrMode OS_RestoreInterrupts_IrqAndFiq(OSIntrMode state);
-OSIntrMode OS_DisableInterrupts_IrqAndFiq(void);
-u32 MI_SwapWord(u32 setData, volatile u32 *destp);
+#include "atomic_word_exchange.h"
 
 s32 OSi_DoTryLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s32 disableFiq) {
     u32 savedIrqState;

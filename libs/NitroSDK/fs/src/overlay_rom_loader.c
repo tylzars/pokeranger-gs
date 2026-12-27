@@ -1,9 +1,7 @@
 #include "overlay_rom_loader.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_0207d8a8.h"
-
-asm void MI_CpuFill8(void *dest, u8 data, u32 size);
-void IC_InvalidateRange(void *address, u32 size);
+#include "code_02079d64.h"
 
 // Invalidates the caches over the overlay and zeroes its uninitialized part.
 void FS_ClearOverlayImage(FSOverlayInfo *info) {

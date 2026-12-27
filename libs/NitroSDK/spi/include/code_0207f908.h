@@ -206,6 +206,7 @@ extern "C" {
 
 BOOL PM_SetLCDPower(u32 sw);
 BOOL PM_GetLCDPower(void);
+int PMi_SetLED(u32 status);
 
 #ifdef __cplusplus
 }
