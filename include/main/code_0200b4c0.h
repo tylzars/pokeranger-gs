@@ -45,7 +45,7 @@ struct Unk0200c6a8;
 class CTextureBase {
 public:
     CTextureBase() : mUnk_04(0), mUnk_08(1), mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_18(0), mUnk_1a(0), mUnk_1c(0) {}
-    virtual ~CTextureBase();
+    virtual ~CTextureBase() {}
     void func_0200bb78(NNSG2dCharacterData *a1, s32 a2);
     virtual void func_v2(struct Unk0200c6a8 *a1, s32 a2, s32 a3, s32 a4) = 0;
     virtual s32 func_v3() {
@@ -66,6 +66,21 @@ public:
     /* 1c */ s32 mUnk_1c;
 };
 
+class CTexture : public CTextureBase {
+public:
+    CTexture() : mUnk_20(0), mUnk_24(0) {}
+    virtual void func_v2(struct Unk0200c6a8 *a1, s32 a2, s32 a3, s32 a4);
+
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+};
+
+class CTexture1D : public CTextureBase {
+public:
+    virtual ~CTexture1D() {}
+    virtual void func_v2(struct Unk0200c6a8 *a1, s32 a2, s32 a3, s32 a4);
+};
+
 class CTextureVramBlock : public CTextureBase {
 public:
     CTextureVramBlock();
@@ -77,22 +92,6 @@ public:
     }
 
     /* 20 */ s32 mUnk_20;
-};
-
-class CTexture : public CTextureBase {
-public:
-    CTexture() : mUnk_20(0), mUnk_24(0) {}
-    virtual ~CTexture();
-    virtual void func_v2(struct Unk0200c6a8 *a1, s32 a2, s32 a3, s32 a4);
-
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
-class CTexture1D : public CTextureBase {
-public:
-    virtual ~CTexture1D() {}
-    virtual void func_v2(struct Unk0200c6a8 *a1, s32 a2, s32 a3, s32 a4);
 };
 
 extern struct Unk0200b91c data_020aa7d4[2];

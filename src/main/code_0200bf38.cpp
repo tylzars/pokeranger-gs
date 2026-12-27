@@ -17,6 +17,18 @@
 #include "code_02094ec4.h"
 #include "code_02069274.h"
 #include "code_02076170.h"
+#include "unk_plain_types.h"
+#include "code_02069ec0.h"
+#include "code_0206a564.h"
+#include "code_02070df0.h"
+#include "code_02070e08.h"
+#include "main/code_02008470.h"
+#include "main/code_0200ab40.h"
+#include "main/code_02010000.h"
+#include "code_020792f0.h"
+#include "code_02070dfc.h"
+#include "ov002/code_021125c8.h"
+#include "ov002/code_02112bc8.h"
 #include "unk_virtuals.h"
 
 Unk020ab014 data_020ab014;
@@ -45,6 +57,72 @@ u8 data_020a2368[512] = {
     0xf1, 0, 0xf9, 0, 0xf9, 0, 0xf9, 0, 0xf9, 0, 0xf9, 0, 0xf9, 0, 0xf9, 0, 0xf9, 0};
 
 inline CTextureVramBlock::CTextureVramBlock() : mUnk_20(0) {}
+
+Unk020ab014::Unk020ab014() {
+    mUnk_00 = 0;
+    mUnk_04 = 0;
+    mUnk_08 = 0;
+    mUnk_0c.mUnk_200 = 0;
+}
+
+Unk020ab014::~Unk020ab014() {
+    mUnk_0c.func_0200c6a4();
+    mUnk_08 = 0;
+    if (mUnk_04 != 0) {
+        delete[] mUnk_04;
+        mUnk_04 = 0;
+    }
+    mUnk_00 = 0;
+}
+
+void Unk020ab014::func_0200bf90(s32 a1) {
+    mUnk_0c.func_0200c6a8();
+    mUnk_0c.func_0200c6c0(a1);
+}
+
+void Unk020ab014::func_0200bfb4() {
+    mUnk_08 = 0;
+    if (mUnk_04 != 0) {
+        delete[] mUnk_04;
+        mUnk_04 = 0;
+    }
+    mUnk_00 = 0;
+    data_020ab004 = 0;
+}
+
+CTexture *Unk020ab014::func_0200bff4(NNSG2dCharacterData *a1, s32 a2, s32 a3) {
+    CTexture *v1;
+    CTexture *v2;
+    void *p;
+
+    v1 = 0;
+    if (a1 != 0 && (p = (void *) func_0200c1f8((s32) a1, a2, a3))) {
+        v2 = new (p) CTexture;
+        v1 = v2;
+        func_0200bbbc(v2, a1, a2);
+        if (a3 != 0) {
+            func_0200c4c4((s32) v2, 0, 0, 0);
+        }
+    }
+    return v1;
+}
+
+CTexture1D *Unk020ab014::func_0200c0a4(NNSG2dCharacterData *a1, s32 a2, s32 a3) {
+    CTexture1D *v1;
+    CTexture1D *v2;
+    void *p;
+
+    v1 = 0;
+    if (a1 != 0 && (p = (void *) func_0200c1f8((s32) a1, a2, a3))) {
+        v2 = new (p) CTexture1D;
+        v1 = v2;
+        func_0200bd90(v2, a1, a2);
+        if (a3 != 0) {
+            func_0200c4c4((s32) v2, 0, 0, 0);
+        }
+    }
+    return v1;
+}
 
 s32 Unk020ab014::func_0200c14c(s32 a1, s32 a2, s32 a3) {
     s32 v1;
@@ -154,12 +232,12 @@ static inline void func_0200c37c_inline3(struct Unk020ab014 *a0, struct Unk0200c
 }
 s32 Unk020ab014::func_0200c37c(u32 a1) {
     s32 r = 0;
-    CTextureVramBlock *v1 = (CTextureVramBlock *) a1;
+    CTextureBase *v1 = (CTextureBase *) a1;
     func_0200c4f4((s32) this, v1);
     if (a1 != 0) {
         for (struct Unk0200c638 *b = mUnk_00; b != 0; b = b->mUnk_a00) {
             if (func_0200c37c_inline(b, (struct Unk0200c1f8I *) a1)) {
-                v1->~CTextureVramBlock();
+                v1->~CTextureBase();
                 r = 1;
                 if (func_0200c37c_inline2(b) && b != 0) {
                     func_0200c37c_inline3(this, b);
@@ -170,8 +248,6 @@ s32 Unk020ab014::func_0200c37c(u32 a1) {
     }
     return r;
 }
-
-CTextureBase::~CTextureBase() {}
 
 void Unk020ab014::func_0200c4c4(s32 a1, s32 a2, s32 a3, s32 a4) {
     if (!a1) {
@@ -247,64 +323,4 @@ void Unk020ab014::func_0200c664() {
     }
     func_0200c37c(v1);
     data_020ab004 = 0;
-}
-
-void Unk0200c6a8::func_0200c6a4() {}
-
-void Unk0200c6a8::func_0200c6a8() {
-    mUnk_200 = NNS_GfdGetLnkTexVramManagerWorkSize(0x20);
-}
-
-void Unk0200c6a8::func_0200c6c0(s32 a1) {
-    s32 v1;
-
-    v1 = 0;
-    if ((a1 & 1) != 0) {
-        v1 += 0x20000;
-    }
-    if ((a1 & 2) != 0) {
-        v1 += 0x20000;
-    }
-    if ((a1 & 4) != 0) {
-        v1 += 0x20000;
-    }
-    if ((a1 & 8) != 0) {
-        v1 += 0x20000;
-    }
-    NNS_GfdInitLnkTexVramManager(v1, 0, this, mUnk_200, 1);
-}
-
-void func_0200c704(s32 a0) {
-    SumTexVramBlockSizes();
-}
-
-void func_0200c710(struct Unkov002_02113460Y *a0, NNSG2dPaletteData *a1) {
-    a0->mUnk_00 = a1->mFmt;
-    a0->mUnk_08 = a1->mRawData;
-    a0->mUnk_0c = a1->mSzByte;
-    a0->mUnk_04 = 0;
-    a0->mUnk_12 = 0;
-}
-
-void func_0200c738(struct Unkov002_02113460Y *a0, u8 *a1, s32 a2, s32 a3, s32 a4) {
-    if (a0->mUnk_04 != 0) {
-        return;
-    }
-    if (a3 != 0) {
-        a0->mUnk_14 = 0;
-    } else {
-        a3 = NNS_GfdDefaultFuncAllocPlttVram(a0->mUnk_0c, 0, 0);
-        a0->mUnk_14 = 1;
-    }
-    if (a3 != 0) {
-        DC_StoreRange(a0->mUnk_08, a0->mUnk_0c);
-        if (a2 != 0) {
-            NNS_GfdRegisterNewVramTransferTask(1, (u16) a3 << 3, a0->mUnk_08, a0->mUnk_0c);
-        } else {
-            GX_BeginLoadTexPltt();
-            GX_LoadTexPltt(a0->mUnk_08, (u16) a3 << 3, a0->mUnk_0c);
-            GX_EndLoadTexPltt();
-        }
-    }
-    a0->mUnk_04 = a3;
 }

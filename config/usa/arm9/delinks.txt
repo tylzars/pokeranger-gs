@@ -256,19 +256,31 @@ src/main/code_0200ab40.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0200b4c0.cpp:
-    .text       start:0x0200b4c0 end:0x0200c14c
+    complete
+    .text       start:0x0200b4c0 end:0x0200bb78
     .init       start:0x02095bf8 end:0x02095c44
     .ctor       start:0x020a1b98 end:0x020a1b9c
-    .data       start:0x020a229c end:0x020a2350
     .bss        start:0x020aa7c8 end:0x020ab004
 
 // provisional: file name and boundaries
-src/main/code_0200c14c.cpp:
-    .text       start:0x0200c14c end:0x0200c7e8
+src/main/code_0200bb78.cpp:
+    complete
+    .text       start:0x0200bb78 end:0x0200bf38
+    .data       start:0x020a229c end:0x020a2350
+
+// provisional: file name and boundaries
+src/main/code_0200bf38.cpp:
+    complete
+    .text       start:0x0200bf38 end:0x0200c6a4
     .init       start:0x02095c44 end:0x02095c70
     .ctor       start:0x020a1b9c end:0x020a1ba0
     .data       start:0x020a2350 end:0x020a2568
     .bss        start:0x020ab004 end:0x020ab224
+
+// provisional: file name and boundaries
+src/main/code_0200c6a4.cpp:
+    complete
+    .text       start:0x0200c6a4 end:0x0200c7e8
 
 // provisional: file name and boundaries
 src/main/code_0200c7e8.cpp:

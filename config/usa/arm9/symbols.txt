@@ -515,7 +515,7 @@ _ZN11Unk0200b91c13func_0200baa8Ev kind:function(arm,size=0x34) addr:0x0200baa8
 _ZN11Unk0200b91c13func_0200badcEv kind:function(arm,size=0x1c) addr:0x0200badc
 _ZN11Unk0200b91c13func_0200baf8EP7UnkU8x4ii kind:function(arm,size=0x48) addr:0x0200baf8
 _ZN11Unk0200b91c13func_0200bb40Ev kind:function(arm,size=0x10) addr:0x0200bb40
-__arraydtor$5526 kind:function(arm,size=0x28) addr:0x0200bb50
+__arraydtor$5529 kind:function(arm,size=0x28) addr:0x0200bb50
 _ZN12CTextureBase13func_0200bb78EP19NNSG2dCharacterDatai kind:function(arm,size=0x44) addr:0x0200bb78
 _Z13func_0200bbbcP8CTextureP19NNSG2dCharacterDatai kind:function(arm,size=0x11c) addr:0x0200bbbc
 _ZN8CTexture7func_v2EP11Unk0200c6a8iii kind:function(arm,size=0xb8) addr:0x0200bcd8
@@ -4747,8 +4747,8 @@ __sinit_code_02008f0c.cpp kind:function(arm,size=0x2c) addr:0x02095b50 local
 __sinit_code_02009044.cpp kind:function(arm,size=0x2c) addr:0x02095b7c local
 __sinit_code_020096fc.cpp kind:function(arm,size=0x24) addr:0x02095ba8 local
 __sinit_code_02009dfc.cpp kind:function(arm,size=0x2c) addr:0x02095bcc local
-__sinit_02095bf8 kind:function(arm,size=0x4c) addr:0x02095bf8
-__sinit_02095c44 kind:function(arm,size=0x2c) addr:0x02095c44
+__sinit_code_0200b4c0.cpp kind:function(arm,size=0x4c) addr:0x02095bf8 local
+__sinit_code_0200bf38.cpp kind:function(arm,size=0x2c) addr:0x02095c44 local
 __sinit_code_0200c7e8.cpp kind:function(arm,size=0x2c) addr:0x02095c70 local
 __sinit_02095c9c kind:function(arm,size=0x58) addr:0x02095c9c
 __sinit_code_0200ce64.cpp kind:function(arm,size=0x78) addr:0x02095cf4 local
@@ -5199,10 +5199,10 @@ _ZTS12CCsv2BinData kind:data(byte[15]) addr:0x020a2ffc weak
 _ZTV12CCsv2BinData kind:data(any) addr:0x020a300c
 data_020a3020 kind:data(byte[9]) addr:0x020a3020
 data_020a302c kind:data(byte[9]) addr:0x020a302c
-__FUNCTION__$7530 kind:data(byte[19]) addr:0x020a3038 local
+__FUNCTION__$7534 kind:data(byte[19]) addr:0x020a3038 local
 data_020a304c kind:data(any) addr:0x020a304c
 data_020a3090 kind:data(any) addr:0x020a3090
-@10439 kind:data(any) addr:0x020a3270 local
+@10443 kind:data(any) addr:0x020a3270 local
 _ZTI14CEnvEffectBase kind:data(any) addr:0x020a3284 weak
 _ZTS14CEnvEffectBase kind:data(byte[17]) addr:0x020a3290 weak
 _ZTV14CEnvEffectBase kind:data(any) addr:0x020a32a4
@@ -5852,7 +5852,7 @@ data_020b617c kind:bss(size=0x28) addr:0x020b617c
 data_020b61b0 kind:bss(size=0x4c) addr:0x020b61b0
 @3741 kind:bss addr:0x020b61fc local
 data_020b6208 kind:bss(size=0x254) addr:0x020b6208
-@6143 kind:bss addr:0x020b645c local
+@6147 kind:bss addr:0x020b645c local
 data_020b6468 kind:bss(size=0x8a4) addr:0x020b6468
 data_020b6d0c kind:bss(size=0x4) addr:0x020b6d0c
 data_020b6d10 kind:bss(size=0x4) addr:0x020b6d10
