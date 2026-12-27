@@ -171,8 +171,8 @@ void CSkyCaptureBeforeState::Enter(CStaffrollContext *context) {
     playerEntry->mUnk_04 = saveData->func_0205d804();
     playerEntry->mUnk_06 = saveData->func_0205d860();
     playerEntry->mLevel = func_v0_inline3(saveData);
-    playerEntry->mGaugeValue = skyContext->mPlayer.mUnk_2ac;
-    playerEntry->mGaugeMax = skyContext->mPlayer.mUnk_2b0;
+    playerEntry->mGaugeValue = skyContext->mPlayer.mGaugeValue;
+    playerEntry->mGaugeMax = skyContext->mPlayer.mGaugeMax;
     playerEntry->mSecondGaugeValue = func_v0_inline4(saveData);
     playerEntry->mSecondGaugeMax = saveData->GetSecondGaugeMax();
     playerEntry->mUnk_0d = func_v0_inline5(saveData);
@@ -295,9 +295,9 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                 CSkyPlayer *player = &context->mPlayer;
 
                 Unk020031acB startPos(*player->GetPosition());
-                Unk020031acB goalPos(player->mUnk_6a0);
+                Unk020031acB goalPos(player->mFadeInStartPos);
 
-                player->func_ov003_0210cff4(startPos, goalPos, 30);
+                player->StartFadeMove(startPos, goalPos, 30);
                 gSkyCameras->StartPitchChange(0x2aaa, 60);
                 mUnk_18 = 8;
             }
@@ -338,7 +338,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                 struct Vec2 leavePos;
 
                 CActorManage::GetActor(1)->Enable();
-                func_ov003_02106bbc_inline(1)->func_ov003_0210b998(0x1000, 10);
+                func_ov003_02106bbc_inline(1)->StartScaleChange(0x1000, 10);
                 message = &mUnk_2c;
                 leavePos.mY = message->GetPosition()->mY;
                 leavePos.mX = -0x80000;
@@ -350,15 +350,15 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
         case 10:
             if (!func_ov003_02106bbc_inline(1)->func_ov003_02106bbc_inline()) {
                 CActorManage::GetActor(0)->Enable();
-                func_ov003_02106bbc_inline(0)->func_ov003_0210b998(0x2000, 10);
-                func_ov003_02106bbc_inline(0)->func_ov003_0210ba24(0, 10);
+                func_ov003_02106bbc_inline(0)->StartScaleChange(0x2000, 10);
+                func_ov003_02106bbc_inline(0)->StartAlphaChange(0, 10);
                 mUnk_1c = 0;
                 mUnk_18 = 11;
             }
             break;
         case 11:
             if (mUnk_1c >= 60) {
-                func_ov003_02106bbc_inline(1)->func_ov003_0210ba24(0, 10);
+                func_ov003_02106bbc_inline(1)->StartAlphaChange(0, 10);
                 mUnk_18 = 12;
             }
             break;
@@ -401,10 +401,10 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             if (!func_ov003_02107998()) {
                 gScreenFaders.StartFadeOut(0, 0, 2);
                 mUnk_1c = 0;
-                func_ov003_02106bbc_inline(2)->func_ov003_0210b998(0x4000, 30);
-                func_ov003_02106bbc_inline(2)->func_ov003_0210ba24(0, 30);
+                func_ov003_02106bbc_inline(2)->StartScaleChange(0x4000, 30);
+                func_ov003_02106bbc_inline(2)->StartAlphaChange(0, 30);
                 CActorManage::GetActor(3)->mAlpha = 0;
-                func_ov003_02106bbc_inline(3)->func_ov003_0210ba24(31, 30);
+                func_ov003_02106bbc_inline(3)->StartAlphaChange(31, 30);
                 CActorManage::GetActor(3)->Enable();
                 mUnk_18 = 17;
             }
@@ -426,8 +426,8 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             }
             if (mUnk_1c >= 120) {
                 context->mColorFilter.StartFade(31, 0, 16, 0x10000);
-                func_ov003_02106bbc_inline(3)->func_ov003_0210b998(0x3000, 16);
-                func_ov003_02106bbc_inline(3)->func_ov003_0210ba24(0, 16);
+                func_ov003_02106bbc_inline(3)->StartScaleChange(0x3000, 16);
+                func_ov003_02106bbc_inline(3)->StartAlphaChange(0, 16);
                 mUnk_18 = 19;
             }
             break;

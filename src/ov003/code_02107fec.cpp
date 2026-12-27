@@ -51,70 +51,70 @@
 #include "ov003/code_020f37b8.h"
 #include "g3_inlines.h"
 
-CSkyEventFlightState data_ov003_02125870;
+CSkyEventFlightState gSkyEventFlightState;
 
 CSkyEventFlightState::CSkyEventFlightState() {}
 
-void CSkyEventFlightState::Enter(CStaffrollContext *a1) {
-    CSkyContext *v2 = a1;
-    SoundManager *v1;
+void CSkyEventFlightState::Enter(CStaffrollContext *context) {
+    CSkyContext *skyContext = context;
+    SoundManager *sound;
 
-    mUnk_14.func_ov003_02118014(&v2->mPlayer, gSkyCameras);
-    v1 = &gSoundManager;
-    if (v2->mPlayer.mUnk_2ac > 0) {
-        if (v2->mEnableFlags == 0xf3) {
-            v1->LoadSeqGroupOtherTwin(0x1d);
-            v1->StartSeq(0x1c, 0);
+    mPlayerControl.func_ov003_02118014(&skyContext->mPlayer, gSkyCameras);
+    sound = &gSoundManager;
+    if (skyContext->mPlayer.mGaugeValue > 0) {
+        if (skyContext->mEnableFlags == 0xf3) {
+            sound->LoadSeqGroupOtherTwin(0x1d);
+            sound->StartSeq(0x1c, 0);
         }
         data_ov003_02126550.func_ov003_0211671c();
     }
     mUnk_04 = 0x1ff0;
-    v1->func_02021c8c();
-    v1->LoadGroup(0x1a9);
-    v1->func_02021e8c();
-    mUnk_10 = 0;
+    sound->func_02021c8c();
+    sound->LoadGroup(0x1a9);
+    sound->func_02021e8c();
+    mState = SKY_EVENT_FLIGHT_STATE_START;
 }
 
-void CSkyEventFlightState::Proc(CSkyContext *a1, s32 a2) {
+void CSkyEventFlightState::Proc(CSkyContext *context, s32 frames) {
     CSkyEventFlightState *state = this;
-    CSkyContext *ctx = a1;
-    s32 v1;
-    CSkyGamePlayerControl *v2;
+    CSkyContext *ctx = context;
+    s32 currentState;
+    CSkyGamePlayerControl *control;
 
-    v1 = state->mUnk_10;
-    switch (v1) {
-        case 0:
+    currentState = state->mState;
+    switch (currentState) {
+        case SKY_EVENT_FLIGHT_STATE_START:
             ctx->mEnableFlags = 0xfff;
-            state->mUnk_10 = 1;
-        case 1:
-            if (ctx->mPlayer.mUnk_2ac <= 0) {
+            state->mState = SKY_EVENT_FLIGHT_STATE_FLY;
+        case SKY_EVENT_FLIGHT_STATE_FLY:
+            if (ctx->mPlayer.mGaugeValue <= 0) {
                 ctx->mScriptPlayer.StartFunction("gameover");
-                state->mUnk_10 = 2;
+                state->mState = SKY_EVENT_FLIGHT_STATE_GAME_OVER;
             }
             break;
-        case 2:
+        case SKY_EVENT_FLIGHT_STATE_GAME_OVER:
             break;
     }
     if (ctx->mScriptPlayer.Update() == 2) {
         ctx->mNextState = SKY_STATE_EXIT;
     }
-    v2 = &state->mUnk_14;
-    v2->Update(a1);
+    control = &state->mPlayerControl;
+    control->Update(context);
 }
 
-void CSkyEventFlightState::Leave(CSkyContext *a1) {}
+void CSkyEventFlightState::Leave(CSkyContext *context) {}
 
 void CSkyEventFlightState::Draw() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CSkyEventFlightState::func_v2(s32 a1, struct Vec2 *a2) {
-    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x1000, 0x1000, 0x18000, 1, 0);
+s32 CSkyEventFlightState::func_v2(s32 depth, struct Vec2 *unused) {
+    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x1000, 0x1000, 0x18000, TRUE, NULL);
     reg_G3_MTX_STORE = 0;
     G3_MtxMode(1);
     return 0;
 }
 
-void CSkyEventFlightState::func_v3(IDrawableListener *a1) {}
+void CSkyEventFlightState::func_v3(IDrawableListener *listener) {}
 
 CSkyEventFlightState::~CSkyEventFlightState() {}

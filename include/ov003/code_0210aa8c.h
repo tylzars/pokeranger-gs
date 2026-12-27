@@ -12,43 +12,45 @@ class CSkyActorIcon {
 public:
     CSkyActorIcon();
     ~CSkyActorIcon();
-    void func_ov003_0210af2c(s32 a1);
-    void func_ov003_0210afcc(s32 a1);
-    void func_ov003_0210b02c(s32 a1);
-    void func_ov003_0210b238(s32 a1);
-    void func_ov003_0210b2c8(s32 a1);
+    void UpdateKind0(s32 a1);
+    void UpdateKind1(s32 a1);
+    void UpdateKind2(s32 a1);
+    void UpdateKind4(s32 a1);
+    void UpdateKind5(s32 a1);
     virtual void func_v0(s32 a1);
-    void func_ov003_0210aba8(CActorDataManage *a1, class CSkyActor *a2, s32 a3, s32 a4, s32 a5);
-    void func_ov003_0210abf0(s32 a1, s32 a2, s32 a3);
-    void func_ov003_0210ac00();
-    void func_ov003_0210ac68(s32 a1);
-    void func_ov003_0210acc8();
-    void func_ov003_0210b0e4(s32 a1);
-    void func_ov003_0210b358();
-    void func_ov003_0210b3a8(class SkyCamera *a1);
-    void func_ov003_0210b3c4(s32 a1);
+    void Setup(CActorDataManage *a1, class CSkyActor *a2, s32 a3, s32 a4, s32 a5);
+    void SetOffset(s32 a1, s32 a2, s32 a3);
+    void Reset();
+    void Show(s32 a1);
+    void Hide();
+    void UpdateKind3(s32 a1);
+    void Draw();
+    void SetCamera(class SkyCamera *a1);
+    void SetSortKey(s32 a1);
 
-    /* 004 */ CSkyActor mUnk_04[2];
-    /* 4b4 */ CSkyActor *mUnk_4b4;
-    /* 4b8 */ class CActorDataManage *mUnk_4b8;
-    /* 4bc */ s32 mUnk_4bc;
-    /* 4c0 */ s32 mUnk_4c0;
-    /* 4c4 */ s32 mUnk_4c4;
-    /* 4c8 */ s32 mUnk_4c8;
-    /* 4cc */ s32 mUnk_4cc;
-    /* 4d0 */ s32 mUnk_4d0;
-    /* 4d4 */ s32 mUnk_4d4;
-    /* 4d8 */ s32 mUnk_4d8;
+    /* 004 */ CSkyActor mIcons[2];
+    /* 4b4 */ CSkyActor *mOwner;
+    /* 4b8 */ class CActorDataManage *mActorDataManage;
+    /* 4bc */ s32 mKind;
+    /* 4c0 */ s32 mOffsetX;
+    /* 4c4 */ s32 mOffsetY;
+    /* 4c8 */ s32 mOffsetHeight;
+    /* 4cc */ s32 mX;
+    /* 4d0 */ s32 mY;
+    /* 4d4 */ s32 mHeight;
+    /* 4d8 */ s32 mShownFrames;
 };
 
+// CSkyShadow flags (CSkyActor.mFlags): placed from the owner's screen position
+#define SKY_SHADOW_FROM_SCREEN 0x80000000
 class CSkyShadow : public CSkyActor {
 public:
     CSkyShadow();
     virtual ~CSkyShadow();
     virtual void Update(s32 a1);
-    void func_ov003_0210b448(class CSkyActor *a1, struct SkyCamera *a2);
-    void func_ov003_0210b4e0(s32 a1);
+    void Setup(class CSkyActor *a1, struct SkyCamera *a2);
+    void SetSize(s32 a1);
 
-    /* 258 */ CSkyActor *mUnk_258;
-    /* 25c */ s32 mUnk_25c;
+    /* 258 */ CSkyActor *mOwner;
+    /* 25c */ s32 mSizeScale;
 };

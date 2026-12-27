@@ -328,15 +328,15 @@ s32 FireSkyEnemyChargedRaySyscall(UnkS32x9 *args) {
 
 s32 StartSkyPlayerFadeInSyscall(void) {
     CSkyContext *context = gCurrentSkyContext;
-    Unk020031acB endPosition(context->mPlayer.mUnk_698);
-    Unk020031acB startPosition(context->mPlayer.mUnk_6a0);
+    Unk020031acB endPosition(context->mPlayer.mFadeInEndPos);
+    Unk020031acB startPosition(context->mPlayer.mFadeInStartPos);
 
-    context->mPlayer.func_ov003_0210cff4(endPosition, startPosition, -0x3c);
+    context->mPlayer.StartFadeMove(endPosition, startPosition, -0x3c);
     return 0;
 }
 
 BOOL IsSkyPlayerFadeInUnfinishedSyscall(void) {
-    return gCurrentSkyContext->mPlayer.mUnk_258 != 3;
+    return gCurrentSkyContext->mPlayer.mMoveState != SKY_PLAYER_MOVE_FADE_DONE;
 }
 
 s32 SetSkyPlayerPositionSyscall(Vec2 *args) {
@@ -374,8 +374,8 @@ s32 EnableSkyControlSyscall(void) {
     s32 state;
 
     context = gCurrentSkyContext;
-    state = context->mMode == SKY_MODE_GAME ? 0xc : 1;
-    context->mPlayer.mUnk_258 = state;
+    state = context->mMode == SKY_MODE_GAME ? SKY_PLAYER_MOVE_GAME_CONTROL : SKY_PLAYER_MOVE_CONTROL;
+    context->mPlayer.mMoveState = state;
     context->mControls.mUnk_cd4 = context->mControls.mUnk_cd4 | 0x80000000;
     return 0;
 }
@@ -384,7 +384,7 @@ s32 DisableSkyControlSyscall(void) {
     CSkyContext *context;
 
     context = gCurrentSkyContext;
-    context->mPlayer.mUnk_258 = 0;
+    context->mPlayer.mMoveState = SKY_PLAYER_MOVE_IDLE;
     context->mControls.mUnk_cd4 = context->mControls.mUnk_cd4 & -0x80000001;
     return 0;
 }
@@ -399,7 +399,7 @@ s32 MoveSkyPlayerByFramesSyscall(UnkS32x3 *args) {
     goal.y = args->mUnk_04 << 0xc;
     context = gCurrentSkyContext;
     goal.z = context->mPlayer.mViewDepth;
-    context->mPlayer.func_ov003_0210d198((UnkS32x3 *) &goal, frames);
+    context->mPlayer.StartMoveWithDepth((UnkS32x3 *) &goal, frames);
     return 0;
 }
 
@@ -409,7 +409,7 @@ s32 MoveSkyPlayerWithDepthSyscall(s32 *args) {
     goal.mUnk_00 = args[0] << 0xc;
     goal.mUnk_04 = args[1] << 0xc;
     goal.mUnk_08 = (args[2] << 0xc) + 0xa646e;
-    gCurrentSkyContext->mPlayer.func_ov003_0210d198(&goal, args[3]);
+    gCurrentSkyContext->mPlayer.StartMoveWithDepth(&goal, args[3]);
     return 0;
 }
 
@@ -422,19 +422,19 @@ s32 MoveSkyPlayerInArcSyscall(s32 *args) {
     Vec2 goal;
 
     func_ov003_0210464c_inline_k(&goal, args[0] << 0xc, args[1] << 0xc);
-    gCurrentSkyContext->mPlayer.func_ov003_0210d288(&goal, args[2] << 0xc, args[3]);
+    gCurrentSkyContext->mPlayer.StartArcMove(&goal, args[2] << 0xc, args[3]);
     return 0;
 }
 
 BOOL IsSkyPlayerBusySyscall(void) {
-    return gCurrentSkyContext->mPlayer.mUnk_258 != 0;
+    return gCurrentSkyContext->mPlayer.mMoveState != SKY_PLAYER_MOVE_IDLE;
 }
 
 s32 StopSkyPlayerSyscall(void) {
     CSkyContext *context;
 
     context = gCurrentSkyContext;
-    context->mPlayer.func_ov003_0210daac();
+    context->mPlayer.StopMove();
     context->mControls.mUnk_cd4 = context->mControls.mUnk_cd4 & -0x80000001;
     return 0;
 }
@@ -443,12 +443,12 @@ s32 TurnSkyPlayerSyscall(s32 *args) {
     s32 degrees;
 
     degrees = args[0];
-    gCurrentSkyContext->mPlayer.func_ov003_0210dae4((degrees << 0x10) / 0x168, args[1]);
+    gCurrentSkyContext->mPlayer.Turn((degrees << 0x10) / 0x168, args[1]);
     return 0;
 }
 
 s32 FlySkyPlayerForwardSyscall(s32 *args) {
-    gCurrentSkyContext->mPlayer.func_ov003_0210db94(args[0] << 0xc, args[1] << 0xc);
+    gCurrentSkyContext->mPlayer.StartFlyForward(args[0] << 0xc, args[1] << 0xc);
     return 0;
 }
 
@@ -479,12 +479,12 @@ s32 DisableSkyPlayerHitsSyscall(void) {
 }
 
 s32 ShowSkyPlayerIconSyscall(s32 *args) {
-    gCurrentSkyContext->mPlayer.func_ov003_0210dbcc(args[0]);
+    gCurrentSkyContext->mPlayer.ShowIcon(args[0]);
     return 0;
 }
 
 s32 HideSkyPlayerIconSyscall(void) {
-    gCurrentSkyContext->mPlayer.func_ov003_0210dc38();
+    gCurrentSkyContext->mPlayer.HideIcon();
     return 0;
 }
 
@@ -505,8 +505,8 @@ s32 SetSkyPlayerFadeInEndSyscall(Vec2 *args) {
     position.mY = args->mY << 0xc;
     struct Vec2 positionCopy = position;
     context = gCurrentSkyContext;
-    context->mPlayer.mUnk_698.mX = positionCopy.mX;
-    context->mPlayer.mUnk_698.mY = positionCopy.mY;
+    context->mPlayer.mFadeInEndPos.mX = positionCopy.mX;
+    context->mPlayer.mFadeInEndPos.mY = positionCopy.mY;
     return 0;
 }
 
@@ -519,8 +519,8 @@ s32 SetSkyPlayerFadeInStartSyscall(Vec2 *args) {
     position.mY = args->mY << 0xc;
     struct Vec2 positionCopy = position;
     context = gCurrentSkyContext;
-    context->mPlayer.mUnk_6a0.mX = positionCopy.mX;
-    context->mPlayer.mUnk_6a0.mY = positionCopy.mY;
+    context->mPlayer.mFadeInStartPos.mX = positionCopy.mX;
+    context->mPlayer.mFadeInStartPos.mY = positionCopy.mY;
     return 0;
 }
 
@@ -528,7 +528,7 @@ s32 StartSkyPlayerRotationSyscall(s32 *args) {
     s32 degrees;
 
     degrees = args[0];
-    gCurrentSkyContext->mPlayer.func_ov003_0210dce8((degrees << 0x10) / 0x168, args[1]);
+    gCurrentSkyContext->mPlayer.StartRotation((degrees << 0x10) / 0x168, args[1]);
     return 0;
 }
 
@@ -542,8 +542,8 @@ s32 SetSkyPlayerAnimSequenceSyscall(s32 *args) {
 
     sequence = args[0];
     context = gCurrentSkyContext;
-    if (context->mPlayer.mUnk_8a0 != sequence) {
-        context->mPlayer.mUnk_8a4 = sequence;
+    if (context->mPlayer.mAnimSequence != sequence) {
+        context->mPlayer.mRequestedAnimSequence = sequence;
     }
     return 0;
 }
@@ -557,14 +557,14 @@ BOOL IsSkyPlayerSequenceUnfinishedSyscall(s32 *args) {
     if (*args != view->mPlayerAnimSequence) {
         return isUnfinished;
     }
-    if ((view->mPlayerFlags & 0x1000000) != 0) {
+    if ((view->mPlayerFlags & SKY_PLAYER_ANIM_SEQUENCE_DONE) != 0) {
         isUnfinished = FALSE;
     }
     return isUnfinished;
 }
 
 s32 GetSkyPlayerAnimSequenceSyscall(void) {
-    return gCurrentSkyContext->mPlayer.mUnk_8a0;
+    return gCurrentSkyContext->mPlayer.mAnimSequence;
 }
 
 s32 ShowSkyPlayerShadowSyscall(void) {
@@ -584,12 +584,12 @@ s32 HideSkyPlayerShadowSyscall(void) {
 }
 
 s32 SetSkyPlayerShadowSizeSyscall(s32 *args) {
-    gCurrentSkyContext->mPlayer.mUnk_8b4.func_ov003_0210b4e0(args[0]);
+    gCurrentSkyContext->mPlayer.mShadow.SetSize(args[0]);
     return 0;
 }
 
 s32 StartSkyPlayerBobSyscall(s32 *args) {
-    gCurrentSkyContext->mPlayer.func_ov003_0210df34(args[0] << 0xc, args[1]);
+    gCurrentSkyContext->mPlayer.StartBob(args[0] << 0xc, args[1]);
     return 0;
 }
 
@@ -597,6 +597,6 @@ s32 StopSkyPlayerBobSyscall(void) {
     CSkyContext *context;
 
     context = gCurrentSkyContext;
-    context->mPlayer.mFlags = context->mPlayer.mFlags | 0x400000;
+    context->mPlayer.mFlags = context->mPlayer.mFlags | SKY_PLAYER_BOB_ENDING;
     return 0;
 }

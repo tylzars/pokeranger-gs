@@ -662,7 +662,7 @@ s32 SetSkyEnemyShadowSizeSyscall(UnkS32x7 *args) {
     size = args->mUnk_04;
     enemy = FindSkyEnemyObject(args->mUnk_00);
     if (enemy) {
-        (((&enemy->mShadow)))->func_ov003_0210b4e0(size);
+        (((&enemy->mShadow)))->SetSize(size);
     }
     return 0;
 }

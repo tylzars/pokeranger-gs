@@ -71,158 +71,158 @@
 #include "main/code_02010d78.h"
 #include "ov003/code_020feb94.h"
 
-Unkov003_0210bec8 data_ov003_02126308;
+SkyPlaceTable gSkyPlaceTable;
 
-const u8 data_ov003_02119798[24] = {0, 1, 0, 1, 0, 0, 0, 1, 0, 2, 2, 0, 0, 2, 0, 1, 1, 0, 0, 2, 0, 2, 3, 0};
+const u8 gSkyBackgroundScreenSizes[24] = {0, 1, 0, 1, 0, 0, 0, 1, 0, 2, 2, 0, 0, 2, 0, 1, 1, 0, 0, 2, 0, 2, 3, 0};
 
-Unkov003_0210baec::Unkov003_0210baec() {
-    mUnk_00 = 0;
-    mUnk_c8 = 0;
-    mUnk_cc = 0;
+SkyBackground::SkyBackground() {
+    mCamera = NULL;
+    mScrollFrameCount = 0;
+    mScrollX = 0;
 }
 
-Unkov003_0210baec::~Unkov003_0210baec() {}
+SkyBackground::~SkyBackground() {}
 
-extern const u8 data_ov003_02119798[];
+extern const u8 gSkyBackgroundScreenSizes[];
 
 typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 } Unkov003_0210bb3cE;
 
-void Unkov003_0210baec::func_ov003_0210bb3c() {
-    s32 v1;
-    struct ScreenMapData *v2;
-    s32 v3;
-    u32 pl0;
+void SkyBackground::Load() {
+    s32 fileId;
+    struct ScreenMapData *screenData;
+    s32 width;
+    u32 planes;
 
-    v1 = gCurrentSkyContext->mBackgroundFileId;
-    mUnk_04.mBg = 1;
-    mUnk_04.LoadFile(&mUnk_04.mCharFile, v1, 0);
-    mUnk_04.LoadFile(&mUnk_04.mPaletteFile, v1 + 1, 0);
-    mUnk_04.LoadFile(&mUnk_04.mScreenFile, v1 + 2, 0);
+    fileId = gCurrentSkyContext->mBackgroundFileId;
+    mBgFiles.mBg = 1;
+    mBgFiles.LoadFile(&mBgFiles.mCharFile, fileId, NULL);
+    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, fileId + 1, NULL);
+    mBgFiles.LoadFile(&mBgFiles.mScreenFile, fileId + 2, NULL);
     DC_StoreAll();
-    v2 = mUnk_04.mScreenFile.mScreenData;
-    v3 = v2->mUnk_00;
-    Unkov003_0210bb3cE v4 = (v2->mColorMode == 0) ? Unkov003_0210bb3cE_0 : Unkov003_0210bb3cE_1;
+    screenData = mBgFiles.mScreenFile.mScreenData;
+    width = screenData->mUnk_00;
+    Unkov003_0210bb3cE colorMode = (screenData->mColorMode == 0) ? Unkov003_0210bb3cE_0 : Unkov003_0210bb3cE_1;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) |
-                    (func_ov003_0210bd90((const UnkU16x3 *) data_ov003_02119798, v3, v2->mUnk_02) << 0xe) |
-                    (v4 * 0x80) | 0xc10 | 0x1000;
-    mUnk_04.UploadChars(0, 0, 0);
-    mUnk_04.UploadScreenMap(0, 0, 0);
-    mUnk_04.UploadPalette(0, 0, 0);
-    mUnk_04.UnloadCharFile();
-    mUnk_04.UnloadScreenFile();
-    mUnk_5c.Init(mUnk_04.mPaletteFile.GetRawData(), 0);
-    pl0 = GX_GetVisiblePlane();
-    GX_SetVisiblePlane(pl0 | 2);
+                    (FindScreenSize((const UnkU16x3 *) gSkyBackgroundScreenSizes, width, screenData->mUnk_02) << 0xe) |
+                    (colorMode * 0x80) | 0xc10 | 0x1000;
+    mBgFiles.UploadChars(0, 0, 0);
+    mBgFiles.UploadScreenMap(0, 0, 0);
+    mBgFiles.UploadPalette(0, 0, 0);
+    mBgFiles.UnloadCharFile();
+    mBgFiles.UnloadScreenFile();
+    mPaletteFade.Init(mBgFiles.mPaletteFile.GetRawData(), 0);
+    planes = GX_GetVisiblePlane();
+    GX_SetVisiblePlane(planes | 2);
 }
 
-void Unkov003_0210baec::func_ov003_0210bc7c() {
-    func_ov003_0210bc88();
+void SkyBackground::UnloadPaletteFileWrapper() {
+    UnloadPaletteFile();
 }
 
-void Unkov003_0210baec::func_ov003_0210bc88() {
-    mUnk_04.UnloadPaletteFile();
+void SkyBackground::UnloadPaletteFile() {
+    mBgFiles.UnloadPaletteFile();
 }
 
-void Unkov003_0210baec::func_ov003_0210bc98(s32 a1) {
-    mUnk_5c.Update(a1);
-    func_ov003_0210bdd8();
+void SkyBackground::Update(s32 frames) {
+    mPaletteFade.Update(frames);
+    UpdateScroll();
 }
 
-void Unkov003_0210baec::func_ov003_0210bcb4() {
-    SkyCamera *v1;
-    s32 v2;
-    s32 v3;
+void SkyBackground::UpdateAfterVBlank() {
+    SkyCamera *camera;
+    s32 yawScaled;
+    s32 yawScroll;
     u32 v4;
     s32 v5;
     s32 v6;
-    CSkyContext *v7;
-    s32 v8;
-    s32 v9;
+    CSkyContext *context;
+    s32 scrollX;
+    s32 scrollY;
 
-    v1 = mUnk_00;
-    if (v1) {
-        v2 = (u16) v1->mAngles.y * 0x600;
-        v3 = v2 / 0x10000;
-        s32 w = (u16) (v1->mAngles.x + 0xaaa);
-        if (w > 0x3555) {
-            w = 0;
+    camera = mCamera;
+    if (camera) {
+        yawScaled = (u16) camera->mAngles.y * 0x600;
+        yawScroll = yawScaled / 0x10000;
+        s32 pitch = (u16) (camera->mAngles.x + 0xaaa);
+        if (pitch > 0x3555) {
+            pitch = 0;
         }
-        v7 = gCurrentSkyContext;
-        v9 = (w << 7) / 0x3555 + v7->mShakeY;
-        v8 = v7->mShakeX + v3;
-        if (v9 < 0) {
-            v9 = 0;
-        } else if (v9 > 0x80) {
-            v9 = 0x80;
+        context = gCurrentSkyContext;
+        scrollY = (pitch << 7) / 0x3555 + context->mShakeY;
+        scrollX = context->mShakeX + yawScroll;
+        if (scrollY < 0) {
+            scrollY = 0;
+        } else if (scrollY > 0x80) {
+            scrollY = 0x80;
         }
-        reg_G2_BG1OFS = (-v8 & 0x1ff) | (0x1ff0000 & (v9 << 0x10));
+        reg_G2_BG1OFS = (-scrollX & 0x1ff) | (0x1ff0000 & (scrollY << 0x10));
         return;
     }
-    reg_G2_BG1OFS = mUnk_cc & 0x1ff;
+    reg_G2_BG1OFS = mScrollX & 0x1ff;
 }
 
-s32 Unkov003_0210baec::func_ov003_0210bd90(const UnkU16x3 *a1, s32 a2, s32 a3) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 SkyBackground::FindScreenSize(const UnkU16x3 *table, s32 width, s32 height) {
+    s32 index;
+    s32 maxWidth;
+    s32 maxHeight;
 
-    v2 = 0;
-    for (; v2 < 4; v2++) {
-        v3 = a1[v2].mUnk_00;
-        if (a2 <= v3) {
-            v4 = a1[v2].mUnk_02;
-            if (a3 <= v4) {
-                return a1[v2].mUnk_04;
+    index = 0;
+    for (; index < 4; index++) {
+        maxWidth = table[index].mUnk_00;
+        if (width <= maxWidth) {
+            maxHeight = table[index].mUnk_02;
+            if (height <= maxHeight) {
+                return table[index].mUnk_04;
             }
         }
     }
-    return a1[3].mUnk_04;
+    return table[3].mUnk_04;
 }
 
-void Unkov003_0210baec::func_ov003_0210bdd8() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void SkyBackground::UpdateScroll() {
+    s32 frames;
+    s32 frameCount;
+    s32 startX;
 
-    if (mUnk_c8 == 0) {
+    if (mScrollFrameCount == 0) {
         return;
     }
-    v1 = mUnk_c4 + 1;
-    mUnk_c4 = v1;
-    v2 = mUnk_c8;
-    if (v1 >= v2) {
-        mUnk_cc = mUnk_c0;
-        mUnk_c8 = 0;
+    frames = mScrollFrames + 1;
+    mScrollFrames = frames;
+    frameCount = mScrollFrameCount;
+    if (frames >= frameCount) {
+        mScrollX = mGoalScrollX;
+        mScrollFrameCount = 0;
         return;
     }
-    v3 = mUnk_bc;
-    mUnk_cc = v3 + v1 * (mUnk_c0 - v3) / v2;
+    startX = mStartScrollX;
+    mScrollX = startX + frames * (mGoalScrollX - startX) / frameCount;
 }
 
-void Unkov003_0210baec::func_ov003_0210be38(s32 a1, s32 a2) {
-    if (a2 != 0) {
-        mUnk_c4 = 0;
-        mUnk_c8 = a2;
-        mUnk_bc = mUnk_cc;
-        mUnk_c0 = a1;
+void SkyBackground::StartScroll(s32 x, s32 frameCount) {
+    if (frameCount != 0) {
+        mScrollFrames = 0;
+        mScrollFrameCount = frameCount;
+        mStartScrollX = mScrollX;
+        mGoalScrollX = x;
         return;
     }
-    mUnk_c8 = 0;
-    mUnk_cc = mUnk_c0;
+    mScrollFrameCount = 0;
+    mScrollX = mGoalScrollX;
 }
 
 typedef s32 (*FN)(...);
 
-void func_ov003_0210be70(Unkov003_0210bec8 *a0) {
-    gBinaryFileLoadManage->Load(&a0->mUnk_04, 0x253a, 0, 0);
+void LoadSkyPlaceTable(SkyPlaceTable *table) {
+    gBinaryFileLoadManage->Load(&table->mCsv, 0x253a, 0, 0);
 }
 
-void func_ov003_0210bea8(Unkov003_0210bec8 *a0) {
-    a0->mUnk_04.Unload();
+void UnloadSkyPlaceTable(SkyPlaceTable *table) {
+    table->mCsv.Unload();
 }
 
-struct Unkov003_0210beb8 *func_ov003_0210beb8(Unkov003_0210bec8 *a0, s32 a1) {
-    return (struct Unkov003_0210beb8 *) a0->mUnk_04.GetRow(a1);
+struct Unkov003_0210beb8 *GetSkyPlaceRow(SkyPlaceTable *table, s32 placeId) {
+    return (struct Unkov003_0210beb8 *) table->mCsv.GetRow(placeId);
 }
 
 typedef s32 (*FN)(...);

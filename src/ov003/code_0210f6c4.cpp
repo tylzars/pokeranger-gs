@@ -129,7 +129,7 @@ CSkyEnemyObject *CSkyEnemyObjectManage::SpawnEnemy(s32 enemyId, s32 dataFileId, 
             position.mUnk_04 = y;
             position.mUnk_08 = scaledZ / 0xc0 - 0xcc0 << 0xc;
         } else {
-            enemy->mShadow.mFlags = enemy->mShadow.mFlags | 0x80000000;
+            enemy->mShadow.mFlags = enemy->mShadow.mFlags | SKY_SHADOW_FROM_SCREEN;
             enemy->mFlags = enemy->mFlags | SKY_ACTOR_DEPTH_FROM_Z;
             position.mUnk_00 = x - 0x80000;
             position.mUnk_04 = 0x60000 - y;

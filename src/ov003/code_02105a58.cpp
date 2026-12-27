@@ -107,7 +107,7 @@ void CSkyCaptureState::Enter(CStaffrollContext *context) {
     self->mRatiRange = self->mRatiStartRange;
     self->mRatiChance = self->mRatiStartChance = 1;
     self->mRatiTimer = 0;
-    self->mUnusedGaugeValue = skyContext->mPlayer.mUnk_2ac;
+    self->mUnusedGaugeValue = skyContext->mPlayer.mGaugeValue;
     self->mGroupPokemonCount = data_ov003_02126550.mUnk_14[self->mGroupIndex].mUnk_00;
     self->mGroupSpawnLimit = data_ov003_02126550.mUnk_14[self->mGroupIndex].mUnk_04;
     skyContext->mFlags = skyContext->mFlags | 0x2000;

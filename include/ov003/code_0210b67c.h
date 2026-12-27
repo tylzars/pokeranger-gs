@@ -17,7 +17,7 @@
 class IDrawableListener;
 struct Unk01ff8050B;
 class CSkyDirectionActor;
-struct Unkov003_0210baec;
+struct SkyBackground;
 
 class CSkyDirectionActor : public CActor {
 public:
@@ -25,196 +25,254 @@ public:
     virtual ~CSkyDirectionActor();
     virtual void Update(s32 a1);
     virtual void Draw();
-    void func_ov003_0210b998(s32 a1, s32 a2);
-    void func_ov003_0210b9c4();
-    void func_ov003_0210ba24(s32 a1, s32 a2);
-    void func_ov003_0210ba50();
+    void StartScaleChange(s32 a1, s32 a2);
+    void UpdateScaleChange();
+    void StartAlphaChange(s32 a1, s32 a2);
+    void UpdateAlphaChange();
     BOOL func_ov003_02106bbc_inline() {
-        return mUnk_1d8 != 0;
+        return mScaleFrameCount != 0;
     }
     BOOL func_ov003_02106bbc_inline2() {
-        return mUnk_1e6 != 0;
+        return mAlphaFrameCount != 0;
     }
 
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ s16 mUnk_1e4;
-    /* 1e6 */ s16 mUnk_1e6;
-    /* 1e8 */ s16 mUnk_1e8;
-    /* 1ea */ s16 mUnk_1ea;
+    /* 1d4 */ s32 mScaleFrames;
+    /* 1d8 */ s32 mScaleFrameCount;
+    /* 1dc */ s32 mStartScale;
+    /* 1e0 */ s32 mGoalScale;
+    /* 1e4 */ s16 mAlphaFrames;
+    /* 1e6 */ s16 mAlphaFrameCount;
+    /* 1e8 */ s16 mStartAlpha;
+    /* 1ea */ s16 mGoalAlpha;
 };
 
 struct Unkov003_0210beb8;
 
-struct Unkov003_0210bec8 {
-    ~Unkov003_0210bec8() {}
+struct SkyPlaceTable {
+    ~SkyPlaceTable() {}
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ CCsv2BinData mUnk_04;
+    /* 00 */ s32 mUnused00;
+    /* 04 */ CCsv2BinData mCsv;
 };
 
+// CSkyPlayer.mMoveState: no control
+#define SKY_PLAYER_MOVE_IDLE 0
+// CSkyPlayer.mMoveState: controlled by the input
+#define SKY_PLAYER_MOVE_CONTROL 1
+// CSkyPlayer.mMoveState: the fade move
+#define SKY_PLAYER_MOVE_FADE 2
+// CSkyPlayer.mMoveState: the fade move is done
+#define SKY_PLAYER_MOVE_FADE_DONE 3
+// CSkyPlayer.mMoveState: a move with a view depth
+#define SKY_PLAYER_MOVE_DEPTH 4
+// CSkyPlayer.mMoveState: the move to the target enemy
+#define SKY_PLAYER_MOVE_TO_TARGET 5
+// CSkyPlayer.mMoveState: a boost starts
+#define SKY_PLAYER_MOVE_BOOST_START 6
+// CSkyPlayer.mMoveState: boosting
+#define SKY_PLAYER_MOVE_BOOST 7
+// CSkyPlayer.mMoveState: stopped, until the speed is 0
+#define SKY_PLAYER_MOVE_STOPPING 8
+// CSkyPlayer.mMoveState: turning to a goal
+#define SKY_PLAYER_MOVE_TURN 9
+// CSkyPlayer.mMoveState: flying a distance
+#define SKY_PLAYER_MOVE_FLY_FORWARD 0xa
+// CSkyPlayer.mMoveState: the arc move
+#define SKY_PLAYER_MOVE_ARC 0xb
+// CSkyPlayer.mMoveState: controlled by the input in the game mode
+#define SKY_PLAYER_MOVE_GAME_CONTROL 0xc
+// CSkyPlayer flags (CSkyActor.mFlags): afterimages are on: kept up and drawn
+#define SKY_PLAYER_AFTERIMAGES 0x10
+// CSkyPlayer flags: the afterimages run out
+#define SKY_PLAYER_AFTERIMAGES_ENDING 0x20
+// CSkyPlayer flags: the bob ends at its next zero crossing
+#define SKY_PLAYER_BOB_ENDING 0x400000
+// CSkyPlayer flags: the bob runs
+#define SKY_PLAYER_BOBBING 0x800000
+// CSkyPlayer flags: the anim sequence ran past its last entry
+#define SKY_PLAYER_ANIM_SEQUENCE_DONE 0x1000000
+// CSkyPlayer flags: the icon was asked for
+#define SKY_PLAYER_ICON_REQUESTED 0x2000000
+// CSkyPlayer flags: set by a hit, until the timer passes 60
+#define SKY_PLAYER_JUST_HIT 0x4000000
+// CSkyPlayer flags: the screen was already shaking at the hit
+#define SKY_PLAYER_SHAKE_WAS_ON 0x10000000
+// CSkyPlayer flags: the icon is shown
+#define SKY_PLAYER_ICON_SHOWN 0x40000000
+// CSkyPlayer flags: moving to the target, no other target is taken
+#define SKY_PLAYER_TARGET_LOCKED 0x80000000
+// CSkyPlayer.mTurnInPlace: not turning
+#define SKY_PLAYER_TURN_NONE 0
+// CSkyPlayer.mTurnInPlace: the yaw goes down
+#define SKY_PLAYER_TURN_YAW_MINUS 2
+// CSkyPlayer.mNearEnemySide: none
+#define SKY_PLAYER_SIDE_NONE 0
+// CSkyPlayer.mNearEnemySide: the enemy angle is more than 0x4000 above the camera yaw
+#define SKY_PLAYER_SIDE_PLUS 1
+// CSkyPlayer.mNearEnemySide: the enemy angle is more than 0x4000 below the camera yaw
+#define SKY_PLAYER_SIDE_MINUS 2
+// CSkyPlayer.mTurnInPlace: the yaw goes up
+#define SKY_PLAYER_TURN_YAW_PLUS 1
 class CSkyPlayer : public CSkyActor {
 public:
     class CDrawBlur : public CDrawable {
     public:
         CDrawBlur(CSkyPlayer *a1) {
-            mUnk_0c = a1;
-            mUnk_198 = 0;
-            MI_CpuFill8(&mUnk_10, 0, 0x180);
+            mPlayer = a1;
+            mAfterimageCount = 0;
+            MI_CpuFill8(&mAfterimages, 0, 0x180);
         }
         virtual s32 func_v2(s32 a1, struct Vec2 *a2);
         virtual void func_v3(IDrawableListener *a1);
 
-        /* 00c */ CSkyPlayer *mUnk_0c;
-        void func_ov003_0210df78(s32 a1, s32 a2, s32 a3);
-        void func_ov003_0210dfb8();
-        void func_ov003_0210dfd4(class CActorDLCell *a1, struct Vec3 *a2);
+        /* 00c */ CSkyPlayer *mPlayer;
+        void StartAfterimages(s32 a1, s32 a2, s32 a3);
+        void StopAfterimages();
+        void UpdateAfterimages(class CActorDLCell *a1, struct Vec3 *a2);
 
         struct Element {
-            /* 00 */ class CActorDLCell *mUnk_00;
-            /* 04 */ s32 mUnk_04;
-            /* 08 */ Vec3 mUnk_08;
-            /* 14 */ s32 mUnk_14;
+            /* 00 */ class CActorDLCell *mCell;
+            /* 04 */ s32 mAlpha;
+            /* 08 */ Vec3 mWorldPosition;
+            /* 14 */ s32 mAngle;
         };
 
-        /* 010 */ Element mUnk_10[16];
-        /* 190 */ s32 mUnk_190;
-        /* 194 */ s32 mUnk_194;
-        /* 198 */ s32 mUnk_198;
-        /* 19c */ s32 mUnk_19c;
-        /* 1a0 */ u16 mUnk_1a0;
+        /* 010 */ Element mAfterimages[16];
+        /* 190 */ s32 mAfterimageInterval;
+        /* 194 */ s32 mAfterimageIntervalFrames;
+        /* 198 */ s32 mAfterimageCount;
+        /* 19c */ s32 mAfterimageGoalCount;
+        /* 1a0 */ u16 mUnusedColor;
         /* 1a2 */ u8 pad_1a2[0x2];
-        /* 1a4 */ s32 mUnk_1a4;
+        /* 1a4 */ s32 mDrawDepth;
     };
 
     CSkyPlayer();
-    void func_ov003_0210c2e8(s32 a1);
-    void func_ov003_0210c3ec();
-    void func_ov003_0210c5ac();
-    void func_ov003_0210c724();
-    void func_ov003_0210c91c();
-    void func_ov003_0210ccd8();
-    void func_ov003_0210ce88();
-    void func_ov003_0210c6e4(s32 a1);
-    void func_ov003_0210dc60();
+    void UpdateByMode(s32 a1);
+    void UpdateSkyMode();
+    void UpdateRequestedAnimSequence();
+    void UpdateAnimSequence();
+    void UpdateMapPosition();
+    void UpdateHover();
+    void UpdateWorldPosition();
+    void StartAnimSequence(s32 a1);
+    void UpdateRotation();
     virtual ~CSkyPlayer();
     virtual void Update(s32 a1);
     virtual void Draw();
-    void func_ov003_0210cff4(Unk020031acB a1, Unk020031acB a2, s32 a3);
-    s32 func_ov003_0210d054();
-    void func_ov003_0210d198(struct UnkS32x3 *a1, s32 a2);
-    void func_ov003_0210d1f0();
-    void func_ov003_0210d288(struct Vec2 *a1, s32 a2, s32 a3);
-    void func_ov003_0210d338();
-    s32 func_ov003_0210d4b4(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_ov003_0210dbcc(s32 a1);
-    void func_ov003_0210de04();
-    void func_ov003_0210d69c();
-    void func_ov003_0210c32c();
-    void func_ov003_0210c534();
+    void StartFadeMove(Unk020031acB a1, Unk020031acB a2, s32 a3);
+    BOOL UpdateFadeMove();
+    void StartMoveWithDepth(struct UnkS32x3 *a1, s32 a2);
+    void UpdateMoveWithDepth();
+    void StartArcMove(struct Vec2 *a1, s32 a2, s32 a3);
+    void UpdateArcMove();
+    BOOL TakeDamage(s32 a1, s32 a2, s32 a3, s32 a4);
+    void ShowIcon(s32 a1);
+    void StartHitEffect();
+    void DrawWithBlur();
+    void UpdateOtherMode();
+    void PlayAnimSound();
     BOOL func_ov003_02106bbc_inline() {
-        return mUnk_258 != 3;
+        return mMoveState != SKY_PLAYER_MOVE_FADE_DONE;
     }
-    void func_ov003_0210dd68();
-    void func_ov003_0210dea8();
-    s32 func_ov003_0210d9d8(s32 a1);
-    void func_ov003_0210dc38();
-    s32 func_ov003_0210c9dc();
-    void func_ov003_0210caf0();
-    s32 func_ov003_0210cbb4();
-    void func_ov003_0210cf10(s32 a1);
-    void func_ov003_0210c870(const struct UnkU8x2 *v2);
-    s32 func_ov003_0210d938(class CSkyEnemyObject *a1, s32 a2);
-    CSkyPlayer *func_ov003_0210d978(class CSkyEnemyObject *a1);
-    void func_ov003_0210d99c();
-    void func_ov003_0210daac();
-    void func_ov003_0210dae4(s32 a1, s32 a2);
-    void func_ov003_0210db94(s32 a1, s32 a2);
-    void func_ov003_0210dce8(s32 a1, s32 a2);
-    void func_ov003_0210df34(s32 a1, s32 a2);
+    void UpdateHitTimer();
+    void UpdateBob();
+    BOOL UpdateTurn(s32 a1);
+    void HideIcon();
+    BOOL UpdateFlyForward();
+    void StartMoveToTarget();
+    BOOL UpdateMoveToTarget();
+    void MoveOnScreen(s32 a1);
+    void SetAnimSequenceEntry(const struct UnkU8x2 *v2);
+    BOOL OfferTarget(class CSkyEnemyObject *a1, s32 a2);
+    CSkyPlayer *ClearTarget(class CSkyEnemyObject *a1);
+    void StartControl();
+    void StopMove();
+    void Turn(s32 a1, s32 a2);
+    void StartFlyForward(s32 a1, s32 a2);
+    void StartRotation(s32 a1, s32 a2);
+    void StartBob(s32 a1, s32 a2);
 
-    /* 258 */ s32 mUnk_258;
-    /* 25c */ s32 mUnk_25c;
-    /* 260 */ u16 mUnk_260;
-    /* 262 */ s16 mUnk_262;
-    /* 264 */ s32 mUnk_264;
-    /* 268 */ s32 mUnk_268;
-    /* 26c */ s32 mUnk_26c;
-    /* 270 */ s32 mUnk_270;
-    /* 274 */ s32 mUnk_274;
-    /* 278 */ s32 mUnk_278;
-    /* 27c */ s32 mUnk_27c;
-    /* 280 */ struct Vec3 mUnk_280;
-    /* 28c */ s32 mUnk_28c;
-    /* 290 */ s32 mUnk_290;
-    /* 294 */ s32 mUnk_294;
-    /* 298 */ s32 mUnk_298;
-    /* 29c */ s32 mUnk_29c;
-    /* 2a0 */ s32 mUnk_2a0;
-    /* 2a4 */ s32 mUnk_2a4;
-    /* 2a8 */ s32 mUnk_2a8;
-    /* 2ac */ s32 mUnk_2ac;
-    /* 2b0 */ s32 mUnk_2b0;
-    /* 2b4 */ s32 mUnk_2b4;
-    /* 2b8 */ s32 mUnk_2b8;
-    /* 2bc */ class CSkyEnemyObject *mUnk_2bc;
-    /* 2c0 */ CActorIcon mUnk_2c0;
-    /* 698 */ Unk020031acB mUnk_698;
-    /* 6a0 */ Unk020031acB mUnk_6a0;
-    /* 6a8 */ s32 mUnk_6a8;
-    /* 6ac */ s32 mUnk_6ac;
-    /* 6b0 */ s32 mUnk_6b0;
-    /* 6b4 */ s32 mUnk_6b4;
-    /* 6b8 */ CActor mUnk_6b8;
+    /* 258 */ s32 mMoveState;
+    /* 25c */ s32 mSpeed;
+    /* 260 */ u16 mScreenMoveAngle;
+    /* 262 */ s16 mYaw;
+    /* 264 */ s32 mHoverAngle;
+    /* 268 */ s32 mHoverAmplitude;
+    /* 26c */ s32 mUnused26C;
+    /* 270 */ s32 mFadeStartScale;
+    /* 274 */ s32 mFlightDistanceSquared;
+    /* 278 */ s32 mTurnPerCall;
+    /* 27c */ s32 mHitTimer;
+    /* 280 */ struct Vec3 mMapPosition;
+    /* 28c */ s32 mMoveStartX;
+    /* 290 */ s32 mMoveStartY;
+    /* 294 */ s32 mMoveStartZ;
+    /* 298 */ s32 mMoveGoalX;
+    /* 29c */ s32 mMoveGoalY;
+    /* 2a0 */ s32 mMoveGoalZ;
+    /* 2a4 */ s32 mMoveFrames;
+    /* 2a8 */ s32 mMoveFrameCount;
+    /* 2ac */ s32 mGaugeValue;
+    /* 2b0 */ s32 mGaugeMax;
+    /* 2b4 */ s32 mSecondGaugeValue;
+    /* 2b8 */ s32 mSecondGaugeMax;
+    /* 2bc */ class CSkyEnemyObject *mTargetEnemy;
+    /* 2c0 */ CActorIcon mIcon;
+    /* 698 */ Unk020031acB mFadeInEndPos;
+    /* 6a0 */ Unk020031acB mFadeInStartPos;
+    /* 6a8 */ s32 mRotationFrames;
+    /* 6ac */ s32 mRotationFrameCount;
+    /* 6b0 */ s32 mStartAngle;
+    /* 6b4 */ s32 mGoalAngle;
+    /* 6b8 */ CActor mHitEffect;
     /* 88c */ u8 pad_88c[0x4];
-    /* 890 */ s32 mUnk_890;
-    /* 894 */ s32 mUnk_894;
-    /* 898 */ s32 mUnk_898;
-    /* 89c */ s32 mUnk_89c;
-    /* 8a0 */ s32 mUnk_8a0;
-    /* 8a4 */ s32 mUnk_8a4;
-    /* 8a8 */ s32 mUnk_8a8;
-    /* 8ac */ s32 mUnk_8ac;
-    /* 8b0 */ s32 mUnk_8b0;
-    /* 8b4 */ CSkyShadow mUnk_8b4;
-    /* b14 */ s32 mUnk_b14;
-    /* b18 */ s32 mUnk_b18;
-    /* b1c */ s32 mUnk_b1c;
-    /* b20 */ s32 mUnk_b20;
-    /* b24 */ s32 mUnk_b24;
-    /* b28 */ s32 mUnk_b28;
-    /* b2c */ s32 mUnk_b2c;
-    /* b30 */ s32 mUnk_b30;
-    /* b34 */ s32 mUnk_b34;
-    /* b38 */ u16 mUnk_b38;
-    /* b3a */ u16 mUnk_b3a;
-    /* b3c */ CDrawBlur mUnk_b3c;
+    /* 890 */ BOOL mIsVariant;
+    /* 894 */ s32 mMode;
+    /* 898 */ s32 mTurnInPlace;
+    /* 89c */ s32 mNearEnemySide;
+    /* 8a0 */ s32 mAnimSequence;
+    /* 8a4 */ s32 mRequestedAnimSequence;
+    /* 8a8 */ s32 mAnimSequenceIndex;
+    /* 8ac */ s32 mHoverProgress;
+    /* 8b0 */ s32 mHoverProgressPerCall;
+    /* 8b4 */ CSkyShadow mShadow;
+    /* b14 */ s32 mStartViewDepth;
+    /* b18 */ s32 mGoalViewDepth;
+    /* b1c */ s32 mArcHalfLength;
+    /* b20 */ s32 mArcHeight;
+    /* b24 */ s32 mArcCenterX;
+    /* b28 */ s32 mArcCenterY;
+    /* b2c */ s32 mArcGoalX;
+    /* b30 */ s32 mArcGoalY;
+    /* b34 */ s32 mBobAmplitude;
+    /* b38 */ u16 mBobAngle;
+    /* b3a */ u16 mBobAnglePerCall;
+    /* b3c */ CDrawBlur mDrawBlur;
 };
 
-struct Unkov003_0210baec {
-    Unkov003_0210baec();
-    ~Unkov003_0210baec();
-    void func_ov003_0210bb3c();
-    void func_ov003_0210bc7c();
-    void func_ov003_0210bc88();
-    void func_ov003_0210bc98(s32 a1);
-    void func_ov003_0210bcb4();
-    s32 func_ov003_0210bd90(const struct UnkU16x3 *a1, s32 a2, s32 a3);
-    void func_ov003_0210bdd8();
-    void func_ov003_0210be38(s32 a1, s32 a2);
+struct SkyBackground {
+    SkyBackground();
+    ~SkyBackground();
+    void Load();
+    void UnloadPaletteFileWrapper();
+    void UnloadPaletteFile();
+    void Update(s32 a1);
+    void UpdateAfterVBlank();
+    s32 FindScreenSize(const struct UnkU16x3 *a1, s32 a2, s32 a3);
+    void UpdateScroll();
+    void StartScroll(s32 a1, s32 a2);
 
-    /* 00 */ struct SkyCamera *mUnk_00;
-    /* 04 */ struct BgFiles mUnk_04;
-    /* 5c */ struct PaletteCrossFade mUnk_5c;
-    /* bc */ s32 mUnk_bc;
-    /* c0 */ s32 mUnk_c0;
-    /* c4 */ s32 mUnk_c4;
-    /* c8 */ s32 mUnk_c8;
-    /* cc */ s32 mUnk_cc;
+    /* 00 */ struct SkyCamera *mCamera;
+    /* 04 */ struct BgFiles mBgFiles;
+    /* 5c */ struct PaletteCrossFade mPaletteFade;
+    /* bc */ s32 mStartScrollX;
+    /* c0 */ s32 mGoalScrollX;
+    /* c4 */ s32 mScrollFrames;
+    /* c8 */ s32 mScrollFrameCount;
+    /* cc */ s32 mScrollX;
 };
 
-void func_ov003_0210be70(struct Unkov003_0210bec8 *a0);
-void func_ov003_0210bea8(struct Unkov003_0210bec8 *a0);
-struct Unkov003_0210beb8 *func_ov003_0210beb8(struct Unkov003_0210bec8 *a0, s32 a1);
+void LoadSkyPlaceTable(struct SkyPlaceTable *table);
+void UnloadSkyPlaceTable(struct SkyPlaceTable *table);
+struct Unkov003_0210beb8 *GetSkyPlaceRow(struct SkyPlaceTable *table, s32 placeId);

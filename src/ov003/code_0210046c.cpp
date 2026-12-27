@@ -340,7 +340,7 @@ void CSkyContext::Init(CScene *scene) {
         mMarkerPositions[index].mY = 0;
         index++;
     } while (index < 4);
-    gSkyCameras[0].InitCamera(0, 0x38e, &mPlayer.mUnk_280);
+    gSkyCameras[0].InitCamera(0, 0x38e, &mPlayer.mMapPosition);
     gSkyCameras[0].InitCamera(1, 0, NULL);
     gSkyCameras[1].mFlags = gSkyCameras[1].mFlags | (SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_ROLL);
     this->InitBase(scene);
@@ -362,7 +362,7 @@ void CSkyContext::Term() {
     mEnemyObjectManage->ReleaseActors();
     mShotObjectManage->ReleaseActors();
     mActorDataManage.Release();
-    mBackground.func_ov003_0210bc7c();
+    mBackground.UnloadPaletteFileWrapper();
     upper = &mUpper;
     upper->func_v9();
     func_ov003_02113f74(&mAreaMessage);
@@ -388,7 +388,7 @@ void CSkyContext::Term() {
     }
     UnloadObjFiles();
     gTutorialManage.ReleaseTutorial();
-    func_ov003_0210bea8(&data_ov003_02126308);
+    UnloadSkyPlaceTable(&gSkyPlaceTable);
     gCurrentSkyContext = NULL;
 }
 
@@ -421,7 +421,7 @@ void CSkyContext::Update(s32 frames) {
         if (mCaptureContext) {
             mCaptureContext->Update(frames);
         }
-        mBackground.func_ov003_0210bc98(frames);
+        mBackground.Update(frames);
     }
     gEnvEffectManage.Update(frames);
     mUpper.func_v5();
@@ -494,7 +494,7 @@ void CSkyContext::UpdateAfterVBlank() {
     if ((mEnableFlags & 0x2000) != 0) {
         func_ov003_021140a8(&mAreaMessage);
     }
-    mBackground.func_ov003_0210bcb4();
+    mBackground.UpdateAfterVBlank();
     upper = &mUpper;
     upper->func_v8();
 }
@@ -508,7 +508,7 @@ void CSkyContext::InitBase(CScene *scene) {
     mCaptureContext->Init((struct Unk01ff8050B **) scene);
     gEnvEffectManage.func_02022f5c();
     ((CTutorialManage *) &gTutorialManage)->Setup();
-    mBackground.mUnk_00 = gSkyCameras;
+    mBackground.mCamera = gSkyCameras;
     CActorDataManage *dataManage = &mActorDataManage;
     mEnvEffectManage->InitEffects(dataManage);
     gPlayerGauge->Init(1, &mActorDataManage, 0);
@@ -517,13 +517,13 @@ void CSkyContext::InitBase(CScene *scene) {
     gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, FALSE);
     CPlayerGauge *gauge = gPlayerGauge;
-    s32 gaugeMax = mPlayer.mUnk_2b0;
+    s32 gaugeMax = mPlayer.mGaugeMax;
     gauge->mGaugeMax = gaugeMax;
     gauge->mMaxDigits.SetNumber(gaugeMax, TRUE);
-    gPlayerGauge->SetGaugeValue(mPlayer.mUnk_2ac, FALSE);
+    gPlayerGauge->SetGaugeValue(mPlayer.mGaugeValue, FALSE);
     CPlayerGauge *secondMaxGauge = gPlayerGauge;
-    secondMaxGauge->mSecondGaugeMax = mPlayer.mUnk_2b8;
-    SetSecondGaugeValue(gPlayerGauge, mPlayer.mUnk_2b4);
+    secondMaxGauge->mSecondGaugeMax = mPlayer.mSecondGaugeMax;
+    SetSecondGaugeValue(gPlayerGauge, mPlayer.mSecondGaugeValue);
     CPlayerGauge *shownGauge = gPlayerGauge;
     shownGauge->mStateFrames = 0;
     shownGauge->SetState(PLAYER_GAUGE_STATE_SHOWN);
@@ -531,12 +531,12 @@ void CSkyContext::InitBase(CScene *scene) {
     gPlayerGauge->SetSortKey(0x2000);
     LoadObjFiles();
     UploadObjFiles();
-    func_ov003_0210be70(&data_ov003_02126308);
+    LoadSkyPlaceTable(&gSkyPlaceTable);
     for (u32 i = 0; i < 2; i++) {
         dataManage->FindOrLoadData(gSkyInitActorDataIds[i], -1, 5, 0, 0, 0, 0, 0, 0);
     }
     if (mMode == SKY_MODE_SKY) {
-        func_ov003_0210d70c(&mPlayer, &gSkyCameras[0], &mActorDataManage);
+        InitSkyPlayer(&mPlayer, &gSkyCameras[0], &mActorDataManage);
         mEnemyObjectManage->InitEnemies(&gSkyCameras[0]);
         mAreaMessage.func_ov003_02113f38();
         mAreaMessage.func_ov003_02113f84(&mActorDataManage);
@@ -559,7 +559,7 @@ void CSkyContext::InitBase(CScene *scene) {
         mUpper.func_ov003_02112be4(1);
     } else {
         gSkyCameras->InitCamera(2, 0, NULL);
-        func_ov003_0210d70c(&mPlayer, &gSkyCameras[2], &mActorDataManage);
+        InitSkyPlayer(&mPlayer, &gSkyCameras[2], &mActorDataManage);
         gSkyCameras->InitCamera(3, 0, NULL);
         struct SkyCamera *followCamera = &gSkyCameras[3];
         followCamera->mFlags |= SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_ROLL;
@@ -582,7 +582,7 @@ void CSkyContext::InitBase(CScene *scene) {
         gEnvEffectManage.AddEffect(7);
         gEnvEffectManage.AddEffect(0xb);
     }
-    mBackground.func_ov003_0210bb3c();
+    mBackground.Load();
     gBinaryFileLoadManage->SetAsync(1, "SkyContext.cpp", 0x2a1, __FUNCTION__);
     for (s32 i = 0; i <= 10; i++) {
         RequestActorData(dataManage, i + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
@@ -605,21 +605,21 @@ class CSkyState *CSkyContext::GetState(s32 stateId) {
         case SKY_STATE_NORMAL:
             return &gSkyNormalState;
         case SKY_STATE_EVENT_FLIGHT:
-            return &data_ov003_02125870;
+            return &gSkyEventFlightState;
         case SKY_STATE_CAPTURE_BEFORE:
             return &gSkyCaptureBeforeState;
         case SKY_STATE_CAPTURE_AFTER:
             mCaptureContext->StoreRecordUpdate();
-            return &data_ov003_02125858;
+            return &gSkyCaptureAfterState;
         case SKY_STATE_CAPTURE:
             mCaptureContext->mUpdateFrames = 0;
             return &gSkyCaptureState;
         case SKY_STATE_EXIT:
-            return &data_ov003_021258bc;
+            return &gSkyExitState;
         case SKY_STATE_MENU:
-            return &data_ov003_021258dc;
+            return &gSkyMenuState;
         case SKY_STATE_CAPTURE_ADD_BROWSER:
-            return &data_ov003_02126264;
+            return &gSkyCaptureAddBrowserState;
     }
     return NULL;
 }
@@ -689,7 +689,7 @@ void CSkyContext::AddActorDataId(s32 dataId) {
 void CSkyContext::StoreGaugeValue() {
     s32 value;
 
-    value = mPlayer.mUnk_2ac;
+    value = mPlayer.mGaugeValue;
     if (value <= 0) {
         return;
     }

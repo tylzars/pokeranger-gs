@@ -75,7 +75,7 @@ void CSkyNormalState::Enter(CStaffrollContext *context) {
     skyContext->mControls.func_ov003_02114a94();
     data_ov003_02126550.func_ov003_0211671c();
     soundManager = &gSoundManager;
-    if (skyContext->mPlayer.mUnk_2ac > 0 && soundManager->IsSeqPlaying(0x1b) == FALSE) {
+    if (skyContext->mPlayer.mGaugeValue > 0 && soundManager->IsSeqPlaying(0x1b) == FALSE) {
         soundManager->LoadSeqGroupOtherTwin(0x1c);
         soundManager->StartSeq(0x1b, 0);
     }
@@ -100,7 +100,7 @@ void CSkyNormalState::Proc(CSkyContext *context, s32 frames) {
             }
             break;
     }
-    skyContext->mEnvEffectManage->mSpeed = skyContext->mPlayer.mUnk_25c * 5 + 0x199;
+    skyContext->mEnvEffectManage->mSpeed = skyContext->mPlayer.mSpeed * 5 + 0x199;
     mPlayerControl.Update(skyContext);
 
     struct Vec3 angles = *(Vec3 *) &gSkyCameras[0].mAngles.x;

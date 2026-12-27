@@ -154,7 +154,7 @@ s32 CSkyUpperFreeFlight::UpdateScreen() {
             mUnk_174[1].mUnk_04.SetCell(0);
             mUnk_174[2].mUnk_00 = 1;
         }
-        v3 = func_ov003_0210beb8(&data_ov003_02126308, (u16) v1->mSelectedPlaceId);
+        v3 = GetSkyPlaceRow(&gSkyPlaceTable, (u16) v1->mSelectedPlaceId);
         v4 = v3->mUnk_04;
         mUnk_174[2].mUnk_8c.mX = v3->mUnk_02 << 0xc;
         mUnk_174[2].mUnk_8c.mY = v4 << 0xc;

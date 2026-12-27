@@ -42,184 +42,185 @@
 #include "ov003/code_02107b10.h"
 #include "ov003/code_020fb4a8.h"
 
-CSkyCaptureAddBrowserState::CSkyCaptureAddBrowserState() : mUnk_94(0) {}
+CSkyCaptureAddBrowserState::CSkyCaptureAddBrowserState() : mText(NULL) {}
 
-void CSkyCaptureAddBrowserState::Enter(CStaffrollContext *p1) {
-    CG2DCell *v2;
-    COBJText *v3;
+void CSkyCaptureAddBrowserState::Enter(CStaffrollContext *context) {
+    CG2DCell *cell;
+    COBJText *text;
 
     gBrowserTable.NopBrowserTable();
     gBrowserTable.Load(0x9b5);
-    mUnk_08 = &p1->mCaptureContext->mBrowserAddList;
-    gSaveData.SetSceneArg(0, (s16) mUnk_08->mUnk_00[0]);
+    mAddList = &context->mCaptureContext->mBrowserAddList;
+    gSaveData.SetSceneArg(0, (s16) mAddList->mUnk_00[0]);
     gSaveData.SetSceneArg(1, -0x100);
-    gSaveData.SetSceneArg(2, (s16) (u16) p1->mCaptureContext->mResultBonus.GetBrowserState());
-    p1->LoadMessageFile(0x10000e4);
-    p1->mUpper.func_ov003_02112b74(6);
-    LoadBinaryFile(&mUnk_18.mCellFile, 0xa55);
-    LoadBinaryFile(&mUnk_18.mAnimFile, 0xa56);
-    LoadBinaryFile(&mUnk_18.mCharFile, 0xa57);
-    LoadBinaryFile(&mUnk_18.mPaletteFile, 0xa58);
-    v2 = new CG2DCell;
-    mUnk_90 = v2;
-    v3 = new COBJText;
-    mUnk_94 = v3;
-    v3->InitBoxes(1);
-    mUnk_0c = 0;
-    mUnk_16 = 1;
-    mUnk_17 = 0;
-    mUnk_14 = 0;
+    gSaveData.SetSceneArg(2, (s16) (u16) context->mCaptureContext->mResultBonus.GetBrowserState());
+    context->LoadMessageFile(0x10000e4);
+    context->mUpper.func_ov003_02112b74(6);
+    LoadBinaryFile(&mObjFiles.mCellFile, 0xa55);
+    LoadBinaryFile(&mObjFiles.mAnimFile, 0xa56);
+    LoadBinaryFile(&mObjFiles.mCharFile, 0xa57);
+    LoadBinaryFile(&mObjFiles.mPaletteFile, 0xa58);
+    cell = new CG2DCell;
+    mCell = cell;
+    text = new COBJText;
+    mText = text;
+    text->InitBoxes(1);
+    mHasPlayedSeq = FALSE;
+    mNextEntryIndex = 1;
+    mState = SKY_ADD_BROWSER_STATE_LOAD;
+    mUnused14 = 0;
 }
 
-void CSkyCaptureAddBrowserState::Proc(CSkyContext *a1, s32 a2) {
-    u8 b4[12];
+void CSkyCaptureAddBrowserState::Proc(CSkyContext *context, s32 frames) {
+    u8 command[12];
 
-    func_ov003_02109744(a1, a2, GetCaptureCommandManage(), b4);
+    ProcMain(context, frames, GetCaptureCommandManage(), command);
 }
 
-static inline BOOL func_ov003_02109744_inline(ObjFiles *a0) {
+static inline BOOL ProcMain_inline(ObjFiles *a0) {
     return a0->mCharFile.mFileLoadState == 5;
 }
 
-static inline BOOL func_ov003_02109744_inline2(ObjFiles *a0) {
+static inline BOOL ProcMain_inline2(ObjFiles *a0) {
     return a0->mPaletteFile.mFileLoadState == 5;
 }
 
-s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
-    CTouchPanel *a;
-    CPadKey *b;
+BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCaptureCommandManage *commandManage,
+                                          u8 *command) {
+    CTouchPanel *touchPanel;
+    CPadKey *padKey;
 
-    a = gTouchInput.GetTouchPanel();
-    b = &gKeyInput.mPad;
-    switch (mUnk_17) {
-        case 0:
-            if (::func_ov003_02109744_inline(&mUnk_18) && func_ov003_02109744_inline2(&mUnk_18)) {
-                func_ov003_02109744_inline(1);
+    touchPanel = gTouchInput.GetTouchPanel();
+    padKey = &gKeyInput.mPad;
+    switch (mState) {
+        case SKY_ADD_BROWSER_STATE_LOAD:
+            if (::ProcMain_inline(&mObjFiles) && ProcMain_inline2(&mObjFiles)) {
+                ProcMain_inline(SKY_ADD_BROWSER_STATE_WAIT_UPPER);
             }
-        case 1:
-            if (a1->mUpper.mUnk_10 == 0) {
+        case SKY_ADD_BROWSER_STATE_WAIT_UPPER:
+            if (context->mUpper.mUnk_10 == 0) {
                 gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
-                mUnk_18.UploadChars(0, 0, 0x20, 0);
-                mUnk_18.UploadPalette(0, 0, 0, 0x20);
-                mUnk_18.UnloadCharFile();
-                mUnk_18.UnloadPaletteFile();
-                mUnk_90->mFiles = &mUnk_18;
-                mUnk_90->SetAnimation(0, 0x1000, 0);
-                mUnk_04 = gMessageFiles.FindOrLoad(0x10000e9);
+                mObjFiles.UploadChars(0, 0, 0x20, 0);
+                mObjFiles.UploadPalette(0, 0, 0, 0x20);
+                mObjFiles.UnloadCharFile();
+                mObjFiles.UnloadPaletteFile();
+                mCell->mFiles = &mObjFiles;
+                mCell->SetAnimation(0, 0x1000, 0);
+                mMessageFile = gMessageFiles.FindOrLoad(0x10000e9);
                 gSoundManager.StartSeqArc(0x15a);
-                func_ov003_02109744_inline(2);
+                ProcMain_inline(SKY_ADD_BROWSER_STATE_OPEN_MESSAGE);
             }
             break;
-        case 2:
-            if (mUnk_04->TryFinishLoad() != 0) {
+        case SKY_ADD_BROWSER_STATE_OPEN_MESSAGE:
+            if (mMessageFile->TryFinishLoad() != 0) {
                 if (gCurrentCaptureContext->IsSkyCapture() == 0) {
                     SetBgOffset(1, 0, 0);
                 }
                 gMessageWindow.StartMessage(0x10000e9, 0x26, 0, 1, 0, 0, 1, 0);
-                InitObjTextBox(mUnk_94, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
-                mUnk_94->PrintText(0, 0x40, 0, 9, gMessageFiles.GetMessage(0x10000e9, 0x23), 1);
-                func_ov003_02109744_inline(3);
-                a1->mCaptureContext->SetBlinkMode(CAPTURE_BLINK_BLINKING);
+                InitObjTextBox(mText, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
+                mText->PrintText(0, 0x40, 0, 9, gMessageFiles.GetMessage(0x10000e9, 0x23), 1);
+                ProcMain_inline(SKY_ADD_BROWSER_STATE_MESSAGE);
+                context->mCaptureContext->SetBlinkMode(CAPTURE_BLINK_BLINKING);
             }
             break;
-        case 3:
+        case SKY_ADD_BROWSER_STATE_MESSAGE:
             if (gMessageWindow.IsMessageActive() == 0) {
-                if (mUnk_16 < mUnk_08->mUnk_20) {
-                    gSaveData.SetSceneArg(0, (s16) mUnk_08->mUnk_00[mUnk_16]);
+                if (mNextEntryIndex < mAddList->mUnk_20) {
+                    gSaveData.SetSceneArg(0, (s16) mAddList->mUnk_00[mNextEntryIndex]);
                     gSaveData.SetSceneArg(1, -0x100);
-                    gSaveData.SetSceneArg(2, (s16) (u16) a1->mCaptureContext->mResultBonus.GetBrowserState());
-                    a1->mUpper.func_ov003_02112b94(6);
-                    mUnk_16++;
-                    func_ov003_02109744_inline(4);
+                    gSaveData.SetSceneArg(2, (s16) (u16) context->mCaptureContext->mResultBonus.GetBrowserState());
+                    context->mUpper.func_ov003_02112b94(6);
+                    mNextEntryIndex++;
+                    ProcMain_inline(SKY_ADD_BROWSER_STATE_SHOW_ENTRY);
                     gSoundManager.StartSeqArc(0x16f);
-                    mUnk_0c = 0;
+                    mHasPlayedSeq = FALSE;
                 } else {
                     gSoundManager.StartSeqArc(0x16f);
-                    func_ov003_02109744_inline(5);
+                    ProcMain_inline(SKY_ADD_BROWSER_STATE_END);
                 }
             }
             break;
-        case 4:
-            if (a1->mUpper.mUnk_10 == 0) {
-                if (mUnk_0c == 0) {
+        case SKY_ADD_BROWSER_STATE_SHOW_ENTRY:
+            if (context->mUpper.mUnk_10 == 0) {
+                if (mHasPlayedSeq == FALSE) {
                     gSoundManager.StartSeqArc(0x15a);
-                    mUnk_0c = 1;
+                    mHasPlayedSeq = TRUE;
                 }
-                if (a->mPressed != 0 || (u16) (b->mPressed & 1) != 0) {
-                    a1->mCaptureContext->SetBlinkMode(CAPTURE_BLINK_OFF);
-                    if (mUnk_16 < mUnk_08->mUnk_20) {
-                        gSaveData.SetSceneArg(0, (s16) mUnk_08->mUnk_00[mUnk_16]);
+                if (touchPanel->mPressed != 0 || (u16) (padKey->mPressed & 1) != 0) {
+                    context->mCaptureContext->SetBlinkMode(CAPTURE_BLINK_OFF);
+                    if (mNextEntryIndex < mAddList->mUnk_20) {
+                        gSaveData.SetSceneArg(0, (s16) mAddList->mUnk_00[mNextEntryIndex]);
                         gSaveData.SetSceneArg(1, -0x100);
-                        gSaveData.SetSceneArg(2, (s16) (u16) a1->mCaptureContext->mResultBonus.GetBrowserState());
-                        a1->mUpper.func_ov003_02112b94(6);
-                        mUnk_0c = 0;
-                        mUnk_16++;
+                        gSaveData.SetSceneArg(2, (s16) (u16) context->mCaptureContext->mResultBonus.GetBrowserState());
+                        context->mUpper.func_ov003_02112b94(6);
+                        mHasPlayedSeq = FALSE;
+                        mNextEntryIndex++;
                         gSoundManager.StartSeqArc(0x16f);
                     } else {
                         gSoundManager.StartSeqArc(0x16f);
-                        func_ov003_02109744_inline(5);
+                        ProcMain_inline(SKY_ADD_BROWSER_STATE_END);
                     }
                 }
             }
             break;
-        case 5:
+        case SKY_ADD_BROWSER_STATE_END:
             gMessageWindow.CloseMessageWindow();
-            a1->mColorFilter.StartFade(8, 0, 0x10, 0x2000);
-            a1->mNextState = SKY_STATE_CAPTURE_AFTER;
+            context->mColorFilter.StartFade(8, 0, 0x10, 0x2000);
+            context->mNextState = SKY_STATE_CAPTURE_AFTER;
             break;
     }
     if (gSoundManager.IsSeqPlaying(0x57) == 0 && gSoundManager.IsSeqPlaying(0x58) == 0) {
         gSoundManager.LoadSeqGroup(0x58);
         gSoundManager.StartSeq(0x57, 0);
     }
-    mUnk_10 = a1->mCaptureContext->IsBlinkLit();
-    mUnk_90->AdvanceAnimation();
-    mUnk_94->func_v9(0);
-    return 0;
+    mIsBlinkLit = context->mCaptureContext->IsBlinkLit();
+    mCell->AdvanceAnimation();
+    mText->func_v9(0);
+    return FALSE;
 }
 
-void CSkyCaptureAddBrowserState::Leave(CSkyContext *a1) {
-    CG2DCell *v2;
+void CSkyCaptureAddBrowserState::Leave(CSkyContext *context) {
+    CG2DCell *cell;
 
-    mUnk_94->Release();
-    if (mUnk_94 != NULL) {
-        delete mUnk_94;
-        mUnk_94 = NULL;
+    mText->Release();
+    if (mText != NULL) {
+        delete mText;
+        mText = NULL;
     }
-    v2 = mUnk_90;
-    if (v2 != 0) {
-        delete v2;
-        mUnk_90 = 0;
+    cell = mCell;
+    if (cell != NULL) {
+        delete cell;
+        mCell = NULL;
     }
-    mUnk_18.UnloadCellFile();
-    mUnk_18.UnloadAnimFile();
+    mObjFiles.UnloadCellFile();
+    mObjFiles.UnloadAnimFile();
     gMessageFiles.Unload(0x10000e9);
     gBrowserTable.Unload();
 }
 
 void CSkyCaptureAddBrowserState::UpdateAfterVBlank() {
-    if (mUnk_17 < 3) {
+    if (mState < SKY_ADD_BROWSER_STATE_MESSAGE) {
         return;
     }
-    if (mUnk_10 == 0) {
+    if (mIsBlinkLit == FALSE) {
         return;
     }
-    mUnk_94->ArrangeBox(0);
+    mText->ArrangeBox(0);
 }
 
 void CSkyCaptureAddBrowserState::Draw() {
-    COBJText *v1;
-    struct Vec2 sp0;
-    OamBuffer *pD = gScreenOamBuffers;
+    COBJText *text;
+    struct Vec2 pos;
+    OamBuffer *oamBuffer = gScreenOamBuffers;
 
-    if (mUnk_10 == 0) {
+    if (mIsBlinkLit == FALSE) {
         return;
     }
-    sp0.mX = 0x78000;
-    sp0.mY = 0x10000;
-    mUnk_90->DrawToOamBuffer(reg_GX_DISPCNT & 0x300010, pD, &sp0);
-    v1 = mUnk_94;
-    v1->ArrangeBox(0);
+    pos.mX = 0x78000;
+    pos.mY = 0x10000;
+    mCell->DrawToOamBuffer(reg_GX_DISPCNT & 0x300010, oamBuffer, &pos);
+    text = mText;
+    text->ArrangeBox(0);
 }
 
-CSkyCaptureAddBrowserState data_ov003_02126264;
+CSkyCaptureAddBrowserState gSkyCaptureAddBrowserState;

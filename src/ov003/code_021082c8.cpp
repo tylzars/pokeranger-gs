@@ -91,222 +91,222 @@
 #include "ov003/code_020fb4a8.h"
 #include "main/scene_ids.h"
 
-CSkyMenuState data_ov003_021258dc;
+CSkyMenuState gSkyMenuState;
 
 CSkyMenuState::CSkyMenuState() {}
 
-void CSkyMenuState::Enter(CStaffrollContext *a1) {
-    a1->HideControls();
-    MIi_CpuClear16(0, mUnk_364, 0x600);
-    mUnk_360 = 0;
-    mUnk_968 = 0;
-    mUnk_964 = 0;
-    mUnk_96c = 0;
-    mUnk_970 = 0;
-    func_ov003_02108424();
-    a1->mFlags &= ~1;
-    func_ov003_02108ee0();
-    a1->mSelectedPlaceId = mUnk_10[0].mUnk_00;
-    a1->LoadMessageFile(0x100010e);
-    mUnk_fc = 0;
-    mUnk_974 = (mUnk_0c << 4) + 0x20 >> 1;
-    mUnk_358.mX = 0x38000;
-    mUnk_358.mY = 0xf000;
-    a1->mColorFilter.StartFade(0, 0x18, 0xc, 0x10000);
+void CSkyMenuState::Enter(CStaffrollContext *context) {
+    context->HideControls();
+    MIi_CpuClear16(0, mScrollBuffers, 0x600);
+    mScrollBufferIndex = 0;
+    mResizeFrames = 0;
+    mOpenHeight = 0;
+    mWindowTop = 0;
+    mWindowBottom = 0;
+    StartLoad();
+    context->mFlags &= ~1;
+    ListPlaces();
+    context->mSelectedPlaceId = mPlaces[0].mUnk_00;
+    context->LoadMessageFile(0x100010e);
+    mSelectedIndex = 0;
+    mListCenterY = (mPlaceCount << 4) + 0x20 >> 1;
+    mCursorPos.mX = 0x38000;
+    mCursorPos.mY = 0xf000;
+    context->mColorFilter.StartFade(0, 0x18, 0xc, 0x10000);
     G3X_SetClearColor(0, 1, 0x7fff, 0x3f, 0);
-    mUnk_04 = 0;
+    mState = SKY_MENU_STATE_LOAD;
 }
 
-void CSkyMenuState::func_ov003_02108424() {
+void CSkyMenuState::StartLoad() {
     CSkyMenuState *menu = this;
-    CBGText *v1;
+    CBGText *text;
 
-    menu->mUnk_b0.SetupBg(3, 5, 1);
-    v1 = &menu->mUnk_b0;
-    v1->InitBoxes(1);
-    menu->mUnk_b0.InitBox(0, 0xd, 0x14, 0xb, 2, 0x1a, -1, 0, 0xc, 0x1000115, 0);
-    menu->mUnk_300.mBg = 3;
-    menu->mUnk_300.LoadFile(&menu->mUnk_300.mCharFile, 0x2519, 0);
-    menu->mUnk_300.LoadFile(&menu->mUnk_300.mPaletteFile, 0x251a, 0);
-    menu->mUnk_300.LoadFile(&menu->mUnk_300.mScreenFile, 0x251b, 0);
-    LoadBinaryFile(&menu->mUnk_100[0].mAnimFile, 0xa02);
-    LoadBinaryFile(&menu->mUnk_100[0].mCellFile, 0xa01);
-    LoadBinaryFile(&menu->mUnk_100[0].mCharFile, 0xa03);
-    LoadBinaryFile(&menu->mUnk_100[0].mPaletteFile, 0xa04);
-    ((void (*)(void *, u16)) LoadBinaryFile)(&menu->mUnk_100[1].mAnimFile, 0x252d);
-    LoadBinaryFile(&menu->mUnk_100[1].mCellFile, 0x252e);
-    LoadBinaryFile(&menu->mUnk_100[1].mCharFile, 0x252f);
-    LoadBinaryFile(&menu->mUnk_100[1].mPaletteFile, 0x2530);
+    menu->mText.SetupBg(3, 5, 1);
+    text = &menu->mText;
+    text->InitBoxes(1);
+    menu->mText.InitBox(0, 0xd, 0x14, 0xb, 2, 0x1a, -1, 0, 0xc, 0x1000115, 0);
+    menu->mBgFiles.mBg = 3;
+    menu->mBgFiles.LoadFile(&menu->mBgFiles.mCharFile, 0x2519, NULL);
+    menu->mBgFiles.LoadFile(&menu->mBgFiles.mPaletteFile, 0x251a, NULL);
+    menu->mBgFiles.LoadFile(&menu->mBgFiles.mScreenFile, 0x251b, NULL);
+    LoadBinaryFile(&menu->mObjFiles[0].mAnimFile, 0xa02);
+    LoadBinaryFile(&menu->mObjFiles[0].mCellFile, 0xa01);
+    LoadBinaryFile(&menu->mObjFiles[0].mCharFile, 0xa03);
+    LoadBinaryFile(&menu->mObjFiles[0].mPaletteFile, 0xa04);
+    ((void (*)(void *, u16)) LoadBinaryFile)(&menu->mObjFiles[1].mAnimFile, 0x252d);
+    LoadBinaryFile(&menu->mObjFiles[1].mCellFile, 0x252e);
+    LoadBinaryFile(&menu->mObjFiles[1].mCharFile, 0x252f);
+    LoadBinaryFile(&menu->mObjFiles[1].mPaletteFile, 0x2530);
 }
 
-static inline BOOL func_ov003_02108580_inline(s32 a0) {
+static inline BOOL TryFinishLoad_inline(s32 a0) {
     return a0 == 5;
 }
 
-s32 CSkyMenuState::func_ov003_02108580() {
-    class MessageFiles *d;
-    struct UnkS32x4 *a;
-    s32 b;
-    s32 c;
+BOOL CSkyMenuState::TryFinishLoad() {
+    class MessageFiles *messageFiles;
+    struct UnkS32x4 *places;
+    s32 charOffset;
+    s32 paletteOffset;
 
-    if (!func_ov003_02108580_inline(mUnk_300.mCharFile.mFileLoadState)) {
-        return 0;
+    if (!TryFinishLoad_inline(mBgFiles.mCharFile.mFileLoadState)) {
+        return FALSE;
     }
-    if (!func_ov003_02108580_inline(mUnk_300.mScreenFile.mFileLoadState)) {
-        return 0;
+    if (!TryFinishLoad_inline(mBgFiles.mScreenFile.mFileLoadState)) {
+        return FALSE;
     }
-    if (!func_ov003_02108580_inline(mUnk_300.mPaletteFile.mFileLoadState)) {
-        return 0;
+    if (!TryFinishLoad_inline(mBgFiles.mPaletteFile.mFileLoadState)) {
+        return FALSE;
     }
     for (s32 i = 0; i < 2; i++) {
-        if (!func_ov003_02108580_inline(mUnk_100[i].mCharFile.mFileLoadState)) {
-            return 0;
+        if (!TryFinishLoad_inline(mObjFiles[i].mCharFile.mFileLoadState)) {
+            return FALSE;
         }
-        if (!func_ov003_02108580_inline(mUnk_100[i].mPaletteFile.mFileLoadState)) {
-            return 0;
+        if (!TryFinishLoad_inline(mObjFiles[i].mPaletteFile.mFileLoadState)) {
+            return FALSE;
         }
-        if (!func_ov003_02108580_inline(mUnk_100[i].mCellFile.mFileLoadState)) {
-            return 0;
+        if (!TryFinishLoad_inline(mObjFiles[i].mCellFile.mFileLoadState)) {
+            return FALSE;
         }
-        if (!func_ov003_02108580_inline(mUnk_100[i].mAnimFile.mFileLoadState)) {
-            return 0;
+        if (!TryFinishLoad_inline(mObjFiles[i].mAnimFile.mFileLoadState)) {
+            return FALSE;
         }
     }
     DC_StoreAll();
-    func_ov003_0210945c();
-    mUnk_300.UploadChars(0, 0, 0);
-    mUnk_300.UploadPalette(0x140, 0x140, 0x60);
-    mUnk_300.UploadScreenMap(0, 0, 0);
-    mUnk_300.UnloadCharFile();
-    mUnk_300.UnloadPaletteFile();
-    d = &gMessageFiles;
-    a = mUnk_10;
-    for (s32 i = 0; i < mUnk_0c; i++) {
-        mUnk_b0.PrintText(0, 0, i * 16 + 1, 1, d->GetMessage(0x100010a, a[i].mUnk_04), 0);
+    BuildScreenMap();
+    mBgFiles.UploadChars(0, 0, 0);
+    mBgFiles.UploadPalette(0x140, 0x140, 0x60);
+    mBgFiles.UploadScreenMap(0, 0, 0);
+    mBgFiles.UnloadCharFile();
+    mBgFiles.UnloadPaletteFile();
+    messageFiles = &gMessageFiles;
+    places = mPlaces;
+    for (s32 i = 0; i < mPlaceCount; i++) {
+        mText.PrintText(0, 0, i * 16 + 1, 1, messageFiles->GetMessage(0x100010a, places[i].mUnk_04), 0);
     }
-    b = 0x2000;
-    c = 0x100;
-    b += mUnk_100[0].UploadChars(0, 0, b, 0);
-    c += mUnk_100[0].UploadPalette(0, 0, c, 0x20);
-    mUnk_100[0].UnloadCharFile();
-    mUnk_100[0].UnloadPaletteFile();
-    mUnk_100[1].UploadChars(0, 0, b, 0);
-    mUnk_100[1].UploadPalette(0, 0, c, 0x20);
-    mUnk_100[1].UnloadCharFile();
-    mUnk_100[1].UnloadPaletteFile();
-    mUnk_1f0[0].mFiles = &mUnk_100[0];
-    mUnk_1f0[0].SetAnimation(0, 0x1000, 0);
-    mUnk_1f0[1].mFiles = &mUnk_100[1];
-    mUnk_1f0[1].SetAnimation(0, 0x1000, 0);
-    return 1;
+    charOffset = 0x2000;
+    paletteOffset = 0x100;
+    charOffset += mObjFiles[0].UploadChars(0, 0, charOffset, 0);
+    paletteOffset += mObjFiles[0].UploadPalette(0, 0, paletteOffset, 0x20);
+    mObjFiles[0].UnloadCharFile();
+    mObjFiles[0].UnloadPaletteFile();
+    mObjFiles[1].UploadChars(0, 0, charOffset, 0);
+    mObjFiles[1].UploadPalette(0, 0, paletteOffset, 0x20);
+    mObjFiles[1].UnloadCharFile();
+    mObjFiles[1].UnloadPaletteFile();
+    mCells[0].mFiles = &mObjFiles[0];
+    mCells[0].SetAnimation(0, 0x1000, 0);
+    mCells[1].mFiles = &mObjFiles[1];
+    mCells[1].SetAnimation(0, 0x1000, 0);
+    return TRUE;
 }
 
-void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
-    CSkyContext *p1 = a1;
-    MessageWindow *a = &gMessageWindow;
-    s32 b;
+void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
+    CSkyContext *skyContext = context;
+    MessageWindow *messageWindow = &gMessageWindow;
+    s32 lastIndex;
 
-    switch (mUnk_04) {
-        case 0:
-            if (func_ov003_02108580() == 1) {
-                mUnk_08 |= 6;
+    switch (mState) {
+        case SKY_MENU_STATE_LOAD:
+            if (TryFinishLoad() == TRUE) {
+                mFlags |= SKY_MENU_SHOWN | SKY_MENU_WINDOW_ON;
                 gSoundManager.StartSeqArc(1);
-                mUnk_968 = 0;
-                mUnk_04 = 1;
+                mResizeFrames = 0;
+                mState = SKY_MENU_STATE_OPEN;
             }
             break;
-        case 1:
-            if (func_ov003_0210919c(0, mUnk_0c << 4, 10) == 1) {
-                mUnk_08 &= ~4;
-                mUnk_04 = 2;
+        case SKY_MENU_STATE_OPEN:
+            if (UpdateCenterResize(0, mPlaceCount << 4, 10) == TRUE) {
+                mFlags &= ~SKY_MENU_WINDOW_ON;
+                mState = SKY_MENU_STATE_SELECT;
             }
             break;
-        case 2:
-            b = mUnk_fc;
-            switch (func_ov003_02109000()) {
-                case 1:
-                    mUnk_b0.PrintText(0, 0, mUnk_fc * 16 + 1, 5,
-                                      gMessageFiles.GetMessage(0x100010a, mUnk_10[mUnk_fc].mUnk_04), 0);
-                    mUnk_978 = 20;
-                    mUnk_04 = 7;
+        case SKY_MENU_STATE_SELECT:
+            lastIndex = mSelectedIndex;
+            switch (UpdateInput()) {
+                case SKY_MENU_INPUT_DECIDE:
+                    mText.PrintText(0, 0, mSelectedIndex * 16 + 1, 5,
+                                    gMessageFiles.GetMessage(0x100010a, mPlaces[mSelectedIndex].mUnk_04), 0);
+                    mWaitTimer = 20;
+                    mState = SKY_MENU_STATE_DECIDE_WAIT;
                     break;
-                case -1:
-                    mUnk_1f0[0].SetAnimation(1, 0x1000, 0);
-                    mUnk_978 = 4;
-                    mUnk_04 = 5;
+                case SKY_MENU_INPUT_CANCEL:
+                    mCells[0].SetAnimation(1, 0x1000, 0);
+                    mWaitTimer = 4;
+                    mState = SKY_MENU_STATE_CANCEL_WAIT;
                     break;
             }
-            if (mUnk_fc != b) {
+            if (mSelectedIndex != lastIndex) {
                 gSoundManager.StartSeqArc(0x1c);
             }
-            p1->mSelectedPlaceId = mUnk_10[mUnk_fc].mUnk_00;
+            skyContext->mSelectedPlaceId = mPlaces[mSelectedIndex].mUnk_00;
             break;
-        case 5:
-            mUnk_978--;
-            if (mUnk_978 <= 0) {
-                p1->mColorFilter.StartFade(0x18, 0, 10, 0x10000);
+        case SKY_MENU_STATE_CANCEL_WAIT:
+            mWaitTimer--;
+            if (mWaitTimer <= 0) {
+                skyContext->mColorFilter.StartFade(0x18, 0, 10, 0x10000);
                 gSoundManager.StartSeqArc(3);
-                mUnk_968 = 0;
-                mUnk_04 = 6;
+                mResizeFrames = 0;
+                mState = SKY_MENU_STATE_CLOSE;
             }
             break;
-        case 6:
-            if (func_ov003_0210919c(mUnk_0c << 4, 0, 10) == 1) {
-                mUnk_b0.ClearBox(0, 0);
-                mUnk_08 &= ~6;
-                p1->mSelectedPlaceId = -1;
-                mUnk_04 = 3;
+        case SKY_MENU_STATE_CLOSE:
+            if (UpdateCenterResize(mPlaceCount << 4, 0, 10) == TRUE) {
+                mText.ClearBox(0, 0);
+                mFlags &= ~(SKY_MENU_SHOWN | SKY_MENU_WINDOW_ON);
+                skyContext->mSelectedPlaceId = -1;
+                mState = SKY_MENU_STATE_LEAVE;
             }
             break;
-        case 3:
-            p1->mFlags |= 1;
-            p1->mFlags |= 0x200;
-            p1->mNextState = SKY_STATE_NORMAL;
+        case SKY_MENU_STATE_LEAVE:
+            skyContext->mFlags |= 1;
+            skyContext->mFlags |= 0x200;
+            skyContext->mNextState = SKY_STATE_NORMAL;
             break;
-        case 4:
-            if (p1->mScriptPlayer.Update() == 2) {
-                p1->mNextState = SKY_STATE_EXIT;
+        case SKY_MENU_STATE_DESCEND:
+            if (skyContext->mScriptPlayer.Update() == 2) {
+                skyContext->mNextState = SKY_STATE_EXIT;
             }
             break;
-        case 7:
-            mUnk_978--;
-            if (mUnk_978 <= 0) {
-                a->SetMessageParam(0, mUnk_10[mUnk_fc].mUnk_04);
-                a->StartMessage(0x100010e, 0x15, 0, 1, 0, 1, 1, 0);
-                mUnk_968 = 0;
-                mUnk_04 = 8;
+        case SKY_MENU_STATE_DECIDE_WAIT:
+            mWaitTimer--;
+            if (mWaitTimer <= 0) {
+                messageWindow->SetMessageParam(0, mPlaces[mSelectedIndex].mUnk_04);
+                messageWindow->StartMessage(0x100010e, 0x15, 0, 1, 0, 1, 1, 0);
+                mResizeFrames = 0;
+                mState = SKY_MENU_STATE_CONFIRM;
             }
             break;
-        case 8:
-            func_ov003_021092d0(mUnk_0c << 4, 16, 10);
-            if (a->IsMessageActive() == 0 && a->UpdateChoice() == 0) {
-                a->CloseMessageWindow();
-                if (a->GetChoice() == MESSAGE_CHOICE_LEFT) {
-                    gSkyToFieldIndex = mUnk_10[mUnk_fc].mUnk_08;
+        case SKY_MENU_STATE_CONFIRM:
+            UpdateTopResize(mPlaceCount << 4, 16, 10);
+            if (messageWindow->IsMessageActive() == 0 && messageWindow->UpdateChoice() == 0) {
+                messageWindow->CloseMessageWindow();
+                if (messageWindow->GetChoice() == MESSAGE_CHOICE_LEFT) {
+                    gSkyToFieldIndex = mPlaces[mSelectedIndex].mUnk_08;
                     gSoundManager.StartSeqArc(0x1c8);
-                    p1->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
-                    p1->mScriptPlayer.StartFunction("descent");
-                    mUnk_04 = 4;
+                    skyContext->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
+                    skyContext->mScriptPlayer.StartFunction("descent");
+                    mState = SKY_MENU_STATE_DESCEND;
                 } else {
-                    mUnk_b0.PrintText(0, 0, mUnk_fc * 16 + 1, 1,
-                                      gMessageFiles.GetMessage(0x100010a, mUnk_10[mUnk_fc].mUnk_04), 0);
-                    mUnk_968 = 0;
-                    mUnk_04 = 9;
+                    mText.PrintText(0, 0, mSelectedIndex * 16 + 1, 1,
+                                    gMessageFiles.GetMessage(0x100010a, mPlaces[mSelectedIndex].mUnk_04), 0);
+                    mResizeFrames = 0;
+                    mState = SKY_MENU_STATE_REOPEN;
                 }
             }
             break;
-        case 9:
-            if (func_ov003_021092d0(16, mUnk_0c << 4, 10) == 1) {
-                mUnk_08 &= ~4;
-                mUnk_04 = 2;
+        case SKY_MENU_STATE_REOPEN:
+            if (UpdateTopResize(16, mPlaceCount << 4, 10) == TRUE) {
+                mFlags &= ~SKY_MENU_WINDOW_ON;
+                mState = SKY_MENU_STATE_SELECT;
             }
             break;
     }
-    if ((mUnk_08 & 2) == 0) {
+    if ((mFlags & SKY_MENU_SHOWN) == 0) {
         return;
     }
     for (s32 i = 0; i < 2; i++) {
-        mUnk_1f0[i].AdvanceAnimation();
+        mCells[i].AdvanceAnimation();
     }
 }
 
@@ -318,30 +318,30 @@ static inline s32 func_ov003_02108d38_inline() {
     return reg_GX_DISPCNT & 0x300010;
 }
 
-void CSkyMenuState::Leave(CSkyContext *a1) {
+void CSkyMenuState::Leave(CSkyContext *context) {
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     MI_StopDma(2);
     reg_G2_BG3OFS = 0;
     GX_SetVisibleWnd(0);
     GX_SetVisiblePlane(func_ov003_02108c90_inline() & ~8);
-    mUnk_b0.Release();
-    mUnk_300.UnloadScreenFile();
+    mText.Release();
+    mBgFiles.UnloadScreenFile();
     for (s32 i = 0; i < 2; i++) {
-        mUnk_100[i].UnloadCellFile();
-        mUnk_100[i].UnloadAnimFile();
+        mObjFiles[i].UnloadCellFile();
+        mObjFiles[i].UnloadAnimFile();
     }
 }
 
 void CSkyMenuState::Draw() {
-    if ((mUnk_08 & 2) == 0 || (mUnk_08 & 4) != 0) {
+    if ((mFlags & SKY_MENU_SHOWN) == 0 || (mFlags & SKY_MENU_WINDOW_ON) != 0) {
         return;
     }
-    Vec2 a;
+    Vec2 backPos;
 
-    a.mX = 0xe6000;
-    a.mY = 0x2000;
-    DrawOamsToOamBuffer(&mUnk_1f0[0], func_ov003_02108d38_inline(), gScreenOamBuffers, &a);
-    DrawOamsToOamBuffer(&mUnk_1f0[1], func_ov003_02108d38_inline(), gScreenOamBuffers, &mUnk_358);
+    backPos.mX = 0xe6000;
+    backPos.mY = 0x2000;
+    DrawOamsToOamBuffer(&mCells[0], func_ov003_02108d38_inline(), gScreenOamBuffers, &backPos);
+    DrawOamsToOamBuffer(&mCells[1], func_ov003_02108d38_inline(), gScreenOamBuffers, &mCursorPos);
 }
 
 static inline void SetMainWnd0Position(int x1, int y1, int x2, int y2) {
@@ -351,34 +351,34 @@ static inline void SetMainWnd0Position(int x1, int y1, int x2, int y2) {
 void CSkyMenuState::UpdateAfterVBlank() {
     s32 v1;
     s32 v2;
-    s32 v3;
-    u32 pl0;
-    u32 pl1;
+    s32 bufferIndex;
+    u32 planesBeforeHide;
+    u32 planesBeforeShow;
 
     MI_StopDma(2);
-    if ((mUnk_08 & 4) != 0) {
+    if ((mFlags & SKY_MENU_WINDOW_ON) != 0) {
         reg_G2_WININ = (reg_G2_WININ & ~0x3f) | 0x3f;
         reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x37;
-        SetMainWnd0Position(0, mUnk_96c, 0xff, mUnk_970);
+        SetMainWnd0Position(0, mWindowTop, 0xff, mWindowBottom);
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
-        v3 = mUnk_360;
-        WaitAndStartDmaTransfer(2, mUnk_364[v3], (void *) &reg_G2_BG3OFS, 4);
-        mUnk_360 = mUnk_360 ^ 1;
+        bufferIndex = mScrollBufferIndex;
+        WaitAndStartDmaTransfer(2, mScrollBuffers[bufferIndex], (void *) &reg_G2_BG3OFS, 4);
+        mScrollBufferIndex = mScrollBufferIndex ^ 1;
     } else {
         GX_SetVisibleWnd(0);
         reg_G2_BG2OFS = 0;
         reg_G2_BG3OFS = 0;
     }
-    if (!((mUnk_08 & 2) == 0)) {
-        pl1 = GX_GetVisiblePlane();
-        GX_SetVisiblePlane(pl1 | 8);
+    if (!((mFlags & SKY_MENU_SHOWN) == 0)) {
+        planesBeforeShow = GX_GetVisiblePlane();
+        GX_SetVisiblePlane(planesBeforeShow | 8);
     } else {
-        pl0 = GX_GetVisiblePlane();
-        GX_SetVisiblePlane(pl0 & ~8);
+        planesBeforeHide = GX_GetVisiblePlane();
+        GX_SetVisiblePlane(planesBeforeHide & ~8);
     }
 }
 
-static inline Unkov003_0211644c *func_ov003_02108ee0_inline(Unkov003_0211617c *a0, s32 a1) {
+static inline Unkov003_0211644c *ListPlaces_inline(Unkov003_0211617c *a0, s32 a1) {
     return a1 < a0->mUnk_00 ? a0->mUnk_04 + a1 : NULL;
 }
 
@@ -389,172 +389,172 @@ enum Unkov003_02108ee0Stage {
     UNKOV003_02108EE0_STAGE_300 = 0x300
 };
 
-void CSkyMenuState::func_ov003_02108ee0() {
-    Unkov003_0211617c *a = gCurrentSkyContext->mAreaTriggers;
+void CSkyMenuState::ListPlaces() {
+    Unkov003_0211617c *triggers = gCurrentSkyContext->mAreaTriggers;
 
-    SaveData *d = &gSaveData;
+    SaveData *saveData = &gSaveData;
 
-    mUnk_0c = 0;
-    for (s32 i = 0; i < a->mUnk_00; i++) {
-        Unkov003_0211644c *e = func_ov003_02108ee0_inline(a, i);
+    mPlaceCount = 0;
+    for (s32 i = 0; i < triggers->mUnk_00; i++) {
+        Unkov003_0211644c *trigger = ListPlaces_inline(triggers, i);
 
-        if (e->mUnk_25c == 1 && e->mUnk_24 >= 0) {
-            struct Unkov003_0210beb8 *c;
-            s32 b = e->mUnk_1c;
+        if (trigger->mUnk_25c == 1 && trigger->mUnk_24 >= 0) {
+            struct Unkov003_0210beb8 *placeRow;
+            s32 placeId = trigger->mUnk_1c;
 
-            c = func_ov003_0210beb8(&data_ov003_02126308, b);
+            placeRow = GetSkyPlaceRow(&gSkyPlaceTable, placeId);
 
-            if (c->mUnk_0a != 0x20 || d->GetSaveValue(0x24)) {
-                Unkov003_02108ee0Stage k = (Unkov003_02108ee0Stage) c->mUnk_0a;
-                if (d->GetSaveValue_inline()->mUnk_1830[k] == 1) {
-                    mUnk_10[mUnk_0c].mUnk_00 = b;
-                    mUnk_10[mUnk_0c].mUnk_04 = c->mUnk_00;
-                    mUnk_10[mUnk_0c].mUnk_08 = e->mUnk_24;
-                    mUnk_10[mUnk_0c].mUnk_0c = c->mUnk_08;
-                    mUnk_0c++;
+            if (placeRow->mUnk_0a != 0x20 || saveData->GetSaveValue(0x24)) {
+                Unkov003_02108ee0Stage areaIndex = (Unkov003_02108ee0Stage) placeRow->mUnk_0a;
+                if (saveData->GetSaveValue_inline()->mUnk_1830[areaIndex] == 1) {
+                    mPlaces[mPlaceCount].mUnk_00 = placeId;
+                    mPlaces[mPlaceCount].mUnk_04 = placeRow->mUnk_00;
+                    mPlaces[mPlaceCount].mUnk_08 = trigger->mUnk_24;
+                    mPlaces[mPlaceCount].mUnk_0c = placeRow->mUnk_08;
+                    mPlaceCount++;
                 }
             }
         }
     }
 }
 
-static inline BOOL func_ov003_02109000_inline(s16 a0, s16 a1, s32 a2, s32 a3, s16 a4, s16 a5) {
+static inline BOOL UpdateInput_inline(s16 a0, s16 a1, s32 a2, s32 a3, s16 a4, s16 a5) {
     if (a0 >= a2 && a0 < (s16) (a2 + a4) && a1 >= a3 && a1 < (s16) (a3 + a5)) {
         return 1;
     }
     return 0;
 }
 
-static inline u16 func_ov003_02109000_inline2(u16 a0, u16 a1) {
+static inline u16 UpdateInput_inline2(u16 a0, u16 a1) {
     return a0 & a1;
 }
 
-s32 CSkyMenuState::func_ov003_02109000() {
-    s32 a = 0;
+s32 CSkyMenuState::UpdateInput() {
+    s32 result = 0;
     s32 i;
-    CTouchPanel *b = gTouchInput.GetTouchPanel();
+    CTouchPanel *touchPanel = gTouchInput.GetTouchPanel();
 
-    if (b->mPressed != 0) {
-        s16 x = b->mX;
-        s16 y = b->mY;
-        s16 e = 0x10;
+    if (touchPanel->mPressed != 0) {
+        s16 x = touchPanel->mX;
+        s16 y = touchPanel->mY;
+        s16 rowY = 0x10;
 
-        if (func_ov003_02109000_inline(x, y, 0xe6, 2, 0x18, 0x18) == 1) {
-            a = -1;
+        if (UpdateInput_inline(x, y, 0xe6, 2, 0x18, 0x18) == 1) {
+            result = SKY_MENU_INPUT_CANCEL;
         } else {
-            for (i = 0; i < mUnk_0c; i++) {
-                if (func_ov003_02109000_inline(x, y, 0x40, e, 0x80, 0x10) == 1) {
-                    mUnk_fc = i;
-                    a = 1;
+            for (i = 0; i < mPlaceCount; i++) {
+                if (UpdateInput_inline(x, y, 0x40, rowY, 0x80, 0x10) == 1) {
+                    mSelectedIndex = i;
+                    result = SKY_MENU_INPUT_DECIDE;
                     break;
                 }
-                e += 0x10;
+                rowY += 0x10;
             }
         }
     } else {
-        CPadKey *f = gKeyInput.GetPadKey();
+        CPadKey *padKey = gKeyInput.GetPadKey();
 
-        if (func_ov003_02109000_inline2(f->mPressed, 1)) {
-            a = 1;
-        } else if (func_ov003_02109000_inline2(f->mPressed, 2)) {
-            a = -1;
-        } else if (func_ov003_02109000_inline2(f->mRepeat, 0x80)) {
-            if (++mUnk_fc >= mUnk_0c) {
-                mUnk_fc = 0;
+        if (UpdateInput_inline2(padKey->mPressed, 1)) {
+            result = SKY_MENU_INPUT_DECIDE;
+        } else if (UpdateInput_inline2(padKey->mPressed, 2)) {
+            result = SKY_MENU_INPUT_CANCEL;
+        } else if (UpdateInput_inline2(padKey->mRepeat, 0x80)) {
+            if (++mSelectedIndex >= mPlaceCount) {
+                mSelectedIndex = 0;
             }
-        } else if (func_ov003_02109000_inline2(f->mRepeat, 0x40)) {
-            if (--mUnk_fc < 0) {
-                mUnk_fc = mUnk_0c - 1;
+        } else if (UpdateInput_inline2(padKey->mRepeat, 0x40)) {
+            if (--mSelectedIndex < 0) {
+                mSelectedIndex = mPlaceCount - 1;
             }
         }
     }
-    mUnk_358.mY = (mUnk_fc << 0x10) + 0xf000;
-    if (a != 0) {
+    mCursorPos.mY = (mSelectedIndex << 0x10) + 0xf000;
+    if (result != 0) {
         gSoundManager.StartSeqArc(4);
     }
-    return a;
+    return result;
 }
 
-s32 CSkyMenuState::func_ov003_0210919c(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
+BOOL CSkyMenuState::UpdateCenterResize(s32 fromHeight, s32 toHeight, s32 frameCount) {
+    s32 frames;
+    BOOL isDone;
     s32 i;
-    s16 v6;
+    s16 scroll;
 
-    v1 = mUnk_968;
-    v2 = 0;
-    if (v1 >= a3) {
-        mUnk_964 = a2;
-        v2 = 1;
+    frames = mResizeFrames;
+    isDone = FALSE;
+    if (frames >= frameCount) {
+        mOpenHeight = toHeight;
+        isDone = TRUE;
     } else {
-        v1++;
-        mUnk_968 = v1;
-        mUnk_964 = a1 + v1 * (a2 - a1) / a3;
-        mUnk_08 |= 4;
+        frames++;
+        mResizeFrames = frames;
+        mOpenHeight = fromHeight + frames * (toHeight - fromHeight) / frameCount;
+        mFlags |= SKY_MENU_WINDOW_ON;
     }
-    mUnk_96c = mUnk_974 - (mUnk_964 >> 1);
-    mUnk_970 = mUnk_974 + (mUnk_964 >> 1);
-    v6 = (mUnk_964 >> 1) - (mUnk_974 - 8);
-    for (i = 8; i < mUnk_974; i++) {
-        mUnk_364[mUnk_360][i].mUnk_00 = 0;
-        mUnk_364[mUnk_360][i].mUnk_02 = v6;
+    mWindowTop = mListCenterY - (mOpenHeight >> 1);
+    mWindowBottom = mListCenterY + (mOpenHeight >> 1);
+    scroll = (mOpenHeight >> 1) - (mListCenterY - 8);
+    for (i = 8; i < mListCenterY; i++) {
+        mScrollBuffers[mScrollBufferIndex][i].mUnk_00 = 0;
+        mScrollBuffers[mScrollBufferIndex][i].mUnk_02 = scroll;
     }
-    for (i = mUnk_974; i < 0xc0; i++) {
-        mUnk_364[mUnk_360][i].mUnk_00 = 0;
-        mUnk_364[mUnk_360][i].mUnk_02 = -v6;
+    for (i = mListCenterY; i < 0xc0; i++) {
+        mScrollBuffers[mScrollBufferIndex][i].mUnk_00 = 0;
+        mScrollBuffers[mScrollBufferIndex][i].mUnk_02 = -scroll;
     }
-    return v2;
+    return isDone;
 }
 
-s32 CSkyMenuState::func_ov003_021092d0(s32 a1, s32 a2, s32 a3) {
-    s32 done = 0;
+BOOL CSkyMenuState::UpdateTopResize(s32 fromHeight, s32 toHeight, s32 frameCount) {
+    BOOL done = FALSE;
     s32 i;
 
-    if (mUnk_968 >= a3) {
-        mUnk_964 = a2;
-        done = 1;
+    if (mResizeFrames >= frameCount) {
+        mOpenHeight = toHeight;
+        done = TRUE;
     } else {
-        mUnk_968++;
-        mUnk_964 = a1 + mUnk_968 * (a2 - a1) / a3;
-        mUnk_08 |= 4;
+        mResizeFrames++;
+        mOpenHeight = fromHeight + mResizeFrames * (toHeight - fromHeight) / frameCount;
+        mFlags |= SKY_MENU_WINDOW_ON;
     }
-    mUnk_96c = 8;
-    mUnk_970 = mUnk_964 + mUnk_96c + 0x10;
+    mWindowTop = 8;
+    mWindowBottom = mOpenHeight + mWindowTop + 0x10;
     for (s32 j = 0; j < 0x10; j++) {
-        mUnk_364[mUnk_360][j].mUnk_00 = 0;
-        mUnk_364[mUnk_360][j].mUnk_02 = 0;
+        mScrollBuffers[mScrollBufferIndex][j].mUnk_00 = 0;
+        mScrollBuffers[mScrollBufferIndex][j].mUnk_02 = 0;
     }
-    s16 scroll = (mUnk_0c << 4) - mUnk_964;
-    if ((mUnk_0c << 4) - mUnk_964 > mUnk_fc << 4) {
-        scroll = mUnk_fc << 4;
+    s16 scroll = (mPlaceCount << 4) - mOpenHeight;
+    if ((mPlaceCount << 4) - mOpenHeight > mSelectedIndex << 4) {
+        scroll = mSelectedIndex << 4;
     }
-    for (i = 0x10; i < mUnk_964 + 0x10; i++) {
-        mUnk_364[mUnk_360][i].mUnk_00 = 0;
-        mUnk_364[mUnk_360][i].mUnk_02 = scroll;
+    for (i = 0x10; i < mOpenHeight + 0x10; i++) {
+        mScrollBuffers[mScrollBufferIndex][i].mUnk_00 = 0;
+        mScrollBuffers[mScrollBufferIndex][i].mUnk_02 = scroll;
     }
-    scroll = (mUnk_0c << 4) - mUnk_964;
-    for (i = mUnk_964 + 0x10; i < 0xc0; i++) {
-        mUnk_364[mUnk_360][i].mUnk_00 = 0;
-        mUnk_364[mUnk_360][i].mUnk_02 = scroll;
+    scroll = (mPlaceCount << 4) - mOpenHeight;
+    for (i = mOpenHeight + 0x10; i < 0xc0; i++) {
+        mScrollBuffers[mScrollBufferIndex][i].mUnk_00 = 0;
+        mScrollBuffers[mScrollBufferIndex][i].mUnk_02 = scroll;
     }
     return done;
 }
 
-void CSkyMenuState::func_ov003_0210945c() {
-    u16 *screen = mUnk_300.mScreenFile.GetRawData();
+void CSkyMenuState::BuildScreenMap() {
+    u16 *screen = mBgFiles.mScreenFile.GetRawData();
     s32 i;
 
-    for (i = 0; i < mUnk_0c; i++) {
+    for (i = 0; i < mPlaceCount; i++) {
         u16 *dst = &screen[(i * 2 + 2) * 32 + 9];
-        u16 *src = mUnk_10[i].mUnk_0c == 0 ? &screen[24 * 32] : &screen[24 * 32 + 2];
+        u16 *src = mPlaces[i].mUnk_0c == 0 ? &screen[24 * 32] : &screen[24 * 32 + 2];
         dst[0] = src[0];
         dst[1] = src[1];
         dst[32] = src[32];
         dst[33] = src[33];
     }
-    MIi_CpuCopy16(&screen[22 * 32], &screen[(mUnk_0c * 2 + 2) * 32], 0x40);
-    for (s32 y = mUnk_0c * 2 + 3; y < 0x18; y++) {
+    MIi_CpuCopy16(&screen[22 * 32], &screen[(mPlaceCount * 2 + 2) * 32], 0x40);
+    for (s32 y = mPlaceCount * 2 + 3; y < 0x18; y++) {
         MIi_CpuCopy16(screen, &screen[y * 32], 0x40);
     }
-    DC_FlushRange(screen, mUnk_300.mScreenFile.GetDataSize());
+    DC_FlushRange(screen, mBgFiles.mScreenFile.GetDataSize());
 }

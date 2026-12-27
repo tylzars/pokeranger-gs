@@ -86,8 +86,8 @@ void CSkyEnemyObject::Init(SkyCamera *camera) {
     mUnused780 = 0;
     mUnused77C = 0x16c;
     mCamera = camera;
-    mIcon.func_ov003_0210aba8(&gCurrentSkyContext->mActorDataManage, this, 0, 0, 0x20000);
-    mIcon.func_ov003_0210b3a8(camera);
+    mIcon.Setup(&gCurrentSkyContext->mActorDataManage, this, 0, 0, 0x20000);
+    mIcon.SetCamera(camera);
     mSwayFrames = 0;
     mSwayWaitFrames = MATH_Rand16_i(&gRandContext, 0xf0);
     mUnused784 = 0;
@@ -96,8 +96,8 @@ void CSkyEnemyObject::Init(SkyCamera *camera) {
     mAlphaFrameCount = 0;
     mRotationFrameCount = 0;
     mUnusedA00 = 0xb00;
-    mShadow.func_ov003_0210b448(this, mCamera);
-    mShadow.func_ov003_0210b4e0(0x20);
+    mShadow.Setup(this, mCamera);
+    mShadow.SetSize(0x20);
 }
 
 static inline void func_ov003_0210fd6c_inline(CSkyEnemyObject *a0, Vec3 a1) {
@@ -128,7 +128,7 @@ void CSkyEnemyObject::Update(s32 frames) {
             Vec3 position = mWorldPosition;
 
             if (position.z > -0xf000 && position.z < 0x5000 && IsHittingPlayer() == TRUE) {
-                gCurrentSkyContext->mPlayer.func_ov003_0210d4b4(0, 0, 0x3c, 5);
+                gCurrentSkyContext->mPlayer.TakeDamage(0, 0, 0x3c, 5);
             }
             position.z += mDepthSpeed;
             func_ov003_0210fd6c_inline(this, position);
@@ -365,7 +365,7 @@ void CSkyEnemyObject::StartDropAway() {
     mMoveStartPos.y = mWorldPosition.y;
     mMoveStartPos.z = mWorldPosition.z;
     distance = mDepthSpeed * 0x1e;
-    yawIndex = (u16) gCurrentSkyContext->mPlayer.mUnk_262 >> 4 << 1;
+    yawIndex = (u16) gCurrentSkyContext->mPlayer.mYaw >> 4 << 1;
     mMoveGoalPos.x = mWorldPosition.x - MUL_FIXED12_ROUNDED(distance, FX_SinCosTable_[yawIndex]);
     mMoveGoalPos.y = mWorldPosition.y - 0x80000;
     mMoveGoalPos.z = mWorldPosition.z - MUL_FIXED12_ROUNDED(distance, FX_SinCosTable_[yawIndex + 1]);
@@ -790,7 +790,7 @@ void CSkyEnemyObject::UpdateDepthDisplay() {
     } else {
         mFixedSortKey = 0xc00 - (mFlatDepthFromTarget >> 0xc);
     }
-    mIcon.func_ov003_0210b3c4(GetSortKey() + 1);
+    mIcon.SetSortKey(GetSortKey() + 1);
 }
 
 void CSkyEnemyObject::Draw() {
@@ -802,7 +802,7 @@ void CSkyEnemyObject::Draw() {
         return;
     }
     if ((flags & SKY_ENEMY_ICON_SHOWN) != 0) {
-        mIcon.func_ov003_0210b358();
+        mIcon.Draw();
     }
     CSkyActor::Draw();
     if ((mFlags & SKY_ACTOR_HAS_SHADOW) == 0) {
@@ -820,10 +820,10 @@ void CSkyEnemyObject::ShowIcon(s32 iconKind) {
     }
     point = mAnimPlayer.GetPoint(0);
     if (point != NULL) {
-        mIcon.func_ov003_0210abf0(point->mUnk_00 << 4, 0, point->mUnk_04 - point->mUnk_02 << 4);
+        mIcon.SetOffset(point->mUnk_00 << 4, 0, point->mUnk_04 - point->mUnk_02 << 4);
     }
     mFlags |= SKY_ENEMY_ICON_SHOWN;
-    mIcon.func_ov003_0210ac68(iconKind);
+    mIcon.Show(iconKind);
 }
 
 void CSkyEnemyObject::HideIcon() {
@@ -831,7 +831,7 @@ void CSkyEnemyObject::HideIcon() {
         return;
     }
     *(u32 *) &mFlags = *(u32 *) &mFlags & ~SKY_ENEMY_ICON_SHOWN;
-    mIcon.func_ov003_0210acc8();
+    mIcon.Hide();
 }
 
 void CSkyEnemyObject::FireShot(Vec2 *goal, s32 pointIndex, s32 shotKind) {
@@ -975,9 +975,9 @@ void CSkyEnemyObject::UpdateTargetAndMapBounds() {
         return;
     }
     context = (CSkyContext *) (void *) gCurrentSkyContext;
-    target = context->mPlayer.mUnk_2bc;
+    target = context->mPlayer.mTargetEnemy;
     if (target == this) {
-        context->mPlayer.func_ov003_0210d978(this);
+        context->mPlayer.ClearTarget(this);
         mFlags = mFlags & ~SKY_ENEMY_TARGETED;
     }
     Vec3 position = mWorldPosition;
@@ -997,7 +997,7 @@ void CSkyEnemyObject::UpdateTargetAndMapBounds() {
     if (angleDiff >= 0x4000 || distance >= 0x10000) {
         return;
     }
-    if (context->mPlayer.func_ov003_0210d938(this, distance) != 1) {
+    if (context->mPlayer.OfferTarget(this, distance) != TRUE) {
         return;
     }
     if (target && target != this) {
@@ -1033,25 +1033,25 @@ void CSkyEnemyObject::UpdatePlayerNearSide() {
     }
     angleDiff = (s16) FX_Atan2Idx(-offsetX, -offsetZ) - mCamera->mAngles.y;
     if (angleDiff > 0x4000) {
-        if (context->mPlayer.mUnk_25c > 0) {
-            if (context->mPlayer.mUnk_89c == 0) {
-                context->mPlayer.mUnk_89c = 1;
+        if (context->mPlayer.mSpeed > 0) {
+            if (context->mPlayer.mNearEnemySide == SKY_PLAYER_SIDE_NONE) {
+                context->mPlayer.mNearEnemySide = SKY_PLAYER_SIDE_PLUS;
             }
             return;
         }
-        context->mPlayer.mUnk_89c = 0;
+        context->mPlayer.mNearEnemySide = SKY_PLAYER_SIDE_NONE;
         return;
     }
     if (angleDiff >= -0x4000) {
         return;
     }
-    if (context->mPlayer.mUnk_25c > 0) {
-        if (context->mPlayer.mUnk_89c == 0) {
-            context->mPlayer.mUnk_89c = 2;
+    if (context->mPlayer.mSpeed > 0) {
+        if (context->mPlayer.mNearEnemySide == SKY_PLAYER_SIDE_NONE) {
+            context->mPlayer.mNearEnemySide = SKY_PLAYER_SIDE_MINUS;
         }
         return;
     }
-    context->mPlayer.mUnk_89c = 0;
+    context->mPlayer.mNearEnemySide = SKY_PLAYER_SIDE_NONE;
 }
 
 void CSkyEnemyObject::StartScriptFunction(void *name) {

@@ -124,18 +124,18 @@ void CSkyGamePlayerControl::func_ov003_02118014(CSkyPlayer *a1, SkyCamera *a2) {
     mUnk_24 = 0;
     v1 = mUnk_04;
     v1->mFlags |= 2;
-    mUnk_04->mUnk_258 = 0;
+    mUnk_04->mMoveState = SKY_PLAYER_MOVE_IDLE;
     mUnk_30 = 0;
     mUnk_34 = 0x3999;
-    mUnk_04->func_ov003_0210c6e4(1);
+    mUnk_04->StartAnimSequence(1);
 }
 
 void CSkyGamePlayerControl::Update(CSkyContext *a1) {
     s32 v1;
 
     v1 = 0;
-    if (a1->mPlayer.mUnk_258 == 0xc) {
-        if ((mUnk_04->mFlags & 0x4000000) == 0) {
+    if (a1->mPlayer.mMoveState == SKY_PLAYER_MOVE_GAME_CONTROL) {
+        if ((mUnk_04->mFlags & SKY_PLAYER_JUST_HIT) == 0) {
             v1 = func_ov003_021184d4();
             if (v1 == 0) {
                 v1 = func_ov003_02118410();
@@ -158,7 +158,7 @@ void CSkyGamePlayerControl::func_ov003_021180d4(CSkyContext *a1, s32 a2) {
     s32 v6;
     s32 v7;
 
-    if (mUnk_04->mUnk_890 != 0) {
+    if (mUnk_04->mIsVariant != FALSE) {
         v1 = mUnk_24 + 1;
         mUnk_24 = v1;
         if (v1 >= 0xb4) {
@@ -166,11 +166,11 @@ void CSkyGamePlayerControl::func_ov003_021180d4(CSkyContext *a1, s32 a2) {
         }
         v2 = mUnk_04;
         if (mUnk_24 >= 0x90) {
-            if (v2->mUnk_8a0 != 0) {
-                v2->mUnk_8a4 = 0;
+            if (v2->mAnimSequence != 0) {
+                v2->mRequestedAnimSequence = 0;
             }
-        } else if (v2->mUnk_8a0 != 1) {
-            v2->mUnk_8a4 = 1;
+        } else if (v2->mAnimSequence != 1) {
+            v2->mRequestedAnimSequence = 1;
         }
     }
     func_ov003_021181a0(a1, 1);
@@ -179,14 +179,14 @@ void CSkyGamePlayerControl::func_ov003_021180d4(CSkyContext *a1, s32 a2) {
         if (mUnk_30 > mUnk_34) {
             mUnk_30 = mUnk_34;
         }
-        mUnk_04->mUnk_260 = mUnk_28;
+        mUnk_04->mScreenMoveAngle = mUnk_28;
     } else {
         mUnk_30 -= 0x333;
         if (mUnk_30 < 0) {
             mUnk_30 = 0;
         }
     }
-    mUnk_04->func_ov003_0210cf10(mUnk_30);
+    mUnk_04->MoveOnScreen(mUnk_30);
 }
 
 void CSkyGamePlayerControl::func_ov003_021181a0(CSkyContext *a1, s32 a2) {

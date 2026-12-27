@@ -35,17 +35,17 @@
 #include "ov003/code_02102428.h"
 
 CSkyDirectionActor::CSkyDirectionActor() {
-    mUnk_1d8 = 0;
-    mUnk_1e6 = 0;
+    mScaleFrameCount = 0;
+    mAlphaFrameCount = 0;
 }
 
-void CSkyDirectionActor::Update(s32 a1) {
+void CSkyDirectionActor::Update(s32 frames) {
     if (mEnabled == 0) {
         return;
     }
-    CActor::Update(a1);
-    func_ov003_0210b9c4();
-    func_ov003_0210ba50();
+    CActor::Update(frames);
+    UpdateScaleChange();
+    UpdateAlphaChange();
 }
 
 extern "C" s32 SetScaleMatrix2x2(void *a0, s32 a1, s32 a2);
@@ -55,126 +55,126 @@ static inline s32 func_ov003_0210b824_inline(CActor *a0) {
 }
 
 void CSkyDirectionActor::Draw() {
-    struct ActorCellBank *v1;
-    s32 v2;
-    CActorDLCell *v5;
-    u32 v6;
-    s32 v7;
-    s32 v8;
-    Vec2 *v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 spc[4];
-    struct ActorAnim *a1;
+    struct ActorCellBank *cellBank;
+    s32 cellIndex;
+    CActorDLCell *plainCell;
+    u32 actorAlpha;
+    s32 alpha;
+    s32 product;
+    Vec2 *position;
+    s32 screenX;
+    s32 screenY;
+    s32 fromCenterY;
+    s32 fromCenterX;
+    s32 scaledX;
+    s32 scaledY;
+    s32 matrix[4];
+    struct ActorAnim *anim;
 
-    if (mEnabled == 0 || (a1 = mAnim) == 0) {
+    if (mEnabled == 0 || (anim = mAnim) == NULL) {
         return;
     }
-    v1 = mData->GetCellBank(a1);
-    if (!v1) {
+    cellBank = mData->GetCellBank(anim);
+    if (!cellBank) {
         return;
     }
-    v2 = mAnimPlayer.mCellIndex;
-    CActorDLCell *v4 = v1->mCells[v2];
-    v5 = v1->mPlainCells ? v1->mPlainCells[v2] : 0;
-    if (!v4) {
+    cellIndex = mAnimPlayer.mCellIndex;
+    CActorDLCell *cell = cellBank->mCells[cellIndex];
+    plainCell = cellBank->mPlainCells ? cellBank->mPlainCells[cellIndex] : NULL;
+    if (!cell) {
         return;
     }
-    v6 = mAlpha;
-    v7 = mAnimPlayer.mAlpha;
-    if (v6 < 0x1f) {
-        v8 = v7 * v6;
-        v7 = v8 / 0x1f;
+    actorAlpha = mAlpha;
+    alpha = mAnimPlayer.mAlpha;
+    if (actorAlpha < 0x1f) {
+        product = alpha * actorAlpha;
+        alpha = product / 0x1f;
     }
-    if (v7 < 0x1000) {
+    if (alpha < 0x1000) {
         return;
     }
-    mDrawImp.mAlpha = v7 >> 0xc;
-    v9 = GetPosition();
-    v10 = v9->mX + mAnimPlayer.mOffset.mX >> 0xc;
-    v11 = v9->mY + mAnimPlayer.mOffset.mY -
-              (mHeightMotion.mBaseHeight + mHeightMotion.mOffset + func_ov003_0210b824_inline(this)) >>
-          0xc;
-    SetScaleMatrix2x2(spc, mDrawImp.mScaleX, mDrawImp.mScaleY);
-    v12 = v11 - 0x60;
-    v13 = v10 - 0x80;
-    v14 = spc[0] * v13 + spc[2] * v12 >> 0xc;
-    v15 = spc[1] * v13 + spc[3] * v12 >> 0xc;
-    s32 y = v15 + 0x60;
-    mDrawImp.UpdateDrawParams(v14 + 0x80, y, GetSortKey(), v4, v5, mElapsedFrames);
+    mDrawImp.mAlpha = alpha >> 0xc;
+    position = GetPosition();
+    screenX = position->mX + mAnimPlayer.mOffset.mX >> 0xc;
+    screenY = position->mY + mAnimPlayer.mOffset.mY -
+                  (mHeightMotion.mBaseHeight + mHeightMotion.mOffset + func_ov003_0210b824_inline(this)) >>
+              0xc;
+    SetScaleMatrix2x2(matrix, mDrawImp.mScaleX, mDrawImp.mScaleY);
+    fromCenterY = screenY - 0x60;
+    fromCenterX = screenX - 0x80;
+    scaledX = matrix[0] * fromCenterX + matrix[2] * fromCenterY >> 0xc;
+    scaledY = matrix[1] * fromCenterX + matrix[3] * fromCenterY >> 0xc;
+    s32 y = scaledY + 0x60;
+    mDrawImp.UpdateDrawParams(scaledX + 0x80, y, GetSortKey(), cell, plainCell, mElapsedFrames);
     gRenderer.AddDrawable(&mDrawImp);
 }
 
-void CSkyDirectionActor::func_ov003_0210b998(s32 a1, s32 a2) {
-    if (a2 == 0) {
-        mDrawImp.mScaleX = a1;
-        mDrawImp.mScaleY = a1;
+void CSkyDirectionActor::StartScaleChange(s32 scale, s32 frameCount) {
+    if (frameCount == 0) {
+        mDrawImp.mScaleX = scale;
+        mDrawImp.mScaleY = scale;
         return;
     }
-    mUnk_1d4 = 0;
-    mUnk_1d8 = a2;
-    mUnk_1dc = mDrawImp.mScaleX;
-    mUnk_1e0 = a1;
+    mScaleFrames = 0;
+    mScaleFrameCount = frameCount;
+    mStartScale = mDrawImp.mScaleX;
+    mGoalScale = scale;
 }
 
-void CSkyDirectionActor::func_ov003_0210b9c4() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CSkyDirectionActor::UpdateScaleChange() {
+    s32 frames;
+    s32 frameCount;
+    s32 scale;
+    s32 startScale;
 
-    if (mUnk_1d8 == 0) {
+    if (mScaleFrameCount == 0) {
         return;
     }
-    v1 = mUnk_1d4 + 1;
-    mUnk_1d4 = v1;
-    v2 = mUnk_1d8;
-    if (v1 >= v2) {
-        v3 = mUnk_1e0;
-        mUnk_1d8 = 0;
+    frames = mScaleFrames + 1;
+    mScaleFrames = frames;
+    frameCount = mScaleFrameCount;
+    if (frames >= frameCount) {
+        scale = mGoalScale;
+        mScaleFrameCount = 0;
     } else {
-        v4 = mUnk_1dc;
-        v3 = v4 + v1 * (mUnk_1e0 - v4) / v2;
+        startScale = mStartScale;
+        scale = startScale + frames * (mGoalScale - startScale) / frameCount;
     }
-    mDrawImp.mScaleX = v3;
-    mDrawImp.mScaleY = v3;
+    mDrawImp.mScaleX = scale;
+    mDrawImp.mScaleY = scale;
 }
 
-void CSkyDirectionActor::func_ov003_0210ba24(s32 a1, s32 a2) {
-    if (a2 == 0) {
-        mAlpha = a1;
+void CSkyDirectionActor::StartAlphaChange(s32 alpha, s32 frameCount) {
+    if (frameCount == 0) {
+        mAlpha = alpha;
         return;
     }
-    mUnk_1e4 = 0;
-    mUnk_1e6 = a2;
-    mUnk_1e8 = mAlpha;
-    mUnk_1ea = a1;
+    mAlphaFrames = 0;
+    mAlphaFrameCount = frameCount;
+    mStartAlpha = mAlpha;
+    mGoalAlpha = alpha;
 }
 
-void CSkyDirectionActor::func_ov003_0210ba50() {
-    s32 v1;
-    s32 v2;
-    s16 v3;
-    s32 v4;
+void CSkyDirectionActor::UpdateAlphaChange() {
+    s32 frameCount;
+    s32 frames;
+    s16 alpha;
+    s32 startAlpha;
 
-    if (mUnk_1e6 == 0) {
+    if (mAlphaFrameCount == 0) {
         return;
     }
-    mUnk_1e4 = mUnk_1e4 + 1;
-    v1 = mUnk_1e6;
-    v2 = mUnk_1e4;
-    if (v2 >= v1) {
-        v3 = mUnk_1ea;
-        mUnk_1e6 = 0;
+    mAlphaFrames = mAlphaFrames + 1;
+    frameCount = mAlphaFrameCount;
+    frames = mAlphaFrames;
+    if (frames >= frameCount) {
+        alpha = mGoalAlpha;
+        mAlphaFrameCount = 0;
     } else {
-        v4 = mUnk_1e8;
-        v3 = v4 + v2 * (mUnk_1ea - v4) / v1;
+        startAlpha = mStartAlpha;
+        alpha = startAlpha + frames * (mGoalAlpha - startAlpha) / frameCount;
     }
-    mAlpha = v3;
+    mAlpha = alpha;
 }
 
 CSkyDirectionActor::~CSkyDirectionActor() {}

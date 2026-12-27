@@ -619,7 +619,7 @@ s32 StartSkyPaletteFadeSyscall(UnkS32x7 *args) {
     s32 toIndex;
     s32 frames;
     CSkyContext *context;
-    struct Unkov003_0210baec *background;
+    struct SkyBackground *background;
     class CSkyEnvEffectManage *envEffects;
 
     fromIndex = args->mUnk_00;
@@ -628,7 +628,7 @@ s32 StartSkyPaletteFadeSyscall(UnkS32x7 *args) {
     context = gCurrentSkyContext;
     background = &context->mBackground;
     if (background != NULL) {
-        background->mUnk_5c.StartFade(fromIndex, toIndex, frames);
+        background->mPaletteFade.StartFade(fromIndex, toIndex, frames);
     }
     envEffects = context->mEnvEffectManage;
     if (envEffects != NULL) {

@@ -19,339 +19,340 @@
 
 CSkyActorIcon::CSkyActorIcon() {
     for (s32 i = 0; i < 2; i++) {
-        mUnk_04[i].Disable();
+        mIcons[i].Disable();
     }
-    mUnk_4b4 = 0;
-    mUnk_4c0 = 0;
-    mUnk_4c4 = 0;
-    mUnk_4c8 = 0;
-    mUnk_4d8 = 0;
+    mOwner = NULL;
+    mOffsetX = 0;
+    mOffsetY = 0;
+    mOffsetHeight = 0;
+    mShownFrames = 0;
 }
 
 CSkyActorIcon::~CSkyActorIcon() {
-    func_ov003_0210ac00();
+    Reset();
 }
 
-void CSkyActorIcon::func_ov003_0210aba8(CActorDataManage *a1, CSkyActor *a2, s32 a3, s32 a4, s32 a5) {
-    func_ov003_0210ac00();
-    mUnk_4b4 = a2;
-    func_ov003_0210abf0(a3, a4, a5);
-    mUnk_4b8 = a1;
-    mUnk_04[0].mFixedSortKey = 0xb01;
-    mUnk_04[1].mFixedSortKey = 0xb01;
+void CSkyActorIcon::Setup(CActorDataManage *actorDataManage, CSkyActor *owner, s32 offsetX, s32 offsetY,
+                          s32 offsetHeight) {
+    Reset();
+    mOwner = owner;
+    SetOffset(offsetX, offsetY, offsetHeight);
+    mActorDataManage = actorDataManage;
+    mIcons[0].mFixedSortKey = 0xb01;
+    mIcons[1].mFixedSortKey = 0xb01;
 }
 
-void CSkyActorIcon::func_ov003_0210abf0(s32 a1, s32 a2, s32 a3) {
-    mUnk_4c0 = a1;
-    mUnk_4c8 = a3;
-    mUnk_4c4 = a2;
+void CSkyActorIcon::SetOffset(s32 offsetX, s32 offsetY, s32 offsetHeight) {
+    mOffsetX = offsetX;
+    mOffsetHeight = offsetHeight;
+    mOffsetY = offsetY;
 }
 
-void CSkyActorIcon::func_ov003_0210ac00() {
-    s32 v1;
-    CSkyActor *v2;
-    CSkyActor *v3;
+void CSkyActorIcon::Reset() {
+    s32 index;
+    CSkyActor *icon;
+    CSkyActor *current;
 
-    v1 = 0;
-    v2 = mUnk_04;
+    index = 0;
+    icon = mIcons;
     do {
-        v3 = v2;
-        v3->Disable();
-        v2->SetData(0, 0);
-        v1++;
-        v2++;
-    } while (v1 < 2);
-    mUnk_4bc = -1;
-    mUnk_4b4 = 0;
-    mUnk_4c0 = 0;
-    mUnk_4c4 = 0;
-    mUnk_4c8 = 0;
-    mUnk_4d8 = 0;
+        current = icon;
+        current->Disable();
+        icon->SetData(NULL, NULL);
+        index++;
+        icon++;
+    } while (index < 2);
+    mKind = -1;
+    mOwner = NULL;
+    mOffsetX = 0;
+    mOffsetY = 0;
+    mOffsetHeight = 0;
+    mShownFrames = 0;
 }
 
-void CSkyActorIcon::func_ov003_0210ac68(s32 a1) {
-    mUnk_4bc = a1;
-    switch (a1) {
+void CSkyActorIcon::Show(s32 kind) {
+    mKind = kind;
+    switch (kind) {
         case 2:
         case 3:
             for (s32 i = 0; i < 2; i++) {
-                mUnk_04[i].Enable();
+                mIcons[i].Enable();
             }
             break;
         default:
-            mUnk_04->Enable();
+            mIcons->Enable();
             break;
     }
-    mUnk_4d8 = 0;
+    mShownFrames = 0;
 }
 
-void CSkyActorIcon::func_ov003_0210acc8() {
-    s32 v1;
-    CSkyActor *v2;
-    CSkyActor *v3;
+void CSkyActorIcon::Hide() {
+    s32 index;
+    CSkyActor *icon;
+    CSkyActor *current;
 
-    v1 = 0;
-    v2 = mUnk_04;
+    index = 0;
+    icon = mIcons;
     do {
-        v3 = v2;
-        v3->Disable();
-        v2->SetData(0, 0);
-        v1++;
-        v2++;
-    } while (v1 < 2);
-    mUnk_4bc = -1;
-    mUnk_4d8 = 0;
+        current = icon;
+        current->Disable();
+        icon->SetData(NULL, NULL);
+        index++;
+        icon++;
+    } while (index < 2);
+    mKind = -1;
+    mShownFrames = 0;
 }
 
-void CSkyActorIcon::func_v0(s32 a1) {
-    s32 v1;
-    struct ActorData *v2;
-    CSkyActor *v3;
-    CSkyActor *v4;
-    s32 v14;
+void CSkyActorIcon::func_v0(s32 elapsedFrames) {
+    s32 kind;
+    struct ActorData *data;
+    CSkyActor *firstIcon;
+    CSkyActor *secondIcon;
+    s32 shownKind;
 
-    v1 = mUnk_4bc;
-    if (v1 == -1) {
+    kind = mKind;
+    if (kind == -1) {
         return;
     }
-    if (mUnk_04[0].mData == 0 && (v2 = mUnk_4b8->FindData(v1 + 0x2340, -1, 5)) != 0) {
-        mUnk_04[0].SetData(v2, 0);
-        v3 = &mUnk_04[0];
-        v3->SetAnim(1, 0);
-        mUnk_04[1].SetData(v2, 0);
-        v4 = &mUnk_04[1];
-        v4->SetAnim(1, 0);
+    if (mIcons[0].mData == NULL && (data = mActorDataManage->FindData(kind + 0x2340, -1, 5)) != NULL) {
+        mIcons[0].SetData(data, NULL);
+        firstIcon = &mIcons[0];
+        firstIcon->SetAnim(1, 0);
+        mIcons[1].SetData(data, NULL);
+        secondIcon = &mIcons[1];
+        secondIcon->SetAnim(1, 0);
     }
-    mUnk_4cc = mUnk_4b4->GetPosition()->mX;
-    mUnk_4d0 = mUnk_4b4->GetPosition()->mY;
-    mUnk_4d4 = mUnk_4b4->mHeightMotion.mBaseHeight + mUnk_4b4->mHeightMotion.mOffset;
-    s32 flags = mUnk_4b4->mFlags & (SKY_ACTOR_IN_WORLD | SKY_ACTOR_CAMERA_ROLL);
+    mX = mOwner->GetPosition()->mX;
+    mY = mOwner->GetPosition()->mY;
+    mHeight = mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
+    s32 flags = mOwner->mFlags & (SKY_ACTOR_IN_WORLD | SKY_ACTOR_CAMERA_ROLL);
     for (s32 i = 0; i < 2; i++) {
-        struct Vec3 pos = mUnk_4b4->mWorldPosition;
-        mUnk_04[i].mWorldPosition.x = pos.x;
-        mUnk_04[i].mWorldPosition.y = pos.y;
-        mUnk_04[i].mWorldPosition.z = pos.z;
-        mUnk_04[i].SetPositionAndHeight(mUnk_4cc, mUnk_4d0, mUnk_4d4);
-        mUnk_04[i].mScale = mUnk_4b4->mScale;
-        mUnk_04[i].mAngle = mUnk_4b4->mAngle;
-        mUnk_04[i].mFlags |= flags;
+        struct Vec3 pos = mOwner->mWorldPosition;
+        mIcons[i].mWorldPosition.x = pos.x;
+        mIcons[i].mWorldPosition.y = pos.y;
+        mIcons[i].mWorldPosition.z = pos.z;
+        mIcons[i].SetPositionAndHeight(mX, mY, mHeight);
+        mIcons[i].mScale = mOwner->mScale;
+        mIcons[i].mAngle = mOwner->mAngle;
+        mIcons[i].mFlags |= flags;
     }
-    v14 = mUnk_4bc;
-    switch (v14) {
+    shownKind = mKind;
+    switch (shownKind) {
         case 0:
-            func_ov003_0210af2c(a1);
+            UpdateKind0(elapsedFrames);
             break;
         case 1:
-            func_ov003_0210afcc(a1);
+            UpdateKind1(elapsedFrames);
             break;
         case 2:
-            func_ov003_0210b02c(a1);
+            UpdateKind2(elapsedFrames);
             break;
         case 3:
-            func_ov003_0210b0e4(a1);
+            UpdateKind3(elapsedFrames);
             break;
         case 4:
-            func_ov003_0210b238(a1);
+            UpdateKind4(elapsedFrames);
             break;
         case 5:
-            func_ov003_0210b2c8(a1);
+            UpdateKind5(elapsedFrames);
             break;
     }
-    mUnk_4d8 = mUnk_4d8 + a1;
+    mShownFrames = mShownFrames + elapsedFrames;
 }
 
-void CSkyActorIcon::func_ov003_0210af2c(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void CSkyActorIcon::UpdateKind0(s32 unused) {
+    s32 shownFrames;
+    s32 cycleFrame;
+    s32 y;
+    s32 scale;
+    s32 product;
 
-    v1 = mUnk_4d8;
-    v2 = v1 % 0x78;
-    s32 w = FX_SinCosTable_[((u16) (v2 << 0xa) >> 4) << 1];
-    v4 = mUnk_4c4 - ((u32) ((v2 >> 3 << 0xc) << 16) >> 16);
-    s32 z = mUnk_4c8;
-    mUnk_04[0].mDrawOffsetX = (w << 1) + mUnk_4c0;
-    mUnk_04[0].mDrawOffsetY = v4 - z;
-    v5 = mUnk_4b4->mScale;
-    if (v2 < 0x1e) {
-        v6 = v5 * v2;
-        v5 = v6 / 0x1e;
+    shownFrames = mShownFrames;
+    cycleFrame = shownFrames % 0x78;
+    s32 sine = FX_SinCosTable_[((u16) (cycleFrame << 0xa) >> 4) << 1];
+    y = mOffsetY - ((u32) ((cycleFrame >> 3 << 0xc) << 16) >> 16);
+    s32 height = mOffsetHeight;
+    mIcons[0].mDrawOffsetX = (sine << 1) + mOffsetX;
+    mIcons[0].mDrawOffsetY = y - height;
+    scale = mOwner->mScale;
+    if (cycleFrame < 0x1e) {
+        product = scale * cycleFrame;
+        scale = product / 0x1e;
     }
-    mUnk_04[0].mDrawImp.mScaleX = v5;
-    mUnk_04[0].mDrawImp.mScaleY = v5;
+    mIcons[0].mDrawImp.mScaleX = scale;
+    mIcons[0].mDrawImp.mScaleY = scale;
 }
 
-void CSkyActorIcon::func_ov003_0210afcc(s32 a1) {
-    s32 v1;
+void CSkyActorIcon::UpdateKind1(s32 unused) {
+    s32 shownFrames;
     s32 sine;
 
-    v1 = mUnk_4d8;
-    sine = FX_SinIdx((u16) (v1 << 0xa));
-    s32 x = mUnk_4c0;
-    s32 y = mUnk_4c4;
-    y -= (u32) ((v1 >> 1) << 0x1c) >> 0x10;
-    y -= mUnk_4c8;
-    mUnk_04[0].mDrawOffsetX = (sine << 2) + x;
-    mUnk_04[0].mDrawOffsetY = y;
-    s32 scale = mUnk_4b4->mScale;
-    mUnk_04[0].mDrawImp.mScaleX = scale;
-    mUnk_04[0].mDrawImp.mScaleY = scale;
+    shownFrames = mShownFrames;
+    sine = FX_SinIdx((u16) (shownFrames << 0xa));
+    s32 x = mOffsetX;
+    s32 y = mOffsetY;
+    y -= (u32) ((shownFrames >> 1) << 0x1c) >> 0x10;
+    y -= mOffsetHeight;
+    mIcons[0].mDrawOffsetX = (sine << 2) + x;
+    mIcons[0].mDrawOffsetY = y;
+    s32 scale = mOwner->mScale;
+    mIcons[0].mDrawImp.mScaleX = scale;
+    mIcons[0].mDrawImp.mScaleY = scale;
 }
 
-void CSkyActorIcon::func_ov003_0210b02c(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
+void CSkyActorIcon::UpdateKind2(s32 unused) {
+    s32 offsetY;
+    s32 height;
+    s32 secondOffsetY;
+    s32 secondHeight;
+    s32 shiftedFrames;
+    s32 ownerScale;
+    s32 scaleValue;
+    s32 shiftedValue;
+    s32 firstScale;
+    s32 secondScale;
 
-    v1 = mUnk_4c4;
-    v2 = mUnk_4c8;
-    mUnk_04[0].mDrawOffsetX = mUnk_4c0 - 0x4000;
-    mUnk_04[0].mDrawOffsetY = v1 - v2;
-    v3 = mUnk_4c4;
-    v4 = mUnk_4c8;
-    mUnk_04[1].mDrawOffsetX = mUnk_4c0 + 0x4000;
-    mUnk_04[1].mDrawOffsetY = v3 - v4;
-    v6 = mUnk_4d8 + 0xa;
-    v7 = mUnk_4b4->mScale;
-    v8 = mUnk_4d8 % 0x14 * v7;
-    v9 = v6 % 0x14 * v7;
-    v10 = v8 / 0x14;
-    mUnk_04[0].mDrawImp.mScaleX = v10;
-    v11 = v9 / 0x14;
-    mUnk_04[0].mDrawImp.mScaleY = v10;
-    mUnk_04[1].mDrawImp.mScaleX = -v11;
-    mUnk_04[1].mDrawImp.mScaleY = v11;
+    offsetY = mOffsetY;
+    height = mOffsetHeight;
+    mIcons[0].mDrawOffsetX = mOffsetX - 0x4000;
+    mIcons[0].mDrawOffsetY = offsetY - height;
+    secondOffsetY = mOffsetY;
+    secondHeight = mOffsetHeight;
+    mIcons[1].mDrawOffsetX = mOffsetX + 0x4000;
+    mIcons[1].mDrawOffsetY = secondOffsetY - secondHeight;
+    shiftedFrames = mShownFrames + 0xa;
+    ownerScale = mOwner->mScale;
+    scaleValue = mShownFrames % 0x14 * ownerScale;
+    shiftedValue = shiftedFrames % 0x14 * ownerScale;
+    firstScale = scaleValue / 0x14;
+    mIcons[0].mDrawImp.mScaleX = firstScale;
+    secondScale = shiftedValue / 0x14;
+    mIcons[0].mDrawImp.mScaleY = firstScale;
+    mIcons[1].mDrawImp.mScaleX = -secondScale;
+    mIcons[1].mDrawImp.mScaleY = secondScale;
 }
 
-void CSkyActorIcon::func_ov003_0210b0e4(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v14;
-    CSkyActor *v15;
+void CSkyActorIcon::UpdateKind3(s32 elapsedFrames) {
+    s32 shownFrames;
+    s32 offsetY;
+    s32 height;
+    s32 shiftedFrames;
+    s32 secondY;
+    s32 scaleFrames;
+    s32 ownerScale;
+    s32 scaleValue;
+    s32 firstScale;
+    s32 shiftedScaleFrames;
+    s32 shiftedValue;
+    s32 secondScale;
+    s32 index;
+    CSkyActor *current;
 
-    v1 = mUnk_4d8;
-    v2 = mUnk_4c4;
-    v3 = mUnk_4c8 + ((v1 >> 1) % 0xa << 0xc);
-    mUnk_04[0].mDrawOffsetX = mUnk_4c0 - (v1 % 0x14 << 0xc);
-    mUnk_04[0].mDrawOffsetY = v2 - v3;
-    v4 = mUnk_4d8 + 0xa;
-    v5 = v2 - (mUnk_4c8 + ((v4 >> 1) % 0xa << 0xc));
-    mUnk_04[1].mDrawOffsetX = mUnk_4c0 + (v4 % 0x14 << 0xc);
-    mUnk_04[1].mDrawOffsetY = v5;
-    v6 = mUnk_4d8;
-    v7 = mUnk_4b4->mScale;
-    v8 = v6 % 0x14 * v7;
-    v9 = v8 / 0x14;
-    mUnk_04[0].mDrawImp.mScaleX = v9;
-    v10 = v6 + 0xa;
-    mUnk_04[0].mDrawImp.mScaleY = v9;
-    v11 = v10 % 0x14 * v7;
-    v12 = v11 / 0x14;
-    mUnk_04[1].mDrawImp.mScaleX = -v12;
-    mUnk_04[1].mDrawImp.mScaleY = v12;
-    CSkyActor *v13 = mUnk_04;
-    v14 = 0;
+    shownFrames = mShownFrames;
+    offsetY = mOffsetY;
+    height = mOffsetHeight + ((shownFrames >> 1) % 0xa << 0xc);
+    mIcons[0].mDrawOffsetX = mOffsetX - (shownFrames % 0x14 << 0xc);
+    mIcons[0].mDrawOffsetY = offsetY - height;
+    shiftedFrames = mShownFrames + 0xa;
+    secondY = offsetY - (mOffsetHeight + ((shiftedFrames >> 1) % 0xa << 0xc));
+    mIcons[1].mDrawOffsetX = mOffsetX + (shiftedFrames % 0x14 << 0xc);
+    mIcons[1].mDrawOffsetY = secondY;
+    scaleFrames = mShownFrames;
+    ownerScale = mOwner->mScale;
+    scaleValue = scaleFrames % 0x14 * ownerScale;
+    firstScale = scaleValue / 0x14;
+    mIcons[0].mDrawImp.mScaleX = firstScale;
+    shiftedScaleFrames = scaleFrames + 0xa;
+    mIcons[0].mDrawImp.mScaleY = firstScale;
+    shiftedValue = shiftedScaleFrames % 0x14 * ownerScale;
+    secondScale = shiftedValue / 0x14;
+    mIcons[1].mDrawImp.mScaleX = -secondScale;
+    mIcons[1].mDrawImp.mScaleY = secondScale;
+    CSkyActor *icon = mIcons;
+    index = 0;
     do {
-        v15 = v13;
-        v15->Update(a1);
-        v14++;
-        v13++;
-    } while (v14 < 2);
+        current = icon;
+        current->Update(elapsedFrames);
+        index++;
+        icon++;
+    } while (index < 2);
 }
 
-void CSkyActorIcon::func_ov003_0210b238(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s64 v7;
+void CSkyActorIcon::UpdateKind4(s32 unused) {
+    s32 y;
+    s32 shownFrames;
+    s32 stretch;
+    s32 shrink;
+    s32 growth;
+    s32 ownerScale;
+    s64 scaleY;
 
-    v1 = mUnk_4c4 - mUnk_4c8;
-    mUnk_04[0].mDrawOffsetX = mUnk_4c0;
-    mUnk_04[0].mDrawOffsetY = v1;
-    v2 = mUnk_4d8;
-    v3 = 0x1000;
-    if (v2 < 0xa) {
-        v5 = v2 << 0xd;
-        v3 = v5 / 0xa;
-    } else if (v2 < 0xf) {
-        v4 = v2 - 0xa << 0xc;
-        v3 = 0x2000 - v4 / 5;
+    y = mOffsetY - mOffsetHeight;
+    mIcons[0].mDrawOffsetX = mOffsetX;
+    mIcons[0].mDrawOffsetY = y;
+    shownFrames = mShownFrames;
+    stretch = 0x1000;
+    if (shownFrames < 0xa) {
+        growth = shownFrames << 0xd;
+        stretch = growth / 0xa;
+    } else if (shownFrames < 0xf) {
+        shrink = shownFrames - 0xa << 0xc;
+        stretch = 0x2000 - shrink / 5;
     }
-    v6 = mUnk_4b4->mScale;
-    v7 = ((s64) v3 * v6 + 0x800);
-    mUnk_04[0].mDrawImp.mScaleX = v6;
-    mUnk_04[0].mDrawImp.mScaleY = v7 >> 12;
+    ownerScale = mOwner->mScale;
+    scaleY = ((s64) stretch * ownerScale + 0x800);
+    mIcons[0].mDrawImp.mScaleX = ownerScale;
+    mIcons[0].mDrawImp.mScaleY = scaleY >> 12;
 }
 
-void CSkyActorIcon::func_ov003_0210b2c8(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s64 v7;
+void CSkyActorIcon::UpdateKind5(s32 unused) {
+    s32 y;
+    s32 shownFrames;
+    s32 stretch;
+    s32 shrink;
+    s32 growth;
+    s32 ownerScale;
+    s64 scaleY;
 
-    v1 = mUnk_4c4 - mUnk_4c8;
-    mUnk_04[0].mDrawOffsetX = mUnk_4c0;
-    mUnk_04[0].mDrawOffsetY = v1;
-    v2 = mUnk_4d8;
-    v3 = 0x1000;
-    if (v2 < 0xa) {
-        v5 = v2 << 0xd;
-        v3 = v5 / 0xa;
-    } else if (v2 < 0xf) {
-        v4 = v2 - 0xa << 0xc;
-        v3 = 0x2000 - v4 / 5;
+    y = mOffsetY - mOffsetHeight;
+    mIcons[0].mDrawOffsetX = mOffsetX;
+    mIcons[0].mDrawOffsetY = y;
+    shownFrames = mShownFrames;
+    stretch = 0x1000;
+    if (shownFrames < 0xa) {
+        growth = shownFrames << 0xd;
+        stretch = growth / 0xa;
+    } else if (shownFrames < 0xf) {
+        shrink = shownFrames - 0xa << 0xc;
+        stretch = 0x2000 - shrink / 5;
     }
-    v6 = mUnk_4b4->mScale;
-    v7 = ((s64) v3 * v6 + 0x800);
-    mUnk_04[0].mDrawImp.mScaleX = v6;
-    mUnk_04[0].mDrawImp.mScaleY = v7 >> 12;
+    ownerScale = mOwner->mScale;
+    scaleY = ((s64) stretch * ownerScale + 0x800);
+    mIcons[0].mDrawImp.mScaleX = ownerScale;
+    mIcons[0].mDrawImp.mScaleY = scaleY >> 12;
 }
 
-void CSkyActorIcon::func_ov003_0210b358() {
+void CSkyActorIcon::Draw() {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        CSkyActor *e = &mUnk_04[i];
-        if (e->mEnabled && mUnk_04[i].mData) {
+        CSkyActor *e = &mIcons[i];
+        if (e->mEnabled && mIcons[i].mData) {
             e->Draw();
         }
     }
 }
 
-void CSkyActorIcon::func_ov003_0210b3a8(SkyCamera *a1) {
+void CSkyActorIcon::SetCamera(SkyCamera *camera) {
     for (s32 i = 0; i < 2; i++) {
-        mUnk_04[i].mCamera = a1;
+        mIcons[i].mCamera = camera;
     }
 }
 
-void CSkyActorIcon::func_ov003_0210b3c4(s32 a1) {
+void CSkyActorIcon::SetSortKey(s32 sortKey) {
     for (s32 i = 0; i < 2; i++) {
-        mUnk_04[i].mUsesFixedSortKey = 1;
-        mUnk_04[i].mFixedSortKey = a1;
+        mIcons[i].mUsesFixedSortKey = 1;
+        mIcons[i].mFixedSortKey = sortKey;
     }
 }

@@ -39,7 +39,7 @@ void CStaffrollContext::Term() {
     mEnemyObjectManage->ReleaseActors();
     mShotObjectManage->ReleaseActors();
     mActorDataManage.Release();
-    mBackground.func_ov003_0210bc7c();
+    mBackground.UnloadPaletteFileWrapper();
     mScriptPlayer.Unload();
     gEnvEffectManage.ReleaseAll();
     mRollText.func_ov003_021193dc();
@@ -65,7 +65,7 @@ void CStaffrollContext::Update(s32 a1) {
             mEnvEffectManage->UpdateActors(a1);
         }
         gEnvEffectManage.Update(a1);
-        mBackground.func_ov003_0210bc98(a1);
+        mBackground.Update(a1);
         mRollText.func_ov003_021193f4(a1);
         gSkyCameras->UpdateCameras(a1);
     }
@@ -101,7 +101,7 @@ void CStaffrollContext::DrawObjects() {
 void CStaffrollContext::UpdateAfterDraw() {}
 
 void CStaffrollContext::UpdateAfterVBlank() {
-    mBackground.func_ov003_0210bcb4();
+    mBackground.UpdateAfterVBlank();
     mRollText.func_ov003_02119588();
 }
 
@@ -113,7 +113,7 @@ void CStaffrollContext::InitBase(CScene *a1) {
     u32 v4;
 
     gEnvEffectManage.func_02022f5c();
-    mBackground.func_ov003_0210bb3c();
+    mBackground.Load();
     v3 = &mActorDataManage;
     mEnvEffectManage->InitEffects(v3);
     mRollText.func_ov003_0211929c(LoadMessageFile(0x25d8));

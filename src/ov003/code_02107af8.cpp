@@ -60,116 +60,113 @@
 #include "code_02094ec4.h"
 
 CSkyCaptureAfterState::CSkyCaptureAfterState() {
-    mUnk_08 = 0;
+    mUnused08 = 0;
 }
 
-CSkyCaptureAfterState data_ov003_02125858;
+CSkyCaptureAfterState gSkyCaptureAfterState;
 
-static inline ActorAnim *CSkyCaptureAfterState_func_v0_entry(Unkov003_02126550 *a0, s32 a1, s32 a2) {
-    ActorAnim *v1 = a0->mUnk_14[a1].mUnk_08;
-    return &v1[a2];
+static inline ActorAnim *GetGroupPokemon(Unkov003_02126550 *table, s32 groupIndex, s32 pokemonIndex) {
+    ActorAnim *entries = table->mUnk_14[groupIndex].mUnk_08;
+    return &entries[pokemonIndex];
 }
 
-void CSkyCaptureAfterState::Enter(CStaffrollContext *param_1) {
-    param_1->mControls.func_ov003_02114a94();
+void CSkyCaptureAfterState::Enter(CStaffrollContext *context) {
+    context->mControls.func_ov003_02114a94();
     gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, FALSE);
     gCapturePokemonManage->RemoveAllPokemon();
-    param_1->mCaptureContext->func_ov003_02117324();
-    param_1->mCaptureContext->func_ov003_021173fc();
-    UnkStruct_02113da0 *sub = &param_1->mAreaMessage;
-    param_1->mPlayer.mAngle = 0;
-    CActor *actor = &sub->mUnk_1d4;
-    sub->mUnk_1d4.SetPositionXY(actor->GetPosition()->mX, -0x12000);
-    sub->mUnk_424 = -1;
-    param_1->mFlags |= 0x400;
-    param_1->mFlags &= ~0x2000;
-    struct CaptureOutcome *save = &gCaptureData.mOutcome;
-    SaveData *player = &gSaveData;
+    context->mCaptureContext->func_ov003_02117324();
+    context->mCaptureContext->func_ov003_021173fc();
+    UnkStruct_02113da0 *areaMessage = &context->mAreaMessage;
+    context->mPlayer.mAngle = 0;
+    CActor *messageActor = &areaMessage->mUnk_1d4;
+    areaMessage->mUnk_1d4.SetPositionXY(messageActor->GetPosition()->mX, -0x12000);
+    areaMessage->mUnk_424 = -1;
+    context->mFlags |= 0x400;
+    context->mFlags &= ~0x2000;
+    struct CaptureOutcome *outcome = &gCaptureData.mOutcome;
+    SaveData *saveData = &gSaveData;
     Unkov003_02126550 *table = &data_ov003_02126550;
-    if (save->mResult == 1) {
+    if (outcome->mResult == 1) {
         for (s32 i = 0; i < 10; i++) {
             for (s32 j = 0; j < table->mUnk_14[i].mUnk_00; j++) {
-                PokeParam *pokemon =
-                    gPokeParamTable.GetEntry(CSkyCaptureAfterState_func_v0_entry(table, i, j)->mDirectionKind);
-                player->AddCaptureCount(pokemon->mBrowserNumber, 1);
-                if (save->mRecordUpdate.mUnk_09 == 6 && player->GetBrowserState(pokemon->mBrowserNumber) != 6) {
-                    player->AddCustomPoints(1);
+                PokeParam *pokemon = gPokeParamTable.GetEntry(GetGroupPokemon(table, i, j)->mDirectionKind);
+                saveData->AddCaptureCount(pokemon->mBrowserNumber, 1);
+                if (outcome->mRecordUpdate.mUnk_09 == 6 && saveData->GetBrowserState(pokemon->mBrowserNumber) != 6) {
+                    saveData->AddCustomPoints(1);
                 }
-                player->SetBrowserState(pokemon->mBrowserNumber, save->mRecordUpdate.mUnk_09, 0);
+                saveData->SetBrowserState(pokemon->mBrowserNumber, outcome->mRecordUpdate.mUnk_09, 0);
             }
         }
-        player->SetLevel(save->mRecordUpdate.mUnk_04);
-        player->SetLevelPoints(save->mRecordUpdate.mUnk_00);
-        player->func_0205db34(save->mRecordUpdate.mUnk_0a);
-        if (param_1->mMode == SKY_MODE_SKY) {
-            CSkyEnemyObject *partner = param_1->mPlayer.mUnk_2bc;
-            partner->Disable();
-            player->AddPokePortId(partner->mPokePortId & 0xff);
+        saveData->SetLevel(outcome->mRecordUpdate.mUnk_04);
+        saveData->SetLevelPoints(outcome->mRecordUpdate.mUnk_00);
+        saveData->func_0205db34(outcome->mRecordUpdate.mUnk_0a);
+        if (context->mMode == SKY_MODE_SKY) {
+            CSkyEnemyObject *enemy = context->mPlayer.mTargetEnemy;
+            enemy->Disable();
+            saveData->AddPokePortId(enemy->mPokePortId & 0xff);
         }
     } else {
-        player->func_0205db34(0);
+        saveData->func_0205db34(0);
         for (s32 i = 0; i < 10; i++) {
             for (s32 j = 0; j < table->mUnk_14[i].mUnk_00; j++) {
-                player->SetBrowserState(
-                    gPokeParamTable.GetEntry(CSkyCaptureAfterState_func_v0_entry(table, i, j)->mDirectionKind)
-                        ->mBrowserNumber,
-                    2, 0);
+                saveData->SetBrowserState(
+                    gPokeParamTable.GetEntry(GetGroupPokemon(table, i, j)->mDirectionKind)->mBrowserNumber, 2, 0);
             }
         }
     }
-    param_1->mPlayer.mUnk_2b0 = save->mRecordUpdate.mUnk_06;
-    param_1->mPlayer.mUnk_2ac = save->mRecordUpdate.mUnk_05;
-    param_1->mPlayer.func_ov003_0210d978(0);
-    func_ov003_02107e10()->StopSkills();
-    mUnk_04 = 0;
-    mUnk_08 = 0;
+    context->mPlayer.mGaugeMax = outcome->mRecordUpdate.mUnk_06;
+    context->mPlayer.mGaugeValue = outcome->mRecordUpdate.mUnk_05;
+    context->mPlayer.ClearTarget(NULL);
+    GetCapturePokemonSkillManage()->StopSkills();
+    mState = SKY_CAPTURE_AFTER_STATE_START;
+    mUnused08 = 0;
 }
 
-struct CapturePokemonSkillManage *func_ov003_02107e10(void) {
+struct CapturePokemonSkillManage *GetCapturePokemonSkillManage(void) {
     return gCapturePokemonSkillManage;
 }
 
-void CSkyCaptureAfterState::Proc(CSkyContext *param_1, s32 a2) {
-    CSkyContext *ctx = param_1;
-    s32 v1;
-    CPlayerGauge *v2;
-    s32 v3;
+void CSkyCaptureAfterState::Proc(CSkyContext *context, s32 frames) {
+    CSkyContext *ctx = context;
+    s32 currentState;
+    CPlayerGauge *gauge;
+    s32 isPitching;
 
-    v1 = mUnk_04;
-    switch (v1) {
-        case 0:
+    currentState = mState;
+    switch (currentState) {
+        case SKY_CAPTURE_AFTER_STATE_START:
             gEnvEffectManage.StartEffect(5, -1);
-            v2 = gPlayerGauge;
-            v2->mStateFrames = 0;
-            v2->SetState(PLAYER_GAUGE_STATE_SHOWN);
-            v2->SetSmall(TRUE);
+            gauge = gPlayerGauge;
+            gauge->mStateFrames = 0;
+            gauge->SetState(PLAYER_GAUGE_STATE_SHOWN);
+            gauge->SetSmall(TRUE);
             gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
             ctx->mEnableFlags = 0xf3;
-        case 1: {
-            Unk020031acB pos(ctx->mPlayer.mUnk_698);
-            Unk020031acB vel(ctx->mPlayer.mUnk_6a0);
+        case SKY_CAPTURE_AFTER_STATE_FADE_IN: {
+            Unk020031acB pos(ctx->mPlayer.mFadeInEndPos);
+            Unk020031acB vel(ctx->mPlayer.mFadeInStartPos);
             CSkyUpper *upper = &ctx->mUpper;
             if (ctx->mMode == SKY_MODE_SKY) {
                 pos.mX = 0x80000;
                 pos.mY = 0x78000;
                 upper->func_ov003_02112b74(1);
             } else {
-                *(Vec2 *) &pos = ctx->mPlayer.mUnk_698;
+                *(Vec2 *) &pos = ctx->mPlayer.mFadeInEndPos;
                 if (ctx->mMapFileId != 0) {
                     upper->func_ov003_02112b74(3);
                 } else {
                     upper->func_ov003_02112b74(2);
                 }
             }
-            ctx->mPlayer.func_ov003_0210cff4(pos, vel, -0x3c);
+            ctx->mPlayer.StartFadeMove(pos, vel, -0x3c);
             gSkyCameras->StartPitchChange(0x38e, 0x3c);
-            mUnk_04 = 2;
+            mState = SKY_CAPTURE_AFTER_STATE_WAIT_CAMERA;
             break;
         }
-        case 2:
-            v3 = gSkyCameras[0].mPitchFrameCount != 0;
-            if (v3 != 0) {
+        case SKY_CAPTURE_AFTER_STATE_WAIT_CAMERA:
+            isPitching = gSkyCameras[0].mPitchFrameCount != 0;
+            if (isPitching != 0) {
                 return;
             }
             ctx->UploadObjFiles();
@@ -182,6 +179,6 @@ void CSkyCaptureAfterState::Proc(CSkyContext *param_1, s32 a2) {
     }
 }
 
-void CSkyCaptureAfterState::Leave(CSkyContext *a1) {}
+void CSkyCaptureAfterState::Leave(CSkyContext *context) {}
 
 void CSkyCaptureAfterState::Draw() {}

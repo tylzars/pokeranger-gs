@@ -41,7 +41,7 @@ struct Unkov003_0210beb8 {
     /* 00a */ s16 mUnk_0a;
 };
 
-struct Unkov003_0210bec8;
-extern struct Unkov003_0210bec8 data_ov003_02126308;
+struct SkyPlaceTable;
+extern struct SkyPlaceTable gSkyPlaceTable;
 
 extern struct UnkS32x3 data_ov003_0211da34[2];

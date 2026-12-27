@@ -49,30 +49,30 @@
 #include "ov003/code_020f37b8.h"
 #include "main/scene_ids.h"
 
-CSkyExitState data_ov003_021258bc;
+CSkyExitState gSkyExitState;
 
 CSkyExitState::CSkyExitState() {}
 
-void CSkyExitState::Enter(CStaffrollContext *a1) {
-    a1->mFlags = a1->mFlags & ~1;
+void CSkyExitState::Enter(CStaffrollContext *context) {
+    context->mFlags = context->mFlags & ~1;
 }
 
-void CSkyExitState::Proc(CSkyContext *a1, s32 a2) {
-    s32 v1;
+void CSkyExitState::Proc(CSkyContext *context, s32 frames) {
+    s32 sceneId;
 
     if (gScreenFaders.IsFading(0) != 0) {
         return;
     }
-    v1 = a1->mExitSceneId;
-    if (v1 < 0) {
-        v1 = SCENE_ID_RETRY;
+    sceneId = context->mExitSceneId;
+    if (sceneId < 0) {
+        sceneId = SCENE_ID_RETRY;
     }
-    a1->StoreGaugeValue();
-    if (a1->mNextSceneId < 0) {
-        a1->mNextSceneId = v1;
+    context->StoreGaugeValue();
+    if (context->mNextSceneId < 0) {
+        context->mNextSceneId = sceneId;
     }
 }
 
-void CSkyExitState::Leave(CSkyContext *a1) {}
+void CSkyExitState::Leave(CSkyContext *context) {}
 
 void CSkyExitState::Draw() {}

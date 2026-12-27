@@ -117,7 +117,7 @@ void CSkyShotObject::func_ov003_02112524() {
     if (IsHitting(&v3->mPlayer) != TRUE) {
         return;
     }
-    v3->mPlayer.func_ov003_0210d4b4(0, 0, 0x3c, mUnk_25c);
+    v3->mPlayer.TakeDamage(0, 0, 0x3c, mUnk_25c);
 }
 
 void func_ov003_0211259c(void) {}
@@ -127,9 +127,9 @@ void CSkyShotObject::func_ov003_021125a0() {
     mFlags = 0;
     mFlags |= SKY_ACTOR_DEPTH_FROM_Z;
     mUnk_290 = 0;
-    mUnk_2a4.func_ov003_0210b448(this, &gSkyCameras[1]);
-    mUnk_2a4.mFlags = mUnk_2a4.mFlags | 0x80000000;
-    mUnk_2a4.func_ov003_0210b4e0(0x20);
+    mUnk_2a4.Setup(this, &gSkyCameras[1]);
+    mUnk_2a4.mFlags = mUnk_2a4.mFlags | SKY_SHADOW_FROM_SCREEN;
+    mUnk_2a4.SetSize(0x20);
 }
 
 void CSkyShotObject::func_ov003_021125ec() {
@@ -159,7 +159,7 @@ void CSkyShotObject::func_ov003_021125ec() {
         return;
     }
     mFlags = (mFlags | 0x80000000) & ~2;
-    v3->mPlayer.func_ov003_0210d4b4(0, 0, 0x3c, mUnk_25c);
+    v3->mPlayer.TakeDamage(0, 0, 0x3c, mUnk_25c);
     Disable();
 }
 

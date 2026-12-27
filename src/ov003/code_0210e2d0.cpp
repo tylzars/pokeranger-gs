@@ -32,10 +32,10 @@ void CSkyPlayerControl::Init(CSkyContext *context) {
     control->mRollAngle = 0;
     control->mPlayer = &context->mPlayer;
     control->mCamera = gSkyCameras;
-    control->mPlayer->func_ov003_0210d99c();
+    control->mPlayer->StartControl();
     control->mBoostBlurTimer = 0;
     control->mSpeed = 0;
-    if (control->mPlayer->mUnk_890 == 0) {
+    if (control->mPlayer->mIsVariant == FALSE) {
         if (!(GetSaveValue_inline7()->mRideScore < 0x3e8)) {
             control->mNormalSpeedMax = 0x1800;
             boostSpeedMax = 0x2800;

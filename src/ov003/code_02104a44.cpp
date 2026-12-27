@@ -57,9 +57,9 @@ s32 SetSkyPlayerMapPositionSyscall(s32 *args) {
     position.y = 0;
     position.z = (args[1] * 0x1980 / 0xc0 - 0xcc0) << 0xc;
     CSkyContext *context = gCurrentSkyContext;
-    context->mPlayer.mUnk_280.x = position.x;
-    context->mPlayer.mUnk_280.y = position.y;
-    context->mPlayer.mUnk_280.z = position.z;
+    context->mPlayer.mMapPosition.x = position.x;
+    context->mPlayer.mMapPosition.y = position.y;
+    context->mPlayer.mMapPosition.z = position.z;
     struct Vec3 positionCopy = position;
     context->mPlayer.mWorldPosition.x = positionCopy.x;
     context->mPlayer.mWorldPosition.y = positionCopy.y;
@@ -70,14 +70,14 @@ s32 SetSkyPlayerMapPositionSyscall(s32 *args) {
 s32 GetSkyPlayerMapXSyscall(void) {
     s32 offsetX;
 
-    offsetX = gCurrentSkyContext->mPlayer.mUnk_280.x + 0x1100000;
+    offsetX = gCurrentSkyContext->mPlayer.mMapPosition.x + 0x1100000;
     return offsetX / 0x2200 << 8 >> 0xc;
 }
 
 s32 GetSkyPlayerMapYSyscall(void) {
     s32 offsetZ;
 
-    offsetZ = gCurrentSkyContext->mPlayer.mUnk_280.z + 0xcc0000;
+    offsetZ = gCurrentSkyContext->mPlayer.mMapPosition.z + 0xcc0000;
     return offsetZ / 0x1980 * 0xc0 >> 0xc;
 }
 
@@ -210,7 +210,7 @@ s32 SetSkyBgOrMapFileIdSyscall(s32 *args) {
 }
 
 s32 DetachSkyBackgroundCameraSyscall(void) {
-    gCurrentSkyContext->mBackground.mUnk_00 = 0;
+    gCurrentSkyContext->mBackground.mCamera = 0;
     return 0;
 }
 
@@ -231,7 +231,7 @@ s32 HideSkySubPlaneSyscall(s32 *args) {
 }
 
 s32 ScrollSkyBackgroundSyscall(s32 *args) {
-    gCurrentSkyContext->mBackground.func_ov003_0210be38(args[0], args[1]);
+    gCurrentSkyContext->mBackground.StartScroll(args[0], args[1]);
     return 0;
 }
 

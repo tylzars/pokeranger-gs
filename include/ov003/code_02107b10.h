@@ -22,6 +22,12 @@ class CSkyEnemyObject;
 struct CapturePokemonSkillManage;
 struct SkyCamera;
 
+// CSkyCaptureAfterState.mState: bring up the gauge and the env effect
+#define SKY_CAPTURE_AFTER_STATE_START 0
+// CSkyCaptureAfterState.mState: start the player fade in and the camera pitch change
+#define SKY_CAPTURE_AFTER_STATE_FADE_IN 1
+// CSkyCaptureAfterState.mState: wait for the camera pitch change
+#define SKY_CAPTURE_AFTER_STATE_WAIT_CAMERA 2
 class CSkyCaptureAfterState : public CSkyState {
 public:
     CSkyCaptureAfterState();
@@ -31,10 +37,16 @@ public:
     virtual void Draw();
     virtual void Leave(class CSkyContext *a1);
 
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 4 */ s32 mState;
+    /* 8 */ s32 mUnused08;
 };
 
+// CSkyEventFlightState.mState
+#define SKY_EVENT_FLIGHT_STATE_START 0
+// CSkyEventFlightState.mState: the gauge is watched
+#define SKY_EVENT_FLIGHT_STATE_FLY 1
+// CSkyEventFlightState.mState: the gauge is empty
+#define SKY_EVENT_FLIGHT_STATE_GAME_OVER 2
 class CSkyEventFlightState : public CSkyState, public CDrawable {
 public:
     CSkyEventFlightState();
@@ -46,8 +58,8 @@ public:
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
 
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ CSkyGamePlayerControl mUnk_14;
+    /* 10 */ s32 mState;
+    /* 14 */ CSkyGamePlayerControl mPlayerControl;
 };
 
 class CSkyExitState : public CSkyState {
@@ -62,43 +74,71 @@ public:
     /* 4 */ u8 pad_04[0x4];
 };
 
+// CSkyMenuState.mState: wait for the files
+#define SKY_MENU_STATE_LOAD 0
+// CSkyMenuState.mState: the list opens
+#define SKY_MENU_STATE_OPEN 1
+// CSkyMenuState.mState: a place is chosen
+#define SKY_MENU_STATE_SELECT 2
+// CSkyMenuState.mState: go back to the normal sky state
+#define SKY_MENU_STATE_LEAVE 3
+// CSkyMenuState.mState: wait for the descent script
+#define SKY_MENU_STATE_DESCEND 4
+// CSkyMenuState.mState: wait after a cancel
+#define SKY_MENU_STATE_CANCEL_WAIT 5
+// CSkyMenuState.mState: the list closes
+#define SKY_MENU_STATE_CLOSE 6
+// CSkyMenuState.mState: wait after a decided place
+#define SKY_MENU_STATE_DECIDE_WAIT 7
+// CSkyMenuState.mState: the confirmation message
+#define SKY_MENU_STATE_CONFIRM 8
+// CSkyMenuState.mState: the list opens again
+#define SKY_MENU_STATE_REOPEN 9
+// CSkyMenuState::UpdateInput results
+#define SKY_MENU_INPUT_DECIDE 1
+// CSkyMenuState::UpdateInput results
+#define SKY_MENU_INPUT_CANCEL -1
+// CSkyMenuState.mFlags: the list is shown
+#define SKY_MENU_SHOWN 2
+// CSkyMenuState.mFlags: window 0 shows only the open part of the list
+#define SKY_MENU_WINDOW_ON 4
 class CSkyMenuState : public CSkyState {
 public:
     CSkyMenuState();
     ~CSkyMenuState() {}
-    void func_ov003_02108ee0();
+    void ListPlaces();
     virtual void Enter(CStaffrollContext *a1);
     virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void Draw();
     virtual void UpdateAfterVBlank();
     virtual void Leave(class CSkyContext *a1);
-    s32 func_ov003_02108580();
-    s32 func_ov003_02109000();
-    void func_ov003_02108424();
-    void func_ov003_0210945c();
-    s32 func_ov003_021092d0(s32 a1, s32 a2, s32 a3);
-    s32 func_ov003_0210919c(s32 a1, s32 a2, s32 a3);
+    BOOL TryFinishLoad();
+    s32 UpdateInput();
+    void StartLoad();
+    void BuildScreenMap();
+    BOOL UpdateTopResize(s32 a1, s32 a2, s32 a3);
+    BOOL UpdateCenterResize(s32 a1, s32 a2, s32 a3);
 
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ struct UnkS32x4 mUnk_10[10];
-    /* 0b0 */ CBGText mUnk_b0;
-    /* 0fc */ s32 mUnk_fc;
-    /* 100 */ ObjFiles mUnk_100[2];
-    /* 1f0 */ CG2DCell mUnk_1f0[2];
-    /* 300 */ struct BgFiles mUnk_300;
-    /* 358 */ Vec2 mUnk_358;
-    /* 360 */ s32 mUnk_360;
-    /* 364 */ struct UnkS16x2 mUnk_364[2][0xc0];
-    /* 964 */ s32 mUnk_964;
-    /* 968 */ s32 mUnk_968;
-    /* 96c */ s32 mUnk_96c;
-    /* 970 */ s32 mUnk_970;
-    /* 974 */ s32 mUnk_974;
-    /* 978 */ s32 mUnk_978;
+    /* 004 */ s32 mState;
+    /* 008 */ s32 mFlags;
+    /* 00c */ s32 mPlaceCount;
+    /* 010 */ struct UnkS32x4 mPlaces[10];
+    /* 0b0 */ CBGText mText;
+    /* 0fc */ s32 mSelectedIndex;
+    /* 100 */ ObjFiles mObjFiles[2];
+    /* 1f0 */ CG2DCell mCells[2];
+    /* 300 */ struct BgFiles mBgFiles;
+    /* 358 */ Vec2 mCursorPos;
+    /* 360 */ s32 mScrollBufferIndex;
+    /* 364 */ struct UnkS16x2 mScrollBuffers[2][0xc0];
+    /* 964 */ s32 mOpenHeight;
+    /* 968 */ s32 mResizeFrames;
+    /* 96c */ s32 mWindowTop;
+    /* 970 */ s32 mWindowBottom;
+    /* 974 */ s32 mListCenterY;
+    /* 978 */ s32 mWaitTimer;
 };
 
 extern struct CapturePokemonSkillManage *gCapturePokemonSkillManage;
 
-struct CapturePokemonSkillManage *func_ov003_02107e10(void);
+struct CapturePokemonSkillManage *GetCapturePokemonSkillManage(void);

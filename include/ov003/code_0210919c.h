@@ -16,29 +16,41 @@ class CSkyCaptureAddBrowserState;
 class CStaffrollContext;
 class CSkyContext;
 
+// CSkyCaptureAddBrowserState.mState: wait for the files
+#define SKY_ADD_BROWSER_STATE_LOAD 0
+// CSkyCaptureAddBrowserState.mState: wait for the upper screen
+#define SKY_ADD_BROWSER_STATE_WAIT_UPPER 1
+// CSkyCaptureAddBrowserState.mState: show the message once loaded
+#define SKY_ADD_BROWSER_STATE_OPEN_MESSAGE 2
+// CSkyCaptureAddBrowserState.mState: wait for the message
+#define SKY_ADD_BROWSER_STATE_MESSAGE 3
+// CSkyCaptureAddBrowserState.mState: an entry is shown until a press
+#define SKY_ADD_BROWSER_STATE_SHOW_ENTRY 4
+// CSkyCaptureAddBrowserState.mState: end
+#define SKY_ADD_BROWSER_STATE_END 5
 class CSkyCaptureAddBrowserState : public CSkyState {
 public:
     CSkyCaptureAddBrowserState();
     ~CSkyCaptureAddBrowserState() {}
-    void func_ov003_02109744_inline(u8 a1) {
-        mUnk_17 = a1;
-        mUnk_14 = 0;
+    void ProcMain_inline(u8 a1) {
+        mState = a1;
+        mUnused14 = 0;
     }
     virtual void Enter(CStaffrollContext *a1);
     virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void Draw();
     virtual void UpdateAfterVBlank();
     virtual void Leave(class CSkyContext *a1);
-    s32 func_ov003_02109744(CSkyContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
+    BOOL ProcMain(CSkyContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
 
-    /* 04 */ struct LoadedMessageFile *mUnk_04;
-    /* 08 */ struct Unkov003_020fb8a8C *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ ObjFiles mUnk_18;
-    /* 90 */ CG2DCell *mUnk_90;
-    /* 94 */ COBJText *mUnk_94;
+    /* 04 */ struct LoadedMessageFile *mMessageFile;
+    /* 08 */ struct Unkov003_020fb8a8C *mAddList;
+    /* 0c */ BOOL mHasPlayedSeq;
+    /* 10 */ BOOL mIsBlinkLit;
+    /* 14 */ u16 mUnused14;
+    /* 16 */ u8 mNextEntryIndex;
+    /* 17 */ u8 mState;
+    /* 18 */ ObjFiles mObjFiles;
+    /* 90 */ CG2DCell *mCell;
+    /* 94 */ COBJText *mText;
 };
