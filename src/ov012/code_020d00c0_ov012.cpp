@@ -136,7 +136,7 @@ void CSubMap002Scene::LoadResource() {
     mUnk_23c0 = gSaveData.GetSaveValue(3);
     mUnk_23c4 = gSaveData.GetSaveValue(4);
     for (s32 i = 0; i < 35; i++) {
-        mAreaFlags[i] = gSaveData.GetSaveValue_inline()->mUnk_1830[i];
+        mAreaFlags[i] = gSaveData.GetSaveValue_inline()->mAreaFlags[i];
     }
     s32 animIds[7] = {2, 6, 4, 6, 4, 6, 6};
     for (s32 j = 0; j < 7; j++) {

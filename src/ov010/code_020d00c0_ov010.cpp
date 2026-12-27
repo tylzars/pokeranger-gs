@@ -186,7 +186,7 @@ void CMapScene::LoadResource() {
     mUnk_23c0 = gSaveData.GetSaveValue(3);
     mUnk_23c4 = gSaveData.GetSaveValue(4);
     for (s32 i = 0; i < 35; i++) {
-        mAreaFlags[i] = gSaveData.GetSaveValue_inline()->mUnk_1830[i];
+        mAreaFlags[i] = gSaveData.GetSaveValue_inline()->mAreaFlags[i];
     }
     if (mHidesFirstAreas == 1) {
         mMenuManager.QueueScreenCopy(0, 0);

@@ -550,7 +550,7 @@ void CFieldScene::Draw() {
     DrawFieldGraphics();
     gMessageWindow.Draw();
     showsTime = 0;
-    time = gSaveData.mBlock->mUnk_1a8[gSaveData.mWordOffset];
+    time = gSaveData.GetSaveValue_inline()->mScriptTimerFrames;
     timerStatus = gSaveData.GetScriptTimerStatus();
     switch (timerStatus) {
         case SCRIPT_TIMER_COUNTING_DOWN:

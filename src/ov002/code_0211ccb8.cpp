@@ -392,35 +392,18 @@ s32 RequestWaterSceneSyscall(s32 *args) {
 }
 
 s32 SetFrameFlagSyscall(void) {
-    struct Unkov026_020df464 *saveBlock;
-    s32 wordOffset;
-    struct Unkov026_020df464 *secondBlock;
-    s32 secondOffset;
 
-    saveBlock = gSaveData.mBlock;
-    wordOffset = gSaveData.mWordOffset;
-    saveBlock->mUnk_00[wordOffset] = saveBlock->mUnk_00[wordOffset] | 0x2000;
-    secondBlock = gSaveData.mBlock;
-    secondOffset = gSaveData.mWordOffset;
-    secondBlock->mUnk_00[secondOffset] = secondBlock->mUnk_00[secondOffset] | 0x4000;
+    gSaveData.GetSaveValue_inline()->mUnk_00_13 = TRUE;
+    gSaveData.GetSaveValue_inline()->mUnk_00_14 = TRUE;
     return 0;
 }
 
 // Clears the frame flag unless it was set or reset earlier in the same field update
 s32 ResetFrameFlagSyscall(void) {
-    Unkov026_020df464 *saveBlock;
-    s32 wordOffset;
-    Unkov026_020df464 *secondBlock;
-    s32 secondOffset __attribute__((aligned(4)));
-
-    saveBlock = gSaveData.mBlock;
-    wordOffset = gSaveData.mWordOffset;
-    if ((u32) (saveBlock->mUnk_00[wordOffset] << 0x11) >> 0x1f == 0) {
-        saveBlock->mUnk_00[wordOffset] = saveBlock->mUnk_00[wordOffset] & ~0x2000;
+    if (!gSaveData.GetSaveValue_inline()->mUnk_00_14) {
+        gSaveData.GetSaveValue_inline()->mUnk_00_13 = FALSE;
     }
-    secondBlock = gSaveData.mBlock;
-    secondOffset = gSaveData.mWordOffset;
-    secondBlock->mUnk_00[secondOffset] = secondBlock->mUnk_00[secondOffset] | 0x4000;
+    gSaveData.GetSaveValue_inline()->mUnk_00_14 = TRUE;
     return 0;
 }
 
@@ -557,22 +540,14 @@ s32 ResetTargetObjectStateSyscall(s32 *args) {
 }
 
 s32 LockLeftButtonSyscall(void) {
-    struct Unkov026_020df464 *saveBlock;
-    s32 wordOffset;
 
-    saveBlock = gSaveData.mBlock;
-    wordOffset = gSaveData.mWordOffset;
-    saveBlock->mUnk_00[wordOffset] = saveBlock->mUnk_00[wordOffset] | 0x20;
+    gSaveData.GetSaveValue_inline()->mIsLeftButtonLocked = TRUE;
     return 0;
 }
 
 s32 UnlockLeftButtonSyscall(void) {
-    struct Unkov026_020df464 *saveBlock;
-    s32 wordOffset;
 
-    saveBlock = gSaveData.mBlock;
-    wordOffset = gSaveData.mWordOffset;
-    saveBlock->mUnk_00[wordOffset] = saveBlock->mUnk_00[wordOffset] & ~0x20;
+    gSaveData.GetSaveValue_inline()->mIsLeftButtonLocked = FALSE;
     return 0;
 }
 
@@ -581,22 +556,14 @@ s32 IsLeftButtonUnlockedSyscall(void) {
 }
 
 s32 SetSaveBit4Syscall(void) {
-    struct Unkov026_020df464 *saveBlock;
-    s32 wordOffset;
 
-    saveBlock = gSaveData.mBlock;
-    wordOffset = gSaveData.mWordOffset;
-    saveBlock->mUnk_00[wordOffset] = saveBlock->mUnk_00[wordOffset] | 0x10;
+    gSaveData.GetSaveValue_inline()->mUnk_00_4 = TRUE;
     return 0;
 }
 
 s32 ClearSaveBit4Syscall(void) {
-    struct Unkov026_020df464 *saveBlock;
-    s32 wordOffset;
 
-    saveBlock = gSaveData.mBlock;
-    wordOffset = gSaveData.mWordOffset;
-    saveBlock->mUnk_00[wordOffset] = saveBlock->mUnk_00[wordOffset] & ~0x10;
+    gSaveData.GetSaveValue_inline()->mUnk_00_4 = FALSE;
     return 0;
 }
 
@@ -701,11 +668,11 @@ s32 GetSaveTripleFirstSyscall(void) {
 }
 
 s32 GetSaveTripleSecondSyscall(void) {
-    return gSaveData.mBlock->mUnk_1b00[gSaveData.mWordOffset].mUnk_00;
+    return gSaveData.GetSaveValue_inline()->mUnk_1b00;
 }
 
 s32 GetSaveTripleThirdSyscall(void) {
-    return (s16) gSaveData.GetSaveValue_inline()->mUnk_1b02;
+    return gSaveData.GetSaveValue_inline()->mUnk_1b02;
 }
 
 s32 GetSavedMapIdSyscall(void) {

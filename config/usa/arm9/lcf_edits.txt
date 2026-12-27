@@ -3536,7 +3536,7 @@ alias func_ov002_02117208 _ZN13CReleaseScene4DrawEv 0
 alias func_ov002_02119040 _Z19func_ov002_02119040Pi 0
 alias func_ov002_02119068 _Z19func_ov002_02119068P4Vec2 0
 alias func_ov002_02119094 _Z19func_ov002_02119094Pi 0
-alias func_ov002_0211a4e0 _Z19func_ov002_0211a4e0Pi 0
+alias SetAreaFlagSyscall _Z18SetAreaFlagSyscallPi 0
 alias func_ov002_0211b2ec _Z19func_ov002_0211b2ecPi 0
 alias func_ov003_020d012c _ZN13CCaptureSceneC2Ev 0
 alias func_ov003_020d014c _ZN13CCaptureSceneD1Ev 0

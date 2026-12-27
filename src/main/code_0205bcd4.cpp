@@ -60,7 +60,7 @@ s32 AllocSaveData(void) {
     s32 offset;
 
     random = RandomBelow(0x20);
-    gSaveData.mBlock = (Unkov026_020df464 *) AllocMemory(0x8b9c, 4);
+    gSaveData.mBlock = (s32 *) AllocMemory(0x8b9c, 4);
     offset = ~random & 0x1f;
     gSaveData.mWordOffset = offset;
     return offset;

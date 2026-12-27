@@ -160,7 +160,7 @@ s32 CountWildPokemonSyscall(void);
 s32 StopCameraShakeSyscall(void);
 s32 StartFieldFadeOutSyscall(s32 *args);
 s32 StartFieldFadeInSyscall(s32 *args);
-s32 func_ov002_0211a4e0(s32 *args);
+s32 SetAreaFlagSyscall(s32 *args);
 s32 EnableUpperFadeSyscall(void);
 s32 DisableUpperFadeSyscall(void);
 s32 RequestCaptureSyscall(void);

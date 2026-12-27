@@ -935,20 +935,14 @@ void CCommuScene::UpdateAfterVBlank(s32 unused) {
 }
 
 void CCommuScene::SetOwnPlayerRecord() {
-    s32 aid;
-    struct CommuPlayer *player;
-    s32 *saveWords;
-    s32 saveIndex;
-
-    player = &gCommuData.mPlayers[(aid = gCommuDataManager->GetAid())];
+    s32 aid = gCommuDataManager->GetAid();
+    struct CommuPlayer *player = &gCommuData.mPlayers[aid];
     player->mPokemonId = gSaveData.GetMultiPartnerPokemonId();
-    gCommuData.mPlayerPartners[aid].mPartnerState =
-        *(u16 *) &((struct SaveBlock *) ((saveWords = (s32 *) gSaveData.mBlock) + (saveIndex = gSaveData.mWordOffset)))
-             ->mMultiPartners[gSaveData.GetMultiPartnerIndex()];
-    gCommuData.mPlayerPartners[aid].mMultiPlayLevel =
-        ((struct SaveBlock *) (saveWords + saveIndex))->mMultiPlayLevel ^
-        ((struct SaveBlock *) (saveWords + saveIndex))->mMultiPlayLevelKey;
-    player->mPlayerSex = (u32) (saveWords[saveIndex] << 0x1f) >> 0x1f;
+    s32 index = gSaveData.GetMultiPartnerIndex();
+    SaveBlock *save = gSaveData.GetSaveValue_inline();
+    gCommuData.mPlayerPartners[aid].mPartnerState = *(u16 *) &save->mMultiPartners[index];
+    gCommuData.mPlayerPartners[aid].mMultiPlayLevel = save->mMultiPlayLevel ^ save->mMultiPlayLevelKey;
+    player->mPlayerSex = save->mPlayerSex;
 }
 
 BOOL CCommuScene::ShouldSendPacket() {

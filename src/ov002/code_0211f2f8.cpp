@@ -293,7 +293,7 @@ s32 IsActorMissingOrDisabledSyscall(s32 *args) {
     isGone = FALSE;
     if (FindTargetClearScriptActor(objectId)) {
         isDisabled = TRUE;
-        if ((gSaveData.mBlock->mUnk_1ce8[gSaveData.mWordOffset] & (1 << (u16) objectId)) == 0) {
+        if ((gSaveData.GetSaveValue_inline()->mDisabledWildPokemonBits & (1 << (u16) objectId)) == 0) {
             isDisabled = FALSE;
         }
         if (isDisabled != FALSE) {

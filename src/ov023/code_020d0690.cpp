@@ -57,7 +57,7 @@ void CWaterContext::Init() {
     gauge->func_ov002_020d4140_inline(gaugeMax);
     mPlayerGauge->SetGaugeValue(mPlayer.mGaugeValue, FALSE);
     mPlayerGauge->SetPosition(0, -0xa8000);
-    SetSecondGaugeValue(mPlayerGauge, gSaveData.mBlock->mUnk_3e[gSaveData.mWordOffset].mUnk_00);
+    SetSecondGaugeValue(mPlayerGauge, gSaveData.GetSaveValue_inline()->mSecondGauge);
     shownGauge = mPlayerGauge;
     shownGauge->mStateFrames = 0;
     shownGauge->SetState(PLAYER_GAUGE_STATE_SHOWN);

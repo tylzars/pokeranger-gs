@@ -68,7 +68,7 @@ CFieldTeleportState gFieldTeleportState;
 struct UnkS16x3 *FindTeleportDestination(s32 areaKey) {
     struct UnkS16x3 *destination = NULL;
 
-    if (gSaveData.mBlock->mUnk_32[gSaveData.mWordOffset].mUnk_00 >= 0x2a && areaKey == 0x21) {
+    if (gSaveData.GetSaveValue_inline()->mChapter >= 0x2a && areaKey == 0x21) {
         destination = &gTeleportDestinations[9];
     } else {
         for (u32 i = 0; i < 0xa; i++) {

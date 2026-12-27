@@ -149,7 +149,7 @@ s32 CCaptureToFieldSceneP::Update() {
         }
         saveData->SetGaugeValue(0);
         save = &gSaveData;
-        save->mBlock->mUnk_3e[save->mWordOffset].mUnk_00 = 0;
+        save->GetSaveValue_inline()->mSecondGauge = 0;
     }
     return SCENE_ID_FIELD;
 }

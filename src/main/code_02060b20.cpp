@@ -213,7 +213,7 @@ void SubMapMarkerScreen::Init(s32 buttonId) {
     mUnk_0c = gSaveData.GetSaveValue(3);
     mUnk_10 = gSaveData.GetSaveValue(4);
     for (i = 0; i < 35; i++) {
-        mAreaFlags[i] = GetSaveValue_inline7()->mUnk_1830[i];
+        mAreaFlags[i] = GetSaveValue_inline7()->mAreaFlags[i];
     }
     mMenuManager->StartLoadMenu(1, 0x137a, 0x2220, 0x2c00, 0, 1, 0);
     if (mUnk_04 == 1) {

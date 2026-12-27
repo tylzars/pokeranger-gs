@@ -761,7 +761,6 @@ void CFieldContext::UpdateAfterSwap() {
 }
 
 void CFieldContext::AddFieldDrawables() {
-    Unkov026_020df464 *v1;
     s32 v2;
     CActor *v3;
     s32 v4;
@@ -911,12 +910,6 @@ void CFieldContext::SetupMap(Unk0203f4a8 *params) {
     s32 tile;
     CFieldPlayer *v28;
     CFieldPlayer *v29;
-    Unkov026_020df464 *v30;
-    s32 v31;
-    Unkov026_020df464 *v32;
-    s32 v33;
-    Unkov026_020df464 *v34;
-    s32 v35;
 
     mapRow = params->mUnk_a4;
     v2 = 0;
@@ -1038,15 +1031,9 @@ void CFieldContext::SetupMap(Unk0203f4a8 *params) {
                     v28->SetAnim(0x40000, 0);
                     v29 = mPlayer;
                     v29->mFieldFlags = v29->mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
-                    v30 = gSaveData.mBlock;
-                    v31 = gSaveData.mWordOffset;
-                    v30->mUnk_00[v31] = v30->mUnk_00[v31] | 0x200;
-                    v32 = gSaveData.mBlock;
-                    v33 = gSaveData.mWordOffset;
-                    v32->mUnk_00[v33] = v32->mUnk_00[v33] | 0x8000;
-                    v34 = gSaveData.mBlock;
-                    v35 = gSaveData.mWordOffset;
-                    v34->mUnk_00[v35] = v34->mUnk_00[v35] | 0x10000;
+                    gSaveData.GetSaveValue_inline()->mIsPartyHidden = TRUE;
+                    gSaveData.GetSaveValue_inline()->mIsPartnerHidden = TRUE;
+                    gSaveData.GetSaveValue_inline()->mIsPartyNpcHidden = TRUE;
                 }
             }
             break;

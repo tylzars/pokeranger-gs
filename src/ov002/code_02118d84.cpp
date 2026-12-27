@@ -253,7 +253,7 @@ ScriptSyscallFunc gFieldSyscalls[296] = {
     (ScriptSyscallFunc) StartFieldFadeOutSyscall,
     (ScriptSyscallFunc) StartFieldFadeInSyscall,
     (ScriptSyscallFunc) IsUpperScreenLoadingSyscall,
-    (ScriptSyscallFunc) func_ov002_0211a4e0,
+    (ScriptSyscallFunc) SetAreaFlagSyscall,
     (ScriptSyscallFunc) EnableUpperFadeSyscall,
     (ScriptSyscallFunc) DisableUpperFadeSyscall,
     (ScriptSyscallFunc) EnablePlayerFollowSyscall,
@@ -1595,8 +1595,8 @@ s32 IsUpperScreenLoadingSyscall(void) {
     return gFieldUpper.IsScreenReady() == 0;
 }
 
-s32 func_ov002_0211a4e0(s32 *args) {
-    *(s32 *) ((s32) gSaveData.mBlock + (gSaveData.mWordOffset << 2) + (*args << 2) + 0x1830) = 1;
+s32 SetAreaFlagSyscall(s32 *args) {
+    ((struct SaveBlock *) ((s32) GetSaveValue_inline7() + (*args << 2)))->mAreaFlags[0] = 1;
     return 0;
 }
 
@@ -2318,25 +2318,22 @@ s32 ShowPartySyscall(void) {
 s32 AbsorbPartySyscall(s32 *args) {
     CFieldAuthoringEventState *state;
     s32 absorbMask;
-    s32 wordOffset;
-    Unkov026_020df464 *block;
+    SaveBlock *block;
     s32 mask;
     SaveData *saveData __attribute__((aligned(4)));
 
     saveData = &gSaveData;
     mask = *args;
-    block = saveData->mBlock;
-    wordOffset = saveData->mWordOffset;
+    block = saveData->GetSaveValue_inline();
     absorbMask = mask;
     state = &gFieldAuthoringEventState;
-    if (block->mUnk_00F[wordOffset].mUnk_00_8 != 0 || block->mUnk_00F[wordOffset].mUnk_00_9 != 0 ||
-        state->mIsPartyHidden != 0) {
+    if (block->mIsPartyAbsorbed != 0 || block->mIsPartyHidden != 0 || state->mIsPartyHidden != 0) {
         absorbMask &= ~ABSORB_PARTY_POKEMON;
     }
-    if (block->mUnk_00F[wordOffset].mUnk_00_15 != 0 || state->mIsPartnerHidden != 0) {
+    if (block->mIsPartnerHidden != 0 || state->mIsPartnerHidden != 0) {
         absorbMask &= ~ABSORB_PARTNER_POKEMON;
     }
-    if (block->mUnk_00F[wordOffset].mUnk_00_16 != 0 || state->mIsPartyNpcHidden != 0) {
+    if (block->mIsPartyNpcHidden != 0 || state->mIsPartyNpcHidden != 0) {
         absorbMask &= ~ABSORB_PARTY_NPCS;
     }
     gFieldPartyManage.SetAbsorbing(TRUE, absorbMask);
@@ -2355,22 +2352,19 @@ s32 AbsorbPartySyscall(s32 *args) {
 s32 AbsorbWholePartySyscall(void) {
     SaveData *saveData __attribute__((aligned(4)));
     CFieldAuthoringEventState *state;
-    s32 wordOffset;
     s32 mask;
 
     saveData = &gSaveData;
     state = &gFieldAuthoringEventState;
-    Unkov026_020df464 *block = saveData->mBlock;
-    wordOffset = saveData->mWordOffset;
+    SaveBlock *block = saveData->GetSaveValue_inline();
     mask = ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON;
-    if (block->mUnk_00F[wordOffset].mUnk_00_8 != 0 || block->mUnk_00F[wordOffset].mUnk_00_9 != 0 ||
-        state->mIsPartyHidden != 0) {
+    if (block->mIsPartyAbsorbed != 0 || block->mIsPartyHidden != 0 || state->mIsPartyHidden != 0) {
         mask &= ~ABSORB_PARTY_POKEMON;
     }
-    if (block->mUnk_00F[wordOffset].mUnk_00_15 != 0 || state->mIsPartnerHidden != 0) {
+    if (block->mIsPartnerHidden != 0 || state->mIsPartnerHidden != 0) {
         mask &= ~ABSORB_PARTNER_POKEMON;
     }
-    if (block->mUnk_00F[wordOffset].mUnk_00_16 != 0 || state->mIsPartyNpcHidden != 0) {
+    if (block->mIsPartyNpcHidden != 0 || state->mIsPartyNpcHidden != 0) {
         mask &= ~ABSORB_PARTY_NPCS;
     }
     gFieldPartyManage.SetAbsorbing(TRUE, mask);
@@ -2384,24 +2378,21 @@ void IsAbsorbChangePendingSyscall(void) {
 
 s32 ReleaseAbsorbedPartySyscall(s32 *args) {
     SaveData *saveData __attribute__((aligned(4)));
-    s32 wordOffset;
     s32 releaseMask;
     CFieldAuthoringEventState *state;
 
     saveData = &gSaveData;
     s32 mask = *args;
-    Unkov026_020df464 *block = saveData->mBlock;
-    wordOffset = saveData->mWordOffset;
+    SaveBlock *block = saveData->GetSaveValue_inline();
     releaseMask = mask;
     state = &gFieldAuthoringEventState;
-    if (block->mUnk_00F[wordOffset].mUnk_00_8 != 0 ||
-        (block->mUnk_00F[wordOffset].mUnk_00_9 == 0 && state->mIsPartyHidden == 0)) {
+    if (block->mIsPartyAbsorbed != 0 || (block->mIsPartyHidden == 0 && state->mIsPartyHidden == 0)) {
         releaseMask &= ~ABSORB_PARTY_POKEMON;
     }
-    if (block->mUnk_00F[wordOffset].mUnk_00_15 == 0 && state->mIsPartnerHidden == 0) {
+    if (block->mIsPartnerHidden == 0 && state->mIsPartnerHidden == 0) {
         releaseMask &= ~ABSORB_PARTNER_POKEMON;
     }
-    if (block->mUnk_00F[wordOffset].mUnk_00_16 == 0 && state->mIsPartyNpcHidden == 0) {
+    if (block->mIsPartyNpcHidden == 0 && state->mIsPartyNpcHidden == 0) {
         releaseMask &= ~ABSORB_PARTY_NPCS;
     }
     gFieldPartyManage.SetAbsorbing(FALSE, releaseMask);
@@ -2526,12 +2517,8 @@ s32 NopFieldSyscall250(void) {
 }
 
 s32 func_ov002_0211be48(void) {
-    struct Unkov026_020df464 *block;
-    s32 wordOffset;
 
-    block = gSaveData.mBlock;
-    wordOffset = gSaveData.mWordOffset;
-    block->mUnk_00[wordOffset] = block->mUnk_00[wordOffset] | 2;
+    gSaveData.GetSaveValue_inline()->mShowsPartner = TRUE;
     return 0;
 }
 
@@ -2592,22 +2579,14 @@ s32 ResumePokemonStateSyscall(s32 *args) {
 }
 
 s32 func_ov002_0211bf7c(void) {
-    struct Unkov026_020df464 *block;
-    s32 wordOffset;
 
-    block = gSaveData.mBlock;
-    wordOffset = gSaveData.mWordOffset;
-    block->mUnk_00[wordOffset] = block->mUnk_00[wordOffset] | 2;
+    gSaveData.GetSaveValue_inline()->mShowsPartner = TRUE;
     return 0;
 }
 
 s32 func_ov002_0211bfa0(void) {
-    struct Unkov026_020df464 *block;
-    s32 wordOffset;
 
-    block = gSaveData.mBlock;
-    wordOffset = gSaveData.mWordOffset;
-    block->mUnk_00[wordOffset] = block->mUnk_00[wordOffset] & ~2;
+    gSaveData.GetSaveValue_inline()->mShowsPartner = FALSE;
     return 0;
 }
 
@@ -2684,28 +2663,11 @@ s32 IsPartyAbsorbedSyscall(void) {
 }
 
 s32 EndPartyAbsorbSyscall(void) {
-    s32 unusedWord;
-    Unkov026_020df464 *block;
-    s32 wordOffset;
-
-    unusedWord = gSaveData.mBlock->mUnk_00[gSaveData.mWordOffset];
-    if (((struct {
-             u32 p : 8;
-             u32 f : 1;
-         } *) &(*&gSaveData)
-             .mBlock->mUnk_00[gSaveData.mWordOffset])
-            ->f != 0) {
-        if (((struct {
-                 u32 p : 9;
-                 u32 f : 1;
-             } *) &(*&gSaveData)
-                 .mBlock->mUnk_00[gSaveData.mWordOffset])
-                ->f == 0) {
+    if (gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed) {
+        if (!gSaveData.GetSaveValue_inline()->mIsPartyHidden) {
             gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_POKEMON);
         }
-        block = (gSaveData.mBlock);
-        wordOffset = gSaveData.mWordOffset;
-        block->mUnk_00[wordOffset] = block->mUnk_00[wordOffset] & ~0x100;
+        gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed = FALSE;
     }
     return 0;
 }

@@ -406,7 +406,7 @@ void CSkyMenuState::ListPlaces() {
 
             if (placeRow->mAreaIndex != 0x20 || saveData->GetSaveValue(0x24)) {
                 Unkov003_02108ee0Stage areaIndex = (Unkov003_02108ee0Stage) placeRow->mAreaIndex;
-                if (saveData->GetSaveValue_inline()->mUnk_1830[areaIndex] == 1) {
+                if (saveData->GetSaveValue_inline()->mAreaFlags[areaIndex] == 1) {
                     mPlaces[mPlaceCount].mUnk_00 = placeId;
                     mPlaces[mPlaceCount].mUnk_04 = placeRow->mNameMessageIndex;
                     mPlaces[mPlaceCount].mUnk_08 = trigger->mFieldIndex;

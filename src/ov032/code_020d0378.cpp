@@ -41,7 +41,7 @@ void CDownloadMissionRestartScene::LoadResource() {
     u32 v1;
 
     mUnk_10 = 0;
-    v1 = gSaveData.mBlock->mUnk_32[gSaveData.mWordOffset].mUnk_00;
+    v1 = gSaveData.GetSaveValue_inline()->mChapter;
     if (v1 >= 0x2d && v1 <= 0x32) {
         mUnk_14 = v1 - 0x2d;
     } else {

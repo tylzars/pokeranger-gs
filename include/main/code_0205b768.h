@@ -111,7 +111,7 @@ struct SaveBlock {
     /* 1414 */ u8 mMapStateStoredBits[0x31];
     /* 1445 */ struct UnkU8x2 mBrowserEntries[0x1f4];
     /* 182d */ u8 pad_182d[0x3];
-    /* 1830 */ s32 mUnk_1830[35];
+    /* 1830 */ s32 mAreaFlags[35];
     /* 18bc */ u8 mPokePortIds[7];
     /* 18c3 */ u8 mPokePortIdCount;
     /* 18c4 */ u8 mUnk_18c4;
@@ -128,8 +128,8 @@ struct SaveBlock {
     /* 1af4 */ s32 mMultiPlayLevelPoints;
     /* 1af8 */ s32 mMultiPlayLevel;
     /* 1afc */ s32 mUnk_1afc;
-    /* 1b00 */ u16 mUnk_1b00;
-    /* 1b02 */ u16 mUnk_1b02;
+    /* 1b00 */ s16 mUnk_1b00;
+    /* 1b02 */ s16 mUnk_1b02;
     /* 1b04 */ u8 mSaveValues[0x32];
     /* 1b36 */ u8 mChapterValues[0x28];
     /* 1b5e */ u8 mQuestValues[0x3c][5];

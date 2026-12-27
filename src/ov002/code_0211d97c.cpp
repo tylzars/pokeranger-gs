@@ -131,12 +131,8 @@ s32 SetOtherScriptByteSyscall(s32 *args) {
 }
 
 s32 ClearJumpPointNoButtonSyscall(void) {
-    struct Unkov026_020df464 *block;
-    s32 wordOffset;
 
-    block = gSaveData.mBlock;
-    wordOffset = gSaveData.mWordOffset;
-    block->mUnk_00[wordOffset] = block->mUnk_00[wordOffset] & ~0x80;
+    gSaveData.GetSaveValue_inline()->mUnk_00_7 = FALSE;
     return 0;
 }
 
@@ -146,11 +142,11 @@ s32 SetRangerNetSaveByteSyscall(s32 *args) {
 }
 
 s32 GetRangerNetSaveByteSyscall(void) {
-    return gSaveData.mBlock->mUnk_18c4[gSaveData.mWordOffset].mUnk_00;
+    return gSaveData.GetSaveValue_inline()->mUnk_18c4;
 }
 
 s32 GetStoredMultiQuestStateSyscall(void) {
-    return gSaveData.mBlock->mUnk_1def[gSaveData.mWordOffset].mUnk_00;
+    return gSaveData.GetSaveValue_inline()->mUnk_1def;
 }
 
 s32 GetFieldPlayerCount(void) {

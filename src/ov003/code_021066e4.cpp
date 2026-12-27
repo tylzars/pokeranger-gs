@@ -100,7 +100,7 @@ struct CapturePokemonParam;
 CSkyCaptureBeforeState::CSkyCaptureBeforeState() : mStateFrames(0) {}
 
 static inline struct SaveBlock *func_v0_inline(SaveData *a) {
-    return (struct SaveBlock *) &((s32 *) a->mBlock)[a->mWordOffset];
+    return (struct SaveBlock *) &a->mBlock[a->mWordOffset];
 }
 
 static inline s32 func_v0_inline2(SaveData *a) {

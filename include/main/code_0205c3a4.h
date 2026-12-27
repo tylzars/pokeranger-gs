@@ -19,7 +19,6 @@
 struct BackupSlotBuffer;
 struct SaveBlock;
 
-struct Unkov026_020df464;
 class SaveData {
 public:
     ~SaveData() {}
@@ -48,7 +47,7 @@ public:
         return (SaveBlock *) ((mWordOffset << 2) + (s32) mBlock);
     }
     SaveBlock *GetSaveValue_inline() {
-        return (SaveBlock *) ((s32 *) mBlock + mWordOffset);
+        return (SaveBlock *) (mBlock + mWordOffset);
     }
     u8 GetSaveValue_inline2() {
         return GetSaveValue_inline()->mPlayerSex;
@@ -139,7 +138,7 @@ public:
     s32 GetTargetObjectState(s32 a1, s32 a2);
     void NopSaveData();
 
-    /* 00 */ struct Unkov026_020df464 *mBlock;
+    /* 00 */ s32 *mBlock;
     /* 04 */ s32 mWordOffset;
     union {
         /* 08 */ s32 mFlags;
