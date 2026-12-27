@@ -54,16 +54,16 @@ void OnWvrStartUp(s32 arg, s32 result) {
 
 void NopCommuIndication(WirelessMessage *message) {}
 
-s32 CCommuConnectBase::IsReady() {
+BOOL CCommuConnectBase::IsReady() {
     s32 state;
 
     state = gWirelessState;
     switch (state) {
         case COMMU_LINK_STATE_READY:
         case COMMU_LINK_STATE_HOST_CLOSING:
-            return 1;
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 CCommuConnectBase::GetHostCount() {

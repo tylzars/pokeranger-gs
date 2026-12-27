@@ -354,7 +354,7 @@ BOOL RemovePartyPokemonAt(void *save, s32 position, s32 party) {
 BOOL SaveData::RemovePartyPokemon(s32 objectId) {
     s32 party;
     s32 slot;
-    s32 isFound;
+    BOOL isFound;
 
     isFound = FALSE;
     for (party = 0; party < 4; party++) {
@@ -362,7 +362,7 @@ BOOL SaveData::RemovePartyPokemon(s32 objectId) {
             if (objectId == GetSaveBlock()->mPartyObjectIds[party][slot]) {
                 isFound = TRUE;
             }
-            if (isFound != 0) {
+            if (isFound != FALSE) {
                 for (; slot < 8; slot++) {
                     GetSaveBlock()->mPartyObjectIds[party][slot] = GetSaveBlock()->mPartyObjectIds[party][slot + 1];
                     GetSaveBlock()->mPartyPokemonIds[party][slot] = GetSaveBlock()->mPartyPokemonIds[party][slot + 1];
@@ -485,7 +485,7 @@ BOOL SaveData::RemovePartyNpcAt(s32 index) {
 }
 
 BOOL RemovePartyNpc(SaveData *save, s32 objectId) {
-    s32 isFound;
+    BOOL isFound;
     s32 i;
     s32 j;
 
@@ -494,7 +494,7 @@ BOOL RemovePartyNpc(SaveData *save, s32 objectId) {
         if (objectId == GetSaveBlock()->mPartyNpcObjectIds[i]) {
             isFound = TRUE;
         }
-        if (isFound != 0) {
+        if (isFound != FALSE) {
             for (j = i; j < 1; j++) {
                 GetSaveBlock()->mPartyNpcObjectIds[j] = GetSaveBlock()->mPartyNpcObjectIds[j + 1];
                 GetSaveBlock()->mPartyNpcIds[j] = GetSaveBlock()->mPartyNpcIds[j + 1];

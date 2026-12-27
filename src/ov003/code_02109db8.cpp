@@ -248,8 +248,8 @@ s32 CSkyActor::CDrawPers::SetupDraw(s32 depth, Vec2 *unused) {
     s32 oamCount;
     s32 drawFlags;
     s32 depthCount;
-    s32 hasAfterimages;
-    s32 hasTint;
+    BOOL hasAfterimages;
+    BOOL hasTint;
     s32 y;
     s32 scale;
     CSkyActor *actor;
@@ -267,11 +267,11 @@ s32 CSkyActor::CDrawPers::SetupDraw(s32 depth, Vec2 *unused) {
         depthCount += oamCount;
     }
     hasAfterimages = (drawFlags & 4) != 0;
-    if (hasAfterimages == 1) {
+    if (hasAfterimages == TRUE) {
         depthCount += oamCount << 3;
     }
     hasTint = (drawFlags & 2) != 0;
-    if (hasTint == 1) {
+    if (hasTint == TRUE) {
         depthCount += oamCount << 3;
     }
     y = mY;

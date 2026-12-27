@@ -115,8 +115,8 @@ void CapturePichuSupportControl::Update(s32 frames) {
     mBigIcon.Update(frames);
     switch (mState) {
         case 1: {
-            s32 isReset = (mFlags & 2) != 0;
-            if (isReset != 0) {
+            BOOL isReset = (mFlags & 2) != 0;
+            if (isReset != FALSE) {
                 mRollTimer = 0;
             }
             if (ShouldStart() == TRUE) {
@@ -127,15 +127,15 @@ void CapturePichuSupportControl::Update(s32 frames) {
             break;
         }
         case 2: {
-            s32 isTapped = (mBigIcon.mFlags & 2) != 0;
-            if (isTapped == 1) {
+            BOOL isTapped = (mBigIcon.mFlags & 2) != 0;
+            if (isTapped == TRUE) {
                 mState = 7;
             }
             break;
         }
         case 7: {
-            s32 isFlying = mBigIcon.mState == 8;
-            if (isFlying == 1) {
+            BOOL isFlying = mBigIcon.mState == 8;
+            if (isFlying == TRUE) {
                 mFlags |= 8;
                 mSupport.mFlags |= 0x10;
                 mSupport.SetPositionXY(mBigIcon.GetPosition()->mX, 0xc0000);
@@ -200,12 +200,12 @@ void CapturePichuSupportControl::Update(s32 frames) {
 }
 
 s32 CapturePichuSupportControl::Draw() {
-    s32 isLoaded;
+    BOOL isLoaded;
     CActor *support;
     CActor *bigIcon;
 
     isLoaded = (mFlags & 1) != 0;
-    if (isLoaded != 1) {
+    if (isLoaded != TRUE) {
         return isLoaded;
     }
     support = &mSupport;
@@ -215,10 +215,10 @@ s32 CapturePichuSupportControl::Draw() {
 }
 
 void CapturePichuSupportControl::RequestStart(s32 value) {
-    s32 isLoaded;
+    BOOL isLoaded;
 
     isLoaded = (mFlags & 1) != 0;
-    if (isLoaded != 1) {
+    if (isLoaded != TRUE) {
         return;
     }
     mBigIcon.mUnused1d4 = value;
@@ -226,7 +226,7 @@ void CapturePichuSupportControl::RequestStart(s32 value) {
 }
 
 BOOL CapturePichuSupportControl::ShouldStart() {
-    s32 isRequested;
+    BOOL isRequested;
     s32 timer;
     s32 weight;
     s32 range;
@@ -235,11 +235,11 @@ BOOL CapturePichuSupportControl::ShouldStart() {
     s32 player;
     s32 partyCount;
     s32 usesLeft;
-    s32 isUsedUp;
+    BOOL isUsedUp;
 
     if ((gCurrentCaptureContext->mScriptedMode & 1) == 1) {
         isRequested = (mFlags & 4) != 0;
-        if (isRequested == 0) {
+        if (isRequested == FALSE) {
             return FALSE;
         }
         mFlags = mFlags & ~4;
@@ -265,7 +265,7 @@ BOOL CapturePichuSupportControl::ShouldStart() {
                 usesLeft = ((CCapturePlayer *) player)->mParty[0].mUsesLeft;
                 player += 0xe;
                 isUsedUp = usesLeft == 0;
-                if (isUsedUp == 0) {
+                if (isUsedUp == FALSE) {
                     usableCount++;
                 }
             } while (index < partyCount);
@@ -283,10 +283,10 @@ BOOL CapturePichuSupportControl::ShouldStart() {
 }
 
 BOOL CapturePichuSupportControl::IsIconTapped() {
-    s32 isLoaded;
+    BOOL isLoaded;
 
     isLoaded = (mFlags & 1) != 0;
-    if (isLoaded == 0) {
+    if (isLoaded == FALSE) {
         return FALSE;
     }
     return (mBigIcon.mFlags & 2) != 0;
@@ -295,9 +295,9 @@ BOOL CapturePichuSupportControl::IsIconTapped() {
 s32 CapturePichuSupportControl::Stop() {
     s32 isLoaded __attribute__((aligned(4)));
     s32 clearedFlags;
-    s32 isStopping;
+    BOOL isStopping;
     s32 stoppingFlags;
-    s32 isCarried;
+    BOOL isCarried;
 
     isLoaded = (mFlags & 1) != 0;
     if (isLoaded != 1) {
@@ -306,13 +306,13 @@ s32 CapturePichuSupportControl::Stop() {
     clearedFlags = mFlags & ~0x20;
     mFlags = clearedFlags;
     isStopping = (clearedFlags & 0x10) != 0;
-    if (isStopping != 0) {
+    if (isStopping != FALSE) {
         return isStopping;
     }
     stoppingFlags = mFlags | 0x10;
     mFlags = stoppingFlags;
     isCarried = (stoppingFlags & 8) != 0;
-    if (isCarried != 0) {
+    if (isCarried != FALSE) {
         mState = 8;
         return 8;
     }
@@ -339,10 +339,10 @@ void CapturePichuSupportControl::Resume() {
 }
 
 void CapturePichuSupportControl::CheckSkillHits() {
-    s32 isLoaded;
+    BOOL isLoaded;
 
     isLoaded = (mFlags & 1) != 0;
-    if (isLoaded != 1) {
+    if (isLoaded != TRUE) {
         return;
     }
     mSupport.CheckSkillHits();

@@ -131,17 +131,17 @@ public:
     virtual void InitManagers();
     virtual void SetupCapture();
     virtual void SetupAsJoiner();
-    virtual s32 IsHostInCapture();
+    virtual BOOL IsHostInCapture();
 
-    virtual s32 IsHostCapturing();
+    virtual BOOL IsHostCapturing();
 
-    virtual s32 IsHostAddingPlayer();
+    virtual BOOL IsHostAddingPlayer();
 
     virtual s32 GetFrameCounter() {
         return mUpdateFrames;
     }
 
-    virtual s32 IsTimeUp();
+    virtual BOOL IsTimeUp();
     virtual s32 IsCaptureLoaded();
 
     virtual void StoreParentInfo();

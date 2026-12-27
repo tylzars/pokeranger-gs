@@ -189,7 +189,7 @@ static inline u32 GetPlttVramAddress(struct TexturePalette *palette) {
     return (palette->mVramKey & 0xffff) << 3;
 }
 
-static inline s32 IsFormatTwoPalette(struct TexturePalette *palette) {
+static inline BOOL IsFormatTwoPalette(struct TexturePalette *palette) {
     return palette->mFormat == 2;
 }
 

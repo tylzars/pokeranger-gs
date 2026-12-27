@@ -479,7 +479,7 @@ void CaptureDeltaManage::ResetWrapperTwin() {
 s32 CaptureDeltaManage::LinkPlayers(u32 player, s32 target) {
     u8 *prevPlayers = mPrevPlayers;
     u32 targetPrev = prevPlayers[target];
-    s32 isClosed = 0;
+    BOOL isClosed = FALSE;
     s32 targetNext;
     struct CapturePlayerManage *playerManage;
     CCapturePlayer *targetPlayer;
@@ -508,7 +508,7 @@ s32 CaptureDeltaManage::LinkPlayers(u32 player, s32 target) {
             } else {
                 prevPlayers[target] = player;
                 mNextPlayers[player] = target;
-                isClosed = 1;
+                isClosed = TRUE;
             }
         } else {
             prevPlayers[target] = player;
@@ -528,7 +528,7 @@ s32 CaptureDeltaManage::LinkPlayers(u32 player, s32 target) {
     InitCaptureDeltaLine(&mLines[player]);
     mLines[player].mIsClosed = FALSE;
     mLines[player].SetEnds(&start, &end);
-    return isClosed != 0 ? CAPTURE_DELTA_LINK_CLOSED : CAPTURE_DELTA_LINK_ADDED;
+    return isClosed != FALSE ? CAPTURE_DELTA_LINK_CLOSED : CAPTURE_DELTA_LINK_ADDED;
 }
 #pragma opt_propagation reset
 

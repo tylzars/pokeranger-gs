@@ -134,12 +134,12 @@ BOOL CSceneManage::LoadScene() {
 
 s32 CSceneManage::Update() {
     CScene *scene;
-    s32 isLoaded;
+    BOOL isLoaded;
 
     scene = mScene;
     if (scene) {
         isLoaded = scene->mIsLoaded;
-        if (isLoaded != 0) {
+        if (isLoaded != FALSE) {
             return scene->Update();
         }
     }
@@ -148,7 +148,7 @@ s32 CSceneManage::Update() {
 
 void CSceneManage::Draw() {
     CScene *scene;
-    s32 isLoaded;
+    BOOL isLoaded;
 
     scene = mScene;
     if (!scene || (isLoaded = scene->mIsLoaded) == 0) {
@@ -159,7 +159,7 @@ void CSceneManage::Draw() {
 
 void CSceneManage::UpdateAfterDraw() {
     CScene *scene;
-    s32 isLoaded;
+    BOOL isLoaded;
 
     scene = mScene;
     if (!scene || (isLoaded = scene->mIsLoaded) == 0) {
@@ -170,7 +170,7 @@ void CSceneManage::UpdateAfterDraw() {
 
 void CSceneManage::func_0200e320() {
     CScene *scene;
-    s32 isLoaded;
+    BOOL isLoaded;
 
     scene = mScene;
     if (!scene || (isLoaded = scene->mIsLoaded) == 0) {
@@ -181,7 +181,7 @@ void CSceneManage::func_0200e320() {
 
 void CSceneManage::UpdateBeforeVBlank() {
     CScene *scene;
-    s32 isLoaded;
+    BOOL isLoaded;
 
     scene = mScene;
     if (!scene || (isLoaded = scene->mIsLoaded) == 0) {
@@ -192,7 +192,7 @@ void CSceneManage::UpdateBeforeVBlank() {
 
 void CSceneManage::UpdateAfterVBlank(s32 unused) {
     CScene *scene;
-    s32 isLoaded;
+    BOOL isLoaded;
 
     scene = mScene;
     if (!scene || (isLoaded = scene->mIsLoaded) == 0) {
@@ -203,7 +203,7 @@ void CSceneManage::UpdateAfterVBlank(s32 unused) {
 
 void CSceneManage::UpdateAtLoopEnd() {
     CScene *scene;
-    s32 isLoaded;
+    BOOL isLoaded;
 
     scene = mScene;
     if (!scene || (isLoaded = scene->mIsLoaded) == 0) {

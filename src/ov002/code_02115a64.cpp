@@ -113,7 +113,7 @@ s32 CCommuWaitingRoomState::UpdateWalk(CCommuWaitingRoomContext *context, CCommu
 s32 CCommuWaitingRoomState::UpdateStartChoice(CFieldContext *context, CCommuDataManager *dataManager) {
     s32 aid;
     class MessageWindow *messageWindow;
-    s32 isEveryoneAtWarpPoint;
+    BOOL isEveryoneAtWarpPoint;
 
     aid = dataManager->GetAid();
     messageWindow = &gMessageWindow;
@@ -291,15 +291,15 @@ BOOL CCommuWaitingRoomState::IsEveryPlayerNear(Vec2 point, s32 rangeX, s32 range
 }
 
 BOOL CCommuWaitingRoomState::IsEveryPlayerAtWarpPoint(CCommuContext *context) {
-    s32 hasNext;
+    BOOL hasNext;
     CActor *warpPoint;
     Vec2 *position;
-    s32 hasMore;
+    BOOL hasMore;
     ActorIterator warpPoints;
     warpPoints.Init(context->mWarpPointManage);
 
     hasNext = warpPoints.mIndex >= 0;
-    if (hasNext != 0) {
+    if (hasNext != FALSE) {
         do {
             warpPoint = warpPoints.Next();
             if (warpPoint->mEnabled != 0) {
@@ -309,7 +309,7 @@ BOOL CCommuWaitingRoomState::IsEveryPlayerAtWarpPoint(CCommuContext *context) {
                 }
             }
             hasMore = warpPoints.mIndex >= 0;
-        } while (hasMore != 0);
+        } while (hasMore != FALSE);
     }
     return FALSE;
 }

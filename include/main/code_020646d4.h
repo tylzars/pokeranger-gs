@@ -164,7 +164,7 @@ s32 MoveTutorialTouchInCircleSyscall(struct MoveTutorialTouchInCircleSyscallArgs
 s32 SetTutorialActorObjectAnimSyscall(struct ObjectAnimSyscallArgs *args);
 s32 SetTutorialCharVramOffsetSyscall(s32 *args);
 s32 SetTutorialPaletteVramOffsetSyscall(s32 *args);
-s32 IsTutorialMessageFileLoadingSyscall(void);
+BOOL IsTutorialMessageFileLoadingSyscall(void);
 
 struct ActionScriptArgs {
     /* 0 */ void *mPokemon;

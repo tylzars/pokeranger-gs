@@ -360,12 +360,12 @@ BOOL CFieldWildPokemon::IsActionDone() {
 void CFieldWildPokemon::StartMoveByFrames(Vec2 *goal, s32 frameCount) {
     Vec2 *position;
     s32 angle;
-    s32 isAnimLocked;
+    BOOL isAnimLocked;
 
     position = (GetPosition());
     angle = FX_Atan2Idx(goal->mY - position->mY, goal->mX - position->mX);
     isAnimLocked = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
-    if (isAnimLocked == 0) {
+    if (isAnimLocked == FALSE) {
         SetAnim(2, 0);
     }
     SetFacingAngle(angle);
@@ -383,7 +383,7 @@ void CFieldWildPokemon::MoveToPoint(struct Vec2 *goal) {
     s32 offsetY;
     s32 distanceX;
     s32 distanceY;
-    s32 isAnimLocked;
+    BOOL isAnimLocked;
 
     position = (GetPosition());
     offsetX = goal->mX - position->mX;
@@ -398,7 +398,7 @@ void CFieldWildPokemon::MoveToPoint(struct Vec2 *goal) {
     }
     SetFacingAngle(FX_Atan2Idx(offsetY, offsetX));
     isAnimLocked = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
-    if (isAnimLocked == 0) {
+    if (isAnimLocked == FALSE) {
         SetAnim(2, 0);
     }
     StartMoveBySpeed(goal, mMoveSpeed);
@@ -604,17 +604,17 @@ void CFieldWildPokemon::SetBehaviorIndex(s32 index) {
 BOOL CFieldWildPokemon::IsDisabledOrInParty() {
     SaveData *saveData;
     s32 objectId;
-    s32 isDisabled;
+    BOOL isDisabled;
     s32 party;
     s32 member;
 
     saveData = (&gSaveData);
     objectId = mUnk_08;
-    isDisabled = 1;
+    isDisabled = TRUE;
     if ((saveData->GetBlock()->mDisabledWildPokemonBits & (1 << (u16) objectId)) == 0) {
-        isDisabled = 0;
+        isDisabled = FALSE;
     }
-    if (isDisabled != 0) {
+    if (isDisabled != FALSE) {
         return TRUE;
     }
     for (party = 0; party < 4; party++) {
@@ -686,10 +686,10 @@ void CFieldWildPokemon::StartMoveToPointAtSpeed(Vec2 *goal, s32 speed) {
 }
 
 void CFieldWildPokemon::StartWait(s32 frameCount) {
-    s32 isAnimLocked;
+    BOOL isAnimLocked;
 
     isAnimLocked = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
-    if (isAnimLocked == 0) {
+    if (isAnimLocked == FALSE) {
         SetAnim(1, 0);
     }
     mMover.mMoveKind = 6;
@@ -700,10 +700,10 @@ void CFieldWildPokemon::StartWait(s32 frameCount) {
 }
 
 void CFieldWildPokemon::StartWaitFacing(s32 angle) {
-    s32 isAnimLocked;
+    BOOL isAnimLocked;
 
     isAnimLocked = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
-    if (isAnimLocked == 0) {
+    if (isAnimLocked == FALSE) {
         SetAnim(1, 0);
     }
     SetFacingAngle(angle);
@@ -890,7 +890,7 @@ PokemonScriptSlot::PokemonScriptSlot() {}
 BOOL CFieldPokemonScriptManage::ReleaseSlots() {
     s32 index;
     struct PokemonScriptSlot *slots;
-    s32 canUnload;
+    BOOL canUnload;
     struct PokemonScriptSlot *slot;
     s32 loadState;
     struct PokemonScriptSlot *oldSlots;
@@ -900,13 +900,13 @@ BOOL CFieldPokemonScriptManage::ReleaseSlots() {
             slots = mSlots;
             if (slots[index].mIsUsed != FALSE) {
                 slots[index].mIsUsed = FALSE;
-                canUnload = 1;
+                canUnload = TRUE;
                 slot = &mSlots[index];
                 loadState = slot->mScript.mFileLoadState;
                 if (loadState != 5 && loadState != 0) {
-                    canUnload = 0;
+                    canUnload = FALSE;
                 }
-                if (canUnload != 0) {
+                if (canUnload != FALSE) {
                     slot->mScript.Unload();
                 }
             }
@@ -955,6 +955,6 @@ struct ScriptBlock *CFieldPokemonScriptManage::GetScriptBlock(s32 scriptNumber) 
     return slot->mScript.GetScriptBlock();
 }
 
-static inline s32 IsZeroValue(s32 value) {
+static inline BOOL IsZeroValue(s32 value) {
     return !value;
 }

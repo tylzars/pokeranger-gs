@@ -63,7 +63,7 @@ s32 MoveCameraToTargetSyscall(struct MoveCameraToTargetSyscallArgs *args) {
     return 0;
 }
 
-s32 IsCameraMovingTwinSyscall(void) {
+BOOL IsCameraMovingTwinSyscall(void) {
     BOOL isMoving;
     FieldCamera *camera;
     BOOL isStill;
@@ -148,7 +148,7 @@ s32 SetTargetAnimSyscall(s32 *args) {
     return 0;
 }
 
-s32 IsTargetAnimPlayingSyscall(void) {
+BOOL IsTargetAnimPlayingSyscall(void) {
     BOOL isPlaying;
     CActor *target;
     BOOL isEnded;
@@ -284,7 +284,7 @@ s32 DisableClearShadowSyscall(void) {
     return 0;
 }
 
-s32 IsActorMissingOrDisabledSyscall(s32 *args) {
+BOOL IsActorMissingOrDisabledSyscall(s32 *args) {
     s32 objectId;
     BOOL isGone;
     BOOL isDisabled;

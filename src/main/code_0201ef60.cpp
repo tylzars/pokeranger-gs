@@ -6,10 +6,10 @@
 #include "main/code_02062d28.h"
 
 void MessageBanner::UpdateDefaultKind() {
-    s32 areCharsLoaded;
-    s32 isPaletteLoaded;
-    s32 isCellLoaded;
-    s32 isAnimLoaded;
+    BOOL areCharsLoaded;
+    BOOL isPaletteLoaded;
+    BOOL isCellLoaded;
+    BOOL isAnimLoaded;
     s32 state;
     s32 dropFrames;
     s32 slideInFrames;
@@ -17,24 +17,24 @@ void MessageBanner::UpdateDefaultKind() {
     s32 slideOutFrames;
     s32 raiseFrames;
     s32 doneFrames;
-    s32 isPlaying;
+    BOOL isPlaying;
     s32 holdFrames;
 
     if (mIsLoaded == FALSE) {
         areCharsLoaded = mObjFiles[2].mCharFile.mFileLoadState == 5;
-        if (areCharsLoaded == 0) {
+        if (areCharsLoaded == FALSE) {
             return;
         }
         isPaletteLoaded = mObjFiles[2].mPaletteFile.mFileLoadState == 5;
-        if (isPaletteLoaded == 0) {
+        if (isPaletteLoaded == FALSE) {
             return;
         }
         isCellLoaded = mObjFiles[2].mCellFile.mFileLoadState == 5;
-        if (isCellLoaded == 0) {
+        if (isCellLoaded == FALSE) {
             return;
         }
         isAnimLoaded = mObjFiles[2].mAnimFile.mFileLoadState == 5;
-        if (isAnimLoaded == 0) {
+        if (isAnimLoaded == FALSE) {
             return;
         }
         SetupDefaultKind();
@@ -106,7 +106,7 @@ void MessageBanner::UpdateDefaultKind() {
             return;
         case 6:
             isPlaying = gSoundManager.IsSeqPlaying(0x52);
-            if (isPlaying != 0) {
+            if (isPlaying != FALSE) {
                 return;
             }
             holdFrames = mStateFrames + 1;

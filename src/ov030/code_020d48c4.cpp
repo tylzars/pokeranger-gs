@@ -58,11 +58,11 @@ void CSignMemoRegisterState::Proc(CSignMemoContext *context, s32 elapsed) {
     s32 isFading;
     s32 pointCount;
     s32 newFlags;
-    s32 isCapturing;
+    BOOL isCapturing;
     CActor *actor;
     s32 isStillFading;
     s32 pokemonId;
-    s32 isMessageActive;
+    BOOL isMessageActive;
     CTouchPanel *touch;
     CPadKey *padKey;
     s32 isPressedA;
@@ -92,7 +92,7 @@ void CSignMemoRegisterState::Proc(CSignMemoContext *context, s32 elapsed) {
             return;
         case SIGN_MEMO_STEP_CAPTURE:
             isCapturing = (mCaptureFlags & 1) != 0;
-            if (isCapturing != 0) {
+            if (isCapturing != FALSE) {
                 return;
             }
             GX_SetBankForSubOBJ(8);
@@ -122,7 +122,7 @@ void CSignMemoRegisterState::Proc(CSignMemoContext *context, s32 elapsed) {
             return;
         case SIGN_MEMO_STEP_RESULT_MESSAGE:
             isMessageActive = gMessageWindow.IsMessageActive();
-            if (isMessageActive != 0) {
+            if (isMessageActive != FALSE) {
                 return;
             }
             touch = gTouchInput.GetTouchPanel();

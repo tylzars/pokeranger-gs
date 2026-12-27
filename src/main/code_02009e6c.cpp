@@ -502,16 +502,16 @@ void BgFiles::UnloadPaletteFile() {
 }
 
 void BgFiles::UploadChars(s32 srcOffset, s32 destOffset, s32 size) {
-    s32 isLoaded;
+    BOOL isLoaded;
     s32 copySize;
 
     if (mCharFile.mFileLoadState == 5) {
-        isLoaded = 1;
+        isLoaded = TRUE;
     } else {
-        isLoaded = 0;
+        isLoaded = FALSE;
     }
     copySize = size;
-    if (isLoaded == 0) {
+    if (isLoaded == FALSE) {
         return;
     }
     if (copySize <= 0 || copySize > mCharFile.GetDataSize() - srcOffset) {
@@ -521,12 +521,12 @@ void BgFiles::UploadChars(s32 srcOffset, s32 destOffset, s32 size) {
 }
 
 void BgFiles::UploadScreenMap(s32 srcOffset, s32 destOffset, s32 size) {
-    s32 isLoaded;
+    BOOL isLoaded;
     s32 copySize;
 
     isLoaded = mScreenFile.mFileLoadState == 5;
     copySize = size;
-    if (isLoaded == 0) {
+    if (isLoaded == FALSE) {
         return;
     }
     if (copySize <= 0 || copySize > mScreenFile.GetDataSize() - srcOffset) {
@@ -536,17 +536,17 @@ void BgFiles::UploadScreenMap(s32 srcOffset, s32 destOffset, s32 size) {
 }
 
 void BgFiles::UploadPalette(s32 srcOffset, s32 destOffset, s32 size) {
-    s32 isLoaded;
+    BOOL isLoaded;
     s32 copySize;
     s32 bgNumber;
 
     if (mPaletteFile.mFileLoadState == 5) {
-        isLoaded = 1;
+        isLoaded = TRUE;
     } else {
-        isLoaded = 0;
+        isLoaded = FALSE;
     }
     copySize = size;
-    if (isLoaded == 0) {
+    if (isLoaded == FALSE) {
         return;
     }
     if (copySize <= 0 || copySize > mPaletteFile.GetDataSize() - srcOffset) {
@@ -572,18 +572,18 @@ s32 BgFilesView::GetBgExtPlttOffset() {
 }
 
 void UploadBgFilesExtPalette(struct BgFilesView *files, s32 srcOffset, s32 size) {
-    s32 isLoaded;
+    BOOL isLoaded;
     s32 copySize;
     s32 destOffset;
     s32 bgNumber;
 
     if (files->mPaletteFile.mFileLoadState == 5) {
-        isLoaded = 1;
+        isLoaded = TRUE;
     } else {
-        isLoaded = 0;
+        isLoaded = FALSE;
     }
     copySize = size;
-    if (isLoaded == 0) {
+    if (isLoaded == FALSE) {
         return;
     }
     if (copySize <= 0 || copySize > files->mPaletteFile.GetDataSize() - srcOffset) {

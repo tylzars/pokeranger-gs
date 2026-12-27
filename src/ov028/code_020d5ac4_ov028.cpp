@@ -157,7 +157,7 @@ void CDemoLargeBmpMap::InitMap(void *header) {
     s32 index;
     s32 clearIndex;
     s32 planeFormat;
-    s32 hasObjects;
+    BOOL hasObjects;
     s32 checkLayer;
     s32 format;
 
@@ -190,14 +190,14 @@ void CDemoLargeBmpMap::InitMap(void *header) {
             mTexSize += 0xa000;
             break;
     }
-    hasObjects = 0;
+    hasObjects = FALSE;
     for (checkLayer = 1; checkLayer < 5; checkLayer++) {
         if (mHeader->mLayerFormats[checkLayer] != 0) {
-            hasObjects = 1;
+            hasObjects = TRUE;
             break;
         }
     }
-    if (hasObjects != 0) {
+    if (hasObjects != FALSE) {
         mTexSize += 0x14000;
     }
     for (s32 layer = 0; layer < 5; layer++) {

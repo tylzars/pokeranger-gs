@@ -77,7 +77,7 @@ static inline BOOL CanUsePlayerGauge(CFieldContext *context) {
     return canUse;
 }
 
-s32 CFieldPlayerGauge::IsTouchHit(s32 x, s32 y) {
+BOOL CFieldPlayerGauge::IsTouchHit(s32 x, s32 y) {
     struct Vec2 worldPoint;
     struct Vec2 screenPoint;
 
@@ -87,11 +87,11 @@ s32 CFieldPlayerGauge::IsTouchHit(s32 x, s32 y) {
     mButtonable.mTouchState = CheckEnabledButtonTouchAt(screenPoint.mX >> 12, screenPoint.mY >> 12, FALSE);
     switch (mButtonable.mTouchState) {
         case PLAYER_GAUGE_BUTTON_LEFT:
-            return 1;
+            return TRUE;
         case PLAYER_GAUGE_BUTTON_RIGHT:
-            return 1;
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 CFieldPlayerGauge::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {

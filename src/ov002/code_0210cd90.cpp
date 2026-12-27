@@ -906,7 +906,7 @@ s32 CCommuContext::GetPlayerAid(s32 playerIndex) {
     return playerIndex;
 }
 
-s32 CCommuContext::IsHiddenMineShown() {
+BOOL CCommuContext::IsHiddenMineShown() {
     struct CommuPlayer *player = &gCommuData.mPlayers[GetOwnAid()];
 
     return player->mPokemonId == 0xd5;

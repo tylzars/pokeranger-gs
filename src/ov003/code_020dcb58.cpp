@@ -112,7 +112,7 @@ CCapturePlayer::~CCapturePlayer() {
 void CCapturePlayer::Init(s32 isFullInit) {
     CCaptureStylerLine *line;
     s32 index;
-    s32 isLocal;
+    BOOL isLocal;
     struct NumberActors *number;
     CapturePartyAssistManage *assist;
     CapturePichuSupportControl *support;
@@ -205,7 +205,7 @@ void CCapturePlayer::Init(s32 isFullInit) {
 void CCapturePlayer::Release() {
     CCaptureStylerLine *line;
     CCaptureContext *context;
-    s32 isOwn;
+    BOOL isOwn;
     struct CaptureComboCounter *counter;
     struct CapturePichuSupportControl *support;
     struct CapturePartyAssistManage *assist;
@@ -219,7 +219,7 @@ void CCapturePlayer::Release() {
     context = mContext;
     if (context != NULL && context->IsSkyCapture() == 0) {
         isOwn = mKind == 1;
-        if (isOwn != 0) {
+        if (isOwn != FALSE) {
             GetPartyMenu(this)->Release();
         }
     }
@@ -596,10 +596,10 @@ static inline BOOL Ge2_234(u8 x) {
 }
 void CCapturePlayer::UpdateGaugeButtons() {
     CCapturePlayer *player = this;
-    s32 hasUsable;
+    BOOL hasUsable;
     s32 index;
     s32 entryBase;
-    s32 isUsedUp;
+    BOOL isUsedUp;
     s32 unused6;
     s32 unused7;
 
@@ -607,14 +607,14 @@ void CCapturePlayer::UpdateGaugeButtons() {
         return;
     }
     s32 partyCount = player->mPartyCount;
-    hasUsable = 0;
+    hasUsable = FALSE;
     index = 0;
     if (partyCount > 0) {
         entryBase = (s32) this;
         do {
             isUsedUp = ((CCapturePlayer *) entryBase)->mParty[0].mUsesLeft == 0;
-            if (isUsedUp == 0) {
-                hasUsable = 1;
+            if (isUsedUp == FALSE) {
+                hasUsable = TRUE;
                 break;
             }
             index++;
@@ -622,7 +622,7 @@ void CCapturePlayer::UpdateGaugeButtons() {
         } while (index < partyCount);
     }
     if (player->mKind == 1) {
-        if (hasUsable == 0 || !IsZero234(player->mAssistManage->mState) || !Ge2_234((GetPartyMenu(this))->mState)) {
+        if (hasUsable == FALSE || !IsZero234(player->mAssistManage->mState) || !Ge2_234((GetPartyMenu(this))->mState)) {
             if (gPlayerGauge->IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0) {
                 gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, FALSE);
             }
@@ -739,8 +739,8 @@ s32 CCapturePlayer::UpdateBoostBits() {
     s32 isSinglePlay __attribute__((aligned(4)));
     s32 bits;
     s32 iconBits;
-    s32 hasCut;
-    s32 hasPower;
+    BOOL hasCut;
+    BOOL hasPower;
     s32 oldBits;
 
     isSinglePlay = mContext->IsSinglePlay();
@@ -751,11 +751,11 @@ s32 CCapturePlayer::UpdateBoostBits() {
     bits = 0;
     iconBits = gCommuData.mIconBits;
     hasCut = (iconBits & 2) != 0;
-    if (hasCut != 0) {
+    if (hasCut != FALSE) {
         bits = (bits | 2) & 0xff;
     }
     hasPower = (iconBits & 4) != 0;
-    if (hasPower != 0) {
+    if (hasPower != FALSE) {
         bits = (bits | 1) & 0xff;
     }
     oldBits = mBoostBits;
@@ -1003,7 +1003,7 @@ s32 CCapturePlayer::UpdateAssistChoice(s32 frames) {
     s32 diffX;
     CPlayerGauge *gauge;
     s32 touchY;
-    s32 isMenuOpen;
+    BOOL isMenuOpen;
     CPlayerGauge *hiddenGauge;
     s32 diffY;
     s32 touchX;
@@ -1012,7 +1012,7 @@ s32 CCapturePlayer::UpdateAssistChoice(s32 frames) {
 
     if (IsTouchPressed() != FALSE) {
         isMenuOpen = GetPartyMenu(this)->mState == PARTY_MENU_STATE_OPEN;
-        if (isMenuOpen == 0) {
+        if (isMenuOpen == FALSE) {
             return 0;
         }
         choice = GetPartyMenu(this)->GetTouchedItem(mTouchPos.mX, mTouchPos.mY);
@@ -1300,15 +1300,15 @@ void CCapturePlayer::DrawDamageNumber() {
 }
 
 void CCapturePlayer::DrawPartyMenu() {
-    s32 isSky;
-    s32 isOwn;
+    BOOL isSky;
+    BOOL isOwn;
 
     isSky = mContext->IsSkyCapture();
-    if (isSky != 0) {
+    if (isSky != FALSE) {
         return;
     }
     isOwn = mKind == 1;
-    if (isOwn == 0) {
+    if (isOwn == FALSE) {
         return;
     }
     GetPartyMenu(this);
@@ -1935,15 +1935,15 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
 BOOL IsPartyAssistAttacking(CCapturePlayer *player) {
     CapturePartyAssistManage *assistManage;
     CapturePartyAssist *assist;
-    s32 isAttacking;
+    BOOL isAttacking;
 
     assistManage = player->mAssistManage;
     if (assistManage && (assist = assistManage->mCurrentAssist)) {
-        isAttacking = 0;
+        isAttacking = FALSE;
         if (assist->mState >= CAPTURE_PARTY_ASSIST_STATE_ACTING && assist->mState < CAPTURE_PARTY_ASSIST_STATE_DONE) {
-            isAttacking = 1;
+            isAttacking = TRUE;
         }
-        if (isAttacking != 0) {
+        if (isAttacking != FALSE) {
             return TRUE;
         }
     }
@@ -2136,24 +2136,24 @@ s32 CCapturePlayer::TryStartLine() {
 }
 
 s32 CCapturePlayer::TryEndLine() {
-    s32 isOver;
+    BOOL isOver;
     class CCaptureCommandManage *commandManage;
     s32 otherState;
 
-    isOver = 0;
+    isOver = FALSE;
     commandManage = gCaptureCommandManage;
     if (IsTouching() == FALSE) {
-        isOver = 1;
+        isOver = TRUE;
     }
-    if (isOver == 0 && mKind != 1 &&
+    if (isOver == FALSE && mKind != 1 &&
         (otherState = commandManage->mPlayerRecords[mPlayerIndex].mDeltaStateBits & 7) != 1 && otherState != 2 &&
         otherState != 3) {
-        isOver = 1;
+        isOver = TRUE;
     }
-    if (isOver == 0 && CanDrawLine() == FALSE) {
-        isOver = 1;
+    if (isOver == FALSE && CanDrawLine() == FALSE) {
+        isOver = TRUE;
     }
-    if (isOver == 1) {
+    if (isOver == TRUE) {
         if (mStrokeState == CAPTURE_STROKE_DRAWING) {
             mStrokeState = CAPTURE_STROKE_ENDED;
             ClearCaptureLine(this);
@@ -2504,7 +2504,7 @@ BOOL CCapturePlayer::IsPenInCircle(Vec3 *circle) {
     s32 diffX;
     s32 diffY;
     s32 reach;
-    s32 isInside;
+    BOOL isInside;
     Vec2 diff;
 
     diffX = (mTouchPos.mX << 0xc) - circle->x;
@@ -2521,12 +2521,12 @@ BOOL CCapturePlayer::IsPenInCircle(Vec3 *circle) {
     if (diff.mX > reach || diffY > reach) {
         return FALSE;
     }
-    isInside = 0;
+    isInside = FALSE;
     isInside = diff.LengthSquared() <= FX_Mul(reach, reach) ? 1 : isInside;
     return isInside;
 }
 
-s32 CCapturePlayer::IsPenNearSegment(void *segment, s32 radius) {
+BOOL CCapturePlayer::IsPenNearSegment(void *segment, s32 radius) {
     Vec3 pen;
 
     pen.x = mTouchPos.mX << 0xc;
@@ -2536,7 +2536,7 @@ s32 CCapturePlayer::IsPenNearSegment(void *segment, s32 radius) {
 }
 
 s32 CCapturePlayer::CheckBodyHit() {
-    s32 isHit;
+    BOOL isHit;
     CCaptureCommandManage *commandManage;
     CActorManage *pokemonManage;
     CCapturePokemon *pokemon;
@@ -2549,7 +2549,7 @@ s32 CCapturePlayer::CheckBodyHit() {
     if (IsHitCheckSkipped() != 0) {
         return 0;
     }
-    isHit = 0;
+    isHit = FALSE;
     pokemonManage = gCapturePokemonManage;
     commandManage = gCaptureCommandManage;
     if (mStylerLine.mChargeLevel == 3) {
@@ -2571,7 +2571,7 @@ s32 CCapturePlayer::CheckBodyHit() {
                     command.mArgs.mHalves[1] = pos.mX >> 0xc;
                     command.mArgs.mHalves[2] = hitY;
                     commandManage->StoreCommand(&command, 1);
-                    isHit = 1;
+                    isHit = TRUE;
                     break;
                 }
             }
@@ -2582,7 +2582,7 @@ s32 CCapturePlayer::CheckBodyHit() {
 }
 
 s32 CCapturePlayer::CheckSkillHit() {
-    s32 isHit;
+    BOOL isHit;
     s32 cutLevel;
     s32 skillSlot;
     CCaptureCommandManage *commandManage;
@@ -2594,7 +2594,7 @@ s32 CCapturePlayer::CheckSkillHit() {
     s32 effectCount;
     CActorEffectPokemonSkill *effect;
     struct LineSegment *hitSegment;
-    s32 isLive;
+    BOOL isLive;
     s32 value;
     s32 hitY;
     CCapturePokemonManage *pokemonManage;
@@ -2609,7 +2609,7 @@ s32 CCapturePlayer::CheckSkillHit() {
     cutLevel = mDamageCutUpgrade;
     pokemonManage = gCapturePokemonManage;
     commandManage = gCaptureCommandManage;
-    isHit = 0;
+    isHit = FALSE;
     if (cutLevel > 3) {
         cutLevel = 3;
     }
@@ -2632,11 +2632,11 @@ s32 CCapturePlayer::CheckSkillHit() {
                 effectCount = skill->mEffectCount;
                 for (effectIndex = 0; effectIndex < effectCount; effectIndex++) {
                     effect = effectIndex < skill->mEffectCount ? &skill->mEffects[effectIndex] : NULL;
-                    isLive = 0;
+                    isLive = FALSE;
                     if (effect->mEffectState != EFFECT_STATE_NONE && effect->mEffectState != EFFECT_STATE_DONE) {
-                        isLive = 1;
+                        isLive = TRUE;
                     }
-                    if (isLive != 0 && effect->IsHitActive(0) != 0) {
+                    if (isLive != FALSE && effect->IsHitActive(0) != 0) {
                         rayPtr = &ray;
                         circlePtr = &circle;
                         if (effect->mMotionKind != EFFECT_MOTION_RAY) {
@@ -2655,7 +2655,7 @@ s32 CCapturePlayer::CheckSkillHit() {
                                         command.mArgs.mHalves[1] = circle.x >> 0xc;
                                         command.mArgs.mHalves[2] = circle.y >> 0xc;
                                         commandManage->StoreCommand(&command, 1);
-                                        isHit = 1;
+                                        isHit = TRUE;
                                         break;
                                     }
                                 } else {
@@ -2665,7 +2665,7 @@ s32 CCapturePlayer::CheckSkillHit() {
                                         command.mArgs.mHalves[1] = mTouchPos.mX;
                                         command.mArgs.mHalves[2] = mTouchPos.mY;
                                         commandManage->StoreCommand(&command, 1);
-                                        isHit = 1;
+                                        isHit = TRUE;
                                         break;
                                     }
                                     if (mLinkedPlayer == NULL) {
@@ -2676,7 +2676,7 @@ s32 CCapturePlayer::CheckSkillHit() {
                                             command.mArgs.mHalves[1] = hitSegment->mStart.mX >> 0xc;
                                             command.mArgs.mHalves[2] = hitSegment->mStart.mY >> 0xc;
                                             commandManage->StoreCommand(&command, 1);
-                                            isHit = 1;
+                                            isHit = TRUE;
                                             break;
                                         }
                                     }
@@ -2698,7 +2698,7 @@ s32 CCapturePlayer::CheckSkillHit() {
                                 command.mArgs.mHalves[1] = mTouchPos.mX;
                                 command.mArgs.mHalves[2] = mTouchPos.mY;
                                 commandManage->StoreCommand(&command, 1);
-                                isHit = 1;
+                                isHit = TRUE;
                                 break;
                             }
                             if (mLinkedPlayer == NULL) {
@@ -2709,7 +2709,7 @@ s32 CCapturePlayer::CheckSkillHit() {
                                     command.mArgs.mHalves[1] = hitSegment->mStart.mX >> 0xc;
                                     command.mArgs.mHalves[2] = hitSegment->mStart.mY >> 0xc;
                                     commandManage->StoreCommand(&command, 1);
-                                    isHit = 1;
+                                    isHit = TRUE;
                                     break;
                                 }
                             }
@@ -2722,8 +2722,8 @@ s32 CCapturePlayer::CheckSkillHit() {
     return isHit;
 }
 
-s32 IsHitCheckSkipped(void) {
-    return 0;
+BOOL IsHitCheckSkipped(void) {
+    return FALSE;
 }
 
 typedef s32 (*FN)(...);
@@ -2824,7 +2824,7 @@ void CCapturePlayer::LeaveDelta() {
 
 s32 CCapturePlayer::JoinDelta(s32 joinIndex) {
     CapturePlayerManage *playerManage;
-    s32 isBusy;
+    BOOL isBusy;
     s32 otherState;
     s32 joinResult;
     CCaptureStylerLine *line;
@@ -2839,7 +2839,7 @@ s32 CCapturePlayer::JoinDelta(s32 joinIndex) {
         return 0;
     }
     isBusy = delta->mStatus != CAPTURE_DELTA_STATUS_OPEN;
-    if (isBusy != 0) {
+    if (isBusy != FALSE) {
         return 0;
     }
     otherState = playerManage->mPlayers[joinIndex]->mDeltaState;
@@ -2911,7 +2911,7 @@ s32 CCapturePlayer::HitPokemonInDelta() {
     s32 hitBits;
     class CCaptureCommandManage *commandManage;
     CCapturePokemon *pokemon;
-    s32 isInside;
+    BOOL isInside;
     CCapturePokemon *pokemonAlias;
     s32 playerIndex;
     class CCaptureCommandManage *sendManage;
@@ -2924,7 +2924,7 @@ s32 CCapturePlayer::HitPokemonInDelta() {
     iterator.Init((*&gCapturePokemonManage));
     for (pokemon = CCapturePokemonManage::Next(&iterator); pokemon; pokemon = CCapturePokemonManage::Next(&iterator)) {
         isInside = pokemon->mPoints != 0;
-        if (isInside != 0) {
+        if (isInside != FALSE) {
             pokemonAlias = pokemon;
             if (mPlayerManage->IsPointInDelta(pokemonAlias->GetPosition()) != 0) {
                 hitBits = (hitBits | (1 << (pokemon->mUnk_08 & 0xff))) & 0xff;

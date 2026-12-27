@@ -47,6 +47,6 @@ s32 AbsorbPartySyscall(s32 *args);
 s32 AbsorbWholePartySyscall(void);
 s32 ReleaseAbsorbedPartySyscall(s32 *args);
 s32 CountPartyPokemonByIdSyscall(s32 *args);
-s32 HasPartyObjectSyscall(s32 *args);
+BOOL HasPartyObjectSyscall(s32 *args);
 s32 GetShowsPartnerSyscall(void);
 s32 GetShowsPartnerTwinSyscall(void);

@@ -36,11 +36,11 @@ public:
     virtual void InitManagers();
     virtual void SetupCapture();
     virtual void SetupAsJoiner();
-    virtual s32 IsHostInCapture();
-    virtual s32 IsHostCapturing();
-    virtual s32 IsHostAddingPlayer();
+    virtual BOOL IsHostInCapture();
+    virtual BOOL IsHostCapturing();
+    virtual BOOL IsHostAddingPlayer();
     virtual s32 GetFrameCounter();
-    virtual s32 IsTimeUp();
+    virtual BOOL IsTimeUp();
     virtual s32 IsCaptureLoaded() {
         return mIsCaptureLoaded;
     }

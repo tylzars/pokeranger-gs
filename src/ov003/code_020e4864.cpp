@@ -341,7 +341,7 @@ void CapturePlayerManage::StartDelta(s32 deltaBits) {
     mChargeBlockTimer = 0x154;
 }
 
-s32 CapturePlayerManage::IsPointInDelta(Vec2 *point) {
+BOOL CapturePlayerManage::IsPointInDelta(Vec2 *point) {
     return mDeltaManage->ContainsPoint(point);
 }
 

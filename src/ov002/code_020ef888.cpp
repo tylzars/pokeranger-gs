@@ -84,9 +84,9 @@ void CFieldTargetObjectDoorCoupledWithSwitch::CheckCoupledSwitches(CFieldContext
     s16 linkCount __attribute__((aligned(4)));
     s32 i;
     s32 onCount;
-    s32 hasNext;
+    BOOL hasNext;
     CFieldTargetObject *object;
-    s32 hasMore;
+    BOOL hasMore;
     s32 j;
     CFieldTargetObject *linkedSwitch;
 
@@ -108,7 +108,7 @@ void CFieldTargetObjectDoorCoupledWithSwitch::CheckCoupledSwitches(CFieldContext
             ActorIterator iterator;
             iterator.Init(manage);
             hasNext = iterator.mIndex >= 0;
-            if (hasNext != 0) {
+            if (hasNext != FALSE) {
                 do {
                     object = CFieldTargetObjectManage::Next(&iterator);
                     if (object) {
@@ -122,7 +122,7 @@ void CFieldTargetObjectDoorCoupledWithSwitch::CheckCoupledSwitches(CFieldContext
                         }
                     }
                     hasMore = iterator.mIndex >= 0;
-                } while (hasMore != 0);
+                } while (hasMore != FALSE);
             }
             i++;
         } while (i < linkCount);

@@ -63,12 +63,12 @@ s32 CBackupSync::AdvanceRequest(s32 wait) {
     s32 result;
     u32 readSize;
     u16 readLockId;
-    s32 isReadType1;
-    s32 isReadType2;
+    BOOL isReadType1;
+    BOOL isReadType2;
     u32 writeSize;
     u16 writeLockId;
-    s32 isWriteType1;
-    s32 isWriteType2;
+    BOOL isWriteType1;
+    BOOL isWriteType2;
 
     request = mRequest;
     done = 0;
@@ -82,12 +82,12 @@ s32 CBackupSync::AdvanceRequest(s32 wait) {
             }
             CARD_LockBackup(readLockId);
             isReadType1 = (GetCardCommandType() & 0xff) == 1;
-            if (isReadType1 != 0) {
+            if (isReadType1 != FALSE) {
                 result =
                     CARDi_RequestStreamCommand(mBackupPos, (u8 *) mBufferAddress, readSize, NULL, NULL, 0, 6, 1, 0);
             } else {
                 isReadType2 = (GetCardCommandType() & 0xff) == 2;
-                if (isReadType2 != 0) {
+                if (isReadType2 != FALSE) {
                     result =
                         CARDi_RequestStreamCommand(mBackupPos, (u8 *) mBufferAddress, readSize, NULL, NULL, 0, 6, 1, 0);
                 }
@@ -113,12 +113,12 @@ s32 CBackupSync::AdvanceRequest(s32 wait) {
             }
             CARD_LockBackup(writeLockId);
             isWriteType1 = (GetCardCommandType() & 0xff) == 1;
-            if (isWriteType1 != 0) {
+            if (isWriteType1 != FALSE) {
                 result =
                     CARDi_RequestStreamCommand(mBufferAddress, (u8 *) mBackupPos, writeSize, NULL, NULL, 0, 8, 0xa, 1);
             } else {
                 isWriteType2 = (GetCardCommandType() & 0xff) == 2;
-                if (isWriteType2 != 0) {
+                if (isWriteType2 != FALSE) {
                     result = CARDi_RequestStreamCommand(mBufferAddress, (u8 *) mBackupPos, writeSize, NULL, NULL, 0, 7,
                                                         0xa, 1);
                 }

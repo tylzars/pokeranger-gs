@@ -20,8 +20,8 @@ public:
     virtual s32 TurnOn(s32 playerIndex);
     virtual s32 TurnOff(s32 seqArcIndex);
     virtual s32 ResetState(s32 seqArcIndex);
-    virtual s32 IsOnState(s32 state);
-    virtual s32 HasTurnedOn();
+    virtual BOOL IsOnState(s32 state);
+    virtual BOOL HasTurnedOn();
     virtual s32 OnTouchPressed(CFieldContext *context, s32 a2, s32 a3);
     virtual void UpdateLocally(class CFieldContext *context, class CCommuDataManager *commuData);
     virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);

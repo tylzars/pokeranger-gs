@@ -59,7 +59,7 @@ static inline s32 GetVectorLength(Vec2 offset) {
     return ComputeApproxLength(offset.mX, offset.mY);
 }
 
-s32 CFieldPlayerControl::IsTouchHit(s32 touchX, s32 touchY) {
+BOOL CFieldPlayerControl::IsTouchHit(s32 touchX, s32 touchY) {
     s32 x;
     s32 y;
     s32 rideKind;
@@ -157,28 +157,28 @@ u16 CFieldPlayerControl::GetWantedKeys(u16 keys) {
 
 u16 CFieldPlayerControl::OnKeyHeld(CFieldContext *context, u16 heldKeys) {
     s32 moveX;
-    s32 hasDirection;
+    BOOL hasDirection;
     s32 moveY;
 
     if ((u32) context->mNextStateId <= 1) {
         moveX = 0;
-        hasDirection = 0;
+        hasDirection = FALSE;
         moveY = 0;
         if ((heldKeys & 0x10) != 0) {
             moveX += 0xa000;
-            hasDirection = 1;
+            hasDirection = TRUE;
         } else if ((heldKeys & 0x20) != 0) {
             moveX -= 0xa000;
-            hasDirection = 1;
+            hasDirection = TRUE;
         }
         if ((heldKeys & 0x80) != 0) {
             moveY += 0xa000;
-            hasDirection = 1;
+            hasDirection = TRUE;
         } else if ((heldKeys & 0x40) != 0) {
             moveY -= 0xa000;
-            hasDirection = 1;
+            hasDirection = TRUE;
         }
-        if (hasDirection != 0) {
+        if (hasDirection != FALSE) {
             mHasKeyInput = TRUE;
             mKeyDirection.mX = moveX;
             mKeyDirection.mY = moveY;
@@ -302,7 +302,7 @@ static inline s32 GetVectorLengthTwin(Vec2 vector) {
 }
 
 s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
-    s32 usesInertia = 0;
+    BOOL usesInertia = FALSE;
     s32 pausesAnim = 0;
     s32 inputKind = 0;
     s32 floorTile = 0;
@@ -609,7 +609,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                         break;
                     }
                     case 12:
-                        usesInertia = 1;
+                        usesInertia = TRUE;
                         break;
                     case 14:
                     case 31:

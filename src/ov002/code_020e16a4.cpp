@@ -134,15 +134,15 @@ static inline u8 GetSavedPlayerSex(SaveData *saveData) {
     return saveData->GetBlock()->mPlayerSex;
 }
 
-static inline s32 HasQueuedLoad(const CBinaryFileLoadManage *manage) {
+static inline BOOL HasQueuedLoad(const CBinaryFileLoadManage *manage) {
     return manage->mQueueReadIndex != manage->mQueueWriteIndex;
 }
 
-static inline s32 AreUpdateFlagsClear(CFieldContext *context, s32 flags) {
+static inline BOOL AreUpdateFlagsClear(CFieldContext *context, s32 flags) {
     return !(context->mUpdateFlags & flags);
 }
 
-static inline void SetUpperPlayerIconVisible(s32 isVisible) {
+static inline void SetUpperPlayerIconVisible(BOOL isVisible) {
     if (isVisible) {
         gSaveData.mUpperPlayerIconVisible = TRUE;
     } else {
@@ -439,7 +439,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             if (gScreenFaders.IsFadedOut(0) == TRUE) {
                 gScreenFaders.StartFadeIn(0, 0x1e, 0);
                 if (mUsesFade) {
-                    SetUpperPlayerIconVisible(0);
+                    SetUpperPlayerIconVisible(FALSE);
                 }
                 mState = 6;
                 return;
@@ -524,7 +524,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             gScreenFaders.StartFadeIn(1, 0x1e, 1);
             gScreenFaders.StartFadeIn(0, 0x1e, 1);
             a1->mActiveFlags = 0xc8aff;
-            SetUpperPlayerIconVisible(1);
+            SetUpperPlayerIconVisible(TRUE);
             if (!gSaveData.GetBlock()->mIsPartyAbsorbed) {
                 gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_POKEMON);
             }

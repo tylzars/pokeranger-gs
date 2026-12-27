@@ -426,16 +426,16 @@ s32 StartScriptCountUpSyscall(s32 *args) {
     return 0;
 }
 
-s32 IsScriptTimerStoppedSyscall(void) {
+BOOL IsScriptTimerStoppedSyscall(void) {
     s32 status;
 
     status = gSaveData.GetScriptTimerStatus();
     switch (status) {
         case SCRIPT_TIMER_COUNTING_DOWN:
         case SCRIPT_TIMER_COUNTING_UP:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 s32 SetPushSyscall(struct SetPushSyscallArgs *args) {
@@ -551,7 +551,7 @@ s32 UnlockLeftButtonSyscall(void) {
     return 0;
 }
 
-s32 IsLeftButtonUnlockedSyscall(void) {
+BOOL IsLeftButtonUnlockedSyscall(void) {
     return gSaveData.GetBlock()->mIsLeftButtonLocked == 0;
 }
 
@@ -567,11 +567,11 @@ s32 ClearSaveBit4Syscall(void) {
     return 0;
 }
 
-s32 IsSaveBit4ClearOnMapKind0Syscall(void) {
+BOOL IsSaveBit4ClearOnMapKind0Syscall(void) {
     if (gSaveData.GetBlock()->mUnk_00_4 == 0 && gFieldContext->mMapKind == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 RequestBossProduceSyscall(void) {
@@ -610,7 +610,7 @@ s32 LoadTutorialScriptSyscall(s32 *args) {
     return 0;
 }
 
-s32 IsFileLoadingSyscall(void) {
+BOOL IsFileLoadingSyscall(void) {
     CBinaryFileLoadManage *loadManage;
 
     loadManage = gBinaryFileLoadManage;

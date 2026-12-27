@@ -83,11 +83,11 @@ CActor *CFieldPartyManage::CreateActor() {
 }
 
 s32 CFieldPartyManage::PlaceAt(struct Vec2 *position) {
-    s32 hasMember;
+    BOOL hasMember;
     CFieldPokemon *pokemon;
     CFieldCompanionState *state;
-    s32 isPartner;
-    s32 hasNext;
+    BOOL isPartner;
+    BOOL hasNext;
     ActorIterator iterator;
     Vec2 spot;
 
@@ -96,7 +96,7 @@ s32 CFieldPartyManage::PlaceAt(struct Vec2 *position) {
     mIsPlaced = TRUE;
     iterator.Init(this);
     hasMember = iterator.mIndex >= 0;
-    if (hasMember == 0) {
+    if (hasMember == FALSE) {
         return hasMember;
     }
     do {
@@ -108,7 +108,7 @@ s32 CFieldPartyManage::PlaceAt(struct Vec2 *position) {
             state->mFollowTrail.mPointCount = 0;
             state->mFollowTrail.AddPoint(position);
             isPartner = (state->mFollowFlags & COMPANION_FLAG_PARTNER) != 0;
-            if (isPartner == 0) {
+            if (isPartner == FALSE) {
                 state->mFollowFlags = state->mFollowFlags | COMPANION_FLAG_SPREADING;
                 spot.mX = position->mX + state->mFollowTrail.mLeaderOffset.mX;
                 spot.mY = position->mY + state->mFollowTrail.mLeaderOffset.mY;
@@ -117,7 +117,7 @@ s32 CFieldPartyManage::PlaceAt(struct Vec2 *position) {
             }
         }
         hasNext = iterator.mIndex >= 0;
-    } while (hasNext != 0);
+    } while (hasNext != FALSE);
     return hasNext;
 }
 
@@ -128,16 +128,16 @@ const s32 gPartySpotRadii[7] = {0x28, 0x38, 0x48, 0x58, 0x68, 0x18, 0x18};
 s32 CActorManage::FindObjectIdByPokemonId(s32 pokemonId, s32 skipCount) {
     s32 remaining;
     s32 objectId;
-    s32 hasMember;
+    BOOL hasMember;
     CFieldPokemon *pokemon;
-    s32 hasNext;
+    BOOL hasNext;
     ActorIterator iterator;
 
     remaining = skipCount;
     objectId = -1;
     iterator.Init(this);
     hasMember = iterator.mIndex >= 0;
-    if (hasMember != 0) {
+    if (hasMember != FALSE) {
         do {
             pokemon = CFieldPartyManage::Next(&iterator);
             if (pokemonId == pokemon->mPokemonId) {
@@ -148,7 +148,7 @@ s32 CActorManage::FindObjectIdByPokemonId(s32 pokemonId, s32 skipCount) {
                 remaining--;
             }
             hasNext = iterator.mIndex >= 0;
-        } while (hasNext != 0);
+        } while (hasNext != FALSE);
     }
     return objectId;
 }
@@ -409,11 +409,11 @@ BOOL CFieldPartyManage::IsPathBlocked(Vec2 *start, Vec2 *goal, s32 radius, Vec2 
 
 void CFieldPartyManage::SetAbsorbing(s32 isAbsorbing, s32 absorbMask) {
     s32 absorbing;
-    s32 hasMember;
+    BOOL hasMember;
     CFieldPokemon *pokemon;
     CFieldCompanionState *state;
     CActor *leader;
-    s32 hasNext;
+    BOOL hasNext;
     CFieldPokemon *partner;
     CFieldCompanionState *partnerState;
     CActor *partnerLeader;
@@ -425,7 +425,7 @@ void CFieldPartyManage::SetAbsorbing(s32 isAbsorbing, s32 absorbMask) {
     if ((absorbMask & ABSORB_PARTY_POKEMON) != 0) {
         iterator.Init(this);
         hasMember = iterator.mIndex >= 0;
-        if (hasMember != 0) {
+        if (hasMember != FALSE) {
             do {
                 pokemon = CFieldPartyManage::Next(&iterator);
                 state = (CFieldCompanionState *) pokemon->mState;
@@ -441,7 +441,7 @@ void CFieldPartyManage::SetAbsorbing(s32 isAbsorbing, s32 absorbMask) {
                     }
                 }
                 hasNext = iterator.mIndex >= 0;
-            } while (hasNext != 0);
+            } while (hasNext != FALSE);
         }
         if (mIsAbsorbing == FALSE) {
             mIsArranged = FALSE;
@@ -470,13 +470,13 @@ void CFieldPartyManage::SetAbsorbing(s32 isAbsorbing, s32 absorbMask) {
 
 BOOL CFieldPartyManage::IsAbsorbChangePending() {
     s32 mask;
-    s32 hasMember;
+    BOOL hasMember;
     CFieldCompanionState *state;
-    s32 hasNext;
+    BOOL hasNext;
     CFieldCompanionState *partnerState;
-    s32 hasReleaseMember;
+    BOOL hasReleaseMember;
     CFieldCompanionState *releaseState;
-    s32 hasNextReleaseMember;
+    BOOL hasNextReleaseMember;
     CFieldCompanionState *releasePartnerState;
     ActorIterator iterator;
     ActorIterator releaseIterator;
@@ -489,14 +489,14 @@ BOOL CFieldPartyManage::IsAbsorbChangePending() {
         if ((mask & ABSORB_PARTY_POKEMON) != 0) {
             iterator.Init(this);
             hasMember = iterator.mIndex >= 0;
-            if (hasMember != 0) {
+            if (hasMember != FALSE) {
                 do {
                     state = (CFieldCompanionState *) (CFieldPartyManage::Next(&iterator))->mState;
                     if (state && (state->mFollowFlags & COMPANION_FLAG_ABSORBED) == 0) {
                         return TRUE;
                     }
                     hasNext = iterator.mIndex >= 0;
-                } while (hasNext != 0);
+                } while (hasNext != FALSE);
             }
         }
         if ((mAbsorbMask & ABSORB_PARTY_NPCS) != 0 && gFieldPartyNpcManage.IsAbsorbPending() == TRUE) {
@@ -511,14 +511,14 @@ BOOL CFieldPartyManage::IsAbsorbChangePending() {
         if ((mask & ABSORB_PARTY_POKEMON) != 0) {
             releaseIterator.Init(this);
             hasReleaseMember = releaseIterator.mIndex >= 0;
-            if (hasReleaseMember != 0) {
+            if (hasReleaseMember != FALSE) {
                 do {
                     releaseState = (CFieldCompanionState *) (CFieldPartyManage::Next(&releaseIterator))->mState;
                     if (releaseState && (releaseState->mFollowFlags & COMPANION_FLAG_FOLLOWING) == 0) {
                         return TRUE;
                     }
                     hasNextReleaseMember = releaseIterator.mIndex >= 0;
-                } while (hasNextReleaseMember != 0);
+                } while (hasNextReleaseMember != FALSE);
             }
         }
         if ((mAbsorbMask & ABSORB_PARTY_NPCS) != 0 && gFieldContext->mStateId != 7 &&

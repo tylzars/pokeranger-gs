@@ -368,7 +368,7 @@ class CCommuConnectBase {
 public:
     CCommuConnectBase();
     virtual ~CCommuConnectBase();
-    virtual s32 IsReady();
+    virtual BOOL IsReady();
     virtual void StartUp();
     virtual void UpdateState();
     virtual void Update();
@@ -378,11 +378,11 @@ public:
     virtual void StartScan(s32 unused);
     virtual s32 GetHostCount();
     virtual void Disconnect();
-    virtual s32 IsIdle();
-    virtual s32 IsEnding();
+    virtual BOOL IsIdle();
+    virtual BOOL IsEnding();
     virtual s32 func_v14();
     virtual s32 func_v15();
-    virtual s32 IsSyncStalled();
+    virtual BOOL IsSyncStalled();
     virtual s32 GetConnectedMask();
     virtual s32 IsConnected(s32 aid);
 
@@ -450,7 +450,7 @@ public:
     void SetQuestMark(s32 mark);
     s32 GetCaptureTarget(s32 aid);
     void SetMessageText(s8 *text);
-    s32 IsDisconnected();
+    BOOL IsDisconnected();
     void ClearGroupReceivedFlags();
     void InitGroupModes();
     void InitCommandGroups();

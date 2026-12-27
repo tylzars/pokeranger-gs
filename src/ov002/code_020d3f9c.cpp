@@ -2061,7 +2061,7 @@ s32 CFieldContext::GetReturnPointY() {
 
 s32 CFieldContext::GetActiveFlags() {
     CFieldPlayer *player;
-    s32 isRiding;
+    BOOL isRiding;
     s32 flags;
 
     player = mPlayer;
@@ -2824,8 +2824,8 @@ CActor *CFieldContext::GetPartnerPokemon(s32 a1) {
     return mPartnerPokemon;
 }
 
-s32 CFieldContext::IsHiddenMineShown() {
-    return 1;
+BOOL CFieldContext::IsHiddenMineShown() {
+    return TRUE;
 }
 
 s32 CFieldContext::GetOwnAid() {

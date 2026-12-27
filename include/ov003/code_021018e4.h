@@ -227,7 +227,7 @@ s32 StartSkyFadeInSyscall(struct ScreenFadeSyscallArgs *args);
 s32 StartSkyFadeOutSyscall(struct ScreenFadeSyscallArgs *args);
 s32 IsFadingSyscallTwin(s32 *args);
 s32 StartColorFilterFadeSyscall(struct ColorFilterFadeSyscallArgs *args);
-s32 IsColorFilterFadingSyscall(void);
+BOOL IsColorFilterFadingSyscall(void);
 s32 SetUnusedStringSyscall(s32 *args);
 s32 GetRandomSyscallTwin(s32 *args);
 s32 RequestSkySceneSyscall(struct RequestSkySceneSyscallArgs *args);

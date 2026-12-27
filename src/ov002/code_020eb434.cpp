@@ -38,14 +38,14 @@ CActor *CFieldPartyNpcManage::CreateActor() {
 }
 
 void CFieldPartyNpcManage::PlaceAt(struct Vec2 *position) {
-    s32 hasMember;
+    BOOL hasMember;
     CFieldPartyNpc *npc;
-    s32 hasNext;
+    BOOL hasNext;
     ActorIterator iterator;
 
     iterator.Init(this);
     hasMember = iterator.mIndex >= 0;
-    if (hasMember != 0) {
+    if (hasMember != FALSE) {
         do {
             npc = (CFieldPartyNpc *) iterator.Next();
             SetFollowTargets(npc);
@@ -53,7 +53,7 @@ void CFieldPartyNpcManage::PlaceAt(struct Vec2 *position) {
             npc->SetFacingAngle(0x4000);
             npc->mFollowFlags = npc->mFollowFlags | 4;
             hasNext = iterator.mIndex >= 0;
-        } while (hasNext != 0);
+        } while (hasNext != FALSE);
     }
     ArrangeAround(position);
 }
@@ -89,14 +89,14 @@ s32 CFieldPartyNpcManage::ArrangeAround(Vec2 *center) {
         Unk020031acB(0x14000, 0),
     };
     s32 freeMask;
-    s32 hasMember;
+    BOOL hasMember;
     u32 i;
     CFieldPartyNpc *npc;
     s32 bestDistance;
     s32 bestIndex;
     Vec2 *position;
     s32 distance;
-    s32 hasNext;
+    BOOL hasNext;
     Vec2 spot;
     ActorIterator iterator;
 
@@ -110,7 +110,7 @@ s32 CFieldPartyNpcManage::ArrangeAround(Vec2 *center) {
     }
     iterator.Init(this);
     hasMember = iterator.mIndex >= 0;
-    if (hasMember == 0) {
+    if (hasMember == FALSE) {
         return hasMember;
     }
     do {
@@ -136,7 +136,7 @@ s32 CFieldPartyNpcManage::ArrangeAround(Vec2 *center) {
             setOffset020eb56c(npc, offsets[bestIndex].mX, offsets[bestIndex].mY);
         }
         hasNext = iterator.mIndex >= 0;
-    } while (hasNext != 0);
+    } while (hasNext != FALSE);
     return hasNext;
 }
 
@@ -155,10 +155,10 @@ void CFieldPartyNpcManage::SetFollowTargets(CFieldPartyNpc *npc) {
 }
 
 s32 CFieldPartyNpcManage::SetAbsorbing(s32 isAbsorbing) {
-    s32 hasMember;
+    BOOL hasMember;
     CFieldPartyNpc *npc;
     CActor *leader;
-    s32 hasNext;
+    BOOL hasNext;
     ActorIterator iterator;
 
     iterator.Init(this);
@@ -186,37 +186,37 @@ s32 CFieldPartyNpcManage::SetAbsorbing(s32 isAbsorbing) {
 }
 
 BOOL CFieldPartyNpcManage::IsAbsorbPending() {
-    s32 hasMember;
-    s32 hasNext;
+    BOOL hasMember;
+    BOOL hasNext;
     ActorIterator iterator;
 
     iterator.Init(this);
     hasMember = iterator.mIndex >= 0;
-    if (hasMember != 0) {
+    if (hasMember != FALSE) {
         do {
             if ((((CFieldPartyNpc *) iterator.Next())->mFollowFlags & 2) == 0) {
                 return TRUE;
             }
             hasNext = iterator.mIndex >= 0;
-        } while (hasNext != 0);
+        } while (hasNext != FALSE);
     }
     return FALSE;
 }
 
 BOOL CFieldPartyNpcManage::IsReleasePending() {
-    s32 hasMember;
-    s32 hasNext;
+    BOOL hasMember;
+    BOOL hasNext;
     ActorIterator iterator;
 
     iterator.Init(this);
     hasMember = iterator.mIndex >= 0;
-    if (hasMember != 0) {
+    if (hasMember != FALSE) {
         do {
             if ((((CFieldPartyNpc *) iterator.Next())->mFollowFlags & 1) == 0) {
                 return TRUE;
             }
             hasNext = iterator.mIndex >= 0;
-        } while (hasNext != 0);
+        } while (hasNext != FALSE);
     }
     return FALSE;
 }

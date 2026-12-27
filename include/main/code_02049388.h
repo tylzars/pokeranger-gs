@@ -37,7 +37,7 @@ extern u8 gWhRecvBuffer[] __attribute__((aligned(32)));
 
 void UpdateHostList(WMBssDesc *bssDesc);
 void RemoveHost(s32 index);
-s32 IsChildAccepted(struct WhStartParentMessage *message);
+BOOL IsChildAccepted(struct WhStartParentMessage *message);
 s32 GetCommuGgid(void);
 const char *WhGetStateCodeName(u32 stateCode, s32 unused);
 void WhSetSysStateTwin(int state);

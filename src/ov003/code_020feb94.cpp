@@ -542,7 +542,7 @@ void CCommuCaptureContext::AdvanceUnusedState() {
     }
 }
 
-s32 CCommuCaptureContext::IsTimeUp() {
+BOOL CCommuCaptureContext::IsTimeUp() {
     BOOL isUp;
     BOOL hasSignal;
 
@@ -565,55 +565,55 @@ class CCommuDataManager *GetCommuDataManagerOtherTwin(CCaptureContext *context) 
     return gCommuDataManager;
 }
 
-s32 CCommuCaptureContext::IsHostInCapture() {
+BOOL CCommuCaptureContext::IsHostInCapture() {
     CapturePlayerManage *playerManage;
     s32 hostIndex;
 
     playerManage = gCapturePlayerManage;
     if (!playerManage) {
-        return 1;
+        return TRUE;
     }
     hostIndex = playerManage->mHostPlayerIndex;
     if (hostIndex == 0xff) {
-        return 0;
+        return FALSE;
     }
     return (GetCommuDataManagerOtherTwin(this))->GetPlayerCommandGroup(hostIndex) == 3;
 }
 
-s32 CCommuCaptureContext::IsHostCapturing() {
+BOOL CCommuCaptureContext::IsHostCapturing() {
     CapturePlayerManage *playerManage;
     s32 hostIndex;
 
     playerManage = gCapturePlayerManage;
     if (!playerManage) {
-        return 0;
+        return FALSE;
     }
     hostIndex = playerManage->mHostPlayerIndex;
     if (hostIndex == 0xff) {
-        return 0;
+        return FALSE;
     }
     if ((GetCommuDataManagerOtherTwin(this))->GetPlayerCommandGroup(hostIndex) == 3 &&
         GetPlayerCommandId(gCapturePlayerManage->mHostPlayerIndex) == 5) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CCommuCaptureContext::IsHostAddingPlayer() {
+BOOL CCommuCaptureContext::IsHostAddingPlayer() {
     CapturePlayerManage *playerManage;
     s32 hostIndex;
 
     playerManage = gCapturePlayerManage;
     if (!playerManage) {
-        return 0;
+        return FALSE;
     }
     hostIndex = playerManage->mHostPlayerIndex;
     if (hostIndex == 0xff) {
-        return 0;
+        return FALSE;
     }
     if ((GetCommuDataManagerOtherTwin(this))->GetPlayerCommandGroup(hostIndex) == 3 &&
         (u32) (GetPlayerCommandId(gCapturePlayerManage->mHostPlayerIndex) - 6) <= 1) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

@@ -84,20 +84,20 @@ void CSkyUpperFreeMap::NopScreen() {}
 void CSkyUpperFreeMap::UpdateAfterVBlank() {}
 
 BOOL CSkyUpperFreeMap::AreFilesLoaded() {
-    s32 isCharLoaded;
-    s32 isScreenLoaded;
-    s32 isPaletteLoaded;
+    BOOL isCharLoaded;
+    BOOL isScreenLoaded;
+    BOOL isPaletteLoaded;
 
     isCharLoaded = mBgFiles.mCharFile.mFileLoadState == 5;
-    if (isCharLoaded == 0) {
+    if (isCharLoaded == FALSE) {
         return FALSE;
     }
     isScreenLoaded = mBgFiles.mScreenFile.mFileLoadState == 5;
-    if (isScreenLoaded == 0) {
+    if (isScreenLoaded == FALSE) {
         return FALSE;
     }
     isPaletteLoaded = mBgFiles.mPaletteFile.mFileLoadState == 5;
-    return isPaletteLoaded != 0;
+    return isPaletteLoaded != FALSE;
 }
 
 void CSkyUpperFreeMap::UploadScreenFiles() {

@@ -142,7 +142,7 @@ void CCaptureContext::InitResources() {
     s32 pokemonCount;
     struct CaptureSetup *setup = &gCaptureData.mSetup;
     struct CaptureOutcome *outcome = &gCaptureData.mOutcome;
-    s32 hasGauge;
+    BOOL hasGauge;
 
     SetSyscallPage(8, gCapturePokemonPlayerSyscalls);
     SetSyscallPage(7, gSkySyscalls);
@@ -167,7 +167,7 @@ void CCaptureContext::InitResources() {
         }
     }
     hasGauge = gPlayerGauge != NULL;
-    if (hasGauge == 0) {
+    if (hasGauge == FALSE) {
         CreatePlayerGauge(NULL);
     }
     if (IsSinglePlay() == 0) {
@@ -604,8 +604,8 @@ void CCaptureContext::UpdateFrame(s32 frames) {
 
 #pragma optimize_for_size reset
 
-s32 CCaptureContext::IsHostAddingPlayer() {
-    return 1;
+BOOL CCaptureContext::IsHostAddingPlayer() {
+    return TRUE;
 }
 
 s32 CCaptureContext::IsCaptureLoaded() {
@@ -750,8 +750,8 @@ void CCaptureContext::FollowHostState() {
     }
 }
 
-s32 CCaptureContext::IsHostInCapture() {
-    return 1;
+BOOL CCaptureContext::IsHostInCapture() {
+    return TRUE;
 }
 
 #pragma opt_propagation off
@@ -846,8 +846,8 @@ void CCaptureContext::UpdateAfterVBlank() {
 }
 
 void CCaptureContext::Draw() {
-    s32 isPaused;
-    s32 isIntrusion;
+    BOOL isPaused;
+    BOOL isIntrusion;
     BonusPointsDisplay *display;
 
     if (IsSinglePlay()) {
@@ -1123,8 +1123,8 @@ void CCaptureContext::StoreRecordUpdate() {
     }
 }
 
-s32 CCaptureContext::IsTimeUp() {
-    return 0;
+BOOL CCaptureContext::IsTimeUp() {
+    return FALSE;
 }
 
 BOOL CCaptureContext::AddBrowserPokemon(s32 pokemonId) {
@@ -1161,7 +1161,7 @@ BOOL CCaptureContext::NeedsPartyRelease() {
     s32 player;
     s32 partyCount;
     s32 playerIndex;
-    s32 isKept;
+    BOOL isKept;
 
     if (IsSkyCapture() != 0 || IsSinglePlay() == 0) {
         return FALSE;
@@ -1191,7 +1191,7 @@ BOOL CCaptureContext::NeedsPartyRelease() {
     i = 0;
     for (; i < partyCount; i++) {
         isKept = *((u8 *) player + 0x2b) != 0;
-        if (isKept == 0) {
+        if (isKept == FALSE) {
             return FALSE;
         }
         player += 0xe;

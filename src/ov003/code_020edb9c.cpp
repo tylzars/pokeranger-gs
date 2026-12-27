@@ -437,7 +437,7 @@ void CCapturePokemon::UpdateSkillMark() {
 
 void CCapturePokemon::UpdateCaptured(s32 frames) {
     s32 i;
-    s32 isDone;
+    BOOL isDone;
     CActor *shadow;
     s32 timer;
     CCaptureParticle *particle;

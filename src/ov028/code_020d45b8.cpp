@@ -70,7 +70,7 @@ void CDemoObject::ResetParams() {
 
 void CDemoObject::Update(s32 frames) {
     s32 state;
-    s32 isMoving;
+    BOOL isMoving;
     s32 moveKind;
 
     if ((mFlags & DEMO_OBJECT_SCRIPT_RUNNING) != 0) {
@@ -79,12 +79,12 @@ void CDemoObject::Update(s32 frames) {
     state = mState;
     switch (state) {
         case DEMO_OBJECT_STATE_MOVING:
-            isMoving = 0;
+            isMoving = FALSE;
             moveKind = mMover.mMoveKind;
             if (moveKind != MOVER_KIND_NONE && moveKind != 6) {
-                isMoving = 1;
+                isMoving = TRUE;
             }
-            if (isMoving == 0) {
+            if (isMoving == FALSE) {
                 mState = DEMO_OBJECT_STATE_IDLE;
             }
             break;

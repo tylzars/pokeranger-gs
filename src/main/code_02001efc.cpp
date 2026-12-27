@@ -27,9 +27,9 @@
 #include "code_020778d4.h"
 
 s32 BinaryFileLoadThread(CBinaryFileLoadManage *manager) {
-    s32 hasRequests;
+    BOOL hasRequests;
     s32 result;
-    s32 hasMore;
+    BOOL hasMore;
 
     if (!manager) {
         return (s32) manager;
@@ -118,12 +118,12 @@ void CBinaryFileLoadManage::Init() {
 }
 
 BOOL CBinaryFileLoadManage::OpenArchive(u32 slot, char *path, s32 loadTable) {
-    s32 hasRequests;
+    BOOL hasRequests;
     struct AcfArchive *archive;
     s32 tableSize;
 
     hasRequests = mQueueReadIndex != mQueueWriteIndex;
-    if (hasRequests != 0) {
+    if (hasRequests != FALSE) {
         return FALSE;
     }
     archive = &mArchives[slot];
@@ -177,7 +177,7 @@ BOOL CBinaryFileLoadManage::LoadNow(CBinaryFile *file, u32 fileId, void *buffer,
     struct AcfArchive *archive;
     s32 hasCompression;
     void *data;
-    s32 isExternal;
+    BOOL isExternal;
     s32 entrySize;
     u8 *table;
     CBinaryFile *loadedFile;
@@ -266,7 +266,7 @@ s32 CBinaryFileLoadManage::Load(void *object, s32 packedId, void *buffer, s32 fl
     s32 slot;
     struct AcfArchive *archive;
     void *data;
-    s32 isExternal;
+    BOOL isExternal;
     u32 index;
     s32 hasCompression;
     s32 entrySize;
@@ -380,11 +380,11 @@ void CBinaryFileLoadManage::CancelAllLoads() {
 }
 
 BOOL CBinaryFileLoadManage::SetAsync(s32 async, const char *file, s32 line, const char *function) {
-    s32 hasRequests;
+    BOOL hasRequests;
 
     if (async == 0) {
         hasRequests = mQueueReadIndex != mQueueWriteIndex;
-        if (hasRequests != 0) {
+        if (hasRequests != FALSE) {
             return FALSE;
         }
     }

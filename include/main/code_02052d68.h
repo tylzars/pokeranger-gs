@@ -173,7 +173,7 @@ public:
     void FinishLaunch(void *a1, void *a2);
     void SetAngleMotionUnrotated(s32 speed, u16 angle);
     void SetWaveMotion(s32 speed, s32 amplitude, s32 amplitudePerCall, u16 angle, u16 waveAnglePerCall,
-                       s32 isRotatedToMotion);
+                       BOOL isRotatedToMotion);
 
     /* 004 */ s32 mAngle;
     /* 008 */ s32 mSortOffsetY;

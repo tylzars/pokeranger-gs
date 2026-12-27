@@ -104,7 +104,7 @@ void CDemoErrorState::Enter(CDemoContext *context) {
     context->LoadMessageFile(0x10000e8);
     gMessageWindow.Init(3, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
-    s32 hasFailed = 0;
+    BOOL hasFailed = FALSE;
     *(vu16 *) HW_BG_PLTT = hasFailed;
     *(vu16 *) HW_DB_BG_PLTT = hasFailed;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
@@ -112,13 +112,13 @@ void CDemoErrorState::Enter(CDemoContext *context) {
     GXS_SetVisiblePlane(0);
     messageWindow = &gMessageWindow;
     if (context->mIsErase == TRUE) {
-        hasFailed = 1;
+        hasFailed = TRUE;
     } else if (context->mIsReadError == TRUE) {
-        hasFailed = 1;
+        hasFailed = TRUE;
     } else if (context->mSaveState == DEMO_SAVE_SECOND_ERROR) {
         context->StartBackup(1, TRUE, hasFailed);
         if (context->mBackupError != BACKUP_ERROR_NONE) {
-            hasFailed = 1;
+            hasFailed = TRUE;
         } else {
             context->mSaveState = DEMO_SAVE_SECOND_EMPTY;
             messageIndex = 0xe;
@@ -126,16 +126,16 @@ void CDemoErrorState::Enter(CDemoContext *context) {
     } else {
         context->StartBackup(hasFailed, TRUE, hasFailed);
         if (context->mBackupError != BACKUP_ERROR_NONE) {
-            hasFailed = 1;
+            hasFailed = TRUE;
         } else {
             context->StartBackup(0, FALSE, FALSE);
             if (context->mBackupError != BACKUP_ERROR_NONE) {
                 if (context->mIsReadError == TRUE) {
-                    hasFailed = 1;
+                    hasFailed = TRUE;
                 } else {
                     context->StartBackup(0, TRUE, FALSE);
                     if (context->mBackupError != BACKUP_ERROR_NONE) {
-                        hasFailed = 1;
+                        hasFailed = TRUE;
                     } else {
                         context->mSaveState = hasFailed;
                         messageIndex = 0x10;
@@ -147,7 +147,7 @@ void CDemoErrorState::Enter(CDemoContext *context) {
             }
         }
     }
-    if (hasFailed == 1) {
+    if (hasFailed == TRUE) {
         if (context->mIsErase == TRUE) {
             messageFileId = 0x100010e;
             messageIndex = 0x39;

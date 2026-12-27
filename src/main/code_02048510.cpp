@@ -130,13 +130,13 @@ void CCommuWireless::SetConnectState(s32 state) {
 }
 
 void CCommuWireless::UpdateStartHosting() {
-    s32 isReady;
+    BOOL isReady;
     s32 step;
     s32 sysState;
     s32 channel;
 
     isReady = IsReady();
-    if (isReady == 0) {
+    if (isReady == FALSE) {
         return;
     }
     step = mStep;
@@ -438,8 +438,8 @@ s32 CCommuWireless::GetConnectedMask() {
     return mask;
 }
 
-s32 CCommuWireless::IsIdle() {
-    s32 isIdle;
+BOOL CCommuWireless::IsIdle() {
+    BOOL isIdle;
     s32 linkState;
 
     isIdle = TRUE;
@@ -566,7 +566,7 @@ void CCommuWireless::Disconnect() {
     WhFinalizeTwin();
 }
 
-s32 CCommuWireless::IsEnding() {
+BOOL CCommuWireless::IsEnding() {
     s32 linkState;
 
     linkState = gWirelessState;
@@ -576,9 +576,9 @@ s32 CCommuWireless::IsEnding() {
         case COMMU_LINK_STATE_ENDING:
         case COMMU_LINK_STATE_TERMINATING_WVR:
         case COMMU_LINK_STATE_FAILED:
-            return 1;
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void NopSetGameInfoCallback(void) {}
@@ -591,11 +591,11 @@ void TerminateWvrCallbackTwin(void) {
     gWirelessState = COMMU_LINK_STATE_ENDED;
 }
 
-static inline s32 HasGameInfo(const WMBssDesc *bssDesc) {
+static inline BOOL HasGameInfo(const WMBssDesc *bssDesc) {
     return (bssDesc->mGameInfoLength >= 0x10 && bssDesc->mGameInfo.mMagicNumber == 1) ? 1 : 0;
 }
 
-static inline s32 IsSameBssid(const u8 *bssidA, const u8 *bssidB) {
+static inline BOOL IsSameBssid(const u8 *bssidA, const u8 *bssidB) {
     return (bssidA[0] == bssidB[0] && bssidA[1] == bssidB[1] && bssidA[2] == bssidB[2] && bssidA[3] == bssidB[3] &&
             bssidA[4] == bssidB[4] && bssidA[5] == bssidB[5])
                ? 1
@@ -651,7 +651,7 @@ void RemoveHost(s32 index) {
     }
 }
 
-s32 IsChildAccepted(struct WhStartParentMessage *message) {
+BOOL IsChildAccepted(struct WhStartParentMessage *message) {
     return GetIsAcceptingEntry() != 0;
 }
 
@@ -659,9 +659,9 @@ s32 GetCommuGgid(void) {
     return 0x401191;
 }
 
-s32 CCommuWireless::IsSyncStalled() {
+BOOL CCommuWireless::IsSyncStalled() {
     if (gCommuData.mUseWireless == FALSE) {
-        return 0;
+        return FALSE;
     }
     return IsIdle() != 0 ? 0 : mIsSyncStalled;
 }

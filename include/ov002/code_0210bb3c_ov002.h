@@ -78,7 +78,7 @@ public:
     virtual void SetGauge(s32 value, s32 playerIndex);
     virtual void SetSecondGauge(s32 value);
     virtual void func_v28();
-    virtual s32 IsHiddenMineShown();
+    virtual BOOL IsHiddenMineShown();
     virtual FieldMapParams *GetMapParams();
     virtual class CActor *GetPartnerPokemon(s32 index);
     virtual s32 GetFramesPerUpdate();

@@ -307,7 +307,7 @@ BOOL CActorDataManage::UpdateRequests() {
     s32 state;
     struct ActorDataRequest *request;
     CBinaryFileLoadManage *loader;
-    s32 isLoaded;
+    BOOL isLoaded;
     s32 nextIndex;
     CBinaryFileLoadManage *nextLoader;
 
@@ -329,7 +329,7 @@ BOOL CActorDataManage::UpdateRequests() {
             break;
         case 1:
             isLoaded = mFile.mFileLoadState == 5;
-            if (isLoaded != 0) {
+            if (isLoaded != FALSE) {
                 mPendingFreeData = CreateData(&mFile, request->mKindMask, request->mLoadFlags | 0x10, request->mBuffer,
                                               request->mBufferSize, request->mCharVramAddress, request->mCharArg,
                                               request->mPaletteVramAddress, request->mPaletteArg);
@@ -353,11 +353,11 @@ BOOL CActorDataManage::UpdateRequests() {
 }
 
 void CActorDataManage::CancelRequests() {
-    s32 isBusy;
+    BOOL isBusy;
     struct ActorData *pending;
 
     isBusy = mRequestCount != 0 || mPendingFreeData != NULL;
-    if (isBusy == 0) {
+    if (isBusy == FALSE) {
         return;
     }
     mFile.Unload();

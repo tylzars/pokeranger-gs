@@ -177,9 +177,9 @@ void CGameSystem::InitRandomAndHeaps(s32 firstHeapSize, s32 secondHeapSize, s32 
     s32 byteValue;
     s32 stepCount;
     s32 heapId;
-    s32 hasCheckValue;
-    s32 isDivisible;
-    s32 usesPlainHeap;
+    BOOL hasCheckValue;
+    BOOL isDivisible;
+    BOOL usesPlainHeap;
     CHeap *heap;
     s32 size;
     s32 arenaStart;
@@ -209,10 +209,10 @@ void CGameSystem::InitRandomAndHeaps(s32 firstHeapSize, s32 secondHeapSize, s32 
         isDivisible = checkValue % 0x21f5 == 0;
         do {
             usesPlainHeap = hasCheckValue;
-            if (hasCheckValue != 0) {
+            if (hasCheckValue != FALSE) {
                 usesPlainHeap = isDivisible;
             }
-            if (usesPlainHeap != 0) {
+            if (usesPlainHeap != FALSE) {
                 heap = new CHeap;
             } else {
                 heap = new CHeapP;
@@ -241,7 +241,7 @@ void CGameSystem::SetSceneHeapCallback(s32 (*callback)(s32, void **, void **)) {
 void CGameSystem::Update() {
     CGameSystem *self = this;
     s32 nextSceneId;
-    s32 isStopped;
+    BOOL isStopped;
 
     UpdatePowerManage();
     if (self->mIsSceneStopped == 0) {
@@ -281,7 +281,7 @@ void CGameSystem::Update() {
         gScreenOamBuffers[1].Upload();
     }
     isStopped = self->mIsSceneStopped;
-    if (isStopped == 0) {
+    if (isStopped == FALSE) {
         self->mSceneManage->UpdateAfterVBlank(isStopped);
         self->mSceneManage->UpdateAtLoopEnd();
         gScreenOamBuffers->Clear(0);

@@ -1933,22 +1933,22 @@ s32 EnvEffectManage::FindEffectSlot(s32 effectId, s32 instanceIndex, s32 anyInde
     s32 result;
     s32 i;
     CEnvEffectBase *effect;
-    s32 isMatch;
+    BOOL isMatch;
 
     result = -1;
     for (i = 0; i < 0x20; i++) {
         effect = mEffects[i];
         if (effect) {
-            isMatch = 0;
+            isMatch = FALSE;
             if (effectId == effect->GetEffectId()) {
                 if (anyIndex == 0) {
                     if (instanceIndex == mEffects[i]->mInstanceIndex) {
-                        isMatch = 1;
+                        isMatch = TRUE;
                     }
                 } else {
-                    isMatch = 1;
+                    isMatch = TRUE;
                 }
-                if (isMatch == 1) {
+                if (isMatch == TRUE) {
                     result = i;
                     break;
                 }
@@ -2191,14 +2191,14 @@ void EnvEffectManage::SetupEffectTexture(s32 effectId, s32 deferred) {
     const struct EffectTextureRow *row;
     s32 i;
     s32 wasAsync;
-    s32 isBusy;
+    BOOL isBusy;
 
     CBinaryFileLoadManage *restoreManage;
     CBinaryFileLoadManage *syncManage;
     fileManage = gBinaryFileLoadManage;
     wasAsync = fileManage->mIsAsync;
     isBusy = HasQueuedLoad(fileManage);
-    if (wasAsync == 1 && isBusy == 1) {
+    if (wasAsync == 1 && isBusy == TRUE) {
         return;
     }
     syncManage = gBinaryFileLoadManage;

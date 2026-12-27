@@ -175,7 +175,7 @@ static inline void AddSkyCircleTriggerSyscall_inline(s32 a0, s32 a1, s32 a2, s32
     gCurrentSkyContext->mAreaTriggers->AddCircle(a0, b0, a4, a5);
 }
 
-static inline void AddAreaCircle(s32 index, s32 x, s32 y, s32 z, s32 isInverted, s32 functionName) {
+static inline void AddAreaCircle(s32 index, s32 x, s32 y, s32 z, BOOL isInverted, s32 functionName) {
     struct Vec3 center;
 
     center.x = x;

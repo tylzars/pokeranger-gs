@@ -104,11 +104,11 @@ void CSignMemoNewState::Proc(CSignMemoContext *context, s32 elapsed) {
     s32 isFading;
     s32 pointCount;
     s32 unused5;
-    s32 isCapturing;
+    BOOL isCapturing;
     CActor *actor;
     s32 isStillFading;
     s32 pokemonId;
-    s32 isMessageActive;
+    BOOL isMessageActive;
     CTouchPanel *touch;
     CPadKey *padKey;
     s32 isPressedA;
@@ -139,7 +139,7 @@ void CSignMemoNewState::Proc(CSignMemoContext *context, s32 elapsed) {
             return;
         case SIGN_MEMO_STEP_CAPTURE:
             isCapturing = (self->mCaptureFlags & 1) != 0;
-            if (isCapturing != 0) {
+            if (isCapturing != FALSE) {
                 return;
             }
             GX_SetBankForSubOBJ(8);
@@ -169,7 +169,7 @@ void CSignMemoNewState::Proc(CSignMemoContext *context, s32 elapsed) {
             return;
         case SIGN_MEMO_STEP_RESULT_MESSAGE:
             isMessageActive = gMessageWindow.IsMessageActive();
-            if (isMessageActive != 0) {
+            if (isMessageActive != FALSE) {
                 return;
             }
             touch = gTouchInput.GetTouchPanel();
@@ -195,12 +195,12 @@ void CSignMemoNewState::Proc(CSignMemoContext *context, s32 elapsed) {
 BOOL CSignMemoNewState::IsAcceptedSign(CSignMemoContext *context) {
     CSignMemoNewState *self = this;
     s32 signIndex;
-    s32 isSaved;
+    BOOL isSaved;
 
     self->mSignRecognizer->GetScore();
     signIndex = self->mSignIndex;
     isSaved = gSaveData.GetBlock()->mDrawnLineLengths[signIndex] != 0;
-    if (isSaved == 0 && gSignMemoParamTable.GetPokemonId(signIndex) >= 0) {
+    if (isSaved == FALSE && gSignMemoParamTable.GetPokemonId(signIndex) >= 0) {
         return TRUE;
     }
     return FALSE;
@@ -240,14 +240,14 @@ void CSignMemoNewState::SelectNewSlot() {
     CSignMemoContext *context;
     s32 count;
     s32 i;
-    s32 isSaved;
+    BOOL isSaved;
     s32 scroll;
 
     count = 0;
     context = &gSignMemoContextObject;
     for (i = 0; i < 0x1f; i++) {
         isSaved = gSaveData.GetBlock()->mDrawnLineLengths[i] != 0;
-        if (isSaved == 1 && gSignMemoParamTable.GetPokemonId(i) >= 0) {
+        if (isSaved == TRUE && gSignMemoParamTable.GetPokemonId(i) >= 0) {
             count++;
         }
     }

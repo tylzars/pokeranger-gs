@@ -70,7 +70,7 @@ public:
     virtual void RestoreState(struct ActorSaveState *state);
     virtual s32 StartLeavingView(struct Vec2 viewCenter);
     virtual void OnLeaveJump() {}
-    virtual s32 IsFootStepAnim();
+    virtual BOOL IsFootStepAnim();
     virtual s32 GetFootStepInterval() {
         return (s8) mFootStepInterval;
     }

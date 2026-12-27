@@ -78,7 +78,7 @@ public:
     s32 TryEndLine();
     BOOL CanCharge();
     BOOL IsPenInCircle(struct Vec3 *circle);
-    s32 IsPenNearSegment(void *segment, s32 radius);
+    BOOL IsPenNearSegment(void *segment, s32 radius);
     s32 CheckSkillHit();
     void StartParticlesToPoint(class Vec2 *target, s32 unused, s32 scale, s32 unused4, u8 unused5);
     void StartParticlesFromGivenCircle(struct Vec2 *target, CCaptureCircle *circle, s32 unused, u16 scaleRaw,

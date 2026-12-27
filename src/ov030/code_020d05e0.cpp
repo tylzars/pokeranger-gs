@@ -112,20 +112,20 @@ CSignMemoState *CSignMemoContext::GetState(s32 stateId) {
 }
 
 BOOL CSignMemoContext::LoadMessageFile(s32 fileId) {
-    s32 isNew;
+    BOOL isNew;
     s32 i;
     s32 count;
 
     count = mMessageFileCount;
     if (count < 8) {
-        isNew = 1;
+        isNew = TRUE;
         for (i = 0; i < count; i++) {
             if (fileId == mMessageFileIds[i]) {
-                isNew = 0;
+                isNew = FALSE;
                 break;
             }
         }
-        if (isNew == 1) {
+        if (isNew == TRUE) {
             mMessageFileCount = mMessageFileCount + 1;
             mMessageFileIds[count] = fileId;
         }

@@ -108,7 +108,7 @@ CSkyPlayer::~CSkyPlayer() {}
 void CSkyPlayer::Update(s32 frames) {
     CActorIcon *icon;
     CActor *hitEffect;
-    s32 isEnded;
+    BOOL isEnded;
     CActor *endedEffect;
     CSkyShadow *shadow;
 
@@ -122,7 +122,7 @@ void CSkyPlayer::Update(s32 frames) {
         hitEffect = &mHitEffect;
         hitEffect->Update(frames);
         isEnded = mHitEffect.mAnimPlayer.mCommandPos == 0;
-        if (isEnded == 1) {
+        if (isEnded == TRUE) {
             endedEffect = &mHitEffect;
             endedEffect->Disable();
         }

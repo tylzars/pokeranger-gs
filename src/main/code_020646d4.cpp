@@ -520,7 +520,7 @@ s32 LoadTutorialMessageFileSyscall(s32 *args) {
     return 0;
 }
 
-s32 IsTutorialMessageFileLoadingSyscall(void) {
+BOOL IsTutorialMessageFileLoadingSyscall(void) {
     return gTutorialManage.mLoadingMessageFile != NULL;
 }
 

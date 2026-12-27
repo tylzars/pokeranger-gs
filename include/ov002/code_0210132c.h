@@ -40,7 +40,7 @@ public:
     void UpdateJump(CFieldContext *context);
     void UpdateCameraOffset(CFieldContext *context, struct Vec2 *move, s32 cameraSpeed);
     void UpdateRideAction(class CFieldContext *context);
-    virtual s32 IsTouchHit(s32 touchX, s32 touchY);
+    virtual BOOL IsTouchHit(s32 touchX, s32 touchY);
     virtual s32 OnTouchPressed(CFieldContext *context, s32 touchX, s32 touchY);
     virtual s32 OnTouchHeld(CFieldContext *context, s32 touchX, s32 touchY);
     virtual s32 OnTouchReleased(CFieldContext *context, s32 touchX, s32 touchY);

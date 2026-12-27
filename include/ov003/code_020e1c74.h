@@ -10,4 +10,4 @@ class CCapturePlayer;
 class CCapturePlayer;
 struct CaptureDeltaManage;
 
-s32 IsHitCheckSkipped(void);
+BOOL IsHitCheckSkipped(void);

@@ -103,14 +103,14 @@ void CTutorialManage::UpdateActors(s32 a1) {
 
 s32 CTutorialManage::UpdateScript() {
     s32 flags;
-    s32 isLoaded;
+    BOOL isLoaded;
     s32 newFlags;
     s32 result;
 
     flags = mFlags;
     if ((flags & TUTORIAL_FLAG_SCRIPT_PENDING) != 0) {
         isLoaded = mScript.mFileLoadState == 5;
-        if (isLoaded == 0) {
+        if (isLoaded == FALSE) {
             return isLoaded;
         }
         mScriptRunner.StartNamedFunction(mScript.GetScriptBlock(), &mFunctionName);
@@ -319,10 +319,10 @@ LoadedMessageFile *CTutorialManage::LoadMessageFile(s32 fileId) {
 }
 
 void CTutorialManage::LoadScript(s32 fileId) {
-    s32 isLoaded;
+    BOOL isLoaded;
 
     isLoaded = mScript.mFileLoadState == 5;
-    if (isLoaded != 0 && fileId == mScript.mFileId) {
+    if (isLoaded != FALSE && fileId == mScript.mFileId) {
         return;
     }
     SetHeap(1);
@@ -332,7 +332,7 @@ void CTutorialManage::LoadScript(s32 fileId) {
 }
 
 s32 CTutorialManage::StartScriptFunction(const char *name) {
-    s32 isLoaded;
+    BOOL isLoaded;
     s32 flags;
 
     MI_CpuFill8(&mFunctionName, 0, 0x20);
@@ -340,7 +340,7 @@ s32 CTutorialManage::StartScriptFunction(const char *name) {
     mScriptRunner.Init(mScriptStack, 0x80);
     mScriptRunner.Reset();
     isLoaded = mScript.mFileLoadState == 5;
-    if (isLoaded != 0) {
+    if (isLoaded != FALSE) {
         mScriptRunner.StartNamedFunction((mScript.GetScriptBlock()), &mFunctionName);
         mFlags = mFlags & ~TUTORIAL_FLAG_SCRIPT_PENDING;
     }

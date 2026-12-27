@@ -32,12 +32,12 @@ public:
     virtual s32 TurnOn(s32 seqArcIndex);
     virtual s32 TurnOff(s32 seqArcIndex);
     virtual s32 ResetState(s32 seqArcIndex);
-    virtual s32 IsOnState(s32 state);
-    virtual s32 IsOn();
-    virtual s32 HasTurnedOn();
+    virtual BOOL IsOnState(s32 state);
+    virtual BOOL IsOn();
+    virtual BOOL HasTurnedOn();
     virtual void JumpToOn();
     virtual void JumpToOff();
-    virtual s32 IsTouchHit(s32 a1, s32 a2);
+    virtual BOOL IsTouchHit(s32 a1, s32 a2);
     virtual s32 OnTouchPressed(CFieldContext *context, s32 a2, s32 a3);
     virtual s32 OnTouchHeld(CFieldContext *context, s32 a2, s32 a3);
     virtual void OnTouchEntered(CFieldContext *context, s32 a2, s32 a3);

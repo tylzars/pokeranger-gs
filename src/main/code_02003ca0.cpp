@@ -163,18 +163,18 @@ s32 CBackupBase::Close() {
 
 s32 CBackupBase::TryReadByte() {
     s32 result;
-    s32 isType1;
-    s32 isType2;
+    BOOL isType1;
+    BOOL isType2;
     u8 byte[4];
 
     result = 0;
     CARD_LockBackup((u16) mLockId);
     isType1 = (GetCardCommandType() & 0xff) == 1;
-    if (isType1 != 0) {
+    if (isType1 != FALSE) {
         result = CARDi_RequestStreamCommand(0, byte, 1, NULL, NULL, 0, 6, 1, 0);
     } else {
         isType2 = (GetCardCommandType() & 0xff) == 2;
-        if (isType2 != 0) {
+        if (isType2 != FALSE) {
             result = CARDi_RequestStreamCommand(0, byte, 1, NULL, NULL, 0, 6, 1, 0);
         }
     }

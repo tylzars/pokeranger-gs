@@ -314,7 +314,7 @@ static inline void set478(Vec3 *d, Vec3 v) {
     d->z = v.z;
 }
 s32 CSkyEnemyObject::UpdateReappear() {
-    s32 isPitchChanging;
+    BOOL isPitchChanging;
     SkyCamera *camera;
     s32 unused3;
     s32 unused4;
@@ -328,7 +328,7 @@ s32 CSkyEnemyObject::UpdateReappear() {
     Vec3 unusedPosition;
 
     isPitchChanging = mCamera->mPitchFrameCount != 0;
-    if (isPitchChanging != 0) {
+    if (isPitchChanging != FALSE) {
         return isPitchChanging;
     }
     mFlags = mFlags | SKY_ENEMY_AWAITING_REAPPEAR;

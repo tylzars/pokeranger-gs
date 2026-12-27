@@ -167,7 +167,7 @@ static inline BOOL IsPointInBox(s32 left, s32 top, s32 width, s32 height, const 
     return FALSE;
 }
 
-s32 CFieldNpc::IsTouchHit(s32 x, s32 y) {
+BOOL CFieldNpc::IsTouchHit(s32 x, s32 y) {
     s32 left;
     s32 top;
     s32 width;

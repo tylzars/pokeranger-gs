@@ -13,7 +13,7 @@ class CFieldContext;
 struct Vec2;
 class IFieldTouchInputListener {
 public:
-    virtual s32 IsTouchHit(s32 touchX, s32 touchY) = 0;
+    virtual BOOL IsTouchHit(s32 touchX, s32 touchY) = 0;
     virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
         return 0;
     }
@@ -100,7 +100,7 @@ public:
         }
     }
     void UpdateActors();
-    virtual s32 IsTouchHit(s32 a1, s32 a2);
+    virtual BOOL IsTouchHit(s32 a1, s32 a2);
     virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 OnTouchHeld(CFieldContext *context, s32 a2, s32 a3);
     virtual s32 OnTouchReleased(CFieldContext *context, s32 a2, s32 a3);

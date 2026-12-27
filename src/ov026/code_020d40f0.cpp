@@ -376,10 +376,10 @@ BOOL CMultiPlayPartnerSelectScene::UpdateKeyInput() {
 }
 
 BOOL CMultiPlayPartnerSelectScene::OnButtonPressed(s32 buttonId) {
-    s32 isHandled;
+    BOOL isHandled;
     BOOL isOtherTab;
 
-    isHandled = 1;
+    isHandled = TRUE;
     switch (buttonId) {
         case 7:
             isOtherTab = mMenuManager.GetButtonAnimation(0, 7) == 1;
@@ -431,7 +431,7 @@ BOOL CMultiPlayPartnerSelectScene::OnButtonPressed(s32 buttonId) {
         case 0xb:
         case 0xc:
         default:
-            isHandled = 0;
+            isHandled = FALSE;
             break;
     }
     return isHandled;
@@ -733,12 +733,12 @@ void CMultiPlayPartnerSelectScene::RefreshChoiceButtons() {
 void SetListShown(CMultiPlayPartnerSelectScene *a0, s32 a1);
 
 BOOL CMultiPlayPartnerSelectScene::SetView(s32 viewKind) {
-    s32 isChanged;
+    BOOL isChanged;
 
-    isChanged = 0;
+    isChanged = FALSE;
     if (mViewKind != viewKind) {
         mViewKind = viewKind;
-        isChanged = 1;
+        isChanged = TRUE;
         switch (viewKind) {
             case PARTNER_VIEW_LIST:
                 SetVisibleCellCursor(2);

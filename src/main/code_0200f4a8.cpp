@@ -15,7 +15,7 @@
 #include "main/code_02012fe8.h"
 
 static inline void InitCellBank(struct ActorCellBank *bank, s32 charsIndex, u32 cellCount, CActorDLCell **cells,
-                                s32 hasPlainCells) {
+                                BOOL hasPlainCells) {
     bank->mCharsIndex = charsIndex;
     bank->mCellCount = cellCount;
     bank->mCells = cells;

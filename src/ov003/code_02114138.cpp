@@ -407,14 +407,14 @@ static inline s32 Print_inline() {
 void SkyCaption::Print(u32 fileId, s32 messageIndex, s32 x, s32 y) {
     s32 textX;
     const char *text;
-    s32 isCentered;
+    BOOL isCentered;
 
     textX = x;
     mText.InitBox(0, 0x20, 2, 0, y >> 3, mNextCharNo, 0, 2, 0xc, 0x1000113, 0);
     text = gMessageFiles.GetMessage(fileId, messageIndex);
-    isCentered = 0;
+    isCentered = FALSE;
     if (textX == 0) {
-        isCentered = 1;
+        isCentered = TRUE;
         textX = 0x80;
     }
     mText.PrintText(0, textX, y & 7, 1, text, isCentered);

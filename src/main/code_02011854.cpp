@@ -435,7 +435,7 @@ s32 CellAnimPlayer::GetDirectionCell(u32 direction) {
 s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
     s32 kind;
     s32 index;
-    s32 isNegated;
+    BOOL isNegated;
     s32 layout;
     s32 quarterA;
     s32 quarterB;
@@ -443,14 +443,14 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
 
     kind = mDirectionKind;
     index = 0;
-    isNegated = 0;
+    isNegated = FALSE;
     layout = (*(u16 *) ((u8 *) values - 2) >> 8) & 0xf;
     switch (kind) {
         case 1:
             if (layout != 1) {
                 if (layout == 0xa) {
                     if ((direction & 4) != 0) {
-                        isNegated = 1;
+                        isNegated = TRUE;
                     }
                 } else {
                     index = direction >> 2;
@@ -461,7 +461,7 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
             if (layout != 1) {
                 if (layout == 0xb) {
                     if (((direction + 2) & 4) != 0) {
-                        isNegated = 1;
+                        isNegated = TRUE;
                     }
                 } else {
                     index = (direction + 2) >> 2 & 1;
@@ -481,7 +481,7 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
                             break;
                         default:
                             if (quarterA == 3) {
-                                isNegated = 1;
+                                isNegated = TRUE;
                             }
                             break;
                     }
@@ -497,14 +497,14 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
                             break;
                         default:
                             if (quarterB == 2) {
-                                isNegated = 1;
+                                isNegated = TRUE;
                             }
                             break;
                     }
                     break;
                 case 0xc:
                     if (((direction + 1) >> 1 & 1) != 0) {
-                        isNegated = 1;
+                        isNegated = TRUE;
                     }
                     break;
                 case 1:
@@ -530,17 +530,17 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
             switch (layout) {
                 case 0xa:
                     if ((direction & 4) != 0) {
-                        isNegated = 1;
+                        isNegated = TRUE;
                     }
                     break;
                 case 0xb:
                     if (((direction + 2) & 4) != 0) {
-                        isNegated = 1;
+                        isNegated = TRUE;
                     }
                     break;
                 case 0xc:
                     if ((direction & 2) != 0) {
-                        isNegated = 1;
+                        isNegated = TRUE;
                     }
                     break;
                 case 1:
@@ -578,7 +578,7 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
                             break;
                         default:
                             if ((direction & 4) != 0) {
-                                isNegated = 1;
+                                isNegated = TRUE;
                             }
                             break;
                     }
@@ -593,7 +593,7 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
                             break;
                         default:
                             if (((direction + 2) & 4) != 0) {
-                                isNegated = 1;
+                                isNegated = TRUE;
                             }
                             break;
                     }
@@ -602,7 +602,7 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
                     index = direction & 3;
                     if (index == 3) {
                         index = 1;
-                        isNegated = 1;
+                        isNegated = TRUE;
                     }
                     break;
                 case 1:
@@ -650,7 +650,7 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
             break;
     }
     value = values[index];
-    if (isNegated != 0) {
+    if (isNegated != FALSE) {
         value = -value;
     }
     return value;

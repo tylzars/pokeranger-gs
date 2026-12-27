@@ -121,7 +121,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
     s32 seqArcIndex;
     CFieldActor *enteringActor;
     CFieldActor *secondActor;
-    s32 isAnimDone;
+    BOOL isAnimDone;
     CFieldPlayer *shownPlayer;
     CFieldPlayer *animatedPlayer;
     CFieldPlayer *loweredPlayer;
@@ -216,7 +216,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
         case 9:
             secondActor = mActors[1];
             isAnimDone = secondActor->mAnimPlayer.mCommandPos == NULL;
-            if (isAnimDone != 0) {
+            if (isAnimDone != FALSE) {
                 secondActor->Disable();
                 mTimer = 0x14;
                 gSoundManager.StartStreamTwin(mStreamIndex, 0x40);

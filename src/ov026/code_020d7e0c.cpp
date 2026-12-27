@@ -590,13 +590,13 @@ void CMultiPlayLevelUpScene::InitRowRects() {
     } while (i < 3);
 }
 
-static inline s32 IsInRowRect(u16 x, u16 y, CMultiPlayLevelUpScene *scene, s32 i) {
+static inline BOOL IsInRowRect(u16 x, u16 y, CMultiPlayLevelUpScene *scene, s32 i) {
     if (x >= scene->mRowRects[i].mX && x < scene->mRowRects[i].mX + scene->mRowRects[i].mWidth) {
         if (y >= scene->mRowRects[i].mY && y < scene->mRowRects[i].mY + scene->mRowRects[i].mHeight) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 s32 CMultiPlayLevelUpScene::GetTouchedRow() {
     CTouchPanel *panel;
@@ -786,7 +786,7 @@ s32 CMultiPlayLevelUpScene::GetTouchedHiddenButton() {
     s32 i;
     s32 touchX;
     s32 touchY;
-    s32 isInside;
+    BOOL isInside;
 
     panel = gTouchInput.GetTouchPanel();
     if (panel->mPressed != 0) {
@@ -798,7 +798,7 @@ s32 CMultiPlayLevelUpScene::GetTouchedHiddenButton() {
             isInside = touchX >= left && touchX < left + mLevelButtonRects[i].mWidth &&
                        touchY >= mLevelButtonRects[i].mY &&
                        touchY < mLevelButtonRects[i].mY + mLevelButtonRects[i].mHeight;
-            if (isInside != 0 && mMenuManager.IsButtonVisible(0, i) == 0) {
+            if (isInside != FALSE && mMenuManager.IsButtonVisible(0, i) == 0) {
                 return i;
             }
         }
@@ -869,13 +869,13 @@ void CMultiPlayLevelUpScene::InitBottomButtonRects() {
     mBottomButtonRects[1].mHeight = 0x10;
 }
 
-static inline s32 IsInBottomButtonRect(struct Vec2 *pos, struct RectS32 *rect) {
+static inline BOOL IsInBottomButtonRect(struct Vec2 *pos, struct RectS32 *rect) {
     if (pos->mX >= rect->mX && pos->mX < rect->mX + rect->mWidth) {
         if (pos->mY >= rect->mY && pos->mY < rect->mY + rect->mHeight) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 s32 CMultiPlayLevelUpScene::GetTouchedBottomButton() {
     CTouchPanel *panel;

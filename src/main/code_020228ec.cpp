@@ -76,18 +76,18 @@ u8 gLoadFunctionName[9] = "loadmain";
 extern u8 gSaveFunctionName[];
 
 s32 BackupScript::StartSaveScript(s32 scriptArg) {
-    s32 isLoaded;
-    s32 isStarted;
+    BOOL isLoaded;
+    BOOL isStarted;
 
     isLoaded = mScriptFile.mFileLoadState == 5;
-    if (isLoaded == 0) {
+    if (isLoaded == FALSE) {
         return 0;
     }
     mLastResult = BACKUP_SCRIPT_RESULT_NONE;
     mScriptArg = scriptArg;
     mRunner.Reset();
     isStarted = mRunner.StartNamedFunction(mScriptBlock, gSaveFunctionName);
-    if (isStarted != 0) {
+    if (isStarted != FALSE) {
         mIsRunning = TRUE;
     }
     return isStarted;
@@ -96,18 +96,18 @@ s32 BackupScript::StartSaveScript(s32 scriptArg) {
 extern u8 gLoadFunctionName[];
 
 s32 BackupScript::StartLoadScript(s32 scriptArg) {
-    s32 isLoaded;
-    s32 isStarted;
+    BOOL isLoaded;
+    BOOL isStarted;
 
     isLoaded = mScriptFile.mFileLoadState == 5;
-    if (isLoaded == 0) {
+    if (isLoaded == FALSE) {
         return 0;
     }
     mLastResult = BACKUP_SCRIPT_RESULT_NONE;
     mScriptArg = scriptArg;
     mRunner.Reset();
     isStarted = mRunner.StartNamedFunction(mScriptBlock, gLoadFunctionName);
-    if (isStarted != 0) {
+    if (isStarted != FALSE) {
         mIsRunning = TRUE;
     }
     return isStarted;

@@ -29,7 +29,7 @@ struct StreamPanSyscallArgs {
 CActor *GetEventActor(u32 index);
 CFieldActor *FindFieldActor(u32 objectId, s32 includesParty);
 s32 RequestEventActorSyscall(struct RequestEventActorSyscallArgs *args);
-s32 IsEventActorLoadedSyscall(void);
+BOOL IsEventActorLoadedSyscall(void);
 s32 EnableEventActorSyscall(s32 *args);
 s32 DisableEventActorSyscall(s32 *args);
 s32 MoveEventActorSyscall(struct MoveEventActorSyscallArgs *args);

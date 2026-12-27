@@ -38,16 +38,16 @@ struct MoveCameraToClearPokemonSyscallArgs {
 /* script system calls */
 s32 MoveCameraTwinSyscall(struct TimedPositionSyscallArgs *args);
 s32 MoveCameraToTargetSyscall(struct MoveCameraToTargetSyscallArgs *args);
-s32 IsCameraMovingTwinSyscall(void);
+BOOL IsCameraMovingTwinSyscall(void);
 s32 MoveCameraToPlayerSyscall(void);
 s32 MoveCameraToClearPokemonSyscall(struct MoveCameraToClearPokemonSyscallArgs *args);
 s32 SetTargetAnimSyscall(s32 *args);
-s32 IsTargetAnimPlayingSyscall(void);
+BOOL IsTargetAnimPlayingSyscall(void);
 s32 RequestTargetJumpToOnSyscall(s32 *args);
 s32 UpdateClearSkillSettleSyscall(void);
 s32 ShowLinkedPokemonSyscall(void);
 s32 UpdateLinkedPokemonAnimSyscall(void);
-s32 IsActorMissingOrDisabledSyscall(s32 *args);
+BOOL IsActorMissingOrDisabledSyscall(s32 *args);
 s32 SendFieldSignalSyscall(s32 *args);
 s32 GetStartMemberCountSyscall(void);
 s32 GetOwnStartMemberIndexSyscall(void);

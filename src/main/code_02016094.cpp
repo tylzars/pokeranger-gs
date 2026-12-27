@@ -1607,10 +1607,10 @@ BOOL MenuManager::AdvanceMenuObjLoads() {
     s32 slot;
     struct MenuScreenData *menuScreen;
     struct ObjFiles *files;
-    s32 isCharLoaded;
-    s32 isPaletteLoaded;
-    s32 isCellLoaded;
-    s32 isAnimLoaded;
+    BOOL isCharLoaded;
+    BOOL isPaletteLoaded;
+    BOOL isCellLoaded;
+    BOOL isAnimLoaded;
     void *data;
 
     i = 0;
@@ -1770,10 +1770,10 @@ BOOL MenuManager::AdvanceObjLoads() {
     s32 slot;
     struct MenuScreenData *menuScreen;
     struct ObjFiles *files;
-    s32 isCharLoaded;
-    s32 isPaletteLoaded;
-    s32 isCellLoaded;
-    s32 isAnimLoaded;
+    BOOL isCharLoaded;
+    BOOL isPaletteLoaded;
+    BOOL isCellLoaded;
+    BOOL isAnimLoaded;
     void *data;
     s32 paletteSpec;
     s32 count;

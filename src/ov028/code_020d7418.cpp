@@ -211,11 +211,11 @@ void DemoScriptPlayer::StartFunctionNoReset(s8 *name) {
 }
 
 s32 DemoScriptPlayer::Update() {
-    s32 isLoaded;
+    BOOL isLoaded;
     s32 result;
 
     isLoaded = mUnk_00.mFileLoadState == 5;
-    if (isLoaded == 0) {
+    if (isLoaded == FALSE) {
         return 0;
     }
     result = mUnk_30.ExecInstructions(0xfffff);

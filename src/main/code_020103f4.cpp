@@ -163,7 +163,7 @@ void CActor::Draw() {
     u32 alpha;
     s32 drawAlpha;
     s32 scaledAlpha;
-    s32 hasTransfers;
+    BOOL hasTransfers;
     ActorData *curData;
     u32 charsIndex;
     ActorChars *chars;
@@ -202,7 +202,7 @@ void CActor::Draw() {
             gRenderer.AddDrawable(&mDrawImp);
             if (cellIndex != mTransferredCellIndex) {
                 hasTransfers = cell->mCharTransfers != NULL;
-                if (hasTransfers != 0) {
+                if (hasTransfers != FALSE) {
                     curData = mData;
                     charsIndex = bank->mCharsIndex;
                     chars = curData->mChars;
@@ -434,7 +434,7 @@ static inline u32 GetPlttVramAddress(struct TexturePalette *palette) {
     return (palette->mVramKey & 0xffff) << 3;
 }
 
-static inline s32 IsFormatTwoPalette(struct TexturePalette *palette) {
+static inline BOOL IsFormatTwoPalette(struct TexturePalette *palette) {
     return palette->mFormat == 2 ? 1 : 0;
 }
 
@@ -745,7 +745,7 @@ void CActor::SetSolidColor(s32 color) {
     mDrawImp.SetSolidColor(color);
 }
 
-s32 CActor::IsMoveDone() {
+BOOL CActor::IsMoveDone() {
     return mMover.mMoveFrames >= mMover.mMoveFrameCount;
 }
 

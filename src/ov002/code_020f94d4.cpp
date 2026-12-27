@@ -279,7 +279,7 @@ static inline BOOL IsPointInRect(const RectS32 &rect, const struct Vec2 &point) 
     return FALSE;
 }
 
-s32 CFieldPokemon::IsTouchHit(s32 x, s32 y) {
+BOOL CFieldPokemon::IsTouchHit(s32 x, s32 y) {
     RectS32 touchRect = *&mTouchRect;
     s32 height;
 
@@ -703,14 +703,14 @@ s32 CFieldPokemon::IsMoving() {
     return isMoving;
 }
 
-s32 CFieldPokemon::IsMoveDone() {
+BOOL CFieldPokemon::IsMoveDone() {
     BOOL isMoverDone;
 
     isMoverDone = mMover.mMoveFrames >= mMover.mMoveFrameCount;
     if (isMoverDone != 0 && mShownMoveState == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void CFieldPokemon::SaveState(struct ActorSaveState *saveState) {

@@ -632,21 +632,21 @@ s32 StopActorSyscall(s32 *args) {
     return 0;
 }
 
-static inline s32 IsActorMovingSyscall_inline(CFieldActor *p) {
+static inline BOOL IsActorMovingSyscall_inline(CFieldActor *p) {
     return p->mLeaveState != FIELD_ACTOR_LEAVE_NONE;
 }
 
-s32 IsActorMovingSyscall(s32 *args) {
+BOOL IsActorMovingSyscall(s32 *args) {
     CFieldActor *actor;
 
     actor = FindFieldActor(*args, 1);
     if (actor) {
         if (actor->IsMoving() != 0 || IsActorMovingSyscall_inline(actor)) {
-            return 1;
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 SetActorPositionSyscall(struct ObjectPositionSyscallArgs *args) {
@@ -912,7 +912,7 @@ s32 StartActorEllipseMoveSyscall(struct StartActorEllipseMoveSyscallArgs *args) 
     return 0;
 }
 
-s32 AreActorsNearSyscall(struct AreActorsNearSyscallArgs *args) {
+BOOL AreActorsNearSyscall(struct AreActorsNearSyscallArgs *args) {
     s32 otherId;
     s32 range;
     CFieldActor *actor;
@@ -928,10 +928,10 @@ s32 AreActorsNearSyscall(struct AreActorsNearSyscallArgs *args) {
         otherPos = (otherActor->GetPosition());
         position = (actor->GetPosition());
         if (ComputeApproxLength(position->mX - otherPos->mX, position->mY - otherPos->mY) <= range << 0xc) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 s32 StopActorAnimSyscall(s32 *args) {
@@ -968,12 +968,12 @@ s32 StartActorAnimSyscall(struct ObjectAnimSyscallArgs *args) {
 
 s32 GetActorAnimStateSyscall(s32 *args) {
     CFieldActor *actor;
-    s32 isAnimEnded;
+    BOOL isAnimEnded;
 
     actor = FindFieldActor(*args, 1);
     if (actor) {
         isAnimEnded = actor->mAnimPlayer.mCommandPos == NULL;
-        return isAnimEnded == 0;
+        return isAnimEnded == FALSE;
     }
     return 0;
 }
@@ -1073,21 +1073,21 @@ s32 JumpActorSyscall(struct JumpActorSyscallArgs *args) {
     return 0;
 }
 
-s32 IsActorJumpingSyscall(s32 *args) {
+BOOL IsActorJumpingSyscall(s32 *args) {
     CFieldActor *actor;
-    s32 isBusy;
-    s32 isInHeightMotion;
+    BOOL isBusy;
+    BOOL isInHeightMotion;
 
     actor = FindFieldActor(*args, 1);
     if (actor) {
-        isBusy = 1;
+        isBusy = TRUE;
         isInHeightMotion = (actor->mHeightMotion.mFlags & 0x80000000) != 0;
-        if (isInHeightMotion == 0 && actor->IsMoving() == 0) {
-            isBusy = 0;
+        if (isInHeightMotion == FALSE && actor->IsMoving() == 0) {
+            isBusy = FALSE;
         }
         return isBusy;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 RequestPartyNpcSyscall(struct PartyNpcSyscallArgs *args) {
@@ -1358,16 +1358,16 @@ s32 MoveCameraSyscall(struct TimedPositionSyscallArgs *args) {
     return 0;
 }
 
-s32 IsCameraMovingSyscall(void) {
+BOOL IsCameraMovingSyscall(void) {
     FieldCamera *camera;
-    s32 isStill;
+    BOOL isStill;
 
     camera = &gFieldContext->mCamera;
     if (camera) {
         isStill = camera->mMoveFrameCount == 0;
-        return isStill == 0;
+        return isStill == FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 FollowPlayerWithCameraSyscall(void) {
@@ -1457,11 +1457,11 @@ s32 RotateCameraToZeroSyscall(RotateCameraToZeroSyscallArgs *args) {
     return 0;
 }
 
-s32 IsCameraRotatingSyscall(void) {
-    s32 isStill;
+BOOL IsCameraRotatingSyscall(void) {
+    BOOL isStill;
 
     isStill = gFieldContext->mCamera.mRotationTimer == 0;
-    return isStill == 0;
+    return isStill == FALSE;
 }
 
 s32 StartFadeOutSyscall(struct FieldFadeSyscallArgs *args) {
@@ -1518,7 +1518,7 @@ s32 SetNextScriptFunctionNoFadeSyscall(char **args) {
     return 0;
 }
 
-s32 HasNextScriptFunctionSyscall(void) {
+BOOL HasNextScriptFunctionSyscall(void) {
     union {
         s8 v;
         u8 pad[32];
@@ -1591,7 +1591,7 @@ s32 StartFieldFadeInSyscall(s32 *args) {
     return 0;
 }
 
-s32 IsUpperScreenLoadingSyscall(void) {
+BOOL IsUpperScreenLoadingSyscall(void) {
     return gFieldUpper.IsScreenReady() == 0;
 }
 
@@ -1970,14 +1970,14 @@ s32 EndRideStagedLoadSyscall(void) {
 }
 
 s32 WaitPartyLoadSyscall(void) {
-    s32 isLoading;
+    BOOL isLoading;
     CFieldContext *context;
     CFieldPlayer *player;
     CFieldPokemon *partner;
     CFieldPlayer *playerNow;
 
     isLoading = gFieldContext->IsPartyLoading();
-    if (isLoading == 0 && (*&gIsRidePartyLoadPending) != FALSE) {
+    if (isLoading == FALSE && (*&gIsRidePartyLoadPending) != FALSE) {
         context = gFieldContext;
         player = context->GetPlayer(-1);
         gFieldPartyManage.PlaceAt(player->GetPosition());
@@ -2450,7 +2450,7 @@ s32 CountPartyPokemonByIdSyscall(s32 *args) {
     return count;
 }
 
-s32 HasPartyObjectSyscall(s32 *args) {
+BOOL HasPartyObjectSyscall(s32 *args) {
     s32 otherClassId;
     s32 idMiddle;
     u32 idLow;
@@ -2467,15 +2467,15 @@ s32 HasPartyObjectSyscall(s32 *args) {
         otherClassId = idMiddle | 0x50000000 | (idLow >> 0x10);
         do {
             if (otherClassId == gSaveData.GetPartyObjectId(index, -1)) {
-                return 1;
+                return TRUE;
             }
             if ((idMiddle | 0x10000000 | (idLow >> 0x10)) == gSaveData.GetPartyObjectId(index, -1)) {
-                return 1;
+                return TRUE;
             }
             index++;
         } while (index < gSaveData.GetPartyCount(-1));
     }
-    return 0;
+    return FALSE;
 }
 
 s32 NopFieldSyscall246(void) {
@@ -2532,12 +2532,12 @@ s32 NopFieldSyscall253(void) {
 
 s32 SuspendPokemonStateSyscall(s32 *args) {
     s32 objectId;
-    s32 isPartner;
+    BOOL isPartner;
     s32 caseValue;
     CFieldActor *actor;
 
     objectId = *args;
-    isPartner = 0;
+    isPartner = FALSE;
     caseValue = objectId + 0xa;
     switch (caseValue) {
         case 0:
@@ -2545,10 +2545,10 @@ s32 SuspendPokemonStateSyscall(s32 *args) {
         case 2:
         case 3:
         case 8:
-            isPartner = 1;
+            isPartner = TRUE;
             break;
     }
-    if ((isPartner != 0 || ((objectId >> 0x1c) & 0xf) == 5) && (actor = FindFieldActor(objectId, 1))) {
+    if ((isPartner != FALSE || ((objectId >> 0x1c) & 0xf) == 5) && (actor = FindFieldActor(objectId, 1))) {
         ((CFieldPokemon *) actor)->mIsStateSuspended = TRUE;
     }
     return 0;
@@ -2556,12 +2556,12 @@ s32 SuspendPokemonStateSyscall(s32 *args) {
 
 s32 ResumePokemonStateSyscall(s32 *args) {
     s32 objectId;
-    s32 isPartner;
+    BOOL isPartner;
     s32 caseValue;
     CFieldActor *actor;
 
     objectId = *args;
-    isPartner = 0;
+    isPartner = FALSE;
     caseValue = objectId + 0xa;
     switch (caseValue) {
         case 0:
@@ -2569,10 +2569,10 @@ s32 ResumePokemonStateSyscall(s32 *args) {
         case 2:
         case 3:
         case 8:
-            isPartner = 1;
+            isPartner = TRUE;
             break;
     }
-    if ((isPartner != 0 || ((objectId >> 0x1c) & 0xf) == 5) && (actor = FindFieldActor(objectId, 1))) {
+    if ((isPartner != FALSE || ((objectId >> 0x1c) & 0xf) == 5) && (actor = FindFieldActor(objectId, 1))) {
         ((CFieldPokemon *) actor)->mIsStateSuspended = FALSE;
     }
     return 0;
@@ -2997,20 +2997,20 @@ s32 SetupEffectTextureDeferredSyscall(s32 *args) {
 }
 
 s32 LoadEffectTextureSyscall(s32 *args) {
-    s32 isLoading;
+    BOOL isLoading;
     s32 textureKey;
-    s32 isDone;
+    BOOL isDone;
 
-    isLoading = 1;
+    isLoading = TRUE;
     textureKey = gEnvEffectManage.LoadEffectTextureAsync(*args);
     if (gEnvEffectManage.mCache.FinishTextureLoad(textureKey) == TRUE &&
         gEnvEffectManage.mCache.FinishPaletteLoad(textureKey + 1) == TRUE) {
-        isDone = 1;
+        isDone = TRUE;
     } else {
-        isDone = 0;
+        isDone = FALSE;
     }
-    if (isDone == 1) {
-        isLoading = 0;
+    if (isDone == TRUE) {
+        isLoading = FALSE;
     }
     return isLoading;
 }

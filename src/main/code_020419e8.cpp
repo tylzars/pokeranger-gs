@@ -18,28 +18,28 @@ extern "C" void AddCommandListScale(struct CommandListWriter *a0, s32 a1, s32 a2
 
 s32 CCaptureBG::Load(s32 charFileId, s32 paletteFileId) {
     CBinaryFileLoadManage *fileManager;
-    s32 isCharDone;
+    BOOL isCharDone;
     s32 charState;
-    s32 isPaletteDone;
+    BOOL isPaletteDone;
 
     Release();
     fileManager = GetLoadManage();
     gBinaryFileLoadManage->Load(&mCharFile, charFileId, NULL, 0);
     fileManager->Load(&mPaletteFile, paletteFileId, NULL, 0);
-    isCharDone = 0;
+    isCharDone = FALSE;
     mTexture = NULL;
     mTexturePalette = NULL;
     mColor = 0x7fff;
     mLoadState = isCharDone;
     charState = mCharFile.mFileLoadState;
     if (charState == 5) {
-        isCharDone = 1;
+        isCharDone = TRUE;
     }
-    if (isCharDone == 0) {
+    if (isCharDone == FALSE) {
         return charState;
     }
     isPaletteDone = mPaletteFile.mFileLoadState == 5;
-    if (isPaletteDone == 0) {
+    if (isPaletteDone == FALSE) {
         return isPaletteDone;
     }
     mTexture = gTexturePool.CreateTexture(mCharFile.mCharData, 0, 1);

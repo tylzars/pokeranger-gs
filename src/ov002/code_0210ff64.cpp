@@ -42,18 +42,18 @@
 #include "ov002/code_0211192c.h"
 
 s32 CCommuContext::RequestCaptureStart(u16 pokemonId, u16 captureTarget, BOOL isFinal) {
-    s32 isInvincible;
-    s32 isSignaled;
+    BOOL isInvincible;
+    BOOL isSignaled;
     s32 bgIndex;
     s32 seqKind;
     s32 questValue;
 
     isInvincible = this->GetPlayer(-1)->mInvincibleTimer != 0;
-    if (isInvincible != 0) {
+    if (isInvincible != FALSE) {
         return isInvincible;
     }
     isSignaled = (gCommuData.mSharedMasks.mSignalBits & 4) != 0;
-    if (isSignaled != 0) {
+    if (isSignaled != FALSE) {
         return isSignaled;
     }
     mCapturePokemonId = pokemonId;

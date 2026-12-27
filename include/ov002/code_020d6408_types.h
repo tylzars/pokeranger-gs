@@ -147,10 +147,10 @@ public:
     void ApplyPlayerData();
     void ApplyRideData();
     void UpdateActorAndTimers(s32 frames);
-    virtual s32 IsFootStepAnim();
+    virtual BOOL IsFootStepAnim();
     virtual void Update(s32 frames);
     virtual s32 GetFootStepInterval();
-    virtual s32 IsTouchHit(s32 touchX, s32 touchY);
+    virtual BOOL IsTouchHit(s32 touchX, s32 touchY);
     virtual s32 OnTouchPressed(CFieldContext *context, s32 touchX, s32 touchY);
     virtual s32 OnTouchReleased(CFieldContext *context, s32 touchX, s32 touchY);
     virtual void OnTouchExited(CFieldContext *context, s32 touchX, s32 touchY);
@@ -226,7 +226,7 @@ public:
     void SetTouchRect(s32 offsetX, s32 offsetY, s16 width, s16 height);
     CFieldNpc();
     s32 RunTouchScript(CFieldContext *context);
-    virtual s32 IsTouchHit(s32 a1, s32 a2);
+    virtual BOOL IsTouchHit(s32 a1, s32 a2);
     virtual s32 OnTouchPressed(CFieldContext *context, s32 a2, s32 a3);
     virtual void Update(s32 elapsedFrames);
     virtual void Reset();
@@ -271,7 +271,7 @@ class CFieldPlayerGauge : public CPlayerGauge, public IFieldTouchInputListener, 
 public:
     CFieldPlayerGauge();
     virtual void UpdateGauge(s32 a1);
-    virtual s32 IsTouchHit(s32 a1, s32 a2);
+    virtual BOOL IsTouchHit(s32 a1, s32 a2);
     virtual s32 OnTouchPressed(CFieldContext *context, s32 a2, s32 a3);
     virtual s32 OnTouchReleased(CFieldContext *context, s32 a2, s32 a3);
     virtual void OnTouchExited(CFieldContext *context, s32 a2, s32 a3);
@@ -329,12 +329,12 @@ public:
     virtual void SetPosition(struct Vec2 *position);
     virtual Vec2 *GetPosition();
     virtual s32 IsMoving();
-    virtual s32 IsMoveDone();
+    virtual BOOL IsMoveDone();
     virtual void SaveState(struct ActorSaveState *saveState);
     virtual void RestoreState(struct ActorSaveState *saveState);
     virtual s32 StartLeavingView(struct Vec2 position);
     virtual void OnLeaveJump();
-    virtual s32 IsTouchHit(s32 a1, s32 a2);
+    virtual BOOL IsTouchHit(s32 a1, s32 a2);
     virtual s32 OnTouchPressed(CFieldContext *context, s32 a2, s32 a3);
     virtual s32 OnTouchReleased(CFieldContext *context, s32 a2, s32 a3);
     virtual void OnTouchExited(CFieldContext *context, s32 a2, s32 a3);
@@ -830,7 +830,7 @@ public:
     virtual void SetGauge(s32 gauge, s32 b);
     virtual void SetSecondGauge(s32 secondGauge);
     virtual void func_v28();
-    virtual s32 IsHiddenMineShown();
+    virtual BOOL IsHiddenMineShown();
     virtual s32 GetMapFrames();
     virtual FieldMapParams *GetMapParams();
     virtual class CActor *GetPartnerPokemon(s32 a);

@@ -212,17 +212,17 @@ void CFieldTargetObjectTreasureBox::StartTreasureEffect(s32 playerIndex) {
     mIsBlockShapeEnabled = 0;
 }
 
-s32 CFieldTargetObjectTreasureBox::IsOnState(s32 state) {
+BOOL CFieldTargetObjectTreasureBox::IsOnState(s32 state) {
     switch (state) {
         case 2:
         case 4:
         case 6:
-            return 1;
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CFieldTargetObjectTreasureBox::HasTurnedOn() {
+BOOL CFieldTargetObjectTreasureBox::HasTurnedOn() {
     s32 state;
 
     state = mState;
@@ -233,9 +233,9 @@ s32 CFieldTargetObjectTreasureBox::HasTurnedOn() {
         case 4:
         case 5:
         case 6:
-            return 1;
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 CFieldTargetObjectTreasureBox::TurnOff(s32 seqArcIndex) {

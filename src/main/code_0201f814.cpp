@@ -36,10 +36,10 @@ s32 MessageBanner::UpdateKind24() {
 }
 
 void MessageBanner::UpdateKind25() {
-    s32 areCharsLoaded;
-    s32 isPaletteLoaded;
-    s32 isCellLoaded;
-    s32 isAnimLoaded;
+    BOOL areCharsLoaded;
+    BOOL isPaletteLoaded;
+    BOOL isCellLoaded;
+    BOOL isAnimLoaded;
     s32 state;
     s32 dropFrames;
     s32 riseFrames;
@@ -50,19 +50,19 @@ void MessageBanner::UpdateKind25() {
 
     if (mIsLoaded == FALSE) {
         areCharsLoaded = mObjFiles[0].mCharFile.mFileLoadState == 5;
-        if (areCharsLoaded == 0) {
+        if (areCharsLoaded == FALSE) {
             return;
         }
         isPaletteLoaded = mObjFiles[0].mPaletteFile.mFileLoadState == 5;
-        if (isPaletteLoaded == 0) {
+        if (isPaletteLoaded == FALSE) {
             return;
         }
         isCellLoaded = mObjFiles[0].mCellFile.mFileLoadState == 5;
-        if (isCellLoaded == 0) {
+        if (isCellLoaded == FALSE) {
             return;
         }
         isAnimLoaded = mObjFiles[0].mAnimFile.mFileLoadState == 5;
-        if (isAnimLoaded == 0) {
+        if (isAnimLoaded == FALSE) {
             return;
         }
         SetupKind25();

@@ -189,8 +189,8 @@ CBackup::~CBackup() {}
 
 s32 CBackup::Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
     s32 source = (s32) buffer;
-    s32 isType1;
-    s32 isType2;
+    BOOL isType1;
+    BOOL isType2;
     s32 resultCode;
     s32 sent;
 
@@ -203,12 +203,12 @@ s32 CBackup::Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
     mCallback = (BackupCallback) callback;
     CARD_LockBackup((u16) mLockId);
     isType1 = (GetCardCommandType() & 0xff) == 1;
-    if (isType1 != 0) {
+    if (isType1 != FALSE) {
         CARDi_RequestStreamCommand(source, (u8 *) backupOffset, size, (CARDCallback) FinishBackupRequest, this, 1, 8,
                                    0xa, 2);
     } else {
         isType2 = (GetCardCommandType() & 0xff) == 2;
-        if (isType2 != 0) {
+        if (isType2 != FALSE) {
             CARDi_RequestStreamCommand(source, (u8 *) backupOffset, size, (CARDCallback) FinishBackupRequest, this, 1,
                                        7, 0xa, 2);
         }
@@ -226,8 +226,8 @@ s32 CBackup::Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
 
 s32 CBackup::Read(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
     s32 dest = (s32) buffer;
-    s32 isType1;
-    s32 isType2;
+    BOOL isType1;
+    BOOL isType2;
     s32 resultCode;
     s32 sent;
 
@@ -240,12 +240,12 @@ s32 CBackup::Read(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
     mCallback = (BackupCallback) callback;
     CARD_LockBackup((u16) mLockId);
     isType1 = (GetCardCommandType() & 0xff) == 1;
-    if (isType1 != 0) {
+    if (isType1 != FALSE) {
         CARDi_RequestStreamCommand(backupOffset, (u8 *) dest, size, (CARDCallback) FinishBackupRequest, this, 1, 6, 1,
                                    0);
     } else {
         isType2 = (GetCardCommandType() & 0xff) == 2;
-        if (isType2 != 0) {
+        if (isType2 != FALSE) {
             CARDi_RequestStreamCommand(backupOffset, (u8 *) dest, size, (CARDCallback) FinishBackupRequest, this, 1, 6,
                                        1, 0);
         }

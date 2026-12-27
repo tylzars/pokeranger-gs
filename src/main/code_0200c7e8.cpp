@@ -162,13 +162,13 @@ static inline s32 ClearPaletteSlot(struct PalettePoolBlock *block, struct Textur
     }
     return 0;
 }
-static inline s32 IsPaletteBlockEmpty(struct PalettePoolBlock *block) {
+static inline BOOL IsPaletteBlockEmpty(struct PalettePoolBlock *block) {
     for (s32 i = 0; i < 2; i++) {
         if (block->mUsedMask[i] != 0) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 static inline void RemovePaletteBlock(struct PalettePool *pool, struct PalettePoolBlock *block) {
     struct PalettePoolBlock *p = block->mPrev;

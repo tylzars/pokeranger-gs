@@ -236,7 +236,7 @@ void CCommuFieldPlayerGauge::UpdateGauge(s32 frameStep) {
     gFieldButtonManage.Add(&mButtonable, TRUE);
 }
 
-s32 CCommuFieldPlayerGauge::IsTouchHit(s32 x, s32 y) {
+BOOL CCommuFieldPlayerGauge::IsTouchHit(s32 x, s32 y) {
     struct Vec2 worldPos;
     struct Vec2 screenPos;
 
@@ -246,9 +246,9 @@ s32 CCommuFieldPlayerGauge::IsTouchHit(s32 x, s32 y) {
     mButtonable.mTouchState = CheckEnabledButtonTouchAt(screenPos.mX >> 12, screenPos.mY >> 12, FALSE);
     switch (mButtonable.mTouchState) {
         case PLAYER_GAUGE_BUTTON_RIGHT:
-            return 1;
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 CCommuFieldPlayerGauge::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {

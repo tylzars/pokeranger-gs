@@ -574,7 +574,7 @@ static inline s32 PrintQuestDetails_inline(MenuManager *o, s32 a1, s32 a2, const
     return 0;
 }
 
-static inline s32 SetQuestButtonVisible(MenuManager *menuManager, s32 screen, s32 componentId, s32 isVisible) {
+static inline s32 SetQuestButtonVisible(MenuManager *menuManager, s32 screen, s32 componentId, BOOL isVisible) {
     menuManager->SetButtonVisible(screen, componentId, isVisible);
     return 0;
 }

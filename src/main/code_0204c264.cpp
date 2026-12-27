@@ -960,7 +960,7 @@ void CCommuFieldUpperNormal::ClearMarkers() {
     mObjectMarkerCount = 0;
 }
 
-static inline s32 IsSlotBitSet(u8 mask, s32 slot) {
+static inline BOOL IsSlotBitSet(u8 mask, s32 slot) {
     return (mask & (1 << slot)) ? 1 : 0;
 }
 

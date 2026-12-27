@@ -534,7 +534,7 @@ s32 CFieldScene::UpdateContext(CFieldContext *context, CCommuDataManager *commuD
 void CFieldScene::Draw() {
     CFieldContext *context;
     s32 frameCount;
-    s32 showsTime;
+    BOOL showsTime;
     s32 time;
     s32 timerStatus;
     CActorManage *v6 = &gTutorialManage;
@@ -549,21 +549,21 @@ void CFieldScene::Draw() {
     }
     DrawFieldGraphics();
     gMessageWindow.Draw();
-    showsTime = 0;
+    showsTime = FALSE;
     time = gSaveData.GetBlock()->mScriptTimerFrames;
     timerStatus = gSaveData.GetScriptTimerStatus();
     switch (timerStatus) {
         case SCRIPT_TIMER_COUNTING_DOWN:
         case SCRIPT_TIMER_COUNTDOWN_ENDED:
             time += 0x3b;
-            showsTime = 1;
+            showsTime = TRUE;
             break;
         case SCRIPT_TIMER_COUNTING_UP:
         case SCRIPT_TIMER_COUNT_UP_ENDED:
-            showsTime = 1;
+            showsTime = TRUE;
             break;
     }
-    if (showsTime != 0) {
+    if (showsTime != FALSE) {
         mContext->mPlayerGauge->mShowsTime = TRUE;
         mContext->mPlayerGauge->SetTimeLeft(time);
         return;

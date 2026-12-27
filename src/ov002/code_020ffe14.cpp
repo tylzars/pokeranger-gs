@@ -47,7 +47,7 @@
 #include "main/code_02010668.h"
 #include "fx_mtx44.h"
 
-static inline s32 IsNullCommand(const u16 *commandPos) {
+static inline BOOL IsNullCommand(const u16 *commandPos) {
     return !commandPos;
 }
 
@@ -159,18 +159,18 @@ inline void CFieldPlayer::StartInstantMove(s32 goalX, s32 goalY) {
 }
 
 void CFieldPlayer::MoveTowardPoint(FieldMapCollision *mapData, Vec2 *point, s32 animId, s32 frames, s32 setsFacing) {
-    s32 isBlocked;
+    BOOL isBlocked;
     Vec2 *position;
     s32 direction;
     s32 step;
-    s32 isPushedOut;
+    BOOL isPushedOut;
     s32 length;
     Vec2 hit;
     Vec2 target;
     Vec2 delta;
     s32 angle;
 
-    isBlocked = 0;
+    isBlocked = FALSE;
     position = GetPosition();
     delta.mX = point->mX - position->mX;
     delta.mY = point->mY - position->mY;
@@ -178,7 +178,7 @@ void CFieldPlayer::MoveTowardPoint(FieldMapCollision *mapData, Vec2 *point, s32 
     step = mSpeed * frames;
     target.mX = position->mX + FX_Mul(step, FX_SinCosTable_[(direction >> 4 << 1) + 1]);
     target.mY = position->mY + FX_Mul(step, FX_SinCosTable_[direction >> 4 << 1]);
-    isPushedOut = 0;
+    isPushedOut = FALSE;
     if ((((&gTargetBlockCollisions)))->PushCircleOut(position, mIsRiding != 0 ? 0xe000 : 0x7000, (&hit)) != 0) {
         delta.mX = hit.mX - position->mX;
         delta.mY = hit.mY - position->mY;
@@ -195,9 +195,9 @@ void CFieldPlayer::MoveTowardPoint(FieldMapCollision *mapData, Vec2 *point, s32 
             hit.mY = hitY;
         }
         target = hit;
-        isPushedOut = 1;
+        isPushedOut = TRUE;
     }
-    if (isPushedOut != 0) {
+    if (isPushedOut != FALSE) {
         delta.mX = target.mX - position->mX;
         delta.mY = target.mY - position->mY;
     } else {
@@ -205,10 +205,10 @@ void CFieldPlayer::MoveTowardPoint(FieldMapCollision *mapData, Vec2 *point, s32 
             if (mapData->SweepCircle(position, &target, mIsRiding != 0 ? 0xe000 : 0x7000, FIELD_SWEEP_MAX_LEVEL_2, &hit,
                                      &angle, NULL, 2) != 0) {
                 target = hit;
-                isBlocked = 1;
+                isBlocked = TRUE;
             }
         }
-        if (isBlocked != 0) {
+        if (isBlocked != FALSE) {
             delta.mX = target.mX - position->mX;
             delta.mY = target.mY - position->mY;
         }
@@ -269,7 +269,7 @@ void CFieldPlayer::StartKnockBack() {
     mKnockbackAnimId = 0x10;
 }
 
-s32 CFieldPlayer::IsTouchHit(s32 touchX, s32 touchY) {
+BOOL CFieldPlayer::IsTouchHit(s32 touchX, s32 touchY) {
     s32 x;
     s32 y;
     s32 rideKind;
@@ -284,14 +284,14 @@ s32 CFieldPlayer::IsTouchHit(s32 touchX, s32 touchY) {
         case 2:
         case 3:
             if (touchX >= x - 0x18000 && touchX < x + 0x18000 && touchY >= y - 0x28000 && touchY < y + 0x8000) {
-                return 1;
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         default:
             if (touchX >= x - 0xa000 && touchX < x + 0xa000 && touchY >= y - 0x20000 && touchY < y + 0x8000) {
-                return 1;
+                return TRUE;
             }
-            return 0;
+            return FALSE;
     }
 }
 
@@ -580,7 +580,7 @@ void CFieldPlayer::ApplyRideData() {
     shadow->SetAnim(1, 0);
 }
 
-s32 CFieldPlayer::IsFootStepAnim() {
+BOOL CFieldPlayer::IsFootStepAnim() {
     ActorData *data;
     s32 animMask;
     s32 fileId;

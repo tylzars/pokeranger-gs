@@ -51,14 +51,14 @@ void ObjFiles::UnloadAnimFile() {
 }
 
 s32 ObjFiles::UploadChars(s32 screen, s32 srcOffset, s32 destOffset, s32 size) {
-    s32 isLoaded;
+    BOOL isLoaded;
 
     if (mCharFile.mFileLoadState == 5) {
-        isLoaded = 1;
+        isLoaded = TRUE;
     } else {
-        isLoaded = 0;
+        isLoaded = FALSE;
     }
-    if (isLoaded != 0) {
+    if (isLoaded != FALSE) {
         if (size <= 0 || size > mCharFile.GetDataSize() - srcOffset) {
             size = mCharFile.GetDataSize() - srcOffset;
         }
@@ -70,14 +70,14 @@ s32 ObjFiles::UploadChars(s32 screen, s32 srcOffset, s32 destOffset, s32 size) {
 }
 
 s32 ObjFiles::UploadPalette(s32 screen, s32 srcOffset, s32 destOffset, s32 size) {
-    s32 isLoaded;
+    BOOL isLoaded;
 
     if (mPaletteFile.mFileLoadState == 5) {
-        isLoaded = 1;
+        isLoaded = TRUE;
     } else {
-        isLoaded = 0;
+        isLoaded = FALSE;
     }
-    if (isLoaded != 0) {
+    if (isLoaded != FALSE) {
         if (size <= 0 || size > mPaletteFile.GetDataSize() - srcOffset) {
             size = mPaletteFile.GetDataSize() - srcOffset;
         }

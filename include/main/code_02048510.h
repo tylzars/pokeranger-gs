@@ -36,10 +36,10 @@ public:
     virtual s32 ConnectToBssid(u8 *bssid);
     virtual void StartScan(s32 unused);
     virtual void Disconnect();
-    virtual s32 IsIdle();
-    virtual s32 IsEnding();
+    virtual BOOL IsIdle();
+    virtual BOOL IsEnding();
     virtual s32 func_v14();
-    virtual s32 IsSyncStalled();
+    virtual BOOL IsSyncStalled();
     virtual s32 GetConnectedMask();
     virtual void Reset();
     virtual void UpdateDataSharing();

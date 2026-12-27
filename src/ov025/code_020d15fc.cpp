@@ -63,7 +63,7 @@ void CDoubleScreenObject::SetupIcon() {
 
 void CDoubleScreenObject::Update(s32 frames) {
     CActorIcon *icon;
-    s32 isMoving;
+    BOOL isMoving;
     s32 moveKind;
 
     if (mFlags & DOUBLE_SCREEN_OBJECT_SCRIPT_RUNNING) {
@@ -71,12 +71,12 @@ void CDoubleScreenObject::Update(s32 frames) {
     }
     switch (mState) {
         case DOUBLE_SCREEN_STATE_MOVE:
-            isMoving = 0;
+            isMoving = FALSE;
             moveKind = mMover.mMoveKind;
             if (moveKind != MOVER_KIND_NONE && moveKind != 6) {
-                isMoving = 1;
+                isMoving = TRUE;
             }
-            if (isMoving == 0) {
+            if (isMoving == FALSE) {
                 mState = DOUBLE_SCREEN_STATE_IDLE;
             }
             break;

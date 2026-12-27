@@ -208,7 +208,7 @@ BOOL CRangerNetScene::HasAnyUnsentResult() {
 
 BOOL CRangerNetScene::HasUnsentResult(s32 kind) {
     struct RangerNetMissionFlags *flags;
-    s32 isSent;
+    BOOL isSent;
 
     flags = &gRangerNetMissionFlags;
     if (kind == 3) {
@@ -1864,11 +1864,11 @@ void CRangerNetScene::SetState(s32 state) {
 }
 
 s32 CRangerNetScene::UpdateKeyInput() {
-    s32 isHandled;
+    BOOL isHandled;
     s32 pressed;
     s32 buttonId;
 
-    isHandled = 1;
+    isHandled = TRUE;
     pressed = gKeyInput.GetPadKey()->mPressed;
     if ((u16) (pressed & 2) != 0) {
         OnButtonPressed(4);
@@ -1906,7 +1906,7 @@ s32 CRangerNetScene::UpdateKeyInput() {
             StartSeqArcWrapper(0xf2);
         }
     } else {
-        isHandled = 0;
+        isHandled = FALSE;
     }
     return isHandled;
 }

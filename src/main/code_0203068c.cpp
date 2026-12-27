@@ -100,7 +100,7 @@ s32 ScaleAnim::AdvanceUniform(s32 copiesX) {
 }
 
 s32 ScaleAnim::AdvanceBoth() {
-    s32 isFinished;
+    BOOL isFinished;
     s32 nextScaleX;
     s32 maxScaleX;
     s32 hitLimitX;
@@ -110,7 +110,7 @@ s32 ScaleAnim::AdvanceBoth() {
     s32 maxScaleY;
     s32 minScaleY;
 
-    isFinished = 0;
+    isFinished = FALSE;
     nextScaleX = mValues.mScaleX + mValues.mSpeed;
     mValues.mScaleX = nextScaleX;
     maxScaleX = mMaxScaleX;
@@ -147,9 +147,9 @@ s32 ScaleAnim::AdvanceBoth() {
     }
     if (hitLimitX == 1 && hitLimitY == 1) {
         if (mValues.mIsPingPong != TRUE) {
-            isFinished = 1;
+            isFinished = TRUE;
         } else {
-            isFinished = 0;
+            isFinished = FALSE;
             mValues.mAcceleration = -mValues.mAcceleration;
             mValues.mSpeed = -mValues.mSpeed;
         }
@@ -158,7 +158,7 @@ s32 ScaleAnim::AdvanceBoth() {
 }
 
 s32 ScaleAnim::AdvanceAccelerated() {
-    s32 isFinished;
+    BOOL isFinished;
     s32 nextScaleX;
     s32 maxScaleX;
     s32 hitLimitX;
@@ -173,7 +173,7 @@ s32 ScaleAnim::AdvanceAccelerated() {
     s32 maxSpeedY;
     u32 count;
 
-    isFinished = 0;
+    isFinished = FALSE;
     nextScaleX = mValues.mScaleX + mValues.mSpeed;
     mValues.mScaleX = nextScaleX;
     maxScaleX = mMaxScaleX;
@@ -222,13 +222,13 @@ s32 ScaleAnim::AdvanceAccelerated() {
     }
     if (hitLimitX == 1 && hitLimitY == 1) {
         if (mValues.mIsPingPong == TRUE) {
-            isFinished = 0;
+            isFinished = FALSE;
             mValues.mAcceleration = -mValues.mAcceleration;
             mValues.mSpeed = -mValues.mSpeed;
         } else {
             count = mValues.mCount;
             if (count >= mValues.mCountLimit) {
-                isFinished = 1;
+                isFinished = TRUE;
             } else {
                 mValues.mCount = count + 1;
             }
@@ -459,7 +459,7 @@ void AdvanceTexAnimRandomly(struct TexAnim *anim, s32 range) {
 }
 
 s32 TexAnim::Advance() {
-    s32 isFinished;
+    BOOL isFinished;
     s32 step;
     s32 nextTicks;
     s32 nextFrame;
@@ -467,14 +467,14 @@ s32 TexAnim::Advance() {
     u32 sheetX;
     s32 unwrappedX;
 
-    isFinished = 0;
+    isFinished = FALSE;
     step = 0;
     for (;;) {
         if (step == gEnvAnimStepCount) {
             break;
         }
         if (mFrameCount == 1) {
-            isFinished = 1;
+            isFinished = TRUE;
         } else {
             nextTicks = mTicks + 1;
             mTicks = nextTicks;
@@ -487,7 +487,7 @@ s32 TexAnim::Advance() {
                     if ((mFlags & TEX_ANIM_LOOP) != 0) {
                         mFrameIndex = 0;
                     } else {
-                        isFinished = 1;
+                        isFinished = TRUE;
                         mFrameIndex = lastFrame;
                     }
                 }

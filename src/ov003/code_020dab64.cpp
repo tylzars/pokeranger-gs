@@ -185,10 +185,10 @@ void CCapturePichuSupport::Update(s32 frames) {
 }
 
 void CCapturePichuSupport::Draw() {
-    s32 isHidden;
+    BOOL isHidden;
 
     isHidden = (mFlags & 0x10) != 0;
-    if (isHidden == 0) {
+    if (isHidden == FALSE) {
         CCaptureActor::Draw();
     }
     CActor *shadow = &mShadow;
@@ -216,7 +216,7 @@ void CCapturePichuSupport::StartEnter(s32 x, s32 unused) {
 
 void CCapturePichuSupport::UpdateEnter() {
     s32 step;
-    s32 isAnimAtStart;
+    BOOL isAnimAtStart;
     s32 waitLeft;
 
     if ((mFlags & 8) != 0) {
@@ -228,7 +228,7 @@ void CCapturePichuSupport::UpdateEnter() {
     switch (step) {
         case 1:
             isAnimAtStart = mAnimPlayer.mCommandPos == NULL;
-            if (isAnimAtStart != 1) {
+            if (isAnimAtStart != TRUE) {
                 return;
             }
             SetAnim(0x10, 0);
@@ -549,12 +549,12 @@ s32 CCapturePichuSupport::CheckSkillHits() {
             for (j = 0; j < effectCount; j++) {
                 CActorEffectPokemonSkill *effect =
                     j < support->mSkills[i].mEffectCount ? &support->mSkills[i].mEffects[j] : NULL;
-                s32 isLive = 0;
+                BOOL isLive = FALSE;
                 s32 effectState = effect->mEffectState;
                 if (effectState != EFFECT_STATE_NONE && effectState != EFFECT_STATE_DONE) {
-                    isLive = 1;
+                    isLive = TRUE;
                 }
-                if (isLive != 0 && effect->IsHitActive(0) != 0 && effect->mHitTimer == 0) {
+                if (isLive != FALSE && effect->IsHitActive(0) != 0 && effect->mHitTimer == 0) {
                     CaptureHitCircle hitCircle;
                     s32 y = effect->mHitY;
                     s32 x = effect->mHitX;
@@ -613,12 +613,12 @@ void CCapturePichuSupport::StopSkillEffects() {
             s32 effectCount = mSkills[i].mEffectCount;
             for (s32 j = 0; j < effectCount; j++) {
                 CActorEffectPokemonSkill *effect = j < mSkills[i].mEffectCount ? &mSkills[i].mEffects[j] : NULL;
-                s32 isLive = 0;
+                BOOL isLive = FALSE;
                 s32 effectState = effect->mEffectState;
                 if (effectState != EFFECT_STATE_NONE && effectState != EFFECT_STATE_DONE) {
-                    isLive = 1;
+                    isLive = TRUE;
                 }
-                if (isLive != 0 && effect->IsHitActive(0) != 0) {
+                if (isLive != FALSE && effect->IsHitActive(0) != 0) {
                     effect->StopEffect(0);
                 }
             }

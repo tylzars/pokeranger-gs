@@ -326,8 +326,8 @@ BOOL CCaptureCommandManage::IsHostCapturing() {
     return context->IsHostCapturing();
 }
 
-s32 CCaptureContext::IsHostCapturing() {
-    return 1;
+BOOL CCaptureContext::IsHostCapturing() {
+    return TRUE;
 }
 
 void CCaptureCommandManage::AdvanceHitSerial(s32 pokemonIndex) {

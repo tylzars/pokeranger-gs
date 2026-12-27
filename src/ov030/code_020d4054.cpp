@@ -90,8 +90,8 @@ void CSignMemoOverwriteState::Proc(CSignMemoContext *context, s32 elapsed) {
             mState = SIGN_MEMO_STEP_CAPTURE;
             break;
         case SIGN_MEMO_STEP_CAPTURE: {
-            s32 isCapturing = (mCaptureFlags & 1) != 0;
-            if (isCapturing != 0) {
+            BOOL isCapturing = (mCaptureFlags & 1) != 0;
+            if (isCapturing != FALSE) {
                 return;
             }
             GX_SetBankForSubBG(4);
@@ -159,10 +159,10 @@ BOOL CSignMemoOverwriteState::IsAcceptedSign(CSignMemoContext *context) {
 }
 
 void CSignMemoOverwriteState::Draw() {
-    s32 isPending;
+    BOOL isPending;
 
     isPending = (mCaptureFlags & 1) != 0;
-    if (isPending == 1) {
+    if (isPending == TRUE) {
         mOldLine.Draw();
     }
     CSignMemoInputState::Draw();

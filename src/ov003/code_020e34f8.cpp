@@ -74,7 +74,7 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
     struct CapturePartyAssistManage *assistManage2;
     s32 assistCount2;
     CapturePartyAssist *firstAssist2;
-    s32 isPartnerAssist;
+    BOOL isPartnerAssist;
     s32 prevState;
     s32 newState;
     CCapturePlayer *linkedPlayer;

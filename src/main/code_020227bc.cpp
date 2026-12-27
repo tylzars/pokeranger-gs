@@ -64,15 +64,15 @@ void BackupScript::Init() {
 
 void BackupScript::Release() {
     s32 loadState;
-    s32 isUnloadable;
+    BOOL isUnloadable;
 
     DeleteBackupManager();
     loadState = mScriptFile.mFileLoadState;
-    isUnloadable = 1;
+    isUnloadable = TRUE;
     if (loadState != 5 && loadState != 0) {
-        isUnloadable = 0;
+        isUnloadable = FALSE;
     }
-    if (isUnloadable == 0) {
+    if (isUnloadable == FALSE) {
         return;
     }
     mScriptFile.Unload();

@@ -925,10 +925,10 @@ s32 CCommuDataManager::GetTimeLeft() {
     return gCommuData.mPlayerStatuses[0].mKindAndTime & -0xff000001;
 }
 
-static inline s32 IsBitSetTwin(s32 mask, s32 i) {
+static inline BOOL IsBitSetTwin(s32 mask, s32 i) {
     return (mask & (1 << i)) != 0;
 }
-static inline s32 IsCaughtBit(s32 i) {
+static inline BOOL IsCaughtBit(s32 i) {
     return (gCommuData.mSharedMasks.mCaughtBits & (1 << i)) ? TRUE : FALSE;
 }
 static inline struct CommuAreaPokemon *GetAreaPokemon(s32 i) {
@@ -1216,13 +1216,13 @@ static inline s32 GetIsDisconnected() {
     return gCommuData.mIsDisconnected != 0;
 }
 
-s32 CCommuDataManager::IsDisconnected() {
-    s32 isLost;
+BOOL CCommuDataManager::IsDisconnected() {
+    BOOL isLost;
     u8 startMask;
 
-    isLost = 0;
+    isLost = FALSE;
     if (GetIsDisconnected() != 0) {
-        return 1;
+        return TRUE;
     }
     if (gCommuData.mUseWireless != 0 && IsIdle() == 0) {
         switch (WhGetErrorTwin()) {
@@ -1231,10 +1231,10 @@ s32 CCommuDataManager::IsDisconnected() {
             case 8:
             case 11:
             case 12:
-                isLost = 1;
+                isLost = TRUE;
                 break;
             case 6:
-                isLost = 1;
+                isLost = TRUE;
                 break;
             case 15:
                 break;
@@ -1243,30 +1243,30 @@ s32 CCommuDataManager::IsDisconnected() {
             case WH_SYSSTATE_CONNECT_FAIL:
             case WH_SYSSTATE_ERROR:
             case WH_SYSSTATE_FATAL:
-                isLost = 1;
+                isLost = TRUE;
                 break;
             case WH_SYSSTATE_DATASHARING:
                 if (GetAid() == 0) {
                     startMask = gCommuData.mStartMemberMask;
                     s32 mask = GetConnectedMask();
                     if (mask != startMask) {
-                        isLost = 1;
+                        isLost = TRUE;
                     }
                 }
                 break;
         }
     } else if (GetAid() != 0) {
-        isLost = 1;
+        isLost = TRUE;
     }
     return isLost;
 }
 
-s32 CCommuConnectBase::IsIdle() {
-    return 0;
+BOOL CCommuConnectBase::IsIdle() {
+    return FALSE;
 }
 
-s32 CCommuConnectBase::IsSyncStalled() {
-    return 0;
+BOOL CCommuConnectBase::IsSyncStalled() {
+    return FALSE;
 }
 
 s32 CCommuConnectBase::func_v15() {
@@ -1277,8 +1277,8 @@ s32 CCommuConnectBase::func_v14() {
     return mUnk_06;
 }
 
-s32 CCommuConnectBase::IsEnding() {
-    return 0;
+BOOL CCommuConnectBase::IsEnding() {
+    return FALSE;
 }
 
 void CCommuConnectBase::Disconnect() {}

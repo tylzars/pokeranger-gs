@@ -149,7 +149,7 @@ void CFieldTeleportState::Leave(CFieldContext *context) {
     context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, 0);
 }
 
-static inline void SetPartyAbsorbing(s32 isAbsorbing) {
+static inline void SetPartyAbsorbing(BOOL isAbsorbing) {
     if (gSaveData.GetBlock()->mShowsPartner) {
         gFieldPartyManage.SetAbsorbing(isAbsorbing, ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON);
     } else {
@@ -224,7 +224,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mPokemon->mDrawImp.ClearOutline();
             break;
         case 2:
-            SetPartyAbsorbing(1);
+            SetPartyAbsorbing(TRUE);
             gEnvEffectManage.SetupEffectTexture(0x7e, 1);
             ResetActorDataLoader(&mActorDataLoader);
             if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemon->mData->mFileId, 0x3b, 5, 0, 0, 0, 0, 0,
@@ -484,7 +484,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             mRemovesPokemon = TRUE;
-            SetPartyAbsorbing(0);
+            SetPartyAbsorbing(FALSE);
             mState = 21;
             break;
         case 21:

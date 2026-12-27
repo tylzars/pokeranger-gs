@@ -221,14 +221,14 @@ s32 StartColorFilterFadeSyscall(ColorFilterFadeSyscallArgs *args) {
     return 0;
 }
 
-s32 IsColorFilterFadingSyscall(void) {
+BOOL IsColorFilterFadingSyscall(void) {
     CSkyColorFilter *filter;
 
     filter = &gCurrentSkyContext->mColorFilter;
     if (filter != NULL) {
         return (filter->mFlags & SKY_FILTER_FADE_DONE) == 0;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 SetUnusedStringSyscall(s32 *args) {

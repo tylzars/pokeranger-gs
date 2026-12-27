@@ -908,7 +908,7 @@ s32 RequestEventActorSyscall(struct RequestEventActorSyscallArgs *args) {
     return 0;
 }
 
-s32 IsEventActorLoadedSyscall(void) {
+BOOL IsEventActorLoadedSyscall(void) {
     return gFieldAuthoringEventState.IsLoadPending() == 0;
 }
 

@@ -132,7 +132,7 @@ void CSkyCaptureAfterState::Proc(CSkyContext *context, s32 frames) {
     CSkyContext *ctx = context;
     s32 currentState;
     CPlayerGauge *gauge;
-    s32 isPitching;
+    BOOL isPitching;
 
     currentState = mState;
     switch (currentState) {
@@ -167,7 +167,7 @@ void CSkyCaptureAfterState::Proc(CSkyContext *context, s32 frames) {
         }
         case SKY_CAPTURE_AFTER_STATE_WAIT_CAMERA:
             isPitching = gSkyCameras[0].mPitchFrameCount != 0;
-            if (isPitching != 0) {
+            if (isPitching != FALSE) {
                 return;
             }
             ctx->UploadObjFiles();

@@ -201,13 +201,13 @@ static inline s32 ClearTextureSlot(struct TexturePoolBlock *block, struct Textur
     }
     return 0;
 }
-static inline s32 IsTextureBlockEmpty(struct TexturePoolBlock *block) {
+static inline BOOL IsTextureBlockEmpty(struct TexturePoolBlock *block) {
     for (s32 i = 0; i < 2; i++) {
         if (block->mUsedMask[i] != 0) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 static inline void RemoveTextureBlock(struct TexturePool *pool, struct TexturePoolBlock *block) {
     struct TexturePoolBlock *p = block->mPrev;

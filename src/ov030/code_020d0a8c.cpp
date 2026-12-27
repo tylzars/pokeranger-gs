@@ -208,8 +208,8 @@ void CSignMemoListState::Proc(CSignMemoContext *context, s32 elapsed) {
             if (input < 0) {
                 mSprites[3].mCell.SetAnimation(1, 0x1000, 0);
                 gSoundManager.StartSeqArc(0xe7);
-                s32 canEdit = (context->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
-                if (canEdit == 1) {
+                BOOL canEdit = (context->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
+                if (canEdit == TRUE) {
                     fader->StartFadeOut(0, 0x1e, 1);
                     fader->StartFadeOut(1, 0x1e, 1);
                 } else {
@@ -352,8 +352,8 @@ void CSignMemoListState::UpdateAfterVBlank() {
 }
 
 void CSignMemoListState::LoadBackgrounds() {
-    s32 canEdit;
-    s32 canEditAgain;
+    BOOL canEdit;
+    BOOL canEditAgain;
     s32 count;
     s32 tileX;
     s32 row;
@@ -368,7 +368,7 @@ void CSignMemoListState::LoadBackgrounds() {
     LoadBgFiles(&mBgFiles, 0x2595, 0x2596, 0x2597);
     UploadBgFiles(&mBgFiles);
     canEdit = ((*&gCurrentSignMemoContext)->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
-    if (canEdit == 0) {
+    if (canEdit == FALSE) {
         QueueScreenRect(0xb, 0, 0x1b, 0xa, 0x14, 0xc, 3);
     }
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4 | 0x8000;
@@ -376,7 +376,7 @@ void CSignMemoListState::LoadBackgrounds() {
     bgFiles.LoadFile(&bgFiles.mScreenFile, 0x2598, NULL);
     DC_StoreAll();
     canEditAgain = ((*&gCurrentSignMemoContext)->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
-    if (canEditAgain == 1) {
+    if (canEditAgain == TRUE) {
         count = mSignCount;
         tileX = (count & 3) * 6 + 3;
         row = count >> 2;
@@ -625,7 +625,7 @@ s32 CSignMemoListState::UpdateInput(CSignMemoContext *context) {
     s32 rectIndex;
     s32 slot;
     s32 scrollMax;
-    s32 isOnKnob;
+    BOOL isOnKnob;
     s32 fixedScrollMax;
     s32 dragStep;
     s32 dragOffset;
@@ -704,11 +704,11 @@ s32 CSignMemoListState::UpdateInput(CSignMemoContext *context) {
                     s16 knobY = mSprites[2].mMover.mPosition.mY >> 12;
                     if (touchX >= knobX && touchX < (s16) (knobX + 0x10) && touchY >= knobY &&
                         touchY < (s16) (knobY + 0x10)) {
-                        isOnKnob = 1;
+                        isOnKnob = TRUE;
                     } else {
-                        isOnKnob = 0;
+                        isOnKnob = FALSE;
                     }
-                    if (isOnKnob == 1) {
+                    if (isOnKnob == TRUE) {
                         mTouchedRectIndex = 0x63;
                     }
                 } else {
@@ -775,9 +775,9 @@ s32 CSignMemoListState::UpdateInput(CSignMemoContext *context) {
 
 void CSignMemoListState::MoveSelection(s32 kind, s32 value, s32 cursorFrames, s32 scrollFrames) {
     s32 moveKind __attribute__((aligned(4)));
-    s32 isMoving;
+    BOOL isMoving;
     s32 count;
-    s32 canEdit;
+    BOOL canEdit;
     s32 oldRow;
     s32 oldColumn;
     s32 oldScroll;
@@ -796,16 +796,16 @@ void CSignMemoListState::MoveSelection(s32 kind, s32 value, s32 cursorFrames, s3
     Vec2 cursorTarget;
 
     moveKind = mScrollMover.mMoveKind;
-    isMoving = 0;
+    isMoving = FALSE;
     if (moveKind != 0 && moveKind != 6) {
-        isMoving = 1;
+        isMoving = TRUE;
     }
-    if (isMoving == 1) {
+    if (isMoving == TRUE) {
         return;
     }
     count = mSignCount;
     canEdit = (gCurrentSignMemoContext->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
-    if (canEdit == 1) {
+    if (canEdit == TRUE) {
         count++;
     }
     oldRow = mSelectedRow;

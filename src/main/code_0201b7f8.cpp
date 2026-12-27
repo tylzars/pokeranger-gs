@@ -175,10 +175,10 @@ void ScrollList::Move(s32 direction, s32 frames, s32 movesCursor) {
     SoundManager *sound = &gSoundManager;
     s32 scrollX = mManager->GetBgScrollX(0, 0);
     s32 scrollY = mManager->GetBgScrollY(0, 0);
-    s32 isImmediate = 0;
+    BOOL isImmediate = FALSE;
 
     if (frames == 1) {
-        isImmediate = 1;
+        isImmediate = TRUE;
     }
     switch (direction) {
         case SCROLL_LIST_UP:

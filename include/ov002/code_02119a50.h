@@ -121,7 +121,7 @@ s32 IsFadingSyscall(s32 *args);
 s32 SetNextScriptFunctionSyscall(char **args);
 s32 SetNextScriptFunctionNoFadeSyscall(char **args);
 s32 StartCameraShakeSyscall(s32 *args);
-s32 IsUpperScreenLoadingSyscall(void);
+BOOL IsUpperScreenLoadingSyscall(void);
 s32 EnablePlayerFollowSyscall(void);
 s32 DisablePlayerFollowSyscall(void);
 s32 InitCaptureDataSyscall(void);
@@ -144,18 +144,18 @@ struct RequestMapJumpSyscallArgs {
 };
 
 /* script system calls */
-s32 IsActorJumpingSyscall(s32 *args);
+BOOL IsActorJumpingSyscall(s32 *args);
 s32 RemovePartyNpcSyscall(s32 *args);
 s32 HideActorShadowSyscall(s32 *args);
 s32 MoveActorOutOfViewSyscall(s32 *args);
 s32 StartPokemonStreamSyscall(s32 *args);
 s32 MoveCameraSyscall(struct TimedPositionSyscallArgs *args);
-s32 IsCameraMovingSyscall(void);
+BOOL IsCameraMovingSyscall(void);
 s32 StopCameraFollowSyscall(void);
 s32 MoveCameraBySpeedSyscall(struct SpeedPositionSyscallArgs *args);
-s32 IsCameraRotatingSyscall(void);
+BOOL IsCameraRotatingSyscall(void);
 s32 RequestMapJumpSyscall(struct RequestMapJumpSyscallArgs *args);
-s32 HasNextScriptFunctionSyscall(void);
+BOOL HasNextScriptFunctionSyscall(void);
 s32 CountWildPokemonSyscall(void);
 s32 StopCameraShakeSyscall(void);
 s32 StartFieldFadeOutSyscall(s32 *args);

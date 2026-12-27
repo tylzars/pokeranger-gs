@@ -498,7 +498,7 @@ void CFieldActor::StartAlphaFade(s32 alpha, s32 frames) {
     mAlpha = alpha;
 }
 
-s32 CFieldActor::IsFootStepAnim() {
+BOOL CFieldActor::IsFootStepAnim() {
     return mAnimId == 2;
 }
 

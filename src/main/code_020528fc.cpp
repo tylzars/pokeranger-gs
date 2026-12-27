@@ -1630,7 +1630,7 @@ void CPokemonSkill::LaunchOrbitEffect(s32 startRadius, s32 radiusLimit, s32 radi
 }
 
 inline void CPokemonSkill::SetWaveMotion(s32 speed, s32 amplitude, s32 amplitudePerCall, u16 angle,
-                                         u16 waveAnglePerCall, s32 isRotatedToMotion) {
+                                         u16 waveAnglePerCall, BOOL isRotatedToMotion) {
     mMotionKind = EFFECT_MOTION_WAVE;
     mUnk_24 = speed;
     mUnk_28 = amplitude;
@@ -1828,7 +1828,7 @@ CActorEffectPokemonSkill *FindHitSkillEffect(CPokemonSkill *skill, struct Circle
     CActorEffectPokemonSkill *effect;
     BOOL isLive;
     s32 state;
-    s32 canHit;
+    BOOL canHit;
     s32 motionKind;
     s32 distanceX;
     s32 distanceY;
@@ -1847,7 +1847,7 @@ CActorEffectPokemonSkill *FindHitSkillEffect(CPokemonSkill *skill, struct Circle
             }
             if (isLive != FALSE) {
                 canHit = effect->IsHitActive(0);
-                if (canHit != 0) {
+                if (canHit != FALSE) {
                     motionKind = effect->mMotionKind;
                     if (motionKind != EFFECT_MOTION_RAY) {
                         hitCircle = *(struct SkillHitCircle *) &effect->mHitX;

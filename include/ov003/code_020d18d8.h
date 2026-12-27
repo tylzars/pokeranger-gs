@@ -93,7 +93,7 @@ struct CapturePokemonSkillManage {
 };
 
 struct CapturePlayerManage {
-    s32 IsPointInDelta(struct Vec2 *point);
+    BOOL IsPointInDelta(struct Vec2 *point);
     CapturePlayerManage();
     ~CapturePlayerManage();
     BOOL IsChargeAllowed();

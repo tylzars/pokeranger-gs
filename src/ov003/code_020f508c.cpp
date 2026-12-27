@@ -107,7 +107,7 @@ void CCapturePokemon::StoreRandomMoveCommand(s32 frames) {
     struct CapturePokemonParam *param;
     s32 speed;
     s32 target;
-    s32 isSlowed;
+    BOOL isSlowed;
     s32 moveSpeed;
     s32 goalY;
     Vec2 goal;
@@ -151,7 +151,7 @@ void CCapturePokemon::StoreRandomMoveAtSpeedCommand(s32 speed, s32 frames) {
     class CCaptureCommandManage *commandManage;
     s32 moveFrames;
     s32 unused5;
-    s32 isSlowed;
+    BOOL isSlowed;
     s32 moveSpeed;
     Vec2 *goalPtr;
     s32 goalY;
@@ -348,7 +348,7 @@ void CCapturePokemon::StoreRandomHeightMoveAtSpeedCommand(s32 speed, s32 frames,
     class CCaptureCommandManage *commandManage;
     s32 moveFrames;
     s32 unused5;
-    s32 isSlowed;
+    BOOL isSlowed;
     s32 moveSpeed;
     Vec2 *goalPtr;
     s32 goalY;
@@ -991,27 +991,27 @@ void CCapturePokemon::StartSpecialAction(u8 specialKind) {
 }
 
 void CCapturePokemon::UpdateSpecialAction(s32 frames) {
-    s32 isEndDone;
-    s32 isFirstStartDone;
-    s32 isFirstNextDone;
+    BOOL isEndDone;
+    BOOL isFirstStartDone;
+    BOOL isFirstNextDone;
     s32 kind;
     CPokemonSkill *skill;
-    s32 isSecondDone;
-    s32 isThirdStartDone;
-    s32 isThirdNextDone;
+    BOOL isSecondDone;
+    BOOL isThirdStartDone;
+    BOOL isThirdNextDone;
 
     switch (mActionArg & 0xff) {
         case 0:
             if (mActionTimer != 0) {
                 return;
             }
-            isEndDone = 1;
+            isEndDone = TRUE;
             mActionTimer = isEndDone;
             if (mAnimPlayer.mLooped == FALSE) {
                 if (mAnimPlayer.mCommandPos != NULL) {
-                    isEndDone = 0;
+                    isEndDone = FALSE;
                 }
-                if (isEndDone == 0) {
+                if (isEndDone == FALSE) {
                     return;
                 }
             }
@@ -1025,13 +1025,13 @@ void CCapturePokemon::UpdateSpecialAction(s32 frames) {
                 default:
                     return;
                 case 0:
-                    isFirstStartDone = 1;
+                    isFirstStartDone = TRUE;
                     mActionTimer = isFirstStartDone;
                     if (mAnimPlayer.mLooped == FALSE) {
                         if (mAnimPlayer.mCommandPos != NULL) {
-                            isFirstStartDone = 0;
+                            isFirstStartDone = FALSE;
                         }
-                        if (isFirstStartDone == 0) {
+                        if (isFirstStartDone == FALSE) {
                             return;
                         }
                     }
@@ -1039,13 +1039,13 @@ void CCapturePokemon::UpdateSpecialAction(s32 frames) {
                     mActionStep = 1;
                     return;
                 case 1:
-                    isFirstNextDone = 1;
+                    isFirstNextDone = TRUE;
                     mActionTimer = isFirstNextDone;
                     if (mAnimPlayer.mLooped == FALSE) {
                         if (mAnimPlayer.mCommandPos != NULL) {
-                            isFirstNextDone = 0;
+                            isFirstNextDone = FALSE;
                         }
-                        if (isFirstNextDone == 0) {
+                        if (isFirstNextDone == FALSE) {
                             return;
                         }
                     }
@@ -1074,13 +1074,13 @@ void CCapturePokemon::UpdateSpecialAction(s32 frames) {
                 default:
                     return;
             }
-            isSecondDone = 1;
+            isSecondDone = TRUE;
             mActionTimer = isSecondDone;
             if (mAnimPlayer.mLooped == FALSE) {
                 if (mAnimPlayer.mCommandPos != NULL) {
-                    isSecondDone = 0;
+                    isSecondDone = FALSE;
                 }
-                if (isSecondDone == 0) {
+                if (isSecondDone == FALSE) {
                     return;
                 }
             }
@@ -1098,13 +1098,13 @@ void CCapturePokemon::UpdateSpecialAction(s32 frames) {
                 default:
                     return;
                 case 0:
-                    isThirdStartDone = 1;
+                    isThirdStartDone = TRUE;
                     mActionTimer = isThirdStartDone;
                     if (mAnimPlayer.mLooped == FALSE) {
                         if (mAnimPlayer.mCommandPos != NULL) {
-                            isThirdStartDone = 0;
+                            isThirdStartDone = FALSE;
                         }
-                        if (isThirdStartDone == 0) {
+                        if (isThirdStartDone == FALSE) {
                             return;
                         }
                     }
@@ -1112,13 +1112,13 @@ void CCapturePokemon::UpdateSpecialAction(s32 frames) {
                     mActionStep = 1;
                     return;
                 case 1:
-                    isThirdNextDone = 1;
+                    isThirdNextDone = TRUE;
                     mActionTimer = isThirdNextDone;
                     if (mAnimPlayer.mLooped == FALSE) {
                         if (mAnimPlayer.mCommandPos != NULL) {
-                            isThirdNextDone = 0;
+                            isThirdNextDone = FALSE;
                         }
-                        if (isThirdNextDone == 0) {
+                        if (isThirdNextDone == FALSE) {
                             return;
                         }
                     }

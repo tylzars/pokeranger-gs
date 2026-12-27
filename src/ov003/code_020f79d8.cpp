@@ -90,7 +90,7 @@ void CCapturePokemonScriptManage::Init() {
 
 CapturePokemonScriptSlot::CapturePokemonScriptSlot() {}
 
-static inline s32 IsScriptLoadIdle_inline(CapturePokemonScriptSlot *slot) {
+static inline BOOL IsScriptLoadIdle_inline(CapturePokemonScriptSlot *slot) {
     return slot->mScriptData.mFileLoadState == 5 || slot->mScriptData.mFileLoadState == 0;
 }
 

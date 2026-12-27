@@ -451,7 +451,7 @@ void CMenu::StartLoad(s32 fileId) {
 }
 
 BOOL CMenu::AdvanceLoad() {
-    s32 isLoaded;
+    BOOL isLoaded;
     struct MenuChunk *header;
     s32 magic;
     s32 firstTag;
@@ -470,7 +470,7 @@ BOOL CMenu::AdvanceLoad() {
     switch (mLoadState) {
         case MENU_FILE_WAIT:
             isLoaded = mFile.mFileLoadState == 5;
-            if (isLoaded != 0) {
+            if (isLoaded != FALSE) {
                 header = (struct MenuChunk *) mFile.mData;
                 mChunk = header;
                 magic = header->mTag;

@@ -384,13 +384,13 @@ void PaletteFiles::LoadPaletteFile(s32 index, s32 fileId) {
 void PaletteFiles::UploadRowByFileId(BOOL isObj, s32 screen, s32 row, s32 fileId) {
     s32 index;
     CNCLRFile *file;
-    s32 isLoaded;
+    BOOL isLoaded;
 
     index = 0;
     file = mFiles;
     do {
         isLoaded = file->mFileLoadState == 5;
-        if (isLoaded != 0 && fileId == file->mFileId) {
+        if (isLoaded != FALSE && fileId == file->mFileId) {
             UploadFileRow(index, isObj, screen, row);
             return;
         }
@@ -405,12 +405,12 @@ BOOL PaletteFiles::IsReady() {
 
 void PaletteFiles::UploadFileRow(s32 index, BOOL isObj, s32 screen, s32 row) {
     CNCLRFile *file;
-    s32 isLoaded;
+    BOOL isLoaded;
     NNSG2dPaletteData *palette;
 
     file = &mFiles[index];
     isLoaded = file->mFileLoadState == 5;
-    if (isLoaded == 0) {
+    if (isLoaded == FALSE) {
         return;
     }
     palette = file->mPaletteData;

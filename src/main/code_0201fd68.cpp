@@ -460,7 +460,7 @@ s32 SignRecognizer::GetStatus() {
 void SignRecognizer::AddPointsToLine(StrokePointList *points, s32 offsetX, s32 offsetY) {
     s32 i;
     s32 pointX;
-    s32 isSeparator;
+    BOOL isSeparator;
 
     StrokePoint *point = points->mPoints;
     i = 0;
@@ -470,7 +470,7 @@ void SignRecognizer::AddPointsToLine(StrokePointList *points, s32 offsetX, s32 o
     do {
         pointX = point->mX;
         isSeparator = pointX == -1;
-        if (isSeparator == 0) {
+        if (isSeparator == FALSE) {
             gFieldCaptureLine.ExtendTo(offsetX + pointX << 0xc, offsetY + point->mY << 0xc);
         }
         i++;

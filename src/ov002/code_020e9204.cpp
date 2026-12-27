@@ -229,10 +229,10 @@ void CFieldCompanionState::FollowPokemonAhead(CFieldPokemon *pokemon, s32 frameS
 }
 
 void CFieldCompanionState::SetFollowAnim(CFieldPokemon *pokemon, s32 animKind) {
-    s32 isAnimLocked;
+    BOOL isAnimLocked;
 
     isAnimLocked = (pokemon->mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
-    if (isAnimLocked != 0) {
+    if (isAnimLocked != FALSE) {
         return;
     }
     pokemon->SetAnim(animKind, 0);

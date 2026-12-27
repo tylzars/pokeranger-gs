@@ -390,7 +390,7 @@ s32 CMultiPlayPartnerInfo::GetCurrentThirdValue() {
 
 void CMultiPlayPartnerInfo::DrawLevelGauge(s32 row, s32 level, s32 pendingLevel) {
     s32 firstButtonId;
-    s32 isPending;
+    BOOL isPending;
 
     mMenuManager->QueueScreenCopy(1, (row + 1) * 6);
     if (level > 0) {

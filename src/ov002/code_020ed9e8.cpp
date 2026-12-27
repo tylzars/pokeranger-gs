@@ -172,15 +172,15 @@ void CFieldTargetObject::InitAreaCollision(s32 offsetX, s32 offsetY, s32 width, 
     gTargetBlockCollisions.AddShape(&mBlockShape);
 }
 
-s32 CFieldTargetObject::IsOnState(s32 state) {
+BOOL CFieldTargetObject::IsOnState(s32 state) {
     return state == 2 || state == 4;
 }
 
-s32 CFieldTargetObject::IsOn() {
+BOOL CFieldTargetObject::IsOn() {
     return IsOnState(mState);
 }
 
-s32 CFieldTargetObject::HasTurnedOn() {
+BOOL CFieldTargetObject::HasTurnedOn() {
     return (u32) (mState - 1) <= 3;
 }
 
@@ -319,7 +319,7 @@ s32 CFieldTargetObject::SetState(s32 state, s32 seqArcIndex) {
     return 0;
 }
 
-s32 CFieldTargetObject::IsTouchHit(s32 x, s32 y) {
+BOOL CFieldTargetObject::IsTouchHit(s32 x, s32 y) {
     BOOL isInside = FALSE;
     BOOL isBelowTop = FALSE;
     BOOL isInsideX = FALSE;

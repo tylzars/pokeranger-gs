@@ -541,7 +541,7 @@ void WhStartScanCallback(WirelessMessage *message) {
     s32 stateCode;
     s32 (*printPictochat)(...);
     void (*pictochatCallback)(WMBssDesc *);
-    s32 isGameInfoValid;
+    BOOL isGameInfoValid;
     s32 (*printFound)(...);
     void (*foundCallback)(WMBssDesc *);
     s32 (*printNotMine)(...);
@@ -702,7 +702,7 @@ void WhSetChildWepKeyCallback(WirelessMessage *message) {
 BOOL WhStartChild(void) {
     s32 sysState;
     s32 (*printFunc)(...);
-    s32 isUsingKey;
+    BOOL isUsingKey;
     s32 result;
 
     sysState = gWhSysState;

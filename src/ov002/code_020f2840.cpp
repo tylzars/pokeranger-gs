@@ -47,10 +47,10 @@ void CFieldTargetObjectFlyingPlate::UpdateLocally(CFieldContext *context, CCommu
 
 void CFieldTargetObjectFlyingPlate::UpdateState(CFieldContext *context) {
     s32 state;
-    s32 isAnimDone;
+    BOOL isAnimDone;
     CFieldPlayer *player;
     Vec2 *playerPosition;
-    s32 isEndAnimDone;
+    BOOL isEndAnimDone;
 
     state = mState;
     switch (state) {
@@ -62,7 +62,7 @@ void CFieldTargetObjectFlyingPlate::UpdateState(CFieldContext *context) {
             break;
         case 1:
             isAnimDone = !mAnimPlayer.mCommandPos;
-            if (isAnimDone == 0) {
+            if (isAnimDone == FALSE) {
                 return;
             }
             player = context->GetPlayer(-1);
@@ -79,7 +79,7 @@ void CFieldTargetObjectFlyingPlate::UpdateState(CFieldContext *context) {
             break;
         case 3:
             isEndAnimDone = !mAnimPlayer.mCommandPos;
-            if (isEndAnimDone == 0) {
+            if (isEndAnimDone == FALSE) {
                 return;
             }
             SetState(4, -1);

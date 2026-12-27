@@ -204,18 +204,18 @@ void CSignMemoInputState::Leave(CSignMemoContext *context) {
 
 void CSignMemoInputState::Draw() {
     s32 flags __attribute__((aligned(4)));
-    s32 isPending;
-    s32 isStarted;
+    BOOL isPending;
+    BOOL isStarted;
     s32 oldFlags;
     s32 newFlags;
     CActorManage *actors;
 
     flags = mCaptureFlags;
     isPending = (flags & 1) != 0;
-    if (isPending == 1) {
+    if (isPending == TRUE) {
         isStarted = (flags & 2) != 0;
         oldFlags = mCaptureFlags;
-        newFlags = isStarted == 1 ? oldFlags & ~3 : oldFlags | 2;
+        newFlags = isStarted == TRUE ? oldFlags & ~3 : oldFlags | 2;
         mCaptureFlags = newFlags;
         reg_GX_DISPCAPCNT = 0x80300010 | (mCaptureBank << 0x10);
         mLine.Draw();
@@ -284,7 +284,7 @@ s32 CSignMemoInputState::UpdateBackButton() {
     CTouchPanel *touch;
     CPadKey *padKey;
     s32 touchY;
-    s32 isOnBack;
+    BOOL isOnBack;
 
     result = 0;
     backActor = mActorManage.GetActor(1);
@@ -294,11 +294,11 @@ s32 CSignMemoInputState::UpdateBackButton() {
         if (touch->mPressed != 0) {
             touchY = (s16) touch->mY;
             if ((s16) touch->mX >= 0xe6 && (s16) touch->mX < 0xfe && touchY >= 2 && touchY < 0x1a) {
-                isOnBack = 1;
+                isOnBack = TRUE;
             } else {
-                isOnBack = 0;
+                isOnBack = FALSE;
             }
-            if (isOnBack == 1) {
+            if (isOnBack == TRUE) {
                 backActor->SetAnim(2, 0);
                 result = -1;
             }

@@ -252,25 +252,25 @@ static inline BOOL IsTapped_inline(s32 px, s32 py, s32 x, s32 y, s32 w, s32 h) {
 }
 
 BOOL CCapturePichuSupportBigIcon::IsTapped(Vec2 *center) {
-    s32 isChoosing;
+    BOOL isChoosing;
     CTouchPanel *panel;
     s32 touchX;
     s32 touchY;
     s32 unused7;
-    s32 isInside;
+    BOOL isInside;
 
     if (GetPlayerManage()->mPlayers[0]->mAssistState == CAPTURE_ASSIST_CHOOSING) {
-        isChoosing = 1;
+        isChoosing = TRUE;
     } else {
-        isChoosing = 0;
+        isChoosing = FALSE;
     }
-    if (isChoosing == 0) {
+    if (isChoosing == FALSE) {
         panel = gTouchInput.GetTouchPanel();
         if (panel->mPressed != 0) {
             touchY = panel->mY << 0xc;
             touchX = panel->mX << 0xc;
             isInside = IsTapped_inline(touchX, touchY, center->mX - 0x8000, center->mY - 0x10000, 0x20000, 0x30000);
-            if (isInside == 1) {
+            if (isInside == TRUE) {
                 return TRUE;
             }
         }

@@ -269,7 +269,7 @@ void CMultiPlayQuestSelectMemberScene::SetView(s32 viewKind) {
     }
 }
 
-static inline s32 HasNoHosts(s32 hostCount) {
+static inline BOOL HasNoHosts(s32 hostCount) {
     return hostCount <= 0;
 }
 

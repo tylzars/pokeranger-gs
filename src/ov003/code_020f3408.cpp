@@ -294,7 +294,7 @@ CCapturePokemon *CCapturePokemonManage::AddPokemonActor(s32 index, s32 count, Ca
 BOOL CCapturePokemonManage::AllPokemonHavePoints() {
     s32 result;
     CCapturePokemon *pokemon;
-    s32 hasPoints;
+    BOOL hasPoints;
     ActorIterator iterator;
 
     iterator.Init(this);
@@ -303,7 +303,7 @@ BOOL CCapturePokemonManage::AllPokemonHavePoints() {
     if (pokemon) {
         do {
             hasPoints = pokemon->mPoints != 0;
-            if (hasPoints == 0) {
+            if (hasPoints == FALSE) {
                 return FALSE;
             }
             result = TRUE;
@@ -315,7 +315,7 @@ BOOL CCapturePokemonManage::AllPokemonHavePoints() {
 
 BOOL CCapturePokemonManage::HasPokemonLeft() {
     CCapturePokemon *pokemon;
-    s32 hasPoints;
+    BOOL hasPoints;
     s32 status;
     ActorIterator iterator;
 
@@ -324,7 +324,7 @@ BOOL CCapturePokemonManage::HasPokemonLeft() {
     if (pokemon) {
         do {
             hasPoints = pokemon->mPoints != 0;
-            if (hasPoints != 0) {
+            if (hasPoints != FALSE) {
                 status = pokemon->mCaptureStatus;
                 if (status != 3) {
                     return TRUE;
@@ -358,7 +358,7 @@ BOOL CCapturePokemonManage::IsAnyGuarding() {
 s32 CCapturePokemonManage::CountPokemonLeft() {
     s32 count;
     CCapturePokemon *pokemon;
-    s32 hasPoints;
+    BOOL hasPoints;
     ActorIterator iterator;
 
     iterator.Init(this);
@@ -367,8 +367,8 @@ s32 CCapturePokemonManage::CountPokemonLeft() {
     if (pokemon) {
         do {
             hasPoints = pokemon->mPoints != 0;
-            if (hasPoints != 0) {
-                if (hasPoints != 0 && pokemon->mCaptureStatus != 3) {
+            if (hasPoints != FALSE) {
+                if (hasPoints != FALSE && pokemon->mCaptureStatus != 3) {
                     count++;
                 }
             }

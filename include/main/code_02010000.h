@@ -150,7 +150,7 @@ public:
     virtual Vec2 *GetPosition();
     virtual void StartMoveBySpeed(Vec2 *goal, s32 speed);
     virtual s32 IsMoving();
-    virtual s32 IsMoveDone();
+    virtual BOOL IsMoveDone();
     virtual void SetSolidColor(s32 color);
     virtual void ClearSolidColor();
     virtual void SetColor(s32 color);

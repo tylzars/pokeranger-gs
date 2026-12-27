@@ -13,7 +13,7 @@ void CFieldWildPokemon::FleeToRunawaySpot(s32 areaIndex, BOOL playsStream) {
     CMapPlacementDataLayerRunawayPoint *runaway;
     s32 spot;
     s32 goalY;
-    s32 isAnimLocked;
+    BOOL isAnimLocked;
     struct Vec2 goal;
     s16 spotX;
     s16 spotY;
@@ -33,7 +33,7 @@ void CFieldWildPokemon::FleeToRunawaySpot(s32 areaIndex, BOOL playsStream) {
     goal.mY = goalY;
     SetFacingMode(1, NULL);
     isAnimLocked = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
-    if (isAnimLocked == 0) {
+    if (isAnimLocked == FALSE) {
         SetAnim(2, 0);
     }
     StartMoveToPointAtSpeed(&goal, mPokeParam->mFleeSpeed);

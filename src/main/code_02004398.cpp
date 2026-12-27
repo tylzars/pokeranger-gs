@@ -249,20 +249,20 @@ s32 BackupManager::UpdateSave(s32 erase) {
                 break;
             }
             if (mCurrentBackup->mResultCode == 0) {
-                s32 needsNewHeader = 0;
+                BOOL needsNewHeader = FALSE;
                 if (IsMagicValid() != 0) {
                     if (IsChecksumValid(this, mMagic, 0x18, mHeaderChecksum) == 0) {
-                        needsNewHeader = 1;
+                        needsNewHeader = TRUE;
                     } else {
                         mCopyOffsets[0] = mHeaderOffset + ((GetBackupPageSize() + 0x1b) & ~(GetBackupPageSize() - 1));
                     }
-                    if (erase == 0 && needsNewHeader == 0) {
+                    if (erase == 0 && needsNewHeader == FALSE) {
                         mCopyIndex = (mCopyIndex + 1) % GetCopyCount(this, mTableIndex);
                     }
                 } else {
-                    needsNewHeader = 1;
+                    needsNewHeader = TRUE;
                 }
-                if (needsNewHeader != 0) {
+                if (needsNewHeader != FALSE) {
                     MI_CpuFill8(mMagic, 0, 0x1c);
                     for (s32 i = 0; i < 8; i++) {
                         mMagic[i] = gBackupMagic[i];
@@ -276,7 +276,7 @@ s32 BackupManager::UpdateSave(s32 erase) {
                     mUnk_52 = 0;
                     mUnk_56 = 0;
                 }
-                if (needsNewHeader == 0) {
+                if (needsNewHeader == FALSE) {
                     u32 totalSize = gBackupTotalSize;
                     if (mDataSize + GetCopyOffset(mCopyIndex) > totalSize) {
                         mState = BACKUP_STATE_SAVE_FAILED;
