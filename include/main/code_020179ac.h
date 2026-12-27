@@ -51,8 +51,8 @@ struct ScrollList {
     void SetScrollAndRow(s32 scroll, s32 row);
     s32 GetScroll();
     s32 GetRow();
-    void Init(class MenuManager *manager, s32 visibleRowCount, s32 itemCount, s32 maxDragRows, s32 a5, s32 a6,
-              s32 width, s32 height, s32 upButtonId, s32 downButtonId, s32 barButtonId, s32 cursorId, s32 listBg);
+    void Init(class MenuManager *manager, s32 visibleRowCount, s32 itemCount, s32 maxDragRows, s32 x, s32 y, s32 width,
+              s32 height, s32 upButtonId, s32 downButtonId, s32 barButtonId, s32 cursorId, s32 listBg);
 
     /* 00 */ class MenuManager *mManager;
     /* 04 */ s32 mScroll;
@@ -246,7 +246,7 @@ public:
     void DrawView(s32 viewKind);
     void SetViewTabs(s32 viewKind);
     void MoveKindCursor(s32 rectIndex);
-    s32 DrawLevelMark(u16 a1, u16 a2, BOOL hasFirst, BOOL hasSecond, BOOL hasThird);
+    s32 DrawLevelMark(u16 x, u16 y, BOOL hasFirst, BOOL hasSecond, BOOL hasThird);
 
     /* 23c8 */ struct ScreenCopy mScreenCopy;
     /* 23dc */ s32 mSelectedIndex;

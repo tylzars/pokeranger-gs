@@ -260,7 +260,7 @@ struct SkyBackground {
     void UpdateAfterVBlank();
     s32 FindScreenSize(const struct SkyBackgroundScreenSize *table, s32 width, s32 height);
     void UpdateScroll();
-    void StartScroll(s32 a1, s32 frameCount);
+    void StartScroll(s32 x, s32 frameCount);
 
     /* 00 */ struct SkyCamera *mCamera;
     /* 04 */ struct BgFiles mBgFiles;

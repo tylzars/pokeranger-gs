@@ -6,8 +6,8 @@
 #include "code_022a74dc.h"
 #include "tcp_ip_stack.h"
 
-void send_client_key_exchange(CPSSoc *a0);
-void SendOfferRecord(CPSSoc *a0);
+void send_client_key_exchange(CPSSoc *connection);
+void SendOfferRecord(CPSSoc *connection);
 
 s32 RunSetupBySendingOfferRecord(CPSSoc *connection) {
     HttpsState *httpsState;

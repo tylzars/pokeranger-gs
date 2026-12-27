@@ -130,7 +130,7 @@ public:
     void DrawPartyMenu();
     void RecoverGauge(s32 amount, BOOL isInstant, s32 effectArg);
     void SetGaugeValueAndShow(s32 value);
-    void StartLine(s32 a1, s32 a2);
+    void StartLine(s32 x, s32 y);
     void StopPichuSupport();
     void ResumePichuSupport();
     s32 UpdateSkyPokeAssist(s32 frames);

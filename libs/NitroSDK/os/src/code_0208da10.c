@@ -8,7 +8,7 @@
 #include "code_02076f40.h"
 
 void ExitTail(s32 status);
-s32 raise(s32 a0);
+s32 raise(s32 signalNumber);
 s32 _Z9ExitBySwii();
 
 void (*volatile gExitFunctions[64])(void);

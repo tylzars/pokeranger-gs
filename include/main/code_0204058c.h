@@ -63,8 +63,8 @@ public:
 class CFieldUpperMap {
 public:
     void CopyTileRect(s32 tileX, s32 tileY, s32 columns, s32 rows);
-    void GetTileRect(s32 *a1, s32 *a2, s32 *columns, s32 *rows);
-    void SetScroll(s32 a1, s32 a2);
+    void GetTileRect(s32 *x, s32 *y, s32 *columns, s32 *rows);
+    void SetScroll(s32 x, s32 y);
     void SetupView(s32 viewWidth, s32 viewHeight);
     void *GetVramScreenMap();
     CFieldUpperMap();

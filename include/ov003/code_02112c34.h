@@ -25,7 +25,7 @@ public:
     BOOL AreFilesLoaded();
     void LoadObjFileSet(s32 index, s32 firstFileId);
     void ClearMapRectsBySaveValues();
-    void ClearMapRect(s32 a1, s32 a2, s32 width, s32 height);
+    void ClearMapRect(s32 x, s32 y, s32 width, s32 height);
     void UploadScreenFiles();
     virtual ~CSkyUpperFreeFlight();
     virtual void OnLoaded();

@@ -12,11 +12,11 @@ class CCommuFieldPlayerGauge : public CPlayerGauge, public IFieldTouchInputListe
 public:
     CCommuFieldPlayerGauge();
     virtual void UpdateGauge(s32 frameStep);
-    virtual BOOL IsTouchHit(s32 a1, s32 a2);
-    virtual s32 OnTouchPressed(CFieldContext *context, s32 a2, s32 a3);
-    virtual s32 OnTouchReleased(CFieldContext *context, s32 a2, s32 a3);
-    virtual void OnTouchExited(CFieldContext *context, s32 a2, s32 a3);
-    virtual s32 OnTouchHeld(CFieldContext *context, s32 a2, s32 a3);
+    virtual BOOL IsTouchHit(s32 x, s32 y);
+    virtual s32 OnTouchPressed(CFieldContext *context, s32 x, s32 y);
+    virtual s32 OnTouchReleased(CFieldContext *context, s32 x, s32 y);
+    virtual void OnTouchExited(CFieldContext *context, s32 x, s32 y);
+    virtual s32 OnTouchHeld(CFieldContext *context, s32 x, s32 y);
     virtual u16 GetWantedKeys(u16 keys);
     virtual u16 OnKeyPressed(CFieldContext *context, u16 keys);
     virtual u16 OnKeyHeld(CFieldContext *context, u16 keys);

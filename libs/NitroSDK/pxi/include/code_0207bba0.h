@@ -9,7 +9,7 @@ extern "C" {
 
 extern FSResult (*const fsi_default_command[9])(FSFile *);
 
-FSResult FSi_TranslateCommand(FSFile *a0, FSCommandType a1);
+FSResult FSi_TranslateCommand(FSFile *file, FSCommandType command);
 
 #ifdef __cplusplus
 }

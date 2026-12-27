@@ -15,9 +15,9 @@ struct WaterBackground;
 
 class CWaterState {
 public:
-    virtual void Enter(CWaterContext *a1) = 0;
+    virtual void Enter(CWaterContext *context) = 0;
     virtual void Proc(CWaterContext *context, s32 frames) = 0;
-    virtual void UpdateAfterContext(CWaterContext *a1, s32 a2) {}
+    virtual void UpdateAfterContext(CWaterContext *a1, s32 frames) {}
     virtual void Draw() = 0;
     virtual void Leave(CWaterContext *context) = 0;
 };

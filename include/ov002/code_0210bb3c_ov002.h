@@ -128,7 +128,7 @@ public:
     void UpdateFromCommuStates(s32 elapsedFrames, class CCommuDataManager *commuData);
     void ReadPokemonRecord(CCommuDataManager *commuData, CFieldWildPokemon *pokemon, s32 recordIndex);
     virtual ~CCommuPokemonManage() {}
-    virtual void UpdateActors(s32 a1) {}
+    virtual void UpdateActors(s32 frames) {}
     virtual CActor *CreateActor();
     virtual void UpdateCommu(s32 elapsedFrames, CCommuDataManager *commuData);
     void WritePokemonRecord(CCommuDataManager *commuData, CCommuPokemon *pokemon, s32 recordIndex);

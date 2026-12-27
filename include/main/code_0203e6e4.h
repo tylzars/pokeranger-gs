@@ -256,7 +256,7 @@ public:
     void CollectListedEntries();
     void LoadPagePicture();
     void AddPictureLabels();
-    void AddPictureLabel(s32 a1, s32 a2, s32 text, s32 color, BOOL hasBox);
+    void AddPictureLabel(s32 x, s32 y, s32 text, s32 color, BOOL hasBox);
 
     /* 23c8 */ s32 mState;
     /* 23cc */ s32 mListKind;
@@ -341,7 +341,7 @@ public:
 class CMultiPlayLevelUpScene : public CMultiPlayMenuScene {
 public:
     CMultiPlayLevelUpScene();
-    void ShowLevels(s32 a1, s32 a2, s32 a3, s32 a4);
+    void ShowLevels(s32 pokemonId, s32 firstLevel, s32 secondLevel, s32 thirdLevel);
     void PrintHeadings();
     BOOL UpdateKeyInput();
     BOOL OnButtonPressed(s32 buttonId);
@@ -1194,7 +1194,7 @@ public:
     void ShowListKind(s32 listKind);
     void LoadPicture(s32 fileId);
     void DrawCaptions();
-    void AddCaption(s32 a1, s32 a2, const char *text, s32 color, BOOL hasFrame);
+    void AddCaption(s32 x, s32 y, const char *text, s32 color, BOOL hasFrame);
     void DrawRowName(s32 row, s32 listIndex);
     void DrawRowFrame(s32 row, s32 listIndex);
     void UpdateRowSelect();

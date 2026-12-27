@@ -82,7 +82,7 @@ public:
     void DrawParticles(s32 first, s32 end);
     void DrawTrails();
     void AdvanceParticlesAndTrails();
-    s32 AddTrail(s32 particleIndex, s32 a2, s32 a3);
+    s32 AddTrail(s32 particleIndex, s32 x, s32 y);
 
     /* 0cc */ struct EnvEffectQuad mQuad;
     /* 0e8 */ u8 pad_e8[0x4];

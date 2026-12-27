@@ -116,9 +116,9 @@ struct CPlayerGauge {
 
     virtual void UpdateGauge(s32 frames);
     void RequestFiles();
-    void SetPosition(s32 a1, s32 a2);
+    void SetPosition(s32 x, s32 y);
     BOOL IsButtonEnabled(s32 button);
-    s32 CheckEnabledButtonTouchAt(s32 a1, s32 a2, s32 press);
+    s32 CheckEnabledButtonTouchAt(s32 x, s32 y, s32 press);
     void PressButton(s32 button);
     void SetSmall(BOOL isSmall);
     void RequestKind0Files();

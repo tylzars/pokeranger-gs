@@ -29,7 +29,7 @@ public:
 
 class CEnvEffectSpot : public CEnvEffectBase {
 public:
-    void SetRectAndCenterPivot(s32 a1, s32 a2, s32 width, s32 height);
+    void SetRectAndCenterPivot(s32 x, s32 y, s32 width, s32 height);
     CEnvEffectSpot();
     virtual ~CEnvEffectSpot();
     virtual s32 SetupDraw(s32 depth, struct Vec2 *camera);

@@ -56,8 +56,8 @@ s32 GetNotFoundInet(ACHOLD *hold) {
     return returnCode;
 }
 
-u8 MakeAroundList(ACWORK *a0);
-u8 MakeStealthList(ACWORK *a0);
+u8 MakeAroundList(ACWORK *work);
+u8 MakeStealthList(ACWORK *work);
 void *DWCi_AC_GetMemPtr(u32 name);
 
 u8 DWCi_AC_MakeSearchList(u32 type) {

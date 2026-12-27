@@ -110,7 +110,7 @@ extern "C" {
 u32 InitHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer, s32 size);
 void FreeHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer);
 s32 GrowHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer, s32 addedSize);
-s32 DWCi_Http_SetHostinfo(struct Http *a0, const char *a1);
+s32 DWCi_Http_SetHostinfo(struct Http *http, const char *url);
 s32 DWCi_Http_AddResult(struct Http *http, struct DWCHttpParseResult *list, const char *first, const char *second);
 s32 DWC_Http_ParseResult(struct Http *http, s32 noParseBody);
 char *DWC_Http_GetResult(struct Http *http, const char *label);

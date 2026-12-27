@@ -34,9 +34,9 @@ public:
     class CDrawPers : public CDrawable {
     public:
         CDrawPers(CActor *actor) : mActor(actor) {}
-        virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+        virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
         virtual void SubmitDraw(IDrawableListener *listener);
-        void UpdateDrawParams(s32 a1, s32 a2, s32 scale, s32 sortKey, class CActorDLCell *cell, s32 unused);
+        void UpdateDrawParams(s32 x, s32 y, s32 scale, s32 sortKey, class CActorDLCell *cell, s32 unused);
 
         /* 0c */ CActor *mActor;
         /* 10 */ s32 mX;
@@ -58,7 +58,7 @@ public:
     BOOL UpdateHasLeftScreen(s32 margin);
     void SwitchToScreenPosition();
     void GetPointOnScreen(struct Vec2 *offset, Vec2 *screenPos);
-    Vec3 MakeWorldPosition(s32 a1, s32 a2, s32 a3);
+    Vec3 MakeWorldPosition(s32 x, s32 y, s32 z);
     void SetWorldPosition(Vec3 position);
 
     /* 1d4 */ s32 mState;

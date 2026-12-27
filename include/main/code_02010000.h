@@ -94,7 +94,7 @@ public:
         void ClearOutline();
         void SetSolidColor(s32 color);
         void ClearSolidColor();
-        void UpdateDrawParams(s32 a1, s32 a2, s32 sortKey, class CActorDLCell *cell, class CActorDLCell *plainCell,
+        void UpdateDrawParams(s32 x, s32 y, s32 sortKey, class CActorDLCell *cell, class CActorDLCell *plainCell,
                               s32 frames);
 
         inline void SetRotationTwin(s32 angle) {
@@ -143,8 +143,8 @@ public:
     virtual void SetAnim(s32 animId, s32 restart);
     virtual void Enable();
     virtual void Disable();
-    virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 height);
-    virtual void SetPositionXY(s32 a1, s32 a2);
+    virtual void SetPositionAndHeight(s32 x, s32 y, s32 height);
+    virtual void SetPositionXY(s32 x, s32 y);
     virtual void SetPosition(Vec2 *position);
     virtual Vec2 *GetPosition();
     virtual void StartMoveBySpeed(Vec2 *goal, s32 speed);

@@ -36,7 +36,7 @@ public:
     virtual ~CCapturePokemonHPBar() {}
     virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
     virtual void SubmitDraw(IDrawableListener *listener);
-    void SetBar(s32 a1, s32 a2, s32 ratio, u16 color);
+    void SetBar(s32 x, s32 y, s32 ratio, u16 color);
 
     /* 0c */ u16 mBarKind;
     /* 0e */ u16 mColor;
@@ -72,7 +72,7 @@ struct CapturePokemonHPDisplay {
     void Update(s32 frames);
     void Draw();
     void DrawBar();
-    void SetPosition(s32 a1, s32 a2);
+    void SetPosition(s32 x, s32 y);
     void SetPoints(s32 points);
     void SetGuardPoints(s32 points, s32 maxPoints);
     void AddDamageNumber(s32 damage, s32 comboCount);
@@ -177,7 +177,7 @@ class CCapturePokemon : public CCaptureActor {
 public:
     BOOL StartDelayedHit(s32 damage);
     BOOL HasHitEffect();
-    void LaunchHitEffect(s32 a1, s32 a2);
+    void LaunchHitEffect(s32 x, s32 y);
     CCapturePokemon();
     virtual ~CCapturePokemon();
     virtual void Update(s32 frames);
@@ -215,25 +215,25 @@ public:
     void StoreRandomMoveCommand(s32 frames);
     void StoreRandomMoveAtSpeedCommand(s32 speed, s32 frames);
     void StoreAngleMoveCommand(s32 frames, u16 angle);
-    void StorePointMoveCommand(s32 a1, s32 a2);
-    void StorePointMoveAtSpeedCommand(s32 a1, s32 a2, s32 speed);
+    void StorePointMoveCommand(s32 x, s32 y);
+    void StorePointMoveAtSpeedCommand(s32 x, s32 y, s32 speed);
     void StoreStopAndGoCommand(s32 duration, u16 angle, s32 moveFrames, s32 stopFrames);
     void StoreRandomHeightMoveCommand(s32 frames, s16 height);
     void StoreRandomHeightMoveAtSpeedCommand(s32 speed, s32 frames, s16 height);
     void StoreAngleHeightMoveCommand(s32 frames, u16 angle, s16 height);
     void StoreAngleHeightMoveAtSpeedCommand(s32 frames, u16 angle, s32 speed, s16 height);
-    void StorePointHeightMoveCommand(s32 a1, s32 a2, s16 height);
-    void StorePointHeightMoveAtSpeedCommand(s32 a1, s32 a2, s32 speed, s16 height);
+    void StorePointHeightMoveCommand(s32 x, s32 y, s16 height);
+    void StorePointHeightMoveAtSpeedCommand(s32 x, s32 y, s32 speed, s16 height);
     void StoreRandomJumpCommand(s32 frames, s32 height);
     void StoreAngleJumpCommand(s32 frames, u16 angle, s32 height);
-    void StorePointJumpCommand(s32 a1, s32 a2, s32 height);
-    void StoreWarpCommand(s32 a1, s32 a2);
+    void StorePointJumpCommand(s32 x, s32 y, s32 height);
+    void StoreWarpCommand(s32 x, s32 y);
     void StoreHeightChangeCommand(s16 height, s32 frames);
     void StoreSkillPoseCommand();
     void StoreSkillStartCommand(s32 slot, s32 skillArg);
     void StoreSkillStartFacingCommand(s32 slot, s32 skillArg);
     void StoreSkillUseCommand();
-    void StoreSkillAtCommand(s32 a1, s32 a2);
+    void StoreSkillAtCommand(s32 x, s32 y);
     void StoreSkillAngleMoveCommand(s32 frames, u16 angle, s32 speed);
     void StoreSkillOffsetMoveCommand(s32 offsetX, s32 offsetY);
     void StoreSkillNowCommand(s32 slot, s32 skillArg, s32 ignoresSeal);
@@ -275,7 +275,7 @@ public:
     void UpdateShadow(s32 frames);
     void UpdateGuardEffect(s32 frames);
     void UpdateSkillMark();
-    void StoreSpecialWarpCommand(s32 a1, s32 a2);
+    void StoreSpecialWarpCommand(s32 x, s32 y);
     void LoadPokemon(s32 pokemonId);
     void SetPokemonState(CCapturePokemonState *state);
     void UpdateSpecialBlink(s32 frames);

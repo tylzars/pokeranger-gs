@@ -17,7 +17,7 @@ extern "C" {
 void string_put_char(dst_string *str, char character);
 void string_fill_char(dst_string *str, char character, int len);
 void string_put_string(dst_string *str, const char *src, int len);
-int OS_VSNPrintf(char *a0, size_t a1, const char *a2, char *a3);
+int OS_VSNPrintf(char *dst, size_t len, const char *fmt, char *args);
 
 #ifdef __cplusplus
 }

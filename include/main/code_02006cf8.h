@@ -22,7 +22,7 @@ public:
     virtual void ArrangeBox(s32 index);
     virtual void SetInsertId(s32 slot, s32 insertId);
     virtual void GetInsertId(s32 slot);
-    void SetBoxPosition(s32 index, s32 a2, s32 a3);
+    void SetBoxPosition(s32 index, s32 x, s32 y);
     void SetBoxDoubleSize(s32 index, BOOL isDoubleSize);
     void Release();
 

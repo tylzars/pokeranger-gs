@@ -87,7 +87,7 @@ public:
     virtual void Disable();
     void Init();
     void LoadActors();
-    void StartEnter(s32 a1, s32 unused);
+    void StartEnter(s32 x, s32 unused);
     void UpdateEnter();
     void FinishAttack();
     void RequestLeave();

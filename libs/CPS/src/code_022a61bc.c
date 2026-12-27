@@ -40,7 +40,7 @@ void ParseOfferMessage(HttpsState *httpsState, u8 *message) {
     }
 }
 
-void CPSi_big_montpower(u16 *a0, u16 *a1, u16 *a2, s32 a3, u16 *a4);
+void CPSi_big_montpower(u16 *result, u16 *base, u16 *exponent, s32 digitCount, u16 *modulus);
 
 void decrypt_premaster_secret(u8 *secret, u8 *encrypted, CPSPrivateKey *privateKey) {
     s32 n;

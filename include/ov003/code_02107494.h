@@ -37,7 +37,7 @@ public:
     void SetupActor(class CActorDataManage *actorDataManage);
     void ArrangeText();
     void PrintMessage(const u8 *message, s32 color);
-    void SetMessagePosition(s32 a1, s32 a2, BOOL isCentered);
+    void SetMessagePosition(s32 x, s32 y, BOOL isCentered);
     void SetTextBoxPosition(Vec2 *position);
     void StartMessageMove(Vec2 *position, s32 frameCount, BOOL isCentered);
     s32 MeasureText(const u8 *message);

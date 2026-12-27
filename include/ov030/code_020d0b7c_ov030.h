@@ -78,7 +78,7 @@ class CSignMemoState {
 public:
     virtual void Enter(CSignMemoContext *context) = 0;
     virtual void Proc(CSignMemoContext *context, s32 elapsed) = 0;
-    virtual void UpdateAfterContext(CSignMemoContext *a1, s32 a2) {}
+    virtual void UpdateAfterContext(CSignMemoContext *a1, s32 frames) {}
     virtual void Draw() = 0;
     virtual void UpdateAfterVBlank() = 0;
     virtual void Leave(CSignMemoContext *context) = 0;

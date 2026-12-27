@@ -294,7 +294,7 @@ public:
     void InitMaterial(struct EnvEffectMaterial *material);
     void BuildQuad(struct EnvEffectQuad *quad, s32 index);
     void SetTexture(CTexture *texture, struct TexturePalette *palette);
-    void SetRectAndPivot(s32 a1, s32 a2, s32 width, s32 height, u8 pivotMode);
+    void SetRectAndPivot(s32 x, s32 y, s32 width, s32 height, u8 pivotMode);
     CEnvEffectBase();
     virtual ~CEnvEffectBase();
     virtual s32 SetupDraw(s32 depth, struct Vec2 *camera);
@@ -615,7 +615,7 @@ public:
     ~CFieldMapDataManage();
     void Load();
     struct FieldMapDataRow *GetRow(s32 mapId);
-    void JumpToChapterStart(s32 a1);
+    void JumpToChapterStart(s32 chapter);
     virtual void ReadMapData(s32 mapId, s32 startPointNo, struct FieldMapParams *data);
 
     void ReadMapDataWrapper(s32 mapId, FieldMapParams *params) {

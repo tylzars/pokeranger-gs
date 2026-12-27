@@ -11,7 +11,7 @@
 extern "C" {
 #endif
 
-s32 DWC_Http_Create(struct Http *a0, struct DWCHttpParam *a1);
+s32 DWC_Http_Create(struct Http *http, struct DWCHttpParam *param);
 s32 DWC_Http_FinishHeader(struct Http *http);
 void DWC_Http_StartThread(struct Http *http, s32 priority);
 void DWC_Http_Abort(struct Http *http);

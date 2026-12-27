@@ -10,7 +10,7 @@
 #include "code_022a74dc.h"
 #include "tcp_ip_stack.h"
 
-s32 CPSi_TcpWrite2Raw(const u8 *a0, u32 a1, const u8 *a2, s32 a3, CPSSoc *a4);
+s32 CPSi_TcpWrite2Raw(const u8 *buffer, u32 length, const u8 *secondBuffer, s32 secondLength, CPSSoc *socket);
 
 const u8 gNoCertificateAlert[8] = {0x15, 3, 0, 0, 2, 1, 0x29, 0};
 

@@ -52,7 +52,7 @@ public:
     void ApplyDataChanges();
     BOOL IsBgChangePending();
     void ApplyBgChanges();
-    void LaunchHitEffect(s32 a1, s32 a2);
+    void LaunchHitEffect(s32 x, s32 y);
     CCapturePokemon *AddInfoPokemon(struct CaptureParentPokemon *info, CCapturePokemonState *state);
 
     /* 14 */ s32 mUnused14;

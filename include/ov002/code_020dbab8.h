@@ -164,10 +164,10 @@ public:
     BOOL UpdatePokemonMoves();
     void UpdatePendingFacings();
     void DisableShadow();
-    void SetSpotPos(s32 index, s32 a2, s32 a3, BOOL isSecond);
+    void SetSpotPos(s32 index, s32 x, s32 y, BOOL isSecond);
     void StartPokemonMove(s32 index, s32 unused);
     void SetPokemonAnim(s32 index, s32 anim);
-    void SetSkillTargetPos(s32 index, s32 a2, s32 a3);
+    void SetSkillTargetPos(s32 index, s32 x, s32 y);
     BOOL UpdateSkillSettle(s32 index);
     BOOL AreSkillsDone();
     void UpdateSkillStates();

@@ -19,7 +19,7 @@ public:
     public:
         CDraw();
         virtual ~CDraw() {}
-        virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+        virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
         virtual void SubmitDraw(IDrawableListener *listener);
 
         /* 0c */ s32 mPolygonId;

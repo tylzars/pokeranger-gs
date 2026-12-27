@@ -161,7 +161,7 @@ public:
     void SaveEffects(struct SkillEffectSave *out);
     void LaunchEffectFromFacing(s32 angleDegrees);
     void LaunchJumpingEffectEx(s32 angleDegrees, s32 speed, s32 jumpHeight, s32 jumpFrames);
-    PokemonSkillEffectData *LaunchRayEffectAt(s32 a1, s32 a2, u16 angle, s32 scalePerCall, s32 scaleLimit,
+    PokemonSkillEffectData *LaunchRayEffectAt(s32 x, s32 y, u16 angle, s32 scalePerCall, s32 scaleLimit,
                                               u16 anglePerCall);
     void LaunchCurvingEffect(s32 angleDegrees, s16 anglePerCall);
     void LaunchOrbitEffect(s32 startRadius, s32 radiusLimit, s32 radiusPerCall, s32 radiusYScale, u16 angle,

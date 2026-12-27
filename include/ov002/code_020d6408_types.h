@@ -226,14 +226,14 @@ public:
     void SetTouchRect(s32 offsetX, s32 offsetY, s16 width, s16 height);
     CFieldNpc();
     s32 RunTouchScript(CFieldContext *context);
-    virtual BOOL IsTouchHit(s32 a1, s32 a2);
-    virtual s32 OnTouchPressed(CFieldContext *context, s32 a2, s32 a3);
+    virtual BOOL IsTouchHit(s32 x, s32 y);
+    virtual s32 OnTouchPressed(CFieldContext *context, s32 x, s32 y);
     virtual void Update(s32 elapsedFrames);
     virtual void Reset();
     virtual void Enable();
     virtual void Disable();
-    virtual s32 OnTouchReleased(CFieldContext *context, s32 a2, s32 a3);
-    virtual void OnTouchExited(CFieldContext *context, s32 a2, s32 a3);
+    virtual s32 OnTouchReleased(CFieldContext *context, s32 x, s32 y);
+    virtual void OnTouchExited(CFieldContext *context, s32 x, s32 y);
     virtual ~CFieldNpc() {}
 
 // set, never read
@@ -257,7 +257,7 @@ public:
     virtual ~CFieldPartyNpc() {}
     virtual void Update(s32 frames);
     virtual void Reset();
-    virtual s32 OnTouchPressed(CFieldContext *context, s32 a2, s32 a3);
+    virtual s32 OnTouchPressed(CFieldContext *context, s32 x, s32 y);
 
     /* 8e4 */ char mTouchFunction[0x20];
     /* 904 */ CFieldFollowTrail mFollowTrail;
@@ -271,11 +271,11 @@ class CFieldPlayerGauge : public CPlayerGauge, public IFieldTouchInputListener, 
 public:
     CFieldPlayerGauge();
     virtual void UpdateGauge(s32 frames);
-    virtual BOOL IsTouchHit(s32 a1, s32 a2);
-    virtual s32 OnTouchPressed(CFieldContext *context, s32 a2, s32 a3);
-    virtual s32 OnTouchReleased(CFieldContext *context, s32 a2, s32 a3);
-    virtual void OnTouchExited(CFieldContext *context, s32 a2, s32 a3);
-    virtual s32 OnTouchHeld(CFieldContext *context, s32 a2, s32 a3);
+    virtual BOOL IsTouchHit(s32 x, s32 y);
+    virtual s32 OnTouchPressed(CFieldContext *context, s32 x, s32 y);
+    virtual s32 OnTouchReleased(CFieldContext *context, s32 x, s32 y);
+    virtual void OnTouchExited(CFieldContext *context, s32 x, s32 y);
+    virtual s32 OnTouchHeld(CFieldContext *context, s32 x, s32 y);
     virtual u16 GetWantedKeys(u16 activeKeys);
     virtual u16 OnKeyPressed(CFieldContext *context, u16 pressedKeys);
     virtual u16 OnKeyHeld(CFieldContext *context, u16 downKeys);
@@ -323,8 +323,8 @@ public:
     virtual void Update(s32 elapsedFrames);
     virtual void Reset();
     virtual void SetAnim(s32 animId, s32 restart);
-    virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 height);
-    virtual void SetPositionXY(s32 a1, s32 a2);
+    virtual void SetPositionAndHeight(s32 x, s32 y, s32 height);
+    virtual void SetPositionXY(s32 x, s32 y);
     virtual void SetPosition(struct Vec2 *position);
     virtual Vec2 *GetPosition();
     virtual s32 IsMoving();
@@ -333,12 +333,12 @@ public:
     virtual void RestoreState(struct ActorSaveState *saveState);
     virtual s32 StartLeavingView(struct Vec2 position);
     virtual void OnLeaveJump();
-    virtual BOOL IsTouchHit(s32 a1, s32 a2);
-    virtual s32 OnTouchPressed(CFieldContext *context, s32 a2, s32 a3);
-    virtual s32 OnTouchReleased(CFieldContext *context, s32 a2, s32 a3);
-    virtual void OnTouchExited(CFieldContext *context, s32 a2, s32 a3);
+    virtual BOOL IsTouchHit(s32 x, s32 y);
+    virtual s32 OnTouchPressed(CFieldContext *context, s32 x, s32 y);
+    virtual s32 OnTouchReleased(CFieldContext *context, s32 x, s32 y);
+    virtual void OnTouchExited(CFieldContext *context, s32 x, s32 y);
     virtual void OnCollision(CFieldActor *actor, s32 contactState);
-    virtual void SetupAtPosition(s32 a1, s32 a2, s32 angle, s32 roamX, s32 roamY, struct ActorData *actorData,
+    virtual void SetupAtPosition(s32 x, s32 y, s32 angle, s32 roamX, s32 roamY, struct ActorData *actorData,
                                  s32 animId);
     virtual void SendShownBits(s32 unused);
     virtual void SetBehaviorIndex(s32 behaviorIndex);
@@ -528,24 +528,24 @@ struct CLargeBmpMapBase : public CDrawable {
     virtual ~CLargeBmpMapBase();
     virtual s32 SetupDraw(s32 depth, struct Vec2 *view);
     virtual void SubmitDraw(IDrawableListener *listener);
-    void LoadMap(s32 letterIndex, s32 mapNumber, s32 subNumber, s32 a4, s32 a5, s32 isTall);
+    void LoadMap(s32 letterIndex, s32 mapNumber, s32 subNumber, s32 x, s32 y, s32 isTall);
     void LoadFile(char *name, s32 isTall);
     void LoadMapData(void *archive, s32 isTall);
     void InitMap(struct LargeBmpMapHeader *header, s32 isTall);
     void ReleaseData();
     void ReleaseDataWrapper();
     void SetupLayers(s32 polygonId, s32 alpha);
-    void ScrollTo(s32 a1, s32 a2);
+    void ScrollTo(s32 x, s32 y);
     void NopLargeBmpMap();
     void LoadBlock(s32 column, s32 rowIndex, u8 **buffer, BOOL isDirect);
     void LoadBlockColumn(s32 column, s32 row, BOOL isDirect);
     void AddDrawablesAt(struct Vec2 *center);
-    void AddDrawables(s32 a1, s32 a2, s32 unused);
+    void AddDrawables(s32 x, s32 y, s32 unused);
     s32 GetEntrySize(s32 index);
     BOOL ReadEntry(s32 index, void *dest);
-    void LoadView(s32 a1, s32 a2);
+    void LoadView(s32 x, s32 y);
     void LoadBlockRow(s32 column, s32 row, BOOL isDirect);
-    void ScrollToCenter(s32 unused, s32 a2, s32 a3);
+    void ScrollToCenter(s32 unused, s32 x, s32 y);
     void SetSortKeys(s32 planeSortKey, s32 sortKey0, s32 sortKey1, s32 sortKey2, s32 sortKey3);
 
     /* 000c */ CBinaryFile mPaletteFile;
@@ -794,9 +794,9 @@ class CFieldContext {
 public:
     CFieldContext();
     void LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL isMultiPlay);
-    void SetRide0JumpPoint(s32 direction, s32 a2, s32 a3, s32 flag);
+    void SetRide0JumpPoint(s32 direction, s32 x, s32 y, s32 flag);
     void ClearRide0JumpPoints();
-    void SetRide2JumpPoint(s32 direction, s32 a2, s32 a3, s32 flag);
+    void SetRide2JumpPoint(s32 direction, s32 x, s32 y, s32 flag);
     void ClearRide2JumpPoints();
     s32 ComputeDistanceVolume(struct Vec2 *position, s32 minVolume, s32 innerRange, s32 outerRange);
     inline virtual ~CFieldContext();
@@ -867,7 +867,7 @@ public:
         mNextStateArg = stateArg;
     }
 
-    void SetReturnPoint(s32 a1, s32 a2);
+    void SetReturnPoint(s32 x, s32 y);
     s32 GetReturnPointX();
     s32 GetReturnPointY();
     void SetJumpDestination(u16 mapId, s16 startPoint, s16 x, s16 y, u16 facingAngle) {

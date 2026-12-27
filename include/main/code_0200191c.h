@@ -150,8 +150,8 @@ public:
     CIrqControl();
     virtual ~CIrqControl();
     void Init();
-    void SetVBlankHandler(void (*a1)(void));
-    void SetHBlankHandler(void (*a1)(void));
+    void SetVBlankHandler(void (*handler)(void));
+    void SetHBlankHandler(void (*handler)(void));
 };
 
 struct LoadRequest {

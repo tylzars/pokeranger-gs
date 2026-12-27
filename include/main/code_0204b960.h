@@ -58,7 +58,7 @@ public:
     virtual void Draw();
     virtual void func_v7();
     virtual void UpdateAfterVBlank();
-    void ScrollMapTo(s32 a1, s32 a2);
+    void ScrollMapTo(s32 x, s32 y);
     void ReloadMapScreen();
     void ClearMarkers();
     struct CommuMapMarker *GetExitMarker(s32 index);
@@ -90,7 +90,7 @@ public:
     void LoadTargetPokemonIcon();
     BOOL TryShowTargetIcon();
     void LoadPlayerIcons(s32 aid);
-    void SetMapPosition(s32 a1, s32 a2, s32 scale);
+    void SetMapPosition(s32 x, s32 y, s32 scale);
     void AssignSlotAids();
     void ShowPlayerLevel(s32 aid, s32 componentId, s32 animationBase);
     void PlacePlayerValueMarks(s32 aid, s32 componentId);
@@ -107,7 +107,7 @@ public:
     virtual void NopCommuFieldUpperNormal();
     virtual void UpdateAfterVBlank();
     virtual void SetupWindows();
-    virtual void ScrollMap(s32 a1, s32 a2);
+    virtual void ScrollMap(s32 x, s32 y);
     virtual void LoadMapScreenFile(s32 fileId);
     void ChangePlayerSlot(s32 slot, s32 aid, s32 area, s32 originX, s32 originY);
     void LoadMapScreen(s32 fileId);
@@ -116,7 +116,7 @@ public:
     s32 GetSlotAid(s32 slot);
     void UpdateGauge(s32 slot, s32 value, s32 maxValue);
     void UpdateStateIcon(s32 slot, s32 state, s32 sex);
-    void UpdatePlayerMapIcon(s32 slot, s32 state, s32 aid, s32 a4, s32 a5, s32 originX, s32 originY, s32 area,
+    void UpdatePlayerMapIcon(s32 slot, s32 state, s32 aid, s32 x, s32 y, s32 originX, s32 originY, s32 area,
                              void *manager);
 
     /* 004 */ CCommuDataManager *mCommuDataManager;

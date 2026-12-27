@@ -59,7 +59,7 @@ struct AlphaRampPreset {
 };
 
 extern "C" s32 MTX_Identity43_(void *a0, ...);
-extern "C" void MTX_Identity44_(void *a0);
+extern "C" void MTX_Identity44_(void *matrix);
 extern "C" s32 MTX_RotX43_(void *a0, s32 a1, s32 a2);
 extern "C" s32 MTX_RotY43_(void *a0, s32 a1, s32 a2);
 extern "C" s32 MTX_RotZ43_(void *a0, s32 a1, s32 a2);

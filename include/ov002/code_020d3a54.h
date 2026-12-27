@@ -14,17 +14,17 @@ struct Vec2;
 class IFieldTouchInputListener {
 public:
     virtual BOOL IsTouchHit(s32 touchX, s32 touchY) = 0;
-    virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
+    virtual s32 OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
         return 0;
     }
-    virtual s32 OnTouchHeld(CFieldContext *a1, s32 a2, s32 a3) {
+    virtual s32 OnTouchHeld(CFieldContext *context, s32 touchX, s32 touchY) {
         return 0;
     }
-    virtual s32 OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3) {
+    virtual s32 OnTouchReleased(CFieldContext *context, s32 x, s32 y) {
         return 0;
     }
-    virtual void OnTouchEntered(CFieldContext *a1, s32 a2, s32 a3) {}
-    virtual void OnTouchExited(CFieldContext *a1, s32 a2, s32 a3) {}
+    virtual void OnTouchEntered(CFieldContext *context, s32 x, s32 y) {}
+    virtual void OnTouchExited(CFieldContext *context, s32 x, s32 y) {}
 };
 
 class CFieldTouchable {
@@ -40,17 +40,17 @@ public:
 
 class IFieldButtonInputListener {
 public:
-    virtual u16 GetWantedKeys(u16 a1) = 0;
-    virtual u16 OnKeyPressed(CFieldContext *a1, u16 a2) {
+    virtual u16 GetWantedKeys(u16 keys) = 0;
+    virtual u16 OnKeyPressed(CFieldContext *context, u16 pressedKeys) {
         return 0;
     }
-    virtual u16 OnKeyHeld(CFieldContext *a1, u16 a2) {
+    virtual u16 OnKeyHeld(CFieldContext *context, u16 downKeys) {
         return 0;
     }
-    virtual u16 OnKeyReleased(CFieldContext *a1, u16 a2) {
+    virtual u16 OnKeyReleased(CFieldContext *context, u16 downKeys) {
         return 0;
     }
-    virtual u16 OnKeyRepeated(CFieldContext *a1, u16 a2) {
+    virtual u16 OnKeyRepeated(CFieldContext *context, u16 downKeys) {
         return 0;
     }
 };
@@ -100,10 +100,10 @@ public:
         }
     }
     void UpdateActors();
-    virtual BOOL IsTouchHit(s32 a1, s32 a2);
-    virtual s32 OnTouchPressed(CFieldContext *context, s32 a2, s32 a3);
-    virtual s32 OnTouchHeld(CFieldContext *context, s32 a2, s32 a3);
-    virtual s32 OnTouchReleased(CFieldContext *context, s32 a2, s32 a3);
+    virtual BOOL IsTouchHit(s32 x, s32 y);
+    virtual s32 OnTouchPressed(CFieldContext *context, s32 x, s32 y);
+    virtual s32 OnTouchHeld(CFieldContext *context, s32 x, s32 y);
+    virtual s32 OnTouchReleased(CFieldContext *context, s32 x, s32 y);
     void AddTouchable();
     void ClearActors();
     void DrawFrom(Vec2 *start);

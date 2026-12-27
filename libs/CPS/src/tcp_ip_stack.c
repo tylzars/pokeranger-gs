@@ -279,7 +279,7 @@ s32 ip_islocal(s32 address) {
     return result;
 }
 
-s32 ip_islocal(s32 a0);
+s32 ip_islocal(s32 address);
 
 u32 get_targetip(u32 address) {
     if (ip_islocal(address) == 0) {
@@ -288,7 +288,7 @@ u32 get_targetip(u32 address) {
     return address;
 }
 
-s32 ip_islocal(s32 a0);
+s32 ip_islocal(s32 address);
 
 s32 is_broadcast(s32 address) {
     s32 result;
@@ -329,7 +329,7 @@ BOOL maccmp(const u16 *first, const u16 *second) {
 
 u8 gIpv4LlcSnapHeader[12] = {0xaa, 0xaa, 0x03, 0, 0, 0, 8, 0};
 
-s32 ip_islocal(s32 a0);
+s32 ip_islocal(s32 address);
 
 u8 gMacBroadcast[8] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0};
 
@@ -2053,7 +2053,8 @@ s32 CPSi_TcpWrite2Raw(const u8 *buffer, u32 length, const u8 *secondBuffer, s32 
 }
 
 s32 CPSi_TcpWrite2Raw(const u8 *buffer, u32 length, const u8 *secondBuffer, s32 secondLength, CPSSoc *socket);
-s32 SendHttpsBytesInChunks(const u8 *a0, u32 a1, const u8 *a2, u32 a3, CPSSoc *a4);
+s32 SendHttpsBytesInChunks(const u8 *firstBytes, u32 firstLength, const u8 *secondBytes, u32 secondLength,
+                           CPSSoc *connection);
 
 s32 CPSi_SocWrite2(const u8 *buffer, s32 length, const u8 *secondBuffer, s32 secondLength) {
     CPSSoc *socket;

@@ -28,7 +28,7 @@ struct FieldUpperUnusedGraphics {
 class CFieldUpperNormal : public CUpperScreenBaseReload {
 public:
     CFieldUpperNormal();
-    void SetMapPosition(s32 a1, s32 a2, s32 scale);
+    void SetMapPosition(s32 x, s32 y, s32 scale);
     void LoadIconFiles();
     void SetupPartyRow(s32 row, s32 moveLevel, BOOL hasMarker);
     void QueueScreenCopies();
@@ -50,7 +50,7 @@ public:
     virtual void InitSubScreen();
     virtual void SetupWindows();
     virtual void PlacePlayerIcon();
-    virtual void ScrollMap(s32 a1, s32 a2);
+    virtual void ScrollMap(s32 x, s32 y);
     virtual void LoadMapScreenFile(s32 fileId);
     virtual s32 TryLocateMapScreen();
     BOOL TryFinishIconLoads();

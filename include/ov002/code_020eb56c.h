@@ -35,7 +35,7 @@ struct FieldCamera;
 
 class IFieldCollisionListener {
 public:
-    virtual void OnCollision(CFieldActor *a1, s32 a2) {}
+    virtual void OnCollision(CFieldActor *actor, s32 contactState) {}
 };
 
 class CFieldActor : public CActor, public IFieldCollisionListener {
@@ -55,8 +55,8 @@ public:
             }
         }
     }
-    virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 height);
-    virtual void SetPositionXY(s32 a1, s32 a2);
+    virtual void SetPositionAndHeight(s32 x, s32 y, s32 height);
+    virtual void SetPositionXY(s32 x, s32 y);
     virtual void SetPosition(struct Vec2 *target);
     virtual s32 GetColor() {
         return mBaseColor;

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void CARDi_LockResource(u32 a0, u32 a1);
+void CARDi_LockResource(u32 id, u32 target);
 
 #ifdef __cplusplus
 }

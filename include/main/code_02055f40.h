@@ -226,7 +226,7 @@ public:
     virtual void StartMoveBySpeed(struct Vec2 *goal, s32 speed);
     virtual void StartWait(s32 frameCount);
     virtual void StartWaitFacing(s32 angle);
-    virtual void SetupAtPosition(s32 a1, s32 a2, s32 angle, s32 roamX, s32 roamY, struct ActorData *actorData,
+    virtual void SetupAtPosition(s32 x, s32 y, s32 angle, s32 roamX, s32 roamY, struct ActorData *actorData,
                                  s32 animId);
     virtual void SendShownBits(s32 arg);
     virtual void SpawnFloorEffect() {}

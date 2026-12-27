@@ -32,8 +32,8 @@ s32 CompareTextWithWildcard(s8 *text, s8 *pattern) {
     }
 }
 
-s32 CheckTransformedBytesHoldPaddedDigest(struct HttpsState *a0, struct CPSCaInfo *a1);
-s32 CompareTextWithWildcard(s8 *a0, s8 *a1);
+s32 CheckTransformedBytesHoldPaddedDigest(struct HttpsState *httpsState, struct CPSCaInfo *authority);
+s32 CompareTextWithWildcard(s8 *text, s8 *pattern);
 
 void ParseAndCheckItemListMessage(HttpsState *httpsState, u8 *cursor) {
     s32 unused;

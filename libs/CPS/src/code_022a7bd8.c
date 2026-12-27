@@ -107,7 +107,7 @@ void ReadBufferedHttpsRecord(CPSSoc *connection) {
     }
 }
 
-void ReadBufferedHttpsRecord(CPSSoc *a0);
+void ReadBufferedHttpsRecord(CPSSoc *connection);
 
 s32 ReadHttpsRecordIfBufferedAndGetUnreadByteCount(CPSSoc *connection) {
     HttpsState *httpsState;
@@ -127,7 +127,7 @@ s32 ReadHttpsRecordIfBufferedAndGetUnreadByteCount(CPSSoc *connection) {
     return 0;
 }
 
-s32 CPSi_TcpWrite2Raw(const u8 *a0, u32 a1, const u8 *a2, s32 a3, CPSSoc *a4);
+s32 CPSi_TcpWrite2Raw(const u8 *buffer, u32 length, const u8 *secondBuffer, s32 secondLength, CPSSoc *socket);
 
 s32 SendHttpsBytesInChunks(const u8 *firstBytes, u32 firstLength, const u8 *secondBytes, u32 secondLength,
                            CPSSoc *connection) {
@@ -179,7 +179,7 @@ s32 SendHttpsBytesInChunks(const u8 *firstBytes, u32 firstLength, const u8 *seco
     return sentCount;
 }
 
-s32 CPSi_TcpWrite2Raw(const u8 *a0, u32 a1, const u8 *a2, s32 a3, CPSSoc *a4);
+s32 CPSi_TcpWrite2Raw(const u8 *buffer, u32 length, const u8 *secondBuffer, s32 secondLength, CPSSoc *socket);
 
 void CPSi_SslShutdown(CPSSoc *connection) {
     HttpsState *httpsState;

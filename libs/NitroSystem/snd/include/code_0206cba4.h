@@ -11,7 +11,7 @@ static inline BOOL IsSeqPlayerHandleValid(NNSSndSeqPlayer *const *handle) {
 extern "C" {
 #endif
 
-void NNS_SndHandleReleaseSeq(NNSSndHandle *a0);
+void NNS_SndHandleReleaseSeq(NNSSndHandle *handle);
 
 #ifdef __cplusplus
 }

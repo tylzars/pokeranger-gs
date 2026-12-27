@@ -18,7 +18,7 @@ public:
     void SetData(struct ActorData *data);
     BOOL ExtendTo(s32 targetX, s32 targetY);
     void StorePoints(s32 slot, s32 overwrite);
-    BOOL AddPoint(s32 a1, s32 a2);
+    BOOL AddPoint(s32 x, s32 y);
     BOOL GetLastPoint(struct Vec2 *point);
     void Draw();
 

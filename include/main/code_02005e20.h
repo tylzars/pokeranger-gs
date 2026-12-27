@@ -141,7 +141,7 @@ public:
     virtual void SetInsertId(s32 slot, s32 insertId);
     virtual void GetInsertId(s32 slot);
     void SetupBg(s32 bgNumber, s32 screenBase, s32 charBase);
-    void InitBox(s32 index, s32 width, s32 height, s32 a4, s32 a5, s32 charNo, s32 charSpacing, s32 lineSpacing,
+    void InitBox(s32 index, s32 width, s32 height, s32 x, s32 y, s32 charNo, s32 charSpacing, s32 lineSpacing,
                  s32 palette, s32 fontId, s32 color);
     void *GetBgCharPtr(s32 bgNumber);
     u16 *GetBgScrPtr(s32 bgNumber);

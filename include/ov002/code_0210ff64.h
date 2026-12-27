@@ -17,8 +17,8 @@ public:
 
 class CCommuPlayerControl : public CFieldPlayerControl {
 public:
-    virtual s32 OnTouchPressed(CFieldContext *context, s32 a2, s32 a3);
-    virtual s32 OnTouchReleased(CFieldContext *context, s32 a2, s32 a3);
+    virtual s32 OnTouchPressed(CFieldContext *context, s32 x, s32 y);
+    virtual s32 OnTouchReleased(CFieldContext *context, s32 x, s32 y);
     virtual u16 GetWantedKeys(u16 keys);
     virtual u16 OnKeyPressed(CFieldContext *context, u16 keys);
     virtual s32 UpdateMovement(CFieldContext *context);

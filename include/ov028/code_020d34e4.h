@@ -39,7 +39,7 @@ public:
     void InitObjects();
     s32 FindFreeIndex();
     class CDemoObject *SpawnObject(s32 index, s32 fileId, s32 kindMask, s32 loadFlags);
-    void SpawnRisingGroup(s32 a1, s32 a2, s32 sortKey, s32 firstSlot);
+    void SpawnRisingGroup(s32 x, s32 y, s32 sortKey, s32 firstSlot);
     void DisableAllObjects();
     CDemoObject *SpawnTextureObject(s32 index, s32 textureFileId);
 
@@ -53,7 +53,7 @@ public:
     class CDraw : public CDrawable {
     public:
         CDraw(CActor *actor) : mActor(actor) {}
-        virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+        virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
         virtual void SubmitDraw(IDrawableListener *listener);
 
         /* 0c */ CActor *mActor;
@@ -86,7 +86,7 @@ public:
     class CDraw : public CDrawable {
     public:
         CDraw(CActor *actor) : mActor(actor) {}
-        virtual s32 SetupDraw(s32 a1, struct Vec2 *a2);
+        virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
         virtual void SubmitDraw(IDrawableListener *listener);
 
         /* 0c */ CActor *mActor;

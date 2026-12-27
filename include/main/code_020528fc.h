@@ -47,9 +47,9 @@ public:
     virtual ~CCaptureStylerLine();
     virtual void Init(s32 capacity);
     virtual void Release();
-    virtual void AddPoint(s32 a1, s32 a2);
+    virtual void AddPoint(s32 x, s32 y);
     virtual void Clear();
-    virtual s32 ExtendTo(s32 a1, s32 a2, CCaptureCircle *circle, s32 *didClose);
+    virtual s32 ExtendTo(s32 x, s32 y, CCaptureCircle *circle, s32 *didClose);
     virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
     virtual void SubmitDraw(IDrawableListener *listener);
     BOOL FindLinkedCrossing(struct Segment *segment, s32 otherCount);

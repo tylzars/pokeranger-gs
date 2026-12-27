@@ -18,7 +18,7 @@ struct PartyAssistMenuItem {
     void Release();
     void Update(s32 frames);
     void Draw();
-    void SetPosition(s32 a1, s32 a2);
+    void SetPosition(s32 x, s32 y);
 
     /* 000 */ s32 mRechargeRatio;
     /* 004 */ ObjFiles mIconFiles;

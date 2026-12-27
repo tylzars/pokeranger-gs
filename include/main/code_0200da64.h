@@ -54,8 +54,8 @@ class CGameSystem {
 public:
     CGameSystem();
     void InitSystem(struct GameSystemParams *params);
-    void SetSceneCreatorAndFirstScene(CScene *(*a1)(s32), s32 a2);
-    void SetSceneHeapCallback(s32 (*a1)(s32, void **, void **));
+    void SetSceneCreatorAndFirstScene(CScene *(*creator)(s32), s32 sceneId);
+    void SetSceneHeapCallback(s32 (*callback)(s32, void **, void **));
     void Update();
     void InitRandomAndHeaps(s32 firstHeapSize, s32 secondHeapSize, s32 checkValue);
     s32 GetSceneId();

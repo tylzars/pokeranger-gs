@@ -28,7 +28,7 @@ public:
     virtual s32 func_v4() = 0;
     virtual void Start() = 0;
     virtual void Stop() = 0;
-    virtual s32 Update(s32 a1) = 0;
+    virtual s32 Update(s32 frames) = 0;
     virtual void Draw() = 0;
     virtual s32 func_v9() = 0;
     virtual s32 GetKind() {

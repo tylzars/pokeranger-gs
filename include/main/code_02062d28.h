@@ -46,7 +46,7 @@ public:
     void StopEmulation();
     void SaveInputSources();
     void RestoreInputSources();
-    void PlaceActorObject(s32 objectId, s32 fileId, s32 a3, s32 a4, s32 sortKey);
+    void PlaceActorObject(s32 objectId, s32 fileId, s32 x, s32 y, s32 sortKey);
     void UpdateFileLoads();
     LoadedMessageFile *LoadMessageFile(s32 fileId);
     void LoadScript(s32 fileId);
@@ -64,7 +64,7 @@ public:
     s32 StartScriptFunction(const char *name);
     void RunScriptFunction(const char *name);
     class CTutorialObject *GetObject(s32 objectId);
-    void PlaceCellObject(s32 objectId, s32 fileId, s32 a3, s32 a4, s32 priority);
+    void PlaceCellObject(s32 objectId, s32 fileId, s32 x, s32 y, s32 priority);
     struct ObjFiles *FindOrLoadObjFiles(s32 fileId);
 
     /* 014 */ class CTutorialObject *mTouchEmulation;

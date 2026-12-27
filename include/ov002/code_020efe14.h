@@ -14,7 +14,7 @@ public:
     virtual s32 TurnOn(s32 seqArcIndex);
     virtual s32 TurnOff(s32 seqArcIndex);
     virtual s32 ResetState(s32 seqArcIndex);
-    virtual void SetPlacementData(s32 kind, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
+    virtual void SetPlacementData(s32 kind, s32 value1, s32 value2, u16 value3, u16 value4, u16 value5);
     virtual void UpdateLocally(class CFieldContext *context, class CCommuDataManager *commuData);
     virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);
     void UpdateRotationAndHit(CFieldContext *context, class CCommuDataManager *commuData);
@@ -30,12 +30,12 @@ public:
     virtual void Update(s32 frames);
     virtual void Draw();
     virtual s32 UpdateTargetObject(s32 frames);
-    virtual void SetTouchSquare(s32 a1, s32 a2, s32 radius);
-    virtual void SetTouchRect(s32 a1, s32 a2, s32 width, s32 height);
+    virtual void SetTouchSquare(s32 x, s32 y, s32 radius);
+    virtual void SetTouchRect(s32 x, s32 y, s32 width, s32 height);
     virtual s32 TurnOn(s32 seqArcIndex);
     virtual s32 TurnOff(s32 seqArcIndex);
     virtual s32 ResetState(s32 seqArcIndex);
-    virtual void SetPlacementData(s32 kind, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
+    virtual void SetPlacementData(s32 kind, s32 value1, s32 value2, u16 value3, u16 value4, u16 value5);
     virtual void UpdateLocally(class CFieldContext *context, class CCommuDataManager *commuData);
     virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);
     void TurnOnIfPlayerNear(CFieldContext *context);

@@ -24,7 +24,7 @@ public:
     virtual s32 UpdateTargetObject(s32 frames);
     virtual s32 ResetState(s32 seqArcIndex);
     virtual void JumpToOn();
-    virtual void SetPlacementData(s32 kind, s32 restFrames, s32 hurtFrames, u16 startFrame, u16 a5, u16 a6);
+    virtual void SetPlacementData(s32 kind, s32 restFrames, s32 hurtFrames, u16 startFrame, u16 value4, u16 value5);
     virtual void UpdateLocally(class CFieldContext *context, class CCommuDataManager *commuData);
     virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);
     void UpdateCycle(CFieldContext *context);
@@ -44,7 +44,7 @@ public:
     virtual void Update(s32 frames);
     virtual s32 UpdateTargetObject(s32 frames);
     virtual void JumpToOn();
-    virtual void SetPlacementData(s32 kind, s32 range, s32 speed, u16 damage, u16 a5, u16 a6);
+    virtual void SetPlacementData(s32 kind, s32 range, s32 speed, u16 damage, u16 value4, u16 value5);
     virtual void UpdateLocally(class CFieldContext *context, class CCommuDataManager *commuData);
     virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);
     void UpdateState(CFieldContext *context);
@@ -61,7 +61,7 @@ public:
     CFieldTargetObjectFallFloor();
     virtual ~CFieldTargetObjectFallFloor();
     virtual s32 UpdateTargetObject(s32 frames);
-    virtual void SetPlacementData(s32 kind, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
+    virtual void SetPlacementData(s32 kind, s32 value1, s32 value2, u16 value3, u16 value4, u16 value5);
     virtual void UpdateLocally(class CFieldContext *context, class CCommuDataManager *commuData);
     virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);
 
@@ -77,7 +77,7 @@ public:
     virtual s32 ResetState(s32 seqArcIndex);
     virtual void JumpToOn();
     virtual void JumpToOff();
-    virtual void SetPlacementData(s32 kind, s32 restFrames, s32 hurtFrames, u16 startFrame, u16 a5, u16 a6);
+    virtual void SetPlacementData(s32 kind, s32 restFrames, s32 hurtFrames, u16 startFrame, u16 value4, u16 value5);
     virtual void UpdateLocally(class CFieldContext *context, class CCommuDataManager *commuData);
     virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);
     virtual s32 SetState(s32 newState, s32 seqArcIndex);

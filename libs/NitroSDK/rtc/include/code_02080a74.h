@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void RtcCommonCallback(int a0, u32 a1, BOOL a2);
+void RtcCommonCallback(int tag, u32 data, BOOL err);
 
 #ifdef __cplusplus
 }

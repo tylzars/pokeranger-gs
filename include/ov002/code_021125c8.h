@@ -58,7 +58,7 @@ public:
     virtual void Update(s32 frameStep);
     virtual void Release();
     virtual void QueueCommand(s32 command, s32 arg);
-    virtual void SetPosition(s32 a1, s32 a2);
+    virtual void SetPosition(s32 x, s32 y);
     virtual void SetPositionFx(struct Vec2 position);
     virtual void SetScale(struct Vec2 scale);
     void InitTextCanvas();

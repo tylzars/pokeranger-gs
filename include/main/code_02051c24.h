@@ -17,7 +17,7 @@ public:
     virtual ~CLineBase();
     virtual void Init(s32 capacity);
     virtual void Release();
-    virtual void AddPoint(s32 a1, s32 a2);
+    virtual void AddPoint(s32 x, s32 y);
     virtual void RemovePoints(s32 count);
     virtual void Clear();
     virtual s32 GetLength();
