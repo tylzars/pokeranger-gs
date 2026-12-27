@@ -95,4 +95,3 @@ extern class CMultiPlayPartnerAddFieldPartyState data_ov002_021291c0;
 extern class CFieldPartyAbsorbState data_ov002_02129234;
 extern class CFieldToGameOverState data_ov002_02129244;
 
-void func_ov002_020d8b24(s32 a0, s32 a1, s32 a2);

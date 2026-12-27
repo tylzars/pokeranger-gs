@@ -85,7 +85,7 @@ static inline BOOL func_ov003_02109744_inline2(UnkStruct_0200ab40 *a0) {
     return a0->mUnk_1c.mUnk_14 == 5;
 }
 
-s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, s32 a3, u8 *a4) {
+s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
     CTouchPanel *a;
     CPadKey *b;
 

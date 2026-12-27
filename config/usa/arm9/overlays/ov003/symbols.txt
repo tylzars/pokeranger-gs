@@ -454,7 +454,7 @@ _ZN14CCapturePlayer19func_ov003_020e27f8EP18Unkov003_020eb170B kind:function(arm
 _ZN14CCapturePlayer19func_ov003_020e2908EP18Unkov003_020eb170B kind:function(arm,size=0xa0) addr:0x020e2908
 _ZN14CCapturePlayer19func_ov003_020e29a8Eii kind:function(arm,size=0x124) addr:0x020e29a8
 _ZN14CCapturePlayer19func_ov003_020e2accEv kind:function(arm,size=0x30) addr:0x020e2acc
-_ZN14CCapturePlayer19func_ov003_020e2afcEiii kind:function(arm,size=0x294) addr:0x020e2afc
+_ZN14CCapturePlayer19func_ov003_020e2afcEP15CCapturePokemonii kind:function(arm,size=0x294) addr:0x020e2afc
 _ZN14CCapturePlayer19func_ov003_020e2d90Ei kind:function(arm,size=0x3c) addr:0x020e2d90
 _ZN14CCapturePlayer19func_ov003_020e2dccEi kind:function(arm,size=0x3c) addr:0x020e2dcc
 _ZN14CCapturePlayer19func_ov003_020e2e08Ei kind:function(arm,size=0x40) addr:0x020e2e08
@@ -1534,7 +1534,7 @@ _ZN13CSkyMenuStateD1Ev kind:function(arm,size=0x50) addr:0x02109548 weak
 _ZN26CSkyCaptureAddBrowserStateC1Ev kind:function(arm,size=0x2c) addr:0x02109598
 _ZN26CSkyCaptureAddBrowserState7func_v0EP17CStaffrollContext kind:function(arm,size=0x144) addr:0x021095c4
 _ZN26CSkyCaptureAddBrowserState4ProcEP11CSkyContexti kind:function(arm,size=0x3c) addr:0x02109708
-_ZN26CSkyCaptureAddBrowserState19func_ov003_02109744EP11CSkyContextiiPh kind:function(arm,size=0x528) addr:0x02109744
+_ZN26CSkyCaptureAddBrowserState19func_ov003_02109744EP11CSkyContextiP21CCaptureCommandManagePh kind:function(arm,size=0x528) addr:0x02109744
 _ZN26CSkyCaptureAddBrowserState7func_v5EP11CSkyContext kind:function(arm,size=0x90) addr:0x02109c6c
 _ZN26CSkyCaptureAddBrowserState7func_v4Ev kind:function(arm,size=0x34) addr:0x02109cfc
 _ZN26CSkyCaptureAddBrowserState7func_v3Ev kind:function(arm,size=0x70) addr:0x02109d30

@@ -298,8 +298,8 @@ void CCommuCaptureScene::func_ov003_020fe590() {
     }
 }
 
-s32 func_ov003_020fe698(void) {
-    return (s32) data_ov003_0211e234;
+CCaptureCommandManage *func_ov003_020fe698(void) {
+    return data_ov003_0211e234;
 }
 
 struct Unk020b8780 *func_ov003_020fe6a8(s32 a0) {

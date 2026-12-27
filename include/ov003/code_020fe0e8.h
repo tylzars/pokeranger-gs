@@ -17,7 +17,7 @@ s32 func_ov003_020fe3bc(s32 *args);
 s32 func_ov003_020fe3d8(s32 *args);
 s32 func_ov003_020fe3f4(s32 *args);
 s32 func_ov003_020fe410(s32 *args);
-s32 func_ov003_020fe698(void);
+class CCaptureCommandManage *func_ov003_020fe698(void);
 struct Unk020b8780 *func_ov003_020fe6a8(s32 a0);
 CCommuDataManager *func_ov003_020feb84(void);
 

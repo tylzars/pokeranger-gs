@@ -214,23 +214,23 @@ s32 func_ov002_0211cf28(void) {
 s32 func_ov002_0211cf4c(s32 *a0) {
     s32 v1;
     s32 v2;
-    s32 v3;
+    CFieldContext *v3;
 
     v1 = a0[0];
     v2 = a0[1];
-    v3 = (s32) data_ov002_021260e0;
+    v3 = data_ov002_021260e0;
     if (v3 != 0) {
-        func_ov002_020d8b24(v3, v1, v2);
+        v3->func_ov002_020d8b24(v1, v2);
     }
     return 0;
 }
 
 s32 func_ov002_0211cf74(void) {
-    s32 v1;
+    CFieldContext *v1;
 
-    v1 = (s32) data_ov002_021260e0;
+    v1 = data_ov002_021260e0;
     if (v1 != 0) {
-        func_ov002_020d8b24(v1, -1, -1);
+        v1->func_ov002_020d8b24(-1, -1);
     }
     return 0;
 }

@@ -2057,7 +2057,7 @@ s32 CFieldContext::func_ov002_020d8a9c(struct Unk020031ac *a1, s32 a2, s32 a3, s
     return v1;
 }
 
-void func_ov002_020d8b24(s32 a0, s32 a1, s32 a2) {
+void CFieldContext::func_ov002_020d8b24(s32 a1, s32 a2) {
     data_020bd32c.func_0205c3a4_inline()->mUnk_1df8.Set(a1, a2);
 }
 

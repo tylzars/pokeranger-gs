@@ -145,7 +145,7 @@ public:
     void func_ov003_020e3610(struct Unkov003_020d11d4C *a1);
     void func_ov003_020e43ec();
     s32 func_ov003_020e2908(struct Unkov003_020eb170B *a1);
-    s32 func_ov003_020e2afc(s32 a1, s32 a2, s32 a3);
+    s32 func_ov003_020e2afc(class CCapturePokemon *a1, s32 a2, s32 a3);
     void func_ov003_020e3164();
     s32 func_ov003_020e3298();
 

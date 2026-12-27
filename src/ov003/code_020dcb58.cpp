@@ -3127,7 +3127,7 @@ s32 CCapturePlayer::func_ov003_020e2acc() {
 
 extern s32 data_ov003_0211b2c8[];
 
-s32 CCapturePlayer::func_ov003_020e2afc(s32 a1, s32 a2, s32 a3) {
+s32 CCapturePlayer::func_ov003_020e2afc(CCapturePokemon *a1, s32 a2, s32 a3) {
     s32 v1;
     CCaptureContext *v2;
     s32 v4;

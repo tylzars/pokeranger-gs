@@ -93,7 +93,7 @@ void Unkov003_020d4fc0::func_ov003_020d4fc0() {
     if (x >= 1) {
         a0->mUnk_00[4] = 20;
     }
-    s32 d = (s32) &data_020bd32c;
+    Unk020bd32c *d = &data_020bd32c;
     s32 n = 0;
     for (s32 i = 0; i < 8; i++) {
         struct Unk020031ac *e = &p->mUnk_98.mUnk_00[i];

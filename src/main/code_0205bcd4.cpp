@@ -812,7 +812,7 @@ struct UnkU8x2 *Unk020bd32c::func_0205d9b8(s32 ba1) {
     return &func_0205c3a4_inline7()->mUnk_1445[a1];
 }
 
-s32 func_0205d9e8(s32 a0, u32 a1) {
+s32 func_0205d9e8(Unk020bd32c *a0, u32 a1) {
     if (a1 >= 0x1f4) {
         return 0;
     }

@@ -829,6 +829,7 @@ public:
         mUnk_1f1c = b;
     }
 
+    void func_ov002_020d8b24(s32 a1, s32 a2);
     s32 func_ov002_020d8b50();
     s32 func_ov002_020d8b70();
     void func_ov002_020f09e0_inline(u16 a, s16 b, s16 c, s16 d, u16 e) {
