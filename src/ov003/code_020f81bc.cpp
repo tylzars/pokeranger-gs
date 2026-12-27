@@ -67,14 +67,14 @@ Unkov003_0211e228::~Unkov003_0211e228() {
     func_ov003_020f82d4();
 }
 
-void Unkov003_0211e228::func_ov003_020f8228(void *a1) {
+void Unkov003_0211e228::func_ov003_020f8228(CActorDataManage *a1) {
     s32 v2;
     s32 v3;
 
     mUnk_1c8 = 0x18;
     mUnk_1c0 = new CCapturePokemonSkill[mUnk_1c8];
     for (v2 = 0; v2 < mUnk_1c8; v2++) {
-        mUnk_1c0[v2].func_02052e78(0x10, (CActorDataManage *) a1);
+        mUnk_1c0[v2].func_02052e78(0x10, a1);
     }
     v3 = 0;
     mUnk_1c4 = v3;

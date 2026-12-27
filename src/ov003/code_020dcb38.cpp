@@ -93,7 +93,7 @@
 
 Unkov003_020dcb38 data_ov003_0211e538;
 
-const s16 data_ov003_021195e0[4] = {1, 20, 180, 50};
+const UnkU16x4 data_ov003_021195e0 = {1, 20, 180, 50};
 
 const struct Unkov003_021195e8 data_ov003_021195e8[4] = {
     {0, 0, 120, 3276, 3276, 60},
@@ -104,7 +104,7 @@ const struct Unkov003_021195e8 data_ov003_021195e8[4] = {
 
 Unkov003_020dcb38::Unkov003_020dcb38() {
     mUnk_00 = data_ov003_021195e8;
-    mUnk_04 = (struct UnkU16x4 *) data_ov003_021195e0;
+    mUnk_04 = &data_ov003_021195e0;
 }
 
 typedef s32 (*FN)(...);

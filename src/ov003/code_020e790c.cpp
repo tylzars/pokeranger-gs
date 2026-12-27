@@ -485,7 +485,7 @@ s32 Unkov003_020e461c::func_ov003_020e88ec(u32 a1, s32 a2) {
     s32 v4;
     struct Unkov003_020e45d8 *v6;
     CCapturePlayer *v7;
-    u8 sp8[8];
+    Unk020031ac sp8;
     struct Unk020031ac sp0;
 
     if (v2 != 0xff) {
@@ -518,7 +518,7 @@ s32 Unkov003_020e461c::func_ov003_020e88ec(u32 a1, s32 a2) {
         }
     }
     v6 = data_ov003_0211e230;
-    v6->mUnk_00[a1]->mUnk_170.func_02052954((Unk020031ac *) sp8);
+    v6->mUnk_00[a1]->mUnk_170.func_02052954(&sp8);
     v7 = v6->mUnk_00[a2];
     if (v7->mUnk_23c == 3) {
         CCaptureDeltaLine *v8 = &mUnk_1c[a2];
@@ -529,7 +529,7 @@ s32 Unkov003_020e461c::func_ov003_020e88ec(u32 a1, s32 a2) {
     }
     func_ov003_020e78a0(&mUnk_1c[a1]);
     mUnk_1c[a1].mUnk_24 = 0;
-    mUnk_1c[a1].func_ov003_020e7b3c((Unk020031ac *) sp8, &sp0);
+    mUnk_1c[a1].func_ov003_020e7b3c(&sp8, &sp0);
     return v3 != 0 ? 2 : 1;
 }
 #pragma opt_propagation reset

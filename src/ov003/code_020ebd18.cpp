@@ -275,8 +275,8 @@ s32 Unkov003_020eb7c4::func_ov003_020ec24c(s32 a1, s32 a2) {
     struct Unkov003_0211e14c *v4;
     s32 v5;
     s32 v6;
-    s32 v7;
-    s32 v8;
+    struct Unk02010668 *v7;
+    struct Unk02010668 *v8;
     CActor *v9;
 
     v1 = mUnk_ed5;
@@ -290,11 +290,11 @@ s32 Unkov003_020eb7c4::func_ov003_020ec24c(s32 a1, s32 a2) {
     v4 = &data_ov003_0211e134.mUnk_18[mUnk_ed5];
     v5 = v4->mUnk_04;
     v6 = v5 != 0;
-    v7 = v6 != 0 ? (s32) func_0200e9cc(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, (s32) v4->mUnk_00, v5, 0, 0, 0, 0)
-                 : (s32) func_0200e9cc(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
+    v7 = v6 != 0 ? func_0200e9cc(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, (s32) v4->mUnk_00, v5, 0, 0, 0, 0)
+                 : func_0200e9cc(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     v8 = v7;
     if (v8 != 0) {
-        mUnk_ebc[mUnk_ed5].func_02010668((Unk02010668 *) v8, 0);
+        mUnk_ebc[mUnk_ed5].func_02010668(v8, 0);
         v9 = &mUnk_ebc[mUnk_ed5];
         v9->func_v5(1, 1);
     }
@@ -309,8 +309,8 @@ s32 Unkov003_020eb7c4::func_ov003_020ec3b4(s32 a1, s32 a2, s32 a3) {
     struct Unkov003_0211e14c *v4;
     s32 v5;
     s32 v6;
-    s32 v7;
-    s32 v8;
+    struct Unk02010668 *v7;
+    struct Unk02010668 *v8;
     CActor *v9;
 
     v1 = mUnk_ed5;
@@ -324,11 +324,11 @@ s32 Unkov003_020eb7c4::func_ov003_020ec3b4(s32 a1, s32 a2, s32 a3) {
     v4 = &data_ov003_0211e134.mUnk_18[mUnk_ed5];
     v5 = v4->mUnk_04;
     v6 = v5 != 0;
-    v7 = v6 != 0 ? (s32) func_0200e9cc(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, (s32) v4->mUnk_00, v5, 0, 0, 0, 0)
-                 : (s32) func_0200e9cc(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
+    v7 = v6 != 0 ? func_0200e9cc(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, (s32) v4->mUnk_00, v5, 0, 0, 0, 0)
+                 : func_0200e9cc(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     v8 = v7;
     if (v8 != 0) {
-        mUnk_ebc[mUnk_ed5].func_02010668((Unk02010668 *) v8, 0);
+        mUnk_ebc[mUnk_ed5].func_02010668(v8, 0);
         v9 = &mUnk_ebc[mUnk_ed5];
         v9->func_v5(1, 1);
     }

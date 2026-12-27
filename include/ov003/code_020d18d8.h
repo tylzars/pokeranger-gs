@@ -74,7 +74,7 @@ struct Unkov003_02117438B {
 struct Unkov003_0211e228 {
     Unkov003_0211e228();
     ~Unkov003_0211e228();
-    void func_ov003_020f8228(void *a1);
+    void func_ov003_020f8228(class CActorDataManage *a1);
     void func_ov003_020f82d4();
     void func_ov003_020f833c();
     void func_ov003_020f8378(s32 a1);

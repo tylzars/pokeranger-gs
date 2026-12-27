@@ -98,7 +98,7 @@
 
 extern "C" s32 _ZN15CCapturePokemonD1Ev(...);
 
-u8 data_ov003_0211e514[4];
+s32 data_ov003_0211e514;
 
 void func_ov003_020d43e4(struct Unk020031ac *a0, s32 a1, s32 a2, s32 a3) {
     if (a3 >= 1) {
@@ -112,7 +112,7 @@ UnkStruct_020d4908::UnkStruct_020d4908() {}
 
 UnkStruct_020d4908::~UnkStruct_020d4908() {}
 
-extern u8 data_ov003_0211e514[];
+extern s32 data_ov003_0211e514;
 
 void UnkStruct_020d4908::func_ov003_020d4774() {
     CActorDataManage *ge4dc = &data_ov003_0211e4dc;
@@ -149,7 +149,7 @@ void UnkStruct_020d4908::func_ov003_020d4774() {
         mUnk_1350.mUnk_130 = 0x8a8;
     }
     mUnk_152c = 0;
-    *(s32 *) data_ov003_0211e514 = 2;
+    data_ov003_0211e514 = 2;
 }
 
 void UnkStruct_020d4908::func_ov003_020d48fc(s32 a1) {

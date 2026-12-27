@@ -22,7 +22,7 @@ struct Unkov003_020dcb38 {
     Unkov003_020dcb38();
     ~Unkov003_020dcb38() {}
     /* 0 */ const struct Unkov003_021195e8 *mUnk_00;
-    /* 4 */ struct UnkU16x4 *mUnk_04;
+    /* 4 */ const struct UnkU16x4 *mUnk_04;
 };
 
 class CCaptureLineParticle : public CActor {
@@ -51,7 +51,7 @@ struct UnkStruct_020dce30 {
     /* 1e4 */ CCaptureStylerChargePoint mUnk_1e4;
 };
 
-extern const s16 data_ov003_021195e0[4];
+extern const struct UnkU16x4 data_ov003_021195e0;
 extern const struct Unkov003_021195e8 data_ov003_021195e8[4];
 
 void func_ov003_020dcb38(struct Unkov003_020dcb38 *a0);
