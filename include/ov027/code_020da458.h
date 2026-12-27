@@ -10,16 +10,10 @@
 
 struct LinkChildWork;
 struct Unkov027_020d8b60Z;
-struct Unkov027_020d9358Z;
 struct Unkov027_020da5a8;
 struct LinkTransfer;
 struct Unkov027_020da9fc;
 struct WirelessLink;
-
-struct Unkov027_020d9358Z {
-    /* 00 */ u8 pad_00[0x3b];
-    /* 3b */ u8 mUnk_3b;
-};
 
 extern "C" s32 GetCRC16(s32 a0, u8 *a1, s32 a2);
 

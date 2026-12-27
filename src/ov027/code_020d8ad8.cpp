@@ -24,16 +24,11 @@ struct LinkMember *DisconnectLinkMember(s32 a0) {
     return v1;
 }
 
-struct Unkov027_020d8b08Z {
-    /* 00 */ u8 pad_00[0xe];
-    /* 0e */ u16 mUnk_0e;
-};
-
 s32 TakeNextLinkChannel(void) {
-    struct Unkov027_020d8b08Z *v1;
+    struct Unkov027_020d8b60Z *v1;
     s32 v2;
 
-    v1 = (Unkov027_020d8b08Z *) (GetChildTable());
+    v1 = GetChildTable();
     v2 = v1->mUnk_0e;
     if ((v2 & 1) != 0) {
         v1->mUnk_0e = v2 & ~1;
@@ -92,91 +87,14 @@ struct Unk0208a800D_2 {
     /* 108 */ u8 pad_108[0x78];
 };
 
-struct Unkov027_020eaa60_2 {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ u16 mUnk_04;
-    /* 0006 */ u8 pad_06[0x2];
-    /* 0008 */ s32 mUnk_08;
-    /* 000c */ u16 mUnk_0c;
-    /* 000e */ u16 mUnk_0e;
-    /* 0010 */ u16 mUnk_10;
-    /* 0012 */ u16 mUnk_12;
-    /* 0014 */ u16 mUnk_14;
-    /* 0016 */ u16 mUnk_16;
-    /* 0018 */ u16 mUnk_18;
-    /* 001a */ u8 pad_1a[0x18];
-    /* 0032 */ u16 mUnk_32;
-    /* 0034 */ u16 mUnk_34;
-    /* 0036 */ u16 mUnk_36;
-    /* 0038 */ u8 pad_38[0x8];
-    /* 0040 */ s32 mUnk_40;
-    /* 0044 */ s32 mUnk_44;
-    /* 0048 */ s32 mUnk_48;
-    /* 004c */ s32 (*mUnk_4c)(...);
-    /* 0050 */ u16 mUnk_50;
-    /* 0052 */ u16 mUnk_52;
-    /* 0054 */ s32 mUnk_54;
-    /* 0058 */ s32 mUnk_58;
-    /* 005c */ u16 mUnk_5c;
-    /* 005e */ u16 mUnk_5e;
-    /* 0060 */ u16 mUnk_60;
-    /* 0062 */ u8 pad_62[0x3de];
-    /* 0440 */ struct Unk0208a800C_2 mUnk_440;
-    /* 0441 */ u8 pad_441[0xbf];
-    /* 0500 */ u16 mUnk_500;
-    /* 0502 */ u16 mUnk_502;
-    /* 0504 */ void *mUnk_504;
-    /* 0508 */ s32 (*mUnk_508)(...);
-    /* 050c */ u8 mUnk_50c;
-    /* 050d */ u8 mUnk_50d;
-    /* 050e */ u8 pad_50e[0xa];
-    /* 0518 */ u16 mUnk_518;
-    /* 051a */ u16 mUnk_51a;
-    /* 051c */ s32 (*mUnk_51c)(...);
-    /* 0520 */ u16 *mUnk_520;
-    /* 0524 */ u16 mUnk_524;
-    /* 0526 */ u16 mUnk_526;
-    /* 0528 */ u16 mUnk_528;
-    /* 052a */ u16 mUnk_52a;
-    /* 052c */ u16 mUnk_52c;
-    /* 052e */ u8 pad_52e[0x2];
-    /* 0530 */ u16 mUnk_530;
-    /* 0532 */ u8 pad_532[0x6];
-    /* 0538 */ u16 mUnk_538;
-    /* 053a */ u8 pad_53a[0xe];
-    /* 0548 */ u16 mUnk_548;
-    /* 054a */ u8 pad_54a[0x96];
-    /* 05e0 */ u16 mUnk_5e0;
-    /* 05e2 */ u16 mUnk_5e2;
-    /* 05e4 */ s32 mUnk_5e4;
-    /* 05e8 */ s32 mUnk_5e8;
-    /* 05ec */ s32 mUnk_5ec;
-    /* 05f0 */ u8 pad_5f0[0x10];
-    /* 0600 */ struct Unk0208a800D_2 mUnk_600;
-    /* 0780 */ u8 pad_780[0x800];
-    /* 0f80 */ u8 mUnk_f80[0xe0];
-    /* 1060 */ u8 mUnk_1060[0x240];
-    /* 12a0 */ s32 mUnk_12a0;
-    /* 12a4 */ s32 mUnk_12a4;
-    /* 12a8 */ u8 pad_12a8[0x100];
-    /* 13a8 */ s32 mUnk_13a8;
-    /* 13ac */ s32 (*mUnk_13ac)(...);
-    /* 13b0 */ s32 mUnk_13b0;
-    /* 13b4 */ u8 pad_13b4[0xc];
-    /* 13c0 */ u8 mUnk_13c0[0x20];
-    /* 13e0 */ u8 mUnk_13e0[0xa20];
-    /* 1e00 */ struct Unk02086830 mUnk_1e00;
-    /* 261e */ u8 pad_261e[0x2];
-};
-
 s32 SetLinkBeaconAndTgid(void) {
-    struct Unkov027_020eaa60_2 *v1;
+    ParentParameter *v1;
     s32 v2;
 
-    v1 = (Unkov027_020eaa60_2 *) (GetLinkParentParameter());
-    v1->mUnk_18 = WM_GetDispersionBeaconPeriod();
+    v1 = GetLinkParentParameter();
+    v1->mBeaconPeriod = WM_GetDispersionBeaconPeriod();
     v2 = WM_GetNextTgid();
-    v1->mUnk_0c = v2;
+    v1->mTgid = v2;
     return v2;
 }
 
@@ -185,7 +103,7 @@ s32 InitLinkScanParam(void) {
 
     v1 = GetScanParameter();
     v1->mScanBuf = GetBeaconBuffer();
-    v1->mChannel = ((Unkov027_020eaa60_2 *) GetLinkParentParameter())->mUnk_32;
+    v1->mChannel = GetLinkParentParameter()->mChannel;
     v1->mMaxChannelTime = WM_GetDispersionScanPeriod();
     v1->mBssid[0] = 0xff;
     v1->mBssid[1] = 0xff;
@@ -308,23 +226,16 @@ struct Unkov027_020d8d78 {
     /* 0a */ u16 mUnk_0a;
 };
 
-struct Unkov027_020d8d78Z {
-    /* 00 */ u8 pad_00[0xd];
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ u8 mUnk_10;
-};
-
 void MeasureLinkChannelCallback(Unkov027_020d8d78 *a0) {
     s32 v1;
-    struct Unkov027_020d8d78Z *v2;
+    struct Unkov027_020d8b60Z *v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
     v1 = a0->mUnk_02;
     if (v1 == 0) {
-        v2 = (Unkov027_020d8d78Z *) (GetChildTable());
+        v2 = GetChildTable();
         v3 = a0->mUnk_0a;
         v4 = v2->mUnk_0d;
         if (v4 > v3) {
@@ -372,9 +283,7 @@ void LinkParentParameterCallback(Unkov027_020d8cc8 *a0) {
     ResetLinkOnError();
 }
 
-struct Unkov027_020d8e40;
-
-struct Unk020d8e40 {
+struct Unkov027_020d8e40 {
     /* 00 */ u8 pad_00[0x2];
     /* 02 */ u16 mUnk_02;
     /* 04 */ u8 pad_04[0x4];
@@ -412,8 +321,7 @@ static inline struct Unk020d8e40H StartLinkParentCallback_inline2(u8 *a0) {
 
 enum func_ov027_020d8e40_inline3_enum { func_ov027_020d8e40_inline3_enum_0, func_ov027_020d8e40_inline3_enum_1 };
 
-void StartLinkParentCallback(Unkov027_020d8e40 *a) {
-    struct Unk020d8e40 *a0 = (Unk020d8e40 *) a;
+void StartLinkParentCallback(Unkov027_020d8e40 *a0) {
     struct Unkov027_020d8b60Z *v1;
     struct LinkMember *v2;
     struct Unk020d8e40G v3;
@@ -635,7 +543,7 @@ void EndLinkScanCallback(Unkov027_020d8cc8 *a0) {
         if (GetWirelessRole() != 1) {
             return;
         }
-        if ((u32) (((Unkov027_020d9358Z *) GetParentTable())->mUnk_3b << 0x18) >> 0x1c != 2) {
+        if (GetParentTable()->mUnk_3b_4 != 2) {
             return;
         }
         if (RequestLinkConnect() == 0) {

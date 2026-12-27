@@ -67,36 +67,22 @@ s32 GetMacTailOfMemberWithNotice(s32 a0) {
     return GetLinkPeerMacTail(FindMemberWithNotice(a0));
 }
 
-struct Unkov027_020da658_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unkov027_020da9fc *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u8 mUnk_1a;
-    /* 1b */ u8 mUnk_1b;
-    /* 1c */ u8 mUnk_1c;
-};
-
 void StartLinkSend(void *a0, s32 a1, s32 a2) {
-    struct Unkov027_020da658_2 *v1;
+    struct LinkTransfer *v1;
 
-    v1 = (Unkov027_020da658_2 *) (GetTransfer());
+    v1 = GetTransfer();
     if (a2 > 0xf0) {
         return;
     }
-    v1->mUnk_18 = 1;
-    v1->mUnk_19 = 0;
-    v1->mUnk_00 = (s32) a0;
-    v1->mUnk_04 = (s32) a0;
-    v1->mUnk_10 = a1;
+    v1->mDirection = 1;
+    v1->mState = 0;
+    v1->mBuffer = a0;
+    v1->mData = a0;
+    v1->mSize = a1;
     v1->mUnk_14 = a1;
-    v1->mUnk_1a = 0x78;
-    v1->mUnk_1b = 0;
-    v1->mUnk_1c = a2;
+    v1->mTimer = 0x78;
+    v1->mRepliesRemaining = 0;
+    v1->mPacketType = a2;
 }
 
 void StartLinkNoticeWait(void) {
@@ -118,18 +104,18 @@ void StartLinkNoticeWait(void) {
 }
 
 void StartLinkReceive(s32 a0) {
-    struct Unkov027_020da658_2 *v1;
+    struct LinkTransfer *v1;
 
-    v1 = (Unkov027_020da658_2 *) (GetTransfer());
-    v1->mUnk_18 = 2;
-    v1->mUnk_19 = 3;
-    v1->mUnk_00 = a0;
-    v1->mUnk_04 = a0;
-    v1->mUnk_10 = 0x30;
+    v1 = GetTransfer();
+    v1->mDirection = 2;
+    v1->mState = 3;
+    v1->mBuffer = (void *) a0;
+    v1->mData = (void *) a0;
+    v1->mSize = 0x30;
     v1->mUnk_14 = 0;
-    v1->mUnk_1a = 0x78;
-    v1->mUnk_1b = 0;
-    v1->mUnk_1c = 0xfe;
+    v1->mTimer = 0x78;
+    v1->mRepliesRemaining = 0;
+    v1->mPacketType = 0xfe;
 }
 
 s32 IsLinkSendDone(void) {
