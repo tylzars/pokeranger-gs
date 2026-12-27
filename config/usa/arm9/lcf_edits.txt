@@ -372,11 +372,11 @@ alias func_02004404 _ZN18UnkStruct_0200430413func_02004404Ej 0
 alias func_0200446c _ZN18UnkStruct_0200430413func_0200446cEi 0
 alias func_020044a8 _ZN18UnkStruct_0200430413func_020044a8Ei 0
 alias func_020044f8 _ZN18UnkStruct_0200430413func_020044f8Ei 0
-alias func_02004560 _ZN18UnkStruct_0200430413func_02004560Ei 0
-alias func_020045e8 _ZN18UnkStruct_0200430413func_020045e8Ei 0
+alias func_02004560 _ZN18UnkStruct_0200430413func_02004560Et 0
+alias func_020045e8 _ZN18UnkStruct_0200430413func_020045e8Et 0
 alias func_020045fc _ZN18UnkStruct_0200430413func_020045fcEi 0
-alias func_0200468c _ZN18UnkStruct_0200430413func_0200468cEi 0
-alias func_02004718 _ZN18UnkStruct_0200430413func_02004718Ei 0
+alias func_0200468c _ZN18UnkStruct_0200430413func_0200468cEt 0
+alias func_02004718 _ZN18UnkStruct_0200430413func_02004718Et 0
 alias func_0200472c _ZN18UnkStruct_0200430413func_0200472cEv 0
 alias func_02004cf0 _ZN18UnkStruct_0200430413func_02004cf0Ev 0
 alias func_02005044 _ZN18UnkStruct_0200430413func_02005044Ev 0
@@ -980,7 +980,7 @@ alias func_02043f58 _Z13func_02043f58iti 0
 alias func_02043f8c _Z13func_02043f8cv 0
 alias func_02043fe8 _ZN17CCommuDataManager13func_02043fe8Ev 0
 alias func_02044024 _ZN17CCommuDataManager13func_02044024Ei 0
-alias func_02044060 _ZN17CCommuDataManager13func_02044060Eii 0
+alias func_02044060 _ZN17CCommuDataManager13func_02044060Eti 0
 alias func_020440b4 _ZN17CCommuDataManager13func_020440b4Ei 0
 alias func_020440f0 _ZN17CCommuDataManager13func_020440f0Ei 0
 alias func_02044134 _Z13func_02044134iii 0
@@ -1006,7 +1006,7 @@ alias func_02046500 _ZN11CCommuScene13func_02046500Ei 0
 alias func_020474c0 _Z13func_020474c0PKcz 0
 alias func_020474cc _ZN11Unk020474ccC1Ev 0
 alias func_020474e0 _ZN11Unk020474ccD1Ev 0
-alias func_02047798 _Z13func_02047798i 0
+alias func_02047798 _Z13func_02047798t 0
 alias func_020477e0 _ZN11Unk020474cc13func_020477e0Ei 0
 alias func_0204785c _ZN11Unk020474cc13func_0204785cEv 0
 alias func_02048510 _Z13func_02048510v 0
@@ -1068,7 +1068,7 @@ alias func_0204aaa0 _Z13func_0204aaa0i 0
 alias func_0204ab3c _Z13func_0204ab3cP15WirelessMessage 0
 alias func_0204ac08 _Z13func_0204ac08PFvP15WirelessMessageEi 0
 alias func_0204ac28 _Z13func_0204ac28v 0
-alias func_0204ac88 _Z13func_0204ac88i 0
+alias func_0204ac88 _Z13func_0204ac88t 0
 alias func_0204ad64 _Z13func_0204ad64v 0
 alias func_0204adb4 _Z13func_0204adb4v 0
 alias func_0204ae08 _Z13func_0204ae08P15WirelessMessage 0
@@ -1169,7 +1169,7 @@ alias func_02054620 _ZN13CPokemonSkill13func_02054620Ev 0
 alias func_02054640 _ZN13CPokemonSkill13func_02054640Ev 0
 alias func_02054708 _Z13func_02054708P11Unk02054708 0
 alias func_02054830 _ZN13CPokemonSkill13func_02054830EP24CActorEffectPokemonSkill 0
-alias func_02054cbc _ZN13CPokemonSkill13func_02054cbcEi 0
+alias func_02054cbc _ZN13CPokemonSkill13func_02054cbcEt 0
 alias func_02054e98 _ZN13CPokemonSkill13func_02054e98Ei 0
 alias func_02054fc4 _ZN13CPokemonSkill13func_02054fc4Ei 0
 alias func_02054fe4 _ZN13CPokemonSkill13func_02054fe4Eiiii 0
@@ -6240,7 +6240,7 @@ alias func_0202216c _ZN10CFaderBaseC2Ev 0
 alias func_0202218c _ZN10CFaderBaseD1Ev 0
 alias func_02022190 _ZN10CFaderBaseD0Ev 0
 alias func_02022204 _ZN10CFaderBase13func_02022204Ev 0
-alias func_02022284 _ZN10CFaderBase13func_02022284Eiii 0
+alias func_02022284 _ZN10CFaderBase13func_02022284Eisi 0
 alias func_02022324 _ZN10CFaderBase13func_02022324Eii 0
 alias func_02022414 _ZN18UnkStruct_020b61b0C1Ev 0
 alias func_02022450 _ZN18UnkStruct_020b61b0D1Ev 0

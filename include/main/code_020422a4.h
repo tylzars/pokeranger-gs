@@ -447,7 +447,7 @@ public:
     s32 func_02044790();
     void func_02043fe8();
     void func_02044024(s32 a1);
-    void func_02044060(s32 a1, s32 a2);
+    void func_02044060(u16 a1, s32 a2);
     void func_020440b4(s32 a1);
     void func_020440f0(s32 a1);
     void func_0204413c(u16 a1);

@@ -64,7 +64,7 @@ void DC_WaitWriteBufferEmpty(void);
 }
 #endif
 
-s32 func_0204ac88(s32 a0);
+s32 func_0204ac88(u16 a0);
 s32 func_0204ad64(void);
 void func_0204adb4(void);
 void func_0204ae08(WirelessMessage *a0);

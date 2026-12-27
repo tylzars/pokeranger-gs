@@ -45,11 +45,11 @@ struct UnkStruct_02004304 {
     s32 func_0200446c(s32 a1);
     s32 func_020044a8(s32 a1);
     void func_020044f8(s32 a1);
-    s32 func_02004560(s32 a1);
-    void func_020045e8(s32 a1);
+    s32 func_02004560(u16 a1);
+    void func_020045e8(u16 a1);
     s32 func_020045fc(s32 a1);
-    s32 func_0200468c(s32 a1);
-    void func_02004718(s32 a1);
+    s32 func_0200468c(u16 a1);
+    void func_02004718(u16 a1);
     s32 func_0200472c();
     s32 func_02004774(s32 a1);
     s32 func_02004cf0();

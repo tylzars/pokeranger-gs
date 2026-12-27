@@ -1161,7 +1161,7 @@ void CPokemonSkill::func_02054900(s32 a1) {
     func_02054710(v3, &v2);
 }
 
-void CPokemonSkill::func_02054cbc(s32 a1) {
+void CPokemonSkill::func_02054cbc(u16 a1) {
     s32 v1;
     void *v2;
     CActorEffectPokemonSkill *v3;

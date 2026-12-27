@@ -111,7 +111,7 @@ s32 Unk020474cc::func_0204751c() {
     return 0;
 }
 
-void func_02047798(s32 a0) {
+void func_02047798(u16 a0) {
     data_020b874c.mUnk_0e = a0;
 }
 

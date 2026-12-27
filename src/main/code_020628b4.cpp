@@ -113,7 +113,7 @@ s32 Unk020628b4::func_020629c8(s32 a1) {
     v1 = mUnk_4000;
     switch (v1) {
         case 0:
-            mUnk_4004->func_02004560((u16) (a1 + 2));
+            mUnk_4004->func_02004560((a1 + 2));
             mUnk_4000 = 1;
             break;
         case 1:
@@ -139,7 +139,7 @@ s32 Unk020628b4::func_02062a58(s32 a1) {
     v1 = mUnk_4000;
     switch (v1) {
         case 0:
-            mUnk_4004->func_020045e8((u16) (a1 + 2));
+            mUnk_4004->func_020045e8((a1 + 2));
             mUnk_4000 = 1;
             break;
         case 1:
@@ -173,7 +173,7 @@ s32 Unk020628b4::func_02062b04(s32 a1) {
     v1 = mUnk_4000;
     switch (v1) {
         case 0:
-            mUnk_4004->func_0200468c((u16) (a1 + 2));
+            mUnk_4004->func_0200468c((a1 + 2));
             mUnk_4000 = 1;
             break;
         case 1:
@@ -199,7 +199,7 @@ s32 Unk020628b4::func_02062b88(s32 a1) {
     v1 = mUnk_4000;
     switch (v1) {
         case 0:
-            mUnk_4004->func_02004718((u16) (a1 + 2));
+            mUnk_4004->func_02004718((a1 + 2));
             mUnk_4000 = 1;
             break;
         case 1:

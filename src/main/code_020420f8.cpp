@@ -871,7 +871,7 @@ void CCommuDataManager::func_02044024(s32 a1) {
     data_020b874c.mUnk_0e = a1 & 0xff;
 }
 
-void CCommuDataManager::func_02044060(s32 a1, s32 a2) {
+void CCommuDataManager::func_02044060(u16 a1, s32 a2) {
     func_02043c74(3, 0);
     func_v29();
     data_020b874c.mUnk_0e = (a2 & 0xff) | (u16) ((u16) (a1 << 8) & 0xff00);

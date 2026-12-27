@@ -60,7 +60,7 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
             v2->func_02054900(a0->mUnk_08);
             break;
         case 2:
-            v2->func_02054cbc((u16) a0->mUnk_08);
+            v2->func_02054cbc(a0->mUnk_08);
             break;
         case 3:
             v2->func_02054e98(a0->mUnk_08);

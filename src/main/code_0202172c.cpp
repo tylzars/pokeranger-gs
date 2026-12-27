@@ -604,7 +604,7 @@ void CFaderBase::func_02022234() {
     mUnk_20 = 1;
 }
 
-void CFaderBase::func_02022284(s32 a1, s32 a2, s32 a3) {
+void CFaderBase::func_02022284(s32 a1, s16 a2, s32 a3) {
     if (a1 == 0) {
         func_v3(a3);
         mUnk_20 = 0;

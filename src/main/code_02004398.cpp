@@ -124,7 +124,7 @@ void UnkStruct_02004304::func_020044f8(s32 a1) {
     mUnk_6a = a1;
 }
 
-s32 UnkStruct_02004304::func_02004560(s32 a1) {
+s32 UnkStruct_02004304::func_02004560(u16 a1) {
     s32 v1;
 
     func_020044f8(a1);
@@ -146,7 +146,7 @@ s32 UnkStruct_02004304::func_02004560(s32 a1) {
     return 0;
 }
 
-void UnkStruct_02004304::func_020045e8(s32 a1) {
+void UnkStruct_02004304::func_020045e8(u16 a1) {
     mUnk_70 = 0;
     func_020045fc(a1);
 }
@@ -173,7 +173,7 @@ s32 UnkStruct_02004304::func_020045fc(s32 a1) {
     return 0;
 }
 
-s32 UnkStruct_02004304::func_0200468c(s32 a1) {
+s32 UnkStruct_02004304::func_0200468c(u16 a1) {
     s32 v1;
 
     func_020044f8(a1);
@@ -195,7 +195,7 @@ s32 UnkStruct_02004304::func_0200468c(s32 a1) {
     return 0;
 }
 
-void UnkStruct_02004304::func_02004718(s32 a1) {
+void UnkStruct_02004304::func_02004718(u16 a1) {
     mUnk_70 = 1;
     func_020045fc(a1);
 }

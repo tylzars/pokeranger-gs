@@ -125,7 +125,7 @@ void Unk020b6208::func_0202299c(s32 a1) {
     }
     v2 = new UnkStruct_02004304(mUnk_24c);
     mUnk_04 = v2;
-    v2->func_02004560((u16) a1);
+    v2->func_02004560(a1);
 }
 
 void Unk020b6208::func_02022a04(s32 a1) {
@@ -140,7 +140,7 @@ void Unk020b6208::func_02022a04(s32 a1) {
     }
     v2 = new UnkStruct_02004304(mUnk_24c);
     mUnk_04 = v2;
-    v2->func_020045e8((u16) a1);
+    v2->func_020045e8(a1);
 }
 
 void Unk020b6208::func_02022a6c(s32 a1) {
@@ -155,7 +155,7 @@ void Unk020b6208::func_02022a6c(s32 a1) {
     }
     v2 = new UnkStruct_02004304(mUnk_24c);
     mUnk_04 = v2;
-    v2->func_0200468c((u16) a1);
+    v2->func_0200468c(a1);
 }
 
 void Unk020b6208::func_02022ad4(s32 a1) {
@@ -170,7 +170,7 @@ void Unk020b6208::func_02022ad4(s32 a1) {
     }
     v2 = new UnkStruct_02004304(mUnk_24c);
     mUnk_04 = v2;
-    v2->func_02004718((u16) a1);
+    v2->func_02004718(a1);
 }
 
 s32 Unk020b6208::func_02022b3c() {

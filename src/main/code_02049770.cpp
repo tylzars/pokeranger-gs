@@ -1101,7 +1101,7 @@ s32 func_0204ac28(void) {
     return data_020ba626;
 }
 
-s32 func_0204ac88(s32 a0) {
+s32 func_0204ac88(u16 a0) {
     s16 v1;
     u16 v2;
     s32 v5;

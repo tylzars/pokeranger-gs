@@ -17,7 +17,7 @@ public:
     void func_020221d0(s32 a1);
     void func_02022204();
     void func_02022234();
-    void func_02022284(s32 a1, s32 a2, s32 a3);
+    void func_02022284(s32 a1, s16 a2, s32 a3);
     void func_020222e4(s32 a1, s32 a2);
     void func_02022324(s32 a1, s32 a2);
     s32 func_020223a4();
