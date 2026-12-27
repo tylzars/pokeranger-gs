@@ -40,7 +40,7 @@ s32 CCommuFieldUpper::func_v5() {
     s32 v2;
 
     if (mUnk_04) {
-        v2 = func_0204decc((struct Unk01ff8050B **) mUnk_04);
+        v2 = func_0204decc(mUnk_04);
         mUnk_08 = v2;
         if (v2 != 0) {
             return mUnk_04->func_v7();
@@ -135,11 +135,11 @@ void CCommuFieldUpper::func_0204c234(s32 a1) {
 }
 
 void CCommuFieldUpper::func_0204c244() {
-    struct Unk01ff8050B **v1;
+    CCommuFieldUpperNormal *v1;
 
-    v1 = (Unk01ff8050B **) mUnk_04;
+    v1 = mUnk_04;
     if (!v1) {
         return;
     }
-    (*v1)->mUnk_2c(v1);
+    v1->func_v11();
 }

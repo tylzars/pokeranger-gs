@@ -367,7 +367,7 @@ public:
     void func_0202a1d0(s32 a1);
     void func_0202a23c(s32 a1);
     void func_0202a290(s32 a1);
-    struct Unk01ff8050B **func_0202a30c();
+    class CActor *func_0202a30c();
     void func_0202a1c0(struct Unk02010668 *a1);
 
     /* 000 */ CNCGRFile mUnk_00;
@@ -381,7 +381,7 @@ public:
     /* 298 */ CActorManage mUnk_298;
     /* 2ac */ u16 mUnk_2ac;
     /* 2ae */ u16 mUnk_2ae;
-    /* 2b0 */ struct Unk01ff8050B **mUnk_2b0[20];
+    /* 2b0 */ class CActor *mUnk_2b0[20];
 };
 
 struct Unk02022c14B {

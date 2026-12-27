@@ -183,23 +183,17 @@ void CTutorialManage::func_v3() {
 }
 
 void CTutorialManage::func_02063360() {
-    struct Unk01ff8050B **v1;
-
     func_020633ec();
     gGameData.mUnk_124 = 1;
     gChapterProgress.mUnk_94 = 2;
     mUnk_14->func_02064558();
-    v1 = (struct Unk01ff8050B **) mUnk_14;
-    (*v1)->mUnk_18(v1);
+    mUnk_14->func_v6();
     mUnk_20 = mUnk_20 | 1;
 }
 
 void CTutorialManage::func_020633b4() {
-    struct Unk01ff8050B **v1;
-
     mUnk_14->func_02064558();
-    v1 = (struct Unk01ff8050B **) mUnk_14;
-    (*v1)->mUnk_1c(v1);
+    mUnk_14->func_v7();
     func_02063410();
     mUnk_20 = mUnk_20 & ~1;
 }

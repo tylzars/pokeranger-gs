@@ -15,7 +15,7 @@ class UnkStruct_0204e5d0 {
 public:
     UnkStruct_0204e5d0();
     ~UnkStruct_0204e5d0();
-    void func_0204e5d8(class UnkStruct_02016094 *a1, struct Unk01ff8050B **a2);
+    void func_0204e5d8(class UnkStruct_02016094 *a1, class CCommuDataManager *a2);
     void func_0204e620();
     void func_0204e640();
     void func_0204e650(char *a1, s32 a2, s32 a3, s32 a4);
@@ -27,7 +27,7 @@ public:
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
-    /* 08 */ struct Unk01ff8050B **mUnk_08;
+    /* 08 */ class CCommuDataManager *mUnk_08;
     /* 0c */ char mUnk_0c[0x40];
     /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 mUnk_50;

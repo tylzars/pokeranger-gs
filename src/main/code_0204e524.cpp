@@ -33,7 +33,7 @@ UnkStruct_0204e5d0::UnkStruct_0204e5d0() {}
 
 UnkStruct_0204e5d0::~UnkStruct_0204e5d0() {}
 
-void UnkStruct_0204e5d0::func_0204e5d8(class UnkStruct_02016094 *a1, struct Unk01ff8050B **a2) {
+void UnkStruct_0204e5d0::func_0204e5d8(class UnkStruct_02016094 *a1, CCommuDataManager *a2) {
     mUnk_04 = a1;
     mUnk_08 = a2;
     mUnk_00 = 0;
@@ -150,9 +150,9 @@ void UnkStruct_0204e5d0::func_0204e9e8() {
     s32 v13;
     s32 v14;
 
-    v1 = (CCommuDataManager *) mUnk_08;
+    v1 = mUnk_08;
     v2 = v1->func_v29();
-    if (((CCommuDataManager *) mUnk_08)->func_02043d20(v2 & 0xff) == 4) {
+    if (mUnk_08->func_02043d20(v2 & 0xff) == 4) {
         if ((mUnk_00 & 0x80) != 0) {
             v3 = 1;
         } else {

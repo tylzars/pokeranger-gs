@@ -1466,8 +1466,8 @@ void CFieldTargetClearState::func_ov002_020de528() {
     v3 = (s32) v1->func_02024c78(0x10d);
     v4 = 0x1000;
     for (v2 = 0; v2 < 0x11; v2++) {
-        v6 = (CActor *) v1->mUnk_4e8.func_0202a30c();
-        v6->func_02010668((Unk02010668 *) v3, 0);
+        v6 = v1->mUnk_4e8.func_0202a30c();
+        (v6)->func_02010668((Unk02010668 *) v3, 0);
         v6->mUnk_08 = v2 | 0x40000000;
         if (v2 == 0) {
             v6->func_v5(1, 0);

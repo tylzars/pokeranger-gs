@@ -358,7 +358,7 @@ void UnkStruct_02029a00::func_02029808(s32 a1, s32 a2) {
         return;
     }
     for (v10 = 0; v10 < 0x14; v10++) {
-        mUnk_2b0[mUnk_2ae] = (struct Unk01ff8050B **) mUnk_298.func_02012934(0, 1);
+        mUnk_2b0[mUnk_2ae] = mUnk_298.func_02012934(0, 1);
         if (mUnk_2b0[mUnk_2ae] != 0) {
             mUnk_2ae++;
         }

@@ -191,7 +191,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
             }
             s32 a = data_020aa0c8.mUnk_1c;
             data_020aa0c8.func_02000ff0(1);
-            mUnk_16c->func_0204e5d8(mUnk_29c, (struct Unk01ff8050B **) mUnk_04);
+            mUnk_16c->func_0204e5d8(mUnk_29c, mUnk_04);
             mUnk_304 = 4;
             if (mUnk_2f8) {
                 delete mUnk_2f8;
@@ -910,8 +910,8 @@ void CCommuFieldUpperNormal::func_v13(s32 a1) {
     v1->func_v8(a1);
 }
 
-s32 func_0204decc(struct Unk01ff8050B **a0) {
-    return (*a0)->mUnk_14(a0);
+s32 func_0204decc(CCommuFieldUpperNormal *a0) {
+    return a0->func_v5();
 }
 
 void CCommuFieldUpperNormal::func_v12(s32 a1, s32 a2) {

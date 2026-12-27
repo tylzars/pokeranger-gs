@@ -348,9 +348,9 @@ void UnkStruct_02029a00::func_0202a2e0(s32 a1) {
     func_0202a1c0(v2->mUnk_04);
 }
 
-struct Unk01ff8050B **UnkStruct_02029a00::func_0202a30c() {
+CActor *UnkStruct_02029a00::func_0202a30c() {
     u32 v1;
-    struct Unk01ff8050B **v2;
+    CActor *v2;
 
     v1 = mUnk_2ac;
     if (v1 < mUnk_2ae) {
@@ -358,7 +358,7 @@ struct Unk01ff8050B **UnkStruct_02029a00::func_0202a30c() {
         mUnk_2ac = v1 + 1;
         return v2;
     }
-    return (struct Unk01ff8050B **) mUnk_298.func_02012934(0, 1);
+    return mUnk_298.func_02012934(0, 1);
 }
 
 s32 UnkStruct_02029a00::func_0202a34c(s32 a1, s32 a2) {
