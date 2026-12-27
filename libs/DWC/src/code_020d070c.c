@@ -2,6 +2,9 @@
 #include "code_020792f0.h"
 #include "code_02085048.h"
 #include "code_020858dc.h"
+#include "code_020d00c0.h"
+#include "code_020d0164.h"
+s32 ResetBeaconRadio(void);
 
 extern struct BeaconDownloadControl gBeaconDownloadControl;
 

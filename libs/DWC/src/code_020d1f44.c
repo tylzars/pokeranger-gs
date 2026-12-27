@@ -1,4 +1,9 @@
 #include "code_020d1f44.h"
+#include "code_020d0ddc.h"
+#include "code_020d4a3c.h"
+#include "code_020d4d18.h"
+#include "ov027/code_020d0d58.h"
+#include "ov027/code_020d1a14_ov027.h"
 
 void SetShareUpdateFunc(void (*updateFunc)(void), s32 value) {
     gShareWork->mUpdateFunc = updateFunc;

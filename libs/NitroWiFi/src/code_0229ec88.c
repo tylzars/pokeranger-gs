@@ -12,6 +12,9 @@
 #include "tcp_ip_stack.h"
 #include "code_02076f40.h"
 #include "code_0229f740.h"
+#include "code_02077ff0.h"
+#include "code_0229dc6c.h"
+#include "code_0229fcb8.h"
 
 s32 SOCL_WriteTo(u32 socketHandle, void *buffer, u32 length, u16 remotePort, u32 peerAddr, u32 flags) {
     volatile SOCLSocket *volatileSocket;

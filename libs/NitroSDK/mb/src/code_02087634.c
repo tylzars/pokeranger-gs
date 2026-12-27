@@ -1,5 +1,6 @@
 #include "code_02087634.h"
 #include "code_020892e8.h"
+#include "code_020887fc.h"
 
 void MBi_CommChangeParentState(u32 child, u32 value, void *data) {
     if (IsChildAidValid(child) != 0) {

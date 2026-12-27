@@ -3,6 +3,8 @@
 #include "code_02275ab8.h"
 #include "code_02275b70.h"
 #include "ov004/code_02275b70.h"
+#include "code_02079d64.h"
+#include "code_022a5324.h"
 
 struct InetGlobals gInetGlobals;
 

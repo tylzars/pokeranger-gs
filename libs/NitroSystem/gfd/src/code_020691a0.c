@@ -1,4 +1,6 @@
 #include "code_020691a0.h"
+#include "code_02068e84.h"
+#include "vram_transfer_queue.h"
 
 void ResetTaskQueue_(NNSGfdVramTransferTaskQueue *queue) {
     u32 zero;

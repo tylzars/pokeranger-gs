@@ -5,6 +5,7 @@
 #include "ov027/code_020d0d58.h"
 #include "code_020d0d4c.h"
 #include "code_020d2934.h"
+void *AllocMemory(s32 size, s32 alignment);
 
 u8 gDefaultSessionOpenData[32] = {0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0,
                                   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};

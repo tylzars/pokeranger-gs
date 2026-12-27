@@ -3,6 +3,19 @@
 #include "code_02076f40.h"
 #include "code_02083370.h"
 #include "code_020830cc.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_02076810.h"
+#include "code_0207699c.h"
+#include "code_020776b4.h"
+#include "code_020793dc.h"
+#include "code_0207a20c.h"
+#include "code_02083090.h"
+#include "code_02084568.h"
+#include "os_interrupt.h"
+#include "processor_interrupt_flags_and_halt.h"
+
+void DC_FlushAll(void);
+void DC_WaitWriteBufferEmpty(void);
 
 u8 gRomBaseOffset[0x20];
 CARDRomStat gRomReadState __attribute__((aligned(32)));

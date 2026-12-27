@@ -9,6 +9,9 @@
 #include "code_0229ea30.h"
 #include "code_020776b4.h"
 #include "code_0229fcb8.h"
+#include "code_0229dc6c.h"
+#include "code_0229e60c.h"
+#include "tcp_ip_stack.h"
 
 s32 SOCLi_ReadCallBack(SOCLiCommandPacket *packet) {
     SOCLiCommandRead *command = (SOCLiCommandRead *) packet;

@@ -3,6 +3,8 @@
 #include "code_0208e2f0.h"
 #include "types.h"
 #include "code_0226f034.h"
+#include "ssid_wep_decode.h"
+void MakeUsbWepKey(const u8 *name, u8 *wepKey);
 
 char gShopSsidPrefix[] = "NDWCSHAP";
 void DecodeSsid(const u8 *ssid, u8 *decoded);

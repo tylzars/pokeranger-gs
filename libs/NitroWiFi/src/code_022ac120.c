@@ -4,6 +4,7 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_022aac50.h"
 #include "code_022ac32c.h"
+#include "code_022ac3f8.h"
 
 void WCM_ClearApList(void) {
     u32 savedInterrupts;

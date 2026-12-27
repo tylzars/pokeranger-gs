@@ -1,4 +1,5 @@
 #include "code_020861fc.h"
+#include "code_02085fe8.h"
 
 asm void MIi_CpuClear32(u32 data, void *dest, u32 size);
 

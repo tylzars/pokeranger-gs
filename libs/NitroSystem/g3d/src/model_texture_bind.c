@@ -1,4 +1,5 @@
 #include "model_texture_bind.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 u32 OsCountZeroBits(u32 bitmap);
 extern u16 OSi_vramLockId[9];

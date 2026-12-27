@@ -1,4 +1,6 @@
 #include "code_020858dc.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_020846d0.h"
 
 // Resets the wireless state back to idle (command 1). Needs state 2 or later.
 int WM_Reset(WirelessMessageCallback callback) {

@@ -1,4 +1,8 @@
 #include "os_reset.h"
+#include "code_02076b18.h"
+#include "code_020792f0.h"
+#include "code_0207b828.h"
+#include "code_0207b834.h"
 
 struct OSResetState sResetState;
 

@@ -1,5 +1,13 @@
 #include "code_02084300.h"
 #include "code_02083370.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_020776b4.h"
+#include "code_020792f0.h"
+#include "code_0207b828.h"
+#include "code_0207b834.h"
+#include "code_02084568.h"
+#include "processor_interrupt_flags_and_halt.h"
+void DC_WaitWriteBufferEmpty(void);
 
 CardPullout gCardPullout;
 

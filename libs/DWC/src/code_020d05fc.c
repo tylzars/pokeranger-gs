@@ -1,5 +1,7 @@
 #include "code_020d05fc.h"
 #include "code_020792f0.h"
+#include "code_020d00c0.h"
+s32 InitBeaconRadio(void);
 
 extern struct BeaconDownloadControl gBeaconDownloadControl;
 

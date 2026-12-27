@@ -1,6 +1,7 @@
 #include "types.h"
 #include "code_020d0d4c.h"
 #include "code_020d1004.h"
+void *AllocMemory(s32 size, s32 alignment);
 
 s32 GetBeaconGgid(void) {
     return 0x401190;

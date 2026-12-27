@@ -1,5 +1,6 @@
 #include "code_022a6e84.h"
 #include "code_02079d64.h"
+#include "tcp_ip_stack.h"
 
 u32 ReadExactReceivedBytes(u8 *dest, s32 count, CPSSoc *connection) {
     u8 *chunk;

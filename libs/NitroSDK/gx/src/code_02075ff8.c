@@ -2,6 +2,7 @@
 #include "graphics_hardware_startup.h"
 #include "code_02075988.h"
 #include "code_02075da8.h"
+#include "code_020793dc.h"
 
 void GXS_BeginLoadBGExtPltt(void) {
     gSubBgExtPaletteLoadBankMask.mSubBgExtPaletteLoadBankMask = GX_ResetBankForSubBGExtPltt();

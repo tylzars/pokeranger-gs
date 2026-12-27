@@ -1,6 +1,10 @@
 #include "code_02081290.h"
 #include "code_02081844.h"
 
+s32 SetupPrototypePatterns(struct PrototypePatternSet *patternSet, u32 kindMask, s32 onlyEnabled);
+s32 SetPrototypeSetArrays(struct PrototypePatternSetArrays *arrays, void *buffer, s32 pointCount, s32 strokeCount,
+                          s32 patternCount);
+
 s32 gIsPatternRecognitionInitialized;
 
 void InitPatternRecognition(void) {

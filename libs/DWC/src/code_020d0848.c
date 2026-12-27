@@ -1,5 +1,7 @@
 #include "code_020d0848.h"
 #include "code_02079c48.h"
+#include "code_020d00c0.h"
+#include "code_020d070c.h"
 
 extern struct BeaconDownloadControl gBeaconDownloadControl;
 

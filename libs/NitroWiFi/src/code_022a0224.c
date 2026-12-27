@@ -21,6 +21,7 @@
 #include "tcp_ip_stack.h"
 #include "code_02076f40.h"
 #include "code_022a6ef0.h"
+void CPS_SetSsl(s32 useHttps);
 
 s32 SOC_Poll(struct SOCPollFD *entries, u32 entryCount, s64 ticksLeft) {
     struct SOCPollFD *entry;

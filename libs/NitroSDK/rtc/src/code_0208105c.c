@@ -1,5 +1,6 @@
 #include "code_0208105c.h"
 #include "code_02081158.h"
+#include "code_0207b834.h"
 
 extern u32 gPowerLockWaitFunc[13];
 

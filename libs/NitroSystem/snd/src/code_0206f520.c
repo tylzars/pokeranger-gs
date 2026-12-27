@@ -2,6 +2,10 @@
 #include "main/code_020702e4.h"
 #include "code_0206df8c.h"
 #include "code_0206f624.h"
+#include "code_0206fe40.h"
+#include "code_02077ebc.h"
+#include "code_0207d19c.h"
+#include "sound_stream_channels_and_buffers.h"
 
 struct StreamWork gStreamWork;
 
@@ -39,7 +43,7 @@ void InitStrmPlayers(s32 threadPrio, s32 heap) {
         player = &sStrmPlayer[j];
         player->mActiveFlag = 0;
         FS_InitFile(&player->mFile);
-        InitStrm(player);
+        InitStrm(&player->mStream);
         player->mPlayerNo = j;
         player->mChannelCapacity = 0;
         player->mBuffer = 0;

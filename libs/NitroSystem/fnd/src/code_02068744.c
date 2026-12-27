@@ -1,4 +1,5 @@
 #include "code_02068744.h"
+#include "code_02068510.h"
 
 void *AllocFromTail(NNSiFndHeapHead *heap, u32 size, int alignment) {
     int blockSize;

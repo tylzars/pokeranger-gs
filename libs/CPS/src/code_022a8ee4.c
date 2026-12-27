@@ -1,6 +1,7 @@
 #include "code_022a8ee4.h"
 #include "code_02079d64.h"
 #include "ov004/code_022a885c.h"
+#include "code_022a87d0.h"
 
 u8 gSha1PaddingBytes[0x40] = {0x80};
 

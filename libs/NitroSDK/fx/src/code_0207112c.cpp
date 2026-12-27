@@ -4,7 +4,7 @@
 #include "code_020727d4.h"
 #include "fx_cp.h"
 
-extern "C" void MI_Copy48B(const void *a0, void *a1);
+extern "C" void MI_Copy48B(const void *src, void *dest);
 
 s32 MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
     MtxFx43 resultBuffer;

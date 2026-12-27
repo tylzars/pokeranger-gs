@@ -29,6 +29,7 @@
 #include "string.h"
 #include "code_02270ad4.h"
 #include "code_0226f034.h"
+#include "code_022756e0.h"
 
 typedef s32 (*FN)();
 extern const u8 gUsbApKeyBytes[];

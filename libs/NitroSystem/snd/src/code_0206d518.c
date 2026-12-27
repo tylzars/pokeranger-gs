@@ -4,6 +4,8 @@
 #include "code_0206d6b8.h"
 #include "code_0207a7c0.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_0206c928.h"
+#include "code_0206d878.h"
 
 extern NNSFndList sStrmList;
 extern NNSSndStrmChannel sStrmChannel[16];

@@ -5,6 +5,7 @@
 #include "code_02087454.h"
 #include "multiboot_cache_and_task_info.h"
 #include "code_02079d64.h"
+#include "code_02089e44.h"
 
 void MBi_SetTask(WorkerTask *task, void *run, void *done, s32 priority) {
     WorkerQueue *workerQueue;

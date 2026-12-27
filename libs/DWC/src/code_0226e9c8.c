@@ -5,6 +5,7 @@
 #include "code_0226ca7c.h"
 #include "address_convert.h"
 #include "code_0226eb0c.h"
+#include "code_0229f8c8.h"
 
 s32 ConnectTestRetry(void) {
     s32 result;

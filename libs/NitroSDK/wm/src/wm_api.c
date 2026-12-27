@@ -1,5 +1,6 @@
 #include "wm_api.h"
 #include "code_02084568.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 u16 WM_GetAID(void) {
     u32 e = OS_DisableInterrupts();

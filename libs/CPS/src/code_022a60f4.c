@@ -1,6 +1,7 @@
 #include "code_022a60f4.h"
 #include "code_02079d64.h"
 #include "code_022a60e4.h"
+#include "code_022a6084.h"
 
 void ParseOfferMessageWithThreeByteValues(HttpsState *httpsState, u8 *message) {
     s32 valueListLength;

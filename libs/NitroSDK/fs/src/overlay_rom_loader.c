@@ -1,4 +1,5 @@
 #include "overlay_rom_loader.h"
+#include "cache_flush_and_invalidate.h"
 
 extern FSArchive fsi_arc_rom;
 asm void MI_CpuFill8(void *dest, u8 data, u32 size);

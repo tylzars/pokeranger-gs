@@ -1,4 +1,5 @@
 #include "code_02076cc4.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 OSIntrMode OS_RestoreInterrupts_IrqAndFiq(OSIntrMode state);
 OSIntrMode OS_DisableInterrupts_IrqAndFiq(void);

@@ -4,6 +4,8 @@
 #include "sound_main_init_and_channel_locks.h"
 #include "code_0206ca24.h"
 #include "code_0206c91c.h"
+#include "code_0206d9e4.h"
+#include "code_02080714.h"
 
 struct SndSystemWork gSndSystemWork __attribute__((aligned(32)));
 

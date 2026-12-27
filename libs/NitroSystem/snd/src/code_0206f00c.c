@@ -1,6 +1,17 @@
 #include "code_0206f00c.h"
 #include "code_0206cccc.h"
 #include "code_0207b7b0.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_0206cc18.h"
+#include "code_0206cd5c.h"
+#include "code_0206cfc4.h"
+#include "code_0206d05c.h"
+#include "code_0206df8c.h"
+#include "code_0206e5a0.h"
+#include "code_02070cf4.h"
+#include "code_0207a7c0.h"
+#include "code_0207b600.h"
+#include "sound_bank_wave_archive.h"
 
 void WaveArcTableDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     DisposeCallback(mem, data1, data2);

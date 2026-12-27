@@ -1,4 +1,7 @@
 #include "code_02068928.h"
+#include "code_02068690.h"
+#include "code_02068744.h"
+#include "code_020687f4.h"
 
 // Allocates size bytes, rounded up to a multiple of 4 and at least 4, from the front of the heap, or from the back when
 // alignment is negative.

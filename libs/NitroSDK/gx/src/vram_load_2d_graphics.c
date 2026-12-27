@@ -1,5 +1,6 @@
 #include "vram_load_2d_graphics.h"
 #include "code_02075988.h"
+#include "code_020793dc.h"
 
 void MIi_CpuCopy16(const void *src, void *dest, u32 size);
 

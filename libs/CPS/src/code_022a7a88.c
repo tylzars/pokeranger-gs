@@ -1,4 +1,5 @@
 #include "code_022a7a88.h"
+#include "code_022a6ef0.h"
 
 u32 ReadRecordsExpectingStates7And6(CPSSoc *connection) {
     int state;

@@ -7,6 +7,9 @@
 #include "code_0207699c.h"
 #include "code_020793dc.h"
 #include "code_020792f0.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_02076b18.h"
+void DC_FlushAll(void);
 
 void MIi_CpuCopy32(const void *src, void *dest, u32 size);
 

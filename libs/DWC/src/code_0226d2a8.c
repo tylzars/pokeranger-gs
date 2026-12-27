@@ -1,6 +1,7 @@
 #include "code_0226d2a8.h"
 #include "code_02078944.h"
 #include "code_022a9fb4.h"
+#include "code_0226d580.h"
 
 u32 ConnectAP(ACWORK *work) {
     s32 connPhase;

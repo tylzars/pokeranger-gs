@@ -1,4 +1,5 @@
 #include "code_0207de7c.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 extern MWiDestructorChain *gGlobalDestructorChain;
 

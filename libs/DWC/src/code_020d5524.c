@@ -1,6 +1,8 @@
 #include "code_020d5524.h"
 #include "code_020d4d08.h"
 #include "code_020d5334.h"
+#include "code_020d0ddc.h"
+#include "code_020d4d18.h"
 
 void ReleaseSyncWork(void) {
     if (gSyncWork != 0) {

@@ -1,4 +1,5 @@
 #include "code_0229fde8.h"
+#include "code_0229e3a4.h"
 
 s32 SOC_RecvFrom(s32 sockObj, void *buffer, s32 length, s32 flags, void *sockFrom) {
     SOCSockAddrIn *addr;

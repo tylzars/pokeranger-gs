@@ -1,4 +1,5 @@
 #include "access_point_state.h"
+#include "code_0226ca7c.h"
 
 void *DWCi_AC_GetMemPtr(u32 name);
 

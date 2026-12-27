@@ -1,4 +1,5 @@
 #include "code_020d63f8.h"
+#include "code_020d56fc.h"
 
 void WhWmIndicationCallback(struct WirelessMessage *message) {
     if (message->mResultCode != 8) {

@@ -4,6 +4,7 @@
 #include "code_02079d64.h"
 #include "code_020d5344.h"
 #include "code_020d1f44.h"
+void *AllocMemory(s32 size, s32 alignment);
 
 void CreateShareWork(s32 context) {
     struct PlayerExchangeWork *work;

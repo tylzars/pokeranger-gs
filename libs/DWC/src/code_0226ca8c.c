@@ -6,6 +6,9 @@
 #include "code_0226cde0.h"
 #include "code_0226c980.h"
 
+void *DWCi_AC_GetMemPtr(u32 name);
+void DWCi_AC_Free(s32 name, s32 ptr, s32 size);
+
 void FreeDisused(void) {
     DWCi_AC_Free(8, gAutoConnectMemoryBlocks.mNetcheckParam, 0xc);
     DWCi_AC_Free(0x10, gAutoConnectMemoryBlocks.mWork, 0xd18);

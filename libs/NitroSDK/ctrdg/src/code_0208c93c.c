@@ -1,4 +1,7 @@
 #include "code_0208c93c.h"
+#include "code_02077350.h"
+#include "code_020776b4.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 CTRDGGlobal gCtrdgGlobal;
 asm void MI_CpuFill8(void *dest, u8 data, u32 size);

@@ -2,6 +2,7 @@
 #include "code_02086264.h"
 #include "code_020846d0.h"
 #include "code_020781a8.h"
+#include "cache_flush_and_invalidate.h"
 
 int WM_SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *sendData, u16 size, u16 destBitmap,
                          u16 port, u16 prio) {

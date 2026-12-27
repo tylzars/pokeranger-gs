@@ -2,6 +2,7 @@
 #include "code_02085380.h"
 #include "code_020d1a78.h"
 #include "code_020d1600.h"
+#include "code_020d5d4c.h"
 
 void UpdateLinkIfCreated(u16 connectedBitmap) {
     if (gLinkState.mWork == 0) {

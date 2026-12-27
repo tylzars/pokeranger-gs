@@ -1,5 +1,7 @@
 #include "code_0206d368.h"
 #include "code_0206cb98.h"
+#include "code_0206d068.h"
+#include "code_0206e444.h"
 
 extern NNSSndPlayer sPlayer[32];
 

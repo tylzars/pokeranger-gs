@@ -5,6 +5,8 @@
 #include "code_020792f0.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_02083370.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_0207b834.h"
 
 void CARDi_LockResource(u32 id, u32 target) {
     CARDiCommon *common = (CARDiCommon *) (u8 *) &gAccessState;

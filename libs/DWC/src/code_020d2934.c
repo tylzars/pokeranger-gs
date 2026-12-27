@@ -1,6 +1,9 @@
 #include "code_020d2934.h"
 #include "code_020d2a3c.h"
 #include "code_020d2c04.h"
+#include "code_020d0ddc.h"
+#include "code_020d4d18.h"
+#include "ov027/code_020d26dc.h"
 
 void ReleaseSessionWork(void) {
     if (gSessionWork != 0) {

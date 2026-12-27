@@ -4,6 +4,9 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_022a0358.h"
 #include "tcp_ip_stack.h"
+#include "code_0229f438.h"
+#include "code_0229f508.h"
+#include "code_0229f8c8.h"
 
 extern struct SOCLSocket *SOCLiUDPSendSocket;
 extern u32 SOCLiRequestedIP;

@@ -1,4 +1,7 @@
 #include "code_02085fe8.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_020846d0.h"
+#include "code_02085048.h"
 
 asm void MIi_CpuClear32(u32 data, void *dest, u32 size);
 asm void MIi_CpuCopy32(const void *src, void *dest, u32 size);

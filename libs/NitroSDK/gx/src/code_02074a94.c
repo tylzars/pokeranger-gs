@@ -7,6 +7,7 @@
 #include "code_02074c1c.h"
 #include "code_02074cc8.h"
 #include "code_02074ddc.h"
+void MI_Copy48B(const void *src, void *dest);
 
 void WriteCommandListCommand(struct CommandListWriter *info, s32 command) {
     if (command != 0 && ((s32) info->mCurrent & 3) != 0) {

@@ -1,5 +1,7 @@
 #include "code_02078ce0.h"
 #include "code_02078b38.h"
+#include "os_interrupt.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 struct VAlarmState sVAlarmState;
 

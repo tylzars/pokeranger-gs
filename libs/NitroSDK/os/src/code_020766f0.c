@@ -1,4 +1,6 @@
 #include "code_020766f0.h"
+#include "code_020776b4.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 extern OSThreadQueue OSi_IrqThreadQueue;
 

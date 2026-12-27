@@ -22,6 +22,13 @@
 #include "code_022a7bd8.h"
 #include "code_022a8074.h"
 #include "code_0208e2f0.h"
+#include "code_0208e290.h"
+#include "code_022a7ab8.h"
+#include "code_022a7e44.h"
+#include "code_022a7ff4.h"
+
+s32 ResetHttpsState(CPSSoc *connection);
+s32 SendDcfDataParts(s32 destMac, s32 header, s32 headerLength, s32 body, s32 bodyLength);
 
 u16 gEport;
 u8 gSendFailed;

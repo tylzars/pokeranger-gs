@@ -1,4 +1,6 @@
 #include "code_02087184.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_020846d0.h"
 
 u8 tmpUserGameInfoBuf[0x80];
 asm void MIi_CpuCopy16(const void *src, void *dest, u32 size);

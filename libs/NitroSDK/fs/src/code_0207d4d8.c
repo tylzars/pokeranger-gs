@@ -1,4 +1,6 @@
 #include "code_0207d4d8.h"
+#include "code_020776b4.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 BOOL FS_OpenFileFast(FSFile *file, FSFileID fileID) {
     FSArchive *arc = fileID.mArc;

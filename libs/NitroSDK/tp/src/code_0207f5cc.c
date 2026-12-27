@@ -1,4 +1,5 @@
 #include "code_0207f5cc.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 extern TPWork gTouchPanelState;
 

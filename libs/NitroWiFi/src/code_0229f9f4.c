@@ -2,6 +2,10 @@
 #include "code_020779a0.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "tcp_ip_stack.h"
+#include "code_0207f908.h"
+#include "code_0229ec88.h"
+#include "code_0229fbac.h"
+#include "code_0229fcb8.h"
 
 extern u32 SOCLiRequestedIP;
 extern u32 SOCLiDhcpState;

@@ -1,6 +1,7 @@
 #include "code_022a95a0.h"
 #include "code_02079d64.h"
 #include "code_022a8ee4.h"
+#include "code_022a9448.h"
 
 void CPSi_big_sqr(u16 *result, const u16 *value, s32 digitCount) {
     s32 i;

@@ -9,6 +9,8 @@
 #include "code_02079d64.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "socket_runtime.h"
+#include "code_0207f908.h"
+#include "code_0229e998.h"
 
 s32 SOCLi_BindCallBack(SOCLiCommandPacket *packet) {
     SOCLSocket *sockObj;

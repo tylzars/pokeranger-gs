@@ -2,6 +2,11 @@
 #include "code_022aa5b0.h"
 #include "code_022a9fb4.h"
 #include "code_0226c980.h"
+#include "code_0226c99c.h"
+#include "code_0226e034.h"
+#include "code_0226e114.h"
+#include "code_0226e250.h"
+#include "code_0226e498.h"
 
 void *DWCi_AC_GetMemPtr(u32 name);
 u32 SearchStealth(ACWORK *work);

@@ -1,6 +1,7 @@
 #include "wifi_id_and_backup_check.h"
 #include "wifi_settings_nvram_backup.h"
 #include "code_02274288.h"
+#include "code_02274360.h"
 
 BOOL DWCi_AUTH_UpDateWiFiID(DWCWiFiInfo *info, u8 *work) {
     DWCWiFiInfo stored;

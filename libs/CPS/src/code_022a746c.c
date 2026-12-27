@@ -1,6 +1,7 @@
 #include "code_022a746c.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_022a6ef0.h"
+#include "code_022a8ee4.h"
 
 extern u8 gRandomByteState[SHA1_DIGEST_SIZE];
 

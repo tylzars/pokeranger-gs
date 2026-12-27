@@ -1,5 +1,7 @@
 #include "code_020d0164.h"
 #include "code_020792f0.h"
+#include "code_020d00c0.h"
+s32 StartBeaconScan(void);
 
 struct BeaconDownloadControl gBeaconDownloadControl;
 

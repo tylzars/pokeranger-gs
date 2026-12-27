@@ -1,5 +1,6 @@
 #include "code_02068b4c.h"
 #include "frame_heap_alloc_and_archive_files.h"
+#include "heap_frame_allocator.h"
 
 // Allocates size bytes, rounded up to a multiple of 4 and at least 4, from the front of the heap, or from the back when
 // alignment is negative.

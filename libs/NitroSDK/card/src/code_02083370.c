@@ -1,6 +1,7 @@
 #include "code_02076dac.h"
 #include "code_02083370.h"
 #include "code_020830cc.h"
+#include "code_02083aa8.h"
 
 // Returns 1 when no transfer is running.
 int CARDi_TryWaitAsync(void) {

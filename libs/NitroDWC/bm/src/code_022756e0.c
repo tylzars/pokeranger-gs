@@ -7,6 +7,7 @@
 #include "code_02081170.h"
 #include "code_02274288.h"
 #include "ov004/code_022752ec_ov004.h"
+#include "ov004/code_020808dc.h"
 
 BOOL DWCi_AUTH_RemakeWiFiID(DWCWiFiInfo *info) {
     u8 vendor;

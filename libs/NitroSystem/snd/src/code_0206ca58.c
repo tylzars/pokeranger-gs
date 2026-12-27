@@ -16,6 +16,7 @@
 #include "code_0206e444.h"
 #include "code_0206e5a0.h"
 #include "code_0206d368.h"
+#include "sound_command_requests.h"
 
 extern NNSSndPlayer sPlayer[32];
 

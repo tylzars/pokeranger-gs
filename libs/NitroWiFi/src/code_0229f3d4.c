@@ -1,4 +1,6 @@
 #include "code_0229f3d4.h"
+#include "code_0229fcb8.h"
+#include "tcp_ip_stack.h"
 
 s32 SOCLi_ShutdownCallBack(SOCLiCommandPacket *command) {
     if (SOCL_SocketIsTCP(command->mSocket) != 0) {

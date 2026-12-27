@@ -1,4 +1,6 @@
 #include "code_02085d68.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_020846d0.h"
 
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
 asm void MI_CpuFill8(void *dest, u8 data, u32 size);

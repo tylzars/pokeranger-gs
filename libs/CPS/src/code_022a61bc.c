@@ -16,6 +16,7 @@
 #include "string.h"
 #include "code_022a679c.h"
 #include "code_0208e2f0.h"
+#include "code_022a6084.h"
 
 void ParseOfferMessage(HttpsState *httpsState, u8 *message) {
     u8 idLength;

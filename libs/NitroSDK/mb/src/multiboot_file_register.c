@@ -1,4 +1,5 @@
 #include "multiboot_file_register.h"
+#include "code_020792f0.h"
 
 void MBi_SetSegmentInfo(SegmentBuffer *source, const u32 *kindWord, MbSegmentInfo *range, u32 *nextAddress) {
     u32 outOfBounds;

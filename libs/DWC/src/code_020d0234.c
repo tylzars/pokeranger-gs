@@ -3,6 +3,9 @@
 #include "code_020d0d4c.h"
 #include "code_02085380.h"
 #include "cache_flush_and_invalidate.h"
+#include "code_020792f0.h"
+#include "code_02085aec.h"
+#include "code_02085d68.h"
 
 #pragma push
 #pragma optimization_level 2

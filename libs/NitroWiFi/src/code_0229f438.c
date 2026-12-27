@@ -2,6 +2,8 @@
 #include "code_0229f508.h"
 #include "code_0229fcb8.h"
 #include "code_0229dd2c.h"
+#include "code_0229dc6c.h"
+#include "code_0229dccc.h"
 
 s32 SOCL_Close(SOCLSocket *socketHandle) {
     s32 isCreated;

@@ -1,4 +1,6 @@
 #include "code_0207b7b0.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_0207aaf8.h"
 
 // Returns the number of wave data entries of waveArc.
 u32 SND_GetWaveDataCount(SNDWaveArc *waveArc) {

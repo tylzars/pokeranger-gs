@@ -1,4 +1,5 @@
 #include "code_022a01b4.h"
+#include "code_0229f9f4.h"
 
 BOOL SOC_InetAtoN(const char *addressString, u32 *addressOut) {
     u32 hostAddress = SOCL_InetAtoH(addressString);

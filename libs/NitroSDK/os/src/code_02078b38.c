@@ -1,4 +1,6 @@
 #include "code_02078b38.h"
+#include "code_020792f0.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 // Clears the handler and the tag of the alarm.
 void OS_CreateAlarm(OSAlarm *alarm) {

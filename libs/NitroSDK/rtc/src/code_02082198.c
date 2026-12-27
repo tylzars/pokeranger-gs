@@ -1,6 +1,7 @@
 #include "code_02082198.h"
 #include "code_02081290.h"
 #include "code_02081844.h"
+#include "fixed_arctangent.h"
 
 s32 RecognizeStrokePattern(struct PrototypeEntry **entries, s32 *scores, s32 resultCount, void *workBuffer,
                            struct PatternData *input, struct PrototypePatternSet *patternSet, s32 kindMask,

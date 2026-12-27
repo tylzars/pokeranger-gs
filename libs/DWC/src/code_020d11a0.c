@@ -2,6 +2,12 @@
 #include "code_020790cc.h"
 #include "code_02079d64.h"
 #include "code_02085d68.h"
+#include "code_020d0ddc.h"
+#include "code_020d14c8.h"
+#include "code_020d1e18.h"
+#include "code_020d4a3c.h"
+#include "code_020d4d18.h"
+#include "code_020d5344.h"
 
 void ReleasePlayerTable(void) {
     s32 i;

@@ -1,4 +1,5 @@
 #include "code_0207a6f4.h"
+#include "code_0207a7c0.h"
 
 // Stops the sequence on the player.
 void SND_StopSeq(int playerNo) {

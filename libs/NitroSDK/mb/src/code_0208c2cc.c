@@ -1,6 +1,10 @@
 #include "lock_id_allocate.h"
 #include "code_0208c2cc.h"
 #include "code_02076d5c.h"
+#include "code_02076b18.h"
+#include "code_02076de4.h"
+#include "code_0207b834.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 void CpuSet(const void *src, void *dst, u32 control);
 CTRDGState gCartridgeWork;

@@ -3,6 +3,14 @@
 #include "ov027/code_020d0e0c.h"
 #include "code_020d5334.h"
 #include "code_020d2f00.h"
+#include "code_020d1ce0.h"
+#include "code_020d2c04.h"
+#include "code_020d37dc.h"
+#include "code_020d4a3c.h"
+#include "code_020d5344.h"
+#include "code_020d5d4c.h"
+#include "code_020d6668.h"
+#include "ov027/code_020d0d58.h"
 
 void FinishRecvCommand(s32 aid, s32 command, s32 size, void *data, struct RecvCommand *recvCommand) {
     RunCommandHandler(aid, command, size, data);

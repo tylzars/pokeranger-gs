@@ -1,4 +1,5 @@
 #include "code_0229dfb4.h"
+#include "code_0229fbf4.h"
 
 s32 SOCLi_GetSizeSocket(SOCLSocketParam *param) {
     s32 size = 0x80;

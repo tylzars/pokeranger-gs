@@ -1,5 +1,6 @@
 #include "code_02074f54.h"
 #include "code_02075988.h"
+#include "code_020793dc.h"
 
 asm void MIi_CpuClear32(u32 data, void *dest, u32 size);
 void GXi_NopClearFifo128_(volatile void *fifo);

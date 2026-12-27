@@ -4,6 +4,13 @@
 #include "code_020d2f00.h"
 #include "ov027/code_020d0d58.h"
 #include "code_020d5344.h"
+#include "code_020d1ce0.h"
+#include "code_020d1e18.h"
+#include "code_020d1f44.h"
+#include "code_020d2c04.h"
+#include "code_020d4d18.h"
+#include "code_020d5524.h"
+#include "code_020d5d4c.h"
 
 s32 GetRelayState(void) {
     s32 relayState;

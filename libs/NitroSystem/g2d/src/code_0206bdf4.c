@@ -12,6 +12,7 @@
 #include "code_0206c660.h"
 #include "code_020792f0.h"
 #include "screen_data_unpack.h"
+#include "code_0206af0c.h"
 
 struct OamEntry;
 

@@ -1,5 +1,6 @@
 #include "code_020760cc.h"
 #include "code_02075988.h"
+#include "code_020793dc.h"
 
 void GXS_LoadOBJExtPltt(const void *src, u32 offset, u32 size) {
     if (GXi_DmaId != -1) {

@@ -1,4 +1,7 @@
 #include "fs_rom.h"
+#include "code_0207d19c.h"
+#include "code_02083c0c.h"
+#include "code_02084558.h"
 
 // Ends the asynchronous ROM read of an archive.
 void FSi_OnRomReadDone(void *p_arc) {

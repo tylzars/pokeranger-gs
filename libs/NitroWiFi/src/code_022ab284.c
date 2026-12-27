@@ -9,6 +9,8 @@
 #include "code_022ac5e0.h"
 #include "code_022ac924.h"
 #include "code_022aad80.h"
+#include "code_02086404.h"
+#include "code_022ab1b0.h"
 
 s32 CountChannelBits(s32 a0, s32 a1);
 s32 CountLeadingZeroBits(s32 a0);

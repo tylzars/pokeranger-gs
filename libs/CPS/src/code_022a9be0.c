@@ -1,5 +1,9 @@
 #include "code_022a9be0.h"
 #include "code_02079d64.h"
+#include "code_0208e290.h"
+#include "code_022a8ee4.h"
+#include "code_022a9448.h"
+#include "code_022a95a0.h"
 
 void CPSi_big_montmult(u16 *accumulator, u16 *savedCopy, u16 *multiplier, s32 digitCount, s32 modulusDigits,
                        u16 *modulus, u16 *modulusPrime, u16 *reduceFactor, u16 *reduceProduct) {

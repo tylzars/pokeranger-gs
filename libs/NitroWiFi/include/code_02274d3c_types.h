@@ -235,3 +235,22 @@ extern "C" {
 #ifdef __cplusplus
 }
 #endif
+
+// Values of SOCLSocket.mFlagMode, also held by SOCLSocketParam and SOCLiCommandPacket: a stream socket, a datagram
+// socket that receives (bound, with the datagram callback), one that only sends, one that is only registered, and a
+// stream socket whose reads go through the read command. The parameter tables only set the first three.
+enum {
+    SOCKET_MODE_STREAM = 0,
+    SOCKET_MODE_DATAGRAM_RECEIVE = 1,
+    SOCKET_MODE_DATAGRAM_SEND = 2,
+    SOCKET_MODE_REGISTER_ONLY = 3,
+    SOCKET_MODE_STREAM_READ_COMMAND = 4,
+};
+
+static inline s32 SOCL_SocketIsTCP(SOCLSocket *socket) {
+    BOOL isTcp = TRUE;
+    if (socket->mFlagMode != SOCKET_MODE_STREAM && socket->mFlagMode != SOCKET_MODE_STREAM_READ_COMMAND) {
+        isTcp = FALSE;
+    }
+    return isTcp;
+}

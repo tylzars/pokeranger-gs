@@ -1,4 +1,6 @@
 #include "code_02068e10.h"
+#include "code_0207cd2c.h"
+#include "code_0207cdb0.h"
 
 u32 ArchiveUnload(FSArchive *archive) {
     if (FS_UnloadArchive(archive) == 0) {

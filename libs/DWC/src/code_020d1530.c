@@ -2,6 +2,9 @@
 #include "code_020792f0.h"
 #include "code_02079d64.h"
 #include "code_020d1600.h"
+#include "code_020d166c.h"
+#include "code_020d63ec.h"
+void *AllocMemory(s32 size, s32 alignment);
 
 void CreateLinkWork(struct SessionOpenData *openData) {
     if (gLinkState.mWork != 0) {

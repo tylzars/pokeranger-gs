@@ -7,6 +7,8 @@
 #include "code_02084300.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_02083370.h"
+#include "code_020776b4.h"
+void DC_WaitWriteBufferEmpty(void);
 
 void CARDi_IdentifyBackupCore(s32 id) {
     CardCommandArg *commandArg = gAccessState.mCmd;

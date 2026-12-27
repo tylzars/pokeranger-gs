@@ -1,6 +1,8 @@
 #include "code_022a9a94.h"
 #include "code_02079d64.h"
 #include "code_022a8ee4.h"
+#include "code_022a9448.h"
+#include "code_022a9720.h"
 
 void CPSi_big_modinv(u16 *inverse, u16 *value, u16 *modulus, s32 digitCount, u16 *work) {
     u16 *b0;

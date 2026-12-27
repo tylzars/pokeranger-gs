@@ -2,6 +2,10 @@
 #include "code_02078934.h"
 #include "code_02078944.h"
 #include "code_02078b38.h"
+#include "code_02076810.h"
+#include "code_0207699c.h"
+#include "ov004/application.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 static u16 gTickInitialized;
 static int OSi_NeedResetTimer;

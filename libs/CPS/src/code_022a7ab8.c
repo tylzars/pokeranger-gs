@@ -5,6 +5,8 @@
 #include "code_022a8ee4.h"
 #include "code_022a74dc.h"
 #include "tcp_ip_stack.h"
+#include "code_022a6498.h"
+#include "code_022a6ef0.h"
 
 void send_client_key_exchange(CPSSoc *connection);
 void SendOfferRecord(CPSSoc *connection);

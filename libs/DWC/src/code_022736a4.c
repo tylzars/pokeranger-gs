@@ -16,6 +16,7 @@
 #include "code_02271c74.h"
 #include "code_02275a28.h"
 #include "code_02273d24.h"
+#include "code_02090988.h"
 
 extern struct SvcLocWork *gSvcLocWork;
 

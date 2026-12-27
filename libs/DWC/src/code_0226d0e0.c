@@ -1,6 +1,8 @@
 #include "code_0226d0e0.h"
 #include "code_02079d64.h"
 #include "code_0226c980.h"
+#include "access_point_connect.h"
+#include "code_0226d2a8.h"
 
 u32 FillApWepKey(struct ACWORK *object, u32 type, WCMWepDesc *out);
 void *DWCi_AC_GetMemPtr(u32 name);

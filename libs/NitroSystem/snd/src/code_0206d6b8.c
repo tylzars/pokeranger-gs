@@ -1,4 +1,8 @@
 #include "code_0206d6b8.h"
+#include "code_0206d7c4.h"
+#include "code_0207a7c0.h"
+#include "code_02080714.h"
+#include "finished_command_and_player_status.h"
 
 extern NNSSndStrmChannel sStrmChannel[16];
 

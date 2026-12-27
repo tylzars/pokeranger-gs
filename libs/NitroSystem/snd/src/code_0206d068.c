@@ -1,5 +1,12 @@
 #include "code_0206d068.h"
 #include "code_0206cb98.h"
+#include "code_0206d2e4.h"
+#include "code_0206d368.h"
+#include "code_0206e4e4.h"
+#include "code_02070cf4.h"
+#include "code_0207a6f4.h"
+#include "code_0207a7c0.h"
+#include "code_0207aaf8.h"
 
 extern NNSFndList sFreeList;
 extern NNSSndPlayer sPlayer[32];

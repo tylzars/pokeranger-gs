@@ -14,6 +14,8 @@
 #include "os_interrupt.h"
 #include "os_reset.h"
 #include "code_020805dc.h"
+#include "code_02076b18.h"
+#include "code_0207b828.h"
 
 // Marks a command as in flight and returns 1; returns 0 when one already is.
 BOOL PMi_Lock(void) {

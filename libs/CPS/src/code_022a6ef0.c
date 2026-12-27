@@ -6,6 +6,11 @@
 #include "code_022a8624.h"
 #include "code_022a8ee4.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_022a5d60.h"
+#include "code_022a60f4.h"
+#include "code_022a61bc.h"
+#include "code_022a6498.h"
+#include "code_022a679c.h"
 
 u8 gRandomByteState[SHA1_DIGEST_SIZE];
 

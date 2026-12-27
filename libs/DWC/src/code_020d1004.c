@@ -1,5 +1,7 @@
 #include "code_020d1004.h"
 #include "code_020d5334.h"
+#include "code_020d4a3c.h"
+#include "code_020d4d18.h"
 
 void ReceiveCommandTableClearRequest(s32 aid) {
     s32 i;

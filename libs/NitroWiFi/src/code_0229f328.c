@@ -2,6 +2,7 @@
 #include "code_0229ddb4.h"
 #include "code_0229f3d4.h"
 #include "code_0229fcb8.h"
+#include "code_0229dc6c.h"
 
 s32 SOCL_Shutdown(SOCLSocket *socketHandle) {
     SOCLSocket *exeSocket;

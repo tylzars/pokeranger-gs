@@ -1,4 +1,9 @@
 #include "sound_main_init_and_channel_locks.h"
+#include "code_0206ce60.h"
+#include "code_0206d9e4.h"
+#include "code_0207a7c0.h"
+#include "code_0207aaf8.h"
+#include "sound_archive_stream_player.h"
 
 void NNS_SndMain(void) {
     while (SND_RecvCommandReply(0) != NULL) {

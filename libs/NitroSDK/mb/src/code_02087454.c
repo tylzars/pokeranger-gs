@@ -1,5 +1,7 @@
 #include "code_02087454.h"
 #include "code_020892e8.h"
+#include "code_020887fc.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 extern struct MB_CommPWork *mbc;
 

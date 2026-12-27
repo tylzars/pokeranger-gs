@@ -4,6 +4,9 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_0229fc28.h"
 #include "code_0229fca0.h"
+#include "code_0229dccc.h"
+#include "code_0229f6a0.h"
+#include "tcp_ip_stack.h"
 
 void CPS_TcpClose(void);
 

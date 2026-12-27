@@ -10,6 +10,7 @@
 #include "code_020792f0.h"
 #include "code_02079d64.h"
 #include "code_0207e930.h"
+#include "code_0207d9f0.h"
 
 u32 FSi_LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive *archive, u8 *base0, u32 size0,
                             u8 *base1, u32 size1) {

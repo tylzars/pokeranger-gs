@@ -1,6 +1,7 @@
 #include "code_0206a11c.h"
 #include "code_02068b4c.h"
 #include "sprite_animation_control.h"
+#include "code_0206a490.h"
 
 void RelocateOffsetTable(struct ExtendedCellAttrBank *table) {
     u16 i;

@@ -1,4 +1,10 @@
 #include "code_02084568.h"
+#include "code_02076b18.h"
+#include "code_020792f0.h"
+#include "code_020793dc.h"
+#include "code_0207b834.h"
+#include "code_0207ff84.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 void CARD_TerminateForPulledOut(void) {
     int doit = 1;

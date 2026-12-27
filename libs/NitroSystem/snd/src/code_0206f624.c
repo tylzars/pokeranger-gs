@@ -92,6 +92,9 @@ void InitStrmHandle(NNSSndStrmPlayer **handle) {
 }
 
 #include "data_020a0dbc.h"
+#include "code_0206d518.h"
+#include "code_02070cf4.h"
+#include "sound_stream_channels_and_buffers.h"
 
 void ReleaseStrmHandle(NNSSndStrmPlayer **handle) {
     NNSSndStrmPlayer *player = *handle;

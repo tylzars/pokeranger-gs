@@ -2,6 +2,7 @@
 #include "code_02079c48.h"
 #include "code_0226ccd0.h"
 #include "mi_memory.h"
+#include "code_02090988.h"
 
 s32 FindApTypeBySsid(WMBssDesc *bssdesc, ACWORK *work) {
     s32 listIndex;

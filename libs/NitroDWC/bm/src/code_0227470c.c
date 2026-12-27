@@ -19,6 +19,7 @@
 #include "code_02079d64.h"
 #include "mi_memory.h"
 #include "code_0227443c.h"
+#include "code_02076b18.h"
 
 extern u8 gNvramStatusBuffer[32];
 

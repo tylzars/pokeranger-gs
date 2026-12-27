@@ -1,4 +1,7 @@
 #include "code_02069274.h"
+#include "code_02068ed0.h"
+#include "code_020691a0.h"
+#include "vram_transfer_queue.h"
 
 void NNS_GfdDoVramTransfer(void) {
     NNSGfdVramTransferTaskQueue *queue;

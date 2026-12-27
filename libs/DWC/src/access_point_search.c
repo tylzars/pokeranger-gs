@@ -4,6 +4,11 @@
 #include "code_022a9fb4.h"
 #include "code_022a0034.h"
 #include "code_0226c980.h"
+#include "code_0226d9f0.h"
+#include "code_0226e88c.h"
+#include "code_0226e9c8.h"
+#include "code_0226e9f8.h"
+#include "code_02271c74.h"
 
 void *DWCi_AC_GetMemPtr(u32 name);
 

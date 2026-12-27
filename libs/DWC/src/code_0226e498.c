@@ -1,4 +1,9 @@
 #include "code_0226e498.h"
+#include "code_0226c99c.h"
+#include "code_0226d9f0.h"
+#include "code_0226ddf8.h"
+#include "code_0226e034.h"
+#include "code_022a9fb4.h"
 
 u32 NextSearchCheck(ACWORK *work, u32 phase) {
     switch (phase) {

@@ -1,4 +1,8 @@
 #include "code_0206d7c4.h"
+#include "code_0206c928.h"
+#include "code_0207a7c0.h"
+#include "code_0207aaf8.h"
+#include "code_02080714.h"
 
 extern NNSFndList sStrmList;
 

@@ -1,4 +1,7 @@
 #include "code_02089514.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_02089e44.h"
+void DC_WaitWriteBufferEmpty(void);
 
 int MBi_BlockHeaderEnd(int size, u32 childMask, void *data) {
     DC_FlushRange(data, (size + 0x1fU & 0xffffffe0));

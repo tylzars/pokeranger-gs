@@ -1,5 +1,7 @@
 #include "code_020d2664.h"
 #include "code_02079d64.h"
+#include "code_020d0ddc.h"
+#include "code_020d5344.h"
 
 void ClearCommandQueue(struct SendQueue *queue) {
     MI_CpuFill8(queue->mItems, 0, queue->mItemCount << 4);

@@ -1,4 +1,5 @@
 #include "code_02085794.h"
+#include "code_020846d0.h"
 
 // Disables the wireless hardware (command 4). Needs state 1.
 s32 WM_Disable(WirelessMessageCallback callback) {

@@ -6,6 +6,7 @@
 #include "search_list_build.h"
 #include "code_02079d64.h"
 #include "code_0226da84.h"
+#include "code_0226dd24.h"
 
 s32 GetNotFoundInet(ACHOLD *hold) {
     s32 typeOffset __attribute__((aligned(4)));

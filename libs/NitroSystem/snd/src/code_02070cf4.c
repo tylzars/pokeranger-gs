@@ -1,4 +1,5 @@
 #include "code_02070cf4.h"
+#include "code_02070d74.h"
 
 // Returns record number entry (12 bytes) of the sequence archive, or 0 when entry is out of range or the record's first
 // word is -1.

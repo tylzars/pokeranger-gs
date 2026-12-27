@@ -1,4 +1,7 @@
 #include "code_0206e778.h"
+#include "code_02068b4c.h"
+#include "code_0206e734.h"
+#include "code_0207aaf8.h"
 
 BOOL InitHeap(NNSSndHeap *heap, void *handle) {
     NNS_FndInitList(&heap->mSectionList, 12);

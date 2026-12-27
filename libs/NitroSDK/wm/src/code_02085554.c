@@ -1,4 +1,6 @@
 #include "code_02085554.h"
+#include "code_02080800.h"
+#include "ov004/code_020808dc.h"
 
 u32 tgid_bak = 0x10000;
 

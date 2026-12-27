@@ -13,6 +13,10 @@
 #include "ov004/code_02272790.h"
 #include "code_0226f19c.h"
 #include "main/code_02067d74.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_02079d64.h"
+#include "ov004/code_02275b70.h"
+s32 IsPrintablePostalCode(u8 *postalCode);
 
 s32 DecodeBase64(const u8 *encoded, u8 *decoded, s32 encodedLength, u32 capacity) {
     s32 remainder;

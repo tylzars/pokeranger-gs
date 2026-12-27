@@ -21,6 +21,8 @@
 #include "code_020778d4.h"
 #include "code_020779a0.h"
 #include "code_02078b38.h"
+#include "code_020792f0.h"
+#include "code_0207f908.h"
 
 s32 OS_SaveContext(OSThread *context);
 void OS_LoadContext(OSThread *context);

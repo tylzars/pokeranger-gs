@@ -1,4 +1,5 @@
 #include "os_irqtable.h"
+#include "os_interrupt.h"
 
 OSIrqCallbackInfo OSi_IrqCallbackInfo[8];
 u16 OSi_IrqCallbackInfoIndex[8] = {8, 9, 10, 11, 3, 4, 5, 6};

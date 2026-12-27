@@ -1,5 +1,6 @@
 #include "hash_digest_and_scan_match.h"
 #include "code_02079d64.h"
+#include "cache_flush_and_invalidate.h"
 
 s32 IsScanGameInfoMatch(WMBssDesc *a) {
     volatile u16 t[4];

@@ -16,6 +16,11 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_022ab284.h"
 #include "code_022aad80.h"
+#include "code_02078b28.h"
+#include "code_02084f80.h"
+#include "code_02085720.h"
+#include "code_022aac60.h"
+#include "code_022aaf18.h"
 
 WCMWork *gWcmWork;
 

@@ -9,6 +9,8 @@
 #include "stream_write_and_wide_string_conversion.h"
 #include "print_memory_multibyte_write.h"
 #include "locale_data.h"
+#include "code_02090ba8.h"
+#include "string.h"
 
 u32 fwrite(const void *source, u32 size, u32 count, FILE *file) {
     s32 slot;

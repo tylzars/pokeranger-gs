@@ -1,4 +1,6 @@
 #include "code_0208bb18.h"
+#include "code_020792f0.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 asm void MI_CpuFill8(void *dest, u8 data, u32 size);
 

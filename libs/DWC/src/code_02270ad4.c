@@ -11,6 +11,10 @@
 #include "ov004/code_02275b70.h"
 #include "code_02270ad4.h"
 #include "code_022736a4.h"
+#include "code_02090ba8.h"
+#include "code_022710d0.h"
+#include "ov004/code_02272790.h"
+#include "string.h"
 
 s32 FillAuthPostData(struct AuthPostData *postData, DWCWiFiInfo *wifiInfo) {
     s32 i;

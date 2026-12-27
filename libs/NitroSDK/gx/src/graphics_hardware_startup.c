@@ -2,6 +2,7 @@
 #include "registers.h"
 #include "code_02073038.h"
 #include "types.h"
+#include "model_texture_bind.h"
 
 VramBankMasks gVramBankMasks;
 

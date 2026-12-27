@@ -2,6 +2,7 @@
 #include "code_020939f0.h"
 #include "swi_runtime_support.h"
 #include "swi_runtime_support_3.h"
+#include "stream_write_and_wide_string_conversion.h"
 
 u8 gStdinBuffer[0x100];
 u8 gStdoutBuffer[0x100];

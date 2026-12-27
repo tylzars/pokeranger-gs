@@ -1,4 +1,6 @@
 #include "code_0207d19c.h"
+#include "code_0207d4d8.h"
+#include "code_0207d8a8.h"
 
 extern FileCommandData current_dir_pos;
 int is_init;

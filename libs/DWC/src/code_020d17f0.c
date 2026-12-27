@@ -1,5 +1,7 @@
 #include "code_020d17f0.h"
 #include "code_020d1600.h"
+#include "code_020d5bf4.h"
+#include "code_020d6668.h"
 
 s32 UpdateLinkShutDown(void) {
     if (gLinkState.mWork == 0) {

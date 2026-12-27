@@ -1,4 +1,9 @@
 #include "code_0207b834.h"
+#include "code_02076810.h"
+#include "code_0207699c.h"
+#include "code_020776b4.h"
+#include "os_interrupt.h"
+#include "processor_interrupt_flags_and_halt.h"
 
 PXIFifoCallback pxiCallback[PXI_TAG_COUNT];
 vu16 pxiInitialized;

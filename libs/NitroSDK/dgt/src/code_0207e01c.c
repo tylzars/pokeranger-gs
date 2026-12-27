@@ -1,4 +1,5 @@
 #include "code_0207e01c.h"
+#include "code_0207e1dc.h"
 
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
 

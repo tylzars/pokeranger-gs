@@ -16,6 +16,10 @@
 #include "code_02271c74.h"
 #include "code_02273d24.h"
 #include "code_02271be0.h"
+#include "code_0208e290.h"
+#include "code_02090988.h"
+#include "code_02090b3c.h"
+#include "code_022a5324.h"
 
 void CPS_SetSsl(s32 useHttps);
 extern struct CPSCaInfo gGlobalSignRootCaInfo;
