@@ -149,4 +149,4 @@ public:
     /* 314 */ u8 pad_314[0x8];
 };
 
-void func_0204bf30(class CCommuIcon *a0);
+void func_0204bf30(CCommuIcon *a0);

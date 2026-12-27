@@ -4,6 +4,8 @@
 #include "ov023/code_020d33a0.h"
 #include "ov023/code_020d4068.h"
 
+class CActor;
+
 class CWaterLaser : public CWaterActor {
 public:
     CWaterLaser();
@@ -30,4 +32,4 @@ public:
     /* 2d70 */ s32 mUnk_2d70;
 };
 
-void func_ov023_020d5214(class CWaterLaser *self, class CActor *a1, struct Unkov023_020d5214 *a2, Unk020031ac a3);
+void func_ov023_020d5214(CWaterLaser *self, CActor *a1, struct Unkov023_020d5214 *a2, Unk020031ac a3);

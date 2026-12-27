@@ -9,5 +9,5 @@ class CMultiPlayQuestSelectMemberScene;
 
 struct Unkov026_020dc350;
 
-void func_ov026_020dc350(class CMultiPlayQuestSelectMemberScene *a0);
-void func_ov026_020dc368(struct Unkov026_020d20e0Z *a0, class CMultiPlayQuestSelectMemberScene *a1);
+void func_ov026_020dc350(CMultiPlayQuestSelectMemberScene *a0);
+void func_ov026_020dc368(struct Unkov026_020d20e0Z *a0, CMultiPlayQuestSelectMemberScene *a1);

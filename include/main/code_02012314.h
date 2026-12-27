@@ -7,6 +7,7 @@
 
 #include "main/code_02012764.h"
 
+class CActorEffect;
 class CActor;
 
 class CActorManage;
@@ -26,5 +27,5 @@ class CFieldPartyNpc;
 class CSkyEnvEffectManage;
 
 struct Unk02012764Z **func_02012764(struct Unk02012764Z **a0);
-s32 func_02012e70(class CActorManage *a0, class CActorEffect *a1);
-s32 func_02012eb4(class CActorManage *a0, void *a1);
+s32 func_02012e70(CActorManage *a0, CActorEffect *a1);
+s32 func_02012eb4(CActorManage *a0, void *a1);

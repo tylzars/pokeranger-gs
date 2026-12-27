@@ -11,5 +11,5 @@
 struct Unk01ff8050B;
 class CCommuFieldUpperNormal;
 
-s32 func_0204decc(class CCommuFieldUpperNormal *a0);
+s32 func_0204decc(CCommuFieldUpperNormal *a0);
 class CCommuFieldUpperNormal;

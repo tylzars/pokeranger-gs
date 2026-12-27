@@ -6,6 +6,7 @@
 #include "main/code_0203ed84.h"
 #include "main/code_0203f3b8.h"
 
+class CMapPlacementDataLayerActor;
 struct Unk020403f8Y;
 struct Unk020401acB;
 class CMapPlacementDataLayerRunawayPoint;
@@ -103,4 +104,4 @@ extern u8 data_020a495c[];
 
 struct Unk020400f8B *func_02040068(class CMapPlacementDataLayerActor *a0, s32 a1);
 struct Unk020400f8B *func_020400b0(class CMapPlacementDataLayerActor *a0, s32 a1);
-void func_020403f8(class CMapPlacementDataLayerActor *a0, s32 a1, s32 a2, s16 *a3, s16 *a4);
+void func_020403f8(CMapPlacementDataLayerActor *a0, s32 a1, s32 a2, s16 *a3, s16 *a4);

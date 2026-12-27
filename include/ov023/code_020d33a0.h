@@ -8,6 +8,7 @@
 #include "main/code_0204f000.h"
 #include "code_02079d64.h"
 #include "main/code_02012fcc.h"
+class CActorDLCell;
 class CWaterEnemyObjectManage;
 
 class IDrawableListener;
@@ -119,4 +120,4 @@ public:
 
 void func_ov023_020d5c4c(CWaterActor::CDrawBlur *a0, s32 a1, s32 a2, s32 a3);
 void func_ov023_020d5c8c(CWaterActor::CDrawBlur *a0);
-void func_ov023_020d5ca0(CWaterActor::CDrawBlur *p, s32 a1, s32 a2, s32 a3, class CActorDLCell *a4);
+void func_ov023_020d5ca0(CWaterActor::CDrawBlur *p, s32 a1, s32 a2, s32 a3, CActorDLCell *a4);
