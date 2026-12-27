@@ -106,8 +106,6 @@ s32 CSignMemoScene::func_v14(s32 a1, s32 a2) {
     return v1;
 }
 
-void CSignMemoState::func_v2(CSignMemoContext *a1, s32 a2) {}
-
 void CSignMemoScene::func_v3() {
     func_v16();
 }

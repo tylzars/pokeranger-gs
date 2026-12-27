@@ -58,7 +58,7 @@ class CSignMemoState {
 public:
     virtual void func_v0(CSignMemoContext *a1) = 0;
     virtual void func_v1(CSignMemoContext *a1, s32 a2) = 0;
-    virtual void func_v2(CSignMemoContext *a1, s32 a2);
+    virtual void func_v2(CSignMemoContext *a1, s32 a2) {}
     virtual void func_v3() = 0;
     virtual void func_v4() = 0;
     virtual void func_v5(CSignMemoContext *a1) = 0;
