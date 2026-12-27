@@ -13,7 +13,6 @@ struct Unk02055da8C;
 class CCaptureActorDataManage;
 class CActor;
 class CPokemonSkill;
-struct Unk02053168D;
 class CActorEffectPokemonSkill;
 
 struct Unk02010668;
@@ -117,7 +116,7 @@ public:
     Unk02055da8C *func_02055370(s32 a1);
     void func_02052f98();
     void func_02052e78(u32 a1, class CActorDataManage *a2);
-    void func_02053168(struct Unk02053168D *a1, struct Unk02053168D *a2, struct Unk02053168D *a3);
+    void func_02053168(class CTextureVramBlock *a1, class CTextureVramBlock *a2, class CTextureVramBlock *a3);
     void func_020532f0();
     void func_02055e5c(struct UnkS32x4 *a1);
     void func_02056440(struct UnkU8x2 *a1);

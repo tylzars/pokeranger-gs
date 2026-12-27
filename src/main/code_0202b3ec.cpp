@@ -44,21 +44,6 @@
 #include "code_02074ddc.h"
 #include "code_02074cc8.h"
 
-struct Unk0202b3ecY {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
 extern const struct Unk0209bdb8 data_0209bdb8[3];
 const struct Unk0209bdb8 data_0209bdb8[3] = {
     {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}};
@@ -134,7 +119,7 @@ void CEnvEffectEncounter::func_v7(void *a1) {
     s32 v8;
     struct Unk0202b684Y *v5;
     struct Unk020031ac sp8;
-    struct Unk0202b3ecY sp10;
+    struct Unk020293ecB sp10;
 
     mUnk_ec = p1->mUnk_28;
     func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_14, p1->mUnk_18, 0);
@@ -170,7 +155,7 @@ void CEnvEffectEncounter::func_v7(void *a1) {
     sp10.mUnk_0e = mUnk_94;
     sp10.mUnk_10 = mUnk_80;
     sp10.mUnk_12 = mUnk_84;
-    func_020293ec((struct Unk020293ecB *) &sp10, 0);
+    func_020293ec(&sp10, 0);
     v4 = mUnk_ec;
     if (v4 == 0xf2 || v4 == 0xf5 || v4 == 0xf6) {
         mUnk_f0 = 1;

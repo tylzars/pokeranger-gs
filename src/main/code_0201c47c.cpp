@@ -601,16 +601,12 @@ void UnkStruct_0201c520::func_0201da34() {
     data_020aa770.func_020091b0(0x1000107);
 }
 
-struct Unk0201dad8T {
-    /* 00 */ struct UnkS32x3 mUnk_00[2];
-};
-
 void UnkStruct_0201c520::func_0201dad8() {
     s32 v2;
     s32 v3;
 
-    struct Unk0201dad8T spc = {4, 4, 4, 156, 172, 156};
-    v2 = spc.mUnk_00[mUnk_3b4].mUnk_00 + 0x14;
+    struct Unk0201ccccZ spc = {4, 4, 4, 156, 172, 156};
+    v2 = spc.mUnk_00[mUnk_3b4][0] + 0x14;
     mUnk_538 = 0xf1000;
     mUnk_53c = v2 << 0xc;
     if (mUnk_13b0 == 0) {

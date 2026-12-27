@@ -90,21 +90,17 @@ void CSkyEnemyObjectManage::func_v6(s32 a1) {
     mUnk_14 = -1;
 }
 
-struct Unkov003_0210f810Y {
-    /* 00 */ struct UnkS32x3 mUnk_00;
-};
-
-static inline void func_ov003_0210f810_inline_b(CSkyEnemyObject *a0, struct Unkov003_0210f810Y a1) {
-    a0->mUnk_1dc.x = a1.mUnk_00.mUnk_00;
-    a0->mUnk_1dc.y = a1.mUnk_00.mUnk_04;
-    a0->mUnk_1dc.z = a1.mUnk_00.mUnk_08;
+static inline void func_ov003_0210f810_inline_b(CSkyEnemyObject *a0, struct UnkS32x3 a1) {
+    a0->mUnk_1dc.x = a1.mUnk_00;
+    a0->mUnk_1dc.y = a1.mUnk_04;
+    a0->mUnk_1dc.z = a1.mUnk_08;
 }
 
 CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     CSkyEnemyObject *v1;
     CSkyContext *v2;
     s32 v3;
-    struct Unkov003_0210f810Y *v4;
+    struct UnkS32x3 *v4;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -113,8 +109,8 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
     s32 v10;
     s32 v11;
     s32 v12;
-    struct Unkov003_0210f810Y sp10;
-    struct Unkov003_0210f810Y sp4;
+    struct UnkS32x3 sp10;
+    struct UnkS32x3 sp4;
 
     v1 = (CSkyEnemyObject *) func_02012dd0(a1);
     if (v1) {
@@ -128,19 +124,19 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
         v1->mUnk_a00 = 0xb00;
         if (v2->mUnk_2250 == 0) {
             v3 = (a5 >> 0xc) * 0x1980;
-            sp10.mUnk_00.mUnk_00 = a3 / 0x100 * 0x2200 - 0x1100000;
-            sp10.mUnk_00.mUnk_04 = a4;
-            sp10.mUnk_00.mUnk_08 = v3 / 0xc0 - 0xcc0 << 0xc;
+            sp10.mUnk_00 = a3 / 0x100 * 0x2200 - 0x1100000;
+            sp10.mUnk_04 = a4;
+            sp10.mUnk_08 = v3 / 0xc0 - 0xcc0 << 0xc;
         } else {
             v1->mUnk_a30.mUnk_1e8 = v1->mUnk_a30.mUnk_1e8 | 0x80000000;
             v1->mUnk_1e8 = v1->mUnk_1e8 | 0x100;
-            sp10.mUnk_00.mUnk_00 = a3 - 0x80000;
-            sp10.mUnk_00.mUnk_04 = 0x60000 - a4;
-            sp10.mUnk_00.mUnk_08 = -a5;
+            sp10.mUnk_00 = a3 - 0x80000;
+            sp10.mUnk_04 = 0x60000 - a4;
+            sp10.mUnk_08 = -a5;
         }
-        v1->mUnk_740.x = sp10.mUnk_00.mUnk_00;
-        v1->mUnk_740.y = sp10.mUnk_00.mUnk_04;
-        v1->mUnk_740.z = sp10.mUnk_00.mUnk_08;
+        v1->mUnk_740.x = sp10.mUnk_00;
+        v1->mUnk_740.y = sp10.mUnk_04;
+        v1->mUnk_740.z = sp10.mUnk_08;
         func_ov003_0210f810_inline_b(v1, sp10);
         v1->mUnk_22c = v1->mUnk_1d8->func_ov003_02100968((Vec3 *) &sp10);
         switch (a6) {

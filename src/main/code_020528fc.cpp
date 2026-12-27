@@ -386,14 +386,7 @@ void CPokemonSkill::func_02053128() {
     mUnk_88.func_02052c50();
 }
 
-struct Unk02053168D {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x10];
-    /* 20 */ s32 mUnk_20;
-};
-
-void CPokemonSkill::func_02053168(struct Unk02053168D *a1, struct Unk02053168D *a2, struct Unk02053168D *a3) {
+void CPokemonSkill::func_02053168(class CTextureVramBlock *a1, class CTextureVramBlock *a2, class CTextureVramBlock *a3) {
     s32 v2;
     s32 v3;
     s32 v4;
