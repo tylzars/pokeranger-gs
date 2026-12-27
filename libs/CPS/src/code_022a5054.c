@@ -6,6 +6,8 @@
 #include "https_session_upkeep.h"
 
 u8 gRandomByteStateMixed;
+// nothing reads it
+u32 data_ov004_022f44c4;
 struct HttpsEntry gHttpsEntries[4];
 
 void ReuseHttpsEntryBySessionId(HttpsState *a0) {

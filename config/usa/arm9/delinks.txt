@@ -295,9 +295,6 @@ src/main/code_0200c7e8.cpp:
 src/main/code_0200ce30.cpp:
     complete
     .text       start:0x0200ce30 end:0x0200ce64
-    .init       start:0x02095c9c end:0x02095cf4
-    .ctor       start:0x020a1ba4 end:0x020a1ba8
-    .bss        start:0x020ab444 end:0x020ab474
 
 // provisional: file name and boundaries
 src/main/code_0200ce64.cpp:
@@ -2523,6 +2520,7 @@ libs/NitroSDK/snd/src/snd_work.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/snd/src/data_020a0dbc.c:
+    complete
     .rodata     start:0x020a0dbc end:0x020a15bc
 
 // provisional: file name and boundaries

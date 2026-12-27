@@ -2808,6 +2808,7 @@ data_ov004_022f3328 kind:bss(size=0x180) addr:0x022f3328
 data_ov004_022f34c0 kind:bss addr:0x022f34c0
 data_ov004_022f3cc0 kind:bss(size=0x800) addr:0x022f3cc0
 gRandomByteStateMixed kind:bss(size=0x1) addr:0x022f44c0
+data_ov004_022f44c4 kind:bss addr:0x022f44c4
 gHttpsEntries kind:bss(size=0x170) addr:0x022f44c8
 gRandomByteState kind:bss(size=0x14) addr:0x022f4638
 gWcmWork kind:bss(size=0x4) addr:0x022f464c

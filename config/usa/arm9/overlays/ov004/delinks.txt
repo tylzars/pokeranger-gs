@@ -1358,6 +1358,7 @@ libs/CPS/src/tcp_ip_stack.c:
 
 // provisional: file name and boundaries
 libs/CPS/src/code_022a5054.c:
+    complete
     .text       start:0x022a5054 end:0x022a52dc
     .bss        start:0x022f44c0 end:0x022f4638
 

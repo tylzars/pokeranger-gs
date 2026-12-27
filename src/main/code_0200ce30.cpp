@@ -50,8 +50,6 @@
 #include "code_020778d4.h"
 #include "g3_inlines.h"
 
-CDLChainProcessor data_020ab450;
-
 CDLChainProcessor::~CDLChainProcessor() {
     if (mUnk_08 != 0) {
         delete[] mUnk_08;
