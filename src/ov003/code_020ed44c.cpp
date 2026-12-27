@@ -112,14 +112,14 @@ BOOL PartyAssistMenu::UpdateSetup() {
             } else {
                 item->mMarks[j].SetAnim(2, 0);
             }
-            item->mMarks[j].mUsesFixedSortKey = 1;
+            item->mMarks[j].mUsesFixedSortKey = TRUE;
             item->mMarks[j].mFixedSortKey = 0x102a;
         }
         item->mBackActor.SetData(markData, NULL);
         item->mBackActor.SetAnim(4, 0);
         item->mBackActor.mAlpha = 0x1c;
         item->mBackActor.mDrawImp.mPolygonId = 9;
-        item->mBackActor.mUsesFixedSortKey = 1;
+        item->mBackActor.mUsesFixedSortKey = TRUE;
         item->mBackActor.mFixedSortKey = 0x1029;
     }
     Close();

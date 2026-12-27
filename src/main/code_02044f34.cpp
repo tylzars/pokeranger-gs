@@ -173,7 +173,7 @@ s32 CCommuScene::Update() {
         return SCENE_ID_FIELD;
     }
     UpdateSceneChange();
-    if (mIsFrameSynced != 0) {
+    if (mIsFrameSynced != FALSE) {
         gCommuDataManager->UpdateCommands();
         if (ShouldSendPacket() != 0) {
             BuildSendPacket();
@@ -201,7 +201,7 @@ s32 CCommuScene::UpdateSceneChange() {
     CCommuDataManager *manager;
 
     pendingScene = mSceneManage.mScene;
-    if (pendingScene && pendingScene->mIsLoaded == 0) {
+    if (pendingScene && pendingScene->mIsLoaded == FALSE) {
         mIsSceneLoading = TRUE;
         mSceneManage.LoadScene();
         return -2;
@@ -224,7 +224,7 @@ s32 CCommuScene::UpdateSceneChange() {
                     mCaptureScene = newScene;
                     break;
                 case SCENE_ID_MULTI_PLAY_QUEST_SELECT_MEMBER:
-                    if (mIsMemberSelectRetry != 0) {
+                    if (mIsMemberSelectRetry != FALSE) {
                         StartRetryWait((CMultiPlayQuestSelectMemberScene *) newScene);
                     }
                     break;
@@ -289,7 +289,7 @@ s32 CCommuScene::UpdateSceneChange() {
 }
 
 void CCommuScene::Draw() {
-    if (mIsSceneLoading != 0) {
+    if (mIsSceneLoading != FALSE) {
         return;
     }
     mSceneManage.Draw();
@@ -297,7 +297,7 @@ void CCommuScene::Draw() {
 }
 
 void CCommuScene::UpdateAfterDraw() {
-    if (mIsSceneLoading != 0) {
+    if (mIsSceneLoading != FALSE) {
         return;
     }
     if (!mSceneManage.mScene) {
@@ -310,7 +310,7 @@ void CCommuScene::UpdateAfterDraw() {
 }
 
 void CCommuScene::UpdateBeforeVBlank() {
-    if (mIsSceneLoading != 0) {
+    if (mIsSceneLoading != FALSE) {
         return;
     }
     if (!mSceneManage.mScene) {
@@ -341,7 +341,7 @@ s32 CCommuScene::SetSysMode(s32 sysMode) {
 }
 
 void CCommuScene::UpdateWaitingRoom() {
-    if (mIsFrameSynced == 0) {
+    if (mIsFrameSynced == FALSE) {
         return;
     }
     gCommuData.mRunsActScripts = TRUE;
@@ -356,7 +356,7 @@ void CCommuScene::UpdateWaitingRoom() {
 }
 
 void CCommuScene::UpdateQuest() {
-    if (mIsFrameSynced != 0) {
+    if (mIsFrameSynced != FALSE) {
         gCommuData.mRunsActScripts = TRUE;
         mNextSceneId = mSceneManage.Update();
     }
@@ -367,7 +367,7 @@ void CCommuScene::UpdateQuest() {
 void CCommuScene::UpdateFieldReturn() {
     CCommuDataManager *manager;
 
-    if (mIsFrameSynced == 0) {
+    if (mIsFrameSynced == FALSE) {
         return;
     }
     manager = gCommuDataManager;
@@ -393,7 +393,7 @@ void CCommuScene::UpdateQuestDisconnect(s32 unused) {
     CCommuDataManager *aidManager;
 
     faders = &gScreenFaders;
-    if (mIsFrameSynced != 0) {
+    if (mIsFrameSynced != FALSE) {
         gCommuData.mRunsActScripts = FALSE;
     }
     manager = gCommuDataManager;
@@ -451,7 +451,7 @@ void CCommuScene::UpdateErrorExit(s32 unused) {
     s32 unusedCount;
     ScreenFaders *faders = &gScreenFaders;
 
-    if (mIsFrameSynced != 0) {
+    if (mIsFrameSynced != FALSE) {
         gCommuData.mRunsActScripts = FALSE;
     }
     manager = gCommuDataManager;
@@ -491,7 +491,7 @@ void CCommuScene::UpdateMemberSelectRetry(s32 unused) {
     CCommuDataManager *endingManager;
     CCommuDataManager *endManager;
 
-    if (mIsFrameSynced != 0) {
+    if (mIsFrameSynced != FALSE) {
         gCommuData.mRunsActScripts = FALSE;
     }
     manager = gCommuDataManager;
@@ -778,7 +778,7 @@ void OnCommuVBlank(void) {
     if (aid == 0) {
         s32 timeLeft = gCommuData.mPlayerStatuses[0].mKindAndTime & 0xffffff;
 
-        if (gCommuData.mIsTimerRunning != 0) {
+        if (gCommuData.mIsTimerRunning != FALSE) {
             if (timeLeft > 0) {
                 timeLeft--;
             }
@@ -788,7 +788,7 @@ void OnCommuVBlank(void) {
     }
     gCommuDataManager->UpdateDataSharing();
     if (gCommuDataManager->IsSyncStalled() == 0) {
-        if (gCommuData.mUseWireless != 0 && gCommuDataManager->mIsReceiving == 0) {
+        if (gCommuData.mUseWireless != 0 && gCommuDataManager->mIsReceiving == FALSE) {
             gCommuDataManager->SwapReceiveBuffer();
         }
         for (i = 0; i < 4; i++) {

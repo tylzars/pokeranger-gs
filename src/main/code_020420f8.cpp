@@ -25,7 +25,7 @@ CCommuDataManager::CCommuDataManager() {
     InitGroupModes();
     gCommuData.mUseWireless = 1;
     gCommuData.mExitKind = 0;
-    gCommuData.mIsDisconnected = 0;
+    gCommuData.mIsDisconnected = FALSE;
     gCommuData.mStartMemberMask = 0;
 }
 
@@ -105,7 +105,7 @@ static inline void SetPlayerPokemonList(s32 aid, s32 count, struct CommuListPayl
 }
 
 void CCommuDataManager::UnpackPackets() {
-    if (gCommuData.mUseWireless != 0 && mIsReceiving != 0) {
+    if (gCommuData.mUseWireless != 0 && mIsReceiving != FALSE) {
         return;
     }
     for (u8 i = 0; i < 4; i++) {
@@ -162,7 +162,7 @@ void CCommuDataManager::UnpackPackets() {
         switch (group) {
             case 1:
             case 2:
-                gCommuData.mPlayers[i].mIsReceived = 1;
+                gCommuData.mPlayers[i].mIsReceived = TRUE;
                 gCommuData.mHeaders[i] = packet->mHeader;
                 gCommuData.mPlayers[i].mPacketCounter = packet->mHeader.mPacketCounter;
                 gCommuData.mPlayers[i].mPlayerState = packet->mField.mPlayerState;
@@ -197,7 +197,7 @@ void CCommuDataManager::UnpackPackets() {
                     }
                     gCommuData.mAreaPokemonGroups[packet->mHeader.mPokemonGroupIndex].mPacketCounter =
                         packet->mHeader.mPacketCounter;
-                    gCommuData.mAreaPokemonGroups[packet->mHeader.mPokemonGroupIndex].mIsReceived = 1;
+                    gCommuData.mAreaPokemonGroups[packet->mHeader.mPokemonGroupIndex].mIsReceived = TRUE;
                     for (j = 0; j < 3; j++) {
                         struct CommuAreaPokemon *areaPokemon =
                             &gCommuData.mAreaPokemonGroups[packet->mHeader.mPokemonGroupIndex].mPokemon[j];
@@ -209,7 +209,7 @@ void CCommuDataManager::UnpackPackets() {
                 break;
             case 3:
             case 4:
-                gCommuData.mPlayers[i].mIsReceived = 1;
+                gCommuData.mPlayers[i].mIsReceived = TRUE;
                 gCommuData.mCapturePlayers[i].mIsReceived = TRUE;
                 gCommuData.mHeaders[i] = packet->mHeader;
                 gCommuData.mCapturePlayers[i].mPacketCounter = packet->mHeader.mPacketCounter;
@@ -243,7 +243,7 @@ void CCommuDataManager::UnpackPackets() {
                 gCommuData.mPlayerCommands[i].mArg = packet->mHeader.mCommandArg;
                 switch (group) {
                     case 6:
-                        gCommuData.mPlayers[i].mIsReceived = 1;
+                        gCommuData.mPlayers[i].mIsReceived = TRUE;
                         if (i == 0) {
                             gCommuData.mQuestId = packet->mWaiting.mQuestAndFlags & 0x1f;
                             gCommuData.mIsStartRequested = (packet->mWaiting.mQuestAndFlags & 0x40) ? TRUE : FALSE;
@@ -743,7 +743,7 @@ void CCommuDataManager::ClearReceivedFlags() {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        gCommuData.mPlayers[i].mIsReceived = 0;
+        gCommuData.mPlayers[i].mIsReceived = FALSE;
     }
 }
 
@@ -751,7 +751,7 @@ void CCommuDataManager::ClearGroupReceivedFlags() {
     s32 i;
 
     for (i = 0; i < 11; i++) {
-        gCommuData.mAreaPokemonGroups[i].mIsReceived = 0;
+        gCommuData.mAreaPokemonGroups[i].mIsReceived = FALSE;
     }
 }
 
@@ -1213,7 +1213,7 @@ void CCommuDataManager::SetMessageText(s8 *text) {
 }
 
 static inline s32 GetIsDisconnected() {
-    return gCommuData.mIsDisconnected != 0;
+    return gCommuData.mIsDisconnected != FALSE;
 }
 
 BOOL CCommuDataManager::IsDisconnected() {

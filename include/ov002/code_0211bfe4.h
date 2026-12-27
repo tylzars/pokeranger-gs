@@ -11,7 +11,7 @@ class CCapturePokemon;
 struct EffectFadeSyscallArgs;
 
 struct EffectFadeSyscallArgs {
-    /* 0 */ s32 mIsFadeIn;
+    /* 0 */ BOOL mIsFadeIn;
     /* 4 */ CCapturePokemon *mPokemon;
 };
 

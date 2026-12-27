@@ -76,7 +76,7 @@ void CFieldPartnerPokemonState::OnTouchPress(CFieldContext *context, CFieldPokem
     if ((mFollowFlags & COMPANION_FLAG_FOLLOWING) == 0) {
         return;
     }
-    if (pokemon->mPokemonId == 0x6b && gSaveData.GetBlock()->mShowsPartner != 0) {
+    if (pokemon->mPokemonId == 0x6b && gSaveData.GetBlock()->mShowsPartner != FALSE) {
         if (mAnimFrames < 0x1fa) {
             mAnimFrames = 0x1fa;
             pokemon->StartPokemonStream();

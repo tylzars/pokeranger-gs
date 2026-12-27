@@ -134,7 +134,7 @@ EnvEffectManage::EnvEffectManage() {
     mIsFadeOutRequested = FALSE;
     mIsFadeInRequested = FALSE;
     mEmitsParticles = TRUE;
-    mCanStopParticles = 1;
+    mCanStopParticles = TRUE;
 }
 
 EnvEffectManage::~EnvEffectManage() {
@@ -316,7 +316,7 @@ void EnvEffectManage::ReleaseAll() {
     self->mIsFadeOutRequested = FALSE;
     self->mIsFadeInRequested = FALSE;
     self->mEmitsParticles = TRUE;
-    self->mCanStopParticles = 1;
+    self->mCanStopParticles = TRUE;
 }
 
 void EnvEffectManage::Update(s32 elapsed) {
@@ -354,7 +354,7 @@ void EnvEffectManage::Update(s32 elapsed) {
         }
         slot++;
     }
-    if (self->mCanStopParticles == 0) {
+    if (self->mCanStopParticles == FALSE) {
         particleElapsed = elapsed;
     } else if (self->mEmitsParticles == FALSE) {
         particleElapsed = 0;
@@ -385,7 +385,7 @@ void EnvEffectManage::Update(s32 elapsed) {
                 if (checkedPrim->IsDone() == 1) {
                     CEnvEfParamPrim *donePrim = self->mParamPrims[i];
                     donePrim->mIsDone = 0;
-                    donePrim->mIsStopped = 1;
+                    donePrim->mIsStopped = TRUE;
                     donePrim->CEnvEffectBase::SetVisible(FALSE, -1);
                     self->mParamPrimIds[i] = 0;
                 }
@@ -423,7 +423,7 @@ s32 CEnvEffectEmitterBase::IsDone() {
 
 void CEnvEffectEmitterBase::Deactivate() {
     mIsDone = 0;
-    mIsActive = 0;
+    mIsActive = FALSE;
 }
 
 void EnvEffectManage::AddDrawables() {
@@ -3802,7 +3802,7 @@ void EnvEffectManage::AddActorEmitter(CActor *actor, s32 a2, u16 angle, u16 a4, 
     record = mActorEmitters;
     i = 0;
     while (i < 4) {
-        if (record->mIsActive == 0) {
+        if (record->mIsActive == FALSE) {
             record->mSpeed = (((s64) (speedPercent << 0xc) << 0xc) / 0x64000);
             record->mUnused0A = a4;
             record->mAngle = angle;

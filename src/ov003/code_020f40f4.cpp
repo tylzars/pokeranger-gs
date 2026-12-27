@@ -110,7 +110,7 @@ void CaptureDamageNumber::InitActors() {
     for (s32 i = 0; i < 4; i++) {
         mDigitActors[i].SetData(data, NULL);
         mDigitActors[i].Disable();
-        mDigitActors[i].mUsesFixedSortKey = 1;
+        mDigitActors[i].mUsesFixedSortKey = TRUE;
     }
 }
 
@@ -233,7 +233,7 @@ void CapturePokemonHPDisplay::SetupActors() {
         largeAnimActor = &mBackActor;
         largeAnimActor->SetAnim(1 << mBarKind - 3, 1);
     }
-    mBackActor.mUsesFixedSortKey = 1;
+    mBackActor.mUsesFixedSortKey = TRUE;
     mBackActor.mFixedSortKey = 0x849;
     manage->FindData(0x18f9, 0x3ff, 0x65);
     CaptureDamageNumber *number = mDamageNumbers;
@@ -285,7 +285,7 @@ void CapturePokemonHPDisplay::DrawBar() {
     if (ratio <= 0) {
         return;
     }
-    if (mShowsGuard == 0) {
+    if (mShowsGuard == FALSE) {
         mBar.SetBar(mBarX, mBarY, ratio, 0x3ff);
     } else {
         mColorFrame++;
@@ -318,7 +318,7 @@ void CapturePokemonHPDisplay::SetPosition(s32 x, s32 y) {
 void CapturePokemonHPDisplay::SetPoints(s32 points) {
     mPoints = points;
     UpdateBarRatio();
-    mShowsGuard = 0;
+    mShowsGuard = FALSE;
 }
 
 void CapturePokemonHPDisplay::SetGuardPoints(s32 points, s32 maxPoints) {
@@ -328,7 +328,7 @@ void CapturePokemonHPDisplay::SetGuardPoints(s32 points, s32 maxPoints) {
     pointsFx = points << 0xc;
     maxFx = maxPoints << 0xc;
     mBarRatio = (((s64) pointsFx << 0xc) / maxFx);
-    mShowsGuard = 1;
+    mShowsGuard = TRUE;
 }
 
 void CapturePokemonHPDisplay::AddDamageNumber(s32 damage, s32 comboCount) {

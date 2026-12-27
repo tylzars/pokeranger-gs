@@ -43,7 +43,7 @@ struct CaptureRecordUpdate {
     /* 0b */ u8 mUnk_0b;
     /* 0c */ u16 mPartyCount;
     /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ s32 mIsPartyRemoved[7];
+    /* 10 */ BOOL mIsPartyRemoved[7];
 };
 
 struct CaptureOutcome {

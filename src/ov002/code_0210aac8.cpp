@@ -207,7 +207,7 @@ void CCommuField::LoadResource() {
     initData.mFacingAngle = playerState->mAngle;
     initData.mAid = mCommuDataManager->GetAid();
     for (s32 i = 0; i < 4; i++) {
-        initData.mPlayers[i].mIsSet = 1;
+        initData.mPlayers[i].mIsSet = TRUE;
         s32 x = GetPlayerState(i)->mPosition[0] << 12;
         s32 y = GetPlayerState(i)->mPosition[1] << 12;
         initData.mPlayers[i].mPosition.mX = x;

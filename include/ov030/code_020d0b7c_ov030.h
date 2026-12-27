@@ -155,7 +155,7 @@ struct SignMemoListSprite {
     SignMemoListSprite();
     ~SignMemoListSprite();
 
-    /* 00 */ s32 mIsShown;
+    /* 00 */ BOOL mIsShown;
     /* 04 */ struct CG2DCell mCell;
     /* 8c */ Mover mMover;
 };

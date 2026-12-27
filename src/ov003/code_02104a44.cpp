@@ -162,7 +162,7 @@ s32 IsSkyTriggerInvertedSyscall(s32 *args) {
 struct SkyCircleTriggerSyscallArgs {
     /* 00 */ s32 mIndex;
     /* 04 */ struct Vec3 mCircle;
-    /* 10 */ s32 mIsInverted;
+    /* 10 */ BOOL mIsInverted;
     /* 14 */ s32 mFunctionName;
 };
 
@@ -201,7 +201,7 @@ s32 SetSkyBgOrMapFileIdSyscall(SetSkyBgOrMapFileIdSyscallArgs *args) {
 
     fileId = args->mFileId;
     context = gCurrentSkyContext;
-    if (args->mIsMap == 0) {
+    if (args->mIsMap == FALSE) {
         context->mBackgroundFileId = fileId;
     } else {
         context->mMapFileId = fileId;

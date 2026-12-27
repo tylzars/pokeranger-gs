@@ -1057,7 +1057,7 @@ BOOL MenuManager::IsScreenMoving(s32 screen) {
     s32 screenAddress = ((s32) this + 0x27c + screen * 0x1074);
     i = 0;
     do {
-        if (((struct MenuScreenData *) screenAddress)->mBgScrolls[0].mIsScrolling != 0) {
+        if (((struct MenuScreenData *) screenAddress)->mBgScrolls[0].mIsScrolling != FALSE) {
             return TRUE;
         }
         i++;
@@ -1074,15 +1074,15 @@ BOOL MenuManager::IsScreenMoving(s32 screen) {
         if (component) {
             kind = component->mKind;
             if (kind == MENU_KIND_BUTTON) {
-                if (((CMenuButton *) component)->mIsMoving != 0) {
+                if (((CMenuButton *) component)->mIsMoving != FALSE) {
                     return TRUE;
                 }
             } else if (kind == MENU_KIND_LABEL) {
                 label = (**(CMenu ***) ((s32) this + screen * 0x1074 + 0x1258))->FindLabel(componentId);
-                if (label->mTextKind == MENU_TEXT_OBJ && label->mIsMoving != 0) {
+                if (label->mTextKind == MENU_TEXT_OBJ && label->mIsMoving != FALSE) {
                     return TRUE;
                 }
-            } else if (kind == MENU_KIND_EXT_OBJ && ((CMenuExtObj *) component)->mIsMoving != 0) {
+            } else if (kind == MENU_KIND_EXT_OBJ && ((CMenuExtObj *) component)->mIsMoving != FALSE) {
                 return TRUE;
             }
         }

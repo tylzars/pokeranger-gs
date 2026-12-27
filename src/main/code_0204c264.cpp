@@ -269,7 +269,7 @@ s32 CCommuFieldUpperNormal::LoadScreen() {
                 manager = mCommuDataManager;
                 for (i = 0; i < 4; i++) {
                     if (manager->IsConnected(i) &&
-                        (gCommuData.mPlayers[i].mIsReceived != 0 || i == manager->GetAid())) {
+                        (gCommuData.mPlayers[i].mIsReceived != FALSE || i == manager->GetAid())) {
                         LoadPlayerIcons(i);
                     }
                 }
@@ -995,7 +995,7 @@ void CCommuFieldUpperNormal::AssignSlotAids() {
             }
             switch (manager->GetPlayerMode(i & 0xff)) {
                 case 4:
-                    if (gCommuData.mPlayers[i].mIsReceived == 0) {
+                    if (gCommuData.mPlayers[i].mIsReceived == FALSE) {
                         continue;
                     }
                 case 1:

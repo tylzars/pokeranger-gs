@@ -244,7 +244,7 @@ void CGameSystem::Update() {
     BOOL isStopped;
 
     UpdatePowerManage();
-    if (self->mIsSceneStopped == 0) {
+    if (self->mIsSceneStopped == FALSE) {
         if (self->mFlags.mUpdatesInput) {
             gKeyInput.Update();
             gTouchInput.Update();
@@ -268,7 +268,7 @@ void CGameSystem::Update() {
     gScreenOamBuffers[1].StoreCache();
     self->mSceneManage->UpdateBeforeVBlank();
     if (self->mFlags.mUseVramThread) {
-        self->mFlags.mIsVramTransferPending = 1;
+        self->mFlags.mIsVramTransferPending = TRUE;
     }
     gBinaryFileLoadManage->StartLoadThread();
     OS_WaitVBlankIntr();

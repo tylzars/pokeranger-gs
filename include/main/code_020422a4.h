@@ -179,7 +179,7 @@ struct CommuPlayerCommand {
 #define COMMU_PLAYER_FLAG_FINAL_REQUESTED 1
 struct CommuPlayer {
     /* 000 */ u32 mPacketCounter;
-    /* 004 */ s32 mIsReceived;
+    /* 004 */ BOOL mIsReceived;
     /* 008 */ u16 mPokemonId;
     /* 00a */ u8 mPlayerSex;
     /* 00b */ u8 pad_0b[0x205];
@@ -193,7 +193,7 @@ struct CommuPlayer {
 
 struct CommuPokemonGroup {
     /* 00 */ u32 mPacketCounter;
-    /* 04 */ s32 mIsReceived;
+    /* 04 */ BOOL mIsReceived;
     /* 08 */ s32 mPokemonIds[3];
     /* 14 */ struct CommuAreaPokemon mPokemon[3];
 };

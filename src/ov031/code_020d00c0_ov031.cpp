@@ -75,7 +75,7 @@ void CSaveBetweenChaptersScene::LoadResource() {
     OS_SPrintf(scriptName, "c%03d_start", startRow->mStartNo);
     gSaveData.SetNextScriptFunction(scriptName, 1);
     saveFlags = 0;
-    gSaveData.GetBlock()->mNeedsMapReset = 1;
+    gSaveData.GetBlock()->mNeedsMapReset = TRUE;
     if (gSaveData.GetSceneArg(saveFlags) == 0) {
         saveFlags |= 0x80;
     }

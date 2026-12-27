@@ -352,7 +352,7 @@ void CSkyActorIcon::SetCamera(SkyCamera *camera) {
 
 void CSkyActorIcon::SetSortKey(s32 sortKey) {
     for (s32 i = 0; i < 2; i++) {
-        mIcons[i].mUsesFixedSortKey = 1;
+        mIcons[i].mUsesFixedSortKey = TRUE;
         mIcons[i].mFixedSortKey = sortKey;
     }
 }

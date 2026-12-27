@@ -38,9 +38,9 @@ void CFieldTargetObjectStayRock::UpdateLocally(CFieldContext *context, CCommuDat
     playerPosition = player->GetPosition();
     playerCircle.mX = playerPosition->mX;
     playerCircle.mY = playerPosition->mY;
-    playerCircle.mRadius = FX_Mul(player->mIsRiding != 0 ? 0xe000 : 0x7000, 0x1666);
-    if ((mParam->mIsEllipse != 0 ? CollideCircleEllipse(&playerCircle, &mBlockShape.mRect, NULL, NULL)
-                                 : CollideCircleRect(&playerCircle, &mBlockShape.mRect, NULL, NULL)) == 0) {
+    playerCircle.mRadius = FX_Mul(player->mIsRiding != FALSE ? 0xe000 : 0x7000, 0x1666);
+    if ((mParam->mIsEllipse != FALSE ? CollideCircleEllipse(&playerCircle, &mBlockShape.mRect, NULL, NULL)
+                                     : CollideCircleRect(&playerCircle, &mBlockShape.mRect, NULL, NULL)) == 0) {
         return;
     }
     TurnOn(0xb);
@@ -92,9 +92,9 @@ void CFieldTargetObjectStayRockForAction::UpdateLocally(CFieldContext *context, 
     playerPosition = player->GetPosition();
     playerCircle.mX = playerPosition->mX;
     playerCircle.mY = playerPosition->mY;
-    playerCircle.mRadius = FX_Mul(player->mIsRiding != 0 ? 0xe000 : 0x7000, 0x1666);
-    if ((mParam->mIsEllipse != 0 ? CollideCircleEllipse(&playerCircle, &mBlockShape.mRect, NULL, NULL)
-                                 : CollideCircleRect(&playerCircle, &mBlockShape.mRect, NULL, NULL)) == 0) {
+    playerCircle.mRadius = FX_Mul(player->mIsRiding != FALSE ? 0xe000 : 0x7000, 0x1666);
+    if ((mParam->mIsEllipse != FALSE ? CollideCircleEllipse(&playerCircle, &mBlockShape.mRect, NULL, NULL)
+                                     : CollideCircleRect(&playerCircle, &mBlockShape.mRect, NULL, NULL)) == 0) {
         return;
     }
     TurnOn(0xc);
@@ -120,9 +120,9 @@ void CFieldTargetObjectStayRockExplosion::UpdateLocally(CFieldContext *context, 
     playerPosition = player->GetPosition();
     playerCircle.mX = playerPosition->mX;
     playerCircle.mY = playerPosition->mY;
-    playerCircle.mRadius = FX_Mul(player->mIsRiding != 0 ? 0xe000 : 0x7000, 0x1666);
-    if ((mParam->mIsEllipse != 0 ? CollideCircleEllipse(&playerCircle, &mBlockShape.mRect, NULL, NULL)
-                                 : CollideCircleRect(&playerCircle, &mBlockShape.mRect, NULL, NULL)) == 0) {
+    playerCircle.mRadius = FX_Mul(player->mIsRiding != FALSE ? 0xe000 : 0x7000, 0x1666);
+    if ((mParam->mIsEllipse != FALSE ? CollideCircleEllipse(&playerCircle, &mBlockShape.mRect, NULL, NULL)
+                                     : CollideCircleRect(&playerCircle, &mBlockShape.mRect, NULL, NULL)) == 0) {
         return;
     }
     TurnOn(0xc);

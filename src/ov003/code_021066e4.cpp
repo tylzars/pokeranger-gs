@@ -128,7 +128,7 @@ static inline void ResetCaptureSetup(struct CaptureSetup *setup) {
     setup->mCaptureBgIndex = 0xffff;
     setup->mWeather = 0;
     setup->mFlags = 0;
-    setup->mUsesPartner = 1;
+    setup->mUsesPartner = TRUE;
     setup->mTutorialIndex = 0;
     setup->mMessageIndex = 1;
 }
@@ -180,7 +180,7 @@ void CSkyCaptureBeforeState::Enter(CStaffrollContext *context) {
     for (s32 j = 0; j < 7; j++) {
         playerEntry->mCustomUpgradeLevels[j] = saveBlock->mCustomUpgradeLevels[j];
     }
-    playerEntry->mIsUndamaged = saveData->mUnk_0c;
+    playerEntry->mIsUndamaged = saveData->mUndamaged;
 
     SkyCaptureGroupTable *table = &gSkyCaptureGroupTable;
     for (s32 k = 0; k < 10; k++) {

@@ -105,13 +105,13 @@ s32 CFieldPlayerControl::OnTouchPressed(CFieldContext *context, s32 touchX, s32 
             switch (angleOrRide) {
                 case 0:
                     ride0Point = &context->mRide0JumpPoints[jumpDirection];
-                    if (ride0Point != NULL && ride0Point->mIsSet != 0) {
+                    if (ride0Point != NULL && ride0Point->mIsSet != FALSE) {
                         mIsDashRequested = TRUE;
                     }
                     break;
                 case 2:
                     ride2Point = &context->mRide2JumpPoints[jumpDirection];
-                    if (ride2Point != NULL && ride2Point->mIsSet != 0) {
+                    if (ride2Point != NULL && ride2Point->mIsSet != FALSE) {
                         mIsDashRequested = TRUE;
                     }
                     break;
@@ -248,7 +248,7 @@ u16 CFieldPlayerControl::OnKeyPressed(CFieldContext *context, u16 pressedKeys) {
         }
         if (pressedKeys & 0x800) {
             CFieldPlayer *player = mPlayer;
-            if (player->mIsRiding != 0) {
+            if (player->mIsRiding != FALSE) {
                 if (player->mSpeed >= gPlayerControlParams->mUnk_08 && player->mMoveState != 0) {
                     mIsDashRequested = TRUE;
                     return 0x800;
@@ -1321,7 +1321,7 @@ void CFieldPlayerControl::ResetMovement() {
     mPlayer->mDrawImp.ClearAfterimages();
     mPlayer->StopMoving();
     player = mPlayer;
-    if (player->mIsRiding != 0) {
+    if (player->mIsRiding != FALSE) {
         player->mSpeed = 0;
     }
     mPlayer->ResetRideAction();
@@ -1407,9 +1407,9 @@ void CFieldPlayerControl::UpdateJump(CFieldContext *context) {
                 gFieldPartyManage.SetAbsorbing(FALSE,
                                                ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON);
             }
-            gSaveData.GetBlock()->mIsPartyHidden = 0;
-            gSaveData.GetBlock()->mIsPartnerHidden = 0;
-            gSaveData.GetBlock()->mIsPartyNpcHidden = 0;
+            gSaveData.GetBlock()->mIsPartyHidden = FALSE;
+            gSaveData.GetBlock()->mIsPartnerHidden = FALSE;
+            gSaveData.GetBlock()->mIsPartyNpcHidden = FALSE;
             return;
     }
 }

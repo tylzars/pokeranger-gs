@@ -74,7 +74,7 @@ struct AcfArchive {
     /* 60 */ s32 mFlags;
     /* 64 */ u8 pad_64[0xc];
     /* 70 */ void *mTable;
-    /* 74 */ s32 mIsOpen;
+    /* 74 */ BOOL mIsOpen;
 };
 
 struct Unk0200bb78 {

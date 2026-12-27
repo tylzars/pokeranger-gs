@@ -277,7 +277,7 @@ void CActorEffectPokemonSkill::RestoreState(struct ActorSaveState *state) {
     mScaleAnimValues = state->mScaleAnimValues;
     mScaleAnimKind = state->mScaleAnimKind;
     mFlags = state->mEffectFlags;
-    if (state->mIsEffectEnabled != 0) {
+    if (state->mIsEffectEnabled != FALSE) {
         Enable();
         ApplyStateData();
         angle = state->mDrawAngle;

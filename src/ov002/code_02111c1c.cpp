@@ -185,7 +185,7 @@ void CCommuFieldTargetClearState::ClearSelection() {
 
     pokemon = mSelectedPokemon;
     if (pokemon != NULL) {
-        pokemon->mIsStateSuspended = 0;
+        pokemon->mIsStateSuspended = FALSE;
         resumed = mSelectedPokemon;
         resumed->SetAnim(1, 0);
     }
@@ -243,9 +243,9 @@ BOOL CCommuFieldTargetClearState::UpdateTargetClear(CCommuContext *context) {
     switch (step) {
         case COMMU_TARGET_CLEAR_STEP_START:
             pokemon = mSelectedPokemon;
-            isRunning = pokemon->mIsStateSuspended == 0;
+            isRunning = pokemon->mIsStateSuspended == FALSE;
             if (isRunning == TRUE) {
-                pokemon->mIsStateSuspended = 1;
+                pokemon->mIsStateSuspended = TRUE;
             }
             turningPokemon = mSelectedPokemon;
             position = turningPokemon->GetPosition();
@@ -267,7 +267,7 @@ BOOL CCommuFieldTargetClearState::UpdateTargetClear(CCommuContext *context) {
             if (object->IsOn() != 0 || mTargetObject->mEnabled == 0) {
                 mClearStep = COMMU_TARGET_CLEAR_STEP_DONE;
                 donePokemon = mSelectedPokemon;
-                donePokemon->mIsStateSuspended = 0;
+                donePokemon->mIsStateSuspended = FALSE;
                 animPokemon = mSelectedPokemon;
                 animPokemon->SetAnim(1, 0);
             }

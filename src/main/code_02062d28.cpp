@@ -216,7 +216,7 @@ void CTutorialManage::PlaceActorObject(s32 objectId, s32 fileId, s32 x, s32 y, s
     object->InitActorData(mActorDataManage, fileId, 0xff, 5);
     object->SetAnim(1, 0);
     object->SetPositionXY(x, y);
-    object->mUsesFixedSortKey = 1;
+    object->mUsesFixedSortKey = TRUE;
     object->mFixedSortKey = sortKey;
     object->SetFacingMode(0, NULL);
     object->Enable();

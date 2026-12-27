@@ -2327,13 +2327,13 @@ s32 AbsorbPartySyscall(s32 *args) {
     block = saveData->GetBlock();
     absorbMask = mask;
     state = &gFieldAuthoringEventState;
-    if (block->mIsPartyAbsorbed != 0 || block->mIsPartyHidden != 0 || state->mIsPartyHidden != 0) {
+    if (block->mIsPartyAbsorbed != FALSE || block->mIsPartyHidden != FALSE || state->mIsPartyHidden != FALSE) {
         absorbMask &= ~ABSORB_PARTY_POKEMON;
     }
-    if (block->mIsPartnerHidden != 0 || state->mIsPartnerHidden != 0) {
+    if (block->mIsPartnerHidden != FALSE || state->mIsPartnerHidden != FALSE) {
         absorbMask &= ~ABSORB_PARTNER_POKEMON;
     }
-    if (block->mIsPartyNpcHidden != 0 || state->mIsPartyNpcHidden != 0) {
+    if (block->mIsPartyNpcHidden != FALSE || state->mIsPartyNpcHidden != FALSE) {
         absorbMask &= ~ABSORB_PARTY_NPCS;
     }
     gFieldPartyManage.SetAbsorbing(TRUE, absorbMask);
@@ -2358,13 +2358,13 @@ s32 AbsorbWholePartySyscall(void) {
     state = &gFieldAuthoringEventState;
     SaveBlock *block = saveData->GetBlock();
     mask = ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON;
-    if (block->mIsPartyAbsorbed != 0 || block->mIsPartyHidden != 0 || state->mIsPartyHidden != 0) {
+    if (block->mIsPartyAbsorbed != FALSE || block->mIsPartyHidden != FALSE || state->mIsPartyHidden != FALSE) {
         mask &= ~ABSORB_PARTY_POKEMON;
     }
-    if (block->mIsPartnerHidden != 0 || state->mIsPartnerHidden != 0) {
+    if (block->mIsPartnerHidden != FALSE || state->mIsPartnerHidden != FALSE) {
         mask &= ~ABSORB_PARTNER_POKEMON;
     }
-    if (block->mIsPartyNpcHidden != 0 || state->mIsPartyNpcHidden != 0) {
+    if (block->mIsPartyNpcHidden != FALSE || state->mIsPartyNpcHidden != FALSE) {
         mask &= ~ABSORB_PARTY_NPCS;
     }
     gFieldPartyManage.SetAbsorbing(TRUE, mask);
@@ -2386,13 +2386,13 @@ s32 ReleaseAbsorbedPartySyscall(s32 *args) {
     SaveBlock *block = saveData->GetBlock();
     releaseMask = mask;
     state = &gFieldAuthoringEventState;
-    if (block->mIsPartyAbsorbed != 0 || (block->mIsPartyHidden == 0 && state->mIsPartyHidden == 0)) {
+    if (block->mIsPartyAbsorbed != FALSE || (block->mIsPartyHidden == FALSE && state->mIsPartyHidden == FALSE)) {
         releaseMask &= ~ABSORB_PARTY_POKEMON;
     }
-    if (block->mIsPartnerHidden == 0 && state->mIsPartnerHidden == 0) {
+    if (block->mIsPartnerHidden == FALSE && state->mIsPartnerHidden == FALSE) {
         releaseMask &= ~ABSORB_PARTNER_POKEMON;
     }
-    if (block->mIsPartyNpcHidden == 0 && state->mIsPartyNpcHidden == 0) {
+    if (block->mIsPartyNpcHidden == FALSE && state->mIsPartyNpcHidden == FALSE) {
         releaseMask &= ~ABSORB_PARTY_NPCS;
     }
     gFieldPartyManage.SetAbsorbing(FALSE, releaseMask);
@@ -2797,7 +2797,7 @@ s32 RequestEffectFadeSyscall(struct EffectFadeSyscallArgs *args) {
 
     value = args->mPokemon;
     effectManage = &gEnvEffectManage;
-    if (args->mIsFadeIn == 0) {
+    if (args->mIsFadeIn == FALSE) {
         effectManage->mIsFadeOutRequested = TRUE;
     } else {
         effectManage->mIsFadeInRequested = TRUE;

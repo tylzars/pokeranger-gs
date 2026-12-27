@@ -106,7 +106,7 @@ void CFieldAuthoringEventState::Enter(CFieldContext *context) {
         }
     } else {
         CFieldUpper *upper = context->mUpper;
-        upper->mIsReturnTimed = 0;
+        upper->mIsReturnTimed = FALSE;
         upper->mReturnFrames = 0;
         context->mUpper->mUsesFade = FALSE;
         gScreenFaders.StartFadeOut(1, 0x1e, 1);
@@ -326,7 +326,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         CFieldPokemon *s = (CFieldPokemon *) (&gFieldPartyManage)
                                                ->CActorManage::AddActor(a1->GetPartyPokemon(n), FALSE);
                         s->ResetPokemonFields();
-                        s->mIsPartyMember = 1;
+                        s->mIsPartyMember = TRUE;
                         s->mUnk_08 = mPartyObjectIds[i];
                         s->mPokeParam = d;
                         s->mPokemonId = mPartyPokemonIds[i];
@@ -402,7 +402,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             CFieldPokemon *s = (CFieldPokemon *) (&gFieldPartyManage)
                                                    ->CActorManage::AddActor(a1->GetPartyPokemon(n), FALSE);
                             s->ResetPokemonFields();
-                            s->mIsPartyMember = 1;
+                            s->mIsPartyMember = TRUE;
                             s->mUnk_08 = mPartyObjectIds[i];
                             s->mPokeParam = d;
                             s->mPokemonId = mPartyPokemonIds[i];
@@ -596,13 +596,13 @@ void CFieldAuthoringEventState::Leave(CFieldContext *contextArg) {
     } else {
         context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     }
-    if (mIsPartyHidden != 0) {
+    if (mIsPartyHidden != FALSE) {
         gSaveData.GetBlock()->mIsPartyHidden = TRUE;
     }
-    if (mIsPartnerHidden != 0) {
+    if (mIsPartnerHidden != FALSE) {
         gSaveData.GetBlock()->mIsPartnerHidden = TRUE;
     }
-    if (mIsPartyNpcHidden != 0) {
+    if (mIsPartyNpcHidden != FALSE) {
         gSaveData.GetBlock()->mIsPartyNpcHidden = TRUE;
     }
     CFieldUpper *upper = &gFieldUpper;

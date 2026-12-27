@@ -213,7 +213,7 @@ void BackupScript::EnableAsync() {
 }
 
 BOOL BackupScript::IsRunning() {
-    return mIsRunning != 0;
+    return mIsRunning != FALSE;
 }
 
 void RegisterBackupSyscalls(void) {

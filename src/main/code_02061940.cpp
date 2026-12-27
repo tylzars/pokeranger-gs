@@ -71,7 +71,7 @@ s32 CCaptureToFieldScene::Update() {
     if (outcome->mResult != 4) {
         u8 mapKind = captureData->mSetup.mMapKind;
         for (s32 position = 6; position >= 0; position--) {
-            if (recordUpdate->mIsPartyRemoved[position] != 0) {
+            if (recordUpdate->mIsPartyRemoved[position] != FALSE) {
                 RemovePartyPokemonAt(saveData, position, GetMapKindParty(mapKind));
             }
         }

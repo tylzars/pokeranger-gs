@@ -134,7 +134,7 @@ void CActor::SetData(ActorData *data, CTextureVramBlock *vramBlock) {
 }
 
 s32 CActor::GetSortKey() {
-    if (mUsesFixedSortKey != 0) {
+    if (mUsesFixedSortKey != FALSE) {
         return mFixedSortKey;
     }
     return mSortOffsetY + (GetPosition()->mY >> 0xc);
@@ -704,7 +704,7 @@ void CActor::Reset() {
     actor->mFixedSortKey = 0;
     actor->mAlpha = 0x1f;
     actor->mElapsedFrames = 1;
-    actor->mUsesAngleSnap = 0;
+    actor->mUsesAngleSnap = FALSE;
     actor->mDrawImp.mX = 0;
     actor->mDrawImp.mY = 0;
     actor->mDrawImp.mAlpha = 0x1f;

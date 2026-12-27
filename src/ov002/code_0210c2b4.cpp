@@ -111,7 +111,7 @@ void CCommuPokemonManage::UpdateFromCommuStates(s32 elapsedFrames, CCommuDataMan
         pokemon = CFieldWildPokemonManage::Next(&iterator);
         if (pokemon) {
             recordIndex = pokemon->mUnk_08;
-            if (gCommuData.mAreaPokemonGroups[recordIndex / 3].mIsReceived != 0) {
+            if (gCommuData.mAreaPokemonGroups[recordIndex / 3].mIsReceived != FALSE) {
                 ReadPokemonRecord(commuData, pokemon, recordIndex);
                 isStopped = (gCommuData.mSharedMasks.mHeldBits & (1 << recordIndex)) != 0;
                 if (isStopped != FALSE) {

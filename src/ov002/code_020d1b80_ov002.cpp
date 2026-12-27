@@ -267,7 +267,7 @@ void CFieldScene::LoadResource() {
                 break;
         }
     }
-    params->mIsSet = 1;
+    params->mIsSet = TRUE;
     params->mPosition = gSaveData.GetBlock()->mFieldPosition;
     params->mFacingAngle = gSaveData.GetBlock()->mFacingAngle << 8;
     params->mFirstObjectId = (params->mMapId << 16) | 0x20000000;
@@ -292,7 +292,7 @@ void CFieldScene::LoadResource() {
         mPrevSceneId == SCENE_ID_MULTI_PLAY_TO_FIELD || gSaveData.GetBlock()->mNeedsMapReset) {
         saveData->ResetMapState();
         mContext->mMapEventScript.RunEnter();
-        gSaveData.GetBlock()->mHasMapState = 1;
+        gSaveData.GetBlock()->mHasMapState = TRUE;
         for (s32 q = 0; q < 4; q++) {
             for (s32 r = 0; r < saveData->GetPartyCount(q); r++) {
                 u32 s = saveData->GetPartyObjectId(r, q);
@@ -301,7 +301,7 @@ void CFieldScene::LoadResource() {
                 }
             }
         }
-        gSaveData.GetBlock()->mNeedsMapReset = 0;
+        gSaveData.GetBlock()->mNeedsMapReset = FALSE;
     } else {
         mContext->mMapEventScript.RunReturn();
         mContext->RestoreWildPokemonStates();

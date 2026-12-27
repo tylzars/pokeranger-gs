@@ -64,14 +64,14 @@ struct CapturePokemonParam;
 
 CCapturePokemon::CCapturePokemon() : mActionTimer(0), mActionStep(0), mAction(0), mUnused704(0), mPokemonState(NULL) {
     mCaptureStatus = 0;
-    mStatusActor.mUsesFixedSortKey = 1;
+    mStatusActor.mUsesFixedSortKey = TRUE;
     mStatusActor.mFixedSortKey = 0x852;
-    mSkillMarkActor.mUsesFixedSortKey = 1;
+    mSkillMarkActor.mUsesFixedSortKey = TRUE;
     mSkillMarkActor.mFixedSortKey = 0x852;
     mSkillMarkActor.mDrawImp.mPolygonId = 0x13;
-    mUnusedActor.mUsesFixedSortKey = 1;
+    mUnusedActor.mUsesFixedSortKey = TRUE;
     mUnusedActor.mFixedSortKey = 0x840;
-    mGuardEffectActor.mUsesFixedSortKey = 1;
+    mGuardEffectActor.mUsesFixedSortKey = TRUE;
     mGuardEffectActor.mSortOffsetY = -0xff;
     mGuardEffectActor.mDrawImp.mPolygonId = 0x25;
     mCaptureStatus = 0;
@@ -1306,7 +1306,7 @@ void CCapturePokemon::StartCapture() {
         gEnvEffectManage.SetSlotDrawOrder(0xa4, effectSlot, 0x845);
         if (gCurrentCaptureContext->IsSinglePlay() == 0) {
             GetCommuDataManagerOtherTwin(gCurrentCaptureContext);
-            gCommuData.mIsTimerRunning = 0;
+            gCommuData.mIsTimerRunning = FALSE;
         }
     }
     if (gCurrentCaptureContext->IsSinglePlay() == 0) {

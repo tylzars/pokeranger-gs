@@ -64,7 +64,7 @@ struct OamBuffer {
     /* 400 */ s32 mOamCount;
     /* 404 */ s32 mAffineCount;
     /* 408 */ s32 mScreen;
-    /* 40c */ s32 mIsDirty;
+    /* 40c */ BOOL mIsDirty;
     /* 410 */ s32 mReservedOamCount;
     /* 414 */ s32 mReservedAffineCount;
 };

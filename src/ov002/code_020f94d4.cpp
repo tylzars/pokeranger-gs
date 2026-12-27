@@ -172,9 +172,9 @@ void CFieldPokemon::ResetPokemonFields() {
     mPokemonId = 0;
     mActionState = POKEMON_ACTION_WAIT;
     mMoveCommand = 1;
-    mIsStateSuspended = 0;
+    mIsStateSuspended = FALSE;
     mBehaviorIndex = 0;
-    mIsPartyMember = 0;
+    mIsPartyMember = FALSE;
     mIsPartnerShown = 1;
     mFieldFlags = mFieldFlags | FIELD_ACTOR_CAN_BE_SHADED;
     mIconCode = 0;
@@ -187,7 +187,7 @@ void CFieldPokemon::ResetPokemonFields() {
     mHopPosition.mY = 0;
     mHopXPerFrame = 0;
     mHopYPerFrame = 0;
-    mIsStateSuspended = 0;
+    mIsStateSuspended = FALSE;
     mTouchable.mPriority = 0x2000;
 }
 
@@ -203,14 +203,14 @@ void CFieldPokemon::Update(s32 elapsedFrames) {
     CFieldContext *context;
 
     state = mState;
-    if (state && mIsStateSuspended == 0 && (mLeaveState != FIELD_ACTOR_LEAVE_NONE) == 0) {
+    if (state && mIsStateSuspended == FALSE && (mLeaveState != FIELD_ACTOR_LEAVE_NONE) == 0) {
         state->Update(elapsedFrames, this);
     }
     CFieldActor::Update(elapsedFrames);
     pokeParam = mPokeParam;
     if (pokeParam && (mLeaveState != FIELD_ACTOR_LEAVE_NONE) == 0) {
         actorKind = pokeParam->mFieldActorKind;
-        if (mIsPartyMember != 0 || mIsPartner != 0) {
+        if (mIsPartyMember != FALSE || mIsPartner != FALSE) {
             switch (actorKind) {
                 case 1:
                 case 3:

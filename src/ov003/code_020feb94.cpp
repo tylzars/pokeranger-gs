@@ -116,7 +116,7 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **scene) {
         mapLocation->mLockedExitArea = commuData->mAreaMap.mLockedExitArea;
     }
     if (HasCaptureFlag1() != 0) {
-        gCommuData.mIsTimerRunning = 1;
+        gCommuData.mIsTimerRunning = TRUE;
     }
     aidCommuData = GetCommuDataManagerOtherTwin(this);
     ownAid = aidCommuData->GetAid();

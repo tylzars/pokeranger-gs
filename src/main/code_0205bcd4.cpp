@@ -88,7 +88,7 @@ void SaveData::ResetSaveData() {
     GetSaveBlock()->mGaugeKey = 0;
     GetSaveBlock()->mSecondGauge = 0;
     GetSaveBlock()->mUnk_3f = 0;
-    GetSaveBlock()->mHasMapState = 0;
+    GetSaveBlock()->mHasMapState = FALSE;
     for (index = 0; index < 0x20; index++) {
         GetSaveBlock()->mNextScriptFunction[index] = 0;
         GetSaveBlock()->mNextScriptFunctionKey[index] = 0;
@@ -115,7 +115,7 @@ void SaveData::ResetSaveData() {
     GetSaveBlock()->mPushSpeed = 0;
     GetSaveBlock()->mFloorPushSpeed = 0xb33;
     GetSaveBlock()->mFloorCarrySpeed = 0x2000;
-    GetSaveBlock()->mShowsPartner = 1;
+    GetSaveBlock()->mShowsPartner = TRUE;
     for (i = 0; i < 4; i++) {
         GetSaveBlock()->mPlayerName[i] = 0x30;
     }
@@ -137,17 +137,17 @@ void SaveData::ResetSaveData() {
     GetSaveBlock()->mUnk_18c6 = 0xf;
     MI_CpuFill8(GetSaveBlock()->mDictionaryQuestStates, 0, 0x1e);
     MI_CpuFill8(GetSaveBlock()->mDictionaryEntryStates, 0, 0x14);
-    GetSaveBlock()->mIsDownloadMission = 0;
+    GetSaveBlock()->mIsDownloadMission = FALSE;
     for (index = 0; index < 0x1f; index++) {
         GetSaveBlock()->mDrawnLineLengths[index] = 0;
     }
     mLastDay = 0;
     mLastMonth = 0;
     mFlags &= ~1;
-    mUnk_0c = 0;
+    mUndamaged = 0;
     mFlags &= ~4;
     mFlags &= ~8;
-    GetSaveBlock()->mHasWildPokemonStates = 0;
+    GetSaveBlock()->mHasWildPokemonStates = FALSE;
     GetSaveBlock()->mWildPokemonStateMapId = -1;
 }
 
@@ -868,7 +868,7 @@ void SaveData::SetUndamaged(s32 value) {
     } else if (value < 0) {
         value = 0;
     }
-    mUnk_0c = value;
+    mUndamaged = value;
 }
 
 s32 SaveData::AddPokePortId(s32 pokePortId) {
@@ -976,20 +976,20 @@ void SaveData::ClearPokePortIds() {
 
 void SaveData::SetMultiPartnerUnlocked(s32 partner, BOOL isUnlocked) {
     if (isUnlocked != 0) {
-        if (GetSaveBlock()->mMultiPartners[partner].mIsUnlocked != 0) {
+        if (GetSaveBlock()->mMultiPartners[partner].mIsUnlocked != FALSE) {
             return;
         }
-        GetSaveBlock()->mMultiPartners[partner].mIsUnlocked = 1;
+        GetSaveBlock()->mMultiPartners[partner].mIsUnlocked = TRUE;
         GetSaveBlock()->mMultiPartners[partner].mFirstLevel = 1;
         GetSaveBlock()->mMultiPartners[partner].mSecondLevel = 1;
         GetSaveBlock()->mMultiPartners[partner].mThirdLevel = 1;
         return;
     }
-    GetSaveBlock()->mMultiPartners[partner].mIsUnlocked = 0;
+    GetSaveBlock()->mMultiPartners[partner].mIsUnlocked = FALSE;
 }
 
 BOOL SaveData::IsMultiPartnerUnlocked(s32 partner) {
-    return GetSaveBlock()->mMultiPartners[partner].mIsUnlocked != 0;
+    return GetSaveBlock()->mMultiPartners[partner].mIsUnlocked != FALSE;
 }
 
 void SaveData::SetMultiPartnerFirstLevel(s32 partner, s32 level) {

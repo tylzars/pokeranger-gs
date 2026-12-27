@@ -80,7 +80,7 @@ void NopCapturePichuSupportBigIcon(CCapturePichuSupportBigIcon *a0) {}
 
 void CCapturePichuSupportBigIcon::Load() {
     SetData(gCaptureActorDataManage.FindData(0x1aae, 0xff, 0x4c), NULL);
-    mUsesFixedSortKey = 1;
+    mUsesFixedSortKey = TRUE;
     mFixedSortKey = 0x1028;
 }
 

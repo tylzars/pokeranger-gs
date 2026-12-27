@@ -46,7 +46,7 @@ struct PokemonContactSyscallArgs {
 
 struct PokemonShownSyscallArgs {
     /* 0 */ class CFieldWildPokemon *mPokemon;
-    /* 4 */ s32 mIsShown;
+    /* 4 */ BOOL mIsShown;
 };
 
 struct ActorAlphaSyscallArgs {

@@ -257,7 +257,7 @@ s32 OamBuffer::AddAffineCount(s32 count) {
 }
 
 void OamBuffer::Upload() {
-    if (mIsDirty == 0) {
+    if (mIsDirty == FALSE) {
         return;
     }
     UploadOam(mScreen, this, 0, 0x400);
@@ -265,7 +265,7 @@ void OamBuffer::Upload() {
 }
 
 void OamBuffer::StoreCache() {
-    if (mIsDirty == 0) {
+    if (mIsDirty == FALSE) {
         return;
     }
     DC_StoreRange(this, 0x400);

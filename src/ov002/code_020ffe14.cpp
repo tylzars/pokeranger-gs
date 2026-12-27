@@ -179,7 +179,7 @@ void CFieldPlayer::MoveTowardPoint(FieldMapCollision *mapData, Vec2 *point, s32 
     target.mX = position->mX + FX_Mul(step, FX_SinCosTable_[(direction >> 4 << 1) + 1]);
     target.mY = position->mY + FX_Mul(step, FX_SinCosTable_[direction >> 4 << 1]);
     isPushedOut = FALSE;
-    if ((((&gTargetBlockCollisions)))->PushCircleOut(position, mIsRiding != 0 ? 0xe000 : 0x7000, (&hit)) != 0) {
+    if ((((&gTargetBlockCollisions)))->PushCircleOut(position, mIsRiding != FALSE ? 0xe000 : 0x7000, (&hit)) != 0) {
         delta.mX = hit.mX - position->mX;
         delta.mY = hit.mY - position->mY;
         Vec2 offset = delta;
@@ -202,8 +202,8 @@ void CFieldPlayer::MoveTowardPoint(FieldMapCollision *mapData, Vec2 *point, s32 
         delta.mY = target.mY - position->mY;
     } else {
         if (mapData != NULL) {
-            if (mapData->SweepCircle(position, &target, mIsRiding != 0 ? 0xe000 : 0x7000, FIELD_SWEEP_MAX_LEVEL_2, &hit,
-                                     &angle, NULL, 2) != 0) {
+            if (mapData->SweepCircle(position, &target, mIsRiding != FALSE ? 0xe000 : 0x7000, FIELD_SWEEP_MAX_LEVEL_2,
+                                     &hit, &angle, NULL, 2) != 0) {
                 target = hit;
                 isBlocked = TRUE;
             }

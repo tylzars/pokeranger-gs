@@ -156,7 +156,7 @@ void CFieldNormalState::UpdateAfterField(CFieldContext *context, s32 a2) {
                     context->mTargetClearPokemon = context->mTouchedPokemon;
                     context->mNextStateId = 2;
                     context->mNextStateArg = 0;
-                } else if (context->mTouchFlags.mStartsPartyAbsorb && gSaveData.GetBlock()->mIsPartyHidden == 0 &&
+                } else if (context->mTouchFlags.mStartsPartyAbsorb && gSaveData.GetBlock()->mIsPartyHidden == FALSE &&
                            gFieldPartyManage.mActorCount != 0) {
                     context->mNextStateId = 0x15;
                     context->mNextStateArg = 0;

@@ -69,7 +69,7 @@ void *CBinaryFileBase::SetData(void *data, s32 size, s32 isExternal) {
 void CBinaryFileBase::Release() {
     void *data;
 
-    if (mIsDataExternal == 0 && (data = mData) != NULL) {
+    if (mIsDataExternal == FALSE && (data = mData) != NULL) {
         FreeMemory(data);
         mData = NULL;
     }
@@ -140,7 +140,7 @@ BOOL CBinaryFileLoadManage::OpenArchive(u32 slot, char *path, s32 loadTable) {
         FS_SeekFile(&archive->mFsFile, archive->mTableOffset, 0);
         FS_ReadFile(&archive->mFsFile, archive->mTable, tableSize);
     }
-    archive->mIsOpen = 1;
+    archive->mIsOpen = TRUE;
     return TRUE;
 }
 

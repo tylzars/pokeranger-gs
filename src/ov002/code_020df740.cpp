@@ -132,7 +132,7 @@ void CFieldToCaptureState::Enter(CFieldContext *contextArg) {
     player->mSecondGaugeValue = gSaveData.GetBlock()->mSecondGauge;
     player->mSecondGaugeMax = saveData->GetSecondGaugeMax();
     player->mMaxChargeLevel = gSaveData.GetBlock()->mUnk_3f;
-    player->mIsUndamaged = saveData->mUnk_0c;
+    player->mIsUndamaged = saveData->mUndamaged;
     for (i = 0; i < 7; i++) {
         player->mCustomUpgradeLevels[i] = gSaveData.GetBlock()->mCustomUpgradeLevels[i];
     }

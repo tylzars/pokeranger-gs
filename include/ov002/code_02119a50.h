@@ -82,13 +82,13 @@ struct AddCapturePokemonWithValueSyscallArgs {
 };
 
 struct StartCameraRotationSyscallArgs {
-    /* 0 */ s32 mIsDecreasing;
+    /* 0 */ BOOL mIsDecreasing;
     /* 4 */ s32 mGoalAngle;
     /* 8 */ s32 mFrames;
 };
 
 struct RotateCameraToZeroSyscallArgs {
-    /* 0 */ s32 mIsDecreasing;
+    /* 0 */ BOOL mIsDecreasing;
     /* 4 */ s32 mFrames;
 };
 

@@ -971,7 +971,7 @@ public:
     /* 22b0 */ s32 mChapter;
     /* 22b4 */ s32 mMapMessageFileId;
     /* 22b8 */ u16 mMapKind;
-    /* 22ba */ u16 mHasPlayerSpot;
+    /* 22ba */ u16 mWeather;
     /* 22bc */ struct CFieldPokemonScriptManage mPokemonScriptManage;
     /* 22c4 */ CActorDataManage mEffectDataManage;
     /* 22fc */ CFieldActorEffectManage mEffectManage;

@@ -663,5 +663,5 @@ s32 CFieldUpperNormal::GetMapScale() {
     if (context == NULL) {
         return 0;
     }
-    return context->GetMapParams()->mHasDoubleMapScale != 0 ? 8 : 4;
+    return context->GetMapParams()->mHasDoubleMapScale != FALSE ? 8 : 4;
 }

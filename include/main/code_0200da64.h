@@ -50,7 +50,7 @@ struct AcfHeader;
 struct GameSystemFlags {
     /* 0:0 */ s32 mUpdatesInput : 1;
     /* 0:1 */ s32 mUseVramThread : 1;
-    /* 0:2 */ s32 mIsVramTransferPending : 1;
+    /* 0:2 */ BOOL mIsVramTransferPending : 1;
 };
 
 class CGameSystem {

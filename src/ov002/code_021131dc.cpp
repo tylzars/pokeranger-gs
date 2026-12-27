@@ -256,9 +256,9 @@ s32 CCommuFieldPlayerGauge::OnTouchPressed(CFieldContext *context, s32 x, s32 y)
     if (mState == PLAYER_GAUGE_STATE_SHOWN && IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != FALSE &&
         mButtonable.mTouchState == PLAYER_GAUGE_BUTTON_RIGHT) {
         if (mButtonVariant == 0) {
-            gCommuData.mShowsPlayerText = 0;
+            gCommuData.mShowsPlayerText = FALSE;
         } else {
-            gCommuData.mShowsPlayerText = 1;
+            gCommuData.mShowsPlayerText = TRUE;
         }
         PressButton(mButtonable.mTouchState);
     }
@@ -282,9 +282,9 @@ u16 CCommuFieldPlayerGauge::GetWantedKeys(u16 keys) {
 u16 CCommuFieldPlayerGauge::OnKeyPressed(CFieldContext *context, u16 keys) {
     if (mState == PLAYER_GAUGE_STATE_SHOWN && IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != FALSE && (keys & 0x100)) {
         if (mButtonVariant == 0) {
-            gCommuData.mShowsPlayerText = 0;
+            gCommuData.mShowsPlayerText = FALSE;
         } else {
-            gCommuData.mShowsPlayerText = 1;
+            gCommuData.mShowsPlayerText = TRUE;
         }
         PressButton(PLAYER_GAUGE_BUTTON_RIGHT);
         return 0x100;

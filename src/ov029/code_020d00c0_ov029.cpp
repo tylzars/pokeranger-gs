@@ -136,11 +136,11 @@ void CMultiPlayToFieldScene::LoadResource() {
     struct MultiQuestResult *result = &gMultiQuestResult;
     BOOL returnSet = FALSE;
 
-    GetSaveBlockWrapper()->mNeedsMapReset = 1;
+    GetSaveBlockWrapper()->mNeedsMapReset = TRUE;
     GetSaveBlockWrapper()->mUnk_1def = result->mQuestState;
     if (result->mQuestId >= 0) {
         s32 questState = saveData->GetMultiQuestState(result->mQuestId);
-        if (result->mQuestId == 24 && result->mIsParent != 0 && questState < 1) {
+        if (result->mQuestId == 24 && result->mIsParent != FALSE && questState < 1) {
             questState = 1;
         }
         if (questState >= 1) {
@@ -175,7 +175,7 @@ void CMultiPlayToFieldScene::LoadResource() {
         } else if (result->mQuestState >= 3) {
             if (questState >= 1) {
                 if (result->mQuestId == 24) {
-                    if (result->mIsParent != 0) {
+                    if (result->mIsParent != FALSE) {
                         ApplyQuestReturn(saveData, gQuestClearReturns, result->mQuestId, &returnSet);
                     }
                 } else if (questState <= 2) {
@@ -196,7 +196,7 @@ void CMultiPlayToFieldScene::LoadResource() {
                     ApplyQuestReturn(saveData, gQuestClearReturns, result->mQuestId, &returnSet);
                 }
             }
-            if (result->mQuestId == 24 && result->mIsParent != 0) {
+            if (result->mQuestId == 24 && result->mIsParent != FALSE) {
                 switch (result->mQuestState) {
                     case 3:
                         gRangerNetMissionFlags.SetHasResult(3, TRUE);

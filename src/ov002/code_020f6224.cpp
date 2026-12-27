@@ -71,7 +71,7 @@ BOOL ActorDataAsyncLoad::UpdateLoad() {
 
 CFieldActor::CFieldActor() {
     mFieldFlags = 0;
-    mUsesAngleSnap = 1;
+    mUsesAngleSnap = TRUE;
     mBaseColor = 0x7fff;
     mIcon.Setup(&gFieldStationedActorDataManage, this, 0, 0, 0x20000);
     mFootStepSeqArc = 0;
@@ -110,7 +110,7 @@ void CFieldActor::Reset() {
     ActorData *shadowData;
 
     CActor::Reset();
-    mUsesAngleSnap = 1;
+    mUsesAngleSnap = TRUE;
     mFieldFlags = 0;
     mBaseColor = 0x7fff;
     mFootStepSeqArc = 0;

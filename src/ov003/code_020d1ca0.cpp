@@ -331,7 +331,7 @@ void CCaptureContext::LoadGraphics() {
         gEnvEffectManage.LoadWeatherEffects(setup->mWeather, 0x100);
     } else {
         gEnvEffectManage.LoadWeatherEffects(4, 0x100);
-        gEnvEffectManage.mIsFadeOutRequested = 1;
+        gEnvEffectManage.mIsFadeOutRequested = TRUE;
         gEnvEffectManage.mFadeRequestValue = NULL;
     }
     gEnvEffectManage.AddEffect(0xa4);
@@ -1118,7 +1118,7 @@ void CCaptureContext::StoreRecordUpdate() {
         recordUpdate->mLevelPoints = player->mLevelPoints;
         recordUpdate->mPartyCount = captureData->mPlayers[0].mPartyCount;
         for (s32 i = 0; i < recordUpdate->mPartyCount; i++) {
-            recordUpdate->mIsPartyRemoved[i] = 0;
+            recordUpdate->mIsPartyRemoved[i] = FALSE;
         }
     }
 }

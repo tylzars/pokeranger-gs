@@ -149,7 +149,7 @@ void CCommuWaitingRoom::LoadResource() {
     CFieldContext *context = new CCommuWaitingRoomContext;
     context->SetFieldContext();
     mCommuDataManager = gCommuDataManager;
-    gCommuData.mShowsPlayerText = 1;
+    gCommuData.mShowsPlayerText = TRUE;
     mContext = gFieldContext;
     mState = (CFieldState *) &gCommuWaitingRoomState;
     mContext->mStateId = 26;
@@ -176,7 +176,7 @@ void CCommuWaitingRoom::LoadResource() {
     sceneData.mAid = mCommuDataManager->GetAid();
     InitOwnPlayerState();
     for (s32 i = 0; i < 4; i++) {
-        sceneData.mPlayers[i].mIsSet = 1;
+        sceneData.mPlayers[i].mIsSet = TRUE;
         s32 x, y;
         x = GetPlayerState(i)->mPosition[0];
         y = GetPlayerState(i)->mPosition[1];

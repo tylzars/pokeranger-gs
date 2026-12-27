@@ -552,7 +552,7 @@ s32 UnlockLeftButtonSyscall(void) {
 }
 
 BOOL IsLeftButtonUnlockedSyscall(void) {
-    return gSaveData.GetBlock()->mIsLeftButtonLocked == 0;
+    return gSaveData.GetBlock()->mIsLeftButtonLocked == FALSE;
 }
 
 s32 SetSaveBit4Syscall(void) {

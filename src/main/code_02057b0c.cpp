@@ -285,7 +285,7 @@ BOOL CPlayerGauge::TryFinishLoad() {
         }
         mTimeIcon->SetData(timeIconData, NULL);
         mTimeIcon->SetAnim(1, 0);
-        mTimeIcon->mUsesFixedSortKey = 1;
+        mTimeIcon->mUsesFixedSortKey = TRUE;
         mTimeIcon->mDrawImp.mPolygonId = 0x26;
     }
     ActorData *frameData = mActorDataManage->FindData(0x18f4, 0xffff, 0x45);
@@ -337,37 +337,37 @@ BOOL CPlayerGauge::TryFinishLoad() {
         return FALSE;
     }
     mParts[0].SetData(frameData, NULL);
-    mParts[0].mUsesFixedSortKey = 1;
+    mParts[0].mUsesFixedSortKey = TRUE;
     mParts[1].SetData(frameData, NULL);
     mParts[1].SetAnim(4, 0);
-    mParts[1].mUsesFixedSortKey = 1;
+    mParts[1].mUsesFixedSortKey = TRUE;
     mParts[2].SetData(frameData, NULL);
     mParts[2].SetAnim(2, 0);
-    mParts[2].mUsesFixedSortKey = 1;
+    mParts[2].mUsesFixedSortKey = TRUE;
     mParts[2].mAlpha = 0x18;
     mParts[2].mDrawImp.mPolygonId = 0x27;
     mParts[3].SetData(frameData, NULL);
     mParts[3].SetAnim(0x200, 0);
-    mParts[3].mUsesFixedSortKey = 1;
+    mParts[3].mUsesFixedSortKey = TRUE;
     mParts[3].mDrawImp.mPolygonId = 0x26;
     mParts[4].SetData(frameData, NULL);
     mParts[4].SetAnim(8, 0);
-    mParts[4].mUsesFixedSortKey = 1;
+    mParts[4].mUsesFixedSortKey = TRUE;
     mParts[5].SetData(frameData, NULL);
     mParts[5].SetAnim(0x20, 0);
-    mParts[5].mUsesFixedSortKey = 1;
+    mParts[5].mUsesFixedSortKey = TRUE;
     mParts[5].mDrawImp.mPolygonId = 0x27;
     mParts[5].mAlpha = 0x18;
     mParts[8].SetData(frameData, NULL);
     mParts[8].SetAnim(0x400, 0);
-    mParts[8].mUsesFixedSortKey = 1;
+    mParts[8].mUsesFixedSortKey = TRUE;
     mParts[8].mDrawImp.mPolygonId = 0x26;
     mParts[6].SetData(frameData, NULL);
     mParts[6].SetAnim(0x40, 0);
-    mParts[6].mUsesFixedSortKey = 1;
+    mParts[6].mUsesFixedSortKey = TRUE;
     mParts[7].SetData(frameData, NULL);
     mParts[7].SetAnim(0x40, 0);
-    mParts[7].mUsesFixedSortKey = 1;
+    mParts[7].mUsesFixedSortKey = TRUE;
     switch (mKind) {
         case 0:
             if (mButtonVariant == 0) {
@@ -390,20 +390,20 @@ BOOL CPlayerGauge::TryFinishLoad() {
             break;
     }
     mLeftButton.SetAnim(1, 1);
-    mLeftButton.mUsesFixedSortKey = 1;
+    mLeftButton.mUsesFixedSortKey = TRUE;
     mRightButton.SetAnim(1, 1);
-    mRightButton.mUsesFixedSortKey = 1;
-    mValueEffect.mUsesFixedSortKey = 1;
+    mRightButton.mUsesFixedSortKey = TRUE;
+    mValueEffect.mUsesFixedSortKey = TRUE;
     SetSmall(FALSE);
     SetSortKey(mSortKey);
     mParts[9].SetData(separatorData, NULL);
     mParts[9].SetAnim(0x400, 0);
-    mParts[9].mUsesFixedSortKey = 1;
+    mParts[9].mUsesFixedSortKey = TRUE;
     mValueDigits.mFirstDigitAnim = 0;
     mMaxDigits.mFirstDigitAnim = 0xb;
     for (i = 0; i < 5; i++) {
         mTimeDigits[i].SetData(timeDigitData, NULL);
-        mTimeDigits[i].mUsesFixedSortKey = 1;
+        mTimeDigits[i].mUsesFixedSortKey = TRUE;
         mTimeDigits[i].SetAnim(1, 1);
     }
     mTimeDigits[2].SetAnim(0x800, 0);
@@ -1223,7 +1223,7 @@ BOOL NumberActors::Load(s32 fileId, CActorDataManage *actorDataManage, s32 flags
     }
     for (i = 0; i < mDigitCount; i++) {
         mDigits[i].SetData(data, NULL);
-        mDigits[i].mUsesFixedSortKey = 1;
+        mDigits[i].mUsesFixedSortKey = TRUE;
         mDigits[i].SetAnim(1, 1);
     }
     mIsLoaded = TRUE;
@@ -1246,7 +1246,7 @@ BOOL NumberActors::TryFinishLoad(s32 fileId, CActorDataManage *actorDataManage, 
     }
     for (i = 0; i < mDigitCount; i++) {
         mDigits[i].SetData(data, NULL);
-        mDigits[i].mUsesFixedSortKey = 1;
+        mDigits[i].mUsesFixedSortKey = TRUE;
         mDigits[i].SetAnim(1, 1);
     }
     mIsLoaded = TRUE;

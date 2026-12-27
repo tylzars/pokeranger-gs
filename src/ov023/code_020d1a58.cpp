@@ -150,7 +150,7 @@ s32 SetWaterEnemySortKeySyscall(EnemySortKeySyscallArgs *args) {
     sortKey = args->mSortKey;
     enemy = FindWaterEnemyObject(args->mEnemyId);
     if (enemy) {
-        enemy->mUsesFixedSortKey = 1;
+        enemy->mUsesFixedSortKey = TRUE;
         enemy->mFixedSortKey = sortKey;
     }
     return 0;

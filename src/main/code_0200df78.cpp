@@ -126,7 +126,7 @@ BOOL CSceneManage::LoadScene() {
     CScene *scene;
 
     scene = mScene;
-    if (scene && scene->mIsLoaded == 0) {
+    if (scene && scene->mIsLoaded == FALSE) {
         return scene->Load();
     }
     return TRUE;

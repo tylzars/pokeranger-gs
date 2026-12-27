@@ -47,7 +47,7 @@ void CFieldPartyAbsorbState::Enter(CFieldContext *context) {
     mUnk_04 = 0;
     mStateFrames = 0;
     context->mActiveFlags = 0xcbaff;
-    if (gSaveData.GetBlock()->mIsPartyAbsorbed == 0) {
+    if (gSaveData.GetBlock()->mIsPartyAbsorbed == FALSE) {
         gFieldPartyManage.SetAbsorbing(TRUE, ABSORB_PARTY_POKEMON);
         mIsReleasing = FALSE;
         return;

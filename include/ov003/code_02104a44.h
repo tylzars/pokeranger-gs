@@ -41,7 +41,7 @@ struct AddSkyMessageTriggerSyscallArgs {
 };
 
 struct SetSkyBgOrMapFileIdSyscallArgs {
-    /* 0 */ s32 mIsMap;
+    /* 0 */ BOOL mIsMap;
     /* 4 */ s32 mFileId;
 };
 

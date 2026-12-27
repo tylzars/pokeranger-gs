@@ -233,7 +233,7 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 a2) {
                     context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, 0);
                     break;
                 default:
-                    fieldUpper->mIsReturnTimed = 1;
+                    fieldUpper->mIsReturnTimed = TRUE;
                     fieldUpper->mReturnFrames = 0;
                     break;
             }
@@ -387,7 +387,7 @@ void CFieldTargetClearState::StartTargetClear(s32 needsSeveral) {
         skillState->mArrivalTimer = 0;
         skillState->mArrivalCount = 0;
         skillState->mArrivalLimit = 0;
-        skillState->mIsSkillRunning = 0;
+        skillState->mIsSkillRunning = FALSE;
         skillState->mUnused14 = 0;
         pokemon = mPokemon[i];
         if (pokemon) {
@@ -405,7 +405,7 @@ void CFieldTargetClearState::StartTargetClear(s32 needsSeveral) {
 }
 
 static inline BOOL UpdateSingleClear_inline(CFieldPokemon *a) {
-    return a->mIsStateSuspended == 0;
+    return a->mIsStateSuspended == FALSE;
 }
 
 static inline BOOL UpdateSingleClear_inline2(s32 a) {
@@ -428,7 +428,7 @@ BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
             mScriptNumber = mTargetObject->mParam->mClearScriptNumber;
             LoadClearScript(mScriptNumber);
             if (UpdateSingleClear_inline(mPokemon[0]) == 1) {
-                mPokemon[0]->mIsStateSuspended = 1;
+                mPokemon[0]->mIsStateSuspended = TRUE;
             }
             InitSpots();
             mClearStep = TARGET_CLEAR_STEP_WAIT_FILE;
@@ -548,7 +548,7 @@ BOOL CFieldTargetClearState::UpdateGroupClear(CFieldContext *context) {
             LoadClearScript(mScriptNumber);
             for (i = 0; i < mPokemonCount; i++) {
                 if (UpdateSingleClear_inline(mPokemon[i]) == 1) {
-                    mPokemon[i]->mIsStateSuspended = 1;
+                    mPokemon[i]->mIsStateSuspended = TRUE;
                 }
             }
             break;
@@ -1133,7 +1133,7 @@ void CFieldTargetClearState::StartPokemonMove(s32 index, s32 unused) {
     TargetClearWork *work = &mWork;
     s32 spot = -1;
 
-    if (mNeedsSeveralPokemon == 0) {
+    if (mNeedsSeveralPokemon == FALSE) {
         s32 nearest = 0x1869f000;
         for (s32 i = 0; i < 4; i++) {
             if (work->mSpots[i].mHasMovePos != FALSE) {
@@ -1464,7 +1464,7 @@ void CFieldTargetClearState::CreateLineActors() {
         } else {
             actor->SetAnim(2, 0);
         }
-        actor->mUsesFixedSortKey = 1;
+        actor->mUsesFixedSortKey = TRUE;
         actor->mFixedSortKey = sortKey;
         actor->Disable();
         if (mLineHandle.mActorCount == 0) {

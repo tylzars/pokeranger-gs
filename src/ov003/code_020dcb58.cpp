@@ -165,7 +165,7 @@ void CCapturePlayer::Init(s32 isFullInit) {
     mShownPointsNeeded = 0;
     mShownPowerGain = 0;
     mShownGaugeMaxGain = 0;
-    mEarnedPoints = mIsSkipRequested = mIsResultDone = 0;
+    mEarnedPoints = mIsSkipRequested = mIsResultDone = FALSE;
     mGauge = (*&gPlayerGauge);
     mAssistState = CAPTURE_ASSIST_NONE;
     mIsGaugeEmpty = FALSE;
@@ -312,12 +312,12 @@ void CCapturePlayer::LoadActors() {
     if (!mContext->IsSinglePlay()) {
         mChargeMarker.SetData(lineData, NULL);
         mChargeMarker.mDrawImp.mPaletteNumber = playerIndex;
-        mChargeMarker.mUsesFixedSortKey = 1;
+        mChargeMarker.mUsesFixedSortKey = TRUE;
         mChargeMarker.mFixedSortKey = 0x845;
     } else {
         chargeData = dataManage->FindData(0x100016f, 7, 0x45);
         mChargeMarker.SetData(chargeData, NULL);
-        mChargeMarker.mUsesFixedSortKey = 1;
+        mChargeMarker.mUsesFixedSortKey = TRUE;
         mChargeMarker.mFixedSortKey = 0x845;
         mChargeUpActor.SetData(chargeData, NULL);
         mChargeUpActor.mSortOffsetY = -1;
@@ -330,12 +330,12 @@ void CCapturePlayer::LoadActors() {
         particleAlias->SetAnim(1, 0);
         particle++;
     }
-    mDamageEffect.mUsesFixedSortKey = 1;
+    mDamageEffect.mUsesFixedSortKey = TRUE;
     mDamageEffect.mFixedSortKey = 0x841;
     mDamageNumber->TryFinishLoad(0x1000161, &gCaptureActorDataManage, 0);
     mDamageNumber->SetSortKey(0x8a8);
     mDamageSign.SetData(dataManage->FindData(0x1000161, 0x3ff, 0x45), NULL);
-    mDamageSign.mUsesFixedSortKey = 1;
+    mDamageSign.mUsesFixedSortKey = TRUE;
     mDamageSign.mFixedSortKey = 0x841;
     sign = &mDamageSign;
     sign->SetAnim(0x400, 1);
@@ -352,7 +352,7 @@ void CCapturePlayer::LoadActors() {
         mLinkEffect.SetData(dataManage->FindData(0x18e1, 1, 0x45), NULL);
         linkActor = &mLinkEffect;
         linkActor->SetAnim(1, 1);
-        mLinkEffect.mUsesFixedSortKey = 1;
+        mLinkEffect.mUsesFixedSortKey = TRUE;
         mLinkEffect.mFixedSortKey = 0x841;
         return;
     }
@@ -1362,7 +1362,7 @@ void CCapturePlayer::SetStylerTipData(s32 tipKind) {
     mStylerTip.SetData(tipData, NULL);
     stylerTip = &mStylerTip;
     stylerTip->SetAnim(1 << mPlayerIndex, 1);
-    mStylerTip.mUsesFixedSortKey = 1;
+    mStylerTip.mUsesFixedSortKey = TRUE;
     mStylerTip.mFixedSortKey = 0x845;
 }
 
@@ -2230,7 +2230,7 @@ void CCapturePlayer::UpdateCharge() {
                 self->mChargeEffect.SetData(self->mChargeEffectData, NULL);
                 self->mChargeEffect.RestartAnim();
                 self->mChargeEffect.SetAnim(1, 1);
-                self->mChargeEffect.mUsesFixedSortKey = 1;
+                self->mChargeEffect.mUsesFixedSortKey = TRUE;
                 self->mChargeEffect.mFixedSortKey = 0x846;
                 self->mChargeMarker.SetAnim(2, 1);
                 self->mChargeUpActor.SetAnim(4, 1);
@@ -2246,7 +2246,7 @@ void CCapturePlayer::UpdateCharge() {
                 self->mChargeEffect.SetData(self->mChargeEffectData, NULL);
                 self->mChargeEffect.RestartAnim();
                 self->mChargeEffect.SetAnim(1, 1);
-                self->mChargeEffect.mUsesFixedSortKey = 1;
+                self->mChargeEffect.mUsesFixedSortKey = TRUE;
                 self->mChargeEffect.mFixedSortKey = 0x846;
                 self->mChargeMarker.SetAnim(2, 1);
                 self->mChargeUpActor.SetAnim(4, 1);

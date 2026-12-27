@@ -66,7 +66,7 @@ CTouchPanel::CTouchPanel() {
             ClearU16Pair(&mPoints[j][i]);
         } while (++i < 4);
     } while (++j < 2);
-    mIsIgnoring = 0;
+    mIsIgnoring = FALSE;
     mIgnoreTimer = 0;
 }
 
@@ -92,7 +92,7 @@ void CTouchPanel::Update() {
             }
             return;
         }
-        a0->mIsIgnoring = 0;
+        a0->mIsIgnoring = FALSE;
         a0->mIgnoreTimer = 0;
     }
     if (a0->mHeldSinceReset) {
@@ -177,14 +177,14 @@ void CTouchPanel::Reset(s32 ignoreFrames) {
     mRepeatTimer = 0;
     mRepeatDelay = INPUT_REPEAT_DELAY;
     mRepeatInterval = INPUT_REPEAT_INTERVAL;
-    mIsIgnoring = 1;
+    mIsIgnoring = TRUE;
     mHeldSinceReset = 1;
     mIgnoreTimer = ignoreFrames;
 }
 
 CTouchPanelDirect::CTouchPanelDirect() {
     gTouchPanelDirect = this;
-    mIsAutoSampling = 0;
+    mIsAutoSampling = FALSE;
     mUnused90 = 0;
     mPointsWritten = 0;
 }
@@ -200,7 +200,7 @@ s32 CTouchPanelDirect::ReadSample(TPData *sample) {
     s32 index;
     TPData rawPoint;
 
-    if (self->mIsAutoSampling == 0) {
+    if (self->mIsAutoSampling == FALSE) {
         if (PM_GetLCDPower() == 1) {
             raw = &rawPoint;
             raw->x = 0;
@@ -241,21 +241,21 @@ s32 CTouchPanelDirect::ReadSample(TPData *sample) {
 }
 
 void CTouchPanelDirect::StartAutoSampling() {
-    if (mIsAutoSampling != 1) {
+    if (mIsAutoSampling != TRUE) {
         TP_RequestAutoSamplingStartAsync(0, 4, &mSampleX, 9);
         TP_WaitBusy(2);
         TP_CheckError(2);
     }
-    mIsAutoSampling = 1;
+    mIsAutoSampling = TRUE;
 }
 
 BOOL CTouchPanelDirect::StopAutoSampling() {
-    if (mIsAutoSampling == 1) {
+    if (mIsAutoSampling == TRUE) {
         TP_RequestAutoSamplingStopAsync();
         TP_WaitBusy(4);
         TP_CheckError(4);
     }
-    mIsAutoSampling = 0;
+    mIsAutoSampling = FALSE;
     return TRUE;
 }
 
@@ -274,7 +274,7 @@ void UpdateTouchPoints(void) {
     if (gTouchPanelDirect == NULL) {
         return;
     }
-    if (panel->mIsAutoSampling != 1) {
+    if (panel->mIsAutoSampling != TRUE) {
         return;
     }
     writeIndex = panel->mReadIndex ^ 1;

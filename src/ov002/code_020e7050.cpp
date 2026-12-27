@@ -152,7 +152,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             struct ActorData *partnerData = mActorDataLoader.mData;
             CFieldPokemon *partner = gFieldPartyManage.AddActor(context->GetPartyPokemon(mPartySlot), FALSE);
             partner->ResetPokemonFields();
-            partner->mIsPartyMember = 1;
+            partner->mIsPartyMember = TRUE;
             partner->mUnk_08 = 0x58010fff;
             partner->mPokeParam = partnerParam;
             partner->mPokemonId = mPartnerPokemonId;

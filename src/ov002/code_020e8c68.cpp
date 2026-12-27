@@ -47,7 +47,7 @@ void CFieldToGameOverState::Enter(CFieldContext *context) {
     ScreenFaders *screenFaders = &gScreenFaders;
 
     upper = context->mUpper;
-    upper->mIsReturnTimed = 0;
+    upper->mIsReturnTimed = FALSE;
     upper->mReturnFrames = 0;
     context->mUpper->mUsesFade = FALSE;
     if (screenFaders->IsFadedOut(1) != 1 || screenFaders->IsFading(1) != 0) {

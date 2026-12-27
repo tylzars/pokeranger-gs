@@ -29,7 +29,7 @@ void CSkyShadow::Setup(CSkyActor *owner, struct SkyCamera *camera) {
     mAlpha = 0x10;
     mDrawImp.mPolygonId = 6;
     mCamera = camera;
-    mUsesFixedSortKey = 1;
+    mUsesFixedSortKey = TRUE;
     mFixedSortKey = 0;
     mFlags = mFlags | (SKY_ACTOR_IN_WORLD | SKY_ACTOR_CAMERA_ROLL | SKY_ACTOR_PITCH_TILT);
     Enable();

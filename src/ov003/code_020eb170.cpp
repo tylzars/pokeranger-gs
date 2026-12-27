@@ -381,7 +381,7 @@ BOOL CapturePartyAssistManage::SetupEffectActors() {
     }
     for (i = 0; i < ASSIST_HIT_EFFECT_COUNT; i++) {
         mHitEffects[i].SetData(hitData, NULL);
-        mHitEffects[i].mUsesFixedSortKey = 1;
+        mHitEffects[i].mUsesFixedSortKey = TRUE;
         mHitEffects[i].mFixedSortKey = 0x841;
     }
     shadow = mShadow;

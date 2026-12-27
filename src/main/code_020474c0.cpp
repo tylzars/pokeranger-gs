@@ -232,7 +232,7 @@ void CCommuWirelessScene::BuildSendPacket() {
         }
         packet->mHeader.mConnectedMask = gCommuDataManager->GetConnectedMask();
     }
-    if (mSceneManage.mScene != NULL && mSceneManage.mScene->mIsLoaded == 0) {
+    if (mSceneManage.mScene != NULL && mSceneManage.mScene->mIsLoaded == FALSE) {
         return;
     }
     s32 mode = gCommuDataManager->GetPlayerMode(aid);

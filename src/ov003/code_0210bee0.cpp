@@ -93,13 +93,13 @@ CSkyPlayer::CSkyPlayer()
     }
     mSecondGaugeValue = gSaveData.GetBlock()->mSecondGauge;
     mSecondGaugeMax = gSaveData.GetSecondGaugeMax();
-    mUsesFixedSortKey = 1;
+    mUsesFixedSortKey = TRUE;
     mFixedSortKey = 0xc00;
     mMapPosition.x = 0;
     mMapPosition.y = 0;
     mMapPosition.z = 0;
     mViewDepth = 0xa646e;
-    mHitEffect.mUsesFixedSortKey = 1;
+    mHitEffect.mUsesFixedSortKey = TRUE;
     mHitEffect.mFixedSortKey = 0xc01;
 }
 
@@ -972,7 +972,7 @@ void InitSkyPlayer(CSkyPlayer *actor, SkyCamera *camera, CActorDataManage *actor
     actor->mIcon.Setup(&context->mActorDataManage, actor, 0, 0, 0x20000);
     for (s32 i = 0; i < 2; i++) {
         CActor *p = GetIconActor(&actor->mIcon, i);
-        p->mUsesFixedSortKey = 1;
+        p->mUsesFixedSortKey = TRUE;
         p->mFixedSortKey = 0xc01;
     }
     Vec3 pos = actor->mMapPosition;

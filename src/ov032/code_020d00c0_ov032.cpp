@@ -52,7 +52,7 @@ void CDownloadMissionStartScene::LoadResource() {
         saveData->RemovePartyNpcAt(0);
     }
     saveData->SetGaugeValue(saveData->GetGaugeMax());
-    gSaveData.GetBlock()->mNeedsMapReset = 1;
+    gSaveData.GetBlock()->mNeedsMapReset = TRUE;
     gSaveData.StartPlayTime();
     struct ChapterStartRow *info = gChapterStartTable.GetEntry(mMissionIndex + 0x2d);
     char name[32];
@@ -62,7 +62,7 @@ void CDownloadMissionStartScene::LoadResource() {
     setPosition(&gSaveData.GetBlock()->mFieldPosition, info->mX << 0xc, info->mY << 0xc);
     gSaveData.GetBlock()->mFacingAngle = 0;
     saveData->SetGaugeValue(0xff);
-    gSaveData.GetBlock()->mIsDownloadMission = 1;
+    gSaveData.GetBlock()->mIsDownloadMission = TRUE;
     gSaveData.SetSaveValue(6, 0);
     gSaveData.SetSaveValue(7, 0);
     gSaveData.SetSaveValue(8, 0);

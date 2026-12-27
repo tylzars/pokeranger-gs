@@ -97,7 +97,7 @@ void CapturePartyAssist::Init(CCapturePlayer *player, CPokemonSkill *skill) {
     mBoostFlags = 0;
     mActorDataManage.Init(0xa);
     mPlayer = player;
-    mExitEffect.mUsesFixedSortKey = 1;
+    mExitEffect.mUsesFixedSortKey = TRUE;
     mExitEffect.mFixedSortKey = 0x849;
     mSkill = skill;
     skill->Init(0x10, &mActorDataManage);

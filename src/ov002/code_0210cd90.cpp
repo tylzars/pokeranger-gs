@@ -184,7 +184,7 @@ void CCommuContext::InitField(FieldMapParams *mapParams) {
         } else {
             commuPlayer->SetData(otherSexData, NULL);
         }
-        if (mapParams->mPlayers[i].mIsSet != 0) {
+        if (mapParams->mPlayers[i].mIsSet != FALSE) {
             commuPlayer->Enable();
             commuPlayer->mMaxSpeed = 0x1800;
             if (IsPlayerTextFlagSet(v12)) {
@@ -381,10 +381,10 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
                 pokemon->StartAlphaFade(31, 30);
             }
             pokemon->Enable();
-            ((CFieldWildPokemon *) pokemon)->mIsShown = 1;
+            ((CFieldWildPokemon *) pokemon)->mIsShown = TRUE;
         } else {
             pokemon->Disable();
-            ((CFieldWildPokemon *) pokemon)->mIsShown = 0;
+            ((CFieldWildPokemon *) pokemon)->mIsShown = FALSE;
         }
     }
     if (mUpdateFlags & 1) {
@@ -843,10 +843,10 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
         u16 pokemonIndex = pokemon->mUnk_08;
         if (IsBitInMaskTwin(shownBits, pokemonIndex) && !IsBitInMaskTwin(caughtBits, pokemonIndex)) {
             pokemon->Enable();
-            pokemon->mIsShown = 1;
+            pokemon->mIsShown = TRUE;
         } else {
             pokemon->Disable();
-            pokemon->mIsShown = 0;
+            pokemon->mIsShown = FALSE;
         }
     }
     gSoundManager.LoadGroupTwin(0x1b5);
@@ -946,7 +946,7 @@ void CCommuContext::InitPlayerPartner(s32 playerIndex, s32 pokemonId) {
     if (partner != NULL) {
         GetCompanions(playerIndex)->AddFollower(partner);
         GetCompanions(playerIndex)->SetPartner(partner);
-        partner->mIsPartyMember = 1;
+        partner->mIsPartyMember = TRUE;
     }
     if (partner == NULL) {
         return;
@@ -1123,9 +1123,9 @@ void CCommuContext::UpdateQuestProgress() {
     newIndex = CountAndFindNewCatch(commuData, quest->mTargetPokemonId);
     catchCount = gCommuData.mQuestCatchCount;
     if (gScreenFaders.IsFading(0) == 0) {
-        if (gCommuData.mIsTimerStarted == 0) {
-            gCommuData.mIsTimerStarted = 1;
-            gCommuData.mIsTimerRunning = 1;
+        if (gCommuData.mIsTimerStarted == FALSE) {
+            gCommuData.mIsTimerStarted = TRUE;
+            gCommuData.mIsTimerRunning = TRUE;
         }
         if (commuData->ClaimQuestCountMet() != 0) {
             gSoundManager.StartSeqArc(0x1f8);

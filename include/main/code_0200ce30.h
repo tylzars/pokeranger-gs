@@ -75,7 +75,7 @@ public:
 
     /* 04 */ class CDrawable *mFirstDrawable;
     /* 08 */ struct DrawableView *mChainDrawable;
-    /* 0c */ s32 mIsChainDone;
+    /* 0c */ BOOL mIsChainDone;
     /* 10 */ s32 mChainMatrixIndex;
     /* 14 */ struct Camera *mCamera;
 };

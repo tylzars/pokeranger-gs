@@ -143,14 +143,14 @@ public:
     union {
         /* 08 */ s32 mFlags;
         struct {
-            /* 08 */ s32 mIsCaptureFailed : 1;
+            /* 08 */ BOOL mIsCaptureFailed : 1;
             /* 08 */ s32 mUpperPlayerIconVisible : 1;
-            /* 08 */ s32 mIsPlayTimeRunning : 1;
-            /* 08 */ s32 mIsGameOverSkipped : 1;
+            /* 08 */ BOOL mIsPlayTimeRunning : 1;
+            /* 08 */ BOOL mIsGameOverSkipped : 1;
             /* 08 */ s32 mUnk_08_4 : 28;
         };
     };
-    /* 0c */ u8 mUnk_0c;
+    /* 0c */ u8 mUndamaged;
     /* 0d */ u8 pad_0d[0x3];
     /* 10 */ s32 mLastYear;
     /* 14 */ s32 mLastMonth;

@@ -433,7 +433,7 @@ void CCommuWaitingRoomContext::InitPlayerPartner(s32 aid, s32 pokemonId) {
     if (partner) {
         GetCompanions(aid)->AddFollower(partner);
         GetCompanions(aid)->SetPartner(partner);
-        partner->mIsPartyMember = 1;
+        partner->mIsPartyMember = TRUE;
     }
     if (!partner) {
         return;

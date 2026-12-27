@@ -187,7 +187,7 @@ void CCommuContext::UpdateWarpPoints(s32 a1) {
                 if (c == 0) {
                     s32 k = UpdateWarpPoints_inline6(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mFinalSeqKind);
                     if (IsEveryPlayerNear(*h->GetPosition(), 0xa8000, k)) {
-                        gCommuData.mIsTimerRunning = 0;
+                        gCommuData.mIsTimerRunning = FALSE;
                         GetPlayerStatus(c)->mFlags |= 1ULL << 49;
                     }
                 }
@@ -273,7 +273,7 @@ static inline BOOL HasSignalBit2() {
 }
 
 static inline BOOL IsPlayerTextShown() {
-    return gCommuData.mShowsPlayerText == 1;
+    return gCommuData.mShowsPlayerText == TRUE;
 }
 
 static inline void GetPlayerStatePosition(Vec2 &position, long aid) {
@@ -313,7 +313,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                         player->HideText();
                     }
                 }
-                if (i != aid && gCommuData.mPlayers[(int) i].mIsReceived != 0) {
+                if (i != aid && gCommuData.mPlayers[(int) i].mIsReceived != FALSE) {
                     s32 moveState = player->mMoveState;
                     switch (GetStateKindOf(GetConstPlayerState(i))) {
                         case 1: {
