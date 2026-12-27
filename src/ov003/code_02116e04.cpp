@@ -231,7 +231,7 @@ void CCaptureContext::func_ov003_02117248() {
 }
 
 void LoadCapturePokemon(CSkyCaptureContext *a0) {
-    u8 *ge4dc;
+    CActorDataManage *ge4dc;
     CBinaryFileLoadManage *v1;
     s32 v2;
     s32 v3;
@@ -239,7 +239,7 @@ void LoadCapturePokemon(CSkyCaptureContext *a0) {
     v1 = data_020aa2d4;
     v2 = v1->mUnk_08;
     v1->func_02002960(1, "SkyCaptureContext.cpp", 0x11a, __FUNCTION__);
-    ge4dc = (u8 *) &data_ov003_0211e4dc;
+    ge4dc = &data_ov003_0211e4dc;
     for (v3 = 0; v3 < a0->mUnk_204; v3++) {
         func_0200e9cc(ge4dc, a0->mUnk_208[v3].mUnk_00, a0->mUnk_208[v3].mUnk_04, a0->mUnk_208[v3].mUnk_08, 0, 0, 0, 0,
                       0, 0);
@@ -248,12 +248,12 @@ void LoadCapturePokemon(CSkyCaptureContext *a0) {
 }
 
 void CSkyCaptureContext::func_ov003_02117324() {
-    u8 *ge4dc = ((u8 *) &data_ov003_0211e4dc);
+    CActorDataManage *ge4dc = &data_ov003_0211e4dc;
     s32 v1;
 
     for (v1 = 0; v1 < mUnk_204; v1++) {
-        ((CActorDataManage *) ge4dc)
-            ->func_0200e920(((CActorDataManage *) ge4dc)
+        ge4dc
+            ->func_0200e920(ge4dc
                                 ->func_0200e61c(mUnk_208[v1].mUnk_00, mUnk_208[v1].mUnk_04, mUnk_208[v1].mUnk_08));
     }
     mUnk_204 = 0;

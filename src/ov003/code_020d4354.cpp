@@ -115,7 +115,7 @@ UnkStruct_020d4908::~UnkStruct_020d4908() {}
 extern u8 data_ov003_0211e514[];
 
 void UnkStruct_020d4908::func_ov003_020d4774() {
-    u8 *ge4dc = ((u8 *) &data_ov003_0211e4dc);
+    CActorDataManage *ge4dc = &data_ov003_0211e4dc;
     s32 v1 __attribute__((aligned(4)));
     UnkStruct_0205aec4 *v2;
     Unk02010668 *v3;
@@ -126,7 +126,7 @@ void UnkStruct_020d4908::func_ov003_020d4774() {
     v2 = mUnk_00;
     do {
         v2->func_0205aea4(2);
-        v2->func_0205af14(0x1000160, (CActorDataManage *) ge4dc, 0);
+        v2->func_0205af14(0x1000160, ge4dc, 0);
         v2->func_0205b294(0x8a8);
         v2->func_0205b1f8(0, 0x2000, 0xd);
         v2++;
@@ -135,7 +135,7 @@ void UnkStruct_020d4908::func_ov003_020d4774() {
     mUnk_00[1].func_0205b424(0x28, 1);
     mUnk_00[2].func_0205b424(0x28, 1);
     mUnk_00[2].func_0205b46c(0x7fff);
-    v3 = ((CActorDataManage *) ge4dc)->func_0200e61c(0x1000160, -1, 0x45);
+    v3 = ge4dc->func_0200e61c(0x1000160, -1, 0x45);
     if (v3 != 0) {
         mUnk_117c.func_02010668(v3, 0);
         v4 = &mUnk_117c;

@@ -60,8 +60,8 @@ void CSkyObjMessage::func_ov003_02115c50() {
     mUnk_1d4.func_02006d98();
 }
 
-void CSkyObjMessage::func_ov003_02115c60(Unk0200e61cY *a1) {
-    func_02010668(((CActorDataManage *) a1)->func_0200e61c(0x252c, -1, 5), 0);
+void CSkyObjMessage::func_ov003_02115c60(CActorDataManage *a1) {
+    func_02010668(a1->func_0200e61c(0x252c, -1, 5), 0);
     mUnk_128 = 1;
     mUnk_130 = 0x2000;
     mUnk_148.mUnk_8a = 4;

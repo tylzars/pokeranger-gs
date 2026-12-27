@@ -32,11 +32,11 @@ CSkyActorIcon::~CSkyActorIcon() {
     func_ov003_0210ac00();
 }
 
-void CSkyActorIcon::func_ov003_0210aba8(s32 a1, CSkyActor *a2, s32 a3, s32 a4, s32 a5) {
+void CSkyActorIcon::func_ov003_0210aba8(CActorDataManage *a1, CSkyActor *a2, s32 a3, s32 a4, s32 a5) {
     func_ov003_0210ac00();
     mUnk_4b4 = a2;
     func_ov003_0210abf0(a3, a4, a5);
-    mUnk_4b8 = (struct Unk0200e61cY *) a1;
+    mUnk_4b8 = a1;
     mUnk_04[0].mUnk_130 = 0xb01;
     mUnk_04[1].mUnk_130 = 0xb01;
 }
@@ -114,7 +114,7 @@ void CSkyActorIcon::func_v0(s32 a1) {
     if (v1 == -1) {
         return;
     }
-    if (mUnk_04[0].mUnk_1c == 0 && (v2 = ((CActorDataManage *) mUnk_4b8)->func_0200e61c(v1 + 0x2340, -1, 5)) != 0) {
+    if (mUnk_04[0].mUnk_1c == 0 && (v2 = mUnk_4b8->func_0200e61c(v1 + 0x2340, -1, 5)) != 0) {
         mUnk_04[0].func_02010668(v2, 0);
         v3 = &mUnk_04[0];
         v3->func_v5(1, 0);

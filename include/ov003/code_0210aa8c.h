@@ -4,7 +4,7 @@
 #include "ov003/code_021030cc.h"
 
 struct Unk01ff8050B;
-struct Unk0200e61cY;
+class CActorDataManage;
 class CSkyActorIcon;
 struct Unkov003_02122cd8;
 
@@ -18,7 +18,7 @@ public:
     void func_ov003_0210b238(s32 a1);
     void func_ov003_0210b2c8(s32 a1);
     virtual void func_v0(s32 a1);
-    void func_ov003_0210aba8(s32 a1, class CSkyActor *a2, s32 a3, s32 a4, s32 a5);
+    void func_ov003_0210aba8(CActorDataManage *a1, class CSkyActor *a2, s32 a3, s32 a4, s32 a5);
     void func_ov003_0210abf0(s32 a1, s32 a2, s32 a3);
     void func_ov003_0210ac00();
     void func_ov003_0210ac68(s32 a1);
@@ -30,7 +30,7 @@ public:
 
     /* 004 */ CSkyActor mUnk_04[2];
     /* 4b4 */ CSkyActor *mUnk_4b4;
-    /* 4b8 */ struct Unk0200e61cY *mUnk_4b8;
+    /* 4b8 */ class CActorDataManage *mUnk_4b8;
     /* 4bc */ s32 mUnk_4bc;
     /* 4c0 */ s32 mUnk_4c0;
     /* 4c4 */ s32 mUnk_4c4;

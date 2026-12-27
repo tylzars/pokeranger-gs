@@ -1321,7 +1321,7 @@ void CCaptureContext::func_ov003_020d3fe8() {
 }
 
 void func_ov003_020d3ff8(s32 a0, struct UnkS32x3 *a1, s32 a2) {
-    u8 *ge4dc = (u8 *) &data_ov003_0211e4dc;
+    CActorDataManage *ge4dc = &data_ov003_0211e4dc;
     struct UnkS32x3 *v1;
     s32 v2;
 

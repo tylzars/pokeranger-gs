@@ -9,7 +9,7 @@
 class IDrawableListener;
 struct Unk01ff8050B;
 struct Unk02009064;
-struct Unk0200e61cY;
+class CActorDataManage;
 struct Unk020a1e78;
 class CStaffrollContext;
 class CSkyContext;
@@ -30,7 +30,7 @@ public:
     CSkyObjMessage();
     void func_ov003_02115bac(s32 a1, s32 a2);
     void func_ov003_02115c50();
-    void func_ov003_02115c60(struct Unk0200e61cY *a1);
+    void func_ov003_02115c60(class CActorDataManage *a1);
     void func_ov003_02115d3c();
     void func_ov003_02115d64(const u8 *a1, s32 a2);
     void func_ov003_02115e28(s32 a1, s32 a2, s32 a3);

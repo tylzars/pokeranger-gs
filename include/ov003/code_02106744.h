@@ -5,6 +5,6 @@
 #include "ov003/code_0211a6a8.h"
 #include "ov003/code_02102428.h"
 
-struct Unk0200e61cY;
+class CActorDataManage;
 
 void LoadCapturePokemon(CSkyCaptureContext *a0);
