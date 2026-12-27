@@ -8,4 +8,3 @@ class CCapturePichuSupport;
 class CCaptureActorDataManage;
 
 extern CCaptureActorDataManage data_ov003_0211e4dc;
-

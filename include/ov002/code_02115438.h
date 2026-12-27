@@ -30,4 +30,3 @@ public:
     /* 9c */ u8 mUnk_9c;
     /* 9d */ u8 pad_9d[0x3];
 };
-

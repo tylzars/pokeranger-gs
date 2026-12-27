@@ -217,8 +217,7 @@ void CCommuField::LoadResource() {
     if ((data_ov002_0212c264 & 1) == 0) {
         data_ov002_0212c264 |= 1;
     }
-    b.mUnk_44 =
-        ((CCommuContext *) data_ov002_021260e0)->func_ov002_0210ea5c(b.mUnk_54, data_ov002_0212c268, mUnk_20);
+    b.mUnk_44 = ((CCommuContext *) data_ov002_021260e0)->func_ov002_0210ea5c(b.mUnk_54, data_ov002_0212c268, mUnk_20);
     b.mUnk_40 = data_ov002_0212c268;
     b.mUnk_48 = q->mUnk_02 + 0x20000000;
     InitData(&b, 1);

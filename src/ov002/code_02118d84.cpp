@@ -2125,8 +2125,7 @@ s32 func_ov002_0211b954(s32 *a0) {
     v4 = v1->mUnk_04;
     v5 = v2;
     v7 = &data_ov002_02128c10;
-    if (v3->mUnk_00F[v4].mUnk_00_8 != 0 || v3->mUnk_00F[v4].mUnk_00_9 != 0 ||
-        v7->mUnk_3a0_0 != 0) {
+    if (v3->mUnk_00F[v4].mUnk_00_8 != 0 || v3->mUnk_00F[v4].mUnk_00_9 != 0 || v7->mUnk_3a0_0 != 0) {
         v5 &= ~1;
     }
     if (v3->mUnk_00F[v4].mUnk_00_15 != 0 || v7->mUnk_3a0_1 != 0) {
@@ -2159,8 +2158,7 @@ s32 func_ov002_0211ba40(void) {
     Unkov026_020df464 *v3 = v1->mUnk_00;
     v4 = v1->mUnk_04;
     v5 = 7;
-    if (v3->mUnk_00F[v4].mUnk_00_8 != 0 || v3->mUnk_00F[v4].mUnk_00_9 != 0 ||
-        v2->mUnk_3a0_0 != 0) {
+    if (v3->mUnk_00F[v4].mUnk_00_8 != 0 || v3->mUnk_00F[v4].mUnk_00_9 != 0 || v2->mUnk_3a0_0 != 0) {
         v5 &= ~1;
     }
     if (v3->mUnk_00F[v4].mUnk_00_15 != 0 || v2->mUnk_3a0_1 != 0) {
@@ -2190,8 +2188,7 @@ s32 func_ov002_0211bb14(s32 *a0) {
     v4 = v1->mUnk_04;
     v5 = v2;
     v7 = &data_ov002_02128c10;
-    if (v3->mUnk_00F[v4].mUnk_00_8 != 0 ||
-        (v3->mUnk_00F[v4].mUnk_00_9 == 0 && v7->mUnk_3a0_0 == 0)) {
+    if (v3->mUnk_00F[v4].mUnk_00_8 != 0 || (v3->mUnk_00F[v4].mUnk_00_9 == 0 && v7->mUnk_3a0_0 == 0)) {
         v5 &= ~1;
     }
     if (v3->mUnk_00F[v4].mUnk_00_15 == 0 && v7->mUnk_3a0_1 == 0) {

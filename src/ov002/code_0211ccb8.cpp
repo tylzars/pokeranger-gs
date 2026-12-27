@@ -547,8 +547,7 @@ s32 func_ov002_0211d584(void) {
 }
 
 s32 func_ov002_0211d5a8(void) {
-    if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_4 == 0 &&
-        data_ov002_021260e0->mUnk_22b8 == 0) {
+    if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_4 == 0 && data_ov002_021260e0->mUnk_22b8 == 0) {
         return 1;
     }
     return 0;

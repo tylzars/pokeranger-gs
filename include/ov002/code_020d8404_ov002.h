@@ -94,4 +94,3 @@ extern class CFieldPokePortState data_ov002_02129140;
 extern class CMultiPlayPartnerAddFieldPartyState data_ov002_021291c0;
 extern class CFieldPartyAbsorbState data_ov002_02129234;
 extern class CFieldToGameOverState data_ov002_02129244;
-
