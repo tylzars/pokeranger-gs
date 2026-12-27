@@ -342,7 +342,7 @@ s32 SetTutorialObjectFacingAngleSyscall(struct ObjectAngleSyscallArgs *args) {
     return 0;
 }
 
-s32 MoveTutorialObjectInCircleSyscall(struct MoveTutorialObjectInCircleSyscallArgs *args) {
+s32 MoveTutorialObjectInCircleSyscall(struct ObjectCircleMoveSyscallArgs *args) {
     s32 startAngle;
     s32 goalAngle;
     s32 startDegrees;

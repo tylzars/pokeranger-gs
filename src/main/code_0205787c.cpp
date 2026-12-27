@@ -109,8 +109,8 @@ s32 LoadSeqGroupSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartSeqSyscall(s32 *args) {
-    gSoundManager.StartSeq(args[0], args[1]);
+s32 StartSeqSyscall(SeqFadeSyscallArgs *args) {
+    gSoundManager.StartSeq(args->mSeqNo, args->mFadeFrames);
     return 0;
 }
 

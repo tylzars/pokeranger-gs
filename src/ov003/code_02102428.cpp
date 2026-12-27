@@ -553,11 +553,11 @@ s32 SetSkyCaptureGroupSpawnLimitSyscall(SetSkyCaptureGroupSpawnLimitSyscallArgs 
     return 0;
 }
 
-s32 SetSkyCameraAnglesSyscall(s32 *args) {
-    s32 yaw = (args[1] << 0x10) / 0x168;
-    s32 roll = (args[2] << 0x10) / 0x168;
+s32 SetSkyCameraAnglesSyscall(SetSkyCameraAnglesSyscallArgs *args) {
+    s32 yaw = (args->mYaw << 0x10) / 0x168;
+    s32 roll = (args->mRoll << 0x10) / 0x168;
     struct SkyCamera *camera1 = &gSkyCameras[1];
-    s32 pitch = (args[0] << 0x10) / 0x168;
+    s32 pitch = (args->mPitch << 0x10) / 0x168;
 
     camera1->mFlags &= ~(SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_YAW | SKY_CAMERA_FOLLOW_ROLL);
     camera1->mAngles.x = pitch;

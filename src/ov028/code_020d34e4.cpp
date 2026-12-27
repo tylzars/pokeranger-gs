@@ -42,7 +42,7 @@
 #include "main/code_0200e724.h"
 #include "code_02070dfc.h"
 
-s32 MoveDemoObjectInArcSyscall(s32 *args) {
+s32 MoveDemoObjectInArcSyscall(ObjectArcMoveSyscallArgs *args) {
     s32 objectId;
     s32 goalX;
     s32 arcHeight;
@@ -51,14 +51,14 @@ s32 MoveDemoObjectInArcSyscall(s32 *args) {
     s32 goalY;
     s32 x;
 
-    goalX = args[1] << 0xc;
-    objectId = args[0];
-    goalY = args[2] << 0xc;
+    goalX = args->mX << 0xc;
+    objectId = args->mObjectId;
+    goalY = args->mY << 0xc;
     x = goalX;
     goal.mX = x;
     goal.mY = goalY;
-    s32 frameCount = args[4];
-    arcHeight = args[3] << 0xc;
+    s32 frameCount = args->mFrames;
+    arcHeight = args->mArcHeight << 0xc;
     object = FindDemoObject(objectId);
     if (object) {
         object->StartArcMove(&goal, arcHeight, frameCount);
@@ -66,14 +66,14 @@ s32 MoveDemoObjectInArcSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartDemoObjectSwaySyscall(s32 *args) {
+s32 StartDemoObjectSwaySyscall(StartDemoObjectSwaySyscallArgs *args) {
     u16 angleStep;
     s32 width;
     struct CDemoObject *object;
 
-    angleStep = args[1];
-    width = args[2] << 0xc;
-    object = FindDemoObject(args[0]);
+    angleStep = args->mAngleStep;
+    width = args->mWidth << 0xc;
+    object = FindDemoObject(args->mObjectId);
     if (object) {
         object->StartSway(angleStep, width);
     }
@@ -100,26 +100,26 @@ s32 IsDemoObjectBusySyscall(s32 *args) {
     return -1;
 }
 
-s32 SetDemoObjectSpeedSyscall(s32 *args) {
+s32 SetDemoObjectSpeedSyscall(ObjectSpeedSyscallArgs *args) {
     s32 speed;
     struct CDemoObject *object;
 
-    speed = args[1];
-    object = FindDemoObject(args[0]);
+    speed = args->mSpeed;
+    object = FindDemoObject(args->mObjectId);
     if (object) {
         object->mSpeed = speed;
     }
     return 0;
 }
 
-s32 SetDemoObjectPositionSyscall(s32 *args) {
+s32 SetDemoObjectPositionSyscall(ObjectPositionSyscallArgs *args) {
     s32 x;
     s32 y;
     CDemoObject *object;
 
-    x = args[1] << 0xc;
-    y = args[2] << 0xc;
-    object = FindDemoObject(args[0]);
+    x = args->mX << 0xc;
+    y = args->mY << 0xc;
+    object = FindDemoObject(args->mObjectId);
     if (object) {
         object->SetPositionXY(x, y);
     }
@@ -176,24 +176,24 @@ BOOL IsDemoObjectAnimUnfinishedSyscall(s32 *args) {
     return FALSE;
 }
 
-s32 SpawnDemoObjectSyscall(s32 *args) {
+s32 SpawnDemoObjectSyscall(SpawnDemoObjectSyscallArgs *args) {
     s32 sortKey;
     CDemoObject *object;
 
-    sortKey = args[2];
-    object = gCurrentDemoContext->mObjectManage->SpawnObject(args[0], args[1], -1, 5);
+    sortKey = args->mSortKey;
+    object = gCurrentDemoContext->mObjectManage->SpawnObject(args->mIndex, args->mFileId, -1, 5);
     if (object != NULL) {
         object->mFixedSortKey = sortKey;
     }
     return 0;
 }
 
-s32 SpawnDemoObjectWithKindsSyscall(s32 *args) {
+s32 SpawnDemoObjectWithKindsSyscall(SpawnDemoObjectWithKindsSyscallArgs *args) {
     s32 sortKey;
     CDemoObject *object;
 
-    sortKey = args[2];
-    object = gCurrentDemoContext->mObjectManage->SpawnObject(args[0], args[1], args[3], 0xc);
+    sortKey = args->mSortKey;
+    object = gCurrentDemoContext->mObjectManage->SpawnObject(args->mIndex, args->mFileId, args->mKindMask, 0xc);
     if (object != NULL) {
         object->mFixedSortKey = sortKey;
     }
@@ -272,14 +272,14 @@ s32 SetDemoObjectFacingAngleSyscall(ObjectAngleSyscallArgs *args) {
     return 0;
 }
 
-s32 StartDemoObjectSpeedChangeSyscall(s32 *args) {
+s32 StartDemoObjectSpeedChangeSyscall(StartDemoObjectSpeedChangeSyscallArgs *args) {
     s32 speed;
     s32 frameCount;
     struct CDemoObject *object;
 
-    speed = args[1];
-    frameCount = args[2];
-    object = FindDemoObject(args[0]);
+    speed = args->mSpeed;
+    frameCount = args->mFrames;
+    object = FindDemoObject(args->mObjectId);
     if (object) {
         object->StartSpeedChange(speed, frameCount);
     }
@@ -291,40 +291,40 @@ s32 NopDemoSyscall33(s32 *args) {
     return 0;
 }
 
-s32 StartDemoObjectScaleChangeSyscall(s32 *args) {
+s32 StartDemoObjectScaleChangeSyscall(StartDemoObjectScaleChangeSyscallArgs *args) {
     s32 scale;
     s32 frameCount;
     struct CDemoObject *object;
 
-    scale = args[1];
-    frameCount = args[2];
-    object = FindDemoObject(args[0]);
+    scale = args->mScale;
+    frameCount = args->mFrames;
+    object = FindDemoObject(args->mObjectId);
     if (object) {
         object->StartScaleChange(scale, frameCount);
     }
     return 0;
 }
 
-s32 StartDemoObjectAlphaChangeSyscall(s32 *args) {
+s32 StartDemoObjectAlphaChangeSyscall(ObjectAlphaSyscallArgs *args) {
     s16 alpha;
     s16 frameCount;
     struct CDemoObject *object;
 
-    alpha = args[1];
-    frameCount = args[2];
-    object = FindDemoObject(args[0]);
+    alpha = args->mAlpha;
+    frameCount = args->mFrames;
+    object = FindDemoObject(args->mObjectId);
     if (object) {
         object->StartAlphaChange(alpha, frameCount);
     }
     return 0;
 }
 
-s32 SetDemoObjectSortKeySyscall(s32 *args) {
+s32 SetDemoObjectSortKeySyscall(SetDemoObjectSortKeySyscallArgs *args) {
     s32 sortKey;
     struct CDemoObject *object;
 
-    sortKey = args[1];
-    object = FindDemoObject(args[0]);
+    sortKey = args->mSortKey;
+    object = FindDemoObject(args->mObjectId);
     if (object) {
         object->mUsesFixedSortKey = TRUE;
         object->mFixedSortKey = sortKey;
@@ -332,12 +332,12 @@ s32 SetDemoObjectSortKeySyscall(s32 *args) {
     return 0;
 }
 
-s32 SetDemoObjectSolidColorSyscall(s32 *args) {
+s32 SetDemoObjectSolidColorSyscall(SetDemoObjectSolidColorSyscallArgs *args) {
     u16 color;
     struct CDemoObject *object;
 
-    color = args[1];
-    object = FindDemoObject(args[0]);
+    color = args->mColor;
+    object = FindDemoObject(args->mObjectId);
     if (object) {
         object->SetSolidColor(color);
     }
@@ -354,12 +354,12 @@ s32 ClearDemoObjectSolidColorSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetDemoObjectAnimSpeedSyscall(s32 *args) {
+s32 SetDemoObjectAnimSpeedSyscall(SetDemoObjectAnimSpeedSyscallArgs *args) {
     s32 animSpeed;
     struct CDemoObject *object;
 
-    animSpeed = args[1];
-    object = FindDemoObject(args[0]);
+    animSpeed = args->mAnimSpeed;
+    object = FindDemoObject(args->mObjectId);
     if (object) {
         object->mAnimSpeed = animSpeed;
     }
@@ -382,40 +382,40 @@ void GetFreeDemoObjectIndexSyscall(void) {
     gCurrentDemoContext->mObjectManage->FindFreeIndex();
 }
 
-s32 StartDemoObjectRotationSyscall(s32 *args) {
+s32 StartDemoObjectRotationSyscall(StartDemoObjectRotationSyscallArgs *args) {
     struct CDemoObject *object;
     s32 angle;
     s32 frameCount;
     s32 degrees;
 
-    degrees = args[1];
-    frameCount = args[2];
+    degrees = args->mDegrees;
+    frameCount = args->mFrames;
     angle = (degrees << 0x10) / 0x168;
-    object = FindDemoObject(args[0]);
+    object = FindDemoObject(args->mObjectId);
     if (object) {
         object->StartRotation(angle, frameCount);
     }
     return 0;
 }
 
-s32 SpawnDemoRisingGroupSyscall(s32 *args) {
-    gCurrentDemoContext->mObjectManage->SpawnRisingGroup(args[0] << 0xc, args[1] << 0xc, args[2], -1);
+s32 SpawnDemoRisingGroupSyscall(SpawnDemoRisingGroupSyscallArgs *args) {
+    gCurrentDemoContext->mObjectManage->SpawnRisingGroup(args->mX << 0xc, args->mY << 0xc, args->mSortKey, -1);
     return 0;
 }
 
-s32 SpawnDemoTextureObjectSyscall(s32 *args) {
+s32 SpawnDemoTextureObjectSyscall(SpawnDemoTextureObjectSyscallArgs *args) {
     s32 sortKey;
     CDemoObject *object;
 
-    sortKey = args[2];
-    object = gCurrentDemoContext->mObjectManage->SpawnTextureObject(args[0], args[1]);
+    sortKey = args->mSortKey;
+    object = gCurrentDemoContext->mObjectManage->SpawnTextureObject(args->mIndex, args->mTextureFileId);
     if (object != NULL) {
         object->mFixedSortKey = sortKey;
     }
     return 0;
 }
 
-s32 MoveDemoObjectInCircleSyscall(s32 *args) {
+s32 MoveDemoObjectInCircleSyscall(ObjectCircleMoveSyscallArgs *args) {
     s32 startAngle;
     s32 goalAngle;
     s32 startDegrees;
@@ -424,26 +424,26 @@ s32 MoveDemoObjectInCircleSyscall(s32 *args) {
     s32 frameCount;
     s32 goalDegrees;
 
-    startDegrees = args[2];
-    goalDegrees = args[3];
-    frameCount = args[4];
-    radius = args[1] << 0xc;
+    startDegrees = args->mStartDegrees;
+    goalDegrees = args->mGoalDegrees;
+    frameCount = args->mFrames;
+    radius = args->mRadius << 0xc;
     startAngle = (startDegrees << 0x10) / 0x168;
     goalAngle = (goalDegrees << 0x10) / 0x168;
-    object = FindDemoObject(args[0]);
+    object = FindDemoObject(args->mObjectId);
     if (object) {
         object->StartCircleMove(radius, startAngle, goalAngle, frameCount);
     }
     return 0;
 }
 
-s32 StartDemoLineScaleChangeSyscall(s32 *args) {
-    gDemoSignState.mLine.StartScaleChange(args[0], args[1]);
+s32 StartDemoLineScaleChangeSyscall(StartDemoLineScaleChangeSyscallArgs *args) {
+    gDemoSignState.mLine.StartScaleChange(args->mGoalScale, args->mFrames);
     return 0;
 }
 
-s32 StartDemoLineAlphaChangeSyscall(s32 *args) {
-    gDemoSignState.mLine.StartAlphaChange((s16) args[0], (s16) args[1]);
+s32 StartDemoLineAlphaChangeSyscall(StartDemoLineAlphaChangeSyscallArgs *args) {
+    gDemoSignState.mLine.StartAlphaChange((s16) args->mGoalAlpha, (s16) args->mFrames);
     return 0;
 }
 
@@ -466,19 +466,19 @@ s32 SetDemoCameraPositionSyscall(Vec2 *args) {
     return 0;
 }
 
-s32 StartDemoWaveSpeedChangeSyscall(s32 *args) {
+s32 StartDemoWaveSpeedChangeSyscall(ValueChangeSyscallArgs *args) {
     DemoScenery *scenery;
 
     scenery = gCurrentDemoContext->mScenery;
-    scenery->StartValueChange(&scenery->mWaveSpeedChange, scenery->mWave.mSpeed, args[0], args[1]);
+    scenery->StartValueChange(&scenery->mWaveSpeedChange, scenery->mWave.mSpeed, args->mGoal, args->mFrames);
     return 0;
 }
 
-s32 StartDemoEffectAngleChangeSyscall(s32 *args) {
+s32 StartDemoEffectAngleChangeSyscall(ValueChangeSyscallArgs *args) {
     DemoScenery *scenery;
 
     scenery = gCurrentDemoContext->mScenery;
-    scenery->StartValueChange(&scenery->mEffectAngleChange, scenery->mEffectAngle, args[0], args[1]);
+    scenery->StartValueChange(&scenery->mEffectAngleChange, scenery->mEffectAngle, args->mGoal, args->mFrames);
     return 0;
 }
 
@@ -487,8 +487,8 @@ s32 LoadDemoSeqGroupSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartDemoSeqSyscall(s32 *args) {
-    gSoundManager.StartSeq(args[0], args[1]);
+s32 StartDemoSeqSyscall(SeqFadeSyscallArgs *args) {
+    gSoundManager.StartSeq(args->mSeqNo, args->mFadeFrames);
     return 0;
 }
 
@@ -521,13 +521,13 @@ s32 StartDemoSeqArcSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartDemoSeqArcWithVolumeSyscall(s32 *args) {
-    gSoundManager.StartSeqArcWithVolume(args[0], args[1]);
+s32 StartDemoSeqArcWithVolumeSyscall(SeqArcVolumeSyscallArgs *args) {
+    gSoundManager.StartSeqArcWithVolume(args->mIndex, args->mVolume);
     return 0;
 }
 
-s32 StopDemoSeqArcSyscall(s32 *args) {
-    gSoundManager.StopSeqArc(args[0], args[1]);
+s32 StopDemoSeqArcSyscall(SeqArcFadeSyscallArgs *args) {
+    gSoundManager.StopSeqArc(args->mIndex, args->mFadeFrames);
     return 0;
 }
 

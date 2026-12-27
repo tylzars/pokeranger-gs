@@ -116,15 +116,15 @@ s32 StopWaterPlayerBlurSyscall(s32 args);
 BOOL IsWaterPlayerKnockedBackSyscall(void);
 s32 SetWaterEnvSpeedSyscall(s32 *args);
 s32 LoadWaterSeqGroupSyscall(s32 *args);
-s32 StartWaterSeqSyscall(s32 *args);
+s32 StartWaterSeqSyscall(struct SeqFadeSyscallArgs *args);
 s32 StopWaterSeqSyscall(s32 *args);
 void IsWaterSeqPlayingSyscall(s32 *args);
 s32 SetWaterSeqTempoRatioSyscall(s32 *args);
 s32 SetWaterSeqVolumeSyscall(s32 *args);
 s32 LoadWaterSoundGroupSyscall(s32 *args);
 s32 StartWaterSeqArcSyscall(s32 *args);
-s32 StartWaterSeqArcWithVolumeSyscall(s32 *args);
-s32 StopWaterSeqArcSyscall(s32 *args);
+s32 StartWaterSeqArcWithVolumeSyscall(struct SeqArcVolumeSyscallArgs *args);
+s32 StopWaterSeqArcSyscall(struct SeqArcFadeSyscallArgs *args);
 s32 StartWaterStreamSyscall(s32 *args);
 s32 StopWaterStreamSyscall(s32 *args);
 
@@ -147,7 +147,7 @@ struct SetWaterShotKnockbackSyscallArgs {
 s32 FireWaterEnemyShotSyscall(struct FireWaterEnemyShotSyscallArgs *args);
 s32 SetWaterShotParamsSyscall(struct WaterShotParamsSyscallArgs *args);
 s32 SetWaterShotKnockbackSyscall(struct SetWaterShotKnockbackSyscallArgs *args);
-s32 SetWaterPlayerPositionSyscall(s32 *args);
+s32 SetWaterPlayerPositionSyscall(struct PointSyscallArgs *args);
 s32 MoveWaterPlayerByFramesSyscall(struct TimedPositionSyscallArgs *args);
 s32 GetWaterPlayerXSyscall(void);
 s32 GetWaterPlayerYSyscall(void);

@@ -122,13 +122,13 @@ s32 GetDemoRandomSyscall(s32 *args) {
     return result;
 }
 
-s32 StartDemoFadeInSyscall(s32 *args) {
-    gScreenFaders.StartFadeIn(args[0], args[1], args[2]);
+s32 StartDemoFadeInSyscall(ScreenFadeSyscallArgs *args) {
+    gScreenFaders.StartFadeIn(args->mScreen, args->mFrames, args->mMode);
     return 0;
 }
 
-s32 StartDemoFadeOutSyscall(s32 *args) {
-    gScreenFaders.StartFadeOut(args[0], args[1], args[2]);
+s32 StartDemoFadeOutSyscall(ScreenFadeSyscallArgs *args) {
+    gScreenFaders.StartFadeOut(args->mScreen, args->mFrames, args->mMode);
     return 0;
 }
 
@@ -142,17 +142,17 @@ s32 IsDemoFadingSyscall(s32 *args) {
     return faders->IsFading(*args);
 }
 
-s32 StartDemoColorFilterFadeSyscall(s32 *args) {
+s32 StartDemoColorFilterFadeSyscall(StartDemoColorFilterFadeSyscallArgs *args) {
     u16 color;
     s32 startAlpha;
     s32 goalAlpha;
     s32 frameCount;
     CDemoColorFilter *filter;
 
-    color = args[0];
-    startAlpha = args[1];
-    goalAlpha = args[2];
-    frameCount = args[3];
+    color = args->mColor;
+    startAlpha = args->mStartAlpha;
+    goalAlpha = args->mGoalAlpha;
+    frameCount = args->mFrames;
     filter = &gCurrentDemoContext->mColorFilter;
     if (filter != NULL) {
         filter->mDraws[0].mColor = color;
@@ -200,16 +200,16 @@ s32 StartDemoScriptFunctionSyscall(s32 *args) {
     return 0;
 }
 
-s32 MoveDemoObjectByDistanceSyscall(s32 *args) {
+s32 MoveDemoObjectByDistanceSyscall(MoveDemoObjectByDistanceSyscallArgs *args) {
     s32 frameCount;
     s32 distance;
     s32 angle;
     struct CDemoObject *object;
 
-    frameCount = args[1];
-    distance = args[2];
-    angle = args[3];
-    object = FindDemoObject(args[0]);
+    frameCount = args->mFrames;
+    distance = args->mDistance;
+    angle = args->mAngle;
+    object = FindDemoObject(args->mObjectId);
     if (object) {
         if (angle == 0xc000) {
             distance = -distance;
@@ -222,18 +222,18 @@ s32 MoveDemoObjectByDistanceSyscall(s32 *args) {
     return 0;
 }
 
-s32 MoveDemoObjectByFramesSyscall(s32 *args) {
+s32 MoveDemoObjectByFramesSyscall(TimedObjectMoveSyscallArgs *args) {
     s32 objectId;
     s32 goalY;
     s32 frameCount;
     struct CDemoObject *object;
     Vec2 goal;
 
-    objectId = args[0];
-    goalY = args[2] << 0xc;
-    goal.mX = args[1] << 0xc;
+    objectId = args->mObjectId;
+    goalY = args->mY << 0xc;
+    goal.mX = args->mX << 0xc;
     goal.mY = goalY;
-    frameCount = args[3];
+    frameCount = args->mFrames;
     object = FindDemoObject(objectId);
     if (object) {
         object->mMover.StartMoveByFrames(&goal, frameCount);
@@ -242,18 +242,18 @@ s32 MoveDemoObjectByFramesSyscall(s32 *args) {
     return 0;
 }
 
-s32 MoveDemoObjectBySpeedSyscall(s32 *args) {
+s32 MoveDemoObjectBySpeedSyscall(SpeedObjectMoveSyscallArgs *args) {
     s32 objectId;
     s32 goalY;
     s32 speed;
     CDemoObject *object;
     Vec2 goal;
 
-    objectId = args[0];
-    goalY = args[2] << 0xc;
-    goal.mX = args[1] << 0xc;
+    objectId = args->mObjectId;
+    goalY = args->mY << 0xc;
+    goal.mX = args->mX << 0xc;
     goal.mY = goalY;
-    speed = args[3];
+    speed = args->mSpeed;
     object = FindDemoObject(objectId);
     if (object) {
         object->StartMoveBySpeed(&goal, speed);

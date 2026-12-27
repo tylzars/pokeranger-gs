@@ -81,6 +81,17 @@ struct AddCapturePokemonWithValueSyscallArgs {
     /* 4 */ s32 mValue;
 };
 
+struct StartCameraRotationSyscallArgs {
+    /* 0 */ s32 mIsDecreasing;
+    /* 4 */ s32 mGoalAngle;
+    /* 8 */ s32 mFrames;
+};
+
+struct RotateCameraToZeroSyscallArgs {
+    /* 0 */ s32 mIsDecreasing;
+    /* 4 */ s32 mFrames;
+};
+
 s32 ChangeActorHeightSyscall(struct ChangeActorHeightSyscallArgs *args);
 s32 EaseActorHeightSyscall(struct EaseActorHeightSyscallArgs *args);
 s32 JumpActorSyscall(struct JumpActorSyscallArgs *args);
@@ -102,8 +113,8 @@ s32 FollowPlayerWithCameraSyscall(void);
 s32 FollowActorWithCameraSyscall(s32 *args);
 s32 GetCameraXSyscall(void);
 s32 GetCameraYSyscall(void);
-s32 StartCameraRotationSyscall(s32 *args);
-s32 RotateCameraToZeroSyscall(s32 *args);
+s32 StartCameraRotationSyscall(struct StartCameraRotationSyscallArgs *args);
+s32 RotateCameraToZeroSyscall(struct RotateCameraToZeroSyscallArgs *args);
 s32 StartFadeOutSyscall(struct FieldFadeSyscallArgs *args);
 s32 StartFadeInSyscall(struct FieldFadeSyscallArgs *args);
 s32 IsFadingSyscall(s32 *args);

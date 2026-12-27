@@ -1447,13 +1447,13 @@ s32 MoveCameraBySpeedSyscall(struct SpeedPositionSyscallArgs *args) {
     return 0;
 }
 
-s32 StartCameraRotationSyscall(s32 *args) {
-    gFieldContext->mCamera.StartRotation(args[0], (u16) args[1], args[2]);
+s32 StartCameraRotationSyscall(StartCameraRotationSyscallArgs *args) {
+    gFieldContext->mCamera.StartRotation(args->mIsDecreasing, (u16) args->mGoalAngle, args->mFrames);
     return 0;
 }
 
-s32 RotateCameraToZeroSyscall(s32 *args) {
-    gFieldContext->mCamera.StartRotation(args[0], 0, args[1]);
+s32 RotateCameraToZeroSyscall(RotateCameraToZeroSyscallArgs *args) {
+    gFieldContext->mCamera.StartRotation(args->mIsDecreasing, 0, args->mFrames);
     return 0;
 }
 
@@ -1758,15 +1758,15 @@ s32 RequestChapterJumpSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartChapterSyscall(s32 *args) {
+s32 StartChapterSyscall(StartChapterSyscallArgs *args) {
     s32 chapter;
     CFieldContext *context;
     s32 sceneArg;
     SaveData *saveData;
 
-    chapter = args[0];
+    chapter = args->mChapter;
     context = gFieldContext;
-    sceneArg = args[1];
+    sceneArg = args->mSceneArg;
     saveData = &gSaveData;
     if (context) {
         saveData->GetSaveValue_inline()->mChapter = chapter;
@@ -2885,15 +2885,15 @@ s32 SetupEffectTextureSyscall(s32 *args) {
     return 0;
 }
 
-s32 SpawnEffectBetweenSyscall(s32 *args) {
+s32 SpawnEffectBetweenSyscall(SpawnEffectBetweenSyscallArgs *args) {
     struct Vec2 start;
     struct Vec2 end;
 
-    start.mX = args[1] << 0xc;
-    start.mY = args[2] << 0xc;
-    end.mX = args[3] << 0xc;
-    end.mY = args[4] << 0xc;
-    gEnvEffectManage.SpawnBetween(args[0], start, end, args[5]);
+    start.mX = args->mStartX << 0xc;
+    start.mY = args->mStartY << 0xc;
+    end.mX = args->mEndX << 0xc;
+    end.mY = args->mEndY << 0xc;
+    gEnvEffectManage.SpawnBetween(args->mEffectId, start, end, args->mDuration);
     return 0;
 }
 
@@ -2928,14 +2928,14 @@ s32 SetEffectSpawnScaleSyscall(struct SetEffectSpawnScaleSyscallArgs *args) {
     return 0;
 }
 
-s32 SetEffectSpawnPointsSyscall(s32 *args) {
+s32 SetEffectSpawnPointsSyscall(SetEffectSpawnPointsSyscallArgs *args) {
     struct Vec2 start;
     struct Vec2 end;
 
-    start.mX = args[0] << 0xc;
-    start.mY = args[1] << 0xc;
-    end.mX = args[2] << 0xc;
-    end.mY = args[3] << 0xc;
+    start.mX = args->mStartX << 0xc;
+    start.mY = args->mStartY << 0xc;
+    end.mX = args->mEndX << 0xc;
+    end.mY = args->mEndY << 0xc;
     gEnvEffectManage.SetSpawnPoints(start, end);
     return 0;
 }

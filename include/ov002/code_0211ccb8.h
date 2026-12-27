@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "script_args.h"
 #include "main/code_020646d4.h"
 
 class CFieldTargetObjectManage;
@@ -48,16 +49,22 @@ struct QuestFlagSyscallArgs {
     /* 4 */ BOOL mIsSet;
 };
 
+struct JumpPointSyscallArgs {
+    /* 0 */ s32 mDirection;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mY;
+};
+
 s32 RunScriptFunctionWithArgSyscall(struct ScriptFunctionSyscallArgs *args);
 s32 RunScriptNoFadeWithArgSyscall(struct ScriptFunctionSyscallArgs *args);
 s32 GetFieldScriptArgSyscall(void);
-s32 SetRide0JumpPointSyscall(s32 *args);
-s32 SetRide0JumpPointNoButtonSyscall(s32 *args);
+s32 SetRide0JumpPointSyscall(struct JumpPointSyscallArgs *args);
+s32 SetRide0JumpPointNoButtonSyscall(struct JumpPointSyscallArgs *args);
 s32 ClearRide0JumpPointsSyscall(void);
-s32 SetReturnPointSyscall(s32 *args);
+s32 SetReturnPointSyscall(struct PointSyscallArgs *args);
 s32 ClearReturnPointSyscall(void);
-s32 SetRide2JumpPointSyscall(s32 *args);
-s32 SetRide2JumpPointNoButtonSyscall(s32 *args);
+s32 SetRide2JumpPointSyscall(struct JumpPointSyscallArgs *args);
+s32 SetRide2JumpPointNoButtonSyscall(struct JumpPointSyscallArgs *args);
 s32 ClearRide2JumpPointsSyscall(void);
 s32 RequestFieldStateSyscall(s32 *args);
 s32 SetFrameFlagSyscall(void);

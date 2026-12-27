@@ -215,6 +215,13 @@ extern class CSkyMenuState gSkyMenuState;
 class CSkyCaptureAddBrowserState;
 extern class CSkyCaptureAddBrowserState gSkyCaptureAddBrowserState;
 
+struct RequestSkySceneSyscallArgs {
+    /* 0 */ s32 mScriptIndex;
+    /* 4 */ s32 mStartX;
+    /* 8 */ s32 mStartY;
+    /* c */ s32 mRunsStartFunction;
+};
+
 CSkyEnemyObject *FindSkyEnemyObject(s32 enemyId);
 s32 StartSkyFadeInSyscall(struct ScreenFadeSyscallArgs *args);
 s32 StartSkyFadeOutSyscall(struct ScreenFadeSyscallArgs *args);
@@ -223,4 +230,4 @@ s32 StartColorFilterFadeSyscall(struct ColorFilterFadeSyscallArgs *args);
 s32 IsColorFilterFadingSyscall(void);
 s32 SetUnusedStringSyscall(s32 *args);
 s32 GetRandomSyscallTwin(s32 *args);
-s32 RequestSkySceneSyscall(s32 *args);
+s32 RequestSkySceneSyscall(struct RequestSkySceneSyscallArgs *args);

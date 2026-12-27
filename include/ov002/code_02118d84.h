@@ -39,11 +39,6 @@ struct ShowActorIconSyscallArgs {
     /* 4 */ s32 mKind;
 };
 
-struct ObjectSpeedSyscallArgs {
-    /* 0 */ s32 mObjectId;
-    /* 4 */ s32 mSpeed;
-};
-
 s32 StartActorMessageSyscall(struct ActorMessageSyscallArgs *args);
 void IsMessageActiveTwinSyscall(void);
 s32 CloseMessageWindowTwinSyscall(void);

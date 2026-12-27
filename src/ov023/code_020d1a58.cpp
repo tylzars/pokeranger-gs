@@ -345,12 +345,12 @@ s32 SetWaterBgScrollSpeedSyscall(BgSpeedSyscallArgs *args) {
     return 0;
 }
 
-s32 SetWaterPlayerPositionSyscall(s32 *args) {
+s32 SetWaterPlayerPositionSyscall(PointSyscallArgs *args) {
     s32 x;
     s32 y;
 
-    x = args[0] << 0xc;
-    y = args[1] << 0xc;
+    x = args->mX << 0xc;
+    y = args->mY << 0xc;
     CWaterPlayer *player = &gWaterContextObject.mPlayer;
     if (player != NULL) {
         player->SetPositionXY(x, y);
@@ -492,8 +492,8 @@ s32 LoadWaterSeqGroupSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartWaterSeqSyscall(s32 *args) {
-    gSoundManager.StartSeq(args[0], args[1]);
+s32 StartWaterSeqSyscall(SeqFadeSyscallArgs *args) {
+    gSoundManager.StartSeq(args->mSeqNo, args->mFadeFrames);
     return 0;
 }
 
@@ -526,13 +526,13 @@ s32 StartWaterSeqArcSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartWaterSeqArcWithVolumeSyscall(s32 *args) {
-    gSoundManager.StartSeqArcWithVolume(args[0], args[1]);
+s32 StartWaterSeqArcWithVolumeSyscall(SeqArcVolumeSyscallArgs *args) {
+    gSoundManager.StartSeqArcWithVolume(args->mIndex, args->mVolume);
     return 0;
 }
 
-s32 StopWaterSeqArcSyscall(s32 *args) {
-    gSoundManager.StopSeqArc(args[0], args[1]);
+s32 StopWaterSeqArcSyscall(SeqArcFadeSyscallArgs *args) {
+    gSoundManager.StopSeqArc(args->mIndex, args->mFadeFrames);
     return 0;
 }
 

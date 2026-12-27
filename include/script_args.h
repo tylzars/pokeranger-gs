@@ -2,6 +2,9 @@
 
 #include "types.h"
 
+// A script command: its arguments and how many there are
+typedef s32 (*ScriptSyscallFunc)(s32 *args, s32 argCount);
+
 // Arguments of script commands that more than one part of the game has
 struct TimedPositionSyscallArgs {
     /* 0 */ s32 mX;
@@ -161,4 +164,59 @@ struct NthPokemonSyscallArgs {
 struct EnemyAnimSyscallArgs {
     /* 0 */ s32 mEnemyId;
     /* 4 */ s32 mAnimId;
+};
+
+struct SeqFadeSyscallArgs {
+    /* 0 */ s32 mSeqNo;
+    /* 4 */ s32 mFadeFrames;
+};
+
+struct SeqArcVolumeSyscallArgs {
+    /* 0 */ s32 mIndex;
+    /* 4 */ s32 mVolume;
+};
+
+struct SeqArcFadeSyscallArgs {
+    /* 0 */ s32 mIndex;
+    /* 4 */ s32 mFadeFrames;
+};
+
+struct MoveTutorialTouchInArcSyscallArgs {
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mY;
+    /* 8 */ s32 mArcHeight;
+    /* c */ s32 mFrames;
+};
+
+struct TimedObjectMoveSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mY;
+    /* c */ s32 mFrames;
+};
+
+struct ObjectArcMoveSyscallArgs {
+    /* 00 */ s32 mObjectId;
+    /* 04 */ s32 mX;
+    /* 08 */ s32 mY;
+    /* 0c */ s32 mArcHeight;
+    /* 10 */ s32 mFrames;
+};
+
+struct ObjectSpeedSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mSpeed;
+};
+
+struct ObjectCircleMoveSyscallArgs {
+    /* 00 */ s32 mObjectId;
+    /* 04 */ s32 mRadius;
+    /* 08 */ s32 mStartDegrees;
+    /* 0c */ s32 mGoalDegrees;
+    /* 10 */ s32 mFrames;
+};
+
+struct PointSyscallArgs {
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mY;
 };

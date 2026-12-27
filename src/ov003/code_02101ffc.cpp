@@ -246,11 +246,11 @@ static inline void func_ov003_021023c8_inline_j(u16 a1, s32 a3, s32 a4, s32 a5) 
     p->func_ov024_020d077c_inline(a1, p->mPlayerKind, a3, a4, a5);
 }
 
-s32 RequestSkySceneSyscall(s32 *args) {
-    u16 scriptIndex = args[0];
-    s32 runsStartFunction = args[3];
-    s32 startX = args[1];
-    s32 startY = args[2];
+s32 RequestSkySceneSyscall(RequestSkySceneSyscallArgs *args) {
+    u16 scriptIndex = args->mScriptIndex;
+    s32 runsStartFunction = args->mRunsStartFunction;
+    s32 startX = args->mStartX;
+    s32 startY = args->mStartY;
     CSkyContext *context = gCurrentSkyContext;
 
     context->mExitSceneId = SCENE_ID_SKY;

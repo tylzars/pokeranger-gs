@@ -96,21 +96,6 @@ struct StartDoubleScreenBgScrollChangeSyscallArgs {
     /* c */ s32 mFrames;
 };
 
-struct StartDoubleScreenSeqSyscallArgs {
-    /* 0 */ s32 mSeqNo;
-    /* 4 */ s32 mFadeFrames;
-};
-
-struct StartDoubleScreenSeqArcVolumeSyscallArgs {
-    /* 0 */ s32 mIndex;
-    /* 4 */ s32 mVolume;
-};
-
-struct StopDoubleScreenSeqArcSyscallArgs {
-    /* 0 */ s32 mIndex;
-    /* 4 */ s32 mFadeFrames;
-};
-
 struct SetDoubleScreenFacingAngleSyscallArgs {
     /* 0 */ s32 mObjectIndex;
     /* 4 */ s32 mAngle;
@@ -140,15 +125,15 @@ s32 LoadDoubleScreenBgSyscall(struct BgFileSyscallArgs *args);
 s32 SetDoubleScreenBgScrollSpeedSyscall(struct SetDoubleScreenBgScrollSpeedSyscallArgs *args);
 s32 StartDoubleScreenBgScrollChangeSyscall(struct StartDoubleScreenBgScrollChangeSyscallArgs *args);
 s32 LoadDoubleScreenSeqGroupSyscall(s32 *args);
-s32 StartDoubleScreenSeqSyscall(struct StartDoubleScreenSeqSyscallArgs *args);
+s32 StartDoubleScreenSeqSyscall(struct SeqFadeSyscallArgs *args);
 s32 StopDoubleScreenSeqSyscall(s32 *args);
 void IsDoubleScreenSeqPlayingSyscall(s32 *args);
 s32 SetDoubleScreenSeqTempoRatioSyscall(s32 *args);
 s32 SetDoubleScreenSeqVolumeSyscall(s32 *args);
 s32 LoadDoubleScreenSoundGroupSyscall(s32 *args);
 s32 StartDoubleScreenSeqArcSyscall(s32 *args);
-s32 StartDoubleScreenSeqArcVolumeSyscall(struct StartDoubleScreenSeqArcVolumeSyscallArgs *args);
-s32 StopDoubleScreenSeqArcSyscall(struct StopDoubleScreenSeqArcSyscallArgs *args);
+s32 StartDoubleScreenSeqArcVolumeSyscall(struct SeqArcVolumeSyscallArgs *args);
+s32 StopDoubleScreenSeqArcSyscall(struct SeqArcFadeSyscallArgs *args);
 s32 StartDoubleScreenStreamSyscall(s32 *args);
 s32 StopDoubleScreenStreamSyscall(s32 *args);
 

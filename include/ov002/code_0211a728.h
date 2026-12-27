@@ -36,9 +36,14 @@ s32 ShowSingleUpperScreenSyscall(s32 *args);
 s32 func_ov002_0211b310(void);
 void GetSignIndexSyscall(void);
 
+struct StartChapterSyscallArgs {
+    /* 0 */ s32 mChapter;
+    /* 4 */ s32 mSceneArg;
+};
+
 /* script system calls */
 s32 RequestCaptureWithArgSyscall(s32 *args);
-s32 StartChapterSyscall(s32 *args);
+s32 StartChapterSyscall(struct StartChapterSyscallArgs *args);
 s32 GetChapterSyscall(void);
 s32 GetPlayerSexSyscall(void);
 s32 EndRideSyscall(void);

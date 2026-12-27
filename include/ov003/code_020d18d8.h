@@ -3,13 +3,12 @@
 #include "main/code_02013730.h"
 #include "unk_plain_types.h"
 #include "types.h"
+#include "script_args.h"
 #include "main/code_020646d4.h"
 
 struct Unk01ff8050B;
 struct CaptureBuffers;
 class CPokemonSkill;
-
-typedef s32 (*ScriptSyscallFunc)(s32 *a, s32 b);
 
 extern ScriptSyscallFunc gTutorialSyscalls[57];
 extern struct UnkS32x3 gSinglePlayActorDataList[];

@@ -1084,8 +1084,8 @@ s32 LoadSeqGroupTwinSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartSeqTwinSyscall(s32 *args) {
-    gSoundManager.StartSeq(args[0], args[1]);
+s32 StartSeqTwinSyscall(SeqFadeSyscallArgs *args) {
+    gSoundManager.StartSeq(args->mSeqNo, args->mFadeFrames);
     return 0;
 }
 
@@ -1118,23 +1118,23 @@ s32 StartSeqArcSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartSeqArcWithVolumeSyscall(s32 *args) {
-    gSoundManager.StartSeqArcWithVolume(args[0], args[1]);
+s32 StartSeqArcWithVolumeSyscall(SeqArcVolumeSyscallArgs *args) {
+    gSoundManager.StartSeqArcWithVolume(args->mIndex, args->mVolume);
     return 0;
 }
 
-s32 StopSeqArcSyscall(s32 *args) {
-    gSoundManager.StopSeqArc(args[0], args[1]);
+s32 StopSeqArcSyscall(SeqArcFadeSyscallArgs *args) {
+    gSoundManager.StopSeqArc(args->mIndex, args->mFadeFrames);
     return 0;
 }
 
-s32 StartStreamTwinSyscall(s32 *args) {
-    gSoundManager.StartStreamTwin(args[0], args[1]);
+s32 StartStreamTwinSyscall(StreamPanSyscallArgs *args) {
+    gSoundManager.StartStreamTwin(args->mStreamNo, args->mPan);
     return 0;
 }
 
-s32 StartStreamSyscall(s32 *args) {
-    gSoundManager.StartStream(args[0], args[1]);
+s32 StartStreamSyscall(StreamPanSyscallArgs *args) {
+    gSoundManager.StartStream(args->mStreamNo, args->mPan);
     return 0;
 }
 
@@ -1153,8 +1153,8 @@ s32 StartSeqArcTwinSyscall(s32 *args) {
     return 0;
 }
 
-s32 StopSeqArcTwinSyscall(s32 *args) {
-    gSoundManager.StopSeqArc(args[0], args[1]);
+s32 StopSeqArcTwinSyscall(SeqArcFadeSyscallArgs *args) {
+    gSoundManager.StopSeqArc(args->mIndex, args->mFadeFrames);
     return 0;
 }
 

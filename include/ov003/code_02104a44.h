@@ -29,23 +29,44 @@ struct SetSkyEffectDrawOrderSyscallArgs {
     /* 4 */ s32 mDrawOrder;
 };
 
-s32 SetSkyPlayerMapPositionSyscall(s32 *args);
+struct SetSkyPlayerMapPositionSyscallArgs {
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mZ;
+};
+
+struct AddSkyMessageTriggerSyscallArgs {
+    /* 0 */ s32 mIndex;
+    /* 4 */ s32 mPlaceId;
+    /* 8 */ s32 mFieldIndex;
+};
+
+struct SetSkyBgOrMapFileIdSyscallArgs {
+    /* 0 */ s32 mIsMap;
+    /* 4 */ s32 mFileId;
+};
+
+struct ScrollSkyBackgroundSyscallArgs {
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mFrames;
+};
+
+s32 SetSkyPlayerMapPositionSyscall(struct SetSkyPlayerMapPositionSyscallArgs *args);
 s32 GetSkyPlayerMapXSyscall(void);
 s32 GetSkyPlayerMapYSyscall(void);
 s32 AddSkyCircleTriggerSyscall(struct SkyCircleTriggerSyscallArgs *args);
-s32 AddSkyMessageTriggerSyscall(s32 *args);
-s32 SetSkyBgOrMapFileIdSyscall(s32 *args);
-s32 ScrollSkyBackgroundSyscall(s32 *args);
+s32 AddSkyMessageTriggerSyscall(struct AddSkyMessageTriggerSyscallArgs *args);
+s32 SetSkyBgOrMapFileIdSyscall(struct SetSkyBgOrMapFileIdSyscallArgs *args);
+s32 ScrollSkyBackgroundSyscall(struct ScrollSkyBackgroundSyscallArgs *args);
 s32 LoadSkySeqGroupSyscall(s32 *args);
-s32 StartSkySeqSyscall(s32 *args);
+s32 StartSkySeqSyscall(struct SeqFadeSyscallArgs *args);
 s32 StopSkySeqSyscall(s32 *args);
 void IsSkySeqPlayingSyscall(s32 *args);
 s32 SetSkySeqTempoRatioSyscall(s32 *args);
 s32 SetSkySeqVolumeSyscall(s32 *args);
 s32 LoadSkySoundGroupSyscall(s32 *args);
 s32 StartSkySeqArcSyscall(s32 *args);
-s32 StartSkySeqArcWithVolumeSyscall(s32 *args);
-s32 StopSkySeqArcSyscall(s32 *args);
+s32 StartSkySeqArcWithVolumeSyscall(struct SeqArcVolumeSyscallArgs *args);
+s32 StopSkySeqArcSyscall(struct SeqArcFadeSyscallArgs *args);
 s32 StartSkyStreamSyscall(s32 *args);
 s32 StopSkyStreamSyscall(s32 *args);
 s32 SetSkyMessageNameSyscall(struct MessageIndexSyscallArgs *args);

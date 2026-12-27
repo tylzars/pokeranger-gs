@@ -225,6 +225,38 @@ struct FireSkyEnemyChargedRaySyscallArgs {
     /* 20 */ s32 mChargeFrames;
 };
 
+struct SetSkyShotParamsSyscallArgs {
+    /* 00 */ s32 mShotKind;
+    /* 04 */ s32 mActorDataId;
+    /* 08 */ s32 mExtraDataId;
+    /* 0c */ s32 mHitRadius;
+    /* 10 */ s32 mSpeed;
+    /* 14 */ s32 mSpeedChangePerCall;
+    /* 18 */ s32 mDamage;
+};
+
+struct MoveSkyPlayerWithDepthSyscallArgs {
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mY;
+    /* 8 */ s32 mDepth;
+    /* c */ s32 mFrames;
+};
+
+struct TurnSkyPlayerSyscallArgs {
+    /* 0 */ s32 mDegrees;
+    /* 4 */ s32 mFrames;
+};
+
+struct FlySkyPlayerForwardSyscallArgs {
+    /* 0 */ s32 mDistance;
+    /* 4 */ s32 mSpeed;
+};
+
+struct StartSkyPlayerBobSyscallArgs {
+    /* 0 */ s32 mHeight;
+    /* 4 */ s32 mFrames;
+};
+
 s32 MoveSkyEnemyToPointSyscall(struct MoveSkyEnemyToPointSyscallArgs *args);
 s32 MoveSkyEnemyAtAngleSyscall(struct EnemyAngleSyscallArgs *args);
 s32 GetSkyEnemyAngleFromCameraSyscall(struct UnkS32x7 *args, s32 unused);
@@ -238,25 +270,25 @@ s32 StartSkyEnemyAppearSyscall(s32 *args);
 BOOL IsSkyEnemyScriptRunningSyscall(s32 *args);
 s32 DisableSkyEnemyTargetingSyscall(s32 *args);
 s32 FireSkyEnemyShotSyscall(struct FireSkyEnemyShotSyscallArgs *args);
-s32 SetSkyShotParamsSyscall(s32 *args);
+s32 SetSkyShotParamsSyscall(struct SetSkyShotParamsSyscallArgs *args);
 s32 StartSkyPlayerFadeInSyscall(void);
 BOOL IsSkyPlayerFadeInUnfinishedSyscall(void);
-s32 MoveSkyPlayerWithDepthSyscall(s32 *args);
-s32 MoveSkyPlayerInArcSyscall(s32 *args);
+s32 MoveSkyPlayerWithDepthSyscall(struct MoveSkyPlayerWithDepthSyscallArgs *args);
+s32 MoveSkyPlayerInArcSyscall(struct MoveTutorialTouchInArcSyscallArgs *args);
 BOOL IsSkyPlayerBusySyscall(void);
-s32 TurnSkyPlayerSyscall(s32 *args);
-s32 FlySkyPlayerForwardSyscall(s32 *args);
+s32 TurnSkyPlayerSyscall(struct TurnSkyPlayerSyscallArgs *args);
+s32 FlySkyPlayerForwardSyscall(struct FlySkyPlayerForwardSyscallArgs *args);
 s32 ShowSkyPlayerIconSyscall(s32 *args);
 s32 HideSkyPlayerIconSyscall(void);
 BOOL IsSkyPlayerBoostingSyscall(void);
 s32 GetSkyCameraYawSyscall(void);
-s32 StartSkyPlayerRotationSyscall(s32 *args);
+s32 StartSkyPlayerRotationSyscall(struct TurnSkyPlayerSyscallArgs *args);
 s32 GetSkyPlayerAngleSyscall(void);
 s32 SetSkyPlayerAnimSequenceSyscall(s32 *args);
 BOOL IsSkyPlayerSequenceUnfinishedSyscall(s32 *args);
 s32 GetSkyPlayerAnimSequenceSyscall(void);
 s32 SetSkyPlayerShadowSizeSyscall(s32 *args);
-s32 StartSkyPlayerBobSyscall(s32 *args);
+s32 StartSkyPlayerBobSyscall(struct StartSkyPlayerBobSyscallArgs *args);
 s32 AddSkyPokePortEnemySyscall(struct AddSkyPokePortEnemySyscallArgs *args);
 s32 SpawnSkyEnemyChargeEffectSyscall(struct SpawnSkyEnemyChargeEffectSyscallArgs *args);
 s32 FireSkyEnemyRaySyscall(struct FireSkyEnemyRaySyscallArgs *args);

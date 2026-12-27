@@ -163,52 +163,131 @@ struct SetDemoObjectFacingModeSyscallArgs {
     /* 4 */ s32 mFacingMode;
 };
 
-s32 StartDemoObjectSwaySyscall(s32 *args);
+struct StartDemoObjectSwaySyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mAngleStep;
+    /* 8 */ s32 mWidth;
+};
+
+struct SpawnDemoObjectSyscallArgs {
+    /* 0 */ s32 mIndex;
+    /* 4 */ s32 mFileId;
+    /* 8 */ s32 mSortKey;
+};
+
+struct SpawnDemoObjectWithKindsSyscallArgs {
+    /* 0 */ s32 mIndex;
+    /* 4 */ s32 mFileId;
+    /* 8 */ s32 mSortKey;
+    /* c */ s32 mKindMask;
+};
+
+struct StartDemoObjectSpeedChangeSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mSpeed;
+    /* 8 */ s32 mFrames;
+};
+
+struct StartDemoObjectScaleChangeSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mScale;
+    /* 8 */ s32 mFrames;
+};
+
+struct SetDemoObjectSortKeySyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mSortKey;
+};
+
+struct SetDemoObjectSolidColorSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mColor;
+};
+
+struct SetDemoObjectAnimSpeedSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mAnimSpeed;
+};
+
+struct StartDemoObjectRotationSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mDegrees;
+    /* 8 */ s32 mFrames;
+};
+
+struct SpawnDemoRisingGroupSyscallArgs {
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mY;
+    /* 8 */ s32 mSortKey;
+};
+
+struct SpawnDemoTextureObjectSyscallArgs {
+    /* 0 */ s32 mIndex;
+    /* 4 */ s32 mTextureFileId;
+    /* 8 */ s32 mSortKey;
+};
+
+struct StartDemoLineScaleChangeSyscallArgs {
+    /* 0 */ s32 mGoalScale;
+    /* 4 */ s32 mFrames;
+};
+
+struct StartDemoLineAlphaChangeSyscallArgs {
+    /* 0 */ s32 mGoalAlpha;
+    /* 4 */ s32 mFrames;
+};
+
+struct ValueChangeSyscallArgs {
+    /* 0 */ s32 mGoal;
+    /* 4 */ s32 mFrames;
+};
+
+s32 StartDemoObjectSwaySyscall(struct StartDemoObjectSwaySyscallArgs *args);
 s32 StopDemoObjectSyscall(s32 *args);
 s32 IsDemoObjectBusySyscall(s32 *args);
-s32 SetDemoObjectSpeedSyscall(s32 *args);
-s32 SpawnDemoObjectSyscall(s32 *args);
-s32 SpawnDemoObjectWithKindsSyscall(s32 *args);
+s32 SetDemoObjectSpeedSyscall(struct ObjectSpeedSyscallArgs *args);
+s32 SpawnDemoObjectSyscall(struct SpawnDemoObjectSyscallArgs *args);
+s32 SpawnDemoObjectWithKindsSyscall(struct SpawnDemoObjectWithKindsSyscallArgs *args);
 s32 GetUpdatingDemoObjectIdSyscall(s32 *args);
 s32 ResumeDemoObjectScriptSyscall(s32 *args);
 s32 SuspendDemoObjectScriptSyscall(s32 *args);
 s32 EnableDemoObjectSyscall(s32 *args);
 s32 DisableDemoObjectSyscall(s32 *args);
 s32 SetDemoObjectFacingAngleSyscall(struct ObjectAngleSyscallArgs *args);
-s32 StartDemoObjectSpeedChangeSyscall(s32 *args);
+s32 StartDemoObjectSpeedChangeSyscall(struct StartDemoObjectSpeedChangeSyscallArgs *args);
 s32 NopDemoSyscall33(s32 *args);
-s32 StartDemoObjectScaleChangeSyscall(s32 *args);
-s32 StartDemoObjectAlphaChangeSyscall(s32 *args);
-s32 SetDemoObjectSortKeySyscall(s32 *args);
-s32 SetDemoObjectSolidColorSyscall(s32 *args);
+s32 StartDemoObjectScaleChangeSyscall(struct StartDemoObjectScaleChangeSyscallArgs *args);
+s32 StartDemoObjectAlphaChangeSyscall(struct ObjectAlphaSyscallArgs *args);
+s32 SetDemoObjectSortKeySyscall(struct SetDemoObjectSortKeySyscallArgs *args);
+s32 SetDemoObjectSolidColorSyscall(struct SetDemoObjectSolidColorSyscallArgs *args);
 s32 ClearDemoObjectSolidColorSyscall(s32 *args);
-s32 SetDemoObjectAnimSpeedSyscall(s32 *args);
+s32 SetDemoObjectAnimSpeedSyscall(struct SetDemoObjectAnimSpeedSyscallArgs *args);
 s32 SetDemoObjectFacingModeSyscall(struct SetDemoObjectFacingModeSyscallArgs *args);
 void GetFreeDemoObjectIndexSyscall(void);
-s32 StartDemoObjectRotationSyscall(s32 *args);
-s32 SpawnDemoRisingGroupSyscall(s32 *args);
-s32 SpawnDemoTextureObjectSyscall(s32 *args);
-s32 MoveDemoObjectInCircleSyscall(s32 *args);
-s32 StartDemoLineScaleChangeSyscall(s32 *args);
-s32 StartDemoLineAlphaChangeSyscall(s32 *args);
+s32 StartDemoObjectRotationSyscall(struct StartDemoObjectRotationSyscallArgs *args);
+s32 SpawnDemoRisingGroupSyscall(struct SpawnDemoRisingGroupSyscallArgs *args);
+s32 SpawnDemoTextureObjectSyscall(struct SpawnDemoTextureObjectSyscallArgs *args);
+s32 MoveDemoObjectInCircleSyscall(struct ObjectCircleMoveSyscallArgs *args);
+s32 StartDemoLineScaleChangeSyscall(struct StartDemoLineScaleChangeSyscallArgs *args);
+s32 StartDemoLineAlphaChangeSyscall(struct StartDemoLineAlphaChangeSyscallArgs *args);
 s32 GetDemoCameraXSyscall(s32 *args);
 s32 GetDemoCameraYSyscall(s32 *args);
-s32 StartDemoWaveSpeedChangeSyscall(s32 *args);
-s32 StartDemoEffectAngleChangeSyscall(s32 *args);
+s32 StartDemoWaveSpeedChangeSyscall(struct ValueChangeSyscallArgs *args);
+s32 StartDemoEffectAngleChangeSyscall(struct ValueChangeSyscallArgs *args);
 s32 LoadDemoSeqGroupSyscall(s32 *args);
-s32 StartDemoSeqSyscall(s32 *args);
+s32 StartDemoSeqSyscall(struct SeqFadeSyscallArgs *args);
 s32 StopDemoSeqSyscall(s32 *args);
 void IsDemoSeqPlayingSyscall(s32 *args);
 s32 SetDemoSeqTempoRatioSyscall(s32 *args);
 s32 SetDemoSeqVolumeSyscall(s32 *args);
 s32 LoadDemoSoundGroupSyscall(s32 *args);
 s32 StartDemoSeqArcSyscall(s32 *args);
-s32 StartDemoSeqArcWithVolumeSyscall(s32 *args);
-s32 StopDemoSeqArcSyscall(s32 *args);
+s32 StartDemoSeqArcWithVolumeSyscall(struct SeqArcVolumeSyscallArgs *args);
+s32 StopDemoSeqArcSyscall(struct SeqArcFadeSyscallArgs *args);
 s32 StartDemoStreamSyscall(s32 *args);
 s32 StopDemoStreamSyscall(s32 *args);
-s32 MoveDemoObjectInArcSyscall(s32 *args);
-s32 SetDemoObjectPositionSyscall(s32 *args);
+s32 MoveDemoObjectInArcSyscall(struct ObjectArcMoveSyscallArgs *args);
+s32 SetDemoObjectPositionSyscall(struct ObjectPositionSyscallArgs *args);
 s32 GetDemoObjectXSyscall(s32 *args);
 s32 GetDemoObjectYSyscall(s32 *args);
 s32 SetDemoObjectAnimSyscall(struct ObjectAnimSyscallArgs *args);

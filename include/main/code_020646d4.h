@@ -71,29 +71,6 @@ struct PlaceTutorialActorObjectSyscallArgs {
     /* 10 */ s32 mSortKey;
 };
 
-struct TimedObjectMoveSyscallArgs {
-    /* 0 */ s32 mObjectId;
-    /* 4 */ s32 mX;
-    /* 8 */ s32 mY;
-    /* c */ s32 mFrames;
-};
-
-struct ObjectArcMoveSyscallArgs {
-    /* 00 */ s32 mObjectId;
-    /* 04 */ s32 mX;
-    /* 08 */ s32 mY;
-    /* 0c */ s32 mArcHeight;
-    /* 10 */ s32 mFrames;
-};
-
-struct MoveTutorialObjectInCircleSyscallArgs {
-    /* 00 */ s32 mObjectId;
-    /* 04 */ s32 mRadius;
-    /* 08 */ s32 mStartDegrees;
-    /* 0c */ s32 mGoalDegrees;
-    /* 10 */ s32 mFrames;
-};
-
 struct PlaceTutorialCellObjectSyscallArgs {
     /* 00 */ s32 mObjectId;
     /* 04 */ s32 mFileId;
@@ -128,7 +105,7 @@ s32 MoveTutorialObjectInArcSyscall(struct ObjectArcMoveSyscallArgs *args);
 s32 StopTutorialObjectMoveSyscall(s32 *args);
 s32 IsTutorialObjectMovingSyscall(s32 *args);
 s32 SetTutorialObjectFacingAngleSyscall(struct ObjectAngleSyscallArgs *args);
-s32 MoveTutorialObjectInCircleSyscall(struct MoveTutorialObjectInCircleSyscallArgs *args);
+s32 MoveTutorialObjectInCircleSyscall(struct ObjectCircleMoveSyscallArgs *args);
 s32 PlaceTutorialCellObjectSyscall(struct PlaceTutorialCellObjectSyscallArgs *args);
 s32 ShowTutorialCellObjectSyscall(s32 *args);
 s32 HideTutorialCellObjectSyscall(s32 *args);
@@ -171,13 +148,6 @@ void NopRandom(void);
 BOOL UnpackScriptNameWord(struct ScriptNameText *text, u32 value);
 void InitScriptTables(void);
 struct ScriptFunction *FindFunctionEntry(struct ScriptBlock *block, struct ScriptNameWords *name);
-
-struct MoveTutorialTouchInArcSyscallArgs {
-    /* 0 */ s32 mX;
-    /* 4 */ s32 mY;
-    /* 8 */ s32 mArcHeight;
-    /* c */ s32 mFrames;
-};
 
 struct MoveTutorialTouchInCircleSyscallArgs {
     /* 0 */ s32 mRadius;
@@ -332,7 +302,6 @@ struct ReportedPrintArgs {
 };
 
 /* a script system call, given its argument words and their count; a page is an array of them */
-typedef s32 (*ScriptSyscallFunc)(s32 *args, s32 argCount);
 
 extern ScriptSyscallFunc *gSyscallPages[];
 
@@ -344,8 +313,6 @@ struct Unk01ff8050B *ReportError(const char *format, ...);
 struct Unk01ff8050B;
 
 struct Unk01ff8050B *ReportError(const char *format, ...);
-
-typedef s32 (*ScriptSyscallFunc)(s32 *args, s32 argCount);
 
 // one script instruction word; mOperand is its upper halfword
 union ScriptInstruction {

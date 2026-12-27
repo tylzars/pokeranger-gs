@@ -146,6 +146,19 @@ struct StartWaterEnemySwaySyscallArgs {
     /* 8 */ s32 mRadius;
 };
 
+struct SetWaterStartAndSpeedYSyscallArgs {
+    /* 0 */ s32 mStartY;
+    /* 4 */ s32 mUnused;
+    /* 8 */ s32 mSpeedY;
+};
+
+struct SpawnWaterEnemySyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mDataFileId;
+    /* 8 */ s32 mSize;
+    /* c */ s32 mOffsetY;
+};
+
 class CWaterEnemyObject *FindWaterEnemyObject(s32 enemyId);
 s32 StartWaterFadeInSyscall(struct ScreenFadeSyscallArgs *args);
 s32 StartWaterFadeOutSyscall(struct ScreenFadeSyscallArgs *args);
@@ -156,7 +169,7 @@ s32 SetWaterEventFunctionSyscall(s32 *args);
 s32 SetWaterToFieldIndexSyscall(s32 *args);
 s32 RunWaterScriptFunctionSyscall(s32 *args);
 s32 StartWaterScriptFunctionSyscall(s32 *args);
-s32 SetWaterStartAndSpeedYSyscall(s32 *args);
+s32 SetWaterStartAndSpeedYSyscall(struct SetWaterStartAndSpeedYSyscallArgs *args);
 s32 LoadWaterActorDataSyscall(s32 *args);
 s32 SetWaterPlayerSpeedYSyscall(s32 *args);
 s32 StartWaterBannerSyscall(s32 *args);
@@ -172,7 +185,7 @@ s32 StartWaterEnemySwaySyscall(struct StartWaterEnemySwaySyscallArgs *args);
 s32 StopWaterEnemySyscall(s32 *args);
 s32 IsWaterEnemyBusySyscall(s32 *args);
 s32 SetWaterEnemySpeedSyscall(struct EnemySpeedSyscallArgs *args);
-s32 SpawnWaterEnemySyscall(s32 *args);
+s32 SpawnWaterEnemySyscall(struct SpawnWaterEnemySyscallArgs *args);
 s32 GetUpdatingWaterEnemyIdSyscall(void);
 s32 StartWaterEnemyScriptFunctionSyscall(struct WaterEnemyScriptSyscallArgs *args);
 s32 ResumeWaterEnemyScriptSyscall(s32 *args);

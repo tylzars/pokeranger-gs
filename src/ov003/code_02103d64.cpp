@@ -240,9 +240,10 @@ s32 FireSkyEnemyShotSyscall(FireSkyEnemyShotSyscallArgs *args) {
     return 0;
 }
 
-s32 SetSkyShotParamsSyscall(s32 *args) {
-    gCurrentSkyContext->mShotObjectManage->SetShotParams(args[0], args[1], args[2], (u32) args[3] >> 1 << 0xc, args[4],
-                                                         args[5], args[6]);
+s32 SetSkyShotParamsSyscall(SetSkyShotParamsSyscallArgs *args) {
+    gCurrentSkyContext->mShotObjectManage->SetShotParams(args->mShotKind, args->mActorDataId, args->mExtraDataId,
+                                                         (u32) args->mHitRadius >> 1 << 0xc, args->mSpeed,
+                                                         args->mSpeedChangePerCall, args->mDamage);
     return 0;
 }
 
@@ -400,13 +401,13 @@ s32 MoveSkyPlayerByFramesSyscall(TimedPositionSyscallArgs *args) {
     return 0;
 }
 
-s32 MoveSkyPlayerWithDepthSyscall(s32 *args) {
+s32 MoveSkyPlayerWithDepthSyscall(MoveSkyPlayerWithDepthSyscallArgs *args) {
     struct UnkS32x3 goal;
 
-    goal.mUnk_00 = args[0] << 0xc;
-    goal.mUnk_04 = args[1] << 0xc;
-    goal.mUnk_08 = (args[2] << 0xc) + 0xa646e;
-    gCurrentSkyContext->mPlayer.StartMoveWithDepth(&goal, args[3]);
+    goal.mUnk_00 = args->mX << 0xc;
+    goal.mUnk_04 = args->mY << 0xc;
+    goal.mUnk_08 = (args->mDepth << 0xc) + 0xa646e;
+    gCurrentSkyContext->mPlayer.StartMoveWithDepth(&goal, args->mFrames);
     return 0;
 }
 
@@ -415,11 +416,11 @@ static inline void func_ov003_0210464c_inline_k(Vec2 *a0, s32 a1, s32 a2) {
     a0->mY = a2;
 }
 
-s32 MoveSkyPlayerInArcSyscall(s32 *args) {
+s32 MoveSkyPlayerInArcSyscall(MoveTutorialTouchInArcSyscallArgs *args) {
     Vec2 goal;
 
-    func_ov003_0210464c_inline_k(&goal, args[0] << 0xc, args[1] << 0xc);
-    gCurrentSkyContext->mPlayer.StartArcMove(&goal, args[2] << 0xc, args[3]);
+    func_ov003_0210464c_inline_k(&goal, args->mX << 0xc, args->mY << 0xc);
+    gCurrentSkyContext->mPlayer.StartArcMove(&goal, args->mArcHeight << 0xc, args->mFrames);
     return 0;
 }
 
@@ -436,16 +437,16 @@ s32 StopSkyPlayerSyscall(void) {
     return 0;
 }
 
-s32 TurnSkyPlayerSyscall(s32 *args) {
+s32 TurnSkyPlayerSyscall(TurnSkyPlayerSyscallArgs *args) {
     s32 degrees;
 
-    degrees = args[0];
-    gCurrentSkyContext->mPlayer.Turn((degrees << 0x10) / 0x168, args[1]);
+    degrees = args->mDegrees;
+    gCurrentSkyContext->mPlayer.Turn((degrees << 0x10) / 0x168, args->mFrames);
     return 0;
 }
 
-s32 FlySkyPlayerForwardSyscall(s32 *args) {
-    gCurrentSkyContext->mPlayer.StartFlyForward(args[0] << 0xc, args[1] << 0xc);
+s32 FlySkyPlayerForwardSyscall(FlySkyPlayerForwardSyscallArgs *args) {
+    gCurrentSkyContext->mPlayer.StartFlyForward(args->mDistance << 0xc, args->mSpeed << 0xc);
     return 0;
 }
 
@@ -521,11 +522,11 @@ s32 SetSkyPlayerFadeInStartSyscall(Vec2 *args) {
     return 0;
 }
 
-s32 StartSkyPlayerRotationSyscall(s32 *args) {
+s32 StartSkyPlayerRotationSyscall(TurnSkyPlayerSyscallArgs *args) {
     s32 degrees;
 
-    degrees = args[0];
-    gCurrentSkyContext->mPlayer.StartRotation((degrees << 0x10) / 0x168, args[1]);
+    degrees = args->mDegrees;
+    gCurrentSkyContext->mPlayer.StartRotation((degrees << 0x10) / 0x168, args->mFrames);
     return 0;
 }
 
@@ -585,8 +586,8 @@ s32 SetSkyPlayerShadowSizeSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartSkyPlayerBobSyscall(s32 *args) {
-    gCurrentSkyContext->mPlayer.StartBob(args[0] << 0xc, args[1]);
+s32 StartSkyPlayerBobSyscall(StartSkyPlayerBobSyscallArgs *args) {
+    gCurrentSkyContext->mPlayer.StartBob(args->mHeight << 0xc, args->mFrames);
     return 0;
 }
 

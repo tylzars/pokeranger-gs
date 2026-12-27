@@ -49,7 +49,7 @@ _Z28SetWaterEventFunctionSyscallPi kind:function(arm,size=0x1c) addr:0x020d13e8
 _Z27SetWaterToFieldIndexSyscallPi kind:function(arm,size=0x18) addr:0x020d1404
 _Z29RunWaterScriptFunctionSyscallPi kind:function(arm,size=0x1c) addr:0x020d141c
 _Z31StartWaterScriptFunctionSyscallPi kind:function(arm,size=0x1c) addr:0x020d1438
-_Z29SetWaterStartAndSpeedYSyscallPi kind:function(arm,size=0x24) addr:0x020d1454
+_Z29SetWaterStartAndSpeedYSyscallP33SetWaterStartAndSpeedYSyscallArgs kind:function(arm,size=0x24) addr:0x020d1454
 _Z25LoadWaterActorDataSyscallPi kind:function(arm,size=0x50) addr:0x020d1478
 _Z27SetWaterPlayerSpeedYSyscallPi kind:function(arm,size=0x18) addr:0x020d14c8
 _Z23StartWaterBannerSyscallPi kind:function(arm,size=0x1c) addr:0x020d14e0
@@ -74,7 +74,7 @@ _Z21GetWaterEnemyXSyscallPi kind:function(arm,size=0x48) addr:0x020d184c
 _Z21GetWaterEnemyYSyscallPi kind:function(arm,size=0x48) addr:0x020d1894
 _Z24SetWaterEnemyAnimSyscallP20EnemyAnimSyscallArgs kind:function(arm,size=0x34) addr:0x020d18dc
 _Z33IsWaterEnemyAnimUnfinishedSyscallPi kind:function(arm,size=0x3c) addr:0x020d1910
-_Z22SpawnWaterEnemySyscallPi kind:function(arm,size=0x54) addr:0x020d194c
+_Z22SpawnWaterEnemySyscallP26SpawnWaterEnemySyscallArgs kind:function(arm,size=0x54) addr:0x020d194c
 _Z30GetUpdatingWaterEnemyIdSyscallv kind:function(arm,size=0x14) addr:0x020d19a0
 _Z36StartWaterEnemyScriptFunctionSyscallP27WaterEnemyScriptSyscallArgs kind:function(arm,size=0x5c) addr:0x020d19b4
 _Z29ResumeWaterEnemyScriptSyscallPi kind:function(arm,size=0x24) addr:0x020d1a10
@@ -102,7 +102,7 @@ _Z24IsWaterShotActiveSyscallPi kind:function(arm,size=0x28) addr:0x020d1e60
 _Z21StopWaterLaserSyscallPi kind:function(arm,size=0x30) addr:0x020d1e88
 _Z18LoadWaterBgSyscallP17BgFileSyscallArgs kind:function(arm,size=0x28) addr:0x020d1eb8
 _Z28SetWaterBgScrollSpeedSyscallP18BgSpeedSyscallArgs kind:function(arm,size=0x24) addr:0x020d1ee0
-_Z29SetWaterPlayerPositionSyscallPi kind:function(arm,size=0x34) addr:0x020d1f04
+_Z29SetWaterPlayerPositionSyscallP16PointSyscallArgs kind:function(arm,size=0x34) addr:0x020d1f04
 _Z30MoveWaterPlayerByFramesSyscallP24TimedPositionSyscallArgs kind:function(arm,size=0x70) addr:0x020d1f38
 _Z22GetWaterPlayerXSyscallv kind:function(arm,size=0x24) addr:0x020d1fa8
 _Z22GetWaterPlayerYSyscallv kind:function(arm,size=0x24) addr:0x020d1fcc
@@ -124,15 +124,15 @@ _Z26StopWaterPlayerBlurSyscalli kind:function(arm,size=0x3c) addr:0x020d21c8
 _Z31IsWaterPlayerKnockedBackSyscallv kind:function(arm,size=0x1c) addr:0x020d2204
 _Z23SetWaterEnvSpeedSyscallPi kind:function(arm,size=0x20) addr:0x020d2220
 _Z24LoadWaterSeqGroupSyscallPi kind:function(arm,size=0x1c) addr:0x020d2240
-_Z20StartWaterSeqSyscallPi kind:function(arm,size=0x1c) addr:0x020d225c
+_Z20StartWaterSeqSyscallP18SeqFadeSyscallArgs kind:function(arm,size=0x1c) addr:0x020d225c
 _Z19StopWaterSeqSyscallPi kind:function(arm,size=0x1c) addr:0x020d2278
 _Z24IsWaterSeqPlayingSyscallPi kind:function(arm,size=0x18) addr:0x020d2294
 _Z28SetWaterSeqTempoRatioSyscallPi kind:function(arm,size=0x1c) addr:0x020d22ac
 _Z24SetWaterSeqVolumeSyscallPi kind:function(arm,size=0x1c) addr:0x020d22c8
 _Z26LoadWaterSoundGroupSyscallPi kind:function(arm,size=0x1c) addr:0x020d22e4
 _Z23StartWaterSeqArcSyscallPi kind:function(arm,size=0x1c) addr:0x020d2300
-_Z33StartWaterSeqArcWithVolumeSyscallPi kind:function(arm,size=0x1c) addr:0x020d231c
-_Z22StopWaterSeqArcSyscallPi kind:function(arm,size=0x1c) addr:0x020d2338
+_Z33StartWaterSeqArcWithVolumeSyscallP23SeqArcVolumeSyscallArgs kind:function(arm,size=0x1c) addr:0x020d231c
+_Z22StopWaterSeqArcSyscallP21SeqArcFadeSyscallArgs kind:function(arm,size=0x1c) addr:0x020d2338
 _Z23StartWaterStreamSyscallPi kind:function(arm,size=0x20) addr:0x020d2354
 _Z22StopWaterStreamSyscallPi kind:function(arm,size=0x1c) addr:0x020d2374
 _ZN17CWaterNormalStateC1Ev kind:function(arm,size=0x28) addr:0x020d2390
@@ -331,16 +331,16 @@ __sinit_code_020d789c.cpp kind:function(arm,size=0x5c) addr:0x020d8af0 local
 .p__sinit_code_020d4068.cpp kind:data(word) addr:0x020d8b64 local
 .p__sinit_code_020d789c.cpp kind:data(word) addr:0x020d8b68 local
 _ZTI11CWaterScene kind:data(any) addr:0x020d8b80 weak
-__FUNCTION__$5781 kind:data(byte[13]) addr:0x020d8b8c local
+__FUNCTION__$5779 kind:data(byte[13]) addr:0x020d8b8c local
 _ZTS11CWaterScene kind:data(byte[14]) addr:0x020d8b9c weak
-__FUNCTION__$5789 kind:data(any) addr:0x020d8bac local
+__FUNCTION__$5787 kind:data(any) addr:0x020d8bac local
 _ZTV11CWaterScene kind:data(any) addr:0x020d8bbc
-@5904 kind:data(byte[15]) addr:0x020d8bfc local
+@5902 kind:data(byte[15]) addr:0x020d8bfc local
 _ZTI13CWaterContext kind:data(any) addr:0x020d8c0c weak
 _ZTV13CWaterContext kind:data(any) addr:0x020d8c14
 _ZTS13CWaterContext kind:data(any) addr:0x020d8c24 weak
-@5871 kind:data(byte[6]) addr:0x020d8c34 local
-@5876 kind:data(byte[9]) addr:0x020d8c3c local
+@5869 kind:data(byte[6]) addr:0x020d8c34 local
+@5874 kind:data(byte[9]) addr:0x020d8c3c local
 _ZTI17CWaterColorFilter kind:data(any) addr:0x020d8c48 weak
 _ZTS17CWaterColorFilter kind:data(any) addr:0x020d8c54 weak
 _ZTV17CWaterColorFilter kind:data(any) addr:0x020d8c68
@@ -350,7 +350,7 @@ _ZTI17CWaterNormalState kind:data(any) addr:0x020d8e0c weak
 _ZTS11CWaterState kind:data(byte[14]) addr:0x020d8e18 weak
 _ZTS17CWaterNormalState kind:data(any) addr:0x020d8e28 weak
 _ZTV17CWaterNormalState kind:data(any) addr:0x020d8e3c
-@8174 kind:data(byte[5]) addr:0x020d8e58 local
+@8170 kind:data(byte[5]) addr:0x020d8e58 local
 _ZTI16CWaterEventState kind:data(any) addr:0x020d8e60 weak
 _ZTS16CWaterEventState kind:data(byte[19]) addr:0x020d8e6c weak
 _ZTV16CWaterEventState kind:data(any) addr:0x020d8e80
@@ -401,18 +401,18 @@ _ZTI14CWaterObjTitle kind:data(any) addr:0x020d93c4 weak
 _ZTS14CWaterObjTitle kind:data(byte[17]) addr:0x020d93d0 weak
 _ZTV14CWaterObjTitle kind:data(byte[96]) addr:0x020d93e4
 gCurrentWaterContext kind:bss addr:0x020d9460
-@5649 kind:bss addr:0x020d9464 local
+@5647 kind:bss addr:0x020d9464 local
 gWaterContextObject kind:bss(size=0x1b24) addr:0x020d9470
 gWaterNormalState kind:bss(size=0x38) addr:0x020daf94
 gWaterEventState kind:bss addr:0x020dafcc
-@7616 kind:bss(size=0xc) addr:0x020dafd0 local
-@7576 kind:bss addr:0x020dafdc local
+@7612 kind:bss(size=0xc) addr:0x020dafd0 local
+@7572 kind:bss addr:0x020dafdc local
 gWaterInfoState kind:bss(size=0x27c) addr:0x020dafe8
-@7621 kind:bss addr:0x020db264 local
+@7617 kind:bss addr:0x020db264 local
 gWaterGameOverState kind:bss(size=0x58) addr:0x020db270
-@7857 kind:bss addr:0x020db2c8 local
+@7853 kind:bss addr:0x020db2c8 local
 gWaterEnemyObjectManage kind:bss(size=0x18) addr:0x020db2d4
-@4118 kind:bss addr:0x020db2ec local
+@4116 kind:bss addr:0x020db2ec local
 gWaterShotObjectManage kind:bss(size=0x17c) addr:0x020db2f8
-@7603 kind:bss addr:0x020db474 local
+@7599 kind:bss addr:0x020db474 local
 gWaterEnvEffectManage kind:bss(size=0x1c) addr:0x020db480

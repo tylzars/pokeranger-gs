@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-
-typedef s32 (*ScriptSyscallFunc)(s32 *args, s32 argCount);
+#include "script_args.h"
 
 extern ScriptSyscallFunc gSyscallPage0[80];

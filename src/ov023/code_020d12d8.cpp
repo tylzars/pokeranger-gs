@@ -84,8 +84,8 @@ s32 StartWaterScriptFunctionSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetWaterStartAndSpeedYSyscall(s32 *args) {
-    gWaterContextObject.SetStartAndSpeedY(args[0] << 0xc, args[1] << 0xc, args[2]);
+s32 SetWaterStartAndSpeedYSyscall(SetWaterStartAndSpeedYSyscallArgs *args) {
+    gWaterContextObject.SetStartAndSpeedY(args->mStartY << 0xc, args->mUnused << 0xc, args->mSpeedY);
     return 0;
 }
 
@@ -373,16 +373,16 @@ BOOL IsWaterEnemyAnimUnfinishedSyscall(s32 *args) {
     return FALSE;
 }
 
-s32 SpawnWaterEnemySyscall(s32 *args) {
+s32 SpawnWaterEnemySyscall(SpawnWaterEnemySyscallArgs *args) {
     s32 size;
     s32 radius;
     s32 offsetY;
     CWaterActor *enemy;
 
-    size = args[2];
+    size = args->mSize;
     radius = size / 2 << 0xc;
-    offsetY = args[3] << 0xc;
-    enemy = gWaterContextObject.mEnemyObjectManage->SpawnEnemy(args[0], args[1]);
+    offsetY = args->mOffsetY << 0xc;
+    enemy = gWaterContextObject.mEnemyObjectManage->SpawnEnemy(args->mEnemyId, args->mDataFileId);
     if (enemy != NULL) {
         enemy->mHitCircle.mUnk_08 = radius;
         enemy->mHitOffsetX = 0;

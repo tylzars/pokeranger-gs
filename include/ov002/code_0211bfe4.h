@@ -144,12 +144,28 @@ struct SpawnAngledEffectSyscallArgs {
     /* c */ s32 mAngle;
 };
 
+struct SpawnEffectBetweenSyscallArgs {
+    /* 00 */ s32 mEffectId;
+    /* 04 */ s32 mStartX;
+    /* 08 */ s32 mStartY;
+    /* 0c */ s32 mEndX;
+    /* 10 */ s32 mEndY;
+    /* 14 */ s32 mDuration;
+};
+
+struct SetEffectSpawnPointsSyscallArgs {
+    /* 0 */ s32 mStartX;
+    /* 4 */ s32 mStartY;
+    /* 8 */ s32 mEndX;
+    /* c */ s32 mEndY;
+};
+
 /* script system calls */
 s32 IsPartyAbsorbedSyscall(void);
 s32 SpawnEffectGroupSyscall(struct SpawnEffectGroupSyscallArgs *args);
-s32 SpawnEffectBetweenSyscall(s32 *args);
+s32 SpawnEffectBetweenSyscall(struct SpawnEffectBetweenSyscallArgs *args);
 s32 SpawnEffectFromActorSyscall(struct SpawnEffectFromActorSyscallArgs *args);
-s32 SetEffectSpawnPointsSyscall(s32 *args);
+s32 SetEffectSpawnPointsSyscall(struct SetEffectSpawnPointsSyscallArgs *args);
 s32 SetSpawnPointsFromEventActorSyscall(struct SetSpawnPointsFromEventActorSyscallArgs *args);
 s32 AddActorEmitterSyscall(struct AddActorEmitterSyscallArgs *args);
 s32 RemoveActorEmitterSyscall(s32 *args);

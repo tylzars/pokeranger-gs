@@ -94,6 +94,12 @@ struct StartSkyEnvOffsetYMoveSyscallArgs {
     /* 4 */ s32 mFrames;
 };
 
+struct SetSkyCameraAnglesSyscallArgs {
+    /* 0 */ s32 mPitch;
+    /* 4 */ s32 mYaw;
+    /* 8 */ s32 mRoll;
+};
+
 s32 RunSkyScriptFunctionSyscall(s32 *args);
 s32 StartSkyScriptFunctionSyscall(s32 *args);
 s32 AddScaledSinSyscall(struct ScaledAngleSyscallArgs *args);
@@ -112,7 +118,7 @@ s32 SetSkyEnvOffsetYSyscall(s32 *args);
 s32 EnableSkyEnvSecondSpawnSyscall(void);
 s32 AddSkyEncounterEffectSyscall(struct AddSkyEncounterEffectSyscallArgs *args);
 s32 SetSkyCaptureGroupSpawnLimitSyscall(struct SetSkyCaptureGroupSpawnLimitSyscallArgs *args);
-s32 SetSkyCameraAnglesSyscall(s32 *args);
+s32 SetSkyCameraAnglesSyscall(struct SetSkyCameraAnglesSyscallArgs *args);
 s32 AddSkyEncounterEffectAtOrderSyscall(struct AddSkyEncounterEffectAtOrderSyscallArgs *args);
 s32 StartBannerSyscallTwin(s32 *args);
 void GetBannerStateSyscallTwin(void);

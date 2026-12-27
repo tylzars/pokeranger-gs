@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "script_args.h"
 
 class CPlayerGauge;
 
@@ -25,7 +26,7 @@ s32 NopBackupSyscall21(void);
 void UpdateChoiceSyscall(void);
 void GetChoiceSyscall(void);
 s32 LoadSeqGroupSyscall(s32 *args);
-s32 StartSeqSyscall(s32 *args);
+s32 StartSeqSyscall(struct SeqFadeSyscallArgs *args);
 s32 StopSeqSyscall(s32 *args);
 s32 StubStartSaveSyscall(void);
 BOOL StubUpdateBackupSyscall(void);

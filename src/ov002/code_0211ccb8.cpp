@@ -222,15 +222,15 @@ s32 RequestReturnPointJumpSyscall(void) {
     return 0;
 }
 
-s32 SetRide0JumpPointSyscall(s32 *args) {
+s32 SetRide0JumpPointSyscall(JumpPointSyscallArgs *args) {
     s32 direction;
     s32 x;
     s32 y;
     CFieldContext *context;
 
-    direction = args[0];
-    x = args[1];
-    y = args[2];
+    direction = args->mDirection;
+    x = args->mX;
+    y = args->mY;
     context = gFieldContext;
     if (context != NULL) {
         context->SetRide0JumpPoint(direction, x, y, 0);
@@ -238,15 +238,15 @@ s32 SetRide0JumpPointSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetRide0JumpPointNoButtonSyscall(s32 *args) {
+s32 SetRide0JumpPointNoButtonSyscall(JumpPointSyscallArgs *args) {
     s32 direction;
     s32 x;
     s32 y;
     CFieldContext *context;
 
-    direction = args[0];
-    x = args[1];
-    y = args[2];
+    direction = args->mDirection;
+    x = args->mX;
+    y = args->mY;
     context = gFieldContext;
     if (context != NULL) {
         context->SetRide0JumpPoint(direction, x, y, 1);
@@ -264,13 +264,13 @@ s32 ClearRide0JumpPointsSyscall(void) {
     return 0;
 }
 
-s32 SetReturnPointSyscall(s32 *args) {
+s32 SetReturnPointSyscall(PointSyscallArgs *args) {
     s32 x;
     s32 y;
     CFieldContext *context;
 
-    x = args[0];
-    y = args[1];
+    x = args->mX;
+    y = args->mY;
     context = gFieldContext;
     if (context != NULL) {
         context->SetReturnPoint(x, y);
@@ -288,15 +288,15 @@ s32 ClearReturnPointSyscall(void) {
     return 0;
 }
 
-s32 SetRide2JumpPointSyscall(s32 *args) {
+s32 SetRide2JumpPointSyscall(JumpPointSyscallArgs *args) {
     s32 direction;
     s32 x;
     s32 y;
     CFieldContext *context;
 
-    direction = args[0];
-    x = args[1];
-    y = args[2];
+    direction = args->mDirection;
+    x = args->mX;
+    y = args->mY;
     context = gFieldContext;
     if (context != NULL) {
         context->SetRide2JumpPoint(direction, x, y, 0);
@@ -304,15 +304,15 @@ s32 SetRide2JumpPointSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetRide2JumpPointNoButtonSyscall(s32 *args) {
+s32 SetRide2JumpPointNoButtonSyscall(JumpPointSyscallArgs *args) {
     s32 direction;
     s32 x;
     s32 y;
     CFieldContext *context;
 
-    direction = args[0];
-    x = args[1];
-    y = args[2];
+    direction = args->mDirection;
+    x = args->mX;
+    y = args->mY;
     context = gFieldContext;
     if (context != NULL) {
         context->SetRide2JumpPoint(direction, x, y, 1);

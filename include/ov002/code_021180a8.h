@@ -21,6 +21,11 @@ struct MoveEventActorSyscallArgs {
     /* c */ s32 mFrames;
 };
 
+struct StreamPanSyscallArgs {
+    /* 0 */ s32 mStreamNo;
+    /* 4 */ s32 mPan;
+};
+
 CActor *GetEventActor(u32 index);
 CFieldActor *FindFieldActor(u32 objectId, s32 includesParty);
 s32 RequestEventActorSyscall(struct RequestEventActorSyscallArgs *args);
@@ -37,21 +42,21 @@ s32 StartMapSeqSyscall(s32 *args);
 s32 StoreSeqSyscall(void);
 s32 ClearStoredSeqSyscall(void);
 s32 LoadSeqGroupTwinSyscall(s32 *args);
-s32 StartSeqTwinSyscall(s32 *args);
+s32 StartSeqTwinSyscall(struct SeqFadeSyscallArgs *args);
 s32 StopSeqTwinSyscall(s32 *args);
 void IsSeqPlayingSyscall(s32 *args);
 s32 SetSeqTempoRatioSyscall(s32 *args);
 s32 SetSeqVolumeSyscall(s32 *args);
 s32 LoadSoundGroupSyscall(s32 *args);
 s32 StartSeqArcSyscall(s32 *args);
-s32 StartSeqArcWithVolumeSyscall(s32 *args);
-s32 StopSeqArcSyscall(s32 *args);
-s32 StartStreamTwinSyscall(s32 *args);
-s32 StartStreamSyscall(s32 *args);
+s32 StartSeqArcWithVolumeSyscall(struct SeqArcVolumeSyscallArgs *args);
+s32 StopSeqArcSyscall(struct SeqArcFadeSyscallArgs *args);
+s32 StartStreamTwinSyscall(struct StreamPanSyscallArgs *args);
+s32 StartStreamSyscall(struct StreamPanSyscallArgs *args);
 s32 StopStreamSyscall(s32 *args);
 s32 func_ov002_02118b50(s32 *args);
 s32 StartSeqArcTwinSyscall(s32 *args);
-s32 StopSeqArcTwinSyscall(s32 *args);
+s32 StopSeqArcTwinSyscall(struct SeqArcFadeSyscallArgs *args);
 s32 SaveSeqSyscall(void);
 s32 NopFieldSyscall36(void);
 s32 NopFieldSyscall37(void);

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "script_args.h"
 
 struct CBGText;
 struct DemoMenu;
@@ -14,6 +15,6 @@ struct DemoMenuLine {
     /* 06 */ s16 mColor;
 };
 
-extern s32 (*gDemoSyscalls[66])(s32 *);
+extern ScriptSyscallFunc gDemoSyscalls[66];
 
 s32 PrintDemoMenuLines(DemoMenu *menu, CBGText *text, const DemoMenuLine *lines, s32 lineCount, s32 charOffset);

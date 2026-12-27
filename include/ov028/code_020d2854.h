@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "script_args.h"
 #include "main/code_02013730.h"
 #include "main/code_02012314.h"
 #include "main/code_02012fcc.h"
@@ -43,19 +44,33 @@ public:
 
 BOOL PlaySoundIfInputPressed(CDemoContext *context, s32 keyMask);
 
+struct StartDemoColorFilterFadeSyscallArgs {
+    /* 0 */ s32 mColor;
+    /* 4 */ s32 mStartAlpha;
+    /* 8 */ s32 mGoalAlpha;
+    /* c */ s32 mFrames;
+};
+
+struct MoveDemoObjectByDistanceSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mFrames;
+    /* 8 */ s32 mDistance;
+    /* c */ s32 mAngle;
+};
+
 void AddColorFilterToRenderer(CDemoColorFilter *filter);
 void LoadCameraMatrices(struct DemoCamera *camera);
 class CDemoObject *FindDemoObject(s32 objectId);
-s32 StartDemoFadeInSyscall(s32 *args);
-s32 StartDemoFadeOutSyscall(s32 *args);
+s32 StartDemoFadeInSyscall(struct ScreenFadeSyscallArgs *args);
+s32 StartDemoFadeOutSyscall(struct ScreenFadeSyscallArgs *args);
 s32 IsDemoFadingSyscall(s32 *args);
-s32 StartDemoColorFilterFadeSyscall(s32 *args);
+s32 StartDemoColorFilterFadeSyscall(struct StartDemoColorFilterFadeSyscallArgs *args);
 BOOL IsDemoColorFilterFadingSyscall(s32 *args);
 s32 SetDemoToFieldSceneSyscall(s32 *args);
-s32 MoveDemoObjectByDistanceSyscall(s32 *args);
-s32 MoveDemoObjectByFramesSyscall(s32 *args);
+s32 MoveDemoObjectByDistanceSyscall(struct MoveDemoObjectByDistanceSyscallArgs *args);
+s32 MoveDemoObjectByFramesSyscall(struct TimedObjectMoveSyscallArgs *args);
 s32 GetDemoRandomSyscall(s32 *args);
 s32 SetDemoUnusedStringSyscall(s32 *args);
 s32 RunDemoScriptFunctionSyscall(s32 *args);
 s32 StartDemoScriptFunctionSyscall(s32 *args);
-s32 MoveDemoObjectBySpeedSyscall(s32 *args);
+s32 MoveDemoObjectBySpeedSyscall(struct SpeedObjectMoveSyscallArgs *args);

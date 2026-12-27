@@ -50,12 +50,12 @@
 #include "ov003/code_0210fc5c.h"
 #include "ov003/code_020e3874.h"
 
-s32 SetSkyPlayerMapPositionSyscall(s32 *args) {
+s32 SetSkyPlayerMapPositionSyscall(SetSkyPlayerMapPositionSyscallArgs *args) {
     struct Vec3 position;
 
-    position.x = (args[0] * 0x2200 / 0x100 - 0x1100) << 0xc;
+    position.x = (args->mX * 0x2200 / 0x100 - 0x1100) << 0xc;
     position.y = 0;
-    position.z = (args[1] * 0x1980 / 0xc0 - 0xcc0) << 0xc;
+    position.z = (args->mZ * 0x1980 / 0xc0 - 0xcc0) << 0xc;
     CSkyContext *context = gCurrentSkyContext;
     context->mPlayer.mMapPosition.x = position.x;
     context->mPlayer.mMapPosition.y = position.y;
@@ -190,18 +190,18 @@ s32 AddSkyCircleTriggerSyscall(SkyCircleTriggerSyscallArgs *args) {
     return 0;
 }
 
-s32 AddSkyMessageTriggerSyscall(s32 *args) {
-    gCurrentSkyContext->mAreaTriggers->AddMessage(args[0], args[1], args[2]);
+s32 AddSkyMessageTriggerSyscall(AddSkyMessageTriggerSyscallArgs *args) {
+    gCurrentSkyContext->mAreaTriggers->AddMessage(args->mIndex, args->mPlaceId, args->mFieldIndex);
     return 0;
 }
 
-s32 SetSkyBgOrMapFileIdSyscall(s32 *args) {
+s32 SetSkyBgOrMapFileIdSyscall(SetSkyBgOrMapFileIdSyscallArgs *args) {
     s32 fileId;
     CSkyContext *context;
 
-    fileId = args[1];
+    fileId = args->mFileId;
     context = gCurrentSkyContext;
-    if (args[0] == 0) {
+    if (args->mIsMap == 0) {
         context->mBackgroundFileId = fileId;
     } else {
         context->mMapFileId = fileId;
@@ -230,8 +230,8 @@ s32 HideSkySubPlaneSyscall(s32 *args) {
     return 0;
 }
 
-s32 ScrollSkyBackgroundSyscall(s32 *args) {
-    gCurrentSkyContext->mBackground.StartScroll(args[0], args[1]);
+s32 ScrollSkyBackgroundSyscall(ScrollSkyBackgroundSyscallArgs *args) {
+    gCurrentSkyContext->mBackground.StartScroll(args->mX, args->mFrames);
     return 0;
 }
 
@@ -240,8 +240,8 @@ s32 LoadSkySeqGroupSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartSkySeqSyscall(s32 *args) {
-    gSoundManager.StartSeq(args[0], args[1]);
+s32 StartSkySeqSyscall(SeqFadeSyscallArgs *args) {
+    gSoundManager.StartSeq(args->mSeqNo, args->mFadeFrames);
     return 0;
 }
 
@@ -274,13 +274,13 @@ s32 StartSkySeqArcSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartSkySeqArcWithVolumeSyscall(s32 *args) {
-    gSoundManager.StartSeqArcWithVolume(args[0], args[1]);
+s32 StartSkySeqArcWithVolumeSyscall(SeqArcVolumeSyscallArgs *args) {
+    gSoundManager.StartSeqArcWithVolume(args->mIndex, args->mVolume);
     return 0;
 }
 
-s32 StopSkySeqArcSyscall(s32 *args) {
-    gSoundManager.StopSeqArc(args[0], args[1]);
+s32 StopSkySeqArcSyscall(SeqArcFadeSyscallArgs *args) {
+    gSoundManager.StopSeqArc(args->mIndex, args->mFadeFrames);
     return 0;
 }
 

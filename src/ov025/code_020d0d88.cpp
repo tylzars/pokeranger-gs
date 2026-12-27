@@ -405,7 +405,7 @@ s32 LoadDoubleScreenSeqGroupSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartDoubleScreenSeqSyscall(StartDoubleScreenSeqSyscallArgs *args) {
+s32 StartDoubleScreenSeqSyscall(SeqFadeSyscallArgs *args) {
     gSoundManager.StartSeq(args->mSeqNo, args->mFadeFrames);
     return 0;
 }
@@ -439,12 +439,12 @@ s32 StartDoubleScreenSeqArcSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartDoubleScreenSeqArcVolumeSyscall(StartDoubleScreenSeqArcVolumeSyscallArgs *args) {
+s32 StartDoubleScreenSeqArcVolumeSyscall(SeqArcVolumeSyscallArgs *args) {
     gSoundManager.StartSeqArcWithVolume(args->mIndex, args->mVolume);
     return 0;
 }
 
-s32 StopDoubleScreenSeqArcSyscall(StopDoubleScreenSeqArcSyscallArgs *args) {
+s32 StopDoubleScreenSeqArcSyscall(SeqArcFadeSyscallArgs *args) {
     gSoundManager.StopSeqArc(args->mIndex, args->mFadeFrames);
     return 0;
 }
