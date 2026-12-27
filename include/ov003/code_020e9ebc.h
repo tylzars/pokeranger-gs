@@ -75,7 +75,7 @@ struct Unkov003_020ea56cV {
     /* 028 */ u8 mUnk_28;
     /* 029 */ u8 mUnk_29;
     /* 02a */ u8 pad_2a[0x2];
-    /* 02c */ s32 mUnk_2c;
+    /* 02c */ struct ScriptBlock *mUnk_2c;
     /* 030 */ ScriptRunner mUnk_30;
     /* 054 */ u8 mUnk_54[0x80];
     /* 0d4 */ s32 mUnk_d4;
