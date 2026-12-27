@@ -44,25 +44,25 @@
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"
 
-const s32 data_ov003_021196f4[7][4] = {
-    {0, 0, 1, 10}, {0, 0, 0, 0},        {5242930, 150, 1, 15}, {20, 0, 1, 15},
-    {0, 0, 1, 10}, {327681, 15, 1, 15}, {1, 0, 0, 5},
+const Unkov003_020e9580D data_ov003_021196f4[7] = {
+    {{0, 0, 1}, 10}, {{0, 0, 0}, 0},        {{5242930, 150, 1}, 15}, {{20, 0, 1}, 15},
+    {{0, 0, 1}, 10}, {{327681, 15, 1}, 15}, {{1, 0, 0}, 5},
 };
 
-void *data_ov003_0211e658;
+const Unkov003_020e9580D *data_ov003_0211e658;
 
-void func_ov003_020e9210(void **a0) {
+void func_ov003_020e9210(const Unkov003_020e9580D **a0) {
     *a0 = 0;
 }
 
-void func_ov003_020e921c(void **a0) {
-    *a0 = (u8 *) data_ov003_021196f4;
+void func_ov003_020e921c(const Unkov003_020e9580D **a0) {
+    *a0 = data_ov003_021196f4;
 }
 
-s32 func_ov003_020e922c(s32 *a0, s32 a1) {
-    return *a0 + (a1 << 4);
+const Unkov003_020e9580D *func_ov003_020e922c(const Unkov003_020e9580D **a0, s32 a1) {
+    return *a0 + a1;
 }
 
 void CCapturePokeAssist::func_ov003_020e9238() {
-    mUnk_54 = (struct Unkov003_020e9580D *) func_ov003_020e922c((s32 *) &data_ov003_0211e658, func_v10());
+    mUnk_54 = func_ov003_020e922c(&data_ov003_0211e658, func_v10());
 }

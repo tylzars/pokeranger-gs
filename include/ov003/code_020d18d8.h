@@ -17,7 +17,7 @@ extern class CCapturePokemonSkillActorDataManage data_ov003_0211e4a4;
 extern class CCaptureBeforeEventActorDataManage data_ov003_0211e46c;
 extern class CCaptureUpper data_ov003_0211e524;
 /* points at the capture assist table */
-extern void *data_ov003_0211e658;
+extern const struct Unkov003_020e9580D *data_ov003_0211e658;
 extern s32 data_ov003_02122160;
 extern class CCapturePokemon *data_ov003_02122164;
 

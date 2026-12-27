@@ -605,9 +605,9 @@ _ZN17Unkov003_020e461c19func_ov003_020e9164EiP11Unk020031ac kind:function(arm,si
 _ZN17Unkov003_020e461c19func_ov003_020e91c0Ej kind:function(arm,size=0x28) addr:0x020e91c0
 _ZN20CCaptureDeltaPolygonD0Ev kind:function(arm,size=0x14) addr:0x020e91e8 weak
 _ZN17CCaptureDeltaLineD0Ev kind:function(arm,size=0x14) addr:0x020e91fc weak
-_Z19func_ov003_020e9210PPv kind:function(arm,size=0xc) addr:0x020e9210
-_Z19func_ov003_020e921cPPv kind:function(arm,size=0x10) addr:0x020e921c
-_Z19func_ov003_020e922cPii kind:function(arm,size=0xc) addr:0x020e922c
+_Z19func_ov003_020e9210PPK18Unkov003_020e9580D kind:function(arm,size=0xc) addr:0x020e9210
+_Z19func_ov003_020e921cPPK18Unkov003_020e9580D kind:function(arm,size=0x10) addr:0x020e921c
+_Z19func_ov003_020e922cPPK18Unkov003_020e9580Di kind:function(arm,size=0xc) addr:0x020e922c
 _ZN18CCapturePokeAssist19func_ov003_020e9238Ev kind:function(arm,size=0x2c) addr:0x020e9238
 _ZN18CCapturePokeAssist8func_v10Ev kind:function(arm,size=0x8) addr:0x020e9264 weak
 _ZN17Unkov003_020e92acC1Ev kind:function(arm,size=0x40) addr:0x020e926c

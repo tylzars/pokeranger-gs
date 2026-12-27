@@ -39,7 +39,7 @@ public:
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14[0x10];
-    /* 54 */ struct Unkov003_020e9580D *mUnk_54;
+    /* 54 */ const struct Unkov003_020e9580D *mUnk_54;
 };
 
 class CCapturePokeAssistMaelstrom : public CCapturePokeAssist {
@@ -116,9 +116,9 @@ struct Unkov003_020e99d0Z {
     /* 4000 */ s32 mUnk_4000;
 };
 
-extern const s32 data_ov003_021196f4[7][4];
+extern const struct Unkov003_020e9580D data_ov003_021196f4[7];
 
-void func_ov003_020e9210(void **a0);
-void func_ov003_020e921c(void **a0);
-s32 func_ov003_020e922c(s32 *a0, s32 a1);
+void func_ov003_020e9210(const struct Unkov003_020e9580D **a0);
+void func_ov003_020e921c(const struct Unkov003_020e9580D **a0);
+const struct Unkov003_020e9580D *func_ov003_020e922c(const struct Unkov003_020e9580D **a0, s32 a1);
 s32 func_ov003_020e9b44(s32 a0, s32 a1);

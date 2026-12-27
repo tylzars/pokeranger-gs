@@ -182,7 +182,7 @@ s32 Unkov003_020e92ac::func_ov003_020e9580(s32 a1) {
     func_ov003_020e9580_set(a1);
     mUnk_c54->func_v5();
     CCapturePlayer *o = mUnk_c68;
-    struct Unkov003_020e9580D *d = mUnk_c54->mUnk_54;
+    const struct Unkov003_020e9580D *d = mUnk_c54->mUnk_54;
     if (o->mUnk_159 == 1) {
         s32 n = mUnk_c54->mUnk_04;
         mUnk_c68->func_v7((u8) (s8) (o->func_v6() - n));
