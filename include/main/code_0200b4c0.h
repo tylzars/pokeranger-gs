@@ -28,7 +28,8 @@ struct TexVramManagerWork;
 
 class CTextureBase {
 public:
-    CTextureBase() : mFormat(0), mUnk_08(1), mVramKey(0), mData(0), mSize(0), mUnk_18(0), mUnk_1a(0), mOwnsVram(0) {}
+    CTextureBase()
+        : mFormat(0), mColor0Transparent(1), mVramKey(0), mData(0), mSize(0), mUnk_18(0), mUnk_1a(0), mOwnsVram(0) {}
     virtual ~CTextureBase() {}
     void SetCharData(NNSG2dCharacterData *charData, s32 a2);
     virtual void SetupVram(struct TexVramManagerWork *work, s32 useTransferTask, s32 vramKey, s32 unused) = 0;
@@ -41,7 +42,7 @@ public:
     }
 
     /* 04 */ s32 mFormat;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ s32 mColor0Transparent;
     /* 0c */ s32 mVramKey;
     /* 10 */ void *mData;
     /* 14 */ s32 mSize;

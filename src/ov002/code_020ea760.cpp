@@ -142,7 +142,7 @@ s32 CActorManage::FindObjectIdByPokemonId(s32 pokemonId, s32 skipCount) {
             pokemon = CFieldPartyManage::Next(&iterator);
             if (pokemonId == pokemon->mPokemonId) {
                 if (remaining <= 0) {
-                    objectId = pokemon->mUnk_08;
+                    objectId = pokemon->mObjectId;
                     break;
                 }
                 remaining--;

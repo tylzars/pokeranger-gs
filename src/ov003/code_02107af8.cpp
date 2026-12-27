@@ -70,7 +70,7 @@ static inline ActorAnim *GetGroupPokemon(SkyCaptureGroupTable *table, s32 groupI
     return &entries[pokemonIndex];
 }
 
-void CSkyCaptureAfterState::Enter(CStaffrollContext *context) {
+void CSkyCaptureAfterState::Enter(CSkyContext *context) {
     context->mControls.Reset();
     gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, FALSE);

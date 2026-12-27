@@ -46,8 +46,8 @@ void CCommuDataManager::Reset() {
     for (s32 i = 0; i < 0xb; i++) {
         gCommuData.mAreaPokemonGroups[i].mPacketCounter = -1;
     }
-    gCommuData.mUnk_08 = 0;
-    gCommuData.mUnk_09 = 0;
+    gCommuData.mUnused08 = 0;
+    gCommuData.mUnused09 = 0;
     ClearReceivedFlags();
     ClearGroupReceivedFlags();
     gCommuData.mRunsActScripts = FALSE;
@@ -179,7 +179,7 @@ void CCommuDataManager::UnpackPackets() {
                 }
                 SavePlayerPosition(i);
                 if (i == 0) {
-                    gCommuData.mUnk_08 = packet->mHeader.mUnk_02;
+                    gCommuData.mUnused08 = packet->mHeader.mUnused02;
                 }
                 gCommuData.mPlayerCommands[i].mCommand = packet->mHeader.mCommand;
                 gCommuData.mPlayerCommands[i].mArg = packet->mHeader.mCommandArg;
@@ -234,7 +234,7 @@ void CCommuDataManager::UnpackPackets() {
                         break;
                 }
                 if (i == 0) {
-                    gCommuData.mUnk_08 = packet->mHeader.mUnk_02;
+                    gCommuData.mUnused08 = packet->mHeader.mUnused02;
                 }
                 break;
             default:

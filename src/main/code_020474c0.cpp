@@ -211,7 +211,7 @@ void CCommuWirelessScene::BuildSendPacket() {
     MI_CpuFill8(packet, 0, sizeof(struct CommuPacket));
     struct CommuPlayerStatus *status = &gCommuData.mPlayerStatuses[aid];
     SetTop16Bits(&packet->mPlayerStatus.mFlags, GetTop16Bits(&status->mFlags));
-    packet->mHeader.mUnk_02 = gCommuData.mUnk_08;
+    packet->mHeader.mUnused02 = gCommuData.mUnused08;
     SetHighNibble(&packet->mHeader, 1);
     struct CommuPacketHeader *header = &gCommuData.mHeaders[aid];
     packet->mHeader.mPacketCounter = header->mPacketCounter;

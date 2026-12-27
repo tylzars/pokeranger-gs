@@ -166,7 +166,7 @@ void CFieldFollowTrail::AdvanceNextPoint(struct Vec2 *position, struct Vec2 *goa
 }
 
 Vec2 *CFieldFollowTrail::GetActorPosition(CFieldActor *actor) {
-    switch ((((u32) actor->mUnk_08 >> 0x1c) & 0xf)) {
+    switch ((((u32) actor->mObjectId >> 0x1c) & 0xf)) {
         case 1:
             return &actor->mMover.mPosition;
     }

@@ -53,7 +53,7 @@ CSkyEventFlightState gSkyEventFlightState;
 
 CSkyEventFlightState::CSkyEventFlightState() {}
 
-void CSkyEventFlightState::Enter(CStaffrollContext *context) {
+void CSkyEventFlightState::Enter(CSkyContext *context) {
     CSkyContext *skyContext = context;
     SoundManager *sound;
 

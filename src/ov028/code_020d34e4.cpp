@@ -563,7 +563,7 @@ void CDemoObjectManage::InitObjects() {
         object = (CDemoObject *) AddActor(NULL, TRUE);
         object->ResetParams();
         object->Disable();
-        object->mUnk_08 = i | DEMO_OBJECT_ID_FLAG;
+        object->mObjectId = i | DEMO_OBJECT_ID_FLAG;
         object->mTextureDraw.mPolygonId = 1;
         object->mDrawImp.mPolygonId = 1;
         object->mUsesFixedSortKey = TRUE;
@@ -577,7 +577,7 @@ void CDemoObjectManage::UpdateActors(s32 frames) {
         for (u32 i = 0; i < DEMO_OBJECT_SINGLE_COUNT; i++) {
             CActor *actor = (mActors)[i];
             if (actor && actor->mEnabled) {
-                mUpdatingObjectId = (u16) actor->mUnk_08;
+                mUpdatingObjectId = (u16) actor->mObjectId;
                 (mActors)[i]->Update(1);
             }
         }

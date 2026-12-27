@@ -691,7 +691,7 @@ void CActor::Reset() {
     CActor *actor = this;
 
     actor->mEnabled = 0;
-    actor->mUnk_08 = -1;
+    actor->mObjectId = -1;
     actor->mAnimId = 0;
     actor->mAnim = NULL;
     actor->mAnimSpeed = 0x1000;

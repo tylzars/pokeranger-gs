@@ -150,7 +150,7 @@ s32 CCommuScene::Update() {
     if (manager->IsSyncStalled() == 0) {
         gCommuDataManager->ResetOwnStatus();
         ownManager = gCommuDataManager;
-        gCommuData.mUnk_08 = 0;
+        gCommuData.mUnused08 = 0;
         header = &gCommuData.mHeaders[ownManager->GetAid()];
         header->mAidAndCaptureOngoing = (header->mAidAndCaptureOngoing & 0xf) | 0x10;
         mIsFrameSynced = TRUE;

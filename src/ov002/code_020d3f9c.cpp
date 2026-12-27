@@ -649,7 +649,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
             behaviorIndex = 2;
         }
         contactPokemon = mContactPokemon;
-        captureData->AddPokemon(contactPokemon->mPokemonId, contactPokemon->mUnk_08, behaviorIndex, 0);
+        captureData->AddPokemon(contactPokemon->mPokemonId, contactPokemon->mObjectId, behaviorIndex, 0);
         gSoundManager.LoadSeqGroup(0x55);
         gSoundManager.StartSeq(0x54, 0);
         SetScriptFunction("sToCapture", FALSE, 0);
@@ -1285,7 +1285,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                                                objectEntry->mSecondLinkId, objectEntry->mThirdLinkId,
                                                objectEntry->mFourthLinkId);
                 targetObject->mParam = objectParam;
-                targetObject->mUnk_08 = params->mFirstObjectId + i;
+                targetObject->mObjectId = params->mFirstObjectId + i;
                 targetObject->mTouchScriptNumber = objectEntry->mTouchScriptNumber;
                 if (params->mMapKind == 1) {
                     targetObject->mShadow.Disable();
@@ -1463,7 +1463,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                 wildPokemon->mHeightMotion.mBaseHeight = pokeParam->mBaseHeight << 12;
                 wildPokemon->SetTouchRect(pokeParam->mBodyX, pokeParam->mBodyY, pokeParam->mBodyWidth,
                                           pokeParam->mBodyHeight);
-                wildPokemon->mUnk_08 = objectId;
+                wildPokemon->mObjectId = objectId;
                 wildPokemon->mPokemonId = enemyEntry->mParamIndex;
                 wildPokemon->mPokeParam = pokeParam;
                 wildPokemon->ClearIconCodeIfSet();
@@ -1592,7 +1592,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                 SetActorShadowScale(npc, shadowScale);
                 npc->SetFacingAngle((u16) ((npcEntry->mFacingQuarter + 1) << 14));
                 npc->mScriptNumber = npcEntry->mScriptNumber;
-                npc->mUnk_08 = params->mFirstNpcId + i;
+                npc->mObjectId = params->mFirstNpcId + i;
                 npc->mDrawImp.mPolygonId = 5;
                 npc->AddCollisionShape();
                 if (npcEntry->mIsPokemon == 0) {
@@ -2195,7 +2195,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             struct ActorData *memberData = mPartyDataManage.FindOrLoadData(
                 memberParam->mActorNumber + 0x6b7, 3, 12, GetPartyActorBuffer(partySlot), 0xac00, 0, 0, 0, 0);
             follower->SetData(memberData, GetPartyVramBlock(partySlot));
-            follower->mUnk_08 = gSaveData.GetPartyObjectId(i, party);
+            follower->mObjectId = gSaveData.GetPartyObjectId(i, party);
             follower->mPokeParam = memberParam;
             follower->Enable();
             follower->SetPosition(GetPlayer(-1)->GetPosition());
@@ -2234,7 +2234,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
                                                           GetPartyNpcActorBufferSize(i), 0, 0, 0, 0);
             }
             follower->SetData(npcData, GetPartyNpcVramBlock(i));
-            follower->mUnk_08 = gSaveData.GetBlock()->mPartyNpcObjectIds[i];
+            follower->mObjectId = gSaveData.GetBlock()->mPartyNpcObjectIds[i];
             follower->SetTouchFunction(gSaveData.GetBlock()->mPartyNpcNames[i]);
             follower->Enable();
             follower->SetPosition(GetPlayer(-1)->GetPosition());
@@ -2360,7 +2360,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 member->ResetPokemonFields();
                 member->mIsPartyMember = TRUE;
                 member->SetData(memberData, GetPartyVramBlock(mPartyLoadSlot));
-                member->mUnk_08 = gSaveData.GetPartyObjectId(mPartyLoadIndex, mPartyLoadParty);
+                member->mObjectId = gSaveData.GetPartyObjectId(mPartyLoadIndex, mPartyLoadParty);
                 member->mPokeParam = pokeParam;
                 member->SetPosition(GetPlayer(-1)->GetPosition());
                 member->mHeightMotion.mBaseHeight = pokeParam->mBaseHeight << 12;
@@ -2411,7 +2411,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                     (CFieldActor *) gFieldPartyNpcManage.AddActor(GetPartyNpc(mPartyLoadIndex), FALSE);
                 struct ActorData *npcData = mPartyLoader.mData;
                 npcActor->SetData(npcData, GetPartyNpcVramBlock(mPartyLoadIndex));
-                npcActor->mUnk_08 = gSaveData.GetBlock()->mPartyNpcObjectIds[mPartyLoadIndex];
+                npcActor->mObjectId = gSaveData.GetBlock()->mPartyNpcObjectIds[mPartyLoadIndex];
                 npcActor->SetTouchFunction(gSaveData.GetBlock()->mPartyNpcNames[mPartyLoadIndex]);
                 CFieldPlayer *player = GetPlayer(-1);
                 npcActor->SetPosition(player->GetPosition());

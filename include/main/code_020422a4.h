@@ -7,7 +7,7 @@
 
 struct CommuPacketHeader {
     /* 00 */ u16 mPacketCounter;
-    /* 02 */ u8 mUnk_02;
+    /* 02 */ u8 mUnused02;
     /* 03 */ u8 mPokemonGroupIndex;
     /* 04 */ u8 mAidAndCaptureOngoing;
     /* 05 */ u8 mConnectedMask;
@@ -239,14 +239,14 @@ struct CommuSharedMasks {
 };
 
 struct CommuData {
-    CommuData() : mUnk_08(0), mUnk_09(0), mRequest(0), mRequestArg(0) {}
+    CommuData() : mUnused08(0), mUnused09(0), mRequest(0), mRequestArg(0) {}
 
     /* 0000 */ u8 pad_0000;
     /* 0001 */ u8 mSendPokemonGroupIndex;
     /* 0002 */ u8 pad_0002[2];
     /* 0004 */ BOOL mRunsActScripts;
-    /* 0008 */ u8 mUnk_08;
-    /* 0009 */ u8 mUnk_09;
+    /* 0008 */ u8 mUnused08;
+    /* 0009 */ u8 mUnused09;
     /* 000a */ u16 mMoveFrameCount;
     /* 000c */ u8 mRequest;
     /* 000d */ u8 pad_000d;

@@ -143,28 +143,11 @@ struct MultiPartnerParam {
     s32 GetSecondFrames(s32 level);
 
     /* 00 */ s32 mPokemonId;
-    /* 04 */ s16 mThirdValueLevel1;
-    /* 06 */ s16 mThirdValueLevel2;
-    /* 08 */ s16 mThirdValueLevel3;
-    /* 0a */ s16 mThirdValueLevel4;
-    /* 0c */ s16 mThirdValueLevel5;
-    /* 0e */ u16 mSecondFramesLevel1;
-    /* 10 */ u16 mSecondFramesLevel2;
-    /* 12 */ u16 mSecondFramesLevel3;
-    /* 14 */ u16 mSecondFramesLevel4;
-    /* 16 */ u16 mSecondFramesLevel5;
-    /* 18 */ u16 mFirstCostLevel1;
-    /* 1a */ u16 mFirstCostLevel2;
-    /* 1c */ u16 mFirstCostLevel3;
-    /* 1e */ u16 mFirstCostLevel4;
-    /* 20 */ u16 mThirdCostLevel1;
-    /* 22 */ u16 mThirdCostLevel2;
-    /* 24 */ u16 mThirdCostLevel3;
-    /* 26 */ u16 mThirdCostLevel4;
-    /* 28 */ u16 mSecondCostLevel1;
-    /* 2a */ u16 mSecondCostLevel2;
-    /* 2c */ u16 mSecondCostLevel3;
-    /* 2e */ u16 mSecondCostLevel4;
+    /* 04 */ s16 mThirdValues[5];
+    /* 0e */ u16 mSecondFrames[5];
+    /* 18 */ u16 mFirstCosts[4];
+    /* 20 */ u16 mThirdCosts[4];
+    /* 28 */ u16 mSecondCosts[4];
 };
 
 class MultiPartnerTable {

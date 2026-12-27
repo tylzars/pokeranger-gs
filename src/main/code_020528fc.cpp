@@ -290,7 +290,7 @@ void CPokemonSkill::Init(u32 effectCount, CActorDataManage *actorDataManage) {
     i = 0;
     mArrivedCount = i;
     for (; i < effectCount; i++) {
-        mEffects[i].mUnk_08 = i;
+        mEffects[i].mObjectId = i;
         mArrivedEffects[i] = NULL;
     }
     mActorDataManage = actorDataManage;

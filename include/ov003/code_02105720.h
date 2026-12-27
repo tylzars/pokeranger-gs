@@ -19,7 +19,7 @@ class CSkyNormalState : public CSkyState {
 public:
     CSkyNormalState();
     ~CSkyNormalState() {}
-    virtual void Enter(CStaffrollContext *context);
+    virtual void Enter(CSkyContext *context);
     virtual void Proc(class CSkyContext *context, s32 frames);
     virtual void Draw();
     virtual void Leave(class CSkyContext *context);

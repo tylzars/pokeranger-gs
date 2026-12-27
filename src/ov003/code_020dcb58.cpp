@@ -1546,12 +1546,6 @@ void CCapturePlayer::ResumePichuSupport() {
     support->Resume();
 }
 
-struct Unkov003_0205f578_13 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
-    /* 0c */ u16 mUnk_0c[1];
-};
-
 static inline struct CapturePartyAssist *GetPartyAssist(struct CapturePartyAssistManage *manage, s32 i) {
     if (i >= manage->mAssistCount) {
         return NULL;
@@ -1589,13 +1583,13 @@ s32 CCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
         u32 thirdLevel = partner.mThirdLevel;
         s32 rowCount = gMultiPartnerTable.mFile.GetRowCount();
         for (long row = 0; row < rowCount; row++) {
-            struct Unkov003_0205f578_13 *partnerRow = (struct Unkov003_0205f578_13 *) gMultiPartnerTable.GetEntry(row);
-            if (partnerRow->mUnk_00 == pokemonId) {
+            struct MultiPartnerParam *partnerRow = gMultiPartnerTable.GetEntry(row);
+            if (partnerRow->mPokemonId == pokemonId) {
                 u16 skillNumber = firstLevel;
                 if (GetEntry()->mHasFullSignScore != 0) {
                     skillNumber++;
                 }
-                u16 frames = partnerRow->mUnk_0c[secondLevel];
+                u16 frames = (partnerRow->mSecondFrames - 1)[secondLevel];
                 mParty[mPartyCount].mBaseRechargeFrames = frames;
                 mParty[mPartyCount].mRechargeLength = frames;
                 mAssistManage->AddPartnerAssist(mParty[mPartyCount].mPokemonId, thirdLevel & 0xff, skillNumber);
@@ -1611,17 +1605,6 @@ s32 CCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
     mPartyCount++;
     return 1;
 }
-struct Unkov003_020dcb58T {
-    union {
-        /* 00 */ s32 mUnk_00;
-        struct {
-            /* 00 */ u16 mUnk_00;
-            /* 02 */ u16 mUnk_02[5];
-            /* 0c */ u16 mUnk_0c[8];
-        } mUnk_h;
-    };
-};
-
 s32 CCapturePlayer::AddMultiPlayPokemon(s32 pokemonId) {
     struct CapturePartyAssist *assist;
     void *record;
@@ -1632,7 +1615,7 @@ s32 CCapturePlayer::AddMultiPlayPokemon(s32 pokemonId) {
     s32 frames;
     s32 secondLevel;
     s32 skillNumber;
-    struct Unkov003_020dcb58T *row;
+    struct MultiPartnerParam *row;
     s32 rowIndex;
     struct CapturePokemonParam *capturePokemon;
     s32 rowCount;
@@ -1647,14 +1630,14 @@ s32 CCapturePlayer::AddMultiPlayPokemon(s32 pokemonId) {
     record = GetCommuDataManagerOtherTwin(gCurrentCaptureContext);
     rowCount = gMultiPartnerTable.mFile.GetRowCount();
     for (rowIndex = 0; rowIndex < rowCount; rowIndex++) {
-        row = (struct Unkov003_020dcb58T *) gMultiPartnerTable.GetEntry(rowIndex);
-        if (row->mUnk_00 != pokemonId) {
+        row = gMultiPartnerTable.GetEntry(rowIndex);
+        if (row->mPokemonId != pokemonId) {
             continue;
         }
         skillNumber = GetPlayerFirstLevel(record, mPlayerIndex);
         secondLevel = GetPlayerSecondLevel(record, mPlayerIndex);
-        power = row->mUnk_h.mUnk_02[GetPlayerThirdLevel(record, mPlayerIndex)];
-        frames = row->mUnk_h.mUnk_0c[secondLevel];
+        power = ((u16 *) row->mThirdValues - 1)[GetPlayerThirdLevel(record, mPlayerIndex)];
+        frames = (row->mSecondFrames - 1)[secondLevel];
         mParty[mPartyCount].mBaseRechargeFrames = frames;
         mParty[mPartyCount].mRechargeLength = frames;
         mAssistManage->AddMultiPlayAssist(mParty[mPartyCount].mPokemonId, power, (u16) skillNumber);
@@ -2268,7 +2251,7 @@ s32 CCapturePlayer::HitPokemonInCircle() {
                 if (pokemon->mGuardState != 1) {
                     isAllImmune = FALSE;
                 }
-                hitBits |= 1 << (u8) pokemon->mUnk_08;
+                hitBits |= 1 << (u8) pokemon->mObjectId;
                 if (mKind == 1) {
                     u32 combo = mComboCount;
                     s32 particleKind = 1;
@@ -2360,7 +2343,7 @@ s32 CCapturePlayer::HitPokemonInSharedCircle() {
                 if (pokemon->mGuardState != 1) {
                     isAllImmune = FALSE;
                 }
-                hitBits |= 1 << (u8) pokemon->mUnk_08;
+                hitBits |= 1 << (u8) pokemon->mObjectId;
                 if (self->mKind == 1) {
                     self->StartParticlesToPoint(&circlePos, 0, 1, 0x7fff, 0);
                 } else {
@@ -2873,7 +2856,7 @@ s32 CCapturePlayer::HitPokemonInDelta() {
         if (isInside != FALSE) {
             pokemonAlias = pokemon;
             if (mPlayerManage->IsPointInDelta(pokemonAlias->GetPosition()) != 0) {
-                hitBits = (hitBits | (1 << (pokemon->mUnk_08 & 0xff))) & 0xff;
+                hitBits = (hitBits | (1 << (pokemon->mObjectId & 0xff))) & 0xff;
                 hitCount = (hitCount + 1) & 0xff;
             }
         }

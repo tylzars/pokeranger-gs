@@ -44,7 +44,7 @@
 
 CSkyCaptureAddBrowserState::CSkyCaptureAddBrowserState() : mText(NULL) {}
 
-void CSkyCaptureAddBrowserState::Enter(CStaffrollContext *context) {
+void CSkyCaptureAddBrowserState::Enter(CSkyContext *context) {
     CG2DCell *cell;
     COBJText *text;
 

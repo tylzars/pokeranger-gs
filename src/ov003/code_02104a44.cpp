@@ -392,7 +392,7 @@ void GetSkyChoiceSyscall(void) {
 }
 
 s32 LoadSkyMessageFileSyscall(s32 *args) {
-    ((CStaffrollContext *) gCurrentSkyContext)->LoadMessageFile(args[0]);
+    gCurrentSkyContext->LoadMessageFile(args[0]);
     return 0;
 }
 

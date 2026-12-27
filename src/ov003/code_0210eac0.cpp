@@ -62,7 +62,7 @@ void CSkyEnvEffectManage::InitEffects(CActorDataManage *dataManage) {
         effect->SetAnim(1, 0);
         effect->mDrawImp.mPolygonId = 3;
         effect->Disable();
-        effect->mUnk_08 = index | 0x30000000;
+        effect->mObjectId = index | 0x30000000;
         effect->mCamera = &gSkyCameras[1];
         effect->mDrawImp.mScaleX = 0x2000;
         effect->mDrawImp.mScaleY = 0x2000;

@@ -148,7 +148,7 @@ s32 GetCaptureScriptValueSyscall(void) {
     return *&gCurrentCaptureContext->mScriptValue;
 }
 
-static inline CCapturePlayer *Unk020fe2b8_Find(void) {
+static inline CCapturePlayer *GetOwnCapturePlayer(void) {
     CapturePlayerManage *manage = gCapturePlayerManage;
     s32 i;
 
@@ -162,7 +162,7 @@ static inline CCapturePlayer *Unk020fe2b8_Find(void) {
 }
 
 s32 RequestPichuSupportSyscall(s32 *args) {
-    Unk020fe2b8_Find()->mPichuSupport->RequestStart(*args);
+    GetOwnCapturePlayer()->mPichuSupport->RequestStart(*args);
     return 0;
 }
 

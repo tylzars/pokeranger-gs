@@ -94,6 +94,9 @@ public:
     virtual class CSkyState *GetState(s32 stateId);
     virtual void DrawObjects();
     virtual void InitBase(class CScene *scene);
+    void ShowControls();
+    void HideControls();
+    struct LoadedMessageFile *LoadMessageFile(s32 fileId);
     void SetUnusedString(void *text);
     void ClearUnusedString();
     void AddActorDataId(s32 dataId);
@@ -162,9 +165,6 @@ public:
     virtual void Term();
     virtual void DrawObjects();
     virtual void InitBase(class CScene *scene);
-    void ShowControls();
-    void HideControls();
-    struct LoadedMessageFile *LoadMessageFile(s32 fileId);
 
     /* 23d0 */ struct StaffrollText mRollText;
 };

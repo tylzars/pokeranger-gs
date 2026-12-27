@@ -72,7 +72,7 @@
 #include "ov003/code_020feb94.h"
 #include "main/code_02010668.h"
 
-typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 } Unkov003_0210bb3cE;
+typedef enum { GX_BG_COLORMODE_16 = 0, GX_BG_COLORMODE_256 = 1 } GXBGColorMode;
 
 typedef s32 (*FN)(...);
 
@@ -187,7 +187,7 @@ void CSkyPlayer::UpdateOtherMode() {
             }
             break;
         case SKY_PLAYER_MOVE_GAME_CONTROL:
-            ((CStaffrollContext *) gCurrentSkyContext)->ShowControls();
+            gCurrentSkyContext->ShowControls();
             break;
         case SKY_PLAYER_MOVE_ARC:
             UpdateArcMove();
@@ -206,7 +206,7 @@ void CSkyPlayer::UpdateOtherMode() {
         case SKY_PLAYER_MOVE_TURN:
         case SKY_PLAYER_MOVE_FLY_FORWARD:
         default:
-            ((CStaffrollContext *) gCurrentSkyContext)->HideControls();
+            gCurrentSkyContext->HideControls();
             break;
     }
     UpdateBob();

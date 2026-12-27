@@ -381,7 +381,7 @@ s32 CFieldTargetObject::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
                 if (script != NULL) {
                     char funcName[32];
 
-                    *--mScriptRunner.mStackTop = mUnk_08;
+                    *--mScriptRunner.mStackTop = mObjectId;
                     OS_SPrintf(funcName, "Touch%03d", mTouchScriptNumber);
                     mScriptRunner.RunNamedFunction(script, funcName, 1);
                 }
@@ -470,7 +470,7 @@ BOOL CFieldTargetObject::TryStartTouch(CFieldContext *context) {
                     script = gFieldContext->mTargetObjectScript.GetScriptBlock();
                     if (script != NULL) {
                         mScriptRunner.mStackTop = (mScriptRunner.mStackTop - 1);
-                        *mScriptRunner.mStackTop = mUnk_08;
+                        *mScriptRunner.mStackTop = mObjectId;
                         OS_SPrintf(funcName, "Touch%03d", mTouchScriptNumber);
                         mScriptRunner.RunNamedFunction(script, funcName, 1);
                     }

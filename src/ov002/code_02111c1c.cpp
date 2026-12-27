@@ -258,11 +258,11 @@ BOOL CCommuFieldTargetClearState::UpdateTargetClear(CCommuContext *context) {
             angle = FX_Atan2Idx(dy, dx);
             mSelectedPokemon->SetAnim(0x10, 0);
             mSelectedPokemon->SetFacingAngle(angle);
-            ((CCommuPlayer *) context->GetPlayer(-1))->SetClearingObject(mTargetObject->mUnk_08);
+            ((CCommuPlayer *) context->GetPlayer(-1))->SetClearingObject(mTargetObject->mObjectId);
             mClearStep = COMMU_TARGET_CLEAR_STEP_WAIT_OBJECT;
             break;
         case COMMU_TARGET_CLEAR_STEP_WAIT_OBJECT:
-            ((CCommuPlayer *) context->GetPlayer(isDone - 1))->SetClearingObject(mTargetObject->mUnk_08);
+            ((CCommuPlayer *) context->GetPlayer(isDone - 1))->SetClearingObject(mTargetObject->mObjectId);
             object = mTargetObject;
             if (object->IsOn() != 0 || mTargetObject->mEnabled == 0) {
                 mClearStep = COMMU_TARGET_CLEAR_STEP_DONE;
@@ -364,7 +364,7 @@ void CCommuFieldTargetClearState::CreateLineActors() {
     for (i = 0; i < 0x11; i++) {
         actor = effects->mCache.TakeActor();
         actor->SetData(data, NULL);
-        actor->mUnk_08 = i | 0x40000000;
+        actor->mObjectId = i | 0x40000000;
         if (i == 0) {
             actor->SetAnim(1, 0);
             sortKey += 0x60;

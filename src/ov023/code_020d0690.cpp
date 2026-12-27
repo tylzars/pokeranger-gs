@@ -46,7 +46,7 @@ void CWaterContext::Init() {
         dataId += 0xb;
     }
     mPlayer.SetData(mActorDataManage.FindOrLoadData(dataId, 7, 5, 0, 0, 0, 0, 0, 0), NULL);
-    mPlayer.mUnk_08 = 0;
+    mPlayer.mObjectId = 0;
     mPlayer.Init(0, 0);
     newGauge = new CPlayerGauge();
     mPlayerGauge = newGauge;

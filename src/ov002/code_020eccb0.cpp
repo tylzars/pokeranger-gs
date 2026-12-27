@@ -278,7 +278,7 @@ void CFieldTargetObjectManage::RestoreStatesAndMarkers(CCommuDataManager *commuD
     for (; i < mCapacity; i++) {
         object = (CFieldTargetObject *) mActors[i];
         if (object && object->mEnabled != 0) {
-            objectId = object->mUnk_08;
+            objectId = object->mObjectId;
             object->JumpToCommuState(commuData->GetActorState(objectId));
             kind = object->mKind;
             if (kind == 3 || kind == 0x20) {
@@ -324,7 +324,7 @@ void CFieldTargetObjectManage::UpdateFromCommuStates(s32 frames, CFieldContext *
         for (i = 0; i < mCapacity; i++) {
             object = GetUnk08(i);
             if (object && object->mEnabled != 0) {
-                object->UpdateFromCommuState(context, commuData->GetActorState((u16) object->mUnk_08), commuData);
+                object->UpdateFromCommuState(context, commuData->GetActorState((u16) object->mObjectId), commuData);
             }
         }
     }

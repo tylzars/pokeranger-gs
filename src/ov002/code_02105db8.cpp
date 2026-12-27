@@ -223,7 +223,7 @@ s32 CFieldNpc::RunTouchScript(CFieldContext *context) {
             (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == 0)) {
             block = context->mNpcScript.GetScriptBlock();
             if (block) {
-                *--mScriptRunner.mStackTop = mUnk_08;
+                *--mScriptRunner.mStackTop = mObjectId;
                 OS_SPrintf(functionName, "Touch%03d", mScriptNumber);
                 mScriptRunner.RunNamedFunction(block, functionName, 1);
             }

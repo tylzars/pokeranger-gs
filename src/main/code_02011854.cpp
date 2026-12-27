@@ -885,7 +885,7 @@ CActor *CActorManage::FindActor(s32 actorId) {
 
     for (index = 0; index < mCapacity; index++) {
         actor = mActors[index];
-        if (actor && actorId == actor->mUnk_08) {
+        if (actor && actorId == actor->mObjectId) {
             return actor;
         }
     }

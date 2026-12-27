@@ -1002,7 +1002,7 @@ public:
 struct ReleaseSceneActor {
     /* 0 */ CActor *mSlotActor;
     /* 4 */ s32 mAnimIndex;
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ s32 mUnused08;
     /* c */ u16 mSlotAngle;
     /* e */ u16 mBrowserNumber;
 };

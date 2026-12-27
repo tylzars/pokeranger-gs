@@ -127,7 +127,7 @@ void CSkyScene::LoadResource() {
 void CSkyScene::InitContext() {
     mContext->mMode = SKY_MODE_SKY;
     mContext->Init(this);
-    mState->Enter((CStaffrollContext *) mContext);
+    mState->Enter(mContext);
     mContext->mNextState = SKY_STATE_NONE;
 }
 
@@ -182,7 +182,7 @@ s32 CSkyScene::UpdateContext(CSkyContext *context, s32 unused) {
             context->mState = stateId;
             newState = mState;
             if (newState) {
-                ((UnkVirtuals *) newState)->func_v0(context);
+                newState->Enter(context);
             }
         }
         context->mNextState = SKY_STATE_NONE;

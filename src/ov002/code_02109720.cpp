@@ -320,15 +320,15 @@ void CFieldUpperLobby::ReadMultiPlayData() {
 
 s32 CFieldUpperLobby::GetSecondFramesTwin(struct MultiPartnerParam *partnerParam, s32 level) {
     if (level == 1) {
-        return partnerParam->mSecondFramesLevel1;
+        return partnerParam->mSecondFrames[0];
     }
     if (level == 2) {
-        return partnerParam->mSecondFramesLevel2;
+        return partnerParam->mSecondFrames[1];
     }
     if (level == 3) {
-        return partnerParam->mSecondFramesLevel3;
+        return partnerParam->mSecondFrames[2];
     }
-    return level == 4 ? partnerParam->mSecondFramesLevel4 : partnerParam->mSecondFramesLevel5;
+    return level == 4 ? partnerParam->mSecondFrames[3] : partnerParam->mSecondFrames[4];
 }
 
 void CFieldUpperLobby::QueueScreenCopy(s32 screen, s32 bgNumber, u16 srcX, u16 srcY, u16 width, u16 height, u16 destX,

@@ -465,7 +465,7 @@ void CReleaseScene::CreatePokemonActor(s32 slot, s32 fileId, PokeParam *param) {
     }
     mActors[slot].mSlotActor = actor;
     mActors[slot].mAnimIndex = 0;
-    mActors[slot].mUnk_08 = 0xa;
+    mActors[slot].mUnused08 = 0xa;
     mActors[slot].mBrowserNumber = param->mBrowserNumber;
     shownActor = mActors[slot].mSlotActor;
     shownActor->SetAnim(1 << mActors[slot].mAnimIndex, 0);
@@ -673,7 +673,7 @@ void CReleaseScene::CreateUiActor(s32 dataIndex, s32 actorIndex, s32 animIndex, 
     }
     mActors[actorIndex].mSlotActor = actor;
     mActors[actorIndex].mAnimIndex = animIndex;
-    mActors[actorIndex].mUnk_08 = 0xa;
+    mActors[actorIndex].mUnused08 = 0xa;
     mActors[actorIndex].mSlotActor->SetAnim(1 << mActors[actorIndex].mAnimIndex, 0);
     mActors[actorIndex].mSlotActor->mAnimSpeed = 0x1000;
 }

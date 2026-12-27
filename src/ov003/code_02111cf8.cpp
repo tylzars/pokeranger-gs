@@ -94,7 +94,7 @@ s32 CSkyShotObjectManage::InitShots() {
         shot->mDrawImp.mPolygonId = 2;
         shot->mFlags = shot->mFlags | 2;
         shot->Disable();
-        shot->mUnk_08 = i | 0x20000000;
+        shot->mObjectId = i | 0x20000000;
         shot->mCamera = &gSkyCameras[2];
         shotCount = mCapacity;
         i++;

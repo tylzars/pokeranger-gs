@@ -81,7 +81,7 @@ void CCommuPokemonManage::UpdateLocally(s32 elapsedFrames, CCommuDataManager *co
     do {
         pokemon = (CCommuPokemon *) iterator.Next();
         if (pokemon && pokemon->mEnabled != 0) {
-            recordIndex = (u16) pokemon->mUnk_08;
+            recordIndex = (u16) pokemon->mObjectId;
             if (firstIndex <= recordIndex && recordIndex < endIndex) {
                 isStopped = 1;
                 isStopped = (gCommuData.mSharedMasks.mHeldBits & (isStopped << recordIndex)) == 0 ? 0 : isStopped;
@@ -110,7 +110,7 @@ void CCommuPokemonManage::UpdateFromCommuStates(s32 elapsedFrames, CCommuDataMan
     for (; i < mActorCount; i++) {
         pokemon = CFieldWildPokemonManage::Next(&iterator);
         if (pokemon) {
-            recordIndex = pokemon->mUnk_08;
+            recordIndex = pokemon->mObjectId;
             if (gCommuData.mAreaPokemonGroups[recordIndex / 3].mIsReceived != FALSE) {
                 ReadPokemonRecord(commuData, pokemon, recordIndex);
                 isStopped = (gCommuData.mSharedMasks.mHeldBits & (1 << recordIndex)) != 0;

@@ -321,7 +321,7 @@ void CFieldCompanionState::OnTouchPress(CFieldContext *context, CFieldPokemon *p
                                 break;
                             case 0xb:
                                 rideContext = context;
-                                objectId = pokemon->mUnk_08;
+                                objectId = pokemon->mObjectId;
                                 *(s32 *) &rideContext->mTouchFlags |= 0x40;
                                 rideContext->mTouchedRideObjectId = objectId;
                                 break;

@@ -63,7 +63,7 @@ void CWaterEnemyObjectManage::InitEnemies() {
     while (i < mCapacity) {
         actor = AddActor(NULL, TRUE);
         actor->Disable();
-        actor->mUnk_08 = i | 0x10000000;
+        actor->mObjectId = i | 0x10000000;
         actor->mDrawImp.mPolygonId = polygonId;
         polygonId++;
         i++;
@@ -82,7 +82,7 @@ void CWaterEnemyObjectManage::UpdateActors(s32 frames) {
         for (i = 0; i < mCapacity; i++) {
             actor = mActors[i];
             if (actor && actor->mEnabled != 0) {
-                mUpdatingEnemyId = (u16) actor->mUnk_08;
+                mUpdatingEnemyId = (u16) actor->mObjectId;
                 updatedActor = mActors[i];
                 updatedActor->Update(1);
             }

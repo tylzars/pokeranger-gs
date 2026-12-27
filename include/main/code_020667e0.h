@@ -7,21 +7,14 @@ struct ScriptBlock;
 struct ScriptPrintArgs;
 struct ScriptPrintArgList;
 struct MulFixedArgs;
-struct Unk020677d8C;
-
 struct ScriptPrintArgs {
     /* 0 */ char *mFormat;
     /* 4 */ struct ScriptPrintArgList mArgs;
 };
 
-struct Unk020677d8C {
-    /* 0 */ u8 pad_00[0x1];
-};
-
 struct MulFixedArgs {
     /* 0 */ char *mFirstFactor;
     /* 4 */ char *mSecondFactor;
-    /* 8 */ struct Unk020677d8C mUnk_08;
 };
 
 s32 NopSyscall0(void);

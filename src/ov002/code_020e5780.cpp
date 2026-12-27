@@ -198,7 +198,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                 actor->SetFacingAngle(0x6000);
                 actor->Enable();
                 SetActorShadowScale(actor, (pokemonParam->mShadowScale << 12) / 64);
-                actor->mUnk_08 = i + 0x80;
+                actor->mObjectId = i + 0x80;
                 mPokemons[i].mIsWaiting = TRUE;
                 mPokemons[i].mPokePortId = portId;
                 mPokemons[i].mPokemonId = pokemonId;
@@ -451,7 +451,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                                     joinParam->mActorNumber + 0x6b7, 3, 12, context->GetPartyActorBuffer(partySlot),
                                     context->GetPartyActorBufferSize(), 0, 0, 0, 0);
                                 pokemon->SetData(partyData, context->GetPartyVramBlock(partySlot));
-                                pokemon->mUnk_08 = newObjectId;
+                                pokemon->mObjectId = newObjectId;
                                 pokemon->mPokeParam = joinParam;
                                 pokemon->SetPosition(context->GetPlayer(-1)->GetPosition());
                                 pokemon->mHeightMotion.mBaseHeight = joinParam->mBaseHeight << 12;

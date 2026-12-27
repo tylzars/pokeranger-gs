@@ -1184,15 +1184,15 @@ _ZN11CSkyContext8InitBaseEP6CScene kind:function(arm,size=0x710) addr:0x021011d4
 _ZN11CSkyContext8GetStateEi kind:function(arm,size=0xb8) addr:0x021018e4
 _ZN11CSkyContext15SetUnusedStringEPv kind:function(arm,size=0x30) addr:0x0210199c
 _ZN11CSkyContext17ClearUnusedStringEv kind:function(arm,size=0x1c) addr:0x021019cc
-_ZN17CStaffrollContext15LoadMessageFileEi kind:function(arm,size=0xa0) addr:0x021019e8
+_ZN11CSkyContext15LoadMessageFileEi kind:function(arm,size=0xa0) addr:0x021019e8
 _ZN11CSkyContext11UpdateShakeEv kind:function(arm,size=0xc0) addr:0x02101a88
 _ZN11CSkyContext14AddActorDataIdEi kind:function(arm,size=0x5c) addr:0x02101b48
 _ZN11CSkyContext15StoreGaugeValueEv kind:function(arm,size=0x24) addr:0x02101ba4
 _ZN11CSkyContext12LoadObjFilesEv kind:function(arm,size=0x38) addr:0x02101bc8
 _ZN11CSkyContext14UploadObjFilesEv kind:function(arm,size=0x50) addr:0x02101c00
 _ZN11CSkyContext14UnloadObjFilesEv kind:function(arm,size=0x24) addr:0x02101c50
-_ZN17CStaffrollContext12ShowControlsEv kind:function(arm,size=0x6c) addr:0x02101c74
-_ZN17CStaffrollContext12HideControlsEv kind:function(arm,size=0x68) addr:0x02101ce0
+_ZN11CSkyContext12ShowControlsEv kind:function(arm,size=0x6c) addr:0x02101c74
+_ZN11CSkyContext12HideControlsEv kind:function(arm,size=0x68) addr:0x02101ce0
 _ZN11CSkyContext15DeleteActorDataEi kind:function(arm,size=0x34) addr:0x02101d48
 _ZN15CSkyColorFilterD1Ev kind:function(arm,size=0x4) addr:0x02101d7c weak
 _ZN11CSkyContextD1Ev kind:function(arm,size=0x74) addr:0x02101d80 weak
@@ -1463,13 +1463,13 @@ _ZN15SkyScriptPlayer22RunCommonOrOwnFunctionEPKc kind:function(arm,size=0x54) ad
 _ZN15SkyScriptPlayer24StartCommonOrOwnFunctionEPKc kind:function(arm,size=0x48) addr:0x021057f0
 _ZN15SkyScriptPlayer6UpdateEv kind:function(arm,size=0x3c) addr:0x02105838
 _ZN15CSkyNormalStateC1Ev kind:function(arm,size=0x2c) addr:0x02105874
-_ZN15CSkyNormalState5EnterEP17CStaffrollContext kind:function(arm,size=0xb4) addr:0x021058a0
+_ZN15CSkyNormalState5EnterEP11CSkyContext kind:function(arm,size=0xb4) addr:0x021058a0
 _ZN15CSkyNormalState4ProcEP11CSkyContexti kind:function(arm,size=0xf8) addr:0x02105954
 _ZN15CSkyNormalState5LeaveEP11CSkyContext kind:function(arm,size=0x4) addr:0x02105a4c
 _ZN15CSkyNormalState4DrawEv kind:function(arm,size=0x4) addr:0x02105a50
 _ZN15CSkyNormalStateD1Ev kind:function(arm,size=0x4) addr:0x02105a54 weak
 _ZN16CSkyCaptureStateC1Ev kind:function(arm,size=0x10) addr:0x02105a58
-_ZN16CSkyCaptureState5EnterEP17CStaffrollContext kind:function(arm,size=0x1c8) addr:0x02105a68
+_ZN16CSkyCaptureState5EnterEP11CSkyContext kind:function(arm,size=0x1c8) addr:0x02105a68
 _ZN16CSkyCaptureState4ProcEP11CSkyContexti kind:function(arm,size=0x67c) addr:0x02105c30
 _ZN16CSkyCaptureState5LeaveEP11CSkyContext kind:function(arm,size=0x4) addr:0x021062ac
 _ZN16CSkyCaptureState19UpdatePokemonGroupsEP11CSkyContext kind:function(arm,size=0xb0) addr:0x021062b0
@@ -1477,7 +1477,7 @@ _ZN16CSkyCaptureState16SpawnNextPokemonEP11CSkyContext kind:function(arm,size=0x
 _ZN16CSkyCaptureState16UpdateRatiButtonEP11CSkyContext kind:function(arm,size=0xec) addr:0x021065f4
 _ZN16CSkyCaptureState4DrawEv kind:function(arm,size=0x4) addr:0x021066e0
 _ZN22CSkyCaptureBeforeStateC1Ev kind:function(arm,size=0x60) addr:0x021066e4
-_ZN22CSkyCaptureBeforeState5EnterEP17CStaffrollContext kind:function(arm,size=0x478) addr:0x02106744
+_ZN22CSkyCaptureBeforeState5EnterEP11CSkyContext kind:function(arm,size=0x478) addr:0x02106744
 _ZN22CSkyCaptureBeforeState4ProcEP11CSkyContexti kind:function(arm,size=0x8d8) addr:0x02106bbc
 _ZN22CSkyCaptureBeforeState20AddFirstGroupPokemonEP11CSkyContext kind:function(arm,size=0x120) addr:0x02107494
 _ZN22CSkyCaptureBeforeState18ShowCaptureMessageEv kind:function(arm,size=0x3d4) addr:0x021075b4
@@ -1492,14 +1492,14 @@ _ZThn4_N22CSkyCaptureBeforeStateD0Ev kind:function(arm,size=0x10) addr:0x02107ac
 _ZThn4_N22CSkyCaptureBeforeState4DrawEv kind:function(arm,size=0x10) addr:0x02107ad8 weak
 _ZThn4_N22CSkyCaptureBeforeStateD1Ev kind:function(arm,size=0x10) addr:0x02107ae8 weak
 _ZN21CSkyCaptureAfterStateC1Ev kind:function(arm,size=0x18) addr:0x02107af8
-_ZN21CSkyCaptureAfterState5EnterEP17CStaffrollContext kind:function(arm,size=0x300) addr:0x02107b10
+_ZN21CSkyCaptureAfterState5EnterEP11CSkyContext kind:function(arm,size=0x300) addr:0x02107b10
 _Z28GetCapturePokemonSkillManagev kind:function(arm,size=0x10) addr:0x02107e10
 _ZN21CSkyCaptureAfterState4ProcEP11CSkyContexti kind:function(arm,size=0x1c0) addr:0x02107e20
 _ZN21CSkyCaptureAfterState5LeaveEP11CSkyContext kind:function(arm,size=0x4) addr:0x02107fe0
 _ZN21CSkyCaptureAfterState4DrawEv kind:function(arm,size=0x4) addr:0x02107fe4
 _ZN21CSkyCaptureAfterStateD1Ev kind:function(arm,size=0x4) addr:0x02107fe8 weak
 _ZN20CSkyEventFlightStateC1Ev kind:function(arm,size=0x50) addr:0x02107fec
-_ZN20CSkyEventFlightState5EnterEP17CStaffrollContext kind:function(arm,size=0xa4) addr:0x0210803c
+_ZN20CSkyEventFlightState5EnterEP11CSkyContext kind:function(arm,size=0xa4) addr:0x0210803c
 _ZN20CSkyEventFlightState4ProcEP11CSkyContexti kind:function(arm,size=0x98) addr:0x021080e0
 _ZN20CSkyEventFlightState5LeaveEP11CSkyContext kind:function(arm,size=0x4) addr:0x02108178
 _ZN20CSkyEventFlightState4DrawEv kind:function(arm,size=0x1c) addr:0x0210817c
@@ -1512,13 +1512,13 @@ _ZThn4_N20CSkyEventFlightState10SubmitDrawEP17IDrawableListener kind:function(ar
 _ZThn4_N20CSkyEventFlightState9SetupDrawEiP4Vec2 kind:function(arm,size=0x10) addr:0x02108238 weak
 _ZThn4_N20CSkyEventFlightStateD1Ev kind:function(arm,size=0x10) addr:0x02108248 weak
 _ZN13CSkyExitStateC1Ev kind:function(arm,size=0x10) addr:0x02108258
-_ZN13CSkyExitState5EnterEP17CStaffrollContext kind:function(arm,size=0x10) addr:0x02108268
+_ZN13CSkyExitState5EnterEP11CSkyContext kind:function(arm,size=0x10) addr:0x02108268
 _ZN13CSkyExitState4ProcEP11CSkyContexti kind:function(arm,size=0x44) addr:0x02108278
 _ZN13CSkyExitState5LeaveEP11CSkyContext kind:function(arm,size=0x4) addr:0x021082bc
 _ZN13CSkyExitState4DrawEv kind:function(arm,size=0x4) addr:0x021082c0
 _ZN13CSkyExitStateD1Ev kind:function(arm,size=0x4) addr:0x021082c4 weak
 _ZN13CSkyMenuStateC1Ev kind:function(arm,size=0x7c) addr:0x021082c8
-_ZN13CSkyMenuState5EnterEP17CStaffrollContext kind:function(arm,size=0xe0) addr:0x02108344
+_ZN13CSkyMenuState5EnterEP11CSkyContext kind:function(arm,size=0xe0) addr:0x02108344
 _ZN13CSkyMenuState9StartLoadEv kind:function(arm,size=0x15c) addr:0x02108424
 _ZN13CSkyMenuState13TryFinishLoadEv kind:function(arm,size=0x2cc) addr:0x02108580
 _ZN13CSkyMenuState4ProcEP11CSkyContexti kind:function(arm,size=0x444) addr:0x0210884c
@@ -1532,7 +1532,7 @@ _ZN13CSkyMenuState15UpdateTopResizeEiii kind:function(arm,size=0x18c) addr:0x021
 _ZN13CSkyMenuState14BuildScreenMapEv kind:function(arm,size=0xec) addr:0x0210945c
 _ZN13CSkyMenuStateD1Ev kind:function(arm,size=0x50) addr:0x02109548 weak
 _ZN26CSkyCaptureAddBrowserStateC1Ev kind:function(arm,size=0x2c) addr:0x02109598
-_ZN26CSkyCaptureAddBrowserState5EnterEP17CStaffrollContext kind:function(arm,size=0x144) addr:0x021095c4
+_ZN26CSkyCaptureAddBrowserState5EnterEP11CSkyContext kind:function(arm,size=0x144) addr:0x021095c4
 _ZN26CSkyCaptureAddBrowserState4ProcEP11CSkyContexti kind:function(arm,size=0x3c) addr:0x02109708
 _ZN26CSkyCaptureAddBrowserState8ProcMainEP11CSkyContextiP21CCaptureCommandManagePh kind:function(arm,size=0x528) addr:0x02109744
 _ZN26CSkyCaptureAddBrowserState5LeaveEP11CSkyContext kind:function(arm,size=0x90) addr:0x02109c6c
@@ -1956,8 +1956,8 @@ _ZN13StaffrollText17UpdateAfterVBlankEv kind:function(arm,size=0x30) addr:0x0211
 @8424 kind:data(any) addr:0x021195d0 local
 gPichuSupportRollSettings kind:data(any) addr:0x021195e0
 gPichuSupportSkillSettings kind:data(any) addr:0x021195e8
-@9182 kind:data(any) addr:0x02119628 local
-@9149 kind:data(any) addr:0x02119638 local
+@9179 kind:data(any) addr:0x02119628 local
+@9146 kind:data(any) addr:0x02119638 local
 gStylerLineColors kind:data(any) addr:0x02119654 local
 gChargePulseScales kind:data(any) addr:0x0211966c
 gHighChargePulseScales kind:data(any) addr:0x02119688

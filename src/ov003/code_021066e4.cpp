@@ -138,7 +138,7 @@ static inline ActorAnim *GetTableGroupEntry(SkyCaptureGroupTable *table, s32 gro
     return &entries[entryIndex];
 }
 
-void CSkyCaptureBeforeState::Enter(CStaffrollContext *context) {
+void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
     CSkyContext *skyContext = context;
     skyContext->mEnableFlags &= ~0x80000000;
     mStateFrames = 0;

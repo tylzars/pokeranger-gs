@@ -189,7 +189,7 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
                 iterator.Init(pokemonManage);
                 CActor *pokemon;
                 while ((pokemon = iterator.Next()) != NULL) {
-                    s32 objectId = pokemon->mUnk_08 & 0xff;
+                    s32 objectId = pokemon->mObjectId & 0xff;
                     if (args->mBytes[2] & (1 << objectId)) {
                         commands->StartDelayedHit(objectId, mPlayerManage->mDeltaManage->mDamage);
                     }

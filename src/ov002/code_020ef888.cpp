@@ -112,7 +112,7 @@ void CFieldTargetObjectDoorCoupledWithSwitch::CheckCoupledSwitches(CFieldContext
                 do {
                     object = CFieldTargetObjectManage::Next(&iterator);
                     if (object) {
-                        s32 objectId = object->mUnk_08;
+                        s32 objectId = object->mObjectId;
                         if (objectId == GetLinkedObjectIndex(obj, i) + GetFirstObjectId(manage)) {
                             if (object->IsOn() != 0) {
                                 onCount++;

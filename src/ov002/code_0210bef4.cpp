@@ -42,7 +42,7 @@ void CCommuPokemon::Update(s32 elapsedFrames) {
     if (mEnabled == 0) {
         return;
     }
-    objectId = mUnk_08;
+    objectId = mObjectId;
     recordIndex = (u16) objectId;
     if (groupIndex * 3 <= recordIndex) {
         nextGroupIndex = groupIndex + 1;

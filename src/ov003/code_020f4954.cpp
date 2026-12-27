@@ -161,7 +161,7 @@ void CCapturePokemon::ApplyRecord(CapturePokemonRecord *record) {
 }
 
 void CCapturePokemon::ClearRecord() {
-    gCaptureCommandManage->ClearPokemonRecord(mUnk_08 & 0xff);
+    gCaptureCommandManage->ClearPokemonRecord(mObjectId & 0xff);
     mCommandSerial = 0;
     mHitSerial = 0;
 }
@@ -187,13 +187,13 @@ s32 GetScreenCorner(Vec2 *position) {
     return CAPTURE_SCREEN_CORNER_NONE;
 }
 
-static inline BOOL Unkov003_020f4d64InRect(s32 x, s32 y, s32 l, s32 t, s32 w, s32 h) {
+static inline BOOL IsPositionInBox(s32 x, s32 y, s32 l, s32 t, s32 w, s32 h) {
     if (x >= l && x < l + w && y >= t && y < t + h) {
         return TRUE;
     }
     return FALSE;
 }
-static inline BOOL Unkov003_020f4d64InRectRef(const s32 &x, const s32 &y, s32 l, s32 t, s32 w, s32 h) {
+static inline BOOL IsPositionRefInBox(const s32 &x, const s32 &y, s32 l, s32 t, s32 w, s32 h) {
     if (x >= l && x < l + w && y >= t && y < t + h) {
         return TRUE;
     }
@@ -244,14 +244,14 @@ BOOL Vec2::PickMoveTarget(Vec2 *origin, CapturePokemonParam *param, s32 frames, 
     s32 marginFx = margin << 0xc;
     s32 areaWidth = (0x100 - doubleMargin) << 0xc;
     s32 areaHeight = (0xc0 - doubleMargin) << 0xc;
-    if (Unkov003_020f4d64InRectRef(origin->mX, origin->mY, 0x40000, 0x40000, 0x80000, 0x40000)) {
+    if (IsPositionRefInBox(origin->mX, origin->mY, 0x40000, 0x40000, 0x80000, 0x40000)) {
         for (attempt = 0; attempt < 4; attempt++) {
             sinCosIndex = MATH_Rand16_i(&gRandContext, 0) >> 4 << 1;
             cos = FX_SinCosTable_[sinCosIndex + 1];
             sin = FX_SinCosTable_[sinCosIndex];
             goalX = origin->mX + FX_Mul(cos, distance);
             goalY = origin->mY + FX_Mul(sin, distance);
-            if (Unkov003_020f4d64InRect(goalX, goalY, marginFx, marginFx, areaWidth, areaHeight)) {
+            if (IsPositionInBox(goalX, goalY, marginFx, marginFx, areaWidth, areaHeight)) {
                 out->mX = goalX >> 0xc;
                 out->mY = entry->mBaseHeight + (goalY >> 0xc);
                 return TRUE;
@@ -266,7 +266,7 @@ BOOL Vec2::PickMoveTarget(Vec2 *origin, CapturePokemonParam *param, s32 frames, 
             aimSin = FX_SinCosTable_[aimIndex];
             aimedX = origin->mX + FX_Mul(aimCos, distance);
             aimedY = origin->mY + FX_Mul(aimSin, distance);
-            if (Unkov003_020f4d64InRect(aimedX, aimedY, marginFx, marginFx, areaWidth, areaHeight)) {
+            if (IsPositionInBox(aimedX, aimedY, marginFx, marginFx, areaWidth, areaHeight)) {
                 out->mX = aimedX >> 0xc;
                 out->mY = entry->mBaseHeight + (aimedY >> 0xc);
                 return TRUE;

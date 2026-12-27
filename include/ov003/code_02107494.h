@@ -79,7 +79,7 @@ class CSkyCaptureBeforeState : public CSkyState, private CActorManage {
 public:
     CSkyCaptureBeforeState();
     virtual void Draw();
-    virtual void Enter(CStaffrollContext *context);
+    virtual void Enter(CSkyContext *context);
     virtual void Proc(class CSkyContext *context, s32 frames);
     virtual void UpdateAfterVBlank();
     virtual void Leave(class CSkyContext *context);

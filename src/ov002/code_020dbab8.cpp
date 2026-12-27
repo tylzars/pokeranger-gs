@@ -682,7 +682,7 @@ BOOL CFieldTargetClearState::LoadEventActors(CFieldContext *context) {
             data = mActorDataLoader.mData;
             actor = (CFieldPokemon *) gFieldEventActorManage.AddActor((CActor *) isDone, TRUE);
             actor->SetData(data, NULL);
-            actor->mUnk_08 = index | 0x40000000;
+            actor->mObjectId = index | 0x40000000;
             actor->SetFacingMode(0, NULL);
             actor->Enable();
             actor->mFieldFlags = actor->mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
@@ -908,7 +908,7 @@ void CFieldTargetClearState::RemoveGatheredPokemon(CFieldContext *context) {
         if (pokemon) {
             data = pokemon->mData;
             context->GetCompanions(-1)->RemoveFollower(pokemon);
-            gSaveData.RemovePartyPokemon(mPokemon[i]->mUnk_08);
+            gSaveData.RemovePartyPokemon(mPokemon[i]->mObjectId);
             CActorManage *manager = &gFieldPartyManage;
             manager->RemoveActor(mPokemon[i]);
             context->mPartyDataManage.DeleteData(data);
@@ -1382,7 +1382,7 @@ s32 CFieldTargetClearState::GetTargetObjectId() {
     CFieldTargetObject *target;
 
     target = mTargetObject;
-    return target ? target->mUnk_08 : 0;
+    return target ? target->mObjectId : 0;
 }
 
 void CFieldTargetClearState::QueuePokemonStreams() {
@@ -1457,7 +1457,7 @@ void CFieldTargetClearState::CreateLineActors() {
     for (i = 0; i < 0x11; i++) {
         actor = manager->mCache.TakeActor();
         actor->SetData(data, NULL);
-        actor->mUnk_08 = i | 0x40000000;
+        actor->mObjectId = i | 0x40000000;
         if (i == 0) {
             actor->SetAnim(1, 0);
             sortKey += 0x100;
@@ -1580,7 +1580,7 @@ s32 CFieldTargetClearState::GetPartyIndex(CActor *actor) {
     u32 objectId;
     s32 index;
 
-    objectId = actor->mUnk_08;
+    objectId = actor->mObjectId;
     index = 0;
     for (; index < 8;) {
         if (!(objectId != gSaveData.GetPartyObjectId(index, -1))) {
@@ -1719,7 +1719,7 @@ BOOL CFieldTargetClearState::UpdatePokemonExit() {
 }
 
 static inline s32 GetObjectId(CActor *actor) {
-    return actor->mUnk_08;
+    return actor->mObjectId;
 }
 
 void CFieldTargetClearState::SetOtherActorsEnabled(BOOL isEnabled) {
@@ -1731,7 +1731,7 @@ void CFieldTargetClearState::SetOtherActorsEnabled(BOOL isEnabled) {
         if (item) {
             s32 j;
             for (j = 0; j < mPokemonCount; j++) {
-                if (GetObjectId(item) == mPokemon[j]->mUnk_08) {
+                if (GetObjectId(item) == mPokemon[j]->mObjectId) {
                     break;
                 }
             }

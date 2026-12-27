@@ -179,4 +179,4 @@ void CSkyDirectionActor::UpdateAlphaChange() {
 
 CSkyDirectionActor::~CSkyDirectionActor() {}
 
-typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 } Unkov003_0210bb3cE;
+typedef enum { GX_BG_COLORMODE_16 = 0, GX_BG_COLORMODE_256 = 1 } GXBGColorMode;

@@ -299,7 +299,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         s = (CFieldActor *) gFieldPartyNpcManage.AddActor(s, FALSE);
                         s->SetPosition(&v);
                         s->SetData(r, a1->GetPartyNpcVramBlock(i));
-                        s->mUnk_08 = mPartyNpcObjectIds[i];
+                        s->mObjectId = mPartyNpcObjectIds[i];
                         s->Enable();
                         s->SetAnim(1, 0);
                         s->SetFacingAngle(0);
@@ -327,7 +327,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                                                ->CActorManage::AddActor(a1->GetPartyPokemon(n), FALSE);
                         s->ResetPokemonFields();
                         s->mIsPartyMember = TRUE;
-                        s->mUnk_08 = mPartyObjectIds[i];
+                        s->mObjectId = mPartyObjectIds[i];
                         s->mPokeParam = d;
                         s->mPokemonId = mPartyPokemonIds[i];
                         mPartyPokemonIds[i] = -1;
@@ -360,7 +360,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         CActor *s = gFieldEventActorManage.AddActor(NULL, TRUE);
                         s->SetPosition(&v);
                         s->SetData(r, NULL);
-                        s->mUnk_08 = i | 0x40000000;
+                        s->mObjectId = i | 0x40000000;
                         s->SetAnim(1, 0);
                         s->SetFacingAngle(0);
                         s->SetFacingMode(1, NULL);
@@ -403,7 +403,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                                                    ->CActorManage::AddActor(a1->GetPartyPokemon(n), FALSE);
                             s->ResetPokemonFields();
                             s->mIsPartyMember = TRUE;
-                            s->mUnk_08 = mPartyObjectIds[i];
+                            s->mObjectId = mPartyObjectIds[i];
                             s->mPokeParam = d;
                             s->mPokemonId = mPartyPokemonIds[i];
                             mPartyPokemonIds[i] = -1;
@@ -483,7 +483,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     s = (CFieldActor *) gFieldPartyNpcManage.AddActor(s, FALSE);
                     s->SetPosition(&v);
                     s->SetData(r, a1->GetPartyNpcVramBlock(i));
-                    s->mUnk_08 = mPartyNpcObjectIds[i];
+                    s->mObjectId = mPartyNpcObjectIds[i];
                     s->Enable();
                     s->SetAnim(1, 0);
                     s->SetFacingAngle(0);
@@ -502,7 +502,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     CActor *s = gFieldEventActorManage.AddActor(NULL, TRUE);
                     s->SetPosition(&v);
                     s->SetData(r, NULL);
-                    s->mUnk_08 = mLoadingRequest | 0x40000000;
+                    s->mObjectId = mLoadingRequest | 0x40000000;
                     s->SetAnim(1, 0);
                     s->SetFacingAngle(0);
                     s->SetFacingMode(1, NULL);

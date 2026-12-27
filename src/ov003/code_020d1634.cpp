@@ -56,7 +56,7 @@ s32 GetCapturePokemonObjectId(s32 index) {
         pokemonIterator = &iterator;
         do {
             if (count == index) {
-                return pokemon->mUnk_08 & 0xff;
+                return pokemon->mObjectId & 0xff;
             }
             count++;
             pokemon = pokemonIterator->Next();

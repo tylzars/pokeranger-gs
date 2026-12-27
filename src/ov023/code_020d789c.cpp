@@ -63,7 +63,7 @@ void CWaterEnvEffectManage::InitEffects(CActorDataManage *dataManage) {
         mActors[index]->mDrawImp.mPolygonId = 2;
         mActors[index]->Disable();
         objectId = index | 0x30000000;
-        mActors[index]->mUnk_08 = objectId;
+        mActors[index]->mObjectId = objectId;
     }
 }
 

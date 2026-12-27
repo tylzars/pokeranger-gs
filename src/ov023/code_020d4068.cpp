@@ -49,10 +49,10 @@ void CWaterShotObjectManage::InitShots() {
     do {
         if (i == 0) {
             shot = (CActorEffect *) new CWaterLaser;
-            shot->mUnk_08 = i | 0x20010000;
+            shot->mObjectId = i | 0x20010000;
         } else {
             shot = new CWaterShotObject;
-            shot->mUnk_08 = i | 0x20000000;
+            shot->mObjectId = i | 0x20000000;
         }
         shot->mUsesFixedSortKey = TRUE;
         actor = shot;
@@ -77,7 +77,7 @@ CActor *CWaterShotObjectManage::FindFreeShot(s32 type) {
         for (i = 0; i < capacity; i++) {
             actor = actors[i];
             if (actor->mEnabled == 0) {
-                if (type == (0xfff & ((u32) actor->mUnk_08 >> 0x10))) {
+                if (type == (0xfff & ((u32) actor->mObjectId >> 0x10))) {
                     return actor;
                 }
             }
@@ -140,7 +140,7 @@ s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, struct WaterS
                 laser->mSpeed = params->mSpeed;
                 laser->mDamage = params->mDamage;
                 StartWaterLaser(laser, shooter, params, *(Vec2 *) &request);
-                return (u16) laser->mUnk_08;
+                return (u16) laser->mObjectId;
             }
         } else {
             shot = (CWaterShotObject *) manage->FindFreeShot(WATER_SHOT_TYPE_OBJECT);
@@ -184,7 +184,7 @@ s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, struct WaterS
                         shot->SetDrawRotation(0x4000);
                         break;
                 }
-                return (u16) shot->mUnk_08;
+                return (u16) shot->mObjectId;
             }
         }
     }
@@ -253,7 +253,7 @@ BOOL CWaterShotObjectManage::IsShotActive(s32 shotIndex) {
     state = 0;
     if (actors) {
         actor = actors[shotIndex];
-        type = 0xfff & ((u32) actor->mUnk_08 >> 0x10);
+        type = 0xfff & ((u32) actor->mObjectId >> 0x10);
         switch (type) {
             case WATER_SHOT_TYPE_OBJECT:
                 if (actor) {

@@ -30,7 +30,7 @@ class CSkyCaptureAfterState : public CSkyState {
 public:
     CSkyCaptureAfterState();
     ~CSkyCaptureAfterState() {}
-    virtual void Enter(CStaffrollContext *context);
+    virtual void Enter(CSkyContext *context);
     virtual void Proc(class CSkyContext *context, s32 frames);
     virtual void Draw();
     virtual void Leave(class CSkyContext *context);
@@ -48,7 +48,7 @@ public:
 class CSkyEventFlightState : public CSkyState, public CDrawable {
 public:
     CSkyEventFlightState();
-    virtual void Enter(CStaffrollContext *context);
+    virtual void Enter(CSkyContext *context);
     virtual void Proc(class CSkyContext *context, s32 frames);
     virtual void Draw();
     virtual void Leave(class CSkyContext *context);
@@ -64,7 +64,7 @@ class CSkyExitState : public CSkyState {
 public:
     CSkyExitState();
     ~CSkyExitState() {}
-    virtual void Enter(CStaffrollContext *context);
+    virtual void Enter(CSkyContext *context);
     virtual void Proc(class CSkyContext *context, s32 frames);
     virtual void Draw();
     virtual void Leave(class CSkyContext *context);
@@ -103,8 +103,8 @@ public:
 struct SkyMenuPlace {
     /* 0 */ s32 mPlaceId;
     /* 4 */ s32 mNameIndex;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+    /* 8 */ s32 mFieldIndex;
+    /* c */ s32 mIconKind;
 };
 
 class CSkyMenuState : public CSkyState {
@@ -112,7 +112,7 @@ public:
     CSkyMenuState();
     ~CSkyMenuState() {}
     void ListPlaces();
-    virtual void Enter(CStaffrollContext *context);
+    virtual void Enter(CSkyContext *context);
     virtual void Proc(class CSkyContext *context, s32 frames);
     virtual void Draw();
     virtual void UpdateAfterVBlank();

@@ -95,7 +95,7 @@ CSkyMenuState gSkyMenuState;
 
 CSkyMenuState::CSkyMenuState() {}
 
-void CSkyMenuState::Enter(CStaffrollContext *context) {
+void CSkyMenuState::Enter(CSkyContext *context) {
     context->HideControls();
     MIi_CpuClear16(0, mScrollBuffers, 0x600);
     mScrollBufferIndex = 0;
@@ -282,7 +282,7 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
             if (messageWindow->IsMessageActive() == 0 && messageWindow->UpdateChoice() == 0) {
                 messageWindow->CloseMessageWindow();
                 if (messageWindow->GetChoice() == MESSAGE_CHOICE_LEFT) {
-                    gSkyToFieldIndex = mPlaces[mSelectedIndex].mUnk_08;
+                    gSkyToFieldIndex = mPlaces[mSelectedIndex].mFieldIndex;
                     gSoundManager.StartSeqArc(0x1c8);
                     skyContext->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
                     skyContext->mScriptPlayer.StartFunction("descent");
@@ -405,8 +405,8 @@ void CSkyMenuState::ListPlaces() {
                 if (saveData->GetBlock()->mAreaFlags[areaIndex] == 1) {
                     mPlaces[mPlaceCount].mPlaceId = placeId;
                     mPlaces[mPlaceCount].mNameIndex = placeRow->mNameMessageIndex;
-                    mPlaces[mPlaceCount].mUnk_08 = trigger->mFieldIndex;
-                    mPlaces[mPlaceCount].mUnk_0c = placeRow->mIconKind;
+                    mPlaces[mPlaceCount].mFieldIndex = trigger->mFieldIndex;
+                    mPlaces[mPlaceCount].mIconKind = placeRow->mIconKind;
                     mPlaceCount++;
                 }
             }
@@ -542,7 +542,7 @@ void CSkyMenuState::BuildScreenMap() {
 
     for (i = 0; i < mPlaceCount; i++) {
         u16 *dst = &screen[(i * 2 + 2) * 32 + 9];
-        u16 *src = mPlaces[i].mUnk_0c == 0 ? &screen[24 * 32] : &screen[24 * 32 + 2];
+        u16 *src = mPlaces[i].mIconKind == 0 ? &screen[24 * 32] : &screen[24 * 32 + 2];
         dst[0] = src[0];
         dst[1] = src[1];
         dst[32] = src[32];

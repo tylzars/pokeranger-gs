@@ -477,8 +477,8 @@ void CDoubleScreenObjectManage::InitObjects() {
         v3 = (CDoubleScreenObject *) AddActor(NULL, TRUE);
         v3->SetupIcon();
         v3->Disable();
-        v3->mUnk_08 = 0;
-        v3->mUnk_08 |= v2 | DOUBLE_SCREEN_OBJECT_ID_FLAG;
+        v3->mObjectId = 0;
+        v3->mObjectId |= v2 | DOUBLE_SCREEN_OBJECT_ID_FLAG;
         v3->mDrawImp.mPolygonId = v1;
         v3->mUsesFixedSortKey = TRUE;
         v1++;
@@ -498,7 +498,7 @@ void CDoubleScreenObjectManage::UpdateActors(s32 frames) {
         for (i = 0; i < mCapacity; i++) {
             actor = mActors[i];
             if (actor && actor->mEnabled != FALSE) {
-                mUpdatingObjectId = (u16) actor->mUnk_08;
+                mUpdatingObjectId = (u16) actor->mObjectId;
                 updatedActor = mActors[i];
                 updatedActor->Update(1);
             }

@@ -90,7 +90,7 @@ SkyBackground::SkyBackground() {
 
 SkyBackground::~SkyBackground() {}
 
-typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 } Unkov003_0210bb3cE;
+typedef enum { GX_BG_COLORMODE_16 = 0, GX_BG_COLORMODE_256 = 1 } GXBGColorMode;
 
 void SkyBackground::Load() {
     s32 fileId;
@@ -106,7 +106,7 @@ void SkyBackground::Load() {
     DC_StoreAll();
     screenData = mBgFiles.mScreenFile.mScreenData;
     width = screenData->mWidth;
-    Unkov003_0210bb3cE colorMode = (screenData->mColorMode == 0) ? Unkov003_0210bb3cE_0 : Unkov003_0210bb3cE_1;
+    GXBGColorMode colorMode = (screenData->mColorMode == 0) ? GX_BG_COLORMODE_16 : GX_BG_COLORMODE_256;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) |
                     (FindScreenSize(gSkyBackgroundScreenSizes, width, screenData->mHeight) << 0xe) |
                     (colorMode * 0x80) | 0xc10 | 0x1000;

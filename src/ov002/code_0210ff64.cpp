@@ -103,7 +103,7 @@ s32 CCommuContext::RequestCaptureStart(u16 pokemonId, u16 captureTarget, BOOL is
         }
     }
     SetCaptureBgIndex(bgIndex);
-    return ((UnkVirtuals *) this)->func_v38(seqKind);
+    SetCaptureSeqKind(seqKind);
 }
 
 static inline BOOL IsPointInRect(const RectS32 &rect, const Vec2 &point) {

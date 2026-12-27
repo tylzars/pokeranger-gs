@@ -68,7 +68,7 @@ void CSkyEnemyObjectManage::InitEnemies(SkyCamera *camera) {
         }
         enemy->mFlags |= SKY_ACTOR_CAMERA_ROLL;
         enemy->Disable();
-        enemy->mUnk_08 = index | 0x10000000;
+        enemy->mObjectId = index | 0x10000000;
     }
 }
 
@@ -81,7 +81,7 @@ void CSkyEnemyObjectManage::UpdateActors(s32 frames) {
         for (index = 0; index < mCapacity; index++) {
             actor = mActors[index];
             if (actor && actor->mEnabled) {
-                mUpdatingEnemyId = (u16) actor->mUnk_08;
+                mUpdatingEnemyId = (u16) actor->mObjectId;
                 updatedActor = mActors[index];
                 updatedActor->Update(1);
             }

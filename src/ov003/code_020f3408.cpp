@@ -54,7 +54,7 @@ CCapturePokemon *CCapturePokemonManage::FindPokemon(s32 objectId) {
     if (pokemon) {
         iteratorPtr = &iterator;
         do {
-            if (objectId == pokemon->mUnk_08) {
+            if (objectId == pokemon->mObjectId) {
                 return pokemon;
             }
             pokemon = CCapturePokemonManage::Next(iteratorPtr);
@@ -161,7 +161,7 @@ CCapturePokemon *CCapturePokemonManage::AddInfoPokemon(struct CaptureParentPokem
     pokemon = (CCapturePokemon *) CActorManage::AddActor(freeActor, FALSE);
     pokemon->InitPokemon();
     pokemon->mPokemonId = info->mPokemonId;
-    pokemon->mUnk_08 = info->mObjectId;
+    pokemon->mObjectId = info->mObjectId;
     pokemon->LoadPokemon(info->mPokemonId);
     pokemon->LoadScript();
     state->Reset();
@@ -234,7 +234,7 @@ CCapturePokemon *CCapturePokemonManage::AddEntryPokemon(s32 index, s32 count, Ca
     pokemon = (CCapturePokemon *) CActorManage::AddActor(freeActor, FALSE);
     pokemon->InitPokemon();
     pokemon->mPokemonId = entry->mPokemonId;
-    pokemon->mUnk_08 = index;
+    pokemon->mObjectId = index;
     pokemon->LoadPokemon(entry->mPokemonId);
     param = pokemon->mCaptureParam;
     pokemon->SetGuardState(entry->mGuardState, TRUE);
@@ -272,7 +272,7 @@ CCapturePokemon *CCapturePokemonManage::AddPokemonActor(s32 index, s32 count, Ca
     pokemon = (CCapturePokemon *) CActorManage::AddActor(actor, TRUE);
     pokemon->InitPokemon();
     pokemon->mPokemonId = entry->mPokemonId;
-    pokemon->mUnk_08 = index;
+    pokemon->mObjectId = index;
     pokemon->LoadPokemon(entry->mPokemonId);
     param = pokemon->mCaptureParam;
     pokemon->SetGuardState(entry->mGuardState, TRUE);
@@ -398,7 +398,7 @@ s32 CCapturePokemonManage::GetCircleHitBits(CaptureHitCircle *circle) {
             if (pokemon->mCaptureStatus == 0) {
                 actor = pokemon;
                 if (actor->IsHitByCircle(circle) != FALSE) {
-                    bits = (bits | (1 << pokemon->mUnk_08)) & 0xff;
+                    bits = (bits | (1 << pokemon->mObjectId)) & 0xff;
                 }
             }
             pokemon = CCapturePokemonManage::Next(&iterator);
@@ -424,7 +424,7 @@ s32 CCapturePokemonManage::GetSegmentHitBits(Vec2 *hitPoints, HitSegment *segmen
                 actor = pokemon;
                 if (actor->IntersectSegment(nextHitPoint, segment, radius) != FALSE) {
                     nextHitPoint++;
-                    bits = (bits | (1 << pokemon->mUnk_08)) & 0xff;
+                    bits = (bits | (1 << pokemon->mObjectId)) & 0xff;
                 }
             }
             pokemon = CCapturePokemonManage::Next(&iterator);

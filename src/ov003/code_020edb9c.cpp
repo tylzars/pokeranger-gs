@@ -717,7 +717,7 @@ void CCapturePokemon::UpdateDelayedHit(s32 frames) {
         timeLeft = hitTimer - 1;
         mDelayedHitTimer = timeLeft;
         if ((timeLeft & 0xff) == 0) {
-            gCaptureCommandManage->ApplyDelayedHit(mUnk_08 & 0xff);
+            gCaptureCommandManage->ApplyDelayedHit(mObjectId & 0xff);
         }
     }
     lockTimer = mDelayedHitLockTimer;

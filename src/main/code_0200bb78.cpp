@@ -34,7 +34,7 @@ void CTextureBase::SetCharData(NNSG2dCharacterData *charData, s32 a2) {
         mData = size;
     }
     mSize = (int) size;
-    mUnk_08 = 1;
+    mColor0Transparent = 1;
     mUnk_18 = a2;
     mUnk_1a = 0;
 }

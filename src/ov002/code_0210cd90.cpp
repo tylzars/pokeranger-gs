@@ -374,7 +374,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
         if (pokemon == NULL) {
             continue;
         }
-        u16 pokemonIndex = pokemon->mUnk_08;
+        u16 pokemonIndex = pokemon->mObjectId;
         if (IsBitInMask(shownBits, pokemonIndex) && !IsBitInMask(caughtBits, pokemonIndex)) {
             if (!pokemon->mEnabled) {
                 pokemon->mAlpha = 0;
@@ -425,7 +425,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
                 if (targetObject->mKind == 26) {
                     ((CFieldTargetObjectTreasureBox *) targetObject)->UpdateContents();
                 }
-                u16 actorId = targetObject->mUnk_08;
+                u16 actorId = targetObject->mObjectId;
                 commuData->SetActorState(actorId, (u8) targetObject->GetCommuState());
             }
         } else {
@@ -803,7 +803,7 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
     for (s32 i = 0; i < objectCount; i++) {
         if (params->mMapId == gCommuData.mAreaObjects[i].mArea) {
             CFieldTargetObject *box = targetObjects->AddTargetObject(26);
-            box->mUnk_08 = nextObjectId;
+            box->mObjectId = nextObjectId;
             nextObjectId++;
             box->SetData(boxData, NULL);
             box->SetPositionXY(0, 0);
@@ -840,7 +840,7 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
         if (pokemon == NULL) {
             continue;
         }
-        u16 pokemonIndex = pokemon->mUnk_08;
+        u16 pokemonIndex = pokemon->mObjectId;
         if (IsBitInMaskTwin(shownBits, pokemonIndex) && !IsBitInMaskTwin(caughtBits, pokemonIndex)) {
             pokemon->Enable();
             pokemon->mIsShown = TRUE;
@@ -1088,7 +1088,7 @@ void CCommuContext::PlaceTreasureBox(s32 objectIndex, BOOL enablesBox) {
     struct CommuAreaObject *areaObject = &gCommuData.mAreaObjects[objectIndex];
     box = mTargetObjectManage->GetActor(areaObject->mActorIndex);
     recordIndex = areaObject->mPokemonIndex;
-    actorId = box->mUnk_08 & 0xff;
+    actorId = box->mObjectId & 0xff;
     u32 groupIndex = recordIndex / 3;
     box->SetPositionXY((u16) (GetAreaGroupPokemonTwin(recordIndex / 3, recordIndex % 3)->mX & 0x3fff) << 12,
                        (u16) (GetAreaGroupPokemonTwin(groupIndex, recordIndex % 3)->mY & 0x3fff) << 12);
@@ -1244,7 +1244,7 @@ void CCommuContext::CheckStateChange() {
         CFieldWildPokemon *pokemon = FindWildPokemonAtPlayer();
 
         if (pokemon != NULL) {
-            RequestCaptureStart(pokemon->mPokemonId, pokemon->mUnk_08, FALSE);
+            RequestCaptureStart(pokemon->mPokemonId, pokemon->mObjectId, FALSE);
         }
     }
     if (HasAnyBitLong(gCommuData.mPlayerStatuses[0].mFlags, 0x2000000000000)) {

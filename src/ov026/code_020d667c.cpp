@@ -405,28 +405,28 @@ void CMultiPlayPartnerInfo::DrawLevelGauge(s32 row, s32 level, s32 pendingLevel)
 
 s32 MultiPartnerParam::GetThirdValue(s32 level) {
     if (level == 1) {
-        return mThirdValueLevel1;
+        return mThirdValues[0];
     }
     if (level == 2) {
-        return mThirdValueLevel2;
+        return mThirdValues[1];
     }
     if (level == 3) {
-        return mThirdValueLevel3;
+        return mThirdValues[2];
     }
-    return level == 4 ? mThirdValueLevel4 : mThirdValueLevel5;
+    return level == 4 ? mThirdValues[3] : mThirdValues[4];
 }
 
 s32 MultiPartnerParam::GetSecondFrames(s32 level) {
     if (level == 1) {
-        return mSecondFramesLevel1;
+        return mSecondFrames[0];
     }
     if (level == 2) {
-        return mSecondFramesLevel2;
+        return mSecondFrames[1];
     }
     if (level == 3) {
-        return mSecondFramesLevel3;
+        return mSecondFrames[2];
     }
-    return level == 4 ? mSecondFramesLevel4 : mSecondFramesLevel5;
+    return level == 4 ? mSecondFrames[3] : mSecondFrames[4];
 }
 
 s32 CMultiPlayPartnerInfo::GetMessageIndex(s32 pokemonId) {

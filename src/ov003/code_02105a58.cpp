@@ -67,9 +67,9 @@ CSkyCaptureState gSkyCaptureState;
 
 CSkyCaptureState::CSkyCaptureState() {}
 
-void CSkyCaptureState::Enter(CStaffrollContext *context) {
+void CSkyCaptureState::Enter(CSkyContext *context) {
     CSkyCaptureState *self = this;
-    CStaffrollContext *skyContext = context;
+    CSkyContext *skyContext = context;
     CPlayerGauge *playerGauge __attribute__((aligned(4)));
     CPlayerGauge *gauge;
 
@@ -355,7 +355,7 @@ void CSkyCaptureState::SpawnNextPokemon(CSkyContext *context) {
     usedMask = 0;
     actor = iterator.Next();
     while (actor) {
-        usedMask |= 1 << actor->mUnk_08;
+        usedMask |= 1 << actor->mObjectId;
         actor = iterator.Next();
     }
     for (objectId = 0; objectId < 8; objectId++) {

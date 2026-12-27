@@ -112,7 +112,7 @@ void CFieldChargeState::Leave(CFieldContext *context) {
     if (mPokemon && mRemovesPokemon != FALSE) {
         ActorData *actorData = mPokemon->mData;
         context->GetCompanions(-1)->RemoveFollower(mPokemon);
-        gSaveData.RemovePartyPokemon(mPokemon->mUnk_08);
+        gSaveData.RemovePartyPokemon(mPokemon->mObjectId);
         CActorManage *manage = &gFieldPartyManage;
         manage->RemoveActor(mPokemon);
         context->mPartyDataManage.DeleteData(actorData);

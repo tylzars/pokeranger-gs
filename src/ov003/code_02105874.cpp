@@ -66,9 +66,9 @@ CSkyNormalState gSkyNormalState;
 
 CSkyNormalState::CSkyNormalState() {}
 
-void CSkyNormalState::Enter(CStaffrollContext *context) {
+void CSkyNormalState::Enter(CSkyContext *context) {
     CSkyNormalState *self = this;
-    CStaffrollContext *skyContext = context;
+    CSkyContext *skyContext = context;
     class SoundManager *soundManager;
 
     self->mPlayerControl.Init(skyContext);

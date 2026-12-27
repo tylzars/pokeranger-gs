@@ -824,12 +824,12 @@ s32 CMultiPlayLevelUpScene::GetFirstCost(s32 level) {
 
     partnerParam = gMultiPartnerTable.GetEntry(mPartnerIndex);
     if (level == 1) {
-        return partnerParam->mFirstCostLevel1;
+        return partnerParam->mFirstCosts[0];
     }
     if (level == 2) {
-        return partnerParam->mFirstCostLevel2;
+        return partnerParam->mFirstCosts[1];
     }
-    return level == 3 ? partnerParam->mFirstCostLevel3 : partnerParam->mFirstCostLevel4;
+    return level == 3 ? partnerParam->mFirstCosts[2] : partnerParam->mFirstCosts[3];
 }
 
 s32 CMultiPlayLevelUpScene::GetSecondCost(s32 level) {
@@ -837,12 +837,12 @@ s32 CMultiPlayLevelUpScene::GetSecondCost(s32 level) {
 
     partnerParam = gMultiPartnerTable.GetEntry(mPartnerIndex);
     if (level == 1) {
-        return partnerParam->mSecondCostLevel1;
+        return partnerParam->mSecondCosts[0];
     }
     if (level == 2) {
-        return partnerParam->mSecondCostLevel2;
+        return partnerParam->mSecondCosts[1];
     }
-    return level == 3 ? partnerParam->mSecondCostLevel3 : partnerParam->mSecondCostLevel4;
+    return level == 3 ? partnerParam->mSecondCosts[2] : partnerParam->mSecondCosts[3];
 }
 
 s32 CMultiPlayLevelUpScene::GetThirdCost(s32 level) {
@@ -850,12 +850,12 @@ s32 CMultiPlayLevelUpScene::GetThirdCost(s32 level) {
 
     partnerParam = gMultiPartnerTable.GetEntry(mPartnerIndex);
     if (level == 1) {
-        return partnerParam->mThirdCostLevel1;
+        return partnerParam->mThirdCosts[0];
     }
     if (level == 2) {
-        return partnerParam->mThirdCostLevel2;
+        return partnerParam->mThirdCosts[1];
     }
-    return level == 3 ? partnerParam->mThirdCostLevel3 : partnerParam->mThirdCostLevel4;
+    return level == 3 ? partnerParam->mThirdCosts[2] : partnerParam->mThirdCosts[3];
 }
 
 void CMultiPlayLevelUpScene::InitBottomButtonRects() {

@@ -532,7 +532,7 @@ BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
                     mIsReached = FALSE;
                 } else {
                     mHasNothingToTake = TRUE;
-                    MarkOwnOpenedBox(mUnk_08);
+                    MarkOwnOpenedBox(mObjectId);
                 }
             }
             break;
@@ -544,7 +544,7 @@ BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
                     mIsReached = FALSE;
                 } else {
                     mHasNothingToTake = TRUE;
-                    MarkOwnOpenedBox(mUnk_08);
+                    MarkOwnOpenedBox(mObjectId);
                 }
             }
             break;
@@ -556,7 +556,7 @@ BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
                     mIsReached = FALSE;
                 } else {
                     mHasNothingToTake = TRUE;
-                    MarkOwnOpenedBox(mUnk_08);
+                    MarkOwnOpenedBox(mObjectId);
                 }
             }
             break;
@@ -569,7 +569,7 @@ BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
                     mIsReached = FALSE;
                 } else {
                     mHasNothingToTake = TRUE;
-                    MarkOwnOpenedBox(mUnk_08);
+                    MarkOwnOpenedBox(mObjectId);
                 }
             }
             break;
@@ -601,7 +601,7 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
     u64 takenBits;
     u64 *takenPointer;
     CCommuDataManager *commuData;
-    boxId = mUnk_08 & 0xff;
+    boxId = mObjectId & 0xff;
     commuData = gCommuDataManager;
     if (mState == 2 || mState == 6) {
         if (HasAnyBitLong(gCommuData.mTakenBoxes, (u64) 1 << boxId)) {
@@ -709,7 +709,7 @@ s32 CActor::FindClearingCommuPlayer() {
             playerState = player->mMoveState;
             if (playerState == 9) {
                 targetId = player->mClearingObjectId;
-                objectId = mUnk_08;
+                objectId = mObjectId;
                 if (targetId == objectId) {
                     return index;
                 }

@@ -633,7 +633,7 @@ void CSkyContext::ClearUnusedString() {
     MI_CpuFill8(mUnusedString, 0, 0x20);
 }
 
-struct LoadedMessageFile *CStaffrollContext::LoadMessageFile(s32 fileId) {
+struct LoadedMessageFile *CSkyContext::LoadMessageFile(s32 fileId) {
     s32 count;
     s32 i;
     struct LoadedMessageFile *file;
@@ -712,7 +712,7 @@ void CSkyContext::UnloadObjFiles() {
     mObjFiles.UnloadPaletteFile();
 }
 
-void CStaffrollContext::ShowControls() {
+void CSkyContext::ShowControls() {
     CPlayerGauge *gauge;
 
     gauge = gPlayerGauge;
@@ -726,7 +726,7 @@ void CStaffrollContext::ShowControls() {
     mControls.mFlags |= SKY_CONTROL_SHOWN;
 }
 
-void CStaffrollContext::HideControls() {
+void CSkyContext::HideControls() {
     CPlayerGauge *gauge;
 
     gauge = gPlayerGauge;

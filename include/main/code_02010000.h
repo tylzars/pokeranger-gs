@@ -133,7 +133,7 @@ public:
     };
 
     CActor()
-        : mEnabled(0), mUsesAngleSnap(0), mUnk_08(-1), mAnimId(0), mAnim(0), mAnimSpeed(0x1000),
+        : mEnabled(0), mUsesAngleSnap(0), mObjectId(-1), mAnimId(0), mAnim(0), mAnimSpeed(0x1000),
           mTransferredCellIndex(-1), mData(0), mFacingMode(0), mFacingAngle(0), mUsesFixedSortKey(0), mSortOffsetY(0),
           mFixedSortKey(0), mAlpha(0x1f), mElapsedFrames(1), mDrawImp(this) {}
     virtual ~CActor();
@@ -190,7 +190,7 @@ public:
 
     /* 004 */ u32 mEnabled : 1;
     /* 004 */ u32 mUsesAngleSnap : 1;
-    /* 008 */ s32 mUnk_08;
+    /* 008 */ s32 mObjectId;
     /* 00c */ s32 mAnimId;
     /* 010 */ struct ActorAnim *mAnim;
     /* 014 */ s32 mAnimSpeed;

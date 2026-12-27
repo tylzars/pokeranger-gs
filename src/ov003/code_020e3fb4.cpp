@@ -68,7 +68,7 @@ BOOL CCapturePlayer::ExecCircleCommand(union CaptureCommandArgs *command) {
     pokemon = CCapturePokemonManage::Next(&iterator);
     if (pokemon != NULL) {
         do {
-            objectId = pokemon->mUnk_08 & 0xff;
+            objectId = pokemon->mObjectId & 0xff;
             if ((args[2] & (1 << objectId)) != 0) {
                 damage = ComputeCircleDamage(pokemon, hitKind, otherIndex);
                 if (args[1] != 0) {
@@ -145,7 +145,7 @@ BOOL CCapturePlayer::ExecAssistCommand(CaptureAssistHitArgs *command) {
         pokemon = CCapturePokemonManage::Next(&iterator);
         if (pokemon) {
             do {
-                objectId = pokemon->mUnk_08 & 0xff;
+                objectId = pokemon->mObjectId & 0xff;
                 if ((command->mHitMask & (1 << objectId)) != 0) {
                     assistKind = skillData->mAssistKind;
                     statusBits = 0;
@@ -199,7 +199,7 @@ BOOL CCapturePlayer::ExecPichuSupportCommand(CaptureSupportHitArgs *command) {
         if (pokemon) {
             shortDamage = damage;
             do {
-                objectId = pokemon->mUnk_08 & 0xff;
+                objectId = pokemon->mObjectId & 0xff;
                 if ((command->mHitMask & (1 << objectId)) != 0) {
                     commands->StoreSkillHit(objectId, shortDamage, statusBits, duration);
                 }

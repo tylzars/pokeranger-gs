@@ -94,7 +94,7 @@ void LoadChargePointGraphics(void) {
     InitCommandList(&writer, gChargePointCommandList, 0x80);
     texture = gChargePointGraphics.mTexture;
     AddCommandListTexImageWrapper(&writer, texture->mFormat, 1, texture->mWidthCode, texture->mHeightCode, 0, 0,
-                                  texture->mUnk_08, (u16) texture->mVramKey * 0x8);
+                                  texture->mColor0Transparent, (u16) texture->mVramKey * 0x8);
     palette = gChargePointGraphics.mTexturePalette;
     AddCommandListTexPalette(&writer, (u16) palette->mVramKey * 0x8, palette->mFormat);
     AddCommandListBegin(&writer, 1);

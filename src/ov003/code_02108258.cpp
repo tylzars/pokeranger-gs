@@ -51,7 +51,7 @@ CSkyExitState gSkyExitState;
 
 CSkyExitState::CSkyExitState() {}
 
-void CSkyExitState::Enter(CStaffrollContext *context) {
+void CSkyExitState::Enter(CSkyContext *context) {
     context->mFlags = context->mFlags & ~1;
 }
 

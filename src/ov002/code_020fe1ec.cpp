@@ -609,7 +609,7 @@ BOOL CFieldWildPokemon::IsDisabledOrInParty() {
     s32 member;
 
     saveData = (&gSaveData);
-    objectId = mUnk_08;
+    objectId = mObjectId;
     isDisabled = TRUE;
     if ((saveData->GetBlock()->mDisabledWildPokemonBits & (1 << (u16) objectId)) == 0) {
         isDisabled = FALSE;
@@ -635,7 +635,7 @@ void CFieldWildPokemon::DisableLinkedTarget() {
         return;
     }
     target->Disable();
-    gSaveData.SetTargetObjectDisabled(((u32) target->mUnk_08 >> 16) & 0xfff, (u16) target->mUnk_08, TRUE);
+    gSaveData.SetTargetObjectDisabled(((u32) target->mObjectId >> 16) & 0xfff, (u16) target->mObjectId, TRUE);
 }
 
 void CFieldWildPokemon::EnableLinkedTarget() {
@@ -650,7 +650,7 @@ void CFieldWildPokemon::EnableLinkedTarget() {
     }
     target->Enable();
     target->SetPosition(GetPosition());
-    gSaveData.SetTargetObjectDisabled(((u32) target->mUnk_08 >> 16) & 0xfff, (u16) target->mUnk_08, FALSE);
+    gSaveData.SetTargetObjectDisabled(((u32) target->mObjectId >> 16) & 0xfff, (u16) target->mObjectId, FALSE);
 }
 
 static inline u32 GetActorIndex(CFieldActorManage *manage, CActor *actor) {
