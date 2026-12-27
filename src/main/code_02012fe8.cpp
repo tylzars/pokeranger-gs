@@ -14,6 +14,8 @@
 extern "C" void func_02074bb4(struct CommandListWriter *a0);
 extern "C" void func_02074da0(struct CommandListWriter *a0, s16 a1, s16 a2, s32 a3);
 
+void CActorManage::func_02012fe4() {}
+
 s32 func_02012fe8(s32 a0, s32 a1, s32 a2) {
     s32 v1;
 

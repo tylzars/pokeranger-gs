@@ -38,7 +38,6 @@ public:
         mUnk_12c = 0;
         mUnk_130 = 0;
     }
-    ~CFieldCompanionState() {}
     void func_ov002_020e946c(class CFieldPokemon *a1, s32 a2);
     void func_ov002_020e96cc(class CFieldPokemon *a1, s32 a2);
     void func_ov002_020e986c(class CFieldPokemon *a1, s32 a2);

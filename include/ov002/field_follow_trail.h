@@ -10,6 +10,7 @@ struct UnkS32x4;
 // The ring of points a follower walks, with its target, its leader and the offset from the target
 class CFieldFollowTrail {
 public:
+    ~CFieldFollowTrail() {}
     void func_ov002_020ebfe0(struct Unk020031ac *a1, struct Unk020031ac *a2, struct Unk020031ac *a3, s32 a4, s32 a5,
                              s32 a6);
     void func_ov002_020ec2b4(struct Unk020031ac *a1);

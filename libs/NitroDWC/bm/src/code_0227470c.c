@@ -24,7 +24,7 @@ extern u8 data_ov004_022ef440[32];
 
 void WaitByLoop(u32 count);
 
-u8 data_ov004_022ef440[32];
+u8 data_ov004_022ef440[32] __attribute__((aligned(32)));
 
 static inline BOOL SendNvramReadCommand(u32 address, u32 size, u8 *buffer) {
     if (PXI_SendWordByFifo(4, ((address >> 16) & 0xff) | 0x02002300, 0) < 0) {

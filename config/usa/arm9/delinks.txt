@@ -390,13 +390,14 @@ src/main/code_020103f4.cpp:
 
 // provisional: file name and boundaries
 src/main/code_02011854.cpp:
-    .text       start:0x02011854 end:0x02012fe8
+    complete
+    .text       start:0x02011854 end:0x02012fe4
     .data       start:0x020a2984 end:0x020a29e0
 
 // provisional: file name and boundaries
 src/main/code_02012fe8.cpp:
     complete
-    .text       start:0x02012fe8 end:0x02013b3c
+    .text       start:0x02012fe4 end:0x02013b3c
 
 // provisional: file name and boundaries
 src/main/code_02013b3c.cpp:
@@ -504,10 +505,16 @@ src/main/code_0202172c.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0202271c.cpp:
-    .text       start:0x0202271c end:0x020228ec
+    complete
+    .text       start:0x0202271c end:0x020227bc
+    .data       start:0x020a2ff0 end:0x020a3020
+
+// provisional: file name and boundaries
+src/main/code_020227bc.cpp:
+    complete
+    .text       start:0x020227bc end:0x020228ec
     .init       start:0x02095e40 end:0x02095e6c
     .ctor       start:0x020a1bc0 end:0x020a1bc4
-    .data       start:0x020a2ff0 end:0x020a3020
     .bss        start:0x020b61fc end:0x020b645c
 
 // provisional: file name and boundaries
@@ -1300,7 +1307,13 @@ src/main/code_02067948.cpp:
 
 // provisional: file name and boundaries
 src/main/code_02067d74.cpp:
-    .text       start:0x02067d74 end:0x020680f0
+    complete
+    .text       start:0x02067d74 end:0x02067e9c
+
+// provisional: file name and boundaries
+src/main/code_02067e9c.cpp:
+    complete
+    .text       start:0x02067e9c end:0x020680f0
 
 // provisional: file name and boundaries
 libs/NitroSystem/fnd/src/code_020680f0.c:
@@ -1506,6 +1519,7 @@ libs/NitroSystem/g2d/src/code_0206a564.c:
 
 // provisional: file name and boundaries
 libs/NitroSystem/g2d/src/code_0206a574.c:
+    complete
     .text       start:0x0206a574 end:0x0206aa7c
     .rodata     start:0x0209c9c0 end:0x0209c9f0
     .bss        start:0x020c2230 end:0x020c2240
@@ -1558,6 +1572,7 @@ libs/NitroSystem/g2d/src/code_0206c660.c:
 
 // provisional: file name and boundaries
 libs/NitroSystem/g2d/src/code_0206c82c.c:
+    complete
     .text       start:0x0206c82c end:0x0206c8b4
     .bss        start:0x020c2240 end:0x020c4640
 
@@ -2629,6 +2644,7 @@ libs/NitroSDK/fs/src/overlay_rom_loader.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0207da70.c:
+    complete
     .text       start:0x0207da70 end:0x0207de7c
     .rodata     start:0x020a18b4 end:0x020a18f4
     .data       start:0x020a9834 end:0x020a983c
