@@ -343,40 +343,40 @@ s32 GetPlayerSexSyscallTwin(void) {
     return gSaveData.GetSaveValue_inline()->mPlayerSex & 0xff;
 }
 
-s32 RunSkyScriptFunctionSyscall(UnkS32x7 *args) {
-    gCurrentSkyContext->mScriptPlayer.RunCommonOrOwnFunction((const char *) args->mUnk_00);
+s32 RunSkyScriptFunctionSyscall(s32 *args) {
+    gCurrentSkyContext->mScriptPlayer.RunCommonOrOwnFunction((const char *) args[0]);
     return 0;
 }
 
-s32 StartSkyScriptFunctionSyscall(UnkS32x7 *args) {
-    gCurrentSkyContext->mScriptPlayer.StartCommonOrOwnFunction((const char *) args->mUnk_00);
+s32 StartSkyScriptFunctionSyscall(s32 *args) {
+    gCurrentSkyContext->mScriptPlayer.StartCommonOrOwnFunction((const char *) args[0]);
     return 0;
 }
 
-s32 AddScaledSinSyscall(UnkS32x7 *args) {
+s32 AddScaledSinSyscall(ScaledAngleSyscallArgs *args) {
     s32 degrees;
     s32 sine;
     s32 radius;
 
-    degrees = args->mUnk_08;
+    degrees = args->mDegrees;
     sine = FX_SinCosTable_[((u16) ((degrees << 0x10) / 0x168) >> 4) * 2];
-    radius = args->mUnk_04;
-    return args->mUnk_00 + FX_Mul(sine, radius);
+    radius = args->mRadius;
+    return args->mBase + FX_Mul(sine, radius);
 }
 
-s32 AddScaledCosSyscall(UnkS32x7 *args) {
+s32 AddScaledCosSyscall(ScaledAngleSyscallArgs *args) {
     s32 degrees;
     s32 cosine;
     s32 radius;
 
-    degrees = args->mUnk_08;
+    degrees = args->mDegrees;
     cosine = FX_SinCosTable_[((u16) ((degrees << 0x10) / 0x168) >> 4 << 1) + 1];
-    radius = args->mUnk_04;
-    return args->mUnk_00 + FX_Mul(cosine, radius);
+    radius = args->mRadius;
+    return args->mBase + FX_Mul(cosine, radius);
 }
 
-s32 LoadSkyActorDataSyscall(UnkS32x7 *args) {
-    gCurrentSkyContext->mActorDataManage.FindOrLoadData(args->mUnk_00, -1, 5, 0, 0, 0, 0, 0, 0);
+s32 LoadSkyActorDataSyscall(s32 *args) {
+    gCurrentSkyContext->mActorDataManage.FindOrLoadData(args[0], -1, 5, 0, 0, 0, 0, 0, 0);
     return 0;
 }
 
@@ -389,26 +389,26 @@ BOOL IsSkyCaptureRequestedSyscall(void) {
     return gCurrentSkyContext->mNextState == SKY_STATE_CAPTURE_BEFORE;
 }
 
-s32 AddSkyCapturePokemonSyscall(UnkS32x5 *args) {
+s32 AddSkyCapturePokemonSyscall(AddSkyCapturePokemonSyscallArgs *args) {
     Vec2 position;
 
-    position.mX = args->mUnk_0c << 0xc;
-    position.mY = args->mUnk_10 << 0xc;
-    gSkyCaptureGroupTable.AddPokemon((u16) args->mUnk_00, -1, (u16) args->mUnk_04, args->mUnk_08, position);
+    position.mX = args->mX << 0xc;
+    position.mY = args->mY << 0xc;
+    gSkyCaptureGroupTable.AddPokemon((u16) args->mPokemonId, -1, (u16) args->mGuardState, args->mGroupIndex, position);
     return 0;
 }
 
-s32 PrintSkyCaptionSyscall(UnkS32x7 *args) {
+s32 PrintSkyCaptionSyscall(PrintSkyCaptionSyscallArgs *args) {
     u32 msgFile;
     s32 msgIndex;
     s32 posX;
     s32 style;
     SkyCaption *caption;
 
-    msgFile = args->mUnk_00;
-    msgIndex = args->mUnk_04;
-    posX = args->mUnk_08;
-    style = args->mUnk_0c;
+    msgFile = args->mFileId;
+    msgIndex = args->mMessageIndex;
+    posX = args->mX;
+    style = args->mStyle;
     caption = &gCurrentSkyContext->mCaption;
     if (caption != NULL) {
         caption->Print(msgFile, msgIndex, posX, style);
@@ -430,13 +430,13 @@ s32 HideSkyCaptionSyscall(void) {
     return 0;
 }
 
-s32 FadeSkyCaptionSyscall(UnkS32x7 *args) {
+s32 FadeSkyCaptionSyscall(FadeSkyCaptionSyscallArgs *args) {
     s32 alpha;
     s32 frames;
     SkyCaption *caption;
 
-    alpha = args->mUnk_00;
-    frames = args->mUnk_04;
+    alpha = args->mAlpha;
+    frames = args->mFrames;
     caption = &gCurrentSkyContext->mCaption;
     if (caption != NULL) {
         caption->StartFade(alpha, frames);
@@ -453,15 +453,15 @@ s32 SwitchSkyFlyBoostSyscall(s32 *args) {
     return 0;
 }
 
-s32 ChangeSkyEnvSpeedSyscall(UnkS32x7 *args) {
+s32 ChangeSkyEnvSpeedSyscall(ChangeSkyEnvSpeedSyscallArgs *args) {
     s32 startSpeed;
     s32 goalSpeed;
     s32 frames;
     class CSkyEnvEffectManage *envEffects;
 
-    startSpeed = args->mUnk_00;
-    goalSpeed = args->mUnk_04;
-    frames = args->mUnk_08;
+    startSpeed = args->mStartSpeed;
+    goalSpeed = args->mGoalSpeed;
+    frames = args->mFrames;
     envEffects = gCurrentSkyContext->mEnvEffectManage;
     if (envEffects != NULL) {
         envEffects->StartSpeedChange(startSpeed, goalSpeed, frames);
@@ -469,11 +469,11 @@ s32 ChangeSkyEnvSpeedSyscall(UnkS32x7 *args) {
     return 0;
 }
 
-s32 SetSkyEnvSpawnYSyscall(UnkS32x7 *args) {
+s32 SetSkyEnvSpawnYSyscall(s32 *args) {
     s32 spawnY;
     class CSkyEnvEffectManage *envEffects;
 
-    spawnY = args->mUnk_00 << 0xc;
+    spawnY = args[0] << 0xc;
     envEffects = gCurrentSkyContext->mEnvEffectManage;
     if (envEffects != NULL) {
         envEffects->mSpawnY = spawnY;
@@ -481,11 +481,11 @@ s32 SetSkyEnvSpawnYSyscall(UnkS32x7 *args) {
     return 0;
 }
 
-s32 SetSkyEnvSecondSpawnYSyscall(UnkS32x7 *args) {
+s32 SetSkyEnvSecondSpawnYSyscall(s32 *args) {
     s32 spawnY;
     class CSkyEnvEffectManage *envEffects;
 
-    spawnY = args->mUnk_00 << 0xc;
+    spawnY = args[0] << 0xc;
     envEffects = gCurrentSkyContext->mEnvEffectManage;
     if (envEffects != NULL) {
         envEffects->mSecondSpawnY = spawnY;
@@ -493,11 +493,11 @@ s32 SetSkyEnvSecondSpawnYSyscall(UnkS32x7 *args) {
     return 0;
 }
 
-s32 SetSkyEnvOffsetYSyscall(UnkS32x7 *args) {
+s32 SetSkyEnvOffsetYSyscall(s32 *args) {
     s32 offsetY;
     class CSkyEnvEffectManage *envEffects;
 
-    offsetY = args->mUnk_00 << 0xc;
+    offsetY = args[0] << 0xc;
     envEffects = gCurrentSkyContext->mEnvEffectManage;
     if (envEffects != NULL) {
         envEffects->mOffsetY = offsetY;
@@ -515,16 +515,16 @@ s32 EnableSkyEnvSecondSpawnSyscall(void) {
     return 0;
 }
 
-s32 AddSkyEncounterEffectSyscall(UnkS32x7 *args) {
+s32 AddSkyEncounterEffectSyscall(AddSkyEncounterEffectSyscallArgs *args) {
     s32 effectId;
     s32 slot;
     s32 y;
     struct Vec2 position;
 
-    effectId = gSkyEncounterEffectIds[args->mUnk_00];
+    effectId = gSkyEncounterEffectIds[args->mKind];
     slot = gEnvEffectManage.AddEffect(effectId);
-    y = args->mUnk_08 << 0xc;
-    position.mX = args->mUnk_04 << 0xc;
+    y = args->mY << 0xc;
+    position.mX = args->mX << 0xc;
     position.mY = y;
     gEnvEffectManage.SetSlotPosition(effectId, slot, &position);
     gEnvEffectManage.SetSlotDrawOrder(effectId, slot, 0xb01);
@@ -541,12 +541,12 @@ s32 SetSkyGaugeShownSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetSkyCaptureGroupSpawnLimitSyscall(UnkS32x7 *args) {
+s32 SetSkyCaptureGroupSpawnLimitSyscall(SetSkyCaptureGroupSpawnLimitSyscallArgs *args) {
     s32 group;
     s32 spawnLimit;
 
-    group = args->mUnk_00;
-    spawnLimit = args->mUnk_04;
+    group = args->mGroup;
+    spawnLimit = args->mSpawnLimit;
     if (group < 0xa) {
         gSkyCaptureGroupTable.mGroups[group].mSpawnLimit = spawnLimit;
     }
@@ -571,18 +571,18 @@ s32 SetSkyCameraAnglesSyscall(s32 *args) {
     return 0;
 }
 
-s32 AddSkyEncounterEffectAtOrderSyscall(UnkS32x7 *args) {
+s32 AddSkyEncounterEffectAtOrderSyscall(AddSkyEncounterEffectAtOrderSyscallArgs *args) {
     s32 kind;
     s32 y;
     s32 drawOrder;
     s32 slot;
     struct Vec2 position;
 
-    kind = args->mUnk_00;
-    y = args->mUnk_08 << 0xc;
-    position.mX = args->mUnk_04 << 0xc;
+    kind = args->mKind;
+    y = args->mY << 0xc;
+    position.mX = args->mX << 0xc;
     position.mY = y;
-    drawOrder = args->mUnk_0c;
+    drawOrder = args->mDrawOrder;
     if (kind == 0) {
         slot = gEnvEffectManage.AddEffect(0xf3);
         gEnvEffectManage.SetSlotPosition(0xf3, slot, &position);
@@ -605,8 +605,8 @@ s32 ReleaseBannerSyscallTwin(void) {
     return 0;
 }
 
-s32 StartSkyCameraPitchChangeSyscall(UnkS32x7 *args) {
-    gSkyCameras->StartPitchChange(args->mUnk_00, args->mUnk_04);
+s32 StartSkyCameraPitchChangeSyscall(StartSkyCameraPitchChangeSyscallArgs *args) {
+    gSkyCameras->StartPitchChange(args->mGoalPitch, args->mFrames);
     return 0;
 }
 
@@ -614,7 +614,7 @@ BOOL IsSkyCameraPitchChangingSyscall(void) {
     return gSkyCameras[0].mPitchFrameCount != 0;
 }
 
-s32 StartSkyPaletteFadeSyscall(UnkS32x7 *args) {
+s32 StartSkyPaletteFadeSyscall(StartSkyPaletteFadeSyscallArgs *args) {
     s32 fromIndex;
     s32 toIndex;
     s32 frames;
@@ -622,9 +622,9 @@ s32 StartSkyPaletteFadeSyscall(UnkS32x7 *args) {
     struct SkyBackground *background;
     class CSkyEnvEffectManage *envEffects;
 
-    fromIndex = args->mUnk_00;
-    toIndex = args->mUnk_04;
-    frames = args->mUnk_08;
+    fromIndex = args->mFromIndex;
+    toIndex = args->mToIndex;
+    frames = args->mFrames;
     context = gCurrentSkyContext;
     background = &context->mBackground;
     if (background != NULL) {
@@ -758,11 +758,11 @@ BOOL HasPokePortIdSyscall(s32 *args) {
     return FALSE;
 }
 
-s32 SetSkyCaptureMessageAndSeqSyscall(UnkS32x7 *args) {
+s32 SetSkyCaptureMessageAndSeqSyscall(SetSkyCaptureMessageAndSeqSyscallArgs *args) {
     s32 seqKind;
 
-    seqKind = args->mUnk_04;
-    gSkyCaptureGroupTable.mMessageIndex = args->mUnk_00;
+    seqKind = args->mSeqKind;
+    gSkyCaptureGroupTable.mMessageIndex = args->mMessageIndex;
     gSkyCaptureGroupTable.mSeqKind = seqKind;
     return 0;
 }
@@ -815,15 +815,15 @@ BOOL IsStylerLineDrawnSyscallTwin(void) {
     return player->mStylerLine.CLineBase::mUnk_08 != 0;
 }
 
-s32 SetSkyMarkerPositionSyscall(UnkS32x7 *args) {
+s32 SetSkyMarkerPositionSyscall(IndexedPositionSyscallArgs *args) {
     u32 index;
     s32 x;
     s32 y;
     CSkyContext *context;
 
-    index = args->mUnk_00;
-    x = args->mUnk_04 - 5 << 0xc;
-    y = args->mUnk_08 - 5 << 0xc;
+    index = args->mIndex;
+    x = args->mX - 5 << 0xc;
+    y = args->mY - 5 << 0xc;
     context = gCurrentSkyContext;
     if (index < 4) {
         context->mMarkerPositions[index].mX = x;
@@ -832,60 +832,60 @@ s32 SetSkyMarkerPositionSyscall(UnkS32x7 *args) {
     return 0;
 }
 
-s32 DeleteSkyActorDataSyscall(UnkS32x7 *args) {
-    gCurrentSkyContext->DeleteActorData(args->mUnk_00);
+s32 DeleteSkyActorDataSyscall(s32 *args) {
+    gCurrentSkyContext->DeleteActorData(args[0]);
     return 0;
 }
 
-s32 MoveSkyEnemySyscall(UnkS32x7 *args) {
+s32 MoveSkyEnemySyscall(EnemyMoveSyscallArgs *args) {
     s32 frames;
     CSkyEnemyObject *enemy;
     struct Vec3 goal;
 
-    frames = args->mUnk_0c;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    frames = args->mFrames;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
-        goal.x = args->mUnk_04 << 0xc;
-        goal.y = args->mUnk_08 << 0xc;
+        goal.x = args->mX << 0xc;
+        goal.y = args->mY << 0xc;
         goal.z = enemy->mWorldPosition.z;
         enemy->StartScreenMove(&goal, frames);
     }
     return 0;
 }
 
-s32 MoveSkyEnemyToDepthSyscall(UnkS32x5 *args) {
+s32 MoveSkyEnemyToDepthSyscall(MoveSkyEnemyToDepthSyscallArgs *args) {
     s32 frames;
     CSkyEnemyObject *enemy;
     struct UnkS32x3 goal;
 
-    frames = args->mUnk_10;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    frames = args->mFrames;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
         if ((enemy->mFlags & SKY_ACTOR_IN_WORLD) != 0) {
-            goal.mUnk_00 = (args->mUnk_04 << 0xc) - 0x80000;
-            goal.mUnk_04 = 0x60000 - (args->mUnk_08 << 0xc);
+            goal.mUnk_00 = (args->mX << 0xc) - 0x80000;
+            goal.mUnk_04 = 0x60000 - (args->mY << 0xc);
         } else {
-            goal.mUnk_00 = (args->mUnk_04 << 0xc);
-            goal.mUnk_04 = args->mUnk_08 << 0xc;
+            goal.mUnk_00 = (args->mX << 0xc);
+            goal.mUnk_04 = args->mY << 0xc;
         }
-        goal.mUnk_08 = -(args->mUnk_0c << 0xc);
+        goal.mUnk_08 = -(args->mDepth << 0xc);
         enemy->StartScreenMove((Vec3 *) &goal, frames);
     }
     return 0;
 }
 
-s32 MoveSkyEnemyInArcSyscall(UnkS32x7 *args) {
+s32 MoveSkyEnemyInArcSyscall(EnemyArcMoveSyscallArgs *args) {
     s32 arcHeight;
     s32 frames;
     CSkyEnemyObject *enemy;
     struct Vec3 goal;
 
-    arcHeight = args->mUnk_0c << 0xc;
-    frames = args->mUnk_10;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    arcHeight = args->mArcHeight << 0xc;
+    frames = args->mFrames;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
-        goal.x = args->mUnk_04 << 0xc;
-        goal.y = args->mUnk_08 << 0xc;
+        goal.x = args->mX << 0xc;
+        goal.y = args->mY << 0xc;
         goal.z = enemy->mWorldPosition.z;
         enemy->StartArcMove(&goal, arcHeight, frames);
     }

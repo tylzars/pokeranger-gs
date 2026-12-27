@@ -185,13 +185,13 @@ s32 GetRandomSyscallTwin(s32 *args) {
     return result;
 }
 
-s32 StartSkyFadeInSyscall(UnkS32x7 *args) {
-    gScreenFaders.StartFadeIn(args->mUnk_00, args->mUnk_04, args->mUnk_08);
+s32 StartSkyFadeInSyscall(ScreenFadeSyscallArgs *args) {
+    gScreenFaders.StartFadeIn(args->mScreen, args->mFrames, args->mMode);
     return 0;
 }
 
-s32 StartSkyFadeOutSyscall(UnkS32x7 *args) {
-    gScreenFaders.StartFadeOut(args->mUnk_00, args->mUnk_04, args->mUnk_08);
+s32 StartSkyFadeOutSyscall(ScreenFadeSyscallArgs *args) {
+    gScreenFaders.StartFadeOut(args->mScreen, args->mFrames, args->mMode);
     return 0;
 }
 
@@ -205,15 +205,15 @@ s32 IsFadingSyscallTwin(s32 *args) {
     return faders->IsFading(*args);
 }
 
-s32 StartColorFilterFadeSyscall(UnkS32x7 *args) {
+s32 StartColorFilterFadeSyscall(ColorFilterFadeSyscallArgs *args) {
     s32 startAlpha;
     s32 goalAlpha;
     s32 frameCount;
     CSkyColorFilter *filter;
 
-    startAlpha = args->mUnk_00;
-    goalAlpha = args->mUnk_04;
-    frameCount = args->mUnk_08;
+    startAlpha = args->mStartAlpha;
+    goalAlpha = args->mGoalAlpha;
+    frameCount = args->mFrames;
     filter = &gCurrentSkyContext->mColorFilter;
     if (filter != NULL) {
         filter->StartFade(startAlpha, goalAlpha, frameCount, 0x10000);
@@ -231,8 +231,8 @@ s32 IsColorFilterFadingSyscall(void) {
     return 0;
 }
 
-s32 SetUnusedStringSyscall(UnkS32x7 *args) {
-    gCurrentSkyContext->SetUnusedString((void *) args->mUnk_00);
+s32 SetUnusedStringSyscall(s32 *args) {
+    gCurrentSkyContext->SetUnusedString((void *) args[0]);
     return 0;
 }
 

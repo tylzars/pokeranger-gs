@@ -474,25 +474,25 @@ s32 GetClearPokemonSpotDigitSyscall(s32 *args) {
     return rowValue % 0xa;
 }
 
-s32 StartTargetShakeSyscall(struct UnkS32x3 *args) {
+s32 StartTargetShakeSyscall(struct TargetShakeSyscallArgs *args) {
     TargetClearEffects *effects = &gFieldTargetClearState.mWork.mEffects;
 
     effects->mShakeRequest = 1;
     effects->mIsShaking = FALSE;
     effects->mShakes[1].mState = TARGET_SHAKE_START;
-    effects->mShakes[1].mAmplitude = args->mUnk_00;
-    effects->mShakes[1].mTimer = args->mUnk_04;
-    effects->mShakes[1].mDirection = args->mUnk_08;
+    effects->mShakes[1].mAmplitude = args->mAmplitude;
+    effects->mShakes[1].mTimer = args->mTimer;
+    effects->mShakes[1].mDirection = args->mDirection;
     return 0;
 }
 
-s32 StartTargetHitShakeSyscall(struct UnkS32x3 *args) {
+s32 StartTargetHitShakeSyscall(struct TargetShakeSyscallArgs *args) {
     TargetClearEffects *effects = &gFieldTargetClearState.mWork.mEffects;
 
     effects->mShakeRequest = 2;
-    effects->mShakes[2].mAmplitude = args->mUnk_00;
-    effects->mShakes[2].mTimer = args->mUnk_04;
-    effects->mShakes[2].mDirection = args->mUnk_08;
+    effects->mShakes[2].mAmplitude = args->mAmplitude;
+    effects->mShakes[2].mTimer = args->mTimer;
+    effects->mShakes[2].mDirection = args->mDirection;
     return 0;
 }
 
@@ -522,8 +522,8 @@ s32 SetHitScatterSecondPairSyscall(struct Vec2 *args) {
     return 0;
 }
 
-s32 SetTargetPointEffectSyscall(struct UnkS32x3 *args) {
-    gFieldTargetClearState.mWork.mEffects.mPointEffects[args->mUnk_00].mEffectId = args->mUnk_04;
+s32 SetTargetPointEffectSyscall(struct SetTargetPointEffectSyscallArgs *args) {
+    gFieldTargetClearState.mWork.mEffects.mPointEffects[args->mPointIndex].mEffectId = args->mEffectId;
     return 0;
 }
 
@@ -535,11 +535,11 @@ s32 NopTargetClearSyscall48(void) {
     return 0;
 }
 
-s32 SpawnTargetClearEffectSyscall(struct UnkS32x4 *args) {
-    s32 effectId = args->mUnk_00;
-    s32 offsetX = args->mUnk_04;
-    s32 offsetY = args->mUnk_08;
-    s32 delay = args->mUnk_0c;
+s32 SpawnTargetClearEffectSyscall(struct SpawnTargetClearEffectSyscallArgs *args) {
+    s32 effectId = args->mEffectId;
+    s32 offsetX = args->mOffsetX;
+    s32 offsetY = args->mOffsetY;
+    s32 delay = args->mDelay;
     CFieldTargetClearState *state = &gFieldTargetClearState;
     struct Vec2 position;
     struct Vec2 *targetPosition = state->mTargetObject->GetPosition();
@@ -568,14 +568,14 @@ s32 SpawnTargetClearEffectSyscall(struct UnkS32x4 *args) {
     return 0;
 }
 
-s32 SetClearEffectSideOffsetSyscall(struct UnkS32x3 *args) {
+s32 SetClearEffectSideOffsetSyscall(struct SetClearEffectSideOffsetSyscallArgs *args) {
     s32 side;
 
     struct Vec2 offset;
 
-    side = args->mUnk_00;
-    offset.mX = args->mUnk_04 * 0x1000;
-    offset.mY = args->mUnk_08 * 0x1000;
+    side = args->mSide;
+    offset.mX = args->mX * 0x1000;
+    offset.mY = args->mY * 0x1000;
     struct Vec2 offsetCopy = offset;
     gFieldTargetClearState.mWork.mEffects.mPointEffects[side].mSideOffset = offsetCopy;
     return 0;
@@ -586,7 +586,7 @@ s32 SetClearEffectByteSyscall(s32 *args) {
     return 0;
 }
 
-s32 MoveClearPokemonToTargetSyscall(struct UnkS32x4 *args) {
+s32 MoveClearPokemonToTargetSyscall(struct MoveClearPokemonToTargetSyscallArgs *args) {
     s32 index;
     s32 offsetX;
     s32 offsetY;
@@ -595,10 +595,10 @@ s32 MoveClearPokemonToTargetSyscall(struct UnkS32x4 *args) {
     s32 goalX;
     s32 goalY;
 
-    index = args->mUnk_00;
-    offsetX = args->mUnk_04;
-    offsetY = args->mUnk_08;
-    s32 unused = args->mUnk_0c;
+    index = args->mIndex;
+    offsetX = args->mOffsetX;
+    offsetY = args->mOffsetY;
+    s32 unused = args->mUnused;
     target = GetTargetClearObject();
     targetPosition = target->GetPosition();
     struct Vec2 origin = *targetPosition;
@@ -621,15 +621,15 @@ BOOL UpdateClearPokemonMovesSyscall(void) {
     return isMoving;
 }
 
-s32 SetSecondClearSpotSyscall(struct UnkS32x3 *args) {
-    gFieldTargetClearState.SetSpotPos(args->mUnk_00, args->mUnk_04, args->mUnk_08, TRUE);
+s32 SetSecondClearSpotSyscall(struct IndexedPositionSyscallArgs *args) {
+    gFieldTargetClearState.SetSpotPos(args->mIndex, args->mX, args->mY, TRUE);
     return 0;
 }
 
-s32 SetClearSpotFromTargetSyscall(struct UnkS32x3 *args) {
-    s32 index = args->mUnk_00;
-    s32 offsetX = args->mUnk_04;
-    s32 offsetY = args->mUnk_08;
+s32 SetClearSpotFromTargetSyscall(struct IndexedOffsetSyscallArgs *args) {
+    s32 index = args->mIndex;
+    s32 offsetX = args->mOffsetX;
+    s32 offsetY = args->mOffsetY;
     CActor *target = GetTargetClearObject();
     struct Vec2 pos = *target->GetPosition();
     s32 x = pos.mX + (offsetX << 0xc);
@@ -641,10 +641,10 @@ s32 SetClearSpotFromTargetSyscall(struct UnkS32x3 *args) {
     return 0;
 }
 
-s32 SetSecondClearSpotFromTargetSyscall(struct UnkS32x3 *args) {
-    s32 index = args->mUnk_00;
-    s32 offsetX = args->mUnk_04;
-    s32 offsetY = args->mUnk_08;
+s32 SetSecondClearSpotFromTargetSyscall(struct IndexedOffsetSyscallArgs *args) {
+    s32 index = args->mIndex;
+    s32 offsetX = args->mOffsetX;
+    s32 offsetY = args->mOffsetY;
     CActor *target = GetTargetClearObject();
     struct Vec2 pos = *target->GetPosition();
     s32 x = pos.mX + (offsetX << 0xc);
@@ -656,10 +656,10 @@ s32 SetSecondClearSpotFromTargetSyscall(struct UnkS32x3 *args) {
     return 0;
 }
 
-s32 SetClearSkillTargetPosSyscall(struct UnkS32x3 *args) {
-    s32 index = args->mUnk_00;
-    s32 offsetX = args->mUnk_04;
-    s32 offsetY = args->mUnk_08;
+s32 SetClearSkillTargetPosSyscall(struct IndexedOffsetSyscallArgs *args) {
+    s32 index = args->mIndex;
+    s32 offsetX = args->mOffsetX;
+    s32 offsetY = args->mOffsetY;
     CActor *target = GetTargetClearObject();
     struct Vec2 pos = *target->GetPosition();
     s32 x = pos.mX + (offsetX << 0xc);
@@ -681,8 +681,8 @@ s32 SetClearPokemonFacingSyscall(struct Vec2 *args) {
     return 0;
 }
 
-s32 SetClearSpotFacingSyscall(struct UnkS32x3 *args) {
-    gFieldTargetClearState.SetSpotFacing(args->mUnk_00, (u16) args->mUnk_04);
+s32 SetClearSpotFacingSyscall(struct SetClearSpotFacingSyscallArgs *args) {
+    gFieldTargetClearState.SetSpotFacing(args->mIndex, (u16) args->mAngle);
     return 0;
 }
 
@@ -696,8 +696,8 @@ s32 SetTargetClearMessageNameSyscall(struct Vec2 *args) {
     return 0;
 }
 
-s32 StartTargetClearMessageSyscall(struct UnkS32x3 *args) {
-    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 0, TRUE, 1, FALSE);
+s32 StartTargetClearMessageSyscall(struct BoxMessageSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mFileId, args->mMessageIndex, args->mBoxIndex, 1, 0, TRUE, 1, FALSE);
     return 0;
 }
 
@@ -710,7 +710,7 @@ s32 CloseTargetClearMessageSyscall(void) {
     return 0;
 }
 
-s32 SetTargetClearMessageParamSyscall(struct UnkS32x3 *args) {
-    gMessageWindow.SetMessageParam(args->mUnk_00, args->mUnk_04);
+s32 SetTargetClearMessageParamSyscall(struct IndexedValueSyscallArgs *args) {
+    gMessageWindow.SetMessageParam(args->mIndex, args->mValue);
     return 0;
 }

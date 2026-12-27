@@ -88,9 +88,21 @@ s32 SetMultiQuestFlag40Syscall(struct Vec2 *args);
 void FindMarkedPartyObjectSyscall(void);
 s32 GetScriptByteSyscall(void);
 
+struct RequestMapJumpSameFacingSyscallArgs {
+    /* 0 */ s32 mMapId;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mY;
+};
+
+struct SetSaveTripleSyscallArgs {
+    /* 0 */ s32 mFirst;
+    /* 4 */ s32 mSecond;
+    /* 8 */ s32 mThird;
+};
+
 /* script system calls */
 s32 RequestStartPointJumpSyscall(struct Vec2 *args);
-s32 RequestMapJumpSameFacingSyscall(struct UnkS32x3 *args);
+s32 RequestMapJumpSameFacingSyscall(struct RequestMapJumpSameFacingSyscallArgs *args);
 s32 RequestReturnPointJumpSyscall(void);
 s32 RequestSceneSyscall(s32 *args);
 s32 RequestEventSkySyscall(struct Vec2 *args);
@@ -105,7 +117,7 @@ s32 IsLeftButtonUnlockedSyscall(void);
 s32 RequestBossProduceSyscall(void);
 s32 RequestSceneTwinSyscall(s32 *args);
 s32 LoadTutorialScriptSyscall(s32 *args);
-s32 SetSaveTripleSyscall(struct UnkS32x3 *args);
+s32 SetSaveTripleSyscall(struct SetSaveTripleSyscallArgs *args);
 s32 StartUpperReturnTimerSyscall(void);
 s32 StopUpperReturnTimerSyscall(void);
 s32 RequestSoloQuestSyscall(s32 *args);

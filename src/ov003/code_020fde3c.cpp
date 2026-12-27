@@ -60,7 +60,7 @@ ScriptSyscallFunc gCaptureSyscalls[27] = {
     NULL,
 };
 
-s32 GetCapturePlayerSyscall(UnkS32x3 *args) {
+s32 GetCapturePlayerSyscall(GetCapturePlayerSyscallArgs *args) {
     s32 valueIndex;
     s32 query;
     CapturePlayerManage *playerManage;
@@ -68,19 +68,19 @@ s32 GetCapturePlayerSyscall(UnkS32x3 *args) {
     struct CapturePartyAssist *assist;
     CActor *actor;
 
-    query = args->mUnk_00;
+    query = args->mQuery;
     playerManage = gCapturePlayerManage;
     switch (query) {
         case 0:
             return CountPlayers(playerManage->mPlayers);
         case 1:
-            return (s32) playerManage->mPlayers[args->mUnk_04];
+            return (s32) playerManage->mPlayers[args->mPlayerIndex];
         case 2:
             return playerManage->PickDrawingPlayer();
         case 8:
             return playerManage->PickAssistingPlayer();
     }
-    player = playerManage->mPlayers[args->mUnk_04];
+    player = playerManage->mPlayers[args->mPlayerIndex];
     switch (query) {
         case 3:
             return player->mKind != 0;
@@ -123,7 +123,7 @@ s32 GetCapturePlayerSyscall(UnkS32x3 *args) {
             }
             return actor->GetPosition()->mY >> 0xc;
         case 0xb:
-            valueIndex = args->mUnk_08;
+            valueIndex = args->mValueIndex;
             if (!player->GetActiveAssist()) {
                 return -0xff;
             }

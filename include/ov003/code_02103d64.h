@@ -3,6 +3,7 @@
 #include "main/code_0204f000.h"
 #include "unk_plain_types.h"
 #include "types.h"
+#include "script_args.h"
 #include "main/code_020646d4.h"
 #include "ov003/code_0210aa8c.h"
 #include "ov003/code_021030cc.h"
@@ -172,19 +173,71 @@ struct SkyContextPlayerView {
     /* 8b8 */ s32 mPlayerAnimSequence;
 };
 
-s32 MoveSkyEnemyToPointSyscall(struct UnkS32x7 *args);
-s32 MoveSkyEnemyAtAngleSyscall(struct UnkS32x7 *args);
+struct AddSkyPokePortEnemySyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mPokePortId;
+    /* 8 */ s32 mY;
+};
+
+struct MoveSkyEnemyToPointSyscallArgs {
+    /* 00 */ s32 mEnemyId;
+    /* 04 */ s32 mX;
+    /* 08 */ s32 mY;
+    /* 0c */ s32 mZ;
+    /* 10 */ s32 mFrames;
+};
+
+struct FireSkyEnemyShotSyscallArgs {
+    /* 00 */ s32 mEnemyId;
+    /* 04 */ s32 mX;
+    /* 08 */ s32 mY;
+    /* 0c */ s32 mPointIndex;
+    /* 10 */ s32 mShotKind;
+};
+
+struct SpawnSkyEnemyChargeEffectSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mY;
+    /* c */ s32 mDuration;
+};
+
+struct FireSkyEnemyRaySyscallArgs {
+    /* 00 */ s32 mEnemyId;
+    /* 04 */ s32 mShotKind;
+    /* 08 */ s32 mStartX;
+    /* 0c */ s32 mStartY;
+    /* 10 */ s32 mGoalX;
+    /* 14 */ s32 mGoalY;
+    /* 18 */ s32 mDuration;
+    /* 1c */ s32 mDamage;
+};
+
+struct FireSkyEnemyChargedRaySyscallArgs {
+    /* 00 */ s32 mEnemyId;
+    /* 04 */ s32 mShotKind;
+    /* 08 */ s32 mStartX;
+    /* 0c */ s32 mStartY;
+    /* 10 */ s32 mGoalX;
+    /* 14 */ s32 mGoalY;
+    /* 18 */ s32 mDuration;
+    /* 1c */ s32 mDamage;
+    /* 20 */ s32 mChargeFrames;
+};
+
+s32 MoveSkyEnemyToPointSyscall(struct MoveSkyEnemyToPointSyscallArgs *args);
+s32 MoveSkyEnemyAtAngleSyscall(struct EnemyAngleSyscallArgs *args);
 s32 GetSkyEnemyAngleFromCameraSyscall(struct UnkS32x7 *args, s32 unused);
 s32 GetSkyEnemyAngleFromTargetSyscall(struct UnkS32x7 *args, s32 unused);
 s32 IsSkyEnemyOutOfMapSyscall(s32 *args);
 s32 DropSkyEnemyAwaySyscall(s32 *args);
 BOOL IsSkyEnemyOutsideTargetArcSyscall(struct UnkS32x7 *args, s32 unused);
 BOOL IsSkyEnemyOutsideCameraArcSyscall(struct UnkS32x7 *args, s32 unused);
-s32 SetSkyEnemyPositionAndHomeSyscall(struct UnkS32x7 *args);
+s32 SetSkyEnemyPositionAndHomeSyscall(struct EnemyMapPositionSyscallArgs *args);
 s32 StartSkyEnemyAppearSyscall(s32 *args);
 BOOL IsSkyEnemyScriptRunningSyscall(s32 *args);
 s32 DisableSkyEnemyTargetingSyscall(s32 *args);
-s32 FireSkyEnemyShotSyscall(struct UnkS32x7 *args);
+s32 FireSkyEnemyShotSyscall(struct FireSkyEnemyShotSyscallArgs *args);
 s32 SetSkyShotParamsSyscall(s32 *args);
 s32 StartSkyPlayerFadeInSyscall(void);
 BOOL IsSkyPlayerFadeInUnfinishedSyscall(void);
@@ -204,16 +257,16 @@ BOOL IsSkyPlayerSequenceUnfinishedSyscall(s32 *args);
 s32 GetSkyPlayerAnimSequenceSyscall(void);
 s32 SetSkyPlayerShadowSizeSyscall(s32 *args);
 s32 StartSkyPlayerBobSyscall(s32 *args);
-s32 AddSkyPokePortEnemySyscall(struct UnkS32x3 *args);
-s32 SpawnSkyEnemyChargeEffectSyscall(struct UnkS32x4 *args);
-s32 FireSkyEnemyRaySyscall(struct UnkS32x8 *args);
-s32 FireSkyEnemyChargedRaySyscall(struct UnkS32x9 *args);
+s32 AddSkyPokePortEnemySyscall(struct AddSkyPokePortEnemySyscallArgs *args);
+s32 SpawnSkyEnemyChargeEffectSyscall(struct SpawnSkyEnemyChargeEffectSyscallArgs *args);
+s32 FireSkyEnemyRaySyscall(struct FireSkyEnemyRaySyscallArgs *args);
+s32 FireSkyEnemyChargedRaySyscall(struct FireSkyEnemyChargedRaySyscallArgs *args);
 s32 SetSkyPlayerPositionSyscall(struct Vec2 *args);
 s32 GetSkyPlayerXSyscall(void);
 s32 GetSkyPlayerYSyscall(void);
 s32 EnableSkyControlSyscall(void);
 s32 DisableSkyControlSyscall(void);
-s32 MoveSkyPlayerByFramesSyscall(UnkS32x3 *args);
+s32 MoveSkyPlayerByFramesSyscall(TimedPositionSyscallArgs *args);
 s32 StopSkyPlayerSyscall(void);
 s32 GetSkyPlayerVariantTwinSyscall(void);
 s32 EnableSkyPlayerHitsSyscall(void);

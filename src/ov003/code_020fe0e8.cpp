@@ -166,11 +166,11 @@ s32 RequestPichuSupportSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetCapturePokemonPositionSyscall(UnkS32x3 *args) {
-    CActor *actor = gCapturePokemonManage->FindPokemon(args->mUnk_00);
+s32 SetCapturePokemonPositionSyscall(ObjectPositionSyscallArgs *args) {
+    CActor *actor = gCapturePokemonManage->FindPokemon(args->mObjectId);
 
     if (actor != NULL) {
-        actor->SetPositionXY(args->mUnk_04 << 12, args->mUnk_08 << 12);
+        actor->SetPositionXY(args->mX << 12, args->mY << 12);
     }
     return 0;
 }

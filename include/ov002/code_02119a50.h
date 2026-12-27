@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "script_args.h"
 
 struct Unk01ff8050B;
 struct FieldSyscallArgs;
@@ -20,11 +21,18 @@ struct PartyNpcSyscallArgs {
 
 extern class CFieldUpper gFieldUpper;
 
+struct StartActorOutlineSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mRed;
+    /* 8 */ s32 mGreen;
+    /* c */ s32 mBlue;
+};
+
 s32 ChangeActorHeightSyscall(struct FieldSyscallArgs *args);
 s32 EaseActorHeightSyscall(struct FieldSyscallArgs *args);
 s32 JumpActorSyscall(struct FieldSyscallArgs *args);
 s32 RequestPartyNpcSyscall(struct PartyNpcSyscallArgs *args);
-s32 StartActorOutlineSyscall(struct UnkS32x4 *args);
+s32 StartActorOutlineSyscall(struct StartActorOutlineSyscallArgs *args);
 s32 StopActorOutlineSyscall(s32 *args);
 s32 NopFieldSyscall119(void);
 s32 ShowActorShadowSyscall(s32 *args);
@@ -33,7 +41,7 @@ s32 SetActorPokemonShadowSyscall(struct FieldSyscallArgs *args);
 s32 NopFieldSyscall124(void);
 s32 DropActorSyscall(struct FieldSyscallArgs *args);
 s32 JumpActorToHeightSyscall(struct FieldSyscallArgs *args);
-s32 StartActorAlphaChangeSyscall(struct UnkS32x3 *args);
+s32 StartActorAlphaChangeSyscall(struct ObjectAlphaSyscallArgs *args);
 s32 EnableWildPokemonSyscall(s32 *args);
 s32 PlayActorFootStepEffectSyscall(s32 *args);
 s32 PlayActorFootStepSoundSyscall(s32 *args);
@@ -64,18 +72,25 @@ s32 SetCaptureMessageIndexSyscall(s32 *args);
 s32 SetCaptureFlag1Syscall(void);
 s32 SetCaptureTutorialIndexSyscall(s32 *args);
 
+struct RequestMapJumpSyscallArgs {
+    /* 0 */ s32 mMapId;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mY;
+    /* c */ s32 mAngle;
+};
+
 /* script system calls */
 s32 IsActorJumpingSyscall(s32 *args);
 s32 RemovePartyNpcSyscall(s32 *args);
 s32 HideActorShadowSyscall(s32 *args);
 s32 MoveActorOutOfViewSyscall(s32 *args);
 s32 StartPokemonStreamSyscall(s32 *args);
-s32 MoveCameraSyscall(struct UnkS32x3 *args);
+s32 MoveCameraSyscall(struct TimedPositionSyscallArgs *args);
 s32 IsCameraMovingSyscall(void);
 s32 StopCameraFollowSyscall(void);
-s32 MoveCameraBySpeedSyscall(struct UnkS32x3 *args);
+s32 MoveCameraBySpeedSyscall(struct SpeedPositionSyscallArgs *args);
 s32 IsCameraRotatingSyscall(void);
-s32 RequestMapJumpSyscall(struct UnkS32x4 *args);
+s32 RequestMapJumpSyscall(struct RequestMapJumpSyscallArgs *args);
 s32 HasNextScriptFunctionSyscall(void);
 s32 CountWildPokemonSyscall(void);
 s32 StopCameraShakeSyscall(void);

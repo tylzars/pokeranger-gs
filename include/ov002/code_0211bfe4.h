@@ -45,14 +45,53 @@ s32 UnloadMessageFileSyscall(s32 *args);
 s32 RunScriptFunctionSyscall(char **args);
 s32 RunScriptFunctionNoFadeSyscall(char **args);
 
+struct SpawnEffectGroupSyscallArgs {
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mY;
+    /* 8 */ s32 mDelay;
+};
+
+struct SpawnEffectFromActorSyscallArgs {
+    /* 00 */ s32 mObjectId;
+    /* 04 */ s32 mEffectId;
+    /* 08 */ s32 mOffsetX;
+    /* 0c */ s32 mOffsetY;
+    /* 10 */ s32 mDeltaX;
+    /* 14 */ s32 mDeltaY;
+    /* 18 */ s32 mDuration;
+};
+
+struct SetSpawnPointsFromEventActorSyscallArgs {
+    /* 00 */ s32 mIndex;
+    /* 04 */ s32 mOffsetX;
+    /* 08 */ s32 mOffsetY;
+    /* 0c */ s32 mDeltaX;
+    /* 10 */ s32 mDeltaY;
+};
+
+struct AddActorEmitterSyscallArgs {
+    /* 00 */ s32 mObjectId;
+    /* 04 */ s32 mParam;
+    /* 08 */ s32 mAngle;
+    /* 0c */ s32 mExtra;
+    /* 10 */ s32 mSpeedPercent;
+};
+
+struct SpawnAngledEffectSyscallArgs {
+    /* 0 */ s32 mEffectId;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mY;
+    /* c */ s32 mAngle;
+};
+
 /* script system calls */
 s32 IsPartyAbsorbedSyscall(void);
-s32 SpawnEffectGroupSyscall(struct UnkS32x3 *args);
+s32 SpawnEffectGroupSyscall(struct SpawnEffectGroupSyscallArgs *args);
 s32 SpawnEffectBetweenSyscall(s32 *args);
-s32 SpawnEffectFromActorSyscall(struct UnkS32x7 *args);
+s32 SpawnEffectFromActorSyscall(struct SpawnEffectFromActorSyscallArgs *args);
 s32 SetEffectSpawnPointsSyscall(s32 *args);
-s32 SetSpawnPointsFromEventActorSyscall(struct UnkS32x5 *args);
-s32 AddActorEmitterSyscall(struct UnkS32x5 *args);
+s32 SetSpawnPointsFromEventActorSyscall(struct SetSpawnPointsFromEventActorSyscallArgs *args);
+s32 AddActorEmitterSyscall(struct AddActorEmitterSyscallArgs *args);
 s32 RemoveActorEmitterSyscall(s32 *args);
-s32 SpawnAngledEffectSyscall(struct UnkS32x4 *args);
+s32 SpawnAngledEffectSyscall(struct SpawnAngledEffectSyscallArgs *args);
 void _syscall_debug_message_load(s32 *args);

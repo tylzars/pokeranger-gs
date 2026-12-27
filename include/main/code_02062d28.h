@@ -3,6 +3,7 @@
 #include "main/code_020646d4.h"
 #include "unk_plain_types.h"
 #include "types.h"
+#include "script_args.h"
 #include "main/code_02013730.h"
 
 #include "main/code_0200ab40.h"
@@ -159,5 +160,5 @@ s32 StartTutorialEmulationSyscall(void);
 s32 StopTutorialEmulationSyscall(void);
 s32 StartTutorialTouchSyscall(void);
 s32 StopTutorialTouchSyscall(void);
-s32 MoveTutorialTouchByFramesSyscall(struct UnkS32x3 *args);
+s32 MoveTutorialTouchByFramesSyscall(struct TimedPositionSyscallArgs *args);
 s32 SetTutorialTouchPositionSyscall(struct Vec2 *args);

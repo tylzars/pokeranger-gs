@@ -19,13 +19,13 @@ s32 GetDoubleScreenRandomSyscall(s32 *args) {
     return value;
 }
 
-s32 StartDoubleScreenFadeInSyscall(UnkS32x5 *args) {
-    gScreenFaders.StartFadeIn(args->mUnk_00, args->mUnk_04, args->mUnk_08);
+s32 StartDoubleScreenFadeInSyscall(ScreenFadeSyscallArgs *args) {
+    gScreenFaders.StartFadeIn(args->mScreen, args->mFrames, args->mMode);
     return 0;
 }
 
-s32 StartDoubleScreenFadeOutSyscall(UnkS32x5 *args) {
-    gScreenFaders.StartFadeOut(args->mUnk_00, args->mUnk_04, args->mUnk_08);
+s32 StartDoubleScreenFadeOutSyscall(ScreenFadeSyscallArgs *args) {
+    gScreenFaders.StartFadeOut(args->mScreen, args->mFrames, args->mMode);
     return 0;
 }
 
@@ -39,15 +39,15 @@ s32 IsDoubleScreenFadingSyscall(s32 *args) {
     return faders->IsFading(*args);
 }
 
-s32 StartDoubleScreenFilterFadeSyscall(UnkS32x5 *args) {
+s32 StartDoubleScreenFilterFadeSyscall(ColorFilterFadeSyscallArgs *args) {
     s32 startAlpha;
     s32 goalAlpha;
     s32 frameCount;
     class CDoubleScreenColorFilter *filter;
 
-    startAlpha = args->mUnk_00;
-    goalAlpha = args->mUnk_04;
-    frameCount = args->mUnk_08;
+    startAlpha = args->mStartAlpha;
+    goalAlpha = args->mGoalAlpha;
+    frameCount = args->mFrames;
     filter = &gDoubleScreenContextObject.mColorFilter;
     if (filter) {
         filter->StartFade(startAlpha, goalAlpha, frameCount, 0x10000);
@@ -90,16 +90,16 @@ s32 LoadDoubleScreenActorDataSyscall(s32 *args) {
     return 0;
 }
 
-s32 MoveDoubleScreenByDistanceSyscall(UnkS32x5 *args) {
+s32 MoveDoubleScreenByDistanceSyscall(MoveDoubleScreenByDistanceSyscallArgs *args) {
     s32 frames;
     s32 distance;
     s32 angle;
     CDoubleScreenObject *object;
 
-    frames = args->mUnk_04;
-    distance = args->mUnk_08;
-    angle = args->mUnk_0c;
-    object = FindDoubleScreenObject(args->mUnk_00);
+    frames = args->mFrames;
+    distance = args->mDistance;
+    angle = args->mAngle;
+    object = FindDoubleScreenObject(args->mObjectIndex);
     if (object) {
         if (angle == 0xc000) {
             distance = -distance;
@@ -111,18 +111,18 @@ s32 MoveDoubleScreenByDistanceSyscall(UnkS32x5 *args) {
     return 0;
 }
 
-s32 MoveDoubleScreenObjectSyscall(UnkS32x5 *args) {
+s32 MoveDoubleScreenObjectSyscall(ObjectMoveSyscallArgs *args) {
     s32 objectIndex;
     s32 y;
     s32 frames;
     CDoubleScreenObject *object;
     Vec2 goal;
 
-    objectIndex = args->mUnk_00;
-    y = args->mUnk_08 << 0xc;
-    goal.mX = args->mUnk_04 << 0xc;
+    objectIndex = args->mObjectIndex;
+    y = args->mY << 0xc;
+    goal.mX = args->mX << 0xc;
     goal.mY = y;
-    frames = args->mUnk_0c;
+    frames = args->mFrames;
     object = FindDoubleScreenObject(objectIndex);
     if (object) {
         object->mMover.StartMoveByFrames(&goal, frames);
@@ -131,18 +131,18 @@ s32 MoveDoubleScreenObjectSyscall(UnkS32x5 *args) {
     return 0;
 }
 
-s32 MoveDoubleScreenObjectBySpeedSyscall(UnkS32x4 *args) {
+s32 MoveDoubleScreenObjectBySpeedSyscall(MoveDoubleScreenObjectBySpeedSyscallArgs *args) {
     s32 objectIndex;
     s32 y;
     s32 speed;
     CDoubleScreenObject *object;
     struct Vec2 goal;
 
-    objectIndex = args->mUnk_00;
-    y = args->mUnk_08 << 0xc;
-    goal.mX = args->mUnk_04 << 0xc;
+    objectIndex = args->mObjectIndex;
+    y = args->mY << 0xc;
+    goal.mX = args->mX << 0xc;
     goal.mY = y;
-    speed = args->mUnk_0c;
+    speed = args->mSpeed;
     object = FindDoubleScreenObject(objectIndex);
     if (object) {
         object->StartMoveBySpeed(&goal, speed);
@@ -150,7 +150,7 @@ s32 MoveDoubleScreenObjectBySpeedSyscall(UnkS32x4 *args) {
     return 0;
 }
 
-s32 MoveDoubleScreenObjectInArcSyscall(UnkS32x5 *args) {
+s32 MoveDoubleScreenObjectInArcSyscall(MoveDoubleScreenObjectInArcSyscallArgs *args) {
     s32 objectIndex;
     s32 x;
     s32 arcHeight;
@@ -159,14 +159,14 @@ s32 MoveDoubleScreenObjectInArcSyscall(UnkS32x5 *args) {
     s32 goalY;
     s32 goalX;
 
-    x = args->mUnk_04 << 0xc;
-    objectIndex = args->mUnk_00;
-    goalY = args->mUnk_08 << 0xc;
+    x = args->mX << 0xc;
+    objectIndex = args->mObjectIndex;
+    goalY = args->mY << 0xc;
     goalX = x;
     goal.mX = goalX;
     goal.mY = goalY;
-    s32 frames = args->mUnk_10;
-    arcHeight = args->mUnk_0c << 0xc;
+    s32 frames = args->mFrames;
+    arcHeight = args->mArcHeight << 0xc;
     object = (FindDoubleScreenObject(objectIndex));
     if (object) {
         object->StartArcMove(&goal, arcHeight, frames);

@@ -3,6 +3,7 @@
 #include "main/code_020646d4.h"
 #include "unk_plain_types.h"
 #include "types.h"
+#include "script_args.h"
 #include "main/code_0200fbcc.h"
 #include "ov003/code_020feb94.h"
 
@@ -92,18 +93,129 @@ struct SkyEnemyScriptSyscallArgs {
     /* 4 */ void *mFunctionName;
 };
 
-s32 MoveSkyEnemyInArcToDepthSyscall(struct UnkS32x7 *args);
+struct MoveSkyEnemyInArcToDepthSyscallArgs {
+    /* 00 */ s32 mEnemyId;
+    /* 04 */ s32 mX;
+    /* 08 */ s32 mY;
+    /* 0c */ s32 mDepth;
+    /* 10 */ s32 mArcHeight;
+    /* 14 */ s32 mFrames;
+};
+
+struct EnemySpeedSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mSpeed;
+};
+
+struct SetSkyEnemyPositionSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mY;
+    /* c */ s32 mDepth;
+};
+
+struct SpawnSkyEnemySyscallArgs {
+    /* 00 */ s32 mEnemyId;
+    /* 04 */ s32 mDataFileId;
+    /* 08 */ s32 mX;
+    /* 0c */ s32 mY;
+    /* 10 */ s32 mZ;
+    /* 14 */ s32 mAddPattern;
+};
+
+struct AddSkyEnemyCapturePokemonSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mPokemonId;
+    /* 8 */ s32 mGuardState;
+};
+
+struct SetSkyEnemyScaleSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mScale;
+};
+
+struct SetSkyEnemyAngleSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mAngle;
+};
+
+struct StartSkyEnemyScaleChangeSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mScale;
+    /* 8 */ s32 mFrames;
+};
+
+struct StartSkyEnemyAlphaChangeSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mAlpha;
+    /* 8 */ s32 mFrames;
+};
+
+struct StartSkyEnemyBobSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mHeight;
+    /* 8 */ s32 mFirstFrames;
+    /* c */ s32 mTotalFrames;
+};
+
+struct StartSkyEnemyBobSweepSyscallArgs {
+    /* 00 */ s32 mEnemyId;
+    /* 04 */ s32 mHeight;
+    /* 08 */ s32 mFrames;
+    /* 0c */ s32 mStartDegrees;
+    /* 10 */ s32 mEndDegrees;
+};
+
+struct ChangeSkyEnemyHeightSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mHeight;
+    /* 8 */ s32 mFrames;
+};
+
+struct SetSkyEnemySolidColorSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mColor;
+};
+
+struct SetSkyEnemyShadowSizeSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mSize;
+};
+
+struct SetSkyEnemyViewPositionSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mY;
+    /* c */ s32 mDistance;
+};
+
+struct SpawnSkyEnemyKindMaskSyscallArgs {
+    /* 00 */ s32 mEnemyId;
+    /* 04 */ s32 mDataFileId;
+    /* 08 */ s32 mX;
+    /* 0c */ s32 mY;
+    /* 10 */ s32 mZ;
+    /* 14 */ s32 mAddPattern;
+    /* 18 */ s32 mDataKindMask;
+};
+
+struct SetSkyEnemySortKeySyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mSortKey;
+};
+
+s32 MoveSkyEnemyInArcToDepthSyscall(struct MoveSkyEnemyInArcToDepthSyscallArgs *args);
 s32 StopSkyEnemySyscall(s32 *args);
 s32 IsSkyEnemyBusySyscall(s32 *args);
-s32 SetSkyEnemyDepthSpeedSyscall(struct UnkS32x7 *args);
+s32 SetSkyEnemyDepthSpeedSyscall(struct EnemySpeedSyscallArgs *args);
 s32 GetSkyEnemyXSyscall(s32 *args);
 s32 GetSkyEnemyYSyscall(s32 *args);
 BOOL IsSkyEnemyAnimEndedSyscall(s32 *args);
-s32 SpawnSkyEnemySyscall(struct UnkS32x7 *args);
+s32 SpawnSkyEnemySyscall(struct SpawnSkyEnemySyscallArgs *args);
 s32 StartSkyEnemyScriptFunctionSyscall(struct SkyEnemyScriptSyscallArgs *args);
 s32 GetUpdatingSkyEnemyIdSyscall(void);
 s32 EnableSkyEnemySyscall(s32 *args);
-s32 SetSkyEnemyMapPositionSyscall(struct UnkS32x7 *args);
+s32 SetSkyEnemyMapPositionSyscall(struct EnemyMapPositionSyscallArgs *args);
 s32 GetSkyEnemyDistanceSyscall(struct UnkS32x7 *args, s32 argCount);
 s32 DisableSkyEnemySyscall(s32 *args);
 s32 ResumeSkyEnemyScriptSyscall(s32 *args);
@@ -112,37 +224,37 @@ s32 SetSkyEnemyFacingAngleSyscall(struct Vec2 *args);
 s32 SwitchSkyEnemyToScreenSyscall(s32 *args);
 s32 ShowSkyEnemyIconSyscall(struct Vec2 *args);
 s32 HideSkyEnemyIconSyscall(s32 *args);
-s32 SetSkyEnemyScaleSyscall(struct UnkS32x7 *args);
-s32 SetSkyEnemyAngleSyscall(struct UnkS32x7 *args);
+s32 SetSkyEnemyScaleSyscall(struct SetSkyEnemyScaleSyscallArgs *args);
+s32 SetSkyEnemyAngleSyscall(struct SetSkyEnemyAngleSyscallArgs *args);
 BOOL IsSkyEnemyEnabledSyscall(s32 *args);
-s32 StartSkyEnemyScaleChangeSyscall(struct UnkS32x7 *args);
-s32 StartSkyEnemyAlphaChangeSyscall(struct UnkS32x7 *args);
+s32 StartSkyEnemyScaleChangeSyscall(struct StartSkyEnemyScaleChangeSyscallArgs *args);
+s32 StartSkyEnemyAlphaChangeSyscall(struct StartSkyEnemyAlphaChangeSyscallArgs *args);
 s32 EnableSkyEnemyDepthDisplaySyscall(s32 *args);
-s32 StartSkyEnemyBobSyscall(struct UnkS32x7 *args);
+s32 StartSkyEnemyBobSyscall(struct StartSkyEnemyBobSyscallArgs *args);
 s32 RestartSkyEnemyBobSyscall(s32 *args);
 s32 StopSkyEnemyBobSyscall(s32 *args);
-s32 StartSkyEnemyBobSweepSyscall(struct UnkS32x7 *args);
-s32 ChangeSkyEnemyHeightSyscall(struct UnkS32x7 *args);
+s32 StartSkyEnemyBobSweepSyscall(struct StartSkyEnemyBobSweepSyscallArgs *args);
+s32 ChangeSkyEnemyHeightSyscall(struct ChangeSkyEnemyHeightSyscallArgs *args);
 BOOL IsSkyEnemyBobCycleUnfinishedSyscall(s32 *args);
-s32 StartSkyEnemyRotationSyscall(struct UnkS32x7 *args);
+s32 StartSkyEnemyRotationSyscall(struct EnemyAngleSyscallArgs *args);
 s32 GetSkyEnemyAngleSyscall(s32 *args);
-s32 SetSkyEnemyAnimSpeedSyscall(struct UnkS32x7 *args);
+s32 SetSkyEnemyAnimSpeedSyscall(struct EnemySpeedSyscallArgs *args);
 s32 EnableSkyEnemySwaySyscall(s32 *args);
 s32 DisableSkyEnemySwaySyscall(s32 *args);
 s32 ShowSkyEnemySyscall(s32 *args);
 s32 HideSkyEnemySyscall(s32 *args);
-s32 SetSkyEnemySolidColorSyscall(struct UnkS32x7 *args);
+s32 SetSkyEnemySolidColorSyscall(struct SetSkyEnemySolidColorSyscallArgs *args);
 s32 ClearSkyEnemySolidColorSyscall(s32 *args);
 s32 DisableSkyEnemyCameraRollSyscall(s32 *args);
 s32 PinSkyEnemyToScreenSyscall(s32 *args);
 s32 ShowSkyEnemyShadowSyscall(s32 *args);
 s32 HideSkyEnemyShadowSyscall(s32 *args);
-s32 SetSkyEnemyShadowSizeSyscall(struct UnkS32x7 *args);
-s32 SpawnSkyEnemyKindMaskSyscall(struct UnkS32x7 *args);
-s32 SetSkyEnemySortKeySyscall(struct UnkS32x7 *args);
+s32 SetSkyEnemyShadowSizeSyscall(struct SetSkyEnemyShadowSizeSyscallArgs *args);
+s32 SpawnSkyEnemyKindMaskSyscall(struct SpawnSkyEnemyKindMaskSyscallArgs *args);
+s32 SetSkyEnemySortKeySyscall(struct SetSkyEnemySortKeySyscallArgs *args);
 s32 AttachSkyEffectsToEnemySyscall(s32 *args);
-s32 SetSkyEnemyPositionSyscall(struct UnkS32x7 *args);
+s32 SetSkyEnemyPositionSyscall(struct SetSkyEnemyPositionSyscallArgs *args);
 s32 GetSkyEnemyZSyscall(s32 *args);
 s32 SetSkyEnemyAnimSyscall(struct Vec2 *args);
-s32 AddSkyEnemyCapturePokemonSyscall(struct UnkS32x3 *args);
-s32 SetSkyEnemyViewPositionSyscall(struct UnkS32x7 *args);
+s32 AddSkyEnemyCapturePokemonSyscall(struct AddSkyEnemyCapturePokemonSyscallArgs *args);
+s32 SetSkyEnemyViewPositionSyscall(struct SetSkyEnemyViewPositionSyscallArgs *args);

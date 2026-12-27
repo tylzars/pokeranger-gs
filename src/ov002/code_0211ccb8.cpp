@@ -177,16 +177,16 @@ s32 RequestStartPointJumpSyscall(struct Vec2 *args) {
     return 0;
 }
 
-s32 RequestMapJumpSameFacingSyscall(struct UnkS32x3 *args) {
+s32 RequestMapJumpSameFacingSyscall(struct RequestMapJumpSameFacingSyscallArgs *args) {
     s32 mapId;
     s32 x;
     s32 y;
     CFieldContext *context;
     s32 facingAngle;
 
-    mapId = args->mUnk_00;
-    x = args->mUnk_04;
-    y = args->mUnk_08;
+    mapId = args->mMapId;
+    x = args->mX;
+    y = args->mY;
     context = gFieldContext;
     if (context) {
         facingAngle = context->GetPlayer(-1)->mFacingAngle;
@@ -684,13 +684,13 @@ s32 GetRideObjectIdSyscall(void) {
     return gFieldContext->mEffectManage.mRideObjectId;
 }
 
-s32 SetSaveTripleSyscall(struct UnkS32x3 *args) {
+s32 SetSaveTripleSyscall(struct SetSaveTripleSyscallArgs *args) {
     s32 second;
     s32 third;
 
-    second = args->mUnk_04;
-    third = args->mUnk_08;
-    gSaveData.GetSaveValue_inline()->mUnk_1afc = args->mUnk_00;
+    second = args->mSecond;
+    third = args->mThird;
+    gSaveData.GetSaveValue_inline()->mUnk_1afc = args->mFirst;
     gSaveData.GetSaveValue_inline()->mUnk_1b00 = second;
     gSaveData.GetSaveValue_inline()->mUnk_1b02 = third;
     return 0;

@@ -299,29 +299,29 @@ s32 SetSkyMessageNameSyscall(Vec2 *args) {
     return 0;
 }
 
-s32 StartSkyBottomMessageSyscall(UnkS32x7 *args) {
-    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 0, TRUE, 1, FALSE);
+s32 StartSkyBottomMessageSyscall(BoxMessageSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mFileId, args->mMessageIndex, args->mBoxIndex, 1, 0, TRUE, 1, FALSE);
     return 0;
 }
 
-s32 StartSkyBottomMessageTwinSyscall(UnkS32x7 *args) {
-    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 1, TRUE, 1, FALSE);
+s32 StartSkyBottomMessageTwinSyscall(BoxMessageSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mFileId, args->mMessageIndex, args->mBoxIndex, 1, 1, TRUE, 1, FALSE);
     return 0;
 }
 
-s32 StartSkyBottomMessageOtherTwinSyscall(UnkS32x7 *args) {
-    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 2, TRUE, 1, FALSE);
+s32 StartSkyBottomMessageOtherTwinSyscall(BoxMessageSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mFileId, args->mMessageIndex, args->mBoxIndex, 1, 2, TRUE, 1, FALSE);
     return 0;
 }
 
-s32 StartSkyEnemyMessageSyscall(UnkS32x7 *args) {
+s32 StartSkyEnemyMessageSyscall(StartSkyEnemyMessageSyscallArgs *args) {
     CSkyEnemyObject *enemy;
 
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy != NULL) {
         enemy->mDrawImp.SetOutline(0x3f9);
     }
-    gMessageWindow.StartMessage(args->mUnk_04, args->mUnk_08, args->mUnk_0c, 1, 0, TRUE, 1, FALSE);
+    gMessageWindow.StartMessage(args->mFileId, args->mMessageIndex, args->mBoxIndex, 1, 0, TRUE, 1, FALSE);
     return 0;
 }
 
@@ -345,8 +345,8 @@ s32 CloseSkyEnemyMessageSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetSkyMessageParamSyscall(UnkS32x7 *args) {
-    gMessageWindow.SetMessageParam(args->mUnk_00, args->mUnk_04);
+s32 SetSkyMessageParamSyscall(IndexedValueSyscallArgs *args) {
+    gMessageWindow.SetMessageParam(args->mIndex, args->mValue);
     return 0;
 }
 
@@ -409,17 +409,17 @@ void GetSkyChapterValueSyscall(s32 *args) {
     gSaveData.GetChapterValue(*args);
 }
 
-s32 SetSkyChapterValueSyscall(UnkS32x7 *args) {
-    gSaveData.SetChapterValue(args->mUnk_00, args->mUnk_04 & 0xff);
+s32 SetSkyChapterValueSyscall(IndexedValueSyscallArgs *args) {
+    gSaveData.SetChapterValue(args->mIndex, args->mValue & 0xff);
     return 0;
 }
 
-void GetSkyQuestValueSyscall(UnkS32x7 *args) {
-    gSaveData.GetQuestValue(args->mUnk_00, args->mUnk_04);
+void GetSkyQuestValueSyscall(GetSkyQuestValueSyscallArgs *args) {
+    gSaveData.GetQuestValue(args->mQuest, args->mField);
 }
 
-s32 SetSkyQuestValueSyscall(UnkS32x7 *args) {
-    gSaveData.SetQuestValue(args->mUnk_00, args->mUnk_04, args->mUnk_08 & 0xff);
+s32 SetSkyQuestValueSyscall(SetSkyQuestValueSyscallArgs *args) {
+    gSaveData.SetQuestValue(args->mQuest, args->mField, args->mValue & 0xff);
     return 0;
 }
 
@@ -427,8 +427,8 @@ void GetSkySaveValueSyscall(s32 *args) {
     gSaveData.GetSaveValue(*args);
 }
 
-s32 SetSkySaveValueSyscall(UnkS32x7 *args) {
-    gSaveData.SetSaveValue(args->mUnk_00, args->mUnk_04 & 0xff);
+s32 SetSkySaveValueSyscall(IndexedValueSyscallArgs *args) {
+    gSaveData.SetSaveValue(args->mIndex, args->mValue & 0xff);
     return 0;
 }
 
@@ -485,8 +485,8 @@ s32 SetupSkyEffectTextureSyscall(s32 *args) {
     return 0;
 }
 
-s32 AddSkyEffectAtSyscall(UnkS32x7 *args) {
-    gEnvEffectManage.AddEffectAt(args->mUnk_00, args->mUnk_04, args->mUnk_08, 0, -1);
+s32 AddSkyEffectAtSyscall(AddSkyEffectAtSyscallArgs *args) {
+    gEnvEffectManage.AddEffectAt(args->mEffectId, args->mX, args->mY, 0, -1);
     return 0;
 }
 
@@ -499,33 +499,33 @@ s32 NopSkySyscall235(void) {
     return 0;
 }
 
-s32 AddSkyEnemyEffectSyscall(UnkS32x4 *args) {
+s32 AddSkyEnemyEffectSyscall(AddSkyEnemyEffectSyscallArgs *args) {
     s32 effectId;
     s32 x;
     s32 y;
     CSkyEnemyObject *enemy;
     EnvEffectManage *effectManage = &gEnvEffectManage;
 
-    effectId = args->mUnk_04;
-    x = args->mUnk_08;
-    y = args->mUnk_0c;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    effectId = args->mEffectId;
+    x = args->mX;
+    y = args->mY;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
         effectManage->AddEffectAt(effectId, x, y, enemy, -1);
     }
     return 0;
 }
 
-s32 SetSkyEffectScaleSyscall(UnkS32x3 *args) {
+s32 SetSkyEffectScaleSyscall(SetSkyEffectScaleSyscallArgs *args) {
     s32 effectId;
     s32 scaledY;
     struct Vec2 scale;
     s32 x;
     s32 y;
 
-    effectId = args->mUnk_00;
-    s32 percentY = args->mUnk_08;
-    x = args->mUnk_04 * 0x1000;
+    effectId = args->mEffectId;
+    s32 percentY = args->mPercentY;
+    x = args->mPercentX * 0x1000;
     y = percentY * 0x1000;
     scale.mX = x;
     scale.mY = y;
@@ -540,13 +540,13 @@ s32 SetSkyEffectScaleSyscall(UnkS32x3 *args) {
     return 0;
 }
 
-s32 SetSkyEffectAngleSyscall(UnkS32x7 *args) {
-    gEnvEffectManage.SetEffectAngle(args->mUnk_00, (u16) args->mUnk_04, 0);
+s32 SetSkyEffectAngleSyscall(SetSkyEffectAngleSyscallArgs *args) {
+    gEnvEffectManage.SetEffectAngle(args->mEffectId, (u16) args->mAngle, 0);
     return 0;
 }
 
-s32 SetSkyEffectDrawOrderSyscall(UnkS32x7 *args) {
-    gEnvEffectManage.SetEffectDrawOrder(args->mUnk_00, (u16) args->mUnk_04, 0);
+s32 SetSkyEffectDrawOrderSyscall(SetSkyEffectDrawOrderSyscallArgs *args) {
+    gEnvEffectManage.SetEffectDrawOrder(args->mEffectId, (u16) args->mDrawOrder, 0);
     return 0;
 }
 

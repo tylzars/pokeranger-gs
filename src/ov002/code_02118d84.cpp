@@ -550,15 +550,15 @@ void GetDictionaryEntryStateSyscall(s32 *args) {
     gSaveData.GetDictionaryEntryState(*args);
 }
 
-s32 MoveActorSyscall(struct UnkS32x3 *args) {
+s32 MoveActorSyscall(struct ObjectPositionSyscallArgs *args) {
     CFieldActor *actor;
     s32 posX;
     s32 posY;
     Vec2 target;
 
-    actor = FindFieldActor(args->mUnk_00, 1);
-    posX = args->mUnk_04 << 0xc;
-    posY = args->mUnk_08 << 0xc;
+    actor = FindFieldActor(args->mObjectId, 1);
+    posX = args->mX << 0xc;
+    posY = args->mY << 0xc;
     if (actor) {
         target.mX = posX;
         target.mY = posY;
@@ -567,15 +567,15 @@ s32 MoveActorSyscall(struct UnkS32x3 *args) {
     return 0;
 }
 
-s32 MoveActorFastSyscall(struct UnkS32x3 *args) {
+s32 MoveActorFastSyscall(struct ObjectPositionSyscallArgs *args) {
     CFieldActor *actor;
     s32 posX;
     s32 posY;
     Vec2 target;
 
-    actor = FindFieldActor(args->mUnk_00, 1);
-    posX = args->mUnk_04 << 0xc;
-    posY = args->mUnk_08 << 0xc;
+    actor = FindFieldActor(args->mObjectId, 1);
+    posX = args->mX << 0xc;
+    posY = args->mY << 0xc;
     if (actor) {
         target.mX = posX;
         target.mY = posY;
@@ -584,15 +584,15 @@ s32 MoveActorFastSyscall(struct UnkS32x3 *args) {
     return 0;
 }
 
-s32 MoveActorSlowSyscall(struct UnkS32x3 *args) {
+s32 MoveActorSlowSyscall(struct ObjectPositionSyscallArgs *args) {
     CFieldActor *actor;
     s32 posX;
     s32 posY;
     Vec2 target;
 
-    actor = FindFieldActor(args->mUnk_00, 1);
-    posX = args->mUnk_04 << 0xc;
-    posY = args->mUnk_08 << 0xc;
+    actor = FindFieldActor(args->mObjectId, 1);
+    posX = args->mX << 0xc;
+    posY = args->mY << 0xc;
     if (actor) {
         target.mX = posX;
         target.mY = posY;
@@ -887,7 +887,7 @@ s32 HideActorIconSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartActorEllipseMoveSyscall(struct UnkS32x7 *args) {
+s32 StartActorEllipseMoveSyscall(struct StartActorEllipseMoveSyscallArgs *args) {
     CFieldActor *actor;
     s32 centerX;
     s32 centerY;
@@ -897,13 +897,13 @@ s32 StartActorEllipseMoveSyscall(struct UnkS32x7 *args) {
     s32 anglePerCall;
     Vec2 center;
 
-    actor = FindFieldActor(args->mUnk_00, 1);
-    centerX = args->mUnk_04;
-    centerY = args->mUnk_08;
-    radiusX = args->mUnk_0c;
-    radiusY = args->mUnk_10;
-    startAngle = args->mUnk_14;
-    anglePerCall = args->mUnk_18;
+    actor = FindFieldActor(args->mObjectId, 1);
+    centerX = args->mCenterX;
+    centerY = args->mCenterY;
+    radiusX = args->mRadiusX;
+    radiusY = args->mRadiusY;
+    startAngle = args->mStartAngle;
+    anglePerCall = args->mAnglePerCall;
     if (actor) {
         center.mX = centerX << 0xc;
         center.mY = centerY << 0xc;
@@ -912,7 +912,7 @@ s32 StartActorEllipseMoveSyscall(struct UnkS32x7 *args) {
     return 0;
 }
 
-s32 AreActorsNearSyscall(struct UnkS32x3 *args) {
+s32 AreActorsNearSyscall(struct AreActorsNearSyscallArgs *args) {
     s32 otherId;
     s32 range;
     CFieldActor *actor;
@@ -920,9 +920,9 @@ s32 AreActorsNearSyscall(struct UnkS32x3 *args) {
     Vec2 *otherPos;
     Vec2 *position;
 
-    otherId = args->mUnk_04;
-    range = args->mUnk_08;
-    actor = FindFieldActor(args->mUnk_00, 1);
+    otherId = args->mOtherId;
+    range = args->mRange;
+    actor = FindFieldActor(args->mObjectId, 1);
     otherActor = FindFieldActor(otherId, 1);
     if (actor && otherId != 0) {
         otherPos = (otherActor->GetPosition());
@@ -1129,16 +1129,16 @@ s32 RemovePartyNpcSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartActorOutlineSyscall(struct UnkS32x4 *args) {
+s32 StartActorOutlineSyscall(struct StartActorOutlineSyscallArgs *args) {
     s32 red;
     s32 green;
     s32 blue;
     CFieldActor *actor;
 
-    red = args->mUnk_04;
-    green = args->mUnk_08;
-    blue = args->mUnk_0c;
-    actor = FindFieldActor(args->mUnk_00, 1);
+    red = args->mRed;
+    green = args->mGreen;
+    blue = args->mBlue;
+    actor = FindFieldActor(args->mObjectId, 1);
     if (actor != NULL) {
         actor->StartOutlineFlash((u16) (red | (green << 5) | (blue << 0xa)), -1);
     }
@@ -1265,14 +1265,14 @@ s32 JumpActorToHeightSyscall(struct FieldSyscallArgs *args) {
     return 0;
 }
 
-s32 StartActorAlphaChangeSyscall(struct UnkS32x3 *args) {
+s32 StartActorAlphaChangeSyscall(struct ObjectAlphaSyscallArgs *args) {
     s32 alpha;
     s32 frames;
     CFieldActor *actor;
 
-    alpha = args->mUnk_04;
-    frames = args->mUnk_08;
-    actor = FindFieldActor(args->mUnk_00, 1);
+    alpha = args->mAlpha;
+    frames = args->mFrames;
+    actor = FindFieldActor(args->mObjectId, 1);
     if (actor != NULL) {
         actor->StartAlphaFade(alpha & 0xff, frames);
     }
@@ -1343,16 +1343,16 @@ s32 PlayActorFootStepSoundSyscall(s32 *args) {
     return 0;
 }
 
-s32 MoveCameraSyscall(struct UnkS32x3 *args) {
+s32 MoveCameraSyscall(struct TimedPositionSyscallArgs *args) {
     s32 frames;
     s32 pointY;
     FieldCamera *camera;
     Vec2 target;
 
-    frames = args->mUnk_08;
-    pointY = args->mUnk_04;
+    frames = args->mFrames;
+    pointY = args->mY;
     camera = &gFieldContext->mCamera;
-    target.mX = args->mUnk_00 << 0xc;
+    target.mX = args->mX << 0xc;
     target.mY = (pointY << 0xc);
     camera->MoveTo(target, frames);
     return 0;
@@ -1431,16 +1431,16 @@ static inline Vec2 sub(const Vec2 &a, const Vec2 &b) {
     c.mY = a.mY - b.mY;
     return c;
 }
-s32 MoveCameraBySpeedSyscall(struct UnkS32x3 *args) {
+s32 MoveCameraBySpeedSyscall(struct SpeedPositionSyscallArgs *args) {
     s32 pointX;
     s32 pointY;
     s32 speed;
     Vec2 target;
 
-    pointX = args->mUnk_00;
-    pointY = args->mUnk_04;
+    pointX = args->mX;
+    pointY = args->mY;
     CFieldContext *context = gFieldContext;
-    speed = args->mUnk_08;
+    speed = args->mSpeed;
     target.mX = pointX << 0xc;
     target.mY = pointY << 0xc;
     context->mCamera.MoveTo(*&target, (len(sub(*&target, *&context->mCamera.mCenter)) / speed));
@@ -1484,17 +1484,17 @@ s32 IsFadingSyscall(s32 *args) {
     return faders->IsFading(*args);
 }
 
-s32 RequestMapJumpSyscall(struct UnkS32x4 *args) {
+s32 RequestMapJumpSyscall(struct RequestMapJumpSyscallArgs *args) {
     s32 mapId;
     s32 jumpX;
     CFieldContext *context;
     s32 jumpY;
     s32 angle;
 
-    mapId = args->mUnk_00;
-    jumpX = args->mUnk_04;
-    jumpY = args->mUnk_08;
-    angle = args->mUnk_0c;
+    mapId = args->mMapId;
+    jumpX = args->mX;
+    jumpY = args->mY;
+    angle = args->mAngle;
     context = gFieldContext;
     if (context) {
         context->mJumpMapId = mapId;
@@ -2756,16 +2756,16 @@ s32 SwitchEffectPairSyscall(struct FieldSyscallArgs *args) {
     return 0;
 }
 
-s32 SpawnEffectGroupSyscall(struct UnkS32x3 *args) {
+s32 SpawnEffectGroupSyscall(struct SpawnEffectGroupSyscallArgs *args) {
     s32 posX __attribute__((aligned(4)));
     s32 posY;
     s32 delay;
     s32 i;
     s32 rightSpread;
 
-    posX = args->mUnk_00;
-    posY = args->mUnk_04;
-    delay = args->mUnk_08;
+    posX = args->mX;
+    posY = args->mY;
+    delay = args->mDelay;
     EnvEffectParams params;
     params.mEffectId = 0x33;
     params.mPosition.mX = (posX << 0xc);
@@ -2897,14 +2897,14 @@ s32 SpawnEffectBetweenSyscall(s32 *args) {
     return 0;
 }
 
-s32 SpawnEffectFromActorSyscall(struct UnkS32x7 *args) {
-    s32 effectId = args->mUnk_04;
-    s32 offsetX = args->mUnk_08;
-    s32 offsetY = args->mUnk_0c;
-    s32 deltaX = args->mUnk_10;
-    s32 deltaY = args->mUnk_14;
-    s32 duration = args->mUnk_18;
-    CFieldActor *actor = FindFieldActor(args->mUnk_00, 1);
+s32 SpawnEffectFromActorSyscall(struct SpawnEffectFromActorSyscallArgs *args) {
+    s32 effectId = args->mEffectId;
+    s32 offsetX = args->mOffsetX;
+    s32 offsetY = args->mOffsetY;
+    s32 deltaX = args->mDeltaX;
+    s32 deltaY = args->mDeltaY;
+    s32 duration = args->mDuration;
+    CFieldActor *actor = FindFieldActor(args->mObjectId, 1);
     if (actor) {
         struct Vec2 *pos = actor->GetPosition();
         struct Vec2 start = *pos;
@@ -2940,12 +2940,12 @@ s32 SetEffectSpawnPointsSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetSpawnPointsFromEventActorSyscall(struct UnkS32x5 *args) {
-    s32 offsetX = args->mUnk_04;
-    s32 offsetY = args->mUnk_08;
-    s32 deltaX = args->mUnk_0c;
-    s32 deltaY = args->mUnk_10;
-    CActor *actor = GetEventActor(args->mUnk_00);
+s32 SetSpawnPointsFromEventActorSyscall(struct SetSpawnPointsFromEventActorSyscallArgs *args) {
+    s32 offsetX = args->mOffsetX;
+    s32 offsetY = args->mOffsetY;
+    s32 deltaX = args->mDeltaX;
+    s32 deltaY = args->mDeltaY;
+    CActor *actor = GetEventActor(args->mIndex);
     if (actor) {
         Vec2 pos = *actor->GetPosition();
         Vec2 start;
@@ -2969,13 +2969,13 @@ s32 SetEffectSpawnTimingSyscall(struct FieldSyscallArgs *args) {
     return 0;
 }
 
-s32 AddActorEmitterSyscall(struct UnkS32x5 *args) {
-    s32 param = args->mUnk_04;
-    s32 angle = args->mUnk_08;
-    s32 extra = args->mUnk_0c;
-    s32 speedPercent = args->mUnk_10;
+s32 AddActorEmitterSyscall(struct AddActorEmitterSyscallArgs *args) {
+    s32 param = args->mParam;
+    s32 angle = args->mAngle;
+    s32 extra = args->mExtra;
+    s32 speedPercent = args->mSpeedPercent;
     EnvEffectManage *effectManage = &gEnvEffectManage;
-    CFieldActor *actor = FindFieldActor(args->mUnk_00, 1);
+    CFieldActor *actor = FindFieldActor(args->mObjectId, 1);
     if (actor) {
         effectManage->AddActorEmitter(actor, param, angle, extra, speedPercent);
     }
@@ -3008,12 +3008,12 @@ s32 SetEffectDrawOrderSyscall(struct FieldSyscallArgs *args) {
     return 0;
 }
 
-s32 SpawnAngledEffectSyscall(struct UnkS32x4 *args) {
+s32 SpawnAngledEffectSyscall(struct SpawnAngledEffectSyscallArgs *args) {
     Vec2 point;
-    point.mX = args->mUnk_04 << 0xc;
-    point.mY = args->mUnk_08 << 0xc;
-    s32 effectId = args->mUnk_00;
-    s32 angle = args->mUnk_0c;
+    point.mX = args->mX << 0xc;
+    point.mY = args->mY << 0xc;
+    s32 effectId = args->mEffectId;
+    s32 angle = args->mAngle;
     EnvEffectParams params;
 
     params.mEffectId = effectId;

@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "script_args.h"
 #include "main/code_020646d4.h"
 #include "main/code_02012314.h"
 #include "ov025/code_020d1a34_ov025.h"
@@ -88,20 +89,49 @@ public:
 extern ScriptSyscallFunc gDoubleScreenSyscalls[54];
 extern CDoubleScreenContext gDoubleScreenContextObject;
 
+struct MoveDoubleScreenByDistanceSyscallArgs {
+    /* 0 */ s32 mObjectIndex;
+    /* 4 */ s32 mFrames;
+    /* 8 */ s32 mDistance;
+    /* c */ s32 mAngle;
+};
+
+struct ObjectMoveSyscallArgs {
+    /* 0 */ s32 mObjectIndex;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mY;
+    /* c */ s32 mFrames;
+};
+
 void SetupCaptureOamsTwin(void);
 CDoubleScreenObject *FindDoubleScreenObject(s32 objectIndex);
-s32 StartDoubleScreenFadeInSyscall(struct UnkS32x5 *args);
-s32 StartDoubleScreenFadeOutSyscall(struct UnkS32x5 *args);
+s32 StartDoubleScreenFadeInSyscall(struct ScreenFadeSyscallArgs *args);
+s32 StartDoubleScreenFadeOutSyscall(struct ScreenFadeSyscallArgs *args);
 s32 IsDoubleScreenFadingSyscall(s32 *args);
-s32 StartDoubleScreenFilterFadeSyscall(struct UnkS32x5 *args);
+s32 StartDoubleScreenFilterFadeSyscall(struct ColorFilterFadeSyscallArgs *args);
 s32 LoadDoubleScreenActorDataSyscall(s32 *args);
-s32 MoveDoubleScreenByDistanceSyscall(struct UnkS32x5 *args);
-s32 MoveDoubleScreenObjectSyscall(struct UnkS32x5 *args);
+s32 MoveDoubleScreenByDistanceSyscall(struct MoveDoubleScreenByDistanceSyscallArgs *args);
+s32 MoveDoubleScreenObjectSyscall(struct ObjectMoveSyscallArgs *args);
+
+struct MoveDoubleScreenObjectBySpeedSyscallArgs {
+    /* 0 */ s32 mObjectIndex;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mY;
+    /* c */ s32 mSpeed;
+};
+
+struct MoveDoubleScreenObjectInArcSyscallArgs {
+    /* 00 */ s32 mObjectIndex;
+    /* 04 */ s32 mX;
+    /* 08 */ s32 mY;
+    /* 0c */ s32 mArcHeight;
+    /* 10 */ s32 mFrames;
+};
 
 /* script system calls */
 s32 GetDoubleScreenRandomSyscall(s32 *args);
 BOOL IsDoubleScreenFilterFadingSyscall(void);
 s32 SetDoubleScreenToFieldIndexSyscall(s32 *args);
 s32 GetDoubleScreenPlayerSexSyscall(void);
-s32 MoveDoubleScreenObjectBySpeedSyscall(struct UnkS32x4 *args);
-s32 MoveDoubleScreenObjectInArcSyscall(struct UnkS32x5 *args);
+s32 MoveDoubleScreenObjectBySpeedSyscall(struct MoveDoubleScreenObjectBySpeedSyscallArgs *args);
+s32 MoveDoubleScreenObjectInArcSyscall(struct MoveDoubleScreenObjectInArcSyscallArgs *args);

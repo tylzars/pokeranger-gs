@@ -100,48 +100,48 @@ s32 SetTutorialTouchPositionSyscall(struct Vec2 *args) {
     return 0;
 }
 
-s32 MoveTutorialTouchByFramesSyscall(struct UnkS32x3 *args) {
+s32 MoveTutorialTouchByFramesSyscall(struct TimedPositionSyscallArgs *args) {
     s32 y;
     s32 frameCount;
     CTutorialObject *object;
     struct Vec2 goal;
 
-    y = args->mUnk_04 << 0xc;
-    goal.mX = args->mUnk_00 << 0xc;
+    y = args->mY << 0xc;
+    goal.mX = args->mX << 0xc;
     goal.mY = y;
-    frameCount = args->mUnk_08;
+    frameCount = args->mFrames;
     object = GetTutorialObject(0);
     object->mMover.StartMoveByFrames((&goal), frameCount);
     object->mState = TUTORIAL_OBJECT_STATE_MOVING;
     return 0;
 }
 
-s32 MoveTutorialTouchBySpeedSyscall(struct UnkS32x3 *args) {
+s32 MoveTutorialTouchBySpeedSyscall(struct SpeedPositionSyscallArgs *args) {
     s32 y;
     s32 speed;
     CTutorialObject *object;
     Vec2 goal;
 
-    y = args->mUnk_04 << 0xc;
-    goal.mX = args->mUnk_00 << 0xc;
+    y = args->mY << 0xc;
+    goal.mX = args->mX << 0xc;
     goal.mY = y;
-    speed = args->mUnk_08;
+    speed = args->mSpeed;
     object = GetTutorialObject(0);
     object->StartMoveBySpeed(&goal, speed);
     object->mState = TUTORIAL_OBJECT_STATE_MOVING;
     return 0;
 }
 
-s32 MoveTutorialTouchInArcSyscall(struct UnkS32x4 *args) {
+s32 MoveTutorialTouchInArcSyscall(struct MoveTutorialTouchInArcSyscallArgs *args) {
     s32 x;
     s32 arcHeight;
     Vec2 goal;
 
-    x = args->mUnk_00;
-    goal.mY = args->mUnk_04 << 0xc;
+    x = args->mX;
+    goal.mY = args->mY << 0xc;
     goal.mX = (x << 0xc);
-    s32 frameCount = args->mUnk_0c;
-    ((GetTutorialObject(0)))->StartArcMove(&goal, (arcHeight = args->mUnk_08 << 0xc), frameCount);
+    s32 frameCount = args->mFrames;
+    ((GetTutorialObject(0)))->StartArcMove(&goal, (arcHeight = args->mArcHeight << 0xc), frameCount);
     return 0;
 }
 
@@ -161,25 +161,24 @@ void IsTutorialTouchMovingSyscall(void) {
     object->IsMoving();
 }
 
-s32 MoveTutorialTouchInCircleSyscall(struct UnkS32x4 *args) {
+s32 MoveTutorialTouchInCircleSyscall(struct MoveTutorialTouchInCircleSyscallArgs *args) {
     s32 startAngle;
     s32 goalAngle;
     s32 radius;
     s32 frameCount;
     CTutorialObject *object;
 
-    radius = args->mUnk_00 << 0xc;
-    startAngle = (args->mUnk_04 << 16) / 360;
-    goalAngle = (args->mUnk_08 << 16) / 360;
-    frameCount = args->mUnk_0c;
+    radius = args->mRadius << 0xc;
+    startAngle = (args->mStartAngle << 16) / 360;
+    goalAngle = (args->mGoalAngle << 16) / 360;
+    frameCount = args->mFrames;
     object = GetTutorialObject(0);
     object->StartCircleMove(radius, startAngle, goalAngle, frameCount);
     return 0;
 }
 
-s32 PlaceTutorialActorObjectSyscall(struct UnkS32x5 *args) {
-    gTutorialManage.PlaceActorObject(args->mUnk_00, args->mUnk_04, args->mUnk_08 << 0xc, args->mUnk_0c << 0xc,
-                                     args->mUnk_10);
+s32 PlaceTutorialActorObjectSyscall(struct PlaceTutorialActorObjectSyscallArgs *args) {
+    gTutorialManage.PlaceActorObject(args->mObjectId, args->mFileId, args->mX << 0xc, args->mY << 0xc, args->mSortKey);
     return 0;
 }
 
@@ -215,29 +214,29 @@ s32 SetTutorialActorObjectAnimSyscall(struct Vec2 *args) {
     return 0;
 }
 
-s32 FadeTutorialObjectAlphaSyscall(struct UnkS32x3 *args) {
+s32 FadeTutorialObjectAlphaSyscall(struct ObjectAlphaSyscallArgs *args) {
     s32 alpha;
     s32 frameCount;
     CTutorialObject *object;
 
-    alpha = args->mUnk_04;
-    frameCount = args->mUnk_08;
-    object = GetTutorialObject(args->mUnk_00);
+    alpha = args->mAlpha;
+    frameCount = args->mFrames;
+    object = GetTutorialObject(args->mObjectId);
     if (object != NULL) {
         object->StartAlphaFade(alpha, frameCount);
     }
     return 0;
 }
 
-s32 SetTutorialObjectPositionSyscall(struct UnkS32x3 *args) {
+s32 SetTutorialObjectPositionSyscall(struct ObjectPositionSyscallArgs *args) {
     s32 objectId;
     s32 y;
     CTutorialObject *object;
     Vec2 position;
 
-    objectId = args->mUnk_00;
-    y = args->mUnk_08 << 0xc;
-    position.mX = args->mUnk_04 << 0xc;
+    objectId = args->mObjectId;
+    y = args->mY << 0xc;
+    position.mX = args->mX << 0xc;
     position.mY = y;
     object = GetTutorialObject(objectId);
     if (object) {
@@ -246,18 +245,18 @@ s32 SetTutorialObjectPositionSyscall(struct UnkS32x3 *args) {
     return 0;
 }
 
-s32 MoveTutorialObjectByFramesSyscall(struct UnkS32x4 *args) {
+s32 MoveTutorialObjectByFramesSyscall(struct TimedObjectMoveSyscallArgs *args) {
     s32 objectId;
     s32 y;
     s32 frameCount;
     CTutorialObject *object;
     struct Vec2 goal;
 
-    objectId = args->mUnk_00;
-    y = args->mUnk_08 << 0xc;
-    goal.mX = args->mUnk_04 << 0xc;
+    objectId = args->mObjectId;
+    y = args->mY << 0xc;
+    goal.mX = args->mX << 0xc;
     goal.mY = y;
-    frameCount = args->mUnk_0c;
+    frameCount = args->mFrames;
     object = GetTutorialObject(objectId);
     if (object) {
         object->mMover.StartMoveByFrames((&goal), frameCount);
@@ -266,18 +265,18 @@ s32 MoveTutorialObjectByFramesSyscall(struct UnkS32x4 *args) {
     return 0;
 }
 
-s32 MoveTutorialObjectBySpeedSyscall(struct UnkS32x4 *args) {
+s32 MoveTutorialObjectBySpeedSyscall(struct SpeedObjectMoveSyscallArgs *args) {
     s32 objectId;
     s32 y;
     s32 speed;
     CTutorialObject *object;
     Vec2 goal;
 
-    objectId = args->mUnk_00;
-    y = args->mUnk_08 << 0xc;
-    goal.mX = args->mUnk_04 << 0xc;
+    objectId = args->mObjectId;
+    y = args->mY << 0xc;
+    goal.mX = args->mX << 0xc;
     goal.mY = y;
-    speed = args->mUnk_0c;
+    speed = args->mSpeed;
     object = GetTutorialObject(objectId);
     if (object) {
         object->StartMoveBySpeed(&goal, speed);
@@ -286,7 +285,7 @@ s32 MoveTutorialObjectBySpeedSyscall(struct UnkS32x4 *args) {
     return 0;
 }
 
-s32 MoveTutorialObjectInArcSyscall(struct UnkS32x5 *args) {
+s32 MoveTutorialObjectInArcSyscall(struct ObjectArcMoveSyscallArgs *args) {
     s32 objectId;
     s32 x;
     s32 arcHeight;
@@ -295,14 +294,14 @@ s32 MoveTutorialObjectInArcSyscall(struct UnkS32x5 *args) {
     s32 y;
     s32 goalX;
 
-    x = args->mUnk_04 << 0xc;
-    objectId = args->mUnk_00;
-    y = args->mUnk_08 << 0xc;
+    x = args->mX << 0xc;
+    objectId = args->mObjectId;
+    y = args->mY << 0xc;
     goalX = x;
     goal.mX = goalX;
     goal.mY = y;
-    s32 frameCount = args->mUnk_10;
-    arcHeight = args->mUnk_0c << 0xc;
+    s32 frameCount = args->mFrames;
+    arcHeight = args->mArcHeight << 0xc;
     object = (GetTutorialObject(objectId));
     if (object) {
         object->StartArcMove(&goal, arcHeight, frameCount);
@@ -343,7 +342,7 @@ s32 SetTutorialObjectFacingAngleSyscall(struct Vec2 *args) {
     return 0;
 }
 
-s32 MoveTutorialObjectInCircleSyscall(struct UnkS32x5 *args) {
+s32 MoveTutorialObjectInCircleSyscall(struct MoveTutorialObjectInCircleSyscallArgs *args) {
     s32 startAngle;
     s32 goalAngle;
     s32 startDegrees;
@@ -352,22 +351,21 @@ s32 MoveTutorialObjectInCircleSyscall(struct UnkS32x5 *args) {
     s32 frameCount;
     s32 goalDegrees;
 
-    startDegrees = args->mUnk_08;
-    goalDegrees = args->mUnk_0c;
-    frameCount = args->mUnk_10;
-    radius = args->mUnk_04 << 0xc;
+    startDegrees = args->mStartDegrees;
+    goalDegrees = args->mGoalDegrees;
+    frameCount = args->mFrames;
+    radius = args->mRadius << 0xc;
     startAngle = (startDegrees << 0x10) / 0x168;
     goalAngle = (goalDegrees << 0x10) / 0x168;
-    object = GetTutorialObject(args->mUnk_00);
+    object = GetTutorialObject(args->mObjectId);
     if (object != NULL) {
         object->StartCircleMove(radius, startAngle, goalAngle, frameCount);
     }
     return 0;
 }
 
-s32 PlaceTutorialCellObjectSyscall(struct UnkS32x5 *args) {
-    gTutorialManage.PlaceCellObject(args->mUnk_00, args->mUnk_04, args->mUnk_08 << 0xc, args->mUnk_0c << 0xc,
-                                    args->mUnk_10);
+s32 PlaceTutorialCellObjectSyscall(struct PlaceTutorialCellObjectSyscallArgs *args) {
+    gTutorialManage.PlaceCellObject(args->mObjectId, args->mFileId, args->mX << 0xc, args->mY << 0xc, args->mPriority);
     return 0;
 }
 
@@ -403,19 +401,19 @@ s32 SetTutorialCellObjectAnimSyscall(struct Vec2 *args) {
     return 0;
 }
 
-void SetTutorialObjectPositionTwinSyscall(struct UnkS32x3 *args) {
+void SetTutorialObjectPositionTwinSyscall(struct ObjectPositionSyscallArgs *args) {
     SetTutorialObjectPositionSyscall(args);
 }
 
-void MoveTutorialObjectByFramesTwinSyscall(struct UnkS32x4 *args) {
+void MoveTutorialObjectByFramesTwinSyscall(struct TimedObjectMoveSyscallArgs *args) {
     MoveTutorialObjectByFramesSyscall(args);
 }
 
-void MoveTutorialObjectBySpeedTwinSyscall(struct UnkS32x4 *args) {
+void MoveTutorialObjectBySpeedTwinSyscall(struct SpeedObjectMoveSyscallArgs *args) {
     MoveTutorialObjectBySpeedSyscall(args);
 }
 
-void MoveTutorialObjectInArcTwinSyscall(struct UnkS32x5 *args) {
+void MoveTutorialObjectInArcTwinSyscall(struct ObjectArcMoveSyscallArgs *args) {
     MoveTutorialObjectInArcSyscall(args);
 }
 
@@ -437,7 +435,7 @@ s32 SetTutorialPaletteVramOffsetSyscall(s32 *args) {
     return 0;
 }
 
-void MoveTutorialArcOtherTwinSyscall(struct UnkS32x5 *args) {
+void MoveTutorialArcOtherTwinSyscall(struct ObjectArcMoveSyscallArgs *args) {
     MoveTutorialObjectInArcSyscall(args);
 }
 
@@ -446,18 +444,18 @@ s32 SetTutorialMessageNameSyscall(struct Vec2 *args) {
     return 0;
 }
 
-s32 StartTutorialBottomMessageSyscall(struct UnkS32x5 *args) {
-    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 0, TRUE, 1, FALSE);
+s32 StartTutorialBottomMessageSyscall(struct BoxMessageSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mFileId, args->mMessageIndex, args->mBoxIndex, 1, 0, TRUE, 1, FALSE);
     return 0;
 }
 
-s32 StartTutorialBottomTwinSyscall(struct UnkS32x5 *args) {
-    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 1, TRUE, 1, FALSE);
+s32 StartTutorialBottomTwinSyscall(struct BoxMessageSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mFileId, args->mMessageIndex, args->mBoxIndex, 1, 1, TRUE, 1, FALSE);
     return 0;
 }
 
-s32 StartTutorialBottomOtherTwinSyscall(struct UnkS32x5 *args) {
-    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, 1, 2, TRUE, 1, FALSE);
+s32 StartTutorialBottomOtherTwinSyscall(struct BoxMessageSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mFileId, args->mMessageIndex, args->mBoxIndex, 1, 2, TRUE, 1, FALSE);
     return 0;
 }
 
@@ -470,8 +468,8 @@ s32 CloseTutorialMessageWindowSyscall(void) {
     return 0;
 }
 
-s32 SetTutorialMessageParamSyscall(struct UnkS32x5 *args) {
-    gMessageWindow.SetMessageParam(args->mUnk_00, args->mUnk_04);
+s32 SetTutorialMessageParamSyscall(struct IndexedValueSyscallArgs *args) {
+    gMessageWindow.SetMessageParam(args->mIndex, args->mValue);
     return 0;
 }
 
@@ -526,8 +524,8 @@ s32 IsTutorialMessageFileLoadingSyscall(void) {
     return gTutorialManage.mLoadingMessageFile != NULL;
 }
 
-s32 StartTutorialMessageSyscall(struct UnkS32x5 *args) {
-    gMessageWindow.StartMessage(args->mUnk_00, args->mUnk_04, args->mUnk_08, args->mUnk_0c, args->mUnk_10, TRUE, 1,
-                                FALSE);
+s32 StartTutorialMessageSyscall(struct StartTutorialMessageSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mFileId, args->mMessageIndex, args->mBoxIndex, args->mPosition, args->mUnused,
+                                TRUE, 1, FALSE);
     return 0;
 }

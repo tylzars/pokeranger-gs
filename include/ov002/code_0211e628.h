@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "script_args.h"
 #include "main/code_02055f40.h"
 #include "main/code_020646d4.h"
 
@@ -68,6 +69,23 @@ struct ActorIconSyscallArgs {
     /* 4 */ s32 mKind;
 };
 
+struct SetTargetPointEffectSyscallArgs {
+    /* 0 */ s32 mPointIndex;
+    /* 4 */ s32 mEffectId;
+};
+
+struct SpawnTargetClearEffectSyscallArgs {
+    /* 0 */ s32 mEffectId;
+    /* 4 */ s32 mOffsetX;
+    /* 8 */ s32 mOffsetY;
+    /* c */ s32 mDelay;
+};
+
+struct SetClearSpotFacingSyscallArgs {
+    /* 0 */ s32 mIndex;
+    /* 4 */ s32 mAngle;
+};
+
 s32 GetMapIdSyscall(void);
 s32 GetPokemonRoamRadiusSyscall(CFieldPokemon **args);
 s32 GetPokemonTargetRadiusSyscall(CFieldPokemon **args);
@@ -108,25 +126,50 @@ s32 StartLinkedPokemonStreamSyscall(void);
 s32 GetClearPokemonSpotDigitSyscall(s32 *args);
 s32 NopTargetClearSyscall42(void);
 s32 NopTargetClearSyscall43(void);
-s32 SetTargetPointEffectSyscall(struct UnkS32x3 *args);
+s32 SetTargetPointEffectSyscall(struct SetTargetPointEffectSyscallArgs *args);
 s32 NopTargetClearSyscall47(void);
 s32 NopTargetClearSyscall48(void);
-s32 SpawnTargetClearEffectSyscall(struct UnkS32x4 *args);
+s32 SpawnTargetClearEffectSyscall(struct SpawnTargetClearEffectSyscallArgs *args);
 s32 SetClearEffectByteSyscall(s32 *args);
 BOOL UpdateClearPokemonMovesSyscall(void);
 s32 MoveFirstClearPokemonSyscall(s32 *args);
 s32 SetClearPokemonFacingSyscall(struct Vec2 *args);
-s32 SetClearSpotFacingSyscall(struct UnkS32x3 *args);
+s32 SetClearSpotFacingSyscall(struct SetClearSpotFacingSyscallArgs *args);
 s32 RequestClearPokemonFacingSyscall(struct Vec2 *args);
 s32 SetTargetClearMessageNameSyscall(struct Vec2 *args);
-s32 StartTargetClearMessageSyscall(struct UnkS32x3 *args);
+s32 StartTargetClearMessageSyscall(struct BoxMessageSyscallArgs *args);
 void IsTargetClearMessageActiveSyscall(void);
 s32 CloseTargetClearMessageSyscall(void);
-s32 SetTargetClearMessageParamSyscall(struct UnkS32x3 *args);
+s32 SetTargetClearMessageParamSyscall(struct IndexedValueSyscallArgs *args);
 
 struct PokemonPlayerSyscallArgs;
 struct WildPokemonValueSyscallArgs;
 struct PokemonCollisionSyscallArgs;
+
+struct TargetShakeSyscallArgs {
+    /* 0 */ s32 mAmplitude;
+    /* 4 */ s32 mTimer;
+    /* 8 */ s32 mDirection;
+};
+
+struct SetClearEffectSideOffsetSyscallArgs {
+    /* 0 */ s32 mSide;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mY;
+};
+
+struct MoveClearPokemonToTargetSyscallArgs {
+    /* 0 */ s32 mIndex;
+    /* 4 */ s32 mOffsetX;
+    /* 8 */ s32 mOffsetY;
+    /* c */ s32 mUnused;
+};
+
+struct IndexedOffsetSyscallArgs {
+    /* 0 */ s32 mIndex;
+    /* 4 */ s32 mOffsetX;
+    /* 8 */ s32 mOffsetY;
+};
 
 /* script system calls */
 s32 GetPlayerMapIdByIndexSyscall(s32 *args);
@@ -140,15 +183,15 @@ void IsPokemonOnScreenSyscall(CFieldPokemon **args);
 s32 StopPokemonWithAnimSyscall(struct WildPokemonValueSyscallArgs *args);
 class CActor *FindTargetClearScriptActor(u32 objectId);
 s32 GetLinkedPokemonBrowserNumberSyscall(void);
-s32 StartTargetShakeSyscall(struct UnkS32x3 *args);
-s32 StartTargetHitShakeSyscall(struct UnkS32x3 *args);
+s32 StartTargetShakeSyscall(struct TargetShakeSyscallArgs *args);
+s32 StartTargetHitShakeSyscall(struct TargetShakeSyscallArgs *args);
 s32 SetTargetHitScatterSyscall(struct Vec2 *args);
 s32 SetHitScatterSecondPairSyscall(struct Vec2 *args);
-s32 SetClearEffectSideOffsetSyscall(struct UnkS32x3 *args);
-s32 MoveClearPokemonToTargetSyscall(struct UnkS32x4 *args);
-s32 SetSecondClearSpotSyscall(struct UnkS32x3 *args);
-s32 SetClearSpotFromTargetSyscall(struct UnkS32x3 *args);
-s32 SetSecondClearSpotFromTargetSyscall(struct UnkS32x3 *args);
-s32 SetClearSkillTargetPosSyscall(struct UnkS32x3 *args);
+s32 SetClearEffectSideOffsetSyscall(struct SetClearEffectSideOffsetSyscallArgs *args);
+s32 MoveClearPokemonToTargetSyscall(struct MoveClearPokemonToTargetSyscallArgs *args);
+s32 SetSecondClearSpotSyscall(struct IndexedPositionSyscallArgs *args);
+s32 SetClearSpotFromTargetSyscall(struct IndexedOffsetSyscallArgs *args);
+s32 SetSecondClearSpotFromTargetSyscall(struct IndexedOffsetSyscallArgs *args);
+s32 SetClearSkillTargetPosSyscall(struct IndexedOffsetSyscallArgs *args);
 
 extern ScriptSyscallFunc gTargetClearSyscalls[57];

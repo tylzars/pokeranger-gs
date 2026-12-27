@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "script_args.h"
 #include "main/code_020646d4.h"
 
 struct ActorMessageSyscallArgs;
@@ -66,17 +67,33 @@ s32 ResumeActorAnimSyscall(s32 *args);
 s32 SetActorAnimSpeedSyscall(struct FieldSyscallArgs *args);
 s32 LowerActorSyscall(struct FieldSyscallArgs *args);
 
+struct StartActorEllipseMoveSyscallArgs {
+    /* 00 */ s32 mObjectId;
+    /* 04 */ s32 mCenterX;
+    /* 08 */ s32 mCenterY;
+    /* 0c */ s32 mRadiusX;
+    /* 10 */ s32 mRadiusY;
+    /* 14 */ s32 mStartAngle;
+    /* 18 */ s32 mAnglePerCall;
+};
+
+struct AreActorsNearSyscallArgs {
+    /* 0 */ s32 mObjectId;
+    /* 4 */ s32 mOtherId;
+    /* 8 */ s32 mRange;
+};
+
 /* script system calls */
 s32 func_ov002_02119040(s32 *args);
 s32 func_ov002_02119068(struct Vec2 *args);
 s32 func_ov002_02119094(s32 *args);
-s32 MoveActorSyscall(struct UnkS32x3 *args);
-s32 MoveActorFastSyscall(struct UnkS32x3 *args);
-s32 MoveActorSlowSyscall(struct UnkS32x3 *args);
+s32 MoveActorSyscall(struct ObjectPositionSyscallArgs *args);
+s32 MoveActorFastSyscall(struct ObjectPositionSyscallArgs *args);
+s32 MoveActorSlowSyscall(struct ObjectPositionSyscallArgs *args);
 s32 IsActorMovingSyscall(s32 *args);
 s32 FaceActorsToEachOtherSyscall(struct Vec2 *args);
-s32 StartActorEllipseMoveSyscall(struct UnkS32x7 *args);
-s32 AreActorsNearSyscall(struct UnkS32x3 *args);
+s32 StartActorEllipseMoveSyscall(struct StartActorEllipseMoveSyscallArgs *args);
+s32 AreActorsNearSyscall(struct AreActorsNearSyscallArgs *args);
 s32 StopActorAnimSyscall(s32 *args);
 s32 StartActorAnimSyscall(struct Vec2 *args);
 s32 GetActorAnimStateSyscall(s32 *args);

@@ -33,19 +33,19 @@
 #include "ov003/code_02103d64.h"
 #include "fx_mtx44.h"
 
-s32 MoveSkyEnemyInArcToDepthSyscall(UnkS32x7 *args) {
+s32 MoveSkyEnemyInArcToDepthSyscall(MoveSkyEnemyInArcToDepthSyscallArgs *args) {
     s32 arcHeight;
     s32 frames;
     CSkyEnemyObject *enemy;
     struct Vec3 goal;
 
-    arcHeight = args->mUnk_10 << 0xc;
-    frames = args->mUnk_14;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    arcHeight = args->mArcHeight << 0xc;
+    frames = args->mFrames;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
-        goal.x = args->mUnk_04 << 0xc;
-        goal.y = args->mUnk_08 << 0xc;
-        goal.z = -(args->mUnk_0c << 0xc);
+        goal.x = args->mX << 0xc;
+        goal.y = args->mY << 0xc;
+        goal.z = -(args->mDepth << 0xc);
         enemy->StartArcMove(&goal, arcHeight, frames);
     }
     return 0;
@@ -71,12 +71,12 @@ s32 IsSkyEnemyBusySyscall(s32 *args) {
     return -1;
 }
 
-s32 SetSkyEnemyDepthSpeedSyscall(UnkS32x7 *args) {
+s32 SetSkyEnemyDepthSpeedSyscall(EnemySpeedSyscallArgs *args) {
     s32 speed;
     CSkyEnemyObject *enemy;
 
-    speed = args->mUnk_04;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    speed = args->mSpeed;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->mDepthSpeed = speed;
     }
@@ -98,7 +98,7 @@ inline Vec3 CSkyActor::MakeWorldPosition(s32 x, s32 y, s32 z) {
     return position;
 }
 
-s32 SetSkyEnemyPositionSyscall(struct UnkS32x7 *args) {
+s32 SetSkyEnemyPositionSyscall(struct SetSkyEnemyPositionSyscallArgs *args) {
     s32 x;
     s32 y;
     s32 z;
@@ -107,10 +107,10 @@ s32 SetSkyEnemyPositionSyscall(struct UnkS32x7 *args) {
     s32 perspective;
     s32 scale;
 
-    x = args->mUnk_04 * 0x1000;
-    y = args->mUnk_08 * 0x1000;
-    z = -(args->mUnk_0c * 0x1000);
-    enemy = (FindSkyEnemyObject(args->mUnk_00));
+    x = args->mX * 0x1000;
+    y = args->mY * 0x1000;
+    z = -(args->mDepth * 0x1000);
+    enemy = (FindSkyEnemyObject(args->mEnemyId));
     if (enemy) {
         enemy->SetPositionXY(x, y);
         enemy->SetWorldPosition(enemy->MakeWorldPosition(x - 0x80000, 0x60000 - y, z));
@@ -196,9 +196,9 @@ BOOL IsSkyEnemyAnimEndedSyscall(s32 *args) {
     return FALSE;
 }
 
-s32 SpawnSkyEnemySyscall(UnkS32x7 *args) {
-    gCurrentSkyContext->mEnemyObjectManage->SpawnEnemy(args->mUnk_00, args->mUnk_04, args->mUnk_08 << 0xc,
-                                                       args->mUnk_0c << 0xc, args->mUnk_10 << 0xc, args->mUnk_14, -1);
+s32 SpawnSkyEnemySyscall(SpawnSkyEnemySyscallArgs *args) {
+    gCurrentSkyContext->mEnemyObjectManage->SpawnEnemy(args->mEnemyId, args->mDataFileId, args->mX << 0xc,
+                                                       args->mY << 0xc, args->mZ << 0xc, args->mAddPattern, -1);
     return 0;
 }
 
@@ -293,16 +293,16 @@ s32 SwitchSkyEnemyToScreenSyscall(s32 *args) {
     return 0;
 }
 
-s32 AddSkyEnemyCapturePokemonSyscall(UnkS32x3 *args) {
+s32 AddSkyEnemyCapturePokemonSyscall(AddSkyEnemyCapturePokemonSyscallArgs *args) {
     s32 enemyId;
     u16 pokemonId;
     u16 guardState;
     CSkyActor *enemy;
     Vec2 *screenPosition;
 
-    enemyId = args->mUnk_00;
-    pokemonId = args->mUnk_04;
-    guardState = args->mUnk_08;
+    enemyId = args->mEnemyId;
+    pokemonId = args->mPokemonId;
+    guardState = args->mGuardState;
     enemy = (FindSkyEnemyObject(enemyId));
     if (enemy) {
         enemy->mFlags = enemy->mFlags | SKY_ENEMY_BEING_CAPTURED;
@@ -336,24 +336,24 @@ s32 HideSkyEnemyIconSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetSkyEnemyScaleSyscall(UnkS32x7 *args) {
+s32 SetSkyEnemyScaleSyscall(SetSkyEnemyScaleSyscallArgs *args) {
     s32 scale;
     CSkyEnemyObject *enemy;
 
-    scale = args->mUnk_04;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    scale = args->mScale;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->StartScaleChange(scale, 0);
     }
     return 0;
 }
 
-s32 SetSkyEnemyAngleSyscall(UnkS32x7 *args) {
+s32 SetSkyEnemyAngleSyscall(SetSkyEnemyAngleSyscallArgs *args) {
     u16 angle;
     CSkyEnemyObject *enemy;
 
-    angle = args->mUnk_04;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    angle = args->mAngle;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->mAngle = angle;
     }
@@ -370,7 +370,7 @@ BOOL IsSkyEnemyEnabledSyscall(s32 *args) {
     return enemy->mEnabled;
 }
 
-s32 SetSkyEnemyMapPositionSyscall(struct UnkS32x7 *args) {
+s32 SetSkyEnemyMapPositionSyscall(struct EnemyMapPositionSyscallArgs *args) {
     s32 mapX;
     s32 y;
     s32 mapZ;
@@ -378,10 +378,10 @@ s32 SetSkyEnemyMapPositionSyscall(struct UnkS32x7 *args) {
     s32 scaledX;
     Vec3 position;
 
-    mapX = args->mUnk_04;
-    y = args->mUnk_08 * 0x1000;
-    mapZ = args->mUnk_0c;
-    enemy = (FindSkyEnemyObject(args->mUnk_00));
+    mapX = args->mMapX;
+    y = args->mY * 0x1000;
+    mapZ = args->mMapZ;
+    enemy = (FindSkyEnemyObject(args->mEnemyId));
     if (enemy) {
         scaledX = mapX * 0x2200;
         position.x = scaledX / 0x100 - 0x1100 << 0xc;
@@ -392,28 +392,28 @@ s32 SetSkyEnemyMapPositionSyscall(struct UnkS32x7 *args) {
     return 0;
 }
 
-s32 StartSkyEnemyScaleChangeSyscall(UnkS32x7 *args) {
+s32 StartSkyEnemyScaleChangeSyscall(StartSkyEnemyScaleChangeSyscallArgs *args) {
     s32 scale;
     s32 frames;
     CSkyEnemyObject *enemy;
 
-    scale = args->mUnk_04;
-    frames = args->mUnk_08;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    scale = args->mScale;
+    frames = args->mFrames;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->StartScaleChange(scale, frames);
     }
     return 0;
 }
 
-s32 StartSkyEnemyAlphaChangeSyscall(UnkS32x7 *args) {
+s32 StartSkyEnemyAlphaChangeSyscall(StartSkyEnemyAlphaChangeSyscallArgs *args) {
     s16 alpha;
     s16 frames;
     CSkyEnemyObject *enemy;
 
-    alpha = args->mUnk_04;
-    frames = args->mUnk_08;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    alpha = args->mAlpha;
+    frames = args->mFrames;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->StartAlphaChange(alpha, frames);
     }
@@ -430,16 +430,16 @@ s32 EnableSkyEnemyDepthDisplaySyscall(s32 *args) {
     return 0;
 }
 
-s32 StartSkyEnemyBobSyscall(UnkS32x7 *args) {
+s32 StartSkyEnemyBobSyscall(StartSkyEnemyBobSyscallArgs *args) {
     s32 height;
     s32 firstFrames;
     CSkyEnemyObject *enemy;
     s32 totalFrames;
 
-    firstFrames = args->mUnk_08;
-    totalFrames = args->mUnk_0c;
-    height = args->mUnk_04 << 0xc;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    firstFrames = args->mFirstFrames;
+    totalFrames = args->mTotalFrames;
+    height = args->mHeight << 0xc;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->StartBob(height, firstFrames, totalFrames);
     }
@@ -466,7 +466,7 @@ s32 StopSkyEnemyBobSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartSkyEnemyBobSweepSyscall(UnkS32x7 *args) {
+s32 StartSkyEnemyBobSweepSyscall(StartSkyEnemyBobSweepSyscallArgs *args) {
     s32 startDegrees;
     s32 endDegrees;
     s32 frames;
@@ -475,27 +475,27 @@ s32 StartSkyEnemyBobSweepSyscall(UnkS32x7 *args) {
     s32 endAngle;
     CSkyEnemyObject *enemy;
 
-    startDegrees = args->mUnk_0c;
-    endDegrees = args->mUnk_10;
-    frames = args->mUnk_08;
-    height = args->mUnk_04 << 0xc;
+    startDegrees = args->mStartDegrees;
+    endDegrees = args->mEndDegrees;
+    frames = args->mFrames;
+    height = args->mHeight << 0xc;
     startAngle = (startDegrees << 0x10) / 0x168;
     endAngle = (endDegrees << 0x10) / 0x168;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->StartBobSweep(height, frames, startAngle, endAngle);
     }
     return 0;
 }
 
-s32 ChangeSkyEnemyHeightSyscall(UnkS32x7 *args) {
+s32 ChangeSkyEnemyHeightSyscall(ChangeSkyEnemyHeightSyscallArgs *args) {
     CSkyEnemyObject *enemy;
     s32 height;
     s32 frames;
 
-    frames = args->mUnk_08;
-    height = args->mUnk_04 << 0xc;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    frames = args->mFrames;
+    height = args->mHeight << 0xc;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->StartHeightChange(height, frames);
     }
@@ -512,16 +512,16 @@ BOOL IsSkyEnemyBobCycleUnfinishedSyscall(s32 *args) {
     return FALSE;
 }
 
-s32 StartSkyEnemyRotationSyscall(UnkS32x7 *args) {
+s32 StartSkyEnemyRotationSyscall(EnemyAngleSyscallArgs *args) {
     CSkyEnemyObject *enemy;
     s32 angle;
     s32 frames;
     s32 degrees;
 
-    degrees = args->mUnk_04;
-    frames = args->mUnk_08;
+    degrees = args->mDegrees;
+    frames = args->mFrames;
     angle = (degrees << 0x10) / 0x168;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->StartRotation(angle, frames);
     }
@@ -538,12 +538,12 @@ s32 GetSkyEnemyAngleSyscall(s32 *args) {
     return enemy->mAngle * 0x168 >> 0x10;
 }
 
-s32 SetSkyEnemyAnimSpeedSyscall(UnkS32x7 *args) {
+s32 SetSkyEnemyAnimSpeedSyscall(EnemySpeedSyscallArgs *args) {
     s32 speed;
     CSkyEnemyObject *enemy;
 
-    speed = args->mUnk_04;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    speed = args->mSpeed;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->mAnimSpeed = speed;
     }
@@ -591,12 +591,12 @@ s32 HideSkyEnemySyscall(s32 *args) {
     return 0;
 }
 
-s32 SetSkyEnemySolidColorSyscall(UnkS32x7 *args) {
+s32 SetSkyEnemySolidColorSyscall(SetSkyEnemySolidColorSyscallArgs *args) {
     u16 color;
     CSkyEnemyObject *enemy;
 
-    color = args->mUnk_04;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    color = args->mColor;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->SetSolidColor(color);
     }
@@ -655,19 +655,19 @@ s32 HideSkyEnemyShadowSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetSkyEnemyShadowSizeSyscall(UnkS32x7 *args) {
+s32 SetSkyEnemyShadowSizeSyscall(SetSkyEnemyShadowSizeSyscallArgs *args) {
     s32 size;
     CSkyEnemyObject *enemy;
 
-    size = args->mUnk_04;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    size = args->mSize;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
         (((&enemy->mShadow)))->SetSize(size);
     }
     return 0;
 }
 
-s32 SetSkyEnemyViewPositionSyscall(struct UnkS32x7 *args) {
+s32 SetSkyEnemyViewPositionSyscall(struct SetSkyEnemyViewPositionSyscallArgs *args) {
     s32 enemyId;
     s32 screenY;
     s32 distance;
@@ -675,11 +675,11 @@ s32 SetSkyEnemyViewPositionSyscall(struct UnkS32x7 *args) {
     Vec3 position;
     struct Vec2 screenPosition;
 
-    enemyId = args->mUnk_00;
-    screenY = args->mUnk_08 << 0xc;
-    screenPosition.mX = args->mUnk_04 << 0xc;
+    enemyId = args->mEnemyId;
+    screenY = args->mY << 0xc;
+    screenPosition.mX = args->mX << 0xc;
     screenPosition.mY = screenY;
-    distance = args->mUnk_0c;
+    distance = args->mDistance;
     enemy = FindSkyEnemyObject(enemyId);
     if (enemy) {
         enemy->mCamera->ScreenToWorld(&screenPosition, distance, &position);
@@ -688,19 +688,19 @@ s32 SetSkyEnemyViewPositionSyscall(struct UnkS32x7 *args) {
     return 0;
 }
 
-s32 SpawnSkyEnemyKindMaskSyscall(UnkS32x7 *args) {
-    gCurrentSkyContext->mEnemyObjectManage->SpawnEnemy(args->mUnk_00, args->mUnk_04, args->mUnk_08 << 0xc,
-                                                       args->mUnk_0c << 0xc, args->mUnk_10 << 0xc, args->mUnk_14,
-                                                       args->mUnk_18);
+s32 SpawnSkyEnemyKindMaskSyscall(SpawnSkyEnemyKindMaskSyscallArgs *args) {
+    gCurrentSkyContext->mEnemyObjectManage->SpawnEnemy(args->mEnemyId, args->mDataFileId, args->mX << 0xc,
+                                                       args->mY << 0xc, args->mZ << 0xc, args->mAddPattern,
+                                                       args->mDataKindMask);
     return 0;
 }
 
-s32 SetSkyEnemySortKeySyscall(UnkS32x7 *args) {
+s32 SetSkyEnemySortKeySyscall(SetSkyEnemySortKeySyscallArgs *args) {
     s32 sortKey;
     CSkyEnemyObject *enemy;
 
-    sortKey = args->mUnk_04;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    sortKey = args->mSortKey;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->mFlags = enemy->mFlags & ~SKY_ENEMY_DEPTH_DISPLAY;
         enemy->mFixedSortKey = sortKey;

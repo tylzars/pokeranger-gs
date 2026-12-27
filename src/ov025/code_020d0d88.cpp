@@ -53,14 +53,14 @@
 
 class ScriptRunner;
 
-s32 StartDoubleScreenObjectSwaySyscall(UnkS32x5 *args) {
+s32 StartDoubleScreenObjectSwaySyscall(StartDoubleScreenObjectSwaySyscallArgs *args) {
     u16 anglePerCall;
     s32 radius;
     CDoubleScreenObject *object;
 
-    anglePerCall = args->mUnk_04;
-    radius = args->mUnk_08 << 0xc;
-    object = FindDoubleScreenObject(args->mUnk_00);
+    anglePerCall = args->mAnglePerCall;
+    radius = args->mRadius << 0xc;
+    object = FindDoubleScreenObject(args->mObjectIndex);
     if (object) {
         object->StartSway(anglePerCall, radius);
     }
@@ -87,12 +87,12 @@ s32 IsDoubleScreenObjectBusySyscall(s32 *args) {
     return -1;
 }
 
-s32 SetDoubleScreenObjectSpeedSyscall(UnkS32x5 *args) {
+s32 SetDoubleScreenObjectSpeedSyscall(SetDoubleScreenObjectSpeedSyscallArgs *args) {
     s32 speed;
     CDoubleScreenObject *object;
 
-    speed = args->mUnk_04;
-    object = FindDoubleScreenObject(args->mUnk_00);
+    speed = args->mSpeed;
+    object = FindDoubleScreenObject(args->mObjectIndex);
     if (object) {
         object->mSpeed = speed;
     }
@@ -174,12 +174,12 @@ BOOL IsDoubleScreenAnimUnfinishedSyscall(s32 *args) {
     return FALSE;
 }
 
-s32 SpawnDoubleScreenObjectSyscall(UnkS32x5 *args) {
+s32 SpawnDoubleScreenObjectSyscall(SpawnDoubleScreenObjectSyscallArgs *args) {
     s32 sortKey;
     CDoubleScreenObject *object;
 
-    sortKey = args->mUnk_08;
-    object = gDoubleScreenContextObject.mSceneControl.mObjectManage->SpawnObject(args->mUnk_00, args->mUnk_04);
+    sortKey = args->mSortKey;
+    object = gDoubleScreenContextObject.mSceneControl.mObjectManage->SpawnObject(args->mObjectIndex, args->mFileId);
     if (object != NULL) {
         object->mFixedSortKey = sortKey;
     }
@@ -258,14 +258,14 @@ s32 SetDoubleScreenFacingAngleSyscall(Vec2 *args) {
     return 0;
 }
 
-s32 StartDoubleScreenSpeedChangeSyscall(UnkS32x5 *args) {
+s32 StartDoubleScreenSpeedChangeSyscall(StartDoubleScreenSpeedChangeSyscallArgs *args) {
     s32 goalSpeed;
     s32 frames;
     CDoubleScreenObject *object;
 
-    goalSpeed = args->mUnk_04;
-    frames = args->mUnk_08;
-    object = FindDoubleScreenObject(args->mUnk_00);
+    goalSpeed = args->mGoalSpeed;
+    frames = args->mFrames;
+    object = FindDoubleScreenObject(args->mObjectIndex);
     if (object) {
         object->StartSpeedChange(goalSpeed, frames);
     }
@@ -277,40 +277,40 @@ s32 NopDoubleScreenSyscall31(s32 *args) {
     return 0;
 }
 
-s32 StartDoubleScreenScaleChangeSyscall(UnkS32x5 *args) {
+s32 StartDoubleScreenScaleChangeSyscall(StartDoubleScreenScaleChangeSyscallArgs *args) {
     s32 goalScale;
     s32 frames;
     CDoubleScreenObject *object;
 
-    goalScale = args->mUnk_04;
-    frames = args->mUnk_08;
-    object = FindDoubleScreenObject(args->mUnk_00);
+    goalScale = args->mGoalScale;
+    frames = args->mFrames;
+    object = FindDoubleScreenObject(args->mObjectIndex);
     if (object) {
         object->StartScaleChange(goalScale, frames);
     }
     return 0;
 }
 
-s32 StartDoubleScreenAlphaChangeSyscall(UnkS32x5 *args) {
+s32 StartDoubleScreenAlphaChangeSyscall(StartDoubleScreenAlphaChangeSyscallArgs *args) {
     s16 goalAlpha;
     s16 frames;
     CDoubleScreenObject *object;
 
-    goalAlpha = args->mUnk_04;
-    frames = args->mUnk_08;
-    object = FindDoubleScreenObject(args->mUnk_00);
+    goalAlpha = args->mGoalAlpha;
+    frames = args->mFrames;
+    object = FindDoubleScreenObject(args->mObjectIndex);
     if (object) {
         object->StartAlphaChange(goalAlpha, frames);
     }
     return 0;
 }
 
-s32 SetDoubleScreenObjectSortKeySyscall(UnkS32x5 *args) {
+s32 SetDoubleScreenObjectSortKeySyscall(SetDoubleScreenObjectSortKeySyscallArgs *args) {
     s32 sortKey;
     CDoubleScreenObject *object;
 
-    sortKey = args->mUnk_04;
-    object = FindDoubleScreenObject(args->mUnk_00);
+    sortKey = args->mSortKey;
+    object = FindDoubleScreenObject(args->mObjectIndex);
     if (object) {
         object->mUsesFixedSortKey = TRUE;
         object->mFixedSortKey = sortKey;
@@ -318,12 +318,12 @@ s32 SetDoubleScreenObjectSortKeySyscall(UnkS32x5 *args) {
     return 0;
 }
 
-s32 SetDoubleScreenSolidColorSyscall(UnkS32x5 *args) {
+s32 SetDoubleScreenSolidColorSyscall(SetDoubleScreenSolidColorSyscallArgs *args) {
     u16 color;
     CDoubleScreenObject *object;
 
-    color = args->mUnk_04;
-    object = FindDoubleScreenObject(args->mUnk_00);
+    color = args->mColor;
+    object = FindDoubleScreenObject(args->mObjectIndex);
     if (object) {
         object->SetSolidColor(color);
     }
@@ -340,25 +340,25 @@ s32 ClearDoubleScreenSolidColorSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetDoubleScreenObjectAnimSpeedSyscall(UnkS32x5 *args) {
+s32 SetDoubleScreenObjectAnimSpeedSyscall(SetDoubleScreenObjectAnimSpeedSyscallArgs *args) {
     s32 animSpeed;
     CDoubleScreenObject *object;
 
-    animSpeed = args->mUnk_04;
-    object = FindDoubleScreenObject(args->mUnk_00);
+    animSpeed = args->mAnimSpeed;
+    object = FindDoubleScreenObject(args->mObjectIndex);
     if (object) {
         object->mAnimSpeed = animSpeed;
     }
     return 0;
 }
 
-s32 LoadDoubleScreenBgSyscall(UnkS32x5 *args) {
+s32 LoadDoubleScreenBgSyscall(BgFileSyscallArgs *args) {
     s32 bgPlane;
     s32 fileId;
     struct DoubleScreenBackground *background;
 
-    bgPlane = args->mUnk_00;
-    fileId = args->mUnk_04;
+    bgPlane = args->mBgPlane;
+    fileId = args->mFileId;
     background = &gDoubleScreenContextObject.mBackground;
     if (background) {
         background->LoadBg(bgPlane, fileId, 0);
@@ -366,15 +366,15 @@ s32 LoadDoubleScreenBgSyscall(UnkS32x5 *args) {
     return 0;
 }
 
-s32 SetDoubleScreenBgScrollSpeedSyscall(UnkS32x5 *args) {
+s32 SetDoubleScreenBgScrollSpeedSyscall(SetDoubleScreenBgScrollSpeedSyscallArgs *args) {
     s32 bgPlane;
     s32 speedX;
     s32 speedY;
     struct DoubleScreenBackground *background;
 
-    bgPlane = args->mUnk_00;
-    speedX = args->mUnk_04;
-    speedY = args->mUnk_08;
+    bgPlane = args->mBgPlane;
+    speedX = args->mSpeedX;
+    speedY = args->mSpeedY;
     background = &gDoubleScreenContextObject.mBackground;
     if (background) {
         background->SetScrollSpeed(bgPlane, speedX, speedY);
@@ -382,17 +382,17 @@ s32 SetDoubleScreenBgScrollSpeedSyscall(UnkS32x5 *args) {
     return 0;
 }
 
-s32 StartDoubleScreenBgScrollChangeSyscall(UnkS32x5 *args) {
+s32 StartDoubleScreenBgScrollChangeSyscall(StartDoubleScreenBgScrollChangeSyscallArgs *args) {
     s32 bgPlane;
     s32 speedX;
     s32 speedY;
     s32 frames;
     struct DoubleScreenBackground *background;
 
-    bgPlane = args->mUnk_00;
-    speedX = args->mUnk_04;
-    speedY = args->mUnk_08;
-    frames = args->mUnk_0c;
+    bgPlane = args->mBgPlane;
+    speedX = args->mSpeedX;
+    speedY = args->mSpeedY;
+    frames = args->mFrames;
     background = &gDoubleScreenContextObject.mBackground;
     if (background) {
         background->StartScrollSpeedChange(bgPlane, speedX, speedY, frames);
@@ -400,62 +400,62 @@ s32 StartDoubleScreenBgScrollChangeSyscall(UnkS32x5 *args) {
     return 0;
 }
 
-s32 LoadDoubleScreenSeqGroupSyscall(UnkS32x5 *args) {
-    gSoundManager.LoadSeqGroupOtherTwin(args->mUnk_00);
+s32 LoadDoubleScreenSeqGroupSyscall(s32 *args) {
+    gSoundManager.LoadSeqGroupOtherTwin(args[0]);
     return 0;
 }
 
-s32 StartDoubleScreenSeqSyscall(UnkS32x5 *args) {
-    gSoundManager.StartSeq(args->mUnk_00, args->mUnk_04);
+s32 StartDoubleScreenSeqSyscall(StartDoubleScreenSeqSyscallArgs *args) {
+    gSoundManager.StartSeq(args->mSeqNo, args->mFadeFrames);
     return 0;
 }
 
-s32 StopDoubleScreenSeqSyscall(UnkS32x5 *args) {
-    gSoundManager.StopSeq(args->mUnk_00);
+s32 StopDoubleScreenSeqSyscall(s32 *args) {
+    gSoundManager.StopSeq(args[0]);
     return 0;
 }
 
-void IsDoubleScreenSeqPlayingSyscall(UnkS32x5 *args) {
-    gSoundManager.IsSeqPlaying(args->mUnk_00);
+void IsDoubleScreenSeqPlayingSyscall(s32 *args) {
+    gSoundManager.IsSeqPlaying(args[0]);
 }
 
-s32 SetDoubleScreenSeqTempoRatioSyscall(UnkS32x5 *args) {
-    gSoundManager.SetSeqTempoRatio(args->mUnk_00);
+s32 SetDoubleScreenSeqTempoRatioSyscall(s32 *args) {
+    gSoundManager.SetSeqTempoRatio(args[0]);
     return 0;
 }
 
-s32 SetDoubleScreenSeqVolumeSyscall(UnkS32x5 *args) {
-    gSoundManager.SetSeqVolume(args->mUnk_00);
+s32 SetDoubleScreenSeqVolumeSyscall(s32 *args) {
+    gSoundManager.SetSeqVolume(args[0]);
     return 0;
 }
 
-s32 LoadDoubleScreenSoundGroupSyscall(UnkS32x5 *args) {
-    gSoundManager.LoadGroup(args->mUnk_00);
+s32 LoadDoubleScreenSoundGroupSyscall(s32 *args) {
+    gSoundManager.LoadGroup(args[0]);
     return 0;
 }
 
-s32 StartDoubleScreenSeqArcSyscall(UnkS32x5 *args) {
-    gSoundManager.StartSeqArc(args->mUnk_00);
+s32 StartDoubleScreenSeqArcSyscall(s32 *args) {
+    gSoundManager.StartSeqArc(args[0]);
     return 0;
 }
 
-s32 StartDoubleScreenSeqArcVolumeSyscall(UnkS32x5 *args) {
-    gSoundManager.StartSeqArcWithVolume(args->mUnk_00, args->mUnk_04);
+s32 StartDoubleScreenSeqArcVolumeSyscall(StartDoubleScreenSeqArcVolumeSyscallArgs *args) {
+    gSoundManager.StartSeqArcWithVolume(args->mIndex, args->mVolume);
     return 0;
 }
 
-s32 StopDoubleScreenSeqArcSyscall(UnkS32x5 *args) {
-    gSoundManager.StopSeqArc(args->mUnk_00, args->mUnk_04);
+s32 StopDoubleScreenSeqArcSyscall(StopDoubleScreenSeqArcSyscallArgs *args) {
+    gSoundManager.StopSeqArc(args->mIndex, args->mFadeFrames);
     return 0;
 }
 
-s32 StartDoubleScreenStreamSyscall(UnkS32x5 *args) {
-    gSoundManager.StartStreamTwin(args->mUnk_00, 0x40);
+s32 StartDoubleScreenStreamSyscall(s32 *args) {
+    gSoundManager.StartStreamTwin(args[0], 0x40);
     return 0;
 }
 
-s32 StopDoubleScreenStreamSyscall(UnkS32x5 *args) {
-    gSoundManager.StopStream(args->mUnk_00);
+s32 StopDoubleScreenStreamSyscall(s32 *args) {
+    gSoundManager.StopStream(args[0]);
     return 0;
 }
 

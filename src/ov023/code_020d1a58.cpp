@@ -111,32 +111,32 @@ s32 EnableWaterEnemyMoveFacingSyscall(s32 *args) {
     return 0;
 }
 
-s32 StartWaterEnemyScaleChangeSyscall(UnkS32x4 *args) {
+s32 StartWaterEnemyScaleChangeSyscall(StartWaterEnemyScaleChangeSyscallArgs *args) {
     s32 startScale;
     s32 goalScale;
     s32 frames;
     CWaterEnemyObject *enemy;
 
-    startScale = args->mUnk_04;
-    goalScale = args->mUnk_08;
-    frames = args->mUnk_0c;
-    enemy = FindWaterEnemyObject(args->mUnk_00);
+    startScale = args->mStartScale;
+    goalScale = args->mGoalScale;
+    frames = args->mFrames;
+    enemy = FindWaterEnemyObject(args->mEnemyId);
     if (enemy != NULL) {
         enemy->StartScaleChange(startScale, goalScale, frames);
     }
     return 0;
 }
 
-s32 StartWaterEnemyAlphaChangeSyscall(UnkS32x4 *args) {
+s32 StartWaterEnemyAlphaChangeSyscall(StartWaterEnemyAlphaChangeSyscallArgs *args) {
     s16 startAlpha;
     s16 goalAlpha;
     s16 frames;
     CWaterEnemyObject *enemy;
 
-    startAlpha = args->mUnk_04;
-    goalAlpha = args->mUnk_08;
-    frames = args->mUnk_0c;
-    enemy = FindWaterEnemyObject(args->mUnk_00);
+    startAlpha = args->mStartAlpha;
+    goalAlpha = args->mGoalAlpha;
+    frames = args->mFrames;
+    enemy = FindWaterEnemyObject(args->mEnemyId);
     if (enemy != NULL) {
         enemy->StartAlphaChange(startAlpha, goalAlpha, frames);
     }
@@ -210,7 +210,7 @@ struct WaterShotParamsSyscallArgs {
     /* 18 */ s32 mScale;
 };
 
-s32 FireWaterEnemyShotSyscall(UnkS32x5 *args) {
+s32 FireWaterEnemyShotSyscall(FireWaterEnemyShotSyscallArgs *args) {
     Vec2 goal;
     Vec2 pointOffset;
     s32 frames;
@@ -220,11 +220,11 @@ s32 FireWaterEnemyShotSyscall(UnkS32x5 *args) {
     struct UnkS16x3 *point;
 
     shots = gWaterContextObject.mShotObjectManage;
-    goal.mX = args->mUnk_04 << 0xc;
-    goal.mY = args->mUnk_08 << 0xc;
-    frames = args->mUnk_0c;
-    paramsIndex = args->mUnk_10;
-    enemy = FindWaterEnemyObject(args->mUnk_00);
+    goal.mX = args->mX << 0xc;
+    goal.mY = args->mY << 0xc;
+    frames = args->mFrames;
+    paramsIndex = args->mParamsIndex;
+    enemy = FindWaterEnemyObject(args->mEnemyId);
     if (enemy != NULL && shots != NULL) {
         enemy->GetPosition();
         point = enemy->mAnimPlayer.GetPoint(1);
@@ -264,16 +264,16 @@ s32 SetWaterShotParamsSyscall(WaterShotParamsSyscallArgs *args) {
     return 0;
 }
 
-s32 SetWaterShotKindSyscall(UnkS32x4 *args) {
+s32 SetWaterShotKindSyscall(SetWaterShotKindSyscallArgs *args) {
     s32 paramsIndex;
     s32 kind;
     s32 unused;
     struct Vec2 kindValues;
 
-    paramsIndex = args->mUnk_00;
-    kind = args->mUnk_04;
-    kindValues.mX = args->mUnk_08 << 0xc;
-    kindValues.mY = args->mUnk_0c;
+    paramsIndex = args->mParamsIndex;
+    kind = args->mKind;
+    kindValues.mX = args->mX << 0xc;
+    kindValues.mY = args->mY;
     CWaterShotObjectManage *shots = gWaterContextObject.mShotObjectManage;
     if (shots != NULL) {
         shots->SetShotKind(paramsIndex, kind, (&kindValues));
@@ -317,13 +317,13 @@ s32 StopWaterLaserSyscall(s32 *args) {
     return 0;
 }
 
-s32 LoadWaterBgSyscall(UnkS32x3 *args) {
+s32 LoadWaterBgSyscall(BgFileSyscallArgs *args) {
     s32 bgPlane;
     s32 fileId;
     WaterBackground *background;
 
-    bgPlane = args->mUnk_00;
-    fileId = args->mUnk_04;
+    bgPlane = args->mBgPlane;
+    fileId = args->mFileId;
     background = &gWaterContextObject.mBackground;
     if (background) {
         background->LoadBg(bgPlane, fileId, 0);
@@ -331,13 +331,13 @@ s32 LoadWaterBgSyscall(UnkS32x3 *args) {
     return 0;
 }
 
-s32 SetWaterBgScrollSpeedSyscall(UnkS32x3 *args) {
+s32 SetWaterBgScrollSpeedSyscall(BgSpeedSyscallArgs *args) {
     s32 bgPlane;
     s32 speed;
     WaterBackground *background;
 
-    bgPlane = args->mUnk_00;
-    speed = args->mUnk_04;
+    bgPlane = args->mBgPlane;
+    speed = args->mSpeed;
     background = &gWaterContextObject.mBackground;
     if (background) {
         background->SetScrollSpeed(bgPlane, speed);
@@ -358,17 +358,17 @@ s32 SetWaterPlayerPositionSyscall(s32 *args) {
     return 0;
 }
 
-s32 MoveWaterPlayerByFramesSyscall(UnkS32x3 *args) {
+s32 MoveWaterPlayerByFramesSyscall(TimedPositionSyscallArgs *args) {
     CWaterPlayer *player;
     s32 y;
     s32 frames;
     Vec2 goal;
 
     player = &gWaterContextObject.mPlayer;
-    y = args->mUnk_04 << 0xc;
-    goal.mX = args->mUnk_00 << 0xc;
+    y = args->mY << 0xc;
+    goal.mX = args->mX << 0xc;
     goal.mY = y;
-    frames = args->mUnk_08;
+    frames = args->mFrames;
     if (player) {
         player->mMover.StartMoveByFrames(&goal, frames);
         player->mMoveState = WATER_PLAYER_MOVE_SCRIPT;

@@ -3,6 +3,7 @@
 #include "main/code_020646d4.h"
 #include "unk_plain_types.h"
 #include "types.h"
+#include "script_args.h"
 #include "main/code_02013730.h"
 #include "main/code_02012314.h"
 #include "main/code_0200ce30.h"
@@ -132,11 +133,24 @@ extern class CWaterEventState gWaterEventState;
 extern class CWaterInfoState gWaterInfoState;
 extern class CWaterGameOverState gWaterGameOverState;
 
+struct MoveWaterEnemyByDistanceSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mFrames;
+    /* 8 */ s32 mDistance;
+    /* c */ s32 mAngle;
+};
+
+struct StartWaterEnemySwaySyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mAngleSpeed;
+    /* 8 */ s32 mRadius;
+};
+
 class CWaterEnemyObject *FindWaterEnemyObject(s32 enemyId);
-s32 StartWaterFadeInSyscall(struct UnkS32x3 *args);
-s32 StartWaterFadeOutSyscall(struct UnkS32x3 *args);
+s32 StartWaterFadeInSyscall(struct ScreenFadeSyscallArgs *args);
+s32 StartWaterFadeOutSyscall(struct ScreenFadeSyscallArgs *args);
 s32 IsWaterFadingSyscall(s32 *args);
-s32 StartWaterColorFilterFadeSyscall(struct UnkS32x3 *args);
+s32 StartWaterColorFilterFadeSyscall(struct ColorFilterFadeSyscallArgs *args);
 BOOL IsWaterColorFilterFadingSyscall(void);
 s32 SetWaterEventFunctionSyscall(s32 *args);
 s32 SetWaterToFieldIndexSyscall(s32 *args);
@@ -152,9 +166,9 @@ s32 HideWaterPlayerGaugeSyscall(void);
 BOOL IsWaterDoubleTapSyscall(void);
 s32 GetWaterEnemyDistanceSyscall(void);
 s32 SetWaterNearDistanceSyscall(s32 *args);
-s32 MoveWaterEnemyByDistanceSyscall(struct UnkS32x4 *args);
-s32 MoveWaterEnemySyscall(struct UnkS32x4 *args);
-s32 StartWaterEnemySwaySyscall(struct UnkS32x3 *args);
+s32 MoveWaterEnemyByDistanceSyscall(struct MoveWaterEnemyByDistanceSyscallArgs *args);
+s32 MoveWaterEnemySyscall(struct EnemyMoveSyscallArgs *args);
+s32 StartWaterEnemySwaySyscall(struct StartWaterEnemySwaySyscallArgs *args);
 s32 StopWaterEnemySyscall(s32 *args);
 s32 IsWaterEnemyBusySyscall(s32 *args);
 s32 SetWaterEnemySpeedSyscall(struct Vec2 *args);
@@ -164,13 +178,31 @@ s32 StartWaterEnemyScriptFunctionSyscall(struct WaterEnemyScriptSyscallArgs *arg
 s32 ResumeWaterEnemyScriptSyscall(s32 *args);
 s32 SuspendWaterEnemyScriptSyscall(s32 *args);
 
+struct ShowWaterTitleSyscallArgs {
+    /* 0 */ s32 mDataId;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mY;
+};
+
+struct MoveWaterEnemyToXSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mSpeed;
+};
+
+struct EnemyPositionSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mY;
+};
+
 /* script system calls */
 s32 GetWaterRandomSyscall(s32 *args);
-s32 ShowWaterTitleSyscall(struct UnkS32x3 *args);
+s32 ShowWaterTitleSyscall(struct ShowWaterTitleSyscallArgs *args);
 s32 HideWaterTitleSyscall(void);
-s32 MoveWaterEnemyToXSyscall(UnkS32x3 *args);
-s32 MoveWaterEnemyInArcSyscall(struct UnkS32x5 *args);
-s32 SetWaterEnemyPositionSyscall(UnkS32x3 *args);
+s32 MoveWaterEnemyToXSyscall(MoveWaterEnemyToXSyscallArgs *args);
+s32 MoveWaterEnemyInArcSyscall(struct EnemyArcMoveSyscallArgs *args);
+s32 SetWaterEnemyPositionSyscall(EnemyPositionSyscallArgs *args);
 s32 GetWaterEnemyXSyscall(s32 *args);
 s32 GetWaterEnemyYSyscall(s32 *args);
 s32 SetWaterEnemyAnimSyscall(struct Vec2 *args);

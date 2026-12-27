@@ -32,7 +32,7 @@ extern char gSkyEnemyFunctionNameFormat[];
 
 char gSkyEnemyFunctionNameFormat[10] = "enemy%03d";
 
-s32 AddSkyPokePortEnemySyscall(UnkS32x3 *args) {
+s32 AddSkyPokePortEnemySyscall(AddSkyPokePortEnemySyscallArgs *args) {
     s32 enemyId;
     u16 pokePortId;
     CSkyEnemyObjectManage *enemyManage;
@@ -41,9 +41,9 @@ s32 AddSkyPokePortEnemySyscall(UnkS32x3 *args) {
     CSkyEnemyObject *enemy;
     u8 functionName[12];
 
-    pokePortId = args->mUnk_04;
-    enemyId = args->mUnk_00;
-    y = args->mUnk_08 << 0xc;
+    pokePortId = args->mPokePortId;
+    enemyId = args->mEnemyId;
+    y = args->mY << 0xc;
     enemyManage = gCurrentSkyContext->mEnemyObjectManage;
     row = gPokePortTable.GetEntry(pokePortId);
     enemy = enemyManage->SpawnEnemy(enemyId, row->mActorNumber + 0x6b7, row->mEnemyX << 0xc, y, row->mEnemyZ << 0xc,
@@ -55,32 +55,32 @@ s32 AddSkyPokePortEnemySyscall(UnkS32x3 *args) {
     return 0;
 }
 
-s32 MoveSkyEnemyToPointSyscall(UnkS32x7 *args) {
+s32 MoveSkyEnemyToPointSyscall(MoveSkyEnemyToPointSyscallArgs *args) {
     s32 frames;
     CSkyEnemyObject *enemy;
     struct Vec3 goal;
 
-    frames = args->mUnk_10;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    frames = args->mFrames;
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
-        goal.x = args->mUnk_04 << 0xc;
-        goal.y = args->mUnk_08 << 0xc;
-        goal.z = args->mUnk_0c << 0xc;
+        goal.x = args->mX << 0xc;
+        goal.y = args->mY << 0xc;
+        goal.z = args->mZ << 0xc;
         enemy->StartMoveToPoint(&goal, frames);
     }
     return 0;
 }
 
-s32 MoveSkyEnemyAtAngleSyscall(UnkS32x7 *args) {
+s32 MoveSkyEnemyAtAngleSyscall(EnemyAngleSyscallArgs *args) {
     CSkyEnemyObject *enemy;
     s32 angle;
     s32 frames;
     s32 degrees;
 
-    degrees = args->mUnk_04;
-    frames = args->mUnk_08;
+    degrees = args->mDegrees;
+    frames = args->mFrames;
     angle = (degrees << 0x10) / 0x168;
-    enemy = FindSkyEnemyObject(args->mUnk_00);
+    enemy = FindSkyEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->StartMoveAtAngle(angle, frames);
     }
@@ -172,11 +172,11 @@ BOOL IsSkyEnemyOutsideCameraArcSyscall(UnkS32x7 *args, s32 unused) {
     return TRUE;
 }
 
-s32 SetSkyEnemyPositionAndHomeSyscall(UnkS32x7 *args) {
+s32 SetSkyEnemyPositionAndHomeSyscall(EnemyMapPositionSyscallArgs *args) {
     s32 enemyId;
     CSkyEnemyObject *enemy;
 
-    enemyId = args->mUnk_00;
+    enemyId = args->mEnemyId;
     SetSkyEnemyMapPositionSyscall(args);
     enemy = FindSkyEnemyObject(enemyId);
     if (enemy) {
@@ -219,7 +219,7 @@ s32 DisableSkyEnemyTargetingSyscall(s32 *args) {
     return 0;
 }
 
-s32 FireSkyEnemyShotSyscall(UnkS32x7 *args) {
+s32 FireSkyEnemyShotSyscall(FireSkyEnemyShotSyscallArgs *args) {
     s32 enemyId;
     s32 goalY;
     s32 pointIndex;
@@ -227,12 +227,12 @@ s32 FireSkyEnemyShotSyscall(UnkS32x7 *args) {
     CSkyEnemyObject *enemy;
     struct Vec2 goal;
 
-    enemyId = args->mUnk_00;
-    goalY = args->mUnk_08 << 0xc;
-    goal.mX = args->mUnk_04 << 0xc;
+    enemyId = args->mEnemyId;
+    goalY = args->mY << 0xc;
+    goal.mX = args->mX << 0xc;
     goal.mY = goalY;
-    pointIndex = args->mUnk_0c;
-    shotKind = args->mUnk_10;
+    pointIndex = args->mPointIndex;
+    shotKind = args->mShotKind;
     enemy = FindSkyEnemyObject(enemyId);
     if (enemy) {
         enemy->FireShot(&goal, pointIndex, shotKind);
@@ -246,17 +246,17 @@ s32 SetSkyShotParamsSyscall(s32 *args) {
     return 0;
 }
 
-s32 SpawnSkyEnemyChargeEffectSyscall(UnkS32x4 *args) {
+s32 SpawnSkyEnemyChargeEffectSyscall(SpawnSkyEnemyChargeEffectSyscallArgs *args) {
     u16 duration;
     s32 drawOrder;
     CSkyEnemyObject *enemy;
     struct Vec2 position;
 
-    position.mX = args->mUnk_04 * 0x1000;
-    position.mY = args->mUnk_08 * 0x1000;
-    duration = args->mUnk_0c;
+    position.mX = args->mX * 0x1000;
+    position.mY = args->mY * 0x1000;
+    duration = args->mDuration;
     drawOrder = 0xb80;
-    enemy = (FindSkyEnemyObject(args->mUnk_00));
+    enemy = (FindSkyEnemyObject(args->mEnemyId));
     if (enemy) {
         drawOrder = enemy->GetSortKey() + 1;
     }
@@ -268,7 +268,7 @@ s32 CSkyEnemyObject::GetSortKey() {
     CActor::GetSortKey();
 }
 
-s32 FireSkyEnemyRaySyscall(UnkS32x8 *args) {
+s32 FireSkyEnemyRaySyscall(FireSkyEnemyRaySyscallArgs *args) {
     s32 shotKind;
     s32 damage;
     u16 duration;
@@ -277,15 +277,15 @@ s32 FireSkyEnemyRaySyscall(UnkS32x8 *args) {
     struct Vec2 start;
     struct Vec2 goal;
 
-    shotKind = args->mUnk_04;
-    damage = args->mUnk_1c;
-    start.mX = args->mUnk_08 << 0xc;
-    start.mY = args->mUnk_0c << 0xc;
-    goal.mX = args->mUnk_10 << 0xc;
-    goal.mY = args->mUnk_14 << 0xc;
-    duration = args->mUnk_18;
+    shotKind = args->mShotKind;
+    damage = args->mDamage;
+    start.mX = args->mStartX << 0xc;
+    start.mY = args->mStartY << 0xc;
+    goal.mX = args->mGoalX << 0xc;
+    goal.mY = args->mGoalY << 0xc;
+    duration = args->mDuration;
     drawOrder = 0xb80;
-    enemy = (FindSkyEnemyObject(args->mUnk_00));
+    enemy = (FindSkyEnemyObject(args->mEnemyId));
     if (enemy) {
         drawOrder = enemy->GetSortKey() + 1;
     }
@@ -293,7 +293,7 @@ s32 FireSkyEnemyRaySyscall(UnkS32x8 *args) {
     return 0;
 }
 
-s32 FireSkyEnemyChargedRaySyscall(UnkS32x9 *args) {
+s32 FireSkyEnemyChargedRaySyscall(FireSkyEnemyChargedRaySyscallArgs *args) {
     s32 shotKind;
     u16 duration;
     s32 damage;
@@ -304,16 +304,16 @@ s32 FireSkyEnemyChargedRaySyscall(UnkS32x9 *args) {
     struct Vec2 start;
     struct Vec2 goal;
 
-    shotKind = args->mUnk_04;
-    damage = args->mUnk_1c;
-    start.mX = args->mUnk_08 << 0xc;
-    start.mY = args->mUnk_0c << 0xc;
-    goal.mX = args->mUnk_10 << 0xc;
-    goal.mY = args->mUnk_14 << 0xc;
-    duration = args->mUnk_18;
-    chargeFrames = args->mUnk_20;
+    shotKind = args->mShotKind;
+    damage = args->mDamage;
+    start.mX = args->mStartX << 0xc;
+    start.mY = args->mStartY << 0xc;
+    goal.mX = args->mGoalX << 0xc;
+    goal.mY = args->mGoalY << 0xc;
+    duration = args->mDuration;
+    chargeFrames = args->mChargeFrames;
     drawOrder = 0xb80;
-    enemy = (FindSkyEnemyObject(args->mUnk_00));
+    enemy = (FindSkyEnemyObject(args->mEnemyId));
     if (enemy) {
         drawOrder = enemy->GetSortKey() + 1;
     }
@@ -386,14 +386,14 @@ s32 DisableSkyControlSyscall(void) {
     return 0;
 }
 
-s32 MoveSkyPlayerByFramesSyscall(UnkS32x3 *args) {
+s32 MoveSkyPlayerByFramesSyscall(TimedPositionSyscallArgs *args) {
     s32 frames;
     CSkyContext *context;
     Vec3 goal;
 
-    frames = args->mUnk_08;
-    goal.x = args->mUnk_00 << 0xc;
-    goal.y = args->mUnk_04 << 0xc;
+    frames = args->mFrames;
+    goal.x = args->mX << 0xc;
+    goal.y = args->mY << 0xc;
     context = gCurrentSkyContext;
     goal.z = context->mPlayer.mViewDepth;
     context->mPlayer.StartMoveWithDepth((UnkS32x3 *) &goal, frames);

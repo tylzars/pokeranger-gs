@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "script_args.h"
 #include "ov023/code_020d70bc.h"
 #include "main/code_0200da64.h"
 #include "main/code_0200e470.h"
@@ -52,6 +53,32 @@ public:
     virtual void Leave(CWaterContext *a1);
 };
 
+struct StartWaterEnemyScaleChangeSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mStartScale;
+    /* 8 */ s32 mGoalScale;
+    /* c */ s32 mFrames;
+};
+
+struct StartWaterEnemyAlphaChangeSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ s32 mStartAlpha;
+    /* 8 */ s32 mGoalAlpha;
+    /* c */ s32 mFrames;
+};
+
+struct SetWaterShotKindSyscallArgs {
+    /* 0 */ s32 mParamsIndex;
+    /* 4 */ s32 mKind;
+    /* 8 */ s32 mX;
+    /* c */ s32 mY;
+};
+
+struct BgSpeedSyscallArgs {
+    /* 0 */ s32 mBgPlane;
+    /* 4 */ s32 mSpeed;
+};
+
 s32 EnableWaterEnemySyscall(s32 *args);
 s32 DisableWaterEnemySyscall(s32 *args);
 s32 SetWaterEnemyFacingAngleSyscall(struct Vec2 *args);
@@ -60,18 +87,18 @@ s32 DisableWaterEnemyAutoFacingSyscall(s32 *args);
 s32 EnableWaterEnemyAutoAnimSyscall(s32 *args);
 s32 DisableWaterEnemyAutoAnimSyscall(s32 *args);
 s32 EnableWaterEnemyMoveFacingSyscall(s32 *args);
-s32 StartWaterEnemyScaleChangeSyscall(struct UnkS32x4 *args);
-s32 StartWaterEnemyAlphaChangeSyscall(struct UnkS32x4 *args);
+s32 StartWaterEnemyScaleChangeSyscall(struct StartWaterEnemyScaleChangeSyscallArgs *args);
+s32 StartWaterEnemyAlphaChangeSyscall(struct StartWaterEnemyAlphaChangeSyscallArgs *args);
 s32 SetWaterEnemySortKeySyscall(struct Vec2 *args);
 s32 SetWaterEnemySolidColorSyscall(struct Vec2 *args);
 s32 ClearWaterEnemySolidColorSyscall(s32 *args);
 s32 SetWaterEnemyAnimSpeedSyscall(struct Vec2 *args);
 s32 HideWaterEnemyIconSyscall(s32 *args);
-s32 SetWaterShotKindSyscall(struct UnkS32x4 *args);
+s32 SetWaterShotKindSyscall(struct SetWaterShotKindSyscallArgs *args);
 s32 IsWaterShotActiveSyscall(s32 *args);
 s32 StopWaterLaserSyscall(s32 *args);
-s32 LoadWaterBgSyscall(struct UnkS32x3 *args);
-s32 SetWaterBgScrollSpeedSyscall(struct UnkS32x3 *args);
+s32 LoadWaterBgSyscall(struct BgFileSyscallArgs *args);
+s32 SetWaterBgScrollSpeedSyscall(struct BgSpeedSyscallArgs *args);
 s32 SetWaterPlayerOutlineSyscall(s32 *args);
 s32 ClearWaterPlayerOutlineSyscall(void);
 s32 ShowWaterGaugeSyscall(struct Vec2 *args);
@@ -98,12 +125,20 @@ s32 StopWaterStreamSyscall(s32 *args);
 
 struct WaterShotParamsSyscallArgs;
 
+struct FireWaterEnemyShotSyscallArgs {
+    /* 00 */ s32 mEnemyId;
+    /* 04 */ s32 mX;
+    /* 08 */ s32 mY;
+    /* 0c */ s32 mFrames;
+    /* 10 */ s32 mParamsIndex;
+};
+
 /* script system calls */
-s32 FireWaterEnemyShotSyscall(struct UnkS32x5 *args);
+s32 FireWaterEnemyShotSyscall(struct FireWaterEnemyShotSyscallArgs *args);
 s32 SetWaterShotParamsSyscall(struct WaterShotParamsSyscallArgs *args);
 s32 SetWaterShotKnockbackSyscall(struct Vec2 *args);
 s32 SetWaterPlayerPositionSyscall(s32 *args);
-s32 MoveWaterPlayerByFramesSyscall(struct UnkS32x3 *args);
+s32 MoveWaterPlayerByFramesSyscall(struct TimedPositionSyscallArgs *args);
 s32 GetWaterPlayerXSyscall(void);
 s32 GetWaterPlayerYSyscall(void);
 s32 EnableWaterControlSyscall(void);

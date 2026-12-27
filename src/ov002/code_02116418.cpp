@@ -932,14 +932,14 @@ s32 DisableEventActorSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetEventActorPositionSyscall(struct UnkS32x3 *args) {
+s32 SetEventActorPositionSyscall(struct IndexedPositionSyscallArgs *args) {
     s32 posX;
     s32 posY;
     CActor *actor;
 
-    posX = args->mUnk_04 << 0xc;
-    posY = args->mUnk_08 << 0xc;
-    actor = GetEventActor(args->mUnk_00);
+    posX = args->mX << 0xc;
+    posY = args->mY << 0xc;
+    actor = GetEventActor(args->mIndex);
     if (actor) {
         actor->SetPositionXY(posX, posY);
     }
@@ -1011,7 +1011,7 @@ s32 SetPlayerPositionSyscall(struct Vec2 *args) {
     return 0;
 }
 
-s32 MovePlayerSyscall(struct UnkS32x3 *args) {
+s32 MovePlayerSyscall(struct TimedPositionSyscallArgs *args) {
     CFieldContext *context;
     s32 posX;
     s32 posY;
@@ -1019,9 +1019,9 @@ s32 MovePlayerSyscall(struct UnkS32x3 *args) {
     Vec2 target;
 
     context = gFieldContext;
-    s32 frames = args->mUnk_08;
-    posX = args->mUnk_00 << 0xc;
-    posY = args->mUnk_04 << 0xc;
+    s32 frames = args->mFrames;
+    posX = args->mX << 0xc;
+    posY = args->mY << 0xc;
     mover = &context->GetPlayer(-1)->mMover;
     target.mX = posX;
     target.mY = posY;

@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "script_args.h"
 
 struct CommuPlayerCommand;
 class CCommuDataManager;
@@ -12,7 +13,7 @@ extern class CCommuCaptureContext gCommuCaptureContextObject;
 void HasPokemonLeftSyscall(void);
 s32 RequestRunawaySyscall(void);
 s32 GetCaptureScriptValueSyscall(void);
-s32 SetCapturePokemonPositionSyscall(struct UnkS32x3 *args);
+s32 SetCapturePokemonPositionSyscall(struct ObjectPositionSyscallArgs *args);
 s32 LoadSoundGroupSyscallTwin(s32 *args);
 s32 StartSeqArcSyscallTwin(s32 *args);
 s32 StartSeqArcWithVolumeSyscallTwin(s32 *args);

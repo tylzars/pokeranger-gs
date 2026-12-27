@@ -18,13 +18,13 @@ s32 GetWaterRandomSyscall(s32 *args) {
     return result;
 }
 
-s32 StartWaterFadeInSyscall(UnkS32x3 *args) {
-    gScreenFaders.StartFadeIn(args->mUnk_00, args->mUnk_04, args->mUnk_08);
+s32 StartWaterFadeInSyscall(ScreenFadeSyscallArgs *args) {
+    gScreenFaders.StartFadeIn(args->mScreen, args->mFrames, args->mMode);
     return 0;
 }
 
-s32 StartWaterFadeOutSyscall(UnkS32x3 *args) {
-    gScreenFaders.StartFadeOut(args->mUnk_00, args->mUnk_04, args->mUnk_08);
+s32 StartWaterFadeOutSyscall(ScreenFadeSyscallArgs *args) {
+    gScreenFaders.StartFadeOut(args->mScreen, args->mFrames, args->mMode);
     return 0;
 }
 
@@ -38,15 +38,15 @@ s32 IsWaterFadingSyscall(s32 *args) {
     return faders->IsFading(*args);
 }
 
-s32 StartWaterColorFilterFadeSyscall(UnkS32x3 *args) {
+s32 StartWaterColorFilterFadeSyscall(ColorFilterFadeSyscallArgs *args) {
     s32 startAlpha;
     s32 goalAlpha;
     s32 frameCount;
     CWaterColorFilter *filter;
 
-    startAlpha = args->mUnk_00;
-    goalAlpha = args->mUnk_04;
-    frameCount = args->mUnk_08;
+    startAlpha = args->mStartAlpha;
+    goalAlpha = args->mGoalAlpha;
+    frameCount = args->mFrames;
     filter = &gWaterContextObject.mColorFilter;
     if (filter) {
         filter->StartFade(startAlpha, goalAlpha, frameCount, 0x10000);
@@ -125,15 +125,15 @@ s32 HideWaterPlayerGaugeSyscall(void) {
     return 0;
 }
 
-s32 ShowWaterTitleSyscall(UnkS32x3 *args) {
+s32 ShowWaterTitleSyscall(ShowWaterTitleSyscallArgs *args) {
     s32 dataId;
     s32 x;
     s32 y;
     CWaterObjTitle *title;
 
-    dataId = args->mUnk_00;
-    x = args->mUnk_04 << 0xc;
-    y = args->mUnk_08 << 0xc;
+    dataId = args->mDataId;
+    x = args->mX << 0xc;
+    y = args->mY << 0xc;
     title = &gWaterContextObject.mTitle;
     if (title) {
         title->Show(dataId, x, y);
@@ -168,16 +168,16 @@ s32 SetWaterNearDistanceSyscall(s32 *args) {
     return 0;
 }
 
-s32 MoveWaterEnemyByDistanceSyscall(UnkS32x4 *args) {
+s32 MoveWaterEnemyByDistanceSyscall(MoveWaterEnemyByDistanceSyscallArgs *args) {
     s32 frames;
     s32 distance;
     s32 angle;
     CWaterEnemyObject *enemy;
 
-    frames = args->mUnk_04;
-    distance = args->mUnk_08;
-    angle = args->mUnk_0c;
-    enemy = FindWaterEnemyObject(args->mUnk_00);
+    frames = args->mFrames;
+    distance = args->mDistance;
+    angle = args->mAngle;
+    enemy = FindWaterEnemyObject(args->mEnemyId);
     if (enemy) {
         if (angle == 0xc000) {
             distance = -distance;
@@ -189,16 +189,16 @@ s32 MoveWaterEnemyByDistanceSyscall(UnkS32x4 *args) {
     return 0;
 }
 
-s32 MoveWaterEnemyToXSyscall(UnkS32x3 *args) {
+s32 MoveWaterEnemyToXSyscall(MoveWaterEnemyToXSyscallArgs *args) {
     s32 speed;
     CWaterEnemyObject *enemy;
     Vec2 *position;
     s32 unused;
     s32 unusedCopy;
 
-    speed = args->mUnk_08;
-    s32 x = args->mUnk_04 << 0xc;
-    enemy = FindWaterEnemyObject(args->mUnk_00);
+    speed = args->mSpeed;
+    s32 x = args->mX << 0xc;
+    enemy = FindWaterEnemyObject(args->mEnemyId);
     if (enemy) {
         position = enemy->GetPosition();
         unusedCopy = unused;
@@ -216,18 +216,18 @@ s32 MoveWaterEnemyToXSyscall(UnkS32x3 *args) {
     return 0;
 }
 
-s32 MoveWaterEnemySyscall(UnkS32x4 *args) {
+s32 MoveWaterEnemySyscall(EnemyMoveSyscallArgs *args) {
     s32 enemyId;
     s32 y;
     s32 frames;
     CWaterEnemyObject *enemy;
     Vec2 goal;
 
-    enemyId = args->mUnk_00;
-    y = args->mUnk_08 << 0xc;
-    goal.mX = args->mUnk_04 << 0xc;
+    enemyId = args->mEnemyId;
+    y = args->mY << 0xc;
+    goal.mX = args->mX << 0xc;
     goal.mY = y;
-    frames = args->mUnk_0c;
+    frames = args->mFrames;
     enemy = FindWaterEnemyObject(enemyId);
     if (enemy) {
         enemy->mMover.StartMoveByFrames(&goal, frames);
@@ -236,7 +236,7 @@ s32 MoveWaterEnemySyscall(UnkS32x4 *args) {
     return 0;
 }
 
-s32 MoveWaterEnemyInArcSyscall(UnkS32x5 *args) {
+s32 MoveWaterEnemyInArcSyscall(EnemyArcMoveSyscallArgs *args) {
     s32 enemyId;
     s32 x;
     s32 arcHeight;
@@ -245,14 +245,14 @@ s32 MoveWaterEnemyInArcSyscall(UnkS32x5 *args) {
     s32 y;
     s32 goalX;
 
-    x = args->mUnk_04 << 0xc;
-    enemyId = args->mUnk_00;
-    y = args->mUnk_08 << 0xc;
+    x = args->mX << 0xc;
+    enemyId = args->mEnemyId;
+    y = args->mY << 0xc;
     goalX = x;
     goal.mX = goalX;
     goal.mY = y;
-    s32 frames = args->mUnk_10;
-    arcHeight = args->mUnk_0c << 0xc;
+    s32 frames = args->mFrames;
+    arcHeight = args->mArcHeight << 0xc;
     enemy = FindWaterEnemyObject(enemyId);
     if (enemy) {
         enemy->StartArcMove(&goal, arcHeight, frames);
@@ -260,14 +260,14 @@ s32 MoveWaterEnemyInArcSyscall(UnkS32x5 *args) {
     return 0;
 }
 
-s32 StartWaterEnemySwaySyscall(UnkS32x3 *args) {
+s32 StartWaterEnemySwaySyscall(StartWaterEnemySwaySyscallArgs *args) {
     u16 angleSpeed;
     s32 radius;
     CWaterEnemyObject *enemy;
 
-    angleSpeed = args->mUnk_04;
-    radius = args->mUnk_08 << 0xc;
-    enemy = FindWaterEnemyObject(args->mUnk_00);
+    angleSpeed = args->mAngleSpeed;
+    radius = args->mRadius << 0xc;
+    enemy = FindWaterEnemyObject(args->mEnemyId);
     if (enemy != NULL) {
         enemy->StartSway(angleSpeed, radius);
     }
@@ -306,14 +306,14 @@ s32 SetWaterEnemySpeedSyscall(Vec2 *args) {
     return 0;
 }
 
-s32 SetWaterEnemyPositionSyscall(UnkS32x3 *args) {
+s32 SetWaterEnemyPositionSyscall(EnemyPositionSyscallArgs *args) {
     s32 x;
     s32 y;
     CWaterEnemyObject *enemy;
 
-    x = args->mUnk_04 << 0xc;
-    y = args->mUnk_08 << 0xc;
-    enemy = FindWaterEnemyObject(args->mUnk_00);
+    x = args->mX << 0xc;
+    y = args->mY << 0xc;
+    enemy = FindWaterEnemyObject(args->mEnemyId);
     if (enemy) {
         enemy->SetPositionXY(x, y);
         enemy->mMover.mMoveKind = MOVER_KIND_INSTANT;

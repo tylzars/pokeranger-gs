@@ -34,25 +34,25 @@ ScriptSyscallFunc gCommuSyscalls[8] = {
     NULL,
 };
 
-s32 MoveCameraTwinSyscall(struct UnkS32x3 *args) {
+s32 MoveCameraTwinSyscall(struct TimedPositionSyscallArgs *args) {
     s32 frames;
     s32 pointY;
     FieldCamera *camera;
     Vec2 target;
 
-    frames = args->mUnk_08;
-    pointY = args->mUnk_04;
+    frames = args->mFrames;
+    pointY = args->mY;
     camera = &gFieldContext->mCamera;
-    target.mX = args->mUnk_00 << 0xc;
+    target.mX = args->mX << 0xc;
     target.mY = (pointY << 0xc);
     camera->MoveTo(target, frames);
     return 0;
 }
 
-s32 MoveCameraToTargetSyscall(struct UnkS32x3 *args) {
-    s32 offsetX = args->mUnk_00;
-    s32 offsetY = args->mUnk_04;
-    s32 frames = args->mUnk_08;
+s32 MoveCameraToTargetSyscall(struct MoveCameraToTargetSyscallArgs *args) {
+    s32 offsetX = args->mOffsetX;
+    s32 offsetY = args->mOffsetY;
+    s32 frames = args->mFrames;
     CActor *target = GetTargetClearObject();
     Vec2 targetPosition = *(target->GetPosition());
     Vec2 position;
@@ -101,11 +101,11 @@ s32 MoveCameraToPlayerSyscall(void) {
     return 0;
 }
 
-s32 MoveCameraToClearPokemonSyscall(struct UnkS32x4 *args) {
-    s32 offsetX = args->mUnk_04;
-    s32 offsetY = args->mUnk_08;
-    s32 frames = args->mUnk_0c;
-    CActor *pokemon = GetTargetClearPokemon(args->mUnk_00);
+s32 MoveCameraToClearPokemonSyscall(struct MoveCameraToClearPokemonSyscallArgs *args) {
+    s32 offsetX = args->mOffsetX;
+    s32 offsetY = args->mOffsetY;
+    s32 frames = args->mFrames;
+    CActor *pokemon = GetTargetClearPokemon(args->mIndex);
     Vec2 pokemonPosition = *(pokemon->GetPosition());
     Vec2 position;
 
@@ -131,8 +131,8 @@ s32 UpdateClearPokemonStreamsSyscall(void) {
     return isPlaying;
 }
 
-s32 SetClearPokemonAnimSyscall(struct UnkS32x3 *args) {
-    gFieldTargetClearState.SetPokemonAnim(args->mUnk_00, args->mUnk_04);
+s32 SetClearPokemonAnimSyscall(struct SetClearPokemonAnimSyscallArgs *args) {
+    gFieldTargetClearState.SetPokemonAnim(args->mIndex, args->mAnim);
     return 0;
 }
 

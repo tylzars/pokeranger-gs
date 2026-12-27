@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "script_args.h"
 
 struct Unk01ff8050B;
 class CActor;
@@ -61,10 +62,10 @@ s32 StartFieldBottomTwinSyscall(struct FieldSyscallArgs *args);
 s32 StartFieldBottomOtherTwinSyscall(struct FieldSyscallArgs *args);
 
 /* script system calls */
-s32 SetEventActorPositionSyscall(struct UnkS32x3 *args);
+s32 SetEventActorPositionSyscall(struct IndexedPositionSyscallArgs *args);
 s32 SetEventActorAnimSyscall(struct Vec2 *args);
 s32 SetPlayerPositionSyscall(struct Vec2 *args);
-s32 MovePlayerSyscall(struct UnkS32x3 *args);
+s32 MovePlayerSyscall(struct TimedPositionSyscallArgs *args);
 s32 SetPlayerAnimSyscall(s32 *args);
 s32 StartSavedSeqSyscall(s32 *args);
 s32 RestartFieldSeqSyscall(s32 *args);

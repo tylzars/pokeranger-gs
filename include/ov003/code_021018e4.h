@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "script_args.h"
 #include "main/code_0200910c.h"
 #include "main/code_02012314.h"
 #include "ov003/code_021113a4.h"
@@ -215,11 +216,11 @@ class CSkyCaptureAddBrowserState;
 extern class CSkyCaptureAddBrowserState gSkyCaptureAddBrowserState;
 
 CSkyEnemyObject *FindSkyEnemyObject(s32 enemyId);
-s32 StartSkyFadeInSyscall(struct UnkS32x7 *args);
-s32 StartSkyFadeOutSyscall(struct UnkS32x7 *args);
+s32 StartSkyFadeInSyscall(struct ScreenFadeSyscallArgs *args);
+s32 StartSkyFadeOutSyscall(struct ScreenFadeSyscallArgs *args);
 s32 IsFadingSyscallTwin(s32 *args);
-s32 StartColorFilterFadeSyscall(struct UnkS32x7 *args);
+s32 StartColorFilterFadeSyscall(struct ColorFilterFadeSyscallArgs *args);
 s32 IsColorFilterFadingSyscall(void);
-s32 SetUnusedStringSyscall(struct UnkS32x7 *args);
+s32 SetUnusedStringSyscall(s32 *args);
 s32 GetRandomSyscallTwin(s32 *args);
 s32 RequestSkySceneSyscall(s32 *args);
