@@ -270,9 +270,6 @@ void CSkyEnemyObject::func_ov003_0211019c() {
 }
 
 void CSkyEnemyObject::func_ov003_02110380() {
-    struct V2 {
-        s32 x, y;
-    };
     s32 v1;
     struct Unk020031ac *v2;
     s32 v3;
@@ -282,9 +279,8 @@ void CSkyEnemyObject::func_ov003_02110380() {
         func_ov003_02110f5c();
         v1 = data_020b6468.func_02023648(0xf3);
         v2 = (func_v11());
-        V2 *vq = (V2 *) &v2->mUnk_00;
-        V2 sp0 = *vq;
-        sp0.y += 0x18000;
+        Unk020031ac sp0 = *v2;
+        sp0.mUnk_04 += 0x18000;
         data_020b6468.func_02025dfc(0xf3, v1, &sp0);
         data_020b6468.func_02025e2c(0xf3, v1, func_v21() + 1);
     }
@@ -311,10 +307,10 @@ struct P478 {
 static inline s32 len478(struct P478 p) {
     return func_02003108(p.x, p.y);
 }
-static inline void set478(s32 *d, Vec3 v) {
-    d[0] = v.x;
-    d[1] = v.y;
-    d[2] = v.z;
+static inline void set478(Vec3 *d, Vec3 v) {
+    d->x = v.x;
+    d->y = v.y;
+    d->z = v.z;
 }
 s32 CSkyEnemyObject::func_ov003_02110478() {
     s32 v1;
@@ -347,7 +343,7 @@ s32 CSkyEnemyObject::func_ov003_02110478() {
     }
     func_ov003_021112d4();
     mUnk_1e8 = mUnk_1e8 | 1;
-    set478((s32 *) &mUnk_1dc, mUnk_740);
+    set478(&mUnk_1dc, mUnk_740);
     if ((*(u32 *) &mUnk_1e8 & 0x800000) == 0) {
         mUnk_1e8 &= ~0x40000000;
     } else {
@@ -813,14 +809,14 @@ void CSkyEnemyObject::func_v3() {
 }
 
 void CSkyEnemyObject::func_ov003_02111268(s32 a1) {
-    s16 *v1;
+    UnkS16x3 *v1;
 
     if ((mUnk_1e8 & 0x80000000) != 0) {
         return;
     }
-    v1 = (s16 *) mUnk_20.func_020126e4(0);
+    v1 = mUnk_20.func_020126e4(0);
     if (v1 != 0) {
-        mUnk_258.func_ov003_0210abf0(v1[0] << 4, 0, v1[2] - v1[1] << 4);
+        mUnk_258.func_ov003_0210abf0(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
     }
     mUnk_1e8 |= 0x80000000;
     mUnk_258.func_ov003_0210ac68(a1);
@@ -839,11 +835,11 @@ void CSkyEnemyObject::func_ov003_021112fc(Unk020031ac *a1, s32 a2, s32 a3) {
 
     b.mUnk_00 = 0;
     b.mUnk_04 = 0;
-    s16 *c = (s16 *) mUnk_20.func_020126e4(a2);
+    UnkS16x3 *c = mUnk_20.func_020126e4(a2);
 
     if (c) {
-        b.mUnk_00 = c[0] << 4;
-        b.mUnk_04 = c[1] << 4;
+        b.mUnk_00 = c->mUnk_00 << 4;
+        b.mUnk_04 = c->mUnk_02 << 4;
     }
     Unk020031ac d;
 
