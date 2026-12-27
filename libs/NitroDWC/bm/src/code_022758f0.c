@@ -5,14 +5,14 @@
 struct ErrorState gErrorState;
 
 s32 GetLastErrorAndType(s32 *errorCode, s32 *errorType) {
-    s32 v1;
+    s32 error;
 
     if (errorCode) {
         *errorCode = gErrorState.mErrorCode;
     }
     if (errorType) {
-        v1 = gErrorState.mError;
-        switch (v1) {
+        error = gErrorState.mError;
+        switch (error) {
             case 2:
             case 3:
             case 4:

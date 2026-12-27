@@ -155,17 +155,17 @@ BOOL ParseTaggedItem(HttpsState *httpsState, u8 **position, s32 depth, s32 index
     u8 *cursor;
     u32 tag;
     u32 tagKind;
-    s32 v4;
+    s32 lengthOrIndex;
     u8 *itemEnd;
-    s32 v6;
+    s32 prefixIndexOrResult;
     u8 *itemStart;
     const char *prefix;
     u32 date;
 
     cursor = *position;
     tag = *cursor++;
-    v4 = ReadLengthAndAdvance(&cursor);
-    if (v4 < 0 || v4 > 0x7d0) {
+    lengthOrIndex = ReadLengthAndAdvance(&cursor);
+    if (lengthOrIndex < 0 || lengthOrIndex > 0x7d0) {
         return TRUE;
     }
     tagKind = tag & 0x1f;
@@ -175,45 +175,45 @@ BOOL ParseTaggedItem(HttpsState *httpsState, u8 **position, s32 depth, s32 index
                 if (index == 0) {
                     while (*cursor == 0) {
                         cursor++;
-                        v4--;
+                        lengthOrIndex--;
                     }
                     switch (mode) {
                         case 0:
-                            if (v4 <= 0x100) {
-                                MI_CpuCopy8(cursor, httpsState->mFirstValue, v4);
-                                httpsState->mFirstValueLength = v4;
+                            if (lengthOrIndex <= 0x100) {
+                                MI_CpuCopy8(cursor, httpsState->mFirstValue, lengthOrIndex);
+                                httpsState->mFirstValueLength = lengthOrIndex;
                             }
                             break;
                         case 2:
-                            httpsState->mItemRecord.mModulusLen = v4;
+                            httpsState->mItemRecord.mModulusLen = lengthOrIndex;
                             httpsState->mItemRecord.mModulus = cursor;
                             break;
                     }
                 } else if (index == 1) {
                     while (*cursor == 0) {
                         cursor++;
-                        v4--;
+                        lengthOrIndex--;
                     }
                     switch (mode) {
                         case 0:
-                            if (v4 <= 8) {
-                                MI_CpuCopy8(cursor, httpsState->mSecondValue, v4);
-                                httpsState->mSecondValueLength = v4;
+                            if (lengthOrIndex <= 8) {
+                                MI_CpuCopy8(cursor, httpsState->mSecondValue, lengthOrIndex);
+                                httpsState->mSecondValueLength = lengthOrIndex;
                             }
                             break;
                         case 2:
-                            httpsState->mItemRecord.mExponentLen = v4;
+                            httpsState->mItemRecord.mExponentLen = lengthOrIndex;
                             httpsState->mItemRecord.mExponent = cursor;
                             break;
                     }
                 }
             }
-            cursor += v4;
+            cursor += lengthOrIndex;
             break;
         case ITEM_TAG_SKIP_FIRST_BYTE:
             if (depth == 1 && mode != 2) {
                 httpsState->mCheckedBytes = cursor + 1;
-                httpsState->mCheckedBytesLength = v4 - 1;
+                httpsState->mCheckedBytesLength = lengthOrIndex - 1;
             }
             if (httpsState->mCaptureValues != 0) {
                 cursor++;
@@ -222,38 +222,38 @@ BOOL ParseTaggedItem(HttpsState *httpsState, u8 **position, s32 depth, s32 index
                 }
                 httpsState->mCaptureValues = 0;
             } else {
-                cursor += v4;
+                cursor += lengthOrIndex;
             }
             break;
         case ITEM_TAG_PREFIX_LOOKUP:
             itemStart = cursor;
-            for (v6 = 0; v6 < 6; v6++) {
-                prefix = gTaggedItemPrefixes[v6];
+            for (prefixIndexOrResult = 0; prefixIndexOrResult < 6; prefixIndexOrResult++) {
+                prefix = gTaggedItemPrefixes[prefixIndexOrResult];
                 if (memcmp(itemStart, prefix, strlen(prefix)) == 0) {
-                    switch (v6) {
+                    switch (prefixIndexOrResult) {
                         case 1:
                         case 2:
                             if (mode == 0) {
-                                httpsState->mTaggedItemPrefixIndex = v6;
+                                httpsState->mTaggedItemPrefixIndex = prefixIndexOrResult;
                             }
-                            httpsState->mCaptureValues = v6;
+                            httpsState->mCaptureValues = prefixIndexOrResult;
                             break;
                         case 3:
                         case 4:
                             if (mode != 2) {
-                                httpsState->mDigestKind = v6;
+                                httpsState->mDigestKind = prefixIndexOrResult;
                             }
                             break;
                         case 5:
                             if (mode != 2) {
-                                httpsState->mCopyNextText = v6;
+                                httpsState->mCopyNextText = prefixIndexOrResult;
                             }
                             break;
                     }
                     break;
                 }
             }
-            cursor += v4;
+            cursor += lengthOrIndex;
             break;
         case 0x0c:
         case 0x13:
@@ -261,17 +261,17 @@ BOOL ParseTaggedItem(HttpsState *httpsState, u8 **position, s32 depth, s32 index
         case 0x16:
             if (mode != 2) {
                 if (httpsState->mDatesSeen != 0) {
-                    AppendCommaSeparatedText(httpsState->mCommaSeparatedText, cursor, v4);
-                    if (httpsState->mCopyNextText == 5 && v4 <= 0x4f) {
-                        MI_CpuCopy8(cursor, httpsState->mHostPattern, v4);
-                        httpsState->mHostPattern[v4] = 0;
+                    AppendCommaSeparatedText(httpsState->mCommaSeparatedText, cursor, lengthOrIndex);
+                    if (httpsState->mCopyNextText == 5 && lengthOrIndex <= 0x4f) {
+                        MI_CpuCopy8(cursor, httpsState->mHostPattern, lengthOrIndex);
+                        httpsState->mHostPattern[lengthOrIndex] = 0;
                     }
                 } else {
-                    AppendCommaSeparatedText(httpsState->mAuthorityName, cursor, v4);
+                    AppendCommaSeparatedText(httpsState->mAuthorityName, cursor, lengthOrIndex);
                 }
             }
             httpsState->mCopyNextText = 0;
-            cursor += v4;
+            cursor += lengthOrIndex;
             break;
         case ITEM_TAG_DATE_TWO_DIGIT_YEAR:
         case ITEM_TAG_DATE_FOUR_DIGIT_YEAR:
@@ -287,20 +287,20 @@ BOOL ParseTaggedItem(HttpsState *httpsState, u8 **position, s32 depth, s32 index
                     }
                 }
             }
-            cursor += v4;
+            cursor += lengthOrIndex;
             httpsState->mDatesSeen = 1;
             break;
         case ITEM_TAG_SEQUENCE:
             if (depth == 0 && index == 0 && mode != 2) {
                 httpsState->mDigestStart = cursor;
             }
-            itemEnd = cursor + v4;
-            v4 = 0;
+            itemEnd = cursor + lengthOrIndex;
+            lengthOrIndex = 0;
             if (cursor < itemEnd) {
                 do {
-                    v6 = ParseTaggedItem(httpsState, &cursor, depth + 1, v4, mode);
-                    v4++;
-                    if (v6 != 0) {
+                    prefixIndexOrResult = ParseTaggedItem(httpsState, &cursor, depth + 1, lengthOrIndex, mode);
+                    lengthOrIndex++;
+                    if (prefixIndexOrResult != 0) {
                         return TRUE;
                     }
                 } while (cursor < itemEnd);
@@ -310,7 +310,7 @@ BOOL ParseTaggedItem(HttpsState *httpsState, u8 **position, s32 depth, s32 index
             }
             break;
         case ITEM_TAG_SET:
-            itemEnd = cursor + v4;
+            itemEnd = cursor + lengthOrIndex;
             if (cursor < itemEnd) {
                 do {
                     if (ParseTaggedItem(httpsState, &cursor, depth + 1, 0, mode) != FALSE) {
@@ -321,7 +321,7 @@ BOOL ParseTaggedItem(HttpsState *httpsState, u8 **position, s32 depth, s32 index
             break;
         default:
             if (tag == 0xa0) {
-                itemEnd = cursor + v4;
+                itemEnd = cursor + lengthOrIndex;
                 if (cursor < itemEnd) {
                     do {
                         if (ParseTaggedItem(httpsState, &cursor, depth + 1, 0, mode) != FALSE) {
@@ -330,7 +330,7 @@ BOOL ParseTaggedItem(HttpsState *httpsState, u8 **position, s32 depth, s32 index
                     } while (cursor < itemEnd);
                 }
             } else {
-                cursor += v4;
+                cursor += lengthOrIndex;
             }
             break;
     }
@@ -341,7 +341,7 @@ BOOL ParseTaggedItem(HttpsState *httpsState, u8 **position, s32 depth, s32 index
 s32 CheckTransformedBytesHoldPaddedDigest(HttpsState *httpsState, CPSCaInfo *authority) {
     u16 *result;
     s32 digitCount;
-    u16 *v3;
+    u16 *baseOrDecoded;
     u16 *exponent;
     u16 *modulus;
     s32 savedPriority;
@@ -358,27 +358,29 @@ s32 CheckTransformedBytesHoldPaddedDigest(HttpsState *httpsState, CPSCaInfo *aut
     if (result == 0) {
         return 2;
     }
-    v3 = result + digitCount;
-    exponent = v3 + digitCount;
+    baseOrDecoded = result + digitCount;
+    exponent = baseOrDecoded + digitCount;
     modulus = exponent + digitCount;
-    CPSi_big_from_char(v3, httpsState->mCheckedBytes, httpsState->mCheckedBytesLength, digitCount);
+    CPSi_big_from_char(baseOrDecoded, httpsState->mCheckedBytes, httpsState->mCheckedBytesLength, digitCount);
     CPSi_big_from_char(exponent, authority->mExponent, authority->mExponentLen, digitCount);
     CPSi_big_from_char(modulus, authority->mModulus, authority->mModulusLen, digitCount);
     savedPriority = LowerSslThreadPriority();
-    CPSi_big_power(result, v3, exponent, digitCount, modulus);
+    CPSi_big_power(result, baseOrDecoded, exponent, digitCount, modulus);
     RestoreSslThreadPriority(savedPriority);
-    CPSi_char_from_big(v3, result, authority->mModulusLen, digitCount);
+    CPSi_char_from_big(baseOrDecoded, result, authority->mModulusLen, digitCount);
     status = 0;
-    if (((u8 *) v3)[0] != 0 || ((u8 *) v3)[1] != 1) {
+    if (((u8 *) baseOrDecoded)[0] != 0 || ((u8 *) baseOrDecoded)[1] != 1) {
         status = 2;
     } else {
         for (padIndex = 2; padIndex < authority->mModulusLen; padIndex++) {
-            if (((u8 *) v3)[padIndex] != 0xff) {
+            if (((u8 *) baseOrDecoded)[padIndex] != 0xff) {
                 break;
             }
         }
-        if (padIndex + 1 >= authority->mModulusLen || ((u8 *) v3)[padIndex] != 0 || ((u8 *) v3)[padIndex + 1] != 0x30 ||
-            memcmp(httpsState->mRangeDigest, (u8 *) v3 + authority->mModulusLen - httpsState->mRangeDigestLength,
+        if (padIndex + 1 >= authority->mModulusLen || ((u8 *) baseOrDecoded)[padIndex] != 0 ||
+            ((u8 *) baseOrDecoded)[padIndex + 1] != 0x30 ||
+            memcmp(httpsState->mRangeDigest,
+                   (u8 *) baseOrDecoded + authority->mModulusLen - httpsState->mRangeDigestLength,
                    httpsState->mRangeDigestLength) != 0) {
             status = 2;
         }

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 AllocFromArenaHi(s32 a0, s32 a1, s32 a2);
+s32 AllocFromArenaHi(s32 arenaId, s32 size, s32 align);
 
 #ifdef __cplusplus
 }

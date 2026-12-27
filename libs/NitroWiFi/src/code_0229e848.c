@@ -23,21 +23,21 @@ s32 SOCLi_ReadCallBack(SOCLiCommandPacket *packet) {
     u32 length = command->mBufferLen;
     u16 *remotePort = command->mRemotePort;
     u32 *peerAddr = command->mRemoteIp;
-    const u8 *v9;
+    const u8 *cpsData;
     s32 cpsLength;
     s32 result;
 
     consumed = inPipe->mConsumed;
     for (;;) {
-        v9 = CPS_SocRead(&cpsLength);
-        if (v9 == 0) {
+        cpsData = CPS_SocRead(&cpsLength);
+        if (cpsData == 0) {
             break;
         }
         if (cpsLength - consumed > 0) {
             break;
         }
         if (SOCLi_ReadCallBack_inline(sockObj) != 0 && sockObj->mCps.mState != 4) {
-            v9 = 0;
+            cpsData = 0;
             break;
         }
         OS_Sleep(10);
@@ -46,17 +46,17 @@ s32 SOCLi_ReadCallBack(SOCLiCommandPacket *packet) {
         return -0xf;
     }
     if (sockObj->mFlagMode == 4) {
-        if (v9 == 0) {
+        if (cpsData == 0) {
             return 0;
         }
         if (length > cpsLength) {
             length = cpsLength;
         }
-        MI_CpuCopy8(v9, buffer, length);
+        MI_CpuCopy8(cpsData, buffer, length);
         CPS_SocConsume(length);
         return length;
     }
-    if (v9 != 0) {
+    if (cpsData != 0) {
         result = SOCLi_CopyCPSBuffer(sockObj, buffer, length, remotePort, peerAddr);
     } else {
         result = 0;

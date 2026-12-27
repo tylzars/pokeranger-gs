@@ -12,24 +12,24 @@
 
 void BuildLinkGameInfo(void) {
     s32 mode;
-    struct SessionOpenData *v2;
-    struct ConnectionWork *v3;
-    struct ConnectionWork *v4;
+    struct SessionOpenData *openData;
+    struct ConnectionWork *work;
+    struct ConnectionWork *beaconWork;
 
     mode = GetSessionMode();
-    v2 = GetSessionOpenData();
+    openData = GetSessionOpenData();
     if (mode != 0xf) {
-        v3 = gLinkState.mWork;
-        MI_CpuCopy8(v2, v3->mOpenDataCopy, GetSessionOpenDataCopySize());
-        v3->mUnk_00 = v2->mUnk_10;
-        v3->mMode = GetSessionMode();
-        v3->mIsEntryClosed = WhIsEntryClosed();
+        work = gLinkState.mWork;
+        MI_CpuCopy8(openData, work->mOpenDataCopy, GetSessionOpenDataCopySize());
+        work->mUnk_00 = openData->mUnk_10;
+        work->mMode = GetSessionMode();
+        work->mIsEntryClosed = WhIsEntryClosed();
     } else {
-        v4 = gLinkState.mWork;
-        v4->mUnk_00 = v2->mUnk_10;
-        v4->mMode = GetSessionMode();
-        v4->mUserGameInfoByte = GetSessionUserGameInfoByte();
-        MI_CpuCopy8(gLinkState.mWork->mBeaconData, v4->mBeaconInfoCopy, 0x54);
+        beaconWork = gLinkState.mWork;
+        beaconWork->mUnk_00 = openData->mUnk_10;
+        beaconWork->mMode = GetSessionMode();
+        beaconWork->mUserGameInfoByte = GetSessionUserGameInfoByte();
+        MI_CpuCopy8(gLinkState.mWork->mBeaconData, beaconWork->mBeaconInfoCopy, 0x54);
     }
     DC_FlushRange(gLinkState.mWork, 0x5c);
     WhSetUserGameInfo(gLinkState.mWork, 0x5c);

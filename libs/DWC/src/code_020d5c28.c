@@ -6,14 +6,14 @@
 #include "code_020d6668.h"
 
 s32 WhEndChildMp(void) {
-    s32 v1;
+    s32 result;
 
     WhSetSysState(3);
-    v1 = WM_EndMP(WhEndChildMpCallback);
-    if (v1 == 2) {
+    result = WM_EndMP(WhEndChildMpCallback);
+    if (result == 2) {
         return 1;
     }
-    WhSetError(v1);
+    WhSetError(result);
     return 0;
 }
 
@@ -29,14 +29,14 @@ void WhEndChildMpCallback(struct WirelessMessage *message) {
 }
 
 s32 WhEndChild(void) {
-    s32 v1;
+    s32 result;
 
     WhSetSysState(3);
-    v1 = WM_Disconnect(WhEndChildCallback, 0);
-    if (v1 == 2) {
+    result = WM_Disconnect(WhEndChildCallback, 0);
+    if (result == 2) {
         return 1;
     }
-    WhSetError(v1);
+    WhSetError(result);
     WhShutDownOrFail();
     return 0;
 }
@@ -50,14 +50,14 @@ void WhEndChildCallback(struct WirelessMessage *message) {
 }
 
 s32 WhStartShutDown(void) {
-    s32 v1;
+    s32 result;
 
     WhSetSysState(3);
-    v1 = WM_Reset(WhShutDownCallback);
-    if (v1 == 2) {
+    result = WM_Reset(WhShutDownCallback);
+    if (result == 2) {
         return 1;
     }
-    WhSetError(v1);
+    WhSetError(result);
     return 0;
 }
 

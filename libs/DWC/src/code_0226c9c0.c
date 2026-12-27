@@ -13,33 +13,33 @@ s32 DWCi_AC_GetError(void) {
 }
 
 void SetAcHoldApType(u8 apType) {
-    s32 v6;
-    u8 v1;
-    s32 v2;
-    s32 v3;
-    s32 v5;
-    s32 v4;
+    s32 character;
+    u8 typeCode;
+    s32 essid;
+    s32 i;
+    s32 cursor;
+    s32 holdAddress;
 
-    v1 = gAutoConnectMemoryBlocks.mHold->mSpecifiedApType;
-    if (v1 == 0) {
-        v1 = DWCi_ConvConnectAPType(apType);
+    typeCode = gAutoConnectMemoryBlocks.mHold->mSpecifiedApType;
+    if (typeCode == 0) {
+        typeCode = DWCi_ConvConnectAPType(apType);
     }
-    gAutoConnectMemoryBlocks.mHold->mApType = v1;
-    v2 = WCM_GetApEssid(0);
-    if (v2 != 0) {
-        DC_InvalidateRange(v2, 0x20);
-        DWCi_AC_GetPostalCode(v2, gAutoConnectMemoryBlocks.mHold->mPostalCode);
+    gAutoConnectMemoryBlocks.mHold->mApType = typeCode;
+    essid = WCM_GetApEssid(0);
+    if (essid != 0) {
+        DC_InvalidateRange(essid, 0x20);
+        DWCi_AC_GetPostalCode(essid, gAutoConnectMemoryBlocks.mHold->mPostalCode);
     }
-    v3 = 0;
-    v4 = (s32) gAutoConnectMemoryBlocks.mHold;
-    v5 = v4;
+    i = 0;
+    holdAddress = (s32) gAutoConnectMemoryBlocks.mHold;
+    cursor = holdAddress;
     do {
-        v6 = *(s8 *) ((u8 *) v5 + 0x18);
-        if (v6 < 0x20 || v6 > 0x7e) {
-            MI_CpuFill8(v4 + 0x18, 0, 0xa);
+        character = *(s8 *) ((u8 *) cursor + 0x18);
+        if (character < 0x20 || character > 0x7e) {
+            MI_CpuFill8(holdAddress + 0x18, 0, 0xa);
             return;
         }
-        v3++;
-        v5++;
-    } while (v3 < 0xa);
+        i++;
+        cursor++;
+    } while (i < 0xa);
 }

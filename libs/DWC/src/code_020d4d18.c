@@ -25,7 +25,7 @@ void FinishRecvCommand(s32 aid, s32 command, s32 size, void *data, struct RecvCo
     recvCommand->mReceivedSize = 0;
 }
 
-void ReadRecvCommands(struct RingBuffer *ring, s32 aid, void *buf, s32 a3, struct RecvCommand *recvCommand) {
+void ReadRecvCommands(struct RingBuffer *ring, s32 aid, void *buf, s32 unused, struct RecvCommand *recvCommand) {
     s32 size;
     s32 readPos;
     s32 command;
@@ -84,16 +84,16 @@ void ReadRecvCommands(struct RingBuffer *ring, s32 aid, void *buf, s32 a3, struc
 
 void ReadParentRecvRing(void) {
     struct SessionCommWork *work;
-    s32 v2;
+    s32 isPaused;
     s32 dataSize;
-    struct SessionCommWork *v4;
+    struct SessionCommWork *ringWork;
 
     work = gTransferState.mWork;
     if (work == 0) {
         return;
     }
-    v2 = work->mIsRecvPaused;
-    if (v2 != 0) {
+    isPaused = work->mIsRecvPaused;
+    if (isPaused != 0) {
         return;
     }
     CommitRingWrite(&work->mParentRecvRing);
@@ -101,15 +101,15 @@ void ReadParentRecvRing(void) {
     if (dataSize <= 0) {
         return;
     }
-    v4 = gTransferState.mWork;
-    ReadRecvCommands(&v4->mParentRecvRing, 0, v4->mCommandBuf, 1, &v4->mParentRecvCommand);
+    ringWork = gTransferState.mWork;
+    ReadRecvCommands(&ringWork->mParentRecvRing, 0, ringWork->mCommandBuf, 1, &ringWork->mParentRecvCommand);
 }
 
 void ReadRecvRings(void) {
     struct SessionCommWork *work;
     s32 i;
     s32 playerCount;
-    struct SessionCommWork *v5;
+    struct SessionCommWork *ringWork;
 
     work = gTransferState.mWork;
     if (work == 0) {
@@ -122,8 +122,8 @@ void ReadRecvRings(void) {
     for (i = 0; i < playerCount; i++) {
         CommitRingWrite(&gTransferState.mWork->mRecvRing[i]);
         if (GetRingDataSize(&gTransferState.mWork->mRecvRing[i]) > 0) {
-            v5 = gTransferState.mWork;
-            ReadRecvCommands(&v5->mRecvRing[i], i, v5->mCommandBuf, 0, &v5->mRecvCommand[i]);
+            ringWork = gTransferState.mWork;
+            ReadRecvCommands(&ringWork->mRecvRing[i], i, ringWork->mCommandBuf, 0, &ringWork->mRecvCommand[i]);
         }
     }
 }
@@ -175,39 +175,39 @@ s32 IsLinkActive(void) {
 }
 
 s32 IsKeySendEnabled(void) {
-    struct SessionCommWork *v1;
+    struct SessionCommWork *work;
 
-    v1 = gTransferState.mWork;
-    if (!v1) {
+    work = gTransferState.mWork;
+    if (!work) {
         return 1;
     }
-    return v1->mSendKeys & 0x8000;
+    return work->mSendKeys & 0x8000;
 }
 
 void UpdateRelayRequest(void) {
-    struct SessionCommWork *v1;
-    s32 v2;
-    s32 v3;
+    struct SessionCommWork *work;
+    s32 requestState;
+    s32 isSent;
 
-    v1 = gTransferState.mWork;
-    if (!v1) {
+    work = gTransferState.mWork;
+    if (!work) {
         return;
     }
-    v2 = v1->mRelayRequestState;
-    switch (v2) {
+    requestState = work->mRelayRequestState;
+    switch (requestState) {
         default:
             return;
         case 1:
-            v3 = GetRelayState() == 1
-                     ? (s32) QueueFixedCommand(0xb, (u8 *) &gTransferState.mWork->mRequestedRelayMode)
-                     : QueueParentCommandCopy(0xb, &gTransferState.mWork->mRequestedRelayMode, 1);
-            if (!v3) {
+            isSent = GetRelayState() == 1
+                         ? (s32) QueueFixedCommand(0xb, (u8 *) &gTransferState.mWork->mRequestedRelayMode)
+                         : QueueParentCommandCopy(0xb, &gTransferState.mWork->mRequestedRelayMode, 1);
+            if (!isSent) {
                 return;
             }
             gTransferState.mWork->mRelayRequestState = 2;
             return;
         case 3:
-            if (!QueueFixedCommand(0xc, &v1->mRequestedRelayMode)) {
+            if (!QueueFixedCommand(0xc, &work->mRequestedRelayMode)) {
                 return;
             }
             RequestRelayMode(gTransferState.mWork->mRequestedRelayMode);

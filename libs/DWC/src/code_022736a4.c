@@ -137,8 +137,8 @@ void ReleaseSvcLoc(void) {
 }
 
 s32 StartSvcLocRequest(const char *service, void *result) {
-    struct DWCHttpParam v1;
-    struct AuthPostData v2;
+    struct DWCHttpParam httpParam;
+    struct AuthPostData postData;
     struct SvcLocWork *work;
 
     gSvcLocWork->mResult = result;
@@ -147,22 +147,22 @@ s32 StartSvcLocRequest(const char *service, void *result) {
         OS_Terminate();
     }
     work = gSvcLocWork;
-    v1.mUrl = gAuthHttpParam.mUrl;
-    v1.mAction = 0;
-    v1.mReceiveBufferSize = 0x1000;
-    v1.mAlloc = work->mAlloc;
-    v1.mFree = work->mFree;
+    httpParam.mUrl = gAuthHttpParam.mUrl;
+    httpParam.mAction = 0;
+    httpParam.mReceiveBufferSize = 0x1000;
+    httpParam.mAlloc = work->mAlloc;
+    httpParam.mFree = work->mFree;
     if (strcmp(gAuthHttpParam.mUrl, "https://nas.nintendowifi.net/ac") != 0) {
-        v1.mIgnoreCa = 1;
+        httpParam.mIgnoreCa = 1;
     } else {
-        v1.mIgnoreCa = 0;
+        httpParam.mIgnoreCa = 0;
     }
-    v1.mTimeoutMillis = 20000;
-    if (DWC_Http_Create(&work->mHttp, &v1) != 0) {
+    httpParam.mTimeoutMillis = 20000;
+    if (DWC_Http_Create(&work->mHttp, &httpParam) != 0) {
         DWCi_SetError(9, 0xffffa1dc);
         return 0;
     }
-    if (GetWiFiInfoAndFillAuthPostData(&v2) == 0 || AddAuthPostItems(&gSvcLocWork->mHttp, &v2, 0) == 0) {
+    if (GetWiFiInfoAndFillAuthPostData(&postData) == 0 || AddAuthPostItems(&gSvcLocWork->mHttp, &postData, 0) == 0) {
         ReleaseHttp(&gSvcLocWork->mHttp);
         DWCi_SetError(9, 0xffffa1dc);
         return 0;

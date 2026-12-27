@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void AddCommandListMtxPop(struct CommandListWriter *a0, s32 a1);
+void AddCommandListMtxPop(struct CommandListWriter *info, s32 count);
 
 #ifdef __cplusplus
 }

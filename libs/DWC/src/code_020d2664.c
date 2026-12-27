@@ -28,7 +28,7 @@ void InitRingBuffer(struct RingBuffer *ring, u8 *buf, s32 size) {
     ring->mWritePos = 0;
 }
 
-void WriteRingBuffer(struct RingBuffer *ring, u8 *data, s32 size, s32 a3) {
+void WriteRingBuffer(struct RingBuffer *ring, u8 *data, s32 size, s32 unused) {
     s32 pos;
     s32 i;
 

@@ -11,14 +11,14 @@
 
 MIiGXDmaParams MIi_GXDmaParams;
 
-void MI_SendGXCommandAsync(s32 a0, s32 a1, s32 a2, s32 (*a3)(), s32 a4) {
-    s32 v1;
+void MI_SendGXCommandAsync(s32 dmaNo, s32 src, s32 commandLength, s32 (*callback)(), s32 arg) {
+    s32 enabled;
 
-    if (a2 == 0) {
-        if (a3 == 0) {
+    if (commandLength == 0) {
+        if (callback == 0) {
             return;
         }
-        a3(a4, a1, a2);
+        callback(arg, src, commandLength);
         return;
     }
     while (MIi_GXDmaParams.mIsBusy != 0) {
@@ -26,19 +26,19 @@ void MI_SendGXCommandAsync(s32 a0, s32 a1, s32 a2, s32 (*a3)(), s32 a4) {
     while (((u32) (reg_G3X_GXSTAT & 0x7000000) >> 0x18 & 2) == 0) {
     }
     MIi_GXDmaParams.mIsBusy = 1;
-    MIi_GXDmaParams.mDmaNo = a0;
-    MIi_GXDmaParams.mSrc = a1;
-    MIi_GXDmaParams.mLength = a2;
-    MIi_GXDmaParams.mCallback = (void (*)(u32)) a3;
-    MIi_GXDmaParams.mArg = a4;
-    MIi_CheckDma0SourceAddress(a0, a1, a2, 0);
-    MI_WaitDma(a0);
-    v1 = OS_DisableInterrupts();
+    MIi_GXDmaParams.mDmaNo = dmaNo;
+    MIi_GXDmaParams.mSrc = src;
+    MIi_GXDmaParams.mLength = commandLength;
+    MIi_GXDmaParams.mCallback = (void (*)(u32)) callback;
+    MIi_GXDmaParams.mArg = arg;
+    MIi_CheckDma0SourceAddress(dmaNo, src, commandLength, 0);
+    MI_WaitDma(dmaNo);
+    enabled = OS_DisableInterrupts();
     MIi_GXDmaParams.mFifoCond = (u32) (reg_G3X_GXSTAT & 0xc0000000) >> 0x1e;
     MIi_GXDmaParams.mFifoFunc = OS_GetIrqFunction(0x200000);
     reg_G3X_GXSTAT = (reg_G3X_GXSTAT & -0xc0000001) | 0x40000000;
     OS_SetIrqFunction(0x200000, MIi_FIFOCallback);
     OS_EnableIrqMask(0x200000);
     MIi_FIFOCallback();
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(enabled);
 }

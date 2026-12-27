@@ -8,7 +8,7 @@ struct CommandListWriter;
 extern "C" {
 #endif
 
-void WriteCommandListMultMtx43(struct CommandListWriter *a0, s32 a1);
+void WriteCommandListMultMtx43(struct CommandListWriter *info, s32 matrix);
 
 #ifdef __cplusplus
 }

@@ -7,30 +7,30 @@ s32 WM_Initialize(void *workBuffer, WirelessMessageCallback callback, u16 dmaNo)
     return SendWmInitializeRequest(workBuffer, (s32(*)(...)) callback, dmaNo, 0);
 }
 
-s32 InitializeWmWithFlags(void *a0, WirelessMessageCallback a1, u16 a2, s32 a3) {
-    s32 v1;
+s32 InitializeWmWithFlags(void *wmSysBuf, WirelessMessageCallback callback, u16 dmaNo, s32 omitFlag) {
+    s32 flags;
 
-    v1 = 1;
-    if (a3 == 0) {
-        v1 |= 2;
+    flags = 1;
+    if (omitFlag == 0) {
+        flags |= 2;
     }
-    return SendWmInitializeRequest(a0, (s32(*)(...)) a1, a2, v1);
+    return SendWmInitializeRequest(wmSysBuf, (s32(*)(...)) callback, dmaNo, flags);
 }
 
-s32 SendWmInitializeRequest(void *a0, s32 (*a1)(...), u16 a2, s32 a3) {
-    s32 v1;
-    WMArm9Buf *v2;
-    s32 v3;
+s32 SendWmInitializeRequest(void *wmSysBuf, s32 (*callback)(...), u16 dmaNo, s32 flags) {
+    s32 state;
+    WMArm9Buf *work;
+    s32 result;
 
-    v1 = WM_Init(a0, a2);
-    if (v1 != 0) {
-        return v1;
+    state = WM_Init(wmSysBuf, dmaNo);
+    if (state != 0) {
+        return state;
     }
-    WMi_SetCallbackTable(0, (WirelessMessageCallback) a1);
-    v2 = GetSystemWork();
-    v3 = WMi_SendCommand(0, 4, v2->mWM7, v2->st, v2->mMessageArea, a3);
-    if (v3 == 0) {
-        v3 = 2;
+    WMi_SetCallbackTable(0, (WirelessMessageCallback) callback);
+    work = GetSystemWork();
+    result = WMi_SendCommand(0, 4, work->mWM7, work->st, work->mMessageArea, flags);
+    if (result == 0) {
+        result = 2;
     }
-    return v3;
+    return result;
 }

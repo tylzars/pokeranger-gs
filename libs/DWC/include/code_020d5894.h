@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void WhStartParentCallbackTwin(WirelessMessage *a0);
+void WhStartParentCallbackTwin(WirelessMessage *message);
 
 #ifdef __cplusplus
 }

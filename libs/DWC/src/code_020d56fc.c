@@ -19,25 +19,25 @@ s32 WhSetSysState(s32 state) {
 }
 
 s32 WhSetError(s32 error) {
-    struct WirelessHelperWork *v1;
+    struct WirelessHelperWork *work;
 
-    v1 = gWirelessHelperGlobals.mWork;
-    if ((u32) (v1->mSysState - 9) > 1) {
-        v1->mError = error;
+    work = gWirelessHelperGlobals.mWork;
+    if ((u32) (work->mSysState - 9) > 1) {
+        work->mError = error;
     }
     return error;
 }
 
 s32 WhSetParentParam(void) {
-    s32 v1;
+    s32 result;
 
     WhSetSysState(3);
-    v1 = WM_SetParentParameter((void (*)(struct WirelessMessage *)) WhSetParentParamCallback,
-                               &gWirelessHelperGlobals.mWork->mParentParam);
-    if (v1 == 2) {
+    result = WM_SetParentParameter((void (*)(struct WirelessMessage *)) WhSetParentParamCallback,
+                                   &gWirelessHelperGlobals.mWork->mParentParam);
+    if (result == 2) {
         return 1;
     }
-    WhSetError(v1);
+    WhSetError(result);
     WhSetSysState(9);
     return 0;
 }

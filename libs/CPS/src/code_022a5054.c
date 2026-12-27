@@ -53,64 +53,65 @@ void ReuseHttpsEntryByAddress(HttpsState *httpsState, s32 remoteIp, s32 remotePo
 }
 
 void AddEntryOrReplaceLongestUnused(HttpsState *httpsState, s32 remoteIp, s32 remotePort) {
-    s64 v2;
-    struct HttpsEntry *v3;
+    s64 tick;
+    struct HttpsEntry *chosen;
     s32 entryIndex;
-    u32 v4;
-    struct HttpsEntry *v6;
-    s32 v7;
-    s32 v8;
-    u32 v9;
+    u32 longestIdleTime;
+    struct HttpsEntry *entry;
+    s32 now;
+    s32 isInUse;
+    u32 idleTime;
 
-    s32 v1 = OS_DisableInterrupts();
-    v2 = OS_GetTick();
-    v3 = gHttpsEntries;
-    v4 = 0;
+    s32 interruptState = OS_DisableInterrupts();
+    tick = OS_GetTick();
+    chosen = gHttpsEntries;
+    longestIdleTime = 0;
     entryIndex = 0;
-    v6 = v3;
-    v7 = (s32) (v2 >> 16);
+    entry = chosen;
+    now = (s32) (tick >> 16);
     do {
-        v8 = v6->mInUse;
-        if (v8 != 0 && remoteIp != 0 && remoteIp == v6->mRemoteIp && remotePort != 0 && remotePort == v6->mRemotePort) {
-            v3 = v6;
+        isInUse = entry->mInUse;
+        if (isInUse != 0 && remoteIp != 0 && remoteIp == entry->mRemoteIp && remotePort != 0 &&
+            remotePort == entry->mRemotePort) {
+            chosen = entry;
             break;
         }
-        if (v4 != -1) {
-            if (v8 == 0) {
-                v4 = -1;
-                v3 = v6;
+        if (longestIdleTime != -1) {
+            if (isInUse == 0) {
+                longestIdleTime = -1;
+                chosen = entry;
             } else {
-                v9 = ((s32) (v2 >> 16)) - v6->mLastUseTime;
-                if (v9 > v4) {
-                    v4 = v9;
-                    v3 = v6;
+                idleTime = ((s32) (tick >> 16)) - entry->mLastUseTime;
+                if (idleTime > longestIdleTime) {
+                    longestIdleTime = idleTime;
+                    chosen = entry;
                 }
             }
         }
         entryIndex++;
-        v6++;
+        entry++;
     } while (entryIndex < 4);
-    MI_CpuCopy8(httpsState->mDerivedBytes, v3, 0x20);
-    MI_CpuCopy8(httpsState->mMasterSecret, v3->mMasterSecret, 0x30);
-    v3->mLastUseTime = v7;
-    v3->mInUse = 1;
-    v3->mRemoteIp = remoteIp;
-    v3->mRemotePort = remotePort;
-    OS_RestoreInterrupts(v1);
+    MI_CpuCopy8(httpsState->mDerivedBytes, chosen, 0x20);
+    MI_CpuCopy8(httpsState->mMasterSecret, chosen->mMasterSecret, 0x30);
+    chosen->mLastUseTime = now;
+    chosen->mInUse = 1;
+    chosen->mRemoteIp = remoteIp;
+    chosen->mRemotePort = remotePort;
+    OS_RestoreInterrupts(interruptState);
 }
 
 s32 InvalidateHttpsEntry(HttpsState *httpsState) {
-    s32 v3;
-    s32 v2;
-    struct HttpsEntry *v1;
+    s32 entryIndex;
+    s32 interruptState;
+    struct HttpsEntry *entry;
 
-    v2 = OS_DisableInterrupts();
-    v1 = gHttpsEntries;
-    for (v3 = 0; v3 < 4; v3++, v1++) {
-        if (v1->mInUse != 0 && memcmp(v1, httpsState->mDerivedBytes, 0x20) == 0) {
-            v1->mInUse = 0;
+    interruptState = OS_DisableInterrupts();
+    entry = gHttpsEntries;
+    for (entryIndex = 0; entryIndex < 4; entryIndex++, entry++) {
+        if (entry->mInUse != 0 && memcmp(entry, httpsState->mDerivedBytes, 0x20) == 0) {
+            entry->mInUse = 0;
             break;
         }
     }
-    return OS_RestoreInterrupts(v2);
+    return OS_RestoreInterrupts(interruptState);
 }

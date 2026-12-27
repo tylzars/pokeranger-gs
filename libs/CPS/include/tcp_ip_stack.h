@@ -103,7 +103,7 @@ extern "C" {
 
 extern u8 CPSMyMac[];
 
-void send_packet(s32 a0, s32 headerLength, s32 body, s32 bodyLength);
+void send_packet(s32 header, s32 headerLength, s32 body, s32 bodyLength);
 void CPSi_RecvCallbackFunc(void *sourceAddress, void *destAddress, void *buffer, u16 size);
 s32 receive_packet(s32 *length);
 

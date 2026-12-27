@@ -137,7 +137,7 @@ s32 UpdateCommunication(void) {
 
 void UpdateChildSend(void) {
     struct SessionCommWork *work;
-    struct SessionCommWork *v2;
+    struct SessionCommWork *secondWork;
 
     if (gTransferState.mWork->mFirstSend != 0) {
         if (GetSessionMode() >= 0x13) {
@@ -168,34 +168,34 @@ void UpdateChildSend(void) {
         return;
     }
     BuildChildPacket(work->mSendBuf[work->mSendBufIndex]);
-    v2 = gTransferState.mWork;
-    BuildChildPacket(v2->mSendBuf[1 - v2->mSendBufIndex]);
+    secondWork = gTransferState.mWork;
+    BuildChildPacket(secondWork->mSendBuf[1 - secondWork->mSendBufIndex]);
     gSendStates.mSendState = 0;
     SendChildData();
 }
 
 s32 BuildRelayParentPacket(s32 bufIndex) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v1;
-    struct SessionCommWork *v6;
+    s32 dataSize;
+    s32 playerCount;
+    s32 aid;
+    s32 emptyCount;
+    struct SessionCommWork *ringWork;
 
-    v1 = 0;
-    v2 = GetChildDataSize(GetSessionMode());
-    v3 = GetModeMaxEntry(GetSessionMode()) + 1;
-    for (v4 = 0; v4 < v3; v4++) {
-        CommitRingWrite(&gTransferState.mWork->mRelayRing[v4]);
-        if (IsAidConnected((u16) v4) != 0) {
-            gTransferState.mWork->mParentSendBuf[bufIndex][v4 * v2] = 0xe;
+    emptyCount = 0;
+    dataSize = GetChildDataSize(GetSessionMode());
+    playerCount = GetModeMaxEntry(GetSessionMode()) + 1;
+    for (aid = 0; aid < playerCount; aid++) {
+        CommitRingWrite(&gTransferState.mWork->mRelayRing[aid]);
+        if (IsAidConnected((u16) aid) != 0) {
+            gTransferState.mWork->mParentSendBuf[bufIndex][aid * dataSize] = 0xe;
         }
-        v6 = gTransferState.mWork;
-        ReadRingBuffer(&v6->mRelayRing[v4], &v6->mParentSendBuf[bufIndex][v4 * v2], v2);
-        if (gTransferState.mWork->mParentSendBuf[bufIndex][v4 * v2] == 0xe) {
-            v1++;
+        ringWork = gTransferState.mWork;
+        ReadRingBuffer(&ringWork->mRelayRing[aid], &ringWork->mParentSendBuf[bufIndex][aid * dataSize], dataSize);
+        if (gTransferState.mWork->mParentSendBuf[bufIndex][aid * dataSize] == 0xe) {
+            emptyCount++;
         }
     }
-    if (v1 == v3) {
+    if (emptyCount == playerCount) {
         return 0;
     }
     return 1;
@@ -290,7 +290,7 @@ void ReceiveParentData(s32 aid, u8 *data, s32 size) {
     s32 playerCount;
     s32 player;
     struct SessionCommWork *work;
-    struct SessionCommWork *v12;
+    struct SessionCommWork *ringWork;
 
     gTransferState.mWork->mUnansweredSendCount--;
     if (data == 0) {
@@ -323,12 +323,12 @@ void ReceiveParentData(s32 aid, u8 *data, s32 size) {
             } else if (*data == 0xe) {
                 data += dataSize;
             } else {
-                v12 = gTransferState.mWork;
-                if (v12->mAwaitingStart[player] != 0 && (*data & 1) != 0) {
+                ringWork = gTransferState.mWork;
+                if (ringWork->mAwaitingStart[player] != 0 && (*data & 1) != 0) {
                     data += dataSize;
                 } else {
                     data++;
-                    WriteRingBuffer(&v12->mRecvRing[player], data, dataSize - 1, 0x5e6);
+                    WriteRingBuffer(&ringWork->mRecvRing[player], data, dataSize - 1, 0x5e6);
                     data += dataSize - 1;
                     gTransferState.mWork->mAwaitingStart[player] = 0;
                 }
@@ -403,8 +403,8 @@ void ParentSendDoneCallback(s32 succeeded) {
 
 void SendChildData(void) {
     s32 dataSize;
-    struct SessionCommWork *v6;
-    struct SessionCommWork *v7;
+    struct SessionCommWork *sendWork;
+    struct SessionCommWork *swapWork;
     struct SessionCommWork *countWork;
 
     if (gTransferState.mWork == 0) {
@@ -419,10 +419,10 @@ void SendChildData(void) {
         if (gSendStates.mSendState == 2 || gSendStates.mSendState == 0) {
             gSendStates.mSendState++;
             ChildSendDoneCallback(1);
-            v6 = gTransferState.mWork;
-            ReceiveChildData(0, v6->mSendBuf[v6->mSendBufIndex], (u16) dataSize);
-            v7 = gTransferState.mWork;
-            v7->mSendBufIndex = 1 - v7->mSendBufIndex;
+            sendWork = gTransferState.mWork;
+            ReceiveChildData(0, sendWork->mSendBuf[sendWork->mSendBufIndex], (u16) dataSize);
+            swapWork = gTransferState.mWork;
+            swapWork->mSendBufIndex = 1 - swapWork->mSendBufIndex;
             countWork = gTransferState.mWork;
             countWork->mUnansweredSendCount++;
             return;
@@ -440,14 +440,14 @@ void SendChildData(void) {
     }
     if (GetOwnAid() != 0) {
         u8 sendState = gSendStates.mSendState;
-        v6 = gTransferState.mWork;
+        sendWork = gTransferState.mWork;
         gSendStates.mSendState = sendState + 1;
-        if (WhSendDataWrapper(v6->mSendBuf[v6->mSendBufIndex], dataSize, 0xe, ChildSendDoneCallback) == 0) {
+        if (WhSendDataWrapper(sendWork->mSendBuf[sendWork->mSendBufIndex], dataSize, 0xe, ChildSendDoneCallback) == 0) {
             gSendStates.mSendState--;
             return;
         }
-        v7 = gTransferState.mWork;
-        v7->mSendBufIndex = 1 - v7->mSendBufIndex;
+        swapWork = gTransferState.mWork;
+        swapWork->mSendBufIndex = 1 - swapWork->mSendBufIndex;
         countWork = gTransferState.mWork;
         countWork->mUnansweredSendCount++;
     } else {
@@ -456,10 +456,10 @@ void SendChildData(void) {
         }
         gSendStates.mSendState++;
         ChildSendDoneCallback(1);
-        v6 = gTransferState.mWork;
-        ReceiveChildData(0, v6->mSendBuf[v6->mSendBufIndex], (u16) dataSize);
-        v7 = gTransferState.mWork;
-        v7->mSendBufIndex = 1 - v7->mSendBufIndex;
+        sendWork = gTransferState.mWork;
+        ReceiveChildData(0, sendWork->mSendBuf[sendWork->mSendBufIndex], (u16) dataSize);
+        swapWork = gTransferState.mWork;
+        swapWork->mSendBufIndex = 1 - swapWork->mSendBufIndex;
         countWork = gTransferState.mWork;
         countWork->mUnansweredSendCount++;
     }

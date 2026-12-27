@@ -13,32 +13,32 @@ s32 WhDecideChannel(void) {
 }
 
 s32 PickRandomChannel(u16 mask) {
-    s16 v1;
-    s16 v3;
-    u16 v2;
-    u16 v6;
-    s16 v4;
+    s16 last;
+    s16 bit;
+    u16 count;
+    u16 skip;
+    s16 channel;
 
-    v1 = 0;
-    v2 = 0;
-    for (v3 = 0; v3 < 0x10; v3++) {
-        if ((mask & (1 << v3)) != 0) {
-            v1 = v3 + 1;
-            v2++;
+    last = 0;
+    count = 0;
+    for (bit = 0; bit < 0x10; bit++) {
+        if ((mask & (1 << bit)) != 0) {
+            last = bit + 1;
+            count++;
         }
     }
-    if (v2 <= 1) {
-        return v1;
+    if (count <= 1) {
+        return last;
     }
     gWirelessHelperGlobals.mWork->mChannelRandomSeed =
         gWirelessHelperGlobals.mWork->mChannelRandomSeed * 0x10dcd + 0x3039;
-    v6 = v2 * (gWirelessHelperGlobals.mWork->mChannelRandomSeed & 0xff) >> 8;
-    for (v4 = 0; v4 < 0x10; v4++) {
+    skip = count * (gWirelessHelperGlobals.mWork->mChannelRandomSeed & 0xff) >> 8;
+    for (channel = 0; channel < 0x10; channel++) {
         if ((mask & 1) != 0) {
-            if (v6 == 0) {
-                return (s16) (v4 + 1);
+            if (skip == 0) {
+                return (s16) (channel + 1);
             }
-            v6--;
+            skip--;
         }
         mask = mask >> 1;
     }

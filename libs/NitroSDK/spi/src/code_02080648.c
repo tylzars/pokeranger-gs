@@ -25,33 +25,33 @@ void PMi_AppendList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info) {
 }
 
 void PMi_DeleteList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info) {
-    s32 v1;
-    PMSleepCallbackInfo *v2;
-    PMSleepCallbackInfo *v3;
-    PMSleepCallbackInfo *v4;
+    s32 interruptState;
+    PMSleepCallbackInfo *node;
+    PMSleepCallbackInfo *previous;
+    PMSleepCallbackInfo *next;
 
     if (!listp) {
         return;
     }
-    v1 = OS_DisableInterrupts();
-    v2 = *listp;
-    v3 = v2;
-    if (v2) {
-        while (v2) {
-            if (v2 == info) {
-                v4 = v2->mNext;
-                if (v2 == v3) {
-                    *listp = v4;
+    interruptState = OS_DisableInterrupts();
+    node = *listp;
+    previous = node;
+    if (node) {
+        while (node) {
+            if (node == info) {
+                next = node->mNext;
+                if (node == previous) {
+                    *listp = next;
                 } else {
-                    v3->mNext = v4;
+                    previous->mNext = next;
                 }
                 break;
             }
-            v3 = v2;
-            v2 = v2->mNext;
+            previous = node;
+            node = node->mNext;
         }
     }
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(interruptState);
 }
 
 // Calls PMSleepCallbackInfo.mCallback with mArg for each entry of the list.

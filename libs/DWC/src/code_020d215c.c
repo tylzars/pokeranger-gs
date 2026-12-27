@@ -114,7 +114,7 @@ s32 WriteQueueItem(struct SendItem *item, struct PacketCursor *writer, struct Ri
     }
 }
 
-s32 AddQueueCommand(struct SendQueue *queue, s32 command, u8 *data, s32 size, s32 a4, s32 copyToRing) {
+s32 AddQueueCommand(struct SendQueue *queue, s32 command, u8 *data, s32 size, s32 unused, s32 copyToRing) {
     struct SendItem *item;
     s32 itemSize;
 

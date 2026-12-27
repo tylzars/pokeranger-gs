@@ -18,31 +18,31 @@ NNSG2dCharWidths *NNS_G2dFontGetCharWidthsFromIndex(NNSG2dFont *font, u32 idx) {
 }
 
 s32 NNSi_G2dFontGetStringWidth(NNSG2dFont *font, s32 hSpace, const u8 *str, const u8 **pPos) {
-    const u8 *v1 = str;
-    s32 v2;
-    SplitCharFunc *v3;
-    u16 v4;
-    u32 v5;
+    const u8 *pos = str;
+    s32 width;
+    SplitCharFunc *readChar;
+    u16 code;
+    u32 glyph;
 
-    v3 = font->mCbCharSpliter;
-    v2 = 0;
-    v4 = v3(&v1);
-    while (v4 != 0) {
-        if (v4 == 10) {
+    readChar = font->mCbCharSpliter;
+    width = 0;
+    code = readChar(&pos);
+    while (code != 0) {
+        if (code == 10) {
             break;
         }
-        v5 = NNS_G2dFontFindGlyphIndex(font, v4);
-        if (v5 == 0xffff) {
-            v5 = font->mPRes->mAlterCharIndex;
+        glyph = NNS_G2dFontFindGlyphIndex(font, code);
+        if (glyph == 0xffff) {
+            glyph = font->mPRes->mAlterCharIndex;
         }
-        v2 += hSpace + NNS_G2dFontGetCharWidthsFromIndex(font, v5)->mCharWidth;
-        v4 = v3(&v1);
+        width += hSpace + NNS_G2dFontGetCharWidthsFromIndex(font, glyph)->mCharWidth;
+        code = readChar(&pos);
     }
     if (pPos != 0) {
-        *pPos = v4 == 10 ? (u8 *) v1 : 0;
+        *pPos = code == 10 ? (u8 *) pos : 0;
     }
-    if (v2 > 0) {
-        v2 -= hSpace;
+    if (width > 0) {
+        width -= hSpace;
     }
-    return v2;
+    return width;
 }

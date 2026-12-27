@@ -5,32 +5,32 @@
 #include "code_0226c980.h"
 
 s32 GetApType(void) {
-    s32 v1;
-    u32 v2;
+    s32 apType;
+    u32 phase;
 
-    v1 = 0xff;
-    v2 = DWCi_AC_GetPhase();
-    if (v2 >= 0xa && v2 <= 0x10) {
-        v1 = gAutoConnectMemoryBlocks.mHold->mApType;
+    apType = 0xff;
+    phase = DWCi_AC_GetPhase();
+    if (phase >= 0xa && phase <= 0x10) {
+        apType = gAutoConnectMemoryBlocks.mHold->mApType;
     }
-    return v1;
+    return apType;
 }
 
-s32 CopyApPostalCode(u8 *a0) {
-    s32 v1;
-    u32 v2;
-    ACHOLD *v3;
-    s32 v4;
+s32 CopyApPostalCode(u8 *postalCode) {
+    s32 isCopied;
+    u32 phase;
+    ACHOLD *hold;
+    s32 apType;
 
-    v1 = 0;
-    v2 = DWCi_AC_GetPhase();
-    if (v2 >= 0xa && v2 <= 0x10) {
-        v3 = gAutoConnectMemoryBlocks.mHold;
-        v4 = v3->mApType;
-        if (v4 == 4 || v4 == 8) {
-            MI_CpuCopy8(v3->mPostalCode, a0, 0xa);
-            v1 = 1;
+    isCopied = 0;
+    phase = DWCi_AC_GetPhase();
+    if (phase >= 0xa && phase <= 0x10) {
+        hold = gAutoConnectMemoryBlocks.mHold;
+        apType = hold->mApType;
+        if (apType == 4 || apType == 8) {
+            MI_CpuCopy8(hold->mPostalCode, postalCode, 0xa);
+            isCopied = 1;
         }
     }
-    return v1;
+    return isCopied;
 }

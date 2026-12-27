@@ -42,6 +42,6 @@ void CPSi_big_sqr(u16 *result, const u16 *value, s32 digitCount) {
     }
 }
 
-u64 GetOneDigitTrialDivisor(u16 *a0) {
-    return (u64) a0[0] << 32;
+u64 GetOneDigitTrialDivisor(u16 *topDigit) {
+    return (u64) topDigit[0] << 32;
 }

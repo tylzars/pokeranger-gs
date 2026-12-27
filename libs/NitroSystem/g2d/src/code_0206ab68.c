@@ -4,9 +4,9 @@
 #include "code_0206c660.h"
 #include "screen_data_unpack.h"
 
-void InitFontUtf8(NNSG2dFont *a0, NNSG2dBinaryFileHeader *a1) {
-    NNSi_G2dGetUnpackedFont(a1, &a0->mPRes);
-    a0->mCbCharSpliter = (SplitCharFunc *) NNSi_G2dSplitCharUTF8;
+void InitFontUtf8(NNSG2dFont *font, NNSG2dBinaryFileHeader *file) {
+    NNSi_G2dGetUnpackedFont(file, &font->mPRes);
+    font->mCbCharSpliter = (SplitCharFunc *) NNSi_G2dSplitCharUTF8;
 }
 
 void NNS_G2dFontInitUTF16(NNSG2dFont *font, void *nftrFile) {

@@ -8,29 +8,29 @@
 
 s32 MeasureNextChannel(s32 a0);
 s32 WhSendData(void *data, u16 size, s32 port, void *sendCallback) {
-    struct WirelessHelperWork *v1;
+    struct WirelessHelperWork *work;
 
-    v1 = gWirelessHelperGlobals.mWork;
-    DC_FlushRange(v1->mSendBuffer, v1->mSendBufferSize);
+    work = gWirelessHelperGlobals.mWork;
+    DC_FlushRange(work->mSendBuffer, work->mSendBufferSize);
     return WM_SetMPDataToPortEx((WirelessMessageCallback) WhSendDataCallback, sendCallback, data, size, 0xffff, port, 2) == 2;
 }
 
 void WhSendDataCallback(struct PortSendCallbackMessage *message) {
-    s32 v1;
-    void (*v2)(s32 isSent, s32 errorCode);
-    s32 v3;
+    s32 resultCode;
+    void (*sendCallback)(s32 isSent, s32 errorCode);
+    s32 succeeded;
 
-    v1 = message->mResultCode;
-    if (v1 != 0 && v1 != 0xf) {
-        WhSetError(v1);
+    resultCode = message->mResultCode;
+    if (resultCode != 0 && resultCode != 0xf) {
+        WhSetError(resultCode);
         return;
     }
-    v2 = message->mArg;
-    if (v2 == 0) {
+    sendCallback = message->mArg;
+    if (sendCallback == 0) {
         return;
     }
-    v3 = v1 == 0;
-    v2(v3, v1);
+    succeeded = resultCode == 0;
+    sendCallback(succeeded, resultCode);
 }
 
 void WhPortCallback(struct WirelessMessage *message) {
@@ -74,17 +74,17 @@ s32 WhGetAidBits(void) {
 }
 
 s32 WhCountAids(void) {
-    u16 v1 = 0;
+    u16 count = 0;
     u16 i;
-    u16 v3 = gWirelessHelperGlobals.mWork->mAidBits;
+    u16 aidBits = gWirelessHelperGlobals.mWork->mAidBits;
 
     for (i = 0; i < 0x10; i++) {
-        if ((v3 & 1) != 0) {
-            v1++;
+        if ((aidBits & 1) != 0) {
+            count++;
         }
-        v3 >>= 1;
+        aidBits >>= 1;
     }
-    return v1;
+    return count;
 }
 
 s32 WhGetSysState(void) {
@@ -97,26 +97,26 @@ s32 WhGetError(void) {
 
 s32 TryStartChannelMeasure(void) {
     u16 b0[3];
-    s32 v2;
-    u32 v3;
+    s32 result;
+    u32 seed;
 
     OS_GetMacAddress(b0);
-    v3 = SYSTEM_WORK_PTR->mVblankCount;
-    v3 = b0[0] + v3 + b0[1] + b0[2];
-    gWirelessHelperGlobals.mWork->mChannelRandomSeed = v3;
+    seed = SYSTEM_WORK_PTR->mVblankCount;
+    seed = b0[0] + seed + b0[1] + b0[2];
+    gWirelessHelperGlobals.mWork->mChannelRandomSeed = seed;
     gWirelessHelperGlobals.mWork->mChannelRandomSeed =
         gWirelessHelperGlobals.mWork->mChannelRandomSeed * 0x10dcd + 0x3039;
     gWirelessHelperGlobals.mWork->mDecidedChannel = 0;
     gWirelessHelperGlobals.mWork->mLowestBusyRatio = 0x65;
     WhSetSysState(3);
-    v2 = MeasureNextChannel(1);
-    if (v2 == 0x18) {
+    result = MeasureNextChannel(1);
+    if (result == 0x18) {
         WhSetError(0x18);
         WhSetSysState(9);
         return 0;
     }
-    if (v2 != 2) {
-        WhSetError(v2);
+    if (result != 2) {
+        WhSetError(result);
         WhSetSysState(9);
         return 0;
     }

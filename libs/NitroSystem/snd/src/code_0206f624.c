@@ -103,16 +103,16 @@ void ReleaseStrmHandle(NNSSndStrmPlayer **handle) {
 }
 
 s32 GetStrmPlayPositionMs(NNSSndStrmPlayer **handle) {
-    NNSSndStrmPlayer *v2;
-    u64 v3;
+    NNSSndStrmPlayer *player;
+    u64 position;
 
     if (!GetStrmPlayPositionMs_inline(handle)) {
         return 0;
     }
-    v2 = *handle;
-    v3 = v2->mPlayPosition;
-    v3 *= 1000;
-    return v3 / (u64) v2->mSampleRate;
+    player = *handle;
+    position = player->mPlayPosition;
+    position *= 1000;
+    return position / (u64) player->mSampleRate;
 }
 
 void NNSi_SndArcStrmMain(void) {

@@ -60,10 +60,10 @@ u8 *MBi_ReceiveRequestDataPiece(struct ChildMessage *message, s32 child) {
 }
 
 s32 IsGetAllRequestData(s32 child) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    u32 v4;
+    s32 unusedFirst;
+    s32 unusedSecond;
+    s32 unusedThird;
+    u32 unusedFourth;
 
     {
         u16 i;

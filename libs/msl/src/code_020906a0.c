@@ -41,7 +41,7 @@ extern void (*gSignalHandlers[7])(int);
 void (*gSignalHandlers[7])(int);
 
 s32 raise(s32 signalNumber) {
-    void (*v1)(int);
+    void (*handler)(int);
 
     if (signalNumber < 1 || signalNumber > 7) {
         return -1;
@@ -56,19 +56,19 @@ s32 raise(s32 signalNumber) {
         gLockOwnerThreadIds[7] = OSi_ThreadInfo.mCurrentThread->mId;
         gLockHoldCounts[7] = 1;
     }
-    v1 = gSignalHandlers[signalNumber - 1];
-    if (v1 != (void (*)(int)) 1) {
+    handler = gSignalHandlers[signalNumber - 1];
+    if (handler != (void (*)(int)) 1) {
         gSignalHandlers[signalNumber - 1] = 0;
     }
     if (--gLockHoldCounts[7] == 0) {
         OS_UnlockMutex(&gLockMutexes[7]);
     }
-    if (v1 == (void (*)(int)) 1 || (v1 == 0 && signalNumber == 1)) {
+    if (handler == (void (*)(int)) 1 || (handler == 0 && signalNumber == 1)) {
         return 0;
     }
-    if (v1 == 0) {
+    if (handler == 0) {
         exit(0);
     }
-    v1(signalNumber);
+    handler(signalNumber);
     return 0;
 }

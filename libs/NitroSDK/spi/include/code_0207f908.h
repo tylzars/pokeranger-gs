@@ -71,7 +71,7 @@ void PMi_CommonCallback(int tag, u32 data, BOOL err);
 extern "C" {
 #endif
 
-s32 SendPmPxiWordsAndWait(s32 *a0, s32 a1);
+s32 SendPmPxiWordsAndWait(s32 *words, s32 count);
 
 #ifdef __cplusplus
 }
@@ -93,8 +93,8 @@ extern "C" {
 
 extern s32 (*gPowerLockWaitFunc[])(...);
 
-int SendPmCommandAsync(u32 a0, u32 a1, u16 *a2, void (*a3)(u32, u32 *), u32 *a4);
-int SendPmCommand(u32 a0, u32 a1, u16 *a2);
+int SendPmCommandAsync(u32 command, u32 data, u16 *resultPtr, void (*callback)(u32, u32 *), u32 *callbackArg);
+int SendPmCommand(u32 command, u32 data, u16 *resultPtr);
 
 #ifdef __cplusplus
 }

@@ -8,7 +8,7 @@ extern "C" {
 #endif
 
 void NNS_SndPlayerSetChannelPriority(NNSSndSeqPlayer **handle, s32 priority);
-void NNS_SndPlayerSetTrackVolume(NNSSndSeqPlayer **a0, s32 a1, s32 a2);
+void NNS_SndPlayerSetTrackVolume(NNSSndSeqPlayer **handle, s32 tracks, s32 volume);
 
 #ifdef __cplusplus
 }

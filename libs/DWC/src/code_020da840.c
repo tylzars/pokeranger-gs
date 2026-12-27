@@ -92,9 +92,9 @@ s32 _Z19DisableLinkCallbackP15WirelessMessage();
 s32 _Z26MeasureLinkChannelCallbackP15WirelessMessage();
 s32 _Z11GetDataPortv();
 
-s32 _Z18RequestLinkSetDataPvit(void *a0, s32 a1, u16 a2) {
-    if (WM_SetMPDataToPortEx((WirelessMessageCallback) _Z19LinkSetDataCallbackP15WirelessMessage, 0, a0, a1, a2,
-                             _Z11GetDataPortv(), 2) == 2) {
+s32 _Z18RequestLinkSetDataPvit(void *sendData, s32 sendSize, u16 destBitmap) {
+    if (WM_SetMPDataToPortEx((WirelessMessageCallback) _Z19LinkSetDataCallbackP15WirelessMessage, 0, sendData, sendSize,
+                             destBitmap, _Z11GetDataPortv(), 2) == 2) {
         return 1;
     }
     _Z12NopLinkErrori();
@@ -118,9 +118,9 @@ s32 _Z18RequestLinkDisablev(void) {
     return 0;
 }
 
-s32 _Z25RequestLinkMeasureChanneli(s32 a0) {
-    if (WM_MeasureChannel((WirelessMessageCallback) _Z26MeasureLinkChannelCallbackP15WirelessMessage, 3, 0x11, (u16) a0,
-                          0x1e) == 2) {
+s32 _Z25RequestLinkMeasureChanneli(s32 channel) {
+    if (WM_MeasureChannel((WirelessMessageCallback) _Z26MeasureLinkChannelCallbackP15WirelessMessage, 3, 0x11,
+                          (u16) channel, 0x1e) == 2) {
         return 1;
     }
     _Z12NopLinkErrori();
@@ -128,15 +128,16 @@ s32 _Z25RequestLinkMeasureChanneli(s32 a0) {
 }
 
 s32 RequestLinkSetParentParameter(void) {
-    ParentParameter *v1;
-    struct UserGameInfo *v2;
+    ParentParameter *parameter;
+    struct UserGameInfo *gameInfo;
 
-    v1 = _Z22GetLinkParentParameterv();
-    v2 = (struct UserGameInfo *) GetBeaconTags();
-    v1->mChannel = GetChildTable()->mBestChannel;
-    v1->mUserGameInfo = v2;
-    v1->mUserGameInfoLength = GetBeaconGameInfoSize();
-    if (WM_SetParentParameter((WirelessMessageCallback) _Z27LinkParentParameterCallbackP15WirelessMessage, v1) == 2) {
+    parameter = _Z22GetLinkParentParameterv();
+    gameInfo = (struct UserGameInfo *) GetBeaconTags();
+    parameter->mChannel = GetChildTable()->mBestChannel;
+    parameter->mUserGameInfo = gameInfo;
+    parameter->mUserGameInfoLength = GetBeaconGameInfoSize();
+    if (WM_SetParentParameter((WirelessMessageCallback) _Z27LinkParentParameterCallbackP15WirelessMessage, parameter) ==
+        2) {
         return 1;
     }
     _Z12NopLinkErrori();
@@ -178,11 +179,11 @@ s32 RequestLinkEndScan(void) {
 s32 _Z19ConnectLinkCallbackP15WirelessMessage();
 
 s32 RequestLinkConnect(void) {
-    s32 v1;
+    s32 ssid;
 
-    v1 = GetConnectSsid();
+    ssid = GetConnectSsid();
     if (WM_StartConnectEx((WirelessMessageCallback) _Z19ConnectLinkCallbackP15WirelessMessage,
-                          (u16 *) GetBeaconBuffer(), (void *) v1, (BOOL) 1, 0) == 2) {
+                          (u16 *) GetBeaconBuffer(), (void *) ssid, (BOOL) 1, 0) == 2) {
         return 1;
     }
     _Z12NopLinkErrori();
@@ -204,21 +205,21 @@ s32 _Z16LinkPortCallbackP15WirelessMessage();
 s32 _Z19StartLinkMPCallbackP15WirelessMessage();
 
 s32 RequestLinkStartMP(void) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+    s32 mpFreq;
+    s32 recvBuffer;
+    s32 recvSize;
+    s32 sendBuffer;
 
     if (WM_SetPortCallback(4, (WirelessMessageCallback) _Z16LinkPortCallbackP15WirelessMessage, 0) != 0) {
         _Z12NopLinkErrori();
         return 0;
     }
-    v1 = _Z22GetLinkParentParameterv()->mCsFlag == 0;
-    v2 = GetRecvBuffer();
-    v3 = GetRecvBufferSize();
-    v4 = GetSendBuffer();
-    if (WM_StartMP((WirelessMessageCallback) _Z19StartLinkMPCallbackP15WirelessMessage, v2, (u16) v3, v4,
-                   GetSendBufferSize(), v1) == 2) {
+    mpFreq = _Z22GetLinkParentParameterv()->mCsFlag == 0;
+    recvBuffer = GetRecvBuffer();
+    recvSize = GetRecvBufferSize();
+    sendBuffer = GetSendBuffer();
+    if (WM_StartMP((WirelessMessageCallback) _Z19StartLinkMPCallbackP15WirelessMessage, recvBuffer, (u16) recvSize,
+                   sendBuffer, GetSendBufferSize(), mpFreq) == 2) {
         return 1;
     }
     _Z12NopLinkErrori();

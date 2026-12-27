@@ -144,39 +144,39 @@ void PMi_CommonCallback(int tag, u32 data, BOOL err) {
     PMi_CallCallbackAndUnlock(arg);
 }
 
-s32 SendPmPxiWordsAndWait(s32 *a0, s32 a1) {
-    s32 v3;
-    s32 v2;
-    s32 v4;
+s32 SendPmPxiWordsAndWait(s32 *words, s32 count) {
+    s32 i;
+    s32 interruptState;
+    s32 result;
     s32 b0;
 
     while (TRUE) {
-        v2 = OS_DisableInterrupts();
+        interruptState = OS_DisableInterrupts();
         if (PMi_Lock() == 0) {
-            OS_RestoreInterrupts(v2);
+            OS_RestoreInterrupts(interruptState);
             continue;
         }
         b0 = -0x10000;
         gPowerCommand.cb = (void (*)(u32, void *)) PMi_DummyCallback;
-        v3 = 0;
+        i = 0;
         gPowerCommand.cbArg = (&b0);
-        if (a1 > 0) {
+        if (count > 0) {
             do {
-                PMi_SendPxiData(a0[v3]);
-                v3++;
-            } while (v3 < a1);
+                PMi_SendPxiData(words[i]);
+                i++;
+            } while (i < count);
         }
-        OS_RestoreInterrupts(v2);
+        OS_RestoreInterrupts(interruptState);
         while (b0 == -0x10000) {
             OS_SpinWait(0xa3a47);
         }
-        v4 = b0;
-        if (v4 == 0) {
+        result = b0;
+        if (result == 0) {
             break;
         }
         OS_SpinWait(0xa3a47);
     }
-    return v4;
+    return result;
 }
 
 // Locks the command, sends the handshake word and waits for its reply, switches the screens off with the LED set to 2,
@@ -193,30 +193,30 @@ int PMi_SendSleepStart(u32 trigger, u32 keyIntrData) {
     return 0;
 }
 
-int SendPmCommandAsync(u32 a0, u32 a1, u16 *a2, void (*a3)(u32, u32 *), u32 *a4) {
-    s32 v1;
+int SendPmCommandAsync(u32 command, u32 data, u16 *resultPtr, void (*callback)(u32, u32 *), u32 *callbackArg) {
+    s32 interruptState;
 
-    v1 = OS_DisableInterrupts();
+    interruptState = OS_DisableInterrupts();
     if (PMi_Lock() == 0) {
-        OS_RestoreInterrupts(v1);
+        OS_RestoreInterrupts(interruptState);
         return 1;
     }
-    gPowerCommand.cb = (void (*)(u32, void *)) a3;
-    gPowerCommand.cbArg = a4;
-    gPowerCommand.resultPtr = a2;
-    PMi_SendPxiData((a0 & 0xff) | 0x6100 | 0x2000000);
-    PMi_SendPxiData(0x1010000 | (u16) a1);
-    OS_RestoreInterrupts(v1);
+    gPowerCommand.cb = (void (*)(u32, void *)) callback;
+    gPowerCommand.cbArg = callbackArg;
+    gPowerCommand.resultPtr = resultPtr;
+    PMi_SendPxiData((command & 0xff) | 0x6100 | 0x2000000);
+    PMi_SendPxiData(0x1010000 | (u16) data);
+    OS_RestoreInterrupts(interruptState);
     return 0;
 }
 
-int SendPmCommand(u32 a0, u32 a1, u16 *a2) {
-    s32 v1;
+int SendPmCommand(u32 command, u32 data, u16 *resultPtr) {
+    s32 status;
     s32 b4;
 
-    v1 = SendPmCommandAsync(a0, a1, a2, (void (*)(u32, u32 *))((s32(*)(...)) PMi_DummyCallback), &b4);
-    if (v1 != 0) {
-        return v1;
+    status = SendPmCommandAsync(command, data, resultPtr, (void (*)(u32, u32 *))((s32(*)(...)) PMi_DummyCallback), &b4);
+    if (status != 0) {
+        return status;
     }
     gPowerLockWaitFunc[0]();
     return b4;
@@ -302,12 +302,12 @@ int PM_SetBackLight(u32 target, u32 backlightSwitch) {
 }
 
 s32 PM_ForceToPowerOffAsync(s32 (*callback)(...), s32 *arg) {
-    s32 (*v1)(...);
+    s32 (*savedWaitFunc)(...);
 
-    v1 = gPowerLockWaitFunc[0];
+    savedWaitFunc = gPowerLockWaitFunc[0];
     gPowerLockWaitFunc[0] = (s32(*)(...)) WaitPowerLockWithIrqOffOrIrqMode;
     PrepareLcdForPowerOff();
-    gPowerLockWaitFunc[0] = v1;
+    gPowerLockWaitFunc[0] = savedWaitFunc;
     return SendPmCommandAsync(0xe, 0, 0, (void (*)(u32, u32 *)) callback, arg);
 }
 
@@ -549,17 +549,17 @@ u32 PMi_SendLEDPatternCommand(u32 pattern) {
 }
 
 u32 PM_GetLEDPattern(u32 *patternBuf) {
-    s32 v1;
+    s32 result;
     u16 b0;
-    s32 *v2;
-    v2 = patternBuf;
+    s32 *patternOut;
+    patternOut = patternBuf;
 
-    v1 = SendPmCommand(0xf, 6, &b0);
-    if (v1 != 0) {
-        return v1;
+    result = SendPmCommand(0xf, 6, &b0);
+    if (result != 0) {
+        return result;
     }
-    if (v2) {
-        *v2 = b0;
+    if (patternOut) {
+        *patternOut = b0;
     }
-    return v1;
+    return result;
 }

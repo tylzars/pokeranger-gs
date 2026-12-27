@@ -7,18 +7,18 @@ int strncmp(const char *left, const char *right, u32 count);
 
 s32 FindApTypeBySsid(WMBssDesc *bssdesc, ACWORK *work) {
     s32 listIndex;
-    s32 v3;
+    s32 typeOrCount;
     u16 ssidLength;
 
     if (bssdesc->mSsidLength == 0x20) {
-        v3 = DWCi_AC_CheckNintendoSSID(bssdesc);
-        if (v3 > 0) {
-            return v3;
+        typeOrCount = DWCi_AC_CheckNintendoSSID(bssdesc);
+        if (typeOrCount > 0) {
+            return typeOrCount;
         }
     }
-    v3 = work->mFindListNum;
+    typeOrCount = work->mFindListNum;
     listIndex = 0;
-    if (v3 > 0) {
+    if (typeOrCount > 0) {
         ssidLength = bssdesc->mSsidLength;
         do {
             if (ssidLength == work->mBssDesc[listIndex].mSsidLength) {
@@ -27,7 +27,7 @@ s32 FindApTypeBySsid(WMBssDesc *bssdesc, ACWORK *work) {
                 }
             }
             listIndex++;
-        } while (listIndex < v3);
+        } while (listIndex < typeOrCount);
     }
     return -1;
 }

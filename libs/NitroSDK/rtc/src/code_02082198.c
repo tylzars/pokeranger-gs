@@ -2,197 +2,199 @@
 #include "code_02081290.h"
 #include "code_02081844.h"
 
-s32 RecognizeStrokePattern(struct PrototypeEntry **a0, s32 *a1, s32 a2, void *a3, struct PatternData *a4,
-                           struct PrototypePatternSet *a5, s32 a6, s32 unused) {
-    struct PrototypeEntry *v8;
-    s32 v10;
-    s32 v16;
-    s32 v17;
-    s16 *v22;
-    s16 v18;
-    s32 v1;
-    s32 v11;
-    struct PrototypePattern *v7;
-    s32 v28;
-    s32 v9;
-    s16 *v23;
-    s32 v2;
+s32 RecognizeStrokePattern(struct PrototypeEntry **entries, s32 *scores, s32 resultCount, void *workBuffer,
+                           struct PatternData *input, struct PrototypePatternSet *patternSet, s32 kindMask,
+                           s32 unused) {
+    struct PrototypeEntry *entry;
+    s32 inputStart;
+    s32 patternSegment;
+    s32 inputSegment;
+    s16 *patternRatios;
+    s16 patternRatio;
+    s32 comparedCount;
+    s32 patternSize;
+    struct PrototypePattern *pattern;
+    s32 patternIndex;
+    s32 patternStart;
+    s16 *inputRatios;
+    s32 score;
     s32 j;
-    s32 v6;
+    s32 distance;
     s32 i;
-    s16 v19;
-    s32 v5;
-    s32 v25;
-    s32 v24;
-    struct PrototypeEntry *v26;
-    s32 v12;
-    u16 *v20;
-    u16 *v21;
-    s32 v13;
-    s32 v15;
+    s16 inputRatio;
+    s32 limit;
+    s32 swapScore;
+    s32 angleDiff;
+    struct PrototypeEntry *swapEntry;
+    s32 inputSize;
+    u16 *patternAngles;
+    u16 *inputAngles;
+    s32 angleSum;
+    s32 strokeLimit;
     s32 k;
-    s16 v14;
-    s32 v27;
+    s16 strokeRatio;
+    s32 stepCount;
 
-    for (i = 0; i < a2; i++) {
-        a0[i] = NULL;
-        a1[i] = 0x8000000;
+    for (i = 0; i < resultCount; i++) {
+        entries[i] = NULL;
+        scores[i] = 0x8000000;
     }
-    v1 = 0;
-    v2 = 0x1000;
-    v2 *= 0x8000;
-    v7 = a5->mPatterns;
-    for (v28 = 0; v28 < a5->mPatternCount; v28++) {
-        v8 = v7->mEntry;
-        if (v8->mEnabled != 0 && (v8->mKind & a6)) {
-            if (a4->mStrokeCount == v7->mData.mStrokeCount) {
-                v5 = v2;
-                v6 = 0;
-                if (v8->mCorrection != 0) {
-                    if (v8->mCorrection < v6 - 0x1000) {
-                        v5 = v2 >> 1;
-                    } else if (v8->mCorrection < 0) {
-                        v5 = MUL_FIXED12_ROUNDED(v2, v8->mCorrection / 2 + 0x1000);
-                    } else if (v8->mCorrection >= 0x800) {
-                        v5 = 0x8000000;
+    comparedCount = 0;
+    score = 0x1000;
+    score *= 0x8000;
+    pattern = patternSet->mPatterns;
+    for (patternIndex = 0; patternIndex < patternSet->mPatternCount; patternIndex++) {
+        entry = pattern->mEntry;
+        if (entry->mEnabled != 0 && (entry->mKind & kindMask)) {
+            if (input->mStrokeCount == pattern->mData.mStrokeCount) {
+                limit = score;
+                distance = 0;
+                if (entry->mCorrection != 0) {
+                    if (entry->mCorrection < distance - 0x1000) {
+                        limit = score >> 1;
+                    } else if (entry->mCorrection < 0) {
+                        limit = MUL_FIXED12_ROUNDED(score, entry->mCorrection / 2 + 0x1000);
+                    } else if (entry->mCorrection >= 0x800) {
+                        limit = 0x8000000;
                     } else {
-                        v5 = MUL_FIXED12_ROUNDED(v2, v8->mCorrection * 2 + 0x1000);
+                        limit = MUL_FIXED12_ROUNDED(score, entry->mCorrection * 2 + 0x1000);
                     }
                 }
-                for (j = 0; j < a4->mStrokeCount; j++) {
-                    v9 = v7->mData.mStrokes[j];
-                    v10 = a4->mStrokes[j];
-                    v11 = v7->mData.mStrokeSizes[j];
-                    v12 = a4->mStrokeSizes[j];
-                    v13 = 0;
-                    v20 = &v7->mData.mLineSegmentAngles[v9];
-                    v21 = &a4->mLineSegmentAngles[v10];
-                    v22 = &v7->mData.mLineSegmentRatios[v9];
-                    v23 = &a4->mLineSegmentRatios[v10];
-                    v14 = v7->mData.mStrokeRatios[j];
-                    if (v14 == 0x1000) {
-                        v15 = v5;
-                    } else if (v14 >= 0x800) {
-                        v15 = v5 * 2;
-                    } else if (v14 >= 0x555) {
-                        v15 = v5 * 3;
+                for (j = 0; j < input->mStrokeCount; j++) {
+                    patternStart = pattern->mData.mStrokes[j];
+                    inputStart = input->mStrokes[j];
+                    patternSize = pattern->mData.mStrokeSizes[j];
+                    inputSize = input->mStrokeSizes[j];
+                    angleSum = 0;
+                    patternAngles = &pattern->mData.mLineSegmentAngles[patternStart];
+                    inputAngles = &input->mLineSegmentAngles[inputStart];
+                    patternRatios = &pattern->mData.mLineSegmentRatios[patternStart];
+                    inputRatios = &input->mLineSegmentRatios[inputStart];
+                    strokeRatio = pattern->mData.mStrokeRatios[j];
+                    if (strokeRatio == 0x1000) {
+                        strokeLimit = limit;
+                    } else if (strokeRatio >= 0x800) {
+                        strokeLimit = limit * 2;
+                    } else if (strokeRatio >= 0x555) {
+                        strokeLimit = limit * 3;
                     } else {
-                        v15 = 0x8000000;
+                        strokeLimit = 0x8000000;
                     }
-                    v27 = v11 + v12 - 3;
-                    v17 = 1;
-                    v16 = 1;
-                    v18 = v22[1];
-                    v19 = v23[1];
-                    for (k = 0; k < v27; k++) {
-                        v24 = (s16) (v20[v16] - v21[v17]);
+                    stepCount = patternSize + inputSize - 3;
+                    inputSegment = 1;
+                    patternSegment = 1;
+                    patternRatio = patternRatios[1];
+                    inputRatio = inputRatios[1];
+                    for (k = 0; k < stepCount; k++) {
+                        angleDiff = (s16) (patternAngles[patternSegment] - inputAngles[inputSegment]);
 
-                        if (v24 < 0) {
-                            v24 = -v24;
+                        if (angleDiff < 0) {
+                            angleDiff = -angleDiff;
                         }
-                        if (v18 <= v19) {
-                            v13 += v18 * v24;
-                            v16++;
-                            v19 -= v18;
-                            v18 = v22[v16];
+                        if (patternRatio <= inputRatio) {
+                            angleSum += patternRatio * angleDiff;
+                            patternSegment++;
+                            inputRatio -= patternRatio;
+                            patternRatio = patternRatios[patternSegment];
                         } else {
-                            v13 += v19 * v24;
-                            v17++;
-                            v18 -= v19;
-                            v19 = v23[v17];
+                            angleSum += inputRatio * angleDiff;
+                            inputSegment++;
+                            patternRatio -= inputRatio;
+                            inputRatio = inputRatios[inputSegment];
                         }
-                        if (v13 > v15) {
-                            v6 = 0x8000000;
+                        if (angleSum > strokeLimit) {
+                            distance = 0x8000000;
                             goto _02082198_1;
                         }
                     }
-                    v6 += MUL_FIXED12_ROUNDED(v13, v14);
+                    distance += MUL_FIXED12_ROUNDED(angleSum, strokeRatio);
                 }
-                if (v8->mCorrection != 0) {
-                    v6 = MUL_FIXED12_ROUNDED(v6, 0x1000 - v8->mCorrection);
+                if (entry->mCorrection != 0) {
+                    distance = MUL_FIXED12_ROUNDED(distance, 0x1000 - entry->mCorrection);
                 }
             _02082198_1:
-                v1++;
-                if (a1[a2 - 1] > v6) {
-                    a1[a2 - 1] = v6;
-                    a0[a2 - 1] = v7->mEntry;
-                    for (j = a2 - 2; j >= 0; j--) {
-                        if (a1[j] > a1[j + 1]) {
-                            v25 = a1[j];
-                            a1[j] = a1[j + 1];
-                            a1[j + 1] = v25;
-                            v26 = a0[j];
-                            a0[j] = a0[j + 1];
-                            a0[j + 1] = v26;
+                comparedCount++;
+                if (scores[resultCount - 1] > distance) {
+                    scores[resultCount - 1] = distance;
+                    entries[resultCount - 1] = pattern->mEntry;
+                    for (j = resultCount - 2; j >= 0; j--) {
+                        if (scores[j] > scores[j + 1]) {
+                            swapScore = scores[j];
+                            scores[j] = scores[j + 1];
+                            scores[j + 1] = swapScore;
+                            swapEntry = entries[j];
+                            entries[j] = entries[j + 1];
+                            entries[j + 1] = swapEntry;
                         }
                     }
-                    v2 = a1[a2 - 1];
+                    score = scores[resultCount - 1];
                 }
             }
         }
-        v7++;
+        pattern++;
     }
-    for (i = 0; i < a2; i++) {
-        if (!a0[i]) {
+    for (i = 0; i < resultCount; i++) {
+        if (!entries[i]) {
             break;
         }
-        v2 = 0x1000 - a1[i] / 0x8000;
-        if (v2 < 0) {
-            v2 = 0;
+        score = 0x1000 - scores[i] / 0x8000;
+        if (score < 0) {
+            score = 0;
         }
-        if (v2 >= 0x1000) {
-            v2 = 0x1000;
+        if (score >= 0x1000) {
+            score = 0x1000;
         }
-        a1[i] = v2;
+        scores[i] = score;
     }
-    return v1;
+    return comparedCount;
 }
 
-s32 TerminateResampledStrokes(u16 *a0, s32 *a1, s32 a2, struct StrokePoint **a3) {
-    s32 v1;
-    struct StrokePoint *v2;
+s32 TerminateResampledStrokes(u16 *indices, s32 *countPtr, s32 maxPointCount, struct StrokePoint **points) {
+    s32 count;
+    struct StrokePoint *pointArray;
 
-    v1 = *a1;
-    v2 = *a3;
-    if (v1 < 2) {
-        *a1 = 0;
+    count = *countPtr;
+    pointArray = *points;
+    if (count < 2) {
+        *countPtr = 0;
         return 0;
     }
-    if (v2[a0[v1 - 1]].mX != -1) {
-        if (v2[a0[v1 - 2]].mX != -1) {
-            if (v1 < a2) {
-                a0[v1] = 0xffff;
-                v1++;
-            } else if (v1 >= 3 && v2[a0[v1 - 3]].mX != -1) {
-                a0[v1 - 1] = 0xffff;
+    if (pointArray[indices[count - 1]].mX != -1) {
+        if (pointArray[indices[count - 2]].mX != -1) {
+            if (count < maxPointCount) {
+                indices[count] = 0xffff;
+                count++;
+            } else if (count >= 3 && pointArray[indices[count - 3]].mX != -1) {
+                indices[count - 1] = 0xffff;
             } else {
-                v1 -= 2;
+                count -= 2;
             }
         } else {
-            v1--;
+            count--;
         }
     }
-    *a1 = v1;
+    *countPtr = count;
     return 1;
 }
 
-s32 ResampleStrokesNone(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5, struct StrokePoint *a6) {
-    s32 v1;
+s32 ResampleStrokesNone(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 maxStrokeCount,
+                        struct StrokePointList *strokes, s32 threshold, struct StrokePoint *destPoints) {
+    s32 sourceCount;
     u16 i;
 
-    v1 = a4->mCount > a2 ? a2 : a4->mCount;
-    if (v1 < 2) {
-        *a1 = 0;
+    sourceCount = strokes->mCount > maxPointCount ? maxPointCount : strokes->mCount;
+    if (sourceCount < 2) {
+        *countPtr = 0;
     } else {
-        for (i = 0; i < v1; i++) {
-            a0[i] = i;
+        for (i = 0; i < sourceCount; i++) {
+            indices[i] = i;
         }
-        *a1 = i;
-        if (a4->mPoints[v1 - 1].mX != -1) {
-            TerminateResampledStrokes(a0, a1, a2, &a4->mPoints);
+        *countPtr = i;
+        if (strokes->mPoints[sourceCount - 1].mX != -1) {
+            TerminateResampledStrokes(indices, countPtr, maxPointCount, &strokes->mPoints);
         }
     }
-    return *a1 > 0;
+    return *countPtr > 0;
 }
 
 static inline BOOL ResampleStrokesByDistance_inline(const struct StrokePoint *a0) {
@@ -206,8 +208,8 @@ static inline s32 ResampleStrokesByDistance_inline2(s32 v) {
     return v;
 }
 
-s32 ResampleStrokesByDistance(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5,
-                              struct StrokePoint *a6) {
+s32 ResampleStrokesByDistance(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 maxStrokeCount,
+                              struct StrokePointList *strokes, s32 threshold, struct StrokePoint *destPoints) {
     s32 n;
     s32 penUps;
     s32 i;
@@ -219,14 +221,14 @@ s32 ResampleStrokesByDistance(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePoi
 
     n = 0;
     penUps = 0;
-    point = a4->mPoints;
-    count = a4->mCount;
+    point = strokes->mPoints;
+    count = strokes->mCount;
     i = 0;
     isNew = 1;
-    while (i < count && n < a2) {
+    while (i < count && n < maxPointCount) {
         if (!ResampleStrokesByDistance_inline(point)) {
             if (isNew) {
-                a0[n] = i;
+                indices[n] = i;
                 n++;
                 length = 0;
                 isNew = 0;
@@ -235,26 +237,26 @@ s32 ResampleStrokesByDistance(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePoi
                 s32 dx = ResampleStrokesByDistance_inline2(point->mX - prev.mX);
 
                 length += dx + dy;
-                if (length >= a5) {
-                    a0[n] = i;
+                if (length >= threshold) {
+                    indices[n] = i;
                     n++;
                     length = 0;
                 }
             }
             prev = *point;
         } else if (!isNew) {
-            if (i - 1 != a0[n - 1]) {
-                a0[n] = i - 1;
+            if (i - 1 != indices[n - 1]) {
+                indices[n] = i - 1;
                 n++;
-                if (n >= a2) {
+                if (n >= maxPointCount) {
                     break;
                 }
             }
-            a0[n] = i;
+            indices[n] = i;
             n++;
             isNew = 1;
             penUps++;
-            if (penUps >= a3) {
+            if (penUps >= maxStrokeCount) {
                 i++;
                 break;
             }
@@ -262,23 +264,23 @@ s32 ResampleStrokesByDistance(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePoi
         i++;
         point++;
     }
-    *a1 = n;
+    *countPtr = n;
     if (!isNew) {
-        if (n > 0 && i - 1 != a0[n - 1] && n < a2) {
-            a0[*a1] = i - 1;
-            (*a1)++;
+        if (n > 0 && i - 1 != indices[n - 1] && n < maxPointCount) {
+            indices[*countPtr] = i - 1;
+            (*countPtr)++;
         }
-        TerminateResampledStrokes(a0, a1, a2, &a4->mPoints);
+        TerminateResampledStrokes(indices, countPtr, maxPointCount, &strokes->mPoints);
     }
-    return *a1 > 0;
+    return *countPtr > 0;
 }
 
 static inline s32 ResampleStrokesByAngle_inline(struct StrokePoint *a0, s32 a1, s32 a2) {
     return (a0->mX - a1 >= 0 ? a0->mX - a1 : -(a0->mX - a1)) + (a0->mY - a2 >= 0 ? a0->mY - a2 : -(a0->mY - a2));
 }
 
-s32 ResampleStrokesByAngle(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5,
-                           struct StrokePoint *a6) {
+s32 ResampleStrokesByAngle(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 maxStrokeCount,
+                           struct StrokePointList *strokes, s32 threshold, struct StrokePoint *destPoints) {
     s32 n;
     s32 i;
     s32 count;
@@ -290,15 +292,15 @@ s32 ResampleStrokesByAngle(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointL
     struct StrokePoint prev;
 
     n = 0;
-    count = a4->mCount;
-    point = a4->mPoints;
+    count = strokes->mCount;
+    point = strokes->mPoints;
     penUps = 0;
     i = 0;
     isNew = 1;
-    while (i < count && n < a2) {
+    while (i < count && n < maxPointCount) {
         if (!ResampleStrokesByDistance_inline(point)) {
             if (isNew) {
-                a0[n] = i;
+                indices[n] = i;
                 n++;
                 prev = *point;
                 isNew = 0;
@@ -315,9 +317,9 @@ s32 ResampleStrokesByAngle(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointL
                         if (i + 1 < count && !ResampleStrokesByDistance_inline(&point[1])) {
                             s16 turn =
                                 angle - FX_Atan2Idx(point[1].mY - point->mY << 0xc, point[1].mX - point->mX << 0xc);
-                            if (ResampleStrokesByDistance_inline2(turn) >= a5) {
+                            if (ResampleStrokesByDistance_inline2(turn) >= threshold) {
                                 angle = FX_Atan2Idx(point->mY - y0 << 0xc, point->mX - x0 << 0xc);
-                                a0[n] = i;
+                                indices[n] = i;
                                 n++;
                             }
                         }
@@ -325,9 +327,9 @@ s32 ResampleStrokesByAngle(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointL
                     } else {
                         s32 next = FX_Atan2Idx(point->mY - y0 << 0xc, point->mX - x0 << 0xc);
                         s16 turn = angle - next;
-                        if (ResampleStrokesByDistance_inline2(turn) >= a5) {
+                        if (ResampleStrokesByDistance_inline2(turn) >= threshold) {
                             angle = next;
-                            a0[n] = i;
+                            indices[n] = i;
                             n++;
                         }
                     }
@@ -335,18 +337,18 @@ s32 ResampleStrokesByAngle(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointL
                 }
             }
         } else if (!isNew) {
-            if (i - 1 != a0[n - 1]) {
-                a0[n] = i - 1;
+            if (i - 1 != indices[n - 1]) {
+                indices[n] = i - 1;
                 n++;
-                if (n >= a2) {
+                if (n >= maxPointCount) {
                     break;
                 }
             }
-            a0[n] = i;
+            indices[n] = i;
             n++;
             isNew = 1;
             penUps++;
-            if (penUps >= a3) {
+            if (penUps >= maxStrokeCount) {
                 i++;
                 break;
             }
@@ -354,13 +356,13 @@ s32 ResampleStrokesByAngle(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointL
         i++;
         point++;
     }
-    *a1 = n;
+    *countPtr = n;
     if (!isNew) {
-        if (n > 0 && i - 1 != a0[n - 1] && n < a2) {
-            a0[*a1] = i - 1;
-            (*a1)++;
+        if (n > 0 && i - 1 != indices[n - 1] && n < maxPointCount) {
+            indices[*countPtr] = i - 1;
+            (*countPtr)++;
         }
-        TerminateResampledStrokes(a0, a1, a2, &a4->mPoints);
+        TerminateResampledStrokes(indices, countPtr, maxPointCount, &strokes->mPoints);
     }
-    return *a1 > 0;
+    return *countPtr > 0;
 }

@@ -4,13 +4,13 @@
 #include "code_0227467c.h"
 
 s32 DWC_BACKUPlCheckIp(u8 *ipAddress, const u8 *mask) {
-    s32 sp4;
-    s32 sp0;
+    s32 addressWord;
+    s32 maskWord;
 
     if (DWC_BACKUPlCheckAddress(ipAddress) == 0) {
         return 0;
     }
-    MI_CpuCopy8(ipAddress, &sp4, 4);
-    MI_CpuCopy8(mask, &sp0, 4);
-    return (sp4 & ~sp0) != 0;
+    MI_CpuCopy8(ipAddress, &addressWord, 4);
+    MI_CpuCopy8(mask, &maskWord, 4);
+    return (addressWord & ~maskWord) != 0;
 }

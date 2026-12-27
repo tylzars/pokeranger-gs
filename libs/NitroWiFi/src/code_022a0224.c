@@ -23,65 +23,65 @@
 #include "code_022a6ef0.h"
 
 s32 SOC_Poll(struct SOCPollFD *entries, u32 entryCount, s64 ticksLeft) {
-    struct SOCPollFD *v1;
-    u32 v2;
-    s32 v3;
-    BOOL v4;
-    s32 v5;
-    s32 v6;
+    struct SOCPollFD *entry;
+    u32 index;
+    s32 readyCount;
+    BOOL hasTimeout;
+    s32 wantedEvents;
+    s32 returnedEvents;
 
-    v4 = ticksLeft != -1;
+    hasTimeout = ticksLeft != -1;
     for (;;) {
-        v3 = 0;
-        v1 = entries;
-        for (v2 = 0; v2 < entryCount; v1++, v2++) {
-            v5 = v1->mEvents | 0xe0;
-            v6 = v5 & SOCL_GetStatus(v1->mSocket);
-            v1->mReturnedEvents = v6;
-            if (v6 != 0) {
-                v3++;
+        readyCount = 0;
+        entry = entries;
+        for (index = 0; index < entryCount; entry++, index++) {
+            wantedEvents = entry->mEvents | 0xe0;
+            returnedEvents = wantedEvents & SOCL_GetStatus(entry->mSocket);
+            entry->mReturnedEvents = returnedEvents;
+            if (returnedEvents != 0) {
+                readyCount++;
             }
         }
-        if (v3 > 0) {
+        if (readyCount > 0) {
             break;
         }
-        if (v4 && ticksLeft <= 0) {
+        if (hasTimeout && ticksLeft <= 0) {
             break;
         }
         OS_Sleep(1);
         ticksLeft -= 0x20b;
     }
-    return v3;
+    return readyCount;
 }
 
 s32 SetSocketSsl(s32 socketHandle, struct HttpsState *httpsState) {
-    s32 v1;
-    s32 v2;
-    enum func_022a02d8_inline_enum v3;
-    SOCLSocket *v4 = (SOCLSocket *) socketHandle;
+    s32 flagMode;
+    s32 isTcp;
+    enum func_022a02d8_inline_enum isCreated;
+    SOCLSocket *sockObj = (SOCLSocket *) socketHandle;
 
-    if (SOCL_SocketIsInvalid(v4) != 0) {
+    if (SOCL_SocketIsInvalid(sockObj) != 0) {
         return -0x1c;
     }
-    v1 = v4->mFlagMode;
-    v2 = 1;
-    if (v1 != 0 && v1 != 4) {
-        v2 = 0;
+    flagMode = sockObj->mFlagMode;
+    isTcp = 1;
+    if (flagMode != 0 && flagMode != 4) {
+        isTcp = 0;
     }
-    if (v2 == 0) {
+    if (isTcp == 0) {
         return -0x1c;
     }
-    v3 = 0;
-    if (v4 && (v4->mStatusFlags & 1) != 0) {
-        v3 = 1;
+    isCreated = 0;
+    if (sockObj && (sockObj->mStatusFlags & 1) != 0) {
+        isCreated = 1;
     }
-    if (v3 == 0) {
+    if (isCreated == 0) {
         return -0x27;
     }
-    if ((v4->mStatusFlags & 2) != 0) {
+    if ((sockObj->mStatusFlags & 2) != 0) {
         return -0x1c;
     }
-    return ExecSetSocketSslCommand(v4, httpsState);
+    return ExecSetSocketSslCommand(sockObj, httpsState);
 }
 
 struct Unkov004_022a0358Z {
@@ -92,14 +92,14 @@ struct Unkov004_022a0358Z {
 s32 RunSetSocketSslCommand();
 
 s32 ExecSetSocketSslCommand(s32 socket, s32 httpsState) {
-    struct Unkov004_022a0358Z *v1;
+    struct Unkov004_022a0358Z *command;
 
-    v1 = (struct Unkov004_022a0358Z *) SOCLi_CreateCommandPacket(RunSetSocketSslCommand, (SOCLSocket *) socket, 1);
-    if (!v1) {
+    command = (struct Unkov004_022a0358Z *) SOCLi_CreateCommandPacket(RunSetSocketSslCommand, (SOCLSocket *) socket, 1);
+    if (!command) {
         return -0x21;
     }
-    v1->mHttpsState = httpsState;
-    return SOCLi_ExecCommandPacketInRecvPipe((SOCLSocket *) socket, (SOCLiCommandPacket *) v1);
+    command->mHttpsState = httpsState;
+    return SOCLi_ExecCommandPacketInRecvPipe((SOCLSocket *) socket, (SOCLiCommandPacket *) command);
 }
 
 struct Unkov004_022a0394 {
@@ -129,25 +129,25 @@ struct Unkov004_022a0394D {
 };
 
 s32 RunSetSocketSslCommand(struct Unkov004_022a0394 *packet) {
-    struct Unkov004_022a0394B *v1;
-    struct Unkov004_022a0394C *v2;
-    struct Unkov004_022a0394D *v3;
-    s32 v4;
+    struct Unkov004_022a0394B *sockObj;
+    struct Unkov004_022a0394C *inPipe;
+    struct Unkov004_022a0394D *soc;
+    s32 httpsState;
 
-    v1 = packet->mSocket;
-    v2 = v1->mReceiveBlock;
-    v3 = v2->mUnk_c4;
-    OS_LockMutex(&v2->mUnk_e0);
-    v4 = packet->mHttpsState;
-    if (v4 != 0) {
-        v3->mHttpsState = v4;
+    sockObj = packet->mSocket;
+    inPipe = sockObj->mReceiveBlock;
+    soc = inPipe->mUnk_c4;
+    OS_LockMutex(&inPipe->mUnk_e0);
+    httpsState = packet->mHttpsState;
+    if (httpsState != 0) {
+        soc->mHttpsState = httpsState;
         CPS_SetSsl(1);
-        v1->mFlagMode = 4;
+        sockObj->mFlagMode = 4;
     } else {
-        v1->mFlagMode = 0;
+        sockObj->mFlagMode = 0;
         CPS_SetSsl(0);
-        v3->mHttpsState = 0;
+        soc->mHttpsState = 0;
     }
-    OS_UnlockMutex(&v2->mUnk_e0);
+    OS_UnlockMutex(&inPipe->mUnk_e0);
     return 0;
 }

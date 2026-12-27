@@ -1,7 +1,8 @@
 #include "code_02082c54.h"
 #include "code_02081290.h"
 
-s32 ResampleStrokesBySplitting(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5, void *a6) {
+s32 ResampleStrokesBySplitting(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 maxStrokeCount,
+                               struct StrokePointList *strokeList, s32 threshold, void *workBuffer) {
     s32 count;
     s32 read;
     s32 write;
@@ -16,19 +17,19 @@ s32 ResampleStrokesBySplitting(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePo
     s32 i;
     s32 j;
 
-    limit = a5 * a5;
+    limit = threshold * threshold;
     cur = 0;
-    points = a4->mPoints;
-    starts = a6;
-    size = a4->mCount;
+    points = strokeList->mPoints;
+    starts = workBuffer;
+    size = strokeList->mCount;
     strokes = 0;
     n = 0;
-    ends = starts + a2;
+    ends = starts + maxPointCount;
     while (TRUE) {
         u16 first;
         u16 last;
 
-        if (n + 3 > a2 || strokes > a3) {
+        if (n + 3 > maxPointCount || strokes > maxStrokeCount) {
             break;
         }
         while (cur < size && points[cur].mX == -1) {
@@ -42,18 +43,18 @@ s32 ResampleStrokesBySplitting(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePo
             cur++;
         }
         if (cur < size) {
-            a0[n] = cur;
+            indices[n] = cur;
             n++;
         } else {
-            a0[n] = 0xffff;
+            indices[n] = 0xffff;
             n++;
         }
         last = cur - 1;
-        a0[n] = first;
-        a0[n + 1] = last;
+        indices[n] = first;
+        indices[n + 1] = last;
         n += 2;
         strokes++;
-        if (n >= a2) {
+        if (n >= maxPointCount) {
             break;
         }
         if (cur - first > 2) {
@@ -85,7 +86,7 @@ s32 ResampleStrokesBySplitting(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePo
                 end = ends[read];
 
                 read++;
-                if (read >= a2) {
+                if (read >= maxPointCount) {
                     read = 0;
                 }
                 count--;
@@ -119,22 +120,22 @@ s32 ResampleStrokesBySplitting(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePo
                         }
                     }
                     if (max * max >= limit * (dx * dx + dy * dy)) {
-                        a0[n] = found;
+                        indices[n] = found;
                         n++;
                         starts[write] = found;
                         ends[write] = end;
                         write++;
-                        if (write >= a2) {
+                        if (write >= maxPointCount) {
                             write = 0;
                         }
                         starts[write] = start;
                         ends[write] = found;
                         write++;
-                        if (write >= a2) {
+                        if (write >= maxPointCount) {
                             write = 0;
                         }
                         count += 2;
-                        if (n >= a2) {
+                        if (n >= maxPointCount) {
                             break;
                         }
                     }
@@ -142,15 +143,15 @@ s32 ResampleStrokesBySplitting(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePo
             } while (count > 0);
         }
     }
-    *a1 = n;
+    *countPtr = n;
     for (i = 0; i < n - 1; i++) {
         for (j = i + 1; j < n; j++) {
-            if (a0[i] > a0[j]) {
-                u16 t = a0[i];
-                a0[i] = a0[j];
-                a0[j] = t;
+            if (indices[i] > indices[j]) {
+                u16 t = indices[i];
+                indices[i] = indices[j];
+                indices[j] = t;
             }
         }
     }
-    return *a1 > 0;
+    return *countPtr > 0;
 }

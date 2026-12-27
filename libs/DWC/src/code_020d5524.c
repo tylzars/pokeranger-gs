@@ -64,7 +64,7 @@ s32 IsSyncValueReached(s32 syncValue) {
     return gSyncWork->mSyncedValue == syncValue;
 }
 
-void ReceiveSyncBytePair(s32 a0, s32 a1, u8 *a2) {
-    gSyncWork->mSyncBytePairs[a0][0] = a2[0];
-    gSyncWork->mSyncBytePairs[a0][1] = a2[1];
+void ReceiveSyncBytePair(s32 aid, s32 size, u8 *data) {
+    gSyncWork->mSyncBytePairs[aid][0] = data[0];
+    gSyncWork->mSyncBytePairs[aid][1] = data[1];
 }

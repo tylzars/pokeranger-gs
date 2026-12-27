@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void *OS_GetInitArenaLo(OSArenaId a0);
+void *OS_GetInitArenaLo(OSArenaId arenaId);
 
 void *OS_GetInitArenaHi(OSArenaId id);
 

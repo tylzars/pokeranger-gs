@@ -76,11 +76,11 @@ s32 WhIsError(void) {
 }
 
 s32 WhIsScanning(void) {
-    struct WirelessHelperWork *v1;
+    struct WirelessHelperWork *work;
 
-    v1 = gWirelessHelperGlobals.mWork;
-    if (v1 != 0) {
-        return v1->mSysState == 2;
+    work = gWirelessHelperGlobals.mWork;
+    if (work != 0) {
+        return work->mSysState == 2;
     }
     return 0;
 }

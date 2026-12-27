@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-void MergeFreeVramBlocks(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1);
-s32 NNSi_GfdFreeLnkVram(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead, u32 a2, u32 a3);
+void MergeFreeVramBlocks(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead);
+s32 NNSi_GfdFreeLnkVram(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead, u32 addr, u32 size);
 
 #ifdef __cplusplus
 }

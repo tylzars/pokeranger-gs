@@ -65,7 +65,7 @@ u32 GetArcFileOffset(u32 a0);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 NNS_SndArcReadFile(u32 a0, void *buffer, s32 size, s32 offset);
+s32 NNS_SndArcReadFile(u32 fileId, void *buffer, s32 size, s32 offset);
 #ifdef __cplusplus
 }
 #endif

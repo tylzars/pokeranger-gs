@@ -32,7 +32,7 @@ void ReceiveSyncedValue(s32 aid, s32 size, u8 *data);
 void RequestSync(s32 syncValue);
 void SendPendingSync(void);
 s32 IsSyncValueReached(s32 syncValue);
-void ReceiveSyncBytePair(s32 a0, s32 a1, u8 *a2);
+void ReceiveSyncBytePair(s32 aid, s32 size, u8 *data);
 
 #ifdef __cplusplus
 }

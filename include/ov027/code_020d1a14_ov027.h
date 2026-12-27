@@ -12,4 +12,4 @@
 
 struct PlayerProfile;
 
-void CreateShareWork(s32 a0);
+void CreateShareWork(s32 context);

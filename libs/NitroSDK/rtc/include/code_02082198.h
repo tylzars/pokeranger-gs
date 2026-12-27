@@ -13,14 +13,15 @@ struct PrototypePattern;
 extern "C" {
 #endif
 
-s32 RecognizeStrokePattern(struct PrototypeEntry **a0, s32 *a1, s32 a2, void *a3, struct PatternData *a4,
-                           struct PrototypePatternSet *a5, s32 a6, s32 unused);
-s32 TerminateResampledStrokes(u16 *a0, s32 *a1, s32 a2, struct StrokePoint **a3);
-s32 ResampleStrokesNone(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5, struct StrokePoint *a6);
-s32 ResampleStrokesByDistance(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5,
-                              struct StrokePoint *a6);
-s32 ResampleStrokesByAngle(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5,
-                           struct StrokePoint *a6);
+s32 RecognizeStrokePattern(struct PrototypeEntry **entries, s32 *scores, s32 resultCount, void *workBuffer,
+                           struct PatternData *input, struct PrototypePatternSet *patternSet, s32 kindMask, s32 unused);
+s32 TerminateResampledStrokes(u16 *indices, s32 *countPtr, s32 maxPointCount, struct StrokePoint **points);
+s32 ResampleStrokesNone(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 maxStrokeCount,
+                        struct StrokePointList *strokes, s32 threshold, struct StrokePoint *destPoints);
+s32 ResampleStrokesByDistance(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 maxStrokeCount,
+                              struct StrokePointList *strokes, s32 threshold, struct StrokePoint *destPoints);
+s32 ResampleStrokesByAngle(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 maxStrokeCount,
+                           struct StrokePointList *strokes, s32 threshold, struct StrokePoint *destPoints);
 
 #ifdef __cplusplus
 }

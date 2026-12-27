@@ -3,20 +3,20 @@
 #include "code_020d56fc.h"
 
 s32 WhStartParentMp(void) {
-    struct WirelessHelperWork *v1;
-    s32 v2;
+    struct WirelessHelperWork *work;
+    s32 result;
 
     if ((u32) (gWirelessHelperGlobals.mWork->mSysState - 4) <= 2) {
         return 1;
     }
     WhSetSysState(4);
-    v1 = gWirelessHelperGlobals.mWork;
-    v2 = WM_StartMP(WhStartParentMpCallback, (u32) v1->mReceiveBuffer, (u16) v1->mReceiveBufferSize, (u32) v1->mSendBuffer,
-                    (u16) v1->mSendBufferSize, 1);
-    if (v2 == 2) {
+    work = gWirelessHelperGlobals.mWork;
+    result = WM_StartMP(WhStartParentMpCallback, (u32) work->mReceiveBuffer, (u16) work->mReceiveBufferSize,
+                        (u32) work->mSendBuffer, (u16) work->mSendBufferSize, 1);
+    if (result == 2) {
         return 1;
     }
-    WhSetError(v2);
+    WhSetError(result);
     return 0;
 }
 

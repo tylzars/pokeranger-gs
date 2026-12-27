@@ -48,115 +48,115 @@ void string_put_string(dst_string *str, const char *src, int len) {
 }
 
 int OS_VSNPrintf(char *dst, size_t len, const char *fmt, char *args) {
-    int v5;
-    int v6;
-    int v7;
-    int v8;
-    int v9;
-    int v10;
-    char v11;
-    int v12;
-    int v13;
-    const char *v14;
-    char v15;
-    int v16;
-    int v17;
-    u64 v18;
-    int v19;
-    const char *v20;
-    char v21[2];
-    char v22[24];
-    dst_string v23;
+    int width;
+    int digitCount;
+    int prefixCount;
+    int flags;
+    int precision;
+    int zeroCount;
+    char curChar;
+    int radix;
+    int hexOffset;
+    const char *specStart;
+    char flagChar;
+    int strLen;
+    int written;
+    u64 value;
+    int charArg;
+    const char *string;
+    char prefix[2];
+    char digits[24];
+    dst_string str;
 
-    v23.mLen = len;
-    v23.mBase = dst;
-    v23.mCur = dst;
+    str.mLen = len;
+    str.mBase = dst;
+    str.mCur = dst;
     while (*fmt != 0) {
-        v11 = *(const s8 *) fmt;
-        if ((u32) (((u8) v11 ^ 0x20) - 0xa1) < 0x3c) {
-            string_put_char(&v23, v11);
-            v11 = *++fmt;
-            if (v11 != 0) {
+        curChar = *(const s8 *) fmt;
+        if ((u32) (((u8) curChar ^ 0x20) - 0xa1) < 0x3c) {
+            string_put_char(&str, curChar);
+            curChar = *++fmt;
+            if (curChar != 0) {
                 fmt++;
-                string_put_char(&v23, v11);
+                string_put_char(&str, curChar);
             }
             continue;
         }
-        if (v11 != '%') {
+        if (curChar != '%') {
             fmt++;
-            string_put_char(&v23, v11);
+            string_put_char(&str, curChar);
             continue;
         }
-        v8 = 0;
-        v9 = -1;
-        v5 = 0;
-        v12 = 10;
-        v13 = 0x57;
-        v14 = fmt;
+        flags = 0;
+        precision = -1;
+        width = 0;
+        radix = 10;
+        hexOffset = 0x57;
+        specStart = fmt;
         for (;;) {
-            v15 = *++fmt;
-            switch (v15) {
+            flagChar = *++fmt;
+            switch (flagChar) {
                 case '+':
                     if (fmt[-1] == ' ') {
-                        v8 |= 2;
+                        flags |= 2;
                         continue;
                     }
                     break;
                 case ' ':
-                    v8 |= 1;
+                    flags |= 1;
                     continue;
                 case '-':
-                    v8 |= 8;
+                    flags |= 8;
                     continue;
                 case '0':
-                    v8 |= 0x10;
+                    flags |= 0x10;
                     continue;
             }
             break;
         }
-        if (v15 == '*') {
+        if (flagChar == '*') {
             args += 4;
-            v5 = *(int *) (args - 4);
+            width = *(int *) (args - 4);
             fmt++;
-            if (v5 < 0) {
-                v5 = -v5;
-                v8 |= 8;
+            if (width < 0) {
+                width = -width;
+                flags |= 8;
             }
         } else {
             while (*fmt >= '0' && *fmt <= '9') {
-                v5 = v5 * 10 + *fmt++ - '0';
+                width = width * 10 + *fmt++ - '0';
             }
         }
         if (*fmt == '.') {
-            v9 = 0;
+            precision = 0;
             if (*++fmt == '*') {
                 args += 4;
-                v9 = *(int *) (args - 4);
+                precision = *(int *) (args - 4);
                 fmt++;
-                if (v9 < 0) {
-                    v9 = -1;
+                if (precision < 0) {
+                    precision = -1;
                 }
             } else {
                 while (*fmt >= '0' && *fmt <= '9') {
-                    v9 = v9 * 10 + *fmt++ - '0';
+                    precision = precision * 10 + *fmt++ - '0';
                 }
             }
         }
         switch (*fmt) {
             case 'h':
                 if (*++fmt != 'h') {
-                    v8 |= 0x40;
+                    flags |= 0x40;
                 } else {
                     fmt++;
-                    v8 |= 0x100;
+                    flags |= 0x100;
                 }
                 break;
             case 'l':
                 if (*++fmt != 'l') {
-                    v8 |= 0x20;
+                    flags |= 0x20;
                 } else {
                     fmt++;
-                    v8 |= 0x80;
+                    flags |= 0x80;
                 }
                 break;
         }
@@ -165,225 +165,225 @@ int OS_VSNPrintf(char *dst, size_t len, const char *fmt, char *args) {
             case 'i':
                 goto label2;
             case 'o':
-                v12 = 8;
-                v8 |= 0x1000;
+                radix = 8;
+                flags |= 0x1000;
                 goto label2;
             case 'u':
-                v8 |= 0x1000;
+                flags |= 0x1000;
                 goto label2;
             case 'X':
-                v13 = 0x37;
+                hexOffset = 0x37;
                 goto label1;
             case 'p':
-                v8 |= 4;
-                v9 = 8;
+                flags |= 4;
+                precision = 8;
                 goto label1;
             case 'x':
                 goto label1;
             case 'c':
-                if (v9 >= 0) {
+                if (precision >= 0) {
                     goto label3;
                 }
                 args += 4;
-                v19 = *(int *) (args - 4);
-                if (v8 & 8) {
-                    string_put_char(&v23, v19);
-                    string_fill_char(&v23, ' ', v5 - 1);
+                charArg = *(int *) (args - 4);
+                if (flags & 8) {
+                    string_put_char(&str, charArg);
+                    string_fill_char(&str, ' ', width - 1);
                 } else {
-                    string_fill_char(&v23, (v8 & 0x10) ? '0' : ' ', v5 - 1);
-                    string_put_char(&v23, v19);
+                    string_fill_char(&str, (flags & 0x10) ? '0' : ' ', width - 1);
+                    string_put_char(&str, charArg);
                 }
                 fmt++;
                 continue;
             case 's':
                 args += 4;
-                v16 = 0;
-                v20 = *(const char **) (args - 4);
-                if (v9 < 0) {
-                    while (v20[v16] != 0) {
-                        v16++;
+                strLen = 0;
+                string = *(const char **) (args - 4);
+                if (precision < 0) {
+                    while (string[strLen] != 0) {
+                        strLen++;
                     }
                 } else {
-                    while (v16 < v9 && v20[v16] != 0) {
-                        v16++;
+                    while (strLen < precision && string[strLen] != 0) {
+                        strLen++;
                     }
                 }
-                v5 -= v16;
-                if (v8 & 8) {
-                    string_put_string(&v23, v20, v16);
-                    string_fill_char(&v23, ' ', v5);
+                width -= strLen;
+                if (flags & 8) {
+                    string_put_string(&str, string, strLen);
+                    string_fill_char(&str, ' ', width);
                 } else {
-                    string_fill_char(&v23, (v8 & 0x10) ? '0' : ' ', v5);
-                    string_put_string(&v23, v20, v16);
+                    string_fill_char(&str, (flags & 0x10) ? '0' : ' ', width);
+                    string_put_string(&str, string, strLen);
                 }
                 fmt++;
                 continue;
             case 'n':
-                v17 = v23.mCur - v23.mBase;
-                if (!(v8 & 0x100)) {
-                    if (v8 & 0x40) {
+                written = str.mCur - str.mBase;
+                if (!(flags & 0x100)) {
+                    if (flags & 0x40) {
                         args += 4;
-                        **(s16 **) (args - 4) = v17;
-                    } else if (v8 & 0x80) {
+                        **(s16 **) (args - 4) = written;
+                    } else if (flags & 0x80) {
                         args += 4;
-                        **(s64 **) (args - 4) = v17;
+                        **(s64 **) (args - 4) = written;
                     } else {
                         args += 4;
-                        **(int **) (args - 4) = v17;
+                        **(int **) (args - 4) = written;
                     }
                 }
                 fmt++;
                 continue;
             case '%':
-                if (v14 + 1 == fmt) {
-                    string_put_char(&v23, *fmt++);
+                if (specStart + 1 == fmt) {
+                    string_put_char(&str, *fmt++);
                     continue;
                 }
             default:
             label3:
-                string_put_string(&v23, v14, fmt - v14);
+                string_put_string(&str, specStart, fmt - specStart);
                 continue;
         }
     label1:
-        v12 = 16;
-        v8 |= 0x1000;
+        radix = 16;
+        flags |= 0x1000;
     label2:
-        v7 = 0;
-        if (v8 & 8) {
-            v8 &= ~0x10;
+        prefixCount = 0;
+        if (flags & 8) {
+            flags &= ~0x10;
         }
-        if (v9 >= 0) {
-            v8 &= ~0x10;
+        if (precision >= 0) {
+            flags &= ~0x10;
         } else {
-            v9 = 1;
+            precision = 1;
         }
-        if (v8 & 0x1000) {
-            if (v8 & 0x100) {
+        if (flags & 0x1000) {
+            if (flags & 0x100) {
                 args += 4;
-                v18 = *(u8 *) (args - 4);
-            } else if (v8 & 0x40) {
+                value = *(u8 *) (args - 4);
+            } else if (flags & 0x40) {
                 args += 4;
-                v18 = *(u16 *) (args - 4);
-            } else if (v8 & 0x80) {
+                value = *(u16 *) (args - 4);
+            } else if (flags & 0x80) {
                 args += 8;
-                v18 = *(u64 *) (args - 8);
+                value = *(u64 *) (args - 8);
             } else {
                 args += 4;
-                v18 = *(u32 *) (args - 4);
+                value = *(u32 *) (args - 4);
             }
-            v8 &= ~3;
-            if (v8 & 4) {
-                if (v12 == 16) {
-                    if (v18 != 0) {
-                        v21[0] = v13 + 0x21;
-                        v21[1] = '0';
-                        v7 = 2;
+            flags &= ~3;
+            if (flags & 4) {
+                if (radix == 16) {
+                    if (value != 0) {
+                        prefix[0] = hexOffset + 0x21;
+                        prefix[1] = '0';
+                        prefixCount = 2;
                     }
-                } else if (v12 == 8) {
-                    v21[0] = '0';
-                    v7 = 1;
+                } else if (radix == 8) {
+                    prefix[0] = '0';
+                    prefixCount = 1;
                 }
             }
         } else {
-            if (v8 & 0x100) {
+            if (flags & 0x100) {
                 args += 4;
-                v18 = *(args - 4);
-            } else if (v8 & 0x40) {
+                value = *(args - 4);
+            } else if (flags & 0x40) {
                 args += 4;
-                v18 = *(s16 *) (args - 4);
-            } else if (v8 & 0x80) {
+                value = *(s16 *) (args - 4);
+            } else if (flags & 0x80) {
                 args += 8;
-                v18 = *(s64 *) (args - 8);
+                value = *(s64 *) (args - 8);
             } else {
                 args += 4;
-                v18 = *(int *) (args - 4);
+                value = *(int *) (args - 4);
             }
-            if ((v18 >> 32) & 0x80000000) {
-                v18 = ~v18 + 1;
-                v21[0] = '-';
-                v7 = 1;
-            } else if (v18 != 0 || v9 != 0) {
-                if (v8 & 2) {
-                    v21[0] = '+';
-                    v7 = 1;
-                } else if (v8 & 1) {
-                    v21[0] = ' ';
-                    v7 = 1;
+            if ((value >> 32) & 0x80000000) {
+                value = ~value + 1;
+                prefix[0] = '-';
+                prefixCount = 1;
+            } else if (value != 0 || precision != 0) {
+                if (flags & 2) {
+                    prefix[0] = '+';
+                    prefixCount = 1;
+                } else if (flags & 1) {
+                    prefix[0] = ' ';
+                    prefixCount = 1;
                 }
             }
         }
-        v6 = 0;
-        switch (v12) {
+        digitCount = 0;
+        switch (radix) {
             case 8:
-                while (v18 != 0) {
-                    int v24 = v18 & 7;
-                    v18 >>= 3;
-                    v22[v6++] = v24 + '0';
+                while (value != 0) {
+                    int digit = value & 7;
+                    value >>= 3;
+                    digits[digitCount++] = digit + '0';
                 }
                 break;
             case 10:
-                if ((v18 >> 32) == 0) {
-                    u32 v25 = v18;
-                    while (v25 != 0) {
-                        u32 v26 = v25 / 10;
-                        int v24 = v25 - v26 * 10;
-                        v25 = v26;
-                        v22[v6++] = v24 + '0';
+                if ((value >> 32) == 0) {
+                    u32 value32 = value;
+                    while (value32 != 0) {
+                        u32 quotient = value32 / 10;
+                        int digit = value32 - quotient * 10;
+                        value32 = quotient;
+                        digits[digitCount++] = digit + '0';
                     }
                 } else {
-                    while (v18 != 0) {
-                        u64 v26 = v18 / 10;
-                        v22[v6++] = (int) (v18 - v26 * 10) + '0';
-                        v18 = v26;
+                    while (value != 0) {
+                        u64 quotient = value / 10;
+                        digits[digitCount++] = (int) (value - quotient * 10) + '0';
+                        value = quotient;
                     }
                 }
                 break;
             case 16:
-                while (v18 != 0) {
-                    int v24 = v18 & 0xf;
-                    v18 >>= 4;
-                    if (v24 < 10) {
-                        v24 += '0';
+                while (value != 0) {
+                    int digit = value & 0xf;
+                    value >>= 4;
+                    if (digit < 10) {
+                        digit += '0';
                     } else {
-                        v24 += v13;
+                        digit += hexOffset;
                     }
-                    v22[v6++] = v24;
+                    digits[digitCount++] = digit;
                 }
                 break;
         }
-        if (v7 > 0 && v21[0] == '0') {
-            v22[v6++] = '0';
-            v7 = 0;
+        if (prefixCount > 0 && prefix[0] == '0') {
+            digits[digitCount++] = '0';
+            prefixCount = 0;
         }
-        v10 = v9 - v6;
-        if (v8 & 0x10) {
-            if (v10 < v5 - v6 - v7) {
-                v10 = v5 - v6 - v7;
+        zeroCount = precision - digitCount;
+        if (flags & 0x10) {
+            if (zeroCount < width - digitCount - prefixCount) {
+                zeroCount = width - digitCount - prefixCount;
             }
         }
-        if (v10 > 0) {
-            v5 -= v10;
+        if (zeroCount > 0) {
+            width -= zeroCount;
         }
-        v5 -= v7 + v6;
-        if (!(v8 & 8)) {
-            string_fill_char(&v23, ' ', v5);
+        width -= prefixCount + digitCount;
+        if (!(flags & 8)) {
+            string_fill_char(&str, ' ', width);
         }
-        while (v7 > 0) {
-            string_put_char(&v23, v21[--v7]);
+        while (prefixCount > 0) {
+            string_put_char(&str, prefix[--prefixCount]);
         }
-        string_fill_char(&v23, '0', v10);
-        while (v6 > 0) {
-            string_put_char(&v23, v22[--v6]);
+        string_fill_char(&str, '0', zeroCount);
+        while (digitCount > 0) {
+            string_put_char(&str, digits[--digitCount]);
         }
-        if (v8 & 8) {
-            string_fill_char(&v23, ' ', v5);
+        if (flags & 8) {
+            string_fill_char(&str, ' ', width);
         }
         fmt++;
     }
-    if (v23.mLen != 0) {
-        *v23.mCur = 0;
+    if (str.mLen != 0) {
+        *str.mCur = 0;
     } else if (len != 0) {
-        *(v23.mBase + len - 1) = 0;
+        *(str.mBase + len - 1) = 0;
     }
-    return v23.mCur - v23.mBase;
+    return str.mCur - str.mBase;
 }

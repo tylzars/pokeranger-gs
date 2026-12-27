@@ -50,21 +50,21 @@ struct GameInfoBlock gGameInfoBlock __attribute__((aligned(32)));
 u8 data_020c9b10[0x59f0];
 
 void MB_AddGameInfo(GameInfoEntry *newEntry) {
-    GameInfoEntry *v1;
-    GameInfoEntry *v2;
+    GameInfoEntry *lastEntry;
+    GameInfoEntry *nextEntry;
 
-    v1 = mbss.mFirst;
-    if (v1 == 0) {
+    lastEntry = mbss.mFirst;
+    if (lastEntry == 0) {
         mbss.mFirst = newEntry;
     } else {
-        v2 = v1->mNext;
-        if (v2 != 0) {
+        nextEntry = lastEntry->mNext;
+        if (nextEntry != 0) {
             do {
-                v1 = v2;
-                v2 = v1->mNext;
-            } while (v2 != 0);
+                lastEntry = nextEntry;
+                nextEntry = lastEntry->mNext;
+            } while (nextEntry != 0);
         }
-        v1->mNext = newEntry;
+        lastEntry->mNext = newEntry;
     }
     newEntry->mNext = 0;
 }
@@ -140,18 +140,18 @@ s32 MBi_ReadyBeaconSendStatus(void) {
 }
 
 void MBi_InitSendFixedBeacon(void) {
-    GameInfoEntry *v1;
+    GameInfoEntry *entry;
 
     if (mbss.mState != 2) {
         return;
     }
-    v1 = mbss.mCurrent;
-    if (v1->mDataAttr == 0) {
+    entry = mbss.mCurrent;
+    if (entry->mDataAttr == 0) {
         mbss.mFlagmentMaxNum = 9;
-        mbss.mSrcp = (u8 *) v1;
+        mbss.mSrcp = (u8 *) entry;
     } else {
         mbss.mFlagmentMaxNum = 4;
-        mbss.mSrcp = (u8 *) v1 + 0x220;
+        mbss.mSrcp = (u8 *) entry + 0x220;
     }
     mbss.mState = 3;
 }

@@ -91,36 +91,36 @@ u32 WCM_SetRecvDCFCallback(WCMRecvInd callback) {
     return enabled;
 }
 
-s32 SendDcfDataParts(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v3;
-    u32 v1;
-    s32 v4;
-    WCMWork *v2;
+s32 SendDcfDataParts(s32 destMac, s32 header, s32 headerLength, s32 body, s32 bodyLength) {
+    s32 result;
+    u32 interruptState;
+    s32 totalLength;
+    WCMWork *work;
 
-    v1 = OS_DisableInterrupts();
+    interruptState = OS_DisableInterrupts();
     if (WCMi_GetSystemWork() == 0) {
-        OS_RestoreInterrupts(v1);
+        OS_RestoreInterrupts(interruptState);
         return -1;
     }
     OS_LockMutex(&gWcmCpsifWork.mSendMutex);
-    v2 = WCMi_GetSystemWork();
-    if (v2 == 0) {
+    work = WCMi_GetSystemWork();
+    if (work == 0) {
         OS_UnlockMutex(&gWcmCpsifWork.mSendMutex);
-        OS_RestoreInterrupts(v1);
+        OS_RestoreInterrupts(interruptState);
         return -1;
     }
-    if (v2->mPhase != 9 || v2->mResetting == 1) {
+    if (work->mPhase != 9 || work->mResetting == 1) {
         OS_UnlockMutex(&gWcmCpsifWork.mSendMutex);
-        OS_RestoreInterrupts(v1);
+        OS_RestoreInterrupts(interruptState);
         return -4;
     }
-    MI_CpuCopy8(a1, v2->mSendBuf, a2);
-    if (a4 > 0) {
-        MI_CpuCopy8(a3, v2->mSendBuf + a2, a4);
+    MI_CpuCopy8(header, work->mSendBuf, headerLength);
+    if (bodyLength > 0) {
+        MI_CpuCopy8(body, work->mSendBuf + headerLength, bodyLength);
     }
-    v4 = a2 + a4;
-    v3 = WM_SetDCFData(WcmCpsifWmCallback, a0, v2->mSendBuf, (u16) v4);
-    switch (v3) {
+    totalLength = headerLength + bodyLength;
+    result = WM_SetDCFData(WcmCpsifWmCallback, destMac, work->mSendBuf, (u16) totalLength);
+    switch (result) {
         case 0:
         case 1:
         case 3:
@@ -131,7 +131,7 @@ s32 SendDcfDataParts(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         case 8:
         default:
             OS_UnlockMutex(&gWcmCpsifWork.mSendMutex);
-            OS_RestoreInterrupts(v1);
+            OS_RestoreInterrupts(interruptState);
             return -5;
         case 2:
             OS_SleepThread(&gWcmCpsifWork.mSendQ);
@@ -139,12 +139,12 @@ s32 SendDcfDataParts(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
                 case 1:
                 default:
                     OS_UnlockMutex(&gWcmCpsifWork.mSendMutex);
-                    OS_RestoreInterrupts(v1);
+                    OS_RestoreInterrupts(interruptState);
                     return -5;
                 case 0:
                     OS_UnlockMutex(&gWcmCpsifWork.mSendMutex);
-                    OS_RestoreInterrupts(v1);
-                    return v4;
+                    OS_RestoreInterrupts(interruptState);
+                    return totalLength;
             }
     }
 }

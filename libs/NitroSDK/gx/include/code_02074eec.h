@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void AddCommandListViewport(void *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+void AddCommandListViewport(void *info, s32 firstX, s32 firstY, s32 secondX, s32 secondY);
 
 #ifdef __cplusplus
 }

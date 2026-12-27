@@ -8,9 +8,9 @@ struct PlayerProfile *GetPlayerData(s32 a0);
 s32 IsAidConnected(s32 a0);
 s32 GetOwnAid(void);
 
-void SetShareUpdateFunc(void (*updateFunc)(void), s32 a1) {
+void SetShareUpdateFunc(void (*updateFunc)(void), s32 value) {
     gShareWork->mUpdateFunc = updateFunc;
-    gShareWork->mUnused20 = a1;
+    gShareWork->mUnused20 = value;
 }
 
 void UpdateShareConnect(void) {
@@ -39,12 +39,12 @@ void UpdateSharePlayerData(void) {
 }
 
 void UpdateShare(void) {
-    struct PlayerExchangeWork *v1;
-    void (*v2)(void);
+    struct PlayerExchangeWork *work;
+    void (*updateFunc)(void);
 
-    v1 = gShareWork;
-    if (v1 != 0 && (v2 = v1->mUpdateFunc) != 0 && v1->mIsUpdatePaused == 0) {
-        v2();
+    work = gShareWork;
+    if (work != 0 && (updateFunc = work->mUpdateFunc) != 0 && work->mIsUpdatePaused == 0) {
+        updateFunc();
     }
 }
 

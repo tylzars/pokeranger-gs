@@ -156,30 +156,30 @@ void DWC_Auth_GetResult(s32 *result) {
 struct DWCHttpParam gAuthHttpParam = {"https://nas.test.nintendowifi.net/ac", 0, 0x1000, 0, 0, 0, 0x4e20};
 
 s32 DWCi_Auth_Start(s32 getWiFiInfoFromFlash) {
-    struct DWCAuth *v1;
-    struct DWCAuth *v2;
-    struct DWCAuth *v3;
+    struct DWCAuth *auth;
+    struct DWCAuth *postAuth;
+    struct DWCAuth *errorAuth;
 
     if (strcmp(gAuthHttpParam.mUrl, (u8 *) "https://nas.nintendowifi.net/ac") != 0) {
         gAuthHttpParam.mIgnoreCa = 1;
     }
-    v1 = gAuthGlobals.mAuth;
-    gAuthHttpParam.mAlloc = (void *(*) (char *, s32)) v1->mCreateParams.mAlloc;
-    gAuthHttpParam.mFree = (void (*)(char *, void *, s32)) v1->mCreateParams.mFree;
-    if (DWC_Http_Create(v1->mHttp, &gAuthHttpParam) != 0) {
+    auth = gAuthGlobals.mAuth;
+    gAuthHttpParam.mAlloc = (void *(*) (char *, s32)) auth->mCreateParams.mAlloc;
+    gAuthHttpParam.mFree = (void (*)(char *, void *, s32)) auth->mCreateParams.mFree;
+    if (DWC_Http_Create(auth->mHttp, &gAuthHttpParam) != 0) {
         return 4;
     }
     if (getWiFiInfoFromFlash == 1) {
         DWCi_BM_GetWiFiInfo(&gAuthGlobals.mWiFiInfo);
     }
-    v2 = gAuthGlobals.mAuth;
-    gAuthGlobals.mAuth->mError =
-        DWCi_Auth_Prepare_FirstPost(v2->mHttp, &v2->mCreateParams.mGsbrcd, &v2->mCreateParams.mIngamesn);
-    v3 = gAuthGlobals.mAuth;
-    if (v3->mError != 0) {
+    postAuth = gAuthGlobals.mAuth;
+    gAuthGlobals.mAuth->mError = DWCi_Auth_Prepare_FirstPost(postAuth->mHttp, &postAuth->mCreateParams.mGsbrcd,
+                                                             &postAuth->mCreateParams.mIngamesn);
+    errorAuth = gAuthGlobals.mAuth;
+    if (errorAuth->mError != 0) {
         return 4;
     }
-    if (DWC_Http_FinishHeader(v3->mHttp) != 0) {
+    if (DWC_Http_FinishHeader(errorAuth->mHttp) != 0) {
         return 4;
     }
     DWC_Http_StartThread(gAuthGlobals.mAuth->mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);

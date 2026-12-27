@@ -37,7 +37,7 @@ void ResetLinkFlags(void) {
     gLinkState.mWork->mPortCallbackSet = 0;
 }
 
-s32 StartLinkConnection(s32 a0, s32 isTgidCounted, s32 entryFlag) {
+s32 StartLinkConnection(s32 allocate, s32 isTgidCounted, s32 entryFlag) {
     ResetLinkFlags();
     SetLinkIncrementsTgid(isTgidCounted);
     WhClearBeaconSentCount();

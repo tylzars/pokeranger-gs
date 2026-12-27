@@ -3,7 +3,7 @@
 #include "code_022a0034.h"
 
 s32 CleanupSocketApi(void) {
-    s32 v1;
+    s32 result;
 
     if (!SOCLiConfigPtr) {
         return 1;
@@ -11,6 +11,6 @@ s32 CleanupSocketApi(void) {
     if (SOCL_CalmDown() != 0) {
         return 0;
     }
-    v1 = SOC_Cleanup();
-    return v1 == 0 || v1 == -0x27;
+    result = SOC_Cleanup();
+    return result == 0 || result == -0x27;
 }

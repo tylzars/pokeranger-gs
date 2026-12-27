@@ -135,7 +135,7 @@ s32 SendHttpsBytesInChunks(const u8 *firstBytes, u32 firstLength, const u8 *seco
     u8 *record;
     s32 remaining;
     s32 sentCount;
-    u32 v6;
+    u32 firstOrRecordLength;
     s32 chunkLength;
     u32 secondChunkLength;
 
@@ -153,23 +153,23 @@ s32 SendHttpsBytesInChunks(const u8 *firstBytes, u32 firstLength, const u8 *seco
             break;
         }
         if (firstLength >= chunkLength) {
-            v6 = chunkLength;
+            firstOrRecordLength = chunkLength;
         } else {
-            v6 = firstLength;
+            firstOrRecordLength = firstLength;
         }
-        secondChunkLength = chunkLength - v6;
-        MI_CpuCopy8(firstBytes, record + 5, v6);
-        firstBytes += v6;
-        firstLength -= (u32) v6;
-        MI_CpuCopy8(secondBytes, record + 5 + v6, secondChunkLength);
+        secondChunkLength = chunkLength - firstOrRecordLength;
+        MI_CpuCopy8(firstBytes, record + 5, firstOrRecordLength);
+        firstBytes += firstOrRecordLength;
+        firstLength -= (u32) firstOrRecordLength;
+        MI_CpuCopy8(secondBytes, record + 5 + firstOrRecordLength, secondChunkLength);
         record[0] = 0x17;
         record[1] = 3;
         record[2] = 0;
         record[3] = chunkLength >> 8;
         secondBytes += secondChunkLength;
         record[4] = chunkLength;
-        v6 = AppendDigestAndXorSentRecordWithKeyStream(httpsState, record);
-        if (CPSi_TcpWrite2Raw(record, v6, 0, 0, connection) < v6) {
+        firstOrRecordLength = AppendDigestAndXorSentRecordWithKeyStream(httpsState, record);
+        if (CPSi_TcpWrite2Raw(record, firstOrRecordLength, 0, 0, connection) < firstOrRecordLength) {
             chunkLength = 0;
         }
         CPSiFree(record);
@@ -215,12 +215,12 @@ s32 ResetHttpsState(CPSSoc *connection) {
 }
 
 void CPS_SetSsl(s32 useHttps) {
-    CPSSoc *v1;
+    CPSSoc *socket;
 
     OSi_ReferSymbol(BuildInfo.mSsl);
-    v1 = OSi_ThreadInfo.mCurrentThread->mSpecific[0];
-    if (v1) {
-        v1->mUseHttps = useHttps;
+    socket = OSi_ThreadInfo.mCurrentThread->mSpecific[0];
+    if (socket) {
+        socket->mUseHttps = useHttps;
     }
 }
 

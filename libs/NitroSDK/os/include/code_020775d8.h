@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void KillThread(OSThread *a0, s32 a1);
+void KillThread(OSThread *thread, s32 arg);
 
 #ifdef __cplusplus
 }

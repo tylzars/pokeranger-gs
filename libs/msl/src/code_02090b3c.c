@@ -665,21 +665,21 @@ const u8 gUpperCaseMap[128] = {
 static inline s32 CompareStringsIgnoreCase_inline(s32 c) {
     return (c < 0 || c >= 0x80) ? c : gLowerCaseMap[c];
 }
-s32 CompareStringsIgnoreCase(u8 *a0, u8 *a1) {
-    s32 v1;
-    s32 v2;
-    u32 v3;
-    u32 v4;
+s32 CompareStringsIgnoreCase(u8 *lhs, u8 *rhs) {
+    s32 unusedFirst;
+    s32 unusedSecond;
+    u32 lhsChar;
+    u32 rhsChar;
 
     do {
-        v3 = CompareStringsIgnoreCase_inline(*a0++) & 0xff;
-        v4 = CompareStringsIgnoreCase_inline(*a1++) & 0xff;
-        if (v3 < v4) {
+        lhsChar = CompareStringsIgnoreCase_inline(*lhs++) & 0xff;
+        rhsChar = CompareStringsIgnoreCase_inline(*rhs++) & 0xff;
+        if (lhsChar < rhsChar) {
             return -1;
         }
-        if (v3 > v4) {
+        if (lhsChar > rhsChar) {
             return 1;
         }
-    } while (v3 != 0);
+    } while (lhsChar != 0);
     return 0;
 }

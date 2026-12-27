@@ -24,22 +24,22 @@ struct TexLoadState gTexLoadState[1];
 extern const u16 gTextureBlockTable[16][3];
 
 s32 GX_BeginLoadTex(void) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+    s32 bankMask;
+    s32 firstBase;
+    s32 secondBase;
+    s32 firstSizeUnits;
+    s32 firstSize;
 
-    v1 = GX_ResetBankForTex();
-    v2 = gTextureBlockTable[v1][0];
-    v3 = gTextureBlockTable[v1][1];
-    v4 = gTextureBlockTable[v1][2];
-    gTexLoadState->mTextureLoadBankMask = v1;
-    gTexLoadState->mTextureLoadFirstBase = v2 << 0xc;
-    gTexLoadState->mTextureLoadSecondBase = v3 << 0xc;
-    v5 = v4 << 0xc;
-    gTexLoadState->mTextureLoadFirstSize = v5;
-    return v5;
+    bankMask = GX_ResetBankForTex();
+    firstBase = gTextureBlockTable[bankMask][0];
+    secondBase = gTextureBlockTable[bankMask][1];
+    firstSizeUnits = gTextureBlockTable[bankMask][2];
+    gTexLoadState->mTextureLoadBankMask = bankMask;
+    gTexLoadState->mTextureLoadFirstBase = firstBase << 0xc;
+    gTexLoadState->mTextureLoadSecondBase = secondBase << 0xc;
+    firstSize = firstSizeUnits << 0xc;
+    gTexLoadState->mTextureLoadFirstSize = firstSize;
+    return firstSize;
 }
 
 const u16 gTextureBlockTable[16][3] = {

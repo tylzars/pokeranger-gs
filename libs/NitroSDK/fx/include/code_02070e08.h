@@ -11,7 +11,7 @@ typedef struct MtxFx22 {
     s32 _[4];
 } MtxFx22;
 
-void ScaleApplyMatrix2x2(MtxFx22 *a0, MtxFx22 *a1, s32 a2, s32 a3);
+void ScaleApplyMatrix2x2(MtxFx22 *src, MtxFx22 *dst, s32 xScale, s32 yScale);
 
 #ifdef __cplusplus
 }

@@ -153,19 +153,19 @@ const HmacHashFuncs gHmacHashFuncsTemplates[3] = {{0x14, 0x40, NULL, NULL, NULL,
                                                   {0x14, 0x40, NULL, NULL, NULL, NULL, NULL}};
 
 void DGT_Hash2CalcHmac(s32 digest, s32 binPtr, s32 binLen, s32 keyPtr, s32 keyLen) {
-    HmacHashFuncs *v1;
-    u8 sp38[104];
-    u8 sp24[20];
-    HmacHashFuncs sp8;
+    HmacHashFuncs *hashFuncs;
+    u8 hashContext[104];
+    u8 digestBuffer[20];
+    HmacHashFuncs hashFuncsStorage;
 
-    v1 = &sp8;
-    *v1 = gHmacHashFuncsTemplates[0];
-    sp8.mContext = sp38;
-    sp8.mDigestBuffer = sp24;
-    sp8.mReset = (void (*)(void *)) DGT_Hash2Reset;
-    sp8.mSetSource = (void (*)(void *, const void *, s32)) DGT_Hash2SetSource;
-    sp8.mGetDigest = (void (*)(void *, void *)) DGT_Hash2GetDigest;
-    ComputeHmac((void *) digest, (const void *) binPtr, binLen, (const u8 *) keyPtr, keyLen, v1);
+    hashFuncs = &hashFuncsStorage;
+    *hashFuncs = gHmacHashFuncsTemplates[0];
+    hashFuncsStorage.mContext = hashContext;
+    hashFuncsStorage.mDigestBuffer = digestBuffer;
+    hashFuncsStorage.mReset = (void (*)(void *)) DGT_Hash2Reset;
+    hashFuncsStorage.mSetSource = (void (*)(void *, const void *, s32)) DGT_Hash2SetSource;
+    hashFuncsStorage.mGetDigest = (void (*)(void *, void *)) DGT_Hash2GetDigest;
+    ComputeHmac((void *) digest, (const void *) binPtr, binLen, (const u8 *) keyPtr, keyLen, hashFuncs);
 }
 
 void ComputeHmac(void *digest, const void *binPtr, s32 binLen, const u8 *keyPtr, s32 keyLen, HmacHashFuncs *hashFuncs) {

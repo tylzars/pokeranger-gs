@@ -19,7 +19,7 @@ extern const u8 gObjSizes[4][4][2];
 
 s32 NNS_G2dArrangeOBJ1D(struct OamEntry *oam, s32 areaWidth, s32 areaHeight, s32 originX, s32 originY, s32 color, s32 charName, s32 vramMode) {
     OamEntry *obj;
-    const u8 *v2;
+    const u8 *sizeEntry;
     s32 heightLog;
     s32 widthLog;
     s32 widthShift;
@@ -51,9 +51,9 @@ s32 NNS_G2dArrangeOBJ1D(struct OamEntry *oam, s32 areaWidth, s32 areaHeight, s32
     } else {
         heightLog = 31 - GetCharIndex1D_inline(areaHeight);
     }
-    v2 = gObjSizes[heightLog][widthLog];
-    widthShift = v2[0];
-    heightShift = v2[1];
+    sizeEntry = gObjSizes[heightLog][widthLog];
+    widthShift = sizeEntry[0];
+    heightShift = sizeEntry[1];
     alignedWidth = areaWidth & (-1 << widthShift);
     alignedHeight = areaHeight & (-1 << heightShift);
     if (color == 0) {
@@ -62,7 +62,7 @@ s32 NNS_G2dArrangeOBJ1D(struct OamEntry *oam, s32 areaWidth, s32 areaHeight, s32
         nameUnit = 2;
     }
     objCount = 0;
-    objShape = OBJSizeToShape(v2);
+    objShape = OBJSizeToShape(sizeEntry);
     numX = areaWidth >> widthShift;
     numY = areaHeight >> heightShift;
     charNameStep = (nameUnit << widthShift << heightShift) >> vramMode;
@@ -237,24 +237,24 @@ void NNSi_G2dTextCanvasDrawTextRect(TextCanvas *txn, s32 drawX, s32 drawY, s32 a
 }
 
 s32 NNSi_G2dGetUnpackedFont(NNSG2dBinaryFileHeader *file, NNSG2dFontInformation **fontOut) {
-    s32 v1;
-    NNSG2dBinaryBlockHeader *v4;
+    s32 versionIndex;
+    NNSG2dBinaryBlockHeader *part;
 
-    v1 = 0;
+    versionIndex = 0;
     if (!NNSi_G2dGetUnpackedFont_inline3(file, 0x4e465452, 0x101)) {
         if (!NNSi_G2dGetUnpackedFont_inline3(file, 0x4e465452, 0x100)) {
             OS_Terminate();
         }
-        v1 = 1;
+        versionIndex = 1;
     }
     NNSi_G2dUnpackNFT(file);
-    v4 = FindPartByTag(file, FONT_BLOCK_INFO);
-    if (v4 == 0) {
+    part = FindPartByTag(file, FONT_BLOCK_INFO);
+    if (part == 0) {
         *fontOut = 0;
         return 0;
     }
-    *fontOut = (NNSG2dFontInformation *) (v4 + 1);
-    if (v1 != 0) {
+    *fontOut = (NNSG2dFontInformation *) (part + 1);
+    if (versionIndex != 0) {
         (*fontOut)->mPGlyph->mFlags = 0;
     }
     return 1;

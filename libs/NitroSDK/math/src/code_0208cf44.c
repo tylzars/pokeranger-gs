@@ -19,25 +19,25 @@ s32 CopyString(void *dst, const void *src) {
     return (s32) (result);
 }
 
-void STD_CopyLStringZeroFill(u8 *a0, s8 *a1, s32 a2) {
-    s32 v1;
-    s32 v3;
-    s8 *v2;
+void STD_CopyLStringZeroFill(u8 *dst, s8 *src, s32 size) {
+    s32 maxLength;
+    s32 i;
+    s8 *srcCursor;
 
-    v1 = a2 - 1;
-    v2 = a1;
-    v3 = 0;
-    if (v1 > 0) {
+    maxLength = size - 1;
+    srcCursor = src;
+    i = 0;
+    if (maxLength > 0) {
         do {
-            a0[v3] = *v2;
-            v3++;
-            if (*v2 != 0) {
-                v2++;
+            dst[i] = *srcCursor;
+            i++;
+            if (*srcCursor != 0) {
+                srcCursor++;
             }
-        } while (v3 < v1);
+        } while (i < maxLength);
     }
-    a0[v3] = 0;
-    GetStringLength(a1);
+    dst[i] = 0;
+    GetStringLength(src);
 }
 
 s32 CopyStringUpToSize(char *dst, const char *src, s32 size) {

@@ -4,9 +4,9 @@
 s32 MeasureNextChannel(s32 a0);
 
 void MeasureChannelCallback(struct WirelessMessage *message) {
-    u16 v1;
-    u16 v2;
-    s32 v7;
+    u16 channel;
+    u16 ratio;
+    s32 result;
     u16 *p;
 
     if (message->mResultCode != 0) {
@@ -14,22 +14,22 @@ void MeasureChannelCallback(struct WirelessMessage *message) {
         WhSetSysState(9);
         return;
     }
-    v2 = message->mBusyRatio;
-    v1 = message->mReplyState;
+    ratio = message->mBusyRatio;
+    channel = message->mReplyState;
     p = &gWirelessHelperGlobals.mWork->mLowestBusyRatio;
-    if (gWirelessHelperGlobals.mWork->mLowestBusyRatio > v2) {
-        *p = v2;
-        gWirelessHelperGlobals.mWork->mLowestBusyChannelMask = 1 << (v1 - 1);
-    } else if (gWirelessHelperGlobals.mWork->mLowestBusyRatio == v2) {
+    if (gWirelessHelperGlobals.mWork->mLowestBusyRatio > ratio) {
+        *p = ratio;
+        gWirelessHelperGlobals.mWork->mLowestBusyChannelMask = 1 << (channel - 1);
+    } else if (gWirelessHelperGlobals.mWork->mLowestBusyRatio == ratio) {
         gWirelessHelperGlobals.mWork->mLowestBusyChannelMask =
-            gWirelessHelperGlobals.mWork->mLowestBusyChannelMask | (1 << (v1 - 1));
+            gWirelessHelperGlobals.mWork->mLowestBusyChannelMask | (1 << (channel - 1));
     }
-    v7 = MeasureNextChannel((u16) (v1 + 1));
-    if (v7 == 0x18) {
+    result = MeasureNextChannel((u16) (channel + 1));
+    if (result == 0x18) {
         WhSetSysState(7);
         return;
     }
-    if (v7 != 2) {
+    if (result != 2) {
         WhSetSysState(9);
     }
 }

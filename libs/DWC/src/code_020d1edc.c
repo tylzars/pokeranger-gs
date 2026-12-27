@@ -5,18 +5,18 @@
 #include "code_020d5344.h"
 #include "code_020d1f44.h"
 
-void CreateShareWork(s32 a0) {
-    struct PlayerExchangeWork *v1;
+void CreateShareWork(s32 context) {
+    struct PlayerExchangeWork *work;
 
     if (gShareWork) {
         return;
     }
-    CreateShareCommandTable(a0);
-    v1 = AllocMemory(0x3d0, 4);
-    gShareWork = v1;
-    MI_CpuFill8(v1, 0, 0x3d0);
+    CreateShareCommandTable(context);
+    work = AllocMemory(0x3d0, 4);
+    gShareWork = work;
+    MI_CpuFill8(work, 0, 0x3d0);
     gShareWork->mUnused20 = 0x32;
-    gShareWork->mContext = a0;
+    gShareWork->mContext = context;
     SeedRandomFromClock(&gShareWork->mRand);
 }
 

@@ -73,15 +73,15 @@ void RTC_Init(void) {
 }
 
 s32 RTC_GetDateAsync(RTCDate *date, s32 (*callback)(...), s32 arg) {
-    s32 v1;
+    s32 interruptState;
 
-    v1 = OS_DisableInterrupts();
+    interruptState = OS_DisableInterrupts();
     if (gClockRequest.busy != 0) {
-        OS_RestoreInterrupts(v1);
+        OS_RestoreInterrupts(interruptState);
         return 1;
     }
     gClockRequest.busy = 1;
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(interruptState);
     gClockRequest.command = 0;
     gClockRequest.index = 0;
     gClockRequest.buffer = date;
@@ -91,26 +91,26 @@ s32 RTC_GetDateAsync(RTCDate *date, s32 (*callback)(...), s32 arg) {
 }
 
 RTCResult RTC_GetDate(RTCDate *date) {
-    s32 v1;
+    s32 result;
 
-    v1 = RTC_GetDateAsync(date, (s32(*)(...)) RtcGetResultCallback, 0);
-    gClockRequest.mCommonResult = v1;
-    if (v1 == 0) {
+    result = RTC_GetDateAsync(date, (s32(*)(...)) RtcGetResultCallback, 0);
+    gClockRequest.mCommonResult = result;
+    if (result == 0) {
         MicWaitBusy();
     }
     return gClockRequest.mCommonResult;
 }
 
 s32 RTC_GetTimeAsync(RTCTime *time, s32 (*callback)(...), s32 arg) {
-    s32 v1;
+    s32 interruptState;
 
-    v1 = OS_DisableInterrupts();
+    interruptState = OS_DisableInterrupts();
     if (gClockRequest.busy != 0) {
-        OS_RestoreInterrupts(v1);
+        OS_RestoreInterrupts(interruptState);
         return 1;
     }
     gClockRequest.busy = 1;
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(interruptState);
     gClockRequest.command = 1;
     gClockRequest.index = 0;
     gClockRequest.buffer = time;
@@ -120,11 +120,11 @@ s32 RTC_GetTimeAsync(RTCTime *time, s32 (*callback)(...), s32 arg) {
 }
 
 RTCResult RTC_GetTime(RTCTime *time) {
-    s32 v1;
+    s32 result;
 
-    v1 = RTC_GetTimeAsync(time, (s32(*)(...)) RtcGetResultCallback, 0);
-    gClockRequest.mCommonResult = v1;
-    if (v1 == 0) {
+    result = RTC_GetTimeAsync(time, (s32(*)(...)) RtcGetResultCallback, 0);
+    gClockRequest.mCommonResult = result;
+    if (result == 0) {
         MicWaitBusy();
     }
     return gClockRequest.mCommonResult;

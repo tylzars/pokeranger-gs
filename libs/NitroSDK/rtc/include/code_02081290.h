@@ -54,19 +54,21 @@ struct InputPatternParam {
 extern s32 gIsPatternRecognitionInitialized;
 
 void InitPatternRecognition(void);
-void GetPrototypeStrokePoints(struct StrokePointList *a0, struct PrototypeList *a1, struct PrototypeEntry *a2);
-BOOL CopyStrokePointList(struct StrokePointList *a0, struct StrokePointList *a1);
-s32 GetPrototypeSetBufferSize(struct PrototypeList *a0, s32 a1, s32 a2, s32 a3);
-s32 InitPrototypePatternSet(struct PrototypePatternSet *a0, void *a1, struct PrototypeList *a2, s32 a3, s32 a4,
-                            s32 unused);
-s32 GetInputPatternBufferSize(s32 a0, s32 a1);
-s32 InitInputPattern(struct InputPattern *a0, void *a1, struct StrokePointList *a2, s32 a3, s32 a4,
-                     struct InputPatternParam *a5);
-void GetInputPatternStrokes(struct StrokePointList *a0, struct InputPattern *a1);
-void CountPrototypeListSizes(s32 *a0, s32 *a1, s32 *a2, s32 *a3, s32 *a4, struct PrototypeList *a5, s32 a6, s32 a7);
-s32 CalcPrototypeSetBufferSize(s32 a0, s32 a1, s32 a2);
-s32 CalcInputPatternBufferSize(s32 a0, s32 a1);
-s32 SetInputPatternArrays(struct InputPatternArrays *a0, void *a1, s32 a2, s32 a3);
+void GetPrototypeStrokePoints(struct StrokePointList *strokes, struct PrototypeList *prototypes,
+                              struct PrototypeEntry *entry);
+BOOL CopyStrokePointList(struct StrokePointList *source, struct StrokePointList *dest);
+s32 GetPrototypeSetBufferSize(struct PrototypeList *prototypes, s32 kindMask, s32 onlyEnabled, s32 unused);
+s32 InitPrototypePatternSet(struct PrototypePatternSet *patternSet, void *buffer, struct PrototypeList *prototypes,
+                            s32 kindMask, s32 onlyEnabled, s32 unused);
+s32 GetInputPatternBufferSize(s32 maxPointCount, s32 maxStrokeCount);
+s32 InitInputPattern(struct InputPattern *pattern, void *buffer, struct StrokePointList *strokes, s32 maxPointCount,
+                     s32 maxStrokeCount, struct InputPatternParam *param);
+void GetInputPatternStrokes(struct StrokePointList *strokes, struct InputPattern *pattern);
+void CountPrototypeListSizes(s32 *pointCount, s32 *strokeCount, s32 *patternCount, s32 *maxPointCount,
+                             s32 *maxStrokeCount, struct PrototypeList *prototypes, s32 kindMask, s32 onlyEnabled);
+s32 CalcPrototypeSetBufferSize(s32 pointCount, s32 strokeCount, s32 patternCount);
+s32 CalcInputPatternBufferSize(s32 maxPointCount, s32 maxStrokeCount);
+s32 SetInputPatternArrays(struct InputPatternArrays *arrays, void *buffer, s32 maxPointCount, s32 maxStrokeCount);
 
 #ifdef __cplusplus
 }

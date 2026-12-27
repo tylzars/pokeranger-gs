@@ -4,8 +4,8 @@
 #include "fx_cp.h"
 #include "g3_util.h"
 
-static inline fx32 FX_Mul(fx32 v1, fx32 v2) {
-    return (fx32) (((fx64) v1 * v2 + 0x800LL) >> 12);
+static inline fx32 FX_Mul(fx32 multiplicand, fx32 multiplier) {
+    return (fx32) (((fx64) multiplicand * multiplier + 0x800LL) >> 12);
 }
 
 // Rounded product of a 32-bit value and a 64-bit reciprocal (32 fractional bits), as 20.12 fixed point.

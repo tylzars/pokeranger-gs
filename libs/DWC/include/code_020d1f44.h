@@ -26,7 +26,7 @@ struct PlayerExchangeWork {
 extern "C" {
 #endif
 
-void SetShareUpdateFunc(void (*updateFunc)(void), s32 a1);
+void SetShareUpdateFunc(void (*updateFunc)(void), s32 value);
 void UpdateShareConnect(void);
 void UpdateSharePlayerData(void);
 void UpdateShare(void);

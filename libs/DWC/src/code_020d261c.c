@@ -3,15 +3,15 @@
 #include "code_02079d64.h"
 #include "code_020d261c.h"
 
-void InitCommandQueue(struct SendQueue *a0, s32 a1, struct RingBuffer *a2) {
-    s32 v1;
-    struct SendItem *v2;
+void InitCommandQueue(struct SendQueue *queue, s32 itemCount, struct RingBuffer *ring) {
+    s32 itemBytes;
+    struct SendItem *items;
 
-    MI_CpuFill8(a0, 0, 0x20);
-    v1 = a1 << 4;
-    v2 = AllocMemory(v1, 4);
-    a0->mItems = v2;
-    MI_CpuFill8(v2, 0, v1);
-    a0->mItemCount = a1;
-    a0->mRing = a2;
+    MI_CpuFill8(queue, 0, 0x20);
+    itemBytes = itemCount << 4;
+    items = AllocMemory(itemBytes, 4);
+    queue->mItems = items;
+    MI_CpuFill8(items, 0, itemBytes);
+    queue->mItemCount = itemCount;
+    queue->mRing = ring;
 }

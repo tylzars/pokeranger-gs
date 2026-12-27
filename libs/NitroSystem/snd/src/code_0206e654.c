@@ -41,17 +41,17 @@ s32 NNS_SndHeapGetCurrentLevel(NNSSndHeap *heap) {
 }
 
 s32 GetSndHeapSize(s32 heap) {
-    s32 v1;
+    s32 start;
 
-    v1 = *(s32 *) (heap);
-    return *(s32 *) ((u8 *) v1 + 0x1c) - v1;
+    start = *(s32 *) (heap);
+    return *(s32 *) ((u8 *) start + 0x1c) - start;
 }
 
-s32 GetSndHeapFreeSize(s32 a0) {
-    u32 v1;
+s32 GetSndHeapFreeSize(s32 heap) {
+    u32 allocatable;
 
-    v1 = NNS_FndGetAllocatableSizeForFrmHeapEx(*(s32 *) (a0), 0x20);
-    return v1 < 0x20 ? 0 : (v1 - 0x20) & ~0x1f;
+    allocatable = NNS_FndGetAllocatableSizeForFrmHeapEx(*(s32 *) (heap), 0x20);
+    return allocatable < 0x20 ? 0 : (allocatable - 0x20) & ~0x1f;
 }
 
 void InitHeapSection(NNSSndHeapSection *section) {

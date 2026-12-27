@@ -8,52 +8,52 @@
 #include "code_0226da84.h"
 
 s32 GetNotFoundInet(ACHOLD *hold) {
-    s32 v1 __attribute__((aligned(4)));
-    u32 v2;
-    s32 v3;
-    s32 v4;
+    s32 typeOffset __attribute__((aligned(4)));
+    u32 sequence;
+    s32 endState;
+    s32 returnCode;
 
-    v1 = hold->mSpecifiedApType;
-    v2 = hold->mEndSequence;
-    if (v1 == 0) {
-        v1 = hold->mEndType;
+    typeOffset = hold->mSpecifiedApType;
+    sequence = hold->mEndSequence;
+    if (typeOffset == 0) {
+        typeOffset = hold->mEndType;
     }
-    if (v2 < 0xa) {
-        v3 = hold->mEndState;
-        if (v3 == 3) {
-            return 0xffff3864 - v1;
+    if (sequence < 0xa) {
+        endState = hold->mEndState;
+        if (endState == 3) {
+            return 0xffff3864 - typeOffset;
         }
-        if (v3 != 4) {
-            return 0xffff379c - v1;
+        if (endState != 4) {
+            return 0xffff379c - typeOffset;
         }
-        return -0xc800 - v1;
+        return -0xc800 - typeOffset;
     }
-    if (v2 < 0xd) {
-        return 0xffff34e0 - v1;
+    if (sequence < 0xd) {
+        return 0xffff34e0 - typeOffset;
     }
-    v4 = hold->mNetcheckReturnCode;
-    if (v4 == 0) {
-        return 0xffff3cb0 - v1;
+    returnCode = hold->mNetcheckReturnCode;
+    if (returnCode == 0) {
+        return 0xffff3cb0 - typeOffset;
     }
-    if (v4 == -1) {
-        return 0xffff347c - v1;
+    if (returnCode == -1) {
+        return 0xffff347c - typeOffset;
     }
-    if (v4 == -2) {
-        return 0xffff3418 - v1;
+    if (returnCode == -2) {
+        return 0xffff3418 - typeOffset;
     }
-    if (v4 == -3) {
-        return 0xffff33b4 - v1;
+    if (returnCode == -3) {
+        return 0xffff33b4 - typeOffset;
     }
-    if (v4 == -4) {
-        return 0xffff30f8 - v1;
+    if (returnCode == -4) {
+        return 0xffff30f8 - typeOffset;
     }
-    if (v4 == -5) {
-        return 0xffff3094 - v1;
+    if (returnCode == -5) {
+        return 0xffff3094 - typeOffset;
     }
-    if (v4 == -6) {
-        v4 = 0xffff3030 - v1;
+    if (returnCode == -6) {
+        returnCode = 0xffff3030 - typeOffset;
     }
-    return v4;
+    return returnCode;
 }
 
 u8 MakeAroundList(ACWORK *a0);
@@ -95,10 +95,10 @@ const u8 gNintendoWfcSsid[12] = "NINTENDOWFC";
 u8 gNintendoUsbApSsid[9] = "NWCUSBAP";
 
 s32 DWCi_AC_CheckFreespot(s32 bssDesc) {
-    s32 v1;
+    s32 connectType;
 
-    v1 = ((ACWORK *) DWCi_AC_GetMemPtr(AC_MEM_WORK))->mConnectType;
-    if ((v1 == 0 || v1 == 6) && strncmp(bssDesc + 0xc, gFreespotSsid, 8) == 0) {
+    connectType = ((ACWORK *) DWCi_AC_GetMemPtr(AC_MEM_WORK))->mConnectType;
+    if ((connectType == 0 || connectType == 6) && strncmp(bssDesc + 0xc, gFreespotSsid, 8) == 0) {
         return 8;
     }
     return 0;

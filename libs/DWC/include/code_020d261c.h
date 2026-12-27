@@ -9,7 +9,7 @@ struct SendQueue;
 extern "C" {
 #endif
 
-void InitCommandQueue(struct SendQueue *a0, s32 a1, struct RingBuffer *a2);
+void InitCommandQueue(struct SendQueue *queue, s32 itemCount, struct RingBuffer *ring);
 
 #ifdef __cplusplus
 }

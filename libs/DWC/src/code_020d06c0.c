@@ -5,14 +5,14 @@
 #include "code_020d070c.h"
 
 s32 InitBeaconRadio(void) {
-    s32 v1;
+    s32 result;
 
     SetBeaconState(3);
-    v1 = InitializeWmWithFlags(gBeaconDownloadControl.mBeaconDownload, ReceiveBeaconInitReply, 2, 0);
-    if (v1 == 2) {
+    result = InitializeWmWithFlags(gBeaconDownloadControl.mBeaconDownload, ReceiveBeaconInitReply, 2, 0);
+    if (result == 2) {
         return 1;
     }
-    SetBeaconError(v1);
+    SetBeaconError(result);
     SetBeaconState(0xa);
     return 0;
 }

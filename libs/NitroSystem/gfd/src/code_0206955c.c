@@ -80,27 +80,27 @@ fail:
     return 0;
 }
 
-void MergeFreeVramBlocks(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1) {
-    VramRange *v2;
-    NNSiGfdLnkVramBlock *v1;
-    VramRange sp0;
+void MergeFreeVramBlocks(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead) {
+    VramRange *rangePtr;
+    NNSiGfdLnkVramBlock *block;
+    VramRange range;
 
-    v1 = *a0;
-    if (!v1) {
+    block = *freeListHead;
+    if (!block) {
         return;
     }
-    v2 = &sp0;
+    rangePtr = &range;
     do {
-        sp0.mStart = v1->mAddr;
-        sp0.mEnd = v1->mAddr + v1->mSzByte;
-        if (MergeAdjacentVramBlocks(a0, a1, v2) == 0) {
-            v1 = v1->mPBlkNext;
+        range.mStart = block->mAddr;
+        range.mEnd = block->mAddr + block->mSzByte;
+        if (MergeAdjacentVramBlocks(freeListHead, spareListHead, rangePtr) == 0) {
+            block = block->mPBlkNext;
         } else {
-            v1->mAddr = sp0.mStart;
-            v1->mSzByte = sp0.mEnd - sp0.mStart;
-            v1 = *a0;
+            block->mAddr = range.mStart;
+            block->mSzByte = range.mEnd - range.mStart;
+            block = *freeListHead;
         }
-    } while (v1);
+    } while (block);
 }
 
 static inline NNSiGfdLnkVramBlock *NNSi_GfdFreeLnkVram_inline(NNSiGfdLnkVramBlock **p) {
@@ -110,28 +110,28 @@ static inline NNSiGfdLnkVramBlock *NNSi_GfdFreeLnkVram_inline(NNSiGfdLnkVramBloc
     }
     return v;
 }
-s32 NNSi_GfdFreeLnkVram(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead, u32 a2, u32 a3) {
-    NNSiGfdLnkVramBlock *v1;
-    NNSiGfdLnkVramBlock *v2;
-    VramRange sp0;
+s32 NNSi_GfdFreeLnkVram(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead, u32 addr, u32 size) {
+    NNSiGfdLnkVramBlock *block;
+    NNSiGfdLnkVramBlock *head;
+    VramRange range;
 
-    sp0.mStart = a2;
-    sp0.mEnd = a2 + a3;
-    MergeAdjacentVramBlocks(freeListHead, spareListHead, &sp0);
-    v1 = NNSi_GfdFreeLnkVram_inline(spareListHead);
-    if (!v1) {
+    range.mStart = addr;
+    range.mEnd = addr + size;
+    MergeAdjacentVramBlocks(freeListHead, spareListHead, &range);
+    block = NNSi_GfdFreeLnkVram_inline(spareListHead);
+    if (!block) {
         return 0;
     }
-    v1->mAddr = sp0.mStart;
-    v1->mSzByte = sp0.mEnd - sp0.mStart;
-    v1->mPBlkPrev = 0;
-    v1->mPBlkNext = 0;
-    v2 = *freeListHead;
-    if (v2) {
-        v2->mPBlkPrev = v1;
+    block->mAddr = range.mStart;
+    block->mSzByte = range.mEnd - range.mStart;
+    block->mPBlkPrev = 0;
+    block->mPBlkNext = 0;
+    head = *freeListHead;
+    if (head) {
+        head->mPBlkPrev = block;
     }
-    v1->mPBlkNext = *freeListHead;
-    v1->mPBlkPrev = 0;
-    *freeListHead = v1;
+    block->mPBlkNext = *freeListHead;
+    block->mPBlkPrev = 0;
+    *freeListHead = block;
     return 1;
 }

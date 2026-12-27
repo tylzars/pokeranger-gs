@@ -68,34 +68,34 @@ s32 MBi_CommParentSendDLFileInfo(void) {
     return MBi_BlockHeaderEnd(0xea, childMask, mbc);
 }
 
-void MBi_ReloadCache(DataRangeLoadJob *a0) {
-    MBiCacheList *v1;
-    MBiCacheInfo *v2;
-    FSArchive *v3;
-    void *v4;
+void MBi_ReloadCache(DataRangeLoadJob *job) {
+    MBiCacheList *table;
+    MBiCacheInfo *range;
+    FSArchive *archive;
+    void *file;
     s32 start;
-    u8 sp4[72];
+    u8 fileStorage[72];
 
-    v1 = a0->mDataRangeTable;
-    v2 = a0->mDataRange;
-    v3 = FS_FindArchive(v1->mArcName, v1->mArcNameLen);
-    v4 = sp4;
-    if (!v3) {
-        v3 = v1->mArchive;
+    table = job->mDataRangeTable;
+    range = job->mDataRange;
+    archive = FS_FindArchive(table->mArcName, table->mArcNameLen);
+    file = fileStorage;
+    if (!archive) {
+        archive = table->mArchive;
     }
-    FS_InitFile(v4);
-    start = v2->mSrc;
-    if (FS_OpenFileDirect((FSFile *) sp4, v3, start, start + v2->mLen, -1) != 0) {
-        if (v2->mLen == FS_ReadFile((FSFile *) sp4, v2->mPtr, v2->mLen)) {
-            v2->mState = 2;
+    FS_InitFile(file);
+    start = range->mSrc;
+    if (FS_OpenFileDirect((FSFile *) fileStorage, archive, start, start + range->mLen, -1) != 0) {
+        if (range->mLen == FS_ReadFile((FSFile *) fileStorage, range->mPtr, range->mLen)) {
+            range->mState = 2;
         }
-        FS_CloseFile((FSFile *) sp4);
+        FS_CloseFile((FSFile *) fileStorage);
     }
-    if (v2->mState == 2) {
+    if (range->mState == 2) {
         return;
     }
-    v2->mSrc = 0;
-    v2->mState = 2;
+    range->mSrc = 0;
+    range->mState = 2;
 }
 
 extern u32 gNextSendBlockSetMask;
@@ -108,7 +108,7 @@ s32 MBi_CommParentSendBlock(void) {
     MBiCacheList *q;
     DataRangeLoadJob *t;
     MBiCacheInfo *best;
-    MBiCacheInfo *v1;
+    MBiCacheInfo *ranges;
     s32 k;
     u8 i;
 
@@ -146,12 +146,12 @@ s32 MBi_CommParentSendBlock(void) {
             if (q->mLifetime != 0) {
                 q->mLifetime = q->mLifetime - 1;
             } else {
-                v1 = q->mList;
+                ranges = q->mList;
                 best = 0;
                 for (k = 0; k < 4; k++) {
-                    if (v1[k].mState == 2) {
-                        if (best == 0 || best->mSrc > v1[k].mSrc) {
-                            best = &v1[k];
+                    if (ranges[k].mState == 2) {
+                        if (best == 0 || best->mSrc > ranges[k].mSrc) {
+                            best = &ranges[k];
                         }
                     }
                 }

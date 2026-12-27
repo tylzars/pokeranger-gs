@@ -97,7 +97,7 @@ void InitTransferBuffers(void);
 void ResetTransferBuffers(void);
 void ResetTransferAid(s32 aid);
 s32 ResetDisconnectedTransferAids(void);
-s32 StartLinkAndTransfer(s32 a0, s32 a1, s32 a2, s32 a3);
+s32 StartLinkAndTransfer(s32 allocate, s32 isTgidCounted, s32 bufferSize, s32 entryFlag);
 void UpdateRelayState(void);
 void RequestRelayMode(s32 requestedMode);
 

@@ -28,18 +28,19 @@ void WriteCommandListTwoParams(struct CommandListWriter *info, s32 command, s32 
     info->mNextWord[1] = secondParam;
 }
 
-void WriteCommandListThreeParams(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    a0->mNeedsZeroParam = 0;
-    *a0->mCurrent = a1;
-    a0->mNextWord[0] = a2;
-    a0->mNextWord[1] = a3;
-    a0->mNextWord[2] = a4;
+void WriteCommandListThreeParams(struct CommandListWriter *info, s32 command, s32 firstParam, s32 secondParam,
+                                 s32 thirdParam) {
+    info->mNeedsZeroParam = 0;
+    *info->mCurrent = command;
+    info->mNextWord[0] = firstParam;
+    info->mNextWord[1] = secondParam;
+    info->mNextWord[2] = thirdParam;
 }
 
-void WriteCommandListMultMtx43(struct CommandListWriter *a0, s32 a1) {
-    a0->mNeedsZeroParam = 0;
-    *a0->mCurrent = 0x19;
-    MI_Copy48B(a1, a0->mNextWord);
+void WriteCommandListMultMtx43(struct CommandListWriter *info, s32 matrix) {
+    info->mNeedsZeroParam = 0;
+    *info->mCurrent = 0x19;
+    MI_Copy48B(matrix, info->mNextWord);
 }
 
 void AdvanceCommandList(struct CommandListWriter *info, s32 paramCount) {
@@ -58,39 +59,39 @@ void AdvanceCommandList(struct CommandListWriter *info, s32 paramCount) {
     info->mCurrent = (u8 *) info->mNextWord++;
 }
 
-void AddCommandListNop(struct CommandListWriter *a0) {
-    WriteCommandListCommand(a0, 0);
-    AdvanceCommandList(a0, 0);
+void AddCommandListNop(struct CommandListWriter *info) {
+    WriteCommandListCommand(info, 0);
+    AdvanceCommandList(info, 0);
 }
 
-void AddCommandListMtxMode(struct CommandListWriter *a0, s32 a1) {
-    WriteCommandListParam(a0, 0x10, a1);
-    AdvanceCommandList(a0, 1);
+void AddCommandListMtxMode(struct CommandListWriter *info, s32 mode) {
+    WriteCommandListParam(info, 0x10, mode);
+    AdvanceCommandList(info, 1);
 }
 
-void AddCommandListMtxPop(struct CommandListWriter *a0, s32 a1) {
-    WriteCommandListParam(a0, 0x12, a1);
-    AdvanceCommandList(a0, 1);
+void AddCommandListMtxPop(struct CommandListWriter *info, s32 count) {
+    WriteCommandListParam(info, 0x12, count);
+    AdvanceCommandList(info, 1);
 }
 
-void AddCommandListMtxIdentity(struct CommandListWriter *a0) {
-    WriteCommandListCommand(a0, 0x15);
-    AdvanceCommandList(a0, 0);
+void AddCommandListMtxIdentity(struct CommandListWriter *info) {
+    WriteCommandListCommand(info, 0x15);
+    AdvanceCommandList(info, 0);
 }
 
-void AddCommandListMultMtx43(struct CommandListWriter *a0, const void *a1) {
-    WriteCommandListMultMtx43(a0, a1);
-    AdvanceCommandList(a0, 0xc);
+void AddCommandListMultMtx43(struct CommandListWriter *info, const void *matrix) {
+    WriteCommandListMultMtx43(info, matrix);
+    AdvanceCommandList(info, 0xc);
 }
 
-void AddCommandListScale(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3) {
-    WriteCommandListThreeParams(a0, 0x1b, a1, a2, a3);
-    AdvanceCommandList(a0, 3);
+void AddCommandListScale(struct CommandListWriter *info, s32 x, s32 y, s32 z) {
+    WriteCommandListThreeParams(info, 0x1b, x, y, z);
+    AdvanceCommandList(info, 3);
 }
 
-void AddCommandListTranslate(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3) {
-    WriteCommandListThreeParams(a0, 0x1c, a1, a2, a3);
-    AdvanceCommandList(a0, 3);
+void AddCommandListTranslate(struct CommandListWriter *info, s32 x, s32 y, s32 z) {
+    WriteCommandListThreeParams(info, 0x1c, x, y, z);
+    AdvanceCommandList(info, 3);
 }
 
 void AddCommandListColor(struct CommandListWriter *info, s32 color) {
@@ -113,9 +114,9 @@ void AddCommandListVertexXy(struct CommandListWriter *info, s16 x, s16 y) {
     AdvanceCommandList(info, 1);
 }
 
-void AddCommandListVertexDiff(struct CommandListWriter *a0, s16 a1, s16 a2, s32 a3) {
-    WriteCommandListParam(a0, 0x28, (a1 & 0x3ff) | (u32) (a2 << 0x16) >> 0xc | (u32) (a3 << 0x16) >> 2);
-    AdvanceCommandList(a0, 1);
+void AddCommandListVertexDiff(struct CommandListWriter *info, s16 xDiff, s16 yDiff, s32 zDiff) {
+    WriteCommandListParam(info, 0x28, (xDiff & 0x3ff) | (u32) (yDiff << 0x16) >> 0xc | (u32) (zDiff << 0x16) >> 2);
+    AdvanceCommandList(info, 1);
 }
 
 void AddCommandListPolygonAttr(struct CommandListWriter *info, s32 lightMask, s32 polygonMode, s32 cullMode,

@@ -22,19 +22,19 @@ void WhSetParentParamCallback(struct WirelessMessage *message) {
 }
 
 s32 WhStartParent(void) {
-    WMStatus *v1;
-    s32 v2;
+    WMStatus *status;
+    s32 result;
 
     if ((u32) (gWirelessHelperGlobals.mWork->mSysState - 4) <= 2) {
         return 1;
     }
-    v1 = WMi_GetStatusAddress();
-    DC_InvalidateRange(&v1->mUnk_198, 4);
-    v1->mUnk_198 = 0;
-    DC_FlushRange(&v1->mUnk_198, 4);
-    v2 = WM_StartParent(WhStartParentCallbackTwin);
-    if (v2 != 2) {
-        WhSetError(v2);
+    status = WMi_GetStatusAddress();
+    DC_InvalidateRange(&status->mUnk_198, 4);
+    status->mUnk_198 = 0;
+    DC_FlushRange(&status->mUnk_198, 4);
+    result = WM_StartParent(WhStartParentCallbackTwin);
+    if (result != 2) {
+        WhSetError(result);
         return 0;
     }
     gWirelessHelperGlobals.mWork->mAid = 0;

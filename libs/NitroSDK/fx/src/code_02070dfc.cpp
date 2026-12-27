@@ -3,11 +3,11 @@
 #include "code_02070dfc.h"
 
 #pragma thumb on
-void *MTX_Rot22_(void *a0, s32 a1, s32 a2) {
-    ((s32 *) a0)[0] = a2;
-    ((s32 *) a0)[1] = a1;
-    ((s32 *) a0)[2] = -a1;
-    ((s32 *) a0)[3] = a2;
-    return a0;
+void *MTX_Rot22_(void *matrix, s32 sinValue, s32 cosValue) {
+    ((s32 *) matrix)[0] = cosValue;
+    ((s32 *) matrix)[1] = sinValue;
+    ((s32 *) matrix)[2] = -sinValue;
+    ((s32 *) matrix)[3] = cosValue;
+    return matrix;
 }
 #pragma thumb off

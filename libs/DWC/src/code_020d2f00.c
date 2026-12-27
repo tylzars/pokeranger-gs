@@ -160,34 +160,33 @@ void ResetTransferAid(s32 aid) {
 }
 
 s32 ResetDisconnectedTransferAids(void) {
-    u32 v1;
-    u32 v2;
+    u32 aid;
+    u32 shiftedNextAid;
 
-    for (v1 = 1; v1 < 8; v1 = v2 >> 0x10) {
-        if (IsAidConnected(v1) == 0 && gTransferState.mWork->mAwaitingStart[v1] == 0 &&
-            IsAlone() == 0) {
-            ResetTransferAid(v1);
+    for (aid = 1; aid < 8; aid = shiftedNextAid >> 0x10) {
+        if (IsAidConnected(aid) == 0 && gTransferState.mWork->mAwaitingStart[aid] == 0 && IsAlone() == 0) {
+            ResetTransferAid(aid);
         }
-        v2 = v1 + 1 << 0x10;
+        shiftedNextAid = aid + 1 << 0x10;
     }
-    return v2;
+    return shiftedNextAid;
 }
 
-s32 StartLinkAndTransfer(s32 a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1;
+s32 StartLinkAndTransfer(s32 allocate, s32 isTgidCounted, s32 bufferSize, s32 entryFlag) {
+    s32 result;
 
-    v1 = 1;
+    result = 1;
     if (GetSessionMode() < 0x13) {
-        v1 = StartLinkConnection(a0, a1, a3);
+        result = StartLinkConnection(allocate, isTgidCounted, entryFlag);
     }
-    CreateTransferWork(a0, a2);
-    return v1;
+    CreateTransferWork(allocate, bufferSize);
+    return result;
 }
 
 void UpdateRelayState(void) {
-    s32 v1;
+    s32 isChanged;
 
-    v1 = 0;
+    isChanged = 0;
     if (GetOwnAid() == 0) {
         if (gSendStates.mParentSendState != 4) {
             return;
@@ -199,13 +198,13 @@ void UpdateRelayState(void) {
     }
     if (gTransferState.mWork->mRelayState == 2) {
         gTransferState.mWork->mRelayState = 0;
-        v1 = 1;
+        isChanged = 1;
     }
     if (gTransferState.mWork->mRelayState == 3) {
-        v1 = 1;
-        gTransferState.mWork->mRelayState = v1;
+        isChanged = 1;
+        gTransferState.mWork->mRelayState = isChanged;
     }
-    if (v1 != 0) {
+    if (isChanged != 0) {
         ResetTransferBuffers();
     }
     UpdateRelayRequest();

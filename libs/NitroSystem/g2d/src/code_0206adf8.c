@@ -21,9 +21,9 @@ const u32 gObjShapes[4][4] = {{0, 0x4000, 0x40004000, 0},
 s32 GetCharIndex1D(u32 charX, u32 charY, s32 areaWidth, s32 areaHeight, s32 objWidthShift, s32 objHeightShift) {
     s32 charIdx;
     s32 h;
-    u32 v4;
+    u32 fillBits;
     const u8 *p;
-    u32 v2;
+    u32 widthOrIndex;
     u32 alignedHeight;
     s32 w;
     u32 m;
@@ -32,39 +32,39 @@ s32 GetCharIndex1D(u32 charX, u32 charY, s32 areaWidth, s32 areaHeight, s32 objW
     h = objHeightShift;
     charIdx = 0;
     while (1) {
-        v4 = -1;
-        v2 = areaWidth & (v4 << w);
-        alignedHeight = areaHeight & (v4 << h);
+        fillBits = -1;
+        widthOrIndex = areaWidth & (fillBits << w);
+        alignedHeight = areaHeight & (fillBits << h);
         if (alignedHeight <= charY) {
             charIdx += areaWidth * alignedHeight;
-            if (v2 <= charX) {
-                charIdx += v2 * (areaHeight - alignedHeight);
-                charX -= v2;
+            if (widthOrIndex <= charX) {
+                charIdx += widthOrIndex * (areaHeight - alignedHeight);
+                charX -= widthOrIndex;
                 charY -= alignedHeight;
-                areaWidth -= v2;
+                areaWidth -= widthOrIndex;
                 areaHeight -= alignedHeight;
             } else {
-                areaWidth = v2;
+                areaWidth = widthOrIndex;
                 charY -= alignedHeight;
                 areaHeight -= alignedHeight;
             }
         } else {
-            m = ~(v4 << h);
-            if (v2 <= charX) {
-                charIdx += v2 * alignedHeight;
+            m = ~(fillBits << h);
+            if (widthOrIndex <= charX) {
+                charIdx += widthOrIndex * alignedHeight;
                 areaHeight = alignedHeight;
-                charX -= v2;
-                areaWidth -= v2;
+                charX -= widthOrIndex;
+                areaWidth -= widthOrIndex;
             } else {
-                charIdx += v2 * (charY & (v4 << h));
-                v2 = charX & (v4 << w);
-                v4 = ~(v4 << w);
-                v2 = charIdx + (v2 << h);
+                charIdx += widthOrIndex * (charY & (fillBits << h));
+                widthOrIndex = charX & (fillBits << w);
+                fillBits = ~(fillBits << w);
+                widthOrIndex = charIdx + (widthOrIndex << h);
                 charY &= m;
-                v2 += charY << w;
-                charX &= v4;
-                v2 += charX;
-                return v2;
+                widthOrIndex += charY << w;
+                charX &= fillBits;
+                widthOrIndex += charX;
+                return widthOrIndex;
             }
         }
         if (areaWidth >= 8) {
@@ -504,7 +504,7 @@ void ClearAreaLine(NNSG2dCharCanvas *pCanvas, u32 color, s32 areaX, s32 areaY, s
     u8 *charData;
     s32 rowOffset;
     s32 colOffset;
-    s32 v16;
+    s32 clippedSize;
     u8 dstBpp;
 
     dstBpp = pCanvas->mDstBpp;
@@ -531,11 +531,11 @@ void ClearAreaLine(NNSG2dCharCanvas *pCanvas, u32 color, s32 areaX, s32 areaY, s
         } else {
             rowOffset = 0;
         }
-        v16 = yEnd - pixelY;
-        if (v16 > 8) {
-            v16 = 8;
+        clippedSize = yEnd - pixelY;
+        if (clippedSize > 8) {
+            clippedSize = 8;
         }
-        rows = v16 - rowOffset;
+        rows = clippedSize - rowOffset;
         charData = pRow;
         for (pixelX = xAligned; pixelX < xEndAligned; pixelX += 8) {
             if (pixelX < areaX) {
@@ -543,12 +543,12 @@ void ClearAreaLine(NNSG2dCharCanvas *pCanvas, u32 color, s32 areaX, s32 areaY, s
             } else {
                 colOffset = 0;
             }
-            v16 = xEnd - pixelX;
-            if (v16 > 8) {
-                v16 = 8;
+            clippedSize = xEnd - pixelX;
+            if (clippedSize > 8) {
+                clippedSize = 8;
             }
-            v16 -= colOffset;
-            ClearChar(charData, colOffset, rowOffset, v16, rows, color, dstBpp);
+            clippedSize -= colOffset;
+            ClearChar(charData, colOffset, rowOffset, clippedSize, rows, color, dstBpp);
             charData += bytesPerChar;
         }
         pRow += rowStep;
@@ -700,23 +700,23 @@ void NNS_G2dCharCanvasInitForBG(void *pCanvas, void *charBase, s32 areaWidth, s3
 }
 
 void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *pCanvas, void *charBase, s32 areaWidth, s32 areaHeight, s32 colorMode) {
-    union ObjSizeShifts v1;
-    const u8 *v2;
-    s32 v3;
-    s32 v4;
+    union ObjSizeShifts objSizeWord;
+    const u8 *objSize;
+    s32 heightIndex;
+    s32 widthIndex;
 
     if (areaWidth >= 8) {
-        v4 = 3;
+        widthIndex = 3;
     } else {
-        v4 = 31 - GetCharIndex1D_inline(areaWidth);
+        widthIndex = 31 - GetCharIndex1D_inline(areaWidth);
     }
     if (areaHeight >= 8) {
-        v3 = 3;
+        heightIndex = 3;
     } else {
-        v3 = 31 - GetCharIndex1D_inline(areaHeight);
+        heightIndex = 31 - GetCharIndex1D_inline(areaHeight);
     }
-    v2 = gObjSizes[v3][v4];
-    v1.mShifts.mWidthShift = v2[0];
-    v1.mShifts.mHeightShift = v2[1];
-    InitCharCanvas(pCanvas, charBase, areaWidth, areaHeight, colorMode, &gObj1DCharCanvasVtable, v1.mPacked);
+    objSize = gObjSizes[heightIndex][widthIndex];
+    objSizeWord.mShifts.mWidthShift = objSize[0];
+    objSizeWord.mShifts.mHeightShift = objSize[1];
+    InitCharCanvas(pCanvas, charBase, areaWidth, areaHeight, colorMode, &gObj1DCharCanvasVtable, objSizeWord.mPacked);
 }

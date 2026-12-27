@@ -12,98 +12,98 @@
 #include "code_02270ad4.h"
 #include "code_022736a4.h"
 
-s32 FillAuthPostData(struct AuthPostData *a0, DWCWiFiInfo *a1) {
-    s32 v5;
-    u8 *v3;
-    char(*v4)[2];
-    s32 v6;
-    s32 v7;
-    u8 *v8;
-    char(*v9)[2];
-    s32 v10;
-    u32 v11;
-    void *v12;
-    u16 sp14;
-    u8 sp16[6];
-    RTCDate sp28;
-    RTCTime sp1c;
-    OSOwnerInfo sp38;
+s32 FillAuthPostData(struct AuthPostData *postData, DWCWiFiInfo *wifiInfo) {
+    s32 i;
+    u8 *macSource;
+    char(*macText)[2];
+    s32 macByte;
+    s32 interruptState;
+    u8 *apMac;
+    char(*bssidText)[2];
+    s32 j;
+    u32 apType;
+    void *essid;
+    u16 essidLength;
+    u8 macAddress[6];
+    RTCDate date;
+    RTCTime time;
+    OSOwnerInfo owner;
 
-    MI_CpuFill8(a0, 0, 0x94);
-    if (a1->mAttestedUserId != 0) {
-        OS_SNPrintf(a0->mUserid, 0xe, (u8 *) "%013llu", a1->mAttestedUserId);
+    MI_CpuFill8(postData, 0, 0x94);
+    if (wifiInfo->mAttestedUserId != 0) {
+        OS_SNPrintf(postData->mUserid, 0xe, (u8 *) "%013llu", wifiInfo->mAttestedUserId);
     } else {
-        OS_SNPrintf(a0->mUserid, 0xe, (u8 *) "%013llu", a1->mNotAttestedId);
+        OS_SNPrintf(postData->mUserid, 0xe, (u8 *) "%013llu", wifiInfo->mNotAttestedId);
     }
-    OS_SNPrintf(a0->mPasswd, 7, (u8 *) "%03u", a1->mPass);
+    OS_SNPrintf(postData->mPasswd, 7, (u8 *) "%03u", wifiInfo->mPass);
     if (*(vu8 *) 0x27ffe0c == 0) {
         OS_Terminate();
     }
-    MI_CpuCopy8((void *) 0x27ffe0c, a0->mGamecd, 4);
+    MI_CpuCopy8((void *) 0x27ffe0c, postData->mGamecd, 4);
     if (*(vu8 *) 0x27ffe10 == 0) {
         OS_Terminate();
     }
-    MI_CpuCopy8((void *) 0x27ffe10, a0->mMakercd, 2);
-    a0->mUnitcd[0] = 0x30;
-    OS_GetMacAddress(sp16);
-    v3 = sp16;
-    v4 = (char(*)[2]) a0->mMacadr;
-    v5 = 0;
+    MI_CpuCopy8((void *) 0x27ffe10, postData->mMakercd, 2);
+    postData->mUnitcd[0] = 0x30;
+    OS_GetMacAddress(macAddress);
+    macSource = macAddress;
+    macText = (char(*)[2]) postData->mMacadr;
+    i = 0;
     do {
-        v6 = *v3;
-        v3++;
-        OS_SPrintf(*v4, (const char *) "%02x", v6);
-        v5++;
-        v4++;
-    } while (v5 < 6);
-    OS_GetOwnerInfo(&sp38);
-    if (sp38.language >= 8) {
-        sp38.language = 1;
+        macByte = *macSource;
+        macSource++;
+        OS_SPrintf(*macText, (const char *) "%02x", macByte);
+        i++;
+        macText++;
+    } while (i < 6);
+    OS_GetOwnerInfo(&owner);
+    if (owner.language >= 8) {
+        owner.language = 1;
     }
-    OS_SNPrintf(a0->mLang, 3, (u8 *) "%02x", sp38.language);
-    MI_CpuCopy8(sp38.nickName, a0->mDevname, 0x14);
-    OS_SNPrintf(a0->mBirth, 5, (u8 *) "%02x%02x", sp38.birthMonth, sp38.birthDay);
-    if (GetDateAndTime(&sp28, &sp1c) != 0) {
+    OS_SNPrintf(postData->mLang, 3, (u8 *) "%02x", owner.language);
+    MI_CpuCopy8(owner.nickName, postData->mDevname, 0x14);
+    OS_SNPrintf(postData->mBirth, 5, (u8 *) "%02x%02x", owner.birthMonth, owner.birthDay);
+    if (GetDateAndTime(&date, &time) != 0) {
         return 0;
     }
-    OS_SNPrintf(a0->mDevtime, 0xd, (u8 *) "%02d%02d%02d%02d%02d%02d", sp28.year, sp28.month, sp28.day, sp1c.mHour,
-                sp1c.mMinute, sp1c.mSecond);
-    v7 = OS_DisableInterrupts();
-    v8 = WCM_GetApMacAddress();
-    DC_InvalidateRange(v8, 6);
-    if (!v8) {
-        OS_RestoreInterrupts(v7);
+    OS_SNPrintf(postData->mDevtime, 0xd, (u8 *) "%02d%02d%02d%02d%02d%02d", date.year, date.month, date.day, time.mHour,
+                time.mMinute, time.mSecond);
+    interruptState = OS_DisableInterrupts();
+    apMac = WCM_GetApMacAddress();
+    DC_InvalidateRange(apMac, 6);
+    if (!apMac) {
+        OS_RestoreInterrupts(interruptState);
         return 0;
     }
-    v9 = (char(*)[2]) a0->mBssid;
-    v10 = 0;
+    bssidText = (char(*)[2]) postData->mBssid;
+    j = 0;
     do {
-        OS_SPrintf(*v9, (const char *) "%02x", v8[v10]);
-        v10++;
-        v9++;
-    } while (v10 < 6);
-    v11 = GetApType();
-    if (v11 == 0xff || v11 > 0x63) {
-        v11 = 0x63;
+        OS_SPrintf(*bssidText, (const char *) "%02x", apMac[j]);
+        j++;
+        bssidText++;
+    } while (j < 6);
+    apType = GetApType();
+    if (apType == 0xff || apType > 0x63) {
+        apType = 0x63;
     }
-    OS_SNPrintf(a0->mApinfo, 0xe, (u8 *) "%02d:0000000-00", v11);
-    v12 = WCM_GetApEssid(&sp14);
-    DC_InvalidateRange(v12, 0x20);
-    if (!v12) {
-        OS_RestoreInterrupts(v7);
+    OS_SNPrintf(postData->mApinfo, 0xe, (u8 *) "%02d:0000000-00", apType);
+    essid = WCM_GetApEssid(&essidLength);
+    DC_InvalidateRange(essid, 0x20);
+    if (!essid) {
+        OS_RestoreInterrupts(interruptState);
         return 0;
     }
-    MI_CpuCopy8(v12, a0->mSsid, 0x20);
-    CopyApPostalCode((a0->mApinfo + 3));
-    OS_RestoreInterrupts(v7);
+    MI_CpuCopy8(essid, postData->mSsid, 0x20);
+    CopyApPostalCode((postData->mApinfo + 3));
+    OS_RestoreInterrupts(interruptState);
     return 1;
 }
 
 s32 AddAuthPostItems(struct Http *http, struct AuthPostData *postData, s32 addsSsid) {
-    u8 sp4[36];
+    u8 text[36];
 
-    OS_SNPrintf(sp4, 0x21, (u8 *) "%03d%03d", 3, 1);
-    if (DWC_Http_Add_PostBase64Item(http, (u8 *) "sdkver", sp4, strlen(sp4)) != 0) {
+    OS_SNPrintf(text, 0x21, (u8 *) "%03d%03d", 3, 1);
+    if (DWC_Http_Add_PostBase64Item(http, (u8 *) "sdkver", text, strlen(text)) != 0) {
         return 0;
     }
     if (DWC_Http_Add_PostBase64Item(http, (u8 *) "userid", postData->mUserid, strlen(postData->mUserid)) != 0) {
@@ -146,8 +146,8 @@ s32 AddAuthPostItems(struct Http *http, struct AuthPostData *postData, s32 addsS
         DWC_Http_Add_PostBase64Item(http, (u8 *) "ssid", postData->mSsid, strlen(postData->mSsid)) != 0) {
         return 0;
     }
-    OS_SNPrintf(sp4, 0x21, (u8 *) "Nitro WiFi SDK/%d.%d", 3, 1);
-    if (DWC_Http_Add_HeaderItem(http, (u8 *) "User-Agent", sp4) != 0) {
+    OS_SNPrintf(text, 0x21, (u8 *) "Nitro WiFi SDK/%d.%d", 3, 1);
+    if (DWC_Http_Add_HeaderItem(http, (u8 *) "User-Agent", text) != 0) {
         return 0;
     }
     return DWC_Http_Add_HeaderItem(http, (u8 *) "HTTP_X_GAMECD", postData->mGamecd) == 0;

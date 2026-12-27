@@ -3,7 +3,7 @@
 #include "code_02074b58.h"
 #include "code_02074eec.h"
 
-void AddCommandListViewport(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    WriteCommandListParam(a0, 0x60, a1 | (a2 << 8) | (a3 << 0x10) | (a4 << 0x18));
-    AdvanceCommandList(a0, 1);
+void AddCommandListViewport(void *info, s32 firstX, s32 firstY, s32 secondX, s32 secondY) {
+    WriteCommandListParam(info, 0x60, firstX | (firstY << 8) | (secondX << 0x10) | (secondY << 0x18));
+    AdvanceCommandList(info, 1);
 }

@@ -2,7 +2,7 @@
 #include "code_0229f328.h"
 #include "code_0229f438.h"
 
-s32 SOC_Shutdown(s32 descriptor, s32 a1) {
+s32 SOC_Shutdown(s32 descriptor, s32 unused) {
     return SOCL_Shutdown((SOCLSocket *) descriptor);
 }
 

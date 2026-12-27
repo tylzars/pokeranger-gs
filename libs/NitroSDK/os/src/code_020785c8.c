@@ -3,23 +3,23 @@
 #include "code_02078534.h"
 #include "code_020785c8.h"
 
-s32 AllocFromArenaHi(s32 a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    u32 v3;
+s32 AllocFromArenaHi(s32 arenaId, s32 size, s32 align) {
+    s32 arenaHi;
+    s32 unused;
+    u32 block;
 
-    v1 = OS_GetArenaHi(a0);
-    if (v1 == 0) {
+    arenaHi = OS_GetArenaHi(arenaId);
+    if (arenaHi == 0) {
         return 0;
     }
-    v3 = v1 & ~(a2 - 1);
-    v3 -= a1;
-    v3 &= ~(a2 - 1);
-    if (v3 < (u32) OS_GetArenaLo(a0)) {
+    block = arenaHi & ~(align - 1);
+    block -= size;
+    block &= ~(align - 1);
+    if (block < (u32) OS_GetArenaLo(arenaId)) {
         return 0;
     }
-    OS_SetArenaHi(a0, v3);
-    return v3;
+    OS_SetArenaHi(arenaId, block);
+    return block;
 }
 
 // clang-format off

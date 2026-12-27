@@ -9,62 +9,62 @@
 #include "code_020d5344.h"
 #include "code_020d261c.h"
 
-s32 LoopForever(s32 a0) {
+s32 LoopForever(s32 unused) {
     while (TRUE) {
     }
 }
 
 void *AllocMemory(s32 a0, s32 a1);
 
-s32 CreateTransferWork(s32 a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    struct SessionCommWork *v3;
-    struct SessionCommWork *v4;
-    struct SessionCommWork *v5;
-    struct SessionCommWork *v6;
-    struct SessionCommWork *v7;
-    s32 v8;
+s32 CreateTransferWork(s32 allocate, s32 bufferSize) {
+    s32 isReused;
+    s32 playerCount;
+    struct SessionCommWork *work;
+    struct SessionCommWork *largeWork;
+    struct SessionCommWork *largeParentWork;
+    struct SessionCommWork *smallWork;
+    struct SessionCommWork *smallParentWork;
+    s32 i;
 
-    v1 = 0;
-    gTransferState.mUpdated = v1;
-    if (a0 != 0) {
-        v2 = GetModeMaxEntry((u16) GetSessionMode()) + 1;
+    isReused = 0;
+    gTransferState.mUpdated = isReused;
+    if (allocate != 0) {
+        playerCount = GetModeMaxEntry((u16) GetSessionMode()) + 1;
         if (gTransferState.mWork) {
             return 1;
         }
-        CreateSyncWork(v1);
-        v3 = AllocMemory(0x688, 4);
-        gTransferState.mWork = v3;
-        MI_CpuFill8(v3, v1, 0x688);
-        gTransferState.mWork->mRingSize = a1 + 0x40;
-        gTransferState.mWork->mRelayState = v1;
+        CreateSyncWork(isReused);
+        work = AllocMemory(0x688, 4);
+        gTransferState.mWork = work;
+        MI_CpuFill8(work, isReused, 0x688);
+        gTransferState.mWork->mRingSize = bufferSize + 0x40;
+        gTransferState.mWork->mRelayState = isReused;
         gTransferState.mWork->mUnused67a = 0x1b;
         gTransferState.mWork->mParentRecvRingData = AllocMemory(gTransferState.mWork->mRingSize << 1, 4);
         gTransferState.mWork->mCommandBuf = AllocMemory(gTransferState.mWork->mRingSize, 4);
-        gTransferState.mWork->mRecvRingData = AllocMemory(v2 * gTransferState.mWork->mRingSize, 4);
-        gTransferState.mWork->mRelayRingData = AllocMemory(v2 * gTransferState.mWork->mRingSize, 4);
+        gTransferState.mWork->mRecvRingData = AllocMemory(playerCount * gTransferState.mWork->mRingSize, 4);
+        gTransferState.mWork->mRelayRingData = AllocMemory(playerCount * gTransferState.mWork->mRingSize, 4);
         if (GetSessionMode() == 0xa) {
-            v4 = gTransferState.mWork;
-            InitCommandQueue(&v4->mSendQueue, 0x64, &v4->mSendRing);
-            v5 = gTransferState.mWork;
-            InitCommandQueue(&v5->mParentSendQueue, 0x320, &v5->mParentSendRing);
+            largeWork = gTransferState.mWork;
+            InitCommandQueue(&largeWork->mSendQueue, 0x64, &largeWork->mSendRing);
+            largeParentWork = gTransferState.mWork;
+            InitCommandQueue(&largeParentWork->mParentSendQueue, 0x320, &largeParentWork->mParentSendRing);
         } else {
-            v6 = gTransferState.mWork;
-            InitCommandQueue(&v6->mSendQueue, 0x14, &v6->mSendRing);
-            v7 = gTransferState.mWork;
-            InitCommandQueue(&v7->mParentSendQueue, 0x118, &v7->mParentSendRing);
+            smallWork = gTransferState.mWork;
+            InitCommandQueue(&smallWork->mSendQueue, 0x14, &smallWork->mSendRing);
+            smallParentWork = gTransferState.mWork;
+            InitCommandQueue(&smallParentWork->mParentSendQueue, 0x118, &smallParentWork->mParentSendRing);
         }
     } else {
-        v1 = 1;
+        isReused = 1;
     }
-    v8 = 0;
-    gTransferState.mWork->mConnectedBitmap = v8;
+    i = 0;
+    gTransferState.mWork->mConnectedBitmap = i;
     do {
-        gTransferState.mWork->mSkipFirst[8 + v8] = 0xff;
-        v8++;
-    } while (v8 < 4);
-    if (v1 == 0) {
+        gTransferState.mWork->mSkipFirst[8 + i] = 0xff;
+        i++;
+    } while (i < 4);
+    if (isReused == 0) {
         InitTransferBuffers();
     }
     SeedRandomFromClock(&gTransferState.mWork->mRand);

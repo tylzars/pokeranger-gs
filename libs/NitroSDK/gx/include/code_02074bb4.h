@@ -8,7 +8,7 @@ struct CommandListWriter;
 extern "C" {
 #endif
 
-void AddCommandListMtxMode(struct CommandListWriter *a0, s32 a1);
+void AddCommandListMtxMode(struct CommandListWriter *info, s32 mode);
 
 #ifdef __cplusplus
 }

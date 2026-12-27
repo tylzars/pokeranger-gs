@@ -9,7 +9,7 @@ extern "C" {
 #endif
 
 void FinishRecvCommand(s32 aid, s32 command, s32 size, void *data, struct RecvCommand *recvCommand);
-void ReadRecvCommands(struct RingBuffer *ring, s32 aid, void *buf, s32 a3, struct RecvCommand *recvCommand);
+void ReadRecvCommands(struct RingBuffer *ring, s32 aid, void *buf, s32 unused, struct RecvCommand *recvCommand);
 void ReadParentRecvRing(void);
 void ReadRecvRings(void);
 s32 IsAidConnected(s32 aid);

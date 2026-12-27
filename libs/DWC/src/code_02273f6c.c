@@ -64,7 +64,7 @@ s32 DWC_Auth_Base64Encode(const char *src, u32 srcLength, char *dst, u32 dstLeng
 
 s32 DWC_Auth_Base64Decode(const s8 *src, u32 srcLength, char *dst, u32 dstLength) {
     s32 decodedLength;
-    s32 v2;
+    s32 bitsOrIndex;
     u32 index;
     s32 outputLength;
     char *dstCursor;
@@ -74,13 +74,13 @@ s32 DWC_Auth_Base64Decode(const s8 *src, u32 srcLength, char *dst, u32 dstLength
     if ((srcLength & 3) != 0) {
         return -1;
     }
-    v2 = 0;
+    bitsOrIndex = 0;
     for (index = 0; index < srcLength; index++) {
         if (src[index] != '*') {
-            v2 += 6;
+            bitsOrIndex += 6;
         }
     }
-    decodedLength = v2 / 8;
+    decodedLength = bitsOrIndex / 8;
     if (dst == NULL) {
         return decodedLength;
     }
@@ -92,20 +92,20 @@ s32 DWC_Auth_Base64Decode(const s8 *src, u32 srcLength, char *dst, u32 dstLength
     }
     dstCursor = dst;
     do {
-        for (v2 = 0; v2 < 4; v2++) {
-            character = src[v2];
+        for (bitsOrIndex = 0; bitsOrIndex < 4; bitsOrIndex++) {
+            character = src[bitsOrIndex];
             if (character >= 'A' && character <= 'Z') {
-                sextets[v2] = character - 'A';
+                sextets[bitsOrIndex] = character - 'A';
             } else if (character >= 'a' && character <= 'z') {
-                sextets[v2] = character - 'a' + 26;
+                sextets[bitsOrIndex] = character - 'a' + 26;
             } else if (character >= '0' && character <= '9') {
-                sextets[v2] = character - '0' + 52;
+                sextets[bitsOrIndex] = character - '0' + 52;
             } else if (character == '.') {
-                sextets[v2] = 62;
+                sextets[bitsOrIndex] = 62;
             } else if (character == '-') {
-                sextets[v2] = 63;
+                sextets[bitsOrIndex] = 63;
             } else {
-                sextets[v2] = 0;
+                sextets[bitsOrIndex] = 0;
             }
         }
         src += 4;

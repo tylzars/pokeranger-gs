@@ -37,8 +37,8 @@ void DWCi_AC_FreeAll(void);
 s32 InitDwcAndHeap(void *unused);
 s32 UpdateInetConnect(struct InetConnect *work);
 void *AllocDwcMemory(s32 name, s32 size, s32 align);
-void FreeDwcMemory(s32 a0, void *a1);
-void RunMainLoopWithBuffer(struct InetConnect *a0);
+void FreeDwcMemory(s32 name, void *block);
+void RunMainLoopWithBuffer(struct InetConnect *unused);
 s32 GetMainLoopLanguageIndex(void);
 
 #ifdef __cplusplus

@@ -18,72 +18,72 @@ void AddVramBlockSize(s32 addr, s32 size, s32 *total) {
     }
 }
 
-s32 MergeAdjacentVramBlocks(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, VramRange *a2) {
-    NNSiGfdLnkVramBlock *v1;
-    s32 v3;
-    NNSiGfdLnkVramBlock *v4;
-    s32 v2;
-    NNSiGfdLnkVramBlock *v5;
-    NNSiGfdLnkVramBlock *v6;
-    NNSiGfdLnkVramBlock *v7;
-    s32 v8;
-    NNSiGfdLnkVramBlock *v9;
-    NNSiGfdLnkVramBlock *v10;
-    NNSiGfdLnkVramBlock *v11;
+s32 MergeAdjacentVramBlocks(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead, VramRange *range) {
+    NNSiGfdLnkVramBlock *block;
+    s32 addr;
+    NNSiGfdLnkVramBlock *next;
+    s32 isMerged;
+    NNSiGfdLnkVramBlock *prev;
+    NNSiGfdLnkVramBlock *nextBlock;
+    NNSiGfdLnkVramBlock *spareHead;
+    s32 blockAddr;
+    NNSiGfdLnkVramBlock *beforeBlock;
+    NNSiGfdLnkVramBlock *afterBlock;
+    NNSiGfdLnkVramBlock *oldSpareHead;
 
-    v1 = *a0;
-    v2 = 0;
-    if (v1) {
+    block = *freeListHead;
+    isMerged = 0;
+    if (block) {
         do {
-            v3 = v1->mAddr;
-            v4 = v1->mPBlkNext;
-            if (v3 == a2->mEnd) {
-                v2 |= 1;
-                a2->mEnd = v3 + v1->mSzByte;
-                v5 = v1->mPBlkPrev;
-                v6 = v1->mPBlkNext;
-                if (v1->mPBlkPrev) {
-                    v5->mPBlkNext = v6;
+            addr = block->mAddr;
+            next = block->mPBlkNext;
+            if (addr == range->mEnd) {
+                isMerged |= 1;
+                range->mEnd = addr + block->mSzByte;
+                prev = block->mPBlkPrev;
+                nextBlock = block->mPBlkNext;
+                if (block->mPBlkPrev) {
+                    prev->mPBlkNext = nextBlock;
                 } else {
-                    *a0 = v6;
+                    *freeListHead = nextBlock;
                 }
-                if (v6) {
-                    v6->mPBlkPrev = v5;
+                if (nextBlock) {
+                    nextBlock->mPBlkPrev = prev;
                 }
-                v7 = *a1;
-                if (v7) {
-                    v7->mPBlkPrev = v1;
+                spareHead = *spareListHead;
+                if (spareHead) {
+                    spareHead->mPBlkPrev = block;
                 }
-                v1->mPBlkNext = *a1;
-                v1->mPBlkPrev = 0;
-                *a1 = v1;
+                block->mPBlkNext = *spareListHead;
+                block->mPBlkPrev = 0;
+                *spareListHead = block;
             }
-            v8 = v1->mAddr;
-            if (a2->mStart == v8 + v1->mSzByte) {
-                a2->mStart = v8;
-                v9 = v1->mPBlkPrev;
-                v10 = v1->mPBlkNext;
-                if (v1->mPBlkPrev) {
-                    v9->mPBlkNext = v10;
+            blockAddr = block->mAddr;
+            if (range->mStart == blockAddr + block->mSzByte) {
+                range->mStart = blockAddr;
+                beforeBlock = block->mPBlkPrev;
+                afterBlock = block->mPBlkNext;
+                if (block->mPBlkPrev) {
+                    beforeBlock->mPBlkNext = afterBlock;
                 } else {
-                    *a0 = v10;
+                    *freeListHead = afterBlock;
                 }
-                if (v10) {
-                    v10->mPBlkPrev = v9;
+                if (afterBlock) {
+                    afterBlock->mPBlkPrev = beforeBlock;
                 }
-                v11 = *a1;
-                v2 |= 1;
-                if (v11) {
-                    v11->mPBlkPrev = v1;
+                oldSpareHead = *spareListHead;
+                isMerged |= 1;
+                if (oldSpareHead) {
+                    oldSpareHead->mPBlkPrev = block;
                 }
-                v1->mPBlkNext = *a1;
-                v1->mPBlkPrev = 0;
-                *a1 = v1;
+                block->mPBlkNext = *spareListHead;
+                block->mPBlkPrev = 0;
+                *spareListHead = block;
             }
-            v1 = v4;
-        } while (v4);
+            block = next;
+        } while (next);
     }
-    return v2;
+    return isMerged;
 }
 
 void SumVramBlockSizes(NNSiGfdLnkVramBlock *head, u32 szByte) {

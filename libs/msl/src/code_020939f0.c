@@ -88,26 +88,26 @@ void FindExceptionRecordForAddress(u32 address, UnwindInfo *info) {
     s32 e0;
     s32 e1;
     s32 e2;
-    UnwindInfo *v1;
+    UnwindInfo *result;
 
-    v1 = info;
-    v1->mFrameHeader = 0;
-    v1->mAction = 0;
-    if (__FindExceptionTable(v1, address) == 0) {
+    result = info;
+    result->mFrameHeader = 0;
+    result->mAction = 0;
+    if (__FindExceptionTable(result, address) == 0) {
         return;
     }
-    p = FindRecordCoveringAddress(v1->mTableStart, v1->mTableEnd - v1->mTableStart, address);
+    p = FindRecordCoveringAddress(result->mTableStart, result->mTableEnd - result->mTableStart, address);
     if (p == 0) {
         return;
     }
     if ((p->mSizeFlags & 1) != 0) {
-        v1->mFrameHeader = &p->mData;
+        result->mFrameHeader = &p->mData;
     } else {
-        v1->mFrameHeader = (u8 *) p->mData;
+        result->mFrameHeader = (u8 *) p->mData;
     }
-    v1->mFunction = p->mFunction;
+    result->mFunction = p->mFunction;
     c = address - p->mFunction;
-    q = SkipExceptionRecordHeader(v1->mFrameHeader);
+    q = SkipExceptionRecordHeader(result->mFrameHeader);
     d = 0;
     for (;;) {
         q = ReadUnsignedVariableLengthValue(q, &e0);
@@ -125,5 +125,5 @@ void FindExceptionRecordForAddress(u32 address, UnwindInfo *info) {
             break;
         }
     }
-    v1->mAction = v1->mFrameHeader + e2;
+    result->mAction = result->mFrameHeader + e2;
 }

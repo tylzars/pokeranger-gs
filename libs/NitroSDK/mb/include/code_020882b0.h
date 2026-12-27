@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void MBi_ReloadCache(DataRangeLoadJob *a0);
+void MBi_ReloadCache(DataRangeLoadJob *job);
 
 #ifdef __cplusplus
 }

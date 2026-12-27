@@ -7,14 +7,14 @@
 #include "ov027/code_020d57fc.h"
 
 s32 WhStartInitialize(void) {
-    s32 v1;
+    s32 result;
 
     WhSetSysState(3);
-    v1 = WM_Initialize(gWirelessHelperGlobals.mWork, WhStartInitializeCallback, 2);
-    if (v1 == 2) {
+    result = WM_Initialize(gWirelessHelperGlobals.mWork, WhStartInitializeCallback, 2);
+    if (result == 2) {
         return 1;
     }
-    WhSetError(v1);
+    WhSetError(result);
     WhSetSysState(0xa);
     return 0;
 }

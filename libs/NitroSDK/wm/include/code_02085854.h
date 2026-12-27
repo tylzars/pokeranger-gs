@@ -8,8 +8,8 @@ extern "C" {
 #endif
 
 s32 WM_Initialize(void *workBuffer, WirelessMessageCallback callback, u16 dmaNo);
-s32 InitializeWmWithFlags(void *a0, WirelessMessageCallback a1, u16 a2, s32 a3);
-s32 SendWmInitializeRequest(void *a0, s32 (*a1)(...), u16 a2, s32 a3);
+s32 InitializeWmWithFlags(void *wmSysBuf, WirelessMessageCallback callback, u16 dmaNo, s32 omitFlag);
+s32 SendWmInitializeRequest(void *wmSysBuf, s32 (*callback)(...), u16 dmaNo, s32 flags);
 
 #ifdef __cplusplus
 }

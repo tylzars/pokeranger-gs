@@ -4,13 +4,13 @@
 #include "code_020d56fc.h"
 
 s32 WhEndParent(void) {
-    s32 v1;
+    s32 result;
 
-    v1 = WM_EndParent(WhEndParentCallback);
-    if (v1 == 2) {
+    result = WM_EndParent(WhEndParentCallback);
+    if (result == 2) {
         return 1;
     }
-    WhSetError(v1);
+    WhSetError(result);
     return 0;
 }
 

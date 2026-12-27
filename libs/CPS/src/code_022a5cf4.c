@@ -38,7 +38,7 @@ RTCResult RTC_GetDate(RTCDate *date);
 s32 CompareTextWithWildcard(s8 *a0, s8 *a1);
 
 void ParseAndCheckItemListMessage(HttpsState *httpsState, u8 *cursor) {
-    s32 v2;
+    s32 unused;
     s32 parseMode;
     s32 resultCode;
     s32 itemLength;
@@ -110,13 +110,13 @@ void ParseAndCheckItemListMessage(HttpsState *httpsState, u8 *cursor) {
 void ParseAnswerMessage(HttpsState *httpsState, u8 *cursor) {
     u8 idLength;
     u8 reusedEntry;
-    u8 *v3;
+    u8 *fieldCursor;
 
     MI_CpuCopy8(cursor + 2, httpsState->mAnswerBlock, 0x20);
     reusedEntry = httpsState->mReusedEntry;
-    v3 = cursor + 0x22;
+    fieldCursor = cursor + 0x22;
     cursor = (u8 *) cursor + 0x23;
-    idLength = *v3;
+    idLength = *fieldCursor;
     if (reusedEntry != 0 && idLength == 0x20 && memcmp(httpsState->mDerivedBytes, cursor, 0x20) == 0) {
         httpsState->mAnswerMatchedEntry = 1;
     } else {
@@ -131,7 +131,7 @@ void ParseAnswerMessage(HttpsState *httpsState, u8 *cursor) {
         }
         httpsState->mAnswerMatchedEntry = 0;
     }
-    v3 = cursor + idLength;
-    httpsState->mCommonValue = (v3[0] << 8) + v3[1];
+    fieldCursor = cursor + idLength;
+    httpsState->mCommonValue = (fieldCursor[0] << 8) + fieldCursor[1];
     httpsState->mSetupState = 2;
 }

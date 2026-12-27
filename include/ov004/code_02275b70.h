@@ -13,9 +13,9 @@ extern "C" {
 #endif
 
 s32 GetApType(void);
-s32 CopyApPostalCode(u8 *a0);
+s32 CopyApPostalCode(u8 *postalCode);
 void SetSpecifiedApWithPostalCode(const u8 *ssid, const u8 *wepKey, s32 wepMode, const u8 *postalCode, s32 apType);
-s32 InitUsbApSearch(UsbApResult *a0, s32 a1);
+s32 InitUsbApSearch(UsbApResult *resultInfo, s32 omitFlag);
 s32 UpdateUsbApSearch(void);
 s32 DWC_Free(s32 name, void *ptr, s32 size);
 s32 GetSslLowThreadPriority(void);

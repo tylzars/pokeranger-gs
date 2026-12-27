@@ -8,7 +8,7 @@ extern "C" {
 #endif
 
 void NopSystemInit(void);
-s32 FindAsinIdx(s32 a0, s32 a1);
+s32 FindAsinIdx(s32 sineValue, s32 unused);
 
 #ifdef __cplusplus
 }

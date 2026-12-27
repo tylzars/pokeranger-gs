@@ -110,19 +110,19 @@ NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(s32 playerNo) {
 
 void *GetStrmPlayerInfo(s32 playerNo) {
     NNSSndArc *arc = sCurrent;
-    NNSSndArcOffsetTable *v2;
+    NNSSndArcOffsetTable *table;
 
-    v2 = func_0205d034_inline(arc->mInfo, arc->mInfo->mStrmPlayerInfoOffset);
-    if (v2 == 0) {
+    table = func_0205d034_inline(arc->mInfo, arc->mInfo->mStrmPlayerInfoOffset);
+    if (table == 0) {
         return 0;
     }
     if (playerNo < 0) {
         return 0;
     }
-    if (playerNo >= v2->mCount) {
+    if (playerNo >= table->mCount) {
         return 0;
     }
-    return func_0205d034_inline(arc->mInfo, v2->mOffset[playerNo]);
+    return func_0205d034_inline(arc->mInfo, table->mOffset[playerNo]);
 }
 
 NNSSndArcGroupInfo *NNS_SndArcGetGroupInfo(s32 groupNo) {
@@ -142,13 +142,13 @@ NNSSndArcGroupInfo *NNS_SndArcGetGroupInfo(s32 groupNo) {
     return func_0205d034_inline(arc->mInfo, table->mOffset[groupNo]);
 }
 
-u32 _Z16GetArcFileOffsetj(u32 a0) {
+u32 _Z16GetArcFileOffsetj(u32 fileId) {
     NNSSndArcFat *f = sCurrent->mFat;
 
-    if (a0 >= f->mCount) {
+    if (fileId >= f->mCount) {
         return 0;
     }
-    return f->mFiles[a0].mOffset;
+    return f->mFiles[fileId].mOffset;
 }
 
 u32 NNS_SndArcGetFileSize(u32 fileId) {
@@ -157,62 +157,62 @@ u32 NNS_SndArcGetFileSize(u32 fileId) {
     return fileId >= fat->mCount ? 0 : fat->mFiles[fileId].mSize;
 }
 
-s32 NNS_SndArcReadFile(u32 a0, void *buffer, s32 size, s32 offset) {
+s32 NNS_SndArcReadFile(u32 fileId, void *buffer, s32 size, s32 offset) {
     NNSSndArc *arc;
-    s32 v2;
-    s32 v8;
-    NNSSndArcFat *v3;
-    s32 v4;
-    s32 v5;
-    NNSSndArcFileInfo *v6;
-    NNSSndArcFileInfo *v7;
-    s32 v9;
-    s32 v10;
-    u32 v11;
-    s32 v12;
+    s32 dest;
+    s32 total;
+    NNSSndArcFat *fat;
+    s32 position;
+    s32 blockSize;
+    NNSSndArcFileInfo *files;
+    NNSSndArcFileInfo *info;
+    s32 fileSize;
+    s32 readSize;
+    u32 left;
+    s32 readResult;
 
     arc = sCurrent;
-    v2 = ((s32) buffer);
-    v3 = sCurrent->mFat;
-    v4 = offset;
-    if (a0 >= v3->mCount) {
+    dest = ((s32) buffer);
+    fat = sCurrent->mFat;
+    position = offset;
+    if (fileId >= fat->mCount) {
         return -1;
     }
-    v5 = arc->mLoadBlockSize;
-    v6 = v3->mFiles;
-    v7 = &v6[a0];
-    if (v5 == 0) {
-        v5 = size;
+    blockSize = arc->mLoadBlockSize;
+    files = fat->mFiles;
+    info = &files[fileId];
+    if (blockSize == 0) {
+        blockSize = size;
     }
-    v8 = 0;
+    total = 0;
     if (size > 0) {
         do {
-            v9 = v7->mSize;
-            v10 = size - v8;
-            if (v10 > v5) {
-                v10 = v5;
+            fileSize = info->mSize;
+            readSize = size - total;
+            if (readSize > blockSize) {
+                readSize = blockSize;
             }
-            v11 = v9 - v4;
-            if (v10 > v11) {
-                v10 = v11;
+            left = fileSize - position;
+            if (readSize > left) {
+                readSize = left;
             }
-            if (v10 != 0) {
-                if (FS_SeekFile(&arc->mFile, v7->mOffset + v4, 0) == 0) {
+            if (readSize != 0) {
+                if (FS_SeekFile(&arc->mFile, info->mOffset + position, 0) == 0) {
                     return -1;
                 }
-                v12 = FS_ReadFile(&arc->mFile, (void *) v2, v10);
-                if (v12 < 0) {
-                    return v12;
+                readResult = FS_ReadFile(&arc->mFile, (void *) dest, readSize);
+                if (readResult < 0) {
+                    return readResult;
                 }
             } else {
                 break;
             }
-            v8 += v12;
-            v4 += v12;
-            v2 += v12;
-        } while (v8 < size);
+            total += readResult;
+            position += readResult;
+            dest += readResult;
+        } while (total < size);
     }
-    return v8;
+    return total;
 }
 
 void GetArcFileId(FSFileID *fileIdOut) {

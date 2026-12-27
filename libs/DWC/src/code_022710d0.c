@@ -188,7 +188,7 @@ void DWCi_Http_Thread(void *argument) {
     s32 ipAddress;
     s32 byteCount;
     s32 copyLength;
-    const u8 *v10;
+    const u8 *receivedData;
     OSTick startTick;
     char *sendText;
 
@@ -243,15 +243,15 @@ void DWCi_Http_Thread(void *argument) {
         }
         if (byteCount > 0) {
             startTick = OS_GetTick();
-            v10 = CPS_SocRead(&byteCount);
-            if (v10 == NULL) {
+            receivedData = CPS_SocRead(&byteCount);
+            if (receivedData == NULL) {
                 break;
             }
             copyLength = byteCount;
             if (copyLength >= receiveBuffer->mEnd - 1 - receiveBuffer->mCursor) {
                 copyLength = receiveBuffer->mEnd - 1 - receiveBuffer->mCursor;
             }
-            MI_CpuCopy8(v10, receiveBuffer->mCursor, copyLength);
+            MI_CpuCopy8(receivedData, receiveBuffer->mCursor, copyLength);
             receiveBuffer->mCursor += copyLength;
             *receiveBuffer->mCursor = 0;
             if (headerReceived == 1) {
@@ -431,12 +431,12 @@ int strncmp(const char *left, const char *right, u32 count);
 char *strstr(const char *a0, const char *a1);
 
 u32 InitHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer, s32 size) {
-    void *(*v1)(char *, s32) = http->mHttpParam.mAlloc;
+    void *(*alloc)(char *, s32) = http->mHttpParam.mAlloc;
 
     if (size == 0) {
         return 0;
     }
-    httpBuffer->mStart = v1("ALLOC buf->buffer", size);
+    httpBuffer->mStart = alloc("ALLOC buf->buffer", size);
     if (httpBuffer->mStart == NULL) {
         return 0;
     }
@@ -447,35 +447,35 @@ u32 InitHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer, s32 size) {
 }
 
 void FreeHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer) {
-    void (*v1)(char *, void *, s32) = http->mHttpParam.mFree;
+    void (*freeFunc)(char *, void *, s32) = http->mHttpParam.mFree;
 
     if (httpBuffer->mStart != NULL) {
-        v1("FREE buf->buffer", httpBuffer->mStart, 0);
+        freeFunc("FREE buf->buffer", httpBuffer->mStart, 0);
     }
     MI_CpuFill8(httpBuffer, 0, sizeof(*httpBuffer));
 }
 
 s32 GrowHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer, s32 addedSize) {
-    void (*v1)(char *, void *, s32) = http->mHttpParam.mFree;
-    void *(*v2)(char *, s32) = http->mHttpParam.mAlloc;
-    char *v3;
+    void (*freeFunc)(char *, void *, s32) = http->mHttpParam.mFree;
+    void *(*alloc)(char *, s32) = http->mHttpParam.mAlloc;
+    char *newBlock;
 
     if (addedSize <= 0) {
         return 0;
     }
-    v3 = v2("ALLOC newptr", httpBuffer->mSize + addedSize);
-    if (v3 == NULL) {
+    newBlock = alloc("ALLOC newptr", httpBuffer->mSize + addedSize);
+    if (newBlock == NULL) {
         return 0;
     }
-    MI_CpuCopy8(httpBuffer->mStart, v3, httpBuffer->mSize);
-    v1("FREE buf->buffer", httpBuffer->mStart, 0);
-    if (v3 == NULL) {
+    MI_CpuCopy8(httpBuffer->mStart, newBlock, httpBuffer->mSize);
+    freeFunc("FREE buf->buffer", httpBuffer->mStart, 0);
+    if (newBlock == NULL) {
         return 0;
     }
-    httpBuffer->mCursor += v3 - httpBuffer->mStart;
+    httpBuffer->mCursor += newBlock - httpBuffer->mStart;
     httpBuffer->mSize += addedSize;
-    httpBuffer->mStart = v3;
-    httpBuffer->mEnd = v3 + httpBuffer->mSize;
+    httpBuffer->mStart = newBlock;
+    httpBuffer->mEnd = newBlock + httpBuffer->mSize;
     return 1;
 }
 
@@ -523,15 +523,15 @@ s32 DWCi_Http_SetHostinfo(struct Http *a0, const char *a1) {
 }
 
 s32 DWCi_Http_AddResult(struct Http *http, struct DWCHttpParseResult *list, const char *first, const char *second) {
-    void *(*v1)(char *, s32) = http->mHttpParam.mAlloc;
-    void (*v2)(char *, void *, s32) = http->mHttpParam.mFree;
+    void *(*alloc)(char *, s32) = http->mHttpParam.mAlloc;
+    void (*freeFunc)(char *, void *, s32) = http->mHttpParam.mFree;
 
     if (list->mCount > list->mCapacity) {
         return 0;
     }
-    list->mEntries[list->mCount].mLabel = v1("ALLOC result->entry[i].label", strlen(first) + 1);
+    list->mEntries[list->mCount].mLabel = alloc("ALLOC result->entry[i].label", strlen(first) + 1);
     if (list->mEntries[list->mCount].mLabel != NULL) {
-        list->mEntries[list->mCount].mValue = v1("ALLOC result->entry[i].value", strlen(second) + 1);
+        list->mEntries[list->mCount].mValue = alloc("ALLOC result->entry[i].value", strlen(second) + 1);
         if (list->mEntries[list->mCount].mValue != NULL) {
             strcpy(list->mEntries[list->mCount].mLabel, first);
             strcpy(list->mEntries[list->mCount].mValue, second);
@@ -540,11 +540,11 @@ s32 DWCi_Http_AddResult(struct Http *http, struct DWCHttpParseResult *list, cons
         }
     }
     if (list->mEntries[list->mCount].mLabel != NULL) {
-        v2("FREE result->entry[i].label", list->mEntries[list->mCount].mLabel, 0);
+        freeFunc("FREE result->entry[i].label", list->mEntries[list->mCount].mLabel, 0);
         list->mEntries[list->mCount].mLabel = NULL;
     }
     if (list->mEntries[list->mCount].mValue != NULL) {
-        v2("FREE result->entry[i].value", list->mEntries[list->mCount].mValue, 0);
+        freeFunc("FREE result->entry[i].value", list->mEntries[list->mCount].mValue, 0);
         list->mEntries[list->mCount].mValue = NULL;
     }
     return 0;
@@ -700,7 +700,7 @@ s32 DWC_Http_GetRawResult(struct Http *http, const char *label, char *buffer, s3
 }
 
 void FreeHttpLabelValues(struct Http *http, struct DWCHttpLabelValue *entries, s32 count) {
-    void (*v1)(char *, void *, s32) = http->mHttpParam.mFree;
+    void (*freeFunc)(char *, void *, s32) = http->mHttpParam.mFree;
     s32 i;
     char *n0;
     char *n1;
@@ -711,11 +711,11 @@ void FreeHttpLabelValues(struct Http *http, struct DWCHttpLabelValue *entries, s
         n1 = "FREE array_entry[i].value";
         do {
             if (entries[i].mLabel != NULL) {
-                v1(n0, entries[i].mLabel, 0);
+                freeFunc(n0, entries[i].mLabel, 0);
                 entries[i].mLabel = NULL;
             }
             if (entries[i].mValue != NULL) {
-                v1(n1, entries[i].mValue, 0);
+                freeFunc(n1, entries[i].mValue, 0);
                 entries[i].mValue = NULL;
             }
             i++;

@@ -13,9 +13,9 @@ u32 GetModeMaxEntry(u16 a0);
 #pragma push
 #pragma opt_propagation off
 s32 BuildChildPacket(u8 *sendBuf) {
-    struct PacketCursor v1;
+    struct PacketCursor writer;
     s32 dataSize;
-    struct SendQueue *v3;
+    struct SendQueue *sendQueue;
     struct SessionCommGlobals *work;
 
     dataSize = GetChildDataSize(GetSessionMode());
@@ -36,10 +36,10 @@ s32 BuildChildPacket(u8 *sendBuf) {
         }
     } else {
         work = &gTransferState;
-        v3 = &work->mWork->mSendQueue;
-        v1.mRemaining = dataSize - 1;
-        v1.mCursor = sendBuf + 1;
-        if (FillPacketFromQueue(v3, &v1, 1) == 0) {
+        sendQueue = &work->mWork->mSendQueue;
+        writer.mRemaining = dataSize - 1;
+        writer.mCursor = sendBuf + 1;
+        if (FillPacketFromQueue(sendQueue, &writer, 1) == 0) {
             gTransferState.mWork->mSendSplit = 1;
         }
         if (GetRelayState() == 1) {
@@ -54,7 +54,7 @@ s32 BuildChildPacket(u8 *sendBuf) {
 #pragma push
 #pragma opt_propagation off
 void BuildParentPacket(struct ParentPacket *packet) {
-    struct PacketCursor v1;
+    struct PacketCursor writer;
     s32 aidBits;
     struct SendQueue *queue;
 
@@ -68,11 +68,11 @@ void BuildParentPacket(struct ParentPacket *packet) {
     packet->mAidBitmapHigh = aidBits >> 8;
     packet->mAidBitmapLow = aidBits;
     queue = &gTransferState.mWork->mParentSendQueue;
-    v1.mRemaining = 0xbb;
-    v1.mCursor = packet->mData;
-    if (FillPacketFromQueue(queue, &v1, 0) != 0) {
+    writer.mRemaining = 0xbb;
+    writer.mCursor = packet->mData;
+    if (FillPacketFromQueue(queue, &writer, 0) != 0) {
         gTransferState.mWork->mParentSendSplit = 0;
-        packet->mSize = 0xbb - v1.mRemaining;
+        packet->mSize = 0xbb - writer.mRemaining;
     } else {
         gTransferState.mWork->mParentSendSplit = 1;
         packet->mSize = 0xbb;

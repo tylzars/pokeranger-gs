@@ -8,9 +8,9 @@ struct CommandListWriter;
 extern "C" {
 #endif
 
-void AddCommandListMtxIdentity(struct CommandListWriter *a0);
-void AddCommandListMultMtx43(struct CommandListWriter *a0, const void *a1);
-void AddCommandListTranslate(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3);
+void AddCommandListMtxIdentity(struct CommandListWriter *info);
+void AddCommandListMultMtx43(struct CommandListWriter *info, const void *matrix);
+void AddCommandListTranslate(struct CommandListWriter *info, s32 x, s32 y, s32 z);
 
 #ifdef __cplusplus
 }

@@ -6,13 +6,13 @@
 #include "registers.h"
 
 void OS_InitLock(void) {
-    static BOOL v1;
+    static BOOL isInitialized;
     OSLockWord *lockp = (OSLockWord *) 0x27ffff0;
 
-    if (v1) {
+    if (isInitialized) {
         return;
     }
-    v1 = TRUE;
+    isInitialized = TRUE;
     lockp->mLockFlag = 0;
     OS_LockByWord(0x7e, lockp, 0);
     while (lockp->mExtension != 0) {

@@ -38,8 +38,8 @@ void *OS_GetInitArenaHi(OSArenaId id) {
     }
 }
 
-void *OS_GetInitArenaLo(OSArenaId a0) {
-    switch (a0) {
+void *OS_GetInitArenaLo(OSArenaId arenaId) {
+    switch (arenaId) {
         case 0:
             return (void *) (0x22f46a0);
         case 2:

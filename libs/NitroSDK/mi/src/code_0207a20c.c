@@ -30,21 +30,21 @@ void InitRunLengthUncompContext(RunLengthDecompressionState *context, u8 *dest, 
 }
 
 void MI_InitUncompContextLZ(MIUncompContextLZ *context, u8 *dest, const MICompressionHeader *header) {
-    s32 v1;
+    s32 zeroOrFormat;
 
     context->mDestp = dest;
-    v1 = 0;
+    zeroOrFormat = 0;
     context->mDestCount = header->mDestSize;
-    context->mFlags = v1;
-    context->mFlagIndex = v1;
-    context->mLength = v1;
+    context->mFlags = zeroOrFormat;
+    context->mFlagIndex = zeroOrFormat;
+    context->mLength = zeroOrFormat;
     context->mLengthFlg = 3;
-    context->mDestTmp = v1;
-    context->mDestTmpCnt = v1;
+    context->mDestTmp = zeroOrFormat;
+    context->mDestTmpCnt = zeroOrFormat;
     if (header->mCompParam != 0) {
-        v1 = 1;
+        zeroOrFormat = 1;
     }
-    context->mExFormat = v1;
+    context->mExFormat = zeroOrFormat;
 }
 
 void InitHuffmanUncompContext(HuffmanDecompressionState *context, u8 *dest, const MICompressionHeader *header) {

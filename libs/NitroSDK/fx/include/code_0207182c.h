@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void MTX_LookAt(const Vec3 *a0, const Vec3 *a1, const Vec3 *a2, MtxFx43 *a3);
+void MTX_LookAt(const Vec3 *cameraPosition, const Vec3 *cameraUp, const Vec3 *target, MtxFx43 *matrix);
 
 #ifdef __cplusplus
 }

@@ -9,7 +9,7 @@ extern "C" {
 #endif
 
 void ComputeLabeledDigest16(u8 *digest, u8 *label, HttpsState *httpsState);
-void DeriveMasterSecret(HttpsState *a0);
+void DeriveMasterSecret(HttpsState *httpsState);
 void DeriveBytesAndInitKeyStreamStates(HttpsState *httpsState);
 void rcv_client_key_exchange(HttpsState *httpsState, u8 *encryptedSecret);
 

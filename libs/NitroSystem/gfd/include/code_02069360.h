@@ -13,7 +13,7 @@ typedef struct VramRange {
 extern "C" {
 #endif
 
-s32 MergeAdjacentVramBlocks(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, VramRange *a2);
+s32 MergeAdjacentVramBlocks(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead, VramRange *range);
 
 #ifdef __cplusplus
 }

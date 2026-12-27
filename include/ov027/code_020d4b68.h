@@ -10,5 +10,5 @@
 struct RecvCommand;
 
 s32 GetSessionOpenDataCopySize(void);
-void CreateSyncWork(s32 a0);
+void CreateSyncWork(s32 unused);
 s32 GetSyncBytePairSize(void);

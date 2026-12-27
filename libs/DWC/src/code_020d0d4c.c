@@ -7,20 +7,20 @@ s32 GetBeaconGgid(void) {
 }
 
 void CreateCommandTable(const struct CommandHandler *table, s32 tableCount, s32 context) {
-    struct CommandDispatcher **v1;
-    s32 v2;
+    struct CommandDispatcher **tableSlot;
+    s32 i;
 
     if (!gCommandTable) {
         gCommandTable = AllocMemory(0x18, 4);
     }
-    v1 = &gCommandTable;
-    v2 = 0;
-    (*v1)->mTable = table;
-    (*v1)->mTableCount = tableCount;
-    (*v1)->mContext = context;
-    while (v2 < 8) {
-        gCommandTable->mReported[v2] = 0;
-        v2++;
+    tableSlot = &gCommandTable;
+    i = 0;
+    (*tableSlot)->mTable = table;
+    (*tableSlot)->mTableCount = tableCount;
+    (*tableSlot)->mContext = context;
+    while (i < 8) {
+        gCommandTable->mReported[i] = 0;
+        i++;
     }
     gCommandTable->mIsCleared = 0;
 }

@@ -47,40 +47,40 @@ BOOL ReadNvramEntries(void *buffer) {
 }
 
 s32 WriteFlaggedNvramEntries(s32 data, s32 *flags, s32 verifyBuffer) {
-    s32 v3;
-    s32 v2;
-    s32 v1;
+    s32 i;
+    s32 source;
+    s32 address;
 
-    v1 = gNvramState.mAddress;
-    v2 = data;
-    v3 = 0;
+    address = gNvramState.mAddress;
+    source = data;
+    i = 0;
     do {
-        if (flags[v3] != 0) {
+        if (flags[i] != 0) {
             do {
-                writeNvram(v1, 0x100, v2);
-            } while (verify(v2, v1, 0x100, verifyBuffer) == 0);
+                writeNvram(address, 0x100, source);
+            } while (verify(source, address, 0x100, verifyBuffer) == 0);
         }
-        v3++;
-        v2 += 0x100;
-        v1 += 0x100;
-    } while (v3 < 4);
+        i++;
+        source += 0x100;
+        address += 0x100;
+    } while (i < 4);
     return writeDisable() != 0;
 }
 
 s32 WriteNvramEntriesWithCrc16(struct NvramPages *pages) {
     s32 i;
-    u32 v1;
+    u32 address;
     u8 *p;
 
-    v1 = (gNvramState).mAddress;
+    address = (gNvramState).mAddress;
     p = (u8 *) pages;
     for (i = 0; i < 4; i++) {
         pages->mPages[i].mCrc = MATH_CalcCRC16(pages->mCrcTable, p, 0xfe);
         do {
-            writeNvram(v1, 0x100, p);
-        } while (verify(p, v1, 0x100, (u8 *) &pages->mPages[4]) == 0);
+            writeNvram(address, 0x100, p);
+        } while (verify(p, address, 0x100, (u8 *) &pages->mPages[4]) == 0);
         p += 0x100;
-        v1 += 0x100;
+        address += 0x100;
     }
     return writeDisable() != 0;
 }

@@ -40,7 +40,7 @@ s32 WhConnectAsParent(s32 mode, s32 tgid, s32 channel, u32 maxEntry, u16 beaconP
     return 0;
 }
 
-void WhSetReceiveFunc(void (*receiveFunc)(s32 receiveFunc, u8 *port, s32 a2), s32 port) {
+void WhSetReceiveFunc(void (*receiveFunc)(s32 receiveFunc, u8 *port, s32 length), s32 port) {
     gWirelessHelperGlobals.mWork->mReceiveFunc = receiveFunc;
     if (WM_SetPortCallback((u16) port, WhPortCallback, 0) == 0) {
         return;

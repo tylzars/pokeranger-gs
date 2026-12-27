@@ -37,37 +37,37 @@ BOOL CTRDGi_IsAgbCartridgeAtInit(void) {
 }
 
 int CTRDG_IsExisting(void) {
-    CTRDGLockByProc v1;
-    CTRDGLockByProc v2;
-    s32 v3;
-    struct CartridgeHeaderCopy *v4;
-    CTRDGModuleInfo *v5;
+    CTRDGLockByProc lock;
+    CTRDGLockByProc savedCycle;
+    s32 result;
+    struct CartridgeHeaderCopy *cartridge;
+    CTRDGModuleInfo *moduleInfo;
 
-    v3 = 1;
-    v5 = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
-    if (v5->mIdHalfword == 0xffff) {
+    result = 1;
+    moduleInfo = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
+    if (moduleInfo->mIdHalfword == 0xffff) {
         return 0;
     }
-    if (v5->mDetectPullOut == 1) {
+    if (moduleInfo->mDetectPullOut == 1) {
         return 0;
     }
-    CTRDGi_LockByProcessor(gCartridgeWork.id, &v1);
-    CTRDGi_ChangeLatestAccessCycle(&v2);
-    v4 = (struct CartridgeHeaderCopy *) 0x08000000;
-    if (v4->pad_b2[0] == 0x96 && v5->mIdHalfword != v4->mModuleId) {
+    CTRDGi_LockByProcessor(gCartridgeWork.id, &lock);
+    CTRDGi_ChangeLatestAccessCycle(&savedCycle);
+    cartridge = (struct CartridgeHeaderCopy *) 0x08000000;
+    if (cartridge->pad_b2[0] == 0x96 && moduleInfo->mIdHalfword != cartridge->mModuleId) {
         goto bad;
     }
-    if (v4->pad_b2[0] != 0x96 && v5->mIdHalfword != *(u16 *) 0x0801fffe) {
+    if (cartridge->pad_b2[0] != 0x96 && moduleInfo->mIdHalfword != *(u16 *) 0x0801fffe) {
         goto bad;
     }
-    if (v5->mIdWord != v4->mGameCode && v5->mIsAgbCartridge != 0) {
+    if (moduleInfo->mIdWord != cartridge->mGameCode && moduleInfo->mIsAgbCartridge != 0) {
     bad:
-        v3 = 0;
-        v5->mDetectPullOut = 1;
+        result = 0;
+        moduleInfo->mDetectPullOut = 1;
     }
-    CTRDGi_RestoreAccessCycle(&v2);
-    CTRDGi_UnlockByProcessor(gCartridgeWork.id, &v1);
-    return v3;
+    CTRDGi_RestoreAccessCycle(&savedCycle);
+    CTRDGi_UnlockByProcessor(gCartridgeWork.id, &lock);
+    return result;
 }
 
 void CTRDGi_ChangeLatestAccessCycle(CTRDGLockByProc *savedCycle) {

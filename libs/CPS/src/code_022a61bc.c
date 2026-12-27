@@ -114,15 +114,15 @@ void ComputeLabeledDigest16(u8 *digest, u8 *label, HttpsState *httpsState) {
     CPSi_md5_result(&httpsState->mScratchHash16, digest);
 }
 
-void DeriveMasterSecret(HttpsState *a0) {
+void DeriveMasterSecret(HttpsState *httpsState) {
     u8 b2[0x10];
     u8 b1[0x10];
     u8 b0[0x10];
 
-    ComputeLabeledDigest16(b0, (u8 *) "A", a0);
-    ComputeLabeledDigest16(b1, "BB", a0);
-    ComputeLabeledDigest16(b2, "CCC", a0);
-    MI_CpuCopy8(b0, a0->mMasterSecret, 0x30);
+    ComputeLabeledDigest16(b0, (u8 *) "A", httpsState);
+    ComputeLabeledDigest16(b1, "BB", httpsState);
+    ComputeLabeledDigest16(b2, "CCC", httpsState);
+    MI_CpuCopy8(b0, httpsState->mMasterSecret, 0x30);
 }
 
 void DeriveBytesAndInitKeyStreamStates(HttpsState *httpsState) {

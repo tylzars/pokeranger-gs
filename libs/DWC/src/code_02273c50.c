@@ -57,57 +57,57 @@ s32 UpdateSvcLoc(void) {
 }
 
 s32 ParseSvcLocResponse(void) {
-    struct SvcLocWork *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s8 sp0;
+    struct SvcLocWork *work;
+    s32 dateText;
+    s32 resultText;
+    s32 resultCode;
+    s32 returnCode;
+    s8 valueText;
 
-    v1 = gSvcLocWork;
-    if (DWC_Http_ParseResult(&v1->mHttp, 0) == 0) {
+    work = gSvcLocWork;
+    if (DWC_Http_ParseResult(&work->mHttp, 0) == 0) {
         DWCi_SetError(0x10, 0xffff9df3);
         return 0;
     }
-    v2 = (s32) DWC_Http_GetResult(&v1->mHttp, (const char *) "Date");
-    if (v2 != 0) {
-        ParseServerDate(v2);
+    dateText = (s32) DWC_Http_GetResult(&work->mHttp, (const char *) "Date");
+    if (dateText != 0) {
+        ParseServerDate(dateText);
     }
-    v3 = (s32) DWC_Http_GetResult(&v1->mHttp, (const char *) "httpresult");
-    if (v3 == 0) {
+    resultText = (s32) DWC_Http_GetResult(&work->mHttp, (const char *) "httpresult");
+    if (resultText == 0) {
         DWCi_SetError(0x10, 0xffff9df3);
         return 0;
     }
-    v4 = StrtolBase10(v3);
+    resultCode = StrtolBase10(resultText);
     if ((gLibErrorCode) == 0x22) {
         DWCi_SetError(0x10, 0xffff9df3);
         return 0;
     }
-    if (v4 != 0xc8) {
-        DWCi_SetError(0x10, 0xffff9e58 - v4);
+    if (resultCode != 0xc8) {
+        DWCi_SetError(0x10, 0xffff9e58 - resultCode);
         return 0;
     }
-    if (DWC_Http_GetBase64DecodedResult(&v1->mHttp, (const char *) "returncd", &sp0, 4) <= 0) {
+    if (DWC_Http_GetBase64DecodedResult(&work->mHttp, (const char *) "returncd", &valueText, 4) <= 0) {
         DWCi_SetError(0x10, 0xffff9df3);
         return 0;
     }
-    v5 = StrtolBase10(&sp0);
+    returnCode = StrtolBase10(&valueText);
     if ((gLibErrorCode) == 0x22) {
         DWCi_SetError(0x10, 0xffff9df3);
         return 0;
     }
-    if (v5 >= 0x64) {
-        DWCi_SetError(0x10, 0xffffa240 - v5);
+    if (returnCode >= 0x64) {
+        DWCi_SetError(0x10, 0xffffa240 - returnCode);
         return 0;
     }
-    if (DWC_Http_GetBase64DecodedResult(&v1->mHttp, (const char *) "svchost",
-                                        (u8 *) gSvcLocWork->mResult + 4, 0x40) < 0 ||
-        DWC_Http_GetBase64DecodedResult(&v1->mHttp, (const char *) "servicetoken",
+    if (DWC_Http_GetBase64DecodedResult(&work->mHttp, (const char *) "svchost", (u8 *) gSvcLocWork->mResult + 4, 0x40) <
+            0 ||
+        DWC_Http_GetBase64DecodedResult(&work->mHttp, (const char *) "servicetoken",
                                         gSvcLocWork->mResult->mServiceToken, 0x12c) < 0 ||
-        DWC_Http_GetBase64DecodedResult(&v1->mHttp, (const char *) "statusdata", &sp0, 1) < 0) {
+        DWC_Http_GetBase64DecodedResult(&work->mHttp, (const char *) "statusdata", &valueText, 1) < 0) {
         DWCi_SetError(0x10, 0xffff9df3);
         return 0;
     }
-    gSvcLocWork->mResult->mStatusData = sp0 == 0x59;
+    gSvcLocWork->mResult->mStatusData = valueText == 0x59;
     return 1;
 }

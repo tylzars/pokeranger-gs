@@ -8,7 +8,7 @@ extern "C" {
 #endif
 
 s32 GetSndHeapSize(s32 heap);
-s32 GetSndHeapFreeSize(s32 a0);
+s32 GetSndHeapFreeSize(s32 heap);
 void InitHeapSection(NNSSndHeapSection *section);
 
 #ifdef __cplusplus

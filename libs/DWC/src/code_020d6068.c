@@ -6,26 +6,26 @@
 #include "code_020d61c4.h"
 
 s32 MeasureNextChannel(s32 channel) {
-    u32 v1;
-    s32 v2;
+    u32 nextChannel;
+    s32 allowed;
 
-    v1 = channel;
-    v2 = WM_GetAllowedChannel();
-    if (v2 == 0x8000) {
+    nextChannel = channel;
+    allowed = WM_GetAllowedChannel();
+    if (allowed == 0x8000) {
         WhSetError(3);
         WhSetSysState(9);
         return 3;
     }
-    if (v2 == 0) {
+    if (allowed == 0) {
         WhSetError(0x16);
         WhSetSysState(9);
         return 0x18;
     }
-    while ((v2 & (1 << v1 - 1)) == 0) {
-        v1 = (u16) (v1 + 1);
-        if (v1 > 0x10) {
+    while ((allowed & (1 << nextChannel - 1)) == 0) {
+        nextChannel = (u16) (nextChannel + 1);
+        if (nextChannel > 0x10) {
             return 0x18;
         }
     }
-    return (u16) WhStartMeasureChannel((s32) MeasureChannelCallback, (s32) v1);
+    return (u16) WhStartMeasureChannel((s32) MeasureChannelCallback, (s32) nextChannel);
 }

@@ -199,7 +199,7 @@ extern "C" {
 
 extern const u8 gLowerCaseMap[];
 
-s32 CompareStringsIgnoreCase(u8 *a0, u8 *a1);
+s32 CompareStringsIgnoreCase(u8 *lhs, u8 *rhs);
 
 #ifdef __cplusplus
 }

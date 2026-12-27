@@ -37,55 +37,55 @@ const struct CommandHandler gSystemCommands[21] = {{0, GetZeroCommandSize, 0},
                                                    {ReceiveSyncPlayerData, GetSyncPlayerDataSize, 0}};
 
 void RunCommandHandler(s32 aid, s32 command, s32 size, void *data) {
-    void (*v1)();
-    struct CommandDispatcher *v2;
-    struct CommandDispatcher *v3;
+    void (*receive)();
+    struct CommandDispatcher *lookupTable;
+    struct CommandDispatcher *dispatcher;
 
     if (command < 0x16) {
-        v1 = gSystemCommands[command].mReceive;
+        receive = gSystemCommands[command].mReceive;
     } else {
-        v2 = gCommandTable;
-        if (command > v2->mTableCount + 0x16) {
+        lookupTable = gCommandTable;
+        if (command > lookupTable->mTableCount + 0x16) {
             SetTransferError();
             return;
         }
-        v1 = v2->mTable[command - 0x16].mReceive;
+        receive = lookupTable->mTable[command - 0x16].mReceive;
     }
-    if (v1 == 0) {
+    if (receive == 0) {
         return;
     }
-    v3 = gCommandTable;
-    if (v3) {
-        v1(aid, size, data, v3->mContext);
+    dispatcher = gCommandTable;
+    if (dispatcher) {
+        receive(aid, size, data, dispatcher->mContext);
         return;
     }
-    v1(aid, size, data, 0);
+    receive(aid, size, data, 0);
 }
 
 s32 GetCommandSize(s32 command) {
-    s32 v1;
-    s32 (*v2)();
-    struct CommandDispatcher *v3;
+    s32 size;
+    s32 (*getSize)();
+    struct CommandDispatcher *dispatcher;
 
-    v1 = 0;
+    size = 0;
     if (command < 0x16) {
-        v2 = gSystemCommands[command].mGetSize;
+        getSize = gSystemCommands[command].mGetSize;
     } else {
-        v3 = gCommandTable;
-        if (!v3) {
+        dispatcher = gCommandTable;
+        if (!dispatcher) {
             SetTransferError();
             return 0;
         }
-        if (command > v3->mTableCount + 0x16) {
+        if (command > dispatcher->mTableCount + 0x16) {
             SetTransferError();
             return 0;
         }
-        v2 = v3->mTable[command - 0x16].mGetSize;
+        getSize = dispatcher->mTable[command - 0x16].mGetSize;
     }
-    if (v2 != 0) {
-        v1 = v2();
+    if (getSize != 0) {
+        size = getSize();
     }
-    return v1;
+    return size;
 }
 
 s32 HasCommandBuffer(s32 command) {
@@ -96,13 +96,13 @@ s32 HasCommandBuffer(s32 command) {
 }
 
 u8 *GetCommandBuffer(s32 command, s32 aid, s32 size) {
-    struct CommandDispatcher *v1;
+    struct CommandDispatcher *dispatcher;
 
     if (command < 0x16) {
         return gSystemCommands[command].mGetBuffer(aid, 0, size);
     }
-    v1 = gCommandTable;
-    return v1->mTable[command - 0x16].mGetBuffer(aid, v1->mContext, size);
+    dispatcher = gCommandTable;
+    return dispatcher->mTable[command - 0x16].mGetBuffer(aid, dispatcher->mContext, size);
 }
 
 s32 GetZeroCommandSize(void) {

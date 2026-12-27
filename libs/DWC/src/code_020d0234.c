@@ -13,7 +13,7 @@ u8 gParentGgidMismatchFormat[31] = "not my parent ggid (%d != %d)\n";
 
 s32 StartBeaconScan(void) {
     u16 allowed;
-    s32 v2;
+    s32 channelOrResult;
     s32 i;
 
     if (gBeaconDownloadControl.mBeaconDownload->mState != 2) {
@@ -21,7 +21,7 @@ s32 StartBeaconScan(void) {
         {
             u8 z = 0;
             if (z) {
-                v2 = (u32) v2;
+                channelOrResult = (u32) channelOrResult;
             }
         }
     }
@@ -35,15 +35,15 @@ s32 StartBeaconScan(void) {
         return 0;
     }
     if (gBeaconDownloadControl.mBeaconDownload->mChannelCursor >= 0x10) {
-        v2 = gBeaconDownloadControl.mBeaconDownload->mChannelCursor - 0x10;
+        channelOrResult = gBeaconDownloadControl.mBeaconDownload->mChannelCursor - 0x10;
         for (i = 0; i < 13; i++) {
-            v2 = (v2 + 1) % 13;
-            if (allowed & (1 << v2)) {
+            channelOrResult = (channelOrResult + 1) % 13;
+            if (allowed & (1 << channelOrResult)) {
                 break;
             }
         }
-        gBeaconDownloadControl.mBeaconDownload->mChannelCursor = v2 + 0x10;
-        gBeaconDownloadControl.mBeaconDownload->mScanParam.mChannel = v2 + 1;
+        gBeaconDownloadControl.mBeaconDownload->mChannelCursor = channelOrResult + 0x10;
+        gBeaconDownloadControl.mBeaconDownload->mScanParam.mChannel = channelOrResult + 1;
     } else {
         gBeaconDownloadControl.mBeaconDownload->mScanParam.mChannel =
             gBeaconDownloadControl.mBeaconDownload->mChannelCursor;
@@ -58,18 +58,18 @@ s32 StartBeaconScan(void) {
                 gBeaconDownloadControl.mBeaconDownload->mParentMacAddress[j];
         }
     }
-    v2 = WM_StartScan(ReceiveBeaconScanReply, &gBeaconDownloadControl.mBeaconDownload->mScanParam);
-    if (v2 == 2) {
+    channelOrResult = WM_StartScan(ReceiveBeaconScanReply, &gBeaconDownloadControl.mBeaconDownload->mScanParam);
+    if (channelOrResult == 2) {
         return 1;
     }
-    SetBeaconError(v2);
+    SetBeaconError(channelOrResult);
     return 0;
 }
 #pragma pop
 
 void ReceiveBeaconScanReply(struct WirelessMessage *message) {
-    s32 v1;
-    s32 v2;
+    s32 ggid;
+    s32 i;
 
     if (message->mResultCode != 0) {
         SetBeaconError(message->mResultCode);
@@ -97,18 +97,18 @@ void ReceiveBeaconScanReply(struct WirelessMessage *message) {
             break;
         case 5:
             DC_InvalidateRange(gBeaconDownloadControl.mBeaconDownload->mBeaconBuffer, 0xc0);
-            v1 = GetBeaconGgid();
-            if (message->mGameInfoLength < 8 || message->mGameInfo.mGgid != v1) {
+            ggid = GetBeaconGgid();
+            if (message->mGameInfoLength < 8 || message->mGameInfo.mGgid != ggid) {
                 if (gBeaconDownloadControl.mLog != 0) {
-                    gBeaconDownloadControl.mLog(gParentGgidMismatchFormat, message->mGameInfo.mGgid, v1);
+                    gBeaconDownloadControl.mLog(gParentGgidMismatchFormat, message->mGameInfo.mGgid, ggid);
                 }
                 break;
             }
             gBeaconDownloadControl.mBeaconDownload->mLinkLevel = message->mLinkLevel;
             if (gBeaconDownloadControl.mBeaconDownload->mReceiveState == 2) {
                 ResetBeaconDownload(&message->mGameInfo.mUserGameInfo);
-                for (v2 = 0; v2 < 6; v2++) {
-                    gBeaconDownloadControl.mBeaconDownload->mParentMacAddress[v2] = message->mMacAddress[v2];
+                for (i = 0; i < 6; i++) {
+                    gBeaconDownloadControl.mBeaconDownload->mParentMacAddress[i] = message->mMacAddress[i];
                 }
                 gBeaconDownloadControl.mBeaconDownload->mChannelCursor -= 0xf;
                 if (gBeaconDownloadControl.mBeaconDownload->mEventCallback != 0) {

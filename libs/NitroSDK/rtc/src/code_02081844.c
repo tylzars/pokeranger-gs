@@ -10,353 +10,360 @@ static inline BOOL BuildInputPattern_inline(const struct StrokePoint *a0) {
     return a0->mX == -1;
 }
 
-s32 BuildInputPattern(struct InputPattern *a0, struct StrokePointList *a1, s32 a2, s32 a3, struct InputPatternParam *a4) {
-    u16 v10;
-    s32 v7;
-    s32 v2;
-    s32 v1;
-    u16 v9;
-    u16 v25;
-    s32 v8;
-    struct StrokePoint *v24;
-    s32 v34;
-    s32 v3;
+s32 BuildInputPattern(struct InputPattern *pattern, struct StrokePointList *strokes, s32 maxPointCount,
+                      s32 maxStrokeCount, struct InputPatternParam *param) {
+    u16 strokeCount;
+    s32 originX;
+    s32 method;
+    s32 normalizeSize;
+    u16 pointCount;
+    u16 scanIndex;
+    s32 originY;
+    struct StrokePoint *scanPoint;
+    s32 sourceCount;
+    s32 threshold;
     s32 b40;
-    s16 v18;
-    s32 v26;
-    s32 v31;
-    s16 v17;
+    s16 scaledY;
+    s32 pointX;
+    s32 pointY;
+    s16 scaledX;
     s32 i;
-    s32 v28;
-    s32 v19;
-    u16 *v12;
-    u32 v15;
-    s32 v22;
-    s32 v4;
-    s32 v32;
-    s32 v33;
-    struct StrokePoint *v14;
-    s32 v20;
-    struct StrokePoint *v16;
-    struct StrokePoint *v30;
-    struct StrokePoint *v13;
-    s32 v23;
-    s32 v21;
+    s32 sampleIndex;
+    s32 isResampled;
+    u16 *indices;
+    u32 scale;
+    s32 maxX;
+    s32 extent;
+    s32 width;
+    s32 height;
+    struct StrokePoint *destPoint;
+    s32 minX;
+    struct StrokePoint *point;
+    struct StrokePoint *unscaledPoint;
+    struct StrokePoint *sourcePoints;
+    s32 maxY;
+    s32 minY;
     s32 j;
-    s32 v29;
+    s32 dropIndex;
     struct StrokePoint b36;
-    s32 v11;
+    s32 runLength;
 
-    if (!a4) {
-        v1 = 0;
-        v2 = 3;
-        v3 = 5;
+    if (!param) {
+        normalizeSize = 0;
+        method = 3;
+        threshold = 5;
     } else {
-        v1 = a4->mNormalizeSize;
-        v2 = a4->mResampleMethod;
-        v3 = a4->mResampleThreshold;
+        normalizeSize = param->mNormalizeSize;
+        method = param->mResampleMethod;
+        threshold = param->mResampleThreshold;
     }
-    if (v1 > 0) {
-        v20 = 0x200;
-        v21 = 0x200;
-        v22 = -0x200;
-        v23 = -0x200;
-        v34 = a1->mCount;
-        v24 = a1->mPoints;
-        for (v25 = 0; v25 < v34; v25++, v24++) {
-            if (!BuildInputPattern_inline(v24)) {
-                v26 = v24->mX;
-                if (v26 < v20) {
-                    v20 = v26;
+    if (normalizeSize > 0) {
+        minX = 0x200;
+        minY = 0x200;
+        maxX = -0x200;
+        maxY = -0x200;
+        sourceCount = strokes->mCount;
+        scanPoint = strokes->mPoints;
+        for (scanIndex = 0; scanIndex < sourceCount; scanIndex++, scanPoint++) {
+            if (!BuildInputPattern_inline(scanPoint)) {
+                pointX = scanPoint->mX;
+                if (pointX < minX) {
+                    minX = pointX;
                 }
-                if (v26 > v22) {
-                    v22 = v26;
+                if (pointX > maxX) {
+                    maxX = pointX;
                 }
-                v31 = v24->mY;
-                if (v31 < v21) {
-                    v21 = v31;
+                pointY = scanPoint->mY;
+                if (pointY < minY) {
+                    minY = pointY;
                 }
-                if (v31 > v23) {
-                    v23 = v31;
+                if (pointY > maxY) {
+                    maxY = pointY;
                 }
             }
         }
-        v32 = v22 - v20;
-        v33 = v23 - v21;
-        v4 = v32 >= v33 ? v32 : v33;
-        v7 = (v20 + v22) / 2 - v4 / 2;
-        v8 = (v21 + v23) / 2 - v4 / 2;
+        width = maxX - minX;
+        height = maxY - minY;
+        extent = width >= height ? width : height;
+        originX = (minX + maxX) / 2 - extent / 2;
+        originY = (minY + maxY) / 2 - extent / 2;
     }
-    v12 = a0->mData.mLineSegmentAngles;
-    v19 = 0;
+    indices = pattern->mData.mLineSegmentAngles;
+    isResampled = 0;
     b40 = 0;
-    if (v2 == 0) {
-        if (!ResampleStrokesNone(v12, &b40, a2, a3, a1, 0, a0->mData.mPoints)) {
+    if (method == 0) {
+        if (!ResampleStrokesNone(indices, &b40, maxPointCount, maxStrokeCount, strokes, 0, pattern->mData.mPoints)) {
             b40 = 0;
         }
     } else {
-        if (v1 > 0 && (v2 == 1 || v2 == 3) && v3 > 0) {
-            v3 = v3 * v4 / v1;
-            if (v3 == 0) {
-                v3 = 1;
+        if (normalizeSize > 0 && (method == 1 || method == 3) && threshold > 0) {
+            threshold = threshold * extent / normalizeSize;
+            if (threshold == 0) {
+                threshold = 1;
             }
         }
-        switch (v2) {
+        switch (method) {
             case 1:
-                v19 = ResampleStrokesByDistance(v12, &b40, a2, a3, a1, v3, a0->mData.mPoints);
+                isResampled = ResampleStrokesByDistance(indices, &b40, maxPointCount, maxStrokeCount, strokes,
+                                                        threshold, pattern->mData.mPoints);
                 break;
             case 2:
-                v19 = ResampleStrokesByAngle(v12, &b40, a2, a3, a1, v3, a0->mData.mPoints);
+                isResampled = ResampleStrokesByAngle(indices, &b40, maxPointCount, maxStrokeCount, strokes, threshold,
+                                                     pattern->mData.mPoints);
                 break;
             case 3:
-                v19 = ResampleStrokesBySplitting(v12, &b40, a2, a3, a1, v3, a0->mData.mPoints);
+                isResampled = ResampleStrokesBySplitting(indices, &b40, maxPointCount, maxStrokeCount, strokes,
+                                                         threshold, pattern->mData.mPoints);
                 break;
         }
-        if (v19 == 0) {
+        if (isResampled == 0) {
             b40 = 0;
         }
     }
-    v9 = 0;
-    v10 = 0;
+    pointCount = 0;
+    strokeCount = 0;
     if (b40 > 0) {
         b36.mX = -1;
         b36.mY = -1;
-        v13 = a1->mPoints;
-        v14 = a0->mData.mPoints;
-        v11 = 0;
-        if (v1 > 0) {
-            v15 = (v1 << 16) / (u32) (v4 + 1);
+        sourcePoints = strokes->mPoints;
+        destPoint = pattern->mData.mPoints;
+        runLength = 0;
+        if (normalizeSize > 0) {
+            scale = (normalizeSize << 16) / (u32) (extent + 1);
             for (i = 0; i < b40; i++) {
-                v16 = &v13[v12[i]];
+                point = &sourcePoints[indices[i]];
 
-                if (v12[i] == 0xffff || BuildInputPattern_inline(v16)) {
-                    if (v11 >= 2) {
-                        v14->mX = b36.mX = -1;
-                        v14->mY = b36.mY = -1;
-                        v14++;
-                        v9++;
-                        v10++;
+                if (indices[i] == 0xffff || BuildInputPattern_inline(point)) {
+                    if (runLength >= 2) {
+                        destPoint->mX = b36.mX = -1;
+                        destPoint->mY = b36.mY = -1;
+                        destPoint++;
+                        pointCount++;
+                        strokeCount++;
                     } else {
-                        for (j = 0; j < v11; j++) {
-                            v14--;
-                            v9--;
+                        for (j = 0; j < runLength; j++) {
+                            destPoint--;
+                            pointCount--;
                         }
                     }
-                    v11 = 0;
+                    runLength = 0;
                 } else {
-                    v17 = (v15 * (v16->mX - v7)) >> 16;
-                    v18 = (v15 * (v16->mY - v8)) >> 16;
+                    scaledX = (scale * (point->mX - originX)) >> 16;
+                    scaledY = (scale * (point->mY - originY)) >> 16;
 
-                    if (b36.mX != v17 || b36.mY != v18) {
-                        v14->mX = b36.mX = v17;
-                        v14->mY = b36.mY = v18;
-                        v14++;
-                        v9++;
-                        v11++;
+                    if (b36.mX != scaledX || b36.mY != scaledY) {
+                        destPoint->mX = b36.mX = scaledX;
+                        destPoint->mY = b36.mY = scaledY;
+                        destPoint++;
+                        pointCount++;
+                        runLength++;
                     }
                 }
             }
         } else {
-            for (v28 = 0; v28 < b40; v28++) {
-                v30 = &v13[v12[v28]];
+            for (sampleIndex = 0; sampleIndex < b40; sampleIndex++) {
+                unscaledPoint = &sourcePoints[indices[sampleIndex]];
 
-                if (v12[v28] == 0xffff || BuildInputPattern_inline(v30)) {
-                    if (v11 >= 2) {
-                        v14->mX = b36.mX = -1;
-                        v14->mY = b36.mY = -1;
-                        v14++;
-                        v9++;
-                        v10++;
+                if (indices[sampleIndex] == 0xffff || BuildInputPattern_inline(unscaledPoint)) {
+                    if (runLength >= 2) {
+                        destPoint->mX = b36.mX = -1;
+                        destPoint->mY = b36.mY = -1;
+                        destPoint++;
+                        pointCount++;
+                        strokeCount++;
                     } else {
-                        for (v29 = 0; v29 < v11; v29++) {
-                            v14--;
-                            v9--;
+                        for (dropIndex = 0; dropIndex < runLength; dropIndex++) {
+                            destPoint--;
+                            pointCount--;
                         }
                     }
-                    v11 = 0;
+                    runLength = 0;
                 } else {
-                    if (b36.mX != v30->mX || b36.mY != v30->mY) {
-                        *v14 = b36 = *v30;
-                        v14++;
-                        v9++;
-                        v11++;
+                    if (b36.mX != unscaledPoint->mX || b36.mY != unscaledPoint->mY) {
+                        *destPoint = b36 = *unscaledPoint;
+                        destPoint++;
+                        pointCount++;
+                        runLength++;
                     }
                 }
             }
         }
     }
-    a0->mData.mPointCount = v9;
-    a0->mData.mStrokeCount = v10;
-    if (v9 == 0) {
-        a0->mNormalizeSize = v1 > 0 ? v1 : 1;
+    pattern->mData.mPointCount = pointCount;
+    pattern->mData.mStrokeCount = strokeCount;
+    if (pointCount == 0) {
+        pattern->mNormalizeSize = normalizeSize > 0 ? normalizeSize : 1;
         return 0;
     }
-    CalcPatternGeometry(&a0->mData);
-    if (v1 > 0) {
-        a0->mNormalizeSize = v1;
+    CalcPatternGeometry(&pattern->mData);
+    if (normalizeSize > 0) {
+        pattern->mNormalizeSize = normalizeSize;
     } else {
-        a0->mNormalizeSize = a0->mData.mWholeBox.mX2 - a0->mData.mWholeBox.mX1;
-        if (a0->mNormalizeSize < a0->mData.mWholeBox.mY2 - a0->mData.mWholeBox.mY1) {
-            a0->mNormalizeSize = a0->mData.mWholeBox.mY2 - a0->mData.mWholeBox.mY1;
+        pattern->mNormalizeSize = pattern->mData.mWholeBox.mX2 - pattern->mData.mWholeBox.mX1;
+        if (pattern->mNormalizeSize < pattern->mData.mWholeBox.mY2 - pattern->mData.mWholeBox.mY1) {
+            pattern->mNormalizeSize = pattern->mData.mWholeBox.mY2 - pattern->mData.mWholeBox.mY1;
         }
     }
     return 1;
 }
 
-void CalcPatternGeometry(struct PatternData *a0) {
+void CalcPatternGeometry(struct PatternData *data) {
     s32 i;
-    s32 v1;
-    s32 v4;
-    struct StrokePoint *v12;
-    s32 v6;
-    s32 v2;
-    s32 v3;
-    s32 v5;
-    u16 v11;
+    s32 pointCount;
+    s32 strokeLength;
+    struct StrokePoint *point;
+    s32 segmentLength;
+    s32 strokeIndex;
+    s32 isStrokeStart;
+    s32 strokeSize;
+    u16 segmentAngle;
     struct BoundingBox b44;
     struct StrokePoint b40;
 
-    a0->mWholeLength = 0;
-    a0->mWholeBox.mX1 = 0x200;
-    a0->mWholeBox.mY1 = 0x200;
-    a0->mWholeBox.mX2 = -0x200;
-    a0->mWholeBox.mY2 = -0x200;
-    v1 = a0->mPointCount;
-    v12 = a0->mPoints;
-    if (v1 >= 2 && v12[1].mX != -1) {
-        b40.mX = v12[0].mX * 2 - v12[1].mX;
-        b40.mY = v12[0].mY * 2 - v12[1].mY;
+    data->mWholeLength = 0;
+    data->mWholeBox.mX1 = 0x200;
+    data->mWholeBox.mY1 = 0x200;
+    data->mWholeBox.mX2 = -0x200;
+    data->mWholeBox.mY2 = -0x200;
+    pointCount = data->mPointCount;
+    point = data->mPoints;
+    if (pointCount >= 2 && point[1].mX != -1) {
+        b40.mX = point[0].mX * 2 - point[1].mX;
+        b40.mY = point[0].mY * 2 - point[1].mY;
     } else {
-        b40 = *v12;
+        b40 = *point;
     }
-    v2 = 0;
-    v3 = 1;
-    for (i = 0; i < v1; i++) {
-        if (v12->mX != -1) {
-            if (v3) {
-                a0->mStrokes[v2] = i;
-                v4 = 0;
-                v5 = 0;
-                b44.mX1 = v12->mX;
-                b44.mY1 = v12->mY;
-                b44.mX2 = v12->mX;
-                b44.mY2 = v12->mY;
-                v6 = 0;
-                v11 = FX_Atan2Idx(v12->mY - b40.mY, v12->mX - b40.mX);
+    strokeIndex = 0;
+    isStrokeStart = 1;
+    for (i = 0; i < pointCount; i++) {
+        if (point->mX != -1) {
+            if (isStrokeStart) {
+                data->mStrokes[strokeIndex] = i;
+                strokeLength = 0;
+                strokeSize = 0;
+                b44.mX1 = point->mX;
+                b44.mY1 = point->mY;
+                b44.mX2 = point->mX;
+                b44.mY2 = point->mY;
+                segmentLength = 0;
+                segmentAngle = FX_Atan2Idx(point->mY - b40.mY, point->mX - b40.mX);
             } else {
-                if (v12->mX < b44.mX1) {
-                    b44.mX1 = v12->mX;
+                if (point->mX < b44.mX1) {
+                    b44.mX1 = point->mX;
                 }
-                if (v12->mX > b44.mX2) {
-                    b44.mX2 = v12->mX;
+                if (point->mX > b44.mX2) {
+                    b44.mX2 = point->mX;
                 }
-                if (v12->mY < b44.mY1) {
-                    b44.mY1 = v12->mY;
+                if (point->mY < b44.mY1) {
+                    b44.mY1 = point->mY;
                 }
-                if (v12->mY > b44.mY2) {
-                    b44.mY2 = v12->mY;
+                if (point->mY > b44.mY2) {
+                    b44.mY2 = point->mY;
                 }
-                v6 = FX_Sqrt(((b40.mX - v12->mX) * (b40.mX - v12->mX) + (b40.mY - v12->mY) * (b40.mY - v12->mY)) << 12);
-                if (v6 == 0) {
-                    v6 = 1;
+                segmentLength = FX_Sqrt(
+                    ((b40.mX - point->mX) * (b40.mX - point->mX) + (b40.mY - point->mY) * (b40.mY - point->mY)) << 12);
+                if (segmentLength == 0) {
+                    segmentLength = 1;
                 }
-                v11 = FX_Atan2Idx(v12->mY - b40.mY, v12->mX - b40.mX);
+                segmentAngle = FX_Atan2Idx(point->mY - b40.mY, point->mX - b40.mX);
             }
-            v5++;
-            v4 += v6;
-            b40 = *v12;
-            v3 = 0;
+            strokeSize++;
+            strokeLength += segmentLength;
+            b40 = *point;
+            isStrokeStart = 0;
         } else {
-            if (v4 == 0) {
-                v4 = 1;
+            if (strokeLength == 0) {
+                strokeLength = 1;
             }
-            a0->mStrokeLengths[v2] = v4;
-            a0->mStrokeSizes[v2] = v5;
-            if (i + 1 < v1) {
-                v6 = FX_Sqrt(((b40.mX - v12[1].mX) * (b40.mX - v12[1].mX) + (b40.mY - v12[1].mY) * (b40.mY - v12[1].mY))
-                             << 12);
-                if (v6 == 0) {
-                    v6 = 1;
+            data->mStrokeLengths[strokeIndex] = strokeLength;
+            data->mStrokeSizes[strokeIndex] = strokeSize;
+            if (i + 1 < pointCount) {
+                segmentLength = FX_Sqrt(
+                    ((b40.mX - point[1].mX) * (b40.mX - point[1].mX) + (b40.mY - point[1].mY) * (b40.mY - point[1].mY))
+                    << 12);
+                if (segmentLength == 0) {
+                    segmentLength = 1;
                 }
-                v11 = FX_Atan2Idx(v12[1].mY - b40.mY, v12[1].mX - b40.mX);
+                segmentAngle = FX_Atan2Idx(point[1].mY - b40.mY, point[1].mX - b40.mX);
             } else {
-                v6 = 0;
-                if (i >= 2 && v12[-2].mX == -1 && v12[-1].mX == -1) {
-                    v11 = FX_Atan2Idx(v12[-1].mY - v12[-2].mY, v12[-1].mX - v12[-2].mX);
+                segmentLength = 0;
+                if (i >= 2 && point[-2].mX == -1 && point[-1].mX == -1) {
+                    segmentAngle = FX_Atan2Idx(point[-1].mY - point[-2].mY, point[-1].mX - point[-2].mX);
                 } else {
-                    v11 = 0;
+                    segmentAngle = 0;
                 }
             }
-            a0->mStrokeBoxes[v2] = b44;
-            if (b44.mX1 < a0->mWholeBox.mX1) {
-                a0->mWholeBox.mX1 = b44.mX1;
+            data->mStrokeBoxes[strokeIndex] = b44;
+            if (b44.mX1 < data->mWholeBox.mX1) {
+                data->mWholeBox.mX1 = b44.mX1;
             }
-            if (b44.mX2 > a0->mWholeBox.mX2) {
-                a0->mWholeBox.mX2 = b44.mX2;
+            if (b44.mX2 > data->mWholeBox.mX2) {
+                data->mWholeBox.mX2 = b44.mX2;
             }
-            if (b44.mY1 < a0->mWholeBox.mY1) {
-                a0->mWholeBox.mY1 = b44.mY1;
+            if (b44.mY1 < data->mWholeBox.mY1) {
+                data->mWholeBox.mY1 = b44.mY1;
             }
-            if (b44.mY2 > a0->mWholeBox.mY2) {
-                a0->mWholeBox.mY2 = b44.mY2;
+            if (b44.mY2 > data->mWholeBox.mY2) {
+                data->mWholeBox.mY2 = b44.mY2;
             }
-            a0->mWholeLength += v4;
-            v2++;
-            v3 = 1;
+            data->mWholeLength += strokeLength;
+            strokeIndex++;
+            isStrokeStart = 1;
         }
-        a0->mLineSegmentLengths[i] = v6;
-        a0->mLineSegmentAngles[i] = v11;
-        v12++;
+        data->mLineSegmentLengths[i] = segmentLength;
+        data->mLineSegmentAngles[i] = segmentAngle;
+        point++;
     }
-    if (a0->mWholeLength == 0) {
-        a0->mWholeLength = 1;
+    if (data->mWholeLength == 0) {
+        data->mWholeLength = 1;
     }
     {
-        s32 v16;
-        s32 v15;
-        s32 v14;
-        s32 v13;
-        struct StrokePoint *v19;
-        s32 v17;
-        s32 v18;
+        s32 lengthSum;
+        s32 strokeLengthSum;
+        s32 prevSegmentRatio;
+        s32 prevStrokeRatio;
+        struct StrokePoint *ratioPoint;
+        s32 ratioStroke;
+        s32 isFirstPoint;
 
-        v17 = 0;
-        v19 = a0->mPoints;
-        v15 = 0;
-        v16 = 0;
-        v13 = 0;
-        v14 = 0;
-        v18 = 1;
-        for (i = 0; i < v1; i++) {
-            s16 v20;
+        ratioStroke = 0;
+        ratioPoint = data->mPoints;
+        strokeLengthSum = 0;
+        lengthSum = 0;
+        prevStrokeRatio = 0;
+        prevSegmentRatio = 0;
+        isFirstPoint = 1;
+        for (i = 0; i < pointCount; i++) {
+            s16 ratio;
 
-            v16 += a0->mLineSegmentLengths[i];
-            v20 = FX_Div(v16, a0->mStrokeLengths[v17]);
-            a0->mLineSegmentRatios[i] = v20 - v14;
-            v14 = v20;
-            if (v19->mX != -1) {
-                if (v18) {
-                    v15 += a0->mStrokeLengths[v17];
-                    v20 = FX_Div(v15, a0->mWholeLength);
-                    a0->mStrokeRatios[v17] = v20 - v13;
-                    v13 = v20;
-                    v18 = 0;
+            lengthSum += data->mLineSegmentLengths[i];
+            ratio = FX_Div(lengthSum, data->mStrokeLengths[ratioStroke]);
+            data->mLineSegmentRatios[i] = ratio - prevSegmentRatio;
+            prevSegmentRatio = ratio;
+            if (ratioPoint->mX != -1) {
+                if (isFirstPoint) {
+                    strokeLengthSum += data->mStrokeLengths[ratioStroke];
+                    ratio = FX_Div(strokeLengthSum, data->mWholeLength);
+                    data->mStrokeRatios[ratioStroke] = ratio - prevStrokeRatio;
+                    prevStrokeRatio = ratio;
+                    isFirstPoint = 0;
                 }
             } else {
-                v18 = 1;
-                v17++;
+                isFirstPoint = 1;
+                ratioStroke++;
             }
-            v19++;
+            ratioPoint++;
         }
     }
 }
 
-void SetStrokeListFromPattern(struct StrokePointList *a0, struct InputPattern *a1) {
-    a0->mCount = a1->mData.mPointCount;
-    a0->mCapacity = a1->mData.mPointCount;
-    a0->mPoints = a1->mData.mPoints;
+void SetStrokeListFromPattern(struct StrokePointList *strokes, struct InputPattern *pattern) {
+    strokes->mCount = pattern->mData.mPointCount;
+    strokes->mCapacity = pattern->mData.mPointCount;
+    strokes->mPoints = pattern->mData.mPoints;
 }
 
-s32 GetRecognitionWorkBufferSize(s32 a0, s32 a1, struct PrototypePatternSet *a2, s32 a3) {
+s32 GetRecognitionWorkBufferSize(s32 maxPointCount, s32 maxStrokeCount, struct PrototypePatternSet *patternSet,
+                                 s32 unused) {
     return 1;
 }

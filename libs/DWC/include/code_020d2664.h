@@ -47,7 +47,7 @@ extern "C" {
 void ClearCommandQueue(struct SendQueue *queue);
 void ReleaseCommandQueue(struct SendQueue *queue);
 void InitRingBuffer(struct RingBuffer *ring, u8 *buf, s32 size);
-void WriteRingBuffer(struct RingBuffer *ring, u8 *data, s32 size, s32 a3);
+void WriteRingBuffer(struct RingBuffer *ring, u8 *data, s32 size, s32 unused);
 s32 ReadRingBuffer(struct RingBuffer *ring, void *buf, s32 size);
 s32 ReadRingByte(struct RingBuffer *ring);
 s32 PeekRingBuffer(struct RingBuffer *ring, u8 *buf, s32 size);

@@ -201,7 +201,7 @@ extern char SDK_IRQ_STACKSIZE[];
 OSThreadSys gThreadSystem;
 
 void OS_InitThread(void) {
-    s32 v1;
+    s32 stackBottom;
 
     if (gThreadSystem.initialized != 0) {
         return;
@@ -216,12 +216,12 @@ void OS_InitThread(void) {
     gThreadSystem.ti.mListHead = &gThreadSystem.mMainThread;
     gThreadSystem.ti.mCurrentThread = &gThreadSystem.mMainThread;
     if ((s32) SDK_SYS_STACKSIZE <= 0) {
-        v1 = 0x27e0080 - (s32) SDK_SYS_STACKSIZE;
+        stackBottom = 0x27e0080 - (s32) SDK_SYS_STACKSIZE;
     } else {
-        v1 = IRQ_STACK_BOTTOM - (s32) SDK_SYS_STACKSIZE;
+        stackBottom = IRQ_STACK_BOTTOM - (s32) SDK_SYS_STACKSIZE;
     }
     gThreadSystem.mMainThread.mStackTop = (u32 *) IRQ_STACK_BOTTOM;
-    gThreadSystem.mMainThread.mStackBottom = (u32 *) v1;
+    gThreadSystem.mMainThread.mStackBottom = (u32 *) stackBottom;
     gThreadSystem.mMainThread.mStackWarningOffset = 0;
     *(u32 *) (IRQ_STACK_BOTTOM - sizeof(u32)) = 0xfddb597d;
     *(gThreadSystem.mMainThread.mStackBottom) = 0x7bf9dd5b;
@@ -364,33 +364,33 @@ void OS_DestroyThread(OSThread *thread) {
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 
-void KillThreadWithPriority(OSThread *a0, void *a1, u32 a2);
+void KillThreadWithPriority(OSThread *thread, void *arg, u32 priority);
 
-void KillThread(OSThread *a0, s32 a1) {
-    KillThreadWithPriority(a0, a1, OS_GetThreadPriority(a0));
+void KillThread(OSThread *thread, s32 arg) {
+    KillThreadWithPriority(thread, arg, OS_GetThreadPriority(thread));
 }
 
-void KillThreadWithPriority(OSThread *a0, void *a1, u32 a2) {
-    OSIntrMode v1 = OS_DisableInterrupts();
-    u32 v2;
+void KillThreadWithPriority(OSThread *thread, void *arg, u32 priority) {
+    OSIntrMode interruptState = OS_DisableInterrupts();
+    u32 stack;
 
-    if (a0 == gThreadSystem.ti.mCurrentThread) {
-        OSi_ExitThread_ArgSpecified(a0, a1);
+    if (thread == gThreadSystem.ti.mCurrentThread) {
+        OSi_ExitThread_ArgSpecified(thread, arg);
     }
-    OSi_CancelThreadAlarmForSleep(a0);
-    v2 = gThreadSystem.exitStack;
-    if (v2 == 0) {
-        v2 = (u32) a0->mStackTop - 4;
+    OSi_CancelThreadAlarmForSleep(thread);
+    stack = gThreadSystem.exitStack;
+    if (stack == 0) {
+        stack = (u32) thread->mStackTop - 4;
     }
-    OS_InitContext(a0, (u32) OSi_ExitThread, v2);
-    a0->mR0 = (u32) a1;
-    a0->mCpsr |= 0x80;
-    a0->mState = THREAD_STATE_RUNNABLE;
+    OS_InitContext(thread, (u32) OSi_ExitThread, stack);
+    thread->mR0 = (u32) arg;
+    thread->mCpsr |= 0x80;
+    thread->mState = THREAD_STATE_RUNNABLE;
     OS_DisableScheduler();
-    OS_SetThreadPriority(a0, a2);
+    OS_SetThreadPriority(thread, priority);
     OS_EnableScheduler();
     OSi_RescheduleThread();
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(interruptState);
 }
 
 void OSi_CancelThreadAlarmForSleep(OSThread *thread) {

@@ -22,7 +22,7 @@ BOOL DWC_AC_Destroy(void) {
 }
 
 void *DWCi_AC_GetMemPtr(u32 name);
-void SetSpecifiedAp(const u8 *a0, const u8 *a1, s32 a2);
+void SetSpecifiedAp(const u8 *ssid, const u8 *wepKey, s32 wepMode);
 
 void SetSpecifiedApWithPostalCode(const u8 *ssid, const u8 *wepKey, s32 wepMode, const u8 *postalCode, s32 apType) {
     ACHOLD *v1;
@@ -37,33 +37,33 @@ void SetSpecifiedApWithPostalCode(const u8 *ssid, const u8 *wepKey, s32 wepMode,
     SetSpecifiedAp(ssid, wepKey, wepMode);
 }
 
-void SetSpecifiedAp(const u8 *a0, const u8 *a1, s32 a2) {
-    ACWORK *v1;
-    s32 v2;
-    s32 v3;
+void SetSpecifiedAp(const u8 *ssid, const u8 *wepKey, s32 wepMode) {
+    ACWORK *work;
+    s32 i;
+    s32 keyLength;
 
-    v1 = DWCi_AC_GetMemPtr(AC_MEM_WORK);
-    v1->mConnectType = 1;
-    MI_CpuFill8(v1, 0, 0xf0);
-    for (v2 = 0; v2 < 0x20; v2++) {
-        if (a0[v2] == 0) {
+    work = DWCi_AC_GetMemPtr(AC_MEM_WORK);
+    work->mConnectType = 1;
+    MI_CpuFill8(work, 0, 0xf0);
+    for (i = 0; i < 0x20; i++) {
+        if (ssid[i] == 0) {
             break;
         }
-        v1->mUserInfo[0].mSsids[0][v2] = a0[v2];
+        work->mUserInfo[0].mSsids[0][i] = ssid[i];
     }
-    if (a1 == 0 || a2 == 0) {
-        v1->mUserInfo[0].mWepMode = 0;
+    if (wepKey == 0 || wepMode == 0) {
+        work->mUserInfo[0].mWepMode = 0;
         return;
     }
-    if (a2 == 1) {
-        v3 = 5;
-    } else if (a2 == 2) {
-        v3 = 0xd;
+    if (wepMode == 1) {
+        keyLength = 5;
+    } else if (wepMode == 2) {
+        keyLength = 0xd;
     } else {
-        v3 = 0x10;
+        keyLength = 0x10;
     }
-    MI_CpuCopy8(a1, v1->mUserInfo[0].mWepKeys, v3);
-    v1->mUserInfo[0].mWepMode = a2;
+    MI_CpuCopy8(wepKey, work->mUserInfo[0].mWepKeys, keyLength);
+    work->mUserInfo[0].mWepMode = wepMode;
 }
 
 void *DWCi_AC_GetMemPtr(u32 name);
@@ -88,63 +88,63 @@ void *DWCi_AC_Alloc(u8 name, u32 size) {
 
 void *DWCi_AC_GetMemPtr(u32 name);
 
-void DWCi_AC_Free(s32 a0, s32 a1, s32 a2) {
-    ACHOLD *v1;
-    s32 v2;
+void DWCi_AC_Free(s32 name, s32 ptr, s32 size) {
+    ACHOLD *hold;
+    s32 allocState;
 
-    v1 = DWCi_AC_GetMemPtr(1);
-    if (!v1) {
+    hold = DWCi_AC_GetMemPtr(1);
+    if (!hold) {
         return;
     }
-    v2 = v1->mAllocState;
-    if ((v2 & a0) == 0) {
+    allocState = hold->mAllocState;
+    if ((allocState & name) == 0) {
         return;
     }
-    v1->mAllocState = v2 & ~a0;
-    v1->mFree(a0, a1, a2);
-    if (a0 == 1) {
+    hold->mAllocState = allocState & ~name;
+    hold->mFree(name, ptr, size);
+    if (name == 1) {
         gAutoConnectMemoryBlocks.mHold = 0;
     }
 }
 
 void DWCi_AC_FreeAll(void) {
-    ACHOLD *v1;
-    void *v2;
-    void *v3;
-    void *v4;
-    void *v5;
-    s32 v6;
+    ACHOLD *hold;
+    void *work;
+    void *netcheck;
+    void *socConfig;
+    void *wcmBuffer;
+    s32 allocState;
 
-    v1 = DWCi_AC_GetMemPtr(1);
-    if (!v1) {
+    hold = DWCi_AC_GetMemPtr(1);
+    if (!hold) {
         return;
     }
-    if ((v1->mAllocState & 0x10) != 0) {
-        v2 = DWCi_AC_GetMemPtr(0x10);
-        v1->mAllocState = v1->mAllocState & ~0x10;
-        v1->mFree(0x10, v2, 0xd18);
+    if ((hold->mAllocState & 0x10) != 0) {
+        work = DWCi_AC_GetMemPtr(0x10);
+        hold->mAllocState = hold->mAllocState & ~0x10;
+        hold->mFree(0x10, work, 0xd18);
     }
-    if ((v1->mAllocState & 8) != 0) {
-        v3 = DWCi_AC_GetMemPtr(8);
-        v1->mAllocState = v1->mAllocState & ~8;
-        v1->mFree(8, v3, 0xc);
+    if ((hold->mAllocState & 8) != 0) {
+        netcheck = DWCi_AC_GetMemPtr(8);
+        hold->mAllocState = hold->mAllocState & ~8;
+        hold->mFree(8, netcheck, 0xc);
     }
-    if ((v1->mAllocState & 4) != 0) {
-        v4 = DWCi_AC_GetMemPtr(4);
-        v1->mAllocState = v1->mAllocState & ~4;
-        v1->mFree(4, v4, 0x58);
+    if ((hold->mAllocState & 4) != 0) {
+        socConfig = DWCi_AC_GetMemPtr(4);
+        hold->mAllocState = hold->mAllocState & ~4;
+        hold->mFree(4, socConfig, 0x58);
     }
-    if ((v1->mAllocState & 2) != 0) {
-        v5 = DWCi_AC_GetMemPtr(2);
-        v1->mAllocState = v1->mAllocState & ~2;
-        v1->mFree(2, v5, 0x2300);
+    if ((hold->mAllocState & 2) != 0) {
+        wcmBuffer = DWCi_AC_GetMemPtr(2);
+        hold->mAllocState = hold->mAllocState & ~2;
+        hold->mFree(2, wcmBuffer, 0x2300);
     }
-    v6 = v1->mAllocState;
-    if ((v6 & 1) == 0) {
+    allocState = hold->mAllocState;
+    if ((allocState & 1) == 0) {
         return;
     }
-    v1->mAllocState = v6 & ~1;
-    v1->mFree(1, v1, 0x24);
+    hold->mAllocState = allocState & ~1;
+    hold->mFree(1, hold, 0x24);
     gAutoConnectMemoryBlocks.mHold = 0;
 }
 

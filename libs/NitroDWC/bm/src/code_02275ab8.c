@@ -7,13 +7,13 @@
 struct InetGlobals gInetGlobals;
 
 s32 DWC_Free(s32 name, void *ptr, s32 size) {
-    struct AllocHeader *v1;
+    struct AllocHeader *header;
 
     if (ptr == 0) {
         return name;
     }
-    v1 = GetDwcAllocHeader(ptr);
-    return ((s32(*)()) gMemFuncs.mFree)(name, v1, v1->mSize + 0x20);
+    header = GetDwcAllocHeader(ptr);
+    return ((s32(*)()) gMemFuncs.mFree)(name, header, header->mSize + 0x20);
 }
 
 void DWC_InitInetEx(DWCInetControl *inetCntl, s32 dmaNo, s32 powerMode, s32 sslThreadPriority) {

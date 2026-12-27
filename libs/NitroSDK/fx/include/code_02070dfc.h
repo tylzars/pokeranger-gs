@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void *MTX_Rot22_(void *a0, s32 a1, s32 a2);
+void *MTX_Rot22_(void *matrix, s32 sinValue, s32 cosValue);

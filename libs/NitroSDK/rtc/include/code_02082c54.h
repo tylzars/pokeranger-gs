@@ -8,7 +8,8 @@ struct StrokePointList;
 extern "C" {
 #endif
 
-s32 ResampleStrokesBySplitting(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5, void *a6);
+s32 ResampleStrokesBySplitting(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 maxStrokeCount,
+                               struct StrokePointList *strokeList, s32 threshold, void *workBuffer);
 
 #ifdef __cplusplus
 }

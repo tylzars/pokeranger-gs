@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void InitFontUtf8(NNSG2dFont *a0, NNSG2dBinaryFileHeader *a1);
+void InitFontUtf8(NNSG2dFont *font, NNSG2dBinaryFileHeader *file);
 void NNS_G2dFontInitUTF16(NNSG2dFont *font, void *nftrFile);
 
 #ifdef __cplusplus

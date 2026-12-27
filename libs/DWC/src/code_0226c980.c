@@ -4,8 +4,8 @@
 #include "code_0226c980.h"
 
 s32 DWCi_AC_GetPhase(void) {
-    ACHOLD *v1;
+    ACHOLD *hold;
 
-    v1 = gAutoConnectMemoryBlocks.mHold;
-    return v1 ? v1->mPhase : 0;
+    hold = gAutoConnectMemoryBlocks.mHold;
+    return hold ? hold->mPhase : 0;
 }

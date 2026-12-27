@@ -6013,7 +6013,7 @@ gVramBankMasks kind:bss(size=0x1a) addr:0x020c64a4
 gSubBgExtPaletteLoadBankMask kind:bss(size=0x1c) addr:0x020c64c0
 gTexLoadState kind:bss(size=0x20) addr:0x020c64dc
 OSi_IrqCallbackInfo kind:bss(size=0x60) addr:0x020c64fc
-v1$43 kind:bss(size=0x4) addr:0x020c655c local
+isInitialized$43 kind:bss(size=0x4) addr:0x020c655c local
 gThreadSystem kind:bss addr:0x020c6560
 OSi_IsThreadInitialized kind:bss addr:0x020c656c
 OSi_ThreadInfo kind:bss addr:0x020c6584

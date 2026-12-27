@@ -10,15 +10,15 @@
 #include "code_020781a8.h"
 
 s32 GetDateAndTimeAsync(RTCDate *date, RTCTime *time, s32 (*callback)(...), s32 callbackArg) {
-    s32 v1;
+    s32 interruptState;
 
-    v1 = OS_DisableInterrupts();
+    interruptState = OS_DisableInterrupts();
     if (gClockRequest.busy != 0) {
-        OS_RestoreInterrupts(v1);
+        OS_RestoreInterrupts(interruptState);
         return 1;
     }
     gClockRequest.busy = 1;
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(interruptState);
     gClockRequest.command = 2;
     gClockRequest.index = 0;
     gClockRequest.buffer = date;
@@ -29,11 +29,11 @@ s32 GetDateAndTimeAsync(RTCDate *date, RTCTime *time, s32 (*callback)(...), s32 
 }
 
 s32 GetDateAndTime(RTCDate *date, RTCTime *time) {
-    s32 v1;
+    s32 result;
 
-    v1 = GetDateAndTimeAsync(date, time, (s32(*)(...)) RtcGetResultCallback, 0);
-    gClockRequest.mCommonResult = v1;
-    if (v1 == 0) {
+    result = GetDateAndTimeAsync(date, time, (s32(*)(...)) RtcGetResultCallback, 0);
+    gClockRequest.mCommonResult = result;
+    if (result == 0) {
         MicWaitBusy();
     }
     return gClockRequest.mCommonResult;

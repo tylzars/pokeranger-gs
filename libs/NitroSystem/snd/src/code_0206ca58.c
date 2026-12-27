@@ -84,31 +84,31 @@ void NNS_SndHandleReleaseSeq(NNSSndHandle *handle) {
     handle->mPlayer = 0;
 }
 
-s32 CountSeqPlayersBySeqNo(s32 a0) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 CountSeqPlayersBySeqNo(s32 seqNo) {
+    s32 count __attribute__((aligned(4)));
+    s32 player;
+    s32 seqType;
+    s32 playerSeqNo;
 
-    v1 = 0;
-    v2 = NNS_FndGetNextListObject(&sPrioList, v1);
-    switch (v2) {
+    count = 0;
+    player = NNS_FndGetNextListObject(&sPrioList, count);
+    switch (player) {
         case 0:
             break;
         default:
             do {
-                v3 = *(u16 *) ((u8 *) v2 + 0x34);
-                if (v3 == 1) {
-                    v4 = *(u16 *) ((u8 *) v2 + 0x38);
-                    if (v4 == a0) {
-                        v1++;
+                seqType = *(u16 *) ((u8 *) player + 0x34);
+                if (seqType == 1) {
+                    playerSeqNo = *(u16 *) ((u8 *) player + 0x38);
+                    if (playerSeqNo == seqNo) {
+                        count++;
                     }
                 }
-                v2 = NNS_FndGetNextListObject(&sPrioList, v2);
-            } while (v2 != 0);
+                player = NNS_FndGetNextListObject(&sPrioList, player);
+            } while (player != 0);
             break;
     }
-    return v1;
+    return count;
 }
 
 s32 CountSeqArcPlayers(s32 seqArcNo, s32 index) {
@@ -150,11 +150,11 @@ void NNS_SndPlayerSetChannelPriority(NNSSndSeqPlayer **handle, s32 priority) {
     SND_SetPlayerChannelPriority((*handle)->mPlayerNo, priority);
 }
 
-void NNS_SndPlayerSetTrackVolume(NNSSndSeqPlayer **a0, s32 a1, s32 a2) {
-    if (!IsSeqHandleValid(a0)) {
+void NNS_SndPlayerSetTrackVolume(NNSSndSeqPlayer **handle, s32 tracks, s32 volume) {
+    if (!IsSeqHandleValid(handle)) {
         return;
     }
-    SND_SetTrackVolume((*a0)->mPlayerNo, a1, gVolumeDecibelTable[a2]);
+    SND_SetTrackVolume((*handle)->mPlayerNo, tracks, gVolumeDecibelTable[volume]);
 }
 
 void NNS_SndPlayerSetTrackPitch(NNSSndSeqPlayer **handle, u32 tracks, int pitch) {

@@ -98,10 +98,12 @@ struct InputPatternArrays {
     /* 20 */ struct BoundingBox *mStrokeBoxes;
 };
 
-s32 BuildInputPattern(struct InputPattern *a0, struct StrokePointList *a1, s32 a2, s32 a3, struct InputPatternParam *a4);
-void CalcPatternGeometry(struct PatternData *a0);
-void SetStrokeListFromPattern(struct StrokePointList *a0, struct InputPattern *a1);
-s32 GetRecognitionWorkBufferSize(s32 a0, s32 a1, struct PrototypePatternSet *a2, s32 a3);
+s32 BuildInputPattern(struct InputPattern *pattern, struct StrokePointList *strokes, s32 maxPointCount,
+                      s32 maxStrokeCount, struct InputPatternParam *param);
+void CalcPatternGeometry(struct PatternData *data);
+void SetStrokeListFromPattern(struct StrokePointList *strokes, struct InputPattern *pattern);
+s32 GetRecognitionWorkBufferSize(s32 maxPointCount, s32 maxStrokeCount, struct PrototypePatternSet *patternSet,
+                                 s32 unused);
 
 #ifdef __cplusplus
 }

@@ -20,37 +20,37 @@ void DestructElementsDownTo(void *array, u8 *end, s32 size, s32 (*destructor)(..
 }
 
 void *__cxa_vec_new(s32 count, s32 size, s32 header, s32 (*constructor)(...), s32 (*destructor)(...)) {
-    u8 *v1;
+    u8 *block;
     u8 *p;
     s32 i;
 
-    v1 = (u8 *) operator new[](count * size + header);
-    if (v1 == 0) {
+    block = (u8 *) operator new[](count * size + header);
+    if (block == 0) {
         return 0;
     }
     if (header != 0) {
-        *(u32 *) (v1 + header - 4) = count;
+        *(u32 *) (block + header - 4) = count;
         if ((u32) header >= 8) {
-            *(u32 *) (v1 + header - 8) = size;
+            *(u32 *) (block + header - 8) = size;
         }
     }
     if (constructor != 0) {
         try {
             i = count;
-            p = v1 + header;
+            p = block + header;
             for (; i != 0; i--) {
                 constructor(p);
                 p += size;
             }
         } catch (...) {
             if (destructor != 0) {
-                DestructElementsDownTo(v1 + header, p, size, destructor);
+                DestructElementsDownTo(block + header, p, size, destructor);
             }
-            operator delete[](v1);
+            operator delete[](block);
             throw;
         }
     }
-    return v1 + header;
+    return block + header;
 }
 
 void __cxa_vec_ctor(void *array, s32 count, s32 size, s32 (*constructor)(...), s32 (*destructor)(...)) {

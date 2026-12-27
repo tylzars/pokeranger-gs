@@ -52,25 +52,25 @@ s32 _ZN5CHeap5AllocEii();
 s32 _ZN5CHeap4FreeEPv(void *heap, void *a1);
 
 void *AllocDwcMemory(s32 name, s32 size, s32 align) {
-    OSIntrMode v1;
-    void *v2;
+    OSIntrMode intrMode;
+    void *block;
 
-    v1 = OS_DisableInterrupts();
-    v2 = (void *) _ZN5CHeap5AllocEii(&gInetHeap, size, align);
-    OS_RestoreInterrupts(v1);
-    return v2;
+    intrMode = OS_DisableInterrupts();
+    block = (void *) _ZN5CHeap5AllocEii(&gInetHeap, size, align);
+    OS_RestoreInterrupts(intrMode);
+    return block;
 }
 
-void FreeDwcMemory(s32 a0, void *a1) {
-    _ZN5CHeap4FreeEPv(&gInetHeap, a1);
+void FreeDwcMemory(s32 name, void *block) {
+    _ZN5CHeap4FreeEPv(&gInetHeap, block);
 }
 
-void RunMainLoopWithBuffer(struct InetConnect *a0) {
-    void *v1;
+void RunMainLoopWithBuffer(struct InetConnect *unused) {
+    void *buffer;
 
-    v1 = AllocMemory(0x40000, 4);
-    RunMainLoop(v1, GetMainLoopLanguageIndex(), 0);
-    FreeMemory(v1);
+    buffer = AllocMemory(0x40000, 4);
+    RunMainLoop(buffer, GetMainLoopLanguageIndex(), 0);
+    FreeMemory(buffer);
 }
 
 s32 GetMainLoopLanguageIndex(void) {
@@ -78,19 +78,19 @@ s32 GetMainLoopLanguageIndex(void) {
 }
 
 s32 DWC_AC_Create(struct DWCACConfig *config) {
-    ACHOLD *v1;
-    ACWORK *v2;
-    DWCNetcheckParam *v3;
-    s32 v4;
+    ACHOLD *hold;
+    ACWORK *work;
+    DWCNetcheckParam *netCheckParam;
+    s32 result;
 
     gAutoConnectMemoryBlocks.mHold = config->mAlloc(1, 0x24);
     MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mHold, 0x24);
-    v1 = gAutoConnectMemoryBlocks.mHold;
-    v1->mAlloc = config->mAlloc;
-    v1->mFree = config->mFree;
-    v1->mPhase = 1;
-    v1->mEndSequence = 1;
-    v1->mAllocState = 1;
+    hold = gAutoConnectMemoryBlocks.mHold;
+    hold->mAlloc = config->mAlloc;
+    hold->mFree = config->mFree;
+    hold->mPhase = 1;
+    hold->mEndSequence = 1;
+    hold->mAllocState = 1;
     gAutoConnectMemoryBlocks.mWork = DWCi_AC_Alloc(0x10, 0xd18);
     gAutoConnectMemoryBlocks.mWcmBuffer = DWCi_AC_Alloc(2, 0x2300);
     gAutoConnectMemoryBlocks.mSocConfig = DWCi_AC_Alloc(4, 0x58);
@@ -99,18 +99,18 @@ s32 DWC_AC_Create(struct DWCACConfig *config) {
     MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mWcmBuffer, 0x2300);
     MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mSocConfig, 0x58);
     MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mNetcheckParam, 0xc);
-    v2 = gAutoConnectMemoryBlocks.mWork;
-    v2->mDmaNo = config->mDmaNo;
-    v2->mPowerMode = config->mPowerMode;
-    v3 = gAutoConnectMemoryBlocks.mNetcheckParam;
-    v3->mAlloc = (void *(*) (char *, s32)) config->mAlloc;
-    v3->mFree = (void (*)(char *, void *, s32)) config->mFree;
-    v3->mBmworkarea = 0;
-    v2->mConnectType = config->mConnectType;
-    v2->mSkipNetCheck = config->mSkipNetCheck;
-    ReadNvramFirstThreeEntries(v2->mUserInfo);
-    v4 = WCM_Init(gAutoConnectMemoryBlocks.mWcmBuffer, 0x2300);
-    if (v4 == 1 || v4 > 4) {
+    work = gAutoConnectMemoryBlocks.mWork;
+    work->mDmaNo = config->mDmaNo;
+    work->mPowerMode = config->mPowerMode;
+    netCheckParam = gAutoConnectMemoryBlocks.mNetcheckParam;
+    netCheckParam->mAlloc = (void *(*) (char *, s32)) config->mAlloc;
+    netCheckParam->mFree = (void (*)(char *, void *, s32)) config->mFree;
+    netCheckParam->mBmworkarea = 0;
+    work->mConnectType = config->mConnectType;
+    work->mSkipNetCheck = config->mSkipNetCheck;
+    ReadNvramFirstThreeEntries(work->mUserInfo);
+    result = WCM_Init(gAutoConnectMemoryBlocks.mWcmBuffer, 0x2300);
+    if (result == 1 || result > 4) {
         DWCi_AC_FreeAll();
         return 0;
     }

@@ -64,14 +64,14 @@ s32 DecodeBase64(const u8 *encoded, u8 *decoded, s32 encodedLength, u32 capacity
 const u8 gUsbApKeyBytes[4] = {0x21, 0x53, 0x44, 0x57};
 u8 gUsbApScanWork[4];
 
-s32 CalcUsbApLinkLevel(s32 a0) {
-    s32 v1;
+s32 CalcUsbApLinkLevel(s32 rssi) {
+    s32 level;
 
-    v1 = a0 >> 2;
-    if ((a0 & 2) == 0) {
-        v1 += 0x19;
+    level = rssi >> 2;
+    if ((rssi & 2) == 0) {
+        level += 0x19;
     }
-    return v1 & 0xff;
+    return level & 0xff;
 }
 
 typedef s32 (*FN)();
@@ -103,13 +103,13 @@ static inline BOOL UsbApScanCallback_inline(WMBssDesc *entry) {
 
 #define WORK (*(struct UsbApScanWork **) gUsbApScanWork)
 
-void UsbApScanCallback(WMStartScanExCallback *a0) {
+void UsbApScanCallback(WMStartScanExCallback *scanResult) {
     u32 i;
 
     DC_InvalidateRange(WORK->mScanBuf, 0x400);
-    if (a0->mErrcode == 0 && a0->mState == 5) {
-        for (i = 0; i < a0->mBssDescCount; i++) {
-            WMBssDesc *entry = a0->mBssDesc[i];
+    if (scanResult->mErrcode == 0 && scanResult->mState == 5) {
+        for (i = 0; i < scanResult->mBssDescCount; i++) {
+            WMBssDesc *entry = scanResult->mBssDesc[i];
 
             if (entry->mGameInfo.mMagicNumber == 1 && entry->mGameInfo.mGgid == 0x857 &&
                 UsbApScanCallback_inline(entry) != 1) {
@@ -120,7 +120,7 @@ void UsbApScanCallback(WMStartScanExCallback *a0) {
 
                 MI_CpuCopy8(&entry->mGameInfo.mUserGameInfo, &WORK->mRecords[WORK->mNextRecord], 0x70);
                 MI_CpuCopy8(gUsbApKeyBytes, key, 4);
-                MI_CpuCopy8(&a0->mBssDesc[i]->mBssid[2], mac, 4);
+                MI_CpuCopy8(&scanResult->mBssDesc[i]->mBssid[2], mac, 4);
                 _Z16InitRc4ByteStateP12Rc4ByteStatePhj(&WORK->mRc4State, key, 8);
                 CryptRc4Bytes(&WORK->mRc4State, &WORK->mRecords[WORK->mNextRecord], 0x70,
                               &WORK->mRecords[WORK->mNextRecord]);
@@ -130,8 +130,8 @@ void UsbApScanCallback(WMStartScanExCallback *a0) {
                 if (crc != WORK->mRecords[WORK->mNextRecord].mCrc && WORK->mRecords[WORK->mNextRecord].mCrc != 0) {
                     MI_CpuFill8(&WORK->mRecords[WORK->mNextRecord], 0, 0x70);
                 } else {
-                    WORK->mLinkLevels[WORK->mNextRecord] = CalcUsbApLinkLevel(a0->mBssDesc[i]->mRssi & 0xff);
-                    WORK->mTgids[WORK->mNextRecord] = a0->mBssDesc[i]->mGameInfo.mTgid;
+                    WORK->mLinkLevels[WORK->mNextRecord] = CalcUsbApLinkLevel(scanResult->mBssDesc[i]->mRssi & 0xff);
+                    WORK->mTgids[WORK->mNextRecord] = scanResult->mBssDesc[i]->mGameInfo.mTgid;
                     WORK->mNextRecord = (WORK->mNextRecord + 1) % 0x10;
                     WORK->mRecordCount++;
                     if (WORK->mRecordCount > 0x10) {
@@ -143,7 +143,7 @@ void UsbApScanCallback(WMStartScanExCallback *a0) {
     }
     WORK->mState = 2;
     if (WORK->mScanCallback != 0) {
-        ((FN) WORK->mScanCallback)(a0);
+        ((FN) WORK->mScanCallback)(scanResult);
     }
 }
 
@@ -151,43 +151,43 @@ s32 GetUsbApScanWorkSize(void) {
     return 0x1da0;
 }
 
-s32 StartUsbApScanWireless(struct UsbApScanWork *a0, void (*a1)(), u16 a2, s32 a3) {
-    s32 v1;
+s32 StartUsbApScanWireless(struct UsbApScanWork *work, void (*callback)(), u16 dmaNo, s32 omitFlag) {
+    s32 result;
 
-    if (a1 == 0) {
+    if (callback == 0) {
         return -1;
     }
-    WORK = a0;
+    WORK = work;
     MI_CpuFill8(WORK, 0, GetUsbApScanWorkSize());
     WORK->mState = 0;
     WORK->mCrcContext = 0;
     MATHi_CRC16InitTableRev(&WORK->mCrcTable, 0xa001);
-    v1 = InitializeWmWithFlags(WORK, (WirelessMessageCallback) a1, a2, a3);
-    if (v1 == 2) {
-        v1 = 0;
+    result = InitializeWmWithFlags(WORK, (WirelessMessageCallback) callback, dmaNo, omitFlag);
+    if (result == 2) {
+        result = 0;
     }
-    return v1;
+    return result;
 }
 
-s32 EndUsbApScanWireless(void (*a0)()) {
-    s32 v1;
+s32 EndUsbApScanWireless(void (*callback)()) {
+    s32 result;
 
-    if (a0 == 0) {
+    if (callback == 0) {
         return -1;
     }
     WORK->mState = 3;
     WORK = 0;
-    v1 = WM_End((WirelessMessageCallback) a0);
-    if (v1 == 2) {
-        v1 = 0;
+    result = WM_End((WirelessMessageCallback) callback);
+    if (result == 2) {
+        result = 0;
     }
-    return v1;
+    return result;
 }
 
-s32 StartUsbApScan(void (*a0)()) {
-    s32 v1;
+s32 StartUsbApScan(void (*callback)()) {
+    s32 result;
 
-    if (a0 == 0) {
+    if (callback == 0) {
         return -1;
     }
     WORK->mScanExParam.mScanBuf = WORK->mScanBuf;
@@ -196,55 +196,55 @@ s32 StartUsbApScan(void (*a0)()) {
     WORK->mScanExParam.mMaxChannelTime = WM_GetDispersionScanPeriod();
     WORK->mScanExParam.mScanType = 1;
     MI_CpuFill8(WORK->mScanExParam.mBssid, 0xff, 6);
-    WORK->mScanCallback = (s32(*)()) a0;
+    WORK->mScanCallback = (s32(*)()) callback;
     WORK->mState = 1;
-    v1 = WM_StartScanEx((WirelessMessageCallback) UsbApScanCallback, &WORK->mScanExParam);
-    if (v1 == 2) {
-        v1 = 0;
+    result = WM_StartScanEx((WirelessMessageCallback) UsbApScanCallback, &WORK->mScanExParam);
+    if (result == 2) {
+        result = 0;
     }
-    return v1;
+    return result;
 }
 
-s32 StopUsbApScan(void (*a0)()) {
-    s32 v1;
+s32 StopUsbApScan(void (*callback)()) {
+    s32 result;
 
-    if (a0 == 0) {
+    if (callback == 0) {
         return -1;
     }
     WORK->mState = 2;
-    v1 = WM_EndScan((WirelessMessageCallback) a0);
-    if (v1 == 2) {
-        v1 = 0;
+    result = WM_EndScan((WirelessMessageCallback) callback);
+    if (result == 2) {
+        result = 0;
     }
-    return v1;
+    return result;
 }
 
-s32 GetUsbApEntry(s32 a0, struct UsbApEntry *a1) {
+s32 GetUsbApEntry(s32 index, struct UsbApEntry *entry) {
     if (WORK->mState != 2) {
         return -1;
     }
-    if (a0 < 0 || a0 >= WORK->mRecordCount) {
+    if (index < 0 || index >= WORK->mRecordCount) {
         return -1;
     }
-    MI_CpuFill8(a1, 0, 0x78);
-    a1->mIsValid = 1;
-    a1->mLinkLevel = WORK->mLinkLevels[a0];
-    MI_CpuCopy8(&WORK->mRecords[a0], &a1->mRecord, 0x70);
+    MI_CpuFill8(entry, 0, 0x78);
+    entry->mIsValid = 1;
+    entry->mLinkLevel = WORK->mLinkLevels[index];
+    MI_CpuCopy8(&WORK->mRecords[index], &entry->mRecord, 0x70);
     return 0;
 }
 
-s32 GetAllUsbApEntries(struct UsbApEntry *a0) {
+s32 GetAllUsbApEntries(struct UsbApEntry *entries) {
     s32 i;
 
     if (WORK->mState != 2) {
         return -1;
     }
-    MI_CpuFill8(a0, 0, 0x780);
+    MI_CpuFill8(entries, 0, 0x780);
     for (i = 0; i < 0x10; i++) {
-        a0[i].mIsValid = 0;
+        entries[i].mIsValid = 0;
     }
     for (i = 0; i < WORK->mRecordCount; i++) {
-        if (GetUsbApEntry(i, &a0[i]) == -1) {
+        if (GetUsbApEntry(i, &entries[i]) == -1) {
             break;
         }
     }
@@ -253,15 +253,15 @@ s32 GetAllUsbApEntries(struct UsbApEntry *a0) {
 
 struct UsbApSearchGlobals gUsbApSearchGlobals;
 
-s32 InitUsbApSearch(struct UsbApResult *a0, s32 a1) {
-    struct UsbApSearchWork *v1;
+s32 InitUsbApSearch(struct UsbApResult *resultInfo, s32 omitFlag) {
+    struct UsbApSearchWork *work;
 
     gUsbApSearchGlobals.mScanWork = DWC_Alloc(1, GetUsbApScanWorkSize());
-    v1 = DWC_Alloc(1, 0x794);
-    gUsbApSearchGlobals.mWork = v1;
-    MI_CpuFill8(v1, 0, 0x794);
-    gUsbApSearchGlobals.mWork->mResult = a0;
-    gUsbApSearchGlobals.mWork->mDmaNo = a1;
+    work = DWC_Alloc(1, 0x794);
+    gUsbApSearchGlobals.mWork = work;
+    MI_CpuFill8(work, 0, 0x794);
+    gUsbApSearchGlobals.mWork->mResult = resultInfo;
+    gUsbApSearchGlobals.mWork->mDmaNo = omitFlag;
     gUsbApSearchGlobals.mState = 0;
     return 1;
 }
@@ -273,26 +273,26 @@ void UsbApEndCallback(void);
 void UsbApErrorEndCallback(void);
 
 s32 UpdateUsbApSearch(void) {
-    struct UsbApScanWork *v1;
-    struct UsbApSearchWork *v2;
-    s32 v3;
-    s64 v6;
-    s64 v8;
-    s32 v12;
-    u32 v13;
-    s32 v4;
-    s32 v16;
+    struct UsbApScanWork *scanWork;
+    struct UsbApSearchWork *work;
+    s32 state;
+    s64 startTick;
+    s64 now;
+    s32 i;
+    u32 bestLevel;
+    s32 status;
+    s32 bestIndex;
 
-    v1 = gUsbApSearchGlobals.mScanWork;
-    if (v1 == NULL || (v2 = gUsbApSearchGlobals.mWork) == NULL) {
+    scanWork = gUsbApSearchGlobals.mScanWork;
+    if (scanWork == NULL || (work = gUsbApSearchGlobals.mWork) == NULL) {
         return 3;
     }
-    v3 = gUsbApSearchGlobals.mState;
-    v4 = 1;
-    switch (v3) {
+    state = gUsbApSearchGlobals.mState;
+    status = 1;
+    switch (state) {
         case 0:
-            gUsbApSearchGlobals.mState = v4;
-            if (StartUsbApScanWireless(v1, UsbApInitCallback, 0, v2->mDmaNo) != 0) {
+            gUsbApSearchGlobals.mState = status;
+            if (StartUsbApScanWireless(scanWork, UsbApInitCallback, 0, work->mDmaNo) != 0) {
                 gUsbApSearchGlobals.mState = 0xb;
             }
             break;
@@ -300,16 +300,16 @@ s32 UpdateUsbApSearch(void) {
             gUsbApSearchGlobals.mState = 3;
             if (StartUsbApScan(UsbApScanResultCallback) == 0) {
                 if (gUsbApSearchGlobals.mWork->mStartTick == 0) {
-                    v6 = OS_GetTick();
-                    gUsbApSearchGlobals.mWork->mStartTick = v6;
+                    startTick = OS_GetTick();
+                    gUsbApSearchGlobals.mWork->mStartTick = startTick;
                 }
             } else {
                 gUsbApSearchGlobals.mState = 0xa;
             }
             break;
         case 4:
-            v8 = OS_GetTick();
-            if ((v8 - gUsbApSearchGlobals.mWork->mStartTick) * 64 / 0x82ea < 0xbb8) {
+            now = OS_GetTick();
+            if ((now - gUsbApSearchGlobals.mWork->mStartTick) * 64 / 0x82ea < 0xbb8) {
                 gUsbApSearchGlobals.mState = 2;
             } else {
                 gUsbApSearchGlobals.mState = 5;
@@ -322,20 +322,20 @@ s32 UpdateUsbApSearch(void) {
             }
             break;
         case 7:
-            if (GetAllUsbApEntries(v2->mEntries) != 0) {
+            if (GetAllUsbApEntries(work->mEntries) != 0) {
                 gUsbApSearchGlobals.mState = 0xa;
             }
-            v12 = 0;
-            v13 = 0;
-            gUsbApSearchGlobals.mWork->mBestIndex = v12 - 1;
-            for (; v12 < 0x10; v12++) {
-                if (gUsbApSearchGlobals.mWork->mEntries[v12].mIsValid != 0 &&
-                    (gUsbApSearchGlobals.mWork->mEntries[v12].mRecord.mFlags & 2) != 0 &&
-                    gUsbApSearchGlobals.mWork->mEntries[v12].mRecord.mWepMode <= 3 &&
-                    IsPrintablePostalCode(gUsbApSearchGlobals.mWork->mEntries[v12].mRecord.mPostalCode) != 0) {
-                    if (gUsbApSearchGlobals.mWork->mEntries[v12].mLinkLevel >= v13) {
-                        gUsbApSearchGlobals.mWork->mBestIndex = v12;
-                        v13 = gUsbApSearchGlobals.mWork->mEntries[v12].mLinkLevel;
+            i = 0;
+            bestLevel = 0;
+            gUsbApSearchGlobals.mWork->mBestIndex = i - 1;
+            for (; i < 0x10; i++) {
+                if (gUsbApSearchGlobals.mWork->mEntries[i].mIsValid != 0 &&
+                    (gUsbApSearchGlobals.mWork->mEntries[i].mRecord.mFlags & 2) != 0 &&
+                    gUsbApSearchGlobals.mWork->mEntries[i].mRecord.mWepMode <= 3 &&
+                    IsPrintablePostalCode(gUsbApSearchGlobals.mWork->mEntries[i].mRecord.mPostalCode) != 0) {
+                    if (gUsbApSearchGlobals.mWork->mEntries[i].mLinkLevel >= bestLevel) {
+                        gUsbApSearchGlobals.mWork->mBestIndex = i;
+                        bestLevel = gUsbApSearchGlobals.mWork->mEntries[i].mLinkLevel;
                     }
                 }
             }
@@ -345,11 +345,11 @@ s32 UpdateUsbApSearch(void) {
             }
             break;
         case 9:
-            v16 = v2->mBestIndex;
-            if (v16 < 0) {
+            bestIndex = work->mBestIndex;
+            if (bestIndex < 0) {
                 gUsbApSearchGlobals.mState = 0xb;
             } else {
-                MI_CpuCopy8(v2->mEntries[v16].mRecord.mSsid, v2->mResult->mSsid, 0x20);
+                MI_CpuCopy8(work->mEntries[bestIndex].mRecord.mSsid, work->mResult->mSsid, 0x20);
                 MI_CpuCopy8(gUsbApSearchGlobals.mWork->mEntries[gUsbApSearchGlobals.mWork->mBestIndex].mRecord.mWepKey,
                             gUsbApSearchGlobals.mWork->mResult->mWepKey, 0x20);
                 gUsbApSearchGlobals.mWork->mResult->mWepMode =
@@ -357,7 +357,7 @@ s32 UpdateUsbApSearch(void) {
                 MI_CpuCopy8(
                     gUsbApSearchGlobals.mWork->mEntries[gUsbApSearchGlobals.mWork->mBestIndex].mRecord.mPostalCode,
                     gUsbApSearchGlobals.mWork->mResult->mPostalCode, 0xa);
-                v4 = 2;
+                status = 2;
             }
             break;
         case 0xa:
@@ -367,10 +367,10 @@ s32 UpdateUsbApSearch(void) {
             }
             break;
         case 0xb:
-            v4 = 3;
+            status = 3;
             break;
     }
-    return v4;
+    return status;
 }
 
 void FinishUsbApScanWait(void) {
@@ -380,29 +380,29 @@ void FinishUsbApScanWait(void) {
 }
 
 void ReleaseUsbApSearch(void) {
-    struct UsbApScanWork *v1;
-    struct UsbApSearchWork *v2;
+    struct UsbApScanWork *scanWork;
+    struct UsbApSearchWork *work;
 
-    v1 = gUsbApSearchGlobals.mScanWork;
-    if (v1 != NULL) {
-        DWC_Free(1, v1, 0);
+    scanWork = gUsbApSearchGlobals.mScanWork;
+    if (scanWork != NULL) {
+        DWC_Free(1, scanWork, 0);
         gUsbApSearchGlobals.mScanWork = 0;
     }
-    v2 = gUsbApSearchGlobals.mWork;
-    if (!v2) {
+    work = gUsbApSearchGlobals.mWork;
+    if (!work) {
         return;
     }
-    DWC_Free(1, v2, 0);
+    DWC_Free(1, work, 0);
     gUsbApSearchGlobals.mWork = 0;
 }
 
-s32 IsPrintablePostalCode(u8 *a0) {
-    s32 v1;
-    u32 v2;
+s32 IsPrintablePostalCode(u8 *postalCode) {
+    s32 i;
+    u32 character;
 
-    for (v1 = 0; v1 < 0xa; v1++) {
-        v2 = a0[v1];
-        if (v2 < 0x20 || v2 > 0x7e) {
+    for (i = 0; i < 0xa; i++) {
+        character = postalCode[i];
+        if (character < 0x20 || character > 0x7e) {
             return 0;
         }
     }

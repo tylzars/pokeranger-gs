@@ -7,7 +7,7 @@ extern "C" {
 #endif
 
 void CPSi_big_sqr(u16 *result, const u16 *value, s32 digitCount);
-u64 GetOneDigitTrialDivisor(u16 *a0);
+u64 GetOneDigitTrialDivisor(u16 *topDigit);
 
 #ifdef __cplusplus
 }
