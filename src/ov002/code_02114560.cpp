@@ -357,7 +357,7 @@ void CCommuWaitingRoomContext::func_v42(CCommuDataManager *a1, s32 a2) {
 void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
     Unk0203f4a8 *a1 = param_1;
     CCommuDataManager *v1;
-    s32 v2;
+    void *v2;
     struct Unk020422a4B *v4;
     Unk02010668 *v5;
     CCommuFieldUpper *v6;
@@ -371,7 +371,7 @@ void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
     func_ov002_020d6408(a1, 0, 1);
     v1 = a1->mUnk_7c;
     v1->mUnk_fc.func_0204b7b4(a1->mUnk_54);
-    v2 = (s32) mUnk_1f74.func_0203fdd8(5);
+    v2 = mUnk_1f74.func_0203fdd8(5);
     u8 y = mUnk_1f30;
     v4 = &data_020b874c.mUnk_12c[v1->func_v29()].mUnk_21a;
     v4->mUnk_01 = (v4->mUnk_01 & 0xf0) | (y & 0xf);

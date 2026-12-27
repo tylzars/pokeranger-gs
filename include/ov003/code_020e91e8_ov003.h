@@ -37,7 +37,7 @@ public:
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x4];
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ CCapturePlayer *mUnk_10;
     /* 14 */ s32 mUnk_14[0x10];
     /* 54 */ const struct Unkov003_020e9580D *mUnk_54;
 };

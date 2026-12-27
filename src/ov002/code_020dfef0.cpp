@@ -147,7 +147,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             break;
         case 2:
             if (mUnk_14.func_ov002_020f62f8() != 0) {
-                mUnk_04[0] = (s32) mUnk_14.mUnk_24;
+                mUnk_04[0] = mUnk_14.mUnk_24;
                 mUnk_68 = 3;
             }
             break;
@@ -157,7 +157,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             v4 = v3->func_v11();
             v5 = param_1->func_v11(-1);
             mUnk_0c[0]->func_v9(v4->mUnk_00, v5->func_v11()->mUnk_04);
-            mUnk_0c[0]->func_02010668((Unk02010668 *) mUnk_04[0], 0);
+            mUnk_0c[0]->func_02010668(mUnk_04[0], 0);
             v7 = mUnk_64;
             v8 = mUnk_0c[0];
             v8->mUnk_7c4 = v7;
@@ -174,7 +174,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             break;
         case 5:
             if (mUnk_14.func_ov002_020f62f8() != 0) {
-                mUnk_04[1] = (s32) mUnk_14.mUnk_24;
+                mUnk_04[1] = mUnk_14.mUnk_24;
                 mUnk_68 = 6;
             }
             break;
@@ -185,7 +185,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             v12 = param_1->func_v11(-1);
             mUnk_0c[1]->func_v9(v11->mUnk_00, v12->func_v11()->mUnk_04);
             mUnk_0c[1]->mUnk_f0.mUnk_04 = mUnk_6e << 0xc;
-            mUnk_0c[1]->func_02010668((Unk02010668 *) mUnk_04[1], 0);
+            mUnk_0c[1]->func_02010668(mUnk_04[1], 0);
             mUnk_0c[1]->func_02010968(0);
             mUnk_0c[1]->func_02010a04(1, 0);
             mUnk_68 = 7;

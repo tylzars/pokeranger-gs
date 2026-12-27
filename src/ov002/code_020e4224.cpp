@@ -132,12 +132,12 @@ void CFieldTeleportState::func_v0(CFieldContext *a1) {
 
 void CFieldTeleportState::func_v4(CFieldContext *a1) {
     if (mUnk_58 && mUnk_08 != 0) {
-        s32 v3 = (s32) mUnk_58->mUnk_1c;
+        Unk02010668 *v3 = mUnk_58->mUnk_1c;
         a1->func_v13(-1)->func_ov002_020ea54c(mUnk_58);
         data_020bd32c.func_0205ca38(mUnk_58->mUnk_08);
         CActorManage *manage = &data_ov002_0212981c;
         manage->func_v5(mUnk_58);
-        a1->mUnk_1e34.func_0200e920((struct Unk02010668 *) v3);
+        a1->mUnk_1e34.func_0200e920(v3);
     }
     mUnk_58 = 0;
     data_ov002_02126138.func_02012ae0();

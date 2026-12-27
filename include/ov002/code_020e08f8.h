@@ -12,7 +12,7 @@ public:
     virtual void func_v3();
     virtual void func_v4(CFieldContext *a1);
 
-    /* 04 */ s32 mUnk_04[2];
+    /* 04 */ struct Unk02010668 *mUnk_04[2];
     /* 0c */ class CFieldActor *mUnk_0c[2];
     /* 14 */ struct UnkStruct_020f6224 mUnk_14;
     /* 58 */ s32 mUnk_58;

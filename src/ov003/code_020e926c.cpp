@@ -155,7 +155,7 @@ CCapturePokeAssistMaelstrom *Unkov003_020e92ac::func_ov003_020e94d4(s32 a1, s32 
     if (!v1) {
         return 0;
     }
-    v1->mUnk_10 = (s32) mUnk_c68;
+    v1->mUnk_10 = mUnk_c68;
     v1->mUnk_04 = a2;
     v1->func_ov003_020e9238();
     v5 = mUnk_c58;
