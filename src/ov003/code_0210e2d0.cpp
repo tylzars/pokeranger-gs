@@ -44,7 +44,7 @@ void CSkyPlayerControl::Init(CSkyContext *context) {
             boostSpeedMax = 0x2000;
         }
         control->mBoostSpeedMax = boostSpeedMax;
-        context->mControls.mUnk_cd4 = context->mControls.mUnk_cd4 | 0x4000;
+        context->mControls.mEnableFlags = context->mControls.mEnableFlags | SKY_CONTROL_PART_BOOST;
     } else {
         control->mNormalSpeedMax = 0x1800;
     }

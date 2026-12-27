@@ -55,7 +55,7 @@ void CSkyCaptureAddBrowserState::Enter(CStaffrollContext *context) {
     gSaveData.SetSceneArg(1, -0x100);
     gSaveData.SetSceneArg(2, (s16) (u16) context->mCaptureContext->mResultBonus.GetBrowserState());
     context->LoadMessageFile(0x10000e4);
-    context->mUpper.func_ov003_02112b74(6);
+    context->mUpper.ChangeScreen(SKY_UPPER_SCREEN_CAPTURE_POKEMON);
     LoadBinaryFile(&mObjFiles.mCellFile, 0xa55);
     LoadBinaryFile(&mObjFiles.mAnimFile, 0xa56);
     LoadBinaryFile(&mObjFiles.mCharFile, 0xa57);
@@ -98,7 +98,7 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
                 ProcMain_inline(SKY_ADD_BROWSER_STATE_WAIT_UPPER);
             }
         case SKY_ADD_BROWSER_STATE_WAIT_UPPER:
-            if (context->mUpper.mUnk_10 == 0) {
+            if (context->mUpper.mSwitchState == SKY_UPPER_SWITCH_NONE) {
                 gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
                 mObjFiles.UploadChars(0, 0, 0x20, 0);
                 mObjFiles.UploadPalette(0, 0, 0, 0x20);
@@ -129,7 +129,7 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
                     gSaveData.SetSceneArg(0, (s16) mAddList->mUnk_00[mNextEntryIndex]);
                     gSaveData.SetSceneArg(1, -0x100);
                     gSaveData.SetSceneArg(2, (s16) (u16) context->mCaptureContext->mResultBonus.GetBrowserState());
-                    context->mUpper.func_ov003_02112b94(6);
+                    context->mUpper.ForceChangeScreen(SKY_UPPER_SCREEN_CAPTURE_POKEMON);
                     mNextEntryIndex++;
                     ProcMain_inline(SKY_ADD_BROWSER_STATE_SHOW_ENTRY);
                     gSoundManager.StartSeqArc(0x16f);
@@ -141,7 +141,7 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
             }
             break;
         case SKY_ADD_BROWSER_STATE_SHOW_ENTRY:
-            if (context->mUpper.mUnk_10 == 0) {
+            if (context->mUpper.mSwitchState == SKY_UPPER_SWITCH_NONE) {
                 if (mHasPlayedSeq == FALSE) {
                     gSoundManager.StartSeqArc(0x15a);
                     mHasPlayedSeq = TRUE;
@@ -152,7 +152,7 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
                         gSaveData.SetSceneArg(0, (s16) mAddList->mUnk_00[mNextEntryIndex]);
                         gSaveData.SetSceneArg(1, -0x100);
                         gSaveData.SetSceneArg(2, (s16) (u16) context->mCaptureContext->mResultBonus.GetBrowserState());
-                        context->mUpper.func_ov003_02112b94(6);
+                        context->mUpper.ForceChangeScreen(SKY_UPPER_SCREEN_CAPTURE_POKEMON);
                         mHasPlayedSeq = FALSE;
                         mNextEntryIndex++;
                         gSoundManager.StartSeqArc(0x16f);

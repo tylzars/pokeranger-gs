@@ -24,6 +24,8 @@ struct SkyEnemyScriptSyscallArgs;
 #define SKY_ACTOR_SKIPS_DATA_LOOKUP 0x200
 // CSkyActor.mFlags: the scale does not follow the depth
 #define SKY_ACTOR_FIXED_SCALE 0x10000
+// CSkyActor.mFlags, set by UpdateHasLeftScreen: has been on the screen
+#define SKY_ACTOR_WAS_ON_SCREEN 0x40000000
 class CActorDataManage;
 // Base of the sky game actors; one placed by its world position is projected by its sky camera.
 

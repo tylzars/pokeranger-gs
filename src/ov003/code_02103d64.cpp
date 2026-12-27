@@ -241,8 +241,8 @@ s32 FireSkyEnemyShotSyscall(UnkS32x7 *args) {
 }
 
 s32 SetSkyShotParamsSyscall(s32 *args) {
-    gCurrentSkyContext->mShotObjectManage->func_ov003_02112084(args[0], args[1], args[2], (u32) args[3] >> 1 << 0xc,
-                                                               args[4], args[5], args[6]);
+    gCurrentSkyContext->mShotObjectManage->SetShotParams(args[0], args[1], args[2], (u32) args[3] >> 1 << 0xc, args[4],
+                                                         args[5], args[6]);
     return 0;
 }
 
@@ -260,7 +260,7 @@ s32 SpawnSkyEnemyChargeEffectSyscall(UnkS32x4 *args) {
     if (enemy) {
         drawOrder = enemy->GetSortKey() + 1;
     }
-    gCurrentSkyContext->mShotObjectManage->func_ov003_021120fc(position, duration, drawOrder);
+    gCurrentSkyContext->mShotObjectManage->SpawnChargeEffect(position, duration, drawOrder);
     return 0;
 }
 
@@ -268,8 +268,6 @@ s32 CSkyEnemyObject::GetSortKey() {
     CActor::GetSortKey();
 }
 
-void func_ov003_02112160(CSkyShotObjectManage *a0, s32 a1, struct Vec2 a2, struct Vec2 a3, s32 a4, s32 a5, s32 a6,
-                         s32 a7);
 
 s32 FireSkyEnemyRaySyscall(UnkS32x8 *args) {
     s32 shotKind;
@@ -292,7 +290,7 @@ s32 FireSkyEnemyRaySyscall(UnkS32x8 *args) {
     if (enemy) {
         drawOrder = enemy->GetSortKey() + 1;
     }
-    gCurrentSkyContext->mShotObjectManage->func_ov003_02112160(shotKind, start, goal, duration, damage, drawOrder, 0);
+    gCurrentSkyContext->mShotObjectManage->FireRay(shotKind, start, goal, duration, damage, drawOrder, 0);
     return 0;
 }
 
@@ -321,8 +319,8 @@ s32 FireSkyEnemyChargedRaySyscall(UnkS32x9 *args) {
         drawOrder = enemy->GetSortKey() + 1;
     }
     shotManage = gCurrentSkyContext->mShotObjectManage;
-    shotManage->func_ov003_021120fc(start, chargeFrames, drawOrder);
-    shotManage->func_ov003_02112160(shotKind, start, goal, duration, damage, drawOrder, chargeFrames);
+    shotManage->SpawnChargeEffect(start, chargeFrames, drawOrder);
+    shotManage->FireRay(shotKind, start, goal, duration, damage, drawOrder, chargeFrames);
     return 0;
 }
 
@@ -376,7 +374,7 @@ s32 EnableSkyControlSyscall(void) {
     context = gCurrentSkyContext;
     state = context->mMode == SKY_MODE_GAME ? SKY_PLAYER_MOVE_GAME_CONTROL : SKY_PLAYER_MOVE_CONTROL;
     context->mPlayer.mMoveState = state;
-    context->mControls.mUnk_cd4 = context->mControls.mUnk_cd4 | 0x80000000;
+    context->mControls.mEnableFlags = context->mControls.mEnableFlags | SKY_CONTROL_PART_INPUT;
     return 0;
 }
 
@@ -385,7 +383,7 @@ s32 DisableSkyControlSyscall(void) {
 
     context = gCurrentSkyContext;
     context->mPlayer.mMoveState = SKY_PLAYER_MOVE_IDLE;
-    context->mControls.mUnk_cd4 = context->mControls.mUnk_cd4 & -0x80000001;
+    context->mControls.mEnableFlags = context->mControls.mEnableFlags & ~SKY_CONTROL_PART_INPUT;
     return 0;
 }
 
@@ -435,7 +433,7 @@ s32 StopSkyPlayerSyscall(void) {
 
     context = gCurrentSkyContext;
     context->mPlayer.StopMove();
-    context->mControls.mUnk_cd4 = context->mControls.mUnk_cd4 & -0x80000001;
+    context->mControls.mEnableFlags = context->mControls.mEnableFlags & ~SKY_CONTROL_PART_INPUT;
     return 0;
 }
 
@@ -489,7 +487,7 @@ s32 HideSkyPlayerIconSyscall(void) {
 }
 
 BOOL IsSkyPlayerBoostingSyscall(void) {
-    return (gCurrentSkyContext->mControls.mUnk_cd0 & 1) != 0;
+    return (gCurrentSkyContext->mControls.mFlags & SKY_CONTROL_BOOSTING) != 0;
 }
 
 s32 GetSkyCameraYawSyscall(void) {

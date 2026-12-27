@@ -121,7 +121,7 @@ void CStaffrollContext::InitBase(CScene *a1) {
     struct SkyCamera *v5 = &gSkyCameras[3];
     v5->mFlags |= SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_ROLL;
     mEnemyObjectManage->InitEnemies(v5);
-    mShotObjectManage->func_ov003_02111d68();
+    mShotObjectManage->InitShots();
     mMapFileId = 0;
     mScriptPlayer.Load(0x536);
     mScriptPlayer.Start();

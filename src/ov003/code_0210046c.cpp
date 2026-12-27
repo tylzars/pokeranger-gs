@@ -293,7 +293,7 @@ void SkyCamera::StartPitchChange(s32 goalPitch, s32 frameCount) {
 
 extern CSkyEnvEffectManage gSkyEnvEffectManage;
 extern CSkyEnemyObjectManage gSkyEnemyObjectManage;
-extern CSkyShotObjectManage data_ov003_02126420;
+extern CSkyShotObjectManage gSkyShotObjectManage;
 extern Unkov003_0211617c data_ov003_0212653c;
 
 void CSkyContext::Init(CScene *scene) {
@@ -307,7 +307,7 @@ void CSkyContext::Init(CScene *scene) {
     gSoundManager.StopSeq(0);
     mEnvEffectManage = &gSkyEnvEffectManage;
     mEnemyObjectManage = &gSkyEnemyObjectManage;
-    mShotObjectManage = &data_ov003_02126420;
+    mShotObjectManage = &gSkyShotObjectManage;
     mAreaTriggers = &data_ov003_0212653c;
     ClearUnusedString();
     (*&gCurrentSkyContext) = this;
@@ -364,10 +364,10 @@ void CSkyContext::Term() {
     mActorDataManage.Release();
     mBackground.UnloadPaletteFileWrapper();
     upper = &mUpper;
-    upper->func_v9();
-    func_ov003_02113f74(&mAreaMessage);
-    func_ov003_02114aac(&mControls);
-    func_ov003_021156d8(&mCaption);
+    upper->Reset();
+    ReleaseSkyAreaMessage(&mAreaMessage);
+    NopSkyControls(&mControls);
+    ReleaseSkyCaption(&mCaption);
     gPlayerGauge->Release();
     DeletePlayerGauge();
     gPokemonSkillDataTables.ReleaseExtraSkillTable();
@@ -410,7 +410,7 @@ void CSkyContext::Update(s32 frames) {
             mShotObjectManage->UpdateActors(frames);
         }
         if (mEnableFlags & 0x10000) {
-            func_ov003_02115748(&mCaption, frames);
+            UpdateSkyCaption(&mCaption, frames);
         }
         if (mEnableFlags & 0x80000000) {
             mAreaTriggers->func_ov003_02116228(this);
@@ -424,12 +424,12 @@ void CSkyContext::Update(s32 frames) {
         mBackground.Update(frames);
     }
     gEnvEffectManage.Update(frames);
-    mUpper.func_v5();
+    mUpper.UpdateUpper();
     if (mEnableFlags & 0x1000) {
-        mAreaMessage.func_ov003_02113f94(frames);
+        mAreaMessage.Update(frames);
     }
     if (mEnableFlags & 0x4000) {
-        mControls.func_ov003_02114dc4(frames);
+        mControls.Update(frames);
     }
     if ((mEnableFlags & 0x100) && (mFlags & 4)) {
         gPlayerGauge->UpdateGauge(frames);
@@ -470,10 +470,10 @@ void CSkyContext::DrawObjects() {
         mShotObjectManage->Draw();
     }
     if ((mEnableFlags & 0x8000) != 0) {
-        mControls.func_ov003_02115114();
+        mControls.Draw();
     }
     if ((mEnableFlags & 0x2000) != 0) {
-        mAreaMessage.func_ov003_02114090();
+        mAreaMessage.Draw();
     }
     captureContext = mCaptureContext;
     if (captureContext) {
@@ -485,18 +485,18 @@ void CSkyContext::DrawObjects() {
 void CSkyContext::UpdateAfterDraw() {
     CSkyUpper *upper = &mUpper;
 
-    upper->func_v6();
+    upper->Draw();
 }
 
 void CSkyContext::UpdateAfterVBlank() {
     CSkyUpper *upper;
 
     if ((mEnableFlags & 0x2000) != 0) {
-        func_ov003_021140a8(&mAreaMessage);
+        ArrangeSkyAreaMessage(&mAreaMessage);
     }
     mBackground.UpdateAfterVBlank();
     upper = &mUpper;
-    upper->func_v8();
+    upper->UpdateAfterVBlank();
 }
 
 const s32 gSkyInitActorDataIds[2] = {0x18dd, 0x252c};
@@ -538,10 +538,10 @@ void CSkyContext::InitBase(CScene *scene) {
     if (mMode == SKY_MODE_SKY) {
         InitSkyPlayer(&mPlayer, &gSkyCameras[0], &mActorDataManage);
         mEnemyObjectManage->InitEnemies(&gSkyCameras[0]);
-        mAreaMessage.func_ov003_02113f38();
-        mAreaMessage.func_ov003_02113f84(&mActorDataManage);
-        mControls.func_ov003_02114a88();
-        mControls.func_ov003_02114ab0(0x1f, &mActorDataManage);
+        mAreaMessage.Init();
+        mAreaMessage.SetupActor(&mActorDataManage);
+        mControls.ResetWrapper();
+        mControls.Load(SKY_CONTROL_PARTS_ALL, &mActorDataManage);
         gEnvEffectManage.AddEffect(5);
         gEnvEffectManage.StartEffect(5, -1);
         gEnvEffectManage.SetEffectAngleX(5, 0, -1);
@@ -554,9 +554,9 @@ void CSkyContext::InitBase(CScene *scene) {
             mScriptPlayer.StartFunction("start");
         }
         mEnvEffectManage->FillEffects();
-        mUpper.func_v2();
-        mUpper.func_v3();
-        mUpper.func_ov003_02112be4(1);
+        mUpper.Init();
+        mUpper.Load();
+        mUpper.StartScreenWithoutFade(SKY_UPPER_SCREEN_FREE_FLIGHT);
     } else {
         gSkyCameras->InitCamera(2, 0, NULL);
         InitSkyPlayer(&mPlayer, &gSkyCameras[2], &mActorDataManage);
@@ -564,8 +564,8 @@ void CSkyContext::InitBase(CScene *scene) {
         struct SkyCamera *followCamera = &gSkyCameras[3];
         followCamera->mFlags |= SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_ROLL;
         mEnemyObjectManage->InitEnemies(followCamera);
-        mShotObjectManage->func_ov003_02111d68();
-        func_ov003_021156e8(&mCaption);
+        mShotObjectManage->InitShots();
+        InitSkyCaption(&mCaption);
         mMapFileId = 0;
         if (mMode == SKY_MODE_GAME) {
             mScriptPlayer.Load(gSkyStartParams.mScriptIndex + 0x514);
@@ -575,9 +575,9 @@ void CSkyContext::InitBase(CScene *scene) {
         mScriptPlayer.Start();
         mEnvEffectManage->FillEffects();
         if (mMapFileId != 0) {
-            mUpper.func_ov003_02112be4(3);
+            mUpper.StartScreenWithoutFade(SKY_UPPER_SCREEN_FREE_MAP);
         } else {
-            mUpper.func_ov003_02112be4(2);
+            mUpper.StartScreenWithoutFade(SKY_UPPER_SCREEN_EVENT_FLIGHT);
         }
         gEnvEffectManage.AddEffect(7);
         gEnvEffectManage.AddEffect(0xb);
@@ -723,7 +723,7 @@ void CStaffrollContext::ShowControls() {
         gauge->SetState(PLAYER_GAUGE_STATE_HIDING);
         gauge->mSwapsWithSmall = TRUE;
     }
-    mControls.mUnk_cd0 |= 0x10000;
+    mControls.mFlags |= SKY_CONTROL_SHOWN;
 }
 
 void CStaffrollContext::HideControls() {
@@ -735,8 +735,8 @@ void CStaffrollContext::HideControls() {
         gauge->SetState(PLAYER_GAUGE_STATE_HIDING);
         gauge->mSwapsWithSmall = FALSE;
     }
-    mControls.mUnk_cd0 &= ~0x10800;
-    mAreaMessage.mUnk_420 |= 2;
+    mControls.mFlags &= ~(SKY_CONTROL_SHOWN | SKY_CONTROL_CAN_DESCEND);
+    mAreaMessage.mUnk_420 |= SKY_AREA_MESSAGE_BLOCKED;
 }
 
 void CSkyContext::DeleteActorData(s32 dataId) {

@@ -322,7 +322,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             textPos.mY = textY;
             mUnk_2c.func_ov003_02115eac(&textPos, 10, 1);
             gSoundManager.StartSeqArc(0x164);
-            context->mUpper.func_ov003_02112b74(4);
+            context->mUpper.ChangeScreen(SKY_UPPER_SCREEN_CAPTURE_NORMAL);
             mUnk_18 = 13;
             break;
         }

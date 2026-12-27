@@ -124,7 +124,7 @@ s32 Unkov003_0211644c::func_ov003_0211644c(CSkyContext *a1, Vec2 *a2) {
             v13 = 0;
             if (v7 == 1) {
                 if (mUnk_14 == 1) {
-                    a1->mAreaMessage.func_ov003_021140b8(mUnk_20, mUnk_24);
+                    a1->mAreaMessage.RequestShow(mUnk_20, mUnk_24);
                 } else {
                     mUnk_2c.Init(mUnk_50, 0x80);
                     mUnk_2c.StartNamedFunction(a1->mScriptPlayer.mUnk_00.GetScriptBlock(), (void *) mUnk_254);

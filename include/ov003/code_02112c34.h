@@ -10,23 +10,23 @@ class CSkyUpper;
 
 struct SkyCamera;
 
-struct UnkStruct_ov003_02112f08 {
-    UnkStruct_ov003_02112f08();
-    ~UnkStruct_ov003_02112f08();
+struct SkyMapMarker {
+    SkyMapMarker();
+    ~SkyMapMarker();
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ CG2DCell mUnk_04;
-    /* 8c */ Vec2 mUnk_8c;
+    /* 00 */ BOOL mIsShown;
+    /* 04 */ CG2DCell mCell;
+    /* 8c */ Vec2 mPosition;
 };
 
 class CSkyUpperFreeFlight : public CUpperScreenBase {
 public:
     CSkyUpperFreeFlight();
-    s32 func_ov003_02113568();
-    void func_ov003_02113520(s32 a1, s32 a2);
-    void func_ov003_02113688();
-    void func_ov003_021137b0(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_ov003_02113810();
+    BOOL AreFilesLoaded();
+    void LoadObjFileSet(s32 a1, s32 a2);
+    void ClearMapRectsBySaveValues();
+    void ClearMapRect(s32 a1, s32 a2, s32 a3, s32 a4);
+    void UploadScreenFiles();
     virtual ~CSkyUpperFreeFlight();
     virtual void OnLoaded();
     virtual void InitDisplay();
@@ -37,11 +37,11 @@ public:
     virtual void DrawScreen();
     virtual void func_v9();
     virtual void UpdateAfterVBlank();
-    void func_ov003_02113450(s32 a1);
+    void LoadScreenFiles(s32 a1);
 
-    /* 008 */ struct SkyCamera *mUnk_08;
-    /* 00c */ ObjFiles mUnk_0c[3];
-    /* 174 */ UnkStruct_ov003_02112f08 mUnk_174[7];
-    /* 580 */ BgFiles mUnk_580[2];
-    /* 630 */ s32 mUnk_630;
+    /* 008 */ struct SkyCamera *mCamera;
+    /* 00c */ ObjFiles mObjFiles[3];
+    /* 174 */ SkyMapMarker mMarkers[7];
+    /* 580 */ BgFiles mBgFiles[2];
+    /* 630 */ s32 mLoadStep;
 };

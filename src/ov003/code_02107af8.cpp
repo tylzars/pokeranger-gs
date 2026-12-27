@@ -71,7 +71,7 @@ static inline ActorAnim *GetGroupPokemon(Unkov003_02126550 *table, s32 groupInde
 }
 
 void CSkyCaptureAfterState::Enter(CStaffrollContext *context) {
-    context->mControls.func_ov003_02114a94();
+    context->mControls.Reset();
     gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, FALSE);
     gCapturePokemonManage->RemoveAllPokemon();
@@ -150,13 +150,13 @@ void CSkyCaptureAfterState::Proc(CSkyContext *context, s32 frames) {
             if (ctx->mMode == SKY_MODE_SKY) {
                 pos.mX = 0x80000;
                 pos.mY = 0x78000;
-                upper->func_ov003_02112b74(1);
+                upper->ChangeScreen(SKY_UPPER_SCREEN_FREE_FLIGHT);
             } else {
                 *(Vec2 *) &pos = ctx->mPlayer.mFadeInEndPos;
                 if (ctx->mMapFileId != 0) {
-                    upper->func_ov003_02112b74(3);
+                    upper->ChangeScreen(SKY_UPPER_SCREEN_FREE_MAP);
                 } else {
-                    upper->func_ov003_02112b74(2);
+                    upper->ChangeScreen(SKY_UPPER_SCREEN_EVENT_FLIGHT);
                 }
             }
             ctx->mPlayer.StartFadeMove(pos, vel, -0x3c);

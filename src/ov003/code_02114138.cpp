@@ -23,418 +23,422 @@
 #include "gx_inlines.h"
 #include "main/code_02010668.h"
 
-UnkStruct_ov003_02114138::UnkStruct_ov003_02114138() {
-    mUnk_cd0 = 0;
-    mUnk_cdc = -1;
-    mUnk_cd8 = 0;
+SkyControls::SkyControls() {
+    mFlags = 0;
+    mFieldIndex = -1;
+    mReleaseTimer = 0;
 }
 
-UnkStruct_ov003_02114138::~UnkStruct_ov003_02114138() {}
+SkyControls::~SkyControls() {}
 
-void UnkStruct_ov003_02114138::func_ov003_02114a88() {
-    func_ov003_02114a94();
+void SkyControls::ResetWrapper() {
+    Reset();
 }
 
-void UnkStruct_ov003_02114138::func_ov003_02114a94() {
-    mUnk_cd0 = 0;
-    mUnk_cdc = -1;
-    mUnk_cd8 = 0;
+void SkyControls::Reset() {
+    mFlags = 0;
+    mFieldIndex = -1;
+    mReleaseTimer = 0;
 }
 
-void func_ov003_02114aac(UnkStruct_ov003_02114138 *a0) {}
+void NopSkyControls(SkyControls *controls) {}
 
-void UnkStruct_ov003_02114138::func_ov003_02114ab0(s32 a1, CActorDataManage *a2) {
-    s32 v1;
-    ActorData *v2;
-    ActorData *v3;
+void SkyControls::Load(s32 parts, CActorDataManage *dataManage) {
+    s32 enableFlags;
+    ActorData *descentData;
+    ActorData *steerButtonData;
 
-    v1 = a1 | 0x10000 | 0x80000000;
-    mUnk_cd4 = v1;
-    if ((v1 & 2) != 0) {
-        v2 = a2->FindOrLoadData(0x2512, -1, 5, 0, 0, 0, 0, 0, 0);
-        mUnk_00.SetData(v2, 0);
-        mUnk_00.mUsesFixedSortKey = 1;
-        mUnk_00.mFixedSortKey = 0x2000;
-        mUnk_00.SetPositionXY(0x74000, 0xc0000);
-        mUnk_00.SetAnim(1, 0);
-        mUnk_00.Enable();
-        mUnk_1d4.SetData(v2, 0);
-        mUnk_1d4.mUsesFixedSortKey = 1;
-        mUnk_1d4.mFixedSortKey = 0x2000;
-        mUnk_1d4.SetPositionXY(0x6c000, 0xc8000);
-        mUnk_1d4.SetAnim(4, 0);
-        mUnk_1d4.mAlpha = 0x10;
-        mUnk_1d4.Enable();
+    enableFlags = parts | SKY_CONTROL_PART_LOADED | SKY_CONTROL_PART_INPUT;
+    mEnableFlags = enableFlags;
+    if ((enableFlags & SKY_CONTROL_PART_DESCENT) != 0) {
+        descentData = dataManage->FindOrLoadData(0x2512, -1, 5, 0, 0, 0, 0, 0, 0);
+        mDescentButton.SetData(descentData, NULL);
+        mDescentButton.mUsesFixedSortKey = TRUE;
+        mDescentButton.mFixedSortKey = 0x2000;
+        mDescentButton.SetPositionXY(0x74000, 0xc0000);
+        mDescentButton.SetAnim(1, 0);
+        mDescentButton.Enable();
+        mDescentButtonShadow.SetData(descentData, NULL);
+        mDescentButtonShadow.mUsesFixedSortKey = TRUE;
+        mDescentButtonShadow.mFixedSortKey = 0x2000;
+        mDescentButtonShadow.SetPositionXY(0x6c000, 0xc8000);
+        mDescentButtonShadow.SetAnim(4, 0);
+        mDescentButtonShadow.mAlpha = 0x10;
+        mDescentButtonShadow.Enable();
     }
-    if ((mUnk_cd4 & 4) != 0) {
-        v3 = a2->FindOrLoadData(0x2513, -1, 5, 0, 0, 0, 0, 0, 0);
-        mUnk_750.SetData(v3, 0);
-        mUnk_750.mUsesFixedSortKey = 1;
-        mUnk_750.mFixedSortKey = 0x2000;
-        mUnk_750.SetPositionXY(-0x20000, 0x40000);
-        mUnk_750.mAlpha = 0x10;
-        mUnk_750.SetAnim(1, 0);
-        mUnk_750.mDrawImp.mPolygonId = 4;
-        mUnk_750.Enable();
-        mUnk_924.SetData(v3, 0);
-        mUnk_924.mUsesFixedSortKey = 1;
-        mUnk_924.mFixedSortKey = 0x2000;
-        mUnk_924.SetPositionXY(0x100000, 0x40000);
-        mUnk_924.mAlpha = 0x10;
-        mUnk_924.SetAnim(2, 0);
-        mUnk_924.mDrawImp.mPolygonId = 4;
-        mUnk_924.Enable();
+    if ((mEnableFlags & SKY_CONTROL_PART_STEER) != 0) {
+        steerButtonData = dataManage->FindOrLoadData(0x2513, -1, 5, 0, 0, 0, 0, 0, 0);
+        mLeftSteerButton.SetData(steerButtonData, NULL);
+        mLeftSteerButton.mUsesFixedSortKey = TRUE;
+        mLeftSteerButton.mFixedSortKey = 0x2000;
+        mLeftSteerButton.SetPositionXY(-0x20000, 0x40000);
+        mLeftSteerButton.mAlpha = 0x10;
+        mLeftSteerButton.SetAnim(1, 0);
+        mLeftSteerButton.mDrawImp.mPolygonId = 4;
+        mLeftSteerButton.Enable();
+        mRightSteerButton.SetData(steerButtonData, NULL);
+        mRightSteerButton.mUsesFixedSortKey = TRUE;
+        mRightSteerButton.mFixedSortKey = 0x2000;
+        mRightSteerButton.SetPositionXY(0x100000, 0x40000);
+        mRightSteerButton.mAlpha = 0x10;
+        mRightSteerButton.SetAnim(2, 0);
+        mRightSteerButton.mDrawImp.mPolygonId = 4;
+        mRightSteerButton.Enable();
     }
-    if ((mUnk_cd4 & 0x10) == 0) {
+    if ((mEnableFlags & SKY_CONTROL_PART_MENU) == 0) {
         return;
     }
-    mUnk_af8.SetData(a2->FindOrLoadData(0x2514, -1, 5, 0, 0, 0, 0, 0, 0), 0);
-    mUnk_af8.mUsesFixedSortKey = 1;
-    mUnk_af8.mFixedSortKey = 0x2000;
-    mUnk_af8.SetPositionXY(0xde000, 0xc0000);
-    mUnk_af8.SetAnim(1, 0);
-    mUnk_af8.Enable();
+    mMenuButton.SetData(dataManage->FindOrLoadData(0x2514, -1, 5, 0, 0, 0, 0, 0, 0), NULL);
+    mMenuButton.mUsesFixedSortKey = TRUE;
+    mMenuButton.mFixedSortKey = 0x2000;
+    mMenuButton.SetPositionXY(0xde000, 0xc0000);
+    mMenuButton.SetAnim(1, 0);
+    mMenuButton.Enable();
 }
 
-void UnkStruct_ov003_02114138::func_ov003_02114dc4(s32 a1) {
-    s32 v1;
-    s32 v3;
-    s32 v4;
-    s32 v8;
-    Vec2 v2;
-    Vec2 v5;
-    Vec2 v6;
+void SkyControls::Update(s32 frames) {
+    s32 flags;
+    s32 leftX;
+    s32 rightX;
+    s32 steerButtonY;
+    Vec2 descentGoal;
+    Vec2 steerButtonGoal;
+    Vec2 menuGoal;
 
-    func_ov003_02115198();
-    if ((mUnk_cd4 & 2) != 0) {
-        v2.mX = 0x74000;
-        v2.mY = 0x98000;
-        v1 = mUnk_cd0;
-        if ((v1 & 0x800) != 0) {
-            if (mUnk_00.GetPosition()->mY == 0x98000) {
-                mUnk_cd0 = mUnk_cd0 | 0x2000;
+    UpdateInput();
+    if ((mEnableFlags & SKY_CONTROL_PART_DESCENT) != 0) {
+        descentGoal.mX = 0x74000;
+        descentGoal.mY = 0x98000;
+        flags = mFlags;
+        if ((flags & SKY_CONTROL_CAN_DESCEND) != 0) {
+            if (mDescentButton.GetPosition()->mY == 0x98000) {
+                mFlags = mFlags | SKY_CONTROL_DESCENT_BUTTON_UP;
             }
         } else {
-            mUnk_cd0 = v1 & ~0x2000;
-            v2.mY = 0xc0000;
+            mFlags = flags & ~SKY_CONTROL_DESCENT_BUTTON_UP;
+            descentGoal.mY = 0xc0000;
         }
-        if (mUnk_00.IsMoving() == 0) {
-            if (mUnk_00.GetPosition()->mY == 0xc0000) {
-                mUnk_00.SetAnim(1, 0);
+        if (mDescentButton.IsMoving() == 0) {
+            if (mDescentButton.GetPosition()->mY == 0xc0000) {
+                mDescentButton.SetAnim(1, 0);
             }
-            if (v2.mY != mUnk_00.GetPosition()->mY) {
-                mUnk_00.mMover.StartMoveByFrames(&v2, 5);
-                v2.mX = v2.mX - 0x8000;
-                v2.mY = v2.mY + 0x8000;
-                mUnk_1d4.mMover.StartMoveByFrames(&v2, 5);
+            if (descentGoal.mY != mDescentButton.GetPosition()->mY) {
+                mDescentButton.mMover.StartMoveByFrames(&descentGoal, 5);
+                descentGoal.mX = descentGoal.mX - 0x8000;
+                descentGoal.mY = descentGoal.mY + 0x8000;
+                mDescentButtonShadow.mMover.StartMoveByFrames(&descentGoal, 5);
             }
         }
-        mUnk_00.Update(a1);
-        mUnk_1d4.Update(a1);
+        mDescentButton.Update(frames);
+        mDescentButtonShadow.Update(frames);
     }
-    if ((mUnk_cd4 & 4) != 0) {
-        v3 = 0;
-        mUnk_750.mAlpha = (mUnk_cd0 & 8) != 0 ? 0x1f : 0x10;
-        mUnk_924.mAlpha = (mUnk_cd0 & 0x10) != 0 ? 0x1f : 0x10;
-        v4 = 0xe0000;
-        if ((mUnk_cd0 & 0x10000) == 0) {
-            v3 = v4 - 0x100000;
-            v4 = 0x100000;
+    if ((mEnableFlags & SKY_CONTROL_PART_STEER) != 0) {
+        leftX = 0;
+        mLeftSteerButton.mAlpha = (mFlags & SKY_CONTROL_STEER_LEFT) != 0 ? 0x1f : 0x10;
+        mRightSteerButton.mAlpha = (mFlags & SKY_CONTROL_STEER_RIGHT) != 0 ? 0x1f : 0x10;
+        rightX = 0xe0000;
+        if ((mFlags & SKY_CONTROL_SHOWN) == 0) {
+            leftX = rightX - 0x100000;
+            rightX = 0x100000;
         }
-        if (mUnk_750.IsMoving() == 0) {
-            if (v3 != mUnk_750.GetPosition()->mX) {
-                v8 = mUnk_750.GetPosition()->mY;
-                v5.mX = v3;
-                v5.mY = v8;
-                mUnk_750.mMover.StartMoveByFrames(&v5, 5);
-                v5.mX = v4;
-                mUnk_924.mMover.StartMoveByFrames(&v5, 5);
+        if (mLeftSteerButton.IsMoving() == 0) {
+            if (leftX != mLeftSteerButton.GetPosition()->mX) {
+                steerButtonY = mLeftSteerButton.GetPosition()->mY;
+                steerButtonGoal.mX = leftX;
+                steerButtonGoal.mY = steerButtonY;
+                mLeftSteerButton.mMover.StartMoveByFrames(&steerButtonGoal, 5);
+                steerButtonGoal.mX = rightX;
+                mRightSteerButton.mMover.StartMoveByFrames(&steerButtonGoal, 5);
             }
         }
-        mUnk_750.Update(a1);
-        mUnk_924.Update(a1);
+        mLeftSteerButton.Update(frames);
+        mRightSteerButton.Update(frames);
     }
-    if ((mUnk_cd4 & 0x10) == 0) {
+    if ((mEnableFlags & SKY_CONTROL_PART_MENU) == 0) {
         return;
     }
-    v6.mX = 0xde000;
-    v6.mY = 0xa7000;
-    v1 = mUnk_cd0;
-    if ((v1 & 0x10000) != 0) {
-        if (mUnk_af8.GetPosition()->mY == 0xa7000) {
-            mUnk_cd0 = mUnk_cd0 | 0x8000;
+    menuGoal.mX = 0xde000;
+    menuGoal.mY = 0xa7000;
+    flags = mFlags;
+    if ((flags & SKY_CONTROL_SHOWN) != 0) {
+        if (mMenuButton.GetPosition()->mY == 0xa7000) {
+            mFlags = mFlags | SKY_CONTROL_MENU_BUTTON_UP;
         }
     } else {
-        mUnk_cd0 = v1 & ~0x8000;
-        v6.mY = 0xc0000;
+        mFlags = flags & ~SKY_CONTROL_MENU_BUTTON_UP;
+        menuGoal.mY = 0xc0000;
     }
-    if (mUnk_af8.IsMoving() == 0) {
-        if (mUnk_af8.GetPosition()->mY == 0xc0000) {
-            mUnk_af8.SetAnim(1, 0);
+    if (mMenuButton.IsMoving() == 0) {
+        if (mMenuButton.GetPosition()->mY == 0xc0000) {
+            mMenuButton.SetAnim(1, 0);
         }
-        if (v6.mY != mUnk_af8.GetPosition()->mY) {
-            mUnk_af8.mMover.StartMoveByFrames(&v6, 5);
+        if (menuGoal.mY != mMenuButton.GetPosition()->mY) {
+            mMenuButton.mMover.StartMoveByFrames(&menuGoal, 5);
         }
     }
-    mUnk_af8.Update(a1);
+    mMenuButton.Update(frames);
 }
 
-void UnkStruct_ov003_02114138::func_ov003_02115114() {
-    if ((mUnk_cd4 & 2) != 0) {
-        mUnk_00.Draw();
-        mUnk_1d4.Draw();
+void SkyControls::Draw() {
+    if ((mEnableFlags & SKY_CONTROL_PART_DESCENT) != 0) {
+        mDescentButton.Draw();
+        mDescentButtonShadow.Draw();
     }
-    if ((mUnk_cd4 & 4) != 0) {
-        mUnk_750.Draw();
-        mUnk_924.Draw();
+    if ((mEnableFlags & SKY_CONTROL_PART_STEER) != 0) {
+        mLeftSteerButton.Draw();
+        mRightSteerButton.Draw();
     }
-    if ((mUnk_cd4 & 0x10) == 0) {
+    if ((mEnableFlags & SKY_CONTROL_PART_MENU) == 0) {
         return;
     }
-    mUnk_af8.Draw();
+    mMenuButton.Draw();
 }
 
-static inline BOOL func_ov003_02115198_inline(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+static inline BOOL IsPointInBounds(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     if (a >= c && a < d && b >= e && b < f) {
         return TRUE;
     }
     return FALSE;
 }
 
-void UnkStruct_ov003_02114138::func_ov003_02115198() {
-    if (mUnk_cd0 & 0x20000) {
-        if (--mUnk_ccc <= 0) {
-            mUnk_cd0 &= ~0x20000;
+void SkyControls::UpdateInput() {
+    if (mFlags & SKY_CONTROL_BUTTON_BUSY) {
+        if (--mButtonTimer <= 0) {
+            mFlags &= ~SKY_CONTROL_BUTTON_BUSY;
         }
         return;
     }
-    CPadKey *a = gKeyInput.GetPadKey();
-    CTouchPanel *b = gTouchInput.GetTouchPanel();
-    s32 h;
-    u16 c = a->mPressed & 0x2f0f;
-    u16 d = a->mDown & 0x2fff;
-    s32 g;
-    s32 f;
-    s32 e;
+    CPadKey *padKey = gKeyInput.GetPadKey();
+    CTouchPanel *touch = gTouchInput.GetTouchPanel();
+    s32 touchPressed;
+    u16 pressed = padKey->mPressed & 0x2f0f;
+    u16 held = padKey->mDown & 0x2fff;
+    s32 touchDown;
+    s32 touchX;
+    s32 touchY;
 
-    e = b->mY << 0xc;
-    f = b->mX << 0xc;
-    g = b->mDown;
-    if (!(mUnk_cd4 & 0x80000000) || !(mUnk_cd4 & 0x10000) || (mUnk_cd0 & 0x1002)) {
-        c = 0;
-        d = 0;
-        g = 0;
+    touchY = touch->mY << 0xc;
+    touchX = touch->mX << 0xc;
+    touchDown = touch->mDown;
+    if (!(mEnableFlags & SKY_CONTROL_PART_INPUT) || !(mEnableFlags & SKY_CONTROL_PART_LOADED) ||
+        (mFlags & (SKY_CONTROL_MENU | SKY_CONTROL_DESCEND))) {
+        pressed = 0;
+        held = 0;
+        touchDown = 0;
     }
-    if (g == 1) {
-        h = b->mPressed;
+    if (touchDown == 1) {
+        touchPressed = touch->mPressed;
     } else {
-        e = 0x100000;
-        h = 0;
-        f = 0;
+        touchY = 0x100000;
+        touchPressed = 0;
+        touchX = 0;
     }
-    if ((mUnk_cd4 & 2) && (mUnk_cd0 & 0x800) && (mUnk_cd0 & 0x2000)) {
-        s32 i = 0;
-        if (c & 0x800) {
-            i = 1;
-        } else if (b->mPressed != 0 && func_ov003_02115198_inline(f, e, 0x6c000, 0x94000, 0x98000, 0xc0000) == TRUE) {
-            e = -0x1000;
-            i = 1;
+    if ((mEnableFlags & SKY_CONTROL_PART_DESCENT) && (mFlags & SKY_CONTROL_CAN_DESCEND) &&
+        (mFlags & SKY_CONTROL_DESCENT_BUTTON_UP)) {
+        BOOL isDescentPressed = FALSE;
+        if (pressed & 0x800) {
+            isDescentPressed = TRUE;
+        } else if (touch->mPressed != 0 &&
+                   IsPointInBounds(touchX, touchY, 0x6c000, 0x94000, 0x98000, 0xc0000) == TRUE) {
+            touchY = -0x1000;
+            isDescentPressed = TRUE;
         }
-        if (i == 1) {
+        if (isDescentPressed == TRUE) {
             gSoundManager.StartSeqArc(4);
-            mUnk_00.SetAnim(2, 0);
-            c = 0;
-            d = 0;
-            g = 0;
-            mUnk_ccc = 4;
-            mUnk_cd0 |= 0x20002;
+            mDescentButton.SetAnim(2, 0);
+            pressed = 0;
+            held = 0;
+            touchDown = 0;
+            mButtonTimer = 4;
+            mFlags |= (SKY_CONTROL_BUTTON_BUSY | SKY_CONTROL_DESCEND);
         }
     }
-    if ((mUnk_cd4 & 0x10) && (mUnk_cd0 & 0x8000)) {
-        s32 i = 0;
-        if (c & 0x400) {
-            i = 1;
-        } else if (b->mPressed != 0 && func_ov003_02115198_inline(f, e, 0xde000, 0xff000, 0xa7000, 0xbf000) == TRUE) {
-            i = 1;
+    if ((mEnableFlags & SKY_CONTROL_PART_MENU) && (mFlags & SKY_CONTROL_MENU_BUTTON_UP)) {
+        BOOL isMenuPressed = FALSE;
+        if (pressed & 0x400) {
+            isMenuPressed = TRUE;
+        } else if (touch->mPressed != 0 &&
+                   IsPointInBounds(touchX, touchY, 0xde000, 0xff000, 0xa7000, 0xbf000) == TRUE) {
+            isMenuPressed = TRUE;
         }
-        if (i == 1) {
+        if (isMenuPressed == TRUE) {
             gSoundManager.StartSeqArc(4);
-            mUnk_af8.SetAnim(2, 0);
-            c = 0;
-            d = 0;
-            g = 0;
-            mUnk_ccc = 4;
-            mUnk_cd0 |= 0x21000;
+            mMenuButton.SetAnim(2, 0);
+            pressed = 0;
+            held = 0;
+            touchDown = 0;
+            mButtonTimer = 4;
+            mFlags |= (SKY_CONTROL_BUTTON_BUSY | SKY_CONTROL_MENU);
         }
     }
-    if (mUnk_cd4 & 4) {
-        mUnk_cd0 &= ~0x18;
-        s32 i = 0;
-        if (d & 0x20) {
-            mUnk_cd0 |= 8;
-            mUnk_ce0 = 0x32;
-            i = 1;
-        } else if (d & 0x10) {
-            mUnk_cd0 |= 0x10;
-            mUnk_ce0 = 0x32;
-            i = 1;
+    if (mEnableFlags & SKY_CONTROL_PART_STEER) {
+        mFlags &= ~(SKY_CONTROL_STEER_LEFT | SKY_CONTROL_STEER_RIGHT);
+        BOOL isKeySteered = FALSE;
+        if (held & 0x20) {
+            mFlags |= SKY_CONTROL_STEER_LEFT;
+            mSteerPercent = 0x32;
+            isKeySteered = TRUE;
+        } else if (held & 0x10) {
+            mFlags |= SKY_CONTROL_STEER_RIGHT;
+            mSteerPercent = 0x32;
+            isKeySteered = TRUE;
         }
-        if (i == 0 && g != 0) {
-            if (func_ov003_02115198_inline(f, e, 0, 0x60000, 0, 0xc0000) == TRUE) {
-                mUnk_cd0 |= 8;
-                mUnk_ce0 = ((0x60000 - f) >> 0xc) * 100 / 0x60;
-                if (f <= 0x20000 && !(mUnk_cd0 & 0x20)) {
-                    if (h != 0) {
-                        mUnk_cd8 = 0;
+        if (isKeySteered == FALSE && touchDown != 0) {
+            if (IsPointInBounds(touchX, touchY, 0, 0x60000, 0, 0xc0000) == TRUE) {
+                mFlags |= SKY_CONTROL_STEER_LEFT;
+                mSteerPercent = ((0x60000 - touchX) >> 0xc) * 100 / 0x60;
+                if (touchX <= 0x20000 && !(mFlags & SKY_CONTROL_ACCELERATE)) {
+                    if (touchPressed != 0) {
+                        mReleaseTimer = 0;
                     }
-                    g = 0;
+                    touchDown = 0;
                 }
-            } else if (func_ov003_02115198_inline(f, e, 0xa0000, 0x100000, 0, 0xc0000) == TRUE) {
-                mUnk_cd0 |= 0x10;
-                mUnk_ce0 = ((f - 0xa0000) >> 0xc) * 100 / 0x60;
-                if (f >= 0xe0000 && !(mUnk_cd0 & 0x20)) {
-                    if (h != 0) {
-                        mUnk_cd8 = 0;
+            } else if (IsPointInBounds(touchX, touchY, 0xa0000, 0x100000, 0, 0xc0000) == TRUE) {
+                mFlags |= SKY_CONTROL_STEER_RIGHT;
+                mSteerPercent = ((touchX - 0xa0000) >> 0xc) * 100 / 0x60;
+                if (touchX >= 0xe0000 && !(mFlags & SKY_CONTROL_ACCELERATE)) {
+                    if (touchPressed != 0) {
+                        mReleaseTimer = 0;
                     }
-                    g = 0;
+                    touchDown = 0;
                 }
             }
         }
     }
-    if (mUnk_cd4 & 8) {
-        if ((d & 2) || g != 0) {
-            s32 i = 0;
-            if (mUnk_cd0 & 0x20) {
-                if (c & 2) {
-                    i = 1;
-                } else if (h != 0 && func_ov003_02115198_inline(f, e, 0, 0x100000, 0, 0xc0000) == TRUE) {
-                    i = 1;
+    if (mEnableFlags & SKY_CONTROL_PART_ACCELERATE) {
+        if ((held & 2) || touchDown != 0) {
+            BOOL isAccelInput = FALSE;
+            if (mFlags & SKY_CONTROL_ACCELERATE) {
+                if (pressed & 2) {
+                    isAccelInput = TRUE;
+                } else if (touchPressed != 0 && IsPointInBounds(touchX, touchY, 0, 0x100000, 0, 0xc0000) == TRUE) {
+                    isAccelInput = TRUE;
                 }
-                if (i == 1) {
-                    if (mUnk_cd4 & 0x4000) {
-                        if (mUnk_cd0 & 4) {
-                            mUnk_cd0 &= ~4;
+                if (isAccelInput == TRUE) {
+                    if (mEnableFlags & SKY_CONTROL_PART_BOOST) {
+                        if (mFlags & SKY_CONTROL_BOOST) {
+                            mFlags &= ~SKY_CONTROL_BOOST;
                         } else {
-                            mUnk_cd0 |= 4;
+                            mFlags |= SKY_CONTROL_BOOST;
                         }
                     }
-                    mUnk_cd8 = 0x14;
+                    mReleaseTimer = 0x14;
                 }
             } else {
-                if (d & 2) {
-                    i = 1;
-                } else if (g != 0 && func_ov003_02115198_inline(f, e, 0, 0x100000, 0, 0xc0000) == TRUE) {
-                    i = 1;
+                if (held & 2) {
+                    isAccelInput = TRUE;
+                } else if (touchDown != 0 && IsPointInBounds(touchX, touchY, 0, 0x100000, 0, 0xc0000) == TRUE) {
+                    isAccelInput = TRUE;
                 }
-                if (i == 1) {
-                    mUnk_cd0 |= 0x20;
-                    mUnk_cd8 = 0x14;
+                if (isAccelInput == TRUE) {
+                    mFlags |= SKY_CONTROL_ACCELERATE;
+                    mReleaseTimer = 0x14;
                 }
             }
         } else {
-            if (mUnk_cd8 != 0) {
-                mUnk_cd8--;
+            if (mReleaseTimer != 0) {
+                mReleaseTimer--;
             }
-            if (mUnk_cd8 <= 0) {
-                mUnk_cd0 &= ~0x24;
+            if (mReleaseTimer <= 0) {
+                mFlags &= ~(SKY_CONTROL_ACCELERATE | SKY_CONTROL_BOOST);
             }
         }
     }
 }
 
-Unkov003_02115698::Unkov003_02115698() {
-    mUnk_04 = 0;
-    mUnk_5c = 1;
+SkyCaption::SkyCaption() {
+    mFadeFrameCount = 0;
+    mNextCharNo = 1;
 }
 
-Unkov003_02115698::~Unkov003_02115698() {}
+SkyCaption::~SkyCaption() {}
 
-void func_ov003_021156d8(Unkov003_02115698 *a0) {
-    a0->mUnk_10.Release();
+void ReleaseSkyCaption(SkyCaption *caption) {
+    caption->mText.Release();
 }
 
-void func_ov003_021156e8(Unkov003_02115698 *a0) {
+void InitSkyCaption(SkyCaption *caption) {
     gPaletteFiles.UploadRowByFileId(0, 0, 0xc, 0x1000116);
-    a0->mUnk_10.SetupBg(3, 5, 1);
-    a0->mUnk_10.InitBoxes(1);
+    caption->mText.SetupBg(3, 5, 1);
+    caption->mText.InitBoxes(1);
 }
 
-void func_ov003_02115748(Unkov003_02115698 *a0, s32 a1) {
-    func_ov003_021157ac(a0);
+void UpdateSkyCaption(SkyCaption *caption, s32 frames) {
+    UpdateSkyCaptionFade(caption);
 }
 
-void Unkov003_02115698::func_ov003_02115754(s32 a1, s32 a2) {
-    if (a2 != 0) {
-        mUnk_00 = 0;
-        mUnk_04 = a2;
-        mUnk_08 = reg_G2_BLDALPHA & 0x1f;
-        mUnk_0c = a1;
+void SkyCaption::StartFade(s32 alpha, s32 frames) {
+    if (frames != 0) {
+        mFadeFrames = 0;
+        mFadeFrameCount = frames;
+        mStartAlpha = reg_G2_BLDALPHA & 0x1f;
+        mGoalAlpha = alpha;
         return;
     }
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 3, a1, 0x1f - a1);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 3, alpha, 0x1f - alpha);
 }
 
-void func_ov003_021157ac(Unkov003_02115698 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void UpdateSkyCaptionFade(SkyCaption *caption) {
+    s32 frames;
+    s32 frameCount;
+    s32 alpha;
+    s32 startAlpha;
 
-    if (a0->mUnk_04 == 0) {
+    if (caption->mFadeFrameCount == 0) {
         return;
     }
-    v1 = a0->mUnk_00 + 1;
-    a0->mUnk_00 = v1;
-    v2 = a0->mUnk_04;
-    if (v1 >= v2) {
-        v3 = a0->mUnk_0c;
-        a0->mUnk_04 = 0;
+    frames = caption->mFadeFrames + 1;
+    caption->mFadeFrames = frames;
+    frameCount = caption->mFadeFrameCount;
+    if (frames >= frameCount) {
+        alpha = caption->mGoalAlpha;
+        caption->mFadeFrameCount = 0;
     } else {
-        v4 = a0->mUnk_08;
-        v3 = v4 + v1 * (a0->mUnk_0c - v4) / v2;
+        startAlpha = caption->mStartAlpha;
+        alpha = startAlpha + frames * (caption->mGoalAlpha - startAlpha) / frameCount;
     }
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 3, v3, 0x1f - v3);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 3, alpha, 0x1f - alpha);
 }
 
-static inline s32 func_ov003_02115828_inline() {
+static inline s32 Print_inline() {
     return GX_GetVisiblePlane();
 }
 
-void Unkov003_02115698::func_ov003_02115828(u32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
-    const char *v2;
-    s32 v3;
+void SkyCaption::Print(u32 fileId, s32 messageIndex, s32 x, s32 y) {
+    s32 textX;
+    const char *text;
+    s32 isCentered;
 
-    v1 = a3;
-    mUnk_10.InitBox(0, 0x20, 2, 0, a4 >> 3, mUnk_5c, 0, 2, 0xc, 0x1000113, 0);
-    v2 = gMessageFiles.GetMessage(a1, a2);
-    v3 = 0;
-    if (v1 == 0) {
-        v3 = 1;
-        v1 = 0x80;
+    textX = x;
+    mText.InitBox(0, 0x20, 2, 0, y >> 3, mNextCharNo, 0, 2, 0xc, 0x1000113, 0);
+    text = gMessageFiles.GetMessage(fileId, messageIndex);
+    isCentered = 0;
+    if (textX == 0) {
+        isCentered = 1;
+        textX = 0x80;
     }
-    mUnk_10.PrintText(0, v1, a4 & 7, 1, v2, v3);
-    GX_SetVisiblePlane(func_ov003_02115828_inline() & ~8);
-    mUnk_5c = mUnk_5c + 0x40;
+    mText.PrintText(0, textX, y & 7, 1, text, isCentered);
+    GX_SetVisiblePlane(Print_inline() & ~8);
+    mNextCharNo = mNextCharNo + 0x40;
 }
 
-void func_ov003_02115914(void) {
-    CSkyContext *v1;
-    u32 v3;
+void ShowSkyCaption(void) {
+    CSkyContext *context;
+    u32 plane;
 
-    v1 = gCurrentSkyContext;
-    v1->mEnableFlags = v1->mEnableFlags | 0x10000;
-    v3 = GX_GetVisiblePlane();
-    GX_SetVisiblePlane(v3 | 8);
+    context = gCurrentSkyContext;
+    context->mEnableFlags = context->mEnableFlags | 0x10000;
+    plane = GX_GetVisiblePlane();
+    GX_SetVisiblePlane(plane | 8);
 }
 
-void func_ov003_02115958(void) {
-    CSkyContext *v1;
-    u32 v3;
+void HideSkyCaption(void) {
+    CSkyContext *context;
+    u32 plane;
 
-    v1 = gCurrentSkyContext;
-    v1->mEnableFlags = v1->mEnableFlags & ~0x10000;
-    v3 = GX_GetVisiblePlane();
-    GX_SetVisiblePlane(v3 & ~8);
+    context = gCurrentSkyContext;
+    context->mEnableFlags = context->mEnableFlags & ~0x10000;
+    plane = GX_GetVisiblePlane();
+    GX_SetVisiblePlane(plane & ~8);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 5, 0xb, 0x1d, 2);
 }

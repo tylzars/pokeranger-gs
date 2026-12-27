@@ -35,169 +35,169 @@
 
 CSkyShotObject::CSkyShotObject() {}
 
-void CSkyShotObject::Update(s32 a1) {
-    s32 v1;
-    CSkyActor *v2;
+void CSkyShotObject::Update(s32 frames) {
+    s32 state;
+    CSkyActor *shadow;
 
-    v1 = mState;
-    switch (v1) {
-        case 2:
-            func_ov003_02112390();
+    state = mState;
+    switch (state) {
+        case SKY_SHOT_STATE_FLY:
+            UpdateFlight();
             break;
         case 3:
-            func_ov003_0211259c();
+            NopSkyShot();
             break;
-        case 6:
-            func_ov003_02112524();
+        case SKY_SHOT_STATE_RAY:
+            UpdateRay();
             break;
     }
     UpdateHitPosition(0, 0);
-    func_ov003_021125ec();
-    CSkyActor::Update(a1);
+    UpdatePlayerHit();
+    CSkyActor::Update(frames);
     if ((mFlags & SKY_ACTOR_HAS_SHADOW) == 0) {
         return;
     }
-    v2 = &mUnk_2a4;
-    v2->Update(a1);
+    shadow = &mShadow;
+    shadow->Update(frames);
 }
 
-void CSkyShotObject::func_ov003_02112390() {
-    struct Vec3 sp14 = mWorldPosition;
-    VEC_MultAdd(mUnk_258, &mUnk_278, &sp14, &sp14);
-    mUnk_258 += mUnk_274;
-    struct Vec3 sp8 = sp14;
-    mWorldPosition.x = sp8.x;
-    mWorldPosition.y = sp8.y;
-    mWorldPosition.z = sp8.z;
+void CSkyShotObject::UpdateFlight() {
+    struct Vec3 position = mWorldPosition;
+    VEC_MultAdd(mSpeed, &mDirection, &position, &position);
+    mSpeed += mSpeedChangePerCall;
+    struct Vec3 newPosition = position;
+    mWorldPosition.x = newPosition.x;
+    mWorldPosition.y = newPosition.y;
+    mWorldPosition.z = newPosition.z;
     mViewDepth = mCamera->GetViewDepth(&mWorldPosition);
-    s32 v3 = 0xa646e000 / (s64) mViewDepth;
-    if (mUnk_278.z > 0 && sp14.z < 0) {
-        s32 v5 = mUnk_264.z;
-        s32 v6 = sp14.z - v5;
-        if (v6 < 0) {
-            v6 = -v6;
+    s32 scale = 0xa646e000 / (s64) mViewDepth;
+    if (mDirection.z > 0 && position.z < 0) {
+        s32 startZ = mStartPosition.z;
+        s32 distanceZ = position.z - startZ;
+        if (distanceZ < 0) {
+            distanceZ = -distanceZ;
         }
-        if (v5 < 0) {
-            v5 = -v5;
+        if (startZ < 0) {
+            startZ = -startZ;
         }
-        s32 v7 = v6 / (v5 >> 0xc);
-        v3 = FX_Mul(v3, v7);
-        mUnk_2a4.mScale = v3;
+        s32 ratio = distanceZ / (startZ >> 0xc);
+        scale = FX_Mul(scale, ratio);
+        mShadow.mScale = scale;
     }
-    mDrawImp.mScaleX = v3;
-    mDrawImp.mScaleY = v3;
-    s32 v8 = mCamera->GetFlatDepthFromTarget(&sp14);
-    mFixedSortKey = 0xc00 - (v8 >> 0xc);
-    s32 sp4;
-    s32 sp0;
-    mCamera->ProjectToScreen(&sp14, &sp4, &sp0);
-    SetPositionXY(sp4 << 0xc, sp0 << 0xc);
-    if (v3 >= 0) {
-        if (v8 < 0) {
-            v8 = -v8;
+    mDrawImp.mScaleX = scale;
+    mDrawImp.mScaleY = scale;
+    s32 flatDepth = mCamera->GetFlatDepthFromTarget(&position);
+    mFixedSortKey = 0xc00 - (flatDepth >> 0xc);
+    s32 screenX;
+    s32 screenY;
+    mCamera->ProjectToScreen(&position, &screenX, &screenY);
+    SetPositionXY(screenX << 0xc, screenY << 0xc);
+    if (scale >= 0) {
+        if (flatDepth < 0) {
+            flatDepth = -flatDepth;
         }
-        if (v8 <= 0x400000 && UpdateHasLeftScreen(FX_Mul(v3, mHitRadius) + 0x20000) != TRUE) {
+        if (flatDepth <= 0x400000 && UpdateHasLeftScreen(FX_Mul(scale, mHitRadius) + 0x20000) != TRUE) {
             return;
         }
     }
     Disable();
 }
 
-void CSkyShotObject::func_ov003_02112524() {
-    s32 v2 = ++mUnk_290;
-    if (v2 >= mUnk_298) {
+void CSkyShotObject::UpdateRay() {
+    s32 frames = ++mRayFrames;
+    if (frames >= mRayFrameCount) {
         Disable();
         return;
     }
-    if (v2 <= mUnk_294) {
+    if (frames <= mHitDelayFrameCount) {
         return;
     }
-    CSkyContext *v3 = gCurrentSkyContext;
+    CSkyContext *context = gCurrentSkyContext;
 
-    if (IsHitting(&v3->mPlayer) != TRUE) {
+    if (IsHitting(&context->mPlayer) != TRUE) {
         return;
     }
-    v3->mPlayer.TakeDamage(0, 0, 0x3c, mUnk_25c);
+    context->mPlayer.TakeDamage(0, 0, 0x3c, mDamage);
 }
 
-void func_ov003_0211259c(void) {}
+void NopSkyShot(void) {}
 
-void CSkyShotObject::func_ov003_021125a0() {
-    mState = 0;
+void CSkyShotObject::SetupShot() {
+    mState = SKY_SHOT_STATE_NONE;
     mFlags = 0;
     mFlags |= SKY_ACTOR_DEPTH_FROM_Z;
-    mUnk_290 = 0;
-    mUnk_2a4.Setup(this, &gSkyCameras[1]);
-    mUnk_2a4.mFlags = mUnk_2a4.mFlags | SKY_SHADOW_FROM_SCREEN;
-    mUnk_2a4.SetSize(0x20);
+    mRayFrames = 0;
+    mShadow.Setup(this, &gSkyCameras[1]);
+    mShadow.mFlags = mShadow.mFlags | SKY_SHADOW_FROM_SCREEN;
+    mShadow.SetSize(0x20);
 }
 
-void CSkyShotObject::func_ov003_021125ec() {
-    s32 v2;
-    CSkyContext *v3;
-    s32 sp8;
-    s32 sp4;
+void CSkyShotObject::UpdatePlayerHit() {
+    s32 z;
+    CSkyContext *context;
+    s32 screenX;
+    s32 screenY;
 
-    if ((mFlags & 0x80000000) != 0) {
+    if ((mFlags & SKY_SHOT_NO_BODY_HIT) != 0) {
         return;
     }
-    struct Vec3 spc = mWorldPosition;
-    v2 = spc.z;
-    v3 = gCurrentSkyContext;
-    if (v2 <= -0x5000) {
+    struct Vec3 position = mWorldPosition;
+    z = position.z;
+    context = gCurrentSkyContext;
+    if (z <= -0x5000) {
         return;
     }
-    if (v2 >= 0x5000) {
+    if (z >= 0x5000) {
         return;
     }
-    mCamera->ProjectToScreen(&spc, &sp8, &sp4);
-    SetPositionXY(sp8 << 0xc, sp4 << 0xc);
-    if ((v3->mFlags & 0x80) == 0) {
+    mCamera->ProjectToScreen(&position, &screenX, &screenY);
+    SetPositionXY(screenX << 0xc, screenY << 0xc);
+    if ((context->mFlags & 0x80) == 0) {
         return;
     }
-    if (IsHitting(&v3->mPlayer) != TRUE) {
+    if (IsHitting(&context->mPlayer) != TRUE) {
         return;
     }
-    mFlags = (mFlags | 0x80000000) & ~2;
-    v3->mPlayer.TakeDamage(0, 0, 0x3c, mUnk_25c);
+    mFlags = (mFlags | SKY_SHOT_NO_BODY_HIT) & ~2;
+    context->mPlayer.TakeDamage(0, 0, 0x3c, mDamage);
     Disable();
 }
 
-BOOL CSkyActor::IsHitting(CSkyActor *a1) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    BOOL v4;
+BOOL CSkyActor::IsHitting(CSkyActor *other) {
+    s32 deltaX __attribute__((aligned(4)));
+    s32 deltaY;
+    s32 reach;
+    BOOL isHitting;
 
-    v1 = a1->mHitX - mHitX;
-    v2 = a1->mHitY - mHitY;
-    v3 = a1->mHitRadius + mHitRadius;
-    v4 = FALSE;
-    if ((v1 < 0 ? -v1 : v1) > v3) {
-        return v4;
+    deltaX = other->mHitX - mHitX;
+    deltaY = other->mHitY - mHitY;
+    reach = other->mHitRadius + mHitRadius;
+    isHitting = FALSE;
+    if ((deltaX < 0 ? -deltaX : deltaX) > reach) {
+        return isHitting;
     }
-    if ((v2 < 0 ? -v2 : v2) > v3) {
-        return v4;
+    if ((deltaY < 0 ? -deltaY : deltaY) > reach) {
+        return isHitting;
     }
-    if ((s32) (((s64) v1 * v1 + 0x800) >> 12) + (s32) (((s64) v2 * v2 + 0x800) >> 12) <=
-        (s32) (((s64) v3 * v3 + 0x800) >> 12)) {
-        v4 = TRUE;
+    if ((s32) (((s64) deltaX * deltaX + 0x800) >> 12) + (s32) (((s64) deltaY * deltaY + 0x800) >> 12) <=
+        (s32) (((s64) reach * reach + 0x800) >> 12)) {
+        isHitting = TRUE;
     }
-    return v4;
+    return isHitting;
 }
 
 void CSkyShotObject::Draw() {
-    CSkyActor *v1;
+    CSkyActor *shadow;
 
-    if ((mFlags & 0x20000000) != 0) {
+    if ((mFlags & SKY_SHOT_NOT_DRAWN) != 0) {
         return;
     }
     CSkyActor::Draw();
     if ((mFlags & SKY_ACTOR_HAS_SHADOW) == 0) {
         return;
     }
-    v1 = &mUnk_2a4;
-    v1->Draw();
+    shadow = &mShadow;
+    shadow->Draw();
 }
 
 static inline s32 UpdateHasLeftScreen_inline(Vec2 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
@@ -207,17 +207,17 @@ static inline s32 UpdateHasLeftScreen_inline(Vec2 *a0, s32 a1, s32 a2, s32 a3, s
     return 0;
 }
 
-BOOL CSkyActor::UpdateHasLeftScreen(s32 a1) {
-    s32 v3 = a1 * 2 + 0x100000;
-    s32 v4 = a1 * 2 + 0xc0000;
-    s32 v2 = -a1;
+BOOL CSkyActor::UpdateHasLeftScreen(s32 margin) {
+    s32 width = margin * 2 + 0x100000;
+    s32 height = margin * 2 + 0xc0000;
+    s32 edge = -margin;
 
-    if ((mFlags & 0x40000000) != 0) {
-        if (!UpdateHasLeftScreen_inline(GetPosition(), v2, v2, v3, v4)) {
+    if ((mFlags & SKY_ACTOR_WAS_ON_SCREEN) != 0) {
+        if (!UpdateHasLeftScreen_inline(GetPosition(), edge, edge, width, height)) {
             return TRUE;
         }
-    } else if (UpdateHasLeftScreen_inline(GetPosition(), v2, v2, v3, v4)) {
-        mFlags |= 0x40000000;
+    } else if (UpdateHasLeftScreen_inline(GetPosition(), edge, edge, width, height)) {
+        mFlags |= SKY_ACTOR_WAS_ON_SCREEN;
     }
     return FALSE;
 }

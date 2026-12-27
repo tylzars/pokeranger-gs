@@ -177,7 +177,7 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
                 gCurrentCaptureContext->ResetCapture();
                 gCapturePokemonSkillManage->StopSkills();
                 context->mCaptureContext->mResultBonus.ComputeBonus();
-                context->mUpper.func_ov003_02112b74(5);
+                context->mUpper.ChangeScreen(SKY_UPPER_SCREEN_CAPTURE_RESULT);
                 context->mCaptureContext->mState = CAPTURE_STATE_RESULT;
                 mStateFrames = 0;
                 context->mColorFilter.StartFade(0, 8, 0x10, 0x2000);
@@ -185,7 +185,7 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
             }
             break;
         case SKY_CAPTURE_STATE_RESULT:
-            if (context->mUpper.mUnk_10 == 0) {
+            if (context->mUpper.mSwitchState == SKY_UPPER_SWITCH_NONE) {
                 if (mStateFrames < 10) {
                     mStateFrames++;
                 } else {
@@ -257,11 +257,11 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
                     ->SetAsync(FALSE, "SkyCaptureState.cpp", 0x13e, __FUNCTION__);
                 CSkyUpper *upper = &context->mUpper;
                 if (context->mMode == SKY_MODE_SKY) {
-                    upper->func_ov003_02112be4(1);
+                    upper->StartScreenWithoutFade(SKY_UPPER_SCREEN_FREE_FLIGHT);
                 } else if (context->mMapFileId != 0) {
-                    upper->func_ov003_02112be4(3);
+                    upper->StartScreenWithoutFade(SKY_UPPER_SCREEN_FREE_MAP);
                 } else {
-                    upper->func_ov003_02112be4(2);
+                    upper->StartScreenWithoutFade(SKY_UPPER_SCREEN_EVENT_FLIGHT);
                 }
                 (gBinaryFileLoadManage)->SetAsync(wasAsync, "SkyCaptureState.cpp", 0x14f, __FUNCTION__);
                 context->mScriptPlayer.StartFunction("gameover");
@@ -391,7 +391,7 @@ void CSkyCaptureState::SpawnNextPokemon(CSkyContext *context) {
             mGroupSpawnLimit = groupTable->mUnk_14[mGroupIndex].mUnk_04;
         }
     }
-    upperScreen = (CCaptureUpperNormalScreen *) context->mUpper.mUnk_0c;
+    upperScreen = (CCaptureUpperNormalScreen *) context->mUpper.mScreen;
     upperScreen->CollectPokemonRows();
     upperScreen->PrintPokemonNames();
 }

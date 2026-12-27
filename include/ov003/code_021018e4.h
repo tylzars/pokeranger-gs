@@ -148,8 +148,8 @@ public:
     /* 0e58 */ class CSkyEnemyObjectManage *mEnemyObjectManage;
     /* 0e5c */ class CSkyShotObjectManage *mShotObjectManage;
     /* 0e60 */ UnkStruct_02113da0 mAreaMessage;
-    /* 128c */ UnkStruct_ov003_02114138 mControls;
-    /* 1f70 */ struct Unkov003_02115698 mCaption;
+    /* 128c */ SkyControls mControls;
+    /* 1f70 */ struct SkyCaption mCaption;
     /* 1fd0 */ struct SkyScriptPlayer mScriptPlayer;
     /* 2228 */ struct Unkov003_0211617c *mAreaTriggers;
     // Bits, update / draw: 1 / 2 player, 0x10 / 0x20 enemies, 4 / 8 shots, 0x40 / 0x80 effects, 0x100 / 0x200 gauge,

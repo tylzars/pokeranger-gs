@@ -57,11 +57,11 @@ class UnkStruct_02113da0 {
 public:
     UnkStruct_02113da0();
     ~UnkStruct_02113da0();
-    void func_ov003_02113f38();
-    void func_ov003_02113f84(CActorDataManage *a1);
-    void func_ov003_02113f94(s32 a1);
-    void func_ov003_02114090();
-    void func_ov003_021140b8(s32 a1, s32 a2);
+    void Init();
+    void SetupActor(CActorDataManage *a1);
+    void Update(s32 a1);
+    void Draw();
+    void RequestShow(s32 a1, s32 a2);
 
     /* 000 */ CActor mUnk_00;
     /* 1d4 */ CSkyObjMessage mUnk_1d4;

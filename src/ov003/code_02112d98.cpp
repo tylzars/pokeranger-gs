@@ -52,12 +52,12 @@
 #include "gx_inlines.h"
 
 CSkyUpperFreeFlight::CSkyUpperFreeFlight() {
-    mUnk_08 = gSkyCameras;
+    mCamera = gSkyCameras;
 }
 
-UnkStruct_ov003_02112f08::UnkStruct_ov003_02112f08() {}
+SkyMapMarker::SkyMapMarker() {}
 
-UnkStruct_ov003_02112f08::~UnkStruct_ov003_02112f08() {}
+SkyMapMarker::~SkyMapMarker() {}
 
 CSkyUpperFreeFlight::~CSkyUpperFreeFlight() {}
 
@@ -76,44 +76,44 @@ void CSkyUpperFreeFlight::InitDisplay() {
 }
 
 void CSkyUpperFreeFlight::InitScreen() {
-    mUnk_630 = 0;
-    for (s32 v1 = 0; v1 < 7; v1++) {
-        mUnk_174[v1].mUnk_00 = 0;
+    mLoadStep = 0;
+    for (s32 i = 0; i < 7; i++) {
+        mMarkers[i].mIsShown = FALSE;
     }
 }
 
 s32 CSkyUpperFreeFlight::LoadScreen() {
-    switch (mUnk_630) {
+    switch (mLoadStep) {
         case 0:
-            func_ov003_02113450(0x251c);
-            mUnk_630 = 1;
+            LoadScreenFiles(0x251c);
+            mLoadStep = 1;
         case 1:
-            if (func_ov003_02113568() == 0) {
+            if (AreFilesLoaded() == FALSE) {
                 break;
             }
             {
-                func_ov003_02113688();
-                func_ov003_02113810();
-                mUnk_174[0].mUnk_00 = 1;
-                ObjFiles *v2 = &mUnk_0c[0];
-                mUnk_174[0].mUnk_04.mFiles = v2;
-                mUnk_174[0].mUnk_04.SetAnimation(1, 0x1000, 0);
-                mUnk_174[1].mUnk_00 = 1;
-                mUnk_174[1].mUnk_04.mFiles = &mUnk_0c[0];
-                mUnk_174[1].mUnk_04.SetAnimation(0, 0x1000, 0);
-                mUnk_174[2].mUnk_04.mFiles = &mUnk_0c[1];
-                mUnk_174[2].mUnk_04.SetAnimation(0, 0x1000, 0);
-                CSkyContext *d = gCurrentSkyContext;
+                ClearMapRectsBySaveValues();
+                UploadScreenFiles();
+                mMarkers[0].mIsShown = TRUE;
+                ObjFiles *objFiles = &mObjFiles[0];
+                mMarkers[0].mCell.mFiles = objFiles;
+                mMarkers[0].mCell.SetAnimation(1, 0x1000, 0);
+                mMarkers[1].mIsShown = TRUE;
+                mMarkers[1].mCell.mFiles = &mObjFiles[0];
+                mMarkers[1].mCell.SetAnimation(0, 0x1000, 0);
+                mMarkers[2].mCell.mFiles = &mObjFiles[1];
+                mMarkers[2].mCell.SetAnimation(0, 0x1000, 0);
+                CSkyContext *context = gCurrentSkyContext;
                 for (s32 i = 0; i < 4; i++) {
-                    mUnk_174[3 + i].mUnk_04.mFiles = &mUnk_0c[2];
-                    mUnk_174[3 + i].mUnk_04.SetAnimation(0, 0x1000, 0);
-                    Vec2 p = d->mMarkerPositions[i];
-                    mUnk_174[3 + i].mUnk_8c = p;
-                    if (mUnk_174[3 + i].mUnk_8c.mX > 0) {
-                        mUnk_174[3 + i].mUnk_00 = 1;
+                    mMarkers[3 + i].mCell.mFiles = &mObjFiles[2];
+                    mMarkers[3 + i].mCell.SetAnimation(0, 0x1000, 0);
+                    Vec2 markerPosition = context->mMarkerPositions[i];
+                    mMarkers[3 + i].mPosition = markerPosition;
+                    if (mMarkers[3 + i].mPosition.mX > 0) {
+                        mMarkers[3 + i].mIsShown = TRUE;
                     }
                 }
-                mUnk_630 = 2;
+                mLoadStep = 2;
             }
         case 2:
             return 1;
@@ -124,65 +124,65 @@ s32 CSkyUpperFreeFlight::LoadScreen() {
 void CSkyUpperFreeFlight::OnLoaded() {}
 
 void CSkyUpperFreeFlight::ReleaseScreen() {
-    u32 v2;
-    ObjFiles *v1;
+    u32 i;
+    ObjFiles *objFiles;
 
-    v1 = &mUnk_0c[0];
-    v2 = 0;
+    objFiles = &mObjFiles[0];
+    i = 0;
     do {
-        v1->UnloadCellFile();
-        v1->UnloadAnimFile();
-        v2++;
-        v1++;
-    } while (v2 < 3);
+        objFiles->UnloadCellFile();
+        objFiles->UnloadAnimFile();
+        i++;
+        objFiles++;
+    } while (i < 3);
 }
 
 s32 CSkyUpperFreeFlight::UpdateScreen() {
-    class CSkyContext *v1;
-    struct Unkov003_0210beb8 *v3;
-    s32 v4;
-    Vec3 *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v11;
+    class CSkyContext *context;
+    struct Unkov003_0210beb8 *placeRow;
+    s32 placeY;
+    Vec3 *target;
+    s32 targetZ;
+    s32 targetX;
+    s32 screenX;
+    s32 screenY;
+    s32 i;
 
-    v1 = (gCurrentSkyContext);
-    if (v1->mSelectedPlaceId >= 0) {
-        if (mUnk_174[1].mUnk_04.mSourceKind == CELL_SOURCE_ANIM) {
-            mUnk_174[1].mUnk_04.SetCell(0);
-            mUnk_174[2].mUnk_00 = 1;
+    context = (gCurrentSkyContext);
+    if (context->mSelectedPlaceId >= 0) {
+        if (mMarkers[1].mCell.mSourceKind == CELL_SOURCE_ANIM) {
+            mMarkers[1].mCell.SetCell(0);
+            mMarkers[2].mIsShown = TRUE;
         }
-        v3 = GetSkyPlaceRow(&gSkyPlaceTable, (u16) v1->mSelectedPlaceId);
-        v4 = v3->mUnk_04;
-        mUnk_174[2].mUnk_8c.mX = v3->mUnk_02 << 0xc;
-        mUnk_174[2].mUnk_8c.mY = v4 << 0xc;
-    } else if (mUnk_174[1].mUnk_04.mSourceKind == CELL_SOURCE_CELL) {
-        mUnk_174[1].mUnk_04.SetAnimation(0, 0x1000, 0);
-        mUnk_174[2].mUnk_00 = 0;
+        placeRow = GetSkyPlaceRow(&gSkyPlaceTable, (u16) context->mSelectedPlaceId);
+        placeY = placeRow->mUnk_04;
+        mMarkers[2].mPosition.mX = placeRow->mUnk_02 << 0xc;
+        mMarkers[2].mPosition.mY = placeY << 0xc;
+    } else if (mMarkers[1].mCell.mSourceKind == CELL_SOURCE_CELL) {
+        mMarkers[1].mCell.SetAnimation(0, 0x1000, 0);
+        mMarkers[2].mIsShown = FALSE;
     }
-    v5 = mUnk_08->mTarget;
-    v6 = v5->z;
-    v7 = v5->x;
-    v8 = (v7 / 0x2200 << 8) + 0x80000;
-    v9 = v6 / 0x1980 * 0xc0 + 0x60000;
-    mUnk_174[0].mUnk_8c.mX = v8;
-    mUnk_174[0].mUnk_8c.mY = v9;
-    mUnk_174[1].mUnk_8c.mX = v8;
-    mUnk_174[1].mUnk_8c.mY = v9;
-    for (v11 = 0; v11 < 7; v11++) {
-        mUnk_174[v11].mUnk_04.AdvanceAnimation();
+    target = mCamera->mTarget;
+    targetZ = target->z;
+    targetX = target->x;
+    screenX = (targetX / 0x2200 << 8) + 0x80000;
+    screenY = targetZ / 0x1980 * 0xc0 + 0x60000;
+    mMarkers[0].mPosition.mX = screenX;
+    mMarkers[0].mPosition.mY = screenY;
+    mMarkers[1].mPosition.mX = screenX;
+    mMarkers[1].mPosition.mY = screenY;
+    for (i = 0; i < 7; i++) {
+        mMarkers[i].mCell.AdvanceAnimation();
     }
-    mUnk_174[0].mUnk_04.SetAnimation((((mUnk_08->mAngles.y + 0x800) & 0xf000) >> 0xc) + 1, 0x1000, 0);
+    mMarkers[0].mCell.SetAnimation((((mCamera->mAngles.y + 0x800) & 0xf000) >> 0xc) + 1, 0x1000, 0);
     return 0;
 }
 
 void CSkyUpperFreeFlight::DrawScreen() {
-    struct OamBuffer *anim = &gScreenOamBuffers[1];
+    struct OamBuffer *oamBuffer = &gScreenOamBuffers[1];
     for (s32 i = 0; i < 7; i++) {
-        if (mUnk_174[i].mUnk_00 == 1) {
-            DrawOamsToOamBuffer(&mUnk_174[i].mUnk_04, reg_GX_DISPCNT & 0x300010, anim, &mUnk_174[i].mUnk_8c);
+        if (mMarkers[i].mIsShown == TRUE) {
+            DrawOamsToOamBuffer(&mMarkers[i].mCell, reg_GX_DISPCNT & 0x300010, oamBuffer, &mMarkers[i].mPosition);
         }
     }
 }
@@ -191,101 +191,101 @@ void CSkyUpperFreeFlight::func_v9() {}
 
 void CSkyUpperFreeFlight::UpdateAfterVBlank() {}
 
-void CSkyUpperFreeFlight::func_ov003_02113450(s32 a1) {
-    mUnk_580[1].mBg = 5;
-    mUnk_580[1].LoadFile(&mUnk_580[1].mCharFile, 0x2515, 0);
-    mUnk_580[1].LoadFile(&mUnk_580[1].mPaletteFile, 0x2516, 0);
-    mUnk_580[1].LoadFile(&mUnk_580[1].mScreenFile, 0x2517, 0);
-    mUnk_580[0].mBg = 4;
-    mUnk_580[0].LoadFile(&mUnk_580[0].mScreenFile, 0x2518, 0);
-    func_ov003_02113520(0, a1);
-    func_ov003_02113520(1, 0x2520);
-    func_ov003_02113520(2, 0x2528);
+void CSkyUpperFreeFlight::LoadScreenFiles(s32 markerFileId) {
+    mBgFiles[1].mBg = 5;
+    mBgFiles[1].LoadFile(&mBgFiles[1].mCharFile, 0x2515, NULL);
+    mBgFiles[1].LoadFile(&mBgFiles[1].mPaletteFile, 0x2516, NULL);
+    mBgFiles[1].LoadFile(&mBgFiles[1].mScreenFile, 0x2517, NULL);
+    mBgFiles[0].mBg = 4;
+    mBgFiles[0].LoadFile(&mBgFiles[0].mScreenFile, 0x2518, NULL);
+    LoadObjFileSet(0, markerFileId);
+    LoadObjFileSet(1, 0x2520);
+    LoadObjFileSet(2, 0x2528);
 }
 
-void CSkyUpperFreeFlight::func_ov003_02113520(s32 a1, s32 a2) {
-    ObjFiles *v1 = &mUnk_0c[a1];
+void CSkyUpperFreeFlight::LoadObjFileSet(s32 index, s32 firstFileId) {
+    ObjFiles *files = &mObjFiles[index];
 
-    LoadBinaryFile(&v1->mAnimFile, a2);
-    LoadBinaryFile(&v1->mCellFile, a2 + 1);
-    LoadBinaryFile(&v1->mCharFile, a2 + 2);
-    LoadBinaryFile(&v1->mPaletteFile, a2 + 3);
+    LoadBinaryFile(&files->mAnimFile, firstFileId);
+    LoadBinaryFile(&files->mCellFile, firstFileId + 1);
+    LoadBinaryFile(&files->mCharFile, firstFileId + 2);
+    LoadBinaryFile(&files->mPaletteFile, firstFileId + 3);
 }
 
-static inline s32 func_ov003_02113568_inline(s32 a0) {
+static inline s32 AreFilesLoaded_inline(s32 a0) {
     return a0 == 5;
 }
 
-s32 CSkyUpperFreeFlight::func_ov003_02113568() {
-    if (!func_ov003_02113568_inline(mUnk_580[1].mCharFile.mFileLoadState)) {
-        return 0;
+BOOL CSkyUpperFreeFlight::AreFilesLoaded() {
+    if (!AreFilesLoaded_inline(mBgFiles[1].mCharFile.mFileLoadState)) {
+        return FALSE;
     }
-    if (!func_ov003_02113568_inline(mUnk_580[1].mScreenFile.mFileLoadState)) {
-        return 0;
+    if (!AreFilesLoaded_inline(mBgFiles[1].mScreenFile.mFileLoadState)) {
+        return FALSE;
     }
-    if (!func_ov003_02113568_inline(mUnk_580[1].mPaletteFile.mFileLoadState)) {
-        return 0;
+    if (!AreFilesLoaded_inline(mBgFiles[1].mPaletteFile.mFileLoadState)) {
+        return FALSE;
     }
-    if (!func_ov003_02113568_inline(mUnk_580[0].mScreenFile.mFileLoadState)) {
-        return 0;
+    if (!AreFilesLoaded_inline(mBgFiles[0].mScreenFile.mFileLoadState)) {
+        return FALSE;
     }
 
     for (u32 i = 0; i < 3; i++) {
-        if (!func_ov003_02113568_inline(mUnk_0c[i].mCharFile.mFileLoadState)) {
-            return 0;
+        if (!AreFilesLoaded_inline(mObjFiles[i].mCharFile.mFileLoadState)) {
+            return FALSE;
         }
-        if (!func_ov003_02113568_inline(mUnk_0c[i].mPaletteFile.mFileLoadState)) {
-            return 0;
+        if (!AreFilesLoaded_inline(mObjFiles[i].mPaletteFile.mFileLoadState)) {
+            return FALSE;
         }
-        if (!func_ov003_02113568_inline(mUnk_0c[i].mCellFile.mFileLoadState)) {
-            return 0;
+        if (!AreFilesLoaded_inline(mObjFiles[i].mCellFile.mFileLoadState)) {
+            return FALSE;
         }
-        if (!func_ov003_02113568_inline(mUnk_0c[i].mAnimFile.mFileLoadState)) {
-            return 0;
+        if (!AreFilesLoaded_inline(mObjFiles[i].mAnimFile.mFileLoadState)) {
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-void CSkyUpperFreeFlight::func_ov003_02113688() {
-    SaveData *v1;
+void CSkyUpperFreeFlight::ClearMapRectsBySaveValues() {
+    SaveData *saveData;
 
-    mUnk_580[0].mScreenFile.GetRawData();
-    v1 = &gSaveData;
-    if (v1->GetSaveValue(1) == 0) {
-        func_ov003_021137b0(9, 0x13, 3, 3);
+    mBgFiles[0].mScreenFile.GetRawData();
+    saveData = &gSaveData;
+    if (saveData->GetSaveValue(1) == 0) {
+        ClearMapRect(9, 0x13, 3, 3);
     }
-    if (v1->GetSaveValue(2) == 0) {
-        func_ov003_021137b0(0x18, 4, 4, 4);
+    if (saveData->GetSaveValue(2) == 0) {
+        ClearMapRect(0x18, 4, 4, 4);
     }
-    if (v1->GetSaveValue(3) == 0) {
-        func_ov003_021137b0(3, 0x10, 2, 2);
+    if (saveData->GetSaveValue(3) == 0) {
+        ClearMapRect(3, 0x10, 2, 2);
     }
-    if (v1->GetSaveValue(4) == 0) {
-        func_ov003_021137b0(0xf, 0xb, 1, 1);
+    if (saveData->GetSaveValue(4) == 0) {
+        ClearMapRect(0xf, 0xb, 1, 1);
     }
-    if (v1->GetSaveValue(0x1b) == 0) {
-        func_ov003_021137b0(8, 6, 2, 2);
+    if (saveData->GetSaveValue(0x1b) == 0) {
+        ClearMapRect(8, 6, 2, 2);
     }
-    if (v1->GetSaveValue(0x1c) != 0) {
+    if (saveData->GetSaveValue(0x1c) != 0) {
         return;
     }
-    func_ov003_021137b0(8, 0xa, 2, 1);
+    ClearMapRect(8, 0xa, 2, 1);
 }
 
-void CSkyUpperFreeFlight::func_ov003_021137b0(s32 a1, s32 a2, s32 a3, s32 a4) {
-    u16 *v1;
-    s32 v2;
-    s32 v3;
+void CSkyUpperFreeFlight::ClearMapRect(s32 x, s32 y, s32 width, s32 height) {
+    u16 *cells;
+    s32 row;
+    s32 rowSize;
 
-    v1 = &mUnk_580[0].mScreenFile.GetRawData()[a1 + (a2 << 5)];
-    v2 = 0;
-    if (a4 <= 0) {
+    cells = &mBgFiles[0].mScreenFile.GetRawData()[x + (y << 5)];
+    row = 0;
+    if (height <= 0) {
         return;
     }
-    v3 = a3 << 1;
+    rowSize = width << 1;
     do {
-        MIi_CpuClear16(0, &v1[v2 * 0x20], v3);
-        v2++;
-    } while (v2 < a4);
+        MIi_CpuClear16(0, &cells[row * 0x20], rowSize);
+        row++;
+    } while (row < height);
 }

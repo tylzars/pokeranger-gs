@@ -27,16 +27,16 @@ public:
     virtual ~CSkyShotObjectManage() {}
     virtual void UpdateActors(s32 a1);
     virtual CActor *CreateActor();
-    void func_ov003_02112084(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-    void func_ov003_02112160(s32 a1, struct Vec2 a2, struct Vec2 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-    s32 func_ov003_02111d68();
-    void func_ov003_021120fc(struct Vec2 a1, s32 a2, s32 a3);
-    class CSkyShotObject *func_ov003_02111e08();
-    class CSkyShotObject *func_ov003_02111e4c(Vec2 a1, Vec2 a2, s32 a3, s32 a4);
+    void SetShotParams(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    void FireRay(s32 a1, struct Vec2 a2, struct Vec2 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    s32 InitShots();
+    void SpawnChargeEffect(struct Vec2 a1, s32 a2, s32 a3);
+    class CSkyShotObject *FindFreeShot();
+    class CSkyShotObject *FireShot(Vec2 a1, Vec2 a2, s32 a3, s32 a4);
 
     /* 014 */ u8 pad_14[0x4];
-    /* 018 */ UnkS32x8 mUnk_18[8];
-    /* 118 */ s32 mUnk_118;
+    /* 018 */ UnkS32x8 mShotParams[8];
+    /* 118 */ s32 mUnused118;
 };
 
 struct Unkov003_0210bee0A {
@@ -126,62 +126,98 @@ class CSkyUpper;
 struct Unkov003_02109db8A;
 struct SkyCamera;
 
+// CSkyUpper.mScreenKind and mNextScreenKind
+#define SKY_UPPER_SCREEN_NONE 0
+// CSkyUpper screen kind: CSkyUpperFreeFlight
+#define SKY_UPPER_SCREEN_FREE_FLIGHT 1
+// CSkyUpper screen kind: CSkyUpperEventFlight
+#define SKY_UPPER_SCREEN_EVENT_FLIGHT 2
+// CSkyUpper screen kind: CSkyUpperFreeMap
+#define SKY_UPPER_SCREEN_FREE_MAP 3
+// CSkyUpper screen kind: CCaptureUpperNormalScreen
+#define SKY_UPPER_SCREEN_CAPTURE_NORMAL 4
+// CSkyUpper screen kind: CCaptureUpperResultScreen
+#define SKY_UPPER_SCREEN_CAPTURE_RESULT 5
+// CSkyUpper screen kind: CCaptureUpperPokemonScreen
+#define SKY_UPPER_SCREEN_CAPTURE_POKEMON 6
+// CSkyUpper.mSwitchState: no change running
+#define SKY_UPPER_SWITCH_NONE 0
+// CSkyUpper.mSwitchState: fading out the old screen
+#define SKY_UPPER_SWITCH_FADE_OUT 1
+// CSkyUpper.mSwitchState: loading the new screen
+#define SKY_UPPER_SWITCH_LOAD 2
+// CSkyUpper.mSwitchState: waiting for TryFinishScreenLoad
+#define SKY_UPPER_SWITCH_RELOAD 3
+// CSkyUpper.mSwitchState: fading in the new screen
+#define SKY_UPPER_SWITCH_FADE_IN 4
+// CSkyUpper.mSwitchState: loading with no fade
+#define SKY_UPPER_SWITCH_LOAD_NO_FADE 5
 class CSkyUpper {
 public:
-    void func_ov003_02112c34();
+    void UpdateScreenSwitch();
     CSkyUpper();
     virtual ~CSkyUpper();
-    virtual void func_v2();
-    virtual s32 func_v3();
-    virtual void func_v4();
-    virtual s32 func_v5();
-    virtual void func_v6();
+    virtual void Init();
+    virtual s32 Load();
+    virtual void Release();
+    virtual s32 UpdateUpper();
+    virtual void Draw();
     virtual void func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
-    void func_ov003_02112940();
-    void func_ov003_02112994(s32 a1);
-    void func_ov003_02112b74(s32 a1);
-    void func_ov003_02112b94(s32 a1);
-    void func_ov003_02112be4(s32 a1);
+    virtual void UpdateAfterVBlank();
+    virtual void Reset();
+    void ReleaseScreen();
+    void CreateScreen(s32 a1);
+    void ChangeScreen(s32 a1);
+    void ForceChangeScreen(s32 a1);
+    void StartScreenWithoutFade(s32 a1);
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ CUpperScreenBase *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 04 */ s32 mScreenKind;
+    /* 08 */ s32 mNextScreenKind;
+    /* 0c */ CUpperScreenBase *mScreen;
+    /* 10 */ s32 mSwitchState;
 };
 
+// CSkyShotObject.mState: not fired
+#define SKY_SHOT_STATE_NONE 0
+// CSkyShotObject.mState: flies along mDirection
+#define SKY_SHOT_STATE_FLY 2
+// CSkyShotObject.mState: a ray with a delayed hit test
+#define SKY_SHOT_STATE_RAY 6
+// CSkyShotObject flags (CSkyActor.mFlags): not drawn
+#define SKY_SHOT_NOT_DRAWN 0x20000000
+// CSkyShotObject flags (CSkyActor.mFlags): the body does not hit the player
+#define SKY_SHOT_NO_BODY_HIT 0x80000000
 class CSkyShotObject : public CSkyActor {
 public:
     CSkyShotObject();
     virtual ~CSkyShotObject();
     virtual void Update(s32 a1);
     virtual void Draw();
-    void func_ov003_02112390();
-    void func_ov003_02112524();
-    void func_ov003_021125a0();
-    void func_ov003_021125ec();
+    void UpdateFlight();
+    void UpdateRay();
+    void SetupShot();
+    void UpdatePlayerHit();
 
-    /* 258 */ s32 mUnk_258;
-    /* 25c */ s32 mUnk_25c;
+    /* 258 */ s32 mSpeed;
+    /* 25c */ s32 mDamage;
     /* 260 */ u8 pad_260[0x4];
-    /* 264 */ struct Vec3 mUnk_264;
+    /* 264 */ struct Vec3 mStartPosition;
     /* 270 */ u8 pad_270[0x4];
-    /* 274 */ s32 mUnk_274;
-    /* 278 */ struct Vec3 mUnk_278;
-    /* 284 */ struct Vec3 mUnk_284;
-    /* 290 */ s32 mUnk_290;
-    /* 294 */ s32 mUnk_294;
-    /* 298 */ s32 mUnk_298;
-    /* 29c */ s32 mUnk_29c;
-    /* 2a0 */ s32 mUnk_2a0;
-    /* 2a4 */ CSkyShadow mUnk_2a4;
+    /* 274 */ s32 mSpeedChangePerCall;
+    /* 278 */ struct Vec3 mDirection;
+    /* 284 */ struct Vec3 mGoalPosition;
+    /* 290 */ s32 mRayFrames;
+    /* 294 */ s32 mHitDelayFrameCount;
+    /* 298 */ s32 mRayFrameCount;
+    /* 29c */ s32 mEffectSlot;
+    /* 2a0 */ s32 mEffectId;
+    /* 2a4 */ CSkyShadow mShadow;
 };
 
 class CSkyUpperFreeMap : public CUpperScreenBase {
 public:
     CSkyUpperFreeMap();
-    s32 func_ov003_02113ce4();
+    BOOL AreFilesLoaded();
     virtual ~CSkyUpperFreeMap();
     virtual void OnLoaded();
     virtual void InitDisplay();
@@ -192,9 +228,9 @@ public:
     virtual void DrawScreen();
     virtual void func_v9();
     virtual void UpdateAfterVBlank();
-    void func_ov003_02113d3c();
+    void UploadScreenFiles();
 
-    /* 08 */ BgFiles mUnk_08;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
+    /* 08 */ BgFiles mBgFiles;
+    /* 60 */ s32 mLoadStep;
+    /* 64 */ s32 mMapFileId;
 };

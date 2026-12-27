@@ -403,7 +403,7 @@ s32 PrintSkyCaptionSyscall(UnkS32x7 *args) {
     s32 msgIndex;
     s32 posX;
     s32 style;
-    Unkov003_02115698 *caption;
+    SkyCaption *caption;
 
     msgFile = args->mUnk_00;
     msgIndex = args->mUnk_04;
@@ -411,21 +411,21 @@ s32 PrintSkyCaptionSyscall(UnkS32x7 *args) {
     style = args->mUnk_0c;
     caption = &gCurrentSkyContext->mCaption;
     if (caption != NULL) {
-        caption->func_ov003_02115828(msgFile, msgIndex, posX, style);
+        caption->Print(msgFile, msgIndex, posX, style);
     }
     return 0;
 }
 
 s32 ShowSkyCaptionSyscall(void) {
     if (&gCurrentSkyContext->mCaption != NULL) {
-        func_ov003_02115914();
+        ShowSkyCaption();
     }
     return 0;
 }
 
 s32 HideSkyCaptionSyscall(void) {
     if (&gCurrentSkyContext->mCaption != NULL) {
-        func_ov003_02115958();
+        HideSkyCaption();
     }
     return 0;
 }
@@ -433,13 +433,13 @@ s32 HideSkyCaptionSyscall(void) {
 s32 FadeSkyCaptionSyscall(UnkS32x7 *args) {
     s32 alpha;
     s32 frames;
-    Unkov003_02115698 *caption;
+    SkyCaption *caption;
 
     alpha = args->mUnk_00;
     frames = args->mUnk_04;
     caption = &gCurrentSkyContext->mCaption;
     if (caption != NULL) {
-        caption->func_ov003_02115754(alpha, frames);
+        caption->StartFade(alpha, frames);
     }
     return 0;
 }

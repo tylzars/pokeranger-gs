@@ -848,7 +848,7 @@ void CSkyEnemyObject::FireShot(Vec2 *goal, s32 pointIndex, s32 shotKind) {
     Vec2 start;
 
     GetPointOnScreen(&offset, &start);
-    (gCurrentSkyContext->mShotObjectManage)->func_ov003_02111e4c(start, *goal, GetViewDepth(&mWorldPosition), shotKind);
+    (gCurrentSkyContext->mShotObjectManage)->FireShot(start, *goal, GetViewDepth(&mWorldPosition), shotKind);
 }
 
 void CSkyActor::SwitchToScreenPosition() {

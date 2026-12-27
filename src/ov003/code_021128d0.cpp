@@ -51,109 +51,109 @@
 #include "ov003/code_0210b67c.h"
 #include "gx_inlines.h"
 
-CSkyUpper::CSkyUpper() : mUnk_0c(0) {
-    mUnk_04 = 0;
-    mUnk_10 = 0;
+CSkyUpper::CSkyUpper() : mScreen(NULL) {
+    mScreenKind = SKY_UPPER_SCREEN_NONE;
+    mSwitchState = SKY_UPPER_SWITCH_NONE;
 }
 
 CSkyUpper::~CSkyUpper() {}
 
-void CSkyUpper::func_v2() {}
+void CSkyUpper::Init() {}
 
-void CSkyUpper::func_v9() {
-    func_v4();
-    mUnk_10 = 0;
+void CSkyUpper::Reset() {
+    Release();
+    mSwitchState = SKY_UPPER_SWITCH_NONE;
 }
 
-s32 CSkyUpper::func_v3() {
+s32 CSkyUpper::Load() {
     return 1;
 }
 
-void CSkyUpper::func_v4() {
-    func_ov003_02112940();
+void CSkyUpper::Release() {
+    ReleaseScreen();
 }
 
-void CSkyUpper::func_ov003_02112940() {
-    CUpperScreenBase *v1;
-    CUpperScreenBase *v2;
+void CSkyUpper::ReleaseScreen() {
+    CUpperScreenBase *screen;
+    CUpperScreenBase *deletedScreen;
 
-    v1 = mUnk_0c;
-    if (!v1) {
+    screen = mScreen;
+    if (!screen) {
         return;
     }
-    v1->ReleaseScreen();
-    v2 = mUnk_0c;
-    if (v2) {
-        delete v2;
-        mUnk_0c = 0;
+    screen->ReleaseScreen();
+    deletedScreen = mScreen;
+    if (deletedScreen) {
+        delete deletedScreen;
+        mScreen = NULL;
     }
-    mUnk_0c = 0;
-    mUnk_04 = 0;
+    mScreen = NULL;
+    mScreenKind = SKY_UPPER_SCREEN_NONE;
 }
 
-void CSkyUpper::func_ov003_02112994(s32 a1) {
-    CSkyUpperFreeFlight *v1;
-    CSkyUpperEventFlight *v2;
-    CSkyUpperFreeMap *v3;
-    CCaptureUpperNormalScreen *v4;
-    CCaptureUpperResultScreen *v5;
-    CCaptureUpperPokemonScreen *v6;
+void CSkyUpper::CreateScreen(s32 screenKind) {
+    CSkyUpperFreeFlight *freeFlightScreen;
+    CSkyUpperEventFlight *eventFlightScreen;
+    CSkyUpperFreeMap *freeMapScreen;
+    CCaptureUpperNormalScreen *normalScreen;
+    CCaptureUpperResultScreen *resultScreen;
+    CCaptureUpperPokemonScreen *pokemonScreen;
 
-    func_ov003_02112940();
-    mUnk_04 = a1;
-    switch (a1) {
-        case 0:
+    ReleaseScreen();
+    mScreenKind = screenKind;
+    switch (screenKind) {
+        case SKY_UPPER_SCREEN_NONE:
             break;
-        case 1:
-            v1 = new CSkyUpperFreeFlight();
-            mUnk_0c = v1;
+        case SKY_UPPER_SCREEN_FREE_FLIGHT:
+            freeFlightScreen = new CSkyUpperFreeFlight();
+            mScreen = freeFlightScreen;
             break;
-        case 2:
-            v2 = new CSkyUpperEventFlight();
-            mUnk_0c = v2;
+        case SKY_UPPER_SCREEN_EVENT_FLIGHT:
+            eventFlightScreen = new CSkyUpperEventFlight();
+            mScreen = eventFlightScreen;
             break;
-        case 3:
-            v3 = new CSkyUpperFreeMap();
-            mUnk_0c = v3;
+        case SKY_UPPER_SCREEN_FREE_MAP:
+            freeMapScreen = new CSkyUpperFreeMap();
+            mScreen = freeMapScreen;
             break;
-        case 4:
-            v4 = new CCaptureUpperNormalScreen();
-            mUnk_0c = v4;
+        case SKY_UPPER_SCREEN_CAPTURE_NORMAL:
+            normalScreen = new CCaptureUpperNormalScreen();
+            mScreen = normalScreen;
             break;
-        case 5:
-            v5 = new CCaptureUpperResultScreen();
-            mUnk_0c = v5;
+        case SKY_UPPER_SCREEN_CAPTURE_RESULT:
+            resultScreen = new CCaptureUpperResultScreen();
+            mScreen = resultScreen;
             break;
-        case 6:
-            v6 = new CCaptureUpperPokemonScreen();
-            mUnk_0c = v6;
+        case SKY_UPPER_SCREEN_CAPTURE_POKEMON:
+            pokemonScreen = new CCaptureUpperPokemonScreen();
+            mScreen = pokemonScreen;
             break;
     }
 }
 
-s32 CSkyUpper::func_v5() {
-    if (mUnk_10 != 2 && mUnk_10 != 5 && mUnk_0c) {
-        mUnk_0c->UpdateScreen();
+s32 CSkyUpper::UpdateUpper() {
+    if (mSwitchState != SKY_UPPER_SWITCH_LOAD && mSwitchState != SKY_UPPER_SWITCH_LOAD_NO_FADE && mScreen) {
+        mScreen->UpdateScreen();
     }
-    func_ov003_02112c34();
+    UpdateScreenSwitch();
     return 1;
 }
 
-void CSkyUpper::func_v6() {
-    if (mUnk_10 != 2 && mUnk_10 != 5 && mUnk_0c) {
-        mUnk_0c->DrawScreen();
+void CSkyUpper::Draw() {
+    if (mSwitchState != SKY_UPPER_SWITCH_LOAD && mSwitchState != SKY_UPPER_SWITCH_LOAD_NO_FADE && mScreen) {
+        mScreen->DrawScreen();
     }
 }
 
 void CSkyUpper::func_v7() {
-    if (mUnk_10 != 2 && mUnk_10 != 5 && mUnk_0c) {
-        mUnk_0c->func_v9();
+    if (mSwitchState != SKY_UPPER_SWITCH_LOAD && mSwitchState != SKY_UPPER_SWITCH_LOAD_NO_FADE && mScreen) {
+        mScreen->func_v9();
     }
 }
 
-void CSkyUpper::func_v8() {
-    if (mUnk_10 != 2 && mUnk_10 != 5 && mUnk_0c) {
-        mUnk_0c->UpdateAfterVBlank();
+void CSkyUpper::UpdateAfterVBlank() {
+    if (mSwitchState != SKY_UPPER_SWITCH_LOAD && mSwitchState != SKY_UPPER_SWITCH_LOAD_NO_FADE && mScreen) {
+        mScreen->UpdateAfterVBlank();
     }
     if (reg_G2_BLDCNT != 0) {
         return;
@@ -161,91 +161,91 @@ void CSkyUpper::func_v8() {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 5, 0xb, 0x1d, 2);
 }
 
-void CSkyUpper::func_ov003_02112b74(s32 a1) {
-    s32 v1;
-    s32 v2;
+void CSkyUpper::ChangeScreen(s32 screenKind) {
+    s32 nextKind;
+    s32 shownKind;
 
-    v1 = mUnk_08;
-    if (a1 == v1 || a1 == (v2 = mUnk_04)) {
+    nextKind = mNextScreenKind;
+    if (screenKind == nextKind || screenKind == (shownKind = mScreenKind)) {
         return;
     }
-    func_ov003_02112b94(a1);
+    ForceChangeScreen(screenKind);
 }
 
-void CSkyUpper::func_ov003_02112b94(s32 a1) {
-    s32 v1;
-    ScreenFaders *v2;
+void CSkyUpper::ForceChangeScreen(s32 screenKind) {
+    s32 switchState;
+    ScreenFaders *faders;
 
-    mUnk_08 = a1;
-    v1 = mUnk_10;
-    if (v1 == 2 || v1 == 5) {
+    mNextScreenKind = screenKind;
+    switchState = mSwitchState;
+    if (switchState == SKY_UPPER_SWITCH_LOAD || switchState == SKY_UPPER_SWITCH_LOAD_NO_FADE) {
         return;
     }
-    v2 = &gScreenFaders;
-    mUnk_10 = 1;
-    if (v2->IsFadedOut(1) != 0) {
+    faders = &gScreenFaders;
+    mSwitchState = SKY_UPPER_SWITCH_FADE_OUT;
+    if (faders->IsFadedOut(1) != FALSE) {
         return;
     }
-    v2->StartFadeOut(1, 0xf, 1);
+    faders->StartFadeOut(1, 0xf, 1);
 }
 
-void CSkyUpper::func_ov003_02112be4(s32 a1) {
-    func_ov003_02112994(a1);
-    mUnk_0c->InitDisplay();
-    mUnk_0c->InitScreen();
-    mUnk_0c->LoadScreen();
-    mUnk_08 = 0;
-    mUnk_10 = 0x5;
+void CSkyUpper::StartScreenWithoutFade(s32 screenKind) {
+    CreateScreen(screenKind);
+    mScreen->InitDisplay();
+    mScreen->InitScreen();
+    mScreen->LoadScreen();
+    mNextScreenKind = SKY_UPPER_SCREEN_NONE;
+    mSwitchState = SKY_UPPER_SWITCH_LOAD_NO_FADE;
 }
 
-void CSkyUpper::func_ov003_02112c34() {
-    s32 v1;
+void CSkyUpper::UpdateScreenSwitch() {
+    s32 switchState;
 
-    v1 = mUnk_10;
-    ScreenFaders *v2 = &gScreenFaders;
-    switch (v1) {
-        case 1:
-            if (v2->IsFading(1) != 0) {
+    switchState = mSwitchState;
+    ScreenFaders *faders = &gScreenFaders;
+    switch (switchState) {
+        case SKY_UPPER_SWITCH_FADE_OUT:
+            if (faders->IsFading(1) != FALSE) {
                 return;
             }
-            func_ov003_02112994(mUnk_08);
-            mUnk_0c->InitDisplay();
-            mUnk_0c->InitScreen();
-            mUnk_08 = 0;
-            mUnk_10 = 2;
+            CreateScreen(mNextScreenKind);
+            mScreen->InitDisplay();
+            mScreen->InitScreen();
+            mNextScreenKind = SKY_UPPER_SCREEN_NONE;
+            mSwitchState = SKY_UPPER_SWITCH_LOAD;
             break;
-        case 2:
-        case 3:
-            switch (v1) {
-                case 2:
-                    if (mUnk_0c->LoadScreen() == 0) {
+        case SKY_UPPER_SWITCH_LOAD:
+        case SKY_UPPER_SWITCH_RELOAD:
+            switch (switchState) {
+                case SKY_UPPER_SWITCH_LOAD:
+                    if (mScreen->LoadScreen() == 0) {
                         return;
                     }
-                case 3:
-                    if (mUnk_0c->TryFinishScreenLoad() == 0) {
+                case SKY_UPPER_SWITCH_RELOAD:
+                    if (mScreen->TryFinishScreenLoad() == 0) {
                         return;
                     }
                     break;
             }
-            if (mUnk_08 != 0) {
-                mUnk_10 = 1;
+            if (mNextScreenKind != SKY_UPPER_SCREEN_NONE) {
+                mSwitchState = SKY_UPPER_SWITCH_FADE_OUT;
                 return;
             }
-            mUnk_0c->OnLoaded();
-            mUnk_10 = 4;
-            v2->StartFadeIn(1, 0xf, 1);
+            mScreen->OnLoaded();
+            mSwitchState = SKY_UPPER_SWITCH_FADE_IN;
+            faders->StartFadeIn(1, 0xf, 1);
             break;
-        case 4:
-            if (v2->IsFading(1) == 0) {
-                mUnk_10 = 0;
+        case SKY_UPPER_SWITCH_FADE_IN:
+            if (faders->IsFading(1) == FALSE) {
+                mSwitchState = SKY_UPPER_SWITCH_NONE;
             }
             break;
-        case 5:
-            if (mUnk_0c->LoadScreen() == 0) {
+        case SKY_UPPER_SWITCH_LOAD_NO_FADE:
+            if (mScreen->LoadScreen() == 0) {
                 return;
             }
-            mUnk_0c->OnLoaded();
-            mUnk_10 = 0;
+            mScreen->OnLoaded();
+            mSwitchState = SKY_UPPER_SWITCH_NONE;
             break;
     }
 }

@@ -72,7 +72,7 @@ void CSkyNormalState::Enter(CStaffrollContext *context) {
     class SoundManager *soundManager;
 
     self->mPlayerControl.Init(skyContext);
-    skyContext->mControls.func_ov003_02114a94();
+    skyContext->mControls.Reset();
     data_ov003_02126550.func_ov003_0211671c();
     soundManager = &gSoundManager;
     if (skyContext->mPlayer.mGaugeValue > 0 && soundManager->IsSeqPlaying(0x1b) == FALSE) {

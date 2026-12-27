@@ -25,30 +25,30 @@
 #include "main/code_02010000.h"
 #include "main/code_02006ae4.h"
 
-void CSkyUpperFreeFlight::func_ov003_02113810() {
-    s32 v1;
-    s32 v3;
-    u32 v4;
-    ObjFiles *v2;
+void CSkyUpperFreeFlight::UploadScreenFiles() {
+    s32 charOffset;
+    s32 paletteOffset;
+    u32 i;
+    ObjFiles *objFiles;
 
     DC_StoreAll();
-    mUnk_580[1].UploadChars(0, 0, 0);
-    mUnk_580[1].UploadScreenMap(0, 0, 0);
-    mUnk_580[1].UploadPalette(0, 0, 0);
-    mUnk_580[1].UnloadCharFile();
-    mUnk_580[1].UnloadScreenFile();
-    mUnk_580[1].UnloadPaletteFile();
-    mUnk_580[0].UploadScreenMap(0, 0, 0);
-    mUnk_580[0].UnloadScreenFile();
-    v1 = 0;
-    v2 = mUnk_0c;
-    v3 = 0;
-    for (v4 = 0; v4 < 3; v4++) {
-        v1 += v2->UploadChars(1, 0, v1, 0);
-        v3 += v2->UploadPalette(1, 0, v3, 0x20);
-        v2->UnloadCharFile();
-        v2->UnloadPaletteFile();
-        v2++;
+    mBgFiles[1].UploadChars(0, 0, 0);
+    mBgFiles[1].UploadScreenMap(0, 0, 0);
+    mBgFiles[1].UploadPalette(0, 0, 0);
+    mBgFiles[1].UnloadCharFile();
+    mBgFiles[1].UnloadScreenFile();
+    mBgFiles[1].UnloadPaletteFile();
+    mBgFiles[0].UploadScreenMap(0, 0, 0);
+    mBgFiles[0].UnloadScreenFile();
+    charOffset = 0;
+    objFiles = mObjFiles;
+    paletteOffset = 0;
+    for (i = 0; i < 3; i++) {
+        charOffset += objFiles->UploadChars(1, 0, charOffset, 0);
+        paletteOffset += objFiles->UploadPalette(1, 0, paletteOffset, 0x20);
+        objFiles->UnloadCharFile();
+        objFiles->UnloadPaletteFile();
+        objFiles++;
     }
 }
 
@@ -59,30 +59,30 @@ static inline void setup02113940(CG2DCell *cell, ObjFiles *res) {
     cell->SetAnimation(0, 0x1000, 0);
 }
 s32 CSkyUpperEventFlight::LoadScreen() {
-    switch (mUnk_630) {
+    switch (mLoadStep) {
         case 0:
-            func_ov003_02113450(0x2524);
-            mUnk_630 = 1;
+            LoadScreenFiles(0x2524);
+            mLoadStep = 1;
         case 1:
-            if (func_ov003_02113568() == 0) {
+            if (AreFilesLoaded() == FALSE) {
                 break;
             }
-            func_ov003_02113688();
-            func_ov003_02113810();
-            mUnk_174[0].mUnk_00 = 1;
-            setup02113940(&mUnk_174[0].mUnk_04, &mUnk_0c[0]);
-            CSkyContext *data = gCurrentSkyContext;
-            Vec2 pos = data->mFirstMarkerPos;
-            mUnk_174[0].mUnk_8c = pos;
+            ClearMapRectsBySaveValues();
+            UploadScreenFiles();
+            mMarkers[0].mIsShown = TRUE;
+            setup02113940(&mMarkers[0].mCell, &mObjFiles[0]);
+            CSkyContext *context = gCurrentSkyContext;
+            Vec2 firstPosition = context->mFirstMarkerPos;
+            mMarkers[0].mPosition = firstPosition;
             for (s32 i = 0; i < 4; i++) {
-                setup02113940(&mUnk_174[i + 3].mUnk_04, &mUnk_0c[2]);
-                Vec2 next = data->mMarkerPositions[i];
-                mUnk_174[i + 3].mUnk_8c = next;
-                if (mUnk_174[i + 3].mUnk_8c.mX > 0) {
-                    mUnk_174[i + 3].mUnk_00 = 1;
+                setup02113940(&mMarkers[i + 3].mCell, &mObjFiles[2]);
+                Vec2 markerPosition = context->mMarkerPositions[i];
+                mMarkers[i + 3].mPosition = markerPosition;
+                if (mMarkers[i + 3].mPosition.mX > 0) {
+                    mMarkers[i + 3].mIsShown = TRUE;
                 }
             }
-            mUnk_630 = 2;
+            mLoadStep = 2;
         case 2:
             return 1;
     }
@@ -90,9 +90,9 @@ s32 CSkyUpperEventFlight::LoadScreen() {
 }
 
 s32 CSkyUpperEventFlight::UpdateScreen() {
-    for (s32 v3 = 0; v3 < 7; v3++) {
-        if (mUnk_174[v3].mUnk_00 == 1) {
-            mUnk_174[v3].mUnk_04.AdvanceAnimation();
+    for (s32 i = 0; i < 7; i++) {
+        if (mMarkers[i].mIsShown == TRUE) {
+            mMarkers[i].mCell.AdvanceAnimation();
         }
     }
     return 0;

@@ -42,8 +42,8 @@ void CSkyPlayerControl::Update(CSkyContext *context) {
     UpdateByControls(context);
 }
 
-static inline BOOL UpdateByControls_inline(UnkStruct_ov003_02114138 *a0, s32 a1) {
-    return (a0->mUnk_cd0 & a1) != 0;
+static inline BOOL UpdateByControls_inline(SkyControls *a0, s32 a1) {
+    return (a0->mFlags & a1) != 0;
 }
 
 void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
@@ -51,22 +51,22 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
     BOOL isCameraRollHeld;
     struct SkyCamera *camera;
     s32 cameraRoll;
-    UnkStruct_ov003_02114138 *controls;
+    SkyControls *controls;
     controls = &context->mControls;
 
     if ((context->mPlayer.mMoveState == SKY_PLAYER_MOVE_CONTROL ||
          context->mPlayer.mMoveState == SKY_PLAYER_MOVE_BOOST) &&
         mPlayer->mTargetEnemy != NULL) {
-        if (UpdateByControls_inline(controls, 1) == TRUE) {
+        if (UpdateByControls_inline(controls, SKY_CONTROL_BOOSTING) == TRUE) {
             gEnvEffectManage.StopEffect(0xef, -1);
         }
         gSoundManager.StartSeqArc(0x1ca);
         mPlayer->mDrawBlur.StopAfterimages();
         mPlayer->StartMoveToTarget();
     }
-    if (UpdateByControls_inline(controls, 4) == TRUE) {
-        if (UpdateByControls_inline(controls, 1) == FALSE) {
-            controls->mUnk_cd0 |= 1;
+    if (UpdateByControls_inline(controls, SKY_CONTROL_BOOST) == TRUE) {
+        if (UpdateByControls_inline(controls, SKY_CONTROL_BOOSTING) == FALSE) {
+            controls->mFlags |= SKY_CONTROL_BOOSTING;
             mSpeedMax = mBoostSpeedMax;
             mPlayer->mMoveState = SKY_PLAYER_MOVE_BOOST_START;
             mPlayer->mDrawBlur.StartAfterimages(0x10, 5, 0x7fff);
@@ -80,8 +80,8 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
                 mPlayer->mDrawBlur.StopAfterimages();
             }
         }
-    } else if (UpdateByControls_inline(controls, 1) == TRUE) {
-        controls->mUnk_cd0 &= ~1;
+    } else if (UpdateByControls_inline(controls, SKY_CONTROL_BOOSTING) == TRUE) {
+        controls->mFlags &= ~SKY_CONTROL_BOOSTING;
         gEnvEffectManage.StopEffect(0xef, -1);
         gSoundManager.StopSeqArc(0x1ca, 0xa);
         mSpeedMax = mNormalSpeedMax;
@@ -92,7 +92,7 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
     }
     if (mSpeed > mSpeedMax) {
         mSpeed -= 0xcc;
-    } else if (UpdateByControls_inline(controls, 0x20) == TRUE) {
+    } else if (UpdateByControls_inline(controls, SKY_CONTROL_ACCELERATE) == TRUE) {
         mSpeed += 0x333;
         if (mSpeed > mSpeedMax) {
             mSpeed = mSpeedMax;
@@ -104,7 +104,8 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
         mSpeed = 0;
     }
     mPlayer->mSpeed = mSpeed;
-    if (UpdateByControls_inline(controls, 0x18) == TRUE && UpdateByControls_inline(controls, 0x20) == TRUE) {
+    if (UpdateByControls_inline(controls, (SKY_CONTROL_STEER_LEFT | SKY_CONTROL_STEER_RIGHT)) == TRUE &&
+        UpdateByControls_inline(controls, SKY_CONTROL_ACCELERATE) == TRUE) {
         if (mIsTurnSeqArcReady == TRUE) {
             mIsTurnSeqArcReady = FALSE;
             if (CountSeqArcPlayers(0, 0x1c7) == 0) {
@@ -119,11 +120,11 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
     camera = gSkyCameras;
     cameraRoll = camera->mAngles.z;
     mPlayer->mTurnInPlace = SKY_PLAYER_TURN_NONE;
-    if (UpdateByControls_inline(controls, 8) == TRUE) {
-        s32 steerStrength = controls->mUnk_ce0;
+    if (UpdateByControls_inline(controls, SKY_CONTROL_STEER_LEFT) == TRUE) {
+        s32 steerStrength = controls->mSteerPercent;
         s32 yawStep = steerStrength * 0x111 / 100 + 0x5b;
         s32 yaw = mPlayer->mYaw;
-        if (UpdateByControls_inline(controls, 1) == TRUE) {
+        if (UpdateByControls_inline(controls, SKY_CONTROL_BOOSTING) == TRUE) {
             yawStep = 0x2d;
             steerStrength = 0;
         }
@@ -157,11 +158,11 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
             mPlayer->mTurnInPlace = SKY_PLAYER_TURN_YAW_PLUS;
             context->mEnvEffectManage->mAngle = yawStep;
         }
-    } else if (UpdateByControls_inline(controls, 0x10) == TRUE) {
-        s32 steerStrength = controls->mUnk_ce0;
+    } else if (UpdateByControls_inline(controls, SKY_CONTROL_STEER_RIGHT) == TRUE) {
+        s32 steerStrength = controls->mSteerPercent;
         s32 yaw = mPlayer->mYaw;
         s32 yawStep = -(steerStrength * 0x111 / 100 + 0x5b);
-        if (UpdateByControls_inline(controls, 1) == TRUE) {
+        if (UpdateByControls_inline(controls, SKY_CONTROL_BOOSTING) == TRUE) {
             steerStrength = 0;
             yawStep = -0x2d;
         }
@@ -224,24 +225,24 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
     }
     mPlayer->mAngle = (u16) -mRollAngle;
     camera->mAngles.z = cameraRoll;
-    if (UpdateByControls_inline(controls, 2) == TRUE) {
-        if (UpdateByControls_inline(controls, 1) == TRUE) {
-            controls->mUnk_cd0 &= ~1;
+    if (UpdateByControls_inline(controls, SKY_CONTROL_DESCEND) == TRUE) {
+        if (UpdateByControls_inline(controls, SKY_CONTROL_BOOSTING) == TRUE) {
+            controls->mFlags &= ~SKY_CONTROL_BOOSTING;
             gEnvEffectManage.StopEffect(0xef, -1);
             gSoundManager.StopSeqArc(0x1ca, 0xa);
         }
         mPlayer->mSpeed = 0;
-        if (UpdateByControls_inline(controls, 0x20000) || controls->mUnk_cdc < 0) {
+        if (UpdateByControls_inline(controls, SKY_CONTROL_BUTTON_BUSY) || controls->mFieldIndex < 0) {
             return;
         }
-        gSkyToFieldIndex = controls->mUnk_cdc;
+        gSkyToFieldIndex = controls->mFieldIndex;
         gSoundManager.StartSeqArc(0x1c8);
         context->mEnableFlags &= 0x7fffffff;
         context->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
         context->mScriptPlayer.StartFunction("descent");
-    } else if (UpdateByControls_inline(controls, 0x1000) == TRUE) {
-        if (UpdateByControls_inline(controls, 1) == TRUE) {
-            controls->mUnk_cd0 &= ~1;
+    } else if (UpdateByControls_inline(controls, SKY_CONTROL_MENU) == TRUE) {
+        if (UpdateByControls_inline(controls, SKY_CONTROL_BOOSTING) == TRUE) {
+            controls->mFlags &= ~SKY_CONTROL_BOOSTING;
             gEnvEffectManage.StopEffect(0xef, -1);
             gSoundManager.StopSeqArc(0x1ca, 0xa);
         }
@@ -252,7 +253,7 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
         if (mPlayer->mMoveState == SKY_PLAYER_MOVE_BOOST) {
             mPlayer->mMoveState = SKY_PLAYER_MOVE_CONTROL;
         }
-        if (UpdateByControls_inline(controls, 0x20000) == FALSE) {
+        if (UpdateByControls_inline(controls, SKY_CONTROL_BUTTON_BUSY) == FALSE) {
             context->mNextState = SKY_STATE_MENU;
         }
     }
