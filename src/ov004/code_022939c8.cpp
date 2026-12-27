@@ -19,6 +19,7 @@
 #include "code_020873dc.h"
 #include "code_020792f0.h"
 #include "code_022ab20c.h"
+#include "code_0207f908.h"
 
 WhPrintFunction gWhPrintFunction;
 
@@ -484,7 +485,7 @@ BOOL StartWhChannelSearch(void) {
     struct MacAddressWords macAddress;
 
     OS_GetMacAddress(&macAddress);
-    seed = *(volatile u32 *) 0x27ffc3c;
+    seed = *PM_SHARED_FRAME_COUNT;
     gWhMovWork->mRandomSeed = macAddress.mWord0 + seed + macAddress.mWord1 + macAddress.mWord2;
     work = gWhMovWork;
     work->mRandomSeed = work->mRandomSeed * 0x10dcd + 0x3039;
