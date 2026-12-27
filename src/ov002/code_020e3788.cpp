@@ -53,18 +53,18 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/scene_ids.h"
 
-CFieldToEventSkyState data_ov002_02129024;
+CFieldToEventSkyState gFieldToEventSkyState;
 
 CFieldToEventSkyState::CFieldToEventSkyState() {}
 
-void CFieldToEventSkyState::func_v0(CFieldContext *a1) {}
+void CFieldToEventSkyState::func_v0(CFieldContext *context) {}
 
-void CFieldToEventSkyState::func_v4(CFieldContext *a1) {}
+void CFieldToEventSkyState::Leave(CFieldContext *context) {}
 
-void CFieldToEventSkyState::Proc(CFieldContext *a1, s32 a2) {
-    if (a1->mUnk_1f2c < 0) {
-        a1->mUnk_1f2c = SCENE_ID_SKY_GAME;
+void CFieldToEventSkyState::Proc(CFieldContext *context, s32 frameStep) {
+    if (context->mUnk_1f2c < 0) {
+        context->mUnk_1f2c = SCENE_ID_SKY_GAME;
     }
 }
 
-void CFieldToEventSkyState::func_v3() {}
+void CFieldToEventSkyState::DrawState() {}

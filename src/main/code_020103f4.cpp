@@ -296,63 +296,63 @@ void CActor::SetFacingMode(s32 mode, CActor *target) {
     }
 }
 
-void CActor::SaveState(struct Unk02010a20T *state) {
-    state->mUnk_7c = mAnimPlayer.mElapsedTime;
-    state->mUnk_78 = mAnimId;
-    state->mUnk_74 = mFacingAngle;
-    state->mUnk_70 = mFacingMode;
-    state->mUnk_40 = mHeightMotion.mFlags;
-    state->mUnk_44 = mHeightMotion.mBaseHeight;
-    state->mUnk_48 = mHeightMotion.mOffset;
-    state->mUnk_4c = mHeightMotion.mFrameCount;
-    state->mUnk_50 = mHeightMotion.mFrames;
-    state->mUnk_54 = mHeightMotion.mStartOrPeakHeight;
-    state->mUnk_58 = mHeightMotion.mEndHeight;
-    state->mUnk_5c = mHeightMotion.mSweepAngle;
+void CActor::SaveState(struct ActorSaveState *state) {
+    state->mElapsedTime = mAnimPlayer.mElapsedTime;
+    state->mAnimId = mAnimId;
+    state->mFacingAngle = mFacingAngle;
+    state->mFacingMode = mFacingMode;
+    state->mHeightFlags = mHeightMotion.mFlags;
+    state->mBaseHeight = mHeightMotion.mBaseHeight;
+    state->mHeightOffset = mHeightMotion.mOffset;
+    state->mHeightFrameCount = mHeightMotion.mFrameCount;
+    state->mHeightFrames = mHeightMotion.mFrames;
+    state->mStartOrPeakHeight = mHeightMotion.mStartOrPeakHeight;
+    state->mEndHeight = mHeightMotion.mEndHeight;
+    state->mSweepAngle = mHeightMotion.mSweepAngle;
     state->mUnk_60 = mHeightMotion.mUnk_20;
     state->mUnk_64 = mHeightMotion.mUnk_24;
-    state->mUnk_68 = mHeightMotion.mSpeed;
-    state->mUnk_6c = mHeightMotion.mAcceleration;
-    state->mUnk_00 = mMover.mMoveKind;
-    state->mUnk_04 = *(struct Unk02010a20Z *) &mMover.mPosition;
-    state->mUnk_0c = *(struct Unk02010a20Y *) &mMover.mStartX;
-    state->mUnk_14 = *(struct Unk02010a20X *) &mMover.mGoal;
-    state->mUnk_1c = *(struct Unk02010a20W *) &mMover.mVelocityX;
-    state->mUnk_24 = *(struct Unk02010a20V *) &mMover.mCenterX;
-    state->mUnk_38 = mMover.mMoveFrameCount;
-    state->mUnk_3c = mMover.mMoveFrames;
-    state->mUnk_80 = mEnabled;
-    state->mUnk_84 = mAlpha;
+    state->mHeightSpeed = mHeightMotion.mSpeed;
+    state->mAcceleration = mHeightMotion.mAcceleration;
+    state->mMoveKind = mMover.mMoveKind;
+    state->mPosition = *(struct ActorSavePosition *) &mMover.mPosition;
+    state->mStart = *(struct Unk02010a20Y *) &mMover.mStartX;
+    state->mGoal = *(struct ActorSaveGoal *) &mMover.mGoal;
+    state->mVelocity = *(struct Unk02010a20W *) &mMover.mVelocityX;
+    state->mEllipse = *(struct Unk02010a20V *) &mMover.mCenterX;
+    state->mMoveFrameCount = mMover.mMoveFrameCount;
+    state->mMoveFrames = mMover.mMoveFrames;
+    state->mEnabled = mEnabled;
+    state->mAlpha = mAlpha;
 }
 
-void CActor::RestoreState(struct Unk02010a20T *state) {
+void CActor::RestoreState(struct ActorSaveState *state) {
     s32 elapsedTime;
     s32 step;
 
-    func_v5(state->mUnk_78, 1);
-    SetFacingAngle(state->mUnk_74);
-    SetFacingMode(state->mUnk_70, NULL);
-    mHeightMotion.mFlags = state->mUnk_40;
-    mHeightMotion.mBaseHeight = state->mUnk_44;
-    mHeightMotion.mOffset = state->mUnk_48;
-    mHeightMotion.mFrameCount = state->mUnk_4c;
-    mHeightMotion.mFrames = state->mUnk_50;
-    mHeightMotion.mStartOrPeakHeight = state->mUnk_54;
-    mHeightMotion.mEndHeight = state->mUnk_58;
-    mHeightMotion.mSweepAngle = state->mUnk_5c;
+    func_v5(state->mAnimId, 1);
+    SetFacingAngle(state->mFacingAngle);
+    SetFacingMode(state->mFacingMode, NULL);
+    mHeightMotion.mFlags = state->mHeightFlags;
+    mHeightMotion.mBaseHeight = state->mBaseHeight;
+    mHeightMotion.mOffset = state->mHeightOffset;
+    mHeightMotion.mFrameCount = state->mHeightFrameCount;
+    mHeightMotion.mFrames = state->mHeightFrames;
+    mHeightMotion.mStartOrPeakHeight = state->mStartOrPeakHeight;
+    mHeightMotion.mEndHeight = state->mEndHeight;
+    mHeightMotion.mSweepAngle = state->mSweepAngle;
     mHeightMotion.mUnk_20 = state->mUnk_60;
     mHeightMotion.mUnk_24 = state->mUnk_64;
-    mHeightMotion.mSpeed = state->mUnk_68;
-    mHeightMotion.mAcceleration = state->mUnk_6c;
-    mMover.mMoveKind = state->mUnk_00;
-    *(struct Unk02010a20Z *) &mMover.mPosition = state->mUnk_04;
-    *(struct Unk02010a20Y *) &mMover.mStartX = state->mUnk_0c;
-    *(struct Unk02010a20X *) &mMover.mGoal = state->mUnk_14;
-    *(struct Unk02010a20W *) &mMover.mVelocityX = state->mUnk_1c;
-    *(struct Unk02010a20V *) &mMover.mCenterX = state->mUnk_24;
-    mMover.mMoveFrameCount = state->mUnk_38;
-    mMover.mMoveFrames = state->mUnk_3c;
-    elapsedTime = state->mUnk_7c;
+    mHeightMotion.mSpeed = state->mHeightSpeed;
+    mHeightMotion.mAcceleration = state->mAcceleration;
+    mMover.mMoveKind = state->mMoveKind;
+    *(struct ActorSavePosition *) &mMover.mPosition = state->mPosition;
+    *(struct Unk02010a20Y *) &mMover.mStartX = state->mStart;
+    *(struct ActorSaveGoal *) &mMover.mGoal = state->mGoal;
+    *(struct Unk02010a20W *) &mMover.mVelocityX = state->mVelocity;
+    *(struct Unk02010a20V *) &mMover.mCenterX = state->mEllipse;
+    mMover.mMoveFrameCount = state->mMoveFrameCount;
+    mMover.mMoveFrames = state->mMoveFrames;
+    elapsedTime = state->mElapsedTime;
     while (TRUE) {
         if (elapsedTime <= 0) {
             break;
@@ -364,8 +364,8 @@ void CActor::RestoreState(struct Unk02010a20T *state) {
         mAnimPlayer.Advance(step, 1);
         elapsedTime -= step;
     }
-    mAlpha = state->mUnk_84;
-    if (state->mUnk_80 != 0) {
+    mAlpha = state->mAlpha;
+    if (state->mEnabled != 0) {
         Enable();
     } else {
         Disable();

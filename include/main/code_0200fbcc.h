@@ -21,7 +21,7 @@ struct ActorPalette;
 struct ActorCellBank;
 struct ActorAnim;
 struct ActorChars;
-struct Unk02010a20T;
+struct ActorSaveState;
 struct Unk02010a20V;
 struct Unk02010a20W;
 struct Unk02010a20Y;

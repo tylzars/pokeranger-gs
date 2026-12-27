@@ -136,7 +136,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             }
             break;
         case 0xb:
-            CCommuFieldTargetClearState::func_v4(p1);
+            CCommuFieldTargetClearState::Leave(p1);
             (p1->func_v11(-1))->func_ov002_021005e0();
             p1->mUnk_1f18 = 1;
             p1->mUnk_1f1c = 0;
@@ -153,7 +153,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     p1->func_ov002_021100d8(a2);
 }
 
-void CCommuFieldTargetClearState::func_v3() {
+void CCommuFieldTargetClearState::DrawState() {
     CFieldPokemon *v1;
 
     if (mUnk_bc != 1) {
@@ -166,11 +166,11 @@ void CCommuFieldTargetClearState::func_v3() {
     mUnk_10.func_ov002_020d3c7c(v1->GetPosition());
 }
 
-void CCommuFieldTargetClearState::func_v2(CFieldContext *a1, s32 a2) {
+void CCommuFieldTargetClearState::UpdateAfterField(CFieldContext *a1, s32 a2) {
     ((CCommuContext *) a1)->func_ov002_0210fc08();
 }
 
-void CCommuFieldTargetClearState::func_v4(CFieldContext *a1) {
+void CCommuFieldTargetClearState::Leave(CFieldContext *a1) {
     func_ov002_02112024();
     a1->mUnk_1df8 = 0;
     mUnk_0c = 0;

@@ -902,12 +902,12 @@ CFieldActor *func_ov002_02118414(u32 a0, s32 a1) {
 }
 
 s32 func_ov002_02118680(struct Unkov002_02119644 *a0) {
-    data_ov002_02128c10.func_ov002_020e2ec8(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+    gFieldAuthoringEventState.RequestEventActor(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
     return 0;
 }
 
 s32 func_ov002_0211869c(void) {
-    return data_ov002_02128c10.func_ov002_020e2eb4() == 0;
+    return gFieldAuthoringEventState.IsLoadPending() == 0;
 }
 
 s32 func_ov002_021186bc(s32 *a0) {

@@ -220,67 +220,67 @@ s32 CActorEffectPokemonSkill::GetMainHitRadius() {
     return effectData ? effectData->mMainHitRadius << 0xc : 0;
 }
 
-void CActorEffectPokemonSkill::SaveState(struct Unk02010a20T *state) {
+void CActorEffectPokemonSkill::SaveState(struct ActorSaveState *state) {
     CActor::SaveState(state);
-    state->mUnk_88 = mStartDuration;
-    state->mUnk_8c = mMainDuration;
-    state->mUnk_90 = mEndDuration;
-    state->mUnk_94 = mStateFrames;
-    state->mUnk_98 = mEffectState;
-    state->mUnk_99 = mEnteredState;
-    state->mUnk_9a = mIsScaleShrinking;
-    state->mUnk_9c = mMotionAngle;
-    state->mUnk_9e = mAnglePerCall;
-    state->mUnk_a0 = mDrawImp.mAngle;
-    state->mUnk_a4 = mMotionSpeed;
-    state->mUnk_a8 = mFadeScale;
-    state->mUnk_ac = mAnimScale;
-    state->mUnk_b0 = mOrbitRadius;
-    state->mUnk_b4 = mWaveCenter.mX;
-    state->mUnk_b8 = mWaveCenter.mY;
-    state->mUnk_bc = mMotionParams;
-    state->mUnk_d8 = mIsRotatedToMotion;
-    state->mUnk_da = mMotionKind;
-    state->mUnk_dc = mSpeedChangePerCall;
-    state->mUnk_e0 = mSpeedLimit;
-    state->mUnk_e4 = mUseSpeedChange;
-    state->mUnk_e8 = mScaleAnimValues;
-    state->mUnk_f4 = mScaleAnimKind;
-    state->mUnk_f8 = mFlags;
-    state->mUnk_f9 = mEnabled != 0;
+    state->mStartDuration = mStartDuration;
+    state->mMainDuration = mMainDuration;
+    state->mEndDuration = mEndDuration;
+    state->mStateFrames = mStateFrames;
+    state->mEffectState = mEffectState;
+    state->mEnteredState = mEnteredState;
+    state->mIsScaleShrinking = mIsScaleShrinking;
+    state->mMotionAngle = mMotionAngle;
+    state->mAnglePerCall = mAnglePerCall;
+    state->mDrawAngle = mDrawImp.mAngle;
+    state->mMotionSpeed = mMotionSpeed;
+    state->mFadeScale = mFadeScale;
+    state->mAnimScale = mAnimScale;
+    state->mOrbitRadius = mOrbitRadius;
+    state->mWaveCenterX = mWaveCenter.mX;
+    state->mWaveCenterY = mWaveCenter.mY;
+    state->mMotionParams = mMotionParams;
+    state->mIsRotatedToMotion = mIsRotatedToMotion;
+    state->mMotionKind = mMotionKind;
+    state->mSpeedChangePerCall = mSpeedChangePerCall;
+    state->mSpeedLimit = mSpeedLimit;
+    state->mUseSpeedChange = mUseSpeedChange;
+    state->mScaleAnimValues = mScaleAnimValues;
+    state->mScaleAnimKind = mScaleAnimKind;
+    state->mEffectFlags = mFlags;
+    state->mIsEffectEnabled = mEnabled != 0;
 }
 
-void CActorEffectPokemonSkill::RestoreState(struct Unk02010a20T *state) {
+void CActorEffectPokemonSkill::RestoreState(struct ActorSaveState *state) {
     u16 angle;
 
-    mStartDuration = state->mUnk_88;
-    mMainDuration = state->mUnk_8c;
-    mEndDuration = state->mUnk_90;
-    mStateFrames = state->mUnk_94;
-    mEffectState = state->mUnk_98;
-    mEnteredState = state->mUnk_99;
-    mIsScaleShrinking = state->mUnk_9a;
-    mMotionAngle = state->mUnk_9c;
-    mAnglePerCall = state->mUnk_9e;
-    mMotionSpeed = state->mUnk_a4;
-    mFadeScale = state->mUnk_a8;
-    mAnimScale = state->mUnk_ac;
-    mOrbitRadius = state->mUnk_b0;
-    mWaveCenter.mX = state->mUnk_b4;
-    mWaveCenter.mY = state->mUnk_b8;
-    mMotionParams = state->mUnk_bc;
-    mIsRotatedToMotion = state->mUnk_d8;
-    mMotionKind = state->mUnk_da;
-    mSpeedChangePerCall = state->mUnk_dc;
-    mSpeedLimit = state->mUnk_e0;
-    mUseSpeedChange = state->mUnk_e4;
-    mScaleAnimValues = state->mUnk_e8;
-    mScaleAnimKind = state->mUnk_f4;
-    mFlags = state->mUnk_f8;
-    if (state->mUnk_f9 != 0) {
+    mStartDuration = state->mStartDuration;
+    mMainDuration = state->mMainDuration;
+    mEndDuration = state->mEndDuration;
+    mStateFrames = state->mStateFrames;
+    mEffectState = state->mEffectState;
+    mEnteredState = state->mEnteredState;
+    mIsScaleShrinking = state->mIsScaleShrinking;
+    mMotionAngle = state->mMotionAngle;
+    mAnglePerCall = state->mAnglePerCall;
+    mMotionSpeed = state->mMotionSpeed;
+    mFadeScale = state->mFadeScale;
+    mAnimScale = state->mAnimScale;
+    mOrbitRadius = state->mOrbitRadius;
+    mWaveCenter.mX = state->mWaveCenterX;
+    mWaveCenter.mY = state->mWaveCenterY;
+    mMotionParams = state->mMotionParams;
+    mIsRotatedToMotion = state->mIsRotatedToMotion;
+    mMotionKind = state->mMotionKind;
+    mSpeedChangePerCall = state->mSpeedChangePerCall;
+    mSpeedLimit = state->mSpeedLimit;
+    mUseSpeedChange = state->mUseSpeedChange;
+    mScaleAnimValues = state->mScaleAnimValues;
+    mScaleAnimKind = state->mScaleAnimKind;
+    mFlags = state->mEffectFlags;
+    if (state->mIsEffectEnabled != 0) {
         Enable();
         ApplyStateData();
-        angle = state->mUnk_a0;
+        angle = state->mDrawAngle;
         func_02053858_inline2(angle);
         CActor::RestoreState(state);
         UpdateFade();

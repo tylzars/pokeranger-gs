@@ -130,7 +130,7 @@ void CFieldTeleportState::func_v0(CFieldContext *a1) {
     mUnk_6c = 0;
 }
 
-void CFieldTeleportState::func_v4(CFieldContext *a1) {
+void CFieldTeleportState::Leave(CFieldContext *a1) {
     if (mUnk_58 && mUnk_08 != 0) {
         ActorData *v3 = mUnk_58->mData;
         a1->func_v13(-1)->func_ov002_020ea54c(mUnk_58);
@@ -492,4 +492,4 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
     }
 }
 
-void CFieldTeleportState::func_v3() {}
+void CFieldTeleportState::DrawState() {}

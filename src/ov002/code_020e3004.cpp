@@ -53,100 +53,100 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/scene_ids.h"
 
-CFieldToSignState data_ov002_02128fc0;
+CFieldToSignState gFieldToSignState;
 
 CFieldToSignState::CFieldToSignState() {}
 
-void CFieldToSignState::func_v0(CFieldContext *param_1) {
-    CFieldUpper *v1;
-    CFieldPlayer *v2;
+void CFieldToSignState::func_v0(CFieldContext *context) {
+    CFieldUpper *upper;
+    CFieldPlayer *player;
 
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    param_1->mUnk_1f64 = 0xcbaff;
+    mState = 0;
+    mTimer = 0;
+    context->mUnk_1f64 = 0xcbaff;
     if (gSaveData.GetSaveValue(0xf) != 0) {
         gScreenFaders.StartFadeOut(0, 0x1e, 2);
         gScreenFaders.StartFadeOut(1, 0x1e, 2);
-        mUnk_04 = 5;
+        mState = 5;
     }
-    v1 = param_1->mUnk_1f48;
-    v1->mUnk_1c = 0;
-    v1->mUnk_14 = 0;
-    v2 = param_1->func_v11(-1);
-    v2->func_v35();
+    upper = context->mUnk_1f48;
+    upper->mUnk_1c = 0;
+    upper->mUnk_14 = 0;
+    player = context->func_v11(-1);
+    player->func_v35();
 }
 
-void CFieldToSignState::func_v4(CFieldContext *param_1) {
-    gSignSceneData.SetCaptureBgIndex(param_1->func_v20());
+void CFieldToSignState::Leave(CFieldContext *context) {
+    gSignSceneData.SetCaptureBgIndex(context->func_v20());
 }
 
-void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
+void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
 
-    switch (mUnk_04) {
+    switch (mState) {
         case 0:
-            a1->func_v11(-1)->SetFacingAngle(0x4000);
+            context->func_v11(-1)->SetFacingAngle(0x4000);
             if (!gSaveData.GetSaveValue_inline2()) {
-                mUnk_14.func_ov002_020f6258(&a1->mUnk_1ea4, 0x6ab, 0x6001, 5, 0, 0, 0, 0, 0, 0);
+                mActorDataLoader.func_ov002_020f6258(&context->mUnk_1ea4, 0x6ab, 0x6001, 5, 0, 0, 0, 0, 0, 0);
             } else {
-                mUnk_14.func_ov002_020f6258(&a1->mUnk_1ea4, 0x6b6, 0x6001, 5, 0, 0, 0, 0, 0, 0);
+                mActorDataLoader.func_ov002_020f6258(&context->mUnk_1ea4, 0x6b6, 0x6001, 5, 0, 0, 0, 0, 0, 0);
             }
-            mUnk_04 = 1;
+            mState = 1;
             break;
         case 1:
-            if (mUnk_14.func_ov002_020f62f8() == 0) {
+            if (mActorDataLoader.func_ov002_020f62f8() == 0) {
                 break;
             }
-            mUnk_0c = mUnk_14.mUnk_24;
-            mUnk_04 = 2;
+            mActorData = mActorDataLoader.mUnk_24;
+            mState = 2;
             break;
         case 2: {
-            mUnk_10 = data_ov002_02126138.AddActor(NULL, 1);
+            mActor = data_ov002_02126138.AddActor(NULL, 1);
 
-            struct Vec2 *p = a1->func_v11(-1)->GetPosition();
+            struct Vec2 *position = context->func_v11(-1)->GetPosition();
 
-            mUnk_10->SetPositionXY(p->mX, a1->func_v11(-1)->GetPosition()->mY);
-            mUnk_10->SetData(mUnk_0c, 0);
-            mUnk_10->func_v5(1, 0);
-            mUnk_10->SetFacingAngle(0x4000);
-            mUnk_10->Enable();
-            a1->func_v11(-1)->Disable();
+            mActor->SetPositionXY(position->mX, context->func_v11(-1)->GetPosition()->mY);
+            mActor->SetData(mActorData, NULL);
+            mActor->func_v5(1, 0);
+            mActor->SetFacingAngle(0x4000);
+            mActor->Enable();
+            context->func_v11(-1)->Disable();
             gSoundManager.LoadGroup(0xea);
             gSoundManager.StartSeqArc(0x23);
-            mUnk_08 = !gSaveData.GetSaveValue_inline2() ? 13 : 10;
-            mUnk_04 = 3;
+            mTimer = !gSaveData.GetSaveValue_inline2() ? 13 : 10;
+            mState = 3;
             break;
         }
         case 3:
-            if (--mUnk_08 != 0) {
+            if (--mTimer != 0) {
                 break;
             }
-            mUnk_10->func_v5(0x2000, 0);
-            mUnk_10->mUnk_7dc |= 4;
-            mUnk_04 = 4;
+            mActor->func_v5(0x2000, 0);
+            mActor->mUnk_7dc |= 4;
+            mState = 4;
             break;
         case 4:
-            if (!mUnk_10->mAnimPlayer.func_ov003_020efebc_inline()) {
+            if (!mActor->mAnimPlayer.func_ov003_020efebc_inline()) {
                 break;
             }
-            mUnk_10->func_v5(0x4000, 0);
-            mUnk_10->mHeightMotion.StartJump(0x100000, 90, 0);
+            mActor->func_v5(0x4000, 0);
+            mActor->mHeightMotion.StartJump(0x100000, 90, 0);
             gSoundManager.LoadGroup(0xe9);
             gSoundManager.StartSeqArc(0x22);
             gScreenFaders.StartFadeOut(0, 15, 2);
             gScreenFaders.StartFadeOut(1, 15, 2);
-            mUnk_04 = 5;
+            mState = 5;
             break;
         case 5:
             if (gScreenFaders.IsFading(0) != 0) {
                 break;
             }
-            data_ov002_02126138.func_v5(mUnk_10);
-            a1->mUnk_1ea4.DeleteAllData();
-            if (a1->mUnk_1f2c < 0) {
-                a1->mUnk_1f2c = SCENE_ID_SIGN;
+            data_ov002_02126138.func_v5(mActor);
+            context->mUnk_1ea4.DeleteAllData();
+            if (context->mUnk_1f2c < 0) {
+                context->mUnk_1f2c = SCENE_ID_SIGN;
             }
             break;
     }
 }
 
-void CFieldToSignState::func_v3() {}
+void CFieldToSignState::DrawState() {}

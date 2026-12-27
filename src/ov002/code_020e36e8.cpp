@@ -53,38 +53,38 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/scene_ids.h"
 
-CFieldToFreeSkyState data_ov002_02129020;
+CFieldToFreeSkyState gFieldToFreeSkyState;
 
 CFieldToFreeSkyState::CFieldToFreeSkyState() {}
 
-void CFieldToFreeSkyState::func_v0(CFieldContext *a1) {}
+void CFieldToFreeSkyState::func_v0(CFieldContext *context) {}
 
-void CFieldToFreeSkyState::func_v4(CFieldContext *a1) {}
+void CFieldToFreeSkyState::Leave(CFieldContext *context) {}
 
-void CFieldToFreeSkyState::Proc(CFieldContext *a1, s32 a2) {
-    s32 v1;
-    struct Unk0203f478 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void CFieldToFreeSkyState::Proc(CFieldContext *context, s32 frameStep) {
+    s32 skyPlayerKind;
+    struct Unk0203f478 *mapRow;
+    s32 skyY;
+    s32 skyX;
+    BOOL removesPokemon;
 
-    v1 = data_020bd508.mUnk_02;
-    v2 = gFieldMapDataManage.GetRow(a1->mUnk_1f30);
-    v3 = v2->mUnk_20;
-    v4 = v2->mUnk_1e;
+    skyPlayerKind = data_020bd508.mUnk_02;
+    mapRow = gFieldMapDataManage.GetRow(context->mUnk_1f30);
+    skyY = mapRow->mUnk_20;
+    skyX = mapRow->mUnk_1e;
     data_020bd508.mUnk_00 = 0;
-    data_020bd508.mUnk_02 = v1;
-    data_020bd508.mUnk_04 = v4;
-    data_020bd508.mUnk_08 = v3;
+    data_020bd508.mUnk_02 = skyPlayerKind;
+    data_020bd508.mUnk_04 = skyX;
+    data_020bd508.mUnk_08 = skyY;
     data_020bd508.mUnk_0c = 1;
-    v5 = v1 & 1;
-    if (a1->mUnk_1f2c < 0) {
-        a1->mUnk_1f2c = SCENE_ID_SKY;
+    removesPokemon = skyPlayerKind & 1;
+    if (context->mUnk_1f2c < 0) {
+        context->mUnk_1f2c = SCENE_ID_SKY;
     }
-    if (v5 != 1) {
+    if (removesPokemon != TRUE) {
         return;
     }
-    gSaveData.RemovePartyPokemon(a1->mUnk_22fc.mUnk_34);
+    gSaveData.RemovePartyPokemon(context->mUnk_22fc.mUnk_34);
 }
 
-void CFieldToFreeSkyState::func_v3() {}
+void CFieldToFreeSkyState::DrawState() {}

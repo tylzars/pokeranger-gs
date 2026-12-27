@@ -86,8 +86,8 @@
 #include "ov002/code_020db61c.h"
 #include "main/scene_ids.h"
 
-CFieldToCaptureState data_ov002_02128ae0;
-CFieldToCaptureStateP data_ov002_02128ae8;
+CFieldToCaptureState gFieldToCaptureState;
+CFieldToCaptureStateP gFieldToCaptureStateP;
 
 CFieldToCaptureState::CFieldToCaptureState() {}
 
@@ -95,107 +95,107 @@ static inline BOOL func_ov002_020df760_inline2(u16 a0, s32 a1) {
     return a0 != a1;
 }
 
-void CFieldToCaptureState::func_v0(CFieldContext *a1) {
-    CFieldContext *v1;
-    SaveData *v10;
-    SaveData *v4;
+void CFieldToCaptureState::func_v0(CFieldContext *contextArg) {
+    CFieldContext *context;
+    SaveData *partySaveData;
+    SaveData *saveData;
     s32 j;
-    s32 v5;
-    struct CaptureData *v6;
-    u32 v8;
-    s32 v9;
-    s32 v7;
+    s32 partyIndex;
+    struct CaptureData *captureData;
+    u32 objectId;
+    BOOL usesExtraValues;
+    BOOL showsPartner;
     s32 i;
-    u16 m;
-    struct CaptureSetup *v2;
-    s32 v11;
-    struct CapturePlayerEntry *v3;
+    u16 mapKind;
+    struct CaptureSetup *setup;
+    BOOL isSpecialEntry;
+    struct CapturePlayerEntry *player;
 
-    v1 = a1;
-    v1->mUnk_1f64 = 0xcbaff;
-    v2 = &gCaptureData.mSetup;
-    v2->mUnk_08 = SCENE_ID_CAPTURE_TO_FIELD;
-    v4 = &gSaveData;
-    v6 = &gCaptureData;
-    if (v2->mUnk_02 == 0xffff) {
-        v2->mUnk_02 = v1->func_v20();
+    context = contextArg;
+    context->mUnk_1f64 = 0xcbaff;
+    setup = &gCaptureData.mSetup;
+    setup->mUnk_08 = SCENE_ID_CAPTURE_TO_FIELD;
+    saveData = &gSaveData;
+    captureData = &gCaptureData;
+    if (setup->mUnk_02 == 0xffff) {
+        setup->mUnk_02 = context->func_v20();
     }
-    gSignSceneData.SetCaptureBgIndex(v2->mUnk_02);
-    v2->mUnk_10 = v1->mUnk_22b8;
-    v6->mPlayers[0].mLevelPoints = gSaveData.GetSaveValue_inline5();
-    v3 = &v6->mPlayers[0];
-    v3->mUnk_04 = v4->func_0205d804();
-    v3->mUnk_06 = v4->func_0205d860();
-    v3->mLevel = gSaveData.GetSaveValue_inline3();
-    v3->mGaugeValue = gSaveData.GetSaveValue_inline4();
-    v3->mGaugeMax = v4->GetGaugeMax();
-    v3->mSecondGaugeValue = gSaveData.GetSaveValue_inline()->mUnk_3e;
-    v3->mSecondGaugeMax = v4->GetSecondGaugeMax();
-    v3->mUnk_0d = gSaveData.GetSaveValue_inline()->mUnk_3f;
-    v3->mUnk_18 = v4->mUnk_0c;
+    gSignSceneData.SetCaptureBgIndex(setup->mUnk_02);
+    setup->mUnk_10 = context->mUnk_22b8;
+    captureData->mPlayers[0].mLevelPoints = gSaveData.GetSaveValue_inline5();
+    player = &captureData->mPlayers[0];
+    player->mUnk_04 = saveData->func_0205d804();
+    player->mUnk_06 = saveData->func_0205d860();
+    player->mLevel = gSaveData.GetSaveValue_inline3();
+    player->mGaugeValue = gSaveData.GetSaveValue_inline4();
+    player->mGaugeMax = saveData->GetGaugeMax();
+    player->mSecondGaugeValue = gSaveData.GetSaveValue_inline()->mUnk_3e;
+    player->mSecondGaugeMax = saveData->GetSecondGaugeMax();
+    player->mUnk_0d = gSaveData.GetSaveValue_inline()->mUnk_3f;
+    player->mUnk_18 = saveData->mUnk_0c;
     for (i = 0; i < 7; i++) {
-        v3->mUnk_11[i] = gSaveData.GetSaveValue_inline()->mUnk_40[i];
+        player->mUnk_11[i] = gSaveData.GetSaveValue_inline()->mUnk_40[i];
     }
-    m = v1->mUnk_22b8;
-    v9 = FALSE;
-    v7 = FALSE;
-    if (func_ov002_020df760_inline2(m, 1) && gSaveData.GetSaveValue_inline()->mUnk_00_1) {
-        v7 = TRUE;
+    mapKind = context->mUnk_22b8;
+    usesExtraValues = FALSE;
+    showsPartner = FALSE;
+    if (func_ov002_020df760_inline2(mapKind, 1) && gSaveData.GetSaveValue_inline()->mUnk_00_1) {
+        showsPartner = TRUE;
     }
-    if (v7 && func_ov002_020df760_inline2(m, 10)) {
-        v9 = TRUE;
+    if (showsPartner && func_ov002_020df760_inline2(mapKind, 10)) {
+        usesExtraValues = TRUE;
     }
-    v2->mUnk_0c = v9;
-    if (v2->mUnk_0c) {
-        v3->mUnk_19 = gSaveData.GetSaveValue_inline()->mUnk_47;
-        v3->mUnk_1a = gSaveData.GetSaveValue_inline()->mUnk_48;
+    setup->mUnk_0c = usesExtraValues;
+    if (setup->mUnk_0c) {
+        player->mUnk_19 = gSaveData.GetSaveValue_inline()->mUnk_47;
+        player->mUnk_1a = gSaveData.GetSaveValue_inline()->mUnk_48;
     }
-    v3->mUnk_1b = 0xff;
-    v3->mUnk_1c = 0xff;
-    v3->mUnk_1d = 0;
-    v10 = &gSaveData;
-    v5 = 0;
-    switch (v1->mUnk_22b8) {
+    player->mUnk_1b = 0xff;
+    player->mUnk_1c = 0xff;
+    player->mUnk_1d = 0;
+    partySaveData = &gSaveData;
+    partyIndex = 0;
+    switch (context->mUnk_22b8) {
         case 1:
-            v5 = 1;
+            partyIndex = 1;
             break;
         case 7:
-            v5 = 2;
+            partyIndex = 2;
             break;
         case 10:
-            v5 = 3;
+            partyIndex = 3;
             break;
     }
-    for (j = 0; j < v10->GetPartyCount(v5); j++) {
-        v3->mPartyPokemonIds[j] = v10->GetPartyPokemonId(j, v5);
-        v8 = v10->GetPartyObjectId(j, v5);
-        v11 = 0;
-        if (v8 == 0x58010fff) {
-            v11 = 1;
-            v3->mUnk_1b = j;
-        } else if (((v8 >> 16) & 0xfff) == 0x803) {
-            v11 = 1;
-            v3->mUnk_1c = j;
+    for (j = 0; j < partySaveData->GetPartyCount(partyIndex); j++) {
+        player->mPartyPokemonIds[j] = partySaveData->GetPartyPokemonId(j, partyIndex);
+        objectId = partySaveData->GetPartyObjectId(j, partyIndex);
+        isSpecialEntry = FALSE;
+        if (objectId == 0x58010fff) {
+            isSpecialEntry = TRUE;
+            player->mUnk_1b = j;
+        } else if (((objectId >> 16) & 0xfff) == 0x803) {
+            isSpecialEntry = TRUE;
+            player->mUnk_1c = j;
         }
-        if (v11) {
-            v3->mUnk_1d = gSaveData.GetSaveValue_inline()->mUnk_00_12;
+        if (isSpecialEntry) {
+            player->mUnk_1d = gSaveData.GetSaveValue_inline()->mUnk_00_12;
         }
     }
-    v3->mPartyCount = v10->GetPartyCount(v5);
+    player->mPartyCount = partySaveData->GetPartyCount(partyIndex);
     mUnk_04 = 0;
 }
 
-void CFieldToCaptureState::func_v4(CFieldContext *a1) {}
+void CFieldToCaptureState::Leave(CFieldContext *context) {}
 
-void CFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
-    if (a1->mUnk_1f2c < 0) {
-        a1->mUnk_1f2c = SCENE_ID_BOSS_PRODUCE;
+void CFieldToCaptureState::Proc(CFieldContext *context, s32 frameStep) {
+    if (context->mUnk_1f2c < 0) {
+        context->mUnk_1f2c = SCENE_ID_BOSS_PRODUCE;
     }
 }
 
-void CFieldToCaptureState::func_v3() {}
+void CFieldToCaptureState::DrawState() {}
 
-void CFieldToCaptureStateP::func_v0(CFieldContext *a1) {
-    CFieldToCaptureState::func_v0(a1);
+void CFieldToCaptureStateP::func_v0(CFieldContext *context) {
+    CFieldToCaptureState::func_v0(context);
     gCaptureData.mPlayers[0].mUnk_04 = 0;
 }

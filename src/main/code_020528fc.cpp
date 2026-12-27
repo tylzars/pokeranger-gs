@@ -1887,7 +1887,7 @@ void CPokemonSkill::SaveFirstEffect(struct UnkU8x2 *out) {
     if (!effect) {
         return;
     }
-    effect->SaveState((struct Unk02010a20T *) out);
+    effect->SaveState((struct ActorSaveState *) out);
 }
 
 void CPokemonSkill::RestoreFirstEffect(UnkU8x2 *record) {
@@ -1900,7 +1900,7 @@ void CPokemonSkill::RestoreFirstEffect(UnkU8x2 *record) {
         return;
     }
     first = effect;
-    first->RestoreState((struct Unk02010a20T *) record);
+    first->RestoreState((struct ActorSaveState *) record);
     if (effect->mEnabled != 0) {
         mIsRunning = TRUE;
     }

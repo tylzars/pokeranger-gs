@@ -8,10 +8,10 @@ class CFieldState {
 public:
     virtual void func_v0(CFieldContext *a1) = 0;
     virtual void Proc(CFieldContext *a1, s32 a2) = 0;
-    virtual void func_v2(CFieldContext *a1, s32 a2) {}
-    virtual void func_v3() = 0;
-    virtual void func_v4(CFieldContext *a1) = 0;
-    virtual void func_v5(CFieldContext *a1, s32 a2) {}
+    virtual void UpdateAfterField(CFieldContext *a1, s32 a2) {}
+    virtual void DrawState() = 0;
+    virtual void Leave(CFieldContext *a1) = 0;
+    virtual void UpdateBeforeProc(CFieldContext *a1, s32 a2) {}
 };
 
 class IFieldSystemEventListener {

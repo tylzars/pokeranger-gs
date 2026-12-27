@@ -192,9 +192,9 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
     }
 }
 
-void CCommuFieldAuthoringEventState::func_v3() {}
+void CCommuFieldAuthoringEventState::DrawState() {}
 
-void CCommuFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
+void CCommuFieldAuthoringEventState::Leave(CFieldContext *param_1) {
     data_ov002_02126138.RemoveAllActors();
     param_1->mUnk_1ea4.DeleteAllData();
     (param_1->func_v11(-1))->SetFacingMode(0, 0);

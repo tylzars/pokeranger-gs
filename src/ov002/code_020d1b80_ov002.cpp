@@ -393,7 +393,7 @@ void CFieldScene::ReleaseResource() {
     gBinaryFileLoadManage->SetAsync(0, "FieldScene.cpp", 0x2c6, __FUNCTION__);
     v1 = mUnk_10;
     if (v1 != 0) {
-        v1->func_v4(mUnk_14);
+        v1->Leave(mUnk_14);
     }
     mUnk_14->func_v3();
     mUnk_14 = 0;
@@ -486,7 +486,7 @@ s32 CFieldScene::func_ov002_020d337c(CFieldContext *a1, CCommuDataManager *a2) {
     a1->mUnk_2344 = 0;
     v3 = mUnk_10;
     if (v3) {
-        v3->func_v5(a1, v1);
+        v3->UpdateBeforeProc(a1, v1);
     }
     a1->func_ov002_020d5170(v1);
     v4 = mUnk_10;
@@ -496,7 +496,7 @@ s32 CFieldScene::func_ov002_020d337c(CFieldContext *a1, CCommuDataManager *a2) {
     a1->func_v4(v1, a2);
     v5 = mUnk_10;
     if (v5) {
-        v5->func_v2(a1, v1);
+        v5->UpdateAfterField(a1, v1);
     }
     v6 = a1->mUnk_1f18;
     if (v6 != 0) {
@@ -509,7 +509,7 @@ s32 CFieldScene::func_ov002_020d337c(CFieldContext *a1, CCommuDataManager *a2) {
             v7 = mUnk_10;
             if (v8 != v7) {
                 if (v7) {
-                    v7->func_v4(a1);
+                    v7->Leave(a1);
                 }
                 mUnk_10 = v8;
                 a1->mUnk_1f14 = v6;
@@ -585,7 +585,7 @@ void CFieldScene::func_ov002_020d3660() {
     v2->func_v5();
     v3 = mUnk_10;
     if (v3) {
-        v3->func_v3();
+        v3->DrawState();
     }
     v1->SetupMatrices();
     v1->Draw();

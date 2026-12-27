@@ -58,7 +58,7 @@ void CFieldToGameOverState::func_v0(CFieldContext *a1) {
     a1->mUnk_21bc = 2;
 }
 
-void CFieldToGameOverState::func_v4(CFieldContext *a1) {}
+void CFieldToGameOverState::Leave(CFieldContext *a1) {}
 
 static inline void AddPos(struct Vec2 *r, const struct Vec2 &p, const struct Vec2 &q) {
     r->mX = p.mX + q.mX;
@@ -99,6 +99,6 @@ void CFieldToGameOverState::Proc(CFieldContext *a1, s32 a2) {
     a1->mUnk_1f1c = 0;
 }
 
-void CFieldToGameOverState::func_v3() {}
+void CFieldToGameOverState::DrawState() {}
 
 CFieldToGameOverState data_ov002_02129244;

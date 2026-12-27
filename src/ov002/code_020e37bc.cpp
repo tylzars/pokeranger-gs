@@ -53,28 +53,28 @@
 #include "main/code_0205c000.h"
 #include "ov002/code_020d6408_types.h"
 
-CFieldChapterJumpState data_ov002_02129034;
+CFieldChapterJumpState gFieldChapterJumpState;
 
-void CFieldChapterJumpState::func_v0(CFieldContext *a1) {}
+void CFieldChapterJumpState::func_v0(CFieldContext *context) {}
 
-void CFieldChapterJumpState::Proc(CFieldContext *a1, s32 a2) {
-    s32 v1;
-    ChapterStartRow *v2;
-    char sp4[32];
+void CFieldChapterJumpState::Proc(CFieldContext *context, s32 frameStep) {
+    s32 chapter;
+    ChapterStartRow *chapterStart;
+    char scriptName[32];
 
     gBinaryFileLoadManage->CancelAllLoads();
-    gBinaryFileLoadManage->SetAsync(0, "FieldChapterJumpState.cpp", 0x21, __FUNCTION__);
-    v1 = gSaveData.GetSaveValue_inline()->mUnk_32;
-    v2 = gChapterStartTable.GetEntry(v1);
+    gBinaryFileLoadManage->SetAsync(FALSE, "FieldChapterJumpState.cpp", 0x21, __FUNCTION__);
+    chapter = gSaveData.GetSaveValue_inline()->mUnk_32;
+    chapterStart = gChapterStartTable.GetEntry(chapter);
     gSaveData.ClearChapterValues();
-    a1->func_ov002_020d832c(v1);
-    gBinaryFileLoadManage->SetAsync(1, "FieldChapterJumpState.cpp", 0x2e, __FUNCTION__);
-    OS_SPrintf(sp4, "c%03d_start", v2->mStartNo);
-    a1->func_ov002_020d8568(sp4, 1, 0);
-    a1->mUnk_1f18 = 7;
-    a1->mUnk_1f1c = 0;
+    context->func_ov002_020d832c(chapter);
+    gBinaryFileLoadManage->SetAsync(TRUE, "FieldChapterJumpState.cpp", 0x2e, __FUNCTION__);
+    OS_SPrintf(scriptName, "c%03d_start", chapterStart->mStartNo);
+    context->func_ov002_020d8568(scriptName, 1, 0);
+    context->mUnk_1f18 = 7;
+    context->mUnk_1f1c = 0;
 }
 
-void CFieldChapterJumpState::func_v4(CFieldContext *a1) {}
+void CFieldChapterJumpState::Leave(CFieldContext *context) {}
 
-void CFieldChapterJumpState::func_v3() {}
+void CFieldChapterJumpState::DrawState() {}

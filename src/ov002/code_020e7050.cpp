@@ -601,7 +601,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
 
 CMultiPlayPartnerAddFieldPartyState data_ov002_021291c0;
 
-void CMultiPlayPartnerAddFieldPartyState::func_v4(CFieldContext *a1) {
+void CMultiPlayPartnerAddFieldPartyState::Leave(CFieldContext *a1) {
     data_ov002_02126138.RemoveAllActors();
     a1->mUnk_1ea4.DeleteAllData();
     if (mUnk_72 != 0) {
@@ -611,4 +611,4 @@ void CMultiPlayPartnerAddFieldPartyState::func_v4(CFieldContext *a1) {
     a1->mUnk_1f48->func_ov002_021068a8(1, 0, 1, 0);
 }
 
-void CMultiPlayPartnerAddFieldPartyState::func_v3() {}
+void CMultiPlayPartnerAddFieldPartyState::DrawState() {}

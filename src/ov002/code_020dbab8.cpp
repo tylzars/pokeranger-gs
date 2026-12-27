@@ -276,7 +276,7 @@ const struct UnkU16x2 data_ov002_0211fa60[10] = {{1, 8377}, {1, 8377}, {1, 8369}
 
 typedef s32 (*FN)(...);
 
-void CFieldTargetClearState::func_v3() {
+void CFieldTargetClearState::DrawState() {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     CActor *v3;
@@ -305,7 +305,7 @@ void CFieldTargetClearState::func_v3() {
     } while (v6 < 8);
 }
 
-void CFieldTargetClearState::func_v4(CFieldContext *a1) {
+void CFieldTargetClearState::Leave(CFieldContext *a1) {
     mUnk_2dc = 0;
     mUnk_64 = 0;
     mUnk_68 = 0;

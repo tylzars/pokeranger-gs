@@ -1829,29 +1829,29 @@ void *CFieldContext::func_v14(s32 a1) {
         case 2:
             return &data_ov002_021261ec;
         case 3:
-            return &data_ov002_02128ae0;
+            return &gFieldToCaptureState;
         case 4:
-            return &data_ov002_02128afc;
+            return &gFieldMapJumpState;
         case 5:
-            return &data_ov002_02128b18;
+            return &gFieldRidePokemonState;
         case 6:
-            return &data_ov002_02128b94;
+            return &gFieldGetoffPokemonState;
         case 7:
-            return &data_ov002_02128c10;
+            return &gFieldAuthoringEventState;
         case 8:
-            return &data_ov002_02128fc0;
+            return &gFieldToSignState;
         case 9:
-            return &data_ov002_02129018;
+            return &gFieldToTitleState;
         case 0xd:
-            return &data_ov002_0212901c;
+            return &gFieldMenuState;
         case 0xe:
-            return &data_ov002_02129020;
+            return &gFieldToFreeSkyState;
         case 0xf:
-            return &data_ov002_02129024;
+            return &gFieldToEventSkyState;
         case 0x10:
-            return &data_ov002_02129034;
+            return &gFieldChapterJumpState;
         case 0x17:
-            return &data_ov002_02129040;
+            return &gFieldRestartState;
         case 0x11:
             return &data_ov002_02129050;
         case 0x12:
@@ -2814,7 +2814,7 @@ void CFieldContext::func_ov002_020da68c() {
 
 void *CFieldContextP::func_v14(s32 a1) {
     if (a1 == 3) {
-        return &data_ov002_02128ae8;
+        return &gFieldToCaptureStateP;
     }
     return CFieldContext::func_v14(a1);
 }

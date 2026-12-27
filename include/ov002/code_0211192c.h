@@ -37,8 +37,8 @@ public:
     ~CCommuFieldAreaChangeState();
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CFieldContext *a1);
+    virtual void DrawState();
+    virtual void Leave(CFieldContext *a1);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x10];
@@ -65,9 +65,9 @@ public:
     void func_ov002_021124c8();
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v2(CFieldContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CFieldContext *a1);
+    virtual void UpdateAfterField(CFieldContext *a1, s32 a2);
+    virtual void DrawState();
+    virtual void Leave(CFieldContext *a1);
     virtual void func_v0(s32 a1, void *a2);
     virtual ~CCommuFieldTargetClearState() {}
     void func_ov002_021120e0();

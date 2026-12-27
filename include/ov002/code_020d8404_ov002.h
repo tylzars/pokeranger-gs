@@ -69,25 +69,25 @@ public:
     CFieldToCaptureState();
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CFieldContext *a1);
+    virtual void DrawState();
+    virtual void Leave(CFieldContext *a1);
 
     /* 4 */ s32 mUnk_04;
 };
 
 extern class CFieldNormalState data_ov002_02126158;
 extern class CFieldTargetClearState data_ov002_021261ec;
-extern struct Unkov002_020dfeec data_ov002_02128afc;
-extern class CFieldRidePokemonState data_ov002_02128b18;
-extern class CFieldGetoffPokemonState data_ov002_02128b94;
-extern class CFieldAuthoringEventState data_ov002_02128c10;
-extern class CFieldToSignState data_ov002_02128fc0;
-extern class CFieldToTitleState data_ov002_02129018;
-extern class CFieldMenuState data_ov002_0212901c;
-extern class CFieldToFreeSkyState data_ov002_02129020;
-extern class CFieldToEventSkyState data_ov002_02129024;
-extern class CFieldChapterJumpState data_ov002_02129034;
-extern class CFieldRestartState data_ov002_02129040;
+extern struct Unkov002_020dfeec gFieldMapJumpState;
+extern class CFieldRidePokemonState gFieldRidePokemonState;
+extern class CFieldGetoffPokemonState gFieldGetoffPokemonState;
+extern class CFieldAuthoringEventState gFieldAuthoringEventState;
+extern class CFieldToSignState gFieldToSignState;
+extern class CFieldToTitleState gFieldToTitleState;
+extern class CFieldMenuState gFieldMenuState;
+extern class CFieldToFreeSkyState gFieldToFreeSkyState;
+extern class CFieldToEventSkyState gFieldToEventSkyState;
+extern class CFieldChapterJumpState gFieldChapterJumpState;
+extern class CFieldRestartState gFieldRestartState;
 extern class CFieldChargeState data_ov002_02129050;
 extern class CFieldTeleportState data_ov002_021290c4;
 extern class CFieldPokePortState data_ov002_02129140;

@@ -8,8 +8,8 @@ public:
     ~CCommuFieldMapJumpState() {}
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CFieldContext *a1);
+    virtual void DrawState();
+    virtual void Leave(CFieldContext *a1);
     void func_ov002_02110f48();
 
     /* 10 */ s32 mUnk_10;
@@ -20,8 +20,8 @@ public:
     ~CCommuFieldClearState() {}
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CFieldContext *a1);
+    virtual void DrawState();
+    virtual void Leave(CFieldContext *a1);
 
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
@@ -32,8 +32,8 @@ public:
     ~CCommuFieldGameOverState() {}
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CFieldContext *a1);
+    virtual void DrawState();
+    virtual void Leave(CFieldContext *a1);
 
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
@@ -44,8 +44,8 @@ public:
     ~CCommuFieldToCaptureState() {}
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CFieldContext *a1);
+    virtual void DrawState();
+    virtual void Leave(CFieldContext *a1);
     void func_ov002_02111950();
 
     /* 10 */ s32 mUnk_10;

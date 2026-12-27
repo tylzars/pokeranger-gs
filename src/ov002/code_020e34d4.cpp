@@ -53,36 +53,36 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/scene_ids.h"
 
-CFieldToTitleState data_ov002_02129018;
+CFieldToTitleState gFieldToTitleState;
 
 CFieldToTitleState::CFieldToTitleState() {}
 
-void CFieldToTitleState::func_v0(CFieldContext *a1) {
-    ScreenFaders *fade = &gScreenFaders;
+void CFieldToTitleState::func_v0(CFieldContext *context) {
+    ScreenFaders *screenFaders = &gScreenFaders;
 
-    if (fade->IsFadedOut(0) != 1 && fade->IsFading(0) == 0) {
-        fade->StartFadeOut(0, 0x1e, 1);
+    if (screenFaders->IsFadedOut(0) != TRUE && screenFaders->IsFading(0) == 0) {
+        screenFaders->StartFadeOut(0, 0x1e, 1);
     }
-    if (fade->IsFadedOut(1) != 1 && fade->IsFading(1) == 0) {
-        fade->StartFadeOut(1, 0x1e, 1);
+    if (screenFaders->IsFadedOut(1) != TRUE && screenFaders->IsFading(1) == 0) {
+        screenFaders->StartFadeOut(1, 0x1e, 1);
     }
-    a1->mUnk_1f64 = 0xcbaff;
+    context->mUnk_1f64 = 0xcbaff;
 }
 
-void CFieldToTitleState::func_v4(CFieldContext *a1) {
+void CFieldToTitleState::Leave(CFieldContext *context) {
     gSaveData.StopPlayTime();
 }
 
-void CFieldToTitleState::Proc(CFieldContext *a1, s32 a2) {
+void CFieldToTitleState::Proc(CFieldContext *context, s32 frameStep) {
     if (gScreenFaders.IsFading(0) != 0) {
         return;
     }
     if (gScreenFaders.IsFading(0) != 0) {
         return;
     }
-    if (a1->mUnk_1f2c < 0) {
-        a1->mUnk_1f2c = SCENE_ID_DEMO;
+    if (context->mUnk_1f2c < 0) {
+        context->mUnk_1f2c = SCENE_ID_DEMO;
     }
 }
 
-void CFieldToTitleState::func_v3() {}
+void CFieldToTitleState::DrawState() {}

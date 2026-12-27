@@ -69,7 +69,7 @@ void CCommuFieldState::Proc(CFieldContext *param_1, s32 a2) {
     v4->SetState(PLAYER_GAUGE_STATE_SHOWING);
 }
 
-void CCommuFieldState::func_v2(CFieldContext *a1, s32 a2) {
+void CCommuFieldState::UpdateAfterField(CFieldContext *a1, s32 a2) {
     ((CCommuContext *) a1)->func_ov002_0210fc08();
 }
 
@@ -81,10 +81,10 @@ void CCommuContext::func_v38(s32 a1) {
     mUnk_239e = a1;
 }
 
-void CCommuFieldState::func_v4(CFieldContext *param_1) {
+void CCommuFieldState::Leave(CFieldContext *param_1) {
     CFieldPlayer *v1;
 
-    this->CFieldNormalStateBase::func_v4(param_1);
+    this->CFieldNormalStateBase::Leave(param_1);
     v1 = param_1->func_v11(-1);
     v1->func_v35();
 }

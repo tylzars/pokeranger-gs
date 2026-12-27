@@ -24,7 +24,7 @@ void CFieldNormalStateBase::func_v0(CFieldContext *a1) {
     v1->mUnk_b0.mUnk_5c = 0;
 }
 
-void CFieldNormalStateBase::func_v5(CFieldContext *a1, s32 a2) {
+void CFieldNormalStateBase::UpdateBeforeProc(CFieldContext *a1, s32 a2) {
     CFieldPlayerControl *v1;
 
     v1 = mPlayerControl;
@@ -75,7 +75,7 @@ void CFieldNormalStateBase::Proc(CFieldContext *a1, s32 a2) {
     v8->SetState(PLAYER_GAUGE_STATE_SHOWING);
 }
 
-void CFieldNormalStateBase::func_v4(CFieldContext *a1) {
+void CFieldNormalStateBase::Leave(CFieldContext *a1) {
     if (a1->mUnk_1f18 != 0x11) {
         a1->mUnk_2184->func_ov002_020d4140_inline2();
     }
@@ -99,7 +99,7 @@ void CFieldNormalState::Proc(CFieldContext *a1, s32 a2) {
     CFieldNormalStateBase::Proc(a1, a2);
 }
 
-void CFieldNormalState::func_v4(CFieldContext *a1) {
+void CFieldNormalState::Leave(CFieldContext *a1) {
     s32 v1 __attribute__((aligned(4)));
     CFieldPokemon *v2;
 
@@ -107,7 +107,7 @@ void CFieldNormalState::func_v4(CFieldContext *a1) {
     if (v1 == 0 && a1->mUnk_1f18 != 0x16) {
         mOwnPlayerControl.func_ov002_021048f4();
     }
-    CFieldNormalStateBase::func_v4(a1);
+    CFieldNormalStateBase::Leave(a1);
     gEnvEffectManage.mEmitsParticles = FALSE;
     v2 = a1->mUnk_12c;
     if (!v2) {
@@ -118,7 +118,7 @@ void CFieldNormalState::func_v4(CFieldContext *a1) {
     }
 }
 
-void CFieldNormalState::func_v2(CFieldContext *a1, s32 a2) {
+void CFieldNormalState::UpdateAfterField(CFieldContext *a1, s32 a2) {
     s32 v8;
     s32 v10;
 
@@ -178,6 +178,6 @@ void CFieldNormalState::func_v2(CFieldContext *a1, s32 a2) {
     a1->mUnk_2344 = 0;
 }
 
-void CFieldNormalStateBase::func_v3() {}
+void CFieldNormalStateBase::DrawState() {}
 
 CFieldNormalState data_ov002_02126158;

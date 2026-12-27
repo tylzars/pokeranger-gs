@@ -4,7 +4,7 @@
 #include "main/code_02052d68.h"
 #include "types.h"
 
-struct Unk02010a20T;
+struct ActorSaveState;
 struct PokemonSkillEffectData;
 struct Unk02056f20B;
 // CActorEffectPokemonSkill.mFlags
@@ -25,8 +25,8 @@ public:
 
     void SetEffectData(struct PokemonSkillEffectData *a1);
     virtual void func_v2(s32 a1);
-    virtual void SaveState(struct Unk02010a20T *a1);
-    virtual void RestoreState(struct Unk02010a20T *a1);
+    virtual void SaveState(struct ActorSaveState *a1);
+    virtual void RestoreState(struct ActorSaveState *a1);
     virtual void RefreshHitCircle() {
         UpdateStateScale();
         UpdateHitCircle();

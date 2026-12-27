@@ -128,7 +128,7 @@ void CCommuWaitingRoom::ReleaseResource() {
     gBinaryFileLoadManage->SetAsync(0, "CommuWaitingRoom.cpp", 0xa5, __FUNCTION__);
     v1 = mUnk_10;
     if (v1) {
-        v1->func_v4(mUnk_14);
+        v1->Leave(mUnk_14);
     }
     v2 = mUnk_14;
     if (v2) {

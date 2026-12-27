@@ -151,13 +151,13 @@ void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {
     }
 }
 
-void CCommuFieldGameOverState::func_v4(CFieldContext *a1) {
+void CCommuFieldGameOverState::Leave(CFieldContext *a1) {
     a1->mUnk_1f68 = 0xffff;
     a1->mUnk_1f6a = 0;
     a1->mUnk_1f6c = 0;
     a1->mUnk_1f6e = 0;
 }
 
-void CCommuFieldGameOverState::func_v3() {}
+void CCommuFieldGameOverState::DrawState() {}
 
 CCommuFieldGameOverState data_ov002_0212c89c;

@@ -11,14 +11,14 @@ public:
     ~CFieldToSignState() {}
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CFieldContext *a1);
+    virtual void DrawState();
+    virtual void Leave(CFieldContext *a1);
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct ActorData *mUnk_0c;
-    /* 10 */ CFieldActor *mUnk_10;
-    /* 14 */ struct UnkStruct_020f6224 mUnk_14;
+    /* 04 */ s32 mState;
+    /* 08 */ s32 mTimer;
+    /* 0c */ struct ActorData *mActorData;
+    /* 10 */ CFieldActor *mActor;
+    /* 14 */ struct UnkStruct_020f6224 mActorDataLoader;
 };
 
 class CFieldToTitleState : public CFieldState {
@@ -26,8 +26,8 @@ public:
     CFieldToTitleState();
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CFieldContext *a1);
+    virtual void DrawState();
+    virtual void Leave(CFieldContext *a1);
 };
 
 class CFieldMenuState : public CFieldState {
@@ -35,8 +35,8 @@ public:
     CFieldMenuState();
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CFieldContext *a1);
+    virtual void DrawState();
+    virtual void Leave(CFieldContext *a1);
 };
 
 class CFieldToFreeSkyState : public CFieldState {
@@ -44,8 +44,8 @@ public:
     CFieldToFreeSkyState();
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CFieldContext *a1);
+    virtual void DrawState();
+    virtual void Leave(CFieldContext *a1);
 };
 
 class CFieldToEventSkyState : public CFieldState {
@@ -53,8 +53,8 @@ public:
     CFieldToEventSkyState();
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CFieldContext *a1);
+    virtual void DrawState();
+    virtual void Leave(CFieldContext *a1);
 };
 
 class CFieldRestartState : public CFieldState {
@@ -62,8 +62,8 @@ public:
     CFieldRestartState();
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CFieldContext *a1);
+    virtual void DrawState();
+    virtual void Leave(CFieldContext *a1);
 };
 
 class CFieldChapterJumpState : public CFieldState {
@@ -71,8 +71,8 @@ public:
     ~CFieldChapterJumpState() {}
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CFieldContext *a1);
+    virtual void DrawState();
+    virtual void Leave(CFieldContext *a1);
 
     /* 4 */ u8 pad_04[0x8];
 };

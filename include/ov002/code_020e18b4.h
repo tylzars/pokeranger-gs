@@ -19,38 +19,39 @@ struct UnkStruct_020d3894;
 class CFieldAuthoringEventState : public CFieldState {
 public:
     ~CFieldAuthoringEventState() {}
-    virtual void func_v0(CFieldContext *a1);
-    virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CFieldContext *a1);
-    s32 func_ov002_020e2eb4();
-    void func_ov002_020e2fb0();
-    void func_ov002_020e2fbc(char *a1);
-    void func_ov002_020e2ec8(s32 a1, s32 a2, s32 a3);
-    void func_ov002_020e2ef0(s32 a1, s32 a2, s8 *a3);
-    void func_ov002_020e2f54(u32 a1, s32 a2);
+    virtual void func_v0(CFieldContext *context);
+    virtual void Proc(CFieldContext *context, s32 frameStep);
+    virtual void DrawState();
+    virtual void Leave(CFieldContext *context);
+    BOOL IsLoadPending();
+    void RequestToCapture();
+    void RequestScriptFunction(char *functionName);
+    void RequestEventActor(s32 slot, s32 fileId, s32 kindMask);
+    void RequestPartyNpc(s32 objectId, s32 partyNpcId, s8 *name);
+    void RequestPartyPokemon(u32 objectId, s32 pokemonId);
 
-    /* 004 */ struct UnkStruct_020f6224 mUnk_04;
-    /* 048 */ s32 mUnk_48[16];
-    /* 088 */ s32 mUnk_88[16];
+    /* 004 */ struct UnkStruct_020f6224 mActorDataLoader;
+    /* 048 */ s32 mEventActorFileIds[16];
+    /* 088 */ s32 mEventActorKindMasks[16];
     /* 0c8 */ u8 pad_c8[0x4];
-    /* 0cc */ s32 mUnk_cc;
-    /* 0d0 */ s32 mUnk_d0[2];
-    /* 0d8 */ s8 mUnk_d8[2][0x20];
-    /* 118 */ s32 mUnk_118[2];
-    /* 120 */ s32 mUnk_120[10];
-    /* 148 */ s32 mUnk_148[10];
-    /* 170 */ s32 mUnk_170;
-    /* 174 */ s32 mUnk_174;
-    /* 178 */ s32 mUnk_178;
-    /* 17c */ class ScriptRunner mUnk_17c;
-    /* 1a0 */ u8 mUnk_1a0[0x200];
+    /* 0cc */ s32 mState;
+    /* 0d0 */ s32 mPartyNpcIds[2];
+    /* 0d8 */ s8 mPartyNpcNames[2][0x20];
+    /* 118 */ s32 mPartyNpcObjectIds[2];
+    /* 120 */ s32 mPartyPokemonIds[10];
+    /* 148 */ s32 mPartyObjectIds[10];
+// Request being loaded: bits 12-15 are 1 party npc, 2 party pokemon, 0 event actor; bits 0-3 its index.
+    /* 170 */ s32 mLoadingRequest;
+    /* 174 */ BOOL mUsesFade;
+    /* 178 */ BOOL mUnk_178;
+    /* 17c */ class ScriptRunner mScriptRunner;
+    /* 1a0 */ u8 mScriptStack[0x200];
     union {
-        /* 3a0 */ s32 mUnk_3a0;
+        /* 3a0 */ s32 mHiddenFlags;
         struct {
-            u32 mUnk_3a0_0 : 1;
-            u32 mUnk_3a0_1 : 1;
-            u32 mUnk_3a0_2 : 1;
+            u32 mIsPartyHidden : 1;
+            u32 mIsPartnerHidden : 1;
+            u32 mIsPartyNpcHidden : 1;
         };
     };
 };

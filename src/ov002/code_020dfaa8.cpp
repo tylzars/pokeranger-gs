@@ -93,103 +93,103 @@ extern u8 data_ov002_02120fa8[];
 
 typedef s32 (*FN)(...);
 
-void CFieldMapJumpState::func_v0(CFieldContext *a1) {
-    mUnk_04 = 0;
-    a1->mUnk_1f64 = 0xcbbff;
-    mUnk_08 = a1->mUnk_1f1c;
+void CFieldMapJumpState::func_v0(CFieldContext *context) {
+    mState = 0;
+    context->mUnk_1f64 = 0xcbbff;
+    mTimer = context->mUnk_1f1c;
 }
 
-void CFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
-    ScreenFaders *f = &gScreenFaders;
+void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
+    ScreenFaders *screenFaders = &gScreenFaders;
 
-    switch (mUnk_04) {
+    switch (mState) {
         case 0:
-            if (mUnk_08-- > 0) {
+            if (mTimer-- > 0) {
                 return;
             }
-            mUnk_04 = 1;
+            mState = 1;
         case 1: {
-            mUnk_0c = a1->mUnk_1f48->mUnk_18;
-            a1->mUnk_1f48->mUnk_18 = 0;
-            if (f->IsFadedOut(0) != 1) {
-                f->StartFadeOut(0, 15, 1);
+            mSavedUpperUsesFade = context->mUnk_1f48->mUnk_18;
+            context->mUnk_1f48->mUnk_18 = FALSE;
+            if (screenFaders->IsFadedOut(0) != TRUE) {
+                screenFaders->StartFadeOut(0, 15, 1);
             }
-            if (f->IsFadedOut(1) != 1) {
-                f->StartFadeOut(1, 15, 1);
+            if (screenFaders->IsFadedOut(1) != TRUE) {
+                screenFaders->StartFadeOut(1, 15, 1);
             }
 
-            s32 k = (gFieldMapDataManage.GetRow(a1->mUnk_1f30))->mUnk_26;
+            s32 seqArcIndex = (gFieldMapDataManage.GetRow(context->mUnk_1f30))->mUnk_26;
 
-            if (k >= 0) {
-                gSoundManager.StopSeqArc(k, 15);
+            if (seqArcIndex >= 0) {
+                gSoundManager.StopSeqArc(seqArcIndex, 15);
             }
-            mUnk_04 = 2;
+            mState = 2;
             break;
         }
         case 2:
-            if (f->IsFading(0) == 0 && f->IsFading(1) == 0) {
-                mUnk_04 = 3;
+            if (screenFaders->IsFading(0) == 0 && screenFaders->IsFading(1) == 0) {
+                mState = 3;
             }
             break;
         case 3: {
             gBinaryFileLoadManage->CancelAllLoads();
-            gBinaryFileLoadManage->SetAsync(0, "FieldMapJumpState.cpp", 0x6a, __FUNCTION__);
-            if (mUnk_0c != 0) {
-                a1->mUnk_1f48->mUnk_18 = 1;
+            gBinaryFileLoadManage->SetAsync(FALSE, "FieldMapJumpState.cpp", 0x6a, __FUNCTION__);
+            if (mSavedUpperUsesFade != FALSE) {
+                context->mUnk_1f48->mUnk_18 = TRUE;
             }
 
-            struct Unk0203f478 *p = gFieldMapDataManage.GetRow(a1->mUnk_1f30);
-            struct Unk0203f478 *q = gFieldMapDataManage.GetRow(a1->mUnk_1f68);
+            struct Unk0203f478 *fromMap = gFieldMapDataManage.GetRow(context->mUnk_1f30);
+            struct Unk0203f478 *toMap = gFieldMapDataManage.GetRow(context->mUnk_1f68);
 
-            if (a1->mUnk_1f6a >= 0) {
-                a1->func_v7(a1->mUnk_1f68, a1->mUnk_1f6a, 0);
+            if (context->mUnk_1f6a >= 0) {
+                context->func_v7(context->mUnk_1f68, context->mUnk_1f6a, NULL);
             } else {
-                a1->func_v8(a1->mUnk_1f68, a1->mUnk_1f6c, a1->mUnk_1f6e, a1->mUnk_1f70, 0);
+                context->func_v8(context->mUnk_1f68, context->mUnk_1f6c, context->mUnk_1f6e, context->mUnk_1f70, 0);
             }
-            if (p->func_ov002_020dfacc_inline() != q->func_ov002_020dfacc_inline()) {
-                gSaveData.GetSaveValue_inline()->mUnk_00_8 = 0;
-                if (gSaveData.GetSaveValue_inline()->mUnk_00_9 == 0) {
+            if (fromMap->func_ov002_020dfacc_inline() != toMap->func_ov002_020dfacc_inline()) {
+                gSaveData.GetSaveValue_inline()->mUnk_00_8 = FALSE;
+                if (gSaveData.GetSaveValue_inline()->mUnk_00_9 == FALSE) {
                     data_ov002_0212981c.func_ov002_020eb058(0, 1);
                 }
             }
-            gBinaryFileLoadManage->SetAsync(1, "FieldMapJumpState.cpp", 0x8d, __FUNCTION__);
+            gBinaryFileLoadManage->SetAsync(TRUE, "FieldMapJumpState.cpp", 0x8d, __FUNCTION__);
 
-            char s[0x20];
+            char scriptName[0x20];
 
-            gSaveData.GetNextScriptFunction(s);
-            if (s[0] != 0) {
-                a1->func_ov002_020d8568(s, gSaveData.GetSaveValue_inline()->mUnk_00_2, 0);
-                a1->func_ov002_020dfacc_inline(7, 0);
-                mUnk_04 = 6;
+            gSaveData.GetNextScriptFunction(scriptName);
+            if (scriptName[0] != 0) {
+                context->func_ov002_020d8568(scriptName, gSaveData.GetSaveValue_inline()->mUnk_00_2, 0);
+                context->func_ov002_020dfacc_inline(7, 0);
+                mState = 6;
                 gSaveData.ClearNextScriptFunction();
             } else {
-                a1->mUnk_1f48->mUnk_18 = 1;
-                f->StartFadeIn(0, 16, 1);
-                f->StartFadeIn(1, 16, 1);
-                a1->func_ov002_020dfacc_inline(1, 0);
+                context->mUnk_1f48->mUnk_18 = TRUE;
+                screenFaders->StartFadeIn(0, 16, 1);
+                screenFaders->StartFadeIn(1, 16, 1);
+                context->func_ov002_020dfacc_inline(1, 0);
             }
             break;
         }
         case 4:
-            if (f->IsFading(0) == 0) {
-                mUnk_04 = 5;
+            if (screenFaders->IsFading(0) == 0) {
+                mState = 5;
             }
             break;
         case 5:
-            a1->func_ov002_020dfacc_inline(1, 0);
+            context->func_ov002_020dfacc_inline(1, 0);
             break;
         case 6:
             break;
     }
 }
 
-void CFieldMapJumpState::func_v4(CFieldContext *a1) {
-    a1->mUnk_1f68 = 0xffff;
-    a1->mUnk_1f6a = 0;
-    a1->mUnk_1f6c = 0;
-    a1->mUnk_1f6e = 0;
+void CFieldMapJumpState::Leave(CFieldContext *context) {
+    context->mUnk_1f68 = 0xffff;
+    context->mUnk_1f6a = 0;
+    context->mUnk_1f6c = 0;
+    context->mUnk_1f6e = 0;
 }
 
-void CFieldMapJumpState::func_v3() {}
+void CFieldMapJumpState::DrawState() {}
 
-Unkov002_020dfeec data_ov002_02128afc;
+Unkov002_020dfeec gFieldMapJumpState;

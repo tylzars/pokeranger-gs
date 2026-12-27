@@ -13,7 +13,7 @@
 class CCaptureActorDataManage;
 class CPokemonSkill;
 struct Unk01ff8050B;
-struct Unk02010a20T;
+struct ActorSaveState;
 struct Vec2;
 class CActorEffectPokemonSkill;
 struct Unk02056f20;
@@ -85,8 +85,8 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
-    virtual void SaveState(struct Unk02010a20T *a1);
-    virtual void RestoreState(struct Unk02010a20T *a1);
+    virtual void SaveState(struct ActorSaveState *a1);
+    virtual void RestoreState(struct ActorSaveState *a1);
     virtual void func_v36(s32 a1);
     virtual s32 func_v38();
     virtual void func_v48(s32 a1);

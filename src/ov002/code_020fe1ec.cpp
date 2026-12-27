@@ -204,7 +204,7 @@ s32 CFieldWildPokemon::func_ov002_020fe7b8() {
     return mAnimPlayer.mCommandPos == 0;
 }
 
-void CFieldWildPokemon::SaveState(struct Unk02010a20T *a1) {
+void CFieldWildPokemon::SaveState(struct ActorSaveState *a1) {
     struct Unkov002_020faaec *p1 = (struct Unkov002_020faaec *) a1;
     CPokemonSkill *v7 __attribute__((aligned(4)));
     s32 v6;
@@ -260,7 +260,7 @@ void CFieldWildPokemon::SaveState(struct Unk02010a20T *a1) {
     mUnk_c08.SaveFirstEffect(p1->mUnk_b0);
 }
 
-void CFieldWildPokemon::RestoreState(struct Unk02010a20T *a1) {
+void CFieldWildPokemon::RestoreState(struct ActorSaveState *a1) {
     struct Unkov002_020faaec *p1 = (struct Unkov002_020faaec *) a1;
     CPokemonSkill *v8 __attribute__((aligned(4)));
     s32 v7;

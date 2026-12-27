@@ -154,7 +154,7 @@ void CCommuField::ReleaseResource() {
     gBinaryFileLoadManage->SetAsync(0, "CommuField.cpp", 0xb1, __FUNCTION__);
     v1 = mUnk_10;
     if (v1 != 0) {
-        v1->func_v4(mUnk_14);
+        v1->Leave(mUnk_14);
     }
     v2 = mUnk_14;
     v2->func_v3();

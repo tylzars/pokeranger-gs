@@ -12,7 +12,7 @@
 class CTextureBase;
 
 struct Unk01ff8050B;
-struct Unk02010a20T;
+struct ActorSaveState;
 struct Unk02056c88Y {
     /* 0 */ s32 mUnk_00[3];
 };
@@ -150,8 +150,8 @@ public:
     virtual void ClearSolidColor();
     virtual void SetColor(s32 a1);
     virtual s32 GetColor();
-    virtual void SaveState(struct Unk02010a20T *a1);
-    virtual void RestoreState(struct Unk02010a20T *a1);
+    virtual void SaveState(struct ActorSaveState *a1);
+    virtual void RestoreState(struct ActorSaveState *a1);
     virtual s32 GetSortKey();
     void SetData(struct ActorData *a1, class CTextureVramBlock *a2);
     void RestartAnim();

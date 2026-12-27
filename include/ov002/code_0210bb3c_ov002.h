@@ -28,8 +28,8 @@ public:
     CCommuFieldState();
     ~CCommuFieldState() {}
     virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v2(CFieldContext *a1, s32 a2);
-    virtual void func_v4(CFieldContext *a1);
+    virtual void UpdateAfterField(CFieldContext *a1, s32 a2);
+    virtual void Leave(CFieldContext *a1);
 
     /* 08 */ CCommuPlayerControl mUnk_08;
     /* 88 */ u8 mUnk_88;

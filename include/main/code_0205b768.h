@@ -37,8 +37,8 @@ struct Unk020bd32cP {
 
 // Room for the largest actor save record, that of a wild Pokemon.
 struct Unk020bd32cE {
-    Unk02010a20T mUnk_00;
-    u8 pad_fc[0x214 - sizeof(Unk02010a20T)];
+    ActorSaveState mUnk_00;
+    u8 pad_fc[0x214 - sizeof(ActorSaveState)];
 };
 
 struct Unk020bd320A {

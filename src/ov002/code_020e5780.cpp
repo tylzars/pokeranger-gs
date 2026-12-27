@@ -518,9 +518,9 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
     }
 }
 
-void CFieldPokePortState::func_v3() {}
+void CFieldPokePortState::DrawState() {}
 
-void CFieldPokePortState::func_v4(CFieldContext *a1) {
+void CFieldPokePortState::Leave(CFieldContext *a1) {
     s32 v1;
     struct Unkov002_020e58f0 *v2;
     struct Unkov002_020e58f0 *v3;

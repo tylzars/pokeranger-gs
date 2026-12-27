@@ -49,7 +49,7 @@ public:
     }
     virtual void ClearSolidColor();
     virtual void SetColor(s32 a1);
-    virtual void RestoreState(struct Unk02010a20T *a1);
+    virtual void RestoreState(struct ActorSaveState *a1);
     virtual s32 func_v22(struct Vec2 a1);
     virtual void func_v23() {}
     virtual s32 func_v24();

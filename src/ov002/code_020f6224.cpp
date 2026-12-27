@@ -646,7 +646,7 @@ void CFieldActor::func_ov002_020f7a40(s32 a1, s32 a2) {
     gEnvEffectManage.SpawnEffect(&sp4);
 }
 
-void CFieldActor::RestoreState(struct Unk02010a20T *param_1) {
+void CFieldActor::RestoreState(struct ActorSaveState *param_1) {
 
     CActor::RestoreState(param_1);
     if (!mUnk_5e0.mEnabled) {

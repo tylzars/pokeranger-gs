@@ -61,7 +61,7 @@ void CCommuFieldAreaChangeState::func_v0(CFieldContext *a1) {
     a1->mUnk_1f64 = 0xcbaff;
 }
 
-void CCommuFieldAreaChangeState::func_v4(CFieldContext *a1) {}
+void CCommuFieldAreaChangeState::Leave(CFieldContext *a1) {}
 
 void CCommuFieldAreaChangeState::Proc(CFieldContext *a1, s32 a2) {
     CCommuDataManager *v1 = gCommuDataManager;
@@ -94,4 +94,4 @@ void CCommuFieldAreaChangeState::Proc(CFieldContext *a1, s32 a2) {
     }
 }
 
-void CCommuFieldAreaChangeState::func_v3() {}
+void CCommuFieldAreaChangeState::DrawState() {}

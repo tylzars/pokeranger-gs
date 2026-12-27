@@ -262,7 +262,7 @@ void CCommuWaitingRoomState::func_ov002_02116240(s32 a1) {
     mUnk_98 = 5;
 }
 
-void CCommuWaitingRoomState::func_v2(CFieldContext *a1, s32 a2) {}
+void CCommuWaitingRoomState::UpdateAfterField(CFieldContext *a1, s32 a2) {}
 
 s32 CCommuWaitingRoomState::func_ov002_02116294(Vec2 a1, s32 a2, s32 a3) {
     CCommuDataManager *v2;

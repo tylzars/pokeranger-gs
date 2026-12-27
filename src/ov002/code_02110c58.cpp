@@ -115,7 +115,7 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
     }
 }
 
-void CCommuFieldMapJumpState::func_v4(CFieldContext *a1) {
+void CCommuFieldMapJumpState::Leave(CFieldContext *a1) {
     a1->mUnk_1f68 = 0xffff;
     a1->mUnk_1f6a = 0;
     a1->mUnk_1f6c = 0;
@@ -129,6 +129,6 @@ void CCommuFieldMapJumpState::func_ov002_02110f48() {
     mUnk_10 = 4;
 }
 
-void CCommuFieldMapJumpState::func_v3() {}
+void CCommuFieldMapJumpState::DrawState() {}
 
 CCommuFieldMapJumpState data_ov002_0212c858;

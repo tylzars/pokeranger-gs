@@ -11,7 +11,7 @@ class CCommuWaitingRoomState : public CCommuFieldState {
 public:
     CCommuWaitingRoomState();
     virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v2(CFieldContext *a1, s32 a2);
+    virtual void UpdateAfterField(CFieldContext *a1, s32 a2);
     s32 func_ov002_021160d8(CFieldContext *a1, CCommuDataManager *a2);
     s32 func_ov002_02116170(CCommuDataManager *a1);
     void func_ov002_02116240(s32 a1);

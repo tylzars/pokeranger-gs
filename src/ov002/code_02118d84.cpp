@@ -950,11 +950,11 @@ s32 func_ov002_02119bb0(struct Unkov002_02119bb0Z *a0) {
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_00;
     v3 = a0->mUnk_08;
-    v4 = &data_ov002_02128c10;
+    v4 = &gFieldAuthoringEventState;
     if (v1 == -1) {
-        v4->func_ov002_020e2ef0(v2, 0x7fff, v3);
+        v4->RequestPartyNpc(v2, 0x7fff, v3);
     } else {
-        v4->func_ov002_020e2ef0(v2, v1, v3);
+        v4->RequestPartyNpc(v2, v1, v3);
     }
     return 0;
 }
@@ -1532,7 +1532,7 @@ s32 func_ov002_0211a6bc(void) {
     if (v1) {
         gSaveData.SetSceneArg(0, -1);
         gSaveData.SetSceneArg(1, -1);
-        data_ov002_02128c10.func_ov002_020e2fb0();
+        gFieldAuthoringEventState.RequestToCapture();
         v1->mUnk_1f24 = v1->mUnk_1f24 & ~3;
         v1->mUnk_22fc.mUnk_30 = -1;
     }
@@ -1549,7 +1549,7 @@ s32 func_ov002_0211a728(s32 *a0) {
     if (v2) {
         v3->SetSceneArg(0, -1);
         v3->SetSceneArg(1, (s16) *a0);
-        data_ov002_02128c10.func_ov002_020e2fb0();
+        gFieldAuthoringEventState.RequestToCapture();
         v2->mUnk_1f24 = v2->mUnk_1f24 & ~3;
         v2->mUnk_22fc.mUnk_30 = *a0;
     }
@@ -2023,7 +2023,7 @@ s32 func_ov002_0211b534(char **a0) {
 }
 
 s32 func_ov002_0211b574(char **a0) {
-    data_ov002_02128c10.func_ov002_020e2fbc(*a0);
+    gFieldAuthoringEventState.RequestScriptFunction(*a0);
     return 0;
 }
 
@@ -2136,7 +2136,7 @@ s32 func_ov002_0211b850(void) {
 
     v1 = data_ov002_021260e0;
     v1->mUnk_1f64 = v1->mUnk_1f64 & ~0x30;
-    data_ov002_02128c10.mUnk_3a0 = (data_ov002_02128c10.mUnk_3a0 & ~1) | 1;
+    gFieldAuthoringEventState.mHiddenFlags = (gFieldAuthoringEventState.mHiddenFlags & ~1) | 1;
     return 0;
 }
 
@@ -2157,7 +2157,7 @@ s32 func_ov002_0211b88c(void) {
         v3->SetPosition(v4->GetPosition());
     }
     gSaveData.GetSaveValue_inline()->mUnk_00_9 = 0;
-    data_ov002_02128c10.mUnk_3a0 = data_ov002_02128c10.mUnk_3a0 & ~1;
+    gFieldAuthoringEventState.mHiddenFlags = gFieldAuthoringEventState.mHiddenFlags & ~1;
     return 0;
 }
 
@@ -2174,25 +2174,25 @@ s32 func_ov002_0211b954(s32 *a0) {
     v3 = v1->mBlock;
     v4 = v1->mWordOffset;
     v5 = v2;
-    v7 = &data_ov002_02128c10;
-    if (v3->mUnk_00F[v4].mUnk_00_8 != 0 || v3->mUnk_00F[v4].mUnk_00_9 != 0 || v7->mUnk_3a0_0 != 0) {
+    v7 = &gFieldAuthoringEventState;
+    if (v3->mUnk_00F[v4].mUnk_00_8 != 0 || v3->mUnk_00F[v4].mUnk_00_9 != 0 || v7->mIsPartyHidden != 0) {
         v5 &= ~1;
     }
-    if (v3->mUnk_00F[v4].mUnk_00_15 != 0 || v7->mUnk_3a0_1 != 0) {
+    if (v3->mUnk_00F[v4].mUnk_00_15 != 0 || v7->mIsPartnerHidden != 0) {
         v5 &= ~4;
     }
-    if (v3->mUnk_00F[v4].mUnk_00_16 != 0 || v7->mUnk_3a0_2 != 0) {
+    if (v3->mUnk_00F[v4].mUnk_00_16 != 0 || v7->mIsPartyNpcHidden != 0) {
         v5 &= ~2;
     }
     data_ov002_0212981c.func_ov002_020eb058(1, v5);
     if ((v2 & 1) != 0) {
-        v7->mUnk_3a0 = (v7->mUnk_3a0 & ~1) | 1;
+        v7->mHiddenFlags = (v7->mHiddenFlags & ~1) | 1;
     }
     if ((v2 & 4) != 0) {
-        v7->mUnk_3a0 = v7->mUnk_3a0 | 2;
+        v7->mHiddenFlags = v7->mHiddenFlags | 2;
     }
     if ((v2 & 2) != 0) {
-        v7->mUnk_3a0 = v7->mUnk_3a0 | 4;
+        v7->mHiddenFlags = v7->mHiddenFlags | 4;
     }
     return 0;
 }
@@ -2204,21 +2204,21 @@ s32 func_ov002_0211ba40(void) {
     s32 v5;
 
     v1 = &gSaveData;
-    v2 = &data_ov002_02128c10;
+    v2 = &gFieldAuthoringEventState;
     Unkov026_020df464 *v3 = v1->mBlock;
     v4 = v1->mWordOffset;
     v5 = 7;
-    if (v3->mUnk_00F[v4].mUnk_00_8 != 0 || v3->mUnk_00F[v4].mUnk_00_9 != 0 || v2->mUnk_3a0_0 != 0) {
+    if (v3->mUnk_00F[v4].mUnk_00_8 != 0 || v3->mUnk_00F[v4].mUnk_00_9 != 0 || v2->mIsPartyHidden != 0) {
         v5 &= ~1;
     }
-    if (v3->mUnk_00F[v4].mUnk_00_15 != 0 || v2->mUnk_3a0_1 != 0) {
+    if (v3->mUnk_00F[v4].mUnk_00_15 != 0 || v2->mIsPartnerHidden != 0) {
         v5 &= ~4;
     }
-    if (v3->mUnk_00F[v4].mUnk_00_16 != 0 || v2->mUnk_3a0_2 != 0) {
+    if (v3->mUnk_00F[v4].mUnk_00_16 != 0 || v2->mIsPartyNpcHidden != 0) {
         v5 &= ~2;
     }
     data_ov002_0212981c.func_ov002_020eb058(1, v5);
-    v2->mUnk_3a0 = (v2->mUnk_3a0 & ~1) | 7;
+    v2->mHiddenFlags = (v2->mHiddenFlags & ~1) | 7;
     return 0;
 }
 
@@ -2237,27 +2237,27 @@ s32 func_ov002_0211bb14(s32 *a0) {
     Unkov026_020df464 *v3 = v1->mBlock;
     v4 = v1->mWordOffset;
     v5 = v2;
-    v7 = &data_ov002_02128c10;
-    if (v3->mUnk_00F[v4].mUnk_00_8 != 0 || (v3->mUnk_00F[v4].mUnk_00_9 == 0 && v7->mUnk_3a0_0 == 0)) {
+    v7 = &gFieldAuthoringEventState;
+    if (v3->mUnk_00F[v4].mUnk_00_8 != 0 || (v3->mUnk_00F[v4].mUnk_00_9 == 0 && v7->mIsPartyHidden == 0)) {
         v5 &= ~1;
     }
-    if (v3->mUnk_00F[v4].mUnk_00_15 == 0 && v7->mUnk_3a0_1 == 0) {
+    if (v3->mUnk_00F[v4].mUnk_00_15 == 0 && v7->mIsPartnerHidden == 0) {
         v5 &= ~4;
     }
-    if (v3->mUnk_00F[v4].mUnk_00_16 == 0 && v7->mUnk_3a0_2 == 0) {
+    if (v3->mUnk_00F[v4].mUnk_00_16 == 0 && v7->mIsPartyNpcHidden == 0) {
         v5 &= ~2;
     }
     data_ov002_0212981c.func_ov002_020eb058(0, v5);
     if ((v2 & 1) != 0) {
-        v7->mUnk_3a0 &= ~1;
+        v7->mHiddenFlags &= ~1;
         gSaveData.GetSaveValue_inline()->mUnk_00_9 = 0;
     }
     if ((v2 & 4) != 0) {
-        v7->mUnk_3a0 &= ~2;
+        v7->mHiddenFlags &= ~2;
         gSaveData.GetSaveValue_inline()->mUnk_00_15 = 0;
     }
     if ((v2 & 2) != 0) {
-        v7->mUnk_3a0 &= ~4;
+        v7->mHiddenFlags &= ~4;
         gSaveData.GetSaveValue_inline()->mUnk_00_16 = 0;
     }
     return 0;
@@ -2901,7 +2901,7 @@ void func_ov002_0211cb58(void) {
 }
 
 s32 func_ov002_0211cb6c(struct Unkov002_02119644 *a0) {
-    data_ov002_02128c10.func_ov002_020e2f54(a0->mUnk_00, a0->mUnk_04);
+    gFieldAuthoringEventState.RequestPartyPokemon(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 

@@ -53,24 +53,24 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/scene_ids.h"
 
-CFieldMenuState data_ov002_0212901c;
+CFieldMenuState gFieldMenuState;
 
 CFieldMenuState::CFieldMenuState() {}
 
-void CFieldMenuState::func_v0(CFieldContext *param_1) {
-    param_1->mUnk_1f48->mUnk_18 = 0;
+void CFieldMenuState::func_v0(CFieldContext *context) {
+    context->mUnk_1f48->mUnk_18 = FALSE;
     gScreenFaders.StartFadeOut(0, 0x1e, 1);
-    if (gScreenFaders.IsFadedOut(1) != 1) {
+    if (gScreenFaders.IsFadedOut(1) != TRUE) {
         gScreenFaders.StartFadeOut(1, 0x1e, 1);
     }
-    param_1->mUnk_1f64 = 0x82aaa;
+    context->mUnk_1f64 = 0x82aaa;
 }
 
-void CFieldMenuState::func_v4(CFieldContext *param_1) {
-    gSignSceneData.SetCaptureBgIndex(param_1->func_v20());
+void CFieldMenuState::Leave(CFieldContext *context) {
+    gSignSceneData.SetCaptureBgIndex(context->func_v20());
 }
 
-void CFieldMenuState::Proc(CFieldContext *param_1, s32 a2) {
+void CFieldMenuState::Proc(CFieldContext *context, s32 frameStep) {
     if (gScreenFaders.IsFading(0) != 0) {
         return;
     }
@@ -78,9 +78,9 @@ void CFieldMenuState::Proc(CFieldContext *param_1, s32 a2) {
         return;
     }
     gSaveData.SetSceneArg(0, 0);
-    if (param_1->mUnk_1f2c < 0) {
-        param_1->mUnk_1f2c = SCENE_ID_FIELD_MENU;
+    if (context->mUnk_1f2c < 0) {
+        context->mUnk_1f2c = SCENE_ID_FIELD_MENU;
     }
 }
 
-void CFieldMenuState::func_v3() {}
+void CFieldMenuState::DrawState() {}

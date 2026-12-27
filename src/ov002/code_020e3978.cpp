@@ -105,7 +105,7 @@ void CFieldChargeState::func_v0(CFieldContext *param_1) {
     v9->SetState(PLAYER_GAUGE_STATE_SHOWING);
 }
 
-void CFieldChargeState::func_v4(CFieldContext *param_1) {
+void CFieldChargeState::Leave(CFieldContext *param_1) {
     struct Unkov002_020ea54cB_4 *v1;
     s32 v2;
     s32 v3;
@@ -277,4 +277,4 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
     }
 }
 
-void CFieldChargeState::func_v3() {}
+void CFieldChargeState::DrawState() {}

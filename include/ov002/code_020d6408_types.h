@@ -318,8 +318,8 @@ public:
     virtual Vec2 *GetPosition();
     virtual s32 IsMoving();
     virtual s32 IsMoveDone();
-    virtual void SaveState(struct Unk02010a20T *a1);
-    virtual void RestoreState(struct Unk02010a20T *a1);
+    virtual void SaveState(struct ActorSaveState *a1);
+    virtual void RestoreState(struct ActorSaveState *a1);
     virtual s32 func_v22(struct Vec2 a1);
     virtual void func_v23();
     virtual s32 func_v0(s32 a1, s32 a2);

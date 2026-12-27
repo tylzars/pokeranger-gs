@@ -86,8 +86,8 @@ void CFieldPartyAbsorbState::Proc(CFieldContext *param_1, s32 a2) {
     v2->mUnk_00[v3] = v2->mUnk_00[v3] | 0x100;
 }
 
-void CFieldPartyAbsorbState::func_v3() {}
+void CFieldPartyAbsorbState::DrawState() {}
 
-void CFieldPartyAbsorbState::func_v4(CFieldContext *a1) {}
+void CFieldPartyAbsorbState::Leave(CFieldContext *a1) {}
 
 CFieldPartyAbsorbState data_ov002_02129234;

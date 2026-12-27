@@ -53,34 +53,34 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/scene_ids.h"
 
-CFieldRestartState data_ov002_02129040;
+CFieldRestartState gFieldRestartState;
 
 CFieldRestartState::CFieldRestartState() {}
 
-void CFieldRestartState::func_v0(CFieldContext *a1) {
-    ScreenFaders *fade = &gScreenFaders;
+void CFieldRestartState::func_v0(CFieldContext *context) {
+    ScreenFaders *screenFaders = &gScreenFaders;
 
-    if (fade->IsFadedOut(0) != 1) {
-        fade->StartFadeOut(0, 0xf, 1);
+    if (screenFaders->IsFadedOut(0) != TRUE) {
+        screenFaders->StartFadeOut(0, 0xf, 1);
     }
-    if (fade->IsFadedOut(1) == 1) {
+    if (screenFaders->IsFadedOut(1) == TRUE) {
         return;
     }
-    fade->StartFadeOut(1, 0xf, 1);
+    screenFaders->StartFadeOut(1, 0xf, 1);
 }
 
-void CFieldRestartState::func_v4(CFieldContext *a1) {}
+void CFieldRestartState::Leave(CFieldContext *context) {}
 
-void CFieldRestartState::Proc(CFieldContext *a1, s32 a2) {
+void CFieldRestartState::Proc(CFieldContext *context, s32 frameStep) {
     if (gScreenFaders.IsFading(0) != 0) {
         return;
     }
     if (gScreenFaders.IsFading(1) != 0) {
         return;
     }
-    if (a1->mUnk_1f2c < 0) {
-        a1->mUnk_1f2c = SCENE_ID_FIELD;
+    if (context->mUnk_1f2c < 0) {
+        context->mUnk_1f2c = SCENE_ID_FIELD;
     }
 }
 
-void CFieldRestartState::func_v3() {}
+void CFieldRestartState::DrawState() {}

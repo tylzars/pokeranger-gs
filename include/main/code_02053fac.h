@@ -11,7 +11,7 @@
 
 struct Unk01ff8050B;
 struct Unk0200e61cY;
-struct Unk02010a20T;
+struct ActorSaveState;
 struct ScriptBlock;
 class CActorEffectPokemonSkill;
 class ScriptRunner;

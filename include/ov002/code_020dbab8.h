@@ -157,8 +157,8 @@ public:
     s32 func_ov002_020df634(s32 a1);
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CFieldContext *a1);
+    virtual void DrawState();
+    virtual void Leave(CFieldContext *a1);
     virtual void func_v0(s32 a1, void *a2);
     void func_ov002_020de7f0();
     void func_ov002_020df30c(s32 a1, struct Vec2 a2, s32 a3);

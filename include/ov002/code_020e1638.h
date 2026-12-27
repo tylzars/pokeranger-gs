@@ -6,20 +6,22 @@
 
 class CFieldGetoffPokemonState : public CFieldState {
 public:
-    CFieldGetoffPokemonState() : mUnk_0c(0) {}
+    CFieldGetoffPokemonState() : mActorData(0) {}
     ~CFieldGetoffPokemonState() {}
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CFieldContext *a1);
+    virtual void DrawState();
+    virtual void Leave(CFieldContext *a1);
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct ActorData *mUnk_0c;
-    /* 10 */ CFieldActor *mUnk_10;
-    /* 14 */ struct UnkStruct_020f6224 mUnk_14;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
+    /* 04 */ s32 mState;
+    /* 08 */ s32 mWaitFrames;
+    /* 0c */ struct ActorData *mActorData;
+    /* 10 */ CFieldActor *mPokemonActor;
+    /* 14 */ struct UnkStruct_020f6224 mActorDataLoader;
+// Stream played after the message about the Pokemon, and the parameter of that message.
+    /* 58 */ s32 mStreamIndex;
+    /* 5c */ s32 mPokemonFileId;
+    /* 60 */ s32 mShadowScale;
+// Offset the Pokemon moves by: 0 (+x, -y), 1 (-x, -y), 2 (+x, +y), 3 (-x, +y).
+    /* 64 */ s32 mExitDirection;
 };
